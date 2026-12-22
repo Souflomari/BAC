@@ -316,7 +316,7 @@ entries:
   # ── bk-2019-n-x1 — 2019 N, Exercice 1 : loi interne sur ℂ, groupe, sous-groupe, isomorphisme vers des matrices ──
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir note éditoriale en tête.
   - id: bk-2019-n-x1
-    title: "Loi interne sur ℂ, groupe, sous-groupe et isomorphisme vers des matrices"
+    title: "Une loi de composition sur ℂ et un ensemble de matrices"
     source:
       year: 2019
       session: normale
@@ -340,16 +340,13 @@ entries:
         [[exercise:r-bac]] à R7) — recoupement assumé, voir note éditoriale
         en tête de fichier.
     intro: |-
-      **Structures algébriques (examen national, session normale 2019, Sciences Mathématiques).**
-
-      On rappelle que $(\mathbb{C},+,\times)$ est un corps commutatif et que $(M_2(\mathbb{R}),+,\times)$ est un anneau unitaire de zéro la matrice nulle $O = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$ et d'unité la matrice $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$.
+      On rappelle que $(\mathbb{C},+,\times)$ est un corps commutatif et que $(M_2(\mathbb{R}),+,\times)$ est un anneau unitaire de zéro la matrice nulle $O = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$ et d'unité la matrice $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
 
       Soit $\ast$ la loi de composition interne définie sur $\mathbb{C}$ par :
 
       $$\left(\forall (x,y) \in \mathbb{R}^2\right)\left(\forall (a,b) \in \mathbb{R}^2\right) \quad ; \quad (x+yi)\ast(a+bi) = xa + \left(x^2 b + a^2 y\right)i$$
     questions:
       - id: q1
-        part: "La loi $\\ast$ : commutativité, associativité, neutre et symétrique"
         stem: |-
           **(0,25 pt)** Montrer que la loi $\ast$ est commutative sur $\mathbb{C}$
         reasoning: |-
@@ -412,9 +409,10 @@ entries:
           - math: '(x+yi)\ast s = 1 + \left(-\dfrac{y}{x^2}+\dfrac{y}{x^2}\right) i = 1 = e'
             note: "Partie réelle 1, partie imaginaire nulle : s ramène bien au neutre. C'est le symétrique de x+yi."
       - id: q5
-        part: "Le sous-ensemble $E$ : stabilité et structure de groupe"
         stem: |-
-          On considère le sous-ensemble $E$ de $\mathbb{C}$ défini par : $E = \left\{ x+yi \ / \ x \in \mathbb{R}_+^*\ ;\ y \in \mathbb{R} \right\}$. **(0,25 pt)** Montrer que $E$ est stable pour la loi $\ast$ dans $\mathbb{C}$
+          On considère le sous-ensemble $E$ de $\mathbb{C}$ défini par : $E = \left\{ x+yi \ / \ x \in \mathbb{R}_+^*\ ;\ y \in \mathbb{R} \right\}$
+
+          **(0,25 pt)** Montrer que $E$ est stable pour la loi $\ast$ dans $\mathbb{C}$
         reasoning: |-
           La stabilité de $E$ (chapitre 2, la condition « interne » restreinte à un sous-ensemble) demande que $z_1\ast z_2$ reste dans $E$ dès que $z_1,z_2\in E$. Appartenir à $E$ signifie une seule chose : avoir une partie réelle strictement positive. $E$ est infini — impossible de le vérifier sur une table comme au chapitre 2 — donc on regarde directement la formule de $\ast$ et on observe le signe de la partie réelle du résultat.
 
@@ -443,9 +441,10 @@ entries:
           - math: '(E,\ast) \ \text{est un groupe commutatif}'
             note: "Les quatre axiomes sont vérifiés dans E, et ∗ y est commutative."
       - id: q7
-        part: "Le sous-groupe $G$"
         stem: |-
-          On considère le sous-ensemble $G$ de $E$ défini par : $G = \left\{ 1+yi\ /\ y \in \mathbb{R} \right\}$. **(0,5 pt)** Montrer que $G$ est un sous-groupe de $(E,\ast)$
+          **(0,5 pt)** On considère le sous-ensemble $G$ de $E$ défini par : $G = \left\{ 1+yi\ /\ y \in \mathbb{R} \right\}$
+
+          Montrer que $G$ est un sous-groupe de $(E,\ast)$
         reasoning: |-
           $G$ est inclus dans $E$ (partie réelle $1>0$ pour tout élément de $G$) — reste à montrer que $(G,\ast)$ est **lui-même** un groupe, exactement la même démarche qu'à la question précédente pour $E$, un cran plus bas : on recoche les quatre axiomes du chapitre 4, mais cette fois restreints à $G$.
 
@@ -462,9 +461,10 @@ entries:
           - math: '(G,\ast) \ \text{est un groupe} \ \Longrightarrow\ G \ \text{est un sous-groupe de} \ (E,\ast)'
             note: "Mêmes quatre axiomes vérifiés, un cran plus bas ; associativité héritée automatiquement de C."
       - id: q8
-        part: "Un isomorphisme vers un ensemble de matrices"
         stem: |-
-          On considère l'ensemble $F = \left\{ M(x,y) = \begin{pmatrix} x & y \\ 0 & x \end{pmatrix} \ / \ x \in \mathbb{R}_+^*\ ;\ y \in \mathbb{R} \right\}$. **(0,25 pt)** Montrer que $F$ est stable pour la loi $\times$ dans $M_2(\mathbb{R})$
+          On considère l'ensemble $F = \left\{ M(x,y) = \begin{pmatrix} x & y \\ 0 & x \end{pmatrix} \ / \ x \in \mathbb{R}_+^*\ ;\ y \in \mathbb{R} \right\}$
+
+          **(0,25 pt)** Montrer que $F$ est stable pour la loi $\times$ dans $M_2(\mathbb{R})$
         reasoning: |-
           Même geste que pour $E$ à la question 5 (chapitre 2, stabilité), mais transposé aux matrices et à la loi $\times$ de $M_2(\mathbb{R})$ : on calcule le produit de deux matrices quelconques de $F$ et on vérifie que le résultat garde la même forme, avec un coefficient diagonal strictement positif.
 
@@ -478,7 +478,9 @@ entries:
             note: "F est stable pour × dans M2(R)."
       - id: q9
         stem: |-
-          Soit $\varphi$ l'application de $E$ vers $F$ qui à tout nombre complexe $x+yi$ de $E$ fait correspondre la matrice $M(x^2,y) = \begin{pmatrix} x^2 & y \\ 0 & x^2 \end{pmatrix}$ de $F$. **(0,5 pt)** Montrer que $\varphi$ est un isomorphisme de $(E,\ast)$ vers $(F,\times)$
+          **(0,5 pt)** Soit $\varphi$ l'application de $E$ vers $F$ qui à tout nombre complexe $x+yi$ de $E$ fait correspondre la matrice $M(x^2,y) = \begin{pmatrix} x^2 & y \\ 0 & x^2 \end{pmatrix}$ de $F$
+
+          Montrer que $\varphi$ est un isomorphisme de $(E,\ast)$ vers $(F,\times)$
         reasoning: |-
           Un isomorphisme (chapitre 10) est **à la fois** bijectif et morphisme — le pont introduit juste avant l'exercice dans la leçon. Trois choses à établir, dans cet ordre : $\varphi$ transforme la loi $\ast$ en la loi $\times$ (le morphisme, le cœur du calcul), $\varphi$ ne colle jamais deux éléments distincts de $E$ sur la même image (injectivité), et $\varphi$ atteint bien toute matrice de $F$ (surjectivité).
 
@@ -513,7 +515,7 @@ entries:
 
   # ── bk-2020-n-x2 — 2020 N, Exercice 2 : partie stable de (M2(R),×), groupe non commutatif, homomorphisme depuis (R*,×) ──
   - id: bk-2020-n-x2
-    title: "Partie stable de M2(ℝ), groupe non commutatif, homomorphisme depuis (ℝ*,×)"
+    title: "Un ensemble de matrices carrées d'ordre deux"
     source:
       year: 2020
       session: normale
@@ -540,18 +542,21 @@ entries:
         restitués et confirmés (ℝ=«¡», ×=«´», ∈=«Î», φ=«j»),
         agent-vérificateur-adversarial, 2026-08-05).
     intro: |-
-      **Structures algébriques (examen national, session normale 2020, Sciences Mathématiques — exercice au choix).**
+      **(Si tu choisis de traiter EXERCICE2, il ne faut pas traiter EXERCICE1)**
 
-      On note par $M_2(\mathbb{R})$ l'ensemble des matrices carrées d'ordre deux. On rappelle que $(M_2(\mathbb{R}),+,\times)$ est un anneau non commutatif unitaire d'unité $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ et que $(\mathbb{R}^*,\times)$ est un groupe commutatif.
+      On note par $M_2(\mathbb{R})$ l'ensemble des matrices carrées d'ordre deux.
+
+      On rappelle que $(M_2(\mathbb{R}),+,\times)$ est un anneau non commutatif unitaire d'unité $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ et que $(\mathbb{R}^*,\times)$ est un groupe commutatif.
 
       On considère le sous-ensemble $E$ de $M_2(\mathbb{R})$ défini par :
 
       $$E = \left\{ \begin{pmatrix} 1 & x \\ 0 & y \end{pmatrix} \ /\ x \in \mathbb{R}\ \text{ et }\ y \in \mathbb{R}^* \right\}$$
+    note_maison: |-
+      Dans ce sujet, les exercices 1 (arithmétique) et 2 (structures algébriques) étaient au choix : le candidat n'en traitait qu'un.
 
-      L'exercice enchaîne stabilité (chapitre 2), groupe non commutatif (chapitre 4, avec le contraste du chapitre 6), puis un homomorphisme (chapitre 10) qui transporte cette fois la structure d'un groupe **déjà connu**, $(\mathbb{R}^*,\times)$, vers un sous-ensemble plus restreint $F$ — le sens inverse de l'isomorphisme du sujet 2019, mais le même geste.
+      L'exercice enchaîne stabilité (chapitre 2), groupe non commutatif (chapitre 4, avec le contraste du chapitre 6), puis un homomorphisme (chapitre 10) qui transporte la structure d'un groupe **déjà connu**, $(\mathbb{R}^*,\times)$, vers un sous-ensemble plus restreint $F$. C'est le sens inverse de l'isomorphisme du sujet 2019, mais le même geste.
     questions:
       - id: q1
-        part: "L'ensemble $E$ : stabilité, non-commutativité, un calcul de vérification"
         stem: |-
           **(0,5 pt)** Montrer que $E$ est une partie stable de $(M_2(\mathbb{R}),\times)$
         reasoning: |-
@@ -598,7 +603,6 @@ entries:
           - math: '\begin{pmatrix} 1 & -\dfrac{x}{y} \\ 0 & \dfrac{1}{y} \end{pmatrix}\begin{pmatrix} 1 & x \\ 0 & y \end{pmatrix} = \begin{pmatrix} 1 & x-\dfrac{x}{y}\cdot y \\ 0 & \dfrac{1}{y}\cdot y \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}'
             note: "Produit dans l'ordre inverse : mêmes annulations, même résultat I."
       - id: q4
-        part: "$(E,\\times)$ : un groupe non commutatif"
         stem: |-
           **(0,5 pt)** Montrer que $(E,\times)$ est un groupe non commutatif.
         reasoning: |-
@@ -615,9 +619,12 @@ entries:
           - math: '(E,\times) \ \text{est un groupe, non commutatif} \ (\text{q2})'
             note: "Les quatre axiomes sont vérifiés dans E ; la non-commutativité vient de la question 2."
       - id: q5
-        part: "Le sous-ensemble $F$ : un homomorphisme depuis $(\\mathbb{R}^*,\\times)$"
         stem: |-
-          On considère le sous-ensemble $F$ de $E$ défini par : $F = \left\{ M(x) = \begin{pmatrix} 1 & x-1 \\ 0 & x \end{pmatrix} \ /\ x \in \mathbb{R}^* \right\}$. **(0,5 pt)** Montrer que l'application $\varphi$ définie par : $(\forall x \in \mathbb{R}^*)$ ; $\varphi(x) = M(x)$ est un homomorphisme de $(\mathbb{R}^*,\times)$ vers $(E,\times)$.
+          On considère le sous-ensemble $F$ de $E$ défini par :
+
+          $$F = \left\{ M(x) = \begin{pmatrix} 1 & x-1 \\ 0 & x \end{pmatrix} \ /\ x \in \mathbb{R}^* \right\}$$
+
+          **(0,5 pt)** Montrer que l'application $\varphi$ définie par : $(\forall x \in \mathbb{R}^*)$ ; $\varphi(x) = M(x)$ est un homomorphisme de $(\mathbb{R}^*,\times)$ vers $(E,\times)$.
         reasoning: |-
           Un homomorphisme (le geste-pont du chapitre 10, sans exiger la bijectivité pour l'instant) demande que $\varphi$ transforme la loi $\times$ de $\mathbb{R}^*$ en la loi $\times$ de $E$ : $\varphi(x \times t)$ doit égaler $\varphi(x) \times \varphi(t)$, pour tous $x,t \in \mathbb{R}^*$. On développe le produit matriciel $\varphi(x) \times \varphi(t)$ avec la règle de la question 1 (adaptée : ici le coefficient haut-droit vaut $x-1$, pas un réel libre), et on doit retrouver exactement $\varphi(xt) = M(xt)$.
 
@@ -652,7 +659,7 @@ entries:
 
   # ── bk-2022-n-x4 — 2022 N, Exercice 4 : anneau de matrices E≅Z[√3], homomorphisme, inversibilité, intégrité, corps ──
   - id: bk-2022-n-x4
-    title: "Anneau de matrices E, homomorphisme vers (ℤ,×), inversibilité et intégrité"
+    title: "Matrices M(a, b) à coefficients entiers"
     source:
       year: 2022
       session: normale
@@ -679,16 +686,13 @@ entries:
         noté « à confirmer sur le scan » dans la source elle-même — caveat
         porté ici tel quel, pas résolu par cette conversion.
     intro: |-
-      **Structures algébriques (examen national, session normale 2022, Sciences Mathématiques).**
-
       On rappelle que $(M_2(\mathbb{R}),+,\times)$ est un anneau unitaire non commutatif d'unité $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ et que $(\mathbb{Z},+,\times)$ est un anneau commutatif unitaire et intègre.
 
       Soit $E = \left\{ M(a,b) = \begin{pmatrix} a & 3b \\ b & a \end{pmatrix} \ /\ (a,b) \in \mathbb{Z}^2 \right\}$
-
-      L'exercice construit un anneau de matrices à coefficients entiers (chapitre 7, avec deux propriétés supplémentaires — commutativité et unité, un cran plus loin que la définition de base), puis un homomorphisme multiplicatif (chapitre 10) vers $(\mathbb{Z},\times)$ qui sert d'outil de mesure : c'est lui qui décide, plus loin, quels éléments de $E$ sont inversibles.
+    note_maison: |-
+      L'exercice construit un anneau de matrices à coefficients entiers (chapitre 7, avec deux propriétés de plus que la définition de base : commutativité et unité). L'homomorphisme $\varphi$ vers $(\mathbb{Z},\times)$ (chapitre 10) sert ensuite d'outil de mesure : c'est lui qui décide quels éléments de $E$ sont inversibles.
     questions:
       - id: q1
-        part: "L'ensemble $E$ : sous-groupe additif, produit, anneau commutatif et unitaire"
         stem: |-
           **(0,25 pt)** Montrer que $E$ est un sous-groupe de $(M_2(\mathbb{R}),+)$
         reasoning: |-
@@ -733,9 +737,10 @@ entries:
           - math: '(E,+,\times) \ \text{est un anneau commutatif et unitaire}'
             note: "Toutes les conditions sont réunies."
       - id: q4
-        part: "Un homomorphisme multiplicatif $\\varphi$ vers $(\\mathbb{Z},\\times)$"
         stem: |-
-          Soit $\varphi$ l'application définie de $E$ vers $\mathbb{Z}$ par : $\forall(a,b) \in \mathbb{Z}^2$ ; $\varphi(M(a,b)) = |a^2 - 3b^2|$. **(0,5 pt)** Montrer que $\varphi$ est un homomorphisme de $(E,\times)$ vers $(\mathbb{Z},\times)$.
+          **(0,5 pt)** Soit $\varphi$ l'application définie de $E$ vers $\mathbb{Z}$ par : $\forall(a,b) \in \mathbb{Z}^2$ ; $\varphi(M(a,b)) = |a^2 - 3b^2|$.
+
+          Montrer que $\varphi$ est un homomorphisme de $(E,\times)$ vers $(\mathbb{Z},\times)$.
         reasoning: |-
           Le geste-pont du chapitre 10, appliqué à une application qui ne sera **pas** bijective (deux matrices peuvent avoir la même valeur $\varphi$) — mais un homomorphisme n'a besoin que de transformer la loi, pas d'être bijectif. Il faut montrer $\varphi(M(a,b)\times M(c,d)) = \varphi(M(a,b)) \times \varphi(M(c,d))$, c'est-à-dire $|(ac+3bd)^2 - 3(ad+bc)^2| = |a^2-3b^2| \cdot |c^2-3d^2|$, en utilisant la formule du produit établie à la question 2.
 
@@ -750,9 +755,10 @@ entries:
           - math: '\varphi\big(M(a,b)\times M(c,d)\big) = |a^2-3b^2|\cdot|c^2-3d^2| = \varphi\big(M(a,b)\big)\times\varphi\big(M(c,d)\big)'
             note: "Valeur absolue d'un produit = produit des valeurs absolues : φ est un homomorphisme."
       - id: q5
-        part: "Inversibilité dans $(E,\\times)$"
         stem: |-
-          Soit $M(a,b) \in E$. **(0,25 pt)** Montrer que $M(a,b)\times M(a,-b) = (a^2 - 3b^2)\cdot I$
+          Soit $M(a,b) \in E$.
+
+          **(0,25 pt)** Montrer que $M(a,b)\times M(a,-b) = (a^2 - 3b^2)\cdot I$
         reasoning: |-
           Un calcul de vérification direct, avec la formule de la question 2 : on remplace $c$ par $a$ et $d$ par $-b$, et on doit retrouver un multiple scalaire de l'unité $I$. Ce résultat sert de charnière pour les deux questions suivantes : il relie $\varphi(M(a,b))$ (le nombre $a^2-3b^2$, au signe près) à la question, très concrète, de l'inversibilité de $M(a,b)$.
         steps:
@@ -780,7 +786,7 @@ entries:
             note: "Produit de deux entiers positifs ou nuls égal à 1 : les deux facteurs valent 1."
       - id: q7
         stem: |-
-          On suppose que $\varphi(M(a,b)) = 1$. **(0,5 pt)** Montrer que $M(a,b)$ est inversible dans $(E,\times)$ et préciser son inverse.
+          **(0,5 pt)** On suppose que $\varphi(M(a,b)) = 1$. Montrer que $M(a,b)$ est inversible dans $(E,\times)$ et préciser son inverse.
         reasoning: |-
           $\varphi(M(a,b))=1$ signifie $|a^2-3b^2|=1$, donc $a^2-3b^2 = 1$ ou $a^2-3b^2=-1$ — deux cas, selon le signe. Dans les deux cas, on repart de l'identité de la question 5 : $M(a,b)\times M(a,-b) = (a^2-3b^2)\cdot I$, et il suffit de multiplier chaque membre par le scalaire $(a^2-3b^2)$ lui-même (qui vaut $\pm1$, donc son carré vaut $1$) pour faire apparaître $I$ tout seul.
 
@@ -797,7 +803,6 @@ entries:
           - math: 'M(a,b) \ \text{est inversible dans} \ (E,\times), \quad M(a,b)^{-1} = (a^2-3b^2)\cdot M(a,-b)'
             note: "Grâce à la commutativité de × sur E (q3), l'identité tient aussi dans l'autre ordre : c'est bien l'inverse."
       - id: q8
-        part: "Intégrité de l'anneau, et $(E,+,\\times)$ est-il un corps ?"
         stem: |-
           **(0,25 pt)** Montrer que : $\forall(a,b) \in \mathbb{Z}^2$ ; $\varphi(M(a,b)) = 0 \Longleftrightarrow a = b = 0$
         reasoning: |-
@@ -850,7 +855,7 @@ entries:
 
   # ── bk-2024-n-x4 — 2024 N, Exercice 4 : loi interne T sur C×C*, groupe non commutatif, sous-groupe R×R* ──
   - id: bk-2024-n-x4
-    title: "Loi interne sur ℂ×ℂ*, groupe non commutatif et sous-groupe ℝ×ℝ*"
+    title: "Une loi de composition sur ℂ × ℂ*"
     source:
       year: 2024
       session: normale
@@ -877,18 +882,15 @@ entries:
         agent-vérificateur-adversarial, 2026-08-05). Sujet transcrit en
         Unicode propre (aucun mojibake sur ce scan).
     intro: |-
-      **Structures algébriques (examen national, session normale 2024, Sciences Mathématiques).**
-
       On considère dans $\mathbb{C}\times\mathbb{C}^*$ la loi de composition interne $T$ définie par :
 
       $$\forall\big((a,b),(c,d)\big) \in \big(\mathbb{C}\times\mathbb{C}^*\big)^2 \ ; \ (a,b)\,T\,(c,d) = \big(a\bar{d}+c,\ bd\big)$$
 
       ($\bar{d}$ étant le conjugué du nombre complexe $d$)
-
-      L'exercice reprend l'enchaînement complet du chapitre — commutativité, associativité, neutre et symétrique (chapitre 3), puis les quatre axiomes du groupe (chapitre 4) et le contraste avec un groupe non commutatif (chapitre 6), pour finir sur un sous-groupe (même technique que pour $G$ au sujet 2019). La loi $T$ vit sur un ensemble de **couples**, pas sur $\mathbb{C}$ seul : chaque calcul mobilise en plus les propriétés du conjugué déjà connues du chapitre sur les nombres complexes.
+    note_maison: |-
+      L'exercice reprend l'enchaînement complet du chapitre : commutativité, associativité, neutre et symétrique (chapitre 3), les axiomes du groupe (chapitre 4), le contraste avec un groupe non commutatif (chapitre 6), puis un sous-groupe. La loi $T$ vit sur un ensemble de **couples**, pas sur $\mathbb{C}$ seul : chaque calcul mobilise en plus les propriétés du conjugué.
     questions:
       - id: q1
-        part: "La loi $T$ : un exemple qui casse la commutativité"
         stem: |-
           **(0,5 pt)** Vérifier que $(i,2)\,T\,(1,i) = (2,2i)$, puis calculer $(1,i)\,T\,(i,2)$
         reasoning: |-
@@ -915,7 +917,6 @@ entries:
           - math: 'T \ \text{est non commutative dans} \ \mathbb{C}\times\mathbb{C}^*'
             note: "Un contre-exemple suffit pour réfuter la commutativité."
       - id: q3
-        part: "Associativité de $T$"
         stem: |-
           **(0,5 pt)** Montrer que la loi $T$ est associative dans $\mathbb{C}\times\mathbb{C}^*$
         reasoning: |-
@@ -934,7 +935,6 @@ entries:
           - math: '\big((a,b)\,T\,(c,d)\big)\,T\,(e,f) = \big(a\bar{d}\bar{f}+c\bar{f}+e,\ bdf\big) = (a,b)\,T\big((c,d)\,T\,(e,f)\big)'
             note: "Les deux parenthésages coïncident : T est associative."
       - id: q4
-        part: "L'élément neutre de $T$"
         stem: |-
           **(0,25 pt)** Vérifier que $(0,1)$ est l'élément neutre pour $T$ dans $\mathbb{C}\times\mathbb{C}^*$
         reasoning: |-
@@ -947,7 +947,6 @@ entries:
           - math: '(a,b)\,T\,(0,1) = (0,1)\,T\,(a,b) = (a,b)'
             note: "Les deux ordres redonnent (a,b) : (0,1) est bien le neutre."
       - id: q5
-        part: "Le symétrique pour $T$, et la structure de groupe"
         stem: |-
           **(0,5 pt)** Vérifier que $\forall(a,b) \in \mathbb{C}\times\mathbb{C}^*$ ; $(a,b)\,T\left(-\dfrac{a}{\bar{b}},\ \dfrac{1}{b}\right) = (0,1)$
         reasoning: |-
@@ -976,7 +975,6 @@ entries:
           - math: '(\mathbb{C}\times\mathbb{C}^*,\ T) \ \text{est un groupe, non commutatif} \ (\text{q2})'
             note: "Les quatre axiomes sont vérifiés ; la non-commutativité vient de la question 2."
       - id: q7
-        part: "Le sous-ensemble $\\mathbb{R}\\times\\mathbb{R}^*$ : stabilité et sous-groupe"
         stem: |-
           **(0,5 pt)** Montrer que $\mathbb{R}\times\mathbb{R}^*$ est stable par la loi de composition interne $T$
         reasoning: |-
@@ -1009,7 +1007,7 @@ entries:
 
   # ── bk-2024-r-x4 — 2024 R, Exercice 4 : loi ∗ sur ℂ, (ℂ,∗) n'est pas un groupe, (E,∗) groupe non commutatif, sous-groupe F, homomorphisme φ et groupe commutatif (G,∗) ──
   - id: bk-2024-r-x4
-    title: "Loi de composition, groupe non commutatif et homomorphisme"
+    title: "Une loi de composition sur ℂ et trois sous-ensembles"
     source:
       year: 2024
       session: rattrapage
@@ -1069,16 +1067,15 @@ entries:
         groupe ; commutativité qui tient sur une partie d'un groupe non
         commutatif).
     intro: |-
-      **Structures algébriques (examen national, session de rattrapage 2024, Sciences Mathématiques — Exercice 4, 3,5 points).**
+      On munit l'ensemble $\mathbb{C}$ des nombres complexes de la loi de composition interne $\ast$ définie par : $\forall (x, x', y, y') \in \mathbb{R}^4$ ; $(x+iy) \ast (x'+iy') = (xy' + y^5 x') + iyy'$
 
-      On munit l'ensemble $\mathbb{C}$ des nombres complexes de la loi de composition interne $\ast$ définie par :
+      **Partie I :**
+    note_maison: |-
+      Tout le sujet tient dans une dissymétrie : dans la partie réelle du résultat, le facteur de gauche fournit $x$ **et** $y^5$, celui de droite fournit $y'$ **et** $x'$. Échange les deux facteurs et l'expression change : c'est cet exposant $5$, et lui seul, qui rend la loi non commutative.
 
-      $$\forall (x, x', y, y') \in \mathbb{R}^4\ ;\quad (x+iy) \ast (x'+iy') = (xy' + y^5 x') + iyy'$$
-
-      *Le fil de l'exercice.* Tout le sujet tient dans une dissymétrie : dans la partie réelle du résultat, le facteur de gauche fournit $x$ **et** $y^5$, celui de droite fournit $y'$ **et** $x'$. Échange les deux facteurs et l'expression change — c'est cet exposant $5$, et lui seul, qui rend la loi non commutative. La Partie I fait le tour de $\ast$ sur $\mathbb{C}$ (associative, mais $(\mathbb{C},\ast)$ n'est pas un groupe), puis se replie sur la partie $E$ des complexes de partie imaginaire non nulle, où tout redevient sain — un groupe, non commutatif. La Partie II descend deux crans plus bas : un sous-groupe $F$, puis un ensemble $G$ que l'on atteint par transport depuis $(\mathbb{R},+)$, et sur lequel la commutativité, perdue sur $E$, revient.
+      La partie I fait le tour de $\ast$ sur $\mathbb{C}$ (associative, mais $(\mathbb{C},\ast)$ n'est pas un groupe), puis se replie sur $E$, où l'on retrouve un groupe, non commutatif. La partie II descend deux crans plus bas : un sous-groupe $F$, puis un ensemble $G$ que l'on atteint par transport depuis $(\mathbb{R},+)$, et sur lequel la commutativité, perdue sur $E$, revient.
     questions:
       - id: q1-a
-        part: "Partie I — La loi $\\ast$ : deux calculs, et la commutativité qui tombe"
         stem: |-
           **(0,25 pt)** Vérifier que : $1 \ast 2i = 2$
         reasoning: |-
@@ -1133,7 +1130,6 @@ entries:
           - math: '\ast \ \text{n''est pas commutative}'
             note: "Conclusion."
       - id: q2
-        part: "Partie I — Associativité de $\\ast$"
         stem: |-
           **(0,5 pt)** Montrer que la loi $\ast$ est associative.
         reasoning: |-
@@ -1166,7 +1162,6 @@ entries:
           - math: '(z \ast z'') \ast z'''' = z \ast (z'' \ast z''''), \qquad \forall (z,z'',z'''') \in \mathbb{C}^3'
             note: "Les deux membres coïncident terme à terme : ∗ est associative sur C tout entier."
       - id: q3-a
-        part: "Partie I — Un second calcul, et $(\\mathbb{C},\\ast)$ n'est pas un groupe"
         stem: |-
           **(0,25 pt)** Vérifier que : $1 \ast (1+2i) = 2$
         reasoning: |-
@@ -1222,7 +1217,6 @@ entries:
           - math: 'z \ast i = z \ \text{et} \ i \ast z = z \quad \text{mais} \quad 1 \ast (x''+iy'') = y'' \in \mathbb{R}, \ \text{jamais égal à} \ i'
             note: "Diagnostic : le neutre i existe ; c'est le symétrique de 1 qui n'existe pas (axiome 4 du chapitre 4)."
       - id: q4-a
-        part: "Partie I — L'ensemble $E$ : stabilité, puis groupe non commutatif"
         stem: |-
           Soit $E$ le sous-ensemble de $\mathbb{C}$ défini par $E = \left\{ x + yi\ /\ x \in \mathbb{R} \text{ et } y \in \mathbb{R}^* \right\}$
 
@@ -1310,8 +1304,9 @@ entries:
           - math: '(E,\ast) \ \text{est un groupe non commutatif}'
             note: "Quatre axiomes cochés (chapitre 4), commutativité réfutée (chapitres 3 et 6)."
       - id: q5
-        part: "Partie II — $F$, un sous-groupe de $(E,\\ast)$"
         stem: |-
+          **Partie II :**
+
           On considère les sous-ensembles de $E$ définies par : $F = \left\{ yi\ /\ y \in \mathbb{R}^* \right\}$ et $G = \left\{ x + i\ /\ x \in \mathbb{R} \right\}$
 
           **(0,5 pt)** Montrer que $F$ est un sous-groupe de $(E, \ast)$
@@ -1345,7 +1340,6 @@ entries:
           - math: 'F \ \text{est un sous-groupe de} \ (E,\ast)'
             note: "Trois conditions sur trois ; l'associativité s'hérite et ne se rédige pas."
       - id: q6-a
-        part: "Partie II — L'application $\\varphi$ et le groupe commutatif $(G,\\ast)$"
         stem: |-
           On considère l'application $\varphi$ définie de $\mathbb{R}$ vers $\mathbb{C}$ par : $(\forall x \in \mathbb{R})$ ; $\varphi(x) = x + i$
 
@@ -1439,7 +1433,7 @@ entries:
             note: "Vérification directe de la commutativité sur G : elle ne vient PAS de E, qui n'est pas commutatif."
   # ── bk-2023-n-x5 — 2023 N, Exercice 5 : anneau de matrices M(x,y) sur R (pas un corps), corps G≅Q[√3] via un isomorphisme ──
   - id: bk-2023-n-x5
-    title: "Anneau de matrices M(x,y) sur ℝ (pas un corps), corps G≅ℚ[√3] via un isomorphisme"
+    title: "Matrices M(x, y), sur ℝ puis sur ℚ"
     source:
       year: 2023
       session: normale
@@ -1486,16 +1480,15 @@ entries:
         « sous-groupe » documenté en SCOPE NOTE 1 ; q1 est rattachée au
         critère du chapitre 5 depuis le 2026-10-20 (même note), q8 non.
     intro: |-
-      **Structures algébriques (examen national, session normale 2023, Sciences Mathématiques).**
-
       On rappelle que $(M_2(\mathbb{R}), +, \times)$ est un anneau non commutatif de zéro la matrice $O = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$ et d'unité la matrice $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, et que $(M_2(\mathbb{R}), +, \cdot)$ est un espace vectoriel réel.
 
       On considère l'ensemble $E = \left\{ M(x,y) = \begin{pmatrix} x+y & y \\ 2y & x-y \end{pmatrix} \ /\ (x,y) \in \mathbb{R}^2 \right\}$
 
-      L'exercice construit d'abord, sur $\mathbb{R}$, un anneau commutatif et unitaire de matrices (chapitre 7, avec les deux extensions déjà rencontrées au sujet 2022) — puis montre, par un contre-exemple, qu'il **n'est pas un corps** (chapitre 9). La seconde partie restreint les mêmes coefficients à $\mathbb{Q}$ : sur ce sous-ensemble plus étroit, la même famille de matrices devient, cette fois, un véritable corps — identifié par un isomorphisme (chapitre 10) à $F = \mathbb{Q}[\sqrt3]$.
+      **Partie I :**
+    note_maison: |-
+      La partie I construit, sur $\mathbb{R}$, un anneau commutatif et unitaire de matrices (chapitre 7), puis montre par un contre-exemple qu'il **n'est pas un corps** (chapitre 9). La partie II restreint les mêmes coefficients à $\mathbb{Q}$ : sur ce sous-ensemble plus étroit, la même famille de matrices devient un véritable corps, identifié par $\varphi$ (chapitre 10) à $F = \mathbb{Q}[\sqrt3]$.
     questions:
       - id: q1
-        part: "Partie I — $E$ : sous-groupe additif et sous-espace vectoriel"
         stem: |-
           **(0,5 pt)** Montrer que $E$ est un sous-groupe de $(M_2(\mathbb{R}), +)$.
         reasoning: |-
@@ -1536,7 +1529,6 @@ entries:
           - math: 'E \ \text{est un sous-espace vectoriel de} \ (M_2(\mathbb{R}),+,\cdot)'
             note: "Non vide, stable pour + et pour · : les trois conditions du critère du chapitre 11 sont réunies."
       - id: q3
-        part: "La multiplication sur $E$ : un anneau commutatif et unitaire"
         stem: |-
           **(0,25 pt)** Vérifier que : $\forall(x, y, x', y') \in \mathbb{R}^4$ ; $M(x,y) \times M(x',y') = M(xx' + 3yy',\ xy' + yx')$
         reasoning: |-
@@ -1569,7 +1561,6 @@ entries:
           - math: '(E,+,\times) \ \text{est un anneau commutatif et unitaire}'
             note: "Toutes les conditions sont réunies."
       - id: q5
-        part: "$(E,+,\\times)$ n'est pas un corps"
         stem: |-
           **(0,25 pt)** Vérifier que : $M(\sqrt{3}, 1) \times M(-\sqrt{3}, 1) = O$
         reasoning: |-
@@ -1600,11 +1591,12 @@ entries:
           - math: '(E,+,\times) \ \text{ne constitue pas un corps}'
             note: "Un seul élément non nul sans symétrique suffit à réfuter l'exigence du chapitre 9."
       - id: q7
-        part: "Partie II — $F$ et $G$ : un sous-groupe multiplicatif"
         stem: |-
-          Soient $F = \left\{ x + y\sqrt{3} \ /\ (x,y) \in \mathbb{Q}^2 \right\}$ *(glyphe à confirmer : $\mathbb{Q}$)* et $G = \left\{ M(x,y) = \begin{pmatrix} x+y & y \\ 2y & x-y \end{pmatrix} \ /\ (x,y) \in \mathbb{Q}^2 \right\}$ *(glyphe à confirmer : $\mathbb{Q}$)*.
+          **Partie II :**
 
-          **(0,25 pt)** Montrer que : $\forall(x,y) \in \mathbb{Q}^2$ *(glyphe à confirmer : $\mathbb{Q}$)* ; $x + y\sqrt{3} = 0$ si et seulement si $(x = 0$ et $y = 0)$.
+          Soient $F = \left\{ x + y\sqrt{3} \ /\ (x,y) \in \mathbb{Q}^2 \right\}$ et $G = \left\{ M(x,y) = \begin{pmatrix} x+y & y \\ 2y & x-y \end{pmatrix} \ /\ (x,y) \in \mathbb{Q}^2 \right\}$.
+
+          **(0,25 pt)** Montrer que : $\forall(x,y) \in \mathbb{Q}^2$ ; $x + y\sqrt{3} = 0$ si et seulement si $(x = 0$ et $y = 0)$.
         reasoning: |-
           Le sens facile d'abord : si $x=y=0$, alors $x+y\sqrt3=0$, trivialement. Le sens qui demande un peu plus : si $x+y\sqrt3=0$, montrer que $x$ et $y$ sont **forcément** nuls tous les deux — pas juste l'un des deux.
 
@@ -1618,7 +1610,7 @@ entries:
             note: "Contradiction : y doit être nul, puis x aussi."
       - id: q8
         stem: |-
-          **(0,25 pt)** Montrer que $F - \{0\}$ est un sous-groupe de $(\mathbb{R}^*, \times)$ *(glyphe à confirmer : $\mathbb{R}$)*.
+          **(0,25 pt)** Montrer que $F - \{0\}$ est un sous-groupe de $(\mathbb{R}^*, \times)$.
         reasoning: |-
           Montrer que $F-\{0\}$ est un sous-groupe de $(\mathbb{R}^*,\times)$, c'est montrer que $(F-\{0\},\times)$ est **lui-même** un groupe — même démarche que pour $E$ à la question 1, un cran plus loin dans le chapitre. La question précédente donne le point-clé : $x+y\sqrt3=0$ seulement si $x=y=0$, donc tout élément de $F-\{0\}$ a $(x,y)\neq(0,0)$ et un carré $x^2-3y^2$ **non nul** (même argument par l'absurde qu'à la question précédente, appliqué à $x^2-3y^2=0 \Leftrightarrow x^2=3y^2$).
 
@@ -1635,9 +1627,8 @@ entries:
           - math: 'F-\{0\} \ \text{est un sous-groupe de} \ (\mathbb{R}^*,\times)'
             note: "Stabilité, neutre et symétriques restent dans F−{0} ; associativité héritée de R*."
       - id: q9
-        part: "Un isomorphisme $\\varphi$ vers $G$"
         stem: |-
-          Soit $\varphi$ l'application définie de $F - \{0\}$ vers $E$ par : $\forall(x,y) \in \mathbb{Q}^2 - \{(0,0)\}$ *(glyphe à confirmer : $\mathbb{Q}$)* ; $\varphi(x + y\sqrt{3}) = M(x,y)$.
+          Soit $\varphi$ l'application définie de $F - \{0\}$ vers $E$ par : $\forall(x,y) \in \mathbb{Q}^2 - \{(0,0)\}$ ; $\varphi(x + y\sqrt{3}) = M(x,y)$.
 
           **(0,25 pt)** Vérifier que : $\varphi(F - \{0\}) = G - \{O\}$
         reasoning: |-
@@ -1688,7 +1679,6 @@ entries:
           - math: '(G-\{O\},\times) \ \text{est un groupe commutatif}'
             note: "La structure de F−{0} se transporte à G−{O} par φ, sans re-vérifier les axiomes."
       - id: q12
-        part: "$(G,+,\\times)$ est un corps commutatif"
         stem: |-
           **(0,25 pt)** Montrer que $(G, +, \times)$ est un corps commutatif.
         reasoning: |-
@@ -1709,7 +1699,7 @@ entries:
 
   # ── bk-2023-r-x3 — 2023 R, Exercice 3 : sous-groupe E de (M3(R),+), homomorphismes φ et ψ, lois ∗ et T sur R×C, corps commutatif (G,∗,T) ──
   - id: bk-2023-r-x3
-    title: "Sous-groupe, homomorphismes et corps"
+    title: "Matrices M(a, b, c) et deux lois sur ℝ × ℂ"
     source:
       year: 2023
       session: rattrapage
@@ -1769,18 +1759,13 @@ entries:
         retrouvée sur une partie) et SCOPE NOTE 4 (transport de structure
         sur deux lois à la fois, réemployé ici en Q5).
     intro: |-
-      **Structures algébriques (examen national, session de rattrapage 2023, Sciences Mathématiques — Exercice 3, 3,5 points).**
-
-      On rappelle que $\left(M_3(\mathbb{R}),+,\times\right)$ est un anneau unitaire et non commutatif d'unité $I = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$.
-
-      Soit $E = \left\{ M(a,b,c) = \begin{pmatrix} a & 0 & 0 \\ 0 & b & -c \\ 0 & c & b \end{pmatrix} \ /\ (a,b,c) \in \mathbb{R}^3 \right\}$
-
-      *Le fil de l'exercice.* Le bloc $\begin{pmatrix} b & -c \\ c & b \end{pmatrix}$ logé en bas à droite de $M(a,b,c)$ est l'écriture matricielle du complexe $b+ci$ — c'est ce déguisement, et lui seul, qui explique tout le sujet : on part d'un sous-groupe de matrices, on le transporte sur $\mathbb{R}\times\mathbb{C}$ par un homomorphisme, on y pose une seconde loi $T$ qui réserve une surprise (elle n'est **pas** associative), puis on se replie sur une partie $G$ où tout redevient sain — assez sain pour former un corps.
+      On rappelle que $\left(M_3(\mathbb{R}), +, \times\right)$ est un anneau unitaire et non commutatif d'unité $I = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$. Soit $E = \left\{ M(a,b,c) = \begin{pmatrix} a & 0 & 0 \\ 0 & b & -c \\ 0 & c & b \end{pmatrix} \ /\ (a,b,c) \in \mathbb{R}^3 \right\}$
+    note_maison: |-
+      Le bloc $\begin{pmatrix} b & -c \\ c & b \end{pmatrix}$ logé en bas à droite de $M(a,b,c)$ est l'écriture matricielle du complexe $b+ci$ : c'est ce déguisement, et lui seul, qui explique tout le sujet. On part d'un sous-groupe de matrices, on le transporte sur $\mathbb{R}\times\mathbb{C}$ par un homomorphisme, on y pose une seconde loi $T$ qui réserve une surprise (elle n'est **pas** associative), puis on se replie sur une partie $G$ où tout redevient sain, assez sain pour former un corps.
     questions:
       - id: q1
-        part: "$E$, un sous-groupe de $(M_3(\\mathbb{R}),+)$"
         stem: |-
-          **(0,25 pt)** Montrer que $E$ est un sous-groupe de $\left(M_3(\mathbb{R}),+\right)$
+          **(0,25 pt)** Montrer que $E$ est un sous-groupe de $\left(M_3(\mathbb{R}), +\right)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** C'est mot pour mot l'exemple travaillé du chapitre « Sous-groupe : un groupe caché dans un autre », avec un paramètre de plus : $E$ n'est pas donné par la liste de ses éléments mais par une **forme**, et prouver qu'il est un sous-groupe consiste à vérifier que les trois opérations qui pourraient en sortir n'en sortent jamais. Trois conditions, pas quatre — l'associativité de $+$ est vraie dans $M_3(\mathbb{R})$ tout entier, donc en particulier sur $E$, dont les éléments sont des matrices de $M_3(\mathbb{R})$ comme les autres.
 
@@ -1807,17 +1792,14 @@ entries:
           - math: 'E \ \text{est un sous-groupe de} \ (M_3(\mathbb{R}),+), \quad \text{et} \ (E,+) \ \text{est commutatif}'
             note: "Associativité et commutativité héritées de M3(R) : aucune ligne à écrire pour elles."
       - id: q2-a
-        part: "L'homomorphisme $\\varphi$ et le groupe $(\\mathbb{R}\\times\\mathbb{C},\\ast)$"
         stem: |-
           On munit l'ensemble $\mathbb{R} \times \mathbb{C}$ de la loi de composition interne $\ast$ définie par :
 
-          $$\forall\left((x,z),(x',z')\right) \in \left(\mathbb{R}\times\mathbb{C}\right)^2\ ;\quad (x,z) \ast (x',z') = (x+x',\ z+z')$$
+          $\forall \left((x, z), (x', z')\right) \in \left(\mathbb{R} \times \mathbb{C}\right)^2$ ; $(x, z) \ast (x', z') = (x + x',\ z + z')$ et on considère l'application $\varphi$ définie de $E$ vers $\mathbb{R} \times \mathbb{C}$ par :
 
-          et on considère l'application $\varphi$ définie de $E$ vers $\mathbb{R}\times\mathbb{C}$ par :
+          $\forall (a, b, c) \in \mathbb{R}^3$, $\varphi\left(M(a,b,c)\right) = (a,\ b + ci)$
 
-          $$\forall (a,b,c) \in \mathbb{R}^3,\quad \varphi\left(M(a,b,c)\right) = (a,\ b+ci)$$
-
-          **(0,5 pt)** Montrer que $\varphi$ est un homomorphisme de $(E,+)$ vers $\left(\mathbb{R}\times\mathbb{C},\ast\right)$ et que $\varphi(E) = \mathbb{R}\times\mathbb{C}$
+          **(0,5 pt)** Montrer que $\varphi$ est un homomorphisme de $(E, +)$ vers $\left(\mathbb{R} \times \mathbb{C}, \ast\right)$ et que $\varphi(E) = \mathbb{R} \times \mathbb{C}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux choses distinctes, et la question vaut $0{,}5$ point parce qu'elle en attend bien deux. D'abord l'égalité de morphisme $\varphi(M + M') = \varphi(M) \ast \varphi(M')$ — le geste-pont du chapitre 10 : on calcule les deux membres séparément et on constate qu'ils coïncident. Ensuite la **surjectivité** $\varphi(E) = \mathbb{R}\times\mathbb{C}$, qui est une autre affirmation : tout couple de l'ensemble d'arrivée doit avoir un antécédent dans $E$.
 
@@ -1847,7 +1829,7 @@ entries:
             note: "φ est surjective ; elle est de plus injective, donc bijective de E sur R×C."
       - id: q2-b
         stem: |-
-          **(0,25 pt)** En déduire que $\left(\mathbb{R}\times\mathbb{C},\ast\right)$ est un groupe commutatif.
+          **(0,25 pt)** En déduire que $\left(\mathbb{R} \times \mathbb{C}, \ast\right)$ est un groupe commutatif.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « En déduire » interdit ici de repartir des axiomes : tout le travail a été fait, il s'agit de le **transporter**. C'est le chapitre 10 dans sa forme la plus économique — un isomorphisme fait passer une structure d'un ensemble à l'autre sans re-vérification.
 
@@ -1866,11 +1848,10 @@ entries:
           - math: '\text{neutre} = \varphi(O) = (0,0), \qquad \text{symétrique de} \ (x,z) \ \text{est} \ (-x,-z)'
             note: "Deux repères fournis par le transport, réutilisés en questions 4 et 5."
       - id: q3-a
-        part: "La loi $T$ : commutative, avec un neutre — mais non associative"
         stem: |-
-          On munit $\mathbb{R}\times\mathbb{C}$ de la loi de composition interne $T$ définie par :
+          On munit $\mathbb{R} \times \mathbb{C}$ de la loi de composition interne $T$ définie par :
 
-          $$\forall\left((x,z),(x',z')\right) \in \left(\mathbb{R}\times\mathbb{C}\right)^2\ ;\quad (x,z)\,T\,(x',z') = \left(x \operatorname{Re}(z') + x' \operatorname{Re}(z),\ zz'\right)$$
+          $\forall \left((x, z), (x', z')\right) \in \left(\mathbb{R} \times \mathbb{C}\right)^2$ ; $(x, z)\, T\, (x', z') = \left(x \operatorname{Re}(z') + x' \operatorname{Re}(z),\ zz'\right)$
 
           ( $\operatorname{Re}(z)$ désigne la partie réelle du nombre complexe $z$ )
 
@@ -1896,7 +1877,7 @@ entries:
             note: "T est commutative sur R×C."
       - id: q3-b
         stem: |-
-          **(0,25 pt)** Vérifier que $(0,1)$ est l'élément neutre de $T$ dans $\mathbb{R}\times\mathbb{C}$
+          **(0,25 pt)** Vérifier que $(0, 1)$ est l'élément neutre de $T$ dans $\mathbb{R} \times \mathbb{C}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Le neutre est donné : il n'y a rien à chercher, seulement à **vérifier**. Par définition (chapitre 3), $e$ est neutre si $u\,T\,e = e\,T\,u = u$ pour tout $u$. Ici $e = (0,1)$, c'est-à-dire le couple dont la première composante est le réel $0$ et la seconde le complexe $1$.
 
@@ -1920,7 +1901,7 @@ entries:
             note: "Les deux égalités de la définition du neutre sont satisfaites."
       - id: q3-c
         stem: |-
-          **(0,5 pt)** Vérifier que $\forall x \in \mathbb{R}$, $(1,i)\,T\,(x,-i) = (0,1)$ ; en déduire que $T$ est non associative dans $\mathbb{R}\times\mathbb{C}$
+          **(0,5 pt)** Vérifier que $\forall x \in \mathbb{R}$, $(1, i)\, T\, (x, -i) = (0, 1)$ ; en déduire que $T$ est non associative dans $\mathbb{R} \times \mathbb{C}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La vérification est un calcul de trois lignes ; c'est la déduction qui porte la question. L'égalité annoncée dit que $(1,i)$ possède une **infinité** de symétriques pour $T$ — un pour chaque réel $x$. Or le chapitre 3 démontre que, lorsqu'une loi est associative et possède un neutre, le symétrique d'un élément est **unique**. Une infinité de symétriques est donc incompatible avec l'associativité : c'est la contraposée de ce théorème qui conclut.
 
@@ -1945,15 +1926,14 @@ entries:
           - math: 'u\,T\,(v\,T\,w) = u\,T\,(0,1) = (0,-i) \ \neq \ (1,-i)'
             note: "Second parenthésage : résultat différent. T n'est pas associative dans R×C."
       - id: q4-a
-        part: "$G$, l'homomorphisme $\\psi$, et le groupe $\\left(G-\\{(0,0)\\},T\\right)$"
         stem: |-
-          Soit $G = \left\{ \left(\operatorname{Im}(z),\ z\right)\ /\ z \in \mathbb{C} \right\}$
+          Soit $G = \left\{ \left(\operatorname{Im}(z),\ z\right) \ /\ z \in \mathbb{C} \right\}$
 
           ( $\operatorname{Im}(z)$ désigne la partie imaginaire du nombre complexe $z$ )
 
-          **(0,25 pt)** Montrer que $G$ est un sous-groupe de $\left(\mathbb{R}\times\mathbb{C},\ast\right)$
+          **(0,25 pt)** Montrer que $G$ est un sous-groupe de $\left(\mathbb{R} \times \mathbb{C}, \ast\right)$
 
-          *(On remarque que $\left(-\operatorname{Im}(z),\ -z\right)$ est le symétrique de $\left(\operatorname{Im}(z),\ z\right)$ pour la loi $\ast$)*
+          (On remarque que $\left(-\operatorname{Im}(z), -z\right)$ est le symétrique de $\left(\operatorname{Im}(z), z\right)$ pour la loi $\ast$ )
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Même geste qu'à la question 1, un étage plus haut : $G$ est décrit par une **forme** — les couples dont la première composante est la partie imaginaire de la seconde — et le critère à trois conditions du chapitre « Sous-groupe » s'applique tel quel, dans le groupe $\left(\mathbb{R}\times\mathbb{C},\ast\right)$ établi à la question 2-b. L'associativité et la commutativité de $\ast$ sont héritées : rien à écrire pour elles.
 
@@ -1983,9 +1963,9 @@ entries:
             note: "Associativité et commutativité de ∗ héritées : rien à revérifier."
       - id: q4-b
         stem: |-
-          **(0,25 pt)** Soit $\psi$ l'application définie de $\mathbb{C}^*$ vers $\mathbb{R}\times\mathbb{C}$ par : $\forall z \in \mathbb{C}^*$ ; $\psi(z) = \left(\operatorname{Im}(z),\ z\right)$
+          **(0,25 pt)** Soit $\psi$ l'application définie de $\mathbb{C}^*$ vers $\mathbb{R} \times \mathbb{C}$ par : $\forall z \in \mathbb{C}^*$ ; $\psi(z) = \left(\operatorname{Im}(z),\ z\right)$
 
-          Montrer que $\psi$ est un homomorphisme de $\left(\mathbb{C}^*,\times\right)$ vers $\left(\mathbb{R}\times\mathbb{C},T\right)$
+          Montrer que $\psi$ est un homomorphisme de $\left(\mathbb{C}^*, \times\right)$ vers $\left(\mathbb{R} \times \mathbb{C}, T\right)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une égalité de morphisme, mais entre deux lois qui n'ont rien de commun d'apparence : à gauche le produit de deux complexes, à droite la loi $T$, avec ses parties réelles croisées. Il faut donc montrer $\psi(z\,z') = \psi(z)\,T\,\psi(z')$. On calcule le membre de droite avec la définition de $T$, et on voit ce que doit valoir sa première composante pour que l'égalité tienne — ce sera le cœur du calcul.
 
@@ -2034,9 +2014,8 @@ entries:
           - math: '\text{neutre} = \psi(1) = (0,1), \qquad \text{symétrique de} \ \psi(z) \ \text{est} \ \psi\!\left(\tfrac{1}{z}\right)'
             note: "Le neutre coïncide avec celui trouvé en q3-b."
       - id: q5
-        part: "$(G,\\ast,T)$ est un corps commutatif"
         stem: |-
-          **(0,5 pt)** Montrer que $\left(G,\ast,T\right)$ est un corps commutatif.
+          **(0,5 pt)** Montrer que $\left(G, \ast, T\right)$ est un corps commutatif.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux routes mènent au but, et il vaut la peine de voir pourquoi la seconde est la bonne. La première consiste à recocher un à un, sur $G$, tous les axiomes du chapitre 9 : $(G,\ast)$ groupe commutatif, $T$ interne, associative et commutative sur $G$, un neutre pour $T$ distinct du zéro, tout élément non nul inversible pour $T$, et la distributivité de $T$ sur $\ast$. C'est faisable — presque tout est déjà démontré — mais c'est long. La seconde route est celle du chapitre 10, dans le prolongement de la question 4-c : construire un isomorphisme qui transporte **les deux lois à la fois**, depuis un corps déjà connu.
 
@@ -2065,7 +2044,7 @@ entries:
 
   # ── bk-2025-n-x4 — 2025 N, Exercice 4 : E=I+xA dans M3(R), groupe pour ×, loi T, corps commutatif via un isomorphisme ──
   - id: bk-2025-n-x4
-    title: "Ensemble de matrices E=I+xA, groupe pour ×, loi T et corps commutatif via un isomorphisme"
+    title: "Matrices M(x) = I + xA et loi T"
     source:
       year: 2025
       session: normale
@@ -2094,16 +2073,13 @@ entries:
         et avec ×, un fait vérifié directement dans le reasoning de q9, pas
         fourni comme sous-question séparée par l'énoncé).
     intro: |-
-      **Structures algébriques (examen national, session normale 2025, Sciences Mathématiques).**
-
       On rappelle que $(M_3(\mathbb{R}),+,\times)$ est un anneau unitaire et non commutatif de zéro la matrice $O = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ et d'unité la matrice $I = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$, et que $(M_3(\mathbb{R}),+,\cdot)$ est un espace vectoriel réel.
 
       Soient la matrice $A = \begin{pmatrix} -1 & -1 & 0 \\ -1 & -1 & 0 \\ -1 & 1 & -2 \end{pmatrix}$ et l'ensemble $E = \left\{ M(x) = I + xA\ /\ x \in \mathbb{R} \right\}$.
-
-      L'exercice enchaîne d'abord un groupe multiplicatif obtenu en retirant un seul élément de $E$ (chapitre 4, avec une stabilité conditionnelle que les sujets 2019 et 2022 n'avaient pas), puis une seconde loi $T$ sur $E$ tout entier avec un isomorphisme depuis $(\mathbb{R},+)$ (chapitre 10), pour terminer sur un corps commutatif (chapitre 9) où $T$ joue le rôle de $+$.
+    note_maison: |-
+      L'exercice enchaîne un groupe multiplicatif obtenu en retirant un seul élément de $E$ (chapitre 4), puis une seconde loi $T$ sur $E$ tout entier, avec une application depuis $(\mathbb{R},+)$ (chapitre 10), pour terminer sur un corps commutatif (chapitre 9) où $T$ joue le rôle de $+$.
     questions:
       - id: q1
-        part: "Le carré de $A$, et le produit $M(x)\\times M(y)$"
         stem: |-
           **(0,25 pt)** Vérifier que : $A^2 = -2A$
         reasoning: |-
@@ -2134,7 +2110,6 @@ entries:
           - math: 'M(x)\times M(y) = M(x+y-2xy)'
             note: "Le résultat a exactement la forme M(·) annoncée."
       - id: q3
-        part: "Un élément de $E$ qui n'est pas inversible"
         stem: |-
           **(0,25 pt)** Calculer $M\!\left(\dfrac{1}{2}\right) \times \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}$
         reasoning: |-
@@ -2161,7 +2136,6 @@ entries:
           - math: 'M\!\left(\dfrac12\right) \ \text{ne constitue pas un élément inversible de} \ (M_3(\mathbb{R}),\times)'
             note: "Il existe une matrice non nulle N annulée par multiplication : M(1/2) n'est pas inversible."
       - id: q5
-        part: "$E-\\{M(1/2)\\}$ : un groupe commutatif pour $\\times$"
         stem: |-
           **(0,25 pt)** Montrer que : $E - \left\{ M\!\left(\dfrac{1}{2}\right) \right\}$ est stable pour la multiplication dans $M_3(\mathbb{R})$
 
@@ -2198,7 +2172,6 @@ entries:
           - math: '\left(E-\left\{M\!\left(\dfrac12\right)\right\},\times\right) \ \text{est un groupe commutatif}'
             note: "Les quatre axiomes sont vérifiés."
       - id: q7
-        part: "La loi $T$ et un isomorphisme depuis $(\\mathbb{R},+)$"
         stem: |-
           On munit $E$ de la loi de composition interne $T$ définie par :
 
@@ -2239,7 +2212,6 @@ entries:
           - math: '(E,T) \ \text{est un groupe commutatif}, \qquad \text{neutre} \ \varphi(0) = M\!\left(\dfrac12\right)'
             note: "La structure se transporte ; le neutre de T est exactement M(1/2)."
       - id: q9
-        part: "$(E,T,\\times)$ est un corps commutatif"
         stem: |-
           **(0,5 pt)** Montrer que $(E,T,\times)$ est un corps commutatif.
         reasoning: |-
@@ -2260,7 +2232,7 @@ entries:
 
   # ── bk-2017-n-x1 — 2017 N, Exercice 1 : matrices 3×3, loi T via pivot A, homomorphisme depuis (C*,×), corps commutatif ──
   - id: bk-2017-n-x1
-    title: "Matrices 3×3, loi T par matrice pivot, homomorphisme depuis (ℂ*,×) et corps commutatif"
+    title: "Matrices M(a, b) et loi T construite avec la matrice A"
     source:
       year: 2017
       session: normale
@@ -2284,16 +2256,15 @@ entries:
         marginal 0,5/0,5/0,75/0,75/0,5/0,5 sommant à 3,5 pts,
         agent-vérificateur-adversarial, 2026-08-06).
     intro: |-
-      **Structures algébriques (examen national Sciences Mathématiques, session normale 2017).**
+      On rappelle que $(M_3(\mathbb{R}),+,\times)$ est un anneau unitaire de zéro la matrice nulle $O = \begin{pmatrix}0&0&0\\0&0&0\\0&0&0\end{pmatrix}$ et d'unité la matrice $I = \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}$ et que $(\mathbb{C},+,\times)$ est un corps commutatif.
 
-      On rappelle que $(M_3(\mathbb{R}),+,\times)$ est un anneau unitaire de zéro la matrice nulle $O = \begin{pmatrix}0&0&0\\0&0&0\\0&0&0\end{pmatrix}$ et d'unité la matrice $I = \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}$, et que $(\mathbb{C},+,\times)$ est un corps commutatif.
+      On pose $A = \begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}$ et pour tout $(a,b)$ de $\mathbb{R}^2$, $M(a,b) = \begin{pmatrix}a&b&-b\\0&0&0\\b&-a&a\end{pmatrix}$
 
-      On pose $A = \begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}$ et, pour tout $(a,b)$ de $\mathbb{R}^2$, $M(a,b) = \begin{pmatrix}a&b&-b\\0&0&0\\b&-a&a\end{pmatrix}$. On considère $E = \{M(a,b)\ /\ (a,b) \in \mathbb{R}^2\}$.
-
-      L'exercice construit une loi $T$ sur $M_3(\mathbb{R})$ via la matrice pivot $A$ ($M_1\,T\,M_2 = M_1\times A\times M_2$), montre qu'elle imite exactement le produit complexe sur $E$, puis transporte, via un homomorphisme (chapitre 10) depuis $(\mathbb{C}^*,\times)$, toute la structure de corps commutatif de $\mathbb{C}$ vers $(E,+,T)$.
+      On considère l'ensemble $E = \{M(a,b) \ /\ (a,b) \in \mathbb{R}^2\}$
+    note_maison: |-
+      La loi $T$ passe par la matrice pivot $A$ et imite exactement, sur $E$, le produit des nombres complexes. L'homomorphisme $\varphi$ (chapitre 10) transporte ensuite toute la structure de corps commutatif de $\mathbb{C}$ vers $(E,+,T)$.
     questions:
       - id: q1
-        part: "L'ensemble $E$ : sous-groupe additif, puis stabilité de la loi $T$"
         stem: |-
           **(0,5 pt)** Montrer que $E$ est un sous-groupe du groupe $(M_3(\mathbb{R}),+)$
         reasoning: |-
@@ -2311,7 +2282,9 @@ entries:
             note: "Les quatre axiomes sont vérifiés dans E."
       - id: q2
         stem: |-
-          On définit dans $M_3(\mathbb{R})$ la loi de composition interne $T$ par : $\forall(a,b,c,d)\in\mathbb{R}^4$ ; $M(a,b)\,T\,M(c,d) = M(a,b)\times A\times M(c,d)$. **(0,5 pt)** Vérifier que $E$ est stable dans $(M_3(\mathbb{R}),T)$
+          **(0,5 pt)** On définit dans $M_3(\mathbb{R})$ la loi de composition interne $T$ par : $\forall(a,b,c,d)\in\mathbb{R}^4$ ; $M(a,b)\,T\,M(c,d) = M(a,b)\times A\times M(c,d)$
+
+          Vérifier que $E$ est stable dans $(M_3(\mathbb{R}),T)$
         reasoning: |-
           La stabilité se vérifie par un calcul matriciel direct, en deux temps : d'abord $M(a,b)\times A$, puis ce résultat multiplié par $M(c,d)$. Le pivot $A$ n'est pas choisi au hasard — il est construit précisément pour que ce produit retombe, au bout du calcul, exactement sur la forme $M(\cdot,\cdot)$, et avec les coefficients du produit complexe $(a+ib)(c+id) = (ac-bd) + i(ad+bc)$ : ce n'est pas une coïncidence, c'est tout le sens de l'exercice, qui se révèle à la question 3.
         steps:
@@ -2322,9 +2295,10 @@ entries:
           - math: 'M(a,b)\,T\,M(c,d) = M(ac-bd,\ ad+bc) \in E'
             note: "Les coefficients sont ceux du produit complexe (a+ib)(c+id) : E est stable pour T."
       - id: q3
-        part: "Un homomorphisme $\\varphi$ depuis $(\\mathbb{C}^*,\\times)$"
         stem: |-
-          Soit $\varphi$ l'application de $\mathbb{C}^*$ dans $E$ qui à tout nombre complexe non nul $a+ib$ (où $(a,b)\in\mathbb{R}^2$) fait correspondre la matrice $M(a,b)$ de $E$. **(0,75 pt)** Vérifier que $\varphi$ est un homomorphisme de $(\mathbb{C}^*,\times)$ vers $(E,T)$ et que $\varphi(\mathbb{C}^*) = E^*$ où $E^* = E\setminus\{M(0,0)\}$
+          Soit $\varphi$ l'application de $\mathbb{C}^*$ dans $E$ qui à tout nombre complexe non nul $a+ib$ (où $(a,b)\in\mathbb{R}^2$) fait correspondre la matrice $M(a,b)$ de $E$
+
+          **(0,75 pt)** Vérifier que $\varphi$ est un homomorphisme de $(\mathbb{C}^*,\times)$ vers $(E,T)$ et que $\varphi(\mathbb{C}^*) = E^*$ où $E^* = E\setminus\{M(0,0)\}$
         reasoning: |-
           Le geste-pont du chapitre 10 : deux choses à établir. D'abord, que $\varphi$ transforme $\times$ en $T$ — c'est immédiat maintenant, la question 2 vient exactement de le calculer : pour $z_1=a+ib$ et $z_2=c+id$, $z_1z_2=(ac-bd)+i(ad+bc)$, donc $\varphi(z_1z_2)=M(ac-bd,ad+bc)$, qui est très exactement le résultat trouvé pour $\varphi(z_1)\,T\,\varphi(z_2)=M(a,b)\,T\,M(c,d)$ à la question 2. C'est le pivot $A$ qui fait coïncider les deux calculs.
 
@@ -2353,7 +2327,6 @@ entries:
           - math: '(E^*,T)\ \text{est un groupe commutatif}, \qquad J = \varphi(1) = M(1,0)'
             note: "Le neutre J est l'image du neutre 1 de C* par phi."
       - id: q5
-        part: "Distributivité de $T$, et $(E,+,T)$ corps commutatif"
         stem: |-
           **(0,5 pt)** Montrer que la loi de composition interne « $T$ » est distributive par rapport à la loi de composition interne « $+$ » dans $E$
         reasoning: |-
