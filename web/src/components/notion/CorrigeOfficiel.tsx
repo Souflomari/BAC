@@ -6,9 +6,6 @@
 import type { ComponentType, ReactNode } from "react";
 import { EnonceAvecFigures } from "./EnonceAvecFigures";
 
-/** La remise à zéro du site retire puces et numéros ; une correction par étapes en a besoin. */
-export const LISTES_VISIBLES = "[&_ol]:list-decimal [&_ul]:list-disc";
-
 export function CorrigeOfficiel({
   md,
   figures,
@@ -24,7 +21,7 @@ export function CorrigeOfficiel({
       <p className="mb-2 text-caption font-semibold uppercase tracking-eyebrow text-secondary">
         Éléments de réponse officiels
       </p>
-      <EnonceAvecFigures md={md} figures={figures} Md={Md} className={LISTES_VISIBLES} />
+      <EnonceAvecFigures md={md} figures={figures} Md={Md} />
     </div>
   );
 }

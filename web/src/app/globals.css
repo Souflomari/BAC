@@ -539,6 +539,12 @@ body {
   margin-bottom: 1.25em;
 }
 
+/* La remise à zéro de Tailwind retire puces et numéros : une liste écrite en Markdown les garde (22 décembre 2026 :
+   741 puces et 151 numéros des cours ne se voyaient pas). Une liste d'interface porte une classe ou role="list". */
+.prose-lesson ul:not([class], [role]) { list-style: disc; }
+.prose-lesson ol:not([class], [role]) { list-style: decimal; }
+.prose-lesson li::marker { color: var(--color-text-secondary, currentColor); font-variant-numeric: tabular-nums; }
+
 .prose-lesson li {
   margin-bottom: 0.375em;
 }
