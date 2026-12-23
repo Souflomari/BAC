@@ -15,6 +15,7 @@
  * fiches de mots : genie-genetique-mots.js. Aucune lettre de séquence n'est tapée dans un texte.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./genie-genetique-autrement";
 import {
   SITES, bouts, apparie, decrit, FRAG_A, SITE_A, bas, decale, siteGaucheDroite, BRIN_SAVOIR, compl, ETAPES, ETAPES_LONGUES, suite,
   encadre, siteDansCodante, nbSites, enzymesQuiEncadrent, enzymesQuiCoupent, CARTE, poussent, LOTS, INSULINES, nbMot, deNb, nbOuAucun, nbMorceaux, nbSitesPlasmide,
@@ -517,7 +518,7 @@ export function monterPilote(root) {
     root.addEventListener("click", surMot);
 
     return {
-      BEATS, STEPS, CTL, mots,
+      BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
       reset() { S.siteOk = false; S.siteKo = new Set(); S.schema = 0; S.schemaKo = new Set(); },
       plain: (s) => s.replace(/(\d)′/g, "$1 prime").replace(/n° /g, "numéro ").replace(/\b[ACGTU]{2,}\b/g, (m) => m.split("").join(" ")).replace(/→/g, ", "),
       demonter() { root.removeEventListener("click", surMot); root.removeEventListener("click", surSaut); },

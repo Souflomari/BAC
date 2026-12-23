@@ -15,6 +15,7 @@
  * n'est tapée à la main : elle sort d'un calcul de mitose-adn-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./mitose-adn-autrement";
 import {
   fr, N2, N, etatMitose, ADN_G1, ADN_S, ADN_G2, ADN_FILLE, CHROMATIDES_G2, CHROMATIDES_G1, BAC_N2, BAC_N, UA_G1, UA_G2, HC_P32_CULOT,
   SEQ6, compl, mot, FAUSSE, fracTxt, partHybrideTxt, partLegereTxt, outilsScene,
@@ -493,7 +494,7 @@ const surClicL = (e) => { const b = e.target.closest && e.target.closest("[data-
 const surToucheL = () => setTimeout(majSaut, 0);
 root.addEventListener("click", surClicL); window.addEventListener("keydown", surToucheL);
 
-return { BEATS, STEPS, CTL, mots, reset() { resetS(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
   plain: (s) => s.replace(/\bq\b/g, " q ").replace(/\b2n\b/g, "2 n").replace(/⁄/g, " sur "),
   demonter() { root.removeEventListener("click", surClicL); window.removeEventListener("keydown", surToucheL); } };
 });

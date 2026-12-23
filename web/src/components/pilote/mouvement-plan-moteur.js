@@ -662,7 +662,7 @@ return monterLecon(root, (ctx) => {
   root.addEventListener("click", surSaut);
 
   return {
-    BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
+    BEATS, STEPS, CTL, mots, autrement: Object.fromEntries(Object.entries(AUTREMENT).map(([k, t]) => [k, ix(t)])),
     reset() { S.tirA = false; S.tirV = false; S.tirVu = new Set(); },
     plain: (s) => s.replace(/⃗/g, "").replace(/τ/g, " tau ").replace(/→/g, " vers ").replace(/m·s⁻²/g, " mètres par seconde carrée ").replace(/m·s⁻¹/g, " mètres par seconde "),
     demonter() { root.removeEventListener("click", surSaut); },

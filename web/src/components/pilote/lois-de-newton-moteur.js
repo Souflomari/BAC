@@ -759,7 +759,7 @@ return monterLecon(root, (ctx) => {
   };
 
   return {
-    BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
+    BEATS, STEPS, CTL, mots, autrement: Object.fromEntries(Object.entries(AUTREMENT).map(([k, t]) => [k, ix(t)])),
     reset() { S.fmF = false; S.fmM = false; },
     plain: (s) => s.replace(/⃗/g, "").replace(/τ/g, " tau ").replace(/→/g, " vers ").replace(/m·s⁻²/g, " mètres par seconde carrée ").replace(/m·s⁻¹/g, " mètres par seconde "),
     demonter() {},
