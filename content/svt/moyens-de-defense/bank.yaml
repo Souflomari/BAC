@@ -417,3 +417,149 @@ entries:
           Sans la cellule, le virus ne peut plus se multiplier.
 
           **Le piège :** échanger les deux molécules. **Per**forine **per**ce ; le granzyme entre et déclenche la mort.
+
+  # 2022 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2022-rattrapage-filiere-svt.md.
+  - id: bk-2022-r-x4
+    title: "Le syndrome de Di George : des lymphocytes B sans l'aide des T"
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session de rattrapage, filière SVT, code RS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/element/138543) ; corrigé RR 32F, page 4 sur 4
+        (https://www.alloschool.com/element/138544). Barème : 0,5 + 0,5 + 0,5 + 0,5 + 1 = 3. L'énoncé imprime « (0, 5 pt) »,
+        avec une espace. Coquilles gardées : « lymphocytes T circulant », « document 1qui », « Lot4 », « préalablement
+        activées » ; dans le corrigé, « en/ interleukines », « survenu des infections ». Document 3 : points aux
+        coordonnées vectorielles du PDF.
+    intro: |-
+      Le syndrome de **Di George** est un déficit immunitaire, provoqué par un développement anormal du thymus. Ce déficit immunitaire est caractérisé par la survenue d'infections récurrentes et sévères, bactériennes et virales. Des analyses réalisées chez certains patients souffrant de ce déficit montrent une absence complète de lymphocytes T circulant, un taux normal de lymphocytes B et une concentration faible en anticorps sériques. Afin d'expliquer la faible quantité d'anticorps malgré la présence des lymphocytes B et la survenue des infections chez les personnes atteintes de ce déficit, on présente les données suivantes :
+
+      **Donnée 1** : Des lymphocytes B et T, prélevés chez des souris normales, sont placés dans un milieu de culture puis injectés à 3 lots de souris selon les conditions expérimentales présentées dans le document 1qui présente aussi les résultats obtenus. Le lot 4 est un lot témoin.
+
+      [[figure:2022-r-x4-document-1]]
+
+      **NB :** Dans cette expérience, les GRM (globules rouges de mouton) jouent le rôle d'un antigène. L'agglutination indique le déroulement d'une réponse immunitaire.
+    questions:
+      - id: 1-a
+        stem: |-
+          **1- a.** A partir des données du document 1, **montrez** que la réponse immunitaire nécessite une coopération cellulaire. **(0,5 pt)**
+        corrige_officiel: |-
+          **a.** L'apparition d'une réponse immunitaire nécessite des lymphocytes B et T (lot 3) **0,5**
+        reasoning: |-
+          L'irradiation a détruit tous les lymphocytes des lots 1, 2 et 3. Ces souris n'ont donc **que** les lymphocytes qu'on leur injecte. C'est ce qui rend l'expérience lisible.
+
+          | Lot | Lymphocytes présents | Agglutination |
+          |:-:|---|:-:|
+          | 1 | B seuls | non |
+          | 2 | T seuls | non |
+          | 3 | B **et** T | **oui** |
+          | 4 (témoin) | B et T, les siens | oui |
+
+          Les B seuls ne suffisent pas. Les T seuls non plus. Il faut les **deux** ensemble : ils **coopèrent**.
+
+          **Ce qu'on écrit :** « Dans les lots 1 et 2, avec un seul type de lymphocytes, il n'y a pas d'agglutination. Dans le lot 3, avec les B et les T, il y en a une. La réponse immunitaire demande donc une coopération entre B et T. »
+
+          **L'oubli fréquent :** citer seulement le lot 3. Seul, il ne prouve pas que les deux sont nécessaires. Ce sont les lots 1 et 2 qui le montrent.
+      - id: 1-b
+        stem: |-
+          **b. Déduisez** la nature de la réponse immunitaire mise en évidence. **Justifiez** votre réponse. **(0,5 pt)**
+        corrige_officiel: |-
+          **b.** Réponse immunitaire spécifique à médiation humorale **0,25**
+
+          **Justification :** intervention des anticorps (présents dans le sérum) **0,25**
+        reasoning: |-
+          Regarde ce qu'on met dans le test : une goutte de **sérum**, pas des cellules.
+
+          - Le sérum est le liquide du sang : il n'y a pas de cellules dedans.
+          - Il colle pourtant les GRM entre eux : c'est l'**agglutination**.
+          - Ce qui colle des antigènes entre eux, ce sont les **anticorps**.
+
+          Une réponse qui agit par des anticorps est à médiation **humorale**. Elle est **spécifique** : ces anticorps visent un antigène précis, ici les GRM.
+
+          **Le piège :** répondre « à médiation cellulaire » parce qu'il y a des lymphocytes T. Ici, les T **aident** les B. Ce qui agit à la fin, ce sont les anticorps.
+      - id: "2"
+        points: 0.5
+        stem: |-
+          **Donnée 2 :** à partir d'un prélèvement sanguin réalisé chez un individu sain, on prépare par centrifugation un mélange enrichi en lymphocytes T. Ces cellules sont mises en culture en présence d'une substance, la PHA, qui joue le rôle d'antigène. Le sérum surnageant (sérum S) de cette culture est prélevé puis introduit dans des milieux de cultures de lymphocytes T ou B préalablement activées et qui ne se divisaient pas avant l'introduction du sérum S. Le document 2 présente les conditions expérimentales et les résultats obtenus.
+
+          [[figure:2022-r-x4-document-2]]
+
+          | | Milieu 1 | Milieu 2 | Milieu 3 | Milieu 4 |
+          |:-:|:-:|:-:|:-:|:-:|
+          | **Ajout de sérum S** | Non | Oui | Oui | Non |
+          | **Culture de :** | Lymphocytes T | Lymphocytes T | Lymphocytes B | Lymphocytes B |
+          | **Résultat** | Pas de prolifération | Prolifération cellulaire | Prolifération cellulaire | Pas de prolifération |
+
+          **Remarque :** le surnageant contient des substances appelées interleukines.
+
+          **Document 2**
+
+          **2.** A partir des données du document 2, **montrez** comment se déroule la coopération cellulaire au cours de la réponse immunitaire. **Justifiez** votre réponse. **(0, 5 pt)**
+        corrige_officiel: |-
+          - La coopération est induite par des substances contenues dans le surnageant appelées interleukines **0,25**
+          - **justification :** la prolifération cellulaire ne se déroule qu'en présence de sérum contenant des interleukines qui provient du milieu de culture des lymphocytes T **0, 25**
+        reasoning: |-
+          (« Prolifération » : les cellules se multiplient. « Surnageant » : le liquide au-dessus des cellules.)
+
+          Compare deux milieux qui ne diffèrent que par **une** chose, le sérum S.
+
+          - **Lymphocytes T** : sans sérum S (milieu 1), rien ; avec (milieu 2), ils se multiplient.
+          - **Lymphocytes B** : sans sérum S (milieu 4), rien ; avec (milieu 3), ils se multiplient.
+
+          C'est donc le sérum S qui déclenche la multiplication. Il ne contient pas les cellules, seulement ce qu'elles ont libéré : des **interleukines**. Et il vient d'une culture de lymphocytes **T**.
+
+          **Ce qu'on en déduit.** Les T n'ont pas besoin de toucher les B pour les aider. Ils leur envoient un **message chimique**, les interleukines.
+
+          **L'oubli fréquent :** dire **qui** fabrique les interleukines. Sans « lymphocytes T » dans ta phrase, il n'y a pas de coopération : on ne sait pas qui aide qui.
+      - id: 3-a
+        stem: |-
+          **Donnée 3 :** Pour étudier le rôle des interleukines (substances secrétées par les lymphocytes T matures) dans la différenciation des lymphocytes B en plasmocytes, on met dans des milieux de culture des lymphocytes B avec des concentrations croissantes d'interleukines. Les lymphocytes B sont préalablement activés par contact avec un antigène. Le graphique du document 3 présente les résultats obtenus.
+
+          [[figure:2022-r-x4-document-3]]
+
+          **3- a.** En vous basant sur le graphique du document 3, **montrez** la relation entre la concentration des interleukines et la différenciation des lymphocytes B. **(0,5 pt)**
+        corrige_officiel: |-
+          **L'effet de la concentration des interleukines sur la différenciation des lymphocytes B :**
+
+          - Concentration en interleukines entre 0 et 10 UI.L⁻¹ (accepter 10² UI.L⁻¹) : le nombre de plasmocytes reste constant à une valeur minimale → pas de différenciation des lymphocytes B en plasmocytes **0,25**
+          - Concentration en/ interleukines est supérieure à 10² UI/L → différenciation des lymphocytes B en plasmocytes → augmentation progressive du nombre des plasmocytes **0,25**
+        reasoning: |-
+          **Un mot d'abord.** Se différencier, c'est se spécialiser : le lymphocyte B devient un **plasmocyte**, une usine à anticorps. Compter les plasmocytes, c'est donc mesurer la différenciation.
+
+          **Lire.** Coupe la courbe en deux morceaux.
+
+          - **De 0 à 10² UI/L** : presque plate, tout en bas. Il y a environ 50 plasmocytes, puis 100, pour 10 000 lymphocytes B. Il n'y a presque pas de différenciation.
+          - **Au-delà de 10² UI/L** : elle monte fort. Elle atteint environ 700 un peu avant 10³, puis environ 1000 vers 10⁴.
+
+          **Conclure.** Quand la concentration en interleukines dépasse 10² UI/L, plus il y en a, plus les lymphocytes B se différencient en plasmocytes.
+
+          **Le piège :** l'axe du bas. Chaque trait multiplie par **10** : 10, 100, 1000, 10 000. Ce n'est pas une règle ordinaire.
+      - id: 3-b
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          **b.** Sachant que les plasmocytes sont les cellules responsables de la production des anticorps, **expliquez** la survenue des infections virales et bactériennes, chez les personnes atteintes par le syndrome de Di George. **(1 pt)**
+        corrige_officiel: |-
+          Les personnes atteintes de la maladie de Di George ont un thymus anormal et non fonctionnel → pas de maturation des lymphocytes T et pas de libération des interleukines → Pas de différenciation des lymphocytes B en plasmocytes → faible concentration d'anticorps et survenu des infections virales et bactériennes.
+        reasoning: |-
+          C'est la question bilan. Tout est dans l'exercice : mets les morceaux dans l'ordre.
+
+          | Maillon | Où on le trouve |
+          |---|---|
+          | Le **thymus** est anormal | l'énoncé |
+          | Donc pas de **lymphocytes T** mûrs | l'énoncé ; le thymus est l'endroit où ils mûrissent |
+          | Donc pas d'**interleukines** | les données 2 et 3 : ce sont les T qui les libèrent |
+          | Donc les **B** ne deviennent pas des **plasmocytes** | le document 3 |
+          | Donc très peu d'**anticorps** | l'énoncé et la question |
+          | Donc des **infections** | la conclusion |
+
+          Écris cette chaîne avec des « donc ». Chaque maillon oublié coûte des points.
+
+          **Pour les virus, tu peux ajouter :** sans lymphocytes T, il n'y a pas non plus de lymphocytes T cytotoxiques. Les cellules infectées ne sont pas détruites. Le corrigé ne le demande pas, mais c'est juste.
+
+          **Le piège :** écrire que les malades manquent de lymphocytes B. L'énoncé dit que leur taux est **normal**. Ils sont là, mais personne ne leur donne le signal.

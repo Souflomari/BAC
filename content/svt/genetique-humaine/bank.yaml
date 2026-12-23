@@ -552,3 +552,181 @@ entries:
           **La conclusion.** Une case sur deux donne b//b, un enfant sain. La probabilité est **½**, soit 50 %.
 
           **L'oubli fréquent :** ne pas justifier B//b. Beaucoup écrivent B//B « parce qu'il est malade », et trouvent zéro enfant sain. Regarde toujours les parents.
+
+  # 2022 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2022-rattrapage-filiere-svt.md.
+  - id: bk-2022-r-x2
+    title: "Cheveux roux et albinisme : du gène au caractère"
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 4.5
+    duration_min: 27
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session de rattrapage, filière SVT, code RS 32F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/element/138543) ; corrigé RR 32F, pages 2 et 3 sur 4
+        (https://www.alloschool.com/element/138544). Barème : 1 + 1,5 + 1 + 1 = 4,5. Coquilles gardées : « les mélanocytes
+        qui sont situées », « Acides aminées ». Le document 3 écrit « Sér », le corrigé « Ser ».
+    note_maison: |-
+      À la question 3.a, le corrigé accepte « la maladie touche les femmes et les hommes ». Seul, cet argument ne suffit pas : il élimine le chromosome Y, pas le chromosome X. Une maladie portée par X peut toucher les deux sexes. Écris donc aussi l'autre argument, celui de la fille III₆ et de son père sain.
+    intro: |-
+      Dans le cadre de l'étude de l'expression et de la transmission de l'information génétique chez l'Homme, on présente les données suivantes :
+
+      La mélanine est le pigment responsable de la couleur des cheveux. Elle est produite par les mélanocytes qui sont situées à la base du cheveu à partir de l'acide aminé « Tyrosine ». Il existe deux types de mélanine : l'eumélanine brun noirâtre et la phéomélanine, jaune orangée.
+
+      Les chercheurs ont établi la relation entre la coloration des cheveux et une protéine membranaire MCR1 (un récepteur) des mélanocytes. Ce récepteur est activé par une hormone appelée MSH.
+
+      Le document 1 présente la relation entre l'état de cette protéine (MCR1) et la coloration des cheveux.
+
+      [[figure:2022-r-x2-document-1]]
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** En exploitant les données du document 1, **montrez** la relation : caractère « couleur rousse » des cheveux - protéine. **(1 pt)**
+        corrige_officiel: |-
+          - Le caractère « couleur rousse » est dû au récepteur MCR1 anormal (protéine) ne permettant pas la fixation de l'hormone MSH, ce qui inhibe la formation de l'eumélanine et active la formation de la phéomélanine responsable de la coloration rousse des cheveux.
+        reasoning: |-
+          Compare les deux cellules du document 1, du haut vers le bas. Note chaque différence.
+
+          | | Cheveux bruns | Cheveux roux |
+          |---|---|---|
+          | Protéine MCR1 | normale | anormale |
+          | Hormone MSH | se fixe | ne se fixe pas |
+          | Récepteur | activé ⊕ | pas activé ⊖ |
+          | Pigment formé | eumélanine | phéomélanine |
+
+          Pour répondre, lis la colonne de droite de haut en bas : elle va de la **protéine** au **caractère**.
+
+          « La protéine MCR1 est anormale, **donc** la MSH ne se fixe pas, **donc** le récepteur n'est pas activé, **donc** la cellule fabrique de la phéomélanine et pas d'eumélanine, **donc** les cheveux sont roux. »
+
+          **Le piège :** écrire que la personne rousse n'a pas de mélanine. Elle en a, mais d'un **autre type**. L'absence de mélanine, c'est l'albinisme, plus loin dans l'exercice.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          La synthèse de la protéine MCR1 est contrôlée par un gène qui porte le même nom (MCR1).
+
+          Le document 2 présente deux fragments des brins transcrits de deux allèles MCR1 : l'un sauvage responsable de la couleur brune des cheveux et l'autre muté responsable de la couleur rousse.
+
+          Le document 3 présente un extrait du code génétique.
+
+          [[figure:2022-r-x2-document-2]]
+
+          [[figure:2022-r-x2-document-3]]
+
+          **2.** En vous basant sur les documents 2 et 3, **donnez** les séquences d'ARNm et des acides aminés correspondant à chacun des fragments de l'allèle MCR1 sauvage et muté, puis **expliquez** l'origine génétique de la différence de la coloration des cheveux. **(1,5 pt)**
+        corrige_officiel: |-
+          **L'ARNm et la séquence d'acides aminés :**
+
+          **- Chez le sujet à cheveux bruns :**
+
+          ARNm : UCG UAU CGA AUU CCA UGU AGC
+
+          Séquence d'acides aminés : Ser - Tyr – Arg - Ile - Pro - Cys – Ser **0,25**
+
+          **- Chez le sujet à cheveux roux :**
+
+          ARNm : UCG UAU CGA ACU CCA UGU AGC
+
+          Séquence d'acides aminés : Ser - Tyr – Arg - Thr - Pro - Cys – Ser **0,25**
+
+          **Explication de l'origine génétique de la coloration rousse des cheveux :**
+
+          -Mutation au niveau du 4ème triplet par substitution de A par G au niveau du brin transcrit→ Apparition du codon ACU au lieu du codon AUU → Remplacement de l'acide aminé « Ile » par « Thr » conduisant à la synthèse de la protéine MCR1 anormale → Synthèse de la Phéomélanine responsable de la coloration rousse des cheveux. **1 pt**
+        reasoning: |-
+          **Avant d'écrire, lis le mot « transcrits ».** Le sujet donne le brin **transcrit**. L'ARNm est son **complémentaire** : A donne U, T donne A, G donne C, C donne G.
+
+          **L'ARNm et les acides aminés.** Écris un codon sous chaque triplet, puis cherche-le dans le document 3.
+
+          | Triplet | Sauvage | Codon | | Muté | Codon | |
+          |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+          | 1 | AGC | UCG | Ser | AGC | UCG | Ser |
+          | 2 | ATA | UAU | Tyr | ATA | UAU | Tyr |
+          | 3 | GCT | CGA | Arg | GCT | CGA | Arg |
+          | **4** | **TAA** | **AUU** | **Ile** | **TGA** | **ACU** | **Thr** |
+          | 5 | GGT | CCA | Pro | GGT | CCA | Pro |
+          | 6 | ACA | UGU | Cys | ACA | UGU | Cys |
+          | 7 | TCG | AGC | Ser | TCG | AGC | Ser |
+
+          **Expliquer.** Remonte de l'ADN jusqu'aux cheveux, sans sauter d'étage :
+
+          - **gène** : au triplet 4, A est remplacé par G. C'est une **substitution** ;
+          - **ARNm** : le codon AUU devient ACU ;
+          - **protéine** : Ile est remplacé par Thr, la protéine MCR1 est anormale ;
+          - **caractère** : la cellule fabrique de la phéomélanine, les cheveux sont roux.
+
+          **Le piège :** remplacer seulement T par U, comme pour un brin **non** transcrit. Un signe qui doit t'alerter : la plupart de tes codons ne seraient pas dans le document 3.
+
+          **L'oubli fréquent :** s'arrêter à « Ile devient Thr ». La question demande la couleur des cheveux : va jusqu'au bout.
+      - id: 3-a
+        stem: |-
+          L'albinisme est une maladie héréditaire qui se caractérise par une absence de pigmentation de la peau, des yeux, des poils et des cheveux en raison de l'absence du pigment de la mélanine. Le document 4 présente l'arbre généalogique d'une famille dont certains membres sont atteints d'albinisme.
+
+          [[figure:2022-r-x2-document-4]]
+
+          **3.** En vous basant sur les données du document 4 :
+
+          **a. Déterminez** le mode de transmission de l'albinisme. **Justifiez** votre réponse. **(1 pt)**
+        corrige_officiel: |-
+          **Le mode de transmission de l'albinisme:**
+
+          ● L'allèle responsable de l'albinisme est récessif. **0,25**
+
+          **Justification** : la fille III₆ est albinos et ses parents II₅ et II₆ sont sains **0,25**
+
+          ● Le gène responsable de l'albinisme est porté par un autosome. **0,25**
+
+          **Justification** : **0,25**
+
+          *NB : accepter toute réponse correcte telle que :*
+
+          - Le gène n'est pas porté par le chromosome X car la femme III₆ est albinos et descend d'un père sain.
+          - La maladie touche les femmes et les hommes.
+        reasoning: |-
+          **Dominant ou récessif ?** Cherche des parents **sains** qui ont un enfant **malade**. Ici : II₅ et II₆ sont sains, leur fille III₆ est albinos. Les parents portaient donc l'allèle sans le montrer : il est **récessif**.
+
+          **Sur quel chromosome ?** On élimine, un par un.
+
+          - **Sur Y ?** III₆ est une femme : elle n'a pas de Y. Donc non.
+          - **Sur X ?** Une fille reçoit un X de son père. L'allèle est récessif : pour être albinos, III₆ devrait l'avoir sur ses **deux** X, donc aussi sur celui de son père II₆. Lui n'a qu'un X : il serait albinos. Or il est **sain**. Donc non.
+
+          Ni Y, ni X : le gène est porté par un **autosome**.
+
+          **Le piège :** justifier avec I₁ et II₂, le père et le fils albinos. Cela ne prouve rien sur « récessif » : un caractère dominant donnerait la même image. La preuve est chez III₆.
+      - id: 3-b
+        stem: |-
+          **b. Déterminez** la probabilité pour que le couple (II₅, II₆) donne naissance à un autre enfant albinos. **Justifiez** votre réponse en utilisant l'échiquier de croisement. **(1 pt)**
+
+          **(Utilisez les symboles A et a pour désigner les allèles du gène étudié).**
+        corrige_officiel: |-
+          **La probabilité d'avoir un enfant albinos :**
+
+          | Parents : | II₅ | II₆ |
+          |---|:-:|:-:|
+          | Phénotypes : | [A] | [A] |
+          | Génotypes : **0,25** | A//a | A//a |
+          | Gamètes : **0,25** | ½ A/ et ½ a/ | ½ A/ et ½ a/ |
+
+          Echiquier de croisement : **0,25**
+
+          | Gamètes | ½ A/ | ½ a/ |
+          |:-:|:-:|:-:|
+          | ½ A/ | A//A [A] ¼ | A//a [A] ¼ |
+          | ½ a/ | A//a [A] ¼ | a//a [a] ¼ |
+
+          La probabilité d'avoir un enfant albinos est 1/4 (25 %) **0,25**
+        reasoning: |-
+          **D'abord les génotypes.** L'allèle de l'albinisme est récessif : note-le **a**. L'allèle normal est **A**.
+
+          II₅ et II₆ sont sains : chacun a au moins un A. Leur fille III₆ est albinos, donc a//a : elle a reçu un **a** de chaque parent. Les deux parents sont donc **A//a**.
+
+          **Ensuite les gamètes.** Chaque parent donne A une fois sur deux, et a une fois sur deux.
+
+          **Enfin l'échiquier.** Il a quatre cases de ¼. Une seule donne a//a : la probabilité est **1/4**, soit 25 %.
+
+          **Le piège :** « ils ont déjà un enfant albinos sur trois, donc le prochain sera sain ». Non. À **chaque** naissance, le tirage recommence : la probabilité est encore 1/4.
+
+          **L'oubli fréquent :** la phrase de conclusion. Elle vaut 0,25 point, même si l'échiquier est juste.

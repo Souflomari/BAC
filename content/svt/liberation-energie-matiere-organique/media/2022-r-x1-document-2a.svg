@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, figure 1 : diagramme en barres. Axe vertical : glycogène, en mmol par kg de muscle, gradué 200, 400, 600, 800. Au repos : malade, barre noire un peu au-dessus de la graduation 800 ; sain, barre blanche entre 400 et 600, plus près de 400. Après un exercice physique intense : malade, barre noire à la même hauteur ; sain, barre blanche entre 200 et 400, à mi-hauteur environ.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SVT (RS 32F), exercice 1, document 2, figure 1, page 2.
+    Le sujet imprime une image : barres et traits de l’axe sont posés aux hauteurs mesurées sur elle (500 ppp).
+    Lecture sur les traits 200 à 800 : malade ≈ 840 et 840 ; sain ≈ 460, puis ≈ 285. Le bas de l’axe n’est pas numéroté.
+  -->
+  <text x="84" y="22" fill="var(--figure-ink)" font-size="13" font-weight="600">Glycogène</text>
+  <text x="84" y="39" fill="var(--figure-ink)" font-size="13" font-weight="600">(mmol/Kg de muscle)</text>
+  <path d="M66 264V44" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M66 36L70.5 45L61.5 45z" fill="var(--figure-ink)"/>
+  <path d="M66 264H372" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M59 226.8H66" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="54" y="231.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">200</text>
+  <path d="M59 185.4H66" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="54" y="189.9" fill="var(--figure-ink)" font-size="13" text-anchor="end">400</text>
+  <path d="M59 144H66" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="54" y="148.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">600</text>
+  <path d="M59 102.9H66" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="54" y="107.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">800</text>
+  <rect x="89.9" y="94.9" width="39.4" height="169.1" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="109.6" y="86.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Malade</text>
+  <rect x="146.9" y="173.2" width="33.5" height="90.8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="163.7" y="165.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Sain</text>
+  <rect x="258.8" y="94.9" width="40.9" height="169.1" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="279.3" y="86.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Malade</text>
+  <rect x="315.9" y="208.9" width="31.3" height="55.1" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="331.5" y="200.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Sain</text>
+  <text x="135.1" y="284" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Au repos</text>
+  <text x="303.1" y="284" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Après un exercice</text>
+  <text x="303.1" y="301" fill="var(--figure-ink)" font-size="13" text-anchor="middle">physique intense</text>
+  <text x="210" y="336" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2, Figure 1</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 226" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : schéma des réactions. Le glycogène donne du glucose (réaction a). Le glucose donne du pyruvate (réaction b), avec synthèse de 2 ATP. Le pyruvate donne du lactate (réaction d), ou entre dans le cycle de Krebs et la chaîne respiratoire (réaction c), avec synthèse de 34 ATP.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SVT (RS 32F), exercice 1, document 1, page 2.
+    Les lignes de texte imprimées sous le schéma sont dans l’énoncé.
+  -->
+  <text x="58" y="85" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Glycogène</text>
+  <path d="M102 80L141 80" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M148 80L139 84.5L139 75.5z" fill="var(--figure-ink)"/>
+  <text x="124" y="66" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">(a)</text>
+  <text x="183" y="85" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Glucose</text>
+  <path d="M218 80L295 80" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M302 80L293 84.5L293 75.5z" fill="var(--figure-ink)"/>
+  <text x="259" y="66" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">(b)</text>
+  <path d="M216 106Q258 60 296 100" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M303 108L293.7 104.2L300.5 98.3z" fill="var(--figure-ink)"/>
+  <text x="259" y="118" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Synthèse</text>
+  <text x="259" y="136" fill="var(--figure-ink)" font-size="14" text-anchor="middle">de 2 ATP</text>
+  <text x="341" y="85" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Pyruvate</text>
+  <path d="M378 79L430.1 45.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M436 42L430.8 50.6L426 43z" fill="var(--figure-ink)"/>
+  <text x="398" y="46" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">(d)</text>
+  <text x="444" y="44" fill="var(--figure-ink)" font-size="14">Lactate</text>
+  <path d="M378 79L439.7 108.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M446 112L435.9 112.1L439.9 104z" fill="var(--figure-ink)"/>
+  <text x="402" y="116" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">(c)</text>
+  <rect x="450" y="76" width="166" height="82" rx="12" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <text x="533" y="110" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Cycle de Krebs +</text>
+  <text x="533" y="132" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Chaîne respiratoire</text>
+  <path d="M590 141C612 172 646 196 660 151" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M662 142L664.2 151.8L655.5 149.6z" fill="var(--figure-ink)"/>
+  <text x="668" y="112" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Synthèse</text>
+  <text x="668" y="130" fill="var(--figure-ink)" font-size="14" text-anchor="middle">de 34 ATP</text>
+  <text x="365" y="214" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

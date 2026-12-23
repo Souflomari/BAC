@@ -464,3 +464,176 @@ entries:
           **L'oubli fréquent :** le maillon de la **reproduction**. Entre « elles meurent » et « la fréquence diminue », il faut dire qu'elles transmettent moins leur allèle.
 
           **Le piège :** écrire que les ailes « ont changé » pour s'adapter. Aucune drosophile ne change. C'est la **proportion** des phénotypes qui change.
+
+  # 2022 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2022-rattrapage-filiere-svt.md.
+  - id: bk-2022-r-x3
+    title: "Les souris : deux gènes, puis un grenier et des chats"
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 4.5
+    duration_min: 27
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session de rattrapage, filière SVT, code RS 32F, pages 4 et 5 sur 6
+        (https://www.alloschool.com/element/138543) ; corrigé RR 32F, pages 3 et 4 sur 4
+        (https://www.alloschool.com/element/138544). Barème : 0,75 + 0,5 + 1,25 + 0,75 + 1,25 = 4,5. Coquilles gardées :
+        « à poils gris et uniforme », « aux états unis » ; dans le corrigé, « les souris bruns », « exposés ». Le tableau
+        des captures n'a pas de numéro de document.
+    intro: |-
+      Pour étudier la transmission de deux caractères : la couleur et l'aspect de la coloration des poils chez les souris, on propose les deux croisements suivants :
+
+      **Croisement 1 :** entre des souris à poils gris et uniforme et des souris à poils blancs et panachés. Ce croisement a donné une première génération F1 composée d'individus à poils gris et uniformes.
+    questions:
+      - id: "1"
+        stem: |-
+          **1. Que déduisez-vous** des résultats de ce croisement ? **(0,75 pt)**
+        corrige_officiel: |-
+          **Déduction à partir du premier croisement :**
+
+          - Les parents sont de races pures selon la première loi de Mendel **0,25**
+          - L'allèle responsable de la couleur grise des poils est dominant (G) et celui responsable de la couleur blanche des poils est récessif (g) **0,25**
+          - L'allèle responsable de l'aspect uniforme est dominant (H) et celui responsable de l'aspect panaché est récessif (h) **0,25**
+        reasoning: |-
+          Trois idées, 0,25 point chacune. (« Panaché » veut dire : de plusieurs couleurs, par taches.)
+
+          - **Les parents.** Tous les F1 se ressemblent. D'après la première loi de Mendel, les parents sont de **races pures**.
+          - **La couleur.** Un parent est gris, l'autre blanc, et les F1 sont tous gris. Le gris cache le blanc : **gris est dominant (G)**, blanc est récessif (g).
+          - **L'aspect.** Un parent est uniforme, l'autre panaché, et les F1 sont tous uniformes. **Uniforme est dominant (H)**, panaché est récessif (h).
+
+          Traite chaque caractère **séparément** : c'est plus simple, et cela fait deux des trois idées.
+
+          **L'oubli fréquent :** la phrase sur les races pures.
+      - id: "2"
+        stem: |-
+          **Croisement 2 :** entre des individus de F1 et des souris à poils blancs et panachés. Ce croisement a donné :
+
+          – 69 souris à poils gris et uniformes.
+
+          – 70 souris à poils blancs et uniformes ;
+
+          – 71 souris à poils blancs et panachés.
+
+          – 72 souris à poils gris et panachés.
+
+          **2. Déduisez** si les deux gènes étudiés sont liés ou indépendants ? **Justifiez** votre réponse. **(0,5 pt)**
+        corrige_officiel: |-
+          Les deux gènes sont indépendants.
+
+          **Justification** : le 2ème croisement est un test-cross qui a donné 4 phénotypes différents et avec des pourcentages égaux (ségrégation indépendante des allèles).
+        reasoning: |-
+          **Reconnaître le croisement.** Un F1 est croisé avec une souris qui a les deux caractères **récessifs** (blanc, panaché). C'est un **test-cross**.
+
+          **Calculer.** Total : 69 + 70 + 71 + 72 = **282** souris. Chaque groupe en représente environ un quart :
+
+          | Phénotype | Nombre | Part |
+          |---|:-:|:-:|
+          | gris, uniforme | 69 | 24,5 % |
+          | blanc, uniforme | 70 | 24,8 % |
+          | blanc, panaché | 71 | 25,2 % |
+          | gris, panaché | 72 | 25,5 % |
+
+          **Conclure.** Quatre phénotypes, en parts **égales** : les gènes sont **indépendants**, c'est-à-dire sur deux paires de chromosomes différentes.
+
+          **Et si les gènes étaient liés ?** On verrait beaucoup de phénotypes parentaux et peu de recombinés, ou bien deux phénotypes seulement.
+
+          **L'oubli fréquent :** écrire « quatre phénotypes » sans dire « en parts égales ». Des gènes liés peuvent aussi en donner quatre. C'est l'**égalité** qui prouve.
+      - id: "3"
+        stem: |-
+          **3. Interprétez** les résultats du croisement 2 en utilisant un échiquier de croisement. **(1,25 pt)**
+
+          ***Utilisez les symboles G et g pour désigner les allèles du gène de la couleur des poils, et les symboles H et h pour désigner les allèles du gène de l'aspect de la coloration des poils.***
+        corrige_officiel: |-
+          **Interprétation chromosomique des résultats du deuxième croisement :**
+
+          | Parents : | P | F₁ |
+          |---|:-:|:-:|
+          | **Phénotypes :** | [g ; h] | [G ; H] |
+          | **Génotypes :** **0,25** | g//g h//h | G//g H//h |
+          | **Gamètes :** **0,25** | 100% g/ h/ | G/ H/ ¼ , G/ h/ ¼ , g/ H/ ¼ , g/ h/ ¼ |
+
+          **Echiquier de croisement** **0, 5**
+
+          | Gamètes P \ Gamètes F1 | G/ H/ ¼ | G/ h/ ¼ | g/ H/ ¼ | g/ h/ ¼ |
+          |:-:|:-:|:-:|:-:|:-:|
+          | 100% g/ h/ | G//g H//h [G ; H] ¼ | G//g h//h [G ; h] ¼ | g//g H//h [g ; H] ¼ | g//g h//h [g ; h] ¼ |
+
+          Résultats : [G ; H] ¼ ; [G ; h] ¼ ; [g ; H] ¼ ; [g ; h] ¼ **0,25**
+        reasoning: |-
+          Avance toujours dans le même ordre : phénotypes, génotypes, gamètes, échiquier, résultats.
+
+          **Les génotypes.**
+
+          - La souris blanche et panachée montre deux caractères récessifs : elle est forcément **g//g h//h**.
+          - Le F1 a reçu un chromosome de chaque parent pur : G et H de l'un, g et h de l'autre. Il est **G//g H//h**.
+
+          **Les gamètes.** Les gènes sont indépendants. Prends une lettre dans chaque paire, de toutes les façons possibles : GH, Gh, gH, gh. Cela fait quatre gamètes, **¼ chacun**. La souris blanche n'en donne qu'un : gh.
+
+          **L'échiquier.** Une seule ligne suffit. Le gamète gh ne cache rien : chaque phénotype a la même part que le gamète du F1.
+
+          **Le lien avec l'expérience.** On attend 25 % de chaque. On a trouvé 69, 70, 71 et 72 souris sur 282 : c'est bien cela.
+
+          **Le piège :** écrire GH//gh. Cette écriture est pour des gènes **liés**. Ici, sépare les deux paires : G//g H//h.
+      - id: "4"
+        revoir: svt/genetique-populations
+        stem: |-
+          En avril 1962, dans un grenier (local utilisé pour le stockage des grains) aux états unis, des souris mutantes, au pelage jaune pâle, furent découvertes parmi une population de souris communes au pelage brun. Un scientifique s'intéressa à ce cas, et après avoir fermé le grenier sombre de façon à interdire l'accès aux chats de la ferme, il étudia l'évolution des deux phénotypes (jaune pâle et brun) parmi les souris.
+
+          - En décembre 1962, il réalisa une estimation des proportions des 2 types de souris en les capturant à l'aide de pièges placés dans le grenier (le nombre de souris capturées constitue un échantillon représentatif de la population totale).
+          - En début janvier 1963, il pratiqua une ouverture dans l'un des murs du grenier afin que les chats puissent entrer.
+          - En avril 1963, il réalisa de nouveau une capture des souris survivantes. L'ensemble des données figure dans le tableau suivant.
+
+          | Date de capture des souris | Nombre total de souris capturées | Nombre de souris de phénotype « jaune pâle» |
+          |:-:|:-:|:-:|
+          | **Décembre 1962** | **58** | **27** |
+          | **Avril 1963** | **22** | **0** |
+
+          **4. Comparez** les résultats de cette expérience, que pouvez-**vous en déduire** ? **(0,75 pt)**
+        corrige_officiel: |-
+          - **Comparaison** :
+
+          En décembre 1962, avant la réalisation d'une ouverture dans un mur du grenier, la population capturée était constituée de presque autant de souris au pelage jaune (27 individus) que de souris au pelage brun (31 individus). **0, 25**
+
+          - En avril 1963, après la réalisation d'une ouverture dans un mur du grenier, la population capturée ne contenait que des souris au pelage brun **0, 25**
+          - **Déduction** : prédation des souris à pelage jaune pâle par les chats **0,25**
+        reasoning: |-
+          Le tableau ne donne pas les souris **brunes**. Calcule-les d'abord : total moins jaunes.
+
+          | | Jaunes | Brunes | Part des jaunes |
+          |---|:-:|:-:|:-:|
+          | Décembre 1962 | 27 | 58 − 27 = **31** | ≈ 47 % |
+          | Avril 1963 | 0 | 22 − 0 = **22** | 0 % |
+
+          **Comparer.** En décembre, il y a presque autant de jaunes que de brunes. En avril, il n'y a plus **que** des brunes.
+
+          **Déduire.** Entre les deux dates, une seule chose a changé dans l'expérience : l'ouverture dans le mur, en janvier. Les **chats** sont entrés. Ils ont mangé les souris jaunes.
+
+          **L'oubli fréquent :** ne pas calculer les brunes. Sans ce nombre, tu ne peux pas comparer les deux phénotypes.
+      - id: "5"
+        revoir: svt/genetique-populations
+        stem: |-
+          **5.** En vous basant sur les données de ce tableau, **expliquez** l'évolution des effectifs des deux phénotypes et **déduisez** le facteur responsable de cette variation. **(1,25 pt)**
+        corrige_officiel: |-
+          Dans le grenier sombre :
+
+          - les souris bruns sont moins visibles aux chats et donc sont moins exposés à la prédation d'où la présence d'un nombre important des souris bruns dans la population **0,5**
+          - les souris jaunes sont plus visibles aux chats et donc sont fortement exposés à la prédation d'où la diminution des souris jaunes dans la population **0,5**
+          - Donc le facteur responsable de cette variation est la sélection naturelle : sélection favorable pour les souris brunes et défavorable pour les souris jaunes **0,25**
+        reasoning: |-
+          La clé est un mot de l'énoncé : le grenier est **sombre**. Demande-toi ce que voit un chat dans le noir.
+
+          Écris une chaîne pour **chaque** couleur :
+
+          - **souris jaunes** : claires sur un fond sombre → le chat les voit bien → elles sont mangées → elles disparaissent (27, puis 0) ;
+          - **souris brunes** : sombres sur un fond sombre → le chat les voit mal → elles survivent mieux → il ne reste qu'elles.
+
+          **Déduire.** Le milieu a trié les souris selon leur couleur. Ce facteur est la **sélection naturelle** : favorable aux brunes, défavorable aux jaunes.
+
+          **Un détail du tableau :** les brunes capturées baissent aussi, de 31 à 22. Le corrigé n'en parle pas. Elles survivent **mieux** que les jaunes, mais elles ne sont pas à l'abri. C'est leur **part** qui augmente : de 53 % à 100 %.
+
+          **Le piège :** répondre « les chats » comme facteur. Les chats sont l'agent. Le facteur attendu porte un nom : la sélection naturelle.
+
+          **Autre piège :** écrire que les souris jaunes « sont devenues » brunes. Aucune souris ne change de couleur : les jaunes ont été mangées.
