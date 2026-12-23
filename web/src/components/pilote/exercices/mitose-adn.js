@@ -215,7 +215,7 @@ export const EXERCICES = [
     capacites: CAP(2, 3),
     erreurs: ["réplication placée en mitose", "anaphase avant métaphase", "ordre des phases confondu"],
     gen(h) {
-      const EV = ["la réplication de l’ADN", "la condensation des chromosomes", "l’alignement des chromosomes sur la plaque", "la séparation des chromatides", "le partage de la cellule en deux"];
+      const EV = ["la réplication de l’ADN", "la condensation des chromosomes", "l’alignement des chromosomes", "la séparation des chromatides", "le partage de la cellule en deux"];
       const i = h.int(1, 3), a = EV[i], b = EV[i + 1];
       const quand = [["pendant la phase S", true], ...h.melange(["pendant la prophase", "pendant la métaphase", "pendant l’anaphase", "pendant la télophase"]).slice(0, 2).map((t) => [t, false])];
       const errSuite = (x) => (x === EV[0] ? "réplication placée en mitose" : i === 1 && x === EV[3] ? "anaphase avant métaphase" : "ordre des phases confondu");
