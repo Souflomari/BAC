@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 506" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : en haut, un lymphocyte T cytotoxique avec son noyau, des vésicules et des récepteurs T. En bas, la cellule cible avec son noyau ; sa membrane porte un déterminant antigénique présenté par le CMH de la cellule infectée. Le lymphocyte libère des perforines et de la granzyme. Un pore de perforine traverse la membrane de la cellule cible ; la granzyme y entre et une flèche va vers le noyau. En bas : mort programmée de la cellule cible (apoptose).">
+  <!--
+    Sujet de SVT 2025, session normale, filière SVT (NS 32F), exercice 4, document 4, page 6.
+    Positions relevées sur le scan.
+  -->
+  <path d="M262 162.8C251.6 144.3 255.3 114.7 266.4 88.8C288.6 37 347.8 7.4 410.7 6.7C484.7 7.4 540.2 55.5 540.9 125.8C540.2 203.5 488.4 253.4 395.9 254.6C362.6 254.6 336.7 247.9 317.5 237.5M296.7 221.3C288.6 209.1 283.1 199.8 278.6 191.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M262 153.6C277.5 149.8 284.9 162.8 283.1 172.1C281.9 179.4 279.4 182 276.8 184.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="433.6" cy="89.5" rx="80" ry="73" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <text x="432.2" y="96.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Noyau</text>
+  <path d="M350.8 33.3C336.7 55.5 329.3 114.7 386.6 163.5C381.1 166.5 370 162.8 366.3 159.1C329.3 129.5 314.5 74 331.1 40.7C338.6 31.4 349.6 29.6 350.8 33.3Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M523.5 132.5C510.6 166.5 462.5 196.1 401.4 170.9C395.9 170.2 395.9 177.6 403.3 185C440.3 207.2 506.9 199.8 524.7 140.6Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="299" cy="140.6" rx="21" ry="21" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M0 -13A13 13 0 0 0 0 13z" transform="translate(295.3 142.8) rotate(0)" fill="var(--figure-ink)"/>
+  <path d="M0 -13A13 13 0 0 0 0 13z" transform="translate(303.4 140.6) rotate(140)" fill="var(--figure-ink)"/>
+  <ellipse cx="298.2" cy="127.3" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="299.7" cy="151" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="338.6" cy="197.9" rx="21" ry="21" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M0 -13A13 13 0 0 0 0 13z" transform="translate(334.9 200.2) rotate(0)" fill="var(--figure-ink)"/>
+  <path d="M0 -13A13 13 0 0 0 0 13z" transform="translate(343 197.9) rotate(140)" fill="var(--figure-ink)"/>
+  <ellipse cx="337.8" cy="184.6" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="339.3" cy="208.3" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="394.8" cy="227.2" rx="21" ry="21" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M0 -13A13 13 0 0 0 0 13z" transform="translate(391.1 229.4) rotate(0)" fill="var(--figure-ink)"/>
+  <path d="M0 -13A13 13 0 0 0 0 13z" transform="translate(399.2 227.2) rotate(140)" fill="var(--figure-ink)"/>
+  <ellipse cx="394.1" cy="213.9" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="395.5" cy="237.5" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M0 -11.5A11.5 11.5 0 0 0 0 11.5z" transform="translate(248.6 168.3) rotate(0)" fill="var(--figure-ink)"/>
+  <path d="M0 -11.5A11.5 11.5 0 0 0 0 11.5z" transform="translate(238.7 207.2) rotate(115)" fill="var(--figure-ink)"/>
+  <ellipse cx="264.6" cy="166.5" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="228.7" cy="183.5" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="264.6" cy="185" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="250.1" cy="195" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M-9 -14C-9 -18 9 -18 9 -14L9 14C4 8 -4 8 -9 14z" transform="translate(307.8 227.6) rotate(28)" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M-9 -14C-9 -18 9 -18 9 -14L9 14C4 8 -4 8 -9 14z" transform="translate(509.9 215.3) rotate(-45)" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M57.4 392.9C62.9 358.9 70.3 329.3 103.6 297.9C133.2 268.2 170.2 264.6 201.7 264.6C255.3 266.4 288.6 271.9 310.8 294.1C325.6 314.5 331.1 355.2 326.3 392.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M89.5 392.9C107.3 347.8 155.4 332.3 203.5 331.5C255.3 332.3 299.7 355.2 311.9 392.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(279.4 275.6) rotate(28)"><path d="M-3 2V-13M3 2V-13M-10 -22C-10 -13 10 -13 10 -22" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/><ellipse cx="0" cy="-22" rx="7.5" ry="4.8" fill="var(--figure-ink)"/></g>
+  <g transform="translate(328.2 353.7) rotate(90)"><path d="M-3 2V-13M3 2V-13M-10 -22C-10 -13 10 -13 10 -22" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/><ellipse cx="0" cy="-22" rx="7.5" ry="4.8" fill="var(--figure-ink)"/></g>
+  <path d="M0 -10.5A10.5 10.5 0 0 0 0 10.5z" transform="translate(196.5 259) rotate(0)" fill="var(--figure-ink)"/>
+  <path d="M0 -10.5A10.5 10.5 0 0 0 0 10.5z" transform="translate(207.9 259) rotate(180)" fill="var(--figure-ink)"/>
+  <path d="M216.8 204.2C192.4 229.4 214.6 270.1 185 293.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M185 293.8L195.6 291L190 284z" fill="var(--figure-ink)"/>
+  <path d="M185 319.3C159.1 338.6 170.2 355.2 182 373.7" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M182 373.7L180.4 362.9L172.9 367.7z" fill="var(--figure-ink)"/>
+  <ellipse cx="170.6" cy="283.8" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="158" cy="306.4" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="177.6" cy="304.1" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="197.2" cy="305.6" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="209.8" cy="294.5" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <ellipse cx="226.1" cy="309.3" rx="4.2" ry="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <text x="222.7" y="371.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Noyau</text>
+  <rect x="14.8" y="7.4" width="205" height="74.7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="117.3" y="36.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lymphocyte T</text>
+  <text x="117.3" y="57.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">cytotoxique</text>
+  <path d="M219.8 45.1L296.7 47.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M296.7 47.4L288.8 43.5L288.6 50.7z" fill="var(--figure-ink)"/>
+  <text x="226.4" y="112.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Libération des perforines</text>
+  <text x="226.4" y="132.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">et de granzyme</text>
+  <path d="M227.9 128.8L233.1 136.9L230.1 172.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M230.1 172.1L234.4 164.4L227.2 163.8z" fill="var(--figure-ink)"/>
+  <text x="183.2" y="185.7" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Pore de perforine</text>
+  <path d="M186.5 184.3L190.2 188.7L193.1 244.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M193.1 244.2L196.3 236L189.1 236.4z" fill="var(--figure-ink)"/>
+  <rect x="14.8" y="201.7" width="126.5" height="68.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="78.1" y="229.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">La cellule</text>
+  <text x="78.1" y="250.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">cible</text>
+  <path d="M74.7 270.1L93.2 305.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93.2 305.2L92.7 296.5L86.3 299.8z" fill="var(--figure-ink)"/>
+  <text x="345.9" y="310.1" fill="var(--figure-ink)" font-size="13" font-weight="600">Granzyme</text>
+  <path d="M343.4 308.6L234.9 309.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M234.9 309.3L243 312.9L242.9 305.7z" fill="var(--figure-ink)"/>
+  <text x="488.4" y="273.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Récepteur T</text>
+  <path d="M491.4 253.8L502.5 230.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M502.5 230.1L495.8 235.9L502.3 238.9z" fill="var(--figure-ink)"/>
+  <text x="477.3" y="368.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Déterminant</text>
+  <text x="477.3" y="387.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">antigénique présenté</text>
+  <text x="477.3" y="406.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">par le CMH de la</text>
+  <text x="477.3" y="425.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">cellule infectée</text>
+  <path d="M427.4 363.3L357.1 355.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M357.1 355.2L364.6 359.7L365.4 352.5z" fill="var(--figure-ink)"/>
+  <rect x="37.7" y="392.9" width="303.4" height="65.9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="189.4" y="418.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Mort programmée de la</text>
+  <text x="189.4" y="438.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">cellule cible (apoptose)</text>
+  <text x="292.3" y="497.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 4</text>
+</svg>

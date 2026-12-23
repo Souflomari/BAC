@@ -1042,3 +1042,284 @@ entries:
           **Le piège :** répondre « la mémoire ». Les questions 2 et 3 parlaient de mémoire. Ici, on change le **virus** : c'est la spécificité qu'on teste.
 
           **L'oubli fréquent :** la première condition. Des cellules saines ne sont jamais détruites, même par des lymphocytes sensibilisés.
+
+  # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md.
+  - id: bk-2025-n-x4
+    title: "La réponse immunitaire contre Listeria"
+    source:
+      year: 2025
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2025 session normale, filière SVT, code NS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-sujet.pdf)
+        ; corrigé NR 32F, page 5 sur 5 (même adresse, « corrige »). Barème : 1 + 1 (0,5 + 0,5) + 1 = 3. Coquilles gardées
+        : « poucentage », « pésente », « déstruction », « inféctées », « bactérie endogène ». Courbes mesurées sur le
+        scan, à 1 ou 2 près. Le corrigé lit deux valeurs autrement que les courbes : voir la note.
+    note_maison: |-
+      **Deux valeurs du corrigé officiel ne sont pas celles des courbes.** Les conclusions, elles, sont justes.
+
+      | | Le corrigé écrit | La courbe montre |
+      |---|---|---|
+      | **Question 1**, tube 2, 4ème jour | presque 95 % | environ **89 %** |
+      | **Question 2.a**, milieu 1, 4ème jour | s'annule | environ **9 %** |
+
+      **Sur ta copie :** écris ce que tu lis sur le document, avec « environ ». Une valeur lue sur la courbe est toujours défendable.
+    intro: |-
+      La listériose est une maladie grave causée par la bactérie *Listeria monocytogenes*. Cette bactérie se propage et prolifère dans l'organisme, causant des infections comme des méningites et des infections du cerveau. Au cours de l'infection, *Listeria monocytogenes* produit des substances qui lui permettent de se multiplier à l'intérieur de nombreuses cellules de l'organisme, d'où elle est qualifiée de bactérie endogène (document 1). Afin d'élucider certains aspects de la réponse immunitaire dirigée contre la *Listeria*, on propose les données suivantes:
+
+      [[figure:2025-n-x4-document-1]]
+    questions:
+      - id: "1"
+        stem: |-
+          - **Donnée 1 :** In vitro, des macrophages sont isolés à partir de souris, qui n'ont pas été préalablement infectées par *Listeria monocytogenes* (souris naïves). Ces macrophages sont ensuite répartis dans deux tubes à essai :
+            - **Tube 1** : contient les macrophages et la bactérie *Listeria monocytogenes*.
+            - **Tube 2** : contient les macrophages et la bactérie *Listeria monocytogenes* ainsi que, des interleukines sécrétées par les lymphocytes T4 spécifiques à cette bactérie.
+
+          On suit le poucentage de la destruction des bactéries en fonction du temps. Le document 2 pésente les résultats obtenus.
+
+          [[figure:2025-n-x4-document-2]]
+
+          **1.** En vous basant sur le document 2, **comparez** le pourcentage de déstruction de *Listeria* dans les deux tubes, puis **déduisez** la condition nécessaire à la destruction de cette bactérie par les macrophages. **(1pt)**
+        corrige_officiel: |-
+          **▪ Comparaison : 0,5pt**
+
+          Le pourcentage de destruction de *Listeria* est très important dans le tube 2, il atteint 80% au bout de 2 jours et presque 95% dans 4 jours alors que le pourcentage de destruction de *Listeria* dans le tube 1 est très faible et ne dépasse pas les 20% après le 5ème jour.
+
+          **▪ Déduction : 0,5pt**
+
+          La destruction de *Listeria* nécessite la présence :
+
+          → des interleukines sécrétées par les lymphocytes T4 spécifiques à *Listeria*.
+        reasoning: |-
+          **Compare avec des nombres**, aux mêmes jours. Tube 1 : sans interleukines. Tube 2 : avec interleukines.
+
+          | | Tube 1, sans | Tube 2, avec |
+          |---|:-:|:-:|
+          | **2ème jour** | environ 14 % | environ 80 % |
+          | **5ème jour** | environ 17 % | environ 91 % |
+
+          Dans le tube 2, la destruction est rapide et forte. Dans le tube 1, elle reste sous 20 %.
+
+          **Cherche la seule différence entre les tubes.** Les deux ont des macrophages et la bactérie. Seul le tube 2 a des **interleukines**, sécrétées par des T4 spécifiques. C'est donc la condition.
+
+          **Ce qui se passe :** les interleukines sont des messages. Elles **activent** les macrophages, qui digèrent alors bien mieux les bactéries.
+
+          **Le piège :** écrire « il faut des lymphocytes T4 ». Il n'y a pas de T4 dans le tube 2 : il y a seulement ce qu'ils ont **sécrété**.
+
+          **Autre piège :** dire que les interleukines tuent la bactérie. Ce sont les macrophages qui la détruisent.
+      - id: 2-a
+        points: 0.5
+        stem: |-
+          - **Donnée 2:** Parfois *Listeria monocytogenes* échappe à la phagocytose et se retrouve dans le cytoplasme des cellules hôtes (document 1), dans ce cas le système immunitaire met en œuvre un autre mécanisme pour lutter contre les cellules infectées par *Listeria.*
+
+          Pour étudier ce mécanisme, on a réalisé une expérience sur deux lots de souris:
+
+          - **Lot 1** : souris injectées par une dose non mortelle de la bactérie *Listeria monocytogenes*.
+          - **Lot 2** : souris non injectées par la bactérie *Listeria monocytogenes*.
+
+          Le document 3 présente les étapes de l'expérience réalisée (figure a) et les résultats obtenus (figure b).
+
+          [[figure:2025-n-x4-document-3a]]
+
+          [[figure:2025-n-x4-document-3b]]
+
+          **2.** A partir des données du document 3 : **(1pt)**
+
+          **a. Décrivez** la variation du taux de cellules infectées par *Listeria*, puis **déterminez** la condition nécessaire à la destruction des cellules infectées.
+        corrige_officiel: |-
+          **a-**
+
+          **▪ Description : 0,25pt**
+
+          - Dans le milieu 1, le taux de cellules infectées par Listeria diminue progressivement et passe de 100% pour s'annuler vers le 4ème jour de l'expérience.
+          - Dans le milieu 2, le taux de cellules infectées par Listeria reste presque constant à 100% tout au long de la durée de l'expérience.
+
+          **▪ La condition : 0,25pt**
+
+          → Les lymphocytes doivent être sensibilisés.
+        reasoning: |-
+          **Décris les deux courbes**, avec le début et la fin.
+
+          - **Milieu 1** : le taux baisse sans arrêt, de 100 % à environ 9 % au 4ème jour. (Le corrigé écrit qu'il s'annule : sur la courbe, il n'arrive pas tout à fait à zéro.)
+          - **Milieu 2** : il reste à 100 % environ.
+
+          **Remonte ensuite à la cause.** Dans les deux milieux, il y a des T4, des T8 et des cellules infectées. Ce qui change, c'est l'**histoire** des lymphocytes :
+
+          - **lot 1** : la souris a déjà rencontré *Listeria*. Ses lymphocytes la connaissent ;
+          - **lot 2** : la souris ne l'a jamais rencontrée.
+
+          La condition : les lymphocytes doivent être **sensibilisés**, c'est-à-dire avoir déjà été en contact avec cette bactérie.
+
+          **Le piège :** écrire « il faut des T4 et des T8 ». Le milieu 2 en contient aussi, et rien n'est détruit.
+      - id: 2-b
+        points: 0.5
+        stem: |-
+          **b. Déduisez** la nature de la réponse immunitaire dirigée contre *Listeria.*
+        corrige_officiel: |-
+          **b-Déduction : 0,5pt**
+
+          Réaction immunitaire spécifique à médiation cellulaire car il y a intervention des lymphocytes T8 et T4.
+        reasoning: |-
+          Deux mots à trouver, et chacun a sa preuve.
+
+          - **Spécifique** : seuls les lymphocytes qui ont déjà rencontré *Listeria* détruisent les cellules infectées.
+          - **À médiation cellulaire** : ce sont des **cellules**, les lymphocytes T4 et T8, qui font le travail. On n'a mis aucun anticorps dans les milieux.
+
+          **Ce qu'on écrit :** « C'est une réponse immunitaire **spécifique à médiation cellulaire**, car elle fait intervenir les lymphocytes T4 et T8. »
+
+          **Le piège :** la médiation **humorale**. Elle passe par les lymphocytes B et les anticorps. Or les anticorps n'entrent pas dans les cellules, et ici la bactérie est cachée **dedans**.
+
+          **L'oubli fréquent :** la justification (« car… »).
+      - id: "3"
+        stem: |-
+          Le document 4 présente un schéma montrant le mécanisme de la destruction des cellules cibles inféctées par la bactérie.
+
+          [[figure:2025-n-x4-document-4]]
+
+          **3.** En vous basant sur le document 4, **expliquez** le mécanisme par lequel les lymphocytes T spécifiques détruisent les cellules infectées par *Listeria.***(1pt)**
+        corrige_officiel: |-
+          L'élimination des cellules infectées par la bactérie *Listeria* se fait selon les étapes suivantes :
+
+          - Présentation du déterminant antigénique par le CMH de la cellule infectée ;
+          - Libération des perforines et des granzymes par le lymphocyte T cytotoxique ;
+          - Formation des pores de perforine au niveau de la membrane cytoplasmique de la cellule cible ;
+          - Entrée des granzymes et mort programmée de la cellule cible (cellule infectée par *Listeria*).
+        reasoning: |-
+          Le schéma se lit comme une histoire en **quatre étapes**. Suis les flèches.
+
+          1. **Reconnaître.** La cellule infectée montre un morceau de la bactérie (le **déterminant antigénique**) sur son **CMH**. Le lymphocyte T cytotoxique le reconnaît avec son **récepteur T**.
+          2. **Libérer.** Le lymphocyte vide ses vésicules : des **perforines** et des **granzymes** sortent.
+          3. **Percer.** Les perforines s'assemblent dans la membrane de la cellule cible. Elles forment un **pore**, un trou.
+          4. **Tuer.** Les granzymes entrent par ce trou et vont vers le noyau. Elles déclenchent la **mort programmée** de la cellule : l'**apoptose**.
+
+          **Pour t'en souvenir :** la **perforine perfore**, la granzyme entre et donne l'ordre de mourir.
+
+          **Le piège :** écrire que le lymphocyte tue la **bactérie**. Il tue la **cellule** où elle se cache.
+
+          **L'oubli fréquent :** la première étape. Sans reconnaissance, rien ne commence.
+
+  # 2016 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2016-normale-filiere-svt.md.
+  - id: bk-2016-n-x4
+    title: "La réponse immunitaire contre le virus de la grippe"
+    source:
+      year: 2016
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2016 session normale, filière SVT, code NS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2016-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 1 + 1 + 1 = 3. Graphies gardées :
+        « Recepteur T » (document 3) ; dans le corrigé, « ce quelle », « 9éme », « a entrainée ». Courbes et barres
+        mesurées sur le PDF.
+    intro: |-
+      Afin de mettre en évidence certains aspects du déroulement de la réponse immunitaire contre le virus de la grippe, on présente les données suivantes :
+    questions:
+      - id: "1"
+        stem: |-
+          - **Donnée 1 :** La grippe est une infection virale associée à une réaction inflammatoire au niveau de la muqueuse du nez et de la gorge. En plus de la fièvre, ses principaux symptômes sont un écoulement nasal abondant, des maux de gorge et des migraines. Le document 1 présente le suivi de quelques paramètres physiologiques au cours des 11 premiers jours suivant une infection grippale.
+
+          [[figure:2016-n-x4-document-1]]
+
+          **1- En exploitant** les données du document 1, **décrivez** les résultats obtenus et **déduisez** le type de la réponse immunitaire spécifique développée par l'organisme contre le virus de la grippe. (1 pt)
+        corrige_officiel: |-
+          **Description des résultats obtenus:**
+
+          - l'importance des symptômes de la réponse inflammatoire augmente juste après l'infection pour atteindre une valeur maximale à la deuxième journée, après elle diminue progressivement jusqu'à la disparition totale au 9éme jour **0,25**
+          - la concentration du virus dans le sang augmente rapidement pour atteindre une valeur maximale au 2ème jour, et reste constante jusqu'au 5ème jour, ensuite elle diminue jusqu'à ce quelle s'annule au 9éme jour. **0,25**
+          - avant le 5ème jour la concentration des anticorps est nulle, à partir de ce jour elle augmente progressivement **0,25**
+
+          **Déduction**
+
+          Réponse immunitaire spécifique à médiation humorale. **0,25**
+        reasoning: |-
+          **Une courbe à la fois.** Pour chacune : elle monte, elle atteint un maximum, elle descend, et **quand**.
+
+          - **Symptômes** (trait plein) : ils montent dès le début, maximum au 2ème jour, puis ils baissent. Nuls au 9ème jour.
+          - **Virus** (tirets) : il monte dès le début, reste haut du 2ème au 5ème jour environ, puis baisse. Nul au 9ème jour.
+          - **Anticorps** (tirets et points) : rien avant le 5ème jour, puis ils montent. Ils montent encore au 11ème jour.
+
+          **La déduction.** Le mot « spécifique » te guide. Quand les **anticorps** montent, le virus baisse. Or les anticorps sont l'arme de la réponse **humorale**.
+
+          **Ce qu'on écrit :** « C'est une réponse immunitaire spécifique à **médiation humorale**, car des anticorps apparaissent dans le sang. »
+
+          **Le piège :** répondre « réaction inflammatoire ». Elle est bien là, mais elle n'est **pas spécifique** : elle est la même contre tous les microbes.
+
+          **L'oubli fréquent :** les jours. Une description sans dates est incomplète.
+      - id: "2"
+        stem: |-
+          - **Donnée 2 :** Chez des souris infectées par le virus de la grippe, on mesure l'évolution, en fonction du temps, du nombre de lymphocytes T cytotoxiques dans les poumons et l'évolution de la concentration sanguine en virus de la grippe. Le document 2 présente les résultats obtenus.
+
+          [[figure:2016-n-x4-document-2]]
+
+          **2. En vous aidant** des données du document 2, **précisez** la relation entre l'évolution de la concentration sanguine en virus de la grippe et celle du nombre de lymphocytes T cytotoxiques, et **déduisez**, en **justifiant** votre réponse, le type de réaction immunitaire intervenant dans l'élimination du virus de la grippe. (1 pt)
+        corrige_officiel: |-
+          **La relation entre la concentration sanguine en virus de la grippe et celle du nombre de lymphocytes Tc :**
+
+          - Au départ, la concentration du virus dans le sang était très élevée car le nombre de lymphocytes Tc était très faible **0,25**
+          - L'augmentation progressive du nombre de LTc a entrainée une diminution progressive de la concentration des virus dans le sang. **0,25**
+          - Suite à la diminution de la concentration des virus dans le sang, le nombre de lymphocytes Tc a diminué. **0,25**
+
+          **Type de réponse immunitaire intervenant dans l'élimination du virus de la grippe :**
+
+          Réponse immunitaire spécifique à médiation cellulaire puisqu'elle fait intervenir des LTc **0,25**
+        reasoning: |-
+          **Deux axes, deux grandeurs.** La **courbe** (le virus) se lit à gauche. Les **barres** (les LTc) se lisent à droite.
+
+          **Coupe le temps en trois :**
+
+          | Jours | LTc | Virus |
+          |:-:|---|---|
+          | **1 à 3** | presque aucun | très élevé |
+          | **4 à 6** | augmentent, jusqu'à 280 × 10³ environ | baisse |
+          | **7** | retombent, vers 135 × 10³ | presque nul |
+
+          **Relie-les.** Peu de LTc : le virus est libre. Beaucoup de LTc : le virus recule. Plus de virus : les LTc ne servent plus, leur nombre baisse.
+
+          **Le type de réponse :** les LTc sont des **cellules** qui tuent d'autres cellules. C'est une réponse spécifique à **médiation cellulaire**.
+
+          **Le piège :** l'axe de gauche. Chaque trait vaut **dix fois** le précédent. Du jour 1 au jour 6, la courbe baisse peu sur le papier, mais le virus est divisé par plus de dix.
+
+          **L'oubli fréquent :** la troisième étape, quand les LTc diminuent. Elle vaut autant que les deux autres.
+      - id: "3"
+        stem: |-
+          - **Donnée 3 :** Les schémas du document 3 résument le mode d'action des lymphocytes T cytotoxiques et des anticorps contre le virus de la grippe.
+
+          [[figure:2016-n-x4-document-3a]]
+
+          [[figure:2016-n-x4-document-3b]]
+
+          **3. A partir des données** du document 3 et de vos connaissances, **expliquez** comment les anticorps et les lymphocytes T cytotoxiques interviennent dans l'élimination du virus de la grippe. (1 pt)
+        corrige_officiel: |-
+          **Explication :**
+
+          - Les anticorps se lient aux virus et forment des complexes immuns qui neutralisent les virus et facilitent leur phagocytose **0.5**
+          - Les LTc reconnaissent, par l'intermédiaire des récepteurs T, les déterminants antigéniques du virus portés par les molécules du CMH ( double reconnaissance), et secrètent les perforines et les granzymes ce qui aboutit à la mort des cellules infectées par le virus. **0.5**
+        reasoning: |-
+          Deux figures, deux armes, 0,5 point chacune.
+
+          **Figure (a) : les anticorps, contre le virus libre.**
+
+          1. Les anticorps se fixent sur le virus : c'est le **complexe immun**.
+          2. Le virus est **neutralisé** : il ne peut plus entrer dans une cellule.
+          3. Le phagocyte a des **récepteurs** pour les anticorps. Il attrape le complexe et le digère : c'est la **phagocytose**, devenue plus facile.
+
+          **Figure (b) : les LTc, contre la cellule infectée.**
+
+          1. La cellule infectée montre un **peptide viral** sur sa molécule de **CMH I**.
+          2. Le LTc reconnaît les **deux** à la fois avec son récepteur T : c'est la **double reconnaissance**.
+          3. Il libère des **perforines** et des **granzymes** : la cellule meurt, et le virus ne peut plus s'y multiplier.
+
+          **Pour ne plus confondre :** le virus est **dehors** → anticorps. Le virus est **dedans** → LTc.
+
+          **Le piège :** écrire que l'anticorps **tue** le virus. Il le bloque et le signale. C'est le phagocyte qui le détruit.

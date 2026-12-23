@@ -3172,3 +3172,321 @@ entries:
           Le **sarcomère** est la portion de myofibrille entre deux stries Z. Quand le muscle se contracte, chaque sarcomère raccourcit. En dessous, il n'y a plus que des filaments : un filament seul glisse, il ne se contracte pas.
 
           C'est **vrai**.
+
+  # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md.
+  - id: bk-2025-n-x1
+    title: "L'apéline contre la fonte musculaire liée à l'âge"
+    source:
+      year: 2025
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2025 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 1 et 2 sur 5 (même adresse, « corrige »). Barème : 0,5 (0,25 + 0,25) + 0,75 + 1 + 0,75 =
+        3. Graphies gardées : « injectées par l'apéline », « chaine », « Acetyl-CoA », « p.mol/s.mg ». Les documents 2
+        et 4 sont des tableaux, rendus en texte.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      **La sarcopénie** ou dystrophie musculaire liée à l'âge est caractérisée par la diminution progressive de la masse musculaire (dégénérescence musculaire) et la faiblesse musculaire. Elle apparait chez les personnes âgées limitant ainsi leur mobilité. Des recherches récentes ont montré qu'on peut traiter ces symptômes par une hormone protéique appelée **l'apéline**. Pour expliquer l'effet de cette hormone sur le muscle, on propose les données suivantes :
+    questions:
+      - id: 1-a
+        points: 0.25
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          - **Donnée 1 :** On a réalisé des expériences au laboratoire lors d'une étude chez deux lots de souris âgées :
+            - **Lot 1 :** souris âgées injectées par l'apéline ;
+            - **Lot 2 :** souris âgées non injectées par l'apéline.
+
+          Le document 1 présente le nombre de mitochondries au niveau de la fibre musculaire chez les deux lots de souris.
+
+          [[figure:2025-n-x1-document-1]]
+
+          **1.** En vous basant sur le document 1 : **(0,5 pt)**
+
+          **a. Comparez** le nombre de mitochondries dans la fibre musculaire chez les deux lots de souris.
+        corrige_officiel: |-
+          **a – Comparaison : 0.25pt**
+
+          Chez les souris âgées injectées par l'apéline, le nombre de mitochondries par fibre musculaire est très élevé (100 UA) par rapport aux souris âgées non injectées (60 UA).
+        reasoning: |-
+          **Lis la légende d'abord.** Barre **vide** : souris injectées. Barre **pleine** : souris non injectées. Puis lis chaque hauteur sur l'axe.
+
+          - injectées : **100 UA** ;
+          - non injectées : **60 UA**.
+
+          **Ce qu'on écrit :** « Le nombre de mitochondries par fibre est plus élevé chez les souris injectées (100 UA) **que** chez les souris non injectées (60 UA). »
+
+          **L'oubli fréquent :** les valeurs et l'unité. « Plus élevé » tout seul ne suffit pas.
+      - id: 1-b
+        points: 0.25
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **b. Montrez** la relation entre l'injection de l'apéline et le nombre de mitochondries dans la fibre musculaire.
+        corrige_officiel: |-
+          **b – La relation : 0.25pt**
+
+          L'injection de l'apéline induit une augmentation du nombre de mitochondries par fibre musculaire
+        reasoning: |-
+          Une seule chose change entre les deux lots : **l'apéline**. La différence vient donc d'elle.
+
+          **Ce qu'on écrit :** « L'apéline **augmente** le nombre de mitochondries dans la fibre musculaire. »
+
+          **La différence avec la question a :** en a, tu dis ce que tu **vois**. En b, tu dis ce qui en est la **cause**.
+
+          **Le piège :** écrire déjà que l'apéline augmente l'ATP ou la force. C'est vrai, mais le document 1 ne le montre pas.
+      - id: "2"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          - **Donnée 2 :** Pour étudier les effets de l'apéline sur le muscle, des chercheurs ont injecté cette hormone à des souris âgées pendant plusieurs jours et ils ont déterminé son action sur les enzymes du cycle de Krebs et de la membrane interne mitochondriale, ainsi que sur la consommation d'O₂ et la production d'ATP. Le document 2 présente les résultats obtenus avant et après l'injection. Le document 3 présente les sites d'action de l'apéline au niveau mitochondrial.
+
+          | | Souris âgées avant l'injection | Souris âgées après l'injection |
+          |---|:-:|:-:|
+          | **Activité de l'enzyme Citrate Synthase (Cs)** | + | +++ |
+          | **Activité du complexe II** | + | +++ |
+          | **Activité du complexe V** | + | +++ |
+          | **Consommation d'O₂ en (p.mol/s.mg)** | 0.18 | 0.28 |
+          | **Production d'ATP** | + | +++ |
+
+          \+ : Faible +++ : Forte
+
+          **Document 2**
+
+          [[figure:2025-n-x1-document-3]]
+
+          **2.** En vous basant sur les documents 2 et 3, **expliquez** l'effet de l'apéline sur la consommation de dioxygène et la production de l'ATP chez les souris âgées après l'injection par l'apéline. **(0,75 pt)**
+        corrige_officiel: |-
+          **● Explication :** Injection de l'apéline provoque : **3x0.25pt**
+
+          - **Au niveau du cycle de Krebs :** augmentation de l'activité de l'enzyme citrate synthase → activation du cycle de Krebs → augmentation de la production du pouvoir réducteur (NADH,H⁺ et FADH₂);
+          - **Au niveau de la chaine respiratoire :** activation du complexe II → flux d'électrons → augmentation de la consommation du dioxygène.
+          - **Au niveau de l'ATP synthase :** activation du complexe V ( ATP synthase) → retour des protons H⁺ à travers le canal → phosphorylation de l'ADP en ATP → augmentation de la production de l'ATP.
+        reasoning: |-
+          Le schéma fait peur, mais il est rangé : l'apéline agit en **trois endroits**, numérotés 1, 2 et 3. Prends-les dans l'ordre. À chaque fois, une flèche te mène plus loin.
+
+          | Site | Ce que l'apéline active | Ce que cela provoque |
+          |:-:|---|---|
+          | **1** | la citrate synthase (Cs) | le cycle de Krebs tourne plus vite → plus de **NADH, H⁺** et de **FADH₂** |
+          | **2** | le complexe II | plus d'**électrons** circulent dans la chaîne → plus d'**O₂** consommé |
+          | **3** | le complexe V (ATP synthase) | les H⁺ reviennent par ce canal → **ADP + Pi → ATP** : plus d'ATP |
+
+          **Pourquoi l'O₂ ?** Au bout de la chaîne, c'est lui qui prend les électrons, et il devient H₂O. Plus d'électrons arrivent, plus il en faut. Le document 2 le confirme : 0,18 avant, 0,28 après.
+
+          **Ce qu'on écrit :** trois phrases, une par site, chacune avec ses flèches. Il y a 0,25 point par site.
+
+          **Le piège :** s'arrêter au tableau, « l'activité passe de + à +++ ». La consigne est **expliquez** : il faut dire comment on arrive à l'O₂ et à l'ATP.
+
+          **Autre piège :** dire que le cycle de Krebs consomme l'O₂. L'O₂ est consommé à la fin de la **chaîne respiratoire**.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          - **Donnée 3 :** La faiblesse musculaire est liée à la quantité de myosine musculaire. Le document 4 présente la quantité de la myosine et la force de la contraction des muscles des souris âgées avant et après l'injection de l'apéline.
+
+          | Document 4 | Souris âgées avant l'injection de l'apéline | Souris âgées après l'injection de l'apéline |
+          |---|:-:|:-:|
+          | **Quantité de la myosine dans le muscle (UA)** | 35 | 90 |
+          | **Force de la contraction musculaire (UA).** | 0.8 | 1 |
+
+          **3.** En vous basant sur les données du document 4, **comparez** les résultats obtenus chez les souris âgées avant et après l'injection de l'apéline, puis **déduisez** l'effet de l'apéline sur la force de la contraction musculaire. **(1 pt)**
+        corrige_officiel: |-
+          **● Comparaison : 0,5 pt**
+
+          - Avant l'injection d'apéline, la concentration en myosine au niveau musculaire est relativement basse (35 UA). Après l'injection, elle augmente significativement pour atteindre 90 UA.
+          - Avant l'injection d'apéline, la force de contraction musculaire est relativement basse (0,8 UA). Après l'injection, elle augmente significativement pour atteindre 1UA.
+
+          **● Déduction : 0.5 pt**
+
+          Injection de l'apéline → augmentation de la quantité de la myosine → augmentation de la force musculaire.
+        reasoning: |-
+          **Compare ligne par ligne**, avec les nombres :
+
+          - **myosine** : 35 UA avant, 90 UA après. Elle est multipliée par 2,6 environ ;
+          - **force** : 0,8 UA avant, 1 UA après. Elle augmente aussi.
+
+          **Puis relie les deux lignes.** Pense à ce que fait la myosine : ses **têtes** s'accrochent à l'actine et tirent. Plus de myosine, c'est plus de têtes qui tirent en même temps, donc plus de force.
+
+          **Ce qu'on écrit :** apéline → plus de myosine → plus de force.
+
+          **Le piège :** conclure « l'apéline augmente la force » en sautant la myosine. La donnée 3 commence justement par le lien entre les deux : c'est le maillon attendu.
+
+          **L'oubli fréquent :** la déduction. Elle vaut la moitié des points.
+      - id: "4"
+        revoir: pilote/muscle
+        stem: |-
+          **4.** En vous basant sur les données précédentes, **montrez** les rôles de l'apéline dans le traitement de la sarcopénie. **(0,75pt)**
+        corrige_officiel: |-
+          **● Les rôles de l'apéline :**
+
+          L'apéline permet le traitement des symptômes de la sarcopénie par : **0.75pt**
+
+          - Augmentation du nombre de mitochondries ;
+          - Augmentation de la production de l'ATP ;
+          - Augmentation de la quantité de la myosine → augmentation de la force musculaire.
+        reasoning: |-
+          C'est une question de **bilan**. Chaque donnée t'a donné un rôle : reprends-les dans l'ordre.
+
+          1. **Donnée 1** : plus de **mitochondries** dans la fibre.
+          2. **Donnée 2** : les mitochondries travaillent mieux, donc plus d'**ATP**.
+          3. **Donnée 3** : plus de **myosine**, donc plus de **force**.
+
+          **Relie ensuite à la maladie.** La sarcopénie, c'est un muscle qui fond et qui faiblit. Pour se contracter, un muscle a besoin d'ATP **et** de myosine. L'apéline apporte plus des deux : le muscle retrouve de la force.
+
+          **L'oubli fréquent :** un des trois rôles, souvent les mitochondries, parce qu'elles sont loin dans l'exercice. Compte : trois données, trois rôles.
+
+          **Le piège :** écrire que l'apéline fournit l'énergie. Elle n'est pas un carburant. C'est une hormone : elle donne un **ordre** aux cellules.
+
+  # 2016 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2016-normale-filiere-svt.md.
+  - id: bk-2016-n-x1
+    title: "Les ions calcium et la contraction musculaire"
+    source:
+      year: 2016
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2016 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2016-normale-sujet.pdf)
+        ; corrigé NR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : 0,75 + 0,75 + 0,5 + 1 = 3. Le document 1, une
+        seule planche sur le sujet, est donné en deux figures. Le document 3 est un tableau, rendu en texte. Le corrigé de
+        la question 1 inverse les deux compartiments du lot 2 : voir la note.
+    note_maison: |-
+      **Le corrigé officiel de la question 1 contient une inversion.** Pour le deuxième lot, il écrit : « faible radioactivité au niveau du sarcoplasme en comparaison avec le réticulum sarcoplasmique ».
+
+      La figure b montre le **contraire** : presque toutes les étoiles sont dans le **sarcoplasme**, et il en reste peu dans le réticulum.
+
+      La déduction du corrigé, elle, est juste : les ions Ca²⁺ passent du réticulum **vers** le sarcoplasme. Elle ne tient que si le sarcoplasme du lot 2 est le plus radioactif.
+
+      **Sur ta copie :** lot 2, **forte** radioactivité dans le sarcoplasme, **faible** dans le réticulum.
+    intro: |-
+      **Raisonnement scientifique et communication écrite et graphique (15 pts)**
+
+      On cherche à étudier quelques aspects du mécanisme de la contraction musculaire et à montrer le rôle des ions Ca²⁺ dans ce mécanisme. Dans ce cadre on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/muscle
+        stem: |-
+          - **Donnée 1 :** Des fibres musculaires striées sont isolées et cultivées dans un milieu physiologique contenant des ions calcium radioactifs (⁴⁵Ca²⁺) puis elles sont réparties en deux lots 1 et 2. Les fibres du lot 1 sont fixées en état de relâchement alors que les fibres du lot 2 sont fixées en état de contraction. Par autoradiographie, on détecte la localisation de la radioactivité au niveau des fibres de chaque lot. Les figures du document 1 présentent des schémas explicatifs des résultats de cette détection (la figure a pour les fibres du lot 1, la figure b pour les fibres du lot 2).
+
+          [[figure:2016-n-x1-document-1a]]
+
+          [[figure:2016-n-x1-document-1b]]
+
+          **1. Comparez** la répartition de la radioactivité dans les fibres des lots 1 et 2, puis **dégagez** le sens de déplacement des ions calcium lorsque la fibre musculaire passe de l'état de relâchement à l'état de contraction. (0,75pt)
+        corrige_officiel: |-
+          **Comparaison**
+
+          - Pour le premier lot : forte radioactivité (Ca²⁺) au niveau du réticulum sarcoplasmique en comparaison avec le sarcoplasme **0,25**
+          - Pour le deuxième lot : faible radioactivité (Ca²⁺) au niveau du sarcoplasme en comparaison avec le réticulum sarcoplasmique **0,25**
+
+          **Déduction:** lors du passage de l'état de relâchement à l'état de contraction, les ions Ca²⁺ passent du réticulum sarcoplasmique vers le sarcoplasme **0,25**
+        reasoning: |-
+          **Que montre une étoile ?** Un point de radioactivité. Or c'est le calcium qui est radioactif. Donc : là où il y a beaucoup d'étoiles, il y a beaucoup d'ions Ca²⁺.
+
+          **Regarde deux endroits, dans chaque figure.** Le lot 1 est relâché, le lot 2 est contracté.
+
+          | | Réticulum | Sarcoplasme |
+          |---|:-:|:-:|
+          | **Lot 1** | beaucoup | très peu |
+          | **Lot 2** | peu | beaucoup |
+
+          **Déduis le trajet.** Au repos, le calcium est **rangé** dans le réticulum. Pendant la contraction, il est **dehors**, autour des filaments. Il est donc passé du **réticulum vers le sarcoplasme**.
+
+          **Attention, le corrigé se trompe ici :** pour le lot 2, il écrit une faible radioactivité dans le sarcoplasme. C'est l'inverse de la figure b. Fie-toi au document.
+
+          **L'oubli fréquent :** le **sens**. « Le calcium se déplace » ne suffit pas : écris « de… vers… ».
+      - id: "2"
+        revoir: pilote/muscle
+        stem: |-
+          - **Donnée 2:** L'étude biochimique et l'observation électronographique des myofilaments d'actine et de myosine, dans des fibres musculaires en présence et en absence d'ions Ca²⁺, ont permis de construire le modèle explicatif présenté dans le document 2.
+
+          [[figure:2016-n-x1-document-2]]
+
+          **2.** En vous basant sur les résultats présentés dans le document 2, **montrez** comment interviennent les ions Ca²⁺ dans la contraction de la fibre musculaire. (0,75 pt)
+        corrige_officiel: |-
+          **Mécanisme de l'intervention des ions Ca²⁺ dans la contraction de la fibre musculaire:**
+
+          - fixation des ions Ca²⁺ sur la troponine → libération des sites de fixation des têtes de myosines sur l'actine suite au déplacement de la tropomyosine → formation du complexe actomyosine **0,25×3**
+        reasoning: |-
+          Le document montre deux moments. Cherche ce qui a **changé** entre le haut et le bas.
+
+          **En haut, sans calcium.** La **tropomyosine** est comme un cordon posé sur la place où la myosine doit s'accrocher. Le site est **masqué** : la tête de myosine ne touche pas l'actine.
+
+          **En bas, avec calcium.** Suis les étapes :
+
+          1. l'ion Ca²⁺ se fixe sur la **troponine** ;
+          2. la troponine fait bouger la **tropomyosine**, et le site est **libéré** ;
+          3. la tête de myosine s'accroche à l'actine : c'est le **complexe actomyosine**.
+
+          **Ce qu'on écrit :** ces trois étapes, dans l'ordre, avec des flèches. Il y a 0,25 point pour chacune.
+
+          **Le piège :** écrire que le calcium se fixe sur l'actine ou sur la myosine. Regarde le point qui le représente : il touche la **troponine**.
+
+          **Pour ne plus confondre :** la tropo**myosine** est le long cordon ; la tropo**nine** est le petit bouton qui le commande.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          - **Donnée 3:** Pour extraire l'énergie nécessaire à sa contraction, la fibre musculaire hydrolyse de grandes quantités d'ATP. Afin de déterminer certaines conditions nécessaires à l'hydrolyse de ces molécules, on présente les données expérimentales du document 3.
+
+          **Document 3 — Composition des milieux**
+
+          | Milieux | Début de l'expérience | Fin de l'expérience |
+          |:-:|:-:|:-:|
+          | **Milieu 1** | Filaments de myosine + filaments d'actine + ATP + Ca²⁺ | Complexes actomyosine + Ca²⁺ + une grande quantité d'ADP et de Pi |
+          | **Milieu 2** | Filaments d'actine + ATP + Ca²⁺ | Filaments d'actine + ATP + Ca²⁺ |
+          | **Milieu 3** | Filaments de myosine + ATP + Ca²⁺ | Filaments de myosine + ATP + Ca²⁺ + une faible quantité d'ADP et de Pi |
+
+          **3. En exploitant** les données du document 3, **expliquez** la différence d'hydrolyse de l'ATP observée dans les différents milieux. (0.5 pt)
+        corrige_officiel: |-
+          **Explication :**
+
+          - L'hydrolyse de grandes quantités d'ATP dans le milieu 1 s'explique par la formation du complexe actomyosine.
+          - L'hydrolyse de faibles quantités d'ATP dans le milieu 3 s'explique par l'absence du complexe actomyosine car ce milieu ne contient que la myosine **0,5**
+        reasoning: |-
+          **Comment voir que l'ATP est hydrolysé ?** Cherche **ADP + Pi** à la fin : c'est ce qui reste quand l'ATP est coupé.
+
+          | Milieu | Ce qu'il contient | ATP hydrolysé |
+          |:-:|---|---|
+          | **1** | actine **et** myosine | beaucoup |
+          | **2** | actine seule | pas du tout |
+          | **3** | myosine seule | un peu |
+
+          **Compare deux à deux.**
+
+          - **2 et 3** : avec la myosine seule, il se passe quelque chose. Avec l'actine seule, rien. C'est donc la **myosine** qui coupe l'ATP.
+          - **1 et 3** : quand on ajoute l'actine, l'hydrolyse devient forte. Les deux forment le **complexe actomyosine**, et c'est lui qui rend la myosine efficace.
+
+          **Ce qu'on écrit :** « La tête de myosine hydrolyse l'ATP, mais l'hydrolyse n'est importante que si la myosine est liée à l'actine, dans le complexe actomyosine. »
+
+          **L'oubli fréquent :** le milieu 2. Le corrigé n'en parle pas, mais dis-le : pas d'hydrolyse, parce qu'il n'y a pas de myosine.
+      - id: "4"
+        revoir: pilote/muscle
+        stem: |-
+          **4. En vous basant** sur les données précédentes et sur vos connaissances, **résumez** l'enchainement des événements conduisant à la contraction du muscle suite à une excitation. (1 pt)
+        corrige_officiel: |-
+          **La succession des événements depuis l'excitation à la contraction musculaire :**
+
+          - suite à l'excitation du muscle, les ions Ca²⁺ sont libérés à partir du réticulum sarcoplasmique;
+          - libération des sites de fixation des têtes de myosines;
+          - formation des complexes actomyosine;
+          - rotation des têtes de myosines aboutissant au glissement des filaments d'actine entre les filaments de myosine ce qui entraine la contraction musculaire **0,25×4**
+        reasoning: |-
+          Tu as déjà presque tout. Mets les réponses 1, 2 et 3 bout à bout.
+
+          1. **Le calcium sort** (question 1). L'excitation arrive, le réticulum libère les ions Ca²⁺ dans le sarcoplasme.
+          2. **Le site se libère** (question 2). Le Ca²⁺ se fixe sur la troponine, la tropomyosine bouge.
+          3. **Les filaments s'accrochent** (question 2). Les têtes de myosine se lient à l'actine : complexe actomyosine.
+          4. **Les têtes pivotent.** L'ATP hydrolysé (question 3) donne l'énergie. L'actine **glisse** entre les filaments de myosine : le sarcomère raccourcit, le muscle se contracte.
+
+          **Le piège :** écrire que les filaments raccourcissent. Ils gardent leur longueur. Ils **glissent** les uns entre les autres, et c'est le **sarcomère** qui raccourcit.
+
+          **L'oubli fréquent :** l'étape 4. Elle vient de tes connaissances, pas des documents, et elle vaut 0,25 point.
