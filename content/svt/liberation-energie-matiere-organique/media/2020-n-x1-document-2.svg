@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 437" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : tension de la fibre musculaire, en unités arbitraires, en fonction du temps en minutes ; aucun axe n’est gradué. Phase A, Ca++ et ATP ajoutés : la tension part de zéro, monte, puis atteint un palier. Phase B, Ca++ sans ATP : la tension reste au palier. Phase C, ATP sans Ca++ : la tension chute puis redevient nulle. Ensuite, Ca++ et ATP de nouveau : la tension remonte.">
+  <!--
+    Sujet de SVT 2020, session normale, filière SVT (NS 32F), exercice 1, document 2, page 3.
+    Courbe, bornes des phases et flèches posées aux coordonnées vectorielles du PDF, à une échelle près. Aucun axe n'est gradué.
+    « ATP » (second) est décalé vers la gauche : sur le sujet, un tireté le traverse.
+  -->
+  <text x="10" y="20" fill="var(--figure-ink)" font-size="13" font-weight="600">Tension de la fibre</text>
+  <text x="10" y="37" fill="var(--figure-ink)" font-size="13" font-weight="600">musculaire (UA)</text>
+  <path d="M34 365.7L34 53" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M34 46L37.8 54L30.2 54z" fill="var(--figure-ink)"/>
+  <path d="M34 365.7L471.6 365.7" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M478.6 365.7L470.6 369.5L470.6 361.9z" fill="var(--figure-ink)"/>
+  <path d="M72.4 126.1L72.4 359.3" stroke="var(--figure-ink-soft)" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M192 126.1L192 359.3" stroke="var(--figure-ink-soft)" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M279.9 126.1L279.9 359.3" stroke="var(--figure-ink-soft)" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M380.4 126.1L380.4 359.3" stroke="var(--figure-ink-soft)" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M78 126.1L274.2 126.1" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M281.2 126.1L273.2 129.9L273.2 122.3z" fill="var(--figure-ink)"/>
+  <path d="M71 126.1L79 122.3L79 129.9z" fill="var(--figure-ink)"/>
+  <path d="M388.5 126.1L451.3 126.1" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M458.3 126.1L450.3 129.9L450.3 122.3z" fill="var(--figure-ink)"/>
+  <path d="M381.5 126.1L389.5 122.3L389.5 129.9z" fill="var(--figure-ink)"/>
+  <path d="M78 185.6L186.4 185.6" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M193.4 185.6L185.4 189.4L185.4 181.8z" fill="var(--figure-ink)"/>
+  <path d="M71 185.6L79 181.8L79 189.4z" fill="var(--figure-ink)"/>
+  <path d="M287.3 187.5L455.7 187.5" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M462.7 187.5L454.7 191.3L454.7 183.7z" fill="var(--figure-ink)"/>
+  <path d="M280.3 187.5L288.3 183.7L288.3 191.3z" fill="var(--figure-ink)"/>
+  <path d="M 60 365.5 C 62.3 365 70.1 368.5 74.7 362.7 C 77 356.1 82.1 340.4 86.9 330.1 C 91.5 319.7 96.1 311 103 300.4 C 110.1 289.6 119.3 275.1 129 265.9 C 138.4 256.9 151.5 249.6 160 245 C 168.5 240.4 171.8 239.7 179.6 238.3 C 187.2 236.9 189.5 236.9 206.3 236.5 C 223.1 236 251.3 235.5 279.9 235.3" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M 279.9 236.2 C 282.9 260.8 286.1 285.2 289.5 300.4 C 293 315.6 296.9 319.3 301 327.1 C 304.9 334.9 308.4 341.8 313.4 347.3 C 318.3 352.6 324.7 357 330.7 359.7 C 336.7 362.3 340.8 362.7 349.1 363.4 C 357.4 364.3 368.9 364.3 380.4 364.3" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M 380.4 364.3 C 381.5 357.9 383.1 338.3 388 325.2 C 392.8 312.1 402 296.7 409.1 285.9 C 416.3 275.3 424.3 267.7 431 261.1 C 437.9 254.6 443.6 250.7 449.6 246.8" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <text x="132.2" y="117.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ca<tspan dy="-5" font-size="10">++</tspan></text>
+  <text x="422.9" y="117.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ca<tspan dy="-5" font-size="10">++</tspan></text>
+  <text x="132.2" y="176.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">ATP</text>
+  <text x="335.5" y="178.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">ATP</text>
+  <path d="M68 371.7q0 7 7 7H122.9q7 0 7 7q0 -7 7 -7H184.8q7 0 7 -7" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="129.9" y="402.7" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">A</text>
+  <path d="M199.4 371.7q0 7 7 7H231.4q7 0 7 7q0 -7 7 -7H270.3q7 0 7 -7" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="238.4" y="402.7" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">B</text>
+  <path d="M284.2 371.7q0 7 7 7H326.1q7 0 7 7q0 -7 7 -7H375q7 0 7 -7" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="333.1" y="402.7" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">C</text>
+  <path d="M313.6 16L337.6 16" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M344.6 16L336.6 19.8L336.6 12.2z" fill="var(--figure-ink)"/>
+  <path d="M306.6 16L314.6 12.2L314.6 19.8z" fill="var(--figure-ink)"/>
+  <text x="352.6" y="20.5" fill="var(--figure-ink)" font-size="13">Ajout de l’élément</text>
+  <text x="482.6" y="387.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">Temps (min)</text>
+  <text x="250" y="427.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

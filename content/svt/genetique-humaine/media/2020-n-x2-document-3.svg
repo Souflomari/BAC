@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 434" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : tableau du code génétique, les 64 codons. Phe : UUU, UUC ; Leu : UUA, UUG, CUU, CUC, CUA, CUG ; Ser : UCU, UCC, UCA, UCG, AGU, AGC ; Tyr : UAU, UAC ; STOP : UAA, UAG, UGA ; Cys : UGU, UGC ; Trp : UGG ; Pro : CCU, CCC, CCA, CCG ; His : CAU, CAC ; Gln : CAA, CAG ; Arg : CGU, CGC, CGA, CGG, AGA, AGG ; Ile : AUU, AUC, AUA ; Met : AUG ; Thr : ACU, ACC, ACA, ACG ; Asn : AAU, AAC ; Lys : AAA, AAG ; Val : GUU, GUC, GUA, GUG ; Ala : GCU, GCC, GCA, GCG ; Ac.asp : GAU, GAC ; Ac.glu : GAA, GAG ; Gly : GGU, GGC, GGA, GGG.">
+  <!--
+    Sujet de SVT 2020, session normale, filière SVT (NS 32F), exercice 2, document 3, page 4.
+  -->
+  <rect x="4" y="4" width="616" height="398" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M4 4L100 50" stroke="var(--figure-ink)" stroke-width="1" fill="none" stroke-linejoin="round"/>
+  <text x="96" y="19" fill="var(--figure-ink)" font-size="10.5" text-anchor="end" font-weight="600">2<tspan dy="-4" font-size="9">ème</tspan><tspan dy="4"> lettre</tspan></text>
+  <text x="8" y="45" fill="var(--figure-ink)" font-size="10.5" font-weight="600">1<tspan dy="-4" font-size="9">ère</tspan><tspan dy="4"> lettre</tspan></text>
+  <text x="592" y="22" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">3<tspan dy="-4" font-size="9">ème</tspan></text>
+  <text x="592" y="38" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">lettre</text>
+  <text x="158" y="30" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">U</text>
+  <text x="274" y="30" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">C</text>
+  <text x="390" y="30" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">A</text>
+  <text x="506" y="30" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">G</text>
+  <path d="M100 4V402" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M216 4V402" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M332 4V402" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M448 4V402" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M564 4V402" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M154 50V402" stroke="var(--figure-ink)" stroke-width="0.9" fill="none" stroke-linejoin="round"/>
+  <path d="M270 50V402" stroke="var(--figure-ink)" stroke-width="0.9" fill="none" stroke-linejoin="round"/>
+  <path d="M386 50V402" stroke="var(--figure-ink)" stroke-width="0.9" fill="none" stroke-linejoin="round"/>
+  <path d="M502 50V402" stroke="var(--figure-ink)" stroke-width="0.9" fill="none" stroke-linejoin="round"/>
+  <path d="M4 50H620" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="52" y="99" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">U</text>
+  <text x="592" y="65.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">U</text>
+  <text x="127" y="65.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UUU</text>
+  <text x="243" y="65.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UCU</text>
+  <text x="359" y="65.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UAU</text>
+  <text x="475" y="65.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UGU</text>
+  <text x="592" y="87.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">C</text>
+  <path d="M564 72H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="87.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UUC</text>
+  <path d="M100 72H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="87.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UCC</text>
+  <path d="M216 72H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="87.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UAC</text>
+  <path d="M332 72H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="87.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UGC</text>
+  <path d="M448 72H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="592" y="109.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">A</text>
+  <path d="M564 94H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="109.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UUA</text>
+  <path d="M100 94H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="109.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UCA</text>
+  <path d="M216 94H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="109.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">UAA</text>
+  <path d="M332 94H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="109.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">UGA</text>
+  <path d="M448 94H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="592" y="131.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">G</text>
+  <path d="M564 116H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="131.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UUG</text>
+  <path d="M100 116H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="131.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UCG</text>
+  <path d="M216 116H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="131.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">UAG</text>
+  <path d="M332 116H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="131.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">UGG</text>
+  <path d="M448 116H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="185" y="76.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Phe</text>
+  <path d="M154 94H216" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="185" y="120.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Leu</text>
+  <text x="301" y="98.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ser</text>
+  <text x="417" y="76.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Tyr</text>
+  <path d="M386 94H448" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="417" y="120.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">STOP</text>
+  <text x="533" y="76.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cys</text>
+  <path d="M502 94H564" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="533" y="109.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">STOP</text>
+  <path d="M502 116H564" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="533" y="131.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Trp</text>
+  <path d="M4 138H620" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="52" y="187" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">C</text>
+  <text x="592" y="153.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">U</text>
+  <text x="127" y="153.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CUU</text>
+  <text x="243" y="153.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CCU</text>
+  <text x="359" y="153.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CAU</text>
+  <text x="475" y="153.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CGU</text>
+  <text x="592" y="175.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">C</text>
+  <path d="M564 160H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="175.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CUC</text>
+  <path d="M100 160H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="175.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CCC</text>
+  <path d="M216 160H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="175.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CAC</text>
+  <path d="M332 160H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="175.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CGC</text>
+  <path d="M448 160H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="592" y="197.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">A</text>
+  <path d="M564 182H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="197.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CUA</text>
+  <path d="M100 182H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="197.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CCA</text>
+  <path d="M216 182H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="197.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CAA</text>
+  <path d="M332 182H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="197.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CGA</text>
+  <path d="M448 182H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="592" y="219.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">G</text>
+  <path d="M564 204H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="219.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CUG</text>
+  <path d="M100 204H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="219.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CCG</text>
+  <path d="M216 204H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="219.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CAG</text>
+  <path d="M332 204H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="219.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CGG</text>
+  <path d="M448 204H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="185" y="186.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Leu</text>
+  <text x="301" y="186.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Pro</text>
+  <text x="417" y="164.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">His</text>
+  <path d="M386 182H448" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="417" y="208.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Gln</text>
+  <text x="533" y="186.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Arg</text>
+  <path d="M4 226H620" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="52" y="275" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">A</text>
+  <text x="592" y="241.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">U</text>
+  <text x="127" y="241.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AUU</text>
+  <text x="243" y="241.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">ACU</text>
+  <text x="359" y="241.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AAU</text>
+  <text x="475" y="241.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AGU</text>
+  <text x="592" y="263.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">C</text>
+  <path d="M564 248H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="263.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AUC</text>
+  <path d="M100 248H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="263.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">ACC</text>
+  <path d="M216 248H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="263.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AAC</text>
+  <path d="M332 248H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="263.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AGC</text>
+  <path d="M448 248H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="592" y="285.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">A</text>
+  <path d="M564 270H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="285.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AUA</text>
+  <path d="M100 270H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="285.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">ACA</text>
+  <path d="M216 270H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="285.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AAA</text>
+  <path d="M332 270H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="285.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AGA</text>
+  <path d="M448 270H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="592" y="307.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">G</text>
+  <path d="M564 292H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="307.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">AUG</text>
+  <path d="M100 292H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="307.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">ACG</text>
+  <path d="M216 292H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="307.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AAG</text>
+  <path d="M332 292H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="307.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">AGG</text>
+  <path d="M448 292H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="185" y="263.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ile</text>
+  <path d="M154 292H216" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="185" y="307.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Met</text>
+  <text x="301" y="274.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Thr</text>
+  <text x="417" y="252.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Asn</text>
+  <path d="M386 270H448" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="417" y="296.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lys</text>
+  <text x="533" y="252.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ser</text>
+  <path d="M502 270H564" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="533" y="296.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Arg</text>
+  <path d="M4 314H620" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="52" y="363" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">G</text>
+  <text x="592" y="329.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">U</text>
+  <text x="127" y="329.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GUU</text>
+  <text x="243" y="329.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GCU</text>
+  <text x="359" y="329.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GAU</text>
+  <text x="475" y="329.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GGU</text>
+  <text x="592" y="351.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">C</text>
+  <path d="M564 336H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="351.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GUC</text>
+  <path d="M100 336H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="351.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GCC</text>
+  <path d="M216 336H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="351.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GAC</text>
+  <path d="M332 336H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="351.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GGC</text>
+  <path d="M448 336H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="592" y="373.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">A</text>
+  <path d="M564 358H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="373.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GUA</text>
+  <path d="M100 358H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="373.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GCA</text>
+  <path d="M216 358H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="373.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GAA</text>
+  <path d="M332 358H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="373.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GGA</text>
+  <path d="M448 358H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="592" y="395.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">G</text>
+  <path d="M564 380H620" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="127" y="395.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GUG</text>
+  <path d="M100 380H154" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="243" y="395.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GCG</text>
+  <path d="M216 380H270" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="359" y="395.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GAG</text>
+  <path d="M332 380H386" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="475" y="395.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">GGG</text>
+  <path d="M448 380H502" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="185" y="362.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Val</text>
+  <text x="301" y="362.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ala</text>
+  <text x="417" y="340.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ac.asp</text>
+  <path d="M386 358H448" stroke="var(--figure-ink)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="417" y="384.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ac.glu</text>
+  <text x="533" y="362.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Gly</text>
+  <text x="312" y="424" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>
