@@ -67,6 +67,7 @@ scene("doses", {
   render() {
     const p = this.p, d2 = p.dose2 > 0.5, u = d2 ? U2 : U_DOSE, pl = d2 ? DOSE2.plateau : 2, n = clamp(p.n * p.saw, 0, 30);
     const X = (t) => this.X(t), Y = (q) => this.Y(q), f = (v) => v.toFixed(1);
+    this.ti.set(d2 ? "Deux comprimés chaque matin" : "Un comprimé chaque matin", "modèle simplifié : en 24 heures, le corps en élimine la moitié");
     this.axX.setAttribute("x1", f(X(0))); this.axX.setAttribute("x2", f(X(30) + 8)); this.axX.setAttribute("y1", 620); this.axX.setAttribute("y2", 620);
     this.axY.setAttribute("x1", f(X(0))); this.axY.setAttribute("x2", f(X(0))); this.axY.setAttribute("y1", 620); this.axY.setAttribute("y2", 128);
     this.yt.forEach((q) => { const ok = q.v <= (d2 ? 4 : 2); q.l.setAttribute("x1", f(X(0) - 6)); q.l.setAttribute("x2", f(X(0))); q.l.setAttribute("y1", f(Y(q.v))); q.l.setAttribute("y2", f(Y(q.v))); q.t.setAttribute("x", f(X(0) - 12)); q.t.setAttribute("y", f(Y(q.v) + 5)); q.l.style.opacity = q.t.style.opacity = ok ? 1 : 0; });
@@ -82,7 +83,7 @@ scene("doses", {
     // la valeur au dernier sommet
     const k = Math.max(1, Math.round(n)), uk = u[k];
     setFx(this.fn, `jour ${k} : *u*_{${k}} ${Math.abs(Number(uk.toFixed(6)) - uk) < 1e-12 ? "=" : "≈"} ${fmt6(uk)}`); show(this.fn, p.fin * clamp(p.saw * 2 - 1, 0, 1));
-    setFx(this.fn2, k >= 7 ? `il manque ${pl - uk >= 0.01 ? fr(pl - uk, 3) : sciF(pl - uk, 1)} pour atteindre ${ent(pl)}` : ""); show(this.fn2, p.fin * clamp(p.saw * 2 - 1, 0, 1));
+    setFx(this.fn2, k >= 7 && !d2 ? `il manque ${pl - uk >= 0.01 ? fr(pl - uk, 3) : sciF(pl - uk, 1)} pour atteindre ${ent(pl)}` : ""); show(this.fn2, p.fin * clamp(p.saw * 2 - 1, 0, 1));
     this.tbl.forEach((q) => setFx(q.t, fmt6(U_DOSE[q.n]) + (q.n >= 7 ? "…" : ""))); show(this.tb, p.tab);
   },
 });

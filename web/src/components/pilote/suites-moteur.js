@@ -269,12 +269,12 @@ const STEPS=[
     {t:M('n\\ge \\dfrac{\\ln 0{,}01}{\\ln \\frac12}','<i>n</i> ≥ ln 0,01 / ln ½'),ok:true,fb:'Oui : on divise par ln ½ &lt; 0, donc le sens de l’inégalité est renversé.'},
     {t:M('n\\le \\dfrac{\\ln 0{,}01}{\\ln \\frac12}','<i>n</i> ≤ ln 0,01 / ln ½'),indice:'Par quel signe divises-tu, et que devient le sens de l’inégalité ?',fb:`Tu as gardé le sens en divisant par ln ½ &lt; 0. Diviser par un négatif le renverse : <i>n</i> ≥ ${fr(T.LN001_LNDEMI,2)}, pas <i>n</i> ≤.`},
     {t:M('n\\ge \\dfrac{\\ln 0{,}01}{\\ln 2}','<i>n</i> ≥ ln 0,01 / ln 2'),indice:'Que vaut ln ½ : ln 2 ou −ln 2 ?',fb:`Tu as remplacé ln ½ par ln 2 : or ln ½ = −ln 2. Ton quotient vaut ${fr(T.LN001_LN2,2)}, et ${'<i>n</i>'} ≥ ${fr(T.LN001_LN2,2)} est vrai dès le jour 0 : ce n’est pas le seuil.`}]}},
-{cle:'retour-dose',beat:8,scene:'doses',set:{n:30,dose2:1,plaf:1,bas:1},sujet:'la dose fixe la hauteur',
+{cle:'retour-dose',beat:8,scene:'doses',set:{n:3,dose2:1,plaf:0,bas:0},d:1,sujet:'la dose fixe la hauteur',
   text:[`Deux comprimés chaque matin : ${un1} = ½${un} + 2.`,{t:'Quel est le plateau ?',fort:true}],
   verifie:{...VF([
     [ent(T.DOSE2.plateau),true,`Oui : ℓ = ½ℓ + 2 donne ℓ = ${ent(T.DOSE2.plateau)}, atteint à 1 % près au même ${T.SEUIL2}ᵉ jour.`],
     [ent(T.DOSE2_FAUX.deux),false,'Tu as gardé l’ancien plateau. La dose compte : ℓ = ½ℓ + 2 donne un autre plateau.','Le plateau changeait-il quand la dose double ?'],
-    [ent(T.DOSE2_FAUX.trois),false,'Tu as ajouté 1 à l’ancien plateau au lieu de résoudre ℓ = <i>f</i>(ℓ). Résous ℓ = ½ℓ + 2.','Résous ℓ = ½ℓ + 2 : que vaut ℓ ?']]),apres:{html:'<b>La dose fixe la hauteur, la demi-vie fixe le temps.</b> L’énigme est résolue.'}}},
+    [ent(T.DOSE2_FAUX.trois),false,'Tu as ajouté 1 à l’ancien plateau au lieu de résoudre ℓ = <i>f</i>(ℓ). Résous ℓ = ½ℓ + 2.','Résous ℓ = ½ℓ + 2 : que vaut ℓ ?']]),reveal:[{p:{n:30},d:2600},{p:{plaf:1,bas:1},d:700}],apres:{html:'<b>La dose fixe la hauteur, la demi-vie fixe le temps.</b> L’énigme est résolue.'}}},
 
 /* ===== 9. au bac ===== */
 {cle:'bac',beat:9,scene:'toile',set:{f:'bac22',cb:0,diag:0,u0:1,k:0,zoom:0,cad:0,fixe:0,zone:0,ecart:0,axeU:0,pt1:0,bornes:1,lecU:0,wr:0},sujet:'le premier geste d’une suite récurrente',

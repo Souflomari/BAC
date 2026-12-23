@@ -517,7 +517,7 @@ const surClicL=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');
 const surToucheL=()=>setTimeout(majSaut,0);
 root.addEventListener('click',surClicL);window.addEventListener('keydown',surToucheL);
 
-return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,profileHTML,
+return {BEATS,STEPS,CTL,mots,autrement:Object.fromEntries(Object.entries(AUTREMENT).map(([k,t])=>[k,fnHTML(insec(t))])),profileHTML,
   reset(){resetS();},
   plain:s=>s.replace(/1\/n/g,'1 sur n').replace(/1,01/g,'1 virgule 01').replace(/⇔/g,' équivaut à ').replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini').replace(/e\^/g,'e puissance '),
   demonter(){clearTimeout(minuteur);root.removeEventListener('click',surClicL);window.removeEventListener('keydown',surToucheL);}};
