@@ -2450,10 +2450,18 @@ entries:
 
       **Document 1**
 
-      | | Croisement | La génération obtenue |
-      |---|---|---|
-      | **Croisement 1 :** | Entre une plante P₁ à **fleurs violettes** et **axillaires** et une plante P₂ à **fleurs blanches** et **apicales**. | La génération F₁ : Toutes les plantes sont à **fleurs violettes** et **axillaires**. |
-      | **Croisement 2 :** | Entre les plantes F₁. | La génération F₂ est constituée de :<br>- 91 plantes à fleurs violets et axillaires,<br>- 32 plantes à fleurs violets et apicales,<br>- 29 plantes à fleurs blanches et axillaires,<br>- 8 plantes à fleurs blanches et apicales. |
+      **Croisement 1 :** Entre une plante P₁ à **fleurs violettes** et **axillaires** et une plante P₂ à **fleurs blanches** et **apicales**.
+
+      La génération obtenue : La génération F₁ : Toutes les plantes sont à **fleurs violettes** et **axillaires**.
+
+      **Croisement 2 :** Entre les plantes F₁.
+
+      La génération obtenue : La génération F₂ est constituée de :
+
+      - 91 plantes à fleurs violets et axillaires,
+      - 32 plantes à fleurs violets et apicales,
+      - 29 plantes à fleurs blanches et axillaires,
+      - 8 plantes à fleurs blanches et apicales.
     questions:
       - id: "1"
         revoir: pilote/transmission
@@ -2543,10 +2551,18 @@ entries:
 
           **Document 2**
 
-          | | Croisements | La génération obtenue |
-          |---|---|---|
-          | **Croisement 3 :** | Entre des plantes qui ont des **fleurs pourpres** et des **grains de pollen longs** et des plantes qui ont des **fleurs rouges** et des **grains de pollen ronds** | La génération F₁ :<br>Les individus ont tous des **fleurs pourpres** et des **grains de pollen qui sont longs**. |
-          | **Croisement 4 :** | Plantes F₁ entre elles | génération F₂ est constituée de :<br>- 483 plantes avec des fleurs pourpres et des grains de pollen longs,<br>- 39 plantes avec des fleurs pourpres et des grains de pollen ronds,<br>- 37 plantes avec des fleurs rouges et des grains de pollen longs,<br>- 133 plantes avec des fleurs rouges et des grains de pollen ronds. |
+          **Croisement 3 :** Entre des plantes qui ont des **fleurs pourpres** et des **grains de pollen longs** et des plantes qui ont des **fleurs rouges** et des **grains de pollen ronds**
+
+          La génération obtenue : La génération F₁ : Les individus ont tous des **fleurs pourpres** et des **grains de pollen qui sont longs**.
+
+          **Croisement 4 :** Plantes F₁ entre elles
+
+          La génération obtenue : génération F₂ est constituée de :
+
+          - 483 plantes avec des fleurs pourpres et des grains de pollen longs,
+          - 39 plantes avec des fleurs pourpres et des grains de pollen ronds,
+          - 37 plantes avec des fleurs rouges et des grains de pollen longs,
+          - 133 plantes avec des fleurs rouges et des grains de pollen ronds.
 
           **3.** Que **déduisez-vous** du troisième croisement. (0,75pt)
 

@@ -34,7 +34,8 @@
 >   puis « R₁ » dans les questions ; rendu « R₁ » partout dans l'énoncé.
 > - Exercice 1, question 4 : le sujet donne 1 point, le corrigé « 0,25×3 », soit 0,75. On garde le point du sujet.
 > - Le tableau du I et celui du IV de la partie I sont servis proposition par proposition.
-> - Exercice 2 : les symboles, imprimés après les questions 2 et 4, sont donnés avec les questions 1 et 3, dont les réponses s'en servent.
+> - Exercice 2 : les tableaux des documents 1 et 2 (croisement ; génération obtenue) sont rendus en liste, mot pour mot : un tableau de phrases ne se
+>   lit pas au téléphone. Les symboles, imprimés après les questions 2 et 4, sont donnés avec les questions 1 et 3, dont les réponses s'en servent.
 > - Dans le corrigé, les lignes de points sont omises, et la note de la colonne de droite est mise en gras à la fin de l'élément. Une note
 >   écrite « 0,25×3 » reste écrite ainsi. Exercice 2, question 5 : les trois notes 0,5 vont aux trois calculs, dans l'ordre.
 >
@@ -279,10 +280,18 @@ En 1856 Mendel entama ses expériences d'hybridations sur la plante du petit poi
 
 **Document 1**
 
-| | Croisement | La génération obtenue |
-|---|---|---|
-| **Croisement 1 :** | Entre une plante P₁ à **fleurs violettes** et **axillaires** et une plante P₂ à **fleurs blanches** et **apicales**. | La génération F₁ : Toutes les plantes sont à **fleurs violettes** et **axillaires**. |
-| **Croisement 2 :** | Entre les plantes F₁. | La génération F₂ est constituée de :<br>- 91 plantes à fleurs violets et axillaires,<br>- 32 plantes à fleurs violets et apicales,<br>- 29 plantes à fleurs blanches et axillaires,<br>- 8 plantes à fleurs blanches et apicales. |
+**Croisement 1 :** Entre une plante P₁ à **fleurs violettes** et **axillaires** et une plante P₂ à **fleurs blanches** et **apicales**.
+
+La génération obtenue : La génération F₁ : Toutes les plantes sont à **fleurs violettes** et **axillaires**.
+
+**Croisement 2 :** Entre les plantes F₁.
+
+La génération obtenue : La génération F₂ est constituée de :
+
+- 91 plantes à fleurs violets et axillaires,
+- 32 plantes à fleurs violets et apicales,
+- 29 plantes à fleurs blanches et axillaires,
+- 8 plantes à fleurs blanches et apicales.
 
 **1.** Que **déduisez-vous** du premier croisement. (0,75pt)
 
@@ -299,10 +308,18 @@ Batron et Punnetse se sont intéressés par 2 caractères chez le pois : la coul
 
 **Document 2**
 
-| | Croisements | La génération obtenue |
-|---|---|---|
-| **Croisement 3 :** | Entre des plantes qui ont des **fleurs pourpres** et des **grains de pollen longs** et des plantes qui ont des **fleurs rouges** et des **grains de pollen ronds** | La génération F₁ :<br>Les individus ont tous des **fleurs pourpres** et des **grains de pollen qui sont longs**. |
-| **Croisement 4 :** | Plantes F₁ entre elles | génération F₂ est constituée de :<br>- 483 plantes avec des fleurs pourpres et des grains de pollen longs,<br>- 39 plantes avec des fleurs pourpres et des grains de pollen ronds,<br>- 37 plantes avec des fleurs rouges et des grains de pollen longs,<br>- 133 plantes avec des fleurs rouges et des grains de pollen ronds. |
+**Croisement 3 :** Entre des plantes qui ont des **fleurs pourpres** et des **grains de pollen longs** et des plantes qui ont des **fleurs rouges** et des **grains de pollen ronds**
+
+La génération obtenue : La génération F₁ : Les individus ont tous des **fleurs pourpres** et des **grains de pollen qui sont longs**.
+
+**Croisement 4 :** Plantes F₁ entre elles
+
+La génération obtenue : génération F₂ est constituée de :
+
+- 483 plantes avec des fleurs pourpres et des grains de pollen longs,
+- 39 plantes avec des fleurs pourpres et des grains de pollen ronds,
+- 37 plantes avec des fleurs rouges et des grains de pollen longs,
+- 133 plantes avec des fleurs rouges et des grains de pollen ronds.
 
 **3.** Que **déduisez-vous** du troisième croisement. (0,75pt)
 

@@ -918,7 +918,7 @@ entries:
 
           **0,25×3**
         reasoning: |-
-          **D'abord, les axes.** La courbe du virus (trait plein) se lit à **gauche**. Les lymphocytes T<sub>C</sub> et les anticorps se lisent à **droite**.
+          **D'abord, les axes.** La courbe du virus (trait plein) se lit à **gauche**. Les lymphocytes T cytotoxiques (**LTc**, notés aussi Tc) et les anticorps se lisent à **droite**.
 
           **Décris en deux temps.**
 
@@ -928,11 +928,11 @@ entries:
           **Explique chaque temps.**
 
           - **Il augmente**, parce que le virus se multiplie et que la réponse immunitaire n'est pas encore prête.
-          - **Il diminue**, parce que l'organisme l'élimine. Regarde les deux autres courbes : les T<sub>C</sub> montent à partir du 5ᵉ jour, les anticorps à partir du 7ᵉ jour environ. Les **T<sub>C</sub>** détruisent les cellules infectées. Les **anticorps** se fixent sur le virus et le neutralisent.
+          - **Il diminue**, parce que l'organisme l'élimine. Regarde les deux autres courbes : les LTc montent à partir du 5ᵉ jour, les anticorps à partir du 7ᵉ jour environ. Les **LTc** détruisent les cellules infectées. Les **anticorps** se fixent sur le virus et le neutralisent.
 
           **Le piège :** confondre décrire et expliquer. Décrire, c'est dire ce que fait la courbe, avec des nombres. Expliquer, c'est dire **pourquoi**.
 
-          **L'oubli fréquent :** les deux armes. Il faut citer les T<sub>C</sub> (réponse cellulaire) **et** les anticorps (réponse humorale).
+          **L'oubli fréquent :** les deux armes. Il faut citer les LTc (réponse cellulaire) **et** les anticorps (réponse humorale).
       - id: "2"
         stem: |-
           2\. **Comparez** la réaction du système immunitaire lors d'une réponse immunitaire primaire et d'une réponse secondaire, et **déduisez**, en **justifiant** votre réponse, l'existence d'une mémoire immunitaire. (0,75 pts)
@@ -950,17 +950,17 @@ entries:
 
           | | Réponse primaire (a) | Réponse secondaire (b) |
           |---|:-:|:-:|
-          | T<sub>C</sub>, au plus haut | environ **500** UA | environ **4900** UA |
+          | LTc, au plus haut | environ **500** UA | environ **4900** UA |
           | Anticorps, au plus haut | environ **550** UA | environ **1100** UA |
           | Virus éliminé vers | **11 à 12** jours | **5 à 6** jours |
 
-          La réponse secondaire est donc plus **forte** (presque 10 fois plus de T<sub>C</sub>, 2 fois plus d'anticorps) et plus **rapide**.
+          La réponse secondaire est donc plus **forte** (presque 10 fois plus de LTc, 2 fois plus d'anticorps) et plus **rapide**.
 
           **Ce qu'on en déduit.** Le virus est le même. La seule différence : les souris de la figure (b) l'ont **déjà rencontré**. Leur organisme s'en est « souvenu ». Il a gardé des **lymphocytes mémoire**, prêts à réagir. C'est la **mémoire immunitaire**.
 
           **Un autre indice sur la courbe (b) :** au jour 0, il y a déjà des anticorps, environ 270 UA. Ils restent de la première infection.
 
-          **Le piège :** les deux axes. 4900 se lit à droite. À gauche, tu lirais 9,8, et cela ne voudrait rien dire pour les T<sub>C</sub>.
+          **Le piège :** les deux axes. 4900 se lit à droite. À gauche, tu lirais 9,8, et cela ne voudrait rien dire pour les LTc.
 
           **L'oubli fréquent :** justifier. « Il y a une mémoire » ne suffit pas. Écris « **car** la deuxième réponse est plus rapide et plus forte ».
       - id: "3"
