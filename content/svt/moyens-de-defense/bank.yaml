@@ -1097,9 +1097,9 @@ entries:
 
           → des interleukines sécrétées par les lymphocytes T4 spécifiques à Listeria.
         reasoning: |-
-          **Compare avec des nombres**, aux mêmes jours :
+          **Compare avec des nombres**, aux mêmes jours. Tube 1 : sans interleukines. Tube 2 : avec interleukines.
 
-          | | Tube 1 (sans interleukines) | Tube 2 (avec interleukines) |
+          | | Tube 1, sans | Tube 2, avec |
           |---|:-:|:-:|
           | **2ème jour** | environ 14 % | environ 80 % |
           | **5ème jour** | environ 17 % | environ 91 % |

@@ -2700,7 +2700,7 @@ entries:
       - id: "1"
         revoir: pilote/transmission
         stem: |-
-          - **1ᵉʳ Croisement :** on croise des individus à crête rosacée et des individus à crête simple, on obtient une descendance composée uniquement d'individus à crête rosacée.
+          - **1er Croisement :** on croise des individus à crête rosacée et des individus à crête simple, on obtient une descendance composée uniquement d'individus à crête rosacée.
 
           ***NB : le croisement inverse donne les mêmes résultats.***
 
@@ -2728,11 +2728,11 @@ entries:
       - id: 2-a
         revoir: pilote/transmission
         stem: |-
-          - **2ᵉᵐᵉ Croisement :** on croise des individus à crête de couleur rose entre eux, on obtient une descendance composée de :
+          - **2ème Croisement :** on croise des individus à crête de couleur rose entre eux, on obtient une descendance composée de :
             - 2/3 individus à crête de couleur rose ;
             - 1/3 individus à crête de couleur rouge.
 
-          **2.** En vous basant sur les résultats de ce 2ᵉᵐᵉ croisement :
+          **2.** En vous basant sur les résultats de ce 2ème croisement :
 
           **a- Déterminez** le mode de transmission du caractère relatif à la couleur de la crête. **(0,5 pt)**
 
@@ -2797,13 +2797,13 @@ entries:
       - id: "3"
         revoir: pilote/transmission
         stem: |-
-          - **3ᵉᵐᵉ Croisement :** on croise des individus à crête rosacée et de couleur rose avec des individus à crête simple et de couleur rouge, on obtient une génération F₁ composée de :
+          - **3ème Croisement :** on croise des individus à crête rosacée et de couleur rose avec des individus à crête simple et de couleur rouge, on obtient une génération F₁ composée de :
             - 50 % d'individus à crête rosacée et de couleur rose ;
             - 50 % d'individus à crête rosacée et de couleur rouge.
 
-          **3. Donnez** les génotypes possibles des parents de ce 3ᵉᵐᵉ croisement. **(0,5 pt)**
+          **3. Donnez** les génotypes possibles des parents de ce 3ème croisement. **(0,5 pt)**
         corrige_officiel: |-
-          **● Les génotypes possibles des parents du 3ᵉᵐᵉ croisement :**
+          **● Les génotypes possibles des parents du 3ème croisement :**
 
           ***▪ Si les deux gènes sont indépendants :*** **0,25pt**
 
@@ -2838,9 +2838,9 @@ entries:
       - id: "4"
         revoir: pilote/transmission
         stem: |-
-          - **4ᵉᵐᵉ Croisement :** on croise des individus de la génération F₁ : l'un à crête rosacée et de couleur rose et l'autre à crête rosacée et de couleur rouge.
+          - **4ème Croisement :** on croise des individus de la génération F₁ : l'un à crête rosacée et de couleur rose et l'autre à crête rosacée et de couleur rouge.
 
-          **4.** Considérant que les deux gènes sont indépendants et en vous aidant d'un échiquier de croisement, **donnez** les résultats attendus après ce 4ᵉᵐᵉ croisement. **(1 pt)**
+          **4.** Considérant que les deux gènes sont indépendants et en vous aidant d'un échiquier de croisement, **donnez** les résultats attendus après ce 4ème croisement. **(1 pt)**
         corrige_officiel: |-
           ***● Résultats théoriques attendus :***
 

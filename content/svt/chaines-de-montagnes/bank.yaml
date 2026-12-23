@@ -941,13 +941,22 @@ entries:
 
           Accepter deux différences en tenant compte les critères suivants : l'origine du granite, la relation avec le métamorphisme, l'étendue géographique, les conditions de formation.
         reasoning: |-
-          Une différence, c'est **un critère** et **deux réponses**, une pour chaque granite. Choisis deux lignes de ce tableau :
+          Une différence, c'est **un critère** et **deux réponses**, une pour chaque granite. Choisis-en deux parmi ces trois :
 
-          | Critère | Granite intrusif | Granite d'anatexie |
-          |---|---|---|
-          | **Origine** | un magma venu de plus bas, qui monte et traverse d'autres roches | la fusion partielle, **sur place**, de roches métamorphiques |
-          | **Lien avec le métamorphisme** | il le **provoque** : sa chaleur cuit les roches voisines (auréole de contact) | il en est la **suite** : gneiss → migmatite → granite |
-          | **Étendue** | limitée, avec des bords nets | grande, avec un passage progressif aux roches voisines |
+          **L'origine**
+
+          - Intrusif : un magma venu de plus bas, qui monte et traverse d'autres roches.
+          - D'anatexie : la fusion partielle, **sur place**, de roches métamorphiques.
+
+          **Le lien avec le métamorphisme**
+
+          - Intrusif : il le **provoque**. Sa chaleur cuit les roches voisines (auréole de contact).
+          - D'anatexie : il en est la **suite** (gneiss → migmatite → granite).
+
+          **L'étendue**
+
+          - Intrusif : limitée, avec des bords nets.
+          - D'anatexie : grande, avec un passage progressif aux roches voisines.
 
           **Ce qu'on écrit :** « Le granite intrusif vient d'un magma qui traverse des roches déjà en place, **alors que** le granite d'anatexie se forme sur place, par fusion partielle de roches métamorphiques. » Puis une deuxième phrase, sur un autre critère.
 
@@ -964,12 +973,12 @@ entries:
         reasoning: |-
           Même méthode : un critère, puis les deux réponses.
 
-          | Critère | Lithosphère océanique | Lithosphère continentale |
+          | | Océanique | Continentale |
           |---|---|---|
           | **Densité** | plus dense | moins dense |
           | **Épaisseur** | plus mince | plus épaisse |
-          | **Roches de la croûte** | basalte et gabbro | surtout du granite |
-          | **Âge** | jeune (moins de 200 millions d'années environ) | peut être très vieille (plusieurs milliards d'années) |
+          | **Croûte** | basalte et gabbro | surtout du granite |
+          | **Âge** | moins de 200 millions d'années environ | jusqu'à plusieurs milliards d'années |
           | **Où ?** | sous les océans | sous les continents |
 
           Les deux plus faciles à retenir : la **densité** et la **composition**. C'est parce qu'elle est plus dense que la lithosphère océanique plonge dans une subduction.
@@ -1027,11 +1036,11 @@ entries:
 
           | Où ? | Pression | Température |
           |---|---|---|
-          | **Subduction** | haute | **basse** (la plaque froide plonge vite) |
+          | **Subduction** | haute | **basse** |
           | **Collision** | haute | **haute** |
-          | **Autour d'un granite intrusif** | basse | **haute** |
+          | **Près d'un granite intrusif** | basse | **haute** |
 
-          **Le piège :** la réponse b. C'est le métamorphisme de la **subduction**.
+          **Le piège :** la réponse b. C'est le métamorphisme de la **subduction** : la plaque froide plonge vite, elle n'a pas le temps de chauffer.
       - id: II-3
         points: 0.5
         revoir: svt/granitisation-deformation
@@ -1076,7 +1085,7 @@ entries:
       - id: III-a
         points: 0.25
         stem: |-
-          **III- Recopiez** sur votre feuille de rédaction la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre " **Vrai** " ou "**Faux**"**. (1 pt)**
+          **III- Recopiez** sur votre feuille de rédaction la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre “ **Vrai** ” ou “**Faux**”**. (1 pt)**
 
           **a** — Les chaînes d'obduction résultent du chevauchement d'une lithosphère océanique sur une lithosphère continentale.
         corrige_officiel: |-

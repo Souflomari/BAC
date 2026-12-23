@@ -21,6 +21,7 @@
 > - Les valeurs données sous les documents sont **lues sur les tracés**, pas imprimées : à 1 ou 2 près.
 > - Exercice 4, document 2 : la courbe du tube 2 n'a pas de point au jour 1, et le dernier point des deux courbes est à un sixième trait sans nombre.
 >   Document 3, figure b : un trait sans nombre au-dessus de 100. Rendus tels quels.
+> - Partie I, III : les guillemets droits du sujet sont composés en guillemets courbes, que la page affiche correctement.
 > - Coquilles gardées : « poucentage », « pésente », « déstruction », « inféctées ». Partie I, II-3-c : pas de point final.
 > - Les tableaux du II et du III de la partie I sont servis proposition par proposition.
 > - Partie I, IV : « nom de cette structure » et « les noms des éléments numérotés » sont soulignés sur le sujet ; le soulignement n'est pas rendu.
@@ -94,7 +95,7 @@ Source: https://www.alloschool.com/assets/documents/course-398/examen-national-s
 
 **d-** le basalte.
 
-**III- Recopiez** sur votre feuille de rédaction la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre " **Vrai** " ou "**Faux**"**. (1 pt)**
+**III- Recopiez** sur votre feuille de rédaction la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre “ **Vrai** ” ou “**Faux**”**. (1 pt)**
 
 **a** — Les chaînes d'obduction résultent du chevauchement d'une lithosphère océanique sur une lithosphère continentale.
 
@@ -408,7 +409,7 @@ Chez les poulets, la crête peut avoir des couleurs et des formes différentes :
 
 Pour déterminer le mode de transmission de ces deux caractères, on propose les croisements suivants :
 
-- **1ᵉʳ Croisement :** on croise des individus à crête rosacée et des individus à crête simple, on obtient une descendance composée uniquement d'individus à crête rosacée.
+- **1er Croisement :** on croise des individus à crête rosacée et des individus à crête simple, on obtient une descendance composée uniquement d'individus à crête rosacée.
 
 ***NB : le croisement inverse donne les mêmes résultats.***
 
@@ -416,11 +417,11 @@ Pour déterminer le mode de transmission de ces deux caractères, on propose les
 
 ***Utiliser les symboles R et r pour représenter les allèles du gène responsable de la forme de la crête.***
 
-- **2ᵉᵐᵉ Croisement :** on croise des individus à crête de couleur rose entre eux, on obtient une descendance composée de :
+- **2ème Croisement :** on croise des individus à crête de couleur rose entre eux, on obtient une descendance composée de :
   - 2/3 individus à crête de couleur rose ;
   - 1/3 individus à crête de couleur rouge.
 
-**2.** En vous basant sur les résultats de ce 2ᵉᵐᵉ croisement :
+**2.** En vous basant sur les résultats de ce 2ème croisement :
 
 **a- Déterminez** le mode de transmission du caractère relatif à la couleur de la crête. **(0,5 pt)**
 
@@ -428,15 +429,15 @@ Pour déterminer le mode de transmission de ces deux caractères, on propose les
 
 **b-** En vous aidant d'un échiquier de croisement, **expliquez** les résultats obtenus. **(0,5 pt)**
 
-- **3ᵉᵐᵉ Croisement :** on croise des individus à crête rosacée et de couleur rose avec des individus à crête simple et de couleur rouge, on obtient une génération F₁ composée de :
+- **3ème Croisement :** on croise des individus à crête rosacée et de couleur rose avec des individus à crête simple et de couleur rouge, on obtient une génération F₁ composée de :
   - 50 % d'individus à crête rosacée et de couleur rose ;
   - 50 % d'individus à crête rosacée et de couleur rouge.
 
-**3. Donnez** les génotypes possibles des parents de ce 3ᵉᵐᵉ croisement. **(0,5 pt)**
+**3. Donnez** les génotypes possibles des parents de ce 3ème croisement. **(0,5 pt)**
 
-- **4ᵉᵐᵉ Croisement :** on croise des individus de la génération F₁ : l'un à crête rosacée et de couleur rose et l'autre à crête rosacée et de couleur rouge.
+- **4ème Croisement :** on croise des individus de la génération F₁ : l'un à crête rosacée et de couleur rose et l'autre à crête rosacée et de couleur rouge.
 
-**4.** Considérant que les deux gènes sont indépendants et en vous aidant d'un échiquier de croisement, **donnez** les résultats attendus après ce 4ᵉᵐᵉ croisement. **(1 pt)**
+**4.** Considérant que les deux gènes sont indépendants et en vous aidant d'un échiquier de croisement, **donnez** les résultats attendus après ce 4ème croisement. **(1 pt)**
 
 ### Corrigé officiel — Partie II, Exercice 3 : la crête des poulets (NR 32F, p. 3 et 4 sur 5)
 
@@ -480,7 +481,7 @@ Pour déterminer le mode de transmission de ces deux caractères, on propose les
 
 **Question 3**
 
-**● Les génotypes possibles des parents du 3ᵉᵐᵉ croisement :**
+**● Les génotypes possibles des parents du 3ème croisement :**
 
 ***▪ Si les deux gènes sont indépendants :*** **0,25pt**
 
