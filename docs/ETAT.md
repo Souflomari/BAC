@@ -42,8 +42,8 @@ dit quand une leçon est finie.
    **Épreuves de SVT** : trois sont faites (filière SVT, 2024 normale et rattrapage, 2022 normale). 2022 rattrapage et 2023 rattrapage
    sont en cours ; la suite et l'ordre conseillé : [`epreuves-disponibles.md`](sujets/svt/epreuves-disponibles.md).
    **« Explique-moi autrement »** : après deux erreurs, l'élève demande une seconde explication, par un autre chemin.
-   Écrit pour transmission, limites, ondes-progressives, ondes-periodiques et radioactivite ; les autres leçons suivent, par
-   lots. Règles : [kit de leçon, § 4 bis](refonte/08-kit-de-lecon.md) ; compte à jour : `pilotes-paris.mjs`.
+   Écrit et relu pour onze leçons (transmission, limites, ondes, lumière, radioactivité, électricité) ; les autres
+   suivent, par lots. Règles : [kit de leçon, § 4 bis](refonte/08-kit-de-lecon.md) ; compte à jour : `pilotes-paris.mjs`.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire** particule-chargee (second semestre) : plan révisé, à relire ; trois sujets du bac transcrits et vérifiés.

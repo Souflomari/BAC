@@ -19,6 +19,7 @@
  * les boutons « passer » (ce qu'il faut savoir ; le rappel sur e^u ; l'établissement de l'énergie en SVT).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./dipole-rc-autrement";
 import {
   fr, ent, sciH, TN, outilsRc,
   E_V, R_OHM, C_F, TAU, I0, T_MAX, uC, U63, U37, I_TAU, T_HALF, MOITIE, DUREE_5, PARTS_N, chargePart, dechPart,
@@ -661,7 +662,7 @@ root.addEventListener('click',surChoix);window.addEventListener('keydown',surCho
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
 root.addEventListener('click',surSaut);
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,
   reset(){S.pasClics=0;S.rcBouges=[];S.rcPos=null;S.rcE24=false;S.rcCouple=false;},
   plain:s=>s.replace(/ ?%/g,' pour cent').replace(/Ω/g,' ohms').replace(/µ/g,'micro').replace(/τ/g,' tau ').replace(/λ/g,' lambda ').replace(/Δ/g,' delta '),
   demonter(){root.removeEventListener('click',surSaut);root.removeEventListener('click',surChoix);window.removeEventListener('keydown',surChoix);}};

@@ -18,6 +18,7 @@
  * faut savoir ; l'établissement de l'énergie en SVT).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./dipole-rl-autrement";
 import {
   fr, sciH, TN, outilsRl,
   E_V, R_OHM, R_BOB, L_H, RT, I0, TAU, T_MAX, UL_INF, UR_INF, DI0, tauDe, iEt, P63, P37, I_63, I_37, T_FAUX37, T_HALF, MOITIE, DUREE_5, PART_5,
@@ -608,7 +609,7 @@ root.addEventListener('click',surChoix);window.addEventListener('keydown',surCho
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
 root.addEventListener('click',surSaut);
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,
   reset(){S.rlBouges=[];S.rlPos=null;},
   plain:s=>s.replace(/ ?%/g,' pour cent').replace(/Ω/g,' ohms').replace(/µ/g,'micro').replace(/τ/g,' tau ').replace(/Δ/g,' delta '),
   demonter(){root.removeEventListener('click',surSaut);root.removeEventListener('click',surChoix);window.removeEventListener('keydown',surChoix);}};
