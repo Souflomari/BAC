@@ -444,6 +444,7 @@ entries:
         Barème : 0,5 + 1,75 + 1,25 + 0,5 + 1 = 5. Coquilles gardées : « Á partir », « n'importe quelles valeurs ». Les deux
         formules sont des images sur le sujet, recopiées signe par signe. Document 1 : plante redessinée en schéma.
         Document 4 : points mesurés sur le sujet agrandi. La figure du corrigé est retracée depuis les tableaux.
+        Document 3 : tableau servi debout, une classe par ligne, pour que les huit classes tiennent sur un téléphone.
     note_maison: |-
       **L'écart type du corrigé est arrondi un peu court.** Avec le tableau du corrigé, 30,26 ÷ 104 = 0,29096, et la racine vaut 0,5394 : on arrondit à **0,54**, pas à 0.53. L'intervalle devient [4,16 ; 5,24]. Le corrigé accepte ± 0.01 : les deux réponses sont comptées justes.
 
@@ -539,9 +540,16 @@ entries:
 
           **Document 3**
 
-          | Centres de classes en g | 4 | 4.5 | 5 | 5.5 | 6 | 6.5 | 7 | 7.5 |
-          |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-          | Nombre de pieds | 5 | 30 | 54 | 47 | 24 | 4 | 3 | 4 |
+          | Centres de classes en g | Nombre de pieds |
+          |:-:|:-:|
+          | 4 | 5 |
+          | 4.5 | 30 |
+          | 5 | 54 |
+          | 5.5 | 47 |
+          | 6 | 24 |
+          | 6.5 | 4 |
+          | 7 | 3 |
+          | 7.5 | 4 |
 
           **3.** Sur votre feuille de production, **réalisez,** sur le même graphe, le polygone de fréquence de la distribution de la quantité des huiles pour chacune des deux populations P et P₁. **(1.25pt)**
 

@@ -2451,7 +2451,7 @@ entries:
         2023 session normale, filière Sciences Mathématiques A, code NS 36F, page 2 sur 5
         (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 1 et 2
         sur 4. Barème : 0,75 + 0,75 + 0,75 + 1 = 3,25. « ayant fait sujet de » : tel quel. Le corrigé écrit les génotypes liés
-        en fraction ; double trait pour L₁, trait simple pour les autres : gardés.
+        en fraction ; double trait pour les génotypes, trait simple sous les gamètes : gardés.
     intro: |-
       **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
 
@@ -2565,9 +2565,9 @@ entries:
           | | L₁ | × | L₂ |
           |---|:-:|:-:|:-:|
           | Phénotypes: | [R, G] | | [r, g] |
-          | Génotypes : **(0.5pt)** | $\dfrac{R\ G}{\overline{\,r\ \ g\,}}$ | | $\dfrac{r\ g}{r\ g}$ |
+          | Génotypes : **(0.5pt)** | $\dfrac{R\ G}{\overline{\,r\ \ g\,}}$ | | $\dfrac{r\ g}{\overline{\,r\ \ g\,}}$ |
 
-          | Gamètes de | | | | |
+          | Gamètes: | | | | |
           |---|:-:|:-:|:-:|:-:|
           | L₁ | $\underline{R\ G}$ 39.67% | $\underline{r\ g}$ 39.34% | $\underline{R\ g}$ 9.96% | $\underline{r\ G}$ 11.03% |
           | L₂ | $\underline{r\ g}$ 100% | | | |
@@ -2576,7 +2576,7 @@ entries:
 
           | γ L₂ \ γ L₁ | $\underline{R\ G}$ 39.67% | $\underline{r\ g}$ 39.34% | $\underline{R\ g}$ 9.96% | $\underline{r\ G}$ 11.03% |
           |:-:|:-:|:-:|:-:|:-:|
-          | $\underline{r\ g}$ 100% | $\dfrac{R\ G}{r\ g}$ [R, G] 39.67% | $\dfrac{r\ g}{r\ g}$ [r, g] 39.34% | $\dfrac{R\ g}{r\ g}$ [R, g] 9.96% | $\dfrac{r\ G}{r\ g}$ [r, G] 11.03% |
+          | $\underline{r\ g}$ 100% | $\dfrac{R\ G}{\overline{\,r\ \ g\,}}$ [R, G] 39.67% | $\dfrac{r\ g}{\overline{\,r\ \ g\,}}$ [r, g] 39.34% | $\dfrac{R\ g}{\overline{\,r\ \ g\,}}$ [R, g] 9.96% | $\dfrac{r\ G}{\overline{\,r\ \ g\,}}$ [r, G] 11.03% |
 
           F': [ R,G] 39.67%; [r,g] 39.34%; [ R,g] 9.96%; [r,G] 11.03% **(0.25 pt)**
         reasoning: |-

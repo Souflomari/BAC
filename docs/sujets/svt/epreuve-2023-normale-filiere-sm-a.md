@@ -22,7 +22,7 @@
 >
 > En-tête : « شعبة العلوم الرياضية مسلك العلوم الرياضية (أ) (خيار فرنسية) », durée **2 h**, coefficient **3**.
 
-Statut: transcrit le 2026-12-23, second lecteur à venir.
+Statut: transcrit le 2026-12-23, relu le même jour par un second lecteur, images des deux PDF ouvertes.
 
 ---
 
@@ -147,8 +147,6 @@ L'utilisation d'une calculatrice non programmable est autorisée
 ## 2023 — session normale — Partie II, Exercice 1 *(filière Sciences Mathématiques A)*
 Source: sujet NS 36F, page 2 sur 5
 
-**Partie I : Restitution des connaissances (5 points)**
-
 **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
 
 **Exercice 1 : (3.25 points)**
@@ -218,9 +216,9 @@ Donc le génotype des plantes de la lignée L₁ est : RG//r g **(0.25pt)**
 | | L₁ | × | L₂ |
 |---|:-:|:-:|:-:|
 | Phénotypes: | [R, G] | | [r, g] |
-| Génotypes : **(0.5pt)** | $\dfrac{R\ G}{\overline{\,r\ \ g\,}}$ | | $\dfrac{r\ g}{r\ g}$ |
+| Génotypes : **(0.5pt)** | $\dfrac{R\ G}{\overline{\,r\ \ g\,}}$ | | $\dfrac{r\ g}{\overline{\,r\ \ g\,}}$ |
 
-| Gamètes de | | | | |
+| Gamètes: | | | | |
 |---|:-:|:-:|:-:|:-:|
 | L₁ | $\underline{R\ G}$ 39.67% | $\underline{r\ g}$ 39.34% | $\underline{R\ g}$ 9.96% | $\underline{r\ G}$ 11.03% |
 | L₂ | $\underline{r\ g}$ 100% | | | |
@@ -229,18 +227,16 @@ Donc le génotype des plantes de la lignée L₁ est : RG//r g **(0.25pt)**
 
 | γ L₂ \ γ L₁ | $\underline{R\ G}$ 39.67% | $\underline{r\ g}$ 39.34% | $\underline{R\ g}$ 9.96% | $\underline{r\ G}$ 11.03% |
 |:-:|:-:|:-:|:-:|:-:|
-| $\underline{r\ g}$ 100% | $\dfrac{R\ G}{r\ g}$ [R, G] 39.67% | $\dfrac{r\ g}{r\ g}$ [r, g] 39.34% | $\dfrac{R\ g}{r\ g}$ [R, g] 9.96% | $\dfrac{r\ G}{r\ g}$ [r, G] 11.03% |
+| $\underline{r\ g}$ 100% | $\dfrac{R\ G}{\overline{\,r\ \ g\,}}$ [R, G] 39.67% | $\dfrac{r\ g}{\overline{\,r\ \ g\,}}$ [r, g] 39.34% | $\dfrac{R\ g}{\overline{\,r\ \ g\,}}$ [R, g] 9.96% | $\dfrac{r\ G}{\overline{\,r\ \ g\,}}$ [r, G] 11.03% |
 
 F': [ R,G] 39.67%; [r,g] 39.34%; [ R,g] 9.96%; [r,G] 11.03% **(0.25 pt)**
 
-*(« ayant fait sujet de », « grains» sans espace, « (0. 25 pt) » : tels quels. Le tableau du sujet a deux lignes d'en-tête, « Génération F' » à gauche et « Phénotypes » au-dessus de 1, 2, 3, 4 ; rendu ici sur une ligne. Dans le corrigé, le génotype de L₁ est écrit en fraction à double trait, ceux de L₂ et de l'échiquier à trait simple ; les gamètes sont soulignés. Le corrigé imprime 1.75 pt pour toute la question 3 : 0,75 pour a, 1 pour b. Contrôle, non officiel : total 2 430 ; 39,67 %, 39,34 %, 9,96 % et 11,03 % ; recombinés 20,99 %.)*
+*(« ayant fait sujet de », « grains» sans espace, « (0. 25 pt) » : tels quels. Le tableau du sujet a deux lignes d'en-tête, « Génération F' » à gauche et « Phénotypes » au-dessus de 1, 2, 3, 4 ; rendu ici sur une ligne. Dans le corrigé, tous les génotypes sont écrits en fraction à double trait ; les gamètes sont soulignés d'un trait simple. Le corrigé imprime 1.75 pt pour toute la question 3 : 0,75 pour a, 1 pour b. Contrôle, non officiel : total 2 430 ; 39,67 %, 39,34 %, 9,96 % et 11,03 % ; recombinés 20,99 %.)*
 
 ---
 
 ## 2023 — session normale — Partie II, Exercice 2 *(filière Sciences Mathématiques A)*
 Source: sujet NS 36F, pages 2 et 3 sur 5
-
-**Partie I : Restitution des connaissances (5 points)**
 
 **Exercice 2 : (1.75 point)**
 
@@ -252,7 +248,7 @@ Source: sujet NS 36F, pages 2 et 3 sur 5
 
 **2.** Sachant que le fœtus qui ne porte que l'allèle morbide est avorté, **déterminez,** en vous aidant d'un échiquier de croisement, la probabilité pour que le couple (II₄, II₅) donne naissance à un individu atteint par cette maladie. **(1.25 pt)**
 
-***Utilisez les symboles suivants : «*** *N » pour l'allèle dominant et « n » pour l'allèle récessif.*
+***Utilisez les symboles suivants : «*** *N » pour l'allèle dominant et « n » pour l'allèle récessif.*
 
 ### Corrigé officiel — Partie II, Exercice 2 (NR 36F, page 2 sur 4)
 
@@ -287,8 +283,6 @@ Puisque les embryons de génotype $X^{N}Y$ sont avortés. la probabilité pour q
 ## 2023 — session normale — Partie II, Exercice 3 *(filière Sciences Mathématiques A)*
 Source: sujet NS 36F, page 3 sur 5
 
-**Partie I : Restitution des connaissances (5 points)**
-
 **Exercice 3 : (5 points)**
 
 Le maïs est une plante oléagineuse dont les huiles sont utilisées dans l'industrie alimentaire et pharmaceutique. Pour mettre en évidence le rôle de la sélection artificielle dans l'amélioration de la productivité des huiles de maïs on propose les données suivantes :
@@ -317,9 +311,16 @@ La quantité d'huile en g dans 100g de grains a été mesurée pour chaque pied 
 
 **Document 3**
 
-| Centres de classes en g | 4 | 4.5 | 5 | 5.5 | 6 | 6.5 | 7 | 7.5 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Nombre de pieds | 5 | 30 | 54 | 47 | 24 | 4 | 3 | 4 |
+| Centres de classes en g | Nombre de pieds |
+|:-:|:-:|
+| 4 | 5 |
+| 4.5 | 30 |
+| 5 | 54 |
+| 5.5 | 47 |
+| 6 | 24 |
+| 6.5 | 4 |
+| 7 | 3 |
+| 7.5 | 4 |
 
 **3.** Sur votre feuille de production, **réalisez,** sur le même graphe, le polygone de fréquence de la distribution de la quantité des huiles pour chacune des deux populations P et P₁. **(1.25pt)**
 
@@ -333,7 +334,7 @@ La quantité d'huile en g dans 100g de grains a été mesurée pour chaque pied 
 
 Le document 4 présente la distribution de la quantité des huiles dans la population P₂.
 
-*Document 4 (polygone) : axe vertical « Nombre de pieds », de 0 à 35 de 5 en 5 ; axe horizontal « Centre de classes en (g) », de 5.5 à 8.5 de 0.5 en 0.5. Aucun nombre n'est imprimé sur la courbe. Valeurs mesurées à 300 dpi : 7 (7,1 lu), 16 (16,1), 26 (25,8), 30, 20, 10 et 2. **Lecture incertaine d'une unité au plus pour 5.5, 6, 6.5 et 8.5** ; le sommet, 30 à 7 g, est sûr.*
+*Document 4 (polygone) : axe vertical « Nombre de pieds », de 0 à 35 de 5 en 5 ; axe horizontal « Centre de classes en (g) », de 5.5 à 8.5 de 0.5 en 0.5. Aucun nombre n'est imprimé sur la courbe. Valeurs mesurées à 300 dpi : 7 (7,1 lu), 16 (16,1), 26 (25,8), 30, 20, 10 et 2. **Lecture incertaine d'une unité au plus pour 5.5, 6, 6.5 et 8.5** ; le sommet, 30 à 7 g, est sûr. Les ronds aux sommets sont ajoutés dans la figure redessinée.*
 
 **5.** En vous basant sur les données précédentes, **montrez** que la sélection artificielle est efficace pour améliorer la productivité des huiles de maïs. **(1pt)**
 
@@ -384,14 +385,12 @@ Réalisation des polygones des fréquences correctes pour P et P₁ **(0.5 pt x 
 - Le mode augmente après chaque sélection : Chez la population d'origine P il est de 4.5g, de 5g chez la population fille P₁ et de 7g chez la population fille P₂ **(0.5 pt)**
 - L'intervalle de distribution évolue vers des grandes valeurs après chaque sélection : l'intervalle de distribution de la quantité des huiles est de [3.5 ; 6] chez P, de [4 ; 7.5] chez P₁ et de [5.5 ; 8.5] chez P₂ **(0.5 pt)**
 
-*(« Á partir », « sont utilisées dans l'industrie », « n'importe quelles valeurs » : tels quels. Les deux formules du sujet sont des images. Contrôle, non officiel : P, n = 104, moyenne 4,7019, écart type 0,5394 (le corrigé imprime 0.53 et accepte ± 0.01) ; P₁, n = 171, comme l'énoncé. Le corrigé conclut « hétérogène » pour P, dont le polygone n'a qu'un sommet : sa preuve est le déplacement du mode après la sélection.)*
+*(« Á partir », « sont utilisées dans l'industrie », « n'importe quelles valeurs » : tels quels. Les deux formules du sujet sont des images. Le document 3 est imprimé couché, comme le document 2 ; il est rendu debout, mêmes nombres. Contrôle, non officiel : P, n = 104, moyenne 4,7019, écart type 0,5394 (le corrigé imprime 0.53 et accepte ± 0.01) ; P₁, n = 171, comme l'énoncé. Le corrigé conclut « hétérogène » pour P, dont le polygone n'a qu'un sommet : sa preuve est le déplacement du mode après la sélection.)*
 
 ---
 
 ## 2023 — session normale — Partie II, Exercice 4 *(filière Sciences Mathématiques A)*
 Source: sujet NS 36F, pages 4 et 5 sur 5
-
-**Partie I : Restitution des connaissances (5 points)**
 
 **Exercice 4 : (5 points)**
 
