@@ -842,3 +842,411 @@ entries:
           **Ce que tu écris :** la comparaison d'abord, avec un exemple chiffré, puis la conclusion.
 
           **Pour aller plus loin :** une condition de la loi n'est donc pas respectée. Le sujet ne dit pas laquelle : n'invente pas de cause.
+
+  # ── Filière SM-A, 2023 rattrapage (RS 36F).
+  - id: bk-2023-r-x2-sma
+    title: "La barbe des épis d'orge"
+    examen_seul: true
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session rattrapage, filière Sciences Mathématiques A, code RS 36F, pages 3 et 4 sur 5
+        (examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 2 et 3
+        sur 4. Barème : 0,5 + 1 + 0,75 + 1,75 + 1 = 5. Coquilles gardées : « (Document1) », « P₁et P₂ », « a été effectué »,
+        « n'importe quelle valeurs ». Les deux formules sont des images sur le sujet, recopiées signe par signe. Document 1 :
+        plante redessinée en schéma. La figure du corrigé est retracée depuis les tableaux. Document 2 :
+        « Figure 1 » et « Figure 2 », imprimés en gras, sont servis en maigre, mots inchangés.
+    note_maison: |-
+      **La moyenne du corrigé est coupée, pas arrondie.** 1373 ÷ 119 = 11,5378 : on arrondit à **11,54**, le corrigé imprime 11.53. L'écart type du corrigé, 0.7233, a un chiffre faux : son propre tableau donne √(62,0871 ÷ 119) = **0,7223**. L'intervalle devient [10,82 ; 12,26], au lieu de [10.80 ; 12.25]. Le corrigé accepte ± 0.01. Ta borne basse s'écarte de 0,02, mais elle est juste : ton tableau le montre au correcteur.
+    intro: |-
+      L'orge (*Hordeum vulgaire*) est une céréale cultivée au Maroc qui a un intérêt socioéconomique important. La longueur des barbes des épis (Document1) chez cette espèce est l'un des caractères d'adaptation aux conditions climatiques arides. Pour mettre en évidence l'importance de ce caractère dans l'amélioration de la productivité agricole de l'orge, on propose les données suivantes :
+
+      [[figure:2023-r-sma-x2-document-1]]
+
+      - **Donnée 1 :** Des mesures de la longueur des barbes des épis sont effectuées chez deux populations statistiques d'orge P₁ et P₂. Le document 2 présente les résultats obtenus.
+
+      **Document 2**
+
+      | Centres de classes en cm | 10.5 | 11 | 11.5 | 12 | 12.5 | 13 |
+      |---|:-:|:-:|:-:|:-:|:-:|:-:|
+      | Nombre de plantes | 20 | 24 | 30 | 25 | 12 | 8 |
+
+      Figure 1 : Distribution de la longueur des barbes des épis dans la population P₁.
+
+      | Centres de classes en cm | 12 | 12.5 | 13 | 13.5 | 14 | 14.5 | 15 |
+      |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+      | Nombre de plantes | 4 | 8 | 12 | 56 | 14 | 11 | 9 |
+
+      Figure 2 : Distribution de la longueur des barbes des épis dans la population P₂.
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **1. Déterminez**, en **justifiant** votre réponse, le type de la variation étudiée. **(0.5pt)**
+        corrige_officiel: |-
+          - **Type de variation :** il s'agit d'une variation continue. **(0.25 pt)**
+          - **Justification :** la variable peut prendre n'importe quelle valeurs dans son intervalle de variation **(0.25 pt)**
+        reasoning: |-
+          Demande-toi : cette variable, on la **mesure** ou on la **compte** ?
+
+          La longueur d'une barbe se **mesure**, en centimètres. Elle peut valoir 11,2 cm ou 11,27 cm. Toutes les valeurs sont possibles : la variation est **continue**.
+
+          **Ce que tu écris :** le type, puis la raison. Chacun vaut 0,25 point.
+
+          **Le piège :** le tableau ne montre que 10,5 ; 11 ; 11,5… Ce ne sont pas les seules longueurs possibles. Ce sont les **centres** des classes où l'on a rangé les mesures.
+      - id: "2"
+        points: 1
+        revoir: pilote/biometrie
+        stem: |-
+          **2. Réalisez** sur votre feuille de production et sur le même graphe, le polygone de fréquence de la distribution de la longueur de la barbe des épis de chacune des populations P₁ et P₂. **(1pt)**
+
+          ***Utilisez*** *l'échelle : 1cm pour chaque classe et 1cm pour 10 plantes.*
+        corrige_officiel: |-
+          Réalisation des polygones de fréquences correctes selon l'échelle proposée.
+
+          [[figure:2023-r-sma-x2-corrige-polygones]]
+        reasoning: |-
+          **1. L'axe du bas.** Il porte les centres de classes des **deux** populations : de 10,5 à 15 cm. Cela fait dix classes, donc dix centimètres.
+
+          **2. L'axe vertical.** Il porte le nombre de plantes. Le plus grand nombre est 56 : monte jusqu'à 60, soit 6 cm.
+
+          **3. Les points.** Une classe, un point. 1 cm pour 10 plantes : 56 plantes se placent à 5,6 cm, et 24 plantes à 2,4 cm.
+
+          **4. Les traits.** Relie les points de P₁ à la règle, puis ceux de P₂. Écris « P₁ » et « P₂ » à côté, et le nom de chaque axe.
+
+          **Pour vérifier :** le sommet de P₁ est à 11,5 cm, celui de P₂ à 13,5 cm. Les deux polygones se croisent entre 12,5 et 13 cm.
+
+          **Le piège :** commencer P₂ à gauche du graphe. Sa première classe est 12 cm, pas 10,5.
+      - id: "3"
+        points: 0.75
+        revoir: pilote/biometrie
+        stem: |-
+          **3. Décrivez** la distribution des fréquences de la longueur de la barbe des épis chez les populations P₁ et P₂, puis **déduisez** pour chacune d'elles si elle est homogène ou hétérogène. **(0.75pt)**
+        corrige_officiel: |-
+          **Description :**
+
+          - **La population P₁ :** La distribution des fréquences est unimodale. La longueur de la barbe des épis varie entre 10.5 cm et 13 cm **(0.25 pt)**
+          - **La population P₂ :** La distribution des fréquences est unimodale. La longueur de la barbe des épis varie entre 12 cm et 15 cm **(0.25 pt)**
+
+          **Déduction :** Les deux populations P₁ et P₂ sont homogènes. **(0.25 pt)**
+        reasoning: |-
+          **Pour décrire**, dis deux choses par population : le nombre de **sommets**, et l'**étendue**, de la plus petite à la plus grande classe.
+
+          | | P₁ | P₂ |
+          |---|:-:|:-:|
+          | Sommets | un seul, à 11,5 cm | un seul, à 13,5 cm |
+          | Étendue | de 10,5 à 13 cm | de 12 à 15 cm |
+
+          Un seul sommet se dit **unimodale**.
+
+          **Pour déduire :** un seul sommet, donc les plantes se groupent autour d'une seule valeur. La population est **homogène**. C'est vrai pour les deux.
+
+          **Le piège :** parler des deux polygones comme d'une seule courbe à deux sommets. Ce sont deux populations : on les juge **une par une**.
+      - id: "4"
+        points: 1.75
+        revoir: pilote/biometrie
+        stem: |-
+          **4.** En vous basant sur un tableau d'application du calcul des paramètres statistiques, **calculez** la moyenne arithmétique, l'écart-type et l'intervalle de confiance $[\overline{X}-\sigma,\ \overline{X}+\sigma]$ de la distribution de la longueur de la barbe des épis dans la population P₁. **(1.75pt)**
+
+          On donne :
+
+          $\sigma = \sqrt{\dfrac{\sum_{1}^{i} f_i\,(x_i - \overline{x})^2}{n}}$ **et** $\overline{x} = \dfrac{\sum_{1}^{i}(f_i\,x_i)}{n}$
+        corrige_officiel: |-
+          - On donne 0.25 pt pour chaque colonne juste à l'exception des 2 premières colonnes (1pt)
+
+          | $(x_i)$ | $(f_i)$ | $f_i.x_i$ | $x_i-\overline{X}$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
+          |:-:|:-:|:-:|:-:|:-:|:-:|
+          | 10.5 | 20 | 210 | -1.03 | 1.0609 | 21.218 |
+          | 11 | 24 | 264 | -0.53 | 0.2809 | 6.7416 |
+          | 11.5 | 30 | 345 | -0.03 | 0.0009 | 0.027 |
+          | 12 | 25 | 300 | 0.47 | 0.2209 | 5.5225 |
+          | 12.5 | 12 | 150 | 0.97 | 0.9409 | 11.2908 |
+          | 13 | 8 | 104 | 1.47 | 2.1609 | 17.2872 |
+          | **Total** | **119** | **1373** | | | **62.0871** |
+
+          - Moyenne arithmétique : $\overline{X}$=11.53 cm **(0.25 pt)**
+          - Ecart type : σ = 0.7233 cm **(0.25 pt)**
+          - Intervalle de confiance : [10.80 ; 12.25] **(0.25 pt)**
+
+          **Remarque : Accepter des valeurs ± 0.01**
+        reasoning: |-
+          Le tableau rapporte **1 point**. Remplis-le colonne par colonne.
+
+          **1. L'effectif total.** 20 + 24 + 30 + 25 + 12 + 8 = **119** plantes.
+
+          **2. La colonne $f_i\,x_i$.** Première ligne : 20 × 10,5 = 210. Total : 1373.
+
+          **3. La moyenne.** 1373 ÷ 119 ≈ **11,54 cm**. Le corrigé écrit 11.53 et s'en sert dans son tableau. Avec 11,54, tes nombres changent un peu : c'est normal.
+
+          **4. L'écart $x_i-\overline{X}$.** Première ligne : 10,5 − 11,54 = −1,04.
+
+          **5. Le carré.** (−1,04)² = 1,0816. Un carré n'est **jamais** négatif.
+
+          **6. Le carré fois l'effectif.** 20 × 1,0816 = 21,632. Le total de la colonne fait environ 62,08.
+
+          **7. L'écart type.** 62,08 ÷ 119 ≈ 0,5217, puis √0,5217 ≈ **0,72 cm**.
+
+          **8. L'intervalle.** 11,54 − 0,72 = 10,82 et 11,54 + 0,72 = 12,26. On écrit **[10,82 ; 12,26]**.
+
+          **Pour vérifier :** la moyenne tombe près du sommet, 11,5 cm. Si tu trouves 14 ou 9, reprends la colonne $f_i\,x_i$.
+
+          **Les deux oublis fréquents :** multiplier par $f_i$ dans la dernière colonne, et prendre la racine à la fin.
+      - id: "5"
+        points: 1
+        revoir: pilote/biometrie
+        stem: |-
+          - **Donnée 2 :**
+
+          - L'étude des paramètres statistiques de la distribution de la longueur de la barbe des épis chez la population P₂ a donné les résultats présentés dans le document 3.
+
+          **Document 3**
+
+          | Valeurs des paramètres statistiques | $\overline{X}$ | $\sigma$ | $[\overline{X}-\sigma,\ \overline{X}+\sigma]$ |
+          |:-:|:-:|:-:|:-:|
+          | | 13.60 cm | 0.68 cm | [12.92, 14.28] |
+
+          - L'étude statistique d'une autre variable quantitative, qui est le poids de mille grains (PMG) d'orge, a été effectué chez les deux populations d'orge P₁ et P₂. Le document 4 présente les résultats obtenus.
+
+          **Document 4**
+
+          | Populations | Valeur moyenne du PMG |
+          |:-:|:-:|
+          | P₁ | 40.07 g |
+          | P₂ | 50.76 g |
+
+          **5.** En exploitant les documents 2, 3 et 4, **Comparez** les paramètres statistiques (Mode, moyenne et écart-type) de la distribution de la longueur de la barbe des épis entre les deux populations P₁et P₂, puis **déduisez** la relation entre la longueur de la barbe des épis et la productivité chez l'orge. **(1pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          Le mode et la moyenne de la distribution de la longueur de la barbe des épis chez P₁ sont inférieurs à ceux de P₂. Alors que l'écart-type de P₂ est inférieur à celui de P₁ **(0.5 pt)**
+
+          **Déduction :**
+
+          Puisque le PMG de P₂ est supérieur à celui de P₁, on peut déduire que ces deux variables évoluent dans le même sens (plus la longueur de la barbe des épis augmente chez l'orge plus la masse des grains augmente) **(0.5 pt)**
+        reasoning: |-
+          **1. Range les nombres dans un tableau.**
+
+          | | P₁ | P₂ | |
+          |---|:-:|:-:|---|
+          | Mode | 11,5 cm | 13,5 cm | plus grand chez P₂ |
+          | Moyenne | 11,54 cm | 13,60 cm | plus grande chez P₂ |
+          | Écart type | 0,72 cm | 0,68 cm | un peu plus petit chez P₂ |
+
+          **2. Dis ce que cela veut dire.** Les barbes de P₂ sont en moyenne plus **longues**, d'environ 2 cm. Elles sont aussi un peu moins dispersées autour de la moyenne.
+
+          **3. Ajoute le document 4.** Mille grains pèsent 40,07 g chez P₁ et 50,76 g chez P₂. La population aux barbes longues a les grains les plus **lourds**.
+
+          **4. Déduis.** Les deux grandeurs vont dans le même sens : **plus la barbe est longue, plus les grains sont lourds**, donc plus l'orge est productive.
+
+          **Le mode, c'est quoi ?** La classe la plus fréquente, 13,5 cm chez P₂. Ce n'est pas le nombre de plantes, 56.
+
+          **Une phrase de prudence :** « vont dans le même sens » ne prouve pas que la barbe **cause** le poids. La question demande la relation, pas la cause.
+
+  - id: bk-2023-r-x3-sma
+    title: "Les éléphants sans défenses"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 3"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session rattrapage, filière Sciences Mathématiques A, code RS 36F, pages 4 et 5 sur 5
+        (examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 3 et 4
+        sur 4. Barème : 0,5 + 1 + 0,5 + 0,75 + 1 + 1,25 = 5. Coquilles gardées : « Loxondota » pour Loxodonta, « la plus part »,
+        « sans défense » au singulier, « tel que ». Document 1 : illustration redessinée en schéma. Document 3 : hauteurs
+        mesurées, 50 et 98, les deux nombres du corrigé.
+    intro: |-
+      L'éléphant africain (*Loxondota africana*) est une espèce dont la plus part des individus, mâles et femelles, portent des incisives supérieures à croissance continue, appelées défenses (Document 1).
+
+      [[figure:2023-r-sma-x3-document-1]]
+
+      L'intérêt des défenses se manifeste principalement dans la compétition pour l'accouplement, la protection des petits et la recherche de la nourriture. De ce fait les éléphants qui possèdent des défenses se nourrissent mieux et ont plus de chance de se reproduire.
+
+      Pour expliquer la variation de la structure génétique de deux populations africaines d'éléphants, au 20ᵉᵐᵉ siècle, on propose les données suivantes :
+
+      - **Donnée 1 :** Au début du 20ᵉᵐᵉ siècle, le commerce d'ivoire était à l'origine d'un massacre de grands nombres d'éléphants qui sont tués pour l'ivoire de leurs défenses. Pour protéger cette espèce, la Zambie a pris en 1989 des mesures : interdiction du commerce de l'ivoire, création d'un parc naturel au sud Luangwa et mobilisation de patrouilles anti-braconnage.
+
+      Le document 2 présente l'évolution du nombre d'individus d'éléphants dans la population et les pourcentages des femelles sans défenses en Zambie avant et après la création du parc naturel.
+
+      **Document 2**
+
+      | Années | 1969 | 1989 | 1993 |
+      |:-:|:-:|:-:|:-:|
+      | **Nombre d'individus de la population** | 35000 | 2500 | 6000 |
+      | **Femelles sans défenses (%)** | 10 | 38 | 29 |
+    questions:
+      - id: 1-a
+        points: 0.5
+        revoir: svt/genetique-populations
+        stem: |-
+          **1.** En exploitant les données précédentes et celles du document 2 :
+
+          **a. Décrivez** l'évolution du nombre d'individus et le pourcentage des femelles sans défense dans cette population. **(0.5 pt)**
+        corrige_officiel: |-
+          **a. Description** (accepter toute description correcte tel que) :
+
+          - De 1969 à 1989 : le nombre d'éléphants dans la population a diminué de 35000 à 2500 et le pourcentage des femelles sans défenses a augmenté de 10 à 38. **(0.25 pt)**
+          - De 1989 à 1993 : le nombre d'éléphants dans la population a augmenté de 2500 à 6000 et le pourcentage des femelles sans défenses a diminué de 38 à 29 **(0.25 pt)**
+        reasoning: |-
+          **Coupe le temps en deux**, à l'année où tout change : 1989, la création du parc.
+
+          | Période | Nombre d'éléphants | Femelles sans défenses |
+          |---|---|---|
+          | 1969 à 1989 | baisse, de 35000 à 2500 | hausse, de 10 % à 38 % |
+          | 1989 à 1993 | hausse, de 2500 à 6000 | baisse, de 38 % à 29 % |
+
+          Fais une phrase par période, avec les **deux** grandeurs et leurs nombres.
+
+          **Le piège :** expliquer trop tôt. « Décrivez » veut dire : ce qui monte, ce qui baisse, de combien. Le pourquoi vient à la question b.
+      - id: 1-b
+        points: 1
+        revoir: svt/genetique-populations
+        stem: |-
+          **b. Expliquez** l'évolution du pourcentage des femelles sans défense dans la population après la création du parc puis **déduisez** le facteur responsable de cette évolution. **(1pt)**
+        corrige_officiel: |-
+          **b. Explication :** **(0.5 pt)**
+
+          Création du parc → arrêt de braconnage des éléphants avec défenses → avantage pour la nutrition et la reproduction sexuée → augmentation du nombre des individus avec défenses et diminution des individus sans défenses.
+
+          **Déduction :** **(0.5 pt)**
+
+          - Le facteur de variation responsable de cette évolution : la sélection naturelle.
+        reasoning: |-
+          La question porte sur l'**après** : de 1989 à 1993, le pourcentage baisse de 38 % à 29 %.
+
+          **Suis la chaîne.**
+
+          - Le parc et les patrouilles arrêtent le braconnage. On ne tue plus les éléphants **pour** leurs défenses.
+          - Avoir des défenses redevient un **avantage**. L'énoncé le dit : ces éléphants se nourrissent mieux et se reproduisent plus.
+          - Ils laissent donc plus de petits, à qui ils donnent leurs allèles.
+          - La part des éléphants avec défenses monte. Celle des femelles sans défenses baisse.
+
+          **Déduis le facteur.** Le milieu favorise un phénotype, qui se reproduit mieux : c'est la **sélection naturelle**.
+
+          **Et avant 1989 ?** C'était l'inverse. Les chasseurs tuaient ceux qui avaient des défenses. Ne pas en avoir protégeait.
+
+          **Le piège :** écrire que les éléphants « font pousser » des défenses parce qu'ils en ont besoin. Aucun individu ne change. C'est la **part** de chaque forme qui change, d'une génération à l'autre.
+      - id: 2-a
+        points: 0.5
+        revoir: svt/genetique-populations
+        stem: |-
+          - **Donnée 2 :** En Afrique du Sud, dans la région Addo ; entre 1919 et 1920 la chasse intensive a réduit la population d'éléphants à 11 individus dont la moitié sans défenses. La création d'un parc naturel en 1931 a permis la protection de cette population et l'augmentation du nombre d'éléphants à 400 individus en 2015. Le document 3 présente l'évolution du pourcentage des femelles sans défenses entre 1931 et 2015 dans le parc.
+
+          [[figure:2023-r-sma-x3-document-3]]
+
+          **2.** En exploitant les données précédentes et le document 3 :
+
+          **a. Comparez** le pourcentage des femelles sans défenses dans la population du parc entre 1931 et 2015. **(0.5 pt)**
+        corrige_officiel: |-
+          **a.** Dans la population du parc Addo , le pourcentage des femelles sans défenses en 2015 est 98% deux fois supérieur que celui des femelles sans défenses en 1931 qui est de 50%.
+        reasoning: |-
+          **Ce qu'on lit.** La barre de 1931 s'arrête à mi-chemin entre 40 et 60 : **50 %**. Celle de 2015 s'arrête juste sous 100 : environ **98 %**.
+
+          **Ce qu'on compare.** 98 ÷ 50 ≈ 2. Le pourcentage a presque **doublé**.
+
+          **Ce que tu écris :** les deux nombres, les deux années, et le rapport entre les deux.
+
+          **Le piège :** s'arrêter à « il a augmenté ». Une comparaison donne des nombres.
+      - id: 2-b
+        points: 0.75
+        revoir: svt/genetique-populations
+        stem: |-
+          **b. Montrez** si la population d'éléphants du parc Addo et celles du parc au Sud Luangwa, ont subi l'action du même facteur de variation. **(0.75 pt)**
+        corrige_officiel: |-
+          **b.** Dans le parc du sud Luangwa, la sélection naturelle a favorisé les individus ayant les défenses. Mais, après la création du parc Addo, c'est le pourcentage des femelles sans défenses qui a augmenté dans la population ce qui signifie que la population du parc Addo n'a pas subi l'action du même facteur de variation qui est la sélection naturelle.
+        reasoning: |-
+          Compare la même chose dans les deux parcs : ce qui se passe **après** la protection.
+
+          | | Sud Luangwa | Addo |
+          |---|---|---|
+          | Le braconnage | arrêté | arrêté |
+          | Femelles sans défenses | **baisse** : 38 % à 29 % | **hausse** : 50 % à 98 % |
+
+          **Le raisonnement.** Dans un parc protégé, les défenses sont un avantage. La sélection naturelle devrait donc faire **baisser** la part des femelles sans défenses. C'est ce qu'on voit à Luangwa. À Addo, on voit le **contraire**.
+
+          **La conclusion.** La sélection naturelle n'explique pas Addo. Les deux populations n'ont **pas** subi le même facteur.
+
+          **Le piège :** nommer un facteur sans preuve. Ici, on demande seulement si c'est le même. Le facteur d'Addo se trouve à la question 4.
+      - id: "3"
+        points: 1
+        revoir: pilote/genetique-populations
+        stem: |-
+          La croissance de défenses chez les éléphants est contrôlée par un gène porté par le chromosome sexuel X. Ce gène existe sous forme de deux allèles différents :
+
+          - L'allèle sauvage dominant « D » responsable de la présence des défenses ;
+          - L'allèle muté récessif « d » responsable de l'absence de défenses.
+
+          Le document 4 présente les fréquences des deux allèles « D » et « d » dans la population du parc d'Addo en Afrique du Sud.
+
+          **Document 4**
+
+          | Allèles | Fréquences En 1931 | Fréquences En 2007 |
+          |:-:|:-:|:-:|
+          | D | 0.32 | 0.07 |
+          | d | 0.68 | 0.93 |
+
+          **3.** Supposant qu'en 2007 la population a atteint son équilibre selon la loi de Hardy-Weinberg, **calculez** la fréquence de chaque phénotype pour les mâles et pour les femelles de cette population. **(1pt)**
+        corrige_officiel: |-
+          **-La fréquence des individus ayant le phénotype [d] (éléphants sans défenses) est :**
+
+          - Chez les mâles : f[d] = f($X_dY$) = q = 0.93 **(0.25 pt)**
+          - Chez les femelles : f[d] = f($X_dX_d$) = q² = (0.93)² = 0.8649 **(0.25 pt)**
+
+          **- La fréquence des individus ayant le phénotype [D] (éléphants avec défenses) est :**
+
+          - Chez les mâles : f[D] = f($X_DY$) = p = 0.07 **(0.25 pt)**
+          - Chez les femelles : f[D] = f($X_DX_D$) + f($X_DX_d$) = p² + 2pq = 0.1351 **(0.25 pt)**
+        reasoning: |-
+          **Prends la bonne colonne.** On parle de **2007** : p = f(D) = 0,07 et q = f(d) = 0,93.
+
+          **Le gène est sur X.** Il faut donc calculer à part pour les mâles et pour les femelles.
+
+          **Chez les mâles.** Un mâle a un **seul** X, donc un seul allèle. La fréquence du phénotype est celle de l'allèle :
+
+          - sans défenses : q = **0,93** ;
+          - avec défenses : p = **0,07**.
+
+          **Chez les femelles.** Une femelle a **deux** X, donc deux allèles :
+
+          - sans défenses : il faut d deux fois. q² = 0,93² = **0,8649** ;
+          - avec défenses : p² + 2pq = 0,0049 + 0,1302 = **0,1351**.
+
+          **Vérifie :** 0,93 + 0,07 = 1 chez les mâles. 0,8649 + 0,1351 = 1 chez les femelles.
+
+          **Le piège :** prendre q² pour les mâles. Un mâle ne peut pas avoir deux fois l'allèle d : il n'a qu'un X.
+      - id: "4"
+        points: 1.25
+        revoir: svt/genetique-populations
+        stem: |-
+          **4.** En vous basant sur les données de l'exercice, **expliquez** l'évolution de la structure génétique de la population du parc Addo. **(1.25 pt)**
+        corrige_officiel: |-
+          **Explication de la structure génétique de la population du parc Addo:**
+
+          - Taille réduite de la population d'éléphants lors de la création du parc → l'échantillonnage aléatoire des gamètes lors de la reproduction sexuée a permis l'augmentation de l'effectif des individus sans défenses dans la population → augmentation de la fréquence de l'allèle « d » responsable du phénotype « sans défenses » et diminution de la fréquence de l'allèle « D » responsable du phénotype « avec défenses ». **(1 pt)**
+          - C'est la dérive génétique favorisée par l'effet du goulot d'étranglement. **(0.25 pt)**
+        reasoning: |-
+          **1. L'indice.** En 1920, il ne reste que **11** éléphants. C'est minuscule.
+
+          **2. Ce que fait le hasard.** À chaque naissance, un allèle passe ou ne passe pas, au hasard. Dans une grande population, ces hasards se compensent. Avec 11 éléphants, non : quelques naissances suffisent à changer les fréquences.
+
+          **3. Ce qu'on lit.** Dans le document 4, de 1931 à 2007, d monte de 0,68 à **0,93**. D baisse de 0,32 à **0,07**.
+
+          **4. Le nom.** Un changement de fréquences dû au **hasard**, dans une **petite** population, c'est la **dérive génétique**.
+
+          **5. Le goulot d'étranglement.** La chasse a fait tomber la population à 11 individus. Presque tous les allèles ont disparu avec les morts. Les 400 éléphants de 2015 descendent de ces quelques survivants. Imagine une bouteille qu'on retourne : par le col étroit, il ne passe que quelques billes.
+
+          **Ce que tu écris :** petite population → hasard de la transmission des allèles → d augmente, D diminue → dérive génétique, par effet de goulot d'étranglement.
+
+          **Le piège :** écrire « sélection naturelle ». Perdre ses défenses n'est pas un avantage dans un parc protégé : tu l'as montré à la question 2.

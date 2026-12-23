@@ -2600,3 +2600,203 @@ entries:
           **D'où viennent R g et r G ?** Du **crossing-over**, en prophase I. Ensemble, ils font 9,96 + 11,03 ≈ 21 % : les deux gènes sont à environ 21 cM.
 
           **Le piège :** écrire ¼ pour chaque gamète. C'est vrai seulement pour des gènes **indépendants**.
+
+  # ── Filière SM-A, 2023 rattrapage (RS 36F).
+  - id: bk-2023-r-x1-sma
+    title: "L'escargot : cycle, bandes et couleur de la coquille"
+    examen_seul: true
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session rattrapage, filière Sciences Mathématiques A, code RS 36F, pages 2 et 3 sur 5
+        (examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 1 et 2
+        sur 4. Barème : 1 + 1 + 0,5 + 1 + 1,5 = 5. Documents 1 et 2 : dessins du sujet simplifiés en schémas. Le « s » minuscule
+        des allèles est imprimé en cursive ; rendu par « s ». `examen_seul` : les questions 1 et 2 portent sur le cycle.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Les escargots sont des êtres vivants hermaphrodites qui possèdent à la fois l'appareil reproducteur mâle et femelle. Pour donner une descendance, chaque individu a besoin de s'accoupler avec un autre. Pour étudier le cycle de développement et la transmission de certains caractères héréditaires par reproduction sexuée chez les escargots, on propose les données suivantes :
+
+      - **Donnée 1** : *Helix pomatia* sont des escargots qui possèdent des gonades (lieu de la formation des gamètes) composées de tubules contenant deux types de cellules germinales : Les cellules de type a (a₁, a₂ et a₃) occupant le centre des tubules et les cellules de type b (b₁, b₂ et b₃) périphériques.
+
+      Le document 1 représente un schéma d'une observation microscopique d'une coupe transversale au niveau des gonades de cette espèce.
+
+      [[figure:2023-r-sma-x1-document-1]]
+
+      Chaque cellule (a₁) subit deux divisions successives pour donner quatre cellules (a₂) qui se différencient en petites cellules (a₃). Concernant les cellules de type (b), chaque cellule (b₁) accumule des réserves dans son cytoplasme, augmente de taille et se transforme en cellule (b₂). Cette dernière subit deux divisions successives pour donner des cellules (b₃). Chaque cellule (a₃) fusionne avec une cellule (b₃) pour donner un œuf qui s'entoure d'une enveloppe protéique et d'une coquille. Par la suite l'escargot creuse un trou dans le sol pour y pondre 80 à 130 œufs. Au bout de 2 à 3 semaines, les œufs éclosent et donnent des petits escargots à coquille transparente.
+
+      Le document 2 représente le cycle de développement de l'escargot *Helix pomatia*.
+
+      [[figure:2023-r-sma-x1-document-2]]
+    questions:
+      - id: "1"
+        points: 1
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **1.** En vous basant sur les données précédentes et sachant que *Helix pomatia* se caractérise par 54 chromosomes, **donnez,** en **justifiant** votre réponse la formule chromosomique des cellules (a₁), (a₂), (b₁) et (b₂). **(1 pt)**
+        corrige_officiel: |-
+          **0.25 pt x4**
+
+          | Cellule | Formule chromosomique | Justification |
+          |:-:|:-:|---|
+          | (a₁) | 2n = 54 | cellule germinale mère qui va subir la méiose |
+          | (a₂) | n = 27 | cellule qui résulte de la méiose |
+          | (b₁) | 2n = 54 | cellule germinale mère qui augmente la taille sans subir la méiose |
+          | (b₂) | 2n = 54 | cellule germinale mère qui va subir la méiose |
+        reasoning: |-
+          **L'indice est dans le texte :** « deux divisions successives » qui mènent aux gamètes, c'est la **méiose**. Avant elle, la cellule est à 2n. Après elle, à n.
+
+          Suis chaque lignée.
+
+          - **Lignée a** : a₁ subit les deux divisions et donne quatre a₂. Donc a₁ est à **2n = 54**, et a₂ à **n = 27**.
+          - **Lignée b** : b₁ grossit et devient b₂. Grossir ne change pas le nombre de chromosomes. C'est b₂ qui subit les deux divisions. Donc b₁ **et** b₂ sont à **2n = 54**.
+
+          **Ce que tu écris :** la formule **avec** le nombre (2n = 54, n = 27), et une raison pour chaque cellule. Chaque ligne vaut 0,25 point.
+
+          **Le piège :** aller trop vite et écrire b₂ à n, parce que a₂ est à n. Les numéros ne vont pas ensemble : dans la lignée b, c'est **b₃** qui sort de la méiose.
+      - id: "2"
+        points: 1
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **2. Réalisez** le cycle chromosomique de cette espèce et **déduisez** son type. **(1 pt)**
+        corrige_officiel: |-
+          Cycle chromosomique de l'escargot «*Helix pomatia*»: **(0.75 pt)**
+
+          [[figure:2023-r-sma-x1-corrige-cycle]]
+
+          - Type du cycle : Cycle diplophasique **(0.25 pt)**
+        reasoning: |-
+          **1. Trouve les deux moments clés.**
+
+          - La **méiose** : elle donne les cellules a₃ et b₃, donc les **gamètes**.
+          - La **fécondation** : a₃ et b₃ fusionnent et donnent l'**œuf** (le zygote).
+
+          **2. Trouve l'état de chaque étape.** Les gamètes sont à n. L'œuf, le petit escargot et l'adulte sont à 2n.
+
+          **3. Dessine.** Trace un cercle. Prends un **trait double** pour 2n et un **trait simple** pour n. Du zygote à la méiose, tout est en trait double : c'est presque tout le cercle. De la méiose à la fécondation, un petit morceau en trait simple. Écris « méiose », « gamètes », « fécondation », « zygote », et la légende des deux traits.
+
+          Le corrigé dessine **deux** méioses, parce qu'il y a deux parents.
+
+          **4. Déduis le type.** La phase à n ne contient que les gamètes. Presque tout le cycle est à 2n : il est **diplophasique**.
+
+          **Le piège :** croire que l'escargot se féconde seul, parce qu'il est hermaphrodite. L'énoncé dit qu'il a besoin d'un **partenaire** : dans le document 2, les flèches se croisent.
+      - id: 3-a
+        points: 0.5
+        revoir: pilote/transmission
+        stem: |-
+          - **Donnée 2 :** Pour étudier la transmission de deux caractères héréditaires (la couleur de la coquille et la présence ou l'absence de bandes sur la coquille) chez les escargots du genre *Helix*, on a réalisé des croisements en utilisant des lignées différentes P₁, P₂, P₃, P₄ et P₅.
+
+          Le tableau suivant présente les résultats de trois croisements concernant les lignées P₁ à « coquilles avec bandes » et P₂ à « coquilles sans bandes ».
+
+          | Croisement | 1 | 2 | 3 |
+          |:-:|:-:|:-:|:-:|
+          | **Parents** | P₁ × P₁ | P₁ × P₂ | P₂ × P₂ |
+          | **Résultats** | 100 % à coquilles avec bandes | 2249 à coquilles sans bandes, 2246 à coquilles avec bandes | 2567 à coquilles sans bandes, 886 à coquilles avec bandes |
+
+          **3.** En exploitant les données du tableau :
+
+          **a. Déterminez**, en **justifiant** votre réponse l'allèle dominant et l'allèle récessif du gène responsable de ce caractère. **(0.5 pt)**
+        corrige_officiel: |-
+          **a. Accepter toute justification correcte telle :** Le 3ᵉᵐᵉ croisement entre des individus à coquilles sans bandes a donné une génération contenant des individus à coquille avec bandes, donc l'allèle responsable du phénotype « sans bande » est dominant alors que l'allèle responsable du phénotype« avec bandes » est récessif.
+        reasoning: |-
+          Cherche un croisement où un caractère **apparaît** alors qu'aucun parent ne le montre.
+
+          **Ce qu'on lit.** Croisement 3 : P₂ × P₂. Les deux parents sont **sans** bandes. Pourtant, 886 descendants ont des bandes.
+
+          **Ce qu'on en déduit.** L'allèle « avec bandes » était caché chez P₂. Un allèle qui se cache est **récessif**. Celui qui le cachait, « sans bandes », est **dominant**.
+
+          **Le piège :** se servir du croisement 1. P₁ × P₁ ne donne que des coquilles avec bandes : cela dit que P₁ est pur, pas quel allèle domine.
+      - id: 3-b
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **b. Donnez**, en **justifiant** votre réponse les génotypes des parents P₁ et P₂. **(1 pt)**
+
+          *Utilisez les symboles : -* ***A*** *ou* ***a*** *pour l'allèle responsable de la présence des bandes sur la coquille ;*
+
+          *-* ***S*** *ou* ***s*** *pour l'allèle responsable de l'absence des bandes sur la coquille.*
+        corrige_officiel: |-
+          **b. Génotypes des parents P₁ et P₂ avec justification :**(0.5 pt x2)
+
+          | Parents | Génotypes | Justification (accepter toute justification correcte) |
+          |:-:|:-:|---|
+          | P₁ | a//a | Il a un phénotype récessif. |
+          | P₂ | S//a | Il est hétérozygote d'après les résultats du 3ᵉᵐᵉ croisement. (descendants hétérogènes) |
+        reasoning: |-
+          **D'abord, choisis les bonnes lettres.** La majuscule est pour le dominant. « Sans bandes » domine : **S**. « Avec bandes » est récessif : **a**. Les deux lettres sont différentes, mais c'est bien le **même** gène.
+
+          **P₁** a des bandes, le caractère récessif. Il faut deux allèles récessifs pour le voir : **a//a**.
+
+          **P₂** est sans bandes : il a au moins un S. Mais P₂ × P₂ donne des descendants avec bandes (a//a). Chaque parent P₂ a donc donné un a. P₂ est **S//a**.
+
+          **Vérifie avec les nombres :**
+
+          - P₂ × P₂ : on attend ¾ sans bandes et ¼ avec. 2567 et 886 font 74 % et 26 %. C'est bon.
+          - P₁ × P₂ : on attend moitié, moitié. 2249 et 2246. C'est bon.
+
+          **Le piège :** écrire S//s ou A//a. L'allèle récessif est **a**, l'allèle dominant est **S** : l'hétérozygote s'écrit S//a.
+      - id: "4"
+        points: 1.5
+        revoir: pilote/transmission
+        stem: |-
+          La couleur de la coquille est contrôlée par un gène qui existe sous forme de trois allèles codominants : l'allèle « J » responsable de la couleur jaune, l'allèle « R » responsable de la couleur rouge et l'allèle « B » responsable de la couleur brune.
+
+          Le croisement entre les deux lignées pures P₃ à « coquilles rouges, sans bandes » et P₄ à « coquilles brunes, avec bandes » a donné une génération F₁ à coquilles rouge-brune sans bandes.
+
+          **4.** Considérant que les deux gènes étudiés sont liés et éloignés de 3.5 cM et en exploitant les données précédentes, **déterminez**, en vous aidant d'un échiquier de croisement, les résultats attendus du croisement entre un individu de F₁ et un individu de la lignée P₅ à coquilles jaunes avec bandes. **(1.5 pt)**
+        corrige_officiel: |-
+          - **Le génotype de la génération F₁ est :** $\dfrac{R\ S}{\overline{\,B\ \ a\,}}$ car elle est issue du croisement entre deux lignées pures :P₃ [ R,S] et P₄ [ B,a] **(0.25 pt)**
+          - **Le pourcentage des phénotypes recombinés est :** 3.5% **(0.25 pt)**
+          - **L'interprétation chromosomique du croisement F₁ x P₅ :** **(0.5 pt)**
+
+          | | F₁ | × | P₅ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes | [ RB,S] | | [J,a] |
+          | Génotypes | $\dfrac{R\ S}{\overline{\,B\ \ a\,}}$ | | $\dfrac{J\ a}{\overline{\,J\ \ a\,}}$ |
+
+          | Gamètes | | | | |
+          |---|:-:|:-:|:-:|:-:|
+          | F₁ | $\underline{R\ S}$ 48.25% | $\underline{B\ a}$ 48.25% | $\underline{R\ a}$ 1.75% | $\underline{B\ S}$ 1.75% |
+          | P₅ | $\underline{J\ a}$ 100% | | | |
+
+          Echiquier de croisement : **(0.25 pt)**
+
+          | γ P₅ \ γ F₁ | $\underline{R\ S}$ 48.25% | $\underline{B\ a}$ 48.25% | $\underline{R\ a}$ 1.75% | $\underline{B\ S}$ 1.75% |
+          |:-:|:-:|:-:|:-:|:-:|
+          | $\underline{J\ a}$ 100% | $\dfrac{R\ S}{\overline{\,J\ \ a\,}}$ [ RJ, S] 48.25% | $\dfrac{B\ a}{\overline{\,J\ \ a\,}}$ [BJ, a] 48.25% | $\dfrac{R\ a}{\overline{\,J\ \ a\,}}$ [RJ, a] 1.75% | $\dfrac{B\ S}{\overline{\,J\ \ a\,}}$ [BJ, S] 1.75% |
+
+          Descendance :
+
+          [RJ,S] 48.25% ; [BJ,a] 48.25% ; [RJ,a] 1.75% ; [BJ,S] 1.75% **(0.25 pt)**
+        reasoning: |-
+          **1. Le génotype de F₁.** P₃ est pure, rouge et sans bandes : elle donne le gamète R S. P₄ est pure, brune et avec bandes : elle donne B a. F₁ a donc R S sur un chromosome et B a sur l'autre. R et B sont **codominants** : les deux se voient, la coquille est rouge-brune.
+
+          **2. Le génotype de P₅.** Jaune, avec bandes. Elle est J a sur ses deux chromosomes, et ne fait qu'un gamète : J a.
+
+          **3. Les gamètes de F₁.** 3,5 cM veut dire **3,5 % de recombinés**, pour les deux sortes ensemble.
+
+          - Recombinés, R a et B S : 3,5 ÷ 2 = **1,75 %** chacun.
+          - Parentaux, R S et B a : (100 − 3,5) ÷ 2 = **48,25 %** chacun.
+
+          **4. L'échiquier.** Une ligne, quatre colonnes. J est codominant avec R et avec B : les coquilles sont rouge-jaune (RJ) ou brun-jaune (BJ). Pour les bandes, S cache a.
+
+          **5. Les résultats attendus.**
+
+          - rouge-jaune, sans bandes : 48,25 %
+          - brun-jaune, avec bandes : 48,25 %
+          - rouge-jaune, avec bandes : 1,75 %
+          - brun-jaune, sans bandes : 1,75 %
+
+          **Vérifie :** 48,25 × 2 + 1,75 × 2 = 100.
+
+          **Les deux pièges :**
+
+          - donner 3,5 % à **chaque** gamète recombiné ;
+          - écrire que J est caché par R. Codominants veut dire que **les deux** couleurs se voient.
