@@ -964,7 +964,7 @@ entries:
 
           **a.** du fonctionnement de la chaîne respiratoire : de la matrice vers l'espace intermembranaire. **(0.25)**
         reasoning: |-
-          La chaîne respiratoire est une **pompe**. Des électrons passent d'un transporteur à l'autre dans la membrane interne. L'énergie libérée sert à pousser les H⁺ dehors.
+          La chaîne respiratoire est une **pompe**. Des électrons passent d'un transporteur à l'autre dans la membrane interne. L'énergie libérée sert à pousser les H⁺ hors de la matrice.
 
           Départ : la **matrice**, au centre de la mitochondrie. Arrivée : l'**espace intermembranaire**, entre les deux membranes.
 
@@ -980,7 +980,7 @@ entries:
 
           Le sens est donc l'inverse du précédent : de l'**espace intermembranaire** vers la **matrice**.
 
-          **Pour t'en souvenir :** la chaîne pompe vers l'extérieur, la sphère laisse rentrer.
+          **Pour t'en souvenir :** la chaîne fait sortir les H⁺ de la matrice, la sphère les y laisse rentrer.
       - id: II-1
         points: 0.5
         revoir: pilote/meiose
@@ -1232,12 +1232,13 @@ entries:
           **L'oubli fréquent :** comparer sans donner les chiffres, ou s'arrêter avant l'hypothèse. Elle vaut 0,5 point.
       - id: "2"
         points: 1.5
+        revoir: pilote/muscle
         stem: |-
           **Donnée 2 :** L'observation microscopique d'un muscle strié montre la présence de deux types de fibres musculaires chez l'Homme. Le document 2 représente deux schémas montrant la proportion des fibres de type I et des fibres de type II dans un muscle strié chez une personne avant l'entraînement (Figure a) et après une période d'entraînement d'endurance (Figure b). Le document 3 présente certaines caractéristiques structurales et fonctionnelles de ces deux types de fibres.
 
           [[figure:2024-r-pc-x1-document-2]]
 
-          | Caractéristiques | Fibre de type I | Fibre de type II |
+          | Caractéristiques \ Type de fibre musculaire | Fibre de type I | Fibre de type II |
           |---|:-:|:-:|
           | Abondance des capillaires sanguins | +++ | + |
           | Abondance des mitochondries | +++ | + |
@@ -1322,6 +1323,7 @@ entries:
           **L'oubli fréquent :** passer directement de « plus d'enzymes » à « plus d'ATP ». Les points sont sur les étapes du milieu : RH₂, chaîne respiratoire, ATP synthase.
       - id: "4"
         points: 1
+        revoir: pilote/muscle
         stem: |-
           **4.** En se basant sur vos réponses aux questions 2 et 3, **montrer** l'effet de l'entraînement sur l'amélioration de l'endurance des athlètes de longues distances. **(1pt)**
         corrige_officiel: |-

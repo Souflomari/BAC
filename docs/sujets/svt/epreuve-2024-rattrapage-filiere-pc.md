@@ -31,6 +31,9 @@
 > Première partie et l'exercice 3 portent sur « Utilisation des matières organiques et inorganiques », que le site n'enseigne pas
 > encore.
 
+> **Statut** : relu le 2026-12-23 par un second lecteur, PDF ouverts : énoncés, corrigés, barème, figures et calculs. Corrections
+> faites : taille des particules du document 3 (exercice 3), fin de la courbe du document 1 (b).
+
 ---
 
 ## 2024 — session rattrapage — Première partie, blocs III et IV *(filière Sciences Physiques)*
@@ -86,7 +89,7 @@ rejet des margines brutes des huileries ». Deux petites flèches, du site vers 
 *Document 1, figure (b) (courbe) :* ordonnée « Degré d'eutrophisation en UA », graduée de 0 à 7 ; abscisse découpée en quatre périodes.
 « Période 1 : de novembre 1996 à mars 1997 », « Période 2 : d'avril 1997 à octobre 1997 », « Période 3 : de novembre 1997 à mars 1998 »,
 « Période 4 : d'avril 1998 à octobre 1998 ». Mesuré sur le tracé : période 1, de 0,4 à 0,1 UA ; pic de la période 2, 4,9 UA ;
-période 3, de 0,1 à 0,3 UA ; pic de la période 4, 5,0 UA. La courbe s'arrête vers 0,7 UA, avant la fin de la flèche « Période 4 ».
+période 3, de 0,1 à 0,3 UA ; pic de la période 4, 5,0 UA. La courbe s'arrête vers 0,8 UA, avant la fin de la flèche « Période 4 ».
 Valeurs hors graduation : `incertain: true`.
 
 **1.** En se basant sur le document 1 et sur vos connaissances, **décrire** la variation du degré d'eutrophisation des eaux du barrage
