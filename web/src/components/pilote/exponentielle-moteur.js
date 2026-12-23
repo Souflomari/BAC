@@ -19,6 +19,7 @@
  * d'un calcul d'exponentielle-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./exponentielle-autrement";
 import {
   fr, ent, M, cap, CRANS, SEUIL_N, SEMESTRE, SEMESTRE_FIN, GAIN_PLAFOND,
   LN2_145, PUISS_2, EXP_MOINS1, LN5, BORNE, SYS_X, SYS_Y, EXP_ECART, E_MOINS_1,
@@ -516,7 +517,7 @@ const surClicL=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');
 const surToucheL=()=>setTimeout(majSaut,0);
 root.addEventListener('click',surClicL);window.addEventListener('keydown',surToucheL);
 
-return {BEATS,STEPS,CTL,mots,profileHTML,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,profileHTML,
   reset(){resetS();},
   plain:s=>s.replace(/1\/n/g,'1 sur n').replace(/1,01/g,'1 virgule 01').replace(/⇔/g,' équivaut à ').replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini').replace(/e\^/g,'e puissance '),
   demonter(){clearTimeout(minuteur);root.removeEventListener('click',surClicL);window.removeEventListener('keydown',surToucheL);}};
