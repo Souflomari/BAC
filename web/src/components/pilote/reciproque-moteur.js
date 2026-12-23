@@ -15,6 +15,7 @@
  * calculée n'est tapée à la main : elle sort d'un calcul de reciproque-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./reciproque-autrement";
 import * as T from "./reciproque-outils";
 import { scenesA } from "./reciproque-scenes-a";
 import { scenesB } from "./reciproque-scenes-b";
@@ -594,7 +595,7 @@ export function monterPilote(root) {
       },
       {
         cle: "bac-sm-signe", beat: 9, scene: "der", set: Z("bac19", { cb: 1 }), d: 1, sujet: "le signe de f‴",
-        text: [`Lignes 1 et 2 écrites : <i>f</i>″(${x_}) − <i>f</i>″(<i>x</i><sub>0</sub>) = (${x_} − <i>x</i><sub>0</sub>) <i>f</i>‴(<i>c</i>), avec <i>c</i> entre ${x_} et <i>x</i><sub>0</sub>.`, { t: `Quelle est la ligne de <i>f</i>‴ ?`, fort: true }],
+        text: [`<i>f</i>″(${x_}) = 4((${x_} − 2)e<sup>−${x_}</sup> + 1). Lignes 1 et 2 écrites : <i>f</i>″(${x_}) − <i>f</i>″(<i>x</i><sub>0</sub>) = (${x_} − <i>x</i><sub>0</sub>) <i>f</i>‴(<i>c</i>), avec <i>c</i> entre ${x_} et <i>x</i><sub>0</sub>.`, { t: `Quelle est la ligne de <i>f</i>‴ ?`, fort: true }],
         pari: {
           ...VF([
             [`<i>f</i>‴(${x_}) = 4(3 − ${x_})e<sup>−${x_}</sup> &gt; 0 sur [0, 1]`, true, `Oui : on dérive (${x_} − 2)e<sup>−${x_}</sup> en produit, ce qui donne (3 − ${x_})e<sup>−${x_}</sup>, positif sur [0, 1].`],
@@ -792,7 +793,7 @@ export function monterPilote(root) {
     root.addEventListener("click", surSaut);
 
     return {
-      BEATS, STEPS, CTL, mots, profileHTML,
+      BEATS, STEPS, CTL, mots, profileHTML, autrement: AUTREMENT,
       reset() { resetS(); },
       plain: (s) => s.replace(/\+∞/g, " plus l’infini").replace(/−∞/g, " moins l’infini").replace(/≤/g, " inférieur ou égal à ").replace(/≥/g, " supérieur ou égal à ").replace(/≠/g, " différent de ").replace(/⟹/g, " donc ").replace(/⁻¹/g, " moins un "),
       demonter() { boucle++; clearTimeout(minuteurV); clearTimeout(minuteurP); root.removeEventListener("click", surSaut); },

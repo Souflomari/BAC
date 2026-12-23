@@ -20,9 +20,9 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 | 2025 normale | oui, image sans texte | oui | rien | têtes de coqs (illustration) |
 | 2025 rattrapage | oui | oui | rien | **photo de sarcomère** (exercice 1, document 1a, un schéma l'accompagne) ; cartes et coupes (exercice 4) |
 | 2023 normale | oui | oui, image sans texte | rien | **lames minces** (exercice 4, document 3a) ; carte et coupe du Zagros ; électrophorèses |
-| 2023 rattrapage | oui | oui | rien | aucun impossible |
+| **2023 rattrapage** | oui, image, couche texte mauvaise | oui | **tout, en mode examen** | — |
 | **2022 normale** | oui | oui | **tout, en mode examen** | — |
-| 2022 rattrapage | oui | oui | rien | aucun impossible |
+| **2022 rattrapage** | oui | oui | **tout, en mode examen** | — |
 | 2021 normale | oui, image sans texte | oui, image sans texte | rien | chiens (illustration) |
 | 2021 rattrapage | **non : fichier tronqué chez AlloSchool** | oui, image sans texte | rien | sujet à trouver ailleurs |
 | 2020 normale | oui | oui | rien | têtes de moutons (illustration) |
@@ -78,6 +78,6 @@ Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2
 
 ## L'ordre conseillé
 
-1. Filière SVT 2022 rattrapage, 2023 rattrapage, 2020 normale : rien à inventer, couche texte présente.
-2. SM-A 2024 normale et rattrapage : **fait**. Ensuite SM-A 2023 (illustrations à simplifier).
+1. Filière SVT 2020 normale : rien à inventer, couche texte présente.
+2. SM-A 2023 normale et rattrapage (illustrations à simplifier) ; 2024 normale et rattrapage sont faites.
 3. Sciences Physiques 2024 rattrapage, puis 2024 normale : en partie transcrites.

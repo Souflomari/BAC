@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, schéma de la préparation : des lymphocytes prélevés chez un individu sont mis en culture, dans un bac, en présence de PHA. Une flèche va du bac à un tube à essai : prélèvement du sérum.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SVT (RS 32F), exercice 4, document 2, partie gauche, page 6.
+    La silhouette du sujet est simplifiée. Le tableau de droite est dans l’énoncé.
+  -->
+  <text x="14" y="24" fill="var(--figure-ink)" font-size="13">Culture des lymphocytes</text>
+  <text x="14" y="42" fill="var(--figure-ink)" font-size="13">en présence de PHA.</text>
+  <path d="M56 80V126Q56 134 64 134H190Q198 134 198 126V80" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M56 90H198" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="71" cy="119" r="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <circle cx="71" cy="119" r="6.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="99" cy="119" r="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <circle cx="99" cy="119" r="6.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="127" cy="119" r="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <circle cx="127" cy="119" r="6.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="155" cy="119" r="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <circle cx="155" cy="119" r="6.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="183" cy="119" r="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <circle cx="183" cy="119" r="6.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M70 100V66H38V148L58 160" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M66 165L56 164L60.8 156.4z" fill="var(--figure-ink)"/>
+  <path d="M222 70H200L180 92" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M172 101L174.6 91.3L181.3 97.3z" fill="var(--figure-ink)"/>
+  <circle cx="262" cy="66" r="9" fill="var(--figure-ink)"/>
+  <path d="M246 78H278Q284 78 284 85V118Q284 122 280.5 122Q277 122 277 118V92H275V166Q275 171 269.5 171Q264 171 264 166V124H260V166Q260 171 254.500 171Q249 171 249 166V92H247V118Q247 122 243.500 122Q240 122 240 118V85Q240 78 246 78z" fill="var(--figure-ink)"/>
+  <path d="M60 200V262A16 12 0 0 0 92 262V200z" fill="var(--figure-ink-soft)" fill-opacity="0.45"/>
+  <path d="M60 172V262A16 12 0 0 0 92 262V172" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="76" cy="172" rx="16" ry="4.500" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <text x="116" y="206" fill="var(--figure-ink)" font-size="13">Prélèvement</text>
+  <text x="116" y="224" fill="var(--figure-ink)" font-size="13">du sérum</text>
+</svg>

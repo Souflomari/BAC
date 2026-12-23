@@ -37,11 +37,13 @@ import { Link } from "@/components/ui/Lien";
 import { cn } from "@/lib/utils";
 import { frenchTypography } from "@/lib/frenchTypography";
 import { ptsQuestion, formatPoints } from "@/lib/bareme";
+import { basculer, marquesDuCorrige, pointsGagnes, type CorrigeMarque } from "@/lib/marques-corrige";
 import { CLE_EXAMEN } from "@/lib/journal";
 import { notionHref } from "@/lib/subjects";
 import { ancreQuestion, chapitresAReprendre, chapitresDuMorceau, cleChapitre, type RefChapitre } from "@/lib/bilan-epreuve";
 import { EnonceAvecFigures, noeudsFigures } from "@/components/notion/EnonceAvecFigures";
 import { CorrigeOfficiel } from "@/components/notion/CorrigeOfficiel";
+import { PointsCochables } from "@/components/notion/PointCochable";
 import { NoteMaison } from "@/components/notion/NoteMaison";
 import type { FigureEnonce } from "@/lib/figuresEnonceServeur";
 // Le pipeline markdown/KaTeX (MdBlock, ~126 ko gzip avec KaTeX) n'est PAS
@@ -109,6 +111,8 @@ const nomExo = (numero: number | null, court = false) =>
 
 type Phase = "seuil" | "encours" | "correction";
 type Verdict = "juste" | "partiel" | "faux";
+/** Note une question : en bloc, ou avec les lignes du corrigé officiel que l'élève a cochées. */
+type Noter = (cle: string, verdict: Verdict, coches?: number[]) => void;
 
 /** « 1 h 23 min » — le temps écoulé, sans dramaturgie. */
 function formatDuree(totalSec: number): string {
@@ -258,7 +262,9 @@ const ExerciceArticle = memo(function ExerciceArticle({
   nbCorrige,
   enCorrection,
   verdicts,
-  setVerdicts,
+  coches,
+  marques,
+  noter,
   bareme,
   Md,
 }: {
@@ -270,7 +276,10 @@ const ExerciceArticle = memo(function ExerciceArticle({
   /** Le rendu markdown/KaTeX, chargé à la demande (voir l'en-tête du module). */
   Md: MdComponent;
   verdicts: Record<string, Verdict>;
-  setVerdicts: React.Dispatch<React.SetStateAction<Record<string, Verdict>>>;
+  coches: Record<string, number[]>;
+  /** Les corrigés officiels dont les points se cochent. */
+  marques: Map<string, CorrigeMarque>;
+  noter: Noter;
   bareme: Map<string, number>;
 }) {
   const figures = noeudsFigures(exo.figures);
@@ -327,6 +336,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
             const cle = `${i}:${q.id}`;
             const verdict = verdicts[cle];
             const qPts = bareme.get(cle) ?? 0;
+            const marque = marques.get(cle);
             const transcrit = ptsQuestion(q);
             return (
               <div
@@ -367,7 +377,26 @@ const ExerciceArticle = memo(function ExerciceArticle({
                       data-exam-corrige
                       className="mt-4 border-l-2 border-accent bg-surface-container-low py-4 pl-5 pr-4"
                     >
-                      <CorrigeOfficiel md={q.corrigeOfficiel} figures={figures} Md={Md} />
+                      {marque ? (
+                        <PointsCochables.Provider
+                          value={{
+                            cochees: verdict === "juste" ? marque.valeurs.map((_, n) => n) : verdict === "partiel" ? (coches[cle] ?? []) : [],
+                            basculer: (n) => {
+                              const s = basculer(verdict, coches[cle], n, marque.valeurs.length);
+                              noter(cle, s.verdict, s.coches);
+                            },
+                          }}
+                        >
+                          <CorrigeOfficiel
+                            md={marque.md}
+                            figures={figures}
+                            Md={Md}
+                            consigne={frenchTypography("Coche les points que ta copie contient : ta note se calcule toute seule.")}
+                          />
+                        </PointsCochables.Provider>
+                      ) : (
+                        <CorrigeOfficiel md={q.corrigeOfficiel} figures={figures} Md={Md} />
+                      )}
                       <p className="mb-2 text-caption font-semibold uppercase tracking-eyebrow text-secondary">
                         {q.corrigeOfficiel ? "L’explication, écrite par nous" : "Raisonnement expert"}
                       </p>
@@ -391,15 +420,13 @@ const ExerciceArticle = memo(function ExerciceArticle({
                             role="radio"
                             aria-checked={verdict === v}
                             tabIndex={verdict === v || (!verdict && j === 0) ? 0 : -1}
-                            onClick={() =>
-                              setVerdicts((prev) => ({ ...prev, [cle]: v }))
-                            }
+                            onClick={() => noter(cle, v)}
                             onKeyDown={(e) => {
                               const pas = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
                               if (!pas) return;
                               e.preventDefault();
                               const suivant = tous[(j + pas + tous.length) % tous.length];
-                              setVerdicts((prev) => ({ ...prev, [cle]: suivant }));
+                              noter(cle, suivant);
                               const groupe = e.currentTarget.parentElement;
                               const cibles = groupe ? groupe.querySelectorAll<HTMLButtonElement>("[role=radio]") : null;
                               cibles?.[(j + pas + tous.length) % tous.length]?.focus();
@@ -416,7 +443,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
                             {v === "juste"
                               ? `Juste · ${formatPoints(qPts)} pt`
                               : v === "partiel"
-                                ? `Partiel · ${formatPoints(qPts / 2)}`
+                                ? `Partiel · ${formatPoints(verdict === "partiel" ? pointsGagnes(verdict, qPts, coches[cle], marque?.valeurs) : qPts / 2)}`
                                 : "Faux · 0"}
                           </button>
                         ))}
@@ -454,7 +481,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
  * L'épreuve en cours, gardée sur l'appareil : quatre heures de travail ne se perdent pas parce que le téléphone
  * a fermé la page. Seulement la phase, le temps et les notes que l'élève s'est données.
  */
-type Sauvegarde = { v: 1; phase: "encours" | "correction"; secondes: number; verdicts: Record<string, Verdict> };
+type Sauvegarde = { v: 1; phase: "encours" | "correction"; secondes: number; verdicts: Record<string, Verdict>; coches?: Record<string, number[]> };
 function lireSauvegarde(cle: string): Sauvegarde | null {
   try {
     const s = JSON.parse(localStorage.getItem(cle) || "null");
@@ -487,6 +514,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
   const [secondes, setSecondes] = useState(0);
   const [enPause, setEnPause] = useState(false);
   const [verdicts, setVerdicts] = useState<Record<string, Verdict>>({});
+  const [coches, setCoches] = useState<Record<string, number[]>>({});
   // RÉVÉLATION PROGRESSIVE (2026-09-05). Rendre d'un coup les 39 sujets —
   // 145 à 375 formules d'énoncé, 480 à 1 100 de corrigé — gelait un
   // téléphone bon marché (processeur ×6) 10 s au « Commencer » et 14 à 27 s
@@ -612,11 +640,11 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
   useEffect(() => {
     if (phase === "seuil") return;
     try {
-      localStorage.setItem(cleSauvegarde, JSON.stringify({ v: 1, phase, secondes: secondesRef.current, verdicts }));
+      localStorage.setItem(cleSauvegarde, JSON.stringify({ v: 1, phase, secondes: secondesRef.current, verdicts, coches }));
     } catch {
       /* stockage refusé ou plein : l'épreuve marche, elle ne se retrouve pas */
     }
-  }, [cleSauvegarde, phase, tranche, enPause, verdicts]);
+  }, [cleSauvegarde, phase, tranche, enPause, verdicts, coches]);
 
   const ouvrir = useCallback(async (reprise: Sauvegarde | null) => {
     if (!Md) {
@@ -639,6 +667,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
     setReveleCorrige(0);
     setSecondes(reprise?.secondes ?? 0);
     setVerdicts(reprise?.verdicts ?? {});
+    setCoches(reprise?.coches ?? {});
     chronoFinal.current = reprise?.secondes ?? 0;
     setPhase(reprise?.phase ?? "encours");
     window.scrollTo({ top: 0 });
@@ -668,17 +697,38 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
     return m;
   }, [epreuve]);
 
+  const marques = useMemo(() => {
+    const m = new Map<string, CorrigeMarque>();
+    epreuve.exercices.forEach((exo, i) =>
+      exo.questions.forEach((q) => {
+        const c = marquesDuCorrige(q.corrigeOfficiel, bareme.get(`${i}:${q.id}`) ?? 0);
+        if (c) m.set(`${i}:${q.id}`, c);
+      })
+    );
+    return m;
+  }, [epreuve, bareme]);
+  const gagnes = useCallback(
+    (cle: string) => pointsGagnes(verdicts[cle], bareme.get(cle) ?? 0, coches[cle], marques.get(cle)?.valeurs),
+    [verdicts, bareme, coches, marques]
+  );
+  // Un verdict donné en bloc efface les lignes cochées : « Partiel » revaut alors la moitié.
+  const noter = useCallback<Noter>((cle, verdict, lignes) => {
+    setVerdicts((prev) => ({ ...prev, [cle]: verdict }));
+    setCoches((prev) => {
+      const reste = { ...prev };
+      delete reste[cle];
+      return lignes && verdict === "partiel" ? { ...reste, [cle]: lignes } : reste;
+    });
+  }, []);
+
   const note = useMemo(() => {
     let gagne = 0;
-    for (const [cle, v] of Object.entries(verdicts)) {
-      const pts = bareme.get(cle) ?? 0;
-      gagne += v === "juste" ? pts : v === "partiel" ? pts / 2 : 0;
-    }
-    const sur20 = epreuve.pts > 0 ? (gagne / epreuve.pts) * 20 : 0;
+    for (const cle of Object.keys(verdicts)) gagne += gagnes(cle);
+    const sur20 = epreuve.pts > 0 ? (gagne / epreuve.pts) * 20 : 0;
     const repondu = Object.keys(verdicts).length;
     const totalQ = epreuve.exercices.reduce((s, e) => s + e.questions.length, 0);
     return { gagne, sur20, repondu, totalQ };
-  }, [verdicts, bareme, epreuve]);
+  }, [verdicts, gagnes, epreuve]);
 
   const depassement = secondes > epreuve.dureeOfficielleMin * 60;
   // Part de la durée officielle écoulée — un FAIT, dessiné comme un filet
@@ -689,18 +739,14 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
   // exercice (dérivés de SES verdicts — rien d'autre n'est inventé).
   const gagnesParExo = useMemo(() => {
     const g = epreuve.exercices.map(() => 0);
-    for (const [cle, v] of Object.entries(verdicts)) {
-      const i = Number(cle.slice(0, cle.indexOf(":")));
-      const pts = bareme.get(cle) ?? 0;
-      g[i] += v === "juste" ? pts : v === "partiel" ? pts / 2 : 0;
-    }
+    for (const cle of Object.keys(verdicts)) g[Number(cle.slice(0, cle.indexOf(":")))] += gagnes(cle);
     return g;
-  }, [verdicts, bareme, epreuve]);
+  }, [verdicts, gagnes, epreuve]);
 
   // Ce qu'il reste à reprendre : ses « Partiel » et ses « Faux », par chapitre.
   const aReprendre = useMemo(
-    () => chapitresAReprendre(epreuve.exercices, verdicts, bareme),
-    [epreuve, verdicts, bareme]
+    () => chapitresAReprendre(epreuve.exercices, verdicts, bareme, gagnes),
+    [epreuve, verdicts, bareme, gagnes]
   );
 
   const duree = `${epreuve.dureeOfficielleMin / 60} h`;
@@ -944,7 +990,9 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
               nbCorrige={enCorrection ? Math.min(exo.questions.length, Math.max(0, reveleCorrige - debuts[i])) : 0}
               enCorrection={enCorrection}
               verdicts={verdicts}
-              setVerdicts={setVerdicts}
+              coches={coches}
+              marques={marques}
+              noter={noter}
               bareme={bareme}
               Md={Md}
             />

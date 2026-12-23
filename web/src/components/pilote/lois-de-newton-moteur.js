@@ -16,6 +16,7 @@
  * Écriture des textes : *x* italique, *a⃗* vecteur (rendu KaTeX dans le panneau), _{…} indice, ^{…} exposant.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./lois-de-newton-autrement";
 import {
   fr, sciH, TN, outilsNewton, G, sinD, cosD,
   TAU, V0, A_COTE, A_FREIN, ECART_0, M3M5, V4, V4_FAUX_TAU, V4_FAUX_CM, INC_POUSSE, DEC_FREIN, DV, A_LUE, A_FAUX_DV, A_FAUX_TAU,
@@ -758,7 +759,7 @@ return monterLecon(root, (ctx) => {
   };
 
   return {
-    BEATS, STEPS, CTL, mots,
+    BEATS, STEPS, CTL, mots, autrement: Object.fromEntries(Object.entries(AUTREMENT).map(([k, t]) => [k, ix(t)])),
     reset() { S.fmF = false; S.fmM = false; },
     plain: (s) => s.replace(/⃗/g, "").replace(/τ/g, " tau ").replace(/→/g, " vers ").replace(/m·s⁻²/g, " mètres par seconde carrée ").replace(/m·s⁻¹/g, " mètres par seconde "),
     demonter() {},

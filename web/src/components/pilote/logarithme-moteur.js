@@ -16,6 +16,7 @@
  * vivent dans `noyau.js`. Aucune couleur littérale : les classes de pilote.css seulement.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./logarithme-autrement";
 
 export function monterPilote(root) {
 return monterLecon(root, ctx => {
@@ -1146,7 +1147,7 @@ const surClicL=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');
 const surToucheL=()=>setTimeout(majSaut,0);
 root.addEventListener('click',surClicL);window.addEventListener('keydown',surToucheL);
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,
   reset(){S.tries=0;S.eFound=false;S.eMontre=false;S.eEssais=0;S.eDispo=false;},
   plain:s=>s.replace(/1\/x/g,'1 sur x').replace(/1,01/g,'1 virgule 01').replace(/⇔/g,' équivaut à ').replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini'),
   demonter(){clearTimeout(minuteur);svg.removeEventListener('pointerdown',surDown);svg.removeEventListener('pointermove',surMove);svg.removeEventListener('pointerup',surUp);svg.removeEventListener('pointercancel',surUp);

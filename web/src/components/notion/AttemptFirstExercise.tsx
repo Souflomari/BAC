@@ -38,6 +38,7 @@ import type { NotionExercise, ExerciseQuestion, DerivationStep } from "@/lib/con
 import { cn } from "@/lib/utils";
 import { echappeBloc } from "@/lib/markdownEnLigne";
 import { Icon } from "@/components/ui/Icon";
+import { FortCochable } from "./PointCochable";
 import { Derivation } from "./Derivation";
 import { useAttemptRecorder } from "./AttemptEvents";
 import { useHydrated } from "@/lib/useHydrated";
@@ -84,7 +85,7 @@ export const MdBlock = memo(function MdBlock({
         [rehypeKatexHtml, { strict: false, trust: false }],
         rehypeDirectionRtl,
       ]}
-      components={inline ? { p: ({ children }) => <>{children}</>, span: KatexSpan } : { span: KatexSpan }}
+      components={inline ? { p: ({ children }) => <>{children}</>, span: KatexSpan } : { span: KatexSpan, strong: FortCochable }}
     >
       {inline ? echappeBloc(children) : children}
     </ReactMarkdown>

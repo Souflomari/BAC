@@ -18,6 +18,7 @@
  * (l'énumération des génotypes, les échiquiers, les comptes de chromosomes).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./genetique-humaine-autrement";
 import {
   FAM, TRIO, PAIRE_X, compte, pereMaladeFilleSaine, mereSaineFilsMalade, grilleAuto, grilleX, fLab, caryo, xs, xh, lab, ESPECES,
   gametesNd, etiqN, etiqGamete, oeufX, diploide, PIEGES_FIN, outilsGh,
@@ -508,7 +509,7 @@ const CTL = {
   lignes: { html: () => "", init(st) { root.querySelectorAll("#body .deriv li").forEach((li) => { const x = st.deriv[+li.dataset.l], m = li.querySelector(".m"); if (m && x && x.h) { m.innerHTML = ty(x.h); m.dataset.done = "1"; m.classList.add("gh-ligne"); } }); } },
 };
 
-return { BEATS, STEPS, CTL, mots, reset() { resetS(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
   plain: (s) => s.replace(/\/\//g, " barre ").replace(/→/g, " donne "),
   demonter() { clearTimeout(minuteur); } };
 });

@@ -15,6 +15,7 @@
  * calculée n'est tapée à la main : elle sort d'un calcul de primitives-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./primitives-autrement";
 import * as T from "./primitives-outils";
 import { scenesA, P_AIRE } from "./primitives-scenes-a";
 import { scenesC } from "./primitives-scenes-c";
@@ -481,7 +482,7 @@ const CTL={
 };
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
 root.addEventListener('click',surSaut);
-return {BEATS,STEPS,CTL,mots,profileHTML,
+return {BEATS,STEPS,CTL,mots,profileHTML,autrement:AUTREMENT,
   reset(){resetS();},
   plain:s=>s.replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini').replace(/≤/g,' inférieur ou égal à ').replace(/≥/g,' supérieur ou égal à ').replace(/≠/g,' différent de ').replace(/∫/g,' intégrale ').replace(/π/g,' pi '),
   demonter(){boucle++;clearTimeout(minuteurN);root.removeEventListener('click',surSaut);}};

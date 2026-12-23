@@ -18,6 +18,7 @@
  * n'est tapée à la main : elle sort d'un calcul de meiose-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./meiose-autrement";
 import {
   fr, ent, sciH, millions, M, N, N2, types, couple, N_HOMME, N2_HOMME, T23, C23, ADD23, LEURRE_46, LEURRE_529, N_TROIS,
   N2_BILAN, N_BILAN, N2_BAC2, N_BAC2, ESPECES, etat, ADN_G1, ADN_S, ADN_DIV1, ADN_DIV2, ADN_ZYGOTE, gametes, typesDe, RECOMBINEES,
@@ -530,7 +531,7 @@ const surClicL = (e) => { const b = e.target.closest && e.target.closest("[data-
 const surToucheL = () => setTimeout(majSaut, 0);
 root.addEventListener("click", surClicL); window.addEventListener("keydown", surToucheL);
 
-return { BEATS, STEPS, CTL, mots, reset() { resetS(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
   plain: (s) => s.replace(/\bq\b/g, " q ").replace(/\b2n\b/g, "2 n").replace(/⁄/g, " sur "),
   demonter() { clearTimeout(minuteur); jeton++; root.removeEventListener("click", surClicL); window.removeEventListener("keydown", surToucheL); } };
 });

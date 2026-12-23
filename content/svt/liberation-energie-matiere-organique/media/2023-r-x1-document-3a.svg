@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 430" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3, figure a : proportions des types de fibres musculaires en %, axe gradué de 20 en 20 jusqu’à 100. Coureurs de fond (effort de longue durée et de faible puissance) : fibres de type I de 0 à 70, fibres de type II de 70 à 100. Sprinters (effort bref et de forte puissance) : fibres de type I de 0 à environ 33, fibres de type II au-dessus, jusqu’à 100.">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière SVT (RS 32F), exercice 1, document 3, figure a, page 3.
+    Hauteurs mesurées sur le scan : 70 chez les coureurs de fond, 33 à 34 chez les sprinters (le corrigé écrit 32).
+    Les tirets sont ceux du sujet : à 10, 30, 50, 70 et 90.
+  -->
+  <defs><pattern id="r23x1-briques" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0H12M0 6H12M3 0V6M9 6V12" fill="none" stroke="var(--figure-ink)" stroke-width="1"/></pattern><pattern id="r23x1-grains" width="6" height="6" patternUnits="userSpaceOnUse"><rect x="0.4" y="0.4" width="2.4" height="2.4" fill="var(--figure-ink)"/><rect x="3.4" y="3.2" width="2.4" height="2.4" fill="var(--figure-ink)"/></pattern></defs>
+  <rect x="96" y="10" width="22" height="20" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="96" y="10" width="22" height="20" fill="url(#r23x1-briques)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="126" y="25" fill="var(--figure-ink)" font-size="13">Fibres de type I</text>
+  <rect x="270" y="10" width="22" height="20" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="270" y="10" width="22" height="20" fill="url(#r23x1-grains)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="300" y="25" fill="var(--figure-ink)" font-size="13">Fibres de type II</text>
+  <path d="M90 277L440 277" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M90 231L440 231" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M90 185L440 185" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M90 139L440 139" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M90 93L440 93" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M90 300L90 51.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M90 44L93.6 52L86.4 52z" fill="var(--figure-ink)"/>
+  <path d="M83 254L90 254" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="78" y="258.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">20</text>
+  <path d="M83 208L90 208" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="78" y="212.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">40</text>
+  <path d="M83 162L90 162" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="78" y="166.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">60</text>
+  <path d="M83 116L90 116" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="78" y="120.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">80</text>
+  <path d="M83 70L90 70" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="78" y="74.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">100</text>
+  <rect x="160" y="139" width="36" height="161" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="160" y="139" width="36" height="161" fill="url(#r23x1-briques)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="160" y="70" width="36" height="69" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="160" y="70" width="36" height="69" fill="url(#r23x1-grains)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="330" y="223.2" width="36" height="76.8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="330" y="223.2" width="36" height="76.8" fill="url(#r23x1-briques)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="330" y="70" width="36" height="153.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="330" y="70" width="36" height="153.2" fill="url(#r23x1-grains)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M90 300L440 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="20" y="180" fill="var(--figure-ink)" font-size="13" text-anchor="middle" transform="rotate(-90 20 180)">Proportions des types de fibres</text>
+  <text x="38" y="180" fill="var(--figure-ink)" font-size="13" text-anchor="middle" transform="rotate(-90 38 180)">musculaires (%)</text>
+  <text x="178" y="320" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Coureurs</text>
+  <text x="178" y="336" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">de fond</text>
+  <path d="M140 342q0 6 6 6H173q5 0 5 6q0 -6 5 -6H210q6 0 6 -6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="178" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Effort de longue durée</text>
+  <text x="178" y="386" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">et de faible puissance</text>
+  <text x="348" y="320" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Sprinters</text>
+  <path d="M310 326q0 6 6 6H343q5 0 5 6q0 -6 5 -6H380q6 0 6 -6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="348" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Effort bref et de</text>
+  <text x="348" y="386" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">forte puissance</text>
+  <text x="240" y="418" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3, figure a</text>
+</svg>

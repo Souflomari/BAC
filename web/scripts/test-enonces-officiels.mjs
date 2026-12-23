@@ -68,5 +68,6 @@ test("« brin non transcrit » est du sujet, « énoncé transcrit » est de nou
   assert.equal(defauts("Le document 3 présente un fragment du brin non transcrit de l'allèle normal."), 0);
   assert.equal(defauts("La séquence du brin transcrit est donnée."), 0);
   assert.equal(defauts("Le document 3 présente deux fragments des brins non transcrits de deux allèles."), 0);
+  assert.equal(defauts("La séquence d'un autre fragment non transcrit de l'allèle muté."), 0);
   assert.ok(defauts("Énoncé transcrit depuis le sujet.") > 0);
 });

@@ -169,7 +169,7 @@ export const TABLES = {
   ferm2: {
     ti: "Chez les bactéries du lait, sans O₂", su: "les électrons des RH₂ vont au pyruvate lui-même",
     cols: ["", "pyruvate", "acide lactique"],
-    rows: [{ l: "bactéries du lait", c: ["CH₃COCOOH", "CH₃CHOHCOOH"] }, { l: "cellule musculaire sans assez d’O₂", c: ["", "acide lactique aussi"], n: 1 }],
+    rows: [{ l: "bactéries du lait", c: ["CH₃COCOOH", "CH₃CHOHCOOH"] }, { l: "muscle, sans assez d’O₂", c: ["", "acide lactique aussi"], n: 1 }],
   },
   ferm3: {
     ti: "Le bilan de la fermentation", su: "par glucose",
