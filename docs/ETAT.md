@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 22 décembre 2026.
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 23 décembre 2026.
 > L'ancien journal (novembre et décembre, leçon par leçon) se lit avec `git show ab39db91:docs/ETAT.md`.
 
 ## En une phrase
@@ -50,7 +50,9 @@ dit quand une leçon est finie.
    mais signale quinze leçons au-dessus de leur plafond ; il entre quand elles sont reprises.
 
 Restes connus :
-- SM-A : les « cycles de développement » (cadre svt-sma 1.1.3 et 1.1.5) ne sont enseignés nulle part.
+- SM-A : les « cycles de développement » (cadre svt-sma 1.1.3 et 1.1.5) ne sont enseignés nulle part, alors que 15 des
+  22 sujets de 2016 à 2026 ont un exercice dessus. **C'est la leçon à écrire en premier** : [sujets](sujets/svt/cycles-de-developpement.md),
+  [plan](refonte/specs/cycles-de-developpement.md) en révision après deux critiques (23 décembre).
 - SVT : l'exercice 1 du sujet 2026 normale (fibres I et II, 3 points) n'est pas transcrit.
 - complexes : l'exercice 7 a) se devine encore. ondes-progressives / `ondes-deux-trajets` : défaut d'énoncé (rapport 56).
 - gabarits en double entre `ln-fonction.js` et `logarithme.js` ; deux sujets de 2026 en génétique des populations sans

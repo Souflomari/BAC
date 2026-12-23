@@ -20,12 +20,12 @@ export function scenesC(ctx, O, QUIZ) {
         E("rect", { x: x - CW / 2, y: 168, width: CW, height: 56, class: "cell" }, g);
         return lab(g, x, 205, "", "ds-g s-ink", "middle", 24);
       });
-      lab(g, 52, 205, "mol", "ds-s s-c", "start", 22);
-      const lignes = [["état initial", "*x* = 0"], ["en cours", "*x*"], ["état final", "*x*_{f}"]];
+      lab(g, 34, 205, "mol", "ds-s s-c", "start", 22);
+      const lignes = [["initial", "*x* = 0"], ["en cours", "*x*"], ["final", "*x*_{f}"]];
       this.lig = lignes.map(([a, b], r) => {
         const gg = E("g", {}, g);
-        lab(gg, 52, YR[r] - 6, a, "ds-l s-ink", "start", 24);
-        lab(gg, 52, YR[r] + 24, b, "ds-s s-c", "start", 22);
+        lab(gg, 34, YR[r] - 6, a, "ds-l s-ink", "start", 24);
+        lab(gg, 34, YR[r] + 24, b, "ds-s s-c", "start", 22);
         return gg;
       });
       this.cel = [];

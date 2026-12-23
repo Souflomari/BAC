@@ -32,7 +32,8 @@ const { scenes, S } = ctx;
 const $ = ctx.$;
 const O = outilsTr(ctx);
 const { ty } = O;
-const H = enHTML;
+// un génotype ne se coupe pas en fin de ligne : « Xʳ Y » tient par une insécable
+const H = (s) => enHTML(String(s).replace(/(\^\{[^}]*\}) (?=Y|X\^)/g, "$1\u00a0"));
 const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
