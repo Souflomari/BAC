@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 371" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : polygone de fréquences de la population P2. Axe horizontal : centre de classes, en grammes, de 5,5 à 8,5. Axe vertical : nombre de pieds, de 0 à 35. Points : 7 pieds à 5,5 ; 16 à 6 ; 26 à 6,5 ; 30 à 7, le sommet ; 20 à 7,5 ; 10 à 8 ; 2 à 8,5.">
+  <!--
+    Sujet de SVT 2023, session normale, filière SM-A (NS 36F), exercice 3, document 4, page 3.
+    Points mesurés sur le sujet agrandi (300 points par pouce) : 7,1 ; 16,1 ; 25,8 ; 30 ; 20 ; 10 ; 2, arrondis à l'entier.
+    Les ronds aux sommets sont ajoutés.
+  -->
+  <path d="M58 295L444 295" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M453.0 295.0L443.0 299.5L443.0 290.5z" fill="var(--figure-ink)"/>
+  <path d="M58 295L58 27" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M58.0 18.0L62.5 28.0L53.5 28.0z" fill="var(--figure-ink)"/>
+  <text x="49" y="299.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M53 260L58 260" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="264.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">5</text>
+  <path d="M53 225L58 225" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="229.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <path d="M53 190L58 190" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="194.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">15</text>
+  <path d="M53 155L58 155" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="159.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M53 120L58 120" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="124.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">25</text>
+  <path d="M53 85L58 85" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="89.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">30</text>
+  <path d="M53 50L58 50" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="54.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">35</text>
+  <path d="M83 295L83 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="83" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">5.5</text>
+  <path d="M133 295L133 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="133" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6</text>
+  <path d="M183 295L183 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="183" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6.5</text>
+  <path d="M233 295L233 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="233" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">7</text>
+  <path d="M283 295L283 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="283" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">7.5</text>
+  <path d="M333 295L333 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="333" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">8</text>
+  <path d="M383 295L383 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="383" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">8.5</text>
+  <text x="70" y="26" fill="var(--figure-ink)" font-size="13" text-anchor="start">Nombre de pieds</text>
+  <text x="453" y="337" fill="var(--figure-ink)" font-size="13" text-anchor="end">Centre de classes en (g)</text>
+  <path d="M83 246L133 183L183 113L233 85L283 155L333 225L383 281" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="83" cy="246" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="133" cy="183" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="183" cy="113" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="233" cy="85" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="283" cy="155" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="333" cy="225" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="383" cy="281" r="2.8" fill="var(--figure-ink)"/>
+  <text x="250" y="361" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Document 4</text>
+</svg>

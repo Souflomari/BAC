@@ -2223,3 +2223,380 @@ entries:
           **Vérifie :** 50 + 21,65 + 21,65 + 3,35 + 3,35 = 100 %.
 
           **Le piège :** donner 13,4 % à chaque gamète recombiné. C'est 13,4 % pour les **deux** ensemble.
+
+  # ── Filière SM-A, 2023 normale (NS 36F). La partie I mêle cycles, méiose et fécondation : `examen_seul`.
+  # Les cycles de développement n'ont pas encore de leçon : ces questions portent `revoir: sans-lecon/cycles-de-developpement`.
+  - id: bk-2023-n-x0-sma
+    title: "Restitution des connaissances"
+    intro: |-
+      L'utilisation d'une calculatrice non programmable est autorisée
+    examen_seul: true
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, page 1 sur 5, durée 2 h, coefficient 3
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 1 sur 4.
+        Barème : I 2 (1 + 0,5 x 2) + II 2 (0,5 x 4) + III 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II est servi donnée
+        par donnée. Dans le corrigé, les deux « (0.25) » de la question 2.b sont imprimés sans « pt ».
+    questions:
+      - id: I-1
+        points: 1
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **I. Répondez** sur votre feuille de production aux questions suivantes :
+
+          **1. Définissez** : - Cycle de développement - Gamètes. **(1 pt)**
+        corrige_officiel: |-
+          **1. Accepter toute définition correcte, à titre d'exemple :**
+
+          - **Cycle de développement :** Ensemble d'évènements qui se succèdent au cours du développement de l'être vivant depuis la formation de l'œuf d'une génération jusqu'à la formation de l'œuf de la génération suivante **(0.5 pt)**
+          - **Gamètes :** cellules sexuelles haploïdes mâles ou femelles qui donnent un zygote diploïde après fusion lors de la reproduction sexuée **(0.5pt)**
+        reasoning: |-
+          **Cycle de développement.** Un cycle part d'un point et y revient. Ici, le point est l'**œuf** (le zygote). Dis le départ et l'arrivée : de l'œuf d'une génération à l'œuf de la génération **suivante**.
+
+          **Gamètes.** Dis trois choses :
+
+          - **ce que c'est** : des cellules sexuelles, mâles ou femelles ;
+          - **leur formule** : elles sont **haploïdes** (n chromosomes) ;
+          - **à quoi elles servent** : elles fusionnent et donnent un zygote **diploïde** (2n).
+
+          **L'oubli fréquent :** « haploïdes ». C'est le mot que le correcteur cherche.
+      - id: I-2-a
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **2. Citez** : **(1 pt)**
+
+          **a.** Deux rôles de la fécondation durant le cycle de développement d'une espèce.
+        corrige_officiel: |-
+          **2. Accepter toute réponse correcte, à titre d'exemple :**
+
+          **a. Deux rôles de la fécondation :**
+
+          - Permet le passage de l'état haploïde à l'état diploïde **(0.25 pt)**
+          - Amplifie le brassage chromosomique **(0.25 pt)**
+        reasoning: |-
+          La fécondation, c'est un gamète mâle et un gamète femelle qui fusionnent. Regarde ce que cela change.
+
+          - **Pour le nombre de chromosomes** : n + n = 2n. On passe de l'état haploïde à l'état **diploïde**.
+          - **Pour la diversité** : la méiose a fait des gamètes tous différents, et la rencontre se fait **au hasard**. Le nombre de combinaisons devient bien plus grand : la fécondation **amplifie** le brassage.
+
+          **Le piège :** écrire que la fécondation « fait » le brassage intrachromosomique ou interchromosomique. Ces deux-là ont lieu pendant la **méiose**.
+      - id: I-2-b
+        points: 0.5
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **b.** Deux différences entre un cycle chromosomique haplophasique et un cycle chromosomique diplophasique.
+        corrige_officiel: |-
+          **b. Deux différences entre un cycle chromosomique haplophasique et un cycle chromosomique diplophasique.**
+
+          - Dans le cycle diplophasique la méiose donne les gamètes alors qu'elle donne des spores dans les cycles haplophasiques **(0.25)**
+          - Dans le cycle diplophasique la fécondation suit immédiatement la méiose alors que dans les cycles haplophasiques la méiose suit immédiatement la fécondation **(0.25)**
+        reasoning: |-
+          Le nom du cycle dit quelle phase est la plus longue. **Haplo**phasique : presque toute la vie se passe à n. **Diplo**phasique : presque toute la vie se passe à 2n.
+
+          Cherche ensuite **où tombe la méiose**.
+
+          | | Haplophasique | Diplophasique |
+          |---|---|---|
+          | **La méiose a lieu…** | juste après la fécondation | juste avant la fécondation |
+          | **Elle donne…** | des spores | des gamètes |
+          | **À l'état 2n, il y a…** | le zygote seulement | presque tout le cycle |
+
+          Deux lignes suffisent. Écris chaque différence avec les **deux** cycles : « l'un…, **alors que** l'autre… ».
+
+          **Des exemples pour retenir :** l'être humain a un cycle diplophasique. Chez lui, seuls les gamètes sont à n.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** sur votre feuille de production les couples **(1,…), (2,…), (3,…), (4,…)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1. Lors de la télophase I, la cellule mère se divise en deux cellules :**
+
+          **a.** haploïdes avec des chromosomes à deux chromatides ;
+
+          **b.** diploïdes avec des chromosomes à une seule chromatide ;
+
+          **c.** haploïdes avec des chromosomes à une seule chromatide ;
+
+          **d.** diploïdes avec des chromosomes à deux chromatides.
+        corrige_officiel: |-
+          **(1 ; a)** — **(0.5 pt)**
+        reasoning: |-
+          Deux choix se croisent. Prends-les un par un.
+
+          - **Haploïdes ou diploïdes ?** La première division sépare les deux homologues de chaque paire. Chaque cellule n'en reçoit qu'un : elle est **haploïde**. On élimine b et d.
+          - **Une ou deux chromatides ?** Pendant la première division, les centromères ne se coupent pas. Chaque chromosome garde ses **deux** chromatides. On élimine c.
+
+          Réponse **a**.
+
+          **Le piège :** la suggestion c. Elle décrit la fin de la **deuxième** division, la télophase II.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **2. Lors de la méiose, le crossing-over caractérise :**
+
+          **a.** la prophase I et permet le brassage interchromosomique ;
+
+          **b.** la prophase II et permet le brassage intrachromosomique ;
+
+          **c.** la prophase I et permet le brassage intrachromosomique ;
+
+          **d.** la prophase II et permet le brassage interchromosomique.
+        corrige_officiel: |-
+          **(2 ; c)** — **(0.5 pt)**
+        reasoning: |-
+          - **Quand ?** Le crossing-over a besoin de deux homologues accolés. Cela n'arrive qu'en prophase **I**. On élimine b et d.
+          - **Quel brassage ?** Deux homologues échangent un morceau : c'est **à l'intérieur** d'une paire. « À l'intérieur » se dit **intra**. On élimine a.
+
+          Réponse **c**.
+
+          **Pour ne pas confondre :** l'**inter**chromosomique se fait en anaphase I, quand les paires se séparent au hasard.
+      - id: II-3
+        points: 0.5
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **3. Le cycle chromosomique haplodiplophasique se caractérise par une génération :**
+
+          **a.** sporogène haploïde et une génération gamétogène diploïde ;
+
+          **b.** gamétogène haploïde et une génération sporogène diploïde ;
+
+          **c.** sporogène haploïde issue du développement du zygote ;
+
+          **d.** gamétogène diploïde issue du développement du zygote.
+        corrige_officiel: |-
+          **(3 ; b)** — **(0.5 pt)**
+        reasoning: |-
+          « Haplo-diplo » : ce cycle a **deux** générations, l'une à n, l'autre à 2n. Il reste à savoir laquelle fait quoi.
+
+          - **Sporogène** veut dire « qui fait les spores ». Les spores viennent de la **méiose**, et la méiose part de cellules à 2n. La génération sporogène est donc **diploïde**.
+          - **Gamétogène** veut dire « qui fait les gamètes ». Elle naît d'une spore, à n. Elle est donc **haploïde**, et elle fait ses gamètes par mitose.
+
+          Réponse **b**.
+
+          On élimine les autres : a inverse les deux. En c et en d, la formule est fausse : ce qui naît du zygote est à 2n et fait des **spores**.
+      - id: II-4
+        points: 0.5
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **4. Lors du cycle de développement, les spores :**
+
+          **a.** haploïdes fusionnent pour donner des structures diploïdes ;
+
+          **b.** diploïdes fusionnent pour donner des structures diploïdes ;
+
+          **c.** haploïdes germent pour donner des structures haploïdes ;
+
+          **d.** diploïdes germent pour donner des structures haploïdes.
+        corrige_officiel: |-
+          **(4 ; c)** — **(0.5 pt)**
+        reasoning: |-
+          - **n ou 2n ?** Ces spores viennent de la méiose : elles sont **haploïdes**. On élimine b et d.
+          - **Fusionner ou germer ?** Ce sont les **gamètes** qui fusionnent. Une spore, elle, **germe** seule : elle se divise par mitose. La mitose garde le nombre de chromosomes, donc la structure reste à **n**. On élimine a.
+
+          Réponse **c**.
+
+          **Pour retenir :** un gamète a besoin d'un partenaire, une spore non.
+      - id: III
+        points: 1
+        revoir: pilote/meiose
+        stem: |-
+          **III.** Le document suivant représente l'évolution de la quantité d'ADN dans le noyau d'une cellule germinale au cours de la formation des gamètes. **Recopiez** sur votre feuille de production les lettres « a », « b », « c » et « d », puis **adressez** à chaque lettre le nom de la phase qui lui correspond. **(1 pt)**
+
+          [[figure:2023-n-sma-x0-document]]
+        corrige_officiel: |-
+          **a :** Interphase ;
+
+          **b :** Division réductionnelle ;
+
+          **c :** Division équationnelle ;
+
+          **d :** Méiose . **(0.25×4)**
+        reasoning: |-
+          Suis la courbe de gauche à droite, et demande-toi à chaque fois ce que devient l'ADN.
+
+          | Lettre | Ce qu'on lit | Ce que c'est |
+          |:-:|---|---|
+          | **a** | l'ADN passe de Q à 2Q | l'ADN est copié : **interphase** |
+          | **b** | il tombe de 2Q à Q | première division : **division réductionnelle** |
+          | **c** | il tombe de Q à Q/2 | deuxième division : **division équationnelle** |
+          | **d** | la flèche couvre b **et** c | les deux divisions ensemble : **méiose** |
+
+          **Le piège :** écrire « phase S » pour a. L'ADN double bien pendant la phase S, mais la flèche a commence avant et finit après. Elle couvre toute l'**interphase**.
+
+          **Pour vérifier :** le gamète a Q/2, la moitié de la cellule de départ. C'est ce qu'on attend d'une méiose.
+
+  - id: bk-2023-n-x1-sma
+    title: "Épis et glumelles de l'orge"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 1"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, page 2 sur 5
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 1 et 2
+        sur 4. Barème : 0,75 + 0,75 + 0,75 + 1 = 3,25. « ayant fait sujet de » : tel quel. Le corrigé écrit les génotypes liés
+        en fraction ; double trait pour L₁, trait simple pour les autres : gardés.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Au Maroc, l'orge est l'une des céréales, qui joue un rôle capital dans l'alimentation animale, ayant fait sujet de plusieurs études génétiques. Parmi les caractères héréditaires étudiés chez l'orge : "le nombre de rangs de grains par épi" et "la couleur des glumelles inférieures" (enveloppe qui adhère aux graines).
+
+      Afin d'étudier la transmission de ces deux caractères, on propose les résultats des croisements suivants :
+
+      **Premier croisement :** des plantes d'orge d'une lignée (L₁) à deux rangs de grains par épi et des glumelles inférieures pourpres sont croisées entre elles, la génération (F) issue de ce croisement comporte les phénotypes suivants :
+
+      - **Phénotype 1** : plantes à deux rangs de grains par épi et glumelles inférieures pourpres.
+      - **Phénotype 2** : plantes à six rangs de grains par épi et glumelles inférieures non colorées.
+      - **Phénotype 3 :** plantes à deux rangs de grains par épi et glumelles inférieures non colorées.
+      - **Phénotype 4 :** plantes à six rangs de grains par épi et glumelles inférieures pourpres.
+    questions:
+      - id: "1"
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **1.** En vous basant sur les données du premier croisement, **dégagez** en **justifiant** votre réponse, les conclusions possibles. **(0.75 pt)**
+        corrige_officiel: |-
+          **Les conclusions avec justifications :**
+
+          - L'autofécondation de la lignée L₁ a donné une génération F hétérogène pour les deux caractères →la lignée L₁ est hétérozygote pour les deux caractères **(0.25pt)**
+          - La lignée L₁ est hétérozygote avec un phénotype « épis à 2 rangs de grains» → L'allèle responsable du phénotype « 2 rangs de grains par épi » est dominant et l'allèle responsable du phénotype « 6 rangs de grains par épi » est récessif ; **(0.25pt)**
+          - La lignée L₁ est hétérozygote avec un phénotype « glumelles inférieures pourpres » →L'allèle responsable de « la couleur pourpre des glumelles inférieures » est dominant et l'allèle responsable de « l'absence de la couleur des glumelles inférieures » est récessif. **(0.25pt)**
+        reasoning: |-
+          **Ce qu'on lit.** Des plantes L₁ toutes pareilles (deux rangs, pourpres) sont croisées entre elles. Leurs descendants ne sont **pas** tous pareils : on voit apparaître « six rangs » et « non colorées ».
+
+          **Ce qu'on en déduit.** D'où viennent ces deux caractères nouveaux ? Les parents avaient les allèles, mais ils ne se voyaient pas.
+
+          - L₁ porte donc **deux** allèles différents pour chaque gène : elle est **hétérozygote** pour les deux caractères.
+          - Chez L₁, « deux rangs » se voit et « six rangs » est caché : **deux rangs domine six rangs**.
+          - De même, **pourpre domine non coloré**.
+
+          **Ce que tu écris :** trois conclusions, chacune avec sa preuve, pour 0,25 point chacune.
+
+          **Le piège :** le mot « lignée ». Il fait penser à une race pure. Ici, c'est faux : une race pure donnerait des descendants tous identiques.
+      - id: "2"
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **2. Déterminez** les génotypes possibles des plantes de la lignée (L₁). **(0.75 pt)**
+
+          ***Utilisez les symboles :*** *- R et r pour les allèles responsables du nombre de rangs par épi.*
+
+          *- G et g pour les allèles responsables de la couleur des glumelles.*
+        corrige_officiel: |-
+          **Les génotypes possibles des plantes de la lignée L₁:**
+
+          - R//r G//g **(0.25pt)**
+          - RG//r g **(0.25pt)**
+          - Rg//rG **(0.25pt)**
+        reasoning: |-
+          L₁ a les quatre allèles : R, r, G et g. On ne sait pas encore **où** ils sont. Fais la liste des cas.
+
+          1. **Les gènes sont indépendants** : chacun a sa paire de chromosomes. On écrit **R//r G//g**.
+          2. **Les gènes sont liés** : ils sont sur la même paire. Il y a alors deux façons de ranger les allèles :
+             - R avec G, et r avec g : **RG//rg** ;
+             - R avec g, et r avec G : **Rg//rG**.
+
+          Cela fait trois génotypes, à 0,25 point chacun.
+
+          **L'oubli fréquent :** le troisième. Avec deux gènes liés, pense toujours aux **deux** rangements.
+      - id: 3-a
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **Deuxième croisement :** La lignée (L₁) est croisée avec une lignée (L₂) à six rangs de grains par épi et des glumelles inférieures non colorées. La génération (F') issue de ce croisement comporte les mêmes phénotypes (1, 2, 3 et 4) de la génération (F) avec les effectifs présentés dans le tableau ci-contre.
+
+          | Génération F' : Phénotypes | 1 | 2 | 3 | 4 |
+          |---|:-:|:-:|:-:|:-:|
+          | **Effectifs** | 964 | 956 | 242 | 268 |
+
+          **3.** En exploitant les résultats du deuxième croisement et des données précédentes :
+
+          **a. Déterminez, en justifiant** votre réponse, le génotype à retenir parmi ceux proposés dans votre réponse à la question 2. **(0.75 pt)**
+        corrige_officiel: |-
+          **a. Le génotype des plantes de la lignée L₁ avec justification :**
+
+          - Le deuxième croisement est un test cross qui a donné quatre phénotypes différents non égaux. Donc les deux gènes étudiés sont liés **(0.25pt)**
+          - Les phénotypes majoritaires de ce test cross sont [R ; G] et [r, g] donc ce sont les deux phénotypes parentaux de la lignée L₁ hybride et par conséquent les allèles R et G sont portés par l'un des deux chromosomes homologues et les allèles r et g sont portés par l'autre chromosome. **(0.25pt)**
+
+          Donc le génotype des plantes de la lignée L₁ est : RG//r g **(0.25pt)**
+        reasoning: |-
+          Élimine les génotypes de la question 2, un par un.
+
+          **1. Reconnaître le croisement.** L₂ montre les deux caractères récessifs (six rangs, non colorées). C'est un **croisement-test** (test cross) : chaque phénotype de F' montre directement un gamète de L₁.
+
+          **2. Indépendants ou liés ?** Avec des gènes indépendants, on aurait quatre nombres presque égaux. Ici : 964, 956, 242 et 268. Ce n'est pas égal : les gènes sont **liés**. On élimine R//r G//g.
+
+          **3. Quel rangement ?** Les phénotypes les plus **nombreux** sont ceux dont les allèles sont restés ensemble, sans crossing-over.
+
+          | Phénotype | Effectif | Allèles reçus de L₁ |
+          |---|:-:|:-:|
+          | 1 : deux rangs, pourpres | 964 | R et G |
+          | 2 : six rangs, non colorées | 956 | r et g |
+          | 3 : deux rangs, non colorées | 242 | R et g |
+          | 4 : six rangs, pourpres | 268 | r et G |
+
+          Les deux grands nombres sont R G et r g. Le génotype est donc **RG//rg**.
+
+          **Le piège :** s'arrêter à « les gènes sont liés ». Il reste encore deux génotypes possibles : il faut les nombres pour choisir.
+      - id: 3-b
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **b. Réalisez** l'interprétation chromosomique des résultats du deuxième croisement en vous aidant d'un échiquier de croisement. **(1 pt)**
+        corrige_officiel: |-
+          **b. Interprétation chromosomique :**
+
+          | | L₁ | × | L₂ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes: | [R, G] | | [r, g] |
+          | Génotypes : **(0.5pt)** | $\dfrac{R\ G}{\overline{\,r\ \ g\,}}$ | | $\dfrac{r\ g}{r\ g}$ |
+
+          | Gamètes de | | | | |
+          |---|:-:|:-:|:-:|:-:|
+          | L₁ | $\underline{R\ G}$ 39.67% | $\underline{r\ g}$ 39.34% | $\underline{R\ g}$ 9.96% | $\underline{r\ G}$ 11.03% |
+          | L₂ | $\underline{r\ g}$ 100% | | | |
+
+          **Échiquier de croisement**… (0. 25 pt)
+
+          | γ L₂ \ γ L₁ | $\underline{R\ G}$ 39.67% | $\underline{r\ g}$ 39.34% | $\underline{R\ g}$ 9.96% | $\underline{r\ G}$ 11.03% |
+          |:-:|:-:|:-:|:-:|:-:|
+          | $\underline{r\ g}$ 100% | $\dfrac{R\ G}{r\ g}$ [R, G] 39.67% | $\dfrac{r\ g}{r\ g}$ [r, g] 39.34% | $\dfrac{R\ g}{r\ g}$ [R, g] 9.96% | $\dfrac{r\ G}{r\ g}$ [r, G] 11.03% |
+
+          F': [ R,G] 39.67%; [r,g] 39.34%; [ R,g] 9.96%; [r,G] 11.03% **(0.25 pt)**
+        reasoning: |-
+          Suis toujours le même ordre : phénotypes, génotypes, gamètes, échiquier, conclusion.
+
+          **1. Les génotypes.** L₁ est RG//rg (question 3.a). L₂ montre les deux caractères récessifs : rg//rg.
+
+          **2. Les gamètes de L₁.** Il y en a quatre, mais **pas** en parts égales : les gènes sont liés. Leurs pourcentages se lisent dans le tableau. Total : 964 + 956 + 242 + 268 = 2 430.
+
+          - R G : 964 ÷ 2 430 = **39,67 %**
+          - r g : 956 ÷ 2 430 = **39,34 %**
+          - R g : 242 ÷ 2 430 = **9,96 %**
+          - r G : 268 ÷ 2 430 = **11,03 %**
+
+          L₂ ne fait qu'une sorte de gamètes : r g, à 100 %.
+
+          **3. L'échiquier.** Une ligne, quatre colonnes. Le gamète de L₂ ne cache rien : chaque case a le pourcentage du gamète de L₁.
+
+          **4. La conclusion.** Écris les quatre phénotypes avec leurs pourcentages. Ce sont ceux du tableau : l'interprétation est bonne.
+
+          **D'où viennent R g et r G ?** Du **crossing-over**, en prophase I. Ensemble, ils font 9,96 + 11,03 ≈ 21 % : les deux gènes sont à environ 21 cM.
+
+          **Le piège :** écrire ¼ pour chaque gamète. C'est vrai seulement pour des gènes **indépendants**.

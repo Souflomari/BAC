@@ -424,3 +424,413 @@ entries:
           L'axe des **ordonnées** est l'axe vertical. On y met les **fréquences**.
 
           Les valeurs de la variable vont en bas, sur l'axe des **abscisses**. **Faux**.
+
+  # ── Filière SM-A, 2023 normale (NS 36F).
+  - id: bk-2023-n-x3-sma
+    title: "L'huile de maïs et la sélection artificielle"
+    examen_seul: true
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 3"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, page 3 sur 5
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 3 sur 4.
+        Barème : 0,5 + 1,75 + 1,25 + 0,5 + 1 = 5. Coquilles gardées : « Á partir », « n'importe quelles valeurs ». Les deux
+        formules sont des images sur le sujet, recopiées signe par signe. Document 1 : plante redessinée en schéma.
+        Document 4 : points mesurés sur le sujet agrandi. La figure du corrigé est retracée depuis les tableaux.
+    note_maison: |-
+      **L'écart type du corrigé est arrondi un peu court.** Avec le tableau du corrigé, 30,26 ÷ 104 = 0,29096, et la racine vaut 0,5394 : on arrondit à **0,54**, pas à 0.53. L'intervalle devient [4,16 ; 5,24]. Le corrigé accepte ± 0.01 : les deux réponses sont comptées justes.
+
+      **La question 4 va contre l'habitude.** Le polygone de P n'a qu'un sommet. Dans beaucoup de sujets, un seul sommet veut dire « population homogène ». Ici, le corrigé répond « hétérogène », parce que la sélection a marché. Cette preuve-là est plus forte que la forme du polygone.
+    intro: |-
+      Le maïs est une plante oléagineuse dont les huiles sont utilisées dans l'industrie alimentaire et pharmaceutique. Pour mettre en évidence le rôle de la sélection artificielle dans l'amélioration de la productivité des huiles de maïs on propose les données suivantes :
+
+      [[figure:2023-n-sma-x3-document-1]]
+
+      - Des chercheurs ont récolté des épis (voir document 1) à partir de 104 pieds d'un champ de maïs, qui représentent la population statistique P, puis ils ont mesuré la quantité d'huiles en (g) extraite de 100 g de grains pour chaque pied de cette population. Le document 2 présente les résultats statistiques de la distribution de la quantité des huiles chez la population P.
+
+      **Document 2**
+
+      | Centres de classes en g | 3.5 | 4 | 4.5 | 5 | 5.5 | 6 |
+      |---|:-:|:-:|:-:|:-:|:-:|:-:|
+      | Nombre de pieds | 5 | 12 | 42 | 28 | 15 | 2 |
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **1. Déterminez,** en **justifiant** votre réponse, le type de la variation étudiée. **(0.5pt)**
+        corrige_officiel: |-
+          - **Type de variation :** Variation continue **(0.25pt)**
+          - **Justification :** la variable peut prendre n'importe quelles valeurs dans son intervalle de variation **(0.25pt)**
+        reasoning: |-
+          Une question suffit : la variable, est-ce qu'on la **mesure** ou est-ce qu'on la **compte** ?
+
+          - On **compte** des fruits ou des graines : 3, 4, 5, jamais 3,7. La variation est **discontinue**.
+          - On **mesure** une masse ou une longueur : toutes les valeurs sont possibles. La variation est **continue**.
+
+          Ici, on mesure une **masse d'huile**, en grammes. Un pied peut donner 4,3 g ou 4,37 g : variation **continue**.
+
+          **Un indice dans le tableau :** il parle de « centres de classes ». On range les valeurs dans des classes quand il y en a trop pour les écrire toutes.
+
+          **Le piège :** regarder le nombre de pieds. On compte les pieds, mais ce n'est pas la variable : c'est la **fréquence**.
+      - id: "2"
+        points: 1.75
+        revoir: pilote/biometrie
+        stem: |-
+          **2. Calculez** la moyenne arithmétique, l'écart type et l'intervalle de confiance $[\overline{X}-\sigma\ ;\ \overline{X}+\sigma]$ de cette distribution, en vous basant sur un tableau d'application du calcul des paramètres statistiques. **(1.75 pts)**
+
+          On donne :
+
+          $\sigma = \sqrt{\dfrac{\sum_{1}^{i} f_i\,(x_i - \overline{x})^2}{n}}$ **et** $\overline{x} = \dfrac{\sum_{1}^{i}(f_i\,x_i)}{n}$
+        corrige_officiel: |-
+          On donne 0.25 pt pour chaque colonne juste, à l'exception des 2 premières colonnes à gauche. (1 pt)
+
+          **Remarque** : accepter des valeurs ± 0.01
+
+          | $(x_i)$ | $(f_i)$ | $f_i.x_i$ | $x_i-\overline{X}$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
+          |:-:|:-:|:-:|:-:|:-:|:-:|
+          | 3.5 | 5 | 17.5 | -1.2 | 1.44 | 7.2 |
+          | 4 | 12 | 48 | -0.7 | 0.49 | 5.88 |
+          | 4.5 | 42 | 189 | -0.2 | 0.04 | 1.68 |
+          | 5 | 28 | 140 | 0.3 | 0.09 | 2.52 |
+          | 5.5 | 15 | 82.5 | 0.8 | 0.64 | 9.6 |
+          | 6 | 2 | 12 | 1.3 | 1.69 | 3.38 |
+          | Total | 104 | 489 | | | 30.26 |
+
+          - Moyenne arithmétique : $\overline{X}$=4.70 g **(0.25 pt)**
+          - Ecart type : σ = 0.53 g **(0.25 pt)**
+          - Intervalle de confiance : [4.17 ; 5.23] **(0.25 pt)**
+        reasoning: |-
+          Le tableau rapporte **1 point** à lui seul. Remplis-le colonne par colonne.
+
+          **1. L'effectif total.** 5 + 12 + 42 + 28 + 15 + 2 = **104**. C'est bien le nombre de pieds de l'énoncé.
+
+          **2. La colonne $f_i\,x_i$.** Première ligne : 5 × 3,5 = 17,5. Total : 489.
+
+          **3. La moyenne.** 489 ÷ 104 ≈ **4,70 g**. Il te la faut pour la suite.
+
+          **4. L'écart $x_i-\overline{X}$.** Première ligne : 3,5 − 4,7 = −1,2.
+
+          **5. Le carré.** (−1,2)² = 1,44. Un carré n'est **jamais** négatif.
+
+          **6. Le carré fois l'effectif.** 5 × 1,44 = 7,2. Total : 30,26.
+
+          **7. L'écart type.** 30,26 ÷ 104 ≈ 0,291, puis √0,291 ≈ **0,54 g**.
+
+          **8. L'intervalle.** Retire σ à la moyenne, puis ajoute-le : 4,70 − 0,54 = 4,16 et 4,70 + 0,54 = 5,24. On écrit **[4,16 ; 5,24]**.
+
+          Le corrigé imprime 0.53 et [4.17 ; 5.23]. Il accepte un écart de 0,01 : ta réponse est juste aussi.
+
+          **Les deux oublis fréquents :** multiplier par $f_i$ dans la dernière colonne, et prendre la racine à la fin.
+      - id: "3"
+        points: 1.25
+        revoir: pilote/biometrie
+        stem: |-
+          - Á partir de la population P, les chercheurs ont sélectionné les grains des pieds de la classe dont le centre est 6 g. La semence de ces graines a donné une population P₁ composée de 171 pieds.
+
+          La quantité d'huile en g dans 100g de grains a été mesurée pour chaque pied de cette population. Le document 3 présente les résultats statistiques de la distribution de la quantité des huiles (g) dans la population P₁.
+
+          **Document 3**
+
+          | Centres de classes en g | 4 | 4.5 | 5 | 5.5 | 6 | 6.5 | 7 | 7.5 |
+          |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+          | Nombre de pieds | 5 | 30 | 54 | 47 | 24 | 4 | 3 | 4 |
+
+          **3.** Sur votre feuille de production, **réalisez,** sur le même graphe, le polygone de fréquence de la distribution de la quantité des huiles pour chacune des deux populations P et P₁. **(1.25pt)**
+
+          ***Utilisez l'échelle : 1cm pour chaque classe et 1cm pour 10 pieds.***
+        corrige_officiel: |-
+          Réalisation des polygones des fréquences correctes pour P et P₁ **(0.5 pt x 2)**
+
+          (respect de l'échelle : 0.25 pt)
+
+          [[figure:2023-n-sma-x3-corrige-polygones]]
+        reasoning: |-
+          **1. Les axes.** Les centres de classes vont en bas, de 3,5 à 7,5 : il faut couvrir les **deux** tableaux. Le nombre de pieds va sur l'axe vertical, jusqu'à 60. Écris le nom de chaque axe.
+
+          **2. L'échelle.** 1 cm par classe : de 4 à 4,5, il y a 1 cm. 1 cm pour 10 pieds : 42 pieds se placent à 4,2 cm de haut.
+
+          **3. Les points.** Un point par classe, puis on relie à la **règle**. Fais P d'abord (6 points), puis P₁ (8 points).
+
+          **4. Les noms.** Écris « P » et « P₁ » à côté des deux polygones.
+
+          **Le piège :** compter 1 cm pour 1 g. Une **classe** vaut 0,5 g : 1 g prend donc 2 cm.
+      - id: "4"
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **4. Déterminez, en justifiant** votre réponse, si la population P est homogène ou hétérogène. **(0.5 pt)**
+        corrige_officiel: |-
+          - La population P est hétérogène **(0.25pt)**
+          - **Justification** : le mode de la distribution des fréquences dans la population fille P₁ est différent de celui de la population d'origine P **(0.25pt)**
+        reasoning: |-
+          Ici, tu as mieux que la forme du polygone : tu as le résultat d'une **sélection**.
+
+          **Le raisonnement.** On a semé seulement les grains les plus riches de P (classe 6 g). Deux cas sont possibles :
+
+          - **P homogène** (race pure) : tous les pieds ont les mêmes allèles. Choisir les plus riches ne change rien, et le mode de P₁ reste celui de P.
+          - **P hétérogène** : les pieds riches ont d'autres allèles que les pauvres. Le mode **se déplace**.
+
+          **Ce qu'on lit.** Le mode est la classe la plus fréquente. Pour P : **4,5 g** (42 pieds). Pour P₁ : **5 g** (54 pieds). Le mode s'est déplacé : la sélection a été efficace. P est donc **hétérogène**.
+
+          **Le piège :** voir un seul sommet sur le polygone de P et répondre « homogène ». Un mélange peut aussi donner un seul sommet, quand les groupes sont proches. Quand un sujet te donne une sélection, sers-t'en.
+      - id: "5"
+        points: 1
+        revoir: pilote/biometrie
+        stem: |-
+          - Á partir de la population P₁, les chercheurs ont sélectionné les grains des pieds de la classe dont le centre est 7.5g. La semence de ces graines a donné une population P₂.
+
+          La quantité d'huile en g dans 100g de grains a été mesurée pour chaque pied de cette population.
+
+          Le document 4 présente la distribution de la quantité des huiles dans la population P₂.
+
+          [[figure:2023-n-sma-x3-document-4]]
+
+          **5.** En vous basant sur les données précédentes, **montrez** que la sélection artificielle est efficace pour améliorer la productivité des huiles de maïs. **(1pt)**
+        corrige_officiel: |-
+          **La sélection artificielle est efficace pour améliorer la productivité des huiles de maïs :**
+
+          - Le mode augmente après chaque sélection : Chez la population d'origine P il est de 4.5g, de 5g chez la population fille P₁ et de 7g chez la population fille P₂ **(0.5 pt)**
+          - L'intervalle de distribution évolue vers des grandes valeurs après chaque sélection : l'intervalle de distribution de la quantité des huiles est de [3.5 ; 6] chez P, de [4 ; 7.5] chez P₁ et de [5.5 ; 8.5] chez P₂ **(0.5 pt)**
+        reasoning: |-
+          « Montrez » : il faut des **nombres**. Compare les trois populations, dans l'ordre.
+
+          | | P | P₁ | P₂ |
+          |---|:-:|:-:|:-:|
+          | Mode (g) | 4,5 | 5 | 7 |
+          | Plus petite classe (g) | 3,5 | 4 | 5,5 |
+          | Plus grande classe (g) | 6 | 7,5 | 8,5 |
+
+          **Ce qu'on en déduit.** Après chaque sélection, le mode **augmente**, et toute la distribution **glisse** vers les grandes valeurs. Les pieds donnent plus d'huile : la sélection artificielle est **efficace**.
+
+          **Ce que tu écris :** deux arguments, le mode et l'intervalle, chacun avec ses trois valeurs. Chacun vaut 0,5 point.
+
+          **Le piège :** comparer les **hauteurs** des sommets (42, 54 et 30). C'est un nombre de pieds, pas une quantité d'huile. La quantité d'huile se lit sur l'axe du **bas**.
+
+  - id: bk-2023-n-x4-sma
+    title: "Le pelage des léopards"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 4"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, pages 4 et 5 sur 5
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 4 sur 4.
+        Barème : 0,5 + 0,5 + 1,5 + 1,25 + 0,75 + 0,5 = 5. Coquilles gardées : « Fréquence phénotypiques », « tacheté du beige »,
+        « 0,383 » avec une virgule. Document 1 : léopards redessinés en schéma. Document 2 : séquences relues lettre à lettre
+        (30 nucléotides, de 316 à 345).
+    intro: |-
+      Pour mettre en évidence l'influence des facteurs de variation sur la structure génétique des populations, on propose les données suivantes :
+
+      - **Donnée 1 :** Le léopard (*Panthera pardus*), aussi appelé panthère, est un félin que l'on trouve dans les forêts, les savanes et les semi-déserts dans diverses régions d'Asie et d'Afrique. C'est une espèce qui présente une variété de couleurs du pelage (document 1).
+        - Le léopard de forme claire (figure 1) présente un pelage brun clair tacheté de rosettes noires.
+        - Le léopard de forme sombre ou panthère noire (figure 2) présente un pelage foncé tacheté de rosettes noires.
+
+      [[figure:2023-n-sma-x4-document-1]]
+
+      Pour montrer l'origine génétique de cette variation chez les léopards, on a déterminé la séquence nucléotidique d'une partie du gène AGOUTI responsable de la couleur du pelage et la séquence des acides aminés qui lui correspond chez les deux formes de léopards. Le document 2 présente les résultats obtenus.
+
+      [[figure:2023-n-sma-x4-document-2]]
+    questions:
+      - id: 1-a
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** En exploitant les données du document 2 :
+
+          **a. comparez** d'une part les deux séquences nucléotidiques du gène AGOUTI, et d'autre part les deux séquences d'acides aminés entre les deux formes de léopards. **(0.5 pt)**
+        corrige_officiel: |-
+          **a. Comparaison :**
+
+          - Séquence des nucléotides : l'ordre des nucléotides du gène étudié est le même chez les deux formes de léopards sauf que dans la position 333 on a le nucléotide C chez la forme claire alors qu'on trouve le nucléotide A chez la forme sombre **(0.25pt)**
+          - Séquence des acides aminés : les 5 premiers acides aminés sont semblables entre les deux séquences. La séquence des acides aminés de la forme sombre des léopards est formée par 5 acides aminés, alors que celle de la forme claire est formée par 10 acides aminés **(0.25 pt)**
+        reasoning: |-
+          Comparer, c'est dire ce qui est **pareil** et ce qui est **différent**. Fais-le deux fois : pour l'ADN, puis pour la protéine.
+
+          **1. Les nucléotides.** Pose un doigt sur chaque séquence et avance lettre par lettre. Tout est pareil, sauf une lettre, un peu après la marque 330 :
+
+          - léopard clair : …TGC TG**C** GAC… ;
+          - léopard sombre : …TGC TG**A** GAC….
+
+          **Quelle position ?** La marque 330 est sur le C de TGC. Compte ensuite : T = 331, G = 332, la lettre changée = **333**.
+
+          **2. Les acides aminés.** Les cinq premiers sont les mêmes : Pro, Ala, Pro, Ala, Cys. Puis le léopard sombre s'arrête : **5** acides aminés, contre **10** chez le clair.
+
+          **Le piège :** écrire seulement « les séquences sont différentes ». Il faut dire **où**, et **quoi** à la place de quoi.
+      - id: 1-b
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **b. déduisez** l'origine de la variation de la couleur du pelage chez les léopards. **(0.5pt)**
+        corrige_officiel: |-
+          **b. Déduction** : Au niveau du gène AGOUTI une mutation ponctuelle par substitution dans la position 333 est à l'origine de la variation de la couleur du pelage chez les léopards. **(0.5 pt)**
+        reasoning: |-
+          Une seule lettre a changé, et la longueur de la séquence est la même. Une lettre **remplacée** par une autre, c'est une mutation ponctuelle par **substitution**.
+
+          **Pourquoi la protéine est-elle plus courte ?** Lis le sixième triplet. TGC donnait Cys. Il devient **TGA**. Sur l'ARNm, c'est **UGA**, un codon **stop** : la traduction s'arrête là. La protéine a 5 acides aminés dans cette partie au lieu de 10, et le pelage change.
+
+          **Ce que tu écris :** la chaîne complète. Mutation (substitution C → A en 333) → codon stop → protéine plus courte → pelage sombre. Le corrigé demande au moins la mutation, son type et sa place.
+
+          **Le piège :** écrire « délétion », parce que la protéine est plus courte. L'ADN, lui, n'a rien perdu : il a toujours 30 nucléotides.
+      - id: "2"
+        points: 1.5
+        revoir: svt/genetique-populations
+        stem: |-
+          - **Donnée 2 :** Le léopard est un excellent coureur, mais sur de courtes distances. Vu la compétition importante entre les individus de la population pour la nourriture disponible dans le milieu, le léopard doit s'approcher au plus près de sa proie sans se faire repérer.
+
+          Le document 3 présente les résultats d'une étude de la répartition des deux phénotypes des léopards dans la savane d'Afrique et dans la forêt subtropicale humide d'Asie.
+
+          **Document 3**
+
+          | Milieux | Caractéristiques des milieux | Fréquence phénotypiques des léopards : Forme claire | Fréquence phénotypiques des léopards : Forme sombre |
+          |:-:|:-:|:-:|:-:|
+          | Forêt subtropicale humide d'Asie | forêts denses dominées par des plantes arborées | 0.45 | 0.55 |
+          | Savane d'Afrique | Forêts moins denses dominées par les plantes herbacées | 0.99 | 0.01 |
+
+          **2.** En vous basant sur le document 3 et les données précédentes, **expliquez** la répartition phénotypique des léopards dans chaque milieu, puis **déduisez** le facteur responsable de cette répartition. **(1.5 pt)**
+        corrige_officiel: |-
+          **Explication de la répartition phénotypique des léopards dans les deux milieux :**
+
+          - Forêts subtropicales humides : **(0.5 pt)**
+            - Les léopards de forme claire sont plus visibles→ plus de difficulté pour se rapprocher des proies → moins de chance de se nourrir → assez faible fréquence de la forme claire.
+            - Les léopards de forme sombre sont moins visibles→ plus de facilité pour se rapprocher des proies → plus de chance de se nourrir → fréquence assez élevée de la forme sombre.
+          - Savane d'Afrique : **(0.5 pt)**
+            - Les léopards de forme claire sont moins visibles→ plus de facilité pour se rapprocher des proies → grande chance de se nourrir → forte fréquence de la forme claire.
+            - Les léopards de forme sombre sont plus visibles→ une grande difficulté pour se rapprocher des proies → faible chance de se nourrir → fréquence très faible de la forme sombre.
+
+          **Déduction :** Le facteur responsable de cette répartition des phénotypes est la sélection naturelle **(0.5 pt)**
+        reasoning: |-
+          **L'idée clé est dans la donnée 2 :** pour manger, le léopard doit s'approcher **sans être vu**. Pose donc une question pour chaque milieu : quel pelage se cache le mieux ?
+
+          | Milieu | Lumière | Pelage bien caché | Ce qu'on lit |
+          |---|---|---|---|
+          | Forêt dense | sombre, sous les arbres | **sombre** | sombre 0,55 ; clair 0,45 |
+          | Savane | claire, dans les herbes | **clair** | clair 0,99 ; sombre 0,01 |
+
+          **La chaîne à écrire**, pour chaque milieu et chaque forme : visible ou non → s'approche ou non de la proie → se nourrit bien ou mal → survit et se reproduit plus ou moins → fréquence forte ou faible.
+
+          **La déduction.** Le milieu favorise les individus les mieux adaptés. Ce facteur s'appelle la **sélection naturelle**.
+
+          **Les deux pièges :**
+
+          - écrire que le léopard « devient » sombre pour se cacher. Un individu ne change pas de pelage : ce sont les **fréquences** qui changent, de génération en génération ;
+          - oublier la dernière phrase. Le nom du facteur vaut **0,5 point** à lui seul.
+      - id: 3-a
+        points: 1.25
+        revoir: pilote/genetique-populations
+        stem: |-
+          - **Donnée 3 :** Des études effectuées en Afrique du Sud, sur une population de léopards, ont montré l'existence d'individus à pelage rougeâtre avec des taches de couleur beige (Pelage fraise). Ce phénotype résulte de l'expression d'un allèle mutant récessif « f » du gène AGOUTI. L'allèle dominant « C » étant responsable de la couleur claire du pelage des léopards.
+
+          Afin de vérifier l'état d'équilibre de cette population, on a étudié sa structure génétique. Le document 4 présente la répartition phénotypique et génotypique observée.
+
+          **Document 4**
+
+          | Phénotypes | Génotypes | Nombre d'individus |
+          |:-:|:-:|:-:|
+          | Claire | C//C | 112 |
+          | Claire | C//f | 98 |
+          | Rougeâtre tacheté du beige | f//f | 7 |
+
+          **3. En vous basant sur les données du document 4, calculez :**
+
+          **a.** les fréquences des génotypes, la fréquence **p** de l'allèle « C » et la fréquence **q** de l'allèle « f » dans cette population. **(1.25 pt)**
+        corrige_officiel: |-
+          **a. Calcul de la fréquence des génotypes et des allèles :**
+
+          La fréquence des génotypes :
+
+          - F(C//C) =112/217 = 0.516 **(0.25 pt)**
+          - F(C//f) = 98/217 = 0.452 **(0.25 pt)**
+          - F (f//f) = 7/217 = 0.032 **(0.25 pt)**
+
+          La fréquence des allèles :
+
+          - F(C) = F(C//C)+1/2 F (C//f) = 0.742 = p **(0.25 pt)**
+          - F(f) = F(f//f)+1/2 F (C//f ) = 0.258 = q **(0.25 pt)**
+        reasoning: |-
+          **1. Le total.** 112 + 98 + 7 = **217** léopards.
+
+          **2. Les génotypes.** Divise chaque nombre par le total.
+
+          - C//C : 112 ÷ 217 = **0,516**
+          - C//f : 98 ÷ 217 = **0,452**
+          - f//f : 7 ÷ 217 = **0,032**
+
+          Vérifie : 0,516 + 0,452 + 0,032 = 1.
+
+          **3. Les allèles.** Un C//C n'a que des C. Un C//f a **la moitié** de ses allèles en C, l'autre moitié en f.
+
+          - p = 0,516 + 0,452 ÷ 2 = **0,742**
+          - q = 0,032 + 0,452 ÷ 2 = **0,258**
+
+          Vérifie : 0,742 + 0,258 = 1.
+
+          **Le piège :** calculer q avec √0,032 ≈ 0,18. Cette méthode suppose que la population est **déjà** en équilibre. C'est justement ce qu'on veut vérifier. Ici, on connaît les trois génotypes : on compte.
+      - id: 3-b
+        points: 0.75
+        revoir: pilote/genetique-populations
+        stem: |-
+          **b.** l'effectif théorique des individus pour chaque génotype en considérant que cette population est en équilibre selon la loi de Hardy-Weinberg. **(0.75 pt)**
+        corrige_officiel: |-
+          **b. Calcul de l'effectif théorique selon la loi de Hardy-Weinberg :**
+
+          - L'effectif théorique des individus clairs dont le génotype C//C :
+
+            F(C//C) = p² =(0.742)² = 0.551
+
+            → nombre d'individus = 0.551 ×217 ≈120 **(0.25 pt)**
+          - L'effectif théorique des individus clairs dont le génotype C//f
+
+            F(C//f) = 2pq = 2(0.742 ×0.258) = 0,383
+
+            → nombre d'individus = 0.383 ×217≈83 **(0.25 pt)**
+          - L'effectif théorique des individus rougeâtres tachetés du beige dont le génotype f//f : F (f//f) = q² =(0.258)² = 0.066
+
+            → nombre d'individus = 0.066×217≈ 14 **(0.25 pt)**
+        reasoning: |-
+          **Effectif théorique** veut dire : le nombre de léopards qu'on **aurait** si la population suivait la loi de Hardy-Weinberg.
+
+          Pour chaque génotype, deux étapes : la fréquence donnée par la loi, puis × 217.
+
+          | Génotype | Loi | Fréquence | × 217 |
+          |:-:|:-:|:-:|:-:|
+          | C//C | p² | 0,742² ≈ 0,551 | ≈ **120** |
+          | C//f | 2pq | 2 × 0,742 × 0,258 ≈ 0,383 | ≈ **83** |
+          | f//f | q² | 0,258² ≈ 0,066 | ≈ **14** |
+
+          Vérifie : 120 + 83 + 14 = 217. On retrouve le total.
+
+          **Le piège :** oublier le **2** de 2pq. Il y a deux façons d'être C//f : C du père et f de la mère, ou l'inverse.
+      - id: "4"
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **4.** En admettant qu'une population est dite en équilibre selon la loi de H-W lorsque les effectifs observés sont proches des effectifs théoriques, **déduisez** l'état d'équilibre de la population étudiée. **(0.5 pt)**
+        corrige_officiel: |-
+          **Déduction** : Les effectifs théoriques sont très éloignés des effectifs observés, donc la population n'est pas en équilibre selon la loi de H-W. **0.5 pt**
+        reasoning: |-
+          Mets les deux séries côte à côte.
+
+          | Génotype | Observé | Théorique | Écart |
+          |:-:|:-:|:-:|:-:|
+          | C//C | 112 | 120 | −8 |
+          | C//f | 98 | 83 | +15 |
+          | f//f | 7 | 14 | −7 |
+
+          Les nombres sont **éloignés**. Regarde surtout f//f : on attendait 14 léopards, on n'en voit que 7, **deux fois moins**. La population n'est **pas** en équilibre.
+
+          **Ce que tu écris :** la comparaison d'abord, avec un exemple chiffré, puis la conclusion.
+
+          **Pour aller plus loin :** une condition de la loi n'est donc pas respectée. Le sujet ne dit pas laquelle : n'invente pas de cause.

@@ -1507,3 +1507,87 @@ entries:
           **Vérifie autrement.** Usher : H//h × H//h donne ¼. Gardner : g//g × G//g donne ½. Les gènes sont indépendants, on multiplie : ¼ × ½ = **1/8**. Dans l'arbre, c'est le cas de III₅.
 
           **Le piège :** chercher [H, G], parce que les deux lettres sont des majuscules. Cet enfant-là n'a que Gardner.
+
+  - id: bk-2023-n-x2-sma
+    title: "L'incontinentia pigmenti dans une famille"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 1.75
+    duration_min: 10
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, pages 2 et 3 sur 5
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 2 sur 4.
+        Barème : 0,5 + 1,25 = 1,75. Arbre posé aux coordonnées du sujet ; la légende, à droite sur le sujet, est mise dessous.
+        Dans l'échiquier du corrigé, la case XNY est barrée d'une croix.
+    intro: |-
+      **Incontinentia Pigmenti** (**IP**) est une maladie héréditaire rare chez l'Homme, causée par une déficience d'un gène appelé « Nemo », porté par le chromosome X. Cette maladie est caractérisée par des atteintes cutanées, oculaires, dentaires et nerveuses. Le document suivant présente l'arbre généalogique d'une famille dont certains membres sont atteints de cette maladie.
+
+      [[figure:2023-n-sma-x2-document]]
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1.** En vous basant sur l'arbre généalogique, **montrez** si l'allèle responsable de la maladie est dominant ou récessif. **(0.5 pt)**
+        corrige_officiel: |-
+          **(Accepter tout raisonnement correct)** :
+
+          L'allèle morbide est porté par le chromosome X, s'il est récessif, les pères de toutes les filles atteintes (II₂, II₅ et III₃) doivent être atteints ce qui n'est pas le cas, donc l'allèle responsable de la maladie est dominant.
+        reasoning: |-
+          L'énoncé te donne déjà le chromosome : le gène est sur **X**. Il reste une seule question : dominant ou récessif ?
+
+          **L'astuce : fais une hypothèse et cherche si elle tient.**
+
+          - **Suppose que l'allèle est récessif.** Une fille atteinte aurait alors besoin de **deux** allèles morbides, un de chaque parent. Son père lui donne son seul X : il porterait l'allèle, donc il serait **atteint**.
+          - **Regarde l'arbre.** Les filles atteintes sont II₂, II₅ et III₃. Leurs pères sont I₁ (pour les deux premières) et II₁. Ils sont tous les deux **sains**.
+          - **Conclus.** L'hypothèse est fausse. L'allèle est **dominant**.
+
+          **Le piège :** écrire « il y a des malades à chaque génération, donc c'est dominant ». C'est un indice, pas une preuve. La preuve, c'est un père sain qui a une fille atteinte.
+      - id: "2"
+        points: 1.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2.** Sachant que le fœtus qui ne porte que l'allèle morbide est avorté, **déterminez,** en vous aidant d'un échiquier de croisement, la probabilité pour que le couple (II₄, II₅) donne naissance à un individu atteint par cette maladie. **(1.25 pt)**
+
+          ***Utilisez les symboles suivants : «*** *N » pour l'allèle dominant et « n » pour l'allèle récessif.*
+        corrige_officiel: |-
+          **- La probabilité pour que le couple (II₄, II₅) donne naissance à un individu atteint par la maladie :**
+
+          | | | × | |
+          |---|:-:|:-:|:-:|
+          | Les parents : **(0.25 pt)** | **II₄ :** $X^{n}Y$ | | **II₅ :** $X^{N}X^{n}$ |
+          | Les gamètes : **(0.25pt)** | ½ $X^{n}$ , ½ Y | | ½ $X^{N}$ , ½ $X^{n}$ |
+
+          **Échiquier de croisement : (0.5pt)**
+
+          | Gamètes | ½ $X^{n}$ | ½ Y |
+          |:-:|:-:|:-:|
+          | ½ $X^{N}$ | 1/3 $X^{N}X^{n}$ [N] | $\xcancel{X^{N}Y}$ |
+          | ½ $X^{n}$ | 1/3 $X^{n}X^{n}$ [n] | 1/3 $X^{n}Y$ [n] |
+
+          Puisque les embryons de génotype $X^{N}Y$ sont avortés. la probabilité pour que le couple (II₄,II₅) donne naissance à un individu atteint par la maladie est : 1/3 **(0.25pt)**
+        reasoning: |-
+          **Attention aux lettres.** La maladie est dominante. Ici, **N** est donc l'allèle de la **maladie**, et n l'allèle normal. Beaucoup d'élèves lisent N comme « normal ».
+
+          **1. Les parents.**
+
+          - II₄ est un homme sain : $X^{n}Y$.
+          - II₅ est une femme atteinte : elle porte N. Son père I₁ est sain et lui a donné son X, donc n. Elle est $X^{N}X^{n}$.
+
+          **2. L'échiquier.** Quatre cases, avec les mêmes chances au départ :
+
+          - $X^{N}X^{n}$ : une fille **atteinte** ;
+          - $X^{n}X^{n}$ : une fille saine ;
+          - $X^{n}Y$ : un garçon sain ;
+          - $X^{N}Y$ : ce fœtus ne porte **que** l'allèle morbide. L'énoncé dit qu'il est avorté : il ne naît **jamais**.
+
+          **3. La probabilité.** On demande une **naissance**. Barre la case $X^{N}Y$ : il en reste **trois**, à égalité. Une seule est atteinte : **1/3**.
+
+          **Le piège :** répondre 1/4. Ce serait la part des fécondations, pas la part des naissances.
+
+          **Pour vérifier avec l'arbre :** aucun homme n'est atteint. C'est normal : un garçon qui reçoit N ne naît pas.
