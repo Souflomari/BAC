@@ -18,6 +18,7 @@
  * numérique affichée n'est tapée à la main : elle sort d'un calcul de suites-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./suites-autrement";
 import * as T from "./suites-outils";
 import { scenesA } from "./suites-scenes-a";
 import { scenesB, fmt6 } from "./suites-scenes-b";
@@ -454,7 +455,7 @@ const surClicL=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');
 const surToucheL=()=>setTimeout(majSaut,0);
 root.addEventListener('click',surClicL);window.addEventListener('keydown',surToucheL);
 
-return {BEATS,STEPS,CTL,mots,profileHTML,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,profileHTML,
   reset(){resetS();},
   plain:s=>s.replace(/⇔/g,' équivaut à ').replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini').replace(/ℓ/g,' ℓ ').replace(/≤/g,' inférieur ou égal à ').replace(/≥/g,' supérieur ou égal à '),
   demonter(){clearTimeout(minuteur);root.removeEventListener('click',surClicL);window.removeEventListener('keydown',surToucheL);window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);}};
