@@ -50,16 +50,16 @@ export function scenesD(ctx, O, QUIZ) {
     p: { mode: "conc", cases: 4, fx: -1, tit: "", sub: "" },
     build(g) {
       this.ti = titre(g, "", "");
-      this.unite = lab(g, 52, 198, "mol·L^{−1}", "ab-s s-c", "start", 23);
+      this.unite = lab(g, 34, 198, "mol·L^{−1}", "ab-s s-c", "start", 23);
       this.tete = XC.map((x) => {
         const r = E("rect", { x: x - CW / 2, y: 162, width: CW, height: 56, class: "cell" }, g);
         return { r, t: lab(g, x, 198, "", "ab-g s-ink", "middle", 26) };
       });
-      const lignes = [["état initial", "*x* = 0"], ["en cours", "*x*"], ["équilibre", "*x*_{f}"]];
+      const lignes = [["initial", "*x* = 0"], ["en cours", "*x*"], ["équilibre", "*x*_{f}"]];
       this.lig = lignes.map(([a, b], r) => {
         const gg = E("g", {}, g);
-        lab(gg, 52, YR[r] - 6, a, "ab-l s-ink", "start", 25);
-        lab(gg, 52, YR[r] + 24, b, "ab-s s-c", "start", 22);
+        lab(gg, 34, YR[r] - 6, a, "ab-l s-ink", "start", 25);
+        lab(gg, 34, YR[r] + 24, b, "ab-s s-c", "start", 22);
         return gg;
       });
       this.cel = [];

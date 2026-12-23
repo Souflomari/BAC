@@ -12,7 +12,7 @@
  * un fond uni, la figure seule.
  */
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Lien";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useHydrated } from "@/lib/useHydrated";
 

@@ -1,11 +1,9 @@
 import { SITE_OUVERT, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
-import { Archivo, Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
 // Geist vient du paquet officiel Vercel (fontes auto-hébergées via
 // next/font/local en interne) : le manifeste next/font/google de Next 14.2
 // prédate Geist — « Unknown font », constaté au build, risque n°1 du plan.
-import { GeistMono } from "geist/font/mono";
 // R4 (continuité) : la View Transitions API via next-view-transitions — la
 // seconde dépendance budgétée du plan Studio. Navigation déclenchée par
 // l'élève uniquement (un clic), jamais d'autoplay ; Firefox ignore l'API et
@@ -38,21 +36,75 @@ import "./globals.css";
 // en 75 %, corps en 100 %. Elle devient --font-ui (tokens.ts). Pas de grec
 // dans Archivo : ω, θ, φ… tombent sur la fonte de repli système, et les
 // formules restent en KaTeX.
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+//
+// UNE SEULE POLICE EST PRÉCHARGÉE : Archivo latin, 88 ko (2026-12-23). Les cinq autres fichiers l'étaient aussi :
+// 414 ko sur chaque page, la moitié de son poids, pour un élève en 3G. Mesuré glyphe par glyphe : le latin étendu
+// d'Archivo et Geist Sans ne dessinaient rien, la serif ne sert qu'aux lettres de maths en italique, la mono qu'à
+// quelques nombres. `preload: false` les laisse déclarées : le navigateur les prend quand un caractère les demande.
+//
+// LES FICHIERS SONT DANS LE DÉPÔT (src/app/polices, licences comprises), et non demandés à Google à chaque build : le
+// 23 décembre, une réponse passagère de Google Fonts a fait échouer un build sans rien dire du site. Mêmes fichiers,
+// mêmes plages de caractères. Les blocs « Ext » et « Grec » passent AVANT le latin dans la pile (tokens) : ils ne
+// répondent que pour leurs caractères, alors que le latin finit par un repli Arial qui répondrait à leur place.
+const archivo = localFont({
+  src: "./polices/archivo-latin.woff2",
+  variable: "--font-archivo-latin",
+  weight: "100 900",
+  declarations: [
+    { prop: "font-stretch", value: "62% 125%" },
+    { prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" },
+  ],
   display: "swap",
   preload: true,
 });
 
-const readingSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-reading-serif",
+const archivoExt = localFont({
+  src: "./polices/archivo-latin-ext.woff2",
+  variable: "--font-archivo-ext",
+  weight: "100 900",
+  declarations: [
+    { prop: "font-stretch", value: "62% 125%" },
+    { prop: "unicode-range", value: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF" },
+  ],
   display: "swap",
-  preload: true,
+  preload: false,
+  adjustFontFallback: false,
+});
+
+const serifLatin = localFont({
+  src: [
+    { path: "./polices/source-serif-4-latin.woff2", weight: "400 700", style: "normal" },
+    { path: "./polices/source-serif-4-latin-italique.woff2", weight: "400 700", style: "italic" },
+  ],
+  variable: "--font-serif-latin",
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+});
+
+const serifExt = localFont({
+  src: [
+    { path: "./polices/source-serif-4-latin-ext.woff2", weight: "400 700", style: "normal" },
+    { path: "./polices/source-serif-4-latin-ext-italique.woff2", weight: "400 700", style: "italic" },
+  ],
+  variable: "--font-serif-ext",
+  declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF" }],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+const serifGrec = localFont({
+  src: [
+    { path: "./polices/source-serif-4-greek.woff2", weight: "400 700", style: "normal" },
+    { path: "./polices/source-serif-4-greek-italique.woff2", weight: "400 700", style: "italic" },
+  ],
+  variable: "--font-serif-grec",
+  declarations: [{ prop: "unicode-range", value: "U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF" }],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
 });
 
 // Studio (ADR 0030 D2) : UNE grotesque pour tout le chrome, les titres et
@@ -76,6 +128,17 @@ const GeistSans = localFont({
   variable: "--font-geist-sans",
   weight: "100 900",
   declarations: [{ prop: "unicode-range", value: "U+0000-03C8, U+03CA-10FFFF" }],
+  preload: false,
+});
+
+// Geist Mono, comme `geist/font/mono` (mêmes replis), sans le préchargement que le paquet impose.
+const GeistMono = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
+  weight: "100 900",
+  preload: false,
 });
 
 
@@ -181,7 +244,7 @@ export default function RootLayout({
       // <body>) and toggled by ThemeToggle; the server always renders
       // without it, so suppressHydrationWarning covers the class mismatch.
       suppressHydrationWarning
-      className={`${archivo.variable} ${readingSerif.variable} ${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${archivo.variable} ${archivoExt.variable} ${serifLatin.variable} ${serifExt.variable} ${serifGrec.variable} ${GeistSans.variable} ${GeistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: VEILLE_BOOT }} />

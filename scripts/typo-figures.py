@@ -191,5 +191,9 @@ def main():
     print(f"{total} segment(s) {verbe} dans {touches} fichier(s) sur {len(fichiers)}.")
     if casses:
         print(f"{len(casses)} fichier(s) refusé(s) parce que la réécriture cassait leur XML.")
+    # `--porte` (batterie) : rien à réécrire, sinon rouge. La CI le voyait après coup, sur la page rendue.
+    if "--porte" in sys.argv and (total or casses):
+        print("Corriger : python3 scripts/typo-figures.py --ecrire")
+        sys.exit(1)
 
 main()

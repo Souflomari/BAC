@@ -311,6 +311,10 @@
   .pilote .tel-cache { display: none; }
   /* « Rejouer » quitte la scène, dont il couvrait les étiquettes, pour la barre du bas, sous le pouce */
   .pilote .stage-foot { display: none; }
+  /* la plaque (« PC et SM », « 1614 · Édimbourg ») couvrait elle aussi le dessin : elle suit le nom de la partie */
+  .pilote .plaque { display: none; }
+  .pilote .kicker { line-height: 1.3; padding-right: 64px; }
+  .pilote .kicker[data-tag]:not([data-tag=""])::after { content: " · " attr(data-tag); color: var(--color-text-secondary); font-weight: 500; }
   .pilote .nav .rejouer-tel { display: block; flex: none; width: 48px; padding: 0; font-size: 1.375rem; line-height: 1; }
   .pilote .nav #prev { flex: none; }
   .pilote .nav #prev, .pilote .nav #next { padding-left: 12px; padding-right: 12px; }

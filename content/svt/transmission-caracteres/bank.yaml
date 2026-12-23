@@ -818,6 +818,158 @@ entries:
 
           **Autre piège :** écrire que les souris jaunes « sont devenues » brunes. Aucune souris ne change de couleur : les jaunes ont été mangées.
 
+  - id: bk-2020-n-x3
+    title: "Oreilles et museau chez les ovins"
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3.5
+    duration_min: 21
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière SVT, code NS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 1 + 1 + 1 + 0,5 = 3,5. Coquilles gardées :
+        « oreilles dressés » (deux fois), « non dressés » ; dans le corrigé, « oreilles dressés », « gènotype ». Les symboles à utiliser, imprimés après la
+        question 4, sont servis avec la question 1. Têtes de moutons redessinées en schéma, à notre main.
+    intro: |-
+      Dans le cadre de l'étude de la transmission des caractères héréditaires chez les diploïdes, on propose l'étude de la transmission de deux caractères héréditaires chez les ovins : la forme des oreilles et la couleur du museau.
+
+      [[figure:2020-n-x3-croisement-1]]
+
+      [[figure:2020-n-x3-croisement-2]]
+    questions:
+      - id: "1"
+        revoir: pilote/transmission
+        stem: |-
+          **1.** Que peut-on **déduire** des résultats des deux croisements 1 et 2? **Justifier** votre réponse. **(1pt)**
+
+          **Utiliser les symboles suivants :**
+
+          - D et d pour les allèles responsables de la forme des oreilles.
+          - S et s pour les allèles responsables de la couleur du museau.
+        corrige_officiel: |-
+          **Déductions et justification**
+
+          - On étudie la transmission d'un seul caractère pour chacun des deux croisements → Cas de monohybridisme **0.25**
+          - Les descendants des deux croisements sont homogènes → Les parents sont de lignée pure selon la première loi de Mendel **0.25**
+          - Les descendants du croisement 1 ont des oreilles dressés → L'allèle responsable de la forme dressée des oreilles est dominant (D) et l'allèle responsable de la forme non dressée des oreilles est récessif (d) **0.25**
+          - Les descendants du croisement 2 ont un museau clair → L'allèle responsable du museau clair est dominant (S) et l'allèle responsable du museau sombre est récessif (s) **0.25**
+        reasoning: |-
+          « Que peut-on déduire » est une question large. Pour ne rien oublier, pose-toi toujours les mêmes trois questions.
+
+          - **Combien de caractères ?** Un seul par croisement : les oreilles, puis le museau. C'est du **monohybridisme**.
+          - **Les descendants se ressemblent-ils tous ?** Oui, dans les deux croisements. D'après la 1ère loi de Mendel, les parents sont de **lignée pure**.
+          - **Quel caractère apparaît ?** Celui qui se voit est dominant. Celui qui a disparu est récessif.
+
+          | Croisement | Dominant | Récessif |
+          |---|---|---|
+          | 1, oreilles | dressées (**D**) | non dressées (**d**) |
+          | 2, museau | clair (**S**) | sombre (**s**) |
+
+          **Le piège :** croire que S veut dire « sombre ». Ici, la majuscule va à l'allèle **dominant** : S, c'est le museau **clair**.
+
+          **L'oubli fréquent :** le monohybridisme et la lignée pure. Ils valent la moitié des points.
+      - id: "2"
+        revoir: pilote/transmission
+        stem: |-
+          **Croisement 3:**
+
+          Le croisement-test entre des brebis à phénotype dominant pour les deux caractères et des moutons double-récessifs a donné les résultats suivants:
+
+          - 45 agneaux avec des oreilles dressés et des museaux clairs ;
+          - 38 agneaux avec des oreilles non dressées et des museaux sombres ;
+          - 9 agneaux avec des oreilles dressés et des museaux sombres ;
+          - 8 agneaux avec des oreilles non dressés et des museaux clairs.
+
+          **2. Montrer** que les deux gènes étudiés sont liés et **déduire** les génotypes des parents dans le 3ème croisement. **(1pt)**
+        corrige_officiel: |-
+          Le croisement test a donné deux phénotypes parentaux avec un pourcentage de 83% supérieur au pourcentage des phénotypes recombinés 17% ( la troisième loi de Mendel n'est pas vérifiée) → Les deux gènes étudiés sont liés **0.5**
+
+          **Déduction** : les génotypes des parents
+
+          Le gènotype des brebis à phénotype dominant : $\dfrac{D\ \ S}{\overline{\,d\ \ s\,}}$ **0.25**
+
+          Le génotype des moutons double récessifs : $\dfrac{d\ \ s}{\overline{\,d\ \ s\,}}$ **0.25**
+        reasoning: |-
+          **D'abord, les pourcentages.** Il y a 45 + 38 + 9 + 8 = **100** agneaux. Chaque nombre est donc déjà un pourcentage.
+
+          | Phénotype | Nombre | Type |
+          |:-:|:-:|---|
+          | [D, S] | 45 | parental |
+          | [d, s] | 38 | parental |
+          | [D, s] | 9 | recombiné |
+          | [d, S] | 8 | recombiné |
+
+          Parentaux : 45 + 38 = **83 %**. Recombinés : 9 + 8 = **17 %**.
+
+          **Ensuite, la comparaison.** Si les gènes étaient indépendants, le croisement-test donnerait quatre fois 25 %, soit 50 % de parentaux et 50 % de recombinés. Ici, les parentaux dominent largement. Les gènes sont **liés**.
+
+          **Enfin, les génotypes.**
+
+          - **Moutons**, double récessifs : il n'y a qu'une possibilité, d et s sur chacun des deux chromosomes.
+          - **Brebis** : elles ont eu des agneaux [d, s]. Elles portent donc aussi d et s : elles sont hétérozygotes. Les deux classes les plus nombreuses montrent leurs chromosomes : l'un porte **D et S**, l'autre **d et s**.
+
+          **Comment écrire.** Les gènes sont liés : mets les allèles d'un même chromosome du **même** côté du double trait. L'écriture D//d S//s est pour des gènes indépendants.
+      - id: "3"
+        revoir: pilote/transmission
+        stem: |-
+          **3. Interpréter** les résultats du croisement-test en vous aidant d'un échiquier de croisement. **(1pt)**
+        corrige_officiel: |-
+          **Interprétation des résultats du croisement-test :** **0.25x2**
+
+          | Phénotypes : | ♀ [D,S] × | [d, s] ♂ |
+          |---|:-:|:-:|
+          | Génotypes : | $\dfrac{D\ \ S}{\overline{\,d\ \ s\,}}$ | $\dfrac{d\ \ s}{\overline{\,d\ \ s\,}}$ |
+          | Gamètes : | 45% $\underline{D\ \ S}$ ; 38% $\underline{d\ \ s}$ ; 9% $\underline{D\ \ s}$ ; 8% $\underline{d\ \ S}$ | 100% $\underline{d\ \ s}$ |
+
+          Echiquier de croisement : **0.5**
+
+          | γ♂ \ γ♀ | $\underline{D\ \ S}$ 45% | $\underline{d\ \ s}$ 38% | $\underline{D\ \ s}$ 9% | $\underline{d\ \ S}$ 8% |
+          |:-:|:-:|:-:|:-:|:-:|
+          | $\underline{d\ \ s}$ 100% | $\dfrac{D\ \ S}{\overline{\,d\ \ s\,}}$ 45% [D, S] | $\dfrac{d\ \ s}{\overline{\,d\ \ s\,}}$ 38% [d, s] | $\dfrac{D\ \ s}{\overline{\,d\ \ s\,}}$ 9% [D, s] | $\dfrac{d\ \ S}{\overline{\,d\ \ s\,}}$ 8% [d, S] |
+        reasoning: |-
+          « Interpréter », c'est expliquer les quatre phénotypes par les **gamètes**. Suis toujours le même ordre : phénotypes, génotypes, gamètes, échiquier.
+
+          **Les gamètes du mouton.** Il est double récessif : tous ses gamètes portent d et s. Ils ne cachent rien.
+
+          **Les gamètes de la brebis.** Chaque agneau montre donc directement le gamète qu'il a reçu d'elle :
+
+          - 45 % avec D et S, 38 % avec d et s : les gamètes **parentaux** ;
+          - 9 % avec D et s, 8 % avec d et S : les gamètes **recombinés**.
+
+          **D'où viennent les recombinés ?** Du **crossing-over** : pendant la prophase I de la méiose, les deux chromosomes de la paire échangent un morceau. Le corrigé ne l'écrit pas, mais c'est la bonne explication : ajoute-la.
+
+          **L'échiquier.** Une seule ligne, quatre cases. Dans chaque case, mets le génotype, le phénotype et le pourcentage.
+
+          **Vérifie :** 45 + 38 + 9 + 8 = 100.
+
+          **Le piège :** donner 25 % à chaque gamète de la brebis. C'est la règle des gènes **indépendants**.
+      - id: "4"
+        revoir: pilote/transmission
+        stem: |-
+          **4. Etablir** la carte factorielle des deux gènes étudiés. **(0.5pt)**
+        corrige_officiel: |-
+          **La carte factorielle des deux gènes étudiés :**
+
+          Le pourcentage des recombinés est de 17% donc la distance entre les deux gènes est 17cMg **0.25**
+
+          Echelle : 1cm → 2 cMg (**Accepter toute échelle convenable).**
+
+          [[figure:2020-n-x3-corrige-carte]]
+
+          **0.25**
+        reasoning: |-
+          **La distance.** 1 % de recombinés correspond à 1 cMg (centimorgan). Il y a 9 + 8 = 17 % de recombinés : la distance est de **17 cMg**.
+
+          **Le dessin.** Trace un segment. Place un gène à chaque bout : (D ; d) et (S ; s). Écris 17 cMg entre les deux.
+
+          **L'échelle.** Avec 1 cm pour 2 cMg, le segment mesure 17 ÷ 2 = **8,5 cm**. Écris l'échelle sur ta copie.
+
+          **Le piège :** prendre 83 %, ou seulement 9 %. Il faut **tous** les recombinés, et eux seuls.
 
   # ── Filière SM-A (NS 36F). Suffixe « -sma » : la position sur la copie est la même que celle d'un sujet de la filière SVT.
   # La partie I porte sur la méiose et le caryotype : elle se lit dans l'épreuve, pas dans « S'entraîner ».

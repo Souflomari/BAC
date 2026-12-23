@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 156" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : huit triplets numérotés de 1 à 8, sens de lecture de gauche à droite. Fragment de l’allèle normal : CCC CAC GTG GAC AGC ATG GAC CGC. Fragment de l’allèle anormal : CCC CAC ATG GAC AGC ATG GAC CGC.">
+  <!--
+    Sujet de SVT 2020, session normale, filière SVT (NS 32F), exercice 2, document 2, page 4.
+  -->
+  <rect x="4" y="4" width="592" height="122" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="14" y="30" fill="var(--figure-ink)" font-size="13">Numéros des triplets</text>
+  <text x="14" y="58" fill="var(--figure-ink)" font-size="13">Fragment de l’allèle normal</text>
+  <text x="14" y="84" fill="var(--figure-ink)" font-size="13">Fragment de l’allèle anormal</text>
+  <text x="230" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <text x="230" y="58" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CCC</text>
+  <text x="230" y="84" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CCC</text>
+  <text x="278" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <text x="278" y="58" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CAC</text>
+  <text x="278" y="84" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CAC</text>
+  <text x="326" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle">3</text>
+  <text x="326" y="58" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GTG</text>
+  <text x="326" y="84" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ATG</text>
+  <text x="374" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle">4</text>
+  <text x="374" y="58" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GAC</text>
+  <text x="374" y="84" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GAC</text>
+  <text x="422" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle">5</text>
+  <text x="422" y="58" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AGC</text>
+  <text x="422" y="84" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AGC</text>
+  <text x="470" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6</text>
+  <text x="470" y="58" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ATG</text>
+  <text x="470" y="84" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ATG</text>
+  <text x="518" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle">7</text>
+  <text x="518" y="58" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GAC</text>
+  <text x="518" y="84" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GAC</text>
+  <text x="566" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle">8</text>
+  <text x="566" y="58" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CGC</text>
+  <text x="566" y="84" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CGC</text>
+  <path d="M212 109L283 109" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M290 109L282 112.8L282 105.2z" fill="var(--figure-ink)"/>
+  <text x="300" y="113.5" fill="var(--figure-ink)" font-size="13" font-weight="600">Sens de lecture</text>
+  <text x="300" y="146" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

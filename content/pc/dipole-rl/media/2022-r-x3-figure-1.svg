@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 238" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un circuit série. À gauche, un générateur de tension, avec une flèche E vers le haut. En haut, la flèche du courant i vers la droite, puis un interrupteur K. À droite, une bobine traversée d’une flèche oblique, marquée (L, r). En bas, un rectangle marqué R.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 238" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un circuit série. À gauche, un générateur de tension, avec une flèche E vers le haut. En haut, la flèche du courant i vers la droite, puis un interrupteur K. À droite, une bobine traversée d’une flèche oblique, marquée (L, r). En bas, un rectangle marqué R.">
   <!--
     Sujet 2022 R, Exercice 3, figure 1 : schéma redessiné d'après le scan (page 5).
     La flèche oblique est celle de l'inductance réglable. K : lame presque refermée, comme sur l'original.

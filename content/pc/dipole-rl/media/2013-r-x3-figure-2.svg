@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : tension u_R en volts en fonction du temps en millisecondes, sur quadrillage fin. Graduations chiffrées 2, 6, 10 sur l’axe vertical et 5, 15, 25 sur l’axe horizontal. La courbe part de l’origine, monte puis s’aplatit.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : tension u_R en volts en fonction du temps en millisecondes, sur quadrillage fin. Graduations chiffrées 2, 6, 10 sur l’axe vertical et 5, 15, 25 sur l’axe horizontal. La courbe part de l’origine, monte puis s’aplatit.">
   <!--
     Sujet 2013 R, Électricité, figure 2. Courbe calculée : u_R = 10(1 - exp(-t/4)) V (t en ms),
     relevée sur le scan à 2 V vers 0,90 ms et à 6 V vers 3,67 ms.

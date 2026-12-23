@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : carte factorielle simplifiée de la drosophile. Au centre, le caryotype : deux grandes paires de chromosomes coudés, une paire de très petits, une paire de chromosomes X. Une flèche part d’une grande paire vers la carte de gauche : 0 cM en haut, le gène bw à 104 cM. Une autre flèche part de l’autre grande paire vers la carte de droite : 0 cM en haut, le gène ss à 58 cM et le gène eb à 70 cM. Une drosophile simplifiée illustre chaque gène. cM : unité centimorgan.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : carte factorielle simplifiée de la drosophile. Au centre, le caryotype : deux grandes paires de chromosomes coudés, une paire de très petits, une paire de chromosomes X. Une flèche part d’une grande paire vers la carte de gauche : 0 cM en haut, le gène bw à 104 cM. Une autre flèche part de l’autre grande paire vers la carte de droite : 0 cM en haut, le gène ss à 58 cM et le gène eb à 70 cM. Une drosophile simplifiée illustre chaque gène. cM : unité centimorgan.">
   <!--
     Sujet de SVT 2024, session normale, filière SM-A (NS 36F), exercice 1, document 3, page 3.
     Traits, points et chromosomes posés aux coordonnées du sujet, à une échelle près. Comme sur le sujet, les cartes
@@ -35,7 +35,7 @@
   <path d="M132.7 109.0L139.8 100.6L143.7 108.8z" fill="var(--figure-ink)"/>
   <path d="M311.6 77.9L372.1 123.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
   <path d="M380.1 130.0L369.4 127.5L374.9 120.4z" fill="var(--figure-ink)"/>
-  <text x="299.5" y="240" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">cM : Unité Centimorgan</text>
+  <text x="299.5" y="240" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">cM : Unité Centimorgan</text>
   <path d="M445.2 83.0Q478.8 68.7 497.3 86.3Q503.2 107.3 487.2 116.6L445.2 122.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
   <ellipse cx="509.9" cy="98.9" rx="12.2" ry="19.3" transform="rotate(0 509.9 98.9)" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
   <ellipse cx="509.0" cy="99.8" rx="7.1" ry="10.9" transform="rotate(0 509.0 99.8)" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.1"/>
@@ -66,6 +66,6 @@
   <text x="535.9" y="101.9" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="600">ss</text>
   <text x="541.8" y="163" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="600">eb</text>
   <text x="41.2" y="174.8" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">bw</text>
-  <text x="283" y="268" fill="var(--figure-ink-soft)" font-size="12" text-anchor="middle">Mouches : schémas simplifiés.</text>
+  <text x="283" y="268" fill="var(--figure-ink-soft)" font-size="12" text-anchor="middle">Mouches : schémas simplifiés.</text>
   <text x="283" y="292" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Document 3</text>
 </svg>

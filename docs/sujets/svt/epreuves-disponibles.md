@@ -25,7 +25,7 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 | **2022 rattrapage** | oui | oui | **tout, en mode examen** | — |
 | 2021 normale | oui, image sans texte | oui, image sans texte | rien | chiens (illustration) |
 | 2021 rattrapage | **non : fichier tronqué chez AlloSchool** | oui, image sans texte | rien | sujet à trouver ailleurs |
-| 2020 normale | oui | oui | rien | têtes de moutons (illustration) |
+| **2020 normale** | oui | oui | **tout, en mode examen** | — |
 | 2020 rattrapage | oui | oui | partie I II | coupes de muscle dessinées (exercice 1) |
 | 2019 normale | oui | oui | rien | aucun impossible |
 | 2019 rattrapage | oui | oui | rien | carte du Massif armoricain et migmatite, très chargées (exercice 4) |
