@@ -21,6 +21,7 @@
 > **Lectures incertaines ou choix de lecture.**
 > - Les valeurs données sous les documents sont **lues sur les tracés**, pas imprimées. Exercice 4, documents 2 et 3 : à 0,1 près.
 > - Exercice 4, document 2 : l'axe des temps n'est pas régulier (une semaine, puis deux semaines par graduation, avec le même écart). Rendu tel quel.
+> - Exercice 2, question 3.a : le sujet imprime « (0. 5pt) », avec une espace.
 > - Le tableau de deux colonnes du II et la liste du III de la partie I sont servis proposition par proposition.
 > - Exercice 2 : le N.B. des deux chiffres, imprimé après la question 4.b, est donné avec la question 4.a. Exercice 3 : les symboles, imprimés
 >   après la question 3.b, sont donnés avec la question 1. « Le document ci-contre » désigne la planche des trois fleurs.
@@ -381,7 +382,7 @@ a- **L'allèle responsable de la maladie est dominant.**
 
 **Question 3-b**
 
-**b. La probabilité pour que le couple II₁ et II₂ donnent naissance à un enfant sain est :**
+**b. La probabilité pour que le couple II₁ et II₂ donnent naissance à un enfant sain est :** **0.25**
 
 | Parents : | II₁ ♂ **x** | II₂ ♀ |
 |---|:-:|:-:|
@@ -389,7 +390,7 @@ a- **L'allèle responsable de la maladie est dominant.**
 | Génotypes : | m//m | M//m |
 | Gamètes : | 1 m/ | ½ M/ ; ½ m/ |
 
-**0.25** (parents et génotypes) ; **0.25** (gamètes)
+**0.25**
 
 | γ♂ \ γ♀ | M/ 1/2 | m/ 1/2 |
 |:-:|:-:|:-:|

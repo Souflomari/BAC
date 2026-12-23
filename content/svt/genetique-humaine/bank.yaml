@@ -1638,6 +1638,7 @@ entries:
 
           **L'oubli fréquent :** aller jusqu'aux symptômes. L'explication s'arrête au caractère, pas à la protéine.
       - id: 3-a
+        points: 0.5
         revoir: pilote/genetique-humaine
         stem: |-
           - Le document 4 présente l'arbre généalogique d'une famille touchée par la neurofibromatose de type 1.
@@ -1686,7 +1687,7 @@ entries:
 
           **(Utilisez le symbole M pour l'allèle dominant, et le symbole m pour l'allèle récessif).**
         corrige_officiel: |-
-          **b. La probabilité pour que le couple II₁ et II₂ donnent naissance à un enfant sain est :**
+          **b. La probabilité pour que le couple II₁ et II₂ donnent naissance à un enfant sain est :** **0.25**
 
           | Parents : | II₁ ♂ **x** | II₂ ♀ |
           |---|:-:|:-:|
@@ -1694,7 +1695,7 @@ entries:
           | Génotypes : | m//m | M//m |
           | Gamètes : | 1 m/ | ½ M/ ; ½ m/ |
 
-          **0.25** (parents et génotypes) ; **0.25** (gamètes)
+          **0.25**
 
           | γ♂ \ γ♀ | M/ 1/2 | m/ 1/2 |
           |:-:|:-:|:-:|
