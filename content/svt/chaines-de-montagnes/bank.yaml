@@ -1018,10 +1018,9 @@ entries:
         reasoning: |-
           **La méthode, toujours la même :** les minéraux de la roche → le faciès → la température.
 
-          | Roche | Minéraux (document 2) | Faciès (document 3) | Température |
-          |---|---|---|---|
-          | Gabbro de la dorsale | plagioclase, pyroxène | Granulite | 700 à 900 °C |
-          | Métagabbro de Chenaillet | plagioclase, pyroxène, **hornblende** | amphibolite | 400 à 700 °C |
+          **Gabbro de la dorsale :** plagioclase, pyroxène → faciès **Granulite** → **700 à 900 °C**.
+
+          **Métagabbro de Chenaillet :** plagioclase, pyroxène, **hornblende** → faciès **amphibolite** → **400 à 700 °C**.
 
           Un **faciès**, c'est un domaine de pression et de température, reconnu grâce à ses minéraux.
 
