@@ -9,7 +9,8 @@
 > n'a servi qu'à recouper. Quand les deux diffèrent, l'image fait foi, sauf pour les
 > légendes de 2018 normale, que l'image cache.
 > **Second lecteur** passé le 2026-12-23 sur les six exercices et leurs corrigés (voir la ligne `Statut` de chaque
-> bloc) ; pour 2018 normale, les légendes masquées par l'image ont été relues par une seconde méthode.
+> bloc) ; pour 2018 normale, les légendes masquées par l'image ont été relues par une seconde méthode. Le même jour,
+> second lecteur sur les questions de cours de la Partie I et sur les phrases de justification du type.
 >
 > **Portée.** Dans ces sujets, le cycle est une partie d'un exercice plus long ; le reste (croisements) porte sur
 > une autre notion. Seule la partie « cycle » est transcrite, en entier ; ce qui est laissé de côté est nommé.
@@ -410,6 +411,216 @@ Cycle chromosomique de l'escargot « *Helix pomatia* »: ……… (0.75 pt)
 
 ---
 
+## Partie I : questions de cours sur les cycles
+
+> Seules les questions de « Partie I : Restitution des connaissances (5 points) » qui portent sur les cycles de
+> développement ou les cycles chromosomiques sont transcrites (capacités 1.1.3 et 1.1.5) ; les autres sont nommées,
+> pas recopiées. Les questions sur le seul rôle de la méiose et de la fécondation relèvent d'une autre capacité
+> (1.1.4) : elles sont laissées de côté, et signalées.
+>
+> **Cinq sessions en français en posent** : 2020 R, 2021 N, 2021 R, 2023 N, 2026 R. La Partie I des autres sessions
+> du tableau, de 2016 N à 2026 N, a été lue : aucune question sur les cycles. **2017 N en particulier** n'en a pas
+> (NS 36F, p. 1 sur 5 : toute la Partie I porte sur la biométrie et la sélection) ; son cycle est en Partie II, et sa
+> phrase de justification est donnée à la fin de cette section.
+>
+> **Mode de lecture.** Pages rendues à 200 dpi et lues sur l'image le 2026-12-23, recoupées avec la couche texte quand
+> elle existe (2020 R, 2023 N, sujet 2026 R) ; 2021 N et 2021 R n'en ont pas, l'image y est la seule source : le second
+> lecteur les a lues deux fois, à 220 puis à 300 dpi.
+
+### 2026 — session rattrapage — Partie I, II-1 à II-3 *(SM-A)*
+Source: https://tawjih.pro/api/documents/file/bac-2026-sciences-mathematiques-a-option-francais-svt-rattrapage-sujet-tawjih-pro.pdf, pages 2 et 3 sur 10
+Statut: vérifié — second lecteur, 2026-12-23 : sujet re-téléchargé indépendamment (empreinte SHA-256 identique) ; p. 1 à 3 sur 10 lues sur l'image à 220 dpi : en-tête, consigne, trois questions, douze suggestions, points (3 × 0.5), pages : conformes. Corrigé cherché de nouveau, toujours introuvable [NT]. Réponses déduites : justes, elles restent **non officielles**. **Ajouté** : la raison de chacune.
+
+- Filière / épreuve : شعبة العلوم الرياضية مسلك العلوم الرياضية (أ) (خيار فرنسية) — SVT ; durée 2 h, coefficient 3
+- Session : الدورة الاستدراكية 2026 — المسالك الدولية
+- Code sujet : RS 36F · Barème : **1,5 pt** pour les cycles (3 × 0.5), sur les 5 points de la Partie I
+- Corrigé officiel : **introuvable** [NT]
+- Non transcrit : I (carte factorielle, test-cross, brassages, hybridation), II-4 (« Lors de la reproduction sexuée, la fécondation permet » : rôle de la fécondation), III.
+
+**II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** sur votre feuille de production les couples **(1,…), (2,…), (3,…), (4,…)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte.
+
+**1. Concernant les phases du cycle de développement de l'être vivant:** **(0.5 pt)** *(p. 2)*
+- a. la phase diploïde commence par la fécondation.
+- b. la phase diploïde se termine par la fécondation.
+- c. la phase haploïde se termine par la méiose.
+- d. la phase diploïde commence par la méiose.
+
+**2. Le cycle de développement diplophasique se caractérise par une génération :** **(0.5 pt)** *(p. 2)*
+- a. diploïde qui produit les gamètes.
+- b. haploïde qui produit les gamètes.
+- c. diploïde qui produit les spores.
+- d. haploïde qui produit les spores.
+
+**3. Le cycle de développement digénétique haplodiplophasique se caractérise par une génération :** **(0.5 pt)** *(p. 3)*
+- a. haploïde produisant des spores par mitose.
+- b. diploïde produisant des gamètes par mitose.
+- c. haploïde produisant des gamètes par méiose.
+- d. diploïde produisant des spores par méiose.
+
+(Les points sont imprimés dans une colonne à gauche de chaque question ; un QR code est imprimé à droite.)
+
+*(Remarque de lecture, **non officielle** : faute de corrigé, réponses déduites : II-1 a, II-2 a, II-3 d. Raisons, déduites elles aussi, et appuis dans des corrigés d'autres sessions. **II-1 a** : la fécondation fait passer de n à 2n (2023 N : « Permet le passage de l'état haploïde à l'état diploïde »), et c'est la méiose qui termine la phase diploïde. **II-2 a** : « Seul les gamètes sont haploïdes (n) » (2020 R, sic), donc l'individu qui les produit est diploïde. **II-3 d** : la génération sporogène est diploïde (2023 N, II-3 b) et « produit des spores haploïdes par méiose » (2026 N) ; la génération haploïde, elle, produit des gamètes par mitose.)*
+
+### 2023 — session normale — Partie I, I-1, I-2, II-3 et II-4 *(SM-A)*
+Source: https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, page 1 sur 5
+Statut: vérifié — second lecteur, 2026-12-23 : source re-téléchargée indépendamment (empreinte SHA-256 identique) ; p. 1 lue sur l'image à 220 dpi : en-tête, consignes, questions, huit suggestions, points (1 + 1 + 2 pts pour les quatre données de II) : conformes. Rien à corriger.
+
+- Filière / épreuve : شعبة العلوم الرياضية مسلك العلوم الرياضية (أ) (خيار فرنسية) — SVT ; durée 2 h, coefficient 3
+- Session : الدورة العادية 2023 — المسالك الدولية
+- Code sujet : NS 36F · Barème : **3 pts** (1 + 1 + 0,5 + 0,5), sur les 5 points de la Partie I
+- Corrigé officiel : https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2023-normale-corrige.pdf, code NR 36F, page 1 sur 4
+- Non transcrit : II-1 (télophase I), II-2 (crossing-over), III (quantité d'ADN).
+
+**I. Répondez** sur votre feuille de production aux questions suivantes :
+
+**1. Définissez** : - Cycle de développement - Gamètes. **(1 pt)**
+
+**2. Citez** : **(1 pt)**
+- **a.** Deux rôles de la fécondation durant le cycle de développement d'une espèce.
+- **b.** Deux différences entre un cycle chromosomique haplophasique et un cycle chromosomique diplophasique.
+
+**II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** sur votre feuille de production les couples **(1,…), (2,…), (3,…), (4,…)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+**3. Le cycle chromosomique haplodiplophasique se caractérise par une génération :**
+- a. sporogène haploïde et une génération gamétogène diploïde ;
+- b. gamétogène haploïde et une génération sporogène diploïde ;
+- c. sporogène haploïde issue du développement du zygote ;
+- d. gamétogène diploïde issue du développement du zygote.
+
+**4. Lors du cycle de développement, les spores :**
+- a. haploïdes fusionnent pour donner des structures diploïdes ;
+- b. diploïdes fusionnent pour donner des structures diploïdes ;
+- c. haploïdes germent pour donner des structures haploïdes ;
+- d. diploïdes germent pour donner des structures haploïdes.
+
+#### Corrigé officiel — 2023 normale, Partie I (NR 36F, p. 1 sur 4)
+Statut: vérifié — second lecteur, 2026-12-23 : corrigé re-téléchargé indépendamment (empreinte SHA-256 identique) ; p. 1 lue sur l'image à 220 dpi : deux définitions, rôles, différences, points, « (0.25) » sans « pt » deux fois, couples (3 ; b) et (4 ; c) : conformes. Rien à corriger.
+
+**Question I — Barème : 2 pts**
+
+**1. Accepter toute définition correcte, à titre d'exemple :**
+- **Cycle de développement :** Ensemble d'évènements qui se succèdent au cours du développement de l'être vivant depuis la formation de l'œuf d'une génération jusqu'à la formation de l'œuf de la génération suivante ……… (0.5 pt)
+- **Gamètes :** cellules sexuelles haploïdes mâles ou femelles qui donnent un zygote diploïde après fusion lors de la reproduction sexuée ……… (0.5pt)
+
+**2. Accepter toute réponse correcte, à titre d'exemple :**
+
+**a. Deux rôles de la fécondation :**
+- Permet le passage de l'état haploïde à l'état diploïde ……… (0.25 pt)
+- Amplifie le brassage chromosomique ……… (0.25 pt)
+
+**b. Deux différences entre un cycle chromosomique haplophasique et un cycle chromosomique diplophasique.**
+- Dans le cycle diplophasique la méiose donne les gamètes alors qu'elle donne des spores dans les cycles haplophasiques ……… (0.25)
+- Dans le cycle diplophasique la fécondation suit immédiatement la méiose alors que dans les cycles haplophasiques la méiose suit immédiatement la fécondation ……… (0.25)
+
+**Question II — Barème : 2 pts** — « (0.5×4) » : (3 ; b) ; (4 ; c)
+
+*(Les deux « (0.25) » de la question 2-b sont imprimés sans « pt ». Remarque de lecture, non officielle : la définition des gamètes et les rôles de la fécondation touchent aussi la capacité 1.1.4 ; ils sont gardés ici parce que la première partage le point de la question 1 avec le cycle de développement et que les seconds sont demandés « durant le cycle de développement d'une espèce ».)*
+
+### 2021 — session rattrapage — Partie I, I *(SM-A)*
+Source: https://tawjih.pro/api/documents/file/bac-2021-sciences-mathematiques-a-option-francais-svt-rattrapage-sujet-tawjih-pro.pdf, page 1 sur 4 (l'exemplaire d'AlloSchool est tronqué)
+Statut: vérifié — second lecteur, 2026-12-23 : source re-téléchargée indépendamment (empreinte SHA-256 identique) ; p. 1 lue deux fois sur l'image, à 220 et à 300 dpi, p. 2 (question IV) à 200 dpi : en-tête, question, points, page : conformes. Rien à corriger. L'exemplaire d'AlloSchool, re-téléchargé aussi, ne s'ouvre pas.
+
+- Filière / épreuve : شعبة العلوم الرياضية (أ) (خيار فرنسية) — SVT ; durée 2 h, coefficient 3
+- Session : الدورة الاستدراكية 2021 — المسالك الدولية
+- Code sujet : RS 36F · Barème : **1 pt**, sur les 5 points de la Partie I
+- Corrigé officiel : https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2021-rattrapage-corrige.pdf, code RR 36F, page 1 sur 5
+- Non transcrit : II (QCM), III (dont la proposition b, sur la succession de la méiose et de la fécondation : rôle des deux phénomènes), IV (quantité d'ADN).
+
+**I- Définissez** les notions suivantes **:** Gamétophyte – Spore. **(1 pt)**
+
+#### Corrigé officiel — 2021 rattrapage, Partie I (RR 36F, p. 1 sur 5)
+Statut: vérifié — second lecteur, 2026-12-23 : corrigé re-téléchargé indépendamment (empreinte SHA-256 identique) ; p. 1 lue deux fois sur l'image, à 220 et à 300 dpi : les deux définitions de « Gamétophyte », celle de « Spore », points, barème : conformes. **Corrigé** : les deux points qui suivent le dernier « gamètes » touchent la note ; ce sont des points de conduite, pas une coquille de la définition.
+
+**Question I — Barème : 1 pt**
+
+**Accepter toute réponse correcte, à titre d'exemple :**
+- **Gamétophyte :**
+  \* végétal issu d'une spore destiné à produire les gamètes.
+  \* une génération du cycle de vie qui produit des gamètes..(0.5 pt)
+- **Spore :** Cellule généralement haploïde capable de se développer pour donner un individu qui produit des gamètes. ……… (0.5 pt)
+
+### 2021 — session normale — Partie I, II-4 *(SM-A)*
+Source: https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2021-normale-sujet.pdf, page 1 sur 5
+Statut: vérifié — second lecteur, 2026-12-23 : source re-téléchargée indépendamment (empreinte SHA-256 identique) ; p. 1 lue deux fois sur l'image, à 220 et à 300 dpi, p. 2 (question IV) à 200 dpi : consigne, question, quatre suggestions, points, page : conformes. Rien à corriger.
+
+- Filière / épreuve, session, code : ceux de l'exercice 1 de la même épreuve, plus haut (NS 36F) · Barème : **0,5 pt**, sur les 5 points de la Partie I
+- Corrigé officiel : https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2021-normale-corrige.pdf, code NR 36F, page 1 sur 4
+- Non transcrit : I (division réductionnelle, croisement-test), II-1 à II-3, III (méiose, fécondation, cellules somatiques), IV (phases de la méiose).
+
+**II – Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. Recopiez**, sur votre feuille de production, les couples ci-dessous et adressez à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+(1,…..) (2,…..) (3,…..) (4,…..)
+
+**4- Le cycle de développement diplophasique est caractérisé par :**
+- a- une phase à n chromosomes qui se limite aux gamètes ;
+- b- une phase à 2n chromosomes qui se limite à l'œuf ;
+- c- une méiose qui conduit à la formation des spores ;
+- d- une cellule œuf qui subit directement la méiose pour donner des gamètes.
+
+#### Corrigé officiel — 2021 normale, Partie I (NR 36F, p. 1 sur 4)
+Statut: vérifié — second lecteur, 2026-12-23 : corrigé re-téléchargé indépendamment (empreinte SHA-256 identique) ; p. 1 lue deux fois sur l'image, à 220 et à 300 dpi : couple ( 4 ; a ), « (0.5pt x 4) », 2 pts : conformes. **Corrigé** : la colonne des points s'appelle « Note » dans ce corrigé, et non « Barème ».
+
+**Question II — Note : 2 pts** — « (0.5pt x 4) » : ( 4 ; a )
+
+### 2020 — session rattrapage — Partie I, I-2 et II-4 *(SM-A)*
+Source: https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2020-rattrapage-sujet.pdf, page 1 sur 4
+Statut: vérifié — second lecteur, 2026-12-23 : source re-téléchargée indépendamment (empreinte SHA-256 identique) ; p. 1 lue sur l'image à 220 dpi : en-tête, consignes, questions, quatre suggestions, points : conformes. Rien à corriger.
+
+- Filière / épreuve : شعبة العلوم الرياضية (أ) (خيار فرنسية) — SVT ; durée « 2 » (sans unité), coefficient 3
+- Session : الدورة الاستدراكية 2020 — المسالك الدولية
+- Code sujet : RS 36F · Barème : **1,5 pt** (1 + 0,5), sur les 5 points de la Partie I
+- Corrigé officiel : https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2020-rattrapage-corrige.pdf, code RR 36F, page 1 sur 3
+- Non transcrit : I-1 (cellule diploïde, crossing-over), II-1 (ce qu'assure l'alternance de la méiose et de la fécondation : rôle des deux phénomènes), II-2, II-3, III.
+
+**I - Répondez**, sur votre feuille de rédaction, aux questions suivantes :
+
+**2- Citez** deux caractéristiques d'un cycle chromosomique diplophasique. **(1 pt)**
+
+**II –** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez**, sur votre feuille de rédaction, les couples ci-dessous et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+(1,…..) (2,…..) (3,…..) (4,…..)
+
+**4- Dans un cycle de développement haplophasique:**
+- a- le gamétophyte est diploïde et donne des gamètes à n chromosomes ;
+- b- le gamétophyte est haploïde et donne des gamètes à n chromosomes ;
+- c- le sporophyte est diploïde et donne des gamètes à n chromosomes ;
+- d- le sporophyte est haploïde et donne des gamètes à n chromosomes.
+
+#### Corrigé officiel — 2020 rattrapage, Partie I (RR 36F, p. 1 sur 3)
+Statut: vérifié — second lecteur, 2026-12-23 : corrigé re-téléchargé indépendamment (empreinte SHA-256 identique) ; p. 1 lue sur l'image à 220 dpi : deux caractéristiques, sic « Seul les gamètes », points, NB, couple (4 ; b) : conformes. **Corrigé** : la colonne « Barème » porte « 2pts » pour toute la question I ; le « 1 pt » de I-2 vient du sujet.
+
+**Question I — Barème : 2pts** (I-1 et I-2 ensemble ; 1 pt pour I-2, d'après le sujet)
+
+**2- Deux caractéristiques d'un cycle chromosomique diplophasique :**
+- Seul les gamètes sont haploïdes (n) ……… (**0.5pt**) *(« Seul les gamètes » : sic.)*
+- La fécondation suit immédiatement la méiose. ……… (**0.5pt**)
+
+**NB** : accepter d'autres caractéristiques d'un cycle diplophasique.
+
+**Question II — Barème : 2 pts** — « (0.5pt x 4) » : (4 ; b)
+
+### La justification du type, telle que les corrigés l'impriment
+Statut: vérifié — second lecteur, 2026-12-23 : sujet et corrigé 2017 N re-téléchargés indépendamment (empreintes SHA-256 identiques) ; sujet p. 1 et 3, corrigé p. 1 lus sur l'image à 220 dpi, la phrase de justification à 600 dpi : question, points (1.75pts ; 0.25 + 0.25), sic « meïose », pages : conformes. Tableau comparé aux blocs ci-dessus : conforme. L'absence de justification et de demande de justification a été contrôlée dans les quatorze autres sujets et corrigés d'exercice en français (image ou couche texte). **Précisé** : les mots en gras de la question 2, et la question 3, qui demande la figure à part.
+
+**Un seul corrigé en français justifie le type du cycle d'un organisme : 2017 normale** (le triton). C'est aussi le seul sujet en français dont la question le demande.
+
+- Question : Partie II, exercice 1, partie I, question 2. Source: https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2017-normale-sujet.pdf, code NS 36F, page 3 sur 5 : « **2- Décrivez** l'évolution de la quantité d'ADN et l'aspect des chromosomes avant, au cours et après la fécondation, puis **déduisez, en justifiant votre réponse,** le type du cycle chromosomique de cet animal. **(1.75pts)** ». La figure est demandée à part, à la question suivante : « **3- Réalisez** le cycle chromosomique du Triton. **(0.5 pt)** »
+- Corrigé : https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2017-normale-corrige.pdf, code NR 36F, **page 1 sur 4** :
+
+**Déduction** : Le cycle chromosomique du Triton : Cycle diplophasique ……… (0.25 pt)
+**Justification** : La phase haploïde est limitée aux gamètes. La fécondation a lieu juste après la meïose ……… (0.25 pt) *(« meïose » : sic.)*
+
+**En Partie I**, les corrigés ne justifient pas le type d'un organisme, mais donnent ce qui caractérise chaque type :
+
+| Type | Phrase imprimée | Où |
+|---|---|---|
+| diplophasique | « Seul les gamètes sont haploïdes (n) » (sic) ; « La fécondation suit immédiatement la méiose. » | 2020 R, I-2, corrigé p. 1 sur 3 |
+| diplophasique | « une phase à n chromosomes qui se limite aux gamètes » | 2021 N, II-4, suggestion a du sujet (p. 1 sur 5), retenue par le corrigé p. 1 sur 4 |
+| diplophasique et haplophasique | « Dans le cycle diplophasique la méiose donne les gamètes alors qu'elle donne des spores dans les cycles haplophasiques » ; « Dans le cycle diplophasique la fécondation suit immédiatement la méiose alors que dans les cycles haplophasiques la méiose suit immédiatement la fécondation » | 2023 N, I-2-b, corrigé p. 1 sur 4 |
+| haplodiplophasique | « gamétogène haploïde et une génération sporogène diploïde » | 2023 N, II-3, suggestion b du sujet (p. 1 sur 5), retenue par le corrigé p. 1 sur 4 |
+
+**Aucune justification du type n'est imprimée** dans les quatorze autres corrigés d'exercice en français. En particulier **2018 rattrapage** (l'Homme, RR36F, p. 1 sur 3) ne porte que la figure, « Réalisation d'un cycle chromosomique correct ……… (1 pt) », et « Cycle diplophasique ……… (0.25 pt) ». De même : 2016 N, 2016 R, 2018 N, 2019 N, 2019 R, 2021 N, 2021 R, 2022 N, 2022 R, 2023 R, 2025 N, 2025 R (version adaptée), 2026 N.
+
+---
+
 ## Synthèse : ce qui revient d'un sujet à l'autre
 
 Établie sur les six exercices transcrits ci-dessus et sur une **lecture rapide** des autres sessions SM-A
@@ -422,7 +633,10 @@ Cycle chromosomique de l'escargot « *Helix pomatia* »: ……… (0.75 pt)
    - la génération ou le rôle : sporogène ou gamétogène, sporophyte ou gamétophyte (2026 N, 2025 N, 2022 R, 2021 N) ;
    - le lieu de la méiose et de la fécondation (2021 N ; aussi 2016 N, 2019 N, 2019 R) ;
    - le cycle de développement à schématiser avec les lettres du document (2025 N ; aussi 2017 N, 2019 R).
-2. **La question finale**, presque mot pour mot la même partout : « Réalisez » (2021 N : « Représentez schématiquement ») « le cycle chromosomique » « et déduisez son type » (2018 N, 2018 R, 2022 R : « et déterminez son type »).
+2. **La question finale** demande deux choses en une phrase, la figure puis le type (formulations relues sur l'image le 2026-12-23) :
+   - la figure : « Réalisez le cycle chromosomique » le plus souvent ; « Représentez schématiquement le cycle chromosomique » en 2016 N, 2016 R et 2021 N ;
+   - le type : « déterminez son type » en 2018 N, 2018 R, 2019 N, 2019 R et 2022 R (« déterminez le type de ce cycle » en 2016 N et 2016 R) ; « déduisez son type » en 2021 N, 2021 R, 2022 N, 2023 R, 2025 N et 2026 N ;
+   - deux exceptions : **2017 N** sépare les deux, le type avec sa justification à la fin de la question 2, puis la figure à la question 3 (« Réalisez le cycle chromosomique du Triton. ») ; **2025 R (version adaptée)** fait choisir la figure parmi trois schémas, puis compléter « Le type de ce cycle chromosomique est : ».
 
 ### Ce que le corrigé paie à la question finale
 
@@ -463,7 +677,7 @@ Les trois figures sont imprimées côte à côte, comme choix d'un QCM, dans la 
 - **Cellules** : « spores », « gamètes », « gamètes mâles », « gamètes femelles », « zygote » ; « œuf » et « cellule œuf » aussi (2016 R, 2017 N, 2018 N).
 - **Types** : « haplodiplophasique », « diplophasique », « haplophasique ». Une seule graphie différente : « haplo -diplophasique » (2016 N).
 - **Formules** : écrites avec leur nombre, « 2n = 24 », « n = 12 » (2022 R), « 2n=16 », « n=8 » (2026 N) ; avec les gonosomes quand l'espèce en a, « n= 19= 18A + X ou n= 19= 18A + Y » (2021 R).
-- **Définitions officielles** : « Gamétophyte : * végétal issu d'une spore destiné à produire les gamètes. * une génération du cycle de vie qui produit des gamètes.. » ; « Spore : Cellule généralement haploïde capable de se développer pour donner un individu qui produit des gamètes. » (2021 R) ; « Cycle de développement : Ensemble d'évènements qui se succèdent au cours du développement de l'être vivant depuis la formation de l'œuf d'une génération jusqu'à la formation de l'œuf de la génération suivante » (2023 N).
+- **Définitions officielles** : « Gamétophyte : * végétal issu d'une spore destiné à produire les gamètes. * une génération du cycle de vie qui produit des gamètes. » ; « Spore : Cellule généralement haploïde capable de se développer pour donner un individu qui produit des gamètes. » (2021 R) ; « Cycle de développement : Ensemble d'évènements qui se succèdent au cours du développement de l'être vivant depuis la formation de l'œuf d'une génération jusqu'à la formation de l'œuf de la génération suivante » (2023 N).
 
 ### Points à surveiller (remarques non officielles)
 
@@ -477,6 +691,8 @@ Les trois figures sont imprimées côte à côte, comme choix d'un QCM, dans la 
 
 Tous les sujets et corrigés SM-A trouvés ont été ouverts le 2026-12-23. **Lecture complète** : les six en gras.
 Les autres : lecture rapide, pour le type et les points ; à relire sur l'image avant d'en faire un exercice.
+Les cases des sessions en français (2016 à 2026 : organisme, type, points) ont été relues sur l'image le 2026-12-23 ;
+celles des sessions en arabe, non.
 « Points » : les questions sur le cycle, sur le total de l'exercice. Le type est celui du corrigé officiel.
 
 | Session | Où | Organisme | Type (corrigé) | Points |
@@ -495,7 +711,7 @@ Les autres : lecture rapide, pour le type et les points ; à relire sur l'image 
 | 2014 R (arabe) | Ex. 2-I | rongeur (فأر), 2n = 40 | diplophasique | 2,25 / 10 |
 | 2015 N, 2015 R (arabe) | — | pas de cycle | — | — |
 | 2016 N | Ex. 1-I | sélaginelle | « cycle haplo -diplophasique » | 2,25 / 6 |
-| 2016 R | Ex. 1-I | *Fucus serratus*, algue brune | diplophasique | 2,25 / 5 |
+| 2016 R | Ex. 1-I | *Fucus serratus*, algue marine (« de couleur verte lumineuse ou brun foncé » ; algue brune, précision non officielle) | diplophasique | 2,25 / 5 |
 | 2017 N | Ex. 1-I | triton, « Tritinus vulgaris » (sic) | diplophasique | 2,5 / 7,5 |
 | 2017 R | — | pas de cycle (Partie I : rôles de la fécondation, 0,5) | — | — |
 | **2018 N** | Ex. 1-I | *Venturia inaequalis*, champignon de la tavelure | haplophasique | **2 / 5** |
@@ -517,7 +733,7 @@ Les autres : lecture rapide, pour le type et les points ; à relire sur l'image 
 | 2026 R | Partie I, QCM II-1 à II-3 | aucun : phases, diplophasique, haplodiplophasique | corrigé absent | 1,5 / 5 |
 
 **Le compte, sur les 22 sessions en français (2016 à 2026)** : 15 ont un exercice de cycle en Partie II, 7 haplodiplophasiques,
-7 diplophasiques, 1 haplophasique ; 3 autres interrogent les cycles en Partie I seulement (2020 R, 2023 N, 2026 R) ; 4
+7 diplophasiques, 1 haplophasique ; 3 autres interrogent les cycles en Partie I seulement (2020 R, 2023 N, 2026 R), et 2021 N et 2021 R le font en plus de leur exercice ; 4
 n'en ont pas (2017 R, 2020 N, 2024 N, 2024 R). L'haplophasique domine en revanche les sujets arabes de 2010 à 2013.
 
 ### Où sont les fichiers
@@ -531,7 +747,7 @@ n'en ont pas (2017 R, 2020 N, 2024 N, 2024 R). L'haplophasique domine en revanch
 ### Ce qui n'a pas pu être lu
 
 - **2026 normale** : la page 1 du sujet (en-tête) manque dans le PDF ; elle ne porte aucune question sur le cycle d'après la pagination, mais son contenu n'est pas confirmé [NC].
-- **2026 rattrapage** : corrigé absent [NT]. Réponses déduites, non officielles : II-1 a, II-2 a, II-3 d.
+- **2026 rattrapage** : corrigé absent [NT]. Cherché de nouveau par le second lecteur, sans succès. Réponses déduites, non officielles : II-1 a, II-2 a, II-3 d.
 - **2025 rattrapage** : épreuve ordinaire RS 36F introuvable [NT] ; seule la version adaptée a été lue. Rien ne garantit que ses points soient ceux de l'épreuve ordinaire.
 - **2009 normale** : sujet et corrigé introuvables [NT].
 - **2018 normale** : dans le sujet comme dans le corrigé, l'image du dessin masque ses propres légendes à l'affichage. Elles ont été retrouvées dans le fichier (voir les lignes `Statut` de cet exercice) ; les deux copies ouvertes (AlloSchool, moutamadris.ma) ont ce défaut, un exemplaire net reste à trouver [NT]. Le sujet 2018 rattrapage (l'Homme) a le même défaut.
