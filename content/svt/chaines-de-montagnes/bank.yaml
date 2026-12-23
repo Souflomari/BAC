@@ -1156,3 +1156,225 @@ entries:
           **Pour ne plus confondre 1 et 2 :** demande-toi **quel terrain** tu vois au bout de la flèche. Allochtone : klippe. Autochtone : fenêtre.
 
           **L'oubli fréquent :** le nom de la structure. On nomme les trois numéros et on oublie la nappe : elle vaut autant que chacun d'eux.
+
+  # 2016 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2016-normale-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2016-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      **L'usage de la calculatrice non programable est autorisé**
+    examen_seul: true
+    source:
+      year: 2016
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2016 session normale, filière SVT, code NS 32F, pages 1 et 2 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2016-normale-sujet.pdf)
+        ; corrigé NR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : I 2 (0,5 x 4) + II 1 (0,5 + 0,5) + III 1
+        (0,25 x 4) + IV 1 (0,25 x 4) = 5. Le tableau du I et celui du III sont servis proposition par proposition.
+        Coquille gardée : « programable ».
+    questions:
+      - id: I-1
+        points: 0.5
+        stem: |-
+          **I.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte.
+
+          **Recopiez** les couples (1,…. ) ; (2,… ) ; (3,…) ; (4,…) et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. (2pts)
+
+          **1 – Dans les zones de subduction, le magma andésitique se forme à partir de la fusion de:**
+
+          **a-** La péridotite anhydre (non hydratée) du manteau supérieur de la plaque chevauchante ;
+
+          **b-** La péridotite hydratée du manteau supérieur de la plaque chevauchante ;
+
+          **c-** La péridotite hydratée de la lithosphère subduite (enfouie) ;
+
+          **d-** La péridotite anhydre (non hydratée) de la lithosphère subduite.
+        corrige_officiel: |-
+          (1,b) **0,5**
+        reasoning: |-
+          Deux choses à trouver : **quelle** péridotite, et **où**.
+
+          **Hydratée ou non ?** Sans eau, la péridotite ne fond pas à cette profondeur : il n'y fait pas assez chaud. L'eau abaisse sa température de fusion. C'est donc la péridotite **hydratée** qui fond. Barre a et d.
+
+          **Dans quelle plaque ?** L'eau vient de la plaque qui plonge. Elle la perd, et l'eau **monte** dans le manteau juste au-dessus : celui de la plaque **chevauchante**. C'est lui qui fond.
+
+          Réponse **b**.
+
+          **Le piège :** la réponse c. La plaque enfouie **donne** l'eau, mais ce n'est pas elle qui fond : elle est restée froide.
+      - id: I-2
+        points: 0.5
+        stem: |-
+          **2 – Le métamorphisme qui caractérise les zones de subduction résulte d'une:**
+
+          **a-** Haute pression et d'une haute température ;
+
+          **b-** Haute pression et d'une basse température ;
+
+          **c-** Basse pression et d'une haute température ;
+
+          **d-** Basse pression et d'une basse température.
+        corrige_officiel: |-
+          (2,b) **0,5**
+        reasoning: |-
+          La plaque océanique plonge **vite**.
+
+          - Elle s'enfonce : le poids au-dessus augmente. La **pression** devient haute.
+          - Elle est froide, et une roche se réchauffe très lentement. La **température** reste basse.
+
+          Réponse **b**.
+
+          **Le piège :** la réponse a. C'est le métamorphisme de la **collision** : là, les roches ont le temps de chauffer.
+      - id: I-3
+        points: 0.5
+        stem: |-
+          **3- La formation des chaînes d'obduction est le résultat:**
+
+          **a-** Du déplacement d'une lithosphère continentale au dessus d'une lithosphère océanique ;
+
+          **b-** Du déplacement d'une lithosphère océanique au dessus d'une lithosphère continentale ;
+
+          **c-** De l'enfouissement d'une lithosphère océanique sous une lithosphère océanique ;
+
+          **d-** De l'enfouissement d'une lithosphère océanique sous une lithosphère continentale.
+        corrige_officiel: |-
+          (3,b) **0,5**
+        reasoning: |-
+          **Obduction** : la lithosphère océanique passe **au-dessus** du continent. C'est pour cela qu'on trouve, dans certaines montagnes, des morceaux d'ancien océan : les **ophiolites**. Réponse **b**.
+
+          **Le piège :** la réponse d. Là, l'océan passe **dessous** : c'est une **subduction**.
+
+          **Pour t'en souvenir :** **sub**duction, dessous (comme un **sub**marin). **Ob**duction, c'est l'inverse.
+      - id: I-4
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **4- L'anatexie accompagnée de la formation de la migmatite est un phénomène qui :**
+
+          **a-** Aboutit à la formation d'un magma granitique ;
+
+          **b-** Aboutit à la fusion partielle de la péridotite ;
+
+          **c-** Aboutit à la formation de roches métamorphiques ;
+
+          **d-** Résulte d'une augmentation de la pression et de la température lors de la subduction.
+        corrige_officiel: |-
+          (4,a) **0,5**
+        reasoning: |-
+          **Anatexie** veut dire **fusion partielle** de roches de la croûte continentale, comme le gneiss. Ce qui fond donne un **magma granitique**. Réponse **a**.
+
+          **Barre les autres :**
+
+          - **b** : la péridotite est une roche du **manteau**. L'anatexie fait fondre la croûte.
+          - **c** : une roche métamorphique se forme à l'état **solide**. Ici, une partie fond.
+          - **d** : l'anatexie se produit dans une **collision**, pas dans une subduction.
+
+          **Le piège :** la réponse d, parce que le début est juste. Lis chaque phrase jusqu'au **dernier mot**.
+      - id: II-a
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **II. a. Citez** deux types de déformations tectoniques caractéristiques des zones de convergence entre les plaques. (0, 5pt)
+        corrige_officiel: |-
+          **a- Deux types de déformations tectoniques caractéristiques des zones de convergence parmi:** Les failles inverses – les plis – les nappes de charriage – les chevauchements **0,5**
+        reasoning: |-
+          **Convergence** : deux plaques se rapprochent. Les roches sont **serrées**. Elles ont deux façons de réagir :
+
+          - elles se **plient** : ce sont les **plis** ;
+          - elles **cassent**, et un bloc monte sur l'autre : ce sont les **failles inverses**.
+
+          Si le bloc glisse très loin, on parle de **chevauchement**, puis de **nappe de charriage**.
+
+          **Ce qu'on écrit :** « les plis et les failles inverses ». Deux suffisent.
+
+          **Le piège :** écrire « faille » tout court, ou « faille normale ». La faille normale apparaît quand on **étire** : c'est l'inverse de la convergence.
+      - id: II-b
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **b. Définissez** la notion de métamorphisme. (0,5pt)
+        corrige_officiel: |-
+          **b- Définition correcte de la notion de métamorphisme** : des modifications structurales et minéralogiques des roches préexistantes, à l'état solide, sous l'effet de la variation de la pression et la température **0,5**
+        reasoning: |-
+          Une bonne définition répond à quatre questions :
+
+          - **Quoi ?** des transformations de la **structure** et des **minéraux** ;
+          - **De quoi ?** d'une roche qui existait **déjà** ;
+          - **Comment ?** à l'**état solide** ;
+          - **Pourquoi ?** parce que la **pression** et la **température** ont changé.
+
+          **Ce qu'on écrit :** « Le métamorphisme est l'ensemble des transformations de structure et de minéraux que subit une roche préexistante, à l'état solide, quand la pression et la température varient. »
+
+          **L'oubli fréquent :** « à l'état solide ». C'est ce qui sépare le métamorphisme de la fusion : si la roche fond, on parle de magma.
+      - id: III-a
+        points: 0.25
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **III. Recopiez** la lettre qui correspond à chaque proposition parmi les propositions suivantes, et **écrivez** devant chacune d'elles « vrai » ou « faux ». (1pt)
+
+          **a** — L'auréole de métamorphisme est formée de roches qui résultent d'un métamorphisme régional.
+        corrige_officiel: |-
+          a : faux **0,25**
+        reasoning: |-
+          **Faux.** L'auréole, c'est l'anneau de roches **cuites** autour d'un granite intrusif. Seules les roches proches du magma sont touchées : c'est un métamorphisme **de contact**.
+
+          **Régional**, au contraire, veut dire « sur une grande région ». C'est le cas dans une chaîne de montagnes.
+
+          **Pour t'en souvenir :** une auréole est petite et fait le tour de quelque chose. Elle ne peut pas être régionale.
+      - id: III-b
+        points: 0.25
+        stem: |-
+          **b** — Les nappes de charriage résultent d'un déplacement de formations rocheuses sur de longues distances, sous l'effet de forces compressives.
+        corrige_officiel: |-
+          b : vrai **0,25**
+        reasoning: |-
+          **Vrai.** Des forces **compressives**, ce sont des forces qui serrent. Un grand paquet de roches casse, monte sur ses voisines, et glisse sur des kilomètres. On l'appelle une **nappe de charriage** : « charrier » veut dire « transporter ».
+      - id: III-c
+        points: 0.25
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **c** — Les plis et les failles inverses sont des déformations tectoniques caractéristiques des zones d'affrontement entre les plaques lithosphériques.
+        corrige_officiel: |-
+          c : vrai **0,25**
+        reasoning: |-
+          **Vrai.** « Affrontement » veut dire que les plaques se poussent l'une contre l'autre. Les roches sont serrées : elles se plient et elles se cassent en failles inverses.
+
+          **À voir :** c'est la réponse de la question II-a, écrite dans l'énoncé. Relis toujours toute la partie I avant de répondre.
+      - id: III-d
+        points: 0.25
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **d** — La schistosité est une structure caractéristique des roches métamorphiques qui apparait dans les conditions extrêmes du métamorphisme.
+        corrige_officiel: |-
+          d : faux **0,25**
+        reasoning: |-
+          **Faux.** La schistosité, c'est le débit de la roche en **feuillets** fins, comme l'ardoise. Elle apparaît **tôt**, quand la pression et la température sont encore modérées.
+
+          Si les conditions deviennent plus fortes, les minéraux se séparent en lits clairs et sombres : c'est la **foliation**, celle du gneiss.
+
+          **L'ordre à retenir :** schistosité (schiste), puis foliation (gneiss), puis début de fusion (migmatite).
+
+          **Le piège :** le début de la phrase est vrai. C'est le mot « **extrêmes** » qui la rend fausse.
+      - id: IV
+        stem: |-
+          **IV.** La figure ci-contre représente un schéma simplifié de la subduction, **recopiez** le numéro de chaque élément et **donnez** le nom qui lui correspond. (1pt)
+
+          [[figure:2016-n-x0-document]]
+        corrige_officiel: |-
+          1:lithosphère continentale ; 2:lithosphère océanique; 3:fosse océanique; 4 : volcanisme andésitique. **0,25×4**
+        reasoning: |-
+          **Commence par la plaque qui plonge.** C'est toujours l'océanique, parce qu'elle est plus dense.
+
+          - **2** : la plaque mince qui s'enfonce : la **lithosphère océanique**.
+          - **1** : la plaque épaisse qui reste au-dessus : la **lithosphère continentale**.
+          - **3** : le creux, au fond de l'océan, là où la plaque commence à plonger : la **fosse océanique**.
+          - **4** : le magma monte et sort en surface : le **volcanisme andésitique**.
+
+          **Le piège :** écrire « croûte » au lieu de « lithosphère ». Regarde les accolades 1 et 2 : elles prennent **deux** couches, la croûte **et** le haut du manteau. Ensemble, c'est la lithosphère.
+
+          **L'oubli fréquent :** le mot « **andésitique** ». « Volcan » tout seul ne dit pas quel volcanisme.

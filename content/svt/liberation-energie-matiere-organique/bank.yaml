@@ -3340,3 +3340,153 @@ entries:
           **L'oubli fréquent :** un des trois rôles, souvent les mitochondries, parce qu'elles sont loin dans l'exercice. Compte : trois données, trois rôles.
 
           **Le piège :** écrire que l'apéline fournit l'énergie. Elle n'est pas un carburant. C'est une hormone : elle donne un **ordre** aux cellules.
+
+  # 2016 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2016-normale-filiere-svt.md.
+  - id: bk-2016-n-x1
+    title: "Les ions calcium et la contraction musculaire"
+    source:
+      year: 2016
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2016 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2016-normale-sujet.pdf)
+        ; corrigé NR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : 0,75 + 0,75 + 0,5 + 1 = 3. Le document 1, une
+        seule planche sur le sujet, est donné en deux figures. Le document 3 est un tableau, rendu en texte. Le corrigé de
+        la question 1 inverse les deux compartiments du lot 2 : voir la note.
+    note_maison: |-
+      **Le corrigé officiel de la question 1 contient une inversion.** Pour le deuxième lot, il écrit : « faible radioactivité au niveau du sarcoplasme en comparaison avec le réticulum sarcoplasmique ».
+
+      La figure b montre le **contraire** : presque toutes les étoiles sont dans le **sarcoplasme**, et il en reste peu dans le réticulum.
+
+      La déduction du corrigé, elle, est juste : les ions Ca²⁺ passent du réticulum **vers** le sarcoplasme. Elle ne tient que si le sarcoplasme du lot 2 est le plus radioactif.
+
+      **Sur ta copie :** lot 2, **forte** radioactivité dans le sarcoplasme, **faible** dans le réticulum.
+    intro: |-
+      **Raisonnement scientifique et communication écrite et graphique (15 pts)**
+
+      On cherche à étudier quelques aspects du mécanisme de la contraction musculaire et à montrer le rôle des ions Ca²⁺ dans ce mécanisme. Dans ce cadre on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/muscle
+        stem: |-
+          - **Donnée 1 :** Des fibres musculaires striées sont isolées et cultivées dans un milieu physiologique contenant des ions calcium radioactifs (⁴⁵Ca²⁺) puis elles sont réparties en deux lots 1 et 2. Les fibres du lot 1 sont fixées en état de relâchement alors que les fibres du lot 2 sont fixées en état de contraction. Par autoradiographie, on détecte la localisation de la radioactivité au niveau des fibres de chaque lot. Les figures du document 1 présentent des schémas explicatifs des résultats de cette détection (la figure a pour les fibres du lot 1, la figure b pour les fibres du lot 2).
+
+          [[figure:2016-n-x1-document-1a]]
+
+          [[figure:2016-n-x1-document-1b]]
+
+          **1. Comparez** la répartition de la radioactivité dans les fibres des lots 1 et 2, puis **dégagez** le sens de déplacement des ions calcium lorsque la fibre musculaire passe de l'état de relâchement à l'état de contraction. (0,75pt)
+        corrige_officiel: |-
+          **Comparaison**
+
+          - Pour le premier lot : forte radioactivité (Ca²⁺) au niveau du réticulum sarcoplasmique en comparaison avec le sarcoplasme **0,25**
+          - Pour le deuxième lot : faible radioactivité (Ca²⁺) au niveau du sarcoplasme en comparaison avec le réticulum sarcoplasmique **0,25**
+
+          **Déduction:** lors du passage de l'état de relâchement à l'état de contraction, les ions Ca²⁺ passent du réticulum sarcoplasmique vers le sarcoplasme **0,25**
+        reasoning: |-
+          **Que montre une étoile ?** Un point de radioactivité. Or c'est le calcium qui est radioactif. Donc : là où il y a beaucoup d'étoiles, il y a beaucoup d'ions Ca²⁺.
+
+          **Regarde deux endroits, dans chaque figure.** Le lot 1 est relâché, le lot 2 est contracté.
+
+          | | Réticulum | Sarcoplasme |
+          |---|:-:|:-:|
+          | **Lot 1** | beaucoup | très peu |
+          | **Lot 2** | peu | beaucoup |
+
+          **Déduis le trajet.** Au repos, le calcium est **rangé** dans le réticulum. Pendant la contraction, il est **dehors**, autour des filaments. Il est donc passé du **réticulum vers le sarcoplasme**.
+
+          **Attention, le corrigé se trompe ici :** pour le lot 2, il écrit une faible radioactivité dans le sarcoplasme. C'est l'inverse de la figure b. Fie-toi au document.
+
+          **L'oubli fréquent :** le **sens**. « Le calcium se déplace » ne suffit pas : écris « de… vers… ».
+      - id: "2"
+        revoir: pilote/muscle
+        stem: |-
+          - **Donnée 2:** L'étude biochimique et l'observation électronographique des myofilaments d'actine et de myosine, dans des fibres musculaires en présence et en absence d'ions Ca²⁺, ont permis de construire le modèle explicatif présenté dans le document 2.
+
+          [[figure:2016-n-x1-document-2]]
+
+          **2.** En vous basant sur les résultats présentés dans le document 2, **montrez** comment interviennent les ions Ca²⁺ dans la contraction de la fibre musculaire. (0,75 pt)
+        corrige_officiel: |-
+          **Mécanisme de l'intervention des ions Ca²⁺ dans la contraction de la fibre musculaire:**
+
+          - fixation des ions Ca²⁺ sur la troponine → libération des sites de fixation des têtes de myosines sur l'actine suite au déplacement de la tropomyosine → formation du complexe actomyosine **0,25×3**
+        reasoning: |-
+          Le document montre deux moments. Cherche ce qui a **changé** entre le haut et le bas.
+
+          **En haut, sans calcium.** La **tropomyosine** est comme un cordon posé sur la place où la myosine doit s'accrocher. Le site est **masqué** : la tête de myosine ne touche pas l'actine.
+
+          **En bas, avec calcium.** Suis les étapes :
+
+          1. l'ion Ca²⁺ se fixe sur la **troponine** ;
+          2. la troponine fait bouger la **tropomyosine**, et le site est **libéré** ;
+          3. la tête de myosine s'accroche à l'actine : c'est le **complexe actomyosine**.
+
+          **Ce qu'on écrit :** ces trois étapes, dans l'ordre, avec des flèches. Il y a 0,25 point pour chacune.
+
+          **Le piège :** écrire que le calcium se fixe sur l'actine ou sur la myosine. Regarde le point qui le représente : il touche la **troponine**.
+
+          **Pour ne plus confondre :** la tropo**myosine** est le long cordon ; la tropo**nine** est le petit bouton qui le commande.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          - **Donnée 3:** Pour extraire l'énergie nécessaire à sa contraction, la fibre musculaire hydrolyse de grandes quantités d'ATP. Afin de déterminer certaines conditions nécessaires à l'hydrolyse de ces molécules, on présente les données expérimentales du document 3.
+
+          **Document 3 — Composition des milieux**
+
+          | Milieux | Début de l'expérience | Fin de l'expérience |
+          |:-:|:-:|:-:|
+          | **Milieu 1** | Filaments de myosine + filaments d'actine + ATP + Ca²⁺ | Complexes actomyosine + Ca²⁺ + une grande quantité d'ADP et de Pi |
+          | **Milieu 2** | Filaments d'actine + ATP + Ca²⁺ | Filaments d'actine + ATP + Ca²⁺ |
+          | **Milieu 3** | Filaments de myosine + ATP + Ca²⁺ | Filaments de myosine + ATP + Ca²⁺ + une faible quantité d'ADP et de Pi |
+
+          **3. En exploitant** les données du document 3, **expliquez** la différence d'hydrolyse de l'ATP observée dans les différents milieux. (0.5 pt)
+        corrige_officiel: |-
+          **Explication :**
+
+          - L'hydrolyse de grandes quantités d'ATP dans le milieu 1 s'explique par la formation du complexe actomyosine.
+          - L'hydrolyse de faibles quantités d'ATP dans le milieu 3 s'explique par l'absence du complexe actomyosine car ce milieu ne contient que la myosine **0,5**
+        reasoning: |-
+          **Comment voir que l'ATP est hydrolysé ?** Cherche **ADP + Pi** à la fin : c'est ce qui reste quand l'ATP est coupé.
+
+          | Milieu | Ce qu'il contient | ATP hydrolysé |
+          |:-:|---|---|
+          | **1** | actine **et** myosine | beaucoup |
+          | **2** | actine seule | pas du tout |
+          | **3** | myosine seule | un peu |
+
+          **Compare deux à deux.**
+
+          - **2 et 3** : avec la myosine seule, il se passe quelque chose. Avec l'actine seule, rien. C'est donc la **myosine** qui coupe l'ATP.
+          - **1 et 3** : quand on ajoute l'actine, l'hydrolyse devient forte. Les deux forment le **complexe actomyosine**, et c'est lui qui rend la myosine efficace.
+
+          **Ce qu'on écrit :** « La tête de myosine hydrolyse l'ATP, mais l'hydrolyse n'est importante que si la myosine est liée à l'actine, dans le complexe actomyosine. »
+
+          **L'oubli fréquent :** le milieu 2. Le corrigé n'en parle pas, mais dis-le : pas d'hydrolyse, parce qu'il n'y a pas de myosine.
+      - id: "4"
+        revoir: pilote/muscle
+        stem: |-
+          **4. En vous basant** sur les données précédentes et sur vos connaissances, **résumez** l'enchainement des événements conduisant à la contraction du muscle suite à une excitation. (1 pt)
+        corrige_officiel: |-
+          **La succession des événements depuis l'excitation à la contraction musculaire :**
+
+          - suite à l'excitation du muscle, les ions Ca²⁺ sont libérés à partir du réticulum sarcoplasmique;
+          - libération des sites de fixation des têtes de myosines;
+          - formation des complexes actomyosine;
+          - rotation des têtes de myosines aboutissant au glissement des filaments d'actine entre les filaments de myosine ce qui entraine la contraction musculaire **0,25×4**
+        reasoning: |-
+          Tu as déjà presque tout. Mets les réponses 1, 2 et 3 bout à bout.
+
+          1. **Le calcium sort** (question 1). L'excitation arrive, le réticulum libère les ions Ca²⁺ dans le sarcoplasme.
+          2. **Le site se libère** (question 2). Le Ca²⁺ se fixe sur la troponine, la tropomyosine bouge.
+          3. **Les filaments s'accrochent** (question 2). Les têtes de myosine se lient à l'actine : complexe actomyosine.
+          4. **Les têtes pivotent.** L'ATP hydrolysé (question 3) donne l'énergie. L'actine **glisse** entre les filaments de myosine : le sarcomère raccourcit, le muscle se contracte.
+
+          **Le piège :** écrire que les filaments raccourcissent. Ils gardent leur longueur. Ils **glissent** les uns entre les autres, et c'est le **sarcomère** qui raccourcit.
+
+          **L'oubli fréquent :** l'étape 4. Elle vient de tes connaissances, pas des documents, et elle vaut 0,25 point.
