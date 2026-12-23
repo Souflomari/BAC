@@ -29,13 +29,13 @@
 > **Où le corrigé officiel se trompe** (transcrit tel quel ; dit dans `note_maison` et `reasoning`) :
 > - exercice 1, question 2 : « moins de 10 UA » à 90 min ; la courbe donne 14 ;
 > - exercice 2, question 4.a : II₁, malade, est noté X_N Y ; il est X_n Y. « Ses parents sont hétérozygotes » ne vaut que pour la mère ;
-> - exercice 2, questions 5 et 6 : valeurs tronquées au lieu d'être arrondies ; 2pq = 0.000011 ne suit pas de ses propres nombres (0,000012) ;
+> - exercice 2, questions 5 et 6 : valeurs tronquées au lieu d'être arrondies ; 2pq = 0.000011 vient de deux troncatures successives (valeur exacte 0,000013) ;
 > - exercice 3, question 2.b : phénotypes, génotypes et gamètes des deux parents échangés entre les deux colonnes.
 >
 > **Où le sujet se trompe** : exercice 2, document 2, le triplet TGG (brin transcrit) donne Thr, pas « Ser » ; exercice 1, figure 2, la phosphorylase dégrade
 > le glycogène, elle ne transforme pas le glucose en glucose 1-phosphate. Ni l'un ni l'autre ne change une réponse.
 
-Statut: transcrit — premier lecteur, 2026-12-23.
+Statut: vérifié — second lecteur, 2026-12-23.
 
 ---
 

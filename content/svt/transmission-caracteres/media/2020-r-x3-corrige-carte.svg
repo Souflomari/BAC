@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Carte factorielle : sur une droite, dans l’ordre, les locus (L, l), (N, n) et (V, v). Distances : 4,4 cMg entre (L, l) et (N, n), 12,2 cMg entre (N, n) et (V, v), 16,6 cMg entre (L, l) et (V, v).">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Carte factorielle : sur une droite, dans l’ordre, les locus (L, ℓ), (N, n) et (V, v). Distances : 4,4 cMg entre (L, ℓ) et (N, n), 12,2 cMg entre (N, n) et (V, v), 16,6 cMg entre (L, ℓ) et (V, v).">
   <!--
     Sujet de SVT 2020, session de rattrapage, filière SVT (RS 32F), corrigé officiel (RR 32F), exercice 3, question 3.b, page 5.
     Distances reportées à l'échelle : 26 unités pour 1 cMg.
   -->
   <path d="M20 64L530 64" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M60 55L60 73" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="60" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(L, l)</text>
+  <text x="60" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(L, ℓ)</text>
   <path d="M174.4 55L174.4 73" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
   <text x="174.4" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(N, n)</text>
   <path d="M491.6 55L491.6 73" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
