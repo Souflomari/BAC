@@ -20,7 +20,7 @@
  */
 
 import { journal, lireJournal } from "@/lib/journal";
-import Link from "next/link";
+import { Link } from "@/components/ui/Lien";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useHydrated } from "@/lib/useHydrated";
 import { chargerExercices } from "./exercices/chargeurs";

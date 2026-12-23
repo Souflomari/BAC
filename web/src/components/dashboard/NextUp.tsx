@@ -167,8 +167,8 @@ export function NextUp({ notions }: { notions: NotionMeta[] }) {
       >
         <span>{frenchTypography("Ensuite dans le parcours :")}</span>
         <Link
+          // Pas de `prefetch` : c'est la notion d'APRÈS celle que propose la carte (380 ko pour rien, sur l'accueil).
           href={notionHref(pick.subject, pick.slug)}
-          prefetch
           className={RECO_LINK_CLASS}
         >
           {frenchTypography(meta.title)}

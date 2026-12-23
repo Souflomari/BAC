@@ -5,7 +5,6 @@ import localFont from "next/font/local";
 // Geist vient du paquet officiel Vercel (fontes auto-hébergées via
 // next/font/local en interne) : le manifeste next/font/google de Next 14.2
 // prédate Geist — « Unknown font », constaté au build, risque n°1 du plan.
-import { GeistMono } from "geist/font/mono";
 // R4 (continuité) : la View Transitions API via next-view-transitions — la
 // seconde dépendance budgétée du plan Studio. Navigation déclenchée par
 // l'élève uniquement (un clic), jamais d'autoplay ; Firefox ignore l'API et
@@ -38,8 +37,13 @@ import "./globals.css";
 // en 75 %, corps en 100 %. Elle devient --font-ui (tokens.ts). Pas de grec
 // dans Archivo : ω, θ, φ… tombent sur la fonte de repli système, et les
 // formules restent en KaTeX.
+//
+// UNE SEULE POLICE EST PRÉCHARGÉE : Archivo latin, 88 ko (2026-12-23). Les cinq autres fichiers l'étaient aussi :
+// 414 ko sur chaque page, la moitié de son poids, pour un élève en 3G. Mesuré glyphe par glyphe : le latin étendu
+// d'Archivo et Geist Sans ne dessinaient rien, la serif ne sert qu'aux lettres de maths en italique, la mono qu'à
+// quelques nombres. `preload: false` les laisse déclarées : le navigateur les prend quand un caractère les demande.
 const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-archivo",
   display: "swap",
@@ -52,7 +56,7 @@ const readingSerif = Source_Serif_4({
   style: ["normal", "italic"],
   variable: "--font-reading-serif",
   display: "swap",
-  preload: true,
+  preload: false,
 });
 
 // Studio (ADR 0030 D2) : UNE grotesque pour tout le chrome, les titres et
@@ -76,6 +80,17 @@ const GeistSans = localFont({
   variable: "--font-geist-sans",
   weight: "100 900",
   declarations: [{ prop: "unicode-range", value: "U+0000-03C8, U+03CA-10FFFF" }],
+  preload: false,
+});
+
+// Geist Mono, comme `geist/font/mono` (mêmes replis), sans le préchargement que le paquet impose.
+const GeistMono = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
+  weight: "100 900",
+  preload: false,
 });
 
 

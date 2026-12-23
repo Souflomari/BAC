@@ -158,6 +158,8 @@ async function compteur(ctx, page) {
         rsc: s((r) => r.rsc),
         prefetch: s((r) => r.prefetch),
         nPrefetch: l.filter((r) => r.prefetch).length,
+        nRsc: l.filter((r) => r.rsc).length,
+        polices: s((r) => r.type === "Font"),
         n: l.length,
       };
     },
@@ -229,13 +231,21 @@ if (PORTE) {
   const echecs = [];
   const PLAFOND_DEFILE = 32 * 1024; // défiler une liste ne coûte rien
 
-  for (const r of ["/", "/matieres/pc", "/examens"]) {
+  // Une police de plus préchargée partout ne se voit nulle part (2026-12-23 : 414 ko par page, dont 150 jamais dessinés).
+  const PLAFOND_POLICES = 260 * 1024;
+
+  // Une leçon et sa page d'exercices en font partie : leur barre employait le lien de Next, et chaque leçon tirait
+  // « Où j'en suis » (236 ko). On compte toute page tirée (`rsc`), pas seulement celles qui portent l'en-tête de
+  // préchargement : un `prefetch` écrit à la main ne l'envoie pas.
+  for (const r of ["/", "/matieres/pc", "/examens", "/pilote/suites", "/pilote/suites/exercices"]) {
     const b = await froid(r, { defiler: true });
-    if (b.prefetch > 0)
+    if (b.rsc > 0)
       echecs.push(
-        `${r} — ${ko(b.prefetch)} ko préchargés en ${b.nPrefetch} requête(s) SANS un geste de l'élève. ` +
+        `${r} — ${ko(b.rsc)} ko préchargés en ${b.nRsc} requête(s) SANS un geste de l'élève. ` +
           `Le préchargement au champ de vision est revenu.`
       );
+    if (b.polices > PLAFOND_POLICES)
+      echecs.push(`${r} — ${ko(b.polices)} ko de polices (plafond ${ko(PLAFOND_POLICES)} ko) : une seule se précharge, dans layout.tsx.`);
     if (b.defile > PLAFOND_DEFILE)
       echecs.push(`${r} — défiler la page a tiré ${ko(b.defile)} ko (plafond ${ko(PLAFOND_DEFILE)} ko).`);
   }
