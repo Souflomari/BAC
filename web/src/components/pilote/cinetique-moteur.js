@@ -14,6 +14,7 @@
  * La courbe x(t) de la leçon est un MODÈLE (x = x_max (1 − e^(−t/τ))), dit comme tel à l'écran.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./cinetique-autrement";
 import {
   fr, sciH, sciF, TN, TS, outilsCin,
   T_FROID, T_CHAUD, T_PROMENADE, N_TICS,
@@ -720,7 +721,7 @@ return monterLecon(root, (ctx) => {
   root.addEventListener("click", surSaut);
 
   return {
-    BEATS, STEPS, CTL, mots,
+    BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
     reset() { S.ctMax = 0; },
     plain: (s) => s.replace(/ ?%/g, " pour cent").replace(/τ/g, " tau ").replace(/⇄/g, " double flèche ").replace(/→/g, " flèche ").replace(/mmol·L⁻¹·min⁻¹/g, " millimole par litre et par minute "),
     demonter() { root.removeEventListener("click", surSaut); },
