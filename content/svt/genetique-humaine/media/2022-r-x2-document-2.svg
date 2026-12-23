@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : deux fragments d’ADN de sept triplets, numérotés de 1 à 7. Allèle sauvage : AGC ATA GCT TAA GGT ACA TCG. Allèle muté : AGC ATA GCT TGA GGT ACA TCG.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : deux fragments d’ADN de sept triplets, numérotés de 1 à 7. Allèle sauvage : AGC ATA GCT TAA GGT ACA TCG. Allèle muté : AGC ATA GCT TGA GGT ACA TCG.">
   <!--
     Sujet de SVT 2022, session de rattrapage, filière SVT (RS 32F), exercice 2, document 2, page 4.
   -->
-  <text x="14" y="34" fill="var(--figure-ink)" font-size="13" font-weight="600">Numéro de triplet :</text>
-  <text x="14" y="66" fill="var(--figure-ink)" font-size="13" font-weight="600">Fragment de l’allèle sauvage :</text>
-  <text x="14" y="98" fill="var(--figure-ink)" font-size="13" font-weight="600">Fragment de l’allèle muté :</text>
+  <text x="14" y="34" fill="var(--figure-ink)" font-size="13" font-weight="600">Numéro de triplet :</text>
+  <text x="14" y="66" fill="var(--figure-ink)" font-size="13" font-weight="600">Fragment de l’allèle sauvage :</text>
+  <text x="14" y="98" fill="var(--figure-ink)" font-size="13" font-weight="600">Fragment de l’allèle muté :</text>
   <text x="268" y="34" fill="var(--figure-ink)" font-size="14" text-anchor="middle">1</text>
   <text x="268" y="66" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AGC</text>
   <text x="268" y="98" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AGC</text>
