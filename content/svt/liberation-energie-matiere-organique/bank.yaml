@@ -1226,7 +1226,7 @@ entries:
         points: 0.25
         revoir: svt/genetique-humaine
         stem: |-
-          **III**. **Copier** sur la feuille de rédaction, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrire** devant chaque lettre " **Vrai "ou "Faux".** **(1 pt)**
+          **III**. **Copier** sur la feuille de rédaction, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrire** devant chaque lettre “ **Vrai ”ou “Faux”.** **(1 pt)**
 
           **a.** L'anomalie chromosomique est une modification du nombre ou de la structure des chromosomes.
         corrige_officiel: |-
@@ -1285,10 +1285,10 @@ entries:
 
           | Groupe 1 | Groupe 2 |
           |---|---|
-          | **1.** Les paires de chromosomes homologues forment des tétrades dispersées dans le cytoplasme | **a.** Métaphase I |
-          | **2.** Les centromères des chromosomes homologues sont situés de part et d'autre du plan équatorial de la cellule | **b.** Prophase I |
-          | **3.** Les centromères des chromosomes à deux chromatides sont situés au niveau du plan équatorial de la cellule | **c.** Télophase II |
-          | **4.** Les chromosomes non dédoublés perdent leur condensation formant la chromatine | **d.** Métaphase II |
+          | **1.** Les paires de chromosomes homologues forment des tétrades dispersées dans le cytoplasme | **a.** Métaphase I |
+          | **2.** Les centromères des chromosomes homologues sont situés de part et d'autre du plan équatorial de la cellule | **b.** Prophase I |
+          | **3.** Les centromères des chromosomes à deux chromatides sont situés au niveau du plan équatorial de la cellule | **c.** Télophase II |
+          | **4.** Les chromosomes non dédoublés perdent leur condensation formant la chromatine | **d.** Métaphase II |
         corrige_officiel: |-
           (1,b ) (2,a) (3,d) (4,c) — **0.25×4**
         reasoning: |-

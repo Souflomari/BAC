@@ -596,7 +596,7 @@ entries:
       - id: "1"
         revoir: pilote/expression-genetique
         stem: |-
-          **1.** En exploitant le document 1, **montrer** la relation protéine – caractère**.** **(0.75pt)**
+          **1.** En exploitant le document 1, **montrer** la relation protéine – caractère. **(0.75pt)**
         corrige_officiel: |-
           **La relation protéine – caractère :**
 

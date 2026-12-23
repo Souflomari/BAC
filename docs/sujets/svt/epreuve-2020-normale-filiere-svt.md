@@ -274,7 +274,7 @@ membranaire fonctionnel » → « Angiogenèse normale » → « Personne saine 
 *Document 1, figure b :* « Facteur de croissance » → « Récepteur membranaire » ↔ « Endogline anormale » ; une accolade les réunit → « Récepteur
 membranaire non fonctionnel » → « Angiogenèse anormale » → « Personne atteinte de la maladie de ROW ».
 
-**1.** En exploitant le document 1, **montrer** la relation protéine – caractère**.** **(0.75pt)**
+**1.** En exploitant le document 1, **montrer** la relation protéine – caractère. **(0.75pt)**
 
 **Donnée 2** : La synthèse de l'Endogline est contrôlée par un gène appelé (Eng) qui existe sous deux formes alléliques. Le document 2 présente un fragment de l'allèle normal (brin non transcrit) chez un sujet sain et un fragment de l'allèle anormal (brin non transcrit) chez un sujet atteint de la maladie de ROW. Le document 3 présente le tableau du code génétique.
 
