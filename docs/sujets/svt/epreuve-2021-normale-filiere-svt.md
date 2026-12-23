@@ -327,7 +327,7 @@ Le document 4 présente l'arbre généalogique d'une famille dont certains membr
 
 **3.** En se basant sur l'arbre généalogique du document 4, **déterminer** le mode de transmission de cette maladie. **Justifier** votre réponse. **(1pt)**
 
-**4. a. Donner,** en **justifiant** votre réponse**,** les génotypes des individus I₂, II₂ et III₃. **(1 pt)**
+**4. a. Donner,** en **justifiant** votre réponse, les génotypes des individus I₂, II₂ et III₃. **(1 pt)**
 
 **(Utiliser les symboles N et n pour désigner les deux allèles)**
 
