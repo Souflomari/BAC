@@ -321,3 +321,203 @@ entries:
           **Pour retenir :** **a**nticlinal, comme un **A**, la pointe en haut ; **s**ynclinal, comme un **S**aladier, le creux en bas.
 
           **L'oubli fréquent :** écrire seulement « pli » pour le 1. Il faut dire **lequel**.
+
+  # 2022 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2022-rattrapage-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2022-r-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
+
+      **Première partie : Restitution des connaissances (5 pts)**
+    examen_seul: true
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session de rattrapage, filière SVT, code RS 32F, pages 1 et 2 sur 6 (https://www.alloschool.com/element/138543) ;
+        corrigé RR 32F, page 1 sur 4 (https://www.alloschool.com/element/138544). Barème : I 1 (0,5 x 2) + II 2 (0,5 x 4)
+        + III 1 (0,25 x 4) + IV 1 = 5. Le tableau de deux colonnes du II est servi proposition par proposition. Le détail
+        des points du IV n'est pas imprimé.
+    questions:
+      - id: I
+        stem: |-
+          **I. Définissez** les notions suivantes : **prisme d'accrétion - métamorphisme. (1pt)**
+        corrige_officiel: |-
+          1. **Accepter toute définition correcte :**
+
+          - **Prisme d'accrétion :** structure qui résulte de l'accumulation de sédiments marins de la plaque plongeante au niveau de la zone de subduction **0,5**
+          - **Métamorphisme:** ensemble de transformations minéralogiques et structurales que subit une roche préexistante à l'état solide sous l'effet de l'augmentation de la température et de la pression **0,5**
+        reasoning: |-
+          Une définition se construit avec des questions simples. Réponds à chacune, et tu as ta phrase.
+
+          **Prisme d'accrétion.**
+
+          - **quoi ?** un empilement de sédiments marins ;
+          - **d'où viennent-ils ?** de la plaque qui plonge : ils sont raclés et s'entassent au bord de l'autre plaque ;
+          - **où ?** dans une zone de subduction.
+
+          **Métamorphisme.**
+
+          - **quoi ?** une roche change : ses minéraux et sa structure ne sont plus les mêmes ;
+          - **à cause de quoi ?** de la température et de la pression ;
+          - **dans quel état ?** elle reste **solide**.
+
+          **L'oubli fréquent :** « à l'état solide ». Ces mots séparent le métamorphisme de la fusion. Si la roche fond, on obtient un magma : ce n'est plus du métamorphisme.
+      - id: II-1
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule proposition correcte. **Recopiez**, sur votre feuille de rédaction, les couples (1 ; …) ; (2 ; …) ; (3 ; …) ; (4 ; …) et **donnez** à chaque numéro la lettre qui correspond à la proposition correcte. **(2pts)**
+
+          **1. Le Gneiss est une roche :**
+
+          **a.** magmatique à schistosité.
+
+          **b.** magmatique à foliation.
+
+          **c.** métamorphique à schistosité.
+
+          **d.** métamorphique à foliation.
+        corrige_officiel: |-
+          **(1 ; d)** — **0,5pts**
+        reasoning: |-
+          Deux choix à faire, l'un après l'autre.
+
+          - **Magmatique ou métamorphique ?** Le gneiss vient d'une autre roche, transformée à l'état solide. Il est **métamorphique** : a et b tombent.
+          - **Schistosité ou foliation ?** La schistosité, c'est un débit en feuillets fins : c'est le schiste. La **foliation**, c'est une alternance de lits clairs et de lits sombres : c'est le gneiss.
+
+          Réponse **d**.
+      - id: II-2
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **2. La séquence métamorphique résultant de la transformation progressive d'une roche argileuse selon un gradient croissant de température et de pression est :**
+
+          **a.** argile - gneiss - schiste - micaschiste.
+
+          **b.** argile - schiste - gneiss - micaschiste.
+
+          **c.** argile - schiste - micaschiste - gneiss.
+
+          **d.** argile - gneiss - micaschiste - schiste.
+        corrige_officiel: |-
+          **(2 ; c)** — **0,5pts**
+        reasoning: |-
+          « Gradient croissant » veut dire : de plus en plus chaud, de plus en plus comprimé. Range donc les roches de la **moins** transformée à la **plus** transformée.
+
+          1. **Schiste** : feuillets fins, cristaux invisibles à l'œil nu.
+          2. **Micaschiste** : les micas ont grandi, on les voit briller.
+          3. **Gneiss** : lits clairs et lits sombres bien séparés. C'est le plus transformé.
+
+          Réponse **c**.
+
+          **Pour aller vite :** dans cette série, le gneiss est en **dernier**. Une seule proposition finit par lui.
+      - id: II-3
+        points: 0.5
+        stem: |-
+          **3. La faille inverse est une structure caractérisée par :**
+
+          **a.** un plan de faille incliné avec rapprochement des deux compartiments de la faille.
+
+          **b.** un plan de faille incliné avec éloignement des deux compartiments de la faille.
+
+          **c.** un plan de faille vertical avec éloignement des deux compartiments de la faille.
+
+          **d.** un plan de faille vertical avec rapprochement des deux compartiments de la faille.
+        corrige_officiel: |-
+          **(3 ; a)** — **0,5pts**
+        reasoning: |-
+          Une faille inverse naît quand on **comprime** les roches. Les deux blocs se **rapprochent** : b et c tombent.
+
+          Pour se rapprocher, un bloc doit **monter sur l'autre**. Il lui faut une pente : le plan est **incliné**. Il reste **a**.
+
+          **Le piège :** la confondre avec la faille **normale**. Elle a aussi un plan incliné, mais les blocs s'**éloignent** : c'est de l'étirement.
+      - id: II-4
+        points: 0.5
+        stem: |-
+          **4. Le refroidissement du magma en surface dans les zones de subduction entraine la formation de :**
+
+          **a.** l'andésite à structure grenue.
+
+          **b.** la péridotite à structure microlitique.
+
+          **c.** l'andésite à structure microlitique.
+
+          **d.** la péridotite à structure grenue.
+        corrige_officiel: |-
+          **(4 ; c)** — **0,5pts**
+        reasoning: |-
+          Entoure deux mots de l'énoncé : « **surface** » et « **subduction** ».
+
+          - **Subduction** : la lave des volcans y donne l'**andésite**. La péridotite, elle, est la roche du manteau : b et d tombent.
+          - **En surface** : le magma refroidit **vite**. Les cristaux n'ont pas le temps de grandir. On obtient de tout petits cristaux dans du verre : c'est la structure **microlitique**.
+
+          Réponse **c**.
+
+          **À retenir :** refroidissement lent, en profondeur → gros cristaux → structure **grenue** (granite, gabbro). Refroidissement rapide, en surface → structure **microlitique** (andésite, basalte).
+      - id: III
+        stem: |-
+          **III. Reliez** chaque élément de l'ensemble **1** à la définition qui lui convient dans l'ensemble 2 en **recopiant** le tableau ci-dessous et en le **complétant** avec les lettres convenables. **(1pt)**
+
+          | Éléments de l'ensemble 1 | 1 | 2 | 3 | 4 |
+          |---|:-:|:-:|:-:|:-:|
+          | **La lettre convenable de l'ensemble 2** | | | | |
+
+          | Ensemble 1 : les éléments |
+          |---|
+          | 1- Ophiolite. |
+          | 2- Auréole métamorphique. |
+          | 3- Granitoïdes. |
+          | 4- Volcanisme andésitique. |
+
+          | Ensemble 2 : les définitions |
+          |---|
+          | **a -** zone qui entoure le granite intrusif et résulte d'un métamorphisme de contact. |
+          | **b** - phénomène géologique qui consiste en l'émission d'une lave visqueuse au niveau des zones de subduction. |
+          | **c –** complexe rocheux qui présente une composition pétrographique semblable à celle de la lithosphère océanique. |
+          | **d-** type de roches magmatiques à structure grenue. |
+          | **e-** type de roche métamorphique à structure foliée. |
+        corrige_officiel: |-
+          | Élément du groupe 1 | 1 | 2 | 3 | 4 |
+          |---|:-:|:-:|:-:|:-:|
+          | **La lettre convenable du groupe 2** | c | a | d | b |
+
+          **4 x 0,25pt**
+        reasoning: |-
+          Dans chaque définition, cherche **un** mot qui trahit la réponse.
+
+          - **Ophiolite → c.** Le mot : « lithosphère **océanique** ». Une ophiolite est un morceau de fond d'océan qu'on retrouve dans une montagne.
+          - **Auréole métamorphique → a.** Le mot : « **entoure** ». Une auréole entoure, comme un anneau. Le granite chaud a cuit les roches autour de lui.
+          - **Granitoïdes → d.** Le mot : « **grenue** ». Ce sont le granite et les roches qui lui ressemblent.
+          - **Volcanisme andésitique → b.** Le mot : « **lave** ». C'est la seule définition qui parle de volcan.
+
+          Il reste **e** : c'est le gneiss, qui n'est pas dans l'ensemble 1.
+
+          **Le piège :** mettre e aux granitoïdes. Le granite n'est pas folié : ses cristaux sont dans tous les sens.
+      - id: IV
+        stem: |-
+          **IV.** Le document ci-contre représente un schéma simplifié d'un complexe ophiolitique. **Recopiez** sur votre feuille de production les numéros des différentes structures et **attribuez** à chacune d'elles le nom qui convient. **(1pt)**
+
+          [[figure:2022-r-x0-document]]
+        corrige_officiel: |-
+          1. Basalte en coussinets (pillow lavas)
+          2. Filons de Dolérite
+          3. Gabbro
+          4. Péridotite
+        reasoning: |-
+          Une ophiolite, c'est un fond d'océan vu en coupe. Lis la colonne de haut en bas : on part du fond de la mer et on descend jusqu'au manteau.
+
+          1. **Basalte en coussinets.** Le dessin montre des formes **rondes**. La lave sort dans l'eau froide : elle se fige en boules.
+          2. **Filons de dolérite.** Le dessin montre des bandes **verticales**. Ce sont les fissures par où le magma montait.
+          3. **Gabbro.** Le même magma, refroidi lentement en profondeur.
+          4. **Péridotite.** La roche du manteau, tout en bas.
+
+          **Pour t'en souvenir :** l'ordre est toujours le même, B – D – G – P.
+
+          **L'oubli fréquent :** les filons de dolérite. Beaucoup d'élèves passent du basalte au gabbro, et décalent tous les noms suivants.
