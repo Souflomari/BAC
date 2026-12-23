@@ -687,7 +687,7 @@ export const EXERCICES = [
         { t: `elle converge, vers un réel $\\ell \\in ${I}$`, ok: true },
         { t: `elle converge vers $${bT}$, la borne de l’intervalle`, fb: "Tu as pris un majorant ou une borne pour la limite. Elle converge, mais sa limite se calcule avec $\\ell = f(\\ell)$.", erreur: "un majorant pris pour la limite", si: lim !== b },
         { t: "elle tend vers $+\\infty$, car elle est monotone", fb: "Tu as oublié la borne : monotone et bornée, elle converge.", erreur: "croissante donc +∞" },
-        { t: "on ne peut pas conclure", fb: "Tu as oublié le critère : monotone et bornée, elle converge (critère admis).", erreur: "critère non appliqué" },
+        { t: `on ne peut pas conclure : rester dans $${I}$ ne dit rien d’une limite`, fb: "Tu as oublié le critère : monotone et bornée, elle converge (critère admis).", erreur: "critère non appliqué" },
       ].filter((o) => o.si !== false);
       const pl = [
         { v: b, fb: `Tu as pris la borne $${bT}$ pour la limite. Elle vérifie $f(\\ell) = \\ell$ et reste dans $${I}$ : ce n’est pas la borne.`, erreur: "un majorant pris pour la limite" },
