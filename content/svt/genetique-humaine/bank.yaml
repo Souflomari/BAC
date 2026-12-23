@@ -552,3 +552,256 @@ entries:
           **La conclusion.** Une case sur deux donne b//b, un enfant sain. La probabilité est **½**, soit 50 %.
 
           **L'oubli fréquent :** ne pas justifier B//b. Beaucoup écrivent B//B « parce qu'il est malade », et trouvent zéro enfant sain. Regarde toujours les parents.
+
+  - id: bk-2020-n-x2
+    title: "La maladie de Rendu-Osler-Weber : de la protéine à la population"
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 6.5
+    duration_min: 39
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière SVT, code NS 32F, pages 3, 4 et 5 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 2 et 3 sur 4 (même adresse, « corrige »). Barème : 0,75 + 1,5 + 1,25 + 1 + 1,25 + 0,75 = 6,5.
+        Coquilles gardées : dans le corrigé, « acide aminée », « Ac.asp ». Le corrigé se trompe à la question 4
+        (q pris égal à q²) : voir la note.
+    note_maison: |-
+      **Le corrigé officiel se trompe à la question 4.** Il trouve q² = 0.9998, ce qui est juste. Puis il écrit q = 0.9998 : il a oublié la **racine carrée**.
+
+      | | Corrigé officiel | Calcul juste |
+      |---|:-:|:-:|
+      | q² | 0,9998 | 0,9998 |
+      | q = f(r) | 0,9998 | √0,9998 ≈ **0,9999** |
+      | p = f(R) | 0,0002 | 1 − 0,9999 = **0,0001** |
+      | 2pq = f(R//r) | 0,0003 | 2 × 0,0001 × 0,9999 ≈ **0,0002** |
+      | p² = f(R//R) | ≈ 0 | ≈ 0 |
+
+      Deux vérifications le montrent. Les malades sont R//R et R//r : p² + 2pq doit redonner 1/5000 = 0,0002. Avec 0,0003, cela ne marche pas. Et avec les valeurs mêmes du corrigé, 2 × 0,0002 × 0,9998 fait 0,0004, pas 0,0003.
+
+      Sur ta copie, écris le calcul juste, avec la racine carrée bien visible.
+    intro: |-
+      La maladie de Rendu-Osler-Weber (ROW) est une maladie héréditaire. Parmi ses symptômes : des saignements spontanés du nez, des hémorragies digestives et une atteinte du foie. Ces symptômes sont dus à des malformations artério-veineuses qui entraînent l'absence de réseaux capillaires entre les artères et les veines. Pour déterminer l'origine génétique de cette maladie, on propose l'exploitation des données suivantes :
+
+      **Donnée 1** : Plusieurs facteurs de croissance se lient à des récepteurs membranaires des cellules des vaisseaux sanguins pour activer l'angiogenèse (prolifération des vaisseaux sanguins). Le fonctionnement de ces récepteurs nécessite l'intervention d'une protéine nommée « **Endogline** » constituée de 633 acides aminés. Les recherches ont montré la relation entre cette protéine et la maladie de ROW. Les figures a et b du document 1, représentent la relation entre l'Endogline et l'activité d'un récepteur membranaire qui intervient dans l'angiogenèse chez une personne saine (figure a) et chez une personne atteinte de la maladie de ROW (figure b).
+
+      [[figure:2020-n-x2-document-1a]]
+
+      [[figure:2020-n-x2-document-1b]]
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** En exploitant le document 1, **montrer** la relation protéine – caractère**.** **(0.75pt)**
+        corrige_officiel: |-
+          **La relation protéine – caractère :**
+
+          - En présence de l'Endogline normale, la fixation du facteur de croissance sur le récepteur membranaire permet d'avoir un récepteur fonctionnel d'où une angiogenèse normale → personne saine **0.25**
+          - En présence de l'Endogline anormale, malgré la fixation du facteur de croissance sur le récepteur membranaire, ce dernier est non fonctionnel d'où une angiogenèse anormale → personne atteinte de la maladie de ROW **0.25**
+
+          Donc une modification au niveau de la protéine « Endogline » entraîne une modification au niveau du caractère « personne saine ou atteinte de ROW » **0.25**
+        reasoning: |-
+          Mets les deux figures côte à côte et cherche la **première** différence.
+
+          | | Figure a | Figure b |
+          |---|---|---|
+          | Facteur de croissance | se fixe | se fixe |
+          | **Endogline (la protéine)** | **normale** | **anormale** |
+          | Récepteur | fonctionnel | non fonctionnel |
+          | Angiogenèse | normale | anormale |
+          | **La personne (le caractère)** | **saine** | **atteinte** |
+
+          Tout commence à l'Endogline. Le reste suit.
+
+          Écris trois phrases : une par figure, puis la conclusion. **La protéine change, donc le caractère change.**
+
+          **L'oubli fréquent :** la phrase de conclusion. La question demande de montrer une **relation** : décrire les deux figures ne suffit pas.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2** : La synthèse de l'Endogline est contrôlée par un gène appelé (Eng) qui existe sous deux formes alléliques. Le document 2 présente un fragment de l'allèle normal (brin non transcrit) chez un sujet sain et un fragment de l'allèle anormal (brin non transcrit) chez un sujet atteint de la maladie de ROW. Le document 3 présente le tableau du code génétique.
+
+          [[figure:2020-n-x2-document-2]]
+
+          [[figure:2020-n-x2-document-3]]
+
+          **2.** En se basant sur les documents 1, 2 et 3, **donner** les séquences d'ARNm et des acides aminés correspondantes aux deux fragments de l'allèle normal et de l'allèle anormal, puis **expliquer** l'origine génétique de la maladie. **(1.5pt)**
+        corrige_officiel: |-
+          **Séquence de l'ARNm :**
+
+          - Correspondante au fragment de l'allèle normal : **0.25**
+
+            CCC-CAC- GUG- GAC-AGC-AUG-GAC-CGC
+          - Correspondante au fragment de l'allèle anormal : **0.25**
+
+            CCC-CAC- AUG- GAC-AGC-AUG-GAC-CGC
+
+          **Séquence d'acides aminés :**
+
+          - Correspondante au fragment de l'allèle normal : **0.25**
+
+            Pro-His-Val-Ac.asp-Ser-Met- Ac.asp -Arg
+          - Correspondante au fragment de l'allèle anormal : **0.25**
+
+            Pro-His-Met- Ac.asp -Ser-Met- Ac.asp -Arg
+
+          **Explication de l'origine génétique de la maladie :**
+
+          Une mutation par substitution du premier nucléotide **G** par **A** au niveau du troisième triplet du brin non transcrit (ou C par T au niveau du troisième triplet du brin transcrit) → incorporation de l'acide aminée **Met** au lieu de **Val** au niveau de la séquence peptidique → synthèse d'une protéine Endogline anormale → Angiogenèse anormale (apparition de la maladie de ROW) **0.5**
+        reasoning: |-
+          **L'ARNm.** Le sujet donne le brin **non transcrit**. Il se lit comme l'ARNm : remplace seulement chaque **T** par **U**.
+
+          **Les acides aminés.** Pour chaque codon, le tableau se lit dans l'ordre : 1ère lettre à gauche, 2ème lettre en haut, 3ème lettre à droite. Essaie avec GUG : ligne G, colonne U, ligne G à droite → **Val**.
+
+          Compare ensuite les deux allèles. Un seul triplet change :
+
+          | Triplet n° 3 | ADN (non transcrit) | ARNm | Acide aminé |
+          |---|:-:|:-:|:-:|
+          | allèle normal | GTG | GUG | **Val** |
+          | allèle anormal | ATG | AUG | **Met** |
+
+          **L'origine de la maladie.** Avance du gène vers le malade :
+
+          - **gène** : une substitution, G remplacé par A, au triplet 3 ;
+          - **protéine** : Met à la place de Val, l'Endogline est anormale ;
+          - **caractère** : l'angiogenèse est anormale, la personne a la maladie de ROW (document 1).
+
+          **Le piège :** prendre le complémentaire (CCC → GGG). On le fait quand le sujet donne le brin **transcrit**. Lis toujours cette parenthèse avant de commencer.
+      - id: 3-a
+        stem: |-
+          **Donnée 3**: Le document 4 présente l'arbre généalogique d'une famille dont certains membres sont atteints par la maladie de ROW.
+
+          [[figure:2020-n-x2-document-4]]
+
+          **3.** En se basant sur le document 4 :
+
+          **a. Montrer** que l'allèle responsable de la maladie est dominant et que le gène étudié est porté par un chromosome non sexuel (autosome). **(1.25pt)**
+        corrige_officiel: |-
+          **a. L'allèle responsable de la maladie est dominant et le gène étudié est porté par un autosome :**
+
+          - La fille III₁ est de phénotype sain alors que ses parents II₅ et II₆ sont de phénotype malade → ses parents sont hétérozygotes → l'allèle responsable de la maladie est dominant **(Accepter aussi la réponse : toute personne atteinte descend obligatoirement d'un parent atteint)** **0.5**
+          - La maladie est présente chez les deux sexes → l'allèle responsable de la maladie n'est pas porté par le chromosome Y **0.25**
+          - La fille III₁ est saine, son père II₅ est malade et l'allèle responsable de la maladie est dominant → si l'allèle étudié est porté par le chromosome X, la fille III₁ va hériter de son père l'allèle responsable de la maladie donc la fille III₁ doit être malade → l'allèle responsable de la maladie n'est pas porté par le chromosome X. **(Accepter toute justification logique)** **0.25**
+
+          → L'allèle responsable de la maladie n'est porté ni par le chromosome X ni par le chromosome Y donc le gène responsable de la maladie est porté par un autosome **0.25**
+        reasoning: |-
+          Une seule famille suffit : II₅, II₆ et leur fille **III₁**.
+
+          **Dominant.** Les deux parents sont malades, et III₁ est saine. L'allèle normal qu'elle porte vient de ses parents : ils l'avaient donc, **caché**. Ce qui le cache, c'est l'allèle de la maladie. Il est **dominant**.
+
+          **Sur Y ?** Il y a des femmes malades (I₁, II₁, II₆…). Une femme n'a pas de Y. Donc non.
+
+          **Sur X ?** Suppose que oui, et regarde ce qui devrait arriver. Un père donne son seul X à **toutes** ses filles. II₅ est malade : il donnerait l'allèle de la maladie à III₁. Cet allèle est dominant : III₁ serait malade. Or elle est saine. Donc non.
+
+          **Conclusion.** Ni Y, ni X : le gène est sur un **autosome**.
+
+          **L'oubli fréquent :** cette dernière phrase. Elle vaut 0,25 point.
+
+          **Le piège :** écrire « il y a des malades à chaque génération, donc c'est dominant ». C'est un indice, pas une preuve. La preuve, c'est III₁.
+      - id: 3-b
+        stem: |-
+          **b. Déterminer** la probabilité pour que le couple II₈ et II₉ donne naissance à un enfant sain. **Justifier votre réponse** en utilisant l'échiquier de croisement. **(1pt)**
+
+          **(Utiliser les symboles R et r pour les deux allèles du gène étudié).**
+        corrige_officiel: |-
+          **b. La probabilité pour que le couple II₈ et II₉ donne naissance à un enfant sain :**
+
+          | Parents : **0.25x2** | II₈ ♂ | II₉ ♀ |
+          |---|:-:|:-:|
+          | Phénotypes : | [r] | [R] |
+          | Génotypes : | r//r | R//r |
+          | Gamètes : | r/ 1 | R/ ½ ; r/ ½ |
+
+          Echiquier de croisement : **0.25**
+
+          | Gamètes ♀ \ Gamètes ♂ | r/ 1 |
+          |:-:|:-:|
+          | R/ 1/2 | (R//r) [R] 1/2 |
+          | r/ 1/2 | (r//r) [r] 1/2 |
+
+          La probabilité de donner naissance à un enfant sain par le couple II₈ et II₉ est de 1/2 **0.25**
+        reasoning: |-
+          **R** est l'allèle de la maladie (dominant). **r** est l'allèle normal (récessif).
+
+          **II₈** est un homme sain. Sain est récessif : il est forcément **r//r**. Tous ses gamètes portent r.
+
+          **II₉** est une femme malade : elle a au moins un R. Son autre allèle ? Regarde ses enfants. III₄ est saine, donc r//r. Elle a reçu un r de sa mère. II₉ est donc **R//r**. Ses gamètes : ½ avec R, ½ avec r.
+
+          **L'échiquier.** Deux cases, une chance sur deux chacune. La case r//r est un enfant sain : la probabilité est **1/2**.
+
+          **Le piège :** répondre 1/3 parce qu'un enfant sur trois est sain dans l'arbre. L'arbre montre ce qui **est arrivé**. L'échiquier donne ce qui peut arriver à **chaque** naissance.
+      - id: 4-a
+        revoir: svt/genetique-populations
+        stem: |-
+          **Donnée 4** : La maladie de ROW est une maladie héréditaire rare. Dans une population donnée cette maladie touche une personne sur 5000.
+
+          **4.** Considérant que cette population obéit à la loi de Hardy-Weinberg :
+
+          **a. Calculer** la fréquence de l'allèle responsable de la maladie et celle de l'allèle normal. **(1.25pt)**
+
+          **N.B : Se contenter de quatre chiffres après la virgule dans les applications numériques.**
+        corrige_officiel: |-
+          **a. La fréquence de l'allèle responsable de la maladie et celle de l'allèle normal.**
+
+          on a : f([R])= p² + 2pq = 1/5000
+
+          puisque la population obéit à la loi de H.W, donc : p² + 2pq +q² =1
+
+          d'où q² = 1- 1/5000 = 0.9998 **0.25**
+
+          - La fréquence de l'allèle normal : f(r)= q= **0.9998** **0.5**
+          - La fréquence de l'allèle responsable de la maladie est : f(R)= p = 1- q = **0.0002** **0.5**
+        reasoning: |-
+          **Attention : le corrigé officiel contient une erreur ici.** Voici le calcul juste.
+
+          Note p la fréquence de R (la maladie) et q la fréquence de r (normal).
+
+          **1. Qui est malade ?** R est dominant. Les malades sont R//R **et** R//r : p² + 2pq = 1/5000 = 0,0002.
+
+          Deux inconnues à la fois : ce n'est pas par là qu'on commence.
+
+          **2. Pars des personnes saines.** Elles n'ont qu'un génotype, r//r, de fréquence q² :
+
+          q² = 1 − 0,0002 = 0,9998
+
+          **3. Prends la racine carrée.**
+
+          q = √0,9998 ≈ **0,9999**
+
+          **4. Déduis p.**
+
+          p = 1 − q = 1 − 0,9999 = **0,0001**
+
+          Le corrigé oublie l'étape 3 : il garde 0,9998 pour q. Ne le suis pas sur ce point. La note à la fin de l'exercice détaille la vérification.
+
+          **Le piège :** écrire p² = 1/5000. Ce serait juste pour une maladie **récessive**. Ici, elle est dominante : c'est q² que l'on connaît.
+      - id: 4-b
+        revoir: svt/genetique-populations
+        stem: |-
+          **b. Calculer** les fréquences des différents génotypes dans la population étudiée. **(0.75pt)**
+        corrige_officiel: |-
+          **b. Fréquences des différents génotypes dans la population étudiée.**
+
+          - f(r//r) = q² ≈ 0.9998 **0.25**
+          - f(R//r)= 2pq ≈ 0.0003 **0.25**
+          - f(R//R)= p² ≈0 **0.25**
+        reasoning: |-
+          Trois génotypes, trois formules. Avec p = 0,0001 et q = 0,9999 :
+
+          | Génotype | Formule | Fréquence |
+          |:-:|:-:|:-:|
+          | r//r | q² | **0,9998** |
+          | R//r | 2pq = 2 × 0,0001 × 0,9999 | **0,0002** |
+          | R//R | p² = 0,0001² | **≈ 0** |
+
+          Le corrigé écrit 0,0003 pour R//r. C'est la suite de l'erreur de la question a.
+
+          **Vérifie toujours.** La somme doit faire 1 : 0,9998 + 0,0002 + 0 = 1. Et les malades, R//r et R//R, doivent faire 1/5000, soit 0,0002. C'est bien le cas.
+
+          **Ce que cela veut dire :** pour une maladie dominante rare, presque tous les malades sont **hétérozygotes**.
+
+          **L'oubli fréquent :** le 2 de 2pq.

@@ -907,3 +907,396 @@ entries:
           Il y a cinq actions pour quatre éléments : une lettre reste seule. C'est **d**.
 
           **Le piège :** écrire (4, d) parce que « ATP » est dans la phrase. L'ATP n'hydrolyse pas l'ATP : il **est** hydrolysé. C'est la tête de myosine qui le fait.
+
+  # 2020 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2020-normale-filiere-svt.md.
+  - id: bk-2020-n-x1
+    title: "Calcium et ATP dans la contraction du muscle"
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-normale-sujet.pdf) ;
+        corrigé NR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : 1,5 + 0,5 + 2 + 1 = 5. Le document 1 est un
+        tableau, servi en tableau. Documents 2 et 3 redessinés. Écritures gardées : « Ca⁺⁺ », « Relâché » au singulier.
+    intro: |-
+      **Partie II : Raisonnement scientifique et expression écrite et graphique (15 pts)**
+
+      Pour comprendre le rôle du muscle squelettique dans la conversion de l'énergie chimique en énergie mécanique au cours de la contraction musculaire, on propose les données expérimentales suivantes :
+
+      **Donnée 1**
+
+      **Expérience 1 :** Pour identifier certaines conditions nécessaires à la contraction musculaire, des myofibrilles sont extraites à partir de cellules musculaires et réparties en trois milieux. Le document 1 présente l'état initial de ces myofibrilles et le résultat obtenu après l'ajout de différentes substances dans chaque milieu.
+
+      | Milieu | Etat initial des myofibrilles | Substances ajoutées | Résultat |
+      |:-:|:-:|:-:|:-:|
+      | **1** | Relâché | Ca⁺⁺ et ATP | Contraction |
+      | **2** | Relâché | Ca⁺⁺ , ATP et Salyrgan | Pas de contraction |
+      | **3** | Relâché | Ca⁺⁺ , ATP et EGTA | Pas de contraction |
+
+      **NB : - Salyrgan : une substance qui bloque l'hydrolyse de l'ATP.**
+
+      **- EGTA : un chélateur qui fixe les ions Ca⁺⁺ et inhibe leur action.**
+
+      **Document 1**
+    questions:
+      - id: "1"
+        revoir: pilote/muscle
+        stem: |-
+          **1.** En se basant sur le document 1, **dégager** les conditions nécessaires à la contraction musculaire. **Justifier** votre réponse. **(1.5 pt)**
+        corrige_officiel: |-
+          **Conditions nécessaires à la contraction musculaire :** **0.25x2**
+
+          - Présence des ions Ca⁺⁺
+          - Hydrolyse d'ATP
+
+          **Justification (accepter toutes justifications correctes):**
+
+          - En inhibant l'hydrolyse de l'ATP (milieu 2), les myofibrilles ne se contractent pas **0.5**
+          - En inhibant l'action des ions Ca⁺⁺ (milieu 3), les myofibrilles ne se contractent pas **0.5**
+        reasoning: |-
+          Le milieu 1 est le **témoin** : avec Ca⁺⁺ et ATP, les myofibrilles se contractent. Compare chaque autre milieu à celui-là. Une seule chose change à chaque fois.
+
+          - **Milieu 2.** On ajoute le Salyrgan. Le NB dit qu'il bloque l'**hydrolyse de l'ATP**. Résultat : pas de contraction. Cette hydrolyse est donc nécessaire.
+          - **Milieu 3.** On ajoute l'EGTA. Le NB dit qu'il fixe les ions **Ca⁺⁺**. Résultat : pas de contraction. Ces ions sont donc nécessaires.
+
+          Écris d'abord les deux conditions, puis une justification pour chacune, avec le numéro du milieu.
+
+          **Le piège :** écrire « la présence d'ATP ». Dans le milieu 2, l'ATP est là, et rien ne se passe. Ce qu'il faut, c'est qu'il soit **hydrolysé**.
+      - id: "2"
+        revoir: pilote/muscle
+        stem: |-
+          **Expérience 2 :** On cultive des fibres musculaires dans un milieu contenant des ions Ca⁺⁺ radioactifs. On observe par autoradiographie que la radioactivité est localisée dans le réticulum sarcoplasmique quand les fibres musculaires sont relâchées et dans le sarcoplasme quand les fibres musculaires sont contractées.
+
+          **2.** En se basant sur les données de l'expérience 2, **relier** la localisation cellulaire des ions Ca⁺⁺ à l'état de la fibre musculaire. **(0.5 pt)**
+        corrige_officiel: |-
+          - Ions Ca⁺⁺ dans le réticulum sarcoplasmique → fibres relâchées **0.25**
+          - Ions Ca⁺⁺ dans le sarcoplasme → fibres contractées **0.25**
+        reasoning: |-
+          La radioactivité sert d'étiquette : là où elle est, il y a du Ca⁺⁺.
+
+          | État de la fibre | Où est le Ca⁺⁺ ? |
+          |---|---|
+          | relâchée | dans le **réticulum sarcoplasmique**, sa réserve |
+          | contractée | dans le **sarcoplasme**, autour des myofibrilles |
+
+          « Relier » demande une phrase par état : deux phrases, 0,25 point chacune.
+
+          Tu peux ajouter le lien : pour que la fibre se contracte, le Ca⁺⁺ **sort** de sa réserve. Pour qu'elle se relâche, il y **retourne**.
+
+          **Le piège :** confondre les deux mots. Le **réticulum** sarcoplasmique est un sac. Le **sarcoplasme** est le cytoplasme de la fibre, autour de ce sac.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 2**
+
+          Au cours de la contraction d'une fibre musculaire, il s'établit des interactions entre les myofilaments d'actine et de myosine au cours desquelles l'ATP est consommé. Le document 2 présente l'évolution de la tension d'une fibre musculaire dans différentes conditions expérimentales. Le document 3 présente les interactions entre la myosine et l'actine à l'origine de la contraction musculaire.
+
+          [[figure:2020-n-x1-document-2]]
+
+          [[figure:2020-n-x1-document-3]]
+
+          **3.** En se basant sur les documents 2 et 3, **expliquer** l'évolution de la tension de la fibre musculaire observée dans le document 2 au cours de la phase de contraction (Phase A) et au cours de la phase de relâchement (Phase C). **(2pts)**
+        corrige_officiel: |-
+          **Explication de l'évolution de la tension de la fibre musculaire :**
+
+          \+ Au cours de la phase de contraction (Phase A): **0.25x6**
+
+          Fixation des ions Ca⁺⁺ sur la troponine et translation de la tropomyosine → libération des sites de fixation des têtes de myosine au niveau de l'actine et formation du complexe acto-myosine → libération de l'ADP et Pi → pivotement des têtes de myosine et glissement des myofilaments (contraction de la fibre musculaire) → fixation de l'ATP et dissociation du complexe acto-myosine → hydrolyse de l'ATP et redressement des têtes de myosine pour reprendre le cycle de contraction.
+
+          \+ Au cours de la phase de relâchement (Phase C): **0.25x2**
+
+          En absence des ions Ca⁺⁺ le complexe acto-myosine ne se forme pas → relâchement de la fibre musculaire malgré la présence de l'ATP.
+        reasoning: |-
+          Deux documents, deux rôles. Le document 2 dit **ce qui se passe** (la tension) et **ce qu'on a ajouté**. Le document 3 dit **pourquoi**.
+
+          **Phase A.** On a ajouté Ca⁺⁺ **et** ATP. La tension monte. Suis les flèches du document 3 :
+
+          1. le Ca⁺⁺ se fixe sur la **troponine**, et la **tropomyosine** se déplace ;
+          2. les sites de l'actine sont libres : la tête de myosine s'y accroche. C'est le **complexe acto-myosine** ;
+          3. l'ADP et le Pi partent ;
+          4. la tête **pivote** et fait glisser l'actine : la fibre se contracte ;
+          5. un nouvel ATP se fixe : la tête **se détache** ;
+          6. l'ATP est **hydrolysé** : la tête se redresse, et le cycle recommence.
+
+          Six étapes, six fois 0,25 point.
+
+          **Phase C.** Il y a de l'ATP, mais **plus de Ca⁺⁺**. La tension retombe à zéro.
+
+          - L'ATP se fixe sur les têtes : elles se détachent.
+          - Sans Ca⁺⁺, la tropomyosine recouvre les sites de l'actine : les têtes ne peuvent plus se raccrocher.
+
+          La fibre se relâche.
+
+          **L'oubli fréquent :** ne parler que de l'ATP dans la phase C. L'ATP est déjà là pendant la phase A. Ce qui **manque** dans la phase C, c'est le Ca⁺⁺.
+      - id: "4"
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 3**
+
+          La rigidité cadavérique se caractérise par le raidissement des muscles striés squelettiques. Elle intervient immédiatement suite à une mort violente (noyade par exemple) et disparaît lorsque commence la putréfaction (Décomposition du cadavre). Après la mort, l'ATP n'est plus produit par la cellule et les réserves en cette molécule s'épuisent rapidement.
+
+          **4.** En exploitant les données du document 2 (Phase B) et en s'aidant du document 3, **proposer une explication** du phénomène de la rigidité cadavérique. **(1 pt)**
+        corrige_officiel: |-
+          **Explication de la rigidité cadavérique :** **0.25x4**
+
+          Epuisement et non renouvellement de l'ATP après la mort → non dissociation du complexe acto-myosine (document 3) → arrêt du cycle de contraction musculaire en phase de contraction (document 3) → les fibres musculaires maintiennent une tension maximale (Phase B du document 2) à l'origine de la rigidité cadavérique.
+        reasoning: |-
+          Regarde la phase B du document 2 : il y a du Ca⁺⁺, mais **pas d'ATP**. La tension ne monte plus, et elle ne descend pas non plus. Elle reste **maximale**.
+
+          Le document 3 explique pourquoi. C'est l'arrivée de l'**ATP** qui détache la tête de myosine. Sans ATP, elle reste accrochée à l'actine.
+
+          Après la mort, c'est la même situation. Écris la chaîne :
+
+          - la cellule ne fabrique plus d'ATP, et les réserves s'épuisent ;
+          - les têtes de myosine ne se détachent plus de l'actine ;
+          - le cycle s'arrête, bloqué en position contractée ;
+          - la tension reste maximale : le muscle est **raide**.
+
+          Quatre maillons, 0,25 point chacun.
+
+          **Le piège :** « sans ATP, pas d'énergie, donc le muscle est mou ». C'est l'idée la plus naturelle, et elle est fausse. L'ATP sert aussi à **lâcher** l'actine.
+
+  # 2020 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2020-normale-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2020-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      **L'usage de la calculatrice non programmable est autorisé**
+    examen_seul: true
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière SVT, code NS 32F, pages 1 et 2 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-normale-sujet.pdf) ;
+        corrigé NR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : I 1 (0,5 + 0,5) + II 2 (0,5 x 4) + III 1
+        (0,25 x 4) + IV 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II et la liste du III sont servis proposition par
+        proposition. Tournures du sujet gardées : « la lettre correspondante à chaque proposition », « klinefelter » sans
+        majuscule, « 2 n +1 ».
+    note_maison: |-
+      **Sur le III, proposition c.** Le corrigé officiel attend « Faux ». C'est juste pour une translocation équilibrée **réciproque** : les chromosomes échangent des morceaux, et il y en a toujours 46. Mais il existe un autre cas. Quand un chromosome 21 se colle presque en entier sur un chromosome 14, la personne a **45** chromosomes, et la translocation est dite équilibrée elle aussi, car aucun gène important ne manque. La proposition est donc trop générale. Si la question revient, réponds « Faux », comme le corrigé.
+    questions:
+      - id: I-a
+        revoir: pilote/genie-genetique
+        stem: |-
+          **I. Répondre,** sur la feuille de rédaction, aux questions suivantes :
+
+          **a. Définir** le génie génétique. **(0.5 pt)**
+        corrige_officiel: |-
+          **a. Définition du génie génétique (Accepter toute définition correcte):**
+
+          L'ensemble des techniques qui permettent la modification génétique d'une cellule, d'un groupe de cellules ou d'un organisme afin de leur permettre d'exprimer de nouveaux caractères. **0.5**
+        reasoning: |-
+          Trois éléments à placer :
+
+          - **quoi** : un ensemble de **techniques** ;
+          - **sur quoi** : l'information génétique d'une cellule ou d'un organisme, qu'on modifie ;
+          - **pour quoi faire** : lui faire exprimer un **nouveau caractère**.
+
+          En pratique, on prend un gène dans un être vivant et on le place dans un autre.
+
+          **L'oubli fréquent :** le but. « Modifier l'ADN » ne suffit pas : une mutation le fait aussi, toute seule. Ici, on le fait exprès, pour obtenir un caractère choisi.
+      - id: I-b
+        revoir: pilote/genie-genetique
+        stem: |-
+          **b. Citer** deux exemples d'application du génie génétique, l'un dans le domaine agricole et l'autre dans le domaine médical. **(0.5 pt)**
+        corrige_officiel: |-
+          **b. Exemples d'application du génie génétique (Accepter tout exemple correct):**
+
+          - Dans le domaine agricole : Production de plantes résistantes aux insectes nuisibles **0.25**
+          - Dans le domaine médical : Production industrielle de l'insuline humaine **0.25**
+        reasoning: |-
+          Un exemple par domaine, 0,25 point chacun. Retiens ces deux-là :
+
+          - **agricole** : une plante reçoit un gène de bactérie. Elle fabrique alors une protéine qui tue les insectes qui la mangent ;
+          - **médical** : une bactérie reçoit le gène humain de l'insuline. Elle fabrique de l'insuline pour soigner le diabète.
+
+          **Le piège :** donner deux exemples du même domaine. Écris le nom du domaine devant chaque exemple.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/mitose-adn
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte.
+
+          **Recopier**, sur la feuille de rédaction, les couples ci-dessous et **adresser** à chaque numéro la lettre qui correspond à la suggestion correcte. (1,…) (2,…) (3,...) (4,…) **(2 pts)**
+
+          **1. Les yeux de réplication apparaissent au cours de:**
+
+          **a.** la prophase;
+
+          **b.** l'interphase;
+
+          **c.** la métaphase;
+
+          **d.** la télophase.
+        corrige_officiel: |-
+          **(1,b)** — **0.5**
+        reasoning: |-
+          Un **œil de réplication**, c'est un endroit où la molécule d'ADN s'ouvre pour être copiée. La question devient : quand l'ADN est-il copié ?
+
+          Pendant l'**interphase**, avant la division (phase S). Réponse **b**.
+
+          Prophase, métaphase, télophase : ce sont trois phases de la **mitose**. À ce moment-là, la copie est déjà faite.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **2. La méiose donne :**
+
+          **a**. quatre cellules diploïdes à partir d'une cellule mère diploïde;
+
+          **b**. deux cellules diploïdes à partir d'une cellule mère diploïde;
+
+          **c**. quatre cellules haploïdes à partir d'une cellule mère diploïde;
+
+          **d**. deux cellules haploïdes à partir d'une cellule mère diploïde.
+        corrige_officiel: |-
+          **(2,c)** — **0.5**
+        reasoning: |-
+          Pose-toi deux questions.
+
+          - **Combien de cellules ?** La méiose, ce sont **deux** divisions qui se suivent : 1 → 2 → 4. Il y en a donc **quatre**.
+          - **Haploïdes ou diploïdes ?** La méiose fait les gamètes. Un gamète a un seul chromosome de chaque paire : il est **haploïde** (n).
+
+          Quatre cellules haploïdes : réponse **c**.
+
+          **Le piège :** la réponse b. Deux cellules diploïdes, c'est la **mitose**.
+      - id: II-3
+        points: 0.5
+        revoir: svt/genetique-humaine
+        stem: |-
+          **3. Une personne atteinte du syndrome de Down possède :**
+
+          **a.** le chromosome 22 en un seul exemplaire;
+
+          **b**. le chromosome 21 en trois exemplaires;
+
+          **c**. le chromosome 22 en trois exemplaires;
+
+          **d**. le chromosome 21 en un seul exemplaire.
+        corrige_officiel: |-
+          **(3,b)** — **0.5**
+        reasoning: |-
+          Le syndrome de Down porte un autre nom, qui donne la réponse : **trisomie 21**.
+
+          - « Tri » : **trois** exemplaires.
+          - « 21 » : le chromosome **21**.
+
+          Réponse **b**. La personne a 47 chromosomes au lieu de 46.
+      - id: II-4
+        points: 0.5
+        revoir: svt/genetique-humaine
+        stem: |-
+          **4. La formule chromosomique d'un individu atteint du syndrome de klinefelter est :**
+
+          **a.** 2n - 1 = 22AA + Y;
+
+          **b**. 2n - 1= 22AA + X;
+
+          **c.** 2n +1 = 22AA + XXY;
+
+          **d**. 2 n +1 = 22AA + XYY.
+        corrige_officiel: |-
+          **(4,c)** — **0.5**
+        reasoning: |-
+          Le syndrome de Klinefelter touche un homme qui a un **X de trop**. Un homme est XY ; avec un X de plus, il est **XXY**.
+
+          Un chromosome en plus, c'est 2n + 1 = 47. Réponse **c**.
+
+          Les autres :
+
+          - **b** : un seul X, 45 chromosomes. C'est le syndrome de **Turner**, chez une femme.
+          - **d** : XYY. C'est un Y de trop, pas un X.
+          - **a** : un Y sans X. L'embryon ne peut pas se développer.
+
+          Ici, « 22AA » veut dire 22 paires d'autosomes.
+      - id: III-a
+        points: 0.25
+        revoir: svt/genetique-humaine
+        stem: |-
+          **III**. **Copier** sur la feuille de rédaction, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrire** devant chaque lettre " **Vrai "ou "Faux".** **(1 pt)**
+
+          **a.** L'anomalie chromosomique est une modification du nombre ou de la structure des chromosomes.
+        corrige_officiel: |-
+          **(a : Vrai)** — **0.25**
+        reasoning: |-
+          C'est la définition même : **Vrai**. Garde un exemple de chaque sorte :
+
+          - **nombre** : un chromosome 21 en trop (trisomie 21) ;
+          - **structure** : un morceau de chromosome perdu (délétion) ou déplacé (translocation).
+      - id: III-b
+        points: 0.25
+        revoir: svt/genetique-humaine
+        stem: |-
+          **b.** La translocation réciproque est le transfert d'un fragment de chromosome sur un autre chromosome.
+        corrige_officiel: |-
+          **(b : Faux)** — **0.25**
+        reasoning: |-
+          Le mot à surveiller est **réciproque**. Il veut dire « dans les deux sens ».
+
+          Dans une translocation réciproque, deux chromosomes **échangent** chacun un fragment. La phrase ne décrit qu'un transfert à sens unique : **Faux**.
+
+          **Le piège :** lire « translocation », reconnaître le transfert, et répondre « Vrai » sans regarder le deuxième mot.
+      - id: III-c
+        points: 0.25
+        revoir: svt/genetique-humaine
+        stem: |-
+          **c.** La translocation chromosomique équilibrée modifie le nombre des chromosomes chez l'individu porteur de cette anomalie.
+        corrige_officiel: |-
+          **(c : Faux)** — **0.25**
+        reasoning: |-
+          La translocation est une anomalie de **structure** : des morceaux changent de place. « Équilibrée » veut dire que rien ne manque et que rien n'est en trop.
+
+          Deux chromosomes échangent des morceaux : on en avait 46, on en a toujours 46. Le corrigé attend **Faux**.
+
+          Il existe un cas particulier avec 45 chromosomes. La note à la fin de cette partie l'explique.
+      - id: III-d
+        points: 0.25
+        revoir: svt/genetique-humaine
+        stem: |-
+          **d.** Les maladies héréditaires récessives liées au chromosome sexuel X affectent les femelles plus que les mâles.
+        corrige_officiel: |-
+          **(d : Faux)** — **0.25**
+        reasoning: |-
+          C'est l'inverse : **Faux**. Compte les X.
+
+          - Un **mâle** a un seul X. S'il porte l'allèle de la maladie, rien ne le cache : il est malade.
+          - Une **femelle** a deux X. Il lui faut l'allèle de la maladie sur **les deux** pour être malade. C'est plus rare.
+
+          Ces maladies touchent donc surtout les mâles.
+      - id: IV
+        revoir: pilote/meiose
+        stem: |-
+          **IV.** Afin de **relier** les modifications de nombre et d'aspect des chromosomes (Groupe 1) aux phases qui leur correspondent (Groupe 2), **copier** sur votre feuille de rédaction, les couples ci-dessous et **adresser** à chaque numéro dans le groupe 1 la lettre qui lui correspond dans le groupe 2.
+
+          (1, …) (2, …) (3, …) (4, …) **(1 pt)**
+
+          | Groupe 1 | Groupe 2 |
+          |---|---|
+          | **1.** Les paires de chromosomes homologues forment des tétrades dispersées dans le cytoplasme | **a.** Métaphase I |
+          | **2.** Les centromères des chromosomes homologues sont situés de part et d'autre du plan équatorial de la cellule | **b.** Prophase I |
+          | **3.** Les centromères des chromosomes à deux chromatides sont situés au niveau du plan équatorial de la cellule | **c.** Télophase II |
+          | **4.** Les chromosomes non dédoublés perdent leur condensation formant la chromatine | **d.** Métaphase II |
+        corrige_officiel: |-
+          (1,b ) (2,a) (3,d) (4,c) — **0.25×4**
+        reasoning: |-
+          Dans chaque phrase, cherche le mot qui trahit la phase.
+
+          - **1 → b, prophase I.** « Tétrades » : les homologues se mettent par deux, soit quatre chromatides ensemble. Cela commence en prophase I. « Dispersées » : ils ne sont pas encore alignés.
+          - **2 → a, métaphase I.** « Homologues » et « de part et d'autre » : les paires sont au milieu, un homologue de chaque côté.
+          - **3 → d, métaphase II.** Les centromères sont **sur** le plan équatorial. Les chromosomes sont seuls, plus par paires.
+          - **4 → c, télophase II.** « Non dédoublés » : une seule chromatide, donc après la deuxième séparation. « Perdent leur condensation » : c'est la fin.
+
+          **Le piège :** échanger 2 et 3. En métaphase **I**, les centromères sont **de part et d'autre** du plan. En métaphase **II**, ils sont **dessus**.
