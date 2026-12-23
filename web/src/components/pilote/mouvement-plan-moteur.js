@@ -17,6 +17,7 @@
  * Écriture des textes : *x* italique, *a⃗* vecteur (rendu KaTeX dans le panneau), _{…} indice, ^{…} exposant.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./mouvement-plan-autrement";
 import {
   fr, TN, outilsMvt, G, sinD, cosD, tanD, tir,
   ENIG, T_CHUTE, N_ENIG, X_ENIG, TIR, T60, T30, N_MONTEE, N_TIR, AL_COMPL, ECART_Y_MONTEE, ECART_X, TRAJ, V2_SIN,
@@ -661,7 +662,7 @@ return monterLecon(root, (ctx) => {
   root.addEventListener("click", surSaut);
 
   return {
-    BEATS, STEPS, CTL, mots,
+    BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
     reset() { S.tirA = false; S.tirV = false; S.tirVu = new Set(); },
     plain: (s) => s.replace(/⃗/g, "").replace(/τ/g, " tau ").replace(/→/g, " vers ").replace(/m·s⁻²/g, " mètres par seconde carrée ").replace(/m·s⁻¹/g, " mètres par seconde "),
     demonter() { root.removeEventListener("click", surSaut); },

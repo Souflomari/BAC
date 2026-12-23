@@ -14,6 +14,7 @@
  * AUCUN nombre affiché n'est écrit à la main ici. Le déroulé, les paris et les dérivations sont dans noyau.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./dosage-autrement";
 import {
   fr, sciH, sciF, TN, TS, outilsDos,
   PKE, PKA_ETH, CA_L, VA_L, CB_L, VE_L, VMAX_L, N_JETONS, JETON_MOL,
@@ -808,7 +809,7 @@ return monterLecon(root, (ctx) => {
   root.addEventListener("click", surSaut);
 
   return {
-    BEATS, STEPS, CTL, mots,
+    BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
     reset() {},
     plain: (s) => s.replace(/ ?%/g, " pour cent").replace(/τ/g, " tau ").replace(/⇄/g, " double flèche ").replace(/→/g, " flèche "),
     demonter() { root.removeEventListener("click", surSaut); },
