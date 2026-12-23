@@ -85,8 +85,9 @@ export function chemin({ cx = 500, cy = 380, R = 205, ouv = 1, plat = 860 } = {}
   const brut = (s) => (tour < 1e-3 ? [L * s * Math.cos(h0), L * s * Math.sin(h0)] : [(L / tour) * (Math.sin(h0 + tour * s) - Math.sin(h0)), (L / tour) * (Math.cos(h0) - Math.cos(h0 + tour * s))]);
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   for (let i = 0; i <= 80; i++) { const [x, y] = brut(i / 80); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-  const dx = cx - (x0 + x1) / 2, dy = cy - (y0 + y1) / 2;
-  return (s, d = 0) => { const [x, y] = brut(s), h = h0 + tour * s; return [x + dx + d * Math.sin(h), y + dy - d * Math.cos(h)]; };
+  // à mi-chemin, la courbe serait plus haute que le cadre : on la réduit à la hauteur du cercle
+  const e = Math.min(1, (2.1 * R) / Math.max(1, y1 - y0)), dx = cx - (e * (x0 + x1)) / 2, dy = cy - (e * (y0 + y1)) / 2;
+  return (s, d = 0) => { const [x, y] = brut(s), h = h0 + tour * s; return [e * x + dx + d * Math.sin(h), e * y + dy - d * Math.cos(h)]; };
 }
 const poly = (pts) => pts.map(([x, y], i) => (i ? "L" : "M") + f1(x) + " " + f1(y)).join("");
 const arc = (P, a, b, d) => { const n = Math.max(2, Math.ceil(Math.abs(b - a) * 90)), D = typeof d === "function" ? d : () => d || 0; return poly(Array.from({ length: n + 1 }, (_, i) => { const s = lerp(a, b, i / n); return P(s, D(s)); })); };
@@ -230,7 +231,9 @@ export function outilsScene(ctx) {
   const taille = (cls) => { for (const c of String(cls).split(/\s+/)) if (TAILLE[c]) return TAILLE[c]; return 18; };
   function rempl(t, str) {
     t.__s = str; t.textContent = "";
-    String(str).split(/(\*[^*\s][^*]*\*)/).forEach((q) => { if (!q) return; const it = q[0] === "*" && q.length > 2 && q.endsWith("*"); E("tspan", { text: it ? q.slice(1, -1) : q, ...(it ? { "font-style": "italic" } : {}) }, t); });
+    String(str).split(/(\*[^*\s][^*]*\*)/).forEach((q) => { if (!q) return; const it = q[0] === "*" && q.length > 2 && q.endsWith("*"); const T = it ? q.slice(1, -1) : q, st = it ? { "font-style": "italic" } : {}; let bas = false;
+      // les indices ₁ ₂ ₃ : un vrai chiffre, un peu plus bas ; le signe tout fait est trop petit au téléphone
+      T.split(/([₁₂₃])/).forEach((x) => { if (!x) return; const i = "₁₂₃".indexOf(x), sub = x.length === 1 && i >= 0; E("tspan", { text: sub ? String(i + 1) : x, ...st, ...(sub ? { dy: "0.2em", "font-size": "0.88em" } : bas ? { dy: "-0.176em" } : {}) }, t); bas = sub; }); });
   }
   function fx(parent, x, y, str, cls, anchor) { const t = E("text", { x, y, class: cls, "text-anchor": anchor || "start" }, parent); t.__fs = taille(cls); rempl(t, ty(str)); return t; }
   function setFx(t, str) { const s = ty(str); if (t.__s !== s) rempl(t, s); }

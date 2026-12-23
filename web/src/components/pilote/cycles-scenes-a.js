@@ -122,8 +122,9 @@ export function scenesA(ctx, O) {
 
   /* ---------- la roue ---------- */
   scene("roue", {
-    p: { cx: 500, cy: 360, R: 205, m: 0.5, ouv: 1, trait: 1, sym: 1, fec: 1, ext: 0, gest: 5, rouge: "", cas: "", et: 0, ch: 0, chq: "fougere", n3: 0, sens: 0, rep: "symb", rl: 0, pl: 0, des: 0, leg: 0 },
-    build(g) {
+    p: { cx: 500, cy: 360, R: 205, m: 0.5, ouv: 1, trait: 1, sym: 1, fec: 1, ext: 0, gest: 5, rouge: "", cas: "", et: 0, ch: 0, chq: "fougere", n3: 0, sens: 0, rep: "symb", rl: 0, pl: 0, des: 0, leg: 0, doc: 0 },
+    build(g0) {
+      const g = E("g", {}, g0); this.tout = g; this.dc = E("g", {}, g0);
       this.r = creerRoue(E, g); this.se = E("g", {}, g); this.cv = E("g", {}, g);
       this.de = E("g", {}, g);
       this.CH = Object.fromEntries(Object.entries(CHAINES).map(([k, L]) => { const gg = E("g", {}, g); return [k, { gg, L: L.map((x) => { const q = E("g", {}, gg), ic = dessin(q, x.ic(0, 0)); return { x, q, ic, t: fx(q, 0, 0, x.nom, "cy-p s-ink", "middle") }; }) }]; }));
@@ -147,7 +148,7 @@ export function scenesA(ctx, O) {
       const cv = p.ch > 0.01 ? [0.12, 0.345, 0.55, 0.745, 0.92].map((s) => { const [a, b] = P(s - 0.008), [c, d] = P(s + 0.012); const h = Math.atan2(d - b, c - a), q = (e) => `${(c - 17 * Math.cos(h + e)).toFixed(1)} ${(d - 17 * Math.sin(h + e)).toFixed(1)}`; return `<path d="M${q(0.55)}L${c.toFixed(1)} ${d.toFixed(1)}L${q(-0.55)}" fill="none" stroke="${C.dim}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`; }).join("") : "";
       if (cv !== this.__c) { this.cv.innerHTML = cv; this.__c = cv; } show(this.cv, p.ch * (1 - p.trait));
       Object.entries(this.CH).forEach(([k, { gg, L }]) => { const on = k === p.chq ? p.ch : 0; show(gg, on); if (on < 0.01) return;
-        L.forEach(({ x, q, ic, t }) => { const o = p.ouv, [a, b] = P(lerp(x.s, x.sR, o), lerp(x.dF, x.dR, o)); ic.setAttribute("transform", `translate(${a.toFixed(1)} ${b.toFixed(1)})`); t.setAttribute("x", (a + lerp(x.nF[0], x.nR[0], o)).toFixed(1)); t.setAttribute("y", (b + lerp(x.nF[1], x.nR[1], o)).toFixed(1)); show(q, x.fin ? clamp(1 - 2.5 * o, 0, 1) : 1); }); });
+        L.forEach(({ x, q, ic, t }) => { const o = p.ouv, [a, b] = P(lerp(x.s, x.sR, o), lerp(x.dF, x.dR, o)); ic.setAttribute("transform", `translate(${a.toFixed(1)} ${b.toFixed(1)})`); t.setAttribute("x", (a + lerp(x.nF[0], x.nR[0], o)).toFixed(1)); t.setAttribute("y", (b + lerp(x.nF[1], x.nR[1], o)).toFixed(1)); show(q, x.fin ? clamp(1 - 2.5 * o, 0, 1) : 1); show(t, clamp(Math.max(1 - 10 * o, 10 * o - 9), 0, 1)); }); });
       Object.entries(this.ET).forEach(([k, { gg, L }]) => { const on = k === p.cas; show(gg, on ? 1 : 0); if (!on) return;
         L.forEach(({ x, t }) => { placer(t, P, typeof x[1] === "function" ? x[1](p.m) : x[1], x[2], p.cx, x[4]); show(t, x[3] === 0 ? 1 : clamp(p.et - x[3] + 1, 0, 1)); }); });
       // les deux noms du centre ne viennent qu'une fois les sept légendes posées
@@ -157,6 +158,8 @@ export function scenesA(ctx, O) {
         L.forEach(({ x, q, ring, vide, t }, i) => { const [a, b] = P(x.s, x.d); q.setAttribute("transform", `translate(${a.toFixed(1)} ${b.toFixed(1)})`); ring.setAttribute("class", i === n ? "cy-rep-on" : "cy-rep"); show(t, i < n ? 1 : 0); show(vide, i < n ? 0 : 1); }); });
       const de = p.des > 0.01 ? fougere(p.cx, p.cy + 165, 140) + lame(p.cx, p.cy - 100, 120) : ""; if (de !== this.__d) { this.de.innerHTML = de; this.__d = de; } show(this.de, p.des);
       show(this.le, p.leg);
+      // le document du sujet reste à l'écran tant que l'élève n'a pas tracé son cercle
+      const doc = p.doc > 0.01 && !(ctx.S.cySch && ctx.S.cySch.allo.trace); if (doc && !this.__doc) { ctx.cyDocAllo(this.dc); this.__doc = true; } show(this.dc, doc ? 1 : 0); show(this.tout, doc ? 0 : 1);
     },
   });
 

@@ -83,19 +83,23 @@ export function scenesB(ctx, O, FIN) {
   }
 
   /* ---------- 2026 normale : Allomyces ---------- */
+  // le document du sujet : la scène `allo`, et la roue tant que l'élève n'a pas tracé son cercle
+  const docAllo = (q) => {
+    dessin(q, thalle(138, 590, 232, true) + thalle(850, 580, 240, false)
+      + sac(250, 190, 40, 52) + sac(250, 100, 27, 34, 8)
+      + cellule(420, 84, 23, C, { fl: -2.8 }) + cellule(420, 220, 23, C, { fl: 2.8 }) + cellule(580, 150, 35, C, { nx: 2 }) + cellule(745, 150, 30)
+      + germe(880, 262) + sac(610, 540, 54, 78, 10) + cellule(440, 540, 25, C, { fl: 0.3 }) + germe(300, 560)
+      // les treize flèches du document
+      + fleche(95, 338, 205, 228, 14) + fleche(218, 410, 255, 256, -10) + fleche(284, 92, 372, 80, 10) + fleche(296, 206, 372, 216, -6)
+      + fleche(452, 92, 546, 128, 8) + fleche(452, 212, 546, 172, -8) + fleche(622, 150, 708, 150) + fleche(780, 158, 862, 206, 14)
+      + fleche(884, 300, 874, 336, 0) + fleche(768, 408, 660, 480, 22) + fleche(552, 546, 490, 542) + fleche(406, 542, 334, 552) + fleche(270, 580, 166, 596, -10));
+    mots(q, [[150, 680, "Thalle (II)"], [850, 680, "Thalle (I)"], [208, 88, "Structure (B₂)", "end"], [196, 200, "Structure (B₁)", "end"], [420, 42, "Cellule (b₂)"], [420, 284, "Cellule (b₁)"], [745, 98, "Cellule (c)"], [610, 664, "Structure A"], [440, 610, "Cellule (a)"]]);
+  };
+  ctx.cyDocAllo = docAllo;
   scene("allo", {
     p: { doc: 1, uni: 0 },
     build(g) {
-      this.d = E("g", {}, g);
-      dessin(this.d, thalle(138, 590, 232, true) + thalle(850, 580, 240, false)
-        + sac(250, 190, 40, 52) + sac(250, 100, 27, 34, 8)
-        + cellule(420, 84, 23, C, { fl: -2.8 }) + cellule(420, 220, 23, C, { fl: 2.8 }) + cellule(580, 150, 35, C, { nx: 2 }) + cellule(745, 150, 30)
-        + germe(880, 262) + sac(610, 540, 54, 78, 10) + cellule(440, 540, 25, C, { fl: 0.3 }) + germe(300, 560)
-        // les treize flèches du document
-        + fleche(95, 338, 205, 228, 14) + fleche(218, 410, 255, 256, -10) + fleche(284, 92, 372, 80, 10) + fleche(296, 206, 372, 216, -6)
-        + fleche(452, 92, 546, 128, 8) + fleche(452, 212, 546, 172, -8) + fleche(622, 150, 708, 150) + fleche(780, 158, 862, 206, 14)
-        + fleche(884, 300, 874, 336, 0) + fleche(768, 408, 660, 480, 22) + fleche(552, 546, 490, 542) + fleche(406, 542, 334, 552) + fleche(270, 580, 166, 596, -10));
-      mots(this.d, [[150, 680, "Thalle (II)"], [850, 680, "Thalle (I)"], [208, 88, "Structure (B₂)", "end"], [196, 200, "Structure (B₁)", "end"], [420, 42, "Cellule (b₂)"], [420, 284, "Cellule (b₁)"], [745, 98, "Cellule (c)"], [610, 664, "Structure A"], [440, 610, "Cellule (a)"]]);
+      this.d = E("g", {}, g); docAllo(this.d);
       this.u = E("g", {}, g); E("circle", { cx: 580, cy: 150, r: 52, class: "k-a nofill", "stroke-width": 5 }, this.u);
       fx(this.u, 580, 234, "l’union", "cy-nom s-a", "middle");
     },

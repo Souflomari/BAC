@@ -21,7 +21,7 @@ const { scenes, S } = ctx;
 const $ = ctx.$;
 
 /* ---------- l'état des contrôles ---------- */
-const neuf = () => { S.cySch = { symb: { n: 0, ko: new Set() }, allo: { n: 0, ko: new Set() } }; S.cyG = { carte: 0, err: 0, dit: "" }; };
+const neuf = () => { S.cySch = { symb: { n: 0, ko: new Set() }, allo: { n: 0, ko: new Set(), trace: false } }; S.cyG = { carte: 0, err: 0, dit: "", fini: false }; };
 neuf();
 
 const FIN = [
@@ -86,7 +86,7 @@ const BET = (t) => ({ opts: t.map(([x, fb, v]) => (v ? { t: x, fb, vrai: true } 
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 // l'état de base de chaque scène : rien ne reste de l'étape d'avant
 const T0 = { sol: 0, terre: 0, traj: 0, lame: 0, nch: 0, gam: 0, q: 0, mit: 0, jeune: 0 };
-const R0 = { cx: 480, cy: 350, R: 205, m: 0.5, ouv: 1, trait: 1, sym: 1, fec: 1, ext: 0, gest: 5, rouge: "", cas: "", et: 0, ch: 0, chq: "fougere", n3: 0, sens: 0, rep: "symb", rl: 0, pl: 0, des: 0, leg: 0 };
+const R0 = { cx: 480, cy: 350, R: 205, m: 0.5, ouv: 1, trait: 1, sym: 1, fec: 1, ext: 0, gest: 5, rouge: "", cas: "", et: 0, ch: 0, chq: "fougere", n3: 0, sens: 0, rep: "symb", rl: 0, pl: 0, des: 0, leg: 0, doc: 0 };
 const PLAT = { ouv: 0, trait: 0, sym: 0, fec: 0, ch: 1, cx: 490, cy: 360 };
 const REP = { cx: 490, cy: 262, R: 160, rl: 1 };
 
@@ -126,7 +126,7 @@ const STEPS = [
     ["En 1, juste après la fécondation", `Alors ton corps serait en ${N1}. Il est en ${html(formule(HO, 1))} : la méiose vient en 3, quand se forment les gamètes.`],
     ["En 2, à mi-chemin", `Alors un corps en ${N1} vivrait après la méiose, comme la lame. Chez l’Homme, seuls les gamètes sont en ${N1} : c’est 3.`],
     ["En 3, juste avant la fécondation", `C’est là : ton corps est en ${html(formule(HO, 1))}, et seuls les gamètes ont ${nombre(HO, 2)} chromosomes.`, 1]]) } },
-{ cle: "glisser", beat: 1, scene: "roue", set: { ...R0, cas: "glisser" }, ctl: "glisser", need: () => S.cyG.carte >= 3, needLabel: "Règle les trois vies",
+{ cle: "glisser", beat: 1, scene: "roue", set: { ...R0, cas: "glisser" }, ctl: "glisser", need: () => S.cyG.fini, needLabel: "Règle les trois vies",
   text: ["À chaque tour, une méiose et une fécondation. Seule la place de la méiose change.", { t: "Règle la roue pour chaque vie, puis valide.", fort: true }] },
 { cle: "tavelure", beat: 1, scene: "roue", tag: "SM-A, 2018 normale", set: { ...R0, ...PLAT, chq: "venturia", m: 0.1, cas: "venturia" }, sujet: "lire un cycle",
   text: ["Le champignon de la tavelure tache les feuilles du pommier.", "Le sujet dit : « Les cellules œufs obtenues entrent en méiose suivie d’une mitose ». Les [[ascospore|cellules qui en sortent]] germent sur les feuilles, par mitoses.", { t: "Le champignon qui tache la feuille vit…", fort: true }],
@@ -179,7 +179,7 @@ const STEPS = [
 { cle: "symboles", beat: 3, scene: "roue", set: { ...R0, ...REP, rep: "symb", cas: "symb" }, ctl: "schema", need: () => S.cySch.symb.n >= REPERES_SYMB.length, needLabel: "Pose les sept légendes",
   text: ["Voici le cercle des corrigés du bac.", { t: "Pose les sept légendes.", fort: true }] },
 { cle: "deux-meioses", beat: 3, scene: "roue", set: { ...R0, cx: 420, cy: 380, m: 0.9, sym: 0, cas: "deuxm" }, sujet: "combien de méioses dessiner",
-  text: ["Passe au cercle de l’Homme. Chez lui, la méiose donne directement les gamètes.", { t: "Combien de symboles de méiose dessines-tu ?", fort: true }],
+  text: ["Passe au cercle de l’Homme. Jusqu’ici, on n’y dessinait qu’une méiose, pour simplifier. Chez lui, elle donne directement les gamètes.", { t: "Combien de symboles de méiose dessines-tu ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { sym: 1, ext: 1, et: 1 }, d: 1300 }], apres: { html: "Chez la femelle, une seule des quatre cellules devient un gamète. On dessine quand même les quatre branches." }, ...VF([
     ["Deux : un par gamète", true, "Oui : deux gamètes arrivent à la fécondation, et chacun sort de sa propre méiose."],
     ["Un : un seul par cycle", false, "C’est vrai pour la fougère : sa méiose donne des spores, et les gamètes viennent plus tard. Ici, chaque gamète sort d’une méiose.", "Combien de gamètes arrivent à la fécondation ?"],
@@ -207,7 +207,7 @@ const STEPS = [
 /* ===== 4. un exemple commenté : Allomyces, 2026 normale ===== */
 { cle: "bac-geste", beat: 4, scene: "allo", tag: "SM-A, 2026 normale", set: { doc: 1, uni: 0 }, sujet: "la méthode", html: () => enonce("allo", true),
   text: ["Voici le sujet de 2026. Lis l’énoncé, puis le document.", { t: "Par quoi commences-tu ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { uni: 1 }, d: 600 }], apres: { html: `<b>La méthode.</b><ol class="cy-meth"><li>L’union donne une cellule en ${N2}.</li><li>Une mitose garde le nombre.</li><li>Les cellules qui s’unissent sont en ${N1}.</li><li>Entre les deux, une seule place pour la méiose.</li></ol>` }, ...VF([
+  pari: { label: "Réponds : par quoi commences-tu ?", reveal: [{ p: { uni: 1 }, d: 600 }], apres: { html: `<b>La méthode.</b><ol class="cy-meth"><li>L’union donne une cellule en ${N2}.</li><li>Une mitose garde le nombre.</li><li>Les cellules qui s’unissent sont en ${N1}.</li><li>Entre les deux, une seule place pour la méiose.</li></ol>` }, ...VF([
     [`Par l’union : elle ouvre la phase en ${N2}`, true, "Oui : l’énoncé dit où elle est. De là, tu suis les mitoses."],
     [`Par la méiose : elle fait passer de ${N2} à ${N1}`, false, "C’est ce qu’on cherche, mais l’énoncé ne dit pas où elle est. Pars de ce qu’il dit : l’union.", "L’énoncé dit-il où se fait la méiose ?"],
     ["Par le thalle (I) : l’énoncé commence par lui", false, `L’énoncé ne dit pas si ce [[thalle]] est en ${N1} ou en ${N2}. L’union, elle, donne du ${N2} à coup sûr.`, `Sais-tu déjà si le thalle (I) est en ${N1} ou en ${N2} ?`]]) } },
@@ -223,19 +223,19 @@ const STEPS = [
     [`gamétogène, ${A1}, car il produit des gamètes par mitose`, true, "Oui : le nom, la formule, et <i>car</i> suivi de ce qu’il produit."],
     [`gamétogène, ${A2}, car il produit des gamètes par méiose`, false, `Tu as suivi la règle des animaux. L’énoncé dit « par mitoses » : le thalle (II) est déjà en ${N1}.`, "Par quelle division (b₁) et (b₂) sont-elles produites ?"],
     [`sporogène, ${A1}, car il produit des spores par mitose`, false, "(b₁) et (b₂) s’unissent : ce sont des gamètes. Une spore germe seule.", "Que font (b₁) et (b₂) après leur libération ?"]]) } },
-{ cle: "bac-figure", beat: 4, scene: "roue", set: { ...R0, ...REP, rep: "allo" }, ctl: "schema", html: () => enonce("allo"), need: () => S.cySch.allo.n >= REPERES_ALLO.length, needLabel: "Pose les sept légendes",
-  text: ["Question 2. Trace d’abord ton cercle en entier sur une feuille.", { t: "Puis pose ici les sept légendes, et compare avec ton dessin.", fort: true }] },
+{ cle: "bac-figure", beat: 4, scene: "roue", set: { ...R0, ...REP, rep: "allo", doc: 1 }, ctl: "schema", html: () => enonce("allo"), need: () => S.cySch.allo.n >= REPERES_ALLO.length, needLabel: "Pose les sept légendes",
+  text: ["Question 2. Trace d’abord ton cercle en entier sur une feuille.", { t: "Puis affiche le cercle, pose les sept légendes, et compare.", fort: true }] },
 { cle: "bac-type", beat: 4, scene: "roue", set: { ...R0, ...REP, rep: "allo", pl: 7 }, sujet: "nommer le type", html: () => enonce("allo"),
   text: ["Dernière ligne : le type, avec une phrase pour le justifier.", { t: "Laquelle écris-tu ?", fort: true }],
   pari: { label: "Réponds", ...VF([
-    [`Haplodiplophasique : un thalle en ${N2}, un thalle en ${N1}`, true, "Oui : 0,25 pour le type. La phrase n’est pas demandée ici ; elle montre que tu ne devines pas."],
+    [`Haplodiplophasique : un thalle en\u00a0${N2}, un thalle en\u00a0${N1}`, true, "Oui : 0,25 pour le type. La phrase n’est pas demandée ici ; elle montre que tu ne devines pas."],
     [`Diplophasique : l’énoncé donne la formule ${A2}`, false, `La formule d’une espèce s’écrit en ${N2}. Elle ne dit pas ce qui est vécu en ${N1}.`, `Le thalle (II) est-il en ${N1} ou en ${N2} ?`],
-    [`Haplophasique : les spores et les gamètes sont en ${N1}`, false, `C’est vrai aussi d’autres cycles. Il faut regarder les corps : le thalle (I) est en ${N2}.`, `Y a-t-il un corps en ${N2} ?`]]) } },
+    [`Haplophasique : les spores et les gamètes sont en\u00a0${N1}`, false, `C’est vrai aussi d’autres cycles. Il faut regarder les corps : le thalle (I) est en ${N2}.`, `Y a-t-il un corps en ${N2} ?`]]) } },
 
 /* ===== 5. à toi : 2025 normale, 2023 rattrapage, 2021 normale ===== */
 { cle: "bac2-generations", beat: 5, scene: "coelo", tag: "SM-A, 2025 normale", set: { doc: 1, vrac: 0, sch: 0, fig: 0 }, sujet: "justifier une génération", html: () => enonce("coelo", true),
   text: ["Question 1, avec les choix de la version adaptée de la même épreuve.", { t: "« Dans le cycle du parasite étudié, le [[mycelium|mycélium]] \"D\" représente la génération : »", fort: true }],
-  pari: { label: "Réponds", fixe: true, apres: { html: `À toi pour "B" : <i>génération … car il produit … qui …</i>${volet("Voir les deux lignes du corrigé", cite("<b>Mycélium \"B\" :</b> génération sporogène car il produit les spores (d) qui germent pour donner la génération gamétogène … (0.5 pt)", "<b>Mycélium \"D\" :</b> génération gamétogène car il produit les gamètes (a) et (a') qui fusionnent pour donner le zygote (b) … (0.5 pt)") + `<p>Ce corrigé n’écrit pas ${N1} et ${N2} ici.</p>`)}` }, ...VF([
+  pari: { label: "Réponds : la génération du mycélium \"D\"", fixe: true, apres: { html: `À toi pour "B" : <i>génération … car il produit … qui …</i>${volet("Voir les deux lignes du corrigé", cite("<b>Mycélium \"B\" :</b> génération sporogène car il produit les spores (d) qui germent pour donner la génération gamétogène … (0.5 pt)", "<b>Mycélium \"D\" :</b> génération gamétogène car il produit les gamètes (a) et (a') qui fusionnent pour donner le zygote (b) … (0.5 pt)") + `<p>Ce corrigé n’écrit pas ${N1} et ${N2} ici.</p>`)}` }, ...VF([
     ["gamétogène diploïde qui produit les gamètes", false, `Le rôle est bon, pas la formule. Deux générations alternent, comme chez la fougère : celle qui donne les gamètes est en ${N1}.`, `Chez la fougère, la lame est-elle en ${N1} ou en ${N2} ?`],
     ["gamétogène haploïde qui produit les gamètes", true, `Oui : (a) et (a') fusionnent, ce sont des gamètes. Deux générations alternent, comme chez la fougère : celle qui donne les gamètes est en ${N1}.`],
     ["sporogène diploïde qui produit les spores", false, "(a) et (a') fusionnent : ce sont des gamètes, pas des spores. Revois aussi la formule.", "Que font (a) et (a') ?"],
@@ -254,7 +254,7 @@ const STEPS = [
     ["(a), (a') et (b)", false, `(b) naît de la fécondation : elle est déjà en ${N2}.`, "(b) est-elle avant ou après la fécondation ?"]]) } },
 { cle: "bac3-cellules", beat: 5, scene: "helix", tag: "SM-A, 2023 rattrapage", set: { doc: 1, fig: 0 }, sujet: "la formule d’une cellule", html: () => enonce("helix", true),
   text: ["L’énoncé dit combien l’escargot a de chromosomes. La cellule (b₁) grossit et devient (b₂).", "(b₂) « subit deux divisions successives pour donner des cellules (b₃) ».", { t: "Quelle est la formule de (b₂), et pourquoi ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `Le corrigé, 0,25 pt par ligne :<table class="cy-tab"><thead><tr><th>Cellule</th><th>Formule</th><th>Justification</th></tr></thead><tbody><tr><td>(a₁)</td><td>2n = 54</td><td>cellule germinale mère qui va subir la méiose</td></tr><tr><td>(a₂)</td><td>n = 27</td><td>cellule qui résulte de la méiose</td></tr><tr><td>(b₁)</td><td>2n = 54</td><td>cellule germinale mère qui augmente la taille sans subir la méiose</td></tr><tr><td>(b₂)</td><td>2n = 54</td><td>cellule germinale mère qui va subir la méiose</td></tr></tbody></table>« Sans subir la méiose » : comprends « pas encore ».` }, ...VF([
+  pari: { label: "Réponds : la formule de (b₂), et pourquoi", apres: { html: `Le corrigé, 0,25 pt par ligne :<table class="cy-tab"><thead><tr><th>Cellule</th><th>Formule</th><th>Justification</th></tr></thead><tbody><tr><td>(a₁)</td><td>2n = 54</td><td>cellule germinale mère qui va subir la méiose</td></tr><tr><td>(a₂)</td><td>n = 27</td><td>cellule qui résulte de la méiose</td></tr><tr><td>(b₁)</td><td>2n = 54</td><td>cellule germinale mère qui augmente la taille sans subir la méiose</td></tr><tr><td>(b₂)</td><td>2n = 54</td><td>cellule germinale mère qui va subir la méiose</td></tr></tbody></table>« Sans subir la méiose » : comprends « pas encore ».` }, ...VF([
     [`${H2}, car elle va subir la méiose`, true, "Oui : les deux divisions successives sont la méiose, et (b₂) est encore avant."],
     [`${H1}, car elle est déjà un gamète`, false, "Tu as sauté une étape. Le gamète est (b₃), après les deux divisions.", "(b₂) est-elle avant ou après les deux divisions ?"],
     [`${H2}, car elle sort de la méiose`, false, `La formule est juste, pas la raison. Sortie de la méiose, elle serait en ${N1}.`, "Les deux divisions viennent-elles avant (b₂), ou après elle ?"],
@@ -267,7 +267,7 @@ const STEPS = [
     ["Deux fois, juste après la fécondation", false, `Alors l’œuf ferait sa méiose aussitôt, et l’escargot serait en ${N1}. Or ${H2}.`, `Le corps de l’escargot est-il en ${N1} ou en ${N2} ?`]]) } },
 { cle: "seul", beat: 5, scene: "anti", tag: "SM-A, 2021 normale", set: { doc: 1, fig: 0 }, sujet: "le lieu de la méiose", html: () => enonce("anti", true),
   text: ["Dernier cycle, sans aide. Lis l’énoncé, réponds sur ta feuille, puis trace le cercle entier.", { t: "Sur ton dessin, où est la méiose ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { doc: 0, fig: 1 }, d: 1000 }],
+  pari: { label: "Réponds : où est la méiose ?", reveal: [{ p: { doc: 0, fig: 1 }, d: 1000 }],
     apres: { html: `Le corrigé, question 1 puis 2 :${cite("La méiose : se déroule au niveau du thalle III. (accepter : au niveau de l’élément f) … (0.25 pt)", "La fécondation : se déroule au niveau du thalle II … (0.25 pt)")}${cite("Le thalle I ; gamétophyte mâle : issue du développement de la spore (g) et produit les gamètes mâles (a) … (0.5 pt)", "Le thalle II ; gamétophyte femelle : issue du développement de la spore (g) et produit les gamètes femelles (b). … (0.5 pt)", "Le thalle III ; sporophyte : issue du développement du zygote (c) et produit des spores (g). … (0.5 pt)")}Question 3 : la figure (0,75 pt) et « type du cycle : ${type(CYCLES.antithamnion)} » (0,25 pt).${liste()}<p>Le corrigé ne parle pas des cellules (e). Réponse de la leçon : elles sont en ${N2}, car la méiose vient plus tard.</p>` }, ...VF([
     ["Au thalle III, qui donne les cellules (g)", true, "Oui, c’est la réponse du corrigé. Chaque élément (f) libère « 4 cellules (g) », la marque d’une méiose, et chacune germe."],
     ["À l’organe (d), qui donne les cellules (e)", false, "Tu as pris des cellules qui se dispersent pour des spores de méiose. Il n’y a qu’une méiose par tour, et les « 4 cellules (g) » la placent plus loin.", "Relis comment (c) devient l’organe (d) : par quelle division ?"],
@@ -323,7 +323,7 @@ function finHTML() {
   if (ctx.rep("homme") != null) paris.push(ctx.rep("homme") === 2 ? "tu avais placé la méiose de l’Homme" : "la place de la méiose de l’Homme t’a surpris");
   const rate = PIEGES.filter(([k]) => k.some((c) => ctx.juste(c) === false)).map(([, p, e]) => `<li>Le piège « ${p} » : ${e}.</li>`).join("");
   return ty(`<p class="cy-res">${phrase}</p>${paris.length ? `<div class="pari-k">Tes paris</div><ul class="cy-paris">${paris.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`
-    + `<p class="cy-res">Un cycle comme la tavelure t’attend dans les exercices, à dessiner.</p><a class="lien-exos" href="/pilote/cycles/exercices">Faire les exercices →</a>`
+    + `<p class="cy-res">Dans les exercices, des cycles inconnus t’attendent, à dessiner.</p><a class="lien-exos" href="/pilote/cycles/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary>${rate ? `<div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${rate}</ol></div>` : ""}`
     + `<div class="next"><div class="pari-k">Les cinq gestes</div><ol><li>Le cercle, et la fécondation à droite.</li><li>Le zygote, juste dessous.</li><li>Deux traits jusqu’à la méiose.</li><li>Un seul trait, d’une seule branche.</li><li>Les noms, les formules, la légende.</li></ol></div></details>`);
 }
@@ -338,14 +338,14 @@ const accroche = (v) => (v <= 0.15 ? 0.1 : v >= 0.85 ? 0.9 : v);
 const heure = (m) => { const h = Math.round(3 + 12 * m) % 12; return `méiose à ${h || 12} heures`; };
 const CTL = {
   // les trois vies : on règle la place de la méiose, puis on valide ; la lecture ne paraît qu'après
-  glisser: { html: () => ty(`<div class="cy-carte" id="cycarte"></div><div class="ctl cy-regle"><button type="button" class="ctl-btn alt" id="cymontre" hidden disabled>Montre-moi</button><button type="button" class="cy-pas" id="cymoins" aria-label="Reculer la méiose">−</button><label class="cy-cur"><span>Place de la méiose</span><input type="range" id="cym" min="0.1" max="0.9" step="0.05" value="0.5"></label><button type="button" class="cy-pas" id="cyplus" aria-label="Avancer la méiose">+</button><button type="button" class="ctl-btn" id="cyval">Valider</button></div><p class="ctl-note" id="cynote" aria-live="polite"></p>`),
+  glisser: { html: (st) => { if (S.vu[st.k] === false) Object.assign(S.cyG, { carte: 0, err: 0, dit: "" }); return ty(`<div class="cy-carte" id="cycarte"></div><p class="ctl-note" id="cynote" aria-live="polite"></p><div class="ctl cy-regle"><button type="button" class="ctl-btn alt" id="cymontre" hidden disabled>Montre-moi</button><button type="button" class="cy-pas" id="cymoins" aria-label="Reculer la méiose">−</button><label class="cy-cur"><span>Place de la méiose</span><input type="range" id="cym" min="0.1" max="0.9" step="0.05" value="0.5"></label><button type="button" class="cy-pas" id="cyplus" aria-label="Avancer la méiose">+</button><button type="button" class="ctl-btn" id="cyval">Valider</button></div>`); },
     init() {
       const sc = scenes.roue, r = $("#cym"), G = S.cyG;
       const dire = (m) => r.setAttribute("aria-valuetext", heure(m));
       const poser = (v) => { const m = accroche(clamp(Math.round(v * 20) / 20, 0.1, 0.9)); ctx.stop(); sc.p.cas = "glisser"; sc.p.m = m; sc.render(); r.value = String(m); dire(m); };
       const voir = () => { const fini = G.carte >= 3; $("#cycarte").innerHTML = ty(fini ? "<b>Les trois vies sont réglées.</b>" : `<span class="cy-num">Vie ${G.carte + 1} sur 3</span><b>${CARTES[G.carte].t}</b>`);
         const b = $("#cymontre"), on = !fini && G.err >= 2; b.hidden = !on; b.disabled = !on; $("#cyval").disabled = fini; $("#cynote").innerHTML = ty(G.dit + (fini ? "<br>Le cercle ne mesure pas le temps : il montre ce qui est vécu." : "")); };
-      const reussi = (aide) => { const c = CARTES[G.carte]; G.carte++; G.err = 0; G.dit = `${aide ? "" : "Oui. "}${c.lu}`; voir(); ctx.majNav(); };
+      const reussi = (aide) => { const c = CARTES[G.carte]; G.carte++; G.err = 0; if (G.carte >= 3) G.fini = true; G.dit = `${aide ? "" : "Oui. "}${c.lu}`; voir(); ctx.majNav(); };
       r.addEventListener("input", () => poser(+r.value));
       $("#cymoins").addEventListener("click", () => poser(sc.p.m <= 0.1501 ? 0.1 : sc.p.m >= 0.8999 ? 0.8 : sc.p.m <= 0.2001 ? 0.1 : sc.p.m - 0.05));
       $("#cyplus").addEventListener("click", () => poser(sc.p.m <= 0.1001 ? 0.2 : sc.p.m + 0.05));
@@ -355,19 +355,22 @@ const CTL = {
     } },
   // un cercle à légender : un repère à la fois ; une légende fausse se grise et reçoit un indice
   schema: { html: (st) => { const k = st.cle === "symboles" ? "symb" : "allo", R = k === "symb" ? REPERES_SYMB : REPERES_ALLO; const L = [...R.map((x) => x.t), ...(k === "symb" ? Object.keys(EN_TROP_SYMB) : [])].sort((a, b) => a.localeCompare(b, "fr"));
-      return `<p class="ctl-note" id="cysch" aria-live="polite"></p><div class="ctl"><div class="cy-chips" role="group" aria-label="Les légendes">${L.map((t) => `<button type="button" class="cy-chip ctl-btn" data-leg="${t}">${t.replace(/\((2?)n\)/, "($1<i>n</i>)")}</button>`).join("")}</div></div><div id="cyfin"></div>`; },
+      return `${k === "allo" && !S.cySch.allo.trace ? '<div class="ctl" id="cytrace"><button type="button" class="ctl-btn">J’ai tracé mon cercle</button></div>' : ""}<p class="ctl-note" id="cysch" aria-live="polite"></p><div class="ctl" id="cyleg"><div class="cy-chips" role="group" aria-label="Les légendes">${L.map((t) => `<button type="button" class="cy-chip ctl-btn" data-leg="${t}">${t.replace(/\((2?)n\)/, "($1<i>n</i>)")}</button>`).join("")}</div></div><div id="cyfin"></div>`; },
     init(st) {
       const k = st.cle === "symboles" ? "symb" : "allo", R = k === "symb" ? REPERES_SYMB : REPERES_ALLO, Z = S.cySch[k], sc = scenes.roue;
       const suite = k === "symb" ? `<p class="cy-suite">Au centre, deux noms de plus : ceux des corrigés de 2021 et de 2022. D’autres corrigés écrivent « phase haploïde » et « phase diploïde ».</p>`
         : `<p class="cy-suite">Tu peux tourner ton cercle : un corrigé dit « Accepter toute représentation correcte ». Prends quand même une habitude : la fécondation à droite.</p>${liste()}<p class="cy-suite">Cette liste est la nôtre. Le corrigé donne 0,75 pour la figure entière.</p>`;
-      const sync = (msg) => { const n = Z.n, fini = n >= R.length; sc.render();
-        root.querySelectorAll("[data-leg]").forEach((b) => { const t = b.dataset.leg, place = R.findIndex((x) => x.t === t), pose = place >= 0 && place < n; b.disabled = fini || pose || Z.ko.has(t); b.classList.toggle("cy-place", pose); });
+      const sync = (msg) => { const n = Z.n, fini = n >= R.length, att = k === "allo" && !Z.trace; sc.render(); $("#cyleg").style.display = $("#cysch").style.display = att ? "none" : "";
+        root.querySelectorAll("[data-leg]").forEach((b) => { const t = b.dataset.leg, place = R.findIndex((x) => x.t === t), pose = place >= 0 && place < n; b.disabled = att || fini || pose || Z.ko.has(t); b.classList.toggle("cy-place", pose); });
         $("#cysch").innerHTML = ty((msg ? msg + "<br>" : "") + (fini ? "<b>Les sept légendes sont posées.</b>" : `<b>Repère ${n + 1} : quelle légende ?</b>`)); $("#cyfin").innerHTML = fini ? ty(suite) : ""; };
       root.querySelectorAll("[data-leg]").forEach((b) => b.addEventListener("click", () => {
         const n = Z.n; if (n >= R.length) return; const t = b.dataset.leg;
         if (t === R[n].t) { Z.n = n + 1; Z.ko = new Set(); sync(`${n + 1}. ${t} : juste.`); ctx.majNav(); }
         else { Z.ko.add(t); sync(`Pas « ${t} » ici. ${(k === "symb" && EN_TROP_SYMB[t]) || R[n].i}`); }
+        // la légende posée se grise : le clavier continue sur la suivante
+        const s = root.querySelector("[data-leg]:not([disabled])"); if (s) s.focus({ preventScroll: true });
       }));
+      const tr = $("#cytrace"); if (tr) tr.querySelector("button").addEventListener("click", () => { Z.trace = true; tr.remove(); sync(""); const s = root.querySelector("[data-leg]"); if (s) s.focus({ preventScroll: true }); });
       sync("");
     } },
   // les gestes, ligne à ligne, dans la police de l'interface
