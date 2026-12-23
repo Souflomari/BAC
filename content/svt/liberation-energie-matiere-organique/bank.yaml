@@ -2784,3 +2784,161 @@ entries:
           Tu peux ajouter un chiffre de l'énoncé : ces sédiments peuvent recevoir jusqu'à **2000 Gt**, soit plus de 40 ans d'émissions au rythme de 2015 (45 Gt/an).
 
           **L'oubli fréquent :** faire un seul calcul. Il y en a trois, et ils valent 0,75 point.
+
+  # 2019 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2019-normale-filiere-svt.md.
+  - id: bk-2019-n-x1
+    title: "La phosphocréatine chez un sprinteur"
+    source:
+      year: 2019
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2019 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 1 et 2 sur 4 (même adresse, « corrige »). Barème : 1 + 0,25 + 0,75 + 1,25 = 3,25.
+        Coquilles gardées : « la récupération ce fait », « du suivie », « document 3 ?. » ; dans le corrigé, «
+        membrane mitochondrial ». Courbes des documents 1 et 2 posées aux coordonnées du PDF. Le document 3 est un
+        tableau, rendu en texte.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 pts)**
+
+      Lors d'un exercice bref et intense, comme le sprint, la puissance musculaire développée est très importante. De ce fait la régénération d'ATP dépend d'un ensemble de réactions métaboliques. Afin de comprendre la relation entre ces réactions et l'approvisionnement de l'organisme en énergie chez un sprinteur, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/muscle
+        stem: |-
+          - On a mesuré la variation de la concentration d'ATP, de phosphocréatine au niveau du muscle et la concentration d'acide lactique dans le sang d'un sprinteur au cours d'un échauffement et d'une course de 10s environ. Le document 1 présente les résultats obtenus.
+
+          [[figure:2019-n-x1-document-1]]
+
+          **1**. **Décrivez** la variation de la concentration d'ATP, de phosphocréatine et d'acide lactique chez le sprinteur (document 1), puis **proposez** une explication concernant l'origine d'ATP lors de cet exercice. **(1pt)**
+        corrige_officiel: |-
+          **Description de la variation des trois composés :**
+
+          - **ATP :** Au cours des échauffements, la concentration d'ATP a diminué légèrement (de 6 mmol/L à 5 mmol/L). Pendant la course elle a atteint 4 mmol/L où elle est restée presque constante **0.25**
+          - **Phosphocréatine :** Sa concentration a diminué considérablement au cours de l'échauffement (de 22 mmol/L à 10 mmol/L).Cette diminution se poursuit durant la course pour atteindre 4 mmol/L à la fin de la course **0.25**
+          - **Acide lactique :** Il a augmenté légèrement au cours de l'échauffement (de 1,5 à 2 mmol/L) puis considérablement durant la course pour atteindre 8 mmol/L à la fin de la course **0.25**
+
+          **- Explication de l'origine d'ATP au cours de la course :**
+
+          L'hydrolyse de la phosphocréatine suivie de la fermentation lactique au niveau des fibres musculaires. **0.25**
+        reasoning: |-
+          **D'abord, les axes.** Il y en a deux. À gauche : phosphocréatine et ATP. À droite : acide lactique. Pour chaque courbe, regarde le bon axe.
+
+          **Ensuite, lis chaque courbe à trois moments.**
+
+          | (mmol/L) | Début de l'échauffement | Début de la course | Fin de la course |
+          |---|:-:|:-:|:-:|
+          | ATP | 6 | un peu plus de 5 | 4 |
+          | Phosphocréatine | 22 | environ 10,5 | 4 |
+          | Acide lactique | 1,5 | 2 | 8 |
+
+          **Ce qu'on en déduit.** Le muscle dépense beaucoup d'ATP pendant la course. Pourtant, l'ATP baisse très peu. C'est donc qu'il est **refait** au fur et à mesure. Avec quoi ?
+
+          - La **phosphocréatine** s'effondre : elle sert à refaire l'ATP, tout de suite.
+          - L'**acide lactique** monte : la **fermentation lactique** fonctionne, et elle aussi produit de l'ATP.
+
+          **Ce qu'on écrit.** Une phrase par courbe, avec deux valeurs, puis l'origine de l'ATP : la phosphocréatine, puis la fermentation lactique.
+
+          **Le piège :** lire l'acide lactique sur l'axe de gauche. Tu trouverais 16 au lieu de **8**.
+
+          **L'oubli fréquent :** les valeurs. « Ça diminue » ne suffit pas : écris **de combien à combien**, avec l'unité.
+      - id: "2"
+        revoir: pilote/muscle
+        stem: |-
+          - On a mesuré, chez un sportif, l'évolution du taux de phosphocréatine dans des biopsies musculaires prélevées au repos et après 45 s d'un exercice menant à l'épuisement (Post Exercice) et après 60s de récupération. Le document 2 présente les résultats obtenus.
+
+          [[figure:2019-n-x1-document-2]]
+
+          **2.** Sachant que la récupération ce fait grâce à l'apport en dioxygène par le sang, **proposez** une hypothèse expliquant l'évolution de la phosphocréatine (PCr) après 60 s de récupération (Document 2). **(0.25 pt)**
+        corrige_officiel: |-
+          **L'hypothèse :**
+
+          On accepte une hypothèse correcte qui met en relation la phosphocréatine et la respiration cellulaire. **0.25**
+        reasoning: |-
+          **Ce qu'on lit.** Le taux de phosphocréatine passe d'environ 82 % à 53 % après l'effort. Après 60 s de repos, il remonte à environ 69 %. La phosphocréatine est donc **refaite** pendant la récupération.
+
+          **L'indice.** L'énoncé parle de **dioxygène**. Qu'est-ce qui utilise le dioxygène dans une cellule ? La **respiration cellulaire**. Et que produit-elle ? De l'**ATP**.
+
+          **Ce qu'on écrit.** Par exemple : « Pendant la récupération, la respiration cellulaire produit de l'ATP, et cet ATP sert à refaire la phosphocréatine. »
+
+          **Une hypothèse, c'est une phrase qu'on pourra vérifier.** Elle propose une cause. Elle ne répète pas la courbe.
+
+          **L'oubli fréquent :** nommer la respiration. Sans ce mot, l'hypothèse n'a pas de lien avec le dioxygène.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          - Afin de vérifier l'hypothèse, on propose les documents 3 et 4.
+
+          Le document 3 présente les résultats du suivie de la concentration des trois composés phosphatés chez un sportif (PCr, ATP et phosphate inorganique « Pi ») avant un effort physique, lors d'un effort physique de courte durée et après récupération. Le document 4 explique la relation entre l'ATP et la phosphocréatine.
+
+          | | Avant l'effort | Pendant l'effort | Après récupération |
+          |:-:|:-:|:-:|:-:|
+          | Pi | + | +++ | + |
+          | ATP | ++ | ++ | ++ |
+          | PCr | +++ | ++ | +++ |
+
+          **+ :** Faible concentration ; ++ : Moyenne concentration; +++ : Forte concentration
+
+          **Document 3**
+
+          [[figure:2019-n-x1-document-4]]
+
+          **3. Quelles sont** les informations à dégager du tableau du document 3 ?. **(0.75 pt)**
+        corrige_officiel: |-
+          **Les informations à dégager du document 3:**
+
+          - La concentration de Pi est forte pendant l'effort physique et elle est faible durant les deux autres phases **0.25**
+          - La concentration de l'ATP est stable à une valeur moyenne au cours des trois phases **0.25**
+          - La concentration du PCr est moyenne pendant l'effort physique et elle est forte durant les deux autres phases. **0.25**
+        reasoning: |-
+          Lis le tableau **ligne par ligne**, de gauche à droite. Une ligne, une phrase, 0,25 point.
+
+          - **Pi** : + puis +++ puis +. Il monte pendant l'effort, puis revient à son niveau de départ.
+          - **ATP** : ++ partout. Il **ne change pas**.
+          - **PCr** : +++ puis ++ puis +++. Elle baisse pendant l'effort, puis se reconstitue.
+
+          Pi et PCr varient en **sens inverse**. Garde cette remarque pour la question 4.
+
+          **Le piège :** expliquer déjà. La question demande seulement ce que montre le tableau.
+
+          **L'oubli fréquent :** la ligne de l'ATP. « Rien ne change » est une information, et ici c'est même la plus étonnante.
+      - id: "4"
+        revoir: pilote/muscle
+        stem: |-
+          **4.** En vous aidant de votre réponse à la question 3 et en exploitant les données du document 4, **établissez** la relation entre les variations de ces trois composés phosphatés : PCr, ATP et Pi chez un sprinteur lors de l'exercice et après récupération puis **vérifiez** l'hypothèse proposée en réponse à la question 2. **(1.25pts)**
+        corrige_officiel: |-
+          **La relation entre les trois composés :**
+
+          **Au cours de l'effort :** l'hydrolyse d'ATP en ADP et Pi avec libération de l'énergie qui assure la contraction musculaire. Ceci explique l'augmentation de la concentration de Pi **0.25**
+
+          La stabilité d'ATP au cours de l'effort musculaire s'explique par sa régénération à partir de l'hydrolyse de la phosphocréatine **0.25**
+
+          **La récupération :** En présence d'O₂ l'oxydation respiratoire permet la synthèse d'une grande quantité d'ATP. **0.25**
+
+          Cette dernière permet la régénération de la phosphocréatine au niveau de la membrane mitochondrial. **0.25**
+
+          **Vérification de l'hypothèse** doit tenir compte de la relation entre la respiration cellulaire et la régénération de la phosphocréatine. **0.25**
+        reasoning: |-
+          Le document 4 se lit en deux moitiés.
+
+          **En bas, dans la fibre : pendant l'effort.**
+
+          1. ATP → ADP + **Pi** : l'énergie sert à la contraction. Voilà pourquoi **Pi monte**.
+          2. **PCr** + ADP → Cr + ATP : la phosphocréatine donne son phosphate. Voilà pourquoi **PCr baisse** et pourquoi l'**ATP reste stable**.
+
+          **En haut, dans la mitochondrie : pendant la récupération.**
+
+          3. Avec le dioxygène, la **respiration** produit beaucoup d'ATP.
+          4. ATP + Cr → ADP + **PCr** : la phosphocréatine est refaite. Voilà pourquoi **PCr remonte**.
+
+          **La vérification.** Reviens à ton hypothèse de la question 2 et écris-le clairement : « L'hypothèse est **confirmée** : c'est l'ATP de la respiration qui permet de refaire la phosphocréatine. »
+
+          **Le piège :** écrire que l'ATP ne sert à rien parce qu'il ne varie pas. Il est dépensé **et** refait à la même vitesse. C'est comme une baignoire dont le robinet et la bonde sont ouverts : le niveau ne bouge pas, mais l'eau circule.
+
+          **L'oubli fréquent :** la vérification. Elle vaut 0,25 point, et elle tient en une phrase.

@@ -521,3 +521,232 @@ entries:
           **Pour t'en souvenir :** l'ordre est toujours le même, B – D – G – P.
 
           **L'oubli fréquent :** les filons de dolérite. Beaucoup d'élèves passent du basalte au gabbro, et décalent tous les noms suivants.
+
+  # 2019 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2019-normale-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2019-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      **L'usage de la calculatrice non programmable est autorisé**
+    examen_seul: true
+    source:
+      year: 2019
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2019 session normale, filière SVT, code NS 32F, pages 1 et 2 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-sujet.pdf)
+        ; corrigé NR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : I 1 (0,5 + 0,5) + II 2 (0,5 x 4) + III 1
+        (0,25 x 4) + IV 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II et la liste du III sont servis proposition
+        par proposition. Tournures gardées : « au dessous » sans trait d'union ; dans le corrigé, « chaîne de montagne
+        résultante ».
+    questions:
+      - id: I-1
+        stem: |-
+          **I. Définissez** les notions suivantes :
+
+          **1.** Faille inverse. **(0.5 pt)**
+        corrige_officiel: |-
+          **Définitions :**
+
+          **1. faille inverse** : déformation tectonique cassante caractérisée par un mouvement relatif de raccourcissement des deux compartiments séparés. **0.5**
+        reasoning: |-
+          Trois éléments à placer :
+
+          - **quoi ?** une **cassure** des roches, avec deux compartiments qui se déplacent ;
+          - **quel mouvement ?** un compartiment monte **par-dessus** l'autre ;
+          - **quel effet ?** le terrain est **raccourci**.
+
+          Imagine que tu pousses un livre coupé en biais par les deux bouts : une moitié grimpe sur l'autre, et l'ensemble devient plus court. La faille inverse vient d'une **compression**.
+
+          **Le piège :** écrire seulement « une cassure des roches ». Une faille normale en est une aussi, mais elle **étire** le terrain. C'est le mot « raccourcissement » qui fait la différence.
+      - id: I-2
+        stem: |-
+          **2.** Chaîne de collision. **(0.5 pt)**
+        corrige_officiel: |-
+          **2. Chaîne de collision** : chaîne de montagne résultante d'un affrontement de deux lithosphères continentales suite à la fermeture du domaine océanique qui les séparait **0.5**
+        reasoning: |-
+          Raconte l'histoire en deux temps :
+
+          - **avant** : un océan sépare deux continents. Il se ferme par subduction ;
+          - **ensuite** : les deux **lithosphères continentales** se rencontrent. Aucune ne plonge vraiment, elles se plissent et s'épaississent : une chaîne de montagnes se forme.
+
+          Exemple à donner : l'**Himalaya**, entre l'Inde et l'Asie.
+
+          **L'oubli fréquent :** la fermeture de l'océan. Sans elle, ta phrase ne dit pas pourquoi les deux continents se touchent.
+      - id: II-1
+        points: 0.5
+        revoir: svt/theorie-tectonique-plaques
+        stem: |-
+          **II.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte.
+
+          **Recopiez** les couples (1,…) ; (2,…) ; (3,…) ; (4,…) sur votre feuille de rédaction, et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1. En comparaison avec la croûte continentale, la croûte océanique est :**
+
+          a. plus épaisse et plus dense;
+
+          b. plus épaisse et moins dense ;
+
+          c. moins épaisse et plus dense ;
+
+          d. moins épaisse et moins dense.
+        corrige_officiel: |-
+          (1, c) — **0.5**
+        reasoning: |-
+          Deux questions, une à la fois.
+
+          | | Croûte océanique | Croûte continentale |
+          |---|---|---|
+          | **Épaisseur** | 5 à 10 km | 30 à 70 km |
+          | **Roches** | basalte, gabbro | surtout granite |
+          | **Densité** | plus forte | plus faible |
+
+          La croûte océanique est donc **moins épaisse** et **plus dense** : réponse **c**.
+
+          **Pour t'en souvenir :** quand une plaque océanique rencontre un continent, c'est elle qui plonge. Elle est la plus dense.
+      - id: II-2
+        points: 0.5
+        stem: |-
+          **2. Les zones de subduction sont caractérisées par un volcanisme andésitique lié à la fusion partielle de la péridotite:**
+
+          a. hydratée de la plaque en subduction ;
+
+          b. non hydratée de la plaque en subduction ;
+
+          c. hydratée de la plaque chevauchante ;
+
+          d. non hydratée de la plaque chevauchante.
+        corrige_officiel: |-
+          (2, c) — **0.5**
+        reasoning: |-
+          Suis l'eau.
+
+          1. La plaque océanique qui plonge contient de l'**eau** dans ses minéraux.
+          2. En s'enfonçant, elle chauffe et **perd** cette eau.
+          3. L'eau **monte** dans la péridotite placée juste au-dessus : celle de la plaque **chevauchante**. Cette péridotite devient **hydratée**.
+          4. L'eau abaisse la température à laquelle la péridotite commence à fondre : elle fond en partie.
+
+          Réponse **c**.
+
+          **Le piège :** la réponse a. C'est bien la plaque plongeante qui apporte l'eau, mais ce n'est pas elle qui fond : elle est trop froide.
+      - id: II-3
+        points: 0.5
+        stem: |-
+          **3. L'ophiolite est un complexe rocheux constitué par les roches suivantes :**
+
+          a. péridotite, andésite, filons doléritiques et basalte;
+
+          b. andésite, gabbro, filons doléritiques et basalte;
+
+          c. péridotite, gabbro, andésite et basalte;
+
+          d. péridotite, gabbro, filons doléritiques et basalte.
+        corrige_officiel: |-
+          (3, d) — **0.5**
+        reasoning: |-
+          Une ophiolite est un morceau de **lithosphère océanique** resté sur un continent. De bas en haut, on y trouve toujours les mêmes roches :
+
+          **péridotite → gabbro → filons doléritiques → basalte**
+
+          C'est la réponse **d**.
+
+          **Le raccourci :** les trois autres réponses contiennent l'**andésite**. Or l'andésite est la lave des zones de subduction, elle n'appartient pas au plancher océanique. Tu peux donc les barrer d'un coup.
+      - id: II-4
+        points: 0.5
+        stem: |-
+          **4. Les zones de subduction, sont caractérisées par des anomalies thermiques:**
+
+          a. positives selon le plan de Bénioff et négatives au niveau de l'arc volcanique;
+
+          b. positives selon le plan de Bénioff et au niveau de l'arc volcanique ;
+
+          c. négatives selon le plan de Bénioff et au niveau de l'arc volcanique ;
+
+          d. négatives selon le plan de Bénioff et positives au niveau de l'arc volcanique.
+        corrige_officiel: |-
+          (4, d) — **0.5**
+        reasoning: |-
+          Une anomalie thermique **négative**, c'est un endroit plus **froid** que ce qu'on attend à cette profondeur. **Positive** : plus **chaud**.
+
+          - **Le plan de Bénioff** suit la plaque qui plonge. Elle vient de la surface, elle est froide, et elle se réchauffe lentement. L'anomalie est **négative**.
+          - **L'arc volcanique**, c'est la ligne des volcans. Du magma chaud y monte. L'anomalie est **positive**.
+
+          Réponse **d**.
+
+          **Le piège :** penser que tout est chaud dans une zone de subduction, à cause des volcans. La plaque plongeante, elle, reste froide longtemps.
+      - id: III-a
+        points: 0.25
+        revoir: svt/theorie-tectonique-plaques
+        stem: |-
+          **III. Recopiez,** sur votre feuille de rédaction, la lettre qui correspond à chaque suggestion, et **écrivez** devant chacune d'elles « **vrai** » ou « **faux** » : **(1 pt)**
+
+          **a** — La croûte océanique est formée de granites et de gabbro.
+        corrige_officiel: |-
+          (a- faux) — **0.25**
+        reasoning: |-
+          Il y a bien du **gabbro**. Mais le **granite** est la roche de la croûte **continentale**. La croûte océanique est faite de **basalte** et de gabbro. **Faux.**
+
+          **Le piège :** la phrase est à moitié juste. Une seule erreur suffit pour répondre « faux ».
+      - id: III-b
+        points: 0.25
+        stem: |-
+          **b** — Au niveau des zones de subduction, les foyers sismiques se répartissent selon un plan oblique au dessous de la plaque chevauchante.
+        corrige_officiel: |-
+          (b- vrai) — **0.25**
+        reasoning: |-
+          **Vrai.** Les séismes suivent la plaque qui plonge. Près de la fosse, leurs foyers sont peu profonds. Plus on avance sous la plaque chevauchante, plus ils sont profonds. Reliés, ils dessinent un plan incliné : le **plan de Bénioff**.
+      - id: III-c
+        points: 0.25
+        stem: |-
+          **c** — La chaîne d'obduction résulte de l'enfouissement d'une plaque océanique sous une plaque continentale.
+        corrige_officiel: |-
+          (c- faux) — **0.25**
+        reasoning: |-
+          **Faux.** La phrase décrit la **subduction**. L'obduction est le mouvement **inverse** :
+
+          - **subduction** : la lithosphère océanique passe **sous** le continent ;
+          - **obduction** : un morceau de lithosphère océanique passe **sur** le continent. On le retrouve ensuite en montagne : c'est l'**ophiolite**.
+
+          **Pour t'en souvenir :** « sub » veut dire **sous**, comme dans « submerger ».
+      - id: III-d
+        points: 0.25
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **d** — Un pli-faille résulte d'une faille suivie d'un pli.
+        corrige_officiel: |-
+          (d- faux) — **0.25**
+        reasoning: |-
+          **Faux.** L'ordre est inversé.
+
+          1. Les couches sont comprimées : elles se courbent. C'est le **pli**.
+          2. La compression continue : le pli s'étire, puis casse. C'est la **faille**.
+
+          Un pli-faille est donc un pli **suivi** d'une faille. Le nom donne l'ordre : pli, puis faille.
+      - id: IV
+        stem: |-
+          **IV. Recopiez** les couples (1, ….) ; (2, ….) ; (3, ….) ; (4, ….) et **adressez** à chaque numéro du groupe 1, la lettre correspondante du groupe 2. **(1 pt)**
+
+          | Groupe 1 : les roches | Groupe 2: les caractéristiques |
+          |---|---|
+          | **1**. L'andésite | **a.** Roche magmatique à structure grenue appartenant à la croûte océanique. |
+          | **2**. L'ophiolite | **b**. Complexe rocheux appartenant à la lithosphère océanique. |
+          | **3**. Le gabbro | **c**. Roche magmatique à structure microlithique caractérisant les zones de subduction. |
+          | **4**. La péridotite | **d**. Roche magmatique à structure grenue appartenant au manteau supérieur. |
+          | | **e**. Roche magmatique à structure grenue caractérisant les zones de collision. |
+        corrige_officiel: |-
+          (1, c) ; (2, b) ; (3, a) ; (4, d) — **0.25×4**
+        reasoning: |-
+          Commence par la plus facile. Un seul choix parle d'un **complexe** de roches : c'est l'**ophiolite**. **2 → b.**
+
+          Pour les trois autres, demande-toi **où** se trouve la roche.
+
+          - **L'andésite** est la lave des zones de subduction. Elle refroidit vite : ses cristaux sont minuscules, sa structure est **microlithique**. **1 → c.**
+          - **Le gabbro** est dans la croûte océanique, sous le basalte. Il refroidit lentement, ses cristaux se voient à l'œil nu : structure **grenue**. **3 → a.**
+          - **La péridotite** est la roche du **manteau supérieur**. **4 → d.**
+
+          **Le piège :** il reste une lettre, **e**. C'est le granite des zones de collision, et il n'est pas dans le groupe 1. Cinq lettres pour quatre numéros : une ne sert pas.

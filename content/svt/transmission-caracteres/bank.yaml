@@ -2223,3 +2223,190 @@ entries:
           **Vérifie :** 50 + 21,65 + 21,65 + 3,35 + 3,35 = 100 %.
 
           **Le piège :** donner 13,4 % à chaque gamète recombiné. C'est 13,4 % pour les **deux** ensemble.
+
+  # 2019 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2019-normale-filiere-svt.md.
+  - id: bk-2019-n-x3
+    title: "Couleur et forme des fleurs chez le phlox"
+    source:
+      year: 2019
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2019 session normale, filière SVT, code NS 32F, pages 4 et 5 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 1 + 0,25 + 1,25 + 0,25 + 0,5 =
+        3,25. Coquilles gardées : « à bords frangées », « fleures » (trois fois) ; dans le corrigé, « première loi du
+        Mendel », « Genotype », « Gametes ». Les symboles à utiliser, imprimés après la question 3, sont servis avec
+        la question 1. Les trois fleurs sont redessinées en schéma, à notre main.
+    intro: |-
+      Les phlox sont des plantes herbacées dont les fleurs présentent une grande diversité des couleurs et des formes d'où son importance en horticulture.
+
+      - Dans le cadre de l'étude de la transmission de deux caractères héréditaires ; la couleur et la forme des fleurs chez le phlox, on propose les données suivantes :
+
+      -La couleur des fleurs peut être blanche ou crème.
+
+      -Les bords des pétales peuvent être de différentes formes (normaux, frangés ou cuspides) comme le montre le document ci-contre.
+
+      [[figure:2019-n-x3-document]]
+
+      Le tableau suivant présente les résultats des croisements réalisés chez le phlox.
+
+      | Croisements | Croisement I | Croisement II |
+      |:-:|:-:|:-:|
+      | Parents P₁× P₂ | entre plantes à fleurs blanches et plantes à fleurs crème | entre plantes avec fleurs à bords normaux et plantes avec fleurs à bords cuspides |
+      | la génération F₁ | Plantes à fleurs blanches | Plantes à fleurs à bords frangées |
+    questions:
+      - id: "1"
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **1.** Que **déduisez**-vous à partir des résultats des deux croisements I et II ? **(1 pt)**
+
+          **Utilisez les symboles suivants :**
+
+          - B et b pour les allèles responsables de la couleur des fleures ;
+          - C ou c pour l'allèle responsable de la forme cuspide des fleures ;
+          - N ou n pour l'allèle responsable de la forme normale des fleures.
+        corrige_officiel: |-
+          **Déduction**:
+
+          **Croisement I :**
+
+          - La génération F₁ est homogène, donc les parents sont de race pure selon la première loi du Mendel **0.25**
+          - L'allèle responsable de la couleur blanche est dominant (B) et l'allèle responsable de la couleur crème est récessif (b) **0.25**
+
+          **Croisement II :**
+
+          - La génération F₁ est homogène, donc les parents sont de race pure (selon la première loi du Mendel). **0.25**
+          - L'apparition d'un caractère intermédiaire (fleurs à bords frangées) indique qu'on a codominance. **0.25**
+        reasoning: |-
+          Pour chaque croisement, pose les deux mêmes questions.
+
+          **La F₁ est-elle homogène ?** Oui, les deux fois. D'après la 1ère loi de Mendel, les parents sont de **race pure**.
+
+          **À quoi ressemble la F₁ ?**
+
+          - **Croisement I** : blanc × crème → **tout blanc**. Un seul des deux caractères se voit. Le blanc est **dominant** (B), le crème est **récessif** (b).
+          - **Croisement II** : normal × cuspide → **tout frangé**. La F₁ ne ressemble à **aucun** des deux parents. Son caractère est entre les deux. Aucun allèle ne cache l'autre : c'est la **codominance**.
+
+          **Le choix des lettres.** En codominance, les deux allèles s'écrivent en **majuscule** : N et C. Une minuscule voudrait dire « récessif ». La plante frangée s'écrit donc N//C.
+
+          **Le piège :** chercher un troisième allèle « frangé ». Il n'y en a pas. Frangé, c'est ce qu'on voit quand N et C sont ensemble.
+
+          **L'oubli fréquent :** la race pure des parents. Elle vaut la moitié des points.
+      - id: 2-a
+        revoir: pilote/transmission
+        stem: |-
+          - **Croisement III :** réalisé entre des plantes de race pure : plantes à fleurs blanches et à bords normaux et plantes à fleurs crème et à bords cuspides. Toutes les plantes obtenues à la génération F₁ ont des fleurs blanches à bords frangés.
+
+          **2.** Sachant que les deux gènes gouvernant les deux caractères étudiés sont indépendants :
+
+          **a. Donnez** le génotype des plantes de la génération F₁ (issues du croisement III). **(0.25 pt)**
+        corrige_officiel: |-
+          **a. Génotype des plantes de la génération F₁** (issues du croisement III) :(B//b N//C) **0.25**
+        reasoning: |-
+          Les parents sont de race pure. Écris leur génotype, puis leur gamète :
+
+          - blanc, normal : B//B N//N → gamète **B/ N/**
+          - crème, cuspide : b//b C//C → gamète **b/ C/**
+
+          La F₁ reçoit un gamète de chaque parent : **B//b N//C**.
+
+          **Vérifie avec l'énoncé.** B//b donne du blanc. N//C donne du frangé. La F₁ est bien blanche à bords frangés.
+
+          **Comment écrire.** Les gènes sont **indépendants**, donc sur deux paires de chromosomes différentes. On écrit chaque gène avec son propre double trait : B//b, puis N//C.
+      - id: 2-b
+        revoir: pilote/transmission
+        stem: |-
+          **b. Déterminez** les résultats théoriques de la génération F₂ issue du croisement entre les plantes de cette génération F₁, **justifiez** votre réponse en utilisant l'échiquier de croisement. **(1.25 pts)**
+        corrige_officiel: |-
+          **b. Résultats théoriques de la génération F₂ issue du croisement entre les plantes de cette génération F₁ :**
+
+          | Phénotype : | [B, NC] | [B, NC] |
+          |---|:-:|:-:|
+          | Genotype : | B//b N//C | B//b N//C |
+          | Gametes : | B/ N/ ¼ ; B/ C/ ¼ ; b/ N/ ¼ ; b/ C/ ¼ | B/ N/ ¼ ; B/ C/ ¼ ; b/ N/ ¼ ; b/ C/ ¼ |
+
+          **0.25**
+
+          Echiquier de croisement :
+
+          | γ♀ \ γ♂ | B/ N/ ¼ | B/ C/ ¼ | b/ N/ ¼ | b/ C/ ¼ |
+          |:-:|:-:|:-:|:-:|:-:|
+          | B/ N/ ¼ | **B//B N//N** [B,N] 1/16 | **B//B N//C** [B,NC] 1/16 | **B//b N//N** [B,N] 1/16 | **B//b N//C** [B,NC] 1/16 |
+          | B/ C/ ¼ | **B//B C//N** [B,NC] 1/16 | **B//B C//C** [B,C] 1/16 | **B//b N//C** [B,NC] 1/16 | **B//b C//C** [B,C] 1/16 |
+          | b/ N/ ¼ | **B//b N//N** [B,N] 1/16 | **B//b N//C** [B,NC] 1/16 | **b//b N//N** [b,N] 1/16 | **b//b N//C** [b,NC] 1/16 |
+          | b/ C/ ¼ | **B//b N//C** [B,NC] 1/16 | **B//b C//C** [B,C] 1/16 | **b//b N//C** [b,NC] 1/16 | **b//b C//C** [b,C] 1/16 |
+
+          **0.75**
+
+          On obtient les résultats théoriques suivants :
+
+          [B, NC] 6/16 ; [B, N] 3/16 ; [B, C] 3/16
+
+          [b,NC] 2/16 ; [b, C] 1/16 ; [b,N] 1/16
+
+          **0.25**
+        reasoning: |-
+          **1. Les gamètes.** Les gènes sont indépendants : chaque plante F₁ fait quatre gamètes différents, ¼ chacun. Prends B avec N, puis B avec C, puis b avec N, puis b avec C.
+
+          **2. L'échiquier.** Quatre gamètes de chaque côté : 16 cases, 1/16 chacune.
+
+          **3. Compte les phénotypes.** Pour chaque case, la couleur d'abord (un B suffit pour être blanc), puis le bord :
+
+          | | Normal (N//N) | Frangé (N//C) | Cuspide (C//C) |
+          |---|:-:|:-:|:-:|
+          | **Blanc** | 3/16 | 6/16 | 3/16 |
+          | **Crème** | 1/16 | 2/16 | 1/16 |
+
+          **Vérifie.** 3 + 6 + 3 + 1 + 2 + 1 = 16. Autre contrôle : ¾ de blanc × ½ de frangé = 3/8 = 6/16. C'est bon.
+
+          **Le piège :** réciter 9/16, 3/16, 3/16, 1/16. Ces proportions valent quand il y a une dominance pour les **deux** caractères. Ici, la codominance donne **six** phénotypes.
+
+          **L'oubli fréquent :** la ligne des résultats, après l'échiquier. Elle vaut 0,25 point.
+      - id: 3-a
+        revoir: pilote/transmission
+        stem: |-
+          Un horticulteur cherche à produire des plantes à fleurs crème et à bords frangés car elles sont bien commercialisées.
+
+          **3. a. Donnez** le génotype des plantes que l'horticulteur cherche à produire. **(0.25 pt)**
+        corrige_officiel: |-
+          **a.** Le génotype des plantes désirées par l'horticulteur : (b//b, N//C) **0.25**
+        reasoning: |-
+          Traduis chaque caractère, l'un après l'autre.
+
+          - **Crème** : récessif. Il faut deux allèles b : **b//b**.
+          - **Frangé** : le caractère intermédiaire. Il faut un N et un C : **N//C**.
+
+          Ensemble : **b//b N//C**. Une seule écriture est possible.
+      - id: 3-b
+        revoir: pilote/transmission
+        stem: |-
+          **b.** En vous basant sur les génotypes obtenus à la génération F₂, **proposez en** justifiant votre réponse le croisement qui permet d'obtenir la plus grande proportion du phénotype désiré. **(0.5 pt)**
+        corrige_officiel: |-
+          **b.** le croisement qui permet d'obtenir la plus grande proportion du phénotype désiré [b,NC] est : [b, C] × [b,N] **0.25**
+
+          **- Justification** (Interprétation chromosomique du croisement): ce croisement va nous donner 100% [b,NC] **0.25**
+        reasoning: |-
+          On veut b//b N//C. Raisonne à l'envers : quels gamètes faut-il réunir ?
+
+          **b/ N/** et **b/ C/**.
+
+          Cherche dans la F₂ les plantes qui ne font **que** ce gamète :
+
+          - [b, N], de génotype b//b N//N : 100 % de gamètes **b/ N/** ;
+          - [b, C], de génotype b//b C//C : 100 % de gamètes **b/ C/**.
+
+          Croise-les :
+
+          | | b/ N/ 100 % |
+          |:-:|:-:|
+          | **b/ C/ 100 %** | b//b N//C, [b, NC] **100 %** |
+
+          **Le piège :** croiser entre elles les plantes désirées, [b, NC] × [b, NC]. On croit bien faire. Mais elles sont N//C : la moitié seulement des descendants serait frangée, ¼ serait normal et ¼ cuspide.
+
+          **L'oubli fréquent :** la justification. Écris les gamètes et le résultat : ils valent la moitié des points.

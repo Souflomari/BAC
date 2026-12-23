@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 376" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : charge virale en copies d’ARN viral par millilitre de plasma. À 8 semaines : environ 25 fois 10 puissance 4 chez les macaques non vaccinés, lot 2, barre vide ; environ 4,6 fois 10 puissance 4 chez les macaques vaccinés, lot 1, barre pleine. À 24 semaines : environ 53 fois 10 puissance 4 chez les non vaccinés ; environ 5,4 fois 10 puissance 4 chez les vaccinés.">
+  <!--
+    Sujet de SVT 2019, session normale, filière SVT (NS 32F), exercice 4, document 3, page 6.
+    Le document est une image dans le PDF : hauteurs des barres mesurées sur cette image.
+  -->
+  <text x="8" y="20" fill="var(--figure-ink)" font-size="13">Charge virale (copies d’ARN viral par mL de plasma)</text>
+  <path d="M74 312L74 59" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M74 52L77.8 60L70.2 60z" fill="var(--figure-ink)"/>
+  <path d="M66 300L500 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M67 300L74 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="60" y="304.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M67 259L74 259" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="60" y="263.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">10.10<tspan dy="-5" font-size="10">4</tspan></text>
+  <path d="M67 218L74 218" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="60" y="222.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">20.10<tspan dy="-5" font-size="10">4</tspan></text>
+  <path d="M67 177L74 177" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="60" y="181.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">30.10<tspan dy="-5" font-size="10">4</tspan></text>
+  <path d="M67 136L74 136" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="60" y="140.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">40.10<tspan dy="-5" font-size="10">4</tspan></text>
+  <path d="M67 95L74 95" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="60" y="99.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">50.10<tspan dy="-5" font-size="10">4</tspan></text>
+  <rect x="130" y="197.5" width="42" height="102.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="172" y="281.1" width="42" height="18.9" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="172" y="319" fill="var(--figure-ink)" font-size="13" text-anchor="middle">8 semaines</text>
+  <rect x="300" y="84.3" width="42" height="215.7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="342" y="277.9" width="42" height="22.1" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="342" y="319" fill="var(--figure-ink)" font-size="13" text-anchor="middle">24 semaines</text>
+  <rect x="96" y="34" width="24" height="15" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="126" y="46" fill="var(--figure-ink)" font-size="13">Macaques vaccinés (lot 1)</text>
+  <rect x="296" y="34" width="24" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="326" y="46" fill="var(--figure-ink)" font-size="13">Macaques non vaccinés (lot 2)</text>
+  <path d="M78 336L78 311" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M78 304L81.8 312L74.2 312z" fill="var(--figure-ink)"/>
+  <rect x="14" y="336" width="128" height="26" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="78" y="353.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Injection du VIH</text>
+  <text x="270" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

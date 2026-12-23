@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 406.3" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : taux de la phosphocréatine en pourcentage. Au repos, environ 82. Post exercice, environ 53. Après 60 secondes de récupération, environ 69. L’axe vertical est coupé entre 0 et 50.">
+  <!--
+    Sujet de SVT 2019, session normale, filière SVT (NS 32F), exercice 1, document 2, page 2.
+    Points posés aux coordonnées vectorielles du PDF ; l'axe vertical est coupé entre 0 et 50, comme sur le sujet.
+  -->
+  <text x="84" y="20" fill="var(--figure-ink)" font-size="13" font-weight="600">Taux de la</text>
+  <text x="84" y="37" fill="var(--figure-ink)" font-size="13" font-weight="600">phosphocréatine (%)</text>
+  <path d="M63 62L77 62" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="56" y="66.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">90</text>
+  <path d="M63 109.7L77 109.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="56" y="114.2" fill="var(--figure-ink)" font-size="13" text-anchor="end">80</text>
+  <path d="M63 157.6L77 157.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="56" y="162.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">70</text>
+  <path d="M63 205.3L77 205.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="56" y="209.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">60</text>
+  <path d="M63 253.3L77 253.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="56" y="257.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <path d="M63 301.2L77 301.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="56" y="305.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M70 324.3L70 291.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M70 273.3L70 15" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M70 8L73.8 16L66.2 16z" fill="var(--figure-ink)"/>
+  <path d="M60 295.8L82 277.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M60 286.8L82 268.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M70 324.3L489.1 324.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M140.6 98.5L289.1 238.9L434.3 163.3" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M140.6 98.5L140.6 324.3" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <rect x="135.1" y="93" width="11" height="11" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M140.6 344.3L140.6 333.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M140.6 326.3L144.4 334.3L136.8 334.3z" fill="var(--figure-ink)"/>
+  <text x="140.6" y="359.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Repos</text>
+  <path d="M289.1 238.9L289.1 324.3" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <rect x="283.6" y="233.4" width="11" height="11" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M289.1 344.3L289.1 333.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M289.1 326.3L292.9 334.3L285.3 334.3z" fill="var(--figure-ink)"/>
+  <text x="289.1" y="359.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Post</text>
+  <text x="289.1" y="376.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Exercice</text>
+  <path d="M434.3 163.3L434.3 324.3" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <rect x="428.8" y="157.8" width="11" height="11" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M434.3 344.3L434.3 333.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M434.3 326.3L438.1 334.3L430.5 334.3z" fill="var(--figure-ink)"/>
+  <text x="434.3" y="359.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">60 s de</text>
+  <text x="434.3" y="376.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">récupération</text>
+  <text x="260" y="398.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

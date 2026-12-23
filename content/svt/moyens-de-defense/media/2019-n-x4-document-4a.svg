@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 424" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4, figure a : un lymphocyte Tc touche une cellule T4 infectée. Son récepteur T est fixé sur le déterminant antigénique exposé par la cellule infectée. Le Tc sécrète des molécules signales, de petites vagues ; elles arrivent au récepteur de la molécule signale, sur la membrane du T4. Résultat : la molécule signale donne l’ordre à la cellule de se suicider.">
+  <!--
+    Sujet de SVT 2019, session normale, filière SVT (NS 32F), exercice 4, document 4, figure a, page 6.
+    Schéma redessiné à la disposition du sujet. Les deux figures, côte à côte sur le sujet, sont séparées pour rester lisibles sur un téléphone.
+  -->
+  <text x="530" y="20" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Figure (a)</text>
+  <ellipse cx="384" cy="132" rx="104" ry="92" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8" transform="rotate(20 384 132)"/>
+  <ellipse cx="404" cy="124" rx="68" ry="56" fill="var(--figure-ink-soft)" fill-opacity=".18" stroke="var(--figure-ink)" stroke-width="1.4" transform="rotate(20 404 124)"/>
+  <text x="372" y="62" fill="var(--figure-ink)" font-size="17" text-anchor="middle">Tc</text>
+  <path d="M324 82C310 104 310 132 330 162C322 132 320 108 324 82z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M322 148C334 178 366 196 398 198C366 188 340 172 322 148z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <ellipse cx="112" cy="196" rx="88" ry="88" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="3.2"/>
+  <ellipse cx="88" cy="186" rx="50" ry="50" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M48.2 159Q53.4 168.6 52.7 172.2" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M47.8 176.7Q52.9 186.4 52.1 190.1" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M59.7 201.1Q57.5 208.8 49.3 210.5" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M63.8 144.9Q71.3 153.2 72.9 155.6" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M62.6 161.3Q71 168.6 73.5 170" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M78.3 184Q75.6 191 66.8 192" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M67.9 196.4Q74.8 205.2 75.7 207.9" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M77 220.3Q73.8 226.4 64.5 226.5" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M92.6 140.9Q93.3 150.5 88 154.1" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M83.1 164.3Q92 171 95 171.7" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M94.7 182.1Q90.8 186.5 81 185" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M86.1 198.6Q93.2 207.3 94.3 210" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M97 219.9Q93.5 225.4 83.9 225" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M106.2 143.3Q111.1 153.1 110 156.8" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M100.5 164.2Q109.6 170.6 112.7 171" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M97.9 186.9Q107.8 190.9 111.8 188.8" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M98.8 199.4Q106.3 207.8 107.7 210.2" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M102.9 215.7Q109.2 224.8 109.5 228" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M125.1 159.4Q130 169.2 128.9 172.9" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M117.7 181.5Q125.2 189.8 126.7 192.1" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M119.4 199.6Q126.1 208.5 126.9 211.4" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="166" y="226" fill="var(--figure-ink)" font-size="17" text-anchor="middle">T4</text>
+  <path d="M197.4 174.7L230.4 166.5" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M238.3 164.5L294 146" fill="none" stroke="var(--figure-ink)" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M240.3 163.9L292.5 146.4" fill="none" stroke="var(--figure-surface)" stroke-width="8" stroke-linejoin="round"/>
+  <ellipse cx="234.3" cy="165.5" rx="5" ry="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" transform="rotate(-14 234.3 165.5)"/>
+  <path d="M188.2 240L210.7 253" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round"/>
+  <ellipse cx="214.2" cy="255" rx="5" ry="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" transform="rotate(30 214.2 255)"/>
+  <path d="M466 184L484 202L478 206Q486 206 484 214L476 210L458 192z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M478 250L478 225" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M478 218L481.8 226L474.2 226z" fill="var(--figure-ink)"/>
+  <text x="474" y="266" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Récepteur T</text>
+  <ellipse cx="300" cy="152" rx="13" ry="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M301.8 147.6q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M299.3 157.2q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M289.8 150.6q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M291.2 159q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <ellipse cx="344" cy="190" rx="13" ry="10" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M347.4 193.8q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M343.7 186.9q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M337.4 196.3q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M336.2 184.2q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <rect x="280" y="94" width="14" height="30" fill="var(--figure-surface)"/>
+  <path d="M285 96C300 92 312 100 312 110C312 120 300 126 286 122" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M282.1 110.1q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M300.1 108.4q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M294.2 100.6q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M294 117.8q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M284.3 102.3q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M285.6 117.3q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M252.8 118.3q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M241.8 105.4q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M263.1 103.1q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M252.5 102.3q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M223.1 104.6q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M272.3 106.8q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M234 103.3q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M229.7 114.7q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M262 121q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M222.1 118.6q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M214.6 107.9q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M243.1 118q2 -3 4 0t4 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <text x="262" y="20" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Sécrétion de molécules</text>
+  <text x="262" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="middle">signales</text>
+  <path d="M254 44L250.6 85" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M250 92L246.9 83.7L254.5 84.3z" fill="var(--figure-ink)"/>
+  <rect x="-11" y="-7" width="22" height="14" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" transform="translate(179.4 139.4) rotate(50)"/>
+  <rect x="-11" y="-7" width="22" height="14" fill="var(--figure-ink-soft)" fill-opacity=".5" stroke="var(--figure-ink)" stroke-width="1.6" transform="translate(179.4 139.4) rotate(50)"/>
+  <text x="76" y="54" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Récepteur de la</text>
+  <text x="76" y="71" fill="var(--figure-ink)" font-size="13" text-anchor="middle">molécule signale</text>
+  <path d="M118 78L164.5 124.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M169.4 129.4L161.1 126.5L166.4 121.1z" fill="var(--figure-ink)"/>
+  <text x="238" y="316" fill="var(--figure-ink)" font-size="13">Déterminant antigénique</text>
+  <text x="238" y="333" fill="var(--figure-ink)" font-size="13">exposé par la cellule infectée</text>
+  <path d="M246 300L225.2 269.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M221.2 264L228.9 268.4L222.6 272.7z" fill="var(--figure-ink)"/>
+  <path d="M106 296V324H100L112 338L124 324H118V296z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="14" y="360" fill="var(--figure-ink)" font-size="13">La molécule signale donne l’ordre</text>
+  <text x="14" y="377" fill="var(--figure-ink)" font-size="13">à la cellule de se suicider</text>
+  <text x="270" y="412" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 4</text>
+</svg>

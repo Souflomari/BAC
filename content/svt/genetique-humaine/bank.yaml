@@ -1507,3 +1507,271 @@ entries:
           **Vérifie autrement.** Usher : H//h × H//h donne ¼. Gardner : g//g × G//g donne ½. Les gènes sont indépendants, on multiplie : ¼ × ½ = **1/8**. Dans l'arbre, c'est le cas de III₅.
 
           **Le piège :** chercher [H, G], parce que les deux lettres sont des majuscules. Cet enfant-là n'a que Gardner.
+
+  # 2019 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2019-normale-filiere-svt.md.
+  - id: bk-2019-n-x2
+    title: "La neurofibromatose de type 1 : de la protéine à la population"
+    source:
+      year: 2019
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 4.75
+    duration_min: 29
+    sourcing:
+      status: sourced
+      note: >-
+        2019 session normale, filière SVT, code NS 32F, pages 3 et 4 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 2 et 3 sur 4 (même adresse, « corrige »). Barème : 1 + 1,5 + 0,5 + 0,75 + 0,5 + 0,5 =
+        4,75. Coquilles gardées : « NF1est », « des individus hétérozygote » ; dans le corrigé, « changment », « issue
+        de la mère », « ce qui fait quelle ». Une note du corrigé est imprimée « 025 », rendue 0.25. Le corrigé se
+        trompe à la question 4 (√(3499/3500) pris égal à 0,99) : voir la note.
+    note_maison: |-
+      **Le corrigé officiel se trompe à la question 4.** Il part de q² = 3499/3500, ce qui est juste. Puis il écrit q = 0.99. Or la racine carrée de 3499/3500 est **0,99986** : c'est presque 1, bien plus que 0,99.
+
+      | | Corrigé officiel | Calcul juste |
+      |---|:-:|:-:|
+      | q² = f(m//m) | 3499/3500 | 3499/3500 ≈ 0,99971 |
+      | q = f(m) | 0,99 | √0,99971 ≈ **0,99986** |
+      | p = f(M) | 0,01 | 1 − 0,99986 ≈ **0,00014** |
+      | 2pq = f(M//m) | 0,01 | 2 × 0,00014 × 0,99986 ≈ **0,0003** |
+
+      **La vérification.** Avec p = 0,01, les malades seraient p² + 2pq ≈ 0,02, soit **1 personne sur 50**. L'énoncé dit 1 sur 3500. Avec les valeurs justes, p² + 2pq ≈ 0,000286, soit bien 1/3500.
+
+      Il y a une deuxième erreur : 2 × 0,99 × 0,01 fait 0,0198, donc 0,02, et pas 0,01.
+
+      **D'où vient le problème ?** De la consigne « deux chiffres après la virgule ». Elle ne convient pas à une maladie aussi rare : arrondi à deux chiffres, q vaut 1,00 et p vaut 0,00.
+
+      **Sur ta copie :** pose les formules (p² + 2pq = 1/3500, q² = 3499/3500, p = 1 − q, 2pq), écris le calcul juste, puis l'arrondi demandé. Les formules montrent que tu as compris.
+    intro: |-
+      La neurofibromatose de type 1 est une maladie héréditaire. Parmi les symptômes de cette maladie : apparition de taches légèrement pigmentées au niveau de la peau avec possibilité de formation de certaines tumeurs bénignes, des neurofibromes et des malformations de squelette.
+
+      Pour déterminer l'origine génétique de cette maladie, on propose les données suivantes :
+
+      - La neurofibromatose de type 1 est associée à une protéine qui porte le nom de Neurofibromine1 qu'on symbolise par (NF1). Cette protéine contrôle l'activité d'une autre protéine nommée RAS qui intervient dans la régulation de la division et de la multiplication cellulaire.
+
+      La protéine NF1 se trouve sous deux formes, une normale et l'autre anormale. Les deux figures a et b du document 1, représentent la relation entre la protéine NF1, l'activité de la protéine RAS et la nature de la division cellulaire, chez une personne saine (figure a) et chez une personne atteinte de la maladie (figure b).
+
+      [[figure:2019-n-x2-document-1a]]
+
+      [[figure:2019-n-x2-document-1b]]
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** En exploitant le document 1, **comparez** l'effet de la NF1 sur la protéine RAS chez la personne saine et chez la personne malade, puis **montrez** la relation protéine – caractère. **(1 pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          - Chez la personne saine la NF1 normale active la transformation de RASa en RASi, alors que chez la personne malade la NF1 anormale ne permet pas cette transformation **0.25**
+          - Chez la personne saine on a une multiplication cellulaire normale et donc un phénotype normal. Alors que chez la personne atteinte on a une multiplication anarchique d'où l'apparition des symptômes de la maladie **0.25**
+
+          **Relation protéine-caractère :**
+
+          Le changement de la protéine NF1 (NF1 anormale) → changment du phénotype (division cellulaire anarchique et apparition de la neurofibromatose de type 1). → existence de la relation protéine-caractère **0.5**
+        reasoning: |-
+          **Comprends d'abord RAS.** C'est un interrupteur. **RAS a** (active) : la cellule se divise. **RAS i** (inactive) : elle s'arrête. Le facteur de croissance l'allume. La protéine **NF1** l'éteint.
+
+          Mets ensuite les deux figures côte à côte.
+
+          | | Personne saine | Personne malade |
+          |---|---|---|
+          | **La protéine NF1** | normale | anormale |
+          | RAS a → RAS i | oui | non : RAS reste active |
+          | Division cellulaire | normale | anarchique |
+          | **Le caractère** | phénotype normal | neurofibromatose 1 |
+
+          **Ce qu'on écrit.** Compare avec « alors que ». Puis conclus : **la protéine change, donc le caractère change**. C'est cela, la relation protéine – caractère.
+
+          **Le piège :** écrire que NF1 normale active RAS. Le signe + est sur la flèche du **retour** : NF1 active le passage de RAS a vers RAS **i**. Elle éteint RAS.
+
+          **L'oubli fréquent :** la phrase de conclusion. Elle vaut la moitié des points.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          - La synthèse de la protéine NF1est contrôlée par un gène appelé (NF1) qui existe sous deux formes alléliques. Le document 2 présente un fragment de l'allèle normal (brin transcrit) chez un sujet sain et un fragment de l'allèle anormal (brin transcrit) chez un sujet atteint de la neurofibromatose de type 1. Le document 3 présente un extrait du tableau du code génétique.
+
+          [[figure:2019-n-x2-document-2]]
+
+          [[figure:2019-n-x2-document-3]]
+
+          **2.** En vous basant sur les documents 2 et 3, **donnez** les séquences d'ARNm et des acides aminés correspondants à l'allèle normal et à l'allèle anormal, puis **expliquez** l'origine génétique de la neurofibromatose de type 1. **(1.5 pts)**
+        corrige_officiel: |-
+          **Pour l'allèle normal :**
+
+          - Séquence d'ARNm : UUU UGC UUU GAC AUC CUU **0.25**
+          - Séquence d'acides aminés : Phe - Cys - Phe - ac.Asp – Ile - Leu **0.25**
+
+          **Pour l'allèle anormal :**
+
+          - Séquence d'ARNm : UUU UGC UUG ACA UCC UUG **0.25**
+          - Séquence d'acides aminés : Phe - Cys - Leu - Thr – Ser – Leu **0.25**
+
+          **Origine génétique de la maladie**
+
+          Mutation au niveau de l'ADN par délétion du nucléotide (A) du triplet 6533→changement de la séquence nucléotidique → synthèse d'une protéine NF1 anormale →pas de transformation de RASa en RASi → activation continue de RASa →multiplication cellulaire anarchique→ symptômes de neurofibromatose1 **0.5**
+        reasoning: |-
+          **L'ARNm.** Le sujet donne le brin **transcrit** : l'ARNm est son complémentaire. A → U, T → A, C → G, G → C.
+
+          **Les acides aminés.** Lis chaque codon dans le tableau.
+
+          | Triplet | 6531 | 6532 | 6533 | 6534 | 6535 | 6536 |
+          |---|:-:|:-:|:-:|:-:|:-:|:-:|
+          | ADN normal | AAA | ACG | AAA | CTG | TAG | GAA |
+          | ARNm | UUU | UGC | UUU | GAC | AUC | CUU |
+          | Acide aminé | Phe | Cys | **Phe** | **ac.Asp** | **Ile** | Leu |
+          | ADN anormal | AAA | ACG | AAC | TGT | AGG | AAC |
+          | ARNm | UUU | UGC | UUG | ACA | UCC | UUG |
+          | Acide aminé | Phe | Cys | **Leu** | **Thr** | **Ser** | Leu |
+
+          **Quelle mutation ?** Écris les deux allèles sans espaces, à partir du triplet 6533 :
+
+          - normal : AA**A**CTGTAGGAA
+          - anormal : AACTGTAGGAAC
+
+          Un **A** a disparu. Ensuite, tout est pareil, mais **décalé d'un cran**. C'est une **délétion**.
+
+          **L'origine de la maladie.** Avance du gène vers le malade : un A est perdu → l'ARNm est lu avec un décalage → les acides aminés changent → la protéine NF1 est anormale → RAS reste active → les cellules se divisent sans contrôle → la maladie apparaît.
+
+          **Le piège :** écrire « substitution », parce que plusieurs triplets ont changé. Une substitution ne change qu'**un** triplet. Quand **tous** les triplets changent à partir d'un point, cherche une lettre perdue ou ajoutée.
+
+          **L'oubli fréquent :** aller jusqu'aux symptômes. L'explication s'arrête au caractère, pas à la protéine.
+      - id: 3-a
+        revoir: pilote/genetique-humaine
+        stem: |-
+          - Le document 4 présente l'arbre généalogique d'une famille touchée par la neurofibromatose de type 1.
+
+          [[figure:2019-n-x2-document-4]]
+
+          **3.** En vous basant sur le document 4 et sachant que I₂ est homozygote :
+
+          **a. Montrez** que l'allèle responsable de la maladie est dominant et porté par un chromosome non sexuel (autosome). **(0. 5pt)**
+        corrige_officiel: |-
+          a- **L'allèle responsable de la maladie est dominant.**
+
+          **Justification correcte** (par exemple): **0.25**
+
+          - L'enfant malade II₄ est issue de la mère I₂ saine homozygote, ce qui fait quelle est hétérozygote malade.
+          - La maladie est présente à chaque génération et chaque enfant malade a un parent malade.
+
+          **Le gène étudié est non lié au sexe**.
+
+          **Justification correcte** (par exemple): **0.25**
+
+          **- non porté par le chromosome Y :**
+
+          - Femmes atteintes
+
+          **- non porté par le chromosome X :**
+
+          - Naissance d'un enfant malade d'une mère saine et l'allèle responsable de la maladie est dominant.
+          - Naissance d'une fille saine d'un père malade et l'allèle responsable de la maladie est dominant.
+        reasoning: |-
+          **Dominant.** L'énoncé donne la clé : I₂ est saine et **homozygote**. Elle n'a que des allèles normaux. Son enfant II₄ a donc reçu d'elle un allèle **normal**. Pourtant, II₄ est malade. Son autre allèle, celui de la maladie, s'exprime malgré l'allèle normal : il est **dominant**.
+
+          **Sur Y ?** Il y a des femmes malades (II₂, II₄…). Une femme n'a pas de Y. Donc non.
+
+          **Sur X ?** Suppose que oui. Un père donne son seul X à **toutes** ses filles. I₁ est malade : toutes ses filles seraient malades. Or II₅ est saine. Donc non.
+
+          **Conclusion.** Ni Y, ni X : le gène est sur un **autosome**.
+
+          **Le piège :** « la maladie est présente à chaque génération, donc elle est dominante ». Le corrigé accepte cette phrase, mais ce n'est qu'un indice. L'argument de I₂ et II₄ est une preuve : préfère-le.
+
+          **L'oubli fréquent :** écarter Y. Une phrase suffit, mais il faut l'écrire.
+      - id: 3-b
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b. Déterminez** la probabilité pour que le couple II₁ et II₂ donne naissance à un enfant sain. **Justifiez** votre réponse en utilisant l'échiquier de croisement. **(0.75pt)**
+
+          **(Utilisez le symbole M pour l'allèle dominant, et le symbole m pour l'allèle récessif).**
+        corrige_officiel: |-
+          **b. La probabilité pour que le couple II₁ et II₂ donnent naissance à un enfant sain est :**
+
+          | Parents : | II₁ ♂ **x** | II₂ ♀ |
+          |---|:-:|:-:|
+          | Phénotypes : | [m] | [M] |
+          | Génotypes : | m//m | M//m |
+          | Gamètes : | 1 m/ | ½ M/ ; ½ m/ |
+
+          **0.25** (parents et génotypes) ; **0.25** (gamètes)
+
+          | γ♂ \ γ♀ | M/ 1/2 | m/ 1/2 |
+          |:-:|:-:|:-:|
+          | m/ 1 | M//m ½ [M] | m//m ½ [m] |
+
+          **0.25**
+
+          **La probabilité est de ½**
+        reasoning: |-
+          **M** est l'allèle de la maladie (dominant). **m** est l'allèle normal (récessif).
+
+          **II₁** est un homme sain. Sain est récessif : il est **m//m**. Tous ses gamètes portent m.
+
+          **II₂** est une femme malade : elle a au moins un M. Son autre allèle vient de sa mère I₂, qui est m//m. II₂ est donc **M//m**. Ses gamètes : ½ avec M, ½ avec m.
+
+          **L'échiquier.** Deux cases, une chance sur deux chacune. La case m//m est un enfant sain : la probabilité est **1/2**.
+
+          **Le piège :** répondre 1/3, parce qu'un enfant sur trois est sain dans l'arbre. L'arbre montre ce qui **est arrivé**. L'échiquier donne ce qui peut arriver à **chaque** naissance.
+
+          **L'oubli fréquent :** les gamètes et leurs proportions, juste avant l'échiquier. Ils sont notés.
+      - id: 4-a
+        revoir: svt/genetique-populations
+        stem: |-
+          - La neurofibromatose de type 1 est une maladie héréditaire très répandue. Dans une population donnée cette maladie touche une personne sur 3500, cette population obéit à la loi de Hardy-Weinberg.
+
+          **4. a. Calculez** la fréquence de l'allèle responsable de la maladie et celle de l'allèle normal. **(0.5pt)**
+
+          **N.B : Se contenter de deux chiffres après la virgule dans les applications numériques.**
+        corrige_officiel: |-
+          **a. Calcul des fréquences des allèles :**
+
+          **On a :** f([M])= f(M//M)+ f(M//m)=p²+2pq= 1/3500
+
+          **Donc:** f([m])= f(m//m)=q²= 3499/3500 **0.25**
+
+          **Par la suite** : f(m)= q = 0.99 et on a p+q=1
+
+          **Donc :** f(M)= p= 0.01 **0.25**
+        reasoning: |-
+          **Attention : le corrigé officiel contient une erreur de calcul ici.** La méthode est bonne, les nombres non.
+
+          Note p la fréquence de M (la maladie) et q la fréquence de m (normal).
+
+          **1. Qui est malade ?** M est dominant. Les malades sont M//M **et** M//m : p² + 2pq = 1/3500. Deux inconnues à la fois : ne commence pas par là.
+
+          **2. Pars des personnes saines.** Elles n'ont qu'un génotype, m//m :
+
+          q² = 1 − 1/3500 = 3499/3500 ≈ 0,99971
+
+          **3. Prends la racine carrée.**
+
+          q = √0,99971 ≈ **0,99986**
+
+          **4. Déduis p.**
+
+          p = 1 − q ≈ **0,00014**
+
+          Le corrigé coupe q à 0,99. Il trouve alors p = 0,01, soit 70 fois trop. La note à la fin de l'exercice explique quoi écrire sur ta copie.
+
+          **Le piège :** écrire p² = 1/3500. Ce serait juste pour une maladie **récessive**. Ici, elle est dominante : c'est q² que l'on connaît.
+      - id: 4-b
+        revoir: svt/genetique-populations
+        stem: |-
+          **b. Calculez** la fréquence des individus hétérozygote. **(0.5pt)**
+        corrige_officiel: |-
+          **b. La fréquence des personnes hétérozygotes :**
+
+          f(M//m)= 2pq= 2×0.99× 0.01= 0.01. **0.5**
+        reasoning: |-
+          La formule est **2pq**. Avec les valeurs justes :
+
+          f(M//m) = 2 × 0,00014 × 0,99986 ≈ **0,0003**
+
+          Le corrigé écrit 0,01. C'est la suite de l'erreur de la question a. Et même avec ses nombres, 2 × 0,99 × 0,01 fait 0,0198, pas 0,01.
+
+          **Vérifie toujours.** Les malades sont M//M et M//m. Ensemble, ils doivent faire 1/3500, soit environ 0,0003. C'est bien ce qu'on trouve.
+
+          **Ce que cela veut dire :** pour une maladie dominante rare, presque tous les malades sont **hétérozygotes**.
+
+          **L'oubli fréquent :** le 2 de 2pq. Un hétérozygote peut recevoir M de sa mère ou de son père : cela fait deux chemins.
