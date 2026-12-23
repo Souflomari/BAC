@@ -10,10 +10,13 @@ export function CorrigeOfficiel({
   md,
   figures,
   Md,
+  consigne,
 }: {
   md: string | undefined;
   figures: Record<string, ReactNode>;
   Md: ComponentType<{ children: string; className?: string }>;
+  /** Ce que l'élève fait de ces éléments, quand leurs points se cochent. */
+  consigne?: string;
 }) {
   if (!md) return null;
   return (
@@ -21,6 +24,7 @@ export function CorrigeOfficiel({
       <p className="mb-2 text-caption font-semibold uppercase tracking-eyebrow text-secondary">
         Éléments de réponse officiels
       </p>
+      {consigne && <p className="mb-2 text-body-sm text-secondary">{consigne}</p>}
       <EnonceAvecFigures md={md} figures={figures} Md={Md} />
     </div>
   );
