@@ -35,5 +35,5 @@
     <circle cx="96" cy="48" r="1.8" fill="var(--figure-ink)" stroke="none"/><path d="M99 57L86 55" fill="none" stroke-width="1.6"/>
   </g>
   <text x="220" y="346" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Agneaux à museau clair</text>
-  <text x="220" y="378" fill="var(--figure-ink-soft)" font-size="11" text-anchor="middle">Têtes schématisées : seul le caractère étudié compte.</text>
+  <text x="220" y="378" fill="var(--figure-ink-soft)" font-size="11" text-anchor="middle">Têtes schématisées : seul le caractère étudié compte.</text>
 </svg>
