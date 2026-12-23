@@ -1,7 +1,7 @@
 /* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
 export const AUTREMENT = {
   "sav-test": "π/3, c’est 60°. Dessine cet angle : le point est à droite et en haut. Le conjugué est son reflet dans l’axe horizontal. Reste-t-il à droite ? Est-il encore en haut ? Place ensuite les trois réponses et choisis.",
-  "euler-somme": "Pars de O : va de 0,71 vers la droite et de 0,71 vers le haut. Sans revenir à O, ajoute le trajet du conjugué : 0,71 vers la droite et 0,71 vers le bas. À quelle hauteur es-tu, et à quelle distance à droite de O ? Place les trois réponses, avec √2 ≈ 1,41 ; un nombre comme <i>i</i> × 1,41 est sur l’axe vertical.",
+  "euler-somme": "Pars de O : va de 0,71 vers la droite et de 0,71 vers le haut. Sans revenir à O, ajoute le trajet du conjugué : 0,71 vers la droite et 0,71 vers le bas. À quelle hauteur es-tu, et à quelle distance à droite de O ? Place les trois réponses : la racine carrée de 2 vaut environ 1,41, et un nombre comme <i>i</i> × 1,41 est sur l’axe vertical.",
   "euler-diff": "Essaie avec <i>x</i> = π/2. Tu sais que <i>e</i><sup><i>i</i>π/2</sup> = <i>i</i> et que <i>e</i><sup>−<i>i</i>π/2</sup> = −<i>i</i>. Calcule <i>i</i> − (−<i>i</i>). Remplace ensuite <i>x</i> par π/2 dans chaque réponse, avec sin(π/2) = 1. Laquelle convient ?",
   "carre": "Essaie avec <i>x</i> = 0. cos 0 = 1, donc cos²0 = 1. Remplace <i>x</i> par 0 dans chaque réponse : cos(2 × 0) vaut aussi 1. Laquelle donne 1 ?",
   "sin-carre": "Essaie avec <i>x</i> = 90°. sin 90° = 1, donc sin² vaut 1. Et 2<i>x</i> = 180°, avec cos 180° = −1. Remplace dans chaque réponse, en gardant les signes. Laquelle donne 1 ?",

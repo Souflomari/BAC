@@ -17,6 +17,7 @@
  * genetique-populations-outils.js. Aucune valeur affichée n'est tapée à la main : elle sort d'un calcul.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./genetique-populations-autrement";
 import {
   ESC, RAP, UNE, EQ, ENIG, SV26, SM26, ECH, TAB, PHENO, FIN, fr, fl, ent, frk, surN, fLab, outilsGp,
 } from "./genetique-populations-outils.js";
@@ -406,7 +407,7 @@ const CTL = {
     } },
 };
 
-return { BEATS, STEPS, CTL, mots, reset() { resetS(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
   plain: (s) => s.replace(/\/\//g, " barre ").replace(/→/g, " donne ").replace(/²/g, " au carré "),
   demonter() { jeton++; } };
 });
