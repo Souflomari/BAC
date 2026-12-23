@@ -176,7 +176,7 @@ export const TRANSFORMATIONS_NON_TOTALES: CatalogueLecon = {
         "C oubliée": "tnt.tau-c-oubliee",
         "rapport inversé": "tnt.tau-c-oubliee",
         "% mal placé": "tnt.tau-pourcentage",
-        "acide inchangé": "aucune",
+        "avancement ajouté au réactif": "aucune",
         "$x_\\mathrm{f}$ dans la colonne de l’acide": "tnt.x-colonne-acide",
         "α pris pour τ": "aucune",
         "demi-équation": "tnt.demi-equation",
