@@ -26,7 +26,7 @@
 > - Exercice 4, document 1 : l'axe des jours penche sur le sujet ; il est redressé. Les symptômes partent déjà au-dessus de zéro, comme sur le sujet.
 >   Document 2 : les nombres de l'axe de gauche, un peu décalés sur le sujet, sont remis en face de leurs traits.
 > - Coquilles gardées. Sujet : « programable », « A fin de », « donnés des figures 2 et 3 » (ce sont les documents 2 et 3), « Recepteur T ».
->   Corrigé : « loi du Mendel », « et celui des gènes liés », « génes », « au dépend », « [Rb] », « ce quelle », « éme », « a entrainée ».
+>   Corrigé : « loi du Mendel », « et celui des gènes liés », « génes », « au dépend », « [Rb] », « ce quelle », « éme », « a entrainée », « gametes ».
 > - Les tableaux du I et du III de la restitution sont servis proposition par proposition. Exercice 2, figure (b) du document 1 et document 3 :
 >   tableaux du sujet en lignes, mis en colonnes pour le téléphone. Le titre « Composition des milieux » du document 3 de l'exercice 1 est au-dessus du tableau.
 > - Dans le corrigé, les lignes de points sont omises, et la note de la colonne de droite est mise en gras à la fin de l'élément. Dans les tableaux des
@@ -37,7 +37,8 @@
 > **Une erreur dans le corrigé officiel.** Exercice 1, question 1 : pour le lot 2, le corrigé écrit « faible radioactivité […] au niveau du sarcoplasme en
 > comparaison avec le réticulum sarcoplasmique ». La figure b montre l'inverse, et la déduction du corrigé, juste, le suppose. Dit dans `note_maison`.
 
-Statut: à relire par un second lecteur.
+Statut: vérifié — second lecteur, 2026-12-23 : sujet et corrigé comparés à la couche texte et aux images, douze figures, calculs et arbre refaits ;
+aucun écart de mot ni de nombre. Repris ensuite : l'ion Ca²⁺ du document 2 posé contre la troponine.
 
 ---
 

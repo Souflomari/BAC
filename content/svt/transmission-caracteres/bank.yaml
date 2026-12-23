@@ -3464,7 +3464,7 @@ entries:
 
   # 2016 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2016-normale-filiere-svt.md.
   - id: bk-2016-n-x3
-    title: "Drosophiles : deux gènes liés, puis la sélection par la température"
+    title: "Drosophiles : la bande du thorax, la couleur des yeux, et la vie en altitude"
     source:
       year: 2016
       session: normale
@@ -3617,6 +3617,8 @@ entries:
           | avec bande, yeux bruns [br] | 37 % |
           | sans bande, yeux bruns [Br] | 13 % |
           | avec bande, yeux rouges [bR] | 13 % |
+
+          Le corrigé écrit [Rb] pour le dernier : c'est la même chose.
 
           **Vérifie :** 37 + 37 + 13 + 13 = 100.
 
