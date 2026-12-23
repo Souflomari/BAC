@@ -212,7 +212,7 @@ L'étude de la variation de la quantité d'ADN, dans une cellule mère des gamè
 
 **[2]**
 
-**Schéma légendé d'une cellule à la métaphase II (**accepter tout schéma correcte qui comprend les éléments suivants) **:**
+**Schéma légendé d'une cellule à la métaphase II** (accepter tout schéma correcte qui comprend les éléments suivants) **:**
 
 - Nombre, position et aspect des chromosomes correctes **:** **(0.5 pt)**
 - Titre du schéma et légende : **(0.5 pt)**
@@ -284,9 +284,9 @@ Pour étudier le mode de transmission de trois caractères héréditaires chez l
 
 **2.** En vous appuyant sur les résultats des croisements 2 et 3, **montrez** que :
 
-**a.** le gène responsable de la couleur du corps et le gène responsable de la forme des ailes sont liés**.** **(0.5 pt)**
+**a.** le gène responsable de la couleur du corps et le gène responsable de la forme des ailes sont liés. **(0.5 pt)**
 
-**b.** le gène responsable de la couleur du corps et le gène responsable de la couleur des yeux sont indépendants**.** **(0. 5 pt)**
+**b.** le gène responsable de la couleur du corps et le gène responsable de la couleur des yeux sont indépendants. **(0. 5 pt)**
 
 **3. Déduisez** en **justifiant** votre réponse, le phénomène qui explique l'apparition des phénotypes recombinés dans chacune des deux générations F₂ et F'₂. **(1 pt)**
 

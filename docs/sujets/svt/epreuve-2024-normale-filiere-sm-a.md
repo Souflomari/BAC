@@ -218,7 +218,7 @@ Les résultats sont présentés dans le tableau du document 2 :
 
 **b.** Sachant que le linkage des gènes est absolu chez les mâles de la drosophile (absence de crossing-over), **proposez** le croisement qui permet de calculer la distance entre le gène **"eb"** et le gène **"ss"**, en **précisant** les génotypes des parents. **(1 pt)**
 
-***Utilisez*** *les symboles : "**E**" et "**e**" pour représenter les allèles du gène responsable de la couleur du corps.*
+***Utilisez*** *les symboles : **"E"** et **"e"** pour représenter les allèles du gène responsable de la couleur du corps.*
 
 La détermination de l'emplacement relatif des gènes étudiés sur les chromosomes chez la drosophile a permis de réaliser la carte factorielle simplifiée représentée par le document 3.
 

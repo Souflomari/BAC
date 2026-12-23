@@ -864,7 +864,7 @@ entries:
         stem: |-
           **b.** Sachant que le linkage des gènes est absolu chez les mâles de la drosophile (absence de crossing-over), **proposez** le croisement qui permet de calculer la distance entre le gène **"eb"** et le gène **"ss"**, en **précisant** les génotypes des parents. **(1 pt)**
 
-          ***Utilisez*** *les symboles : "**E**" et "**e**" pour représenter les allèles du gène responsable de la couleur du corps.*
+          ***Utilisez*** *les symboles : **"E"** et **"e"** pour représenter les allèles du gène responsable de la couleur du corps.*
         corrige_officiel: |-
           **b. Le croisement qui permet de calculer la distance entre le gène "eb" et le gène "ss" :**
 
@@ -973,7 +973,7 @@ entries:
         stem: |-
           **2. Représentez**, par un schéma légendé, la cellule de la figure b au stade suivant. **(1 pt)**
         corrige_officiel: |-
-          **Schéma légendé d'une cellule à la métaphase II (**accepter tout schéma correcte qui comprend les éléments suivants) **:**
+          **Schéma légendé d'une cellule à la métaphase II** (accepter tout schéma correcte qui comprend les éléments suivants) **:**
 
           - Nombre, position et aspect des chromosomes correctes **:** **(0.5 pt)**
           - Titre du schéma et légende : **(0.5 pt)**
@@ -1149,7 +1149,7 @@ entries:
         stem: |-
           **2.** En vous appuyant sur les résultats des croisements 2 et 3, **montrez** que :
 
-          **a.** le gène responsable de la couleur du corps et le gène responsable de la forme des ailes sont liés**.** **(0.5 pt)**
+          **a.** le gène responsable de la couleur du corps et le gène responsable de la forme des ailes sont liés. **(0.5 pt)**
         corrige_officiel: |-
           **a.** Le gène responsable de la couleur du corps et le gène responsable de la forme des ailes sont liés car : le croisement 2 est un croisement-test qui a donné une génération F₂ composée de deux phénotypes parentaux de proportions supérieures à celles des deux phénotypes recombinés **(0. 5 pt)**
         reasoning: |-
@@ -1167,7 +1167,7 @@ entries:
         points: 0.5
         revoir: pilote/heredite-sexe
         stem: |-
-          **b.** le gène responsable de la couleur du corps et le gène responsable de la couleur des yeux sont indépendants**.** **(0. 5 pt)**
+          **b.** le gène responsable de la couleur du corps et le gène responsable de la couleur des yeux sont indépendants. **(0. 5 pt)**
         corrige_officiel: |-
           **b.** Le gène responsable de la couleur du corps et le gène responsable de la couleur des yeux sont indépendants car :
 
