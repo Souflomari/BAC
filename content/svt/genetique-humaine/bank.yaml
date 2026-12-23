@@ -743,7 +743,7 @@ entries:
 
           **Le piège :** répondre ½. Ce serait juste si l'on savait déjà que le fœtus est un **garçon**. Ici, on ne connaît pas son sexe.
       - id: 5-a
-        revoir: svt/genetique-populations
+        revoir: pilote/genetique-populations
         stem: |-
           La prévalence de la maladie de Bruton est estimée à 1/350000 dans plusieurs populations à travers le monde.
 
@@ -772,7 +772,7 @@ entries:
 
           **Le piège :** prendre la racine carrée, q = √(1/350000). C'est la méthode pour un gène porté par un **autosome**, où le malade a deux allèles b. Un homme n'en a qu'un ici.
       - id: 5-b
-        revoir: svt/genetique-populations
+        revoir: pilote/genetique-populations
         stem: |-
           **b. Calculez** la fréquence des femmes hétérozygotes pour le gène étudié. **(0.5 pt)**
 
@@ -1157,7 +1157,7 @@ entries:
 
           **Le piège :** répondre 1/3 parce qu'un enfant sur trois est sain dans l'arbre. L'arbre montre ce qui **est arrivé**. L'échiquier donne ce qui peut arriver à **chaque** naissance.
       - id: 4-a
-        revoir: svt/genetique-populations
+        revoir: pilote/genetique-populations
         stem: |-
           **Donnée 4** : La maladie de ROW est une maladie héréditaire rare. Dans une population donnée cette maladie touche une personne sur 5000.
 
@@ -1202,7 +1202,7 @@ entries:
 
           **Le piège :** écrire p² = 1/5000. Ce serait juste pour une maladie **récessive**. Ici, elle est dominante : c'est q² que l'on connaît.
       - id: 4-b
-        revoir: svt/genetique-populations
+        revoir: pilote/genetique-populations
         stem: |-
           **b. Calculer** les fréquences des différents génotypes dans la population étudiée. **(0.75pt)**
         corrige_officiel: |-
@@ -1727,7 +1727,7 @@ entries:
 
           **L'oubli fréquent :** les gamètes et leurs proportions, juste avant l'échiquier. Ils sont notés.
       - id: 4-a
-        revoir: svt/genetique-populations
+        revoir: pilote/genetique-populations
         stem: |-
           - La neurofibromatose de type 1 est une maladie héréditaire très répandue. Dans une population donnée cette maladie touche une personne sur 3500, cette population obéit à la loi de Hardy-Weinberg.
 
@@ -1767,7 +1767,7 @@ entries:
 
           **Le piège :** écrire p² = 1/3500. Ce serait juste pour une maladie **récessive**. Ici, elle est dominante : c'est q² que l'on connaît.
       - id: 4-b
-        revoir: svt/genetique-populations
+        revoir: pilote/genetique-populations
         stem: |-
           **b. Calculez** la fréquence des individus hétérozygote. **(0.5pt)**
         corrige_officiel: |-

@@ -79,7 +79,7 @@ function leconsDe(x: Pick<ExamExercice, "subject" | "notionSlug">, filiere: stri
 }
 
 /** Le chapitre d'une question qui ne relève pas de celui de son morceau (`revoir`). */
-function chapitreDe(revoir: string | undefined, filiere: string): RefChapitre | undefined {
+function chapitreDe(revoir: string | undefined): RefChapitre | undefined {
   if (!revoir) return undefined;
   const [matiere, slug] = revoir.split("/");
   if (matiere === "pilote") {
@@ -94,12 +94,9 @@ function chapitreDe(revoir: string | undefined, filiere: string): RefChapitre | 
   }
   const notion = loadNotion(revoir);
   if (!notion) return undefined;
-  return {
-    subject: matiere,
-    notionSlug: slug,
-    notionTitle: frenchTypography(notion.meta.title),
-    lecons: leconsDe({ subject: matiere, notionSlug: slug }, filiere),
-  };
+  // Une question vise le chapitre plutôt qu'une leçon interactive quand seul son cours écrit l'enseigne (la sélection
+  // naturelle, la dérive) : lui proposer d'abord ces leçons enverrait l'élève au mauvais endroit.
+  return { subject: matiere, notionSlug: slug, notionTitle: frenchTypography(notion.meta.title), lecons: [] };
 }
 
 /** Les figures d'un morceau (énoncé et correction), lues dans le `media/` de sa notion. */
@@ -157,7 +154,7 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
         reasoning: q.reasoning,
         corrigeOfficiel: q.corrigeOfficiel,
         points: q.points,
-        chapitre: chapitreDe(q.revoir, ep.filiere),
+        chapitre: chapitreDe(q.revoir),
       })),
     })),
   };

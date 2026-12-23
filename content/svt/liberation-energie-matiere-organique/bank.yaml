@@ -62,7 +62,7 @@ entries:
 
           **L'oubli fréquent :** le lieu. « Dans la mitochondrie » est trop vague ; écris « membrane interne ».
       - id: II-a
-        revoir: svt/transmission-caracteres
+        revoir: pilote/transmission
         stem: |-
           **II.**
 
@@ -79,7 +79,7 @@ entries:
 
           **L'oubli fréquent :** « de race pure ». Sans cette condition, la phrase est fausse.
       - id: II-b
-        revoir: svt/genetique-humaine
+        revoir: pilote/genetique-humaine
         stem: |-
           **b- Donnez** la formule chromosomique d'une personne atteinte du syndrome de Klinefelter. **(0,5 pt)**
         corrige_officiel: |-
@@ -523,7 +523,7 @@ entries:
           **Le piège :** penser à la mitose. C'est elle qui donne deux cellules identiques.
       - id: III-b
         points: 0.25
-        revoir: svt/genetique-humaine
+        revoir: pilote/genetique-humaine
         stem: |-
           **b** — Le diagnostic prénatal permet de détecter des anomalies chromosomiques chez le fœtus.
         corrige_officiel: |-
@@ -1491,7 +1491,7 @@ entries:
           **Le piège :** la réponse b. Deux cellules diploïdes, c'est la **mitose**.
       - id: II-3
         points: 0.5
-        revoir: svt/genetique-humaine
+        revoir: pilote/genetique-humaine
         stem: |-
           **3. Une personne atteinte du syndrome de Down possède :**
 
@@ -1513,7 +1513,7 @@ entries:
           Réponse **b**. La personne a 47 chromosomes au lieu de 46.
       - id: II-4
         points: 0.5
-        revoir: svt/genetique-humaine
+        revoir: pilote/genetique-humaine
         stem: |-
           **4. La formule chromosomique d'un individu atteint du syndrome de klinefelter est :**
 
@@ -1540,7 +1540,7 @@ entries:
           Ici, « 22AA » veut dire 22 paires d'autosomes.
       - id: III-a
         points: 0.25
-        revoir: svt/genetique-humaine
+        revoir: pilote/genetique-humaine
         stem: |-
           **III**. **Copier** sur la feuille de rédaction, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrire** devant chaque lettre “ **Vrai ”ou “Faux”.** **(1 pt)**
 
@@ -1554,7 +1554,7 @@ entries:
           - **structure** : un morceau de chromosome perdu (délétion) ou déplacé (translocation).
       - id: III-b
         points: 0.25
-        revoir: svt/genetique-humaine
+        revoir: pilote/genetique-humaine
         stem: |-
           **b.** La translocation réciproque est le transfert d'un fragment de chromosome sur un autre chromosome.
         corrige_officiel: |-
@@ -1567,7 +1567,7 @@ entries:
           **Le piège :** lire « translocation », reconnaître le transfert, et répondre « Vrai » sans regarder le deuxième mot.
       - id: III-c
         points: 0.25
-        revoir: svt/genetique-humaine
+        revoir: pilote/genetique-humaine
         stem: |-
           **c.** La translocation chromosomique équilibrée modifie le nombre des chromosomes chez l'individu porteur de cette anomalie.
         corrige_officiel: |-
@@ -1580,7 +1580,7 @@ entries:
           Il existe un cas particulier avec 45 chromosomes. La note à la fin de cette partie l'explique.
       - id: III-d
         points: 0.25
-        revoir: svt/genetique-humaine
+        revoir: pilote/genetique-humaine
         stem: |-
           **d.** Les maladies héréditaires récessives liées au chromosome sexuel X affectent les femelles plus que les mâles.
         corrige_officiel: |-

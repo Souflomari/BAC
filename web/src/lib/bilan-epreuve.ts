@@ -38,7 +38,9 @@ export interface MorceauEpreuve extends RefChapitre {
   questions: { id: string; stem: string; chapitre?: RefChapitre }[];
 }
 
-export const cleChapitre = (c: RefChapitre) => `${c.subject}/${c.notionSlug ?? c.lecons?.[0]?.cle ?? c.notionTitle}`;
+/** Un même chapitre visé par ses leçons, ou par son seul cours écrit, donne deux entrées : les liens diffèrent. */
+export const cleChapitre = (c: RefChapitre) =>
+  c.notionSlug ? `${c.subject}/${c.notionSlug}${c.lecons?.length ? "" : "#cours"}` : `${c.subject}/${c.lecons?.[0]?.cle ?? c.notionTitle}`;
 
 /** Les chapitres d'un morceau, chacun une fois, dans l'ordre de ses questions. */
 export function chapitresDuMorceau(exo: MorceauEpreuve): RefChapitre[] {

@@ -666,6 +666,24 @@ body {
   max-width: 100%;
   overflow-x: auto;
 }
+/* Au téléphone, un tableau trop large perdait sa dernière colonne sans aucun signe : un tableau de quatre
+   gamètes en montrait trois (23 décembre, trente tableaux sur huit épreuves de SVT). Les cellules se serrent
+   d'abord, ce qui suffit souvent ; sinon le bord s'estompe tant qu'il reste une colonne de ce côté, comme pour les
+   figures. Un tableau qui tient n'a pas de fondu ; un navigateur sans `scroll()` garde le bord net. `screen` :
+   une page imprimée fait moins de 600 px, et elle a sa propre règle plus bas. */
+@media screen and (max-width: 599.98px) {
+  .prose-lesson :is(th, td):is(th, td) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  @supports (animation-timeline: scroll()) {
+    .prose-lesson table {
+      mask-image: linear-gradient(to right, transparent, black calc(var(--fondu-gauche) * 0.6), black calc(100% - var(--fondu-droite) * 0.6), transparent);
+      animation: fondu-figure linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}
 
 /* `em > .katex`, `strong > .katex` (2026-09-05) : une formule inline dans une
    parenthèse en italique — « *(Contrôle de tangence refait : $(T)$ passe

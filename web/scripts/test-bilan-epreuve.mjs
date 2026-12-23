@@ -62,3 +62,10 @@ test("sur les vraies épreuves : tout faux coûte exactement les points du sujet
     assert.equal(new Set(ancres).size, ancres.length, e.id);
   }
 });
+
+test("un chapitre visé par son seul cours écrit ne se mêle pas à ses leçons interactives", () => {
+  const cours = { subject: "svt", notionSlug: "p", notionTitle: "P", lecons: [] };
+  const exo = [{ ...cours, numero: 1, lecons: [{ cle: "hw", titre: "HW" }], questions: [{ id: "q1", stem: "x" }, { id: "q2", stem: "y", chapitre: cours }] }];
+  const r = chapitresAReprendre(exo, { "0:q1": "faux", "0:q2": "faux" }, new Map([["0:q1", 1], ["0:q2", 1]]));
+  assert.deepEqual(r.map((c) => c.lecons.length), [1, 0]);
+});

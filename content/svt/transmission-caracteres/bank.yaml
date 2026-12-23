@@ -2628,7 +2628,7 @@ entries:
 
           **L'oubli fréquent :** les pourcentages. Comparer 483 à 9/16 ne veut rien dire : mets d'abord les deux dans la même unité.
       - id: 5-a
-        revoir: svt/genetique-populations
+        revoir: pilote/genetique-populations
         stem: |-
           **Etude III :**
 
@@ -2646,7 +2646,7 @@ entries:
 
           **Le piège :** calculer q² ici. La question demande la fréquence de l'**allèle** t, pas celle des **plantes** t//t.
       - id: 5-b
-        revoir: svt/genetique-populations
+        revoir: pilote/genetique-populations
         stem: |-
           b- **Calculez** la fréquence des hétérozygotes( T//t ) puis celle des homozygotes( t//t). (1pt)
         corrige_officiel: |-
