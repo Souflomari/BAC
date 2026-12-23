@@ -3172,3 +3172,171 @@ entries:
           Le **sarcomère** est la portion de myofibrille entre deux stries Z. Quand le muscle se contracte, chaque sarcomère raccourcit. En dessous, il n'y a plus que des filaments : un filament seul glisse, il ne se contracte pas.
 
           C'est **vrai**.
+
+  # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md.
+  - id: bk-2025-n-x1
+    title: "L'apéline contre la fonte musculaire liée à l'âge"
+    source:
+      year: 2025
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2025 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 1 et 2 sur 5 (même adresse, « corrige »). Barème : 0,5 (0,25 + 0,25) + 0,75 + 1 + 0,75 =
+        3. Graphies gardées : « injectées par l'apéline », « chaine », « Acetyl-CoA », « p.mol/s.mg ». Les documents 2
+        et 4 sont des tableaux, rendus en texte.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      **La sarcopénie** ou dystrophie musculaire liée à l'âge est caractérisée par la diminution progressive de la masse musculaire (dégénérescence musculaire) et la faiblesse musculaire. Elle apparait chez les personnes âgées limitant ainsi leur mobilité. Des recherches récentes ont montré qu'on peut traiter ces symptômes par une hormone protéique appelée **l'apéline**. Pour expliquer l'effet de cette hormone sur le muscle, on propose les données suivantes :
+    questions:
+      - id: 1-a
+        points: 0.25
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          - **Donnée 1 :** On a réalisé des expériences au laboratoire lors d'une étude chez deux lots de souris âgées :
+            - **Lot 1 :** souris âgées injectées par l'apéline ;
+            - **Lot 2 :** souris âgées non injectées par l'apéline.
+
+          Le document 1 présente le nombre de mitochondries au niveau de la fibre musculaire chez les deux lots de souris.
+
+          [[figure:2025-n-x1-document-1]]
+
+          **1.** En vous basant sur le document 1 : **(0,5 pt)**
+
+          **a. Comparez** le nombre de mitochondries dans la fibre musculaire chez les deux lots de souris.
+        corrige_officiel: |-
+          **a – Comparaison : 0.25pt**
+
+          Chez les souris âgées injectées par l'apéline, le nombre de mitochondries par fibre musculaire est très élevé (100 UA) par rapport aux souris âgées non injectées (60 UA).
+        reasoning: |-
+          **Lis la légende d'abord.** Barre **vide** : souris injectées. Barre **pleine** : souris non injectées. Puis lis chaque hauteur sur l'axe.
+
+          - injectées : **100 UA** ;
+          - non injectées : **60 UA**.
+
+          **Ce qu'on écrit :** « Le nombre de mitochondries par fibre est plus élevé chez les souris injectées (100 UA) **que** chez les souris non injectées (60 UA). »
+
+          **L'oubli fréquent :** les valeurs et l'unité. « Plus élevé » tout seul ne suffit pas.
+      - id: 1-b
+        points: 0.25
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **b. Montrez** la relation entre l'injection de l'apéline et le nombre de mitochondries dans la fibre musculaire.
+        corrige_officiel: |-
+          **b – La relation : 0.25pt**
+
+          L'injection de l'apéline induit une augmentation du nombre de mitochondries par fibre musculaire
+        reasoning: |-
+          Une seule chose change entre les deux lots : **l'apéline**. La différence vient donc d'elle.
+
+          **Ce qu'on écrit :** « L'apéline **augmente** le nombre de mitochondries dans la fibre musculaire. »
+
+          **La différence avec la question a :** en a, tu dis ce que tu **vois**. En b, tu dis ce qui en est la **cause**.
+
+          **Le piège :** écrire déjà que l'apéline augmente l'ATP ou la force. C'est vrai, mais le document 1 ne le montre pas.
+      - id: "2"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          - **Donnée 2 :** Pour étudier les effets de l'apéline sur le muscle, des chercheurs ont injecté cette hormone à des souris âgées pendant plusieurs jours et ils ont déterminé son action sur les enzymes du cycle de Krebs et de la membrane interne mitochondriale, ainsi que sur la consommation d'O₂ et la production d'ATP. Le document 2 présente les résultats obtenus avant et après l'injection. Le document 3 présente les sites d'action de l'apéline au niveau mitochondrial.
+
+          | | Souris âgées avant l'injection | Souris âgées après l'injection |
+          |---|:-:|:-:|
+          | **Activité de l'enzyme Citrate Synthase (Cs)** | + | +++ |
+          | **Activité du complexe II** | + | +++ |
+          | **Activité du complexe V** | + | +++ |
+          | **Consommation d'O₂ en (p.mol/s.mg)** | 0.18 | 0.28 |
+          | **Production d'ATP** | + | +++ |
+
+          **+ : Faible ; +++ : Forte**
+
+          **Document 2**
+
+          [[figure:2025-n-x1-document-3]]
+
+          **2.** En vous basant sur les documents 2 et 3, **expliquez** l'effet de l'apéline sur la consommation de dioxygène et la production de l'ATP chez les souris âgées après l'injection par l'apéline. **(0,75 pt)**
+        corrige_officiel: |-
+          **● Explication :** Injection de l'apéline provoque : **3x0.25pt**
+
+          - Au niveau du cycle de Krebs : augmentation de l'activité de l'enzyme citrate synthase → activation du cycle de Krebs → augmentation de la production du pouvoir réducteur (NADH,H⁺ et FADH₂);
+          - Au niveau de la chaine respiratoire : activation du complexe II → flux d'électrons → augmentation de la consommation du dioxygène.
+          - Au niveau de l'ATP synthase : activation du complexe V ( ATP synthase) → retour des protons H⁺ à travers le canal → phosphorylation de l'ADP en ATP → augmentation de la production de l'ATP.
+        reasoning: |-
+          Le schéma fait peur, mais il est rangé : l'apéline agit en **trois endroits**, numérotés 1, 2 et 3. Prends-les dans l'ordre. À chaque fois, une flèche te mène plus loin.
+
+          | Site | Ce que l'apéline active | Ce que cela provoque |
+          |:-:|---|---|
+          | **1** | la citrate synthase (Cs) | le cycle de Krebs tourne plus vite → plus de **NADH, H⁺** et de **FADH₂** |
+          | **2** | le complexe II | plus d'**électrons** circulent dans la chaîne → plus d'**O₂** consommé |
+          | **3** | le complexe V (ATP synthase) | les H⁺ reviennent par ce canal → **ADP + Pi → ATP** : plus d'ATP |
+
+          **Pourquoi l'O₂ ?** Au bout de la chaîne, c'est lui qui prend les électrons, et il devient H₂O. Plus d'électrons arrivent, plus il en faut. Le document 2 le confirme : 0,18 avant, 0,28 après.
+
+          **Ce qu'on écrit :** trois phrases, une par site, chacune avec ses flèches. Il y a 0,25 point par site.
+
+          **Le piège :** s'arrêter au tableau, « l'activité passe de + à +++ ». La consigne est **expliquez** : il faut dire comment on arrive à l'O₂ et à l'ATP.
+
+          **Autre piège :** dire que le cycle de Krebs consomme l'O₂. L'O₂ est consommé à la fin de la **chaîne respiratoire**.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          - **Donnée 3 :** La faiblesse musculaire est liée à la quantité de myosine musculaire. Le document 4 présente la quantité de la myosine et la force de la contraction des muscles des souris âgées avant et après l'injection de l'apéline.
+
+          | Document 4 | Souris âgées avant l'injection de l'apéline | Souris âgées après l'injection de l'apéline |
+          |---|:-:|:-:|
+          | **Quantité de la myosine dans le muscle (UA)** | 35 | 90 |
+          | **Force de la contraction musculaire (UA).** | 0.8 | 1 |
+
+          **3.** En vous basant sur les données du document 4, **comparez** les résultats obtenus chez les souris âgées avant et après l'injection de l'apéline, puis **déduisez** l'effet de l'apéline sur la force de la contraction musculaire. **(1 pt)**
+        corrige_officiel: |-
+          **● Comparaison : 0,5 pt**
+
+          - Avant l'injection d'apéline, la concentration en myosine au niveau musculaire est relativement basse (35 UA). Après l'injection, elle augmente significativement pour atteindre 90 UA.
+          - Avant l'injection d'apéline, la force de contraction musculaire est relativement basse (0,8 UA). Après l'injection, elle augmente significativement pour atteindre 1UA.
+
+          **● Déduction : 0.5 pt**
+
+          Injection de l'apéline → augmentation de la quantité de la myosine → augmentation de la force musculaire.
+        reasoning: |-
+          **Compare ligne par ligne**, avec les nombres :
+
+          - **myosine** : 35 UA avant, 90 UA après. Elle est multipliée par 2,5 environ ;
+          - **force** : 0,8 UA avant, 1 UA après. Elle augmente aussi.
+
+          **Puis relie les deux lignes.** Pense à ce que fait la myosine : ses **têtes** s'accrochent à l'actine et tirent. Plus de myosine, c'est plus de têtes qui tirent en même temps, donc plus de force.
+
+          **Ce qu'on écrit :** apéline → plus de myosine → plus de force.
+
+          **Le piège :** conclure « l'apéline augmente la force » en sautant la myosine. La donnée 3 commence justement par le lien entre les deux : c'est le maillon attendu.
+
+          **L'oubli fréquent :** la déduction. Elle vaut la moitié des points.
+      - id: "4"
+        revoir: pilote/muscle
+        stem: |-
+          **4.** En vous basant sur les données précédentes, **montrez** les rôles de l'apéline dans le traitement de la sarcopénie. **(0,75pt)**
+        corrige_officiel: |-
+          **● Les rôles de l'apéline :**
+
+          L'apéline permet le traitement des symptômes de la sarcopénie par : **0.75pt**
+
+          - Augmentation du nombre de mitochondries ;
+          - Augmentation de la production de l'ATP ;
+          - Augmentation de la quantité de la myosine → augmentation de la force musculaire.
+        reasoning: |-
+          C'est une question de **bilan**. Chaque donnée t'a donné un rôle : reprends-les dans l'ordre.
+
+          1. **Donnée 1** : plus de **mitochondries** dans la fibre.
+          2. **Donnée 2** : les mitochondries travaillent mieux, donc plus d'**ATP**.
+          3. **Donnée 3** : plus de **myosine**, donc plus de **force**.
+
+          **Relie ensuite à la maladie.** La sarcopénie, c'est un muscle qui fond et qui faiblit. Pour se contracter, un muscle a besoin d'ATP **et** de myosine. L'apéline apporte plus des deux : le muscle retrouve de la force.
+
+          **L'oubli fréquent :** un des trois rôles, souvent les mitochondries, parce qu'elles sont loin dans l'exercice. Compte : trois données, trois rôles.
+
+          **Le piège :** écrire que l'apéline fournit l'énergie. Elle n'est pas un carburant. C'est une hormone : elle donne un **ordre** aux cellules.

@@ -2666,3 +2666,219 @@ entries:
           **Vérifie.** T//T : p² = 0,64 × 0,64 = 0,4096. La somme des trois doit faire 1 : 0,4096 + 0,4608 + 0,1296 = **1**. C'est bon.
 
           **Le piège :** oublier le **2** de 2pq. Une plante T//t peut avoir reçu T du père et t de la mère, ou l'inverse : cela fait deux chemins.
+
+  # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md.
+  - id: bk-2025-n-x3
+    title: "Forme et couleur de la crête chez les poulets"
+    source:
+      year: 2025
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2025 session normale, filière SVT, code NS 32F, page 5 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 3 et 4 sur 5 (même adresse, « corrige »). Barème : 0,5 + 0,5 + 0,5 + 0,5 + 1 = 3. Le NB
+        des symboles A et a, imprimé après la question 2.b, est servi avec la question 2.a. Les deux têtes de coqs sont
+        redessinées en schéma, à notre main. Dans le corrigé, la case A//A de l'échiquier de la question 2.b est barrée
+        d'une croix : rendue par « (case barrée) ». Le génotype des gènes liés, imprimé avec un double trait, est
+        composé en fraction.
+    intro: |-
+      Chez les poulets, la crête peut avoir des couleurs et des formes différentes :
+
+      - Forme simple ou rosacée (en forme de rose);
+      - Couleur rouge ou rose.
+
+      [[figure:2025-n-x3-document]]
+
+      Pour déterminer le mode de transmission de ces deux caractères, on propose les croisements suivants :
+    questions:
+      - id: "1"
+        revoir: pilote/transmission
+        stem: |-
+          - **1ᵉʳ Croisement :** on croise des individus à crête rosacée et des individus à crête simple, on obtient une descendance composée uniquement d'individus à crête rosacée.
+
+          ***NB : le croisement inverse donne les mêmes résultats.***
+
+          **1. Déterminez** le mode de transmission du caractère relatif à la forme de la crête. **(0,5 pt)**
+
+          ***Utiliser les symboles R et r pour représenter les allèles du gène responsable de la forme de la crête.***
+        corrige_officiel: |-
+          ***● Mode de transmission du caractère relatif à la forme de la crête :*** **0, 5pt**
+
+          - Cas d'un monohybridisme ;
+          - La descendance est homogène, selon la 1ère loi de Mendel les parents sont de races pures ;
+          - L'apparition du caractère parental « crête rosacée » chez la génération F₁ montre que l'allèle responsable du caractère crête rosacée est dominant noté (R) et l'allèle responsable du caractère crête simple est récessif noté (r) (cas de dominance totale).
+        reasoning: |-
+          Pose trois questions, toujours dans le même ordre.
+
+          **1. Combien de caractères ?** Un seul, la forme : c'est un **monohybridisme**.
+
+          **2. La descendance est-elle homogène ?** Oui, tout le monde a la crête rosacée. D'après la 1ère loi de Mendel, les parents sont de **race pure**.
+
+          **3. À qui ressemble-t-elle ?** À un seul des deux parents, le rosacé. Donc **rosacée** est dominant (**R**), **simple** est récessif (**r**).
+
+          **Et le NB ?** « Le croisement inverse donne les mêmes résultats » : peu importe qui est le père et qui est la mère. Le gène n'est donc pas lié au sexe, il est sur un **autosome**. Le corrigé ne le demande pas, mais écris-le : c'est juste, et cela tient en une ligne.
+
+          **L'oubli fréquent :** la race pure des parents, avec le nom de la loi.
+      - id: 2-a
+        revoir: pilote/transmission
+        stem: |-
+          - **2ᵉᵐᵉ Croisement :** on croise des individus à crête de couleur rose entre eux, on obtient une descendance composée de :
+            - 2/3 individus à crête de couleur rose ;
+            - 1/3 individus à crête de couleur rouge.
+
+          **2.** En vous basant sur les résultats de ce 2ᵉᵐᵉ croisement :
+
+          **a- Déterminez** le mode de transmission du caractère relatif à la couleur de la crête. **(0,5 pt)**
+
+          ***NB : Utiliser les symboles A et a pour représenter les allèles du gène responsable de la couleur de la crête.***
+        corrige_officiel: |-
+          ***a- Mode de transmission du caractère relatif à la couleur de la crête :*** **0,5pt**
+
+          - Cas d'un monohybridisme ;
+          - La descendance de ce croisement est hétérogène, les parents sont hybrides ;
+          - Les individus à crêtes roses sont hétérozygotes possèdent les deux allèles donc l'allèle responsable du caractère crête rose est dominant noté (A) et l'allèle responsable du caractère crête rouge est récessif noté (a) (cas de dominance totale).
+          - Les pourcentages obtenus montrent qu'il s'agit d'un gène létal.
+
+          **NB :** Acceptez l'apparition du caractère crête rouge dans la descendance montre que l'allèle responsable du caractère crête rouge est récessif (a).
+        reasoning: |-
+          **1. Regarde ce qui apparaît.** Deux parents **roses** ont des petits **rouges**. L'allèle rouge était donc chez les parents, mais **caché**. Rouge est récessif (**a**), rose est dominant (**A**).
+
+          **2. Le génotype des parents.** Ils sont roses (un A) et ils ont donné du rouge (un a) : ils sont **A//a**, des hybrides.
+
+          **3. Regarde les proportions.** Deux hybrides devraient donner **3/4** et **1/4**. Ici, on a **2/3** et **1/3**. Quand tu vois 2/3 – 1/3, pense tout de suite : une partie des petits est morte avant de naître. C'est un **gène létal**.
+
+          **Ce qu'on écrit :** monohybridisme, parents hybrides, A dominant, a récessif, gène létal.
+
+          **Le piège :** s'arrêter à la dominance. Les fractions sont dans l'énoncé pour une raison : il faut les expliquer.
+      - id: 2-b
+        revoir: pilote/transmission
+        stem: |-
+          **b-** En vous aidant d'un échiquier de croisement, **expliquez** les résultats obtenus. **(0,5 pt)**
+        corrige_officiel: |-
+          **b – Explication : 0,5pt**
+
+          | **Parents** : | P | P |
+          |---|:-:|:-:|
+          | **Phénotypes :** | [A] | [A] |
+          | **Génotypes :** | A//a | A//a |
+          | **Gamètes :** | ½ A/ et ½ a/ | ½ A/ et ½ a/ |
+
+          **Echiquier de croisement :**
+
+          | ♀ \ ♂ | ½ A/ | ½ a/ |
+          |:-:|:-:|:-:|
+          | ½ A/ | A//A ¼ [A] (case barrée) | A//a ¼ [A] |
+          | ½ a/ | A//a ¼ [A] | a//a ¼ [a] |
+
+          → Résultats théoriques: 3/4 [A] et 1/4 [a] ne sont pas en concordance avec les résultats expérimentaux 2/3 [A] et 1/3[a], car il s'agit d'un gène létal, responsable de la mort des individus homozygotes A//A.
+        reasoning: |-
+          **1. Fais l'échiquier normalement.** Quatre cases, ¼ chacune : A//A, A//a, A//a, a//a.
+
+          **2. Barre la case qui meurt.** Avec deux allèles A, l'embryon ne survit pas : A//A disparaît.
+
+          **3. Recompte sur ce qui reste.** Il reste **trois** cases vivantes :
+
+          - A//a : 2 cases sur 3 → **2/3** roses ;
+          - a//a : 1 case sur 3 → **1/3** rouges.
+
+          C'est exactement le résultat du croisement.
+
+          **Pourquoi A//A et pas a//a ?** Parce que des rouges (a//a), on en voit : ils sont vivants.
+
+          **Le piège :** garder les quarts, et écrire 2/4 et 1/4. Le total ne ferait plus 1. Une fois la case barrée, on divise par **3**.
+
+          **À retenir :** tous les poulets à crête rose sont donc **A//a**. Tu en auras besoin à la question 3.
+      - id: "3"
+        revoir: pilote/transmission
+        stem: |-
+          - **3ᵉᵐᵉ Croisement :** on croise des individus à crête rosacée et de couleur rose avec des individus à crête simple et de couleur rouge, on obtient une génération F₁ composée de :
+            - 50 % d'individus à crête rosacée et de couleur rose ;
+            - 50 % d'individus à crête rosacée et de couleur rouge.
+
+          **3. Donnez** les génotypes possibles des parents de ce 3ᵉᵐᵉ croisement. **(0,5 pt)**
+        corrige_officiel: |-
+          **● Les génotypes possibles des parents du 3ᵉᵐᵉ croisement :**
+
+          ***▪ Si les deux gènes sont indépendants :*** **0,25pt**
+
+          | Parents | [RA] | [ra] |
+          |---|:-:|:-:|
+          | Génotypes | R//R A//a | r//r a//a |
+
+          ***▪ Si les deux gènes sont liés :*** **0,25pt**
+
+          | Parents | [RA] | [ra] |
+          |---|:-:|:-:|
+          | Génotypes | $\dfrac{R\ \ A}{\overline{\,R\ \ a\,}}$ | $\dfrac{r\ \ a}{\overline{\,r\ \ a\,}}$ |
+        reasoning: |-
+          **Le mot important est « possibles ».** L'énoncé ne dit pas si les deux gènes sont sur le même chromosome. Il faut donc écrire **les deux cas**.
+
+          **Trouve d'abord les allèles, un caractère à la fois.**
+
+          - **Parent simple et rouge** : deux caractères récessifs → r et r, a et a.
+          - **Parent rosacé et rose, pour la forme** : tous ses petits sont rosacés, alors que l'autre parent ne donne que r. Il donne donc **toujours** R → R et R.
+          - **Parent rosacé et rose, pour la couleur** : il est rose, donc A//a (question 2). Vérification : la moitié des petits est rouge.
+
+          **Écris ensuite les deux cas.**
+
+          | | Parent rosacé, rose | Parent simple, rouge |
+          |---|:-:|:-:|
+          | **Gènes indépendants** | R//R A//a | r//r a//a |
+          | **Gènes liés** | RA//Ra | ra//ra |
+
+          **Le piège :** écrire R//r pour le parent rosacé. Il aurait alors des petits à crête simple, et il n'y en a aucun.
+
+          **L'oubli fréquent :** le deuxième cas. Il vaut la moitié des points.
+      - id: "4"
+        revoir: pilote/transmission
+        stem: |-
+          - **4ᵉᵐᵉ Croisement :** on croise des individus de la génération F₁ : l'un à crête rosacée et de couleur rose et l'autre à crête rosacée et de couleur rouge.
+
+          **4.** Considérant que les deux gènes sont indépendants et en vous aidant d'un échiquier de croisement, **donnez** les résultats attendus après ce 4ᵉᵐᵉ croisement. **(1 pt)**
+        corrige_officiel: |-
+          ***● Résultats théoriques attendus :***
+
+          | Parents : | F₁ | F₁ |
+          |---|:-:|:-:|
+          | Phénotypes : | [RA] | [Ra] |
+          | Génotypes : | R//r A//a | R//r a//a |
+          | Gamètes : | ¼ R/A/ et ¼ R/a/ et ¼ r/A/ et ¼r/a/ | ½ R/a/ et ½ r/a/ |
+
+          Echiquier de croisement : **0,75pt**
+
+          | F₁ \ F₁ | ¼ R/A/ | ¼ R/a/ | ¼ r/A/ | ¼ r/a/ |
+          |:-:|:-:|:-:|:-:|:-:|
+          | ½ R/a/ | ⅛ R//R A//a **[RA]** | ⅛ R//R a//a **[Ra]** | ⅛ R//r A//a **[RA]** | ⅛ R//r a//a **[Ra]** |
+          | ½ r/a/ | ⅛ R//r A//a **[RA]** | ⅛ R//r a//a **[Ra]** | ⅛ r//r A//a **[rA]** | ⅛ r//r a//a **[ra]** |
+
+          ➔ Résultats théoriques attendus: **3/8** [RA] , **3/8** [Ra], **1/8** [rA] et **1/8** [ra] **0,25pt**
+        reasoning: |-
+          **1. Les génotypes des F₁.** Chaque F₁ a reçu R d'un parent et r de l'autre : R//r. Pour la couleur, le rose est A//a, le rouge est a//a.
+
+          - rosacé, rose : **R//r A//a**
+          - rosacé, rouge : **R//r a//a**
+
+          **2. Les gamètes.** Le premier fait **quatre** gamètes, ¼ chacun : R A, R a, r A, r a. Le second n'a que du a : il en fait **deux**, ½ chacun : R a et r a.
+
+          **3. L'échiquier.** 4 colonnes × 2 lignes = 8 cases, chacune ¼ × ½ = **1/8**.
+
+          **4. Compte les cases.**
+
+          | | Rose [A] | Rouge [a] |
+          |---|:-:|:-:|
+          | **Rosacée [R]** | 3/8 | 3/8 |
+          | **Simple [r]** | 1/8 | 1/8 |
+
+          **Vérifie :** 3 + 3 + 1 + 1 = 8. Autre contrôle : ¾ de rosacées × ½ de roses = 3/8.
+
+          **Et le gène létal ?** Regarde l'échiquier : aucune case n'est A//A, parce que le parent rouge ne donne que a. Personne ne meurt, on garde les huitièmes.
+
+          **Le piège :** réciter 9/16, 3/16, 3/16, 1/16. Ces proportions valent quand les **deux** parents sont hybrides pour les **deux** gènes. Ici, un parent est a//a.
+
+          **L'oubli fréquent :** la ligne des résultats, sous l'échiquier. Elle vaut 0,25 point.
