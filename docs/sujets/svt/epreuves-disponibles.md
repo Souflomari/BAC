@@ -65,8 +65,11 @@ les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
 
 ## Sciences Mathématiques A
 
-Sujet et corrigé téléchargés de 2016 normale à 2025 normale, sauf 2021 rattrapage (**sujet tronqué**) ; 2025 rattrapage et 2026 absents.
-Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2024 normale et rattrapage (en entier), 2026 normale (exercice 3).
+Sujet et corrigé téléchargés de 2016 normale à 2025 normale, sauf 2021 rattrapage (**sujet tronqué**) ; 2025 rattrapage et 2026 absents de ces adresses.
+Ailleurs (tawjih.pro, adresses dans `cycles-de-developpement.md`) : sujet complet de 2021 rattrapage ; version adaptée de 2025 rattrapage ;
+sujet de 2026 rattrapage, **sans corrigé**.
+Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2024 normale et rattrapage (en entier) ; 2026 normale (exercice 3) ;
+les cycles de développement de dix sessions, de 2018 à 2026 (`cycles-de-developpement.md`).
 
 | Épreuve | Documents à surveiller |
 |---|---|
@@ -82,6 +85,6 @@ Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2
 
 ## L'ordre conseillé
 
-1. Filière SVT 2020 normale : rien à inventer, couche texte présente.
+1. Filière SVT 2019 normale, 2017 rattrapage ou 2016 normale : aucun document impossible ; 2020 normale est faite.
 2. SM-A 2023 normale et rattrapage (illustrations à simplifier) ; 2024 normale et rattrapage sont faites.
 3. Sciences Physiques 2023 rattrapage : la mécanique de la filière est en place.
