@@ -464,7 +464,7 @@ export const EXERCICES = [
         qs.push({ type: "nombre", q: `Quelle est la constante de temps de la courbe ${k + 1}, en ms ?`, reponse: tau(S), tol, unite: "ms", indice: "$\\tau = L/(R + r)$, avec $L$ en henrys.",
           pieges: pieges(tau(S), tol, [{ v: (S.L / S.R) * 1e3, fb: "Tu as oublié $r$ : $\\tau = L/(R + r)$.", erreur: "r oubliée dans τ" }]) });
       } else {
-        qs.push({ type: "qcm", q: "Quand $R$ change, que changent les courbes $i(t)$ ?", options: h.melange([
+        qs.push({ type: "qcm", q: "Quand $R$ change, qu’est-ce qui change dans les courbes $i(t)$ ?", options: h.melange([
           { t: "le palier et $\\tau$ : $R + r$ figure dans les deux", ok: true },
           { t: "seulement $\\tau$, comme pour un dipôle RC", fb: "Tu as transféré RC. Ici, $R$ figure aussi dans le palier $E/(R + r)$ : il change avec $\\tau$.", erreur: "R ne change que τ (comme en RC)" },
           { t: "seulement le palier : $R$ ne règle que la hauteur", fb: "Tu as pensé que $R$ ne règle que la hauteur. $R$ figure aussi dans $\\tau = L/(R + r)$.", erreur: "R ne change que le palier" }]) });
