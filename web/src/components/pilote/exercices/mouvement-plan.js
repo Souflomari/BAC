@@ -104,10 +104,10 @@ export const EXERCICES = [
           { t: eq.f2, fb: "Le signe : la coordonnée de $\\vec g$ dépend du sens de l’axe. Elle vaut $-g$ sur un axe montant, $+g$ sur un axe descendant.", erreur: "signe de g sur un axe montant" }], "les équations différentielles");
       const lieu = h.pick(["montée", "sommet", "descente"]);
       const lieuTxt = { montée: "pendant la montée", sommet: "au sommet", descente: "pendant la descente" }[lieu];
-      const faux2 = lieu === "sommet" ? { t: "nul", fb: "Au sommet, $v_y$ s’annule, mais $\\vec a=\\vec g$ reste : l’accélération ne dépend pas de la position.", erreur: "a⃗ nulle au sommet" }
+      const faux2 = lieu === "sommet" ? { t: "nul, comme $v_y$", fb: "Au sommet, $v_y$ s’annule, mais $\\vec a=\\vec g$ reste : l’accélération ne dépend pas de la position.", erreur: "a⃗ nulle au sommet" }
         : { t: "perpendiculaire à la trajectoire", fb: "$\\vec a=\\vec g$ est vertical : il n’est perpendiculaire à la trajectoire qu’au sommet, où la vitesse est horizontale ; pendant la montée ou la descente, jamais.", erreur: "a⃗ perpendiculaire à la trajectoire" };
       const q5 = qcm(h, `Le projectile est en chute libre. ${lieu === "sommet" ? "Au sommet" : lieu === "montée" ? "Pendant la montée" : "Pendant la descente"}, le vecteur accélération $\\vec a$ est…`, "vertical, vers le bas",
-        [{ t: lieu === "sommet" ? "horizontal" : "tangent à la trajectoire", fb: "Tu associes l’accélération à la vitesse. $\\vec a=\\vec g$ est vertical vers le bas en tout point.", erreur: "a⃗ dans le sens de la vitesse" }, faux2], "a⃗ = g⃗ en tout point");
+        [{ t: lieu === "sommet" ? "horizontal, vers l’avant" : "tangent à la trajectoire", fb: "Tu associes l’accélération à la vitesse. $\\vec a=\\vec g$ est vertical vers le bas en tout point.", erreur: "a⃗ dans le sens de la vitesse" }, faux2], "a⃗ = g⃗ en tout point");
       void lieuTxt;
       return {
         enonce: `<p>Un projectile est lancé à $t=0$ avec la vitesse $v_0=${v0}\\ ${UV}$, à l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. On néglige l’air. Le repère $(O,\\vec i,\\vec j)$ est lié au référentiel terrestre supposé galiléen ; $g=10\\ ${UA}$.</p>`,
@@ -244,7 +244,7 @@ export const EXERCICES = [
         const qa = qcm(h, "Pour mettre en évidence l’influence de la vitesse initiale sur la portée, on fait varier…", "$v_0$ seulement, le reste fixe",
           [{ t: "$v_0$ et $\\alpha$ ensemble", fb: "Deux facteurs changés ensemble ne permettent pas d’attribuer l’effet : on en fait varier un seul.", erreur: "deux facteurs changés ensemble" },
             { t: "la masse, qui fixe la portée", fb: "En chute libre, la masse ne change pas la trajectoire : elle se simplifie dans $m\\,\\vec a=m\\,\\vec g$.", erreur: "la masse change la trajectoire" }], "faire varier un seul facteur");
-        const qb = qcm(h, "On remplace la balle par une balle dix fois plus lourde, lancée de même. La trajectoire…", "ne change pas",
+        const qb = qcm(h, "On remplace la balle par une balle dix fois plus lourde, lancée de même. La trajectoire…", "est la même",
           [{ t: "est plus courte", fb: "Tu penses qu’une masse plus grande ralentit. Le poids croît avec la masse comme l’inertie : $\\vec a=\\vec g$ ne dépend pas de $m$.", erreur: "la masse change la trajectoire" },
             { t: "est plus longue", fb: "Tu penses que plus lourd va plus loin. $\\vec a=\\vec g$ ne dépend pas de $m$ : la trajectoire est la même.", erreur: "la masse change la trajectoire" }], "la masse ne change pas la trajectoire");
         const qc = qcm(h, "On double l’angle de tir de $20^\\circ$ à $40^\\circ$, à $v_0$ fixée. La portée est…", "multipliée par $\\dfrac{\\sin 80^\\circ}{\\sin 40^\\circ}$",
@@ -519,11 +519,11 @@ export const EXERCICES = [
     titre: "Les idées du projectile en questions courtes",
     niveau: 1,
     capacites: CAP(["1.4.2.11", "1.4.2.12"], ["1.4.2.7", "1.4.2.8"]),
-    erreurs: ["la vitesse horizontale soutient la balle", "plus de vitesse, plus vite au sol", "l’élan du navire s’use en tombant", "la pierre est poussée vers l’avant", "vitesse verticale au sommet", "mouvement pris pour vertical", "a⃗ dans le sens de la vitesse", "la masse change la trajectoire", "vitesse nulle au sommet", "a⃗ nulle au sommet", "descente plus courte que la montée", "descente plus longue que la montée", "angle optimal le plus grand", "chute libre confondue avec chute verticale", "mouvement non plan"],
+    erreurs: ["la vitesse horizontale soutient la balle", "plus de vitesse, plus vite au sol", "l’élan du navire s’use en tombant", "la pierre est poussée vers l’avant", "vitesse verticale au sommet", "mouvement pris pour vertical", "a⃗ dans le sens de la vitesse", "la masse change la trajectoire", "vitesse nulle au sommet", "a⃗ nulle au sommet", "descente plus courte que la montée", "descente plus longue que la montée", "angle optimal le plus grand", "angle optimal le plus petit", "chute libre confondue avec chute verticale", "mouvement non plan"],
     gen(h) {
       const m1 = h.pick([50, 100, 200]), m2 = m1 * h.pick([5, 10]);
       const banque = [
-        () => qcm(h, "Deux balles quittent le même point en même temps : l’une est lâchée, l’autre lancée à l’horizontale. Laquelle touche le sol la première ?", "elles arrivent ensemble",
+        () => qcm(h, "Deux balles quittent le même point en même temps : l’une est lâchée, l’autre lancée à l’horizontale. Laquelle touche le sol la première ?", "les deux ensemble",
           [{ t: "la balle lâchée", fb: "Tu penses que la vitesse horizontale soutient la balle. Seul le poids agit : les deux chutes sont identiques.", erreur: "la vitesse horizontale soutient la balle" },
             { t: "la balle lancée", fb: "Tu penses que plus de vitesse fait tomber plus vite. Sa vitesse en plus est horizontale : elle ne change pas la chute.", erreur: "plus de vitesse, plus vite au sol" }], "la vitesse horizontale ne change pas la chute"),
         () => qcm(h, "On lâche une pierre du haut du mât d’un navire qui avance à vitesse constante. Elle touche le pont…", "au pied du mât",
@@ -541,10 +541,10 @@ export const EXERCICES = [
         () => qcm(h, "Le projectile retombe au niveau du départ. La descente dure…", "autant que la montée",
           [{ t: "moins que la montée", fb: "Tu penses que la balle retombe plus vite qu’elle ne monte. La trajectoire est symétrique.", erreur: "descente plus courte que la montée" },
             { t: "plus que la montée", fb: "Tu penses que la descente part d’une vitesse nulle et prend plus de temps. Elle regagne la vitesse verticale perdue en montant.", erreur: "descente plus longue que la montée" }], "la descente dure autant que la montée"),
-        () => qcm(h, "À vitesse initiale fixée, on tire sous $30^\\circ$ puis sous $60^\\circ$. La portée est…", "la même",
-          [{ t: "plus grande sous $30^\\circ$", fb: "$\\sin 2\\alpha$ a la même valeur pour $30^\\circ$ et $60^\\circ$ : même portée.", erreur: "angle optimal le plus grand" },
-            { t: "plus grande sous $60^\\circ$", fb: "$\\sin 2\\alpha$ a la même valeur pour $30^\\circ$ et $60^\\circ$ : même portée.", erreur: "angle optimal le plus grand" }], "α et 90° − α"),
-        () => qcm(h, "Un projectile est « en chute libre » quand…", "il n’est soumis qu’à son poids",
+        () => qcm(h, "À vitesse initiale fixée, on tire sous $30^\\circ$ puis sous $60^\\circ$. La portée sous $60^\\circ$ est…", "la même que sous $30^\\circ$",
+          [{ t: "plus petite que sous $30^\\circ$", fb: "Tu penses qu’un tir plus tendu va toujours plus loin. La portée dépend de $\\sin 2\\alpha$, qui a la même valeur pour $30^\\circ$ et $60^\\circ$.", erreur: "angle optimal le plus petit" },
+            { t: "le double de celle sous $30^\\circ$", fb: "Tu as doublé la portée avec l’angle. Elle dépend de $\\sin 2\\alpha$, qui a la même valeur pour $30^\\circ$ et $60^\\circ$.", erreur: "angle optimal le plus grand" }], "α et 90° − α"),
+        () => qcm(h, "Un projectile est « en chute libre » quand…", "seul son poids agit sur lui",
           [{ t: "il tombe verticalement", fb: "La chute libre n’impose pas une trajectoire verticale : un projectile lancé obliquement est en chute libre.", erreur: "chute libre confondue avec chute verticale" },
             { t: "sa vitesse est nulle au départ", fb: "Un projectile lancé avec une vitesse initiale est en chute libre tant qu’il n’est soumis qu’à son poids.", erreur: "chute libre confondue avec chute verticale" }], "la définition de la chute libre"),
         () => qcm(h, "Le vecteur vitesse initiale est dans le plan vertical $(O,\\vec i,\\vec j)$. Le mouvement du projectile…", "reste dans ce plan",

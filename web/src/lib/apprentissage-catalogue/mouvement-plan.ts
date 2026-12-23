@@ -172,6 +172,7 @@ export const MOUVEMENT_PLAN: CatalogueLecon = {
         "a⃗ nulle au sommet": "mvp.acceleration-nulle-sommet",
         "a⃗ dans le sens de la vitesse": "mvp.accel-sens-vitesse",
         "angle optimal le plus grand": "mvp.portee-fleche-angle",
+        "angle optimal le plus petit": "mvp.portee-fleche-angle",
       },
     },
   },

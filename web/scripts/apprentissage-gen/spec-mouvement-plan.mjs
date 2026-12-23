@@ -124,6 +124,7 @@ export default {
       "descente plus courte que la montée": M("descente-courte"),
       "descente plus longue que la montée": M("descente-longue"),
       "angle optimal le plus grand": M("portee-fleche-angle"),
+      "angle optimal le plus petit": M("portee-fleche-angle"),
       "mouvement pris pour vertical": "-",
       "chute libre confondue avec chute verticale": "-",
       "mouvement non plan": "-",
