@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 194" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : numéros des triplets 776 à 780, sens de lecture de gauche à droite. L’allèle ATP7B d’une personne saine : CTG GGC CGG TGG CTG. L’allèle ATP7B d’une personne atteinte : CTG GGC CTG TGG CTG.">
+  <!--
+    Sujet de SVT 2021, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 2, document 2, page 4. Fragment du brin non transcrit.
+  -->
+  <text x="12" y="30" fill="var(--figure-ink)" font-size="13">Numéro des triplets :</text>
+  <text x="190" y="30" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle">776</text>
+  <text x="254" y="30" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle">777</text>
+  <text x="318" y="30" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle">778</text>
+  <text x="382" y="30" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle">779</text>
+  <text x="446" y="30" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle">780</text>
+  <text x="12" y="64" fill="var(--figure-ink)" font-size="13" font-weight="600">L’allèle ATP7B</text>
+  <text x="12" y="80" fill="var(--figure-ink)" font-size="13" font-weight="600">d’une personne</text>
+  <text x="12" y="96" fill="var(--figure-ink)" font-size="13" font-weight="600">saine :</text>
+  <text x="164" y="80" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">..</text>
+  <text x="472" y="80" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">..</text>
+  <text x="190" y="80" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">CTG</text>
+  <text x="254" y="80" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">GGC</text>
+  <text x="318" y="80" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">CGG</text>
+  <text x="382" y="80" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">TGG</text>
+  <text x="446" y="80" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">CTG</text>
+  <text x="12" y="122" fill="var(--figure-ink)" font-size="13" font-weight="600">L’allèle ATP7B</text>
+  <text x="12" y="138" fill="var(--figure-ink)" font-size="13" font-weight="600">d’une personne</text>
+  <text x="12" y="154" fill="var(--figure-ink)" font-size="13" font-weight="600">atteinte :</text>
+  <text x="164" y="138" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">..</text>
+  <text x="472" y="138" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">..</text>
+  <text x="190" y="138" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">CTG</text>
+  <text x="254" y="138" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">GGC</text>
+  <text x="318" y="138" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">CTG</text>
+  <text x="382" y="138" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">TGG</text>
+  <text x="446" y="138" fill="var(--figure-ink)" font-size="15.5" text-anchor="middle" font-weight="600">CTG</text>
+  <path d="M190 176L262 176" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M270 176L261 180.2L261 171.8z" fill="var(--figure-ink)"/>
+  <text x="280" y="180.5" fill="var(--figure-ink)" font-size="13" font-weight="600">Sens de lecture</text>
+</svg>

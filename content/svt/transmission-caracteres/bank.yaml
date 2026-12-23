@@ -3703,3 +3703,306 @@ entries:
           **Le piège :** écrire que le froid **transforme** l'allèle ST en AR. La température ne modifie pas les allèles. Elle favorise ceux qui les portent déjà.
 
           **L'oubli fréquent :** la phrase de conclusion sur la structure génétique. Elle vaut 0,25 point.
+
+  # 2023 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé :
+  # docs/sujets/svt/epreuve-2023-rattrapage-filiere-pc.md.
+  - id: bk-2023-r-x2-pc
+    title: "Le corps et les ailes de la drosophile, avec une carte factorielle"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 2"
+    bareme_total: 2.5
+    duration_min: 15
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière Sciences Physiques, code RS 34F, page 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, page 2 sur 4 (même adresse, « corrige »). Barème : 0,75 + 0,75 + 0,5 + 0,5 = 2,5. Les dessins de
+        mouches du document 1 sont remplacés par des schémas simples. Coquilles gardées : « Forme des ailles » ; dans le
+        corrigé, « par apport à », « pourcentage théoriques », « phénotypes recombinées ».
+    intro: |-
+      Dans le cadre de l'étude de la transmission de deux caractères héréditaires chez la drosophile : la couleur du corps et la forme des ailes, on propose les données suivantes :
+
+      **Donnée 1 :** A partir de souches de lignées pures (P1) et (P2), on propose les croisements suivants :
+
+      - **Croisement I :** entre des drosophiles femelles à corps gris et ailes normales (P1) et des drosophiles mâles à corps noir et ailes tronquées (P2), on obtient une génération (F1) formée de drosophiles à corps gris et ailes normales. Le croisement réciproque donne le même résultat.
+      - **Croisement II :** entre des drosophiles femelles de la génération (F1) et des drosophiles mâles (P2), on obtient une descendance F'2 présentant quatre phénotypes :
+        - Drosophiles à corps gris et ailes normales.
+        - Drosophiles à corps noir et ailes tronquées.
+        - Drosophiles à corps gris et ailes tronquées.
+        - Drosophiles à corps noir et ailes normales.
+    questions:
+      - id: "1"
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **1.** Que peut-on **déduire** du croisement I ? **(0.75 pt)**
+        corrige_officiel: |-
+          **Déduction :**
+
+          - F₁ est homogène → la première loi de Mendel est vérifiée. **(0,25)**
+          - Le croisement réciproque donne le même résultat→ Hérédité non liée au sexe. **(0,25)**
+          - Les individus de F₁ ont un phénotype parental corps gris et ailes normales : **(0,25)**
+            - → dominance de l'allèle responsable de la couleur grise du corps (G) par apport à l'allèle récessif responsable de la couleur noire du corps (g)
+            - → dominance de l'allèle responsable de la forme normale des ailes (T) par apport à l'allèle récessif responsable de la forme tronquée des ailes (t).
+        reasoning: |-
+          Trois observations, trois déductions, 0,25 point chacune.
+
+          1. **Toute la F₁ se ressemble.** Les parents sont de lignée pure : c'est la **première loi de Mendel**.
+          2. **Le croisement réciproque donne le même résultat.** Si on échange le père et la mère, rien ne change. Le sexe ne joue aucun rôle : les gènes sont sur des **autosomes**, pas sur les chromosomes sexuels.
+          3. **La F₁ est grise, aux ailes normales.** L'aspect qui se voit en F₁ est l'aspect **dominant**. Donc gris (G) domine noir (g), et normales (T) domine tronquées (t).
+
+          **Le piège :** conclure que les deux gènes sont liés. Le croisement I ne le dit pas. Il faut attendre le document 1.
+
+          **L'oubli fréquent :** le croisement réciproque. C'est une petite phrase dans l'énoncé, mais elle vaut 0,25 point.
+      - id: "2-a"
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **Donnée 2 :** Le document 1 représente un extrait de la carte factorielle du chromosome 2 chez la drosophile.
+
+          [[figure:2023-r-pc-x2-document-1]]
+
+          **2-** En exploitant le document 1 et les deux croisements :
+
+          **a. Donner** les génotypes des parents dans les deux croisements I et II. **(0.75 pt)**
+
+          **Utiliser les symboles suivants :**
+
+          - **G** et **g** pour les allèles responsables de la couleur du corps.
+          - **T** et **t** pour les allèles responsables de la forme des ailes.
+        corrige_officiel: |-
+          **Génotypes des parents dans les croisements I et II**
+
+          - (P1) : GT//GT **(0.25)**
+          - (P2) : gt//gt **(0.25)**
+          - (F1) : GT//gt **(0.25)**
+        reasoning: |-
+          **D'abord, l'écriture.** Le document 1 montre les deux gènes sur le **même** chromosome, le chromosome 2. Ils sont donc **liés**. On écrit les deux allèles du même côté : GT//GT. Les deux barres représentent les deux chromosomes de la paire.
+
+          **Puis chaque parent.**
+
+          - **P1**, corps gris et ailes normales, de lignée pure : deux fois la même chose, **GT//GT**.
+          - **P2**, corps noir et ailes tronquées, les deux caractères récessifs : **gt//gt**.
+          - **F1** reçoit un chromosome de chaque parent : GT de P1, gt de P2. Donc **GT//gt**.
+
+          **Qui sont les parents ?** Croisement I : P1 et P2. Croisement II : une femelle **F1** et un mâle P2. Il y a donc trois génotypes à donner, pas deux.
+
+          **Le piège :** écrire G//G T//T. Cette écriture sert aux gènes **indépendants**, sur deux paires de chromosomes différentes.
+      - id: "2-b"
+        points: 0.5
+        revoir: pilote/transmission
+        stem: |-
+          **b. Calculer** les pourcentages théoriques des quatre phénotypes obtenus en F'2. **(0.5 pt)**
+        corrige_officiel: |-
+          **Calcul des pourcentages théoriques des quatre phénotypes obtenus en F'2.**
+
+          Puisque les deux gènes sont situés sur le même chromosome et la distance entre la position des deux gènes sur le chromosome 2 est de 35 cM → le pourcentage théoriques des phénotypes recombinées est 35% et le pourcentage théoriques des phénotypes parentaux est de 65% d'où : **(0.25)**
+
+          - Les phénotypes recombinées : [g,T]= 17,5% ; [G,t] = 17,5% .
+          - Les phénotypes parentaux : [G,T]= 32,5% ; [g,t] = 32,5% . **(0.25)**
+        reasoning: |-
+          **Étape 1 : la distance.** Lis les deux positions sur la carte : forme des ailes à **13**, couleur du corps à **48**.
+
+          48 − 13 = **35 cM**
+
+          **Étape 2 : la règle.** 1 cM = 1 % de recombinés. Il y a donc **35 %** de recombinés, et le reste est parental : 100 − 35 = **65 %**.
+
+          **Étape 3 : partage en deux.** Chaque groupe contient deux phénotypes, en quantités égales.
+
+          - Recombinés : 35 ÷ 2 = **17,5 %** de [G,t] et 17,5 % de [g,T].
+          - Parentaux : 65 ÷ 2 = **32,5 %** de [G,T] et 32,5 % de [g,t].
+
+          **Vérifie :** 17,5 + 17,5 + 32,5 + 32,5 = 100 %.
+
+          **Pourquoi peut-on passer des gamètes aux mouches ?** Le mâle P2 est gt//gt : il ne donne que des gamètes gt, qui ne cachent rien. Chaque mouche montre donc directement le gamète de sa mère.
+
+          **Le piège :** prendre 48 comme distance. 48 est la **position** du gène, comptée depuis le bout du chromosome. La distance est une **différence**.
+      - id: "3"
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **3. Réaliser** un schéma des étapes de la formation des gamètes des femelles F1, expliquant l'apparition des phénotypes recombinés à la génération F'2 **en précisant** l'emplacement des allèles étudiés. **(0.5 pt)**
+
+          **Utiliser les symboles suivants :**
+
+          - **G** et **g** pour les allèles responsables de la couleur du corps.
+          - **T** et **t** pour les allèles responsables de la forme des ailes.
+        corrige_officiel: |-
+          **Schéma des étapes de la formation des gamètes chez les femelles F1 : (tel que)** **(0.5)**
+
+          [[figure:2023-r-pc-x2-corrige-gametes]]
+        reasoning: |-
+          Le schéma se lit de gauche à droite, en trois temps.
+
+          1. **La cellule de départ (prophase I).** Dessine la paire de chromosomes, chacun avec ses **deux chromatides** : l'un porte G et T, l'autre g et t. Une chromatide du premier et une chromatide du second se **croisent** entre les deux gènes et échangent un morceau. C'est le **crossing-over**.
+          2. **Après la première division.** Les deux chromosomes se séparent. Chacun a maintenant deux chromatides **différentes** : GT et gT pour l'un, Gt et gt pour l'autre.
+          3. **Après la deuxième division.** Les chromatides se séparent. On obtient quatre gamètes : **GT**, **gT**, **Gt**, **gt**.
+
+          GT et gt sont **parentaux** : ils existaient déjà. **gT et Gt** sont **recombinés** : ils viennent de l'échange. Fécondés par un gamète gt du mâle, ils donnent les mouches [g,T] et [G,t].
+
+          **Le piège :** dessiner des chromosomes à une seule chromatide au départ. L'échange se fait entre **chromatides**, après la copie de l'ADN.
+
+          **L'oubli fréquent :** écrire les lettres sur **chaque** chromatide, à **chaque** étape. C'est ce que veut dire « en précisant l'emplacement des allèles ».
+
+  # 2021 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé (images, sans couche texte) :
+  # docs/sujets/svt/epreuve-2021-rattrapage-filiere-pc.md.
+  - id: bk-2021-r-x3-pc
+    title: "Le pouce et le pelage du porc"
+    note_maison: |-
+      **Question 2, l'échiquier officiel** est imprimé avec les gamètes de F₁ en haut, sur une seule ligne. Nous l'avons mis debout pour l'écran du téléphone. Les nombres sont les mêmes. Le corrigé écrit un chromosome au-dessus d'un double trait et l'autre au-dessous ; ici, « P R // p r » veut dire la même chose.
+    source:
+      year: 2021
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 3"
+    bareme_total: 4.5
+    duration_min: 27
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 4 et 5 sur 5
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, page 3 sur 3 (même adresse, « corrige »). Barème : 1 + 1,5 + 1,25 + 0,75 = 4,5. L'échiquier du
+        corrigé est servi debout, un gamète par ligne. Le corrigé ne dessine ni le crossing-over (question 3) ni la carte
+        (question 4) : les deux schémas sont de nous, dans l'explication. Coquilles gardées : « 122 porc » ; dans le
+        corrigé, « pouce normale », « forme de pouce ».
+    intro: |-
+      Pour déterminer le mode de transmission de deux caractères héréditaires chez le porc : la forme du pouce et la forme du pelage, on propose l'exploitation des résultats des deux croisements suivants :
+
+      - **Premier croisement** : entre deux races pures de porc, l'une à pouce retourné "pollex" et à pelage ébouriffé "rough fur" et l'autre à pouce normal et à pelage non ébouriffé. La génération (F1) est constituée d'individus à pouce retourné et à pelage ébouriffé.
+      - **Deuxième croisement :** entre des femelles de F₁ et des mâles à pouce normal et à pelage non ébouriffé. Ce croisement a donné une génération F'₂ composée de :
+        - 122 porc à pouce normal et à pelage non ébouriffé ;
+        - 118 porc à pouce retourné et à pelage ébouriffé ;
+        - 70 porc à pouce normal et à pelage ébouriffé ;
+        - 66 porc à pouce retourné et à pelage non ébouriffé.
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **1. En vous basant** sur les résultats des deux croisements, **déterminez** le mode de transmission des deux caractères héréditaires étudiés. **(1 pt)**
+        corrige_officiel: |-
+          **Premier croisement :**
+
+          - F₁ est homogène, la première loi de Mendel est vérifiée. **0.25 pt**
+          - les individus de F₁ ont un phénotype parental (pouce retourné et pelage ébouriffé), donc :
+            - l'allèle responsable du pouce retourné est dominant **(P)** et l'allèle responsable du pouce normale est récessif ***(p)*** ; **0.25 pt**
+            - l'allèle responsable du pelage ébouriffé "rough fur" est dominant **(R)** et l'allèle responsable du pelage non ébouriffé est récessif ***(r)***. **0.25 pt**
+
+          **Deuxième croisement :**
+
+          - Il s'agit d'un Back-cross, et F'₂ est composée de quatre phénotypes avec des pourcentages différents : 63,83 % phénotypes parentaux et 36,17 % phénotypes recombinés → Les deux gènes étudiés sont liés **0.25 pt**
+        reasoning: |-
+          **Premier croisement : qui domine ?** Les parents sont de race pure et la F₁ est toute pareille : c'est la première loi de Mendel. Ce qui se voit en F₁ est **dominant** : pouce retourné (P) et pelage ébouriffé (R). Le reste est récessif : pouce normal (p), pelage non ébouriffé (r).
+
+          **Deuxième croisement : liés ou indépendants ?** C'est un croisement avec un double récessif, un **test-cross**. Le corrigé l'appelle « Back-cross ». Fais les calculs.
+
+          - Total : 122 + 118 + 70 + 66 = **376**.
+          - Phénotypes des parents : 122 + 118 = 240, soit 240 ÷ 376 = **63,83 %**.
+          - Phénotypes nouveaux (recombinés) : 70 + 66 = 136, soit 136 ÷ 376 = **36,17 %**.
+
+          Si les gènes étaient indépendants, on aurait 50 % et 50 %, donc 94 porcs de chaque sorte. On a beaucoup plus de types parentaux. Les deux gènes sont donc **liés** : ils sont sur le même chromosome.
+
+          **Le piège :** voir quatre phénotypes et conclure « gènes indépendants ». Des gènes liés en donnent quatre aussi. Ce sont les **proportions** qui décident.
+      - id: "2"
+        points: 1.5
+        revoir: pilote/transmission
+        stem: |-
+          **2. Donnez** l'interprétation chromosomique du deuxième croisement en établissant l'échiquier de croisement. **(1.5 pt)**
+
+          Utiliser les symboles **P** et ***p*** pour les allèles du gène contrôlant la forme du pouce et les symboles **R** et ***r*** pour les allèles du gène contrôlant la forme du pelage.
+        corrige_officiel: |-
+          **Interprétation chromosomique du deuxième croisement :**
+
+          | Parents : | individu double récessif | × F₁ |
+          |---|:-:|:-:|
+          | **Phénotypes :** | [p , r] | [P , R] |
+          | **Génotypes :** | p r // p r | P R // p r |
+
+          **0.25 pt**
+
+          Gamètes de l'individu double récessif : p r 100%
+
+          Gamètes de F₁ : P R 31,38% ; P r 17,55% ; p R 18,62% ; p r 32,45% **0.5 pt**
+
+          Echiquier de croisement : **0.5 pt**
+
+          | Gamètes de F1 | × p r 100% |
+          |:-:|:-:|
+          | P R 31,38% | P R // p r 31,38% [P, R] |
+          | P r 17,55% | P r // p r 17,55% [P, r] |
+          | p R 18,62% | p R // p r 18,62% [p, R] |
+          | p r 32,45% | p r // p r 32,45% [p, r] |
+
+          Les résultats théoriques sont conformes aux résultats expérimentaux. **0.25 pt**
+        reasoning: |-
+          Avance toujours dans le même ordre : phénotypes, génotypes, gamètes, échiquier, conclusion.
+
+          **Les génotypes.** Les gènes sont liés : on les écrit sur le même trait. P et R sont du même côté, car ils viennent du même parent pur.
+
+          - Le mâle est récessif pour les deux : **p r // p r**.
+          - La femelle F₁ a reçu P R d'un parent pur et p r de l'autre : **P R // p r**.
+
+          **Les gamètes.** Le mâle n'en fait qu'un : p r, 100 %. La femelle en fait quatre. Leur part se lit directement dans les résultats, parce que le gamète du mâle ne cache rien :
+
+          - P R : 118 ÷ 376 = **31,38 %** ;
+          - p r : 122 ÷ 376 = **32,45 %** ;
+          - p R : 70 ÷ 376 = **18,62 %** ;
+          - P r : 66 ÷ 376 = **17,55 %**.
+
+          **Vérifie :** 31,38 + 32,45 + 18,62 + 17,55 = 100.
+
+          **L'échiquier.** Une seule colonne suffit, celle du gamète p r. Dans chaque case, écris le génotype, le pourcentage et le phénotype.
+
+          **Le piège :** mettre 25 % partout. Ce serait vrai pour des gènes indépendants. Ici, ils sont liés.
+
+          **L'oubli fréquent :** la phrase de conclusion, « les résultats théoriques sont conformes aux résultats expérimentaux ». Elle vaut 0,25 point.
+      - id: "3"
+        points: 1.25
+        revoir: pilote/meiose
+        stem: |-
+          **3. Déterminez** le phénomène responsable de l'apparition des porcs à pouce normal et à pelage ébouriffé et des porcs à pouce retourné et à pelage non ébouriffé dans la génération F'₂. **Expliquez** ce phénomène par un schéma. **(1.25 pt)**
+        corrige_officiel: |-
+          - La présence dans la génération F'₂ des porcs à pouce normal et à pelage ébouriffé "rough fur" et des porcs à pouce retourné et à pelage non ébouriffé est due au brassage intrachromosomique (crossing-over, enjambement chromosomique) **0.5 pt**
+          - Schéma du crossing-over avec *utilisation **P** et **p** pour le caractère "forme de pouce" et les symboles **R** et **r** pour le caractère "forme de pelage".* **0.75 pt**
+        reasoning: |-
+          **Nommer.** La femelle F₁ a un chromosome **P R** et un chromosome **p r**. Ces porcs ont reçu d'elle **p avec R**, ou **P avec r** : ces combinaisons ne sont sur aucun de ses deux chromosomes. Ce sont des **recombinés**. Pour des gènes liés, ils viennent du **brassage intrachromosomique**, c'est-à-dire du **crossing-over**.
+
+          **Dessiner.** Le corrigé demande le schéma sans le montrer. En voici un :
+
+          [[figure:2021-r-pc-x3-gametes]]
+
+          1. **Prophase I :** dans la cellule de la femelle F₁, une chromatide de P R et une chromatide de p r se croisent entre les deux gènes et échangent un morceau.
+          2. **Première division :** les deux chromosomes se séparent.
+          3. **Deuxième division :** les chromatides se séparent. On obtient quatre gamètes : PR, **Pr**, **pR**, pr.
+
+          Les gamètes pR et Pr sont nouveaux. Fécondés par p r, ils donnent les porcs [p, R] et [P, r].
+
+          **Le piège :** répondre « brassage **inter**chromosomique ». Celui-là mélange des chromosomes **différents**. Ici, l'échange se fait à l'intérieur d'une même paire : **intra**.
+
+          **L'oubli fréquent :** les lettres sur les chromatides. Sans P, p, R et r, le schéma n'explique rien.
+      - id: "4"
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **4. Etablissez** la carte factorielle. **(0.75 pt)**
+        corrige_officiel: |-
+          Établissement d'une carte factorielle correcte en utilisant une échelle et des symboles convenables. **0.75 pt**
+        reasoning: |-
+          **La distance.** 1 % de recombinés = 1 cM. Il y a 136 recombinés sur 376 :
+
+          136 ÷ 376 × 100 = 36,17, donc **36,17 cM**.
+
+          **Le dessin.** Choisis une échelle simple. Avec 1 cm pour 5 cM : 36,17 ÷ 5 ≈ **7,2 cm**.
+
+          [[figure:2021-r-pc-x3-carte]]
+
+          Trace un trait pour le chromosome, marque les deux gènes à 7,2 cm l'un de l'autre, écris leurs noms et la distance.
+
+          **Le piège :** utiliser 63,83 %. C'est la part des types **parentaux**. La distance se calcule avec les **recombinés**.
+
+          **L'oubli fréquent :** écrire l'échelle. Le corrigé la demande.

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 0 548 270" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma d’une étape de la contraction musculaire, à l’échelle moléculaire. En haut, une accolade « Filament d’actine » : deux rangées de grosses boules et deux bandes épaisses qui les longent. La flèche 1 montre une boule. La flèche 2 montre un groupe de petites boules hachurées, posé sur une bande. La flèche 3 montre une bande. En bas, une accolade « Filament de myosine » : des lignes parallèles d’où part une tige coudée, terminée par un renflement qui touche les boules. La flèche 4 montre ce renflement. Une flèche courbe indique qu’il pivote vers la gauche.">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière Sciences Physiques (RS 34F), Première partie, bloc IV, page 1.
+    Schéma redessiné ; les noms demandés à l’élève (1 à 4) ne figurent ni sur l’image ni dans la description.
+  -->
+  <defs><pattern id="2023-r-pc-x0-d-hach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="5" height="1.6" fill="var(--figure-ink)"/></pattern></defs>
+  <ellipse cx="206" cy="70" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="240" cy="67" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="274" cy="62" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="308" cy="61" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="342" cy="64" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="376" cy="69" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="410" cy="72" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="444" cy="69" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="478" cy="66" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M188 78.3L192 78.4L196 78.5L200 78.6L204 78.7L208 78.9L212 79L216 79.1L220 79.2L224 79.3L228 79.4L232 79.5L236 79.6L240 79.8L244 79.9L248 80L252 80.1L256 80.2L260 80.4L264 80.5L268 80.6L272 80.7L276 80.8L280 80.9L284 81L288 81.1L292 81.3L296 81.4L300 81.5L304 81.6L308 81.7L312 81.8L316 81.9L320 81.9L324 82L328 82.1L332 82.2L336 82.3L340 82.4L344 82.4L348 82.5L352 82.6L356 82.6L360 82.7L364 82.7L368 82.8L372 82.8L376 82.9L380 82.9L384 82.9L388 82.9L392 83L396 83L400 83L404 83L408 83L412 83L416 83L420 83L424 83L428 82.9L432 82.9L436 82.9L440 82.9L444 82.8L448 82.8L452 82.7L456 82.7L460 82.6L464 82.6L468 82.5L472 82.4L476 82.4L480 82.3L484 82.2L488 82.1L492 82L496 81.9L500 81.9L504 81.8L508 81.7" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M188 92.2L192 92.4L196 92.6L200 92.7L204 92.9L208 93.1L212 93.3L216 93.5L220 93.6L224 93.8L228 94L232 94.2L236 94.4L240 94.6L244 94.8L248 95L252 95.2L256 95.4L260 95.6L264 95.8L268 96L272 96.2L276 96.4L280 96.5L284 96.7L288 96.9L292 97.1L296 97.3L300 97.4L304 97.6L308 97.8L312 97.9L316 98.1L320 98.2L324 98.4L328 98.5L332 98.7L336 98.8L340 98.9L344 99L348 99.2L352 99.3L356 99.4L360 99.5L364 99.5L368 99.6L372 99.7L376 99.8L380 99.8L384 99.9L388 99.9L392 99.9L396 100L400 100L404 100L408 100L412 100L416 100L420 100L424 99.9L428 99.9L432 99.9L436 99.8L440 99.8L444 99.7L448 99.6L452 99.5L456 99.5L460 99.4L464 99.3L468 99.2L472 99L476 98.9L480 98.8L484 98.7L488 98.5L492 98.4L496 98.2L500 98.1L504 97.9L508 97.8" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round"/>
+  <ellipse cx="209" cy="98" rx="17" ry="12.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="243" cy="101" rx="17" ry="12.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="277" cy="104" rx="17" ry="12.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="311" cy="104" rx="17" ry="12.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="345" cy="103" rx="17" ry="12.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="379" cy="100" rx="17" ry="12.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="413" cy="98" rx="17" ry="12.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="447" cy="100" rx="17" ry="12.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="481" cy="102" rx="17" ry="12.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M205 106h7" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M239 106h7" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M273 106h7" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M375 106h7" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M409 106h7" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M443 106h7" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M477 106h7" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M188 78.3L192 78.4L196 78.5L200 78.6L204 78.7L208 78.9L212 79L216 79.1L220 79.2L224 79.3L228 79.4L232 79.5L236 79.6L240 79.8L244 79.9L248 80L252 80.1L256 80.2L260 80.4L264 80.5L268 80.6L272 80.7L276 80.8L280 80.9L284 81L288 81.1L292 81.3L296 81.4L300 81.5L304 81.6L308 81.7L312 81.8L316 81.9L320 81.9L324 82L328 82.1L332 82.2L336 82.3L340 82.4L344 82.4L348 82.5L352 82.6L356 82.6L360 82.7L364 82.7L368 82.8L372 82.8L376 82.9L380 82.9L384 82.9L388 82.9L392 83L396 83L400 83L404 83L408 83L412 83L416 83L420 83L424 83L428 82.9L432 82.9L436 82.9L440 82.9L444 82.8L448 82.8L452 82.7L456 82.7L460 82.6L464 82.6L468 82.5L472 82.4L476 82.4L480 82.3L484 82.2L488 82.1L492 82L496 81.9L500 81.9L504 81.8L508 81.7" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round"/>
+  <circle cx="306" cy="82" r="12" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="306" cy="82" r="12" fill="url(#2023-r-pc-x0-d-hach)"/>
+  <circle cx="311" cy="99" r="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="311" cy="99" r="8" fill="url(#2023-r-pc-x0-d-hach)"/>
+  <circle cx="314" cy="103" r="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="314" cy="103" r="6" fill="url(#2023-r-pc-x0-d-hach)"/>
+  <text x="274" y="20" fill="var(--figure-ink)" font-size="16" text-anchor="middle">3</text>
+  <path d="M274 26L274 70" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M274 78L269.5 69L278.5 69z" fill="var(--figure-ink)"/>
+  <text x="306" y="20" fill="var(--figure-ink)" font-size="16" text-anchor="middle">2</text>
+  <path d="M306 26L306 68" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M306 76L301.5 67L310.5 67z" fill="var(--figure-ink)"/>
+  <text x="344" y="20" fill="var(--figure-ink)" font-size="16" text-anchor="middle">1</text>
+  <path d="M344 26L344 54" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M344 62L339.5 53L348.5 53z" fill="var(--figure-ink)"/>
+  <text x="260" y="143" fill="var(--figure-ink)" font-size="16" text-anchor="middle">4</text>
+  <path d="M270 138L294 138" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M302 138L293 142.5L293 133.5z" fill="var(--figure-ink)"/>
+  <path d="M300 132C304 117 316 113 328 115C343 118 354 131 361 145C363 150 360 154 354 154C340 154 330 162 316 160C304 158 296 146 300 132z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M357 148L329 211C327 215 324 217 319 217L234 217" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M297 200C312 196 320 180 312 167C308 161 302 159 294 160" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M285 165L291.4 157.4L294.9 165z" fill="var(--figure-ink)"/>
+  <path d="M368 132q7 10 1 20" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M376 129.2q7 12.4 1 25.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M384 126.4q7 14.8 1 31.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M188 225L508 225" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M188 234L508 234" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M188 243L508 243" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M188 252L508 252" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M188 261L508 261" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M186 56h-6v25l-6 5l6 5v25h6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="168" y="91" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">Filament d’actine</text>
+  <path d="M186 122h-6v66l-6 5l6 5v66h6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="168" y="198" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">Filament de myosine</text>
+</svg>

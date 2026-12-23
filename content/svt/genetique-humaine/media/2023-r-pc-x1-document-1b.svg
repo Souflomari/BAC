@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1, figure (b) : diagramme en barres. En ordonnée, nombre de dimères de thymine en UA, gradué 0, 05, 10, 15, 20. En abscisse, intensité d’UV en UA : 25, 50, 75, 100. Pour chaque intensité, une barre vide (cellules d’un individu sain) et une barre pleine (cellules d’un individu malade). Les barres vides restent basses, autour de 2 à 3 UA. Les barres pleines montent : environ 5, 7, 11 et 16 UA.">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 1, document 1, figure (b), page 2.
+    Barres posées aux coordonnées vectorielles du PDF. Hauteurs mesurées, en UA : individu sain 1,7 ; 2,0 ; 2,8 ; 3,3 (à 0,2 près) ;
+    individu malade 4,7 ; 6,9 ; 11,0 ; 16,3.
+  -->
+  <text x="14" y="22" fill="var(--figure-ink)" font-size="13" font-weight="600">Nombre de dimères de thymine (en UA)</text>
+  <path d="M54 262L54 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M54 34L58.2 43L49.8 43z" fill="var(--figure-ink)"/>
+  <path d="M54 262L452 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M460 262L451 266.2L451 257.8z" fill="var(--figure-ink)"/>
+  <path d="M48 262L54 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="43" y="266.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M48 214L54 214" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="43" y="218.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">05</text>
+  <path d="M48 166L54 166" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="43" y="170.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <path d="M48 118L54 118" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="43" y="122.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">15</text>
+  <path d="M48 70L54 70" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="43" y="74.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <rect x="88" y="245.7" width="28" height="16.3" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="117" y="216.9" width="28" height="45.1" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="116.5" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">25</text>
+  <rect x="174" y="242.8" width="28" height="19.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="203" y="195.8" width="28" height="66.2" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="202.5" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">50</text>
+  <rect x="260" y="235.1" width="28" height="26.9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="289" y="156.4" width="28" height="105.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="288.5" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">75</text>
+  <rect x="346" y="230.3" width="28" height="31.7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="375" y="105.5" width="28" height="156.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="374.5" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">100</text>
+  <text x="466" y="300" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Intensité d’UV (en UA)</text>
+  <rect x="72" y="44" width="13" height="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="92" y="55" fill="var(--figure-ink)" font-size="13">Cellules d’un individu sain</text>
+  <rect x="72" y="66" width="13" height="13" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="92" y="77" fill="var(--figure-ink)" font-size="13">Cellules d’un individu malade</text>
+  <text x="54" y="322" fill="var(--figure-ink)" font-size="13" font-weight="600">Figure (b)</text>
+</svg>
