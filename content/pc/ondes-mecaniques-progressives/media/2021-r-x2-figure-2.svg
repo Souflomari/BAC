@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 442" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : delta t, en millisecondes, en fonction de d, en centimètres, sur un quadrillage fin. L’axe vertical est chiffré 0,02 ; 0,04 ; 0,06 et 0,08, l’axe horizontal 0, 10, 20, 30 et 40. Le tracé est une droite qui part de l’origine et monte jusqu’au bord droit du cadre.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 442" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : delta t, en millisecondes, en fonction de d, en centimètres, sur un quadrillage fin. L’axe vertical est chiffré 0,02 ; 0,04 ; 0,06 et 0,08, l’axe horizontal 0, 10, 20, 30 et 40. Le tracé est une droite qui part de l’origine et monte jusqu’au bord droit du cadre.">
   <!--
     Sujet 2021 R, Exercice 2, figure 2. Droite dt = 0,002 d (ms, cm), de l'origine à (60 ; 0,12), relevée au pixel (upload-84198, page 4).
     Les deux pointillés parasites du scan, sans valeur de lecture, ne sont pas repris.

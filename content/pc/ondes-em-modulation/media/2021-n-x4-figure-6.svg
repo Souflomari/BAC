@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 364" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 6 : écran d&#x27;oscilloscope quadrillé de 10 divisions en largeur et 8 en hauteur, avec un axe horizontal et un axe vertical au centre. Deux courbes y sont fléchées : u1(t), très resserrée, et u2(t), beaucoup plus lente.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 364" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 6 : écran d&#x27;oscilloscope quadrillé de 10 divisions en largeur et 8 en hauteur, avec un axe horizontal et un axe vertical au centre. Deux courbes y sont fléchées : u1(t), très resserrée, et u2(t), beaucoup plus lente.">
   <!--
     Sujet 2021 N, Exercice IV, figure 6, relevée sur le scan (page 6), en divisions :
     u1 = 1,5 cos(2π × 3 x) ; u2 = 1,5 − 0,5 cos(2π x/4), au plus bas au bord gauche.

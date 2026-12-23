@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 0 522 222" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : trois graphes côte à côte, notés (a), (b) et (c), de la tension u_c en volts en fonction du temps en millisecondes, sur quadrillage. Chaque axe vertical porte les graduations 10, 5, 0, −5 et −10, chaque axe horizontal les graduations 10 et 20. Une courbe est tracée sur chaque graphe.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 0 522 222" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : trois graphes côte à côte, notés (a), (b) et (c), de la tension u_c en volts en fonction du temps en millisecondes, sur quadrillage. Chaque axe vertical porte les graduations 10, 5, 0, −5 et −10, chaque axe horizontal les graduations 10 et 20. Une courbe est tracée sur chaque graphe.">
   <!--
     Sujet 2019 N, Exercice III, figure 3, relevée sur le scan (page 5).
     (a) amortie, extremums 10 / −6,15 / 3,8 V à 0, 10 et 20 ms ; (b) u = 10 cos(2π t/20) ;

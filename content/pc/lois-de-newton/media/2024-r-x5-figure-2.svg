@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : courbe de la vitesse V_x, en mètre par seconde, en fonction du temps t, en secondes, sur un quadrillage fin. L’axe vertical porte les graduations 0,1 et 0,2 ; l’axe horizontal, les graduations 0 ; 0,1 et 0,2. La courbe est une droite qui monte, à partir d’un point de l’axe vertical situé au-dessus de l’origine.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : courbe de la vitesse V_x, en mètre par seconde, en fonction du temps t, en secondes, sur un quadrillage fin. L’axe vertical porte les graduations 0,1 et 0,2 ; l’axe horizontal, les graduations 0 ; 0,1 et 0,2. La courbe est une droite qui monte, à partir d’un point de l’axe vertical situé au-dessus de l’origine.">
   <!--
     Sujet 2024 R, exercice 5, partie 1, figure 2 — droite V_x = 0,10 + 0,64 t, mesurée au pixel
     (docs/sujets/_incoming/pc-spc-2024-r.md) : elle vaut 0,42 m/s à 0,5 s et 0,484 m/s à 0,6 s. Cadre et quadrillage
