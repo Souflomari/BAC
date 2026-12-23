@@ -170,22 +170,25 @@
   <path d="M566 292L566 392C568 410 584 414 584 442C584 464 569 474 566 455" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
   <path d="M566 292L566 392C568 410 584 414 584 442C584 464 569 474 566 455" fill="none" stroke="var(--figure-surface)" stroke-width="1" stroke-linejoin="round"/>
   <rect x="552" y="440" width="28" height="30" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
-  <path d="M548 486C526 440 532 420 533 350" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--figure-ink)" stroke-width="4.4"/>
-  <path d="M548 486C526 440 532 420 533 350" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--figure-surface)" stroke-width="2.4"/>
-  <path d="M548 486C526 440 532 420 533 350" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--figure-ink)" stroke-opacity="0.08" stroke-width="2.4"/>
-  <ellipse cx="535" cy="336" rx="5" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" transform="rotate(14 535 336)"/>
-  <ellipse cx="535" cy="336" rx="5" ry="13" fill="var(--figure-ink)" fill-opacity="0.4" transform="rotate(14 535 336)"/>
+  <path d="M548 486C526 440 532 400 530 306" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--figure-ink)" stroke-width="4.4"/>
+  <path d="M548 486C526 440 532 400 530 306" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--figure-surface)" stroke-width="2.4"/>
+  <path d="M548 486C526 440 532 400 530 306" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--figure-ink)" stroke-opacity="0.08" stroke-width="2.4"/>
+  <ellipse cx="535" cy="293" rx="5" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" transform="rotate(24 535 293)"/>
+  <ellipse cx="535" cy="293" rx="5" ry="13" fill="var(--figure-ink)" fill-opacity="0.4" transform="rotate(24 535 293)"/>
   <path d="M584 486C606 440 602 420 600 350" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--figure-ink)" stroke-width="4.4"/>
   <path d="M584 486C606 440 602 420 600 350" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--figure-surface)" stroke-width="2.4"/>
   <path d="M584 486C606 440 602 420 600 350" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--figure-ink)" stroke-opacity="0.08" stroke-width="2.4"/>
   <ellipse cx="601" cy="336" rx="5" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" transform="rotate(-12 601 336)"/>
   <ellipse cx="601" cy="336" rx="5" ry="13" fill="var(--figure-ink)" fill-opacity="0.4" transform="rotate(-12 601 336)"/>
-  <ellipse cx="550" cy="283" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
-  <ellipse cx="556" cy="279" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
-  <ellipse cx="562" cy="286" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
-  <ellipse cx="569" cy="281" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
-  <ellipse cx="545" cy="290" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
-  <path d="M562 279L574 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <ellipse cx="543" cy="281" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
+  <ellipse cx="548" cy="284" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
+  <ellipse cx="549" cy="277" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
+  <ellipse cx="554" cy="279" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
+  <ellipse cx="559" cy="283" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
+  <ellipse cx="560" cy="289" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
+  <ellipse cx="566" cy="287" rx="1.7" ry="1.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8"/>
+  <path d="M555 277L562 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M565 285L566 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
   <text x="566" y="240" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Grains</text>
   <text x="566" y="256" fill="var(--figure-ink)" font-size="14" text-anchor="middle">de pollen</text>
   <path d="M565 394L504 424" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>

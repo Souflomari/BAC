@@ -1416,7 +1416,7 @@ entries:
           **Le piège :** la suggestion a. Il y a bien un déplacement, d'où le mot « migrants ». Mais ce qui change les fréquences, c'est le **hasard du petit nombre**.
       - id: III-a
         points: 0.5
-        revoir: pilote/genetique-populations
+        revoir: pilote/heredite-sexe
         stem: |-
           **III** - **Recopiez** sur votre feuille de rédaction la lettre correspondante à chaque proposition parmi les propositions suivantes (a, b, c et d), puis **écrivez** devant chaque lettre « **vrai** » ou « **faux** ». **(2pts)**
 
@@ -1436,7 +1436,7 @@ entries:
           **Le piège :** penser aux femelles. Chez elles, $X^{A}X^{A}$ et $X^{A}X^{a}$ donnent le même phénotype, si A domine. Mais la phrase dit « chez les mâles ».
       - id: III-b
         points: 0.5
-        revoir: pilote/genetique-populations
+        revoir: pilote/heredite-sexe
         stem: |-
           **b.** Selon la loi de Hardy-Weinberg, dans le cas de la codominance, la fréquence des phénotypes est égale à la fréquence des génotypes.
         corrige_officiel: |-
@@ -1632,16 +1632,27 @@ entries:
 
           $\sigma = \sqrt{\dfrac{\sum_{1}^{i} f_i\,(x_i - \overline{X})^2}{n}}$ **et** $\overline{X} = \dfrac{\sum_{1}^{i}(f_i\,x_i)}{n}$
         corrige_officiel: |-
-          | **Centre des classes (xi)** | $f_i$ | $f_i\,x_i$ | $x_i-\overline{X}$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
-          |:-:|:-:|:-:|:-:|:-:|:-:|
-          | 69 | 4 | 276 | -17,01 | 289,3401 | 1157,3604 |
-          | 74 | 8 | 592 | -12,01 | 144,2401 | 1153,9208 |
-          | 79 | 12 | 948 | -7,01 | 49,1401 | 589,6812 |
-          | 84 | 20 | 1680 | -2,01 | 4,0401 | 80,802 |
-          | 89 | 20 | 1780 | 2,99 | 8,9401 | 178,802 |
-          | 94 | 14 | 1316 | 7,99 | 63,8401 | 893,7614 |
-          | 99 | 9 | 891 | 12,99 | 168,7401 | 1518,6609 |
-          | **Total** | 87 | 7483 | | | 5572.9887 |
+          | **Centre des classes (xi)** | $f_i$ | $f_i\,x_i$ | $x_i-\overline{X}$ |
+          | :-: | :-: | :-: | :-: |
+          | 69 | 4 | 276 | -17,01 |
+          | 74 | 8 | 592 | -12,01 |
+          | 79 | 12 | 948 | -7,01 |
+          | 84 | 20 | 1680 | -2,01 |
+          | 89 | 20 | 1780 | 2,99 |
+          | 94 | 14 | 1316 | 7,99 |
+          | 99 | 9 | 891 | 12,99 |
+          | **Total** | 87 | 7483 |  |
+
+          | $x_i$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
+          | :-: | :-: | :-: |
+          | 69 | 289,3401 | 1157,3604 |
+          | 74 | 144,2401 | 1153,9208 |
+          | 79 | 49,1401 | 589,6812 |
+          | 84 | 4,0401 | 80,802 |
+          | 89 | 8,9401 | 178,802 |
+          | 94 | 63,8401 | 893,7614 |
+          | 99 | 168,7401 | 1518,6609 |
+          | **Total** |  | 5572.9887 |
 
           Tableau d'application correct du calcul des paramètres statistiques (0,25pt) pour chaque colonne excepté les deux premières colonnes) **(1pt)**
 
@@ -1649,7 +1660,7 @@ entries:
 
           Ecart type : σ = 8.003 mm **(0.25 pt)**
         reasoning: |-
-          Le tableau rapporte **1 point** sur 1,5. Remplis-le colonne par colonne.
+          Le tableau rapporte **1 point** sur 1,5. Le corrigé l'imprime en un seul tableau ; ici il est coupé en deux. Remplis-le colonne par colonne.
 
           **1. L'effectif total.** 4 + 8 + 12 + 20 + 20 + 14 + 9 = **87**.
 
@@ -1696,6 +1707,171 @@ entries:
           - L'écart type de F₃ est environ **deux fois** plus grand : les longueurs sont plus dispersées. « Plus homogène » voudrait dire un écart type plus **petit**.
           - La moyenne de F₃ est plus basse : ses corolles sont, en moyenne, plus courtes que celles de P2.
 
+          **Attention :** l'homogénéité se lit dans l'**écart type** seul. La moyenne dit autre chose : on voulait de longues corolles, et on n'y est pas. Cite-la quand même, le corrigé la compte.
+
           **Pourquoi ?** Des fleurs de même longueur peuvent avoir des génotypes différents. En choisissant les plantes à 89 mm, on n'a pas choisi des plantes **pures**.
 
           **Le piège :** comparer F₃ à F₂. La moyenne a bien monté, de 71,37 à 86,01 mm. Mais la question demande la comparaison avec **P2**.
+
+  # 2020, session normale, filière SM-A : l'exercice 3 (biométrie, qui a sa propre leçon : `examen_seul`).
+  - id: bk-2020-n-x3-sma
+    title: "La hauteur au garrot des chevaux arabe-barbe"
+    examen_seul: true
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 3"
+    bareme_total: 6
+    duration_min: 35
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière Sciences Mathématiques A, code NS 36F, page 3 sur 3
+        (examen-national-svt-sciences-maths-a-2020-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 3 et 4
+        sur 4. Barème : 1,5 + 3 + 1,5 = 6. Document 1 : silhouette de cheval simplifiée en schéma ; « Garrot » et « Hauteur au
+        garrot », leurs flèches et le repère du garrot, cachés sous l'image du PDF, sont rendus visibles ; le trait du sol et
+        « Surface du sol » sont ajoutés. Document 2, imprimé couché, servi debout. Le tableau du
+        corrigé, sept colonnes, est servi en deux morceaux, mêmes nombres. Le graphique du corrigé est inversé de gauche à
+        droite : il est redessiné depuis le tableau du sujet.
+    note_maison: |-
+      **Question 1 : le graphique du corrigé est à l'envers.** Le corrigé imprime les barres 4, 22, 78, 143, 72, 20, 2. Le tableau du sujet donne 2, 20, 72, 143, 78, 22, 4. Nous l'avons redessiné dans le bon ordre.
+
+      **Question 3 : le corrigé écrit 68,81 %, sans dire d'où vient ce nombre.** Il ne se retrouve pas avec le tableau. En comptant la part de chaque classe située entre 150,02 et 158,36, on trouve environ 225 chevaux sur 341, soit **66 %**. La règle générale, pour une courbe en cloche, est « environ 68 % ». Écris « environ 68 % » : c'est la règle attendue, et 66 % en est proche.
+    intro: |-
+      Afin d'étudier la variation du caractère « hauteur au garrot » (hauteur entre le garrot et la surface du sol (**voir document 1)**), chez les chevaux de la race arabe-barbe, on vous propose les données suivantes :
+
+      Au Maroc, le cheval est toujours présent dans diverses manifestations religieuses et nationales et son élevage a une grande importance économique et socioculturelle.
+
+      [[figure:2020-n-sma-x3-document-1]]
+
+      La mesure de « hauteur au garrot », réalisée chez 341 chevaux, ayant 4 ans et plus a permis d'obtenir les résultats représentés par le document 2 :
+
+      | Hauteur au garrot en cm | Nombre de chevaux |
+      |:-:|:-:|
+      | [140-144[ | 2 |
+      | [144-148[ | 20 |
+      | [148-152[ | 72 |
+      | [152-156[ | 143 |
+      | [156-160[ | 78 |
+      | [160-164[ | 22 |
+      | [164-168[ | 4 |
+
+      **Document 2**
+    questions:
+      - id: "1"
+        points: 1.5
+        revoir: pilote/biometrie
+        stem: |-
+          **1- Réalisez,** sur votre feuille de rédaction, l'histogramme de fréquence et le polygone de fréquence de la distribution « hauteur au garrot » en cm. **(1.5 pt)**
+
+          **(Utilisez 1cm pour chaque classe et 1cm pour 10 chevaux).**
+        corrige_officiel: |-
+          Réalisation d'un histogramme et d'un polygone de fréquence corrects selon l'échelle proposée dans l'exercice.
+
+          [[figure:2020-n-sma-x3-corrige-histogramme]]
+        reasoning: |-
+          On te demande **deux** dessins sur le même repère.
+
+          **1. Les axes.** En bas, les sept classes, 1 cm chacune. En hauteur, la fréquence : ici, ce mot veut dire **nombre de chevaux**. 1 cm pour 10 chevaux. Le plus grand effectif est 143 : prévois **15 cm** de haut.
+
+          **2. Les hauteurs.** Divise chaque effectif par 10.
+
+          | Classe | Hauteur (cm) |
+          |:-:|:-:|
+          | [140-144[ | 0,2 |
+          | [144-148[ | 2 |
+          | [148-152[ | 7,2 |
+          | [152-156[ | 14,3 |
+          | [156-160[ | 7,8 |
+          | [160-164[ | 2,2 |
+          | [164-168[ | 0,4 |
+
+          **3. L'histogramme.** Une barre par classe, **collées** les unes aux autres : la hauteur est une grandeur continue.
+
+          **4. Le polygone.** Mets un point au **milieu du haut** de chaque barre. Relie les points à la règle.
+
+          **5. Les noms.** « Fréquences » en haut, « Hauteur au garrot en cm » en bas.
+
+          **Le piège :** relier les coins des barres. Le point se place au **centre** de la classe : 142, 146, 150…
+      - id: "2"
+        points: 3
+        revoir: pilote/biometrie
+        stem: |-
+          **2- Calculez** la moyenne arithmétique, l'écart type et l'intervalle de confiance $[\,\overline{X}-\sigma\,,\,\overline{X}+\sigma\,]$ de cette distribution, en se basant sur un tableau d'application du calcul des paramètres statistiques. **(3 pts)**
+
+          On donne :
+
+          $\sigma = \sqrt{\dfrac{\sum_{1}^{i} f_i\,(x_i - \overline{X})^2}{n}}$ **et** $\overline{X} = \dfrac{\sum_{1}^{i}(f_i\,x_i)}{n}$
+        corrige_officiel: |-
+          | **Classes** | **Centre des classes (xi)** | $f_i$ | $x_i \times f_i$ |
+          |:-:|:-:|:-:|:-:|
+          | [140-144[ | 142 | 2 | 284 |
+          | [144-148[ | 146 | 20 | 2920 |
+          | [148-152[ | 150 | 72 | 10800 |
+          | [152-156[ | 154 | 143 | 22022 |
+          | [156-160[ | 158 | 78 | 12324 |
+          | [160-164[ | 162 | 22 | 3564 |
+          | [164-168[ | 166 | 4 | 664 |
+          | **Total** | | 341 | 52578 |
+
+          | $x_i$ | $x_i-\overline{X}$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
+          |:-:|:-:|:-:|:-:|
+          | 142 | -12,19 | 148,54 | 297,08 |
+          | 146 | -8,19 | 67,04 | 1340,76 |
+          | 150 | -4,19 | 17,54 | 1262,64 |
+          | 154 | -0,19 | 0,04 | 5,04 |
+          | 158 | 3,81 | 14,53 | 1133,63 |
+          | 162 | 7,81 | 61,03 | 1342,71 |
+          | 166 | 11,81 | 139,53 | 558,12 |
+          | **Total** | | | 5939,99 |
+
+          Tableau d'application correct du calcul des paramètres statistiques **(1.5 pt)**
+
+          Moyenne arithmétique : $\overline{X}$=154,19 cm **(0.5 pt)**
+
+          Ecart type : σ = 4,17cm **(0.5 pt)**
+
+          Intervalle de confiance : [150,02 ; 158,36] **(0.5 pt)**
+        reasoning: |-
+          Le tableau vaut à lui seul **1,5 point**. Sur ta copie, fais-en un seul, large ; ici il est coupé en deux.
+
+          **1. Le centre de chaque classe.** C'est le milieu : (140 + 144) ÷ 2 = 142. Ensuite, ajoute 4 à chaque fois.
+
+          **2. La colonne $x_i \times f_i$.** Première ligne : 142 × 2 = 284. Total : 52578.
+
+          **3. La moyenne.** 52578 ÷ 341 = 154,1877, soit **154,19 cm**.
+
+          **4. L'écart à la moyenne.** 142 − 154,19 = −12,19.
+
+          **5. Le carré, puis fois l'effectif.** Première ligne : 148,54 × 2 = 297,08. Total : 5939,99.
+
+          **6. L'écart type.** 5939,99 ÷ 341 ≈ 17,42, puis √17,42 ≈ **4,17 cm**.
+
+          **7. L'intervalle.** 154,19 − 4,17 = **150,02** et 154,19 + 4,17 = **158,36**.
+
+          **Tes décimales diffèrent un peu ?** C'est normal. Le corrigé garde la moyenne **non arrondie**, 154,1877, dans sa calculatrice. Avec 154,19, tu trouves 148,60 au lieu de 148,54. L'écart type reste 4,17. Pour l'intervalle, si tu gardes toutes les décimales, tu trouves 150,01 au lieu de 150,02 : c'est juste aussi.
+
+          **Pour vérifier :** la moyenne tombe dans la classe la plus haute, [152-156[.
+
+          **Le piège :** oublier la racine carrée. 17,42 n'est pas l'écart type, c'est son carré.
+      - id: "3"
+        points: 1.5
+        revoir: pilote/biometrie
+        stem: |-
+          **3- Déduisez,** en utilisant les données précédentes, les caractéristiques de cette distribution. **Justifiez** votre réponse. **(1.5 pt)**
+        corrige_officiel: |-
+          La déduction doit comporter les éléments suivants :
+
+          - Polygone de fréquence unimodale (mode = 154cm, ou la classe [152-156[ ). Donc l'échantillon est homogène. **(0.75 pt)**
+          - L'indice de confiance indique que 68,81% de l'échantillon appartient à l'intervalle [150,02 ; 158,36] **(0.75 pt)**
+        reasoning: |-
+          Deux idées, 0,75 point chacune : une vient du **dessin**, l'autre du **calcul**.
+
+          **1. Le dessin.** Le polygone a **un seul sommet**, à 154 cm. La distribution est **unimodale**. On en déduit que l'échantillon est **homogène**.
+
+          **2. Le calcul.** L'intervalle [150,02 ; 158,36] va d'un écart type sous la moyenne à un écart type au-dessus. Pour une courbe en cloche, il contient environ **68 %** des individus. La plupart des chevaux sont donc **proches de la moyenne** : la dispersion est faible.
+
+          **Ce que tu écris :** « Le polygone est unimodal, de mode 154 cm : l'échantillon est homogène. Environ 68 % des chevaux mesurent entre 150,02 et 158,36 cm : les valeurs sont regroupées autour de la moyenne. »
+
+          **Le piège :** confondre le **mode** et la **moyenne**. Le mode, 154 cm, est la valeur la plus fréquente. La moyenne, 154,19 cm, se calcule. Ici, elles sont presque égales.

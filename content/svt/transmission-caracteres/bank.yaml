@@ -3268,6 +3268,8 @@ entries:
     note_maison: |-
       **« Microspore » et « Macrospore » sont mal placés sur le document.** Une spore est la cellule qui **sort** de la méiose. Le document met ces mots **avant** la méiose, sous la cellule qui va la subir : c'est la **cellule mère** des spores. Le schéma du corrigé, à la question 3, place bien les spores **après** la méiose. Fais comme lui.
 
+      **Deux autres mots du sujet sont imprécis.** « Le sac embryonnaire donne la graine » : c'est l'**ovule** entier qui devient la graine. « Anthérozoïdes » : chez les plantes à fleurs, les gamètes mâles ne nagent pas, le tube pollinique les amène. Écris « gamètes mâles ».
+
       **Question 5 :** le corrigé coupe deux nombres au lieu de les arrondir. 194 ÷ 401 fait 48,379… %, on arrondit à **48,38 %** (il écrit 48.37). 8 ÷ 401 fait 1,995 %, on arrondit à **2,00 %** (il écrit 1.99).
     intro: |-
       **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
@@ -3393,7 +3395,7 @@ entries:
           - Si les deux gènes étaient indépendants, on aurait quatre phénotypes **égaux**, environ 100 plantes chacun.
           - On a 194 et 190, contre 8 et 9. Deux phénotypes très fréquents, deux très rares : les deux gènes sont **liés**.
 
-          **Le piège :** garder les lettres R et r. L'énoncé te laisse choisir. Codominance veut dire **deux majuscules**, R et J. Une dominance s'écrit D et d.
+          **Le piège :** garder les lettres R et r. L'énoncé te laisse choisir. Codominance veut dire **deux majuscules**, R et J. Une dominance s'écrit D et d. La leçon « Hérédité liée au sexe et codominance » reprend ce point.
       - id: "5"
         points: 2.25
         revoir: pilote/transmission
@@ -3475,8 +3477,8 @@ entries:
 
           1. **La tétrade.** Les deux chromosomes homologues de F₁, côte à côte. Chacun a deux chromatides. Sur l'un, écris R et d. Sur l'autre, J et D.
           2. **Le crossing-over.** Une chromatide de chaque chromosome se croise **entre les deux gènes**. Elles échangent leur bout : d passe d'un côté, D de l'autre.
-          3. **Après l'échange.** Un chromosome porte R d et **R D**. L'autre porte **J d** et J D.
-          4. **Les gamètes.** Les chromatides se séparent : R d, R D, J d, J D. Quatre gamètes différents.
+          3. **Après l'échange.** Les deux homologues se séparent (anaphase I). L'un porte R d et **R D**. L'autre porte **J d** et J D.
+          4. **Les gamètes.** Les chromatides se séparent (anaphase II) : R d, R D, J d, J D. Quatre gamètes différents.
 
           **Ajoute une phrase :** le crossing-over est rare entre ces deux gènes. C'est pourquoi R D et J d sont peu fréquents, 2,00 % et 2,24 %.
 
@@ -3525,3 +3527,418 @@ entries:
           **Pourquoi pas une autre plante ?** Croise [R, D] avec une plante orange : elle porte J, et une partie des descendants serait orange. Avec une plante rouge à pétales entiers : la moitié seulement aurait des pétales découpés.
 
           **Le piège :** croire que ces 75 % sont une variété **pure**. Seul R D sur les deux chromosomes, 25 %, est pur.
+
+  # 2020, session normale, filière SM-A : la partie I et l'exercice 1. `examen_seul` : la partie I mêle méiose, caryotype et
+  # maladies héréditaires.
+  - id: bk-2020-n-x0-sma
+    title: "Restitution des connaissances"
+    intro: |-
+      L'utilisation d'une calculatrice non programmable est autorisée
+    examen_seul: true
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière Sciences Mathématiques A, code NS 36F, page 1 sur 3, durée 2 h, coefficient 3
+        (examen-national-svt-sciences-maths-a-2020-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 1 sur 4.
+        Barème : I 2 (1 + 1) + II 2 (0,5 x 4) + III 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II est servi donnée par
+        donnée. Coquilles gardées : « leurs père est malade », « transmet l'allèle », « dans lequel succèdent les gènes ».
+    questions:
+      - id: I-1
+        points: 1
+        revoir: pilote/meiose
+        stem: |-
+          **I - Répondez**, sur votre feuille de rédaction, aux questions suivantes :
+
+          **1- Définissez** : La division équationnelle ; La carte factorielle (génétique). **(1pt)**
+        corrige_officiel: |-
+          **+ Division équationnelle :**
+
+          **Accepter toute réponse correcte, parmi les suggestions suivantes :**
+
+          - 2éme division de la méiose qui permet la séparation des deux chromatides de chaque chromosome.
+          - 2éme division de la méiose qui réduit à moitié la quantité d'ADN tout en conservant le nombre de chromosomes.
+          - 2éme division de la méiose qui aboutit à 4 cellules à n chromosomes à partir de deux cellules à n chromosomes. **(0.5 pt)**
+
+          **+ La carte factorielle :**
+
+          **Accepter toute réponse correcte, parmi les suggestions suivantes :**
+
+          - L'ordre dans lequel succèdent les gènes au niveau des chromosomes et la distance relative entre ces gènes.
+          - Représentation de la disposition des gènes sur un chromosome. **(0.5 pt)**
+        reasoning: |-
+          **La division équationnelle.** « Équationnelle » vient du mot « égal ». Le nombre de chromosomes reste **égal** : n avant, n après. Dis trois choses :
+
+          - **quand** : c'est la **deuxième** division de la méiose ;
+          - **ce qui se sépare** : les deux **chromatides** de chaque chromosome ;
+          - **le résultat** : n chromosomes au départ, n à l'arrivée.
+
+          **La carte factorielle.** Pense à la carte d'une route. Les villes sont les gènes, la route est le chromosome. Il faut deux idées : l'**ordre** des gènes, et la **distance** entre eux.
+
+          **Le piège :** confondre avec la **première** division. Elle est **réductionnelle** : on passe de 2n à n, et ce sont les chromosomes homologues qui se séparent.
+      - id: I-2
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2- Citez** deux utilités de la réalisation du caryotype de l'embryon lors de la grossesse. **(1 pt)**
+        corrige_officiel: |-
+          **La réalisation du caryotype de l'embryon permet de (accepter deux propositions correctes, parmi les suivantes) :**
+
+          - Détecter d'éventuelles anomalies chromosomiques ;
+          - Déterminer le sexe ;
+          - Déterminer le nombre de chromosomes ;
+          - Déterminer la structure des chromosomes.
+        reasoning: |-
+          Un caryotype est une **photo des chromosomes**, rangés par paires. Demande-toi ce qu'on voit sur cette photo.
+
+          - On peut les **compter** : 46, ou 47 si l'un est en trop.
+          - On voit leur **forme** : un morceau perdu ou déplacé se remarque.
+          - On voit la dernière paire : XX ou XY, donc le **sexe**.
+
+          **Ce que tu écris :** deux phrases courtes. Par exemple : « détecter une anomalie chromosomique, comme la trisomie 21 » et « connaître le sexe de l'embryon ».
+
+          **Le piège :** écrire « détecter toutes les maladies génétiques ». Une mutation d'**un gène** ne se voit pas sur un caryotype : elle est trop petite.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/transmission
+        stem: |-
+          **II-** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez**, sur votre feuille de rédaction, les couples ci-dessous et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)** (1,…..) (2,…..) (3,…..) (4,…..)
+
+          **1- La deuxième loi de Mendel est celle:**
+
+          **a-** d'uniformité des hybrides à la première génération issue du croisement de deux lignées pures ;
+
+          **b-** de la pureté des gamètes, suite à la disjonction des deux allèles d'un gène chez un hybride ;
+
+          **c-** de la pureté des gamètes, suite à l'association des deux allèles d'un gène chez un hybride ;
+
+          **d-** de ségrégation indépendante de deux couples d'allèles.
+        corrige_officiel: |-
+          **(1; b )** — (0.5pt)
+        reasoning: |-
+          Les trois lois de Mendel, dans l'ordre :
+
+          1. **uniformité** des hybrides de F₁ : c'est la suggestion a ;
+          2. **pureté des gamètes** : un gamète ne porte qu'**un seul** des deux allèles ;
+          3. **ségrégation indépendante** de deux couples d'allèles : c'est la suggestion d.
+
+          Il reste b et c. Un gamète est pur parce que les deux allèles **se séparent**. Se séparer, c'est la **disjonction**. Réponse **b**.
+
+          **Le piège :** la suggestion c. Elle est presque identique, mais « association » dit le contraire de « disjonction ».
+      - id: II-2
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **2- Le brassage interchromosomique lors de la méiose résulte de la séparation indépendante et aléatoire :**
+
+          **a-** des chromosomes homologues pendant l'anaphase I.
+
+          **b-** des chromosomes homologues pendant l'anaphase II.
+
+          **c-** des chromatides pendant l'anaphase I.
+
+          **d-** des chromatides pendant l'anaphase II
+        corrige_officiel: |-
+          **(2 ; a)** — (0.5pt)
+        reasoning: |-
+          Deux choix à faire : quoi, et quand.
+
+          **Quoi ?** « **Inter**chromosomique » veut dire **entre** chromosomes. Ce sont les chromosomes **homologues** qui partent au hasard, chaque paire sans tenir compte des autres. On élimine c et d.
+
+          **Quand ?** Les homologues se séparent à l'**anaphase I**. À l'anaphase II, ils sont déjà dans des cellules différentes. Réponse **a**.
+
+          **Le piège :** confondre avec le brassage **intra**chromosomique. C'est l'échange de morceaux entre deux homologues, en prophase I.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/transmission
+        stem: |-
+          **3- Chez les organismes diploïdes, pour un gène donné, un individu hétérozygote se caractérise par :**
+
+          **a-** la production de gamètes ayant tous le même génotype;
+
+          **b-** un phénotype déterminé par l'allèle récessif ;
+
+          **c-** un génotype constitué de deux allèles qui occupent des loci (pluriel de locus) différents;
+
+          **d-** un génotype constitué de deux allèles différents qui occupent le même locus.
+        corrige_officiel: |-
+          **( 3 ; d )** — (0.5pt)
+        reasoning: |-
+          Prends un hétérozygote simple, A//a, et essaie chaque suggestion.
+
+          - **a** : il donne des gamètes A et des gamètes a. Ils ne sont pas tous pareils. Faux.
+          - **b** : le phénotype est [A], celui du **dominant**. Faux.
+          - **c** : A et a sont deux versions du même gène, donc à la **même** place. Faux.
+          - **d** : deux allèles **différents**, au **même** locus. C'est bien A//a. Réponse **d**.
+
+          **Le mot à savoir :** le **locus** est la place d'un gène sur le chromosome.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **4- La métaphase I de la méiose est caractérisée par:**
+
+          **a –** la répartition des chromosomes homologues de part et d'autre du plan équatorial ;
+
+          **b –** la formation d'une plaque équatoriale par des chromosomes fils à deux chromatides ;
+
+          **c –** la séparation des chromosomes homologues suivie de la migration polaire ;
+
+          **d -** la séparation des deux chromatides du même chromosome suivie de la migration polaire.
+        corrige_officiel: |-
+          **( 4 ; a )** — (0.5pt)
+        reasoning: |-
+          **Métaphase** : les chromosomes sont **au milieu** de la cellule. Rien ne se sépare encore. On élimine c (anaphase I) et d (anaphase II).
+
+          **Métaphase I ou II ?**
+
+          - En métaphase **I**, les homologues sont encore par **paires**, face à face, de part et d'autre du milieu.
+          - En métaphase **II**, il n'y a plus de paires : les chromosomes s'alignent un par un. C'est la suggestion b.
+
+          Réponse **a**.
+
+          **Le piège :** le mot « plaque équatoriale » dans b. Il est juste pour la métaphase II.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **III – Recopiez,** sur votre feuille de production, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre « **Vrai** » ou « **Faux** ». **(1 pt)**
+
+          **a-** Dans le cas d'une maladie dominante liée au chromosome X, la probabilité que les filles soient malades est de 50% si leurs père est malade.
+        corrige_officiel: |-
+          **(a; faux)** — (0.25pt)
+        reasoning: |-
+          Un père n'a qu'**un** X. Il le donne à **toutes** ses filles, et son Y à tous ses fils.
+
+          S'il est malade, cet X porte l'allèle malade. Toutes ses filles le reçoivent. La maladie est dominante : un seul allèle suffit. Elles sont **toutes** malades, soit **100 %**, pas 50 %. **Faux.**
+
+          **Le piège :** répondre 50 % par habitude. C'est la mère hétérozygote qui donne une chance sur deux.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b-** Dans le cas d'une maladie récessive liée au chromosome X, tous les garçons d'une mère malade seront malades.
+        corrige_officiel: |-
+          **(b ; vrai)** — (0.25pt)
+        reasoning: |-
+          La maladie est récessive. Une mère malade a donc l'allèle malade sur ses **deux** X : $X^mX^m$.
+
+          Un garçon reçoit son X de sa mère. Quel que soit celui qu'elle donne, il porte m. Son Y ne porte pas ce gène et ne cache rien : le garçon est $X^mY$, malade. **Vrai.**
+
+          **À retenir :** pour un garçon et le chromosome X, regarde toujours la **mère**.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **c-** Dans le cas d'une maladie autosomique récessive, la probabilité pour qu'un père hétérozygote transmet l'allèle morbide (muté) à ses enfants est de 50%.
+        corrige_officiel: |-
+          **( c ; vrai )** — (0.25pt)
+        reasoning: |-
+          Le père est N//m. La moitié de ses gamètes porte N, l'autre moitié porte m. Chaque enfant a donc une chance sur deux, **50 %**, de recevoir m. **Vrai.**
+
+          **Le piège :** confondre « **transmettre** l'allèle » et « avoir un enfant **malade** ». Pour être malade ici, l'enfant doit aussi recevoir m de sa mère.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **d-** Dans le cas d'une maladie autosomique dominante, un père hétérozygote transmet l'allèle morbide à 100% de ses enfants.
+        corrige_officiel: |-
+          **( d ; faux )** — (0.25pt)
+        reasoning: |-
+          « Hétérozygote » suffit pour répondre : deux allèles différents, donc deux sortes de gamètes, moitié-moitié. Il transmet l'allèle malade à **50 %** de ses enfants en moyenne, pas à 100 %. **Faux.**
+
+          **L'astuce :** compare avec la proposition c. Dominante ou récessive, cela ne change **pas** la transmission. Cela change seulement si la maladie **se voit**.
+
+  # 2020, session normale, filière SM-A : l'exercice 1.
+  - id: bk-2020-n-x1-sma
+    title: "Le chat : couleur des poils et absence de queue"
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 1"
+    bareme_total: 5.75
+    duration_min: 35
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière Sciences Mathématiques A, code NS 36F, page 2 sur 3
+        (examen-national-svt-sciences-maths-a-2020-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 1 et 2
+        sur 4. Barème : 1 + 2 + 2,75 = 5,75. Le tableau des croisements, imprimé en trois colonnes, est servi debout, un
+        croisement après l'autre. L'échiquier 4 x 4 du corrigé est servi en deux moitiés, gamètes mâles M puis gamètes mâles m ;
+        ses quatre cases M//M, barrées d'une croix sur le corrigé, portent ici le mot « barrée ».
+    note_maison: |-
+      **Question 1 :** le corrigé écrit « il s'agit d'un gène létal ». Précise-le sur ta copie : c'est l'allèle **M** qui tue, et seulement en **double** exemplaire. Les chats M//m vivent, sans queue.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Pour étudier le mode de transmission de deux caractères héréditaires chez le chat, ″ la couleur des poils″ et ″la présence ou l'absence de la queue″, on propose les données suivantes :
+
+      \- La couleur des poils est sous le contrôle d'un gène ″O″ à deux allèles (O⁺ et O⁻) : l'allèle ″O⁺″ détermine le phénotype roux [O⁺] et l'allèle ″O⁻″ détermine le phénotype noir [O⁻]. Les individus hétérozygotes ont des poils calico (poil blanc avec de grandes taches orange et noires).
+
+      \- La présence ou l'absence de la queue chez le chat est déterminée par un couple d'allèle autosomal. L'allèle ″M″ est responsable de l'absence de la queue et l'allèle ″m″ est responsable de la présence de la queue.
+
+      Le tableau suivant présente les résultats de la transmission de ces deux caractères suite à deux croisements chez cet animal.
+
+      | | **Croisement I** |
+      |---|---|
+      | Les parents | Entre un chat roux et une chatte calico |
+      | La descendance | 25% femelles calico |
+      | | 25% femelles à poils roux |
+      | | 25% mâles à poils roux |
+      | | 25% mâles à poils noirs |
+
+      | | **Croisement II** |
+      |---|---|
+      | Les parents | Entre des chats sans queues |
+      | La descendance | 2/3 chats sans queues |
+      | | 1/3 chats avec queue |
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **1- Déterminez** le mode de transmission des deux caractères « couleur des poils » et « présence ou absence de la queue ». **Justifiez** votre réponse. **(1pt)**
+
+          ***Utilisez :***
+
+          \- *les symboles (**M, m**) pour les allèles responsables du caractère ´´présence ou absence de la queue´´*
+
+          \- *les symboles (**O⁺, O⁻**) pour les allèles responsables du caractère* ´´ couleur des poils ´´
+        corrige_officiel: |-
+          **Croisement I :**
+
+          - Codominance entre l'allèle responsable de la couleur roux (**O⁺**) et l'allèle responsable de la couleur noire (**O⁻**) **(0.25 pt)**
+          - Les phénotypes sont différents entre les mâles et les femelles. Donc l'hérédité étudiée est liée au sexe (l'allèle porté par le chromosome sexuel X) **(0.25 pt)**
+
+          **Croisement II :**
+
+          - La descendance est constituée de 2/3 d'individus sans queues et 1/3 d'individus avec queue. Donc il s'agit d'un gène létal **(0.25 pt)**
+          - les individus sans queues sont des hybrides avec dominance de l'allèle responsable du caractère sans queue **M** sur l'allèle responsable du caractère normal **m** **(0.25 pt)**
+        reasoning: |-
+          Un croisement par caractère. Pour chacun, deux idées à 0,25 point.
+
+          **La couleur (croisement I).**
+
+          - L'énoncé dit que les hétérozygotes sont **calico** : du roux et du noir ensemble. Les deux allèles se voient. C'est la **codominance**.
+          - Compare les sexes. Il y a des femelles calico, mais aucun mâle calico. Il y a des mâles noirs, mais aucune femelle noire. Mâles et femelles ne se ressemblent pas : le gène est **lié au sexe**. Il est sur **X** : un mâle n'a qu'un X, donc un seul allèle, et ne peut pas être calico.
+
+          **La queue (croisement II).**
+
+          - Deux parents sans queue ont des petits **avec** queue. L'allèle m était caché chez eux : ils sont M//m. **M domine m**.
+          - M//m × M//m devrait donner ¾ et ¼. On lit ⅔ et ⅓. Il manque un petit sur quatre : les **M//M** meurent avant de naître. C'est un allèle **létal** à l'état homozygote.
+
+          **Le réflexe :** ⅔ et ⅓, ou « 2 pour 1 », annoncent un gène létal.
+
+          **Le piège :** dire que la queue est liée au sexe. L'énoncé écrit « autosomal ».
+      - id: "2"
+        points: 2
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **2- Donnez** le génotype de la descendance, pour chaque croisement. **(2pts)**
+        corrige_officiel: |-
+          Génotype de la descendance :
+
+          **Croisement I :**
+
+          - Femelles calico : $X^{O^+}X^{O^-}$ **(0.25 pt)**
+          - Femelle à poils roux : $X^{O^+}X^{O^+}$ **(0.25 pt)**
+          - Mâles à poils roux : $X^{O^+}Y$ **(0.25 pt)**
+          - Mâles à poils noirs $X^{O^-}Y$ **(0.25 pt)**
+
+          **Croisement II :**
+
+          - Chats sans queues **M//m** **(0.5 pt)**
+          - Chats avec queue normale **m//m** **(0.5 pt)**
+        reasoning: |-
+          **Croisement I.** Le gène est sur X. Une femelle écrit **deux** X, un mâle écrit **un** X et un Y.
+
+          - Femelle calico : les deux allèles, $X^{O^+}X^{O^-}$.
+          - Femelle rousse : deux fois le même, $X^{O^+}X^{O^+}$.
+          - Mâle roux : $X^{O^+}Y$. Mâle noir : $X^{O^-}Y$.
+
+          **Pour vérifier :** le père est roux, $X^{O^+}Y$. Il donne $X^{O^+}$ à **toutes** ses filles. Aucune fille ne peut être noire. C'est bien ce que dit le tableau.
+
+          **Croisement II.**
+
+          - Avec queue : m est récessif, donc **m//m**.
+          - Sans queue : M//M meurt. Il ne reste que **M//m**.
+
+          **Le piège :** écrire « M//M ou M//m » pour les chats sans queue. Ici, tous les vivants sans queue sont **M//m**.
+      - id: "3"
+        points: 2.75
+        revoir: pilote/transmission
+        stem: |-
+          Afin d'obtenir une génération F'₂, on croise des chats mâles sans queue à poils noirs et des femelles sans queue à poils calico.
+
+          **3- Déterminez** les résultats théoriques (phénotypes et proportions) de la génération F'₂ en **justifiant** votre réponse par l'échiquier de croisement. **(2.75 pts)**
+        corrige_officiel: |-
+          **Résultats théoriques de la génération F'₂ issue du croisement entre des chats mâles sans queue et à poils noirs et des femelles sans queue et à poils calico:**
+
+          | | ♂ | × | ♀ |
+          |---|:-:|:-:|:-:|
+          | Phénotype : | [M, O⁻] | × | [M, O⁻O⁺] |
+          | Génotype : | M//m , $X^{O^-}Y$ | × | M//m , $X^{O^+}X^{O^-}$ |
+
+          Gamètes :
+
+          - ♂ : (M / , $X^{O^-}$) ¼ ; (M / , Y) ¼ ; (m / , $X^{O^-}$) ¼ ; (m / , Y) ¼
+          - ♀ : (M / , $X^{O^+}$) ¼ ; (M / , $X^{O^-}$) ¼ ; (m / , $X^{O^+}$) ¼ ; (m / , $X^{O^-}$) ¼
+
+          **(0.75 pt)**
+
+          Echiquier de croisement :
+
+          | γ♀ \ γ♂ | (M / , $X^{O^-}$) ¼ | (M / , Y) ¼ |
+          |:-:|:-:|:-:|
+          | (M / , $X^{O^+}$) ¼ | *barrée :* **M//M** , $X^{O^+}X^{O^-}$ 1/16 ♀ | *barrée :* **M//M** , $X^{O^+}Y$ 1/16 ♂ |
+          | (M / , $X^{O^-}$) ¼ | *barrée :* **M//M** , $X^{O^-}X^{O^-}$ 1/16 ♀ | *barrée :* **M//M** , $X^{O^-}Y$ 1/16 ♂ |
+          | (m / , $X^{O^+}$) ¼ | **M//m** , $X^{O^+}X^{O^-}$ [M, O⁻O⁺] 1/16 ♀ | **M//m** , $X^{O^+}Y$ [M, O⁺] 1/16 ♂ |
+          | (m / , $X^{O^-}$) ¼ | **M//m** , $X^{O^-}X^{O^-}$ [M, O⁻] 1/16 ♀ | **M//m** , $X^{O^-}Y$ [M, O⁻] 1/16 ♂ |
+
+          | γ♀ \ γ♂ | (m / , $X^{O^-}$) ¼ | (m / , Y) ¼ |
+          |:-:|:-:|:-:|
+          | (M / , $X^{O^+}$) ¼ | **M//m** , $X^{O^+}X^{O^-}$ [M, O⁻O⁺] 1/16 ♀ | **M//m** , $X^{O^+}Y$ [M, O⁺] 1/16 ♂ |
+          | (M / , $X^{O^-}$) ¼ | **M//m** , $X^{O^-}X^{O^-}$ [M, O⁻] 1/16 ♀ | **M//m** , $X^{O^-}Y$ [M, O⁻] 1/16 ♂ |
+          | (m / , $X^{O^+}$) ¼ | **m//m** , $X^{O^+}X^{O^-}$ [m, O⁻O⁺] 1/16 ♀ | **m//m** , $X^{O^+}Y$ [m, O⁺] 1/16 ♂ |
+          | (m / , $X^{O^-}$) ¼ | **m//m** , $X^{O^-}X^{O^-}$ [m, O⁻] 1/16 ♀ | **m//m** , $X^{O^-}Y$ [m, O⁻] 1/16 ♂ |
+
+          **(1.5 pt)**
+
+          **2/12** ♂ [M, O⁺] ; **2/12** ♂ [M, O⁻] ; **1/12** ♂ [m, O⁺] ; **1/12** ♂ [m, O⁻]
+
+          **2/12** ♀ [M, O⁻] ; **2/12** ♀ [M, O⁻O⁺] ; **1/12** ♀ [m, O⁻] ; **1/12** ♀ [m, O⁻O⁺]
+
+          **(0.5 pt)**
+        reasoning: |-
+          **1. Les parents.** Traduis chaque mot.
+
+          - Le mâle : sans queue, donc M//m ; noir, donc $X^{O^-}Y$.
+          - La femelle : sans queue, donc M//m ; calico, donc $X^{O^+}X^{O^-}$.
+
+          **2. Les gamètes.** Les deux gènes sont sur des chromosomes différents : ils sont **indépendants**. Chaque parent fait quatre sortes de gamètes, ¼ chacune.
+
+          **3. L'échiquier.** 4 × 4 = 16 cases, à 1/16. Le corrigé l'imprime en un seul tableau ; ici il est coupé en deux pour tenir sur un téléphone.
+
+          **4. Barre les morts.** Les 4 cases **M//M** ne naissent pas. Il reste 16 − 4 = **12** cases vivantes.
+
+          **5. Compte sur 12.**
+
+          | Phénotype | ♂ | ♀ |
+          |---|:-:|:-:|
+          | [M, O⁺] | 2/12 | 0 |
+          | [M, O⁻] | 2/12 | 2/12 |
+          | [M, O⁻O⁺] | 0 | 2/12 |
+          | [m, O⁺] | 1/12 | 0 |
+          | [m, O⁻] | 1/12 | 1/12 |
+          | [m, O⁻O⁺] | 0 | 1/12 |
+
+          **Pour vérifier :** les mâles font 6/12, les femelles 6/12. Les chats sans queue font 8/12, soit ⅔. On retrouve le croisement II.
+
+          **Le piège :** garder 16 en bas des fractions. Les M//M ne sont pas nés : on compte les **vivants**, donc sur **12**.

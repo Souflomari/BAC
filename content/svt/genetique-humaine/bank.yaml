@@ -2402,3 +2402,145 @@ entries:
           **Un indice de plus :** ses deux bandes sont plus claires. Chacune ne contient qu'une copie de l'allèle, au lieu de deux.
 
           **Le piège :** « il a la bande du malade, donc il est malade ». La maladie est récessive : il faudrait la bande m **seule**.
+
+  # 2020, session normale, filière SM-A : l'exercice 2.
+  - id: bk-2020-n-x2-sma
+    title: "Daltonisme et surdi-mutité dans deux familles"
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière Sciences Mathématiques A, code NS 36F, pages 2 et 3 sur 3
+        (examen-national-svt-sciences-maths-a-2020-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 2 et 3
+        sur 4. Barème : 1 1 + 2.a 0,5 + 2.b 1,75 = 3,25. Coquilles gardées : « est nait », « son marie », « ne portent pas »,
+        « le future enfant », « si il ». Les numéros des individus sont dans le texte du PDF, cachés sous l'image de l'arbre :
+        ils sont rendus visibles. La légende, à droite sur le sujet, est mise sous l'arbre. L'échiquier du corrigé, 2 lignes sur 4 colonnes, est servi debout, un gamète du père par
+        ligne, mêmes cases. Le « s » du sujet est une lettre d'écriture manuscrite.
+    note_maison: |-
+      **Question 1, une phrase du corrigé est mal écrite.** Il dit « la mère de II₂ est saine et son fils est malade ». La mère de II₂ est I₂ : elle est **daltonienne**. Il faut lire : « la femme **II₂** est saine et son fils **III₃** est malade ». Le raisonnement est alors juste.
+
+      **Question 2.b :** le corrigé écrit « un enfant sain à la fois daltonien et sourd muet ». Le mot « sain » est de trop.
+    intro: |-
+      La femme III ₄ est enceinte et s'inquiète que son futur enfant soit atteint de deux anomalies héréditaires car elle est nait d'une famille de daltoniens et son marie III₅ est issu d'une famille de sourds-muets. Le document suivant présente l'arbre généalogique des deux familles.
+
+      [[figure:2020-n-sma-x2-document]]
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1**-Sachant que le daltonisme est lié au sexe et en se basant sur l'arbre généalogique, **déterminez** le mode de transmission de chacune de ces deux anomalies. **(1pt)**
+        corrige_officiel: |-
+          ● **Anomalie de daltonisme** (accepter toutes justifications correctes par exemple) :
+
+          - L'allèle morbide est lié à X, le père II₃ est malade et sa fille III₄ est saine. Donc l'allèle est récessif. Car si il est dominant la fille III₄ sera malade car elle reçoit le chromosome X de son père.
+          - Le gène responsable de la maladie est porté par le chromosome X, la mère de II₂ est saine et son fils est malade. Donc l'allèle responsable de la maladie est récessif car si il est dominant cette femme sera malade **(0.25 pt)**
+
+          ● **Anomalie de sourds-muets :**
+
+          - Les parents I₃ et I₄ sont sains et ont eu une fille II₅ malade. Donc l'allèle responsable de la maladie est récessif. **(0.25 pt)**
+          - Le gène responsable de la maladie n'est pas porté par le chromosome X: II₅ est une fille malade alors que son père est sain (ou bien son fils est sain) **(0.25 pt)**
+          - Puisque II₅ est femelle, donc le gène n'est pas porté par le chromosome Y **(0.25pt)**
+        reasoning: |-
+          Prends une anomalie à la fois. Pour chacune : dominant ou récessif, puis quel chromosome.
+
+          **Le daltonisme (famille A).** L'énoncé donne « lié au sexe ». Des femmes sont atteintes, donc ce n'est pas Y : le gène est sur **X**. Reste à savoir s'il est récessif.
+
+          - II₃ est daltonien. Il donne son unique X à sa fille III₄.
+          - III₄ a donc reçu l'allèle malade. Pourtant, elle est **saine**.
+          - L'allèle se cache : il est **récessif**.
+
+          **La surdi-mutité (famille B).**
+
+          - **Récessive** : I₃ et I₄ sont sains, leur fille II₅ est atteinte.
+          - **Pas sur Y** : II₅ est une femme.
+          - **Pas sur X** : une femme atteinte aurait l'allèle malade sur ses deux X, dont un reçu de son père. I₃ serait atteint. Or il est sain.
+          - Donc le gène est sur un **autosome**.
+
+          **Ce que tu écris :** « récessif, lié à X » pour le daltonisme ; « récessif, autosomique » pour la surdi-mutité. Chaque fois, avec les numéros.
+
+          **Le piège :** oublier d'écrire la conclusion « autosomique ». Le corrigé élimine X et Y : dis ce qui reste.
+      - id: 2-a
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2-** Sachant que le patrimoine héréditaire de chacun des deux conjoints III₄ et III₅ ne portent pas l'allèle morbide (responsable de l'anomalie) de l'autre famille :
+
+          **a- Donnez** les génotypes de III₄ et III₅ en prenant en considération les deux gènes. **(0.5pt)**
+
+          ***Utilisez :***
+
+          \- *Pour le daltonisme les symboles **D** et **d** pour représenter les allèles.*
+
+          \- *Pour le sourd-muet les symboles **S** et **s** pour représenter les allèles.*
+        corrige_officiel: |-
+          **Génotype des individus:**
+
+          III₄ : $X^DX^d$ **S//S** **(0.25 pt)**
+
+          III₅ : $X^DY$ **S//s** **(0.25 pt)**
+        reasoning: |-
+          Écris les deux gènes pour chaque personne. La phrase de l'énoncé donne la moitié de la réponse.
+
+          **III₄, la femme.**
+
+          - Daltonisme : elle est saine, elle a un D. Son père II₃ est daltonien, il lui a donné d. Elle est $X^DX^d$.
+          - Surdi-mutité : elle ne porte pas l'allèle de l'autre famille. Elle est **S//S**.
+
+          **III₅, son mari.**
+
+          - Daltonisme : c'est un homme sain, il n'a qu'un X. Il est $X^DY$.
+          - Surdi-mutité : il est sain, il a un S. Sa mère II₅ est sourde-muette, donc s//s : elle lui a donné s. Il est **S//s**.
+
+          **Le piège :** écrire deux lettres D pour l'homme. Il n'a qu'**un** X, donc un seul allèle.
+      - id: 2-b
+        points: 1.75
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b- Démontrez**, en utilisant l'échiquier de croisement, que le future enfant de cette femme ne peut pas être à la fois daltonien et sourd muet. **(1.75 pt)**
+        corrige_officiel: |-
+          **La probabilité pour que le couple III₄ et III₅ donnent naissance à un enfant sain à la fois daltonien et sourd muet [d, s] est :**
+
+          | | III₅ ♂ | x | ♀ III₄ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes: | [D,S] | x | [D,S] |
+          | Génotypes: | $X^DY$ ,**S//s** | x | $X^DX^d$ ,**S//S** |
+
+          Gamètes:
+
+          - III₅ ♂ : $X^D$ ,S/ ¼ ; $X^D$ ,s/ ¼ ; Y ,S/ ¼ ; Y, s / ¼
+          - III₄ ♀ : $X^D$ ,S/ ½ ; $X^d$ ,S/ ½
+
+          **(0. 5 pt)**
+
+          | γ♂ \ γ♀ | ($X^D$,S/) 1/2 | ($X^d$, S/ ) 1/2 |
+          |:-:|:-:|:-:|
+          | ($X^D$, S/) 1/4 | $X^DX^D$ ,S//S 1/8 [D,S]♀ | $X^DX^d$ ,S//S 1/8 [D,S]♀ |
+          | ($X^D$, s/) 1/4 | $X^DX^D$ ,S//s 1/8 [D,S]♀ | $X^DX^d$ ,S//s 1/8 [D,S]♀ |
+          | (Y ,S/) 1/4 | $X^DY$, S//S 1/8 [D,S]♂ | $X^dY$ ,S//S 1/8 [d,S]♂ |
+          | (Y, s /) 1/4 | $X^DY$ ,S//s 1/8 [D,S]♂ | $X^dY$ ,S//s 1/8 [d,S]♂ |
+
+          **(1 pt)**
+
+          **La probabilité est 0** **(0.25 pt)**
+        reasoning: |-
+          **1. Les gamètes.** Les deux gènes sont sur des chromosomes différents : ils sont indépendants.
+
+          - Le père, $X^DY$ S//s : quatre sortes de gamètes, ¼ chacune.
+          - La mère, $X^DX^d$ S//S : son deuxième gène donne toujours S. Il ne reste que **deux** sortes, ½ chacune.
+
+          **2. L'échiquier.** 4 × 2 = 8 cases. Chacune vaut ¼ × ½ = **⅛**.
+
+          **3. La lecture.** Cherche une case [d, s]. Il n'y en a **aucune**. La probabilité est **0**.
+
+          **Pourquoi c'est sûr ?** Pour être sourd-muet, il faut s//s, donc un s de chaque parent. La mère n'a pas de s. Tous les enfants entendent.
+
+          **Ce qui reste possible :** deux cases sur huit, soit ¼, donnent un garçon daltonien qui entend, [d, S].
+
+          **Le piège :** s'arrêter à l'échiquier. Écris la phrase finale : « la probabilité est 0 ». Elle vaut 0,25 point.

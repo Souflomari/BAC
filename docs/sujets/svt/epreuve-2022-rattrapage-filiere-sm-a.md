@@ -21,7 +21,7 @@
 >
 > En-tête : « شعبة العلوم الرياضية: مسلك العلوم الرياضية –أ خيار فرنسية », durée **2 h**, coefficient **3**.
 
-Statut: transcrit le 2026-12-23.
+Statut: transcrit le 2026-12-23 ; relu une seconde fois, PDF ouverts, le même jour.
 
 ---
 
@@ -247,7 +247,7 @@ Descendance F'₂:
 
 Réalisation d'un schéma correct expliquant le brassage intra-chromosomique.**(0.75 pt)**
 
-*Figure du corrigé : « Tétrade », un chromosome R d / R d et son homologue J D / J D ; « Crossing-over », les deux chromatides voisines se croisent entre les deux gènes ; puis deux chromosomes, R d / R D et J d / J D ; puis quatre « Gamètes possibles », de haut en bas : R d, R D, J d, J D. Redessinée en hauteur ; le trait plein et le trait tireté, qui distinguent les deux chromosomes, sont de nous.*
+*Figure du corrigé : « Tétrade », un chromosome R d / R d et son homologue J D / J D ; « Crossing-over », les deux chromatides voisines se croisent entre les deux gènes ; puis deux chromosomes, R d / R D et J d / J D ; puis quatre « Gamètes possibles », de haut en bas : R d, R D, J d, J D. Redessinée en hauteur, les gamètes de gauche à droite ; le trait plein et le trait tireté, qui distinguent les deux chromosomes, sont de nous.*
 
 **[7]**
 
@@ -421,16 +421,27 @@ Réalisation d'un polygone de fréquence correcte selon l'échelle proposée.
 
 **[4]**
 
-| **Centre des classes (xi)** | $f_i$ | $f_i\,x_i$ | $x_i-\overline{X}$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| 69 | 4 | 276 | -17,01 | 289,3401 | 1157,3604 |
-| 74 | 8 | 592 | -12,01 | 144,2401 | 1153,9208 |
-| 79 | 12 | 948 | -7,01 | 49,1401 | 589,6812 |
-| 84 | 20 | 1680 | -2,01 | 4,0401 | 80,802 |
-| 89 | 20 | 1780 | 2,99 | 8,9401 | 178,802 |
-| 94 | 14 | 1316 | 7,99 | 63,8401 | 893,7614 |
-| 99 | 9 | 891 | 12,99 | 168,7401 | 1518,6609 |
-| **Total** | 87 | 7483 | | | 5572.9887 |
+| **Centre des classes (xi)** | $f_i$ | $f_i\,x_i$ | $x_i-\overline{X}$ |
+| :-: | :-: | :-: | :-: |
+| 69 | 4 | 276 | -17,01 |
+| 74 | 8 | 592 | -12,01 |
+| 79 | 12 | 948 | -7,01 |
+| 84 | 20 | 1680 | -2,01 |
+| 89 | 20 | 1780 | 2,99 |
+| 94 | 14 | 1316 | 7,99 |
+| 99 | 9 | 891 | 12,99 |
+| **Total** | 87 | 7483 |  |
+
+| $x_i$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
+| :-: | :-: | :-: |
+| 69 | 289,3401 | 1157,3604 |
+| 74 | 144,2401 | 1153,9208 |
+| 79 | 49,1401 | 589,6812 |
+| 84 | 4,0401 | 80,802 |
+| 89 | 8,9401 | 178,802 |
+| 94 | 63,8401 | 893,7614 |
+| 99 | 168,7401 | 1518,6609 |
+| **Total** |  | 5572.9887 |
 
 Tableau d'application correct du calcul des paramètres statistiques (0,25pt) pour chaque colonne excepté les deux premières colonnes) **(1pt)**
 
@@ -447,4 +458,4 @@ La sélection a donné un résultat moins efficace que celle de la souche parent
 - L'écart-type de la population sélectionnée est supérieur à celui de la souche parentale P2 et la distribution de la population plus large **(0.25 pt)**
 - La baisse de la moyenne arithmétique montre que la longueur de la corolle a diminué par rapport à la souche parentale P2 **(0.25 pt)**
 
-*(« P1 » et « P₁ », « est inférieure à celui », « polygone de fréquence correcte » : tels quels. Les deux formules du sujet sont des images. Le tableau de F₃, imprimé couché, est rendu debout. La parenthèse ouvrante manque dans « (0,25pt) pour chaque colonne excepté les deux premières colonnes) ». Contrôle, non officiel : n = 87, moyenne 86,0115, écart type 8,0036 ; les colonnes du corrigé sont justes. Les hauteurs mesurées redonnent la moyenne et l'écart type imprimés pour P1 (39,70 et 2,87) et pour P2 (92,40 et 3,83), mais **pas pour F2** : 69,8 et 9,8, contre 71,37 et 9,97 imprimés. La figure 3 a été remesurée ; l'écart est dans le sujet, il ne change aucune réponse.)*
+*(« P1 » et « P₁ », « est inférieure à celui », « polygone de fréquence correcte » : tels quels. Les deux formules du sujet sont des images. Le tableau de F₃, imprimé couché, est rendu debout. La parenthèse ouvrante manque dans « (0,25pt) pour chaque colonne excepté les deux premières colonnes) ». Contrôle, non officiel : n = 87, moyenne 86,0115, écart type 8,0036 ; les colonnes du corrigé sont justes. Le tableau du corrigé, six colonnes, est servi en deux morceaux, mêmes nombres. Les hauteurs mesurées redonnent la moyenne et l'écart type imprimés pour P1 (39,70 et 2,87) et pour P2 (92,40 et 3,83), mais **pas pour F2** : 69,8 et 9,8, contre 71,37 et 9,97 imprimés. La figure 3 a été remesurée ; l'écart est dans le sujet, il ne change aucune réponse.)*
