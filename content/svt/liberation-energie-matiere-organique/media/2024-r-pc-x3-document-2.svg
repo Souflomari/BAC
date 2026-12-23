@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 502" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : diagramme en barres. Quantités des réactifs utilisés en mg/L, axe gradué de 0 à 130 de 10 en 10. Trois réactifs : sulfate d’alumine, chlore et chaux. Pour chacun, une barre blanche, période normale, et une barre noire plus haute, période d’activité des huileries. NB : le coût approximatif de production de l’eau potable dans la station M’kansa est passé de 0.87 Dh/m3 en période normale à 5.12 Dh/m3 en période d’activité des huileries entre 1994 et 1996.">
+  <!--
+    Sujet de SVT 2024, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 3, document 2, page 6.
+    Barres posées aux coordonnées vectorielles du PDF, à l’échelle de l’axe imprimé. Hauteurs mesurées : sulfate d’alumine 59 et 125 ;
+    chlore 14 et 35 ; chaux 10 et 90.
+  -->
+  <rect x="4" y="4" width="532" height="468" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="28" y="170" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600" transform="rotate(-90 28 170)">Quantités des réactifs</text>
+  <text x="46" y="170" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600" transform="rotate(-90 46 170)">utilisés en mg/L</text>
+  <path d="M96 310L96 36" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M96 30L99.6 38L92.4 38z" fill="var(--figure-ink)"/>
+  <path d="M96 310L494 310" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M500 310L492 313.6L492 306.4z" fill="var(--figure-ink)"/>
+  <path d="M90 310L96 310" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="314.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">0</text>
+  <path d="M90 290L96 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="294.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">10</text>
+  <path d="M90 270L96 270" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="274.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">20</text>
+  <path d="M90 250L96 250" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="254.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">30</text>
+  <path d="M90 230L96 230" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="234.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">40</text>
+  <path d="M90 210L96 210" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="214.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">50</text>
+  <path d="M90 190L96 190" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="194.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">60</text>
+  <path d="M90 170L96 170" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="174.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">70</text>
+  <path d="M90 150L96 150" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="154.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">80</text>
+  <path d="M90 130L96 130" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="134.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">90</text>
+  <path d="M90 110L96 110" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="114.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">100</text>
+  <path d="M90 90L96 90" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="94.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">110</text>
+  <path d="M90 70L96 70" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="74.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">120</text>
+  <path d="M90 50L96 50" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="86" y="54.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">130</text>
+  <rect x="130" y="192" width="32" height="118" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="167" y="60" width="32" height="250" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <text x="164" y="328" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Sulfate</text>
+  <text x="164" y="343" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">d’alumine</text>
+  <rect x="250" y="282" width="32" height="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="287" y="240" width="32" height="70" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <text x="284" y="328" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Chlore</text>
+  <rect x="370" y="290" width="32" height="20" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="407" y="130" width="32" height="180" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <text x="404" y="328" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Chaux</text>
+  <path d="M130 350q0 7 8 7H277q7 0 7 7q0 -7 7 -7H431q8 0 8 -7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="284" y="380" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Réactifs utilisés</text>
+  <rect x="224" y="20" width="28" height="14" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <text x="260" y="32" fill="var(--figure-ink)" font-size="13" font-weight="600">Période normale</text>
+  <rect x="224" y="42" width="28" height="14" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <text x="260" y="54" fill="var(--figure-ink)" font-size="13" font-weight="600">Période d’activité des huileries</text>
+  <rect x="12" y="388" width="516" height="78" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="22" y="405" fill="var(--figure-ink)" font-size="13">NB : Le coût approximatif de production de l’eau potable</text>
+  <text x="22" y="422" fill="var(--figure-ink)" font-size="13">dans la station M’kansa est passé de 0.87 Dh/m<tspan dy="-4.5" font-size="9.6">3</tspan><tspan dy="4.5"> en période</tspan></text>
+  <text x="22" y="439" fill="var(--figure-ink)" font-size="13">normale à 5.12 Dh/m<tspan dy="-4.5" font-size="9.6">3</tspan><tspan dy="4.5"> en période d’activité des huileries</tspan></text>
+  <text x="22" y="456" fill="var(--figure-ink)" font-size="13">entre 1994 et 1996.</text>
+  <text x="270" y="494" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

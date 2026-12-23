@@ -464,3 +464,231 @@ entries:
           **L'oubli fréquent :** le maillon de la **reproduction**. Entre « elles meurent » et « la fréquence diminue », il faut dire qu'elles transmettent moins leur allèle.
 
           **Le piège :** écrire que les ailes « ont changé » pour s'adapter. Aucune drosophile ne change. C'est la **proportion** des phénotypes qui change.
+
+  # 2024 rattrapage, filière Sciences Physiques (« SVT-PC » : une autre épreuve que celle de la filière SVT).
+  # Sujet et corrigé : docs/sujets/svt/epreuve-2024-rattrapage-filiere-pc.md. Les questions 1 et 2 portent sur
+  # l'expression de l'information génétique : elles y renvoient (`revoir`).
+  - id: bk-2024-r-x2-pc
+    title: "La progranuline, puis la couleur et les poils des souris"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 2"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 3 à 5 sur 6
+        (https://www.alloschool.com/element/145839) ; corrigé RR 34F, pages 2 à 4 sur 4
+        (https://www.alloschool.com/element/145840). Barème : 0,75 + 1,25 + 1,5 + 1,5 + 1 = 6. Documents 1 et 2
+        redessinés d'après les tracés du sujet ; les deux tableaux de croisement sont servis en tableaux. Dans
+        l'échiquier du corrigé, la case G//G L//ℓ est barrée d'une croix : c'est dit en toutes lettres. Coquilles du
+        corrigé gardées : « gène létale », « résultats obtenues » ; pourcentages tronqués gardés (67,54 % et 24.33 %).
+    intro: |-
+      Afin d'étudier les mécanismes de l'expression de l'information génétique et de la transmission de certains caractères héréditaires, on propose l'exploitation des données suivantes :
+    questions:
+      - id: "1"
+        points: 0.75
+        revoir: pilote/expression-genetique
+        stem: |-
+          **I.** La dégénérescence lobaire fronto-temporale (DLFT) est une maladie neurodégénérative qui se caractérise par des troubles de motricité. Les recherches ont montré un lien entre la DLFT et une protéine nommée « **Progranuline** » codée par le gène PRG dans le tissu nerveux du cortex cérébral. Afin de comprendre l'origine génétique de cette maladie, on propose les données suivantes :
+
+          **Donnée 1 :** La progranuline est secrétée par des cellules de soutien au niveau du cortex cérébral et agit sur les cellules nerveuses. La figure (a) du document 1 représente l'effet de la progranuline sur les cellules nerveuses chez une personne saine et la figure (b) du même document représente le taux plasmatique de la progranuline normale chez une personne saine et chez une personne atteinte de la DLFT.
+
+          [[figure:2024-r-pc-x2-document-1]]
+
+          **1.** En se basant sur les données du document 1, **décrire** le mode d'action de la progranuline sur les cellules nerveuses puis **montrer** la relation entre le taux plasmatique de la progranuline et l'état de santé de la personne. **(0.75pt)**
+        corrige_officiel: |-
+          **Description du mode d'action de la progranuline :**
+
+          La progranuline secrétée par la cellule de soutien se fixe sur ses récepteurs à la surface de la cellule nerveuse entraînant sa maturation et sa protection. **(0.25)**
+
+          **Relation entre le taux plasmatique de la progranuline et l'état de santé de la personne :**
+
+          - Taux plasmatique de la progranuline inférieur au seuil (25 ng/ml < 75 ng/ml )→ Dégénérescence des cellules nerveuses → Personne atteinte de la DLFT. **(0.25)**
+          - Taux plasmatique de la progranuline supérieur au seuil (125 ng/ml>75 ng/ml )→ Maturation et protection des cellules nerveuses → Personne saine. **(0.25)**
+        reasoning: |-
+          **Décrire : suis les flèches de la figure (a).**
+
+          1. La cellule de soutien libère la progranuline.
+          2. La progranuline se fixe sur les **récepteurs** de la cellule nerveuse.
+          3. La cellule nerveuse mûrit et elle est protégée.
+
+          Une phrase suffit, avec ces trois étapes.
+
+          **La relation : compare chaque barre au seuil.** Le seuil est à 75 ng/ml. En dessous, les cellules nerveuses dégénèrent : elles s'abîment et meurent.
+
+          - Personne atteinte : 25 ng/ml. C'est **moins** que 75. Ses cellules nerveuses dégénèrent.
+          - Personne saine : 125 ng/ml. C'est **plus** que 75. Ses cellules nerveuses sont protégées.
+
+          **L'oubli fréquent :** comparer 25 à 125 sans parler du seuil. C'est le seuil qui relie le taux à la santé.
+      - id: "2"
+        points: 1.25
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2 :** Le document 2 présente un fragment du gène PRG ainsi que la séquence peptidique qui lui correspond chez une personne saine et chez une personne atteinte de la DLFT.
+
+          [[figure:2024-r-pc-x2-document-2]]
+
+          **2. En exploitant** le document 2, **expliquer** l'origine génétique de la DLFT. **(1.25pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          Mutation par substitution du nucléotide G par A au niveau du triplet 493 du brin transcrit du gène PRG (Accepter la réponse : C par T du brin non transcrit). **(0.25)**
+
+          → Apparition d'un codon non-sens UGA au niveau de l'ARNm et arrêt de la traduction. **(0.5)**
+
+          → Synthèse d'une Progranuline incomplète (non fonctionnelle) → Taux plasmatique de la progranuline normale est inférieur au seuil. **(0.25)**
+
+          → Dégénérescence des cellules nerveuses → Personne atteinte de la DLFT. **(0.25)**
+        reasoning: |-
+          **Trouve la différence.** Compare les deux brins transcrits, triplet par triplet. Un seul change, le numéro **493** : GCT devient ACT. Le premier nucléotide, G, est remplacé par A. C'est une mutation par **substitution**.
+
+          **Passe à l'ARNm.** On le lit en face du brin transcrit, avec U à la place de T.
+
+          - Personne saine : GCT donne le codon **CGA**, qui code Arg.
+          - Personne atteinte : ACT donne le codon **UGA**.
+
+          La remarque du document dit que UGA est un codon **STOP**.
+
+          **Déroule les conséquences.**
+
+          1. Le ribosome s'arrête au triplet 493. La chaîne finit à Ala, le numéro 492.
+          2. La progranuline est trop courte : elle ne fonctionne pas.
+          3. Le taux de progranuline normale passe sous le seuil (question 1).
+          4. Les cellules nerveuses dégénèrent : c'est la DLFT.
+
+          **Un raccourci pour vérifier :** le brin **non transcrit** se lit comme l'ARNm, avec T à la place de U. TGA s'y lit directement : UGA.
+
+          **L'oubli fréquent :** s'arrêter à « protéine incomplète ». Il faut aller du gène jusqu'à la **maladie**.
+      - id: 3-a
+        points: 1.5
+        revoir: pilote/transmission
+        stem: |-
+          **II.** Pour comprendre le mode de transmission de deux caractères héréditaires non liés au sexe chez les souris : la couleur du corps (jaune ou gris) et la longueur des poils (courts ou longs), les chercheurs ont supposé que les deux caractères sont gouvernés par deux gènes indépendants. Pour vérifier l'hypothèse proposée, ces chercheurs ont réalisé les croisements suivants :
+
+          **Croisement 1 :**
+
+          | Parents | Génération F₁ |
+          |---|---|
+          | Souris femelles jaunes à poils courts **X** Souris mâles jaunes à poils longs | 102 souris jaunes à poils longs ; 49 souris grises à poils longs |
+
+          **3.** Selon l'hypothèse des chercheurs et à partir des résultats du croisement 1 :
+
+          **a. Déterminer** le type de dominance pour chaque gène puis **donner** les génotypes des parents du premier croisement. **Justifier** votre réponse. **(1.5pt)**
+
+          ***Utiliser les symboles : G et g pour la couleur du corps ; L et ℓ pour la longueur des poils.***
+        corrige_officiel: |-
+          **a. Type de dominance et génotypes des parents avec justification :**
+
+          **Type de dominance et justification :**
+
+          **Pour le caractère « couleur du corps » :** La génération F₁ est hétérogène avec apparition de souris à corps gris → L'allèle responsable de la couleur jaune du corps est dominant «G» et celui responsable de la couleur grise du corps est récessif «g». **(0.25pt)**
+
+          **Pour le caractère « Longueur des poils » :** La génération F₁ est homogène constituée d'individus avec des poils longs ( Phénotype de l'un des parents) → L'allèle responsable des poils longs est dominant « L » et celui responsable des poils courts est récessif « ℓ ». **(0.25pt)**
+
+          **Les génotypes des parents et justification :**
+
+          **Pour le caractère « couleur du corps » :** La génération F₁ est hétérogène → les parents sont hybrides (hétérozygotes). **(0.25pt)**
+
+          **Pour le caractère « Longueur des poils » :** La génération F₁ est homogène → les parents sont de lignée pure (homozygotes) selon la 1ère loi de Mendel. **(0.25pt)**
+
+          → Le génotype des parents : ♀ G//g ℓ//ℓ ; ♂ G//g L//L **(0.5pt)**
+        reasoning: |-
+          **Traite un caractère à la fois.** Cache l'autre avec ta main.
+
+          **La couleur.** Les deux parents sont jaunes, et pourtant 49 petits sont gris.
+
+          - Le gris était donc **caché** chez les parents. Un allèle caché est **récessif** : gris = g, jaune = G.
+          - Un petit gris est g//g. Il a reçu un g de chaque parent. Chaque parent, jaune, porte donc les deux allèles : **G//g**.
+
+          **La longueur des poils.** Un parent a les poils courts, l'autre les poils longs. **Tous** les petits ont les poils longs.
+
+          - Le caractère qui l'emporte est **dominant** : long = L, court = ℓ.
+          - Toute la F₁ se ressemble : les parents sont de lignée pure, d'après la 1ère loi de Mendel. L'un est ℓ//ℓ, l'autre L//L.
+
+          **Réunis les deux.** La femelle est jaune à poils courts : **G//g ℓ//ℓ**. Le mâle est jaune à poils longs : **G//g L//L**.
+
+          **Le piège des symboles :** ici G veut dire **jaune**, pas gris. L'énoncé donne les lettres, et la majuscule va à l'allèle dominant.
+      - id: 3-b
+        points: 1.5
+        revoir: pilote/transmission
+        stem: |-
+          **b. Expliquer** les résultats du croisement 1 **en utilisant** l'échiquier de croisement. **(1.5pt)**
+        corrige_officiel: |-
+          **b. Interprétation chromosomique du 1er croisement :**
+
+          | Parents | ♀ | ♂ |
+          |---|:-:|:-:|
+          | Phénotypes | [G ; ℓ] | [G ; L] |
+          | Génotypes | G//g ℓ//ℓ | G//g L//L |
+          | Gamètes **(0.25)** | 1/2 G/ ℓ/ ; 1/2 g/ ℓ/ | 1/2 G/ L/ ; 1/2 g/ L/ |
+
+          **Echiquier de croisement : (0.5)**
+
+          | Gamètes ♂ \ Gamètes ♀ | 1/2 G/ ℓ/ | 1/2 g/ ℓ/ |
+          |:-:|:-:|:-:|
+          | 1/2 G/ L/ | G//G L//ℓ 1/4 [G ; L] *(case barrée d'une croix)* | G//g L//ℓ 1/4 [G ; L] |
+          | 1/2 g/ L/ | G//g L//ℓ 1/4 [G ; L] | g//g L//ℓ 1/4 [g ; L] |
+
+          Les résultats théoriques : 3/4 [G ; L] ; 1/4 [g ; L]
+
+          Les résultats expérimentaux : 67,54% ≈ 2/3 [G ; L] ; 32,45% ≈ 1/3 [g ; L]
+
+          Les résultats théoriques ne sont pas conformes aux résultats expérimentaux. **(0.5pt)**
+
+          **Explication : (0.25pt)**
+
+          Cette différence peut s'expliquer par la présence d'un gène létale pour le caractère « couleur du corps » à l'état homozygote pour l'allèle dominant : G//G.
+        reasoning: |-
+          **Les gamètes.** Chaque parent est G//g : la moitié de ses gamètes porte G, l'autre moitié porte g. Pour les poils, chaque parent n'a qu'une sorte d'allèle : ℓ chez la femelle, L chez le mâle. Chacun fait donc **deux** sortes de gamètes.
+
+          **L'échiquier.** Deux sur deux : quatre cases de ¼. Trois cases contiennent G (jaunes), une seule est g//g (grise). On attend **3/4** de jaunes et **1/4** de grises.
+
+          **Compare avec l'élevage.** Total : 102 + 49 = 151 souris.
+
+          - Jaunes : 102 ÷ 151 ≈ 67,5 %, soit environ **2/3**.
+          - Grises : 49 ÷ 151 ≈ 32,5 %, soit environ **1/3**.
+
+          Ce n'est pas 3/4 et 1/4.
+
+          **D'où vient l'écart ?** Passer de 3 jaunes pour 1 grise à **2** jaunes pour 1 grise, c'est perdre **une case** jaune. Deux des cases jaunes sont G//g, comme les parents, qui vivent bien. La case qui manque est donc **G//G** : ces souris meurent avant la naissance. On dit que l'allèle G est **létal** à l'état homozygote.
+
+          **À retenir :** 2/3 et 1/3 au lieu de 3/4 et 1/4, pense tout de suite à un gène létal.
+      - id: "4"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **Croisement 2 :**
+
+          | Parents | Génération F'₂ |
+          |---|---|
+          | Souris femelles jaunes à poils longs de la génération F₁ **X** Souris mâles grises à poils courts | 110 souris jaunes à poils courts ; 114 souris jaunes à poils longs ; 114 souris grises à poils courts ; 114 souris grises à poils longs |
+
+          **4.** A partir du croisement 2, **montrer** que les résultats obtenus sont compatibles avec la troisième loi de Mendel puis **vérifier** l'hypothèse proposée. **(1pt)**
+        corrige_officiel: |-
+          - Le croisement 2 est un croisement test. **(0.25)**
+          - Le croisement test a donné 4 phénotypes avec les proportions suivantes : **(0.25)**
+
+          [G ; ℓ] : 24.33% ; [G ; L] : 25.22% ; [g ; ℓ] : 25.22% ; [g ; L] : 25.22%
+
+          - Les proportions des phénotypes obtenues sont égales entre elles et proches de 25%
+
+          Donc les résultats obtenues sont compatibles avec la 3ème loi de Mendel. **(0.25)**
+
+          **Vérification de l'hypothèse :** l'hypothèse proposée par les chercheurs est vérifiée → les deux gènes étudiés sont indépendants. **(0.25)**
+        reasoning: |-
+          **Reconnais le croisement.** Le mâle est gris à poils courts : il a les deux caractères récessifs, donc g//g ℓ//ℓ. Croiser avec un double récessif, c'est un **croisement test**. Le mâle ne donne que g et ℓ : l'aspect des petits montre directement les gamètes de la femelle F₁.
+
+          **Calcule les pourcentages.** Total : 110 + 114 + 114 + 114 = 452.
+
+          - 110 ÷ 452 ≈ 24,3 %
+          - 114 ÷ 452 ≈ 25,2 %, trois fois
+
+          **Que dit la 3ème loi de Mendel ?** Les allèles de deux gènes se séparent **indépendamment** dans les gamètes. La femelle F₁ est G//g L//ℓ. Elle doit faire quatre sortes de gamètes, 25 % de chaque. On trouve bien quatre phénotypes, chacun proche de 25 %.
+
+          **Vérifie l'hypothèse.** Les chercheurs supposaient deux gènes indépendants : c'est **confirmé**.
+
+          **Pour comparer :** si les gènes étaient liés, deux phénotypes seraient nombreux et les deux autres rares.

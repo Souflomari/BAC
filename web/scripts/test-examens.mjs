@@ -27,6 +27,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import jitiFactory from "jiti";
 
 const WEB = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -188,5 +189,30 @@ test("les libellés humains ne sont jamais vides", () => {
   for (const e of EPREUVES) {
     assert.match(epreuveTitre(e), /\S/, `titre vide pour ${e.id}`);
     assert.match(filiereLabel(e.filiere), /\S/, `filière vide pour ${e.id}`);
+  }
+});
+
+test("deux épreuves de SVT de la même session ne se mélangent pas : filière SVT et filière PC", () => {
+  // Même matière, même année, même session, deux sujets différents de 20 points : seule la filière les sépare.
+  const svt = EPREUVES.find((e) => e.id === "svt-2024-rattrapage");
+  const pc = EPREUVES.find((e) => e.id === "svt-pc-2024-rattrapage");
+  assert.ok(svt && pc, "les deux épreuves de SVT 2024 rattrapage doivent exister");
+  for (const [e, filiere] of [[svt, "SVT"], [pc, "SVT-PC"]]) {
+    assert.equal(e.pts, 20, e.id);
+    assert.equal(e.matiere, "svt", e.id);
+    assert.equal(e.dureeOfficielleMin, 180, e.id);
+    assert.deepEqual([...new Set(e.exercices.map((x) => x.entry.source.filiere))], [filiere], e.id);
+  }
+  assert.notEqual(filiereLabel("SVT"), filiereLabel("SVT-PC"));
+});
+
+test("chaque filière d'épreuve a son groupe dans la liste et ses élèves", () => {
+  // Une filière oubliée dans la liste cache ses épreuves sans rien dire ; oubliée dans FILIERES_DE, elle perd ses leçons.
+  const lire = (p) => readFileSync(path.join(WEB, p), "utf8");
+  const liste = lire("src/app/examens/page.tsx").match(/GroupeExamens\[\] = \[([^\]]+)\]/)[1];
+  const eleves = lire("src/app/examens/[id]/page.tsx").match(/FILIERES_DE[^=]*= \{(.+)\};/)[1];
+  for (const f of new Set(EPREUVES.map((e) => e.filiere))) {
+    assert.ok(liste.includes(`"${f}"`), `${f} n'a pas de groupe dans /examens`);
+    assert.match(eleves, new RegExp(`"?${f}"?: \\[`), `${f} n'a pas de filière dans FILIERES_DE`);
   }
 });

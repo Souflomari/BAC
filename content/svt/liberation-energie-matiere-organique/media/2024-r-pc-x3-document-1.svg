@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 816" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1. Figure (a), carte : à gauche, l’océan Atlantique ; l’oued Sebou s’y jette. L’oued Ourgha rejoint l’oued Sebou ; l’oued Sahla rejoint l’oued Ourgha. Sur l’oued Sahla, un triangle marque le barrage Sahla ; plus loin vers l’est, un repère marque le site de rejet des margines brutes des huileries. Deux flèches de sens d’écoulement vont du site de rejet vers le barrage. La ville de Taounate est près de l’oued Ourgha. Échelle 50 km, nord en haut. Figure (b), courbe : degré d’eutrophisation en UA, axe gradué de 0 à 7, au cours de quatre périodes. La courbe est basse pendant les périodes 1 et 3 ; elle forme un pic pendant la période 2 et un pic pendant la période 4. Période 1 : de novembre 1996 à mars 1997. Période 2 : d’avril 1997 à octobre 1997. Période 3 : de novembre 1997 à mars 1998. Période 4 : d’avril 1998 à octobre 1998.">
+  <!--
+    Sujet de SVT 2024, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 3, document 1, page 5.
+    Les deux figures, côte à côte sur la page, sont l’une sous l’autre. Cours d’eau et courbe posés d’après les tracés du PDF.
+    Pics mesurés : 4,9 UA (période 2) et 5,0 UA (période 4) ; entre 0,1 et 0,5 UA pendant les périodes 1 et 3.
+  -->
+  <defs><pattern id="rpc3d1-b" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="var(--figure-ink)"/><path d="M2 2h1.6v1.6h-1.6zM6.5 6.5h1.6v1.6h-1.6z" fill="var(--figure-surface)"/></pattern></defs>
+  <rect x="6" y="6" width="528" height="358" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M8 8.7L142.9 8C134.7 19.7 124.1 39.2 116.8 52C109.4 64.8 99.5 76.5 81.4 97.6C63.2 118.8 23.2 168.4 8 178.9L8 8.7z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M18.3 168.4C21.2 168.2 22.8 177.1 36.1 169.1C43.1 166.2 68.4 170.1 78.8 162.1C84.9 156 87.7 144.6 93.2 138.4C98.8 132.2 106.8 126.5 112 124.8C117.2 123.2 122.4 125 124.7 128.5C127 131.9 124.3 136.9 128.1 140.5C131.9 144.1 136 149.1 147.7 150.2C159.3 151.3 186.4 140.9 200.5 139.9C214.6 138.9 225.5 148 232.2 144.1C230.8 133.7 227.9 124 238.5 123.6C246.5 119.4 256.2 138.8 283.9 135.7C293.3 137.9 292.1 141.7 300 141.1C307.8 140.5 312 138.3 331 132C350.1 125.8 398.4 106.6 414.2 103.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M136.4 147.4C155.8 157.5 161.2 152.3 179.5 156.9C192.3 166.3 202.8 172.4 216.3 174.5C229.9 176.6 240.7 166.3 260.9 169.5C274 176.3 300.3 180 314.7 181.1C329 182.2 362.4 161.5 379.7 160.5C397 159.5 423.1 158.9 431.4 155" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M234.4 124.1C236.7 125.2 254.2 106.1 267 95.2C279.8 84.3 302 61.5 311.2 58.8C320.4 56.1 387.1 47.4 403 45.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M241.9 98.7L282.3 81.5L261.5 119.3z" fill="url(#rpc3d1-b)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M382.6 46.6C379.6 38.6 373.6 34.6 373.6 27.6A9 9 0 0 1 391.6 27.6C391.6 34.6 385.6 38.6 382.6 46.6z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
+  <circle cx="382.6" cy="27.6" r="4" fill="var(--figure-surface)"/>
+  <path d="M284.8 115.7L286.8 121.7L292.8 123.7L286.8 125.7L284.8 131.7L282.8 125.7L276.8 123.7L282.8 121.7z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M366.7 42L356.8 43.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M350.9 45L358.1 40L359.5 47z" fill="var(--figure-ink)"/>
+  <path d="M292.8 60.5L284.6 69.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M280.6 73.7L283.3 65.4L288.6 70.3z" fill="var(--figure-ink)"/>
+  <text x="23" y="28" fill="var(--figure-ink)" font-size="13" font-weight="600">N</text>
+  <path d="M27 62L27 40" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M27 34L30.6 42L23.4 42z" fill="var(--figure-ink)"/>
+  <text x="17" y="80" fill="var(--figure-ink)" font-size="12.5">Océan</text>
+  <text x="17" y="95" fill="var(--figure-ink)" font-size="12.5">Atlantique</text>
+  <text x="316" y="74" fill="var(--figure-ink)" font-size="13">Oued Sahla</text>
+  <text x="296" y="108" fill="var(--figure-ink)" font-size="13">Taounate</text>
+  <text x="166" y="103" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Oued</text>
+  <text x="166" y="119" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Ourgha</text>
+  <text x="60" y="190" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Oued</text>
+  <text x="60" y="206" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Sebou</text>
+  <text x="524" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Figure (a)</text>
+  <path d="M122 256C119 248 113 244 113 237A9 9 0 0 1 131 237C131 244 125 248 122 256z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
+  <circle cx="122" cy="237" r="4" fill="var(--figure-surface)"/>
+  <text x="140" y="250" fill="var(--figure-ink)" font-size="13">: Site de rejet des margines brutes des huileries</text>
+  <path d="M132 274L118 274" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M112 274L120 270.4L120 277.6z" fill="var(--figure-ink)"/>
+  <text x="140" y="279" fill="var(--figure-ink)" font-size="13">: Sens d’écoulement</text>
+  <path d="M108 302L137 291L124 319z" fill="url(#rpc3d1-b)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="146" y="309" fill="var(--figure-ink)" font-size="13">: Barrage Sahla</text>
+  <rect x="24" y="338" width="69.1" height="7" fill="var(--figure-ink)"/>
+  <text x="58" y="331" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">50 Km</text>
+  <rect x="6" y="374" width="528" height="412" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M68.8 660L68.8 409" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M68.8 403L72.4 411L65.2 411z" fill="var(--figure-ink)"/>
+  <path d="M68.8 660L497.1 660" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M503.1 660L495.1 663.6L495.1 656.4z" fill="var(--figure-ink)"/>
+  <path d="M62.8 658.4L68.8 658.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="58.8" y="662.9" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M62.8 627.2L68.8 627.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="58.8" y="631.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">1</text>
+  <path d="M62.8 595.9L68.8 595.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="58.8" y="600.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <path d="M62.8 564.7L68.8 564.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="58.8" y="569.2" fill="var(--figure-ink)" font-size="13" text-anchor="end">3</text>
+  <path d="M62.8 533.4L68.8 533.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="58.8" y="537.9" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <path d="M62.8 502.2L68.8 502.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="58.8" y="506.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">5</text>
+  <path d="M62.8 470.9L68.8 470.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="58.8" y="475.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">6</text>
+  <path d="M62.8 439.7L68.8 439.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="58.8" y="444.2" fill="var(--figure-ink)" font-size="13" text-anchor="end">7</text>
+  <path d="M72.8 645.6C94.4 645.5 77.8 645.3 97.3 646.3C116.7 647.2 154.1 667.7 170.6 644.3C187 620.9 174.1 515.8 195.9 505.9C217.8 496.1 222.2 616.4 235.8 641.8C249.4 667.2 261.6 648.2 287.4 650.3C313.2 652.4 375.8 662.2 398.7 637.4C421.6 612.7 410.4 508.9 425 501.8C439.7 494.8 435.4 605.8 451.3 635.3" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="20" y="393" fill="var(--figure-ink)" font-size="13" font-weight="600">Degré d’eutrophisation en UA</text>
+  <path d="M69.3 660L69.3 674" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M154.6 660L154.6 674" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M275.6 660L275.6 674" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M360.6 660L360.6 674" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M80.9 672L141.4 672" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M147.4 672L139.4 675.6L139.4 668.4z" fill="var(--figure-ink)"/>
+  <path d="M74.9 672L82.9 668.4L82.9 675.6z" fill="var(--figure-ink)"/>
+  <text x="111.2" y="690" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Période 1</text>
+  <path d="M173.1 672L267.1 672" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M273.1 672L265.1 675.6L265.1 668.4z" fill="var(--figure-ink)"/>
+  <path d="M167.1 672L175.1 668.4L175.1 675.6z" fill="var(--figure-ink)"/>
+  <text x="220.1" y="690" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Période 2</text>
+  <path d="M295.9 672L347.5 672" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M353.5 672L345.5 675.6L345.5 668.4z" fill="var(--figure-ink)"/>
+  <path d="M289.9 672L297.9 668.4L297.9 675.6z" fill="var(--figure-ink)"/>
+  <text x="321.7" y="690" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Période 3</text>
+  <path d="M387.8 672L474.8 672" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M480.8 672L472.8 675.6L472.8 668.4z" fill="var(--figure-ink)"/>
+  <path d="M381.8 672L389.8 668.4L389.8 675.6z" fill="var(--figure-ink)"/>
+  <text x="431.3" y="690" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Période 4</text>
+  <text x="524" y="393" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Figure (b)</text>
+  <text x="70" y="722" fill="var(--figure-ink)" font-size="13" font-weight="600">Période 1 : de novembre 1996 à mars 1997</text>
+  <text x="70" y="740" fill="var(--figure-ink)" font-size="13" font-weight="600">Période 2 : d’avril 1997 à octobre 1997</text>
+  <text x="70" y="758" fill="var(--figure-ink)" font-size="13" font-weight="600">Période 3 : de novembre 1997 à mars 1998</text>
+  <text x="70" y="776" fill="var(--figure-ink)" font-size="13" font-weight="600">Période 4 : d’avril 1998 à octobre 1998</text>
+  <text x="270" y="808" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

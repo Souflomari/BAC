@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 586" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 5 : schéma de deux voies de production d’ATP dans la cellule musculaire. Le glucose donne 2 acide pyruvique par la glycolyse, avec 2 ATP et 2 RH2. L’acide pyruvique donne 2 acide lactique par l’enzyme LDH. L’acide pyruvique donne aussi 2 acétyl CoA, avec 2 CO2 et 2 RH2. L’acétyl CoA est relié au cycle de Krebs, où sont écrits CS, SDH et MDH ; il en part 4 CO2, 2 ATP et une flèche vers 12 RH2. Les flèches des deux 2 RH2 se rejoignent et arrivent aussi à 12 RH2. 12 RH2 devient 12 R au bord d’un cadre, chaîne respiratoire et ATP synthase ; au-dessus, un demi O2 devient H2O ; au-dessous, 34 ATP. Note : RH2, transporteur d’hydrogène.">
+  <!--
+    Sujet de SVT 2024, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 1, document 5, page 3. Positions relevées sur la page rendue à 300 dpi.
+    « Chaine » sans accent circonflexe : tel quel. Le trait de l’acétyl CoA au cycle n’a pas de pointe sur la page.
+  -->
+  <rect x="4" y="6" width="492" height="552" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="144.9" y="34.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2 Acide lactique</text>
+  <text x="138.6" y="92.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">LDH</text>
+  <path d="M144.9 131.1L144.9 51.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M144.9 45.2L148.5 53.2L141.3 53.2z" fill="var(--figure-ink)"/>
+  <text x="156.5" y="152" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2 Acide pyruvique</text>
+  <text x="322.4" y="70.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Glycolyse</text>
+  <text x="295.2" y="116" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2ATP</text>
+  <text x="420.4" y="149.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Glucose</text>
+  <path d="M266.7 96.3q0 -8 8 -8H314.1q6 0 6 -7q0 7 6 7H364.9q8 0 8 8" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M368.2 146.7L278 146.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M272 146.7L280 143.1L280 150.3z" fill="var(--figure-ink)"/>
+  <path d="M363.6 146.7C328.8 146.7 304.4 146.2 304.4 127.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M304.4 121.8L308 129.8L300.8 129.8z" fill="var(--figure-ink)"/>
+  <path d="M363.6 146.7C334.6 147.9 320.1 152 314.9 168.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M313.1 174L312.1 165.3L319 167.5z" fill="var(--figure-ink)"/>
+  <text x="322.4" y="192.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2RH<tspan dy="3" font-size="9.6">2</tspan></text>
+  <path d="M144.9 176.9L144.9 229.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M144.9 235.5L141.3 227.5L148.5 227.5z" fill="var(--figure-ink)"/>
+  <path d="M144.9 181C143.2 203 137.4 212.3 107.4 212.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M101.4 212.3L109.4 208.7L109.4 215.9z" fill="var(--figure-ink)"/>
+  <path d="M144.9 181C146.7 206.5 160.6 221 205.6 221" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M211.6 221L203.6 224.6L203.6 217.4z" fill="var(--figure-ink)"/>
+  <text x="64.9" y="216.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2CO<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="242.4" y="226.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2RH<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="146.1" y="264.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2 Acétyl CoA</text>
+  <path d="M146.7 276.1L146.7 338.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M267.9 232C282.4 239 282.4 261 280.1 272.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M310.2 197.2C281.2 232 280.1 301.6 267.6 351.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M266.2 357.3L264.6 348.6L271.6 350.4z" fill="var(--figure-ink)"/>
+  <path d="M117.7 345.6A59.2 58.6 0 0 1 192.3 361.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M195.7 366.3L188.1 361.8L194 357.6z" fill="var(--figure-ink)"/>
+  <path d="M195.7 366.3A59.2 58.6 0 0 1 190.7 435.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M186.6 439.4L189.5 431.2L194.7 436.1z" fill="var(--figure-ink)"/>
+  <path d="M186.6 439.4A59.2 58.6 0 0 1 100.1 434.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M96.5 430.1L104.2 434.3L98.4 438.6z" fill="var(--figure-ink)"/>
+  <path d="M96.5 430.1A59.2 58.6 0 0 1 109.3 351" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M114.2 347.6L109.6 355.1L105.5 349.2z" fill="var(--figure-ink)"/>
+  <text x="143.2" y="389.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cycle de</text>
+  <text x="143.2" y="405.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Krebs</text>
+  <text x="178" y="338.7" fill="var(--figure-ink)" font-size="13" font-weight="600">CS</text>
+  <text x="81.7" y="371.2" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">MDH</text>
+  <text x="82.9" y="425.7" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">SDH</text>
+  <path d="M198.9 367.7C204.7 379.9 210.5 379.9 219.6 379.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M225.6 379.9L217.6 383.5L217.6 376.3z" fill="var(--figure-ink)"/>
+  <text x="258" y="385.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">12RH<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="255.7" y="435" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">12R</text>
+  <path d="M289.4 385.1C297.5 389.8 299.8 400.2 298.6 408.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M298.6 408.3C297.5 421.1 289.4 428 277.9 430" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M272 430.9L279.3 426.1L280.4 433.2z" fill="var(--figure-ink)"/>
+  <path d="M122.3 452.4C106.1 445.4 95.6 445.4 79.7 465.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M75.9 469.8L78.2 461.3L83.8 465.8z" fill="var(--figure-ink)"/>
+  <text x="45.8" y="487.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">4CO<tspan dy="3" font-size="9.6">2</tspan></text>
+  <path d="M175.7 447.8C156 453.6 152.5 458.2 152.5 474.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M152.5 480.2L148.9 472.2L156.1 472.2z" fill="var(--figure-ink)"/>
+  <text x="156.5" y="501.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2ATP</text>
+  <rect x="301" y="337.6" width="181" height="121.8" rx="6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="391.4" y="360.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Chaine</text>
+  <text x="391.4" y="386.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">respiratoire</text>
+  <text x="391.4" y="412.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">+</text>
+  <text x="391.4" y="438.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">ATP synthase</text>
+  <text x="357.8" y="294.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">½ O<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="440.2" y="294.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3">O</tspan></text>
+  <path d="M365.9 302.8C368.2 324.8 378.7 336.4 394.9 336.4C411.2 336.4 422.8 326 424.5 307.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M425.1 301.6L427.9 309.9L420.7 309.2z" fill="var(--figure-ink)"/>
+  <path d="M389.1 459.4C410 464 421.6 471 422 482.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M422.2 488.4L418.3 480.5L425.5 480.2z" fill="var(--figure-ink)"/>
+  <text x="433.2" y="512.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">34 ATP</text>
+  <text x="24.9" y="542.9" fill="var(--figure-ink)" font-size="13" font-weight="600">RH<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3"> : Transporteur d’hydrogène</tspan></text>
+  <text x="250" y="578" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 5</text>
+</svg>

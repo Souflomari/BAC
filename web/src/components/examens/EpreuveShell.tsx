@@ -247,6 +247,9 @@ function LiensChapitre({ exo }: { exo: RefChapitre }) {
           {lecons.length ? "Cours écrit" : frenchTypography(`Revoir la notion : ${exo.notionTitle}`)}
         </Link>
       )}
+      {!lecons.length && !exo.notionSlug && (
+        <span className="text-secondary">{frenchTypography(`${exo.notionTitle} : pas encore de leçon ici.`)}</span>
+      )}
     </span>
   );
 }

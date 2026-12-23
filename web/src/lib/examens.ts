@@ -34,7 +34,7 @@ export interface ExamExercice {
 export interface Epreuve {
   /** ex. "spc-2023-normale" — le segment d'URL. */
   id: string;
-  /** Le flux du sujet réel : "SPC" | "SM" | "SExp" | "SVT" (l'épreuve de SVT de la filière SVT). */
+  /** Le flux du sujet réel : "SPC" | "SM" | "SExp" | "SVT" (l'épreuve de SVT de la filière SVT) | "SVT-PC" (celle, distincte, de la filière Sciences Physiques). */
   filiere: string;
   /** La matière du produit : "pc" | "maths" | "svt". */
   matiere: string;
@@ -220,7 +220,7 @@ function sousOrdre(label?: string): [number, number] {
 }
 
 function matierePour(filiere: string): string {
-  if (filiere === "SVT") return "svt";
+  if (filiere.startsWith("SVT")) return "svt";
   return filiere === "SPC" ? "pc" : "maths";
 }
 
@@ -352,6 +352,14 @@ export function getEpreuve(id: string): Epreuve | null {
   return listEpreuves().find((e) => e.id === id) ?? null;
 }
 
+/**
+ * Les chapitres qu'une épreuve teste et que le site n'enseigne pas encore : une question y renvoie par
+ * `revoir: sans-lecon/<clé>`. Le bilan nomme alors le vrai chapitre, sans lien. Lu aussi par validate-content.
+ */
+export const CHAPITRES_SANS_LECON: Record<string, string> = {
+  "matieres-organiques": "Utilisation des matières organiques et inorganiques",
+};
+
 /** Libellés humains. */
 export function epreuveTitre(ep: Epreuve): string {
   const session = ep.session === "normale" ? "session normale" : "session de rattrapage";
@@ -361,6 +369,7 @@ export function epreuveTitre(ep: Epreuve): string {
 export function filiereLabel(f: string): string {
   if (f === "SPC") return "Physique-Chimie · Sciences Physiques";
   if (f === "SVT") return "SVT · Sciences de la Vie et de la Terre";
+  if (f === "SVT-PC") return "SVT · Sciences Physiques";
   if (f === "SM") return "Mathématiques · Sciences Maths";
   if (f === "SExp") return "Mathématiques · Sciences Expérimentales";
   return f;
