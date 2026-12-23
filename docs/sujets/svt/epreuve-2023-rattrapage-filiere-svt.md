@@ -26,7 +26,9 @@
 > **Lu avec incertitude :** les hauteurs des barres du document 2 et la barre des sprinters du document 3 (exercice 1), où aucune
 > valeur n'est imprimée. Tout le reste est imprimé et lisible.
 
-Statut: transcrit — à relire par un second lecteur.
+Statut: vérifié — second lecteur, 2026-12-23 : les deux PDF relus par un lecteur neuf, pages rendues en images ; énoncés, corrigés, points et
+coquilles comparés mot à mot, les dix schémas comparés un à un au sujet, calculs refaits. Ses constats ont été vérifiés puis corrigés ; il n'a
+pas relu après correction.
 
 ---
 
@@ -97,7 +99,7 @@ Source: https://www.alloschool.com/assets/documents/course-398/examen-national-s
 
 **IV.** Le document ci-contre représente un schéma d'une déformation tectonique accompagnant la formation des chaînes de montagnes.
 
-*Document du IV (sans titre) : deux couches plissées, une bosse à gauche, un creux à droite. Une accolade 1 embrasse la bosse, par-dessous ; la flèche 2 touche le sommet de la bosse ; la flèche 3 désigne le plan en tirets dressé le long du sommet ; la flèche 4 touche le côté incliné entre la bosse et le creux.*
+*Document du IV (sans titre) : trois couches plissées à motifs différents autour d'un cœur blanc, une bosse à gauche, un creux à droite. Une accolade 1 embrasse la bosse, par-dessous ; la flèche 2 touche le sommet de la bosse ; la flèche 3 désigne le plan en tirets dressé le long du sommet ; la flèche 4 touche le côté incliné entre la bosse et le creux.*
 
 **Recopiez** sur votre feuille de rédaction les numéros des éléments indiqués par des flèches et **attribuez** à chaque élément le nom qui lui correspond. **(1pt)**
 
@@ -143,7 +145,7 @@ Acceptez toute définition correcte
 
 3: Plan axial ; 4 : flanc **(4×0.25pt)**
 
-*(Mise en page : le II est un tableau de deux colonnes ; le III, deux tableaux voisins, réunis ici en un seul.)*
+*(Mise en page : le II est un tableau de deux colonnes ; le III, deux tableaux voisins, réunis ici en un seul. Le corrigé du II tient sur une ligne : « (1, b) ; (2, d) ; (3, b) ; (4, d) (4x0,5pt) ».)*
 
 ---
 
@@ -167,7 +169,7 @@ Afin d'adapter les séances d'entrainement pour des sprinters professionnels de 
 
 **Donnée 2 :** Des études ont permis de déterminer la contribution relative de la voie aérobie et des voies anaérobies dans la régénération de l'ATP selon les types de course menées chez des nageurs de niveau olympique. Le document 2 présente les résultats de ces études.
 
-*Document 2 (histogramme à deux barres par distance). Axe vertical : « Contribution relative dans la régénération de l'ATP en % », de 0 à 100. Axe horizontal : la distance de course en m. Barre noire : voie anaérobie ; barre blanche : voie aérobie. **Aucune valeur n'est imprimée sur les barres.** Hauteurs mesurées au pixel sur le scan, à un ou deux points près :*
+*Document 2 (histogramme à deux barres par distance). Axe vertical : « Contribution relative en % », de 0 à 100. Axe horizontal : la distance de course en m. Barre noire : voie anaérobie ; barre blanche : voie aérobie. **Aucune valeur n'est imprimée sur les barres.** Hauteurs mesurées au pixel sur le scan, à un ou deux points près :*
 
 | Distance (m) | 100 | 200 | 400 | 800 | 1500 |
 |---|:-:|:-:|:-:|:-:|:-:|
@@ -237,7 +239,7 @@ L'agammaglobulinémie ou maladie de Bruton est un déficit immunitaire qui se ma
 
 **Donnée 1 :** Le document 1 présente les résultats du suivi de la maturation des lymphocytes chez un individu sain (Figure a) et chez un autre individu atteint par l'agammaglobulinémie (Figure b).
 
-*Document 1, deux figures côte à côte. Figure a (individu sain) et figure b (individu atteint) : la même lignée de cellules jusqu'au lymphocyte pré-B. En a, l'enzyme BTK fonctionnelle permet le passage au lymphocyte B mature ; en b, l'enzyme BTK est non fonctionnelle et le passage est bloqué. Les libellés exacts sont dans le schéma redessiné.*
+*Document 1, deux figures l'une sous l'autre. Figure a : Cellule précurseur médullaire → Cellule pro-B → Cellule pré-B → (flèche « BTK fonctionnelle ») Lymphocyte B mature. Figure b : la même suite jusqu'à la Cellule pré-B, puis (flèche « BTK non fonctionnelle ») « Blocage de la maturation des lymphocyte B ».*
 
 **1.** En vous basant sur le document 1, **montrez** la relation protéine- caractère. **(0.75pt)**
 
@@ -245,7 +247,7 @@ L'agammaglobulinémie ou maladie de Bruton est un déficit immunitaire qui se ma
 
 *Document 2 (deux séquences, sens de lecture imprimé). Brin non transcrit de l'allèle normal, 28 nucléotides : `GAGTACATGGCCAATGGCTGCCTCCTGA`. Allèle muté, 27 nucléotides : `GAGTCATGGCCAATGGCTGCCTCCTGA`. Trois flèches numérotent l'allèle normal : 1423 sur le 1er nucléotide, 1434 sur le 12e, 1449 sur le 27e.*
 
-*Document 3 : le tableau du code génétique, 64 codons, identique à celui de 2024 normale (« Ac.glu », « Ac.asp », codons non-sens UAA, UAG, UGA).*
+*Document 3 : le tableau du code génétique, 64 codons, identique à celui de 2024 normale (« Ac.glu », « Ac.asp », « STOP » pour UAA, UAG et UGA).*
 
 **2. a.** A partir des documents 2 et 3, **donnez** les séquences d'ARNm et des acides aminés qui correspondent au fragment de l'allèle normal et au fragment de l'allèle muté. **(1pt)**
 
@@ -320,7 +322,7 @@ Mutation au niveau de l'ADN par délétion du nucléotide (A), de la position 14
 
 **Calcul de la probabilité pour que le fœtus IV₂ soit atteint par la maladie :**
 
-| Parents : | III₃ ♂ | III₄ ♀ |
+| Parents : | III₃ ♂ | x III₄ ♀ |
 |---|:-:|:-:|
 | Phénotypes : | [B] | [B] |
 | Génotypes : **(0.25pt)** | XBY | XBXb |
@@ -413,7 +415,7 @@ Un éleveur de lapins désire produire une génération de lapins tachetés à p
 
 **Interprétation des résultats de la génération F₂ issue du croisement entre les individus de la génération F₁ :**
 
-| **Parents :** | ♂ F₁ | ♀ F₁ |
+| **Parents :** | ♂ F₁ | × ♀ F₁ |
 |---|:-:|:-:|
 | Phénotype : | [GB, L] | [GB, L] |
 | Genotype: **(0.25pt)** | G//B L//ℓ | G//B L//ℓ |
@@ -445,15 +447,16 @@ Ce croisement va nous donner 100% [GB,L] **(0,25pt)**
 
 **Justification (**Interprétation chromosomique du croisement**)** **(0,25pt)**
 
-G//G L//L x B//B L//L
-
-100% G/ L/ et 100% B/ L/
+| G//G L//L | x | B//B L//L |
+|:-:|:-:|:-:|
+| ↓ | | ↓ |
+| 100% G/ L/ | | 100% B/ L/ |
 
 → G//B L//L
 
 100% [GB, L]
 
-*(Tel quel : « des résultats de deux croisements suivants », « Justifier » ; corrigé : « responsable à la couleur blanche », « Genotype », « Gametes », ℓ et l droit mêlés.)*
+*(Tel quel : « des résultats de deux croisements suivants », « Justifier » ; corrigé : « responsable à la couleur blanche », « Genotype », « Gametes », ℓ et l droit mêlés. Parents, gamètes et schéma fléché de la question 4 mis en tableaux.)*
 
 ---
 
@@ -470,7 +473,7 @@ L'expérience est réalisée en trois étapes :
 
 **- Etape 1 :** Gustav Nossal a injecté des bactéries des deux souches A et B à des rats. Après quelques jours il a prélevé des plasmocytes dans les ganglions lymphatiques proches du point d'injection. (Figure b du document 1).
 
-*Document 1. Figure a : schéma d'une salmonelle et de ses flagelles. Figure b : injection des souches A et B à l'animal, puis prélèvement de plasmocytes dans un ganglion lymphatique. Illustrations refaites à notre main.*
+*Document 1. Figures a et b, côte à côte sur le sujet, l'une sous l'autre dans notre dessin. Figure a : une bactérie et ses prolongements, « Salmonelle », « Flagelles ». Figure b : « Injection des salmonelles », « Après quelques jours », « Prélèvement des plasmocytes », avec une seringue et un rat. Illustrations refaites à notre main.*
 
 **- Etape 2 :** Il a ensuite préparé quatre micropuits, contenant chacun un milieu de culture approprié à la survie des bactéries et des cellules immunitaires puis il a placé dans chacun des quatre micropuits un seul plasmocyte auquel il a ajouté cinq à six bactéries de la souche A. La figure a du document 2 présente les résultats obtenus après une heure.
 
@@ -496,7 +499,7 @@ Des lymphocytes de type T₄ sont prélevés du sang d'un individu sain et activ
 
 Le document 3 représente les conditions et les résultats de cette expérience.
 
-*Document 3. Cultures de lymphocytes T et de lymphocytes B, sans puis avec le surnageant des T₄ activés par la PHA : absence de prolifération sans surnageant, prolifération avec.*
+*Document 3. Cultures de lymphocytes T et de lymphocytes B, sans puis avec le surnageant des T₄ activés par la PHA : « Pas de prolifération cellulaire » sans surnageant, « Prolifération cellulaire » avec.*
 
 **3. Décrivez** les résultats présentés sur le document 3 puis **déduisez** l'autre caractéristique de la réponse immunitaire mise en évidence par l'expérience de Morgan et Ruscetti. **(1pt)**
 

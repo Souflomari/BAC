@@ -434,7 +434,7 @@ entries:
         2023 session de rattrapage, filière SVT, code RS 32F, pages 5 et 6 sur 6
         (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-sujet.pdf) ;
         corrigé RR 32F, page 4 sur 4 (même adresse, « corrige »). Barème : 0,5 + 0,5 + 1 + 1 = 3. Documents redessinés ;
-        bactérie, animal et seringue à notre main. Coquilles gardées : « document1 », « prélevé puis ajouter »,
+        bactérie, animal et seringue à notre main ; les figures a et b du document 1, côte à côte sur le sujet, sont l'une sous l'autre. Coquilles gardées : « document1 », « prélevé puis ajouter »,
         « Expliquer » ; dans le corrigé, « il y'a », « surnagent », « secrétées ».
     intro: |-
       Dans le cadre de l'étude de certains aspects cellulaires et moléculaires de la réponse immunitaire, on propose l'exploitation des expériences historiques suivantes :
@@ -519,7 +519,9 @@ entries:
 
           **Pour justifier,** reprends l'énoncé : chaque souche a, sur ses flagelles, des antigènes qui lui sont propres.
 
-          **Le piège :** croire que les anticorps sont épuisés, ou qu'il faut attendre encore. Le sujet veut un seul mot, **spécificité**, avec sa preuve : A est arrêtée, B ne l'est pas.
+          **Le piège :** croire que les anticorps sont épuisés, ou qu'il faut attendre encore. B nage toujours parce que ces anticorps ne la **reconnaissent** pas.
+
+          **L'oubli fréquent :** la description. Le mot « spécificité » ne suffit pas : décrire les résultats vaut la moitié des points.
       - id: "3"
         stem: |-
           **II. Expérience historique de Morgan et Ruscetti (1975) :**
@@ -545,7 +547,7 @@ entries:
         reasoning: |-
           **Un mot à connaître.** Le **surnageant** est le liquide au-dessus des cellules. Il ne contient pas les cellules, mais ce qu'elles ont libéré.
 
-          **Décrire.** Une seule chose change entre les cultures : le surnageant.
+          **Décrire.** Compare les deux cultures de T entre elles, puis les deux cultures de B. Chaque fois, une seule chose change : le surnageant.
 
           | | Sans surnageant | Avec surnageant |
           |---|:-:|:-:|

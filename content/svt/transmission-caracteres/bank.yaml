@@ -482,13 +482,14 @@ entries:
         (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-sujet.pdf) ;
         corrigé RR 32F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 0,75 + 0,75 + 1,25 + 0,5 = 3,25. Tournures
         gardées : « des résultats de deux croisements suivants », « Justifier » ; dans le corrigé, « responsable à la couleur
-        blanche », « Genotype », « Gametes ». Le corrigé mêle ℓ et l droit pour le même allèle : gardé.
+        blanche », « Genotype », « Gametes ». Le corrigé mêle ℓ et l droit pour le même allèle : gardé. Ses
+        parents, ses gamètes et le schéma fléché de la question 4 sont mis en tableaux.
     intro: |-
       Dans le cadre de l'étude de la transmission des caractères héréditaires chez les lapins, on propose l'étude des résultats de deux croisements suivants :
 
       **1ᵉʳ croisement :** Réalisé entre un lapin gris et à poils longs avec une lapine blanche et à poils courts. Ce croisement donne une première génération F₁ composée de lapereaux tachetés et à poils longs.
     note_maison: |-
-      **Question 4 :** le corrigé donne un croisement, [G, L] x [B, L] de races pures. Deux autres croisements d'individus de F₂ donnent aussi 100 % de lapins tachetés à poils longs : [G, L] de race pure x [B, ℓ], et [G, ℓ] x [B, L] de race pure. Une réponse bien justifiée par son échiquier est juste.
+      **Question 4 :** le corrigé donne un croisement, [G, L] x [B, L] de races pures. D'autres croisements d'individus de F₂ donnent aussi 100 % de lapins tachetés à poils longs. Il suffit de croiser un gris et un blanc, dont **l'un au moins** est L//L : par exemple [G, L] de race pure x [B, ℓ], ou [G, ℓ] x [B, L] de race pure. Une réponse bien justifiée par son échiquier est juste.
     questions:
       - id: "1"
         revoir: pilote/heredite-sexe
@@ -560,7 +561,7 @@ entries:
         corrige_officiel: |-
           **Interprétation des résultats de la génération F₂ issue du croisement entre les individus de la génération F₁ :**
 
-          | **Parents :** | ♂ F₁ | ♀ F₁ |
+          | **Parents :** | ♂ F₁ | × ♀ F₁ |
           |---|:-:|:-:|
           | Phénotype : | [GB, L] | [GB, L] |
           | Genotype: **(0.25pt)** | G//B L//ℓ | G//B L//ℓ |
@@ -619,9 +620,10 @@ entries:
 
           **Justification (**Interprétation chromosomique du croisement**)** **(0,25pt)**
 
-          G//G L//L x B//B L//L
-
-          100% G/ L/ et 100% B/ L/
+          | G//G L//L | x | B//B L//L |
+          |:-:|:-:|:-:|
+          | ↓ | | ↓ |
+          | 100% G/ L/ | | 100% B/ L/ |
 
           → G//B L//L
 
@@ -639,6 +641,6 @@ entries:
 
           On obtient **100 %** de lapins tachetés à poils longs.
 
-          **Attention au mot « races pures ».** En F₂, un lapin [G, L] peut être L//L ou L//ℓ. On ne le voit pas à l'œil. Il faut préciser que les parents choisis sont **L//L**.
+          **Attention au mot « races pures ».** En F₂, un lapin [G, L] peut être L//L ou L//ℓ. On ne le voit pas à l'œil. Précise donc le génotype des parents : ici, les deux sont **L//L**. Un seul parent L//L suffirait. Mais deux parents L//ℓ donneraient ¼ de poils courts.
 
           **Le piège :** croiser deux lapins tachetés, parce qu'on veut des tachetés. G//B × G//B n'en donne que la moitié. Un tacheté n'est jamais de race pure.

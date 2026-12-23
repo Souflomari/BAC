@@ -958,7 +958,7 @@ entries:
           - La réserve : l'ATP déjà présent dans le muscle au repos. Il contient 5,1 à 7,5 kJ.
           - La dépense : une course de 100 m demande 132 kJ.
 
-          **Compare avec un calcul.** Prends la plus grande réserve : 132 ÷ 7,5 ≈ 18. La course demande au moins **18 fois** plus d'énergie que la réserve.
+          **Compare avec un calcul.** Prends la plus grande réserve : 132 ÷ 7,5 = 17,6. Même dans ce cas, la course demande **presque 18 fois** l'énergie de la réserve.
 
           **Déduis.** La réserve serait vide dès les premiers mètres. Pourtant, le coureur finit la course. Le muscle **refabrique** donc de l'ATP pendant l'effort.
 
@@ -976,15 +976,15 @@ entries:
 
           Plus la distance de la course augmente plus la contribution de la voie aérobie augmente et celle des voies anaérobies diminue.
         reasoning: |-
-          Suis une couleur à la fois, de gauche à droite.
+          Suis une seule sorte de barres à la fois, de gauche à droite.
 
-          | Distance | Voie anaérobie (noir) | Voie aérobie (blanc) |
+          | Distance | Voie anaérobie (barres pleines) | Voie aérobie (barres vides) |
           |---|:-:|:-:|
           | 100 m | ≈ 88 % | ≈ 11 % |
           | 400 m | ≈ 41 % | ≈ 58 % |
           | 1500 m | ≈ 10 % | ≈ 89 % |
 
-          Les barres noires baissent, les barres blanches montent. Écris la relation avec « plus… plus… » : **plus** la distance est grande, **plus** la voie aérobie compte, et **moins** les voies anaérobies comptent.
+          Les barres pleines baissent, les barres vides montent. Écris la relation avec « plus… plus… » : **plus** la distance est grande, **plus** la voie aérobie compte, et **moins** les voies anaérobies comptent.
 
           La voie **aérobie** utilise le dioxygène. Les voies **anaérobies** n'en ont pas besoin.
 
@@ -1043,7 +1043,7 @@ entries:
 
           Cette fibre respire donc peu.
 
-          **2. Le sprinter.** Ses muscles ont surtout des fibres de type II (figure a). Son ATP vient donc surtout des voies **anaérobies**. Le document 2 dit la même chose : sur 100 m, elles fournissent près de 90 % de l'ATP.
+          **2. Le sprinter.** Ses muscles ont surtout des fibres de type II (figure a). Son ATP vient donc surtout des voies **anaérobies**. Le document 2 va dans le même sens. Il porte sur des nageurs, mais il montre la même règle : plus l'épreuve est courte, plus ces voies comptent (près de 90 % sur 100 m).
 
           **Pourquoi est-ce adapté ?** Ces voies refabriquent l'ATP très **vite**. C'est ce qu'il faut pour un effort bref et puissant.
 

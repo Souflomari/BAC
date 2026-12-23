@@ -584,7 +584,7 @@ entries:
     note_maison: |-
       **Question II :** le texte annonce le « document 5 ». L'arbre généalogique est le document 4 : l'épreuve n'a pas de document 5.
 
-      **Question 5 :** 1/350000 = 0,00000286. Le corrigé coupe après le sixième chiffre et écrit 0.000002. L'arrondi correct est 0,000003. On obtient alors p = 0,999997 et 2pq = 0,000006, au lieu de 0.999998 et 0,000004. La méthode est la même : c'est elle qu'il faut montrer.
+      **Question 5 :** 1/350000 ≈ 0,00000286. Le corrigé coupe après le sixième chiffre et écrit 0.000002. L'arrondi correct est 0,000003. On obtient alors p = 0,999997 et 2pq = 0,000006, au lieu de 0.999998 et 0,000004. La méthode est la même : c'est elle qu'il faut montrer.
     questions:
       - id: "1"
         revoir: pilote/expression-genetique
@@ -713,7 +713,7 @@ entries:
         corrige_officiel: |-
           **Calcul de la probabilité pour que le fœtus IV₂ soit atteint par la maladie :**
 
-          | Parents : | III₃ ♂ | III₄ ♀ |
+          | Parents : | III₃ ♂ | x III₄ ♀ |
           |---|:-:|:-:|
           | Phénotypes : | [B] | [B] |
           | Génotypes : **(0.25pt)** | XBY | XBXb |
@@ -735,7 +735,7 @@ entries:
           - **III₃** est un homme sain. Il n'a qu'un X, et il porte B : $X^{B}Y$.
           - **III₄** est saine : elle a au moins un B. Son père II₅ est malade, $X^{b}Y$. Il donne son seul X à toutes ses filles. Elle est donc $X^{B}X^{b}$ : saine, mais **porteuse**. Son fils malade IV₁ le confirme.
 
-          **Les gamètes.** Le père donne X^B ou Y. La mère donne X^B ou X^b. Chaque fois, une chance sur deux.
+          **Les gamètes.** Le père donne $X^{B}$ ou $Y$. La mère donne $X^{B}$ ou $X^{b}$. Chaque fois, une chance sur deux.
 
           **L'échiquier.** Quatre cases, de probabilité ½ × ½ = ¼. Une seule est malade : $X^{b}Y$, un garçon.
 
@@ -765,7 +765,7 @@ entries:
 
           Ici, comme dans le corrigé, on prend 1/350000 comme fréquence des hommes malades.
 
-          - Allèle de la maladie : q = 1/350000 = 0,00000286, soit **0,000003** avec six chiffres après la virgule.
+          - Allèle de la maladie : q = 1/350000 ≈ 0,00000286, soit **0,000003** avec six chiffres après la virgule. C'est le NB imprimé après la question b qui le demande ; il vaut aussi ici.
           - Allèle normal : p + q = 1, donc p = 1 − q = **0,999997**.
 
           Le corrigé écrit 0.000002 et 0.999998, car il coupe le nombre au lieu de l'arrondir. Le chiffre suivant est 8 : on arrondit vers le haut. Montre ta division, et le correcteur verra d'où vient ton résultat.

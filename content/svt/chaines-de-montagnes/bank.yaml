@@ -130,7 +130,8 @@ entries:
         corrigé RR 32F, page 1 sur 4 (même adresse, « corrige »). Le sujet imprime « Restitution des connaissances
         (5 points) », sans « Partie I ». Barème : I 1 (0,5 x 2) + II 2 (0,5 x 4) + III 1 (0,25 x 4) + IV 1 (0,25 x 4) = 5.
         Les deux définitions du I, imprimées sur une ligne, et le tableau de deux colonnes du II sont servis un par un ;
-        les deux tableaux voisins du III sont réunis en un seul. Schéma du IV redessiné.
+        les deux tableaux voisins du III sont réunis en un seul. Le corrigé du II tient sur une ligne, « (1, b) ; (2, d) ; (3, b) ;
+        (4, d) (4x0,5pt) » : chaque couple est servi avec sa question. Schéma du IV redessiné.
     questions:
       - id: I-a
         points: 0.5
