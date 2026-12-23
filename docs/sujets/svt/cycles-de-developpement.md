@@ -5,10 +5,11 @@
 > chromosomiques. », capacités 1.1.3 et 1.1.5 (cadre 2025, p. 5).
 >
 > **Mode de lecture.** Chaque PDF a été téléchargé le 2026-12-23, rendu entre 220 et 300 dpi, et lu **sur
-> l'image** ; les schémas ont été agrandis. La couche texte, quand elle existe (2022 rattrapage, corrigé 2025),
-> n'a servi qu'à recouper. Quand les deux diffèrent, l'image fait foi.
-> **Second lecteur** passé le 2026-12-23 sur les quatre premiers exercices et leurs corrigés (voir la ligne
-> `Statut` de chaque bloc) ; les deux derniers (2018 normale, 2023 rattrapage) attendent encore le leur.
+> l'image** ; les schémas ont été agrandis. La couche texte, quand elle existe (2018, 2022, 2023, corrigé 2025),
+> n'a servi qu'à recouper. Quand les deux diffèrent, l'image fait foi, sauf pour les
+> légendes de 2018 normale, que l'image cache.
+> **Second lecteur** passé le 2026-12-23 sur les six exercices et leurs corrigés (voir la ligne `Statut` de chaque
+> bloc) ; pour 2018 normale, les légendes masquées par l'image ont été relues par une seconde méthode.
 >
 > **Portée.** Dans ces sujets, le cycle est une partie d'un exercice plus long ; le reste (croisements) porte sur
 > une autre notion. Seule la partie « cycle » est transcrite, en entier ; ce qui est laissé de côté est nommé.
@@ -281,7 +282,7 @@ Statut: vérifié — second lecteur, 2026-12-23 : corrigé re-téléchargé ind
 
 ## 2018 — session normale — Exercice 1, partie I *(SM-A)* : *Venturia inaequalis*, champignon de la tavelure — cycle HAPLOPHASIQUE
 Source: https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2018-normale-sujet.pdf, page 2 sur 5
-Statut: transcrit, à vérifier par un second lecteur — transcrit le 2026-12-23 ; p. 1 et 2 lues sur l'image à 200 dpi, couche texte native comparée. **Une réserve sur le document** : dans le fichier, l'image du dessin est opaque et posée par-dessus ses légendes ; à l'affichage, seules « Rencontre de filaments mycéliens mâle et femelle » et « Feuilles infectées sur un sol humide » se lisent en entier. Les autres légendes et leurs traits de rappel existent sous l'image : ils ont été relevés en rendant la page à 300 dpi sans l'image, puis en superposant les deux rendus. La copie de moutamadris.ma a le même défaut.
+Statut: vérifié — second lecteur, 2026-12-23 : source re-téléchargée indépendamment (empreinte SHA-256 identique) ; p. 1 et 2 lues sur l'image à 200 dpi, couche texte comparée mot à mot : énoncé, texte du document, questions, points (1 + 1 = 2), en-tête : conformes. **Le document a un défaut** : dans le fichier, l'image du dessin est opaque et posée par-dessus ses légendes ; à l'affichage, seules « Rencontre de filaments mycéliens mâle et femelle » et « Feuilles infectées sur un sol humide » se lisent en entier. La page a été rendue à 300 dpi après avoir rendu transparent le blanc de cette image, sans rien déplacer : toutes les légendes et leurs traits de rappel apparaissent alors à leur place, et le sens des flèches est lisible ; texte, place et ordre des étapes : conformes. « Fécondation » et « Méiose » n'ont pas de trait de rappel : leur place est sûre, leur rattachement à une flèche se lit à la seule proximité. **Précisé** : la place de « Fécondation », le tube entre l'anthéridie et l'ascogone, la rangée de cellules de « Multiplication du champignon ».
 
 - Filière / épreuve : شعبة العلوم الرياضية : مسلك العلوم الرياضية (أ) – خيار فرنسية — SVT, durée 2 (sans unité), coefficient 3 [OFF-sujet, en-tête p. 1]
 - Session : الدورة العادية 2018 — المسالك الدولية – خيار فرنسية
@@ -305,12 +306,12 @@ Pour mettre en évidence le rôle de la méiose et de la fécondation dans le ma
 *Dessin de droite (noir, blanc et gris) :* boucle fermée lue **dans le sens des aiguilles d'une montre**. Aucune mention de n ni de 2n ; « **Fécondation** » et « **Méiose** » sont écrits, en gras.
 - **En bas à droite**, « Feuilles infectées sur un sol humide » : le sol jonché de feuilles, au pied du pommier. Flèche vers la gauche.
 - **En bas à gauche**, « Rencontre de filaments mycéliens mâle et femelle » : coupe d'une feuille ; dans un disque gris, deux filaments sombres se rejoignent. Du disque part une flèche vers le haut.
-- **À gauche**, l'agrandissement : sur un filament gris, un renflement clair et ponctué, « Anthéridie », accolé à un corps rond bordé de petites cellules, porté par un autre filament, « Ascogone ». À gauche de ce dessin : « **Fécondation** ». Flèche vers le haut.
+- **À gauche**, l'agrandissement : sur un filament gris, un renflement clair et ponctué, « Anthéridie », relié par un court tube à un corps rond, ponctué lui aussi et bordé de petites cellules, porté par un autre filament, « Ascogone ». À gauche de ce dessin, sous « Anthéridie », à la hauteur de la pointe de la flèche venue du disque : « **Fécondation** », sans trait de rappel. Flèche vers le haut.
 - Coupe de feuille avec une cavité ronde et fermée, presque vide, portant au fond quelques petits éléments clairs : « Asque immature ».
-- Flèche vers le haut, avec « **Méiose** » écrit juste à sa droite.
+- Flèche vers le haut, avec « **Méiose** » écrit juste à sa droite, sans trait de rappel : la méiose est donc placée entre « Asque immature » et « Asque mûr ».
 - Coupe de feuille avec une cavité ouverte vers le haut, remplie d'asques dressés. Flèche vers le haut, vers un asque isolé et agrandi, contenant une file d'ascospores. « Asque mûr » a deux traits de rappel : l'un vers un asque de la cavité, l'autre vers l'asque isolé.
 - **En haut**, flèche vers la droite : « Ascospores », trois spores dessinées, chacune faite de **deux cellules** accolées. Flèche vers la droite : un rameau fleuri de pommier, « Infection de jeunes feuilles ».
-- **À droite**, flèche vers le bas : une ascospore posée sur une rangée de cellules, prolongée par un « Tube germinatif » ; « Cuticule » désigne la surface des cellules. Flèche vers le bas : « Multiplication du champignon », un amas bombé de petites cellules sur la même rangée.
+- **À droite**, flèche vers le bas : une ascospore posée sur une rangée de cellules, prolongée par un « Tube germinatif » ; « Cuticule » désigne la surface des cellules. Flèche vers le bas : « Multiplication du champignon », un amas bombé de petites cellules sur une rangée semblable.
 - Flèche courbe vers le bas : « Pommier », un arbre portant feuilles et fruits. Flèche courbe, à droite de l'arbre, vers les feuilles tombées. La boucle est fermée.
 
 1- En vous basant sur vos connaissances et en exploitant le document ci-dessus, **donnez** en justifiant votre réponse la formule chromosomique de la cellule œuf et des ascospores. **(1pt)**
@@ -318,7 +319,7 @@ Pour mettre en évidence le rôle de la méiose et de la fécondation dans le ma
 2- **Réalisez** le cycle chromosomique du *Venturia inaequalis*, et **déterminez** son type. **(1 pt)**
 
 ### Corrigé officiel — 2018 normale, Exercice 1, partie I (NR36F, p. 1 et 2 sur 4)
-Statut: transcrit, à vérifier par un second lecteur — transcrit le 2026-12-23 ; p. 1 et 2 lues sur l'image à 200 dpi, figure agrandie à 500 dpi, couche texte comparée ; même défaut que le sujet : l'image du cercle masque en partie « Gamète femelle », « Fécondation » et « Nouveau champignon », et entièrement « Œuf fécondée », lus dans la couche texte avec leur position
+Statut: vérifié — second lecteur, 2026-12-23 : corrigé re-téléchargé indépendamment (empreinte SHA-256 identique) ; p. 1 et 2 lues sur l'image à 200 dpi, figure agrandie à 500 dpi et symboles à 1500 dpi, couche texte comparée : textes, sic « 0..5 pt » et « a subit », points (0,5 + 0,5 ; 0.75 + 0.25), traits simple et double, barre de la fécondation, deux barres de la méiose, légende des traits : conformes. Même défaut que le sujet : l'image du cercle masque en partie « Gamète femelle », « Fécondation » et « Nouveau champignon », et entièrement « Œuf fécondée » ; relus à leur place en rendant transparent le blanc de l'image. **Précisé** : le départ de la courbe du gamète mâle, le tracé des quatre branches de la méiose, le point d'où repart le trait simple.
 
 **Question I-1 — Barème : 1 pt**
 - Cellule œuf (Zygote) :2n chromosomes : fusion des noyaux d'une cellule de l'anthéridie et d'une cellule de l'ascogone. ……… (0..5 pt)
@@ -331,10 +332,10 @@ Statut: transcrit, à vérifier par un second lecteur — transcrit le 2026-12-2
 
 *Schéma du corrigé :* un cercle. Légende en bas à gauche : trait simple « Haplophase », trait double « Diplophase ».
 - **Presque tout le cercle est en trait simple.** Seul un court segment, à droite, est en **trait double** : il va du zygote à la méiose.
-- **À droite**, une barre horizontale, « **Fécondation** », où arrivent deux traits simples : le cercle lui-même, qui porte un peu avant, en haut à droite, un point « Gamète femelle » ; et une courte courbe venue de l'extérieur, terminée par un point « Gamète mâle ».
+- **À droite**, une barre horizontale, « **Fécondation** », où arrivent deux traits simples : le cercle lui-même, qui porte un peu avant, en haut à droite, un point « Gamète femelle » ; et une courte courbe venue de l'extérieur, qui part d'un point « Gamète mâle ».
 - Juste sous la barre, un gros point noir, le zygote ; sa légende, « Œuf fécondée » (sic), est placée à sa gauche, à l'intérieur du cercle, et n'est pas visible à l'affichage.
-- Dessous, au bout du trait double, deux barres courtes parallèles, un peu inclinées, « **Méiose** » ; il en sort quatre branches terminées par quatre points noirs, « Spores ».
-- Du premier de ces points repart le trait simple, par le bas ; **à gauche**, un gros point, « Nouveau champignon ».
+- Dessous, au bout du trait double, deux barres courtes parallèles, un peu inclinées, « **Méiose** » ; il en sort deux branches qui se dédoublent, soit quatre, terminées par quatre points noirs serrés, « Spores ».
+- Du point le plus à gauche repart le trait simple, par le bas ; **à gauche**, un gros point, « Nouveau champignon ».
 - Aucune pointe de flèche ; lecture dans le sens des aiguilles d'une montre.
 
 - Cycle chromosomique haplophasique ……… (0.25pt)
@@ -345,7 +346,7 @@ Statut: transcrit, à vérifier par un second lecteur — transcrit le 2026-12-2
 
 ## 2023 — session rattrapage — Exercice 1, Donnée 1 *(SM-A)* : l'escargot *Helix pomatia* — cycle DIPLOPHASIQUE
 Source: https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf, page 2 sur 5
-Statut: transcrit, à vérifier par un second lecteur — transcrit le 2026-12-23 ; p. 1 et 2 lues sur l'image à 200 dpi, documents 1 et 2 agrandis à 400 et 300 dpi, couche texte native comparée
+Statut: vérifié — second lecteur, 2026-12-23 : source re-téléchargée indépendamment (empreinte SHA-256 identique) ; p. 1 et 2 lues sur l'image à 200 dpi, document 1 agrandi à 400 dpi et document 2 à 300 dpi, couche texte comparée mot à mot : énoncé, questions, points (1 + 1 = 2), en-tête, place des six légendes du document 1, ordre b₁, b₃, b₂, sens de toutes les flèches du document 2 et croisement a₃ / b₃ : conformes. **Précisé** : la place du groupe de cellules légendé « a₁ » et « a₂ ».
 
 - Filière / épreuve : شعبة العلوم الرياضية مسلك العلوم الرياضية (أ) (خيار فرنسية) — SVT, durée 2h, coefficient 3 [OFF-sujet, en-tête p. 1]
 - Session : الدورة الاستدراكية 2023 — المسالك الدولية
@@ -364,7 +365,7 @@ Chaque cellule (a₁) subit deux divisions successives pour donner quatre cellul
 Le document 2 représente le cycle de développement de l'escargot *Helix pomatia*.
 
 *Document 1 (dessin au trait, noir et gris, cadre plus large que haut, étiquette « Document 1 » en bas à droite) :* un tubule coupé, de contour irrégulier, allongé. Contre la paroi, une bordure de cellules de tailles très différentes ; au centre, des groupes de cellules et des cellules à long flagelle. Six légendes, avec traits de rappel, **aucune flèche** :
-- **à gauche** : « a₁ », une cellule d'un groupe vers le centre ; « a₂ », une cellule plus petite, au bord du même groupe ; « a₃ », un faisceau de têtes noires et pointues à longs flagelles parallèles, dont les têtes sont tournées vers la paroi du bas ;
+- **à gauche** : « a₁ », une cellule au bord d'un groupe détaché de la paroi, dans la moitié gauche du tubule ; « a₂ », une cellule plus petite, au bord opposé du même groupe ; « a₃ », un faisceau de têtes noires et pointues à longs flagelles parallèles, dont les têtes sont tournées vers la paroi du bas ;
 - **à droite** : « b₁ », une petite cellule contre la paroi ; « b₃ », juste à côté, une très grande cellule triangulaire à gros noyau ; « b₂ », contre la paroi du bas, une cellule ronde de taille moyenne à gros noyau. De haut en bas, les légendes sont dans l'ordre b₁, b₃, b₂.
 
 *Document 2 (dessin en couleurs, cadre presque carré, étiquette « Document 2 » en bas à droite) :* un axe central qui se lit **de haut en bas**, et **deux retours symétriques**, un par partenaire. Aucune mention de n, 2n, méiose ou fécondation.
@@ -379,7 +380,7 @@ Le document 2 représente le cycle de développement de l'escargot *Helix pomati
 2. **Réalisez** le cycle chromosomique de cette espèce et **déduisez** son type. **(1 pt)**
 
 ### Corrigé officiel — 2023 rattrapage, Exercice 1, questions 1 et 2 (RR 36F, p. 1 sur 4)
-Statut: transcrit, à vérifier par un second lecteur — transcrit le 2026-12-23 ; p. 1 lue sur l'image à 200 dpi, tableau à 300 dpi, figure à 500 dpi, couche texte comparée
+Statut: vérifié — second lecteur, 2026-12-23 : corrigé re-téléchargé indépendamment (empreinte SHA-256 identique) ; p. 1 lue sur l'image à 200 dpi, figure agrandie à 600 dpi et symboles de la méiose à 1200 dpi, couche texte comparée : tableau, sic « qui augmente la taille », points (0.25 x 4 ; 0.75 + 0.25), traits simple et double, deux symboles de méiose à deux barres, une barre de fécondation, légendes : conformes. **Précisé** : le tracé des quatre branches.
 
 **Question 1 — Barème : 1 pt** — « **0.25 pt x4** »
 
@@ -398,7 +399,7 @@ Cycle chromosomique de l'escargot « *Helix pomatia* »: ……… (0.75 pt)
 
 *Schéma du corrigé :* un cercle. Légende à gauche : trait simple « Phase haploïde », trait double « Phase diploïde ».
 - **Presque tout le cercle est en trait double** : il part du zygote, à droite, passe par le bas, la gauche et le haut, et s'arrête en haut à droite.
-- **En haut à droite, deux symboles de méiose** : l'un au bout du cercle, l'autre, plus à l'extérieur, au bout d'un court arc en trait double, qui représente le second parent (déduit). Chacun : deux barres courtes parallèles, d'où sort un éventail de quatre branches terminées par des points. Le mot « **Méiose** » n'est écrit qu'une fois, près du symbole extérieur ; « Gamètes » est écrit deux fois, une par éventail, sans dire lesquels sont mâles ou femelles.
+- **En haut à droite, deux symboles de méiose** : l'un au bout du cercle, l'autre, plus à l'extérieur, au bout d'un court arc en trait double, qui représente le second parent (déduit). Chacun : deux barres courtes parallèles, d'où sort un éventail : deux branches qui se dédoublent, soit quatre, terminées par des points. Le mot « **Méiose** » n'est écrit qu'une fois, près du symbole extérieur ; « Gamètes » est écrit deux fois, une par éventail, sans dire lesquels sont mâles ou femelles.
 - De chaque éventail, **un seul** des quatre points est prolongé par un trait simple et fin ; les deux traits descendent et convergent **à droite** sur une barre horizontale, « **Fécondation** ».
 - Juste sous la barre, un petit cercle blanc, « Zygote », d'où repart le trait double.
 - Aucune pointe de flèche ; lecture dans le sens des aiguilles d'une montre. Ni « 2n = 54 » ni « n = 27 » ne figurent sur le schéma.
