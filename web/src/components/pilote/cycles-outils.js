@@ -110,7 +110,9 @@ export function traceRoue(o, C = PAL_SCENE) {
   s += trait(arc(P, 0, 1), C.dim, w * 0.7, 1 - t * (gest >= 5 ? 1 : 0.55 + 0.45 * g(3)));
   const fin = sm + e2, retour = u(34);   // la branche qui se prolonge revient sur le cercle
   const D = (x) => { const v = clamp((x - fin) / retour, 0, 1); return 9 * k * sym * (1 - v * v * (3 - 2 * v)); };
-  const deux = (a, b, d, op) => trait(arc(P, a, b, d - ec), C.ink, w, op) + trait(arc(P, a, b, d + ec), C.ink, w, op);
+  const dec = (d, e) => (typeof d === "function" ? (x) => d(x) + e : d + e);
+  const deux = (a, b, d, op) => trait(arc(P, a, b, dec(d, -ec)), C.ink, w, op) + trait(arc(P, a, b, dec(d, ec)), C.ink, w, op), un = (a, b, d, op) => trait(arc(P, a, b, d), C.ink, w, op);
+  const [tn, t2n] = inverse ? [deux, un] : [un, deux];   // le trait de n, le trait de 2n
   if (t > 0) {
     // le trait double, du zygote à la méiose
     const a = lerp(0, z + u(10), fec), bm = Math.max(a, sm - u(4) * sym), b = lerp(a, bm, g(2));
@@ -137,10 +139,10 @@ export function traceRoue(o, C = PAL_SCENE) {
     const cf = rouge === "fecondation" ? C.a : C.ink, op = fec * g(0), bout = 32 * k;
     // le second gamète, venu de l'extérieur
     const de = Math.max(1 - u(140), fin + u(6));
-    if (t > 0) s += trait(arc(P, de, 1 - u(3), (x) => lerp(58 * k, bout, clamp((x - de) / (1 - de), 0, 1))), C.ink, w, op * t * (1 - ext));
+    if (t > 0) s += tn(de, 1 - u(3), (x) => lerp(58 * k, bout, clamp((x - de) / (1 - de), 0, 1)), op * t * (1 - ext));
     if (ext > 0.01) {
       const S2 = sm + u(6), off = 84 * k, A = S2 - u(96), q = S2 + e2;
-      s += `<g opacity="${ext.toFixed(2)}">${deux(A, S2 - u(4), off, 1)}${eventail(S2, off, 1, cm)}${trait(arc(P, q, 1 - u(3), (x) => { const v = clamp((x - q) / (1 - u(3) - q), 0, 1); return lerp(off - 9 * k, bout, v * v * (3 - 2 * v)); }), C.ink, w)}</g>`;
+      s += `<g opacity="${ext.toFixed(2)}">${t2n(A, S2 - u(4), off, 1)}${eventail(S2, off, 1, cm)}${tn(q, 1 - u(3), (x) => { const v = clamp((x - q) / (1 - u(3) - q), 0, 1); return lerp(off - 9 * k, bout, v * v * (3 - 2 * v)); }, 1)}</g>`;
     }
     s += trait(poly([P(0, -26 * k), P(0, 60 * k)]), cf, w * 1.5, op);
     const [zx, zy] = P(z, 0);

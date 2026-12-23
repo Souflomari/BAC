@@ -60,8 +60,8 @@ export const CYCLES: CatalogueLecon = {
     "type-place": {
       capacites: ["svt-sma 1.1.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "type lu sur l’organisme le plus visible": "cyc.type-visible",
         "un même cercle pour tous": "cyc.meme-cercle",
+        "type lu sur l’organisme le plus visible": "cyc.type-visible",
         "un corps cru toujours en 2n": "cyc.corps-2n",
       },
     },
@@ -79,7 +79,6 @@ export const CYCLES: CatalogueLecon = {
       capacites: ["svt-sma 1.1.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "méiose toujours suivie de gamètes": "cyc.meiose-gametes",
-        "rôles sporogène et gamétogène échangés": "cyc.roles-echanges",
         "spore prise pour un gamète": "cyc.spore-gamete",
         "gamètes toujours nés d’une méiose": "cyc.gamete-meiose",
       },
@@ -87,22 +86,21 @@ export const CYCLES: CatalogueLecon = {
     "generation": {
       capacites: ["svt-sma 1.1.3"], niveau: 2, optionsQcm: 4,
       erreurs: {
-        "type lu sur l’organisme le plus visible": "cyc.type-visible",
+        "définition incomplète": "cyc.definition-incomplete",
         "un corps cru toujours en 2n": "cyc.corps-2n",
+        "type lu sur l’organisme le plus visible": "cyc.type-visible",
         "rôles sporogène et gamétogène échangés": "cyc.roles-echanges",
-        "cellule isolée crue toujours en n": "cyc.isolee-n",
+        "nombre mal réduit par la méiose": "cyc.reduction",
       },
     },
     "ou-meiose": {
       capacites: ["svt-sma 1.1.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "gamètes toujours nés d’une méiose": "cyc.gamete-meiose",
         "un même cercle pour tous": "cyc.meme-cercle",
-        "type lu sur l’organisme le plus visible": "cyc.type-visible",
+        "gamètes toujours nés d’une méiose": "cyc.gamete-meiose",
+        "un corps cru toujours en 2n": "cyc.corps-2n",
         "croissance qui change le nombre": "cyc.croissance-nombre",
         "ordre des étapes": "inattention",
-        "cellule isolée crue toujours en n": "cyc.isolee-n",
-        "un corps cru toujours en 2n": "cyc.corps-2n",
       },
     },
     "bonne-figure": {
@@ -117,9 +115,9 @@ export const CYCLES: CatalogueLecon = {
       capacites: ["svt-sma 1.1.5"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "un même cercle pour tous": "cyc.meme-cercle",
-        "traits simple et double échangés": "cyc.traits-echanges",
         "méiose toujours suivie de gamètes": "cyc.meiose-gametes",
-        "cellule isolée crue toujours en n": "cyc.isolee-n",
+        "traits simple et double échangés": "cyc.traits-echanges",
+        "nombre mal réduit par la méiose": "cyc.reduction",
         "spore prise pour un gamète": "cyc.spore-gamete",
         "un corps cru toujours en 2n": "cyc.corps-2n",
       },
@@ -135,14 +133,16 @@ export const CYCLES: CatalogueLecon = {
     "partie-un": {
       capacites: ["svt-sma 1.1.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "rôles sporogène et gamétogène échangés": "cyc.roles-echanges",
-        "gamètes toujours nés d’une méiose": "cyc.gamete-meiose",
+        "définition incomplète": "cyc.definition-incomplete",
+        "spore prise pour un gamète": "cyc.spore-gamete",
+        "méiose toujours suivie de gamètes": "cyc.meiose-gametes",
+        "un même cercle pour tous": "cyc.meme-cercle",
         "un corps cru toujours en 2n": "cyc.corps-2n",
         "ordre de « suit » inversé": "cyc.suit-inverse",
-        "un même cercle pour tous": "cyc.meme-cercle",
-        "définition incomplète": "cyc.definition-incomplete",
-        "cellule isolée crue toujours en n": "cyc.isolee-n",
-        "méiose toujours suivie de gamètes": "cyc.meiose-gametes",
+        "rôles sporogène et gamétogène échangés": "cyc.roles-echanges",
+        "type lu sur l’organisme le plus visible": "cyc.type-visible",
+        "gamètes toujours nés d’une méiose": "cyc.gamete-meiose",
+        "nombre mal réduit par la méiose": "cyc.reduction",
       },
     },
     "document-cycle": {
@@ -154,7 +154,7 @@ export const CYCLES: CatalogueLecon = {
         "gamètes toujours nés d’une méiose": "cyc.gamete-meiose",
         "un corps cru toujours en 2n": "cyc.corps-2n",
         "rôles sporogène et gamétogène échangés": "cyc.roles-echanges",
-        "type lu sur l’organisme le plus visible": "cyc.type-visible",
+        "nombre mal réduit par la méiose": "cyc.reduction",
       },
     },
   },
