@@ -170,14 +170,13 @@ function Lecon({ nom, b, libelles, maintenant }: { nom: string; b: Bilan["parLec
     .filter(Boolean)
     .join(" · ");
   const rien = b.compris === 0 && b.fragile === 0;
-  const abordee = b.lignes.some((l) => l.etat !== "jamais_vue");
   return (
     <article className="border-t border-subtle py-5" aria-labelledby={`l-${nom}`}>
       <h4 id={`l-${nom}`} className="text-body-lg font-semibold text-primary">
         {fr(titreLecon(nom))}
       </h4>
       <p className="mt-1 text-caption text-secondary">
-        {fr(rien ? (abordee ? `Pas encore assez de réponses pour le dire : ${pluriel(total, "point reste", "points restent")} à voir.` : `Pas encore commencée sur cet appareil : ${pluriel(total, "point à voir", "points à voir")}.`) : `${resume}, sur ${pluriel(total, "point", "points")}.`)}
+        {fr(rien ? `Pas encore assez de réponses pour le dire : ${pluriel(total, "point reste", "points restent")} à voir.` : `${resume}, sur ${pluriel(total, "point", "points")}.`)}
       </p>
       {CATEGORIES.map((c) => {
         const lignes = b.lignes.filter((l) => l.categorie === c.id).sort((x, y) => Number(x.etat === "jamais_vue") - Number(y.etat === "jamais_vue"));
@@ -218,11 +217,43 @@ function Lecon({ nom, b, libelles, maintenant }: { nom: string; b: Bilan["parLec
   );
 }
 
-function Bilans({ analyse, libelles, maintenant, filiere }: { analyse: Analyse; libelles: Record<string, string>; maintenant: Date; filiere: string | undefined }) {
-  const b = useMemo(() => {
+type LeconDuBilan = [string, Bilan["parLecon"][string]];
+const commencee = ([, b]: LeconDuBilan) => b.lignes.some((l) => l.etat !== "jamais_vue");
+
+/** Les leçons pas encore ouvertes : un lien chacune, repliées. Leur détail, capacité par capacité, rendait la page interminable. */
+function PasCommencees({ lecons }: { lecons: LeconDuBilan[] }) {
+  if (lecons.length === 0) return null;
+  return (
+    <details className="group border-t border-subtle py-2" data-state-source="lecons:jamais_vues">
+      <summary className="flex min-h-touch cursor-pointer list-none items-center gap-2 text-body-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
+        {fr(pluriel(lecons.length, "leçon pas encore commencée", "leçons pas encore commencées"))}
+        <span aria-hidden="true" className="text-secondary group-open:hidden">
+          +
+        </span>
+        <span className="sr-only group-open:hidden">(afficher)</span>
+      </summary>
+      <ul className="grid">
+        {lecons.map(([nom]) => (
+          <li key={nom}>
+            <Link href={`/pilote/${nom}`} className={lienDiscret}>
+              {fr(titreLecon(nom))}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+function useBilan(analyse: Analyse, libelles: Record<string, string>, filiere: string | undefined): Bilan {
+  return useMemo(() => {
     const brut = bilan(analyse, CATALOGUE, filiere);
     return filiere ? brut : sansDoublons(brut, libelles);
   }, [analyse, filiere, libelles]);
+}
+
+function Bilans({ analyse, libelles, maintenant, filiere }: { analyse: Analyse; libelles: Record<string, string>; maintenant: Date; filiere: string | undefined }) {
+  const b = useBilan(analyse, libelles, filiere);
   const leconsSansMatiere = Object.entries(b.parLecon).filter(([, v]) => !v.matiere);
   return (
     <section aria-labelledby="h-bilan" className="mt-14">
@@ -244,9 +275,10 @@ function Bilans({ analyse, libelles, maintenant, filiere }: { analyse: Analyse; 
               {fr(`${pluriel(pm.total, "point suivi", "points suivis")} : ${pm.compris} compris, ${pm.fragile} à consolider, ${pm.reste_a_voir} à voir.`)}
             </p>
             <div className="mt-3">
-              {lecons.map(([nom, v]) => (
+              {lecons.filter(commencee).map(([nom, v]) => (
                 <Lecon key={nom} nom={nom} b={v} libelles={libelles} maintenant={maintenant} />
               ))}
+              <PasCommencees lecons={lecons.filter((l) => !commencee(l))} />
             </div>
           </div>
         );
@@ -361,25 +393,23 @@ function Erreurs({ analyse }: { analyse: Analyse }) {
 
 // ── La page ─────────────────────────────────────────────────────────────────
 
-function Vide() {
-  const lecons = Object.keys(CATALOGUE.lecons);
+function Vide({ analyse, libelles, filiere }: { analyse: Analyse; libelles: Record<string, string>; filiere: string | undefined }) {
+  const b = useBilan(analyse, libelles, filiere);
+  const matieres = MATIERES.map((m) => ({ ...m, lecons: Object.entries(b.parLecon).filter(([, v]) => v.matiere === m.id) })).filter((m) => m.lecons.length > 0);
   return (
     <section className="mt-10 border border-subtle bg-surface-raised p-6" aria-labelledby="h-vide" data-state-source="journal:vide">
       <h2 id="h-vide" className="font-display text-h3 font-bold text-primary">
         Rien à dire pour l’instant
       </h2>
       <p className="mt-2 max-w-reading text-body text-secondary">
-        {fr("Ton journal est vide : aucune leçon ni aucun exercice n’a encore été fait sur cet appareil. Dès que tu auras répondu à quelques questions, cette page dira ce que tu as compris, ce qui est fragile et ce qui reste à voir.")}
+        {fr("Aucune leçon ni aucun exercice n’a encore été fait sur cet appareil. Dès que tu auras répondu à quelques questions, cette page dira ce que tu as compris, ce qui est fragile et ce qui reste à voir.")}
       </p>
-      <ul className="mt-4 grid gap-1">
-        {lecons.map((l) => (
-          <li key={l}>
-            <Link href={`/pilote/${l}`} className={lienDiscret}>
-              {fr(`Commencer par la leçon « ${titreLecon(l)} »`)} <span aria-hidden="true" className="ml-1">→</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {matieres.map((m) => (
+        <div key={m.id} className="mt-6">
+          <h3 className="text-body-lg font-semibold text-primary">{m.label}</h3>
+          <PasCommencees lecons={m.lecons} />
+        </div>
+      ))}
     </section>
   );
 }
@@ -460,7 +490,7 @@ export function OuJEnSuis({ libelles }: { libelles: Record<string, string> }) {
             {fr("Lecture du journal de cet appareil…")}
           </p>
         ) : analyse.lecture.evenements === 0 ? (
-          <Vide />
+          <Vide analyse={analyse} libelles={libelles} filiere={inst.filiere} />
         ) : (
           <>
             <p className="mt-6 font-mono text-caption text-secondary" data-state-source="journal:lu">

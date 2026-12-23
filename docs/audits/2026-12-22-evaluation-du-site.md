@@ -32,9 +32,8 @@ pas où en est l'élève, et les sujets d'examen ne sont pas présentés comme l
 ## À corriger avant l'ouverture
 
 Les points 1 à 10 sont corrigés (6 en partie). Le 8, les exposants illisibles au téléphone, touchait une trentaine de
-leçons, pas une. S'est ajouté depuis : le mode examen n'a aucune épreuve de SVT (une première est en préparation).
+leçons, pas une. S'était ajouté : le mode examen n'avait aucune épreuve de SVT ; cinq y sont depuis.
 
 ## Plus tard
 
-Fin de leçon : « Faire les exercices » en bouton principal. `/ou-j-en-suis` trop longue. Une grille « compare ta copie
-ligne par ligne ». Poids des anciennes notions et des polices, CSP, titres en double, `/pilote/maquettes`, `/favicon.ico`.
+Une grille « compare ta copie ligne par ligne ». Poids des anciennes notions et des polices, CSP, `/pilote/maquettes`.

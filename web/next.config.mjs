@@ -51,6 +51,10 @@ const EN_TETES_SECURITE = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Certains navigateurs demandent /favicon.ico sans lire la balise : ils recevaient une page introuvable.
+  async redirects() {
+    return [{ source: "/favicon.ico", destination: "/icon.svg", permanent: false }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: EN_TETES_SECURITE }];
   },
