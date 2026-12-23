@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 388" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Croisement 1 : moutons à oreilles non dressées croisés avec des brebis à oreilles dressées ; on obtient des agneaux à oreilles dressées. Têtes schématisées.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 388" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Croisement 1 : moutons à oreilles non dressées croisés avec des brebis à oreilles dressées ; on obtient des agneaux à oreilles dressées. Têtes schématisées.">
   <!--
     Sujet de SVT 2020, session normale, filière SVT (NS 32F), exercice 3, croisement 1, page 5.
     Schéma : têtes dessinées à notre main, pas celles du sujet. On garde la forme des oreilles et la couleur du museau.
@@ -33,5 +33,5 @@
     <circle cx="96" cy="48" r="1.8" fill="var(--figure-ink)" stroke="none"/><path d="M99 57L86 55" fill="none" stroke-width="1.6"/>
   </g>
   <text x="220" y="346" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Agneaux à oreilles dressées</text>
-  <text x="220" y="378" fill="var(--figure-ink-soft)" font-size="11" text-anchor="middle">Têtes schématisées : seul le caractère étudié compte.</text>
+  <text x="220" y="378" fill="var(--figure-ink-soft)" font-size="11" text-anchor="middle">Têtes schématisées : seul le caractère étudié compte.</text>
 </svg>
