@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 526 372" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, figure (a) : schéma de l’atmosphère, de l’eau océanique et des sédiments. Le CO2 de l’atmosphère passe dans l’eau océanique par dissolution. Dans l’eau, première voie : CO2 et Ca2+ donnent du calcaire, CaCO3, puis un dépôt de CaCO3 dans les sédiments. Deuxième voie : CO2 vers les algues, assimilation par photosynthèse, puis matière organique (C H O), puis un dépôt de C H O dans les sédiments.">
+  <!--
+    Sujet de SVT 2024, session normale, filière Sciences Physiques (NS 34F), exercice 3, document 2, figure (a), page 6. Positions relevées sur la page rendue à 300 dpi.
+    Les deux algues du sujet sont des illustrations : ici, des schémas à notre main. La figure (b), un tableau, est servie en tableau.
+  -->
+  <defs><pattern id="npc3d2-s" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M1 2h1.6v1.6h-1.6zM8 1h1.6v1.6h-1.6zM4 7h1.6v1.6h-1.6zM11 6h1.6v1.6h-1.6zM1 11h1.6v1.6h-1.6zM8 11h1.6v1.6h-1.6z" fill="var(--figure-ink)"/></pattern></defs>
+  <rect x="6" y="6" width="514" height="334" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="6" y="287.3" width="514" height="52.7" fill="url(#npc3d2-s)"/>
+  <path d="M6 287.3L520 287.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M6 48.1 C30.6 47.2 71 58 95.6 49 124.7 37.8 138.2 53.5 159.7 49.9 187.4 42.3 218.8 55.7 252.4 48.1 286 40 321.8 53.5 353.2 48.1 389 42.3 433.8 51.2 519.9 49" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="21.7" y="299" width="92.3" height="26" fill="var(--figure-surface)"/>
+  <rect x="122" y="308.8" width="73.5" height="28.7" fill="var(--figure-surface)"/>
+  <rect x="406.1" y="301.7" width="106.2" height="29.6" fill="var(--figure-surface)"/>
+  <text x="67.4" y="34.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Atmosphère</text>
+  <text x="165" y="25.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">CO<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="167.3" y="66.9" fill="var(--figure-ink)" font-size="13" font-weight="600">Dissolution</text>
+  <text x="165" y="128.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">CO<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="53" y="149.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Eau</text>
+  <text x="53" y="170.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">océanique</text>
+  <text x="137.3" y="165.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ca<tspan dy="-4.5" font-size="9.6">2+</tspan></text>
+  <path d="M159.7 35.6L159.7 102.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M159.7 108.1L156.1 100.1L163.3 100.1z" fill="var(--figure-ink)"/>
+  <path d="M159.7 139.5L159.7 215.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M159.7 221.9L156.1 213.9L163.3 213.9z" fill="var(--figure-ink)"/>
+  <path d="M141.7 170.9C153.8 178 157.9 187.9 159.7 205.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="162.8" y="237.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Calcaire</text>
+  <text x="162.8" y="259.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(CaCO<tspan dy="3" font-size="9.6">3</tspan><tspan dy="-3">)</tspan></text>
+  <path d="M158.3 267.6L158.3 302" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M158.3 308L154.7 300L161.9 300z" fill="var(--figure-ink)"/>
+  <text x="174" y="282" fill="var(--figure-ink)" font-size="13" font-weight="600">Dépôt</text>
+  <text x="436.5" y="282" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Dépôt</text>
+  <text x="67.4" y="316.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Sédiments</text>
+  <text x="158.8" y="329.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">CaCO<tspan dy="3" font-size="9.6">3</tspan></text>
+  <text x="458.9" y="321.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">C H O</text>
+  <path d="M191.9 123.8L222.7 123.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M228.7 123.8L220.7 127.4L220.7 120.2z" fill="var(--figure-ink)"/>
+  <path d="M386.4 126.1L413.5 126.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M419.5 126.1L411.5 129.7L411.5 122.5z" fill="var(--figure-ink)"/>
+  <path d="M463 181.2L463 294.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M463 300.8L459.4 292.8L466.6 292.8z" fill="var(--figure-ink)"/>
+  <text x="466.1" y="117.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Matière</text>
+  <text x="466.1" y="137.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">organique</text>
+  <text x="466.1" y="159.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(C H O)</text>
+  <text x="317.4" y="161" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Algues</text>
+  <text x="319.6" y="185.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(Assimilation par</text>
+  <text x="319.6" y="206.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Photosynthèse)</text>
+  <path d="M269 143.1C265.8 125.2 272.6 100.5 292.3 91.1C303.9 102.8 295 127.4 269 143.1z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M292.3 91.1C308.4 96 292.7 118.4 310.6 122.9S286 129.6 305.7 132.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="276.1" cy="126.1" r="4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <circle cx="282.4" cy="115.3" r="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <circle cx="287.8" cy="105.5" r="2.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <circle cx="279.7" cy="107.2" r="1.8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="343.3" cy="128.8" rx="11.5" ry="4.6" transform="rotate(20 343.3 128.8)" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <ellipse cx="348.9" cy="121.1" rx="11.5" ry="4.6" transform="rotate(20 348.9 121.1)" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <ellipse cx="354.5" cy="113.5" rx="11.5" ry="4.6" transform="rotate(20 354.5 113.5)" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <ellipse cx="360.1" cy="105.9" rx="11.5" ry="4.6" transform="rotate(20 360.1 105.9)" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M333.5 125.2Q328.1 128.8 329.9 136.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M353.2 133.2Q355 142.2 355.9 146.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M350.5 102.8Q349.6 96.5 355 92" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M370.2 109.9Q373.8 105.5 372.9 100.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="263" y="362" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2, figure (a)</text>
+</svg>

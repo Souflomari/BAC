@@ -46,10 +46,10 @@ function sessionLabel(session: string): string {
 }
 
 // Filière chip only for the maths streams (BANK-SPEC §3.1) — PC papers carry
-// no stream chip (their filière is implicit in the subject). La SVT des SM-A dit
-// la sienne : sa carte voisine, sur la même notion, vient du sujet de la filière SVT.
+// no stream chip (their filière is implicit in the subject). La SVT des SM-A et
+// des PC dit la sienne : sa carte voisine, sur la même notion, vient du sujet de la filière SVT.
 function filiereChip(filiere?: string): string | null {
-  if (filiere === "SVT-SM-A") return "SM-A";
+  if (filiere?.startsWith("SVT-")) return filiere.slice(4);
   return filiere === "SM" || filiere === "SExp" ? filiere : null;
 }
 

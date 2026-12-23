@@ -1616,3 +1616,1171 @@ entries:
           - **4 → c, télophase II.** « Non dédoublés » : une seule chromatide, donc après la deuxième séparation. « Perdent leur condensation » : c'est la fin.
 
           **Le piège :** échanger 2 et 3. En métaphase **I**, les centromères sont **de part et d'autre** du plan. En métaphase **II**, ils sont **dessus**.
+
+  # 2024 rattrapage, filière Sciences Physiques (« SVT-PC » : une autre épreuve que celle de la filière SVT).
+  # Sujet et corrigé : docs/sujets/svt/epreuve-2024-rattrapage-filiere-pc.md.
+  - id: bk-2024-r-x0-pc
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
+    examen_seul: true
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 1 et 2 sur 6
+        (https://www.alloschool.com/element/145839) ; corrigé RR 34F, page 1 sur 4
+        (https://www.alloschool.com/element/145840). Barème : I 1 (0,5 + 0,25 + 0,25) + II 2 (0,5 x 4) + III 1
+        (0,25 x 4) + IV 1 (0,25 x 4) = 5. Le sujet imprime « Première partie ». Le tableau de deux colonnes du II et
+        les quatre propositions du III sont servis une par une. Tournures gardées : « tel que », « adresser ».
+    questions:
+      - id: I-1
+        points: 0.5
+        stem: |-
+          **I. Répondre** sur votre feuille de rédaction aux questions suivantes :
+
+          **1. Définir** la fermentation lactique. **(0.5pt)**
+        corrige_officiel: |-
+          **1. Définition de la fermentation lactique :** (Accepter toute définition correcte tel que)
+
+          Dégradation incomplète du glucose dans le hyaloplasme en absence du dioxygène (en anaérobiose) avec production de l'acide lactique et d'une faible quantité d'énergie. **(0.5)**
+        reasoning: |-
+          Cinq éléments à placer :
+
+          - **ce qui arrive au glucose** : une dégradation **incomplète** ;
+          - **où** : dans le hyaloplasme, le liquide de la cellule, hors de la mitochondrie ;
+          - **la condition** : sans dioxygène, donc en anaérobiose ;
+          - **ce qu'on obtient** : de l'acide lactique ;
+          - **l'énergie** : un peu d'ATP, 2 par glucose.
+
+          Pourquoi « incomplète » ? L'acide lactique contient encore beaucoup d'énergie. La respiration, elle, va jusqu'au bout.
+
+          **Le piège :** ajouter un dégagement de CO₂. C'est la fermentation **alcoolique** qui en dégage, pas la fermentation lactique.
+      - id: I-2-a
+        points: 0.25
+        stem: |-
+          **2. Déterminer** le sens de déplacement des protons H⁺ dans la mitochondrie au cours :
+
+          **a.** du fonctionnement de la chaîne respiratoire. **(0.25pt)**
+        corrige_officiel: |-
+          **2. Le sens de déplacement des protons H⁺ dans la mitochondrie au cours :**
+
+          **a.** du fonctionnement de la chaîne respiratoire : de la matrice vers l'espace intermembranaire. **(0.25)**
+        reasoning: |-
+          La chaîne respiratoire est une **pompe**. Des électrons passent d'un transporteur à l'autre dans la membrane interne. L'énergie libérée sert à pousser les H⁺ hors de la matrice.
+
+          Départ : la **matrice**, au centre de la mitochondrie. Arrivée : l'**espace intermembranaire**, entre les deux membranes.
+
+          Écris toujours les deux lieux, « de … vers … ». Un seul lieu ne donne pas le sens.
+      - id: I-2-b
+        points: 0.25
+        stem: |-
+          **b.** du fonctionnement de la sphère pédonculée. **(0.25 pt)**
+        corrige_officiel: |-
+          **b.** du fonctionnement de la sphère pédonculée : de l'espace intermembranaire vers la matrice. **(0.25)**
+        reasoning: |-
+          Les H⁺ se sont accumulés dans l'espace intermembranaire. Ils reviennent là où il y en a moins, en passant par la **sphère pédonculée** (l'ATP synthase). Ce retour lui donne l'énergie pour fabriquer l'ATP.
+
+          Le sens est donc l'inverse du précédent : de l'**espace intermembranaire** vers la **matrice**.
+
+          **Pour t'en souvenir :** la chaîne fait sortir les H⁺ de la matrice, la sphère les y laisse rentrer.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **II.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopier** sur votre feuille de rédaction les couples (1 , …) ; (2 , …) ; (3 , …) ; (4 , …) puis **adresser** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1. Au cours de la méiose, le crossing-over se déroule lors de :**
+
+          **a.** la prophase I.
+
+          **b.** l'anaphase I.
+
+          **c.** l'anaphase II.
+
+          **d.** la prophase II.
+        corrige_officiel: |-
+          **(1, a)** — **(0.5)**
+        reasoning: |-
+          Un crossing-over est un échange de morceaux entre deux chromosomes **homologues**. Il faut donc qu'ils soient collés l'un à l'autre.
+
+          Cela n'arrive qu'à un moment : en **prophase I**, quand les homologues s'apparient.
+
+          - **b** : en anaphase I, les homologues se séparent. C'est trop tard.
+          - **c** et **d** : en deuxième division, chaque cellule n'a plus qu'un chromosome de chaque paire. Il n'y a plus d'homologue avec qui échanger.
+
+          Réponse **a**.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/mitose-adn
+        stem: |-
+          **2. Au cours de la phase G₁ de l'interphase, chaque chromosome est :**
+
+          **a.** monochromatidien condensé.
+
+          **b.** monochromatidien non condensé.
+
+          **c.** bichromatidien non condensé.
+
+          **d.** bichromatidien condensé.
+        corrige_officiel: |-
+          **(2, b)** — **(0.5)**
+        reasoning: |-
+          Pose-toi deux questions.
+
+          - **Une ou deux chromatides ?** L'ADN est copié pendant la phase S. La phase G₁ vient **avant** : le chromosome n'a encore qu'**une** chromatide. On élimine c et d.
+          - **Condensé ou non ?** Les chromosomes se condensent pour la division. En interphase, ils sont déroulés, donc **non condensés**. On élimine a.
+
+          Réponse **b**.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **3. A partir d'une cellule mère diploïde, la méiose donne :**
+
+          **a.** quatre cellules haploïdes avec des chromosomes monochromatidiens.
+
+          **b.** deux cellules diploïdes avec des chromosomes bichromatidiens.
+
+          **c.** quatre cellules diploïdes avec des chromosomes bichromatidiens.
+
+          **d.** deux cellules haploïdes avec des chromosomes monochromatidiens.
+        corrige_officiel: |-
+          **(3, a)** — **(0.5)**
+        reasoning: |-
+          Suis les deux divisions.
+
+          - **Première division** : les homologues se séparent. On a deux cellules **haploïdes**, dont les chromosomes ont encore deux chromatides.
+          - **Deuxième division** : les chromatides se séparent. On a **quatre** cellules haploïdes, dont les chromosomes ont **une** chromatide.
+
+          Deux divisions donnent quatre cellules : on élimine b et d. La méiose divise par deux le nombre de chromosomes : on élimine c. Réponse **a**.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/mitose-adn
+        stem: |-
+          **4. A la fin de la phase S de l'interphase, les chromosomes sont :**
+
+          **a.** bichromatidiens et ne présentent pas des yeux de réplication.
+
+          **b.** monochromatidiens et présentent des yeux de réplication.
+
+          **c.** bichromatidiens et présentent des yeux de réplication.
+
+          **d.** monochromatidiens et ne présentent pas des yeux de réplication.
+        corrige_officiel: |-
+          **(4, a)** — **(0.5)**
+        reasoning: |-
+          Les mots importants sont « à la **fin** de la phase S ».
+
+          - La copie de l'ADN est terminée : chaque chromosome a **deux** chromatides. On élimine b et d.
+          - Un œil de réplication est une zone où la copie est **en cours**. Les yeux s'agrandissent, se rejoignent et disparaissent. À la fin, il n'y en a plus. On élimine c.
+
+          Réponse **a**.
+
+          **Le piège :** choisir c. Ce serait vrai **pendant** la phase S, pas à la fin.
+      - id: III-1
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **III. Recopier** sur votre feuille de rédaction le numéro de chaque proposition et **écrire** devant chacun d'eux « **vrai** » ou « **faux** ». **(1 pt)**
+
+          **1.** L'effet de serre s'explique par l'absorption d'une partie des rayonnements ultraviolets par le CO₂ atmosphérique.
+        corrige_officiel: |-
+          **1 : Faux** — **(0.25)**
+        reasoning: |-
+          Un seul mot est faux : « ultraviolets ».
+
+          Le Soleil chauffe le sol. Le sol renvoie cette chaleur sous forme de rayonnements **infrarouges**. Le CO₂ en absorbe une partie et la renvoie vers le sol : l'air se réchauffe.
+
+          Réponse : **Faux**.
+
+          **Le piège :** confondre avec la couche d'ozone. C'est l'**ozone** qui absorbe les ultraviolets.
+      - id: III-2
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **2.** Les ordures ménagères au Maroc se caractérisent par une humidité élevée et une grande teneur en matière organique.
+        corrige_officiel: |-
+          **2 : Vrai** — **(0.25)**
+        reasoning: |-
+          Pense à ce qu'une cuisine jette : des épluchures, des restes de repas, du marc de café. C'est de la **matière organique**, et elle est pleine d'eau.
+
+          Réponse : **Vrai**. C'est pour cela que ces ordures conviennent au compostage et à la production de biogaz.
+      - id: III-3
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3.** L'incinération est une technique qui permet la diminution du volume des ordures ménagères avec la production d'énergie électrique.
+        corrige_officiel: |-
+          **3 : Vrai** — **(0.25)**
+        reasoning: |-
+          Incinérer, c'est brûler. Les ordures deviennent des cendres : leur **volume** diminue beaucoup. La chaleur fait bouillir de l'eau, la vapeur fait tourner une turbine, et la turbine produit de l'**électricité**.
+
+          Réponse : **Vrai**. La technique a aussi un défaut : ses fumées peuvent polluer l'air.
+      - id: III-4
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **4.** Les énergies renouvelables sont produites à partir des ressources naturelles renouvelables, tel que : le gaz naturel, le pétrole et le charbon.
+        corrige_officiel: |-
+          **4 : Faux** — **(0.25)**
+        reasoning: |-
+          Le début est juste. Ce sont les **exemples** qui sont faux.
+
+          Le gaz naturel, le pétrole et le charbon sont des énergies **fossiles**. Ils se forment en millions d'années : on les épuise bien plus vite qu'ils ne se forment.
+
+          Les vrais exemples : le soleil, le vent, l'eau, la biomasse. Réponse : **Faux**.
+
+          **La méthode :** lis la phrase jusqu'au bout. Une seule erreur suffit pour répondre « faux ».
+      - id: IV
+        points: 1
+        revoir: pilote/muscle
+        stem: |-
+          **IV. Recopier** sur votre feuille de rédaction les couples (1,…) ; (2,…) ; (3,…) ; (4,…) et **adresser** à chaque numéro de l'ensemble 1 la lettre correspondante dans l'ensemble 2. **(1 pt)**
+
+          **Ensemble 1 : Action**
+
+          **1.** Fixation des ions Ca²⁺ sur la troponine.
+
+          **2.** Hydrolyse de l'ATP.
+
+          **3.** Fixation de l'ATP sur les têtes de myosine.
+
+          **4.** Hydrolyse de la phosphocréatine.
+
+          **Ensemble 2 : Effet dans le muscle**
+
+          **a.** Libération de l'énergie nécessaire à la rotation des têtes de myosine.
+
+          **b.** Régénération rapide de l'ATP dans le muscle.
+
+          **c.** Retour des ions Ca²⁺ vers le réticulum sarcoplasmique.
+
+          **d.** Libération des sites de fixation des têtes de myosine.
+
+          **e.** Séparation des myofilaments de myosine des myofilaments d'actine.
+        corrige_officiel: |-
+          (1, d) (2, a) (3, e) (4, b) — **(0.25 x 4)**
+        reasoning: |-
+          Il y a cinq effets pour quatre actions : l'un d'eux est de trop.
+
+          - **1 → d.** Le Ca²⁺ se fixe sur la troponine. La tropomyosine se déplace et découvre les **sites de fixation** de l'actine.
+          - **2 → a.** Hydrolyser l'ATP, c'est le couper. Cela libère l'**énergie** qui fera pivoter la tête de myosine.
+          - **3 → e.** Quand une nouvelle molécule d'ATP se fixe sur la tête, la tête **se détache** de l'actine.
+          - **4 → b.** La phosphocréatine donne son phosphate à l'ADP. L'ATP est refait **très vite**.
+
+          **L'intrus est c.** Le retour du Ca²⁺ dans le réticulum se produit au relâchement. C'est une pompe qui le fait.
+
+          **Le piège :** échanger 2 et 3. **Se fixer**, l'ATP détache la tête ; **être coupé**, l'ATP donne l'énergie.
+
+  - id: bk-2024-r-x1-pc
+    title: "L'entraînement et l'endurance des athlètes"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/element/145839) ; corrigé RR 34F, pages 1 et 2 sur 4
+        (https://www.alloschool.com/element/145840). Barème : 1,25 + 1,5 + 1,25 + 1 = 5. Documents 1 et 3 servis en
+        tableaux ; documents 2, 4 et 5 redessinés d'après les tracés du sujet. Coquilles gardées : « Chaine »,
+        « fibres de types II », « entraine », « tel que ».
+    intro: |-
+      **Deuxième partie : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      L'endurance est définie comme la capacité d'un sportif à résister à la fatigue et à maintenir un effort physique prolongé. L'entraînement joue un rôle important dans l'amélioration de l'endurance des athlètes de longues distances en favorisant certaines voies métaboliques de production d'énergie dans les muscles. Afin d'étudier l'effet de l'entraînement sur l'amélioration de l'endurance chez les athlètes de longues distances, on propose les données suivantes :
+
+      **Donnée 1 :** Le test d'endurance permet le calcul de la Vitesse Maximale Aérobie (VMA exprimée en Km/h) qui correspond à la vitesse de course à partir de laquelle la consommation du dioxygène est maximale. Le document 1 présente le résultat du calcul de la VMA et le résultat de la mesure de la consommation d'O₂ et de la concentration sanguine du lactate à la fin du test d'endurance, chez une personne non entraînée et chez une autre personne ayant effectué des entraînements d'endurance.
+
+      |  | VMA (Km/h) | Consommation d'O₂ (L/min) | Concentration sanguine du lactate (mmol/L) |
+      |---|:-:|:-:|:-:|
+      | **Personne non entraînée** | 14 | 2.5 | 16 |
+      | **Personne entraînée** | 20.5 | 5.5 | 4 |
+
+      **Document 1**
+    questions:
+      - id: "1"
+        points: 1.25
+        stem: |-
+          **1.** En se basant sur le document 1, **comparer** les résultats obtenus chez les deux personnes puis **proposer** une hypothèse concernant la voie métabolique favorisée par l'entraînement d'endurance. **(1.25pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          - La VMA de la personne entraînée est plus élevée (20.5km/h) que celle de la personne non entraînée (14km/h). **(0.25)**
+          - La consommation d'O₂ chez la personne entraînée est plus élevée (5.5L/min) que chez la personne non entraînée (2.5L/min). **(0.25)**
+          - La concentration sanguine du lactate chez la personne entraînée est plus faible (4mmol/L) que chez la personne non entraînée (16mmol/L). **(0.25)**
+
+          **Proposition d'une hypothèse :** (Accepter toute hypothèse logique)
+
+          La voie métabolique favorisée par l'entraînement d'endurance est la voie de la respiration cellulaire (Voie aérobie). **(0.5)**
+        reasoning: |-
+          **Comparer.** Il y a trois colonnes : écris trois phrases, avec les deux valeurs et l'unité dans chacune.
+
+          - VMA : 20,5 km/h contre 14 km/h. Elle est plus grande chez la personne entraînée.
+          - O₂ consommé : 5,5 L/min contre 2,5 L/min. Il est plus grand aussi.
+          - Lactate dans le sang : 4 mmol/L contre 16 mmol/L. Il est quatre fois plus petit.
+
+          **Trouver l'hypothèse.** Demande-toi ce que chaque mesure révèle.
+
+          - Le dioxygène est consommé par la **respiration**. Plus d'O₂ consommé : plus de respiration.
+          - Le lactate vient de la **fermentation lactique**. Moins de lactate : moins de fermentation.
+
+          Les deux indices vont dans le même sens. Hypothèse : l'entraînement favorise la **respiration cellulaire**, la voie aérobie.
+
+          **L'oubli fréquent :** comparer sans donner les chiffres, ou s'arrêter avant l'hypothèse. Elle vaut 0,5 point.
+      - id: "2"
+        points: 1.5
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 2 :** L'observation microscopique d'un muscle strié montre la présence de deux types de fibres musculaires chez l'Homme. Le document 2 représente deux schémas montrant la proportion des fibres de type I et des fibres de type II dans un muscle strié chez une personne avant l'entraînement (Figure a) et après une période d'entraînement d'endurance (Figure b). Le document 3 présente certaines caractéristiques structurales et fonctionnelles de ces deux types de fibres.
+
+          [[figure:2024-r-pc-x1-document-2]]
+
+          | Caractéristiques \ Type de fibre musculaire | Fibre de type I | Fibre de type II |
+          |---|:-:|:-:|
+          | Abondance des capillaires sanguins | +++ | + |
+          | Abondance des mitochondries | +++ | + |
+          | Pourcentage de la myoglobine | +++ | + |
+          | Résistance à la fatigue | +++ | + |
+          | Activité des enzymes du cycle de Krebs | +++ | + |
+          | Activité de l'enzyme LDH | + | +++ |
+
+          - Le nombre de signes (+) indique l'importance de la caractéristique.
+          - La myoglobine est une protéine fixatrice d'O₂ au niveau de la fibre musculaire.
+          - L'enzyme LDH catalyse les réactions de la production de l'acide lactique.
+
+          **Document 3**
+
+          **2.** En **exploitant** les données des documents 2 et 3, **montrer** la relation entre l'entraînement d'endurance et la voie métabolique favorisée chez la personne entraînée puis **vérifier** l'hypothèse proposée. **(1.5pt)**
+        corrige_officiel: |-
+          **Exploitation des documents 2 et 3 :**
+
+          **Document 2 :** L'entraînement d'endurance permet l'augmentation de la proportion des fibres de type I par rapport à celle des fibres de type II. **(0.25)**
+
+          **Document 3 :**
+
+          - Les fibres de type I sont riches en capillaires sanguins, en myoglobine et en mitochondries, ont une activité importante des enzymes du cycle de Krebs et une faible activité de l'enzyme LDH et sont plus résistantes à la fatigue. **(0.25)**
+          - Les fibres de type II sont pauvres en capillaires sanguins, en myoglobines et en mitochondries, ont une activité importante de l'enzyme LDH et une faible activité des enzymes du cycle de Krebs et sont moins résistantes à la fatigue. **(0.25)**
+
+          **La mise en relation :**
+
+          L'entraînement d'endurance → l'augmentation de la proportion des fibres de type I adaptées à la voie métabolique aérobie (Respiration cellulaire). **(0.25)**
+
+          L'entraînement d'endurance → la diminution de la proportion des fibres de types II adaptées à la voie métabolique anaérobie (fermentation lactique). **(0.25)**
+
+          **Vérification de l'hypothèse :** L'hypothèse proposée est acceptée (ou réfutée). **(0.25)**
+        reasoning: |-
+          **Document 2 : regarde les motifs.** Après l'entraînement, il y a plus de fibres à carrés serrés (type I) et moins de fibres à points espacés (type II). Tu n'as pas besoin de compter : dis « la proportion augmente ».
+
+          **Document 3 : lis chaque colonne, et dis ce qu'elle veut dire.**
+
+          - **Type I** : beaucoup de capillaires, donc beaucoup d'O₂ apporté. Beaucoup de myoglobine, qui garde l'O₂. Beaucoup de mitochondries et d'enzymes du cycle de Krebs, qui s'en servent. C'est une fibre faite pour **respirer**.
+          - **Type II** : peu de tout cela, mais beaucoup de LDH, l'enzyme qui produit l'acide lactique. C'est une fibre faite pour la **fermentation**.
+
+          **Relie les deux documents.** Plus de fibres I : plus de respiration. Moins de fibres II : moins de fermentation lactique.
+
+          **Vérifie.** Reviens à ton hypothèse et conclus par une phrase. Si tu avais proposé la respiration, elle est **acceptée**. Le corrigé écrit « ou réfutée » parce que certains élèves en ont proposé une autre.
+
+          **L'oubli fréquent :** la phrase de vérification. Elle vaut 0,25 point.
+      - id: "3"
+        points: 1.25
+        stem: |-
+          **Donnée 3 :** Des mesures de l'activité de certaines enzymes du cycle de Krebs (CS : Citrate synthase, SDH : Succinate déshydrogénase, MDH : Malate déshydrogénase) et de la vitesse de production de l'ATP par la voie aérobie ont été réalisées chez des personnes avant et après l'entraînement. Les figures (a) et (b) du document 4 présentent les résultats obtenus. Le document 5 représente deux voies métaboliques de production d'ATP au niveau de la cellule musculaire.
+
+          [[figure:2024-r-pc-x1-document-4]]
+
+          [[figure:2024-r-pc-x1-document-5]]
+
+          **3.** En **exploitant** le document 4 et en vous **aidant** du document 5, **expliquer** l'effet de l'entraînement sur la vitesse de production de l'ATP. **(1.25pt)**
+        corrige_officiel: |-
+          **Exploitation du document 4 :**
+
+          - **Figure a :** L'entraînement permet l'augmentation de l'activité des trois enzymes du cycle de Krebs : CS, SDH et MDH. **(0.25)**
+          - **Figure b :** L'entraînement permet l'augmentation de la vitesse de production d'ATP par voie aérobie. **(0.25)**
+
+          **Explication :**
+
+          L'entraînement → Augmentation de l'activité des enzymes du cycle de Krebs → augmentation de la production des RH₂. **(0.25)**
+
+          → Augmentation de l'activité de la chaîne respiratoire (Oxydation des RH₂). **(0.25)**
+
+          → Augmentation de l'activité de l'ATP synthase→ Augmentation de la vitesse de production de l'ATP. **(0.25)**
+        reasoning: |-
+          **Lis d'abord le document 4.**
+
+          - Figure (a) : la barre noire (après) dépasse la barre blanche (avant) pour les trois enzymes. CS passe d'environ 3 à 4 UA, SDH de 2 à 4 UA, MDH de 9 à 11 UA.
+          - Figure (b) : la vitesse de production d'ATP passe d'environ 25 à 55 UA.
+
+          **Cherche ensuite le chemin entre les deux sur le document 5.** CS, SDH et MDH sont écrits autour du **cycle de Krebs**. Pars de là et suis les flèches.
+
+          1. Les enzymes travaillent plus : le cycle tourne plus vite.
+          2. Il produit plus de **RH₂**, les transporteurs d'hydrogène.
+          3. Les RH₂ arrivent à la **chaîne respiratoire**. Elle les oxyde en R : elle travaille plus.
+          4. L'**ATP synthase** fabrique plus d'ATP dans le même temps.
+
+          **L'oubli fréquent :** passer directement de « plus d'enzymes » à « plus d'ATP ». Les points sont sur les étapes du milieu : RH₂, chaîne respiratoire, ATP synthase.
+      - id: "4"
+        points: 1
+        revoir: pilote/muscle
+        stem: |-
+          **4.** En se basant sur vos réponses aux questions 2 et 3, **montrer** l'effet de l'entraînement sur l'amélioration de l'endurance des athlètes de longues distances. **(1pt)**
+        corrige_officiel: |-
+          **L'effet de l'entraînement sur l'amélioration de l'endurance des athlètes de longues distances :**
+
+          L'entraînement entraine une :
+
+          - augmentation de la proportion des fibres de type I riches en capillaires sanguins, en myoglobine et en mitochondries. **(0.25)**
+          - augmentation de l'activité des enzymes de cycle de Krebs et de la vitesse de production d'ATP par la respiration cellulaire. **(0.5)**
+
+          → L'amélioration de la résistance à la fatigue et le maintien d'un effort physique prolongé (Amélioration de l'endurance). **(0.25)**
+        reasoning: |-
+          C'est une question de **bilan**. Rien de nouveau à chercher : reprends une idée de la question 2, une idée de la question 3, puis conclus.
+
+          - **De la question 2** : l'entraînement augmente la part des fibres de type I, bien fournies en capillaires, en myoglobine et en mitochondries.
+          - **De la question 3** : les enzymes du cycle de Krebs sont plus actives, et l'ATP est produit plus vite par la respiration.
+          - **La conclusion** : le muscle reçoit assez d'ATP pendant longtemps et fait peu d'acide lactique. L'athlète résiste mieux à la fatigue et tient un effort prolongé.
+
+          **Pour bien finir :** relis la définition au début de l'exercice. L'endurance, c'est « résister à la fatigue » et « maintenir un effort physique prolongé ». Reprends ces mots dans ta dernière phrase.
+
+  # Hébergé ici faute de chapitre : le site n'enseigne pas encore « Utilisation des matières organiques et
+  # inorganiques » (domaine 3 du cadre de la filière PC). D'où `examen_seul`, et `revoir: sans-lecon/…`.
+  - id: bk-2024-r-x3-pc
+    title: "Les margines, l'eau et le barrage Sahla"
+    examen_seul: true
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 3"
+    bareme_total: 4
+    duration_min: 24
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/element/145839) ; corrigé RR 34F, page 4 sur 4
+        (https://www.alloschool.com/element/145840). Barème : 1,5 + 1,5 + 1 = 4. Les trois documents sont redessinés
+        d'après les tracés du sujet. Coquilles gardées : « Oued Sbou » dans le texte et « Oued Sebou » sur la carte,
+        « durant des périodes 2 et 4 », « tel que ».
+    intro: |-
+      Au Maroc le traitement des olives génère en plus de l'huile, comme produit principal, une quantité non négligeable de déchets riches en matières organiques et en composés azotés et phosphatés comme les margines, que les huileries (unités industrielles d'extraction de l'huile d'olive) déversent directement dans le milieu environnant durant la période entre novembre et mars de chaque année. Ces pratiques présentent de sérieux problèmes environnementaux et économiques. Pour comprendre certains impacts de la pollution par les margines sur la qualité des eaux ainsi que les solutions envisageables pour réduire ces impacts, on propose les données suivantes :
+
+      **Donnée 1 :** Le barrage Sahla situé près de la ville de Taounate a été construit en 1994 sur Oued Sahla. Afin de suivre le degré de pollution des eaux du barrage Sahla par les margines, on propose l'exploitation de la figure (a) du document 1 qui représente la localisation géographique du barrage Sahla et la figure (b) du même document qui présente les résultats de mesure du degré d'eutrophisation des eaux du barrage entre novembre 1996 et octobre 1998.
+
+      [[figure:2024-r-pc-x3-document-1]]
+    questions:
+      - id: "1"
+        points: 1.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **1.** En se basant sur le document 1 et sur vos connaissances, **décrire** la variation du degré d'eutrophisation des eaux du barrage Sahla au cours des périodes 1 à 4 puis **expliquer** le degré d'eutrophisation durant des périodes 2 et 4. **(1.5pt)**
+        corrige_officiel: |-
+          **Description :**
+
+          **Figure (b) :**
+
+          - Le degré d'eutrophisation varie d'une façon périodique. **(0.25)**
+          - Durant les périodes 1 et 3, le degré d'eutrophisation est faible et proche de 0.5UA. **(0.25)**
+          - Durant les périodes 2 et 4, le degré d'eutrophisation augmente pour atteindre des valeurs maximales proches de 5UA puis diminue vers la fin de la période. **(0.25)**
+
+          **Explication :**
+
+          Rejets des margines riches en matières organiques et en composés azotés et phosphatés par les huileries en amont du barrage Sahla durant les périodes 1 et 3. **(0.25)**
+
+          → Multiplication importante des algues et des bactéries dans les eaux du barrage durant les périodes 2 et 4. **(0.25)**
+
+          → augmentation du degré d'eutrophisation des eaux du barrage Sahla. **(0.25)**
+        reasoning: |-
+          **Le mot à connaître.** L'**eutrophisation**, c'est une eau trop riche en substances nutritives (azote, phosphore). Les algues s'y multiplient beaucoup. Quand elles meurent, des bactéries les décomposent et consomment le dioxygène de l'eau.
+
+          **Décrire la courbe.** Commence par l'allure générale, puis donne des chiffres.
+
+          - La courbe se répète : bas, pic, bas, pic. Elle est **périodique**.
+          - Périodes 1 et 3 (novembre à mars) : le degré reste faible, au plus 0,5 UA.
+          - Périodes 2 et 4 (avril à octobre) : il monte jusqu'à environ 5 UA, puis redescend.
+
+          **Expliquer.** Il y a un décalage à remarquer. L'énoncé dit que les huileries rejettent les margines de novembre à mars, donc pendant les périodes 1 et 3. Mais le pic arrive **après**, pendant les périodes 2 et 4.
+
+          1. Les margines sont rejetées en hiver. La carte montre que le site de rejet est **en amont** du barrage : l'oued les y transporte.
+          2. Elles apportent de l'azote et du phosphore, qui s'accumulent dans l'eau du barrage.
+          3. Au printemps et en été, avec la chaleur et la lumière, les algues et les bactéries se multiplient.
+          4. Le degré d'eutrophisation monte.
+
+          **Le piège :** écrire que les huileries rejettent les margines pendant les périodes 2 et 4. C'est le contraire : la cause est en hiver, l'effet vient ensuite.
+      - id: "2"
+        points: 1.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **Donnée 2 :** L'Office National de l'Eau Potable (ONEP) a rencontré des difficultés à produire une eau de qualité à un prix acceptable surtout dans les régions exposées à une pollution par les margines. Pour comprendre l'impact de la pollution des eaux par les margines sur le coût de la production des eaux potables, on propose le document 2 qui présente les quantités moyennes des réactifs de traitement utilisés pour la production de 1m³ d'eau potable par la station de traitement M'kansa (Région de Fès) des eaux de l'Oued Sbou durant la période normale (entre avril et octobre) et durant la période d'activité des huileries (entre novembre et mars) entre 1994 et 1996.
+
+          [[figure:2024-r-pc-x3-document-2]]
+
+          **2.** A partir du document 2, **comparer** les quantités des réactifs utilisés dans le traitement des eaux lors de la période normale et de la période d'activité des huileries puis **montrer** l'impact de cette activité sur le coût de traitement des eaux. **(1.5pt)**
+        corrige_officiel: |-
+          **Comparaison :** (Accepter des valeurs numériques proches que celles proposées ci-dessous)
+
+          - Pour le sulfate d'alumine : la quantité utilisée passe de 60 mg/L en période normale à 125 mg/L en période d'activité des huileries. **(0.25)**
+          - Pour le chlore : la quantité utilisée passe de 15 mg/L en période normale à 35 mg/L en période d'activité des huileries. **(0.25)**
+          - Pour la chaux : la quantité utilisée passe de 10 mg/L en période normale à 90 mg/L en période d'activité des huileries. **(0.25)**
+
+          **L'impact de l'activité :** **(0.75)**
+
+          Rejets des margines riches en matières organiques et en composés azotés et phosphatés dans l'Oued Sbou → Pollution importante des eaux de l'Oued → Augmentation de la quantité des réactifs de traitement utilisés → Augmentation du coût de traitement des eaux par la station M'kansa durant la période d'activité des huileries.
+        reasoning: |-
+          **Comparer.** Un réactif, une phrase, deux valeurs. Suis le haut de chaque barre jusqu'à l'axe.
+
+          - Sulfate d'alumine : environ 60 mg/L, puis 125 mg/L. À peu près le double.
+          - Chlore : environ 15 mg/L, puis 35 mg/L. Plus du double.
+          - Chaux : 10 mg/L, puis 90 mg/L. Neuf fois plus.
+
+          Une lecture proche est acceptée : 58 ou 59 au lieu de 60, par exemple.
+
+          **Montrer l'impact.** Fais une chaîne, de la cause au prix.
+
+          1. Les huileries rejettent des margines dans l'oued.
+          2. L'eau de l'oued est plus polluée.
+          3. Pour la rendre potable, la station met plus de réactifs.
+          4. Les réactifs s'achètent : le traitement coûte plus cher.
+
+          **Sers-toi du NB.** Le coût passe de 0,87 à 5,12 Dh/m³. Il est presque six fois plus élevé (5,12 ÷ 0,87 ≈ 5,9). Ce chiffre prouve ta conclusion.
+
+          **L'oubli fréquent :** faire la comparaison et oublier le coût. Il vaut la moitié des points.
+      - id: "3"
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **Donnée 3 :** Pour diminuer les effets des margines sur l'environnement, des études ont été faites dans le but de développer de nombreux procédés d'exploitation des margines dans les domaines de la biotechnologie, de la chimie et de l'agriculture. Le document 3 présente un schéma général du principe de l'électrocoagulation et de la bio-méthanisation pour le traitement des margines.
+
+          [[figure:2024-r-pc-x3-document-3]]
+
+          **3.** En se basant sur le document 3 et les données précédentes, **déterminer** l'importance de ce traitement dans la diminution des impacts des margines sur l'environnement et sur l'économie. **(1pt)**
+        corrige_officiel: |-
+          **Importance du traitement pour l'environnement :** (accepter deux idées tel que). **(0.5)**
+
+          - Réduction de la quantité des polluants dans l'eau.
+          - Réduction du risque d'eutrophisation.
+          - La production des fertilisants organiques permet de réduire la pollution due à l'usage des engrais chimiques.
+
+          **Importance du traitement pour l'économie :** (accepter deux idées tel que). **(0.5)**
+
+          - Réduction de la quantité des réactifs utilisés dans le traitement→ Réduction du coût de production de l'eau potable.
+          - Production du méthane → Réduction de la facture énergétique.
+          - Production des fertilisants → Réduction des dépenses en engrais chimiques.
+        reasoning: |-
+          **Lis le schéma par ses sorties.** Les margines entrent à gauche. Trois choses sortent.
+
+          - Des **boues riches en matière organique**, qui deviennent un fertilisant.
+          - Du **méthane**, un gaz qu'on peut brûler pour avoir de l'énergie.
+          - Des **eaux traitées**, bien moins polluées.
+
+          **Range chaque sortie dans les deux colonnes.** La question demande l'environnement **et** l'économie.
+
+          | Ce qui sort | Environnement | Économie |
+          |---|---|---|
+          | Eaux traitées | moins de polluants, moins d'eutrophisation | moins de réactifs, eau potable moins chère |
+          | Fertilisant | moins d'engrais chimiques dans les sols et l'eau | moins d'engrais à acheter |
+          | Méthane | une énergie tirée d'un déchet | facture d'énergie plus basse |
+
+          Deux idées de chaque côté suffisent pour avoir tous les points.
+
+          **La méthode :** « en se basant sur les données précédentes » t'invite à réutiliser l'eutrophisation (question 1) et le coût de l'eau (question 2).
+  - id: bk-2024-n-x0-pc
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
+    note_maison: |-
+      Partie III, proposition c : le corrigé répond « Faux ». C'est juste pour la **deuxième division de la méiose**, qu'on appelle aussi « division équationnelle » : aucune réplication ne la précède. Mais la mitose est elle aussi une division équationnelle, et elle est précédée par une réplication. La phrase est donc ambiguë. Au bac, quand on parle de division réductionnelle et de division **équationnelle**, pense à la méiose.
+    examen_seul: true
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Physiques, code NS 34F, page 1 sur 6
+        (https://www.alloschool.com/element/145837) ; corrigé NR 34F, page 1 sur 4
+        (https://www.alloschool.com/element/145838). Barème : I 1 (0,25 x 4) + II 2 (0,5 x 4) + III 1 (0,25 x 4) +
+        IV 1 (0,25 x 4) = 5. Le sujet imprime « Première partie ». Les définitions du I, le tableau de deux colonnes du
+        II et les propositions du III sont servis un par un. Tournure gardée : « adresser ».
+    questions:
+      - id: I-1
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **I. Recopier** le numéro de chaque définition et **donner** le terme ou l'expression qui lui correspond. **(1pt)**
+
+          **1.** Décomposition biologique des déchets organiques en aérobiose pour produire des fertilisants du sol.
+        corrige_officiel: |-
+          **1.** Compostage **(0.25)**
+        reasoning: |-
+          Souligne deux indices dans la définition :
+
+          - « en **aérobiose** » : avec du dioxygène ;
+          - « **fertilisants** du sol » : un engrais naturel, le compost.
+
+          On obtient du compost : la technique s'appelle le **compostage**.
+
+          **Le piège :** écrire « compost ». C'est le produit. On demande l'opération.
+      - id: I-2
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **2.** Technique qui consiste à séparer les ordures ménagères selon leur nature dans le but de les valoriser.
+        corrige_officiel: |-
+          **2.** Tri **(0.25)**
+        reasoning: |-
+          Le mot important est « **séparer** ». Mettre le verre d'un côté, le papier de l'autre, les épluchures ailleurs : c'est le **tri**.
+
+          « Valoriser » veut dire donner une nouvelle utilité : recycler le verre, faire du compost avec les épluchures. Le tri vient toujours **avant**.
+      - id: I-3
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3.** Décomposition biologique des déchets organiques en condition d'anaérobiose pour produire du biogaz.
+        corrige_officiel: |-
+          **3.** Méthanisation (Production de biogaz) **(0.25)**
+        reasoning: |-
+          Compare avec la définition 1. Deux mots ont changé :
+
+          - « **anaérobiose** » : cette fois, sans dioxygène ;
+          - « **biogaz** » : un gaz qui brûle, surtout du **méthane**.
+
+          Méthane donne **méthanisation**.
+
+          **Pour t'en souvenir :** avec O₂, compostage et compost ; sans O₂, méthanisation et biogaz.
+      - id: I-4
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **4.** Phénomène naturel qui résulte de la rétention d'une partie des rayons infrarouges par certains gaz de l'atmosphère et qui permet de maintenir une température convenable à la vie sur terre.
+        corrige_officiel: |-
+          **4.** Effet de serre **(0.25)**
+        reasoning: |-
+          Le sol chauffé par le Soleil renvoie des rayons **infrarouges**. Des gaz comme le CO₂ en retiennent une partie : l'air reste chaud, comme sous une serre. C'est l'**effet de serre**.
+
+          Lis bien « phénomène **naturel** » et « température **convenable** ». L'effet de serre est utile : sans lui, la Terre serait glacée. Le problème, c'est son **augmentation**, due à nos rejets de CO₂.
+
+          **Le piège :** répondre « réchauffement climatique ». C'est la conséquence de cette augmentation, pas le phénomène naturel.
+      - id: II-1
+        points: 0.5
+        stem: |-
+          **II.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopier** les couples (1,…) ; (2,…) ; (3,…) ; (4,…) et **adresser** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2pts)**
+
+          **1. La dégradation du glucose dans le hyaloplasme libère du CO₂ lors de la transformation :**
+
+          **a.** du pyruvate en éthanol.
+
+          **b.** de l'éthanol en pyruvate.
+
+          **c.** du pyruvate en acide lactique.
+
+          **d.** de l'acide lactique en pyruvate.
+        corrige_officiel: |-
+          **(1, a)** — **(0.5)**
+        reasoning: |-
+          Compte les atomes de carbone.
+
+          - Le pyruvate en a **3**.
+          - L'éthanol en a **2** : il en manque un. Il est parti dans le **CO₂**.
+          - L'acide lactique en a **3** : rien n'est parti, donc pas de CO₂. On élimine c.
+
+          Pour b et d, le sens est inversé : la fermentation part du pyruvate, elle n'y revient pas.
+
+          Réponse **a**. C'est la fermentation alcoolique.
+      - id: II-2
+        points: 0.5
+        stem: |-
+          **2. La glycolyse permet de produire à partir d'une molécule de glucose :**
+
+          **a.** 2 pyruvates, 2ATP et 2NADH,H⁺.
+
+          **b.** 2 pyruvates, 2ATP et 2NAD⁺.
+
+          **c.** 2 pyruvates, 6ATP et 2NADH,H⁺.
+
+          **d.** 2 pyruvates, 6ATP et 2NAD⁺.
+        corrige_officiel: |-
+          **(2, a)** — **(0.5)**
+        reasoning: |-
+          Les quatre choix ont « 2 pyruvates ». Ce qui change, c'est l'ATP et le transporteur.
+
+          - **L'ATP :** la glycolyse en consomme 2 et en fabrique 4. Il en reste **2**. On élimine c et d.
+          - **Le transporteur :** le glucose perd de l'hydrogène. NAD⁺ le prend et devient **NADH,H⁺**. C'est donc NADH,H⁺ qui est produit. On élimine b.
+
+          Réponse **a**. Ce bilan est à savoir par cœur.
+      - id: II-3
+        points: 0.5
+        stem: |-
+          **3. Les réactions de fermentation dans le sarcoplasme sont des réactions :**
+
+          **a.** aérobies qui produisent du lactate et du CO₂.
+
+          **b.** anaérobies qui produisent de l'éthanol et du CO₂.
+
+          **c.** anaérobies qui produisent du lactate et de l'ATP.
+
+          **d.** aérobies qui produisent de l'éthanol et de l'ATP.
+        corrige_officiel: |-
+          **(3, c)** — **(0.5)**
+        reasoning: |-
+          Le mot « **sarcoplasme** » te dit où l'on est : c'est le cytoplasme de la fibre **musculaire**.
+
+          - Une fermentation se fait sans dioxygène : elle est **anaérobie**. On élimine a et d.
+          - Le muscle fait la fermentation **lactique**. L'éthanol, c'est la levure. On élimine b.
+
+          Réponse **c** : du lactate et un peu d'ATP.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **4. Lors de la contraction musculaire, on a un raccourcissement :**
+
+          **a.** de la bande claire et de la zone H.
+
+          **b.** de la bande sombre et de la bande claire.
+
+          **c.** des bandes sombre et claire et de la zone H.
+
+          **d.** de la bande sombre et de la zone H.
+        corrige_officiel: |-
+          **(4, a)** — **(0.5)**
+        reasoning: |-
+          Pendant la contraction, les filaments ne raccourcissent pas : ils **glissent** les uns entre les autres.
+
+          - La **bande sombre** a la longueur des filaments de myosine. Cette longueur ne change pas. On élimine b, c et d.
+          - La **bande claire** n'a que de l'actine. L'actine glisse vers le centre : la bande claire raccourcit.
+          - La **zone H**, au centre, n'a que de la myosine. L'actine y entre : la zone H raccourcit aussi.
+
+          Réponse **a**.
+
+          **Un raccourci :** la bande sombre ne change jamais. Trois choix la citent, il n'en reste qu'un.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **III. Recopier** les lettres a, b, c, et d, puis **écrire** devant chaque lettre « **Vrai** » si la proposition est correcte ou « **Faux** » si la proposition est fausse. **(1pt)**
+
+          **a.** A la fin d'une méiose, on obtient 4 cellules filles génétiquement identiques à la cellule mère.
+        corrige_officiel: |-
+          **a : Faux** — **(0.25)**
+        reasoning: |-
+          « 4 cellules filles » est juste. C'est « **identiques à la cellule mère** » qui est faux, pour deux raisons :
+
+          - elles sont **haploïdes** : elles ont moitié moins de chromosomes ;
+          - les brassages mélangent les allèles.
+
+          Réponse : **Faux**. Des cellules identiques à la cellule mère, c'est la **mitose** qui les donne, et elle en donne 2.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/mitose-adn
+        stem: |-
+          **b.** La réplication de l'ADN se déroule lors de la phase S de l'interphase.
+        corrige_officiel: |-
+          **b : Vrai** — **(0.25)**
+        reasoning: |-
+          L'interphase a trois phases : G₁, puis **S**, puis G₂. L'ADN est copié pendant la phase **S**, comme « synthèse ».
+
+          Réponse : **Vrai**. Avant S, chaque chromosome a une chromatide ; après S, il en a deux.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **c.** La division équationnelle est précédée par une réplication de l'ADN.
+        corrige_officiel: |-
+          **c : Faux** — **(0.25)**
+        reasoning: |-
+          La méiose, c'est **une** réplication, puis **deux** divisions.
+
+          1. L'ADN est copié en phase S.
+          2. Première division, **réductionnelle** : les homologues se séparent.
+          3. Deuxième division, **équationnelle** : les chromatides se séparent.
+
+          Entre 2 et 3, l'ADN n'est **pas** copié. Les chromosomes ont déjà deux chromatides, cela suffit.
+
+          Réponse : **Faux**.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/expression-genetique
+        stem: |-
+          **d.** L'ARN polymérase est une enzyme qui intervient dans la traduction de l'ARNm.
+        corrige_officiel: |-
+          **d : Faux** — **(0.25)**
+        reasoning: |-
+          Lis le nom de l'enzyme : une **ARN** polymérase fabrique de l'**ARN**. Fabriquer l'ARNm à partir de l'ADN, c'est la **transcription**.
+
+          La **traduction** vient après : c'est le **ribosome** qui lit l'ARNm et assemble les acides aminés.
+
+          Réponse : **Faux**.
+      - id: IV
+        points: 1
+        revoir: pilote/mitose-adn
+        stem: |-
+          **IV. Recopier** les couples (1,...), (2,...), (3,...) et (4,...) et **adresser** à chaque numéro de l'ensemble A la lettre correspondante dans l'ensemble B. **(1pt)**
+
+          **Ensemble A**
+
+          **1.** ADN polymérase.
+
+          **2.** Centromère.
+
+          **3.** Nucléosome.
+
+          **4.** Ribosome.
+
+          **Ensemble B**
+
+          **a.** Complexe formé par l'association Histones –ADN.
+
+          **b.** Complexe moléculaire participant à la synthèse des protéines.
+
+          **c.** Complexe protéique assurant la synthèse de l'ARNm.
+
+          **d.** Structure reliant les deux chromatides du même chromosome.
+
+          **e.** Enzyme qui intervient dans la réplication de l'ADN.
+        corrige_officiel: |-
+          (1, e) ; (2, d) ; (3, a) ; (4, b) — **(0.25x4)**
+        reasoning: |-
+          Il y a cinq définitions pour quatre mots : l'une d'elles est de trop.
+
+          - **1 → e.** L'ADN polymérase fabrique de l'**ADN** : elle sert à la **réplication**.
+          - **2 → d.** Le centromère est le point où les deux **chromatides** se tiennent.
+          - **3 → a.** Le nucléosome est un bout d'ADN enroulé autour de protéines, les **histones**. Au microscope, l'ADN ressemble à un collier de perles : chaque perle est un nucléosome.
+          - **4 → b.** Le ribosome assemble les acides aminés : il fabrique les **protéines**.
+
+          **L'intrus est c.** Ce qui fabrique l'ARNm, c'est l'**ARN** polymérase.
+
+          **Le piège :** relier 1 à c. Regarde la première lettre du nom : ADN polymérase, donc ADN.
+  - id: bk-2024-n-x1-pc
+    title: "Des souris protégées contre l'obésité"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Physiques, code NS 34F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/element/145837) ; corrigé NR 34F, pages 1 et 2 sur 4
+        (https://www.alloschool.com/element/145838). Barème : 1,5 + 1 + 2 + 0,5 = 5. Les quatre documents sont
+        redessinés d'après les tracés du sujet. Écritures gardées : « Cox-6 A » dans la question 3, « tel que ».
+    intro: |-
+      **Deuxième partie : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      L'obésité est une maladie caractérisée par un excès de poids résultant d'une accumulation importante des lipides dans le tissu adipeux pouvant nuire à la santé. Des études récentes ont montré qu'une modification du métabolisme énergétique pourrait constituer une autre solution contre l'obésité autre que l'activité sportive et le changement du régime alimentaire. Afin de comprendre la relation entre la modification du métabolisme énergétique et la protection contre l'obésité, on propose l'exploitation des données suivantes :
+
+      **Donnée 1 :** Des recherches ont été réalisées chez deux souches de souris, des souris WT saines et des souris Cox6A atteintes d'une maladie mitochondriale. Le document 1 présente les résultats de mesures du poids du corps effectuées chaque semaine, chez les deux souches de souris nourries avec un régime riche en graisses (HFD) à partir de l'âge de 6 semaines. Le document 2 présente les résultats des mesures de l'activité enzymatique des complexes de la chaîne respiratoire mitochondriale dans les muscles des jambes de ces deux souches de souris.
+
+      [[figure:2024-n-pc-x1-document-1]]
+
+      [[figure:2024-n-pc-x1-document-2]]
+    note_maison: |-
+      Sur le document 1, les deux souris du sujet sont redessinées en schémas simples. Ce que le sujet montre y est : une grosse souris au bout de la courbe WT, une souris plus mince au bout de la courbe Cox6A.
+
+      Question 3 : le corrigé écrit « Perte de poids ». Sur le document 1, la souris Cox6A ne maigrit pas : elle passe d'environ 20 à 25 g. Comprends : elle prend beaucoup **moins** de poids que la souris WT.
+    questions:
+      - id: "1"
+        points: 1.5
+        stem: |-
+          **1.** A partir des documents 1 et 2, **comparer** les résultats obtenus entre les souris WT et les souris Cox6A puis **proposer** une hypothèse expliquant la protection contre l'obésité chez les souris Cox6A. **(1.5pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          **Document 1 :** Durant la période du régime HFD
+
+          - Augmentation du poids du corps chez les deux souches de souris avec le temps. **(0.25pt)**
+          - L'augmentation du poids chez les souris WT est plus importante (de 25g à 45g) que chez les souris Cox6A (de 20g à 25g). **(0.25pt)**
+
+          **Document 2 :**
+
+          - L'activité enzymatique des complexes I, II et III de la chaîne respiratoire est la même chez les deux souches de souris. **(0.25pt)**
+          - L'activité enzymatique du complexe IV est plus faible chez les souris Cox6A (0.5UA) que celle des souris WT (4 UA). **(0.25pt)**
+
+          **Proposition d'hypothèse :** (Accepter toute hypothèse logique tel que)
+
+          La protection contre l'obésité chez les souris Cox6A est expliquée par le déficit de l'activité enzymatique du complexe IV. **(0.5pt)**
+        reasoning: |-
+          **Document 1 : dis d'abord ce qui est pareil, puis ce qui change.**
+
+          - Pareil : les deux courbes montent. Toutes les souris grossissent.
+          - Différent : la souris WT passe d'environ 25 g à 45 g, soit **+20 g**. La souris Cox6A passe d'environ 20 g à 25 g, soit **+5 g** seulement.
+
+          **Document 2 : compare les barres deux par deux.**
+
+          - Complexes I, II et III : les deux barres ont la même hauteur.
+          - Complexe **IV** : 0,5 UA chez Cox6A contre 4 UA chez WT, soit **8 fois moins**.
+
+          **L'hypothèse : relie les deux documents.** La souris Cox6A a deux particularités : elle grossit peu, et son complexe IV travaille mal. On suppose que l'une explique l'autre : la **faible activité du complexe IV** protège de l'obésité.
+
+          **L'oubli fréquent :** ne pas parler des complexes I, II et III. Dire qu'ils sont pareils vaut 0,25 point, et cela montre que, parmi les quatre complexes, seul le complexe IV est différent.
+      - id: "2"
+        points: 1
+        stem: |-
+          Pour expliquer la protection contre l'obésité chez les souris Cox6A malgré leur régime riche en graisses, on propose les données suivantes :
+
+          **Donnée 2 :** Dans plusieurs types de tissus tels que le muscle squelettique et le tissu adipeux, les mitochondries contiennent dans leur membrane interne une protéine, appelée UCP. Cette protéine agit comme un canal responsable de l'augmentation de la perméabilité de cette membrane aux protons H⁺. La figure (a) du document 3 présente les mesures de la température du corps après 8 semaines de régime HFD chez les deux souches de souris et la figure (b) du même document présente la quantité d'UCP mesurée dans un muscle de la jambe chez ces mêmes souris.
+
+          [[figure:2024-n-pc-x1-document-3]]
+
+          **2.** En **exploitant** le document 3, **dégager** les différences observées entre les deux souches de souris puis **déduire** l'effet de la quantité de l'UCP sur la quantité de la chaleur libérée par les souris Cox6A. **(1pt)**
+        corrige_officiel: |-
+          **Les différences observées :**
+
+          - **Figure a** : la température corporelle des souris Cox6A est supérieure (38°C) à celle des souris WT(37°C). **(0.25pt)**
+          - **Figure b** : la quantité de la protéine UCP chez les souris Cox6A est supérieure (6UA) à celle des souris WT (2UA). **(0.25pt)**
+
+          **Déduction de l'effet :** Chez les souris Cox6A, la quantité élevée de la protéine UCP entraîne une libération importante de la chaleur. **(0.5pt)**
+        reasoning: |-
+          **Lis les barres.** Attention à l'axe de la figure (a) : sa première graduation est 32, il ne part pas de 0. Lis le nombre en face du haut de la barre.
+
+          - Température : **38 °C** chez Cox6A, **37 °C** chez WT.
+          - Protéine UCP : **6 UA** chez Cox6A, **2 UA** chez WT, donc 3 fois plus.
+
+          **Déduis.** La remarque sous les figures te donne la clé : la température du corps traduit la chaleur libérée. Une souris plus chaude libère donc plus de chaleur.
+
+          Les deux mesures vont dans le même sens : **plus** d'UCP, **plus** de chaleur libérée.
+
+          **L'oubli fréquent :** s'arrêter aux chiffres. La phrase de déduction vaut la moitié des points.
+      - id: "3"
+        points: 2
+        stem: |-
+          **Donnée 3 :** Des études ont montré que le changement de l'activité enzymatique du complexe $\mathbf{C_{IV}}$ entraîne l'augmentation de l'activité de la protéine UCP responsable de la perte de poids (Protection contre l'obésité). Le document 4 représente le schéma du fonctionnement de la membrane mitochondriale interne et le rôle de la protéine UCP.
+
+          [[figure:2024-n-pc-x1-document-4]]
+
+          **3. En exploitant** les données du document 4 et les données précédentes, **expliquer** la relation entre l'activité de la protéine UCP, le fonctionnement de la chaîne respiratoire et la protection contre l'obésité chez la souris Cox-6 A. **Vérifier** l'hypothèse proposée. **(2 pts)**
+        corrige_officiel: |-
+          **Explication : (1.5pt)**
+
+          Diminution de l'activité enzymatique du complexe IV chez les souris Cox6A → Augmentation de l'activité de l'UCP → Retour (Important) des protons H⁺ vers la matrice à travers la protéine UCP → Dissipation du gradient de protons H⁺ sous forme de chaleur → Augmentation des dépenses énergétiques → Perte de poids (Protection contre l'obésité).
+
+          **Vérification de l'hypothèse.** (Hypothèse validée ou non) **(0.5pt)**
+        reasoning: |-
+          **Comprends d'abord le schéma.** Les complexes I, III et IV pompent des H⁺ de la matrice vers l'espace inter-membranaire. Ces H⁺ veulent revenir. Ils ont **deux** chemins :
+
+          - par l'**ATP synthase** (pointillés) : leur énergie sert à fabriquer de l'**ATP** ;
+          - par la protéine **UCP** (tirets) : leur énergie part en **chaleur**.
+
+          **Déroule la chaîne, une flèche à la fois.**
+
+          1. Chez Cox6A, le complexe IV travaille peu (document 2).
+          2. L'activité de la protéine UCP augmente (donnée 3), et il y en a plus (document 3).
+          3. Beaucoup de H⁺ reviennent dans la matrice par l'UCP.
+          4. L'énergie du gradient de H⁺ est perdue sous forme de chaleur : la souris est à 38 °C.
+          5. Les dépenses d'énergie augmentent. La souris brûle ses réserves, dont les graisses, au lieu de les stocker.
+          6. Elle grossit peu : elle est protégée contre l'obésité.
+
+          **Vérifie l'hypothèse.** Tu avais supposé que la faible activité du complexe IV protège de l'obésité. La chaîne part bien du complexe IV et arrive à la protection : l'hypothèse est **validée**. Écris-le en une phrase, elle vaut 0,5 point.
+      - id: "4"
+        points: 0.5
+        stem: |-
+          **4. En se basant** sur les données précédentes, **proposer** aux chercheurs une solution pour la protection contre l'obésité autre que l'activité sportive et le changement du régime alimentaire. **(0.5 pt)**
+        corrige_officiel: |-
+          **Proposition de solution** : (Accepter toute proposition logique en relation avec)
+
+          - La diminution de l'activité enzymatique du complexe IV de la chaîne respiratoire.
+          - L'activation de la synthèse de la protéine UCP.
+        reasoning: |-
+          Reprends ta chaîne de la question 3 et cherche où l'on peut agir.
+
+          - Au début : **diminuer l'activité du complexe IV**.
+          - Au milieu : **faire fabriquer plus de protéine UCP**.
+
+          Dans les deux cas, plus d'énergie part en chaleur et moins en graisses. Une seule proposition, bien reliée aux documents, suffit.
+
+          **Le piège :** proposer le sport ou un régime. L'énoncé les exclut.
+
+          **À savoir :** c'est une piste de recherche. Les souris Cox6A ont une maladie mitochondriale : bloquer trop fort la respiration serait dangereux.
+  - id: bk-2024-n-x3-pc
+    title: "Les océans, le CO₂ et le réchauffement climatique"
+    examen_seul: true
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 3"
+    bareme_total: 4
+    duration_min: 24
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Physiques, code NS 34F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/element/145837) ; corrigé NR 34F, pages 3 et 4 sur 4
+        (https://www.alloschool.com/element/145838). Barème : 0,75 + 1 + 1 + 1,25 = 4. Documents 1, 2 (a), 3 et 4
+        redessinés d'après les tracés du sujet ; la figure (b) du document 2 est servie en tableau. Coquilles gardées :
+        « de CO₂ absorbée », « Emission », « Etres vivants », « tel que ».
+    intro: |-
+      Le 6ème rapport du GIEC (**G**roupe d'experts **I**ntergouvernemental sur l'**E**volution du **C**limat) a signalé que la température moyenne de la terre a subi une augmentation de 1,1°C depuis 1900, ce réchauffement climatique est dû principalement aux activités industrielles qui libèrent en moyenne 35 Gt (Gigatonnes) de CO₂ dans l'atmosphère chaque année. Les océans assurent le stockage de 34% du CO₂ libéré, jouant le rôle d'un réservoir naturel de carbone. Afin de comprendre le rôle de ce réservoir de carbone et sa relation avec le réchauffement du climat, on présente les données suivantes :
+
+      **Donnée 1 :** Les océans recouvrent plus de 70 % de la surface de notre planète et ils jouent un rôle central dans la régulation du climat par l'absorption d'une grande quantité de CO₂.
+
+      Le document 1 présente l'évolution de la quantité des émissions de CO₂, qui résultent principalement des combustibles fossiles et de la quantité de CO₂ absorbé par les océans entre 1995 et 2015.
+
+      [[figure:2024-n-pc-x3-document-1]]
+    note_maison: |-
+      Question 3 : le corrigé parle d'une « diminution de la capacité de stockage » des océans. Lis bien le document 1 : la **quantité** absorbée ne baisse pas, elle monte un peu, de 15 à 20 Gt/an. Ce qui baisse, c'est la **part** des émissions absorbée : 15 sur 25 en 1995, soit 60 % ; 20 sur 45 en 2015, soit environ 44 %. L'écart grandit donc pour deux raisons : on émet beaucoup plus, et l'eau plus chaude dissout moins bien le CO₂.
+
+      L'énoncé parle aussi de 34 % du CO₂ stocké par les océans : c'est une autre donnée. Pour répondre, utilise les chiffres du document 1.
+
+      Sur la figure (b) du document 3, la courbe arrive presque à 0 à 40 °C. En réalité, une eau à 40 °C dissout encore un peu de CO₂.
+    questions:
+      - id: "1"
+        points: 0.75
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **1.** En **exploitant** les données du document 1, **calculer** la différence entre la quantité des émissions de CO₂ et celle de CO₂ absorbé en 1995 et en 2015, puis **formuler** un problème scientifique en relation avec cette différence. **(0.75pt)**
+        corrige_officiel: |-
+          **Calcul de la différence entre la quantité des émissions de CO₂ et celle du CO₂ absorbé par les océans :**
+
+          - en 1995 : 25Gt/an – 15Gt/an = 10 Gt/an **(0.25pt)**
+          - en 2015 : 45Gt/an – 20Gt/an = 25 Gt/an **(0.25pt)**
+
+          **Formulation du problème :** (Accepter toute formulation logique tel que) **(0.25pt)**
+
+          Augmentation de la différence entre les quantités émises de CO₂ et celles absorbées par les océans en fonction du temps → accumulation du CO₂ dans l'atmosphère. Comment expliquer cette accumulation ?
+        reasoning: |-
+          **Lis quatre points.** Pour chaque année, monte jusqu'aux deux courbes, puis va vers l'axe de gauche.
+
+          - 1995 : émission 25, absorption 15. Différence : 25 − 15 = **10 Gt/an**.
+          - 2015 : émission 45, absorption 20. Différence : 45 − 20 = **25 Gt/an**.
+
+          **Que veut dire cette différence ?** C'est le CO₂ que les océans n'ont pas pris. Il s'accumule en grande partie dans l'air.
+
+          **Formuler un problème, c'est écrire une question** sur ce qui t'étonne. Ici, la différence passe de 10 à 25 Gt/an. Écris par exemple : « Pourquoi la différence entre le CO₂ émis et le CO₂ absorbé par les océans augmente-t-elle entre 1995 et 2015 ? »
+
+          **L'oubli fréquent :** l'unité, et le point d'interrogation.
+      - id: "2"
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **Donnée 2 :** Pour expliquer la variation de la différence entre la quantité des émissions de CO₂ et celle du CO₂ absorbé par les océans entre 1995 et 2015, on propose l'exploitation des documents suivants :
+
+          - La figure (a) du document 2 représente le fonctionnement des océans comme réservoir naturel de carbone et la figure (b) du même document présente les différents réservoirs naturels de carbone.
+          - La figure (a) du document 3 présente la variation de la température de l'eau dans les océans (Calculée par rapport à la température moyenne du 20ème siècle) due au réchauffement climatique entre 1995 et 2015. La figure (b) du même document présente le résultat d'une étude expérimentale mesurant la variation de la quantité de CO₂ dissoute en fonction de la température de l'eau.
+
+          [[figure:2024-n-pc-x3-document-2]]
+
+          | Réservoirs du carbone | La quantité de carbone stocké (Gt) |
+          |:-:|:-:|
+          | Lithosphère (Sédiments) | 50000000 |
+          | Hydrosphère (Eau) | 39000 |
+          | Atmosphère (Air) | 760 |
+          | Biosphère (Etres vivants) | 610 |
+
+          **Document 2, figure (b)**
+
+          [[figure:2024-n-pc-x3-document-3]]
+
+          **2.** En **exploitant** les figures du document 2, **déduire** le lieu final de stockage du CO₂. **(1pt)**
+        corrige_officiel: |-
+          **Exploitation du document 2**
+
+          **La figure (a) : (0.5pt)**
+
+          - Dissolution du CO₂ atmosphérique dans l'eau océanique.
+          - Assimilation d'une partie du CO₂ par les algues au cours de la photosynthèse pour former la matière organique et réaction de l'autre partie avec le Ca²⁺ pour former le calcaire.
+          - Dépôt de la matière organique et du calcaire dans les sédiments océaniques.
+
+          **La figure (b) : (0.25pt)**
+
+          - La lithosphère (sédiments) stocke la quantité la plus importante du carbone.
+
+          **Déduction :** Le lieu final de stockage de CO₂ est la lithosphère (sédiments). **(0.25pt)**
+        reasoning: |-
+          **Figure (a) : suis les flèches, du haut vers le bas.**
+
+          1. Le CO₂ de l'air se **dissout** dans l'eau.
+          2. Dans l'eau, il prend deux chemins. Avec le Ca²⁺, il forme du **calcaire** (CaCO₃). Avec les **algues**, par photosynthèse, il devient de la **matière organique**.
+          3. Les deux chemins finissent au même endroit : ils se **déposent dans les sédiments**.
+
+          **Figure (b) : trouve le plus grand nombre.** La lithosphère contient 50 000 000 Gt de carbone. L'eau n'en a que 39 000, soit plus de mille fois moins.
+
+          **Déduis.** Les flèches finissent dans les sédiments, et le plus gros stock est dans les sédiments. Le lieu final de stockage est la **lithosphère**, c'est-à-dire les sédiments.
+
+          **Le piège :** répondre « l'océan ». L'océan est l'étape du milieu, pas la fin du trajet.
+      - id: "3"
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3.** En **exploitant** le document 3 et les données précédentes, **expliquer** la variation de la différence entre la quantité des émissions de CO₂ et celle de CO₂ absorbée par les océans entre 1995 et 2015. **(1pt)**
+        corrige_officiel: |-
+          **Exploitation du document 3 : (0.5pt)**
+
+          - Figure(a) : La variation de la température de l'eau océanique augmente de 0.2°C à 0.8°C entre 1995 et 2015.
+          - Figure (b) : La dissolution du CO₂ dans l'eau diminue de 1.2 mol/l à 0 mol/l avec l'augmentation de la température de l'eau de 0°C à 40°C.
+
+          **Explication : (0.5pt)**
+
+          Réchauffement climatique → Augmentation de la température des eaux océaniques → Diminution de la dissolution du CO₂ dans l'eau océanique → Diminution de dépôt de la matière organique et du calcaire dans les sédiments océaniques → Diminution de la capacité de stockage de CO₂ par les océans entre 1995 et 2015.
+        reasoning: |-
+          **Lis les deux figures, avec des chiffres.**
+
+          - Figure (a) : l'écart de température de l'eau passe de **0,2 °C** en 1995 à **0,8 °C** en 2015. L'océan se réchauffe.
+          - Figure (b) : quand l'eau passe de 0 à 40 °C, le CO₂ dissous passe de **1,2 mol/L** à presque **0**. Une eau chaude dissout **moins** de CO₂. Pense à une boisson gazeuse : tiède, elle perd ses bulles plus vite.
+
+          **Mets les deux ensemble.**
+
+          1. Le climat se réchauffe, donc l'eau des océans aussi.
+          2. L'eau plus chaude dissout moins bien le CO₂.
+          3. Il se forme moins de calcaire et de matière organique, donc moins de dépôts dans les sédiments.
+          4. Les océans peuvent stocker une moins grande part du CO₂ émis.
+          5. Dans le même temps, les émissions augmentent (document 1). La différence se creuse : de 10 à 25 Gt/an.
+
+          **L'oubli fréquent :** décrire les deux courbes sans les relier. Le lien, c'est la **température** : elle est dans les deux figures.
+      - id: "4"
+        points: 1.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **Donnée 3 :** Les experts du GIEC ont proposé trois scénarios possibles de la variation de la température moyenne de la terre à l'horizon de 2100 selon les mesures prises pour l'atténuation du réchauffement climatique (document 4). Parmi ces mesures, la technique de captage et de stockage de CO₂ qui consiste à capter le CO₂ lors de sa production par les usines puis à le stocker dans les sédiments profonds. La capacité de stockage artificiel du CO₂ dans ces sédiments peut atteindre 2000 Gt.
+
+          [[figure:2024-n-pc-x3-document-4]]
+
+          **4. En utilisant** le document 4, les données précédentes et vos connaissances, **calculer** la différence de la variation de la température selon chaque scénario entre 2000 et 2100 puis **justifier** le recours à la technique de captage et de stockage artificiel de CO₂ pour éviter le scénario qui aura le plus grand impact sur le réchauffement climatique . **(1.25pt)**
+        corrige_officiel: |-
+          **Calcul de la différence** de la variation de la température selon chaque scénario entre 2000 et 2100 : (les valeurs numériques sont approximatives) **(0.75pt)**
+
+          - **Scénario 1 :** 1.5 – 0 = 1.5 °C
+          - **Scénario 2 :** 2.5 – 0 = 2.5 °C
+          - **Scénario 3 :** 4.5 – 0 = 4.5 °C
+
+          **Justification : (0.5pt)**
+
+          La technique de captage et de stockage artificiel du CO₂ → Stockage du CO₂ dans les sédiments profonds → Limiter l'émission du CO₂ dans l'atmosphère → Limiter l'augmentation de la température moyenne de la surface terrestre → l'atténuation du réchauffement climatique → éviter le scénario 3 ayant le plus grand impact sur le réchauffement climatique.
+        reasoning: |-
+          **Calculer.** En 2000, les trois courbes partent du même point : 0 °C. Lis chaque courbe en 2100 et enlève 0.
+
+          - Scénario 1 : 1,5 − 0 = **1,5 °C**
+          - Scénario 2 : 2,5 − 0 = **2,5 °C**
+          - Scénario 3 : 4,5 − 0 = **4,5 °C**
+
+          Le plus grave est le scénario **3** : c'est celui où l'on ne fait rien.
+
+          **Justifier.** Pars de la technique et avance pas à pas.
+
+          1. On capte le CO₂ à la sortie de l'usine.
+          2. On l'enferme dans les sédiments profonds, là où la nature le stocke déjà (question 2).
+          3. Moins de CO₂ arrive dans l'air.
+          4. L'effet de serre augmente moins, donc la température monte moins.
+          5. On évite le scénario 3.
+
+          Tu peux ajouter un chiffre de l'énoncé : ces sédiments peuvent recevoir jusqu'à **2000 Gt**, soit plus de 40 ans d'émissions au rythme de 2015 (45 Gt/an).
+
+          **L'oubli fréquent :** faire un seul calcul. Il y en a trois, et ils valent 0,75 point.

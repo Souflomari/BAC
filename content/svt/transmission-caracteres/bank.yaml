@@ -1787,3 +1787,439 @@ entries:
           Écris le nom des chromosomes, le nom des gènes, la distance et l'échelle.
 
           **Le piège :** mettre les trois gènes sur le même trait. Le gène des yeux est sur X : on ne peut pas mesurer sa distance aux deux autres.
+
+  # 2024 rattrapage, filière Sciences Physiques (« SVT-PC » : une autre épreuve que celle de la filière SVT).
+  # Sujet et corrigé : docs/sujets/svt/epreuve-2024-rattrapage-filiere-pc.md. Les questions 1 et 2 portent sur
+  # l'expression de l'information génétique : elles y renvoient (`revoir`).
+  - id: bk-2024-r-x2-pc
+    title: "La progranuline, puis la couleur et les poils des souris"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 2"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 3 à 5 sur 6
+        (https://www.alloschool.com/element/145839) ; corrigé RR 34F, pages 2 à 4 sur 4
+        (https://www.alloschool.com/element/145840). Barème : 0,75 + 1,25 + 1,5 + 1,5 + 1 = 6. Documents 1 et 2
+        redessinés d'après les tracés du sujet ; les deux tableaux de croisement sont servis en tableaux. Dans
+        l'échiquier du corrigé, la case G//G L//ℓ est barrée d'une croix : c'est dit en toutes lettres. Coquilles du
+        corrigé gardées : « gène létale », « résultats obtenues » ; pourcentages tronqués gardés (67,54 % et 24.33 %).
+    intro: |-
+      Afin d'étudier les mécanismes de l'expression de l'information génétique et de la transmission de certains caractères héréditaires, on propose l'exploitation des données suivantes :
+    questions:
+      - id: "1"
+        points: 0.75
+        revoir: pilote/expression-genetique
+        stem: |-
+          **I.** La dégénérescence lobaire fronto-temporale (DLFT) est une maladie neurodégénérative qui se caractérise par des troubles de motricité. Les recherches ont montré un lien entre la DLFT et une protéine nommée « **Progranuline** » codée par le gène PRG dans le tissu nerveux du cortex cérébral. Afin de comprendre l'origine génétique de cette maladie, on propose les données suivantes :
+
+          **Donnée 1 :** La progranuline est secrétée par des cellules de soutien au niveau du cortex cérébral et agit sur les cellules nerveuses. La figure (a) du document 1 représente l'effet de la progranuline sur les cellules nerveuses chez une personne saine et la figure (b) du même document représente le taux plasmatique de la progranuline normale chez une personne saine et chez une personne atteinte de la DLFT.
+
+          [[figure:2024-r-pc-x2-document-1]]
+
+          **1.** En se basant sur les données du document 1, **décrire** le mode d'action de la progranuline sur les cellules nerveuses puis **montrer** la relation entre le taux plasmatique de la progranuline et l'état de santé de la personne. **(0.75pt)**
+        corrige_officiel: |-
+          **Description du mode d'action de la progranuline :**
+
+          La progranuline secrétée par la cellule de soutien se fixe sur ses récepteurs à la surface de la cellule nerveuse entraînant sa maturation et sa protection. **(0.25)**
+
+          **Relation entre le taux plasmatique de la progranuline et l'état de santé de la personne :**
+
+          - Taux plasmatique de la progranuline inférieur au seuil (25 ng/ml < 75 ng/ml )→ Dégénérescence des cellules nerveuses → Personne atteinte de la DLFT. **(0.25)**
+          - Taux plasmatique de la progranuline supérieur au seuil (125 ng/ml>75 ng/ml )→ Maturation et protection des cellules nerveuses → Personne saine. **(0.25)**
+        reasoning: |-
+          **Décrire : suis les flèches de la figure (a).**
+
+          1. La cellule de soutien libère la progranuline.
+          2. La progranuline se fixe sur les **récepteurs** de la cellule nerveuse.
+          3. La cellule nerveuse mûrit et elle est protégée.
+
+          Une phrase suffit, avec ces trois étapes.
+
+          **La relation : compare chaque barre au seuil.** Le seuil est à 75 ng/ml. En dessous, les cellules nerveuses dégénèrent : elles s'abîment et meurent.
+
+          - Personne atteinte : 25 ng/ml. C'est **moins** que 75. Ses cellules nerveuses dégénèrent.
+          - Personne saine : 125 ng/ml. C'est **plus** que 75. Ses cellules nerveuses sont protégées.
+
+          **L'oubli fréquent :** comparer 25 à 125 sans parler du seuil. C'est le seuil qui relie le taux à la santé.
+      - id: "2"
+        points: 1.25
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2 :** Le document 2 présente un fragment du gène PRG ainsi que la séquence peptidique qui lui correspond chez une personne saine et chez une personne atteinte de la DLFT.
+
+          [[figure:2024-r-pc-x2-document-2]]
+
+          **2. En exploitant** le document 2, **expliquer** l'origine génétique de la DLFT. **(1.25pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          Mutation par substitution du nucléotide G par A au niveau du triplet 493 du brin transcrit du gène PRG (Accepter la réponse : C par T du brin non transcrit). **(0.25)**
+
+          → Apparition d'un codon non-sens UGA au niveau de l'ARNm et arrêt de la traduction. **(0.5)**
+
+          → Synthèse d'une Progranuline incomplète (non fonctionnelle) → Taux plasmatique de la progranuline normale est inférieur au seuil. **(0.25)**
+
+          → Dégénérescence des cellules nerveuses → Personne atteinte de la DLFT. **(0.25)**
+        reasoning: |-
+          **Trouve la différence.** Compare les deux brins transcrits, triplet par triplet. Un seul change, le numéro **493** : GCT devient ACT. Le premier nucléotide, G, est remplacé par A. C'est une mutation par **substitution**.
+
+          **Passe à l'ARNm.** On le lit en face du brin transcrit, avec U à la place de T.
+
+          - Personne saine : GCT donne le codon **CGA**, qui code Arg.
+          - Personne atteinte : ACT donne le codon **UGA**.
+
+          La remarque du document dit que UGA est un codon **STOP**.
+
+          **Déroule les conséquences.**
+
+          1. Le ribosome s'arrête au triplet 493. La chaîne finit à Ala, le numéro 492.
+          2. La progranuline est trop courte : elle ne fonctionne pas.
+          3. Le taux de progranuline normale passe sous le seuil (question 1).
+          4. Les cellules nerveuses dégénèrent : c'est la DLFT.
+
+          **Un raccourci pour vérifier :** le brin **non transcrit** se lit comme l'ARNm, avec T à la place de U. TGA s'y lit directement : UGA.
+
+          **L'oubli fréquent :** s'arrêter à « protéine incomplète ». Il faut aller du gène jusqu'à la **maladie**.
+      - id: 3-a
+        points: 1.5
+        revoir: pilote/transmission
+        stem: |-
+          **II.** Pour comprendre le mode de transmission de deux caractères héréditaires non liés au sexe chez les souris : la couleur du corps (jaune ou gris) et la longueur des poils (courts ou longs), les chercheurs ont supposé que les deux caractères sont gouvernés par deux gènes indépendants. Pour vérifier l'hypothèse proposée, ces chercheurs ont réalisé les croisements suivants :
+
+          **Croisement 1 :**
+
+          | Parents | Génération F₁ |
+          |---|---|
+          | Souris femelles jaunes à poils courts **X** Souris mâles jaunes à poils longs | 102 souris jaunes à poils longs ; 49 souris grises à poils longs |
+
+          **3.** Selon l'hypothèse des chercheurs et à partir des résultats du croisement 1 :
+
+          **a. Déterminer** le type de dominance pour chaque gène puis **donner** les génotypes des parents du premier croisement. **Justifier** votre réponse. **(1.5pt)**
+
+          ***Utiliser les symboles : G et g pour la couleur du corps ; L et ℓ pour la longueur des poils.***
+        corrige_officiel: |-
+          **a. Type de dominance et génotypes des parents avec justification :**
+
+          **Type de dominance et justification :**
+
+          **Pour le caractère « couleur du corps » :** La génération F₁ est hétérogène avec apparition de souris à corps gris → L'allèle responsable de la couleur jaune du corps est dominant «G» et celui responsable de la couleur grise du corps est récessif «g». **(0.25pt)**
+
+          **Pour le caractère « Longueur des poils » :** La génération F₁ est homogène constituée d'individus avec des poils longs ( Phénotype de l'un des parents) → L'allèle responsable des poils longs est dominant « L » et celui responsable des poils courts est récessif « ℓ ». **(0.25pt)**
+
+          **Les génotypes des parents et justification :**
+
+          **Pour le caractère « couleur du corps » :** La génération F₁ est hétérogène → les parents sont hybrides (hétérozygotes). **(0.25pt)**
+
+          **Pour le caractère « Longueur des poils » :** La génération F₁ est homogène → les parents sont de lignée pure (homozygotes) selon la 1ère loi de Mendel. **(0.25pt)**
+
+          → Le génotype des parents : ♀ G//g ℓ//ℓ ; ♂ G//g L//L **(0.5pt)**
+        reasoning: |-
+          **Traite un caractère à la fois.** Cache l'autre avec ta main.
+
+          **La couleur.** Les deux parents sont jaunes, et pourtant 49 petits sont gris.
+
+          - Le gris était donc **caché** chez les parents. Un allèle caché est **récessif** : gris = g, jaune = G.
+          - Un petit gris est g//g. Il a reçu un g de chaque parent. Chaque parent, jaune, porte donc les deux allèles : **G//g**.
+
+          **La longueur des poils.** Un parent a les poils courts, l'autre les poils longs. **Tous** les petits ont les poils longs.
+
+          - Le caractère qui l'emporte est **dominant** : long = L, court = ℓ.
+          - Pour les poils, toute la F₁ se ressemble : les parents sont de lignée pure, d'après la 1ère loi de Mendel. L'un est ℓ//ℓ, l'autre L//L.
+
+          **Réunis les deux.** La femelle est jaune à poils courts : **G//g ℓ//ℓ**. Le mâle est jaune à poils longs : **G//g L//L**.
+
+          **Le piège des symboles :** ici G veut dire **jaune**, pas gris. L'énoncé donne les lettres, et la majuscule va à l'allèle dominant.
+      - id: 3-b
+        points: 1.5
+        revoir: pilote/transmission
+        stem: |-
+          **b. Expliquer** les résultats du croisement 1 **en utilisant** l'échiquier de croisement. **(1.5pt)**
+        corrige_officiel: |-
+          **b. Interprétation chromosomique du 1er croisement :**
+
+          | Parents | ♀ | ♂ |
+          |---|:-:|:-:|
+          | Phénotypes | [G ; ℓ] | [G ; L] |
+          | Génotypes | G//g ℓ//ℓ | G//g L//L |
+          | Gamètes **(0.25)** | 1/2 G/ ℓ/ ; 1/2 g/ ℓ/ | 1/2 G/ L/ ; 1/2 g/ L/ |
+
+          **Echiquier de croisement : (0.5)**
+
+          | Gamètes ♂ \ Gamètes ♀ | 1/2 G/ ℓ/ | 1/2 g/ ℓ/ |
+          |:-:|:-:|:-:|
+          | 1/2 G/ L/ | G//G L//ℓ 1/4 [G ; L] *(case barrée d'une croix)* | G//g L//ℓ 1/4 [G ; L] |
+          | 1/2 g/ L/ | G//g L//ℓ 1/4 [G ; L] | g//g L//ℓ 1/4 [g ; L] |
+
+          Les résultats théoriques : 3/4 [G ; L] ; 1/4 [g ; L]
+
+          Les résultats expérimentaux : 67,54% ≈ 2/3 [G ; L] ; 32,45% ≈ 1/3 [g ; L]
+
+          Les résultats théoriques ne sont pas conformes aux résultats expérimentaux. **(0.5pt)**
+
+          **Explication : (0.25pt)**
+
+          Cette différence peut s'expliquer par la présence d'un gène létale pour le caractère « couleur du corps » à l'état homozygote pour l'allèle dominant : G//G.
+        reasoning: |-
+          **Les gamètes.** Chaque parent est G//g : la moitié de ses gamètes porte G, l'autre moitié porte g. Pour les poils, chaque parent n'a qu'une sorte d'allèle : ℓ chez la femelle, L chez le mâle. Chacun fait donc **deux** sortes de gamètes.
+
+          **L'échiquier.** Deux sur deux : quatre cases de ¼. Trois cases contiennent G (jaunes), une seule est g//g (grise). On attend **3/4** de jaunes et **1/4** de grises.
+
+          **Compare avec l'élevage.** Total : 102 + 49 = 151 souris.
+
+          - Jaunes : 102 ÷ 151 ≈ 67,5 %, soit environ **2/3**.
+          - Grises : 49 ÷ 151 ≈ 32,5 %, soit environ **1/3**.
+
+          Ce n'est pas 3/4 et 1/4.
+
+          **D'où vient l'écart ?** Passer de 3 jaunes pour 1 grise à **2** jaunes pour 1 grise, c'est perdre **une case** jaune. Deux des cases jaunes sont G//g, comme les parents, qui vivent bien. La case qui manque est donc **G//G** : ces souris meurent avant la naissance. On dit que l'allèle G est **létal** à l'état homozygote.
+
+          **À retenir :** 2/3 et 1/3 au lieu de 3/4 et 1/4, pense tout de suite à un gène létal.
+      - id: "4"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **Croisement 2 :**
+
+          | Parents | Génération F'₂ |
+          |---|---|
+          | Souris femelles jaunes à poils longs de la génération F₁ **X** Souris mâles grises à poils courts | 110 souris jaunes à poils courts ; 114 souris jaunes à poils longs ; 114 souris grises à poils courts ; 114 souris grises à poils longs |
+
+          **4.** A partir du croisement 2, **montrer** que les résultats obtenus sont compatibles avec la troisième loi de Mendel puis **vérifier** l'hypothèse proposée. **(1pt)**
+        corrige_officiel: |-
+          - Le croisement 2 est un croisement test. **(0.25)**
+          - Le croisement test a donné 4 phénotypes avec les proportions suivantes : **(0.25)**
+
+          [G ; ℓ] : 24.33% ; [G ; L] : 25.22% ; [g ; ℓ] : 25.22% ; [g ; L] : 25.22%
+
+          - Les proportions des phénotypes obtenues sont égales entre elles et proches de 25%
+
+          Donc les résultats obtenues sont compatibles avec la 3ème loi de Mendel. **(0.25)**
+
+          **Vérification de l'hypothèse :** l'hypothèse proposée par les chercheurs est vérifiée → les deux gènes étudiés sont indépendants. **(0.25)**
+        reasoning: |-
+          **Reconnais le croisement.** Le mâle est gris à poils courts : il a les deux caractères récessifs, donc g//g ℓ//ℓ. Croiser avec un double récessif, c'est un **croisement test**. Le mâle ne donne que g et ℓ : l'aspect des petits montre directement les gamètes de la femelle F₁.
+
+          **Calcule les pourcentages.** Total : 110 + 114 + 114 + 114 = 452.
+
+          - 110 ÷ 452 ≈ 24,3 %
+          - 114 ÷ 452 ≈ 25,2 %, trois fois
+
+          **Que dit la 3ème loi de Mendel ?** Les allèles de deux gènes se séparent **indépendamment** dans les gamètes. La femelle F₁ est G//g L//ℓ. Elle doit faire quatre sortes de gamètes, 25 % de chaque. On trouve bien quatre phénotypes, chacun proche de 25 %.
+
+          **Vérifie l'hypothèse.** Les chercheurs supposaient deux gènes indépendants : c'est **confirmé**.
+
+          **Pour comparer :** si les gènes étaient liés, deux phénotypes seraient nombreux et les deux autres rares.
+  - id: bk-2024-n-x2-pc
+    title: "L'émail des dents, puis le corps et les ailes de la drosophile"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 2"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Physiques, code NS 34F, pages 3 à 5 sur 6
+        (https://www.alloschool.com/element/145837) ; corrigé NR 34F, pages 2 et 3 sur 4
+        (https://www.alloschool.com/element/145838). Barème : 1 + 2 + 1,5 + 1,5 = 6. Documents 1 et 3 et dessin des
+        ailes redessinés d'après les tracés du sujet ; document 2 servi en tableau. Tournures gardées :
+        « correspondantes », « Amélogénèse » et « amélogenèse », « personne atteinte » et « personne malade ».
+    intro: |-
+      Dans le cadre de l'étude des mécanismes de l'expression de l'information génétique et de la transmission de certains caractères héréditaires, on propose l'exploitation des données suivantes :
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/expression-genetique
+        stem: |-
+          **I.** L'émail dentaire est un tissu minéralisé dur qui recouvre la partie externe des dents et les protège. La formation de l'émail dentaire (Amélogénèse) est réalisée par des cellules appelées améloblastes. Ces cellules sécrètent une protéine « **Amélogénine** » responsable de l'amélogénèse. L'amélogénèse imparfaite est une maladie héréditaire, qui se caractérise par des difficultés de mastication et des douleurs dentaires. Pour comprendre l'origine génétique de cette maladie, on propose l'exploitation des données suivantes :
+
+          **Donnée 1 :** Le document 1 représente la relation entre l'amélogénine et l'état de l'émail dentaire chez une personne saine et chez une personne atteinte par l'amélogénèse imparfaite.
+
+          [[figure:2024-n-pc-x2-document-1]]
+
+          **1. En se basant** sur le document 1, **montrer** la relation protéine – caractère. **(1 pt)**
+        corrige_officiel: |-
+          **Relation protéine-caractère :**
+
+          **Chez la personne saine** : Production d'amélogénine normale par les améloblastes → Minéralisation normale de l'émail → Amélogénèse normale → émail dentaire normal (Phénotype normal) **(0.25pt)**
+
+          **Chez la personne malade** : Production d'amélogénine anormale par les améloblastes → Minéralisation faible de l'émail → Amélogénèse imparfaite → émail dentaire anormal (Phénotype anormal) **(0.25pt)**
+
+          → Tout changement au niveau de la protéine (Amélogénine) entraîne un changement des phénotypes du caractère (état de l'émail dentaire) d'où la relation protéine-caractère. **(0.5pt)**
+        reasoning: |-
+          **Trouve d'abord les deux mots.** La **protéine**, ici, c'est l'amélogénine. Le **caractère**, c'est l'état de l'émail des dents.
+
+          **Suis chaque colonne du document, du haut vers le bas.**
+
+          - Personne saine : amélogénine **normale** → minéralisation normale → émail **normal**.
+          - Personne atteinte : amélogénine **anormale** → minéralisation faible → émail **anormal**.
+
+          **Conclus.** La protéine change, et le caractère change avec elle. Donc la protéine détermine le caractère : c'est la relation protéine-caractère.
+
+          **L'oubli fréquent :** décrire les deux colonnes sans conclure. La conclusion vaut 0,5 point, la moitié de la question.
+      - id: "2"
+        points: 2
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2 :** L'amélogénine est codée par un gène nommé « AMELX » qui existe sous deux formes alléliques : normale et mutée. Le document 2 présente un fragment du brin non transcrit pour chacun des deux allèles. Le document 3 présente le tableau du code génétique.
+
+          | Numéros des triplets (Sens de lecture →) | 1 | 2 | 3 | 4 | 5 |
+          |---|:-:|:-:|:-:|:-:|:-:|
+          | **Fragment de l'allèle normal** | … AAT | CAT | CCC | CGT | GCT… |
+          | **Fragment de l'allèle muté** | … AAT | CAT | CTC | CGT | GCT… |
+
+          **Document 2**
+
+          [[figure:2024-n-pc-x2-document-3]]
+
+          **2.** En **se basant** sur les données des documents 2 et 3, **déterminer** la séquence de l'ARNm et la séquence des acides aminés correspondantes à chacun des fragments de l'allèle normal et de l'allèle muté puis **expliquer** l'origine génétique de l'amélogénèse imparfaite. **(2pts)**
+        corrige_officiel: |-
+          **Séquences des ARNm et d'acides aminés :**
+
+          L'allèle normal :
+
+          - ARNm : … AAU CAU CCC CGU GCU… **(0.25pt)**
+          - Séquence d'acides aminés : Asn - His - Pro - Arg - Ala **(0.25pt)**
+
+          L'allèle muté :
+
+          - ARNm : … AAU CAU CUC CGU GCU… **(0.25pt)**
+          - Séquence d'acides aminés : Asn - His - Leu - Arg – Ala **(0.25pt)**
+
+          **Explication de l'origine génétique de l'amélogenèse imparfaite :**
+
+          Mutation par substitution du nucléotide N° 2 : **C** par **T** au niveau du 3ème triplet (nucléotide N°8) du brin non transcrit du gène AMELX (Accepter la réponse : **G** par **A** dans le brin transcrit) **(0.25pt)**
+
+          → Changement du codon **CCC** en **CUC** au niveau de l'ARNm. **(0.25pt)**
+
+          → Changement de l'acide aminé **Pro** en **Leu** au niveau de la séquence peptidique → Synthèse d'une amélogénine anormale. **(0.25pt)**
+
+          → Minéralisation faible de l'émail → Amélogénèse imparfaite (Maladie). **(0.25pt)**
+        reasoning: |-
+          **Regarde quel brin on te donne.** L'énoncé dit : le brin **non transcrit**. C'est le cas facile : l'ARNm a la même séquence, avec **U** à la place de **T**.
+
+          **Écris l'ARNm, puis lis le tableau codon par codon.**
+
+          - Allèle normal : AAU CAU **CCC** CGU GCU → Asn - His - **Pro** - Arg - Ala
+          - Allèle muté : AAU CAU **CUC** CGU GCU → Asn - His - **Leu** - Arg - Ala
+
+          Pour lire un codon : première lettre à gauche, deuxième lettre en haut, troisième lettre à droite.
+
+          **Trouve la différence.** Seul le triplet **3** change : CCC devient CTC. Sa deuxième lettre, C, est remplacée par T. Un nucléotide en remplace un autre : c'est une mutation par **substitution**.
+
+          **Va du gène jusqu'à la maladie.**
+
+          1. Gène : C remplacé par T dans le triplet 3.
+          2. ARNm : CCC devient CUC.
+          3. Protéine : Pro est remplacé par Leu. L'amélogénine est anormale.
+          4. Caractère : l'émail est peu minéralisé. C'est l'amélogénèse imparfaite.
+
+          **Le piège :** chercher les bases complémentaires (AAT → UUA). On ne le fait que si le brin donné est le brin **transcrit**.
+      - id: "3"
+        points: 1.5
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **II.** Pour comprendre le mode de transmission de deux caractères héréditaires chez la drosophile : la couleur du corps et l'aspect des nervures des ailes. On propose l'exploitation des résultats des croisements suivants :
+
+          - **Premier croisement :** entre des femelles de race pure à corps gris et aux ailes avec nervures transversales et des mâles de race pure à corps jaune et aux ailes sans nervures transversales. La génération F₁ obtenue est composée d'individus à corps gris et aux ailes avec nervures transversales.
+
+          [[figure:2024-n-pc-x2-ailes]]
+
+          - **Deuxième croisement :** entre des femelles de race pure à corps jaune et aux ailes sans nervures transversales et des mâles de race pure à corps gris et aux ailes avec nervures transversales. La génération F₁ obtenue est composée de femelles à corps gris et aux ailes avec nervures transversales et de mâles à corps jaune et aux ailes sans nervures transversales.
+
+          **3.** En vous **basant** sur les résultats des deux croisements, **déterminer**, en **justifiant** votre réponse, le mode de transmission des deux caractères héréditaires étudiés. **(1.5pt)**
+        corrige_officiel: |-
+          **Le mode de transmission des deux caractères avec justification :**
+
+          Tous les individus de la génération F₁ issue du premier croisement ont un corps gris et des ailes avec nervures transversales donc : **(0.25pt)**
+
+          - Vérification de la première loi de Mendel. **(0.25pt)**
+          - L'allèle responsable de la couleur grise du corps est dominant « G » et celui responsable de la couleur jaune est récessif « g ».
+          - L'allèle responsable des ailes avec nervures transversales est dominant « N » et celui responsable des ailes sans nervures transversales est récessif « n ». **(0.25pt)**
+
+          Les deux gènes étudiés sont liés au sexe et portés par le chromosome sexuel X. **(0.25pt)**
+
+          **Accepter l'une des justifications : (0.25pt)**
+
+          - Les parents du deuxième croisement sont de races pures et la génération F₁ est hétérogène donc exception de la 1ère loi de Mendel (non vérification de la 1ère loi de Mendel).
+          - Les croisements 1 et 2 sont réciproques et donnent des résultats différents malgré que les parents sont de race pure.
+          - Hérédité croisée.
+
+          Les deux gènes étudiés sont portés par le chromosome sexuel X → Les deux gènes sont liés. **(0.25pt)**
+        reasoning: |-
+          Trois questions, dans l'ordre.
+
+          **1. Qui domine ?** Regarde le premier croisement. Les parents sont de race pure et toute la F₁ se ressemble : c'est la première loi de Mendel. L'aspect visible en F₁ est celui de l'allèle **dominant**.
+
+          - Corps gris : **G** domine. Corps jaune : g.
+          - Avec nervures transversales : **N** domine. Sans : n.
+
+          **2. Le sexe joue-t-il un rôle ?** Le deuxième croisement est l'inverse du premier : on a échangé la mère et le père. Si le sexe ne jouait aucun rôle, on aurait la même F₁. Or cette fois, les fils et les filles sont **différents**. Les gènes sont donc **liés au sexe**.
+
+          Sur quel chromosome ? Les filles ressemblent au père, les fils ressemblent à la mère. Un fils reçoit son **X** de sa mère et son Y de son père. Il a l'aspect de sa mère : les gènes sont donc sur le **X**. C'est l'**hérédité croisée**.
+
+          **3. Les deux gènes sont-ils liés ?** Ils sont tous les deux sur le chromosome X. Deux gènes portés par le même chromosome sont **liés**.
+
+          **L'oubli fréquent :** s'arrêter à « liés au sexe ». Il faut aussi écrire « liés **entre eux** ».
+      - id: "4"
+        points: 1.5
+        revoir: pilote/transmission
+        stem: |-
+          **4.** Sachant que la distance entre les deux gènes étudiés est : 13,4 cM, **donner** les résultats attendus du croisement entre les individus de F₁ issus du premier croisement en **vous aidant** d'un échiquier de croisement. **(1.5 pt)**
+
+          ***Utilisez les symboles « G » et « g » pour le caractère couleur du corps et les symboles « N » et « n » pour le caractère aspect des nervures des ailes.***
+        corrige_officiel: |-
+          **Les résultats attendus du croisement entre les individus de F₁ issus du 1er croisement :**
+
+          | Parents | ♀ (F₁) | ♂ (F₁) |
+          |---|:-:|:-:|
+          | Phénotypes | [G ; N] | [G ; N] |
+          | Génotypes **(0.25pt)** | $X_{GN}\,X_{gn}$ | $X_{GN}\,Y$ |
+          | Gamètes **(0.25pt)** | 43.3% $X_{GN}$ ; 43.3% $X_{gn}$ ; 6.7% $X_{Gn}$ ; 6.7% $X_{gN}$ | 50% $X_{GN}$ ; 50% $Y$ |
+
+          **Echiquier de croisement : (0.75pt)**
+
+          | Gamètes ♂ \ Gamètes ♀ | $X_{GN}$ 43.3% | $X_{gn}$ 43.3% | $X_{Gn}$ 6.7% | $X_{gN}$ 6.7% |
+          |:-:|:-:|:-:|:-:|:-:|
+          | $X_{GN}$ 50% | $X_{GN}\,X_{GN}$ [G ;N] 21.65% | $X_{GN}\,X_{gn}$ [G ;N] 21.65% | $X_{GN}\,X_{Gn}$ [G ;N] 3.35% | $X_{GN}\,X_{gN}$ [G ;N] 3.35% |
+          | $Y$ 50% | $X_{GN}\,Y$ [G ;N] 21.65% | $X_{gn}\,Y$ [g;n] 21.65% | $X_{Gn}\,Y$ [G ;n] 3.35% | $X_{gN}\,Y$ [g ;N] 3.35% |
+
+          **Résultats attendus : (0.25pt)**
+
+          50% ♀ [G ;N]
+
+          21.65% ♂ [G ; N] ; 21.65% ♂ [g ; n] ; 3.35% ♂ [G ;n] ; 3.35% ♂ [g ;N]
+        reasoning: |-
+          **Écris les génotypes de F₁.** Dans le premier croisement, la mère donne $X_{GN}$ et le père a $X_{gn}$ et $Y$.
+
+          - La fille F₁ reçoit un X de chacun : $X_{GN}\,X_{gn}$.
+          - Le fils F₁ reçoit le X de sa mère et le Y de son père : $X_{GN}\,Y$.
+
+          **Change la distance en pourcentages.** 13,4 cM veut dire : **13,4 %** des gamètes de la femelle sont **recombinés**.
+
+          - Recombinés, deux sortes : 13,4 ÷ 2 = **6,7 %** de $X_{Gn}$ et 6,7 % de $X_{gN}$.
+          - Parentaux, le reste : 100 − 13,4 = 86,6 %. Deux sortes : 86,6 ÷ 2 = **43,3 %** de $X_{GN}$ et 43,3 % de $X_{gn}$.
+
+          Le mâle n'a qu'un seul X. Pour ces gènes, il ne peut pas recombiner : 50 % de $X_{GN}$ et 50 % de $Y$.
+
+          **Remplis l'échiquier.** Dans chaque case, multiplie les deux pourcentages.
+
+          - 43,3 % × 50 % = **21,65 %**
+          - 6,7 % × 50 % = **3,35 %**
+
+          **Rassemble les résultats.**
+
+          - Les femelles reçoivent toutes $X_{GN}$ de leur père : elles sont **toutes [G ; N]**. 21,65 + 21,65 + 3,35 + 3,35 = 50 %.
+          - Les mâles n'ont que le X de leur mère, et rien ne le cache : 21,65 % [G ; N], 21,65 % [g ; n], 3,35 % [G ; n], 3,35 % [g ; N].
+
+          **Vérifie :** 50 + 21,65 + 21,65 + 3,35 + 3,35 = 100 %.
+
+          **Le piège :** donner 13,4 % à chaque gamète recombiné. C'est 13,4 % pour les **deux** ensemble.

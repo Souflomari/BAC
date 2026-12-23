@@ -42,13 +42,17 @@ Avant 2016 : pas de version française à ces adresses.
 ## Sciences Physiques
 
 Sujet et corrigé téléchargés pour les vingt sessions de 2016 à 2025. Image sans texte : 2021 (tout) et 2025 normale (sujet).
-Déjà transcrit : 2024 normale (exercice 1, QCM), 2024 rattrapage (exercice 1, exercice 2 I et II, QCM, partie I).
+**2024 normale et 2024 rattrapage : tout, en mode examen** (`filiere: "SVT-PC"`).
+
+Le site n'enseigne pas encore « Utilisation des matières organiques et inorganiques » (domaine 3 du cadre de cette filière, 25 %) :
+les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
 
 | Épreuve | Documents à surveiller |
 |---|---|
 | 2025 normale | plante et cobayes (illustrations) ; carte des puits de Triffa |
 | 2025 rattrapage | carte et coupe des Vosges, nombreux diagrammes (exercice 4) |
-| 2024 normale, 2024 rattrapage | aucun impossible ; coupes de fibres dessinées (2024 rattrapage) |
+| **2024 normale** | fait |
+| **2024 rattrapage** | fait |
 | 2023 normale | carte et coupe de l'Arize |
 | 2023 rattrapage | lames minces dessinées, carte des Alpes |
 | 2022 normale | **lames minces** (exercice 3, document 3) |
@@ -80,4 +84,4 @@ Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2
 
 1. Filière SVT 2020 normale : rien à inventer, couche texte présente.
 2. SM-A 2023 normale et rattrapage (illustrations à simplifier) ; 2024 normale et rattrapage sont faites.
-3. Sciences Physiques 2024 rattrapage, puis 2024 normale : en partie transcrites.
+3. Sciences Physiques 2023 rattrapage : la mécanique de la filière est en place.

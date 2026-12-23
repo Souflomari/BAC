@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/ui/PageShell";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { listEpreuves, getEpreuve, epreuveTitre, filiereLabel, estRestitution, type ExamExercice } from "@/lib/examens";
+import { listEpreuves, getEpreuve, epreuveTitre, filiereLabel, estRestitution, CHAPITRES_SANS_LECON, type ExamExercice } from "@/lib/examens";
 import { frenchTypography } from "@/lib/frenchTypography";
 import { formatPoints } from "@/lib/bareme";
 import { EpreuveShell, type EpreuveData } from "@/components/examens/EpreuveShell";
@@ -68,7 +68,7 @@ function numeroSurLaCopie(label: string | undefined, id: string, parIdentifiant:
 }
 
 /** Les filières de l'application qui passent cette épreuve (« SExp » : PC et SVT ont la même épreuve de maths). */
-const FILIERES_DE: Record<string, FiliereId[]> = { SPC: ["pc"], SM: ["sm-a", "sm-b"], SExp: ["pc", "svt"], SVT: ["svt"], "SVT-SM-A": ["sm-a"] };
+const FILIERES_DE: Record<string, FiliereId[]> = { SPC: ["pc"], SM: ["sm-a", "sm-b"], SExp: ["pc", "svt"], SVT: ["svt"], "SVT-PC": ["pc"], "SVT-SM-A": ["sm-a"] };
 
 /** Les leçons interactives du chapitre d'un morceau, celles que cette filière étudie. */
 function leconsDe(x: Pick<ExamExercice, "subject" | "notionSlug">, filiere: string) {
@@ -87,6 +87,10 @@ function chapitreDe(revoir: string | undefined, filiere: string): RefChapitre | 
     if (!l) return undefined;
     const titre = frenchTypography(l.titre);
     return { subject: l.matiere, notionSlug: null, notionTitle: titre, lecons: [{ cle: l.cle, titre }] };
+  }
+  if (matiere === "sans-lecon") {
+    const titre = CHAPITRES_SANS_LECON[slug];
+    return titre ? { subject: "svt", notionSlug: null, notionTitle: titre, lecons: [] } : undefined;
   }
   const notion = loadNotion(revoir);
   if (!notion) return undefined;

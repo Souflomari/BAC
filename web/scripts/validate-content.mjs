@@ -837,7 +837,9 @@ for (const dir of dirs) {
             const [tete, cle] = String(q.revoir).split("/");
             const existe = tete === "pilote"
               ? fs.readFileSync(new URL("../src/lib/pilotes.ts", import.meta.url), "utf8").includes(`cle: "${cle}"`)
-              : fs.existsSync(path.join(REPO, "content", tete, cle ?? "?", "lesson.md"));
+              : tete === "sans-lecon"
+                ? fs.readFileSync(new URL("../src/lib/examens.ts", import.meta.url), "utf8").includes(`"${cle}": "`)
+                : fs.existsSync(path.join(REPO, "content", tete, cle ?? "?", "lesson.md"));
             if (!existe) {
               console.error(`  ✗ ${dir}/bank.yaml: ${eId}.${qid} revoir="${q.revoir}" ne nomme ni une notion ni une leçon proposée`);
               dirFail++;
