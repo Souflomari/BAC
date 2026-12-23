@@ -42,7 +42,7 @@ Avant 2016 : pas de version française à ces adresses.
 ## Sciences Physiques
 
 Sujet et corrigé téléchargés pour les vingt sessions de 2016 à 2025. Image sans texte : 2021 (tout) et 2025 normale (sujet).
-**2024 normale et 2024 rattrapage : tout, en mode examen** (`filiere: "SVT-PC"`).
+**2021 rattrapage, 2023 rattrapage, 2024 normale et 2024 rattrapage : tout, en mode examen** (`filiere: "SVT-PC"`).
 
 Le site n'enseigne pas encore « Utilisation des matières organiques et inorganiques » (domaine 3 du cadre de cette filière, 25 %) :
 les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
@@ -54,11 +54,11 @@ les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
 | **2024 normale** | fait |
 | **2024 rattrapage** | fait |
 | 2023 normale | carte et coupe de l'Arize |
-| 2023 rattrapage | lames minces dessinées, carte des Alpes |
+| **2023 rattrapage** | **tout, en mode examen** (filière `SVT-PC`) |
 | 2022 normale | **lames minces** (exercice 3, document 3) |
 | 2022 rattrapage | carte de l'oued (Meknès) |
 | 2021 normale | **caryotypes** du poulet (exercice 1) ; carte de Taza |
-| 2021 rattrapage | aucun impossible |
+| **2021 rattrapage** | **tout, en mode examen** (filière `SVT-PC`) |
 | 2020 normale | **photos de myofibrilles** (exercice 1, document 1) ; deux choix d'exercices dans la partie I |
 | 2020 rattrapage | exercice 4 ou 5 au choix : le mode examen ne sait pas encore proposer un choix |
 | 2016 à 2019 | fichiers ouverts, documents non regardés |
@@ -89,4 +89,4 @@ les cycles de développement de dix sessions, de 2018 à 2026 (`cycles-de-develo
 
 1. Filière SVT : 2016 normale, 2017 rattrapage, 2019 normale, 2020 normale et 2025 normale sont faites. Restent, sans document impossible : 2020 rattrapage, 2021 normale, 2017 normale (scan pâle).
 2. SM-A : 2020 normale, 2022 rattrapage, 2023 et 2024, normale et rattrapage, sont faites.
-3. Sciences Physiques 2023 rattrapage : la mécanique de la filière est en place.
+3. Sciences Physiques 2023 normale (carte et coupe de l'Arize) ; 2021 rattrapage et 2023 rattrapage sont faites.

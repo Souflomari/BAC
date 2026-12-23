@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : quantité de plastique, en millions de tonnes, de 1950 à 2020. Axe vertical gradué de 0 à 350 de 50 en 50 ; axe horizontal gradué de 1950 à 2020 de 10 en 10. Courbe en trait plein, « Production » : presque plate jusqu’en 1960, puis beaucoup plus raide, jusqu’à un peu plus de 350 en 2020. Courbe en tirets, « Consommation » : même allure, toujours en dessous, jusqu’à environ 250 en 2020.">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 3, document 2, page 4.
+    Courbes tracées aux coordonnées vectorielles du PDF, rapportées aux graduations.
+  -->
+  <path d="M64.9 289.4L117.3 287.2C139.5 284.2 152.4 280.1 170 274.9C187.5 269.7 204.2 265.9 222.7 257.2L275.4 223.4C297.1 204.5 306.4 204.8 328.1 172.7C357.5 137.9 363.2 127.6 380.8 105.1C418.5 64.8 416 70.2 433.6 52.7" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M66.5 295.8L80.2 295.3L93.8 295L107.5 294.5L121.2 293.7L134.8 291.9L148.3 289.6L161.8 286.8L175.3 284.1L188.7 281.1L202.2 277.9L215.4 273.9L228.1 267.8L240.4 260.9L252.8 255.2L265.2 249.5L277.3 243.5L289.1 237L301.1 230.5L312.2 222.9L322.2 214L332 204.8L342.1 196L352.1 187L361.8 177.7L371.5 168.4L381.4 159.4L392.1 151.2L402.9 143.1L414 135.4L425.3 128L433.3 122.4" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 5"/>
+  <text x="14" y="22" fill="var(--figure-ink)" font-size="13" font-weight="600">Quantité de plastique (Million de tonnes)</text>
+  <path d="M64 296L64 44" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M64 36L68.2 45L59.8 45z" fill="var(--figure-ink)"/>
+  <path d="M64 296L462 296" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M470 296L461 300.2L461 291.8z" fill="var(--figure-ink)"/>
+  <text x="506" y="338" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Années</text>
+  <text x="52" y="300.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M64 296L70 296" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="52" y="266.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <path d="M64 262L70 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="52" y="232.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">100</text>
+  <path d="M64 228L70 228" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="52" y="198.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">150</text>
+  <path d="M64 194L70 194" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="52" y="164.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">200</text>
+  <path d="M64 160L70 160" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="52" y="130.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">250</text>
+  <path d="M64 126L70 126" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="52" y="96.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">300</text>
+  <path d="M64 92L70 92" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="52" y="62.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">350</text>
+  <path d="M64 58L70 58" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="64" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1950</text>
+  <path d="M64 296L64 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="116.9" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1960</text>
+  <path d="M116.9 296L116.9 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="169.7" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1970</text>
+  <path d="M169.7 296L169.7 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="222.6" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1980</text>
+  <path d="M222.6 296L222.6 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="275.4" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1990</text>
+  <path d="M275.4 296L275.4 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="328.3" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2000</text>
+  <path d="M328.3 296L328.3 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="381.1" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2010</text>
+  <path d="M381.1 296L381.1 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="434" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2020</text>
+  <path d="M434 296L434 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="422" y="44" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Production</text>
+  <text x="330" y="250" fill="var(--figure-ink)" font-size="13" font-weight="600">Consommation</text>
+  <path d="M370 237L383 162" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

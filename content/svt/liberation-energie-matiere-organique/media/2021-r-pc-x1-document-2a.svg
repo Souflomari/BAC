@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374.2" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, figure a : dioxygène en %, en fonction du temps ; axe vertical gradué de 0 à 50 de 10 en 10, un temps T marqué sur l’axe horizontal. Milieu 1, en tirets : environ 48 % au départ, 17 % au temps T, 9 % à la fin du tracé. Milieu 2, trait plein : environ 48 % au départ, 17 % au temps T, 19 % à la fin du tracé.">
+  <!--
+    Sujet de SVT 2021, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 1, document 2, figure a, page 2.
+    Courbes relevées point par point sur l’image agrandie. Avant T, les deux tracés se suivent de très près, comme dans le sujet.
+  -->
+  <path d="M46 310.2L46 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M46 34L50.2 43L41.8 43z" fill="var(--figure-ink)"/>
+  <path d="M46 310.2L428.2 310.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M436.2 310.2L427.2 314.4L427.2 306z" fill="var(--figure-ink)"/>
+  <text x="20" y="22" fill="var(--figure-ink)" font-size="13" font-weight="600">Dioxygène en (%)</text>
+  <path d="M40 52L46 52" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="36" y="56.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <path d="M40 102.9L46 102.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="36" y="107.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <path d="M40 156.6L46 156.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="36" y="161.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">30</text>
+  <path d="M40 207.5L46 207.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="36" y="212" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M40 259.4L46 259.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="36" y="263.9" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <path d="M40 310.2L46 310.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="36" y="314.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M184.2 305.2L184.2 315.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="184.2" y="332.2" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">T</text>
+  <text x="395.4" y="300.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Temps</text>
+  <path d="M47.4 61.1C49 61.8 54.6 62.9 57 65.4C59.4 68 60.8 72.5 61.8 76.5C62.9 80.5 60.5 86 63.3 89.4C66.1 92.9 75.3 94.5 78.6 97.1C82 99.8 78.2 99.1 83.4 105.3C88.6 111.4 104.5 129.5 109.8 134.1C115.2 138.6 114.2 131.8 115.6 132.6C117 133.4 117.1 134.9 118 138.9C118.9 142.9 118.6 152.4 120.9 156.6C123.1 160.9 127.3 161.7 131.4 164.3C135.6 167 142.5 169.5 145.8 172.5C149.2 175.4 149.6 178.5 151.6 182.1C153.6 185.7 154.8 189.8 157.8 194.1C160.9 198.3 167.4 203.5 169.8 207.5C172.3 211.5 169.7 215.5 172.7 218.1C175.8 220.6 183.8 223 188.1 222.9C192.4 222.7 192.5 219.4 198.6 217.1C204.8 214.9 219.7 209.8 225 209.4C230.4 209 228.4 215.2 230.8 214.7C233.2 214.2 236.6 207 239.4 206.6C242.3 206.1 245.3 212.4 248.1 211.8C250.9 211.3 252.5 203.6 256.2 203.2C260 202.8 266.6 209 270.6 209.4C274.6 209.9 276.2 206.2 280.2 206.1C284.2 205.9 289.4 208.6 294.6 208.5C299.8 208.4 303.8 205.5 311.4 205.6C319 205.7 333.6 207.4 340.2 209C346.9 210.5 345.7 214.6 351.3 214.7C356.9 214.9 367.3 210 373.8 209.9C380.4 209.8 381.7 213.4 390.6 214.2C399.6 215 421.4 214.6 427.6 214.7" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M46 62.6C47.6 63.9 53.2 67.5 55.6 70.7C58 73.9 59.4 77.8 60.4 81.8C61.4 85.8 59 91.3 61.8 94.7C64.6 98.2 73.8 99.8 77.2 102.4C80.6 105 76.8 104.4 82 110.6C87.2 116.7 103 134.8 108.4 139.4C113.8 143.9 112.8 137.1 114.2 137.9C115.5 138.7 115.7 140.2 116.6 144.2C117.4 148.2 117.2 157.7 119.4 161.9C121.7 166.2 125.8 167 130 169.6C134.2 172.2 141 174.8 144.4 177.8C147.8 180.7 148.2 183.8 150.2 187.4C152.2 191 153.4 195.1 156.4 199.4C159.4 203.6 165.9 208.8 168.4 212.8C170.9 216.8 168.2 220.6 171.3 223.4C174.3 226.1 178.9 226.8 186.6 229.1C194.4 231.4 207.8 234.5 217.8 237.3C227.8 240.1 239 242.9 246.6 245.9C254.2 249 257.8 252.6 263.4 255.5C269 258.4 277.4 261.9 280.2 263.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+  <path d="M46 354.2L80 354.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+  <text x="88" y="358.7" fill="var(--figure-ink)" font-size="13">Milieu 1</text>
+  <path d="M164 354.2L198 354.2" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="206" y="358.7" fill="var(--figure-ink)" font-size="13">Milieu 2</text>
+  <text x="330" y="358.7" fill="var(--figure-ink)" font-size="13" font-weight="600">Figure a</text>
+</svg>

@@ -152,6 +152,8 @@ export const EXERCICES = [
       const puis = opts(h, dz(pu[r]), [
         { t: dz(pu[(r + 1) % 4]), fb: "Tu as décalé le cycle d’un cran. Les puissances de $i$ se répètent de 4 en 4 : $i^4 = 1$, donc on cherche le reste de $n$ dans la division par 4.", erreur: "cycle des puissances de i mal compté" },
         { t: dz(pu[(r + 3) % 4]), fb: "Tu as décalé le cycle d’un cran dans l’autre sens. Les puissances de $i$ se répètent de 4 en 4 : $i^4 = 1$.", erreur: "cycle des puissances de i mal compté" },
+        /* les quatre puissances sont là : avec trois, les deux leurres sont opposés et la bonne réponse est l’intrus */
+        { t: dz(pu[(r + 2) % 4]), fb: `Tu as perdu un signe : $i^2 = -1$, pas $+1$. Le reste de $${n}$ dans la division par 4 est ${r}, donc $i^{${n}} = i^{${r}}$.`, erreur: "cycle des puissances de i mal compté" },
       ]);
       return {
         enonce: "<p>On développe avec $i^2 = -1$.</p>",
@@ -350,11 +352,13 @@ export const EXERCICES = [
       const expr = p.im[0] === 0 ? `z ${p.re[0] < 0 ? "-" : "+"} ${Math.abs(p.re[0])}` : p.re[0] === 0 ? `z ${p.im[0] < 0 ? "-" : "+"} ${Math.abs(p.im[0]) === 1 ? "" : Math.abs(p.im[0])}i` : `z + (${ct(p)})`;
       const moins = expr.startsWith("z -");
       const [lib, val, valp] = w.re[0] !== 0 ? ["la partie réelle", qnum(w.re), qnum(p.re)] : ["la partie imaginaire", qnum(w.im), qnum(p.im)];
-      const centre = (x) => `$\\text{le cercle de centre } ${ct(x)} \\text{ et de rayon } ${r}$`;
+      const centre = (x) => `le cercle de centre $${ct(x)}$ et de rayon $${r}$`;
       const q1 = opts(h, centre(w), [
         { t: centre(p), fb: moins ? `Tu as changé le signe : $${expr}$ est déjà de la forme $z - \\omega$, donc le centre est $\\omega = ${ct(w)}$ lui-même.` : `Tu as pris pour centre l’affixe qui apparaît dans l’égalité. $|z - \\omega| = r$ est la distance de $M$ à $\\omega$ : ici $${expr} = z - (${ct(w)})$, donc le centre est $${ct(w)}$.`, erreur: "centre de signe opposé" },
-        { t: `$\\text{le cercle de centre } ${ct(w)} \\text{ et de rayon } ${r * r}$`, fb: "Tu as pris le carré du rayon. Dans $|z - \\omega| = r$, le rayon est $r$ lui-même.", erreur: "rayon r² au lieu de r" },
-        { t: `$\\text{le cercle de centre } O \\text{ et de rayon } ${r}$`, fb: `Tu as oublié le terme qui accompagne $z$ : $|${expr}|$ est la distance de $M$ au point d’affixe $${ct(w)}$, pas à $O$.`, erreur: "terme qui accompagne z oublié : centre pris en O" },
+        { t: `le cercle de centre $${ct(w)}$ et de rayon $${r * r}$`, fb: "Tu as pris le carré du rayon. Dans $|z - \\omega| = r$, le rayon est $r$ lui-même.", erreur: "rayon r² au lieu de r" },
+        /* deux centres croisés avec deux rayons : chacun paraît deux fois, la clé ne se trouve pas en recoupant les options.
+           Le centre pris en O (terme qui accompagne z oublié) se diagnostique à la question suivante. */
+        { t: `le cercle de centre $${ct(p)}$ et de rayon $${r * r}$`, fb: `Deux points à reprendre. Le centre : $${expr} = z - (${ct(w)})$, donc c’est le point d’affixe $${ct(w)}$. Le rayon : dans $|z - \\omega| = r$, c’est $r$ lui-même, pas son carré.`, erreur: "centre de signe opposé" },
       ]);
       return {
         enonce: `<p>Le plan est rapporté à un repère orthonormé. $M$ est le point d’affixe $z$.</p><p>On considère l’ensemble $(E)$ des points $M$ tels que $|${expr}| = ${r}$.</p>`,
@@ -365,7 +369,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `|${expr}| = |z - (${ct(w)})| = ${r}`, r: "On écrit le module comme une distance : $|z - \\omega|$." },
-          { tex: `\\text{cercle de centre } ${ct(w)}, \\text{ de rayon } ${r}`, r: "$M$ est à la distance $r$ du point d’affixe $\\omega$." },
+          { tex: `\\text{cercle de centre } {${ct(w)}}, \\ \\text{de rayon } ${r}`, r: "$M$ est à la distance $r$ du point d’affixe $\\omega$." },
         ],
       };
     },
@@ -443,13 +447,13 @@ export const EXERCICES = [
       const s = B[0] + B[1], pr = B[0] * B[1];
       const rac1 = (Z) => (Z < 0 ? `${Math.sqrt(-Z) === 1 ? "" : Math.sqrt(-Z)}i` : `${Math.sqrt(Z)}`);
       const pm = (Z) => `\\pm ${rac1(Z)}`;
-      const ok2 = D(`${pm(B[0])} \\text{ et } ${pm(B[1])}`);
+      const ok2 = `${D(pm(B[0]))} et ${D(pm(B[1]))}`;
       const fautes = [
-        { t: D(`${B[0]} \\text{ et } ${B[1]}`), fb: "Tu as donné les solutions en $Z$. Il reste à revenir à $z$ : $z^2 = Z$.", erreur: "le retour de Z à z oublié" },
-        { t: D(`${rac1(B[0])} \\text{ et } ${rac1(B[1])}`), fb: "Tu as pris une seule racine pour chaque $Z$. $z^2 = Z$ a deux solutions opposées.", erreur: "une seule racine par valeur de Z" },
+        { t: `${D(B[0])} et ${D(B[1])}`, fb: "Tu as donné les solutions en $Z$. Il reste à revenir à $z$ : $z^2 = Z$.", erreur: "le retour de Z à z oublié" },
+        { t: `${D(rac1(B[0]))} et ${D(rac1(B[1]))}`, fb: "Tu as pris une seule racine pour chaque $Z$. $z^2 = Z$ a deux solutions opposées.", erreur: "une seule racine par valeur de Z" },
       ];
       const pos = B.filter((Z) => Z > 0);
-      fautes.push({ t: pos.length ? D(pos.map(pm).join(" \\text{ et } ")) : "aucune solution", fb: "Tu as rejeté les valeurs $Z < 0$ comme dans $\\mathbb{R}$. Dans $\\mathbb{C}$, $z^2 = Z$ a des solutions pour $Z < 0$ aussi.", erreur: "Z < 0 rejeté comme dans ℝ" });
+      fautes.push({ t: pos.length ? pos.map((Z) => D(pm(Z))).join(" et ") : "aucune solution", fb: "Tu as rejeté les valeurs $Z < 0$ comme dans $\\mathbb{R}$. Dans $\\mathbb{C}$, $z^2 = Z$ a des solutions pour $Z < 0$ aussi.", erreur: "Z < 0 rejeté comme dans ℝ" });
       const vus = new Set([ok2]);
       const q2 = opts(h, ok2, fautes.filter((f) => !vus.has(f.t) && vus.add(f.t)));
       const poly = (a, bb, cc) => poly2(a, bb, cc);
@@ -529,7 +533,7 @@ export const EXERCICES = [
       });
       const S_ = cadd(z1, z2), P = cmul(z1, z2), bb = cneg(S_), dl = csub(z1, z2), Dl = cmul(dl, dl);
       const J = jeu(z1, z2);
-      const sol = (a, b) => D(`${ct(a)} \\text{ et } ${ct(b)}`);
+      const sol = (a, b) => `${D(ct(a))} et ${D(ct(b))}`;
       const bonne = sol(...J.bonne);
       const fautes = [
         { t: sol(...J.conj), fb: "Tu as cherché des racines conjuguées par réflexe. Elles ne le sont que si les coefficients sont réels.", erreur: "racines supposées conjuguées malgré des coefficients complexes" },

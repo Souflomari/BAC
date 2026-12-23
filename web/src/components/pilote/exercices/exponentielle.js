@@ -65,8 +65,9 @@ export const EXERCICES = [
         p = h.int(-5, 5);
         q = h.int(-5, 5);
         r = h.int(-5, 5);
-      } while (!p || !q || !r || Math.abs(q) < 2 || p * q === p + q || p * q - r === p + q - r || p * q - r === p + q + r);
-      const k = p + q - r;
+      } while (!p || !q || !r || Math.abs(q) < 2 || p * q === p + q || q * r === q + r || q * r - p === q + r + p);
+      /* le quotient porte sur q et r, divisés par p : un numérateur en p et q écrirait la réponse de la première question */
+      const k = q + r - p;
       const somme = h.melange([
         { t: `$${ep(p)} \\times ${ep(q)}$`, ok: true },
         { t: `$${ep(p)} + ${ep(q)}$`, fb: "Tu as distribué l’exponentielle sur la somme. Une somme dans l’exposant devient un produit : $e^{a+b} = e^a \\times e^b$.", erreur: "e^{a+b} = eᵃ + eᵇ" },
@@ -79,6 +80,7 @@ export const EXERCICES = [
       ]);
       const oppose = h.melange([
         { t: `$\\dfrac{1}{${ep(p)}}$`, ok: true },
+        { t: `$-\\dfrac{1}{${ep(p)}}$`, fb: "Tu as bien pris l’inverse, mais tu as laissé un signe moins devant. Une exponentielle est toujours strictement positive : $e^{-a} > 0$.", erreur: "e^{−a} = −eᵃ" },
         { t: `$-${ep(p)}$`, fb: "Un exposant négatif ne rend pas le nombre négatif : $e^{-a} > 0$. C’est l’inverse de $e^a$.", erreur: "e^{−a} = −eᵃ" },
         { t: `$${ep(p)}$`, fb: "Le signe de l’exposant compte : $e^{-a} \\times e^{a} = e^{0} = 1$, donc $e^{-a}$ est l’inverse de $e^{a}$.", erreur: "e^{−a} = eᵃ" },
       ]);
@@ -88,13 +90,13 @@ export const EXERCICES = [
           { type: "qcm", q: `Que vaut $e^{${p} ${sg(q)}}$ ?`, options: somme },
           {
             type: "nombre",
-            q: `On écrit $\\dfrac{${ep(p)} \\times ${ep(q)}}{${ep(r)}} = e^{k}$. Que vaut $k$ ?`,
+            q: `On écrit $\\dfrac{${ep(q)} \\times ${ep(r)}}{${ep(p)}} = e^{k}$. Que vaut $k$ ?`,
             reponse: k,
             tol: { abs: 0.01 },
             indice: "Au numérateur, on additionne les exposants. Diviser par $e^{r}$ revient à soustraire $r$.",
             pieges: [
-              { v: p * q - r, fb: "Tu as multiplié les exposants du numérateur. On les additionne : $e^a \\times e^b = e^{a+b}$.", erreur: "eᵃeᵇ = e^{ab}" },
-              { v: p + q + r, fb: "Tu as additionné $r$. Diviser par $e^{r}$, c’est multiplier par $e^{-r}$ : on soustrait.", erreur: "diviser par eʳ en ajoutant r" },
+              { v: q * r - p, fb: "Tu as multiplié les exposants du numérateur. On les additionne : $e^a \\times e^b = e^{a+b}$.", erreur: "eᵃeᵇ = e^{ab}" },
+              { v: q + r + p, fb: "Tu as additionné l’exposant du dénominateur. Diviser par $e^{r}$, c’est multiplier par $e^{-r}$ : on soustrait.", erreur: "diviser par eʳ en ajoutant r" },
             ],
           },
           { type: "qcm", q: `Que vaut $(${ep(p)})^{${q}}$ ?`, options: puiss },
@@ -102,7 +104,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `e^{${p} ${sg(q)}} = ${ep(p)} \\times ${ep(q)}`, r: "La somme des exposants devient un produit." },
-          { tex: `\\dfrac{${ep(p)} \\times ${ep(q)}}{${ep(r)}} = ${ep(p + q)} \\times ${ep(-r)} = ${ep(k)}`, r: `On additionne $${p}$ et $${q}$, puis on soustrait $${r}$ : $k = ${k}$.` },
+          { tex: `\\dfrac{${ep(q)} \\times ${ep(r)}}{${ep(p)}} = ${ep(q + r)} \\times ${ep(-p)} = ${ep(k)}`, r: `On additionne $${q}$ et $${r}$, puis on soustrait $${p}$ : $k = ${k}$.` },
           { tex: `(${ep(p)})^{${q}} = ${ep(p * q)}`, r: "Pour une puissance d’une puissance, les exposants se multiplient." },
           { tex: `${ep(-p)} = \\dfrac{1}{${ep(p)}}`, r: "$e^{-a} \\times e^{a} = e^{0} = 1$." },
         ],
@@ -289,7 +291,7 @@ export const EXERCICES = [
             options: h.melange([
               { t: "Pour tout réel $x$", ok: true },
               { t: `Si $${lin(a, b)} > 0$ et $${lin(c, d)} > 0$`, fb: "Tu as transféré le réflexe de ln. Ce sont les conditions d’existence de ln : $e^{u}$ existe pour tout $u$.", erreur: "conditions d’existence ajoutées" },
-              { t: "Seulement si $x > 0$", fb: "Tu as confondu $e^{x} > 0$ et $x > 0$. C’est l’exponentielle qui est positive : $x$ peut être négatif ou nul.", erreur: "conditions d’existence ajoutées" },
+              { t: "Pour tout réel $x > 0$", fb: "Tu as confondu $e^{x} > 0$ et $x > 0$. C’est l’exponentielle qui est positive : $x$ peut être négatif ou nul.", erreur: "conditions d’existence ajoutées" },
             ]),
           },
         ],

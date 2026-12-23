@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, figure (a) : deux fragments d’ADN, lus de gauche à droite. Fragment de l’allèle normal : ACG-CTC-CTT-AAG-TTT-CTG. Fragment de l’allèle anormal : ACG-CTC-CTT-AAG-GTT-CTG. Une flèche marque le nucléotide numéro 2440, le premier du fragment, et une autre le numéro 2450, le deuxième A du quatrième triplet.">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 1, document 2, figure (a), page 2.
+    Les deux flèches sont posées sur la lettre que désignent celles du PDF. Une lettre par colonne, pour que les numéros se comptent.
+  -->
+  <text x="12" y="24" fill="var(--figure-ink)" font-size="13">Numéros des</text>
+  <text x="12" y="40" fill="var(--figure-ink)" font-size="13">nucleotides :</text>
+  <text x="140" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2440</text>
+  <path d="M140 34L140 48" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M140 54L136.4 47L143.6 47z" fill="var(--figure-ink)"/>
+  <text x="329.8" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2450</text>
+  <path d="M329.8 34L329.8 48" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M329.8 54L326.2 47L333.4 47z" fill="var(--figure-ink)"/>
+  <text x="12" y="62" fill="var(--figure-ink)" font-size="13" font-weight="600">Fragment de</text>
+  <text x="12" y="78" fill="var(--figure-ink)" font-size="13" font-weight="600">l’allèle normal :</text>
+  <text x="140" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="154.6" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="169.2" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="183.8" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="198.4" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="213" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="227.6" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="242.2" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="256.8" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="271.4" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="286" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="300.6" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="315.2" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="329.8" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="344.4" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="359" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="373.6" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="388.2" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="402.8" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="417.4" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="432" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="446.6" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="461.2" y="72" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="12" y="102" fill="var(--figure-ink)" font-size="13" font-weight="600">Fragment de</text>
+  <text x="12" y="118" fill="var(--figure-ink)" font-size="13" font-weight="600">l’allèle anormal :</text>
+  <text x="140" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="154.6" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="169.2" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="183.8" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="198.4" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="213" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="227.6" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="242.2" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="256.8" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="271.4" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="286" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="300.6" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="315.2" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="329.8" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="344.4" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="359" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="373.6" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="388.2" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="402.8" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="417.4" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">-</text>
+  <text x="432" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="446.6" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="461.2" y="112" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <path d="M140 140L178 140" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M186 140L177 144.2L177 135.8z" fill="var(--figure-ink)"/>
+  <text x="196" y="145" fill="var(--figure-ink)" font-size="13" font-weight="600">Sens de lecture</text>
+  <text x="12" y="168" fill="var(--figure-ink)" font-size="13" font-weight="600">Figure (a)</text>
+</svg>
