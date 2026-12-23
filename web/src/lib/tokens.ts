@@ -240,7 +240,9 @@ export const invariant: TokenVars = {
   // Familles UI (ADR 0030 D2). Pointeurs vers les variables posées par le
   // paquet geist sur <html> — l'indirection permet de changer de fournisseur
   // de fonte sans retoucher un seul composant.
-  "--font-ui": "var(--font-archivo)",
+  "--font-ui": "var(--font-archivo-ext), var(--font-archivo-latin)",
+  // La serif de lecture (lettres de maths en italique) : le grec et le latin étendu d'abord, voir layout.tsx.
+  "--font-reading-serif": "var(--font-serif-grec), var(--font-serif-ext), var(--font-serif-latin)",
   "--font-mono": "var(--font-geist-mono)",
   // A11y touch target (DESIGN-BIBLE §9) — was `min-h-touch`.
   "--touch-target": "48px",
