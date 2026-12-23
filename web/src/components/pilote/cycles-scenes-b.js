@@ -49,7 +49,7 @@ export function scenesB(ctx, O, FIN) {
       [175, 500, 825].forEach((x, i) => { E("rect", { x: x - 150, y: 160, width: 300, height: 320, class: "cy-cadre" }, g); fx(g, x, 140, `dessin ${i + 1}`, "cy-nom s-ink", "middle"); });
       dessin(g, cellule(265, 300, 15) + fougere(175, 440, 90, C, { w: 2 }) + cellule(85, 330, 13) + lame(175, 212, 66, C, { w: 2.5 }) + cellule(250, 226, 11) + cellule(276, 236, 11)
         + fleche(262, 322, 215, 400, -14) + fleche(135, 410, 92, 352, -12) + fleche(90, 310, 138, 236, -12) + fleche(212, 208, 236, 214, -3) + fleche(268, 252, 268, 282, 0));
-      dessin(g, traceRoue({ cx: 490, cy: 320, R: 92, k: 0.6, m: 0.5 }, C));
+      dessin(g, traceRoue({ cx: 490, cy: 320, R: 92, k: 0.6, m: 0.5 }, C)); fx(g, 490, 282, "*n*", "cy-let s-ink", "middle"); fx(g, 490, 386, "2*n*", "cy-let s-ink", "middle");
       dessin(g, `<circle cx="825" cy="320" r="118" fill="${C.cell}" stroke="${C.ink}" stroke-width="4"/><path d="M825 214V426" stroke="${C.dim}" stroke-width="2.5" stroke-dasharray="7 8"/>`
         + [[280, 40], [358, 26]].map(([y, l]) => [-1, 1].map((c) => `<g stroke="${C.ink}" stroke-width="8" stroke-linecap="round"><path d="M${825 + c * 30 - l / 2} ${y - 9}h${l}M${825 + c * 30 - l / 2} ${y + 9}h${l}"/></g><circle cx="${825 + c * 30}" cy="${y}" r="7" fill="${C.ink}"/>`).join("")).join(""));
       this.n = E("g", {}, g);
@@ -62,7 +62,7 @@ export function scenesB(ctx, O, FIN) {
   const PAGES = {
     pause: { t: "De mémoire", l: [["cellule-œuf", 0], ["un premier corps, en 2*n*", 1], ["méiose", 1], ["un second corps, en *n*", 1], ["gamètes", 1]] },
     justif: { t: "Une phrase pour chaque type", l: [["diplophasique", 1, "b"], ["« La fécondation suit immédiatement la méiose. »", 1], ["haplophasique", 1, "b"], ["« la méiose suit immédiatement la fécondation »", 1], ["haplodiplophasique", 1, "b"], ["une génération « gamétogène haploïde", 1], ["et une génération sporogène diploïde »", 1]] },
-    spore: { t: "Une spore", l: [["une spore, en *n*", 0], ["elle germe seule", 1], ["mitoses : le nombre est gardé", 1], ["un corps, en *n*", 1]] },
+    spore: { t: "Une spore", l: [["une spore, en *n*", 1], ["elle germe seule", 1], ["mitoses : le nombre est gardé", 1], ["un corps, en *n*", 1]] },
   };
   scene("feuille", {
     p: { page: "pause", rv: 0 },
@@ -87,7 +87,7 @@ export function scenesB(ctx, O, FIN) {
     p: { doc: 1, uni: 0 },
     build(g) {
       this.d = E("g", {}, g);
-      dessin(this.d, thalle(120, 590, 250, true) + thalle(860, 580, 250, false)
+      dessin(this.d, thalle(138, 590, 232, true) + thalle(850, 580, 240, false)
         + sac(250, 190, 40, 52) + sac(250, 100, 27, 34, 8)
         + cellule(420, 84, 23, C, { fl: -2.8 }) + cellule(420, 220, 23, C, { fl: 2.8 }) + cellule(580, 150, 35, C, { nx: 2 }) + cellule(745, 150, 30)
         + germe(880, 262) + sac(610, 540, 54, 78, 10) + cellule(440, 540, 25, C, { fl: 0.3 }) + germe(300, 560)
@@ -95,7 +95,7 @@ export function scenesB(ctx, O, FIN) {
         + fleche(95, 338, 205, 228, 14) + fleche(218, 410, 255, 256, -10) + fleche(284, 92, 372, 80, 10) + fleche(296, 206, 372, 216, -6)
         + fleche(452, 92, 546, 128, 8) + fleche(452, 212, 546, 172, -8) + fleche(622, 150, 708, 150) + fleche(780, 158, 862, 206, 14)
         + fleche(884, 300, 874, 336, 0) + fleche(768, 408, 660, 480, 22) + fleche(552, 546, 490, 542) + fleche(406, 542, 334, 552) + fleche(270, 580, 166, 596, -10));
-      mots(this.d, [[120, 690, "Thalle (II)"], [860, 690, "Thalle (I)"], [206, 60, "Structure (B₂)", "end"], [196, 200, "Structure (B₁)", "end"], [420, 42, "Cellule (b₂)"], [420, 284, "Cellule (b₁)"], [745, 98, "Cellule (c)"], [610, 664, "Structure A"], [440, 610, "Cellule (a)"]]);
+      mots(this.d, [[150, 680, "Thalle (II)"], [850, 680, "Thalle (I)"], [208, 88, "Structure (B₂)", "end"], [196, 200, "Structure (B₁)", "end"], [420, 42, "Cellule (b₂)"], [420, 284, "Cellule (b₁)"], [745, 98, "Cellule (c)"], [610, 664, "Structure A"], [440, 610, "Cellule (a)"]]);
       this.u = E("g", {}, g); E("circle", { cx: 580, cy: 150, r: 52, class: "k-a nofill", "stroke-width": 5 }, this.u);
       fx(this.u, 580, 234, "l’union", "cy-nom s-a", "middle");
     },
@@ -168,7 +168,7 @@ export function scenesB(ctx, O, FIN) {
         + b(800, 628, 96) + cellule(800, 520, 13) + b(620, 628, 60) + `<path d="M620 568q12 -12 22 -4" fill="none" stroke="${C.ink}" stroke-width="3.5"/>` + sac(440, 590, 50, 44, 8) + quatre(300, 590)
         + fleche(78, 474, 78, 232) + fleche(246, 140, 304, 134) + fleche(396, 142, 456, 190, 6) + fleche(376, 96, 822, 110, 34) + fleche(548, 204, 598, 380, 26) + fleche(640, 424, 668, 462) + fleche(700, 494, 778, 528, 6) + fleche(842, 218, 866, 338, -4) + fleche(876, 452, 822, 556, -8)
         + fleche(766, 606, 652, 606) + fleche(590, 602, 500, 598) + fleche(384, 594, 346, 594) + fleche(256, 600, 178, 598, -8));
-      mots(this.d, [[130, 678, "Thalle III"], [150, 92, "Éléments (f)"], [350, 212, "(g)"], [520, 344, "Thalle I"], [900, 344, "Thalle II", "middle"], [570, 420, "(a)", "end"], [920, 430, "(b)", "start"], [620, 678, "(c)"], [440, 678, "L’organe (d)"], [300, 678, "(e)"]]);
+      mots(this.d, [[130, 678, "Thalle III"], [150, 92, "Éléments (f)"], [350, 212, "(g)"], [520, 344, "Thalle I"], [888, 340, "Thalle II", "start"], [570, 420, "(a)", "end"], [920, 430, "(b)", "start"], [620, 678, "(c)"], [440, 678, "L’organe (d)"], [300, 678, "(e)"]]);
       this.f = figure(g, { m: 0.5 }, [["Gamétophyte", 0.75, 34], ["Sporophyte", 0.25, 56], ["Méiose", 0.485, 46], ["Spores", 0.56, 50], ["Gamètes", 0.91, 84, "start"], ["Fécondation", 0, 74], ["Zygote", 0.04, -30, "end"]]);
     },
     render() { show(this.d, this.p.doc); show(this.f, this.p.fig); },

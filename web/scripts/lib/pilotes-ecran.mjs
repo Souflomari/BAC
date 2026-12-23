@@ -333,7 +333,7 @@ export async function parcourir(page, hooks = {}, selection = null) {
   };
   let i = await etapeAffichee(page);
   await mouvement(doit(st[i - 1].cle));
-  if (hooks.rejouerPremiere && doit(st[0].cle)) await page.click("#rejouer");
+  if (hooks.rejouerPremiere && doit(st[0].cle)) await page.locator("#rejouer:visible, #rejouer-tel:visible").first().click(); // au téléphone, le bouton est dans la barre du bas
   for (let garde = 0; garde < total * 60; garde++) {
     const info = st[i - 1];
     const ctx = { i, cle: info.cle, info, capturer: doit(info.cle), prec, page };

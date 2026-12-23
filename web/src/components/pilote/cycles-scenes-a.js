@@ -54,11 +54,11 @@ const CHAINES = {
 /* les étiquettes posées autour du cercle : [texte, s (ou une fonction de m), écart, à partir de quel `et`, ancre] */
 const ETIQ = {
   fougere: [["2*n*", 0.31, 44, 1], ["*n*", 0.69, 40, 1], ["méiose", 0.46, 50, 1], ["fécondation", 0, 76, 1]],
-  homme: [["2*n* = 46", 0.36, 44, 1], ["*n* = 23", 0.965, 74, 1], ["méiose", 0.875, 50, 1]],
+  homme: [["2*n* = 46", 0.36, 44, 1], ["*n* = 23", 0.965, 74, 1], ["méiose", 0.83, 46, 1, "start"]],
   venturia: [["*n*", 0.55, 44, 1], ["2*n*", 0.055, -30, 1, "end"], ["méiose", 0.115, -44, 1, "end"], ["fécondation", 0.965, 84, 1]],
   glisser: [["méiose", (m) => m + 0.005, 56, 0], ["fécondation", 0, 78, 0]],
   generations: [["génération gamétogène", 0.75, 26, 1], ["génération sporogène", 0.25, 50, 1]],
-  symb: [["gamétophyte (*n*)", 0.75, -46, 1], ["sporophyte (2*n*)", 0.25, -36, 1]],
+  symb: [["gamétophyte (*n*)", 0.75, -58, 1], ["sporophyte (2*n*)", 0.25, -62, 1]],
   deuxm: [["fécondation", 0, 78, 0], ["méiose", 0.86, 128, 1, "start"], ["gamètes", 0.955, 128, 1, "start"]],
   tracer: [["gamétophyte (*n*)", 0.75, 26, 1], ["sporophyte (2*n*)", 0.25, 50, 1], ["méiose", 0.485, 46, 1], ["fécondation", 0, 78, 1]],
   "": [],
@@ -92,12 +92,12 @@ export function scenesA(ctx, O) {
     build(g) {
       this.a = E("g", {}, g);
       dessin(this.a, fronde(70, 640, 560, -1.02, C, { sori: true, n: 11, w: 4 }));
-      fx(this.a, 60, 700, "la feuille, vue de dos", "cy-p s-ink");
+      fx(this.a, 110, 672, "la feuille, vue de dos", "cy-p s-ink");
       this.gr = dessin(this.a, `<circle cx="700" cy="190" r="82" fill="${C.bg}" stroke="${C.dim}" stroke-width="2.5"/><path d="M395 265L624 160M400 285L640 246" stroke="${C.dim}" stroke-width="2" fill="none"/>` + cellule(700, 190, 48, C, { w: 5 }));
       fx(this.a, 800, 198, "un grain", "cy-p s-ink");
       this.te = E("g", {}, this.a);
       dessin(this.te, `<path d="M480 624H960" stroke="${C.ink}" stroke-width="3.5"/>` + [500, 540, 590, 640, 668, 760, 800, 850, 905, 940].map((x, i) => `<circle cx="${x}" cy="${638 + (i % 3) * 9}" r="3" fill="${C.dim}"/>`).join(""));
-      fx(this.te, 720, 700, "un sol humide", "cy-p s-ink", "middle");
+      fx(this.te, 720, 692, "un sol humide", "cy-p s-ink", "middle");
       this.la = E("g", {}, this.te);
       // le trajet : grain, lame, gamètes, jeune fougère
       this.b = E("g", {}, g);
@@ -108,14 +108,15 @@ export function scenesA(ctx, O) {
       dessin(this.ga, fleche(640, 390, 768, 390, 0, C) + cellule(840, 340, 26, C, { fl: 2.7, w: 4 }) + cellule(850, 440, 32, C, { w: 4 }));
       fx(this.ga, 845, 530, "deux gamètes", "cy-nom s-ink", "middle");
       this.qq = fx(this.ga, 700, 362, "?", "cy-let s-a", "middle"); this.mi = fx(this.ga, 700, 362, "mitose", "cy-p s-a", "middle");
+      this.gn = fx(this.ga, 845, 572, "*n*", "cy-let s-a", "middle");
       this.je = E("g", {}, this.b); dessin(this.je, fougere(480, 344, 250, C, { n: 3 })); fx(this.je, 480, 62, "une jeune fougère", "cy-nom s-ink", "middle");
-      this.jn = fx(this.je, 700, 160, "2*n*", "cy-let s-ink", "middle");
+      this.jn = fx(this.je, 612, 63, "2*n*", "cy-let s-a", "start");
     },
     render() {
       const p = this.p; show(this.a, p.sol); show(this.te, p.terre); show(this.b, p.traj);
       const h = clamp(p.lame, 0, 1), s = h > 0.01 ? lame(720, 616 - 128 * h, 230, C, { g: h, w: 4.5 }) : cellule(720, 612, 12);
       if (s !== this.__l) { this.la.innerHTML = s; this.__l = s; }
-      show(this.n, p.nch); show(this.ga, p.gam); show(this.qq, p.q); show(this.mi, p.mit); show(this.je, p.jeune);
+      show(this.n, p.nch); show(this.ga, p.gam); show(this.qq, p.q); show(this.mi, p.mit); show(this.gn, p.mit); show(this.je, p.jeune);
     },
   });
 
@@ -131,7 +132,7 @@ export function scenesA(ctx, O) {
       this.N3 = [0.1, 0.5, 0.9].map((s, i) => { const q = E("g", {}, this.n); E("circle", { r: 25, class: "cy-rep" }, q); fx(q, 0, 10, String(i + 1), "cy-let s-ink", "middle"); return { s, q }; });
       this.RP = Object.fromEntries(Object.entries(REPS).map(([k, L]) => { const gg = E("g", {}, g); return [k, { gg, L: L.map((x, i) => {
         const q = E("g", {}, gg), ring = E("circle", { r: 22, class: "cy-rep" }, q); fx(q, 0, 9, String(i + 1), "cy-nom s-ink", "middle");
-        const X = i < 4 ? 110 : 560, Y = 562 + (i < 4 ? i : i - 4) * 42; fx(gg, X, Y, `${i + 1}.`, "cy-nom s-dim", "end");
+        const X = i < 4 ? 200 : 610, Y = 562 + (i < 4 ? i : i - 4) * 42; fx(gg, X, Y, `${i + 1}.`, "cy-nom s-dim", "end");
         const vide = E("line", { x1: X + 14, x2: X + 230, y1: Y + 3, y2: Y + 3, class: "k-line", "stroke-width": 2 }, gg);
         return { x, q, ring, vide, t: fx(gg, X + 14, Y, x.t.replace(/\((2?)n\)/, "($1*n*)"), "cy-nom s-ink") }; }) }]; }));
       this.le = legendeTraits(E, fx, g, 150, 690, 380);
@@ -162,13 +163,13 @@ export function scenesA(ctx, O) {
   /* ---------- les trois vies ---------- */
   const TRIO = [
     { cx: 170, m: 0.5, qui: "la fougère", ty: "haplodiplophasique", don: "des spores", ic: fougere(170, 335, 120), q: [0.56, 40] },
-    { cx: 500, m: 0.9, qui: "l’Homme", ty: "diplophasique", don: "des gamètes", ic: homme(500, 290, 130), q: [0.96, 62], ext: 1 },
+    { cx: 500, m: 0.9, qui: "l’Homme", ty: "diplophasique", don: "des gamètes", ic: homme(500, 290, 130), q: [0.86, 34] },
     { cx: 830, m: 0.1, qui: "la tavelure", ty: "haplophasique", don: "des spores", ic: feuille(830, 290, 120), q: [0.175, 34] },
   ];
   scene("trio", {
     p: { n1: 0, n2: 0, n3: 0, q: 0, r: 0 },
     build(g) {
-      this.T = TRIO.map((x) => { const o = { cx: x.cx, cy: 290, R: 112, k: 0.62 }, w = creerRoue(E, g); w.set({ ...o, m: x.m, ext: x.ext || 0 }); dessin(g, x.ic); fx(g, x.cx, 478, x.qui, "cy-nom s-ink", "middle");
+      this.T = TRIO.map((x) => { const o = { cx: x.cx, cy: 290, R: 112, k: 0.62 }, w = creerRoue(E, g); w.set({ ...o, m: x.m, ext: 0 }); dessin(g, x.ic); fx(g, x.cx, 478, x.qui, "cy-nom s-ink", "middle");
         const n = fx(g, x.cx, 522, x.ty, "cy-p s-a", "middle"), P = chemin(o), q = fx(g, 0, 0, "?", "cy-let s-a", "middle"); placer(q, P, x.q[0], x.q[1], x.cx, "middle", 10);
         const r = E("g", {}, g); fx(r, x.cx, 576, "sa méiose donne", "cy-p s-dim", "middle"); fx(r, x.cx, 612, x.don, "cy-nom s-ink", "middle"); return { n, q, r }; });
     },

@@ -38,7 +38,7 @@ scenesB(ctx, O, FIN);
 /* ---------- ce que le script lit dans les outils ---------- */
 const AL = CYCLES.allomyces, HX = CYCLES.helix, HO = CYCLES.homme;
 const N2 = "2<i>n</i>", N1 = "<i>n</i>";
-const html = (s) => s.replace(/^(2?)n = /, (_, d) => `${d}<i>n</i> = `);
+const html = (s) => s.replace(/^(2?)n = /, (_, d) => `${d}<i>n</i>\u00a0=\u00a0`);
 const A2 = html(formule(AL, 1)), A1 = html(formule(AL, 3)), H2 = html(formule(HX, 1)), H1 = html(formule(HX, 2));
 
 /* ---------- les énoncés, mot pour mot ---------- */
@@ -100,7 +100,7 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { nch: 1 }, d: 700 }], ...VF([
     [`${N1} chromosomes`, true, `Oui : la mitose garde le nombre. Un corps de nombreuses cellules peut être tout entier en ${N1}.`],
     [`${N2} chromosomes`, false, `Tu as donné à la lame le nombre de la fougère. Elle vient du grain, qui a ${N1} chromosomes, et la mitose garde ce nombre.`, "Combien de chromosomes a le grain, juste après la méiose ?"],
-    [`${N1}, puis ${N2} en grandissant`, false, "Tu as fait doubler le nombre en grandissant. Seule une fécondation ajoute un second lot.", "Une mitose copie : le nombre change-t-il ?"]]) } },
+    [`${N1}, puis le double en grandissant`, false, "Tu as fait doubler le nombre en grandissant. Seule une fécondation ajoute un second lot.", "Une mitose copie : le nombre change-t-il ?"]]) } },
 { cle: "gametes-lame", beat: 0, scene: "terrain", set: { ...T0, traj: 1, nch: 1, gam: 1, q: 1 }, sujet: "l’origine des gamètes de la lame",
   text: ["Sur la lame se forment des [[gamete|gamètes]]. Deux d’entre eux s’unissent, et une jeune fougère pousse.", { t: "Comment la lame fabrique-t-elle ses gamètes ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { q: 0, mit: 1 }, d: 500 }, { p: { jeune: 1 }, d: 1300 }],
@@ -131,7 +131,7 @@ const STEPS = [
     apres: { html: `Le corrigé paie 0,5 pt par ligne, pour une formule <b>et</b> sa raison :${cite("Cellule œuf (Zygote) :2n chromosomes : fusion des noyaux d’une cellule de l’anthéridie et d’une cellule de l’ascogone.", "Ascospore : n chromosomes : la cellule mère 2n a subit une méiose.")}« Zygote » est l’autre nom de la [[zygote|cellule-œuf]].` }, ...VF([
     [`en ${N1}`, true, `Oui : la méiose suit tout de suite la fécondation. Seule la cellule-œuf est en ${N2}.`],
     [`en ${N2}`, false, `Tu as mis en ${N2} ce qui est grand. La cellule-œuf fait sa méiose dès le début : tout ce qui pousse ensuite est en ${N1}.`, "La méiose a-t-elle lieu avant ou après la naissance du champignon ?"],
-    [`en ${N2}, puis en ${N1}`, false, "Tu as suivi la fougère. Ici aucun corps ne pousse à partir de la cellule-œuf avant la méiose.", "La cellule-œuf se divise-t-elle par mitoses avant sa méiose ?"]]) } },
+    ["tour à tour dans les deux phases", false, "Tu as suivi la fougère. Ici aucun corps ne pousse à partir de la cellule-œuf avant la méiose.", "La cellule-œuf se divise-t-elle par mitoses avant sa méiose ?"]]) } },
 { cle: "types", beat: 1, scene: "trio", set: { n1: 1, n2: 0, n3: 0, q: 0, r: 0 }, sujet: "nommer le type",
   text: ["<i>Haplo</i> veut dire simple, <i>diplo</i> veut dire double : comme les traits. Le nom du cycle dit dans quelle phase un corps pousse.", `La fougère a un corps en ${N2} et un corps en ${N1} : son cycle est <i>haplodiplophasique</i>.`, { t: "Et celui de la tavelure ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { n2: 1, n3: 1 }, d: 800 }], apres: { html: `L’Homme, avec un corps en ${N2} seulement, a un cycle diplophasique.` }, ...VF([
@@ -206,7 +206,7 @@ const STEPS = [
   text: ["Voici le sujet de 2026. Lis l’énoncé, puis le document.", { t: "Par quoi commences-tu ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { uni: 1 }, d: 600 }], apres: { html: `<b>La méthode.</b><ol class="cy-meth"><li>L’union donne une cellule en ${N2}.</li><li>Une mitose garde le nombre.</li><li>Les cellules qui s’unissent sont en ${N1}.</li><li>Entre les deux, une seule place pour la méiose.</li></ol>` }, ...VF([
     [`Par l’union : elle donne une cellule en ${N2}`, true, "Oui : l’énoncé dit où elle est. De là, tu suis les mitoses."],
-    [`Par la méiose : elle donne des cellules en ${N1}`, false, "C’est ce qu’on cherche, mais l’énoncé ne dit pas où elle est. Pars de ce qu’il dit : l’union.", "L’énoncé dit-il où se fait la méiose ?"],
+    [`Par la méiose : elle fait passer de ${N2} à ${N1}`, false, "C’est ce qu’on cherche, mais l’énoncé ne dit pas où elle est. Pars de ce qu’il dit : l’union.", "L’énoncé dit-il où se fait la méiose ?"],
     ["Par le thalle (I) : l’énoncé commence par lui", false, `L’énoncé ne dit pas si ce [[thalle]] est en ${N1} ou en ${N2}. L’union, elle, donne du ${N2} à coup sûr.`, `Sais-tu déjà si le thalle (I) est en ${N1} ou en ${N2} ?`]]) } },
 { cle: "bac-meiose", beat: 4, scene: "allo", set: { doc: 1, uni: 1 }, sujet: "trouver la méiose", html: () => enonce("allo"),
   text: ["L’énoncé ne dit pas où est la méiose. Pars de (c), et suis les mitoses. Puis remonte depuis (b₁) et (b₂).", { t: `Où ${N2} devient-il ${N1} ?`, fort: true }],
@@ -250,11 +250,11 @@ const STEPS = [
     ["\"B\", \"C\" et (d)", false, `Tu as mis en ${N1} ce qui vient de (b) avant la méiose. Le trait simple commence après elle.`, "Quel trait part de la cellule (b) ?"],
     ["(a), (a') et (b)", false, `(b) naît de la fécondation : elle est déjà en ${N2}.`, "(b) est-elle avant ou après la fécondation ?"]]) } },
 { cle: "bac3-cellules", beat: 5, scene: "helix", tag: "SM-A, 2023 rattrapage", set: { doc: 1, fig: 0 }, sujet: "la formule d’une cellule", html: () => enonce("helix", true),
-  text: [`L’escargot a ${nombre(HX, 1)} chromosomes. La cellule (b₁) grossit et devient (b₂).`, "(b₂) « subit deux divisions successives pour donner des cellules (b₃) ».", { t: "Quelle est la formule de (b₂) ?", fort: true }],
+  text: ["L’énoncé dit combien l’escargot a de chromosomes. La cellule (b₁) grossit et devient (b₂).", "(b₂) « subit deux divisions successives pour donner des cellules (b₃) ».", { t: "Quelle est la formule de (b₂) ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé, 0,25 pt par ligne :<table class="cy-tab"><thead><tr><th>Cellule</th><th>Formule</th><th>Justification</th></tr></thead><tbody><tr><td>(a₁)</td><td>2n = 54</td><td>cellule germinale mère qui va subir la méiose</td></tr><tr><td>(a₂)</td><td>n = 27</td><td>cellule qui résulte de la méiose</td></tr><tr><td>(b₁)</td><td>2n = 54</td><td>cellule germinale mère qui augmente la taille sans subir la méiose</td></tr><tr><td>(b₂)</td><td>2n = 54</td><td>cellule germinale mère qui va subir la méiose</td></tr></tbody></table>« Sans subir la méiose » : comprends « pas encore ».` }, ...VF([
     [`${H2}, car elle va subir la méiose`, true, "Oui : les deux divisions successives sont la méiose, et (b₂) est encore avant."],
     [`${H1}, car elle est déjà un gamète`, false, "Tu as sauté une étape. Le gamète est (b₃), après les deux divisions.", "(b₂) est-elle avant ou après les deux divisions ?"],
-    [`${N2} = ${2 * nombre(HX, 1)}, car elle a beaucoup grossi`, false, "Elle a grossi en gardant ses chromosomes. Des réserves dans le cytoplasme ne changent pas leur nombre.", "Que met (b₁) en réserve : des chromosomes ?"]]) } },
+    [`${N2}\u00a0=\u00a0${2 * nombre(HX, 1)}, car elle a beaucoup grossi`, false, "Elle a grossi en gardant ses chromosomes. Des réserves dans le cytoplasme ne changent pas leur nombre.", "Que met (b₁) en réserve : des chromosomes ?"]]) } },
 { cle: "bac3-figure", beat: 5, scene: "helix", set: { doc: 1, fig: 0 }, sujet: "la figure de l’escargot", html: () => enonce("helix"),
   text: ["Question 2. Trace le cycle chromosomique de l’escargot sur ta feuille, avec son type.", { t: "Sur ton dessin, où est la méiose ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { doc: 0, fig: 1 }, d: 1000 }], apres: { html: `Type : cycle ${type(HX)} (0,25 pt), après la figure (0,75 pt). Chaque gamète sort de sa propre méiose : deux symboles, même si chaque escargot est mâle et femelle.${liste()}` }, ...VF([
