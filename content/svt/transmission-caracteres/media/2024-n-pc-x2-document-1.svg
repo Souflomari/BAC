@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 522 694" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : schéma en deux colonnes. À gauche, personne saine : un améloblaste sécrète une amélogénine normale ; avec calcium et phosphore, minéralisation normale de l’émail ; émail dentaire normal ; dent saine, à couronne lisse. À droite, personne atteinte : un améloblaste sécrète une amélogénine anormale ; avec calcium et phosphore, minéralisation faible de l’émail ; émail dentaire anormal ; dent atteinte, à couronne rongée et rayée.">
+  <!--
+    Sujet de SVT 2024, session normale, filière Sciences Physiques (NS 34F), exercice 2, document 1, page 4.
+    Cellules et dents posées d’après les tracés du PDF.
+  -->
+  <defs><pattern id="npc2d1-p" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 1h1.3v1.3h-1.3zM3.5 3.5h1.3v1.3h-1.3z" fill="var(--figure-ink)"/></pattern><pattern id="npc2d1-r" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h1.2v1.2h-1.2z" fill="var(--figure-ink)"/></pattern></defs>
+  <rect x="6" y="6" width="510" height="656" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M94.8 37C94.6 23.6 108.6 27.7 115.7 26.9C122.9 26.2 133.3 22.3 137.6 32.4C141.8 42.5 140.4 73.1 141 87.6C141.7 102.1 141.4 112.1 141.3 119.3C141.3 126.5 142.1 129.8 140.8 130.8C139.5 131.7 135.4 125.2 133.3 125.2C131.3 125.1 130.2 130.3 128.6 130.4C126.9 130.5 125.4 125.7 123.5 125.9C121.6 126 119.3 131.5 117.1 131.4C114.9 131.3 112.4 125.3 110.2 125.2C108.1 125.2 106.3 130.2 104.2 131.1C102.1 131.9 97.3 133.9 96.3 122.4C95.2 110.9 95 50.3 94.8 37z" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M116.3 43.5C113.6 44.2 110.4 46.7 109.2 49.2C107.9 51.7 108.1 56.2 108.7 58.7C109.3 61.3 111.4 63.1 112.9 64.5C114.4 65.8 115.7 67.2 117.8 66.8C119.9 66.5 123.7 64.5 125.6 62.3C127.4 60.1 128.5 56.4 128.9 53.6C129.2 50.9 126.9 47.1 125.2 45.4C123.5 43.7 118.9 42.9 116.3 43.5z" fill="url(#npc2d1-p)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M117.2 105.2C116.1 105.3 115.2 106.1 115.2 107.1C115.3 108.1 116.2 108.8 117.4 108.8C118.6 108.7 119.5 107.9 119.4 106.9C119.4 105.9 118.4 105.2 117.2 105.2z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M105.4 113.7C104.2 113.8 103.4 114.6 103.4 115.5C103.4 116.5 104.4 117.2 105.5 117.2C106.6 117.1 107.5 116.3 107.5 115.3C107.4 114.4 106.5 113.7 105.4 113.7z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M117.6 114.7C116.4 114.7 115.5 115.6 115.5 116.6C115.6 117.5 116.6 118.3 117.7 118.2C118.9 118.2 119.8 117.3 119.7 116.4C119.7 115.4 118.7 114.6 117.6 114.7z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M128.9 115.8C127.7 115.8 126.8 116.6 126.8 117.6C126.9 118.6 127.8 119.3 129 119.3C130.2 119.3 131.1 118.4 131 117.4C131 116.5 130 115.7 128.9 115.8z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M132.3 108.6C131.1 108.6 130.2 109.4 130.3 110.4C130.3 111.3 131.3 112 132.4 112C133.6 112 134.5 111.1 134.5 110.2C134.4 109.2 133.5 108.5 132.3 108.6z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M107 108C105.9 108.1 105 108.9 105 109.9C105.1 110.9 106 111.6 107.2 111.6C108.3 111.5 109.2 110.7 109.2 109.7C109.2 108.7 108.2 108 107 108z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M375.6 34C375.3 20.6 389.4 24.7 396.5 23.9C403.7 23.2 414.1 19.3 418.3 29.4C422.6 39.5 421.2 70.1 421.8 84.6C422.5 99.1 422.2 109.1 422.1 116.3C422.1 123.5 422.9 126.8 421.6 127.8C420.2 128.7 416.2 122.2 414.1 122.1C412.1 122.1 411 127.3 409.4 127.4C407.7 127.5 406.2 122.7 404.3 122.9C402.4 123 400.1 128.5 397.9 128.4C395.7 128.3 393.2 122.3 391 122.2C388.9 122.2 387.1 127.2 385 128.1C382.9 128.9 378.1 130.9 377.1 119.4C376 107.9 375.8 47.3 375.6 34z" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M397 40.5C394.4 41.2 391.2 43.7 390 46.2C388.7 48.7 388.9 53.2 389.5 55.7C390.1 58.3 392.2 60.1 393.7 61.4C395.2 62.8 396.5 64.2 398.6 63.8C400.7 63.5 404.5 61.5 406.4 59.3C408.2 57.1 409.3 53.3 409.6 50.6C410 47.9 407.7 44.1 406 42.4C404.2 40.7 399.7 39.9 397 40.5z" fill="url(#npc2d1-p)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M398 102.2C396.9 102.3 396 103.1 396 104.1C396.1 105.1 397 105.8 398.2 105.8C399.3 105.7 400.2 104.9 400.2 103.9C400.2 102.9 399.2 102.2 398 102.2z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M386.2 110.7C385 110.7 384.1 111.6 384.2 112.5C384.2 113.5 385.2 114.2 386.3 114.1C387.4 114.1 388.3 113.3 388.3 112.3C388.2 111.4 387.3 110.7 386.2 110.7z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M398.4 111.7C397.2 111.7 396.3 112.6 396.3 113.5C396.4 114.5 397.3 115.3 398.5 115.2C399.7 115.2 400.6 114.3 400.5 113.3C400.5 112.4 399.5 111.6 398.4 111.7z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M409.6 112.7C408.5 112.8 407.6 113.6 407.6 114.6C407.7 115.6 408.6 116.3 409.8 116.3C411 116.3 411.9 115.4 411.8 114.4C411.8 113.5 410.8 112.7 409.6 112.7z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M413.1 105.5C411.9 105.6 411 106.4 411.1 107.4C411.1 108.3 412.1 109 413.2 109C414.4 108.9 415.3 108.1 415.3 107.2C415.2 106.2 414.2 105.5 413.1 105.5z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M387.8 105C386.7 105.1 385.8 105.9 385.8 106.9C385.8 107.8 386.8 108.6 388 108.6C389.1 108.5 390 107.7 390 106.7C389.9 105.7 389 105 387.8 105z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="28.4" y="210.5" width="182.5" height="63.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="119.6" y="238.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Amélogénine</text>
+  <text x="119.6" y="256.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">normale</text>
+  <rect x="304.4" y="211.8" width="182.5" height="63.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="395.7" y="239.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Amélogénine</text>
+  <text x="395.7" y="257.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">anormale</text>
+  <rect x="20.8" y="327.4" width="194.4" height="61.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="118" y="354" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Minéralisation</text>
+  <text x="118" y="372" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">normale de l’émail</text>
+  <rect x="307" y="325.1" width="184" height="62.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="399" y="352.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Minéralisation</text>
+  <text x="399" y="370.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">faible de l’émail</text>
+  <rect x="26.2" y="456.6" width="182.3" height="164.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <text x="156.2" y="518.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Émail</text>
+  <text x="156.2" y="542.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">dentaire</text>
+  <text x="156.2" y="566.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">normal</text>
+  <text x="117.2" y="644.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Dent saine</text>
+  <rect x="299.3" y="456.6" width="182.3" height="164.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <text x="429.3" y="518.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Émail</text>
+  <text x="429.3" y="542.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">dentaire</text>
+  <text x="429.3" y="566.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">anormal</text>
+  <text x="390.3" y="644.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Dent atteinte</text>
+  <path d="M119.7 143.4L119.7 198.7" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M119.7 204.7L116.1 196.7L123.3 196.7z" fill="var(--figure-ink)"/>
+  <path d="M400.5 143.4L400.5 198.7" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M400.5 204.7L396.9 196.7L404.1 196.7z" fill="var(--figure-ink)"/>
+  <path d="M116.9 283.1L116.9 314.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M116.9 320.8L113.3 312.8L120.5 312.8z" fill="var(--figure-ink)"/>
+  <path d="M397.7 283.1L397.7 314.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M397.7 320.8L394.1 312.8L401.3 312.8z" fill="var(--figure-ink)"/>
+  <path d="M119.1 399L119.1 442.7" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M119.1 448.7L115.5 440.7L122.7 440.7z" fill="var(--figure-ink)"/>
+  <path d="M399.4 399L399.4 442.7" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M399.4 448.7L395.8 440.7L403.1 440.7z" fill="var(--figure-ink)"/>
+  <text x="261" y="34" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Améloblaste</text>
+  <text x="261" y="51" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(Personne saine)</text>
+  <text x="261" y="90" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Améloblaste</text>
+  <text x="261" y="107" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(Personne atteinte)</text>
+  <path d="M214 30L156 30" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M150 30L158 26.4L158 33.6z" fill="var(--figure-ink)"/>
+  <path d="M308 86L360 86" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M366 86L358 89.6L358 82.4z" fill="var(--figure-ink)"/>
+  <path d="M220 169.2L136.3 169.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M130.3 169.2L138.3 165.6L138.3 172.8z" fill="var(--figure-ink)"/>
+  <path d="M302 169.2L384.4 169.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M390.4 169.2L382.4 172.8L382.4 165.6z" fill="var(--figure-ink)"/>
+  <text x="261" y="174.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Sécrétion</text>
+  <path d="M188 298L132 298" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M126 298L134 294.4L134 301.6z" fill="var(--figure-ink)"/>
+  <path d="M334 298L382.3 298" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M388.3 298L380.3 301.6L380.3 294.4z" fill="var(--figure-ink)"/>
+  <text x="261" y="303" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Calcium + Phosphore</text>
+  <path d="M63.7 518.6C59 520.5 57.2 521 58 530C58.9 539 65.1 558.9 68.9 572.7C72.8 586.6 77.7 609.4 81.3 612.6C84.9 615.7 87.8 600.8 90.1 592.1C92.5 583.5 93.7 568.6 95.2 560.7C96.7 552.7 97.9 550.3 98.8 544.6C99.6 538.9 101.3 530.8 100.4 526.4C99.5 522 99.3 519.7 93.2 518.3C87.1 517 69.9 518.6 63.7 518.6z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M94.8 521.7C100.5 518.4 101.3 511.6 102.5 505.1C103.8 498.5 103.7 486.8 102.5 482.1C101.3 477.4 97.6 477.8 95 476.9C92.5 476.1 90.1 477.1 87.1 477.1C84 477.1 80.1 476.9 77 476.9C73.9 477 71.9 477.3 68.6 477.5C65.3 477.7 60.4 477.2 57.3 478.3C54.1 479.4 49.7 478.1 49.6 484.4C49.5 490.6 53.6 509 56.8 515.7C59.9 522.4 61.7 523.5 68 524.5C74.3 525.5 89.4 524.8 94.8 521.7z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M365.3 515.7C371.4 512.5 372.1 505.8 373.5 499.4C374.9 493 375.1 481.4 373.5 476.9C371.8 472.3 366.3 472.1 363.8 472.1C361.4 472.1 360.1 476.9 358.8 476.8C357.6 476.8 357.7 472 356.2 471.8C354.8 471.7 351.6 475.7 350.2 475.9C348.7 476.1 348.9 472.9 347.6 473.1C346.3 473.3 344 477.2 342.3 477.1C340.5 477.1 338.8 472.9 337 472.8C335.2 472.7 333.1 476.4 331.4 476.5C329.6 476.6 328.8 473 326.5 473.4C324.2 473.8 317.7 473 317.4 479.1C317.2 485.1 321.7 503.3 325 509.9C328.3 516.4 330.3 517.5 336.9 518.5C343.6 519.5 359.6 518.8 365.3 515.7z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M332.4 512.7C327.4 514.6 325.4 515.1 326.3 523.9C327.3 532.8 333.8 552.4 337.9 565.9C342 579.5 347.2 602 351 605.1C354.8 608.2 357.8 593.5 360.3 585C362.8 576.5 364.1 561.9 365.7 554.1C367.3 546.2 368.6 543.9 369.5 538.3C370.4 532.7 372.1 524.7 371.2 520.4C370.3 516.1 370 513.8 363.6 512.5C357.2 511.2 338.9 512.7 332.4 512.7z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M339.1 476C338.7 478.1 339.7 484.8 340.3 489.9C340.9 495 341.8 503.8 343 506.4C344.1 509 346.8 508.7 347.1 505.8C347.4 502.9 345 494 344.8 489C344.6 483.9 346.2 477.4 345.8 475.5C345.4 473.6 343.6 477.3 342.5 477.4C341.4 477.5 339.4 473.9 339.1 476z" fill="url(#npc2d1-r)"/>
+  <path d="M356.5 474.7C356.2 475.8 356.7 482.4 357.5 484.1C358.3 485.7 360.7 486.2 361.3 484.7C362 483.1 361.9 476.1 361.5 474.8C361.1 473.5 359.7 477.1 358.9 477C358.1 477 356.8 472.6 356.5 474.7z" fill="url(#npc2d1-r)"/>
+  <path d="M329 475.4C328.8 477.4 330.1 484.9 330.6 489.3C331 493.7 331 499.6 331.6 501.7C332.1 503.8 333.7 503.9 334 501.8C334.3 499.6 333.4 493 333.5 488.7C333.5 484.4 334.5 477.9 334.2 475.9C333.9 473.8 332.3 476.7 331.5 476.6C330.6 476.5 329.5 475.6 329 475.4z" fill="url(#npc2d1-r)"/>
+  <text x="261" y="684" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

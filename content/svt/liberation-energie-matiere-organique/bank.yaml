@@ -1486,3 +1486,592 @@ entries:
           Deux idées de chaque côté suffisent pour avoir tous les points.
 
           **La méthode :** « en se basant sur les données précédentes » t'invite à réutiliser l'eutrophisation (question 1) et le coût de l'eau (question 2).
+  - id: bk-2024-n-x0-pc
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
+    note_maison: |-
+      Partie III, proposition c : le corrigé répond « Faux ». C'est juste pour la **deuxième division de la méiose**, qu'on appelle aussi « division équationnelle » : aucune réplication ne la précède. Mais la mitose est elle aussi une division équationnelle, et elle est précédée par une réplication. La phrase est donc ambiguë. Au bac, quand on parle de division réductionnelle et de division **équationnelle**, pense à la méiose.
+    examen_seul: true
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Physiques, code NS 34F, page 1 sur 6
+        (https://www.alloschool.com/element/145837) ; corrigé NR 34F, page 1 sur 4
+        (https://www.alloschool.com/element/145838). Barème : I 1 (0,25 x 4) + II 2 (0,5 x 4) + III 1 (0,25 x 4) +
+        IV 1 (0,25 x 4) = 5. Le sujet imprime « Première partie ». Les définitions du I, le tableau de deux colonnes du
+        II et les propositions du III sont servis un par un. Tournure gardée : « adresser ».
+    questions:
+      - id: I-1
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **I. Recopier** le numéro de chaque définition et **donner** le terme ou l'expression qui lui correspond. **(1pt)**
+
+          **1.** Décomposition biologique des déchets organiques en aérobiose pour produire des fertilisants du sol.
+        corrige_officiel: |-
+          **1.** Compostage **(0.25)**
+        reasoning: |-
+          Souligne deux indices dans la définition :
+
+          - « en **aérobiose** » : avec du dioxygène ;
+          - « **fertilisants** du sol » : un engrais naturel, le compost.
+
+          On obtient du compost : la technique s'appelle le **compostage**.
+
+          **Le piège :** écrire « compost ». C'est le produit. On demande l'opération.
+      - id: I-2
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **2.** Technique qui consiste à séparer les ordures ménagères selon leur nature dans le but de les valoriser.
+        corrige_officiel: |-
+          **2.** Tri **(0.25)**
+        reasoning: |-
+          Le mot important est « **séparer** ». Mettre le verre d'un côté, le papier de l'autre, les épluchures ailleurs : c'est le **tri**.
+
+          « Valoriser » veut dire donner une nouvelle utilité : recycler le verre, faire du compost avec les épluchures. Le tri vient toujours **avant**.
+      - id: I-3
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3.** Décomposition biologique des déchets organiques en condition d'anaérobiose pour produire du biogaz.
+        corrige_officiel: |-
+          **3.** Méthanisation (Production de biogaz) **(0.25)**
+        reasoning: |-
+          Compare avec la définition 1. Deux mots ont changé :
+
+          - « **anaérobiose** » : cette fois, sans dioxygène ;
+          - « **biogaz** » : un gaz qui brûle, surtout du **méthane**.
+
+          Méthane donne **méthanisation**.
+
+          **Pour t'en souvenir :** avec O₂, compostage et compost ; sans O₂, méthanisation et biogaz.
+      - id: I-4
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **4.** Phénomène naturel qui résulte de la rétention d'une partie des rayons infrarouges par certains gaz de l'atmosphère et qui permet de maintenir une température convenable à la vie sur terre.
+        corrige_officiel: |-
+          **4.** Effet de serre **(0.25)**
+        reasoning: |-
+          Le sol chauffé par le Soleil renvoie des rayons **infrarouges**. Des gaz comme le CO₂ en retiennent une partie : l'air reste chaud, comme sous une serre. C'est l'**effet de serre**.
+
+          Lis bien « phénomène **naturel** » et « température **convenable** ». L'effet de serre est utile : sans lui, la Terre serait glacée. Le problème, c'est son **augmentation**, due à nos rejets de CO₂.
+
+          **Le piège :** répondre « réchauffement climatique ». C'est la conséquence de cette augmentation, pas le phénomène naturel.
+      - id: II-1
+        points: 0.5
+        stem: |-
+          **II.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopier** les couples (1,…) ; (2,…) ; (3,…) ; (4,…) et **adresser** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2pts)**
+
+          **1. La dégradation du glucose dans le hyaloplasme libère du CO₂ lors de la transformation :**
+
+          **a.** du pyruvate en éthanol.
+
+          **b.** de l'éthanol en pyruvate.
+
+          **c.** du pyruvate en acide lactique.
+
+          **d.** de l'acide lactique en pyruvate.
+        corrige_officiel: |-
+          **(1, a)** — **(0.5)**
+        reasoning: |-
+          Compte les atomes de carbone.
+
+          - Le pyruvate en a **3**.
+          - L'éthanol en a **2** : il en manque un. Il est parti dans le **CO₂**.
+          - L'acide lactique en a **3** : rien n'est parti, donc pas de CO₂. On élimine c.
+
+          Pour b et d, le sens est inversé : la fermentation part du pyruvate, elle n'y revient pas.
+
+          Réponse **a**. C'est la fermentation alcoolique.
+      - id: II-2
+        points: 0.5
+        stem: |-
+          **2. La glycolyse permet de produire à partir d'une molécule de glucose :**
+
+          **a.** 2 pyruvates, 2ATP et 2NADH,H⁺.
+
+          **b.** 2 pyruvates, 2ATP et 2NAD⁺.
+
+          **c.** 2 pyruvates, 6ATP et 2NADH,H⁺.
+
+          **d.** 2 pyruvates, 6ATP et 2NAD⁺.
+        corrige_officiel: |-
+          **(2, a)** — **(0.5)**
+        reasoning: |-
+          Les quatre choix ont « 2 pyruvates ». Ce qui change, c'est l'ATP et le transporteur.
+
+          - **L'ATP :** la glycolyse en consomme 2 et en fabrique 4. Il en reste **2**. On élimine c et d.
+          - **Le transporteur :** le glucose perd de l'hydrogène. NAD⁺ le prend et devient **NADH,H⁺**. C'est donc NADH,H⁺ qui est produit. On élimine b.
+
+          Réponse **a**. Ce bilan est à savoir par cœur.
+      - id: II-3
+        points: 0.5
+        stem: |-
+          **3. Les réactions de fermentation dans le sarcoplasme sont des réactions :**
+
+          **a.** aérobies qui produisent du lactate et du CO₂.
+
+          **b.** anaérobies qui produisent de l'éthanol et du CO₂.
+
+          **c.** anaérobies qui produisent du lactate et de l'ATP.
+
+          **d.** aérobies qui produisent de l'éthanol et de l'ATP.
+        corrige_officiel: |-
+          **(3, c)** — **(0.5)**
+        reasoning: |-
+          Le mot « **sarcoplasme** » te dit où l'on est : c'est le cytoplasme de la fibre **musculaire**.
+
+          - Une fermentation se fait sans dioxygène : elle est **anaérobie**. On élimine a et d.
+          - Le muscle fait la fermentation **lactique**. L'éthanol, c'est la levure. On élimine b.
+
+          Réponse **c** : du lactate et un peu d'ATP.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **4. Lors de la contraction musculaire, on a un raccourcissement :**
+
+          **a.** de la bande claire et de la zone H.
+
+          **b.** de la bande sombre et de la bande claire.
+
+          **c.** des bandes sombre et claire et de la zone H.
+
+          **d.** de la bande sombre et de la zone H.
+        corrige_officiel: |-
+          **(4, a)** — **(0.5)**
+        reasoning: |-
+          Pendant la contraction, les filaments ne raccourcissent pas : ils **glissent** les uns entre les autres.
+
+          - La **bande sombre** a la longueur des filaments de myosine. Cette longueur ne change pas. On élimine b, c et d.
+          - La **bande claire** n'a que de l'actine. L'actine glisse vers le centre : la bande claire raccourcit.
+          - La **zone H**, au centre, n'a que de la myosine. L'actine y entre : la zone H raccourcit aussi.
+
+          Réponse **a**.
+
+          **Un raccourci :** la bande sombre ne change jamais. Trois choix la citent, il n'en reste qu'un.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **III. Recopier** les lettres a, b, c, et d, puis **écrire** devant chaque lettre « **Vrai** » si la proposition est correcte ou « **Faux** » si la proposition est fausse. **(1pt)**
+
+          **a.** A la fin d'une méiose, on obtient 4 cellules filles génétiquement identiques à la cellule mère.
+        corrige_officiel: |-
+          **a : Faux** — **(0.25)**
+        reasoning: |-
+          « 4 cellules filles » est juste. C'est « **identiques à la cellule mère** » qui est faux, pour deux raisons :
+
+          - elles sont **haploïdes** : elles ont moitié moins de chromosomes ;
+          - les brassages mélangent les allèles.
+
+          Réponse : **Faux**. Des cellules identiques à la cellule mère, c'est la **mitose** qui les donne, et elle en donne 2.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/mitose-adn
+        stem: |-
+          **b.** La réplication de l'ADN se déroule lors de la phase S de l'interphase.
+        corrige_officiel: |-
+          **b : Vrai** — **(0.25)**
+        reasoning: |-
+          L'interphase a trois phases : G₁, puis **S**, puis G₂. L'ADN est copié pendant la phase **S**, comme « synthèse ».
+
+          Réponse : **Vrai**. Avant S, chaque chromosome a une chromatide ; après S, il en a deux.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **c.** La division équationnelle est précédée par une réplication de l'ADN.
+        corrige_officiel: |-
+          **c : Faux** — **(0.25)**
+        reasoning: |-
+          La méiose, c'est **une** réplication, puis **deux** divisions.
+
+          1. L'ADN est copié en phase S.
+          2. Première division, **réductionnelle** : les homologues se séparent.
+          3. Deuxième division, **équationnelle** : les chromatides se séparent.
+
+          Entre 2 et 3, l'ADN n'est **pas** copié. Les chromosomes ont déjà deux chromatides, cela suffit.
+
+          Réponse : **Faux**.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/expression-genetique
+        stem: |-
+          **d.** L'ARN polymérase est une enzyme qui intervient dans la traduction de l'ARNm.
+        corrige_officiel: |-
+          **d : Faux** — **(0.25)**
+        reasoning: |-
+          Lis le nom de l'enzyme : une **ARN** polymérase fabrique de l'**ARN**. Fabriquer l'ARNm à partir de l'ADN, c'est la **transcription**.
+
+          La **traduction** vient après : c'est le **ribosome** qui lit l'ARNm et assemble les acides aminés.
+
+          Réponse : **Faux**.
+      - id: IV
+        points: 1
+        revoir: pilote/mitose-adn
+        stem: |-
+          **IV. Recopier** les couples (1,...), (2,...), (3,...) et (4,...) et **adresser** à chaque numéro de l'ensemble A la lettre correspondante dans l'ensemble B. **(1pt)**
+
+          **Ensemble A**
+
+          **1.** ADN polymérase.
+
+          **2.** Centromère.
+
+          **3.** Nucléosome.
+
+          **4.** Ribosome.
+
+          **Ensemble B**
+
+          **a.** Complexe formé par l'association Histones –ADN.
+
+          **b.** Complexe moléculaire participant à la synthèse des protéines.
+
+          **c.** Complexe protéique assurant la synthèse de l'ARNm.
+
+          **d.** Structure reliant les deux chromatides du même chromosome.
+
+          **e.** Enzyme qui intervient dans la réplication de l'ADN.
+        corrige_officiel: |-
+          (1, e) ; (2, d) ; (3, a) ; (4, b) — **(0.25x4)**
+        reasoning: |-
+          Il y a cinq définitions pour quatre mots : l'une d'elles est de trop.
+
+          - **1 → e.** L'ADN polymérase fabrique de l'**ADN** : elle sert à la **réplication**.
+          - **2 → d.** Le centromère est le point où les deux **chromatides** se tiennent.
+          - **3 → a.** Le nucléosome est un bout d'ADN enroulé autour de protéines, les **histones**. Au microscope, l'ADN ressemble à un collier de perles : chaque perle est un nucléosome.
+          - **4 → b.** Le ribosome assemble les acides aminés : il fabrique les **protéines**.
+
+          **L'intrus est c.** Ce qui fabrique l'ARNm, c'est l'**ARN** polymérase.
+
+          **Le piège :** relier 1 à c. Regarde la première lettre du nom : ADN polymérase, donc ADN.
+  - id: bk-2024-n-x1-pc
+    title: "Des souris protégées contre l'obésité"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Physiques, code NS 34F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/element/145837) ; corrigé NR 34F, pages 1 et 2 sur 4
+        (https://www.alloschool.com/element/145838). Barème : 1,5 + 1 + 2 + 0,5 = 5. Les quatre documents sont
+        redessinés d'après les tracés du sujet. Écritures gardées : « Cox-6 A » dans la question 3, « tel que ».
+    intro: |-
+      **Deuxième partie : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      L'obésité est une maladie caractérisée par un excès de poids résultant d'une accumulation importante des lipides dans le tissu adipeux pouvant nuire à la santé. Des études récentes ont montré qu'une modification du métabolisme énergétique pourrait constituer une autre solution contre l'obésité autre que l'activité sportive et le changement du régime alimentaire. Afin de comprendre la relation entre la modification du métabolisme énergétique et la protection contre l'obésité, on propose l'exploitation des données suivantes :
+
+      **Donnée 1 :** Des recherches ont été réalisées chez deux souches de souris, des souris WT saines et des souris Cox6A atteintes d'une maladie mitochondriale. Le document 1 présente les résultats de mesures du poids du corps effectuées chaque semaine, chez les deux souches de souris nourries avec un régime riche en graisses (HFD) à partir de l'âge de 6 semaines. Le document 2 présente les résultats des mesures de l'activité enzymatique des complexes de la chaîne respiratoire mitochondriale dans les muscles des jambes de ces deux souches de souris.
+
+      [[figure:2024-n-pc-x1-document-1]]
+
+      [[figure:2024-n-pc-x1-document-2]]
+    note_maison: |-
+      Sur le document 1, les deux souris du sujet sont redessinées en schémas simples. Ce que le sujet montre y est : une grosse souris au bout de la courbe WT, une souris plus mince au bout de la courbe Cox6A.
+
+      Question 3 : le corrigé écrit « Perte de poids ». Sur le document 1, la souris Cox6A ne maigrit pas : elle passe d'environ 20 à 25 g. Comprends : elle prend beaucoup **moins** de poids que la souris WT.
+    questions:
+      - id: "1"
+        points: 1.5
+        stem: |-
+          **1.** A partir des documents 1 et 2, **comparer** les résultats obtenus entre les souris WT et les souris Cox6A puis **proposer** une hypothèse expliquant la protection contre l'obésité chez les souris Cox6A. **(1.5pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          **Document 1 :** Durant la période du régime HFD
+
+          - Augmentation du poids du corps chez les deux souches de souris avec le temps. **(0.25pt)**
+          - L'augmentation du poids chez les souris WT est plus importante (de 25g à 45g) que chez les souris Cox6A (de 20g à 25g). **(0.25pt)**
+
+          **Document 2 :**
+
+          - L'activité enzymatique des complexes I, II et III de la chaîne respiratoire est la même chez les deux souches de souris. **(0.25pt)**
+          - L'activité enzymatique du complexe IV est plus faible chez les souris Cox6A (0.5UA) que celle des souris WT (4 UA). **(0.25pt)**
+
+          **Proposition d'hypothèse :** (Accepter toute hypothèse logique tel que)
+
+          La protection contre l'obésité chez les souris Cox6A est expliquée par le déficit de l'activité enzymatique du complexe IV. **(0.5pt)**
+        reasoning: |-
+          **Document 1 : dis d'abord ce qui est pareil, puis ce qui change.**
+
+          - Pareil : les deux courbes montent. Toutes les souris grossissent.
+          - Différent : la souris WT passe d'environ 25 g à 45 g, soit **+20 g**. La souris Cox6A passe d'environ 20 g à 25 g, soit **+5 g** seulement.
+
+          **Document 2 : compare les barres deux par deux.**
+
+          - Complexes I, II et III : les deux barres ont la même hauteur.
+          - Complexe **IV** : 0,5 UA chez Cox6A contre 4 UA chez WT, soit **8 fois moins**.
+
+          **L'hypothèse : relie les deux documents.** La souris Cox6A a deux particularités : elle grossit peu, et son complexe IV travaille mal. On suppose que l'une explique l'autre : la **faible activité du complexe IV** protège de l'obésité.
+
+          **L'oubli fréquent :** ne pas parler des complexes I, II et III. Dire qu'ils sont pareils vaut 0,25 point, et cela montre que, parmi les quatre complexes, seul le complexe IV est différent.
+      - id: "2"
+        points: 1
+        stem: |-
+          Pour expliquer la protection contre l'obésité chez les souris Cox6A malgré leur régime riche en graisses, on propose les données suivantes :
+
+          **Donnée 2 :** Dans plusieurs types de tissus tels que le muscle squelettique et le tissu adipeux, les mitochondries contiennent dans leur membrane interne une protéine, appelée UCP. Cette protéine agit comme un canal responsable de l'augmentation de la perméabilité de cette membrane aux protons H⁺. La figure (a) du document 3 présente les mesures de la température du corps après 8 semaines de régime HFD chez les deux souches de souris et la figure (b) du même document présente la quantité d'UCP mesurée dans un muscle de la jambe chez ces mêmes souris.
+
+          [[figure:2024-n-pc-x1-document-3]]
+
+          **2.** En **exploitant** le document 3, **dégager** les différences observées entre les deux souches de souris puis **déduire** l'effet de la quantité de l'UCP sur la quantité de la chaleur libérée par les souris Cox6A. **(1pt)**
+        corrige_officiel: |-
+          **Les différences observées :**
+
+          - **Figure a** : la température corporelle des souris Cox6A est supérieure (38°C) à celle des souris WT(37°C). **(0.25pt)**
+          - **Figure b** : la quantité de la protéine UCP chez les souris Cox6A est supérieure (6UA) à celle des souris WT (2UA). **(0.25pt)**
+
+          **Déduction de l'effet :** Chez les souris Cox6A, la quantité élevée de la protéine UCP entraîne une libération importante de la chaleur. **(0.5pt)**
+        reasoning: |-
+          **Lis les barres.** Attention à l'axe de la figure (a) : sa première graduation est 32, il ne part pas de 0. Lis le nombre en face du haut de la barre.
+
+          - Température : **38 °C** chez Cox6A, **37 °C** chez WT.
+          - Protéine UCP : **6 UA** chez Cox6A, **2 UA** chez WT, donc 3 fois plus.
+
+          **Déduis.** La remarque sous les figures te donne la clé : la température du corps traduit la chaleur libérée. Une souris plus chaude libère donc plus de chaleur.
+
+          Les deux mesures vont dans le même sens : **plus** d'UCP, **plus** de chaleur libérée.
+
+          **L'oubli fréquent :** s'arrêter aux chiffres. La phrase de déduction vaut la moitié des points.
+      - id: "3"
+        points: 2
+        stem: |-
+          **Donnée 3 :** Des études ont montré que le changement de l'activité enzymatique du complexe $\mathbf{C_{IV}}$ entraîne l'augmentation de l'activité de la protéine UCP responsable de la perte de poids (Protection contre l'obésité). Le document 4 représente le schéma du fonctionnement de la membrane mitochondriale interne et le rôle de la protéine UCP.
+
+          [[figure:2024-n-pc-x1-document-4]]
+
+          **3. En exploitant** les données du document 4 et les données précédentes, **expliquer** la relation entre l'activité de la protéine UCP, le fonctionnement de la chaîne respiratoire et la protection contre l'obésité chez la souris Cox-6 A. **Vérifier** l'hypothèse proposée. **(2 pts)**
+        corrige_officiel: |-
+          **Explication : (1.5pt)**
+
+          Diminution de l'activité enzymatique du complexe IV chez les souris Cox6A → Augmentation de l'activité de l'UCP → Retour (Important) des protons H⁺ vers la matrice à travers la protéine UCP → Dissipation du gradient de protons H⁺ sous forme de chaleur → Augmentation des dépenses énergétiques → Perte de poids (Protection contre l'obésité).
+
+          **Vérification de l'hypothèse.** (Hypothèse validée ou non) **(0.5pt)**
+        reasoning: |-
+          **Comprends d'abord le schéma.** Les complexes I, III et IV pompent des H⁺ de la matrice vers l'espace inter-membranaire. Ces H⁺ veulent revenir. Ils ont **deux** chemins :
+
+          - par l'**ATP synthase** (pointillés) : leur énergie sert à fabriquer de l'**ATP** ;
+          - par la protéine **UCP** (tirets) : leur énergie part en **chaleur**.
+
+          **Déroule la chaîne, une flèche à la fois.**
+
+          1. Chez Cox6A, le complexe IV travaille peu (document 2).
+          2. L'activité de la protéine UCP augmente (donnée 3), et il y en a plus (document 3).
+          3. Beaucoup de H⁺ reviennent dans la matrice par l'UCP.
+          4. L'énergie du gradient de H⁺ est perdue sous forme de chaleur : la souris est à 38 °C.
+          5. Les dépenses d'énergie augmentent. La souris brûle ses réserves, dont les graisses, au lieu de les stocker.
+          6. Elle grossit peu : elle est protégée contre l'obésité.
+
+          **Vérifie l'hypothèse.** Tu avais supposé que la faible activité du complexe IV protège de l'obésité. La chaîne part bien du complexe IV et arrive à la protection : l'hypothèse est **validée**. Écris-le en une phrase, elle vaut 0,5 point.
+      - id: "4"
+        points: 0.5
+        stem: |-
+          **4. En se basant** sur les données précédentes**, proposer** aux chercheurs une solution pour la protection contre l'obésité autre que l'activité sportive et le changement du régime alimentaire. **(0.5 pt)**
+        corrige_officiel: |-
+          **Proposition de solution** : (Accepter toute proposition logique en relation avec)
+
+          - La diminution de l'activité enzymatique du complexe IV de la chaîne respiratoire.
+          - L'activation de la synthèse de la protéine UCP.
+        reasoning: |-
+          Reprends ta chaîne de la question 3 et cherche où l'on peut agir.
+
+          - Au début : **diminuer l'activité du complexe IV**.
+          - Au milieu : **faire fabriquer plus de protéine UCP**.
+
+          Dans les deux cas, plus d'énergie part en chaleur et moins en graisses. Une seule proposition, bien reliée aux documents, suffit.
+
+          **Le piège :** proposer le sport ou un régime. L'énoncé les exclut.
+
+          **À savoir :** c'est une piste de recherche. Les souris Cox6A ont une maladie mitochondriale : bloquer trop fort la respiration serait dangereux.
+  - id: bk-2024-n-x3-pc
+    title: "Les océans, le CO₂ et le réchauffement climatique"
+    examen_seul: true
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 3"
+    bareme_total: 4
+    duration_min: 24
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Physiques, code NS 34F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/element/145837) ; corrigé NR 34F, pages 3 et 4 sur 4
+        (https://www.alloschool.com/element/145838). Barème : 0,75 + 1 + 1 + 1,25 = 4. Documents 1, 2 (a), 3 et 4
+        redessinés d'après les tracés du sujet ; la figure (b) du document 2 est servie en tableau. Coquilles gardées :
+        « de CO₂ absorbée », « Emission », « Etres vivants », « tel que ».
+    intro: |-
+      Le 6ème rapport du GIEC (**G**roupe d'experts **I**ntergouvernemental sur l'**E**volution du **C**limat) a signalé que la température moyenne de la terre a subi une augmentation de 1,1°C depuis 1900, ce réchauffement climatique est dû principalement aux activités industrielles qui libèrent en moyenne 35 Gt (Gigatonnes) de CO₂ dans l'atmosphère chaque année. Les océans assurent le stockage de 34% du CO₂ libéré, jouant le rôle d'un réservoir naturel de carbone. Afin de comprendre le rôle de ce réservoir de carbone et sa relation avec le réchauffement du climat, on présente les données suivantes :
+
+      **Donnée 1 :** Les océans recouvrent plus de 70 % de la surface de notre planète et ils jouent un rôle central dans la régulation du climat par l'absorption d'une grande quantité de CO₂.
+
+      Le document 1 présente l'évolution de la quantité des émissions de CO₂, qui résultent principalement des combustibles fossiles et de la quantité de CO₂ absorbé par les océans entre 1995 et 2015.
+
+      [[figure:2024-n-pc-x3-document-1]]
+    note_maison: |-
+      Question 3 : le corrigé parle d'une « diminution de la capacité de stockage » des océans. Lis bien le document 1 : la **quantité** absorbée ne baisse pas, elle monte un peu, de 15 à 20 Gt/an. Ce qui baisse, c'est la **part** des émissions absorbée : 15 sur 25 en 1995, soit 60 % ; 20 sur 45 en 2015, soit environ 44 %. L'écart grandit donc pour deux raisons : on émet beaucoup plus, et l'eau plus chaude dissout moins bien le CO₂.
+
+      L'énoncé parle aussi de 34 % du CO₂ stocké par les océans : c'est une autre donnée. Pour répondre, utilise les chiffres du document 1.
+
+      Sur la figure (b) du document 3, la courbe arrive presque à 0 à 40 °C. En réalité, une eau à 40 °C dissout encore un peu de CO₂.
+    questions:
+      - id: "1"
+        points: 0.75
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **1.** En **exploitant** les données du document 1, **calculer** la différence entre la quantité des émissions de CO₂ et celle de CO₂ absorbé en 1995 et en 2015, puis **formuler** un problème scientifique en relation avec cette différence. **(0.75pt)**
+        corrige_officiel: |-
+          **Calcul de la différence entre la quantité des émissions de CO₂ et celle du CO₂ absorbé par les océans :**
+
+          - en 1995 : 25Gt/an – 15Gt/an = 10 Gt/an **(0.25pt)**
+          - en 2015 : 45Gt/an – 20Gt/an = 25 Gt/an **(0.25pt)**
+
+          **Formulation du problème :** (Accepter toute formulation logique tel que) **(0.25pt)**
+
+          Augmentation de la différence entre les quantités émises de CO₂ et celles absorbées par les océans en fonction du temps → accumulation du CO₂ dans l'atmosphère. Comment expliquer cette accumulation ?
+        reasoning: |-
+          **Lis quatre points.** Pour chaque année, monte jusqu'aux deux courbes, puis va vers l'axe de gauche.
+
+          - 1995 : émission 25, absorption 15. Différence : 25 − 15 = **10 Gt/an**.
+          - 2015 : émission 45, absorption 20. Différence : 45 − 20 = **25 Gt/an**.
+
+          **Que veut dire cette différence ?** C'est le CO₂ que les océans n'ont pas pris. Il s'accumule en grande partie dans l'air.
+
+          **Formuler un problème, c'est écrire une question** sur ce qui t'étonne. Ici, la différence passe de 10 à 25 Gt/an. Écris par exemple : « Pourquoi la différence entre le CO₂ émis et le CO₂ absorbé par les océans augmente-t-elle entre 1995 et 2015 ? »
+
+          **L'oubli fréquent :** l'unité, et le point d'interrogation.
+      - id: "2"
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **Donnée 2 :** Pour expliquer la variation de la différence entre la quantité des émissions de CO₂ et celle du CO₂ absorbé par les océans entre 1995 et 2015, on propose l'exploitation des documents suivants :
+
+          - La figure (a) du document 2 représente le fonctionnement des océans comme réservoir naturel de carbone et la figure (b) du même document présente les différents réservoirs naturels de carbone.
+          - La figure (a) du document 3 présente la variation de la température de l'eau dans les océans (Calculée par rapport à la température moyenne du 20ème siècle) due au réchauffement climatique entre 1995 et 2015. La figure (b) du même document présente le résultat d'une étude expérimentale mesurant la variation de la quantité de CO₂ dissoute en fonction de la température de l'eau.
+
+          [[figure:2024-n-pc-x3-document-2]]
+
+          | Réservoirs du carbone | La quantité de carbone stocké (Gt) |
+          |:-:|:-:|
+          | Lithosphère (Sédiments) | 50000000 |
+          | Hydrosphère (Eau) | 39000 |
+          | Atmosphère (Air) | 760 |
+          | Biosphère (Etres vivants) | 610 |
+
+          **Document 2, figure (b)**
+
+          [[figure:2024-n-pc-x3-document-3]]
+
+          **2.** En **exploitant** les figures du document 2, **déduire** le lieu final de stockage du CO₂. **(1pt)**
+        corrige_officiel: |-
+          **Exploitation du document 2**
+
+          **La figure (a) : (0.5pt)**
+
+          - Dissolution du CO₂ atmosphérique dans l'eau océanique.
+          - Assimilation d'une partie du CO₂ par les algues au cours de la photosynthèse pour former la matière organique et réaction de l'autre partie avec le Ca²⁺ pour former le calcaire.
+          - Dépôt de la matière organique et du calcaire dans les sédiments océaniques.
+
+          **La figure (b) : (0.25pt)**
+
+          - La lithosphère (sédiments) stocke la quantité la plus importante du carbone.
+
+          **Déduction :** Le lieu final de stockage de CO₂ est la lithosphère (sédiments). **(0.25pt)**
+        reasoning: |-
+          **Figure (a) : suis les flèches, du haut vers le bas.**
+
+          1. Le CO₂ de l'air se **dissout** dans l'eau.
+          2. Dans l'eau, il prend deux chemins. Avec le Ca²⁺, il forme du **calcaire** (CaCO₃). Avec les **algues**, par photosynthèse, il devient de la **matière organique**.
+          3. Les deux chemins finissent au même endroit : ils se **déposent dans les sédiments**.
+
+          **Figure (b) : trouve le plus grand nombre.** La lithosphère contient 50 000 000 Gt de carbone. L'eau n'en a que 39 000, soit plus de mille fois moins.
+
+          **Déduis.** Les flèches finissent dans les sédiments, et le plus gros stock est dans les sédiments. Le lieu final de stockage est la **lithosphère**, c'est-à-dire les sédiments.
+
+          **Le piège :** répondre « l'océan ». L'océan est l'étape du milieu, pas la fin du trajet.
+      - id: "3"
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3.** En **exploitant** le document 3 et les données précédentes, **expliquer** la variation de la différence entre la quantité des émissions de CO₂ et celle de CO₂ absorbée par les océans entre 1995 et 2015. **(1pt)**
+        corrige_officiel: |-
+          **Exploitation du document 3 : (0.5pt)**
+
+          - Figure(a) : La variation de la température de l'eau océanique augmente de 0.2°C à 0.8°C entre 1995 et 2015.
+          - Figure (b) : La dissolution du CO₂ dans l'eau diminue de 1.2 mol/l à 0 mol/l avec l'augmentation de la température de l'eau de 0°C à 40°C.
+
+          **Explication : (0.5pt)**
+
+          Réchauffement climatique → Augmentation de la température des eaux océaniques → Diminution de la dissolution du CO₂ dans l'eau océanique → Diminution de dépôt de la matière organique et du calcaire dans les sédiments océaniques → Diminution de la capacité de stockage de CO₂ par les océans entre 1995 et 2015.
+        reasoning: |-
+          **Lis les deux figures, avec des chiffres.**
+
+          - Figure (a) : l'écart de température de l'eau passe de **0,2 °C** en 1995 à **0,8 °C** en 2015. L'océan se réchauffe.
+          - Figure (b) : quand l'eau passe de 0 à 40 °C, le CO₂ dissous passe de **1,2 mol/L** à presque **0**. Une eau chaude dissout **moins** de CO₂. Pense à une boisson gazeuse : tiède, elle perd ses bulles plus vite.
+
+          **Mets les deux ensemble.**
+
+          1. Le climat se réchauffe, donc l'eau des océans aussi.
+          2. L'eau plus chaude dissout moins bien le CO₂.
+          3. Il se forme moins de calcaire et de matière organique, donc moins de dépôts dans les sédiments.
+          4. Les océans peuvent stocker une moins grande part du CO₂ émis.
+          5. Dans le même temps, les émissions augmentent (document 1). La différence se creuse : de 10 à 25 Gt/an.
+
+          **L'oubli fréquent :** décrire les deux courbes sans les relier. Le lien, c'est la **température** : elle est dans les deux figures.
+      - id: "4"
+        points: 1.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **Donnée 3 :** Les experts du GIEC ont proposé trois scénarios possibles de la variation de la température moyenne de la terre à l'horizon de 2100 selon les mesures prises pour l'atténuation du réchauffement climatique (document 4). Parmi ces mesures, la technique de captage et de stockage de CO₂ qui consiste à capter le CO₂ lors de sa production par les usines puis à le stocker dans les sédiments profonds. La capacité de stockage artificiel du CO₂ dans ces sédiments peut atteindre 2000 Gt.
+
+          [[figure:2024-n-pc-x3-document-4]]
+
+          **4. En utilisant** le document 4, les données précédentes et vos connaissances, **calculer** la différence de la variation de la température selon chaque scénario entre 2000 et 2100 puis **justifier** le recours à la technique de captage et de stockage artificiel de CO₂ pour éviter le scénario qui aura le plus grand impact sur le réchauffement climatique . **(1.25pt)**
+        corrige_officiel: |-
+          **Calcul de la différence** de la variation de la température selon chaque scénario entre 2000 et 2100 : (les valeurs numériques sont approximatives) **(0.75pt)**
+
+          - **Scénario 1 :** 1.5 – 0 = 1.5 °C
+          - **Scénario 2 :** 2.5 – 0 = 2.5 °C
+          - **Scénario 3 :** 4.5 – 0 = 4.5 °C
+
+          **Justification : (0.5pt)**
+
+          La technique de captage et de stockage artificiel du CO₂ → Stockage du CO₂ dans les sédiments profonds → Limiter l'émission du CO₂ dans l'atmosphère → Limiter l'augmentation de la température moyenne de la surface terrestre → l'atténuation du réchauffement climatique → éviter le scénario 3 ayant le plus grand impact sur le réchauffement climatique.
+        reasoning: |-
+          **Calculer.** En 2000, les trois courbes partent du même point : 0 °C. Lis chaque courbe en 2100 et enlève 0.
+
+          - Scénario 1 : 1,5 − 0 = **1,5 °C**
+          - Scénario 2 : 2,5 − 0 = **2,5 °C**
+          - Scénario 3 : 4,5 − 0 = **4,5 °C**
+
+          Le plus grave est le scénario **3** : c'est celui où l'on ne fait rien.
+
+          **Justifier.** Pars de la technique et avance pas à pas.
+
+          1. On capte le CO₂ à la sortie de l'usine.
+          2. On l'enferme dans les sédiments profonds, là où la nature le stocke déjà (question 2).
+          3. Moins de CO₂ arrive dans l'air.
+          4. L'effet de serre augmente moins, donc la température monte moins.
+          5. On évite le scénario 3.
+
+          Tu peux ajouter un chiffre de l'énoncé : ces sédiments peuvent recevoir jusqu'à **2000 Gt**, soit plus de 40 ans d'émissions au rythme de 2015 (45 Gt/an).
+
+          **L'oubli fréquent :** faire un seul calcul. Il y en a trois, et ils valent 0,75 point.

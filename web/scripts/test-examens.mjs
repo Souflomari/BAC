@@ -194,14 +194,15 @@ test("les libellés humains ne sont jamais vides", () => {
 
 test("deux épreuves de SVT de la même session ne se mélangent pas : filière SVT et filière PC", () => {
   // Même matière, même année, même session, deux sujets différents de 20 points : seule la filière les sépare.
-  const svt = EPREUVES.find((e) => e.id === "svt-2024-rattrapage");
-  const pc = EPREUVES.find((e) => e.id === "svt-pc-2024-rattrapage");
-  assert.ok(svt && pc, "les deux épreuves de SVT 2024 rattrapage doivent exister");
-  for (const [e, filiere] of [[svt, "SVT"], [pc, "SVT-PC"]]) {
-    assert.equal(e.pts, 20, e.id);
-    assert.equal(e.matiere, "svt", e.id);
-    assert.equal(e.dureeOfficielleMin, 180, e.id);
-    assert.deepEqual([...new Set(e.exercices.map((x) => x.entry.source.filiere))], [filiere], e.id);
+  for (const session of ["normale", "rattrapage"]) {
+    for (const [prefixe, filiere] of [["svt", "SVT"], ["svt-pc", "SVT-PC"]]) {
+      const e = EPREUVES.find((x) => x.id === `${prefixe}-2024-${session}`);
+      assert.ok(e, `${prefixe}-2024-${session} doit exister`);
+      assert.equal(e.pts, 20, e.id);
+      assert.equal(e.matiere, "svt", e.id);
+      assert.equal(e.dureeOfficielleMin, 180, e.id);
+      assert.deepEqual([...new Set(e.exercices.map((x) => x.entry.source.filiere))], [filiere], e.id);
+    }
   }
   assert.notEqual(filiereLabel("SVT"), filiereLabel("SVT-PC"));
 });
