@@ -33,6 +33,9 @@
 >
 > **Dans l'application.** `source.filiere: "SVT-PC"`. La Première partie porte tout entière sur « Utilisation des matières organiques et
 > inorganiques », que le site n'enseigne pas encore.
+>
+> **Statut** : relu le 2026-12-23 par un second lecteur, images du sujet et du corrigé ouvertes : énoncés, corrigés, barème, figures et calculs.
+> Corrections faites : deux notes sur le corrigé, le schéma du crossing-over redessiné, l'échelle de la carte, et six phrases des explications.
 
 ---
 

@@ -3756,7 +3756,7 @@ entries:
           | stratosphérique | en haut | nous protège des UV |
           | troposphérique | en bas, dans l'air qu'on respire | polluant, gaz à effet de serre |
 
-          La question parle de celui du **bas**. Il se forme quand la lumière du Soleil agit sur les gaz des voitures et des usines. Réponse **c**.
+          La question parle de celui du **bas**. Il se forme quand la lumière du Soleil agit sur les gaz des voitures et des usines. Réponse **c**. Il ne descend pas de la couche d'ozone : b est faux.
 
           **Le piège :** les réponses a et d. Elles parlent de la **couche** d'ozone, donc de celui du haut.
       - id: IV-1
@@ -3848,7 +3848,11 @@ entries:
           **L'oubli fréquent :** ne donner qu'une idée par liste. Le corrigé en attend deux.
 
   - id: bk-2021-r-x1-pc
-    title: "Le cyanure, du muscle au complexe IV"
+    title: "Le cyanure, le muscle et la mitochondrie"
+    note_maison: |-
+      **Questions 1.b et 4.** Le corrigé accepte d'abord l'hypothèse d'un blocage de la respiration **et de la fermentation lactique**. Mais à la question 4, il dit que le muscle fabrique encore de l'ATP par des voies anaérobies. La fermentation n'est donc pas bloquée.
+
+      **Question 3.** Le corrigé relie l'arrêt de la réduction du dioxygène à l'absence de gradient de H⁺. En fait, le dioxygène n'est plus réduit parce que le complexe IV, qui fait cette réaction, est bloqué. L'absence de gradient explique seulement l'arrêt de la production d'ATP.
     source:
       year: 2021
       session: rattrapage
@@ -3954,7 +3958,7 @@ entries:
           **Le dioxygène (figure a).**
 
           - **Avant T :** les deux courbes descendent ensemble, d'environ 48 % à environ 18 %.
-          - **Après T :** dans le milieu 1, il continue de baisser, jusqu'à environ 9 %. Dans le milieu 2, il reste stable, vers 20 %.
+          - **Après T :** dans le milieu 1, il continue de baisser, jusqu'à environ 9 %. Dans le milieu 2, il reste stable, vers 20 %. Le petit écart entre 18 et 20 ne compte pas : la courbe ne descend plus.
 
           **L'ATP (figure b).**
 
@@ -4024,6 +4028,8 @@ entries:
           **Si tu as écrit** « le cyanure empêche la production d'ATP par la respiration » : elle est **acceptée**.
 
           **Si tu as écrit** « le cyanure bloque la myosine » : elle est **rejetée**. Le cyanure agit sur la mitochondrie, au niveau de CIV. Tu as quand même tous les points si tu le justifies.
+
+          **Si tu as écrit** « le cyanure bloque la respiration et la fermentation » : elle n'est vraie qu'**en partie**. La respiration est bloquée, pas la fermentation.
 
           **La justification, étape par étape :**
 

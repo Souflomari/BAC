@@ -3393,7 +3393,9 @@ entries:
   # 2021 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé (images, sans couche texte) :
   # docs/sujets/svt/epreuve-2021-rattrapage-filiere-pc.md.
   - id: bk-2021-r-x3-pc
-    title: "Le pouce et le pelage, deux gènes liés"
+    title: "Le pouce et le pelage du porc"
+    note_maison: |-
+      **Question 2, l'échiquier officiel** est imprimé avec les gamètes de F₁ en haut, sur une seule ligne. Nous l'avons mis debout pour l'écran du téléphone. Les nombres sont les mêmes. Le corrigé écrit un chromosome au-dessus d'un double trait et l'autre au-dessous ; ici, « P R // p r » veut dire la même chose.
     source:
       year: 2021
       session: rattrapage
@@ -3439,7 +3441,7 @@ entries:
         reasoning: |-
           **Premier croisement : qui domine ?** Les parents sont de race pure et la F₁ est toute pareille : c'est la première loi de Mendel. Ce qui se voit en F₁ est **dominant** : pouce retourné (P) et pelage ébouriffé (R). Le reste est récessif : pouce normal (p), pelage non ébouriffé (r).
 
-          **Deuxième croisement : liés ou indépendants ?** Fais les calculs.
+          **Deuxième croisement : liés ou indépendants ?** C'est un croisement avec un double récessif, un **test-cross**. Le corrigé l'appelle « Back-cross ». Fais les calculs.
 
           - Total : 122 + 118 + 70 + 66 = **376**.
           - Phénotypes des parents : 122 + 118 = 240, soit 240 ÷ 376 = **63,83 %**.
@@ -3479,12 +3481,10 @@ entries:
           | p r 32,45% | p r // p r 32,45% [p, r] |
 
           Les résultats théoriques sont conformes aux résultats expérimentaux. **0.25 pt**
-        note_maison: |-
-          **L'échiquier officiel** est imprimé avec les gamètes de F₁ en haut, sur une seule ligne. Nous l'avons mis debout pour l'écran du téléphone. Les nombres sont les mêmes. Le corrigé écrit les deux allèles de chaque chromosome au-dessus et au-dessous d'un double trait ; ici, « P R // p r » veut dire la même chose.
         reasoning: |-
           Avance toujours dans le même ordre : phénotypes, génotypes, gamètes, échiquier, conclusion.
 
-          **Les génotypes.** Les gènes sont liés, donc P et R s'écrivent ensemble, du même côté.
+          **Les génotypes.** Les gènes sont liés : on les écrit sur le même trait. P et R sont du même côté, car ils viennent du même parent pur.
 
           - Le mâle est récessif pour les deux : **p r // p r**.
           - La femelle F₁ a reçu P R d'un parent pur et p r de l'autre : **P R // p r**.
@@ -3512,7 +3512,7 @@ entries:
           - La présence dans la génération F'₂ des porcs à pouce normal et à pelage ébouriffé "rough fur" et des porcs à pouce retourné et à pelage non ébouriffé est due au brassage intrachromosomique (crossing-over, enjambement chromosomique) **0.5 pt**
           - Schéma du crossing-over avec *utilisation **P** et **p** pour le caractère "forme de pouce" et les symboles **R** et **r** pour le caractère "forme de pelage".* **0.75 pt**
         reasoning: |-
-          **Nommer.** Ces deux sortes de porcs mélangent les caractères des deux parents : ce sont les **recombinés**. Pour des gènes liés, ils viennent du **brassage intrachromosomique**, c'est-à-dire du **crossing-over**.
+          **Nommer.** La femelle F₁ a un chromosome **P R** et un chromosome **p r**. Ces porcs ont reçu d'elle **p avec R**, ou **P avec r** : ces combinaisons ne sont sur aucun de ses deux chromosomes. Ce sont des **recombinés**. Pour des gènes liés, ils viennent du **brassage intrachromosomique**, c'est-à-dire du **crossing-over**.
 
           **Dessiner.** Le corrigé demande le schéma sans le montrer. En voici un :
 
@@ -3520,7 +3520,7 @@ entries:
 
           1. **Prophase I :** dans la cellule de la femelle F₁, une chromatide de P R et une chromatide de p r se croisent entre les deux gènes et échangent un morceau.
           2. **Première division :** les deux chromosomes se séparent.
-          3. **Deuxième division :** les chromatides se séparent. On obtient quatre gamètes : PR, **pR**, **Pr**, pr.
+          3. **Deuxième division :** les chromatides se séparent. On obtient quatre gamètes : PR, **Pr**, **pR**, pr.
 
           Les gamètes pR et Pr sont nouveaux. Fécondés par p r, ils donnent les porcs [p, R] et [P, r].
 

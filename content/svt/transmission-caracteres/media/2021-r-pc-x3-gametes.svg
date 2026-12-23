@@ -1,95 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma : formation des gamètes chez la femelle F1. À gauche, une cellule germinale avec deux chromosomes homologues à deux chromatides : l’un porte P et R, l’autre p et r ; deux chromatides se croisent entre les deux gènes. Première division : une cellule dont le chromosome porte P R et p R, une autre dont le chromosome porte P r et p r. Deuxième division : quatre gamètes, P R, p R, P r et p r. Les deux du milieu, p R et P r, sont les gamètes recombinés.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 312" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma : formation des gamètes chez la femelle F1. 1, prophase I : une cellule avec deux chromosomes homologues à deux chromatides, l’un en trait plein porte P et R, l’autre en tirets porte p et r ; une chromatide de chacun se croise avec l’autre entre les deux gènes. 2, première division : une cellule reçoit les chromatides P R et P r, l’autre p R et p r. 3, deuxième division : quatre gamètes, P R, P r, p R et p r. P r et p R sont recombinés : moitié trait plein, moitié tirets.">
   <!--
-    Schéma de la maison : le corrigé officiel de SVT 2021, session de rattrapage, filière Sciences Physiques (RR 34F), exercice 3, question 3, demande un schéma du crossing-over et n’en imprime pas.
+    Schéma de la maison : le corrigé officiel de SVT 2021, session de rattrapage, filière Sciences Physiques (RR 34F), exercice 3, question 3,
+    demande un schéma du crossing-over et n’en imprime pas.
   -->
-  <ellipse cx="82" cy="120" rx="72" ry="48" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M26 104H86Q95 113 104 104H138" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M26 136H86Q95 127 104 136H138" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M26 113H54C66 113 70 127 84 127H86Q95 136 104 127H138" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M26 127H54C66 127 70 113 84 113H86Q95 104 104 113H138" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M48 100L48 108" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M48 109L48 117" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M48 123L48 131" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M48 132L48 140" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M116 100L116 108" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M116 109L116 117" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M116 123L116 131" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M116 132L116 140" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="48" y="97" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
-  <text x="116" y="97" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
-  <text x="48" y="154" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
-  <text x="116" y="154" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
-  <ellipse cx="262" cy="62" rx="58" ry="38" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M218 57H261.0Q270.0 67 279.0 57H306M218 67H261.0Q270.0 57 279.0 67H306" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M234 53L234 61" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M234 63L234 71" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="234" y="49" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
-  <text x="234" y="86" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
-  <path d="M292 53L292 61" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M292 63L292 71" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="292" y="49" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
-  <text x="292" y="86" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
-  <ellipse cx="262" cy="178" rx="58" ry="38" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M218 173H261.0Q270.0 183 279.0 173H306M218 183H261.0Q270.0 173 279.0 183H306" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M234 169L234 177" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M234 179L234 187" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="234" y="165" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
-  <text x="234" y="202" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
-  <path d="M292 169L292 177" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M292 179L292 187" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="292" y="165" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
-  <text x="292" y="202" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
-  <path d="M156 104L191.3 80.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M198 76L192.8 84.5L188.2 77.5z" fill="var(--figure-ink)"/>
-  <path d="M156 136L191.3 159.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M198 164L188.2 162.5L192.8 155.5z" fill="var(--figure-ink)"/>
-  <ellipse cx="420" cy="28" rx="50" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M382 34L458 34" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <circle cx="424" cy="34" r="1.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <path d="M396 30L396 38" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="396" y="25" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
-  <path d="M444 30L444 38" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="444" y="25" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
-  <path d="M324 50L358.8 33.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M366 30L359.7 37.7L356.1 30.1z" fill="var(--figure-ink)"/>
-  <ellipse cx="420" cy="86" rx="50" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M382 92L458 92" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <circle cx="424" cy="92" r="1.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <path d="M396 88L396 96" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="396" y="83" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
-  <path d="M444 88L444 96" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="444" y="83" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
-  <path d="M324 74L358.3 83.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M366 86L356.2 87.6L358.5 79.5z" fill="var(--figure-ink)"/>
-  <ellipse cx="420" cy="152" rx="50" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M382 158L458 158" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <circle cx="424" cy="158" r="1.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <path d="M396 154L396 162" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="396" y="149" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
-  <path d="M444 154L444 162" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="444" y="149" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
-  <path d="M324 166L358.4 154.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M366 152L358.8 158.8L356.1 150.9z" fill="var(--figure-ink)"/>
-  <ellipse cx="420" cy="210" rx="50" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M382 216L458 216" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <circle cx="424" cy="216" r="1.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <path d="M396 212L396 220" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="396" y="207" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
-  <path d="M444 212L444 220" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="444" y="207" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
-  <path d="M324 190L358.8 206.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M366 210L356.1 209.9L359.7 202.3z" fill="var(--figure-ink)"/>
-  <path d="M476 66h6v48l6 5l-6 5v48h-6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="500" y="102" fill="var(--figure-ink)" font-size="13" font-weight="600">Gamètes</text>
-  <text x="500" y="119" fill="var(--figure-ink)" font-size="13" font-weight="600">recombinés</text>
-  <path d="M534 130h8v10h6l-10 11l-10 -11h6z" fill="var(--figure-ink)"/>
-  <text x="500" y="172" fill="var(--figure-ink)" font-size="13" font-weight="600">Phénotypes</text>
-  <text x="500" y="189" fill="var(--figure-ink)" font-size="13" font-weight="600">recombinés</text>
-  <text x="82" y="192" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cellule germinale</text>
-  <text x="82" y="209" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">de la femelle F1</text>
-  <path d="M250 262L32 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M24 262L33 257.8L33 266.2z" fill="var(--figure-ink)"/>
-  <path d="M250 262L462 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M470 262L461 266.2L461 257.8z" fill="var(--figure-ink)"/>
-  <text x="247" y="284" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Méiose</text>
+  <text x="98" y="20" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle" font-weight="600">1. Prophase I</text>
+  <text x="305" y="20" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle" font-weight="600">2. Première</text>
+  <text x="305" y="36" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle" font-weight="600">division</text>
+  <text x="500" y="20" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle" font-weight="600">3. Deuxième</text>
+  <text x="500" y="36" fill="var(--figure-ink)" font-size="13.5" text-anchor="middle" font-weight="600">division</text>
+  <ellipse cx="98" cy="160" rx="88" ry="76" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M56 118L98 118" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M98 118L140 118" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="47" y="123" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
+  <text x="149" y="123" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
+  <path d="M56 200L98 200" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <path d="M98 200L140 200" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <text x="47" y="205" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
+  <text x="149" y="205" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
+  <text x="47" y="147" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
+  <text x="149" y="147" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
+  <text x="47" y="181" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
+  <text x="149" y="181" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
+  <path d="M56 142H86L118 176H140" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M56 176H86L118 142H140" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <ellipse cx="76" cy="130" rx="4" ry="15" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="76" cy="188" rx="4" ry="15" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="305" cy="100" rx="78" ry="40" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M263 88L305 88" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M305 88L347 88" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="254" y="93" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
+  <text x="356" y="93" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
+  <path d="M263 112L305 112" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M305 112L347 112" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <text x="254" y="117" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
+  <text x="356" y="117" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
+  <ellipse cx="283" cy="100" rx="4" ry="15" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="305" cy="220" rx="78" ry="40" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M263 208L305 208" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <path d="M305 208L347 208" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="254" y="213" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
+  <text x="356" y="213" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
+  <path d="M263 232L305 232" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <path d="M305 232L347 232" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <text x="254" y="237" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
+  <text x="356" y="237" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
+  <ellipse cx="283" cy="220" rx="4" ry="15" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M188 138L215.4 119.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M222 115L216.9 123.5L212.2 116.6z" fill="var(--figure-ink)"/>
+  <path d="M188 182L215.4 200.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M222 205L212.2 203.4L216.9 196.5z" fill="var(--figure-ink)"/>
+  <ellipse cx="500" cy="68" rx="76" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M458 68L500 68" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M500 68L542 68" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="449" y="73" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
+  <text x="551" y="73" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
+  <ellipse cx="478" cy="68" rx="4" ry="5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M387 88L413.2 72.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M420 68L414.5 76.3L410.1 69.1z" fill="var(--figure-ink)"/>
+  <ellipse cx="500" cy="128" rx="76" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M458 128L500 128" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M500 128L542 128" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <text x="449" y="133" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">P</text>
+  <text x="551" y="133" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
+  <ellipse cx="478" cy="128" rx="4" ry="5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M387 112L412.8 124.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M420 128L410.1 127.9L413.7 120.3z" fill="var(--figure-ink)"/>
+  <ellipse cx="500" cy="192" rx="76" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M458 192L500 192" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <path d="M500 192L542 192" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="449" y="197" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
+  <text x="551" y="197" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">R</text>
+  <ellipse cx="478" cy="192" rx="4" ry="5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M387 208L412.8 195.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M420 192L413.7 199.7L410.1 192.1z" fill="var(--figure-ink)"/>
+  <ellipse cx="500" cy="252" rx="76" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M458 252L500 252" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <path d="M500 252L542 252" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <text x="449" y="257" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">p</text>
+  <text x="551" y="257" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">r</text>
+  <ellipse cx="478" cy="252" rx="4" ry="5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M387 232L413.2 247.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M420 252L410.1 250.9L414.5 243.7z" fill="var(--figure-ink)"/>
+  <path d="M20 290L56 290" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="64" y="295" fill="var(--figure-ink)" font-size="13">chromosome P R</text>
+  <path d="M200 290L236 290" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <text x="244" y="295" fill="var(--figure-ink)" font-size="13">chromosome p r</text>
+  <ellipse cx="388" cy="290" rx="4" ry="8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="400" y="295" fill="var(--figure-ink)" font-size="13">centromère</text>
 </svg>
