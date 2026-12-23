@@ -3380,7 +3380,7 @@ entries:
         reasoning: |-
           Le schéma se lit de gauche à droite, en trois temps.
 
-          1. **La cellule de départ (prophase I).** Dessine la paire de chromosomes, chacun avec ses **deux chromatides** : l'un porte G et T, l'autre g et t. Deux chromatides voisines se **croisent** entre les deux gènes et échangent un morceau. C'est le **crossing-over**.
+          1. **La cellule de départ (prophase I).** Dessine la paire de chromosomes, chacun avec ses **deux chromatides** : l'un porte G et T, l'autre g et t. Une chromatide du premier et une chromatide du second se **croisent** entre les deux gènes et échangent un morceau. C'est le **crossing-over**.
           2. **Après la première division.** Les deux chromosomes se séparent. Chacun a maintenant deux chromatides **différentes** : GT et gT pour l'un, Gt et gt pour l'autre.
           3. **Après la deuxième division.** Les chromatides se séparent. On obtient quatre gamètes : **GT**, **gT**, **Gt**, **gt**.
 

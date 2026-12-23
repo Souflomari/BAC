@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 590" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : modèle en trois phases ; à chaque phase, une flèche de compression pousse la plaque africaine vers la gauche. Phase 1, subduction : plaque eurasiatique à gauche, plaque africaine à droite, un océan ancien entre les deux ; un morceau de croûte océanique plonge vers la droite sous un autre morceau de croûte océanique, qui passe au-dessus. Phase 2, obduction : la croûte océanique du dessus est posée sur le bord du continent de gauche ; celle qui plonge est en faciès schiste vert, puis schiste bleu, puis éclogite, de haut en bas. Phase 3, collision : les deux continents se touchent. En surface, de gauche à droite : Chenaillet, en croûte océanique, près d’un peu de schiste vert ; Queyras, en faciès schiste bleu ; Viso, en faciès éclogite.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 590" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : modèle en trois phases ; à chaque phase, une flèche de compression pousse la plaque africaine vers la gauche. Phase 1, subduction : plaque eurasiatique à gauche, plaque africaine à droite, un océan ancien entre les deux ; un morceau de croûte océanique plonge vers la droite sous un autre morceau de croûte océanique, qui passe au-dessus. Phase 2, obduction : la croûte océanique du dessus est posée sur le bord du continent de gauche ; celle qui plonge est en faciès schiste vert, puis schiste bleu, puis éclogite, de haut en bas. Phase 3, collision : les deux continents se touchent. En surface, de gauche à droite : Chenaillet, en croûte océanique, près d’un peu de schiste vert ; Queyras, en faciès schiste bleu ; Viso, en faciès éclogite.">
   <!--
     Sujet de SVT 2023, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 4, document 4, page 6.
     Les trois phases sont redessinées d’après les tracés vectoriels du PDF, à une échelle près, et mises l’une sous l’autre ; légende dessous.
@@ -76,16 +76,16 @@
   <rect x="190" y="532" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
   <rect x="190" y="532" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-sv)" stroke="var(--figure-ink)" stroke-width="1"/>
   <text x="224" y="544" fill="var(--figure-ink)" font-size="13">Faciès schiste vert</text>
-  <rect x="338" y="532" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <rect x="338" y="532" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-sb)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <text x="372" y="544" fill="var(--figure-ink)" font-size="13">Faciès schiste bleu</text>
+  <rect x="356" y="532" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="356" y="532" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-sb)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="390" y="544" fill="var(--figure-ink)" font-size="13">Faciès schiste bleu</text>
   <rect x="20" y="560" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
   <rect x="20" y="560" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1"/>
   <text x="54" y="572" fill="var(--figure-ink)" font-size="13">Croûte continentale</text>
   <rect x="190" y="560" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
   <rect x="190" y="560" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-co)" stroke="var(--figure-ink)" stroke-width="1"/>
   <text x="224" y="572" fill="var(--figure-ink)" font-size="13">Croûte océanique</text>
-  <rect x="350" y="560" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <rect x="350" y="560" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-gre)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <text x="384" y="572" fill="var(--figure-ink)" font-size="13">Faciès Eclogite</text>
+  <rect x="356" y="560" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="356" y="560" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-gre)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="390" y="572" fill="var(--figure-ink)" font-size="13">Faciès Eclogite</text>
 </svg>

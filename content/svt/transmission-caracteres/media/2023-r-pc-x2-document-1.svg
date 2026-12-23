@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : extrait de la carte factorielle du chromosome 2 de la drosophile, une barre verticale graduée en cM. À 0 cM : taille des antennes. À 13 cM : forme des ailes. À 31 cM : tarses des pieds. À 48 cM : couleur du corps. De chaque côté de la barre, un schéma simple montre les deux aspects du caractère : antennes longues ou courtes, ailes arrondies ou tronquées, tarse long ou court, corps gris ou noir.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : extrait de la carte factorielle du chromosome 2 de la drosophile, une barre verticale graduée en cM. À 0 cM : taille des antennes. À 13 cM : forme des ailes. À 31 cM : tarses des pieds. À 48 cM : couleur du corps. De chaque côté de la barre, un schéma simple montre les deux aspects du caractère : antennes longues ou courtes, ailes arrondies ou tronquées, tarse long ou court, corps clair rayé ou corps plein.">
   <!--
     Sujet de SVT 2023, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 2, document 1, page 3.
     Les dessins de mouches du sujet sont remplacés par des schémas simples du même caractère. Positions de la barre à l’échelle : 0, 13, 31, 48 cM.
-    Les mots « gris » et « noir » sont de nous (énoncé, croisement I) : en thème sombre, le dessin seul se lirait à l’envers.
   -->
   <text x="166" y="24" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Distance en cM</text>
   <rect x="160" y="70" width="13" height="317.2" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
@@ -46,7 +45,6 @@
   <path d="M63 347L63 359.4" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M56 347.8L56 358.6" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M49 348.6L49 357.8" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="76" y="393.2" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-style="italic">gris</text>
   <circle cx="250" cy="70" r="14" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
   <circle cx="246" cy="68" r="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
   <path d="M237 65L226 59" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
@@ -69,5 +67,4 @@
   <ellipse cx="266" cy="353.2" rx="20" ry="8.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
   <ellipse cx="241" cy="353.2" rx="10" ry="9" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
   <ellipse cx="226" cy="353.2" rx="7" ry="8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
-  <text x="250" y="393.2" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-style="italic">noir</text>
 </svg>

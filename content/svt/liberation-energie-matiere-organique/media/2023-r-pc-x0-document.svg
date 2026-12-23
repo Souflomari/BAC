@@ -50,7 +50,7 @@
   <text x="260" y="143" fill="var(--figure-ink)" font-size="16" text-anchor="middle">4</text>
   <path d="M270 138L294 138" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M302 138L293 142.5L293 133.5z" fill="var(--figure-ink)"/>
-  <path d="M300 134C304 122 316 119 328 121C343 124 354 134 361 145C363 150 360 154 354 154C340 154 330 162 316 160C304 158 296 147 300 134z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M300 132C304 117 316 113 328 115C343 118 354 131 361 145C363 150 360 154 354 154C340 154 330 162 316 160C304 158 296 146 300 132z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
   <path d="M357 148L329 211C327 215 324 217 319 217L234 217" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round"/>
   <path d="M297 200C312 196 320 180 312 167C308 161 302 159 294 160" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M285 165L291.4 157.4L294.9 165z" fill="var(--figure-ink)"/>

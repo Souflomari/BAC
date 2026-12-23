@@ -26,14 +26,17 @@
 >
 > **Lu avec incertitude, ou changé en redessinant.**
 > - Exercice 1, document 1 (b) : les hauteurs des barres sont mesurées ; le sujet n'écrit aucune valeur.
-> - Exercice 2, document 1 : les dessins de mouches deviennent des schémas simples ; les mots « gris » et « noir » sont ajoutés par nous.
+> - Exercice 2, document 1 : les dessins de mouches deviennent des schémas simples.
 > - Exercice 3, document 2 : mesurées, les courbes finissent vers 358 (production) et 255 (consommation) ; le corrigé arrondit à 350 et 250.
 > - Exercice 3, document 3 : les animaux deviennent des silhouettes. Document 4 : même schéma, mis debout.
 > - Exercice 4, document 2 (déjà un schéma dans le sujet) : dans la lame a, une petite zone au quadrillage tourné est lue « pyroxène », et des
->   hachures pâles sont lues « plagioclase ». Document 4 : les trois phases sont mises l'une sous l'autre.
+>   hachures pâles sont lues « plagioclase ». Document 4 : les trois phases sont mises l'une sous l'autre. Document 1 : la légende, imprimée une seule fois sous la figure b, est rappelée en partie sous la figure a.
 >
 > **Dans l'application.** `source.filiere: "SVT-PC"`. L'épreuve de SVT de la filière SVT (RS 32F) et celle de SM-A, même année et même
 > session, sont d'autres sujets. L'exercice 3 porte sur « Utilisation des matières organiques et inorganiques », que le site n'enseigne pas encore.
+
+> **Statut** : relu le 2026-12-23 par un second lecteur, PDF ouverts : énoncés, corrigés, barème, figures et calculs. Corrections faites : légende du
+> document 4 (exercice 4), mouches de l'exercice 2, tête de myosine de la Première partie, et quatre phrases des explications.
 
 ---
 
@@ -364,9 +367,9 @@ Au cours de cette dernière décennie, un intérêt particulier a été porté s
 
 **Donnée 4 :** Dans le but de protéger les écosystèmes et la santé humaine contre les effets néfastes des microplastiques et des nanoplastiques, des études cherchent à remplacer le plastique pétrochimique par le bioplastique à base des matières organiques naturelles tels que le maïs, la pomme de terre, les algues ou encore la banane. Le tableau du document 5 présente certaines caractéristiques de ces deux types de plastiques.
 
-| Document 5 | Bio­plastique | Plastique pétro­chimique |
+| Document 5 | Bioplastique | Plastique pétrochimique |
 |---|:-:|:-:|
-| **Ressources** | Renou­velables et biodé­gradables | Epui­sables et pollu­antes |
+| **Ressources** | Renouvelables et biodégradables | Epuisables et polluantes |
 | **Demande en pétrole lors de la fabrication** | Faible | Forte |
 | **Rejet de gaz à effet de serre** | Faible | Elevé |
 | **Toxicité** | Nulle | Elevée |
@@ -418,7 +421,7 @@ les bioplastiques sont fabriqués à partir des ressources renouvelables et biod
 - recycler les déchets en plastique.
 - utiliser d'autre matière verres, bois…etc ;
 
-*(« entre 1950 à 2020 », « 350 Millions » sans unité, « plastique consommé », « d'autre matière verres » : sic.)*
+*(« entre 1950 à 2020 », « 350 Millions » sans unité, « plastique consommé », « des microplastiques et les nanoplastiques », « d'autre matière verres » : sic.)*
 
 ---
 
@@ -490,7 +493,7 @@ Pl : Plagioclase ; Px : Pyroxène ; Ch : Chlorite ; Ac : Actinote ; Gl : Glaucop
 
 **4- En se basant** sur les données précédentes et le document 4, **expliquer** les mécanismes de mise en place des ophiolites de Chenaillet d'une part et de Queyras et de Viso d'autre part et **vérifier** les deux hypothèses proposées. **(1,25 pt)**
 
-*(« Les Alpes qui est », « Données 2 », « Données 3 », « Données 4 » : sic.)*
+*(« des Alpes qui est », « Données 2 », « Données 3 », « Données 4 » : sic.)*
 
 ### Corrigé officiel (RR 34F, p. 3 et 4)
 
@@ -537,3 +540,5 @@ Vérification des hypothèses :
 
 - → L'hypothèse 1 est rejetée.
 - → L'hypothèse 2 est acceptée **(0.25)**
+
+*(« basaltes, On sait » : sic.)*
