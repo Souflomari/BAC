@@ -15,6 +15,7 @@
  * commun est noyau.js. Aucune valeur calculée n'est tapée à la main ici.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./derivation-autrement";
 import * as T from "./derivation-outils";
 import { scenesA } from "./derivation-scenes-a";
 import { scenesC } from "./derivation-scenes-c";
@@ -691,7 +692,7 @@ export function monterPilote(root) {
     };
 
     return {
-      BEATS, STEPS, CTL, mots, profileHTML,
+      BEATS, STEPS, CTL, mots, profileHTML, autrement: AUTREMENT,
       reset() { resetS(); },
       plain: (s) => s.replace(/\+∞/g, " plus l’infini").replace(/−∞/g, " moins l’infini").replace(/≤/g, " inférieur ou égal à ").replace(/≥/g, " supérieur ou égal à ").replace(/≠/g, " différent de "),
       demonter() { boucle++; clearTimeout(minuteur); },

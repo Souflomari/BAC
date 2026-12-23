@@ -15,6 +15,7 @@
  * tapée à la main : elle sort d'un calcul de tvi-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./tvi-autrement";
 import * as T from "./tvi-outils";
 import { scenesA } from "./tvi-scenes-a";
 import { scenesC } from "./tvi-scenes-c";
@@ -406,7 +407,7 @@ const CTL={
 };
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
 root.addEventListener('click',surSaut);
-return {BEATS,STEPS,CTL,mots,profileHTML,
+return {BEATS,STEPS,CTL,mots,profileHTML,autrement:AUTREMENT,
   reset(){resetS();},
   plain:s=>s.replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini').replace(/≤/g,' inférieur ou égal à ').replace(/≥/g,' supérieur ou égal à ').replace(/≠/g,' différent de ').replace(/⟹/g,' donc ').replace(/φ/g,' phi ').replace(/α/g,' alpha '),
   demonter(){boucle++;clearTimeout(minuteurR);clearTimeout(minuteurN);root.removeEventListener('click',surSaut);}};
