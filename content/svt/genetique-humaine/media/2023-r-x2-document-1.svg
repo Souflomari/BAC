@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1. Figure a : cellule précurseur médullaire, flèche, cellule pro-B, flèche, cellule pré-B, flèche marquée « BTK fonctionnelle », lymphocyte B mature. Figure b : cellule précurseur médullaire, flèche, cellule pro-B, flèche, cellule pré-B, flèche marquée « BTK non fonctionnelle », puis le texte « Blocage de la maturation des lymphocyte B ».">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière SVT (RS 32F), exercice 2, document 1, page 3.
+    Schéma redessiné. « des lymphocyte B », sans s : tel quel sur le sujet.
+  -->
+  <rect x="6" y="6" width="628" height="194" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <text x="18" y="26" fill="var(--figure-ink)" font-size="13" font-weight="600"><tspan text-decoration="underline">Figure a</tspan></text>
+  <circle cx="82" cy="106" r="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="82" cy="106" r="14" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="82" y="164" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cellule précurseur</text>
+  <text x="82" y="180" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">médullaire</text>
+  <circle cx="230" cy="106" r="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="230" cy="106" r="14" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="230" y="164" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cellule pro-B</text>
+  <circle cx="378" cy="106" r="33" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="378" cy="106" r="17" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="378" y="164" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cellule pré-B</text>
+  <path d="M122 106L182.8 106" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M190 106L182 109.6L182 102.4z" fill="var(--figure-ink)"/>
+  <path d="M270 106L326.8 106" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M334 106L326 109.6L326 102.4z" fill="var(--figure-ink)"/>
+  <path d="M422 106L486.8 106" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M494 106L486 109.6L486 102.4z" fill="var(--figure-ink)"/>
+  <text x="458" y="48" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">BTK</text>
+  <text x="458" y="64" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">fonctionnelle</text>
+  <path d="M458 72L458 94.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M458 103L453.9 94L462.1 94z" fill="var(--figure-ink)"/>
+  <circle cx="556" cy="106" r="42" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="556" cy="106" r="22" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="556" y="168" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lymphocyte B</text>
+  <text x="556" y="184" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">mature</text>
+  <rect x="6" y="208" width="628" height="194" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <text x="18" y="228" fill="var(--figure-ink)" font-size="13" font-weight="600"><tspan text-decoration="underline">Figure b</tspan></text>
+  <circle cx="82" cy="308" r="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="82" cy="308" r="14" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="82" y="366" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cellule précurseur</text>
+  <text x="82" y="382" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">médullaire</text>
+  <circle cx="230" cy="308" r="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="230" cy="308" r="14" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="230" y="366" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cellule pro-B</text>
+  <circle cx="378" cy="308" r="33" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="378" cy="308" r="17" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="378" y="366" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cellule pré-B</text>
+  <path d="M122 308L182.8 308" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M190 308L182 311.6L182 304.4z" fill="var(--figure-ink)"/>
+  <path d="M270 308L326.8 308" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M334 308L326 311.6L326 304.4z" fill="var(--figure-ink)"/>
+  <path d="M422 308L486.8 308" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M494 308L486 311.6L486 304.4z" fill="var(--figure-ink)"/>
+  <text x="458" y="250" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">BTK non</text>
+  <text x="458" y="266" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">fonctionnelle</text>
+  <path d="M458 274L458 296.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M458 305L453.9 296L462.1 296z" fill="var(--figure-ink)"/>
+  <text x="562" y="296" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Blocage de la</text>
+  <text x="562" y="313" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">maturation des</text>
+  <text x="562" y="330" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">lymphocyte B</text>
+  <text x="320" y="430" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

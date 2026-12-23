@@ -110,3 +110,213 @@ entries:
           **Le piège :** écrire que la plaque plongeante fond. Ce qui fond, c'est la **péridotite du manteau**, juste au-dessus d'elle.
 
           **L'oubli fréquent :** dire « il y a de l'eau » sans dire d'où elle vient ni ce qu'elle fait. Ce sont deux idées, 0,25 point chacune.
+
+  # 2023, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2023-rattrapage-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2023-r-x0
+    title: "Restitution des connaissances"
+    examen_seul: true
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière SVT, code RS 32F, pages 1 et 2 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, page 1 sur 4 (même adresse, « corrige »). Le sujet imprime « Restitution des connaissances
+        (5 points) », sans « Partie I ». Barème : I 1 (0,5 x 2) + II 2 (0,5 x 4) + III 1 (0,25 x 4) + IV 1 (0,25 x 4) = 5.
+        Les deux définitions du I, imprimées sur une ligne, et le tableau de deux colonnes du II sont servis un par un ;
+        les deux tableaux voisins du III sont réunis en un seul. Schéma du IV redessiné.
+    questions:
+      - id: I-a
+        points: 0.5
+        stem: |-
+          **I. Définissez :** **(1 pt)**
+
+          **a.** Nappe de charriage
+        corrige_officiel: |-
+          Acceptez toute définition correcte
+
+          - **Nappe de charriage :** masses énormes de couches géologiques qui ont été déplacées (sur plusieurs dizaines de kilomètres) le long du plan de chevauchement suite à un mouvement tectonique compressif **(0.5pt)**
+        reasoning: |-
+          Quatre éléments à placer :
+
+          - **quoi** : une très grande masse de couches de roches ;
+          - **ce qui lui arrive** : elle a été **déplacée**, sur des dizaines de kilomètres ;
+          - **sur quoi elle glisse** : une surface de cassure presque horizontale, le plan de **chevauchement** ;
+          - **pourquoi** : des forces de **compression**.
+
+          Imagine un tapis que l'on pousse sur un autre tapis : celui du dessus recouvre celui du dessous. La nappe est le tapis du dessus.
+
+          **L'oubli fréquent :** la distance. Un simple chevauchement déplace peu les roches. Une nappe de charriage les transporte **loin**.
+      - id: I-b
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **b.** Migmatite.
+        corrige_officiel: |-
+          - **Migmatite :** Roche (Affleurement) formée de la juxtaposition d'un matériel métamorphique sombre (gneiss) et d'un matériel granitique clair (structure grenue) résultat de l'anatexie **(0.5pt)**
+        reasoning: |-
+          C'est une roche **mélangée**. Donne ses deux parties, puis son origine :
+
+          - une partie **sombre**, métamorphique : du gneiss, resté solide ;
+          - une partie **claire**, granitique : elle a fondu, puis elle a refroidi lentement ;
+          - l'origine : l'**anatexie**, c'est-à-dire la fusion **partielle** d'une roche en profondeur.
+
+          Les deux parties se comprennent ensemble. La fusion est partielle : ce qui fond donne le clair, ce qui ne fond pas reste sombre.
+
+          **L'oubli fréquent :** le mot « anatexie », ou « fusion partielle ». Sans lui, ta définition décrit la roche mais ne dit pas d'où elle vient.
+      - id: II-1
+        points: 0.5
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule proposition correcte. **Recopiez** sur votre feuille de rédaction les couples (1, …) ; (2, …) ; (3, …) ; (4, …), et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1-Les ophiolites sont des traces d'une ancienne lithosphère mises en place suite à :**
+
+          **a.** l'ouverture d'un nouveau domaine océanique dans une zone de divergence.
+
+          **b.** la fermeture d'un ancien domaine océanique dans une zone de convergence.
+
+          **c.** l'ouverture d'un nouveau domaine océanique dans une zone de convergence.
+
+          **d.** la fermeture d'un ancien domaine océanique dans une zone de divergence.
+        corrige_officiel: |-
+          (1, b) **(0,5pt)**
+        reasoning: |-
+          Chaque réponse contient deux mots à contrôler : ouverture ou fermeture, divergence ou convergence.
+
+          **Fermeture ou ouverture ?** Une ophiolite est un morceau d'océan retrouvé **dans une montagne**. L'océan a donc disparu : il s'est **fermé**. On barre a et c.
+
+          **Convergence ou divergence ?** Un océan se ferme quand les plaques se **rapprochent** : c'est la convergence. On barre d.
+
+          Il reste **b**.
+
+          **Le piège :** la réponse a. La roche s'est bien **formée** lors de l'ouverture de l'océan. Mais la question porte sur sa **mise en place** sur le continent.
+      - id: II-2
+        points: 0.5
+        stem: |-
+          **2- Le magmatisme des zones de subduction a pour origine la fusion :**
+
+          **a.** totale de la péridotite de la plaque subduite.
+
+          **b.** partielle de la péridotite de la plaque subduite.
+
+          **c.** totale de la péridotite de la plaque chevauchante.
+
+          **d.** partielle de la péridotite de la plaque chevauchante.
+        corrige_officiel: |-
+          (2, d) **(0,5pt)**
+        reasoning: |-
+          Pose-toi deux questions.
+
+          **Totale ou partielle ?** La péridotite du manteau ne fond qu'en petite partie. On barre a et c.
+
+          **Quelle plaque ?** La plaque subduite plonge. Elle est froide, et elle perd de l'**eau**. Cette eau monte dans le manteau situé **au-dessus**, sous la plaque chevauchante. C'est là que la péridotite, hydratée, fond en partie. On barre b.
+
+          Il reste **d**.
+
+          **Le piège :** croire que la plaque fond parce qu'elle s'enfonce. Elle donne l'eau ; c'est le manteau au-dessus d'elle qui fond.
+      - id: II-3
+        points: 0.5
+        stem: |-
+          **3- L'andésite est une roche :**
+
+          **a.** magmatique à structure grenue.
+
+          **b.** magmatique à structure microlitique.
+
+          **c.** métamorphique à structure foliée.
+
+          **d.** métamorphique à structure schisteuse.
+        corrige_officiel: |-
+          (3, b) **(0,5pt)**
+        reasoning: |-
+          L'andésite sort des **volcans** des zones de subduction, comme ceux des Andes. Elle vient d'un magma : elle est **magmatique**. On barre c et d.
+
+          **Grenue ou microlitique ?** Tout dépend de la vitesse de refroidissement.
+
+          - En profondeur, le magma refroidit lentement. Il se forme de gros cristaux : structure **grenue**.
+          - En surface, la lave refroidit vite. Il se forme de tout petits cristaux (les microlites) dans du verre : structure **microlitique**.
+
+          L'andésite est volcanique, donc microlitique : **b**.
+      - id: II-4
+        points: 0.5
+        stem: |-
+          **4- Le métamorphisme de contact résulte de :**
+
+          **a.** l'augmentation de la pression et de la température.
+
+          **b.** l'augmentation de la pression.
+
+          **c.** la transformation des roches à l'état liquide.
+
+          **d.** la transformation des roches à l'état solide.
+        corrige_officiel: |-
+          (4, d) **(0,5pt)**
+        reasoning: |-
+          Le métamorphisme de contact, c'est la **cuisson** des roches autour d'un magma chaud qui monte.
+
+          - Ce qui augmente, c'est surtout la **température**. La pression ne joue presque pas : a et b tombent.
+          - La roche se transforme **sans fondre**. Si elle fondait, on parlerait de fusion, pas de métamorphisme : c tombe.
+
+          Il reste **d**. « À l'état solide » est vrai pour **tous** les métamorphismes.
+
+          **Le piège :** la réponse a. Elle convient au métamorphisme de collision, pas à celui de contact.
+      - id: III
+        stem: |-
+          **III. Recopiez** sur votre feuille de rédaction le tableau ci-dessous et **adressez** à chacun des quatre numéros de l'ensemble **1** la lettre qui lui correspond parmi les cinq définitions proposées de l'ensemble **2**. **(1pt)**
+
+          | Numéros de l'ensemble 1 | 1 | 2 | 3 | 4 |
+          |---|:-:|:-:|:-:|:-:|
+          | Lettres de l'ensemble 2 | | | | |
+
+          | Ensemble 1 | Ensemble 2 |
+          |---|---|
+          | **1.** Gabbro | **a.** Roche magmatique à structure grenue caractérisant les zones de subduction. |
+          | **2.** Granodiorite | **b.** Roche métamorphique à structure foliée, issue des roches argileuses. |
+          | **3.** Gneiss | **c.** Roche magmatique à structure microlitique appartenant à la croûte océanique. |
+          | **4.** Basalte | **d.** Roche magmatique à structure grenue appartenant à la croûte océanique. |
+          | | **e.** Roche magmatique à structure microlitique caractérisant les zones de collision. |
+        corrige_officiel: |-
+          | Numéro de l'ensemble 1 | 1 | 2 | 3 | 4 |
+          |---|:-:|:-:|:-:|:-:|
+          | La lettre convenable de l'ensemble 2 | **d** | **a** | **b** | **c** |
+
+          **(4x0,25pt)**
+        reasoning: |-
+          Commence par la roche la plus facile, puis barre au fur et à mesure.
+
+          - **Gneiss → b.** C'est la seule roche métamorphique de la liste.
+          - **Basalte → c.** C'est la lave du plancher océanique. Elle refroidit vite : microlitique.
+          - **Gabbro → d.** Même magma que le basalte, mais resté en profondeur sous le plancher océanique. Il refroidit lentement : grenue.
+          - **Granodiorite → a.** Magma des zones de subduction, resté en profondeur : grenue.
+
+          Il y a cinq définitions pour quatre roches : **e** reste seule.
+
+          **Pour ne pas échanger gabbro et basalte :** le basalte sort, il est microlitique ; le gabbro reste au fond, il est grenu.
+      - id: IV
+        stem: |-
+          **IV.** Le document ci-contre représente un schéma d'une déformation tectonique accompagnant la formation des chaînes de montagnes.
+
+          [[figure:2023-r-x0-pli]]
+
+          **Recopiez** sur votre feuille de rédaction les numéros des éléments indiqués par des flèches et **attribuez** à chaque élément le nom qui lui correspond. **(1pt)**
+        corrige_officiel: |-
+          1 : Pli anticlinal ; 2 : Charnière (on peut accepter axe du pli) ;
+
+          3: Plan axial ; 4 : flanc **(4×0.25pt)**
+        reasoning: |-
+          Les couches sont courbées sans être cassées : c'est un **pli**. Nomme chaque partie.
+
+          - **1. Pli anticlinal.** L'accolade embrasse toute la bosse. Un pli bombé vers le haut est un anticlinal. À sa droite, le creux est un synclinal.
+          - **2. Charnière.** La flèche touche l'endroit où la courbure est la plus forte : le sommet de la bosse.
+          - **3. Plan axial.** C'est la surface en tirets. Elle coupe le pli en deux et passe par la charnière.
+          - **4. Flanc.** C'est le côté incliné, entre le sommet et le creux.
+
+          **Pour retenir :** **a**nticlinal, comme un **A**, la pointe en haut ; **s**ynclinal, comme un **S**aladier, le creux en bas.
+
+          **L'oubli fréquent :** écrire seulement « pli » pour le 1. Il faut dire **lequel**.

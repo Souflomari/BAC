@@ -417,3 +417,145 @@ entries:
           Sans la cellule, le virus ne peut plus se multiplier.
 
           **Le piège :** échanger les deux molécules. **Per**forine **per**ce ; le granzyme entre et déclenche la mort.
+
+  # 2023, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2023-rattrapage-filiere-svt.md.
+  - id: bk-2023-r-x4
+    title: "Deux expériences historiques : Nossal, puis Morgan et Ruscetti"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière SVT, code RS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, page 4 sur 4 (même adresse, « corrige »). Barème : 0,5 + 0,5 + 1 + 1 = 3. Documents redessinés ;
+        bactérie, animal et seringue à notre main. Coquilles gardées : « document1 », « prélevé puis ajouter »,
+        « Expliquer » ; dans le corrigé, « il y'a », « surnagent », « secrétées ».
+    intro: |-
+      Dans le cadre de l'étude de certains aspects cellulaires et moléculaires de la réponse immunitaire, on propose l'exploitation des expériences historiques suivantes :
+
+      **I. Expérience historique de Gustav Nossal 1959:**
+
+      Gustav Nossal a travaillé sur deux souches A et B de salmonelles, bactéries mobiles grâce à des flagelles (Figure a du document1). Chaque souche de salmonelle possède au niveau de ses flagelles des antigènes qui lui sont spécifiques.
+
+      L'expérience est réalisée en trois étapes :
+
+      **- Etape 1 :** Gustav Nossal a injecté des bactéries des deux souches A et B à des rats. Après quelques jours il a prélevé des plasmocytes dans les ganglions lymphatiques proches du point d'injection. (Figure b du document 1).
+
+      [[figure:2023-r-x4-document-1]]
+
+      **- Etape 2 :** Il a ensuite préparé quatre micropuits, contenant chacun un milieu de culture approprié à la survie des bactéries et des cellules immunitaires puis il a placé dans chacun des quatre micropuits un seul plasmocyte auquel il a ajouté cinq à six bactéries de la souche A. La figure a du document 2 présente les résultats obtenus après une heure.
+
+      **- Etape 3 :** Gustav introduit des bactéries de la souche B dans les micropuits « 2 » et « 4 ». La Figure b du document 2 présente les résultats obtenus.
+
+      ***NB : Aucun contact membranaire n'est établi entre le plasmocyte et les bactéries des deux souches A et B à l'intérieur des micropuits.***
+
+      [[figure:2023-r-x4-document-2]]
+    questions:
+      - id: 1-a
+        stem: |-
+          **1.** En vous basant sur la figure a du document 2 :
+
+          **a. Comparez** les résultats observés puis **déduisez,** en **justifiant** votre réponse, le type de la réponse immunitaire. **(0.5pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          Contrairement aux milieux 1 et 3, les bactéries de la souche A sont immobilisées dans les deux milieux 2 et 4 **(0.25pt)**
+
+          **Déduction du type de la réponse immunitaire :**
+
+          → Réponse immunitaire à médiation humorale, car il y'a production des anticorps par les plasmocytes ( Action des plasmocytes malgré l'absence de contact avec les bactéries) **(0.25pt)**
+        reasoning: |-
+          **Comparer.** Regarde la légende : trait ondulé, bactérie mobile ; trait droit, bactérie immobile. Après une heure :
+
+          - micropuits **2 et 4** : les bactéries A sont **immobiles** ;
+          - micropuits **1 et 3** : elles sont restées **mobiles**.
+
+          **Déduire.** Lis bien le NB : le plasmocyte ne **touche pas** les bactéries. Pourtant, il les immobilise. Il agit donc à distance, par des molécules libérées dans le milieu. Un plasmocyte libère des **anticorps**.
+
+          Une réponse qui passe par des anticorps est une réponse **à médiation humorale**.
+
+          **L'oubli fréquent :** la justification. « Sans contact » est l'argument clé : une réponse à médiation cellulaire demande un contact entre les cellules.
+      - id: 1-b
+        points: 0.5
+        stem: |-
+          **b. Expliquer** les différences observées. **(0.5pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          Les plasmocytes dans les deux milieux 2 et 4 ont produit des anticorps contre les antigènes de la souche A (déclenchement de la réponse immunitaire) ce qui a immobilisé les bactéries, alors que les plasmocytes dans les autres milieux 1 et 3 n'ont pas produit des anticorps contre ces antigènes (pas de réponse immunitaire).
+        reasoning: |-
+          Il y a **un seul** plasmocyte par micropuits. Les quatre ne sont pas identiques : chacun fabrique **une seule sorte** d'anticorps.
+
+          - **Micropuits 2 et 4** : le plasmocyte fabrique des anticorps contre la souche A. Ils se fixent sur les antigènes des **flagelles**. Les bactéries ne peuvent plus nager.
+          - **Micropuits 1 et 3** : le plasmocyte ne fabrique pas d'anticorps contre la souche A. Rien ne se fixe : les bactéries nagent toujours.
+
+          **Pourquoi des plasmocytes différents ?** Les rats ont reçu les **deux** souches, A et B. Ceux des micropuits 1 et 3 peuvent donc viser un autre antigène.
+
+          **Le piège :** écrire que ces plasmocytes « ne marchent pas ». L'expérience montre seulement qu'ils ne visent pas la souche **A**.
+      - id: "2"
+        stem: |-
+          **2. Décrivez** les résultats de la figure b du document 2 et **dégagez** la caractéristique de la réponse immunitaire mise en évidence. **Justifiez** votre réponse. **(1pt)**
+        corrige_officiel: |-
+          **Description des résultats :**
+
+          Dans les milieux 2 et 4, les bactéries de la souche A sont immobiles, alors que les bactéries de la souche B restent mobiles (absence de réponse immunitaire contre les bactéries de la souche B) **(0.5pt)**
+
+          **La caractéristique de la réponse immunitaire mise en évidence :**
+
+          Les anticorps produits par les plasmocytes des milieux 2 et 4 ont reconnu les antigènes de la souche A mais n'ont pas reconnu les antigènes de la souche B → **Spécificité de la réponse immunitaire** **(0.5pt)**
+        reasoning: |-
+          **Décrire.** Regarde les micropuits 2 et 4, où l'on a ajouté la souche B (en tirets).
+
+          - Souche A : traits droits, bactéries **immobiles**.
+          - Souche B : tirets ondulés, bactéries **mobiles**.
+
+          **Dégager la caractéristique.** Les deux souches sont dans le même micropuits, avec les **mêmes anticorps**. Une seule est arrêtée. Ces anticorps reconnaissent l'antigène de A, pas celui de B. C'est la **spécificité** : un anticorps ne reconnaît que son antigène.
+
+          **Pour justifier,** reprends l'énoncé : chaque souche a, sur ses flagelles, des antigènes qui lui sont propres.
+
+          **Le piège :** croire que les anticorps sont épuisés, ou qu'il faut attendre encore. Le sujet veut un seul mot, **spécificité**, avec sa preuve : A est arrêtée, B ne l'est pas.
+      - id: "3"
+        stem: |-
+          **II. Expérience historique de Morgan et Ruscetti (1975) :**
+
+          Afin de mettre en évidence certains facteurs qui interviennent dans la réponse immunitaire, on propose l'exploitation des résultats des travaux de Morgan et Ruscetti.
+
+          Des lymphocytes de type T₄ sont prélevés du sang d'un individu sain et activés en présence d'une substance qui joue le rôle d'antigène : PHA. Le liquide surnageant de cette culture est ensuite prélevé puis ajouter dans des cultures de lymphocytes T ou B.
+
+          Le document 3 représente les conditions et les résultats de cette expérience.
+
+          [[figure:2023-r-x4-document-3]]
+
+          **3. Décrivez** les résultats présentés sur le document 3 puis **déduisez** l'autre caractéristique de la réponse immunitaire mise en évidence par l'expérience de Morgan et Ruscetti. **(1pt)**
+        corrige_officiel: |-
+          **Description des résultats :**
+
+          - En absence du surnageant : Pas de multiplication ni des lymphocytes B, ni des lymphocytes T.
+          - En présence du surnageant : multiplication des lymphocytes B et des lymphocytes T. **(0.5pt)**
+
+          **Déduction de la deuxième caractéristique de la réponse immunitaire :**
+
+          Le liquide surnagent contient des substances chimiques : (des cytokines ou interleukines), secrétées par les lymphocytes T₄ qui activent la multiplication cellulaire LB et LT → **Coopération cellulaire**. **(0.5pt)**
+        reasoning: |-
+          **Un mot à connaître.** Le **surnageant** est le liquide au-dessus des cellules. Il ne contient pas les cellules, mais ce qu'elles ont libéré.
+
+          **Décrire.** Une seule chose change entre les cultures : le surnageant.
+
+          | | Sans surnageant | Avec surnageant |
+          |---|:-:|:-:|
+          | Lymphocytes T | pas de prolifération | prolifération |
+          | Lymphocytes B | pas de prolifération | prolifération |
+
+          **Déduire.** Avance pas à pas.
+
+          - Le surnageant vient d'une culture de **T4 activés**.
+          - Il fait se multiplier les T et les B. Il contient donc des messagers chimiques, libérés par les T4 : les **interleukines** (des cytokines).
+          - Les T4 aident ainsi les autres lymphocytes. C'est la **coopération cellulaire**.
+
+          **L'oubli fréquent :** nommer les interleukines et s'arrêter. La question demande une **caractéristique** de la réponse immunitaire : écris « coopération cellulaire ».
