@@ -15,6 +15,7 @@
  * n'est tapée à la main : elle sort d'un calcul de mitose-adn-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./mitose-adn-autrement";
 import {
   fr, N2, N, etatMitose, ADN_G1, ADN_S, ADN_G2, ADN_FILLE, CHROMATIDES_G2, CHROMATIDES_G1, BAC_N2, BAC_N, UA_G1, UA_G2, HC_P32_CULOT,
   SEQ6, compl, mot, FAUSSE, fracTxt, partHybrideTxt, partLegereTxt, outilsScene,
@@ -336,7 +337,7 @@ const STEPS = [
     apres: { html: "Même ADN, mais elles n’en utilisent pas les mêmes parties. <i>(Pour aller plus loin.)</i>" },
     ...VF([
       ["le même : toutes deux viennent de l’œuf, par mitoses", true, "Oui : la mitose donne des filles identiques, de l’œuf jusqu’à chaque cellule du corps."],
-      ["différent : elles font des choses différentes", false, "Tu as cru que des cellules différentes ont des ADN différents. Toutes viennent de l’œuf par mitoses, qui copient l’ADN à l’identique.", "La mitose donne-t-elle des filles identiques à la mère ?"],
+      ["différent : elles font des choses différentes", false, "Tu as cru que des cellules différentes ont des ADN différents. Toutes viennent de l’œuf : avant chaque mitose, l’ADN est copié à l’identique.", "La mitose donne-t-elle des filles identiques à la mère ?"],
       ["le même nombre de chromosomes : un ADN différent", false, "Tu as séparé le nombre et le contenu : des chromosomes copiés puis partagés par mitose gardent le même contenu.", "Les chromosomes d’une fille sont-ils des copies de ceux de la mère ?"]]) } },
 
 /* ===== 10. au bac ===== */
@@ -493,7 +494,7 @@ const surClicL = (e) => { const b = e.target.closest && e.target.closest("[data-
 const surToucheL = () => setTimeout(majSaut, 0);
 root.addEventListener("click", surClicL); window.addEventListener("keydown", surToucheL);
 
-return { BEATS, STEPS, CTL, mots, reset() { resetS(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
   plain: (s) => s.replace(/\bq\b/g, " q ").replace(/\b2n\b/g, "2 n").replace(/⁄/g, " sur "),
   demonter() { root.removeEventListener("click", surClicL); window.removeEventListener("keydown", surToucheL); } };
 });

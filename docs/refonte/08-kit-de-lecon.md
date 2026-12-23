@@ -119,10 +119,18 @@ demande après deux erreurs, et à la place de l'indice quand l'élève se tromp
 - Un autre chemin, pas la même phrase en plus long : un objet qu'on compte, un cas plus petit, un geste à faire, un pas de moins.
 - Deux à quatre phrases courtes, des mots de tous les jours, une seule image. Elle finit sur ce que l'élève doit faire ou chercher.
 - Elle ne donne jamais la réponse à cocher : l'élève la lit aussi pendant qu'il répond.
+  Le contrôle ne voit que la réponse écrite telle quelle. Trois fuites lui échappent, et reviennent à chaque relecture : redire la
+  bonne option avec ses propres mots, écarter les deux autres une par une, prendre dans l'image les nombres du calcul.
 - Une image doit rester vraie jusqu'au bout : si elle dit faux sur un point qui compte pour la question, en prendre une autre.
 - Elle ne renvoie pas à ce que l'élève ne voit pas à cette étape : ni une courbe qui n'arrive qu'avec la réponse, ni une image
   posée dans une autre de ces explications (l'élève ne l'a pas lue).
 - Un test proposé (« une seule passe ») se vérifie sur chaque option, et un calcul proposé finit dans l'unité des options.
+- Le texte remplace l'indice de l'option choisie, quelle qu'elle soit : il doit aider l'auteur de chacune des erreurs, pas d'une seule.
+- Un essai à la calculatrice reste au-dessus de 0,01 : en dessous, beaucoup de modèles affichent « 4,54 ×10⁻⁴ », que l'élève lit
+  « 4,54 », et l'essai prouve le contraire. Dire « la touche ln (pas log) », « la touche eˣ ».
+  Un nombre négatif au carré se tape entre parenthèses : −3² affiche −9.
+- « La température baisse de 5 °C à −1 °C » se lit « perd 5 degrés » : écrire « il fait 5 °C, puis elle descend jusqu'à −1 °C ».
+- Compter mène souvent au mauvais endroit (« combien de *t* ? » : deux, donc 2*t* au lieu de *t*²) : demander ce que devient l'écriture.
 - Les grandeurs s'écrivent comme dans la leçon : `<i>u</i><sub>C</sub>`, `e<sup>−t/τ</sup>`, pas `uC` ni `e^(−t/τ)`.
 
 `node --no-warnings scripts/pilotes-paris.mjs --porte --detail --pilote <leçon>` relit les clés, refuse la réponse donnée et

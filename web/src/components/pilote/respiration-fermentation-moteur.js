@@ -17,6 +17,7 @@
  * marocains lus (plan §9.3), et l'élève lit que l'énoncé du bac fait foi.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./respiration-fermentation-autrement";
 import {
   R1, F1, G1, M1, RAPPORT, R_RESP, R_FERM, R_RESTE, KJ_ATP_RESP, ATP_KJ, GLUCOSE_KJ, TAUX, TAB_O2, DELTA_O2, ECHELLES, TOL_Y, UNITE, REPERES, BLOCS, LIENS, SYNTH_ATP,
   BAC_Q1, DOC3, rendement, matrice, glycolyse, lieuxHTML, vesiculesHTML, compHTML, fr, ent, NB, EXAO,
@@ -594,7 +595,7 @@ const CTL = {
     } },
 };
 
-return { BEATS, STEPS, CTL, mots, reset() { resetS(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
   plain: (s) => s.replace(/→/g, " donne ").replace(/\//g, " sur "),
   demonter() { clearTimeout(minuteur); } };
 });

@@ -15,6 +15,7 @@
  * valeur numérique affichée n'est tapée à la main : elle sort d'un calcul de complexes-4-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./complexes-4-autrement";
 import * as T from "./complexes-4-outils";
 import { scenesA } from "./complexes-4-scenes-a";
 import { scenesB } from "./complexes-4-scenes-b";
@@ -463,7 +464,7 @@ const surClicL=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');
 const surToucheL=()=>setTimeout(majSaut,0);
 root.addEventListener('click',surClicL);window.addEventListener('keydown',surToucheL);
 
-return {BEATS,STEPS,CTL,mots,profileHTML,
+return {BEATS,STEPS,CTL,mots,profileHTML, autrement: AUTREMENT,
   reset(){resetS();},
   plain:s=>s.replace(/⇔/g,' équivaut à ').replace(/⇒/g,' entraîne ').replace(/∘/g,' rond ').replace(/÷/g,' divisé par ').replace(/≡/g,' congru à ').replace(/≢/g,' non congru à ').replace(/ℝ/g,' R ').replace(/ℂ/g,' C ').replace(/≠/g,' différent de '),
   demonter(){clearTimeout(minuteur);root.removeEventListener('click',surClicL);window.removeEventListener('keydown',surToucheL);}};

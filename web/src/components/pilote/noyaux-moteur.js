@@ -18,6 +18,7 @@
  * (`nuc`), les boutons « passer » (ce qu'il faut savoir ; la partie fission et fusion, hors cadre SVT).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./noyaux-autrement";
 import { lireNombre, proche } from "./exercices/nombre";
 import {
   fr, ent, fg, TG, sg, sciH, sciF, TN, TS, nucT, outilsNoyaux, UMEV, F931, U_SUJETS, C, U_KG, MEV_J, EV_J,
@@ -588,7 +589,7 @@ const CTL={
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
 root.addEventListener('click',surSaut);
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,
   reset(){S.dmok=false;S.dmvu=false;S.dmval='';S.dmessais=0;S.nucvus=[];},
   plain:s=>s.replace(/⁣(\d+)⁣[^⁣]*⁣([A-Za-z]+)/g,(m,A,X)=>A==='0'?X:`${X} ${A}`).replace(/ ?%/g,' pour cent').replace(/Δ/g,' delta ').replace(/ℓ/g,' l ').replace(/\bMeV\b/g,'méga-électronvolt').replace(/α/g,'alpha '),
   demonter(){root.removeEventListener('click',surSaut);}};

@@ -17,6 +17,7 @@
  * d'étude ») ; aucun sujet de biométrie n'étant transcrit, la partie « Au bac » est de la FORME du bac.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./biometrie-autrement";
 import * as T from "./biometrie-outils.js";
 import { scenesA } from "./biometrie-scenes-a";
 import { scenesB } from "./biometrie-scenes-b";
@@ -417,7 +418,7 @@ const CTL = {
     } },
 };
 
-return { BEATS, STEPS, CTL, mots, reset() { resetS(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
   plain: (s) => s.replace(/→/g, " donne ").replace(/↔/g, " pour "),
   demonter() { clearTimeout(minuteur); } };
 });

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 334" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : tableau des conditions expérimentales et des résultats, quatre lots. Lots 1, 2 et 3 : irradiation, qui détruit tous les lymphocytes, puis injection de lymphocytes B pour le lot 1, de lymphocytes T pour le lot 2, de lymphocytes T et B pour le lot 3. Lot 4 : aucun traitement, pas d’injection. Les quatre lots reçoivent des GRM. Une semaine plus tard, on prélève du sérum de chacun des lots ; une goutte de sérum plus GRM donne : lots 1 et 2, pas d’agglutination ; lots 3 et 4, agglutination des GRM.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SVT (RS 32F), exercice 4, document 1, page 5.
+    Le NB imprimé dans le cadre du tableau est dans l’énoncé.
+  -->
+  <rect x="6" y="6" width="678" height="290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M126 6V296" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M126 34H684M126 62H684M126 108H684M126 136H684M126 164H684" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M262 6V34M262 62V136M262 164V296M398 6V34M398 62V136M398 164V296M540 6V136M540 164V296" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="66" y="140" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Conditions</text>
+  <text x="66" y="160" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">expérimentales</text>
+  <text x="66" y="180" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">et résultats</text>
+  <text x="66" y="200" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">obtenus</text>
+  <text x="194" y="25" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lot 1</text>
+  <text x="194" y="127" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Injection de GRM</text>
+  <text x="194" y="186" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1 goutte de sérum</text>
+  <text x="194" y="206" fill="var(--figure-ink)" font-size="13" text-anchor="middle">+ GRM</text>
+  <path d="M194 214L194 233" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M194 240L189.5 231L198.5 231z" fill="var(--figure-ink)"/>
+  <text x="194" y="264" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Pas</text>
+  <text x="194" y="282" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d’agglutination</text>
+  <text x="330" y="25" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lot 2</text>
+  <text x="330" y="127" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Injection de GRM</text>
+  <text x="330" y="186" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1 goutte de sérum</text>
+  <text x="330" y="206" fill="var(--figure-ink)" font-size="13" text-anchor="middle">+ GRM</text>
+  <path d="M330 214L330 233" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M330 240L325.5 231L334.5 231z" fill="var(--figure-ink)"/>
+  <text x="330" y="264" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Pas</text>
+  <text x="330" y="282" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d’agglutination</text>
+  <text x="469" y="25" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lot 3</text>
+  <text x="469" y="127" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Injection de GRM</text>
+  <text x="469" y="186" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1 goutte de sérum</text>
+  <text x="469" y="206" fill="var(--figure-ink)" font-size="13" text-anchor="middle">+ GRM</text>
+  <path d="M469 214L469 233" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M469 240L464.5 231L473.5 231z" fill="var(--figure-ink)"/>
+  <text x="469" y="264" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Agglutination</text>
+  <text x="469" y="282" fill="var(--figure-ink)" font-size="13" text-anchor="middle">des GRM</text>
+  <text x="612" y="25" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lot4</text>
+  <text x="612" y="127" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Injection de GRM</text>
+  <text x="612" y="186" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1 goutte de sérum</text>
+  <text x="612" y="206" fill="var(--figure-ink)" font-size="13" text-anchor="middle">+ GRM</text>
+  <path d="M612 214L612 233" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M612 240L607.5 231L616.5 231z" fill="var(--figure-ink)"/>
+  <text x="612" y="264" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Agglutination</text>
+  <text x="612" y="282" fill="var(--figure-ink)" font-size="13" text-anchor="middle">des GRM</text>
+  <text x="333" y="53" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Irradiation (destruction de tous les lymphocytes)</text>
+  <text x="612" y="53" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Aucun traitement</text>
+  <text x="194" y="81" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Injection de</text>
+  <text x="194" y="99" fill="var(--figure-ink)" font-size="13" text-anchor="middle">lymphocytes B</text>
+  <text x="330" y="81" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Injection de</text>
+  <text x="330" y="99" fill="var(--figure-ink)" font-size="13" text-anchor="middle">lymphocytes T</text>
+  <text x="469" y="81" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Injection de</text>
+  <text x="469" y="99" fill="var(--figure-ink)" font-size="13" text-anchor="middle">lymphocytes T et B</text>
+  <text x="612" y="90" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Pas d’injection</text>
+  <text x="405" y="155" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Une semaine plus tard, on prélève du sérum de chacun des lots</text>
+  <text x="345" y="322" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

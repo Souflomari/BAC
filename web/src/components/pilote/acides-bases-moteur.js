@@ -13,6 +13,7 @@
  * Aucun nombre affiché n’est écrit à la main ici : tout provient de `acides-bases-outils.js`.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./acides-bases-autrement";
 import {
   fr, ent, sciH, sciF, TN, TS, outilsAb, VERIF_DEFAUTS,
   SAV_LOG, ENIGME, INDICATEURS, C_TRIO, C0, F_DIL, PH_TRIO, TAU_TRIO, QR_VAL, COEF_PILE, MEME_K, TICS,
@@ -1256,7 +1257,7 @@ export function monterPilote(root) {
     root.addEventListener("click", surSaut);
 
     return {
-      BEATS, STEPS, CTL, mots,
+      BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
       reset() {
         S.abVirBas = false; S.abVirHaut = false; S.abVirPh = ENIGME.phFlacon;
         S.abDomBas = false; S.abDomHaut = false; S.abDomPh = PREDOM.pH;

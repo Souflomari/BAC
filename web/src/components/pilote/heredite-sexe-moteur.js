@@ -20,6 +20,7 @@
  * (ses effectifs ne s'accordent pas avec les parents imprimés).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./heredite-sexe-autrement";
 import { ent, NB, CR, MORGAN, MALES_F2, grille, part, parSexe, surTout, dire, enHTML, tableHTML, outilsTr } from "./heredite-sexe-outils.js";
 import { scenesA } from "./heredite-sexe-scenes-a";
 import { scenesB } from "./heredite-sexe-scenes-b";
@@ -380,7 +381,7 @@ const CTL = {
   lignes: { html: () => "", init(st) { root.querySelectorAll("#body .deriv li").forEach((li) => { const x = st.deriv[+li.dataset.l], m = li.querySelector(".m"); if (m && x && x.h) { m.innerHTML = ty(x.h); m.dataset.done = "1"; m.classList.add("hs-ligne"); } }); } },
 };
 
-return { BEATS, STEPS, CTL, mots, reset() { S.cases = new Set(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { S.cases = new Set(); },
   plain: (s) => s.replace(/\/\//g, " barre ").replace(/♀/g, "femelle").replace(/♂/g, "mâle") };
 });
 }

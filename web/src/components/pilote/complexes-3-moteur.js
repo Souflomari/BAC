@@ -15,6 +15,7 @@
  * dans noyau.js. Aucune valeur numérique affichée n'est tapée à la main : elle sort d'un calcul de complexes-3-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./complexes-3-autrement";
 import * as T from "./complexes-3-outils";
 import { scenesA } from "./complexes-3-scenes-a";
 import { scenesB } from "./complexes-3-scenes-b";
@@ -359,7 +360,7 @@ const surClicL=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');
 const surToucheL=()=>setTimeout(majSaut,0);
 root.addEventListener('click',surClicL);window.addEventListener('keydown',surToucheL);
 
-return {BEATS,STEPS,CTL,mots,profileHTML,
+return {BEATS,STEPS,CTL,mots,profileHTML, autrement: AUTREMENT,
   reset(){resetS();},
   plain:s=>s.replace(/⇔/g,' équivaut à ').replace(/⇒/g,' entraîne ').replace(/Δ/g,' delta ').replace(/δ/g,' delta ').replace(/≤/g,' inférieur ou égal à ').replace(/≥/g,' supérieur ou égal à '),
   demonter(){clearTimeout(minuteur);root.removeEventListener('click',surClicL);window.removeEventListener('keydown',surToucheL);}};

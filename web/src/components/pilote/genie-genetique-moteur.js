@@ -15,6 +15,7 @@
  * fiches de mots : genie-genetique-mots.js. Aucune lettre de séquence n'est tapée dans un texte.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./genie-genetique-autrement";
 import {
   SITES, bouts, apparie, decrit, FRAG_A, SITE_A, bas, decale, siteGaucheDroite, BRIN_SAVOIR, compl, ETAPES, ETAPES_LONGUES, suite,
   encadre, siteDansCodante, nbSites, enzymesQuiEncadrent, enzymesQuiCoupent, CARTE, poussent, LOTS, INSULINES, nbMot, deNb, nbOuAucun, nbMorceaux, nbSitesPlasmide,
@@ -314,7 +315,7 @@ export function monterPilote(root) {
           label: "Ta réponse", reveal: [{ p: { tous: 1 }, d: 1800 }],
           apres: { html: "La modification génétique est transmise à toutes les cellules issues de la cellule transformée : voir la leçon sur la mitose." },
           ...VF([
-            ["toutes : chaque mitose copie l’ADN, avec le gène", true, "Oui : à chaque mitose, l’ADN est copié, gène compris. Toutes les cellules de la plante descendent de la cellule transformée."],
+            ["toutes : avant chaque mitose, l’ADN est copié, avec le gène", true, "Oui : l’ADN est copié avant chaque mitose, gène compris, puis partagé. Toutes les cellules de la plante descendent de la cellule transformée."],
             ["celles de la tige : là où la bactérie est entrée", false, "La bactérie n’intervient plus ici : la plante est issue d’une cellule déjà transformée, donc toutes ses cellules sont ses descendantes.", "D’où vient chaque cellule de cette plante : de la bactérie, ou de la cellule de départ ?"],
             ["la cellule de départ seulement : ses filles n’ont pas le gène", false, "Avant de se diviser, une cellule copie son ADN : ses cellules filles reçoivent le gène.", "Que devient l’ADN d’une cellule avant une mitose : est-il copié, avec le gène ?"]]),
         } },
@@ -517,7 +518,7 @@ export function monterPilote(root) {
     root.addEventListener("click", surMot);
 
     return {
-      BEATS, STEPS, CTL, mots,
+      BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
       reset() { S.siteOk = false; S.siteKo = new Set(); S.schema = 0; S.schemaKo = new Set(); },
       plain: (s) => s.replace(/(\d)′/g, "$1 prime").replace(/n° /g, "numéro ").replace(/\b[ACGTU]{2,}\b/g, (m) => m.split("").join(" ")).replace(/→/g, ", "),
       demonter() { root.removeEventListener("click", surMot); root.removeEventListener("click", surSaut); },

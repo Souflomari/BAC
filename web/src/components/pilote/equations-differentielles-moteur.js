@@ -12,6 +12,7 @@
  * Tous les nombres calculés viennent de equations-differentielles-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./equations-differentielles-autrement";
 import * as T from "./equations-differentielles-outils";
 import { scenesA } from "./equations-differentielles-scenes-a";
 import { scenesC, acquisHTML } from "./equations-differentielles-scenes-c";
@@ -696,7 +697,7 @@ export function monterPilote(root) {
     root.addEventListener("click", surClic);
 
     return {
-      BEATS, STEPS, CTL, mots, profileHTML,
+      BEATS, STEPS, CTL, mots, profileHTML, autrement: AUTREMENT,
       reset() { resetS(); },
       plain: (s) => s.replace(/\+∞/g, " plus l’infini").replace(/−∞/g, " moins l’infini").replace(/≤/g, " inférieur ou égal à ").replace(/≥/g, " supérieur ou égal à ").replace(/≠/g, " différent de "),
       demonter() { boucle++; clearTimeout(minuteur); root.removeEventListener("click", surClic); },

@@ -68,7 +68,9 @@ export const ancreQuestion = (exo: number, id: string) => `q-${exo + 1}-${id}`;
 export function chapitresAReprendre(
   exercices: MorceauEpreuve[],
   verdicts: Record<string, VerdictCopie>,
-  bareme: Map<string, number>
+  bareme: Map<string, number>,
+  /** Les points gagnés quand l'élève a coché le corrigé ligne par ligne ; sinon « Partiel » vaut la moitié. */
+  gagnes?: (cle: string) => number
 ): ChapitreAReprendre[] {
   const parChapitre = new Map<string, ChapitreAReprendre>();
   // Un exercice de la copie est souvent servi en morceaux : le rang d'une question court sur tout l'exercice.
@@ -89,7 +91,7 @@ export function chapitresAReprendre(
         parChapitre.set(slug, c);
       }
       const pts = bareme.get(cle) ?? 0;
-      c.perdus += verdict === "faux" ? pts : pts / 2;
+      c.perdus += pts - (gagnes ? gagnes(cle) : verdict === "faux" ? 0 : pts / 2);
       c.questions.push({ cle, ancre: ancreQuestion(i, q.id), numero: exo.numero, nom: nomDeQuestion(q.stem, rang, q.id), verdict });
     });
   });

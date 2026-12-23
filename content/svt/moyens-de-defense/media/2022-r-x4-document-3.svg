@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 444" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : nombre de plasmocytes pour dix puissance 4 lymphocytes B initiaux (axe gradué 0, 250, 500, 750, 1000), en fonction de la concentration en interleukines, en U.I. par litre (axe gradué 0, 10, 10², 10³, 10⁴). Courbe de cinq points reliés : deux premiers points au même niveau, tout en bas ; troisième, au-dessus de 10², à peine plus haut ; quatrième, un peu avant 10³, juste sous 750 ; cinquième, un peu avant 10⁴, juste au-dessus de 1000.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SVT (RS 32F), exercice 4, document 3, page 6.
+    Points aux coordonnées vectorielles du PDF, à une échelle près : le tracé du sujet place les deux derniers un peu
+    avant 10³ et 10⁴. Lecture : ≈ 50 ; 50 ; 105 ; 710 ; 1010.
+  -->
+  <text x="14" y="24" fill="var(--figure-ink)" font-size="13">Nombre de plasmocytes pour 10<tspan dy="-5" font-size="10">4</tspan><tspan dy="5"> lymphocytes B initiaux</tspan></text>
+  <path d="M72 283.8H393.4" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M72 207.5H393.4" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M72 131.2H393.4" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M72 55H393.4" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M147.1 360V46" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M221.8 360V46" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M294.3 360V46" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M366 360V46" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M72 360V46" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M72 38L76.5 47L67.5 47z" fill="var(--figure-ink)"/>
+  <path d="M72 360H430" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M438 360L429 364.5L429 355.5z" fill="var(--figure-ink)"/>
+  <path d="M65 360H72" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="60" y="364.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M65 283.8H72" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="60" y="288.2" fill="var(--figure-ink)" font-size="13" text-anchor="end">250</text>
+  <path d="M65 207.5H72" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="60" y="212" fill="var(--figure-ink)" font-size="13" text-anchor="end">500</text>
+  <path d="M65 131.2H72" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="60" y="135.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">750</text>
+  <path d="M65 55H72" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="60" y="59.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">1000</text>
+  <text x="72" y="380" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <text x="147.1" y="380" fill="var(--figure-ink)" font-size="13" text-anchor="middle">10</text>
+  <text x="221.8" y="380" fill="var(--figure-ink)" font-size="13" text-anchor="middle">10<tspan dy="-5" font-size="10">2</tspan></text>
+  <text x="294.3" y="380" fill="var(--figure-ink)" font-size="13" text-anchor="middle">10<tspan dy="-5" font-size="10">3</tspan></text>
+  <text x="366" y="380" fill="var(--figure-ink)" font-size="13" text-anchor="middle">10<tspan dy="-5" font-size="10">4</tspan></text>
+  <path d="M72 345.4L147.1 345.4L221.8 328.3L281.7 143.1L358.5 50.7" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="72" cy="345.4" r="3.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="147.1" cy="345.4" r="3.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="221.8" cy="328.3" r="3.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="281.7" cy="143.1" r="3.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="358.5" cy="50.7" r="3.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="200" y="402" fill="var(--figure-ink)" font-size="13">Concentration en interleukines (U.I.L<tspan dy="-5" font-size="10">-1</tspan><tspan dy="5">)</tspan></text>
+  <text x="270" y="434" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

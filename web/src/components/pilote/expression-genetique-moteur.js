@@ -69,6 +69,7 @@
  *     ne répondent à aucun besoin de l'organisme.
  */
 import {monterLecon} from "./noyau";
+import { AUTREMENT } from "./expression-genetique-autrement";
 import {CDS,CODE,AA3,NOM,B4,N_SENS,nCodons,toARN,compl,anticodon,groupe,traduire,chaine,NORMAL,L_MURE,
   analyser,ORD,C6,HBS,SIL,FS6,NS6,INS3,C3,A_HBS,A_SIL,A_FS6,A_NS6,A_INS,A_B,BAC_N,BAC_M,B_TRIPLET,BN,
   TR_COD,TR_TPL,TR_ARN,TL_ARN,NB,FIN,DECODE,Q_AUG} from "./expression-genetique-code";
@@ -563,7 +564,7 @@ root.addEventListener('click',surSaut);
 const surMot=e=>{if(e.target.closest&&e.target.closest('.mot'))setTimeout(()=>{const z=$('#motz');if(z&&z.firstChild)z.scrollIntoView({block:'nearest',behavior:ctx.RM.matches?'auto':'smooth'});},30);};
 root.addEventListener('click',surMot);
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,CTL,mots, autrement: AUTREMENT,
   reset(){S.hbs=false;S.types=new Set();S.look=new Set();S.schema=0;S.schemaKo=new Set();S.riboMax=1;},
   plain:s=>s.replace(/(\d)′/g,'$1 prime').replace(/1ʳᵉ/g,'première').replace(/1ᵉʳ/g,'premier').replace(/(\d)ᵉ/g,'$1ième').replace(/n° /g,'numéro ')
     .replace(/β/g,'bêta ').replace(/α/g,'alpha ').replace(/–/g,', ').replace(/\b[ACGTU]{2,}\b/g,m=>m.split('').join(' ')),
