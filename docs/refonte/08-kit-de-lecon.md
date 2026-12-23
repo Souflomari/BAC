@@ -126,6 +126,8 @@ demande après deux erreurs, et à la place de l'indice quand l'élève se tromp
 - Le texte remplace l'indice de l'option choisie, quelle qu'elle soit : il doit aider l'auteur de chacune des erreurs, pas d'une seule.
 - Un essai à la calculatrice reste au-dessus de 0,01 : en dessous, beaucoup de modèles affichent « 4,54 ×10⁻⁴ », que l'élève lit
   « 4,54 », et l'essai prouve le contraire. Dire « la touche ln (pas log) », « la touche eˣ ».
+  Un nombre négatif au carré se tape entre parenthèses : −3² affiche −9.
+- « La température baisse de 5 °C à −1 °C » se lit « perd 5 degrés » : écrire « il fait 5 °C, puis elle descend jusqu'à −1 °C ».
 - Compter mène souvent au mauvais endroit (« combien de *t* ? » : deux, donc 2*t* au lieu de *t*²) : demander ce que devient l'écriture.
 - Les grandeurs s'écrivent comme dans la leçon : `<i>u</i><sub>C</sub>`, `e<sup>−t/τ</sup>`, pas `uC` ni `e^(−t/τ)`.
 
