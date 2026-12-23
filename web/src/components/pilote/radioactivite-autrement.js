@@ -13,7 +13,7 @@ export const AUTREMENT = {
   "ln2": "Il reste la moitié : l’exponentielle de λt₁/₂ vaut donc 2. Tu cherches l’exposant qui donne 2. La touche « ln » de ta calculatrice répond à cette question-là : que tapes-tu ?",
   "v-tau": "Un seau perd de l’eau. À la date τ, il en reste 37 litres sur 100. On ne te demande pas ce qu’il y a dans le seau, mais ce qu’il y a par terre.",
   "v-datation": "Pour chronométrer une course de 100 mètres, tu ne prends ni un calendrier ni l’âge des montagnes. Il te faut une horloge qui avance nettement en dix ans. Compare dix ans à chacune des trois demi-vies.",
-  "bac-litteral": "Lis la phrase avec des noyaux : sur 100, il en reste 5. Donc e^(−λt₁) vaut 5 sur 100. Changer le signe de l’exposant, c’est retourner la fraction. Que devient 5 sur 100, une fois retourné ?",
+  "bac-litteral": "Lis la phrase avec des noyaux : sur 100, il en reste 5. Donc e<sup>−λt₁</sup> vaut 5 sur 100. Changer le signe de l’exposant, c’est retourner la fraction. Que devient 5 sur 100, une fois retourné ?",
   "q1": "Range 100 noyaux en une ligne. Après une demi-vie, barre-en la moitié. Après la deuxième, barre la moitié de ceux qui ne sont pas barrés. La question porte sur les barrés : compte-les tous.",
   "q2": "Pense à une facture : si le prix est écrit « par litre », tu comptes en litres, pas en bouteilles. Un becquerel est écrit « par » quelle durée ? λ doit parler la même langue.",
   "q3": "Dans un hôtel, 1 client sur 100 part chaque heure, et tu en vois partir 8 par heure. Pour retrouver le nombre de clients dans l’hôtel, tu multiplies 8 par 1/100, ou tu le divises ? L’activité, ce sont les départs.",

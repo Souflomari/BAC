@@ -120,7 +120,10 @@ demande après deux erreurs, et à la place de l'indice quand l'élève se tromp
 - Deux à quatre phrases courtes, des mots de tous les jours, une seule image. Elle finit sur ce que l'élève doit faire ou chercher.
 - Elle ne donne jamais la réponse à cocher : l'élève la lit aussi pendant qu'il répond.
 - Une image doit rester vraie jusqu'au bout : si elle dit faux sur un point qui compte pour la question, en prendre une autre.
-- Elle ne renvoie pas à ce que l'élève ne voit pas à cette étape.
+- Elle ne renvoie pas à ce que l'élève ne voit pas à cette étape : ni une courbe qui n'arrive qu'avec la réponse, ni une image
+  posée dans une autre de ces explications (l'élève ne l'a pas lue).
+- Un test proposé (« une seule passe ») se vérifie sur chaque option, et un calcul proposé finit dans l'unité des options.
+- Les grandeurs s'écrivent comme dans la leçon : `<i>u</i><sub>C</sub>`, `e<sup>−t/τ</sup>`, pas `uC` ni `e^(−t/τ)`.
 
 `node --no-warnings scripts/pilotes-paris.mjs --porte --detail --pilote <leçon>` relit les clés, refuse la réponse donnée et
 liste les questions qui n'en ont pas encore. La justesse de l'image reste au relecteur.
