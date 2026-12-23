@@ -2259,3 +2259,437 @@ entries:
           - **Technique 4.** Les mêmes cellules, puis des **bandes** sur un gel. C'est l'**analyse de l'ADN**.
 
           **Le piège :** répondre « amniocentèse » pour 3 ou pour 4. L'amniocentèse est la **piqûre** qui prélève les cellules. Ici, on demande ce qu'on fait **ensuite** de ces cellules.
+
+  # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md.
+  - id: bk-2025-n-x2
+    title: "La maladie de Walker-Warburg : de la protéine à la population"
+    source:
+      year: 2025
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2025 session normale, filière SVT, code NS 32F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 2 et 3 sur 5 (même adresse, « corrige »). Barème : 0,75 + 1,75 + 1 + 1 (0,5 + 0,5) + 1,5
+        (1 + 0,5) = 6. Tournures gardées : dans le corrigé, « leur génotypes est », « est hétérozygote a pour génotype
+        ». Le document 2, une seule planche sur le sujet, est donné en deux figures. Le NB des symboles, imprimé après la
+        question 4, est servi avec la question 4.a. Document 1 : la barre de la personne malade est à 72 % environ ; le
+        corrigé écrit 70 %.
+    intro: |-
+      La maladie de Walker-Warburg est une forme de dystrophie musculaire congénitale d'origine génétique. Elle se caractérise par une faiblesse musculaire, un retard du développement psychomoteur, une atteinte oculaire et des convulsions.
+
+      Pour comprendre l'origine génétique de cette maladie et son mode de transmission, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          - **Donnée 1 :** La maladie de Walker-Warburg est associée à une protéine de la membrane des cellules musculaires appelée la dystroglycane, impliquée dans la fixation des filaments d'actine aux fibres de collagène situées dans le milieu extracellulaire, afin d'assurer une contraction musculaire normale. Le document 1 présente la quantité de la protéine dystroglycane active chez une personne saine et chez une personne atteinte du syndrome de Walker-Warburg. Le document 2 présente un schéma simplifié de la relation entre les fibres de collagène (milieu extracellulaire) et les filaments d'actine au niveau de la cellule musculaire chez une personne saine et chez une personne malade.
+
+          [[figure:2025-n-x2-document-1]]
+
+          [[figure:2025-n-x2-document-2a]]
+
+          [[figure:2025-n-x2-document-2b]]
+
+          **1.** En vous basant sur les documents 1 et 2, **comparez** l'activité de la protéine dystroglycane chez la personne saine et chez la personne malade, puis **montrez** la relation protéine – caractère héréditaire. **(0,75pt)**
+        corrige_officiel: |-
+          **● Comparaison : 0.25 pt**
+
+          Chez la personne malade, l'activité de la protéine dystroglycane est faible (70%) alors que chez la personne saine elle est à sa valeur maximale (100%).
+
+          **● Relation protéine – caractère : 0.5 pt**
+
+          - Activité normale de la protéine dystroglycane → fixation des filaments d'actine aux fibres de collagène → contraction normale du muscle → personne saine (***Caractère héréditaire***).
+          - Dysfonctionnement de la protéine dystroglycane → pas de fixation des filaments d'actine aux fibres de collagène → dégénérescence du muscle → Personne malade (***Caractère héréditaire***).
+        reasoning: |-
+          **La comparaison** se lit sur le document 1 : 100 % chez la personne saine, un peu plus de 70 % chez la personne malade (le corrigé écrit 70 %).
+
+          **La relation** se lit sur le document 2. Imagine la dystroglycane comme un **crochet** qui traverse la membrane. Dehors, il tient les fibres de collagène, par la laminine. Dedans, il tient l'actine.
+
+          - **Personne saine** : la protéine fonctionne → le crochet tient le collagène → le muscle se contracte normalement.
+          - **Personne malade** : la protéine fonctionne mal → le crochet ne tient plus le collagène → le muscle dégénère, sa contraction est faible.
+
+          **Ce qu'on écrit :** deux chaînes de flèches, une par personne, puis la conclusion : **la protéine change, donc le caractère change**.
+
+          **Le piège :** écrire que la personne malade n'a plus de dystroglycane. Elle en a, mais elle fonctionne mal.
+
+          **L'oubli fréquent :** aller jusqu'au bout de la chaîne, « personne saine » ou « personne malade ». C'est lui, le caractère.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          - **Donnée 2 :** Les recherches ont montré que la synthèse de la protéine dystroglycane est contrôlée par un gène portant le nom DAG1. Le document 3 présente deux fragments de brins non transcrits de deux allèles du gène DAG1: l'un chez une personne saine et l'autre chez une personne atteinte du syndrome de Walker-Warburg. Le document 4 présente le tableau du code génétique.
+
+          [[figure:2025-n-x2-document-3]]
+
+          [[figure:2025-n-x2-document-4]]
+
+          **2.** En vous basant sur les documents 3 et 4, **donnez** les séquences d'ARNm et d'acides aminés correspondant à chacun des fragments des allèles DAG1 chez la personne saine et chez la personne malade, puis **expliquez** l'origine génétique du syndrome de Walker-Warburg. **(1,75 pts)**
+        corrige_officiel: |-
+          ***▪ Chez la personne saine :*** **0.5pt**
+
+          - ***ARNm :*** GGC CCG GGA AAU GCA AAA AAG GUG GUG
+          - **Séquence des acides aminés :** Gly - Pro - Gly -Asn - Ala -Lys -Lys -Val -Val
+
+          ***▪ Chez la personne malade :*** **0.5pt**
+
+          - ***ARNm :*** GGC CCG GGA AAU GAA AAA AGG UGG UG
+          - **Séquence des acides aminés :** Gly - Pro - Gly -Asn -Ac.glu -Lys -Arg -Trp
+
+          ***▪ Origine de la maladie :*** **0.75pt**
+
+          - Mutation par délétion du 2ème nucléotide C du triplet 5 dans le brin non transcrit *(accepter aussi : délétion de G du triplet 5 au niveau du brin transcrit).*
+          - Modification du cadre de lecture des codons à partir du lieu de la délétion.
+          - Protéine dystroglycane modifiée dysfonctionnelle (faible activité) → apparition de la maladie.
+        reasoning: |-
+          **Un mot décide de tout : « non transcrits ».** L'ARNm est le complémentaire du brin transcrit. Il a donc la **même** séquence que le brin **non** transcrit, avec **U** à la place de **T**. Pas besoin de chercher les complémentaires.
+
+          **Coupe ensuite en triplets**, à partir de la gauche, et lis le tableau.
+
+          | Codon | Personne saine | Personne malade |
+          |:-:|:-:|:-:|
+          | 1 | GGC · Gly | GGC · Gly |
+          | 2 | CCG · Pro | CCG · Pro |
+          | 3 | GGA · Gly | GGA · Gly |
+          | 4 | AAU · Asn | AAU · Asn |
+          | **5** | **GCA · Ala** | **GAA · Ac.glu** |
+          | 6 | AAA · Lys | AAA · Lys |
+          | **7** | **AAG · Lys** | **AGG · Arg** |
+          | **8** | **GUG · Val** | **UGG · Trp** |
+          | **9** | **GUG · Val** | UG : incomplet |
+
+          **Quelle mutation ?** Compte les lettres : 27 chez la personne saine, 26 chez la personne malade. Il en **manque une**. C'est une **délétion**. Au triplet 5, GCA devient GA… : le **C** a disparu.
+
+          **La suite.** Les lettres d'après avancent toutes d'un cran. La lecture par trois est **décalée** : presque tous les acides aminés changent à partir du codon 5.
+
+          **L'origine de la maladie :** un C est perdu → la lecture est décalée → les acides aminés changent → la dystroglycane fonctionne mal → le muscle dégénère.
+
+          **Le piège :** écrire « substitution de C par A au triplet 5 ». Au triplet 5 seul, on pourrait le croire. Mais une substitution ne changerait ni la suite, ni le nombre de lettres.
+
+          **L'oubli fréquent :** le mot **décalage** (du cadre de lecture). Le corrigé en fait un point à part.
+      - id: "3"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          - **Donnée 3 :** Le document 5 présente l'arbre généalogique (pedigree) d'une famille dont certains membres sont touchés par le syndrome de Walker-Warburg.
+
+          [[figure:2025-n-x2-document-5]]
+
+          **3.** En vous basant sur le document 5, **montrez** que l'allèle responsable de la maladie est récessif et porté par un chromosome non sexuel (autosome). **(1 pt)**
+        corrige_officiel: |-
+          ***Accepter toute réponse logique et possible.***
+
+          - Le couple (I₁ X I₂) sain a donné naissance à la fille II₃ atteinte montre que l'allèle responsable de la maladie est récessif noté (m) et l'allèle normal est dominant noté (M) **0,25pt**
+          - La présence de femmes atteintes montre que l'allèle n'est pas porté par le chromosome Y **0,25pt**
+          - La présence de la fille II₃ atteinte issue d'un père sain montre que l'allèle n'est pas porté par le chromosome X **0,25pt**
+
+          → Donc l'allèle responsable du syndrome Walker Warburg est porté par un autosome. **0,25pt**
+        reasoning: |-
+          Toute la réponse tient dans une seule famille : **I₁, I₂ et leur fille II₃**.
+
+          **1. Récessif.** I₁ et I₂ sont sains, et leur fille est malade. L'allèle de la maladie vient forcément d'eux. Ils le portent, mais on ne le voit pas chez eux : il est **caché** par l'allèle normal. Il est donc **récessif** (m).
+
+          **2. Pas sur Y.** Il y a des femmes malades (II₃, IV₂…). Une femme n'a pas de Y.
+
+          **3. Pas sur X.** Suppose que oui. II₃ est malade, elle aurait deux Xᵐ. L'un viendrait de son père I₁. Mais un homme n'a qu'un X : I₁ serait malade. Or il est **sain**. Donc non.
+
+          **4. Conclusion.** Ni Y, ni X : c'est un **autosome**.
+
+          **Le piège :** pour écarter X, choisir un garçon malade. Il ne prouve rien : un garçon reçoit son X de sa mère. Il faut une **fille malade de père sain**.
+
+          **L'oubli fréquent :** la phrase de conclusion. Elle vaut 0,25 point.
+      - id: 4-a
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **4.** En vous basant sur le document 5 : **(1 pt)**
+
+          **a. Donnez** en justifiant la réponse, les génotypes des deux individus III₃ et III₄.
+
+          ***NB : Utiliser les symboles*** **M** ***et*** **m** ***pour désigner les allèles du gène étudié.***
+        corrige_officiel: |-
+          **a - Les génotypes des individus III₃ et III₄ :**
+
+          Ce sont des parents sains hétérozygotes qui ont donné naissance aux individus IV₁ et IV₂ malades. Donc leur génotypes est M//m. **0,5pt**
+        reasoning: |-
+          Raisonne en deux temps, pour chacun des deux parents.
+
+          - Il est **sain** : il a au moins un **M**.
+          - Il a un enfant **malade** (IV₁ ou IV₂), de génotype m//m. Cet enfant a reçu un m de **chaque** parent : le parent a donc un **m**.
+
+          III₃ et III₄ sont tous les deux **M//m**.
+
+          **L'oubli fréquent :** la justification. L'énoncé dit « en justifiant ». Cite les enfants IV₁ et IV₂, ce sont eux la preuve.
+
+          **Le piège :** écrire « M//M ou M//m ». On hésite quand un parent sain n'a pas d'enfant malade. Ici, il en a : il n'y a plus de doute.
+      - id: 4-b
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b. Déterminez** la probabilité pour que le fœtus IV₃ soit sain, **justifiez** votre réponse en vous aidant d'un échiquier de croisement.
+        corrige_officiel: |-
+          **b - La probabilité pour que le fœtus IV₃ soit sain :**
+
+          | Parents : | III₃ ♂ | III₄ ♀ |
+          |---|:-:|:-:|
+          | Phénotypes : | [M] | [M] |
+          | Génotypes : | M//m | M//m |
+          | Gamètes : | ½M/ ; ½ m/ | ½M/ ; ½m/ |
+
+          Echiquier de croisement : **0,25pt**
+
+          | ♀ \ ♂ | ½ M/ | ½ m/ |
+          |:-:|:-:|:-:|
+          | ½ M/ | M//M ¼ **[M]** | M//m ¼ **[M]** |
+          | ½ m/ | M//m ¼ **[M]** | m//m ¼ **[m]** |
+
+          → La probabilité pour que le fœtus IV₃ soit sain est 3/4 (75%) **0,25pt**
+        reasoning: |-
+          **1. Les gamètes.** Chaque parent est M//m : il donne M une fois sur deux, m une fois sur deux.
+
+          **2. L'échiquier.** Quatre cases, ¼ chacune : M//M, M//m, M//m, m//m.
+
+          **3. Quelles cases sont saines ?** Toutes celles qui ont au moins un M. Il y en a **trois** : la probabilité est ¼ + ¼ + ¼ = **3/4**.
+
+          **Le piège :** répondre « ses deux aînés sont malades, donc il a plus de chances d'être sain ». Les gamètes n'ont pas de mémoire : à **chaque** naissance, c'est 3/4.
+
+          **Autre piège :** répondre 1/4, parce qu'on oublie les M//m. Ils portent l'allèle, mais ils sont **sains**.
+      - id: 5-a
+        points: 1
+        revoir: pilote/genetique-populations
+        stem: |-
+          - **Donnée 4 :** Des études ont montré que la fréquence du syndrome de Walker-Warburg dans la population mondiale est de 1/100000. ***NB : Utiliser cinq (5) chiffres après la virgule.***
+
+          **5.** Sachant que cette population obéit à la loi de Hardy-Weinberg (population équilibrée). **(1,5 pts)**
+
+          **a. Calculez** la fréquence de l'allèle anormal (muté) et celle de l'allèle normal (sauvage).
+        corrige_officiel: |-
+          **a- Calcul de la fréquence de l'allèle normal et la fréquence de l'allèle anormal**
+
+          **- La fréquence de l'allèle anormal (m) : 0,5pt**
+
+          Le génotype d'un individu atteint est : mm
+
+          f(mm) = 1/100 000 = q²
+
+          f(m) = q = √(1/100000) = 0.00316
+
+          **- La fréquence de l'allèle normal (M) : 0,5pt**
+
+          p+q = 1 ; p = 1 – q
+
+          f(M) = p = 1- 0.00316 = 0.99684
+        reasoning: |-
+          Note **q** la fréquence de m et **p** celle de M.
+
+          **1. Pars des malades.** La maladie est récessive : tous les malades sont m//m. Leur fréquence est donc q².
+
+          q² = 1/100 000 = 0,00001
+
+          **2. Prends la racine carrée.**
+
+          q = √0,00001 = 0,0031623 ≈ **0,00316**
+
+          **3. Déduis p.** Il n'y a que deux allèles : p + q = 1.
+
+          p = 1 − 0,00316 = **0,99684**
+
+          **Vérifie :** 0,00316 × 0,00316 ≈ 0,00001. On retombe bien sur 1/100 000.
+
+          **Le piège :** écrire q = 1/100 000. C'est la fréquence des **malades** (q²), pas celle de l'**allèle** (q). L'allèle est bien plus fréquent que la maladie, parce qu'il se cache chez les porteurs sains.
+
+          **L'oubli fréquent :** les **cinq** chiffres après la virgule, demandés par le NB.
+      - id: 5-b
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **b. Calculez** la fréquence des individus sains porteurs de l'allèle responsable de la maladie dans la population.
+        corrige_officiel: |-
+          **b- Calcul de la fréquence d'un individu sain porteur : 0,5pt**
+
+          Un individu sain porteur est hétérozygote a pour génotype Mm ;
+
+          f(Mm) = 2pq = 2 X 0.99684 x 0.00316 = 0.00630
+        reasoning: |-
+          Un porteur sain a un M (il est sain) et un m (il porte l'allèle) : il est **M//m**. Sa fréquence est **2pq**.
+
+          2 × 0,99684 × 0,00316 ≈ **0,00630**
+
+          **Ce que cela veut dire :** environ 6 personnes sur 1 000 portent l'allèle sans le savoir, alors qu'une seule sur 100 000 est malade.
+
+          **Le piège :** oublier le **2**. Le m peut venir du père ou de la mère : cela fait deux chemins.
+
+          **Autre piège :** répondre p² + 2pq. Ce sont **tous** les individus sains. La question ne demande que ceux qui **portent** l'allèle.
+
+  # 2016 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2016-normale-filiere-svt.md.
+  - id: bk-2016-n-x2
+    title: "La rétinite pigmentaire dans une famille"
+    source:
+      year: 2016
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 4
+    duration_min: 24
+    sourcing:
+      status: sourced
+      note: >-
+        2016 session normale, filière SVT, code NS 32F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2016-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 1 et 2 sur 4 (même adresse, « corrige »). Barème : 2 + 1 + 1 = 4. Graphies gardées : « A
+        fin de », « donnés des figures 2 et 3 » (il s'agit des documents 2 et 3). Document 1, figure (b), et document 3 :
+        tableaux du sujet en lignes, servis en colonnes pour rester lisibles au téléphone, mêmes mots et mêmes nombres.
+    intro: |-
+      La rétinite pigmentaire est une maladie génétique qui atteint les yeux. Elle se caractérise par une dégénérescence de la rétine et une perte progressive de la vision évoluant généralement vers la cécité.
+
+      A fin de mettre en évidence l'origine génétique de cette maladie, on propose l'étude suivante:
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          - Plusieurs formes de cette maladie sont liées à une anomalie de la synthèse d'une protéine « la rhodopsine ». Le locus du gène, qui contrôle la synthèse de cette protéine, est situé sur le chromosome numéro 3.
+
+          La figure (a) du document 1 présente un fragment du brin transcrit du gène responsable de la synthèse de la « rhodopsine » chez deux individus, l'un à phénotype normal et l'autre est atteint de la rétinite pigmentaire. La figure (b) présente un extrait du tableau du code génétique.
+
+          [[figure:2016-n-x2-document-1a]]
+
+          **Document 1, figure (b)**
+
+          | codons | Acides aminés |
+          |:-:|:-:|
+          | UAG, UGA | Codon stop |
+          | GGG, GGU | Gly |
+          | GCG, GCC | Ala |
+          | GUG, GUA | Val |
+          | CUC, CUA | Leu |
+          | AAG, AAA | Lys |
+          | AUG | Met |
+          | UCG, UCA | Ser |
+
+          **1- En vous basant** sur les deux figures du document 1, **déterminez** la séquence de l'ARNm et celle de la chaîne peptidique de la rhodopsine chez l'individu sain et chez l'individu malade puis **montrez** la relation gène – protéine – caractère. (2 pts)
+        corrige_officiel: |-
+          **Chez l'individu sain :**
+
+          - ARNm : GCGUCGGGGAAGCUCAUG **0,25**
+          - Séquence peptidique : Ala - Ser - Gly - Lys - Leu -Met… **0,25**
+
+          **Chez l'individu malade :**
+
+          - ARNm: GCGUCGGUGAAGCUCAUG **0,25**
+          - Séquence peptidique : Ala - Ser - Val - Lys - Leu – Met **0,25**
+
+          **La relation gène-protéine-caractère:**
+
+          - mutation par substitution du deuxième nucléotide (C) du triplet numéro 23 par le nucléotide (A) au niveau de l'allèle codant pour la rhodopsine **0,25**
+          - substitution de l'acide aminé Gly par l'acide aminé Val (en position 23) donnant naissance à une protéine modifiée **0,25**
+          - protéine non fonctionnelle à l'origine de la maladie **0,5**
+        reasoning: |-
+          **Lis le mot qui décide : « brin transcrit ».** L'ARNm est son **complémentaire**. Remplace chaque lettre : C → G, G → C, T → A, A → **U**. Le tableau donne, à chaque fois, l'ADN puis l'ARNm.
+
+          | Triplet | Sain | Malade |
+          |:-:|:-:|:-:|
+          | 21 | CGC → GCG | CGC → GCG |
+          | 22 | AGC → UCG | AGC → UCG |
+          | **23** | **CCC** → **GGG** | **CAC** → **GUG** |
+          | 24 | TTC → AAG | TTC → AAG |
+          | 25 | GAG → CUC | GAG → CUC |
+          | 26 | TAC → AUG | TAC → AUG |
+
+          **Lis ensuite le code :**
+
+          - sain : Ala – Ser – **Gly** – Lys – Leu – Met ;
+          - malade : Ala – Ser – **Val** – Lys – Leu – Met.
+
+          **Quelle mutation ?** Au triplet 23, une lettre en remplace une autre : C devient A. Le nombre de lettres ne change pas : c'est une **substitution**. Un seul acide aminé change.
+
+          **La relation, en une chaîne :** le gène change (C → A) → la protéine change (Gly → Val) → la rhodopsine ne fonctionne plus → la rétine dégénère : l'individu est malade.
+
+          **Le piège :** recopier l'ADN en changeant seulement T en U. On fait cela pour le brin **non** transcrit. Ici, il faut prendre le complémentaire.
+
+          **L'oubli fréquent :** la fin de la chaîne, jusqu'à la maladie. Elle vaut 0,5 point, le double des autres.
+      - id: "2"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          - Le document 2 représente l'arbre généalogique d'une famille dont certains membres sont atteints de la rétinite pigmentaire. Le document 3 présente le nombre d'allèles normaux et le nombre d'allèles responsables de la maladie chez des sujets de cette famille.
+
+          [[figure:2016-n-x2-document-2]]
+
+          **Document 3**
+
+          | Sujets | Nombre d'allèles normaux | Nombre d'allèles responsables de la maladie |
+          |:-:|:-:|:-:|
+          | **I₁** | 2 | 0 |
+          | **I₂** | 1 | 1 |
+          | **II₁** | 2 | 0 |
+          | **II₂** | 1 | 1 |
+          | **II₄** | 1 | 1 |
+          | **II₅** | 2 | 0 |
+          | **III₃** | 1 | 1 |
+          | **III₄** | 1 | 1 |
+
+          **2. En vous basant** sur les donnés des figures 2 et 3, **montrez** que l'allèle responsable de cette maladie est dominant et porté par un autosome (chromosome non sexuel). (1pt)
+        corrige_officiel: |-
+          - l'allèle responsable de la maladie est dominant : l'individu I₂ est malade (document 2) et hétérozygote (document 3) **0,5**
+          - le caractère est non lié au sexe : les individus de sexe mâle et ceux de sexe femelle possèdent deux allèles du gène étudié (document 3) **0,5**
+
+          NB : On accepte toute réponse correcte
+        reasoning: |-
+          Ici, le document 3 donne directement les allèles. C'est plus sûr que l'arbre seul.
+
+          **1. Dominant.** Prends **I₂** dans les deux documents :
+
+          - document 3 : elle a **un** allèle normal et **un** allèle de la maladie. Elle est hétérozygote ;
+          - document 2 : elle est **malade**.
+
+          Quand les deux allèles sont là, c'est la maladie qui se voit. L'allèle de la maladie **domine**.
+
+          **2. Autosome.** Compte les allèles chez un **homme**, par exemple II₄ : 1 + 1 = **2**. Un homme n'a qu'**un** X et qu'**un** Y. Si le gène était sur X ou sur Y, un homme aurait **un seul** allèle. Il en a deux : le gène est sur un **autosome**.
+
+          **Le piège :** prendre un homme sain comme I₁ et dire « il a deux allèles normaux, cela ne prouve rien ». Si : ce qui compte, c'est le **nombre**, deux allèles chez un homme.
+
+          **L'oubli fréquent :** citer les deux documents. La question dit « en vous basant sur ».
+      - id: "3"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **3.** Dans le cas d'un mariage entre III₃ et III₄, **calculez** la probabilité pour que ce couple donne naissance à un enfant sain. **Justifiez** votre réponse à l'aide d'un échiquier de croisement. (1 pt)
+
+          **Utilisez les symboles « R » et « r » pour désigner les allèles du gène de la rhodopsine.**
+        corrige_officiel: |-
+          **La probabilité d'avoir un enfant sain**:
+
+          | Parents | III₄ | III₃ |
+          |---|:-:|:-:|
+          | Phénotypes | [R] | [R] |
+          | Génotypes | (R//r) | (R//r) |
+          | Gamètes | R/ 1/2 ; r/ 1/2 | R/ 1/2 ; r/ 1/2 |
+
+          **0,25×2**
+
+          Echiquier de croisement
+
+          | gametes | R/ 1/2 | r/ 1/2 |
+          |:-:|:-:|:-:|
+          | R/ 1/2 | (R//R) [R] 1/4 | (R//r) [R] 1/4 |
+          | r/ 1/2 | (R//r) [R] 1/4 | (r//r) [r] 1/4 |
+
+          **0,25**
+
+          La probabilité d'avoir un enfant sain est de : 1/4 **0,25**
+        reasoning: |-
+          **1. Choisis bien les lettres.** La majuscule va à l'allèle **dominant**. Ici, c'est celui de la **maladie** :
+
+          - **R** : maladie ;
+          - **r** : normal.
+
+          **2. Les parents.** Le document 3 donne III₃ et III₄ : un allèle de chaque. Ils sont **R//r**, et malades.
+
+          **3. L'échiquier.** Quatre cases, 1/4 chacune : R//R, R//r, R//r, r//r.
+
+          **4. Qui est sain ?** Celui qui n'a **aucun** R : r//r. Une seule case : la probabilité est **1/4**.
+
+          **Le piège :** répondre 3/4, par habitude des maladies récessives. Ici, la maladie est dominante : c'est le **sain** qui est rare.
+
+          **L'oubli fréquent :** écrire ce que veulent dire R et r. Une ligne au début, et le correcteur te suit.
