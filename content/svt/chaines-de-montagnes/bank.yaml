@@ -749,3 +749,157 @@ entries:
           - **La péridotite** est la roche du **manteau supérieur**. **4 → d.**
 
           **Le piège :** il reste une lettre, **e**. C'est le granite des zones de collision, et il n'est pas dans le groupe 1. Cinq lettres pour quatre numéros : une ne sert pas.
+
+  # 2017 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2017-rattrapage-filiere-svt.md.
+  - id: bk-2017-r-x4
+    title: "La Nouvelle-Calédonie, de l'océan à la montagne"
+    source:
+      year: 2017
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session de rattrapage, filière SVT, code RS 32F, pages 6 et 7 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-rattrapage-sujet.pdf)
+        ; corrigé NR 32F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 0,75 + 1 + 0,5 + 0,25 + 0,5 = 3. Le
+        sujet n'imprime pas les points de la question 2 : 1 point, par différence avec le total de 3. Le corrigé
+        compte 0,75 pour cette question et 0,5 pour la 3.b ; on garde les points du sujet. Coquilles gardées : «
+        jédéite », « Gabrro », « ont affectées », « la nappe ophiolitiques », « un échantillon d'une roche R1 est
+        récolté » ; dans le corrigé, « Déscription », « suit au phénomène ».
+    intro: |-
+      La mobilité des plaques lithosphériques entraine des modifications dans la répartition des masses lithosphériques continentales et océaniques. Afin de montrer la relation entre l'affrontement des lithosphères et la formation des chaines de montagnes on présente les données suivantes :
+
+      - la Nouvelle Calédonie est une ile située à la frontière entre la plaque australienne et la plaque pacifique, longue de 400Km et large de 40 à 50Km, comportant une chaine de montagne qui culmine à 1650m. le document 1 présente une coupe géologique schématique de la partie nord de la Nouvelle Calédonie.
+
+      [[figure:2017-r-x4-document-1]]
+    questions:
+      - id: "1"
+        stem: |-
+          1\. A partir de l'exploitation des données du document 1, **décrivez** la répartition des nappes ophiolitiques de l'Est vers l'Ouest, et **déduisez**, en **justifiant** votre réponse, la nature des contraintes tectoniques qui ont affectées cette région. (0,75 pts)
+        corrige_officiel: |-
+          **Déscription :**
+
+          -à l'est les nappes ophiolitiques sont charriées sur la croûte continentale ;
+
+          - au niveau des unités Puebo et Koumac-Diahot : absence de nappes ophiolitiques suit au phénomène de l'érosion.
+
+          -à l'ouest, au niveau de l'unité de Poya, les nappes ophiolitiques sont charriées sur la croûte continentale **0,5**
+
+          **Déduction de la nature des contraintes tectoniques:**
+
+          La région est sous régime compressif → présence de plis et de failles inverses et les nappes de charriages **0,25**
+        reasoning: |-
+          **Deux mots d'abord.** Une **ophiolite** est un morceau de lithosphère océanique resté sur un continent. Une **nappe de charriage** est un grand paquet de roches poussé loin, **par-dessus** d'autres roches.
+
+          **Lis la coupe dans le sens demandé : de l'Est vers l'Ouest.**
+
+          1. **À l'Est :** une nappe ophiolitique, posée sur la croûte continentale.
+          2. **Au centre** (Puebo, puis Koumac-Diahot) : plus d'ophiolites. Les **tirets** disent qu'elles y étaient, et que l'**érosion** les a enlevées.
+          3. **À l'Ouest** (Poya) : de nouveau une nappe ophiolitique.
+
+          Les deux morceaux formaient donc une **seule grande nappe**.
+
+          **Ce qu'on en déduit.** Cherche les déformations : des **failles inverses**, des **nappes**, des couches **plissées** (la voûte de Puebo). Toutes raccourcissent le terrain. Les contraintes sont donc **compressives** : on a poussé des deux côtés.
+
+          **Le piège :** lire de gauche à droite. Sur cette coupe, l'Ouest est à **gauche**, et la question part de l'Est.
+
+          **L'oubli fréquent :** la justification. « Compression » seul ne suffit pas : cite les failles inverses, les plis et les nappes.
+      - id: "2"
+        points: 1
+        stem: |-
+          Le document 2 représente une Coupe verticale schématique d'une lithosphère océanique de référence (figure a) et une Coupe verticale schématique de la nappe ophiolitiques de la région de Poya (figure b).
+
+          [[figure:2017-r-x4-document-2a]]
+
+          [[figure:2017-r-x4-document-2b]]
+
+          2\. **Comparez** la structure de la nappe ophiolitique de Poya et celle de la lithosphère océanique, puis déduisez le phénomène géologique qui a eu lieu dans cette région.
+
+          *[Note : le sujet a oublié d'imprimer les points de cette question. Par le total de l'exercice, elle vaut (1 pt).]*
+        corrige_officiel: |-
+          **Comparaison :**
+
+          La nappe ophiolitique présente la même lithologie que lithosphère océanique **0,25**
+
+          **Déduction :**
+
+          La nappe ophiolitique de Poya, est une partie de lithosphère océanique, charriée sur la croute continentale. Donc le phénomène géologique qui a lieu dans la région étudiée est l'obduction **0, 5**
+        reasoning: |-
+          **Lis les deux colonnes de haut en bas, côte à côte.** (La **lithologie**, c'est la nature des roches.)
+
+          | Lithosphère océanique (figure a) | Nappe de Poya (figure b) |
+          |---|---|
+          | sédiments et basalte en coussins | sédiments, puis basalte en coussins |
+          | filons de dolérite | filons de dolérite |
+          | gabbro | gabbro |
+          | péridotite | péridotite |
+
+          Ce sont les **mêmes roches**, dans le **même ordre**. Seules les épaisseurs changent.
+
+          **Ce qu'on en déduit.** La nappe de Poya est donc un morceau de **lithosphère océanique**. Or le document 1 la montre **posée sur la croûte continentale**. Une lithosphère océanique qui passe par-dessus un continent, cela s'appelle l'**obduction**.
+
+          **Le piège :** répondre « subduction ». Dans la subduction, la lithosphère océanique **plonge sous** l'autre plaque. Dans l'obduction, elle passe **dessus**.
+
+          **Les points.** Le sujet a oublié de les imprimer. Le total de l'exercice est 3 : il reste 1 point pour cette question.
+      - id: 3-a
+        revoir: svt/granitisation-deformation
+        stem: |-
+          - l'étude minéralogique d'un échantillon d'une roche R₁ est récolté de la région de Puebo, montre la présence de grenat et de jadéite. le document 3 présente un diagramme qui montre les domaines de stabilité de quelques associations de minéraux caractéristiques. Ces domaines de stabilité sont déterminés expérimentalement.
+
+          [[figure:2017-r-x4-document-3]]
+
+          3\. a - En **exploitant** le diagramme du document 3, **déterminez** les conditions de pression et de température dans lesquelles s'est formée la roche R₁. (0,5 pt)
+        corrige_officiel: |-
+          a-Condition de pression et de température de la formation de R1 :
+
+          La roche R1 appartient au domaine D : 0.8 GPa <P< 1.8 GPa ; 200°C <T< 500°C **0, 5**
+        reasoning: |-
+          **Étape 1 : trouve le domaine.** La roche R₁ contient du **grenat** et de la **jadéite**. Un seul domaine porte ces deux minéraux ensemble : le **D** (grenat + jadéite + glaucophane).
+
+          **Étape 2 : lis les bords du domaine D.**
+
+          - **La température**, sur l'axe du **haut** : descends des bords gauche et droit de D. Environ **200 à 500 °C**.
+          - **La pression**, sur l'axe de **gauche** : elle augmente vers le **bas**. De un peu moins de **1 GPa** à presque **2 GPa**.
+
+          Le corrigé écrit 0,8 à 1,8 GPa. Sur le tracé, on lit plutôt 0,9 à 1,95. Les deux sont acceptables si tu écris « environ ».
+
+          **Le piège :** l'axe vertical porte deux échelles. À gauche, la **pression** (1, 2). À droite, la **profondeur** (25, 50 km). La question demande la pression.
+
+          **L'oubli fréquent :** les unités, GPa et °C.
+      - id: 3-b
+        revoir: svt/granitisation-deformation
+        stem: |-
+          b - Sachant que la roche R₁ est le résultat d'un métamorphisme qui a affecté les roches de la croute océanique, **déduisez** le phénomène géologique responsable. (0,25 pt)
+        corrige_officiel: |-
+          b- La roche R1 s'est formée sous forte pression et moyenne température → métamorphisme dynamique → Phénomène de subduction **0, 5**
+        reasoning: |-
+          Rassemble ce que tu sais de R₁ :
+
+          - c'était une roche de la **croûte océanique** ;
+          - elle a subi une **forte pression**, donc elle est descendue **profond** (plus de 25 km) ;
+          - elle est restée **assez froide** pour cette profondeur.
+
+          Un seul phénomène fait plonger vite une croûte océanique froide : la **subduction**. La plaque descend plus vite qu'elle ne se réchauffe. La pression monte beaucoup, la température monte peu. On parle de métamorphisme **dynamique**.
+
+          **Le piège :** répondre « obduction ». Elle amène la roche **en haut**. Pour fabriquer du grenat et de la jadéite, il a d'abord fallu aller **en bas**.
+      - id: "4"
+        stem: |-
+          4\. **En vous basant** sur les données précédentes, **proposez** une succession des étapes essentielles de la formation de la chaine de montagne de la Nouvelle calédonie. (0,5 pt)
+        corrige_officiel: |-
+          Succession des étapes : Rapprochement des plaques australienne et pacifique →Subduction →blocage de la subduction →obduction→formation de la chaine de montagne de la nouvelle calédonie **0, 5**
+        reasoning: |-
+          Chaque question t'a donné une étape. Remets-les dans l'ordre du temps :
+
+          1. **Rapprochement** des deux plaques, australienne et pacifique. *(Question 1 : la compression.)*
+          2. **Subduction** : la croûte océanique plonge. *(Question 3 : la roche R₁ s'est formée en profondeur.)*
+          3. **Blocage** de la subduction : la croûte continentale arrive à son tour. Elle est trop légère pour plonger.
+          4. **Obduction** : un morceau de lithosphère océanique est charrié sur le continent. *(Question 2 : la nappe de Poya.)*
+          5. La **chaîne de montagnes** se forme, avec ses plis, ses failles inverses et ses nappes. L'érosion enlève ensuite une partie des ophiolites.
+
+          **Le piège :** mettre l'obduction avant la subduction. La subduction vient d'abord ; c'est son blocage qui provoque l'obduction.
+
+          **L'oubli fréquent :** la première étape. Sans rapprochement des plaques, rien ne commence.

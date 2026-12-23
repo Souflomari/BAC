@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 638" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : deux expériences. Première : la souris n°1 reçoit la toxine du choléra ; un an après, on prélève ses lymphocytes et on les injecte à la souris n°2 ; un jour après, la souris n°2 reçoit la toxine du choléra. Deuxième : la souris n°3 ne reçoit rien ; un an après, on prélève ses lymphocytes et on les injecte à la souris n°4 ; un jour après, la souris n°4 reçoit la toxine du choléra. Six jours plus tard, on analyse la production d’anticorps contre la toxine du choléra. Barres, concentration en anticorps : souris n°2, environ 23 ; souris n°4, moins de 3.">
+  <!--
+    Sujet de SVT 2017, session de rattrapage, filière SVT (RS 32F), exercice 3, document 2, page 5.
+    Schéma redessiné : les souris sont simplifiées, les étapes sont empilées pour rester lisibles au téléphone.
+    Barres au tracé vectoriel. L'axe du sujet n'est pas régulier : 24 points de 0 à 10, 39 de 10 à 20. Il est gardé tel quel.
+  -->
+  <rect x="8" y="8" width="128" height="42" rx="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="3"/>
+  <text x="72" y="26" fill="var(--figure-ink)" font-size="13" text-anchor="middle">injection de la</text>
+  <text x="72" y="43" fill="var(--figure-ink)" font-size="13" text-anchor="middle">toxine du choléra</text>
+  <path d="M66 52L66 73" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M66 80L62.2 72L69.8 72z" fill="var(--figure-ink)"/>
+  <path d="M36 108C16 114 20 122 44 120" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M34 104C34 82 62 82 76 88C86 90 96 98 99 103C96 109 80 109 70 112C52 117 34 116 34 104z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M39 97L48 109" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M45 92L54 109" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M51 92L60 109" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M57 92L66 109" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M63 92L72 109" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M69 92L78 109" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="87" rx="5" ry="6.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="89" cy="98" rx="1.6" ry="1.6" fill="var(--figure-ink)"/>
+  <path d="M52 115L58 118" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M70 112L76 115" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="66" y="142" fill="var(--figure-ink)" font-size="13" text-anchor="middle">sourie n°1</text>
+  <path d="M110 100L161 100" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M168 100L160 103.8L160 96.2z" fill="var(--figure-ink)"/>
+  <text x="138" y="92" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1 an</text>
+  <rect x="170" y="70" width="112" height="62" rx="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="226" y="90" fill="var(--figure-ink)" font-size="13" text-anchor="middle">prélèvement</text>
+  <text x="226" y="107" fill="var(--figure-ink)" font-size="13" text-anchor="middle">de</text>
+  <text x="226" y="124" fill="var(--figure-ink)" font-size="13" text-anchor="middle">lymphocytes</text>
+  <rect x="330" y="8" width="112" height="42" rx="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="386" y="26" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">injection de</text>
+  <text x="386" y="43" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">lymphocytes</text>
+  <path d="M282 84C306 78 300 32 320 30.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M328 30L319.3 35L318.7 26.3z" fill="var(--figure-ink)"/>
+  <path d="M386 52L386 73" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M386 80L382.2 72L389.8 72z" fill="var(--figure-ink)"/>
+  <path d="M356 108C336 114 340 122 364 120" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M354 104C354 82 382 82 396 88C406 90 416 98 419 103C416 109 400 109 390 112C372 117 354 116 354 104z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <ellipse cx="364" cy="96" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="374" cy="91" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="384" cy="92" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="362" cy="105" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="372" cy="102" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="382" cy="101" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="392" cy="97" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="378" cy="109" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="392" cy="106" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="399" cy="87" rx="5" ry="6.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="409" cy="98" rx="1.6" ry="1.6" fill="var(--figure-ink)"/>
+  <path d="M372 115L378 118" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M390 112L396 115" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="386" y="142" fill="var(--figure-ink)" font-size="13" text-anchor="middle">sourie n°2</text>
+  <path d="M36 272C16 278 20 286 44 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M34 268C34 246 62 246 76 252C86 254 96 262 99 267C96 273 80 273 70 276C52 281 34 280 34 268z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M39 261L48 273" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M45 256L54 273" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M51 256L60 273" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M57 256L66 273" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M63 256L72 273" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M69 256L78 273" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="251" rx="5" ry="6.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="89" cy="262" rx="1.6" ry="1.6" fill="var(--figure-ink)"/>
+  <path d="M52 279L58 282" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M70 276L76 279" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="66" y="306" fill="var(--figure-ink)" font-size="13" text-anchor="middle">sourie n°3</text>
+  <path d="M110 264L161 264" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M168 264L160 267.8L160 260.2z" fill="var(--figure-ink)"/>
+  <text x="138" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1 an</text>
+  <rect x="170" y="234" width="112" height="62" rx="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="226" y="254" fill="var(--figure-ink)" font-size="13" text-anchor="middle">prélèvement</text>
+  <text x="226" y="271" fill="var(--figure-ink)" font-size="13" text-anchor="middle">de</text>
+  <text x="226" y="288" fill="var(--figure-ink)" font-size="13" text-anchor="middle">lymphocytes</text>
+  <rect x="330" y="172" width="112" height="42" rx="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="386" y="190" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">injection de</text>
+  <text x="386" y="207" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">lymphocytes</text>
+  <path d="M282 248C306 242 300 196 320 194.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M328 194L319.3 199L318.7 190.3z" fill="var(--figure-ink)"/>
+  <path d="M386 216L386 237" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M386 244L382.2 236L389.8 236z" fill="var(--figure-ink)"/>
+  <path d="M356 272C336 278 340 286 364 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M354 268C354 246 382 246 396 252C406 254 416 262 419 267C416 273 400 273 390 276C372 281 354 280 354 268z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <ellipse cx="364" cy="260" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="374" cy="255" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="384" cy="256" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="362" cy="269" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="372" cy="266" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="382" cy="265" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="392" cy="261" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="378" cy="273" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="392" cy="270" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="399" cy="251" rx="5" ry="6.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="409" cy="262" rx="1.6" ry="1.6" fill="var(--figure-ink)"/>
+  <path d="M372 279L378 282" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M390 276L396 279" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="386" y="306" fill="var(--figure-ink)" font-size="13" text-anchor="middle">sourie n°4</text>
+  <path d="M428 100L481 100" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M488 100L480 103.8L480 96.2z" fill="var(--figure-ink)"/>
+  <text x="456" y="92" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1 jour</text>
+  <path d="M500 108C480 114 484 122 508 120" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M498 104C498 82 526 82 540 88C550 90 560 98 563 103C560 109 544 109 534 112C516 117 498 116 498 104z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <ellipse cx="508" cy="96" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="518" cy="91" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="528" cy="92" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="506" cy="105" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="516" cy="102" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="526" cy="101" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="536" cy="97" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="522" cy="109" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="536" cy="106" rx="1.1" ry="1.1" fill="var(--figure-ink)"/>
+  <ellipse cx="543" cy="87" rx="5" ry="6.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="553" cy="98" rx="1.6" ry="1.6" fill="var(--figure-ink)"/>
+  <path d="M516 115L522 118" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M534 112L540 115" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M428 264L481 264" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M488 264L480 267.8L480 260.2z" fill="var(--figure-ink)"/>
+  <text x="456" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1 jour</text>
+  <path d="M500 272C480 278 484 286 508 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M498 268C498 246 526 246 540 252C550 254 560 262 563 267C560 273 544 273 534 276C516 281 498 280 498 268z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <ellipse cx="508" cy="260" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="518" cy="255" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="528" cy="256" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="506" cy="269" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="516" cy="266" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="526" cy="265" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="536" cy="261" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="522" cy="273" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="536" cy="270" rx="1.9" ry="1.9" fill="var(--figure-ink)"/>
+  <ellipse cx="543" cy="251" rx="5" ry="6.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="553" cy="262" rx="1.6" ry="1.6" fill="var(--figure-ink)"/>
+  <path d="M516 279L522 282" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M534 276L540 279" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="462" y="20" width="130" height="42" rx="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="3"/>
+  <text x="527" y="38" fill="var(--figure-ink)" font-size="13" text-anchor="middle">injection de la</text>
+  <text x="527" y="55" fill="var(--figure-ink)" font-size="13" text-anchor="middle">toxine du choléra</text>
+  <path d="M530 64L530 75" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M530 82L526.2 74L533.8 74z" fill="var(--figure-ink)"/>
+  <rect x="462" y="184" width="130" height="42" rx="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="3"/>
+  <text x="527" y="202" fill="var(--figure-ink)" font-size="13" text-anchor="middle">injection de la</text>
+  <text x="527" y="219" fill="var(--figure-ink)" font-size="13" text-anchor="middle">toxine du choléra</text>
+  <path d="M530 228L530 239" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M530 246L526.2 238L533.8 238z" fill="var(--figure-ink)"/>
+  <path d="M568 103L604 103L604 342" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M530 286L530 342" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M604 340L604 365" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M604 372L600.2 364L607.8 364z" fill="var(--figure-ink)"/>
+  <path d="M530 340L530 365" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M530 372L526.2 364L533.8 364z" fill="var(--figure-ink)"/>
+  <text x="522" y="334" fill="var(--figure-ink)" font-size="13" text-anchor="end">6 jours</text>
+  <rect x="450" y="374" width="164" height="100" rx="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="532" y="394" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Analyse de</text>
+  <text x="532" y="411" fill="var(--figure-ink)" font-size="13" text-anchor="middle">la production</text>
+  <text x="532" y="428" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d’anticorps</text>
+  <text x="532" y="445" fill="var(--figure-ink)" font-size="13" text-anchor="middle">contre la</text>
+  <text x="532" y="462" fill="var(--figure-ink)" font-size="13" text-anchor="middle">toxine du choléra</text>
+  <path d="M446 418L424 418L424 411L408 424L424 437L424 430L446 430L446 418" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M110 590L110 377.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M110 370.4L113.8 378.4L106.2 378.4z" fill="var(--figure-ink)"/>
+  <path d="M110 590L323 590" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M330 590L322 593.8L322 586.2z" fill="var(--figure-ink)"/>
+  <text x="20" y="340" fill="var(--figure-ink)" font-size="13">concentration en</text>
+  <text x="20" y="357" fill="var(--figure-ink)" font-size="13">anticorps (UA)</text>
+  <path d="M104 542L116 542" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="98" y="546.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <path d="M104 501.4L116 501.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M104 464L116 464" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="98" y="468.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M104 417.4L116 417.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="98" y="594.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <rect x="140" y="439.6" width="50" height="150.4" fill="var(--figure-ink)" fill-opacity="0.2" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="165" y="608" fill="var(--figure-ink)" font-size="13" text-anchor="middle">souris</text>
+  <text x="165" y="625" fill="var(--figure-ink)" font-size="13" text-anchor="middle">n°2</text>
+  <rect x="236" y="577.6" width="50" height="12.4" fill="var(--figure-ink)" fill-opacity="0.2" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="261" y="608" fill="var(--figure-ink)" font-size="13" text-anchor="middle">souris</text>
+  <text x="261" y="625" fill="var(--figure-ink)" font-size="13" text-anchor="middle">n°4</text>
+  <text x="478" y="620" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

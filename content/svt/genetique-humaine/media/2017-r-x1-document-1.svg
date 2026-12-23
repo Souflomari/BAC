@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 302" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : volume de la tumeur en centimètres cubes, en quatre barres. Au début de l’expérience, un peu plus de 0,4. Ensuite, activation du gène p53. Après 12 jours, moins de 0,1. Après 18 jours, environ 0,03. Après 28 jours, zéro : disparition de la tumeur.">
+  <!--
+    Sujet de SVT 2017, session de rattrapage, filière SVT (RS 32F), exercice 1, document 1, page 2.
+    Barres et graduations aux coordonnées vectorielles du PDF. Lu : 0,42 ; 0,08 ; 0,03 ; 0.
+  -->
+  <text x="72" y="26" fill="var(--figure-ink)" font-size="13" font-weight="600">Volume de la tumeur (cm3)</text>
+  <path d="M58 236L58 24" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M58 17L61.8 25L54.2 25z" fill="var(--figure-ink)"/>
+  <path d="M58 236L490.3 236" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M497.3 236L489.3 239.8L489.3 232.2z" fill="var(--figure-ink)"/>
+  <text x="46" y="240.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0</text>
+  <path d="M50 194.2L58 194.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="46" y="198.7" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0 ,1</text>
+  <path d="M50 153.8L58 153.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="46" y="158.2" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0 ,2</text>
+  <path d="M50 113.1L58 113.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="46" y="117.6" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0 ,3</text>
+  <path d="M50 72.7L58 72.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="46" y="77.2" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0 ,4</text>
+  <path d="M54 230.1L58 230.1" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 221.2L58 221.2" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 212.5L58 212.5" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 203.6L58 203.6" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 187.8L58 187.8" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 178.9L58 178.9" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 170.2L58 170.2" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 161.3L58 161.3" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 147.2L58 147.2" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 138.5L58 138.5" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 129.5L58 129.5" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 120.8L58 120.8" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 106.8L58 106.8" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 97.8L58 97.8" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 89.1L58 89.1" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M54 80.2L58 80.2" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <rect x="101.9" y="62.8" width="24.3" height="173.2" fill="var(--figure-ink)" fill-opacity="0.25" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="218" y="201.5" width="21.8" height="34.5" fill="var(--figure-ink)" fill-opacity="0.25" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="328.9" y="221.4" width="24.3" height="14.6" fill="var(--figure-ink)" fill-opacity="0.25" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M439.8 234.6L464.3 234.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="138" y="59.6" width="330.2" height="34" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="303.1" y="81.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Activation du gène p53</text>
+  <text x="452.6" y="136.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">disparition de</text>
+  <text x="452.6" y="153.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">la tumeur</text>
+  <path d="M452.7 163.3L452.7 223.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M452.7 230.1L448.9 222.1L456.5 222.1z" fill="var(--figure-ink)"/>
+  <text x="113.7" y="254" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">début de</text>
+  <text x="113.7" y="271" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">l’expérience</text>
+  <text x="229" y="254" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">après 12</text>
+  <text x="229" y="271" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">jours</text>
+  <text x="340.8" y="254" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">après 18</text>
+  <text x="340.8" y="271" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">jours</text>
+  <text x="452.6" y="254" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">après 28</text>
+  <text x="452.6" y="271" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">jours</text>
+  <text x="260" y="292" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

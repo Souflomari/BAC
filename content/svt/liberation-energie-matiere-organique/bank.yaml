@@ -2942,3 +2942,233 @@ entries:
           **Le piège :** écrire que l'ATP ne sert à rien parce qu'il ne varie pas. Il est dépensé **et** refait à la même vitesse. C'est comme une baignoire dont le robinet et la bonde sont ouverts : le niveau ne bouge pas, mais l'eau circule.
 
           **L'oubli fréquent :** la vérification. Elle vaut 0,25 point, et elle tient en une phrase.
+
+  # 2017 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2017-rattrapage-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2017-r-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      **L'usage de la calculatrice non programable est autorisé**
+    examen_seul: true
+    source:
+      year: 2017
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session de rattrapage, filière SVT, code RS 32F, page 1 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-rattrapage-sujet.pdf)
+        ; corrigé NR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : I 2 (0,5 × 4) + II 1 (0,5 + 0,5) + III 1
+        (0,25 × 4) + IV 1 (0,25 × 4) = 5. Les tableaux du I et du IV sont servis proposition par proposition.
+        Coquilles gardées : « programable », « dans les quelles » ; dans le corrigé, « se sont ».
+    questions:
+      - id: I-1
+        points: 0.5
+        stem: |-
+          **I-** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** les couples (1,…) ; (2,…) ; (3,…) ; (4,…), et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. (2 pts)
+
+          **1 – La glycolyse est une étape :**
+
+          a. commune de la fermentation et la respiration;
+
+          b. spécifique de la respiration;
+
+          c. spécifique de la fermentation lactique;
+
+          d. spécifique de la fermentation alcoolique.
+        corrige_officiel: |-
+          (1, a) — **0,5**
+        reasoning: |-
+          La glycolyse coupe le glucose en deux molécules d'**acide pyruvique**. Elle se passe dans le hyaloplasme (le liquide de la cellule), et elle n'a pas besoin de dioxygène.
+
+          C'est **après** que les chemins se séparent :
+
+          - avec du dioxygène, l'acide pyruvique entre dans la mitochondrie : c'est la **respiration** ;
+          - sans dioxygène, il reste dans le hyaloplasme : c'est la **fermentation**.
+
+          La glycolyse est donc **commune** aux deux. C'est la réponse **a**.
+
+          **Le piège :** croire qu'elle appartient à la fermentation, parce qu'elle marche sans dioxygène. La respiration commence aussi par elle.
+      - id: I-2
+        points: 0.5
+        stem: |-
+          **2 – Parmi les produits du cycle de Krebs:**
+
+          a. les composés réduits, le dioxyde de carbone et l'acétyle coenzyme A;
+
+          b. le dioxyde de carbone, l'acétyle coenzyme A et l'ATP;
+
+          c. les composés réduits, le dioxyde de carbone et l'ATP;
+
+          d. les composés réduits, l'acétyle coenzyme A et l'ATP.
+        corrige_officiel: |-
+          (2,c) — **0,5**
+        reasoning: |-
+          Sépare ce qui **entre** dans le cycle de ce qui en **sort**.
+
+          - **Entre :** l'acétyl-coenzyme A.
+          - **Sortent :** du CO₂, un peu d'ATP, et des composés réduits (NADH,H⁺ et FADH₂).
+
+          **Le raccourci :** les réponses a, b et d citent toutes l'acétyl-coenzyme A comme produit. Barre-les. Il reste la réponse **c**.
+      - id: I-3
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **3- Les myofilaments de myosine sont présents uniquement au niveau des:**
+
+          a. bandes claires du sarcomère;
+
+          b. bandes sombres du sarcomère;
+
+          c. bandes sombres et une partie des bandes claires;
+
+          d. bandes claires et une partie des bandes sombres.
+        corrige_officiel: |-
+          (3,b) — **0,5**
+        reasoning: |-
+          La **myosine** forme les filaments **épais**. Là où ils se trouvent, la lumière passe mal : la bande paraît **sombre**. La longueur d'une bande sombre est exactement celle des filaments de myosine.
+
+          Les filaments **fins** (actine) occupent les bandes claires et entrent un peu dans les bandes sombres.
+
+          La myosine n'est donc que dans les **bandes sombres** : réponse **b**.
+
+          **Le piège :** la réponse d. Elle est juste pour l'**actine**, pas pour la myosine.
+      - id: I-4
+        points: 0.5
+        stem: |-
+          **4- Le rendement énergétique de la respiration exprime:**
+
+          a. la quantité globale d'énergie latente du glucose;
+
+          b. le nombre de molécules d'ATP synthétisées à partir de l'oxydation du glucose;
+
+          c. le pourcentage d'énergie extraite sous forme d'ATP par rapport à l'énergie globale latente du glucose;
+
+          d. le pourcentage d'énergie extraite de l'oxydation du glucose sous forme de chaleur.
+        corrige_officiel: |-
+          (4,c) — **0,5**
+        reasoning: |-
+          Un **rendement** compare toujours ce qu'on **récupère** à ce qu'on avait **au départ**. C'est un pourcentage.
+
+          - **Récupéré :** l'énergie rangée dans l'ATP.
+          - **Au départ :** toute l'énergie contenue dans le glucose (son énergie « latente », c'est-à-dire en réserve).
+
+          C'est la réponse **c**.
+
+          **Le piège :** la réponse d est aussi un pourcentage. Mais la chaleur est la part **perdue**, pas la part utile.
+      - id: II-1
+        points: 0.5
+        stem: |-
+          **II- Répondez brièvement aux questions suivantes :**
+
+          1\. **définissez** la sphère pédonculée. (0,5 pt)
+        corrige_officiel: |-
+          **1- les sphères pédonculées :** se sont des protéines enzymatiques, présentes au niveau de la membrane interne de la mitochondrie et qui interviennent dans la phosphorylation de l'ADP en ATP. **0,5**
+        reasoning: |-
+          Trois éléments à placer :
+
+          - **quoi ?** des **enzymes** (des protéines), en forme de petite boule portée par un pied ;
+          - **où ?** sur la **membrane interne** de la mitochondrie ;
+          - **à quoi ça sert ?** à fabriquer l'**ATP** : ADP + Pi → ATP.
+
+          On les appelle aussi **ATP synthases**. Les protons (H⁺) les traversent, et ce passage leur donne l'énergie pour fabriquer l'ATP.
+
+          **L'oubli fréquent :** préciser « membrane **interne** ». « Dans la mitochondrie » ne suffit pas.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          2\. **citez** les protéines constitutives des myofilaments. (0,5 pt)
+        corrige_officiel: |-
+          **2-** Actine ; Myosine ; Troponine ; Tropomyosine. **0,5**
+        reasoning: |-
+          Range-les par filament :
+
+          - **filament épais :** la **myosine** ;
+          - **filament fin :** l'**actine**, la **tropomyosine** et la **troponine**.
+
+          **L'oubli fréquent :** s'arrêter à l'actine et à la myosine. La question porte sur **toutes** les protéines des myofilaments : il y en a quatre.
+      - id: III
+        points: 1
+        stem: |-
+          **III- Reliez** chaque voie métabolique aux réactions chimiques qui lui correspondent : **Recopiez** les couples (1, ….) ; (2, …. ) ; (3, …. ) ; (4, …. ) et **adressez** à chaque numéro la lettre correspondante. (1 pt)
+
+          | les voies métaboliques |
+          |---|
+          | **1 –** fermentation alcoolique. |
+          | **2 –** respiration cellulaire. |
+          | **3 –** glycolyse. |
+          | **4 –** fermentation lactique. |
+
+          | les réactions biochimiques |
+          |---|
+          | **a -** C₆H₁₂O₆ + 6O₂ + 38ADP + 38Pi → 6CO₂ + 6H₂O + 38ATP |
+          | **b –** C₆H₁₂O₆ + 2ADP + 2Pi → 2 CH₃-CHOH-COOH + 2 ATP |
+          | **c –** C₆H₁₂O₆ + 2ADP + 2Pi → 2 CH₃-CH₂OH + 2CO₂ + 2 ATP |
+          | **d –** C₆H₁₂O₆ + 2NAD⁺ + 2ADP + 2Pi → 2ATP + 2 CH₃-CO-COOH + 2NADH,H⁺ |
+        corrige_officiel: |-
+          (1, c) ; (2, a) ; (3, d) ; (4, b) — **0,25×4**
+        reasoning: |-
+          Ne lis pas toute l'équation. Cherche **un seul indice** à chaque fois :
+
+          | Ce que tu repères | Ce que c'est |
+          |---|---|
+          | **6O₂** est consommé | respiration : **(2, a)** |
+          | **CH₃-CH₂OH**, l'éthanol, avec du CO₂ | fermentation alcoolique : **(1, c)** |
+          | **CH₃-CHOH-COOH**, l'acide lactique | fermentation lactique : **(4, b)** |
+          | **CH₃-CO-COOH**, l'acide pyruvique, avec NADH,H⁺ | glycolyse : **(3, d)** |
+
+          **Le piège :** confondre l'acide lactique et l'acide pyruvique. L'acide pyruvique a un **CO** au milieu ; l'acide lactique a un **CHOH**.
+      - id: IV-a
+        points: 0.25
+        stem: |-
+          **IV- Recopiez** la lettre de chaque suggestion, et **écrivez** devant chacune d'elles « vrai » ou « faux » : (1 pt)
+
+          **a** — Les réactions du cycle de Krebs produisent du dioxyde de carbone et consomment du dioxygène.
+        corrige_officiel: |-
+          a : faux — **0,25**
+        reasoning: |-
+          La phrase a deux moitiés. Juge-les une par une.
+
+          - « produisent du dioxyde de carbone » : **vrai** ;
+          - « consomment du dioxygène » : **faux**. Le dioxygène est utilisé plus loin, au bout de la **chaîne respiratoire**, sur la membrane interne.
+
+          Une moitié fausse suffit : la phrase est **fausse**.
+      - id: IV-b
+        points: 0.25
+        stem: |-
+          **b** — Le renouvellement des molécules d'ATP se fait à partir de la phosphorylation des molécules d'ADP.
+        corrige_officiel: |-
+          b : vrai — **0,25**
+        reasoning: |-
+          **Phosphorylation** veut dire « ajout d'un phosphate ». L'ADP a deux phosphates, l'ATP en a trois :
+
+          ADP + Pi → ATP
+
+          Ajouter un phosphate à l'ADP refait donc de l'ATP. C'est **vrai**.
+      - id: IV-c
+        points: 0.25
+        stem: |-
+          **c** — Les mitochondries sont des organites dans les quelles se déroule la respiration ou la fermentation selon la présence ou l'absence du dioxygène.
+        corrige_officiel: |-
+          c : faux — **0,25**
+        reasoning: |-
+          La **fermentation** se passe entièrement dans le **hyaloplasme**, jamais dans la mitochondrie. La mitochondrie sert à la **respiration**.
+
+          C'est donc **faux**.
+
+          **Le piège :** la fin de la phrase est juste. C'est bien le dioxygène qui décide entre les deux voies. L'erreur est dans le **lieu**.
+      - id: IV-d
+        points: 0.25
+        revoir: pilote/muscle
+        stem: |-
+          **d** — Le sarcomère est la plus petite unité structurelle de la fibre musculaire qui peut se contracter.
+        corrige_officiel: |-
+          d : vrai — **0,25**
+        reasoning: |-
+          Le **sarcomère** est la portion de myofibrille entre deux stries Z. Quand le muscle se contracte, chaque sarcomère raccourcit. En dessous, il n'y a plus que des filaments : un filament seul glisse, il ne se contracte pas.
+
+          C'est **vrai**.
