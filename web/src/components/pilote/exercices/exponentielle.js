@@ -289,9 +289,12 @@ export const EXERCICES = [
             type: "qcm",
             q: "Pour quels réels $x$ les deux membres existent-ils ?",
             options: h.melange([
-              { t: "Pour tout réel $x$", ok: true },
-              { t: `Si $${lin(a, b)} > 0$ et $${lin(c, d)} > 0$`, fb: "Tu as transféré le réflexe de ln. Ce sont les conditions d’existence de ln : $e^{u}$ existe pour tout $u$.", erreur: "conditions d’existence ajoutées" },
-              { t: "Pour tout réel $x > 0$", fb: "Tu as confondu $e^{x} > 0$ et $x > 0$. C’est l’exponentielle qui est positive : $x$ peut être négatif ou nul.", erreur: "conditions d’existence ajoutées" },
+              { t: "Pour tout réel $x$, même négatif", ok: true },
+              { t: `Pour les réels $x$ tels que $${lin(a, b)} > 0$ et $${lin(c, d)} > 0$`, fb: "Tu as transféré le réflexe de ln. Ce sont les conditions d’existence de ln : $e^{u}$ existe pour tout $u$.", erreur: "conditions d’existence ajoutées" },
+              // si les deux conditions du leurre précédent se ramènent à x > 0, il dirait la même chose que celui-ci
+              a > 0 && c > 0 && Math.max(-b / a, -d / c) === 0
+                ? { t: "Pour tout réel $x$ non nul", fb: "Tu as exclu $0$ comme pour un quotient. $e^{0} = 1$ existe : $x$ peut être nul.", erreur: "conditions d’existence ajoutées" }
+                : { t: "Pour tout réel $x$ strictement positif", fb: "Tu as confondu $e^{x} > 0$ et $x > 0$. C’est l’exponentielle qui est positive : $x$ peut être négatif ou nul.", erreur: "conditions d’existence ajoutées" },
             ]),
           },
         ],
