@@ -424,3 +424,841 @@ entries:
           L'axe des **ordonnées** est l'axe vertical. On y met les **fréquences**.
 
           Les valeurs de la variable vont en bas, sur l'axe des **abscisses**. **Faux**.
+
+  # ── Filière SM-A, 2023 normale (NS 36F).
+  - id: bk-2023-n-x3-sma
+    title: "L'huile de maïs et la sélection artificielle"
+    examen_seul: true
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 3"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, page 3 sur 5
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 3 sur 4.
+        Barème : 0,5 + 1,75 + 1,25 + 0,5 + 1 = 5. Coquilles gardées : « Á partir », « n'importe quelles valeurs ». Les deux
+        formules sont des images sur le sujet, recopiées signe par signe. Document 1 : plante redessinée en schéma.
+        Document 4 : points mesurés sur le sujet agrandi. La figure du corrigé est retracée depuis les tableaux.
+        Document 3 : tableau servi debout, une classe par ligne, pour que les huit classes tiennent sur un téléphone.
+    note_maison: |-
+      **L'écart type du corrigé est arrondi un peu court.** Avec le tableau du corrigé, 30,26 ÷ 104 = 0,29096, et la racine vaut 0,5394 : on arrondit à **0,54**, pas à 0.53. L'intervalle devient [4,16 ; 5,24]. Le corrigé accepte ± 0.01 : les deux réponses sont comptées justes.
+
+      **La question 4 va contre l'habitude.** Le polygone de P n'a qu'un sommet. Dans beaucoup de sujets, un seul sommet veut dire « population homogène ». Ici, le corrigé répond « hétérogène », parce que la sélection a marché. Cette preuve-là est plus forte que la forme du polygone.
+    intro: |-
+      Le maïs est une plante oléagineuse dont les huiles sont utilisées dans l'industrie alimentaire et pharmaceutique. Pour mettre en évidence le rôle de la sélection artificielle dans l'amélioration de la productivité des huiles de maïs on propose les données suivantes :
+
+      [[figure:2023-n-sma-x3-document-1]]
+
+      - Des chercheurs ont récolté des épis (voir document 1) à partir de 104 pieds d'un champ de maïs, qui représentent la population statistique P, puis ils ont mesuré la quantité d'huiles en (g) extraite de 100 g de grains pour chaque pied de cette population. Le document 2 présente les résultats statistiques de la distribution de la quantité des huiles chez la population P.
+
+      **Document 2**
+
+      | Centres de classes en g | 3.5 | 4 | 4.5 | 5 | 5.5 | 6 |
+      |---|:-:|:-:|:-:|:-:|:-:|:-:|
+      | Nombre de pieds | 5 | 12 | 42 | 28 | 15 | 2 |
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **1. Déterminez,** en **justifiant** votre réponse, le type de la variation étudiée. **(0.5pt)**
+        corrige_officiel: |-
+          - **Type de variation :** Variation continue **(0.25pt)**
+          - **Justification :** la variable peut prendre n'importe quelles valeurs dans son intervalle de variation **(0.25pt)**
+        reasoning: |-
+          Une question suffit : la variable, est-ce qu'on la **mesure** ou est-ce qu'on la **compte** ?
+
+          - On **compte** des fruits ou des graines : 3, 4, 5, jamais 3,7. La variation est **discontinue**.
+          - On **mesure** une masse ou une longueur : toutes les valeurs sont possibles. La variation est **continue**.
+
+          Ici, on mesure une **masse d'huile**, en grammes. Un pied peut donner 4,3 g ou 4,37 g : variation **continue**.
+
+          **Un indice dans le tableau :** il parle de « centres de classes ». On range les valeurs dans des classes quand il y en a trop pour les écrire toutes.
+
+          **Le piège :** regarder le nombre de pieds. On compte les pieds, mais ce n'est pas la variable : c'est la **fréquence**.
+      - id: "2"
+        points: 1.75
+        revoir: pilote/biometrie
+        stem: |-
+          **2. Calculez** la moyenne arithmétique, l'écart type et l'intervalle de confiance $[\overline{X}-\sigma\ ;\ \overline{X}+\sigma]$ de cette distribution, en vous basant sur un tableau d'application du calcul des paramètres statistiques. **(1.75 pts)**
+
+          On donne :
+
+          $\sigma = \sqrt{\dfrac{\sum_{1}^{i} f_i\,(x_i - \overline{x})^2}{n}}$ **et** $\overline{x} = \dfrac{\sum_{1}^{i}(f_i\,x_i)}{n}$
+        corrige_officiel: |-
+          On donne 0.25 pt pour chaque colonne juste, à l'exception des 2 premières colonnes à gauche. (1 pt)
+
+          **Remarque** : accepter des valeurs ± 0.01
+
+          | $(x_i)$ | $(f_i)$ | $f_i.x_i$ | $x_i-\overline{X}$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
+          |:-:|:-:|:-:|:-:|:-:|:-:|
+          | 3.5 | 5 | 17.5 | -1.2 | 1.44 | 7.2 |
+          | 4 | 12 | 48 | -0.7 | 0.49 | 5.88 |
+          | 4.5 | 42 | 189 | -0.2 | 0.04 | 1.68 |
+          | 5 | 28 | 140 | 0.3 | 0.09 | 2.52 |
+          | 5.5 | 15 | 82.5 | 0.8 | 0.64 | 9.6 |
+          | 6 | 2 | 12 | 1.3 | 1.69 | 3.38 |
+          | Total | 104 | 489 | | | 30.26 |
+
+          - Moyenne arithmétique : $\overline{X}$=4.70 g **(0.25 pt)**
+          - Ecart type : σ = 0.53 g **(0.25 pt)**
+          - Intervalle de confiance : [4.17 ; 5.23] **(0.25 pt)**
+        reasoning: |-
+          Le tableau rapporte **1 point** à lui seul. Remplis-le colonne par colonne.
+
+          **1. L'effectif total.** 5 + 12 + 42 + 28 + 15 + 2 = **104**. C'est bien le nombre de pieds de l'énoncé.
+
+          **2. La colonne $f_i\,x_i$.** Première ligne : 5 × 3,5 = 17,5. Total : 489.
+
+          **3. La moyenne.** 489 ÷ 104 ≈ **4,70 g**. Il te la faut pour la suite.
+
+          **4. L'écart $x_i-\overline{X}$.** Première ligne : 3,5 − 4,7 = −1,2.
+
+          **5. Le carré.** (−1,2)² = 1,44. Un carré n'est **jamais** négatif.
+
+          **6. Le carré fois l'effectif.** 5 × 1,44 = 7,2. Total : 30,26.
+
+          **7. L'écart type.** 30,26 ÷ 104 ≈ 0,291, puis √0,291 ≈ **0,54 g**.
+
+          **8. L'intervalle.** Retire σ à la moyenne, puis ajoute-le : 4,70 − 0,54 = 4,16 et 4,70 + 0,54 = 5,24. On écrit **[4,16 ; 5,24]**.
+
+          Le corrigé imprime 0.53 et [4.17 ; 5.23]. Il accepte un écart de 0,01 : ta réponse est juste aussi.
+
+          **Les deux oublis fréquents :** multiplier par $f_i$ dans la dernière colonne, et prendre la racine à la fin.
+      - id: "3"
+        points: 1.25
+        revoir: pilote/biometrie
+        stem: |-
+          - Á partir de la population P, les chercheurs ont sélectionné les grains des pieds de la classe dont le centre est 6 g. La semence de ces graines a donné une population P₁ composée de 171 pieds.
+
+          La quantité d'huile en g dans 100g de grains a été mesurée pour chaque pied de cette population. Le document 3 présente les résultats statistiques de la distribution de la quantité des huiles (g) dans la population P₁.
+
+          **Document 3**
+
+          | Centres de classes en g | Nombre de pieds |
+          |:-:|:-:|
+          | 4 | 5 |
+          | 4.5 | 30 |
+          | 5 | 54 |
+          | 5.5 | 47 |
+          | 6 | 24 |
+          | 6.5 | 4 |
+          | 7 | 3 |
+          | 7.5 | 4 |
+
+          **3.** Sur votre feuille de production, **réalisez,** sur le même graphe, le polygone de fréquence de la distribution de la quantité des huiles pour chacune des deux populations P et P₁. **(1.25pt)**
+
+          ***Utilisez l'échelle : 1cm pour chaque classe et 1cm pour 10 pieds.***
+        corrige_officiel: |-
+          Réalisation des polygones des fréquences correctes pour P et P₁ **(0.5 pt x 2)**
+
+          (respect de l'échelle : 0.25 pt)
+
+          [[figure:2023-n-sma-x3-corrige-polygones]]
+        reasoning: |-
+          **1. Les axes.** Les centres de classes vont en bas, de 3,5 à 7,5 : il faut couvrir les **deux** tableaux. Le nombre de pieds va sur l'axe vertical, jusqu'à 60. Écris le nom de chaque axe.
+
+          **2. L'échelle.** 1 cm par classe : de 4 à 4,5, il y a 1 cm. 1 cm pour 10 pieds : 42 pieds se placent à 4,2 cm de haut.
+
+          **3. Les points.** Un point par classe, puis on relie à la **règle**. Fais P d'abord (6 points), puis P₁ (8 points).
+
+          **4. Les noms.** Écris « P » et « P₁ » à côté des deux polygones.
+
+          **Le piège :** compter 1 cm pour 1 g. Une **classe** vaut 0,5 g : 1 g prend donc 2 cm.
+      - id: "4"
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **4. Déterminez, en justifiant** votre réponse, si la population P est homogène ou hétérogène. **(0.5 pt)**
+        corrige_officiel: |-
+          - La population P est hétérogène **(0.25pt)**
+          - **Justification** : le mode de la distribution des fréquences dans la population fille P₁ est différent de celui de la population d'origine P **(0.25pt)**
+        reasoning: |-
+          Ici, tu as mieux que la forme du polygone : tu as le résultat d'une **sélection**.
+
+          **Le raisonnement.** On a semé seulement les grains les plus riches de P (classe 6 g). Deux cas sont possibles :
+
+          - **P homogène** (race pure) : tous les pieds ont les mêmes allèles. Choisir les plus riches ne change rien, et le mode de P₁ reste celui de P.
+          - **P hétérogène** : les pieds riches ont d'autres allèles que les pauvres. Le mode **se déplace**.
+
+          **Ce qu'on lit.** Le mode est la classe la plus fréquente. Pour P : **4,5 g** (42 pieds). Pour P₁ : **5 g** (54 pieds). Le mode s'est déplacé : la sélection a été efficace. P est donc **hétérogène**.
+
+          **Le piège :** voir un seul sommet sur le polygone de P et répondre « homogène ». Un mélange peut aussi donner un seul sommet, quand les groupes sont proches. Quand un sujet te donne une sélection, sers-t'en.
+      - id: "5"
+        points: 1
+        revoir: pilote/biometrie
+        stem: |-
+          - Á partir de la population P₁, les chercheurs ont sélectionné les grains des pieds de la classe dont le centre est 7.5g. La semence de ces graines a donné une population P₂.
+
+          La quantité d'huile en g dans 100g de grains a été mesurée pour chaque pied de cette population.
+
+          Le document 4 présente la distribution de la quantité des huiles dans la population P₂.
+
+          [[figure:2023-n-sma-x3-document-4]]
+
+          **5.** En vous basant sur les données précédentes, **montrez** que la sélection artificielle est efficace pour améliorer la productivité des huiles de maïs. **(1pt)**
+        corrige_officiel: |-
+          **La sélection artificielle est efficace pour améliorer la productivité des huiles de maïs :**
+
+          - Le mode augmente après chaque sélection : Chez la population d'origine P il est de 4.5g, de 5g chez la population fille P₁ et de 7g chez la population fille P₂ **(0.5 pt)**
+          - L'intervalle de distribution évolue vers des grandes valeurs après chaque sélection : l'intervalle de distribution de la quantité des huiles est de [3.5 ; 6] chez P, de [4 ; 7.5] chez P₁ et de [5.5 ; 8.5] chez P₂ **(0.5 pt)**
+        reasoning: |-
+          « Montrez » : il faut des **nombres**. Compare les trois populations, dans l'ordre.
+
+          | | P | P₁ | P₂ |
+          |---|:-:|:-:|:-:|
+          | Mode (g) | 4,5 | 5 | 7 |
+          | Plus petite classe (g) | 3,5 | 4 | 5,5 |
+          | Plus grande classe (g) | 6 | 7,5 | 8,5 |
+
+          **Ce qu'on en déduit.** Après chaque sélection, le mode **augmente**, et toute la distribution **glisse** vers les grandes valeurs. Les pieds donnent plus d'huile : la sélection artificielle est **efficace**.
+
+          **Ce que tu écris :** deux arguments, le mode et l'intervalle, chacun avec ses trois valeurs. Chacun vaut 0,5 point.
+
+          **Le piège :** comparer les **hauteurs** des sommets (42, 54 et 30). C'est un nombre de pieds, pas une quantité d'huile. La quantité d'huile se lit sur l'axe du **bas**.
+
+  - id: bk-2023-n-x4-sma
+    title: "Le pelage des léopards"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 4"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, pages 4 et 5 sur 5
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 4 sur 4.
+        Barème : 0,5 + 0,5 + 1,5 + 1,25 + 0,75 + 0,5 = 5. Coquilles gardées : « Fréquence phénotypiques », « tacheté du beige »,
+        « 0,383 » avec une virgule. Document 1 : léopards redessinés en schéma. Document 2 : séquences relues lettre à lettre
+        (30 nucléotides, de 316 à 345).
+    intro: |-
+      Pour mettre en évidence l'influence des facteurs de variation sur la structure génétique des populations, on propose les données suivantes :
+
+      - **Donnée 1 :** Le léopard (*Panthera pardus*), aussi appelé panthère, est un félin que l'on trouve dans les forêts, les savanes et les semi-déserts dans diverses régions d'Asie et d'Afrique. C'est une espèce qui présente une variété de couleurs du pelage (document 1).
+        - Le léopard de forme claire (figure 1) présente un pelage brun clair tacheté de rosettes noires.
+        - Le léopard de forme sombre ou panthère noire (figure 2) présente un pelage foncé tacheté de rosettes noires.
+
+      [[figure:2023-n-sma-x4-document-1]]
+
+      Pour montrer l'origine génétique de cette variation chez les léopards, on a déterminé la séquence nucléotidique d'une partie du gène AGOUTI responsable de la couleur du pelage et la séquence des acides aminés qui lui correspond chez les deux formes de léopards. Le document 2 présente les résultats obtenus.
+
+      [[figure:2023-n-sma-x4-document-2]]
+    questions:
+      - id: 1-a
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** En exploitant les données du document 2 :
+
+          **a. comparez** d'une part les deux séquences nucléotidiques du gène AGOUTI, et d'autre part les deux séquences d'acides aminés entre les deux formes de léopards. **(0.5 pt)**
+        corrige_officiel: |-
+          **a. Comparaison :**
+
+          - Séquence des nucléotides : l'ordre des nucléotides du gène étudié est le même chez les deux formes de léopards sauf que dans la position 333 on a le nucléotide C chez la forme claire alors qu'on trouve le nucléotide A chez la forme sombre **(0.25pt)**
+          - Séquence des acides aminés : les 5 premiers acides aminés sont semblables entre les deux séquences. La séquence des acides aminés de la forme sombre des léopards est formée par 5 acides aminés, alors que celle de la forme claire est formée par 10 acides aminés **(0.25 pt)**
+        reasoning: |-
+          Comparer, c'est dire ce qui est **pareil** et ce qui est **différent**. Fais-le deux fois : pour l'ADN, puis pour la protéine.
+
+          **1. Les nucléotides.** Pose un doigt sur chaque séquence et avance lettre par lettre. Tout est pareil, sauf une lettre, un peu après la marque 330 :
+
+          - léopard clair : …TGC TG**C** GAC… ;
+          - léopard sombre : …TGC TG**A** GAC….
+
+          **Quelle position ?** La marque 330 est sur le C de TGC. Compte ensuite : T = 331, G = 332, la lettre changée = **333**.
+
+          **2. Les acides aminés.** Les cinq premiers sont les mêmes : Pro, Ala, Pro, Ala, Cys. Puis le léopard sombre s'arrête : **5** acides aminés, contre **10** chez le clair.
+
+          **Le piège :** écrire seulement « les séquences sont différentes ». Il faut dire **où**, et **quoi** à la place de quoi.
+      - id: 1-b
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **b. déduisez** l'origine de la variation de la couleur du pelage chez les léopards. **(0.5pt)**
+        corrige_officiel: |-
+          **b. Déduction** : Au niveau du gène AGOUTI une mutation ponctuelle par substitution dans la position 333 est à l'origine de la variation de la couleur du pelage chez les léopards. **(0.5 pt)**
+        reasoning: |-
+          Une seule lettre a changé, et la longueur de la séquence est la même. Une lettre **remplacée** par une autre, c'est une mutation ponctuelle par **substitution**.
+
+          **Pourquoi la protéine est-elle plus courte ?** Lis le sixième triplet. TGC donnait Cys. Il devient **TGA**. Sur l'ARNm, c'est **UGA**, un codon **stop** : la traduction s'arrête là. La protéine a 5 acides aminés dans cette partie au lieu de 10, et le pelage change.
+
+          **Ce que tu écris :** la chaîne complète. Mutation (substitution C → A en 333) → codon stop → protéine plus courte → pelage sombre. Le corrigé demande au moins la mutation, son type et sa place.
+
+          **Le piège :** écrire « délétion », parce que la protéine est plus courte. L'ADN, lui, n'a rien perdu : il a toujours 30 nucléotides.
+      - id: "2"
+        points: 1.5
+        revoir: svt/genetique-populations
+        stem: |-
+          - **Donnée 2 :** Le léopard est un excellent coureur, mais sur de courtes distances. Vu la compétition importante entre les individus de la population pour la nourriture disponible dans le milieu, le léopard doit s'approcher au plus près de sa proie sans se faire repérer.
+
+          Le document 3 présente les résultats d'une étude de la répartition des deux phénotypes des léopards dans la savane d'Afrique et dans la forêt subtropicale humide d'Asie.
+
+          **Document 3**
+
+          | Milieux | Caractéristiques des milieux | Fréquence phénotypiques des léopards : Forme claire | Fréquence phénotypiques des léopards : Forme sombre |
+          |:-:|:-:|:-:|:-:|
+          | Forêt subtropicale humide d'Asie | forêts denses dominées par des plantes arborées | 0.45 | 0.55 |
+          | Savane d'Afrique | Forêts moins denses dominées par les plantes herbacées | 0.99 | 0.01 |
+
+          **2.** En vous basant sur le document 3 et les données précédentes, **expliquez** la répartition phénotypique des léopards dans chaque milieu, puis **déduisez** le facteur responsable de cette répartition. **(1.5 pt)**
+        corrige_officiel: |-
+          **Explication de la répartition phénotypique des léopards dans les deux milieux :**
+
+          - Forêts subtropicales humides : **(0.5 pt)**
+            - Les léopards de forme claire sont plus visibles→ plus de difficulté pour se rapprocher des proies → moins de chance de se nourrir → assez faible fréquence de la forme claire.
+            - Les léopards de forme sombre sont moins visibles→ plus de facilité pour se rapprocher des proies → plus de chance de se nourrir → fréquence assez élevée de la forme sombre.
+          - Savane d'Afrique : **(0.5 pt)**
+            - Les léopards de forme claire sont moins visibles→ plus de facilité pour se rapprocher des proies → grande chance de se nourrir → forte fréquence de la forme claire.
+            - Les léopards de forme sombre sont plus visibles→ une grande difficulté pour se rapprocher des proies → faible chance de se nourrir → fréquence très faible de la forme sombre.
+
+          **Déduction :** Le facteur responsable de cette répartition des phénotypes est la sélection naturelle **(0.5 pt)**
+        reasoning: |-
+          **L'idée clé est dans la donnée 2 :** pour manger, le léopard doit s'approcher **sans être vu**. Pose donc une question pour chaque milieu : quel pelage se cache le mieux ?
+
+          | Milieu | Lumière | Pelage bien caché | Ce qu'on lit |
+          |---|---|---|---|
+          | Forêt dense | sombre, sous les arbres | **sombre** | sombre 0,55 ; clair 0,45 |
+          | Savane | claire, dans les herbes | **clair** | clair 0,99 ; sombre 0,01 |
+
+          **La chaîne à écrire**, pour chaque milieu et chaque forme : visible ou non → s'approche ou non de la proie → se nourrit bien ou mal → survit et se reproduit plus ou moins → fréquence forte ou faible.
+
+          **La déduction.** Le milieu favorise les individus les mieux adaptés. Ce facteur s'appelle la **sélection naturelle**.
+
+          **Les deux pièges :**
+
+          - écrire que le léopard « devient » sombre pour se cacher. Un individu ne change pas de pelage : ce sont les **fréquences** qui changent, de génération en génération ;
+          - oublier la dernière phrase. Le nom du facteur vaut **0,5 point** à lui seul.
+      - id: 3-a
+        points: 1.25
+        revoir: pilote/genetique-populations
+        stem: |-
+          - **Donnée 3 :** Des études effectuées en Afrique du Sud, sur une population de léopards, ont montré l'existence d'individus à pelage rougeâtre avec des taches de couleur beige (Pelage fraise). Ce phénotype résulte de l'expression d'un allèle mutant récessif « f » du gène AGOUTI. L'allèle dominant « C » étant responsable de la couleur claire du pelage des léopards.
+
+          Afin de vérifier l'état d'équilibre de cette population, on a étudié sa structure génétique. Le document 4 présente la répartition phénotypique et génotypique observée.
+
+          **Document 4**
+
+          | Phénotypes | Génotypes | Nombre d'individus |
+          |:-:|:-:|:-:|
+          | Claire | C//C | 112 |
+          | Claire | C//f | 98 |
+          | Rougeâtre tacheté du beige | f//f | 7 |
+
+          **3. En vous basant sur les données du document 4, calculez :**
+
+          **a.** les fréquences des génotypes, la fréquence **p** de l'allèle « C » et la fréquence **q** de l'allèle « f » dans cette population. **(1.25 pt)**
+        corrige_officiel: |-
+          **a. Calcul de la fréquence des génotypes et des allèles :**
+
+          La fréquence des génotypes :
+
+          - F(C//C) =112/217 = 0.516 **(0.25 pt)**
+          - F(C//f) = 98/217 = 0.452 **(0.25 pt)**
+          - F (f//f) = 7/217 = 0.032 **(0.25 pt)**
+
+          La fréquence des allèles :
+
+          - F(C) = F(C//C)+1/2 F (C//f) = 0.742 = p **(0.25 pt)**
+          - F(f) = F(f//f)+1/2 F (C//f ) = 0.258 = q **(0.25 pt)**
+        reasoning: |-
+          **1. Le total.** 112 + 98 + 7 = **217** léopards.
+
+          **2. Les génotypes.** Divise chaque nombre par le total.
+
+          - C//C : 112 ÷ 217 = **0,516**
+          - C//f : 98 ÷ 217 = **0,452**
+          - f//f : 7 ÷ 217 = **0,032**
+
+          Vérifie : 0,516 + 0,452 + 0,032 = 1.
+
+          **3. Les allèles.** Un C//C n'a que des C. Un C//f a **la moitié** de ses allèles en C, l'autre moitié en f.
+
+          - p = 0,516 + 0,452 ÷ 2 = **0,742**
+          - q = 0,032 + 0,452 ÷ 2 = **0,258**
+
+          Vérifie : 0,742 + 0,258 = 1.
+
+          **Le piège :** calculer q avec √0,032 ≈ 0,18. Cette méthode suppose que la population est **déjà** en équilibre. C'est justement ce qu'on veut vérifier. Ici, on connaît les trois génotypes : on compte.
+      - id: 3-b
+        points: 0.75
+        revoir: pilote/genetique-populations
+        stem: |-
+          **b.** l'effectif théorique des individus pour chaque génotype en considérant que cette population est en équilibre selon la loi de Hardy-Weinberg. **(0.75 pt)**
+        corrige_officiel: |-
+          **b. Calcul de l'effectif théorique selon la loi de Hardy-Weinberg :**
+
+          - L'effectif théorique des individus clairs dont le génotype C//C :
+
+            F(C//C) = p² =(0.742)² = 0.551
+
+            → nombre d'individus = 0.551 ×217 ≈120 **(0.25 pt)**
+          - L'effectif théorique des individus clairs dont le génotype C//f
+
+            F(C//f) = 2pq = 2(0.742 ×0.258) = 0,383
+
+            → nombre d'individus = 0.383 ×217≈83 **(0.25 pt)**
+          - L'effectif théorique des individus rougeâtres tachetés du beige dont le génotype f//f : F (f//f) = q² =(0.258)² = 0.066
+
+            → nombre d'individus = 0.066×217≈ 14 **(0.25 pt)**
+        reasoning: |-
+          **Effectif théorique** veut dire : le nombre de léopards qu'on **aurait** si la population suivait la loi de Hardy-Weinberg.
+
+          Pour chaque génotype, deux étapes : la fréquence donnée par la loi, puis × 217.
+
+          | Génotype | Loi | Fréquence | × 217 |
+          |:-:|:-:|:-:|:-:|
+          | C//C | p² | 0,742² ≈ 0,551 | ≈ **120** |
+          | C//f | 2pq | 2 × 0,742 × 0,258 ≈ 0,383 | ≈ **83** |
+          | f//f | q² | 0,258² ≈ 0,066 | ≈ **14** |
+
+          Vérifie : 120 + 83 + 14 = 217. On retrouve le total.
+
+          **Le piège :** oublier le **2** de 2pq. Il y a deux façons d'être C//f : C du père et f de la mère, ou l'inverse.
+      - id: "4"
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **4.** En admettant qu'une population est dite en équilibre selon la loi de H-W lorsque les effectifs observés sont proches des effectifs théoriques, **déduisez** l'état d'équilibre de la population étudiée. **(0.5 pt)**
+        corrige_officiel: |-
+          **Déduction** : Les effectifs théoriques sont très éloignés des effectifs observés, donc la population n'est pas en équilibre selon la loi de H-W. **0.5 pt**
+        reasoning: |-
+          Mets les deux séries côte à côte.
+
+          | Génotype | Observé | Théorique | Écart |
+          |:-:|:-:|:-:|:-:|
+          | C//C | 112 | 120 | −8 |
+          | C//f | 98 | 83 | +15 |
+          | f//f | 7 | 14 | −7 |
+
+          Les nombres sont **éloignés**. Regarde surtout f//f : on attendait 14 léopards, on n'en voit que 7, **deux fois moins**. La population n'est **pas** en équilibre.
+
+          **Ce que tu écris :** la comparaison d'abord, avec un exemple chiffré, puis la conclusion.
+
+          **Pour aller plus loin :** une condition de la loi n'est donc pas respectée. Le sujet ne dit pas laquelle : n'invente pas de cause.
+
+  # ── Filière SM-A, 2023 rattrapage (RS 36F).
+  - id: bk-2023-r-x2-sma
+    title: "La barbe des épis d'orge"
+    examen_seul: true
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session rattrapage, filière Sciences Mathématiques A, code RS 36F, pages 3 et 4 sur 5
+        (examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 2 et 3
+        sur 4. Barème : 0,5 + 1 + 0,75 + 1,75 + 1 = 5. Coquilles gardées : « (Document1) », « P₁et P₂ », « a été effectué »,
+        « n'importe quelle valeurs ». Les deux formules sont des images sur le sujet, recopiées signe par signe. Document 1 :
+        plante redessinée en schéma. La figure du corrigé est retracée depuis les tableaux. Document 2 :
+        « Figure 1 » et « Figure 2 », imprimés en gras, sont servis en maigre, mots inchangés ;
+        les deux tableaux, imprimés couchés, sont servis debout, une classe par ligne, pour tenir sur un téléphone.
+    note_maison: |-
+      **La moyenne du corrigé est coupée, pas arrondie.** 1373 ÷ 119 = 11,5378 : on arrondit à **11,54**, le corrigé imprime 11.53. L'écart type du corrigé, 0.7233, a un chiffre faux : son propre tableau donne √(62,0871 ÷ 119) = **0,7223**. L'intervalle devient [10,82 ; 12,26], au lieu de [10.80 ; 12.25]. Le corrigé accepte ± 0.01. Ta borne basse s'écarte de 0,02, mais elle est juste : ton tableau le montre au correcteur.
+    intro: |-
+      L'orge (*Hordeum vulgaire*) est une céréale cultivée au Maroc qui a un intérêt socioéconomique important. La longueur des barbes des épis (Document1) chez cette espèce est l'un des caractères d'adaptation aux conditions climatiques arides. Pour mettre en évidence l'importance de ce caractère dans l'amélioration de la productivité agricole de l'orge, on propose les données suivantes :
+
+      [[figure:2023-r-sma-x2-document-1]]
+
+      - **Donnée 1 :** Des mesures de la longueur des barbes des épis sont effectuées chez deux populations statistiques d'orge P₁ et P₂. Le document 2 présente les résultats obtenus.
+
+      **Document 2**
+
+      | Centres de classes en cm | Nombre de plantes |
+      |:-:|:-:|
+      | 10.5 | 20 |
+      | 11 | 24 |
+      | 11.5 | 30 |
+      | 12 | 25 |
+      | 12.5 | 12 |
+      | 13 | 8 |
+
+      Figure 1 : Distribution de la longueur des barbes des épis dans la population P₁.
+
+      | Centres de classes en cm | Nombre de plantes |
+      |:-:|:-:|
+      | 12 | 4 |
+      | 12.5 | 8 |
+      | 13 | 12 |
+      | 13.5 | 56 |
+      | 14 | 14 |
+      | 14.5 | 11 |
+      | 15 | 9 |
+
+      Figure 2 : Distribution de la longueur des barbes des épis dans la population P₂.
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **1. Déterminez**, en **justifiant** votre réponse, le type de la variation étudiée. **(0.5pt)**
+        corrige_officiel: |-
+          - **Type de variation :** il s'agit d'une variation continue. **(0.25 pt)**
+          - **Justification :** la variable peut prendre n'importe quelle valeurs dans son intervalle de variation **(0.25 pt)**
+        reasoning: |-
+          Demande-toi : cette variable, on la **mesure** ou on la **compte** ?
+
+          La longueur d'une barbe se **mesure**, en centimètres. Elle peut valoir 11,2 cm ou 11,27 cm. Toutes les valeurs sont possibles : la variation est **continue**.
+
+          **Ce que tu écris :** le type, puis la raison. Chacun vaut 0,25 point.
+
+          **Le piège :** le tableau ne montre que 10,5 ; 11 ; 11,5… Ce ne sont pas les seules longueurs possibles. Ce sont les **centres** des classes où l'on a rangé les mesures.
+      - id: "2"
+        points: 1
+        revoir: pilote/biometrie
+        stem: |-
+          **2. Réalisez** sur votre feuille de production et sur le même graphe, le polygone de fréquence de la distribution de la longueur de la barbe des épis de chacune des populations P₁ et P₂. **(1pt)**
+
+          ***Utilisez*** *l'échelle : 1cm pour chaque classe et 1cm pour 10 plantes.*
+        corrige_officiel: |-
+          Réalisation des polygones de fréquences correctes selon l'échelle proposée.
+
+          [[figure:2023-r-sma-x2-corrige-polygones]]
+        reasoning: |-
+          **1. L'axe du bas.** Il porte les centres de classes des **deux** populations : de 10,5 à 15 cm. Cela fait dix classes, donc dix centimètres.
+
+          **2. L'axe vertical.** Il porte le nombre de plantes. Le plus grand nombre est 56 : monte jusqu'à 60, soit 6 cm.
+
+          **3. Les points.** Une classe, un point. 1 cm pour 10 plantes : 56 plantes se placent à 5,6 cm, et 24 plantes à 2,4 cm.
+
+          **4. Les traits.** Relie les points de P₁ à la règle, puis ceux de P₂. Écris « P₁ » et « P₂ » à côté, et le nom de chaque axe.
+
+          **Pour vérifier :** le sommet de P₁ est à 11,5 cm, celui de P₂ à 13,5 cm. Les deux polygones se croisent entre 12,5 et 13 cm.
+
+          **Le piège :** commencer P₂ à gauche du graphe. Sa première classe est 12 cm, pas 10,5.
+      - id: "3"
+        points: 0.75
+        revoir: pilote/biometrie
+        stem: |-
+          **3. Décrivez** la distribution des fréquences de la longueur de la barbe des épis chez les populations P₁ et P₂, puis **déduisez** pour chacune d'elles si elle est homogène ou hétérogène. **(0.75pt)**
+        corrige_officiel: |-
+          **Description :**
+
+          - **La population P₁ :** La distribution des fréquences est unimodale. La longueur de la barbe des épis varie entre 10.5 cm et 13 cm **(0.25 pt)**
+          - **La population P₂ :** La distribution des fréquences est unimodale. La longueur de la barbe des épis varie entre 12 cm et 15 cm **(0.25 pt)**
+
+          **Déduction :** Les deux populations P₁ et P₂ sont homogènes. **(0.25 pt)**
+        reasoning: |-
+          **Pour décrire**, dis deux choses par population : le nombre de **sommets**, et l'**étendue**, de la plus petite à la plus grande classe.
+
+          | | P₁ | P₂ |
+          |---|:-:|:-:|
+          | Sommets | un seul, à 11,5 cm | un seul, à 13,5 cm |
+          | Étendue | de 10,5 à 13 cm | de 12 à 15 cm |
+
+          Un seul sommet se dit **unimodale**.
+
+          **Pour déduire :** un seul sommet, donc les plantes se groupent autour d'une seule valeur. La population est **homogène**. C'est vrai pour les deux.
+
+          **Le piège :** parler des deux polygones comme d'une seule courbe à deux sommets. Ce sont deux populations : on les juge **une par une**.
+      - id: "4"
+        points: 1.75
+        revoir: pilote/biometrie
+        stem: |-
+          **4.** En vous basant sur un tableau d'application du calcul des paramètres statistiques, **calculez** la moyenne arithmétique, l'écart-type et l'intervalle de confiance $[\overline{X}-\sigma,\ \overline{X}+\sigma]$ de la distribution de la longueur de la barbe des épis dans la population P₁. **(1.75pt)**
+
+          On donne :
+
+          $\sigma = \sqrt{\dfrac{\sum_{1}^{i} f_i\,(x_i - \overline{x})^2}{n}}$ **et** $\overline{x} = \dfrac{\sum_{1}^{i}(f_i\,x_i)}{n}$
+        corrige_officiel: |-
+          - On donne 0.25 pt pour chaque colonne juste à l'exception des 2 premières colonnes (1pt)
+
+          | $(x_i)$ | $(f_i)$ | $f_i.x_i$ | $x_i-\overline{X}$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
+          |:-:|:-:|:-:|:-:|:-:|:-:|
+          | 10.5 | 20 | 210 | -1.03 | 1.0609 | 21.218 |
+          | 11 | 24 | 264 | -0.53 | 0.2809 | 6.7416 |
+          | 11.5 | 30 | 345 | -0.03 | 0.0009 | 0.027 |
+          | 12 | 25 | 300 | 0.47 | 0.2209 | 5.5225 |
+          | 12.5 | 12 | 150 | 0.97 | 0.9409 | 11.2908 |
+          | 13 | 8 | 104 | 1.47 | 2.1609 | 17.2872 |
+          | **Total** | **119** | **1373** | | | **62.0871** |
+
+          - Moyenne arithmétique : $\overline{X}$=11.53 cm **(0.25 pt)**
+          - Ecart type : σ = 0.7233 cm **(0.25 pt)**
+          - Intervalle de confiance : [10.80 ; 12.25] **(0.25 pt)**
+
+          **Remarque : Accepter des valeurs ± 0.01**
+        reasoning: |-
+          Le tableau rapporte **1 point**. Remplis-le colonne par colonne.
+
+          **1. L'effectif total.** 20 + 24 + 30 + 25 + 12 + 8 = **119** plantes.
+
+          **2. La colonne $f_i\,x_i$.** Première ligne : 20 × 10,5 = 210. Total : 1373.
+
+          **3. La moyenne.** 1373 ÷ 119 ≈ **11,54 cm**. Le corrigé écrit 11.53 et s'en sert dans son tableau. Avec 11,54, tes nombres changent un peu : c'est normal.
+
+          **4. L'écart $x_i-\overline{X}$.** Première ligne : 10,5 − 11,54 = −1,04.
+
+          **5. Le carré.** (−1,04)² = 1,0816. Un carré n'est **jamais** négatif.
+
+          **6. Le carré fois l'effectif.** 20 × 1,0816 = 21,632. Le total de la colonne fait environ 62,08.
+
+          **7. L'écart type.** 62,08 ÷ 119 ≈ 0,5217, puis √0,5217 ≈ **0,72 cm**.
+
+          **8. L'intervalle.** 11,54 − 0,72 = 10,82 et 11,54 + 0,72 = 12,26. On écrit **[10,82 ; 12,26]**.
+
+          **Pour vérifier :** la moyenne tombe près du sommet, 11,5 cm. Si tu trouves 14 ou 9, reprends la colonne $f_i\,x_i$.
+
+          **Les deux oublis fréquents :** multiplier par $f_i$ dans la dernière colonne, et prendre la racine à la fin.
+      - id: "5"
+        points: 1
+        revoir: pilote/biometrie
+        stem: |-
+          - **Donnée 2 :**
+
+          - L'étude des paramètres statistiques de la distribution de la longueur de la barbe des épis chez la population P₂ a donné les résultats présentés dans le document 3.
+
+          **Document 3**
+
+          | Valeurs des paramètres statistiques | $\overline{X}$ | $\sigma$ | $[\overline{X}-\sigma,\ \overline{X}+\sigma]$ |
+          |:-:|:-:|:-:|:-:|
+          | | 13.60 cm | 0.68 cm | [12.92, 14.28] |
+
+          - L'étude statistique d'une autre variable quantitative, qui est le poids de mille grains (PMG) d'orge, a été effectué chez les deux populations d'orge P₁ et P₂. Le document 4 présente les résultats obtenus.
+
+          **Document 4**
+
+          | Populations | Valeur moyenne du PMG |
+          |:-:|:-:|
+          | P₁ | 40.07 g |
+          | P₂ | 50.76 g |
+
+          **5.** En exploitant les documents 2, 3 et 4, **Comparez** les paramètres statistiques (Mode, moyenne et écart-type) de la distribution de la longueur de la barbe des épis entre les deux populations P₁et P₂, puis **déduisez** la relation entre la longueur de la barbe des épis et la productivité chez l'orge. **(1pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          Le mode et la moyenne de la distribution de la longueur de la barbe des épis chez P₁ sont inférieurs à ceux de P₂. Alors que l'écart-type de P₂ est inférieur à celui de P₁ **(0.5 pt)**
+
+          **Déduction :**
+
+          Puisque le PMG de P₂ est supérieur à celui de P₁, on peut déduire que ces deux variables évoluent dans le même sens (plus la longueur de la barbe des épis augmente chez l'orge plus la masse des grains augmente) **(0.5 pt)**
+        reasoning: |-
+          **1. Range les nombres dans un tableau.**
+
+          | | P₁ | P₂ | |
+          |---|:-:|:-:|---|
+          | Mode | 11,5 cm | 13,5 cm | plus grand chez P₂ |
+          | Moyenne | 11,54 cm | 13,60 cm | plus grande chez P₂ |
+          | Écart type | 0,72 cm | 0,68 cm | un peu plus petit chez P₂ |
+
+          **2. Dis ce que cela veut dire.** Les barbes de P₂ sont en moyenne plus **longues**, d'environ 2 cm. Elles sont aussi un peu moins dispersées autour de la moyenne.
+
+          **3. Ajoute le document 4.** Mille grains pèsent 40,07 g chez P₁ et 50,76 g chez P₂. La population aux barbes longues a les grains les plus **lourds**.
+
+          **4. Déduis.** Les deux grandeurs vont dans le même sens : **plus la barbe est longue, plus les grains sont lourds**, donc plus l'orge est productive.
+
+          **Le mode, c'est quoi ?** La classe la plus fréquente, 13,5 cm chez P₂. Ce n'est pas le nombre de plantes, 56.
+
+          **Une phrase de prudence :** « vont dans le même sens » ne prouve pas que la barbe **cause** le poids. La question demande la relation, pas la cause.
+
+  - id: bk-2023-r-x3-sma
+    title: "Les éléphants sans défenses"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 3"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session rattrapage, filière Sciences Mathématiques A, code RS 36F, pages 4 et 5 sur 5
+        (examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 3 et 4
+        sur 4. Barème : 0,5 + 1 + 0,5 + 0,75 + 1 + 1,25 = 5. Coquilles gardées : « Loxondota » pour Loxodonta, « la plus part »,
+        « sans défense » au singulier, « tel que ». Document 1 : illustration redessinée en schéma. Document 3 : hauteurs
+        mesurées, 50 et 98, les deux nombres du corrigé.
+    intro: |-
+      L'éléphant africain (*Loxondota africana*) est une espèce dont la plus part des individus, mâles et femelles, portent des incisives supérieures à croissance continue, appelées défenses (Document 1).
+
+      [[figure:2023-r-sma-x3-document-1]]
+
+      L'intérêt des défenses se manifeste principalement dans la compétition pour l'accouplement, la protection des petits et la recherche de la nourriture. De ce fait les éléphants qui possèdent des défenses se nourrissent mieux et ont plus de chance de se reproduire.
+
+      Pour expliquer la variation de la structure génétique de deux populations africaines d'éléphants, au 20ème siècle, on propose les données suivantes :
+
+      - **Donnée 1 :** Au début du 20ème siècle, le commerce d'ivoire était à l'origine d'un massacre de grands nombres d'éléphants qui sont tués pour l'ivoire de leurs défenses. Pour protéger cette espèce, la Zambie a pris en 1989 des mesures : interdiction du commerce de l'ivoire, création d'un parc naturel au sud Luangwa et mobilisation de patrouilles anti-braconnage.
+
+      Le document 2 présente l'évolution du nombre d'individus d'éléphants dans la population et les pourcentages des femelles sans défenses en Zambie avant et après la création du parc naturel.
+
+      **Document 2**
+
+      | Années | 1969 | 1989 | 1993 |
+      |:-:|:-:|:-:|:-:|
+      | **Nombre d'individus de la population** | 35000 | 2500 | 6000 |
+      | **Femelles sans défenses (%)** | 10 | 38 | 29 |
+    questions:
+      - id: 1-a
+        points: 0.5
+        revoir: svt/genetique-populations
+        stem: |-
+          **1.** En exploitant les données précédentes et celles du document 2 :
+
+          **a. Décrivez** l'évolution du nombre d'individus et le pourcentage des femelles sans défense dans cette population. **(0.5 pt)**
+        corrige_officiel: |-
+          **a. Description** (accepter toute description correcte tel que) :
+
+          - De 1969 à 1989 : le nombre d'éléphants dans la population a diminué de 35000 à 2500 et le pourcentage des femelles sans défenses a augmenté de 10 à 38. **(0.25 pt)**
+          - De 1989 à 1993 : le nombre d'éléphants dans la population a augmenté de 2500 à 6000 et le pourcentage des femelles sans défenses a diminué de 38 à 29 **(0.25 pt)**
+        reasoning: |-
+          **Coupe le temps en deux**, à l'année où tout change : 1989, la création du parc.
+
+          | Période | Nombre d'éléphants | Femelles sans défenses |
+          |---|---|---|
+          | 1969 à 1989 | baisse, de 35000 à 2500 | hausse, de 10 % à 38 % |
+          | 1989 à 1993 | hausse, de 2500 à 6000 | baisse, de 38 % à 29 % |
+
+          Fais une phrase par période, avec les **deux** grandeurs et leurs nombres.
+
+          **Le piège :** expliquer trop tôt. « Décrivez » veut dire : ce qui monte, ce qui baisse, de combien. Le pourquoi vient à la question b.
+      - id: 1-b
+        points: 1
+        revoir: svt/genetique-populations
+        stem: |-
+          **b. Expliquez** l'évolution du pourcentage des femelles sans défense dans la population après la création du parc puis **déduisez** le facteur responsable de cette évolution. **(1pt)**
+        corrige_officiel: |-
+          **b. Explication :** **(0.5 pt)**
+
+          Création du parc → arrêt de braconnage des éléphants avec défenses → avantage pour la nutrition et la reproduction sexuée → augmentation du nombre des individus avec défenses et diminution des individus sans défenses.
+
+          **Déduction :** **(0.5 pt)**
+
+          - Le facteur de variation responsable de cette évolution : la sélection naturelle.
+        reasoning: |-
+          La question porte sur l'**après** : de 1989 à 1993, le pourcentage baisse de 38 % à 29 %.
+
+          **Suis la chaîne.**
+
+          - Le parc et les patrouilles arrêtent le braconnage. On ne tue plus les éléphants **pour** leurs défenses.
+          - Avoir des défenses redevient un **avantage**. L'énoncé le dit : ces éléphants se nourrissent mieux et se reproduisent plus.
+          - Ils laissent donc plus de petits, à qui ils donnent leurs allèles.
+          - La part des éléphants avec défenses monte. Celle des femelles sans défenses baisse.
+
+          **Déduis le facteur.** Le milieu favorise un phénotype, qui se reproduit mieux : c'est la **sélection naturelle**.
+
+          **Et avant 1989 ?** C'était l'inverse. Les chasseurs tuaient ceux qui avaient des défenses. Ne pas en avoir protégeait.
+
+          **Le piège :** écrire que les éléphants « font pousser » des défenses parce qu'ils en ont besoin. Aucun individu ne change. C'est la **part** de chaque forme qui change, d'une génération à l'autre.
+      - id: 2-a
+        points: 0.5
+        revoir: svt/genetique-populations
+        stem: |-
+          - **Donnée 2 :** En Afrique du Sud, dans la région Addo ; entre 1919 et 1920 la chasse intensive a réduit la population d'éléphants à 11 individus dont la moitié sans défenses. La création d'un parc naturel en 1931 a permis la protection de cette population et l'augmentation du nombre d'éléphants à 400 individus en 2015. Le document 3 présente l'évolution du pourcentage des femelles sans défenses entre 1931 et 2015 dans le parc.
+
+          [[figure:2023-r-sma-x3-document-3]]
+
+          **2.** En exploitant les données précédentes et le document 3 :
+
+          **a. Comparez** le pourcentage des femelles sans défenses dans la population du parc entre 1931 et 2015. **(0.5 pt)**
+        corrige_officiel: |-
+          **a.** Dans la population du parc Addo , le pourcentage des femelles sans défenses en 2015 est 98% deux fois supérieur que celui des femelles sans défenses en 1931 qui est de 50%.
+        reasoning: |-
+          **Ce qu'on lit.** La barre de 1931 s'arrête à mi-chemin entre 40 et 60 : **50 %**. Celle de 2015 s'arrête juste sous 100 : environ **98 %**.
+
+          **Ce qu'on compare.** 98 ÷ 50 ≈ 2. Le pourcentage a presque **doublé**.
+
+          **Ce que tu écris :** les deux nombres, les deux années, et le rapport entre les deux.
+
+          **Le piège :** s'arrêter à « il a augmenté ». Une comparaison donne des nombres.
+      - id: 2-b
+        points: 0.75
+        revoir: svt/genetique-populations
+        stem: |-
+          **b. Montrez** si la population d'éléphants du parc Addo et celles du parc au Sud Luangwa, ont subi l'action du même facteur de variation. **(0.75 pt)**
+        corrige_officiel: |-
+          **b.** Dans le parc du sud Luangwa, la sélection naturelle a favorisé les individus ayant les défenses. Mais, après la création du parc Addo, c'est le pourcentage des femelles sans défenses qui a augmenté dans la population ce qui signifie que la population du parc Addo n'a pas subi l'action du même facteur de variation qui est la sélection naturelle.
+        reasoning: |-
+          Compare la même chose dans les deux parcs : ce qui se passe **après** la protection.
+
+          | | Sud Luangwa | Addo |
+          |---|---|---|
+          | Le braconnage | arrêté | arrêté |
+          | Femelles sans défenses | **baisse** : 38 % à 29 % | **hausse** : 50 % à 98 % |
+
+          **Le raisonnement.** Dans un parc protégé, les défenses sont un avantage. La sélection naturelle devrait donc faire **baisser** la part des femelles sans défenses. C'est ce qu'on voit à Luangwa. À Addo, on voit le **contraire**.
+
+          **La conclusion.** La sélection naturelle n'explique pas Addo. Les deux populations n'ont **pas** subi le même facteur.
+
+          **Le piège :** nommer un facteur sans preuve. Ici, on demande seulement si c'est le même. Le facteur d'Addo se trouve à la question 4.
+      - id: "3"
+        points: 1
+        revoir: pilote/genetique-populations
+        stem: |-
+          La croissance de défenses chez les éléphants est contrôlée par un gène porté par le chromosome sexuel X. Ce gène existe sous forme de deux allèles différents :
+
+          - L'allèle sauvage dominant « D » responsable de la présence des défenses ;
+          - L'allèle muté récessif « d » responsable de l'absence de défenses.
+
+          Le document 4 présente les fréquences des deux allèles « D » et « d » dans la population du parc d'Addo en Afrique du Sud.
+
+          **Document 4**
+
+          | Allèles | Fréquences En 1931 | Fréquences En 2007 |
+          |:-:|:-:|:-:|
+          | D | 0.32 | 0.07 |
+          | d | 0.68 | 0.93 |
+
+          **3.** Supposant qu'en 2007 la population a atteint son équilibre selon la loi de Hardy-Weinberg, **calculez** la fréquence de chaque phénotype pour les mâles et pour les femelles de cette population. **(1pt)**
+        corrige_officiel: |-
+          **-La fréquence des individus ayant le phénotype [d] (éléphants sans défenses) est :**
+
+          - Chez les mâles : f[d] = f($X_dY$) = q = 0.93 **(0.25 pt)**
+          - Chez les femelles : f[d] = f($X_dX_d$) = q² = (0.93)² = 0.8649 **(0.25 pt)**
+
+          **- La fréquence des individus ayant le phénotype [D] (éléphants avec défenses) est :**
+
+          - Chez les mâles : f[D] = f($X_DY$) = p = 0.07 **(0.25 pt)**
+          - Chez les femelles : f[D] = f($X_DX_D$) + f($X_DX_d$) = p² + 2pq = 0.1351 **(0.25 pt)**
+        reasoning: |-
+          **Prends la bonne colonne.** On parle de **2007** : p = f(D) = 0,07 et q = f(d) = 0,93.
+
+          **Le gène est sur X.** Il faut donc calculer à part pour les mâles et pour les femelles.
+
+          **Chez les mâles.** Un mâle a un **seul** X, donc un seul allèle. La fréquence du phénotype est celle de l'allèle :
+
+          - sans défenses : q = **0,93** ;
+          - avec défenses : p = **0,07**.
+
+          **Chez les femelles.** Une femelle a **deux** X, donc deux allèles :
+
+          - sans défenses : il faut d deux fois. q² = 0,93² = **0,8649** ;
+          - avec défenses : p² + 2pq = 0,0049 + 0,1302 = **0,1351**.
+
+          **Vérifie :** 0,93 + 0,07 = 1 chez les mâles. 0,8649 + 0,1351 = 1 chez les femelles.
+
+          **Le piège :** prendre q² pour les mâles. Un mâle ne peut pas avoir deux fois l'allèle d : il n'a qu'un X.
+      - id: "4"
+        points: 1.25
+        revoir: svt/genetique-populations
+        stem: |-
+          **4.** En vous basant sur les données de l'exercice, **expliquez** l'évolution de la structure génétique de la population du parc Addo. **(1.25 pt)**
+        corrige_officiel: |-
+          **Explication de la structure génétique de la population du parc Addo:**
+
+          - Taille réduite de la population d'éléphants lors de la création du parc → l'échantillonnage aléatoire des gamètes lors de la reproduction sexuée a permis l'augmentation de l'effectif des individus sans défenses dans la population → augmentation de la fréquence de l'allèle « d » responsable du phénotype « sans défenses » et diminution de la fréquence de l'allèle « D » responsable du phénotype « avec défenses ». **(1 pt)**
+          - C'est la dérive génétique favorisée par l'effet du goulot d'étranglement. **(0.25 pt)**
+        reasoning: |-
+          **1. L'indice.** En 1920, il ne reste que **11** éléphants. C'est minuscule.
+
+          **2. Ce que fait le hasard.** À chaque naissance, un allèle passe ou ne passe pas, au hasard. Dans une grande population, ces hasards se compensent. Avec 11 éléphants, non : quelques naissances suffisent à changer les fréquences.
+
+          **3. Ce qu'on lit.** Dans le document 4, de 1931 à 2007, d monte de 0,68 à **0,93**. D baisse de 0,32 à **0,07**.
+
+          **4. Le nom.** Un changement de fréquences dû au **hasard**, dans une **petite** population, c'est la **dérive génétique**.
+
+          **5. Le goulot d'étranglement.** La chasse a fait tomber la population à 11 individus. Les survivants portent, **par hasard**, des fréquences qui ne sont plus celles de la grande population de départ. Les 400 éléphants de 2015 descendent d'eux. Imagine une bouteille qu'on retourne : par le col étroit, il ne passe que quelques billes.
+
+          **Ce que tu écris :** petite population → hasard de la transmission des allèles → d augmente, D diminue → dérive génétique, par effet de goulot d'étranglement.
+
+          **Le piège :** écrire « sélection naturelle ». Perdre ses défenses n'est pas un avantage dans un parc protégé : tu l'as montré à la question 2.
