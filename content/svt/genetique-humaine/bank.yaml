@@ -641,15 +641,18 @@ entries:
 
           **L'ARNm et les acides aminés.** Écris un codon sous chaque triplet, puis cherche-le dans le document 3.
 
-          | Triplet | Sauvage | Codon | | Muté | Codon | |
-          |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-          | 1 | AGC | UCG | Ser | AGC | UCG | Ser |
-          | 2 | ATA | UAU | Tyr | ATA | UAU | Tyr |
-          | 3 | GCT | CGA | Arg | GCT | CGA | Arg |
-          | **4** | **TAA** | **AUU** | **Ile** | **TGA** | **ACU** | **Thr** |
-          | 5 | GGT | CCA | Pro | GGT | CCA | Pro |
-          | 6 | ACA | UGU | Cys | ACA | UGU | Cys |
-          | 7 | TCG | AGC | Ser | TCG | AGC | Ser |
+          | Triplet | ADN | Codon | Acide aminé |
+          |:-:|:-:|:-:|:-:|
+          | 1 | AGC | UCG | Ser |
+          | 2 | ATA | UAU | Tyr |
+          | 3 | GCT | CGA | Arg |
+          | **4 sauvage** | **TAA** | **AUU** | **Ile** |
+          | **4 muté** | **TGA** | **ACU** | **Thr** |
+          | 5 | GGT | CCA | Pro |
+          | 6 | ACA | UGU | Cys |
+          | 7 | TCG | AGC | Ser |
+
+          Six triplets sont identiques dans les deux allèles. Seul le **4** change. Sur ta copie, écris quand même les deux séquences en entier.
 
           **Expliquer.** Remonte de l'ADN jusqu'aux cheveux, sans sauter d'étage :
 

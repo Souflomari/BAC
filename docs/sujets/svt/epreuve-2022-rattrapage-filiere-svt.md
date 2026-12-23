@@ -26,7 +26,9 @@
 > Durée 3 h, coefficient 7. En tête de la page 1 : « Il est permis d'utiliser la calculatrice non programmable ».
 > Avant l'exercice 1 : « Deuxième partie : Raisonnement scientifique et communication écrite et graphique (15 pts) ».
 
-Statut: première lecture, 2026-12-23 : relecture par un second lecteur à faire.
+Statut: vérifié — second lecteur, 2026-12-23 : les deux PDF relus par un lecteur neuf, couche texte comparée par programme puis pages rendues en
+images ; énoncé, corrigé, points et coquilles conformes ; les onze figures comparées une à une au sujet, hauteurs mesurées de nouveau.
+Les PDF n'ont pas été téléchargés une seconde fois.
 
 
 
@@ -451,7 +453,7 @@ Les deux gènes sont indépendants.
 
 | Gamètes P \ Gamètes F1 | G/ H/ ¼ | G/ h/ ¼ | g/ H/ ¼ | g/ h/ ¼ |
 |:-:|:-:|:-:|:-:|:-:|
-| 100% g/ h/ | G//g H//h [G ; H] ¼ | G//g h//h [G ; h] ¼ | g//g H//h [g ; H] ¼ | g//g h//h [g ; h] ¼ |
+| 100% g/h/ | G//g H//h [G ; H] ¼ | G//g h//h [G ; h] ¼ | g//g H//h [g ; H] ¼ | g//g h//h [g ; h] ¼ |
 
 Résultats : [G ; H] ¼ ; [G ; h] ¼ ; [g ; H] ¼ ; [g ; h] ¼ **0,25**
 
@@ -472,7 +474,7 @@ Dans le grenier sombre :
 - les souris jaunes sont plus visibles aux chats et donc sont fortement exposés à la prédation d'où la diminution des souris jaunes dans la population **0,5**
 - Donc le facteur responsable de cette variation est la sélection naturelle : sélection favorable pour les souris brunes et défavorable pour les souris jaunes **0,25**
 
-*(« à poils gris et uniforme », « aux états unis », « « jaune pâle» », les points et le point-virgule du croisement 2 : tels quels. Les quatre résultats sont imprimés sur deux colonnes : 69 et 70, puis 71 et 72. Au corrigé, « les souris bruns », « exposés » : tels quels ; une case d'échiquier est imprimée « [g ;H] ».)*
+*(« à poils gris et uniforme », « aux états unis », « « jaune pâle» », les points et le point-virgule du croisement 2 : tels quels. Les quatre résultats sont imprimés sur deux colonnes : 69 et 70, puis 71 et 72. Au corrigé, « les souris bruns », « exposés » : tels quels ; une case d'échiquier est imprimée « [g ;H] ». Le signe de croisement entre les parents, « × », n'est pas repris dans le tableau ; au 3.b de l'exercice 2 non plus.)*
 
 ---
 

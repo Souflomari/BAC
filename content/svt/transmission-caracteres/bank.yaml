@@ -559,7 +559,7 @@ entries:
 
           | Gamètes P \ Gamètes F1 | G/ H/ ¼ | G/ h/ ¼ | g/ H/ ¼ | g/ h/ ¼ |
           |:-:|:-:|:-:|:-:|:-:|
-          | 100% g/ h/ | G//g H//h [G ; H] ¼ | G//g h//h [G ; h] ¼ | g//g H//h [g ; H] ¼ | g//g h//h [g ; h] ¼ |
+          | 100% g/h/ | G//g H//h [G ; H] ¼ | G//g h//h [G ; h] ¼ | g//g H//h [g ; H] ¼ | g//g h//h [g ; h] ¼ |
 
           Résultats : [G ; H] ¼ ; [G ; h] ¼ ; [g ; H] ¼ ; [g ; h] ¼ **0,25**
         reasoning: |-
@@ -568,7 +568,7 @@ entries:
           **Les génotypes.**
 
           - La souris blanche et panachée montre deux caractères récessifs : elle est forcément **g//g h//h**.
-          - Le F1 a reçu un chromosome de chaque parent pur : G et H de l'un, g et h de l'autre. Il est **G//g H//h**.
+          - Le F1 a reçu les allèles G et H d'un parent pur, g et h de l'autre. Les deux gènes sont sur deux paires de chromosomes : il est **G//g H//h**.
 
           **Les gamètes.** Les gènes sont indépendants. Prends une lettre dans chaque paire, de toutes les façons possibles : GH, Gh, gH, gh. Cela fait quatre gamètes, **¼ chacun**. La souris blanche n'en donne qu'un : gh.
 
@@ -602,10 +602,10 @@ entries:
         reasoning: |-
           Le tableau ne donne pas les souris **brunes**. Calcule-les d'abord : total moins jaunes.
 
-          | | Jaunes | Brunes | Part des jaunes |
+          | | Jaunes | Brunes | % jaunes |
           |---|:-:|:-:|:-:|
-          | Décembre 1962 | 27 | 58 − 27 = **31** | ≈ 47 % |
-          | Avril 1963 | 0 | 22 − 0 = **22** | 0 % |
+          | Décembre 1962 | 27 | 58 − 27 = **31** | ≈ 47 |
+          | Avril 1963 | 0 | 22 − 0 = **22** | 0 |
 
           **Comparer.** En décembre, il y a presque autant de jaunes que de brunes. En avril, il n'y a plus **que** des brunes.
 
@@ -632,7 +632,7 @@ entries:
 
           **Déduire.** Le milieu a trié les souris selon leur couleur. Ce facteur est la **sélection naturelle** : favorable aux brunes, défavorable aux jaunes.
 
-          **Un détail du tableau :** les brunes capturées baissent aussi, de 31 à 22. Le corrigé n'en parle pas. Elles survivent **mieux** que les jaunes, mais elles ne sont pas à l'abri. C'est leur **part** qui augmente : de 53 % à 100 %.
+          **Un détail du tableau :** les brunes capturées baissent aussi, de 31 à 22. Le corrigé n'en parle pas. Ne t'en inquiète pas : un nombre de captures dépend aussi des pièges. Ce qu'un échantillon représentatif montre, c'est la **part** de chaque couleur. Celle des brunes passe de 53 % à 100 %.
 
           **Le piège :** répondre « les chats » comme facteur. Les chats sont l'agent. Le facteur attendu porte un nom : la sélection naturelle.
 

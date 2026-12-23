@@ -12,8 +12,8 @@
   <path d="M167 110L157.3 107.3L163.3 100.6z" fill="var(--figure-ink)"/>
   <path d="M175 103.3L186 118L197 103.3A20 20 0 1 1 175 103.3z" fill="var(--figure-ink)"/>
   <path d="M175 19H197L186 37z" fill="var(--figure-ink-soft)" fill-opacity="0.55" stroke="var(--figure-ink)" stroke-width="1"/>
-  <path d="M186 40L186 92" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M186 99L181.5 90L190.5 90z" fill="var(--figure-ink)"/>
+  <path d="M186 40L186 105" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M186 112L181.5 103L190.5 103z" fill="var(--figure-ink)"/>
   <text x="206" y="30" fill="var(--figure-ink)" font-size="13">Affinité entre</text>
   <text x="206" y="47" fill="var(--figure-ink)" font-size="13">l’hormone MSH</text>
   <text x="206" y="64" fill="var(--figure-ink)" font-size="13">et MCR1 normal</text>
@@ -45,8 +45,8 @@
   <path d="M543 110L533.3 107.3L539.3 100.6z" fill="var(--figure-ink)"/>
   <path d="M553 102.1V119H571V102.1A20 20 0 1 1 553 102.1z" fill="var(--figure-ink)"/>
   <path d="M551 19H573L562 37z" fill="var(--figure-ink-soft)" fill-opacity="0.55" stroke="var(--figure-ink)" stroke-width="1"/>
-  <path d="M562 40L562 92" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M562 99L557.5 90L566.5 90z" fill="var(--figure-ink)"/>
+  <path d="M562 40L562 105" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M562 112L557.5 103L566.5 103z" fill="var(--figure-ink)"/>
   <path d="M555 61L569 75M555 75L569 61" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
   <text x="582" y="30" fill="var(--figure-ink)" font-size="13">Pas d’affinité entre</text>
   <text x="582" y="47" fill="var(--figure-ink)" font-size="13">l’hormone MSH et</text>

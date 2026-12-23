@@ -420,7 +420,7 @@ entries:
 
   # 2022 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2022-rattrapage-filiere-svt.md.
   - id: bk-2022-r-x4
-    title: "Le syndrome de Di George : des lymphocytes B sans l'aide des T"
+    title: "Le syndrome de Di George : un déficit immunitaire"
     source:
       year: 2022
       session: rattrapage
@@ -514,7 +514,7 @@ entries:
 
           C'est donc le sérum S qui déclenche la multiplication. Il ne contient pas les cellules, seulement ce qu'elles ont libéré : des **interleukines**. Et il vient d'une culture de lymphocytes **T**.
 
-          **Ce qu'on en déduit.** Les T n'ont pas besoin de toucher les B pour les aider. Ils leur envoient un **message chimique**, les interleukines.
+          **Ce qu'on en déduit.** Ici, le liquide suffit, sans les cellules qui l'ont produit. Les lymphocytes T aident donc les autres lymphocytes, T et B, par un **message chimique** : les interleukines.
 
           **L'oubli fréquent :** dire **qui** fabrique les interleukines. Sans « lymphocytes T » dans ta phrase, il n'y a pas de coopération : on ne sait pas qui aide qui.
       - id: 3-a
@@ -534,12 +534,12 @@ entries:
 
           **Lire.** Coupe la courbe en deux morceaux.
 
-          - **De 0 à 10² UI/L** : presque plate, tout en bas. Il y a environ 50 plasmocytes, puis 100, pour 10 000 lymphocytes B. Il n'y a presque pas de différenciation.
+          - **De 0 à 10² UI/L** : presque plate, tout en bas. Il y a environ 50 plasmocytes, puis 100, pour 10 000 lymphocytes B. Il n'y a presque pas de différenciation.
           - **Au-delà de 10² UI/L** : elle monte fort. Elle atteint environ 700 un peu avant 10³, puis environ 1000 vers 10⁴.
 
           **Conclure.** Quand la concentration en interleukines dépasse 10² UI/L, plus il y en a, plus les lymphocytes B se différencient en plasmocytes.
 
-          **Le piège :** l'axe du bas. Chaque trait multiplie par **10** : 10, 100, 1000, 10 000. Ce n'est pas une règle ordinaire.
+          **Le piège :** l'axe du bas. Chaque trait multiplie par **10** : 10, 100, 1000, 10 000. Ce n'est pas une règle ordinaire.
       - id: 3-b
         revoir: svt/dysfonctionnements-immunitaires
         stem: |-
@@ -558,7 +558,7 @@ entries:
           | Donc très peu d'**anticorps** | l'énoncé et la question |
           | Donc des **infections** | la conclusion |
 
-          Écris cette chaîne avec des « donc ». Chaque maillon oublié coûte des points.
+          Écris cette chaîne avec des « donc », sans sauter de maillon.
 
           **Pour les virus, tu peux ajouter :** sans lymphocytes T, il n'y a pas non plus de lymphocytes T cytotoxiques. Les cellules infectées ne sont pas détruites. Le corrigé ne le demande pas, mais c'est juste.
 

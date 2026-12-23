@@ -910,7 +910,7 @@ entries:
 
   # 2022 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2022-rattrapage-filiere-svt.md.
   - id: bk-2022-r-x1
-    title: "Une myopathie : le muscle qui ne sait plus utiliser son glycogène"
+    title: "Une myopathie : l'intolérance aux efforts courts et intenses"
     source:
       year: 2022
       session: rattrapage
@@ -1024,7 +1024,7 @@ entries:
           Lis maintenant la figure 2 :
 
           - **sujet sain** : le lactate monte, de 0,5 à presque 1 mmol/L en 2 minutes. Il baisse un peu après la minute 3 ;
-          - **sujet malade** : il reste au départ, vers 0,5 mmol/L.
+          - **sujet malade** : il reste à sa valeur de départ, vers 0,5 mmol/L.
 
           La voie qui ne fonctionne pas est la **fermentation lactique** (voie 1).
 
@@ -1050,7 +1050,7 @@ entries:
         reasoning: |-
           **Ce qu'on lit.** Le malade a **1** UA de Myophosphorylase active. Une personne saine en a entre **34 et 52**. Le malade en a donc au moins 34 fois moins : presque rien.
 
-          **Ce qu'on en déduit.** Le facteur responsable est ce **manque d'enzyme**. Sans elle, le glycogène ne donne pas de glucose. Sans glucose, pas de lactate : le taux reste stable.
+          **Ce qu'on en déduit.** Le facteur responsable est ce **manque d'enzyme**. Sans elle, le glycogène ne donne pas de glucose. Sans glucose, pas de lactate en plus : le taux reste stable.
 
           **Ce qu'on écrit.** Deux phrases : le résultat du tableau, avec les nombres, puis le lien avec le lactate.
 
