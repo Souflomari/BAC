@@ -3389,3 +3389,162 @@ entries:
           **Le piège :** dessiner des chromosomes à une seule chromatide au départ. L'échange se fait entre **chromatides**, après la copie de l'ADN.
 
           **L'oubli fréquent :** écrire les lettres sur **chaque** chromatide, à **chaque** étape. C'est ce que veut dire « en précisant l'emplacement des allèles ».
+
+  # 2021 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé (images, sans couche texte) :
+  # docs/sujets/svt/epreuve-2021-rattrapage-filiere-pc.md.
+  - id: bk-2021-r-x3-pc
+    title: "Le pouce et le pelage, deux gènes liés"
+    source:
+      year: 2021
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 3"
+    bareme_total: 4.5
+    duration_min: 27
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 4 et 5 sur 5
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, page 3 sur 3 (même adresse, « corrige »). Barème : 1 + 1,5 + 1,25 + 0,75 = 4,5. L'échiquier du
+        corrigé est servi debout, un gamète par ligne. Le corrigé ne dessine ni le crossing-over (question 3) ni la carte
+        (question 4) : les deux schémas sont de nous, dans l'explication. Coquilles gardées : « 122 porc » ; dans le
+        corrigé, « pouce normale », « forme de pouce ».
+    intro: |-
+      Pour déterminer le mode de transmission de deux caractères héréditaires chez le porc : la forme du pouce et la forme du pelage, on propose l'exploitation des résultats des deux croisements suivants :
+
+      - **Premier croisement** : entre deux races pures de porc, l'une à pouce retourné "pollex" et à pelage ébouriffé "rough fur" et l'autre à pouce normal et à pelage non ébouriffé. La génération (F1) est constituée d'individus à pouce retourné et à pelage ébouriffé.
+      - **Deuxième croisement :** entre des femelles de F₁ et des mâles à pouce normal et à pelage non ébouriffé. Ce croisement a donné une génération F'₂ composée de :
+        - 122 porc à pouce normal et à pelage non ébouriffé ;
+        - 118 porc à pouce retourné et à pelage ébouriffé ;
+        - 70 porc à pouce normal et à pelage ébouriffé ;
+        - 66 porc à pouce retourné et à pelage non ébouriffé.
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **1. En vous basant** sur les résultats des deux croisements, **déterminez** le mode de transmission des deux caractères héréditaires étudiés. **(1 pt)**
+        corrige_officiel: |-
+          **Premier croisement :**
+
+          - F₁ est homogène, la première loi de Mendel est vérifiée. **0.25 pt**
+          - les individus de F₁ ont un phénotype parental (pouce retourné et pelage ébouriffé), donc :
+            - l'allèle responsable du pouce retourné est dominant **(P)** et l'allèle responsable du pouce normale est récessif ***(p)*** ; **0.25 pt**
+            - l'allèle responsable du pelage ébouriffé "rough fur" est dominant **(R)** et l'allèle responsable du pelage non ébouriffé est récessif ***(r)***. **0.25 pt**
+
+          **Deuxième croisement :**
+
+          - Il s'agit d'un Back-cross, et F'₂ est composée de quatre phénotypes avec des pourcentages différents : 63,83 % phénotypes parentaux et 36,17 % phénotypes recombinés → Les deux gènes étudiés sont liés **0.25 pt**
+        reasoning: |-
+          **Premier croisement : qui domine ?** Les parents sont de race pure et la F₁ est toute pareille : c'est la première loi de Mendel. Ce qui se voit en F₁ est **dominant** : pouce retourné (P) et pelage ébouriffé (R). Le reste est récessif : pouce normal (p), pelage non ébouriffé (r).
+
+          **Deuxième croisement : liés ou indépendants ?** Fais les calculs.
+
+          - Total : 122 + 118 + 70 + 66 = **376**.
+          - Phénotypes des parents : 122 + 118 = 240, soit 240 ÷ 376 = **63,83 %**.
+          - Phénotypes nouveaux (recombinés) : 70 + 66 = 136, soit 136 ÷ 376 = **36,17 %**.
+
+          Si les gènes étaient indépendants, on aurait 50 % et 50 %, donc 94 porcs de chaque sorte. On a beaucoup plus de types parentaux. Les deux gènes sont donc **liés** : ils sont sur le même chromosome.
+
+          **Le piège :** voir quatre phénotypes et conclure « gènes indépendants ». Des gènes liés en donnent quatre aussi. Ce sont les **proportions** qui décident.
+      - id: "2"
+        points: 1.5
+        revoir: pilote/transmission
+        stem: |-
+          **2. Donnez** l'interprétation chromosomique du deuxième croisement en établissant l'échiquier de croisement. **(1.5 pt)**
+
+          Utiliser les symboles **P** et ***p*** pour les allèles du gène contrôlant la forme du pouce et les symboles **R** et ***r*** pour les allèles du gène contrôlant la forme du pelage.
+        corrige_officiel: |-
+          **Interprétation chromosomique du deuxième croisement :**
+
+          | Parents : | individu double récessif | × F₁ |
+          |---|:-:|:-:|
+          | **Phénotypes :** | [p , r] | [P , R] |
+          | **Génotypes :** | p r // p r | P R // p r |
+
+          **0.25 pt**
+
+          Gamètes de l'individu double récessif : p r 100%
+
+          Gamètes de F₁ : P R 31,38% ; P r 17,55% ; p R 18,62% ; p r 32,45% **0.5 pt**
+
+          Echiquier de croisement : **0.5 pt**
+
+          | Gamètes de F1 | × p r 100% |
+          |:-:|:-:|
+          | P R 31,38% | P R // p r 31,38% [P, R] |
+          | P r 17,55% | P r // p r 17,55% [P, r] |
+          | p R 18,62% | p R // p r 18,62% [p, R] |
+          | p r 32,45% | p r // p r 32,45% [p, r] |
+
+          Les résultats théoriques sont conformes aux résultats expérimentaux. **0.25 pt**
+        note_maison: |-
+          **L'échiquier officiel** est imprimé avec les gamètes de F₁ en haut, sur une seule ligne. Nous l'avons mis debout pour l'écran du téléphone. Les nombres sont les mêmes. Le corrigé écrit les deux allèles de chaque chromosome au-dessus et au-dessous d'un double trait ; ici, « P R // p r » veut dire la même chose.
+        reasoning: |-
+          Avance toujours dans le même ordre : phénotypes, génotypes, gamètes, échiquier, conclusion.
+
+          **Les génotypes.** Les gènes sont liés, donc P et R s'écrivent ensemble, du même côté.
+
+          - Le mâle est récessif pour les deux : **p r // p r**.
+          - La femelle F₁ a reçu P R d'un parent pur et p r de l'autre : **P R // p r**.
+
+          **Les gamètes.** Le mâle n'en fait qu'un : p r, 100 %. La femelle en fait quatre. Leur part se lit directement dans les résultats, parce que le gamète du mâle ne cache rien :
+
+          - P R : 118 ÷ 376 = **31,38 %** ;
+          - p r : 122 ÷ 376 = **32,45 %** ;
+          - p R : 70 ÷ 376 = **18,62 %** ;
+          - P r : 66 ÷ 376 = **17,55 %**.
+
+          **Vérifie :** 31,38 + 32,45 + 18,62 + 17,55 = 100.
+
+          **L'échiquier.** Une seule colonne suffit, celle du gamète p r. Dans chaque case, écris le génotype, le pourcentage et le phénotype.
+
+          **Le piège :** mettre 25 % partout. Ce serait vrai pour des gènes indépendants. Ici, ils sont liés.
+
+          **L'oubli fréquent :** la phrase de conclusion, « les résultats théoriques sont conformes aux résultats expérimentaux ». Elle vaut 0,25 point.
+      - id: "3"
+        points: 1.25
+        revoir: pilote/meiose
+        stem: |-
+          **3. Déterminez** le phénomène responsable de l'apparition des porcs à pouce normal et à pelage ébouriffé et des porcs à pouce retourné et à pelage non ébouriffé dans la génération F'₂. **Expliquez** ce phénomène par un schéma. **(1.25 pt)**
+        corrige_officiel: |-
+          - La présence dans la génération F'₂ des porcs à pouce normal et à pelage ébouriffé "rough fur" et des porcs à pouce retourné et à pelage non ébouriffé est due au brassage intrachromosomique (crossing-over, enjambement chromosomique) **0.5 pt**
+          - Schéma du crossing-over avec *utilisation **P** et **p** pour le caractère "forme de pouce" et les symboles **R** et **r** pour le caractère "forme de pelage".* **0.75 pt**
+        reasoning: |-
+          **Nommer.** Ces deux sortes de porcs mélangent les caractères des deux parents : ce sont les **recombinés**. Pour des gènes liés, ils viennent du **brassage intrachromosomique**, c'est-à-dire du **crossing-over**.
+
+          **Dessiner.** Le corrigé demande le schéma sans le montrer. En voici un :
+
+          [[figure:2021-r-pc-x3-gametes]]
+
+          1. **Prophase I :** dans la cellule de la femelle F₁, une chromatide de P R et une chromatide de p r se croisent entre les deux gènes et échangent un morceau.
+          2. **Première division :** les deux chromosomes se séparent.
+          3. **Deuxième division :** les chromatides se séparent. On obtient quatre gamètes : PR, **pR**, **Pr**, pr.
+
+          Les gamètes pR et Pr sont nouveaux. Fécondés par p r, ils donnent les porcs [p, R] et [P, r].
+
+          **Le piège :** répondre « brassage **inter**chromosomique ». Celui-là mélange des chromosomes **différents**. Ici, l'échange se fait à l'intérieur d'une même paire : **intra**.
+
+          **L'oubli fréquent :** les lettres sur les chromatides. Sans P, p, R et r, le schéma n'explique rien.
+      - id: "4"
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **4. Etablissez** la carte factorielle. **(0.75 pt)**
+        corrige_officiel: |-
+          Établissement d'une carte factorielle correcte en utilisant une échelle et des symboles convenables. **0.75 pt**
+        reasoning: |-
+          **La distance.** 1 % de recombinés = 1 cM. Il y a 136 recombinés sur 376 :
+
+          136 ÷ 376 × 100 = 36,17, donc **36,17 cM**.
+
+          **Le dessin.** Choisis une échelle simple. Avec 1 cm pour 5 cM : 36,17 ÷ 5 ≈ **7,2 cm**.
+
+          [[figure:2021-r-pc-x3-carte]]
+
+          Trace un trait pour le chromosome, marque les deux gènes à 7,2 cm l'un de l'autre, écris leurs noms et la distance.
+
+          **Le piège :** utiliser 63,83 %. C'est la part des types **parentaux**. La distance se calcule avec les **recombinés**.
+
+          **L'oubli fréquent :** écrire l'échelle. Le corrigé la demande.

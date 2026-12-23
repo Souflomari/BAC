@@ -2417,3 +2417,125 @@ entries:
           **Le piège :** écrire que le malade **fabrique** plus de dimères. Ici, les deux cultures ont reçu la même intensité et partent de la même valeur. La différence est dans la **réparation**.
 
           **L'oubli fréquent :** aller jusqu'aux **symptômes**. La question les demande.
+
+  # 2021 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé (images, sans couche texte) :
+  # docs/sujets/svt/epreuve-2021-rattrapage-filiere-pc.md.
+  - id: bk-2021-r-x2-pc
+    title: "La maladie de Wilson, le cuivre qui reste"
+    source:
+      year: 2021
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 2"
+    bareme_total: 3.5
+    duration_min: 21
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 3 et 4 sur 5
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, pages 2 et 3 sur 3 (même adresse, « corrige »). Barème : 1,5 + 1 + 1 = 3,5.
+    intro: |-
+      Les personnes atteintes de la maladie de Wilson souffrent d'une fatigue, d'un amaigrissement, de troubles digestifs, du jaunissement, et de troubles hépatiques liés à la régulation du stock de cuivre dans l'organisme, cette régulation fait intervenir une protéine dite ATP7B. Pour mettre en évidence l'origine génétique de cette maladie on propose les données suivantes :
+
+      Le document 1 montre le trajet du cuivre en excès dans l'organisme chez une personne saine (figure a) et une personne atteinte de la maladie de Wilson (figure b).
+
+      [[figure:2021-r-pc-x2-document-1a]]
+
+      [[figure:2021-r-pc-x2-document-1b]]
+
+      **Document 1**
+    questions:
+      - id: "1"
+        points: 1.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1. En vous basant sur le** document 1, **comparez** le trajet du cuivre dans la cellule hépatique normale et dans la cellule hépatique d'une personne atteinte de la maladie de Wilson et **déduisez** la cause de la maladie de Wilson . **(1.5 pt)**
+        corrige_officiel: |-
+          **Comparaison des trajets du cuivre dans les deux cellules :**
+
+          - Dans l'hépatocyte d'une personne saine, le cuivre est lié à la protéine ATP7B, ce qui permet son élimination dans la bile. **0. 5 pt**
+          - Dans l'hépatocyte d'une personne atteinte de la maladie de Wilson, le cuivre ne se fixe pas sur la protéine ATP7B, ce qui empêche son élimination par la bile d'où l'accumulation du cuivre dans les cellules hépatiques. **0. 5 pt**
+
+          **Déduction de la cause de la maladie :**
+
+          La maladie est due au dysfonctionnement de la protéine ATP7B ce qui empêche l'élimination du cuivre par la bile et aboutit à une accumulation du cuivre dans les hépatocytes. **0. 5 pt**
+        reasoning: |-
+          Un **hépatocyte** est une cellule du foie, une « cellule hépatique ». Suis les flèches du cuivre dans chaque figure.
+
+          **Le début est le même :** cuivre des aliments → sang → cellule du foie.
+
+          **La suite change :**
+
+          - **Personne saine :** le cuivre se fixe sur la protéine ATP7B → il part vers la bile → il sort. La cellule n'en garde pas trop.
+          - **Personne atteinte :** la protéine ATP7B n'a pas la même forme → le cuivre ne se fixe pas → rien ne sort → il **s'accumule** dans la cellule.
+
+          **La cause, en une phrase :** la protéine **ATP7B ne fonctionne pas**, donc le cuivre en excès n'est pas éliminé.
+
+          **Le piège :** répondre « la cause, c'est trop de cuivre dans les aliments ». Les deux figures montrent la même arrivée de cuivre. C'est la **sortie** qui est bloquée.
+
+          **L'oubli fréquent :** la déduction. Elle vaut 0,5 point à elle seule.
+      - id: "2"
+        points: 1
+        revoir: pilote/expression-genetique
+        stem: |-
+          La synthèse de la protéine ATP7B est contrôlée par le gène ATP7B localisé sur le chromosome 13. Le document 2 montre la séquence nucléotidique d'un fragment du brin non transcrit du gène ATP7B chez une personne saine et une personne atteinte par la maladie de Wilson et le document 3 présente le tableau du code génétique.
+
+          [[figure:2021-r-pc-x2-document-2]]
+
+          **Document 2**
+
+          [[figure:2021-r-pc-x2-document-3]]
+
+          **2. En vous basant** sur les documents 2 et 3, **déterminez** la séquence d'acides aminés de la protéine ATP7B correspondante à la personne saine et à la personne atteinte. **(1 pt)**
+        corrige_officiel: |-
+          **L'ARNm et la séquence d'acides aminés correspondantes à :**
+
+          **- L'allèle normal ATP7B :** **0. 5 pt**
+
+          ARNm : CUG GGC CGG UGG CUG
+
+          Séquence d'acides aminés : Leu - Gly - Arg- Trp- Leu
+
+          **- L'allèle anormal ATP7B :** **0. 5pt**
+
+          ARNm : CUG GGC CUG UGG CUG
+
+          Séquence d'acides aminés Leu - Gly - Leu- Trp- Leu
+        reasoning: |-
+          **Quel brin ?** Le sujet donne le brin **non transcrit**. L'ARNm lui ressemble : recopie-le en remplaçant chaque **T par U**. C'est tout.
+
+          | Triplet | Personne saine | Personne atteinte |
+          |:-:|:-:|:-:|
+          | 776 | CUG → Leu | CUG → Leu |
+          | 777 | GGC → Gly | GGC → Gly |
+          | **778** | **CGG → Arg** | **CUG → Leu** |
+          | 779 | UGG → Trp | UGG → Trp |
+          | 780 | CUG → Leu | CUG → Leu |
+
+          **Lire le tableau, avec CGG :** la 1ʳᵉ lettre, C, choisit la ligne ; la 2ᵉ, G, choisit la colonne ; la 3ᵉ, G, est à droite. On tombe sur **Arg**.
+
+          **Le piège :** prendre le complémentaire (GAC pour CTG). On fait cela seulement quand le sujet donne le brin **transcrit**.
+
+          **L'oubli fréquent :** écrire l'ARNm. C'est l'étape qui montre ta méthode.
+      - id: "3"
+        points: 1
+        revoir: pilote/expression-genetique
+        stem: |-
+          **3. A partir** de ce qui précède, **expliquez** l'origine génétique de la maladie de Wilson. **(1 pt)**
+        corrige_officiel: |-
+          **Explication de l'origine de la maladie de Wilson :** **1 pt**
+
+          Une mutation par substitution du nucléotide G par T au niveau du triplet 778 du brin non-transcrit du gène codant la synthèse de ATP7B (ou substitution de C par A au niveau du brin transcrit) → substitution de l'Arg par Leu au niveau de la position 778 de la séquence des acides aminés de la protéine ATP7B → Protéine ATP7B non fonctionnelle incapable de fixer le cuivre → Accumulation du cuivre dans les tissus et excès de cuivre circulant → apparition de la maladie de Wilson
+        reasoning: |-
+          Raconte la chaîne, du **gène** jusqu'à la **maladie**. Une étape par flèche.
+
+          1. **Le gène :** au triplet 778, CGG devient CTG. La lettre du milieu, **G, est remplacée par T**. C'est une mutation par **substitution**.
+          2. **La protéine :** l'acide aminé 778 change. **Arg** devient **Leu**.
+          3. **Sa forme :** la protéine ATP7B ne peut plus fixer le cuivre. Elle n'est pas fonctionnelle.
+          4. **La cellule :** le cuivre n'est plus éliminé dans la bile. Il s'accumule.
+          5. **La personne :** la maladie de Wilson apparaît.
+
+          **Le piège :** écrire « C remplacé par A » sans dire de quel brin tu parles. C'est vrai sur le brin **transcrit** (GCC → GAC). Sur le brin **non transcrit**, celui du document, c'est G → T. Nomme toujours le brin.
+
+          **L'oubli fréquent :** le numéro du triplet, **778**.

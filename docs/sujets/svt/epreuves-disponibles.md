@@ -42,7 +42,7 @@ Avant 2016 : pas de version française à ces adresses.
 ## Sciences Physiques
 
 Sujet et corrigé téléchargés pour les vingt sessions de 2016 à 2025. Image sans texte : 2021 (tout) et 2025 normale (sujet).
-**2024 normale et 2024 rattrapage : tout, en mode examen** (`filiere: "SVT-PC"`).
+**2021 rattrapage, 2023 rattrapage, 2024 normale et 2024 rattrapage : tout, en mode examen** (`filiere: "SVT-PC"`).
 
 Le site n'enseigne pas encore « Utilisation des matières organiques et inorganiques » (domaine 3 du cadre de cette filière, 25 %) :
 les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
@@ -58,7 +58,7 @@ les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
 | 2022 normale | **lames minces** (exercice 3, document 3) |
 | 2022 rattrapage | carte de l'oued (Meknès) |
 | 2021 normale | **caryotypes** du poulet (exercice 1) ; carte de Taza |
-| 2021 rattrapage | aucun impossible |
+| **2021 rattrapage** | **tout, en mode examen** (filière `SVT-PC`) |
 | 2020 normale | **photos de myofibrilles** (exercice 1, document 1) ; deux choix d'exercices dans la partie I |
 | 2020 rattrapage | exercice 4 ou 5 au choix : le mode examen ne sait pas encore proposer un choix |
 | 2016 à 2019 | fichiers ouverts, documents non regardés |
@@ -88,4 +88,4 @@ les cycles de développement de dix sessions, de 2018 à 2026 (`cycles-de-develo
 
 1. Filière SVT 2016 normale : aucun document impossible ; 2017 rattrapage, 2019 normale et 2020 normale sont faites.
 2. SM-A 2022 rattrapage (cycle de la tulipe à redessiner) ; 2023 et 2024, normale et rattrapage, sont faites.
-3. Sciences Physiques 2021 rattrapage : aucun document impossible ; 2023 rattrapage est faite.
+3. Sciences Physiques 2023 normale (carte et coupe de l'Arize) ; 2021 rattrapage et 2023 rattrapage sont faites.

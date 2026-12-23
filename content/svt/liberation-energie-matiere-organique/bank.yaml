@@ -3581,3 +3581,456 @@ entries:
           - **remplacer** par du verre, du bois, du tissu ou du papier.
 
           **Le piège :** proposer « utiliser des bioplastiques ». L'énoncé demande deux **autres** solutions.
+
+  # 2021 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé (images, sans couche texte) :
+  # docs/sujets/svt/epreuve-2021-rattrapage-filiere-pc.md.
+  # La restitution porte toute sur le chapitre sans leçon : `examen_seul`, et `revoir: sans-lecon/matieres-organiques`.
+  - id: bk-2021-r-x0-pc
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
+    examen_seul: true
+    source:
+      year: 2021
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session de rattrapage, filière Sciences Physiques, code RS 34F, page 1 sur 5
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, page 1 sur 3 (même adresse, « corrige »). Barème : I 1 (0,5 x 2) + II 1 (0,5 x 2) + III 2
+        (0,5 x 4) + IV 1 (0,25 x 4) + V 1 (0,5 x 2) = 6. Le sujet imprime « Première partie ». Le I, le III et le IV sont
+        servis proposition par proposition. Coquilles du corrigé gardées : « ordures ménageres », « Faible cout ».
+    questions:
+      - id: I-1
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **I. Définissez** les notions suivantes : l'eutrophisation – le trou d'ozone **(1 pt)**
+
+          **l'eutrophisation**
+        corrige_officiel: |-
+          **Acceptez toute définition correcte, à titre d'exemple :**
+
+          - Eutrophisation : phénomène lié à la prolifération excessive des algues à la surface des eaux suite à leur enrichissement en substances minérales et organiques. **0.5 pt**
+        reasoning: |-
+          Une bonne définition dit **ce qui se passe**, **où**, et **pourquoi**.
+
+          - **Ce qui se passe :** les algues se multiplient beaucoup trop.
+          - **Où :** à la surface d'un lac, d'un barrage, d'une eau calme.
+          - **Pourquoi :** l'eau a reçu trop de nitrates et de phosphates (engrais, eaux usées).
+
+          **L'oubli fréquent :** la cause. « Il y a trop d'algues » ne suffit pas. Écris « **suite à l'enrichissement** de l'eau en substances minérales et organiques ».
+      - id: I-2
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **le trou d'ozone**
+        corrige_officiel: |-
+          - le trou d'ozone : exprime un amincissement de la couche d'ozone résultant de la pollution de l'air. **0.5 pt**
+        reasoning: |-
+          La couche d'ozone est haut dans l'atmosphère, dans la **stratosphère**. Elle arrête une grande partie des rayons ultraviolets du Soleil.
+
+          Certains gaz fabriqués par l'homme, surtout les **CFC**, détruisent l'ozone. La couche devient plus **mince**. C'est ce qu'on appelle le « trou ».
+
+          **Le piège :** le mot « trou ». Ce n'est pas un vrai trou, sans rien dedans : c'est un **amincissement**. Emploie ce mot.
+      - id: II
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **II. Citez** deux techniques permettant la valorisation des ordures ménagères en précisant leur intérêt économique : **(1 pt)**
+        corrige_officiel: |-
+          **Deux techniques pour valoriser les ordures ménageres et leur intérêt économique parmi ce qui suit :** deux parmi les techniques suivantes **(2x0.5 pt)**
+
+          - Compostage : l'obtention d'un complexe semblable à l'humus utilisable en agriculture.
+          - Production du biogaz : obtention d'une quantité importante du méthane utilisé dans la production d'énergie.
+          - Incinération : production d'énergie.
+          - Recyclage : utilisation des déchets (le papier, le plastique et le verre) comme matière première pour fabriquer d'autres matériaux.
+        reasoning: |-
+          « Valoriser » un déchet, c'est en tirer quelque chose d'**utile**. Donne donc deux couples : une technique → ce qu'on y gagne.
+
+          - **Compostage** → un engrais naturel pour les champs.
+          - **Production de biogaz** → du méthane, qu'on brûle pour avoir de l'énergie.
+          - **Incinération** → de la chaleur, donc de l'énergie.
+          - **Recyclage** → de la matière première pour refaire du papier, du verre, du plastique.
+
+          Choisis les deux que tu expliques le mieux. Deux suffisent.
+
+          **L'oubli fréquent :** l'intérêt économique. Écrire « compostage, recyclage » sans rien d'autre ne répond qu'à la moitié de la question.
+      - id: III-1
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **III.** Pour chaque item numéroté de 1 à 4, une seule proposition est correcte. **Recopiez** les couples suivants : (1 ; …) ; (2 ; …) ; (3 ; …) ; (4 ; …), et **écrivez** pour chaque couple la lettre correspondant à la proposition correcte. **(2 pts)**
+
+          **1- La lutte biologique :**
+
+          a. se base sur l'utilisation des pesticides chimiques ;
+
+          b. se base sur l'introduction des organismes capable de réduire le nombre des insectes nuisibles ;
+
+          c. entraîne la pollution des milieux naturels ;
+
+          d. entraîne l'éradication totale des insectes nuisibles.
+        corrige_officiel: |-
+          (1 ; b) **(0.5)**
+        reasoning: |-
+          « **Biologique** » : on se sert d'êtres **vivants**. On introduit un ennemi naturel de l'insecte. Par exemple, la coccinelle mange les pucerons.
+
+          Réponse **b**.
+
+          **Pour écarter les autres :**
+
+          - a et c : les pesticides chimiques polluent. La lutte biologique sert justement à s'en passer.
+          - d : l'ennemi naturel **réduit** le nombre d'insectes. Il ne les élimine pas tous. Le mot « totale » doit t'alerter.
+      - id: III-2
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **2- L'enrichissement des eaux d'un lac en matière minérale provoque directement une :**
+
+          a. diminution de la demande biologique en oxygène ;
+
+          b. augmentation du taux d'oxygène dissous dans l'eau ;
+
+          c. prolifération des algues vertes ;
+
+          d. prolifération des champignons microscopiques.
+        corrige_officiel: |-
+          (2 ; c) **(0.5)**
+        reasoning: |-
+          Le mot important est « **directement** » : cherche la **première** conséquence.
+
+          Les algues vertes sont des végétaux. Elles se nourrissent de matière **minérale**. Plus il y en a, plus elles se multiplient. Réponse **c**.
+
+          **La suite vient après :** les algues meurent, des bactéries les décomposent et consomment le dioxygène. L'oxygène dissous **baisse** donc, et la demande biologique en oxygène **augmente**. C'est le contraire de a et de b.
+
+          Les champignons, eux, se nourrissent de matière **organique**, pas de matière minérale : d est faux.
+      - id: III-3
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3- Un élément radioactif est caractérisé par une :**
+
+          a. demi-vie qui correspond au temps au bout duquel cet isotope est désintégré complétement ;
+
+          b. demi-vie utilisée pour la datation absolue des fossiles ;
+
+          c. désintégration progressive qui aboutit à une augmentation du nombre de ses nucléides ;
+
+          d. désintégration des nucléides stables en dégageant une énergie utilisable.
+        corrige_officiel: |-
+          (3 ; b) **(0.5)**
+        reasoning: |-
+          La **demi-vie** est le temps au bout duquel la **moitié** des noyaux s'est désintégrée. Elle ne change jamais pour un élément donné. Elle sert donc d'horloge : on peut calculer un âge. Réponse **b**.
+
+          **Pour écarter les autres :**
+
+          - a : au bout d'une demi-vie, il reste la **moitié**. Rien n'est « complètement » désintégré.
+          - c : quand des noyaux se désintègrent, leur nombre **diminue**.
+          - d : ce sont les noyaux **instables** qui se désintègrent. Un noyau stable ne bouge pas.
+      - id: III-4
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **4 – L'ozone troposphérique :**
+
+          a. forme une couche qui protège la Terre des rayons ultra-violets ;
+
+          b. provient de la dégradation de la couche d'ozone stratosphérique ;
+
+          c. est un gaz à effet de serre résultant de la pollution de l'air ;
+
+          d. forme une couche dont l'épaisseur diminue sous l'effet de la pollution de l'air.
+        corrige_officiel: |-
+          (4 ; c) **(0.5)**
+        reasoning: |-
+          L'ozone est le même gaz partout, mais il y en a à **deux endroits**.
+
+          | Ozone | Où ? | Son rôle |
+          |---|---|---|
+          | stratosphérique | en haut | nous protège des UV |
+          | troposphérique | en bas, dans l'air qu'on respire | polluant, gaz à effet de serre |
+
+          La question parle de celui du **bas**. Il se forme quand la lumière du Soleil agit sur les gaz des voitures et des usines. Réponse **c**.
+
+          **Le piège :** les réponses a et d. Elles parlent de la **couche** d'ozone, donc de celui du haut.
+      - id: IV-1
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **IV. Recopiez** le numéro de chaque suggestion, et **répondez** par « **vrai** » ou « **faux** » : **(1pt)**
+
+          **1-** L'utilisation des combustibles fossiles est considérée comme la source principale de la pollution de l'atmosphère par les oxydes d'azote.
+        corrige_officiel: |-
+          1 → vrai **(0.25pt)**
+        reasoning: |-
+          Les combustibles fossiles sont le pétrole, le charbon et le gaz naturel. On les brûle dans les moteurs et les centrales.
+
+          La flamme est très chaude. À cette température, le diazote et le dioxygène de l'air réagissent ensemble et donnent des **oxydes d'azote**.
+
+          La phrase est **vraie**.
+      - id: IV-2
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **2-** Le méthane est un gaz à effet de serre qui provient de l'utilisation des produits chimiques dans le domaine agricole.
+        corrige_officiel: |-
+          2 → faux **(0.25pt)**
+        reasoning: |-
+          Le début est juste : le méthane (CH₄) est bien un gaz à effet de serre. Vérifie la **deuxième** partie.
+
+          Le méthane vient de la **fermentation** de la matière organique sans dioxygène : dans les décharges, les rizières, l'estomac des vaches. Il ne vient pas des produits chimiques agricoles.
+
+          La phrase est **fausse**.
+
+          **Pour t'en souvenir :** les engrais azotés dégagent un autre gaz, le protoxyde d'azote (N₂O).
+      - id: IV-3
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3-** La pollution marine par les hydrocarbures provoque une baisse de la production des algues unicellulaires.
+        corrige_officiel: |-
+          3 → vrai **(0.25pt)**
+        reasoning: |-
+          Le pétrole flotte. Il forme un film à la surface de la mer. Ce film gêne le passage de la **lumière** et des gaz.
+
+          Moins de lumière → moins de photosynthèse → moins d'algues.
+
+          La phrase est **vraie**.
+      - id: IV-4
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **4-** La détermination de la qualité des milieux aquatiques se base sur l'indice biotique.
+        corrige_officiel: |-
+          4 → vrai **(0.25pt)**
+        reasoning: |-
+          « Biotique » vient de *bio*, la vie. Pour calculer l'**indice biotique**, on regarde quels petits animaux vivent au fond d'un cours d'eau.
+
+          Certains ne supportent pas la pollution. S'ils sont là, l'eau est bonne. S'ils ont disparu, elle est polluée.
+
+          La phrase est **vraie**.
+      - id: V
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **V. Citez** les avantages et les dangers de l'utilisation des matières radioactives dans la production de l'énergie nucléaire. **(1 pt)**
+        corrige_officiel: |-
+          **Les avantages de l'utilisation des matières radioactives :** deux avantages tels que **0.5 pt**
+
+          - Faible cout de production
+          - pas de libération des gaz à effet de serre
+
+          **Les dangers de l'utilisation des matières radioactives :** deux dangers tels que **0.5 pt**
+
+          - Pollution nucléaire résultant des explosions
+          - Pollution thermique de l'environnement des réacteurs nucléaires
+          - difficulté de se débarrasser des déchets nucléaires
+        reasoning: |-
+          La question a deux moitiés, à 0,5 point chacune. Fais deux listes, avec **deux idées** dans chaque.
+
+          **Les avantages :**
+
+          - une fois la centrale construite, l'électricité coûte **peu cher** à produire ;
+          - le réacteur ne rejette **pas de CO₂**.
+
+          **Les dangers :**
+
+          - un **accident** peut répandre des matières radioactives, comme à Tchernobyl en 1986 ;
+          - les **déchets** restent radioactifs très longtemps, et on ne sait pas les détruire ;
+          - l'eau qui refroidit le réacteur est rejetée **chaude** dans le fleuve ou la mer.
+
+          **L'oubli fréquent :** ne donner qu'une idée par liste. Le corrigé en attend deux.
+
+  - id: bk-2021-r-x1-pc
+    title: "Le cyanure, du muscle au complexe IV"
+    source:
+      year: 2021
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 1"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 2 et 3 sur 5
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, pages 1 et 2 sur 3 (même adresse, « corrige »). Barème : 1 + 0,75 + 1,5 + 0,5 + 1,25 + 1 = 6.
+        Le sujet est une image : courbes et barres relevées sur l'image agrandie. Tournures gardées : « on applique » sans
+        majuscule, « En temps T » ; dans le corrigé, « il continu à déminuer ».
+    intro: |-
+      Les amandes contenues dans les noyaux de certains fruits renferment une toxine naturelle appelée glycoside cyanogène. Les abricots, les cerises, les pêches, les prunes sont tous des fruits à noyaux. La chair du fruit en soi n'est pas toxique. Toutefois, lorsque on mâche les amandes contenues dans le noyau de ces fruits, le glycoside cyanogène se transforme en acide cyanhydrique (cyanure) toxique pour l'Homme. Pour mettre en évidence l'action du cyanure sur la respiration et sur l'activité musculaire on présente les données suivantes :
+    questions:
+      - id: "1-a"
+        points: 1
+        revoir: pilote/muscle
+        stem: |-
+          on applique une série de stimuli successifs et efficaces de même intensité sur un muscle isolé de la cuisse d'une souris, durant une demi-seconde, en absence et en présence du cyanure en faible quantité. Le document 1 présente les myogrammes obtenus.
+
+          [[figure:2021-r-pc-x1-document-1]]
+
+          **Document 1**
+
+          **1. En vous basant** sur le document 1 :
+
+          **a- Comparez** l'activité musculaire enregistrée en absence et en présence du cyanure. **(1 pt)**
+        corrige_officiel: |-
+          En présence et en absence du cyanure on obtient un tétanos parfait. **0.5pt**
+
+          L'amplitude du tétanos obtenu en présence du cyanure est inférieure à celle obtenue en absence du cyanure. **0.5 pt**
+        reasoning: |-
+          « Comparer » demande une **ressemblance** et une **différence**.
+
+          **La ressemblance.** Les deux courbes montent, puis restent en **plateau lisse** tant que durent les stimulations. Les secousses ont complètement fusionné. C'est un **tétanos parfait**, avec et sans cyanure.
+
+          **La différence.** Lis la hauteur des deux plateaux :
+
+          - sans cyanure (trait plein) : environ **58 UA** ;
+          - avec cyanure (tirets) : environ **42 UA**.
+
+          Le muscle se contracte donc **moins fort** en présence du cyanure.
+
+          **L'oubli fréquent :** nommer le « tétanos parfait ». Décrire la courbe sans ce mot fait perdre la moitié des points.
+      - id: "1-b"
+        points: 0.75
+        stem: |-
+          **b- Proposez** une hypothèse pour expliquer l'effet du cyanure sur l'activité musculaire. **(0.75 pt)**
+        corrige_officiel: |-
+          **Accepter toute hypothèse logique en relation avec les données proposées telles que :** **0.75 pt**
+
+          - Le cyanure exerce une action inhibitrice sur les voies de production d'énergie au niveau du muscle (respiration et fermentation lactique).
+          - La fixation du cyanure sur la myosine empêche la formation du complexe actomyosine.
+        reasoning: |-
+          Une hypothèse est une explication **possible**, qu'on pourra tester. Pars de ce que tu sais.
+
+          - Ce qu'on observe : la contraction est plus faible.
+          - Ce que je sais : pour se contracter, le muscle a besoin d'**ATP**.
+          - Donc, peut-être : le muscle manque d'ATP.
+
+          **Ce qu'on écrit :** « Le cyanure **empêcherait la production d'ATP** par la respiration, dans les cellules musculaires. »
+
+          L'introduction te met sur la voie : elle parle de l'action du cyanure « sur la respiration ».
+
+          **La méthode :** écris au conditionnel. Une hypothèse n'est pas encore prouvée. Celle du blocage de la myosine est aussi acceptée, mais la suite de l'exercice la rejettera.
+      - id: "2-a"
+        points: 1.5
+        stem: |-
+          Pour montrer l'effet du cyanure sur la contraction musculaire, on propose les données expérimentales présentées dans le document 2 :
+
+          On met une suspension de mitochondries dans deux milieux 1 et 2 riches en dioxygène et contenant une quantité suffisante d'acide pyruvique, de Pi et d'ADP. En temps T on ajoute le cyanure dans le milieu 2 seulement. Les figures (a) et (b) présentent l'évolution du taux de dioxygène et de la concentration de l'ATP dans les deux milieux.
+
+          Pi : phosphate inorganique
+
+          [[figure:2021-r-pc-x1-document-2a]]
+
+          [[figure:2021-r-pc-x1-document-2b]]
+
+          **Document 2**
+
+          **2.** En **exploitant** le document 2 :
+
+          **a. Décrivez** l'évolution de la concentration du dioxygène et d'ATP dans les deux milieux. **(1.5 pt)**
+        corrige_officiel: |-
+          **Concernant le taux de dioxygène :**
+
+          Avant le temps T, le taux de dioxygène diminue dans les deux milieux en passant de 48% à 18%. **0.25 pt**
+
+          A partir du temps T le taux de dioxygène reste stable aux alentours de 20% dans le milieu 2 (présence du cyanure) alors qu'il continu à déminuer dans le milieu 1 (absence du cyanure). **0.5 pt**
+
+          **Concernant l'ATP :**
+
+          Avant le temps T, on constate une augmentation de la concentration d'ATP dans les deux milieux pour atteindre 100UA. **0.25 pt**
+
+          A partir du temps T, la concentration de l'ATP dans le milieu 2 (présence du cyanure) se stabilise alors qu'elle continue son augmentation dans le milieu 1 (en absence du cyanure). **0.5 pt**
+        reasoning: |-
+          Coupe chaque graphique en deux au temps **T**. C'est là qu'on ajoute le cyanure, et seulement dans le milieu 2.
+
+          **Le dioxygène (figure a).**
+
+          - **Avant T :** les deux courbes descendent ensemble, d'environ 48 % à environ 18 %.
+          - **Après T :** dans le milieu 1, il continue de baisser, jusqu'à environ 9 %. Dans le milieu 2, il reste stable, vers 20 %.
+
+          **L'ATP (figure b).**
+
+          - **Avant T :** les deux droites montent ensemble, d'environ 40 à 100 UA.
+          - **Après T :** dans le milieu 1, il continue d'augmenter. Dans le milieu 2, il reste à 100 UA.
+
+          **À quoi sert le milieu 1 ?** C'est le **témoin** : il montre ce qui se passe sans cyanure.
+
+          **L'oubli fréquent :** la partie avant T. Elle vaut 0,25 point sur chaque figure.
+      - id: "2-b"
+        points: 0.5
+        stem: |-
+          **b. Déduisez** l'action du cyanure au niveau de la mitochondrie. **(0.5 pt)**
+        corrige_officiel: |-
+          Le cyanure bloque la consommation de l'oxygène et la production d'ATP au niveau des mitochondries. **0.5 pt**
+        reasoning: |-
+          Traduis chaque courbe du milieu 2 après T.
+
+          - Le dioxygène ne baisse plus → les mitochondries **ne le consomment plus**.
+          - L'ATP n'augmente plus → les mitochondries **n'en fabriquent plus**.
+
+          **Ce qu'on écrit :** le cyanure **bloque** la consommation de dioxygène **et** la production d'ATP. Il arrête la respiration.
+
+          **Le piège :** écrire « le cyanure détruit l'ATP ». L'ATP ne baisse pas : il reste à 100 UA. C'est sa **production** qui s'arrête.
+      - id: "3"
+        points: 1.25
+        stem: |-
+          Dans le but de déterminer le site d'action du cyanure au niveau de la mitochondrie, on ajoute une faible quantité de cyanure radioactif à une suspension de mitochondrie, et on suit la répartition de la radioactivité au niveau des complexes de la chaîne respiratoire. Le document 3 présente les résultats obtenus (figure a) et un schéma de la chaîne respiratoire (figure b).
+
+          [[figure:2021-r-pc-x1-document-3a]]
+
+          [[figure:2021-r-pc-x1-document-3b]]
+
+          **Document 3**
+
+          **3.** En **exploitant** le document 3, **déterminez** le site et le mode d'action du cyanure sur l'activité mitochondriale. **(1.25 pt)**
+        corrige_officiel: |-
+          L'intensité de la radioactivité est élevée au niveau du complexe IV et faible au niveau des autres complexes de la chaîne respiratoire. **0.5 pt**
+
+          Le cyanure se fixe sur le complexe IV et inhibe son activité ce qui provoque l'arrêt du flux d'électrons et de protons à travers la chaîne respiratoire et l'arrêt de l'oxydation des transporteurs d'hydrogène, ce qui empêche la formation du gradient de H⁺, d'où le blocage de la réduction du dioxygène et de la production d'ATP. **0.75 pt**
+        reasoning: |-
+          La question demande deux choses : le **site** (où ?) et le **mode d'action** (comment ?).
+
+          **Le site, avec la figure a.** Le cyanure est radioactif : là où il y a de la radioactivité, il y a du cyanure. Elle est d'environ **47 UA** sur CIV, et d'environ 2 UA sur CI, CII et CIII. Le cyanure se fixe donc sur le **complexe IV**.
+
+          **Le mode d'action, avec la figure b.** Suis les électrons : CI ou CII → CoQ → CIII → Cyt c → **CIV** → O₂. CIV est la **dernière** étape. Si elle est bouchée, tout s'arrête derrière elle, comme des voitures derrière un barrage :
+
+          1. les électrons ne vont plus jusqu'au dioxygène : O₂ n'est plus réduit en H₂O ;
+          2. les transporteurs NADH,H⁺ et FADH₂ ne peuvent plus donner leurs électrons ;
+          3. les complexes ne pompent plus de H⁺ : le **gradient de H⁺** ne se forme plus ;
+          4. les H⁺ ne redescendent plus par la grosse protéine de droite, l'ATP synthase : plus d'**ATP**.
+
+          **L'oubli fréquent :** passer directement de « CIV est bloqué » à « plus d'ATP ». Le chaînon au milieu, c'est le **gradient de H⁺**.
+      - id: "4"
+        points: 1
+        stem: |-
+          **4. En vous basant** sur ce qui précède, **vérifiez** l'hypothèse proposée en réponse à la question (1.b), **justifiez** votre réponse. **(1 pt)**
+        corrige_officiel: |-
+          **Vérification de l'hypothèse proposée en justifiant la réponse :**
+
+          L'hypothèse est acceptée (ou rejetée) **0.25 pt**
+
+          Le cyanure se fixe sur le complexe IV et bloque le fonctionnement de la chaîne respiratoire ce qui pousse les cellules musculaires à produire l'ATP par des voies d'anaérobie de faible rendement énergétique d'où l'obtention des contractions de faible amplitude en présence du cyanure. **0.75 pt**
+        reasoning: |-
+          Reprends **ton** hypothèse, et dis si l'expérience la confirme.
+
+          **Si tu as écrit** « le cyanure empêche la production d'ATP par la respiration » : elle est **acceptée**.
+
+          **Si tu as écrit** « le cyanure bloque la myosine » : elle est **rejetée**. Le cyanure agit sur la mitochondrie, au niveau de CIV. Tu as quand même tous les points si tu le justifies.
+
+          **La justification, étape par étape :**
+
+          1. le cyanure se fixe sur CIV et arrête la chaîne respiratoire ;
+          2. la respiration ne produit plus d'ATP ;
+          3. le muscle utilise les voies **anaérobies**, comme la fermentation lactique ;
+          4. ces voies donnent **peu d'ATP** pour chaque glucose ;
+          5. moins d'ATP → une contraction de plus **faible amplitude**.
+
+          **Pourquoi le muscle se contracte-t-il encore ?** Regarde le document 1 : le plateau est plus bas, mais pas nul. L'ATP des voies anaérobies le permet. La fermentation n'a pas besoin de la mitochondrie, donc le cyanure ne la bloque pas.
