@@ -24,7 +24,7 @@ export const AUTREMENT = {
   "pente-hauteur": "Commence sur ln, au point miroir : la hauteur y est devenue l’abscisse. La pente de ln est l’inverse de l’abscisse : écris cette fraction. Puis reviens par le miroir, qui la retourne : le haut passe en bas, le bas passe en haut. Que lis-tu ?",
   "derivee": "Fais deux gestes, dans l’ordre. D’abord, la pente de ln en un nombre, c’est 1 divisé par ce nombre ; ici ce nombre est eˣ. Écris cette fraction. Ensuite, le miroir la retourne : le haut passe en bas, le bas passe en haut. Que lis-tu ?",
   "eu": "Pense à deux roues qui s’entraînent : si l’exposant avance 3 fois plus vite que x, la fonction change 3 fois plus vite aussi. La puissance de e reste la même. Où mets-tu ce 3 ?",
-  "h0": "Prends un x très petit, par exemple x = 0,1. Mets-le dans la fraction et calcule. Recommence avec x = 0,01. Écris les deux résultats l’un sous l’autre. De quel nombre entier s’approchent-ils ?",
+  "h0": "Prends un x très petit, par exemple x = 0,2. Mets-le dans la fraction et calcule. Recommence avec x = 0,02. Écris les deux résultats l’un sous l’autre. De quel nombre entier s’approchent-ils ?",
   "v-derivee": "Écris deux lignes. Ligne 1 : la dérivée de (x − 2), multipliée par eˣ. Ligne 2 : (x − 2), multiplié par la dérivée de eˣ. Additionne les deux lignes, puis mets eˣ en facteur.",
   "preuve-tangente": "Fais un tableau avec trois nombres : x = −1, x = 0, x = 1. Calcule eˣ − 1 pour chacun. Quel signe trouves-tu avant 0, et après 0 ?",
   "retour-plafond": "Prends n = 2. À gauche : (1 + 1/2)². À droite, on doit aussi élever au carré : (e<sup>1/2</sup>)². Deux moitiés d’exposant font combien ? Refais le même geste avec n.",
