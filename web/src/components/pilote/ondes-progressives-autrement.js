@@ -1,6 +1,6 @@
 /* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
 export const AUTREMENT = {
-  "sav-test": "Suis un seul point : le sommet de la bosse noire. Repère à quelle date t il se produit. Pour g, il faut que t − 2 vaille cette date-là. À quelle date t le sommet de g a-t-il donc lieu ?",
+  "sav-test": "Suis un seul point : le sommet de la bosse dessinée. Repère à quelle date t il se produit. Pour g, il faut que t − 2 vaille cette date-là. À quelle date t le sommet de g a-t-il donc lieu ?",
   "ce-qui-voyage": "Tiens le bout d’une longue corde ; un ami tient l’autre bout. Tu donnes une secousse : un instant après, sa main est secouée. La corde est-elle partie vers lui ? Et ce qui a secoué sa main, qui l’a donné ?",
   "son": "Pense à une file de voitures à l’arrêt. La dernière pousse celle de devant, qui pousse la suivante, jusqu’au bout. Chaque voiture bouge un peu, dans le sens de la file ou en travers ? L’air fait pareil quand le son passe.",
   "celerite": "Fais comme pour une voiture entre deux bornes. Tu lis la distance entre la borne 1 et la borne 2, et le temps pour aller de l’une à l’autre. Ici, les deux bornes sont les deux photos : de combien la bosse avance-t-elle entre elles ?",

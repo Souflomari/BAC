@@ -57,7 +57,7 @@ scene("courbe", {
     this.cl = E("g", { "clip-path": "url(#rcclip-courbe)" }, T0);
     this.cvBase = E("path", { class: "k-dim nofill", "stroke-width": 2.5, "stroke-dasharray": "8 8" }, this.cl);
     this.cvUR = E("path", { class: "k-a nofill", "stroke-width": 3.5, pathLength: 1000, "stroke-dasharray": "1000 1000" }, this.cl);
-    this.cvG = E("path", { class: "k-a nofill", "stroke-width": 9 }, this.cl);          // la courbe de R × 2 et C ÷ 2 : un halo sous la courbe noire, qui se superpose
+    this.cvG = E("path", { class: "k-a nofill", "stroke-width": 9 }, this.cl);          // la courbe de R × 2 et C ÷ 2 : un halo sous la courbe à l'encre, qui se superpose
     this.cv = E("path", { class: "k-ink nofill", "stroke-width": 4, pathLength: 1000, "stroke-dasharray": "1000 1000" }, this.cl);
     this.eL = line(T0, "k-dim", 2.5, { "stroke-dasharray": "8 8" });
     this.eT = lab(T0, 0, 0, "", "rc-l s-ink", "start", 26);

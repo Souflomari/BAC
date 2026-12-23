@@ -1465,7 +1465,7 @@ entries:
 
           | Figure | Ce qu'on voit | Formule |
           |---|---|---|
-          | a | 6 chromosomes, en 3 paires : un gris face à un noir | **2n = 6** |
+          | a | 6 chromosomes, en 3 paires : les deux d'une paire sont face à face | **2n = 6** |
           | b | 3 chromosomes de tailles différentes, chacun seul | **n = 3** |
           | c | 3 chromosomes, chacun seul | **n = 3** |
 

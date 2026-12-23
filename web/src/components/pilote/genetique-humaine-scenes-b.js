@@ -61,9 +61,13 @@ export function scenesB(ctx, O, GR) {
       this.hlR.style.transition = trans("opacity .3s ease");
       this.srcT = fx(g, 500, 548, "", "t-lab s-dim", "middle", 20);
       this.orig = E("g", {}, g);
-      ln(this.orig, "k-ink", 6, { x1: 250, y1: 548, x2: 280, y2: 548 }); fx(this.orig, 292, 555, "noir : reçu de la mère", "t-lab s-ink", "start", 20);
-      ln(this.orig, "k-a", 6, { x1: 560, y1: 548, x2: 590, y2: 548 }); fx(this.orig, 602, 555, "rouge : reçu du père", "t-lab s-ink", "start", 20);
-      this.trlT = fx(g, 500, 548, `rouge : venu du ${PAIRE_TRL[0] + 1} · noir : venu du ${PAIRE_TRL[1] + 1} · gris : les autres`, "t-lab s-ink", "middle", 20);
+      ln(this.orig, "k-ink", 6, { x1: 250, y1: 548, x2: 280, y2: 548 }); fx(this.orig, 292, 555, "reçu de la mère", "t-lab s-ink", "start", 20);
+      ln(this.orig, "k-a", 6, { x1: 560, y1: 548, x2: 590, y2: 548 }); fx(this.orig, 602, 555, "reçu du père", "t-lab s-ink", "start", 20);
+      // un trait devant chaque mot, pas un nom de couleur : l'encre est noire en clair et blanche en sombre
+      this.trlT = E("g", {}, g);
+      [[210, "k-a", `venu du ${PAIRE_TRL[0] + 1}`], [430, "k-ink", `venu du ${PAIRE_TRL[1] + 1}`], [650, "k-dim", "les autres"]].forEach(([x, k, t]) => {
+        ln(this.trlT, k, 6, { x1: x, y1: 548, x2: x + 30, y2: 548 }); fx(this.trlT, x + 42, 555, t, "t-lab s-ink", "start", 20);
+      });
       this.cntT = fx(g, 500, 596, "", "t-big2 s-ink", "middle", 30);
       this.nomT = fx(g, 500, 636, "", "t-big2 s-a", "middle", 30);
       this._cle = null;

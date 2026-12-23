@@ -1185,7 +1185,7 @@ entries:
 
           **Le contrôle qui rassure.** $F/f = 20 \geq 10$ : la porteuse oscille bien plus vite que le signal modulant (première condition du chapitre 4, $f_p \gg f_{signal}$) — cohérent avec le fait que l'enveloppe se dessine nettement sur la figure 5.
 
-          **Le piège de cette question.** Lire une division comme DEUX intervalles du quadrillage au lieu d'UN — une erreur facile puisque le quadrillage alterne des lignes noires et bleues, et qu'on pourrait croire que seul un changement de couleur marque une vraie division. L'annotation `1div` tranche explicitement : elle va d'une ligne noire à la ligne bleue suivante, donc un seul intervalle. Se tromper sur ce point double ou divise par deux les deux fréquences trouvées, sans qu'aucun signal n'alerte automatiquement — $f=500$ Hz et $F=10$ kHz resteraient, eux aussi, des valeurs plausibles pour un signal modulant audible et une porteuse radio.
+          **Le piège de cette question.** Lire une division comme DEUX intervalles du quadrillage au lieu d'UN. La double flèche `1div` tranche : elle va d'une ligne à la ligne suivante, donc un seul intervalle. Se tromper sur ce point double ou divise par deux les deux fréquences trouvées, sans qu'aucun signal n'alerte automatiquement — $f=500$ Hz et $F=10$ kHz resteraient, eux aussi, des valeurs plausibles pour un signal modulant audible et une porteuse radio.
         steps:
           - math: 'T_m = 8{,}0\ \text{div}\times0{,}5\ \text{ms/div} = 4{,}0\ \text{ms}'
             note: "Période du signal modulant (l'enveloppe), lue en divisions selon l'annotation 1div puis convertie."

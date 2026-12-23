@@ -116,7 +116,11 @@ function figureEcran({ nT, tau, meneuse, sens }) {
   };
   g += voie(1, encre) + voie(2, accent);
   g += texte(L + 10 * dx, T + H + 22, `${String(sens).replace(".", ",")} ms/div`, "end", encre, 18);
-  g += `<text x="${L}" y="${T + H + 22}" font-size="18" fill="${encre}">${tspanIndice("Y", "1")} en noir, ${tspanIndice("Y", "2")} en rouge</text>`;
+  // un trait par voie, pas un nom de couleur : l'encre est noire en clair et blanche en sombre
+  [[L, "1", encre], [L + 100, "2", accent]].forEach(([x, k, c]) => {
+    g += trait(x, T + H + 16, x + 34, T + H + 16, c, 3, 1);
+    g += `<text x="${x + 42}" y="${T + H + 22}" font-size="18" fill="${encre}">${tspanIndice("Y", k)}</text>`;
+  });
   return `<svg viewBox="0 0 ${W} ${T + H + 34}" role="img" aria-label="Un écran d’oscilloscope à deux voies, dix divisions en abscisse">${g}</svg>`;
 }
 
@@ -169,7 +173,7 @@ export const EXERCICES = [
       const pP = (v) => (deg ? (v * 180) / Math.PI : v);
       const yEnonce = (Tcons * 1e3).toFixed(2).replace(".", "{,}");
       return {
-        enonce: `<p>Un GBF alimente un circuit RLC série. Sur l’écran d’un oscilloscope, la voie $Y_1$ (en noir) donne la tension $u(t)$ du GBF ; la voie $Y_2$ (en rouge) donne la tension $u_R(t) = R\\,i(t)$, image de l’intensité. La sensibilité horizontale est de $${nb(sens)}\\ \\text{ms}$ par division. On donne aussi la constante de temps $L/(R + r) = ${yEnonce}\\ \\text{ms}$.</p>`,
+        enonce: `<p>Un GBF alimente un circuit RLC série. Sur l’écran d’un oscilloscope, la voie $Y_1$ donne la tension $u(t)$ du GBF ; la voie $Y_2$ donne la tension $u_R(t) = R\\,i(t)$, image de l’intensité. La sensibilité horizontale est de $${nb(sens)}\\ \\text{ms}$ par division. On donne aussi la constante de temps $L/(R + r) = ${yEnonce}\\ \\text{ms}$.</p>`,
         figure: figureEcran({ nT, tau, meneuse, sens }),
         questions: [
           nombre(`Détermine la fréquence $N$ du GBF, en ${uN}.`, N / fN, TOL, uN, "Mesure la période $T$ entre deux maxima voisins d’une même voie, en divisions, puis convertis en millisecondes.",

@@ -133,7 +133,7 @@ return monterLecon(root, (ctx) => {
   const STEPS = [
     /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
     { cle: "sav-test", beat: 0, scene: "courbe", set: CB({ jeu: "transl", tit: "Une courbe et sa translatée", sub: "", tr: 0 }), sujet: "le graphe de f(t − 2) est celui de f décalé vers la droite",
-      text: ["Réponds juste du premier coup : tu passes directement à l’énigme.", `La bosse noire est la courbe de *f*. On trace <span class="nw">*g*(*t*) = *f*(*t* − ${svA})</span>.`],
+      text: ["Réponds juste du premier coup : tu passes directement à l’énigme.", `La bosse dessinée est la courbe de *f*. On trace <span class="nw">*g*(*t*) = *f*(*t* − ${svA})</span>.`],
       verifie: {
         label: ix(`Le graphe de *g* est celui de *f* décalé de ${svA}…`),
         ...VF([

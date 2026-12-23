@@ -756,7 +756,7 @@ export const EXERCICES = [
       ]);
       const tolE = { abs: 0.01 };
       return {
-        enonce: `<p>Cet extrait du diagramme $(N, Z)$ de Segrè ($N$ en abscisse, $Z$ en ordonnée) situe le noyau ${$n(nucP.A, nucP.Z, nucP.X)} (${nucP.nom} ${nucP.A}, soit $N = ${N0}$ et $Z = ${nucP.Z}$) par rapport à la vallée de stabilité${nucP.ty === "al" ? "" : " (le carré noir repère un isotope stable du même élément)"}.</p>`,
+        enonce: `<p>Cet extrait du diagramme $(N, Z)$ de Segrè ($N$ en abscisse, $Z$ en ordonnée) situe le noyau ${$n(nucP.A, nucP.Z, nucP.X)} (${nucP.nom} ${nucP.A}, soit $N = ${N0}$ et $Z = ${nucP.Z}$) par rapport à la vallée de stabilité${nucP.ty === "al" ? "" : " (le petit carré repère un isotope stable du même élément)"}.</p>`,
         figure,
         questions: [
           { type: "qcm", q: "D’après sa position sur le diagramme, quel type de radioactivité subit ce noyau ?", options: qType },
