@@ -119,6 +119,8 @@ demande après deux erreurs, et à la place de l'indice quand l'élève se tromp
 - Un autre chemin, pas la même phrase en plus long : un objet qu'on compte, un cas plus petit, un geste à faire, un pas de moins.
 - Deux à quatre phrases courtes, des mots de tous les jours, une seule image. Elle finit sur ce que l'élève doit faire ou chercher.
 - Elle ne donne jamais la réponse à cocher : l'élève la lit aussi pendant qu'il répond.
+  Le contrôle ne voit que la réponse écrite telle quelle. Trois fuites lui échappent, et reviennent à chaque relecture : redire la
+  bonne option avec ses propres mots, écarter les deux autres une par une, prendre dans l'image les nombres du calcul.
 - Une image doit rester vraie jusqu'au bout : si elle dit faux sur un point qui compte pour la question, en prendre une autre.
 - Elle ne renvoie pas à ce que l'élève ne voit pas à cette étape : ni une courbe qui n'arrive qu'avec la réponse, ni une image
   posée dans une autre de ces explications (l'élève ne l'a pas lue).
