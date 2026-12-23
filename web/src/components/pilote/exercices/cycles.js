@@ -36,7 +36,7 @@ function construit(h, ty, n = null) {
 }
 const LIEN = { [M]: "par mitoses", [ME]: "par méiose", [F]: "par union" };
 /** La chaîne, en mots : « la cellule-œuf → (par mitoses) un corps → … ». */
-const chaine = (c) => `<ul>${c.stades.map((s, i) => `<li>${i ? `${LIEN[c.liens[i]]} : ` : ""}${s.nom}${i === c.stades.length - 1 ? ", qui s’unissent et redonnent la cellule-œuf".replace(/^, qui s’unissent et/, /s’unissent/.test(s.nom) ? " et" : ", qui s’unissent et") : ""}</li>`).join("")}</ul>`;
+const chaine = (c) => liste(c.stades.map((s, i) => `${i ? `${LIEN[c.liens[i]]} : ` : ""}${s.nom}${i === c.stades.length - 1 ? ", qui s’unissent et redonnent la cellule-œuf".replace(/^, qui s’unissent et/, /s’unissent/.test(s.nom) ? " et" : ", qui s’unissent et") : ""}`));
 const corpsEn = (c, p) => { const i = c.stades.findIndex((s, k) => s.corps && phases(c)[k] === p); return i < 0 ? null : c.stades[i].nom; };
 const pourquoi = (c) => { const t = type(c), d = corpsEn(c, "2n"), g = corpsEn(c, "n");
   return t === "haplodiplophasique" ? `En ${D}, un corps pousse : ${d}. En ${N}, un autre corps pousse : ${g}. Le cycle est haplodiplophasique.`
@@ -56,7 +56,7 @@ function optionsType(c) {
 /* ---------- les figures ---------- */
 const svg = (v, aria, s, plus = "") => `<svg viewBox="${v}" role="img" aria-label="${aria}"${plus}>${s}</svg>`;
 const T = (x, y, t, s = 24, a = "middle", w = 600) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" font-weight="${w}" fill="${C.ink}">${t}</text>`;
-const roue = (ty, i, plus = {}) => svg("0 0 280 270", `Figure ${i}`, T(140, 26, `figure ${i}`, 20) + traceRoue({ cx: 132, cy: 150, R: 84, k: 0.62, m: M_TYPE[ty], ext: ty === "diplophasique" ? 1 : 0, ...plus }, C));
+const roue = (ty, i, plus = {}) => svg("0 0 280 270", `Figure ${i}`, T(48, 26, `figure ${i}`, 20) + traceRoue({ cx: 132, cy: 150, R: 84, k: 0.62, m: M_TYPE[ty], ext: ty === "diplophasique" ? 1 : 0, ...plus }, C));
 /** Une boucle d'étapes à lettres ou à mots, sans formule ni nom de division. */
 function boucle(noms, aria, { titre = "", w = 280, h = 270, r = 84, rr = 23, cy = 150, t = 18 } = {}) {
   const k = noms.length, P = noms.map((_, i) => { const a = (-90 + (360 * i) / k) * (Math.PI / 180); return [w / 2 + r * Math.cos(a), cy + r * Math.sin(a)]; });
@@ -65,6 +65,8 @@ function boucle(noms, aria, { titre = "", w = 280, h = 270, r = 84, rr = 23, cy 
   P.forEach(([x, y], i) => { s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="${C.cell}" stroke="${C.ink}" stroke-width="2.5"/>` + T(x.toFixed(1), (y + t * 0.35).toFixed(1), noms[i], t); });
   return svg(`0 0 ${w} ${h}`, aria, s);
 }
+/** Une liste à puces : la feuille de style des exercices les retire. */
+const liste = (L) => `<ul style="list-style:disc;padding-left:1.2em">${L.map((x) => `<li>${x}</li>`).join("")}</ul>`;
 const rang = (...f) => `<div class="exos-rang">${f.join("")}</div>`;
 const LEG = `Un trait simple : la phase en ${N}. Un trait double : la phase en ${D}.`;
 /** Le cercle à compléter : gris, la fécondation à droite, trois repères. */
@@ -72,8 +74,8 @@ function cercleGris() {
   const o = { cx: 200, cy: 170, R: 112, k: 0.75 }, P = chemin(o);
   let s = traceRoue({ ...o, m: 0.5, trait: 0, sym: 0, fec: 1 }, C);
   [0.1, 0.5, 0.9].forEach((q, i) => { const [x, y] = P(q, 36); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="${C.cell}" stroke="${C.ink}" stroke-width="2"/>` + T(x.toFixed(1), (y + 7).toFixed(1), i + 1, 20); });
-  const [a, b] = P(0, 74); s += T(a.toFixed(1), (b + 6).toFixed(1), "fécondation", 18, "start");
-  return svg("0 0 420 330", "Un cercle gris. La fécondation est à droite, le zygote juste dessous. On tourne comme une montre : repère 1, puis 2, puis 3.", s);
+  s += T(430, 156, "fécondation", 19, "end");
+  return svg("0 0 432 330", "Un cercle gris. La fécondation est à droite, le zygote juste dessous. On tourne comme une montre : repère 1, puis 2, puis 3.", s);
 }
 
 /* =====================================================================================================
@@ -258,7 +260,7 @@ const ex5 = {
     Q.push(qcm(h, "Où se fait la méiose ?", [[lien(p, q), true], ...z.leurres.map(([x, y, fb, er]) => [lien(x, y), false, fb, er])], `Pars de l’union : (${dep}) est en ${D}. Suis les mitoses, et cherche le passage dont l’énoncé ne nomme pas la division.`));
     Q.push(qcm(h, "Quel est donc le type du cycle ?", optionsType(z.c).map(([t, ok, fb, er]) => [t, ok, fb, er]), "Regarde s’il y a un corps avant la méiose, après elle, ou des deux côtés."));
     return {
-      enonce: `Chez ${z.c.qui} :<ul>${(ranger ? h.melange(z.phrases) : z.phrases).map((x) => `<li>${x}</li>`).join("")}</ul>`,
+      enonce: `Chez ${z.c.qui} :${liste(ranger ? h.melange(z.phrases) : z.phrases)}`,
       questions: Q,
       correction: [{ t: `L’union donne (${dep}), en ${D}. Les mitoses gardent le nombre.` }, { t: `Les cellules ${z.c.stades.at(-1).nom} s’unissent : elles sont en ${N}.` }, { t: `Un seul passage reste possible : entre (${p}) et ${q}. C’est la méiose.` }, { t: pourquoi(z.c) }],
     };
@@ -307,7 +309,7 @@ const ex7 = {
     const cand = c.stades.map((s, i) => [s, i]).filter(([s]) => s.corps), [st, i] = h.pick(cand), dbl = ph[i] === "2n";
     Q.push(qcm(h, `Où écris-tu ${st.nom} ?`, [["Le long du trait simple", !dbl, dbl ? `Suis les mitoses depuis la cellule née de l’union : il est en ${D}.` : undefined, dbl ? X.isolee : undefined], ["Le long du trait double", dbl, dbl ? undefined : `Il vient d’une cellule née de la méiose, par mitoses : il est en ${N}.`, dbl ? undefined : X.corps], ["Sous la barre de fécondation", false, `C’est la place du zygote, (${z.ordre[0]}).`, X.cercle]], `Est-il en ${N} ou en ${D} ?`));
     return {
-      enonce: `Chez ${c.qui} :<ul>${z.phrases.map((x) => `<li>${x}</li>`).join("")}</ul>Trace son cycle chromosomique sur ta feuille. Puis réponds pour ce cercle, où la fécondation est déjà placée. ${LEG}`,
+      enonce: `Chez ${c.qui} :${liste(z.phrases)}Trace son cycle chromosomique sur ta feuille. Puis réponds pour ce cercle, où la fécondation est déjà placée. ${LEG}`,
       figure: cercleGris(), questions: Q,
       correction: [{ t: `La méiose est ${ou(rep)}, entre (${bonLien(z)[0]}) et ${bonLien(z)[1]} : repère ${rep}${ty === "diplophasique" ? ", avec deux symboles, un par gamète" : ", avec un seul symbole"}.` }, { t: `Du zygote (${z.ordre[0]}) à la méiose, un trait double (${D}). De la méiose à la fécondation, un trait simple (${N}).` }, { t: pourquoi(c) }],
     };

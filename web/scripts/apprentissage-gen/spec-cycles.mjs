@@ -37,7 +37,7 @@ export default {
     "bac2-generations": ["CYC", CORPS, "-", ROLE, ROLE],
     "bac2-cycle": ["CYC", "-", GAMETE, CERCLE],
     "bac2-figure": ["FIG", "-", "-", "-"],
-    "bac3-cellules": ["CYC", "-", ISOLEE, CROIT],
+    "bac3-cellules": ["CYC", "-", ISOLEE, "-", CROIT],
     "bac3-figure": ["FIG", "-", CERCLE, CERCLE],
     seul: ["CYC", "-", ISOLEE, GAMETE],
     q1: ["CYC", SPORE, SPORE, "-", CROIT],
