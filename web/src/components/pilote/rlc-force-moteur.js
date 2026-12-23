@@ -18,6 +18,7 @@
  * Ce qui reste local : les deux curseurs (`nr`), les boutons « passer » (ce qu'il faut savoir).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./rlc-force-autrement";
 import {
   fr, sciH, TN, outilsRlc, U_EFF, U_LU, U_MOITIE, L_H, C_F, RT, RT2, R_OHM, R_OHM2, R_BOB, T0, N0, N_ENIGME, N_ECRAN, I0, I0_2, I50, I125, Z125,
   Z125_FAUX_MAX, ECRAN, DN1, DN2, N1_2L, N2_2L, Q1, Q2_, N0_FANT, L_FANT, I_DEMI, I_DEMI_2, DN_FAUX, DN_DEMI, Q_FAUX_2PI, Q_FAUX_INV, Q_FAUX_INV2,
@@ -489,7 +490,7 @@ const CTL={
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
 root.addEventListener('click',surSaut);
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,autrement:AUTREMENT,CTL,mots,
   reset(){S.nrN0R=[];S.nrCrans=[];S.nrPos=null;},
   plain:s=>s.replace(/[ \u00a0\u202f]?%/g,' pour cent').replace(/Ω/g,' ohms').replace(/µ/g,'micro').replace(/π/g,' pi ').replace(/φ/g,' phi ').replace(/τ/g,' tau ').replace(/Δ/g,' delta '),
   demonter(){root.removeEventListener('click',surSaut);}};

@@ -18,6 +18,7 @@
  * Ce qui reste local : les trois curseurs (`rlc`), les boutons « passer » (ce qu'il faut savoir).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./rlc-libre-autrement";
 import {
   fr, sciH, sciF, TN, outilsRlc, U0, C_F, L_H, R_BOB, R_OHM, RT, T0, IM, ET, U_PARI, F_PARI, XMAX, Z, SQ_LC,
   T_PSEUDO, E_T0, E_TT, E_DISS, E_DISS_FAUX_DU, E_DISS_FAUX_X2, T0_FAUX_LC, T0_FAUX_UNITE, U_T_LU, K_ENT, Q2, S23, S25,
@@ -451,7 +452,7 @@ const CTL={
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
 root.addEventListener('click',surSaut);
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,
   reset(){S.rlcBouges=[];S.rlcPos=null;},
   plain:s=>s.replace(/ ?%/g,' pour cent').replace(/Ω/g,' ohms').replace(/µ/g,'micro').replace(/π/g,' pi ').replace(/φ/g,' phi ').replace(/Δ/g,' delta '),
   demonter(){root.removeEventListener('click',surSaut);}};

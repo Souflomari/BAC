@@ -1,7 +1,7 @@
 /* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
 export const AUTREMENT = {
   "sav-test": "Suis un seul point : le sommet de la bosse noire. Repère à quelle date t il se produit. Pour g, il faut que t − 2 vaille cette date-là. À quelle date t le sommet de g a-t-il donc lieu ?",
-  "ce-qui-voyage": "Pense à une « ola » dans un stade. Les gens se lèvent et se rassoient, chacun à sa place : personne ne fait le tour du stade. Et se lever demande un effort. Qu’est-ce qui fait le tour, alors ?",
+  "ce-qui-voyage": "Tiens le bout d’une longue corde ; un ami tient l’autre bout. Tu donnes une secousse : un instant après, sa main est secouée. La corde est-elle partie vers lui ? Et ce qui a secoué sa main, qui l’a donné ?",
   "son": "Pense à une file de voitures à l’arrêt. La dernière pousse celle de devant, qui pousse la suivante, jusqu’au bout. Chaque voiture bouge un peu, dans le sens de la file ou en travers ? L’air fait pareil quand le son passe.",
   "celerite": "Fais comme pour une voiture entre deux bornes. Tu lis la distance entre la borne 1 et la borne 2, et le temps pour aller de l’une à l’autre. Ici, les deux bornes sont les deux photos : de combien la bosse avance-t-elle entre elles ?",
   "deux-vitesses": "Oublie la bosse, ne regarde que le ruban : il monte, tout droit, comme un ascenseur. Écris sa hauteur en mètres, puis partage-la par la durée de sa montée.",
@@ -16,6 +16,6 @@ export const AUTREMENT = {
   "bac2-l": "Deux amis partent du même endroit, en sens contraires. L’un marche ℓ jusqu’à M1, l’autre marche le reste, d − ℓ, jusqu’à M2. De combien le second marche-t-il plus que le premier ? Écris cette différence, puis divise par la vitesse.",
   "bac2-num": "Pense à une baguette de longueur d. Tu en coupes un morceau de longueur v·τ, et tu partages le reste en deux parts égales. Fais les deux gestes, dans cet ordre.",
   "q1": "Tu lances une balle contre un mur, et elle revient dans ta main. Le chronomètre s’arrête à son retour. La distance qu’elle a parcourue est-elle celle qui te sépare du mur ? Compare avec ce qu’écrit la copie.",
-  "q2": "Prends un long ressort posé sur la table et pousse un bout, dans son axe. Les spires se serrent et avancent toutes dans cet axe. Relis la copie, morceau par morceau, et compare chacun à ce ressort.",
+  "q2": "Prends un long ressort posé sur la table et pousse un bout, dans son axe. Les spires se serrent, puis reviennent, toujours le long de cet axe. Relis la copie, morceau par morceau, et compare chacun à ce ressort.",
   "q3": "Mets des nombres. B a 2 s de retard sur A. À t = 10 s, B refait un geste de A : celui de t = 8 s ou celui de t = 12 s ? Regarde maintenant le signe écrit dans la copie.",
 };

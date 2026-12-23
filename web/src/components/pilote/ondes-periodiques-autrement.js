@@ -8,9 +8,9 @@ export const AUTREMENT = {
   "lambda-vt": "Une voiture roule à la vitesse v pendant une durée T. Quelle distance parcourt-elle ? Remplace la voiture par une crête : pendant une période, elle avance d’une longueur d’onde.",
   "rappel": "La main bat 2 fois par seconde : une crête part toutes les demi-secondes. Avant que la suivante parte, la première a eu une demi-seconde pour avancer, à la nouvelle vitesse. Où est-elle ?",
   "retard-T": "Prends un pas long comme une longueur d’onde. Un pas dure une période. Combien de pas fais-tu pour aller de S à M ? Compte aussi les morceaux de pas.",
-  "phase-q": "Deux enfants sur deux balançoires. Avec un tour complet de décalage, ils sont en haut ensemble. Avec un demi-tour, l’un est en haut quand l’autre est en bas. Découpe 3,0 m en longueurs d’onde : que reste-t-il à la fin ?",
+  "phase-q": "Pense à deux cabines d’une grande roue. Avec un tour complet d’écart, elles sont au même endroit. Avec un demi-tour, l’une est en haut quand l’autre est en bas. Une longueur d’onde, c’est un tour : découpe 3,0 m en longueurs d’onde. Que reste-t-il à la fin ?",
   "cuve": "Une clôture : tu mesures du premier au dernier poteau, puis tu partages par le nombre de trous, pas par le nombre de poteaux. Ensuite seulement, regarde l’échelle : le dessin est plus petit que la vraie cuve.",
-  "montage-us": "Tu veux savoir jusqu’où porte la lumière d’une lampe. Tu ne restes pas planté devant : tu te promènes tout autour, à la même distance, et tu regardes à chaque endroit. Où places-tu donc le récepteur ?",
+  "montage-us": "Tu veux savoir dans quelles directions une lampe éclaire. Tu ne restes pas planté devant : tu te promènes tout autour, à la même distance, et tu regardes à chaque endroit. Où places-tu donc le récepteur ?",
   "doc-diffraction": "Pense à une foule devant une porte. Une porte large la laisse passer tout droit. Une porte très étroite l’oblige à s’étaler dès la sortie. Sur le document, repère le profil le plus étalé : de quelle largeur de porte vient-il ?",
   "dispersif": "Deux coureurs sur la même piste. Pour chacun, multiplie la longueur du pas par le nombre de pas par seconde : tu obtiens sa vitesse. Fais-le pour les deux réglages, puis compare les deux vitesses.",
   "bac": "La flèche du dessin va d’une crête à une autre, mais pas forcément à la suivante. Fais comme pour des marches d’escalier : avant de trouver la hauteur d’une marche, que dois-tu savoir ?",
@@ -19,5 +19,5 @@ export const AUTREMENT = {
   "bac2-l": "Tu connais le chemin fait en 10 ms : c’est la distance L de la question 3. Une période dure 20 ms. Quel chemin l’onde fait-elle donc pendant une période ?",
   "q1": "Écarte les cinq doigts d’une main. Compte les doigts, puis compte les trous entre les doigts. Une longueur d’onde est un trou, pas un doigt. Refais maintenant le calcul de la copie.",
   "q2": "Un groupe marche au pas et traverse une porte. À la sortie, les gens partent dans plusieurs directions. Leur rythme a-t-il changé ? La longueur de leur pas ? Compare avec ce que dit la copie.",
-  "q3": "Dans un verre en forme de prisme, le rouge et le violet n’avancent pas à la même vitesse. C’est cela, un milieu dispersif. Relis la définition de la copie, mot par mot, et vois si elle dit la même chose.",
+  "q3": "Souviens-toi du milieu imaginé dans la leçon : à 10 Hz, l’onde va à 0,20 m·s⁻¹ ; à 20 Hz, elle va à 0,24 m·s⁻¹. Quelle grandeur a-t-on changée ? Laquelle a suivi ? Relis la copie, et vois si elle dit la même chose.",
 };

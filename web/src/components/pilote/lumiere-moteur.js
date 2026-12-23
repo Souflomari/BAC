@@ -16,6 +16,7 @@
  * Écriture des textes : *x* italique, _{…} indice, ^{…} exposant.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./lumiere-autrement";
 import {
   fr, ent, sc, TN, TS, nm, mm, cm, outilsLum, C, SAV, ENIGME, ONDE, BLEU, LAMNU, SPECTRE, THETA, ECRAN, LFORM, GLISSE_A, CHEVEU, DROITE,
   RAPPEL, INDICE, EAU, MILIEU, DISP, INDICE_NU, S21, S25, COPIE_Q1, LAM, largeur,
@@ -633,6 +634,7 @@ return monterLecon(root, (ctx) => {
   };
 
   return {
+    autrement: AUTREMENT,
     BEATS, STEPS, CTL, mots,
     reset() { S.ga = new Set(); S.gai = null; },
     plain: (s) => s.replace(/θ/g, " thêta ").replace(/λ/g, " lambda ").replace(/ν/g, " nu ").replace(/→/g, " vers ").replace(/m·s⁻¹/g, " mètres par seconde ").replace(/m\.s⁻¹/g, " mètres par seconde "),

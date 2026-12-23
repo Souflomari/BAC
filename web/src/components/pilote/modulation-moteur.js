@@ -16,6 +16,7 @@
  * dans noyau.js. Ce qui reste local : le curseur R du détecteur (`R`).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./modulation-autrement";
 import {
   fr, sciH, sciR, TN, TS, outilsModulation, COURBE0, SAVF, SAVLC, C_LUM, F_CADRAN, F_AUDITION, D_RELAIS, T_RELAIS, T_RELAIS_KM, T_RELAIS_INV, LAM_MIN, LAM_MAX,
   NU_MIN, NU_MAX, NU_MIN_MICRO, NU_MAX_MICRO, NU_MIN_PROD, NU_MAX_PROD, SIN, K_MULT, PM, KPM, U0, SM, FP, FS, TS_, TP, BASE_T, A_AM, M_AM, UMAX, UMIN,
@@ -575,7 +576,7 @@ const CTL={
       else{I.value=I_CRAN_CONT;sc.p.R=CRANS_R[I_CRAN_CONT];sc.render();S.moPos=I_CRAN_CONT;if(!S.moVus.includes(I_CRAN_CONT))S.moVus.push(I_CRAN_CONT);lab();dire();}}}
 };
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,
   reset(){S.moVus=[];S.moPos=null;},
   plain:s=>s.replace(/ ?%/g,' pour cent').replace(/Ω/g,' ohms').replace(/µ/g,'micro').replace(/π/g,' pi ').replace(/φ/g,' phi ').replace(/τ/g,' tau ').replace(/ν/g,' nu ').replace(/≪/g,' très petit devant ').replace(/Δ/g,' delta ')};
 });
