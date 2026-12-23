@@ -2760,3 +2760,526 @@ entries:
           **Ce que cela veut dire :** environ une femme sur 75 000 est porteuse, sans être malade.
 
           **Le piège :** oublier le 2 de 2pq. L'allèle n peut venir de la mère ou du père : cela fait deux façons d'être porteuse.
+
+  # 2021 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2021-normale-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2021-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      **L'usage de la calculatrice non programmable est autorisé**
+    examen_seul: true
+    source:
+      year: 2021
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session normale, filière SVT, code NS 32F, pages 1 et 2 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf) ;
+        corrigé NR 32F, page 1 sur 5 (même adresse, « corrige »). Scans sans texte, lus à l'œil. Barème : I 1 (0,5 + 0,5) + II 2
+        (0,5 x 4) + III 1 (0,25 x 4) + IV 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II et la liste du III sont servis
+        proposition par proposition ; les deux tableaux du IV sont servis côte à côte, en un seul.
+    questions:
+      - id: I-a
+        points: 0.5
+        revoir: pilote/mitose-adn
+        stem: |-
+          **I. Définir** les termes suivants : **(1pt)**
+
+          **a.** Mitose.
+        corrige_officiel: |-
+          **Accepter toute définition correcte :**
+
+          **a. Définition de la mitose :** Division cellulaire qui permet la formation, à partir d'une cellule mère, de deux cellules filles génétiquement identiques et portant la même information génétique que la cellule mère. **0.5**
+        reasoning: |-
+          Trois éléments à placer :
+
+          - **ce que c'est** : une **division** cellulaire ;
+          - **ce qu'elle donne** : une cellule mère donne **deux** cellules filles ;
+          - **le plus important** : les deux filles ont la **même information génétique** que la mère.
+
+          **Le piège :** la confondre avec la **méiose**. La méiose donne quatre cellules, avec deux fois moins de chromosomes, et différentes entre elles.
+      - id: I-b
+        points: 0.5
+        revoir: pilote/genie-genetique
+        stem: |-
+          **b.** Enzyme de restriction.
+        corrige_officiel: |-
+          **b. Définition d'une enzyme de restriction:** Enzyme qui permet de découper l'ADN à des sites spécifiques. **0.5**
+        reasoning: |-
+          Deux éléments suffisent :
+
+          - **ce qu'elle fait** : elle **coupe** l'ADN ;
+          - **où** : à un **site précis**, une courte suite de nucléotides qu'elle reconnaît.
+
+          Pense à des ciseaux qui ne coupent qu'à un mot donné.
+
+          **L'oubli fréquent :** écrire seulement « elle coupe l'ADN ». Sans le **site spécifique**, la définition est incomplète.
+
+          **Le piège :** la confondre avec la **ligase**, qui fait l'inverse : elle recolle les morceaux.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte.
+
+          **Copier**, sur la feuille de production, les couples ci-dessous et **adresser** à chaque numéro la lettre qui correspond à la suggestion correcte. (1,…) (2,…) (3,...) (4,…) **(2 pts)**
+
+          **1. L'individu porteur d'une translocation chromosomique équilibrée montre :**
+
+          **a.** une structure anormale des chromosomes et un phénotype normal;
+
+          **b.** une structure anormale des chromosomes et un phénotype anormal;
+
+          **c.** une structure normale des chromosomes et un phénotype normal;
+
+          **d.** une structure normale des chromosomes et un phénotype anormal.
+        corrige_officiel: |-
+          (1,a) — **0.5**
+        reasoning: |-
+          Il y a deux mots à comprendre.
+
+          - **Translocation** : un morceau de chromosome est passé sur un autre chromosome. La **structure** des chromosomes est donc anormale.
+          - **Équilibrée** : rien n'est perdu, rien n'est en trop. La personne a tous ses gènes, en bonne quantité. Son **phénotype** est normal.
+
+          Structure anormale, phénotype normal : réponse **a**.
+
+          **Le piège :** choisir b. La personne porteuse va bien. Ce sont ses **enfants** qui peuvent recevoir un morceau en trop ou en moins.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. La maladie de Turner apparaît chez:**
+
+          **a.** les hommes ayant une formule chromosomique 2n+1 = 22AA+XYY ;
+
+          **b.** les femmes ayant une formule chromosomique 2n-1 = 22AA+X ;
+
+          **c.** les hommes ayant une formule chromosomique 2n - 1= 22AA+Y ;
+
+          **d.** les femmes ayant une formule chromosomique 2n+1 = 22AA+XXX.
+        corrige_officiel: |-
+          (2,b) — **0.5**
+        reasoning: |-
+          Le syndrome de Turner touche une **femme** qui n'a qu'**un seul X**.
+
+          Compte les chromosomes : 22 paires d'autosomes (22AA), soit 44, plus un X. Cela fait **45** au lieu de 46, donc 2n − 1. C'est la réponse **b**.
+
+          **Le piège :** choisir d. XXX a un X **en trop**. Turner, c'est un X **en moins**.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **3. La réduction de la formule chromosomique se déroule lors de :**
+
+          **a.** l'anaphase I de la méiose ;
+
+          **b.** la prophase I de la méiose ;
+
+          **c.** l'anaphase II de la méiose ;
+
+          **d.** la prophase II de la méiose.
+        corrige_officiel: |-
+          (3,a) — **0.5**
+        reasoning: |-
+          « Réduction », c'est passer de **2n** à **n** chromosomes.
+
+          Cherche le moment où les chromosomes **homologues se séparent** : c'est l'**anaphase I**. Chaque pôle reçoit un seul chromosome de chaque paire. Réponse **a**.
+
+          Les autres étapes :
+
+          - en prophase I, les homologues se mettent par paires : rien n'est encore séparé ;
+          - en prophase II, la réduction est déjà faite ;
+          - en anaphase II, ce sont les **chromatides** qui se séparent : le nombre de chromosomes reste n.
+
+          **Le piège :** choisir c. L'anaphase II partage les chromatides, pas les paires.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **4. Un polysome désigne une structure constituée d'une molécule :**
+
+          **a.** d'ARNm liée à plusieurs ARN polymérases ;
+
+          **b.** d'ADN liée à plusieurs ADN polymérases ;
+
+          **c.** d'ARNm liée à plusieurs ribosomes ;
+
+          **d.** d'ADN liée à plusieurs ribosomes.
+        corrige_officiel: |-
+          (4,c) — **0.5**
+        reasoning: |-
+          Découpe le mot : **poly** veut dire « plusieurs », **some** vient de « ribosome ». Un polysome, c'est donc **plusieurs ribosomes**.
+
+          Que lisent les ribosomes ? L'**ARNm**, pendant la traduction. Réponse **c**.
+
+          À quoi cela sert-il ? Plusieurs ribosomes lisent le même ARNm, l'un derrière l'autre. La cellule fabrique ainsi beaucoup de copies d'une protéine en peu de temps.
+
+          **Le piège :** choisir d. Un ribosome ne lit jamais l'ADN : dans nos cellules, l'ADN reste dans le noyau.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **III**. **Copier** sur la feuille de production, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrire** " **Vrai** "ou **"Faux"** devant chaque lettre. **(1 pt)**
+
+          **a.** Chez l'Homme, la cellule diploïde contient deux lots chromosomiques d'origine maternelle.
+        corrige_officiel: |-
+          (a : Faux) — **0.25**
+        reasoning: |-
+          Une cellule diploïde a bien **deux lots** de chromosomes. Mais d'où viennent-ils ?
+
+          - Un lot vient de la **mère**, par l'ovule.
+          - L'autre vient du **père**, par le spermatozoïde.
+
+          La proposition dit « deux lots d'origine maternelle » : **Faux**.
+
+          **Le piège :** lire « deux lots » et répondre Vrai trop vite. Lis jusqu'au dernier mot.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **b.** La fécondation amplifie le brassage chromosomique effectué lors de la méiose.
+        corrige_officiel: |-
+          (b : Vrai) — **0.25**
+        reasoning: |-
+          La méiose fabrique déjà des gamètes très variés. La fécondation en réunit deux **au hasard** : le nombre de combinaisons est multiplié.
+
+          Exemple avec les 23 paires de l'Homme : chaque parent peut faire 2²³ gamètes différents, sans compter les crossing-over. Pour l'œuf, cela fait 2²³ × 2²³ combinaisons.
+
+          La fécondation **amplifie** donc le brassage : **Vrai**.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/genie-genetique
+        stem: |-
+          **c.** Les plasmides sont des molécules d'ARN circulaires utilisées comme outil en génie génétique.
+        corrige_officiel: |-
+          (c : Faux) — **0.25**
+        reasoning: |-
+          Vérifie chaque mot :
+
+          - « circulaires » : juste, un plasmide est un petit anneau ;
+          - « outil en génie génétique » : juste, il transporte un gène dans une bactérie ;
+          - « ARN » : **faux**. Un plasmide est une molécule d'**ADN**.
+
+          Un seul mot faux suffit : **Faux**.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **d.** Le caryotype est une représentation de l'emplacement relatif des gènes sur un chromosome.
+        corrige_officiel: |-
+          (d : Faux) — **0.25**
+        reasoning: |-
+          La phrase décrit une **carte factorielle** : elle place des gènes sur un chromosome.
+
+          Le **caryotype**, lui, montre tous les chromosomes d'une cellule, rangés par paires. On n'y voit pas les gènes. **Faux**.
+
+          **Pour retenir :** caryotype, des chromosomes entiers ; carte factorielle, des gènes.
+      - id: IV
+        revoir: pilote/meiose
+        stem: |-
+          **IV.** Afin de **relier** chaque élément du groupe 1 à la définition correspondante dans le groupe 2, **copier** les couples ci-dessous sur la feuille de production et **adresser** à chaque numéro dans le groupe 1 la lettre qui lui correspond dans le groupe 2. (1, …) (2, …) (3, …) (4, …) **(1 pt)**
+
+          | Groupe 1 | Groupe 2 |
+          |---|---|
+          | **1.** Tétrade | **a.** Mélange des allèles suite à la séparation aléatoire des chromosomes homologues lors de l'anaphase I. |
+          | **2.** Crossing-over (Enjambement chromosomique) | **b.** Changement dans le nombre ou la structure des chromosomes ou dans les deux. |
+          | **3.** Anomalie chromosomique | **c.** Structure formée suite à l'appariement de deux chromosomes homologues lors de la prophase I. |
+          | **4.** Brassage interchromosomique | **d.** Echange de fragments chromosomiques entre les chromosomes homologues lors de la prophase I. |
+        corrige_officiel: |-
+          (1,c ) (2,d) (3,b) (4,a) — **0.25×4**
+        reasoning: |-
+          Cherche dans chaque définition le mot qui décide.
+
+          - **1 → c.** « Appariement » : deux homologues se mettent côte à côte. Cela fait quatre chromatides, d'où le mot **tétrade**.
+          - **2 → d.** « Echange de fragments » : c'est le **crossing-over**.
+          - **3 → b.** « Changement dans le nombre ou la structure » : c'est une **anomalie**.
+          - **4 → a.** « Séparation aléatoire » en anaphase I : c'est le brassage **inter**chromosomique.
+
+          **Le piège :** échanger 2 et 4. Le crossing-over donne le brassage **intra**chromosomique, en prophase I. Le brassage **inter**chromosomique se fait en anaphase I.
+
+  # 2021 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2021-normale-filiere-svt.md.
+  - id: bk-2021-n-x2
+    title: "La maladie de Tay-Sachs : de la protéine à la population"
+    source:
+      year: 2021
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 6.5
+    duration_min: 39
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session normale, filière SVT, code NS 32F, pages 4, 5 et 6 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 2, 3 et 4 sur 5 (même adresse, « corrige »). Scans sans texte, lus à l'œil. Barème : 0,75 + 1,5 + 1 + 1 +
+        0,75 + 1 + 0,5 = 6,5. Le tableau du document 1 est servi ligne par ligne, ses trois colonnes l'une sous l'autre. Le NB des
+        quatre chiffres, imprimé après la question 5.b, est servi avec la question 5.a, où il sert d'abord.
+    note_maison: |-
+      **Question 5 : les arrondis.** Le corrigé coupe les nombres au lieu de les arrondir. Voici le calcul fait avec la fraction exacte, q = 1/60, arrondi seulement à la fin :
+
+      | | Corrigé | Autre méthode acceptée | Calcul exact |
+      |---|:-:|:-:|:-:|
+      | q | 0.0166 | 0.0141 | **0,0167** |
+      | p | 0.9834 | 0.9859 | **0,9833** |
+      | 2pq | 0.0326 | 0.0278 | **0,0328** |
+
+      L'autre méthode coupe 1/3600 = 0,000277… à 0.0002 **avant** la racine. Le résultat s'éloigne beaucoup : 0,0278 au lieu de 0,0328. Le jour de l'examen, elle a été acceptée. Mais garde la fraction : c'est plus juste, et plus simple.
+    intro: |-
+      La maladie de Tay-Sachs est une maladie héréditaire neurodégénérative dont l'une des formes se déclare vers l'âge de 2 à 3 ans. Parmi ses principaux symptômes : la perte de la motricité, des crises d'épilepsie, des troubles de l'équilibre, une hypersensibilité au bruit, un retard mental et parfois une diminution de la vision. Les enfants atteints par cette maladie décèdent généralement vers l'âge de 5 ans. Afin de comprendre l'origine génétique de cette maladie, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 1 :** Des recherches ont lié cette maladie à l'absence de l'activité de l'enzyme **Hexosaminidase A** (HEX-A) au niveau des vésicules cytoplasmiques nommées « lysosomes ». Dans le cas normal, cette enzyme assure la dégradation d'une substance appelée **Ganglioside2 (GM2).** Dans le cas anormal l'accumulation du GM2 dans les lysosomes devient toxique pour les cellules nerveuses et entraîne leur dégénérescence. Le document 1 présente le devenir du Ganglioside GM2 dans les cellules nerveuses et l'aspect de ces cellules chez un individu sain et chez un individu atteint.
+
+          [[figure:2021-n-x2-document-1a]]
+
+          [[figure:2021-n-x2-document-1b]]
+
+          **1.** En se basant sur le document 1, **montrer** la relation protéine - caractère. **(0.75 pt)**
+        corrige_officiel: |-
+          **Relation protéine – caractère :**
+
+          - Chez l'individu sain : l'enzyme (HEX-A) est fonctionnelle → dégradation du Ganglioside GM2 en GM3 + GNA → pas d'accumulation de GM2 dans les lysosomes des cellules nerveuses → cellules nerveuses normales→ Individu sain **0.25**
+          - Chez l'individu atteint : l'enzyme (HEX-A) est non fonctionnelle → pas de dégradation du GM2 → accumulation de GM2 dans les lysosomes des cellules nerveuses → Intoxication et dégénérescence des cellules nerveuses → atteinte par la maladie de Tay-Sachs **0.25**
+          - La modification de la protéine (l'enzyme HEX-A) entraîne une modification du phénotype de l'individu « Individu sain ou atteint par la maladie de Tay-Sachs » d'où la relation protéine - caractère **0.25**
+        reasoning: |-
+          **Ce qu'on lit.** Mets les deux individus côte à côte et descends du plus petit au plus grand.
+
+          | | Sain | Atteint |
+          |---|---|---|
+          | **HEX-A (la protéine)** | fonctionne | ne fonctionne pas |
+          | GM2 | coupé en GM3 + GNA | s'accumule |
+          | Lysosomes | petits | géants |
+          | Cellule nerveuse | normale | dégénère |
+          | **Individu (le caractère)** | sain | malade |
+
+          **Ce qu'on en déduit.** Une seule chose change au départ : la **protéine**. Tout le reste suit.
+
+          **Ce qu'on écrit.** Une chaîne pour l'individu sain, une pour l'individu atteint, puis la conclusion : **la protéine change, donc le caractère change**.
+
+          **L'oubli fréquent :** la conclusion. Elle vaut un tiers des points.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2 :** La synthèse de l'enzyme **HEX-A** est contrôlée par le gène **HEX-A** qui peut se présenter sous deux formes alléliques : l'allèle normal responsable de la synthèse de l'enzyme **HEX-A** fonctionnelle et l'allèle anormal responsable de la synthèse de l'enzyme **HEX-A** non fonctionnelle. Le document 2 présente un fragment du brin d'ADN non transcrit pour chacun des deux allèles. Le document 3 présente le tableau du code génétique.
+
+          [[figure:2021-n-x2-document-2]]
+
+          [[figure:2021-n-x2-document-3]]
+
+          **2.** En se basant sur les documents 2 et 3, **déterminer** la séquence d'ARNm et la chaîne peptidique qui correspondent à chacun des deux allèles, puis **expliquer** l'origine génétique de la maladie. **(1.5 pt)**
+        corrige_officiel: |-
+          **Séquences d'ARNm et des acides aminés correspondant à chacun des fragments des deux allèles :**
+
+          **- Fragment d'allèle normal** : **0.25×2**
+
+          **ARNm :** CGU - AUA- UCC- UAU- GCC- CCU- GAC
+
+          **Peptide :** Arg - Ile - Ser - Tyr - Ala - Pro - Ac.asp
+
+          **- Fragment d'allèle anormal** : **0.25×2**
+
+          **ARNm :** CGU - AUA- UCU- AUC- CUA- UGC- CCC - UGA- C
+
+          **Peptide** : Arg - Ile - Ser - Ile - Leu - Cys - Pro
+
+          **L'origine génétique de la maladie :** **0.5**
+
+          La mutation par addition de quatre nucléotides au niveau du brin non transcrit de l'ADN a changé le cadre de lecture → synthèse d'ARNm modifié incluant un codon stop par rapport à l'ARNm normal→ synthèse d'une chaîne peptidique anormale → l'enzyme (HEX-A) non fonctionnelle → symptômes de maladie Tay-Sachs
+
+          **Accepter une mutation correcte tel que:**
+
+          - **Addition de TCTA entre les nucléotides 1275 et 1276.**
+          - **Addition de TATC entre les nucléotides 1273 et 1274.**
+          - **Addition de TATC entre les nucléotides 1277 et 1278.**
+          - **Addition de CTAT entre les nucléotides 1276 et 1277.**
+        reasoning: |-
+          **1. L'ARNm.** Le document donne le brin **non transcrit**. C'est le plus simple : l'ARNm lui ressemble. Recopie-le et remplace chaque **T** par **U**.
+
+          **2. Le peptide.** Lis l'ARNm trois lettres par trois lettres, avec le tableau du code.
+
+          | Codon | Allèle normal | Allèle anormal |
+          |:-:|:-:|:-:|
+          | 1 | CGU Arg | CGU Arg |
+          | 2 | AUA Ile | AUA Ile |
+          | 3 | UCC Ser | UCU Ser |
+          | 4 | UAU Tyr | AUC Ile |
+          | 5 | GCC Ala | CUA Leu |
+          | 6 | CCU Pro | UGC Cys |
+          | 7 | GAC Ac.asp | CCC Pro |
+          | 8 | | UGA **STOP** |
+
+          **3. La mutation.** Compte les lettres : 21 dans l'allèle normal, 25 dans l'anormal. Il y a **4 nucléotides en plus** : c'est une **addition**. Pour la placer, compare de gauche à droite : CGTATATC est commun. L'allèle anormal porte ensuite TATC en plus, puis la suite normale CTATGCC… reprend.
+
+          **4. L'effet.** 4 n'est pas un multiple de 3 : la lecture est **décalée**. Dès le codon 4, les acides aminés changent, puis un **STOP** arrive trop tôt. La protéine est anormale et trop courte. L'enzyme ne fonctionne pas : c'est la maladie.
+
+          **Pourquoi le corrigé accepte-t-il plusieurs places ?** Le motif se répète dans l'ADN. Ajouter TCTA, TATC ou CTAT à ces endroits donne exactement la même séquence. Une seule réponse suffit.
+
+          **Le piège :** chercher le brin complémentaire. Ce serait juste avec le brin **transcrit**. Ici, on te donne l'autre.
+      - id: "3"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **Donnée 3 :**
+
+          Le document 4 présente l'arbre généalogique d'une famille dont certains membres sont atteints de la maladie de Tay-Sachs.
+
+          [[figure:2021-n-x2-document-4]]
+
+          **3.** En se basant sur l'arbre généalogique du document 4, **déterminer** le mode de transmission de cette maladie. **Justifier** votre réponse. **(1pt)**
+        corrige_officiel: |-
+          **Le mode de transmission de cette maladie : (Accepter toute réponse logique)**
+
+          - L'allèle responsable de la maladie est récessif **0.25**
+
+          **Justification** : Les parents I₁ et I₂ (ou II₄ et II₅) sont sains et ont donné naissance à une fille II₃ (ou un garçon III₃) atteinte **0.25**
+
+          - Le gène responsable de la maladie est porté par un autosome **0.25**
+
+          **Justification :** La maladie est récessive, la fille II₃ est atteinte et descend d'un père I₂ sain **0.25**
+        reasoning: |-
+          Deux questions, toujours dans cet ordre.
+
+          **1. Dominant ou récessif ?** Cherche deux parents **sains** qui ont un enfant **malade**. Ici : I₁ et I₂, avec leur fille II₃. Les parents portent l'allèle sans être malades : il est caché. L'allèle est **récessif**.
+
+          **2. Sur un autosome ou sur X ?** Prends la **fille malade** II₃ et regarde son **père**, I₂.
+
+          - Si le gène était sur X, la fille malade aurait reçu un X malade de son père.
+          - Un homme n'a qu'un X : ce père serait malade.
+          - Or I₂ est **sain**. Le gène n'est donc pas sur X.
+
+          Et sur Y ? Non plus : une fille n'a pas de Y, et II₃ est malade. Le gène est sur un **autosome**.
+
+          **Ce qu'on écrit.** Chaque affirmation avec son couple ou son individu : récessif (I₁, I₂ et II₃), autosomal (II₃ et I₂).
+
+          **Le piège :** justifier avec le garçon III₃. Il montre bien que l'allèle est récessif, mais il ne permet pas d'écarter X : c'est la **fille** malade qui décide.
+      - id: 4-a
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **4. a. Donner,** en **justifiant** votre réponse**,** les génotypes des individus I₂, II₂ et III₃. **(1 pt)**
+
+          **(Utiliser les symboles N et n pour désigner les deux allèles)**
+        corrige_officiel: |-
+          **a. Les génotypes des individus I₂, II₂ et III₃ avec justification :**
+
+          - **I₂** : N//n car l'individu est sain et a donné naissance à une fille atteinte. **0.25**
+          - **II₂** : N//n ou N//N car elle est saine et descend de parents hétérozygotes. **0.5**
+          - **III₃** : n//n car il est atteint. **0.25**
+        reasoning: |-
+          **N** est l'allèle normal, dominant. **n** est l'allèle de la maladie, récessif.
+
+          - **III₃** est malade. La maladie est récessive : il lui faut deux n. Il est **n//n**.
+          - **I₂** est sain : il a au moins un N. Sa fille II₃ est n//n : elle a reçu un n de lui. Il est donc **N//n**.
+          - **II₂** est saine : elle a au moins un N. Ses parents sont tous les deux N//n. L'autre allèle peut être N ou n. Elle est **N//N ou N//n**.
+
+          **Ce qu'on écrit.** Un génotype et un « car » pour chacun.
+
+          **Le piège :** choisir un seul génotype pour II₂. Son fils III₁ est sain : cela ne permet pas de trancher. Écris les **deux** : cette réponse vaut 0,5 point.
+      - id: 4-b
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b.** Le couple II₄ et II₅ désire avoir un troisième enfant, **déterminer** la probabilité pour que ce couple donne naissance à un enfant sain. **Justifier** la réponse par l'échiquier de croisement. **(0.75 pt)**
+        corrige_officiel: |-
+          **b. La probabilité pour que le couple (II₄ et II₅) donne naissance à un enfant sain avec justification :**
+
+          Les parents sont hétérozygotes car ils sont sains et ont donné naissance à un enfant atteint.
+
+          | [N] II₄ **x** | II₅ [N] |
+          |:-:|:-:|
+          | N//n | N//n |
+          | ↓ | ↓ |
+          | **½ N/ ; ½ n/** | **½ N/ ; ½ n/** |
+
+          **0.25**
+
+          **Echiquier de croisement :** **0.25**
+
+          | Gamètes des parents | **½ N/** | **½ n/** |
+          |:-:|:-:|:-:|
+          | **½ N/** | **¼ N//N** [N] | **¼ N//n** [N] |
+          | **½ n/** | **¼ N//n** [N] | **¼ n//n** [n] |
+
+          La probabilité pour que le couple II₄ et II₅ donne naissance à un enfant sain est de **¾**. **0.25**
+        reasoning: |-
+          **Les parents.** II₄ et II₅ sont sains, mais leur fils III₃ est malade (n//n). Chacun lui a donné un n. Ils sont tous les deux **N//n**.
+
+          **Les gamètes.** Chacun en fait deux sortes : ½ avec N, ½ avec n.
+
+          **L'échiquier.** Quatre cases, de probabilité ½ × ½ = ¼ chacune.
+
+          - N//N : sain ;
+          - N//n, deux fois : sain, car N est dominant ;
+          - n//n : malade.
+
+          Trois cases sur quatre sont saines : **¾**.
+
+          **Le piège :** dire « ils ont déjà un enfant malade, donc le prochain sera sain ». Le hasard n'a pas de mémoire : à chaque naissance, la probabilité est la même.
+
+          **L'autre piège :** répondre ¼. C'est la probabilité d'un enfant **malade**. Relis la question : elle demande un enfant **sain**.
+      - id: 5-a
+        revoir: pilote/genetique-populations
+        stem: |-
+          **Donnée 4 :** La maladie de Tay-Sachs est assez rare, cependant chez certaines populations d'Amérique du Nord, cette maladie atteint un enfant sur 3600.
+
+          **5.** En se basant sur les données précédentes et considérant que ces populations sont en équilibre de Hardy-Weinberg :
+
+          **a. Calculer** la fréquence de chacun des deux allèles N et n dans ces populations. **(1pt)**
+
+          **NB : Se contenter de quatre chiffres après la virgule.**
+        corrige_officiel: |-
+          **a. La fréquence des deux allèles N et n dans ces populations :**
+
+          On a f(n//n)=1/3600= q² et puisque les populations sont en équilibre. Donc :
+
+          La fréquence de l'allèle n : f(n) = q = √1/3600 = **0.0166** **0.5**
+
+          La fréquence de l'allèle N : f(N)= p=1-q= **0.9834** **0.5**
+
+          **NB : Accepter aussi la méthode de calcul suivante :**
+
+          f (n//n)= q²=1/3600 = 0.0002
+
+          La fréquence de l'allèle n : f(n) = q = √0.0002 = **0.0141**
+
+          La fréquence de l'allèle N : f(N)= p=1-q= **0.9859**
+        reasoning: |-
+          **Le point de départ.** Les malades sont **n//n**. À l'équilibre, leur fréquence est **q²**. Donc q² = 1/3600.
+
+          **L'allèle n.** On prend la racine carrée : q = √(1/3600) = **1/60** = 0,01666…, soit **0,0167** avec quatre chiffres.
+
+          **L'allèle N.** p + q = 1, donc p = 1 − 1/60 = 59/60 = **0,9833**.
+
+          Le corrigé écrit 0.0166 et 0.9834 : il coupe le nombre au lieu de l'arrondir. Les deux passent. Écris le calcul, le correcteur verra d'où vient ton résultat.
+
+          **Le piège :** calculer 1/3600 à la machine, garder 0,0002, puis prendre la racine. On trouve 0,0141 : c'est loin de 0,0167. **Garde la fraction jusqu'au bout**, et arrondis seulement à la fin.
+
+          **L'autre piège :** oublier la racine et écrire q = 1/3600. C'est la fréquence des **malades**, pas celle de l'allèle.
+      - id: 5-b
+        revoir: pilote/genetique-populations
+        stem: |-
+          **b**. **Déduire** la fréquence des individus porteurs sains dans ces populations. **(0.5pt)**
+        corrige_officiel: |-
+          **b. Déduction :** **0.5**
+
+          Les individus porteurs sains sont hétérozygotes de génotype (N//n) → la fréquence des individus porteurs sains dans ces populations est :
+
+          f (N//n)=2pq= 2× 0.0166×0.9834 ≈ **0.0326**
+
+          **NB : Accepter aussi la méthode de calcul suivante :**
+
+          f (N//n)=2pq= 2× 0.0141×0.9859 ≈ **0.0278**
+        reasoning: |-
+          **Qui sont-ils ?** Un porteur sain a l'allèle n, mais n'est pas malade. Il est donc **N//n**.
+
+          **Sa fréquence** est **2pq** :
+
+          2 × 59/60 × 1/60 = 118/3600 = 0,03277…, soit **0,0328**.
+
+          Le corrigé trouve 0.0326, car il part de valeurs déjà coupées. C'est la même réponse, à l'arrondi près.
+
+          **Ce que cela veut dire.** Environ une personne sur 30 porte l'allèle, alors qu'un enfant sur 3600 est malade. Un allèle récessif se cache surtout chez les personnes saines.
+
+          **Le piège :** oublier le 2. L'allèle n peut venir de la mère ou du père : cela fait deux façons d'être porteur.

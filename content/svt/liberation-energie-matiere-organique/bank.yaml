@@ -3323,3 +3323,183 @@ entries:
           **L'oubli fréquent :** ne traiter que la seconde partie. La première vaut la moitié des points.
 
           Le corrigé passe directement du glycogène à l'intolérance. Ajoute le maillon « peu d'ATP » : c'est lui qui explique le symptôme.
+
+  # 2021 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2021-normale-filiere-svt.md.
+  - id: bk-2021-n-x1
+    title: "L'acide cyanhydrique et la respiration cellulaire"
+    source:
+      year: 2021
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 5.5
+    duration_min: 33
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session normale, filière SVT, code NS 32F, pages 2, 3 et 4 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 1 et 2 sur 5 (même adresse, « corrige »). Scans sans texte, lus à l'œil. Barème : 1,5 + 1 + 2 + 1 = 5,5.
+        Les légendes de t1 et t2 et le NB, imprimés dans le cadre du document 1, sont servis sous les deux figures. Tournures gardées
+        dans le corrigé : « valeurs proches à celles », « Réduction de transporteurs d'électrons et des protons », « entraine ».
+    note_maison: |-
+      **Question 2 : « la concentration de H⁺ était nulle ».** Lis plutôt : elle est **au niveau 0 du graphique**. Dans l'eau, il y a toujours un peu d'H⁺ : une concentration vraiment nulle n'existe pas. Le 0 du document sert de point de départ. Sur ta copie, écris « stable, au niveau 0 » : c'est ce que montre la courbe.
+    intro: |-
+      **Partie II : Raisonnement scientifique et expression écrite et graphique (15 pts)**
+
+      Dans la nuit du mercredi 12 août 2015, deux terribles explosions ont secoué la zone industrielle du port de la ville de Tianjin en Chine causant plus d'une centaine de morts et plus de 700 blessés. De nombreuses substances chimiques dangereuses sont habituellement entreposées dans cette zone, notamment le cyanure de sodium à l'origine d'un gaz très toxique, l'acide cyanhydrique (HCN) qui entraîne la mort par asphyxie cellulaire et tissulaire. Afin de comprendre l'effet de l'acide cyanhydrique sur le métabolisme respiratoire et sa relation avec l'asphyxie, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 1 :**
+
+          On place une suspension mitochondriale dans un milieu convenable riche en dioxygène (O₂), puis on suit l'évolution des concentrations d'O₂ et d'ATP dans ce milieu. Les figures du document 1 présentent les conditions expérimentales et les résultats obtenus.
+
+          [[figure:2021-n-x1-document-1a]]
+
+          [[figure:2021-n-x1-document-1b]]
+
+          **t₁ : Ajout du pyruvate**
+
+          **t₂ : Ajout d'ADP+Pi**
+
+          **NB : Au début de l'expérience, les mitochondries contiennent une faible quantité d'ADP+ Pi.**
+
+          **1.** En se basant sur les données du document 1, **décrire** la variation de la concentration en O₂ et en ATP dans le milieu, puis **déduire** l'effet de l'ajout du pyruvate et de l'ADP + Pi sur le métabolisme respiratoire mitochondrial. **(1.5 pt)**
+        corrige_officiel: |-
+          **Description :**
+
+          **+ Variation de la concentration d'O₂ :** **0.5**
+
+          - Avant l'ajout du pyruvate, la concentration d'O₂ est constante aux environs de 90%.
+          - Suite à l'ajout du pyruvate (t₁), la concentration d'O₂ diminue au début puis tend à se stabiliser vers 70%.
+          - Après l'ajout de l'ADP + Pi (t₂), la concentration d'O₂ diminue rapidement pour atteindre 30% environ.
+
+          **+ Variation de la concentration d'ATP :** **0.5**
+
+          - Avant l'ajout du pyruvate, la concentration en ATP est constante aux environs de 37 UA.
+          - Suite à l'ajout du pyruvate (t₁), la concentration en ATP marque une faible augmentation jusqu'à atteindre 50 UA environ.
+          - Après l'ajout de l'ADP + Pi (t₂), la concentration en ATP augmente rapidement pour atteindre plus de 90 UA.
+
+          **NB : accepter des valeurs proches à celles proposées dans les éléments de réponse**
+
+          **Déduction :** **0.5**
+
+          Le pyruvate et l'ADP + Pi activent la consommation de dioxygène et la production d'ATP au niveau de la mitochondrie.
+
+          (**Accepter** : Le pyruvate et l'ADP + Pi activent la respiration mitochondriale).
+        reasoning: |-
+          **Ce qu'on lit.** Coupe chaque courbe en trois morceaux : avant t₁, entre t₁ et t₂, après t₂.
+
+          | | O₂ (%) | ATP (UA) |
+          |---|:-:|:-:|
+          | avant t₁ | 90 | 37 |
+          | de t₁ à t₂ | 90 → 70 | 37 → 50 |
+          | après t₂ | 70 → 30 | 50 → 90 |
+
+          Les deux courbes vont en sens contraire : quand O₂ baisse, ATP monte.
+
+          **Ce qu'on en déduit.**
+
+          - Le **pyruvate** met la respiration en route. Mais elle ralentit vite : la mitochondrie a peu d'ADP + Pi (c'est le NB).
+          - L'**ADP + Pi** la relance, beaucoup plus fort. Il est la matière première de l'ATP.
+
+          **Ce qu'on écrit.** Trois phrases avec des nombres pour O₂, trois pour ATP, puis une phrase de déduction : le pyruvate et l'ADP + Pi **activent** la consommation d'O₂ et la production d'ATP.
+
+          **L'oubli fréquent :** décrire sans nombres, ou s'arrêter avant la déduction. Elle vaut 0,5 point.
+      - id: "2"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 2** : Des mitochondries, sans membranes externes, sont placées dans une solution dépourvue de dioxygène et enrichie en donneurs d'électrons (NADH, H⁺). La variation de la concentration des protons H⁺ dans la solution est ensuite mesurée avant et après l'injection d'une quantité limitée de dioxygène. Les figures a et b du document 2 présentent respectivement les conditions et les résultats de cette expérience.
+
+          [[figure:2021-n-x1-document-2a]]
+
+          [[figure:2021-n-x1-document-2b]]
+
+          **2.** En se basant sur les données du document 2, **décrire** l'évolution de la concentration des protons H⁺ dans la solution, puis **déduire** l'effet de l'injection du dioxygène sur le déplacement des protons H⁺ à travers la membrane mitochondriale interne. **(1pt)**
+        corrige_officiel: |-
+          **Description :** **0.5**
+
+          - Avant l'injection d'O₂, la concentration de H⁺ était nulle dans le milieu.
+          - Juste après l'injection d'O₂, la concentration de H⁺ augmente brusquement pour atteindre une valeur maximale (plus de 40.10⁻⁹ mol/L) puis diminue progressivement pour retrouver sa valeur initiale après 240 s.
+
+          **Déduction de l'effet de l'injection du dioxygène sur le déplacement des protons H⁺:**
+
+          L'O₂ active la sortie des protons H⁺ de la matrice vers le milieu extérieur à travers la membrane mitochondriale interne **0.5**
+        reasoning: |-
+          **Ce qu'on lit.** Trois moments :
+
+          - avant 0 s, sans O₂ : la courbe est plate, au niveau 0 ;
+          - à 0 s, on injecte O₂ : la courbe monte d'un coup, jusqu'à environ **45·10⁻⁹ mol/L** ;
+          - ensuite elle redescend lentement et revient au départ à **240 s**.
+
+          **Ce qu'on en déduit.** Les mitochondries n'ont plus de membrane externe. La solution touche donc directement la membrane **interne**. Si H⁺ augmente dans la solution, c'est que des H⁺ sont **sortis de la matrice**. Et ils sortent seulement quand il y a de l'O₂.
+
+          **Ce qu'on écrit.** O₂ active la sortie des H⁺ de la matrice vers l'extérieur, à travers la membrane interne.
+
+          **Pourquoi la courbe redescend-elle ?** La quantité d'O₂ est **limitée**. Quand il n'y en a plus, les H⁺ ne sortent plus, et ils rentrent peu à peu dans la matrice.
+
+          **Le piège :** dire que l'O₂ apporte des H⁺. L'O₂ n'en contient pas : les H⁺ viennent de la matrice.
+      - id: "3"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 3** :
+
+          Le schéma du document 3 résume les réactions du métabolisme respiratoire mitochondrial et la relation entre la dégradation du pyruvate et la synthèse d'ATP.
+
+          [[figure:2021-n-x1-document-3]]
+
+          **3.** En s'appuyant sur le document 3, **expliquer** la variation des concentrations d'O₂, des protons H⁺ et d'ATP enregistrée dans les expériences des documents 1 et 2. **(2pts)**
+        corrige_officiel: |-
+          **Explication de la variation de la concentration d'O₂, des protons H⁺ et d'ATP :**
+
+          Ajout du pyruvate à la suspension mitochondriale → dégradation du pyruvate dans la matrice → Réduction de transporteurs d'électrons et des protons. **0.5**
+
+          → oxydation des transporteurs réduits dans la chaîne respiratoire couplée à la réduction d'O₂ → consommation du dioxygène. (fig a doc 1) **0.5**
+
+          → expulsion (pompage) des protons H⁺ de la matrice vers l'espace inter-membranaire → augmentation de la concentration des protons H⁺ dans l'espace intermembranaire et formation du gradient de protons H⁺ de part et d'autre de la membrane interne mitochondriale (fig b doc 2) **0.5**
+
+          → retour des protons H⁺ vers la matrice (diminution de la concentration des protons H⁺ dans le milieu extérieur) à travers les sphères pédonculées → phosphorylation de l'ADP et synthèse d'ATP (fig b doc 1) **0.5**
+        reasoning: |-
+          Quatre maillons, 0,5 point chacun. Suis les flèches du document 3, du pyruvate à l'ATP.
+
+          1. **Le pyruvate est dégradé** dans la matrice (acétyl-CoA, puis cycle de Krebs). Cela charge des transporteurs : on obtient **NADH,H⁺** et **FADH₂**.
+          2. **Ils donnent leurs électrons** à la chaîne, de T₁ à T₆. Au bout, c'est **O₂** qui les reçoit et devient H₂O. Voilà pourquoi **O₂ baisse** (document 1, figure a).
+          3. **Le passage des électrons fait sortir des H⁺** par T₁, T₄ et T₆. Voilà pourquoi **H⁺ augmente** dehors (document 2, figure b).
+          4. **Les H⁺ reviennent** dans la matrice par la **sphère pédonculée**. Ce retour lui donne l'énergie pour faire ADP + Pi → **ATP**. Voilà pourquoi **H⁺ redescend** et **ATP monte** (document 1, figure b).
+
+          **Ce qu'on écrit.** Ces quatre maillons avec des flèches. À chaque fois, dis **quelle courbe** tu viens d'expliquer.
+
+          **L'oubli fréquent :** raconter le schéma sans revenir aux courbes. La question demande d'expliquer les **variations**.
+      - id: "4"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 4 :** Pour comprendre la relation entre l'exposition à l'acide cyanhydrique (HCN) et les états d'asphyxie enregistrés suite aux explosions dans la zone industrielle du port de la ville de Tianjin, on propose les données du document 4.
+
+          La figure a du document 4 présente l'évolution des concentrations d'O₂ et d'ATP dans une suspension mitochondriale enrichie en O₂ et en ADP + Pi suite à l'ajout du NADH,H⁺ et du HCN. La figure b du même document représente le mécanisme de la phosphorylation oxydative au niveau de la mitochondrie et le site d'action du HCN.
+
+          [[figure:2021-n-x1-document-4a]]
+
+          [[figure:2021-n-x1-document-4b]]
+
+          **4.** En exploitant les données du document 4, **expliquer** l'asphyxie due à l'exposition à l'acide cyanhydrique. **(1pt)**
+        corrige_officiel: |-
+          **Explication de l'asphyxie due à l'exposition à l'HCN:** **1**
+
+          L'exposition à l'acide cyanhydrique (HCN) entraine l'inhibition du transporteur T₆ → les électrons n'arrivent plus à l'accepteur final qui est O₂ (Pas de réduction d'O₂) ce qui explique l'arrêt de la consommation d'O₂ → arrêt de la phosphorylation oxydative ce qui explique l'arrêt de la synthèse d'ATP.
+
+          ⇒ les cellules sont incapables d'utiliser l'O₂ même en sa présence d'où l'asphyxie.
+        reasoning: |-
+          **Ce qu'on lit.**
+
+          - Figure a : après l'ajout du HCN, les deux courbes deviennent **plates**. O₂ ne baisse plus (environ 37 UA). ATP ne monte plus (100 UA).
+          - Figure b : le HCN bloque **T₆**, le dernier transporteur, celui qui donne les électrons à O₂.
+
+          **Ce qu'on en déduit.** Une cause, puis ses effets :
+
+          1. HCN bloque T₆ ;
+          2. les électrons n'arrivent plus à O₂ : **O₂ n'est plus consommé** ;
+          3. la chaîne s'arrête, les H⁺ ne sortent plus : **plus d'ATP** ;
+          4. la cellule a de l'O₂, mais ne peut pas s'en servir. C'est l'**asphyxie**.
+
+          **Le piège :** écrire que l'O₂ manque. Il est bien là : à la fin de l'expérience, il en reste 37 UA. Ce qui manque, c'est la possibilité de l'**utiliser**.
