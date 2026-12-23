@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : quantité d’ADN (UA) en fonction du temps. De A à B, la quantité reste à q. De B à C, elle monte de q à 2q. De C à D, elle reste à 2q. Elle tombe à q de D à E et reste à q jusqu’à F. Elle tombe à q/2 de F à G et reste à q/2 jusqu’à H.">
+  <!--
+    Sujet de SVT 2024, session rattrapage, filière SM-A (RS 36F), exercice 1, document 2, page 2.
+    Tracé posé aux coordonnées du sujet, à une échelle près : q/2, q et 2q sont à 1/2, 1 et 2 fois la même hauteur.
+  -->
+  <path d="M53.3 277.4L53.3 19.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M53.3 9.6L57.8 19.6L48.8 19.6z" fill="var(--figure-ink)"/>
+  <path d="M53.3 277.4L519.9 277.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M529.9 277.4L519.9 281.9L519.9 272.9z" fill="var(--figure-ink)"/>
+  <path d="M53.3 79.4L64.1 79.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="44.6" y="84.4" fill="var(--figure-ink)" font-size="16" text-anchor="end">2q</text>
+  <path d="M53.3 178.1L64.1 178.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="44.6" y="183.1" fill="var(--figure-ink)" font-size="16" text-anchor="end">q</text>
+  <path d="M53.3 227L64.1 227" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="44.6" y="232" fill="var(--figure-ink)" font-size="16" text-anchor="end">q/2</text>
+  <path d="M53.3 178.1L213.8 178.1L286.6 79.4L367.2 79.4L367.2 178.1L417.6 178.1L417.6 227.0L518.4 227.0" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="73.4" y="165.1" fill="var(--figure-ink)" font-size="15" text-anchor="middle">A</text>
+  <text x="205.9" y="162.2" fill="var(--figure-ink)" font-size="15" text-anchor="middle">B</text>
+  <text x="287.3" y="68.6" fill="var(--figure-ink)" font-size="15" text-anchor="middle">C</text>
+  <text x="362.9" y="68.6" fill="var(--figure-ink)" font-size="15" text-anchor="middle">D</text>
+  <text x="378.7" y="170.9" fill="var(--figure-ink)" font-size="15" text-anchor="middle">E</text>
+  <text x="416.2" y="170.9" fill="var(--figure-ink)" font-size="15" text-anchor="middle">F</text>
+  <text x="430.6" y="218.4" fill="var(--figure-ink)" font-size="15" text-anchor="middle">G</text>
+  <text x="509.8" y="218.4" fill="var(--figure-ink)" font-size="15" text-anchor="middle">H</text>
+  <text x="64.8" y="25.4" fill="var(--figure-ink)" font-size="15" text-anchor="start">Quantité d’ADN (UA)</text>
+  <text x="509.8" y="269.5" fill="var(--figure-ink)" font-size="15" text-anchor="end">Temps</text>
+</svg>

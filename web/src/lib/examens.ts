@@ -34,7 +34,7 @@ export interface ExamExercice {
 export interface Epreuve {
   /** ex. "spc-2023-normale" — le segment d'URL. */
   id: string;
-  /** Le flux du sujet réel : "SPC" | "SM" | "SExp" | "SVT" (l'épreuve de SVT de la filière SVT). */
+  /** Le flux du sujet réel : "SPC" | "SM" | "SExp" | "SVT" (l'épreuve de SVT de la filière SVT) | "SVT-SM-A" (celle des SM-A). */
   filiere: string;
   /** La matière du produit : "pc" | "maths" | "svt". */
   matiere: string;
@@ -75,7 +75,7 @@ export interface Epreuve {
    * exactement besoin de cette somme-là — mais alors sous son vrai nom.
    */
   minutes: number;
-  /** Durée officielle de l'épreuve au bac (minutes) : SM 240, sinon 180. */
+  /** Durée officielle de l'épreuve au bac (minutes) : SM 240, SVT des SM-A 120, sinon 180. */
   dureeOfficielleMin: number;
   complete: boolean;
   exercices: ExamExercice[];
@@ -220,8 +220,14 @@ function sousOrdre(label?: string): [number, number] {
 }
 
 function matierePour(filiere: string): string {
-  if (filiere === "SVT") return "svt";
+  if (filiere === "SVT" || filiere === "SVT-SM-A") return "svt";
   return filiere === "SPC" ? "pc" : "maths";
+}
+
+/** La durée imprimée en tête du sujet (minutes). La SVT des SM-A : 2 h, coefficient 3 (NS 36F). */
+function dureePour(filiere: string): number {
+  if (filiere === "SM") return 240;
+  return filiere === "SVT-SM-A" ? 120 : 180;
 }
 
 /** Toutes les épreuves assemblables, complètes d'abord puis récentes d'abord. */
@@ -247,7 +253,7 @@ export function listEpreuves(): Epreuve[] {
           nbExercices: 0,
           restitution: false,
           minutes: 0,
-          dureeOfficielleMin: s.filiere === "SM" ? 240 : 180,
+          dureeOfficielleMin: dureePour(s.filiere),
           complete: false,
           exercices: [],
         };
@@ -361,6 +367,7 @@ export function epreuveTitre(ep: Epreuve): string {
 export function filiereLabel(f: string): string {
   if (f === "SPC") return "Physique-Chimie · Sciences Physiques";
   if (f === "SVT") return "SVT · Sciences de la Vie et de la Terre";
+  if (f === "SVT-SM-A") return "SVT · Sciences Maths A";
   if (f === "SM") return "Mathématiques · Sciences Maths";
   if (f === "SExp") return "Mathématiques · Sciences Expérimentales";
   return f;

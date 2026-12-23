@@ -134,9 +134,21 @@ test("aucune épreuve trop maigre n'est listée", () => {
   assert.deepEqual(maigres, [], `épreuves listées sous le seuil : ${maigres.join(", ")}`);
 });
 
-test("la durée officielle est celle du bac : SM 4 h, les autres 3 h", () => {
+test("la durée officielle est celle du bac : SM 4 h, la SVT des SM-A 2 h, les autres 3 h", () => {
   for (const e of EPREUVES)
-    assert.equal(e.dureeOfficielleMin, e.filiere === "SM" ? 240 : 180, `${e.id} (${e.filiere})`);
+    assert.equal(e.dureeOfficielleMin, { SM: 240, "SVT-SM-A": 120 }[e.filiere] ?? 180, `${e.id} (${e.filiere})`);
+});
+
+test("la SVT des SM-A et celle de la filière SVT sont deux épreuves distinctes", () => {
+  // Même matière, même année, même session, et parfois la même notion hôte : seul `source.filiere` les sépare.
+  const sma = EPREUVES.find((e) => e.id === "svt-sm-a-2024-normale");
+  const svt = EPREUVES.find((e) => e.id === "svt-2024-normale");
+  assert.ok(sma && svt, "les deux épreuves de 2024 normale sont listées");
+  assert.deepEqual([sma.matiere, sma.pts, sma.nbExercices, sma.restitution, sma.dureeOfficielleMin], ["svt", 20, 3, true, 120]);
+  assert.deepEqual([svt.matiere, svt.pts, svt.nbExercices, svt.restitution, svt.dureeOfficielleMin], ["svt", 20, 4, true, 180]);
+  for (const e of [sma, svt]) assert.ok(e.exercices.every((x) => x.entry.source.filiere === e.filiere), e.id);
+  assert.notEqual(filiereLabel("SVT-SM-A"), filiereLabel("SVT"));
+  assert.notEqual(filiereLabel("SVT-SM-A"), "SVT-SM-A");
 });
 
 test("nbExercices compte les EXERCICES du sujet, pas les morceaux servis", () => {

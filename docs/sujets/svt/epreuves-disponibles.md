@@ -67,7 +67,8 @@ Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2
 | Épreuve | Documents à surveiller |
 |---|---|
 | 2025 normale | **caryotype** (exercice 2) ; drosophiles et cycle d'un parasite (illustrations) ; carte |
-| 2024 normale, 2024 rattrapage | aucun impossible |
+| **2024 normale** | **tout, en mode examen** (filière `SVT-SM-A`) |
+| 2024 rattrapage | aucun impossible |
 | 2023 normale, 2023 rattrapage | plantes, léopards, éléphant, coupe de gonade (illustrations) |
 | 2022 normale | **photos de caryotypes** de moustique, doublées d'un schéma (exercice 2) |
 | 2022 rattrapage | cycle de la tulipe (long à redessiner) |

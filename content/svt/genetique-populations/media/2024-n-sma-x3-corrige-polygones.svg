@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 404" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Corrigé : les deux polygones de fréquences dans le même repère. Axe horizontal : classes, nombre de fruits par plant, de 16 à 32. Axe vertical : nombre de plants, de 0 à 60. Population P, trait plein : 24, 30, 36, 40, 45, 38, 30, 26 et 11 plants pour les classes 16 à 24, un seul sommet à 20. Population P′, tirets : 17, 33, 41, 45, 55, 30, 25, 18 et 16 plants pour les classes 24 à 32, un seul sommet à 28.">
+  <!--
+    Corrigé officiel de SVT 2024, session normale, filière SM-A (NR 36F), exercice 3, question 1, page 3.
+    Points calculés depuis les tableaux des documents 1 et 2. Échelle demandée respectée : 1 cm (50 unités) pour
+    10 plants, 0,5 cm (25 unités) par classe.
+  -->
+  <path d="M58 350L518 350" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M528.0 350.0L518.0 354.5L518.0 345.5z" fill="var(--figure-ink)"/>
+  <path d="M58 350L58 30" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M58.0 20.0L62.5 30.0L53.5 30.0z" fill="var(--figure-ink)"/>
+  <text x="49" y="354.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M53 300L58 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="304.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <path d="M53 250L58 250" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="254.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M53 200L58 200" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="204.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">30</text>
+  <path d="M53 150L58 150" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="154.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <path d="M53 100L58 100" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="104.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <path d="M53 50L58 50" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="49" y="54.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">60</text>
+  <path d="M83 350L83 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="83" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle">16</text>
+  <path d="M108 350L108 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M133 350L133 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="133" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle">18</text>
+  <path d="M158 350L158 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M183 350L183 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="183" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle">20</text>
+  <path d="M208 350L208 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M233 350L233 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="233" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle">22</text>
+  <path d="M258 350L258 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M283 350L283 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="283" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle">24</text>
+  <path d="M308 350L308 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M333 350L333 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="333" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle">26</text>
+  <path d="M358 350L358 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M383 350L383 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="383" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle">28</text>
+  <path d="M408 350L408 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M433 350L433 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="433" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle">30</text>
+  <path d="M458 350L458 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M483 350L483 355" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="483" y="370" fill="var(--figure-ink)" font-size="13" text-anchor="middle">32</text>
+  <text x="68" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="start">Nombre de plants</text>
+  <text x="528" y="390" fill="var(--figure-ink)" font-size="13" text-anchor="end">Classes</text>
+  <path d="M83 230L108 200L133 170L158 150L183 125L208 160L233 200L258 220L283 295" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M283 265L308 185L333 145L358 125L383 75L408 200L433 225L458 260L483 270" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <circle cx="83" cy="230" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="108" cy="200" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="133" cy="170" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="158" cy="150" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="183" cy="125" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="208" cy="160" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="233" cy="200" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="258" cy="220" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="283" cy="295" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="283" cy="265" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="308" cy="185" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="333" cy="145" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="358" cy="125" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="383" cy="75" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="408" cy="200" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="433" cy="225" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="458" cy="260" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <circle cx="483" cy="270" r="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0"/>
+  <path d="M330 20L366 20" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="374" y="24.6" fill="var(--figure-ink)" font-size="13" text-anchor="start">Population statistique P’</text>
+  <path d="M330 42L366 42" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="374" y="46.6" fill="var(--figure-ink)" font-size="13" text-anchor="start">Population statistique P</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma de la cellule en métaphase II. Trois chromosomes noirs à deux chromatides, un grand, un moyen et un petit, alignés au milieu de la cellule, sur la plaque équatoriale, entre deux asters reliés par le fuseau de division. Légendes : aster, fuseau de division, chromosome à deux chromatides, plaque équatoriale, membrane plasmique.">
+  <!--
+    Schéma de la maison, pas une figure officielle : le corrigé (RR 36F, page 1) dit ce que le schéma doit contenir,
+    sans en imprimer un. Les trois chromosomes sont ceux de la figure b du document 1.
+  -->
+  <circle cx="280" cy="146" r="128" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M266.6 56C168.0 96.5 168.0 195.5 266.6 236" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M273.0 56C222.0 96.5 222.0 195.5 273.0 236" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M280.0 56C280.0 96.5 280.0 195.5 280.0 236" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M287.0 56C338.0 96.5 338.0 195.5 287.0 236" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M293.4 56C392.0 96.5 392.0 195.5 293.4 236" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M162 146L398 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M267.197 41.7426L260.304 40.527" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M269.08 36.9469L263.199 33.1491" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M272.677 33.2589L268.734 27.4752" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M277.424 31.2578L276.037 24.3966" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M282.576 31.2578L283.963 24.3966" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M287.323 33.2589L291.266 27.4752" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M290.92 36.9469L296.801 33.1491" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M292.803 41.7426L299.696 40.527" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <g transform="translate(280 44) rotate(20)"><rect x="-6" y="-7" width="5" height="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/><rect x="2" y="-1" width="9" height="5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/></g>
+  <path d="M292.803 250.257L299.696 251.473" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M290.92 255.053L296.801 258.851" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M287.323 258.741L291.266 264.525" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M282.576 260.742L283.963 267.603" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M277.424 260.742L276.037 267.603" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M272.677 258.741L268.734 264.525" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M269.08 255.053L263.199 258.851" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M267.197 250.257L260.304 251.473" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <g transform="translate(280 248) rotate(200)"><rect x="-6" y="-7" width="5" height="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/><rect x="2" y="-1" width="9" height="5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/></g>
+  <path d="M196.0 116.0Q215.2 139.0 217.6 140.8Q220.0 142.6 222.4 140.8Q224.8 139.0 244.0 116.0M196.0 176.0Q215.2 153.0 217.6 151.2Q220.0 149.4 222.4 151.2Q224.8 153.0 244.0 176.0" fill="none" stroke="var(--figure-ink)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261.0 125.0Q276.2 139.0 278.1 141.1Q280.0 143.1 281.9 141.1Q283.8 139.0 299.0 125.0M261.0 167.0Q276.2 153.0 278.1 150.9Q280.0 148.9 281.9 150.9Q283.8 153.0 299.0 167.0" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M323.0 131.0Q335.0 139.0 336.5 141.2Q338.0 143.4 339.5 141.2Q341.0 139.0 353.0 131.0M323.0 161.0Q335.0 153.0 336.5 150.8Q338.0 148.6 339.5 150.8Q341.0 153.0 353.0 161.0" fill="none" stroke="var(--figure-ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="8" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="start">Aster</text>
+  <path d="M46 43L248 43" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M256.0 43.0L248.0 46.5L248.0 39.5z" fill="var(--figure-ink)"/>
+  <text x="8" y="114" fill="var(--figure-ink)" font-size="14" text-anchor="start">Chromosome à</text>
+  <text x="8" y="131" fill="var(--figure-ink)" font-size="14" text-anchor="start">deux chromatides</text>
+  <path d="M122 124L184 124" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M192.0 124.0L184.0 127.5L184.0 120.5z" fill="var(--figure-ink)"/>
+  <text x="8" y="212" fill="var(--figure-ink)" font-size="14" text-anchor="start">Fuseau de</text>
+  <text x="8" y="229" fill="var(--figure-ink)" font-size="14" text-anchor="start">division</text>
+  <path d="M76 212L206 198.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M214.0 198.0L206.4 202.3L205.7 195.3z" fill="var(--figure-ink)"/>
+  <text x="428" y="142" fill="var(--figure-ink)" font-size="14" text-anchor="start">Plaque</text>
+  <text x="428" y="159" fill="var(--figure-ink)" font-size="14" text-anchor="start">équatoriale</text>
+  <path d="M424 146L410 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M402.0 146.0L410.0 142.5L410.0 149.5z" fill="var(--figure-ink)"/>
+  <text x="428" y="228" fill="var(--figure-ink)" font-size="14" text-anchor="start">Membrane</text>
+  <text x="428" y="245" fill="var(--figure-ink)" font-size="14" text-anchor="start">plasmique</text>
+  <path d="M424 228L394.8 221.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M387.0 220.0L395.6 218.3L394.1 225.1z" fill="var(--figure-ink)"/>
+  <text x="280" y="316" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">Cellule en métaphase II (n = 3)</text>
+</svg>

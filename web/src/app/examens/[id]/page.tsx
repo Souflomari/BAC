@@ -68,7 +68,7 @@ function numeroSurLaCopie(label: string | undefined, id: string, parIdentifiant:
 }
 
 /** Les filières de l'application qui passent cette épreuve (« SExp » : PC et SVT ont la même épreuve de maths). */
-const FILIERES_DE: Record<string, FiliereId[]> = { SPC: ["pc"], SM: ["sm-a", "sm-b"], SExp: ["pc", "svt"], SVT: ["svt"] };
+const FILIERES_DE: Record<string, FiliereId[]> = { SPC: ["pc"], SM: ["sm-a", "sm-b"], SExp: ["pc", "svt"], SVT: ["svt"], "SVT-SM-A": ["sm-a"] };
 
 /** Les leçons interactives du chapitre d'un morceau, celles que cette filière étudie. */
 function leconsDe(x: Pick<ExamExercice, "subject" | "notionSlug">, filiere: string) {

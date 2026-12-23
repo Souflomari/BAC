@@ -464,3 +464,448 @@ entries:
           **L'oubli fréquent :** le maillon de la **reproduction**. Entre « elles meurent » et « la fréquence diminue », il faut dire qu'elles transmettent moins leur allèle.
 
           **Le piège :** écrire que les ailes « ont changé » pour s'adapter. Aucune drosophile ne change. C'est la **proportion** des phénotypes qui change.
+
+  # ── Filière SM-A (NS 36F). Suffixe « -sma » : la position sur la copie est la même que celle d'un sujet de la filière SVT.
+  # La partie I porte sur la méiose et le caryotype : elle se lit dans l'épreuve, pas dans « S'entraîner ».
+  - id: bk-2024-n-x0-sma
+    title: "Restitution des connaissances"
+    intro: |-
+      L'utilisation d'une calculatrice non programmable est autorisée
+    examen_seul: true
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Mathématiques A, code NS 36F, page 1 sur 4, durée 2 h, coefficient 3
+        (examen-national-svt-sciences-maths-a-2024-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 1 sur 3.
+        Barème : I 2 (0,5 x 4) + II 2 (0,5 x 4) + III 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II est servi donnée
+        par donnée. Les réponses du corrigé, imprimées sur une ligne, sont servies question par question.
+    questions:
+      - id: I-1-a
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **I. Répondez** sur votre feuille de production aux questions suivantes :
+
+          **1. Définissez : (1 pt)**
+
+          **a.** Méiose ;
+        corrige_officiel: |-
+          **1. Définitions** (Accepter toute définition correcte, à titre d'exemple) **:**
+
+          **a. Méiose :** Succession de deux divisions (réductionnelle et équationnelle) de cellules diploïdes aboutissant à la formation de cellules haploïdes **(0.5 pt)**
+        reasoning: |-
+          Une définition de la méiose dit trois choses :
+
+          - **combien de divisions** : deux, à la suite ;
+          - **d'où l'on part** : une cellule **diploïde** (2n chromosomes) ;
+          - **où l'on arrive** : quatre cellules **haploïdes** (n chromosomes).
+
+          Nomme les deux divisions, dans l'ordre : **réductionnelle**, puis **équationnelle**.
+
+          **L'oubli fréquent :** « diploïde » et « haploïde ». Sans ces deux mots, ta phrase pourrait décrire deux mitoses.
+      - id: I-1-b
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **b.** Caryotype.
+        corrige_officiel: |-
+          **b. Caryotype :** Représentation de l'ensemble des chromosomes métaphasiques d'une cellule, organisés et classés selon différents critères dont la taille et la position du centromère **(0.5 pt)**
+        reasoning: |-
+          Dis d'abord **ce que c'est** : la représentation de **tous** les chromosomes d'une cellule. Dis ensuite **comment ils sont rangés** : selon leur taille et la position de leur centromère.
+
+          Pourquoi « métaphasiques » ? En métaphase, les chromosomes sont le plus condensés : c'est là qu'on les voit le mieux.
+
+          **Le piège :** écrire « le nombre de chromosomes ». Le nombre se lit **sur** le caryotype, mais le caryotype est l'image entière, rangée.
+      - id: I-2-a
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **2. Citez : (1 pt)**
+
+          **a.** Deux différences entre le brassage intrachromosomique et le brassage interchromosomique.
+        corrige_officiel: |-
+          **2. a. Différences entre brassage intrachromosomique et brassage interchromosomique** (accepter deux différences parmi) **: (0.25 pt ×2)**
+
+          - Le brassage intrachromosomique se déroule pendant la prophase I alors que le brassage interchromosomique se déroule en anaphase I.
+          - Le brassage intrachromosomique résulte du crossing-over, alors que le brassage interchromosomique résulte de la séparation aléatoire des chromosomes homologues.
+          - Le brassage intrachromosomique concerne les chromosomes homologues, alors que le brassage interchromosomique concerne les paires de chromosomes.
+        reasoning: |-
+          Les noms t'aident : **intra** veut dire « à l'intérieur », **inter** veut dire « entre ».
+
+          | | Intrachromosomique | Interchromosomique |
+          |---|---|---|
+          | **Quand ?** | prophase I | anaphase I |
+          | **Comment ?** | crossing-over : deux homologues échangent un morceau | chaque paire se sépare au hasard, sans tenir compte des autres |
+
+          Deux lignes du tableau suffisent.
+
+          **Comment rédiger.** Une différence parle des **deux** : « l'un…, **alors que** l'autre… ». Si tu ne décris qu'un seul brassage, ce n'est pas une différence.
+      - id: I-2-b
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **b.** Deux caractéristiques d'une cellule en anaphase I.
+        corrige_officiel: |-
+          **b. Caractéristiques d'une cellule en anaphase I** (accepter deux caractéristiques telles que) **:**
+
+          - Séparation des chromosomes homologues sans clivage des centromères. **(0.25 pt)**
+          - Formation de deux lots chromosomiques haploïdes et chaque chromosome est bichromatidien **(0.25 pt)**
+        reasoning: |-
+          Imagine la cellule. Les deux chromosomes de chaque paire s'écartent : l'un va vers un pôle, l'autre vers le pôle opposé.
+
+          - Les **homologues** se séparent. Les centromères ne se coupent **pas**.
+          - Chaque chromosome qui voyage a donc encore **deux chromatides**. Un lot de n chromosomes arrive à chaque pôle.
+
+          **Le piège :** décrire l'anaphase II (ou la mitose). Là, les centromères se clivent, et ce sont les **chromatides** qui se séparent.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** sur votre feuille de production les couples (**1,…**), (**2,…**), (**3,…**), (**4,…**) et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1. La cellule ayant la formule chromosomique 2n=10, montre :**
+
+          **a.** dix tétrades chromosomiques à la prophase I ;
+
+          **b.** cinq tétrades chromosomiques à la prophase I ;
+
+          **c.** dix paires de chromosomes à l'anaphase II ;
+
+          **d.** cinq paires de chromosomes à l'anaphase II.
+        corrige_officiel: |-
+          **(1 ; b)** — **(0.5 pt)**
+        reasoning: |-
+          2n = 10 : la cellule a 10 chromosomes, donc **5 paires**.
+
+          En prophase I, les deux homologues d'une paire s'accolent. Ils forment une **tétrade** (4 chromatides). Une paire donne une tétrade : 5 paires, **5 tétrades**.
+
+          On élimine les autres :
+
+          - **a** : 10 est le nombre de chromosomes, pas de paires.
+          - **c** et **d** : à l'anaphase II, les homologues sont déjà partis dans deux cellules différentes. Il n'y a plus de paires.
+
+          Réponse **b**.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **2. La cellule mère, qui donne en télophase II des cellules avec une quantité d'ADN égale à "q", contient :**
+
+          **a.** une quantité "q" d'ADN en phase G₁;
+
+          **b.** une quantité "4q" d'ADN en phase G₂;
+
+          **c.** une quantité "2q" d'ADN en phase G₂;
+
+          **d.** une quantité "4q" d'ADN en phase G₁.
+        corrige_officiel: |-
+          **(2 ; b)** — **(0.5 pt)**
+        reasoning: |-
+          Remonte le temps à partir de la fin. Chaque division partage l'ADN en deux : en remontant, on multiplie par 2.
+
+          - Télophase II : **q** par cellule.
+          - Avant la deuxième division : **2q**.
+          - Avant la première division, donc en G₂ : **4q**.
+          - Avant la phase S, qui double l'ADN, donc en G₁ : **2q**.
+
+          On retient G₂ = 4q et G₁ = 2q. Seule la suggestion **b** convient.
+
+          **Le piège :** la suggestion d. Le nombre 4q est juste, mais la phase est fausse : en G₁, l'ADN n'est pas encore copié.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **3. La division équationnelle suit directement :**
+
+          **a.** la division réductionnelle et donne des cellules avec des chromosomes monochromatidiens ;
+
+          **b.** l'interphase et donne des cellules avec des chromosomes monochromatidiens ;
+
+          **c.** la division réductionnelle et donne des cellules avec des chromosomes bichromatidiens ;
+
+          **d.** l'interphase et donne des cellules avec des chromosomes bichromatidiens.
+        corrige_officiel: |-
+          **(3 ; a)** — **(0.5 pt)**
+        reasoning: |-
+          Deux choix se croisent.
+
+          - **Qu'y a-t-il juste avant ?** L'ordre est : interphase, division réductionnelle, division équationnelle. Il n'y a pas de nouvelle copie de l'ADN entre les deux divisions. On élimine b et d.
+          - **Que donne-t-elle ?** Elle sépare les deux chromatides de chaque chromosome. Chaque cellule reçoit des chromosomes à **une** chromatide : **monochromatidiens**. On élimine c.
+
+          Réponse **a**.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **4. Les mâles de certains insectes qui ont la formule chromosomique 2n=11AA+X sont :**
+
+          **a.** homogamétiques et produisent 100% de gamètes avec la formule n=11A+X ;
+
+          **b.** hétérogamétiques et produisent 100% de gamètes avec la formule n=11A+X ;
+
+          **c.** homogamétiques et produisent 50% de gamètes avec la formule n=11A+X ;
+
+          **d.** hétérogamétiques et produisent 50% de gamètes avec la formule n=11A+X.
+        corrige_officiel: |-
+          **(4 ; d)** — **(0.5 pt)**
+        reasoning: |-
+          Lis la formule : 11 paires d'autosomes (11AA) et **un seul** chromosome sexuel, X. Il n'y a pas de Y.
+
+          Pendant la méiose, ce X est seul : il va d'un côté, et rien ne va de l'autre. Le mâle fait donc deux sortes de gamètes :
+
+          - la moitié avec 11A + X ;
+          - l'autre moitié avec 11A, sans chromosome sexuel.
+
+          Deux sortes de gamètes : il est **hétéro**gamétique. La part des 11A + X est de **50 %**. Réponse **d**.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **III. Recopiez,** sur votre feuille de production, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre « **Vrai** » ou « **Faux** ». **(1 pt)**
+
+          **a.** Durant la prophase I, la duplication de l'ADN transforme les chromosomes monochromatidiens en chromosomes bichromatidiens.
+        corrige_officiel: |-
+          **a: Faux** — **(0.25 pt)**
+        reasoning: |-
+          La phrase décrit bien la duplication, mais au mauvais moment. L'ADN est copié pendant la **phase S** de l'interphase, **avant** la méiose.
+
+          En prophase I, les chromosomes ont déjà deux chromatides. **Faux**.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **b.** La fécondation donne des zygotes diploïdes et amplifie le brassage génétique résultant de la méiose.
+        corrige_officiel: |-
+          **b: Vrai** — **(0.25 pt)**
+        reasoning: |-
+          Vérifie les deux moitiés de la phrase.
+
+          - n + n = 2n : le zygote est bien **diploïde**.
+          - La méiose fait des gamètes très variés. La fécondation en réunit deux **au hasard** : le nombre de combinaisons devient bien plus grand.
+
+          Les deux sont justes : **Vrai**.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **c.** En métaphase II, les cellules sont haploïdes avec des chromosomes monochromatidiens.
+        corrige_officiel: |-
+          **c: Faux** — **(0.25 pt)**
+        reasoning: |-
+          « Haploïdes » est juste : la première division a déjà séparé les homologues.
+
+          « Monochromatidiens » est faux : les deux chromatides ne se séparent qu'à l'**anaphase II**, juste après. En métaphase II, chaque chromosome en a encore deux.
+
+          Une moitié fausse suffit : **Faux**.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **d.** Lors de la prophase II, le brassage intrachromosomique contribue à la formation des chromosomes recombinés.
+        corrige_officiel: |-
+          **d: Faux** — **(0.25 pt)**
+        reasoning: |-
+          Le brassage intrachromosomique est le crossing-over. Il a besoin de deux homologues **accolés**. Cela n'arrive qu'en prophase **I**.
+
+          En prophase II, les homologues sont dans deux cellules différentes : ils ne peuvent plus rien échanger. **Faux**.
+
+          **Le conseil :** dans un « vrai ou faux » sur la méiose, entoure d'abord le chiffre, I ou II. L'erreur s'y cache souvent.
+
+  - id: bk-2024-n-x1-sma
+    title: "Trois gènes de la drosophile et leur carte"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Mathématiques A, code NS 36F, pages 2 et 3 sur 4
+        (examen-national-svt-sciences-maths-a-2024-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 1 et 2
+        sur 3. Barème : 1,5 + 1,5 + 0,5 + 1 + 0,5 = 5. Coquilles gardées : « On propose » après une virgule, « de race pures » ;
+        dans le corrigé, « est égale à ». Le « s » minuscule des allèles est imprimé en cursive ; rendu par « s ».
+        Le corrigé écrit les génotypes liés en fraction à double trait. Document 3 : drosophiles simplifiées.
+    intro: |-
+      Pour étudier l'emplacement relatif, sur les chromosomes, des loci de trois gènes chez la drosophile : le gène **ss** (spineless) contrôlant "la longueur des soies", le gène **bw** (brown) contrôlant "la couleur des yeux" et le gène **eb** (ebony) contrôlant "la couleur du corps", On propose les données suivantes :
+
+      **Donnée 1 :**
+
+      Pour déterminer l'emplacement relatif des deux gènes **ss** et **bw**, on réalise les croisements 1 et 2 :
+
+      - **Croisement 1 :** entre des mâles de races pures "P₁" à soies normales et aux yeux rouges et des femelles de race pures "P₂" à soies courtes et aux yeux marron.
+      - **Croisement 2 :** entre des femelles de F₁ et des mâles à soies courtes et aux yeux marron.
+
+      Les résultats sont présentés dans le tableau du document 1 :
+
+      | Document 1 | Croisement 1 | Croisement 2 |
+      |---|---|---|
+      | **Parents** | P₁ ♂ × ♀ P₂ | (F₁) ♀ × ♂ (à soies courtes et aux yeux marron) |
+      | **Résultats** | **F₁ :** 100% à soies normales et aux yeux rouges. | **F₂ :** - 782 à soies normales et aux yeux rouges. |
+      | | **Remarque :** Le croisement réciproque donne les mêmes résultats. | - 776 à soies courtes et aux yeux marron. |
+      | | | - 768 à soies normales et aux yeux marron. |
+      | | | - 780 à soies courtes et aux yeux rouges. |
+    questions:
+      - id: "1"
+        revoir: pilote/transmission
+        stem: |-
+          **1. Déterminez**, en **justifiant** votre réponse, le mode de transmission des deux gènes étudiés. **(1.5 pt)**
+        corrige_officiel: |-
+          **Mode de transmission des deux gènes étudiés :**
+
+          **+ Premier croisement :**
+
+          - Les deux gènes sont portés par des autosomes **(0.25 pt)**
+          - L'allèle responsable des soies normales est dominant et l'allèle responsable des soies courtes est récessif **(0.25 pt)**
+          - L'allèle responsable des yeux rouges est dominant et l'allèle responsable des yeux marron est récessif **(0.25 pt)**
+
+          **Justification :** La génération F₁ est homogène à soies normales et aux yeux rouges et le croisement réciproque a donné les mêmes résultats **(0.25 pt)**
+
+          **+ Deuxième croisement :**
+
+          Les deux gènes sont indépendants. **(0.25 pt)**
+
+          **Justification :** Le deuxième croisement est un croisement-test qui a donné une génération F₂ composée de 4 phénotypes de proportions égales. **(0.25 pt)**
+        reasoning: |-
+          « Le mode de transmission » cache **trois** réponses. Pose-toi trois questions, dans l'ordre.
+
+          **1. Qui domine ?** Regarde la F₁ : toutes les mouches ont des soies normales et des yeux rouges. Ce qui se voit est **dominant**. Ce qui a disparu, soies courtes et yeux marron, est **récessif**.
+
+          **2. Autosome ou chromosome sexuel ?** Lis la remarque : le croisement réciproque (on échange les sexes des parents) donne les **mêmes** résultats. Le sexe ne joue pas : les deux gènes sont sur des **autosomes**.
+
+          **3. Liés ou indépendants ?** Regarde le croisement 2. Le mâle a les deux caractères récessifs : c'est un **croisement-test**. On trouve 782, 776, 768 et 780 : quatre phénotypes, à peu près **un quart** chacun. Les deux gènes sont **indépendants**.
+
+          **Ce que tu écris :** chaque réponse avec sa preuve. Les deux justifications valent 0,5 point à elles deux.
+      - id: "2"
+        revoir: pilote/transmission
+        stem: |-
+          **2. Réalisez** l'interprétation chromosomique du deuxième croisement, en **vous aidant** d'un échiquier de croisement. **(1.5 pt)**
+
+          ***Utilisez*** *les symboles : - S et s pour les allèles du gène responsable de la longueur des soies ;*
+
+          *- B et b pour les allèles du gène responsable de la couleur des yeux.*
+        corrige_officiel: |-
+          **L'interprétation chromosomique du deuxième croisement :**
+
+          | | F₁ ♀ | ♂ Individu double homozygote |
+          |---|:-:|:-:|
+          | Phénotypes : | [S ; B] | [s ; b] |
+          | Génotypes : **(0.25 pt)** | (S//s ; B//b) | (s//s ; b//b) |
+          | Gamètes : **(0.5 pt)** | ¼ S/B/ ; ¼ S/b/ ; ¼ s/B/ ; ¼ s/b/ | s/b/ 1 |
+
+          Échiquier de croisement **(0.5 pt)**
+
+          | γ♂ \ γ F₁ ♀ | S/ B/ ¼ | S/ b/ ¼ | s/ B/ ¼ | s/ b/ ¼ |
+          |:-:|:-:|:-:|:-:|:-:|
+          | s/ b/ 1 | S//s ; B//b [S,B] ¼ | S//s ; b//b [S,b] ¼ | s//s ; B//b [s,B] ¼ | s//s ; b//b [s,b] ¼ |
+
+          Génération F₂ : [S , B] ¼ ; [S , b] ¼ ; [s , B] ¼ ; [s , b] ¼ **(0.25 pt)**
+        reasoning: |-
+          Suis toujours le même ordre : phénotypes, génotypes, gamètes, échiquier, conclusion.
+
+          - **La femelle F₁** vient de deux races pures différentes. Elle a un allèle de chaque : S//s et B//b.
+          - **Le mâle** montre les deux caractères récessifs. Un seul génotype possible : s//s et b//b.
+
+          **Les gamètes.** Un gamète prend **un** allèle de chaque gène. Les gènes sont indépendants, donc la femelle fait quatre gamètes en parts égales : ½ × ½ = **¼** chacun. Le mâle n'en fait qu'une sorte : s b.
+
+          **L'échiquier** n'a donc qu'une ligne et quatre cases. Le gamète du mâle ne cache rien : chaque case montre directement le gamète de la femelle.
+
+          **Vérifie avec le document 1.** Total : 782 + 776 + 768 + 780 = 3 106. Un quart fait 776,5. Les quatre nombres sont tout près.
+
+          **Le piège :** écrire un gamète avec deux allèles du même gène, comme « S s ». Un gamète n'en porte qu'**un**.
+      - id: 3-a
+        revoir: pilote/transmission
+        stem: |-
+          **Donnée 2 :**
+
+          Pour déterminer l'emplacement relatif des deux gènes **"eb"** et **"ss"**, on réalise les croisements 3 et 4 :
+
+          - **Croisement 3 :** entre des individus "P₃" à soies normales et à corps gris et des individus "P₄" à soies courtes et à corps noir.
+          - **Croisement 4 :** entre des mâles de F'₁ et des femelles à soies courtes et à corps noir.
+
+          Les résultats sont présentés dans le tableau du document 2 :
+
+          | Document 2 | Croisement 3 | Croisement 4 |
+          |---|---|---|
+          | **Parents** | P₃ × P₄ | F'₁ ♂ × ♀ (à soies courtes et à corps noir) |
+          | **Résultats** | **F'₁ :** 100% à soies normales et à corps gris | **F'₂ :** 406 individus répartis comme suit : |
+          | | | - 201 à soies normales et à corps gris |
+          | | | - 205 à soies courtes et à corps noir |
+
+          **3.** En vous basant sur les résultats du 3ᵉᵐᵉ et du 4ᵉᵐᵉ croisement :
+
+          **a. Montrez** que les deux gènes **"eb"** et **"ss"** sont liés et que les résultats ne permettent pas de calculer la distance entre ces deux gènes. **(0.5 pt)**
+        corrige_officiel: |-
+          **a. Les gènes "eb" et "ss" sont liés car** (Accepter tout raisonnement correct tel) **:**
+
+          - Le croisement 4 est un croisement-test qui a donné une génération F'₂, composée seulement de deux phénotypes parentaux. **(0.25 pt)**
+          - L'absence de phénotypes recombinés dans la descendance (F'₂) ne permet pas de calculer la distance entre les deux gènes étudiés. **(0.25 pt)**
+        reasoning: |-
+          La question demande **deux** choses.
+
+          **Montrer que les gènes sont liés.** Le croisement 4 est un croisement-test : la femelle a les deux caractères récessifs. Avec des gènes indépendants, on aurait **quatre** phénotypes, un quart chacun. Ici il n'y en a que **deux** : 201 et 205. Ce sont ceux des parents P₃ et P₄. Les deux allèles d'un même chromosome sont restés ensemble : les gènes sont **liés**.
+
+          **Montrer qu'on ne peut pas calculer la distance.** La distance se calcule avec le pourcentage de **recombinés**. Ici, il n'y en a **aucun** : on n'a rien à compter.
+
+          **Le piège :** répondre « 0 recombiné, donc distance 0 ». La question 3.b explique pourquoi c'est faux : chez le mâle de la drosophile, il n'y a jamais de crossing-over.
+      - id: 3-b
+        revoir: pilote/transmission
+        stem: |-
+          **b.** Sachant que le linkage des gènes est absolu chez les mâles de la drosophile (absence de crossing-over), **proposez** le croisement qui permet de calculer la distance entre le gène **"eb"** et le gène **"ss"**, en **précisant** les génotypes des parents. **(1 pt)**
+
+          ***Utilisez*** *les symboles : "**E**" et "**e**" pour représenter les allèles du gène responsable de la couleur du corps.*
+        corrige_officiel: |-
+          **b. Le croisement qui permet de calculer la distance entre le gène "eb" et le gène "ss" :**
+
+          ♀ F'₁ (à soies normales et à corps gris) x ♂ (à soies courtes et à corps noir) **(0.5 pt)**
+
+          **Les génotypes des parents** :
+
+          - La femelle F'₁ : $\dfrac{S\ \ E}{\overline{\,s\ \ e\,}}$
+          - le mâle à soies courtes et à corps noir : $\dfrac{s\ \ e}{\overline{\,s\ \ e\,}}$ **(0.25 pt×2)**
+        reasoning: |-
+          Il nous faut des **recombinés**, donc un crossing-over **chez l'hybride**.
+
+          Dans le croisement 4, l'hybride F'₁ était le **mâle** : pas de crossing-over, pas de recombinés. La solution est d'**échanger les sexes** : l'hybride devient la **femelle**, et le double récessif devient le mâle.
+
+          **Les génotypes.** Les gènes sont liés : écris les deux allèles d'un même chromosome ensemble.
+
+          - Femelle F'₁ : elle a reçu S et E de P₃, s et e de P₄. Au-dessus du double trait, S E ; au-dessous, s e.
+          - Mâle : tout est récessif. s e au-dessus, s e au-dessous.
+
+          **Le piège :** écrire S//s E//e. Cette écriture est pour des gènes **indépendants**.
+      - id: "4"
+        revoir: pilote/transmission
+        stem: |-
+          La détermination de l'emplacement relatif des gènes étudiés sur les chromosomes chez la drosophile a permis de réaliser la carte factorielle simplifiée représentée par le document 3.
+
+          [[figure:2024-n-sma-x1-document-3]]
+
+          **4.** En exploitant les données du document 3, **déduisez** le pourcentage des phénotypes parentaux et le pourcentage des phénotypes recombinés attendus du croisement proposé. **(0.5 pt)**
+        corrige_officiel: |-
+          **- Le pourcentage des phénotypes recombinés** attendu correspond à la distance entre les deux gènes (eb) et (ss) :
+
+          70 cM - 58 cM = 12 cM ce qui correspond à 12% **(0.25 pt)**
+
+          **- Le pourcentage des phénotypes parentaux** attendu est égale à :
+
+          100% – 12 % = 88% **(0.25 pt)**
+        reasoning: |-
+          **Ce qu'on lit.** Les gènes ss et eb sont sur le **même** chromosome : ss à 58 cM, eb à 70 cM.
+
+          **Ce qu'on calcule.** La distance est l'écart entre les deux : 70 − 58 = **12 cM**.
+
+          **Ce qu'on en déduit.** 1 cM correspond à 1 % de recombinés. On attend donc **12 %** de recombinés. Le reste est parental : 100 − 12 = **88 %**.
+
+          **Pour aller plus loin :** il y a deux sortes de recombinés, donc 6 % chacune, et deux sortes de parentaux, donc 44 % chacune.
+
+          **Le piège :** prendre 58 ou 70 directement. Ce sont des positions depuis le haut du chromosome, pas la distance **entre** les deux gènes.

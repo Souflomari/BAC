@@ -552,3 +552,136 @@ entries:
           **La conclusion.** Une case sur deux donne b//b, un enfant sain. La probabilité est **½**, soit 50 %.
 
           **L'oubli fréquent :** ne pas justifier B//b. Beaucoup écrivent B//B « parce qu'il est malade », et trouvent zéro enfant sain. Regarde toujours les parents.
+
+  # Filière SM-A (NS 36F). Suffixe « -sma » : la filière SVT a aussi un exercice 2 en 2024 normale, plus haut.
+  - id: bk-2024-n-x2-sma
+    title: "Le favisme dans une famille"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Mathématiques A, code NS 36F, page 3 sur 4
+        (examen-national-svt-sciences-maths-a-2024-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 2 et 3
+        sur 3. Barème : 1 + 1 + 1,5 + 1,5 = 5. Documents 1 et 2 posés aux coordonnées du sujet ; dans le document 2, les
+        bandes d'une même ligne sont mises à la même hauteur.
+    intro: |-
+      Le favisme est une maladie héréditaire chez l'Homme qui est due à un déficit dans le métabolisme des globules rouges. Parmi ses symptômes : l'ictère (jaunisse), la fatigue et des douleurs abdominales. Pour étudier la transmission génétique de cette maladie, on propose le document 1 qui présente un arbre généalogique d'une famille dont certains membres sont atteints.
+
+      [[figure:2024-n-sma-x2-document-1]]
+    questions:
+      - id: "1"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1.** Sachant que l'individu II₅ ne porte pas l'allèle morbide, **déterminez** le mode de transmission de cette maladie. **(1 pt)**
+        corrige_officiel: |-
+          **Mode de transmission de cette maladie** (Accepter toute justification logique) **:**
+
+          - Les parents I₁ et I₂ sont sains et ont eu un enfant atteint (II₃), donc l'allèle responsable de la maladie est récessif **(0.5 pt)**
+          - Présence d'un homme atteint (III₅) dont le père (II₅) est sain et ne porte pas l'allèle morbide, donc le gène responsable de la maladie n'est pas porté par un autosome et non plus par le chromosome Y, donc le gène étudié est porté par le chromosome X. **(0.5 pt)**
+        reasoning: |-
+          Deux questions, toujours dans cet ordre.
+
+          **1. Dominant ou récessif ?** Cherche deux parents **sains** qui ont un enfant **atteint**. C'est le cas de I₁ et I₂, avec II₃. L'allèle de la maladie était là, caché. Un allèle qui se cache est **récessif**.
+
+          **2. Sur quel chromosome ?** L'énoncé donne un indice : II₅ ne porte **pas** l'allèle morbide. Or son fils III₅ est atteint. Essaie les trois cas :
+
+          - **Autosome ?** Pour être atteint, III₅ devrait recevoir un allèle morbide de **chaque** parent. Son père n'en a pas. Impossible.
+          - **Chromosome Y ?** III₅ tient son Y de son père, qui est sain. Impossible.
+          - **Chromosome X ?** III₅ tient son seul X de sa mère. Elle peut porter l'allèle sans être malade. **Possible.**
+
+          Il ne reste que le chromosome **X**.
+
+          **Le piège :** écrire « seuls des hommes sont atteints, donc c'est lié à X ». C'est un indice, pas une preuve. La preuve, c'est II₅ et III₅.
+      - id: "2"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          L'analyse de l'ADN, des différents allèles du gène étudié, chez certains individus de cette famille, a donné les résultats représentés dans le document 2.
+
+          [[figure:2024-n-sma-x2-document-2]]
+
+          **2. Vérifiez**, en **justifiant** votre réponse, si les résultats de l'analyse de l'ADN confirment ou non votre réponse à la question 1. **(1 pt)**
+        corrige_officiel: |-
+          **Confirmation de la réponse à la question 1** (Accepter toute réponse correcte) :
+
+          - Les individus III₁ et III₄ sont hétérozygotes et sains → l'allèle morbide est récessif. **(0.5 pt)**
+          - Chez les hommes (III₂ et III₅) le gène responsable de la maladie est représenté par un seul allèle → Il est porté par le chromosome X **(0.5 pt)**
+        reasoning: |-
+          **Ce qu'on lit.** Une bande montre qu'un type d'allèle est présent.
+
+          | Individu | Allèle normal | Allèle mutant | État |
+          |---|:-:|:-:|---|
+          | III₁ (femme) | oui | oui | saine |
+          | III₂ (homme) | oui | non | sain |
+          | III₄ (femme) | oui | oui | saine |
+          | III₅ (homme) | non | oui | atteint |
+
+          **Ce qu'on en déduit.**
+
+          - III₁ et III₄ ont l'allèle mutant, et pourtant elles sont **saines**. L'allèle mutant est bien **récessif**.
+          - Les deux femmes ont les deux types d'allèles. Chaque homme n'en a qu'**un**. C'est ce qu'on attend d'un gène porté par **X** : un homme n'a qu'un X.
+
+          **Pour être sûr :** une seule bande pourrait aussi venir de deux allèles identiques. Mais III₅ aurait alors reçu un allèle mutant de son père II₅, qui n'en a pas. Il n'a donc qu'un seul allèle.
+
+          **Ce que tu écris :** commence par « Oui, l'analyse confirme la réponse », puis donne tes deux preuves.
+      - id: "3"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **3.** En vous appuyant sur les documents 1 et 2, **déterminez** les génotypes des individus II₄, III₁ et III₅ en **justifiant** votre réponse. **(1.5 pt)**
+
+          ***Utilisez*** *les symboles « **F** » et « **f** » pour représenter les allèles du gène étudié.*
+        corrige_officiel: |-
+          **Génotype des individus :**
+
+          - II₄ : $X^{F}X^{f}$ femme saine qui a un garçon atteint **(0.5 pt)**
+          - III₁ : $X^{F}X^{f}$ femme saine portant les deux allèles **(0.5 pt)**
+          - III₅ : $X^{f}Y$ homme atteint **(0.5 pt)**
+        reasoning: |-
+          La maladie est récessive : f est l'allèle morbide, F l'allèle normal. Le gène est sur X : on écrit l'allèle en exposant sur le X.
+
+          - **III₅** est un homme atteint. Il n'a qu'un X, et ce X porte f : $X^{f}Y$. Le document 2 le confirme : une seule bande, celle de l'allèle mutant.
+          - **II₄** est saine : elle a au moins un F. Son fils III₅ a reçu d'elle son X, donc f. Elle a les deux : $X^{F}X^{f}$.
+          - **III₁** est une femme saine, et le document 2 montre ses deux bandes : $X^{F}X^{f}$.
+
+          **L'astuce :** commence par les hommes. Leur phénotype donne directement leur génotype. Puis remonte à la mère.
+
+          **Le piège :** écrire $X^{f}Y^{f}$. Le Y ne porte pas ce gène.
+      - id: "4"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **4.** En vous aidant d'un échiquier de croisement, **calculez** la probabilité pour que le couple (III₂ × III₃) donne naissance à un garçon atteint. **(1.5 pt)**
+        corrige_officiel: |-
+          **La probabilité pour que le couple (III₂ × III₃) donne naissance à un garçon atteint :**
+
+          - Le père III₂ est sain, son génotype est : $X^{F}Y$. **(0.25 pt)**
+          - Pour avoir un garçon atteint, la mère III₃ doit être hétérozygote avec un génotype : $X^{F}X^{f}$ **(0.25 pt)**
+          - La probabilité qu'elle soit hétérozygote est de 1/2 car elle est saine et issue d'une mère hétérozygote **(0.25 pt)**
+          - L'échiquier de croisement dans ce cas : **(0.5 pt)**
+
+          | γ III₂♂ \ γ III₃♀ | $X^{F}$ 1/2 | $X^{f}$ 1/2 |
+          |:-:|:-:|:-:|
+          | $X^{F}$ 1/2 | $X^{F}X^{F}$ ♀ [F] 1/4 | $X^{F}X^{f}$ ♀ [F] 1/4 |
+          | Y 1/2 | $X^{F}Y$ ♂ [F] 1/4 | $X^{f}Y$ ♂ [f] 1/4 |
+
+          - La probabilité pour que le couple (III₂ × III₃) donne naissance à un garçon atteint est : 1/4 x 1/2 = 1/8 **(0.25 pt)**
+        reasoning: |-
+          Commence par les parents.
+
+          - **III₂** est un homme sain : $X^{F}Y$. C'est certain.
+          - **III₃** est une femme saine. On ne connaît qu'**un** de ses allèles : F. L'autre est inconnu, et elle n'est pas dans le document 2.
+
+          **Quelle chance a III₃ de porter f ?** Son père II₅ lui donne forcément $X^{F}$. Sa mère II₄ est $X^{F}X^{f}$ : elle lui donne $X^{F}$ ou $X^{f}$, une chance sur deux chacun. III₃ est donc porteuse avec la probabilité **1/2**.
+
+          **Si elle est porteuse**, l'échiquier a quatre cases de 1/4. Une seule est un garçon atteint : $X^{f}Y$, soit **1/4**.
+
+          **On multiplie**, car il faut les deux à la fois : 1/2 × 1/4 = **1/8**.
+
+          **Les deux pièges :**
+
+          - oublier le 1/2 et répondre 1/4 : on ne sait pas si III₃ est porteuse ;
+          - confondre « un garçon atteint » et « atteint, sachant que c'est un garçon ». Ici, on compte la case sur **les quatre**, filles comprises.

@@ -27,6 +27,7 @@ const LIBELLE_ONGLET: Record<string, string> = {
   SExp: "Maths · PC / SVT",
   SM: "Maths · SM",
   SVT: "SVT · SVT",
+  "SVT-SM-A": "SVT · SM-A",
 };
 
 function resumer(ep: Epreuve): EpreuveResume {
@@ -47,10 +48,11 @@ function resumer(ep: Epreuve): EpreuveResume {
 export default function ExamensPage() {
   const epreuves = listEpreuves();
   const completes = epreuves.filter((e) => e.complete).length;
-  // Compté : la phrase du haut reste vraie quand une épreuve de SVT s'ajoute.
+  // Comptés : la phrase du haut reste vraie quand une épreuve de SVT s'ajoute.
   const nbSvt = epreuves.filter((e) => e.filiere === "SVT").length;
+  const nbSvtSma = epreuves.filter((e) => e.filiere === "SVT-SM-A").length;
 
-  const groupes: GroupeExamens[] = ["SPC", "SExp", "SM", "SVT"]
+  const groupes: GroupeExamens[] = ["SPC", "SExp", "SM", "SVT", "SVT-SM-A"]
     .map((id) => {
       const liste = epreuves.filter((e) => e.filiere === id).map(resumer);
       const libelleComplet = filiereLabel(id);
@@ -81,8 +83,8 @@ export default function ExamensPage() {
             l’épreuve, auto-évaluation au barème.
           </p>
           <p className="mt-3 max-w-[60ch] text-body-sm text-secondary">
-            En SVT, {nbSvt > 1 ? `${nbSvt} sujets` : "un seul sujet"} pour l’instant, de la
-            filière SVT. Pas encore ici&#8239;: les autres sujets de SVT, et ceux de
+            En SVT, pour l’instant&#8239;: filière SVT, {nbSvt} sujet{nbSvt > 1 ? "s" : ""}&#8239;;
+            filière SM-A, {nbSvtSma}. Pas encore ici&#8239;: les autres sujets de SVT, et ceux de
             physique-chimie des filières SM et SVT.
           </p>
         </div>

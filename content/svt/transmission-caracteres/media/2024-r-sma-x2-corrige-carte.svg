@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Carte factorielle du corrigé. Chromosome autosome : le gène de la forme des ailes et le gène de la couleur du corps, à 16.90 cM l’un de l’autre. Chromosome X : le gène de la couleur des yeux. Une échelle est légendée 1 cM.">
+  <!--
+    Corrigé de SVT 2024, session rattrapage, filière SM-A (RR 36F), exercice 2, question 5, page 3.
+    Traits et points aux coordonnées du corrigé, à une échelle près. « 1 cM » sous l'échelle est imprimé ainsi.
+  -->
+  <path d="M147.6 59.8L502.2 59.8" fill="none" stroke="var(--figure-ink)" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="241.8" cy="59.8" r="5.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="448.9" cy="59.8" r="5.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M341 46.2L256.1 46.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M246.1 46.2L256.1 41.7L256.1 50.7z" fill="var(--figure-ink)"/>
+  <path d="M341 46.2L427.1 46.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M437.1 46.2L427.1 50.7L427.1 41.7z" fill="var(--figure-ink)"/>
+  <text x="340.4" y="36.2" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">16.90 cM</text>
+  <path d="M511.5 16.4V12.1H534.4V16.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="522.7" y="31.3" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">1 cM</text>
+  <text x="246.8" y="81" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">gène : forme des ailes</text>
+  <text x="465" y="81" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">gène : couleur du corps</text>
+  <text x="15.5" y="54.8" fill="var(--figure-ink)" font-size="14" text-anchor="start">Chromosome</text>
+  <text x="15.5" y="71.8" fill="var(--figure-ink)" font-size="14" text-anchor="start">autosome</text>
+  <path d="M148.2 115.6L339.1 115.6" fill="none" stroke="var(--figure-ink)" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="271.6" cy="115.6" r="5.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="274" y="136.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">gène : couleur des yeux</text>
+  <text x="8.7" y="120.6" fill="var(--figure-ink)" font-size="14" text-anchor="start">Chromosome X</text>
+</svg>
