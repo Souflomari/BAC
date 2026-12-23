@@ -168,7 +168,10 @@ function ranger(part){
     pousse.forEach((du,t)=>{t.__push=(t.__push||0)+du;t.style.transform='translateY('+t.__push.toFixed(1)+'px)';});
     vic.forEach(t=>{const cur=t.__fsu,cible=Math.max(t.__fs0,cur-1.2/k);t.style.setProperty('font-size',cible.toFixed(1)+'px','important');t.__mien=t.style.getPropertyValue('font-size');t.__fsu=cible;});
   }
-  return T.some(t=>t.__push>DERIVE_MAX||t.__push&&boite(t).bottom>cadre.bottom-1);
+  // une étiquette seule qui glisse ne vaut pas de réduire toute la scène : il faut une pile (trois lignes loin de leur
+  // place, ou les lignes d'un tableau qui glissent toutes un peu et se posent sur ses traits)
+  const glisse=d=>T.filter(t=>t.__push>d).length;
+  return glisse(DERIVE_MAX)>2||glisse(8)>7||T.some(t=>t.__push&&boite(t).bottom>cadre.bottom-1);
 }
 let degTimer=0;const planDegonfle=()=>{clearTimeout(degTimer);degTimer=setTimeout(degonfler,120);};
 
