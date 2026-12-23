@@ -36,4 +36,8 @@ leçons, pas une. S'était ajouté : le mode examen n'avait aucune épreuve de S
 
 ## Plus tard
 
-Poids des anciennes notions et des polices, CSP, `/pilote/maquettes`.
+Poids des anciennes notions, CSP, `/pilote/maquettes`.
+
+**Poids, fait le 23 décembre** (téléphone, premier chargement) : accueil 1 079 → 390 ko, une leçon 1 127 → 570, ses
+exercices 951 → 488. Une seule police préchargée, plus de page tirée sans un geste. Les polices sont dans le dépôt : un
+build ne dépend plus de Google Fonts. `donnees-sweep` garde ces chiffres.

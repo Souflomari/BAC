@@ -28,9 +28,9 @@ scene("avancement", {
   build(g) {
     this.ti = titre(g, "", "");
     this.tete = XC.map((x) => { const r = E("rect", { x: x - CW / 2, y: 160, width: CW, height: 56, class: "cell" }, g); return { r, t: lab(g, x, 197, "", "tn-g s-ink", "middle", 28) }; });
-    lab(g, 56, 197, "mol", "tn-s s-c", "start", 22);
-    const lignes = [["état initial", "*x* = 0"], ["en cours", "*x*"], ["état final", "*x*_{f}"]];
-    this.lig = lignes.map(([a, b], r) => { const gg = E("g", {}, g); lab(gg, 56, YR[r] - 6, a, "tn-l s-ink", "start", 26); lab(gg, 56, YR[r] + 26, b, "tn-s s-c", "start", 22); return gg; });
+    lab(g, 34, 197, "mol", "tn-s s-c", "start", 22);
+    const lignes = [["initial", "*x* = 0"], ["en cours", "*x*"], ["final", "*x*_{f}"]];
+    this.lig = lignes.map(([a, b], r) => { const gg = E("g", {}, g); lab(gg, 34, YR[r] - 6, a, "tn-l s-ink", "start", 26); lab(gg, 34, YR[r] + 26, b, "tn-s s-c", "start", 22); return gg; });
     this.cel = [];
     for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
       const gg = E("g", {}, g), rect = E("rect", { x: XC[c] - CW / 2, y: YR[r] - 40, width: CW, height: CH, class: "cell" }, gg);

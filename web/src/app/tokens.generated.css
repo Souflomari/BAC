@@ -79,7 +79,8 @@
   --band-page: min(1760px, 100%);
   --gutter: clamp(1rem, 3vw, 4rem);
   --tracking-eyebrow: 0.14em;
-  --font-ui: var(--font-archivo);
+  --font-ui: var(--font-archivo-ext), var(--font-archivo-latin);
+  --font-reading-serif: var(--font-serif-grec), var(--font-serif-ext), var(--font-serif-latin);
   --font-mono: var(--font-geist-mono);
   --touch-target: 48px;
   --z-raised: 10;

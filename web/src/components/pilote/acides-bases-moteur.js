@@ -141,6 +141,7 @@ export function monterPilote(root) {
     const ixSub = (m, pre, lettre) => (lettre ? pre + IX[lettre] : IX[m] || (/_éq$/.test(m) ? m.slice(0, -3) + "<sub>éq</sub>" : m));
     const ix = (s) => typeof s !== "string" ? s : s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<\/?[a-zA-Z][^>]*>|\[\[[^\]]*\]\])/).map((p, i) => {
       if (i % 2 === 0) return p.replace(IXRE, ixSub);
+      if (/^<sup>.*_/.test(p)) return `<sup>${p.slice(5, -6).replace(IXRE, ixSub)}</sup>`;   // « pK_A » dans un exposant
       const f = /^\[\[([^\]|]+)\|([^\]]+)\]\]$/.exec(p);   // la fiche cliquable garde son étiquette typographiée
       return f ? `[[${f[1]}|${ix(f[2])}]]` : p;
     }).join("");
@@ -388,7 +389,7 @@ export function monterPilote(root) {
         verifie: {
           ...VF([
             [`${qr3S}`, true, `Oui : (10<sup>−${ph3}</sup>)² / (${C3v} − 10<sup>−${ph3}</sup>) ≈ ${qr3S}.`],
-            [`${qr3Int}`, false, `Acide supposé intact ([AH]_éq pris égal à C_3) : ici ${tau3P} % de l’acide a réagi, il faut garder C_3 − 10<sup>−${ph3}</sup> au dénominateur.`, "Que vaut [AH]_éq dans la ligne finale du tableau : C_3, ou C_3 − 10<sup>−pH</sup> ?"],
+            [`${qr3Int}`, false, `Acide supposé intact ([AH]_éq pris égal à C_3) : ici ${tau3P} % de l’acide a réagi, il faut garder C_3 − 10<sup>−${ph3}</sup> au dénominateur.`, "À l’équilibre, une partie de l’acide a réagi. Que vaut alors [AH]_éq : C_3, ou C_3 − 10<sup>−pH</sup> ?"],
             [`${qr3Sc}`, false, `Carré oublié au numérateur : [A⁻]_éq et [H₃O⁺]_éq valent chacun 10<sup>−${ph3}</sup>, soit (10<sup>−${ph3}</sup>)² en haut.`, "Combien d’ions produits multiplient leurs concentrations au numérateur ?"],
           ]),
           apres: { html: `<p>${qr2S} et ${qr3S} : le léger écart vient de l’arrondi du pH à deux décimales. Sans arrondi, les trois flacons donnent exactement la même valeur : K ≈ ${kaEx}.</p>` },

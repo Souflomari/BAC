@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 398" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Courbe de l’activité a, en becquerels, en fonction du temps t, en jours, sur un quadrillage. Elle part de 4 fois 10 puissance 6 à l’origine et décroît de moins en moins vite en se rapprochant de l’axe des temps. L’axe des temps est gradué 8, 16, 24 ; l’axe des activités est gradué de 1 à 4 fois 10 puissance 6.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 398" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Courbe de l’activité a, en becquerels, en fonction du temps t, en jours, sur un quadrillage. Elle part de 4 fois 10 puissance 6 à l’origine et décroît de moins en moins vite en se rapprochant de l’axe des temps. L’axe des temps est gradué 8, 16, 24 ; l’axe des activités est gradué de 1 à 4 fois 10 puissance 6.">
   <!--
     Sujet 2022 N, Exercice 2, Partie 2, figure 3 (page 4). Mesuré au pixel : 1 carreau = 8 jours et 10^6 Bq, trait fin à mi-carreau.
     Courbe calculée : a = 4.10^6 x 2^(-t/8) Bq ; elle passe comme au sujet par (8 ; 2.10^6), (16 ; 10^6), (24 ; 0,5.10^6).

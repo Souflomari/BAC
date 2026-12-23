@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 470" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : courbes de la variation de la température moyenne de la terre en °C, axe gradué de moins 1 à 6, de 1900 à 2100. De 1900 à 2000, une seule courbe, qui part un peu au-dessous de 0 et arrive à 0 en 2000. De 2000 à 2100, trois courbes qui montent en s’écartant. La plus haute, scénario 3 : sans mesures de réduction des émissions de CO2. Au milieu, scénario 2 : avec des mesures moyennes de réduction des émissions de CO2. La plus basse, scénario 1 : avec des mesures importantes de réduction des émissions de CO2.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 470" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : courbes de la variation de la température moyenne de la terre en °C, axe gradué de moins 1 à 6, de 1900 à 2100. De 1900 à 2000, une seule courbe, qui part un peu au-dessous de 0 et arrive à 0 en 2000. De 2000 à 2100, trois courbes qui montent en s’écartant. La plus haute, scénario 3 : sans mesures de réduction des émissions de CO2. Au milieu, scénario 2 : avec des mesures moyennes de réduction des émissions de CO2. La plus basse, scénario 1 : avec des mesures importantes de réduction des émissions de CO2.">
   <!--
     Sujet de SVT 2024, session normale, filière Sciences Physiques (NS 34F), exercice 3, document 4, page 6.
     Courbes posées d’après les tracés du PDF, à l’échelle de l’axe imprimé. Mesures en 2100 : scénario 3, 4,4 °C ; scénario 2, 2,5 °C ;
@@ -48,10 +48,10 @@
   <path d="M420 228.3L396 228.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
   <path d="M390 228.3L398 224.7L398 231.9z" fill="var(--figure-ink)"/>
   <text x="426" y="232.8" fill="var(--figure-ink)" font-size="13" font-weight="600">Scénario 1</text>
-  <text x="20" y="350" fill="var(--figure-ink)" font-size="13">Scénario 3 : sans mesures de réduction des émissions de CO<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3">.</tspan></text>
-  <text x="20" y="369" fill="var(--figure-ink)" font-size="13">Scénario 2 : avec des mesures moyennes de réduction des</text>
+  <text x="20" y="350" fill="var(--figure-ink)" font-size="13">Scénario 3 : sans mesures de réduction des émissions de CO<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3">.</tspan></text>
+  <text x="20" y="369" fill="var(--figure-ink)" font-size="13">Scénario 2 : avec des mesures moyennes de réduction des</text>
   <text x="20" y="388" fill="var(--figure-ink)" font-size="13">émissions de CO<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3">.</tspan></text>
-  <text x="20" y="407" fill="var(--figure-ink)" font-size="13">Scénario 1 : avec des mesures importantes de réduction des</text>
+  <text x="20" y="407" fill="var(--figure-ink)" font-size="13">Scénario 1 : avec des mesures importantes de réduction des</text>
   <text x="20" y="426" fill="var(--figure-ink)" font-size="13">émissions de CO<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3">.</tspan></text>
   <text x="270" y="460" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 4</text>
 </svg>

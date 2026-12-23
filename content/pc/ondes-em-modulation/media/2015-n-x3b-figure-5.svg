@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 452" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 5 : écran d&#x27;oscilloscope quadrillé. Une double flèche horizontale marquée 1div couvre un carreau. Une seule courbe : elle oscille rapidement et son amplitude varie périodiquement.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 452" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 5 : écran d&#x27;oscilloscope quadrillé. Une double flèche horizontale marquée 1div couvre un carreau. Une seule courbe : elle oscille rapidement et son amplitude varie périodiquement.">
   <!--
     Sujet 2015 N, Exercice 3, figure 5, relevée sur le scan (page 6), en divisions :
     u = 3 (1 + (2/3) cos(2π (x − 3)/8)) cos(2π (x − 3)/0,4). Écran de 14 × 12 divisions.

@@ -305,7 +305,7 @@ function classeLigne(j,n,st){return j>=n?'cache':`${!st.pari&&j<n-2?'ancien':''}
 function derivHTML(st){const n=lignesVues(st);
   return `<ol class="deriv">${st.deriv.map((x,j)=>`<li class="${classeLigne(j,n,st)}" data-l="${j}"><span class="m" data-display="1" data-tex="${esc(x.tex)}">${esc(x.alt||x.tex)}</span>${x.r?`<span class="raison">${motsHTML(tyP(x.r))}</span>`:''}</li>`).join('')}</ol>`;}
 function renderPanel(st){
-  $('#kicker').textContent=`${String(st.beat+1).padStart(2,'0')} — ${BEATS[st.beat].name}`;
+  $('#kicker').textContent=`${String(st.beat+1).padStart(2,'0')} — ${BEATS[st.beat].name}`;$('#kicker').dataset.tag=st.tag||'';
   const revoir=S.vu[st.k]||RM.matches;
   let h=`<div class="dit">${phrases(st).map(p=>`<p class="say${p.a!=null&&!revoir?' later':''}${p.fort?' fort':''}" data-a="${p.a!=null?p.a:-1}">${motsHTML(tyP(p.t))}</p>`).join('')}</div>`;
   if(st.tex)h+=texHTML(st.tex);

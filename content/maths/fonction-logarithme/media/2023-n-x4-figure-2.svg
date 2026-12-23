@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 410" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Courbe (C_g) dans un repère orthonormé. L’axe des abscisses est gradué de −1 à 4, l’axe des ordonnées de −3 à 1. La courbe est tracée à droite de l’axe vertical : elle monte depuis le bas de la figure, passe par un sommet entre les abscisses 0 et 1, puis descend jusqu’au bord droit. Un point de l’axe des abscisses est marqué α, entre 0 et 1.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 410" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Courbe (C_g) dans un repère orthonormé. L’axe des abscisses est gradué de −1 à 4, l’axe des ordonnées de −3 à 1. La courbe est tracée à droite de l’axe vertical : elle monte depuis le bas de la figure, passe par un sommet entre les abscisses 0 et 1, puis descend jusqu’au bord droit. Un point de l’axe des abscisses est marqué α, entre 0 et 1.">
   <!--
     Sujet 2023 N (Sciences Expérimentales), Problème, question 4 : courbe (C_g) de
     g(x) = f(x) - x = 2 - 2/x + (1 - ln x)² - x, calculée ; α résolu numériquement (0,3186).

@@ -243,7 +243,7 @@ export function scenesA(ctx, O) {
         return lab(g, x, 222, tete[c], "ci-g s-ink", "middle", 26);
       });
       lab(g, 30, 222, "mmol", "ci-s s-c", "start", 22);
-      const lignes = [["état initial", "*x* = 0"], ["en cours", "*x*"], ["état final", "*x*_{f}"]];
+      const lignes = [["initial", "*x* = 0"], ["en cours", "*x*"], ["final", "*x*_{f}"]];
       this.lig = lignes.map(([a, b], r) => {
         const gg = E("g", {}, g);
         lab(gg, 30, YR[r] + 30, a, "ci-l s-ink", "start", 22);

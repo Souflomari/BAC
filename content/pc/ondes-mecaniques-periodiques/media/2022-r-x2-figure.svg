@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 274" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Élongation y de M, en millimètres, en fonction du temps t, en millisecondes, sur un quadrillage fin. L’axe vertical porte 3, 0, −3 et −6 ; l’axe horizontal 10, 25, 35 et 45. La courbe reste d’abord sur l’axe des temps, puis oscille de façon sinusoïdale, d’amplitude constante, de part et d’autre de zéro.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 274" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Élongation y de M, en millimètres, en fonction du temps t, en millisecondes, sur un quadrillage fin. L’axe vertical porte 3, 0, −3 et −6 ; l’axe horizontal 10, 25, 35 et 45. La courbe reste d’abord sur l’axe des temps, puis oscille de façon sinusoïdale, d’amplitude constante, de part et d’autre de zéro.">
   <!--
     Sujet 2022 R, Exercice 2, Partie 1, figure sans numéro (upload-84519, page 3). Courbe calculée depuis le relevé au pixel :
     y = 0 jusqu'à 10 ms, puis y = 6 sin(2 pi (t - 10)/20) en mm. Mêmes graduations chiffrées que l'original, aucune de plus.

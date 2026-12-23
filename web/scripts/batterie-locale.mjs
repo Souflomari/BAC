@@ -38,6 +38,7 @@ const ETAPES = [
   ["QCM : refus", ["node", "scripts/indice-refus.mjs", "--porte"]],
   ["QCM : ruses", ["node", "scripts/eleve-ruse.mjs", "--porte"]],
   ["catalogue d'apprentissage", ["node", "--no-warnings", "--experimental-strip-types", "scripts/apprentissage-catalogue.mjs", "--strict"]],
+  ["typographie des figures", ["python3", "../scripts/typo-figures.py", "--porte", "../content/*/*/media/*.svg"]],
   ["modèle apprenant", ["node", "scripts/build-learner-inputs.mjs", "--verifie"]],
   ["migrations", ["node", "scripts/portes-migrations.mjs", "--porte"]],
   ["exercices des pilotes", ["node", "--no-warnings", "scripts/pilotes-exercices.mjs", "--porte"]],

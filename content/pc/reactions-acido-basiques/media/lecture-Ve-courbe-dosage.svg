@@ -145,7 +145,7 @@
          (le croisement n'est pas au bout) ; les descendre les met sur le
          repère vertical de V_E/2 ; les monter, sur les deux pointillés de pH.
          Elles restent où elles sont, et le chiffre est écrit ici. -->
-    <text x="248" y="248" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--figure-ink-soft)">demi-équivalence :<tspan x="248" dy="13">V<tspan dy="3" font-size="8">E</tspan><tspan dy="-3">/2 = 7,5 mL</tspan></tspan></text>
+    <text x="248" y="248" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--figure-ink-soft)">demi-équivalence :<tspan x="248" dy="13">V<tspan dy="3" font-size="8">E</tspan><tspan dy="-3">/2 = 7,5 mL</tspan></tspan></text>
     <text x="248" y="276" text-anchor="start" font-size="9.5" font-style="italic" fill="var(--figure-ink-soft)">pH ≈ pK<tspan dy="3" font-size="7">A</tspan><tspan dy="-3"> ≈ 4,8 —</tspan><tspan x="248" dy="12">pas non plus V</tspan><tspan dy="3" font-size="7">E</tspan></text>
   </g><!-- /step-3 -->
 

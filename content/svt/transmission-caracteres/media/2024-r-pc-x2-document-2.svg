@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : un fragment du gène PRG et la séquence peptidique correspondante, triplets 489 à 497, sens de lecture de gauche à droite. Chez une personne saine. Brin non transcrit : AAC GTG AAG GCT CGA TCC TGC GAG AAG. Brin transcrit : TTG CAC TTC CGA GCT AGG ACG CTC TTC. Séquence peptidique : Asn, Val, Lys, Ala, Arg, Ser, Cys, Glu, Lys. Chez une personne atteinte de DLFT. Brin non transcrit : AAC GTG AAG GCT TGA TCC TGC GAG AAG. Brin transcrit : TTG CAC TTC CGA ACT AGG ACG CTC TTC. Séquence peptidique : Asn, Val, Lys, Ala. Remarque : UGA, UAA et UAG sont des codons non-sens (codons STOP).">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : un fragment du gène PRG et la séquence peptidique correspondante, triplets 489 à 497, sens de lecture de gauche à droite. Chez une personne saine. Brin non transcrit : AAC GTG AAG GCT CGA TCC TGC GAG AAG. Brin transcrit : TTG CAC TTC CGA GCT AGG ACG CTC TTC. Séquence peptidique : Asn, Val, Lys, Ala, Arg, Ser, Cys, Glu, Lys. Chez une personne atteinte de DLFT. Brin non transcrit : AAC GTG AAG GCT TGA TCC TGC GAG AAG. Brin transcrit : TTG CAC TTC CGA ACT AGG ACG CTC TTC. Séquence peptidique : Asn, Val, Lys, Ala. Remarque : UGA, UAA et UAG sont des codons non-sens (codons STOP).">
   <!--
     Sujet de SVT 2024, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 2, document 2, page 4. Triplets et acides aminés contrôlés par le programme de tracé (complémentarité, code génétique).
   -->
   <rect x="4" y="4" width="552" height="446" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
   <rect x="8" y="19" width="7" height="7" fill="var(--figure-ink)"/>
-  <text x="20" y="28" fill="var(--figure-ink)" font-size="13" font-weight="600">Chez une personne saine :</text>
+  <text x="20" y="28" fill="var(--figure-ink)" font-size="13" font-weight="600">Chez une personne saine :</text>
   <text x="330" y="24" fill="var(--figure-ink)" font-size="12.5">Sens de lecture</text>
   <path d="M326 31L424 31" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
   <path d="M430 31L422 34.6L422 27.4z" fill="var(--figure-ink)"/>
@@ -67,7 +67,7 @@
   <ellipse cx="460" cy="154" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
   <text x="460" y="158.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Lys</text>
   <rect x="8" y="221" width="7" height="7" fill="var(--figure-ink)"/>
-  <text x="20" y="230" fill="var(--figure-ink)" font-size="13" font-weight="600">Chez une personne atteinte de DLFT :</text>
+  <text x="20" y="230" fill="var(--figure-ink)" font-size="13" font-weight="600">Chez une personne atteinte de DLFT :</text>
   <text x="20" y="256" fill="var(--figure-ink)" font-size="12">Numéros</text>
   <text x="20" y="270" fill="var(--figure-ink)" font-size="12">des triplets</text>
   <text x="118" y="263" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">489</text>
@@ -116,7 +116,7 @@
   <text x="214" y="360.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Lys</text>
   <ellipse cx="255" cy="356" rx="17" ry="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
   <text x="255" y="360.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Ala</text>
-  <text x="20" y="428" fill="var(--figure-ink)" font-size="13" font-weight="600">Remarque :</text>
+  <text x="20" y="428" fill="var(--figure-ink)" font-size="13" font-weight="600">Remarque :</text>
   <text x="102" y="428" fill="var(--figure-ink)" font-size="13">UGA, UAA et UAG sont des codons non-sens (Codons STOP)</text>
   <text x="280" y="472" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
 </svg>

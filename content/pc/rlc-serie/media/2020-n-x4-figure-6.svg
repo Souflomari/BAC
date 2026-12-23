@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 306" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 6 : courbe de l&#x27;intensité i, en milliampères, en fonction du temps en millisecondes, sur quadrillage. L&#x27;axe vertical porte les graduations 8, 4, 0, −4 et −8 ; l&#x27;axe horizontal les graduations 5, 10, 15, 20 et 25. La courbe part de l&#x27;axe et oscille entre deux niveaux fixes.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 306" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 6 : courbe de l&#x27;intensité i, en milliampères, en fonction du temps en millisecondes, sur quadrillage. L&#x27;axe vertical porte les graduations 8, 4, 0, −4 et −8 ; l&#x27;axe horizontal les graduations 5, 10, 15, 20 et 25. La courbe part de l&#x27;axe et oscille entre deux niveaux fixes.">
   <!--
     Sujet 2020 N, Exercice IV, figure 6, relevée sur le scan (page 6) :
     i = 8 cos(2π t/10 + π/2) = −8 sin(2π t/10), cadre de 0 à 30 ms et de ±10 mA,

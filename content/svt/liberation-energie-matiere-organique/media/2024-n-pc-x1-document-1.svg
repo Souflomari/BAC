@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 476" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : deux courbes. En ordonnée, poids du corps en grammes, de 0 à 45 ; en abscisse, temps en semaines, de 6 à 16, avec une coupure de l’axe avant 6 ; une double flèche de 6 à 16 est notée régime HFD. Losanges et trait plein : souris WT ; la courbe monte nettement. Ronds et pointillé : souris Cox6A ; la courbe monte peu et reste au-dessous. Au bout de la courbe WT, le schéma d’une grosse souris, notée obèse ; au bout de la courbe Cox6A, le schéma d’une souris plus mince, notée non obèse.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 476" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : deux courbes. En ordonnée, poids du corps en grammes, de 0 à 45 ; en abscisse, temps en semaines, de 6 à 16, avec une coupure de l’axe avant 6 ; une double flèche de 6 à 16 est notée régime HFD. Losanges et trait plein : souris WT ; la courbe monte nettement. Ronds et pointillé : souris Cox6A ; la courbe monte peu et reste au-dessous. Au bout de la courbe WT, le schéma d’une grosse souris, notée obèse ; au bout de la courbe Cox6A, le schéma d’une souris plus mince, notée non obèse.">
   <!--
     Sujet de SVT 2024, session normale, filière Sciences Physiques (NS 34F), exercice 1, document 1, page 2.
     Points posés aux coordonnées vectorielles du PDF, à l’échelle de l’axe imprimé. Mesures (6, 8, 10, 12, 14, 16 semaines) :
@@ -98,7 +98,7 @@
   <text x="480" y="188" fill="var(--figure-ink)" font-size="13" font-weight="600">Non</text>
   <text x="480" y="204" fill="var(--figure-ink)" font-size="13" font-weight="600">obèse</text>
   <rect x="12" y="404" width="536" height="34" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="4 3"/>
-  <text x="22" y="418" fill="var(--figure-ink)" font-size="12.5" font-weight="600">Remarque : Les dessins représentent les phénotypes des deux</text>
+  <text x="22" y="418" fill="var(--figure-ink)" font-size="12.5" font-weight="600">Remarque : Les dessins représentent les phénotypes des deux</text>
   <text x="22" y="433" fill="var(--figure-ink)" font-size="12.5" font-weight="600">souches de souris après 10 semaines de régime HFD.</text>
   <text x="280" y="466" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
 </svg>
