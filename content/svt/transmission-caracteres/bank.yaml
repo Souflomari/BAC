@@ -464,3 +464,183 @@ entries:
           **L'oubli fréquent :** le maillon de la **reproduction**. Entre « elles meurent » et « la fréquence diminue », il faut dire qu'elles transmettent moins leur allèle.
 
           **Le piège :** écrire que les ailes « ont changé » pour s'adapter. Aucune drosophile ne change. C'est la **proportion** des phénotypes qui change.
+
+  # 2023, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2023-rattrapage-filiere-svt.md.
+  - id: bk-2023-r-x3
+    title: "Couleur et longueur des poils chez les lapins"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière SVT, code RS 32F, page 5 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 0,75 + 0,75 + 1,25 + 0,5 = 3,25. Tournures
+        gardées : « des résultats de deux croisements suivants », « Justifier » ; dans le corrigé, « responsable à la couleur
+        blanche », « Genotype », « Gametes ». Le corrigé mêle ℓ et l droit pour le même allèle : gardé. Ses
+        parents, ses gamètes et le schéma fléché de la question 4 sont mis en tableaux.
+    intro: |-
+      Dans le cadre de l'étude de la transmission des caractères héréditaires chez les lapins, on propose l'étude des résultats de deux croisements suivants :
+
+      **1ᵉʳ croisement :** Réalisé entre un lapin gris et à poils longs avec une lapine blanche et à poils courts. Ce croisement donne une première génération F₁ composée de lapereaux tachetés et à poils longs.
+    note_maison: |-
+      **Question 4 :** le corrigé donne un croisement, [G, L] x [B, L] de races pures. D'autres croisements d'individus de F₂ donnent aussi 100 % de lapins tachetés à poils longs. Il suffit de croiser un gris et un blanc, dont **l'un au moins** est L//L : par exemple [G, L] de race pure x [B, ℓ], ou [G, ℓ] x [B, L] de race pure. Une réponse bien justifiée par son échiquier est juste.
+    questions:
+      - id: "1"
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **1.** Que peut-on **déduire** des résultats du 1ᵉʳ croisement **? Justifiez** votre réponse. **(0.75pt)**
+        corrige_officiel: |-
+          **Déduction à partir du premier croisement :**
+
+          - Cas de dihybridisme : étude de la transmission de deux caractères héréditaires **(0.25pt)**
+          - Le croisement a donné une génération F₁ **uniforme**, donc selon la première loi de Mendel les parents sont de lignées pures **(0.25pt)**
+          - Les individus de F₁ ont un phénotype parental pour le caractère longueur des poils et un phénotype **intermédiaire** pour le caractère couleur des poils :
+
+          → **dominance absolue :**
+
+          - l'allèle responsable des poils longs est dominant (L),
+          - l'allèle responsable des poils courts est récessif (ℓ),
+
+          → **codominance** entre l'allèle responsable de la couleur grise des poils (G) et l'allèle responsable à la couleur blanche des poils (B) **(0.25pt)**
+        reasoning: |-
+          Trois déductions, 0,25 point chacune.
+
+          **1. Combien de caractères ?** Deux : la couleur et la longueur des poils. C'est un **dihybridisme**.
+
+          **2. Les parents sont-ils purs ?** Toute la F₁ se ressemble. D'après la première loi de Mendel, les parents sont de **race pure**.
+
+          **3. Quelle dominance ?** Traite un caractère à la fois.
+
+          - **Longueur** : long × court donne tout **long**. Un des deux parents l'emporte : L domine ℓ.
+          - **Couleur** : gris × blanc donne du **tacheté**. Aucun des deux ne l'emporte, les deux se voient : G et B sont **codominants**.
+
+          **L'écriture le montre.** Pour la longueur, une majuscule et une minuscule : L et ℓ. Pour la couleur, deux majuscules : G et B.
+
+          **Le piège :** chercher un dominant pour la couleur. Quand la F₁ ne ressemble à aucun parent, il n'y en a pas.
+      - id: "2"
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **2.** Considérant que les deux gènes étudiés sont indépendants, **donnez** les génotypes des parents et des individus de la première génération F₁. **(0.75pt)**
+
+          ***N.B. On utilise les symboles : B ou G pour les allèles responsables de la couleur des poils et L ou ℓ pour les allèles responsables de la longueur des poils.***
+        corrige_officiel: |-
+          **Sachant que les deux gènes sont indépendants, les génotypes demandés :**
+
+          **- Génotypes des parents :**
+
+          → un lapin gris à poils longs : G//G L//L **(0.25pt)**
+
+          → une lapine blanche à poils courts : B//B ℓ//ℓ **(0.25pt)**
+
+          **- Génotype des individus de F₁ :**
+
+          → des lapereaux tachetés à poils longs : G//B L//ℓ **(0.25pt)**
+        reasoning: |-
+          **Les parents.** Ils sont de race pure : pour chaque gène, leurs deux allèles sont identiques.
+
+          - Lapin gris, poils longs : **G//G L//L**.
+          - Lapine blanche, poils courts : **B//B ℓ//ℓ**.
+
+          **La F₁.** Chaque lapereau reçoit un allèle de chaque parent, pour chaque gène : G et L du père, B et ℓ de la mère. Il est **G//B L//ℓ**.
+
+          **Vérifie avec l'aspect.** G et B ensemble : tacheté. L avec ℓ : poils longs. C'est bien ce que dit l'énoncé.
+
+          **Comment écrire.** Les gènes sont **indépendants** : ils sont sur deux paires de chromosomes. On écrit donc deux couples séparés, G//B puis L//ℓ.
+      - id: "3"
+        revoir: pilote/transmission
+        stem: |-
+          **2ᵉᵐᵉ croisement :** Réalisé entre les individus de la première génération F₁. Ce croisement donne une deuxième génération F₂.
+
+          **3. Établissez** l'échiquier de ce croisement, et **dégagez** les phénotypes obtenus et leurs proportions respectives. **(1.25pt)**
+        corrige_officiel: |-
+          **Interprétation des résultats de la génération F₂ issue du croisement entre les individus de la génération F₁ :**
+
+          | **Parents :** | ♂ F₁ | × ♀ F₁ |
+          |---|:-:|:-:|
+          | Phénotype : | [GB, L] | [GB, L] |
+          | Genotype: **(0.25pt)** | G//B L//ℓ | G//B L//ℓ |
+          | **Gametes:** **(0.25pt)** | G/ L/ ¼ ; G/ ℓ/ ¼ ; B/ L/ ¼ ; B/ ℓ/ ¼ | G/ L/ ¼ ; G/ ℓ/ ¼ ; B/ L/ ¼ ; B/ ℓ/ ¼ |
+
+          **Echiquier de croisement :** **(0.5pt)**
+
+          | γ♀ \ γ♂ | G/ L/ ¼ | G/ ℓ/ ¼ | B/ L/ ¼ | B/ ℓ/ ¼ |
+          |:-:|:-:|:-:|:-:|:-:|
+          | G/ L/ ¼ | **G//G L//L** [G,L] 1/16 | **G//G L//ℓ** [G,L] 1/16 | **G//B L//L** [GB,L] 1/16 | **G//B L//ℓ** [GB,L] 1/16 |
+          | G/ ℓ/ ¼ | **G//G L//ℓ** [G,L] 1/16 | **G//G l//l** [G,l] 1/16 | **G//B L//ℓ** [GB,L] 1/16 | **G//B ℓ//ℓ** [GB,l] 1/16 |
+          | B/ L/ ¼ | **G//B L//L** [GB,L] 1/16 | **G//B L//ℓ** [GB,L] 1/16 | **B//B L//L** [B,L] 1/16 | **B//B L//ℓ** [B,L] 1/16 |
+          | B/ ℓ/ ¼ | **G//B L//ℓ** [GB,L] 1/16 | **G//B ℓ//ℓ** [GB,l] 1/16 | **B//B L//ℓ** [B,L] 1/16 | **B//B ℓ//ℓ** [B,l] 1/16 |
+
+          On obtient les résultats suivants : **(0.25)**
+
+          [GB, L] 6/16 ; [G, L] 3/16 ; [B, L] 3/16 ; [GB,l] 2/16 ; [G,l] 1/16 ; [B,l] 1/16
+        reasoning: |-
+          **1. Les gamètes.** Un gamète prend un allèle de couleur **et** un allèle de longueur. Les gènes sont indépendants : les quatre combinaisons ont la même chance, ¼ chacune.
+
+          G/ L/, G/ ℓ/, B/ L/, B/ ℓ/
+
+          **2. L'échiquier.** Quatre gamètes de chaque côté : 16 cases, chacune de probabilité ¼ × ¼ = 1/16.
+
+          **3. La lecture.** Compte les cases, un phénotype à la fois.
+
+          | Phénotype | Aspect | Cases |
+          |---|---|:-:|
+          | [GB, L] | tacheté, long | 6/16 |
+          | [G, L] | gris, long | 3/16 |
+          | [B, L] | blanc, long | 3/16 |
+          | [GB, ℓ] | tacheté, court | 2/16 |
+          | [G, ℓ] | gris, court | 1/16 |
+          | [B, ℓ] | blanc, court | 1/16 |
+
+          **4. Vérifie.** 6 + 3 + 3 + 2 + 1 + 1 = 16.
+
+          **Une deuxième vérification.** Couleur seule : ¼ gris, ½ tacheté, ¼ blanc. Longueur seule : ¾ long, ¼ court. Tacheté **et** long : ½ × ¾ = 6/16. C'est bien cela.
+
+          **Le piège :** réciter 9/16, 3/16, 3/16, 1/16. Cette règle demande **deux** dominances. Ici, la couleur est codominante : il y a six phénotypes, pas quatre.
+      - id: "4"
+        revoir: pilote/transmission
+        stem: |-
+          Un éleveur de lapins désire produire une génération de lapins tachetés à poils longs.
+
+          **4. Déterminez** parmi les résultats obtenus en F₂, les parents que l'éleveur peut croiser pour avoir la plus grande proportion de lapins au phénotype recherché. **Justifier** votre réponse par un échiquier de croisement. **(0.5pt)**
+        corrige_officiel: |-
+          **Le croisement :**
+
+          - Le phénotype des lapins désiré par l'éleveur : [GB, L]
+          - le croisement qui permet d'obtenir la plus grande proportion du phénotype désiré [GB,L] est le croisement entre les deux races pures suivantes:
+
+          [G, L] x [B,L]
+
+          Ce croisement va nous donner 100% [GB,L] **(0,25pt)**
+
+          **Justification (**Interprétation chromosomique du croisement**)** **(0,25pt)**
+
+          | G//G L//L | x | B//B L//L |
+          |:-:|:-:|:-:|
+          | ↓ | | ↓ |
+          | 100% G/ L/ | | 100% B/ L/ |
+
+          → G//B L//L
+
+          100% [GB, L]
+        reasoning: |-
+          **Pars du résultat voulu.** Tacheté, c'est G//B. Pour en avoir **toujours**, un parent doit donner G à coup sûr, et l'autre B à coup sûr. Il faut donc croiser un **gris** (G//G) et un **blanc** (B//B).
+
+          **Et les poils longs ?** Le plus simple est de prendre deux parents L//L. Tous leurs petits ont les poils longs.
+
+          **L'échiquier.** Chaque parent ne fait qu'une sorte de gamète :
+
+          | | B/ L/ 100 % |
+          |:-:|:-:|
+          | **G/ L/ 100 %** | G//B L//L [GB, L] 100 % |
+
+          On obtient **100 %** de lapins tachetés à poils longs.
+
+          **Attention au mot « races pures ».** En F₂, un lapin [G, L] peut être L//L ou L//ℓ. On ne le voit pas à l'œil. Précise donc le génotype des parents : ici, les deux sont **L//L**. Un seul parent L//L suffirait. Mais deux parents L//ℓ donneraient ¼ de poils courts.
+
+          **Le piège :** croiser deux lapins tachetés, parce qu'on veut des tachetés. G//B × G//B n'en donne que la moitié. Un tacheté n'est jamais de race pure.

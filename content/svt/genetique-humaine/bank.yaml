@@ -552,3 +552,242 @@ entries:
           **La conclusion.** Une case sur deux donne b//b, un enfant sain. La probabilité est **½**, soit 50 %.
 
           **L'oubli fréquent :** ne pas justifier B//b. Beaucoup écrivent B//B « parce qu'il est malade », et trouvent zéro enfant sain. Regarde toujours les parents.
+
+  # 2023, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2023-rattrapage-filiere-svt.md.
+  - id: bk-2023-r-x2
+    title: "La maladie de Bruton : du gène à la population"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 5.75
+    duration_min: 35
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière SVT, code RS 32F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, pages 2 et 3 sur 4 (même adresse, « corrige »). Barème : 0,75 + 1 + 1 + 0,5 + 1 + 1 + 0,5 = 5,75.
+        Coquilles gardées : « d'origine bactériennes », « des lymphocyte B », « maladie du Bruton », « document 5 » pour
+        l'arbre, dont le cadre dit « Document 4 » ; dans le corrigé, « portée ». Deux valeurs du corrigé (le codon CCA et
+        0,000004) sont des retouches collées en image : la couche texte du PDF garde dessous « CAA » et « 0.000019 ».
+        On suit l'image. Le code génétique est le même tableau qu'en 2024 normale.
+    intro: |-
+      L'agammaglobulinémie ou maladie de Bruton est un déficit immunitaire qui se manifeste par un déficit dans la production de gammaglobulines γ (gamma). Elle se caractérise par des infections d'origine bactériennes et virales survenant le plus souvent durant la première année après la naissance. En absence de traitement, elle peut conduire à des complications graves.
+
+      **I.** Le gène impliqué dans cette maladie héréditaire est le gène **BTK** qui code pour **la protéine tyrosine kinase de Bruton (BTK)**. La BTK est impliquée dans l'activation de la maturation des cellules lymphoïdes pré-B en lymphocytes B fonctionnels circulants. Pour comprendre l'origine génétique de cette maladie, on propose l'exploitation des données suivantes :
+
+      **Donnée 1 :** Le document 1 présente les résultats du suivi de la maturation des lymphocytes chez un individu sain (Figure a) et chez un autre individu atteint par l'agammaglobulinémie (Figure b).
+
+      [[figure:2023-r-x2-document-1]]
+    note_maison: |-
+      **Question II :** le texte annonce le « document 5 ». L'arbre généalogique est le document 4 : l'épreuve n'a pas de document 5.
+
+      **Question 5 :** 1/350000 ≈ 0,00000286. Le corrigé coupe après le sixième chiffre et écrit 0.000002. L'arrondi correct est 0,000003. On obtient alors p = 0,999997 et 2pq = 0,000006, au lieu de 0.999998 et 0,000004. La méthode est la même : c'est elle qu'il faut montrer.
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** En vous basant sur le document 1, **montrez** la relation protéine- caractère. **(0.75pt)**
+        corrige_officiel: |-
+          **La relation protéine- caractère :**
+
+          - Chez l'individu sain :
+
+          Enzyme BTK fonctionnelle → Maturation des cellules pré-B en lymphocytes B → Individu sain **(0.25pt)**
+
+          - Chez l'individu atteint :
+
+          Enzyme BTK non fonctionnelle → Blocage de la maturation des cellules pré-B en lymphocytes B → Individu malade **(0.25pt)**
+
+          Donc toute modification de la protéine entraine une modification du caractère → Relation protéine caractère **(0.25pt)**
+        reasoning: |-
+          Dans ce document, la **protéine** est l'enzyme BTK. Le **caractère** est d'être sain ou malade.
+
+          Compare les deux figures. Tout est pareil jusqu'à la cellule pré-B. La différence est à la dernière flèche.
+
+          - **Figure a** : BTK fonctionnelle → la cellule pré-B devient un lymphocyte B mature → individu sain.
+          - **Figure b** : BTK non fonctionnelle → la maturation s'arrête → pas de lymphocytes B → individu malade.
+
+          **Pourquoi est-il malade ?** Les lymphocytes B donnent les plasmocytes, qui fabriquent les anticorps (les gammaglobulines). Sans eux, le corps se défend mal contre les microbes.
+
+          **L'oubli fréquent :** la phrase de conclusion. « Si la protéine change, le caractère change » vaut 0,25 point.
+      - id: 2-a
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2 :** Des chercheurs ont déterminé la séquence du gène BTK codant pour la protéine tyrosine kinase de Bruton (BTK). Le document 2 présente la séquence nucléotidique d'un fragment du brin non transcrit de l'allèle normal et celle d'un autre fragment non transcrit de l'allèle muté responsable de la maladie de Bruton. Le document 3 présente le tableau du code génétique.
+
+          [[figure:2023-r-x2-document-2]]
+
+          [[figure:2023-r-x2-document-3]]
+
+          **2. a.** A partir des documents 2 et 3, **donnez** les séquences d'ARNm et des acides aminés qui correspondent au fragment de l'allèle normal et au fragment de l'allèle muté. **(1pt)**
+        corrige_officiel: |-
+          **2.a- L'ARNm et la séquence d'acides aminés correspondant à :**
+
+          **- l'allèle normal :**
+
+          ARNm : **GAG-UAC-AUG-GCC-AAU-GGC-UGC-CUC-CUG-A** **(0.25pt)**
+
+          Séquence d'acides aminés : **Ac.Glu-Tyr-Met-Ala-Asn-Gly-Cys-Leu-Leu** **(0.25pt)**
+
+          **- l'allèle muté :**
+
+          ARNm : **GAG-UCA-UGG-CCA-AUG-GCU-GCC-UCC-UGA** **(0.25pt)**
+
+          Séquence d'acides aminés : **Ac.Glu-Ser-Trp-Pro-Met-Ala-Ala-Ser** **(0.25pt)**
+        reasoning: |-
+          **Le brin.** Le sujet donne le brin **non transcrit**. Il a la même séquence que l'ARNm : remplace chaque **T** par **U**, c'est tout.
+
+          **Les codons.** Coupe en triplets depuis la gauche, puis lis chaque codon dans le document 3.
+
+          | Codon n° | Allèle normal | Allèle muté |
+          |:-:|:-:|:-:|
+          | 1 | GAG → Ac.glu | GAG → Ac.glu |
+          | 2 | UAC → Tyr | UCA → Ser |
+          | 3 | AUG → Met | UGG → Trp |
+          | 4 | GCC → Ala | CCA → Pro |
+          | 5 | AAU → Asn | AUG → Met |
+          | 6 | GGC → Gly | GCU → Ala |
+          | 7 | UGC → Cys | GCC → Ala |
+          | 8 | CUC → Leu | UCC → Ser |
+          | 9 | CUG → Leu | UGA → **STOP** |
+
+          Chez l'allèle normal, il reste un A tout seul : son codon continue hors du fragment. Écris-le, mais ne le traduis pas.
+
+          **Le piège :** garder les triplets de l'allèle normal pour l'allèle muté. Recoupe **toujours** depuis le début.
+
+          **L'oubli fréquent :** le codon STOP. UGA n'est pas un acide aminé : la chaîne de l'allèle muté s'arrête à Ser.
+      - id: 2-b
+        revoir: pilote/expression-genetique
+        stem: |-
+          **b.** En vous basant sur les données précédentes, **expliquez** l'origine génétique de la maladie de Bruton. **(1pt)**
+        corrige_officiel: |-
+          **2.b- Origine génétique de la maladie de Bruton :**
+
+          Mutation au niveau de l'ADN par délétion du nucléotide (A), de la position 1427 (on accepte le raisonnement, en se basant sur le brin transcrit) et changement du cadre de lecture → synthèse d'une protéine Tyrosine Kinase de Bruton (BTK) modifiée et courte → pas d'activation de la maturation des cellules lymphoïdes des pré-B en LB → absence de LB fonctionnels circulants et apparition des symptômes de la maladie **(4x0,25pt)**
+        reasoning: |-
+          **Trouve la mutation.** Compare les deux séquences lettre par lettre :
+
+          - normal : GAGT**A**CATGG…
+          - muté : GAGTCATGG…
+
+          Il manque un **A**, le cinquième nucléotide. Le premier porte le numéro 1423. Le cinquième est donc 1423 + 4 = **1427**. Un nucléotide perdu, c'est une **délétion**.
+
+          **Raconte la suite, du gène au caractère.** Quatre maillons, 0,25 point chacun :
+
+          1. **ADN** : délétion de A en 1427. Tous les triplets qui suivent sont décalés : le **cadre de lecture** change.
+          2. **Protéine** : les acides aminés changent, puis un codon STOP arrive trop tôt. La BTK est modifiée et trop **courte**.
+          3. **Cellule** : cette BTK ne marche pas. Les cellules pré-B ne deviennent pas des lymphocytes B.
+          4. **Caractère** : sans lymphocytes B, pas d'anticorps. La maladie apparaît.
+
+          **Le piège :** parler de substitution. Compte les lettres : 28 pour l'allèle normal, 27 pour l'allèle muté. Une substitution garde le même nombre.
+      - id: "3"
+        stem: |-
+          **II.** Le document 5 présente l'arbre généalogique d'une famille dont certains membres sont atteints par l'agammaglobulinémie de Bruton.
+
+          [[figure:2023-r-x2-document-4]]
+
+          **3.** Sachant que le gène responsable de la maladie est porté par un chromosome sexuel, **déterminez,** en **justifiant** votre réponse, le mode de transmission de cette maladie. **(0.5pt)**
+        corrige_officiel: |-
+          **Mode de transmission de la maladie de Bruton avec justification:**
+
+          - **L'allèle responsable de la maladie est récessif :** des parents sains (par exemple le couple I₁ et I₂) donnent naissance à des enfants malades **(0.25pt)**
+          - **Le gène étudié est portée par le chromosome sexuel X** et non porté par le chromosome Y, car le père I₂ est de phénotype sain et donne naissance à des garçons atteints **(0.25pt)**
+        reasoning: |-
+          **Dominant ou récessif ?** Cherche deux parents sains qui ont un enfant malade. I₁ et I₂ sont sains ; II₅, II₈ et II₁₀ sont malades. L'allèle était donc présent chez un parent, mais caché : il est **récessif**.
+
+          **X ou Y ?** L'énoncé dit déjà que c'est un chromosome sexuel. Il reste à choisir.
+
+          Un père donne son **Y** à tous ses garçons. Si l'allèle était sur le Y, II₅ l'aurait reçu de son père I₂, et I₂ serait malade. Or I₂ est **sain**. Le gène est donc sur le **X**.
+
+          Conclusion : maladie **récessive, liée au chromosome X**.
+
+          **Le piège :** justifier le X par « il n'y a que des garçons malades ». C'est un indice, et on l'aurait aussi avec le Y. La preuve, c'est le père sain qui a des garçons malades.
+      - id: "4"
+        stem: |-
+          **4.** En vous aidant d'un échiquier de croisement, **calculez** la probabilité pour que le fœtus IV₂ soit atteint par la maladie du Bruton. **(1pt)**
+
+          ***NB : Utiliser les symboles B et b pour désigner les allèles du gène étudié.***
+        corrige_officiel: |-
+          **Calcul de la probabilité pour que le fœtus IV₂ soit atteint par la maladie :**
+
+          | Parents : | III₃ ♂ | x III₄ ♀ |
+          |---|:-:|:-:|
+          | Phénotypes : | [B] | [B] |
+          | Génotypes : **(0.25pt)** | XBY | XBXb |
+          | Gamètes : **(0.25pt)** | ½ XB et ½ Y | ½ XB et ½ Xb |
+
+          Echiquier de croisement : **(0.25pt)**
+
+          | Gamètes III₄ \ Gamètes III₃ | ½ XB | ½ Y |
+          |:-:|:-:|:-:|
+          | ½ XB | XBXB ♀ [B] ¼ | XBY ♂ [B] ¼ |
+          | ½ Xb | XBXb ♀ [B] ¼ | XbY ♂ [b] ¼ |
+
+          → La probabilité pour que le fœtus IV₂ soit atteint par la maladie est 25 % **(0.25pt)**
+        reasoning: |-
+          Le corrigé écrit XBXb sur une ligne. Tu peux mettre l'allèle en exposant : $X^{B}X^{b}$. C'est la même chose, et c'est plus clair.
+
+          **Les génotypes des parents.** Le corrigé ne les justifie pas. Voici comment les trouver.
+
+          - **III₃** est un homme sain. Il n'a qu'un X, et il porte B : $X^{B}Y$.
+          - **III₄** est saine : elle a au moins un B. Son père II₅ est malade, $X^{b}Y$. Il donne son seul X à toutes ses filles. Elle est donc $X^{B}X^{b}$ : saine, mais **porteuse**. Son fils malade IV₁ le confirme.
+
+          **Les gamètes.** Le père donne $X^{B}$ ou $Y$. La mère donne $X^{B}$ ou $X^{b}$. Chaque fois, une chance sur deux.
+
+          **L'échiquier.** Quatre cases, de probabilité ½ × ½ = ¼. Une seule est malade : $X^{b}Y$, un garçon.
+
+          La probabilité est **1/4**, soit 25 %.
+
+          **Le piège :** répondre ½. Ce serait juste si l'on savait déjà que le fœtus est un **garçon**. Ici, on ne connaît pas son sexe.
+      - id: 5-a
+        revoir: svt/genetique-populations
+        stem: |-
+          La prévalence de la maladie de Bruton est estimée à 1/350000 dans plusieurs populations à travers le monde.
+
+          En considérant que la population est en équilibre (obéit à la loi de Hardy-Weinberg) :
+
+          **5. a. Calculez** la fréquence de l'allèle responsable de la maladie de Bruton et de l'allèle normal.**(1pt)**
+        corrige_officiel: |-
+          **a- Calcul des fréquences :**
+
+          - La fréquence de l'allèle responsable de la maladie :
+
+          f(XbY) = f(b) = q = 1/350000 = 0.000002 **(0.5pt)**
+
+          - La fréquence de l'allèle normal :
+
+          p = 1-q = 1 – 0.000002 = 0.999998 **(0.5pt)**
+        reasoning: |-
+          **Le gène est sur le X : cela change le calcul.** Un homme n'a qu'un seul X, donc un seul allèle. S'il porte b, il est malade. La part d'hommes malades est donc **directement** la fréquence de l'allèle b.
+
+          Ici, comme dans le corrigé, on prend 1/350000 comme fréquence des hommes malades.
+
+          - Allèle de la maladie : q = 1/350000 ≈ 0,00000286, soit **0,000003** avec six chiffres après la virgule. C'est le NB imprimé après la question b qui le demande ; il vaut aussi ici.
+          - Allèle normal : p + q = 1, donc p = 1 − q = **0,999997**.
+
+          Le corrigé écrit 0.000002 et 0.999998, car il coupe le nombre au lieu de l'arrondir. Le chiffre suivant est 8 : on arrondit vers le haut. Montre ta division, et le correcteur verra d'où vient ton résultat.
+
+          **Le piège :** prendre la racine carrée, q = √(1/350000). C'est la méthode pour un gène porté par un **autosome**, où le malade a deux allèles b. Un homme n'en a qu'un ici.
+      - id: 5-b
+        revoir: svt/genetique-populations
+        stem: |-
+          **b. Calculez** la fréquence des femmes hétérozygotes pour le gène étudié. **(0.5 pt)**
+
+          ***NB : Donner les résultats avec six chiffres après la virgule.***
+        corrige_officiel: |-
+          **b- Calcul de la fréquence des femmes hétérozygotes pour le gène étudié :**
+
+          f(XBXb) = 2pq = 2 x 0.999998 x 0.000002 = 0,000004
+        reasoning: |-
+          Une femme a **deux** X. Pour elle, la loi de Hardy-Weinberg s'écrit comme d'habitude : p² + 2pq + q² = 1. Les hétérozygotes sont le terme du milieu, **2pq**.
+
+          2pq = 2 × 0,999997 × 0,000003 = **0,000006**
+
+          Le corrigé trouve 0,000004, parce qu'il part de 0.000002. Avec la fraction exacte, on obtient 0,0000057, soit bien 0,000006.
+
+          **Ce que ce nombre veut dire :** environ une femme sur 175 000 est porteuse. C'est **deux fois** la fréquence des hommes malades : comme p est presque égal à 1, 2pq vaut presque 2q.
+
+          **Le piège :** oublier le 2. L'allèle b peut venir de la mère ou du père : il y a deux façons d'être hétérozygote.

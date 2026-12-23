@@ -907,3 +907,144 @@ entries:
           Il y a cinq actions pour quatre éléments : une lettre reste seule. C'est **d**.
 
           **Le piège :** écrire (4, d) parce que « ATP » est dans la phrase. L'ATP n'hydrolyse pas l'ATP : il **est** hydrolysé. C'est la tête de myosine qui le fait.
+
+  # 2023, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2023-rattrapage-filiere-svt.md.
+  - id: bk-2023-r-x1
+    title: "L'énergie du sprinter"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière SVT, code RS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : 1 + 0,5 + 0,5 + 1 = 3. Hauteurs des barres mesurées
+        sur le scan : aucune valeur n'y est imprimée. Tournures du sujet gardées : « Kj », « d'entrainement »,
+        « entraineurs », « types de course menées chez des nageurs » ; dans le corrigé, « dispensée », « de de l'ATP ».
+    intro: |-
+      **Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Afin d'adapter les séances d'entrainement pour des sprinters professionnels de 100 m et de permettre aux entraineurs de comprendre l'origine de l'énergie utilisée par les muscles au cours de ce type d'exercice, on propose l'exploitation des données suivantes.
+
+      **Donnée 1 :** La quantité d'énergie est mesurée dans une fibre musculaire au repos et lors d'une course de 100m chez un individu adulte de 70kg. Le tableau du document 1 présente les résultats obtenus.
+
+      **Document 1**
+
+      | | | |
+      |---|---|:-:|
+      | Au repos | Quantité d'énergie correspondante à la quantité intracellulaire d'ATP (Kj) | **5.1 à 7.5** |
+      | lors d'une course de 100m | Quantité d'énergie intracellulaire dépensée (Kj) | **132** |
+    note_maison: |-
+      Document 3, figure a : chez les sprinters, on lit plutôt 33 % de fibres de type I et 67 % de type II. Le corrigé écrit 32 % et 68 %. L'écart vient de la lecture du graphique, il ne change pas la réponse.
+    questions:
+      - id: "1"
+        revoir: pilote/muscle
+        stem: |-
+          **1. En exploitant** les données du document 1, **montrez** la nécessité de régénérer l'ATP pour permettre le maintien de l'activité de contraction lors d'un effort musculaire. **(1pt)**
+        corrige_officiel: |-
+          **Exploitation du document 1 :**
+
+          - La quantité d'énergie dépensée lors d'une course de 100m (132 Kj ) est supérieure à la quantité d'énergie dispensée par la cellule au repos (5.1 à 7.5 Kj) produite par l'hydrolyse de de l'ATP intracellulaire **(0.75pt)**
+
+          → La nécessité de régénérer l'ATP pour le maintien de l'effort musculaire **(0.25 pt)**
+        reasoning: |-
+          Le document compare une **réserve** et une **dépense**.
+
+          - La réserve : l'ATP déjà présent dans le muscle au repos. Il contient 5,1 à 7,5 kJ.
+          - La dépense : une course de 100 m demande 132 kJ.
+
+          **Compare avec un calcul.** Prends la plus grande réserve : 132 ÷ 7,5 = 17,6. Même dans ce cas, la course demande **presque 18 fois** l'énergie de la réserve.
+
+          **Déduis.** La réserve serait vide dès les premiers mètres. Pourtant, le coureur finit la course. Le muscle **refabrique** donc de l'ATP pendant l'effort.
+
+          **L'oubli fréquent :** citer les deux nombres et s'arrêter. La phrase finale, « il faut donc régénérer l'ATP », vaut 0,25 point.
+      - id: "2"
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 2 :** Des études ont permis de déterminer la contribution relative de la voie aérobie et des voies anaérobies dans la régénération de l'ATP selon les types de course menées chez des nageurs de niveau olympique. Le document 2 présente les résultats de ces études.
+
+          [[figure:2023-r-x1-document-2]]
+
+          **2.** A partir des données du document 2, **déduisez** la relation entre la distance de la course et la contribution de chacune des voies aérobie et anaérobie dans la régénération de l'ATP. **(0.5pt)**
+        corrige_officiel: |-
+          **Déduction :**
+
+          Plus la distance de la course augmente plus la contribution de la voie aérobie augmente et celle des voies anaérobies diminue.
+        reasoning: |-
+          Suis une seule sorte de barres à la fois, de gauche à droite.
+
+          | Distance | Voie anaérobie (barres pleines) | Voie aérobie (barres vides) |
+          |---|:-:|:-:|
+          | 100 m | ≈ 88 % | ≈ 11 % |
+          | 400 m | ≈ 41 % | ≈ 58 % |
+          | 1500 m | ≈ 10 % | ≈ 89 % |
+
+          Les barres pleines baissent, les barres vides montent. Écris la relation avec « plus… plus… » : **plus** la distance est grande, **plus** la voie aérobie compte, et **moins** les voies anaérobies comptent.
+
+          La voie **aérobie** utilise le dioxygène. Les voies **anaérobies** n'en ont pas besoin.
+
+          **L'oubli fréquent :** ne parler que d'une voie. La question dit « chacune ».
+      - id: 3-a
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 3 :** L'observation microscopique a montré qu'il existe deux types de fibres musculaires : les fibres de type I et les fibres de type II. La mesure des proportions de ces deux types de fibres au niveau du muscle a permis d'obtenir les résultats présentés dans la figure (a) du document 3. Le tableau de la figure (b) du même document présente certaines caractéristiques des deux types de fibres musculaires.
+
+          [[figure:2023-r-x1-document-3a]]
+
+          **Document 3, figure b**
+
+          | | Fibres de type I | Fibres de type II |
+          |---|:-:|:-:|
+          | **Nombre de mitochondries** | **+++** | **+** |
+          | **Nombre de capillaires sanguins par fibre (UA)** | **4.5** | **3** |
+          | **Quantité de Myoglobine** | **+++** | **+** |
+
+          ***NB : La myoglobine est une molécule de nature protéique qui assure le stockage du dioxygène dans les fibres musculaires.***
+
+          **3. a.** En vous basant sur la figure (a) du document 3, **comparez** les proportions des fibres de type I et II entre les coureurs de fond et les sprinters. **(0.5pt)**
+        corrige_officiel: |-
+          **3.a- Comparaison :**
+
+          Les coureurs de fond ont des muscles riches en fibres de type I (70 %) contre 30% de fibres de type II par contre les sprinters ont des muscles riches en fibres de type II (68 %) contre 32% de fibres de type I
+        reasoning: |-
+          **Lis une barre empilée.** Le bas de la barre se lit directement sur l'axe. Pour le haut, fais une soustraction : 100 moins le bas.
+
+          | | Type I (en bas) | Type II (en haut) |
+          |---|:-:|:-:|
+          | Coureurs de fond | 70 % | 100 − 70 = 30 % |
+          | Sprinters | ≈ 33 % | 100 − 33 ≈ 67 % |
+
+          **Compare.** Chez les coureurs de fond, le type **I** domine. Chez les sprinters, c'est l'inverse : le type **II** domine.
+
+          **Le piège :** lire « 100 % » pour le type II, parce que la barre monte jusqu'à 100. Ce qui compte, c'est la **hauteur** du morceau, pas son sommet.
+      - id: 3-b
+        revoir: pilote/muscle
+        stem: |-
+          **b. En exploitant** les données de la figure (b) du document 3 et les données précédentes, **expliquez** l'origine de l'énergie utilisée par les sprinters professionnels. **(1pt)**
+        corrige_officiel: |-
+          **3.b- Explication :**
+
+          Les fibres de type II sont moins approvisionnées en O₂ (faible densité des capillaires irriguant la fibre ; faible taux de myoglobine) et pauvres en mitochondries (lieu de la respiration cellulaire) → faible consommation de dioxygène **(0.5pt)**
+
+          Chez les sprinters professionnels, les muscles sont riches en fibres de type II → métabolisme anaérobie associé à une régénération rapide en ATP nécessaire pour un effort de courte durée et de forte puissance **(0.5pt)**
+        reasoning: |-
+          Avance en deux temps : d'abord la **fibre**, ensuite le **sprinter**.
+
+          **1. La fibre de type II.** Prends chaque ligne de la figure b et dis ce qu'elle entraîne.
+
+          - Moins de capillaires (3 contre 4,5) : le sang apporte moins de dioxygène.
+          - Peu de myoglobine : la fibre stocke peu de dioxygène.
+          - Peu de mitochondries : la respiration, qui s'y déroule, est faible.
+
+          Cette fibre respire donc peu.
+
+          **2. Le sprinter.** Ses muscles ont surtout des fibres de type II (figure a). Son ATP vient donc surtout des voies **anaérobies**. Le document 2 va dans le même sens. Il porte sur des nageurs, mais il montre la même règle : plus l'épreuve est courte, plus ces voies comptent (près de 90 % sur 100 m).
+
+          **Pourquoi est-ce adapté ?** Ces voies refabriquent l'ATP très **vite**. C'est ce qu'il faut pour un effort bref et puissant.
+
+          **Le piège :** écrire que la fibre de type II ne respire **pas du tout**. Elle a des mitochondries, mais peu : sa respiration est faible, pas nulle.
