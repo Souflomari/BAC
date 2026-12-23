@@ -1,0 +1,426 @@
+# Annales de SVT, filière SM-A : la biométrie. Sujets et corrigés : docs/sujets/svt/epreuve-2024-*-filiere-sm-a.md.
+# L'énoncé et `corrige_officiel` sont mot pour mot ; `reasoning` et `note_maison` sont de nous.
+# `examen_seul` : seuls les SM-A étudient la biométrie, et ce chapitre est aussi celui de la filière SVT.
+notion: svt/genetique-populations
+
+entries:
+  - id: bk-2024-n-x3-sma
+    title: "Deux variétés de tomate en climat sec"
+    examen_seul: true
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 3"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Mathématiques A, code NS 36F, page 4 sur 4
+        (examen-national-svt-sciences-maths-a-2024-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 3 sur 3.
+        Barème : 1,5 + 0,5 + 1,5 + 1 + 0,5 = 5. Coquilles gardées : « Donnée1 », « Echelle ». Les formules du document 3 sont
+        des images sur le sujet, recopiées signe par signe, bornes de la somme comprises. La figure du corrigé est retracée
+        depuis les tableaux, à l'échelle demandée.
+    note_maison: |-
+      **Un détail sur P'.** L'énoncé donne un écart type de 2.14 pour la population P'. En refaisant le calcul avec le document 2, on trouve 2,149, donc 2,15 arrondi. Cela ne change rien : le coefficient de variation reste proche de 0,08.
+    intro: |-
+      La tomate (*Solanum lycopersicum*) est une plante largement cultivée pour son fruit riche en vitamines , en potassium et en fibres. Pour choisir la variété de tomate la plus adaptée à la saison sèche parmi deux variétés T₁ et T₂, connues par leur résistance au climat sec, on propose les données suivantes :
+
+      **Donnée1 :**
+
+      On a recensé le nombre de fruits produits par plant chez deux populations statistiques cultivées chacune dans un champ où le climat est sec : P de la variété T₁ et P' de la variété T₂. Les documents 1 et 2 présentent respectivement les résultats obtenus chez les deux populations statistiques P et P'.
+
+      **Document 1**
+
+      | Nombre de fruits | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 |
+      |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+      | **Nombre de plants** | 24 | 30 | 36 | 40 | 45 | 38 | 30 | 26 | 11 |
+
+      **Document 2**
+
+      | Nombre de fruits | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 |
+      |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+      | **Nombre de plants** | 17 | 33 | 41 | 45 | 55 | 30 | 25 | 18 | 16 |
+    questions:
+      - id: "1"
+        revoir: pilote/biometrie
+        stem: |-
+          **1. Réalisez,** sur votre feuille de production, et dans le même repère, le polygone des fréquences pour chacune des deux populations statistiques P et P'. **(1.5 pt)**
+
+          *Utilisez l'échelle :* ***1cm pour 10 plants et 0.5 cm pour chaque classe.***
+        corrige_officiel: |-
+          **Représentation** des polygones des deux populations :
+
+          [[figure:2024-n-sma-x3-corrige-polygones]]
+
+          - Respect de l'échelle des deux axes **(0.5 pt)**, polygones corrects **(0.5 pt)** pour chaque population.
+        reasoning: |-
+          **1. Les axes.** Le nombre de fruits va en bas : ce sont les classes, de 16 à 32. Le nombre de plants va sur l'axe vertical. Écris le nom de chaque axe.
+
+          **2. L'échelle.** 0,5 cm par classe : deux classes tous les centimètres. 1 cm pour 10 plants : 45 plants se placent à 4,5 cm de haut.
+
+          **3. Les points.** Un point par classe, à la hauteur de son nombre de plants. Relie les points de P par des segments, à la règle. Fais pareil pour P', avec un autre trait (des tirets, par exemple).
+
+          **4. La légende.** Dis quel trait est P et quel trait est P'.
+
+          **Attention à la classe 24 :** elle est dans les **deux** tableaux. P y a 11 plants, P' en a 17. Ce sont deux points différents : ne relie pas les deux polygones.
+      - id: "2"
+        revoir: pilote/biometrie
+        stem: |-
+          **2. Déduisez**, en **justifiant** votre réponse l'homogénéité de chaque population statistique. **(0.5 pt)**
+        corrige_officiel: |-
+          **Déduction :**
+
+          - **P** : population homogène → distribution unimodale des fréquences **(0.25 pt)**
+          - **P'** : population homogène → distribution unimodale des fréquences **(0.25 pt)**
+        reasoning: |-
+          Compte les **sommets** de chaque polygone.
+
+          - P : un seul sommet, à 20 fruits.
+          - P' : un seul sommet, à 28 fruits.
+
+          Un seul sommet : la distribution est **unimodale**, et la population est **homogène**. Deux sommets auraient montré un mélange de deux groupes.
+
+          **Le piège :** voir deux bosses sur la feuille et répondre « hétérogène ». Il y a deux bosses parce qu'il y a deux populations. Juge **chaque** polygone séparément.
+      - id: "3"
+        revoir: pilote/biometrie
+        stem: |-
+          **Donnée 2 :**
+
+          Pour évaluer le degré d'homogénéité d'une population statistique, on calcule la valeur du coefficient de variation **"$C_V$"** et on se réfère à une échelle de classification de ce coefficient. Le document 3 présente les formules de calcul et l'échelle de classification.
+
+          **Document 3**
+
+          **Formules de calcul**
+
+          - $C_V = \dfrac{\sigma}{\overline{x}}$ ;
+          - $\overline{x} = \dfrac{\sum_{1}^{i}(f_i\,x_i)}{n}$ ;
+          - $\sigma = \sqrt{\dfrac{\sum_{1}^{i} f_i\,(x_i - \overline{x})^2}{n}}$
+
+          **Echelle de classification**
+
+          | Coefficient de variation $C_V$ | Classification (homogénéité) |
+          |:-:|:-:|
+          | Supérieur à 0.4 | Absente |
+          | De 0.3 à 0.4 | Faible |
+          | De 0.2 à 0.3 | Acceptable |
+          | De 0.1 à 0.2 | Bonne |
+          | Inférieur à 0.1 | Excellente |
+
+          **3. Calculez** la moyenne arithmétique et l'écart type de la distribution statistique de la population P, en vous basant sur un tableau d'application du calcul des paramètres statistiques. **(1.5 pt)**
+        corrige_officiel: |-
+          Tableau d'application correct du calcul des paramètres statistiques (0.25 pt pour chaque colonne excepté les deux premières colonnes) **(1 pt)**
+
+          | Classes (xi) | $f_i$ | $f_i\,x_i$ | $x_i-\overline{x}$ | $(x_i-\overline{x})^2$ | $f_i(x_i-\overline{x})^2$ |
+          |:-:|:-:|:-:|:-:|:-:|:-:|
+          | 16 | 24 | 384 | - 3.72 | 13.8384 | 332.1216 |
+          | 17 | 30 | 510 | - 2.72 | 7.3984 | 221.952 |
+          | 18 | 36 | 648 | - 1.72 | 2.9584 | 106.5024 |
+          | 19 | 40 | 760 | - 0.72 | 0.5184 | 20.736 |
+          | 20 | 45 | 900 | 0.28 | 0.0784 | 3.528 |
+          | 21 | 38 | 798 | 1.28 | 1.6384 | 62.2592 |
+          | 22 | 30 | 660 | 2.28 | 5.1984 | 155.952 |
+          | 23 | 26 | 598 | 3.28 | 10.7584 | 279.7184 |
+          | 24 | 11 | 264 | 4.28 | 18.3184 | 201.5024 |
+          | **Total** | 280 | 5522 | | | 1384.272 |
+
+          Moyenne arithmétique : $\overline{X}$ = 19.72 **(0.25 pt)**
+
+          Ecart type : σ = 2.22 **(0.25 pt)**
+
+          **NB : Accepter des valeurs ± 0.01**
+        reasoning: |-
+          Le tableau rapporte **1 point** sur 1,5. Remplis-le colonne par colonne, sans rien sauter.
+
+          **1. L'effectif total.** Additionne les nombres de plants : n = 280.
+
+          **2. La colonne $f_i\,x_i$.** Classe × effectif. Première ligne : 16 × 24 = 384. Total : 5 522.
+
+          **3. La moyenne.** 5 522 ÷ 280 ≈ **19,72** fruits par plant. Il te la faut pour la suite.
+
+          **4. L'écart $x_i-\overline{x}$.** Première ligne : 16 − 19,72 = −3,72. Il est négatif sous la moyenne, positif au-dessus.
+
+          **5. Le carré.** (−3,72)² = 13,8384. Un carré n'est **jamais** négatif.
+
+          **6. Le carré fois l'effectif.** 24 × 13,8384 = 332,1216. Total : 1 384,272.
+
+          **7. L'écart type.** Divise par n, puis prends la racine : 1 384,272 ÷ 280 ≈ 4,944, et √4,944 ≈ **2,22** fruits par plant.
+
+          **Vérifie :** la moyenne doit tomber près du sommet du polygone (20). C'est le cas.
+
+          **Les deux oublis fréquents :** multiplier par $f_i$ à la dernière colonne, et prendre la racine à la fin. Sans la racine, tu as la **variance**, pas l'écart type.
+      - id: "4"
+        revoir: pilote/biometrie
+        stem: |-
+          **4. Calculez** la valeur de **"$C_V$"** pour chacune des deux populations statistiques P et P', sachant que pour la population P', la moyenne = 27.66 (fruit par plant) et l'écart type = 2.14 (fruit par plant), puis **déduisez** l'homogénéité de chacune des deux populations. **(1 pt)**
+        corrige_officiel: |-
+          - Population P : **$C_V$ =** 2.22/19.72 = 0.11 → Bonne homogénéité. **(0.25 pt ×2)**
+          - Population P' : **$C_V$ =** 2.14 / 27.66 = 0.077 → Excellente homogénéité. **(0.25 pt ×2)**
+        reasoning: |-
+          Le document 3 donne la formule : $C_V$ est l'écart type divisé par la moyenne.
+
+          - **P** : 2,22 ÷ 19,72 ≈ **0,11**. C'est entre 0,1 et 0,2 : homogénéité **bonne**.
+          - **P'** : 2,14 ÷ 27,66 ≈ **0,077**. C'est inférieur à 0,1 : homogénéité **excellente**.
+
+          $C_V$ n'a pas d'unité : on divise des fruits par des fruits.
+
+          **Le piège :** croire qu'un grand $C_V$ est bon signe. C'est l'inverse. Plus il est **petit**, plus les plants se ressemblent.
+      - id: "5"
+        revoir: pilote/biometrie
+        stem: |-
+          **5. Déterminez, en justifiant** votre réponse, la variété de tomate la plus adaptée au climat sec à choisir. **(0.5 pt)**
+        corrige_officiel: |-
+          La variété T₂ est la plus adaptée au climat sec. **(0.25 pt)**
+
+          **Justification :** Les deux variétés sont cultivées dans les mêmes conditions de sécheresse et on a obtenu une moyenne arithmétique, un mode et un degré d'homogénéité plus élevés chez P' **(0.25 pt)**
+        reasoning: |-
+          Rassemble ce que tu as déjà trouvé.
+
+          | | P (variété T₁) | P' (variété T₂) |
+          |---|:-:|:-:|
+          | Moyenne (fruits par plant) | 19,72 | 27,66 |
+          | Mode | 20 | 28 |
+          | $C_V$ | 0,11 | 0,077 |
+          | Homogénéité | bonne | excellente |
+
+          Les deux variétés poussent en climat sec. **T₂** donne plus de fruits par plant, et ses plants sont plus réguliers. On choisit **T₂**.
+
+          **L'oubli fréquent :** répondre « P' ». La question demande la **variété** : écris T₂.
+
+  - id: bk-2024-r-x0-sma
+    title: "Restitution des connaissances"
+    intro: |-
+      L'utilisation d'une calculatrice non programmable est autorisée
+    examen_seul: true
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session rattrapage, filière Sciences Mathématiques A, code RS 36F, page 1 sur 4, durée 2 h, coefficient 3
+        (examen-national-svt-sciences-maths-a-2024-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, page 1 sur 3.
+        Barème : I 2 (0,5 x 4) + II 2 (0,5 x 4) + III 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II est servi donnée
+        par donnée. Les réponses du corrigé, imprimées sur une ligne, sont servies question par question.
+    questions:
+      - id: I-1-a
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **I. Répondez** sur votre feuille de production aux questions suivantes :
+
+          **1. Définissez** les expressions suivantes en biométrie : **(1 pt)**
+
+          **a.** Variable ;
+        corrige_officiel: |-
+          **1. Accepter toute définition correcte, à titre d'exemple :**
+
+          **a. Variable :** Un caractère quantitatif mesurable, pouvant être représenté par différentes valeurs. **(0.5 pt)**
+        reasoning: |-
+          Une bonne définition dit deux choses :
+
+          - **ce que c'est** : un caractère qu'on peut **mesurer** ou **compter** ;
+          - **pourquoi ce nom** : il prend **plusieurs valeurs**, selon l'individu.
+
+          Un exemple aide : le nombre de fruits d'un plant, la longueur d'une graine.
+
+          **Le piège :** confondre la variable et sa fréquence. La variable, c'est ce qu'on mesure. La fréquence, c'est le nombre d'individus qui ont cette valeur.
+      - id: I-1-b
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **b.** Sélection artificielle.
+        corrige_officiel: |-
+          **b. Sélection artificielle :** Technique qui consiste à prendre des individus qui possèdent un phénotype désiré et les faire croiser entre eux dans le but d'améliorer un caractère génétique quantitatif **(0.5pt)**
+        reasoning: |-
+          Raconte ce que fait l'éleveur ou l'agriculteur, en trois temps :
+
+          - il **choisit** les individus qui ont le caractère voulu, par exemple les plus grosses graines ;
+          - il les **croise** entre eux ;
+          - il cherche à **améliorer** ce caractère dans la descendance.
+
+          **L'oubli fréquent :** le but. Sans « pour améliorer un caractère », ta phrase décrit un simple croisement.
+      - id: I-2-a
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **2. Citez** : **(1 pt)**
+
+          **a.** Deux caractéristiques d'une population statistique de race pure.
+        corrige_officiel: |-
+          **2. Accepter toute réponse correcte, à titre d'exemple :**
+
+          **a. Deux caractéristiques de la population statistique de race pure :**
+
+          - Distribution unimodale des fréquences **(0.25 pt)**
+          - Inefficacité de la sélection artificielle dans cette population **(0.25 pt)**
+        reasoning: |-
+          Dans une race pure, tous les individus ont le **même** patrimoine génétique pour ce caractère. Les petites différences viennent du milieu.
+
+          Deux conséquences :
+
+          - les valeurs se groupent autour d'**une seule** valeur : la distribution est **unimodale** ;
+          - choisir les plus grands ne change rien, car leurs allèles sont les mêmes que ceux des petits : la sélection est **inefficace**.
+      - id: I-2-b
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **b.** Deux intérêts de la représentation graphique par polygone de la distribution des fréquences de la variation d'un caractère quantitatif dans une population statistique.
+        corrige_officiel: |-
+          **b. Deux intérêts de l'établissement du polygone de la distribution des fréquences d'un caractère dans une population statistique** :
+
+          - Illustrer la variation quantitative **(0.25 pt)**
+          - Illustrer l'efficacité de la sélection artificielle **(0.25 pt)**
+        reasoning: |-
+          Demande-toi ce que tu **vois** sur un polygone, et que le tableau cache.
+
+          - On voit d'un coup d'œil **comment le caractère varie** : où sont les valeurs fréquentes, et si elles sont serrées ou étalées.
+          - On peut **comparer** le polygone des parents et celui des descendants. S'il s'est déplacé, la sélection a été **efficace**.
+
+          Le corrigé accepte toute réponse correcte. Par exemple : compter les sommets, pour savoir si la population est homogène.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** sur votre feuille de production les couples **(1,…), (2,…), (3,…), (4,…)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1. La variance est un paramètre statistique de :**
+
+          **a.** position qui désigne la distribution des valeurs de la variable autour du mode ;
+
+          **b.** dispersion qui désigne la distribution des valeurs de la variable autour du mode ;
+
+          **c.** position qui désigne la distribution des valeurs de la variable autour de la moyenne ;
+
+          **d.** dispersion qui désigne la distribution des valeurs de la variable autour de la moyenne.
+        corrige_officiel: |-
+          **(1 , d)** — **(0.5 pt)**
+        reasoning: |-
+          Deux choix se croisent.
+
+          - **Position ou dispersion ?** La variance dit si les valeurs sont serrées ou étalées. C'est un paramètre de **dispersion**. On élimine a et c.
+          - **Autour du mode ou de la moyenne ?** Dans sa formule, on calcule l'écart entre chaque valeur et la **moyenne**. On élimine b.
+
+          Réponse **d**.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **2. L'homogénéité des populations statistiques :**
+
+          **a.** augmente avec la diminution de l'écart type ;
+
+          **b.** diminue avec la diminution du mode ;
+
+          **c.** diminue avec l'augmentation de l'effectif de la population ;
+
+          **d.** augmente avec l'augmentation de l'intervalle de confiance.
+        corrige_officiel: |-
+          **(2 , a)** — **(0.5 pt)**
+        reasoning: |-
+          **Homogène** veut dire : les individus se ressemblent, leurs valeurs sont serrées autour de la moyenne. L'**écart type** mesure justement l'étalement. Plus il est petit, plus la population est homogène : **a**.
+
+          On élimine les autres :
+
+          - **b** : le mode dit **où** est la valeur la plus fréquente, pas si les valeurs sont serrées.
+          - **c** : ajouter des individus ne les rend pas plus différents.
+          - **d** : un intervalle plus large veut dire des valeurs plus étalées. C'est le contraire.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **3. Dans une population statistique homogène, le mode est un paramètre statistique de :**
+
+          **a.** position qui représente la plus grande valeur de la fréquence ;
+
+          **b.** position qui représente la valeur de la variable qui a la plus grande fréquence ;
+
+          **c.** dispersion qui représente la valeur de la variable qui a la plus grande fréquence ;
+
+          **d.** dispersion qui représente la plus grande valeur de la fréquence.
+        corrige_officiel: |-
+          **(3 , b)** — **(0.5 pt)**
+        reasoning: |-
+          - **Position ou dispersion ?** Le mode est un endroit sur l'axe de la variable : **position**. On élimine c et d.
+          - **Que lit-on ?** Trouve le sommet du polygone, puis descends sur l'axe **horizontal**. Le mode est la **valeur de la variable** qu'on y lit. On élimine a.
+
+          Réponse **b**.
+
+          **Exemple :** 45 plants ont 20 fruits, et c'est la classe la plus fréquente. Le mode est **20 fruits**, pas 45.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **4. Dans le cas de la variation discontinue, la variable peut prendre un nombre :**
+
+          **a.** limité de valeurs décimales de son intervalle de variation ;
+
+          **b.** illimité de valeurs décimales de son intervalle de variation ;
+
+          **c.** limité de valeurs entières de son intervalle de variation ;
+
+          **d.** illimité de valeurs entières de son intervalle de variation.
+        corrige_officiel: |-
+          **(4 , c)** — **(0.5 pt)**
+        reasoning: |-
+          Prends un exemple de variation discontinue : le nombre de petits par portée, entre 1 et 8.
+
+          - Une portée de 3,7 petits n'existe pas : les valeurs sont **entières**. On élimine a et b.
+          - Entre 1 et 8, il n'y a que 8 valeurs possibles : leur nombre est **limité**. On élimine d.
+
+          Réponse **c**.
+
+          **Pour comparer :** une longueur peut valoir 12,3 ou 12,34 mm. C'est la variation **continue**.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/biometrie
+        stem: |-
+          **III. Recopiez,** sur votre feuille de production, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre « **Vrai** » ou « **Faux** ». **(1pt)**
+
+          **a.** Le diagramme en bâtons est utilisé pour représenter graphiquement la distribution des fréquences des caractères quantitatifs à variation discontinue.
+        corrige_officiel: |-
+          **(a , vrai )** — **(0.25 pt)**
+        reasoning: |-
+          Variation discontinue : des valeurs séparées, 1, 2, 3… On trace un **bâton** par valeur, avec un vide entre deux bâtons. **Vrai**.
+
+          Pour une variation **continue**, on utilise un histogramme : des rectangles collés.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/biometrie
+        stem: |-
+          **b.** Pour calculer la variance on utilise le mode, les valeurs et les fréquences de la variable.
+        corrige_officiel: |-
+          **(b , faux )** — **(0.25 pt)**
+        reasoning: |-
+          Rappelle-toi la formule : on prend l'écart entre chaque valeur et la **moyenne**, on le met au carré, on multiplie par la fréquence.
+
+          Les valeurs et les fréquences y sont bien. Mais le mode n'y est pas : c'est la **moyenne** qu'il faut. **Faux**.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/biometrie
+        stem: |-
+          **c.** La sélection artificielle dans toute population statistique à distribution unimodale est inefficace.
+        corrige_officiel: |-
+          **(c , faux)** — **(0.25 pt)**
+        reasoning: |-
+          Le mot à surveiller est « **toute** ».
+
+          Une race pure a une distribution unimodale. Mais l'inverse n'est pas toujours vrai : une population peut avoir un seul sommet et réunir pourtant des individus aux allèles différents. Dans ce cas, la sélection peut être **efficace**. **Faux**.
+
+          **À retenir :** un seul sommet ne **prouve** pas la race pure. C'est l'inefficacité de la sélection qui le montre.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/biometrie
+        stem: |-
+          **d.** Dans une représentation graphique de la distribution des fréquences d'une variation quantitative discontinue, les valeurs de la variable sont portées sur l'axe des ordonnées.
+        corrige_officiel: |-
+          **(d , faux)** — **(0.25 pt)**
+        reasoning: |-
+          L'axe des **ordonnées** est l'axe vertical. On y met les **fréquences**.
+
+          Les valeurs de la variable vont en bas, sur l'axe des **abscisses**. **Faux**.

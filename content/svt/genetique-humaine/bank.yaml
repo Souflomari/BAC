@@ -1227,3 +1227,283 @@ entries:
           **Ce que cela veut dire :** pour une maladie dominante rare, presque tous les malades sont **hétérozygotes**.
 
           **L'oubli fréquent :** le 2 de 2pq.
+
+  # Filière SM-A (NS 36F). Suffixe « -sma » : la filière SVT a aussi un exercice 2 en 2024 normale, plus haut.
+  - id: bk-2024-n-x2-sma
+    title: "Le favisme dans une famille"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière Sciences Mathématiques A, code NS 36F, page 3 sur 4
+        (examen-national-svt-sciences-maths-a-2024-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 2 et 3
+        sur 3. Barème : 1 + 1 + 1,5 + 1,5 = 5. Documents 1 et 2 posés aux coordonnées du sujet ; dans le document 2, les
+        bandes d'une même ligne sont mises à la même hauteur.
+    intro: |-
+      Le favisme est une maladie héréditaire chez l'Homme qui est due à un déficit dans le métabolisme des globules rouges. Parmi ses symptômes : l'ictère (jaunisse), la fatigue et des douleurs abdominales. Pour étudier la transmission génétique de cette maladie, on propose le document 1 qui présente un arbre généalogique d'une famille dont certains membres sont atteints.
+
+      [[figure:2024-n-sma-x2-document-1]]
+    questions:
+      - id: "1"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1.** Sachant que l'individu II₅ ne porte pas l'allèle morbide, **déterminez** le mode de transmission de cette maladie. **(1 pt)**
+        corrige_officiel: |-
+          **Mode de transmission de cette maladie** (Accepter toute justification logique) **:**
+
+          - Les parents I₁ et I₂ sont sains et ont eu un enfant atteint (II₃), donc l'allèle responsable de la maladie est récessif **(0.5 pt)**
+          - Présence d'un homme atteint (III₅) dont le père (II₅) est sain et ne porte pas l'allèle morbide, donc le gène responsable de la maladie n'est pas porté par un autosome et non plus par le chromosome Y, donc le gène étudié est porté par le chromosome X. **(0.5 pt)**
+        reasoning: |-
+          Deux questions, toujours dans cet ordre.
+
+          **1. Dominant ou récessif ?** Cherche deux parents **sains** qui ont un enfant **atteint**. C'est le cas de I₁ et I₂, avec II₃. L'allèle de la maladie était là, caché. Un allèle qui se cache est **récessif**.
+
+          **2. Sur quel chromosome ?** L'énoncé donne un indice : II₅ ne porte **pas** l'allèle morbide. Or son fils III₅ est atteint. Essaie les trois cas :
+
+          - **Autosome ?** Pour être atteint, III₅ devrait recevoir un allèle morbide de **chaque** parent. Son père n'en a pas. Impossible.
+          - **Chromosome Y ?** III₅ tient son Y de son père, qui est sain. Impossible.
+          - **Chromosome X ?** III₅ tient son seul X de sa mère. Elle peut porter l'allèle sans être malade. **Possible.**
+
+          Il ne reste que le chromosome **X**.
+
+          **Le piège :** écrire « seuls des hommes sont atteints, donc c'est lié à X ». C'est un indice, pas une preuve. La preuve, c'est II₅ et III₅.
+      - id: "2"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          L'analyse de l'ADN, des différents allèles du gène étudié, chez certains individus de cette famille, a donné les résultats représentés dans le document 2.
+
+          [[figure:2024-n-sma-x2-document-2]]
+
+          **2. Vérifiez**, en **justifiant** votre réponse, si les résultats de l'analyse de l'ADN confirment ou non votre réponse à la question 1. **(1 pt)**
+        corrige_officiel: |-
+          **Confirmation de la réponse à la question 1** (Accepter toute réponse correcte) :
+
+          - Les individus III₁ et III₄ sont hétérozygotes et sains → l'allèle morbide est récessif. **(0.5 pt)**
+          - Chez les hommes (III₂ et III₅) le gène responsable de la maladie est représenté par un seul allèle → Il est porté par le chromosome X **(0.5 pt)**
+        reasoning: |-
+          **Ce qu'on lit.** Une bande montre qu'un type d'allèle est présent.
+
+          | Individu | Allèle normal | Allèle mutant | État |
+          |---|:-:|:-:|---|
+          | III₁ (femme) | oui | oui | saine |
+          | III₂ (homme) | oui | non | sain |
+          | III₄ (femme) | oui | oui | saine |
+          | III₅ (homme) | non | oui | atteint |
+
+          **Ce qu'on en déduit.**
+
+          - III₁ et III₄ ont l'allèle mutant, et pourtant elles sont **saines**. L'allèle mutant est bien **récessif**.
+          - Les deux femmes ont les deux types d'allèles. Chaque homme n'en a qu'**un**. C'est ce qu'on attend d'un gène porté par **X** : un homme n'a qu'un X.
+
+          **Pour être sûr :** une seule bande pourrait aussi venir de deux allèles identiques. Mais III₅ aurait alors reçu un allèle mutant de son père II₅, qui n'en a pas. Il n'a donc qu'un seul allèle.
+
+          **Ce que tu écris :** commence par « Oui, l'analyse confirme la réponse », puis donne tes deux preuves.
+      - id: "3"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **3.** En vous appuyant sur les documents 1 et 2, **déterminez** les génotypes des individus II₄, III₁ et III₅ en **justifiant** votre réponse. **(1.5 pt)**
+
+          ***Utilisez*** *les symboles « **F** » et « **f** » pour représenter les allèles du gène étudié.*
+        corrige_officiel: |-
+          **Génotype des individus :**
+
+          - II₄ : $X^{F}X^{f}$ femme saine qui a un garçon atteint **(0.5 pt)**
+          - III₁ : $X^{F}X^{f}$ femme saine portant les deux allèles **(0.5 pt)**
+          - III₅ : $X^{f}Y$ homme atteint **(0.5 pt)**
+        reasoning: |-
+          La maladie est récessive : f est l'allèle morbide, F l'allèle normal. Le gène est sur X : on écrit l'allèle en exposant sur le X.
+
+          - **III₅** est un homme atteint. Il n'a qu'un X, et ce X porte f : $X^{f}Y$. Le document 2 le confirme : une seule bande, celle de l'allèle mutant.
+          - **II₄** est saine : elle a au moins un F. Son fils III₅ a reçu d'elle son X, donc f. Elle a les deux : $X^{F}X^{f}$.
+          - **III₁** est une femme saine, et le document 2 montre ses deux bandes : $X^{F}X^{f}$.
+
+          **L'astuce :** commence par les hommes. Leur phénotype donne directement leur génotype. Puis remonte à la mère.
+
+          **Le piège :** écrire $X^{f}Y^{f}$. Le Y ne porte pas ce gène.
+      - id: "4"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **4.** En vous aidant d'un échiquier de croisement, **calculez** la probabilité pour que le couple (III₂ × III₃) donne naissance à un garçon atteint. **(1.5 pt)**
+        corrige_officiel: |-
+          **La probabilité pour que le couple (III₂ × III₃) donne naissance à un garçon atteint :**
+
+          - Le père III₂ est sain, son génotype est : $X^{F}Y$. **(0.25 pt)**
+          - Pour avoir un garçon atteint, la mère III₃ doit être hétérozygote avec un génotype : $X^{F}X^{f}$ **(0.25 pt)**
+          - La probabilité qu'elle soit hétérozygote est de 1/2 car elle est saine et issue d'une mère hétérozygote **(0.25 pt)**
+          - L'échiquier de croisement dans ce cas : **(0.5 pt)**
+
+          | γ III₂♂ \ γ III₃♀ | $X^{F}$ 1/2 | $X^{f}$ 1/2 |
+          |:-:|:-:|:-:|
+          | $X^{F}$ 1/2 | $X^{F}X^{F}$ ♀ [F] 1/4 | $X^{F}X^{f}$ ♀ [F] 1/4 |
+          | Y 1/2 | $X^{F}Y$ ♂ [F] 1/4 | $X^{f}Y$ ♂ [f] 1/4 |
+
+          - La probabilité pour que le couple (III₂ × III₃) donne naissance à un garçon atteint est : 1/4 x 1/2 = 1/8 **(0.25 pt)**
+        reasoning: |-
+          Commence par les parents.
+
+          - **III₂** est un homme sain : $X^{F}Y$. C'est certain.
+          - **III₃** est une femme saine. On ne connaît qu'**un** de ses allèles : F. L'autre est inconnu, et elle n'est pas dans le document 2.
+
+          **Quelle chance a III₃ de porter f ?** Son père II₅ lui donne forcément $X^{F}$. Sa mère II₄ est $X^{F}X^{f}$ : elle lui donne $X^{F}$ ou $X^{f}$, une chance sur deux chacun. III₃ est donc porteuse avec la probabilité **1/2**.
+
+          **Si elle est porteuse**, l'échiquier a quatre cases de 1/4. Une seule est un garçon atteint : $X^{f}Y$, soit **1/4**.
+
+          **On multiplie**, car il faut les deux à la fois : 1/2 × 1/4 = **1/8**.
+
+          **Les deux pièges :**
+
+          - oublier le 1/2 et répondre 1/4 : on ne sait pas si III₃ est porteuse ;
+          - confondre « un garçon atteint » et « atteint, sachant que c'est un garçon ». Ici, on compte la case sur **les quatre**, filles comprises.
+
+  - id: bk-2024-r-x3-sma
+    title: "Usher et Gardner, deux maladies dans une famille"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 3"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session rattrapage, filière Sciences Mathématiques A, code RS 36F, page 4 sur 4
+        (examen-national-svt-sciences-maths-a-2024-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, page 3 sur 3.
+        Barème : 2 + 1,5 + 1,5 = 5. Coquilles gardées : « hériditaires », « independants ». Arbre posé aux coordonnées du
+        sujet ; la légende, à droite de l'arbre sur le sujet, est placée dessous.
+    intro: |-
+      Dans le cadre de l'étude de la transmission de deux maladies hériditaires, gouvernées par deux gènes independants chez l'Homme :
+
+      - La maladie de Usher de type IB : responsable de la surdité et des troubles de la vision.
+      - La maladie de Gardner : responsable des lésions dento-maxillaires et des cancers du côlon.
+
+      On propose le document suivant qui représente l'arbre généalogique d'une famille dont certains membres sont atteints par une de ces maladies ou par les deux à la fois.
+
+      [[figure:2024-r-sma-x3-document]]
+    questions:
+      - id: "1"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1.** En vous basant sur le document, **déterminez**, en **justifiant** votre réponse, le mode de transmission de chacune des deux maladies. **(2 pts)**
+        corrige_officiel: |-
+          **Le mode de transmission des deux maladies :** (Accepter tout raisonnement correct)
+
+          **Pour la maladie de Usher de type IB :**
+
+          - Les parents I₁ et I₂ sont sains et ont eu des enfants (II₁ et II₂) atteints, donc l'allèle morbide est récessif **(0.25 pt)**
+          - La fille II₂ est atteinte et son père I₁ est sain, donc le gène responsable de la maladie n'est pas porté par le chromosome X **(0.25 pt)**
+          - Le garçon II₁ est atteint et son père I₁ est sain, donc le gène responsable de la maladie n'est pas porté par le chromosome Y **(0.25 pt)**
+          - Donc le gène responsable de cette maladie est porté par un autosome. **(0.25 pt)**
+
+          **Pour la maladie de Gardner :**
+
+          - Les parents I₃ et I₄ sont atteints et ont une fille saine donc l'allèle morbide est dominant **(0.25 pt)**
+          - La fille II₆ est saine et son père I₃ est atteint, donc le gène responsable de la maladie n'est pas porté par le chromosome X **(0.25 pt)**
+          - Le gène responsable de la maladie n'est pas porté par le chromosome Y : présence des femmes atteintes **(0.25 pt)**
+          - Donc le gène responsable de cette maladie est porté par un autosome. **(0.25 pt)**
+        reasoning: |-
+          Traite **une maladie à la fois**. Pour chacune, trois questions : dominant ou récessif ? sur X ? sur Y ?
+
+          **Usher (hachures)**
+
+          - **Récessif** : I₁ et I₂ sont sains, et ils ont des enfants atteints. L'allèle était caché.
+          - **Pas sur X** : II₂ est une fille atteinte. Il lui faut deux allèles morbides, donc un X malade venu de son père. Mais son père I₁ serait alors malade, et il est sain.
+          - **Pas sur Y** : II₁ est atteint, et son père, qui lui donne son Y, est sain.
+          - Il reste un **autosome**.
+
+          **Gardner (noir)**
+
+          - **Dominant** : I₃ et I₄ sont **atteints**, et ils ont une fille saine, II₆. L'allèle normal était caché : c'est lui le récessif.
+          - **Pas sur X** : I₃ n'a qu'un X, et il le donne à toutes ses filles. S'il portait l'allèle dominant, II₆ serait malade. Elle est saine.
+          - **Pas sur Y** : des femmes sont atteintes (I₄, II₅, III₃), et une femme n'a pas de Y.
+          - Il reste un **autosome**.
+
+          **L'astuce :** pour écarter X, regarde d'abord un **père** et sa **fille**. Maladie récessive : fille atteinte, père sain. Maladie dominante : fille saine, père atteint.
+
+          **Ce que tu écris :** huit petites phrases, quatre par maladie. Nomme les individus à chaque fois.
+      - id: "2"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. Donnez**, en **justifiant** votre réponse, les génotypes des individus II₄ et II₅. **(1.5 pt)**
+
+          ***Utilisez les symboles : - (G)*** *et* ***(g)*** *pour les allèles du gène à l'origine de la maladie de Gardner ;*
+
+          ***- (H)*** *et* ***(h)*** *pour les allèles du gène à l'origine de la maladie de Usher.*
+        corrige_officiel: |-
+          **Les génotypes des individus II₄ et II₅ :** (Accepter toute justification correcte)
+
+          Pour l'individu **II₄** :
+
+          - H//h → il est sain et a des enfants atteints **(0.25 pt)**
+          - g//g → il est sain et la maladie est dominant **(0.25 pt)**
+          - => H//h g//g **(0.25 pt)**
+
+          Pour l'individu **II₅**:
+
+          - H//h → elle est saine et a des enfants atteints **(0.25 pt)**
+          - G//g → elle est atteinte et a des enfants sains **(0.25 pt)**
+          - => H//h G//g **(0.25 pt)**
+        reasoning: |-
+          **Commence par le sens des lettres.** La majuscule est l'allèle dominant.
+
+          - Usher est récessive : **h** est l'allèle malade, H l'allèle normal.
+          - Gardner est dominante : **G** est l'allèle malade, g l'allèle normal.
+
+          **II₄, un gène à la fois**
+
+          - Usher : il est sain, donc il a un H. Ses enfants III₁ et III₅ sont atteints, h//h : l'un des deux h vient de lui. Il est **H//h**.
+          - Gardner : il est sain, et la maladie est dominante. Un seul G le rendrait malade. Il est **g//g**.
+
+          **II₅, un gène à la fois**
+
+          - Usher : elle n'est pas atteinte, et elle a les mêmes enfants atteints. Elle est **H//h**.
+          - Gardner : elle est atteinte, donc elle a un G. Mais III₁, III₂ et III₄ n'ont pas Gardner, g//g : elle leur a donné un g. Elle est **G//g**.
+
+          **Réponse :** II₄ est H//h ; g//g. II₅ est H//h ; G//g.
+
+          **Le piège :** croire que la majuscule veut toujours dire « normal ». Pour Gardner, c'est l'inverse.
+      - id: "3"
+        revoir: pilote/transmission
+        stem: |-
+          **3. Calculez** la probabilité pour que le couple II₄ et II₅ donne naissance à un enfant atteint par les deux maladies (Usher et Gardner). **Justifiez** votre réponse en utilisant un échiquier de croisement. **(1.5 pt)**
+        corrige_officiel: |-
+          **La probabilité pour que le couple II₄ et II₅ donne naissance à un enfant atteint par les deux maladies :**
+
+          | | ♂ II₄ | × | ♀ II₅ |
+          |---|:-:|:-:|:-:|
+          | - Phénotypes **(0.25 pt)**: | [H, g] | | [H, G] |
+          | - Génotypes : | (H//h ; g//g) | | (H//h ; G//g) |
+          | - Gamètes **(0.5 pt)** : | ½ H/ g/ ; ½ h/ g/ | | ¼ H/G/ ; ¼ H/ g/ ; ¼ h/ G/ ; ¼ h/ g/ |
+
+          - Échiquier de croisement **(0.5 pt)**
+
+          | γ II₄ \ γ II₅ | H/ G/ ¼ | H/ g/ ¼ | h/ G/ ¼ | h/ g/ ¼ |
+          |:-:|:-:|:-:|:-:|:-:|
+          | H/ g/ ½ | (H//H ; G//g) [H, G] 1/8 | (H//H ; g//g) [H, g] 1/8 | (H//h ; G//g) [H, G] 1/8 | (H//h ; g//g) [H, g] 1/8 |
+          | h/ g/ ½ | (H//h ; G//g) [H, G] 1/8 | (H//h ; g//g) [H, g] 1/8 | (h//h ; G//g) [h, G] 1/8 | (h//h ; g//g) [h, g] 1/8 |
+
+          La probabilité pour que le couple II₄ et II₅ donne naissance à un enfant atteint par les deux maladies est 1/8 **(0.25 pt)**
+        reasoning: |-
+          **1. Les gamètes.** Un gamète prend un allèle de chaque gène.
+
+          - II₄ (H//h ; g//g) : il donne toujours g. Deux gamètes : H/ g/ et h/ g/, **½** chacun.
+          - II₅ (H//h ; G//g) : les gènes sont indépendants. Quatre gamètes, **¼** chacun.
+
+          **2. L'échiquier.** 2 × 4 = 8 cases, chacune à ½ × ¼ = **1/8**.
+
+          **3. La bonne case.** L'enfant est atteint des deux maladies :
+
+          - Usher, récessive : il lui faut **h//h** ;
+          - Gardner, dominante : il lui faut au moins un **G**.
+
+          Une seule case convient : (h//h ; G//g). La probabilité est **1/8**.
+
+          **Vérifie autrement.** Usher : H//h × H//h donne ¼. Gardner : g//g × G//g donne ½. Les gènes sont indépendants, on multiplie : ¼ × ½ = **1/8**. Dans l'arbre, c'est le cas de III₅.
+
+          **Le piège :** chercher [H, G], parce que les deux lettres sont des majuscules. Cet enfant-là n'a que Gardner.
