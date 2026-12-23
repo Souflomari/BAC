@@ -434,7 +434,7 @@ const mots = {
   bichromatidien: { t: "bichromatidien", d: "Un chromosome bichromatidien a deux chromatides : il a été copié, et ses chromatides ne sont pas encore séparées." },
   monochromatidien: { t: "monochromatidien", d: "Un chromosome monochromatidien n’a qu’une chromatide : il n’a pas été copié, ou ses chromatides sont déjà séparées." },
   centromere: { t: "centromère", d: "L’endroit où les deux chromatides sœurs d’un chromosome copié sont reliées. Sur la figure, c’est le rond au milieu du chromosome." },
-  meiose: { t: "méiose", d: "La suite de deux divisions qui fabrique les gamètes à partir d’une cellule 2<i>n</i> : une réplication de l’ADN, puis une division réductionnelle et une division équationnelle. Elle donne quatre cellules haploïdes." },
+  meiose: { t: "méiose", d: "Une réplication de l’ADN, puis deux divisions à partir d’une cellule 2<i>n</i> : l’une réductionnelle, l’autre équationnelle. Elle donne quatre cellules haploïdes : chez l’animal, des gamètes." },
   tetrade: { t: "tétrade", d: "Une paire de chromosomes homologues accolés en prophase I : 4 chromatides. On l’appelle aussi bivalent." },
   reductionnelle: { t: "division réductionnelle", d: "La première division de la méiose : les homologues se séparent, 2<i>n</i> devient <i>n</i>. Les chromosomes gardent leurs deux chromatides." },
   equationnelle: { t: "division équationnelle", d: "La seconde division de la méiose : les chromatides sœurs se séparent, <i>n</i> reste <i>n</i>, comme dans une mitose, mais dans une cellule haploïde." },

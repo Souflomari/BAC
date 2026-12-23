@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-43 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+44 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -21,8 +21,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   - physique-chimie, 17 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, cinetique, transformations-non-totales, acides-bases, dosage,
     evolution-spontanee ;
-  - SVT, 11 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    heredite-sexe, genetique-humaine, genetique-populations, biometrie (SM-A).
+  - SVT, 12 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+    heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A).
   - À écrire : particule-chargee (SM). Le second semestre reste en grande partie à l'ancien format.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
@@ -39,7 +39,7 @@ dit quand une leçon est finie.
    d'épreuve par question, « Refais tes erreurs » en fin de leçon, la recherche dans les leçons.
    **Les corrigés** de maths et de physique-chimie du premier semestre ont tous été recalculés, chaque constat vérifié
    avant correction (22 décembre). Beaucoup d'années n'ont pas de corrigé officiel : un enseignant reste utile.
-   **Épreuves de SVT** : cinq sont faites (filière SVT : 2024 et 2022, normale et rattrapage ; 2023 rattrapage).
+   **Épreuves de SVT** : quatorze sont faites (liste plus haut).
    La suite et l'ordre conseillé : [`epreuves-disponibles.md`](sujets/svt/epreuves-disponibles.md).
    **« Explique-moi autrement »** : après deux erreurs, l'élève demande une seconde explication, par un autre chemin.
    Écrit et relu pour toutes les leçons du premier semestre. Règles : [kit de leçon, § 4 bis](refonte/08-kit-de-lecon.md) ; compte à jour : `pilotes-paris.mjs`.
@@ -50,9 +50,10 @@ dit quand une leçon est finie.
    mais signale quinze leçons au-dessus de leur plafond ; il entre quand elles sont reprises.
 
 Restes connus :
-- SM-A : les « cycles de développement » (cadre svt-sma 1.1.3 et 1.1.5) ne sont enseignés nulle part, alors que 15 des
-  22 sujets de 2016 à 2026 ont un exercice dessus. **C'est la leçon à écrire en premier** : [sujets](sujets/svt/cycles-de-developpement.md),
-  [plan](refonte/specs/cycles-de-developpement.md) approuvé après deux critiques (23 décembre).
+- SM-A : les « cycles de développement » (cadre svt-sma 1.1.3 et 1.1.5), un exercice dans 15 des 22 sujets de 2016 à 2026,
+  sont enseignés par la leçon `cycles` ([plan](refonte/specs/cycles-de-developpement.md),
+  [sujets](sujets/svt/cycles-de-developpement.md)) : relue, intégrée le 23 décembre (PR 134).
+  Le corrigé du 2026 rattrapage reste introuvable : trois réponses de l'exercice 9 sont dites « réponse de la leçon ».
 - SVT : l'exercice 1 du sujet 2026 normale (fibres I et II, 3 points) n'est pas transcrit.
 - complexes : l'exercice 7 a) se devine encore. ondes-progressives / `ondes-deux-trajets` : défaut d'énoncé (rapport 56).
 - gabarits en double entre `ln-fonction.js` et `logarithme.js` ; deux sujets de 2026 en génétique des populations sans

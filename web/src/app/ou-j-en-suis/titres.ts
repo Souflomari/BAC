@@ -42,6 +42,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "respiration-fermentation": "Respiration cellulaire et fermentation",
   "integration-parties": "Intégration par parties et applications",
   biometrie: "La biométrie",
+  cycles: "Cycles de développement et cycles chromosomiques",
   "mouvement-plan": "Mouvement plan : le projectile",
 };
 

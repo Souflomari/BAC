@@ -364,7 +364,6 @@ export function getEpreuve(id: string): Epreuve | null {
  */
 export const CHAPITRES_SANS_LECON: Record<string, string> = {
   "matieres-organiques": "Utilisation des matières organiques et inorganiques",
-  "cycles-de-developpement": "Les cycles de développement",
 };
 
 /** Libellés humains. */

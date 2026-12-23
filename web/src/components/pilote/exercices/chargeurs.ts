@@ -50,6 +50,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   "respiration-fermentation": () => import("./respiration-fermentation.js"),
   "integration-parties": () => import("./integration-parties.js"),
   biometrie: () => import("./biometrie.js"),
+  cycles: () => import("./cycles.js"),
   "mouvement-plan": () => import("./mouvement-plan.js"),
 };
 

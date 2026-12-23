@@ -2668,7 +2668,6 @@ entries:
           **Le piège :** oublier le **2** de 2pq. Une plante T//t peut avoir reçu T du père et t de la mère, ou l'inverse : cela fait deux chemins.
 
   # ── Filière SM-A, 2023 normale (NS 36F). La partie I mêle cycles, méiose et fécondation : `examen_seul`.
-  # Les cycles de développement n'ont pas encore de leçon : ces questions portent `revoir: sans-lecon/cycles-de-developpement`.
   - id: bk-2023-n-x0-sma
     title: "Restitution des connaissances"
     intro: |-
@@ -2691,7 +2690,7 @@ entries:
     questions:
       - id: I-1
         points: 1
-        revoir: sans-lecon/cycles-de-developpement
+        revoir: pilote/cycles
         stem: |-
           **I. Répondez** sur votre feuille de production aux questions suivantes :
 
@@ -2734,7 +2733,7 @@ entries:
           **Le piège :** écrire que la fécondation « fait » le brassage intrachromosomique ou interchromosomique. Ces deux-là ont lieu pendant la **méiose**.
       - id: I-2-b
         points: 0.5
-        revoir: sans-lecon/cycles-de-developpement
+        revoir: pilote/cycles
         stem: |-
           **b.** Deux différences entre un cycle chromosomique haplophasique et un cycle chromosomique diplophasique.
         corrige_officiel: |-
@@ -2806,7 +2805,7 @@ entries:
           **Pour ne pas confondre :** l'**inter**chromosomique se fait en anaphase I, quand les paires se séparent au hasard.
       - id: II-3
         points: 0.5
-        revoir: sans-lecon/cycles-de-developpement
+        revoir: pilote/cycles
         stem: |-
           **3. Le cycle chromosomique haplodiplophasique se caractérise par une génération :**
 
@@ -2830,7 +2829,7 @@ entries:
           On élimine les autres : a inverse les deux. En c et en d, la formule est fausse : ce qui naît du zygote est à 2n et fait des **spores**.
       - id: II-4
         points: 0.5
-        revoir: sans-lecon/cycles-de-developpement
+        revoir: pilote/cycles
         stem: |-
           **4. Lors du cycle de développement, les spores :**
 
@@ -3082,7 +3081,7 @@ entries:
     questions:
       - id: "1"
         points: 1
-        revoir: sans-lecon/cycles-de-developpement
+        revoir: pilote/cycles
         stem: |-
           **1.** En vous basant sur les données précédentes et sachant que *Helix pomatia* se caractérise par 54 chromosomes, **donnez,** en **justifiant** votre réponse la formule chromosomique des cellules (a₁), (a₂), (b₁) et (b₂). **(1 pt)**
         corrige_officiel: |-
@@ -3107,7 +3106,7 @@ entries:
           **Le piège :** aller trop vite et écrire b₂ à n, parce que a₂ est à n. Les numéros ne vont pas ensemble : dans la lignée b, c'est **b₃** qui sort de la méiose.
       - id: "2"
         points: 1
-        revoir: sans-lecon/cycles-de-developpement
+        revoir: pilote/cycles
         stem: |-
           **2. Réalisez** le cycle chromosomique de cette espèce et **déduisez** son type. **(1 pt)**
         corrige_officiel: |-
