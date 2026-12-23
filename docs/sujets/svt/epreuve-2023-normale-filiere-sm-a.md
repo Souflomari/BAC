@@ -18,6 +18,7 @@
 >
 > **Mode de lecture.** PDF composé, à couche texte native : `pdftotext` pour la lettre, comparée par programme à ce fichier, puis pages
 > rendues en images (110 et 300 dpi) pour les documents, les formules et les tableaux. En cas de divergence, l'image fait foi.
+> Les barèmes du corrigé, imprimés en maigre au bout de lignes de points, sont ici en gras, sans les points.
 > Les questions I-1, I-2, II-3 et II-4 de la partie I sont aussi dans [les cycles de développement](cycles-de-developpement.md).
 >
 > En-tête : « شعبة العلوم الرياضية مسلك العلوم الرياضية (أ) (خيار فرنسية) », durée **2 h**, coefficient **3**.

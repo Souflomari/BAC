@@ -862,7 +862,8 @@ entries:
         sur 4. Barème : 0,5 + 1 + 0,75 + 1,75 + 1 = 5. Coquilles gardées : « (Document1) », « P₁et P₂ », « a été effectué »,
         « n'importe quelle valeurs ». Les deux formules sont des images sur le sujet, recopiées signe par signe. Document 1 :
         plante redessinée en schéma. La figure du corrigé est retracée depuis les tableaux. Document 2 :
-        « Figure 1 » et « Figure 2 », imprimés en gras, sont servis en maigre, mots inchangés.
+        « Figure 1 » et « Figure 2 », imprimés en gras, sont servis en maigre, mots inchangés ;
+        les deux tableaux, imprimés couchés, sont servis debout, une classe par ligne, pour tenir sur un téléphone.
     note_maison: |-
       **La moyenne du corrigé est coupée, pas arrondie.** 1373 ÷ 119 = 11,5378 : on arrondit à **11,54**, le corrigé imprime 11.53. L'écart type du corrigé, 0.7233, a un chiffre faux : son propre tableau donne √(62,0871 ÷ 119) = **0,7223**. L'intervalle devient [10,82 ; 12,26], au lieu de [10.80 ; 12.25]. Le corrigé accepte ± 0.01. Ta borne basse s'écarte de 0,02, mais elle est juste : ton tableau le montre au correcteur.
     intro: |-
@@ -874,15 +875,26 @@ entries:
 
       **Document 2**
 
-      | Centres de classes en cm | 10.5 | 11 | 11.5 | 12 | 12.5 | 13 |
-      |---|:-:|:-:|:-:|:-:|:-:|:-:|
-      | Nombre de plantes | 20 | 24 | 30 | 25 | 12 | 8 |
+      | Centres de classes en cm | Nombre de plantes |
+      |:-:|:-:|
+      | 10.5 | 20 |
+      | 11 | 24 |
+      | 11.5 | 30 |
+      | 12 | 25 |
+      | 12.5 | 12 |
+      | 13 | 8 |
 
       Figure 1 : Distribution de la longueur des barbes des épis dans la population P₁.
 
-      | Centres de classes en cm | 12 | 12.5 | 13 | 13.5 | 14 | 14.5 | 15 |
-      |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-      | Nombre de plantes | 4 | 8 | 12 | 56 | 14 | 11 | 9 |
+      | Centres de classes en cm | Nombre de plantes |
+      |:-:|:-:|
+      | 12 | 4 |
+      | 12.5 | 8 |
+      | 13 | 12 |
+      | 13.5 | 56 |
+      | 14 | 14 |
+      | 14.5 | 11 |
+      | 15 | 9 |
 
       Figure 2 : Distribution de la longueur des barbes des épis dans la population P₂.
     questions:
@@ -1074,9 +1086,9 @@ entries:
 
       L'intérêt des défenses se manifeste principalement dans la compétition pour l'accouplement, la protection des petits et la recherche de la nourriture. De ce fait les éléphants qui possèdent des défenses se nourrissent mieux et ont plus de chance de se reproduire.
 
-      Pour expliquer la variation de la structure génétique de deux populations africaines d'éléphants, au 20ᵉᵐᵉ siècle, on propose les données suivantes :
+      Pour expliquer la variation de la structure génétique de deux populations africaines d'éléphants, au 20ème siècle, on propose les données suivantes :
 
-      - **Donnée 1 :** Au début du 20ᵉᵐᵉ siècle, le commerce d'ivoire était à l'origine d'un massacre de grands nombres d'éléphants qui sont tués pour l'ivoire de leurs défenses. Pour protéger cette espèce, la Zambie a pris en 1989 des mesures : interdiction du commerce de l'ivoire, création d'un parc naturel au sud Luangwa et mobilisation de patrouilles anti-braconnage.
+      - **Donnée 1 :** Au début du 20ème siècle, le commerce d'ivoire était à l'origine d'un massacre de grands nombres d'éléphants qui sont tués pour l'ivoire de leurs défenses. Pour protéger cette espèce, la Zambie a pris en 1989 des mesures : interdiction du commerce de l'ivoire, création d'un parc naturel au sud Luangwa et mobilisation de patrouilles anti-braconnage.
 
       Le document 2 présente l'évolution du nombre d'individus d'éléphants dans la population et les pourcentages des femelles sans défenses en Zambie avant et après la création du parc naturel.
 
@@ -1245,7 +1257,7 @@ entries:
 
           **4. Le nom.** Un changement de fréquences dû au **hasard**, dans une **petite** population, c'est la **dérive génétique**.
 
-          **5. Le goulot d'étranglement.** La chasse a fait tomber la population à 11 individus. Presque tous les allèles ont disparu avec les morts. Les 400 éléphants de 2015 descendent de ces quelques survivants. Imagine une bouteille qu'on retourne : par le col étroit, il ne passe que quelques billes.
+          **5. Le goulot d'étranglement.** La chasse a fait tomber la population à 11 individus. Les survivants portent, **par hasard**, des fréquences qui ne sont plus celles de la grande population de départ. Les 400 éléphants de 2015 descendent d'eux. Imagine une bouteille qu'on retourne : par le col étroit, il ne passe que quelques billes.
 
           **Ce que tu écris :** petite population → hasard de la transmission des allèles → d augmente, D diminue → dérive génétique, par effet de goulot d'étranglement.
 

@@ -2618,7 +2618,8 @@ entries:
         2023 session rattrapage, filière Sciences Mathématiques A, code RS 36F, pages 2 et 3 sur 5
         (examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 1 et 2
         sur 4. Barème : 1 + 1 + 0,5 + 1 + 1,5 = 5. Documents 1 et 2 : dessins du sujet simplifiés en schémas. Le « s » minuscule
-        des allèles est imprimé en cursive ; rendu par « s ». `examen_seul` : les questions 1 et 2 portent sur le cycle.
+        des allèles est imprimé en cursive ; rendu par « s ». Le tableau des croisements,
+        imprimé couché, est servi debout, un croisement par ligne. `examen_seul` : les questions 1 et 2 portent sur le cycle.
     intro: |-
       **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
 
@@ -2695,16 +2696,17 @@ entries:
 
           Le tableau suivant présente les résultats de trois croisements concernant les lignées P₁ à « coquilles avec bandes » et P₂ à « coquilles sans bandes ».
 
-          | Croisement | 1 | 2 | 3 |
-          |:-:|:-:|:-:|:-:|
-          | **Parents** | P₁ × P₁ | P₁ × P₂ | P₂ × P₂ |
-          | **Résultats** | 100 % à coquilles avec bandes | 2249 à coquilles sans bandes, 2246 à coquilles avec bandes | 2567 à coquilles sans bandes, 886 à coquilles avec bandes |
+          | Croisement | Parents | Résultats |
+          |:-:|:-:|:-:|
+          | **1** | P₁ × P₁ | 100 % à coquilles avec bandes |
+          | **2** | P₁ × P₂ | 2249 à coquilles sans bandes, 2246 à coquilles avec bandes |
+          | **3** | P₂ × P₂ | 2567 à coquilles sans bandes, 886 à coquilles avec bandes |
 
           **3.** En exploitant les données du tableau :
 
           **a. Déterminez**, en **justifiant** votre réponse l'allèle dominant et l'allèle récessif du gène responsable de ce caractère. **(0.5 pt)**
         corrige_officiel: |-
-          **a. Accepter toute justification correcte telle :** Le 3ᵉᵐᵉ croisement entre des individus à coquilles sans bandes a donné une génération contenant des individus à coquille avec bandes, donc l'allèle responsable du phénotype « sans bande » est dominant alors que l'allèle responsable du phénotype« avec bandes » est récessif.
+          **a. Accepter toute justification correcte telle :** Le 3ème croisement entre des individus à coquilles sans bandes a donné une génération contenant des individus à coquille avec bandes, donc l'allèle responsable du phénotype « sans bande » est dominant alors que l'allèle responsable du phénotype« avec bandes » est récessif.
         reasoning: |-
           Cherche un croisement où un caractère **apparaît** alors qu'aucun parent ne le montre.
 
@@ -2728,7 +2730,7 @@ entries:
           | Parents | Génotypes | Justification (accepter toute justification correcte) |
           |:-:|:-:|---|
           | P₁ | a//a | Il a un phénotype récessif. |
-          | P₂ | S//a | Il est hétérozygote d'après les résultats du 3ᵉᵐᵉ croisement. (descendants hétérogènes) |
+          | P₂ | S//a | Il est hétérozygote d'après les résultats du 3ème croisement. (descendants hétérogènes) |
         reasoning: |-
           **D'abord, choisis les bonnes lettres.** La majuscule est pour le dominant. « Sans bandes » domine : **S**. « Avec bandes » est récessif : **a**. Les deux lettres sont différentes, mais c'est bien le **même** gène.
 
@@ -2778,7 +2780,7 @@ entries:
         reasoning: |-
           **1. Le génotype de F₁.** P₃ est pure, rouge et sans bandes : elle donne le gamète R S. P₄ est pure, brune et avec bandes : elle donne B a. F₁ a donc R S sur un chromosome et B a sur l'autre. R et B sont **codominants** : les deux se voient, la coquille est rouge-brune.
 
-          **2. Le génotype de P₅.** Jaune, avec bandes. Elle est J a sur ses deux chromosomes, et ne fait qu'un gamète : J a.
+          **2. Le génotype de P₅.** Jaune : J est codominant, donc un R ou un B se verrait ; elle est J//J. Avec bandes : c'est le caractère récessif ; elle est a//a. Elle porte donc J a sur ses deux chromosomes, et ne fait qu'un gamète : J a.
 
           **3. Les gamètes de F₁.** 3,5 cM veut dire **3,5 % de recombinés**, pour les deux sortes ensemble.
 

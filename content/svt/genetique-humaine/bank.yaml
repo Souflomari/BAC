@@ -1633,10 +1633,10 @@ entries:
 
           **Brassage intrachromosomique.** C'est **normal**, et cela arrive à chaque méiose. Deux chromosomes **homologues** s'échangent des morceaux, en prophase I. On l'appelle aussi crossing-over. Il mélange les **allèles**.
 
-          | | Translocation | Brassage intrachromosomique |
-          |---|---|---|
-          | Normal ? | non, anomalie | oui |
-          | Entre quels chromosomes ? | le plus souvent non homologues | homologues |
+          **Pour ne pas confondre :**
+
+          - translocation : une anomalie, le plus souvent entre chromosomes **non homologues** ;
+          - brassage intrachromosomique : normal, entre chromosomes **homologues**.
 
           **L'oubli fréquent :** « prophase I » dans la deuxième définition.
       - id: I-2-a
@@ -1799,18 +1799,16 @@ entries:
 
           [[figure:2023-r-sma-x0-document]]
         corrige_officiel: |-
-          - **Technique 1 :** Analyse du sang maternel **(**Dosage des marqueurs sériques)
+          - **Technique 1 :** Analyse du sang maternel (Dosage des marqueurs sériques)
           - **Technique 2 :** Echographie
           - **Technique 3 :** Réalisation du caryotype de l'embryon
           - **Technique 4 :** Analyse d'ADN de l'embryon **(0.25pt x4)**
         reasoning: |-
           Pour chaque numéro, regarde ce qui est **observé** au bout de la flèche.
 
-          | Technique | Ce qu'on voit | Nom |
-          |:-:|---|---|
-          | **1** | un tube de **sang** de la mère ; on y cherche des protéines (HCG, AFP) | analyse du sang maternel, ou dosage des marqueurs sériques |
-          | **2** | une sonde posée **sur** le ventre ; rien n'est prélevé | échographie |
-          | **3** | des cellules du fœtus, puis des chromosomes rangés par paires | caryotype |
-          | **4** | les mêmes cellules, puis des **bandes** sur un gel | analyse de l'ADN |
+          - **Technique 1.** Un tube de **sang** de la mère. On y cherche des protéines, HCG et AFP. C'est l'**analyse du sang maternel**, ou dosage des marqueurs sériques.
+          - **Technique 2.** Une sonde posée **sur** le ventre. Rien n'est prélevé. C'est l'**échographie**.
+          - **Technique 3.** Des cellules de l'embryon, puis des chromosomes rangés par paires. C'est le **caryotype**.
+          - **Technique 4.** Les mêmes cellules, puis des **bandes** sur un gel. C'est l'**analyse de l'ADN**.
 
           **Le piège :** répondre « amniocentèse » pour 3 ou pour 4. L'amniocentèse est la **piqûre** qui prélève les cellules. Ici, on demande ce qu'on fait **ensuite** de ces cellules.

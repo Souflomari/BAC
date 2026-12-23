@@ -18,11 +18,12 @@
 > **Mode de lecture.** PDF composé, à couche texte native : `pdftotext` pour la lettre, comparée par programme à ce fichier, puis pages
 > rendues en images (110 et 300 dpi) pour les documents, les formules et les tableaux. **La couche texte du corrigé inverse des
 > chiffres** (elle dit « 11.35 » et « [10.08 » là où l'image dit 11.53 et [10.80) : l'image fait foi.
+> Les barèmes du corrigé, imprimés en maigre au bout de lignes de points, sont ici en gras, sans les points.
 > Les questions 1 et 2 de l'exercice 1 sont aussi dans [les cycles de développement](cycles-de-developpement.md).
 >
 > En-tête : « شعبة العلوم الرياضية مسلك العلوم الرياضية (أ) (خيار فرنسية) », durée **2 h**, coefficient **3**.
 
-Statut: transcrit le 2026-12-23, second lecteur à venir.
+Statut: transcrit le 2026-12-23, relu le même jour par un second lecteur, images des deux PDF ouvertes.
 
 ---
 
@@ -133,7 +134,7 @@ L'utilisation d'une calculatrice non programmable est autorisée
 
 **[III]**
 
-- **Technique 1 :** Analyse du sang maternel **(**Dosage des marqueurs sériques)
+- **Technique 1 :** Analyse du sang maternel (Dosage des marqueurs sériques)
 - **Technique 2 :** Echographie
 - **Technique 3 :** Réalisation du caryotype de l'embryon
 - **Technique 4 :** Analyse d'ADN de l'embryon **(0.25pt x4)**
@@ -171,10 +172,11 @@ Le document 2 représente le cycle de développement de l'escargot *Helix pomati
 
 Le tableau suivant présente les résultats de trois croisements concernant les lignées P₁ à « coquilles avec bandes » et P₂ à « coquilles sans bandes ».
 
-| Croisement | 1 | 2 | 3 |
-|:-:|:-:|:-:|:-:|
-| **Parents** | P₁ × P₁ | P₁ × P₂ | P₂ × P₂ |
-| **Résultats** | 100 % à coquilles avec bandes | 2249 à coquilles sans bandes, 2246 à coquilles avec bandes | 2567 à coquilles sans bandes, 886 à coquilles avec bandes |
+| Croisement | Parents | Résultats |
+|:-:|:-:|:-:|
+| **1** | P₁ × P₁ | 100 % à coquilles avec bandes |
+| **2** | P₁ × P₂ | 2249 à coquilles sans bandes, 2246 à coquilles avec bandes |
+| **3** | P₂ × P₂ | 2567 à coquilles sans bandes, 886 à coquilles avec bandes |
 
 **3.** En exploitant les données du tableau :
 
@@ -215,7 +217,7 @@ Cycle chromosomique de l'escargot «*Helix pomatia*»: **(0.75 pt)**
 
 **[3-a]**
 
-**a. Accepter toute justification correcte telle :** Le 3ᵉᵐᵉ croisement entre des individus à coquilles sans bandes a donné une génération contenant des individus à coquille avec bandes, donc l'allèle responsable du phénotype « sans bande » est dominant alors que l'allèle responsable du phénotype« avec bandes » est récessif.
+**a. Accepter toute justification correcte telle :** Le 3ème croisement entre des individus à coquilles sans bandes a donné une génération contenant des individus à coquille avec bandes, donc l'allèle responsable du phénotype « sans bande » est dominant alors que l'allèle responsable du phénotype« avec bandes » est récessif.
 
 **[3-b]**
 
@@ -224,7 +226,7 @@ Cycle chromosomique de l'escargot «*Helix pomatia*»: **(0.75 pt)**
 | Parents | Génotypes | Justification (accepter toute justification correcte) |
 |:-:|:-:|---|
 | P₁ | a//a | Il a un phénotype récessif. |
-| P₂ | S//a | Il est hétérozygote d'après les résultats du 3ᵉᵐᵉ croisement. (descendants hétérogènes) |
+| P₂ | S//a | Il est hétérozygote d'après les résultats du 3ème croisement. (descendants hétérogènes) |
 
 **[4]**
 
@@ -252,7 +254,7 @@ Descendance :
 
 [RJ,S] 48.25% ; [BJ,a] 48.25% ; [RJ,a] 1.75% ; [BJ,S] 1.75% **(0.25 pt)**
 
-*(Le « s » minuscule des symboles est imprimé dans une police cursive ; rendu par « s ». Dans le corrigé, tous les génotypes de la question 4 sont écrits en fraction à double trait ; les gamètes sont soulignés d'un trait simple. La couche texte cache un « (0.25 pt) » sous les phénotypes et un autre sous les gamètes, invisibles à l'image : ils font ensemble le 0.5 pt imprimé. Contrôle, non officiel : 2 × 48,25 + 2 × 1,75 = 100 ; P₂ × P₂ donne 74,3 % et 25,7 %.)*
+*(Le « s » minuscule des symboles est imprimé dans une police cursive ; rendu par « s ». Le tableau des croisements est imprimé couché ; il est rendu debout, un croisement par ligne. Dans le corrigé, tous les génotypes de la question 4 sont écrits en fraction à double trait ; les gamètes sont soulignés d'un trait simple. La couche texte cache un « (0.25 pt) » sous les phénotypes et un autre sous les gamètes, invisibles à l'image : ils font ensemble le 0.5 pt imprimé. Contrôle, non officiel : 2 × 48,25 + 2 × 1,75 = 100 ; P₂ × P₂ donne 74,3 % et 25,7 %.)*
 
 ---
 
@@ -269,15 +271,26 @@ L'orge (*Hordeum vulgaire*) est une céréale cultivée au Maroc qui a un intér
 
 **Document 2**
 
-| Centres de classes en cm | 10.5 | 11 | 11.5 | 12 | 12.5 | 13 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| Nombre de plantes | 20 | 24 | 30 | 25 | 12 | 8 |
+| Centres de classes en cm | Nombre de plantes |
+|:-:|:-:|
+| 10.5 | 20 |
+| 11 | 24 |
+| 11.5 | 30 |
+| 12 | 25 |
+| 12.5 | 12 |
+| 13 | 8 |
 
 Figure 1 : Distribution de la longueur des barbes des épis dans la population P₁.
 
-| Centres de classes en cm | 12 | 12.5 | 13 | 13.5 | 14 | 14.5 | 15 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Nombre de plantes | 4 | 8 | 12 | 56 | 14 | 11 | 9 |
+| Centres de classes en cm | Nombre de plantes |
+|:-:|:-:|
+| 12 | 4 |
+| 12.5 | 8 |
+| 13 | 12 |
+| 13.5 | 56 |
+| 14 | 14 |
+| 14.5 | 11 |
+| 15 | 9 |
 
 Figure 2 : Distribution de la longueur des barbes des épis dans la population P₂.
 
@@ -368,7 +381,7 @@ Le mode et la moyenne de la distribution de la longueur de la barbe des épis ch
 
 Puisque le PMG de P₂ est supérieur à celui de P₁, on peut déduire que ces deux variables évoluent dans le même sens (plus la longueur de la barbe des épis augmente chez l'orge plus la masse des grains augmente) **(0.5 pt)**
 
-*(« (Document1) », « P₁et P₂ », « a été effectué », « n'importe quelle valeurs » : tels quels. Les deux formules du sujet sont des images. « Figure 1 » et « Figure 2 » sont imprimés en gras. Dans le document 3, « Valeurs des paramètres statistiques » occupe deux lignes à gauche. Contrôle, non officiel : P₁, n = 119, moyenne 11,5378, écart type 0,7223 (le corrigé imprime 11.53 et 0.7233), intervalle [10,82 ; 12,26] ; P₂, n = 114, moyenne 13,6009, écart type 0,6856 (le sujet imprime 13.60 et 0.68).)*
+*(« (Document1) », « P₁et P₂ », « a été effectué », « n'importe quelle valeurs » : tels quels. Les deux formules du sujet sont des images. « Figure 1 » et « Figure 2 » sont imprimés en gras ; les deux tableaux du document 2, imprimés couchés, sont rendus debout, mêmes nombres. Dans le document 3, « Valeurs des paramètres statistiques » occupe deux lignes à gauche. Contrôle, non officiel : P₁, n = 119, moyenne 11,5378, écart type 0,7223 (le corrigé imprime 11.53 et 0.7233), intervalle [10,82 ; 12,26] ; P₂, n = 114, moyenne 13,6009, écart type 0,6856 (le sujet imprime 13.60 et 0.68).)*
 
 ---
 
@@ -383,9 +396,9 @@ L'éléphant africain (*Loxondota africana*) est une espèce dont la plus part d
 
 L'intérêt des défenses se manifeste principalement dans la compétition pour l'accouplement, la protection des petits et la recherche de la nourriture. De ce fait les éléphants qui possèdent des défenses se nourrissent mieux et ont plus de chance de se reproduire.
 
-Pour expliquer la variation de la structure génétique de deux populations africaines d'éléphants, au 20ᵉᵐᵉ siècle, on propose les données suivantes :
+Pour expliquer la variation de la structure génétique de deux populations africaines d'éléphants, au 20ème siècle, on propose les données suivantes :
 
-- **Donnée 1 :** Au début du 20ᵉᵐᵉ siècle, le commerce d'ivoire était à l'origine d'un massacre de grands nombres d'éléphants qui sont tués pour l'ivoire de leurs défenses. Pour protéger cette espèce, la Zambie a pris en 1989 des mesures : interdiction du commerce de l'ivoire, création d'un parc naturel au sud Luangwa et mobilisation de patrouilles anti-braconnage.
+- **Donnée 1 :** Au début du 20ème siècle, le commerce d'ivoire était à l'origine d'un massacre de grands nombres d'éléphants qui sont tués pour l'ivoire de leurs défenses. Pour protéger cette espèce, la Zambie a pris en 1989 des mesures : interdiction du commerce de l'ivoire, création d'un parc naturel au sud Luangwa et mobilisation de patrouilles anti-braconnage.
 
 Le document 2 présente l'évolution du nombre d'individus d'éléphants dans la population et les pourcentages des femelles sans défenses en Zambie avant et après la création du parc naturel.
 
