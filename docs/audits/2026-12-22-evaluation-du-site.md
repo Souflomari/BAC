@@ -36,4 +36,4 @@ leçons, pas une. S'était ajouté : le mode examen n'avait aucune épreuve de S
 
 ## Plus tard
 
-Une grille « compare ta copie ligne par ligne ». Poids des anciennes notions et des polices, CSP, `/pilote/maquettes`.
+Poids des anciennes notions et des polices, CSP, `/pilote/maquettes`.
