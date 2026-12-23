@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Carte factorielle : sur une droite, dans l’ordre, les locus (L, l), (N, n) et (V, v). Distances : 4,4 cMg entre (L, l) et (N, n), 12,2 cMg entre (N, n) et (V, v), 16,6 cMg entre (L, l) et (V, v).">
+  <!--
+    Sujet de SVT 2020, session de rattrapage, filière SVT (RS 32F), corrigé officiel (RR 32F), exercice 3, question 3.b, page 5.
+    Distances reportées à l'échelle : 26 unités pour 1 cMg.
+  -->
+  <path d="M20 64L530 64" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 55L60 73" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="60" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(L, l)</text>
+  <path d="M174.4 55L174.4 73" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="174.4" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(N, n)</text>
+  <path d="M491.6 55L491.6 73" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="491.6" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(V, v)</text>
+  <path d="M60 46L67 42.8L67 49.2z" fill="var(--figure-ink)"/>
+  <path d="M174.4 46L167.4 49.2L167.4 42.8z" fill="var(--figure-ink)"/>
+  <path d="M66 46L168.4 46" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="117.2" y="38" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">d=4.4 cMg</text>
+  <path d="M174.4 46L181.4 42.8L181.4 49.2z" fill="var(--figure-ink)"/>
+  <path d="M491.6 46L484.6 49.2L484.6 42.8z" fill="var(--figure-ink)"/>
+  <path d="M180.4 46L485.6 46" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="333" y="38" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">d= 12.2 cMg</text>
+  <path d="M60 92L67 88.8L67 95.2z" fill="var(--figure-ink)"/>
+  <path d="M491.6 92L484.6 95.2L484.6 88.8z" fill="var(--figure-ink)"/>
+  <path d="M66 92L485.6 92" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="275.8" y="112" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">d= 16.6 cMg</text>
+</svg>

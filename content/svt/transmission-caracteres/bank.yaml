@@ -3244,3 +3244,199 @@ entries:
 
           - donner 3,5 % à **chaque** gamète recombiné ;
           - écrire que J est caché par R. Codominants veut dire que **les deux** couleurs se voient.
+
+  # 2020 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2020-rattrapage-filiere-svt.md.
+  - id: bk-2020-r-x3
+    title: "Taille, fruits et feuilles chez la tomate"
+    source:
+      year: 2020
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3.5
+    duration_min: 21
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session de rattrapage, filière SVT, code RS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, pages 4 et 5 sur 5 (même adresse, « corrige »). Barème : 0,75 + 0,75 + 1 + 0,5 + 0,5 = 3,5. Le tableau de la
+        génération F'2, l'échiquier du corrigé et le tableau des croisements 3 et 4 sont servis debout, mêmes textes et mêmes
+        nombres. Coquilles gardées, dans le corrigé : « responsable de de taille normale », « par-rapport », « phénotypes recombiné »,
+        « CMg » puis « cMg ». Le symbole V et v, imprimé après la question 3.b, y est servi.
+    note_maison: |-
+      **Question 2.b : deux colonnes échangées dans le corrigé.** Sous « Plantes de la génération F₁ », il écrit [n ; ℓ] et les gamètes de la lignée mutante. Sous « Plantes de la lignée mutante », il écrit [N; L] et les quatre gamètes de F₁. C'est l'inverse : F₁ est [N ; L] et fait quatre sortes de gamètes ; la lignée mutante est [n ; ℓ] et n'en fait qu'une. L'échiquier du corrigé, lui, est juste.
+    intro: |-
+      Dans le cadre de l'étude de la transmission des caractères héréditaires chez la tomate, on propose les résultats des croisements suivants :
+
+      **1er croisement :** Réalisé entre une lignée de tomate sauvage (plante de **taille normale et à fruit lisse**) et une lignée mutante (plante de **taille naine et à fruit velouté**). Les plantes de la première génération F₁ sont toutes de phénotype sauvage.
+    questions:
+      - id: "1"
+        revoir: pilote/transmission
+        stem: |-
+          **1.** Que peut-on **déduire** des résultats de ce croisement ? **(0.75 pt)**
+        corrige_officiel: |-
+          **Déductions à partir du premier croisement:** **0,25×3**
+
+          - les parents sont de lignes pures.
+          - l'allèle responsable de de taille normale (N) est dominant par-rapport à l'allèle responsable de la taille naine (n).
+          - l'allèle responsable du fruit lisse (L) est dominant par-rapport à l'allèle responsable du fruit velouté (ℓ).
+        reasoning: |-
+          **Ce qu'on lit.** Les plantes de F₁ sont **toutes** pareilles : taille normale, fruit lisse.
+
+          **Ce qu'on en déduit.** Trois choses, 0,25 point chacune.
+
+          - F₁ est homogène : d'après la 1ère loi de Mendel, les parents sont de **lignée pure**.
+          - Pour la taille, « normale » apparaît et « naine » a disparu. L'allèle de la taille normale, **N**, est dominant ; **n** est récessif.
+          - Pour le fruit, « lisse » apparaît et « velouté » a disparu. L'allèle du fruit lisse, **L**, est dominant ; **ℓ** est récessif.
+
+          **L'oubli fréquent :** traiter les deux caractères en une seule phrase, ou oublier la lignée pure.
+
+          **Le piège :** dire déjà que les gènes sont liés ou indépendants. Une F₁ homogène ne permet pas de le savoir : il faut le croisement suivant.
+      - id: 2-a
+        revoir: pilote/transmission
+        stem: |-
+          **2ème croisement** : Réalisé entre des plantes de tomates de la lignée mutante et des plantes de la génération F₁. Le tableau suivant présente les résultats de la génération F’₂ obtenue :
+
+          | **Phénotypes des plantes de la génération F’₂** | **Répartition des phénotypes dans la génération F’₂** |
+          |---|:-:|
+          | Plantes de taille normale et à fruit lisse | 476 |
+          | Plantes de taille naine et à fruit velouté | 480 |
+          | Plantes de taille normale et à fruit velouté | 21 |
+          | Plantes de taille naine et à fruit lisse | 23 |
+
+          **2. a. Montrer** que les gènes étudiés sont liés et **déduire** la distance relative entre ces deux gènes. **(0.75 pt)**
+        corrige_officiel: |-
+          **a. Les deux gènes sont liés :** La génération F’₂ est le résultat d'un croisement test, le pourcentage des phénotypes parentaux (95.6%) est supérieur à celui des phénotypes recombinés (4.4%) → **Les deux gènes étudiés sont liés**. **0.5**
+
+          **Déduction :** Le pourcentage des phénotypes recombiné est 4.4 %, donc la distance entre les deux gènes étudiés est 4.4 CMg. **0.25**
+        reasoning: |-
+          **Reconnaître le croisement.** F₁ est croisée avec la lignée mutante, qui est double récessive. C'est un **croisement-test**.
+
+          **Compter.** Total : 476 + 480 + 21 + 23 = **1000** plantes.
+
+          | Phénotype | Nombre | Type |
+          |:-:|:-:|---|
+          | normale, lisse | 476 | parental |
+          | naine, velouté | 480 | parental |
+          | normale, velouté | 21 | recombiné |
+          | naine, lisse | 23 | recombiné |
+
+          - Parentaux : (476 + 480) ÷ 1000 = **95,6 %**.
+          - Recombinés : (21 + 23) ÷ 1000 = **4,4 %**.
+
+          **Comparer.** Si les gènes étaient indépendants, on aurait 50 % de parentaux et 50 % de recombinés. On en est très loin : les gènes sont **liés**.
+
+          **La distance.** 1 % de recombinés correspond à 1 cMg. La distance est donc **4,4 cMg**.
+
+          **Le piège :** ne prendre qu'une des deux classes recombinées (2,1 ou 2,3). Il faut les **deux**.
+      - id: 2-b
+        revoir: pilote/transmission
+        stem: |-
+          **b. Donner**, **en utilisant** l'échiquier de croisement, l'interprétation chromosomique des résultats du deuxième croisement. **(1pt)**
+
+          **Utiliser** les symboles suivants :
+
+          - **N et n** pour les allèles du gène responsable de la taille des plantes;
+          - **L et ℓ** pour les allèles du gène responsable de l'aspect des fruits.
+        corrige_officiel: |-
+          **b. L'interprétation chromosomique des résultats du deuxième croisement :**
+
+          | Parents | Plantes de la génération F₁ **x** | Plantes de la lignée mutante |
+          |---|:-:|:-:|
+          | Phénotypes | [n ; ℓ] | [N; L] |
+          | Génotypes **0.25** | $\dfrac{n\ \ \ell}{\overline{\,n\ \ \ell\,}}$ | $\dfrac{N\ \ L}{\overline{\,n\ \ \ell\,}}$ |
+          | Gamètes **0.25** | 100% $\underline{n\ \ \ell}$ | $\underline{N\ \ L}$ 47.6% ; $\underline{n\ \ \ell}$ 48% ; $\underline{N\ \ \ell}$ 2.1% ; $\underline{n\ \ L}$ 2.3% |
+
+          Echiquier de croisement : **0.5**
+
+          | γ F₁ \ γ P | $\underline{n\ \ \ell}$ 1 |
+          |:-:|:-:|
+          | $\underline{N\ \ L}$ 47.6% | $\dfrac{N\ \ L}{\overline{\,n\ \ \ell\,}}$ 47.6% [N; L] |
+          | $\underline{n\ \ \ell}$ 48% | $\dfrac{n\ \ \ell}{\overline{\,n\ \ \ell\,}}$ 48% [n; ℓ] |
+          | $\underline{N\ \ \ell}$ 2.1% | $\dfrac{N\ \ \ell}{\overline{\,n\ \ \ell\,}}$ 2.1% [N; ℓ] |
+          | $\underline{n\ \ L}$ 2.3% | $\dfrac{n\ \ L}{\overline{\,n\ \ \ell\,}}$ 2.3% [n; L] |
+        reasoning: |-
+          **Attention : dans le corrigé, les deux parents sont échangés.** Voici le bon ordre.
+
+          **1. Les parents.**
+
+          | | F₁ | Lignée mutante |
+          |---|:-:|:-:|
+          | Phénotype | [N ; L] | [n ; ℓ] |
+          | Génotype | $\dfrac{N\ \ L}{\overline{\,n\ \ \ell\,}}$ | $\dfrac{n\ \ \ell}{\overline{\,n\ \ \ell\,}}$ |
+
+          F₁ a reçu le chromosome N L du parent sauvage et le chromosome n ℓ du parent mutant.
+
+          **2. Les gamètes.** La lignée mutante n'en fait qu'une sorte : n ℓ, 100 %. Chaque plante de F’₂ montre donc directement le gamète reçu de F₁ :
+
+          - 476 sur 1000, soit **47,6 %** : N L ;
+          - 480 sur 1000, soit **48 %** : n ℓ ;
+          - 21 sur 1000, soit **2,1 %** : N ℓ ;
+          - 23 sur 1000, soit **2,3 %** : n L.
+
+          Les deux premiers sont les gamètes parentaux. Les deux derniers sont recombinés : ils viennent d'un **crossing-over** en prophase I de méiose, chez F₁. Écris cette phrase, même si le corrigé ne la donne pas.
+
+          **3. L'échiquier.** Quatre cases, avec dans chacune le génotype, le phénotype et le pourcentage. Vérifie : 47,6 + 48 + 2,1 + 2,3 = 100.
+
+          **Le piège :** écrire N//n L//ℓ. Cette écriture est pour des gènes **indépendants**. Ici, les deux allèles d'un même chromosome restent du même côté du trait.
+      - id: 3-a
+        revoir: pilote/transmission
+        stem: |-
+          Pour déterminer la position relative d'un troisième gène responsable de la couleur des feuilles (couleur verte ; couleur tachetée) par rapport aux deux autres gènes, on propose les résultats du 3ème et du 4ème croisement.
+
+          | Croisements | Phénotypes des parents | Résultats |
+          |---|---|---|
+          | **3ème croisement** | Entre des plantes de **taille normale** et à **feuilles vertes** hétérozygotes pour les deux caractères et des plantes doubles récessives de **taille naine** et à **feuilles tachetées** | 878 plantes de phénotypes parentaux ; 122 plantes de phénotypes recombinés |
+          | **4ème croisement** | Entre des plantes à **fruit lisse** et à **feuilles vertes** hétérozygotes pour les deux caractères et des plantes doubles récessives à **fruit velouté** et à **feuilles tachetées** | 834 plantes de phénotypes parentaux ; 166 plantes de phénotypes recombinés |
+
+          **3.** En se basant sur les résultats du 3ème et du 4ème croisement :
+
+          **a. Déterminer** la distance relative entre le gène responsable de la taille de la plante et celui responsable de la couleur des feuilles d'une part et la distance relative entre le gène responsable de l'aspect du fruit et celui responsable de la couleur des feuilles d'autre part. **(0.5 pt)**
+        corrige_officiel: |-
+          a. **La distance relative entre le gène responsable de la taille de la plante et celui responsable de la couleur des feuilles est :**
+
+          Le pourcentage des phénotypes recombiné est 12.2 %, donc la distance entre les deux gènes étudiés est 12.2 cMg.
+
+          **La distance relative entre le gène responsable de l'aspect du fruit et celui responsable de la couleur des feuilles :**
+
+          Le pourcentage des phénotypes recombiné est 16.6 %, donc la distance entre les deux gènes étudiés est 16.6 cMg.
+
+          **0.25x2**
+        reasoning: |-
+          Les deux croisements sont des croisements-tests. La méthode est la même qu'à la question 2.a : compter les recombinés, les diviser par le total.
+
+          | Croisement | Recombinés sur le total | Distance |
+          |---|:-:|:-:|
+          | 3ème : taille, feuilles | 122 ÷ 1000 = 12,2 % | **12,2 cMg** |
+          | 4ème : fruit, feuilles | 166 ÷ 1000 = 16,6 % | **16,6 cMg** |
+
+          Les totaux : 878 + 122 = 1000 et 834 + 166 = 1000.
+
+          **Ce qu'on écrit :** le pourcentage, puis la distance. Dis chaque fois entre quels gènes.
+
+          **Le piège :** mélanger les deux croisements. Avant de calculer, repère les **deux** caractères étudiés dans chacun.
+      - id: 3-b
+        revoir: pilote/transmission
+        stem: |-
+          **b. Etablir** la carte factorielle des trois gènes étudiés. **(0.5 pt)**
+
+          **Utiliser** le symbole **V et v** pour les allèles du gène responsable de la couleur des feuilles.
+        corrige_officiel: |-
+          **b.** La carte factorielle des trois gènes étudiés : (**Accepter toute échelle convenable)** **0.5**
+
+          [[figure:2020-r-x3-corrige-carte]]
+        reasoning: |-
+          Rassemble les trois distances :
+
+          - fruit – taille (L – N) : 4,4 cMg ;
+          - taille – feuilles (N – V) : 12,2 cMg ;
+          - fruit – feuilles (L – V) : 16,6 cMg.
+
+          **Trouver l'ordre.** La plus grande distance sépare les deux gènes des **bouts** : L et V. Le troisième, N, est donc **entre** les deux.
+
+          **Vérifier.** 4,4 + 12,2 = **16,6**. Les petites distances redonnent la grande : l'ordre L, N, V est le bon.
+
+          **Dessiner.** Choisis une échelle et écris-la, par exemple 1 cm pour 2 cMg. L – N mesure alors 2,2 cm, et N – V mesure 6,1 cm. Note les allèles (L, ℓ), (N, n), (V, v) et les distances.
+
+          **Le piège :** placer les gènes dans l'ordre des croisements, sans regarder les distances. L'ordre peut aussi se lire dans l'autre sens, V, N, L : c'est la même carte.

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 352" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : voies de synthèse et d’utilisation de l’ATP dans la cellule musculaire. Glycogène, puis glucose-1-P, puis glucose-6-P. La glycolyse mène du glucose-6-P à l’acide pyruvique. De l’acide pyruvique partent deux flèches : l’une vers l’acide lactique, l’autre vers une mitochondrie où se lit « Cycle de Krebs et chaîne respiratoire ». Deux boucles en tirets : ADP + Pi devient ATP au niveau de la glycolyse, et au niveau de la mitochondrie ; dans chaque boucle, l’ATP redevient ADP + Pi au contact de la myofibrille, légendée « Contraction de la myofibrille ».">
+  <!--
+    Sujet de SVT 2020, session de rattrapage, filière SVT (RS 32F), exercice 1, document 3, page 3.
+    Schéma redessiné à la disposition du sujet ; seuls les noms qu'une flèche recouvrait sont écartés.
+  -->
+  <text x="64" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Glycogène</text>
+  <path d="M64 60L64 101" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M64 108L60.2 100L67.8 100z" fill="var(--figure-ink)"/>
+  <text x="64" y="128" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Glucose-1-P</text>
+  <path d="M64 138L64 175" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M64 182L60.2 174L67.8 174z" fill="var(--figure-ink)"/>
+  <text x="64" y="202" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Glucose-6-P</text>
+  <path d="M112 197L255 197" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M262 197L254 200.8L254 193.2z" fill="var(--figure-ink)"/>
+  <text x="188" y="214" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Glycolyse</text>
+  <text x="326" y="202" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Acide pyruvique</text>
+  <path d="M280 30L280 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M369 30L369 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M458 30L458 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M280 30L314 30" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M335 30L369 30" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M369 30L403 30" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M424 30L458 30" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M280 41.6L314 41.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M335 41.6L369 41.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M369 41.6L403 41.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M424 41.6L458 41.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M280 53.2L314 53.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M335 53.2L369 53.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M369 53.2L403 53.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M424 53.2L458 53.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M280 64.8L314 64.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M335 64.8L369 64.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M369 64.8L403 64.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M424 64.8L458 64.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M280 76.4L314 76.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M335 76.4L369 76.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M369 76.4L403 76.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M424 76.4L458 76.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M280 88L314 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M335 88L369 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M369 88L403 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M424 88L458 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M298 35.8L351 35.8" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M387 35.8L440 35.8" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M298 47.4L351 47.4" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M387 47.4L440 47.4" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M298 59L351 59" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M387 59L440 59" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M298 70.6L351 70.6" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M387 70.6L440 70.6" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M298 82.2L351 82.2" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M387 82.2L440 82.2" fill="none" stroke="var(--figure-ink)" stroke-width="4.4" stroke-linejoin="round"/>
+  <text x="538" y="58" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Contraction</text>
+  <text x="538" y="78" fill="var(--figure-ink)" font-size="14" text-anchor="middle">de la</text>
+  <text x="538" y="98" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Myofibrille</text>
+  <text x="212" y="122" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ATP</text>
+  <text x="272" y="156" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ADP + Pi</text>
+  <path d="M228 108C246 92 266 86 282 87C306 90 312 108 304 122C299 131 292 136 286 139" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M280 143L284.5 135.4L288.8 141.7z" fill="var(--figure-ink)"/>
+  <path d="M244 162C234 180 214 194 196 195C172 194 166 172 178 156C182 150 187 146 192 142" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M198 137L193.9 144.9L189.3 138.8z" fill="var(--figure-ink)"/>
+  <text x="420" y="164" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ATP</text>
+  <text x="514" y="152" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ADP + Pi</text>
+  <path d="M416 150C404 122 400 100 408 88C420 70 444 74 458 96C466 108 473 120 478 131" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M482 138L475 132.6L481.8 129.1z" fill="var(--figure-ink)"/>
+  <path d="M500 160C512 190 510 226 492 235C470 240 446 212 432 182" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M428.5 174L435.3 179.7L428.4 182.9z" fill="var(--figure-ink)"/>
+  <path d="M322 214L322 277" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M322 284L318.2 276L325.8 276z" fill="var(--figure-ink)"/>
+  <text x="322" y="302" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Acide lactique</text>
+  <path d="M376 212L410.7 241.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M416 246L407.4 243.7L412.4 237.9z" fill="var(--figure-ink)"/>
+  <rect x="380" y="220" width="212" height="104" rx="20" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M412 228H440V250Q444.5 255 449 250V228H532V250Q536.5 255 541 250V228H566Q584 228 584 246V296Q584 314 566 314H541V290Q536.5 285 532 290V314H449V290Q444.5 285 440 290V314H412Q394 314 394 296V246Q394 228 412 228z" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="489" y="267" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Cycle de Krebs et</text>
+  <text x="489" y="282" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">chaîne respiratoire</text>
+  <text x="310" y="346" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

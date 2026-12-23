@@ -3172,3 +3172,154 @@ entries:
           Le **sarcomère** est la portion de myofibrille entre deux stries Z. Quand le muscle se contracte, chaque sarcomère raccourcit. En dessous, il n'y a plus que des filaments : un filament seul glisse, il ne se contracte pas.
 
           C'est **vrai**.
+
+  # 2020 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2020-rattrapage-filiere-svt.md.
+  - id: bk-2020-r-x1
+    title: "L'intolérance à l'effort dans la glycogénose de type 0"
+    source:
+      year: 2020
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session de rattrapage, filière SVT, code RS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, pages 1 et 2 sur 5 (même adresse, « corrige »). Barème : 1 + 1,25 + 1,25 + 1,5 = 5. Les trois documents
+        sont redessinés ; la phrase imprimée sous la figure 2 et la remarque du document 1 sont servies en texte.
+        Écritures gardées : « renouvèlement », « précedentes », « Temps en (min) ».
+    note_maison: |-
+      **Question 2, l'exercice intense.** Le corrigé écrit « à moins de 10 UA au bout de 90 min ». Sur la courbe, à 90 min, on lit environ **14 UA**. D'où vient l'écart ? L'axe vertical ne commence pas à 0 : il commence à **10**. La courbe s'arrête un peu au-dessus de l'axe, donc un peu au-dessus de 10. Sur ta copie, écris « environ 15 UA » : c'est ce que montre le document.
+
+      **Document 1, figure 2.** Le sujet écrit « Phosphorylase » sur la flèche glucose → glucose 1-phosphate. Dans la vraie cellule, la phosphorylase travaille dans l'autre sens : elle **découpe** le glycogène. Cela ne change aucune réponse. L'enzyme qui compte ici est la glycogène synthétase.
+    intro: |-
+      **Partie II : Raisonnement scientifique et expression écrite et graphique (15 pts)**
+
+      La contraction musculaire nécessite un renouvèlement permanent des molécules d'ATP. Certaines personnes souffrent, dès la petite enfance, d'une maladie nommée **Glycogénose de type 0 (GSD-0)** dont l'intolérance à l'effort musculaire est l'un des symptômes. Afin d'expliquer l'origine métabolique de cette intolérance, on propose l'exploitation des données suivantes :
+
+      **Donnée 1 :** La figure 1 du document 1 présente deux schémas simplifiés de coupes transversales au niveau de deux échantillons de muscles squelettiques d'un enfant souffrant de la maladie **GSD-0** et d'un enfant sain de même âge. La figure 2 représente des étapes de la synthèse du glycogène à partir de molécules de glucose qui sont mis en réserve dans la cellule musculaire pour subvenir à ses besoins énergétiques.
+
+      [[figure:2020-r-x1-document-1a]]
+
+      [[figure:2020-r-x1-document-1b]]
+
+      **La phosphorylase et la glycogène synthétase** sont des enzymes présentes dans les cellules musculaires.
+
+      **Remarque :** Les enfants atteints de la **GSD-0** présentent un déficit dans le fonctionnement de l'enzyme **glycogène synthétase**.
+    questions:
+      - id: "1"
+        revoir: svt/liberation-energie-matiere-organique
+        stem: |-
+          **1.** En se basant sur le document 1, **dégager** la différence observée entre le muscle de l'enfant atteint et celui de l'enfant sain puis **expliquer** cette différence. **(1pt)**
+        corrige_officiel: |-
+          **Différence observée :**
+
+          La quantité de glycogène dans les cellules musculaires de l'enfant atteint est faible par rapport à celle chez l'enfant sain **0.25**
+
+          **Explication :**
+
+          Les enfants atteints de la maladie présentent un déficit dans le fonctionnement de l'enzyme glycogène synthétase → déficit dans la synthèse du glycogène dans la cellule musculaire → faible quantité de glycogène stocké dans leurs cellules musculaires **0.75**
+        reasoning: |-
+          **Ce qu'on lit (figure 1).** Repère d'abord dans la légende le dessin du glycogène : un semis de petits carrés. Puis compare une cellule de chaque côté.
+
+          - Enfant sain : le glycogène remplit presque toute la cellule.
+          - Enfant atteint : il n'y en a que de petites taches.
+
+          **Ce qu'on en déduit (figure 2 et remarque).** Le glycogène se fabrique en deux étapes. La dernière, glucose 1-phosphate → glycogène, a besoin de la **glycogène synthétase**. La remarque dit que cette enzyme fonctionne mal chez les malades.
+
+          **Ce qu'on écrit.** Une phrase pour la différence, puis la chaîne :
+
+          - la glycogène synthétase fonctionne mal ;
+          - la cellule fabrique peu de glycogène ;
+          - sa réserve de glycogène est faible.
+
+          **L'oubli fréquent :** s'arrêter à « il y a moins de glycogène ». Cette phrase vaut 0,25 point. L'explication par l'enzyme en vaut 0,75.
+      - id: "2"
+        revoir: svt/liberation-energie-matiere-organique
+        stem: |-
+          **Donnée 2 :** Le document 2 présente les résultats de la mesure de la teneur en glycogène du muscle de la cuisse chez une personne normale, en fonction de l'intensité de l'effort musculaire.
+
+          [[figure:2020-r-x1-document-2]]
+
+          **2.** En se basant sur les données du document 2, **décrire** l'évolution de la teneur en glycogène du muscle en fonction de l'intensité de l'effort musculaire, puis **déduire** la relation entre l'intensité de l'effort musculaire et la consommation du glycogène. **(1.25 pts)**
+        corrige_officiel: |-
+          **Description :** **0.25×3**
+
+          - Dans le cas de l'exercice peu intense : la teneur en glycogène diminue progressivement de 100 UA à 70 UA au bout de deux heures de l'effort musculaire.
+          - Dans le cas de l'exercice modéré : la teneur en glycogène diminue rapidement de 100 UA à 40 UA au bout de deux heures de l'effort musculaire.
+          - Dans le cas de l'exercice intense : la teneur en glycogène diminue d'une façon très rapide de 100 UA à moins de 10 UA au bout de 90 min de l'effort musculaire.
+
+          **Déduction :**
+
+          La consommation du glycogène dans les cellules musculaires augmente avec l'augmentation de l'effort musculaire **0.5**
+        reasoning: |-
+          **Ce qu'on lit.** Les trois courbes partent du même point, 100 UA, et descendent toutes. Ce qui change, c'est la **vitesse**. Pour chaque courbe, note le départ, l'arrivée et la durée.
+
+          | Exercice | Départ | Arrivée | Durée |
+          |---|:-:|:-:|:-:|
+          | peu intense | 100 UA | 70 UA | 120 min |
+          | modéré | 100 UA | environ 40 UA | 120 min |
+          | intense | 100 UA | environ 15 UA | 90 min |
+
+          **Attention à l'axe vertical :** il commence à 10, pas à 0. Pour l'exercice intense, le corrigé dit « moins de 10 UA » ; la courbe donne environ 15. La note à la fin de l'exercice l'explique.
+
+          **Ce qu'on en déduit.** Plus l'effort est intense, plus le muscle **consomme** de glycogène, et plus vite.
+
+          **Ce qu'on écrit.** Trois phrases avec des nombres (0,25 point chacune), puis la relation (0,5 point).
+
+          **Le piège :** écrire « plus l'effort est intense, plus le glycogène augmente ». La teneur **baisse**. C'est la **consommation** qui augmente.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 3 :** Le document 3 représente les voies métaboliques de la synthèse et de l'utilisation d'ATP au niveau de la cellule musculaire.
+
+          [[figure:2020-r-x1-document-3]]
+
+          **3.** En vous aidant des documents 2 et 3, **expliquer** la relation entre la consommation du glycogène et l'intensité de l'effort musculaire. **(1.25 pts)**
+        corrige_officiel: |-
+          **Explication :** **0.25×5**
+
+          Augmentation de l'effort musculaire → Augmentation de la consommation d'ATP lors de la contraction musculaire → Activation des voies métaboliques de synthèse d'ATP dans les cellules musculaires (glycolyse, cycle de Krebs, réactions de la chaîne respiratoire, fermentation lactique) → augmentation de la consommation du glucose nécessaire à la synthèse d'ATP → augmentation de la consommation du glycogène.
+        reasoning: |-
+          Le document 2 montre **que** le glycogène est consommé. Le document 3 montre **pourquoi**. Lis le document 3 à l'envers : pars de la contraction et remonte jusqu'au glycogène.
+
+          1. L'effort augmente.
+          2. La myofibrille se contracte plus : elle consomme plus d'**ATP** (ATP → ADP + Pi).
+          3. La cellule doit refaire cet ATP. Elle accélère la **glycolyse**, puis le **cycle de Krebs et la chaîne respiratoire**, et la **fermentation lactique**.
+          4. Ces voies partent du **glucose** : la cellule en consomme plus.
+          5. Ce glucose vient du **glycogène** : la réserve baisse plus vite.
+
+          Cinq maillons, cinq fois 0,25 point.
+
+          **Le piège :** sauter l'ATP et écrire « le muscle travaille, donc il brûle du glycogène ». Le muscle n'utilise pas le glycogène directement. L'intermédiaire, c'est l'**ATP**.
+      - id: "4"
+        revoir: pilote/muscle
+        stem: |-
+          **4.** En vous appuyant sur les données précedentes, **expliquer** l'origine métabolique de la maladie **GSD-0**. **(1.5 pts)**
+        corrige_officiel: |-
+          **Explication:**
+
+          Augmentation de l'effort musculaire → consommation accrue du glycogène stocké dans les muscles et libération de plus de glucose → synthèse de grande quantité d'ATP indispensable à la contraction musculaire **0.25×3**
+
+          Les personnes souffrant de la maladie GSD-0 présentent un déficit dans le fonctionnement de la glycogène synthétase → la quantité de glycogène stocké dans les cellules musculaires est très faible → l'intolérance à l'effort musculaire **0.25×3**
+        reasoning: |-
+          C'est la question de synthèse. Fais-la en deux temps : ce qui se passe normalement, puis ce qui manque chez le malade.
+
+          **Normalement, pendant un effort** (questions 2 et 3) :
+
+          - le muscle puise dans son glycogène ;
+          - le glycogène donne du glucose ;
+          - le glucose sert à refaire beaucoup d'ATP, et le muscle se contracte.
+
+          **Chez la personne atteinte** (question 1) :
+
+          - la glycogène synthétase fonctionne mal ;
+          - le muscle a très peu de glycogène en réserve ;
+          - pendant l'effort, il manque vite de glucose, donc d'ATP. Le muscle ne peut pas continuer : c'est l'**intolérance à l'effort**.
+
+          **L'oubli fréquent :** ne traiter que la seconde partie. La première vaut la moitié des points.
+
+          Le corrigé passe directement du glycogène à l'intolérance. Ajoute le maillon « peu d'ATP » : c'est lui qui explique le symptôme.
