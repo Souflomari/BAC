@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 612" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : en haut, une mitochondrie, où entre l’O2. À son bord, l’ATP devient ADP et la créatine Cr devient phosphocréatine PCr. Une large flèche conduit la PCr vers le bas. En bas, PCr devient Cr pendant que l’ADP devient ATP. Une large flèche ramène la Cr vers le haut. Tout en bas, dans la fibre musculaire, au niveau de l’actine et des têtes de myosine, l’ATP redevient ADP et Pi.">
+  <!--
+    Sujet de SVT 2019, session normale, filière SVT (NS 32F), exercice 1, document 4, page 3.
+    Schéma redessiné à la disposition du sujet. L'entrée du Pi est au même endroit que sur le sujet : « Pi + » à gauche d'ADP.
+  -->
+  <path d="M62 118C62 40 150 28 258 28C380 28 458 44 458 104C458 168 380 176 250 176C130 176 62 170 62 118z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M76 116C76 62 112 46 146 44C158 44 152 82 162 82C172 82 160 48 176 42H300C314 42 300 88 314 88C330 88 312 46 328 44C400 48 444 64 444 104C444 134 424 148 400 150C388 150 394 116 386 112C376 116 382 150 370 154C330 160 280 162 220 162C196 162 208 128 194 124C182 126 194 154 180 156C120 156 76 152 76 116z" fill="var(--figure-ink-soft)" fill-opacity=".1" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="238" y="66" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Mitochondrie</text>
+  <text x="486" y="26" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">O<tspan dy="4" font-size="10">2</tspan></text>
+  <path d="M468 22C430 34 402 44 390.8 74.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M388 82L387 72L395.2 75.1z" fill="var(--figure-ink)"/>
+  <text x="212" y="112" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">ATP</text>
+  <text x="338" y="114" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">ADP</text>
+  <path d="M212 120C216 176 326 186 336.5 129.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M338 122L340.7 131.7L332 130z" fill="var(--figure-ink)"/>
+  <path d="M398 222C386 150 160 150 142.1 214.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M140 222L138.2 212.2L146.6 214.5z" fill="var(--figure-ink)"/>
+  <text x="130" y="240" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">PCr</text>
+  <text x="412" y="240" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cr</text>
+  <path d="M92 222C52 222 30 252 30 292C30 330 44 356 68 366V382L92 356L68 330V346C56 338 50 316 50 292C50 262 68 242 92 242z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M432 378C476 378 494 346 494 308C494 270 482 246 460 236V220L434 246L460 272V256C470 264 474 284 474 308C474 338 458 358 432 358z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="118" y="366" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">PCr</text>
+  <text x="408" y="366" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cr</text>
+  <path d="M124 374C140 426 370 426 396 380.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M400 374L399.3 384L391.7 379.6z" fill="var(--figure-ink)"/>
+  <path d="M130 450C140 396 350 392 360.4 442.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M362 450L355.9 442.1L364.5 440.3z" fill="var(--figure-ink)"/>
+  <text x="66" y="470" fill="var(--figure-ink)" font-size="13" font-weight="600">Pi +</text>
+  <text x="130" y="470" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">ADP</text>
+  <text x="368" y="470" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">ATP</text>
+  <ellipse cx="104" cy="496" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="127" cy="494" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="150" cy="494" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="173" cy="496" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="196" cy="496" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="219" cy="494" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="242" cy="494" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="265" cy="496" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="288" cy="496" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="311" cy="494" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="334" cy="494" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="357" cy="496" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="380" cy="496" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="403" cy="494" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="104" cy="511" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="127" cy="509" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="150" cy="509" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="173" cy="511" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="196" cy="511" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="219" cy="509" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="242" cy="509" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="265" cy="511" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="288" cy="511" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="311" cy="509" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="334" cy="509" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="357" cy="511" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="380" cy="511" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="403" cy="509" rx="11" ry="7.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M150 534L216 566L226 566L156 528z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M150 534L216 566L226 566L156 528z" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <ellipse cx="150" cy="524" rx="10" ry="17" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" transform="rotate(35 150 524)"/>
+  <ellipse cx="150" cy="524" rx="10" ry="17" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.4" transform="rotate(35 150 524)"/>
+  <path d="M318 534L384 566L394 566L324 528z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M318 534L384 566L394 566L324 528z" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <ellipse cx="318" cy="524" rx="10" ry="17" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" transform="rotate(35 318 524)"/>
+  <ellipse cx="318" cy="524" rx="10" ry="17" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.4" transform="rotate(35 318 524)"/>
+  <rect x="92" y="566" width="324" height="14" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M92 570.5L416 570.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M92 575L416 575" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M362 478C352 560 140 560 129.2 487.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M128 480L133.7 488.2L125 489.6z" fill="var(--figure-ink)"/>
+  <text x="470" y="520" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Fibre</text>
+  <text x="470" y="537" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">musculaire</text>
+  <text x="260" y="602" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 4</text>
+</svg>

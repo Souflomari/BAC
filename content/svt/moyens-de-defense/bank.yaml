@@ -707,3 +707,338 @@ entries:
           **Pour les virus, tu peux ajouter :** sans lymphocytes T, il n'y a pas non plus de lymphocytes T cytotoxiques. Les cellules infectées ne sont pas détruites. Le corrigé ne le demande pas, mais c'est juste.
 
           **Le piège :** écrire que les malades manquent de lymphocytes B. L'énoncé dit que leur taux est **normal**. Ils sont là, mais personne ne leur donne le signal.
+
+  # 2019 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2019-normale-filiere-svt.md.
+  - id: bk-2019-n-x4
+    title: "Tester un vaccin contre le VIH chez le macaque"
+    source:
+      year: 2019
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3.75
+    duration_min: 23
+    sourcing:
+      status: sourced
+      note: >-
+        2019 session normale, filière SVT, code NS 32F, pages 5, 6 et 7 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-sujet.pdf)
+        ; corrigé NR 32F, page 4 sur 4 (même adresse, « corrige »). Barème : 1,25 + 0,75 + 0,75 + 1 = 3,75. Coquilles
+        gardées : « ont reçus » (deux fois), « les macaques continue », « des LT4 sain », « granymes », « molécule
+        signale » ; dans le corrigé, « elle a diminuée », « lymphocytes LT4 infectées ». Une note du corrigé est
+        imprimée « 025 », rendue 0.25. Document 1 : tracés du PDF. Documents 2 et 3 : images, points et barres mesurés
+        au pixel.
+    intro: |-
+      L'infection par le VIH (Virus de l'immunodéficience Humaine) se fait en plusieurs étapes. La dernière étape de cette infection est le SIDA (Syndrome d'immunodéficience acquise) qui se caractérise par la déclaration de maladies opportunistes.
+
+      - La connaissance des mécanismes de la réponse immunitaire et l'étude de la réaction des individus contaminés par le VIH permettent aux scientifiques d'envisager un vaccin contre le virus du SIDA. Le document 1 montre l'évolution du nombre des lymphocytes T4 et de la charge virale suite à l'infection par le VIH.
+
+      **Remarque : La charge virale correspond à la concentration du virus dans le sang et elle est indiquée en nombre de copies d'ARN viral par millilitre de plasma.**
+
+      [[figure:2019-n-x4-document-1]]
+    questions:
+      - id: "1"
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          **1.** En vous basant sur le document 1, **décrivez** l'évolution du nombre des lymphocytes T4 et de la charge virale, puis **déduisez** l'effet de l'infection par le VIH sur la réponse immunitaire. **(1.25pts)**
+        corrige_officiel: |-
+          **Description des résultats obtenus:**
+
+          - Le nombre des lymphocytes T₄ a diminué progressivement après l'infection par le virus VIH. Il est passé de 900 cellules/µl à environ 50 cellules/µl après 10 ans de l'infection **0.5**
+          - La charge virale a augmenté rapidement après l'infection pour atteindre son pic (entre 10⁶ et 10⁷ copies/ml de plasma) après la 6ᵉᵐᵉ semaine de l'infection. Après elle a diminuée pour se stabiliser à une valeur (entre 10³ et 10⁴ copies/ml de plasma. Après 8 ans elle a augmenté de nouveau pour atteindre une valeur supérieure à 10⁷ copies/ml de plasma **0.5**
+
+          **Déduction**
+
+          infection par VIH → ↓ LT4 → ↓ défenses immunitaires de l'organisme → organisme exposé aux maladies opportunistes. **0.25**
+        reasoning: |-
+          **D'abord, les axes.** Les lymphocytes T4 se lisent à **gauche**. La charge virale se lit à **droite**, et chaque graduation multiplie par **10**. En bas, l'axe change d'unité : des semaines, puis des années.
+
+          **Ensuite, lis phase par phase.**
+
+          | | Charge virale | Lymphocytes T4 |
+          |---|---|---|
+          | **0 à 12 semaines** | monte à un pic (entre 10⁶ et 10⁷, 6ème semaine), puis redescend | tombent d'environ 940 à 500, puis remontent un peu |
+          | **Jusqu'à 7 ou 8 ans** | reste basse, entre 10³ et 10⁴ | baissent lentement, jusqu'à 200 environ |
+          | **Après 8 ans** | remonte au-dessus de 10⁷ | chutent d'environ 200 à moins de 50 (après 10 ans) |
+
+          Le corrigé dit que les T4 baissent « progressivement ». La petite remontée du début se voit sur la courbe : tu peux la signaler.
+
+          **Ce qu'on en déduit.** Le VIH détruit les T4. Or les T4 **coordonnent** la réponse immunitaire. Sans eux, l'organisme se défend très mal : les maladies **opportunistes** s'installent.
+
+          **Le piège :** écrire que le VIH ne fait rien pendant la phase de latence. La charge virale est basse, mais les T4 baissent toujours.
+
+          **L'oubli fréquent :** des valeurs avec leur unité, pour les **deux** courbes.
+      - id: "2"
+        stem: |-
+          - La communauté scientifique s'accorde actuellement sur le fait que pour être efficace, un vaccin contre le VIH devra stimuler les réponses immunitaires spécifiques. Pour mettre au point un vaccin contre ce virus, des chercheurs ont réalisé l'étude suivante :
+
+          Pour tester le vaccin deux lots de macaques non infectés par le VIH sont utilisés :
+
+          - Les macaques du premier lot ont reçus une série de cinq injections de ce vaccin.
+          - Les macaques du deuxième lot n'ont reçus aucune injection.
+
+          Par la suite, les macaques des deux lots ont été exposés au virus.
+
+          - On évalue la proportion de lymphocytes T8 spécifiques du virus du SIDA dans le sang des macaques. Le document 2 présente les résultats de cette évaluation.
+
+          [[figure:2019-n-x4-document-2]]
+
+          **2. Comparez** l'évolution des proportions des lymphocytes T8 spécifiques au VIH entre les macaques vaccinés et les macaques non vaccinés lors des trois premières semaines, puis **déduisez** la caractéristique de la réponse immunitaire expliquant la différence observée. **(0.75 pt)**
+        corrige_officiel: |-
+          Chez les macaques vaccinés la production des LT8 est plus rapide (après une semaine de l'injection du VIH contre 2 semaines pour les non vaccinés) et plus intense (pic à 7 au lieu de 2 pour les non vaccinés) que chez les macaques non vaccinés **0.5**
+
+          **Déduction :** La caractéristique est la mémoire immunitaire. **0.25**
+        reasoning: |-
+          **Compare sur deux points : quand, et combien.**
+
+          | | Vaccinés | Non vaccinés |
+          |---|---|---|
+          | **Quand** la montée commence | après **1** semaine | après **2** semaines |
+          | **Combien**, au plus haut des 3 premières semaines | environ **6,6** | environ **1,6** |
+
+          Chez les vaccinés, la réponse est plus **rapide** et plus **forte**. (Le corrigé écrit 7 et 2 : il arrondit 6,6, et pour les non vaccinés il prend le point de la 4ème semaine.)
+
+          **Ce qu'on en déduit.** Une réponse plus rapide et plus forte, c'est la marque d'une réponse **secondaire**. L'organisme « connaît » déjà l'antigène, grâce au vaccin : il a gardé des lymphocytes **mémoire**. La caractéristique est la **mémoire immunitaire**.
+
+          **Le piège :** écrire que le vaccin contient des lymphocytes T8. Il contient l'antigène du virus, sous une forme qui ne donne pas la maladie. C'est l'organisme qui fabrique les T8.
+
+          **L'oubli fréquent :** la question s'arrête aux **trois premières semaines**. Ne décris pas toute la courbe.
+      - id: "3"
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          - On mesure la charge virale chez les macaques des deux lots après 8 et 24 semaines de l'exposition au virus. Les résultats des mesures sont présentés dans le document 3.
+
+          [[figure:2019-n-x4-document-3]]
+
+          **3. Comparez** la charge virale chez des macaques vaccinés et des macaques non vaccinés, puis **déduisez** l'action du vaccin expérimenté sur la charge virale. **(0.75 pt)**
+        corrige_officiel: |-
+          **La comparaison des proportions de la charge virale chez les macaques:**
+
+          A la 8ᵉ semaine, de l'exposition au virus, la charge virale chez les macaques non vaccinés est presque 5 fois plus importante que chez les macaques vaccinés. **0.25**
+
+          Après 24 semaines la charge virale n'a pas beaucoup augmenté chez les macaques vaccinés alors que chez les non vaccinés elle s'est multipliée par deux **0.25**
+
+          **Déduction** : Le vaccin expérimenté inhibe la multiplication du VIH **0.25**
+        reasoning: |-
+          **Lis les quatre barres.**
+
+          | (copies par mL) | 8 semaines | 24 semaines | Évolution |
+          |---|:-:|:-:|---|
+          | Non vaccinés | environ 25 × 10⁴ | environ 53 × 10⁴ | × 2 |
+          | Vaccinés | environ 5 × 10⁴ | environ 5 × 10⁴ | presque stable |
+
+          **Compare dans les deux sens.**
+
+          - **Entre les lots** : à 8 semaines, les non vaccinés ont environ **5 fois** plus de virus. À 24 semaines, environ **10 fois** plus.
+          - **Dans le temps** : la charge **double** chez les non vaccinés. Elle ne bouge presque pas chez les vaccinés.
+
+          **Ce qu'on en déduit.** Le vaccin **freine la multiplication** du virus.
+
+          **Le piège :** écrire que le vaccin élimine le virus, ou qu'il empêche l'infection. La barre des vaccinés n'est pas à zéro : le virus est là, mais il se multiplie peu.
+
+          **L'oubli fréquent :** la phrase de déduction. Elle vaut 0,25 point.
+      - id: "4"
+        stem: |-
+          - L'étude des mécanismes de la destruction des lymphocytes T4, infectés par le VIH, par les lymphocytes T cytotoxiques permet de dégager deux mécanismes conduisant à la mort de la cellule cible. Le document 4 présente ces deux mécanismes.
+
+          **N.B : malgré la destruction des LT4 infectées par le VIH, les macaques continue à produire des LT4 sain.**
+
+          [[figure:2019-n-x4-document-4a]]
+
+          [[figure:2019-n-x4-document-4b]]
+
+          **4.** En vous basant sur le document 4 et votre réponse aux questions 2 et 3, **expliquez** le mécanisme d'action du vaccin testé chez les macaques étudiés. **(1 pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          L'utilisation du vaccin conduit à l'augmentation des LTc **0.25**
+
+          → destruction des lymphocytes LT₄ infectées par le VIH à travers deux voies : la libération de la perforine et des granzymes ou des signaux provoquant la mort cellulaire de la cellule infectée → diminution de nombres des lymphocytes T₄ infectées **0.5**
+
+          →diminution de la charge virale→ éviter l'apparition des maladies opportunistes **0.25**
+        reasoning: |-
+          **Lis d'abord le document 4.** Dans les deux figures, le lymphocyte **Tc** reconnaît l'antigène viral sur le T4 infecté. Puis il le tue, de deux façons :
+
+          - **figure (a)** : il envoie une **molécule signal**. Elle donne au T4 l'ordre de se suicider ;
+          - **figure (b)** : il libère de la **perforine**, qui perce la membrane, et des **granzymes**, qui entrent et provoquent la mort de la cellule.
+
+          **Relie ensuite les trois documents**, sans sauter de maillon :
+
+          1. Le vaccin crée une mémoire : après l'infection, il y a plus de T8 (document 2). Les T8 activés deviennent des **Tc**, les lymphocytes T cytotoxiques : il y a donc plus de Tc.
+          2. Les Tc détruisent les **T4 infectés**, par les deux voies (document 4).
+          3. Le virus se multiplie **dans** les T4. Moins de T4 infectés, c'est moins de virus : la **charge virale reste basse**, bien plus basse que chez les non vaccinés (document 3). Le corrigé dit « diminution de la charge virale ».
+          4. L'organisme continue à fabriquer des T4 **sains**. Les défenses tiennent, et les maladies opportunistes sont évitées.
+
+          **Le piège :** « les Tc détruisent des T4, donc le vaccin affaiblit l'organisme ». Seuls les T4 **infectés** sont tués. Le N.B. est là pour te le rappeler.
+
+          **Autre piège :** écrire que les Tc détruisent le virus. Ils détruisent la **cellule** où il se multiplie.
+
+          **L'oubli fréquent :** la fin de la chaîne, charge virale et maladies opportunistes. Elle vaut 0,25 point.
+
+  # 2017 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2017-rattrapage-filiere-svt.md.
+  - id: bk-2017-r-x3
+    title: "La réponse immunitaire acquise chez la souris"
+    source:
+      year: 2017
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session de rattrapage, filière SVT, code RS 32F, pages 4 à 6 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-rattrapage-sujet.pdf)
+        ; corrigé NR 32F, page 3 sur 4 (même adresse, « corrige »). Barème : 0,75 + 0,75 + 0,75 + 0,75 = 3. Coquilles
+        gardées : « sourie n°1 » sur le schéma, « prélevées » ; dans le corrigé, « 4900UA UA », « contact ave
+        l'antigène », « Les cellules dermiques doivent être infectée », « sensibilisé », et l'ordre des mots de la
+        deuxième condition.
+    intro: |-
+      Dans le but de préciser quelques caractéristiques de la réponse immunitaire acquise on présente les données expérimentales suivantes :
+
+      - Le document 1 présente la réponse immunitaire contre le virus de la grippe chez des souris infectées pour la première fois par ce virus (figure a) et chez d'autres souris infectées pour la deuxième fois par le même virus (figure b).
+
+      [[figure:2017-r-x3-document-1a]]
+
+      [[figure:2017-r-x3-document-1b]]
+    questions:
+      - id: "1"
+        stem: |-
+          1\. **Décrivez** puis **expliquez** l'évolution de la concentration du virus présentée dans la figure (a) du document1. (0,75 pts)
+        corrige_officiel: |-
+          **Description :**
+
+          durant les deux premières journées de l'infection, la concentration du virus augmente légèrement pour atteindre une valeur maximale 6,5 UA , après cette concentration diminue progressivement pour disparaitre à la 11ème journée
+
+          **Explication :**
+
+          - l'augmentation de la concentration du virus s'explique par sa prolifération dans le corps avant le développement d'une réponse immunitaire convenable
+          - La diminution de la concentration du virus s'explique par son élimination par les effecteurs de la réponse immunitaire cellulaire(LTC) et humorale (AC)
+
+          **0,25×3**
+        reasoning: |-
+          **D'abord, les axes.** UA veut dire « unité arbitraire » : on compare des valeurs, sans unité précise. La courbe du virus (trait plein) se lit à **gauche**. Les lymphocytes T cytotoxiques (**LTc**, notés aussi Tc) et les anticorps se lisent à **droite**.
+
+          **Décris en deux temps.**
+
+          - De 0 à 2 ou 3 jours : le virus augmente un peu, de 6 à environ **6,5 UA**.
+          - Ensuite : il diminue. Il vaut environ 1 UA à 10 jours, et il a presque disparu vers **11 ou 12 jours**.
+
+          **Explique chaque temps.**
+
+          - **Il augmente**, parce que le virus se multiplie et que la réponse immunitaire n'est pas encore prête.
+          - **Il diminue**, parce que l'organisme l'élimine. Regarde les deux autres courbes : les LTc montent à partir du 5ᵉ jour, les anticorps à partir du 7ᵉ jour environ. Les **LTc** détruisent les cellules infectées. Les **anticorps** se fixent sur le virus et le neutralisent.
+
+          **Le piège :** confondre décrire et expliquer. Décrire, c'est dire ce que fait la courbe, avec des nombres. Expliquer, c'est dire **pourquoi**.
+
+          **L'oubli fréquent :** les deux armes. Il faut citer les LTc (réponse cellulaire) **et** les anticorps (réponse humorale).
+      - id: "2"
+        stem: |-
+          2\. **Comparez** la réaction du système immunitaire lors d'une réponse immunitaire primaire et d'une réponse secondaire, et **déduisez**, en **justifiant** votre réponse, l'existence d'une mémoire immunitaire. (0,75 pts)
+        corrige_officiel: |-
+          **Différence :**
+
+          - **réponse primaire :** élimination du virus après 11 jours suite à l'augmentation des LTc qui atteint 500 UA et des anticorps qui atteignent environ 550UA.
+          - **réponse secondaire :** élimination du virus après 5 jours suite à l'augmentation des LTc qui atteint 4900UA UA et des anticorps qui atteignent environ 1100UA.
+
+          **0,5**
+
+          **Déduction :** Le 2ème contact ave l'antigène (virus de la grippe) produit une réponse immunitaire puissante (forte) et instantanée (rapide) →Elimination rapide de l'antigène → présence d'une mémoire immunitaire **0,25**
+        reasoning: |-
+          **Compare point par point, avec des nombres.**
+
+          | | Réponse primaire (a) | Réponse secondaire (b) |
+          |---|:-:|:-:|
+          | LTc, au plus haut | environ **500** UA | environ **4900** UA |
+          | Anticorps, au plus haut | environ **550** UA | environ **1100** UA |
+          | Début de la montée | LTc : 5ᵉ jour ; anticorps : 7ᵉ jour | dès les **premiers jours** |
+          | Virus éliminé vers | **11 à 12** jours | **5 à 6** jours |
+
+          La réponse secondaire est donc plus **forte** (presque 10 fois plus de LTc, 2 fois plus d'anticorps) et plus **rapide**.
+
+          Regarde les dates : le maximum de 4900 vient vers 12 jours, **après** la disparition du virus. À 5 jours, les LTc ne sont qu'à 300 UA environ. C'est donc le **départ rapide** qui compte, avec les anticorps déjà présents. Le corrigé ne le précise pas.
+
+          **Ce qu'on en déduit.** Le virus est le même. La seule différence : les souris de la figure (b) l'ont **déjà rencontré**. Leur organisme s'en est « souvenu ». Il a gardé des **lymphocytes mémoire**, prêts à réagir. C'est la **mémoire immunitaire**.
+
+          **Un autre indice sur la courbe (b) :** au jour 0, il y a déjà des anticorps, environ 270 UA. Ils restent de la première infection.
+
+          **Le piège :** les deux axes. 4900 se lit à droite. À gauche, tu lirais 9,8, et cela ne voudrait rien dire pour les LTc.
+
+          **L'oubli fréquent :** justifier. « Il y a une mémoire » ne suffit pas. Écris « **car** la deuxième réponse est plus rapide et plus forte ».
+      - id: "3"
+        stem: |-
+          - Afin de déterminer les éléments responsables de la mémoire immunitaire, on présente Le document 2 qui montre les résultats d'une expérience de transfert de lymphocytes chez les souris. (Les souris numéro 2,3 et 4 n'ont jamais été en contact avec la bactérie responsable du choléra ou avec la toxine qu'elle produit).
+
+          [[figure:2017-r-x3-document-2]]
+
+          3\. **Comparez** les résultats de l'expérience et **déduisez** les cellules responsables de la mémoire immunitaire. (0,75 pts)
+        corrige_officiel: |-
+          **Comparaison:**
+
+          Suite à l'injection de la toxine cholérique:
+
+          Les deux souris 2 et 4 produisent des anticorps anti-toxine cholérique. **0,25**
+
+          La souris 2, a produit une quantité d'anticorps antitoxine cholérique supérieure à celle produite par la souris 4 : (22UA) contre (2UA) **0,25**
+
+          **Déduction:** les cellules responsables de la mémoire immunitaire sont les lymphocytes. **0,25**
+        reasoning: |-
+          **Cherche d'abord la seule différence entre les deux expériences.**
+
+          | | Souris n°2 | Souris n°4 |
+          |---|---|---|
+          | Lymphocytes reçus de | la n°1, qui a **déjà rencontré** la toxine | la n°3, qui ne l'a **jamais rencontrée** |
+          | Injection de toxine | oui | oui |
+          | Anticorps après 6 jours | environ **23** UA | moins de **3** UA |
+
+          **Écris d'abord le point commun :** les deux souris produisent des anticorps contre la toxine. Il vaut 0,25 point. **Puis la différence :** la souris n°2 en produit beaucoup plus.
+
+          (Le corrigé lit 22 et 2. L'axe n'est pas régulier : écris « environ ».)
+
+          **Ce qu'on en déduit.** La souris n°2 n'avait jamais vu la toxine. Pourtant, elle répond très fort, comme si c'était la **deuxième fois**. La seule chose venue de la souris n°1, ce sont ses **lymphocytes**. Ils ont donc apporté la mémoire avec eux.
+
+          Les cellules responsables de la mémoire immunitaire sont les **lymphocytes** : plus précisément, des lymphocytes **mémoire**.
+
+          **Le piège :** répondre « les anticorps ». On n'a pas transféré d'anticorps, on a transféré des **cellules**.
+
+          **À quoi sert la souris n°4 ?** C'est le **témoin**. Elle montre que recevoir n'importe quels lymphocytes ne suffit pas : il faut qu'ils aient déjà rencontré la toxine.
+      - id: "4"
+        stem: |-
+          - Des cellules dermiques de souris sont cultivées in vitro. certaines sont saines, d'autres ont été infectées soit par un virus A soit par un virus B. Des lymphocytes cytotoxiques prélevées d'autres souris, soit saines, soit infectées par l'un ou l'autre virus, sont rajoutées dans le milieu. le document 3 présente les conditions de l'expérience et le devenir des cellules dermiques.
+
+          **Document 3**
+
+          | Provenance des lymphocytes T cytotoxiques ↓ / Provenance des cellules dermiques → | Souris saines | Souris infectées par le virus A | Souris infectées par le virus B |
+          |---|---|---|---|
+          | Souris saines | Absence de lyse | Absence de lyse | Absence de lyse |
+          | Souris infectées par le virus A | Absence de lyse | Lyse des cellules dermiques | Absence de lyse |
+          | Souris infectées par le virus B | Absence de lyse | Absence de lyse | Lyse des cellules dermiques |
+
+          4\. A partir des résultats du document 3, **déterminez** les conditions de lyse des cellules dermiques, et **déduisez** la caractéristique de la réponse immunitaire mise en évidence par cette expérience. (0,75 pts)
+        corrige_officiel: |-
+          **Conditions de lyse des cellules dermiques**
+
+          - Les cellules dermiques doivent être infectée; **0,25**
+          - les lymphocytes doivent être sensibilisé contre le même virus ayant été infectés Les cellules dermiques **0,25**
+
+          **Déduction:** La caractéristique de la réponse immunitaire mise en évidence est la spécificité **0,25**
+        reasoning: |-
+          **Trois mots.** **Lyse** : destruction de la cellule. **Dermique** : de la peau. **Cytotoxique** : qui tue des cellules.
+
+          Sur neuf cases, **deux** seulement montrent une lyse. Demande-toi ce qu'elles ont en commun.
+
+          - Lymphocytes d'une souris infectée par **A**, sur des cellules infectées par **A** : lyse.
+          - Lymphocytes d'une souris infectée par **B**, sur des cellules infectées par **B** : lyse.
+          - **A** sur **B**, ou **B** sur **A** : rien.
+
+          Il faut donc **deux conditions en même temps** :
+
+          1. la cellule dermique est **infectée** ;
+          2. le lymphocyte vient d'une souris qui a rencontré **le même virus** (on dit qu'il est « sensibilisé » contre ce virus).
+
+          **Ce qu'on en déduit.** Un lymphocyte T cytotoxique n'attaque que les cellules qui portent **son** antigène, c'est-à-dire la molécule étrangère qu'il sait reconnaître. C'est la **spécificité** de la réponse immunitaire.
+
+          **Le piège :** répondre « la mémoire ». Les questions 2 et 3 parlaient de mémoire. Ici, on change le **virus** : c'est la spécificité qu'on teste.
+
+          **L'oubli fréquent :** la première condition. Des cellules saines ne sont jamais détruites, même par des lymphocytes sensibilisés.

@@ -27,12 +27,12 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 | 2021 rattrapage | **non : fichier tronqué chez AlloSchool** | oui, image sans texte | rien | sujet à trouver ailleurs |
 | **2020 normale** | oui | oui | **tout, en mode examen** | — |
 | 2020 rattrapage | oui | oui | partie I II | coupes de muscle dessinées (exercice 1) |
-| 2019 normale | oui | oui | rien | aucun impossible |
+| **2019 normale** | oui | oui | **tout, en mode examen** | — |
 | 2019 rattrapage | oui | oui | rien | carte du Massif armoricain et migmatite, très chargées (exercice 4) |
 | 2018 normale | oui | oui | rien | aspect des reins (illustration) ; carte de l'Agly |
 | 2018 rattrapage | oui | oui | rien | **photos** de noyaux et de coquilles (exercices 2 et 3) |
 | 2017 normale | oui, scan pâle | oui, image sans texte | rien | nombres à lire de près sur le scan |
-| 2017 rattrapage | oui | oui | rien | aucun impossible |
+| **2017 rattrapage** | oui | oui | **tout, en mode examen** | — |
 | 2016 normale | oui | oui | rien | aucun impossible |
 | 2016 rattrapage | oui | oui | rien | **lames minces** (exercice 4, document 2) ; carte des Alpes |
 
@@ -85,6 +85,6 @@ les cycles de développement de dix sessions, de 2018 à 2026 (`cycles-de-develo
 
 ## L'ordre conseillé
 
-1. Filière SVT 2019 normale, 2017 rattrapage ou 2016 normale : aucun document impossible ; 2020 normale est faite.
+1. Filière SVT 2016 normale : aucun document impossible ; 2017 rattrapage, 2019 normale et 2020 normale sont faites.
 2. SM-A 2023 normale et rattrapage (illustrations à simplifier) ; 2024 normale et rattrapage sont faites.
 3. Sciences Physiques 2023 rattrapage : la mécanique de la filière est en place.

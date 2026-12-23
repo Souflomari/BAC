@@ -10,7 +10,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 
 ## Ce qui existe
 
-- **L'application** (`web/`) : 62 notions à l'ancien format, 49 épreuves réelles en mode examen (dix de SVT. Filière SVT : 2024 et 2022, normale et rattrapage ; 2023 rattrapage ; 2020 normale. Filière PC et filière SM-A : 2024, normale et rattrapage), un modèle apprenant qui
+- **L'application** (`web/`) : 62 notions à l'ancien format, 51 épreuves réelles en mode examen (douze de SVT. Filière SVT : 2024 et 2022, normale et rattrapage ; 2023 et 2017 rattrapage ; 2020 et 2019 normale. Filière PC et filière SM-A : 2024, normale et rattrapage), un modèle apprenant qui
   reste sur l'appareil. Branche `claude/vibrant-fermi-v1lxj5` (PR 2 en brouillon, ne pas toucher) ; aperçu :
   https://bac-pink.vercel.app. Vercel classe cette adresse en « Production » et la met à jour à chaque poussée de la branche ;
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de

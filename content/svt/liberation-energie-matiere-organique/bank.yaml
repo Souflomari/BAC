@@ -2784,3 +2784,391 @@ entries:
           Tu peux ajouter un chiffre de l'énoncé : ces sédiments peuvent recevoir jusqu'à **2000 Gt**, soit plus de 40 ans d'émissions au rythme de 2015 (45 Gt/an).
 
           **L'oubli fréquent :** faire un seul calcul. Il y en a trois, et ils valent 0,75 point.
+
+  # 2019 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2019-normale-filiere-svt.md.
+  - id: bk-2019-n-x1
+    title: "La phosphocréatine chez un sprinteur"
+    source:
+      year: 2019
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2019 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 1 et 2 sur 4 (même adresse, « corrige »). Barème : 1 + 0,25 + 0,75 + 1,25 = 3,25.
+        Coquilles gardées : « la récupération ce fait », « du suivie », « document 3 ?. » ; dans le corrigé, «
+        membrane mitochondrial ». Courbes des documents 1 et 2 posées aux coordonnées du PDF. Le document 3 est un
+        tableau, rendu en texte.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 pts)**
+
+      Lors d'un exercice bref et intense, comme le sprint, la puissance musculaire développée est très importante. De ce fait la régénération d'ATP dépend d'un ensemble de réactions métaboliques. Afin de comprendre la relation entre ces réactions et l'approvisionnement de l'organisme en énergie chez un sprinteur, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/muscle
+        stem: |-
+          - On a mesuré la variation de la concentration d'ATP, de phosphocréatine au niveau du muscle et la concentration d'acide lactique dans le sang d'un sprinteur au cours d'un échauffement et d'une course de 10s environ. Le document 1 présente les résultats obtenus.
+
+          [[figure:2019-n-x1-document-1]]
+
+          **1**. **Décrivez** la variation de la concentration d'ATP, de phosphocréatine et d'acide lactique chez le sprinteur (document 1), puis **proposez** une explication concernant l'origine d'ATP lors de cet exercice. **(1pt)**
+        corrige_officiel: |-
+          **Description de la variation des trois composés :**
+
+          - **ATP :** Au cours des échauffements, la concentration d'ATP a diminué légèrement (de 6 mmol/L à 5 mmol/L). Pendant la course elle a atteint 4 mmol/L où elle est restée presque constante **0.25**
+          - **Phosphocréatine :** Sa concentration a diminué considérablement au cours de l'échauffement (de 22 mmol/L à 10 mmol/L).Cette diminution se poursuit durant la course pour atteindre 4 mmol/L à la fin de la course **0.25**
+          - **Acide lactique :** Il a augmenté légèrement au cours de l'échauffement (de 1,5 à 2 mmol/L) puis considérablement durant la course pour atteindre 8 mmol/L à la fin de la course **0.25**
+
+          **- Explication de l'origine d'ATP au cours de la course :**
+
+          L'hydrolyse de la phosphocréatine suivie de la fermentation lactique au niveau des fibres musculaires. **0.25**
+        reasoning: |-
+          **D'abord, les axes.** Il y en a deux. À gauche : phosphocréatine et ATP. À droite : acide lactique. Pour chaque courbe, regarde le bon axe.
+
+          **Ensuite, lis chaque courbe à trois moments.**
+
+          | (mmol/L) | Début de l'échauffement | Début de la course | Fin de la course |
+          |---|:-:|:-:|:-:|
+          | ATP | 6 | un peu plus de 5 | 4 |
+          | Phosphocréatine | 22 | environ 10,5 | 4 |
+          | Acide lactique | 1,5 | 2 | 8 |
+
+          **Ce qu'on en déduit.** Le muscle dépense beaucoup d'ATP pendant la course. Pourtant, l'ATP baisse beaucoup moins que la phosphocréatine. C'est donc qu'il est **refait** au fur et à mesure. Avec quoi ?
+
+          - La **phosphocréatine** s'effondre : elle sert à refaire l'ATP, tout de suite.
+          - L'**acide lactique** monte : la **fermentation lactique** fonctionne, et elle aussi produit de l'ATP.
+
+          **Ce qu'on écrit.** Une phrase par courbe, avec deux valeurs, puis l'origine de l'ATP : la phosphocréatine, puis la fermentation lactique.
+
+          **Le piège :** lire l'acide lactique sur l'axe de gauche. Tu trouverais 16 au lieu de **8**.
+
+          **L'oubli fréquent :** les valeurs. « Ça diminue » ne suffit pas : écris **de combien à combien**, avec l'unité.
+      - id: "2"
+        revoir: pilote/muscle
+        stem: |-
+          - On a mesuré, chez un sportif, l'évolution du taux de phosphocréatine dans des biopsies musculaires prélevées au repos et après 45 s d'un exercice menant à l'épuisement (Post Exercice) et après 60s de récupération. Le document 2 présente les résultats obtenus.
+
+          [[figure:2019-n-x1-document-2]]
+
+          **2.** Sachant que la récupération ce fait grâce à l'apport en dioxygène par le sang, **proposez** une hypothèse expliquant l'évolution de la phosphocréatine (PCr) après 60 s de récupération (Document 2). **(0.25 pt)**
+        corrige_officiel: |-
+          **L'hypothèse :**
+
+          On accepte une hypothèse correcte qui met en relation la phosphocréatine et la respiration cellulaire. **0.25**
+        reasoning: |-
+          **Ce qu'on lit.** Le taux de phosphocréatine passe d'environ 82 % à 53 % après l'effort. Après 60 s de repos, il remonte à environ 69 %. La phosphocréatine est donc **refaite** pendant la récupération.
+
+          **L'indice.** L'énoncé parle de **dioxygène**. Qu'est-ce qui utilise le dioxygène dans une cellule ? La **respiration cellulaire**. Et que produit-elle ? De l'**ATP**.
+
+          **Ce qu'on écrit.** Par exemple : « Pendant la récupération, la respiration cellulaire produit de l'ATP, et cet ATP sert à refaire la phosphocréatine. »
+
+          **Une hypothèse, c'est une phrase qu'on pourra vérifier.** Elle propose une cause. Elle ne répète pas la courbe.
+
+          **L'oubli fréquent :** nommer la respiration. Sans ce mot, l'hypothèse n'a pas de lien avec le dioxygène.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          - Afin de vérifier l'hypothèse, on propose les documents 3 et 4.
+
+          Le document 3 présente les résultats du suivie de la concentration des trois composés phosphatés chez un sportif (PCr, ATP et phosphate inorganique « Pi ») avant un effort physique, lors d'un effort physique de courte durée et après récupération. Le document 4 explique la relation entre l'ATP et la phosphocréatine.
+
+          | | Avant l'effort | Pendant l'effort | Après récupération |
+          |:-:|:-:|:-:|:-:|
+          | Pi | + | +++ | + |
+          | ATP | ++ | ++ | ++ |
+          | PCr | +++ | ++ | +++ |
+
+          **+ :** Faible concentration ; ++ : Moyenne concentration; +++ : Forte concentration
+
+          **Document 3**
+
+          [[figure:2019-n-x1-document-4]]
+
+          **3. Quelles sont** les informations à dégager du tableau du document 3 ?. **(0.75 pt)**
+        corrige_officiel: |-
+          **Les informations à dégager du document 3:**
+
+          - La concentration de Pi est forte pendant l'effort physique et elle est faible durant les deux autres phases **0.25**
+          - La concentration de l'ATP est stable à une valeur moyenne au cours des trois phases **0.25**
+          - La concentration du PCr est moyenne pendant l'effort physique et elle est forte durant les deux autres phases. **0.25**
+        reasoning: |-
+          Lis le tableau **ligne par ligne**, de gauche à droite. Une ligne, une phrase, 0,25 point.
+
+          - **Pi** : + puis +++ puis +. Il monte pendant l'effort, puis revient à son niveau de départ.
+          - **ATP** : ++ partout. Il **ne change pas**.
+          - **PCr** : +++ puis ++ puis +++. Elle baisse pendant l'effort, puis se reconstitue.
+
+          Pi et PCr varient en **sens inverse**. Garde cette remarque pour la question 4.
+
+          **Le piège :** expliquer déjà. La question demande seulement ce que montre le tableau.
+
+          **L'oubli fréquent :** la ligne de l'ATP. « Rien ne change » est une information, et ici c'est même la plus étonnante.
+      - id: "4"
+        revoir: pilote/muscle
+        stem: |-
+          **4.** En vous aidant de votre réponse à la question 3 et en exploitant les données du document 4, **établissez** la relation entre les variations de ces trois composés phosphatés : PCr, ATP et Pi chez un sprinteur lors de l'exercice et après récupération puis **vérifiez** l'hypothèse proposée en réponse à la question 2. **(1.25pts)**
+        corrige_officiel: |-
+          **La relation entre les trois composés :**
+
+          **Au cours de l'effort :** l'hydrolyse d'ATP en ADP et Pi avec libération de l'énergie qui assure la contraction musculaire. Ceci explique l'augmentation de la concentration de Pi **0.25**
+
+          La stabilité d'ATP au cours de l'effort musculaire s'explique par sa régénération à partir de l'hydrolyse de la phosphocréatine **0.25**
+
+          **La récupération :** En présence d'O₂ l'oxydation respiratoire permet la synthèse d'une grande quantité d'ATP. **0.25**
+
+          Cette dernière permet la régénération de la phosphocréatine au niveau de la membrane mitochondrial. **0.25**
+
+          **Vérification de l'hypothèse** doit tenir compte de la relation entre la respiration cellulaire et la régénération de la phosphocréatine. **0.25**
+        reasoning: |-
+          Le document 4 se lit en deux moitiés.
+
+          **En bas, dans la fibre : pendant l'effort.**
+
+          1. ATP → ADP + **Pi** : l'énergie sert à la contraction. Voilà pourquoi **Pi monte**.
+          2. **PCr** + ADP → Cr + ATP : la phosphocréatine donne **son** phosphate (il ne vient pas du Pi). Voilà pourquoi **PCr baisse** et pourquoi l'**ATP reste stable**.
+
+          **En haut, dans la mitochondrie : pendant la récupération.**
+
+          3. Avec le dioxygène, la **respiration** produit beaucoup d'ATP, à partir d'ADP et de **Pi**. Voilà pourquoi **Pi redescend**.
+          4. Au niveau de la **membrane** de la mitochondrie, ATP + Cr → ADP + **PCr** : la phosphocréatine est refaite. Voilà pourquoi **PCr remonte**.
+
+          **La vérification.** Reviens à ton hypothèse de la question 2 et écris-le clairement : « L'hypothèse est **confirmée** : c'est l'ATP de la respiration qui permet de refaire la phosphocréatine. »
+
+          **Le piège :** écrire que l'ATP ne sert à rien parce qu'il ne varie pas. Il est dépensé **et** refait à la même vitesse. C'est comme une baignoire dont le robinet et la bonde sont ouverts : le niveau ne bouge pas, mais l'eau circule.
+
+          **L'oubli fréquent :** la vérification. Elle vaut 0,25 point, et elle tient en une phrase.
+
+  # 2017 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2017-rattrapage-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2017-r-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      **L'usage de la calculatrice non programable est autorisé**
+    examen_seul: true
+    source:
+      year: 2017
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session de rattrapage, filière SVT, code RS 32F, page 1 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-rattrapage-sujet.pdf)
+        ; corrigé NR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : I 2 (0,5 × 4) + II 1 (0,5 + 0,5) + III 1
+        (0,25 × 4) + IV 1 (0,25 × 4) = 5. Les tableaux du I et du IV sont servis proposition par proposition.
+        Coquilles gardées : « programable », « dans les quelles » ; dans le corrigé, « se sont ».
+    questions:
+      - id: I-1
+        points: 0.5
+        stem: |-
+          **I-** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** les couples (1,…) ; (2,…) ; (3,…) ; (4,…), et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. (2 pts)
+
+          **1 – La glycolyse est une étape :**
+
+          a. commune de la fermentation et la respiration;
+
+          b. spécifique de la respiration;
+
+          c. spécifique de la fermentation lactique;
+
+          d. spécifique de la fermentation alcoolique.
+        corrige_officiel: |-
+          (1, a) — **0,5**
+        reasoning: |-
+          La glycolyse coupe le glucose en deux molécules d'**acide pyruvique**. Elle se passe dans le hyaloplasme (le liquide de la cellule), et elle n'a pas besoin de dioxygène.
+
+          C'est **après** que les chemins se séparent :
+
+          - avec du dioxygène, l'acide pyruvique entre dans la mitochondrie : c'est la **respiration** ;
+          - sans dioxygène, il reste dans le hyaloplasme : c'est la **fermentation**.
+
+          La glycolyse est donc **commune** aux deux. C'est la réponse **a**.
+
+          **Le piège :** croire qu'elle appartient à la fermentation, parce qu'elle marche sans dioxygène. La respiration commence aussi par elle.
+      - id: I-2
+        points: 0.5
+        stem: |-
+          **2 – Parmi les produits du cycle de Krebs:**
+
+          a. les composés réduits, le dioxyde de carbone et l'acétyle coenzyme A;
+
+          b. le dioxyde de carbone, l'acétyle coenzyme A et l'ATP;
+
+          c. les composés réduits, le dioxyde de carbone et l'ATP;
+
+          d. les composés réduits, l'acétyle coenzyme A et l'ATP.
+        corrige_officiel: |-
+          (2,c) — **0,5**
+        reasoning: |-
+          Sépare ce qui **entre** dans le cycle de ce qui en **sort**.
+
+          - **Entre :** l'acétyl-coenzyme A.
+          - **Sortent :** du CO₂, un peu d'ATP, et des composés réduits (NADH,H⁺ et FADH₂).
+
+          **Le raccourci :** les réponses a, b et d citent toutes l'acétyl-coenzyme A comme produit. Barre-les. Il reste la réponse **c**.
+      - id: I-3
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **3- Les myofilaments de myosine sont présents uniquement au niveau des:**
+
+          a. bandes claires du sarcomère;
+
+          b. bandes sombres du sarcomère;
+
+          c. bandes sombres et une partie des bandes claires;
+
+          d. bandes claires et une partie des bandes sombres.
+        corrige_officiel: |-
+          (3,b) — **0,5**
+        reasoning: |-
+          La **myosine** forme les filaments **épais**. Là où ils se trouvent, la lumière passe mal : la bande paraît **sombre**. La longueur d'une bande sombre est exactement celle des filaments de myosine.
+
+          Les filaments **fins** (actine) occupent les bandes claires et entrent un peu dans les bandes sombres.
+
+          La myosine n'est donc que dans les **bandes sombres** : réponse **b**.
+
+          **Le piège :** la réponse d. Elle est juste pour l'**actine**, pas pour la myosine.
+      - id: I-4
+        points: 0.5
+        stem: |-
+          **4- Le rendement énergétique de la respiration exprime:**
+
+          a. la quantité globale d'énergie latente du glucose;
+
+          b. le nombre de molécules d'ATP synthétisées à partir de l'oxydation du glucose;
+
+          c. le pourcentage d'énergie extraite sous forme d'ATP par rapport à l'énergie globale latente du glucose;
+
+          d. le pourcentage d'énergie extraite de l'oxydation du glucose sous forme de chaleur.
+        corrige_officiel: |-
+          (4,c) — **0,5**
+        reasoning: |-
+          Un **rendement** compare toujours ce qu'on **récupère** à ce qu'on avait **au départ**. C'est un pourcentage.
+
+          - **Récupéré :** l'énergie rangée dans l'ATP.
+          - **Au départ :** toute l'énergie contenue dans le glucose (son énergie « latente », c'est-à-dire en réserve).
+
+          C'est la réponse **c**.
+
+          **Le piège :** la réponse d est aussi un pourcentage. Mais la chaleur est la part **perdue**, pas la part utile.
+      - id: II-1
+        points: 0.5
+        stem: |-
+          **II- Répondez brièvement aux questions suivantes :**
+
+          1\. **définissez** la sphère pédonculée. (0,5 pt)
+        corrige_officiel: |-
+          **1- les sphères pédonculées :** se sont des protéines enzymatiques, présentes au niveau de la membrane interne de la mitochondrie et qui interviennent dans la phosphorylation de l'ADP en ATP. **0,5**
+        reasoning: |-
+          Trois éléments à placer :
+
+          - **quoi ?** des **enzymes** (des protéines), en forme de petite boule portée par un pied ;
+          - **où ?** sur la **membrane interne** de la mitochondrie ;
+          - **à quoi ça sert ?** à fabriquer l'**ATP** : ADP + Pi → ATP.
+
+          On les appelle aussi **ATP synthases**. Les protons (H⁺) les traversent, et ce passage leur donne l'énergie pour fabriquer l'ATP.
+
+          **L'oubli fréquent :** préciser « membrane **interne** ». « Dans la mitochondrie » ne suffit pas.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          2\. **citez** les protéines constitutives des myofilaments. (0,5 pt)
+        corrige_officiel: |-
+          **2-** Actine ; Myosine ; Troponine ; Tropomyosine. **0,5**
+        reasoning: |-
+          Range-les par filament :
+
+          - **filament épais :** la **myosine** ;
+          - **filament fin :** l'**actine**, la **tropomyosine** et la **troponine**.
+
+          **L'oubli fréquent :** s'arrêter à l'actine et à la myosine. La question porte sur **toutes** les protéines des myofilaments : il y en a quatre.
+      - id: III
+        points: 1
+        stem: |-
+          **III- Reliez** chaque voie métabolique aux réactions chimiques qui lui correspondent : **Recopiez** les couples (1, ….) ; (2, …. ) ; (3, …. ) ; (4, …. ) et **adressez** à chaque numéro la lettre correspondante. (1 pt)
+
+          | les voies métaboliques |
+          |---|
+          | **1 –** fermentation alcoolique. |
+          | **2 –** respiration cellulaire. |
+          | **3 –** glycolyse. |
+          | **4 –** fermentation lactique. |
+
+          | les réactions biochimiques |
+          |---|
+          | **a -** C₆H₁₂O₆ + 6O₂ + 38ADP + 38Pi → 6CO₂ + 6H₂O + 38ATP |
+          | **b –** C₆H₁₂O₆ + 2ADP + 2Pi → 2 CH₃-CHOH-COOH + 2 ATP |
+          | **c –** C₆H₁₂O₆ + 2ADP + 2Pi → 2 CH₃-CH₂OH + 2CO₂ + 2 ATP |
+          | **d –** C₆H₁₂O₆ + 2NAD⁺ + 2ADP + 2Pi → 2ATP + 2 CH₃-CO-COOH + 2NADH,H⁺ |
+        corrige_officiel: |-
+          (1, c) ; (2, a) ; (3, d) ; (4, b) — **0,25×4**
+        reasoning: |-
+          Ne lis pas toute l'équation. Cherche **un seul indice** à chaque fois :
+
+          | Ce que tu repères | Ce que c'est |
+          |---|---|
+          | **6O₂** est consommé | respiration : **(2, a)** |
+          | **CH₃-CH₂OH**, l'éthanol, avec du CO₂ | fermentation alcoolique : **(1, c)** |
+          | **CH₃-CHOH-COOH**, l'acide lactique | fermentation lactique : **(4, b)** |
+          | **CH₃-CO-COOH**, l'acide pyruvique, avec NADH,H⁺ | glycolyse : **(3, d)** |
+
+          **Le piège :** confondre l'acide lactique et l'acide pyruvique. L'acide pyruvique a un **CO** au milieu ; l'acide lactique a un **CHOH**.
+      - id: IV-a
+        points: 0.25
+        stem: |-
+          **IV- Recopiez** la lettre de chaque suggestion, et **écrivez** devant chacune d'elles « vrai » ou « faux » : (1 pt)
+
+          **a** — Les réactions du cycle de Krebs produisent du dioxyde de carbone et consomment du dioxygène.
+        corrige_officiel: |-
+          a : faux — **0,25**
+        reasoning: |-
+          La phrase a deux moitiés. Juge-les une par une.
+
+          - « produisent du dioxyde de carbone » : **vrai** ;
+          - « consomment du dioxygène » : **faux**. Le dioxygène est utilisé plus loin, au bout de la **chaîne respiratoire**, sur la membrane interne.
+
+          Une moitié fausse suffit : la phrase est **fausse**.
+      - id: IV-b
+        points: 0.25
+        stem: |-
+          **b** — Le renouvellement des molécules d'ATP se fait à partir de la phosphorylation des molécules d'ADP.
+        corrige_officiel: |-
+          b : vrai — **0,25**
+        reasoning: |-
+          **Phosphorylation** veut dire « ajout d'un phosphate ». L'ADP a deux phosphates, l'ATP en a trois :
+
+          ADP + Pi → ATP
+
+          Ajouter un phosphate à l'ADP refait donc de l'ATP. C'est **vrai**.
+      - id: IV-c
+        points: 0.25
+        stem: |-
+          **c** — Les mitochondries sont des organites dans les quelles se déroule la respiration ou la fermentation selon la présence ou l'absence du dioxygène.
+        corrige_officiel: |-
+          c : faux — **0,25**
+        reasoning: |-
+          La **fermentation** se passe entièrement dans le **hyaloplasme**, jamais dans la mitochondrie. La mitochondrie sert à la **respiration**.
+
+          C'est donc **faux**.
+
+          **Le piège :** la fin de la phrase est juste. C'est bien le dioxygène qui décide entre les deux voies. L'erreur est dans le **lieu**.
+      - id: IV-d
+        points: 0.25
+        revoir: pilote/muscle
+        stem: |-
+          **d** — Le sarcomère est la plus petite unité structurelle de la fibre musculaire qui peut se contracter.
+        corrige_officiel: |-
+          d : vrai — **0,25**
+        reasoning: |-
+          Le **sarcomère** est la portion de myofibrille entre deux stries Z. Quand le muscle se contracte, chaque sarcomère raccourcit. En dessous, il n'y a plus que des filaments : un filament seul glisse, il ne se contracte pas.
+
+          C'est **vrai**.

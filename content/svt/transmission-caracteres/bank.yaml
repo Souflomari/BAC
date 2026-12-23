@@ -2223,3 +2223,446 @@ entries:
           **Vérifie :** 50 + 21,65 + 21,65 + 3,35 + 3,35 = 100 %.
 
           **Le piège :** donner 13,4 % à chaque gamète recombiné. C'est 13,4 % pour les **deux** ensemble.
+
+  # 2019 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2019-normale-filiere-svt.md.
+  - id: bk-2019-n-x3
+    title: "Couleur et forme des fleurs chez le phlox"
+    source:
+      year: 2019
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2019 session normale, filière SVT, code NS 32F, pages 4 et 5 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 1 + 0,25 + 1,25 + 0,25 + 0,5 =
+        3,25. Coquilles gardées : « à bords frangées », « fleures » (trois fois) ; dans le corrigé, « première loi du
+        Mendel », « Genotype », « Gametes ». Les symboles à utiliser, imprimés après la question 3, sont servis avec
+        la question 1. Les trois fleurs sont redessinées en schéma, à notre main.
+    intro: |-
+      Les phlox sont des plantes herbacées dont les fleurs présentent une grande diversité des couleurs et des formes d'où son importance en horticulture.
+
+      - Dans le cadre de l'étude de la transmission de deux caractères héréditaires ; la couleur et la forme des fleurs chez le phlox, on propose les données suivantes :
+
+      -La couleur des fleurs peut être blanche ou crème.
+
+      -Les bords des pétales peuvent être de différentes formes (normaux, frangés ou cuspides) comme le montre le document ci-contre.
+
+      [[figure:2019-n-x3-document]]
+
+      Le tableau suivant présente les résultats des croisements réalisés chez le phlox.
+
+      | Croisements | Croisement I | Croisement II |
+      |:-:|:-:|:-:|
+      | Parents P₁× P₂ | entre plantes à fleurs blanches et plantes à fleurs crème | entre plantes avec fleurs à bords normaux et plantes avec fleurs à bords cuspides |
+      | la génération F₁ | Plantes à fleurs blanches | Plantes à fleurs à bords frangées |
+    questions:
+      - id: "1"
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **1.** Que **déduisez**-vous à partir des résultats des deux croisements I et II ? **(1 pt)**
+
+          **Utilisez les symboles suivants :**
+
+          - B et b pour les allèles responsables de la couleur des fleures ;
+          - C ou c pour l'allèle responsable de la forme cuspide des fleures ;
+          - N ou n pour l'allèle responsable de la forme normale des fleures.
+        corrige_officiel: |-
+          **Déduction**:
+
+          **Croisement I :**
+
+          - La génération F₁ est homogène, donc les parents sont de race pure selon la première loi du Mendel **0.25**
+          - L'allèle responsable de la couleur blanche est dominant (B) et l'allèle responsable de la couleur crème est récessif (b) **0.25**
+
+          **Croisement II :**
+
+          - La génération F₁ est homogène, donc les parents sont de race pure (selon la première loi du Mendel). **0.25**
+          - L'apparition d'un caractère intermédiaire (fleurs à bords frangées) indique qu'on a codominance. **0.25**
+        reasoning: |-
+          Pour chaque croisement, pose les deux mêmes questions.
+
+          **La F₁ est-elle homogène ?** Oui, les deux fois. D'après la 1ère loi de Mendel, les parents sont de **race pure**.
+
+          **À quoi ressemble la F₁ ?**
+
+          - **Croisement I** : blanc × crème → **tout blanc**. Un seul des deux caractères se voit. Le blanc est **dominant** (B), le crème est **récessif** (b).
+          - **Croisement II** : normal × cuspide → **tout frangé**. La F₁ ne ressemble à **aucun** des deux parents. Son caractère est entre les deux. Aucun allèle ne cache l'autre : le corrigé du bac appelle cela la **codominance**.
+
+          **Le choix des lettres.** En codominance, les deux allèles s'écrivent en **majuscule** : N et C. Une minuscule voudrait dire « récessif ». La plante frangée s'écrit donc N//C.
+
+          **Le piège :** chercher un troisième allèle « frangé ». Il n'y en a pas. Frangé, c'est ce qu'on voit quand N et C sont ensemble.
+
+          **L'oubli fréquent :** la race pure des parents. Elle vaut la moitié des points.
+      - id: 2-a
+        revoir: pilote/transmission
+        stem: |-
+          - **Croisement III :** réalisé entre des plantes de race pure : plantes à fleurs blanches et à bords normaux et plantes à fleurs crème et à bords cuspides. Toutes les plantes obtenues à la génération F₁ ont des fleurs blanches à bords frangés.
+
+          **2.** Sachant que les deux gènes gouvernant les deux caractères étudiés sont indépendants :
+
+          **a. Donnez** le génotype des plantes de la génération F₁ (issues du croisement III). **(0.25 pt)**
+        corrige_officiel: |-
+          **a. Génotype des plantes de la génération F₁** (issues du croisement III) :(B//b N//C) **0.25**
+        reasoning: |-
+          Les parents sont de race pure. Écris leur génotype, puis leur gamète :
+
+          - blanc, normal : B//B N//N → gamète **B/ N/**
+          - crème, cuspide : b//b C//C → gamète **b/ C/**
+
+          La F₁ reçoit un gamète de chaque parent : **B//b N//C**.
+
+          **Vérifie avec l'énoncé.** B//b donne du blanc. N//C donne du frangé. La F₁ est bien blanche à bords frangés.
+
+          **Comment écrire.** Les gènes sont **indépendants**, donc sur deux paires de chromosomes différentes. On écrit chaque gène avec son propre double trait : B//b, puis N//C.
+      - id: 2-b
+        revoir: pilote/transmission
+        stem: |-
+          **b. Déterminez** les résultats théoriques de la génération F₂ issue du croisement entre les plantes de cette génération F₁, **justifiez** votre réponse en utilisant l'échiquier de croisement. **(1.25 pts)**
+        corrige_officiel: |-
+          **b. Résultats théoriques de la génération F₂ issue du croisement entre les plantes de cette génération F₁ :**
+
+          | Phénotype : | [B, NC] | [B, NC] |
+          |---|:-:|:-:|
+          | Genotype : | B//b N//C | B//b N//C |
+          | Gametes : | B/ N/ ¼ ; B/ C/ ¼ ; b/ N/ ¼ ; b/ C/ ¼ | B/ N/ ¼ ; B/ C/ ¼ ; b/ N/ ¼ ; b/ C/ ¼ |
+
+          **0.25**
+
+          Echiquier de croisement :
+
+          | γ♀ \ γ♂ | B/ N/ ¼ | B/ C/ ¼ | b/ N/ ¼ | b/ C/ ¼ |
+          |:-:|:-:|:-:|:-:|:-:|
+          | B/ N/ ¼ | **B//B N//N** [B,N] 1/16 | **B//B N//C** [B,NC] 1/16 | **B//b N//N** [B,N] 1/16 | **B//b N//C** [B,NC] 1/16 |
+          | B/ C/ ¼ | **B//B C//N** [B,NC] 1/16 | **B//B C//C** [B,C] 1/16 | **B//b N//C** [B,NC] 1/16 | **B//b C//C** [B,C] 1/16 |
+          | b/ N/ ¼ | **B//b N//N** [B,N] 1/16 | **B//b N//C** [B,NC] 1/16 | **b//b N//N** [b,N] 1/16 | **b//b N//C** [b,NC] 1/16 |
+          | b/ C/ ¼ | **B//b N//C** [B,NC] 1/16 | **B//b C//C** [B,C] 1/16 | **b//b N//C** [b,NC] 1/16 | **b//b C//C** [b,C] 1/16 |
+
+          **0.75**
+
+          On obtient les résultats théoriques suivants :
+
+          [B, NC] 6/16 ; [B, N] 3/16 ; [B, C] 3/16
+
+          [b,NC] 2/16 ; [b, C] 1/16 ; [b,N] 1/16
+
+          **0.25**
+        reasoning: |-
+          **1. Les gamètes.** Les gènes sont indépendants : chaque plante F₁ fait quatre gamètes différents, ¼ chacun. Prends B avec N, puis B avec C, puis b avec N, puis b avec C.
+
+          **2. L'échiquier.** Quatre gamètes de chaque côté : 16 cases, 1/16 chacune.
+
+          **3. Compte les phénotypes.** Pour chaque case, la couleur d'abord (un B suffit pour être blanc), puis le bord :
+
+          | | Normal (N//N) | Frangé (N//C) | Cuspide (C//C) |
+          |---|:-:|:-:|:-:|
+          | **Blanc** | 3/16 | 6/16 | 3/16 |
+          | **Crème** | 1/16 | 2/16 | 1/16 |
+
+          **Vérifie.** 3 + 6 + 3 + 1 + 2 + 1 = 16. Autre contrôle : ¾ de blanc × ½ de frangé = 3/8 = 6/16. C'est bon.
+
+          **Le piège :** réciter 9/16, 3/16, 3/16, 1/16. Ces proportions valent quand il y a une dominance pour les **deux** caractères. Ici, la codominance donne **six** phénotypes.
+
+          **L'oubli fréquent :** la ligne des résultats, après l'échiquier. Elle vaut 0,25 point.
+      - id: 3-a
+        revoir: pilote/transmission
+        stem: |-
+          Un horticulteur cherche à produire des plantes à fleurs crème et à bords frangés car elles sont bien commercialisées.
+
+          **3. a. Donnez** le génotype des plantes que l'horticulteur cherche à produire. **(0.25 pt)**
+        corrige_officiel: |-
+          **a.** Le génotype des plantes désirées par l'horticulteur : (b//b, N//C) **0.25**
+        reasoning: |-
+          Traduis chaque caractère, l'un après l'autre.
+
+          - **Crème** : récessif. Il faut deux allèles b : **b//b**.
+          - **Frangé** : le caractère intermédiaire. Il faut un N et un C : **N//C**.
+
+          Ensemble : **b//b N//C**. Une seule écriture est possible.
+      - id: 3-b
+        revoir: pilote/transmission
+        stem: |-
+          **b.** En vous basant sur les génotypes obtenus à la génération F₂, **proposez en** justifiant votre réponse le croisement qui permet d'obtenir la plus grande proportion du phénotype désiré. **(0.5 pt)**
+        corrige_officiel: |-
+          **b.** le croisement qui permet d'obtenir la plus grande proportion du phénotype désiré [b,NC] est : [b, C] × [b,N] **0.25**
+
+          **- Justification** (Interprétation chromosomique du croisement): ce croisement va nous donner 100% [b,NC] **0.25**
+        reasoning: |-
+          On veut b//b N//C. Raisonne à l'envers : quels gamètes faut-il réunir ?
+
+          **b/ N/** et **b/ C/**.
+
+          Cherche dans la F₂ les plantes qui ne font **que** ce gamète :
+
+          - [b, N], de génotype b//b N//N : 100 % de gamètes **b/ N/** ;
+          - [b, C], de génotype b//b C//C : 100 % de gamètes **b/ C/**.
+
+          Croise-les :
+
+          | | b/ N/ 100 % |
+          |:-:|:-:|
+          | **b/ C/ 100 %** | b//b N//C, [b, NC] **100 %** |
+
+          **Le piège :** croiser entre elles les plantes désirées, [b, NC] × [b, NC]. On croit bien faire. Mais elles sont N//C : la moitié seulement des descendants serait frangée, ¼ serait normal et ¼ cuspide.
+
+          **L'oubli fréquent :** la justification. Écris les gamètes et le résultat : ils valent la moitié des points.
+
+  # 2017 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2017-rattrapage-filiere-svt.md.
+  - id: bk-2017-r-x2
+    title: "Trois études sur les pois"
+    source:
+      year: 2017
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session de rattrapage, filière SVT, code RS 32F, pages 3 et 4 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-rattrapage-sujet.pdf)
+        ; corrigé NR 32F, page 2 sur 4 (même adresse, « corrige »). Barème : 0,75 + 1,25 + 0,75 + 0,75 + 0,5 + 1 = 5.
+        Les symboles, imprimés après les questions 2 et 4, sont donnés avec les questions 1 et 3. Coquilles gardées :
+        « indépendantes » pour des gènes, « Batron et Punnetse » (Bateson et Punnett), « ont proposes », « étudies »,
+        « resultats », « petit de pois », « fleurs violets » ; dans le corrigé, « de lignes pures », « caractéres », «
+        Résultats attendues ». Le corrigé se trompe à la question 4 : il nomme l'hypothèse 1 au lieu de l'hypothèse 2
+        ; voir la note.
+    note_maison: |-
+      **Le corrigé officiel se trompe de numéro à la question 4.** Il démontre que les deux gènes sont **liés**. Puis il écrit : « l'hypothèse 1 est celle qui est correcte ». Or, dans l'énoncé :
+
+      - hypothèse **1** : les deux gènes sont **indépendants** ;
+      - hypothèse **2** : les deux gènes sont **liés**.
+
+      La bonne réponse est donc l'**hypothèse 2**. Le raisonnement du corrigé est juste, seul le numéro est faux.
+
+      **Sur ta copie :** écris le numéro **et** la phrase : « l'hypothèse 2 est acceptée : les deux gènes sont liés ». Ainsi, il n'y a aucun doute sur ce que tu as compris.
+    intro: |-
+      Dans le cadre de l'étude de la transmission de quelques caractères héréditaires et la détermination de la structure génique chez une population de pois, on propose les données suivantes :
+
+      **Etude I :**
+
+      En 1856 Mendel entama ses expériences d'hybridations sur la plante du petit pois afin d'étudier la transmission de quelques caractères héréditaires.. Parmi ces croisements, on cite les deux croisements présentés dans le tableau du document 1.
+
+      **Document 1**
+
+      **Croisement 1 :** Entre une plante P₁ à **fleurs violettes** et **axillaires** et une plante P₂ à **fleurs blanches** et **apicales**.
+
+      La génération obtenue : La génération F₁ : Toutes les plantes sont à **fleurs violettes** et **axillaires**.
+
+      **Croisement 2 :** Entre les plantes F₁.
+
+      La génération obtenue : La génération F₂ est constituée de :
+
+      - 91 plantes à fleurs violets et axillaires,
+      - 32 plantes à fleurs violets et apicales,
+      - 29 plantes à fleurs blanches et axillaires,
+      - 8 plantes à fleurs blanches et apicales.
+    questions:
+      - id: "1"
+        revoir: pilote/transmission
+        stem: |-
+          **1.** Que **déduisez-vous** du premier croisement. (0,75pt)
+
+          **Utilisez les symboles suivants :**
+
+          - B et b pour les allèles du gène responsable de la coloration des fleurs ;
+          - P et p pour les allèles du gène responsable de la position des fleurs.
+        corrige_officiel: |-
+          **Déductions :**
+
+          - les parents sont de lignes pures.
+          - l'allèle responsable de couleur violette des fleurs (B) est dominant par-rapport à l'allèle responsable de la couleur blanche (b).
+          - l'allèle responsable de la position axillaire des fleurs (P) est dominant par-rapport à l'allèle responsable de la position apicale des fleurs (p).
+
+          **0,25×3**
+        reasoning: |-
+          Pose-toi deux questions, toujours les mêmes.
+
+          **1. La F₁ est-elle homogène ?** Oui : toutes les plantes se ressemblent. Donc les parents sont de **race pure** (homozygotes). C'est la première loi de Mendel. Le corrigé dit « lignes pures » : c'est la même chose.
+
+          **2. À quel parent la F₁ ressemble-t-elle ?** Regarde un caractère à la fois.
+
+          | Caractère | Les parents | La F₁ | Dominant | Récessif |
+          |---|---|---|---|---|
+          | Couleur | violette × blanche | violette | violette, **B** | blanche, **b** |
+          | Position | axillaire × apicale | axillaire | axillaire, **P** | apicale, **p** |
+
+          (Axillaire : la fleur est le long de la tige. Apicale : elle est au bout.)
+
+          **Le piège :** écrire « la fleur violette est dominante ». C'est l'**allèle** qui est dominant, pas la fleur.
+
+          **L'oubli fréquent :** le deuxième caractère. Il y a **trois** déductions, une par quart de point.
+      - id: "2"
+        revoir: pilote/transmission
+        stem: |-
+          **2.** En vous basant sur les croisements 1 et 2, **montrez** que les deux gènes étudiés sont indépendantes et **donnez** les génotypes des parents (P₁ et P₂) et des individus de la génération F₁. (1,25 pts)
+        corrige_officiel: |-
+          **Liaison des deux caractères :**
+
+          La génération F₂ est composée de 4 phénotypes avec les proportions suivantes :
+
+          - [B, P] → 91 → 56,88 % ≈ 9/16
+          - [B, p] → 32 → 20 % ≈ 3/16
+          - [b, P] → 29 → 18,13 % ≈ 3/16
+          - [b, p] → 8 → 5 % ≈ 1/16
+
+          F₂ présente les proportions 9/16 , 3/16 , 3/16 , 1/16 donc les deux caractéres sont indépendants. **0,25×2**
+
+          **Génotypes des individus P₁, P₂ ,F₁ :**
+
+          | Individus | P₁ | P₂ | F₁ |
+          |---|---|---|---|
+          | Phénotypes | [B, P] | [b, p] | [B, P] |
+          | Génotypes | (B//B ; P//P) | (b//b ; p//p) | (B//b ; P//p) |
+
+          **0,25×3**
+        reasoning: |-
+          **Calcule d'abord le total :** 91 + 32 + 29 + 8 = **160** plantes. Puis divise chaque effectif par 160.
+
+          | Phénotype | Effectif | Pourcentage | Attendu si les gènes sont indépendants |
+          |---|:-:|:-:|:-:|
+          | [B, P] | 91 | 56,9 % | 9/16 = 56,25 % |
+          | [B, p] | 32 | 20 % | 3/16 = 18,75 % |
+          | [b, P] | 29 | 18,1 % | 3/16 = 18,75 % |
+          | [b, p] | 8 | 5 % | 1/16 = 6,25 % |
+
+          Les deux dernières colonnes sont **proches**. Les proportions 9/16, 3/16, 3/16, 1/16 sont la signature de **deux gènes indépendants**, portés par deux paires de chromosomes différentes.
+
+          **Les génotypes.** P₁ et P₂ sont de race pure : deux allèles identiques pour chaque gène. La F₁ reçoit un allèle de chaque parent :
+
+          - P₁ : **B//B ; P//P**
+          - P₂ : **b//b ; p//p**
+          - F₁ : **B//b ; P//p**
+
+          **Le piège :** attendre des pourcentages exacts. Les résultats d'un croisement sont dus au hasard : « proche » suffit.
+
+          **L'oubli fréquent :** l'écriture. Gènes indépendants : deux traits doubles séparés, **B//b ; P//p**. L'écriture BP//bp est pour des gènes liés.
+      - id: "3"
+        revoir: pilote/transmission
+        stem: |-
+          **Etude II :**
+
+          Batron et Punnetse se sont intéressés par 2 caractères chez le pois : la couleur de la fleur qui peut être pourpre ou rouge et la forme des grains de pollen qui peuvent être longs ou ronds.
+
+          **Document 2**
+
+          **Croisement 3 :** Entre des plantes qui ont des **fleurs pourpres** et des **grains de pollen longs** et des plantes qui ont des **fleurs rouges** et des **grains de pollen ronds**
+
+          La génération obtenue : La génération F₁ : Les individus ont tous des **fleurs pourpres** et des **grains de pollen qui sont longs**.
+
+          **Croisement 4 :** Plantes F₁ entre elles
+
+          La génération obtenue : génération F₂ est constituée de :
+
+          - 483 plantes avec des fleurs pourpres et des grains de pollen longs,
+          - 39 plantes avec des fleurs pourpres et des grains de pollen ronds,
+          - 37 plantes avec des fleurs rouges et des grains de pollen longs,
+          - 133 plantes avec des fleurs rouges et des grains de pollen ronds.
+
+          **3.** Que **déduisez-vous** du troisième croisement. (0,75pt)
+
+          **Utilisez les symboles suivants :**
+
+          - R et r pour les allèles du gène responsable de la couleur des fleurs ;
+          - L et ℓ pour les allèles du gène responsable de la forme des grains de pollen.
+        corrige_officiel: |-
+          **Déductions :**
+
+          - les parents sont de lignes pures.
+          - l'allèle responsable de couleur pourpre des fleurs (R) est dominant par-rapport à l'allèle responsable de la couleur rouge (r).
+          - l'allèle responsable de la forme des grains de pollen longs (L) est dominant par-rapport à l'allèle responsable de la forme des grains de pollen ronds ( ℓ).
+
+          **0,25×3**
+        reasoning: |-
+          C'est le même raisonnement qu'à la question 1.
+
+          - La F₁ est **homogène** : les parents sont de **race pure**.
+          - La F₁ a des fleurs **pourpres** : l'allèle « pourpre » **R** domine l'allèle « rouge » **r**.
+          - La F₁ a des grains de pollen **longs** : l'allèle « long » **L** domine l'allèle « rond » **ℓ**.
+
+          **Le piège :** la lettre R. Ici, **R** veut dire **pourpre**, et **r** veut dire **rouge**. Une majuscule désigne l'allèle dominant, pas la première lettre du mot.
+      - id: "4"
+        revoir: pilote/transmission
+        stem: |-
+          Ces deux généticiens ont proposes deux hypothèses pour expliquer les résultats du croisement 4 :
+
+          - Hypothèse 1 : les deux gènes étudies sont indépendantes.
+          - Hypothèse 2 : les deux gènes étudies sont liés.
+
+          **4. Comparez** les resultats de la génération F₂ avec les proportions obtenus dans le cas de deux gènes indépendants (1/16 ; 3/16 ; 3/16 ; 9/16). **Déduisez** l'hypothèse qui va être acceptée par les deux généticiens. (0,75 pt)
+        corrige_officiel: |-
+          **Comparaison des résultats de F₂ avec les résultats obtenus :**
+
+          | Phénotypes | Résultats obtenus en F₂ | Résultats attendues en F₂ |
+          |---|---|---|
+          | [R, L] | 483 → 69,80 % | 9/16 ≈ 56,25 % |
+          | [R, ℓ] | 39 → 5,63 % | 3/16 ≈ 18,75% |
+          | [r, L] | 37 → 5,34 % | 3/16 ≈ 18,75 % |
+          | [r, ℓ] | 133 → 19,22 % | 1/16 ≈ 6,25 % |
+
+          **0,5**
+
+          Les résultats obtenus en F2 sont différents des résultats attendus en cas de deux caractères séparés, donc les deux caractères étudiés sont liés, et par conséquence l'hypothèse 1 est celle qui est correcte et qu'on peut garder. **0,25**
+        reasoning: |-
+          **Le total :** 483 + 39 + 37 + 133 = **692** plantes.
+
+          | Phénotype | Obtenu | Attendu si indépendants | Comparaison |
+          |---|:-:|:-:|---|
+          | [R, L] | 69,8 % | 56,25 % | plus que prévu |
+          | [R, ℓ] | 5,6 % | 18,75 % | **beaucoup moins** |
+          | [r, L] | 5,3 % | 18,75 % | **beaucoup moins** |
+          | [r, ℓ] | 19,2 % | 6,25 % | **trois fois plus** |
+
+          Cette fois, les nombres sont **loin** de 9/16, 3/16, 3/16, 1/16. Regarde **où** est l'écart : les phénotypes des parents, [R, L] et [r, ℓ], sont trop nombreux. Les mélanges [R, ℓ] et [r, L] sont rares.
+
+          **Pourquoi ?** Les allèles R et L sont sur le **même chromosome** : ils voyagent ensemble. C'est ce que veut dire « gènes **liés** ». Les rares mélanges viennent d'un échange entre les deux chromosomes, le **crossing-over**.
+
+          **La conclusion :** l'hypothèse **2** est acceptée. (Le corrigé écrit « hypothèse 1 » : c'est une erreur, voir la note.)
+
+          **Le piège :** dire que les gènes sont liés, donc qu'il ne devrait y avoir **aucun** mélange. Ils sont rares, pas absents : la liaison n'est pas totale.
+
+          **L'oubli fréquent :** les pourcentages. Comparer 483 à 9/16 ne veut rien dire : mets d'abord les deux dans la même unité.
+      - id: 5-a
+        revoir: svt/genetique-populations
+        stem: |-
+          **Etude III :**
+
+          Dans une population de petit de pois, On considère le gène responsable de la longueur de la tige qui se présente sous deux formes d'allèles : un allèle dominant « T » pour le phénotype « Tige longue » et un allèle « t » récessif pour le phénotype « Tige courte ». La fréquence de l'allèle « T » est p= 0.64. On suppose que la population est en équilibre de Hardy- Weinberg.
+
+          **5.** a- **Calculez** la fréquence de l'allèle récessif « **t** ». (0,5pt)
+        corrige_officiel: |-
+          **a- fréquence de l'allèle « t » :** f(t) = q = 1 – p = 1 – 0,64 = 0,36 **0,5**
+        reasoning: |-
+          Le gène n'a que **deux** allèles, T et t. Ensemble, ils font 100 % des allèles :
+
+          p + q = 1
+
+          Donc q = 1 − p = 1 − 0,64 = **0,36**.
+
+          **Le piège :** calculer q² ici. La question demande la fréquence de l'**allèle** t, pas celle des **plantes** t//t.
+      - id: 5-b
+        revoir: svt/genetique-populations
+        stem: |-
+          b- **Calculez** la fréquence des hétérozygotes( T//t ) puis celle des homozygotes( t//t). (1pt)
+        corrige_officiel: |-
+          **b- fréquence des hétérozygotes (T//t) :** f ( T//t ) = 2pq = 2 × 0,64 × 0,36 = 0,46 **0,5**
+
+          **fréquence des homozygotes (t//t) :** f ( t//t ) = q² = 0,36 × 0,36 = 0,13 **0,5**
+        reasoning: |-
+          Une population à l'équilibre de **Hardy-Weinberg** garde les mêmes fréquences d'une génération à l'autre. Les trois génotypes ont ces fréquences :
+
+          | T//T | T//t | t//t |
+          |:-:|:-:|:-:|
+          | p² | **2pq** | **q²** |
+
+          - Hétérozygotes : 2pq = 2 × 0,64 × 0,36 = 0,4608 ≈ **0,46**, soit 46 %.
+          - Homozygotes t//t : q² = 0,36 × 0,36 = 0,1296 ≈ **0,13**, soit 13 %.
+
+          **Vérifie.** T//T : p² = 0,64 × 0,64 = 0,4096. La somme des trois doit faire 1 : 0,4096 + 0,4608 + 0,1296 = **1**. C'est bon.
+
+          **Le piège :** oublier le **2** de 2pq. Une plante T//t peut avoir reçu T du père et t de la mère, ou l'inverse : cela fait deux chemins.
