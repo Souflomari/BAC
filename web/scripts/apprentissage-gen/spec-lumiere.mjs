@@ -55,7 +55,7 @@ export default {
       "la lumière nécessiterait un milieu": L("onde-mecanique"),
       "monochromatique et polychromatique confondues": "-",
       "visible mal borné": L("spectre"),
-      "dispersif confondu avec le vide": L("dispersion"),
+      "dispersif lu à l’envers": L("dispersion"),
       "unités du visible non converties": L("unites"),
       "ultraviolet et infrarouge échangés": L("spectre"),
       "la fréquence change avec la célérité": L("nu-milieu"),

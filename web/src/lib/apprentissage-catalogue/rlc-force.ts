@@ -149,7 +149,6 @@ export const RLC_FORCE: CatalogueLecon = {
       capacites: ["pc-sm 1.3.3.24", "pc-sm 1.3.3.25", "pc-sm 1.3.3.26"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "puissance moyenne prise pour nulle": "aucune",
-        "½ du produit des cosinus oublié": "rlcf.demi-oublie",
         "valeurs maximales mêlées": "rlcf.max-efficace-meles",
         "cos φ = 1/√2 pris à la résonance": "rlcf.cos-phi-racine2",
         "cos φ oublié": "rlcf.cos-phi-oublie",

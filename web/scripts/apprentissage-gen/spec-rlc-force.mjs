@@ -59,7 +59,7 @@ export default {
     },
     "force-puissance": {
       "cos φ oublié": "rlcf.cos-phi-oublie", "degrés et radians confondus": "rlcf.degres-radians", "valeurs maximales mêlées": "rlcf.max-efficace-meles",
-      "p(t) prise égale à (R + r)·i²": "rlcf.p-instantanee-joule", "p(t) prise égale à U·I": "rlcf.cos-phi-oublie", "½ du produit des cosinus oublié": "rlcf.demi-oublie",
+      "p(t) prise égale à (R + r)·i²": "rlcf.p-instantanee-joule", "p(t) prise égale à U·I": "rlcf.cos-phi-oublie",
       "puissance moyenne prise pour nulle": "-", "cos φ = 1/√2 pris à la résonance": "rlcf.cos-phi-racine2", "intensité d’une autre fréquence reprise": "-",
     },
     "force-probleme": {
