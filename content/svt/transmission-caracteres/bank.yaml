@@ -3244,3 +3244,284 @@ entries:
 
           - donner 3,5 % à **chaque** gamète recombiné ;
           - écrire que J est caché par R. Codominants veut dire que **les deux** couleurs se voient.
+
+  # 2022, session de rattrapage, filière SM-A : l'exercice 1. `examen_seul` : les questions 1 à 3 portent sur le cycle.
+  - id: bk-2022-r-x1-sma
+    title: "La tulipe : cycle, couleur et forme des pétales"
+    examen_seul: true
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 1"
+    bareme_total: 6.75
+    duration_min: 40
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session rattrapage, filière Sciences Mathématiques A, code RS 36F, pages 2 et 3 sur 5
+        (examen-national-svt-sciences-maths-a-2022-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 1 à 3
+        sur 5. Barème : 0,5 + 0,5 + 0,75 + 1 + 2,25 + 0,75 + 1 = 6,75. Coquilles gardées : « Afin de mette en évidence », « et à des
+        pétales découpés », « Á partir ». Document : planche en couleurs simplifiée en schéma, mêmes étapes, mêmes mots.
+        Les résultats du croisement 2, imprimés dans un cadre de deux colonnes, sont servis en liste. Figures du corrigé
+        redessinées ; sur celle du crossing-over, le trait plein et le trait tireté sont ajoutés.
+    note_maison: |-
+      **« Microspore » et « Macrospore » sont mal placés sur le document.** Une spore est la cellule qui **sort** de la méiose. Le document met ces mots **avant** la méiose, sous la cellule qui va la subir : c'est la **cellule mère** des spores. Le schéma du corrigé, à la question 3, place bien les spores **après** la méiose. Fais comme lui.
+
+      **Question 5 :** le corrigé coupe deux nombres au lieu de les arrondir. 194 ÷ 401 fait 48,379… %, on arrondit à **48,38 %** (il écrit 48.37). 8 ÷ 401 fait 1,995 %, on arrondit à **2,00 %** (il écrit 1.99).
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Afin de mette en évidence le rôle de la méiose et de la fécondation dans le maintien de la stabilité du nombre de chromosomes et dans la diversité génétique chez la tulipe (plante à fleurs), on propose les données suivantes :
+
+      **I-** La reproduction sexuée chez la tulipe est assurée par la rencontre du gamétophyte mâle (grain de pollen) avec le gamétophyte femelle (sac embryonnaire). Après la fécondation le sac embryonnaire donne la graine et l'ovaire se transforme en fruit. Dans les conditions favorables, la graine germe et donne une nouvelle plantule. Le document suivant représente le cycle de développement de cette plante.
+
+      [[figure:2022-r-sma-x1-document]]
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/cycles
+        stem: |-
+          **1. En exploitant** les données précédentes et sachant que la tulipe possède 24 chromosomes, **donnez** la formule chromosomique de la plantule et du sac embryonnaire. **(0.5pt)**
+        corrige_officiel: |-
+          - La formule chromosomique de la plantule : 2n = 24 **(0.25 pt)**
+          - La formule chromosomique du sac embryonnaire : n = 12 **(0.25 pt)**
+        reasoning: |-
+          Le document te donne déjà la moitié de la réponse. Cherche les deux étiquettes : **(2 n)** sous la plantule, **(n)** à côté du sac embryonnaire.
+
+          **Il reste à mettre le nombre.** « La tulipe possède 24 chromosomes » : on parle de la plante, qui est à 2n.
+
+          - Plantule : **2n = 24**.
+          - Sac embryonnaire : la méiose a divisé le nombre par deux. 24 ÷ 2 = 12, donc **n = 12**.
+
+          **Pour vérifier :** entre l'ovule et le sac embryonnaire, il y a une méiose, puis des mitoses. La méiose fait passer de 24 à 12. Les mitoses ne changent pas ce nombre.
+
+          **Le piège :** écrire « n = 24 ». Le nombre donné dans l'énoncé est celui de la plante entière.
+      - id: "2"
+        points: 0.5
+        revoir: pilote/cycles
+        stem: |-
+          **2.** Le cycle de développement de la tulipe est formé par la succession de deux phases : la phase du sporophyte et la phase du gamétophyte. **Dégagez** de ce cycle chacune de ces deux phases. **Justifiez** votre réponse. **(0.5 pt)**
+        corrige_officiel: |-
+          - La phase sporophyte est représentée par la plante feuillée qui porte la fleur, car elle produit des spores (microspores et macrospores) **(0.25 pt)**
+          - La phase gamétophyte est représentée par le grain de pollen et le sac embryonnaire car ils produisent les gamètes mâles et femelles **(0.25pt)**
+        reasoning: |-
+          Les mots disent tout. **Phyte** veut dire « plante ».
+
+          - **Sporo**phyte : la plante qui fait des **spores**.
+          - **Gaméto**phyte : la plante qui fait des **gamètes**.
+
+          **Cherche qui fait quoi.**
+
+          - Qui produit les spores, par méiose ? La **plante feuillée**, dans sa fleur : l'anthère et l'ovule. C'est le **sporophyte**, à 2n.
+          - Qui contient les gamètes ? Le **grain de pollen** donne les gamètes mâles. Le **sac embryonnaire** contient l'oosphère, le gamète femelle. Ce sont les deux **gamétophytes**, à n.
+
+          **Ce que tu écris :** la phase, qui la représente, puis « car il produit… ».
+
+          **Le piège :** ne citer que le grain de pollen. Il y a **deux** gamétophytes, un mâle et un femelle. L'énoncé les nomme dès le début.
+      - id: "3"
+        points: 0.75
+        revoir: pilote/cycles
+        stem: |-
+          **3. Réalisez** le cycle chromosomique de cette plante et **déterminez** son type. **(0,75pt)**
+        corrige_officiel: |-
+          - Cycle de la tulipe : **(0.5 pt)**
+
+          [[figure:2022-r-sma-x1-corrige-cycle]]
+
+          - Type du cycle :haplodiplophasique **(0.25 pt)**
+        reasoning: |-
+          **1. Place les deux moments clés** sur un cercle, face à face.
+
+          - La **méiose**, à gauche : on passe de 2n à n.
+          - La **fécondation**, à droite : on passe de n à 2n.
+
+          **2. Trace les deux moitiés.**
+
+          - De la fécondation à la méiose : **trait double**, 2n. C'est le zygote, la plantule, la plante et sa fleur : le **sporophyte**.
+          - De la méiose à la fécondation : **trait simple**, n. Ce sont les spores, puis le grain de pollen et le sac embryonnaire : les **gamétophytes**.
+
+          **3. Dessine deux traits simples**, un pour le mâle, un pour la femelle. Ils finissent par le gamète mâle et le gamète femelle, qui se réunissent à la fécondation.
+
+          **4. Écris les mots et la légende** : spores, gamètes, zygote, haplophase, diplophase.
+
+          **5. Déduis le type.** Il y a une vraie phase à n **et** une vraie phase à 2n. Le cycle est **haplodiplophasique**.
+
+          **Comment être sûr que la phase à n compte ?** Après la méiose, la cellule fait encore des **mitoses** avant de donner les gamètes. Le document l'écrit, entre la méiose et le sac embryonnaire. Dans un cycle diplophasique, la méiose donne les gamètes tout de suite.
+
+          **Le piège :** placer les spores avant la méiose, comme les mots du document. Les spores **sortent** de la méiose.
+      - id: "4"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **II.** Afin d'étudier le mode de transmission de deux caractères héréditaires chez la tulipe, on propose les croisements suivants :
+
+          ● **Croisement 1** : Réalisé entre des plantes à fleurs rouges et à pétales entiers et des plantes à fleurs jaunes et à des pétales découpés. Les graines issues de ce croisement sont semées et elles ont donné une génération F₁ constituée de plantes à fleurs orange et à pétales découpés.
+
+          ● **Croisement 2** : Réalisé entre une plante de la génération F₁ et une plante à fleurs rouges et à pétales entiers. Ce croisement a permis d'avoir une génération F'₂ constituée des phénotypes suivants :
+
+          - 194 plantes à fleurs rouges et à pétales entiers.
+          - 190 plantes à fleurs orange et à pétales découpés.
+          - 8 plantes à fleurs rouges et à pétales découpés.
+          - 9 plantes à fleurs orange et à pétales entiers.
+
+          **4.** Á partir de l'**exploitation** des résultats des deux croisements, **déduisez** le mode de transmission des deux caractères étudiés. **(1pt)**
+
+          - ***Pour les allèles du gène responsable de la couleur de la fleur utilisez : (J et R) dans le cas de codominance ou (R et r) dans le cas de dominance ;***
+          - ***Pour les allèles du gène responsable de la forme des pétales utilisez : (D et E) dans le cas de codominance ou (D et d) dans le cas de dominance .***
+        corrige_officiel: |-
+          **Premier croisement :**
+
+          - le premier croisement donne une génération F₁ homogène à pétales découpés et à fleurs orange. Donc les parents sont de races pures selon la première loi de Mendel **(0.25 pt)**
+          - l'allèle responsable des pétales découpés est dominant (D) et l'allèle responsable des pétales entiers est récessif (d) **(0.25 pt)**
+          - il y a codominance entre l'allèle responsable de la couleur rouge (R) et l'allèle responsable de la couleur jaune (J) **(0.25 pt)**
+
+          **Deuxième croisement :**
+
+          - La génération F'₂, issue d'un croisement-test, est composée de quatre phénotypes de proportions différentes. Donc les deux gènes sont liés **(0.25 pt)**
+        reasoning: |-
+          Quatre idées, 0,25 point chacune. Prends un croisement à la fois, un caractère à la fois.
+
+          **Croisement 1.**
+
+          - Toute la F₁ se ressemble : elle est **homogène**. Les parents sont donc de **race pure** (première loi de Mendel).
+          - **Pétales :** découpés × entiers donne tout **découpés**. « Découpés » domine : **D**. « Entiers » est récessif : **d**.
+          - **Couleur :** rouge × jaune donne **orange**. Ce n'est ni l'un ni l'autre, c'est un mélange : R et J s'expriment tous les deux. Ils sont **codominants**.
+
+          **Croisement 2.** F₁ est croisée avec une plante rouge à pétales entiers : un **croisement-test**.
+
+          - Si les deux gènes étaient indépendants, on aurait quatre phénotypes **égaux**, environ 100 plantes chacun.
+          - On a 194 et 190, contre 8 et 9. Deux phénotypes très fréquents, deux très rares : les deux gènes sont **liés**.
+
+          **Le piège :** garder les lettres R et r. L'énoncé te laisse choisir. Codominance veut dire **deux majuscules**, R et J. Une dominance s'écrit D et d.
+      - id: "5"
+        points: 2.25
+        revoir: pilote/transmission
+        stem: |-
+          **5. Donnez** l'interprétation chromosomique des résultats des croisements 1 et 2. **(2.25 pts)**
+        corrige_officiel: |-
+          **● L'interprétation chromosomique du premier croisement :**
+
+          | | P₁ | × | P₂ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes **(0.25 pt)** | [ R,d] | | [J,D] |
+          | Génotypes **(0.25 pt)** | $\dfrac{R\ d}{\overline{\,R\ \ d\,}}$ | | $\dfrac{J\ D}{\overline{\,J\ \ D\,}}$ |
+          | Gamètes **(0.25 pt)** | 100% $\underline{R\ d}$ | | 100% $\underline{J\ D}$ |
+
+          F1 : $\dfrac{R\ d}{\overline{\,J\ \ D\,}}$ 100% [RJ,D]
+
+          **● L'interprétation chromosomique du deuxième croisement :**
+
+          | | F₁ | × | individu double homozygote |
+          |---|:-:|:-:|:-:|
+          | Phénotypes **(0.25)** | [ RJ,D] | | [R,d] |
+          | Génotypes **(0.25)** | $\dfrac{R\ d}{\overline{\,J\ \ D\,}}$ | | $\dfrac{R\ d}{\overline{\,R\ \ d\,}}$ |
+
+          Gamètes **(0.25 pt)**
+
+          - F₁ : $\underline{R\ d}$ 48.37% ; $\underline{J\ D}$ 47.38% ; $\underline{R\ D}$ 1.99% ; $\underline{J\ d}$ 2.24%
+          - individu double homozygote : $\underline{R\ d}$ 100%
+
+          Échiquier de croisement **(0.5 pt)**
+
+          | γ F₁ | γ : $\underline{R\ d}$ 100% |
+          |:-:|:-:|
+          | $\underline{R\ d}$ 48.37% | $\dfrac{R\ d}{\overline{\,R\ \ d\,}}$ [ R,d] 48.37% |
+          | $\underline{J\ D}$ 47.38% | $\dfrac{J\ D}{\overline{\,R\ \ d\,}}$ [RJ,D] 47.38% |
+          | $\underline{R\ D}$ 1.99% | $\dfrac{R\ D}{\overline{\,R\ \ d\,}}$ [ R,D] 1.99% |
+          | $\underline{J\ d}$ 2.24% | $\dfrac{J\ d}{\overline{\,R\ \ d\,}}$ [RJ,d] 2.24% |
+
+          Descendance F'₂:
+
+          [ R,d] 48.37%; [RJ,D]47.38% ; [ R,D] 1.99% ; [RJ,d] 2.24% **(0.25 pt)**
+        reasoning: |-
+          C'est la question la mieux payée : 2,25 points. Suis toujours le même ordre : phénotypes, génotypes, gamètes, échiquier, descendance.
+
+          **Croisement 1.** Les parents sont purs. Les gènes sont liés : écris les deux allèles **sur le même trait**.
+
+          - Rouge, entiers : R d sur les deux chromosomes. Un seul gamète : R d.
+          - Jaune, découpés : J D sur les deux chromosomes. Un seul gamète : J D.
+          - F₁ reçoit un chromosome de chacun : **R d en haut, J D en bas**. Elle est orange, à pétales découpés.
+
+          **Croisement 2.** L'autre plante est rouge à pétales entiers. Elle ne fait qu'un gamète, R d. C'est donc F₁ qui décide de tout.
+
+          **Les pourcentages.** Le total est 194 + 190 + 8 + 9 = **401** plantes.
+
+          | Phénotype | Calcul | Gamète de F₁ |
+          |---|:-:|:-:|
+          | rouge, entiers | 194 ÷ 401 = 48,38 % | R d, parental |
+          | orange, découpés | 190 ÷ 401 = 47,38 % | J D, parental |
+          | rouge, découpés | 8 ÷ 401 = 2,00 % | R D, recombiné |
+          | orange, entiers | 9 ÷ 401 = 2,24 % | J d, recombiné |
+
+          **L'échiquier.** Quatre gamètes d'un côté, un seul de l'autre. Le corrigé imprime l'échiquier avec les gamètes de F₁ en haut ; ici, ils sont à gauche. Les deux façons sont justes.
+
+          **Pour vérifier :** les deux gamètes les plus fréquents sont ceux des **parents** du croisement 1, R d et J D.
+
+          **Le piège :** écrire F₁ avec R D sur un trait et J d sur l'autre. Reprends toujours les gamètes des parents : ils passent **entiers**.
+      - id: "6"
+        points: 0.75
+        revoir: pilote/meiose
+        stem: |-
+          **6.** En utilisant des schémas convenables, **expliquez** le phénomène à l'origine de la diversité des gamètes de la génération F₁. **(0.75 pt)**
+        corrige_officiel: |-
+          Réalisation d'un schéma correct expliquant le brassage intra-chromosomique.**(0.75 pt)**
+
+          [[figure:2022-r-sma-x1-corrige-brassage]]
+        reasoning: |-
+          **Le nom d'abord :** c'est le **brassage intrachromosomique**, ou crossing-over. Il a lieu en **prophase I** de la méiose.
+
+          **Ensuite, quatre dessins.**
+
+          1. **La tétrade.** Les deux chromosomes homologues de F₁, côte à côte. Chacun a deux chromatides. Sur l'un, écris R et d. Sur l'autre, J et D.
+          2. **Le crossing-over.** Une chromatide de chaque chromosome se croise **entre les deux gènes**. Elles échangent leur bout : d passe d'un côté, D de l'autre.
+          3. **Après l'échange.** Un chromosome porte R d et **R D**. L'autre porte **J d** et J D.
+          4. **Les gamètes.** Les chromatides se séparent : R d, R D, J d, J D. Quatre gamètes différents.
+
+          **Ajoute une phrase :** le crossing-over est rare entre ces deux gènes. C'est pourquoi R D et J d sont peu fréquents, 2,00 % et 2,24 %.
+
+          **Une astuce :** prends deux couleurs, une par chromosome. L'échange se voit d'un coup d'œil.
+
+          **Le piège :** dessiner le brassage **inter**chromosomique, avec deux paires de chromosomes. Ici, les deux gènes sont liés : il n'y a qu'**une** paire.
+      - id: "7"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          Un horticulteur cherche à obtenir une nouvelle variété de tulipe à fleur rouge et à pétales découpés.
+
+          **7.** En vous basant sur les génotypes des individus de la génération F'₂, **proposez**, en **justifiant** votre réponse à l'aide d'un échiquier de croisement, le croisement qui permet d'obtenir la plus grande proportion du phénotype désiré. **(1pt)**
+        corrige_officiel: |-
+          On croise les individus de F'₂, de phénotype [R, D] et de génotype RD//Rd, entre eux.
+
+          | | F'₂ | × | F'₂ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes | [R, D] | | [R, D] |
+          | Génotypes **(0.25 pt)** | $\dfrac{R\ D}{\overline{\,R\ \ d\,}}$ | | $\dfrac{R\ D}{\overline{\,R\ \ d\,}}$ |
+          | Gamètes **(0.25 pt)** | 50% $\underline{R\ D}$ ; 50% $\underline{R\ d}$ | | 50% $\underline{R\ D}$ ; 50% $\underline{R\ d}$ |
+
+          Échiquier de croisement **(0.25 pt)**
+
+          | γ F'₂ \ γ F'₂ | $\underline{R\ D}$ 50% | $\underline{R\ d}$ 50% |
+          |:-:|:-:|:-:|
+          | $\underline{R\ D}$ 50% | $\dfrac{R\ D}{\overline{\,R\ \ D\,}}$ [ R, D] 25% | $\dfrac{R\ D}{\overline{\,R\ \ d\,}}$ [R, D] 25% |
+          | $\underline{R\ d}$ 50% | $\dfrac{R\ D}{\overline{\,R\ \ d\,}}$ [ R, D] 25% | $\dfrac{R\ d}{\overline{\,R\ \ d\,}}$ [ R, d] 25% |
+
+          Ce croisement donne 75% [ R,D] **(0.25 pt)**
+        reasoning: |-
+          **1. Que veut l'horticulteur ?** Rouge **et** découpés : [R, D].
+
+          **2. Qui choisir ?** Rouge ne se voit que chez R//R, car J se verrait. Dans F'₂, les plantes [R, D] existent : ce sont les 8 plantes recombinées. Leur génotype est R D sur un chromosome, R d sur l'autre. On les croise **entre elles**.
+
+          **3. Leurs gamètes.** Elles ont R partout. Seul D ou d change : 50 % de R D, 50 % de R d.
+
+          **4. L'échiquier.** Quatre cases de 25 %.
+
+          - R D avec R D : rouge, découpés.
+          - R D avec R d, deux fois : rouge, découpés, car D domine.
+          - R d avec R d : rouge, **entiers**.
+
+          **5. La conclusion.** 3 cases sur 4 : **75 %** de fleurs rouges à pétales découpés.
+
+          **Pourquoi pas une autre plante ?** Croise [R, D] avec une plante orange : elle porte J, et une partie des descendants serait orange. Avec une plante rouge à pétales entiers : la moitié seulement aurait des pétales découpés.
+
+          **Le piège :** croire que ces 75 % sont une variété **pure**. Seul R D sur les deux chromosomes, 25 %, est pur.

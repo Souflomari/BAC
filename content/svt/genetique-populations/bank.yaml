@@ -1262,3 +1262,440 @@ entries:
           **Ce que tu écris :** petite population → hasard de la transmission des allèles → d augmente, D diminue → dérive génétique, par effet de goulot d'étranglement.
 
           **Le piège :** écrire « sélection naturelle ». Perdre ses défenses n'est pas un avantage dans un parc protégé : tu l'as montré à la question 2.
+
+  # 2022, session de rattrapage, filière SM-A : la partie I et l'exercice 3 (biométrie). `examen_seul` : la partie I mêle
+  # Hardy-Weinberg, dérive et migration, et la biométrie a sa propre leçon.
+  - id: bk-2022-r-x0-sma
+    title: "Restitution des connaissances"
+    intro: |-
+      L'utilisation d'une calculatrice non programmable est autorisée
+    examen_seul: true
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session rattrapage, filière Sciences Mathématiques A, code RS 36F, page 1 sur 5, durée 2 h, coefficient 3
+        (examen-national-svt-sciences-maths-a-2022-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, page 1 sur 5.
+        Barème : I 1 (0,5 x 2) + II 2 (0,5 x 4) + III 2 (0,5 x 4) = 5. Le tableau de deux colonnes du II est servi donnée par
+        donnée. Coquilles gardées : « aléatoires entres des », « la population" île" ».
+    questions:
+      - id: I
+        points: 1
+        revoir: pilote/genetique-populations
+        stem: |-
+          **I . Définissez,** sur votre feuille de rédaction, les notions suivantes : La population - Le pool génique. **(1 pt)**
+        corrige_officiel: |-
+          **Accepter toute définition correcte, à titre d'exemple :**
+
+          - **La population :** l'ensemble des individus de la même espèce, vivant dans un espace géographique donné, capables de se reproduire entre eux **(0.5 pt)**
+          - **Le pool génique :** l'ensemble des gènes possédés par les individus d'une population (génome collectif) **(0.5 pt)**
+        reasoning: |-
+          **La population.** Pense à un groupe d'animaux que tu pourrais montrer du doigt. Il faut trois idées :
+
+          - la **même espèce** ;
+          - le **même endroit** ;
+          - ils **se reproduisent entre eux**.
+
+          **Le pool génique.** Imagine que chaque individu verse ses allèles dans un grand sac commun. Le sac plein, c'est le pool génique : **tous les allèles de tous les individus** de la population.
+
+          **L'oubli fréquent :** le lieu, dans la première définition. Sans lui, tu décris une espèce, pas une population.
+
+          **Le piège :** confondre avec le **génotype**. Le génotype est celui d'**un** individu. Le pool génique est celui de **toute** la population.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez**, sur votre feuille de rédaction, les couples ci-dessous et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)** **(1,…..) (2,…..) (3,…..) (4,…..)**
+
+          **1- La population théorique idéale d'une espèce diploïde se caractérise par :**
+
+          **a-** des croisements aléatoires entres des individus d'une population à effectif limité ;
+
+          **b-** des croisements dirigés entre les individus d'une population à effectif illimité ;
+
+          **c-** l'absence des flux migratoires ;
+
+          **d-** des variations des fréquences alléliques d'une génération à une autre.
+        corrige_officiel: |-
+          **(1 ; c )** — **(0.5pt)**
+        reasoning: |-
+          La population « idéale » est celle de Hardy-Weinberg. Rien n'y change les fréquences. Ses conditions :
+
+          - un effectif **très grand** ;
+          - des croisements **au hasard** ;
+          - pas de **migration** ;
+          - pas de mutation, pas de sélection.
+
+          Compare chaque suggestion à cette liste.
+
+          - **a** : le hasard est bon, mais l'effectif **limité** est faux.
+          - **b** : l'effectif est bon, mais les croisements **dirigés** sont faux.
+          - **c** : pas de flux migratoires. C'est une condition. Réponse **c**.
+          - **d** : au contraire, les fréquences restent **constantes**.
+
+          **Le piège :** a et b sont à moitié vraies. Lis chaque suggestion jusqu'au dernier mot.
+      - id: II-2
+        points: 0.5
+        revoir: svt/genetique-populations
+        stem: |-
+          **2- Dans le cas de dérive génétique, et au cours du temps, le pool génique de la population devient :**
+
+          **a** – de plus en plus petit, ce qui réduit la variabilité génétique;
+
+          **b** - de plus en plus grand, ce qui augmente la variabilité génétique;
+
+          **c-** de plus en plus petit, ce qui augmente la variabilité génétique;
+
+          **d-** de plus en plus grand, ce qui réduit la variabilité génétique.
+        corrige_officiel: |-
+          **(2 ; a )** — **(0.5pt)**
+        reasoning: |-
+          La **dérive génétique**, c'est le hasard qui agit dans une petite population.
+
+          À chaque génération, certains allèles passent, d'autres non. Un allèle rare peut ne pas être transmis du tout. Il est alors **perdu**, et la dérive ne le fait pas revenir.
+
+          Au cours du temps, il reste donc **moins** d'allèles différents. Le pool génique s'appauvrit, et la variabilité **baisse**. Réponse **a**.
+
+          **Pour éliminer vite :** « plus petit » va avec « réduit », « plus grand » va avec « augmente ». Les suggestions c et d se contredisent. Il ne reste que a et b.
+      - id: II-3
+        points: 0.5
+        revoir: svt/genetique-populations
+        stem: |-
+          **3- La migration unidirectionnelle selon le modèle insulaire conduit à :**
+
+          **a-** un changement de la structure génétique de la population "continent" (de grand effectif) ;
+
+          **b -** un changement de la structure génétique de la population "île" (de petit effectif) ;
+
+          **c-** des fréquences alléliques homogènes entre la population" île" et la population "continent" ;
+
+          **d-** une stabilité des structures génétiques de la population" île" et de la population "continent".
+        corrige_officiel: |-
+          **( 3 ; b)** — **(0.5pt)**
+        reasoning: |-
+          **Comprends les mots.** « Unidirectionnelle » : dans **un seul sens**. Des individus partent du continent et arrivent sur l'île. Personne ne fait le chemin inverse.
+
+          **Suis les allèles.**
+
+          - L'île est petite. Les nouveaux venus y apportent leurs allèles. Ses fréquences **changent**.
+          - Le continent est immense et ne reçoit personne. Ses fréquences ne bougent presque pas.
+
+          C'est donc l'**île** qui change. Réponse **b**.
+
+          **Une image :** un verre de sirop versé dans un petit bol change le goût du bol. Le même verre, pris dans une piscine, ne change rien à la piscine.
+
+          **Le piège :** la suggestion c. Si la migration dure très longtemps, l'île finit par ressembler au continent. Mais l'effet que le modèle décrit d'abord, c'est le **changement** de la population de l'île. C'est la réponse du corrigé.
+      - id: II-4
+        points: 0.5
+        revoir: svt/genetique-populations
+        stem: |-
+          **4- L'effet fondateur est un phénomène de :**
+
+          **a-** migration qui conduit à la formation d'une nouvelle population à partir d'un petit groupe de migrants ;
+
+          **b-** migration qui conduit à la formation d'une nouvelle population à partir d'un grand groupe de migrants ;
+
+          **c-** dérive génétique qui conduit à la formation d'une nouvelle population à partir d'un petit groupe de migrants ;
+
+          **d-** dérive génétique qui conduit à la formation d'une nouvelle population à partir d'un grand groupe de migrants.
+        corrige_officiel: |-
+          **( 4 ; c )** — **(0.5pt)**
+        reasoning: |-
+          Deux choix à faire : migration ou dérive ? petit ou grand groupe ?
+
+          **Petit ou grand ?** Les « fondateurs » sont quelques individus partis fonder une population ailleurs. C'est un **petit** groupe. On élimine b et d.
+
+          **Migration ou dérive ?** Les fondateurs emportent, **par hasard**, une petite partie des allèles. La nouvelle population n'a donc pas les mêmes fréquences que l'ancienne. Un changement dû au hasard, dans un petit effectif : c'est la **dérive génétique**. Réponse **c**.
+
+          **Le piège :** la suggestion a. Il y a bien un déplacement, d'où le mot « migrants ». Mais ce qui change les fréquences, c'est le **hasard du petit nombre**.
+      - id: III-a
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **III** - **Recopiez** sur votre feuille de rédaction la lettre correspondante à chaque proposition parmi les propositions suivantes (a, b, c et d), puis **écrivez** devant chaque lettre « **vrai** » ou « **faux** ». **(2pts)**
+
+          **a.** Selon la loi de Hardy-Weinberg, chez les mâles, la fréquence des phénotypes est égale à la fréquence des génotypes dans le cas d'un gène lié au chromosome X.
+        corrige_officiel: |-
+          **a: Vrai** — **(0.5pt)**
+        reasoning: |-
+          Un mâle est XY. Il a **un seul** X, donc **un seul** allèle de ce gène.
+
+          Rien ne peut cacher cet allèle : il se voit toujours. À chaque génotype correspond donc un seul phénotype.
+
+          - $X^{A}Y$ donne [A] : fréquence p.
+          - $X^{a}Y$ donne [a] : fréquence q.
+
+          Les deux fréquences sont égales : **vrai**.
+
+          **Le piège :** penser aux femelles. Chez elles, $X^{A}X^{A}$ et $X^{A}X^{a}$ donnent le même phénotype, si A domine. Mais la phrase dit « chez les mâles ».
+      - id: III-b
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **b.** Selon la loi de Hardy-Weinberg, dans le cas de la codominance, la fréquence des phénotypes est égale à la fréquence des génotypes.
+        corrige_officiel: |-
+          **b: Vrai** — **(0.5pt)**
+        reasoning: |-
+          Avec la **codominance**, l'hétérozygote se reconnaît : il montre les deux allèles.
+
+          | Génotype | Phénotype | Fréquence |
+          |:-:|:-:|:-:|
+          | R//R | [R] | p² |
+          | R//J | [RJ] | 2pq |
+          | J//J | [J] | q² |
+
+          Trois génotypes, **trois** phénotypes. À chacun le sien : les fréquences sont égales. **Vrai**.
+
+          **À comparer :** avec une dominance, A//A et A//a ont le même phénotype [A]. La fréquence de [A] est alors p² + 2pq. Elle n'est celle d'aucun génotype seul.
+      - id: III-c
+        points: 0.5
+        revoir: svt/genetique-populations
+        stem: |-
+          **c.** Au cours de la variation génétique de la population, la mutation n'a aucune relation avec la sélection naturelle.
+        corrige_officiel: |-
+          **c: Faux** — **(0.5pt)**
+        reasoning: |-
+          Les deux travaillent l'une après l'autre.
+
+          - La **mutation** crée un nouvel allèle, au hasard.
+          - La **sélection naturelle** trie : si l'allèle aide à survivre et à se reproduire, il devient plus fréquent. S'il gêne, il devient plus rare.
+
+          Sans mutation, il n'y aurait pas d'allèles différents à trier. Il y a donc bien une relation : **faux**.
+
+          **L'astuce :** méfie-toi des mots « aucune », « jamais », « toujours ». Un seul lien suffit à rendre la phrase fausse.
+      - id: III-d
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **d.** La population est formée par tous les individus capables de se reproduire entre eux pour donner une descendance fertile.
+        corrige_officiel: |-
+          **d: Faux** — **(0.5pt)**
+        reasoning: |-
+          Reprends ta définition de la question I. Il y avait trois idées : même espèce, **même endroit**, reproduction entre eux.
+
+          Ici, le **lieu** manque. « Tous les individus capables de se reproduire entre eux pour donner une descendance fertile », où qu'ils soient : c'est la définition de l'**espèce**. Donc **faux**.
+
+          **Un exemple :** les chats de Fès et ceux de Paris sont de la même espèce. Ils ne forment pas une seule population : ils ne se rencontrent pas.
+
+          **Le piège :** la phrase sonne juste, car tout ce qu'elle dit est vrai pour une espèce. Cherche ce qui **manque**.
+  - id: bk-2022-r-x3-sma
+    title: "La corolle du tabac d'ornement"
+    examen_seul: true
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 3"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session rattrapage, filière Sciences Mathématiques A, code RS 36F, pages 4 et 5 sur 5
+        (examen-national-svt-sciences-maths-a-2022-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 4 et 5
+        sur 5. Barème : 1 + 1 + 0,75 + 1,5 + 0,75 = 5. Les trois histogrammes n'impriment aucun effectif : hauteurs mesurées à
+        300 points par pouce. Les fleurs sont redessinées en schéma. Le tableau de F₃, imprimé couché, est servi debout, une
+        classe par ligne. Les deux formules sont des images sur le sujet, recopiées signe par signe. La figure du corrigé est
+        retracée depuis le tableau.
+    intro: |-
+      Le tabac d'ornement (*Nicotiana affinis*) est une plante proche du tabac utilisé pour la fabrication de cigarettes. Ses fleurs ont de 3 à 10cm de longueur, tubulées, en forme de trompette, réunies en grappes et très parfumées notamment le soir.
+
+      Pour étudier la variation de la longueur des corolles chez une population de tabac d'ornement on a réalisé les croisements suivants :
+
+      - **1ᵉʳ Croisement** entre deux souches parentales de lignées pures P1 et P2. Ce croisement a donné une génération F₁ ;
+      - **2ᵉ Croisement** entre les individus de F₁ (F₁ × F₁). Ce croisement a donné une génération F₂.
+
+      Le document suivant présente la distribution de la longueur de la corolle chez les deux souches parentales P1 et P2 (figures 1 et 2) et chez la génération F₂ (figure 3).
+
+      **Document**
+
+      [[figure:2022-r-sma-x3-figure-1]]
+
+      [[figure:2022-r-sma-x3-figure-2]]
+
+      [[figure:2022-r-sma-x3-figure-3]]
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/biometrie
+        stem: |-
+          **1. Comparez** les données de la distribution de la longueur de la corolle de la souche P1 à celle de la souche P2. **(1 pt)**
+        corrige_officiel: |-
+          La distribution de la longueur de la corolle chez les deux souches parentales P₁ et P₂ est unimodale **(0.25 pt)**
+
+          La moyenne arithmétique de la longueur de la corolle de la souche parentale P1 est inférieure à celle de la souche parentale P₂ **(0.25 pt)**
+
+          L'écart-type de la souche parentale P₁ est inférieure à celui de la souche parentale P₂. **(0.25 pt)**
+
+          La distribution de la souche parentale P1 est moins dispersée que celle de la souche parentale P₂ **(0.25 pt)**
+        reasoning: |-
+          Quatre phrases à 0,25 point. Range d'abord ce que tu lis.
+
+          | | P1 | P2 |
+          |---|:-:|:-:|
+          | Nombre de sommets | un, à 39 mm | un, à 94 mm |
+          | Moyenne | 39,75 mm | 92,41 mm |
+          | Écart type | 2,85 mm | 3,89 mm |
+
+          **Écris une phrase par ligne**, puis une phrase sur la dispersion.
+
+          - **Ressemblance :** un seul sommet chacune. Les deux distributions sont **unimodales**.
+          - **Moyenne :** celle de P1 est plus petite. Ses corolles sont plus courtes.
+          - **Écart type :** celui de P1 est plus petit.
+          - **Ce que cela veut dire :** les corolles de P1 sont plus **serrées** autour de leur moyenne. P1 est moins dispersée que P2.
+
+          **Le piège :** croire que P1 est plus dispersée parce que sa barre est plus haute. La hauteur dit **combien** de fleurs. La dispersion se lit dans la **largeur**, et dans l'écart type.
+      - id: "2"
+        points: 1
+        revoir: pilote/biometrie
+        stem: |-
+          **2. Déduisez** les caractéristiques de la distribution de F₂. **Justifiez** votre réponse. **(1 pt)**
+        corrige_officiel: |-
+          La population de la génération F₂ est hétérogène et sa distribution est plus large (grande dispersion autour de la moyenne) **(0.25 pt x2)**
+
+          **Justification :** l'histogramme est bimodal et l'écart-type est supérieur à celui des deux souches P₁ et P₂ .**(0.25 pt x2)**
+        reasoning: |-
+          **Ce qu'on lit sur la figure 3.**
+
+          - Les barres montent à 59 mm, redescendent à 64 mm, puis remontent à 69 mm. Il y a **deux sommets** : la distribution est **bimodale**.
+          - Elle s'étale de 49 à 89 mm, sur neuf classes. P1 n'en a que trois, P2 quatre.
+          - L'écart type est 9,97 mm. Chez P1, c'est 2,85 mm. Chez P2, 3,89 mm.
+
+          **Ce qu'on en déduit.**
+
+          - Deux sommets : la population est **hétérogène**.
+          - Un grand écart type : les longueurs sont **très dispersées** autour de la moyenne.
+
+          **Ce que tu écris :** deux caractéristiques, et une preuve pour chacune. Cela fait quatre fois 0,25 point.
+
+          **Pourquoi c'est logique :** P1 et P2 sont pures. F₂ vient du croisement des hybrides F₁ : les allèles s'y mélangent, et beaucoup de génotypes différents apparaissent.
+
+          **Le piège :** ne citer que le sommet le plus haut, à 69 mm. Le petit sommet, à 59 mm, est la preuve attendue.
+      - id: "3"
+        points: 0.75
+        revoir: pilote/biometrie
+        stem: |-
+          Pour sélectionner, de nouveau, une race pure ayant de longues corolles à partir de la génération F₂ on a réalisé des croisements entre les individus dont le centre de la classe est de 89mm et on a obtenu une génération F₃. Le tableau suivant présente les résultats obtenus.
+
+          | Centre des classes de longueur de la corolle (mm) | Fréquence |
+          |:-:|:-:|
+          | 69 | 4 |
+          | 74 | 8 |
+          | 79 | 12 |
+          | 84 | 20 |
+          | 89 | 20 |
+          | 94 | 14 |
+          | 99 | 9 |
+
+          **3. Réalisez,** sur votre feuille de rédaction le polygone de fréquence de la distribution « longueur de la corolle ». **(0.75 pt)**
+
+          **(Utilisez 1cm pour un effectif de 5 individus et séparez entre les centres de classes par 1cm).**
+        corrige_officiel: |-
+          Réalisation d'un polygone de fréquence correcte selon l'échelle proposée.
+
+          [[figure:2022-r-sma-x3-corrige-polygone]]
+        reasoning: |-
+          **1. L'axe du bas.** Il porte les sept centres de classes, de 69 à 99 mm. Laisse 1 cm entre deux centres.
+
+          **2. L'axe vertical.** 1 cm pour 5 individus. Le plus grand effectif est 20 : il faut 4 cm. Monte jusqu'à 25.
+
+          **3. Les points.** Une classe, un point. Pour la hauteur, divise l'effectif par 5 :
+
+          | Centre (mm) | Hauteur (cm) |
+          |:-:|:-:|
+          | 69 | 0,8 |
+          | 74 | 1,6 |
+          | 79 | 2,4 |
+          | 84 | 4 |
+          | 89 | 4 |
+          | 94 | 2,8 |
+          | 99 | 1,8 |
+
+          **4. Les traits.** Relie les points à la règle, dans l'ordre. Entre 84 et 89, le trait est horizontal : les deux effectifs sont égaux.
+
+          **5. Les noms.** Écris « Fréquences » en haut, « Longueur de la corolle (mm) » en bas.
+
+          **Le piège :** dessiner des barres. Des barres font un **histogramme**. Ici, on demande le **polygone** : des points reliés.
+      - id: "4"
+        points: 1.5
+        revoir: pilote/biometrie
+        stem: |-
+          **4. Calculez** la moyenne arithmétique et l'écart type de cette distribution, en se basant sur un tableau d'application du calcul des paramètres statistiques. **(1.5 pt)**
+
+          On donne :
+
+          $\sigma = \sqrt{\dfrac{\sum_{1}^{i} f_i\,(x_i - \overline{X})^2}{n}}$ **et** $\overline{X} = \dfrac{\sum_{1}^{i}(f_i\,x_i)}{n}$
+        corrige_officiel: |-
+          | **Centre des classes (xi)** | $f_i$ | $f_i\,x_i$ | $x_i-\overline{X}$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
+          |:-:|:-:|:-:|:-:|:-:|:-:|
+          | 69 | 4 | 276 | -17,01 | 289,3401 | 1157,3604 |
+          | 74 | 8 | 592 | -12,01 | 144,2401 | 1153,9208 |
+          | 79 | 12 | 948 | -7,01 | 49,1401 | 589,6812 |
+          | 84 | 20 | 1680 | -2,01 | 4,0401 | 80,802 |
+          | 89 | 20 | 1780 | 2,99 | 8,9401 | 178,802 |
+          | 94 | 14 | 1316 | 7,99 | 63,8401 | 893,7614 |
+          | 99 | 9 | 891 | 12,99 | 168,7401 | 1518,6609 |
+          | **Total** | 87 | 7483 | | | 5572.9887 |
+
+          Tableau d'application correct du calcul des paramètres statistiques (0,25pt) pour chaque colonne excepté les deux premières colonnes) **(1pt)**
+
+          Moyenne arithmétique : $\overline{X}$ =86.01 mm **(0.25 pt)**
+
+          Ecart type : σ = 8.003 mm **(0.25 pt)**
+        reasoning: |-
+          Le tableau rapporte **1 point** sur 1,5. Remplis-le colonne par colonne.
+
+          **1. L'effectif total.** 4 + 8 + 12 + 20 + 20 + 14 + 9 = **87**.
+
+          **2. La colonne $f_i\,x_i$.** Première ligne : 4 × 69 = 276. Total : 7483.
+
+          **3. La moyenne.** 7483 ÷ 87 ≈ **86,01 mm**.
+
+          **4. L'écart $x_i-\overline{X}$.** Première ligne : 69 − 86,01 = −17,01.
+
+          **5. Le carré.** (−17,01)² = 289,3401. Un carré n'est **jamais** négatif.
+
+          **6. Le carré fois l'effectif.** 4 × 289,3401 = 1157,3604. Total de la colonne : 5572,9887.
+
+          **7. L'écart type.** 5572,9887 ÷ 87 ≈ 64,06, puis √64,06 ≈ **8,00 mm**.
+
+          **Pour vérifier :** la moyenne tombe entre 84 et 89 mm, là où les effectifs sont les plus grands. C'est bon signe.
+
+          **Les deux oublis fréquents :** multiplier par $f_i$ dans la dernière colonne, et prendre la racine à la fin.
+      - id: "5"
+        points: 0.75
+        revoir: pilote/biometrie
+        stem: |-
+          5\. Est-ce que la sélection réalisée à partir de la génération F₂ a donné une souche plus homogène que la souche parentale P2 ? **Justifiez** votre réponse. (0.75 pt)
+        corrige_officiel: |-
+          La sélection a donné un résultat moins efficace que celle de la souche parentale P2 **(0.25 pt)**
+
+          **Justification :**
+
+          - L'écart-type de la population sélectionnée est supérieur à celui de la souche parentale P2 et la distribution de la population plus large **(0.25 pt)**
+          - La baisse de la moyenne arithmétique montre que la longueur de la corolle a diminué par rapport à la souche parentale P2 **(0.25 pt)**
+        reasoning: |-
+          **1. Réponds d'abord :** non. La souche obtenue, F₃, est **moins** homogène que P2.
+
+          **2. Compare les nombres.**
+
+          | | P2 | F₃ |
+          |---|:-:|:-:|
+          | Écart type | 3,89 mm | 8,00 mm |
+          | Classes | de 84 à 99 mm | de 69 à 99 mm |
+          | Moyenne | 92,41 mm | 86,01 mm |
+
+          **3. Dis ce que cela veut dire.**
+
+          - L'écart type de F₃ est environ **deux fois** plus grand : les longueurs sont plus dispersées. « Plus homogène » voudrait dire un écart type plus **petit**.
+          - La moyenne de F₃ est plus basse : ses corolles sont, en moyenne, plus courtes que celles de P2.
+
+          **Pourquoi ?** Des fleurs de même longueur peuvent avoir des génotypes différents. En choisissant les plantes à 89 mm, on n'a pas choisi des plantes **pures**.
+
+          **Le piège :** comparer F₃ à F₂. La moyenne a bien monté, de 71,37 à 86,01 mm. Mais la question demande la comparaison avec **P2**.
