@@ -1999,8 +1999,8 @@ entries:
 
           **● Relation protéine – caractère : 0.5 pt**
 
-          - Activité normale de la protéine dystroglycane → fixation des filaments d'actine aux fibres de collagène → contraction normale du muscle → personne saine (Caractère héréditaire).
-          - Dysfonctionnement de la protéine dystroglycane → pas de fixation des filaments d'actine aux fibres de collagène → dégénérescence du muscle → Personne malade (Caractère héréditaire).
+          - Activité normale de la protéine dystroglycane → fixation des filaments d'actine aux fibres de collagène → contraction normale du muscle → personne saine (***Caractère héréditaire***).
+          - Dysfonctionnement de la protéine dystroglycane → pas de fixation des filaments d'actine aux fibres de collagène → dégénérescence du muscle → Personne malade (***Caractère héréditaire***).
         reasoning: |-
           **La comparaison** se lit sur le document 1 : 100 % chez la personne saine, un peu plus de 70 % chez la personne malade (le corrigé écrit 70 %).
 
@@ -2025,23 +2025,21 @@ entries:
 
           **2.** En vous basant sur les documents 3 et 4, **donnez** les séquences d'ARNm et d'acides aminés correspondant à chacun des fragments des allèles DAG1 chez la personne saine et chez la personne malade, puis **expliquez** l'origine génétique du syndrome de Walker-Warburg. **(1,75 pts)**
         corrige_officiel: |-
-          **▪ Chez la personne saine : 0.5pt**
+          ***▪ Chez la personne saine :*** **0.5pt**
 
-          - ARNm : GGC CCG GGA AAU GCA AAA AAG GUG GUG
-          - Séquence des acides aminés : Gly - Pro - Gly -Asn - Ala -Lys -Lys -Val -Val
+          - ***ARNm :*** GGC CCG GGA AAU GCA AAA AAG GUG GUG
+          - **Séquence des acides aminés :** Gly - Pro - Gly -Asn - Ala -Lys -Lys -Val -Val
 
-          **▪ Chez la personne malade : 0.5pt**
+          ***▪ Chez la personne malade :*** **0.5pt**
 
-          - ARNm : GGC CCG GGA AAU GAA AAA AGG UGG UG
-          - Séquence des acides aminés : Gly - Pro - Gly -Asn -Ac.glu -Lys -Arg -Trp
+          - ***ARNm :*** GGC CCG GGA AAU GAA AAA AGG UGG UG
+          - **Séquence des acides aminés :** Gly - Pro - Gly -Asn -Ac.glu -Lys -Arg -Trp
 
-          **▪ Origine de la maladie : 0.75pt**
+          ***▪ Origine de la maladie :*** **0.75pt**
 
-          - Mutation par délétion du 2ème nucléotide C du triplet 5 dans le brin non transcrit (accepter aussi : délétion de G du triplet 5 au niveau du brin transcrit).
+          - Mutation par délétion du 2ème nucléotide C du triplet 5 dans le brin non transcrit *(accepter aussi : délétion de G du triplet 5 au niveau du brin transcrit).*
           - Modification du cadre de lecture des codons à partir du lieu de la délétion.
           - Protéine dystroglycane modifiée dysfonctionnelle (faible activité) → apparition de la maladie.
-
-          Accepter toute réponse logique et possible.
         reasoning: |-
           **Un mot décide de tout : « non transcrits ».** L'ARNm est le complémentaire du brin transcrit. Il a donc la **même** séquence que le brin **non** transcrit, avec **U** à la place de **T**. Pas besoin de chercher les complémentaires.
 
@@ -2077,6 +2075,8 @@ entries:
 
           **3.** En vous basant sur le document 5, **montrez** que l'allèle responsable de la maladie est récessif et porté par un chromosome non sexuel (autosome). **(1 pt)**
         corrige_officiel: |-
+          ***Accepter toute réponse logique et possible.***
+
           - Le couple (I₁ X I₂) sain a donné naissance à la fille II₃ atteinte montre que l'allèle responsable de la maladie est récessif noté (m) et l'allèle normal est dominant noté (M) **0,25pt**
           - La présence de femmes atteintes montre que l'allèle n'est pas porté par le chromosome Y **0,25pt**
           - La présence de la fille II₃ atteinte issue d'un père sain montre que l'allèle n'est pas porté par le chromosome X **0,25pt**

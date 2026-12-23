@@ -937,7 +937,7 @@ entries:
 
           **a-** Le granite intrusif et le granite d'anatexie.
         corrige_officiel: |-
-          **a.** Deux différences entre le granite intrusif et le granite d'anatexie **0,5pt**
+          ***a. Deux différences entre le granite intrusif et le granite d'anatexie*** **0,5pt**
 
           Accepter deux différences en tenant compte les critères suivants : l'origine du granite, la relation avec le métamorphisme, l'étendue géographique, les conditions de formation.
         reasoning: |-
@@ -967,7 +967,7 @@ entries:
         stem: |-
           **b-** La lithosphère océanique et la lithosphère continentale.
         corrige_officiel: |-
-          **b.** Deux différences entre la lithosphère océanique et la lithosphère continentale **0,5pt**
+          ***b. Deux différences entre la lithosphère océanique et la lithosphère continentale*** **0,5pt**
 
           Accepter deux différences en tenant compte des critères suivants : l'épaisseur, la densité, la composition, l'âge et la localisation.
         reasoning: |-
@@ -999,13 +999,13 @@ entries:
 
           **d-** du granite à structure microlitique.
         corrige_officiel: |-
-          (1,c) **0,5pt**
+          (1,**c**) **0,5pt**
         reasoning: |-
           Deux questions, une à la fois.
 
           **Quelle roche ?** La lave des zones de subduction donne l'**andésite**. Le granite, lui, se forme en profondeur. Tu peux barrer b et d.
 
-          **Quelle structure ?** Le magma refroidit **en surface**, donc **vite**. Les cristaux n'ont pas le temps de grandir : ils sont minuscules, dans une pâte vitreuse. C'est la structure **microlitique**. Une structure grenue demande un refroidissement lent, en profondeur.
+          **Quelle structure ?** Le magma refroidit **en surface**, donc **vite**. Les cristaux n'ont pas le temps de grandir : ils sont minuscules, dans une pâte sans cristaux, comme du verre. C'est la structure **microlitique**. Une structure grenue demande un refroidissement lent, en profondeur.
 
           Réponse **c**.
 
@@ -1023,7 +1023,7 @@ entries:
 
           **d-** haute pression et d'une haute température.
         corrige_officiel: |-
-          (2,d) **0,5pt**
+          (2,**d**) **0,5pt**
         reasoning: |-
           Dans une collision, deux continents se serrent. La croûte s'**épaissit** : des roches se retrouvent enfouies profondément.
 
@@ -1055,7 +1055,7 @@ entries:
 
           **d-** le schiste et le micaschiste.
         corrige_officiel: |-
-          (3,a) **0,5pt**
+          (3,**a**) **0,5pt**
         reasoning: |-
           Suis une roche qui s'enfonce et qui chauffe :
 
@@ -1077,7 +1077,7 @@ entries:
 
           **d-** le basalte.
         corrige_officiel: |-
-          (4,b) **0,5pt**
+          (4,**b**) **0,5pt**
         reasoning: |-
           La plaque océanique qui plonge perd son **eau**. L'eau monte dans le manteau de la plaque chevauchante. Or le manteau est fait de **péridotite**. L'eau l'aide à fondre : elle fond en partie, et donne le magma andésitique. Réponse **b**.
 
@@ -1089,7 +1089,7 @@ entries:
 
           **a** — Les chaînes d'obduction résultent du chevauchement d'une lithosphère océanique sur une lithosphère continentale.
         corrige_officiel: |-
-          a- vrai **0.25pt**
+          **a- vrai** **0.25pt**
         reasoning: |-
           **Vrai.** C'est la définition. Dans une **obduction**, la lithosphère océanique passe **sur** le continent.
 
@@ -1100,7 +1100,7 @@ entries:
         stem: |-
           **b** — Le granite d'anatexie se forme par fusion partielle des roches métamorphiques en profondeur.
         corrige_officiel: |-
-          b- vrai **0.25pt**
+          **b- vrai** **0.25pt**
         reasoning: |-
           **Vrai.** L'**anatexie**, c'est justement la fusion partielle de roches de la croûte, en profondeur. Le gneiss commence à fondre, le liquide cristallise lentement : on obtient un granite.
 
@@ -1111,7 +1111,7 @@ entries:
         stem: |-
           **c** — Les roches métamorphiques conservent toujours la même composition minéralogique que leur roche mère.
         corrige_officiel: |-
-          c- faux **0.25pt**
+          **c- faux** **0.25pt**
         reasoning: |-
           **Faux.** Quand la pression et la température changent, des minéraux disparaissent et d'autres **apparaissent**. C'est même grâce à ces nouveaux minéraux qu'on reconnaît le métamorphisme.
 
@@ -1123,7 +1123,7 @@ entries:
         stem: |-
           **d** — Lors de la subduction, la lithosphère océanique subit un métamorphisme dynamique.
         corrige_officiel: |-
-          d- vrai. **0.25pt**
+          **d- vrai**. **0.25pt**
         reasoning: |-
           **Vrai.** On appelle **dynamique** un métamorphisme où c'est surtout la **pression** qui agit. La plaque océanique plonge vite : elle subit vite une **haute pression**, mais elle reste froide.
 
@@ -1138,7 +1138,7 @@ entries:
 
           [[figure:2025-n-x0-document]]
         corrige_officiel: |-
-          - Nom de la structure : Nappe de charriage ; 1- klippe ; 2- fenêtre ; 3- faille inverse (chevauchement). **0.25pt x 4**
+          - **Nom de la structure :** Nappe de charriage ; **1-** klippe ; **2-** fenêtre ; **3-** faille inverse (chevauchement). **0.25pt x 4**
         reasoning: |-
           **Commence par les deux mots écrits sur le schéma.**
 

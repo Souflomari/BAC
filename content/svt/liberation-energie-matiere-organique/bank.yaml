@@ -3254,7 +3254,7 @@ entries:
           | **Consommation d'O₂ en (p.mol/s.mg)** | 0.18 | 0.28 |
           | **Production d'ATP** | + | +++ |
 
-          **+ : Faible ; +++ : Forte**
+          \+ : Faible +++ : Forte
 
           **Document 2**
 
@@ -3264,9 +3264,9 @@ entries:
         corrige_officiel: |-
           **● Explication :** Injection de l'apéline provoque : **3x0.25pt**
 
-          - Au niveau du cycle de Krebs : augmentation de l'activité de l'enzyme citrate synthase → activation du cycle de Krebs → augmentation de la production du pouvoir réducteur (NADH,H⁺ et FADH₂);
-          - Au niveau de la chaine respiratoire : activation du complexe II → flux d'électrons → augmentation de la consommation du dioxygène.
-          - Au niveau de l'ATP synthase : activation du complexe V ( ATP synthase) → retour des protons H⁺ à travers le canal → phosphorylation de l'ADP en ATP → augmentation de la production de l'ATP.
+          - **Au niveau du cycle de Krebs :** augmentation de l'activité de l'enzyme citrate synthase → activation du cycle de Krebs → augmentation de la production du pouvoir réducteur (NADH,H⁺ et FADH₂);
+          - **Au niveau de la chaine respiratoire :** activation du complexe II → flux d'électrons → augmentation de la consommation du dioxygène.
+          - **Au niveau de l'ATP synthase :** activation du complexe V ( ATP synthase) → retour des protons H⁺ à travers le canal → phosphorylation de l'ADP en ATP → augmentation de la production de l'ATP.
         reasoning: |-
           Le schéma fait peur, mais il est rangé : l'apéline agit en **trois endroits**, numérotés 1, 2 et 3. Prends-les dans l'ordre. À chaque fois, une flèche te mène plus loin.
 
@@ -3306,7 +3306,7 @@ entries:
         reasoning: |-
           **Compare ligne par ligne**, avec les nombres :
 
-          - **myosine** : 35 UA avant, 90 UA après. Elle est multipliée par 2,5 environ ;
+          - **myosine** : 35 UA avant, 90 UA après. Elle est multipliée par 2,6 environ ;
           - **force** : 0,8 UA avant, 1 UA après. Elle augmente aussi.
 
           **Puis relie les deux lignes.** Pense à ce que fait la myosine : ses **têtes** s'accrochent à l'actine et tirent. Plus de myosine, c'est plus de têtes qui tirent en même temps, donc plus de force.

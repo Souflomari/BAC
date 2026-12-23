@@ -1067,7 +1067,7 @@ entries:
       | | Le corrigé écrit | La courbe montre |
       |---|---|---|
       | **Question 1**, tube 2, 4ème jour | presque 95 % | environ **89 %** |
-      | **Question 2.a**, milieu 1, 4ème jour | s'annule | environ **10 %** |
+      | **Question 2.a**, milieu 1, 4ème jour | s'annule | environ **9 %** |
 
       **Sur ta copie :** écris ce que tu lis sur le document, avec « environ ». Une valeur lue sur la courbe est toujours défendable.
     intro: |-
@@ -1089,13 +1089,13 @@ entries:
         corrige_officiel: |-
           **▪ Comparaison : 0,5pt**
 
-          Le pourcentage de destruction de Listeria est très important dans le tube 2, il atteint 80% au bout de 2 jours et presque 95% dans 4 jours alors que le pourcentage de destruction de Listeria dans le tube 1 est très faible et ne dépasse pas les 20% après le 5ème jour.
+          Le pourcentage de destruction de *Listeria* est très important dans le tube 2, il atteint 80% au bout de 2 jours et presque 95% dans 4 jours alors que le pourcentage de destruction de *Listeria* dans le tube 1 est très faible et ne dépasse pas les 20% après le 5ème jour.
 
           **▪ Déduction : 0,5pt**
 
-          La destruction de Listeria nécessite la présence :
+          La destruction de *Listeria* nécessite la présence :
 
-          → des interleukines sécrétées par les lymphocytes T4 spécifiques à Listeria.
+          → des interleukines sécrétées par les lymphocytes T4 spécifiques à *Listeria*.
         reasoning: |-
           **Compare avec des nombres**, aux mêmes jours. Tube 1 : sans interleukines. Tube 2 : avec interleukines.
 
@@ -1146,7 +1146,7 @@ entries:
         reasoning: |-
           **Décris les deux courbes**, avec le début et la fin.
 
-          - **Milieu 1** : le taux baisse sans arrêt, de 100 % à environ 10 % au 4ème jour. (Le corrigé écrit qu'il s'annule : sur la courbe, il n'arrive pas tout à fait à zéro.)
+          - **Milieu 1** : le taux baisse sans arrêt, de 100 % à environ 9 % au 4ème jour. (Le corrigé écrit qu'il s'annule : sur la courbe, il n'arrive pas tout à fait à zéro.)
           - **Milieu 2** : il reste à 100 % environ.
 
           **Remonte ensuite à la cause.** Dans les deux milieux, il y a des T4, des T8 et des cellules infectées. Ce qui change, c'est l'**histoire** des lymphocytes :
@@ -1184,12 +1184,12 @@ entries:
 
           **3.** En vous basant sur le document 4, **expliquez** le mécanisme par lequel les lymphocytes T spécifiques détruisent les cellules infectées par *Listeria.***(1pt)**
         corrige_officiel: |-
-          L'élimination des cellules infectées par la bactérie Listeria se fait selon les étapes suivantes :
+          L'élimination des cellules infectées par la bactérie *Listeria* se fait selon les étapes suivantes :
 
           - Présentation du déterminant antigénique par le CMH de la cellule infectée ;
           - Libération des perforines et des granzymes par le lymphocyte T cytotoxique ;
           - Formation des pores de perforine au niveau de la membrane cytoplasmique de la cellule cible ;
-          - Entrée des granzymes et mort programmée de la cellule cible (cellule infectée par Listeria).
+          - Entrée des granzymes et mort programmée de la cellule cible (cellule infectée par *Listeria*).
         reasoning: |-
           Le schéma se lit comme une histoire en **quatre étapes**. Suis les flèches.
 

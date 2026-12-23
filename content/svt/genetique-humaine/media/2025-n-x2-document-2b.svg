@@ -166,6 +166,12 @@
   <path d="M236 233.7L238.5 216.7" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
   <ellipse cx="236" cy="195.7" rx="3.4" ry="3.4" fill="var(--figure-ink)"/>
   <ellipse cx="236" cy="233.7" rx="3.4" ry="3.4" fill="var(--figure-ink)"/>
+  <path d="M246 201.4L243.5 218.4" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M246 201.4L248.5 218.4" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M246 239.4L243.5 222.4" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M246 239.4L248.5 222.4" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="246" cy="201.4" rx="3.4" ry="3.4" fill="var(--figure-ink)"/>
+  <ellipse cx="246" cy="239.4" rx="3.4" ry="3.4" fill="var(--figure-ink)"/>
   <path d="M276 214.1L273.5 231.1" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M276 214.1L278.5 231.1" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M276 252.1L273.5 235.1" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>

@@ -17,7 +17,7 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 |---|---|---|---|---|
 | **2024 normale** | oui | oui | **tout, en mode examen** | — |
 | **2024 rattrapage** | oui | oui | **tout, en mode examen** | — |
-| 2025 normale | oui, image sans texte | oui | rien | têtes de coqs (illustration) |
+| **2025 normale** | oui, image sans texte | oui | **tout, en mode examen** | — |
 | 2025 rattrapage | oui | oui | rien | **photo de sarcomère** (exercice 1, document 1a, un schéma l'accompagne) ; cartes et coupes (exercice 4) |
 | 2023 normale | oui | oui, image sans texte | rien | **lames minces** (exercice 4, document 3a) ; carte et coupe du Zagros ; électrophorèses |
 | **2023 rattrapage** | oui, image, couche texte mauvaise | oui | **tout, en mode examen** | — |

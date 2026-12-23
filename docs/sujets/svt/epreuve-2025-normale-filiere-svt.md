@@ -27,6 +27,8 @@
 > - Partie I, IV : « nom de cette structure » et « les noms des éléments numérotés » sont soulignés sur le sujet ; le soulignement n'est pas rendu.
 > - Exercice 2 : le NB des symboles M et m, imprimé après la question 4.b, est donné avec la question 4.a. Exercice 3 : le NB des symboles A et a,
 >   imprimé après la question 2.b, est donné avec la question 2.a.
+> - Exercices 2 et 3 : dans les tableaux des parents du corrigé, la colonne « x » du croisement est omise. Exercice 4 : les titres des documents 2 et 3
+>   et les mots « Milieu 1 », « Milieu 2 » sont mis en gras.
 > - Exercice 2, document 2 : une seule planche sur le sujet, deux figures ici. Exercice 3 : les deux têtes de coqs sont un schéma, qui le dit.
 > - Dans le corrigé, les lignes de points sont omises, et la note de la colonne de droite est mise en gras à la fin de l'élément. Dans l'échiquier de
 >   l'exercice 3, question 2.b, la case A//A est barrée d'une croix : rendue par « (case barrée) ».
@@ -36,7 +38,8 @@
 > **Des lectures larges dans le corrigé.** Exercice 2, question 1 : « 70 % » ; la barre est à ≈ 72. Exercice 4, question 1 : « presque 95% dans 4 jours » ;
 > la courbe est à ≈ 89. Question 2.a : « s'annuler vers le 4ème jour » ; la courbe est à ≈ 9. Dit dans `reasoning`, et dans `note_maison` pour l'exercice 4.
 
-Statut: à relire par un second lecteur.
+Statut: vérifié — second lecteur, 2026-12-23 : sujet et corrigé relus mot à mot sur les PDF, séquences, arbre, échiquiers, barèmes et tracés refaits ;
+aucun écart de mot ni de nombre. Repris ensuite : gras et italiques du corrigé, deux dessins (membrane de l'exercice 4, contact laminine-dystroglycane).
 
 ---
 
@@ -113,51 +116,51 @@ Source: https://www.alloschool.com/assets/documents/course-398/examen-national-s
 
 **Question I-a**
 
-**a.** Deux différences entre le granite intrusif et le granite d'anatexie **0,5pt**
+***a. Deux différences entre le granite intrusif et le granite d'anatexie*** **0,5pt**
 
 Accepter deux différences en tenant compte les critères suivants : l'origine du granite, la relation avec le métamorphisme, l'étendue géographique, les conditions de formation.
 
 **Question I-b**
 
-**b.** Deux différences entre la lithosphère océanique et la lithosphère continentale **0,5pt**
+***b. Deux différences entre la lithosphère océanique et la lithosphère continentale*** **0,5pt**
 
 Accepter deux différences en tenant compte des critères suivants : l'épaisseur, la densité, la composition, l'âge et la localisation.
 
 **Question II-1**
 
-(1,c) **0,5pt**
+(1,**c**) **0,5pt**
 
 **Question II-2**
 
-(2,d) **0,5pt**
+(2,**d**) **0,5pt**
 
 **Question II-3**
 
-(3,a) **0,5pt**
+(3,**a**) **0,5pt**
 
 **Question II-4**
 
-(4,b) **0,5pt**
+(4,**b**) **0,5pt**
 
 **Question III-a**
 
-a- vrai **0.25pt**
+**a- vrai** **0.25pt**
 
 **Question III-b**
 
-b- vrai **0.25pt**
+**b- vrai** **0.25pt**
 
 **Question III-c**
 
-c- faux **0.25pt**
+**c- faux** **0.25pt**
 
 **Question III-d**
 
-d- vrai. **0.25pt**
+**d- vrai**. **0.25pt**
 
 **Question IV**
 
-- Nom de la structure : Nappe de charriage ; 1- klippe ; 2- fenêtre ; 3- faille inverse (chevauchement). **0.25pt x 4**
+- **Nom de la structure :** Nappe de charriage ; **1-** klippe ; **2-** fenêtre ; **3-** faille inverse (chevauchement). **0.25pt x 4**
 
 ---
 
@@ -192,11 +195,11 @@ Le document 1 présente le nombre de mitochondries au niveau de la fibre muscula
 | **Consommation d'O₂ en (p.mol/s.mg)** | 0.18 | 0.28 |
 | **Production d'ATP** | + | +++ |
 
-**+ : Faible ; +++ : Forte**
+\+ : Faible +++ : Forte
 
 **Document 2**
 
-*Document 3 : les sites d’action de l’apéline dans la mitochondrie. En haut, la membrane avec les complexes I, II, III, IV, V, Q et Cyt c. Le complexe I : NADH+H⁺ donne NAD⁺. Le complexe II : FADH₂ donne FAD. Les électrons (e⁻) passent de I et de II à Q, puis à III, à Cyt c, à IV, où 2H⁺ + 1/2 O₂ donne H₂O. Des H⁺ traversent la membrane vers le haut en I, III et IV, puis redescendent par V, où ADP + Pi donne ATP. En bas, le cycle de Krebs : Oxaloacétate et Acetyl-CoA donnent Citrate grâce à Cs ; le cycle libère CO₂, ATP, 3NADH+3H⁺ et FADH₂, qui rejoignent la chaîne. L’apéline agit en trois sites : 1 sur Cs, 2 sur le complexe II, 3 sur le complexe V.*
+*Document 3 : les sites d’action de l’apéline dans la mitochondrie. En haut, la membrane avec les complexes I, II, III, IV, V, Q et Cyt c. Le complexe I : NADH+H⁺ donne NAD⁺. Le complexe II : FADH₂ donne FAD. Les électrons (e⁻) passent de I et de II à Q, puis à III, à Cyt c, à IV, où 2H⁺ + 1/2 O₂ donne H₂O. Des H⁺ traversent la membrane vers le haut en I, III et IV, puis redescendent par V, où ADP + Pi donne ATP. En bas, le cycle de Krebs : Oxaloacétate et Acetyl-CoA donnent Citrate grâce à Cs ; le cycle libère CO₂ et ATP ; 3NADH+3H⁺ et FADH₂ rejoignent la chaîne. L’apéline agit en trois sites : 1 sur Cs, 2 sur le complexe II, 3 sur le complexe V.*
 
 **2.** En vous basant sur les documents 2 et 3, **expliquez** l'effet de l'apéline sur la consommation de dioxygène et la production de l'ATP chez les souris âgées après l'injection par l'apéline. **(0,75 pt)**
 
@@ -229,9 +232,9 @@ L'injection de l'apéline induit une augmentation du nombre de mitochondries par
 
 **● Explication :** Injection de l'apéline provoque : **3x0.25pt**
 
-- Au niveau du cycle de Krebs : augmentation de l'activité de l'enzyme citrate synthase → activation du cycle de Krebs → augmentation de la production du pouvoir réducteur (NADH,H⁺ et FADH₂);
-- Au niveau de la chaine respiratoire : activation du complexe II → flux d'électrons → augmentation de la consommation du dioxygène.
-- Au niveau de l'ATP synthase : activation du complexe V ( ATP synthase) → retour des protons H⁺ à travers le canal → phosphorylation de l'ADP en ATP → augmentation de la production de l'ATP.
+- **Au niveau du cycle de Krebs :** augmentation de l'activité de l'enzyme citrate synthase → activation du cycle de Krebs → augmentation de la production du pouvoir réducteur (NADH,H⁺ et FADH₂);
+- **Au niveau de la chaine respiratoire :** activation du complexe II → flux d'électrons → augmentation de la consommation du dioxygène.
+- **Au niveau de l'ATP synthase :** activation du complexe V ( ATP synthase) → retour des protons H⁺ à travers le canal → phosphorylation de l'ADP en ATP → augmentation de la production de l'ATP.
 
 **Question 3**
 
@@ -265,7 +268,7 @@ Pour comprendre l'origine génétique de cette maladie et son mode de transmissi
 
 - **Donnée 1 :** La maladie de Walker-Warburg est associée à une protéine de la membrane des cellules musculaires appelée la dystroglycane, impliquée dans la fixation des filaments d'actine aux fibres de collagène situées dans le milieu extracellulaire, afin d'assurer une contraction musculaire normale. Le document 1 présente la quantité de la protéine dystroglycane active chez une personne saine et chez une personne atteinte du syndrome de Walker-Warburg. Le document 2 présente un schéma simplifié de la relation entre les fibres de collagène (milieu extracellulaire) et les filaments d'actine au niveau de la cellule musculaire chez une personne saine et chez une personne malade.
 
-*Document 1 (diagramme en barres, dystroglycane active en %) : personne saine 100 ; personne malade ≈ 72.*
+*Document 1 (diagramme en barres, Activité de la dystroglycane (%)) : personne saine 100 ; personne malade ≈ 72.*
 
 *Document 2, chez une personne saine. En haut, dans le milieu extracellulaire, les fibres de collagène. La laminine y est attachée et descend jusqu’à la dystroglycane fonctionnelle : fixation normale. La dystroglycane traverse la membrane plasmique, régulière. Dans le cytoplasme de la cellule musculaire, une chaîne la relie au filament d’actine. En bas : muscle sain (contraction normale).*
 
@@ -313,30 +316,30 @@ Chez la personne malade, l'activité de la protéine dystroglycane est faible (7
 
 **● Relation protéine – caractère : 0.5 pt**
 
-- Activité normale de la protéine dystroglycane → fixation des filaments d'actine aux fibres de collagène → contraction normale du muscle → personne saine (Caractère héréditaire).
-- Dysfonctionnement de la protéine dystroglycane → pas de fixation des filaments d'actine aux fibres de collagène → dégénérescence du muscle → Personne malade (Caractère héréditaire).
+- Activité normale de la protéine dystroglycane → fixation des filaments d'actine aux fibres de collagène → contraction normale du muscle → personne saine (***Caractère héréditaire***).
+- Dysfonctionnement de la protéine dystroglycane → pas de fixation des filaments d'actine aux fibres de collagène → dégénérescence du muscle → Personne malade (***Caractère héréditaire***).
 
 **Question 2**
 
-**▪ Chez la personne saine : 0.5pt**
+***▪ Chez la personne saine :*** **0.5pt**
 
-- ARNm : GGC CCG GGA AAU GCA AAA AAG GUG GUG
-- Séquence des acides aminés : Gly - Pro - Gly -Asn - Ala -Lys -Lys -Val -Val
+- ***ARNm :*** GGC CCG GGA AAU GCA AAA AAG GUG GUG
+- **Séquence des acides aminés :** Gly - Pro - Gly -Asn - Ala -Lys -Lys -Val -Val
 
-**▪ Chez la personne malade : 0.5pt**
+***▪ Chez la personne malade :*** **0.5pt**
 
-- ARNm : GGC CCG GGA AAU GAA AAA AGG UGG UG
-- Séquence des acides aminés : Gly - Pro - Gly -Asn -Ac.glu -Lys -Arg -Trp
+- ***ARNm :*** GGC CCG GGA AAU GAA AAA AGG UGG UG
+- **Séquence des acides aminés :** Gly - Pro - Gly -Asn -Ac.glu -Lys -Arg -Trp
 
-**▪ Origine de la maladie : 0.75pt**
+***▪ Origine de la maladie :*** **0.75pt**
 
-- Mutation par délétion du 2ème nucléotide C du triplet 5 dans le brin non transcrit (accepter aussi : délétion de G du triplet 5 au niveau du brin transcrit).
+- Mutation par délétion du 2ème nucléotide C du triplet 5 dans le brin non transcrit *(accepter aussi : délétion de G du triplet 5 au niveau du brin transcrit).*
 - Modification du cadre de lecture des codons à partir du lieu de la délétion.
 - Protéine dystroglycane modifiée dysfonctionnelle (faible activité) → apparition de la maladie.
 
-Accepter toute réponse logique et possible.
-
 **Question 3**
+
+***Accepter toute réponse logique et possible.***
 
 - Le couple (I₁ X I₂) sain a donné naissance à la fille II₃ atteinte montre que l'allèle responsable de la maladie est récessif noté (m) et l'allèle normal est dominant noté (M) **0,25pt**
 - La présence de femmes atteintes montre que l'allèle n'est pas porté par le chromosome Y **0,25pt**
@@ -564,13 +567,13 @@ Le document 4 présente un schéma montrant le mécanisme de la destruction des 
 
 **▪ Comparaison : 0,5pt**
 
-Le pourcentage de destruction de Listeria est très important dans le tube 2, il atteint 80% au bout de 2 jours et presque 95% dans 4 jours alors que le pourcentage de destruction de Listeria dans le tube 1 est très faible et ne dépasse pas les 20% après le 5ème jour.
+Le pourcentage de destruction de *Listeria* est très important dans le tube 2, il atteint 80% au bout de 2 jours et presque 95% dans 4 jours alors que le pourcentage de destruction de *Listeria* dans le tube 1 est très faible et ne dépasse pas les 20% après le 5ème jour.
 
 **▪ Déduction : 0,5pt**
 
-La destruction de Listeria nécessite la présence :
+La destruction de *Listeria* nécessite la présence :
 
-→ des interleukines sécrétées par les lymphocytes T4 spécifiques à Listeria.
+→ des interleukines sécrétées par les lymphocytes T4 spécifiques à *Listeria*.
 
 **Question 2-a**
 
@@ -593,9 +596,9 @@ Réaction immunitaire spécifique à médiation cellulaire car il y a interventi
 
 **Question 3**
 
-L'élimination des cellules infectées par la bactérie Listeria se fait selon les étapes suivantes :
+L'élimination des cellules infectées par la bactérie *Listeria* se fait selon les étapes suivantes :
 
 - Présentation du déterminant antigénique par le CMH de la cellule infectée ;
 - Libération des perforines et des granzymes par le lymphocyte T cytotoxique ;
 - Formation des pores de perforine au niveau de la membrane cytoplasmique de la cellule cible ;
-- Entrée des granzymes et mort programmée de la cellule cible (cellule infectée par Listeria).
+- Entrée des granzymes et mort programmée de la cellule cible (cellule infectée par *Listeria*).
