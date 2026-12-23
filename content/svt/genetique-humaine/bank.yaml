@@ -1543,7 +1543,13 @@ entries:
 
       **D'où vient le problème ?** De la consigne « deux chiffres après la virgule ». Elle ne convient pas à une maladie aussi rare : arrondi à deux chiffres, q vaut 1,00 et p vaut 0,00.
 
-      **Sur ta copie :** pose les formules (p² + 2pq = 1/3500, q² = 3499/3500, p = 1 − q, 2pq), écris le calcul juste, puis l'arrondi demandé. Les formules montrent que tu as compris.
+      **Sur ta copie :** pose les formules (p² + 2pq = 1/3500, q² = 3499/3500, p = 1 − q, 2pq), puis écris les valeurs avec assez de chiffres :
+
+      - q = √(3499/3500) ≈ 0,99986
+      - p = 1 − q ≈ 0,00014
+      - 2pq ≈ 0,0003
+
+      Ajoute une phrase : « À deux chiffres, on lirait q = 1,00 et p = 0,00 ; je garde donc plus de chiffres. » Le 0,99 du corrigé n'est pas un arrondi : c'est 0,99986 **coupé** après deux chiffres.
     intro: |-
       La neurofibromatose de type 1 est une maladie héréditaire. Parmi les symptômes de cette maladie : apparition de taches légèrement pigmentées au niveau de la peau avec possibilité de formation de certaines tumeurs bénignes, des neurofibromes et des malformations de squelette.
 
@@ -1585,6 +1591,8 @@ entries:
           **Ce qu'on écrit.** Compare avec « alors que ». Puis conclus : **la protéine change, donc le caractère change**. C'est cela, la relation protéine – caractère.
 
           **Le piège :** écrire que NF1 normale active RAS. Le signe + est sur la flèche du **retour** : NF1 active le passage de RAS a vers RAS **i**. Elle éteint RAS.
+
+          **Et le signe − de la figure (b) ?** Il est sur cette même flèche du retour. Il dit que le retour est **bloqué**. RAS n'est donc pas éteinte : elle reste active.
 
           **L'oubli fréquent :** la phrase de conclusion. Elle vaut la moitié des points.
       - id: "2"
@@ -1629,6 +1637,8 @@ entries:
 
           - normal : AA**A**CTGTAGGAA
           - anormal : AACTGTAGGAAC
+
+          (Le triplet 6536 change, mais CUU et UUG codent tous les deux Leu : plusieurs codons peuvent donner le même acide aminé.)
 
           Un **A** a disparu. Ensuite, tout est pareil, mais **décalé d'un cran**. C'est une **délétion**.
 
@@ -1689,11 +1699,11 @@ entries:
         corrige_officiel: |-
           **b. La probabilité pour que le couple II₁ et II₂ donnent naissance à un enfant sain est :** **0.25**
 
-          | Parents : | II₁ ♂ **x** | II₂ ♀ |
-          |---|:-:|:-:|
-          | Phénotypes : | [m] | [M] |
-          | Génotypes : | m//m | M//m |
-          | Gamètes : | 1 m/ | ½ M/ ; ½ m/ |
+          [m] ♂II₁ x II₂ ♀ [M]
+
+          m//m x M//m
+
+          1 m/ ; ½ M/ ; ½ m/
 
           **0.25**
 

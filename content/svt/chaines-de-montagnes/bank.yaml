@@ -649,7 +649,7 @@ entries:
         corrige_officiel: |-
           (3, d) — **0.5**
         reasoning: |-
-          Une ophiolite est un morceau de **lithosphère océanique** resté sur un continent. De bas en haut, on y trouve toujours les mêmes roches :
+          Une ophiolite est un morceau de **lithosphère océanique** resté sur un continent. De bas en haut, une ophiolite complète montre :
 
           **péridotite → gabbro → filons doléritiques → basalte**
 
@@ -681,7 +681,6 @@ entries:
           **Le piège :** penser que tout est chaud dans une zone de subduction, à cause des volcans. La plaque plongeante, elle, reste froide longtemps.
       - id: III-a
         points: 0.25
-        revoir: svt/theorie-tectonique-plaques
         stem: |-
           **III. Recopiez,** sur votre feuille de rédaction, la lettre qui correspond à chaque suggestion, et **écrivez** devant chacune d'elles « **vrai** » ou « **faux** » : **(1 pt)**
 

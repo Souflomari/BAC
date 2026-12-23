@@ -2838,7 +2838,7 @@ entries:
           | Phosphocréatine | 22 | environ 10,5 | 4 |
           | Acide lactique | 1,5 | 2 | 8 |
 
-          **Ce qu'on en déduit.** Le muscle dépense beaucoup d'ATP pendant la course. Pourtant, l'ATP baisse très peu. C'est donc qu'il est **refait** au fur et à mesure. Avec quoi ?
+          **Ce qu'on en déduit.** Le muscle dépense beaucoup d'ATP pendant la course. Pourtant, l'ATP baisse beaucoup moins que la phosphocréatine. C'est donc qu'il est **refait** au fur et à mesure. Avec quoi ?
 
           - La **phosphocréatine** s'effondre : elle sert à refaire l'ATP, tout de suite.
           - L'**acide lactique** monte : la **fermentation lactique** fonctionne, et elle aussi produit de l'ATP.
@@ -2930,12 +2930,12 @@ entries:
           **En bas, dans la fibre : pendant l'effort.**
 
           1. ATP → ADP + **Pi** : l'énergie sert à la contraction. Voilà pourquoi **Pi monte**.
-          2. **PCr** + ADP → Cr + ATP : la phosphocréatine donne son phosphate. Voilà pourquoi **PCr baisse** et pourquoi l'**ATP reste stable**.
+          2. **PCr** + ADP → Cr + ATP : la phosphocréatine donne **son** phosphate (il ne vient pas du Pi). Voilà pourquoi **PCr baisse** et pourquoi l'**ATP reste stable**.
 
           **En haut, dans la mitochondrie : pendant la récupération.**
 
-          3. Avec le dioxygène, la **respiration** produit beaucoup d'ATP.
-          4. ATP + Cr → ADP + **PCr** : la phosphocréatine est refaite. Voilà pourquoi **PCr remonte**.
+          3. Avec le dioxygène, la **respiration** produit beaucoup d'ATP, à partir d'ADP et de **Pi**. Voilà pourquoi **Pi redescend**.
+          4. Au niveau de la **membrane** de la mitochondrie, ATP + Cr → ADP + **PCr** : la phosphocréatine est refaite. Voilà pourquoi **PCr remonte**.
 
           **La vérification.** Reviens à ton hypothèse de la question 2 et écris-le clairement : « L'hypothèse est **confirmée** : c'est l'ATP de la respiration qui permet de refaire la phosphocréatine. »
 

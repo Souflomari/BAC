@@ -759,11 +759,11 @@ entries:
           |---|---|---|
           | **0 à 12 semaines** | monte à un pic (entre 10⁶ et 10⁷, 6ème semaine), puis redescend | tombent d'environ 940 à 500, puis remontent un peu |
           | **Jusqu'à 7 ou 8 ans** | reste basse, entre 10³ et 10⁴ | baissent lentement, jusqu'à 200 environ |
-          | **Après 8 ans** | remonte au-dessus de 10⁷ | presque plus : moins de 50 |
+          | **Après 8 ans** | remonte au-dessus de 10⁷ | chutent d'environ 200 à moins de 50 (après 10 ans) |
 
           Le corrigé dit que les T4 baissent « progressivement ». La petite remontée du début se voit sur la courbe : tu peux la signaler.
 
-          **Ce qu'on en déduit.** Le VIH détruit les T4. Or les T4 **coordonnent** la réponse immunitaire. Sans eux, l'organisme ne se défend plus : les maladies **opportunistes** s'installent.
+          **Ce qu'on en déduit.** Le VIH détruit les T4. Or les T4 **coordonnent** la réponse immunitaire. Sans eux, l'organisme se défend très mal : les maladies **opportunistes** s'installent.
 
           **Le piège :** écrire que le VIH ne fait rien pendant la phase de latence. La charge virale est basse, mais les T4 baissent toujours.
 
@@ -794,13 +794,13 @@ entries:
           | | Vaccinés | Non vaccinés |
           |---|---|---|
           | **Quand** la montée commence | après **1** semaine | après **2** semaines |
-          | **Combien**, au plus haut | environ **6,6** | environ **2** |
+          | **Combien**, au plus haut des 3 premières semaines | environ **6,6** | environ **1,6** |
 
-          Chez les vaccinés, la réponse est plus **rapide** et plus **forte**. (Le corrigé arrondit à 7.)
+          Chez les vaccinés, la réponse est plus **rapide** et plus **forte**. (Le corrigé écrit 7 et 2 : il arrondit 6,6, et pour les non vaccinés il prend le point de la 4ème semaine.)
 
           **Ce qu'on en déduit.** Une réponse plus rapide et plus forte, c'est la marque d'une réponse **secondaire**. L'organisme « connaît » déjà l'antigène, grâce au vaccin : il a gardé des lymphocytes **mémoire**. La caractéristique est la **mémoire immunitaire**.
 
-          **Le piège :** écrire que le vaccin contient des lymphocytes T8. Il contient un antigène inoffensif. C'est l'organisme qui fabrique les T8.
+          **Le piège :** écrire que le vaccin contient des lymphocytes T8. Il contient l'antigène du virus, sous une forme qui ne donne pas la maladie. C'est l'organisme qui fabrique les T8.
 
           **L'oubli fréquent :** la question s'arrête aux **trois premières semaines**. Ne décris pas toute la courbe.
       - id: "3"
@@ -864,9 +864,9 @@ entries:
 
           **Relie ensuite les trois documents**, sans sauter de maillon :
 
-          1. Le vaccin crée une mémoire : après l'infection, il y a plus de T8, donc plus de **Tc** (document 2).
+          1. Le vaccin crée une mémoire : après l'infection, il y a plus de T8 (document 2). Les T8 activés deviennent des **Tc**, les lymphocytes T cytotoxiques : il y a donc plus de Tc.
           2. Les Tc détruisent les **T4 infectés**, par les deux voies (document 4).
-          3. Le virus se multiplie **dans** les T4. Moins de T4 infectés, c'est moins de virus : la **charge virale baisse** (document 3).
+          3. Le virus se multiplie **dans** les T4. Moins de T4 infectés, c'est moins de virus : la **charge virale reste basse**, bien plus basse que chez les non vaccinés (document 3). Le corrigé dit « diminution de la charge virale ».
           4. L'organisme continue à fabriquer des T4 **sains**. Les défenses tiennent, et les maladies opportunistes sont évitées.
 
           **Le piège :** « les Tc détruisent des T4, donc le vaccin affaiblit l'organisme ». Seuls les T4 **infectés** sont tués. Le N.B. est là pour te le rappeler.

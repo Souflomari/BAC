@@ -25,6 +25,7 @@
 > - Le tableau de deux colonnes du II et la liste du III de la partie I sont servis proposition par proposition.
 > - Exercice 2 : le N.B. des deux chiffres, imprimé après la question 4.b, est donné avec la question 4.a. Exercice 3 : les symboles, imprimés
 >   après la question 3.b, sont donnés avec la question 1. « Le document ci-contre » désigne la planche des trois fleurs.
+> - Le « c » de LTc, imprimé en indice à la fin du corrigé, est écrit sur la ligne.
 > - Les quelques mots imprimés en rouge dans l'exercice 4 (« des mécanismes de la réponse immunitaire ») sont rendus sans couleur.
 > - Dans le corrigé, la fin des lignes de points est omise, et la note de la colonne de droite est mise en gras à la fin de l'élément. Deux
 >   notes y sont imprimées « 025 » (exercice 2, question 2 ; exercice 4, question 3) : c'est 0.25, le total de la question le confirme.
@@ -34,10 +35,12 @@
 > virgule » en est la cause. Le corrigé est transcrit tel quel ; la correction est dans `note_maison` et `reasoning`.
 >
 > **Des lectures larges dans le corrigé.** Exercice 4, question 1 : le nombre de LT4 « a diminué progressivement » ; la courbe remonte un peu
-> entre la 7ème et la 12ème semaine. Question 2 : « pic à 7 » ; le point est à ≈ 6,6. Exercice 1, question 1 : ATP « à 5 mmol/L » à la fin de
+> entre la 7ème et la 12ème semaine. Question 2 : « pic à 7 au lieu de 2 » ; les points sont à ≈ 6,6 et,
+> à la 3ème semaine, à ≈ 1,6 (≈ 1,95 à la 4ème). Question 4 : « diminution de la charge virale » ; sur le document 3 elle reste basse, elle ne baisse pas. Exercice 1, question 1 : ATP « à 5 mmol/L » à la fin de
 > l'échauffement ; la courbe est à ≈ 5,4. Dit dans `reasoning`.
 
-Statut: transcrit, à relire par un second lecteur.
+Statut: vérifié — second lecteur, 2026-12-23 : les deux PDF relus par un lecteur neuf, couche texte comparée par programme, les 14 figures
+comparées au scan une à une, calculs refaits.
 
 ---
 
@@ -384,11 +387,11 @@ a- **L'allèle responsable de la maladie est dominant.**
 
 **b. La probabilité pour que le couple II₁ et II₂ donnent naissance à un enfant sain est :** **0.25**
 
-| Parents : | II₁ ♂ **x** | II₂ ♀ |
-|---|:-:|:-:|
-| Phénotypes : | [m] | [M] |
-| Génotypes : | m//m | M//m |
-| Gamètes : | 1 m/ | ½ M/ ; ½ m/ |
+[m] ♂II₁ x II₂ ♀ [M]
+
+m//m x M//m
+
+1 m/ ; ½ M/ ; ½ m/
 
 **0.25**
 
