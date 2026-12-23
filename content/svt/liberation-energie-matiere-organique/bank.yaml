@@ -910,7 +910,7 @@ entries:
 
   # 2020 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2020-normale-filiere-svt.md.
   - id: bk-2020-n-x1
-    title: "Calcium et ATP dans la contraction du muscle"
+    title: "La contraction du muscle squelettique"
     source:
       year: 2020
       session: normale
@@ -1105,7 +1105,7 @@ entries:
           - **sur quoi** : l'information génétique d'une cellule ou d'un organisme, qu'on modifie ;
           - **pour quoi faire** : lui faire exprimer un **nouveau caractère**.
 
-          En pratique, on prend un gène dans un être vivant et on le place dans un autre.
+          Le plus souvent, on prend un gène dans un être vivant et on le place dans un autre.
 
           **L'oubli fréquent :** le but. « Modifier l'ADN » ne suffit pas : une mutation le fait aussi, toute seule. Ici, on le fait exprès, pour obtenir un caractère choisi.
       - id: I-b
@@ -1138,11 +1138,11 @@ entries:
 
           **b.** l'interphase;
 
-          **c.** la métaphase;
+          **c**. la métaphase;
 
-          **d.** la télophase.
+          **d**. la télophase.
         corrige_officiel: |-
-          **(1,b)** — **0.5**
+          (1,b) — **0.5**
         reasoning: |-
           Un **œil de réplication**, c'est un endroit où la molécule d'ADN s'ouvre pour être copiée. La question devient : quand l'ADN est-il copié ?
 
@@ -1163,7 +1163,7 @@ entries:
 
           **d**. deux cellules haploïdes à partir d'une cellule mère diploïde.
         corrige_officiel: |-
-          **(2,c)** — **0.5**
+          (2,c) — **0.5**
         reasoning: |-
           Pose-toi deux questions.
 
@@ -1187,7 +1187,7 @@ entries:
 
           **d**. le chromosome 21 en un seul exemplaire.
         corrige_officiel: |-
-          **(3,b)** — **0.5**
+          (3,b) — **0.5**
         reasoning: |-
           Le syndrome de Down porte un autre nom, qui donne la réponse : **trisomie 21**.
 
@@ -1209,7 +1209,7 @@ entries:
 
           **d**. 2 n +1 = 22AA + XYY.
         corrige_officiel: |-
-          **(4,c)** — **0.5**
+          (4,c) — **0.5**
         reasoning: |-
           Le syndrome de Klinefelter touche un homme qui a un **X de trop**. Un homme est XY ; avec un X de plus, il est **XXY**.
 
@@ -1230,7 +1230,7 @@ entries:
 
           **a.** L'anomalie chromosomique est une modification du nombre ou de la structure des chromosomes.
         corrige_officiel: |-
-          **(a : Vrai)** — **0.25**
+          (a : Vrai) — **0.25**
         reasoning: |-
           C'est la définition même : **Vrai**. Garde un exemple de chaque sorte :
 
@@ -1242,7 +1242,7 @@ entries:
         stem: |-
           **b.** La translocation réciproque est le transfert d'un fragment de chromosome sur un autre chromosome.
         corrige_officiel: |-
-          **(b : Faux)** — **0.25**
+          (b : Faux) — **0.25**
         reasoning: |-
           Le mot à surveiller est **réciproque**. Il veut dire « dans les deux sens ».
 
@@ -1255,9 +1255,9 @@ entries:
         stem: |-
           **c.** La translocation chromosomique équilibrée modifie le nombre des chromosomes chez l'individu porteur de cette anomalie.
         corrige_officiel: |-
-          **(c : Faux)** — **0.25**
+          (c : Faux) — **0.25**
         reasoning: |-
-          La translocation est une anomalie de **structure** : des morceaux changent de place. « Équilibrée » veut dire que rien ne manque et que rien n'est en trop.
+          La translocation est une anomalie de **structure** : des morceaux changent de place. « Équilibrée » veut dire qu'aucun gène important ne manque, et qu'aucun n'est en trop.
 
           Deux chromosomes échangent des morceaux : on en avait 46, on en a toujours 46. Le corrigé attend **Faux**.
 
@@ -1268,7 +1268,7 @@ entries:
         stem: |-
           **d.** Les maladies héréditaires récessives liées au chromosome sexuel X affectent les femelles plus que les mâles.
         corrige_officiel: |-
-          **(d : Faux)** — **0.25**
+          (d : Faux) — **0.25**
         reasoning: |-
           C'est l'inverse : **Faux**. Compte les X.
 

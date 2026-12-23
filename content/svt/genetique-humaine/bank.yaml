@@ -568,7 +568,7 @@ entries:
         2020 session normale, filière SVT, code NS 32F, pages 3, 4 et 5 sur 6
         (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-normale-sujet.pdf) ;
         corrigé NR 32F, pages 2 et 3 sur 4 (même adresse, « corrige »). Barème : 0,75 + 1,5 + 1,25 + 1 + 1,25 + 0,75 = 6,5.
-        Coquilles gardées : dans le corrigé, « acide aminée », « Ac.asp ». Le corrigé se trompe à la question 4
+        Coquilles gardées : dans le corrigé, « acide aminée ». Le corrigé se trompe à la question 4
         (q pris égal à q²) : voir la note.
     note_maison: |-
       **Le corrigé officiel se trompe à la question 4.** Il trouve q² = 0.9998, ce qui est juste. Puis il écrit q = 0.9998 : il a oublié la **racine carrée**.
@@ -701,7 +701,9 @@ entries:
 
           **L'oubli fréquent :** cette dernière phrase. Elle vaut 0,25 point.
 
-          **Le piège :** écrire « il y a des malades à chaque génération, donc c'est dominant ». C'est un indice, pas une preuve. La preuve, c'est III₁.
+          **Le piège :** écrire « il y a des malades à chaque génération, donc c'est dominant ». C'est un indice, pas une preuve.
+
+          Le corrigé accepte une autre phrase, qui lui ressemble mais dit autre chose : « toute personne atteinte a un **parent** atteint ». L'argument de III₁ reste le plus sûr.
       - id: 3-b
         stem: |-
           **b. Déterminer** la probabilité pour que le couple II₈ et II₉ donne naissance à un enfant sain. **Justifier votre réponse** en utilisant l'échiquier de croisement. **(1pt)**
@@ -710,7 +712,7 @@ entries:
         corrige_officiel: |-
           **b. La probabilité pour que le couple II₈ et II₉ donne naissance à un enfant sain :**
 
-          | Parents : **0.25x2** | II₈ ♂ | II₉ ♀ |
+          | Parents : **0.25x2** | II₈ ♂ **x** | II₉ ♀ |
           |---|:-:|:-:|
           | Phénotypes : | [r] | [R] |
           | Génotypes : | r//r | R//r |
@@ -718,10 +720,10 @@ entries:
 
           Echiquier de croisement : **0.25**
 
-          | Gamètes ♀ \ Gamètes ♂ | r/ 1 |
+          | Gamètes ♀ \ Gamètes ♂ | $\underline{r}$ 1 |
           |:-:|:-:|
-          | R/ 1/2 | (R//r) [R] 1/2 |
-          | r/ 1/2 | (r//r) [r] 1/2 |
+          | $\underline{R}$ 1/2 | (R//r) [R] 1/2 |
+          | $\underline{r}$ 1/2 | (r//r) [r] 1/2 |
 
           La probabilité de donner naissance à un enfant sain par le couple II₈ et II₉ est de 1/2 **0.25**
         reasoning: |-

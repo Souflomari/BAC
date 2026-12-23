@@ -30,7 +30,8 @@
 > **Une réponse discutable** (Partie I, III.c) : « Faux » vaut pour la translocation réciproque équilibrée ; une translocation robertsonienne
 > équilibrée donne 45 chromosomes. Dit dans `note_maison`.
 
-Statut: transcrit ; second lecteur à venir.
+Statut: vérifié — second lecteur, 2026-12-23 : les deux PDF relus par un lecteur neuf, couche texte comparée par programme puis pages
+rendues en images ; énoncé, corrigé, points, coquilles et figures comparés un à un, réponses et calculs refaits. Constats corrigés.
 
 ---
 
@@ -55,9 +56,9 @@ Source: https://www.alloschool.com/assets/documents/course-398/examen-national-s
 
 **b.** l'interphase;
 
-**c.** la métaphase;
+**c**. la métaphase;
 
-**d.** la télophase.
+**d**. la télophase.
 
 **2. La méiose donne :**
 
@@ -127,35 +128,35 @@ L'ensemble des techniques qui permettent la modification génétique d'une cellu
 
 **Question II-1**
 
-**(1,b)** — **0.5**
+(1,b) — **0.5**
 
 **Question II-2**
 
-**(2,c)** — **0.5**
+(2,c) — **0.5**
 
 **Question II-3**
 
-**(3,b)** — **0.5**
+(3,b) — **0.5**
 
 **Question II-4**
 
-**(4,c)** — **0.5**
+(4,c) — **0.5**
 
 **Question III-a**
 
-**(a : Vrai)** — **0.25**
+(a : Vrai) — **0.25**
 
 **Question III-b**
 
-**(b : Faux)** — **0.25**
+(b : Faux) — **0.25**
 
 **Question III-c**
 
-**(c : Faux)** — **0.25**
+(c : Faux) — **0.25**
 
 **Question III-d**
 
-**(d : Faux)** — **0.25**
+(d : Faux) — **0.25**
 
 **Question IV**
 
@@ -366,7 +367,7 @@ Une mutation par substitution du premier nucléotide **G** par **A** au niveau d
 
 **b. La probabilité pour que le couple II₈ et II₉ donne naissance à un enfant sain :**
 
-| Parents : **0.25x2** | II₈ ♂ | II₉ ♀ |
+| Parents : **0.25x2** | II₈ ♂ **x** | II₉ ♀ |
 |---|:-:|:-:|
 | Phénotypes : | [r] | [R] |
 | Génotypes : | r//r | R//r |
@@ -374,10 +375,10 @@ Une mutation par substitution du premier nucléotide **G** par **A** au niveau d
 
 Echiquier de croisement : **0.25**
 
-| Gamètes ♀ \ Gamètes ♂ | r/ 1 |
+| Gamètes ♀ \ Gamètes ♂ | $\underline{r}$ 1 |
 |:-:|:-:|
-| R/ 1/2 | (R//r) [R] 1/2 |
-| r/ 1/2 | (r//r) [r] 1/2 |
+| $\underline{R}$ 1/2 | (R//r) [R] 1/2 |
+| $\underline{r}$ 1/2 | (r//r) [r] 1/2 |
 
 La probabilité de donner naissance à un enfant sain par le couple II₈ et II₉ est de 1/2 **0.25**
 
@@ -461,7 +462,7 @@ Le génotype des moutons double récessifs : $\dfrac{d\ \ s}{\overline{\,d\ \ s\
 
 **Interprétation des résultats du croisement-test :** **0.25x2**
 
-| Phénotypes : | ♀ [D,S] | [d, s] ♂ |
+| Phénotypes : | ♀ [D,S] × | [d, s] ♂ |
 |---|:-:|:-:|
 | Génotypes : | $\dfrac{D\ \ S}{\overline{\,d\ \ s\,}}$ | $\dfrac{d\ \ s}{\overline{\,d\ \ s\,}}$ |
 | Gamètes : | 45% $\underline{D\ \ S}$ ; 38% $\underline{d\ \ s}$ ; 9% $\underline{D\ \ s}$ ; 8% $\underline{d\ \ S}$ | 100% $\underline{d\ \ s}$ |
@@ -478,7 +479,7 @@ Echiquier de croisement : **0.5**
 
 Le pourcentage des recombinés est de 17% donc la distance entre les deux gènes est 17cMg **0.25**
 
-Echelle : 1cm → 2 cMg **(Accepter toute échelle convenable).**
+Echelle : 1cm → 2 cMg (**Accepter toute échelle convenable).**
 
 *(Schéma : un segment ; « (D ; d) » à gauche, « (S ; s) » à droite, une accolade « 17cMg » au-dessus.)*
 

@@ -568,7 +568,7 @@ entries:
         corrige_officiel: |-
           **Interprétation des résultats du croisement-test :** **0.25x2**
 
-          | Phénotypes : | ♀ [D,S] | [d, s] ♂ |
+          | Phénotypes : | ♀ [D,S] × | [d, s] ♂ |
           |---|:-:|:-:|
           | Génotypes : | $\dfrac{D\ \ S}{\overline{\,d\ \ s\,}}$ | $\dfrac{d\ \ s}{\overline{\,d\ \ s\,}}$ |
           | Gamètes : | 45% $\underline{D\ \ S}$ ; 38% $\underline{d\ \ s}$ ; 9% $\underline{D\ \ s}$ ; 8% $\underline{d\ \ S}$ | 100% $\underline{d\ \ s}$ |
@@ -604,7 +604,7 @@ entries:
 
           Le pourcentage des recombinés est de 17% donc la distance entre les deux gènes est 17cMg **0.25**
 
-          Echelle : 1cm → 2 cMg **(Accepter toute échelle convenable).**
+          Echelle : 1cm → 2 cMg (**Accepter toute échelle convenable).**
 
           [[figure:2020-n-x3-corrige-carte]]
 
