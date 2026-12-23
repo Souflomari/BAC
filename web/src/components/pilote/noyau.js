@@ -138,17 +138,20 @@ function degonfler(){
   // qui redescend en premier : le plus léger, puis le plus petit à l'origine, puis le plus long
   const cle=t=>(parseFloat(getComputedStyle(t).fontWeight)>=600?1e6:0)+(t.__fs0||t.__fsu||0)*1e3-t.textContent.length;
   const reste=t=>t.__mien!=null&&t.__fsu>t.__fs0+.05;
-  for(let tour=0;tour<14;tour++){
+  // la place d'origine dit qui est au-dessus de qui : une ligne poussée loin sur la suivante reste la ligne du dessus
+  const mil0=T.map(t=>{const b=boite(t);return (b.top+b.bottom)/2;});
+  for(let tour=0;tour<20;tour++){
     const R=T.map(boite),vic=new Set(),pousse=new Map();
     for(let i=0;i<T.length;i++){const a=R[i];if(a.width<1)continue;
       for(let j=i+1;j<T.length;j++){const c=R[j];if(c.width<1)continue;
         const w=Math.min(a.right,c.right)-Math.max(a.left,c.left),h=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);
         // sur la même ligne, deux étiquettes longues qui se mordent d'une lettre ne partagent que 5 % de leur surface :
         // elles se lisent collées quand même
-        const ligne=h>.6*Math.min(a.height,c.height);
+        const ligne=h>.6*Math.min(a.height,c.height),dessus=mil0[i]<=mil0[j];
         if(!(ligne?w>0:w>1&&h>2&&w*h/Math.min(a.width*a.height,c.width*c.height)>.12))continue;
         if(T[i].__mien==null&&T[j].__mien==null)continue;
-        const [haut,bas]=a.top<=c.top?[T[i],T[j]]:[T[j],T[i]],pile=h<.6*Math.min(a.height,c.height),du=(h+1)/k;
+        const [haut,bas]=dessus?[T[i],T[j]]:[T[j],T[i]],pile=Math.abs(mil0[i]-mil0[j])>.4*Math.min(a.height,c.height);
+        const du=((dessus?a.bottom-c.top:c.bottom-a.top)+1)/k;
         if(pile&&!bas.getAttribute('transform')&&(bas.__push||0)+du<=POUSSEE_MAX+(haut.__push||0)){pousse.set(bas,Math.max(pousse.get(bas)||0,du));continue;}
         const dues=[T[i],T[j]].filter(reste).sort((x,y)=>cle(x)-cle(y));if(dues.length)vic.add(dues[0]);
         // deux jumelles (même taille d'origine, même graisse : deux têtes de colonne) descendent ensemble
