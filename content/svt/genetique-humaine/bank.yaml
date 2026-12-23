@@ -3625,7 +3625,7 @@ entries:
         corrige_officiel: |-
           (4,c) — **0.5**
         reasoning: |-
-          Découpe le mot : **poly** veut dire « plusieurs », **some** vient de « ribosome ». Un polysome, c'est donc **plusieurs ribosomes**.
+          Découpe le mot : **poly** veut dire « plusieurs », et **some** doit te faire penser à « ribosome ». Un polysome, c'est donc **plusieurs ribosomes**.
 
           Que lisent les ribosomes ? L'**ARNm**, pendant la traduction. Réponse **c**.
 
@@ -3729,7 +3729,8 @@ entries:
       note: >-
         2021 session normale, filière SVT, code NS 32F, pages 4, 5 et 6 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf) ;
         corrigé NR 32F, pages 2, 3 et 4 sur 5 (même adresse, « corrige »). Scans sans texte, lus à l'œil. Barème : 0,75 + 1,5 + 1 + 1 +
-        0,75 + 1 + 0,5 = 6,5. Le tableau du document 1 est servi ligne par ligne, ses trois colonnes l'une sous l'autre. Le NB des
+        0,75 + 1 + 0,5 = 6,5. Le tableau du document 1 est servi ligne par ligne, ses trois colonnes l'une sous l'autre.
+        Tournure gardée dans le corrigé : « une mutation correcte tel que ». Le NB des
         quatre chiffres, imprimé après la question 5.b, est servi avec la question 5.a, où il sert d'abord.
     note_maison: |-
       **Question 5 : les arrondis.** Le corrigé coupe les nombres au lieu de les arrondir. Voici le calcul fait avec la fraction exacte, q = 1/60, arrondi seulement à la fin :
@@ -3831,7 +3832,7 @@ entries:
 
           **4. L'effet.** 4 n'est pas un multiple de 3 : la lecture est **décalée**. Dès le codon 4, les acides aminés changent, puis un **STOP** arrive trop tôt. La protéine est anormale et trop courte. L'enzyme ne fonctionne pas : c'est la maladie.
 
-          **Pourquoi le corrigé accepte-t-il plusieurs places ?** Le motif se répète dans l'ADN. Ajouter TCTA, TATC ou CTAT à ces endroits donne exactement la même séquence. Une seule réponse suffit.
+          **Pourquoi le corrigé accepte-t-il plusieurs places ?** Le motif se répète dans l'ADN. Ajouter TCTA, TATC ou CTAT à ces endroits donne exactement la même séquence. Ajouter ATCT entre 1274 et 1275 aussi : le corrigé ne l'écrit pas, mais c'est juste. Une seule réponse suffit.
 
           **Le piège :** chercher le brin complémentaire. Ce serait juste avec le brin **transcrit**. Ici, on te donne l'autre.
       - id: "3"

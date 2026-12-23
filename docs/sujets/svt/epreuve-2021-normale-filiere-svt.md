@@ -19,7 +19,7 @@
 > **Ordre de service.** Les questions sont transcrites dans l'ordre où l'épreuve les sert. Partie I, IV : les deux tableaux (groupe 1, groupe 2) sont réunis en
 > un seul. Exercice 1 : les légendes de t₁, t₂ et le NB, imprimés dans le cadre du document 1, suivent ses deux figures. Exercice 2 : le document 1, un tableau
 > de deux lignes et trois colonnes, est servi en deux figures, une par ligne. Consignes déplacées : le NB des quatre chiffres (imprimé après 5.b) avec 5.a ; les
-> symboles R, r, B, b (imprimés après 3.b) avec 3.a. L'échiquier du corrigé de l'exercice 3 (quatre colonnes) est servi debout, mêmes cases.
+> symboles R, r, B, b (imprimés après 3.b) avec la question 1. L'échiquier du corrigé de l'exercice 3 (quatre colonnes) est servi debout, mêmes cases.
 >
 > **Lectures incertaines ou choix de lecture.**
 > - Document 3 de l'exercice 1 : les indices de T₁, T₂ et T₆ sont à demi cachés sous un trait ; document 4, figure b : l'indice du cinquième transporteur est
@@ -34,9 +34,10 @@
 > - exercice 2, question 5 : valeurs coupées au lieu d'être arrondies (q = 0,0167 ; p = 0,9833 ; 2pq = 0,0328) ; l'autre méthode acceptée coupe avant la
 >   racine et s'éloigne de 15 % (2pq = 0.0278).
 >
-> **Vérifié par le calcul** : les quatre additions acceptées à la question 2 de l'exercice 2 redonnent chacune l'allèle anormal, lettre pour lettre.
+> **Vérifié par le calcul** : les quatre additions acceptées à la question 2 de l'exercice 2 redonnent chacune l'allèle anormal, lettre pour lettre ;
+> une cinquième, absente du corrigé, aussi (ATCT entre 1274 et 1275).
 
-Statut: transcrit — premier lecteur, 2026-12-23.
+Statut: vérifié — second lecteur, 2026-12-23.
 
 ---
 
@@ -466,6 +467,11 @@ Dans le cadre de l'étude de la transmission de deux caractères héréditaires 
 
 **1.** Que peut-on **déduire** des résultats des deux croisements 1 et 2 ? **(1pt)**
 
+**Utiliser les symboles suivants :**
+
+- R et r pour les allèles responsables de la couleur du pelage.
+- B et b pour les allèles responsables de l'aspect du pelage.
+
 **Croisement 3:** Le croisement d'un chien à pelage noir et d'aspect uni avec une chienne à pelage roux et d'aspect tacheté a donné les résultats suivants :
 
 - 25 % chiots à pelage noir et d'aspect uni ;
@@ -483,11 +489,6 @@ Dans le cadre de l'étude de la transmission de deux caractères héréditaires 
 - 1 chiot à pelage roux et d'aspect tacheté.
 
 **3. a. Déterminer** le génotype de chacun des parents du 4ème croisement. **Justifier** votre réponse **(0.5 pt)**
-
-**Utiliser les symboles suivants :**
-
-- R et r pour les allèles responsables de la couleur du pelage.
-- B et b pour les allèles responsables de l'aspect du pelage.
 
 **b. Interpréter** les résultats du 4ème croisement en vous aidant de l'échiquier de croisement. **(1 pt)**
 
@@ -525,7 +526,8 @@ Dans le cadre de l'étude de la transmission de deux caractères héréditaires 
 | Phénotypes : | [R, B] **×** | [r, B] |
 |---|:-:|:-:|
 | Génotypes : | R //r B//b | r//r B//b |
-| Gamètes : **0.25** | ¼ R/B/ ; ¼ r/b/ ¼R/b/ ; ¼ r/B/ | ½ r/B/ ; ½ r /b/ |
+| Gamètes : **0.25** | ¼ R/B/ ; ¼ r/b/ | ½ r/B/ ; ½ r /b/ |
+| | ¼R/b/ ; ¼ r/B/ | |
 
 Echiquier de croisement : **0.25**
 

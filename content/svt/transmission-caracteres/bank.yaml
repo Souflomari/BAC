@@ -4219,8 +4219,7 @@ entries:
         2021 session normale, filière SVT, code NS 32F, page 6 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf) ;
         corrigé NR 32F, pages 4 et 5 sur 5 (même adresse, « corrige »). Scans sans texte, lus à l'œil. Barème : 1 + 0,5 + 0,5 + 1 = 3.
         Les dessins de chiens des croisements 1 et 2 sont remplacés par un schéma. L'échiquier du corrigé, imprimé en quatre colonnes,
-        est servi debout, mêmes cases. Les symboles, imprimés après la question 3.b, sont servis avec la question 3.a, où ils servent
-        d'abord. Tournure gardée dans le corrigé : « pelage noire et uni ».
+        est servi debout, mêmes cases. Les symboles, imprimés après la question 3.b, sont servis avec la question 1, où ils servent d'abord. Tournure gardée dans le corrigé : « pelage noire et uni ».
     intro: |-
       Dans le cadre de l'étude de la transmission de deux caractères héréditaires chez le chien Cocker : la couleur (Noir ou roux) et l'aspect (Uni ou tacheté) du pelage, on propose les croisements suivants :
 
@@ -4232,6 +4231,11 @@ entries:
         revoir: pilote/transmission
         stem: |-
           **1.** Que peut-on **déduire** des résultats des deux croisements 1 et 2 ? **(1pt)**
+
+          **Utiliser les symboles suivants :**
+
+          - R et r pour les allèles responsables de la couleur du pelage.
+          - B et b pour les allèles responsables de l'aspect du pelage.
         corrige_officiel: |-
           **D'après le premier et le deuxième croisement on peut déduire que :**
 
@@ -4247,7 +4251,7 @@ entries:
           1. Les chiots sont tous pareils : d'après la 1ère loi de Mendel, les parents sont de **race pure**.
           2. Croisement 1 : la couleur noire apparaît, le roux a disparu. L'allèle de la couleur noire, **R**, est **dominant** ; **r** est récessif.
           3. Croisement 2 : l'aspect uni apparaît, le tacheté a disparu. L'allèle de l'aspect uni, **B**, est **dominant** ; **b** est récessif.
-          4. Le croisement réciproque donne la même chose : les gènes ne sont pas sur les chromosomes sexuels. Ils sont sur des **autosomes**.
+          4. Le croisement réciproque donne la même chose : les gènes ne sont pas sur les chromosomes sexuels. Ils sont sur des **autosomes**. (C'est la leçon sur l'hérédité liée au sexe qui l'explique.)
 
           **L'oubli fréquent :** le point 4. Le NB est là pour lui.
 
@@ -4286,11 +4290,6 @@ entries:
           - 1 chiot à pelage roux et d'aspect tacheté.
 
           **3. a. Déterminer** le génotype de chacun des parents du 4ème croisement. **Justifier** votre réponse **(0.5 pt)**
-
-          **Utiliser les symboles suivants :**
-
-          - R et r pour les allèles responsables de la couleur du pelage.
-          - B et b pour les allèles responsables de l'aspect du pelage.
         corrige_officiel: |-
           **a. Génotype des parents :**
 
@@ -4329,7 +4328,8 @@ entries:
           | Phénotypes : | [R, B] **×** | [r, B] |
           |---|:-:|:-:|
           | Génotypes : | R //r B//b | r//r B//b |
-          | Gamètes : **0.25** | ¼ R/B/ ; ¼ r/b/ ¼R/b/ ; ¼ r/B/ | ½ r/B/ ; ½ r /b/ |
+          | Gamètes : **0.25** | ¼ R/B/ ; ¼ r/b/ | ½ r/B/ ; ½ r /b/ |
+          | | ¼R/b/ ; ¼ r/B/ | |
 
           Echiquier de croisement : **0.25**
 
