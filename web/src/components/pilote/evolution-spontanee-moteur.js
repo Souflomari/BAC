@@ -13,6 +13,7 @@
  * Aucun nombre affiché n’est écrit à la main ici : tout provient de `evolution-spontanee-outils.js`.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./evolution-spontanee-autrement";
 import {
   fr, ent, sciH, sciF, TN, TS, outilsEs, VERIF_DEFAUTS,
   PKA, K, K_SUJET, MEL, CRANS, melCran, ENIGME, ROUTE, SECOND, CRITERE, AJOUT, RAPPEL, TRANSFERT, DOUBLE,
@@ -724,7 +725,7 @@ export function monterPilote(root) {
     root.addEventListener("click", surSaut);
 
     return {
-      BEATS, STEPS, CTL, mots,
+      BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
       reset() { S.esSous = false; S.esSur = false; S.esCran = 3; },
       plain: (s) => s.replace(/ ?%/g, " pour cent").replace(/⇄/g, " double flèche ").replace(/⇌/g, " double flèche ").replace(/→/g, " flèche "),
       demonter() { root.removeEventListener("click", surSaut); },

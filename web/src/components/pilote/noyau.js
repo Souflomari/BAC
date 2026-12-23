@@ -130,19 +130,27 @@ function boite(t){
   const top=Math.min(...C.map(c=>c.top)),bottom=Math.max(...C.map(c=>c.bottom));
   return {left:r.left,right:r.right,width:r.width,top,bottom,height:bottom-top};
 }
-function degonfler(){
+// Une longue pile (un bilan de quatorze lignes) ne se range pas en poussant : les dernières lignes sortiraient du cadre et les
+// numéros ne seraient plus en face de leur ligne. On repart alors d'une taille un peu plus petite pour toute la scène.
+const DERIVE_MAX=20;
+function degonfler(){for(let essai=0;essai<7;essai++)if(!ranger(1-.06*essai))break;}
+// rend vrai si le rangement déborde en bas ou dérive trop
+function ranger(part){
   if(!PETIT.matches||!curScene)return;const k=echelle();if(!(k>0))return;
   const T=[];curScene.g.querySelectorAll('text').forEach(t=>{if(t.textContent.trim()&&visibleT(t,svg))T.push(t);});
-  const vise=PLANCHER/k;
-  T.forEach(t=>{if(t.__mien!=null&&t.__fs0){t.style.setProperty('font-size',vise.toFixed(1)+'px','important');t.__mien=t.style.getPropertyValue('font-size');t.__fsu=vise;}if(t.__push){t.style.transform='';t.__push=0;}});
+  const vise=PLANCHER/k*part;
+  T.forEach(t=>{if(t.__mien!=null&&t.__fs0){const v=Math.max(t.__fs0,vise);t.style.setProperty('font-size',v.toFixed(1)+'px','important');t.__mien=t.style.getPropertyValue('font-size');t.__fsu=v;}if(t.__push){t.style.transform='';t.__push=0;}});
   // qui redescend en premier : le plus léger, puis le plus petit à l'origine, puis le plus long
   const cle=t=>(parseFloat(getComputedStyle(t).fontWeight)>=600?1e6:0)+(t.__fs0||t.__fsu||0)*1e3-t.textContent.length;
   const reste=t=>t.__mien!=null&&t.__fsu>t.__fs0+.05;
   // la place d'origine dit qui est au-dessus de qui : une ligne poussée loin sur la suivante reste la ligne du dessus
+  const cadre=svg.parentElement.getBoundingClientRect();
   const mil0=T.map(t=>{const b=boite(t);return (b.top+b.bottom)/2;});
   for(let tour=0;tour<20;tour++){
     const R=T.map(boite),vic=new Set(),pousse=new Map();
     for(let i=0;i<T.length;i++){const a=R[i];if(a.width<1)continue;
+      // un texte grossi qui sort du cadre se lit coupé : il redescend jusqu'à tenir
+      if((a.right>cadre.right-2||a.left<cadre.left+2)&&reste(T[i]))vic.add(T[i]);
       for(let j=i+1;j<T.length;j++){const c=R[j];if(c.width<1)continue;
         const w=Math.min(a.right,c.right)-Math.max(a.left,c.left),h=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);
         // sur la même ligne, deux étiquettes longues qui se mordent d'une lettre ne partagent que 5 % de leur surface :
@@ -160,6 +168,10 @@ function degonfler(){
     pousse.forEach((du,t)=>{t.__push=(t.__push||0)+du;t.style.transform='translateY('+t.__push.toFixed(1)+'px)';});
     vic.forEach(t=>{const cur=t.__fsu,cible=Math.max(t.__fs0,cur-1.2/k);t.style.setProperty('font-size',cible.toFixed(1)+'px','important');t.__mien=t.style.getPropertyValue('font-size');t.__fsu=cible;});
   }
+  // une étiquette seule qui glisse ne vaut pas de réduire toute la scène : il faut une pile (trois lignes loin de leur
+  // place, ou les lignes d'un tableau qui glissent toutes un peu et se posent sur ses traits)
+  const glisse=d=>T.filter(t=>t.__push>d).length;
+  return glisse(DERIVE_MAX)>2||glisse(8)>7||T.some(t=>t.__push&&boite(t).bottom>cadre.bottom-1);
 }
 let degTimer=0;const planDegonfle=()=>{clearTimeout(degTimer);degTimer=setTimeout(degonfler,120);};
 

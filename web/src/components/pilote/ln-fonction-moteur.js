@@ -15,6 +15,7 @@
  * n'est tapée à la main : elle sort d'un calcul de ln-fonction-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./ln-fonction-autrement";
 import * as T from "./ln-fonction-outils";
 import { scenesA } from "./ln-fonction-scenes-a";
 import { scenesB } from "./ln-fonction-scenes-b";
@@ -482,7 +483,7 @@ const CTL={
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(b&&root.contains(b)){const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}return;}setTimeout(majSaut,0);};
 const surToucheL=()=>setTimeout(majSaut,0);
 root.addEventListener('click',surSaut);window.addEventListener('keydown',surToucheL);
-return {BEATS,STEPS,CTL,mots,profileHTML,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,profileHTML,
   reset(){resetS();},
   plain:s=>s.replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini').replace(/≤/g,' inférieur ou égal à ').replace(/≥/g,' supérieur ou égal à ').replace(/≠/g,' différent de ').replace(/⟹/g,' donc ').replace(/√/g,' racine de ').replace(/→/g,' tend vers '),
   demonter(){boucle++;clearTimeout(minuteurH);root.removeEventListener('click',surSaut);window.removeEventListener('keydown',surToucheL);}};

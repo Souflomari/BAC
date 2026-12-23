@@ -16,6 +16,7 @@
  * integration-parties-outils.js (qui contrôle chaque valeur exacte écrite ici par une quadrature).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./integration-parties-autrement";
 import * as T from "./integration-parties-outils";
 import { scenesA } from "./integration-parties-scenes-a";
 import { scenesC } from "./integration-parties-scenes-c";
@@ -731,7 +732,7 @@ export function monterPilote(root) {
     root.addEventListener("click", surSaut);
 
     return {
-      BEATS, STEPS, CTL, mots, profileHTML,
+      BEATS, STEPS, CTL, mots, profileHTML, autrement: AUTREMENT,
       reset() { resetS(); },
       plain: (s) => s.replace(/\+∞/g, " plus l’infini").replace(/−∞/g, " moins l’infini").replace(/≤/g, " inférieur ou égal à ").replace(/≥/g, " supérieur ou égal à ").replace(/≠/g, " différent de ").replace(/⟹/g, " donc ").replace(/∫/g, " intégrale ").replace(/π/g, " pi "),
       demonter() { boucle++; clearTimeout(minuteurB); root.removeEventListener("click", surSaut); },

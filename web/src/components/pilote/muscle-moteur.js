@@ -20,6 +20,7 @@
  * la forme d’un sujet, et tous ses barèmes sont « indicatifs ». À reprendre une fois les sujets transcrits et relus.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./muscle-autrement";
 import {
   fr, REPOS, CONTRACTE, mesureH, FREQS, regime, REGIMES, ATP_GLUCOSE, LEG_SARC, LEG_MYOF, LEG_BILAN, ORDRE, ORDRE_AFFICHE, arretCycle, C_CONTRACTE,
   DLMAX, TYPES_EFFORT, T_PCR, T_EGAL, outilsMu,
@@ -523,7 +524,7 @@ const CTL = {
   lignes: { html: () => "", init(st) { root.querySelectorAll("#body .deriv li").forEach((li) => { const x = st.deriv[+li.dataset.l], m = li.querySelector(".m"); if (m && x && x.h) { m.innerHTML = ty(x.h); m.dataset.done = "1"; m.classList.add("mu-ligne"); } }); } },
 };
 
-return { BEATS, STEPS, CTL, mots, reset() { resetS(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
   plain: (s) => s.replace(/→/g, " puis ").replace(/ΔL/g, "delta L").replace(/Ca²⁺/g, "calcium"),
   demonter() { clearTimeout(minuteur); } };
 });
