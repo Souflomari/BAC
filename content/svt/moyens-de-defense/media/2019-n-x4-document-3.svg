@@ -25,10 +25,10 @@
   <rect x="300" y="84.3" width="42" height="215.7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
   <rect x="342" y="277.9" width="42" height="22.1" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.6"/>
   <text x="342" y="319" fill="var(--figure-ink)" font-size="13" text-anchor="middle">24 semaines</text>
-  <rect x="96" y="34" width="24" height="15" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
-  <text x="126" y="46" fill="var(--figure-ink)" font-size="13">Macaques vaccinés (lot 1)</text>
-  <rect x="296" y="34" width="24" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
-  <text x="326" y="46" fill="var(--figure-ink)" font-size="13">Macaques non vaccinés (lot 2)</text>
+  <rect x="30" y="34" width="24" height="15" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="60" y="46" fill="var(--figure-ink)" font-size="13">Macaques vaccinés (lot 1)</text>
+  <rect x="246" y="34" width="24" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="276" y="46" fill="var(--figure-ink)" font-size="13">Macaques non vaccinés (lot 2)</text>
   <path d="M78 336L78 311" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
   <path d="M78 304L81.8 312L74.2 312z" fill="var(--figure-ink)"/>
   <rect x="14" y="336" width="128" height="26" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
