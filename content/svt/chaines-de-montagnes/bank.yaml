@@ -903,3 +903,196 @@ entries:
           **Le piège :** mettre l'obduction avant la subduction. La subduction vient d'abord ; c'est son blocage qui provoque l'obduction.
 
           **L'oubli fréquent :** la première étape. Sans rapprochement des plaques, rien ne commence.
+
+  # 2023 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé :
+  # docs/sujets/svt/epreuve-2023-rattrapage-filiere-pc.md.
+  - id: bk-2023-r-x4-pc
+    title: "Le Chenaillet, un morceau d'océan dans les Alpes"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 4"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 0,5 + 1,25 + 1 + 1 + 1,25 = 5. Les
+        quatre documents sont redessinés d'après les tracés du sujet ; le document 2 est déjà un schéma dans le sujet.
+        Tournures gardées : « Les Alpes qui est », « Données 2 », « Solidus du Gabbro », « T°(°C) ».
+    intro: |-
+      Les chaînes de montagnes récentes renferment des indices géologiques qui témoignent de leurs étapes de formation. Afin de déterminer l'importance de ces indices dans la reconstitution de l'histoire d'une chaîne de montagne, on présente les données suivantes :
+
+      **Donnée 1 :** Le Chenaillet est une montagne de 2 634 m d'altitude, il fait partie des Alpes qui est une chaîne de collision. Au niveau de cette montagne affleurent des roches de la lithosphère océanique (basaltes en coussin, gabbros et péridotites) formant un complexe ophiolitique.
+    questions:
+      - id: "1"
+        points: 0.5
+        stem: |-
+          **1- En se basant** sur la donnée 1, **formuler** un problème scientifique lié à la mise en place de ce complexe rocheux. **(0.5 pt)**
+        corrige_officiel: |-
+          **Formulation du problème scientifique :**
+
+          On observe que la montagne du Chenaillet est constituée de roches de péridotites, gabbros et de basaltes, On sait que ces roches sont constitutives de la lithosphère océanique (ophiolite). Donc, comment expliquer la présence de ces roches typiques de la lithosphère océanique sur la croûte continentale ? **(0.5)**
+        reasoning: |-
+          Un problème scientifique naît d'une **surprise**. Construis-le en trois phrases.
+
+          1. **On observe :** au Chenaillet, à 2 634 m d'altitude, il y a des basaltes en coussins, des gabbros et des péridotites.
+          2. **Or on sait :** ces roches forment la lithosphère **océanique**. Elles se trouvent normalement au fond des océans.
+          3. **Donc, on se demande :** **comment** des roches du fond de l'océan se retrouvent-elles en haut d'une montagne, sur un continent ?
+
+          La phrase 3 est la réponse attendue. Elle finit par un **point d'interrogation**.
+
+          **Le piège :** donner déjà la réponse (« elles sont là à cause de l'obduction »). C'est une hypothèse, pas un problème.
+      - id: "2"
+        points: 1.25
+        stem: |-
+          Pour répondre au problème posé, deux hypothèses ont été formulées :
+
+          - **Hypothèse 1 :** ce complexe rocheux a subi une subduction avant d'être porté en altitude lors de la collision.
+          - **Hypothèse 2 :** ce complexe n'a pas subi une subduction, mais une obduction puis porté en altitude par la collision.
+
+          Pour vérifier ces deux hypothèses, une étude comparative a été réalisée entre les ophiolites de Chenaillet et deux autres ophiolites (Queyras et Mont Viso) appartenant à la chaîne alpine. Les données suivantes présentent les résultats de cette étude.
+
+          **Données 2 :** La figure (a) du document 1 présente une carte simplifiée de la chaîne des Alpes montrant ces sites ophiolitiques et la figure (b) du même document présente une coupe géologique selon le tracé AB de la figure (a).
+
+          [[figure:2023-r-pc-x4-document-1a]]
+
+          [[figure:2023-r-pc-x4-document-1b]]
+
+          **Document 1**
+
+          **2- En exploitant** les données du document 1, **dégager** les indices qui témoignent de la fermeture d'un ancien océan et d'une collision. **(1.25 pt)**
+        corrige_officiel: |-
+          **Indices de la fermeture d'un ancien océan :**
+
+          - Présence des ophiolites et de sédiments océaniques entre deux plaques continentales ; **(0.5)**
+
+          **Indices d'une collision :**
+
+          - Epaississement de la croûte ; **(0.25)**
+          - Présence des déformations tectoniques : failles, plis ; **(0.25)**
+          - Convergence des deux plaques continentales. **(0.25)**
+        reasoning: |-
+          Deux événements, donc deux listes. Tout se lit sur la coupe (figure b) et sa légende.
+
+          **Un océan a existé, puis s'est fermé.** Cherche ce qui vient de la mer :
+
+          - les **ophiolites** (Chenaillet, Queyras, Viso) : des morceaux de lithosphère océanique ;
+          - les **sédiments océaniques** plissés.
+
+          Ils sont coincés **entre** la plaque eurasiatique et la plaque africaine. L'océan était là. Il n'y est plus.
+
+          **Deux continents se sont rencontrés.** Cherche ce qui montre qu'on a poussé :
+
+          - la croûte est **épaisse** : sa base descend d'environ 20 km à gauche jusqu'à environ 40 km au milieu ;
+          - les roches sont **déformées** : des failles et des plis ;
+          - les deux flèches montrent que les plaques **se rapprochent**.
+
+          **L'oubli fréquent :** les sédiments. « Ophiolites **et** sédiments océaniques » valent 0,5 point ensemble.
+      - id: "3-a"
+        points: 1
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **Données 3 :** Le document 2 représente des schémas d'observations microscopiques d'un échantillon de gabbro de la dorsale océanique et des échantillons de Métagabbro (roche métamorphique provenant du Gabbro) relevés dans les trois sites ophiolitiques étudiés.
+
+          [[figure:2023-r-pc-x4-document-2]]
+
+          **Document 2**
+
+          Le document 3 présente les faciès métamorphiques, les réactions se produisant aux frontières de ces faciès et les types de métamorphisme.
+
+          [[figure:2023-r-pc-x4-document-3]]
+
+          **Document 3**
+
+          **3- En exploitant** les données des documents 2 et 3 :
+
+          **a- Montrer** que le Métagabbro de Chenaillet s'est formé suite à un refroidissement et une hydratation du gabbro de la dorsale. **(1 pt)**
+        corrige_officiel: |-
+          - Le métagabbro de Chenaillet est constitué des minéraux : plagioclase, pyroxène et hornblende, il appartient au faciès amphibolite dont la température de formation est comprise entre 400 et 700 °C **(0.25)**
+          - Le gabbro de la dorsale est constitué des minéraux : plagioclase, pyroxène sans hornblende , il appartient au faciès granulite dont la température de formation est comprise entre 700 et 900 °C **(0.25)**
+          - La transformation du gabbro en Métagabbro à faciès amphibolite nécessite donc une diminution de la température (refroidissement) accompagnée d'une consommation de l'eau (hydratation selon la réaction 1 du document 3) **(0.5)**
+        reasoning: |-
+          **La méthode, toujours la même :** les minéraux de la roche → le faciès → la température.
+
+          | Roche | Minéraux (document 2) | Faciès (document 3) | Température |
+          |---|---|---|---|
+          | Gabbro de la dorsale | plagioclase, pyroxène | Granulite | 700 à 900 °C |
+          | Métagabbro de Chenaillet | plagioclase, pyroxène, **hornblende** | amphibolite | 400 à 700 °C |
+
+          Un **faciès**, c'est un domaine de pression et de température, reconnu grâce à ses minéraux.
+
+          **Refroidissement.** De 700–900 °C à 400–700 °C, la température a **baissé**.
+
+          **Hydratation.** Pour passer du faciès Granulite au faciès amphibolite, on traverse la frontière **1**. Lis sa réaction :
+
+          plagioclase + pyroxène + **eau** → hornblende
+
+          L'eau est à gauche de la flèche : elle est **consommée**. La roche a donc reçu de l'eau. Sur le document 2, la hornblende forme une bande **entre** le pyroxène et le plagioclase, juste là où les deux réagissent.
+
+          **L'oubli fréquent :** citer la réaction 1. Sans elle, l'hydratation n'est pas démontrée.
+      - id: "3-b"
+        points: 1
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **b- Déterminer** le faciès du Métagabbro de Queyras et le faciès du Métagabbro de Viso et **déduire** le type de métamorphisme responsable de leur formation. **(1 pt)**
+        corrige_officiel: |-
+          - Le métagabbro de Queyras est constitué des minéraux : plagioclase, pyroxène et glaucophane, il appartient donc au faciès schiste bleu. **(0.25)**
+          - Le métagabbro de Viso est constitué des minéraux : plagioclase, glaucophane, jadéite et grenat, il appartient donc au faciès éclogite **(0.25)**
+          - Le métamorphisme responsable de la formation des métagabbros de Queyras et de Viso est dynamique. **(0.5)**
+        reasoning: |-
+          **Même méthode : minéraux, puis faciès.**
+
+          - **Queyras :** plagioclase, pyroxène, **glaucophane**. C'est Pl + Px + Gl : le **faciès schiste bleu**.
+          - **Viso :** plagioclase, **jadéite**, **grenat**, et encore un peu de glaucophane. C'est Pl + Jd + Gt : le **faciès éclogite**.
+
+          **Et le glaucophane du Viso ?** Regarde la réaction 4 : plagioclase + glaucophane → grenat + jadéite + eau. Le glaucophane est ce qui **reste** d'une réaction pas terminée. Il montre que la roche est passée par le schiste bleu avant de devenir une éclogite.
+
+          **Le type de métamorphisme.** Suis les deux flèches en tirets du document 3. Une seule traverse le schiste bleu puis l'éclogite : c'est le **métamorphisme dynamique**. La pression y monte beaucoup, la température reste assez basse.
+
+          C'est le métamorphisme des zones de **subduction**. Garde ce mot pour la question 4.
+
+          **Le piège :** choisir « thermodynamique ». Cette flèche-là passe par le schiste vert et l'amphibolite, jamais par le schiste bleu.
+      - id: "4"
+        points: 1.25
+        stem: |-
+          **Données 4 :** Le document 4 présente un modèle simplifié en trois phases expliquant la mise en place des ophiolites étudiées.
+
+          [[figure:2023-r-pc-x4-document-4]]
+
+          **Document 4**
+
+          **4- En se basant** sur les données précédentes et le document 4, **expliquer** les mécanismes de mise en place des ophiolites de Chenaillet d'une part et de Queyras et de Viso d'autre part et **vérifier** les deux hypothèses proposées. **(1,25 pt)**
+        corrige_officiel: |-
+          **Explication des mécanismes de mise en place des ophiolites** **(0.25x4)**
+
+          - compression entre les deux plaques eurasiatique et africaine.
+          - subduction intra-océanique → métamorphisme dynamique avec la formation des roches de schiste vert, schiste bleu et d'éclogite.
+          - continuation de forces compressives → Obduction qui a donné les ophiolites de Chenaillet
+          - collision entre les deux blocs continentaux → affleurement des roches métamorphisées de la croûte océanique → mise en place des ophiolites de Queyras et de Viso.
+
+          Vérification des hypothèses :
+
+          - → L'hypothèse 1 est rejetée.
+          - → L'hypothèse 2 est acceptée **(0.25)**
+        reasoning: |-
+          **Raconte les trois phases du document 4, dans l'ordre.** Pour chaque morceau de croûte océanique, demande-toi : est-il passé **dessous** ou **dessus** ?
+
+          1. **Compression.** La plaque africaine est poussée vers la plaque eurasiatique.
+          2. **Subduction.** Un morceau de croûte océanique plonge **sous** l'autre. En s'enfonçant, il se transforme : schiste vert, puis schiste bleu, puis éclogite. C'est le métamorphisme dynamique de la question 3-b.
+          3. **Obduction.** La compression continue. Le morceau resté **dessus** est poussé sur le bord du continent. Il donne l'ophiolite de **Chenaillet**.
+          4. **Collision.** Les deux continents se rencontrent. Les roches qui étaient descendues remontent en surface : ce sont les ophiolites de **Queyras** et de **Viso**.
+
+          **Vérifie les hypothèses avec les minéraux.** Une roche qui a subi la subduction porte des minéraux de haute pression : glaucophane, jadéite, grenat.
+
+          - Queyras et Viso en ont : ils ont subi la subduction.
+          - Le Chenaillet n'en a **pas** : seulement de la hornblende, à basse pression. Il n'a **pas** subi la subduction.
+
+          Donc l'hypothèse 1 est **rejetée** et l'hypothèse 2 est **acceptée**.
+
+          **Le piège :** les hypothèses parlent de « ce complexe », c'est-à-dire du **Chenaillet** seul. Ne les applique pas à Queyras et à Viso.
+
+          **L'oubli fréquent :** écrire les deux verdicts, clairement, à la fin.

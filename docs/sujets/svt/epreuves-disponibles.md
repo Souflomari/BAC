@@ -54,7 +54,7 @@ les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
 | **2024 normale** | fait |
 | **2024 rattrapage** | fait |
 | 2023 normale | carte et coupe de l'Arize |
-| 2023 rattrapage | lames minces dessinées, carte des Alpes |
+| **2023 rattrapage** | **tout, en mode examen** (filière `SVT-PC`) |
 | 2022 normale | **lames minces** (exercice 3, document 3) |
 | 2022 rattrapage | carte de l'oued (Meknès) |
 | 2021 normale | **caryotypes** du poulet (exercice 1) ; carte de Taza |
@@ -88,4 +88,4 @@ les cycles de développement de dix sessions, de 2018 à 2026 (`cycles-de-develo
 
 1. Filière SVT 2016 normale : aucun document impossible ; 2017 rattrapage, 2019 normale et 2020 normale sont faites.
 2. SM-A 2022 rattrapage (cycle de la tulipe à redessiner) ; 2023 et 2024, normale et rattrapage, sont faites.
-3. Sciences Physiques 2023 rattrapage : la mécanique de la filière est en place.
+3. Sciences Physiques 2021 rattrapage : aucun document impossible ; 2023 rattrapage est faite.

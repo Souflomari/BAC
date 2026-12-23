@@ -2259,3 +2259,157 @@ entries:
           - **Technique 4.** Les mêmes cellules, puis des **bandes** sur un gel. C'est l'**analyse de l'ADN**.
 
           **Le piège :** répondre « amniocentèse » pour 3 ou pour 4. L'amniocentèse est la **piqûre** qui prélève les cellules. Ici, on demande ce qu'on fait **ensuite** de ces cellules.
+
+  # 2023 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé :
+  # docs/sujets/svt/epreuve-2023-rattrapage-filiere-pc.md.
+  - id: bk-2023-r-x1-pc
+    title: "Xeroderma pigmentosum, l'ADN mal réparé"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 1"
+    bareme_total: 2.5
+    duration_min: 15
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, pages 1 et 2 sur 4 (même adresse, « corrige »). Barème : 0,5 + 1,5 + 0,5 = 2,5. Le tableau du
+        code génétique (document 2, figure b) est servi en tableau, les autres figures sont redessinées. Coquilles gardées :
+        « erreurs survenus », « nucleotides », « la figure (b) » sans majuscule ; dans le corrigé, « chez l'un individu », « ou lieu de Lys ».
+    intro: |-
+      Xeroderma pigmentosum (XP) est une maladie héréditaire rare, caractérisée par des symptômes tels que la forte sensibilité aux rayonnements ultraviolets (UV) et des lésions cutanées. Afin de comprendre certains aspects de la maladie, on propose les données suivantes :
+
+      **Donnée 1 :** XP est la conséquence de la perte des cellules de leur capacité à réparer les erreurs survenus au niveau de l'ADN. L'exposition aux rayonnements UV provoque chez les enfants atteints des lésions cutanées qui peuvent évoluer en cancer. Ces rayonnements entraînent des modifications de la structure de l'ADN en formant une liaison covalente entre deux thymines (T) successives du même brin d'ADN, on parle de dimères de thymine (figure (a) du document 1).
+
+      **Donnée 2 :** Des cellules prélevées chez un individu sain et chez un individu malade sont mises en culture puis soumises à des intensités croissantes de rayonnements UV. Après 24 heures, on mesure dans les deux cultures le nombre de dimères de thymine en fonction de l'intensité des rayonnements UV. La figure (b) du document 1 représente les résultats de cette expérience.
+
+      [[figure:2023-r-pc-x1-document-1a]]
+
+      [[figure:2023-r-pc-x1-document-1b]]
+
+      **Document 1**
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1. En se basant** sur les données 1 et 2, **dégager** la différence observée dans les résultats obtenus entre les cellules des deux individus puis **déduire** l'effet de l'intensité des rayons UV sur l'ADN de l'individu malade. **(0.5 pt)**
+        corrige_officiel: |-
+          **La différence observée :**
+
+          Le nombre de dimères de thymine formés dans les cellules de l'individu malade est largement supérieur à celui dans les cellules de l'individu sain. **(0.25)**
+
+          **Déduction :**
+
+          l'exposition à des intensités croissantes des UV augmente d'une façon importante le nombre de dimères de thymine formés dans l'ADN des cellules des individus malades. **(0.25)**
+        reasoning: |-
+          **D'abord, le mot.** Un **dimère de thymine**, c'est deux T voisins, sur le même brin, collés l'un à l'autre par les UV. C'est une **erreur** dans l'ADN.
+
+          **Lis les barres deux par deux.**
+
+          | Intensité (UA) | Individu sain | Individu malade |
+          |:-:|:-:|:-:|
+          | 25 | environ 2 | environ 5 |
+          | 100 | environ 3 | environ 16 |
+
+          **La différence.** À chaque intensité, il y a **beaucoup plus** de dimères chez le malade que chez l'individu sain.
+
+          **La déduction.** Regarde maintenant seulement les barres pleines : elles montent de 5 à 16. Plus les UV sont intenses, plus l'ADN du malade est **abîmé**.
+
+          **L'oubli fréquent :** la deuxième partie. « Dégager » donne 0,25 point, « déduire » donne les 0,25 autres.
+      - id: "2"
+        points: 1.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 3 :** Les cellules de l'organisme contiennent des enzymes qui assurent la réparation de l'ADN en cas d'altération. Le gène XPC code pour une enzyme **xpc** qui intervient dans le processus de réparation des dimères de thymine. Cette enzyme est non fonctionnelle chez les personnes atteintes de XP. Le gène XPC existe sous deux formes alléliques. La figure (a) du document 2 présente deux fragments d'ADN du brin transcrit de l'allèle normal d'un individu sain et de l'allèle anormal d'un individu malade. la figure (b) du même document présente un extrait du tableau du code génétique.
+
+          [[figure:2023-r-pc-x1-document-2a]]
+
+          | Codons | Acides aminés |
+          |:-:|:-:|
+          | **UUU - UUC** | Phe |
+          | **AAA - AAG** | Lys |
+          | **GAA - GAG** | Glu |
+          | **CAA - CAG** | Gln |
+          | **GAU - GAC** | Asp |
+          | **UGU - UGC** | Cys |
+          | **UGA - UAA** | Non-sens |
+
+          Figure (b)
+
+          **Document 2**
+
+          **2. En se basant** sur les données du document 2, **donner** la séquence de l'ARNm et la séquence des acides aminés correspondant à chacun des fragments des deux allèles et **expliquer** l'origine génétique de la maladie. **(1. 5 pt)**
+        corrige_officiel: |-
+          **Les séquences de l'ARNm et les séquences des acides aminés**
+
+          - Pour l'allèle normal :
+            - ARNm : UGC GAG GAA UUC AAA GAC **(0.25)**
+            - Séquence d'acides aminés : Cys - Glu - Glu - Phe - Lys - Asp **(0.25)**
+          - Pour l'allèle anormal :
+            - ARNm : UGC GAG GAA UUC CAA GAC **(0.25)**
+            - Séquence d'acides aminés : Cys - Glu - Glu - Phe - Gln - Asp **(0.25)**
+
+          **Explication de l'origine génétique de la maladie :**
+
+          Mutation par substitution du nucléotide T par G en position 2452 du brin transcrit du gène XPC chez l'un individu atteint de XP →intégration de l'acide aminé Gln ou lieu de Lys lors de la traduction → synthèse d'une enzyme xpc anormale (non fonctionnelle) → pas de réparation des dimères de thymine au niveau de l'ADN suite à une exposition aux rayonnements UV → apparition des symptômes de la maladie XP. **(0.5)**
+        reasoning: |-
+          **Quel brin ?** L'énoncé dit : le brin **transcrit**. L'ARNm est donc son **complémentaire** : A → U, T → A, C → G, G → C.
+
+          **Écris les trois lignes l'une sous l'autre.** Pour l'allèle normal :
+
+          | ADN transcrit | ACG | CTC | CTT | AAG | **TTT** | CTG |
+          |---|:-:|:-:|:-:|:-:|:-:|:-:|
+          | ARNm | UGC | GAG | GAA | UUC | **AAA** | GAC |
+          | Acide aminé | Cys | Glu | Glu | Phe | **Lys** | Asp |
+
+          Pour l'allèle anormal, une seule colonne change : **GTT** → **CAA** → **Gln**.
+
+          **Trouve le numéro.** La flèche 2450 montre le deuxième A du triplet AAG. Compte à partir de là : A = 2450, G = 2451, et la première lettre du triplet suivant = **2452**. C'est elle qui change : T devient G.
+
+          **Explique, du gène à la maladie.**
+
+          1. Gène : le nucléotide 2452, T, est remplacé par G. C'est une mutation par **substitution**.
+          2. Protéine : l'acide aminé Lys est remplacé par Gln.
+          3. L'enzyme xpc est anormale. Elle ne fonctionne pas.
+          4. Les dimères de thymine ne sont pas réparés.
+          5. Les symptômes apparaissent.
+
+          **Le piège :** recopier l'ADN en changeant T en U. On ne fait cela que si le brin donné est le brin **non transcrit**.
+      - id: "3"
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 4 :** Afin de comprendre le rôle de l'enzyme xpc, des cellules prélevées chez un individu sain et chez un individu atteint de la maladie XP, sont mises en culture puis sont soumises à la même intensité du rayonnement UV. Après l'arrêt de ce rayonnement, on suit l'évolution du pourcentage des dimères de thymine dans l'ADN des deux cultures en fonction du temps. La figure (a) du document 3 présente les résultats de cette expérience et la figure (b) du même document montre l'intervention de l'enzyme xpc au cours de la réparation des dimères de thymine dans l'ADN.
+
+          [[figure:2023-r-pc-x1-document-3a]]
+
+          [[figure:2023-r-pc-x1-document-3b]]
+
+          **Document 3**
+
+          **3. En se basant** sur le document 3 et les données précédentes, **dégager** la différence observée dans l'évolution du pourcentage des dimères de thymine entre les cellules de l'individu malade et celles de l'individu sain, puis **montrer** la relation entre ces résultats et les symptômes de la maladie XP. **(0.5 pt)**
+        corrige_officiel: |-
+          **La différence observée :** Après 24 h de l´exposition aux UV chez un individu atteint, le % de dimères de thymine reste stable à 0,10% en revanche ce % diminue de 0,10% à 0,025% chez l'individu sain. **(0.25)**
+
+          **Mise en relation**
+
+          Dans les cellules de l'individu atteint de XP, l'enzyme xpc est anormale → pas de reconnaissance des dimères de thymine dans l'ADN→ pas de réparation des dimères de thymine dans l'ADN→ le % de dimères de thymine dans les cellules de l'individu atteint de XP reste stable dans sa valeur maximale → apparition des symptômes de XP **(0.25)**
+        reasoning: |-
+          **La différence, avec des nombres.** Les deux courbes partent du même point, **0,10 %**.
+
+          - **Individu malade :** la courbe reste horizontale. Toujours 0,10 % au bout de 24 h.
+          - **Individu sain :** elle descend jusqu'à environ **0,025 %**. Les trois quarts des dimères ont disparu.
+
+          **Pourquoi ? Lis la figure (b).** Chez l'individu sain, la réparation se fait en trois étapes : l'enzyme xpc **reconnaît** le dimère, il est **enlevé**, puis les nucléotides manquants sont **remplacés**.
+
+          **Chez le malade,** l'enzyme xpc ne fonctionne pas. La première étape manque, donc tout s'arrête :
+
+          pas de reconnaissance → pas de réparation → les dimères restent → l'ADN reste abîmé → lésions de la peau, puis parfois cancer.
+
+          **Le piège :** écrire que le malade **fabrique** plus de dimères. Ici, les deux cultures ont reçu la même intensité et partent de la même valeur. La différence est dans la **réparation**.
+
+          **L'oubli fréquent :** aller jusqu'aux **symptômes**. La question les demande.

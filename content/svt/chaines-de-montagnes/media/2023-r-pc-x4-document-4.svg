@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 590" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : modèle en trois phases ; à chaque phase, une flèche de compression pousse la plaque africaine vers la gauche. Phase 1, subduction : plaque eurasiatique à gauche, plaque africaine à droite, un océan ancien entre les deux ; un morceau de croûte océanique plonge vers la droite sous un autre morceau de croûte océanique, qui passe au-dessus. Phase 2, obduction : la croûte océanique du dessus est posée sur le bord du continent de gauche ; celle qui plonge est en faciès schiste vert, puis schiste bleu, puis éclogite, de haut en bas. Phase 3, collision : les deux continents se touchent. En surface, de gauche à droite : Chenaillet, en croûte océanique, près d’un peu de schiste vert ; Queyras, en faciès schiste bleu ; Viso, en faciès éclogite.">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 4, document 4, page 6.
+    Les trois phases sont redessinées d’après les tracés vectoriels du PDF, à une échelle près, et mises l’une sous l’autre ; légende dessous.
+  -->
+  <defs><pattern id="2023-r-pc-x4-d-4-cc" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M2 2h1.4v1.4h-1.4zM6.5 6.5h1.4v1.4h-1.4z" fill="var(--figure-ink)"/></pattern><pattern id="2023-r-pc-x4-d-4-co" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 3.5h7M3.5 0v7" stroke="var(--figure-ink)" stroke-width="1.2"/></pattern><pattern id="2023-r-pc-x4-d-4-sv" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><path d="M0 0h1.6v1.6h-1.6zM1.6 1.6h1.6v1.6h-1.6z" fill="var(--figure-ink)"/></pattern><pattern id="2023-r-pc-x4-d-4-sb" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="var(--figure-ink)"/><path d="M1 1.2h4v1.2h-4zM5 4.2h3v1.2h-3zM0 4.2h1v1.2h-1z" fill="var(--figure-surface)"/></pattern><pattern id="2023-r-pc-x4-d-4-gre" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="var(--figure-ink)"/><path d="M3 3h1.7v1.7h-1.7zM10 10h1.7v1.7h-1.7z" fill="var(--figure-surface)"/></pattern></defs>
+  <path d="M421.9 86.5L421.9 86.5C421 132.7 421 116.1 421 136.4L20.6 137.1L20.6 73.3L421.9 70.6L421.9 86.5z" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M404.4 299.7L404.4 234.6L36.9 236.7C37.2 257.7 37.6 278.7 37.9 299.7L404.4 299.7z" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M54.1 441.2H386.4V506.9H54.1z" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M421.4 88L421.4 88L421.4 51.5L361 52.2L331.3 64.8L331.3 79.6L421.4 88z" fill="var(--figure-surface)"/>
+  <path d="M421.4 88L421.4 88L421.4 51.5L361 52.2L331.3 64.8L331.3 79.6L421.4 88z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M246.4 72.4L244.9 86L297 113.2C296.3 108.1 298.3 110.7 296.1 100.7L246.4 72.4z" fill="var(--figure-surface)"/>
+  <path d="M246.4 72.4L244.9 86L297 113.2C296.3 108.1 298.3 110.7 296.1 100.7L246.4 72.4z" fill="url(#2023-r-pc-x4-d-4-co)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M332.9 80.9L332 65.6L276 65.6L265.2 63L224.6 63L212.8 70L230.9 75.1L257.1 73.8L295 80.2L332.9 80.9z" fill="var(--figure-surface)"/>
+  <path d="M332.9 80.9L332 65.6L276 65.6L265.2 63L224.6 63L212.8 70L230.9 75.1L257.1 73.8L295 80.2L332.9 80.9z" fill="url(#2023-r-pc-x4-d-4-co)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M155 83.4L155 65.9L208.4 70.5C220.4 71.5 223 73.1 226.9 73.6C230.8 74.1 229.2 73.2 231.7 73.6L242.3 74.4L260.8 81.1C260.9 85.2 269.2 94.2 269.3 98.3C238 86.5 217.8 87.9 192 82.7L155 83.4z" fill="var(--figure-surface)"/>
+  <path d="M155 83.4L155 65.9L208.4 70.5C220.4 71.5 223 73.1 226.9 73.6C230.8 74.1 229.2 73.2 231.7 73.6L242.3 74.4L260.8 81.1C260.9 85.2 269.2 94.2 269.3 98.3C238 86.5 217.8 87.9 192 82.7L155 83.4z" fill="url(#2023-r-pc-x4-d-4-co)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M154.1 67.2L157.1 67.2L141.8 65.1L105.1 66.5L93.4 66.5L81.7 63.7L80.2 60.2L55.2 49.6L66.9 51L84.8 59.5L104.4 62.3L154.1 67.2z" fill="var(--figure-surface)"/>
+  <path d="M154.1 67.2L157.1 67.2L141.8 65.1L105.1 66.5L93.4 66.5L81.7 63.7L80.2 60.2L55.2 49.6L66.9 51L84.8 59.5L104.4 62.3L154.1 67.2z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M120.3 65.5L157.1 66.1L157.1 83.6L138.7 84.3L131.3 80.5L121 86.6L105.5 89.6L90.8 99.3L79.8 102.3L67.2 100.1L48.8 106.8L28.9 109.1L20.8 109.8C20.6 88.6 20.3 67.3 20.1 46L43.7 49.8L56.2 46.8L82.7 58L84.9 63.3L104.8 67L120.3 65.5z" fill="var(--figure-surface)"/>
+  <path d="M120.3 65.5L157.1 66.1L157.1 83.6L138.7 84.3L131.3 80.5L121 86.6L105.5 89.6L90.8 99.3L79.8 102.3L67.2 100.1L48.8 106.8L28.9 109.1L20.8 109.8C20.6 88.6 20.3 67.3 20.1 46L43.7 49.8L56.2 46.8L82.7 58L84.9 63.3L104.8 67L120.3 65.5z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M173.6 236.1L160.2 226.5L132.2 226.5L118.1 219.3L93.3 211.9L37.8 214.5L156.8 239.2L173.6 236.1z" fill="var(--figure-surface)"/>
+  <path d="M173.6 236.1L160.2 226.5L132.2 226.5L118.1 219.3L93.3 211.9L37.8 214.5L156.8 239.2L173.6 236.1z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M223.9 252.6L223.9 239.3L189.3 234.3L170.5 232.7L162.6 232.7L151.7 235.2L125 231L96.3 215.3L75.5 211.9L64.7 216.9L37.2 211.9C37.5 234.9 36.7 257.9 37 280.8L64.7 282.5L82.5 276.7L94.3 270L120.1 272.5L127 272.5L146.8 260.9L169.5 258.4L182.4 253.4L223.9 252.6z" fill="var(--figure-surface)"/>
+  <path d="M223.9 252.6L223.9 239.3L189.3 234.3L170.5 232.7L162.6 232.7L151.7 235.2L125 231L96.3 215.3L75.5 211.9L64.7 216.9L37.2 211.9C37.5 234.9 36.7 257.9 37 280.8L64.7 282.5L82.5 276.7L94.3 270L120.1 272.5L127 272.5L146.8 260.9L169.5 258.4L182.4 253.4L223.9 252.6z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M303.9 243.2L303.9 229.5L203.8 228.9L190.5 226.6L176.1 226.6L160.4 226.6L136.3 231.8C138.8 232.3 139.2 234.5 141.7 235L182.1 236.9L212.2 242.1L303.9 243.2z" fill="var(--figure-surface)"/>
+  <path d="M303.9 243.2L303.9 229.5L203.8 228.9L190.5 226.6L176.1 226.6L160.4 226.6L136.3 231.8C138.8 232.3 139.2 234.5 141.7 235L182.1 236.9L212.2 242.1L303.9 243.2z" fill="url(#2023-r-pc-x4-d-4-co)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M404.5 274.1C404.5 268.8 404.6 256.8 404.7 251.4L404.7 214L299.5 214.7L252.7 227.7L286.3 261L404.5 274.1z" fill="var(--figure-surface)"/>
+  <path d="M404.5 274.1C404.5 268.8 404.6 256.8 404.7 251.4L404.7 214L299.5 214.7L252.7 227.7L286.3 261L404.5 274.1z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M215.2 252.7L215.8 241.5L267.3 243.2C278 248.9 283.6 246.8 291.5 249.3C290.8 253 296.8 262 296.1 265.7C265.7 256.2 241.9 257.5 215.2 252.7z" fill="var(--figure-surface)"/>
+  <path d="M215.2 252.7L215.8 241.5L267.3 243.2C278 248.9 283.6 246.8 291.5 249.3C290.8 253 296.8 262 296.1 265.7C265.7 256.2 241.9 257.5 215.2 252.7z" fill="url(#2023-r-pc-x4-d-4-sv)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M272.1 244.5L278.3 261.1C298.1 265.6 320 273.6 340.4 286.5L329.8 264C314.9 257.9 299.4 249.1 272.1 244.5z" fill="var(--figure-surface)"/>
+  <path d="M272.1 244.5L278.3 261.1C298.1 265.6 320 273.6 340.4 286.5L329.8 264C314.9 257.9 299.4 249.1 272.1 244.5z" fill="url(#2023-r-pc-x4-d-4-sb)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M311.4 272C313.5 267 310.5 264.9 307.8 253.5C345.8 270.5 350.3 275.5 369.5 285.7C382.2 297 357.2 289.8 359.2 296.5L311.4 272z" fill="var(--figure-surface)"/>
+  <path d="M311.4 272C313.5 267 310.5 264.9 307.8 253.5C345.8 270.5 350.3 275.5 369.5 285.7C382.2 297 357.2 289.8 359.2 296.5L311.4 272z" fill="url(#2023-r-pc-x4-d-4-gre)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M387.3 420.1L387.3 484.4L347.4 483.7L330.4 477.4L305.5 456.2L271.6 418.5L292.6 421.6L311.5 430.3L342.4 424L387.3 420.1z" fill="var(--figure-surface)"/>
+  <path d="M387.3 420.1L387.3 484.4L347.4 483.7L330.4 477.4L305.5 456.2L271.6 418.5L292.6 421.6L311.5 430.3L342.4 424L387.3 420.1z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M343.5 483.4L315 480.8L278.1 472.8L238.8 437.7L217.4 426.3L216.2 417.5L244.8 417.5L271 416.6L343.5 483.4z" fill="var(--figure-surface)"/>
+  <path d="M343.5 483.4L315 480.8L278.1 472.8L238.8 437.7L217.4 426.3L216.2 417.5L244.8 417.5L271 416.6L343.5 483.4z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M279.3 473.1L264.8 465.9L252.7 456.1L216.9 441.9L175.2 412L182.4 412L200.2 416.5L215.7 417.5L219.3 427.8L246.7 438.8L279.3 473.1z" fill="var(--figure-surface)"/>
+  <path d="M279.3 473.1L264.8 465.9L252.7 456.1L216.9 441.9L175.2 412L182.4 412L200.2 416.5L215.7 417.5L219.3 427.8L246.7 438.8L279.3 473.1z" fill="url(#2023-r-pc-x4-d-4-gre)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M162.7 426.6L149.5 426.6L147.1 434.3L135.1 426.6L120.8 411.2L150.7 414.7L162.7 426.6z" fill="var(--figure-surface)"/>
+  <path d="M162.7 426.6L149.5 426.6L147.1 434.3L135.1 426.6L120.8 411.2L150.7 414.7L162.7 426.6z" fill="url(#2023-r-pc-x4-d-4-sv)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M147.1 433L114.8 424L99 420.7L115.5 411.2L132 412L147.1 433z" fill="var(--figure-surface)"/>
+  <path d="M147.1 433L114.8 424L99 420.7L115.5 411.2L132 412L147.1 433z" fill="url(#2023-r-pc-x4-d-4-co)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M54.1 422.4L54.1 414.5L105.4 414.5L113.6 421.6L163.6 426.4L173.1 435.1L111.2 430.4L54.1 422.4z" fill="var(--figure-surface)"/>
+  <path d="M54.1 422.4L54.1 414.5L105.4 414.5L113.6 421.6L163.6 426.4L173.1 435.1L111.2 430.4L54.1 422.4z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M216.6 439.3L183.9 418.2L169.4 416.6L147.6 411.2L141.6 411.2L170.1 435.9L221.4 451.1L188.8 434.6L186.3 431.5L216.6 439.3z" fill="var(--figure-surface)"/>
+  <path d="M216.6 439.3L183.9 418.2L169.4 416.6L147.6 411.2L141.6 411.2L170.1 435.9L221.4 451.1L188.8 434.6L186.3 431.5L216.6 439.3z" fill="url(#2023-r-pc-x4-d-4-sb)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M264.6 465.5L251.4 461.5L244 461.7L228.7 465.7L204.4 471.9L169.4 480.9L139 485.6L103.1 495.6L54.1 496.4L54.1 421.6L56.4 420.8L116.2 429.1L141.4 430.8L167.7 432.5L221.5 451.5L190 434.9L183.3 431.2L215.5 437.4L255 453.2L264.6 465.5z" fill="var(--figure-surface)"/>
+  <path d="M264.6 465.5L251.4 461.5L244 461.7L228.7 465.7L204.4 471.9L169.4 480.9L139 485.6L103.1 495.6L54.1 496.4L54.1 421.6L56.4 420.8L116.2 429.1L141.4 430.8L167.7 432.5L221.5 451.5L190 434.9L183.3 431.2L215.5 437.4L255 453.2L264.6 465.5z" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M456 70.5h-14.3v-4l-11.7 8l11.7 8v-4h14.3z" fill="var(--figure-ink)"/>
+  <path d="M456 243h-14.3v-4l-11.7 8l11.7 8v-4h14.3z" fill="var(--figure-ink)"/>
+  <path d="M456 438.7h-14.3v-4l-11.7 8l11.7 8v-4h14.3z" fill="var(--figure-ink)"/>
+  <text x="215.4" y="130.4" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Phase 1 : Subduction</text>
+  <text x="178.1" y="295.3" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Phase 2 : Obduction</text>
+  <text x="259.3" y="502.4" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Phase 3 : Collision</text>
+  <text x="20" y="22" fill="var(--figure-ink)" font-size="13" font-weight="600">Plaque eurasiatique</text>
+  <path d="M70 28L54.2 65.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M51 72.6L50.7 62.7L58.4 66z" fill="var(--figure-ink)"/>
+  <text x="300" y="22" fill="var(--figure-ink)" font-size="13" font-weight="600">Plaque africaine</text>
+  <path d="M350 28L367.5 60.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M371.3 67.2L363.3 61.3L370.7 57.3z" fill="var(--figure-ink)"/>
+  <text x="196" y="48" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Océan ancien</text>
+  <text x="86" y="376" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Chenaillet</text>
+  <path d="M98 382L110.6 404.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M113.9 411L106.6 406L113.6 402.1z" fill="var(--figure-ink)"/>
+  <text x="196" y="376" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Queyras</text>
+  <path d="M208 382L153.6 408.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M147.3 411.6L152.8 404.5L156.3 411.7z" fill="var(--figure-ink)"/>
+  <text x="300" y="376" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Viso</text>
+  <path d="M286 382L199.1 409.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M192.5 411.6L198.9 405.3L201.3 413z" fill="var(--figure-ink)"/>
+  <path d="M48 536h-15.4v-4l-12.6 8l12.6 8v-4h15.4z" fill="var(--figure-ink)"/>
+  <text x="56" y="544" fill="var(--figure-ink)" font-size="13">Compression</text>
+  <rect x="190" y="532" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="190" y="532" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-sv)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="224" y="544" fill="var(--figure-ink)" font-size="13">Faciès schiste vert</text>
+  <rect x="350" y="532" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="350" y="532" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-sb)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="384" y="544" fill="var(--figure-ink)" font-size="13">Faciès schiste bleu</text>
+  <rect x="20" y="560" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="20" y="560" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="54" y="572" fill="var(--figure-ink)" font-size="13">Croûte continentale</text>
+  <rect x="190" y="560" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="190" y="560" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-co)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="224" y="572" fill="var(--figure-ink)" font-size="13">Croûte océanique</text>
+  <rect x="350" y="560" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="350" y="560" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-gre)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="384" y="572" fill="var(--figure-ink)" font-size="13">Faciès Eclogite</text>
+</svg>

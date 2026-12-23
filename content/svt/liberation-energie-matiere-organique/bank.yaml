@@ -3172,3 +3172,412 @@ entries:
           Le **sarcomère** est la portion de myofibrille entre deux stries Z. Quand le muscle se contracte, chaque sarcomère raccourcit. En dessous, il n'y a plus que des filaments : un filament seul glisse, il ne se contracte pas.
 
           C'est **vrai**.
+
+  # 2023 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé :
+  # docs/sujets/svt/epreuve-2023-rattrapage-filiere-pc.md.
+  - id: bk-2023-r-x0-pc
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable.
+    examen_seul: true
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière Sciences Physiques, code RS 34F, page 1 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, page 1 sur 4 (même adresse, « corrige »). Barème : I 1 (0,5 x 2) + II 1 (0,25 x 4) + III 2
+        (0,5 x 4) + IV 1 (0,25 x 4) = 5. Le sujet imprime « Première partie ». Les tableaux du I, du II et du III sont
+        servis proposition par proposition. Coquille du corrigé gardée : « Tète ».
+    questions:
+      - id: I-1
+        points: 0.5
+        stem: |-
+          **I. Recopier** le numéro de chaque définition et **donner** le terme ou l'expression qui lui correspond. **(1pt)**
+
+          **1** — Ensemble de réactions conduisant à l'oxydation d'une molécule de glucose en deux molécules de pyruvate dans le hyaloplasme.
+        corrige_officiel: |-
+          1\. Glycolyse **(0.5)**
+        reasoning: |-
+          Repère les trois indices de la définition :
+
+          - au départ : **une molécule de glucose** ;
+          - à l'arrivée : **deux molécules de pyruvate** (l'acide pyruvique) ;
+          - le lieu : le **hyaloplasme**, le liquide de la cellule.
+
+          C'est la **glycolyse**. Le mot le dit : *glyco* = sucre, *lyse* = coupure. On coupe le sucre en deux.
+
+          **Le piège :** répondre « respiration » ou « fermentation ». La glycolyse est leur **première étape commune**. La suite, elle, est différente.
+      - id: I-2
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **2** — Unité fonctionnelle de la fibre musculaire délimitée par deux stries Z.
+        corrige_officiel: |-
+          2\. Sarcomère **(0.5)**
+        reasoning: |-
+          L'indice est « **deux stries Z** ». Une myofibrille est une longue file de petits compartiments identiques. Chaque compartiment va d'une strie Z à la suivante : c'est un **sarcomère**.
+
+          « Unité **fonctionnelle** » veut dire : la plus petite partie qui fait le travail. Quand chaque sarcomère raccourcit, tout le muscle raccourcit.
+
+          **Le piège :** écrire « myofibrille ». La myofibrille contient une longue **série** de sarcomères.
+      - id: II-1
+        points: 0.25
+        stem: |-
+          **II. Recopier** le numéro de chaque suggestion et **écrire** devant chacun « **vrai** » ou « **faux** ». **(1pt)**
+
+          **1** — Le CO₂ est un déchet minéral de la respiration cellulaire et de la fermentation alcoolique.
+        corrige_officiel: |-
+          1-vrai **(0.25)**
+        reasoning: |-
+          Vérifie les deux voies, l'une après l'autre.
+
+          - **Respiration :** glucose + 6O₂ → **6CO₂** + 6H₂O. Du CO₂ sort.
+          - **Fermentation alcoolique :** glucose → 2 éthanol + **2CO₂**. Du CO₂ sort aussi.
+
+          Le CO₂ est bien un déchet **minéral** : il ne contient plus d'énergie utilisable par la cellule. La phrase est **vraie**.
+
+          **Pour t'en souvenir :** c'est la fermentation **lactique** qui ne dégage pas de CO₂.
+      - id: II-2
+        points: 0.25
+        stem: |-
+          **2** — Les sphères pédonculées de la membrane mitochondriale externe produisent de l'ATP.
+        corrige_officiel: |-
+          2- Faux **(0.25)**
+        reasoning: |-
+          La fin est juste : les sphères pédonculées fabriquent bien l'**ATP**. L'erreur est dans le **lieu**. Elles sont sur la membrane **interne**, pas sur la membrane externe.
+
+          La phrase est donc **fausse**.
+
+          **La méthode :** dans un vrai ou faux, vérifie chaque mot. Un seul mot faux rend toute la phrase fausse.
+      - id: II-3
+        points: 0.25
+        revoir: pilote/muscle
+        stem: |-
+          **3** — Le myogramme est un dispositif expérimental utilisé pour étudier la contraction du muscle.
+        corrige_officiel: |-
+          3-Faux **(0.25)**
+        reasoning: |-
+          Deux mots se ressemblent :
+
+          - le myo**graphe** est l'**appareil** qui enregistre la contraction ;
+          - le myo**gramme** est l'**enregistrement**, la courbe obtenue.
+
+          Un « dispositif expérimental », c'est un appareil. La phrase décrit donc le myographe. Elle est **fausse**.
+
+          **Pour t'en souvenir :** le télégra**phe** envoie, le télégra**mme** est le message.
+      - id: II-4
+        points: 0.25
+        revoir: pilote/muscle
+        stem: |-
+          **4** — La striation d'une fibre musculaire est due à l'arrangement des myofilaments au sein des myofibrilles.
+        corrige_officiel: |-
+          4-Vrai. **(0.25)**
+        reasoning: |-
+          Au microscope, la fibre montre des bandes claires et des bandes sombres qui alternent.
+
+          - Là où il n'y a que des filaments **fins** (actine), la bande est **claire**.
+          - Là où il y a des filaments **épais** (myosine), la bande est **sombre**.
+
+          Les bandes viennent donc de la façon dont les myofilaments sont **rangés**. La phrase est **vraie**.
+      - id: III-1
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **III.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopier** les couples (1,…) ; (2,…) ; (3,…) ; (4,…), et **écrire** dans chaque couple la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1. L'hydrolyse de la phosphocréatine est une voie :**
+
+          a. lente permettant de régénérer l'ADP.
+
+          b. lente permettant de régénérer la phosphocréatine.
+
+          c. rapide permettant de régénérer l'ATP.
+
+          d. rapide permettant de régénérer la phosphocréatine.
+        corrige_officiel: |-
+          (1,c) **(0.5)**
+        reasoning: |-
+          Écris la réaction :
+
+          phosphocréatine + ADP → créatine + **ATP**
+
+          **Ce qu'elle fabrique :** de l'**ATP**. Les réponses a, b et d tombent.
+
+          **Sa vitesse :** une seule réaction, sans dioxygène. Elle est donc **rapide** : c'est elle qui sert dans les premières secondes d'un effort.
+
+          Réponse **c**.
+
+          **Le piège :** la réponse d. Ici, la phosphocréatine est **consommée**, pas régénérée.
+      - id: III-2
+        points: 0.5
+        stem: |-
+          **2. L'ATP est synthétisée par une réaction :**
+
+          a. de phosphorylation d'ADP.
+
+          b. de réduction d'ADP.
+
+          c. d'hydrolyse d'ADP.
+
+          d. d'oxydation d'ADP.
+        corrige_officiel: |-
+          (2,a) **(0.5)**
+        reasoning: |-
+          Compte les phosphates : l'A**D**P en a **deux**, l'A**T**P en a **trois**. Pour passer de l'un à l'autre, il faut en **ajouter un** :
+
+          ADP + Pi → ATP
+
+          Ajouter un phosphate, cela s'appelle une **phosphorylation**. Réponse **a**.
+
+          **Pour écarter les autres :** une hydrolyse coupe une molécule avec de l'eau. Une oxydation et une réduction déplacent des électrons. Aucune des trois n'ajoute de phosphate.
+      - id: III-3
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **3. La secousse musculaire isolée d'un muscle fatigué se caractérise par une :**
+
+          a. diminution de la durée de la secousse.
+
+          b. augmentation de l'amplitude.
+
+          c. diminution de la durée de la phase de latence.
+
+          d. prolongation de la durée de relâchement.
+        corrige_officiel: |-
+          (3,d) **(0.5)**
+        reasoning: |-
+          Un muscle fatigué répond **moins fort** et **plus lentement**.
+
+          - « Moins fort » : l'amplitude **diminue**. La réponse b est fausse.
+          - « Plus lentement » : les durées **s'allongent**. Les réponses a et c sont fausses.
+
+          Il reste **d** : le relâchement dure plus longtemps.
+
+          **Pourquoi le relâchement ?** Pour se relâcher, le muscle doit renvoyer les ions Ca²⁺ dans leur réservoir. Cela demande de l'ATP, et le muscle fatigué en manque.
+      - id: III-4
+        points: 0.5
+        stem: |-
+          **4. La formation de l'acétyl-CoA est accompagnée d'une :**
+
+          a. oxydation de NADH,H⁺.
+
+          b. phosphorylation du GDP.
+
+          c. décarboxylation du pyruvate.
+
+          d. réduction de FAD.
+        corrige_officiel: |-
+          (4,c) **(0.5)**
+        reasoning: |-
+          Compte les carbones. Le pyruvate en a **3**. Le groupe acétyle de l'acétyl-CoA en a **2**. Un carbone est donc parti, sous forme de **CO₂**.
+
+          Perdre un CO₂, c'est une **décarboxylation**. Réponse **c**.
+
+          **Pour écarter les autres :**
+
+          - a : à cette étape, le NAD⁺ est **réduit** en NADH,H⁺. C'est l'inverse d'une oxydation de NADH,H⁺.
+          - b et d : ces réactions ont lieu **plus tard**, dans le cycle de Krebs.
+      - id: IV
+        points: 1
+        revoir: pilote/muscle
+        stem: |-
+          **IV.** Le document ci-dessous représente un schéma de l'une des étapes de la contraction musculaire à l'échelle moléculaire. **Recopier** les numéros des différents éléments et **attribuer** à chacun d'eux le nom qui convient. **(1pt)**
+
+          [[figure:2023-r-pc-x0-document]]
+        corrige_officiel: |-
+          - 1- Actine ;
+          - 2 –troponine
+          - 3- Tropomyosine
+          - 4- Tète de myosine **(0.25x4)**
+        reasoning: |-
+          Commence par les accolades. Les numéros 1, 2 et 3 sont sur le **filament d'actine**, le numéro 4 est sur le **filament de myosine**.
+
+          Sur le filament d'actine, trois protéines, trois formes :
+
+          - **1**, les grosses boules en chapelet : l'**actine** ;
+          - **3**, la longue bande qui suit les boules : la **tropomyosine** ;
+          - **2**, le petit groupe de boules posé sur la bande : la **troponine**.
+
+          Sur le filament de myosine :
+
+          - **4**, le renflement qui touche l'actine et qui pivote : la **tête de myosine**.
+
+          **Le piège :** échanger troponine et tropomyosine. La tropo**myosine** est longue, comme un filament. La troponine est petite : c'est sur elle que se fixent les ions Ca²⁺.
+
+          **L'oubli fréquent :** écrire seulement « myosine » pour le 4. La flèche montre la **tête**.
+
+  # Hébergé ici faute de chapitre, comme les exercices 3 de 2024 : `examen_seul`, et `revoir: sans-lecon/matieres-organiques`.
+  - id: bk-2023-r-x3-pc
+    title: "Les microplastiques, de l'eau à notre corps"
+    examen_seul: true
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 3"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 4 et 5 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, page 3 sur 4 (même adresse, « corrige »). Barème : 1 + 1 + 1 + 2 = 5. Le document 1 est un
+        texte ; le document 5, un tableau ; les documents 2, 3 et 4 sont redessinés. Tournures gardées : « consommation
+        mondial », « tels que le maïs » ; dans le corrigé, « entre 1950 à 2020 », « 350 Millions » sans « de tonnes »,
+        « d'autre matière verres ».
+    intro: |-
+      Au cours de cette dernière décennie, un intérêt particulier a été porté sur la pollution en plastique pétrochimique (produit industriel à partir des dérivés de pétrole) et notamment la contamination des écosystèmes marins par les microplastiques et les nanoplastiques, qui sont des petites particules provenant de la fragmentation des déchets plastiques. Afin de comprendre quelques aspects de l'impact de la pollution en plastique sur la santé et l'environnement, on propose les données suivantes :
+
+      **Donnée 1 :** le document 1 présente certaines caractéristiques physiques des plastiques, et le document 2 représente l'évolution de la production et de la consommation mondial en plastique.
+
+      > Les caractéristiques physiques du plastique (résistance, légèreté, flexibilité et durabilité) et son faible coût, ont mené la société à augmenter sa consommation jusqu'à rendre le plastique indispensable au quotidien. Malgré ses propriétés bénéfiques pour la société, le plastique représente une menace pour l'environnement.
+
+      **Document 1**
+
+      [[figure:2023-r-pc-x3-document-2]]
+
+      **Document 2**
+    questions:
+      - id: "1"
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **1.** En **exploitant** les documents 1 et 2, **décrire** l'évolution de la production et de la consommation mondiales du plastique et **justifier** le recours à la consommation croissante du plastique. **(1pt)**
+        corrige_officiel: |-
+          **Description :**
+
+          La production et la consommation des plastiques augmentent, entre 1950 à 2020, la quantité de plastique produite est arrivée à 350 Millions, et la quantité de plastique consommé est arrivée à 250 Millions de tonnes. **(0.5)**
+
+          **Justification :**
+
+          Le recours à la consommation des plastiques est dû à ses caractéristiques physiques : résistance, légèreté, flexibilité et durabilité en plus de son coût faible. **(0.5 pt)**
+        reasoning: |-
+          **Décrire, avec le document 2.** Dis le sens, puis donne une valeur au début et une valeur à la fin.
+
+          - **Production** (trait plein) : presque rien en 1950 (environ 10 millions de tonnes), puis environ **350 millions de tonnes** en 2020.
+          - **Consommation** (tirets) : presque nulle en 1950, puis environ **250 millions de tonnes** en 2020.
+
+          Les deux courbes **augmentent**, lentement jusque vers 1980, puis de plus en plus vite. La production reste toujours au-dessus.
+
+          **Justifier, avec le document 1.** « Justifier le recours » veut dire : pourquoi en utilise-t-on autant ? La réponse est dans le texte : le plastique est **résistant, léger, flexible, durable**, et **pas cher**.
+
+          **Le piège :** oublier l'unité. L'axe est en **millions de tonnes**.
+
+          **L'oubli fréquent :** le faible coût. Il n'est pas une propriété physique, mais il fait partie de la réponse.
+      - id: "2"
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **Donnée 2 :** Pour déterminer le degré de contamination et la distribution des particules de microplastique et de nanoplastique dans un écosystème aquatique, on propose le document 3 qui présente l'évolution de la concentration de ces particules dans les maillons d'une chaîne alimentaire de cet écosystème.
+
+          [[figure:2023-r-pc-x3-document-3]]
+
+          **Document 3**
+
+          **2. En se basant** sur le document 3, **décrire** l'évolution de la concentration des particules de plastique dans cette chaîne alimentaire, puis **expliquer** la concentration observée chez le goéland argenté. **(1 pt)**
+        corrige_officiel: |-
+          **Description :**
+
+          La concentration des particules de plastique enregistrée dans les tissus des êtres vivants de la chaîne alimentaire augmente en allant du phytoplancton avec une concentration de 0,0025 ppm aux œufs de goéland argenté avec une concentration de 124 ppm. **(0.5)**
+
+          **Explication :**
+
+          La concentration observée chez le goéland argenté s'explique par l'accumulation des particules de plastique : phénomène de bioamplification (accepter phénomène de bioaccumulation). **(0.5)**
+        reasoning: |-
+          **Décrire.** Suis les flèches et lis chaque nombre : 0,0025 → 0,123 → 1,04 → 4,83 → 124 ppm. La concentration **augmente à chaque maillon**. (Le ppm veut dire « partie par million » : 1 mg pour 1 kg.)
+
+          Compare le début et la fin : 124 ÷ 0,0025 = 49 600. Il y a presque **50 000 fois** plus de plastique dans l'œuf que dans le phytoplancton.
+
+          **Expliquer.** Mets-toi à la place des animaux.
+
+          1. Le plastique n'est pas digéré, et il est mal éliminé. Il **reste** dans le corps.
+          2. Pour grandir, chaque animal mange **beaucoup** de proies. Il garde le plastique de **toutes** ses proies.
+          3. Le goéland est au **bout** de la chaîne. Il reçoit tout ce qui s'est accumulé avant lui.
+
+          Cette concentration qui grimpe de maillon en maillon s'appelle la **bioamplification**.
+
+          **L'oubli fréquent :** le mot « bioamplification » (ou « bioaccumulation »). C'est lui que le correcteur cherche.
+      - id: "3"
+        points: 1
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **Donnée 3 :** Les microplastiques et les nanoplastiques peuvent se retrouver dans les tissus du corps humain par ingestion et inhalation et provoquent des dommages au niveau de l'organisme. Le document 4 représente un schéma illustrant les effets de ces particules sur la santé humaine.
+
+          [[figure:2023-r-pc-x3-document-4]]
+
+          **Document 4**
+
+          **3. En se basant** sur les données précédentes et le document 4, **montrer** le danger de la pollution en plastique sur l'environnement et sur la santé. **(1 pt)**
+        corrige_officiel: |-
+          **Le danger de la pollution en plastique**
+
+          **-sur l'environnement :** bioaccumulation des particules de microplastiques et des nanoplastiques dans les tissus des différents êtres vivants de la chaine alimentaire. **(0.5)**
+
+          **- sur la santé :** l'inhalation et l'ingestion des microplastiques et les nanoplastiques → passage de ces particules dans le sang → perturbation du système respiratoire, maladies cardiovasculaires, réduction de la fertilité et cancer. **(0.5)**
+        reasoning: |-
+          La question a deux parties, à 0,5 point chacune. Fais deux paragraphes.
+
+          **Sur l'environnement.** Reprends ta réponse à la question 2 : les particules **s'accumulent** dans les êtres vivants, de plus en plus le long de la chaîne alimentaire.
+
+          **Sur la santé.** Suis les flèches du document 4 :
+
+          1. le plastique se casse en micro et en nanoplastiques ;
+          2. on les **respire** (inhalation) ou on les **avale** (ingestion) ;
+          3. ils passent dans le **sang**, qui les transporte partout ;
+          4. ils provoquent des problèmes respiratoires, des maladies cardiovasculaires, une baisse de la fertilité et des cancers.
+
+          **Le lien entre les deux :** l'être humain est lui aussi au bout d'une chaîne alimentaire. En mangeant du poisson, il avale le plastique que le poisson a gardé.
+
+          **L'oubli fréquent :** le passage par le **sang**. C'est lui qui explique que des organes éloignés soient touchés.
+      - id: "4"
+        points: 2
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **Donnée 4 :** Dans le but de protéger les écosystèmes et la santé humaine contre les effets néfastes des microplastiques et des nanoplastiques, des études cherchent à remplacer le plastique pétrochimique par le bioplastique à base des matières organiques naturelles tels que le maïs, la pomme de terre, les algues ou encore la banane. Le tableau du document 5 présente certaines caractéristiques de ces deux types de plastiques.
+
+          | Document 5 | Bioplastique | Plastique pétrochimique |
+          |---|:-:|:-:|
+          | **Ressources** | Renouvelables et biodégradables | Epuisables et polluantes |
+          | **Demande en pétrole lors de la fabrication** | Faible | Forte |
+          | **Rejet de gaz à effet de serre** | Faible | Elevé |
+          | **Toxicité** | Nulle | Elevée |
+          | **Coût de production** | Elevé | Faible |
+
+          **4.** En **vous basant** sur le document 5 et vos connaissances, **montrer** l'intérêt de l'utilisation des bioplastiques comme alternative des plastiques pétrochimiques. Puis **proposer** deux autres solutions adéquates pour faire face au problème de la pollution par le plastique. **(2 pt)**
+        corrige_officiel: |-
+          **L'intérêt de l'utilisation des bioplastiques comme alternative des plastiques pétrochimiques :**
+
+          les bioplastiques sont fabriqués à partir des ressources renouvelables et biodégradables et leur fabrication ne nécessite qu'une faible demande en pétrole et ne rejette qu'une faible quantité des gaz à effet de serre et leur toxicité est nulle en comparaison avec les plastiques pétrochimiques. **(0.25x4)**
+
+          **Proposition (accepter deux solutions logiques)** **(0.5x2)**
+
+          - éviter les plastiques jetables ;
+          - recycler les déchets en plastique.
+          - utiliser d'autre matière verres, bois…etc ;
+        reasoning: |-
+          **L'intérêt : 1 point, quatre idées à 0,25.** Lis le tableau ligne par ligne. Quatre lignes sont en faveur du bioplastique :
+
+          - ses ressources sont **renouvelables et biodégradables** ;
+          - il demande **peu de pétrole** ;
+          - il rejette **peu de gaz à effet de serre** ;
+          - il n'est **pas toxique**.
+
+          À chaque fois, compare avec le plastique pétrochimique. « Faible » ne veut rien dire tout seul.
+
+          La cinquième ligne, le **coût**, est contre le bioplastique : il coûte plus cher. Ce n'est pas un intérêt. Tu peux le signaler comme une limite, sans le compter dans tes quatre idées.
+
+          **Les solutions : 1 point, deux idées à 0,5.** Choisis deux gestes simples et différents :
+
+          - **utiliser moins** : éviter les objets jetables (sacs, bouteilles, pailles) ;
+          - **recycler** les déchets en plastique ;
+          - **remplacer** par du verre, du bois, du tissu ou du papier.
+
+          **Le piège :** proposer « utiliser des bioplastiques ». L'énoncé demande deux **autres** solutions.
