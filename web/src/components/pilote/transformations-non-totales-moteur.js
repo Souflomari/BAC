@@ -16,6 +16,7 @@
  * Ce qui reste local : le bouton « Tic suivant » (`tic`), les deux curseurs C et pH (`ph`), les boutons « passer ».
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./transformations-non-totales-autrement";
 import {
   fr, sciH, sciF, TN, outilsTnt, C0, V_ML, V_L, N0, PH_HCL, PH_ETH, H_ETH, XF, TAU, FOIS_H, DIFF_PH, RAP_PH, C_DIL, PH_DIL, TAU_DIL,
   NM, SAV_N, SAV_PH, FAUX, TF, TF2, RP, LIM, DC, S22, S23, S21, S12, PALIER, VIT, DILPAL, SERIE, SERIE_DEFAUTS, RING, CRANS_C, PH_MAX, phMin, hDe, tauDePh, TICS, tauEcr, tauPctEcr, TIC_5, TIC_PAL, TIC_QUI, TIC_VIT,
@@ -535,7 +536,7 @@ const CTL={
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
 root.addEventListener('click',surSaut);
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,
   reset(){S.tntTics=0;S.tntBouges=[];S.tntPos=null;},
   plain:s=>s.replace(/ ?%/g,' pour cent').replace(/τ/g,' tau ').replace(/⇄/g,' double flèche ').replace(/→/g,' flèche '),
   demonter(){root.removeEventListener('click',surSaut);}};
