@@ -62,13 +62,13 @@ Déjà transcrit : 2024 normale (exercice 1, QCM), 2024 rattrapage (exercice 1, 
 ## Sciences Mathématiques A
 
 Sujet et corrigé téléchargés de 2016 normale à 2025 normale, sauf 2021 rattrapage (**sujet tronqué**) ; 2025 rattrapage et 2026 absents.
-Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2024 rattrapage (exercice 2), 2026 normale (exercice 3).
+Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2024 normale et rattrapage (en entier), 2026 normale (exercice 3).
 
 | Épreuve | Documents à surveiller |
 |---|---|
 | 2025 normale | **caryotype** (exercice 2) ; drosophiles et cycle d'un parasite (illustrations) ; carte |
 | **2024 normale** | **tout, en mode examen** (filière `SVT-SM-A`) |
-| 2024 rattrapage | aucun impossible |
+| **2024 rattrapage** | **tout, en mode examen** (filière `SVT-SM-A`) |
 | 2023 normale, 2023 rattrapage | plantes, léopards, éléphant, coupe de gonade (illustrations) |
 | 2022 normale | **photos de caryotypes** de moustique, doublées d'un schéma (exercice 2) |
 | 2022 rattrapage | cycle de la tulipe (long à redessiner) |
@@ -79,5 +79,5 @@ Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2
 ## L'ordre conseillé
 
 1. Filière SVT 2022 rattrapage, 2023 rattrapage, 2020 normale : rien à inventer, couche texte présente.
-2. SM-A 2024 normale et rattrapage : quatre pages, peu de documents.
+2. SM-A 2024 normale et rattrapage : **fait**. Ensuite SM-A 2023 (illustrations à simplifier).
 3. Sciences Physiques 2024 rattrapage, puis 2024 normale : en partie transcrites.

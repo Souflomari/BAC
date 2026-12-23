@@ -141,12 +141,17 @@ test("la durée officielle est celle du bac : SM 4 h, la SVT des SM-A 2 h, les a
 
 test("la SVT des SM-A et celle de la filière SVT sont deux épreuves distinctes", () => {
   // Même matière, même année, même session, et parfois la même notion hôte : seul `source.filiere` les sépare.
-  const sma = EPREUVES.find((e) => e.id === "svt-sm-a-2024-normale");
-  const svt = EPREUVES.find((e) => e.id === "svt-2024-normale");
-  assert.ok(sma && svt, "les deux épreuves de 2024 normale sont listées");
-  assert.deepEqual([sma.matiere, sma.pts, sma.nbExercices, sma.restitution, sma.dureeOfficielleMin], ["svt", 20, 3, true, 120]);
-  assert.deepEqual([svt.matiere, svt.pts, svt.nbExercices, svt.restitution, svt.dureeOfficielleMin], ["svt", 20, 4, true, 180]);
-  for (const e of [sma, svt]) assert.ok(e.exercices.every((x) => x.entry.source.filiere === e.filiere), e.id);
+  for (const [session, exercicesSvt] of [["normale", 4], ["rattrapage", null]]) {
+    const sma = EPREUVES.find((e) => e.id === `svt-sm-a-2024-${session}`);
+    const svt = EPREUVES.find((e) => e.id === `svt-2024-${session}`);
+    assert.ok(sma, `la SVT des SM-A de 2024 ${session} est listée`);
+    assert.deepEqual([sma.matiere, sma.pts, sma.nbExercices, sma.restitution, sma.dureeOfficielleMin], ["svt", 20, 3, true, 120]);
+    assert.ok(sma.exercices.every((x) => x.entry.source.filiere === "SVT-SM-A"), sma.id);
+    if (exercicesSvt === null) continue; // la filière SVT n'a pas encore cette session
+    assert.ok(svt, `la SVT de la filière SVT de 2024 ${session} est listée`);
+    assert.deepEqual([svt.matiere, svt.pts, svt.nbExercices, svt.restitution, svt.dureeOfficielleMin], ["svt", 20, exercicesSvt, true, 180]);
+    assert.ok(svt.exercices.every((x) => x.entry.source.filiere === "SVT"), svt.id);
+  }
   assert.notEqual(filiereLabel("SVT-SM-A"), filiereLabel("SVT"));
   assert.notEqual(filiereLabel("SVT-SM-A"), "SVT-SM-A");
 });

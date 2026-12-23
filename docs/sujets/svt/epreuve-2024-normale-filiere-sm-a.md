@@ -22,7 +22,7 @@
 > En-tête : « شعبة العلوم الرياضية مسلك العلوم الرياضية (أ) (خيار فرنسية) », durée **2 h**, coefficient **3**.
 > Le « s » minuscule des allèles est imprimé en cursive, pour ne pas le confondre avec « S » ; rendu ici par « s ».
 
-Statut: transcrit — premier lecteur, 2026-12-23 ; second lecteur en cours.
+Statut: vérifié — second lecteur, 2026-12-23 : les 4 pages du sujet et les 3 du corrigé relues en images, couche texte comparée ; documents, barème, durée, coefficient conformes ; calculs refaits.
 
 ---
 
@@ -254,11 +254,11 @@ Les deux gènes sont indépendants. **(0.25 pt)**
 
 **L'interprétation chromosomique du deuxième croisement :**
 
-| | F₁ ♀ | ♂ Individu double homozygote |
-|---|:-:|:-:|
-| Phénotypes : | [S ; B] | [s ; b] |
-| Génotypes : **(0.25 pt)** | (S//s ; B//b) | (s//s ; b//b) |
-| Gamètes : **(0.5 pt)** | ¼ S/B/ ; ¼ S/b/ ; ¼ s/B/ ; ¼ s/b/ | s/b/ 1 |
+| | F₁ ♀ | × | ♂ Individu double homozygote |
+|---|:-:|:-:|:-:|
+| Phénotypes : | [S ; B] | | [s ; b] |
+| Génotypes : **(0.25 pt)** | (S//s ; B//b) | | (s//s ; b//b) |
+| Gamètes : **(0.5 pt)** | ↓ ¼ S/B/ ; ¼ S/b/ ; ¼ s/B/ ; ¼ s/b/ | | ↓ s/b/ 1 |
 
 Échiquier de croisement **(0.5 pt)**
 
@@ -438,7 +438,8 @@ Pour évaluer le degré d'homogénéité d'une population statistique, on calcul
 
 **Représentation** des polygones des deux populations :
 
-*Figure du corrigé :* axe vertical « Nombre de plants », gradué de 0 à 60 de 10 en 10 ; axe horizontal « Classes », 16 à 32 de 2 en 2.
+*Figure du corrigé :* axe vertical « Nombre de plants », gradué de 0 à 60 de 10 en 10 ; axe horizontal « Classes », une graduation par classe,
+nombres de 16 à 32 de 2 en 2. Les points ronds aux sommets sont ajoutés dans la figure redessinée.
 « Population statistique P » en trait plein, « Population statistique P' » en tirets ; les sommets sont ceux des documents 1 et 2.
 
 - Respect de l'échelle des deux axes **(0.5 pt)**, polygones corrects **(0.5 pt)** pour chaque population.
@@ -484,4 +485,4 @@ La variété T₂ est la plus adaptée au climat sec. **(0.25 pt)**
 
 **Justification :** Les deux variétés sont cultivées dans les mêmes conditions de sécheresse et on a obtenu une moyenne arithmétique, un mode et un degré d'homogénéité plus élevés chez P' **(0.25 pt)**
 
-*(« Donnée1 », « vitamines , en », « Echelle » : tels quels. Contrôle, non officiel : P, n = 280, moyenne 19,7214, écart type 2,2235, coefficient 0,1127 ; P', n = 280, moyenne 27,657, écart type 2,149 — le sujet imprime 2.14 —, coefficient 0,0777.)*
+*(« Donnée1 », « vitamines , en », « Echelle » : tels quels. L'espace après « lycopersicum » n'est pas gardée. Contrôle, non officiel : P, n = 280, moyenne 19,7214, écart type 2,2235, coefficient 0,1127 ; P', n = 280, moyenne 27,657, écart type 2,149 — le sujet imprime 2.14 —, coefficient 0,0777.)*

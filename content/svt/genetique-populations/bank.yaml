@@ -187,3 +187,240 @@ entries:
           Les deux variétés poussent en climat sec. **T₂** donne plus de fruits par plant, et ses plants sont plus réguliers. On choisit **T₂**.
 
           **L'oubli fréquent :** répondre « P' ». La question demande la **variété** : écris T₂.
+
+  - id: bk-2024-r-x0-sma
+    title: "Restitution des connaissances"
+    intro: |-
+      L'utilisation d'une calculatrice non programmable est autorisée
+    examen_seul: true
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session rattrapage, filière Sciences Mathématiques A, code RS 36F, page 1 sur 4, durée 2 h, coefficient 3
+        (examen-national-svt-sciences-maths-a-2024-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, page 1 sur 3.
+        Barème : I 2 (0,5 x 4) + II 2 (0,5 x 4) + III 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II est servi donnée
+        par donnée. Les réponses du corrigé, imprimées sur une ligne, sont servies question par question.
+    questions:
+      - id: I-1-a
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **I. Répondez** sur votre feuille de production aux questions suivantes :
+
+          **1. Définissez** les expressions suivantes en biométrie : **(1 pt)**
+
+          **a.** Variable ;
+        corrige_officiel: |-
+          **1. Accepter toute définition correcte, à titre d'exemple :**
+
+          **a. Variable :** Un caractère quantitatif mesurable, pouvant être représenté par différentes valeurs. **(0.5 pt)**
+        reasoning: |-
+          Une bonne définition dit deux choses :
+
+          - **ce que c'est** : un caractère qu'on peut **mesurer** ou **compter** ;
+          - **pourquoi ce nom** : il prend **plusieurs valeurs**, selon l'individu.
+
+          Un exemple aide : le nombre de fruits d'un plant, la longueur d'une graine.
+
+          **Le piège :** confondre la variable et sa fréquence. La variable, c'est ce qu'on mesure. La fréquence, c'est le nombre d'individus qui ont cette valeur.
+      - id: I-1-b
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **b.** Sélection artificielle.
+        corrige_officiel: |-
+          **b. Sélection artificielle :** Technique qui consiste à prendre des individus qui possèdent un phénotype désiré et les faire croiser entre eux dans le but d'améliorer un caractère génétique quantitatif **(0.5pt)**
+        reasoning: |-
+          Raconte ce que fait l'éleveur ou l'agriculteur, en trois temps :
+
+          - il **choisit** les individus qui ont le caractère voulu, par exemple les plus grosses graines ;
+          - il les **croise** entre eux ;
+          - il cherche à **améliorer** ce caractère dans la descendance.
+
+          **L'oubli fréquent :** le but. Sans « pour améliorer un caractère », ta phrase décrit un simple croisement.
+      - id: I-2-a
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **2. Citez** : **(1 pt)**
+
+          **a.** Deux caractéristiques d'une population statistique de race pure.
+        corrige_officiel: |-
+          **2. Accepter toute réponse correcte, à titre d'exemple :**
+
+          **a. Deux caractéristiques de la population statistique de race pure :**
+
+          - Distribution unimodale des fréquences **(0.25 pt)**
+          - Inefficacité de la sélection artificielle dans cette population **(0.25 pt)**
+        reasoning: |-
+          Dans une race pure, tous les individus ont le **même** patrimoine génétique pour ce caractère. Les petites différences viennent du milieu.
+
+          Deux conséquences :
+
+          - les valeurs se groupent autour d'**une seule** valeur : la distribution est **unimodale** ;
+          - choisir les plus grands ne change rien, car leurs allèles sont les mêmes que ceux des petits : la sélection est **inefficace**.
+      - id: I-2-b
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **b.** Deux intérêts de la représentation graphique par polygone de la distribution des fréquences de la variation d'un caractère quantitatif dans une population statistique.
+        corrige_officiel: |-
+          **b. Deux intérêts de l'établissement du polygone de la distribution des fréquences d'un caractère dans une population statistique** :
+
+          - Illustrer la variation quantitative **(0.25 pt)**
+          - Illustrer l'efficacité de la sélection artificielle **(0.25 pt)**
+        reasoning: |-
+          Demande-toi ce que tu **vois** sur un polygone, et que le tableau cache.
+
+          - On voit d'un coup d'œil **comment le caractère varie** : où sont les valeurs fréquentes, et si elles sont serrées ou étalées.
+          - On peut **comparer** le polygone des parents et celui des descendants. S'il s'est déplacé, la sélection a été **efficace**.
+
+          Le corrigé accepte toute réponse correcte. Par exemple : compter les sommets, pour savoir si la population est homogène.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** sur votre feuille de production les couples **(1,…), (2,…), (3,…), (4,…)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1. La variance est un paramètre statistique de :**
+
+          **a.** position qui désigne la distribution des valeurs de la variable autour du mode ;
+
+          **b.** dispersion qui désigne la distribution des valeurs de la variable autour du mode ;
+
+          **c.** position qui désigne la distribution des valeurs de la variable autour de la moyenne ;
+
+          **d.** dispersion qui désigne la distribution des valeurs de la variable autour de la moyenne.
+        corrige_officiel: |-
+          **(1 , d)** — **(0.5 pt)**
+        reasoning: |-
+          Deux choix se croisent.
+
+          - **Position ou dispersion ?** La variance dit si les valeurs sont serrées ou étalées. C'est un paramètre de **dispersion**. On élimine a et c.
+          - **Autour du mode ou de la moyenne ?** Dans sa formule, on calcule l'écart entre chaque valeur et la **moyenne**. On élimine b.
+
+          Réponse **d**.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **2. L'homogénéité des populations statistiques :**
+
+          **a.** augmente avec la diminution de l'écart type ;
+
+          **b.** diminue avec la diminution du mode ;
+
+          **c.** diminue avec l'augmentation de l'effectif de la population ;
+
+          **d.** augmente avec l'augmentation de l'intervalle de confiance.
+        corrige_officiel: |-
+          **(2 , a)** — **(0.5 pt)**
+        reasoning: |-
+          **Homogène** veut dire : les individus se ressemblent, leurs valeurs sont serrées autour de la moyenne. L'**écart type** mesure justement l'étalement. Plus il est petit, plus la population est homogène : **a**.
+
+          On élimine les autres :
+
+          - **b** : le mode dit **où** est la valeur la plus fréquente, pas si les valeurs sont serrées.
+          - **c** : ajouter des individus ne les rend pas plus différents.
+          - **d** : un intervalle plus large veut dire des valeurs plus étalées. C'est le contraire.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **3. Dans une population statistique homogène, le mode est un paramètre statistique de :**
+
+          **a.** position qui représente la plus grande valeur de la fréquence ;
+
+          **b.** position qui représente la valeur de la variable qui a la plus grande fréquence ;
+
+          **c.** dispersion qui représente la valeur de la variable qui a la plus grande fréquence ;
+
+          **d.** dispersion qui représente la plus grande valeur de la fréquence.
+        corrige_officiel: |-
+          **(3 , b)** — **(0.5 pt)**
+        reasoning: |-
+          - **Position ou dispersion ?** Le mode est un endroit sur l'axe de la variable : **position**. On élimine c et d.
+          - **Que lit-on ?** Trouve le sommet du polygone, puis descends sur l'axe **horizontal**. Le mode est la **valeur de la variable** qu'on y lit. On élimine a.
+
+          Réponse **b**.
+
+          **Exemple :** 45 plants ont 20 fruits, et c'est la classe la plus fréquente. Le mode est **20 fruits**, pas 45.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **4. Dans le cas de la variation discontinue, la variable peut prendre un nombre :**
+
+          **a.** limité de valeurs décimales de son intervalle de variation ;
+
+          **b.** illimité de valeurs décimales de son intervalle de variation ;
+
+          **c.** limité de valeurs entières de son intervalle de variation ;
+
+          **d.** illimité de valeurs entières de son intervalle de variation.
+        corrige_officiel: |-
+          **(4 , c)** — **(0.5 pt)**
+        reasoning: |-
+          Prends un exemple de variation discontinue : le nombre de petits par portée, entre 1 et 8.
+
+          - Une portée de 3,7 petits n'existe pas : les valeurs sont **entières**. On élimine a et b.
+          - Entre 1 et 8, il n'y a que 8 valeurs possibles : leur nombre est **limité**. On élimine d.
+
+          Réponse **c**.
+
+          **Pour comparer :** une longueur peut valoir 12,3 ou 12,34 mm. C'est la variation **continue**.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/biometrie
+        stem: |-
+          **III. Recopiez,** sur votre feuille de production, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre « **Vrai** » ou « **Faux** ». **(1pt)**
+
+          **a.** Le diagramme en bâtons est utilisé pour représenter graphiquement la distribution des fréquences des caractères quantitatifs à variation discontinue.
+        corrige_officiel: |-
+          **(a , vrai )** — **(0.25 pt)**
+        reasoning: |-
+          Variation discontinue : des valeurs séparées, 1, 2, 3… On trace un **bâton** par valeur, avec un vide entre deux bâtons. **Vrai**.
+
+          Pour une variation **continue**, on utilise un histogramme : des rectangles collés.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/biometrie
+        stem: |-
+          **b.** Pour calculer la variance on utilise le mode, les valeurs et les fréquences de la variable.
+        corrige_officiel: |-
+          **(b , faux )** — **(0.25 pt)**
+        reasoning: |-
+          Rappelle-toi la formule : on prend l'écart entre chaque valeur et la **moyenne**, on le met au carré, on multiplie par la fréquence.
+
+          Les valeurs et les fréquences y sont bien. Mais le mode n'y est pas : c'est la **moyenne** qu'il faut. **Faux**.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/biometrie
+        stem: |-
+          **c.** La sélection artificielle dans toute population statistique à distribution unimodale est inefficace.
+        corrige_officiel: |-
+          **(c , faux)** — **(0.25 pt)**
+        reasoning: |-
+          Le mot à surveiller est « **toute** ».
+
+          Une race pure a une distribution unimodale. Mais l'inverse n'est pas toujours vrai : une population peut avoir un seul sommet et réunir pourtant des individus aux allèles différents. Dans ce cas, la sélection peut être **efficace**. **Faux**.
+
+          **À retenir :** un seul sommet ne **prouve** pas la race pure. C'est l'inefficacité de la sélection qui le montre.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/biometrie
+        stem: |-
+          **d.** Dans une représentation graphique de la distribution des fréquences d'une variation quantitative discontinue, les valeurs de la variable sont portées sur l'axe des ordonnées.
+        corrige_officiel: |-
+          **(d , faux)** — **(0.25 pt)**
+        reasoning: |-
+          L'axe des **ordonnées** est l'axe vertical. On y met les **fréquences**.
+
+          Les valeurs de la variable vont en bas, sur l'axe des **abscisses**. **Faux**.

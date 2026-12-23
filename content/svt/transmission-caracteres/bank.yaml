@@ -736,6 +736,8 @@ entries:
         dans le corrigé, « est égale à ». Le « s » minuscule des allèles est imprimé en cursive ; rendu par « s ».
         Le corrigé écrit les génotypes liés en fraction à double trait. Document 3 : drosophiles simplifiées.
     intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
       Pour étudier l'emplacement relatif, sur les chromosomes, des loci de trois gènes chez la drosophile : le gène **ss** (spineless) contrôlant "la longueur des soies", le gène **bw** (brown) contrôlant "la couleur des yeux" et le gène **eb** (ebony) contrôlant "la couleur du corps", On propose les données suivantes :
 
       **Donnée 1 :**
@@ -780,7 +782,7 @@ entries:
 
           **1. Qui domine ?** Regarde la F₁ : toutes les mouches ont des soies normales et des yeux rouges. Ce qui se voit est **dominant**. Ce qui a disparu, soies courtes et yeux marron, est **récessif**.
 
-          **2. Autosome ou chromosome sexuel ?** Lis la remarque : le croisement réciproque (on échange les sexes des parents) donne les **mêmes** résultats. Le sexe ne joue pas : les deux gènes sont sur des **autosomes**.
+          **2. Autosome ou chromosome sexuel ?** Lis la remarque : le croisement réciproque (on échange les sexes des parents) donne les **mêmes** résultats. Le sexe ne joue pas : les deux gènes sont sur des **autosomes**. Ce raisonnement est expliqué dans la leçon « Hérédité liée au sexe et codominance ».
 
           **3. Liés ou indépendants ?** Regarde le croisement 2. Le mâle a les deux caractères récessifs : c'est un **croisement-test**. On trouve 782, 776, 768 et 780 : quatre phénotypes, à peu près **un quart** chacun. Les deux gènes sont **indépendants**.
 
@@ -796,11 +798,11 @@ entries:
         corrige_officiel: |-
           **L'interprétation chromosomique du deuxième croisement :**
 
-          | | F₁ ♀ | ♂ Individu double homozygote |
-          |---|:-:|:-:|
-          | Phénotypes : | [S ; B] | [s ; b] |
-          | Génotypes : **(0.25 pt)** | (S//s ; B//b) | (s//s ; b//b) |
-          | Gamètes : **(0.5 pt)** | ¼ S/B/ ; ¼ S/b/ ; ¼ s/B/ ; ¼ s/b/ | s/b/ 1 |
+          | | F₁ ♀ | × | ♂ Individu double homozygote |
+          |---|:-:|:-:|:-:|
+          | Phénotypes : | [S ; B] | | [s ; b] |
+          | Génotypes : **(0.25 pt)** | (S//s ; B//b) | | (s//s ; b//b) |
+          | Gamètes : **(0.5 pt)** | ↓ ¼ S/B/ ; ¼ S/b/ ; ¼ s/B/ ; ¼ s/b/ | | ↓ s/b/ 1 |
 
           Échiquier de croisement **(0.5 pt)**
 
@@ -815,7 +817,7 @@ entries:
           - **La femelle F₁** vient de deux races pures différentes. Elle a un allèle de chaque : S//s et B//b.
           - **Le mâle** montre les deux caractères récessifs. Un seul génotype possible : s//s et b//b.
 
-          **Les gamètes.** Un gamète prend **un** allèle de chaque gène. Les gènes sont indépendants, donc la femelle fait quatre gamètes en parts égales : ½ × ½ = **¼** chacun. Le mâle n'en fait qu'une sorte : s b.
+          **Les gamètes.** Un gamète prend **un** allèle de chaque gène. Les gènes sont indépendants, donc la femelle fait quatre gamètes en parts égales : ½ × ½ = **¼** chacun. Le mâle n'en fait qu'une sorte : s/ b/. Un génotype s'écrit avec deux traits (S//s), un gamète avec **un seul** (S/) : il n'a qu'un chromosome de la paire.
 
           **L'échiquier** n'a donc qu'une ligne et quatre cases. Le gamète du mâle ne cache rien : chaque case montre directement le gamète de la femelle.
 
@@ -909,3 +911,368 @@ entries:
           **Pour aller plus loin :** il y a deux sortes de recombinés, donc 6 % chacune, et deux sortes de parentaux, donc 44 % chacune.
 
           **Le piège :** prendre 58 ou 70 directement. Ce sont des positions depuis le haut du chromosome, pas la distance **entre** les deux gènes.
+
+  - id: bk-2024-r-x1-sma
+    title: "La méiose, en schémas et en ADN"
+    examen_seul: true
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session rattrapage, filière Sciences Mathématiques A, code RS 36F, page 2 sur 4
+        (examen-national-svt-sciences-maths-a-2024-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 1 et 2
+        sur 3. Barème : 1,5 + 1 + 1,5 + 0,5 + 0,5 = 5. Coquilles gardées : « "d " », « Á partir » ; dans le corrigé, « tout schéma
+        correcte », « chromosomes correctes », « (1 2, 3') » sans virgule. Document 1 : schémas redessinés, sur deux lignes au
+        lieu d'une. Le corrigé n'imprime pas de schéma pour la question 2 : celui du raisonnement est de nous.
+    note_maison: |-
+      **La question 4 va plus loin que la figure d.** Dans la cellule dessinée, 1, 2 et 3 partent déjà ensemble vers le même pôle. Sans crossing-over, cette cellule-là ne peut donner que deux combinaisons : (1, 2, 3) et (1', 2', 3'). Le corrigé accepte les huit combinaisons possibles **quand chaque paire se sépare au hasard**. Le jour du bac, c'est ce qu'il faut donner.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Pour mettre en évidence le rôle de la méiose dans la reproduction sexuée chez les êtres vivants diploïdes, on propose les données suivantes :
+
+      - **Donnée 1 :**
+
+      L'observation microscopique d'une cellule mère des gamètes chez un animal, pendant différents stades de la méiose, a permis de réaliser les schémas représentés par les figures du document 1.
+
+      [[figure:2024-r-sma-x1-document-1]]
+    questions:
+      - id: "1"
+        revoir: pilote/meiose
+        stem: |-
+          **1. Dégagez, en justifiant** votre réponse, la formule chromosomique de la cellule à chacun des stades représentés par les figures "a", "b" et "c" du document 1. **(1.5 pt)**
+        corrige_officiel: |-
+          **Les formules chromosomiques** :
+
+          - Figure « a »: 2n=6 ou 2n= 3AA → présence de trois couples de chromosomes **(0.5pt)**
+          - Figure « b » : n=3 ou n= 3A → présence de trois chromosomes chacun en un seul exemplaire. **(0.5pt)**
+          - Figure « c » : n=3 ou n= 3A → présence de trois chromosomes chacun en un seul exemplaire. **(0.5pt)**
+        reasoning: |-
+          Pour chaque figure, pose deux questions : **combien de chromosomes ?** Vont-ils **par paires** ?
+
+          | Figure | Ce qu'on voit | Formule |
+          |---|---|---|
+          | a | 6 chromosomes, en 3 paires : un gris face à un noir | **2n = 6** |
+          | b | 3 chromosomes de tailles différentes, chacun seul | **n = 3** |
+          | c | 3 chromosomes, chacun seul | **n = 3** |
+
+          Par paires : la cellule est **diploïde**, on écrit 2n. Chacun seul : elle est **haploïde**, on écrit n.
+
+          **Et l'écriture 3AA ?** A veut dire « autosomes ». 3AA : trois paires d'autosomes. 3A : trois autosomes seuls. La remarque du document dit que seuls les autosomes sont dessinés.
+
+          **Le piège :** compter les chromatides. Dans la figure b, chaque chromosome a deux chromatides, mais il ne compte que pour **un**. Compte les centromères, là où les chromatides se touchent.
+      - id: "2"
+        revoir: pilote/meiose
+        stem: |-
+          **2. Représentez**, par un schéma légendé, la cellule de la figure b au stade suivant. **(1 pt)**
+        corrige_officiel: |-
+          **Schéma légendé d'une cellule à la métaphase II (**accepter tout schéma correcte qui comprend les éléments suivants) **:**
+
+          - Nombre, position et aspect des chromosomes correctes **:** **(0.5 pt)**
+          - Titre du schéma et légende : **(0.5 pt)**
+        reasoning: |-
+          **1. Quel est le stade de la figure b ?** Les chromosomes sont condensés, en désordre, et le fuseau commence à se former : c'est une **prophase**. Il n'y a que 3 chromosomes, chacun seul : c'est donc la prophase **II**.
+
+          **2. Quel est le stade suivant ?** Après la prophase II vient la **métaphase II**.
+
+          **3. Que dessiner ?**
+
+          - **Le nombre** : 3 chromosomes, un grand, un moyen, un petit.
+          - **L'aspect** : chacun a encore **deux** chromatides.
+          - **La position** : alignés au milieu, sur la plaque équatoriale, entre les deux asters.
+
+          Voici un schéma possible. Il est de nous : le corrigé n'en imprime pas.
+
+          [[figure:2024-r-sma-x1-metaphase-2]]
+
+          **Ne perds pas 0,5 point :** écris le **titre** et les **légendes**. Reprends les mots du document 1 : aster, fuseau de division, membrane plasmique.
+
+          **Le piège :** dessiner des paires, comme dans la figure a. Ce serait une métaphase **I**.
+      - id: "3"
+        revoir: pilote/meiose
+        stem: |-
+          - **Donnée 2 :**
+
+          L'étude de la variation de la quantité d'ADN, dans une cellule mère des gamètes avant et pendant la méiose, par des techniques spécifiques, a permis d'établir le graphe du document 2.
+
+          [[figure:2024-r-sma-x1-document-2]]
+
+          **3. Déterminez, en justifiant** votre réponse, pour chacune des figures "a", "b" et "c" (document 1) le segment de la courbe (document 2) qui lui correspond. **(1.5 pt)**
+        corrige_officiel: |-
+          **Segment correspondant à chaque figure :**
+
+          - Figure « a »: segment CD → cellule diploïde avec des chromosomes bichromatidiens **(0.5pt)**
+          - Figure « b » : segment EF → cellule haploïde avec des chromosomes bichromatidiens **(0.5pt)**
+          - Figure « c » : segment GH → cellule haploïde avec des chromosomes monochromatidiens **(0.5pt)**
+        reasoning: |-
+          **Lis d'abord la courbe.**
+
+          - De B à C, l'ADN double : q devient 2q. C'est la copie de l'ADN, avant la méiose.
+          - De D à E, il est divisé par deux : c'est la fin de la **première** division.
+          - De F à G, il est encore divisé par deux : c'est la fin de la **deuxième** division.
+
+          **Place ensuite chaque figure.** Regarde deux choses : le nombre de chromosomes et le nombre de chromatides.
+
+          | Figure | Chromosomes | Chromatides | ADN | Segment |
+          |---|---|---|:-:|:-:|
+          | a | 2n | deux | 2q | **CD** |
+          | b | n | deux | q | **EF** |
+          | c | n | une | q/2 | **GH** |
+
+          **Le piège :** répondre AB pour la figure b, parce que l'ADN vaut aussi q. Sur AB, la cellule est diploïde et l'ADN n'est pas encore copié. La figure b est haploïde : on est **après** la première division.
+      - id: "4"
+        revoir: pilote/meiose
+        stem: |-
+          **4.** En utilisant les numéros des chromosomes, **proposez** quatre combinaisons chromosomiques possibles des gamètes issus de la cellule représentée par la figure "d " du document 1. (Les schémas ne sont pas demandés). **(0.5 pt)**
+        corrige_officiel: |-
+          **Accepter 4 combinaisons parmi (donner 0.25 pt pour deux combinaisons correctes) :**
+
+          (1, 2, 3) ; (1', 2', 3') ; (1', 2, 3) ; (1, 2', 3') ; (1, 2', 3) ;(1', 2, 3') ;(1 2, 3') ;(1', 2', 3).
+        reasoning: |-
+          Un gamète reçoit **un** chromosome de chaque paire :
+
+          - 1 **ou** 1' ;
+          - 2 **ou** 2' ;
+          - 3 **ou** 3'.
+
+          Deux choix, trois fois : 2 × 2 × 2 = **8** combinaisons possibles. On t'en demande quatre.
+
+          **Une façon de ne pas se tromper :** écris une combinaison, puis son contraire. Par exemple (1, 2, 3) et (1', 2', 3'), puis (1, 2', 3) et (1', 2, 3').
+
+          **Le piège :** écrire (1, 1', 2). Les chromosomes 1 et 1' forment une paire : un gamète n'en reçoit qu'un. Et il en faut trois, pas deux.
+      - id: "5"
+        revoir: pilote/meiose
+        stem: |-
+          **5.** Á partir de tout ce qui précède, **déduisez** les rôles de la méiose dans la reproduction sexuée. **(0.5 pt)**
+        corrige_officiel: |-
+          **Rôles de la méiose :**
+
+          - Réduction chromatique des cellules de l'état diploïde « 2n » à l'état haploïde « n » lors de la formation des gamètes **(0.25 pt)**
+          - Diversification génétique des gamètes par brassage chromosomique **(0.25 pt)**
+        reasoning: |-
+          « À partir de tout ce qui précède » : chaque rôle est déjà dans tes réponses.
+
+          - **Questions 1 et 3** : la cellule passe de 2n = 6 à n = 3. La méiose **divise par deux** le nombre de chromosomes. La fécondation pourra alors rétablir 2n.
+          - **Question 4** : huit combinaisons sont possibles. La méiose fait des gamètes **différents** : elle crée de la **diversité**.
+
+          **Ce que tu écris :** deux phrases, une par rôle. Une seule idée ne donne que la moitié des points.
+
+  - id: bk-2024-r-x2-sma
+    title: "Ailes, corps et yeux de la drosophile"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session rattrapage, filière Sciences Mathématiques A, code RS 36F, page 3 sur 4
+        (examen-national-svt-sciences-maths-a-2024-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 2 et 3
+        sur 3. Barème : 0,75 + 0,5 + 0,5 + 1 + 1 + 1,25 = 5. Coquilles gardées : « 0. 5 pt » ; dans le corrigé, « Les proportions
+        attendus », « 16.90 cM » et l'échelle « 1 cM ». Transcription vérifiée par un second lecteur :
+        docs/sujets/svt/heredite-liee-au-sexe-codominance.md.
+    note_maison: |-
+      **Les nombres du croisement 4 ne vont pas avec ses parents.** Les F'₁ du croisement 3 sont des femelles $X^{R}X^{r}$ et des mâles $X^{r}Y$. En les croisant, on attend autant d'yeux rouges que d'yeux framboise : sur 1 000 mouches, environ 375, 375, 125 et 125. Le sujet imprime 564, 185, 189 et 62. Ce sont les nombres qu'on attend avec les F'₁ du croisement **réciproque**. Aucune question ne demande de calcul sur ces nombres : tes réponses ne changent pas.
+
+      **Sur la carte du corrigé,** l'échelle est légendée « 1 cM ». Il faut lire **1 cm**, qui représente 2 cM : c'est l'échelle demandée. Et 545 ÷ 3 223 × 100 fait 16,909… : on arrondit à 16,91 ; le corrigé a coupé à 16.90. Les deux conviennent.
+    intro: |-
+      Pour étudier le mode de transmission de trois caractères héréditaires chez la drosophile "la forme des ailes, la couleur du corps et la couleur des yeux", on réalise deux séries de croisements :
+
+      - Dans la première série de croisements, on utilise deux races pures de drosophiles P₁ et P₂ :
+        - P₁ à "corps gris" et "ailes normales" ;
+        - P₂ à "corps black" et "ailes vestigiales".
+
+        Les résultats sont présentés dans le tableau du document 1.
+      - Dans la deuxième série de croisements, on utilise deux races pures de drosophiles P₃ et P₄ :
+        - P₃ à "corps gris" et "yeux framboise" ;
+        - P₄ à "corps black" et "yeux rouges".
+
+        Les résultats sont présentés dans le tableau du document 2.
+
+      **Document 1**
+
+      | 1ère série de croisements | Croisement 1 | Croisement 2 |
+      |---|---|---|
+      | **Parents** | P₁ x P₂ | (F₁) ♀ x ♂ (corps black et ailes vestigiales) |
+      | **Résultats** | **F₁** : corps gris et ailes normales. | **F₂** : - 1327 corps gris et ailes normales. |
+      | | | - 1351 corps black et ailes vestigiales. |
+      | | | - 270 corps black et ailes normales. |
+      | | | - 275 corps gris et ailes vestigiales. |
+
+      **Document 2**
+
+      | 2ème série de croisements | Croisement 3 | Croisement 4 |
+      |---|---|---|
+      | **Parents** | P₃ ♀ x ♂ P₄ | F'₁ x F'₁ |
+      | **Résultats** | **F'₁** : - ♀ corps gris et yeux rouges. | **F'₂** : - 564 corps gris et yeux rouges. |
+      | | - ♂ corps gris et yeux framboise. | - 185 corps gris et yeux framboise. |
+      | | **Remarque :** le croisement réciproque donne une génération uniforme à "corps gris" et "yeux rouges" | - 189 corps black et yeux rouges. |
+      | | | - 62 corps black et yeux framboise. |
+    questions:
+      - id: "1"
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **1.** En vous appuyant sur les données des deux documents 1 et 2, **déterminez, en justifiant** votre réponse, la relation de dominance entre les allèles des trois gènes étudiés. **(0.75 pt)**
+        corrige_officiel: |-
+          **La relation de dominance entre les allèles des trois gènes étudiés :**
+
+          - La génération F₁ est homogène avec un phénotype [corps gris ; ailes normales] donc :
+            - → l'allèle responsable de la couleur grise du corps est dominant et l'allèle responsable de la couleur black du corps est récessif **(0.25 pt)**
+            - → l'allèle responsable de la forme normale des ailes est dominant et l'allèle responsable de la forme vestigiale des ailes est récessif **(0.25 pt)**
+          - Le croisement réciproque du croisement 3 donne une génération uniforme à phénotype [corps gris ; yeux rouges] donc :
+            - → l'allèle responsable de la couleur rouge des yeux est dominant et l'allèle responsable de la couleur framboise est récessif **(0.25 pt)**
+        reasoning: |-
+          Cherche une génération **uniforme**, née de deux races pures. Le caractère qu'on y voit est **dominant**.
+
+          - **Corps et ailes** : la F₁ du croisement 1 est toute « corps gris, ailes normales ». Gris domine black. Normales domine vestigiales.
+          - **Yeux** : la F'₁ du croisement 3 n'est **pas** uniforme. Les femelles ont les yeux rouges, les mâles les yeux framboise. Lis la **remarque** : le croisement réciproque donne une génération uniforme, aux yeux rouges. Rouge domine framboise.
+
+          **Ce que tu écris :** trois réponses, une par gène, chacune avec sa génération.
+
+          **Le piège :** conclure sur les yeux avec le croisement 3 seul. Il donne les deux couleurs.
+      - id: 2-a
+        revoir: pilote/transmission
+        stem: |-
+          **2.** En vous appuyant sur les résultats des croisements 2 et 3, **montrez** que :
+
+          **a.** le gène responsable de la couleur du corps et le gène responsable de la forme des ailes sont liés**.** **(0.5 pt)**
+        corrige_officiel: |-
+          **a.** Le gène responsable de la couleur du corps et le gène responsable de la forme des ailes sont liés car : le croisement 2 est un croisement-test qui a donné une génération F₂ composée de deux phénotypes parentaux de proportions supérieures à celles des deux phénotypes recombinés **(0. 5 pt)**
+        reasoning: |-
+          Le croisement 2 est un **croisement-test** : le mâle a les deux caractères récessifs.
+
+          Compare les quatre nombres :
+
+          - **comme les parents** : 1327 et 1351, soit environ 83 % des mouches ;
+          - **mélangés (recombinés)** : 270 et 275, soit environ 17 %.
+
+          Avec deux gènes indépendants, on aurait quatre quarts égaux. Ici, les phénotypes parentaux sont bien **plus nombreux**. Les deux allèles d'un même chromosome voyagent le plus souvent ensemble : les gènes sont **liés**.
+
+          **Ce que tu écris :** « croisement-test », puis « phénotypes parentaux supérieurs aux phénotypes recombinés ».
+      - id: 2-b
+        points: 0.5
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **b.** le gène responsable de la couleur du corps et le gène responsable de la couleur des yeux sont indépendants**.** **(0. 5 pt)**
+        corrige_officiel: |-
+          **b.** Le gène responsable de la couleur du corps et le gène responsable de la couleur des yeux sont indépendants car :
+
+          \+ Pour le caractère "couleur des yeux" : la génération F'₁ est hétérogène et le croisement réciproque donne une génération uniforme → le gène responsable est porté par le chromosome sexuel X **(0.25 pt)**
+
+          \+ Pour le caractère "couleur du corps" : la génération F'₁ est homogène, de même pour la génération issue du croisement réciproque → le gène responsable est porté par un autosome. **(0.25 pt)**
+        reasoning: |-
+          L'idée : si deux gènes sont sur **deux chromosomes différents**, ils sont indépendants. Trouve donc le chromosome de chacun.
+
+          Compare le croisement 3 et son réciproque.
+
+          | Caractère | Croisement 3 | Réciproque | On en déduit |
+          |---|---|---|---|
+          | Yeux | ♀ rouges, ♂ framboise | tous rouges | résultats différents : gène sur **X** |
+          | Corps | tous gris | tous gris | mêmes résultats : gène sur un **autosome** |
+
+          Dans le croisement 3, les fils ont les yeux de leur **mère** (framboise). C'est normal : un fils reçoit son X de sa mère.
+
+          Un gène sur X, l'autre sur un autosome : ils sont **indépendants**.
+
+          **Le piège :** se servir des nombres du croisement 4. La question demande les croisements 2 et 3.
+      - id: "3"
+        revoir: pilote/meiose
+        stem: |-
+          **3. Déduisez** en **justifiant** votre réponse, le phénomène qui explique l'apparition des phénotypes recombinés dans chacune des deux générations F₂ et F'₂. **(1 pt)**
+        corrige_officiel: |-
+          **Le phénomène qui explique l'apparition des phénotypes recombinés dans chacune des deux générations F₂ et F'₂ :**
+
+          - La génération F₂ : brassage intrachromosomique (ou crossing-over) → les deux gènes sont liés **(0.25 pt ×2)**
+          - La génération F'₂ :brassage interchromosomique → les deux gènes sont indépendants **(0.25 pt ×2)**
+        reasoning: |-
+          La question 2 te donne tout. Il suffit de relier.
+
+          - **F₂** : corps et ailes, gènes **liés**, donc sur le même chromosome. Pour séparer leurs allèles, il faut un échange entre homologues : le **crossing-over**, c'est-à-dire le brassage **intra**chromosomique.
+          - **F'₂** : corps et yeux, gènes **indépendants**, donc sur deux chromosomes différents. Les paires se séparent au hasard : c'est le brassage **inter**chromosomique.
+
+          **Pour retenir :** intra, dans **un** chromosome ; inter, **entre** plusieurs.
+
+          **Ce que tu écris :** pour chaque génération, le phénomène **et** sa raison. Chacun vaut 0,25 point.
+      - id: "4"
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **4.** En vous aidant d'un échiquier de croisement, **donnez** les proportions des phénotypes attendus d'un croisement entre une femelle hybride, aux yeux rouges et aux ailes normales, et un mâle aux yeux framboise et aux ailes vestigiales. **(1pt)**
+
+          ***Utilisez les symboles : - (N) et (n)*** *pour les allèles du gène responsable de la forme des ailes ;*
+
+          ***- (R) et (r)*** *pour les allèles du gène responsable de la couleur des yeux.*
+        corrige_officiel: |-
+          **Proportions des phénotypes attendus :**
+
+          | | ♀ | × | ♂ |
+          |---|:-:|:-:|:-:|
+          | - Phénotypes : | [R ; N] | | [r ; n] |
+          | - Génotypes **(0.25 pt)** : | $X^{R}X^{r}$ N//n | | $X^{r}Y$ n//n |
+          | - Gamètes **(0.25 pt)** : | $X^{R}$ /N ¼ ; $X^{R}$ /n ¼ ; $X^{r}$ /N ¼ ; $X^{r}$ /n ¼ | | $X^{r}$ /n ½ ; Y /n ½ |
+
+          - Echiquier de croisement **(0.25 pt)**:
+
+          | γ ♂ \ γ ♀ | $X^{R}$ /N ¼ | $X^{R}$ /n ¼ | $X^{r}$ /N ¼ | $X^{r}$ /n ¼ |
+          |:-:|:-:|:-:|:-:|:-:|
+          | $X^{r}$ /n ½ | $X^{R}X^{r}$ N//n ♀ [R ; N] 1/8 | $X^{R}X^{r}$ n//n ♀ [R ; n] 1/8 | $X^{r}X^{r}$ N//n ♀ [r ; N] 1/8 | $X^{r}X^{r}$ n//n ♀ [r ; n] 1/8 |
+          | Y /n ½ | $X^{R}Y$ N//n ♂ [R ; N] 1/8 | $X^{R}Y$ n//n ♂ [R ; n] 1/8 | $X^{r}Y$ N//n ♂ [r ; N] 1/8 | $X^{r}Y$ n//n ♂ [r ; n] 1/8 |
+
+          Les proportions attendus de ce croisement sont:
+
+          ¼ [ R; N]; ¼ [R; n]; ¼ [ r ; N]; ¼ [r ; n] **(0.25 pt)**
+        reasoning: |-
+          **1. Les génotypes.** Le gène des yeux est sur X, celui des ailes sur un autosome.
+
+          - La femelle est **hybride** : elle a les deux allèles de chaque gène, $X^{R}X^{r}$ et N//n.
+          - Le mâle a les yeux framboise et les ailes vestigiales, deux caractères récessifs : $X^{r}Y$ et n//n.
+
+          **2. Les gamètes.** Un gamète prend un chromosome sexuel **et** un allèle des ailes.
+
+          - Femelle : ½ × ½ = **¼** pour chacun de ses quatre gamètes.
+          - Mâle : $X^{r}$ avec n, ou Y avec n. Moitié, moitié.
+
+          **3. L'échiquier.** 2 lignes et 4 colonnes : 8 cases, chacune à ½ × ¼ = **1/8**.
+
+          **4. Les proportions.** Chaque phénotype apparaît dans deux cases, une femelle et un mâle : 1/8 + 1/8 = **¼**.
+
+          **Le piège :** écrire un allèle sur le Y. Le Y ne porte pas ce gène : on écrit $X^{r}Y$, jamais $X^{r}Y^{r}$.
+      - id: "5"
+        revoir: pilote/transmission
+        stem: |-
+          **5. Réalisez,** en **justifiant** votre réponse, la carte factorielle des trois gènes étudiés. **(1.25 pt)**
+
+          ***Utilisez*** *: 1 cm pour 2 cM.*
+        corrige_officiel: |-
+          **La carte factorielle des trois gènes étudiés :**
+
+          - Le gène responsable du caractère *"couleur du corps"* et le gène responsable du caractère *"forme des ailes"* sont liés donc ils sont portés par un autosome. La distance entre ces deux gènes est : (270 + 275) ÷ (270+275+1327 +1351) x 100 = 16.90 cM **(0.25 pt)**
+          - Le gène responsable du caractère "couleur des yeux" est porté par le chromosome sexuel X **(0.25 pt)**
+          - Réalisation d'une carte factorielle avec respect de l'échelle donnée : **(0.75 pt)**
+
+          [[figure:2024-r-sma-x2-corrige-carte]]
+        reasoning: |-
+          **1. La distance entre corps et ailes.** Elle est égale au pourcentage de **recombinés**.
+
+          - Recombinés : 270 + 275 = 545.
+          - Total : 1327 + 1351 + 270 + 275 = 3 223.
+          - 545 ÷ 3 223 × 100 ≈ 16,9 %, donc **16,9 cM**.
+
+          **2. L'échelle.** 1 cm pour 2 cM : 16,9 ÷ 2 ≈ **8,5 cm** sur ta feuille.
+
+          **3. Le dessin.** Il faut **deux** traits, parce qu'il y a deux chromosomes :
+
+          - un autosome, avec le gène des ailes et le gène du corps, à 8,5 cm l'un de l'autre ;
+          - le chromosome X, avec le gène des yeux tout seul. On ne connaît pas sa place exacte.
+
+          Écris le nom des chromosomes, le nom des gènes, la distance et l'échelle.
+
+          **Le piège :** mettre les trois gènes sur le même trait. Le gène des yeux est sur X : on ne peut pas mesurer sa distance aux deux autres.

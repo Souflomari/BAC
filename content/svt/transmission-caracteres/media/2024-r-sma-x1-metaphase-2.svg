@@ -36,12 +36,12 @@
   <path d="M256.0 43.0L248.0 46.5L248.0 39.5z" fill="var(--figure-ink)"/>
   <text x="8" y="114" fill="var(--figure-ink)" font-size="14" text-anchor="start">Chromosome à</text>
   <text x="8" y="131" fill="var(--figure-ink)" font-size="14" text-anchor="start">deux chromatides</text>
-  <path d="M122 124L184 124" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M136 124L184 124" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M192.0 124.0L184.0 127.5L184.0 120.5z" fill="var(--figure-ink)"/>
   <text x="8" y="212" fill="var(--figure-ink)" font-size="14" text-anchor="start">Fuseau de</text>
   <text x="8" y="229" fill="var(--figure-ink)" font-size="14" text-anchor="start">division</text>
-  <path d="M76 212L206 198.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M214.0 198.0L206.4 202.3L205.7 195.3z" fill="var(--figure-ink)"/>
+  <path d="M84 212L206 198.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M214.0 198.0L206.4 202.3L205.7 195.4z" fill="var(--figure-ink)"/>
   <text x="428" y="142" fill="var(--figure-ink)" font-size="14" text-anchor="start">Plaque</text>
   <text x="428" y="159" fill="var(--figure-ink)" font-size="14" text-anchor="start">équatoriale</text>
   <path d="M424 146L410 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
