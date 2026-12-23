@@ -1829,7 +1829,7 @@ entries:
 
           La tumeur apparait en présence du gène p53 inactif, et disparait suite à l'activation de ce gène. donc le gène p53 intervient dans l'élimination de la tumeur. **0,5**
         reasoning: |-
-          **Lis les barres, dans l'ordre du temps.**
+          **Lis les barres, dans l'ordre du temps.** Une petite graduation vaut 0,02 cm³.
 
           | Moment | Volume de la tumeur |
           |---|:-:|
@@ -1842,7 +1842,7 @@ entries:
 
           **Ce qu'on en déduit.** Compare les deux situations : gène inactif → tumeur ; gène réactivé → la tumeur disparaît. Le gène p53 **empêche** donc la formation de la tumeur, et permet son élimination.
 
-          **Le piège :** écrire « le gène p53 donne le cancer ». C'est l'inverse. C'est quand il est **inactif** que la tumeur se forme.
+          **Le piège :** écrire « le gène p53 donne le cancer ». C'est l'inverse. C'est quand il est **inactif** que la tumeur se forme. (Irradier, c'est envoyer des rayons, qui abîment l'ADN.)
 
           **L'oubli fréquent :** des valeurs avec leur unité, et la date de chacune.
       - id: "2"
@@ -1867,7 +1867,7 @@ entries:
 
           ═> tout changement dans l'état de la protéine induit un changement du phénotype lié à ce caractère ce qui traduit la relation protéine- caractère. **0,5**
         reasoning: |-
-          La protéine p53 est comme un **contrôleur**. Quand l'ADN est abîmé, elle dit « stop, on répare d'abord ».
+          Le **phénotype**, c'est ce qu'on observe : ici, la façon dont la cellule se divise. La protéine p53 est comme un **contrôleur**. Quand l'ADN est abîmé, elle dit « stop, on répare d'abord ».
 
           | | 1ᵉʳ cas | 2ᵉ cas |
           |---|---|---|
@@ -1928,7 +1928,7 @@ entries:
           | ARNm | CAC | AUG | ACG | GAG | GUU | GUG | AGG | **AGC** | UGC |
           | Acide aminé | His | Met | Thr | ac.Glu | Val | Val | Arg | **Ser** | Cys |
 
-          Un seul acide aminé change, le 8ᵉ : **Arg → Ser**. (Le sujet imprime « Cyc » : lis « Cys », la cystéine.)
+          Un seul acide aminé change, le 8ᵉ : **Arg → Ser**. (Le sujet imprime « Cyc » : lis « Cys », la cystéine. « Ac.Glu » est l'acide glutamique, et « Non sens » veut dire stop.)
 
           **Le piège :** écrire T dans l'ARNm. L'ARNm n'a pas de T : en face de A, on met **U**.
 
@@ -1947,7 +1947,9 @@ entries:
           3. **Le contrôle disparaît.** Quand l'ADN est abîmé, la division n'est plus arrêtée, et l'ADN n'est pas réparé.
           4. **Le caractère change.** Les cellules se divisent sans contrôle : une **tumeur cancéreuse** se forme.
 
-          Le corrigé parle du « triplet 174 ». Ce numéro n'est pas dans le document : on ne te le demande pas.
+          Le corrigé parle du « triplet 174 ». Ce numéro n'est pas dans le document, et il est décalé d'un : dans la protéine humaine, c'est le 175. On ne te le demande pas.
+
+          **Les points.** Le sujet donne 1 point ; le corrigé n'en compte que 0,75 (0,25×3). On garde le point du sujet.
 
           **Le piège :** passer directement de « mutation » à « cancer ». Les points sont dans les étapes du milieu.
 

@@ -148,6 +148,7 @@
   <path d="M530 340L530 365" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
   <path d="M530 372L526.2 364L533.8 364z" fill="var(--figure-ink)"/>
   <text x="522" y="334" fill="var(--figure-ink)" font-size="13" text-anchor="end">6 jours</text>
+  <text x="597" y="150" fill="var(--figure-ink)" font-size="13" text-anchor="end">6 jours</text>
   <rect x="450" y="374" width="164" height="100" rx="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
   <text x="532" y="394" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Analyse de</text>
   <text x="532" y="411" fill="var(--figure-ink)" font-size="13" text-anchor="middle">la production</text>

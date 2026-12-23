@@ -2413,7 +2413,7 @@ entries:
 
   # 2017 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2017-rattrapage-filiere-svt.md.
   - id: bk-2017-r-x2
-    title: "Les pois : gènes indépendants, gènes liés, population"
+    title: "Trois études sur les pois"
     source:
       year: 2017
       session: rattrapage
@@ -2654,7 +2654,7 @@ entries:
 
           **fréquence des homozygotes (t//t) :** f ( t//t ) = q² = 0,36 × 0,36 = 0,13 **0,5**
         reasoning: |-
-          À l'équilibre de Hardy-Weinberg, les trois génotypes ont ces fréquences :
+          Une population à l'équilibre de **Hardy-Weinberg** garde les mêmes fréquences d'une génération à l'autre. Les trois génotypes ont ces fréquences :
 
           | T//T | T//t | t//t |
           |:-:|:-:|:-:|

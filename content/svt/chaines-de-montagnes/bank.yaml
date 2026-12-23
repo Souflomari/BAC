@@ -783,11 +783,9 @@ entries:
         corrige_officiel: |-
           **Déscription :**
 
-          -à l'est les nappes ophiolitiques sont charriées sur la croûte continentale ;
-
+          - à l'est les nappes ophiolitiques sont charriées sur la croûte continentale ;
           - au niveau des unités Puebo et Koumac-Diahot : absence de nappes ophiolitiques suit au phénomène de l'érosion.
-
-          -à l'ouest, au niveau de l'unité de Poya, les nappes ophiolitiques sont charriées sur la croûte continentale **0,5**
+          - à l'ouest, au niveau de l'unité de Poya, les nappes ophiolitiques sont charriées sur la croûte continentale **0,5**
 
           **Déduction de la nature des contraintes tectoniques:**
 
@@ -803,7 +801,7 @@ entries:
 
           Les deux morceaux formaient donc une **seule grande nappe**.
 
-          **Ce qu'on en déduit.** Cherche les déformations : des **failles inverses**, des **nappes**, des couches **plissées** (la voûte de Puebo). Toutes raccourcissent le terrain. Les contraintes sont donc **compressives** : on a poussé des deux côtés.
+          **Ce qu'on en déduit.** Cherche les déformations : des **failles inverses**, des **nappes**, des couches **plissées** (la voûte de Puebo). Toutes raccourcissent le terrain. (Une faille inverse est une cassure où un bloc monte sur l'autre.) Les contraintes sont donc **compressives** : on a poussé des deux côtés.
 
           **Le piège :** lire de gauche à droite. Sur cette coupe, l'Ouest est à **gauche**, et la question part de l'Est.
 
@@ -838,13 +836,13 @@ entries:
           | gabbro | gabbro |
           | péridotite | péridotite |
 
-          Ce sont les **mêmes roches**, dans le **même ordre**. Seules les épaisseurs changent.
+          Ce sont les **mêmes roches**, dans le **même ordre**. Les épaisseurs dessinées ne sont pas les mêmes, mais l'ordre, lui, est le même. (Basalte, dolérite et gabbro viennent du même magma ; la péridotite est la roche du manteau.)
 
           **Ce qu'on en déduit.** La nappe de Poya est donc un morceau de **lithosphère océanique**. Or le document 1 la montre **posée sur la croûte continentale**. Une lithosphère océanique qui passe par-dessus un continent, cela s'appelle l'**obduction**.
 
           **Le piège :** répondre « subduction ». Dans la subduction, la lithosphère océanique **plonge sous** l'autre plaque. Dans l'obduction, elle passe **dessus**.
 
-          **Les points.** Le sujet a oublié de les imprimer. Le total de l'exercice est 3 : il reste 1 point pour cette question.
+          **Les points.** Le sujet a oublié de les imprimer. Le total de l'exercice est 3 : il reste 1 point pour cette question. Le corrigé compte autrement : 0,75 ici, et 0,5 à la question 3.b.
       - id: 3-a
         revoir: svt/granitisation-deformation
         stem: |-
@@ -862,10 +860,10 @@ entries:
 
           **Étape 2 : lis les bords du domaine D.**
 
-          - **La température**, sur l'axe du **haut** : descends des bords gauche et droit de D. Environ **200 à 500 °C**.
-          - **La pression**, sur l'axe de **gauche** : elle augmente vers le **bas**. De un peu moins de **1 GPa** à presque **2 GPa**.
+          - **La température**, sur l'axe du **haut** : pars des coins gauche et droit de D, et **remonte** tout droit. Environ **200 à 500 °C**.
+          - **La pression**, sur l'axe de **gauche** : elle augmente vers le **bas**. D'environ **0,85 GPa** à presque **2 GPa**.
 
-          Le corrigé écrit 0,8 à 1,8 GPa. Sur le tracé, on lit plutôt 0,9 à 1,95. Les deux sont acceptables si tu écris « environ ».
+          Le corrigé écrit 0,8 à 1,8 GPa. Le bas du domaine descend un peu plus loin, vers 1,95. Écris « environ ».
 
           **Le piège :** l'axe vertical porte deux échelles. À gauche, la **pression** (1, 2). À droite, la **profondeur** (25, 50 km). La question demande la pression.
 
@@ -880,10 +878,12 @@ entries:
           Rassemble ce que tu sais de R₁ :
 
           - c'était une roche de la **croûte océanique** ;
-          - elle a subi une **forte pression**, donc elle est descendue **profond** (plus de 25 km) ;
+          - elle a subi une **forte pression**, donc elle est descendue **profond** (environ 30 km, ou plus) ;
           - elle est restée **assez froide** pour cette profondeur.
 
-          Un seul phénomène fait plonger vite une croûte océanique froide : la **subduction**. La plaque descend plus vite qu'elle ne se réchauffe. La pression monte beaucoup, la température monte peu. On parle de métamorphisme **dynamique**.
+          Un seul phénomène fait plonger vite une croûte océanique froide : la **subduction**. La plaque descend plus vite qu'elle ne se réchauffe. La pression monte beaucoup, la température monte peu. On parle de métamorphisme **dynamique** : beaucoup de pression, et une chaleur moyenne. (Le **métamorphisme**, c'est la transformation d'une roche solide par la pression et la chaleur.)
+
+          **Les points.** Le sujet donne 0,25 ; le corrigé écrit 0,5. On garde les points du sujet.
 
           **Le piège :** répondre « obduction ». Elle amène la roche **en haut**. Pour fabriquer du grenat et de la jadéite, il a d'abord fallu aller **en bas**.
       - id: "4"

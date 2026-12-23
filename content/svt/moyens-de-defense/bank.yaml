@@ -877,7 +877,7 @@ entries:
 
   # 2017 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2017-rattrapage-filiere-svt.md.
   - id: bk-2017-r-x3
-    title: "Mémoire et spécificité de la réponse immunitaire"
+    title: "La réponse immunitaire acquise chez la souris"
     source:
       year: 2017
       session: rattrapage
@@ -918,7 +918,7 @@ entries:
 
           **0,25×3**
         reasoning: |-
-          **D'abord, les axes.** La courbe du virus (trait plein) se lit à **gauche**. Les lymphocytes T cytotoxiques (**LTc**, notés aussi Tc) et les anticorps se lisent à **droite**.
+          **D'abord, les axes.** UA veut dire « unité arbitraire » : on compare des valeurs, sans unité précise. La courbe du virus (trait plein) se lit à **gauche**. Les lymphocytes T cytotoxiques (**LTc**, notés aussi Tc) et les anticorps se lisent à **droite**.
 
           **Décris en deux temps.**
 
@@ -952,9 +952,12 @@ entries:
           |---|:-:|:-:|
           | LTc, au plus haut | environ **500** UA | environ **4900** UA |
           | Anticorps, au plus haut | environ **550** UA | environ **1100** UA |
+          | Début de la montée | LTc : 5ᵉ jour ; anticorps : 7ᵉ jour | dès les **premiers jours** |
           | Virus éliminé vers | **11 à 12** jours | **5 à 6** jours |
 
           La réponse secondaire est donc plus **forte** (presque 10 fois plus de LTc, 2 fois plus d'anticorps) et plus **rapide**.
+
+          Regarde les dates : le maximum de 4900 vient vers 12 jours, **après** la disparition du virus. À 5 jours, les LTc ne sont qu'à 300 UA environ. C'est donc le **départ rapide** qui compte, avec les anticorps déjà présents. Le corrigé ne le précise pas.
 
           **Ce qu'on en déduit.** Le virus est le même. La seule différence : les souris de la figure (b) l'ont **déjà rencontré**. Leur organisme s'en est « souvenu ». Il a gardé des **lymphocytes mémoire**, prêts à réagir. C'est la **mémoire immunitaire**.
 
@@ -989,6 +992,8 @@ entries:
           | Injection de toxine | oui | oui |
           | Anticorps après 6 jours | environ **23** UA | moins de **3** UA |
 
+          **Écris d'abord le point commun :** les deux souris produisent des anticorps contre la toxine. Il vaut 0,25 point. **Puis la différence :** la souris n°2 en produit beaucoup plus.
+
           (Le corrigé lit 22 et 2. L'axe n'est pas régulier : écris « environ ».)
 
           **Ce qu'on en déduit.** La souris n°2 n'avait jamais vu la toxine. Pourtant, elle répond très fort, comme si c'était la **deuxième fois**. La seule chose venue de la souris n°1, ce sont ses **lymphocytes**. Ils ont donc apporté la mémoire avec eux.
@@ -1019,7 +1024,9 @@ entries:
 
           **Déduction:** La caractéristique de la réponse immunitaire mise en évidence est la spécificité **0,25**
         reasoning: |-
-          **Lyse** veut dire destruction de la cellule. Sur neuf cases, **deux** seulement montrent une lyse. Demande-toi ce qu'elles ont en commun.
+          **Trois mots.** **Lyse** : destruction de la cellule. **Dermique** : de la peau. **Cytotoxique** : qui tue des cellules.
+
+           Sur neuf cases, **deux** seulement montrent une lyse. Demande-toi ce qu'elles ont en commun.
 
           - Lymphocytes d'une souris infectée par **A**, sur des cellules infectées par **A** : lyse.
           - Lymphocytes d'une souris infectée par **B**, sur des cellules infectées par **B** : lyse.
@@ -1030,7 +1037,7 @@ entries:
           1. la cellule dermique est **infectée** ;
           2. le lymphocyte vient d'une souris qui a rencontré **le même virus** (on dit qu'il est « sensibilisé » contre ce virus).
 
-          **Ce qu'on en déduit.** Un lymphocyte T cytotoxique n'attaque que les cellules qui portent **son** antigène. C'est la **spécificité** de la réponse immunitaire.
+          **Ce qu'on en déduit.** Un lymphocyte T cytotoxique n'attaque que les cellules qui portent **son** antigène, c'est-à-dire la molécule étrangère qu'il sait reconnaître. C'est la **spécificité** de la réponse immunitaire.
 
           **Le piège :** répondre « la mémoire ». Les questions 2 et 3 parlaient de mémoire. Ici, on change le **virus** : c'est la spécificité qu'on teste.
 

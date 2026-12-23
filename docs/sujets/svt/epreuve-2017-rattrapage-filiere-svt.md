@@ -36,17 +36,24 @@
 > - Le tableau du I et celui du IV de la partie I sont servis proposition par proposition.
 > - Exercice 2 : les tableaux des documents 1 et 2 (croisement ; génération obtenue) sont rendus en liste, mot pour mot : un tableau de phrases ne se
 >   lit pas au téléphone. Les symboles, imprimés après les questions 2 et 4, sont donnés avec les questions 1 et 3, dont les réponses s'en servent.
-> - Dans le corrigé, les lignes de points sont omises, et la note de la colonne de droite est mise en gras à la fin de l'élément. Une note
+> - Exercice 1, document 3 : « Sens de lecture ⟶ » est imprimé sous les séquences ; rendu en tête du tableau. Exercice 3, document 3 : une seule case
+>   « Absence de lyse » couvre les trois lignes de la colonne « Souris saines » ; elle est répétée. Les deux en-têtes de la case d'angle sont réunis.
+> - Dans le corrigé, les réponses du I et du IV de la partie I sont réparties par proposition, avec leur note. Les lignes de points sont omises, et la note de la colonne de droite est mise en gras à la fin de l'élément. Une note
 >   écrite « 0,25×3 » reste écrite ainsi. Exercice 2, question 5 : les trois notes 0,5 vont aux trois calculs, dans l'ordre.
 >
 > **Une erreur dans le corrigé officiel** (exercice 2, question 4). Il écrit que « l'hypothèse 1 est celle qui est correcte ». Il vient de
 > démontrer que les gènes sont **liés** : c'est l'hypothèse **2**. Transcrit tel quel ; la correction est dans `note_maison` et `reasoning`.
 >
+> **D'autres maladresses du corrigé**, transcrites telles quelles. Exercice 2, question 2 : le titre « Liaison des deux caractères » pour une
+> démonstration d'indépendance ; question 4 : 5,63 % et 5,34 % sont tronqués (5,64 et 5,35 en arrondissant). Exercice 3, question 2 : l'élimination
+> « après 5 jours » est attribuée à des LTc à 4900 UA, qui ne sont atteints que vers 12 jours.
+>
 > **Des lectures larges dans le corrigé.** Exercice 1, question 1 : 0,04 et 0,02 cm³ ; les barres sont à ≈ 0,08 et ≈ 0,03. Question 4 : le
-> « triplet 174 » ; le document ne numérote pas les triplets. Exercice 3, question 3 : 22 et 2 UA ; les barres sont à ≈ 23 et ≈ 2,5.
-> Exercice 4, question 3.a : 0,8 à 1,8 GPa ; le domaine D va de ≈ 0,9 à ≈ 1,95. Dit dans `reasoning`.
+> « triplet 174 » ; le document ne numérote pas les triplets, et la mutation touche le triplet 175 de la protéine humaine (le 174 est le 7ᵉ du fragment). Exercice 3, question 3 : 22 et 2 UA ; les barres sont à ≈ 23 et ≈ 2,5.
+> Exercice 4, question 3.a : 0,8 à 1,8 GPa ; le domaine D va de ≈ 0,85 à ≈ 1,95. Dit dans `reasoning`.
 
-Statut: transcrit, à relire par un second lecteur.
+Statut: vérifié — second lecteur, 2026-12-23 : les deux PDF relus par un lecteur neuf, couche texte comparée par programme, les 9 figures
+comparées au scan une à une, calculs refaits.
 
 ---
 
@@ -520,7 +527,8 @@ La mobilité des plaques lithosphériques entraine des modifications dans la ré
 
 *Document 1 (coupe, tracés lus dans le PDF) :* de gauche à droite : « Ouest », « Unité Poya », « Unité Koumac - Diahot », « Unité Puebo », « Est ». En
 dessous : « croute continentale ». Échelles : « 2,5Km » en hauteur, « 5Km » en longueur. Deux nappes ophiolitiques, une dans l'unité de Poya,
-l'autre à l'Est. Des tirets passent au-dessus de Koumac - Diahot et de Puebo. Des flèches partent des failles. Légende :
+l'autre à l'Est. Des tirets prolongent vers le haut le bord est de la nappe de Poya et le bord ouest de la nappe
+de l'Est, puis s'interrompent ; deux autres, courts, prolongent les failles à l'ouest de Poya. Des flèches partent des failles. Légende :
 - grisé à petits v : « Nappe ophiolitique » ;
 - tirets : « Les ophiolites ont recouvert les unités de Koumac/Diahot et de Puebo ; celles-ci n'apparaissent plus à cause de l'érosion. » ;
 - ovales : « Unité de Puebo : basaltes et roches d'origine sédimentaire présentant des minéraux de grenat et jédéite. » ;
@@ -549,7 +557,7 @@ Le document 2 représente une Coupe verticale schématique d'une lithosphère oc
 - A « chlorite + actinote + plagioclase » : ≈ 270 à 460 °C, moins de 0,8 GPa ;
 - B « glaucophane + plagioclase » : ≈ 60 à 450 °C, de 0,45 à 1 GPa environ ;
 - C « glaucophane + jadéite » : ≈ 90 à 380 °C, de 0,6 à 1,5 GPa environ ;
-- D « grenat + jadéite + glaucophane » : ≈ 220 à 515 °C, de 0,9 à 1,95 GPa environ.
+- D « grenat + jadéite + glaucophane » : ≈ 220 à 515 °C, de 0,85 à 1,95 GPa environ.
 
 3\. a - En **exploitant** le diagramme du document 3, **déterminez** les conditions de pression et de température dans lesquelles s'est formée la roche R₁. (0,5 pt)
 
@@ -563,11 +571,9 @@ b - Sachant que la roche R₁ est le résultat d'un métamorphisme qui a affect�
 
 **Déscription :**
 
--à l'est les nappes ophiolitiques sont charriées sur la croûte continentale ;
-
+- à l'est les nappes ophiolitiques sont charriées sur la croûte continentale ;
 - au niveau des unités Puebo et Koumac-Diahot : absence de nappes ophiolitiques suit au phénomène de l'érosion.
-
--à l'ouest, au niveau de l'unité de Poya, les nappes ophiolitiques sont charriées sur la croûte continentale **0,5**
+- à l'ouest, au niveau de l'unité de Poya, les nappes ophiolitiques sont charriées sur la croûte continentale **0,5**
 
 **Déduction de la nature des contraintes tectoniques:**
 
