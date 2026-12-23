@@ -1955,6 +1955,311 @@ entries:
 
           **L'oubli fréquent :** nommer le type de mutation. Une lettre remplacée par une autre, sans décalage de la suite : c'est une substitution.
 
+  - id: bk-2023-n-x2-sma
+    title: "L'incontinentia pigmenti dans une famille"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 1.75
+    duration_min: 10
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, pages 2 et 3 sur 5
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 2 sur 4.
+        Barème : 0,5 + 1,25 = 1,75. Arbre posé aux coordonnées du sujet ; la légende, à droite sur le sujet, est mise dessous.
+        Dans l'échiquier du corrigé, la case XNY est barrée d'une croix.
+    intro: |-
+      **Incontinentia Pigmenti** (**IP**) est une maladie héréditaire rare chez l'Homme, causée par une déficience d'un gène appelé « Nemo », porté par le chromosome X. Cette maladie est caractérisée par des atteintes cutanées, oculaires, dentaires et nerveuses. Le document suivant présente l'arbre généalogique d'une famille dont certains membres sont atteints de cette maladie.
+
+      [[figure:2023-n-sma-x2-document]]
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1.** En vous basant sur l'arbre généalogique, **montrez** si l'allèle responsable de la maladie est dominant ou récessif. **(0.5 pt)**
+        corrige_officiel: |-
+          **(Accepter tout raisonnement correct)** :
+
+          L'allèle morbide est porté par le chromosome X, s'il est récessif, les pères de toutes les filles atteintes (II₂, II₅ et III₃) doivent être atteints ce qui n'est pas le cas, donc l'allèle responsable de la maladie est dominant.
+        reasoning: |-
+          L'énoncé te donne déjà le chromosome : le gène est sur **X**. Il reste une seule question : dominant ou récessif ?
+
+          **L'astuce : fais une hypothèse et cherche si elle tient.**
+
+          - **Suppose que l'allèle est récessif.** Une fille atteinte aurait alors besoin de **deux** allèles morbides, un de chaque parent. Son père lui donne son seul X : il porterait l'allèle, donc il serait **atteint**.
+          - **Regarde l'arbre.** Les filles atteintes sont II₂, II₅ et III₃. Leurs pères sont I₁ (pour les deux premières) et II₁. Ils sont tous les deux **sains**.
+          - **Conclus.** L'hypothèse est fausse. L'allèle est **dominant**.
+
+          **Le piège :** écrire « il y a des malades à chaque génération, donc c'est dominant ». C'est un indice, pas une preuve. La preuve, c'est un père sain qui a une fille atteinte.
+      - id: "2"
+        points: 1.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2.** Sachant que le fœtus qui ne porte que l'allèle morbide est avorté, **déterminez,** en vous aidant d'un échiquier de croisement, la probabilité pour que le couple (II₄, II₅) donne naissance à un individu atteint par cette maladie. **(1.25 pt)**
+
+          ***Utilisez les symboles suivants : «*** *N » pour l'allèle dominant et « n » pour l'allèle récessif.*
+        corrige_officiel: |-
+          **- La probabilité pour que le couple (II₄, II₅) donne naissance à un individu atteint par la maladie :**
+
+          | | | × | |
+          |---|:-:|:-:|:-:|
+          | Les parents : **(0.25 pt)** | **II₄ :** $X^{n}Y$ | | **II₅ :** $X^{N}X^{n}$ |
+          | Les gamètes : **(0.25pt)** | ½ $X^{n}$ , ½ Y | | ½ $X^{N}$ , ½ $X^{n}$ |
+
+          **Échiquier de croisement : (0.5pt)**
+
+          | Gamètes | ½ $X^{n}$ | ½ Y |
+          |:-:|:-:|:-:|
+          | ½ $X^{N}$ | 1/3 $X^{N}X^{n}$ [N] | $\xcancel{X^{N}Y}$ |
+          | ½ $X^{n}$ | 1/3 $X^{n}X^{n}$ [n] | 1/3 $X^{n}Y$ [n] |
+
+          Puisque les embryons de génotype $X^{N}Y$ sont avortés. la probabilité pour que le couple (II₄,II₅) donne naissance à un individu atteint par la maladie est : 1/3 **(0.25pt)**
+        reasoning: |-
+          **Attention aux lettres.** La maladie est dominante. Ici, **N** est donc l'allèle de la **maladie**, et n l'allèle normal. Beaucoup d'élèves lisent N comme « normal ».
+
+          **1. Les parents.**
+
+          - II₄ est un homme sain : $X^{n}Y$.
+          - II₅ est une femme atteinte : elle porte N. Son père I₁ est sain et lui a donné son X, donc n. Elle est $X^{N}X^{n}$.
+
+          **2. L'échiquier.** Quatre cases, avec les mêmes chances au départ :
+
+          - $X^{N}X^{n}$ : une fille **atteinte** ;
+          - $X^{n}X^{n}$ : une fille saine ;
+          - $X^{n}Y$ : un garçon sain ;
+          - $X^{N}Y$ : ce fœtus ne porte **que** l'allèle morbide. L'énoncé dit qu'il est avorté : il ne naît **jamais**.
+
+          **3. La probabilité.** On demande une **naissance**. Barre la case $X^{N}Y$ : il en reste **trois**, à égalité. Une seule est atteinte : **1/3**.
+
+          **Le piège :** répondre 1/4. Ce serait la part des fécondations, pas la part des naissances.
+
+          **Pour vérifier avec l'arbre :** aucun homme n'est atteint. C'est normal : un garçon qui reçoit N ne naît pas.
+
+  # La partie I mêle anomalies chromosomiques, méiose et diagnostic prénatal : `examen_seul`.
+  - id: bk-2023-r-x0-sma
+    title: "Restitution des connaissances"
+    intro: |-
+      L'utilisation d'une calculatrice non programmable est autorisée
+    examen_seul: true
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session rattrapage, filière Sciences Mathématiques A, code RS 36F, page 1 sur 5, durée 2 h, coefficient 3
+        (examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, page 1 sur 4.
+        Barème : I 2 (1 + 0,5 x 2) + II 2 (0,5 x 4) + III 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II est servi donnée
+        par donnée. Coquilles gardées : « résultante de la soudure », « Echantillon », « Echographie ». Document : illustration
+        simplifiée en schéma ; le caryotype imprimé, trop petit pour être lu, devient des paires de bâtonnets.
+    questions:
+      - id: I-1
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **I. Répondez** sur votre feuille de production aux questions suivantes :
+
+          **1. Définissez** : - Translocation chromosomique - Brassage intrachromosomique. **(1 pt)**
+        corrige_officiel: |-
+          **Accepter toute définition correcte, à titre d'exemple :**
+
+          - **Translocation chromosomique :** anomalie chromosomique de structure résultante de la soudure d'un chromosome ou d'un fragment de chromosome à un autre chromosome.**(0.5 pt)**
+          - **Brassage intrachromosomique :** brassage des allèles résultant d'un échange réciproque de fragments entre les chromatides des chromosomes homologues (enjambement, crossing-over), qui se produit pendant la prophase I de la méiose **(0.5 pt)**
+        reasoning: |-
+          Les deux mots parlent de morceaux de chromosomes qui bougent. Ne les confonds pas.
+
+          **Translocation.** C'est une **anomalie**. Un chromosome, ou un morceau, se **soude** à un **autre** chromosome. Le nombre de gènes peut rester le même, mais ils ont changé de place : on dit « anomalie de **structure** ».
+
+          **Brassage intrachromosomique.** C'est **normal**, et cela arrive à chaque méiose. Deux chromosomes **homologues** s'échangent des morceaux, en prophase I. On l'appelle aussi crossing-over. Il mélange les **allèles**.
+
+          **Pour ne pas confondre :**
+
+          - translocation : une anomalie, le plus souvent entre chromosomes **non homologues** ;
+          - brassage intrachromosomique : normal, entre chromosomes **homologues**.
+
+          **L'oubli fréquent :** « prophase I » dans la deuxième définition.
+      - id: I-2-a
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. Citez** : **(1 pt)**
+
+          **a.** Deux exemples d'anomalies chromosomiques affectant le nombre de chromosomes chez l'Homme.
+        corrige_officiel: |-
+          **a. Accepter deux exemples d'anomalies chromosomiques affectant le nombre de chromosomes chez l'Homme tel que :** **(0.5 pt)**
+
+          - Syndrome de Klinefelter ;
+          - Syndrome de Turner ;
+          - Syndrome de Down (trisomie 21).
+        reasoning: |-
+          Un être humain a 46 chromosomes. Cherche les cas où il y en a un de **trop** ou un de **moins**.
+
+          | Syndrome | Ce qui change | Total |
+          |---|---|:-:|
+          | Down (trisomie 21) | un chromosome 21 en plus | 47 |
+          | Klinefelter | un X en plus chez un homme : XXY | 47 |
+          | Turner | un seul chromosome sexuel, X | 45 |
+
+          Deux noms suffisent.
+
+          **Le piège :** citer une translocation ou une délétion. Elles touchent la **structure** d'un chromosome, pas le nombre.
+      - id: I-2-b
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **b.** Deux caractéristiques de la télophase II de la méiose.
+        corrige_officiel: |-
+          **b. Accepter deux caractéristiques de la télophase II tel que :** **(0.5 pt)**
+
+          - Décondensation des chromosomes ;
+          - Réapparition des nucléoles et de l'enveloppe nucléaire ;
+          - Cytodiérèse (division du cytoplasme) ;
+          - Disparition du fuseau de division.
+        reasoning: |-
+          **Télo** veut dire « la fin ». La cellule défait tout ce que la prophase avait préparé.
+
+          - En prophase, les chromosomes se condensent. En télophase, ils se **décondensent**.
+          - En prophase, l'enveloppe du noyau disparaît. En télophase, elle **réapparaît**.
+          - En prophase, le fuseau se forme. En télophase, il **disparaît**.
+
+          Puis le cytoplasme se partage.
+
+          **L'astuce :** si tu connais la prophase, dis le **contraire** : tu as la télophase.
+
+          **Le piège :** écrire « les chromatides se séparent ». C'est l'**anaphase** II, juste avant.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** sur votre feuille de production les couples **(1,…), (2,…), (3,…), (4,…)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1. Les formules chromosomiques possibles des spermatozoïdes produits par une drosophile à 2n = 8 sont :**
+
+          **a.** n = 7A + X et n = 7A + Y ;
+
+          **b.** n = 7AA + X et n = 7AA + Y ;
+
+          **c.** n = 3AA + X et n = 3AA + Y ;
+
+          **d.** n = 3A + X et n = 3A + Y.
+        corrige_officiel: |-
+          **(1 ; d )** — **(0.5pt)**
+        reasoning: |-
+          2n = 8 : la mouche a 8 chromosomes, donc **4 paires**. Une paire est sexuelle (X et Y chez le mâle). Il reste **3 paires** d'autosomes.
+
+          Un spermatozoïde prend **un** chromosome de chaque paire :
+
+          - 3 autosomes : on écrit **3A** ;
+          - un chromosome sexuel : X **ou** Y.
+
+          Cela donne 3A + X et 3A + Y. Réponse **d**.
+
+          **Pour vérifier :** 3 + 1 = 4, la moitié de 8.
+
+          **Le piège :** la suggestion c. « AA » veut dire **deux** exemplaires de chaque autosome : c'est l'écriture d'une cellule à 2n, pas d'un gamète.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. Le caryotype d'un homme atteint du syndrome de Klinefelter se caractérise par :**
+
+          **a.** un chromosome sexuel X supplémentaire ;
+
+          **b.** un chromosome sexuel Y supplémentaire ;
+
+          **c.** un chromosome sexuel X manquant ;
+
+          **d.** un chromosome sexuel Y manquant.
+        corrige_officiel: |-
+          **(2 ; a)** — **(0.5pt)**
+        reasoning: |-
+          Un homme a normalement XY. Dans le syndrome de Klinefelter, il a **XXY** : un **X** de plus. Réponse **a**.
+
+          C'est bien un homme, car il a un Y.
+
+          **Pour ne pas confondre :** « il manque un chromosome sexuel » décrit le syndrome de **Turner**. La personne n'a qu'un X, et c'est une femme.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **3. Dans le cas d'une maladie héréditaire dominante liée au chromosome sexuel X:**
+
+          **a.** le père atteint donne des filles saines ;
+
+          **b.** le père atteint donne des filles atteintes ;
+
+          **c.** la mère saine homozygote donne des garçons atteints ;
+
+          **d.** la mère atteinte homozygote donne des garçons sains.
+        corrige_officiel: |-
+          **( 3 ; b)** — **(0.5pt)**
+        reasoning: |-
+          Deux règles suffisent.
+
+          - Un père donne son **X** à **toutes** ses filles, et son Y à ses fils.
+          - La maladie est **dominante** : un seul allèle suffit pour être atteint.
+
+          Un père atteint a l'allèle sur son seul X. Toutes ses filles le reçoivent : elles sont **atteintes**. Réponse **b**, et a est fausse.
+
+          On élimine les autres :
+
+          - **c** : une mère saine n'a pas l'allèle, puisqu'il est dominant. Ses garçons reçoivent leur X d'elle : ils sont sains.
+          - **d** : une mère homozygote atteinte a l'allèle sur ses **deux** X. Tous ses garçons sont atteints.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **4. Une cellule mère diploïde contenant une quantité Q d'ADN à la phase G₂, donne à la fin de la division équationnelle des cellules :**
+
+          **a.** diploïdes contenant une quantité Q/2 d'ADN ;
+
+          **b.** diploïdes contenant une quantité Q/4 d'ADN ;
+
+          **c.** haploïdes contenant une quantité Q/4 d'ADN ;
+
+          **d.** haploïdes contenant une quantité Q/2 d'ADN.
+        corrige_officiel: |-
+          **( 4 ; c )** — **(0.5pt)**
+        reasoning: |-
+          La division **équationnelle** est la deuxième division de la méiose. Avant elle, il y a eu la division réductionnelle.
+
+          - En G₂ : **Q**.
+          - Après la première division : Q/2.
+          - Après la deuxième division : **Q/4**.
+
+          La méiose donne des cellules **haploïdes**. Réponse **c**.
+
+          **Le piège :** Q est ici la quantité en **G₂**, quand l'ADN est déjà copié. Dans d'autres sujets, Q est la quantité en G₁ : le gamète a alors Q/2. Lis toujours à quelle phase correspond Q.
+      - id: III
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **III.** Le document suivant représente quatre techniques de diagnostic prénatal chez la femme. **Recopiez** sur votre feuille de production les numéros (1, 2, 3 et 4) et **adressez** à chaque numéro le nom de la technique qui lui correspond. **(1 pt)**
+
+          [[figure:2023-r-sma-x0-document]]
+        corrige_officiel: |-
+          - **Technique 1 :** Analyse du sang maternel (Dosage des marqueurs sériques)
+          - **Technique 2 :** Echographie
+          - **Technique 3 :** Réalisation du caryotype de l'embryon
+          - **Technique 4 :** Analyse d'ADN de l'embryon **(0.25pt x4)**
+        reasoning: |-
+          Pour chaque numéro, regarde ce qui est **observé** au bout de la flèche.
+
+          - **Technique 1.** Un tube de **sang** de la mère. On y cherche des protéines, HCG et AFP. C'est l'**analyse du sang maternel**, ou dosage des marqueurs sériques.
+          - **Technique 2.** Une sonde posée **sur** le ventre. Rien n'est prélevé. C'est l'**échographie**.
+          - **Technique 3.** Des cellules de l'embryon, puis des chromosomes rangés par paires. C'est le **caryotype**.
+          - **Technique 4.** Les mêmes cellules, puis des **bandes** sur un gel. C'est l'**analyse de l'ADN**.
+
+          **Le piège :** répondre « amniocentèse » pour 3 ou pour 4. L'amniocentèse est la **piqûre** qui prélève les cellules. Ici, on demande ce qu'on fait **ensuite** de ces cellules.
+
   # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md.
   - id: bk-2025-n-x2
     title: "La maladie de Walker-Warburg : de la protéine à la population"

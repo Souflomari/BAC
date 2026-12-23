@@ -2667,6 +2667,585 @@ entries:
 
           **Le piège :** oublier le **2** de 2pq. Une plante T//t peut avoir reçu T du père et t de la mère, ou l'inverse : cela fait deux chemins.
 
+  # ── Filière SM-A, 2023 normale (NS 36F). La partie I mêle cycles, méiose et fécondation : `examen_seul`.
+  # Les cycles de développement n'ont pas encore de leçon : ces questions portent `revoir: sans-lecon/cycles-de-developpement`.
+  - id: bk-2023-n-x0-sma
+    title: "Restitution des connaissances"
+    intro: |-
+      L'utilisation d'une calculatrice non programmable est autorisée
+    examen_seul: true
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, page 1 sur 5, durée 2 h, coefficient 3
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, page 1 sur 4.
+        Barème : I 2 (1 + 0,5 x 2) + II 2 (0,5 x 4) + III 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II est servi donnée
+        par donnée. Dans le corrigé, les deux « (0.25) » de la question 2.b sont imprimés sans « pt ».
+    questions:
+      - id: I-1
+        points: 1
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **I. Répondez** sur votre feuille de production aux questions suivantes :
+
+          **1. Définissez** : - Cycle de développement - Gamètes. **(1 pt)**
+        corrige_officiel: |-
+          **1. Accepter toute définition correcte, à titre d'exemple :**
+
+          - **Cycle de développement :** Ensemble d'évènements qui se succèdent au cours du développement de l'être vivant depuis la formation de l'œuf d'une génération jusqu'à la formation de l'œuf de la génération suivante **(0.5 pt)**
+          - **Gamètes :** cellules sexuelles haploïdes mâles ou femelles qui donnent un zygote diploïde après fusion lors de la reproduction sexuée **(0.5pt)**
+        reasoning: |-
+          **Cycle de développement.** Un cycle part d'un point et y revient. Ici, le point est l'**œuf** (le zygote). Dis le départ et l'arrivée : de l'œuf d'une génération à l'œuf de la génération **suivante**.
+
+          **Gamètes.** Dis trois choses :
+
+          - **ce que c'est** : des cellules sexuelles, mâles ou femelles ;
+          - **leur formule** : elles sont **haploïdes** (n chromosomes) ;
+          - **à quoi elles servent** : elles fusionnent et donnent un zygote **diploïde** (2n).
+
+          **L'oubli fréquent :** « haploïdes ». C'est le mot que le correcteur cherche.
+      - id: I-2-a
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **2. Citez** : **(1 pt)**
+
+          **a.** Deux rôles de la fécondation durant le cycle de développement d'une espèce.
+        corrige_officiel: |-
+          **2. Accepter toute réponse correcte, à titre d'exemple :**
+
+          **a. Deux rôles de la fécondation :**
+
+          - Permet le passage de l'état haploïde à l'état diploïde **(0.25 pt)**
+          - Amplifie le brassage chromosomique **(0.25 pt)**
+        reasoning: |-
+          La fécondation, c'est un gamète mâle et un gamète femelle qui fusionnent. Regarde ce que cela change.
+
+          - **Pour le nombre de chromosomes** : n + n = 2n. On passe de l'état haploïde à l'état **diploïde**.
+          - **Pour la diversité** : la méiose a fait des gamètes tous différents, et la rencontre se fait **au hasard**. Le nombre de combinaisons devient bien plus grand : la fécondation **amplifie** le brassage.
+
+          **Le piège :** écrire que la fécondation « fait » le brassage intrachromosomique ou interchromosomique. Ces deux-là ont lieu pendant la **méiose**.
+      - id: I-2-b
+        points: 0.5
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **b.** Deux différences entre un cycle chromosomique haplophasique et un cycle chromosomique diplophasique.
+        corrige_officiel: |-
+          **b. Deux différences entre un cycle chromosomique haplophasique et un cycle chromosomique diplophasique.**
+
+          - Dans le cycle diplophasique la méiose donne les gamètes alors qu'elle donne des spores dans les cycles haplophasiques **(0.25)**
+          - Dans le cycle diplophasique la fécondation suit immédiatement la méiose alors que dans les cycles haplophasiques la méiose suit immédiatement la fécondation **(0.25)**
+        reasoning: |-
+          Le nom du cycle dit quelle phase est la plus longue. **Haplo**phasique : presque toute la vie se passe à n. **Diplo**phasique : presque toute la vie se passe à 2n.
+
+          Cherche ensuite **où tombe la méiose**.
+
+          | | Haplophasique | Diplophasique |
+          |---|---|---|
+          | **La méiose a lieu…** | juste après la fécondation | juste avant la fécondation |
+          | **Elle donne…** | des spores | des gamètes |
+          | **À l'état 2n, il y a…** | le zygote seulement | presque tout le cycle |
+
+          Deux lignes suffisent. Écris chaque différence avec les **deux** cycles : « l'un…, **alors que** l'autre… ».
+
+          **Des exemples pour retenir :** l'être humain a un cycle diplophasique. Chez lui, seuls les gamètes sont à n.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** sur votre feuille de production les couples **(1,…), (2,…), (3,…), (4,…)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1. Lors de la télophase I, la cellule mère se divise en deux cellules :**
+
+          **a.** haploïdes avec des chromosomes à deux chromatides ;
+
+          **b.** diploïdes avec des chromosomes à une seule chromatide ;
+
+          **c.** haploïdes avec des chromosomes à une seule chromatide ;
+
+          **d.** diploïdes avec des chromosomes à deux chromatides.
+        corrige_officiel: |-
+          **(1 ; a)** — **(0.5 pt)**
+        reasoning: |-
+          Deux choix se croisent. Prends-les un par un.
+
+          - **Haploïdes ou diploïdes ?** La première division sépare les deux homologues de chaque paire. Chaque cellule n'en reçoit qu'un : elle est **haploïde**. On élimine b et d.
+          - **Une ou deux chromatides ?** Pendant la première division, les centromères ne se coupent pas. Chaque chromosome garde ses **deux** chromatides. On élimine c.
+
+          Réponse **a**.
+
+          **Le piège :** la suggestion c. Elle décrit la fin de la **deuxième** division, la télophase II.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **2. Lors de la méiose, le crossing-over caractérise :**
+
+          **a.** la prophase I et permet le brassage interchromosomique ;
+
+          **b.** la prophase II et permet le brassage intrachromosomique ;
+
+          **c.** la prophase I et permet le brassage intrachromosomique ;
+
+          **d.** la prophase II et permet le brassage interchromosomique.
+        corrige_officiel: |-
+          **(2 ; c)** — **(0.5 pt)**
+        reasoning: |-
+          - **Quand ?** Le crossing-over a besoin de deux homologues accolés. Cela n'arrive qu'en prophase **I**. On élimine b et d.
+          - **Quel brassage ?** Deux homologues échangent un morceau : c'est **à l'intérieur** d'une paire. « À l'intérieur » se dit **intra**. On élimine a.
+
+          Réponse **c**.
+
+          **Pour ne pas confondre :** l'**inter**chromosomique se fait en anaphase I, quand les paires se séparent au hasard.
+      - id: II-3
+        points: 0.5
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **3. Le cycle chromosomique haplodiplophasique se caractérise par une génération :**
+
+          **a.** sporogène haploïde et une génération gamétogène diploïde ;
+
+          **b.** gamétogène haploïde et une génération sporogène diploïde ;
+
+          **c.** sporogène haploïde issue du développement du zygote ;
+
+          **d.** gamétogène diploïde issue du développement du zygote.
+        corrige_officiel: |-
+          **(3 ; b)** — **(0.5 pt)**
+        reasoning: |-
+          « Haplo-diplo » : ce cycle a **deux** générations, l'une à n, l'autre à 2n. Il reste à savoir laquelle fait quoi.
+
+          - **Sporogène** veut dire « qui fait les spores ». Les spores viennent de la **méiose**, et la méiose part de cellules à 2n. La génération sporogène est donc **diploïde**.
+          - **Gamétogène** veut dire « qui fait les gamètes ». Elle naît d'une spore, à n. Elle est donc **haploïde**, et elle fait ses gamètes par mitose.
+
+          Réponse **b**.
+
+          On élimine les autres : a inverse les deux. En c et en d, la formule est fausse : ce qui naît du zygote est à 2n et fait des **spores**.
+      - id: II-4
+        points: 0.5
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **4. Lors du cycle de développement, les spores :**
+
+          **a.** haploïdes fusionnent pour donner des structures diploïdes ;
+
+          **b.** diploïdes fusionnent pour donner des structures diploïdes ;
+
+          **c.** haploïdes germent pour donner des structures haploïdes ;
+
+          **d.** diploïdes germent pour donner des structures haploïdes.
+        corrige_officiel: |-
+          **(4 ; c)** — **(0.5 pt)**
+        reasoning: |-
+          - **n ou 2n ?** Ces spores viennent de la méiose : elles sont **haploïdes**. On élimine b et d.
+          - **Fusionner ou germer ?** Ce sont les **gamètes** qui fusionnent. Une spore, elle, **germe** seule : elle se divise par mitose. La mitose garde le nombre de chromosomes, donc la structure reste à **n**. On élimine a.
+
+          Réponse **c**.
+
+          **Pour retenir :** un gamète a besoin d'un partenaire, une spore non.
+      - id: III
+        points: 1
+        revoir: pilote/meiose
+        stem: |-
+          **III.** Le document suivant représente l'évolution de la quantité d'ADN dans le noyau d'une cellule germinale au cours de la formation des gamètes. **Recopiez** sur votre feuille de production les lettres « a », « b », « c » et « d », puis **adressez** à chaque lettre le nom de la phase qui lui correspond. **(1 pt)**
+
+          [[figure:2023-n-sma-x0-document]]
+        corrige_officiel: |-
+          **a :** Interphase ;
+
+          **b :** Division réductionnelle ;
+
+          **c :** Division équationnelle ;
+
+          **d :** Méiose . **(0.25×4)**
+        reasoning: |-
+          Suis la courbe de gauche à droite, et demande-toi à chaque fois ce que devient l'ADN.
+
+          | Lettre | Ce qu'on lit | Ce que c'est |
+          |:-:|---|---|
+          | **a** | l'ADN passe de Q à 2Q | l'ADN est copié : **interphase** |
+          | **b** | il tombe de 2Q à Q | première division : **division réductionnelle** |
+          | **c** | il tombe de Q à Q/2 | deuxième division : **division équationnelle** |
+          | **d** | la flèche couvre b **et** c | les deux divisions ensemble : **méiose** |
+
+          **Le piège :** écrire « phase S » pour a. L'ADN double bien pendant la phase S, mais la flèche a commence avant et finit après. Elle couvre toute l'**interphase**.
+
+          **Pour vérifier :** le gamète a Q/2, la moitié de la cellule de départ. C'est ce qu'on attend d'une méiose.
+
+  - id: bk-2023-n-x1-sma
+    title: "Épis et glumelles de l'orge"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 1"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Mathématiques A, code NS 36F, page 2 sur 5
+        (examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 1 et 2
+        sur 4. Barème : 0,75 + 0,75 + 0,75 + 1 = 3,25. « ayant fait sujet de » : tel quel. Le corrigé écrit les génotypes liés
+        en fraction ; double trait pour les génotypes, trait simple sous les gamètes : gardés.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Au Maroc, l'orge est l'une des céréales, qui joue un rôle capital dans l'alimentation animale, ayant fait sujet de plusieurs études génétiques. Parmi les caractères héréditaires étudiés chez l'orge : "le nombre de rangs de grains par épi" et "la couleur des glumelles inférieures" (enveloppe qui adhère aux graines).
+
+      Afin d'étudier la transmission de ces deux caractères, on propose les résultats des croisements suivants :
+
+      **Premier croisement :** des plantes d'orge d'une lignée (L₁) à deux rangs de grains par épi et des glumelles inférieures pourpres sont croisées entre elles, la génération (F) issue de ce croisement comporte les phénotypes suivants :
+
+      - **Phénotype 1** : plantes à deux rangs de grains par épi et glumelles inférieures pourpres.
+      - **Phénotype 2** : plantes à six rangs de grains par épi et glumelles inférieures non colorées.
+      - **Phénotype 3 :** plantes à deux rangs de grains par épi et glumelles inférieures non colorées.
+      - **Phénotype 4 :** plantes à six rangs de grains par épi et glumelles inférieures pourpres.
+    questions:
+      - id: "1"
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **1.** En vous basant sur les données du premier croisement, **dégagez** en **justifiant** votre réponse, les conclusions possibles. **(0.75 pt)**
+        corrige_officiel: |-
+          **Les conclusions avec justifications :**
+
+          - L'autofécondation de la lignée L₁ a donné une génération F hétérogène pour les deux caractères →la lignée L₁ est hétérozygote pour les deux caractères **(0.25pt)**
+          - La lignée L₁ est hétérozygote avec un phénotype « épis à 2 rangs de grains» → L'allèle responsable du phénotype « 2 rangs de grains par épi » est dominant et l'allèle responsable du phénotype « 6 rangs de grains par épi » est récessif ; **(0.25pt)**
+          - La lignée L₁ est hétérozygote avec un phénotype « glumelles inférieures pourpres » →L'allèle responsable de « la couleur pourpre des glumelles inférieures » est dominant et l'allèle responsable de « l'absence de la couleur des glumelles inférieures » est récessif. **(0.25pt)**
+        reasoning: |-
+          **Ce qu'on lit.** Des plantes L₁ toutes pareilles (deux rangs, pourpres) sont croisées entre elles. Leurs descendants ne sont **pas** tous pareils : on voit apparaître « six rangs » et « non colorées ».
+
+          **Ce qu'on en déduit.** D'où viennent ces deux caractères nouveaux ? Les parents avaient les allèles, mais ils ne se voyaient pas.
+
+          - L₁ porte donc **deux** allèles différents pour chaque gène : elle est **hétérozygote** pour les deux caractères.
+          - Chez L₁, « deux rangs » se voit et « six rangs » est caché : **deux rangs domine six rangs**.
+          - De même, **pourpre domine non coloré**.
+
+          **Ce que tu écris :** trois conclusions, chacune avec sa preuve, pour 0,25 point chacune.
+
+          **Le piège :** le mot « lignée ». Il fait penser à une race pure. Ici, c'est faux : une race pure donnerait des descendants tous identiques.
+      - id: "2"
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **2. Déterminez** les génotypes possibles des plantes de la lignée (L₁). **(0.75 pt)**
+
+          ***Utilisez les symboles :*** *- R et r pour les allèles responsables du nombre de rangs par épi.*
+
+          *- G et g pour les allèles responsables de la couleur des glumelles.*
+        corrige_officiel: |-
+          **Les génotypes possibles des plantes de la lignée L₁:**
+
+          - R//r G//g **(0.25pt)**
+          - RG//r g **(0.25pt)**
+          - Rg//rG **(0.25pt)**
+        reasoning: |-
+          L₁ a les quatre allèles : R, r, G et g. On ne sait pas encore **où** ils sont. Fais la liste des cas.
+
+          1. **Les gènes sont indépendants** : chacun a sa paire de chromosomes. On écrit **R//r G//g**.
+          2. **Les gènes sont liés** : ils sont sur la même paire. Il y a alors deux façons de ranger les allèles :
+             - R avec G, et r avec g : **RG//rg** ;
+             - R avec g, et r avec G : **Rg//rG**.
+
+          Cela fait trois génotypes, à 0,25 point chacun.
+
+          **L'oubli fréquent :** le troisième. Avec deux gènes liés, pense toujours aux **deux** rangements.
+      - id: 3-a
+        points: 0.75
+        revoir: pilote/transmission
+        stem: |-
+          **Deuxième croisement :** La lignée (L₁) est croisée avec une lignée (L₂) à six rangs de grains par épi et des glumelles inférieures non colorées. La génération (F') issue de ce croisement comporte les mêmes phénotypes (1, 2, 3 et 4) de la génération (F) avec les effectifs présentés dans le tableau ci-contre.
+
+          | Génération F' : Phénotypes | 1 | 2 | 3 | 4 |
+          |---|:-:|:-:|:-:|:-:|
+          | **Effectifs** | 964 | 956 | 242 | 268 |
+
+          **3.** En exploitant les résultats du deuxième croisement et des données précédentes :
+
+          **a. Déterminez, en justifiant** votre réponse, le génotype à retenir parmi ceux proposés dans votre réponse à la question 2. **(0.75 pt)**
+        corrige_officiel: |-
+          **a. Le génotype des plantes de la lignée L₁ avec justification :**
+
+          - Le deuxième croisement est un test cross qui a donné quatre phénotypes différents non égaux. Donc les deux gènes étudiés sont liés **(0.25pt)**
+          - Les phénotypes majoritaires de ce test cross sont [R ; G] et [r, g] donc ce sont les deux phénotypes parentaux de la lignée L₁ hybride et par conséquent les allèles R et G sont portés par l'un des deux chromosomes homologues et les allèles r et g sont portés par l'autre chromosome. **(0.25pt)**
+
+          Donc le génotype des plantes de la lignée L₁ est : RG//r g **(0.25pt)**
+        reasoning: |-
+          Élimine les génotypes de la question 2, un par un.
+
+          **1. Reconnaître le croisement.** L₂ montre les deux caractères récessifs (six rangs, non colorées). C'est un **croisement-test** (test cross) : chaque phénotype de F' montre directement un gamète de L₁.
+
+          **2. Indépendants ou liés ?** Avec des gènes indépendants, on aurait quatre nombres presque égaux. Ici : 964, 956, 242 et 268. Ce n'est pas égal : les gènes sont **liés**. On élimine R//r G//g.
+
+          **3. Quel rangement ?** Les phénotypes les plus **nombreux** sont ceux dont les allèles sont restés ensemble, sans crossing-over.
+
+          | Phénotype | Effectif | Allèles reçus de L₁ |
+          |---|:-:|:-:|
+          | 1 : deux rangs, pourpres | 964 | R et G |
+          | 2 : six rangs, non colorées | 956 | r et g |
+          | 3 : deux rangs, non colorées | 242 | R et g |
+          | 4 : six rangs, pourpres | 268 | r et G |
+
+          Les deux grands nombres sont R G et r g. Le génotype est donc **RG//rg**.
+
+          **Le piège :** s'arrêter à « les gènes sont liés ». Il reste encore deux génotypes possibles : il faut les nombres pour choisir.
+      - id: 3-b
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **b. Réalisez** l'interprétation chromosomique des résultats du deuxième croisement en vous aidant d'un échiquier de croisement. **(1 pt)**
+        corrige_officiel: |-
+          **b. Interprétation chromosomique :**
+
+          | | L₁ | × | L₂ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes: | [R, G] | | [r, g] |
+          | Génotypes : **(0.5pt)** | $\dfrac{R\ G}{\overline{\,r\ \ g\,}}$ | | $\dfrac{r\ g}{\overline{\,r\ \ g\,}}$ |
+
+          | Gamètes: | | | | |
+          |---|:-:|:-:|:-:|:-:|
+          | L₁ | $\underline{R\ G}$ 39.67% | $\underline{r\ g}$ 39.34% | $\underline{R\ g}$ 9.96% | $\underline{r\ G}$ 11.03% |
+          | L₂ | $\underline{r\ g}$ 100% | | | |
+
+          **Échiquier de croisement**… (0. 25 pt)
+
+          | γ L₂ \ γ L₁ | $\underline{R\ G}$ 39.67% | $\underline{r\ g}$ 39.34% | $\underline{R\ g}$ 9.96% | $\underline{r\ G}$ 11.03% |
+          |:-:|:-:|:-:|:-:|:-:|
+          | $\underline{r\ g}$ 100% | $\dfrac{R\ G}{\overline{\,r\ \ g\,}}$ [R, G] 39.67% | $\dfrac{r\ g}{\overline{\,r\ \ g\,}}$ [r, g] 39.34% | $\dfrac{R\ g}{\overline{\,r\ \ g\,}}$ [R, g] 9.96% | $\dfrac{r\ G}{\overline{\,r\ \ g\,}}$ [r, G] 11.03% |
+
+          F': [ R,G] 39.67%; [r,g] 39.34%; [ R,g] 9.96%; [r,G] 11.03% **(0.25 pt)**
+        reasoning: |-
+          Suis toujours le même ordre : phénotypes, génotypes, gamètes, échiquier, conclusion.
+
+          **1. Les génotypes.** L₁ est RG//rg (question 3.a). L₂ montre les deux caractères récessifs : rg//rg.
+
+          **2. Les gamètes de L₁.** Il y en a quatre, mais **pas** en parts égales : les gènes sont liés. Leurs pourcentages se lisent dans le tableau. Total : 964 + 956 + 242 + 268 = 2 430.
+
+          - R G : 964 ÷ 2 430 = **39,67 %**
+          - r g : 956 ÷ 2 430 = **39,34 %**
+          - R g : 242 ÷ 2 430 = **9,96 %**
+          - r G : 268 ÷ 2 430 = **11,03 %**
+
+          L₂ ne fait qu'une sorte de gamètes : r g, à 100 %.
+
+          **3. L'échiquier.** Une ligne, quatre colonnes. Le gamète de L₂ ne cache rien : chaque case a le pourcentage du gamète de L₁.
+
+          **4. La conclusion.** Écris les quatre phénotypes avec leurs pourcentages. Ce sont ceux du tableau : l'interprétation est bonne.
+
+          **D'où viennent R g et r G ?** Du **crossing-over**, en prophase I. Ensemble, ils font 9,96 + 11,03 ≈ 21 % : les deux gènes sont à environ 21 cM.
+
+          **Le piège :** écrire ¼ pour chaque gamète. C'est vrai seulement pour des gènes **indépendants**.
+
+  # ── Filière SM-A, 2023 rattrapage (RS 36F).
+  - id: bk-2023-r-x1-sma
+    title: "L'escargot : cycle, bandes et couleur de la coquille"
+    examen_seul: true
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session rattrapage, filière Sciences Mathématiques A, code RS 36F, pages 2 et 3 sur 5
+        (examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, pages 1 et 2
+        sur 4. Barème : 1 + 1 + 0,5 + 1 + 1,5 = 5. Documents 1 et 2 : dessins du sujet simplifiés en schémas. Le « s » minuscule
+        des allèles est imprimé en cursive ; rendu par « s ». Le tableau des croisements,
+        imprimé couché, est servi debout, un croisement par ligne. `examen_seul` : les questions 1 et 2 portent sur le cycle.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Les escargots sont des êtres vivants hermaphrodites qui possèdent à la fois l'appareil reproducteur mâle et femelle. Pour donner une descendance, chaque individu a besoin de s'accoupler avec un autre. Pour étudier le cycle de développement et la transmission de certains caractères héréditaires par reproduction sexuée chez les escargots, on propose les données suivantes :
+
+      - **Donnée 1** : *Helix pomatia* sont des escargots qui possèdent des gonades (lieu de la formation des gamètes) composées de tubules contenant deux types de cellules germinales : Les cellules de type a (a₁, a₂ et a₃) occupant le centre des tubules et les cellules de type b (b₁, b₂ et b₃) périphériques.
+
+      Le document 1 représente un schéma d'une observation microscopique d'une coupe transversale au niveau des gonades de cette espèce.
+
+      [[figure:2023-r-sma-x1-document-1]]
+
+      Chaque cellule (a₁) subit deux divisions successives pour donner quatre cellules (a₂) qui se différencient en petites cellules (a₃). Concernant les cellules de type (b), chaque cellule (b₁) accumule des réserves dans son cytoplasme, augmente de taille et se transforme en cellule (b₂). Cette dernière subit deux divisions successives pour donner des cellules (b₃). Chaque cellule (a₃) fusionne avec une cellule (b₃) pour donner un œuf qui s'entoure d'une enveloppe protéique et d'une coquille. Par la suite l'escargot creuse un trou dans le sol pour y pondre 80 à 130 œufs. Au bout de 2 à 3 semaines, les œufs éclosent et donnent des petits escargots à coquille transparente.
+
+      Le document 2 représente le cycle de développement de l'escargot *Helix pomatia*.
+
+      [[figure:2023-r-sma-x1-document-2]]
+    questions:
+      - id: "1"
+        points: 1
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **1.** En vous basant sur les données précédentes et sachant que *Helix pomatia* se caractérise par 54 chromosomes, **donnez,** en **justifiant** votre réponse la formule chromosomique des cellules (a₁), (a₂), (b₁) et (b₂). **(1 pt)**
+        corrige_officiel: |-
+          **0.25 pt x4**
+
+          | Cellule | Formule chromosomique | Justification |
+          |:-:|:-:|---|
+          | (a₁) | 2n = 54 | cellule germinale mère qui va subir la méiose |
+          | (a₂) | n = 27 | cellule qui résulte de la méiose |
+          | (b₁) | 2n = 54 | cellule germinale mère qui augmente la taille sans subir la méiose |
+          | (b₂) | 2n = 54 | cellule germinale mère qui va subir la méiose |
+        reasoning: |-
+          **L'indice est dans le texte :** « deux divisions successives » qui mènent aux gamètes, c'est la **méiose**. Avant elle, la cellule est à 2n. Après elle, à n.
+
+          Suis chaque lignée.
+
+          - **Lignée a** : a₁ subit les deux divisions et donne quatre a₂. Donc a₁ est à **2n = 54**, et a₂ à **n = 27**.
+          - **Lignée b** : b₁ grossit et devient b₂. Grossir ne change pas le nombre de chromosomes. C'est b₂ qui subit les deux divisions. Donc b₁ **et** b₂ sont à **2n = 54**.
+
+          **Ce que tu écris :** la formule **avec** le nombre (2n = 54, n = 27), et une raison pour chaque cellule. Chaque ligne vaut 0,25 point.
+
+          **Le piège :** aller trop vite et écrire b₂ à n, parce que a₂ est à n. Les numéros ne vont pas ensemble : dans la lignée b, c'est **b₃** qui sort de la méiose.
+      - id: "2"
+        points: 1
+        revoir: sans-lecon/cycles-de-developpement
+        stem: |-
+          **2. Réalisez** le cycle chromosomique de cette espèce et **déduisez** son type. **(1 pt)**
+        corrige_officiel: |-
+          Cycle chromosomique de l'escargot «*Helix pomatia*»: **(0.75 pt)**
+
+          [[figure:2023-r-sma-x1-corrige-cycle]]
+
+          - Type du cycle : Cycle diplophasique **(0.25 pt)**
+        reasoning: |-
+          **1. Trouve les deux moments clés.**
+
+          - La **méiose** : elle donne les cellules a₃ et b₃, donc les **gamètes**.
+          - La **fécondation** : a₃ et b₃ fusionnent et donnent l'**œuf** (le zygote).
+
+          **2. Trouve l'état de chaque étape.** Les gamètes sont à n. L'œuf, le petit escargot et l'adulte sont à 2n.
+
+          **3. Dessine.** Trace un cercle. Prends un **trait double** pour 2n et un **trait simple** pour n. Du zygote à la méiose, tout est en trait double : c'est presque tout le cercle. De la méiose à la fécondation, un petit morceau en trait simple. Écris « méiose », « gamètes », « fécondation », « zygote », et la légende des deux traits.
+
+          Le corrigé dessine **deux** méioses, parce qu'il y a deux parents.
+
+          **4. Déduis le type.** La phase à n ne contient que les gamètes. Presque tout le cycle est à 2n : il est **diplophasique**.
+
+          **Le piège :** croire que l'escargot se féconde seul, parce qu'il est hermaphrodite. L'énoncé dit qu'il a besoin d'un **partenaire** : dans le document 2, les flèches se croisent.
+      - id: 3-a
+        points: 0.5
+        revoir: pilote/transmission
+        stem: |-
+          - **Donnée 2 :** Pour étudier la transmission de deux caractères héréditaires (la couleur de la coquille et la présence ou l'absence de bandes sur la coquille) chez les escargots du genre *Helix*, on a réalisé des croisements en utilisant des lignées différentes P₁, P₂, P₃, P₄ et P₅.
+
+          Le tableau suivant présente les résultats de trois croisements concernant les lignées P₁ à « coquilles avec bandes » et P₂ à « coquilles sans bandes ».
+
+          | Croisement | Parents | Résultats |
+          |:-:|:-:|:-:|
+          | **1** | P₁ × P₁ | 100 % à coquilles avec bandes |
+          | **2** | P₁ × P₂ | 2249 à coquilles sans bandes, 2246 à coquilles avec bandes |
+          | **3** | P₂ × P₂ | 2567 à coquilles sans bandes, 886 à coquilles avec bandes |
+
+          **3.** En exploitant les données du tableau :
+
+          **a. Déterminez**, en **justifiant** votre réponse l'allèle dominant et l'allèle récessif du gène responsable de ce caractère. **(0.5 pt)**
+        corrige_officiel: |-
+          **a. Accepter toute justification correcte telle :** Le 3ème croisement entre des individus à coquilles sans bandes a donné une génération contenant des individus à coquille avec bandes, donc l'allèle responsable du phénotype « sans bande » est dominant alors que l'allèle responsable du phénotype« avec bandes » est récessif.
+        reasoning: |-
+          Cherche un croisement où un caractère **apparaît** alors qu'aucun parent ne le montre.
+
+          **Ce qu'on lit.** Croisement 3 : P₂ × P₂. Les deux parents sont **sans** bandes. Pourtant, 886 descendants ont des bandes.
+
+          **Ce qu'on en déduit.** L'allèle « avec bandes » était caché chez P₂. Un allèle qui se cache est **récessif**. Celui qui le cachait, « sans bandes », est **dominant**.
+
+          **Le piège :** se servir du croisement 1. P₁ × P₁ ne donne que des coquilles avec bandes : cela dit que P₁ est pur, pas quel allèle domine.
+      - id: 3-b
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **b. Donnez**, en **justifiant** votre réponse les génotypes des parents P₁ et P₂. **(1 pt)**
+
+          *Utilisez les symboles : -* ***A*** *ou* ***a*** *pour l'allèle responsable de la présence des bandes sur la coquille ;*
+
+          *-* ***S*** *ou* ***s*** *pour l'allèle responsable de l'absence des bandes sur la coquille.*
+        corrige_officiel: |-
+          **b. Génotypes des parents P₁ et P₂ avec justification :**(0.5 pt x2)
+
+          | Parents | Génotypes | Justification (accepter toute justification correcte) |
+          |:-:|:-:|---|
+          | P₁ | a//a | Il a un phénotype récessif. |
+          | P₂ | S//a | Il est hétérozygote d'après les résultats du 3ème croisement. (descendants hétérogènes) |
+        reasoning: |-
+          **D'abord, choisis les bonnes lettres.** La majuscule est pour le dominant. « Sans bandes » domine : **S**. « Avec bandes » est récessif : **a**. Les deux lettres sont différentes, mais c'est bien le **même** gène.
+
+          **P₁** a des bandes, le caractère récessif. Il faut deux allèles récessifs pour le voir : **a//a**.
+
+          **P₂** est sans bandes : il a au moins un S. Mais P₂ × P₂ donne des descendants avec bandes (a//a). Chaque parent P₂ a donc donné un a. P₂ est **S//a**.
+
+          **Vérifie avec les nombres :**
+
+          - P₂ × P₂ : on attend ¾ sans bandes et ¼ avec. 2567 et 886 font 74 % et 26 %. C'est bon.
+          - P₁ × P₂ : on attend moitié, moitié. 2249 et 2246. C'est bon.
+
+          **Le piège :** écrire S//s ou A//a. L'allèle récessif est **a**, l'allèle dominant est **S** : l'hétérozygote s'écrit S//a.
+      - id: "4"
+        points: 1.5
+        revoir: pilote/transmission
+        stem: |-
+          La couleur de la coquille est contrôlée par un gène qui existe sous forme de trois allèles codominants : l'allèle « J » responsable de la couleur jaune, l'allèle « R » responsable de la couleur rouge et l'allèle « B » responsable de la couleur brune.
+
+          Le croisement entre les deux lignées pures P₃ à « coquilles rouges, sans bandes » et P₄ à « coquilles brunes, avec bandes » a donné une génération F₁ à coquilles rouge-brune sans bandes.
+
+          **4.** Considérant que les deux gènes étudiés sont liés et éloignés de 3.5 cM et en exploitant les données précédentes, **déterminez**, en vous aidant d'un échiquier de croisement, les résultats attendus du croisement entre un individu de F₁ et un individu de la lignée P₅ à coquilles jaunes avec bandes. **(1.5 pt)**
+        corrige_officiel: |-
+          - **Le génotype de la génération F₁ est :** $\dfrac{R\ S}{\overline{\,B\ \ a\,}}$ car elle est issue du croisement entre deux lignées pures :P₃ [ R,S] et P₄ [ B,a] **(0.25 pt)**
+          - **Le pourcentage des phénotypes recombinés est :** 3.5% **(0.25 pt)**
+          - **L'interprétation chromosomique du croisement F₁ x P₅ :** **(0.5 pt)**
+
+          | | F₁ | × | P₅ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes | [ RB,S] | | [J,a] |
+          | Génotypes | $\dfrac{R\ S}{\overline{\,B\ \ a\,}}$ | | $\dfrac{J\ a}{\overline{\,J\ \ a\,}}$ |
+
+          | Gamètes | | | | |
+          |---|:-:|:-:|:-:|:-:|
+          | F₁ | $\underline{R\ S}$ 48.25% | $\underline{B\ a}$ 48.25% | $\underline{R\ a}$ 1.75% | $\underline{B\ S}$ 1.75% |
+          | P₅ | $\underline{J\ a}$ 100% | | | |
+
+          Echiquier de croisement : **(0.25 pt)**
+
+          | γ P₅ \ γ F₁ | $\underline{R\ S}$ 48.25% | $\underline{B\ a}$ 48.25% | $\underline{R\ a}$ 1.75% | $\underline{B\ S}$ 1.75% |
+          |:-:|:-:|:-:|:-:|:-:|
+          | $\underline{J\ a}$ 100% | $\dfrac{R\ S}{\overline{\,J\ \ a\,}}$ [ RJ, S] 48.25% | $\dfrac{B\ a}{\overline{\,J\ \ a\,}}$ [BJ, a] 48.25% | $\dfrac{R\ a}{\overline{\,J\ \ a\,}}$ [RJ, a] 1.75% | $\dfrac{B\ S}{\overline{\,J\ \ a\,}}$ [BJ, S] 1.75% |
+
+          Descendance :
+
+          [RJ,S] 48.25% ; [BJ,a] 48.25% ; [RJ,a] 1.75% ; [BJ,S] 1.75% **(0.25 pt)**
+        reasoning: |-
+          **1. Le génotype de F₁.** P₃ est pure, rouge et sans bandes : elle donne le gamète R S. P₄ est pure, brune et avec bandes : elle donne B a. F₁ a donc R S sur un chromosome et B a sur l'autre. R et B sont **codominants** : les deux se voient, la coquille est rouge-brune.
+
+          **2. Le génotype de P₅.** Jaune : J est codominant, donc un R ou un B se verrait ; elle est J//J. Avec bandes : c'est le caractère récessif ; elle est a//a. Elle porte donc J a sur ses deux chromosomes, et ne fait qu'un gamète : J a.
+
+          **3. Les gamètes de F₁.** 3,5 cM veut dire **3,5 % de recombinés**, pour les deux sortes ensemble.
+
+          - Recombinés, R a et B S : 3,5 ÷ 2 = **1,75 %** chacun.
+          - Parentaux, R S et B a : (100 − 3,5) ÷ 2 = **48,25 %** chacun.
+
+          **4. L'échiquier.** Une ligne, quatre colonnes. J est codominant avec R et avec B : les coquilles sont rouge-jaune (RJ) ou brun-jaune (BJ). Pour les bandes, S cache a.
+
+          **5. Les résultats attendus.**
+
+          - rouge-jaune, sans bandes : 48,25 %
+          - brun-jaune, avec bandes : 48,25 %
+          - rouge-jaune, avec bandes : 1,75 %
+          - brun-jaune, sans bandes : 1,75 %
+
+          **Vérifie :** 48,25 × 2 + 1,75 × 2 = 100.
+
+          **Les deux pièges :**
+
+          - donner 3,5 % à **chaque** gamète recombiné ;
+          - écrire que J est caché par R. Codominants veut dire que **les deux** couleurs se voient.
+
   # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md.
   - id: bk-2025-n-x3
     title: "Forme et couleur de la crête chez les poulets"
