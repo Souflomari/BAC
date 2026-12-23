@@ -507,7 +507,7 @@ export const EXERCICES = [
           { type: "qcm", q: `Longtemps après le début de la ${T.charge ? "charge" : "décharge"}, en régime permanent, l’intensité du courant…`, options: h.melange([
             { t: T.charge ? "est nulle, et $u_C = E$ : le condensateur est chargé" : "est nulle, et $u_C = 0$ : le condensateur est déchargé", ok: true },
             { t: T.charge ? "vaut $E/R$ : le condensateur chargé laisse passer le courant" : "vaut $E/R$ : le condensateur laisse passer le courant", fb: T.charge ? "Tu as cru qu’un condensateur chargé conduit. En régime permanent, $u_R = 0$, donc $i = 0$." : "Tu as cru que $i$ garde sa valeur de départ. En régime permanent, $u_R = 0$, donc $i = 0$.", erreur: "régime permanent avec i ≠ 0" },
-            { t: T.charge ? "est négative : $u_C$ dépasse $E$" : "est négative : $u_C$ devient négative", fb: T.charge ? "La courbe approche $E$ sans le dépasser : $u_R$ reste positive, puis tend vers 0." : "La courbe approche 0 sans passer dessous : $u_R$ tend vers 0 sans changer de signe.", erreur: "u_C dépasse E" }]) },
+            { t: T.charge ? "est négative : $u_C$ dépasse $E$" : "est négative : $u_C$ descend sous $0$", fb: T.charge ? "La courbe approche $E$ sans le dépasser : $u_R$ reste positive, puis tend vers 0." : "La courbe approche 0 sans passer dessous : $u_R$ tend vers 0 sans changer de signe.", erreur: "u_C dépasse E" }]) },
         ],
         correction: [
           { tex: `${T.charge ? "\\dfrac{u_C}{E} = 1 - e^{-" + T.n + "}" : "\\dfrac{u_C}{E} = e^{-" + T.n + "}"} \\approx ${num(part, 3)}\\ \\%`, r: T.charge ? "La part atteinte à la charge." : "La part qui reste à la décharge." },
@@ -688,7 +688,7 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["PC", "SM"],
     capacites: CAPR_PCSM("1.3.1.17"),
-    erreurs: ["u_C oublié", "C au dénominateur", "½ oublié (dérivée de u²)", "C u_C pris pour une énergie"],
+    erreurs: ["u_C oublié", "C au dénominateur", "½ oublié (dérivée de u²)"],
     gen(h) {
       return {
         enonce: `<p>Un condensateur de capacité $C$ reçoit, en convention récepteur, la puissance $p = u_C\\,i$ avec $i = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$. On cherche l’énergie $E_e$ emmagasinée, telle que $p = \\dfrac{\\mathrm{d}E_e}{\\mathrm{d}t}$, sachant que le condensateur est vide à $t = 0$.</p>`,
@@ -700,7 +700,7 @@ export const EXERCICES = [
           { type: "qcm", q: "$p$ est la dérivée par rapport au temps de…", options: h.melange([
             { t: "$\\dfrac{1}{2}\\,C\\,u_C^{2}$", ok: true },
             { t: "$C\\,u_C^{2}$", fb: "Tu as oublié le ½ : la dérivée de $u_C^{2}$ est $2u_C\\,\\mathrm{d}u_C/\\mathrm{d}t$, d’où le $\\tfrac{1}{2}$.", erreur: "½ oublié (dérivée de u²)" },
-            { t: "$C\\,u_C$", fb: "$C\\,u_C$ est la charge $q$, pas une énergie. Dérive $u_C^{2}$ : on obtient $2u_C\\,\\mathrm{d}u_C/\\mathrm{d}t$.", erreur: "C u_C pris pour une énergie" }]) },
+            { t: "$\\dfrac{1}{2}\\,\\dfrac{u_C^{2}}{C}$", fb: "Tu as mis $u_C$ à la place de $q$ dans $\\tfrac{1}{2}\\,q^{2}/C$. Avec $u_C$, $C$ est en facteur : $p = C\\,u_C\\,\\mathrm{d}u_C/\\mathrm{d}t$ est la dérivée de $\\tfrac{1}{2}\\,C\\,u_C^{2}$.", erreur: "C au dénominateur" }]) },
         ],
         correction: [
           { tex: `p = u_C\\,i = C\\,u_C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = \\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\dfrac{1}{2}\\,C\\,u_C^{2}\\right)`, r: "La dérivée de $u_C^{2}$ est $2u_C\\,\\mathrm{d}u_C/\\mathrm{d}t$." },

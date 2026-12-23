@@ -240,7 +240,6 @@ export const DIPOLE_RC: CatalogueLecon = {
       erreurs: {
         "C au dénominateur": "aucune",
         "u_C oublié": "aucune",
-        "C u_C pris pour une énergie": "aucune",
         "½ oublié (dérivée de u²)": "inattention",
       },
     },
