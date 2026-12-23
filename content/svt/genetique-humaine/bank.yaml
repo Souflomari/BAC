@@ -749,7 +749,7 @@ entries:
           - **Pas sur Y** : des femmes sont atteintes (I₄, II₅, III₃), et une femme n'a pas de Y.
           - Il reste un **autosome**.
 
-          **L'astuce :** pour écarter X, regarde toujours un **père** et sa **fille**. Maladie récessive : fille atteinte, père sain. Maladie dominante : fille saine, père atteint.
+          **L'astuce :** pour écarter X, regarde d'abord un **père** et sa **fille**. Maladie récessive : fille atteinte, père sain. Maladie dominante : fille saine, père atteint.
 
           **Ce que tu écris :** huit petites phrases, quatre par maladie. Nomme les individus à chaque fois.
       - id: "2"
@@ -794,7 +794,7 @@ entries:
 
           **Le piège :** croire que la majuscule veut toujours dire « normal ». Pour Gardner, c'est l'inverse.
       - id: "3"
-        revoir: pilote/genetique-humaine
+        revoir: pilote/transmission
         stem: |-
           **3. Calculez** la probabilité pour que le couple II₄ et II₅ donne naissance à un enfant atteint par les deux maladies (Usher et Gardner). **Justifiez** votre réponse en utilisant un échiquier de croisement. **(1.5 pt)**
         corrige_officiel: |-

@@ -22,7 +22,7 @@
 >
 > En-tête : « شعبة العلوم الرياضية مسلك العلوم الرياضية (أ) (خيار فرنسية) », durée **2 h**, coefficient **3**.
 
-Statut: transcrit — premier lecteur, 2026-12-23 ; second lecteur en cours.
+Statut: vérifié — second lecteur, 2026-12-23 : les 4 pages du sujet et les 3 du corrigé relues en images, couche texte comparée ; documents et barème conformes ; calculs refaits.
 
 ---
 

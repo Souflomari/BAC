@@ -930,6 +930,7 @@ entries:
         sur 3. Barème : 1,5 + 1 + 1,5 + 0,5 + 0,5 = 5. Coquilles gardées : « "d " », « Á partir » ; dans le corrigé, « tout schéma
         correcte », « chromosomes correctes », « (1 2, 3') » sans virgule. Document 1 : schémas redessinés, sur deux lignes au
         lieu d'une. Le corrigé n'imprime pas de schéma pour la question 2 : celui du raisonnement est de nous.
+        `examen_seul` : ce chapitre n'enseigne pas la méiose, qui a sa propre leçon.
     note_maison: |-
       **La question 4 va plus loin que la figure d.** Dans la cellule dessinée, 1, 2 et 3 partent déjà ensemble vers le même pôle. Sans crossing-over, cette cellule-là ne peut donner que deux combinaisons : (1, 2, 3) et (1', 2', 3'). Le corrigé accepte les huit combinaisons possibles **quand chaque paire se sépare au hasard**. Le jour du bac, c'est ce qu'il faut donner.
     intro: |-
@@ -1026,6 +1027,8 @@ entries:
           | c | n | une | q/2 | **GH** |
 
           **Le piège :** répondre AB pour la figure b, parce que l'ADN vaut aussi q. Sur AB, la cellule est diploïde et l'ADN n'est pas encore copié. La figure b est haploïde : on est **après** la première division.
+
+          **Si tu compares avec la leçon :** elle appelle q l'ADN d'un gamète. Ici, q est l'ADN de la cellule de départ, et le gamète vaut q/2. L'unité change, la courbe garde la même forme.
       - id: "4"
         revoir: pilote/meiose
         stem: |-
@@ -1138,7 +1141,9 @@ entries:
 
           **Ce que tu écris :** trois réponses, une par gène, chacune avec sa génération.
 
-          **Le piège :** conclure sur les yeux avec le croisement 3 seul. Il donne les deux couleurs.
+          **Une autre voie, avec le croisement 3 seul :** P₃ et P₄ sont de races pures. Les **femelles** F'₁ ont reçu un allèle de chaque parent, et elles ont les yeux rouges : rouge domine.
+
+          **Le piège :** croire que framboise est dominant, parce que tous les mâles F'₁ ont les yeux framboise. Un mâle n'a qu'un X : il montre son seul allèle, même s'il est récessif.
       - id: 2-a
         revoir: pilote/transmission
         stem: |-
@@ -1270,7 +1275,7 @@ entries:
 
           **3. Le dessin.** Il faut **deux** traits, parce qu'il y a deux chromosomes :
 
-          - un autosome, avec le gène des ailes et le gène du corps, à 8,5 cm l'un de l'autre ;
+          - un autosome, avec le gène des ailes et le gène du corps, à 8,5 cm l'un de l'autre. Le corps est sur un autosome (question 2.b) ; les ailes lui sont liées, donc elles y sont aussi ;
           - le chromosome X, avec le gène des yeux tout seul. On ne connaît pas sa place exacte.
 
           Écris le nom des chromosomes, le nom des gènes, la distance et l'échelle.
