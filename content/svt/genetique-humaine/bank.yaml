@@ -2359,14 +2359,18 @@ entries:
         reasoning: |-
           **Quel brin ?** L'énoncé dit : le brin **transcrit**. L'ARNm est donc son **complémentaire** : A → U, T → A, C → G, G → C.
 
-          **Écris les trois lignes l'une sous l'autre.** Pour l'allèle normal :
+          **Avance triplet par triplet.** Pour l'allèle normal :
 
-          | ADN transcrit | ACG | CTC | CTT | AAG | **TTT** | CTG |
-          |---|:-:|:-:|:-:|:-:|:-:|:-:|
-          | ARNm | UGC | GAG | GAA | UUC | **AAA** | GAC |
-          | Acide aminé | Cys | Glu | Glu | Phe | **Lys** | Asp |
+          | ADN transcrit | ARNm | Acide aminé |
+          |:-:|:-:|:-:|
+          | ACG | UGC | Cys |
+          | CTC | GAG | Glu |
+          | CTT | GAA | Glu |
+          | AAG | UUC | Phe |
+          | **TTT** | **AAA** | **Lys** |
+          | CTG | GAC | Asp |
 
-          Pour l'allèle anormal, une seule colonne change : **GTT** → **CAA** → **Gln**.
+          Pour l'allèle anormal, une seule ligne change : **GTT** → **CAA** → **Gln**.
 
           **Trouve le numéro.** La flèche 2450 montre le deuxième A du triplet AAG. Compte à partir de là : A = 2450, G = 2451, et la première lettre du triplet suivant = **2452**. C'est elle qui change : T devient G.
 

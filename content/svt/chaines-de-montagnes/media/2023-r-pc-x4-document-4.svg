@@ -76,9 +76,9 @@
   <rect x="190" y="532" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
   <rect x="190" y="532" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-sv)" stroke="var(--figure-ink)" stroke-width="1"/>
   <text x="224" y="544" fill="var(--figure-ink)" font-size="13">Faciès schiste vert</text>
-  <rect x="350" y="532" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <rect x="350" y="532" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-sb)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <text x="384" y="544" fill="var(--figure-ink)" font-size="13">Faciès schiste bleu</text>
+  <rect x="338" y="532" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="338" y="532" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-sb)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="372" y="544" fill="var(--figure-ink)" font-size="13">Faciès schiste bleu</text>
   <rect x="20" y="560" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
   <rect x="20" y="560" width="26" height="15" fill="url(#2023-r-pc-x4-d-4-cc)" stroke="var(--figure-ink)" stroke-width="1"/>
   <text x="54" y="572" fill="var(--figure-ink)" font-size="13">Croûte continentale</text>

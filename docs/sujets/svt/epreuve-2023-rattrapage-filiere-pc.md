@@ -364,9 +364,9 @@ Au cours de cette dernière décennie, un intérêt particulier a été porté s
 
 **Donnée 4 :** Dans le but de protéger les écosystèmes et la santé humaine contre les effets néfastes des microplastiques et des nanoplastiques, des études cherchent à remplacer le plastique pétrochimique par le bioplastique à base des matières organiques naturelles tels que le maïs, la pomme de terre, les algues ou encore la banane. Le tableau du document 5 présente certaines caractéristiques de ces deux types de plastiques.
 
-| Document 5 | Bioplastique | Plastique pétrochimique |
+| Document 5 | Bio­plastique | Plastique pétro­chimique |
 |---|:-:|:-:|
-| **Ressources** | Renouvelables et biodégradables | Epuisables et polluantes |
+| **Ressources** | Renou­velables et biodé­gradables | Epui­sables et pollu­antes |
 | **Demande en pétrole lors de la fabrication** | Faible | Forte |
 | **Rejet de gaz à effet de serre** | Faible | Elevé |
 | **Toxicité** | Nulle | Elevée |

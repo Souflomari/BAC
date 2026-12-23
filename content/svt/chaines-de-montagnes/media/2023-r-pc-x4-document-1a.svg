@@ -50,9 +50,9 @@
   <rect x="10" y="488" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
   <rect x="10" y="488" width="26" height="15" fill="url(#2023-r-pc-x4-d-1a-cc)" stroke="var(--figure-ink)" stroke-width="1"/>
   <text x="44" y="500" fill="var(--figure-ink)" font-size="13">Croûte continentale</text>
-  <rect x="210" y="488" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <rect x="210" y="488" width="26" height="15" fill="url(#2023-r-pc-x4-d-1a-sed)" stroke="var(--figure-ink)" stroke-width="1"/>
-  <text x="244" y="500" fill="var(--figure-ink)" font-size="13">Sédiments océaniques plissés</text>
+  <rect x="190" y="488" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="190" y="488" width="26" height="15" fill="url(#2023-r-pc-x4-d-1a-sed)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="224" y="500" fill="var(--figure-ink)" font-size="13">Sédiments océaniques plissés</text>
   <rect x="10" y="516" width="26" height="15" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1"/>
   <rect x="10" y="516" width="26" height="15" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
   <text x="44" y="528" fill="var(--figure-ink)" font-size="13">Ophiolite</text>

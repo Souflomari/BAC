@@ -3430,7 +3430,7 @@ entries:
         2023 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 4 et 5 sur 6
         (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-sujet.pdf)
         ; corrigé RR 34F, page 3 sur 4 (même adresse, « corrige »). Barème : 1 + 1 + 1 + 2 = 5. Le document 1 est un
-        texte ; le document 5, un tableau ; les documents 2, 3 et 4 sont redessinés. Tournures gardées : « consommation
+        texte ; le document 5, un tableau (avec des traits d'union conditionnels, invisibles, pour qu'il tienne à 360 px) ; les documents 2, 3 et 4 sont redessinés. Tournures gardées : « consommation
         mondial », « tels que le maïs » ; dans le corrigé, « entre 1950 à 2020 », « 350 Millions » sans « de tonnes »,
         « d'autre matière verres ».
     intro: |-
@@ -3543,9 +3543,9 @@ entries:
         stem: |-
           **Donnée 4 :** Dans le but de protéger les écosystèmes et la santé humaine contre les effets néfastes des microplastiques et des nanoplastiques, des études cherchent à remplacer le plastique pétrochimique par le bioplastique à base des matières organiques naturelles tels que le maïs, la pomme de terre, les algues ou encore la banane. Le tableau du document 5 présente certaines caractéristiques de ces deux types de plastiques.
 
-          | Document 5 | Bioplastique | Plastique pétrochimique |
+          | Document 5 | Bio­plastique | Plastique pétro­chimique |
           |---|:-:|:-:|
-          | **Ressources** | Renouvelables et biodégradables | Epuisables et polluantes |
+          | **Ressources** | Renou­velables et biodé­gradables | Epui­sables et pollu­antes |
           | **Demande en pétrole lors de la fabrication** | Faible | Forte |
           | **Rejet de gaz à effet de serre** | Faible | Elevé |
           | **Toxicité** | Nulle | Elevée |
