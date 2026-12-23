@@ -207,7 +207,7 @@ export function feuille(x, y, H, C = PAL_SCENE, { w = 3 } = {}) {
 /** un asque : un sac allongé, des spores en file */
 export function asque(x, y, H, C = PAL_SCENE, { w = 3 } = {}) {
   let s = `<rect x="${f1(x - H * 0.16)}" y="${f1(y - H / 2)}" width="${f1(H * 0.32)}" height="${f1(H)}" rx="${f1(H * 0.16)}" fill="${C.cell}" stroke="${C.ink}" stroke-width="${w}"/>`;
-  for (let i = 0; i < 4; i++) s += `<ellipse cx="${f1(x)}" cy="${f1(y - H * 0.33 + i * H * 0.22)}" rx="${f1(H * 0.085)}" ry="${f1(H * 0.07)}" fill="${C.ink}"/>`;
+  for (let i = 0; i < 8; i++) s += `<ellipse cx="${f1(x)}" cy="${f1(y - H * 0.371 + i * H * 0.106)}" rx="${f1(H * 0.085)}" ry="${f1(H * 0.038)}" fill="${C.ink}"/>`;
   return s;
 }
 /** des grains à deux cellules */

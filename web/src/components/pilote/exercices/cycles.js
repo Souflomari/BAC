@@ -203,12 +203,12 @@ const ex4 = {
       const cible = h.pick(["I", "II", "III"]);
       const L = { I: ["Issu d’une spore (g), il produit les gamètes mâles (a)", "gamétophyte mâle"], II: ["Issu d’une spore (g), il produit les gamètes femelles (b)", "gamétophyte femelle"], III: ["Issu du zygote (c), il produit les spores (g)", "sporophyte"] };
       const faux = cible === "III" ? ["Issu du zygote (c), il produit les gamètes (a) et (b)", "Les gamètes (a) et (b) viennent des thalles I et II. Le thalle III donne les cellules (g), qui germent."] : [`Issu du zygote (c), il produit les gamètes ${cible === "I" ? "mâles (a)" : "femelles (b)"}`, `Relis d’où il vient : une cellule (g) germe et donne le thalle ${cible}. Le zygote (c), lui, donne le thalle III.`];
-      const taille = cible === "III" ? "Plus grand que les autres, il porte les éléments (f)" : `Plus petit que le thalle III, il vit fixé dans l’eau`;
+      const taille = cible === "III" ? "Il vit fixé dans l’eau, et il porte les éléments (f)" : "Il vit fixé dans l’eau, comme les deux autres thalles";
       return {
-        enonce: `Chez une algue rouge, l’appareil végétatif existe sous trois formes. Une cellule (g), née d’une méiose, germe et donne le thalle I ou le thalle II. Le thalle I produit de petites cellules (a). Le thalle II produit des cellules (b). Une cellule (a) s’unit à une cellule (b) et donne (c). Par mitoses, (c) mène au thalle III, qui porte des éléments (f) ; chacun libère 4 cellules (g).`,
+        enonce: `Chez une algue rouge, l’appareil végétatif existe sous trois formes, toutes fixées dans l’eau. Une cellule (g), née d’une méiose, germe et donne le thalle I ou le thalle II. Le thalle I produit de petites cellules (a). Le thalle II produit des cellules (b). Une cellule (a) s’unit à une cellule (b) et donne (c). Par mitoses, (c) mène au thalle III, qui porte des éléments (f) ; chacun libère 4 cellules (g).`,
         questions: [qcm(h, `Le thalle ${cible} est ${cible === "III" ? "le" : "un"} ${L[cible][1]}. Quelle phrase le justifie ?`, [
           [L[cible][0], true], [faux[0], false, faux[1], cible === "III" ? X.role : X.corps],
-          [taille, false, "La taille et le lieu de vie ne nomment pas une génération. Dis d’où vient le thalle, et ce qu’il produit.", X.visible],
+          [taille, false, "L’allure et le lieu de vie ne nomment pas une génération. Dis d’où vient le thalle, et ce qu’il produit.", X.visible],
         ], "Deux informations : d’où il vient, et ce qu’il produit.")],
         correction: [{ t: "Pour justifier, dis d’où vient le thalle, puis ce qu’il produit." }, ...Object.entries(L).map(([k, [p, nom]]) => ({ t: `Thalle ${k} : ${nom}. ${p}.` }))],
       };
