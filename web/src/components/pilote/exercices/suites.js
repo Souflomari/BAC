@@ -413,7 +413,7 @@ export const EXERCICES = [
           ], 0.01) }],
           correction: [
             { tex: `\\ell = \\sqrt{\\ell + ${c}} \\Longrightarrow \\ell^2 - \\ell - ${c} = 0`, r: "On élève au carré, avec $\\ell \\ge 0$." },
-            { tex: `\\ell = ${l} \\quad (\\text{et } ${neg} \\text{ est rejeté})`, r: "Les termes sont positifs : la limite est positive." },
+            { tex: `\\ell = ${l} \\quad (\\text{et } {${neg}} \\text{ est rejeté})`, r: "Les termes sont positifs : la limite est positive." },
           ],
         };
       }
@@ -825,8 +825,8 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: "Pourquoi peut-on appliquer l’inégalité des accroissements finis entre $u_n$ et $\\alpha$ ?", options: h.melange([
             { t: "car $u_n$ et $\\alpha$ sont dans $I$, stable par $f$", ok: true },
-            { t: "car $f$ est croissante", fb: "Tu as invoqué la croissance, qui n’est pas l’hypothèse. Il faut que $u_n$ et $\\alpha$ restent dans l’intervalle $I$ où $|f'| \\le k$ : c’est la stabilité $f(I) \\subset I$.", erreur: "intervalle non stable" },
-            { t: "car $|f'|$ est petite quelque part", fb: "Tu as oublié que la borne doit valoir sur tout l’intervalle contenant $u_n$ et $\\alpha$. Il faut $f(I) \\subset I$ pour que $u_n \\in I$ à tout rang.", erreur: "intervalle non stable" },
+            { t: "car $f$ est croissante sur $I$ et $f(\\alpha) = \\alpha$", fb: "Tu as invoqué la croissance, qui n’est pas l’hypothèse. Il faut que $u_n$ et $\\alpha$ restent dans l’intervalle $I$ où $|f'| \\le k$ : c’est la stabilité $f(I) \\subset I$.", erreur: "intervalle non stable" },
+            { t: "car $|f'(\\alpha)| \\le k$, et $u_0$ est dans $I$", fb: "Tu as oublié que la borne doit valoir sur tout l’intervalle contenant $u_n$ et $\\alpha$. Il faut $f(I) \\subset I$ pour que $u_n \\in I$ à tout rang.", erreur: "intervalle non stable" },
           ]) },
           { type: "nombre", q: `On obtient $|u_{n+1} - \\alpha| \\le ${K.t}\\,|u_n - \\alpha|$. Quelle borne pour $|u_{${n}} - \\alpha|$ ? (valeur approchée à $0{,}001$ près)`, reponse: rep, tol: { abs: 0.001 }, indice: `Au rang ${n}, on a multiplié ${n} fois par $k$.`, pieges: distincts(rep, [
             { v: Math.pow(K.v, n + 1) * gap, fb: `Tu as décalé l’exposant : $k^{${n + 1}}$. Après ${n} pas, la borne est $k^{${n}}\\,|u_0 - \\alpha|$.`, erreur: "exposant décalé" },

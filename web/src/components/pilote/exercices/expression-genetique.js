@@ -373,8 +373,8 @@ export const EXERCICES = [
       );
       const opts3 = h.melange([
         { t: "Ils sont libres dans le cytoplasme", ok: true },
-        { t: "Le ribosome les fabrique", fb: "Le ribosome ne fabrique pas les acides aminés : il les relie par des liaisons peptidiques.", erreur: "le ribosome fabrique les acides aminés" },
-        { t: "L’ARNm les contient", fb: "L’ARNm est une suite de nucléotides : il porte le message, pas les acides aminés.", erreur: "confondre ARN et protéine" },
+        { t: "Le ribosome les fabrique au site A", fb: "Le ribosome ne fabrique pas les acides aminés : il les relie par des liaisons peptidiques.", erreur: "le ribosome fabrique les acides aminés" },
+        { t: "L’ARNm les apporte avec ses codons", fb: "L’ARNm est une suite de nucléotides : il porte le message, pas les acides aminés.", erreur: "confondre ARN et protéine" },
       ]);
       return {
         enonce: `<p>Pendant la traduction : « ${ev.t} »</p>`,

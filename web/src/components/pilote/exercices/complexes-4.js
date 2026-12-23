@@ -162,7 +162,7 @@ export const EXERCICES = [
           const P = polaire(z);
           if (!P || K(P.k) !== K(argOk) || !(Math.abs(rnum(modOk) - Math.sqrt(qnum(P.r2))) < 1e-9)) throw new Error("module et argument faux");
           const mod = (r) => exStr(r, "tex");
-          const fmt = (m, a) => `\\text{module } ${m}, \\ \\text{argument } ${A(a)}`;
+          const fmt = (m, a) => `module $${m}$, argument $${A(a)}$`;
           const ok = fmt(mod(modOk), argOk);
           const faux = som
             ? [
@@ -183,7 +183,7 @@ export const EXERCICES = [
           const nom = som ? "1 + e^{i\\theta}" : "1 - e^{i\\theta}";
           return {
             enonce: `<p>On pose $\\theta = ${piK(th)}$ et $z = ${nom}$. On écrit $z$ sous forme exponentielle.</p>`,
-            questions: [qcm(h, `Quels sont le module et l’argument de $z$ (l’argument dans $]-\\pi\\,;\\pi]$) ?`, D(ok), faux.map(([t, fb, e]) => faute(D(t), fb, e)))],
+            questions: [qcm(h, `Quels sont le module et l’argument de $z$ (l’argument dans $]-\\pi\\,;\\pi]$) ?`, ok, faux.map(([t, fb, e]) => faute(t, fb, e)))],
             correction: som
               ? [
                 { tex: "1 + e^{i\\theta} = e^{i\\theta/2}\\left(e^{-i\\theta/2} + e^{i\\theta/2}\\right) = 2\\cos\\dfrac{\\theta}{2}\\, e^{i\\theta/2}", r: "On met $e^{i\\theta/2}$ en facteur, puis Euler à l’angle $\\theta/2$." },

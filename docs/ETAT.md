@@ -55,7 +55,6 @@ Restes connus :
   [sujets](sujets/svt/cycles-de-developpement.md)) : relue, intégrée le 23 décembre (PR 134).
   Le corrigé du 2026 rattrapage reste introuvable : trois réponses de l'exercice 9 sont dites « réponse de la leçon ».
 - SVT : l'exercice 1 du sujet 2026 normale (fibres I et II, 3 points) n'est pas transcrit.
-- complexes : l'exercice 7 a) se devine encore. ondes-progressives / `ondes-deux-trajets` : défaut d'énoncé (rapport 56).
 - gabarits en double entre `ln-fonction.js` et `logarithme.js` ; deux sujets de 2026 en génétique des populations sans
   second lecteur.
 
