@@ -1,13 +1,11 @@
 {
-  "expression-genetique": 1,
-  "exponentielle": 5,
+  "exponentielle": 3,
+  "suites": 1,
   "transmission": 1,
-  "suites": 2,
   "dipole-rc": 1,
-  "complexes": 1,
   "acides-bases": 1,
   "genetique-populations": 1,
   "lumiere": 1,
   "mitose-adn": 1,
-  "muscle": 2
+  "muscle": 1
 }

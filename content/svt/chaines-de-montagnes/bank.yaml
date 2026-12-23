@@ -903,3 +903,670 @@ entries:
           **Le piège :** mettre l'obduction avant la subduction. La subduction vient d'abord ; c'est son blocage qui provoque l'obduction.
 
           **L'oubli fréquent :** la première étape. Sans rapprochement des plaques, rien ne commence.
+
+  # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2025-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      ***Il est permis d'utiliser la calculatrice non programmable***
+
+      **Répondez** sur votre feuille de rédaction aux questions suivantes :
+    examen_seul: true
+    source:
+      year: 2025
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2025 session normale, filière SVT, code NS 32F, page 1 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-sujet.pdf)
+        ; corrigé NR 32F, page 1 sur 5 (même adresse, « corrige »). Barème : I 1 (0,5 + 0,5) + II 2 (0,5 x 4) + III 1
+        (0,25 x 4) + IV 1 (0,25 x 4) = 5. Les tableaux du II et du III sont servis proposition par proposition.
+        Graphies gardées : « microlitique », « entraine », « chaines ». Au IV, « nom de cette structure » et « les noms
+        des éléments numérotés » sont soulignés sur le sujet.
+    questions:
+      - id: I-a
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **I- Citez** deux différences entre : **(1pt)**
+
+          **a-** Le granite intrusif et le granite d'anatexie.
+        corrige_officiel: |-
+          ***a. Deux différences entre le granite intrusif et le granite d'anatexie*** **0,5pt**
+
+          Accepter deux différences en tenant compte les critères suivants : l'origine du granite, la relation avec le métamorphisme, l'étendue géographique, les conditions de formation.
+        reasoning: |-
+          Une différence, c'est **un critère** et **deux réponses**, une pour chaque granite. Choisis-en deux parmi ces trois :
+
+          **L'origine**
+
+          - Intrusif : un magma venu de plus bas, qui monte et traverse d'autres roches.
+          - D'anatexie : la fusion partielle, **sur place**, de roches métamorphiques.
+
+          **Le lien avec le métamorphisme**
+
+          - Intrusif : il le **provoque**. Sa chaleur cuit les roches voisines (auréole de contact).
+          - D'anatexie : il en est la **suite** (gneiss → migmatite → granite).
+
+          **L'étendue**
+
+          - Intrusif : limitée, avec des bords nets.
+          - D'anatexie : grande, avec un passage progressif aux roches voisines.
+
+          **Ce qu'on écrit :** « Le granite intrusif vient d'un magma qui traverse des roches déjà en place, **alors que** le granite d'anatexie se forme sur place, par fusion partielle de roches métamorphiques. » Puis une deuxième phrase, sur un autre critère.
+
+          **Le piège :** donner deux phrases sur le même critère. Cela ne fait qu'une différence.
+      - id: I-b
+        points: 0.5
+        revoir: svt/theorie-tectonique-plaques
+        stem: |-
+          **b-** La lithosphère océanique et la lithosphère continentale.
+        corrige_officiel: |-
+          ***b. Deux différences entre la lithosphère océanique et la lithosphère continentale*** **0,5pt**
+
+          Accepter deux différences en tenant compte des critères suivants : l'épaisseur, la densité, la composition, l'âge et la localisation.
+        reasoning: |-
+          Même méthode : un critère, puis les deux réponses.
+
+          | | Océanique | Continentale |
+          |---|---|---|
+          | **Densité** | plus dense | moins dense |
+          | **Épaisseur** | plus mince | plus épaisse |
+          | **Croûte** | basalte et gabbro | surtout du granite |
+          | **Âge** | moins de 200 millions d'années environ | jusqu'à plusieurs milliards d'années |
+          | **Où ?** | sous les océans | sous les continents |
+
+          Les deux plus faciles à retenir : la **densité** et la **composition**. C'est parce qu'elle est plus dense que la lithosphère océanique plonge dans une subduction.
+
+          **Le piège :** écrire « l'une est épaisse » sans parler de l'autre. Une différence compare toujours les **deux**.
+      - id: II-1
+        points: 0.5
+        stem: |-
+          **II-** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez,** les couples **(1 ; ...) – (2 ; ...) – (3 ; ...) – (4 ; ...)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2pts)**
+
+          **1- Le refroidissement du magma en surface dans les zones de subduction entraine la formation :**
+
+          **a-** de l'andésite à structure grenue.
+
+          **b-** du granite à structure grenue.
+
+          **c-** de l'andésite à structure microlitique.
+
+          **d-** du granite à structure microlitique.
+        corrige_officiel: |-
+          (1,**c**) **0,5pt**
+        reasoning: |-
+          Deux questions, une à la fois.
+
+          **Quelle roche ?** La lave des zones de subduction donne l'**andésite**. Le granite, lui, se forme en profondeur. Tu peux barrer b et d.
+
+          **Quelle structure ?** Le magma refroidit **en surface**, donc **vite**. Les cristaux n'ont pas le temps de grandir : ils sont minuscules, dans une pâte sans cristaux, comme du verre. C'est la structure **microlitique**. Une structure grenue demande un refroidissement lent, en profondeur.
+
+          Réponse **c**.
+
+          **Le piège :** la réponse a. Le nom de la roche est juste, mais pas sa structure. L'indice est dans la question : « en surface ».
+      - id: II-2
+        points: 0.5
+        stem: |-
+          **2- Le métamorphisme qui caractérise les zones de collision résulte d'une :**
+
+          **a-** basse pression et d'une basse température.
+
+          **b-** haute pression et d'une basse température.
+
+          **c-** basse pression et d'une haute température.
+
+          **d-** haute pression et d'une haute température.
+        corrige_officiel: |-
+          (2,**d**) **0,5pt**
+        reasoning: |-
+          Dans une collision, deux continents se serrent. La croûte s'**épaissit** : des roches se retrouvent enfouies profondément.
+
+          - Elles portent le poids de tout ce qui est au-dessus : la **pression** monte.
+          - Plus on descend, plus il fait chaud, et l'enfouissement est lent : elles ont le temps de chauffer. La **température** monte aussi.
+
+          Réponse **d**.
+
+          **Pour ne plus confondre :**
+
+          | Où ? | Pression | Température |
+          |---|---|---|
+          | **Subduction** | haute | **basse** |
+          | **Collision** | haute | **haute** |
+          | **Près d'un granite intrusif** | basse | **haute** |
+
+          **Le piège :** la réponse b. C'est le métamorphisme de la **subduction** : la plaque froide plonge vite, elle n'a pas le temps de chauffer.
+      - id: II-3
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **3- La migmatite est une roche intermédiaire entre :**
+
+          **a-** le gneiss et le granite.
+
+          **b-** le granite et le basalte.
+
+          **c-** le gneiss et le schiste
+
+          **d-** le schiste et le micaschiste.
+        corrige_officiel: |-
+          (3,**a**) **0,5pt**
+        reasoning: |-
+          Suis une roche qui s'enfonce et qui chauffe :
+
+          **schiste → micaschiste → gneiss → migmatite → granite**
+
+          Dans une migmatite, une partie de la roche est restée solide : elle ressemble à du **gneiss**. L'autre a fondu puis cristallisé : elle ressemble à du **granite**. La migmatite est donc entre les deux. Réponse **a**.
+
+          **Le piège :** la réponse c. Entre le schiste et le gneiss, on trouve le **micaschiste** : là, rien n'a encore fondu.
+      - id: II-4
+        points: 0.5
+        stem: |-
+          **4- Le magma andésitique se forme suite à une fusion partielle d'une roche nommée :**
+
+          **a-** le gabbro.
+
+          **b-** la péridotite.
+
+          **c-** le granite.
+
+          **d-** le basalte.
+        corrige_officiel: |-
+          (4,**b**) **0,5pt**
+        reasoning: |-
+          La plaque océanique qui plonge perd son **eau**. L'eau monte dans le manteau de la plaque chevauchante. Or le manteau est fait de **péridotite**. L'eau l'aide à fondre : elle fond en partie, et donne le magma andésitique. Réponse **b**.
+
+          **Le piège :** le basalte ou le gabbro. Ils forment la croûte océanique qui plonge. Elle apporte l'eau, mais ce n'est pas elle qui fond.
+      - id: III-a
+        points: 0.25
+        stem: |-
+          **III- Recopiez** sur votre feuille de rédaction la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre “ **Vrai** ” ou “**Faux**”**. (1 pt)**
+
+          **a** — Les chaînes d'obduction résultent du chevauchement d'une lithosphère océanique sur une lithosphère continentale.
+        corrige_officiel: |-
+          **a- vrai** **0.25pt**
+        reasoning: |-
+          **Vrai.** C'est la définition. Dans une **obduction**, la lithosphère océanique passe **sur** le continent.
+
+          **Ne confonds pas** avec la **subduction**, où elle passe **sous** le continent. « Sub » veut dire « sous ».
+      - id: III-b
+        points: 0.25
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **b** — Le granite d'anatexie se forme par fusion partielle des roches métamorphiques en profondeur.
+        corrige_officiel: |-
+          **b- vrai** **0.25pt**
+        reasoning: |-
+          **Vrai.** L'**anatexie**, c'est justement la fusion partielle de roches de la croûte, en profondeur. Le gneiss commence à fondre, le liquide cristallise lentement : on obtient un granite.
+
+          **Pour t'en souvenir :** cette phrase répond aussi à la question I-a. Relis toujours toute la partie I : une question en aide parfois une autre.
+      - id: III-c
+        points: 0.25
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **c** — Les roches métamorphiques conservent toujours la même composition minéralogique que leur roche mère.
+        corrige_officiel: |-
+          **c- faux** **0.25pt**
+        reasoning: |-
+          **Faux.** Quand la pression et la température changent, des minéraux disparaissent et d'autres **apparaissent**. C'est même grâce à ces nouveaux minéraux qu'on reconnaît le métamorphisme.
+
+          **Le piège :** ce qui ne change presque pas, c'est la composition **chimique**. Les mêmes atomes se rangent autrement et forment d'autres minéraux. Lis bien l'adjectif : ici, c'est « minéralogique ».
+
+          **Le mot qui doit t'alerter :** « toujours ». Il suffit d'un contre-exemple pour rendre la phrase fausse.
+      - id: III-d
+        points: 0.25
+        stem: |-
+          **d** — Lors de la subduction, la lithosphère océanique subit un métamorphisme dynamique.
+        corrige_officiel: |-
+          **d- vrai**. **0.25pt**
+        reasoning: |-
+          **Vrai.** On appelle **dynamique** un métamorphisme où c'est surtout la **pression** qui agit. La plaque océanique plonge vite : elle subit vite une **haute pression**, mais elle reste froide.
+
+          **À ne pas confondre :**
+
+          - **dynamique** : la pression domine (subduction) ;
+          - **thermique** : la température domine (autour d'un granite intrusif) ;
+          - **dynamo-thermique** : les deux augmentent (collision).
+      - id: IV
+        stem: |-
+          **IV-** Le document ci-contre représente un schéma simplifié d'une structure tectonique caractérisant certaines chaines de montagnes. Sur votre feuille de rédaction, **donnez** le nom de cette structure et les noms des éléments numérotés 1, 2 et 3. **(1 pt)**
+
+          [[figure:2025-n-x0-document]]
+        corrige_officiel: |-
+          - **Nom de la structure :** Nappe de charriage ; **1-** klippe ; **2-** fenêtre ; **3-** faille inverse (chevauchement). **0.25pt x 4**
+        reasoning: |-
+          **Commence par les deux mots écrits sur le schéma.**
+
+          - **Autochtone** : le terrain qui est resté à sa place.
+          - **Allochtone** : le terrain qui vient d'ailleurs. Il a été transporté, et il repose maintenant **sur** l'autre.
+
+          Un grand terrain transporté par-dessus un autre, c'est une **nappe de charriage**.
+
+          **Les trois numéros.**
+
+          - **1** : un morceau d'allochtone, tout seul au milieu de l'autochtone. L'érosion a enlevé la nappe autour de lui. C'est une **klippe**.
+          - **2** : c'est l'inverse. L'érosion a percé un trou dans la nappe, et on voit l'autochtone dessous, comme par une **fenêtre**.
+          - **3** : la surface sur laquelle la nappe a glissé. Les deux demi-flèches montrent que le dessus avance sur le dessous. C'est une **faille inverse**, presque à plat : un **chevauchement**.
+
+          **Pour ne plus confondre 1 et 2 :** demande-toi **quel terrain** tu vois au bout de la flèche. Allochtone : klippe. Autochtone : fenêtre.
+
+          **L'oubli fréquent :** le nom de la structure. On nomme les trois numéros et on oublie la nappe : elle vaut autant que chacun d'eux.
+
+  # 2016 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2016-normale-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2016-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      **L'usage de la calculatrice non programable est autorisé**
+    examen_seul: true
+    source:
+      year: 2016
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2016 session normale, filière SVT, code NS 32F, pages 1 et 2 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2016-normale-sujet.pdf)
+        ; corrigé NR 32F, page 1 sur 4 (même adresse, « corrige »). Barème : I 2 (0,5 x 4) + II 1 (0,5 + 0,5) + III 1
+        (0,25 x 4) + IV 1 (0,25 x 4) = 5. Le tableau du I et celui du III sont servis proposition par proposition.
+        Coquille gardée : « programable ».
+    questions:
+      - id: I-1
+        points: 0.5
+        stem: |-
+          **I.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte.
+
+          **Recopiez** les couples (1,…. ) ; (2,… ) ; (3,…) ; (4,…) et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. (2pts)
+
+          **1 – Dans les zones de subduction, le magma andésitique se forme à partir de la fusion de:**
+
+          **a-** La péridotite anhydre (non hydratée) du manteau supérieur de la plaque chevauchante ;
+
+          **b-** La péridotite hydratée du manteau supérieur de la plaque chevauchante ;
+
+          **c-** La péridotite hydratée de la lithosphère subduite (enfouie) ;
+
+          **d-** La péridotite anhydre (non hydratée) de la lithosphère subduite.
+        corrige_officiel: |-
+          (1,b) **0,5**
+        reasoning: |-
+          Deux choses à trouver : **quelle** péridotite, et **où**.
+
+          **Hydratée ou non ?** Sans eau, la péridotite ne fond pas à cette profondeur : il n'y fait pas assez chaud. L'eau abaisse sa température de fusion. C'est donc la péridotite **hydratée** qui fond. Barre a et d.
+
+          **Dans quelle plaque ?** L'eau vient de la plaque qui plonge. Elle la perd, et l'eau **monte** dans le manteau juste au-dessus : celui de la plaque **chevauchante**. C'est lui qui fond.
+
+          Réponse **b**.
+
+          **Le piège :** la réponse c. La plaque enfouie **donne** l'eau, mais ce n'est pas elle qui fond : elle est restée froide.
+      - id: I-2
+        points: 0.5
+        stem: |-
+          **2 – Le métamorphisme qui caractérise les zones de subduction résulte d'une:**
+
+          **a-** Haute pression et d'une haute température ;
+
+          **b-** Haute pression et d'une basse température ;
+
+          **c-** Basse pression et d'une haute température ;
+
+          **d-** Basse pression et d'une basse température.
+        corrige_officiel: |-
+          (2,b) **0,5**
+        reasoning: |-
+          La plaque océanique plonge **vite**.
+
+          - Elle s'enfonce : le poids au-dessus augmente. La **pression** devient haute.
+          - Elle est froide, et une roche se réchauffe très lentement. La **température** reste basse.
+
+          Réponse **b**.
+
+          **Le piège :** la réponse a. C'est le métamorphisme de la **collision** : là, les roches ont le temps de chauffer.
+      - id: I-3
+        points: 0.5
+        stem: |-
+          **3- La formation des chaînes d'obduction est le résultat:**
+
+          **a-** Du déplacement d'une lithosphère continentale au dessus d'une lithosphère océanique ;
+
+          **b-** Du déplacement d'une lithosphère océanique au dessus d'une lithosphère continentale ;
+
+          **c-** De l'enfouissement d'une lithosphère océanique sous une lithosphère océanique ;
+
+          **d-** De l'enfouissement d'une lithosphère océanique sous une lithosphère continentale.
+        corrige_officiel: |-
+          (3,b) **0,5**
+        reasoning: |-
+          **Obduction** : la lithosphère océanique passe **au-dessus** du continent. C'est pour cela qu'on trouve, dans certaines montagnes, des morceaux d'ancien océan : les **ophiolites**. Réponse **b**.
+
+          **Le piège :** la réponse d. Là, l'océan passe **dessous** : c'est une **subduction**.
+
+          **Pour t'en souvenir :** **sub**duction, dessous (comme un **sub**marin). **Ob**duction, c'est l'inverse.
+      - id: I-4
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **4- L'anatexie accompagnée de la formation de la migmatite est un phénomène qui :**
+
+          **a-** Aboutit à la formation d'un magma granitique ;
+
+          **b-** Aboutit à la fusion partielle de la péridotite ;
+
+          **c-** Aboutit à la formation de roches métamorphiques ;
+
+          **d-** Résulte d'une augmentation de la pression et de la température lors de la subduction.
+        corrige_officiel: |-
+          (4,a) **0,5**
+        reasoning: |-
+          **Anatexie** veut dire **fusion partielle** de roches de la croûte continentale, comme le gneiss. Ce qui fond donne un **magma granitique**. Réponse **a**.
+
+          **Barre les autres :**
+
+          - **b** : la péridotite est une roche du **manteau**. L'anatexie fait fondre la croûte.
+          - **c** : une roche métamorphique se forme à l'état **solide**. Ici, une partie fond : la migmatite garde des morceaux de gneiss, mais l'anatexie, elle, est une fusion.
+          - **d** : l'anatexie se produit dans une **collision**, pas dans une subduction.
+
+          **Le piège :** la réponse d, parce que le début est juste. Lis chaque phrase jusqu'au **dernier mot**.
+      - id: II-a
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **II. a. Citez** deux types de déformations tectoniques caractéristiques des zones de convergence entre les plaques. (0, 5pt)
+        corrige_officiel: |-
+          **a- Deux types de déformations tectoniques caractéristiques des zones de convergence parmi:** Les failles inverses – les plis – les nappes de charriage – les chevauchements **0,5**
+        reasoning: |-
+          **Convergence** : deux plaques se rapprochent. Les roches sont **serrées**. Elles ont deux façons de réagir :
+
+          - elles se **plient** : ce sont les **plis** ;
+          - elles **cassent**, et un bloc monte sur l'autre : ce sont les **failles inverses**.
+
+          Si le bloc glisse très loin, on parle de **chevauchement**, puis de **nappe de charriage**.
+
+          **Ce qu'on écrit :** « les plis et les failles inverses ». Deux suffisent.
+
+          **Le piège :** écrire « faille » tout court, ou « faille normale ». La faille normale apparaît quand on **étire** : c'est l'inverse de la convergence.
+      - id: II-b
+        points: 0.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **b. Définissez** la notion de métamorphisme. (0,5pt)
+        corrige_officiel: |-
+          **b- Définition correcte de la notion de métamorphisme** : des modifications structurales et minéralogiques des roches préexistantes, à l'état solide, sous l'effet de la variation de la pression et la température **0,5**
+        reasoning: |-
+          Une bonne définition répond à quatre questions :
+
+          - **Quoi ?** des transformations de la **structure** et des **minéraux** ;
+          - **De quoi ?** d'une roche qui existait **déjà** ;
+          - **Comment ?** à l'**état solide** ;
+          - **Pourquoi ?** parce que la **pression** et la **température** ont changé.
+
+          **Ce qu'on écrit :** « Le métamorphisme est l'ensemble des transformations de structure et de minéraux que subit une roche préexistante, à l'état solide, quand la pression et la température varient. »
+
+          **L'oubli fréquent :** « à l'état solide ». C'est ce qui sépare le métamorphisme de la fusion : si la roche fond, on parle de magma.
+      - id: III-a
+        points: 0.25
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **III. Recopiez** la lettre qui correspond à chaque proposition parmi les propositions suivantes, et **écrivez** devant chacune d'elles « vrai » ou « faux ». (1pt)
+
+          **a** — L'auréole de métamorphisme est formée de roches qui résultent d'un métamorphisme régional.
+        corrige_officiel: |-
+          a : faux **0,25**
+        reasoning: |-
+          **Faux.** L'auréole, c'est l'anneau de roches **cuites** autour d'un granite intrusif. Seules les roches proches du magma sont touchées : c'est un métamorphisme **de contact**.
+
+          **Régional**, au contraire, veut dire « sur une grande région ». C'est le cas dans une chaîne de montagnes.
+
+          **Pour t'en souvenir :** une auréole est petite et fait le tour de quelque chose. Elle ne peut pas être régionale.
+      - id: III-b
+        points: 0.25
+        stem: |-
+          **b** — Les nappes de charriage résultent d'un déplacement de formations rocheuses sur de longues distances, sous l'effet de forces compressives.
+        corrige_officiel: |-
+          b : vrai **0,25**
+        reasoning: |-
+          **Vrai.** Des forces **compressives**, ce sont des forces qui serrent. Un grand paquet de roches casse, monte sur ses voisines, et glisse sur des kilomètres. On l'appelle une **nappe de charriage** : « charrier » veut dire « transporter ».
+      - id: III-c
+        points: 0.25
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **c** — Les plis et les failles inverses sont des déformations tectoniques caractéristiques des zones d'affrontement entre les plaques lithosphériques.
+        corrige_officiel: |-
+          c : vrai **0,25**
+        reasoning: |-
+          **Vrai.** « Affrontement » veut dire que les plaques se poussent l'une contre l'autre. Les roches sont serrées : elles se plient et elles se cassent en failles inverses.
+
+          **À voir :** c'est la réponse de la question II-a, écrite dans l'énoncé. Relis toujours toute la partie I avant de répondre.
+      - id: III-d
+        points: 0.25
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **d** — La schistosité est une structure caractéristique des roches métamorphiques qui apparait dans les conditions extrêmes du métamorphisme.
+        corrige_officiel: |-
+          d : faux **0,25**
+        reasoning: |-
+          **Faux.** La schistosité, c'est le débit de la roche en **feuillets** fins, comme l'ardoise. Elle apparaît **tôt**, quand la pression et la température sont encore modérées.
+
+          Si les conditions deviennent plus fortes, les minéraux se séparent en lits clairs et sombres : c'est la **foliation**, celle du gneiss.
+
+          **L'ordre à retenir :** schistosité (schiste), puis foliation (gneiss), puis début de fusion (migmatite).
+
+          **Le piège :** le début de la phrase est vrai. C'est le mot « **extrêmes** » qui la rend fausse.
+      - id: IV
+        stem: |-
+          **IV.** La figure ci-contre représente un schéma simplifié de la subduction, **recopiez** le numéro de chaque élément et **donnez** le nom qui lui correspond. (1pt)
+
+          [[figure:2016-n-x0-document]]
+        corrige_officiel: |-
+          1:lithosphère continentale ; 2:lithosphère océanique; 3:fosse océanique; 4 : volcanisme andésitique. **0,25×4**
+        reasoning: |-
+          **Commence par la plaque qui plonge.** C'est toujours l'océanique, parce qu'elle est plus dense.
+
+          - **2** : la plaque mince qui s'enfonce : la **lithosphère océanique**.
+          - **1** : la plaque épaisse qui reste au-dessus : la **lithosphère continentale**.
+          - **3** : le creux, au fond de l'océan, là où la plaque commence à plonger : la **fosse océanique**.
+          - **4** : le magma monte et sort en surface : le **volcanisme andésitique**.
+
+          **Le piège :** écrire « croûte » au lieu de « lithosphère ». Regarde les accolades 1 et 2 : elles prennent **deux** couches, la croûte **et** le haut du manteau. Ensemble, c'est la lithosphère.
+
+          **L'oubli fréquent :** le mot « **andésitique** ». « Volcan » tout seul ne dit pas quel volcanisme.
+
+  # 2023 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé :
+  # docs/sujets/svt/epreuve-2023-rattrapage-filiere-pc.md.
+  - id: bk-2023-r-x4-pc
+    title: "Le Chenaillet, un morceau d'océan dans les Alpes"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 4"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 0,5 + 1,25 + 1 + 1 + 1,25 = 5. Les
+        quatre documents sont redessinés d'après les tracés du sujet ; le document 2 est déjà un schéma dans le sujet.
+        Tournures gardées : « des Alpes qui est », « Données 2 », « Solidus du Gabbro », « T°(°C) ».
+    intro: |-
+      Les chaînes de montagnes récentes renferment des indices géologiques qui témoignent de leurs étapes de formation. Afin de déterminer l'importance de ces indices dans la reconstitution de l'histoire d'une chaîne de montagne, on présente les données suivantes :
+
+      **Donnée 1 :** Le Chenaillet est une montagne de 2 634 m d'altitude, il fait partie des Alpes qui est une chaîne de collision. Au niveau de cette montagne affleurent des roches de la lithosphère océanique (basaltes en coussin, gabbros et péridotites) formant un complexe ophiolitique.
+    questions:
+      - id: "1"
+        points: 0.5
+        stem: |-
+          **1- En se basant** sur la donnée 1, **formuler** un problème scientifique lié à la mise en place de ce complexe rocheux. **(0.5 pt)**
+        corrige_officiel: |-
+          **Formulation du problème scientifique :**
+
+          On observe que la montagne du Chenaillet est constituée de roches de péridotites, gabbros et de basaltes, On sait que ces roches sont constitutives de la lithosphère océanique (ophiolite). Donc, comment expliquer la présence de ces roches typiques de la lithosphère océanique sur la croûte continentale ? **(0.5)**
+        reasoning: |-
+          Un problème scientifique naît d'une **surprise**. Construis-le en trois phrases.
+
+          1. **On observe :** au Chenaillet, à 2 634 m d'altitude, il y a des basaltes en coussins, des gabbros et des péridotites.
+          2. **Or on sait :** ces roches forment la lithosphère **océanique**. Elles se trouvent normalement au fond des océans.
+          3. **Donc, on se demande :** **comment** des roches du fond de l'océan se retrouvent-elles en haut d'une montagne, sur un continent ?
+
+          La phrase 3 est la réponse attendue. Elle finit par un **point d'interrogation**.
+
+          **Le piège :** donner déjà la réponse (« elles sont là à cause de l'obduction »). C'est une hypothèse, pas un problème.
+      - id: "2"
+        points: 1.25
+        stem: |-
+          Pour répondre au problème posé, deux hypothèses ont été formulées :
+
+          - **Hypothèse 1 :** ce complexe rocheux a subi une subduction avant d'être porté en altitude lors de la collision.
+          - **Hypothèse 2 :** ce complexe n'a pas subi une subduction, mais une obduction puis porté en altitude par la collision.
+
+          Pour vérifier ces deux hypothèses, une étude comparative a été réalisée entre les ophiolites de Chenaillet et deux autres ophiolites (Queyras et Mont Viso) appartenant à la chaîne alpine. Les données suivantes présentent les résultats de cette étude.
+
+          **Données 2 :** La figure (a) du document 1 présente une carte simplifiée de la chaîne des Alpes montrant ces sites ophiolitiques et la figure (b) du même document présente une coupe géologique selon le tracé AB de la figure (a).
+
+          [[figure:2023-r-pc-x4-document-1a]]
+
+          [[figure:2023-r-pc-x4-document-1b]]
+
+          **Document 1**
+
+          **2- En exploitant** les données du document 1, **dégager** les indices qui témoignent de la fermeture d'un ancien océan et d'une collision. **(1.25 pt)**
+        corrige_officiel: |-
+          **Indices de la fermeture d'un ancien océan :**
+
+          - Présence des ophiolites et de sédiments océaniques entre deux plaques continentales ; **(0.5)**
+
+          **Indices d'une collision :**
+
+          - Epaississement de la croûte ; **(0.25)**
+          - Présence des déformations tectoniques : failles, plis ; **(0.25)**
+          - Convergence des deux plaques continentales. **(0.25)**
+        reasoning: |-
+          Deux événements, donc deux listes. Tout se lit sur la coupe (figure b) et sa légende.
+
+          **Un océan a existé, puis s'est fermé.** Cherche ce qui vient de la mer :
+
+          - les **ophiolites** (Chenaillet, Queyras, Viso) : des morceaux de lithosphère océanique ;
+          - les **sédiments océaniques** plissés.
+
+          Ils sont coincés **entre** la plaque eurasiatique et la plaque africaine. L'océan était là. Il n'y est plus.
+
+          **Deux continents se sont rencontrés.** Cherche ce qui montre qu'on a poussé :
+
+          - la croûte est **épaisse** : sa base descend d'environ 20 km à gauche jusqu'à environ 40 km au milieu ;
+          - les roches sont **déformées** : des failles et des plis ;
+          - les deux flèches montrent que les plaques **se rapprochent**.
+
+          **L'oubli fréquent :** les sédiments. « Ophiolites **et** sédiments océaniques » valent 0,5 point ensemble.
+      - id: "3-a"
+        points: 1
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **Données 3 :** Le document 2 représente des schémas d'observations microscopiques d'un échantillon de gabbro de la dorsale océanique et des échantillons de Métagabbro (roche métamorphique provenant du Gabbro) relevés dans les trois sites ophiolitiques étudiés.
+
+          [[figure:2023-r-pc-x4-document-2]]
+
+          **Document 2**
+
+          Le document 3 présente les faciès métamorphiques, les réactions se produisant aux frontières de ces faciès et les types de métamorphisme.
+
+          [[figure:2023-r-pc-x4-document-3]]
+
+          **Document 3**
+
+          **3- En exploitant** les données des documents 2 et 3 :
+
+          **a- Montrer** que le Métagabbro de Chenaillet s'est formé suite à un refroidissement et une hydratation du gabbro de la dorsale. **(1 pt)**
+        corrige_officiel: |-
+          - Le métagabbro de Chenaillet est constitué des minéraux : plagioclase, pyroxène et hornblende, il appartient au faciès amphibolite dont la température de formation est comprise entre 400 et 700 °C **(0.25)**
+          - Le gabbro de la dorsale est constitué des minéraux : plagioclase, pyroxène sans hornblende , il appartient au faciès granulite dont la température de formation est comprise entre 700 et 900 °C **(0.25)**
+          - La transformation du gabbro en Métagabbro à faciès amphibolite nécessite donc une diminution de la température (refroidissement) accompagnée d'une consommation de l'eau (hydratation selon la réaction 1 du document 3) **(0.5)**
+        reasoning: |-
+          **La méthode, toujours la même :** les minéraux de la roche → le faciès → la température.
+
+          **Gabbro de la dorsale :** plagioclase, pyroxène → faciès **Granulite** → **700 à 900 °C**.
+
+          **Métagabbro de Chenaillet :** plagioclase, pyroxène, **hornblende** → faciès **amphibolite** → **400 à 700 °C**.
+
+          Un **faciès**, c'est un domaine de pression et de température, reconnu grâce à ses minéraux.
+
+          **Refroidissement.** De 700–900 °C à 400–700 °C, la température a **baissé**.
+
+          **Hydratation.** Pour passer du faciès Granulite au faciès amphibolite, on traverse la frontière **1**. Lis sa réaction :
+
+          plagioclase + pyroxène + **eau** → hornblende
+
+          L'eau est à gauche de la flèche : elle est **consommée**. La roche a donc reçu de l'eau. Sur le document 2, la hornblende forme une bande **entre** le pyroxène et le plagioclase, juste là où les deux réagissent.
+
+          **L'oubli fréquent :** citer la réaction 1. Sans elle, l'hydratation n'est pas démontrée.
+      - id: "3-b"
+        points: 1
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **b- Déterminer** le faciès du Métagabbro de Queyras et le faciès du Métagabbro de Viso et **déduire** le type de métamorphisme responsable de leur formation. **(1 pt)**
+        corrige_officiel: |-
+          - Le métagabbro de Queyras est constitué des minéraux : plagioclase, pyroxène et glaucophane, il appartient donc au faciès schiste bleu. **(0.25)**
+          - Le métagabbro de Viso est constitué des minéraux : plagioclase, glaucophane, jadéite et grenat, il appartient donc au faciès éclogite **(0.25)**
+          - Le métamorphisme responsable de la formation des métagabbros de Queyras et de Viso est dynamique. **(0.5)**
+        reasoning: |-
+          **Même méthode : minéraux, puis faciès.**
+
+          - **Queyras :** plagioclase, pyroxène, **glaucophane**. C'est Pl + Px + Gl : le **faciès schiste bleu**.
+          - **Viso :** plagioclase, **jadéite**, **grenat**, et encore un peu de glaucophane. C'est Pl + Jd + Gt : le **faciès éclogite**.
+
+          **Et le glaucophane du Viso ?** Regarde la réaction 4 : plagioclase + glaucophane → grenat + jadéite + eau. Le glaucophane est ce qui **reste** d'une réaction pas terminée. Il montre que la roche est passée par le schiste bleu avant de devenir une éclogite.
+
+          **Le type de métamorphisme.** Suis les deux flèches en tirets du document 3. Une seule traverse le schiste bleu puis l'éclogite : c'est le **métamorphisme dynamique**. La pression y monte beaucoup, la température reste assez basse.
+
+          C'est le métamorphisme des zones de **subduction**. Garde ce mot pour la question 4.
+
+          **Le piège :** choisir « thermodynamique ». Cette flèche-là passe par le schiste vert et l'amphibolite, jamais par le schiste bleu.
+      - id: "4"
+        points: 1.25
+        stem: |-
+          **Données 4 :** Le document 4 présente un modèle simplifié en trois phases expliquant la mise en place des ophiolites étudiées.
+
+          [[figure:2023-r-pc-x4-document-4]]
+
+          **Document 4**
+
+          **4- En se basant** sur les données précédentes et le document 4, **expliquer** les mécanismes de mise en place des ophiolites de Chenaillet d'une part et de Queyras et de Viso d'autre part et **vérifier** les deux hypothèses proposées. **(1,25 pt)**
+        corrige_officiel: |-
+          **Explication des mécanismes de mise en place des ophiolites** **(0.25x4)**
+
+          - compression entre les deux plaques eurasiatique et africaine.
+          - subduction intra-océanique → métamorphisme dynamique avec la formation des roches de schiste vert, schiste bleu et d'éclogite.
+          - continuation de forces compressives → Obduction qui a donné les ophiolites de Chenaillet
+          - collision entre les deux blocs continentaux → affleurement des roches métamorphisées de la croûte océanique → mise en place des ophiolites de Queyras et de Viso.
+
+          Vérification des hypothèses :
+
+          - → L'hypothèse 1 est rejetée.
+          - → L'hypothèse 2 est acceptée **(0.25)**
+        reasoning: |-
+          **Raconte les trois phases du document 4, dans l'ordre.** Pour chaque morceau de croûte océanique, demande-toi : est-il passé **dessous** ou **dessus** ?
+
+          1. **Compression.** La plaque africaine est poussée vers la plaque eurasiatique.
+          2. **Subduction.** Un morceau de croûte océanique plonge **sous** l'autre. En s'enfonçant, il se transforme : schiste vert, puis schiste bleu, puis éclogite. C'est le métamorphisme dynamique de la question 3-b.
+          3. **Obduction.** La compression continue. Le morceau resté **dessus** est poussé sur le bord du continent. Il donne l'ophiolite de **Chenaillet**.
+          4. **Collision.** Les deux continents se rencontrent. Les roches qui étaient descendues remontent en surface : ce sont les ophiolites de **Queyras** et de **Viso**.
+
+          **Vérifie les hypothèses avec les minéraux.** Une roche qui a subi la subduction porte des minéraux de haute pression : glaucophane, jadéite, grenat.
+
+          - Queyras et Viso en ont : ils ont subi la subduction.
+          - Le Chenaillet n'en a **pas** : seulement de la hornblende, à basse pression. Il n'a **pas** subi la subduction.
+
+          Donc l'hypothèse 1 est **rejetée** et l'hypothèse 2 est **acceptée**.
+
+          **Le piège :** les hypothèses parlent de « ce complexe », c'est-à-dire du **Chenaillet** seul. Ne les applique pas à Queyras et à Viso.
+
+          **L'oubli fréquent :** écrire les deux verdicts, clairement, à la fin.

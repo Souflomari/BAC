@@ -82,7 +82,7 @@ const STEPS = [
 
 /* ===== 2. le myogramme ===== */
 { cle: "secousse", beat: 2, scene: "myo", set: MY({ jeu: "secousse", ph: 0, tit: "Un myogramme", sub: "la tension du muscle au cours du temps" }), sujet: "le temps de latence sur un myogramme",
-  text: ["On stimule un muscle une seule fois. Le [[myogramme]] enregistre sa tension ; le trait sous le cadre marque la stimulation.", { t: "Où se lit le temps de latence ?", fort: true }],
+  text: ["On stimule un muscle une seule fois. Un appareil, le myographe, enregistre sa tension : la courbe est un [[myogramme]]. Le trait sous le cadre marque la stimulation.", { t: "Où se lit le temps de latence ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ph: 1 }, d: 1300 }], apres: { html: "Une secousse a trois phases : la latence, la contraction (la tension monte), le relâchement (elle redescend)." }, ...VF([
     ["du trait de stimulation au début de la montée", true, "Oui : la latence est le délai entre la stimulation et le début de la réponse du muscle."],
     ["du trait de stimulation au sommet de la courbe", false, "Tu as confondu la latence et la phase de contraction. La latence s’arrête quand la tension commence à monter ; la montée jusqu’au sommet est la contraction.", "La latence se termine-t-elle au sommet de la courbe, ou quand la tension commence à monter ?"],

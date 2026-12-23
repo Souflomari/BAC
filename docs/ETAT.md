@@ -10,7 +10,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 
 ## Ce qui existe
 
-- **L'application** (`web/`) : 62 notions à l'ancien format, 53 épreuves réelles en mode examen (quatorze de SVT. Filière SVT : 2024 et 2022, normale et rattrapage ; 2023 et 2017 rattrapage ; 2020 et 2019 normale. Filière PC : 2024, normale et rattrapage. Filière SM-A : 2024 et 2023, normale et rattrapage), un modèle apprenant qui
+- **L'application** (`web/`) : 62 notions à l'ancien format, 57 épreuves réelles en mode examen (dix-huit de SVT. Filière SVT : 2024 et 2022, normale et rattrapage ; 2023 et 2017 rattrapage ; 2025, 2020, 2019 et 2016 normale. Filière PC : 2024, normale et rattrapage ; 2023 et 2021 rattrapage. Filière SM-A : 2024 et 2023, normale et rattrapage), un modèle apprenant qui
   reste sur l'appareil. Branche `claude/vibrant-fermi-v1lxj5` (PR 2 en brouillon, ne pas toucher) ; aperçu :
   https://bac-pink.vercel.app. Vercel classe cette adresse en « Production » et la met à jour à chaque poussée de la branche ;
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
@@ -39,7 +39,7 @@ dit quand une leçon est finie.
    d'épreuve par question, « Refais tes erreurs » en fin de leçon, la recherche dans les leçons.
    **Les corrigés** de maths et de physique-chimie du premier semestre ont tous été recalculés, chaque constat vérifié
    avant correction (22 décembre). Beaucoup d'années n'ont pas de corrigé officiel : un enseignant reste utile.
-   **Épreuves de SVT** : quatorze sont faites (liste plus haut).
+   **Épreuves de SVT** : dix-huit sont faites (liste plus haut).
    La suite et l'ordre conseillé : [`epreuves-disponibles.md`](sujets/svt/epreuves-disponibles.md).
    **« Explique-moi autrement »** : après deux erreurs, l'élève demande une seconde explication, par un autre chemin.
    Écrit et relu pour toutes les leçons du premier semestre. Règles : [kit de leçon, § 4 bis](refonte/08-kit-de-lecon.md) ; compte à jour : `pilotes-paris.mjs`.
@@ -55,7 +55,6 @@ Restes connus :
   [sujets](sujets/svt/cycles-de-developpement.md)) : relue, intégrée le 23 décembre (PR 134).
   Le corrigé du 2026 rattrapage reste introuvable : trois réponses de l'exercice 9 sont dites « réponse de la leçon ».
 - SVT : l'exercice 1 du sujet 2026 normale (fibres I et II, 3 points) n'est pas transcrit.
-- complexes : l'exercice 7 a) se devine encore. ondes-progressives / `ondes-deux-trajets` : défaut d'énoncé (rapport 56).
 - gabarits en double entre `ln-fonction.js` et `logarithme.js` ; deux sujets de 2026 en génétique des populations sans
   second lecteur.
 

@@ -2260,6 +2260,720 @@ entries:
 
           **Le piège :** répondre « amniocentèse » pour 3 ou pour 4. L'amniocentèse est la **piqûre** qui prélève les cellules. Ici, on demande ce qu'on fait **ensuite** de ces cellules.
 
+  # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md.
+  - id: bk-2025-n-x2
+    title: "La maladie de Walker-Warburg : de la protéine à la population"
+    source:
+      year: 2025
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2025 session normale, filière SVT, code NS 32F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 2 et 3 sur 5 (même adresse, « corrige »). Barème : 0,75 + 1,75 + 1 + 1 (0,5 + 0,5) + 1,5
+        (1 + 0,5) = 6. Tournures gardées : dans le corrigé, « leur génotypes est », « est hétérozygote a pour génotype
+        ». Le document 2, une seule planche sur le sujet, est donné en deux figures. Le NB des symboles, imprimé après la
+        question 4, est servi avec la question 4.a. Document 1 : la barre de la personne malade est à 72 % environ ; le
+        corrigé écrit 70 %.
+    intro: |-
+      La maladie de Walker-Warburg est une forme de dystrophie musculaire congénitale d'origine génétique. Elle se caractérise par une faiblesse musculaire, un retard du développement psychomoteur, une atteinte oculaire et des convulsions.
+
+      Pour comprendre l'origine génétique de cette maladie et son mode de transmission, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          - **Donnée 1 :** La maladie de Walker-Warburg est associée à une protéine de la membrane des cellules musculaires appelée la dystroglycane, impliquée dans la fixation des filaments d'actine aux fibres de collagène situées dans le milieu extracellulaire, afin d'assurer une contraction musculaire normale. Le document 1 présente la quantité de la protéine dystroglycane active chez une personne saine et chez une personne atteinte du syndrome de Walker-Warburg. Le document 2 présente un schéma simplifié de la relation entre les fibres de collagène (milieu extracellulaire) et les filaments d'actine au niveau de la cellule musculaire chez une personne saine et chez une personne malade.
+
+          [[figure:2025-n-x2-document-1]]
+
+          [[figure:2025-n-x2-document-2a]]
+
+          [[figure:2025-n-x2-document-2b]]
+
+          **1.** En vous basant sur les documents 1 et 2, **comparez** l'activité de la protéine dystroglycane chez la personne saine et chez la personne malade, puis **montrez** la relation protéine – caractère héréditaire. **(0,75pt)**
+        corrige_officiel: |-
+          **● Comparaison : 0.25 pt**
+
+          Chez la personne malade, l'activité de la protéine dystroglycane est faible (70%) alors que chez la personne saine elle est à sa valeur maximale (100%).
+
+          **● Relation protéine – caractère : 0.5 pt**
+
+          - Activité normale de la protéine dystroglycane → fixation des filaments d'actine aux fibres de collagène → contraction normale du muscle → personne saine (***Caractère héréditaire***).
+          - Dysfonctionnement de la protéine dystroglycane → pas de fixation des filaments d'actine aux fibres de collagène → dégénérescence du muscle → Personne malade (***Caractère héréditaire***).
+        reasoning: |-
+          **La comparaison** se lit sur le document 1 : 100 % chez la personne saine, un peu plus de 70 % chez la personne malade (le corrigé écrit 70 %).
+
+          **La relation** se lit sur le document 2. Imagine la dystroglycane comme un **crochet** qui traverse la membrane. Dehors, il tient les fibres de collagène, par la laminine. Dedans, il tient l'actine.
+
+          - **Personne saine** : la protéine fonctionne → le crochet tient le collagène → le muscle se contracte normalement.
+          - **Personne malade** : la protéine fonctionne mal → le crochet ne tient plus le collagène → le muscle dégénère, sa contraction est faible.
+
+          **Ce qu'on écrit :** deux chaînes de flèches, une par personne, puis la conclusion : **la protéine change, donc le caractère change**.
+
+          **Le piège :** écrire que la personne malade n'a plus de dystroglycane. Elle en a, mais elle fonctionne mal.
+
+          **L'oubli fréquent :** aller jusqu'au bout de la chaîne, « personne saine » ou « personne malade ». C'est lui, le caractère.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          - **Donnée 2 :** Les recherches ont montré que la synthèse de la protéine dystroglycane est contrôlée par un gène portant le nom DAG1. Le document 3 présente deux fragments de brins non transcrits de deux allèles du gène DAG1: l'un chez une personne saine et l'autre chez une personne atteinte du syndrome de Walker-Warburg. Le document 4 présente le tableau du code génétique.
+
+          [[figure:2025-n-x2-document-3]]
+
+          [[figure:2025-n-x2-document-4]]
+
+          **2.** En vous basant sur les documents 3 et 4, **donnez** les séquences d'ARNm et d'acides aminés correspondant à chacun des fragments des allèles DAG1 chez la personne saine et chez la personne malade, puis **expliquez** l'origine génétique du syndrome de Walker-Warburg. **(1,75 pts)**
+        corrige_officiel: |-
+          ***▪ Chez la personne saine :*** **0.5pt**
+
+          - ***ARNm :*** GGC CCG GGA AAU GCA AAA AAG GUG GUG
+          - **Séquence des acides aminés :** Gly - Pro - Gly -Asn - Ala -Lys -Lys -Val -Val
+
+          ***▪ Chez la personne malade :*** **0.5pt**
+
+          - ***ARNm :*** GGC CCG GGA AAU GAA AAA AGG UGG UG
+          - **Séquence des acides aminés :** Gly - Pro - Gly -Asn -Ac.glu -Lys -Arg -Trp
+
+          ***▪ Origine de la maladie :*** **0.75pt**
+
+          - Mutation par délétion du 2ème nucléotide C du triplet 5 dans le brin non transcrit *(accepter aussi : délétion de G du triplet 5 au niveau du brin transcrit).*
+          - Modification du cadre de lecture des codons à partir du lieu de la délétion.
+          - Protéine dystroglycane modifiée dysfonctionnelle (faible activité) → apparition de la maladie.
+        reasoning: |-
+          **Un mot décide de tout : « non transcrits ».** L'ARNm est le complémentaire du brin transcrit. Il a donc la **même** séquence que le brin **non** transcrit, avec **U** à la place de **T**. Pas besoin de chercher les complémentaires.
+
+          **Coupe ensuite en triplets**, à partir de la gauche, et lis le tableau.
+
+          | Codon | Personne saine | Personne malade |
+          |:-:|:-:|:-:|
+          | 1 | GGC · Gly | GGC · Gly |
+          | 2 | CCG · Pro | CCG · Pro |
+          | 3 | GGA · Gly | GGA · Gly |
+          | 4 | AAU · Asn | AAU · Asn |
+          | **5** | **GCA · Ala** | **GAA · Ac.glu** |
+          | 6 | AAA · Lys | AAA · Lys |
+          | **7** | **AAG · Lys** | **AGG · Arg** |
+          | **8** | **GUG · Val** | **UGG · Trp** |
+          | **9** | **GUG · Val** | UG : incomplet |
+
+          **Quelle mutation ?** Compte les lettres : 27 chez la personne saine, 26 chez la personne malade. Il en **manque une**. C'est une **délétion**. Au triplet 5, GCA devient GA… : le **C** a disparu.
+
+          **La suite.** Les lettres d'après avancent toutes d'un cran. La lecture par trois est **décalée** : presque tous les acides aminés changent à partir du codon 5.
+
+          **L'origine de la maladie :** un C est perdu → la lecture est décalée → les acides aminés changent → la dystroglycane fonctionne mal → le muscle dégénère.
+
+          **Le piège :** écrire « substitution de C par A au triplet 5 ». Au triplet 5 seul, on pourrait le croire. Mais une substitution ne changerait ni la suite, ni le nombre de lettres.
+
+          **L'oubli fréquent :** le mot **décalage** (du cadre de lecture). Le corrigé en fait un point à part.
+      - id: "3"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          - **Donnée 3 :** Le document 5 présente l'arbre généalogique (pedigree) d'une famille dont certains membres sont touchés par le syndrome de Walker-Warburg.
+
+          [[figure:2025-n-x2-document-5]]
+
+          **3.** En vous basant sur le document 5, **montrez** que l'allèle responsable de la maladie est récessif et porté par un chromosome non sexuel (autosome). **(1 pt)**
+        corrige_officiel: |-
+          ***Accepter toute réponse logique et possible.***
+
+          - Le couple (I₁ X I₂) sain a donné naissance à la fille II₃ atteinte montre que l'allèle responsable de la maladie est récessif noté (m) et l'allèle normal est dominant noté (M) **0,25pt**
+          - La présence de femmes atteintes montre que l'allèle n'est pas porté par le chromosome Y **0,25pt**
+          - La présence de la fille II₃ atteinte issue d'un père sain montre que l'allèle n'est pas porté par le chromosome X **0,25pt**
+
+          → Donc l'allèle responsable du syndrome Walker Warburg est porté par un autosome. **0,25pt**
+        reasoning: |-
+          Toute la réponse tient dans une seule famille : **I₁, I₂ et leur fille II₃**.
+
+          **1. Récessif.** I₁ et I₂ sont sains, et leur fille est malade. L'allèle de la maladie vient forcément d'eux. Ils le portent, mais on ne le voit pas chez eux : il est **caché** par l'allèle normal. Il est donc **récessif** (m).
+
+          **2. Pas sur Y.** Il y a des femmes malades (II₃, IV₂…). Une femme n'a pas de Y.
+
+          **3. Pas sur X.** Suppose que oui. II₃ est malade, elle aurait deux Xᵐ. L'un viendrait de son père I₁. Mais un homme n'a qu'un X : I₁ serait malade. Or il est **sain**. Donc non.
+
+          **4. Conclusion.** Ni Y, ni X : c'est un **autosome**.
+
+          **Le piège :** pour écarter X, choisir un garçon malade. Il ne prouve rien : un garçon reçoit son X de sa mère. Il faut une **fille malade de père sain**.
+
+          **L'oubli fréquent :** la phrase de conclusion. Elle vaut 0,25 point.
+      - id: 4-a
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **4.** En vous basant sur le document 5 : **(1 pt)**
+
+          **a. Donnez** en justifiant la réponse, les génotypes des deux individus III₃ et III₄.
+
+          ***NB : Utiliser les symboles*** **M** ***et*** **m** ***pour désigner les allèles du gène étudié.***
+        corrige_officiel: |-
+          **a - Les génotypes des individus III₃ et III₄ :**
+
+          Ce sont des parents sains hétérozygotes qui ont donné naissance aux individus IV₁ et IV₂ malades. Donc leur génotypes est M//m. **0,5pt**
+        reasoning: |-
+          Raisonne en deux temps, pour chacun des deux parents.
+
+          - Il est **sain** : il a au moins un **M**.
+          - Il a un enfant **malade** (IV₁ ou IV₂), de génotype m//m. Cet enfant a reçu un m de **chaque** parent : le parent a donc un **m**.
+
+          III₃ et III₄ sont tous les deux **M//m**.
+
+          **L'oubli fréquent :** la justification. L'énoncé dit « en justifiant ». Cite les enfants IV₁ et IV₂, ce sont eux la preuve.
+
+          **Le piège :** écrire « M//M ou M//m ». On hésite quand un parent sain n'a pas d'enfant malade. Ici, il en a : il n'y a plus de doute.
+      - id: 4-b
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b. Déterminez** la probabilité pour que le fœtus IV₃ soit sain, **justifiez** votre réponse en vous aidant d'un échiquier de croisement.
+        corrige_officiel: |-
+          **b - La probabilité pour que le fœtus IV₃ soit sain :**
+
+          | Parents : | III₃ ♂ | III₄ ♀ |
+          |---|:-:|:-:|
+          | Phénotypes : | [M] | [M] |
+          | Génotypes : | M//m | M//m |
+          | Gamètes : | ½M/ ; ½ m/ | ½M/ ; ½m/ |
+
+          Echiquier de croisement : **0,25pt**
+
+          | ♀ \ ♂ | ½ M/ | ½ m/ |
+          |:-:|:-:|:-:|
+          | ½ M/ | M//M ¼ **[M]** | M//m ¼ **[M]** |
+          | ½ m/ | M//m ¼ **[M]** | m//m ¼ **[m]** |
+
+          → La probabilité pour que le fœtus IV₃ soit sain est 3/4 (75%) **0,25pt**
+        reasoning: |-
+          **1. Les gamètes.** Chaque parent est M//m : il donne M une fois sur deux, m une fois sur deux.
+
+          **2. L'échiquier.** Quatre cases, ¼ chacune : M//M, M//m, M//m, m//m.
+
+          **3. Quelles cases sont saines ?** Toutes celles qui ont au moins un M. Il y en a **trois** : la probabilité est ¼ + ¼ + ¼ = **3/4**.
+
+          **Le piège :** répondre « ses deux aînés sont malades, donc il a plus de chances d'être sain ». Les gamètes n'ont pas de mémoire : à **chaque** naissance, c'est 3/4.
+
+          **Autre piège :** répondre 1/4, parce qu'on oublie les M//m. Ils portent l'allèle, mais ils sont **sains**.
+      - id: 5-a
+        points: 1
+        revoir: pilote/genetique-populations
+        stem: |-
+          - **Donnée 4 :** Des études ont montré que la fréquence du syndrome de Walker-Warburg dans la population mondiale est de 1/100000. ***NB : Utiliser cinq (5) chiffres après la virgule.***
+
+          **5.** Sachant que cette population obéit à la loi de Hardy-Weinberg (population équilibrée). **(1,5 pts)**
+
+          **a. Calculez** la fréquence de l'allèle anormal (muté) et celle de l'allèle normal (sauvage).
+        corrige_officiel: |-
+          **a- Calcul de la fréquence de l'allèle normal et la fréquence de l'allèle anormal**
+
+          **- La fréquence de l'allèle anormal (m) : 0,5pt**
+
+          Le génotype d'un individu atteint est : mm
+
+          f(mm) = 1/100 000 = q²
+
+          f(m) = q = √(1/100000) = 0.00316
+
+          **- La fréquence de l'allèle normal (M) : 0,5pt**
+
+          p+q = 1 ; p = 1 – q
+
+          f(M) = p = 1- 0.00316 = 0.99684
+        reasoning: |-
+          Note **q** la fréquence de m et **p** celle de M.
+
+          **1. Pars des malades.** La maladie est récessive : tous les malades sont m//m. Leur fréquence est donc q².
+
+          q² = 1/100 000 = 0,00001
+
+          **2. Prends la racine carrée.**
+
+          q = √0,00001 = 0,0031623 ≈ **0,00316**
+
+          **3. Déduis p.** Il n'y a que deux allèles : p + q = 1.
+
+          p = 1 − 0,00316 = **0,99684**
+
+          **Vérifie :** 0,00316 × 0,00316 ≈ 0,00001. On retombe bien sur 1/100 000.
+
+          **Le piège :** écrire q = 1/100 000. C'est la fréquence des **malades** (q²), pas celle de l'**allèle** (q). L'allèle est bien plus fréquent que la maladie, parce qu'il se cache chez les porteurs sains.
+
+          **L'oubli fréquent :** les **cinq** chiffres après la virgule, demandés par le NB.
+      - id: 5-b
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **b. Calculez** la fréquence des individus sains porteurs de l'allèle responsable de la maladie dans la population.
+        corrige_officiel: |-
+          **b- Calcul de la fréquence d'un individu sain porteur : 0,5pt**
+
+          Un individu sain porteur est hétérozygote a pour génotype Mm ;
+
+          f(Mm) = 2pq = 2 X 0.99684 x 0.00316 = 0.00630
+        reasoning: |-
+          Un porteur sain a un M (il est sain) et un m (il porte l'allèle) : il est **M//m**. Sa fréquence est **2pq**.
+
+          2 × 0,99684 × 0,00316 ≈ **0,00630**
+
+          **Ce que cela veut dire :** environ 6 personnes sur 1 000 portent l'allèle sans le savoir, alors qu'une seule sur 100 000 est malade.
+
+          **Le piège :** oublier le **2**. Le m peut venir du père ou de la mère : cela fait deux chemins.
+
+          **Autre piège :** répondre p² + 2pq. Ce sont **tous** les individus sains. La question ne demande que ceux qui **portent** l'allèle.
+
+  # 2016 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2016-normale-filiere-svt.md.
+  - id: bk-2016-n-x2
+    title: "La rétinite pigmentaire dans une famille"
+    source:
+      year: 2016
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 4
+    duration_min: 24
+    sourcing:
+      status: sourced
+      note: >-
+        2016 session normale, filière SVT, code NS 32F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2016-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 1 et 2 sur 4 (même adresse, « corrige »). Barème : 2 + 1 + 1 = 4. Graphies gardées : « A
+        fin de », « donnés des figures 2 et 3 » (il s'agit des documents 2 et 3). Document 1, figure (b), et document 3 :
+        tableaux du sujet en lignes, servis en colonnes pour rester lisibles au téléphone, mêmes mots et mêmes nombres.
+    intro: |-
+      La rétinite pigmentaire est une maladie génétique qui atteint les yeux. Elle se caractérise par une dégénérescence de la rétine et une perte progressive de la vision évoluant généralement vers la cécité.
+
+      A fin de mettre en évidence l'origine génétique de cette maladie, on propose l'étude suivante:
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          - Plusieurs formes de cette maladie sont liées à une anomalie de la synthèse d'une protéine « la rhodopsine ». Le locus du gène, qui contrôle la synthèse de cette protéine, est situé sur le chromosome numéro 3.
+
+          La figure (a) du document 1 présente un fragment du brin transcrit du gène responsable de la synthèse de la « rhodopsine » chez deux individus, l'un à phénotype normal et l'autre est atteint de la rétinite pigmentaire. La figure (b) présente un extrait du tableau du code génétique.
+
+          [[figure:2016-n-x2-document-1a]]
+
+          **Document 1, figure (b)**
+
+          | codons | Acides aminés |
+          |:-:|:-:|
+          | UAG, UGA | Codon stop |
+          | GGG, GGU | Gly |
+          | GCG, GCC | Ala |
+          | GUG, GUA | Val |
+          | CUC, CUA | Leu |
+          | AAG, AAA | Lys |
+          | AUG | Met |
+          | UCG, UCA | Ser |
+
+          **1- En vous basant** sur les deux figures du document 1, **déterminez** la séquence de l'ARNm et celle de la chaîne peptidique de la rhodopsine chez l'individu sain et chez l'individu malade puis **montrez** la relation gène – protéine – caractère. (2 pts)
+        corrige_officiel: |-
+          **Chez l'individu sain :**
+
+          - ARNm : GCGUCGGGGAAGCUCAUG **0,25**
+          - Séquence peptidique : Ala - Ser - Gly - Lys - Leu -Met… **0,25**
+
+          **Chez l'individu malade :**
+
+          - ARNm: GCGUCGGUGAAGCUCAUG **0,25**
+          - Séquence peptidique : Ala - Ser - Val - Lys - Leu – Met **0,25**
+
+          **La relation gène-protéine-caractère:**
+
+          - mutation par substitution du deuxième nucléotide (C) du triplet numéro 23 par le nucléotide (A) au niveau de l'allèle codant pour la rhodopsine **0,25**
+          - substitution de l'acide aminé Gly par l'acide aminé Val (en position 23) donnant naissance à une protéine modifiée **0,25**
+          - protéine non fonctionnelle à l'origine de la maladie **0,5**
+        reasoning: |-
+          **Lis le mot qui décide : « brin transcrit ».** L'ARNm est son **complémentaire**. Remplace chaque lettre : C → G, G → C, T → A, A → **U**. Le tableau donne, à chaque fois, l'ADN puis l'ARNm.
+
+          | Triplet | Sain | Malade |
+          |:-:|:-:|:-:|
+          | 21 | CGC → GCG | CGC → GCG |
+          | 22 | AGC → UCG | AGC → UCG |
+          | **23** | **CCC** → **GGG** | **CAC** → **GUG** |
+          | 24 | TTC → AAG | TTC → AAG |
+          | 25 | GAG → CUC | GAG → CUC |
+          | 26 | TAC → AUG | TAC → AUG |
+
+          **Lis ensuite le code :**
+
+          - sain : Ala – Ser – **Gly** – Lys – Leu – Met ;
+          - malade : Ala – Ser – **Val** – Lys – Leu – Met.
+
+          **Quelle mutation ?** Au triplet 23, une lettre en remplace une autre : C devient A. Le nombre de lettres ne change pas : c'est une **substitution**. Un seul acide aminé change.
+
+          **La relation, en une chaîne :** le gène change (C → A) → la protéine change (Gly → Val) → la rhodopsine ne fonctionne plus → la rétine dégénère : l'individu est malade.
+
+          **Le piège :** recopier l'ADN en changeant seulement T en U. On fait cela pour le brin **non** transcrit. Ici, il faut prendre le complémentaire.
+
+          **L'oubli fréquent :** la fin de la chaîne, jusqu'à la maladie. Elle vaut 0,5 point, le double des autres.
+      - id: "2"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          - Le document 2 représente l'arbre généalogique d'une famille dont certains membres sont atteints de la rétinite pigmentaire. Le document 3 présente le nombre d'allèles normaux et le nombre d'allèles responsables de la maladie chez des sujets de cette famille.
+
+          [[figure:2016-n-x2-document-2]]
+
+          **Document 3**
+
+          | Sujets | Nombre d'allèles normaux | Nombre d'allèles responsables de la maladie |
+          |:-:|:-:|:-:|
+          | **I₁** | 2 | 0 |
+          | **I₂** | 1 | 1 |
+          | **II₁** | 2 | 0 |
+          | **II₂** | 1 | 1 |
+          | **II₄** | 1 | 1 |
+          | **II₅** | 2 | 0 |
+          | **III₃** | 1 | 1 |
+          | **III₄** | 1 | 1 |
+
+          **2. En vous basant** sur les donnés des figures 2 et 3, **montrez** que l'allèle responsable de cette maladie est dominant et porté par un autosome (chromosome non sexuel). (1pt)
+        corrige_officiel: |-
+          - l'allèle responsable de la maladie est dominant : l'individu I₂ est malade (document 2) et hétérozygote (document 3) **0,5**
+          - le caractère est non lié au sexe : les individus de sexe mâle et ceux de sexe femelle possèdent deux allèles du gène étudié (document 3) **0,5**
+
+          NB : On accepte toute réponse correcte
+        reasoning: |-
+          Ici, le document 3 donne directement les allèles. C'est plus sûr que l'arbre seul.
+
+          **1. Dominant.** Prends **I₂** dans les deux documents :
+
+          - document 3 : elle a **un** allèle normal et **un** allèle de la maladie. Elle est hétérozygote ;
+          - document 2 : elle est **malade**.
+
+          Quand les deux allèles sont là, c'est la maladie qui se voit. L'allèle de la maladie **domine**.
+
+          **2. Autosome.** Compte les allèles chez un **homme**, par exemple II₄ : 1 + 1 = **2**. Un homme n'a qu'**un** X et qu'**un** Y. Si le gène était sur X ou sur Y, un homme aurait **un seul** allèle. Il en a deux : le gène est sur un **autosome**.
+
+          **Le piège :** prendre un homme sain comme I₁ et dire « il a deux allèles normaux, cela ne prouve rien ». Si : ce qui compte, c'est le **nombre**, deux allèles chez un homme.
+
+          **L'oubli fréquent :** citer les deux documents. La question dit « en vous basant sur ».
+      - id: "3"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **3.** Dans le cas d'un mariage entre III₃ et III₄, **calculez** la probabilité pour que ce couple donne naissance à un enfant sain. **Justifiez** votre réponse à l'aide d'un échiquier de croisement. (1 pt)
+
+          **Utilisez les symboles « R » et « r » pour désigner les allèles du gène de la rhodopsine.**
+        corrige_officiel: |-
+          **La probabilité d'avoir un enfant sain**:
+
+          | Parents | III₄ | III₃ |
+          |---|:-:|:-:|
+          | Phénotypes | [R] | [R] |
+          | Génotypes | (R//r) | (R//r) |
+          | Gamètes | R/ 1/2 ; r/ 1/2 | R/ 1/2 ; r/ 1/2 |
+
+          **0,25×2**
+
+          Echiquier de croisement
+
+          | gametes | R/ 1/2 | r/ 1/2 |
+          |:-:|:-:|:-:|
+          | R/ 1/2 | (R//R) [R] 1/4 | (R//r) [R] 1/4 |
+          | r/ 1/2 | (R//r) [R] 1/4 | (r//r) [r] 1/4 |
+
+          **0,25**
+
+          La probabilité d'avoir un enfant sain est de : 1/4 **0,25**
+        reasoning: |-
+          **1. Choisis bien les lettres.** La majuscule va à l'allèle **dominant**. Ici, c'est celui de la **maladie** :
+
+          - **R** : maladie ;
+          - **r** : normal.
+
+          **2. Les parents.** Le document 3 donne III₃ et III₄ : un allèle de chaque. Ils sont **R//r**, et malades.
+
+          **3. L'échiquier.** Quatre cases, 1/4 chacune : R//R, R//r, R//r, r//r.
+
+          **4. Qui est sain ?** Celui qui n'a **aucun** R : r//r. Une seule case : la probabilité est **1/4**.
+
+          **Le piège :** répondre 3/4, par habitude des maladies récessives. Ici, la maladie est dominante : c'est le **sain** qui est rare.
+
+          **L'oubli fréquent :** écrire ce que veulent dire R et r. Une ligne au début, et le correcteur te suit.
+
+  # 2023 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé :
+  # docs/sujets/svt/epreuve-2023-rattrapage-filiere-pc.md.
+  - id: bk-2023-r-x1-pc
+    title: "Xeroderma pigmentosum, l'ADN mal réparé"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 1"
+    bareme_total: 2.5
+    duration_min: 15
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, pages 1 et 2 sur 4 (même adresse, « corrige »). Barème : 0,5 + 1,5 + 0,5 = 2,5. Le tableau du
+        code génétique (document 2, figure b) est servi en tableau, les autres figures sont redessinées. Coquilles gardées :
+        « erreurs survenus », « nucleotides », « la figure (b) » sans majuscule ; dans le corrigé, « chez l'un individu », « ou lieu de Lys ».
+    intro: |-
+      Xeroderma pigmentosum (XP) est une maladie héréditaire rare, caractérisée par des symptômes tels que la forte sensibilité aux rayonnements ultraviolets (UV) et des lésions cutanées. Afin de comprendre certains aspects de la maladie, on propose les données suivantes :
+
+      **Donnée 1 :** XP est la conséquence de la perte des cellules de leur capacité à réparer les erreurs survenus au niveau de l'ADN. L'exposition aux rayonnements UV provoque chez les enfants atteints des lésions cutanées qui peuvent évoluer en cancer. Ces rayonnements entraînent des modifications de la structure de l'ADN en formant une liaison covalente entre deux thymines (T) successives du même brin d'ADN, on parle de dimères de thymine (figure (a) du document 1).
+
+      **Donnée 2 :** Des cellules prélevées chez un individu sain et chez un individu malade sont mises en culture puis soumises à des intensités croissantes de rayonnements UV. Après 24 heures, on mesure dans les deux cultures le nombre de dimères de thymine en fonction de l'intensité des rayonnements UV. La figure (b) du document 1 représente les résultats de cette expérience.
+
+      [[figure:2023-r-pc-x1-document-1a]]
+
+      [[figure:2023-r-pc-x1-document-1b]]
+
+      **Document 1**
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1. En se basant** sur les données 1 et 2, **dégager** la différence observée dans les résultats obtenus entre les cellules des deux individus puis **déduire** l'effet de l'intensité des rayons UV sur l'ADN de l'individu malade. **(0.5 pt)**
+        corrige_officiel: |-
+          **La différence observée :**
+
+          Le nombre de dimères de thymine formés dans les cellules de l'individu malade est largement supérieur à celui dans les cellules de l'individu sain. **(0.25)**
+
+          **Déduction :**
+
+          l'exposition à des intensités croissantes des UV augmente d'une façon importante le nombre de dimères de thymine formés dans l'ADN des cellules des individus malades. **(0.25)**
+        reasoning: |-
+          **D'abord, le mot.** Un **dimère de thymine**, c'est deux T voisins, sur le même brin, collés l'un à l'autre par les UV. C'est une **erreur** dans l'ADN.
+
+          **Lis les barres deux par deux.**
+
+          | Intensité (UA) | Individu sain | Individu malade |
+          |:-:|:-:|:-:|
+          | 25 | environ 2 | environ 5 |
+          | 100 | environ 3 | environ 16 |
+
+          **La différence.** À chaque intensité, il y a **beaucoup plus** de dimères chez le malade que chez l'individu sain.
+
+          **La déduction.** Regarde maintenant seulement les barres pleines : elles montent de 5 à 16. Plus les UV sont intenses, plus l'ADN du malade est **abîmé**.
+
+          **L'oubli fréquent :** la deuxième partie. « Dégager » donne 0,25 point, « déduire » donne les 0,25 autres.
+      - id: "2"
+        points: 1.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 3 :** Les cellules de l'organisme contiennent des enzymes qui assurent la réparation de l'ADN en cas d'altération. Le gène XPC code pour une enzyme **xpc** qui intervient dans le processus de réparation des dimères de thymine. Cette enzyme est non fonctionnelle chez les personnes atteintes de XP. Le gène XPC existe sous deux formes alléliques. La figure (a) du document 2 présente deux fragments d'ADN du brin transcrit de l'allèle normal d'un individu sain et de l'allèle anormal d'un individu malade. la figure (b) du même document présente un extrait du tableau du code génétique.
+
+          [[figure:2023-r-pc-x1-document-2a]]
+
+          | Codons | Acides aminés |
+          |:-:|:-:|
+          | **UUU - UUC** | Phe |
+          | **AAA - AAG** | Lys |
+          | **GAA - GAG** | Glu |
+          | **CAA - CAG** | Gln |
+          | **GAU - GAC** | Asp |
+          | **UGU - UGC** | Cys |
+          | **UGA - UAA** | Non-sens |
+
+          Figure (b)
+
+          **Document 2**
+
+          **2. En se basant** sur les données du document 2, **donner** la séquence de l'ARNm et la séquence des acides aminés correspondant à chacun des fragments des deux allèles et **expliquer** l'origine génétique de la maladie. **(1. 5 pt)**
+        corrige_officiel: |-
+          **Les séquences de l'ARNm et les séquences des acides aminés**
+
+          - Pour l'allèle normal :
+            - ARNm : UGC GAG GAA UUC AAA GAC **(0.25)**
+            - Séquence d'acides aminés : Cys - Glu - Glu - Phe - Lys - Asp **(0.25)**
+          - Pour l'allèle anormal :
+            - ARNm : UGC GAG GAA UUC CAA GAC **(0.25)**
+            - Séquence d'acides aminés : Cys - Glu - Glu - Phe - Gln - Asp **(0.25)**
+
+          **Explication de l'origine génétique de la maladie :**
+
+          Mutation par substitution du nucléotide T par G en position 2452 du brin transcrit du gène XPC chez l'un individu atteint de XP →intégration de l'acide aminé Gln ou lieu de Lys lors de la traduction → synthèse d'une enzyme xpc anormale (non fonctionnelle) → pas de réparation des dimères de thymine au niveau de l'ADN suite à une exposition aux rayonnements UV → apparition des symptômes de la maladie XP. **(0.5)**
+        reasoning: |-
+          **Quel brin ?** L'énoncé dit : le brin **transcrit**. L'ARNm est donc son **complémentaire** : A → U, T → A, C → G, G → C.
+
+          **Avance triplet par triplet.** Pour l'allèle normal :
+
+          | ADN transcrit | ARNm | Acide aminé |
+          |:-:|:-:|:-:|
+          | ACG | UGC | Cys |
+          | CTC | GAG | Glu |
+          | CTT | GAA | Glu |
+          | AAG | UUC | Phe |
+          | **TTT** | **AAA** | **Lys** |
+          | CTG | GAC | Asp |
+
+          Pour l'allèle anormal, une seule ligne change : **GTT** → **CAA** → **Gln**.
+
+          **Trouve le numéro.** La flèche 2450 montre le deuxième A du triplet AAG. Compte à partir de là : A = 2450, G = 2451, et la première lettre du triplet suivant = **2452**. C'est elle qui change : T devient G.
+
+          **Explique, du gène à la maladie.**
+
+          1. Gène : le nucléotide 2452, T, est remplacé par G. C'est une mutation par **substitution**.
+          2. Protéine : l'acide aminé Lys est remplacé par Gln.
+          3. L'enzyme xpc est anormale. Elle ne fonctionne pas.
+          4. Les dimères de thymine ne sont pas réparés.
+          5. Les symptômes apparaissent.
+
+          **Le piège :** recopier l'ADN en changeant T en U. On ne fait cela que si le brin donné est le brin **non transcrit**.
+      - id: "3"
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 4 :** Afin de comprendre le rôle de l'enzyme xpc, des cellules prélevées chez un individu sain et chez un individu atteint de la maladie XP, sont mises en culture puis sont soumises à la même intensité du rayonnement UV. Après l'arrêt de ce rayonnement, on suit l'évolution du pourcentage des dimères de thymine dans l'ADN des deux cultures en fonction du temps. La figure (a) du document 3 présente les résultats de cette expérience et la figure (b) du même document montre l'intervention de l'enzyme xpc au cours de la réparation des dimères de thymine dans l'ADN.
+
+          [[figure:2023-r-pc-x1-document-3a]]
+
+          [[figure:2023-r-pc-x1-document-3b]]
+
+          **Document 3**
+
+          **3. En se basant** sur le document 3 et les données précédentes, **dégager** la différence observée dans l'évolution du pourcentage des dimères de thymine entre les cellules de l'individu malade et celles de l'individu sain, puis **montrer** la relation entre ces résultats et les symptômes de la maladie XP. **(0.5 pt)**
+        corrige_officiel: |-
+          **La différence observée :** Après 24 h de l´exposition aux UV chez un individu atteint, le % de dimères de thymine reste stable à 0,10% en revanche ce % diminue de 0,10% à 0,025% chez l'individu sain. **(0.25)**
+
+          **Mise en relation**
+
+          Dans les cellules de l'individu atteint de XP, l'enzyme xpc est anormale → pas de reconnaissance des dimères de thymine dans l'ADN→ pas de réparation des dimères de thymine dans l'ADN→ le % de dimères de thymine dans les cellules de l'individu atteint de XP reste stable dans sa valeur maximale → apparition des symptômes de XP **(0.25)**
+        reasoning: |-
+          **La différence, avec des nombres.** Les deux courbes partent du même point, **0,10 %**.
+
+          - **Individu malade :** la courbe reste horizontale. Toujours 0,10 % au bout de 24 h.
+          - **Individu sain :** elle descend jusqu'à environ **0,025 %**. Les trois quarts des dimères ont disparu.
+
+          **Pourquoi ? Lis la figure (b).** Chez l'individu sain, la réparation se fait en trois étapes : l'enzyme xpc **reconnaît** le dimère, il est **enlevé**, puis les nucléotides manquants sont **remplacés**.
+
+          **Chez le malade,** l'enzyme xpc ne fonctionne pas. La première étape manque, donc tout s'arrête :
+
+          pas de reconnaissance → pas de réparation → les dimères restent → l'ADN reste abîmé → lésions de la peau, puis parfois cancer.
+
+          **Le piège :** écrire que le malade **fabrique** plus de dimères. Ici, les deux cultures ont reçu la même intensité et partent de la même valeur. La différence est dans la **réparation**.
+
+          **L'oubli fréquent :** aller jusqu'aux **symptômes**. La question les demande.
+
+  # 2021 rattrapage, filière Sciences Physiques (« SVT-PC »). Sujet et corrigé (images, sans couche texte) :
+  # docs/sujets/svt/epreuve-2021-rattrapage-filiere-pc.md.
+  - id: bk-2021-r-x2-pc
+    title: "La maladie de Wilson, le cuivre qui reste"
+    source:
+      year: 2021
+      session: rattrapage
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 2"
+    bareme_total: 3.5
+    duration_min: 21
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session de rattrapage, filière Sciences Physiques, code RS 34F, pages 3 et 4 sur 5
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-rattrapage-sujet.pdf)
+        ; corrigé RR 34F, pages 2 et 3 sur 3 (même adresse, « corrige »). Barème : 1,5 + 1 + 1 = 3,5.
+    intro: |-
+      Les personnes atteintes de la maladie de Wilson souffrent d'une fatigue, d'un amaigrissement, de troubles digestifs, du jaunissement, et de troubles hépatiques liés à la régulation du stock de cuivre dans l'organisme, cette régulation fait intervenir une protéine dite ATP7B. Pour mettre en évidence l'origine génétique de cette maladie on propose les données suivantes :
+
+      Le document 1 montre le trajet du cuivre en excès dans l'organisme chez une personne saine (figure a) et une personne atteinte de la maladie de Wilson (figure b).
+
+      [[figure:2021-r-pc-x2-document-1a]]
+
+      [[figure:2021-r-pc-x2-document-1b]]
+
+      **Document 1**
+    questions:
+      - id: "1"
+        points: 1.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1. En vous basant sur le** document 1, **comparez** le trajet du cuivre dans la cellule hépatique normale et dans la cellule hépatique d'une personne atteinte de la maladie de Wilson et **déduisez** la cause de la maladie de Wilson . **(1.5 pt)**
+        corrige_officiel: |-
+          **Comparaison des trajets du cuivre dans les deux cellules :**
+
+          - Dans l'hépatocyte d'une personne saine, le cuivre est lié à la protéine ATP7B, ce qui permet son élimination dans la bile. **0. 5 pt**
+          - Dans l'hépatocyte d'une personne atteinte de la maladie de Wilson, le cuivre ne se fixe pas sur la protéine ATP7B, ce qui empêche son élimination par la bile d'où l'accumulation du cuivre dans les cellules hépatiques. **0. 5 pt**
+
+          **Déduction de la cause de la maladie :**
+
+          La maladie est due au dysfonctionnement de la protéine ATP7B ce qui empêche l'élimination du cuivre par la bile et aboutit à une accumulation du cuivre dans les hépatocytes. **0. 5 pt**
+        reasoning: |-
+          Un **hépatocyte** est une cellule du foie, une « cellule hépatique ». Suis les flèches du cuivre dans chaque figure.
+
+          **Le début est le même :** cuivre des aliments → sang → cellule du foie.
+
+          **La suite change :**
+
+          - **Personne saine :** le cuivre se fixe sur la protéine ATP7B → il part vers la bile → il sort. La cellule n'en garde pas trop.
+          - **Personne atteinte :** la protéine ATP7B n'a pas la même forme → le cuivre ne se fixe pas → rien ne sort → il **s'accumule** dans la cellule.
+
+          **La cause, en une phrase :** la protéine **ATP7B ne fonctionne pas**, donc le cuivre en excès n'est pas éliminé.
+
+          **Le piège :** répondre « la cause, c'est trop de cuivre dans les aliments ». Les deux figures montrent la même arrivée de cuivre. C'est la **sortie** qui est bloquée.
+
+          **L'oubli fréquent :** la déduction. Elle vaut 0,5 point à elle seule.
+      - id: "2"
+        points: 1
+        revoir: pilote/expression-genetique
+        stem: |-
+          La synthèse de la protéine ATP7B est contrôlée par le gène ATP7B localisé sur le chromosome 13. Le document 2 montre la séquence nucléotidique d'un fragment du brin non transcrit du gène ATP7B chez une personne saine et une personne atteinte par la maladie de Wilson et le document 3 présente le tableau du code génétique.
+
+          [[figure:2021-r-pc-x2-document-2]]
+
+          **Document 2**
+
+          [[figure:2021-r-pc-x2-document-3]]
+
+          **2. En vous basant** sur les documents 2 et 3, **déterminez** la séquence d'acides aminés de la protéine ATP7B correspondante à la personne saine et à la personne atteinte. **(1 pt)**
+        corrige_officiel: |-
+          **L'ARNm et la séquence d'acides aminés correspondantes à :**
+
+          **- L'allèle normal ATP7B :** **0. 5 pt**
+
+          ARNm : CUG GGC CGG UGG CUG
+
+          Séquence d'acides aminés : Leu - Gly - Arg- Trp- Leu
+
+          **- L'allèle anormal ATP7B :** **0. 5pt**
+
+          ARNm : CUG GGC CUG UGG CUG
+
+          Séquence d'acides aminés Leu - Gly - Leu- Trp- Leu
+        reasoning: |-
+          **Quel brin ?** Le sujet donne le brin **non transcrit**. L'ARNm lui ressemble : recopie-le en remplaçant chaque **T par U**. C'est tout.
+
+          | Triplet | Personne saine | Personne atteinte |
+          |:-:|:-:|:-:|
+          | 776 | CUG → Leu | CUG → Leu |
+          | 777 | GGC → Gly | GGC → Gly |
+          | **778** | **CGG → Arg** | **CUG → Leu** |
+          | 779 | UGG → Trp | UGG → Trp |
+          | 780 | CUG → Leu | CUG → Leu |
+
+          **Lire le tableau, avec CGG :** la 1ʳᵉ lettre, C, choisit la ligne ; la 2ᵉ, G, choisit la colonne ; la 3ᵉ, G, est à droite. On tombe sur **Arg**.
+
+          **Le piège :** prendre le complémentaire (GAC pour CTG). On fait cela seulement quand le sujet donne le brin **transcrit**.
+
+          **L'oubli fréquent :** écrire l'ARNm. C'est l'étape qui montre ta méthode.
+      - id: "3"
+        points: 1
+        revoir: pilote/expression-genetique
+        stem: |-
+          **3. A partir** de ce qui précède, **expliquez** l'origine génétique de la maladie de Wilson. **(1 pt)**
+        corrige_officiel: |-
+          **Explication de l'origine de la maladie de Wilson :** **1 pt**
+
+          Une mutation par substitution du nucléotide G par T au niveau du triplet 778 du brin non-transcrit du gène codant la synthèse de ATP7B (ou substitution de C par A au niveau du brin transcrit) → substitution de l'Arg par Leu au niveau de la position 778 de la séquence des acides aminés de la protéine ATP7B → Protéine ATP7B non fonctionnelle incapable de fixer le cuivre → Accumulation du cuivre dans les tissus et excès de cuivre circulant → apparition de la maladie de Wilson
+        reasoning: |-
+          Raconte la chaîne, du **gène** jusqu'à la **maladie**. Une étape par flèche.
+
+          1. **Le gène :** au triplet 778, CGG devient CTG. La lettre du milieu, **G, est remplacée par T**. C'est une mutation par **substitution**.
+          2. **La protéine :** l'acide aminé 778 change. **Arg** devient **Leu**.
+          3. **Sa forme :** la protéine ATP7B ne peut plus fixer le cuivre. Elle n'est pas fonctionnelle.
+          4. **La cellule :** le cuivre n'est plus éliminé dans la bile. Il s'accumule dans les tissus, et il y en a trop dans le sang.
+          5. **La personne :** la maladie de Wilson apparaît.
+
+          **Le piège :** écrire « C remplacé par A » sans dire de quel brin tu parles. C'est vrai sur le brin **transcrit** (GCC → GAC). Sur le brin **non transcrit**, celui du document, c'est G → T. Nomme toujours le brin.
+
+          **L'oubli fréquent :** le numéro du triplet, **778**.
+
   # 2020 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2020-rattrapage-filiere-svt.md. Restitution : `examen_seul`.
   - id: bk-2020-r-x0
     title: "Restitution des connaissances"

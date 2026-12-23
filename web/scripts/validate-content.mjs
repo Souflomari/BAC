@@ -282,6 +282,11 @@ const LEGACY_STEP_SLUGS = new Set([
 
 // ── Summit-conversion campaign constants ────────────────────────────────
 const SOURCING_STATUSES = new Set(["sourced", "unsourced", "not-applicable"]);
+/** Les clés d'une banque que `web/src/lib/content.ts` lit (et `sourcing`, qui reste côté auteur). */
+const CLES_BANQUE = {
+  entree: new Set(["id", "title", "source", "bareme_total", "duration_min", "sourcing", "intro", "note_maison", "examen_seul", "questions"]),
+  question: new Set(["id", "part", "part_officiel", "stem", "reasoning", "steps", "corrige_officiel", "points", "revoir"]),
+};
 const SOURCE_YEAR_RE = /(19|20)\d{2}/;
 const SOURCE_SESSION_RE = /normale|rattrapage/;
 // Retired summit-template headings — plain case-sensitive substrings.
@@ -822,9 +827,24 @@ for (const dir of dirs) {
           }
         }
 
+        // Une clé que `web/src/lib/content.ts` ne lit pas disparaît sans un mot : le 23 décembre, une `note_maison`
+        // écrite sous une question (au lieu de l'entrée) n'arrivait jamais à l'élève. On refuse donc toute clé inconnue.
+        for (const k of Object.keys(e ?? {})) {
+          if (!CLES_BANQUE.entree.has(k)) {
+            console.error(`  ✗ ${dir}/bank.yaml: ${eId} clé « ${k} » que l'application ne lit pas`);
+            dirFail++;
+          }
+        }
         const questions = Array.isArray(e?.questions) ? e.questions : [];
         for (const q of questions) {
           const qid = typeof q?.id === "string" ? q.id : "?";
+          for (const k of Object.keys(q ?? {})) {
+            if (!CLES_BANQUE.question.has(k)) {
+              const ou = CLES_BANQUE.entree.has(k) ? " à cet endroit (elle se met sur l'entrée)" : "";
+              console.error(`  ✗ ${dir}/bank.yaml: ${eId}.${qid} clé « ${k} » que l'application ne lit pas${ou}`);
+              dirFail++;
+            }
+          }
           katexField("bank.yaml", `${eId}.${qid}.stem`, q?.stem);
           katexField("bank.yaml", `${eId}.${qid}.reasoning`, q?.reasoning);
           katexField("bank.yaml", `${eId}.${qid}.corrige_officiel`, q?.corrige_officiel);
