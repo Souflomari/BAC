@@ -162,7 +162,7 @@ const STEPS=[
     ['CH₃COOH(aq) = CH₃COO⁻(aq) + H⁺(aq)',false,'Tu as pris la demi-équation du couple pour l’équation de la réaction. Un proton ne reste pas seul : il faut la base qui le capte.','Où va le proton qui part de l’acide ?'],
     ['CH₃COOH(aq) + HO⁻(aq) = CH₃COO⁻(aq) + H₂O(l)',false,'C’est la réaction avec la soude, pas avec l’eau. Ici, la base qui capte le proton est H₂O.','Y a-t-il des ions HO⁻ au départ dans la solution d’acide ?']])}},
 {cle:'couples-eq',beat:2,scene:'solution',set:GROS({acide:'ethan',tr:1}),sujet:'les deux couples de la réaction',
-  text:['Les deux couples de cette réaction sont…'],
+  text:['CH₃COOH + H₂O ⇄ CH₃COO⁻ + H₃O⁺. Les deux couples de cette réaction sont…'],
   verifie:{...VF([
     ['CH₃COOH/CH₃COO⁻ et H₃O⁺/H₂O',true,'Oui : chaque couple a un acide et sa base, qui diffèrent d’un H⁺.'],
     ['CH₃COOH/H₂O et CH₃COO⁻/H₃O⁺',false,'Tu as mis les deux réactifs ensemble, puis les deux produits. Un couple, c’est un acide et l’espèce qu’il devient.','Un couple relie-t-il deux espèces qui se transforment l’une en l’autre ?'],
@@ -186,7 +186,7 @@ const STEPS=[
     ['impossible sans la quantité d’eau',false,'Tu as cherché le réactif limitant du côté de l’eau. L’eau est le solvant, en excès : seul AH peut limiter.','Laquelle des deux espèces ne risque pas de manquer ?'],
     [`${fr(SAV_N.fauxMl,1)} mol`,false,`Tu as laissé V en mL. ${Vml} mL = ${Vl} L, donc C V = ${n0} mol.`,'Dans C V, en quelle unité faut-il exprimer V ?']])}},
 {cle:'si-totale',beat:3,scene:'barres',set:BA({xm:1,xf:0,tau:0,pH:PH_HCL}),sujet:'le pH d’une réaction totale',
-  text:['Si la réaction était totale, [H₃O⁺]_f vaudrait C.','Le pH serait alors…'],
+  text:[`Si la réaction était totale, [H₃O⁺]_f vaudrait C = ${Cv} mol·L⁻¹.`,'Le pH serait alors…'],
   verifie:{...VF([
     [`${phC}`,true,`Oui : 10<sup>−pH</sup> = ${Cv} mol·L⁻¹ donne pH = ${phC}, exactement l’acide chlorhydrique.`],
     [`−${phC}`,false,`Tu as recopié le signe de l’exposant. Si [H₃O⁺] = 10<sup>−pH</sup> = ${Cv}, alors pH = ${phC}, pas −${phC}.`,`[H₃O⁺] = 10^(−pH) : quel pH donne ${Cv} ?`],
@@ -220,7 +220,7 @@ const STEPS=[
   deriv:[{tex:tx`\tau=\dfrac{x_\mathrm{f}}{x_\mathrm{max}}=\dfrac{[\mathrm{H_3O^+}]_\mathrm{f}\,V}{C\,V}`,alt:'τ = x_f / x_max = [H₃O⁺]_f V / (C V)',r:'le tableau : x_f = [H₃O⁺]_f V et x_max = C V'},
     {tex:tx`\tau=\dfrac{10^{-\mathrm{pH}}}{C}`,alt:'τ = 10^(−pH) / C',r:'V se simplifie'}],
   pari:{label:`Un acide, C = ${sciH(TF2.C,1)} mol·L⁻¹ et pH = ${fr(TF2.pH,1)} : τ = ?`,reveal:[{p:{xf:1,tau:1},d:800}],...VF([
-    [`τ = ${fr(TF2.tau,2)}`,true,`Oui : 10<sup>−${fr(TF2.pH,1)}</sup> / ${sciH(TF2.C,1)} = ${fr(TF2.tau,2)} : ${fr(TF2.tau*100,0)} % de l’acide a réagi.`],
+    [`τ = ${fr(TF2.tau,2)}`,true,`Oui : 10<sup>−${fr(TF2.pH,1)}</sup> / (${sciH(TF2.C,1)}) = ${fr(TF2.tau,2)} : ${fr(TF2.tau*100,0)} % de l’acide a réagi.`],
     [`τ = ${sciH(TF2.fauxSansC,1)}`,false,'Tu as oublié de diviser par C. τ = 10<sup>−pH</sup> / C, pas 10<sup>−pH</sup> seul.','Le rapport est-il 10^(−pH) seul, ou divisé par une autre grandeur ?'],
     ['on ne peut pas : le volume V manque',false,'Tu as cru qu’il faut V. Il se simplifie : seuls le pH et C comptent.','V figure-t-il encore dans la formule simplifiée ?']])}},
 {cle:'curseur-ph',beat:3,scene:'barres',ctl:'ph',needLabel:'Bouge les deux curseurs d’abord',set:BA({xm:1,xf:1,tau:1,cur:1,sub:'les deux curseurs, C et pH'}),
@@ -317,7 +317,7 @@ const STEPS=[
 {cle:'rappel',beat:5,scene:'barres',set:BA({xm:1,xf:0,tau:0,pH:RP.pH}),sujet:'τ = 10^(−pH) / C',
   text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',`Un acide : C = ${Cv} mol·L⁻¹ et pH = ${rapPh}. Que vaut τ ?`],
   verifie:{...VF([
-    [`${rapT}`,true,`Oui : τ = 10<sup>−${rapPh}</sup> / ${Cv} = ${rapT}.`],
+    [`${rapT}`,true,`Oui : τ = 10<sup>−${rapPh}</sup> / (${Cv}) = ${rapT}.`],
     [`${sciH(RP.fauxSansC,1)}`,false,'Tu as oublié de diviser par C. τ = 10<sup>−pH</sup> / C.','Le rapport est-il 10^(−pH) seul, ou divisé par C ?'],
     [`${fr(RP.fauxInv,0)}`,false,'Tu as inversé le rapport. τ ≤ 1 : 10<sup>−pH</sup> est au numérateur.','Un taux peut-il dépasser 1 ?']]),
     reveal:[{p:{xf:1,tau:1,pH:RP.pH},d:800}]}},
@@ -361,7 +361,7 @@ const STEPS=[
 {cle:'dilution-calc',beat:6,scene:'solution',set:BE({dil:10,ph:1}),sujet:'τ après dilution',
   text:[`Après dilution, C = ${CdilS} mol·L⁻¹ et le pH vaut ${phD}.`,'τ = ?'],
   verifie:{...VF([
-    [`${tauD}`,true,`Oui : τ = 10<sup>−${phD}</sup> / ${CdilS} = ${tauD}, soit ${pcD} %.`],
+    [`${tauD}`,true,`Oui : τ = 10<sup>−${phD}</sup> / (${CdilS}) = ${tauD}, soit ${pcD} %.`],
     [`${tauDfx}`,false,`Tu as gardé la concentration d’avant la dilution. C a été divisée par 10 : C = ${CdilS} mol·L⁻¹.`,'Quelle est la concentration après dilution ?'],
     [`${tauS}`,false,'Tu as repris τ d’avant. Recalcule avec le nouveau pH et la nouvelle concentration.','Le pH et C ont-ils changé ?']])}},
 {cle:'dilution-pourquoi',beat:6,scene:'solution',set:ZO({tic:80,graph:1,leg:3,lisse:1,vol:10,sub:'dix fois plus de place, les mêmes 100 molécules'}),sujet:'pourquoi τ augmente quand on dilue',
@@ -419,10 +419,10 @@ const STEPS=[
     ['C_A V',false,'Tu as laissé l’acide inchangé. Ce qui a réagi est retiré : C_A V − x_f.','L’acide a-t-il perdu quelque chose entre l’état initial et l’état final ?']]),
     reveal:[{p:{cache:-1,cache2:-1,fx:8},d:700}]}},
 {cle:'bac-2b',beat:8,scene:'avancement',set:AV({lit:0,cases:12,cache:-1,fx:8,tete:'ethan',conc:'CA',sub:'sujet 2023 : CH₃COOH + H₂O ⇄ CH₃COO⁻ + H₃O⁺'}),sujet:'α = 1 − τ, sujet 2023',
-  text:['On reprend α avec les quantités de la ligne finale du tableau.'],
+  text:[`On reprend α avec les quantités de la ligne finale du tableau. Données : pH = ${pH23} et C_A = ${CAS} mol·L⁻¹.`],
   deriv:[{tex:tx`\alpha=\dfrac{C_A V-x_\mathrm{f}}{(C_A V-x_\mathrm{f})+x_\mathrm{f}}`,alt:'α = (C_A V − x_f) / ((C_A V − x_f) + x_f)',r:'même volume partout : les concentrations deviennent des quantités'}],
   pari:{label:'Simplifie, puis calcule α',...VF([
-    [`${alpha23}`,true,`Oui : α = 1 − x_f / (C_A V) = 1 − τ, avec τ = 10<sup>−${pH23}</sup> / ${CAS} ≈ ${tauS23}, donc α ≈ ${alpha23}.`],
+    [`${alpha23}`,true,`Oui : α = 1 − x_f / (C_A V) = 1 − τ, avec τ = 10<sup>−${pH23}</sup> / (${CAS}) ≈ ${tauS23}, donc α ≈ ${alpha23}.`],
     [`${tauFx23}`,false,'Tu as confondu α et τ. α compte l’acide restant, τ l’acide qui a réagi : α = 1 − τ.','α compte-t-il l’acide qui reste, ou l’acide qui a réagi ?'],
     [`${sansC23}`,false,'Tu as oublié C_A dans τ. τ = 10<sup>−pH</sup> / C_A, pas 10<sup>−pH</sup> seul.','Par quoi divise-t-on 10^(−pH) pour obtenir τ ?']]),
     apres:{tex:[[tx`\alpha=1-\tau`,'α = 1 − τ']],html:'<p class="small">La question 1.3 de ce sujet (le pK_A) et les questions 1.3 et 1.4 du sujet 2022 sont la suite du chapitre : elles viennent après.</p>'}}},

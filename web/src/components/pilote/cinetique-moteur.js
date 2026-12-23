@@ -92,7 +92,7 @@ return monterLecon(root, (ctx) => {
     [/V_E/g, "<i>V</i><sub>E</sub>"], [/V_0/g, "<i>V</i><sub>0</sub>"], [/n_0/g, "<i>n</i><sub>0</sub>"], [/t_1(?![\d/])/g, "<i>t</i><sub>1</sub>"],
     [/G_0/g, "<i>G</i><sub>0</sub>"], [/G_f/g, "<i>G</i><sub>f</sub>"], [/σ_0/g, "σ<sub>0</sub>"], [/σ_f/g, "σ<sub>f</sub>"],
   ];
-  const SOLO = /(^|[^\p{L}\p{N}_<>\/&;])(x|v|V|t|n|G)(?![\p{L}\p{N}_’'<])/gu;
+  const SOLO = /(^|[^\p{L}\p{N}_<>\/&;])(x|v|V|t|n|G)(?![\p{L}\p{N}_’'<]|-\p{L})/gu;
   const conv = (p) => SUBS.reduce((s, [re, r]) => s.replace(re, r), p).replace(SOLO, (m, pre, l) => `${pre}<i>${l}</i>`);
   const ix = (s) => (typeof s !== "string" ? s : s
     .replace(/10\^\(([^)]+)\)/g, (m, a) => `10<sup>${a}</sup>`)
@@ -231,14 +231,14 @@ return monterLecon(root, (ctx) => {
       verifie: {
         label: ix("Pour voir l’effet de la température seule, compare…"),
         ...VF([
-          ["B et C", true, `Oui : B et C ont la même concentration, 2C ; seule la température change, de ${degF} °C à ${degC} °C.`],
+          ["B et C", true, `Oui : B et C ont la même concentration, le double de celle de A ; seule la température change, de ${degF} °C à ${degC} °C.`],
           ["A et C", false, "A et C diffèrent par la température et par la concentration : tu ne sais pas lequel des deux agit. Il faut ne changer qu’un facteur.", "Dans A et C, combien de grandeurs changent ?"],
           ["A et B", false, "A et B ont la même température : c’est la concentration qui change, pas la température.", "Quelle grandeur reste la même entre A et B ?"],
         ]),
         apres: { html: `<p>De A à B, plus concentré : ${dA} s → ${dB} s. De B à C, plus chaud : ${dB} s → ${dC} s.</p><p><b>Plus chaud ou plus concentré : la transformation va plus vite.</b> C’est un [[facteur|facteur cinétique]].</p>` },
       } },
     { cle: "exces-pari", beat: 3, scene: "solution", set: SO({ jeu: "quatre", d: 1 }),
-      text: [`Le bécher D paraît : ${degF} °C, [H₂O₂]₀ = C, mais deux fois plus d’ions I⁻. Sa durée est masquée.`, "I⁻ est déjà en large excès dans A."],
+      text: [`Le bécher D paraît : ${degF} °C et autant de H₂O₂ que dans A, mais deux fois plus d’ions I⁻. Sa durée est masquée.`, "Dans A, I⁻ est déjà en large excès."],
       pari: {
         label: "Le premier bleu paraît dans D…",
         reveal: [{ p: { d: 2 }, d: 900 }],
@@ -298,7 +298,7 @@ return monterLecon(root, (ctx) => {
         label: ix("On saura mesurer n(I₂) dans le mélange. Alors…"),
         reveal: [{ p: { cache: 0, lig: 3, rv: 1, det: 2 }, d: 800 }],
         ...VF([
-          ["x = 1·n(I₂)", true, "Oui : le coefficient de I₂ est 1, donc chaque unité d’avancement forme une mole de I₂."],
+          ["x = n(I₂)", true, "Oui : le coefficient de I₂ est 1, donc chaque unité d’avancement forme une mole de I₂."],
           ["x = n(I₂)/2", false, "Tu as mis un coefficient 2 devant I₂. Le coefficient de I₂ est 1 : n(I₂) = x.", "Quel est le coefficient de I₂ dans l’équation ?"],
           ["x = 2·n(I₂)", false, "Tu as repris le coefficient 2 de I⁻. Celui de I₂ est 1 : n(I₂) = x.", "Quel est le coefficient de I₂ dans l’équation ?"],
         ]),

@@ -88,13 +88,15 @@ export function monterPilote(root) {
     /* ---------- Mise en forme typographique du panneau (sans lookbehind) ---------- */
     const IX = {
       "Q_r,éq": "<i>Q</i><sub>r,éq</sub>", "Q_r,i": "<i>Q</i><sub>r,i</sub>", "Q_r": "<i>Q</i><sub>r</sub>",
-      "pK_A": "p<i>K</i><sub>A</sub>", "K_A": "<i>K</i><sub>A</sub>",
+      "pK_A1": "p<i>K</i><sub>A1</sub>", "pK_A2": "p<i>K</i><sub>A2</sub>", "pK_A": "p<i>K</i><sub>A</sub>",
+      "K_A1": "<i>K</i><sub>A1</sub>", "K_A2": "<i>K</i><sub>A2</sub>", "K_A": "<i>K</i><sub>A</sub>",
       "K": "<i>K</i>", "C": "<i>C</i>", "V": "<i>V</i>", "n": "<i>n</i>",
     };
-    const IXRE = /\[[^\[\]]+\]_éq|\[[^\[\]]+\]_i|pK_A|K_A|Q_r,éq|Q_r,i|Q_r|(^|[^\p{L}\p{N}_°])(K|C|V|n)(?![\p{L}\p{N}_’'])/gu;
+    const IXRE = /\[[^\[\]]+\]_éq|\[[^\[\]]+\]_i|pK_A1|pK_A2|pK_A|K_A1|K_A2|K_A|Q_r,éq|Q_r,i|Q_r|(^|[^\p{L}\p{N}_°])(K|C|V|n)(?![\p{L}\p{N}_’'])/gu;
     const ixSub = (m, pre, lettre) => (lettre ? pre + IX[lettre] : IX[m] || (/_éq$/.test(m) ? m.slice(0, -3) + "<sub>éq</sub>" : /_i$/.test(m) ? m.slice(0, -2) + "<sub>i</sub>" : m));
     const ix = (s) => typeof s !== "string" ? s : s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<\/?[a-zA-Z][^>]*>|\[\[[^\]]*\]\])/).map((p, i) => {
       if (i % 2 === 0) return p.replace(IXRE, ixSub);
+      if (/^<sup>.*_/.test(p)) return `<sup>${p.slice(5, -6).replace(IXRE, ixSub)}</sup>`;   // « pK_A » dans un exposant
       const f = /^\[\[([^\]|]+)\|([^\]]+)\]\]$/.exec(p);
       return f ? `[[${f[1]}|${ix(f[2])}]]` : p;
     }).join("");
@@ -151,7 +153,7 @@ export function monterPilote(root) {
         verifie: {
           ...VF([
             [kS, true, `Oui : K = K_A1 / K_A2 = ${kPk} ≈ ${kS}.`],
-            [qAff(1 / K), false, "K renversé : l’acide qui réagit est CH₃COOH, donc son K_A se place au numérateur, et K = 10<sup>pK_A2 − pK_A1</sup>.", "Quel est l’acide qui cède son proton, à gauche de l’équation ?"],
+            [qAff(1 / K), false, "K renversé : l’acide qui réagit est CH₃COOH, donc son K_A se place au numérateur, et K = 10<sup>pK_A2 − pK_A1</sup>.", "Quel est l’acide qui cède son proton, avant la double flèche ?"],
             [fr(PKA.ethan - PKA.benzo, 2), false, "L’écart des pK_A pris pour K : cet écart vaut log K en valeur absolue, pas K.", "L’écart des pK_A donne-t-il K, ou le logarithme de K ?"],
           ]),
           apres: saut("sav-test", "melange-pari", "Je le sais : passer à l’énigme", "La suite rappelle l’essentiel. Pour revoir K entre deux couples : <a href=\"/pilote/acides-bases\">leçon sur les acides et les bases</a>."),
@@ -162,8 +164,8 @@ export function monterPilote(root) {
         text: [`Pour cette réaction, K = ${kS}.`, "Q_r se calcule pour n’importe quel état du mélange, avec les concentrations de cet instant. Quelle est son expression ?"],
         verifie: {
           ...VF([
-            ["[CH₃COO⁻][C₆H₅COOH] / ([CH₃COOH][C₆H₅COO⁻])", true, "Oui : les deux espèces écrites à droite de l’équation au numérateur, les deux de gauche au dénominateur."],
-            ["[CH₃COOH][C₆H₅COO⁻] / ([CH₃COO⁻][C₆H₅COOH])", false, "Quotient renversé : Q_r s’écrit avec les produits (à droite de l’équation) au numérateur et les réactifs au dénominateur.", "Dans Q_r, les produits sont-ils au numérateur ou au dénominateur ?"],
+            ["[CH₃COO⁻][C₆H₅COOH] / ([CH₃COOH][C₆H₅COO⁻])", true, "Oui : les deux espèces écrites après la double flèche au numérateur, les deux d’avant au dénominateur."],
+            ["[CH₃COOH][C₆H₅COO⁻] / ([CH₃COO⁻][C₆H₅COOH])", false, "Quotient renversé : Q_r s’écrit avec les produits (après la double flèche) au numérateur et les réactifs au dénominateur.", "Dans Q_r, les produits sont-ils au numérateur ou au dénominateur ?"],
             ["[CH₃COO⁻][C₆H₅COO⁻] / ([CH₃COOH][C₆H₅COOH])", false, "Les bases au numérateur, les acides au dénominateur : le rapport de prédominance d’un couple étendu aux deux. Q_r met les produits en haut, quels qu’ils soient.", "Quelles espèces sont les produits de la réaction : les bases, ou CH₃COO⁻ et C₆H₅COOH ?"],
           ]),
           apres: {
@@ -181,10 +183,10 @@ export function monterPilote(root) {
         pari: {
           apresScene: true,
           reveal: [{ p: { x: 1, note: 1 }, d: 1500 }],
-          apres: { html: "<p>De l’acide éthanoïque s’est formé : la réaction a avancé de droite à gauche, dans le <b>sens inverse (2)</b>. De gauche à droite, c’est le <b>sens direct (1)</b>.</p>" },
+          apres: { html: "<p>De l’acide éthanoïque s’est formé : la réaction a avancé des produits vers les réactifs, dans le <b>sens inverse (2)</b>. Des réactifs vers les produits, c’est le <b>sens direct (1)</b>.</p>" },
           label: "Dans le bécher…",
           ...BET([
-            ["de l’acide benzoïque se forme.", "C’est le sens de l’écriture, de gauche à droite. Les barres vont trancher."],
+            ["de l’acide benzoïque se forme.", "C’est le sens dans lequel l’équation s’écrit. Les barres vont trancher."],
             ["rien ne change.", "Autant de chaque espèce : est-ce forcément l’équilibre ? Regarde les barres."],
             ["de l’acide éthanoïque se forme.", "Les barres vont le dire. Retiens pourquoi tu l’as choisi : on vérifiera ta raison plus loin.", 1],
           ]),
@@ -557,7 +559,7 @@ export function monterPilote(root) {
           },
           ...VF([
             ["le sens direct (1)", true, `Oui : Q_r,i ≈ ${q17} est sous K = ${k17}, donc Q_r monte vers K.`],
-            ["le sens inverse (2)", false, `${q17} est au-dessus de 1, mais le seuil est K.`, `Place ${q17} et ${k17} sur l’axe : lequel est le plus grand ?`],
+            ["le sens inverse (2)", false, `${q17} est au-dessus de 1, mais le seuil est K.`, `Compare ${q17} et ${k17} : lequel est le plus grand ? Q_r va vers K.`],
             ["aucun des deux", false, "Deux concentrations égales ne font pas un équilibre : compare Q_r,i à K.", "À quelle condition le système est-il déjà à l’équilibre ?"],
           ]),
         },
