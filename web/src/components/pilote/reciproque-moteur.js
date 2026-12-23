@@ -15,6 +15,7 @@
  * calculée n'est tapée à la main : elle sort d'un calcul de reciproque-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./reciproque-autrement";
 import * as T from "./reciproque-outils";
 import { scenesA } from "./reciproque-scenes-a";
 import { scenesB } from "./reciproque-scenes-b";
@@ -792,7 +793,7 @@ export function monterPilote(root) {
     root.addEventListener("click", surSaut);
 
     return {
-      BEATS, STEPS, CTL, mots, profileHTML,
+      BEATS, STEPS, CTL, mots, profileHTML, autrement: AUTREMENT,
       reset() { resetS(); },
       plain: (s) => s.replace(/\+∞/g, " plus l’infini").replace(/−∞/g, " moins l’infini").replace(/≤/g, " inférieur ou égal à ").replace(/≥/g, " supérieur ou égal à ").replace(/≠/g, " différent de ").replace(/⟹/g, " donc ").replace(/⁻¹/g, " moins un "),
       demonter() { boucle++; clearTimeout(minuteurV); clearTimeout(minuteurP); root.removeEventListener("click", surSaut); },
