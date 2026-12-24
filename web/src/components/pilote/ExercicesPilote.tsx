@@ -489,7 +489,7 @@ export function ExercicesPilote({
                 <li key={x.id} className={`b-${b}`}>
                   <span className="exos-bilan-n">{i + 1}</span>
                   <span>
-                    {x.titre} <span className="exos-niveau">· {NIVEAUX[x.niveau as 1 | 2 | 3]}</span>
+                    {typo(x.titre)} <span className="exos-niveau">· {NIVEAUX[x.niveau as 1 | 2 | 3]}</span>
                   </span>
                   <span className="exos-bilan-r">{LIBELLE_BILAN[b]}</span>
                 </li>
@@ -515,7 +515,7 @@ export function ExercicesPilote({
                 ))}
               </ul>
               <p className="exos-petit">
-                Tes réponses sont gardées sur cet appareil, dans <Link href="/ou-j-en-suis">Où j’en suis</Link>.
+                Tes réponses sont gardées sur cet appareil, dans <Link href="/ou-j-en-suis">Où&nbsp;j’en&nbsp;suis</Link>.
               </p>
             </>
           )}
