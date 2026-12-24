@@ -72,6 +72,7 @@ export const DENOMBREMENT: CatalogueLecon = {
         "choix qui se suivent ajoutés": "den.choix-ajoutes",
         "base et exposant échangés": "inattention",
         "ordre compté à tort": "den.ordre-mal-retire",
+        "division par p au lieu de p!": "den.ordre-mal-retire",
       },
     },
     "combinaison": {
@@ -84,13 +85,15 @@ export const DENOMBREMENT: CatalogueLecon = {
       },
     },
     "deux-couleurs": {
-      capacites: ["maths-sexp 2.5.1", "maths-sm 2.3.1", "maths-sexp 2.5.2", "maths-sm 2.3.2"], niveau: 2, optionsQcm: 3,
+      capacites: ["maths-sexp 2.5.1", "maths-sm 2.3.1", "maths-sexp 2.5.2", "maths-sm 2.3.2"], niveau: 2, optionsQcm: 4,
       erreurs: {
+        "un seul tirage au lieu de plusieurs": "aucune",
         "haut et bas comptés différemment": "den.haut-bas-differents",
         "cas séparés multipliés ou oubliés": "den.cas-separes",
         "couleurs prises pour des cas égaux": "den.couleurs-egales",
         "avec et sans remise confondus": "den.remise-confondue",
         "contraire mal pris": "den.contraire-mal-pris",
+        "choix qui se suivent ajoutés": "den.choix-ajoutes",
         "places oubliées": "den.places-oubliees",
       },
     },
@@ -98,8 +101,8 @@ export const DENOMBREMENT: CatalogueLecon = {
       capacites: ["maths-sexp 2.5.1", "maths-sm 2.3.1", "maths-sexp 2.5.2", "maths-sm 2.3.2"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "contraire mal pris": "den.contraire-mal-pris",
-        "avec et sans remise confondus": "den.remise-confondue",
         "places oubliées": "den.places-oubliees",
+        "avec et sans remise confondus": "den.remise-confondue",
       },
     },
     "couleur-et-nombre": {
@@ -110,6 +113,7 @@ export const DENOMBREMENT: CatalogueLecon = {
         "intersection mal lue": "den.communs-mal-comptes",
         "couleurs prises pour des cas égaux": "den.couleurs-egales",
         "tirages communs comptés deux fois": "den.communs-mal-comptes",
+        "choix qui se suivent ajoutés": "den.choix-ajoutes",
       },
     },
     "type-bac": {
@@ -121,6 +125,7 @@ export const DENOMBREMENT: CatalogueLecon = {
         "cas séparés multipliés ou oubliés": "den.cas-separes",
         "haut et bas comptés différemment": "den.haut-bas-differents",
         "même tirage compté plusieurs fois": "den.compte-double",
+        "choix qui se suivent ajoutés": "den.choix-ajoutes",
         "contraire mal pris": "den.contraire-mal-pris",
       },
     },

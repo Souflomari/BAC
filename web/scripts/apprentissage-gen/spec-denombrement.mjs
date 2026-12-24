@@ -9,7 +9,7 @@ const AJ = B("choix-ajoutes"), RE = B("remise-confondue"), OR = B("ordre-mal-ret
 const L = {
   "choix qui se suivent ajoutés": AJ, "avec et sans remise confondus": RE, "ordre compté à tort": OR, "ordre oublié": OR, "division par p au lieu de p!": OR, "base et exposant échangés": "i",
   "zéro façon de ne rien prendre": "-", "p et n échangés ou décalés": "i", "haut et bas comptés différemment": QU, "cas séparés multipliés ou oubliés": SE, "couleurs prises pour des cas égaux": EG,
-  "contraire mal pris": CO, "places oubliées": PL, "tirages communs comptés deux fois": IN, "intersection mal lue": IN, "même tirage compté plusieurs fois": DO, "cas impossible gardé": "-",
+  "contraire mal pris": CO, "places oubliées": PL, "tirages communs comptés deux fois": IN, "intersection mal lue": IN, "même tirage compté plusieurs fois": DO, "cas impossible gardé": "-", "un seul tirage au lieu de plusieurs": "-",
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/denombrement.js");
 export default {

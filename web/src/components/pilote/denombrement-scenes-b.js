@@ -167,12 +167,12 @@ export function scenesB(ctx, O) {
     p: { n: 0 },
     build(g) {
       fx(g, 70, 92, "Devant un tirage, quatre questions", "s-ink dn-f", "start", 38);
-      const I = [["Remet-on la boule ?", "oui : toutes les cases ; non : sans la diagonale"], ["L’ordre compte-t-il ?", "non : on divise par le nombre d’ordres"],
-        ["Puis, ou, à la fois, au moins ?", "on multiplie, on ajoute, les communs, le contraire"], ["Le haut est-il compté comme le bas ?", "avec ordre des deux côtés, ou sans ordre"]];
+      const I = [["Remet-on la boule ?", "oui : toutes les cases ; non : sans la diagonale"], ["L’ordre compte-t-il ?", "non, et sans remise : on divise par le nombre d’ordres"],
+        ["Puis, ou, à la fois, au moins ?", "on multiplie ; on ajoute, moins les communs ; les communs ; on passe par le contraire"], ["Le haut est-il compté comme le bas ?", "avec ordre des deux côtés, ou sans ordre"]];
       this.it = I.map(([a, b], i) => {
-        const G = E("g", {}, g), y = 178 + i * 122;
+        const G = E("g", {}, g), y = 172 + i * 112 + (i > 2 ? 36 : 0);
         fx(G, 70, y, String(i + 1), "s-a dn-f", "start", 40); fx(G, 124, y, a, "s-ink dn-f", "start", 36);
-        const [b1, b2] = b.length > 52 ? [b.slice(0, b.lastIndexOf(" ", 46)), b.slice(b.lastIndexOf(" ", 46) + 1)] : [b, ""];
+        const [b1, b2] = b.length > 58 ? [b.slice(0, b.lastIndexOf(" ", 46)), b.slice(b.lastIndexOf(" ", 46) + 1)] : [b, ""];
         fx(G, 124, y + 42, b1, "s-dim dn-p", "start", 31); if (b2) fx(G, 124, y + 78, b2, "s-dim dn-p", "start", 31);
         return G;
       });

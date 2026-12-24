@@ -68,7 +68,7 @@ const STEPS = [
 /* ===== 0. ce qu'il faut savoir ===== */
 { cle: "savoir", beat: 0, scene: "urne", sujet: "une probabilité simple", set: { ...U0, u: "cinq", ti: "B : blanche, R : rouge" },
   text: ["Une urne contient trois boules blanches et deux rouges, [[indiscernables]] au toucher.", "On en tire une au hasard.", { t: "Quelle est la probabilité de tirer une rouge ?", fort: true }],
-  pari: { reveal: [{ p: { s: [3, 4], so: 1 }, d: 500 }], apres: { tex: [["p(A)=\\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}", "p(A) = nombre de cas favorables / nombre de cas possibles"]], html: "C’est vrai quand tous les cas ont la même chance : on dit qu’il y a [[equiprobabilite|équiprobabilité]]. Reste à savoir les compter." }, ...VF([
+  pari: { reveal: [{ p: { s: [3, 4], so: 1 }, d: 500 }], apres: { tex: [["p(A)=\\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}", "p(A) = nombre de cas favorables / nombre de cas possibles"]], html: "Ici, A est « tirer une rouge ». La formule est vraie quand tous les cas ont la même chance : on dit qu’il y a [[equiprobabilite|équiprobabilité]]. Reste à savoir les compter." }, ...VF([
     [F(2, 5), true, "Oui : cinq boules ont la même chance, et deux sont rouges."],
     [F(1, 2), false, "Il y a deux couleurs, mais pas autant de boules de chaque. Ce sont les boules qui ont la même chance.", "Combien de boules différentes peuvent sortir ?"],
     [F(2, 3), false, "Tu as comparé les rouges aux blanches. On compare les rouges à toutes les boules.", "Combien y a-t-il de cas possibles en tout ?"]]) } },
@@ -114,7 +114,7 @@ const STEPS = [
 /* ===== 2. de deux à trois ===== */
 { cle: "trois-fils", beat: 2, scene: "listes", sujet: "trois choix, sans remise", set: { ...L0, suites: 1, su: "Celles qui commencent par rouge, puis orange" },
   text: ["Trois fils encore, mais une couleur prise ne ressert plus.", `Il y avait ${V.sansDiag} débuts possibles.`, { t: "Combien de listes de trois fils ?", fort: true }],
-  pari: { reveal: [{ p: { fin: 1 }, d: 700 }], apres: { tex: [[`${At(5, 3)}=5\\times4\\times3=${V.listes}`, `A(5,3) = 5 × 4 × 3 = ${V.listes}`]], html: "On part de 5, et on écrit 3 facteurs qui descendent de 1 en 1. C’est un nombre d’[[arrangement|arrangements]]." }, ...VF([
+  pari: { reveal: [{ p: { fin: 1 }, d: 700 }], apres: { tex: [[`${At(5, 3)}=5\\times4\\times3=${V.listes}`, `A(5,3) = 5 × 4 × 3 = ${V.listes}`]], html: `On part de 5, et on écrit 3 facteurs qui descendent de 1 en 1. ${A(5, 3)} se lit « [[arrangement|arrangements]] de 3 parmi 5 ». Le 3 n’est pas une puissance.` }, ...VF([
     [ent(V.listes), true, "Oui : 5 × 4 × 3. Après deux fils posés, il reste trois couleurs."],
     ["23", false, `Tu as ajouté 3 à ${V.sansDiag}. Chacun des ${V.sansDiag} débuts a trois suites.`, "RO a trois suites. Et RV ?"],
     ["100", false, "Tu as laissé cinq choix pour le troisième fil. Deux couleurs sont déjà prises.", "Que peut-on mettre après RO ?"]]) } },
@@ -132,7 +132,7 @@ const STEPS = [
     [F(V.listes, 3), false, "Un pompon a trois fils, mais il occupe six listes.", "Combien de listes pour rouge, orange et vert ?"]]) } },
 { cle: "retour", beat: 2, scene: "urne", sujet: "les pompons d’Ibn Mun’im", set: { ...U0, res: 1, u: "bobines", ti: "Dix bobines de couleurs différentes", su: "Un pompon mêle trois couleurs" },
   text: ["Retour aux pompons d’Ibn Mun’im : dix couleurs, trois différentes par pompon.", "Tu avais parié.", { t: "Quel calcul donne la réponse ?", fort: true }],
-  pari: { reveal: [{ p: { l: [`${V.fils10} listes, 6 par pompon : ${V.pompons} pompons`], n: 1 }, d: 800 }], apres: { html: "30 ajoutait les choix. 720 comptait les ordres. Le livre d’Ibn Mun’im consacre un chapitre entier à ces comptes." }, ...VF([
+  pari: { reveal: [{ p: { l: [`${V.fils10} listes, 6 par pompon : ${V.pompons} pompons`], n: 1 }, d: 800 }], apres: { html: "30, c’est 10 × 3 : il fallait un facteur pour chaque choix. 720 comptait les ordres. Le livre d’Ibn Mun’im consacre un chapitre entier à ces comptes." }, ...VF([
     [M("\\dfrac{10\\times9\\times8}{6}", "(10 × 9 × 8)/6"), true, `Oui : ${V.fils10} listes, et chaque pompon en occupe six. Cela fait ${V.pompons}.`],
     [M("10\\times9\\times8", "10 × 9 × 8"), false, `${V.fils10} compte les listes. Le même pompon y revient six fois.`, "L’ordre des brins change-t-il le pompon ?"],
     [M("\\dfrac{10\\times9\\times8}{3}", "(10 × 9 × 8)/3"), false, "Diviser par 3, c’est oublier la moitié des ordres.", "De combien de façons range-t-on trois brins ?"]]) } },
@@ -196,15 +196,15 @@ const STEPS = [
     [M("1-\\dfrac{1}{10}", "1 − 1/10"), true, "Oui : une seule case n’a aucune rouge, B₁B₂. Il reste 9/10."],
     [M("1-\\dfrac{3}{10}", "1 − 3/10"), false, "3/10, c’est deux rouges. Le contraire d’« au moins une », c’est « aucune ».", "Quelle case n’a pas de R ?"],
     [M("1-\\dfrac{6}{10}", "1 − 6/10"), false, "6/10, c’est exactement une rouge. Ce n’est pas le contraire d’« au moins une ».", "Quelle case n’a pas de R ?"]]) } },
-{ cle: "inter", beat: 4, scene: "urne", tag: "Urne du bac 2018, session normale", sujet: "deux conditions à la fois", set: { ...U0, res: 2, u: "n18", ti: "Cinq rouges, quatre blanches", su: "Chaque boule porte un nombre : 1 ou 2" },
+{ cle: "inter", beat: 4, scene: "urne", tag: "Urne du bac 2018, session normale", sujet: "deux conditions à la fois", set: { ...U0, res: 3, u: "n18", ti: "Cinq rouges, quatre blanches", su: "Chaque boule porte un nombre : 1 ou 2" },
   text: [`On tire trois boules simultanément : ${V.t18} tirages.`, `${V.c18} donnent trois boules de même couleur. ${V.n18} donnent trois boules de même nombre.`, { t: "Combien donnent les deux à la fois ?", fort: true }],
-  pari: { reveal: [{ p: { s: [2, 3, 4, 6, 7, 8], so: 1 }, d: 900 }, { p: { l: [`même couleur : ${Ctxt(5, 3)} + ${Ctxt(4, 3)} = ${V.c18}`, `même nombre : ${Ctxt(3, 3)} + ${Ctxt(6, 3)} = ${V.n18}`], n: 2 }, d: 900 }], apres: { tex: [[`p(A\\cap B)=\\dfrac{${V.cn18}}{${V.t18}}=\\dfrac{${simp(V.cn18, V.t18)[0]}}{${simp(V.cn18, V.t18)[1]}}`, `p(A et B) = ${V.cn18}/${V.t18} = ${fs(V.cn18, V.t18)}`]], html: `A : même couleur. B : même nombre. « A et B à la fois » se note ${M("A\\cap B", "A inter B")} : on cherche les tirages <b>communs</b>.` }, ...VF([
+  pari: { reveal: [{ p: { s: [2, 3, 4, 6, 7, 8], so: 1 }, d: 900 }, { p: { l: ["3 rouges portant 2, ou 3 blanches portant 2", `même couleur : ${Ctxt(5, 3)} + ${Ctxt(4, 3)} = ${V.c18}`, `même nombre : ${Ctxt(3, 3)} + ${Ctxt(6, 3)} = ${V.n18}`], n: 3 }, d: 1200 }], apres: { tex: [[`p(A\\cap B)=\\dfrac{${V.cn18}}{${V.t18}}=\\dfrac{${simp(V.cn18, V.t18)[0]}}{${simp(V.cn18, V.t18)[1]}}`, `p(A et B) = ${V.cn18}/${V.t18} = ${fs(V.cn18, V.t18)}`]], html: `A : même couleur. B : même nombre. « A et B à la fois » se note ${M("A\\cap B", "A inter B")} : c’est l’<b>intersection</b>, les tirages communs.` }, ...VF([
     [ent(V.cn18), true, "Oui : les trois rouges portant 2, ou les trois blanches portant 2."],
     [ent(V.c18 + V.n18), false, `Tu as ajouté ${V.c18} et ${V.n18}. Il faut les tirages qui sont dans les deux listes.`, "Écris un tirage qui convient, avec ses couleurs et ses nombres."],
     ["1", false, "Tu as trouvé une seule couleur. L’autre donne aussi un tirage.", "Écris un tirage qui convient. L’autre couleur en donne-t-elle un ?"]]) } },
 { cle: "reunion", beat: 4, scene: "urne", tag: "Même urne, question ajoutée", sujet: "l’un ou l’autre, ou les deux", set: { ...U0, u: "n18", ti: "Cinq rouges, quatre blanches", su: "Chaque boule porte un nombre : 1 ou 2", l: [`même couleur : ${V.c18} tirages`, `même nombre : ${V.n18} tirages`, `les deux à la fois : ${V.cn18} tirages`], n: 3 },
   text: ["Le sujet ne pose pas cette question, mais le programme la prévoit.", "On accepte la même couleur, <b>ou</b> le même nombre, ou les deux.", { t: "Combien de tirages conviennent ?", fort: true }],
-  pari: { apres: { tex: [["p(A\\cup B)=p(A)+p(B)-p(A\\cap B)", "p(A ou B) = p(A) + p(B) − p(A et B)"]], html: `Ici, ${V.ou18}/${V.t18} = ${fs(V.ou18, V.t18)}. Sans tirage commun, on ajoute simplement : A et B sont [[incompatibles]].` }, ...VF([
+  pari: { apres: { tex: [["p(A\\cup B)=p(A)+p(B)-p(A\\cap B)", "p(A ou B) = p(A) + p(B) − p(A et B)"]], html: `« A ou B » se note ${M("A\\cup B", "A union B")} : c’est la <b>réunion</b>. Ici, sa probabilité est ${V.ou18}/${V.t18} = ${fs(V.ou18, V.t18)}. Deux événements sans tirage commun sont [[incompatibles]] : là, on ajoute simplement.` }, ...VF([
     [ent(V.ou18), true, `Oui : ${V.c18} + ${V.n18}, moins les ${V.cn18} tirages comptés deux fois.`],
     [ent(V.c18 + V.n18), false, `Les ${V.cn18} tirages communs sont dans les ${V.c18} et dans les ${V.n18}. Ils sont comptés deux fois.`, `Où se trouvent les ${V.cn18} tirages communs ?`],
     [ent(V.c18 + V.n18 - 2 * V.cn18), false, `Tu as retiré les ${V.cn18} tirages communs deux fois. Il faut les garder une fois.`, "Un tirage commun convient-il ?"]]) } },
@@ -237,9 +237,9 @@ const STEPS = [
     [M(`\\text{Card }A=${Ct(3, 3)}`, "Card A = C(3,3)"), true, "Oui : les trois vertes, et c’est la seule façon. Card A = 1."],
     [M(`\\text{Card }A=${Ct(3, 1)}`, "Card A = C(3,1)"), false, "C’est choisir <b>une</b> verte. Il en faut trois.", "Combien de vertes faut-il prendre, parmi combien ?"],
     [M(`\\text{Card }A=${At(3, 3)}`, "Card A = A(3,3)"), false, `Cela fait 6 : tu comptes les ordres en haut, alors que ${V.pompons} est compté sans ordre.`, `Comment a-t-on compté ${V.pompons} ?`]]) } },
-{ cle: "bac-b", beat: 5, scene: "urne", tag: TAG19, sujet: "trois boules de même couleur", set: { ...U0, u: "n19", ti: "L’urne du sujet", su: "V : verte, R : rouge, N : noire" },
+{ cle: "bac-b", beat: 5, scene: "urne", tag: TAG19, sujet: "trois boules de même couleur", set: { ...U0, res: 1, u: "n19", ti: "L’urne du sujet", su: "V : verte, R : rouge, N : noire" },
   text: ["B : « Obtenir trois boules de même couleur. »", "On doit trouver 7/40.", { t: "Quelle ligne écris-tu pour Card B ?", fort: true }],
-  pari: { reveal: [{ p: { s: [0, 1, 2, 3, 4, 5, 6, 7, 8], so: 1 }, d: 700 }], apres: { tex: [[`p(B)=\\dfrac{1+20}{${V.pompons}}=\\dfrac{${V.b19}}{${V.pompons}}=\\dfrac{7}{40}`, `p(B) = ${V.b19}/${V.pompons} = 7/40`]], html: "Le sujet donne le résultat : si tu ne le retrouves pas, cherche ton erreur." }, ...VF([
+  pari: { reveal: [{ p: { s: [0, 1, 2, 3, 4, 5, 6, 7, 8], so: 1 }, d: 700 }, { p: { l: [`3 vertes : 1 tirage ; 3 rouges : ${V.b19 - 1} tirages`], n: 1 }, d: 600 }], apres: { tex: [[`p(B)=\\dfrac{1+20}{${V.pompons}}=\\dfrac{${V.b19}}{${V.pompons}}=\\dfrac{7}{40}`, `p(B) = ${V.b19}/${V.pompons} = 7/40`]], html: "Le sujet donne le résultat : si tu ne le retrouves pas, cherche ton erreur." }, ...VF([
     [M(`${Ct(3, 3)}+${Ct(6, 3)}`, "C(3,3) + C(6,3)"), true, "Oui : trois vertes ou trois rouges. Une seule noire ne peut pas en faire trois."],
     [M(`${Ct(3, 3)}\\times ${Ct(6, 3)}`, "C(3,3) × C(6,3)"), false, "Trois vertes <b>et</b> trois rouges, cela ferait six boules.", "Est-ce « et », ou « ou » ?"],
     [M(`${Ct(3, 3)}+${Ct(6, 3)}+${Ct(1, 1)}`, "C(3,3) + C(6,3) + C(1,1)"), false, "Le dernier terme tire une seule boule, la noire. Il en faut trois.", "Combien de boules doit contenir chaque tirage ?"]]) } },
@@ -261,9 +261,9 @@ const STEPS = [
     [FS(V.a24r, V.t24r), true, `Oui : 4 × 3 × 2 = ${V.a24r}, et ${V.a24r}/${V.t24r} = ${fs(V.a24r, V.t24r)}.`],
     [FS(4, V.t24r), false, `Tu as compté ${4} trios de blanches, sans ordre. Mais ${V.t24r} est compté avec ordre.`, `Comment as-tu compté ${V.t24r} ?`],
     [FS(64, V.t24r), false, `Tu as fait 4³/${V.t24r}. Une blanche tirée ne revient pas.`, "Combien de blanches reste-t-il au deuxième tirage ?"]]) } },
-{ cle: "seul-b", beat: 5, scene: "urne", tag: TAG24R, sujet: "même couleur, avec ordre", set: { ...U0, u: "r24", ti: "Trois tirages successifs, sans remise", su: `Card Ω = ${V.t24r}` },
+{ cle: "seul-b", beat: 5, scene: "urne", tag: TAG24R, sujet: "même couleur, avec ordre", set: { ...U0, res: 1, u: "r24", ti: "Trois tirages successifs, sans remise", su: `Card Ω = ${V.t24r}` },
   text: ["Question 3 : « Montrer que la probabilité de l’évènement B : « Tirer trois boules de même couleur » est p(B) = 5/56 ».", { t: "Quelle ligne est juste ?", fort: true }],
-  pari: { reveal: [{ p: { s: [0, 1, 2, 3, 4, 5, 6], so: 1 }, d: 700 }], ...VF([
+  pari: { reveal: [{ p: { s: [0, 1, 2, 3, 4, 5, 6], so: 1 }, d: 700 }, { p: { l: [`3 blanches : ${V.a24r} tirages ; 3 noires : ${V.b24r - V.a24r} tirages`], n: 1 }, d: 600 }], ...VF([
     [M(`\\dfrac{${At(4, 3)}+${At(3, 3)}}{${V.t24r}}`, `(A(4,3) + A(3,3))/${V.t24r}`), true, `Oui : ${V.a24r} + 6 = ${V.b24r}, et ${V.b24r}/${V.t24r} = ${fs(V.b24r, V.t24r)}. En haut comme en bas, l’ordre compte.`],
     [M(`\\dfrac{${Ct(4, 3)}+${Ct(3, 3)}}{${V.t24r}}`, `(C(4,3) + C(3,3))/${V.t24r}`), false, "En haut, sans ordre ; en bas, avec ordre. Compte des deux côtés de la même façon.", `Comment as-tu compté ${V.t24r} ?`],
     [M(`\\dfrac{${At(4, 3)}\\times ${At(3, 3)}}{${V.t24r}}`, `(A(4,3) × A(3,3))/${V.t24r}`), false, "Trois blanches <b>ou</b> trois noires : on ajoute.", "Peut-on avoir les deux dans le même tirage ?"]]) } },
@@ -297,16 +297,17 @@ const mots = {
   "evenement-contraire": { t: "événement contraire", d: `Il se réalise exactement quand A échoue. Il se note ${M("\\overline{A}", "A barre")}, et sa probabilité est 1 − p(A).` },
   incompatibles: { t: "incompatibles", d: "Deux événements qui ne peuvent pas se réaliser ensemble. Alors p(A ou B) = p(A) + p(B)." },
   cardinal: { t: "Card Ω", d: "Le nombre d’éléments de Ω, donc le nombre de cas possibles. Tu peux aussi l’écrire en français : « le nombre de tirages possibles est… »." },
-  "triangle-pascal": { t: "triangle de Pascal", d: `Un tableau où chaque nombre est la somme des deux placés au-dessus. Il donne tous les ${M("C_n^p", "C(n,p)")}. Pour aller plus loin : la leçon n’en a pas besoin.` },
+  "triangle-pascal": { t: "triangle de Pascal", d: `Un tableau de nombres. Les bords valent 1, et chaque autre nombre est la somme des deux placés au-dessus. Il donne tous les ${M("C_n^p", "C(n,p)")}. Pour aller plus loin : la leçon n’en a pas besoin.` },
 };
 
 /* ---------- la fin ---------- */
 const PIEGES = [
-  [["remise", "trois-fils", "puissance"], "deux choix qui se suivent, ajoutés", "l’exercice 1"],
+  [["remise", "trois-fils", "puissance"], "le nombre de choix mal enchaîné", "l’exercice 1"],
   [["sans-remise", "simultane", "rappel", "seul-total"], "le mauvais modèle de tirage", "l’exercice 1"],
   [["diviser", "retour", "symetrie", "tous"], "l’ordre mal retiré", "l’exercice 2"],
   [["deux-comptes", "bac-copie", "seul-a", "seul-b"], "le haut et le bas comptés différemment", "l’exercice 3"],
-  [["et", "ou", "bac-b", "proba"], "« puis » et « ou » confondus", "l’exercice 3"],
+  [["et", "ou", "bac-b"], "« puis » et « ou » confondus", "l’exercice 3"],
+  [["savoir", "proba", "bac-geste"], "les couleurs prises pour des cas égaux", "l’exercice 3"],
   [["contraire", "au-moins", "seul-c", "bac-c"], "le contraire d’« au moins »", "l’exercice 4"],
   [["places"], "les places oubliées", "l’exercice 4"],
   [["inter", "reunion", "somme"], "deux conditions sur les mêmes boules", "l’exercice 5"],
