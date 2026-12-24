@@ -290,7 +290,7 @@ réchauffement climatique » (0,25). Corrigé 5 : « drainage puis irrigation du
 
 ### 2026 N, exercice 3 (NS 34F, p. 10 à 12 ; RA 34F, p. 2 et 3)
 
-Température de l'Arctique : − 1,5 °C de 1940 à 1980, puis + 3 °C de 1980 à 2020. Prévision 2020 à 2100 : pergélisol 10 à 1,5 million de km² ; CO₂ 0,8 à 7 Gt/an ; CH₄ 0,01 à 0,03 Gt/an.
+Variation de la température dans l'Arctique (document 3, l'axe porte la variation) : de 1,5 à 0 °C entre 1940 et 1980, puis de 0 à 3 °C entre 1980 et 2020. Documents 1 et 2 : température selon la profondeur, en hiver et en été ; surface dégelée à Yamal en 2004 et 2016. Prévision 2020 à 2100 : pergélisol 10 à 1,5 million de km² ; CO₂ 0,8 à 7 Gt/an ; CH₄ 0,01 à 0,03 Gt/an.
 « Remarque : Les bactéries méthanogènes produisent le méthane en anaérobie et les bactéries méthanotrophes consomment le méthane en aérobie. »
 
 1. « En se basant sur les documents 1 et 2, décrire la variation de la température dans la couche active et dans le pergélisol ainsi que la variation de la superficie du pergélisol dégelé dans la Péninsule de Yamal, puis proposer une hypothèse expliquant la variation de la superficie du pergélisol dégelé au niveau de la péninsule de Yamal. » (1.5 pt)
@@ -342,7 +342,7 @@ Corrigé 3 : « L'utilisation d'énergie nucléaire compte un risque de la libé
 | 2019 N, corrigé 2 | « printemps et l'été » ; le document dit été et automne |
 | 2017 N, corrigé 2 | rapport du puits P2 donné à 0,006 ; 57 / 8000 = 0,0071 |
 | 2018 R | 70 % de matière organique au document 1 (2013), 80 % au document 2 : deux sources, à ne pas mélanger |
-| 2020 N, III-3 | les gaz à effet de serre y absorbent le « rayonnement solaire » ; c'est l'infrarouge émis par la Terre (2026 N : « gaz à effet de serre qui absorbent les rayonnements infrarouges ») |
+| 2020 N, II-3 | les gaz à effet de serre y absorbent le « rayonnement solaire » ; c'est l'infrarouge émis par la Terre (2026 N : « gaz à effet de serre qui absorbent les rayonnements infrarouges ») |
 | 2019 R, II-4 | déchets « type B » : « faible activité […] et de longue durée » ; la classification française dit « moyenne activité à vie longue » |
 | 2022 N | 2 000 000 ha de rizières « à l'échelle mondiale » : donnée du sujet, à ne pas reprendre comme un fait [À VÉRIFIER] |
 | 2017 R | iode 4260 PBq : bien plus que les 1760 PBq d'iode 131 retenus par l'UNSCEAR (2000). Donnée du sujet, qui ne dit pas quels isotopes |

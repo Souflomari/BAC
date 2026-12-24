@@ -257,11 +257,11 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - Construction : nos relevés des barres de P2 à P5 vont de 95 à 140 ; dessiner nos relevés, accepter 90 à 140.
 
 **22. `maladie`, M (`ctl: lignes`)** · 1 pt · sujet « de l'engrais à la maladie »
-- Scène : le document 2, une étude faite en Allemagne sur 745 enfants ; les barres de l'étape d'avant, réduites.
+- Scène : le document 2, une étude faite en Allemagne sur 745 enfants atteints ; les barres de l'étape d'avant, réduites.
 - Texte : « Le document 2 : 97,3 % des cas de [[methemoglobinemie|méthémoglobinémie]] viennent d'une eau riche en nitrates. » « C'est une maladie du sang. » « Construis la mise en relation. »
 - Ordre : « des engrais azotés sont utilisés en grande quantité » → « les nitrates dépassent 50 mg/L dans l'eau des puits » → « des habitants boivent l'eau des puits » → « la méthémoglobinémie devient possible ».
 - Intrus : « les nitrates font pousser des algues dans les puits », retour « C'était le lac. Un puits est à l'ombre, et on parle ici de santé. »
-- Après : la chaîne du corrigé, mot pour mot (0,75), et sa ligne sur le document 2 (0,25). Le texte exact du document 2 est à recopier du sujet avant de construire.
+- Après : la chaîne du corrigé, mot pour mot (0,75), et sa ligne sur le document 2 (0,25). Document 2, mot pour mot : « La méthémoglobinémie, est une maladie qui empêche le sang de transporter efficacement le dioxygène dans le corps. 97,3 % des cas atteints par cette maladie sont directement liés à une consommation des eaux de puits contaminée par les nitrates. 8,6 % des personnes atteintes sont décédées à cause de cette maladie. »
 
 ### Partie 4. Un lac, une moule, une anguille
 
@@ -473,7 +473,7 @@ Défauts à éviter : décrire le creux avant `courant` ; annoncer le manque de 
 - Second lecteur sur 2018 N, 2019 N, 2022 R, 2025 N et 2026 R ; valeurs lues sur graphique (2025 N document 1, 2026 R document 2).
 - Corrigé 2026 R : introuvable. Tant qu'il l'est, `seul-*` porte « indicatif ».
 - Les **[À VÉRIFIER]** du §8.
-- Le corrigé 2021 N et le document 2 de 2025 N : lus sur image, à recopier avant de construire G10 et `maladie`.
+- Le corrigé 2021 N : lu sur image, à recopier avant de construire G10.
 
 ## 15. Critiques traitées (24 décembre 2026)
 

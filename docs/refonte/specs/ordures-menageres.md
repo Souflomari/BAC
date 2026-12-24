@@ -17,7 +17,7 @@
 | 2. [`eaux`](eaux-polluees.md) | 3.2 côté eau et vivant, 3.4 | comparer **des stations** entre elles et à une norme, puis expliquer en chaîne | 2016 N, 2017 N, 2018 N, 2019 N, 2021 N, 2022 R, 2023 R, 2024 R, 2025 N, 2026 R |
 | 3. [`climat`](air-climat-nucleaire.md) | 3.2 côté air et énergie, 3.3 | **relier plusieurs figures** : calcul, hypothèse, vérification, opinion | 2017 R, 2020 R, 2022 N, 2024 N, 2026 N |
 
-**Pourquoi trois.** Une seule leçon ferait près de 90 étapes. Deux (déchets et eaux d'un côté) en feraient plus de 60 du premier côté. Chaque
+**Pourquoi trois.** Une seule leçon ferait plus de 100 étapes (31, 37 et 38 dans les plans). Deux (déchets et eaux d'un côté) en feraient 68 du premier côté. Chaque
 leçon porte un geste de lecture, et les points sont dans ce geste : sur 71 questions d'exercice, 22 demandent d'expliquer, 16 de comparer,
 11 de proposer des mesures.
 **Pourquoi cet ordre.** La leçon 1 installe l'idée qui sert partout : avec ou sans dioxygène, des microbes ne font pas la même chose de la
