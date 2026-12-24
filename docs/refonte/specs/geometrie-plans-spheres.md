@@ -1,9 +1,9 @@
 # Plans et sphères : plan v3 (`plans-spheres`, maths, PC et SVT)
 
-> **Statut : plan proposé le 24 décembre 2026, rien n'est construit.** Leçon 1 sur 2 de la géométrie dans l'espace ; le découpage, les fréquences et les scènes sont dans
+> **Statut : plan relu et corrigé une seconde fois le 24 décembre 2026 (§9), puis construit : `/pilote/plans-spheres`.** Leçon 1 sur 2 de la géométrie dans l'espace ; le découpage, les fréquences et les scènes sont dans
 > [`demande-probabilites-espace.md`](demande-probabilites-espace.md) (§3, §5, §6). Les textes d'écran sont des propositions à polir ; les réponses et la position de chaque question sont arrêtées.
 > Étiquettes : [V] vérifié ; [S] source secondaire ; [À VÉRIFIER] non sourcé ; [DÉDUIT] notre lecture.
-> Sujets : `docs/sujets/maths/geometrie-espace.md` (vérifiés) et le sas `_incoming/maths-probabilites-espace-2010-2025.md` (second lecteur à passer).
+> Sujets : `docs/sujets/maths/geometrie-espace.md` (vérifiés) et le sas `_incoming/maths-probabilites-espace-2010-2025.md` (les quatre exercices cités relus sur leur scan le 24 décembre 2026).
 > Leçon minée, non portée : `content/maths/geometrie_espace/` (R1, R2, R5, R6).
 
 **40 étapes**, « Vérifie » en 18ᵉ (45 %). Sept gabarits.
@@ -30,7 +30,7 @@
 - **Gardé** : montrer que deux plans se coupent suivant une droite **donnée** (2023 R, 3 b), 0,5 point) : `seul-deux-plans`.
 
 ### 1.3 Ce que l'élève sait déjà
-Des coordonnées dans l'espace, une distance, un milieu, Pythagore ; en principe du tronc commun et de la 1ʳᵉ Bac **[À VÉRIFIER]**. `savoir` teste la distance. Le produit scalaire dans l'espace est repris à zéro (`scalaire`).
+Des coordonnées dans l'espace, une distance, un milieu, Pythagore ; l'année où ils s'enseignent n'est pas sourcée **[À VÉRIFIER]**, donc aucune étape ne l'affiche. `savoir` teste la distance. Le produit scalaire dans l'espace est repris à zéro (`scalaire`).
 
 ## 2. La chaîne des idées
 
@@ -85,7 +85,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 ### Partie 1. L'orange
 
-**2. `orange`, P (`sansMarque`)** · figure-clé
+**2. `orange`, P (`vrai` sur « 4 cm », révélé à `coupe` : `tranche: 'coupe'`)** · figure-clé
 - Scène : `tranche` : la sphère de rayon 5, un trait de couteau à 3 cm du centre ; ni disque, ni axe, ni triangle.
 - Texte : « Une orange ronde a 5 cm de rayon. » « Tu la coupes à 3 cm de son centre. » « Quel est le rayon de la tranche ? »
 - « 2 cm » : « Garde ton idée : un triangle la vérifiera. »
@@ -97,7 +97,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 **3. `scalaire`, Q**
 - Scène : `table` : $\vec u$(2 ; −1 ; 2) et $\vec v$(1 ; 4 ; 1), une colonne par coordonnée.
-- Texte : « Comment reconnaître un angle droit avec des coordonnées seulement ? » « On calcule un nombre, le **produit scalaire** : on multiplie colonne par colonne, puis on ajoute. » « Que vaut $\vec u \cdot \vec v$ ? »
+- Texte : « Voici un calcul sur deux vecteurs : le **produit scalaire**. » « On multiplie colonne par colonne, puis on ajoute. » (rien ne dit encore à quoi il sert : `droit` le fait découvrir) « Que vaut $\vec u \cdot \vec v$ ? »
 - ✓ « 0 » : « Oui : 2×1 + (−1)×4 + 2×1 = 2 − 4 + 2. »
 - ✗ « (2 ; −4 ; 2) » (C2) : « Il manque l'addition. Un produit scalaire est un nombre, pas un vecteur. » Indice : « Ajoute les trois produits. »
 - ✗ « 8 » (C1) : « Le deuxième produit est négatif : (−1) × 4. » Indice : « Vérifie le signe du deuxième produit. »
@@ -120,10 +120,10 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 **6. `dedans`, Q**
 - Scène : `mat` : A(1 ; 0 ; 2), $\vec n$(1 ; −2 ; 2) ; M(3 ; 2 ; 3), sa position non dessinée. Le sol est penché dans le repère : la figure est vue le long du sol.
-- Texte : « Le plan passe par A et a pour vecteur normal $\vec n$. » « On donne M : $\overrightarrow{AM}$(2 ; 2 ; 1). » « M est-il dans ce plan ? »
-- ✓ « Oui, car $\overrightarrow{AM} \cdot \vec n = 0$ » : « Oui : 2 − 4 + 2 = 0. $\overrightarrow{AM}$ est couché dans le plan. »
-- ✗ « Non, car $\overrightarrow{AM} \cdot \vec n = 8$ » (C1) : « Reprends le signe du deuxième produit. » Indice : « 2 × (−2) fait combien ? »
-- ✗ « Non, car $\overrightarrow{AM}$ n'est pas colinéaire à $\vec n$ » (C3) : « S'il l'était, M serait sur le mât, pas au sol. » Indice : « Un vecteur du sol fait quel angle avec le mât ? »
+- Texte : « Le plan passe par A et a pour vecteur normal $\vec n$. » « On donne M : $\overrightarrow{AM}$(2 ; 2 ; 1). » « Que vaut $\overrightarrow{AM} \cdot \vec n$, et où est M ? »
+- ✓ « 0 : M est dans le plan » : « Oui : 2 − 4 + 2 = 0. $\overrightarrow{AM}$ est couché dans le plan. »
+- ✗ « 8 : M est hors du plan » (C1) : « Reprends le signe du deuxième produit. » Indice : « 2 × (−2) fait combien ? »
+- ✗ « 0 : M est sur le mât » (C3) : « Sur le mât, $\overrightarrow{AM}$ serait colinéaire à $\vec n$. Un produit nul dit l'angle droit. » Indice : « Quel angle le mât fait-il avec le sol ? »
 - Après : « M est dans le plan quand $\overrightarrow{AM} \cdot \vec n = 0$. »
 
 **7. `equation`, D, l'élève choisit la ligne**
@@ -143,10 +143,11 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 **9. `deux-plans`, Q**
 - Scène : `mat` : un sol et son mât ; un mur et sa flèche normale, équations dessous : x + 2y + z = 0 et x − z + 3 = 0.
-- Texte : « Un sol et un mur : leurs vecteurs normaux sont à angle droit. » « Voici deux plans. » « Sont-ils perpendiculaires ? »
-- ✓ « Oui : (1 ; 2 ; 1) · (1 ; 0 ; −1) = 0 » : « Oui : 1 + 0 − 1 = 0. »
-- ✗ « Non : (1 ; 2 ; 1) · (1 ; −1 ; 3) = 2 » : « Le second vecteur normal est mal lu : pas de y, et 3 n'est devant rien. » Indice : « Relis les nombres devant x, y, z. »
-- ✗ « Non : les deux vecteurs ne sont pas colinéaires » (C3) : « Des normales colinéaires, ce sont des plans parallèles. » Indice : « Deux murs face à face : leurs normales ? »
+- Texte : « Un sol et un mur sont deux plans perpendiculaires. » « Voici les équations de deux autres plans. » « Quel calcul dit s'ils sont perpendiculaires ? »
+- ✓ « (1 ; 2 ; 1) · (1 ; 0 ; −1) » : « Oui : 1 + 0 − 1 = 0. Les deux normales sont à angle droit, les plans aussi. »
+- ✗ « (1 ; 2 ; 1) · (1 ; −1 ; 3) » (C3) : « Le second vecteur normal est mal lu : pas de y, et 3 n'est devant rien. » Indice : « Relis les nombres devant x, y, z. »
+- ✗ « (1 ; 2 ; 1) = k × (1 ; 0 ; −1) » (C3) : « Des normales colinéaires, ce sont des plans parallèles. » Indice : « Deux murs face à face : leurs normales ? »
+- Après : « Deux plans sont perpendiculaires quand leurs normales sont orthogonales. »
 
 **10. `avancer`, Q**
 - Scène : `mat` : le plan x − 2y + 2z − 5 = 0 et $\vec n$(1 ; −2 ; 2) ; un point C(5 ; −3 ; 6) hors du plan ; la flèche $\vec n$ posée en C.
@@ -169,9 +170,9 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 **12. `un-seul-t`, Q**
 - Scène : `table` : la représentation ; le point E(6 ; −5 ; 10).
 - Texte : « E(6 ; −5 ; 10) est-il sur cette droite ? » « x = 6 donne t = 1. »
-- ✓ « Non : avec t = 1, z vaut 8 » : « Oui, il n'y est pas : un seul t doit donner les trois coordonnées. »
+- ✓ « Non : t = 1 donne z = 8 » : « Oui, il n'y est pas : un seul t doit donner les trois coordonnées. »
 - ✗ « Oui : x et y donnent t = 1 » (C5) : « Deux sur trois ne suffisent pas. » Indice : « Calcule z pour t = 1. »
-- ✗ « Oui : z donne t = 2 » (C5) : « Ce t ne redonne pas x = 6. » Indice : « Le même t doit servir trois fois. »
+- ✗ « Non : y donne t = −1 » (C1) : « −3 − 2t = −5 donne t = 1 : y est d'accord avec x. » Indice : « Résous −3 − 2t = −5. »
 
 **13. `pied`, D, l'élève choisit la ligne**
 - Scène : la droite et le plan x − 2y + 2z − 5 = 0.
@@ -182,11 +183,11 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 - Après : « t est négatif : de C au plan, on va dans le sens contraire de $\vec n$. Contrôle : 3 − 2 + 4 − 5 = 0. »
 
 **14. `plus-court`, P**
-- Scène : `mat` : C, le plan, A dans le plan ; H non dessiné.
-- Texte : « On cherche la distance de C au plan : la longueur du plus court chemin. » « A est un point du plan. » « Cette distance, est-ce CA ? »
-- « Oui, puisque A est dans le plan » (C6) : « A est un point parmi une infinité. Un autre est plus proche de C. »
-- « Non, elle est plus courte que CA » (`vrai`) : « Oui : le plus proche est H, le pied de la perpendiculaire. CA est l'hypoténuse. »
-- « Non, elle est plus longue que CA » (C6) : « CA est déjà un chemin de C au plan. Le plus court ne peut pas le dépasser. »
+- Scène : `mat` : C, le plan, A dans le plan ; H, dessiné à `pied`, est de nouveau caché.
+- Texte : « A est un point du plan. C n'y est pas. » « On mesure CA. » « Que dire de la distance de C au plan ? »
+- « Elle vaut CA, puisque A est dans le plan » (C6) : « A est un point parmi une infinité. Un autre est plus proche de C. »
+- « Elle est plus petite que CA » (`vrai`) : « Oui : on garde le chemin le plus court. Il va en H, le pied de la perpendiculaire. »
+- « Elle change selon le point A choisi » (C6) : « CA change avec A. La distance au plan, elle, est celle du point le plus proche : il n'y en a qu'un. »
 - Après : H et le triangle rectangle CHA. « De C à H : deux fois $\vec n$, de longueur ‖$\vec n$‖ = √(1 + 4 + 4) = 3. Donc CH = 6. » (‖$\vec n$‖ : « la longueur de $\vec n$, sa **norme** »)
 
 **15. `distance`, D, l'élève choisit la ligne**
@@ -269,7 +270,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 **25. `coupe`, D, l'élève choisit la ligne** · figure-clé, retour à l'énigme
 - Scène : ΩH = 3 ; le triangle ΩHM ; ΩM = 5 ; r sans nombre ; le choix fait à `orange` est rappelé.
-- Texte : « Retour à l'orange. Ω est le centre, H le pied de la perpendiculaire au plan, M un point du bord. » « (ΩH) est perpendiculaire au plan, donc à (HM). » « Quelle ligne donne r = HM ? »
+- Texte : « Retour à l'orange. Ω est le centre, H le point du plan le plus proche, M un point du bord. » « (ΩH) est perpendiculaire au plan, donc à (HM). » « Quelle ligne donne r = HM ? »
 - ✓ « r² = 5² − 3² » : « Oui : ΩM = 5 est l'hypoténuse. r² = 16, r = 4 cm. »
 - ✗ « r = 5 − 3 » (C10) : « 2, c'est ce qui dépasse du plan, le long de l'axe. » Indice : « Pythagore relie-t-il les longueurs, ou leurs carrés ? »
 - ✗ « r² = 5² + 3² » (C10) : « r serait plus grand que le rayon de l'orange. » Indice : « Quel côté est l'hypoténuse ? »
@@ -308,7 +309,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 - ✗ « La distance de A à B » : « AB ne dit rien de la position du plan. » Indice : « Dans le triangle rectangle, quelles longueurs faut-il ? »
 
 **30. `bac-copie`, D, exemple commenté, l'élève choisit une ligne** · questions 1, 2, 3 (1,5)
-- Scène : la copie s'écrit ; à droite, la raison ; la ligne de la distance est vide.
+- Scène : la copie s'écrit ; à droite, la raison ; la ligne de la distance est vide. Les lignes qui la suivent (« 3 < 5 », « √(25 − 9) ») donneraient la réponse : elles ne s'écrivent qu'après.
 - Texte : « Suis la copie. » « Avant chaque ligne, dis-toi d'où elle vient. » « Quelle ligne donne d(Ω,(P)) ? »
 - Lignes : « 2(x + 1) − 2y + (z + 1) = 0, soit 2x − 2y + z + 3 = 0 » ; « (x − 2)² + (y + 1)² + z² = 25 » ; **la ligne à choisir** ; « 3 < 5, donc (P) coupe (S) suivant un cercle (Γ) » (la comparaison se dit) ; « r = √(25 − 9) = 4 ».
 - ✓ « |4 + 2 + 0 + 3| / √(4 + 4 + 1) » : « Oui : 9/3 = 3. »
@@ -324,10 +325,10 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 **32. `bac-h`, Q** · question 4 b) (0,5)
 - Scène : `tranche` : (Δ) en axe ; H non dessiné ; x = 2 + 2t ; y = −1 − 2t ; z = t.
-- Texte : « « Montrer que le point $H(0,1,-1)$ est le centre du cercle $(\Gamma)$ » » « Le centre est le point commun à (Δ) et à (P). » « H est-il sur (Δ) ? Pour quel t ? »
-- ✓ « Oui, pour t = −1 » : « Oui : x = 0, y = 1, z = −1. Et 0 − 2 − 1 + 3 = 0 : H est aussi dans (P). »
-- ✗ « Oui, pour t = 1 » (C1) : « Avec t = 1, on trouve (4 ; −3 ; 1). » Indice : « Sers-toi de z = t. »
-- ✗ « Non : aucun t ne convient » (C5) : « Un même t donne les trois coordonnées. » Indice : « Sers-toi de z = t, puis vérifie x et y. »
+- Texte : « « Montrer que le point $H(0,1,-1)$ est le centre du cercle $(\Gamma)$ » » « Le centre est le point commun à (Δ) et à (P). » « Pour quel t la droite (Δ) passe-t-elle par H ? »
+- ✓ « t = −1 » : « Oui : x = 0, y = 1, z = −1. Et 0 − 2 − 1 + 3 = 0 : H est aussi dans (P). »
+- ✗ « t = 1 » (C1) : « Avec t = 1, on trouve (4 ; −3 ; 1). » Indice : « Sers-toi de z = t. »
+- ✗ « Aucun t ne convient » (C5) : « Un même t donne bien les trois coordonnées. » Indice : « Sers-toi de z = t, puis vérifie x et y. »
 
 **33. `bac-mediatrice`, Q** · question 4 c) (0,5)
 - Scène : `coupe` : la vue dans le plan qui contient (AB) et (Δ) ; A et B seuls.
@@ -367,16 +368,16 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 **38. `seul-centre`, Q** · tag « Sciences expérimentales, 2024 rattrapage » · question 3 c) (0,25)
 - Scène : Ω(−1 ; 1 ; −2), A(1 ; 1 ; 0) ; « Soit $(Q_m)$ un plan d'équation $x+y+mz-2=0$, où $m$ est un nombre réel. » ; A est dans tous les (Q_m).
 - Texte : « « Existe-t-il un plan $(Q_m)$ qui coupe la sphère $(S)$ suivant un cercle de centre $A$ ? Justifier. » » « $\overrightarrow{\Omega A}$(2 ; 0 ; 2). » « Que réponds-tu ? »
-- ✓ « Non : aucune normale n'est colinéaire à $\overrightarrow{\Omega A}$ » : « Oui : si A est le centre, (ΩA) est perpendiculaire au plan. Or (1 ; 1 ; m) et (2 ; 0 ; 2) ne sont jamais colinéaires : y vaut 1, puis 0. »
+- ✓ « Non : aucune normale n'est colinéaire à $\overrightarrow{\Omega A}$ » : « Oui : si A est le centre, (ΩA) est perpendiculaire au plan. Or (1 ; 1 ; m) et (2 ; 0 ; 2) ne sont jamais colinéaires : y vaut 1, puis 0. » (m = −1 les rend orthogonaux, pas colinéaires)
 - ✗ « Oui, tous, puisque A est dans chaque plan $(Q_m)$ » (C11) : « Être dans le plan ne suffit pas pour être le centre. » Indice : « Quelle droite relie Ω au centre du cercle ? »
-- ✗ « Oui, un seul : celui où m = −1 » (C3) : « Pour m = −1, (1 ; 1 ; m) est orthogonal à $\overrightarrow{\Omega A}$. Il faut colinéaire. » Indice : « La normale du plan et (ΩA) : quelle position ? »
+- ✗ « Non : A n'est pas un point de la sphère » (C11) : « C'est vrai, ΩA = 2√2 < 3, mais le centre d'un cercle n'est jamais sur la sphère. » Indice : « La normale du plan et (ΩA) : quelle position ? »
 
 **39. `seul-deux-plans`, Q** · tag « Sciences expérimentales, 2023 rattrapage » · question 3 b) (0,5)
 - Scène : `table` : (ABC) : x + 2y + 2z − 8 = 0 ; (Q) : 2x + 2y − z + 9 = 0 ; B(−2 ; 0 ; 5) ; C(4 ; −5 ; 7).
 - Texte : « « Montrer que les plans $(Q)$ et $(ABC)$ se coupent suivant la droite $(BC)$ » » « Les deux normales ne sont pas colinéaires : les plans se coupent suivant une droite. » « Que faut-il encore vérifier ? »
-- ✓ « B et C sont tous les deux dans (Q) » : « Oui : −4 + 0 − 5 + 9 = 0, et 8 − 10 − 7 + 9 = 0. Deux points communs, donc toute la droite (BC). »
+- ✓ « B et C sont dans (Q) » : « Oui : −4 + 0 − 5 + 9 = 0, et 8 − 10 − 7 + 9 = 0. Deux points communs, donc toute la droite (BC). »
 - ✗ « B est dans (Q) » : « Un point commun ne fixe pas la droite. » Indice : « Combien de points faut-il pour fixer une droite ? »
-- ✗ « Les deux plans sont perpendiculaires » (C3) : « Ils ne le sont pas : 2 + 4 − 2 = 4. Et cela ne donnerait pas (BC). » Indice : « Combien de points faut-il pour fixer une droite ? »
+- ✗ « (Q) et (ABC) sont perpendiculaires » (C3) : « Ils ne le sont pas : 2 + 4 − 2 = 4. Et cela ne donnerait pas (BC). » Indice : « Combien de points faut-il pour fixer une droite ? »
 
 ### Partie 7. Bilan
 
@@ -407,7 +408,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 - **Mené par l'élève** : 2018 R, exercice 1, questions 3 b) et 4 (1,5 point) : tangence. Les questions 1, 2 et 3 a), qui donnent leur résultat, reviennent dans G2 à G4.
 - **Trois questions seules** : 2022 R (exercice 2), 3 c) ; 2024 R (exercice 1), 3 c) ; 2023 R (exercice 2), 3 b).
 - Deux fins possibles : un cercle (2016 N, 2017 R, 2018 N, 2019 N, 2019 R, 2023 N, 2024 N, 2024 R, 2025 N) ou un point de contact (2016 R, 2017 N, 2018 R, 2022 N, 2022 R, 2023 N, 2023 R). 2023 N demande les deux. 2025 R, dont l'énoncé retapé n'est pas confirmé sur un scan, n'est pas classée.
-- **Rédaction** : dire la comparaison (« d < R, donc »), puis le résultat. Aucun barème détaillé lu ne chiffre cette phrase **[À VÉRIFIER]**.
+- **Rédaction** : dire la comparaison (« d < R, donc »), puis le résultat. Aucun barème détaillé lu ne chiffre cette phrase : la leçon n'annonce donc aucun point pour elle.
 
 ## 7. Exercices générés (`exercices/plans-spheres.js`, tous `filieres: ['PC','SVT']`)
 
@@ -433,7 +434,7 @@ Rejets : H égal au point donné A, sauf quand la question porte sur lui ; d = 0
 
 **Points ouverts.**
 - **Longueur** : 40 étapes, autant que les plus longs plans récents. Une coupure en deux leçons est possible après `signe` (le plan et la distance ; la sphère et la coupe). Décidé le 24 décembre 2026 : la leçon reste entière.
-- 2018 R, 2022 R, 2023 R et 2024 R viennent du sas : un second lecteur avant la construction de leurs étapes.
+- 2018 R, 2022 R, 2023 R et 2024 R viennent du sas : second lecteur passé le 24 décembre 2026, scan contre texte, conformes (statut noté dans le sas).
 - La scène `tranche` montre une sphère dont l'axe est horizontal : (Δ) l'est donc aussi. Le mât de `mat` est vertical. Une phrase de `tranche` le dit : « Le mât est couché : c'est l'axe. »
 - Le sol de `mat` est penché dans le repère de l'énoncé ($\vec n$ n'est pas vertical). Aucun axe n'est dessiné sur cette scène, pour ne pas dire le contraire.
 - Une vue que l'élève ferait tourner serait un type nouveau : décision du propriétaire (inventaire, §6). Le plan tient sans elle.
@@ -449,3 +450,29 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **Suivi, bloquants** : `orange`, `perce` et `centre` montraient la réponse ; `carre` précède `developpee`, qui la donnait ; nouvelles valeurs pour les étapes 3 à 16, où l'erreur de signe et le bon calcul se distinguent ; le travail réel sur `tranche` est écrit au §3 ; « l'intersection de deux plans » n'est plus exclue (2023 R, 3 b) la demande) : `seul-deux-plans`.
 - **Suivi** : la formule de la distance sort du calcul de H ; `avancer` montre t avant la représentation ; `tranche` parie sur « à mi-chemin » ; l'élève choisit une ligne de `bac-copie` et trouve t à `bac-h` ; tangence en deux pas ; « d » ne désigne plus que la constante du plan ; mots du bac (équation cartésienne, t ∈ ℝ).
 - **Suivi en partie** : `constante` est retirée des étapes et reste dans G2, pour tenir la longueur.
+
+### Seconde critique, à la construction (24 décembre 2026)
+
+Tous les calculs refaits à la main : justes. Corrigé avant d'écrire :
+- **Réponse donnée d'avance** : `scalaire` annonçait que le calcul détecte l'angle droit, puis donnait 0, soit la réponse de `droit` ; `plus-court` demandait « le plus court chemin » puis si CA l'était ; `deux-plans` donnait la règle dans son texte ; les lignes de `bac-copie` après le trou disaient 3.
+- **Option seule de son camp** (oui contre deux non) : `dedans`, `deux-plans`, `un-seul-t`, `bac-h`, `seul-centre` ont des questions et des options nouvelles.
+- **Forme** : `seul-deux-plans` (trois options de même longueur) ; la place de l'option vraie varie d'un pari à l'autre ; `orange` marque son option vraie et la tranche à `coupe`.
+- **Dehors faute de source** : le niveau où s'enseignent les coordonnées de l'espace ; tout point de barème pour la phrase de comparaison.
+
+### Écarts entre ce plan et la leçon écrite (24 décembre 2026)
+
+Quand les deux diffèrent, la leçon fait foi. Les raisons viennent des contrôles et des captures :
+- **Leurres** : `rayon`, 3ᵉ option « R² = 5 − 4 − 1 − 9 » ; `pied`, 3ᵉ « (5 + t) + (−3 − 2t) + (6 + 2t) − 5 = 0 » ;
+  `seul-deux-plans`, 3ᵉ « (Q) ⊥ (ABC) » ; `plus-court`, « Elle est égale à CA », sans justification.
+- **Questions sans oui ni non** : `un-seul-t` demande ce que donne t = 1 pour les autres lignes ; `seul-centre` demande quel
+  argument répond ; `vide` propose trois ensembles de points.
+- **Après la réponse** : `deux-plans` ajoute la règle des plans parallèles (normales colinéaires), utile aux exercices.
+- **Exercices** : dans un tirage tangent de G7, le rayon est demandé et n'est pas donné ; les rayons de G6 varient ; un leurre du
+  centre part dans le mauvais sens le long de la normale quand H est fractionnaire.
+- **Relecture des exercices** : la normale (2 ; 3 ; 6) est retirée (centres en septièmes) ; une droite qui passe par l'origine est
+  refusée (point et direction échangés y donnent la même droite) ; G4 demande l'ensemble « MA⃗ · MB⃗ = 0 » (2.2.5) ; (Δ) est
+  définie dans l'énoncé de G7, dont la figure la nomme.
+- **Relecture de la science** : le point de `un-seul-t` s'appelle F (E sert à `signe`) ; le nom (Δ) n'apparaît sur la sphère qu'à
+  partir de `bac-h` ; fiche `colineaires` ajoutée ; les traits pleins du cercle suivent sa vraie partie visible.
+- **Relecture au navigateur** : le curseur arrive à l'écran avec la réponse ; AM⃗ s'efface quand la droite de `droite` perce le plan
+  (elle semblait passer par M) ; à `tranche`, « à 2,5 cm du centre », car H n'est nommé qu'à `centre`.
