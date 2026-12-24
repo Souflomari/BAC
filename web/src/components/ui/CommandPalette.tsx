@@ -97,6 +97,7 @@ const MOTS_LECON: Record<string, string> = {
   climat: "effet de serre CO2 méthane réchauffement pergélisol ozone CFC pluies acides nucléaire radioactivité déchets énergies renouvelables",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
+  dechets: "ordures compostage compost méthanisation biogaz méthane incinération recyclage lixiviat décharge tri DBO5",
 };
 
 /** L'intérieur des leçons (scripts/index-recherche.mjs) : l = leçon, p = parties, m = mots des fiches, [étape, texte]. */

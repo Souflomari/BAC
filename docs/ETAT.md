@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-46 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+47 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -21,8 +21,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   - physique-chimie, 18 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, cinetique, transformations-non-totales, acides-bases, dosage,
     evolution-spontanee ;
-  - SVT, 13 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+  - SVT, 14 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A),
+    dechets (Sciences Physiques : les ordures ménagères, première des trois leçons sur les matières organiques et inorganiques),
     climat (Sciences Physiques : l’air, le climat et l’énergie nucléaire, leçon 3 sur 3 de « Utilisation des matières organiques
     et inorganiques », [plan](refonte/specs/air-climat-nucleaire.md)).
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
@@ -47,8 +48,8 @@ dit quand une leçon est finie.
    Écrit et relu pour toutes les leçons du premier semestre. Règles : [kit de leçon, § 4 bis](refonte/08-kit-de-lecon.md) ; compte à jour : `pilotes-paris.mjs`.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
-2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC) est faite ;
-   `dechets` et `eaux` (SVT, filière PC) sont en cours ; `climat` est écrite.
+2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC), `dechets` et
+   `climat` (SVT, filière PC) sont faites ; `eaux` est en cours.
    Ces trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
    filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
    [climat](refonte/specs/air-climat-nucleaire.md) ; [ce que le bac demande](sujets/svt/matieres-organiques-pc.md),

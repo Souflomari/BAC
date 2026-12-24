@@ -5,8 +5,8 @@
 > `eaux-polluees.md` et `air-climat-nucleaire.md`.
 >
 > **Statut : lu une fois, le 24 décembre 2026.** Sujets et corrigés ouverts en entier pour ce domaine (couche texte quand elle existe,
-> image sinon). Les extraits du §5 sont recopiés mot pour mot, coquilles comprises, mais **aucun second lecteur n'est passé** : à relire sur
-> l'image avant de les copier dans une leçon. Les colonnes « Thème », « Ce qui est demandé » et « Tâches » sont de nous.
+> image sinon). Les extraits du §5 sont recopiés mot pour mot, coquilles comprises, mais seuls **2018 R et 2022 R (exercice du domaine) et les items
+> 3.1 de la première partie ont eu un second lecteur**, le même jour, sur les PDF. Le reste est à relire sur l'image avant de le copier dans une leçon. Les colonnes « Thème », « Ce qui est demandé » et « Tâches » sont de nous.
 > Déjà vérifiées par un second lecteur, dans leur propre fichier : 2021 R, 2023 R, 2024 N et 2024 R (`epreuve-*-filiere-pc.md`).
 > **Air, climat et nucléaire : second lecteur passé le 24 décembre**, sujets et corrigés ouverts, sur 2017 R, 2020 R (exercice 4), 2022 N et 2026 N,
 > et sur les items de première partie qui les touchent (2016 R, 2019 R, 2020 N, 2021 R, 2023 N, 2024 R, 2025 R).
@@ -170,7 +170,7 @@ Les questions et les valeurs seulement. L'introduction de chaque exercice se rec
 | Métaux | 0,4% | 3% | 4% | 2% | 200 à 500 ans |
 | Papier - Carton | 20% | 20% | 10% | 7% | 3 à 12 mois |
 
-Document 2 (barres, « Taux en % ») : Maroc 80 et 60, France 30 et 35, USA 18 et 33 (matière organique, humidité ; valeurs du corrigé).
+Document 2 (barres, « Taux en % ») : Maroc 80 et 60, France 30 et 35, USA 18 et 33 (matière organique, humidité ; valeurs du corrigé ; sur l'image, les barres se lisent plutôt 32 et 34 pour la France, 16 et 32 pour les USA).
 Document 3 : bac de lixiviats témoins, bac de lixiviats aérés. « Remarque : la force du courant d'air généré par les aérateurs du dispositif
 d'aération contribue à la dégradation des matières oxydables ». Document 4 : DBO₅ et DCO en mg/L pendant 60 jours, lixiviats aérés et témoins.
 
@@ -181,12 +181,12 @@ d'aération contribue à la dégradation des matières oxydables ». Document 4 
 5. « En vous appuyant sur les documents 3 et 4 et sur vos connaissances, expliquez la variation de la DBO5 et de la DCO dans les lixiviats aérés. (1pt) »
 
 Corrigé, extraits. Q1 : « La matière organique : faible diminution de son pourcentage de 75% en 1960 à 70% en 2013 » (0,25), de même pour les trois autres
-composantes (0,25 chacune) ; « Les ordures ménagères constituent une menace pour l'environnement au Maroc vu la variété de sa composition et son
-enrichissement par le plastique et les métaux qui demandent une longue durée pour leur décomposition dans la nature » (0,5). Q2 : 0,25 + 0,25, puis
-« Les ordures ménagères au Maroc sont caractérisés par leur richesse en matière organique et par leur taux élevé d'humidité » (0,5). Q3 : « le
+composantes (0,25 chacune), dont « Les métaux : augmentation de son pourcentage de 0.4% en 1960 à 2% en 2013 » et « Le papier-carton : diminution importante de son pourcentage de 20% en 1960 à 7% en 2013 » ; « Les ordures ménagères constituent une menace pour l'environnement au Maroc vu la variété de sa composition et son
+enrichissement par le plastique et les métaux qui demandent une longue durée pour leur décomposition dans la nature » (0,5). Q2 : « La matière organique : augmentation de son pourcentage dans les ordures ménagères au Maroc (80%) par rapport à la France (30%) et USA (18%) » ; « L'humidité : augmentation de son taux dans les ordures ménagères au Maroc (60%) par rapport à la France (35%) et USA (33%) » (0,25 + 0,25), puis
+« Les ordures ménagères au Maroc sont caractérisés par leur richesse en matière organique et par leur taux élevé d'humidité » (0,5). Q3 : « Vu que les ordures ménagères du Maroc sont riche en matière organique on peut utiliser comme technique de traitement : le
 compostage et la bio- méthanisation » (0,5). Q4 : « DBO5 : diminution rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins » (0,5) ; « DCO : diminution
-rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins où le DCO diminue légèrement après le 10ème jour » (0,5). Lu sur l'image : DBO₅ de 43 000 mg/L au départ à
-environ 6 000 (aéré) et 32 000 (témoin) au 20ᵉ jour ; DCO de 71 000 à environ 10 000 et 54 000. Q5 : « La diminution de la DBO5 des lixiviats aérés est due à leur oxygénation (aération) d'où
+rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins où le DCO diminue légèrement après le 10ème jour » (0,5). Lu sur l'image : DBO₅ d'environ 44 000 mg/L au départ à
+6 000 (aéré) et 32 000 (témoin) au 20ᵉ jour ; DCO d'environ 71 000 à 11 500 et 54 000 (valeurs approchées, graduations du dessin peu régulières). Q5 : « La diminution de la DCO des lixiviats aérés est expliquée par l'effet de la force du courant d'air qui entraîne la dégradation de la matière oxydable » (0,5) ; « La diminution de la DBO5 des lixiviats aérés est due à leur oxygénation (aération) d'où
 l'augmentation de l'activité des microorganismes aérobies qui oxydent la matière organique » (0,5).
 
 ### 2022 R, exercice 3 (RS 34F, p. 4 et 5 ; RR 34F, p. 3 et 4)
