@@ -124,7 +124,9 @@ export function scenesA(ctx, O) {
         t.vues.forEach((V, i) => { V.s.style.display = i === lg ? "" : "none"; });
         const V = t.vues[lg], { A } = V, c = ENI_E.a / (2 * ENI.v0 ** 2), R = ENI_B.R, tr = lin(p.tr);
         show(V.sg, p.sg);
-        const [a, b] = V.cotes, xm = (A.w / A.k) * tr, th = (lg ? Math.PI : Math.asin(ENI.l / R)) * tr;
+        const [a, b] = V.cotes, xe = A.w / A.k, te = lg ? Math.PI : Math.asin(ENI.l / R);
+        // même v₀, même échelle, donc même horloge : la distance v₀·t est commune aux deux couloirs
+        const s0 = Math.max(xe, R * te) * tr, xm = Math.min(xe, s0), th = Math.min(te, s0 / R);
         a.tr.setAttribute("d", parab(a.x0, A.ye, A.k, c, xm)); a.pt.set(a.x0 + A.k * xm, A.ye - A.k * c * xm * xm);
         b.tr.setAttribute("d", arc(b.x0, A.ye, A.k * R, -1, 0, th)); const [bx, by] = surArc(b.x0, A.ye, A.k * R, -1, th); b.pt.set(bx, by);
         b.dr.set(bx - 15, by, bx - 15 - 48 * (lg ? p.dr : 0), by); b.dr.g.style.opacity = lg && p.dr > 0.3 ? 1 : 0;
@@ -238,7 +240,7 @@ export function scenesA(ctx, O) {
         t.t2.setAttribute("d", arc(x, y0, R, s, 0, 2 * Math.PI * lin(p.tr2), 90)); t.t2.style.opacity = p.tr2 > 0 ? 1 : 0;
         if (p.gh > 0) { const r = (k * CE.B * cercle(CE).R) / p.gh; setC(t.g0, x, y0 + s * r); t.g0.setAttribute("r", r.toFixed(1)); t.g0.style.opacity = 1; } else t.g0.style.opacity = 0;
         t.v.set(X, Y, X + 110 * Math.cos(a) * p.va, Y + s * 110 * Math.sin(a) * p.va, 16); setT(t.vl, X + 110 * Math.cos(a) + 16, Y + s * 110 * Math.sin(a) + 6); show(t.vl, p.va);
-        t.v0.set(x, y0, x + 120 * p.rep, y0, 16); setT(t.v0l, x + 96, y0 + (s < 0 ? 42 : -20)); show(t.v0l, p.rep);
+        t.v0.set(x, y0, x + 92 * p.rep, y0, 16); setT(t.v0l, x + 100, y0 + 10); show(t.v0l, p.rep);
         t.f0.set(x, y0, x, y0 + s * 95, 15); show(t.f0.g, p.f0);
         t.four.forEach((it, i) => { const h = (Math.PI / 6) * i, [U, V] = surArc(x, y0, R, s, h); paraitre(it, i, p.fl); it.f.set(U, V, U - 95 * Math.sin(h), V + s * 95 * Math.cos(h)); it.v.set(U, V, U + 74 * Math.cos(h), V + s * 74 * Math.sin(h), 12); if (i === NF - 1 && p.va > 0) it.v.g.style.opacity = 0; });
         const yc = y0 + s * R; setC(t.cc, x, yc); setT(t.cl, x - 18, yc + 10); setL(t.cr, x, yc, x + R * 0.94, yc); setT(t.crl, x + R / 2 - 8, yc - 16); show(t.ct, p.ctr);

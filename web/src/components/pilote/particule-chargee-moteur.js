@@ -341,7 +341,7 @@ return monterLecon(root, (ctx) => {
         label: "Sur la tangente :",
         reveal: [{ p: { tr: 1 }, d: 2400 }],
         ...VF([
-          ["*m*·d*v*/d*t* = 0", true, "Oui : *F⃗* n’a aucune composante le long de *v⃗*."],
+          ["*m*·d*v*/d*t* = 0", true, "Oui : *F⃗* est perpendiculaire à la tangente."],
           ["*m*·d*v*/d*t* = |*q*|·*v*·*B*", false, "Tu as mis toute la force sur la tangente. Elle est perpendiculaire à *v⃗* : sa projection sur la tangente est nulle.", "Quel angle *F⃗* fait-elle avec *v⃗* ?"],
           ["*m*·*v*²/ρ = 0", false, "Tu as annulé l’accélération normale. C’est elle qui porte la force ; l’accélération tangentielle est d*v*/d*t*.", "Laquelle des deux composantes contient d*v*/d*t* ?"],
         ]),

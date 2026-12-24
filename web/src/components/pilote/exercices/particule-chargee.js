@@ -105,7 +105,7 @@ function figBanc(plaques) {
 function figOblique() {
   const x = 50, xf = 330, y = 112, a = rad(32); let g = ln(x, y - 62, xf, y - 62, ENC, 7) + ln(x, y + 62, xf, y + 62, ENC, 7);
   g += fl(x, y, xf + 50, y, GRIS, 1.6) + txt(xf + 46, y + 24, it("x")) + fl(x, y + 40, x, 14, GRIS, 1.6) + txt(x - 16, 24, it("y"));
-  g += fl(x, y, x + 88 * Math.cos(a), y - 88 * Math.sin(a)) + vec(x + 92, y - 34, "V") + txt(x + 104, y - 29, "0", "middle", ENC, 13);
+  g += fl(x, y, x + 88 * Math.cos(a), y - 88 * Math.sin(a)) + vec(x + 96, y - 24, "V") + txt(x + 108, y - 19, "0", "middle", ENC, 13);
   g += `<path d="M${x + 44} ${y}A44 44 0 0 0 ${(x + 44 * Math.cos(a)).toFixed(1)} ${(y - 44 * Math.sin(a)).toFixed(1)}" fill="none" stroke="${ENC}" stroke-width="1.8"/>` + txt(x + 60, y - 9, it("α"));
   g += txt(x - 16, y + 7, "O") + `<circle cx="${xf}" cy="${y}" r="5" fill="${ENC}"/>` + txt(xf - 4, y + 26, "S") + cot(xf - 60, y - 58, xf - 60, y + 58, "d", xf - 74, y - 22) + cot(x, y + 92, xf, y + 92, "L", (x + xf) / 2, y + 85);
   return svg(400, 214, "Schéma, sans échelle : deux plaques horizontales de longueur L, distantes de d ; le proton entre en O, au milieu, avec une vitesse V₀ qui fait un angle α avec l’axe Ox ; S est au bout des plaques, à la hauteur de O", g);
