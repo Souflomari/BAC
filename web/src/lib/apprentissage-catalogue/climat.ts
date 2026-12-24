@@ -49,7 +49,7 @@ export const CLIMAT: CatalogueLecon = {
     chlore: { capacites: [], juste: null, options: [{ t: "Une seule : une réaction, une mo", e: "aucune" }, { t: "Deux : une molécule par réaction", e: "aucune" }, { t: "Des milliers, l’une après l’autr", e: "aucune" }] },
     "ozone-ou-serre": { capacites: EFFETS, juste: 0, options: [{ t: "Le trou laisse passer des ultrav", e: "aucune" }, { t: "Le trou laisse passer la chaleur", e: "cli.un-gaz-pour-un-autre" }, { t: "Le trou est percé par la chaleur", e: "cli.un-gaz-pour-un-autre" }] },
     "deux-ozones": { capacites: EFFETS, juste: 0, options: [{ t: "Il irrite les poumons et retient", e: "aucune" }, { t: "Il monte peu à peu et répare le", e: "cli.ozone-toujours-bon" }, { t: "Il arrête les ultraviolets et pr", e: "cli.ozone-toujours-bon" }] },
-    pluies: { capacites: EFFETS, juste: 0, options: [{ t: "Les oxydes de soufre et d’azote", e: "aucune" }, { t: "Le CO₂ des fumées, qui est bien", e: "aucune" }, { t: "Les CFC et le chlore contenus da", e: "cli.un-gaz-pour-un-autre" }] },
+    pluies: { capacites: EFFETS, juste: 0, options: [{ t: "Les oxydes de soufre et d’azote", e: "aucune" }, { t: "Le CO₂ des fumées, qui est bien", e: "cli.un-gaz-pour-un-autre" }, { t: "Les CFC et le chlore contenus da", e: "cli.un-gaz-pour-un-autre" }] },
     sources: { capacites: DONNEES, juste: 0, options: [{ t: "La chaleur de la Terre est une é", e: "aucune" }, { t: "Le gaz naturel est une énergie r", e: "cli.naturel-renouvelable" }, { t: "L’uranium est une énergie fossil", e: "cli.naturel-renouvelable" }] },
     irradie: { capacites: [], juste: null, options: [{ t: "Beaucoup : elles sont devenues r", e: "aucune" }, { t: "Autant que sur des fraises ordin", e: "aucune" }, { t: "Rien : une fraise n’est jamais r", e: "aucune" }] },
     iode: { capacites: ATOME, juste: 0, options: [{ t: "Il est tombé sur l’herbe, puis p", e: "aucune" }, { t: "Le rayonnement de la centrale a", e: "cli.irradie-radioactif" }, { t: "Ils ont côtoyé des personnes déj", e: "cli.irradie-radioactif" }] },
@@ -72,8 +72,8 @@ export const CLIMAT: CatalogueLecon = {
       capacites: ["svt-pc 3.2.2", "svt-pc 3.2.3", "svt-pc 3.2.6"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "la mauvaise opération": "cli.mauvaise-operation",
-        "une seule figure lue": "cli.une-seule-figure",
         "un gaz pris pour un autre": "cli.un-gaz-pour-un-autre",
+        "une valeur lue au mauvais endroit": "cli.mauvaise-lecture",
         "mesure qui vise une autre cause": "cli.mesure-autre-cause",
       },
     },
@@ -83,6 +83,7 @@ export const CLIMAT: CatalogueLecon = {
         "une valeur lue au mauvais endroit": "cli.mauvaise-lecture",
         "la mauvaise opération": "cli.mauvaise-operation",
         "observation, hypothèse et problème échangés": "cli.roles-des-phrases",
+        "mesure qui vise une autre cause": "cli.mesure-autre-cause",
       },
     },
     "quel-gaz": {
@@ -94,11 +95,12 @@ export const CLIMAT: CatalogueLecon = {
       },
     },
     "atome": {
-      capacites: ["svt-pc 3.3.2", "svt-pc 3.3.3", "svt-pc 3.3.4", "svt-pc 3.3.7"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-pc 3.3.2", "svt-pc 3.3.3", "svt-pc 3.3.7"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "plus rien après deux demi-vies": "cli.plus-rien",
         "une demi-vie de trop ou de moins": "cli.demi-vies-mal-comptees",
         "un objet irradié cru radioactif": "cli.irradie-radioactif",
+        "irradiation et contamination confondues": "cli.irradie-radioactif",
         "la chaleur ou la dilution crue détruire la radioactivité": "cli.noyau-detruit",
         "la mauvaise opération": "cli.mauvaise-operation",
         "mesure qui vise une autre cause": "cli.mesure-autre-cause",
@@ -109,7 +111,7 @@ export const CLIMAT: CatalogueLecon = {
       erreurs: {
         "avis sans donnée": "cli.avis-sans-donnee",
         "données sans avis": "cli.donnees-sans-avis",
-        "une seule figure lue": "cli.une-seule-figure",
+        "une donnée qui appuie l’avis contraire": "aucune",
       },
     },
     "partie-un": {
@@ -128,9 +130,8 @@ export const CLIMAT: CatalogueLecon = {
       capacites: ["svt-pc 3.2.2", "svt-pc 3.2.3"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "une valeur lue au mauvais endroit": "cli.mauvaise-lecture",
-        "effet retourné": "cli.effet-retourne",
-        "le chlore cru consommé": "cli.chlore-consomme",
         "un gaz pris pour un autre": "cli.un-gaz-pour-un-autre",
+        "le chlore cru consommé": "cli.chlore-consomme",
       },
     },
   },

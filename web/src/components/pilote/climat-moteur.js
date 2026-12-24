@@ -355,7 +355,7 @@ const mots = {
   irradiation: { t: "irradiation", d: "Recevoir un rayonnement venu d’une source. Quand on s’éloigne de la source, cela s’arrête." },
   contamination: { t: "contamination", d: "Avoir de la matière radioactive sur soi ou en soi. On l’emporte avec soi, et elle continue d’émettre." },
   "demi-vie": { t: "demi-vie", d: "Le temps au bout duquel il reste la moitié des noyaux radioactifs. Un sujet la dit utile pour dater des fossiles : on date en fait des roches ou des restes." },
-  "dechets-nucleaires": { t: "déchets nucléaires", d: "Des matières radioactives dont on n’a plus l’usage. On les classe selon leur activité et leur durée de vie, puis on les isole." },
+  "dechets-nucleaires": { t: "déchets nucléaires", d: "Des matières radioactives dont on n’a plus l’usage. On les classe selon leur activité et leur durée de vie, puis on les isole. Au bac, le type B : faible activité, longue durée de vie." },
   geothermie: { t: "géothermie", d: "On utilise la chaleur interne de la Terre pour chauffer, ou pour produire de l’électricité." },
 };
 
@@ -364,10 +364,11 @@ const PIEGES = [
   [["rayons", "rappel"], "le rayonnement que les gaz retiennent", "l’exercice 1"],
   [["riziere", "solutions", "methanotrophes"], "le maillon commun", "l’exercice 2"],
   [["hypothese", "captage"], "problème, hypothèse, description", "l’exercice 3"],
-  [["ozone-ou-serre", "deux-ozones", "pluies", "mesures", "cycle"], "un gaz pour un autre", "l’exercice 4"],
+  [["ozone-ou-serre", "pluies", "mesures", "sources"], "un gaz ou une énergie pour une autre", "l’exercice 4"],
   [["demi-vie", "iode", "proteger"], "ce qui reste, ce qui voyage", "l’exercice 5"],
   [["bac-nucleaire"], "une réponse avec toutes les figures", "l’exercice 6"],
-  [["sources"], "les mots de la première partie", "l’exercice 7"],
+  [["deux-ozones"], "les deux ozones", "l’exercice 7"],
+  [["cycle"], "le chlore, qui recommence", "l’exercice 8"],
 ];
 function finHTML() {
   const { phrase } = ctx.bilan(), paris = [];

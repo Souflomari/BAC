@@ -112,7 +112,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 
 ### Partie 1. Ce qui retient la chaleur
 
-**2. `tyndall`, P** · tag « Londres, 1859 »
+**2. `tyndall`, P** · tag « Londres, vers 1860 »
 - Scène : `tubes` : un tube entre une plaque chaude et un détecteur ; quatre étiquettes de gaz, sans mesure.
 - Texte : « John Tyndall remplit un tube de gaz, devant une plaque chaude. » « Au bout, un détecteur mesure la chaleur qui traverse. » « Quel gaz en arrête une partie ? »
 - « Le diazote et le dioxygène, presque tout l'air » : « C'est ce qui est le plus abondant. Pourtant, ils laissent passer presque toute cette chaleur. »
@@ -229,11 +229,11 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 
 **18. `hypothese`, écrire, puis Q** · 0,75 pt sur 1,5 · sujet « proposer une hypothèse » · tag « Sciences Physiques, 2026 normale »
 - Scène : le document 1 (température selon la profondeur, hiver et été) et le document 2 en schéma (surface dégelée en 2004 et en 2016). À côté, la description du corrigé, mot pour mot (0,75).
-- Texte : la question 1, mot pour mot. « Le [[pergelisol|pergélisol]] est un sol gelé toute l'année. Sa surface dégelée a augmenté. » « Écris ton hypothèse, puis cherche la phrase qui en est une. »
+- Texte : la question 1, mot pour mot. « Le [[pergelisol|pergélisol]] est un sol gelé toute l'année. À Yamal, une partie a dégelé, et elle s'étend. » « Écris ton hypothèse, puis cherche la phrase qui en est une. »
 - ✓ « Le réchauffement du climat ferait dégeler ce sol » : « Oui : une cause possible, qu'on pourra vérifier. Le corrigé accepte toute hypothèse logique. »
-- ✗ « La surface dégelée augmente de 2004 à 2016 » (K11) : « C'est la description. Une hypothèse propose une cause. » Indice : « Cette phrase explique-t-elle, ou décrit-elle ? »
+- ✗ « L'étendue dégelée augmente de 2004 à 2016 » (K11) : « C'est la description. Une hypothèse propose une cause. » Indice : « Cette phrase explique-t-elle, ou décrit-elle ? »
 - ✗ « On devrait protéger ce sol gelé du réchauffement » : « C'est une opinion. Elle ne dit pas pourquoi le sol dégèle. » Indice : « Laquelle répond à la question *pourquoi* ? »
-- Après, à cocher sur sa feuille : « elle propose une cause » ; « elle parle de la surface dégelée » ; « des mesures pourraient la vérifier ».
+- Après, à cocher sur sa feuille : « elle propose une cause » ; « elle parle de l'étendue dégelée » ; « des mesures pourraient la vérifier ».
 
 **19. `verifier`, M (`ctl: lignes`)** · 1,25 pt sur 1,75 · sujet « relier, puis vérifier »
 - Scène : les documents 3 et 4 ; la remarque du sujet sur les deux bactéries ; l'hypothèse de l'étape d'avant, épinglée en haut.
@@ -351,7 +351,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - « Déduit » : aucun corrigé ne propose de mesure sur le nucléaire.
 
 **34. `balance`, M (`ctl: schema`, ranger)** · 1 pt · sujet « avantages et dangers » · tag « Sciences Physiques, 2021 rattrapage »
-- Scène : une balance vide et un bac « ne répond pas à la question » ; sept cartes mêlées.
+- Scène : une balance vide et un bac « ne répond pas à la question » ; huit cartes mêlées (la huitième : « beaucoup d'électricité produite », avantage du corrigé 2017 R).
 - Texte : la question V, mot pour mot. « Elle parle de production d'énergie. » « Range chaque carte. »
 - Avantages : « pas de gaz à effet de serre à la centrale », « un faible coût de production ». Dangers : « les fuites radioactives lors d'un accident », « des déchets actifs très longtemps », « l'eau réchauffée autour des centrales ». Hors question : « des examens médicaux », « la stérilisation d'aliments ».
 - Erreurs : gaz à effet de serre côté danger (K7), « La centrale ne brûle rien. Que rejette une combustion ? » ; médecine côté avantage, « C'est un usage de la radioactivité, pas de l'énergie nucléaire. »
@@ -459,14 +459,14 @@ Dérogation à B5 : « une centrale peut exploser comme une bombe » (bible, M3)
 
 | Gabarit | Niv. | Capacité | Donné et demandé | Leurres (conception) |
 |---|---|---|---|---|
-| G1 `effet-serre` | 1 | 3.2.2, 3.2.3 | Trois tubes de gaz : la chaleur qui traverse, la part dans l'air. Le gaz le plus actif ; la planète en gagne ou en perd, sens et raison ; quatre maillons à ranger | gaz le plus abondant ; ultraviolets (K1) ; effet retourné |
-| G2 `relier-figures` | 2 | 3.2.2, 3.2.3, 3.2.6 | Une activité tirée (élevage, riz, décharges, transport), trois tableaux. Une émission (2 %), la phrase qui relie deux figures, la mesure qui agit sur la cause | l'autre gaz ; une seule figure ; division ; mesure d'un autre problème (K2) |
+| G1 `effet-serre` | 1 | 3.2.2, 3.2.3 | Trois tubes, chacun avec autant de gaz que l'air au-dessus du sol : la chaleur qui traverse, la part dans l'air. Le gaz le plus actif ; la planète en gagne ou en perd, sens et raison ; quatre maillons à ranger | gaz le plus abondant ; ultraviolets (K1) ; effet retourné |
+| G2 `relier-figures` | 2 | 3.2.2, 3.2.3, 3.2.6 | Une activité tirée (élevage, riz, décharges, transport), trois tableaux. Une émission (2 %), la phrase qui relie deux figures, la mesure qui agit sur la cause | l'autre gaz ; figure mal lue ; division ; mesure d'une autre activité ou d'un autre problème (K2) |
 | G3 `probleme-hypothese` | 2 | 3.2.1, 3.2.3 | Deux séries, deux dates. L'écart, le problème, l'hypothèse, la mesure qui la vérifierait | observation, hypothèse, problème et opinion échangés (K11) ; mauvaise date |
 | G4 `quel-gaz` | 1 | 3.2.4, 3.2.6 | Deux situations (serre, ozone d'en haut, pluie acide). Le gaz de l'une, la mesure pour l'autre, une énergie renouvelable | gaz ou mesure d'un autre phénomène (K2) ; gaz naturel, uranium (K7) |
-| G5 `atome` | 2 | 3.3.2, 3.3.3, 3.3.4, 3.3.7 | Un isotope et 2 à 5 demi-vies ; une situation ; une fuite. Ce qui reste ; irradiation ou contamination ; la mesure de protection | « rien » (K5) ; un rang de trop ou de moins ; « devient une source » (K4) ; chauffer ou diluer |
-| G6 `opinion` | 3 | 3.2.5, 3.3.5, 3.3.6 | Deux documents, une décision. La copie complète parmi trois, pour un avis tiré au sort ; puis la donnée qui appuie l'avis contraire | avis sans donnée, données sans avis (K8) |
+| G5 `atome` | 2 | 3.3.2, 3.3.3, 3.3.7 | Un isotope et 2 à 5 demi-vies ; une situation ; une fuite. Ce qui reste ; irradiation ou contamination ; la mesure de protection | « rien » (K5) ; un rang de trop ou de moins ; « devient une source » (K4) ; chauffer ou diluer |
+| G6 `opinion` | 3 | 3.2.5, 3.3.5, 3.3.6 | Deux documents, une décision. La copie complète parmi trois, pour un avis tiré au sort ; puis la donnée qui appuie l'avis contraire | avis sans donnée, données sans avis (K8) ; donnée de l'autre camp |
 | G7 `partie-un` | 1 | 3.2, 3.3 | Items officiels, mot pour mot : deux QCM de deux thèmes, puis une proposition vraie parmi trois | ceux des sujets |
-| G8 `ozone-altitude` | 3 | 3.2.2, 3.2.3 | Forme 2020 R, questions 1 et 2-a : l'ozone selon l'altitude, deux années, et le ClO. Lire, décrire, expliquer | mauvais axe ; années échangées ; chlore dit consommé |
+| G8 `ozone-altitude` | 3 | 3.2.2, 3.2.3 | Forme 2020 R, questions 1 et 2-a : l'ozone selon l'altitude, deux années, et le ClO. Lire, décrire, expliquer | mauvais axe ; valeur d'une seule année ; chlore dit consommé |
 
 Laissés dehors : l'électricité du Maroc (2017 R, question 2) est dans `seul-opinion` ; le lieu final de stockage du CO₂ (2024 N, question 2) n'est pas enseigné, donc pas demandé. K6 et K9 se travaillent dans la leçon seulement.
 
@@ -480,7 +480,7 @@ Laissés dehors : l'électricité du Maroc (2017 R, question 2) est dans `seul-o
 | 2019 R, II-4 : déchets « type B », « faible activité » | La classification française dit moyenne activité à vie longue. Garder la réponse officielle en exercice, hors du fil |
 | 2021 R, III-3 : la demi-vie « utilisée pour la datation absolue des fossiles » | Réponse officielle ; le verbe exact se dit « des roches et des restes » : en fiche |
 | Le méthane « se transforme en CO₂ » (2026 N) | Des microbes l'oxydent là où il y a du dioxygène. Un CO₂ réchauffe moins qu'un CH₄ : ne pas le poser en question |
-| 2017 R : 4260 PBq d'iode, décès estimés | Données du sujet. L'UNSCEAR (2000) retient 1760 PBq d'iode 131. Aucun nombre de morts dans nos propres phrases |
+| 2017 R : 4260 PBq d'iode, décès estimés | Données du sujet. L'UNSCEAR (2000) retient 1760 PBq d'iode 131. Une note dit que ces nombres sont ceux du sujet et cite l'estimation du Forum Tchernobyl : jusqu'à 4000 décès parmi les personnes les plus exposées ([S : [OMS, 5 septembre 2005](https://www.who.int/news/item/05-09-2005-chernobyl-the-true-scale-of-the-accident)]) |
 | 2019 R, II-1 : « L'effet de serre est le résultat de la pollution de l'air par : » (b, le méthane) | Le phénomène est naturel ; la pollution l'aggrave. Répondre b, et le dire à `regler` |
 | 2021 R, IV-2 : le méthane « provient de l'utilisation des produits chimiques dans le domaine agricole », *faux* | Des microbes le produisent, sans dioxygène. À mettre près de 2022 N, en exercice |
 | 2024 N, corrigé 3 : « Diminution de la dissolution du CO₂ » | L'absorption monte de 15 à 20 Gt/an ; c'est la **part** absorbée qui baisse (60 %, puis 44 %). `boucle` dit « une part plus faible » |
@@ -510,5 +510,11 @@ Deux lecteurs neufs (pédagogie, fidélité au bac), 36 constats. Vérifiés sur
 - Réponses reconnaissables à leur forme : `ozone-ou-serre`, `pluies`. Question en oui ou non : `deux-ozones`. Réécrites.
 - Ajoutés : `halte`, le point d'arrêt ; un second exemple d'opinion, pour ne pas laisser celui du corrigé passer pour la position de la leçon.
 - Allégés : `relier` (un seul geste), `bac-copie` (la ligne à choisir). Les questions du bac trop longues vont dans l'énoncé replié, mot pour mot.
+
+**Relecture de la leçon écrite (24 décembre).** Deux lecteurs neufs, science et exercices ; chaque constat vérifié dans le code et les sujets.
+- Leurres qui étaient justes : « brûler moins de charbon » contre les pluies acides (l'item 2021 R en fait la source principale des oxydes d'azote). Donnée qui contredisait la réponse : tubes de gaz pur (`effet-serre`), forêt qui absorbait davantage (`probleme-hypothese`).
+- Erreurs corrigées : la règle des dix demi-vies, la citation de 2026 N (« la variation de la température a augmenté »), les deux flèches vers l'atmosphère du document 4 de 2026 N, « goitre » mis pour cancer de la thyroïde dans 2017 R.
+- `seul-opinion` donne maintenant une ligne sur le nucléaire ; `balance` a autant de cartes sourcées des deux côtés que les corrigés en donnent.
+- Laissé : 1,2 mol/L de CO₂ dans l'océan est la valeur du sujet 2024 N, dite comme telle.
 
 **Fichiers à déclarer** (kit 08) : les mêmes que pour `cycles` (`cycles-de-developpement.md`, fin du §14), avec `climat`.
