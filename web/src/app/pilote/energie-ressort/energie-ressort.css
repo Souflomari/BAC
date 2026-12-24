@@ -41,3 +41,6 @@
 
 /* les trois énergies, au-dessus des curseurs */
 .pilote[data-pilote="energie-ressort"] .er-res { margin: 6px 0 4px; font: 700 1.25rem var(--font-ui); font-variant-numeric: tabular-nums; }
+
+/* une formule courte ne se coupe pas en fin de ligne */
+.pilote[data-pilote="energie-ressort"] .er-nc { white-space: nowrap; }

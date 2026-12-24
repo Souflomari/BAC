@@ -117,15 +117,15 @@ export function scenesB(ctx, O, FIN) {
         c.sp = L(g, "k-ink", 9, 0, 0, 0, 0, { "stroke-linecap": "butt" }); c.sc = L(g, "k-a", 9, 0, 0, 0, 0, { "stroke-linecap": "butt" });
         c.lp = lab(g, 0, 0, "*E*_{pe}", "nw-g s-ink", "start"); c.lc = lab(g, 0, 0, "*E*_{c}", "nw-g s-a", "start");
         c.p = point(g, 0, 0, "s-ink", 9);
-        c.ba = E("g", {}, g); L(c.ba, "k-ink", 2.5, 776, YH, 984, YH);
-        c.r = [["s-a", "*E*_{c}", "s-a"], ["s-ink", "*E*_{pe}", "s-ink"], ["s-dim", "*E*_{m}", "s-ink"]].map(([cl, n, t], i) => { const x = 790 + i * 68; lab(c.ba, x + 23, YH + 36, n, `nw-l ${t}`, "middle"); return E("rect", { x, width: 46, class: cl }, c.ba); });
+        c.ba = E("g", {}, g); L(c.ba, "k-ink", 2.5, 812, YH, 990, YH);
+        c.r = [["s-a", "*E*_{c}", "s-a"], ["s-ink", "*E*_{pe}", "s-ink"], ["s-dim", "*E*_{m}", "s-ink"]].map(([cl, n, t], i) => { const x = 824 + i * 58; lab(c.ba, x + 20, YH + 36, n, `nw-l ${t}`, "middle"); return E("rect", { x, width: 40, class: cl }, c.ba); });
         c.m = montage(g, OX, 740);
       },
       render(s) {
         const p = s.p, c = s.cu, OX = c.OX, ux = 290 / p.xmax, uy = 268 / p.emax, Xx = (x) => OX + ux * x, Y = (e) => YH - uy * e;
-        const w = Math.sqrt(p.K / M), S = p.q < 1 ? amorti(p.X, FRO.T, p.q) : libre({ X: p.X, w }), t = duree(p);
-        const x = p.mv > 0.5 ? S.x(t) : p.x, em = p.mv > 0.5 && p.q < 1 ? S.em(p.K, t) : epe(p.K, p.X), ep = epe(p.K, x);
-        const n = ou(p.num);
+        const w = Math.sqrt(p.K / M), fr1 = p.eau === "1", S = fr1 ? amorti(p.X, FRO.T, p.q) : libre({ X: p.X, w }), t = duree(p);
+        const x = p.mv > 0.5 ? S.x(t) : p.x, em = p.mv > 0.5 && fr1 ? S.em(p.K, t) : epe(p.K, p.X), ep = epe(p.K, x);
+        const n = ou(p.num) * (p.pase === 5 || p.pase === 20 ? 1 : 0);                    // l'échelle change d'un coup : jamais de nombres intermédiaires
         c.gr.style.opacity = 0.45 * n; c.tx.style.opacity = n;
         const cle = [p.xmax, p.emax, p.pasx, p.pase].join("|");
         if (n > 0 && c.cle !== cle) {
@@ -141,18 +141,19 @@ export function scenesB(ctx, O, FIN) {
         const eo = ou(p.em), xe = Xx(-p.xmax);
         setL(c.em, xe, Y(em), xe + (2 * p.xmax * ux) * eo, Y(em)); c.em.style.opacity = eo > 0.01 ? 1 : 0;
         setT(c.lm, xe - 10, Y(em) + 9); c.lm.style.opacity = eo;
-        const d0 = ou(p.em0) * (Math.abs(em - epe(p.K, p.X)) > 0.04 * p.emax ? 1 : 0);
+        const d0 = ou(p.em0) * ou((epe(p.K, p.X) - em) / p.emax / 0.06 - 2);            // quand les deux noms ne se touchent plus
         setL(c.e0, xe, Y(epe(p.K, p.X)), Xx(p.xmax), Y(epe(p.K, p.X))); c.e0.style.opacity = d0; setT(c.l0, xe - 10, Y(epe(p.K, p.X)) + 8); c.l0.style.opacity = d0;
         const Xe = Math.sqrt(em / (0.05 * p.K)); c.bo.style.opacity = ou(p.bords) * (n > 0.5 ? 0 : 1);
         setL(c.b1, Xx(-Xe), Y(em), Xx(-Xe), YH); setL(c.b2, Xx(Xe), Y(em), Xx(Xe), YH); setT(c.t1, Xx(-Xe), YH + 34); setT(c.t2, Xx(Xe), YH + 34);
         const X0 = Xx(x), hp = uy * ep, hc = uy * (em - ep), cote = x < 0 ? -1 : 1;
         setL(c.sp, X0, YH, X0, Y(ep)); c.sp.style.opacity = ou(p.sp); setL(c.sc, X0, Y(ep), X0, Y(em)); c.sc.style.opacity = ou(p.sc) * (hc > 1 ? 1 : 0);
-        c.lp.setAttribute("text-anchor", cote < 0 ? "end" : "start"); c.lc.setAttribute("text-anchor", cote < 0 ? "start" : "end");
-        setT(c.lp, X0 + cote * 14, YH - 14); c.lp.style.opacity = hp > 26 ? ou(p.sp) : 0; setT(c.lc, X0 - cote * 14, Y(em) + 38); c.lc.style.opacity = hc > 26 ? ou(p.sc) : 0;
+        const dx = X0 - OX, gc = dx > 60 || (dx <= -28 && dx > -107), pp = p.bords > 0.5 && Math.abs(x) > 0.6 * p.X && Math.abs(x) < 0.95 * p.X ? -cote : cote;   // E_c évite les nombres de l'axe, Eₚₑ le bord Xₘ
+        c.lc.setAttribute("text-anchor", gc ? "end" : "start"); c.lp.setAttribute("text-anchor", pp < 0 ? "end" : "start");
+        setT(c.lp, X0 + pp * 14, YH - 14); c.lp.style.opacity = hp > 26 ? ou(p.sp) : 0; setT(c.lc, X0 + (gc ? -14 : 14), Y(em) + 38); c.lc.style.opacity = hc > 26 ? ou(p.sc) : 0;
         setC(c.p, X0, Y(ep)); c.p.style.opacity = b - a > 0.02 ? 1 : 0;
         c.ba.style.opacity = ou(p.barres);
         [em - ep, ep, em].forEach((e, i) => { const h = Math.max(0, uy * e); c.r[i].setAttribute("height", h.toFixed(1)); c.r[i].setAttribute("y", (YH - h).toFixed(1)); });
-        c.m.set(X0, b - a > 0.02 ? Y(ep) + 10 : YH);
+        c.m.set(X0, b - a > 0.02 && p.sp < 0.05 ? Y(ep) + 10 : YH);
       },
     },
 
@@ -163,7 +164,7 @@ export function scenesB(ctx, O, FIN) {
         [0.2, 0.4, 0.6].forEach((u) => lab(g, G.X(u), 436, fr(u, 1), "nw-s s-c", "middle"));
         plein(g, (u) => epe(K, X * Math.cos((2 * PI * u) / T0)), 0, D, G);
         e.c = E("g", {}, g); plein(e.c, (u) => EM - epe(K, X * Math.cos((2 * PI * u) / T0)), 0, D, G, "k-ink", 4.5, { "stroke-dasharray": "14 8" });
-        e.n = E("g", {}, g); lab(e.n, G.X(0.075), G.Y(17.6), "I", "nw-g s-ink", "start"); lab(e.n, G.X(0.235), G.Y(17.6), "II", "nw-g s-ink", "end");
+        e.n = E("g", {}, g); lab(e.n, G.X(T0 / 2), G.Y(20.7), "I", "nw-g s-ink", "middle"); lab(e.n, G.X(0.75 * T0), G.Y(20.7), "II", "nw-g s-ink", "middle");
         e.v = E("g", {}, g); lab(e.v, G.X(0.35), G.Y(20.6), "*E*_{pe}", "nw-g s-ink", "start"); lab(e.v, G.X(0.505), G.Y(20.6), "*E*_{c}", "nw-g s-a", "start");
         e.b = E("g", {}, g);
         const H = graphe(e.b, { x0: 130, x1: 880, y0: 500, y1: 660, u: D, v0: -4.4, v1: 4.4, gu: 0.1, lv: [[4, "4"], [-4, "−4"]], nv: "*x* (cm)", nu: "" });
@@ -198,7 +199,7 @@ export function scenesB(ctx, O, FIN) {
       build(g, s) {
         const G = (s.s5G = graphe(g, { x0: 130, x1: 850, y0: 180, y1: 600, u0: -4, u: 4, v0: 0, v1: 50, gu: 1, gv: 10, lv: [[10, "10"]], nv: "*E*_{pe} (mJ)", nu: "" }));
         [[0, "0"], [1, "0,01"]].forEach(([u, t]) => lab(g, G.X(u), 636, t, "nw-s s-c", "middle"));
-        lab(g, 940, 690, "*x*_{G} (m)", "nw-l s-ink", "end");
+        lab(g, 940, 690, "*x* (m)", "nw-l s-ink", "end");
         plein(g, (x) => epe(S25.K, x), -4, 4, G, "k-ink", 5);
         for (const u of [-4, 4]) E("path", { d: [0, 1, 2, 3, 4, 5, 6].map((i) => `M${G.X(u)} ${G.Y(i * 5.6)}l${u < 0 ? -16 : 16} -12`).join("") + `M${G.X(u)} ${G.Y(0)}V${G.Y(40)}`, class: "k-ink nofill", "stroke-width": 2.5 }, g);
         s.s5a = E("g", {}, g); L(s.s5a, "k-a", 4, G.X(0), G.Y(S25.E), G.X(4), G.Y(S25.E), { "stroke-dasharray": "10 8" }); point(s.s5a, G.X(4), G.Y(S25.E)); lab(s.s5a, G.X(0) + 16, G.Y(S25.E) - 14, "40 mJ", "nw-g s-a", "start");
@@ -256,7 +257,7 @@ export function scenesB(ctx, O, FIN) {
   };
 
   scene("courbe", {
-    p: { jeu: "cuvette", tit: "", sub: "", K, X, x: X, mv: 0, av: 0, tps: "0", q: 1, pg: 9, pd: 9, em: 0, em0: 0, sp: 0, sc: 0, barres: 0, bords: 0, num: 0, xmax: 5, emax: 24, pasx: 2, pase: 5, tri: 0, rect: 0, bande: 0, x12: 0, c2: 0, noms: 0, bas: 0, rv: 0, rw: 0 },
+    p: { jeu: "cuvette", tit: "", sub: "", K, X, x: X, mv: 0, av: 0, tps: "0", q: 1, eau: "0", pg: 9, pd: 9, em: 0, em0: 0, sp: 0, sc: 0, barres: 0, bords: 0, num: 0, xmax: 5, emax: 24, pasx: 2, pase: 5, tri: 0, rect: 0, bande: 0, x12: 0, c2: 0, noms: 0, bas: 0, rv: 0, rw: 0 },
     build(g) {
       this.ti = titre(g, "", ""); this.G = {};
       Object.keys(J).forEach((k) => { this.G[k] = E("g", {}, g); J[k].build(this.G[k], this); });
@@ -273,10 +274,10 @@ export function scenesB(ctx, O, FIN) {
     build(g) {
       titre(g, "Ce que tu as compris", "");
       this.items = FIN.map((l, i) => {
-        const gg = E("g", {}, g), y = 134 + i * 80;
+        const gg = E("g", {}, g), y = 126 + i * 85;
         lab(gg, 56, y + 8, String(i + 1), "nw-g s-ink", "start");
         lab(gg, 100, y, l[0], "nw-l s-ink", "start");
-        lab(gg, 100, y + 32, l[1], "nw-s s-c", "start");
+        lab(gg, 100, y + 37, l[1], "nw-s s-c", "start");
         return gg;
       });
     },

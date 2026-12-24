@@ -48,6 +48,7 @@ export default {
   },
   g: {
     "er-epe": {
+      "cm non convertis": "i",
       "½ oublié": C("demi"),
       "carré oublié": C("carre"),
       "énergie de pesanteur calculée": C("epe-masse"),
@@ -59,6 +60,7 @@ export default {
       "racine oubliée": "i",
     },
     "er-travail": {
+      "cm non convertis": "i",
       "signe du travail": C("signe-travail"),
       "½ oublié": C("force-constante"),
       "carré de la différence": C("carre-difference"),
@@ -101,6 +103,7 @@ export default {
       "signe du travail": C("signe-travail"),
     },
     "er-amorti": {
+      "cm non convertis": "i",
       "régime apériodique mal reconnu": "osc.regimes-confondus",
       "le frottement oublié": C("em-frottement"),
       "signe du travail": C("signe-travail"),

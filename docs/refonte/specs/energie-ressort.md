@@ -253,3 +253,6 @@ Second passage critique, avant d'écrire. Les quatre sujets cités ont été rel
 - **Conditions dites** : « sans frottement » dans les phrases à retenir ; la conservation de E_m est à vérifier avant de dériver ; V_max, comme dans la leçon 1.
 - **Gabarits** : les nombres écrits d'une correction se soustraient et se convertissent exactement ; ≈ pour un résultat arrondi ; les axes ne portent plus la réponse
   (`er-diagramme-x`) ; dans `er-travail`, le cas symétrique se demande en mots ; chaque retour décrit l'erreur qu'il reconnaît ; tolérance de 3 %.
+- **Vu en mouvement** : `frottement-pari` laissait voir la ligne descendre avant la question, le temps du changement d'étape ; le frottement ne s'allume plus qu'à la
+  révélation. Dans `trois-reglages`, les trois valeurs affichées ont toujours une somme juste, et l'échelle change d'un coup.
+- **Lisibilité** : le pointillé rouge ne traverse plus E_pe, les noms I et II sont posés sur leur courbe, les formules courtes ne se coupent plus en fin de ligne.

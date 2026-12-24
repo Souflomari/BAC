@@ -80,6 +80,7 @@ export const ENERGIE_RESSORT: CatalogueLecon = {
       capacites: ["pc-sm 1.4.5.2", "pc-pc 1.4.5.2", "pc-svt 1.4.4.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "½ oublié": "er.demi",
+        "cm non convertis": "inattention",
         "carré oublié": "er.carre",
         "énergie de pesanteur calculée": "er.epe-masse",
         "écart double, énergie double": "er.ecart-double",
@@ -96,6 +97,7 @@ export const ENERGIE_RESSORT: CatalogueLecon = {
         "la moitié du trajet comptée": "inattention",
         "signe du travail": "er.signe-travail",
         "½ oublié": "er.force-constante",
+        "cm non convertis": "inattention",
         "carré de la différence": "er.carre-difference",
       },
     },
@@ -155,6 +157,7 @@ export const ENERGIE_RESSORT: CatalogueLecon = {
         "signe du travail": "er.signe-travail",
         "carré de la différence": "er.carre-difference",
         "½ oublié": "er.demi",
+        "cm non convertis": "inattention",
         "le frottement rend de l’énergie": "er.frottement-rend",
         "le travail mal attribué": "er.mauvaise-energie",
       },

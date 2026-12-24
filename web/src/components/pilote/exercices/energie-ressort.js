@@ -60,7 +60,7 @@ function figure({ i0 = 0, i1, du, j0 = 0, j1, dv, nu, nv, nomU, nomV, courbes = 
   for (let i = i0; i <= i1; i++) g += ln(X(i * du), 38, X(i * du), y1, GRIS, 0.9, ' stroke-opacity="0.5"');
   for (let j = j0; j <= j1; j++) g += ln(xg, Y(j * dv), xg + 286, Y(j * dv), GRIS, 0.9, ' stroke-opacity="0.5"');
   g += fl(X(0), y1, X(0), 14, ENC, 2) + fl(xg, Y(0), 357, Y(0), ENC, 2);
-  for (const j of nv) g += txt(X(0) - 8, Y(j * dv) + (i0 < 0 ? -5 : 6), net(j * dv), "end", GRIS, 16);
+  for (const j of nv) g += ln(X(0) - 5, Y(j * dv), X(0) + 5, Y(j * dv), ENC, 2) + `<text x="${(X(0) - 10).toFixed(1)}" y="${(Y(j * dv) + 6).toFixed(1)}" text-anchor="end" font-size="16" fill="${GRIS}" stroke="var(--color-surface-base)" stroke-width="5" paint-order="stroke">${net(j * dv)}</text>`;
   for (const i of nu) g += txt(X(i * du), y1 + 19, net(i * du), "middle", GRIS, 16);
   g += txt(X(0) + 12, 24, nomV, "start") + txt(392, y1 + 42, nomU, "end");
   for (const c of courbes) {
@@ -73,8 +73,8 @@ function figure({ i0 = 0, i1, du, j0 = 0, j1, dv, nu, nv, nomU, nomV, courbes = 
 }
 const cell = "border:1px solid var(--color-border-soft);padding:5px 5px;text-align:center";
 const tableau = (L) => `<table style="border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums"><tbody>${L.map((l) => `<tr>${l.map((c, i) => `<t${i ? "d" : "h"} style="${cell}${i ? "" : ";text-align:left"}">${c}</t${i ? "d" : "h"}>`).join("")}</tr>`).join("")}</tbody></table>`;
-/** une donnée chiffrée de l'énoncé ne se coupe pas en fin de ligne */
-const insecable = (s) => s.replace(/\$([^$]+)\$/g, (_, f) => "${" + f + "}$");
+/** une formule courte ne se coupe pas en fin de ligne, dans l'énoncé, les questions, les retours et la correction */
+const insecable = (v) => (typeof v === "string" ? v.replace(/\$([^$]+)\$/g, (m, f) => (f.length <= 48 && !f.startsWith("{") ? "${" + f + "}$" : m)) : Array.isArray(v) ? v.map(insecable) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, insecable(x)])) : v);
 /** la masse que supposent K et T : ordinaire, de 50 g à 1 kg */
 const masseOk = (K, T) => { const m = (K * T * T) / (4 * PI * PI); return m >= 0.05 && m <= 1; };
 const PROPRE = "Les frottements sont négligeables.";
@@ -87,7 +87,7 @@ const GABARITS = [
     titre: "L’énergie d’un ressort",
     niveau: 1,
     capacites: capa(2),
-    erreurs: ["½ oublié", "carré oublié", "énergie de pesanteur calculée", "écart double, énergie double", "carré mal calculé", "K mis au carré", "Eₚₑ dépend de la masse", "sens inversé", "racine oubliée"],
+    erreurs: ["½ oublié", "carré oublié", "énergie de pesanteur calculée", "écart double, énergie double", "carré mal calculé", "K mis au carré", "Eₚₑ dépend de la masse", "sens inversé", "racine oubliée", "cm non convertis"],
     gen(h) {
       const t = tire(() => { const K = 5 * h.int(2, 16), x = h.int(2, 9), m = 50 * h.int(2, 10), y = h.int(2, 9); return { K, x, m, y, E: epe(K, x), F: epe(K, y) }; }, (s) => s.y !== s.x && [1, 2].every((n) => Math.abs((s.m * s.x) / 10 / (n * s.E) - 1) > 0.07) && s.E >= 4 && s.F >= 4 && s.E <= 200 && s.F <= 200);
       const k = h.pick([2, 3, 4]), haut = h.pick([true, false]), dit = (n, up = haut) => `${up ? "multipliée" : "divisée"} par ${n}`;
@@ -98,6 +98,7 @@ const GABARITS = [
         questions: [
           nombre("Calculer $E_{pe}$, en millijoules.", t.E, TOL, "mJ", "Quelle formule donne l’énergie d’un ressort ? L’écart s’y met en mètres, et le résultat est en joules.", [
             [2 * t.E, "Tu as oublié le facteur $\\dfrac12$.", "½ oublié"],
+            [10 * t.E, "L’écart doit être en mètres : 1 cm, c’est 0,01 m, et il est au carré.", "cm non convertis"],
             [5 * t.K * t.x, "Tu as oublié d’élever l’écart au carré.", "carré oublié"],
             [t.m * t.x / 10, "Tu as calculé $m g x$, une énergie de pesanteur. Ici, c’est le ressort qui garde l’énergie.", "énergie de pesanteur calculée"]], "E_pe = ½·K·x²"),
           qcm(h, `Si l’écart est ${haut ? "multiplié" : "divisé"} par ${k}, l’énergie $E_{pe}$ est…`, dit(k * k), [
@@ -128,7 +129,7 @@ const GABARITS = [
     titre: "Le travail du ressort",
     niveau: 2,
     capacites: capa(1, 3),
-    erreurs: ["signe du travail", "½ oublié", "carré de la différence", "la moitié du trajet comptée"],
+    erreurs: ["signe du travail", "½ oublié", "carré de la différence", "la moitié du trajet comptée", "cm non convertis"],
     gen(h) {
       const K = 5 * h.int(2, 16);
       if (h.int(1, 5) === 1) {
@@ -157,6 +158,7 @@ const GABARITS = [
           nombre("Calculer le travail $W(\\vec F)$ de la force du ressort, en millijoules, avec son signe.", t.W, TOL, "mJ", "Calcule $E_{pe}$ au départ, puis à l’arrivée, avec des mètres. Que donne le ressort ?", [
             [-t.W, "La valeur est bonne, pas le signe. Le ressort est-il plus déformé au départ ou à l’arrivée ?", "signe du travail"],
             [2 * t.W, "Tu as oublié le facteur $\\dfrac12$ : la force n’est pas constante.", "½ oublié"],
+            [10 * t.W, "L’écart doit être en mètres : 1 cm, c’est 0,01 m, et il est au carré.", "cm non convertis"],
             [D, "Tu as élevé au carré la différence des positions. Il faut la différence des carrés.", "carré de la différence"],
             [-D, "Tu as élevé au carré la différence des positions, et le signe est à revoir.", "carré de la différence"]], "W(F⃗) = ½·K·(x₁² − x₂²)"),
           nombre("En déduire la variation $\\Delta E_{pe}$ de l’énergie potentielle élastique, en millijoules.", -t.W, TOL, "mJ", "Quelle relation lie $W(\\vec F)$ et $\\Delta E_{pe}$ ?", [[t.W, "Ce que le ressort donne, il le perd : les deux signes sont opposés.", "signe du travail"]], "W(F⃗) = −ΔE_pe"),
@@ -257,7 +259,7 @@ const GABARITS = [
     erreurs: ["½ oublié", "pente divisée au lieu de doublée", "unités de la pente", "carré oublié", "2π oublié", "cm non convertis"],
     gen(h) {
       const t = tire(() => {
-        const K = h.pick([10, 12, 14, 15, 20, 25, 30, 35, 40, 50, 60]), xs = [4, 8, 12, 16, 20], E = xs.map((a) => +(0.05 * K * a * (1 + h.int(-5, 5) / 1000)).toFixed(1)), X = h.pick([3, 5, 6]), m = 50 * h.int(2, 10), v = +(vitesse(epe(K, X), m / 1000)).toFixed(2);
+        const K = h.pick([10, 12, 14, 15, 20, 25, 30, 35, 40, 50, 60]), xs = [2, 6, 10, 14, 18], E = xs.map((a) => +(0.05 * K * a * (1 + h.int(-5, 5) / 1000)).toFixed(1)), X = h.pick([3, 5, 6]), m = 50 * h.int(2, 10), v = +(vitesse(epe(K, X), m / 1000)).toFixed(2);
         return { K, xs, E, X, m, v, T: (2 * PI * X) / 100 / v };
       }, (s) => s.v >= 0.2 && s.v <= 1.5 && s.E[0] >= 1);
       const p = t.K / 2, dv = [1, 2, 5, 10].find((d) => d * 7 >= t.K), j1 = Math.ceil(t.K / dv) + 1;   // la droite passe par le nœud (20 cm² ; K mJ)
@@ -315,7 +317,7 @@ const GABARITS = [
         correction: [
           { t: `À $t=0$, ${bout ? "la vitesse est nulle, donc $E_c=0$" : "le ressort n’est pas déformé, donc $E_{pe}=0$"}. $E_c$ est la courbe ${ecA ? "A" : "B"}.` },
           { t: `Le plus haut de chaque courbe donne $E_m=${netT(t.E)}${MJ}$.` },
-          { t: `Les énergies se répètent toutes les ${net(t.T / 2)} s. Une oscillation en contient deux : $T_0=${netT(t.T)}${u("s")}$.` },
+          { t: `Les énergies se répètent toutes les $${netT(t.T / 2)}${u("s")}$. Une oscillation en contient deux : $T_0=${netT(t.T)}${u("s")}$.` },
           { tex: `X_m=\\sqrt{\\dfrac{2E_m}{K}}=\\sqrt{\\dfrac{2\\times${netT(t.E / 1000)}}{${t.K}}}=${cmT(t.X)}${u("m")}=${t.X}${u("cm")}` },
           { tex: `W(\\vec F)=-\\Delta E_{pe}=${bout ? `-(0-${netT(t.E)})` : `-(${netT(t.E)}-0)`}=${netT(W)}${MJ}` },
         ],
@@ -329,7 +331,7 @@ const GABARITS = [
     titre: "Des crêtes qui baissent",
     niveau: 3,
     capacites: [...capa(3, 5), ...osc(3)],
-    erreurs: ["régime apériodique mal reconnu", "le frottement oublié", "signe du travail", "carré de la différence", "½ oublié", "le frottement rend de l’énergie", "le travail mal attribué"],
+    erreurs: ["régime apériodique mal reconnu", "le frottement oublié", "signe du travail", "carré de la différence", "½ oublié", "le frottement rend de l’énergie", "le travail mal attribué", "cm non convertis"],
     gen(h) {
       const t = tire(() => { const [a, b, k] = h.pick([[4, 2, 1], [6, 3, 1], [5, 3, 1], [4, 3, 1], [5, 4, 1], [6, 4, 1], [4, 2, 2], [5, 2, 2], [6, 3, 2], [5, 3, 2], [6, 2, 2]]), K = 5 * h.int(2, 12), dt = h.pick([0.05, 0.1, 0.2]), n = h.pick([4, 5]); return { a, b, k, K, dt, n, T: n * dt, W: epe(K, a) - epe(K, b) }; }, (s) => masseOk(s.K, s.T) && s.W >= 3 && s.W <= 120 && (s.k === 1 || s.n === 4));
       const S = amorti(t.a, t.T, (t.b / t.a) ** (1 / t.k)), t1 = t.k * t.T, nt = t.k === 1 ? 2 * t.n + 2 : 10, d = epe(t.K, t.a - t.b);
@@ -345,12 +347,12 @@ const GABARITS = [
           nombre("Calculer le travail $W(\\vec F)$ de la force du ressort entre $t_0$ et $t_1$, en millijoules, avec son signe.", t.W, { rel: 0.08 }, "mJ", "$W(\\vec F)=-\\Delta E_{pe}$ : lis $x$ aux deux instants.", [
             [-t.W, "C’est $\\Delta E_{pe}$. Le travail du ressort est son opposé.", "signe du travail"],
             [d, "Tu as élevé au carré la différence des écarts. Il faut la différence des carrés.", "carré de la différence"],
-            [2 * t.W, "Tu as oublié le facteur $\\dfrac12$.", "½ oublié"]], "W(F⃗) = −ΔE_pe"),
+            [2 * t.W, "Tu as oublié le facteur $\\dfrac12$.", "½ oublié"], [10 * t.W, "L’écart doit être en mètres : 1 cm, c’est 0,01 m, et il est au carré.", "cm non convertis"]], "W(F⃗) = −ΔE_pe"),
           nombre("Calculer la variation $\\Delta E_m$ de l’énergie mécanique entre $t_0$ et $t_1$, en millijoules, avec son signe.", -t.W, { rel: 0.08 }, "mJ", "Sur une crête, la vitesse est nulle : que vaut $\\Delta E_c$ ?", [
             [0, "$E_m$ ne se conserve pas : les crêtes baissent.", "le frottement oublié"],
             [t.W, "Le frottement enlève de l’énergie au système : la variation est négative.", "le frottement rend de l’énergie"],
             [-d, "Tu as élevé au carré la différence des écarts.", "carré de la différence"],
-            [-2 * t.W, "Tu as oublié le facteur $\\dfrac12$.", "½ oublié"]], "ΔE_m entre deux crêtes"),
+            [-2 * t.W, "Tu as oublié le facteur $\\dfrac12$.", "½ oublié"], [-10 * t.W, "L’écart doit être en mètres : 1 cm, c’est 0,01 m, et il est au carré.", "cm non convertis"]], "ΔE_m entre deux crêtes"),
           qcm(h, cause[0], cause[1], cause[2], "le rôle du frottement"),
         ],
         correction: [
@@ -365,4 +367,4 @@ const GABARITS = [
   },
 ];
 
-export const EXERCICES = GABARITS.map((e) => ({ ...e, gen(h) { const x = e.gen(h); return { ...x, enonce: insecable(x.enonce) }; } }));
+export const EXERCICES = GABARITS.map((e) => ({ ...e, gen(h) { return insecable(e.gen(h)); } }));
