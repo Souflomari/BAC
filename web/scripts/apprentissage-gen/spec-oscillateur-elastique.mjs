@@ -89,11 +89,14 @@ export default {
       "carrés oubliés": C("racine"),
       "vitesse mal reliée à la position": C("vitesse-hauteur"),
       "accélération du signe de x": C("acceleration-signe"),
+      "accélération maximale placée en O": C("acceleration-extremite"),
+      "mètres au lieu de centimètres": "i",
     },
     "oe-mesures": {
       "durée totale prise pour T₀": "i",
       "carrés oubliés": C("racine"),
       "période proportionnelle à la masse": C("racine"),
+      "grammes non convertis": "i",
       "2π oublié": C("deux-pi"),
     },
     "oe-amorti": {

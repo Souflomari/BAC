@@ -125,7 +125,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 2. Lâcher le solide ===== */
-    { cle: "sens-rappel", beat: 2, scene: "mobile", set: R({ tit: "Le solide est tenu", sub: subM }), sujet: "la force du ressort pointe vers O",
+    { cle: "sens-rappel", beat: 2, scene: "mobile", set: R({ tit: "Le solide est tenu", sub: subM }), sujet: "le sens de la force du ressort",
       text: ["Un solide est accroché à un ressort horizontal. En O, le ressort n’est ni étiré ni comprimé.", "On écarte le solide vers la droite et on le tient immobile."],
       pari: {
         label: "La force du ressort sur le solide est…",
@@ -141,7 +141,7 @@ return monterLecon(root, (ctx) => {
       text: [`On lâche le solide à ${fr(X1, 1)} cm de O, sans le pousser. Aucun frottement.`, "Le voici en O. La force y est nulle."],
       pari: {
         label: "Juste après, le solide…",
-        reveal: [{ p: { v: 1 }, d: 600 }, { p: { av: 2 }, d: 1300, w: 500 }, { p: { av: 3 }, d: 1700, w: 400 }],
+        reveal: [{ p: { v: 1 }, d: 600 }, { p: { av: 2 }, d: 1300, w: 500 }, { p: { av: 3 }, d: 2600, w: 300 }],
         ...BET([
           ["s’arrête en O", "Tu penses que sans force, il n’y a plus de mouvement. Il lui reste sa vitesse : il continue."],
           ["dépasse O", "Il n’y a plus de force, mais il garde sa vitesse.", 1],
@@ -156,7 +156,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { av: 1 }, d: 3600, w: 300 }],
         ...BET([
           ["plus lentement", "Tu penses qu’un ressort dur gêne le mouvement. Il tire plus fort : il ramène le solide plus vite."],
-          ["plus vite", "Il est ramené plus fort à chaque instant.", 1],
+          ["plus vite", "À écart égal, il est ramené plus fort.", 1],
           ["au même rythme", "Tu penses que seul le solide compte. À écart égal, le ressort raide tire plus fort."],
         ]),
         apres: { html: "<p>Compte sur la figure : pendant une oscillation en haut, il y en a deux en bas.</p>" },
@@ -169,7 +169,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           [`${fr(XL, 1)} cm`, true, "Oui : de l’axe jusqu’à une crête."],
           [`${fr(2 * XL, 1)} cm`, false, "Tu as mesuré d’un creux à une crête. L’amplitude part de O.", "D’où part la mesure : du creux, ou de l’axe ?"],
-          [`${fr(XL / 2, 1)} cm`, false, "Tu as compté une graduation pour un trait. Chaque trait du quadrillage vaut 1 cm.", "Entre 0 et 2, combien y a-t-il d’intervalles ?"],
+          [`${fr(XL / 2, 1)} cm`, false, "Tu as compté 1 cm entre deux nombres écrits. Il y en a 2.", "Entre 0 et 2, combien y a-t-il d’intervalles ?"],
         ]),
         apres: { html: "<p>La courbe monte et descend autour de zéro, toujours entre −*X*_{m} et +*X*_{m}.</p>" },
       } },
@@ -180,7 +180,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { per: 1 }, d: 800 }],
         ...VF([
           [`${T} s`, true, "Oui : la courbe reprend la même hauteur, dans le même sens."],
-          [`${fr(T0 / 2, 1)} s`, false, "Tu as pris deux passages par zéro qui se suivent. Entre les deux, le solide n’a fait qu’un demi-tour.", "Au second passage, la courbe va-t-elle dans le même sens ?"],
+          [`${fr(T0 / 2, 1)} s`, false, "Tu as pris deux passages par zéro qui se suivent. Entre les deux, le solide n’a fait qu’une demi-oscillation.", "Au second passage, la courbe va-t-elle dans le même sens ?"],
           [`${fr(2 * T0, 1)} s`, false, "Tu as pris toute la largeur du graphique. Il montre plusieurs oscillations.", "Combien de crêtes vois-tu ?"],
         ]),
         apres: { html: "<p>D’une crête à la suivante, ou entre deux passages par zéro <b>dans le même sens</b>.</p>" },
@@ -189,7 +189,7 @@ return monterLecon(root, (ctx) => {
       text: [`Deux montages identiques. On écarte un solide de ${fr(X1, 0)} cm, l’autre de ${fr(X2, 0)} cm.`, "On les lâche en même temps."],
       pari: {
         label: "Le solide du bas arrive en O…",
-        reveal: [{ p: { av: 1 }, d: 1600, w: 300 }, { p: { av: 2 }, d: 2600, w: 1100 }],
+        reveal: [{ p: { av: 1 }, d: 1250, w: 400 }, { p: { av: 2 }, d: 3750, w: 500 }],
         ...BET([
           ["après l’autre", "Tu penses que deux fois plus de chemin prend plus de temps. Il va aussi deux fois plus vite."],
           ["en même temps", "Deux fois plus de chemin, deux fois plus de vitesse.", 1],
@@ -211,7 +211,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`\vec{P}+\vec{R}+\vec{F}=m\,\vec{a}_G`, "P⃗ + R⃗ + F⃗ = m·a⃗_G"]], html: "<p>C’est la deuxième loi de Newton. On va la projeter sur l’axe.</p>" },
       } },
-    { cle: "signe", beat: 3, scene: "mobile", set: R({ F: 1, tit: "La projection sur l’axe", sub: "l’axe va vers la droite" }), sujet: "Fₓ = −K·x",
+    { cle: "signe", beat: 3, scene: "mobile", set: R({ F: 1, tit: "La projection sur l’axe", sub: "l’axe va vers la droite" }), sujet: "la projection de la force sur l’axe",
       text: ["On compte *x* depuis O. Ici, *x* est positif.", "Regarde le sens de *F⃗* et le sens de l’axe."],
       pari: {
         label: ix("À tout instant, la projection de *F⃗* est…"),
@@ -223,7 +223,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>*x* > 0 donne *F*_{x} &lt; 0. *x* &lt; 0 donne *F*_{x} > 0. Le signe moins veut dire « vers O ».</p>" },
       } },
-    { cle: "ed", beat: 3, scene: "mobile", set: R({ F: 1, tps: dates(0, T0), tit: "La deuxième loi, projetée", sub: subM }), sujet: "l’équation différentielle ẍ + (K/m)·x = 0",
+    { cle: "ed", beat: 3, scene: "mobile", set: R({ F: 1, tps: dates(0, T0), tit: "La deuxième loi, projetée", sub: subM }), sujet: "l’équation différentielle du mouvement",
       text: ["On projette la deuxième loi sur l’axe."],
       deriv: [
         { tex: tx`-K\,x=m\,a_x`, alt: "−K·x = m·aₓ", r: "*P⃗* et *R⃗* sont verticales" },
@@ -235,7 +235,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["*ẍ* + (*K*/*m*)·*x* = 0", true, "Oui : on passe tout du même côté et on divise par *m*."],
           ["*ẍ* − (*K*/*m*)·*x* = 0", false, "Tu as perdu un signe en changeant de côté. Avec ce signe, le solide s’éloignerait sans revenir.", "Ajoute *K*·*x* des deux côtés de la première ligne. Que reste-t-il à gauche ?"],
-          ["*ẍ* + (*m*/*K*)·*x* = 0", false, "Tu as divisé par *K*. Il faut laisser *ẍ* seule : c’est *m* qui la multiplie.", "Quel facteur est devant *ẍ* ?"],
+          ["*ẍ* + (*m*/*K*)·*x* = 0", false, "Tu as retourné la fraction. *ẍ* est multipliée par *m* : on divise tout par *m*.", "Quel facteur est devant *ẍ* ?"],
         ]),
         apres: { html: "<p>C’est l’[[ed|équation différentielle]] du mouvement. Elle dit : plus tu es loin de O, plus tu es ramené fort.</p>" },
       } },
@@ -243,7 +243,7 @@ return monterLecon(root, (ctx) => {
       text: ["La courbe ressemble à un cosinus. On essaie donc cette forme. L’angle φ règle le départ : on y reviendra."],
       deriv: [
         { tex: solu, alt: soluA, r: "la forme qu’on essaie" },
-        { tex: tx`\begin{aligned}(\cos u)'&=-u'\sin u\\(\sin u)'&=u'\cos u\end{aligned}`, alt: "(cos u)′ = −u′·sin u ; (sin u)′ = u′·cos u", r: "ici *u*′ = 2π/*T*_{0}. On dérive deux fois" },
+        { tex: tx`\begin{aligned}(\cos u)'&=-u'\sin u\\(\sin u)'&=u'\cos u\end{aligned}`, alt: "(cos u)′ = −u′·sin u ; (sin u)′ = u′·cos u", r: "avec *u* = 2π*t*/*T*_{0} + φ. On dérive deux fois" },
       ],
       pari: {
         label: ix("Après deux dérivations, *ẍ* = ?"),
@@ -254,7 +254,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>*ẍ* est donc proportionnelle à *x*, avec un signe moins : la forme de notre équation. Le mouvement est dit <b>rectiligne sinusoïdal</b>.</p>" },
       } },
-    { cle: "t0", beat: 3, scene: "mobile", set: R({ dispo: "courbe", X: XL, gx: 1, plein: 1, av: 1, tps: dates(0, 2), tit: "Deux écritures de *ẍ*", sub: "l’équation et le cosinus" }), sujet: "T₀ = 2π√(m/K)",
+    { cle: "t0", beat: 3, scene: "mobile", set: R({ dispo: "courbe", X: XL, gx: 1, plein: 1, av: 1, tps: dates(0, 2), tit: "Deux écritures de *ẍ*", sub: "l’équation et le cosinus" }), sujet: "l’expression de la période propre T₀",
       text: ["On a deux expressions de *ẍ*. Elles doivent être égales à tout instant."],
       deriv: [
         { tex: tx`\ddot{x}=-\dfrac{K}{m}\,x`, alt: "ẍ = −(K/m)·x", r: "l’équation différentielle" },
@@ -296,7 +296,7 @@ return monterLecon(root, (ctx) => {
         label: ix("*T*_{0} = ?"),
         ...VF([
           [`${fr(RAP_T, 1)} s`, true, `Oui : 2π·√(${fr(RAP.m, 2)}/${fr(RAP.K, 0)}) = ${fr(RAP_T, 2)} s.`],
-          [`${fr(RAP_INV, 0)} s`, false, "Tu as retourné la fraction. Un solide de moins de 1 kg ne met pas une demi-minute à osciller.", "Plus lourd, plus lent : où va la masse, en haut ou en bas ?"],
+          [`${fr(RAP_INV, 0)} s`, false, "Tu as retourné la fraction. Avec ce ressort, une demi-minute par oscillation serait bien trop lent.", "Plus lourd, plus lent : où va la masse, en haut ou en bas ?"],
           [`${fr(RAP_2PI, 2)} s`, false, "Tu as oublié 2π.", "Quel facteur est devant la racine ?"],
         ]),
       } },
@@ -331,9 +331,9 @@ return monterLecon(root, (ctx) => {
           ["+π/3", false, "Le cosinus est bon, mais avec cet angle le solide partirait vers la gauche.", "Avec φ = π/3, de quel signe est −sin φ ?"],
           ["−π/6", false, "Le signe est bon. Mais cos(π/6) vaut √3/2, pas 1/2.", "Quel angle a un cosinus de 1/2 ?"],
         ]),
-        apres: { html: "<p>cos φ laisse toujours deux angles. Le sens du départ choisit le bon.</p><p class=\"say fort\">Pour φ, il faut la position et le sens.</p>" },
+        apres: { html: "<p>Ici, cos φ laisse deux angles. Le sens du départ choisit le bon.</p><p class=\"say fort\">Pour φ, il faut la position et le sens.</p>" },
       } },
-    { cle: "vitesse-courbe", beat: 5, scene: "mobile", set: R({ dispo: "courbe", X: XL, gx: 1, plein: 1, ab: 1, tps: dates(T0, 1.25 * T0), tit: "Lire la vitesse", sub: "A : une crête · B : un passage par O" }), sujet: "vₓ est la pente de x(t)",
+    { cle: "vitesse-courbe", beat: 5, scene: "mobile", set: R({ dispo: "courbe", X: XL, gx: 1, plein: 1, ab: 1, tps: dates(T0, 1.25 * T0), tit: "Lire la vitesse", sub: "A : une crête · B : un passage par O" }), sujet: "le signe de vₓ, lu sur la courbe de x(t)",
       text: ["Retour au solide lâché. Le graphique montre toujours la position.", "Regarde la courbe au point B."],
       pari: {
         label: ix("En B, la vitesse *v*_{x} est…"),
@@ -343,9 +343,9 @@ return monterLecon(root, (ctx) => {
           ["nulle", false, "Tu as lu la hauteur du point. *x* est nulle en B, mais la vitesse est la pente.", "En B, la courbe est-elle plate ?"],
           ["positive", false, "La courbe descend en B : *x* diminue, le solide va vers la gauche.", "Juste après B, *x* est-elle positive ou négative ?"],
         ]),
-        apres: { html: "<p>*v*_{x} est la pente de *x*(*t*). En A, la courbe est plate : vitesse nulle. En B, elle est la plus raide : vitesse maximale.</p>" },
+        apres: { html: "<p>*v*_{x} est la pente de *x*(*t*). En A, la courbe est plate : vitesse nulle. En B, elle est la plus raide : le solide y va le plus vite, ici vers la gauche.</p>" },
       } },
-    { cle: "accel-courbe", beat: 5, scene: "mobile", set: R({ dispo: "courbe", X: XL, gx: 1, plein: 1, ab: 1, q2: "a", tps: dates(T0, 1.25 * T0), tit: "Lire l’accélération", sub: "A : une crête · B : un passage par O" }), sujet: "aₓ est du signe opposé à x",
+    { cle: "accel-courbe", beat: 5, scene: "mobile", set: R({ dispo: "courbe", X: XL, gx: 1, plein: 1, ab: 1, q2: "a", tps: dates(T0, 1.25 * T0), tit: "Lire l’accélération", sub: "A : une crête · B : un passage par O" }), sujet: "le signe de aₓ à une extrémité",
       text: ["Au point A, le solide est tout à droite. Il s’arrête un instant avant de revenir."],
       pari: {
         label: ix("En A, l’accélération *a*_{x} est…"),
@@ -392,11 +392,11 @@ return monterLecon(root, (ctx) => {
         label: "D’une oscillation à la suivante…",
         reveal: [{ p: { av: 1 }, d: 5400, w: 300 }],
         ...BET([
-          ["l’amplitude diminue, la durée presque pas", "Les crêtes baissent, mais elles restent régulières.", 1],
+          ["l’amplitude diminue, la durée reste la même", "Les crêtes baissent, mais elles restent régulières.", 1],
           ["l’amplitude et la durée diminuent ensemble", "Tu penses que moins de chemin veut dire moins de temps. Regarde les crêtes : elles restent aussi espacées."],
-          ["la durée diminue, l’amplitude presque pas", "Tu as inversé les deux. L’eau freine le solide : il va de moins en moins loin."],
+          ["la durée diminue, l’amplitude reste la même", "Tu as inversé les deux. L’eau freine le solide : il va de moins en moins loin."],
         ]),
-        apres: { html: "<p>La durée d’une oscillation amortie s’appelle la [[pseudo|pseudo-période]] *T*. Quand l’amortissement est faible, *T* est voisine de *T*_{0}.</p>" },
+        apres: { html: "<p>Le frottement amortit les oscillations : leur amplitude diminue. La durée de chacune s’appelle la [[pseudo|pseudo-période]] *T*. Quand l’amortissement est faible, *T* est voisine de *T*_{0}.</p>" },
       } },
     { cle: "regimes", beat: 6, scene: "courbe", set: C("regimes", { tit: "Trois montages", sub: "le frottement n’est pas le même" }), sujet: "les régimes d’amortissement",
       text: ["Trois solides lâchés de la même façon. Un seul des trois montages freine très fort."],
@@ -424,7 +424,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 7. Un moteur au bout du ressort ===== */
-    { cle: "excitateur", beat: 7, scene: "courbe", set: C("excitateur", { tit: "Qui impose le rythme ?", sub: "un trait vertical toutes les secondes" }), sujet: "l’excitateur impose sa période",
+    { cle: "excitateur", beat: 7, scene: "courbe", set: C("excitateur", { tit: "Qui impose le rythme ?", sub: "un trait vertical toutes les secondes" }), sujet: "la période d’un système entraîné",
       text: [`Laissé seul, un solide fait une oscillation en ${fr(EXC.T0, 1)} s.`, `Un moteur tire maintenant l’autre bout du ressort. Il fait un tour en ${fr(EXC.Te, 1)} s. On attend que le mouvement s’installe.`],
       pari: {
         label: "Une oscillation du solide dure…",
@@ -462,7 +462,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 8. Au bac ===== */
-    { cle: "svt19-geste", beat: 8, scene: "mobile", tag: svt, set: R({ tit: "SVT 2019 R, exercice 3, partie 2", sub: "*m* = 0,24 kg · π² = 10" }), sujet: "commencer par le système et les forces",
+    { cle: "svt19-geste", beat: 8, scene: "mobile", tag: svt, set: R({ axe: 0, tit: "SVT 2019 R, exercice 3, partie 2", sub: "*m* = 0,24 kg · π² = 10" }), sujet: "commencer par le système et les forces",
       text: ["« On écarte (S) de sa position d’équilibre d’une distance *X*_{m} et on l’abandonne sans vitesse initiale. »", `Question 1.1 (${pts(S19.bareme[0])} pt) : « En appliquant la deuxième loi de Newton, établir l’équation différentielle vérifiée par l’abscisse *x*. »`],
       pari: {
         label: "Ton premier geste :",
@@ -556,7 +556,7 @@ return monterLecon(root, (ctx) => {
           ["*K*·*T*_{0}/(2π)", false, "Tu as perdu le carré. Il porte sur *T*_{0} et sur 2π.", "Pars de la deuxième ligne, pas de la première."],
           ["4π²·*K*/*T*_{0}²", false, "Avec cette formule, une oscillation plus lente donnerait une masse plus petite.", "Multiplie la deuxième ligne par *K*, puis divise par 4π²."],
         ]),
-        apres: { html: `<p>Avec des valeurs inventées : *K* = ${fr(AST.K, 0)} ${uk}, ${AST.n} oscillations en ${fr(AST.dt, 0)} s. On trouve ${fr(AST_M, 0)} kg. Le siège en pèse ${fr(AST.siege, 0)} : l’astronaute, ${fr(AST_H, 0)} kg.</p><p>On n’a jamais eu besoin de l’amplitude.</p><p class="say fort">Le ressort mesure la masse par le temps.</p>` },
+        apres: { html: `<p>Avec des valeurs inventées : *K* = ${fr(AST.K, 0)} ${uk}, ${AST.n} oscillations en ${fr(AST.dt, 0)} s. On trouve ${fr(AST_M, 0)} kg. Le siège a une masse de ${fr(AST.siege, 0)} kg : l’astronaute, ${fr(AST_H, 0)} kg.</p><p>On n’a jamais eu besoin de l’amplitude.</p><p class="say fort">Le ressort mesure la masse par le temps.</p>` },
       } },
     { cle: "fin", beat: 9, scene: "end", seq: [{ p: { n: 7 }, d: 3800, w: 300 }],
       text: ["Fin de la séance."], html: () => profileHTML() },

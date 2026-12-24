@@ -76,7 +76,7 @@ function figMontage(s, cote) {
 function figResonance(inv) {
   const x0 = 40, yb = 190, X = (t) => x0 + t * 110, amp = (t, z) => { if (t < 0.02) return 0; const r = 1 / t; return 1 / Math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2); };
   const tr = (z, w, da) => { let d = ""; for (let i = 0; i <= 260; i++) { const t = (3.1 * i) / 260; d += `${i ? "L" : "M"}${X(t).toFixed(1)} ${(yb - amp(t, z) * 30).toFixed(1)}`; } return `<path d="${d}" fill="none" stroke="${ENC}" stroke-width="${w}"${da ? ' stroke-dasharray="9 6"' : ""}/>`; };
-  const g = fl(x0, yb, x0, 12, ENC, 2) + fl(x0, yb, 394, yb, ENC, 2) + txt(x0 + 12, 24, "amplitude", "start") + txt(392, yb + 24, "période de l’excitateur", "end") + tr(0.11, 3.2) + tr(0.33, 3.2, 1) + txt(X(1.22), 80, inv ? "Q" : "P", "start", ENC, 20) + txt(X(1.75), 128, inv ? "P" : "Q", "start", ENC, 20);
+  const g = fl(x0, yb, x0, 12, ENC, 2) + fl(x0, yb, 394, yb, ENC, 2) + txt(x0 + 12, 24, "amplitude", "start") + txt(392, yb + 24, "période de l’excitateur", "end") + tr(0.11, 3.2) + tr(0.33, 3.2, 1) + txt(X(1.22), 80, inv ? "Q" : "P", "start", ENC, 20) + txt(X(1.75), 175, inv ? "P" : "Q", "start", ENC, 20);
   return svg(400, 222, `Deux courbes de résonance : ${inv ? "Q" : "P"}, en trait plein, haute et étroite ; ${inv ? "P" : "Q"}, en tirets, basse et large`, g);
 }
 
@@ -93,9 +93,9 @@ const PHI = [
   { v: PI / 3, t: "\\dfrac{\\pi}{3}", c: 0.5, s: 1 }, { v: -PI / 3, t: "-\\dfrac{\\pi}{3}", c: 0.5, s: -1 },
 ];
 const phiT = (p) => `$\\varphi=${p.t}$`;
-function courbeTiree(h, p, Vs) {
+function courbeTiree(h, p, Vs, pas = [0.05, 0.1, 0.2, 0.25, 0.5]) {
   return tire(() => {
-    const n = Math.abs(p.c) === 0.5 ? 6 : 4, dt = h.pick([0.05, 0.1, 0.2, 0.25, 0.5]);
+    const n = Math.abs(p.c) === 0.5 ? 6 : 4, dt = h.pick(pas);
     return { n, dt, T: n * dt, nt: n === 6 ? 12 : h.pick([8, 10]), ...Vs(n * dt) };
   }, (s) => s.T >= 0.2 && s.T <= 3 && s.ok);
 }
@@ -158,7 +158,7 @@ const GABARITS = [
           [M, "C’est la masse en kilogrammes. On la demande en grammes.", "grammes non convertis"],
           [(1000 * t.K * t.T) / (2 * PI), "Tu as oublié les carrés : $T_0$ et $2\\pi$ sont au carré quand on sort $m$ de la racine.", "carrés oubliés"],
           [1000 * t.K * t.T ** 2, "Tu as oublié de diviser par $4\\pi^2$.", "2π oublié"]], "m = K·T₀²/(4π²)")],
-        correction: [corT, { tex: `T_0^2=4\\pi^2\\,\\dfrac{m}{K}\\ \\Rightarrow\\ m=\\dfrac{K\\,T_0^2}{4\\pi^2}=${nb(M)}${u("kg")}=${ent(1000 * M)}${u("g")}` }],
+        correction: [corT, { tex: `T_0^2=4\\pi^2\\,\\dfrac{m}{K}\\ \\Rightarrow\\ m=\\dfrac{K\\,T_0^2}{4\\pi^2}=${nb(M)}${u("kg")}=${ent(1000 * M)}${u("g")}`, r: "calcul fait avec la valeur non arrondie de $T_0$" }],
       };
     },
   },
@@ -221,7 +221,7 @@ const GABARITS = [
         figure: figCourbe({ fn, dt: c.dt, nt: c.nt, dv: 1, nv: X + 1, nomV: `${it("x")} (cm)`, alt: `Courbe sinusoïdale x(t) sur quadrillage : un carreau vaut 1 cm en hauteur et ${net(c.dt)} s en largeur` }),
         questions: [
           nombre("Lire l’amplitude $X_m$.", X, LU, "cm", "Mesure depuis l’axe, pas depuis un creux.", [[2 * X, "Tu as mesuré d’un creux à une crête. L’amplitude part de l’axe.", "crête à creux pris pour Xₘ"]], "lire Xₘ"),
-          nombre("Lire la période propre $T_0$.", c.T, LU, "s", "Cherche deux passages par zéro dans le même sens.", [[c.T / 2, "C’est la moitié d’une oscillation : entre deux passages par zéro qui se suivent, le solide n’a fait qu’un demi-aller-retour.", "demi-période prise pour T₀"]], "lire T₀"),
+          nombre("Lire la période propre $T_0$.", c.T, LU, "s", "Cherche deux crêtes qui se suivent, ou deux creux.", [[c.T / 2, "C’est la moitié d’une oscillation : entre deux passages par zéro qui se suivent, le solide n’a fait qu’un demi-aller-retour.", "demi-période prise pour T₀"]], "lire T₀"),
           qcm(h, "La phase à l’origine est…", phiT(p), autres.map(([q, fb, e]) => [phiT(q), fb, e]), "φ : la position et le sens du départ"),
           nombre("Calculer la plus grande valeur de la vitesse, en $\\mathrm{m\\cdot s^{-1}}$.", V, LU, "m·s⁻¹", "Dérive $x(t)$ : quel facteur est devant le sinus ?", [
             [100 * V, "Tu as laissé l’amplitude en centimètres.", "cm non convertis"],
@@ -243,14 +243,23 @@ const GABARITS = [
     id: "oe-ed",
     titre: "De la deuxième loi à la période",
     niveau: 2,
-    capacites: capa(7, 10),
+    capacites: capa(7, 5, 10),
     erreurs: ["P⃗ ou R⃗ gardé sur l’axe", "signe de la force de rappel", "x confondu avec Xₘ", "cm non convertis", "signe perdu dans l’équation", "m et K permutés", "carré oublié", "facteur 2π mal placé"],
     gen(h) {
       const s = h.pick([1, -1]), cote = h.pick([1, -1]), K = h.int(5, 40), e = h.int(2, 9), X = s * cote * e, F = (-K * X) / 100;
       const k = h.pick(["K", "k"]), m = h.pick(["m", "M"]), ou = cote > 0 ? "droite" : "gauche";
       const forces = h.pick([["$\\vec P$ et $\\vec F$", "Le poids est vertical, l’axe est horizontal : sa projection est nulle."], ["$\\vec R$ et $\\vec F$", "Sans frottement, $\\vec R$ est verticale : sa projection sur l’axe est nulle."]]);
-      const fausseED = h.pick([[`$\\ddot x+\\dfrac{${m}}{${k}}\\,x=0$`, `C’est $${m}$ qui multiplie $\\ddot x$ : on divise tout par $${m}$.`, "m et K permutés"], [`$\\ddot x+\\dfrac{${k}}{${m}}\\,X_m=0$`, "La force dépend de la position à chaque instant, pas de l’écart maximal.", "x confondu avec Xₘ"]]);
-      const fT = h.pick([[`$T_0^2=\\dfrac{${k}}{4\\pi^2\\,${m}}$`, `Un solide plus lourd oscille plus lentement : où doit être $${m}$ ?`, "m et K permutés"], [`$T_0^2=\\dfrac{${m}}{4\\pi^2\\,${k}}$`, "Le facteur $4\\pi^2$ est du mauvais côté. Reprends la ligne et multiplie par $T_0^2$.", "facteur 2π mal placé"]]);
+      // deux jeux de leurres : la bonne option n'est pas toujours celle qui ressemble le plus aux deux autres
+      const signe = "Avec ce signe, le solide s’éloignerait de O sans jamais revenir.", perm = `C’est $${m}$ qui multiplie $\\ddot x$ : on divise tout par $${m}$.`;
+      const ED = h.pick([
+        [[`$\\ddot x-\\dfrac{${k}}{${m}}\\,x=0$`, signe, "signe perdu dans l’équation"], [`$\\ddot x+\\dfrac{${k}}{${m}}\\,X_m=0$`, "La force dépend de la position à chaque instant, pas de l’écart maximal.", "x confondu avec Xₘ"]],
+        [[`$\\ddot x+\\dfrac{${m}}{${k}}\\,x=0$`, perm, "m et K permutés"], [`$\\ddot x-\\dfrac{${m}}{${k}}\\,x=0$`, `Le signe et la fraction sont à revoir. ${perm}`, "m et K permutés"]],
+      ]);
+      const carre = "On dérive deux fois : le facteur $\\dfrac{2\\pi}{T_0}$ est au carré, donc $2\\pi$ aussi.", lourd = `Un solide plus lourd oscille plus lentement : où doit être $${m}$ ?`;
+      const FT = h.pick([
+        [[`$T_0^2=\\dfrac{2\\pi\\,${m}}{${k}}$`, carre, "carré oublié"], [`$T_0^2=\\dfrac{${m}}{4\\pi^2\\,${k}}$`, "Le facteur $4\\pi^2$ est du mauvais côté. Reprends la ligne et multiplie par $T_0^2$.", "facteur 2π mal placé"]],
+        [[`$T_0^2=\\dfrac{2\\pi\\,${k}}{${m}}$`, `Deux points à revoir. ${lourd} Et le facteur $\\dfrac{2\\pi}{T_0}$ est au carré.`, "m et K permutés"], [`$T_0^2=\\dfrac{4\\pi^2\\,${k}}{${m}}$`, lourd, "m et K permutés"]],
+      ]);
       return {
         enonce: `<p>Un solide de masse $${m}$ est accroché à un ressort horizontal de raideur $${k}$. Il subit son poids $\\vec P$, la réaction $\\vec R$ du support et la force $\\vec F$ du ressort. ${PROPRE} Le référentiel terrestre est supposé galiléen.</p><p>O est la position d’équilibre. <b>Attention au sens de l’axe</b> : il va vers la ${s > 0 ? "droite" : "gauche"}.</p>`,
         figure: figMontage(s, cote),
@@ -260,11 +269,11 @@ const GABARITS = [
             [-F, "La valeur est bonne, pas le signe. La force pointe vers O : est-ce dans le sens de l’axe ?", "signe de la force de rappel"],
             [100 * F, "Tu as laissé l’écart en centimètres.", "cm non convertis"],
             [-100 * F, "Tu as laissé l’écart en centimètres, et le signe est à revoir.", "cm non convertis"]], "Fₓ = −K·x, avec son signe"),
-          qcm(h, "L’équation différentielle du mouvement est…", `$\\ddot x+\\dfrac{${k}}{${m}}\\,x=0$`, [[`$\\ddot x-\\dfrac{${k}}{${m}}\\,x=0$`, "Avec ce signe, le solide s’éloignerait de O sans jamais revenir.", "signe perdu dans l’équation"], fausseED], "l’équation différentielle"),
-          qcm(h, "On remplace $x$ par $X_m\\cos\\left(\\dfrac{2\\pi}{T_0}t+\\varphi\\right)$ dans l’équation. On trouve…", `$T_0^2=\\dfrac{4\\pi^2\\,${m}}{${k}}$`, [fT, [`$T_0^2=\\dfrac{2\\pi\\,${m}}{${k}}$`, "On dérive deux fois : le facteur $\\dfrac{2\\pi}{T_0}$ est au carré, donc $2\\pi$ aussi.", "carré oublié"]], "l’expression de T₀"),
+          qcm(h, "L’équation différentielle du mouvement est…", `$\\ddot x+\\dfrac{${k}}{${m}}\\,x=0$`, ED, "l’équation différentielle"),
+          qcm(h, "On remplace $x$ par $X_m\\cos\\left(\\dfrac{2\\pi}{T_0}t+\\varphi\\right)$ dans l’équation. On trouve…", `$T_0^2=\\dfrac{4\\pi^2\\,${m}}{${k}}$`, FT, "l’expression de T₀"),
         ],
         correction: [
-          { tex: `\\vec P+\\vec R+\\vec F=${m}\\,\\vec a_G`, r: "deuxième loi de Newton ; système : le solide" },
+          { tex: `\\vec P+\\vec R+\\vec F=${m}\\,\\vec a_G`, r: "deuxième loi de Newton ; $\\vec P$ et $\\vec R$ sont verticales, leur projection sur l’axe est nulle" },
           { tex: `F_x=-${k}\\,x=${nb(F, 3)}${u("N")}`, r: `ici $x=${X}${u("cm")}$, car l’axe va vers la ${s > 0 ? "droite" : "gauche"}` },
           { tex: `-${k}\\,x=${m}\\,\\ddot x\\ \\Rightarrow\\ \\ddot x+\\dfrac{${k}}{${m}}\\,x=0`, r: "le sens de l’axe ne change pas l’équation" },
           { tex: `\\ddot x=-\\left(\\dfrac{2\\pi}{T_0}\\right)^2x\\ \\Rightarrow\\ \\left(\\dfrac{2\\pi}{T_0}\\right)^2=\\dfrac{${k}}{${m}}`, r: "on dérive le cosinus deux fois" },
@@ -277,24 +286,24 @@ const GABARITS = [
   /* 5 : lire v(t) ou ẍ(t) */
   {
     id: "oe-lire-va",
-    titre: "Une courbe qui n’est pas la position",
+    titre: "Une autre courbe",
     niveau: 3,
-    capacites: capa(6, 5, 8, 11),
-    erreurs: ["demi-période prise pour T₀", "hauteur de la courbe prise pour Xₘ", "facteur du mauvais côté", "un seul facteur 2π/T₀", "2π oublié", "grammes non convertis", "carrés oubliés", "vitesse mal reliée à la position", "accélération du signe de x"],
+    capacites: capa(6, 8, 11),
+    erreurs: ["demi-période prise pour T₀", "hauteur de la courbe prise pour Xₘ", "facteur du mauvais côté", "un seul facteur 2π/T₀", "2π oublié", "grammes non convertis", "carrés oubliés", "vitesse mal reliée à la position", "accélération du signe de x", "accélération maximale placée en O", "mètres au lieu de centimètres"],
     gen(h) {
       const acc = h.pick([true, false]), m = 50 * h.int(2, 12);
       const p = h.pick(PHI.filter((q) => Math.abs(q.c) !== 0.5));
       const c = courbeTiree(h, p, (T) => {
         const nv = h.int(2, 4), dv = acc ? h.pick([0.1, 0.2, 0.5, 1]) : h.pick([0.05, 0.1, 0.2]), A = nv * dv, w = (2 * PI) / T, X = A / (acc ? w * w : w);
         return { nv, dv, A, X, K: (m / 1000) * w * w, ok: X >= 0.01 && X <= 0.1 && (m / 1000) * w * w >= 2 && (m / 1000) * w * w <= 120 };
-      });
+      }, [0.1, 0.15, 0.4, 0.5]);                                        // T₀ loin de 1 s : « 2π oublié » se distingue de « hauteur lue »
       const w = (2 * PI) / c.T, fn = acc ? (t) => -c.A * Math.cos(w * t + p.v) : (t) => -c.A * Math.sin(w * t + p.v);
       const nom = acc ? `${it("ẍ")} (m·s⁻²)` : `${it("v")}ₓ (m·s⁻¹)`;
       const haut = h.pick([1, -1]);                                   // M : une crête (1) ou un creux (−1) de la courbe
       let tM = 0; for (let i = 0; i <= 40; i++) { const t = (i * c.T) / 40; if (Math.abs(fn(t) - haut * c.A) < 1e-9 && t > 0.05 * c.T) { tM = t; break; } }
       const lieu = acc ? (haut > 0 ? "à gauche, à l’écart maximal" : "à droite, à l’écart maximal") : `en O, et il va vers la ${haut > 0 ? "droite" : "gauche"}`;
       const pos = acc
-        ? [["à gauche, à l’écart maximal", "à droite, à l’écart maximal"].filter((t) => t !== lieu).map((t) => [t, "$\\ddot x=-\\dfrac{K}{m}x$ : l’accélération est du signe opposé à $x$.", "accélération du signe de x"])[0], ["en O, là où il va le plus vite", "En O, $x=0$ : l’accélération est nulle, elle n’est pas à son maximum.", "vitesse mal reliée à la position"]]
+        ? [["à gauche, à l’écart maximal", "à droite, à l’écart maximal"].filter((t) => t !== lieu).map((t) => [t, "$\\ddot x=-\\dfrac{K}{m}x$ : l’accélération est du signe opposé à $x$.", "accélération du signe de x"])[0], ["en O, là où il va le plus vite", "En O, $x=0$ : l’accélération est nulle, elle n’est pas à son maximum.", "accélération maximale placée en O"]]
         : [[`en O, et il va vers la ${haut > 0 ? "gauche" : "droite"}`, "Le signe de $v_x$ donne le sens : positif, vers la droite.", "vitesse mal reliée à la position"], [`à ${h.pick(["gauche", "droite"])}, à l’écart maximal`, "À une extrémité, le solide s’arrête : sa vitesse est nulle.", "vitesse mal reliée à la position"]];
       const Kc = (4 * PI * PI * m) / 1000 / c.T ** 2;
       return {
@@ -306,7 +315,8 @@ const GABARITS = [
             [100 * c.A, `Tu as lu la hauteur de la courbe comme une longueur. C’est une ${acc ? "accélération" : "vitesse"}.`, "hauteur de la courbe prise pour Xₘ"],
             [100 * c.A * (acc ? w * w : w), `Tu as multiplié par $\\dfrac{2\\pi}{T_0}$ au lieu de diviser.`, "facteur du mauvais côté"],
             ...(acc ? [[(100 * c.A) / w, "Tu as divisé une seule fois par $\\dfrac{2\\pi}{T_0}$. On a dérivé deux fois.", "un seul facteur 2π/T₀"]] : []),
-            [100 * c.A * (acc ? c.T ** 2 : c.T), `Tu as oublié de diviser par $${acc ? "4\\pi^2" : "2\\pi"}$.`, "2π oublié"]], acc ? "Xₘ à partir de l’accélération" : "Xₘ à partir de la vitesse"),
+            [100 * c.A * (acc ? c.T ** 2 : c.T), `Tu as oublié de diviser par $${acc ? "4\\pi^2" : "2\\pi"}$.`, "2π oublié"],
+            [c.X, "C’est l’amplitude en mètres. On la demande en centimètres.", "mètres au lieu de centimètres"]], acc ? "Xₘ à partir de l’accélération" : "Xₘ à partir de la vitesse"),
           nombre("Calculer la raideur $K$ du ressort.", Kc, { rel: 0.24 }, "N·m⁻¹", "Élève $T_0=2\\pi\\sqrt{\\dfrac{m}{K}}$ au carré.", [
             [1000 * Kc, "Tu as laissé la masse en grammes.", "grammes non convertis"],
             [(2 * PI * m) / 1000 / c.T, "Tu as oublié les carrés.", "carrés oubliés"],
@@ -315,9 +325,9 @@ const GABARITS = [
         ],
         correction: [
           { t: `Une oscillation couvre ${c.n} carreaux de ${net(c.dt)} s : $T_0=${netT(c.T)}${u("s")}$.` },
-          acc ? { tex: `X_m=\\dfrac{\\ddot x_{max}\\,T_0^2}{4\\pi^2}=\\dfrac{${netT(c.A)}\\times${netT(c.T)}^2}{4\\pi^2}=${nb(c.X, 2)}${u("m")}`, r: "deux dérivations : le facteur est au carré" } : { tex: `X_m=\\dfrac{V_{max}\\,T_0}{2\\pi}=\\dfrac{${netT(c.A)}\\times${netT(c.T)}}{2\\pi}=${nb(c.X, 2)}${u("m")}`, r: "une dérivation : un seul facteur" },
+          acc ? { tex: `X_m=\\dfrac{\\ddot x_{max}\\,T_0^2}{4\\pi^2}=\\dfrac{${netT(c.A)}\\times${netT(c.T)}^2}{4\\pi^2}=${nb(c.X, 2)}${u("m")}=${nb(100 * c.X, 2)}${u("cm")}`, r: "deux dérivations : le facteur est au carré" } : { tex: `X_m=\\dfrac{V_{max}\\,T_0}{2\\pi}=\\dfrac{${netT(c.A)}\\times${netT(c.T)}}{2\\pi}=${nb(c.X, 2)}${u("m")}=${nb(100 * c.X, 2)}${u("cm")}`, r: "une dérivation : un seul facteur" },
           { tex: `K=\\dfrac{4\\pi^2\\,m}{T_0^2}=${nb(Kc)}${NM}`, r: "$m$ en kilogrammes" },
-          { t: acc ? `En M, $\\ddot x$ est ${haut > 0 ? "positive et maximale" : "négative, à son extrême"}. Comme $\\ddot x=-\\dfrac{K}{m}x$, le solide est du côté opposé : ${lieu}.` : `En M, la vitesse a sa plus grande valeur : le solide passe en O. $v_x$ est ${haut > 0 ? "positive" : "négative"} : il va vers la ${haut > 0 ? "droite" : "gauche"}.` },
+          { t: acc ? `En M, $\\ddot x$ est ${haut > 0 ? "positive et maximale" : "négative, à son extrême"}. Comme $\\ddot x=-\\dfrac{K}{m}x$, le solide est du côté opposé : ${lieu}.` : `En M, le solide va le plus vite : il passe en O. $v_x$ est ${haut > 0 ? "positive" : "négative"} : il va vers la ${haut > 0 ? "droite" : "gauche"}.` },
         ],
       };
     },
@@ -329,7 +339,7 @@ const GABARITS = [
     titre: "Exploiter des mesures",
     niveau: 2,
     capacites: capa(11),
-    erreurs: ["durée totale prise pour T₀", "carrés oubliés", "période proportionnelle à la masse", "2π oublié"],
+    erreurs: ["durée totale prise pour T₀", "carrés oubliés", "période proportionnelle à la masse", "2π oublié", "grammes non convertis"],
     gen(h) {
       const t = tire(() => {
         const K = h.int(8, 30), ms = [100, 200, 300, 400], d = ms.map((m) => +(10 * periode(m / 1000, K) * (1 + h.int(-6, 6) / 1000)).toFixed(1)), i = h.int(1, 2), m2 = h.pick([600, 800, 900]);
@@ -342,13 +352,14 @@ const GABARITS = [
           nombre(`Donner la période propre pour $m=${t.ms[t.i]}${u("g")}$.`, t.T, TOL, "s", "Combien d’oscillations a-t-on chronométrées ?", [[t.d[t.i], "C’est la durée de 10 oscillations.", "durée totale prise pour T₀"]], "T₀ à partir de 10 oscillations"),
           nombre("Avec cette mesure, calculer la raideur $K$ du ressort.", K, { rel: 0.04 }, "N·m⁻¹", "Élève $T_0=2\\pi\\sqrt{\\dfrac{m}{K}}$ au carré, et mets $m$ en kilogrammes.", [
             [(2 * PI * m) / t.T, "Tu as oublié les carrés.", "carrés oubliés"],
+            [1000 * K, "Tu as laissé la masse en grammes.", "grammes non convertis"],
             [m / t.T ** 2, "Tu as oublié le facteur $4\\pi^2$.", "2π oublié"]], "K = 4π²·m/T₀²"),
           nombre(`Prévoir la période propre pour une masse de $${t.m2}${u("g")}$.`, T2, { rel: 0.05 }, "s", "La période suit la racine carrée de la masse.", [[(t.T * t.m2) / t.ms[t.i], "La période n’est pas proportionnelle à la masse. Vérifie dans le tableau : de 100 à 400 g, la durée est-elle multipliée par 4 ?", "période proportionnelle à la masse"]], "T₀ suit la racine de m"),
         ],
         correction: [
           { tex: `T_0=\\dfrac{${nb(t.d[t.i], 3)}}{10}=${nb(t.T)}${u("s")}`, r: "chronométrer 10 oscillations réduit l’erreur de mesure" },
           { tex: `K=\\dfrac{4\\pi^2\\,m}{T_0^2}=${nb(K)}${NM}`, r: "une autre colonne donne une valeur voisine : les mesures ne sont jamais parfaites" },
-          { tex: `T_0'=2\\pi\\sqrt{\\dfrac{${netT(t.m2 / 1000)}}{${nb(K)}}}=${nb(T2)}${u("s")}` },
+          { tex: `T_0'=2\\pi\\sqrt{\\dfrac{${netT(t.m2 / 1000)}}{${nb(K)}}}=${nb(T2)}${u("s")}`, r: "calcul fait avec la valeur non arrondie de $K$" },
         ],
       };
     },
@@ -357,7 +368,7 @@ const GABARITS = [
   /* 7 : un enregistrement amorti */
   {
     id: "oe-amorti",
-    titre: "Des crêtes qui baissent",
+    titre: "Un enregistrement",
     niveau: 2,
     capacites: capa(3, 4, 12),
     erreurs: ["demi-pseudo-période", "durée totale prise pour T", "régime apériodique mal reconnu", "le frottement oublié", "solide et fluide permutés", "la pseudo-période suit l’amplitude"],
@@ -374,13 +385,13 @@ const GABARITS = [
         figure: figCourbe({ fn: solide ? fSol : fFlu, dt, nt, dv: 1, nv: 5, nomV: `${it("x")} (cm)`, alt: `Courbe x(t) dont les crêtes baissent, sur quadrillage : un carreau vaut 1 cm en hauteur et ${net(dt)} s en largeur` }),
         questions: [
           qcm(h, "Le régime de ces oscillations est…", "pseudo-périodique", [["périodique", "En régime périodique, toutes les crêtes ont la même hauteur.", "le frottement oublié"], ["apériodique", "Apériodique veut dire sans oscillation. Ici, le solide repasse plusieurs fois par O.", "régime apériodique mal reconnu"]], "reconnaître le régime"),
-          nombre("Lire la pseudo-période $T$.", T, LU, "s", "Mesure d’une crête à la suivante.", [[T / 2, "Tu as mesuré d’une crête au creux suivant.", "demi-pseudo-période"], [3 * T, "Tu as mesuré plusieurs oscillations. Prends deux crêtes qui se suivent.", "durée totale prise pour T"]], "lire la pseudo-période"),
+          nombre("Lire la durée $T$ d’une oscillation.", T, LU, "s", "Mesure d’une crête à la suivante.", [[T / 2, "Tu as mesuré d’une crête au creux suivant.", "demi-pseudo-période"], [3 * T, "Tu as mesuré plusieurs oscillations. Prends deux crêtes qui se suivent.", "durée totale prise pour T"]], "lire la pseudo-période"),
           qcm(h, "Le frottement en cause est de type…", solide ? "solide" : "fluide", [[solide ? "fluide" : "solide", `Compare les baisses entre deux crêtes : sont-elles égales ? Des baisses égales donnent une enveloppe droite.`, "solide et fluide permutés"], [ordre === "solide" ? "solide, puis fluide" : "fluide, puis solide", "Un seul frottement agit ici, du début à la fin. Regarde la forme de l’enveloppe.", "solide et fluide permutés"]], "solide ou fluide, d’après l’enveloppe"),
-          qcm(h, "On enlève le frottement. La durée d’une oscillation devient…", "presque la même", [["bien plus longue", "Le solide irait plus loin, mais aussi plus vite. L’amplitude ne règle pas la durée.", "la pseudo-période suit l’amplitude"], ["bien plus courte", "Un frottement faible change l’amplitude, presque pas la durée.", "la pseudo-période suit l’amplitude"]], "pseudo-période et période propre"),
+          qcm(h, "On enlève le frottement. La durée d’une oscillation devient…", "à peu près la même", [["bien plus longue", "Le solide irait plus loin, mais aussi plus vite. L’amplitude ne règle pas la durée.", "la pseudo-période suit l’amplitude"], ["bien plus courte", "Un frottement faible change l’amplitude, presque pas la durée.", "la pseudo-période suit l’amplitude"]], "pseudo-période et période propre"),
         ],
         correction: [
           { t: "Le solide oscille et ses crêtes baissent : le régime est pseudo-périodique." },
-          { t: `D’une crête à la suivante, on compte ${n} carreaux de ${net(dt)} s : $T=${netT(T)}${u("s")}$.` },
+          { t: `D’une crête à la suivante, on compte ${n} carreaux de ${net(dt)} s : $T=${netT(T)}${u("s")}$. C’est la pseudo-période.` },
           { t: solide ? "Chaque crête perd la même hauteur, 1 cm : l’enveloppe est une droite. Le frottement est solide." : "Les baisses sont de plus en plus petites : l’enveloppe est une courbe qui s’aplatit. Le frottement est fluide." },
           { t: "Quand l’amortissement est faible, la pseudo-période est voisine de la période propre $T_0$." },
         ],
@@ -397,24 +408,24 @@ const GABARITS = [
     erreurs: ["excitateur et résonateur confondus", "le système garde sa période propre", "les deux périodes ajoutées", "un moteur rapide secoue plus", "un moteur lent donne plus d’amplitude", "l’amortissement agrandit la résonance", "l’amortissement sans effet sur la hauteur"],
     gen(h) {
       const S = h.pick([
-        { t: "Le tambour d’une machine à laver tourne. La cuve, suspendue à des ressorts, se met à osciller.", e: "le tambour", r: "la cuve et ses ressorts", x: "le linge mouillé" },
+        { t: "Le tambour d’une machine à laver tourne. La cuve, suspendue à des ressorts, se met à osciller.", e: "le tambour", r: "la cuve et ses ressorts", x: "les pieds de la machine" },
         { t: "Un moteur fait monter et descendre le haut d’un ressort. Un solide est accroché en bas.", e: "le moteur", r: "le solide et son ressort", x: "le support du moteur" },
-        { t: "Une voiture roule sur une piste où les bosses sont régulières. La caisse, posée sur ses ressorts, oscille.", e: "la suite des bosses", r: "la caisse et ses ressorts", x: "le conducteur assis" },
-        { t: "Un parent pousse une balançoire à intervalles réguliers.", e: "le parent qui pousse", r: "la balançoire", x: "la corde de la balançoire" },
+        { t: "Une voiture roule à vitesse constante sur une piste ondulée. Les bosses sont régulières et la caisse, posée sur ses ressorts, oscille.", e: "la suite des bosses", r: "la caisse et ses ressorts", x: "le conducteur assis" },
       ]);
-      const c = tire(() => ({ T0: h.int(4, 24) / 10, Te: h.int(4, 40) / 10 }), (s) => Math.abs(s.Te / s.T0 - 1) > 0.35);
+      const c = tire(() => ({ T0: h.int(5, 14) / 10, Te: h.int(2, 40) / 10 }), (s) => (s.Te < 0.65 * s.T0 || s.Te > 1.5 * s.T0) && Math.abs(s.Te / s.T0 - Math.round(s.Te / s.T0)) > 0.15);
       const inv = h.pick([true, false]), fort = h.pick([true, false]);
       const haute = inv ? "Q" : "P", basse = inv ? "P" : "Q", ok = fort ? basse : haute;
-      const petit = c.T0 / 4, grand = c.T0 * 4, sec = (x) => `$${nb(x, 2)}${u("s")}$`;
+      // les leurres : la période de la question 2, et une autre, d'un côté ou de l'autre
+      const lent = c.Te > c.T0, autre = h.pick([true, false]) ? (lent ? c.T0 / 4 : c.T0 * 4) : lent ? c.Te * 2 : c.Te / 2, sec = (x) => `$${nb(x, 2)}${u("s")}$`;
       return {
-        enonce: `<p>${S.t}</p><p>Laissé à lui-même, ce qui oscille fait une oscillation en $${nb(c.T0, 2)}${u("s")}$. L’amortissement est faible.</p><p>La figure montre l’amplitude pour deux amortissements différents, sans dire lequel est le plus fort.</p>`,
+        enonce: `<p>${S.t}</p><p>Sans excitateur, une oscillation dure $${nb(c.T0, 2)}${u("s")}$. L’amortissement est faible.</p><p>La figure montre l’amplitude pour deux amortissements différents, sans dire lequel est le plus fort.</p>`,
         figure: figResonance(inv),
         questions: [
           qcm(h, "L’excitateur est…", S.e, [[S.r, "C’est ce qui oscille : le résonateur. L’excitateur est ce qui impose le mouvement.", "excitateur et résonateur confondus"], [S.x, "Cherche ce qui agit régulièrement, et donne son rythme au reste.", "excitateur et résonateur confondus"]], "reconnaître l’excitateur"),
           nombre(`L’excitateur agit toutes les $${nb(c.Te, 2)}${u("s")}$. Une fois le mouvement installé, combien dure une oscillation ?`, c.Te, TOL, "s", "En oscillations forcées, qui impose le rythme ?", [
             [c.T0, "C’est la période propre, quand rien n’agit. Ici, l’excitateur impose la sienne.", "le système garde sa période propre"],
             [c.T0 + c.Te, "Les deux périodes ne s’ajoutent pas : l’excitateur impose la sienne.", "les deux périodes ajoutées"]], "l’excitateur impose sa période"),
-          qcm(h, "On change le rythme de l’excitateur. L’amplitude est la plus grande quand sa période est voisine de…", sec(c.T0), [[sec(petit), "Trop rapide : le système n’a pas le temps de suivre.", "un moteur rapide secoue plus"], [sec(grand), "Trop lent : le système suit l’excitateur, sans plus.", "un moteur lent donne plus d’amplitude"]], "la condition de résonance"),
+          qcm(h, "On change le rythme de l’excitateur. L’amplitude est la plus grande quand sa période est voisine de…", sec(c.T0), [c.Te, autre].map((x) => (x < c.T0 ? [sec(x), "Trop rapide : le système n’a pas le temps de suivre.", "un moteur rapide secoue plus"] : [sec(x), "Trop lent : le système suit l’excitateur, sans plus.", "un moteur lent donne plus d’amplitude"])), "la condition de résonance"),
           qcm(h, `Sur la figure, l’amortissement le plus ${fort ? "fort" : "faible"} correspond à…`, `la courbe ${ok}`, [[`la courbe ${ok === "P" ? "Q" : "P"}`, "Un amortissement fort limite l’amplitude et étale la bosse. Compare les deux hauteurs.", "l’amortissement agrandit la résonance"], ["l’une ou l’autre", "Les deux courbes n’ont pas la même hauteur : l’amortissement en est la cause.", "l’amortissement sans effet sur la hauteur"]], "résonance aiguë ou floue"),
         ],
         correction: [
