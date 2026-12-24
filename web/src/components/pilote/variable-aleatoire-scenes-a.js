@@ -88,7 +88,7 @@ export function scenesA(ctx, O) {
       setFx(this.nx, z ? "*Z* =" : "*X* =");
       this.v.forEach((t, i) => { const a = col && i < L.x.length; show(t, a ? 1 : 0); if (a) { setFx(t, String(L.x[i])); t.setAttribute("x", f1(X[i])); } });
       const cpl = u01(p.cpl);
-      this.c.forEach((t, i) => { const a = col && i < L.x.length; show(t, a ? u01(p.cpt) * (p.trou.includes(i) ? cpl : 1) : 0); if (a) { setFx(t, ecr([L.n[i], L.d])); t.setAttribute("x", f1(X[i])); t.setAttribute("y", f1(AX - L.n[i] * H - 14)); t.setAttribute("class", `va-f ${z && so > 0.02 && p.s.includes(i) ? "s-a" : "s-ink"}`); } });
+      this.c.forEach((t, i) => { const a = col && i < L.x.length; show(t, a ? u01(p.cpt) * (p.trou.includes(i) ? cpl : 1) * (dix ? u01(p.range - 9) : 1) : 0); if (a) { setFx(t, ecr([L.n[i], L.d])); t.setAttribute("x", f1(X[i])); t.setAttribute("y", f1(AX - L.n[i] * H - 14)); t.setAttribute("class", `va-f ${z && so > 0.02 && p.s.includes(i) ? "s-a" : "s-ink"}`); } });
       const tr = z && p.trou.length ? 1 - cpl : 0; show(this.vide, tr); if (tr) this.vide.setAttribute("x", f1(X[p.trou[0]]));
       if (z) this.z.forEach(({ i, r }) => { show(r, p.trou.includes(i) ? cpl : 1); r.setAttribute("class", `cell va-cadre${so > 0.02 && p.s.includes(i) ? " hl-a" : ""}`); });
       // la pointe
