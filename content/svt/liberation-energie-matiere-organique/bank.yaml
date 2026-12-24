@@ -4689,3 +4689,356 @@ entries:
           4. la cellule a de l'O₂, mais ne peut pas s'en servir. C'est l'**asphyxie**.
 
           **Le piège :** écrire que l'O₂ manque. Il est bien là : à la fin de l'expérience, il en reste 37 UA. Ce qui manque, c'est la possibilité de l'**utiliser**.
+
+  # 2026 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2026-normale-filiere-svt.md.
+  - id: bk-2026-n-x1
+    title: "Les fibres musculaires et l'AICAR"
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière SVT, code NS 32F, pages imprimées 14/4 à 14/6 (https://www.svtsciences.com/2026/06/bacsvtbiof2026.html, scan relayé) ;
+        corrigé RB 32F, pages 1 et 2 sur 5 (même page de relais). Scans sans texte, lus à l'œil. Barème : 1 + 0,5 + 0,5 + 0,5 + 0,5 = 3.
+        Les tableaux des documents 1, 4 et 5 (figure a) sont servis debout, mêmes valeurs. Document 3 : hauteurs relevées sur le scan
+        (30 et 39 min ; 390 et 590 m). La légende des voies 1 et 2, imprimée sous la figure a, est servie avec la figure b.
+    note_maison: |-
+      **Document 4 : de petits écarts.** Après le traitement, les fibres de type I passent de 55 % à 65 %. C'est un gain de 10 points, pas un remplacement complet. Le corrigé dit que l'hypothèse est valide : le changement va bien dans le sens annoncé. Le document montre un **lien** entre le traitement et la conversion ; il ne donne pas le mécanisme.
+
+      **L'AICAR est un produit dopant.** L'exercice explique son effet. Il ne conseille pas de l'utiliser : il est interdit depuis 2009.
+    intro: |-
+      Un jeune athlète pratique la course de longue durée depuis plusieurs années. Malgré une participation régulière aux compétitions, ses performances restent modestes. Il trouve des difficultés à maintenir un rythme régulier, ressent une fatigue musculaire précoce même après plusieurs cycles d'entraînement. Son entraîneur pense que ces difficultés viennent surtout du fonctionnement de ses muscles, qui ne sont peut-être pas assez adaptés à l'effort. Pour identifier l'origine des difficultés observées chez ce jeune athlète, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 1 :** À la fin du XIXème siècle, des chercheurs ont observé chez le lapin la présence des muscles colorés en rouge et d'autres plus pâles. Ils distinguent deux types de fibres musculaires I et II, dont les caractéristiques sont résumées dans le document 1 :
+
+          | Document 1 | Type I | Type II |
+          |---|:-:|:-:|
+          | MDH, SDH* | +++ | + |
+          | LDH* | + | +++ |
+          | Nombre de mitochondries | +++ | + |
+          | Vitesse de contraction | Lente | Rapide |
+          | Résistance à la fatigue | +++ | + |
+          | Production d'énergie | +++ | + |
+
+          +++ élevé ; + faible
+
+          ***SDH** et **MDH** : Enzymes du cycle de Krebs.
+
+          ***LDH** : Enzyme catalysant la transformation du pyruvate en lactate.
+
+          **1.** En vous basant sur les données du document 1, **comparez** les caractéristiques des deux types de fibres, et **déduisez** la voie métabolique dominante pour chaque type de fibre. **(1 pt)**
+        corrige_officiel: |-
+          **Comparaison des fibres musculaires :** **0,5 pt**
+
+          Les fibres de type I sont riches en mitochondries, utilisent essentiellement les enzymes de la voie aérobie (SDH, MDH), se contractent lentement, résistent à la fatigue et produisent beaucoup d'énergie, contrairement aux fibres de type II qui possèdent peu de mitochondries, utilisent principalement la LDH, se contractent rapidement, se fatiguent rapidement et produisent moins d'énergie.
+
+          **Déduction de la voie métabolique dominante :** **0,5 pt**
+
+          - Fibres de type I : la respiration cellulaire (aérobie).
+          - Fibres de type II : la fermentation lactique (anaérobie).
+        reasoning: |-
+          **Ce qu'on lit.** Descends le tableau ligne par ligne, et compare toujours les **deux** colonnes. Le type I a plus de mitochondries, plus de MDH et de SDH ; il est lent, résiste à la fatigue et produit beaucoup d'énergie. Le type II a plus de LDH ; il est rapide, se fatigue vite et produit moins d'énergie.
+
+          **Ce qu'on en déduit.** Les enzymes donnent la voie.
+
+          - MDH et SDH travaillent dans le **cycle de Krebs**, donc dans la mitochondrie : le type I utilise surtout la **respiration**.
+          - LDH transforme le pyruvate en **lactate** : le type II utilise surtout la **fermentation lactique**.
+
+          **Ce qu'on écrit.** Une phrase de comparaison qui reprend les six lignes, puis une voie pour chaque type.
+
+          **L'oubli fréquent :** la déduction. Elle vaut la moitié des points.
+
+          **Le piège :** écrire que le type II ne respire pas du tout. Il a « + » en SDH et en mitochondries : c'est **faible**, pas nul. On dit « voie **dominante** ».
+      - id: "2"
+        revoir: pilote/muscle
+        stem: |-
+          Le document 2 présente un schéma simplifié issu d'une observation microscopique de coupes transversales au niveau du muscle du quadriceps, mettant en évidence la répartition des différents types de fibres musculaires chez le jeune athlète et chez un marathonien performant.
+
+          [[figure:2026-n-x1-document-2]]
+
+          **2.** En vous basant sur le document 2 et les données précédentes, **comparez** l'abondance des deux types de fibres musculaires chez le jeune athlète par rapport au marathonien, puis **montrez** que les muscles du jeune athlète ne sont pas adaptés à la pratique des sports de longue durée. **(0.5 pt)**
+        corrige_officiel: |-
+          **Comparaison de l'abondance des deux types de fibres chez les deux sportifs :** **0,25 pt**
+
+          Les fibres de type I sont moins abondantes chez le jeune athlète que chez le marathonien, Or, les fibres de type II sont plus abondantes chez le jeune athlète que chez le marathonien.
+
+          **L'inadaptation des muscles du jeune athlète à la pratique des sports de longue durée.:** **0,25 pt**
+
+          Chez le jeune athlète → prédominance des fibres de type II → la voie métabolique dominante est la fermentation (anaérobie) → non adaptée à la pratique des sports prolongés de longue durée.
+        reasoning: |-
+          **Ce qu'on lit.** Regarde d'abord la légende, puis la teinte qui couvre le plus de surface.
+
+          - Chez le jeune athlète : le **type II** domine. Le type I forme quelques îlots.
+          - Chez le marathonien : presque tout est de **type I**.
+
+          **Ce qu'on en déduit.** Relie au document 1 : type II → fermentation → peu d'énergie et fatigue rapide. Or une course longue demande de l'énergie **longtemps**.
+
+          **Ce qu'on écrit.** La comparaison, puis une chaîne : beaucoup de type II → fermentation dominante → fatigue rapide → muscles mal adaptés à l'effort long.
+
+          **Le piège :** s'arrêter à la comparaison. Le « montrez que » demande le lien avec le document 1.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 2 :** L'acadésine ou AICAR est une molécule principalement utilisée en recherches biomédicales. En plus de son effet sur le métabolisme cellulaire, les chercheurs ont émis l'hypothèse que « *l'AICAR améliore aussi les performances musculaires lors d'efforts prolongés en favorisant la conversion des fibres musculaires d'un type à l'autre* ».
+
+          Des expériences ont été réalisées pour étudier ses effets possibles. On a réparti des souris en deux groupes :
+
+          - Groupe témoin : n'a pas reçu d'injection d'AICAR.
+          - Groupe test : reçoit pendant plusieurs semaines des injections répétées d'AICAR.
+
+          À la fin du traitement, on fait courir les souris sur un tapis roulant jusqu'à l'épuisement avec un protocole identique pour les deux groupes. Le document 3 présente les résultats obtenus :
+
+          - La figure (a) : la durée de l'effort (temps avant épuisement) en minutes (min);
+          - La figure (b) : la distance parcourue en mètres (m).
+
+          [[figure:2026-n-x1-document-3]]
+
+          Des prélèvements musculaires ont été analysés chez les souris traitées (groupe test) avant et après l'injection d'AICAR, et grâce à une technique de coloration appropriée, on a estimé les proportions de fibres de type I et de type II. Le document 4 présente les résultats obtenus.
+
+          | Document 4 | Avant traitement avec AICAR | Après traitement avec AICAR |
+          |---|:-:|:-:|
+          | Proportion de fibres de type I (%) | 55 | 65 |
+          | Proportion de fibres de type II (%) | 45 | 35 |
+
+          **3.** En vous basant sur les documents 3 et 4, **déduisez** l'effet de l'AICAR sur la performance et la composition du muscle en fibres, puis **vérifiez** la validité de l'hypothèse formulée par les chercheurs. **(0.5 pt)**
+        corrige_officiel: |-
+          **Déduction de l'effet de l'AICAR sur la performance et la composition du muscle en fibres** **0,25 pt**
+
+          AICAR améliore les performances physiques en favorisant la conversion des fibres musculaires de type II en fibres de type I adaptées aux sports prolongés de longue durée
+
+          **Vérification de la validité de l'hypothèse** **0,25 pt**
+
+          → L'hypothèse est valide.
+        reasoning: |-
+          **Ce qu'on lit.**
+
+          | | Sans AICAR | Avec AICAR |
+          |---|:-:|:-:|
+          | Durée de l'effort | 30 min | presque 40 min |
+          | Distance | presque 400 m | presque 600 m |
+          | Fibres de type I | 55 % | **65 %** |
+          | Fibres de type II | 45 % | **35 %** |
+
+          Attention à ce qu'on compare. Pour l'effort (document 3), ce sont **deux groupes** : le témoin et le test. Pour les fibres (document 4), c'est le **même groupe**, avant puis après le traitement.
+
+          **Ce qu'on en déduit.** La performance augmente. Le type I gagne 10 points, le type II en perd 10, et le total reste 100 % : des fibres de type II sont devenues des fibres de type I.
+
+          **Ce qu'on écrit.** L'effet sur la performance, l'effet sur les fibres, puis le verdict : l'hypothèse est **valide**.
+
+          **L'oubli fréquent :** le verdict. L'hypothèse a deux parties, la performance et la conversion. Dis que les **deux** sont confirmées.
+
+          **Le piège :** oublier le **sens** de la conversion. L'hypothèse dit « d'un type à l'autre » ; c'est à toi de lire : du type II vers le type I.
+      - id: "4"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 3 :** Afin d'étudier un autre effet d'AICAR sur les enzymes impliquées dans les réactions de production d'énergie au niveau cellulaire, des fibres musculaires ont été prélevées chez les mêmes groupes de souris. Les enzymes ont ensuite été extraites, puis leur activité a été mesurée *in vitro*.
+
+          - La figure (a) du document 5 présente les résultats de la mesure de leur activité enzymatique chez les deux groupes.
+          - La figure (b) présente les principales voies métaboliques de dégradation du glucose, conduisant à la production d'ATP, et les sites d'action de trois enzymes (LDH, MDH, SDH).
+
+          | Document 5, figure a | Groupe témoin non injecté par AICAR | Groupe test injecté par AICAR |
+          |---|:-:|:-:|
+          | Activité SDH | + | +++ |
+          | Activité MDH | + | +++ |
+          | Activité LDH | +++ | + |
+
+          +++ Élevée ; + Faible
+
+          [[figure:2026-n-x1-document-5b]]
+
+          **4.** À partir du document 5, **comparez** l'activité enzymatique chez les deux groupes de souris, puis **déduisez** l'action de l'AICAR sur chacune des deux voies métaboliques. **(0.5 pt)**
+        corrige_officiel: |-
+          **Comparaison de l'activité enzymatique chez les deux groupes de souris** **0,25pt**
+
+          Chez le groupe injecté par AICAR :
+
+          - Activité SDH et MDH (respiration) élevée par rapport au groupe non injecté.
+          - Activité LDH (fermentation) faible par rapport au groupe non injecté.
+
+          **Déduction** **0,25pt**
+
+          L'AICAR active la voie de la respiration cellulaire et réduit la voie de la fermentation, donc entraine une grande production d'énergie.
+        reasoning: |-
+          **Ce qu'on lit.** Avec l'AICAR, SDH et MDH passent de + à +++. LDH fait l'inverse : de +++ à +.
+
+          **Ce qu'on en déduit.** Cherche chaque enzyme sur la figure b.
+
+          - SDH et MDH sont dans le **cycle de Krebs**, sur la voie 2 : la voie **aérobie** est activée.
+          - LDH est entre pyruvate et lactate, sur la voie 1 : la voie **anaérobie** est freinée.
+
+          Le pyruvate part donc surtout vers la mitochondrie. La respiration donne beaucoup plus d'ATP par glucose que la fermentation.
+
+          **Ce qu'on écrit.** La comparaison des trois enzymes, puis une phrase **pour chaque voie**.
+
+          **Le piège :** écrire que l'AICAR « augmente les enzymes ». Une seule phrase ne suffit pas : LDH, elle, **diminue**.
+      - id: "5"
+        revoir: pilote/muscle
+        stem: |-
+          Avant son interdiction en 2009 par l'Agence Mondiale Antidopage, l'AICAR était utilisée par certains sportifs dans le but d'améliorer leurs performances, notamment dans les disciplines nécessitant un effort prolongé.
+
+          **5.** À partir des données précédentes, et en tenant compte des difficultés rencontrées par le jeune athlète, **expliquez** comment l'utilisation d'AICAR peut améliorer ses performances dans les sports de longue durée. **(0.5 pt)**
+        corrige_officiel: |-
+          **Explication de la contribution de l'AICAR dans l'amélioration des performances dans les sports de longue durée :**
+
+          L'AICAR favorise la conversion des fibres de type II en fibres de type I et active les enzymes de respiration (SDH, MDH) **0.25pt**
+
+          → Une production importante d'ATP→ une meilleure résistance à la fatigue **0.25 pt**
+        reasoning: |-
+          C'est une question de **bilan**. Pars du problème du jeune athlète, puis montre ce que l'AICAR change.
+
+          **Son problème :** trop de fibres de type II → fermentation → peu d'ATP → fatigue précoce.
+
+          **Avec l'AICAR :**
+
+          1. des fibres de type II deviennent des fibres de **type I** (document 4) ;
+          2. **SDH** et **MDH** sont plus actives (document 5) ;
+          3. la **respiration** domine, donc **beaucoup d'ATP** ;
+          4. le muscle **résiste mieux à la fatigue** : l'effort dure plus longtemps.
+
+          **Le piège :** oublier la fin de la chaîne. ATP **et** résistance à la fatigue valent la moitié des points.
+
+  # 2017 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2017-normale-filiere-svt.md.
+  - id: bk-2017-n-x1
+    title: "La production d'ATP dans la cellule"
+    source:
+      year: 2017
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 1 et 2 sur 4 (même dossier, examen-national-svt-2eme-bac-svt-2017-normale-corrige.pdf). Scans sans texte, lus à l'œil. Barème : 0,75 x 4 = 3.
+        Document 2 : le tableau est servi debout, les deux mitochondries sont redessinées à part. Tournures gardées : « non traité par cette substance », « dans le cas normale ».
+    note_maison: |-
+      **Pourquoi « faible » et pas « nulle » ?** Dans le syndrome de MELAS, seul le complexe CI est en panne. Le FADH₂ donne encore ses électrons à CII : la mitochondrie fabrique donc un peu d'ATP. Le corrigé écrit bien « faible production d'ATP ».
+
+      **Question 4 : ne t'arrête pas à la première moitié.** Elle demande deux choses : montrer que la fermentation domine, puis expliquer les symptômes. Le corrigé donne 0,5 point à la première et 0,25 à la seconde.
+    intro: |-
+      La cellule produit l'ATP, nécessaire pour son activité, à travers des voies métaboliques aérobiques et autres anaérobiques. Chez certaines personnes la perturbation de l'une de ces voies est à l'origine de nombreux symptômes tels que l'accumulation de l'acide lactique dans le sang, la fatigabilité…etc. Pour comprendre la relation entre ces symptômes et la nature de la perturbation métabolique, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Données 1 :** Le document 1 représente les réactions métaboliques principales de production d'ATP au niveau cellulaire dans le cas normal .
+
+          [[figure:2017-n-x1-document-1]]
+
+          **1.** A partir du document 1, **déterminez** le devenir de l'acide pyruvique (pyruvate) au niveau cellulaire, puis **calculez** le bilan énergétique (le nombre de molécules d'ATP) qui résulte de la dégradation d'une molécule d'acide pyruvique à l'intérieur de la mitochondrie. **(0,75 pts)**
+
+          **Remarque : A l'intérieur de la mitochondrie : l'oxydation de 1 NADH,H⁺ donne 3ATP et l'oxydation de 1 FADH₂ donne 2ATP .**
+        corrige_officiel: |-
+          **+ devenir de l'acide pyruvique dans la cellule :**
+
+          Réduction (transformation) de l'acide pyruvique, dans le hyaloplasme, en acide lactique **0,25 pt**
+
+          Oxydation de l'acide pyruvique, dans la mitochondrie, en acétylcoA qui est complètement détruit au cours du cycle de Krebs **0,25 pt**
+
+          **+ Le bilan énergétique de la destruction d'une molécule d'acide pyruvique dans la mitochondrie :**
+
+          (4NADH,H⁺)+(1FADH₂)+(1ATP)= (4x3ATP)+(1x2ATP)+(1ATP) = 15ATP **0,25 pt**
+        reasoning: |-
+          **Ce qu'on lit.** Pars de la case « 2 acides pyruviques » et suis les flèches. Il y a **deux** chemins :
+
+          - vers le haut, dans le **hyaloplasme** : l'acide **lactique** ;
+          - vers le bas, dans la **mitochondrie** : l'acétyle-coA, puis le **cycle de Krebs**.
+
+          **Le calcul.** Ramasse tout ce que donne **un** acide pyruvique dans la mitochondrie.
+
+          | Produit | Nombre | ATP |
+          |---|:-:|:-:|
+          | NADH,H⁺ | 1 + 3 = 4 | 4 × 3 = 12 |
+          | FADH₂ | 1 | 1 × 2 = 2 |
+          | ATP direct | 1 | 1 |
+          | **Total** | | **15** |
+
+          **L'oubli fréquent :** le premier NADH,H⁺, celui qui sort **avant** le cycle de Krebs. Sans lui, tu trouves 12 au lieu de 15.
+
+          **Le piège :** compter pour un glucose. La question parle d'**un seul** acide pyruvique, et l'encadré du document aussi. Ne multiplie pas par 2.
+      - id: "2"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Données 2 :** Dans le cadre du traitement de certaines maladies virales par l'INTI (inhibiteur de la transcriptase inverse), des examens biochimiques ont montré que ce traitement cause une perturbation dans la production d'énergie au niveau mitochondrial, ce qui est à l'origine de plusieurs symptômes tels que la fatigabilité et le changement de la concentration plasmatique de l'acide lactique. Le document 2 présente les résultats de mesure de la concentration de l'acide lactique produit par les cellules, la valeur du pH sanguin et des schémas de mitochondries chez une personne traitée par l'INTI et chez une autre personne non traitée par cette substance.
+
+          | sujet | Personne non traitée avec INTI | Personne traitée avec INTI |
+          |---|:-:|:-:|
+          | Taux sanguin d'acide lactique au repos | 1 mmole /ℓ | Supérieur à 5mmol/ℓ |
+          | pH du sang | Normal | Acide |
+
+          [[figure:2017-n-x1-document-2]]
+
+          **2.** En vous basant sur le document 2, **comparez** les résultats obtenus chez la personne traitée par l'INTI et chez la personne non traité par cette substance. **Déduisez**, la voie métabolique influencée par cette substance. **(0,75pt)**
+        corrige_officiel: |-
+          **+ comparaison correcte contenant deux éléments parmi :** **0,5 pt**
+
+          - La concentration de l'acide lactique dans le sang, au repos, chez la personne traitée est plus grande que celle de la personne non traitée ;
+          - Le pH sanguin de la personne traitée est acide en comparaison avec la personne non traitée ;
+          - Les mitochondries de la personne traitée possèdent peu de crêtes et de protéines de la chaine respiratoire en comparaison avec la personne normale
+
+          **+Déduction** : la voie métabolique influencée par la substance INTI est la respiration cellulaire **0,25 pt**
+        reasoning: |-
+          **Ce qu'on lit.** Trois comparaisons, toujours dans le même sens : la personne traitée **par rapport à** l'autre.
+
+          - Acide lactique : plus de 5 mmol/L au lieu de 1. C'est plus de **cinq fois** la valeur normale.
+          - pH du sang : **acide** au lieu de normal.
+          - Mitochondries : **moins de crêtes**, et 5 points au lieu de 22. Un point, c'est une protéine de la chaîne respiratoire.
+
+          **Ce qu'on en déduit.** Les crêtes et la chaîne respiratoire servent à la **respiration**. C'est donc elle que l'INTI abîme.
+
+          **Le piège :** répondre « la fermentation lactique », parce que l'acide lactique augmente. C'est la **conséquence** : la respiration va mal, alors la cellule fermente davantage. La voie **touchée** est la respiration.
+      - id: "3"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Données 3 :** Le syndrome de MELAS est une myopathie mitochondriale, parmi ses symptômes une accumulation de l'acide lactique et une fatigabilité excessive suite à un exercice musculaire. Le schéma du document 3 représente la localisation du dysfonctionnement observé au niveau mitochondrial dans le cas du syndrome de MELAS.
+
+          [[figure:2017-n-x1-document-3]]
+
+          **3**. En vous basant sur le document 3, **Expliquez** le mécanisme de la synthèse d'ATP au niveau de la membrane interne de la mitochondrie dans le cas normale, puis **montrez** l'effet du dysfonctionnement de ce mécanisme chez une personne atteinte du MELAS. **(0,75 pt)**
+        corrige_officiel: |-
+          **+ Explication** : oxydation de NADH,H⁺ et FADH₂ → flux d'électrons dans la chaine respiratoire → pompage des protons H⁺ vers l'espace inter-membranaire → gradient de protons H⁺ → retour de H⁺ de l'espace inter-membranaire vers la matrice à travers les sphères pédonculées → synthèse d'ATP **0,5 pt**
+
+          **+Effet du dysfonctionnement** : Complexe CI de la chaine respiratoire non fonctionnel → absence d'oxydation de NADH,H⁺ → faible production d'ATP **0,25 pt**
+        reasoning: |-
+          **Le cas normal.** C'est une chaîne de causes. Suis les électrons, puis les protons.
+
+          1. NADH,H⁺ et FADH₂ sont **oxydés** : ils donnent leurs électrons à la chaîne respiratoire.
+          2. Les électrons passent d'un complexe à l'autre, jusqu'à l'O₂, qui devient H₂O.
+          3. Leur passage **pompe** des H⁺ de la matrice vers l'espace entre les deux membranes.
+          4. Les H⁺ s'y accumulent : c'est le **gradient**.
+          5. Ils reviennent par la **sphère pédonculée**, et ce retour fabrique l'**ATP**.
+
+          **Chez la personne atteinte.** Le complexe **CI** est barré. C'est la porte d'entrée de NADH,H⁺ : il n'est plus oxydé. Moins d'électrons, moins de H⁺ pompés, donc **peu d'ATP**.
+
+          **Ce qu'on écrit.** Des flèches, comme le corrigé : elles montrent les causes dans l'ordre.
+
+          **L'oubli fréquent :** le gradient de protons. C'est le lien entre les électrons et l'ATP.
+      - id: "4"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **4**. En exploitant les données précédentes, **montrez** que la voie métabolique dominante dans les deux cas (Traitement par INTI et syndrome de MELAS) est la fermentation lactique, puis **expliquez** les symptômes observés dans ces deux cas. **(0,75 pt)**
+        corrige_officiel: |-
+          **+ La voie métabolique dominante dans les deux cas (MELAS + INTI) :** Dysfonctionnement des mitochondries → la dégradation de l'acide pyruvique dans les mitochondries est perturbée → l'acide pyruvique se transforme en acide lactique dans le hyaloplasme **0,5 pt**
+
+          **+ Explication des symptômes** : Dominance de la voie de la fermentation lactique → accumulation de l'acide lactique et faible production d'ATP → sensation de fatigue **0.25 pt**
+        reasoning: |-
+          **Ce qui est commun aux deux cas.** La mitochondrie marche mal : peu de crêtes et de protéines avec l'INTI, CI en panne dans le MELAS.
+
+          **Ce qu'on en déduit.** Reprends le document 1. L'acide pyruvique a deux chemins. Celui de la mitochondrie est presque fermé : il prend l'autre, vers l'**acide lactique**. C'est la **fermentation lactique**.
+
+          **Les symptômes.** La fermentation explique les deux à la fois :
+
+          - elle fabrique de l'acide lactique : il **s'accumule** dans le sang ;
+          - elle donne très peu d'ATP, 2 par glucose : le muscle manque d'énergie, d'où la **fatigue**.
+
+          **L'oubli fréquent :** ne traiter que l'INTI. La question dit « les deux cas » : nomme-les tous les deux.

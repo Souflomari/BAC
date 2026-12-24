@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma : silhouette d’un hamster syrien, vu de profil, tourné vers la gauche.">
+  <!--
+    Sujet de SVT 2026, session normale, filière SVT (NS 32F), exercice 3, document sans titre ni numéro, page 14/11.
+    Le sujet imprime une illustration réaliste ; ici, une silhouette d'après son contour. Elle ne porte aucune donnée.
+  -->
+  <path d="M57.2 40.2C57.2 35.1 51.6 31 50.8 26.4C50 21.8 51.1 15.4 52.6 12.6C54.2 9.8 57.4 9.1 60 9.8C62.6 10.6 65.8 15.1 68.3 17.2C70.7 19.3 71 21.6 74.7 22.7C78.4 23.8 85.5 23.8 90.4 23.6C95.3 23.5 100.5 23.3 104.2 21.8C107.8 20.3 109.4 16 112.4 14.4C115.5 12.9 119.5 11.7 122.6 12.6C125.6 13.5 129.3 17.2 130.8 20C132.4 22.7 132.2 26.4 131.8 29.2C131.3 31.9 124.7 34.8 128.1 36.5C131.5 38.2 141.9 38.7 152 39.3C162.1 39.9 178.1 38.5 188.8 40.2C199.5 41.9 207.2 44.3 216.4 49.4C225.6 54.5 236.8 63.2 244 70.6C251.2 77.9 255.7 85.6 259.6 93.6C263.6 101.5 266.4 112.6 267.9 118.4C269.5 124.2 266.2 125.1 268.8 128.5C271.4 131.9 281.9 136.5 283.6 138.6C285.2 140.8 285.6 140.3 279 141.4C272.4 142.5 253.7 144 244 145.1C234.3 146.2 225.9 146.5 221 147.8C216.1 149.2 218.7 152.3 214.6 153.4C210.4 154.4 200.8 155 196.2 154.3C191.6 153.5 194.3 149.5 187 148.8C179.6 148 160.9 149.1 152 149.7C143.1 150.3 139.4 150.9 133.6 152.4C127.8 154 122.9 157.7 117 158.9C111.2 160.1 102.8 160.3 98.6 159.8C94.5 159.3 92.2 157.7 92.2 156.1C92.2 154.6 101.2 151.2 98.6 150.6C96 150 82.5 152.9 76.6 152.4C70.6 152 63.1 149.7 62.8 147.8C62.5 146 72.3 144 74.7 141.4C77.2 138.8 78.9 136.8 77.5 132.2C76.1 127.6 69.7 119.9 66.4 113.8C63.2 107.7 60.8 100 58.2 95.4C55.6 90.8 53.3 89 50.8 86.2C48.3 83.4 44.7 81.6 43.4 78.8C42.2 76.1 42.2 73.3 43.4 69.6C44.7 66 48.5 61.7 50.8 56.8C53.1 51.9 57.2 45.3 57.2 40.2Z" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M60 14.4C60.9 16 65.1 20 65.5 23.6C66 27.3 63.2 34.4 62.8 36.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M107.8 22.7C110 22.1 118 17.7 120.7 19C123.5 20.4 123.8 29 124.4 31" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="86.7" cy="52.2" r="3.6" fill="var(--figure-ink)"/>
+  <path d="M45.3 71.5L36.1 58.6" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M45.3 71.5L26.9 66.9" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M45.3 71.5L23.2 77.9" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M45.3 71.5L27.8 87.1" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M14 158L285.4 150.6" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="150" y="180" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Hamster syrien (schéma)</text>
+</svg>

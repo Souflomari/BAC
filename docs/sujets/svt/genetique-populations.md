@@ -39,7 +39,7 @@
 
 ## 2026 — session normale — Partie II, Exercice 2 *(filière SVT)*
 Source: https://www.svtsciences.com/2026/06/bacsvtbiof2026.html (PDF : https://drive.google.com/file/d/1gsHhRb767b8-LIkXZuIaq-lA3_9DKBq1/view ; téléchargé par https://drive.usercontent.google.com/download?id=1gsHhRb767b8-LIkXZuIaq-lA3_9DKBq1&export=download&confirm=t), pages 6-9 du PDF (13 pages), pages imprimées 14/7 à 14/10
-Statut: transcrit, à vérifier par un second lecteur (premier lecteur, 2026-12-11 : PDF scanné, lu sur l'image page par page ; zooms 250 dpi sur Doc. 2, Doc. 5, Doc. 6, Doc. 7 ; barème additionné : 0.75 + 1.5 + 0.5 + 0.5 + 0.5 + 0.75 + 1 + 0.5 = 6)
+Statut: vérifié par un second lecteur, scan ouvert (2026-12-24 ; premier lecteur, 2026-12-11 : PDF scanné, lu sur l'image page par page ; zooms 250 dpi sur Doc. 2, Doc. 5, Doc. 6, Doc. 7 ; barème additionné : 0.75 + 1.5 + 0.5 + 0.5 + 0.5 + 0.75 + 1 + 0.5 = 6)
 
 - Filière / épreuve : Sciences Expérimentales, filière Sciences de la Vie et de la Terre — مادة : علوم الحياة والأرض - شعبة العلوم التجريبية مسلك علوم الحياة والأرض (خيار فرنسية) [OFF-sujet, en-tête de chaque page] — durée 3 (h) (« 3 س »), coefficient 7 [OFF-sujet, en-tête de RB 32F p. 1 ; la page de garde du sujet manque au PDF]
 - Session : موضوع الامتحان الوطني الموحد للبكالوريا - الدورة العادية 2026 - المسالك الدولية
@@ -90,7 +90,7 @@ Les numéros 1 à 7 sont imprimés au-dessus de chaque triplet, chacun avec une 
 • **Donnée 3 :** Dans l'espoir de trouver un traitement à cette maladie (épidermolyse bulleuse), des études récentes ont porté sur l'utilisation d'un antibiotique appelé gentamicine chez les personnes malades.
 Le document 5 présente des résultats montrant l'effet de la gentamicine chez une personne atteinte d'épidermolyse bulleuse.
 
-*Document 5 (histogramme) :* ordonnée « Synthèse de l'intégrine α6β4 fonctionnelle (%) », graduée 0, 5, 10, 15, 20, 25 (lignes pointillées horizontales) ; abscisse « Gentamicine (ug/ml) » (« ug » tel qu'imprimé), valeurs 0 ; 6,25 ; 12,5 ; 25. Pas de barre à 0 ; barres noires : à 6,25, environ 9-10 ; à 12,5, environ 19 ; à 25, environ 24 (lecture d'échelle au zoom 250 dpi, `incertain: true` sur les valeurs exactes ; le corrigé officiel écrit « passant de 10 % à 25 % »).
+*Document 5 (histogramme) :* ordonnée « Synthèse de l'intégrine α6β4 fonctionnelle (%) », graduée 0, 5, 10, 15, 20, 25 (lignes pointillées horizontales) ; abscisse « Gentamicine (ug/ml) » (« ug » tel qu'imprimé), valeurs 0 ; 6,25 ; 12,5 ; 25. Pas de barre à 0 ; barres noires : à 6,25 : 10 ; à 12,5 : 20 ; à 25 : 25 (relecture du 2026-12-24 : la photo penche les lignes pointillées ; en les suivant, le haut de chaque barre tombe sur la ligne. Première lecture, à l'horizontale : 9-10, 19, 24. Le corrigé officiel écrit « passant de 10 % à 25 % »).
 
 3. À partir du document 5, **montrez** que le traitement par la gentamicine a un effet positif sur la personne atteinte d'épidermolyse bulleuse. **(0.5 pt)**
 
@@ -135,7 +135,7 @@ Sachant que cette population obéit à la loi de Hardy-Weinberg (population équ
 
 ### Corrigé officiel — 2026 normale filière SVT, Exercice 2 (RB 32F, pp. 2-4 sur 5)
 Source: https://drive.google.com/file/d/1CsOUKw6o8TdAQ5cz9opP1dE8eG8cJebt/view (téléchargé par https://drive.usercontent.google.com/download?id=1CsOUKw6o8TdAQ5cz9opP1dE8eG8cJebt&export=download&confirm=t), pages 2-4 du PDF (5 pages, mention « Scanné avec CamScanner » au pied de chaque page)
-Statut: transcrit, à vérifier par un second lecteur (premier lecteur, 2026-12-11 : scan lu sur l'image à 200 dpi, calculs de la question 7 relus à 300 dpi ; re-dérivé : √(1/20000) = 0,0070711 → 0,00707 ; 1 − 0,00707 = 0,99293 ; 2 × 0,00707 × 0,99293 = 0,014040 → 0,01404 ; ARNm et acides aminés des deux allèles avec le Doc. 4 : conformes au corrigé)
+Statut: vérifié par un second lecteur, scan ouvert (2026-12-24 ; premier lecteur, 2026-12-11 : scan lu sur l'image à 200 dpi, calculs de la question 7 relus à 300 dpi ; re-dérivé : √(1/20000) = 0,0070711 → 0,00707 ; 1 − 0,00707 = 0,99293 ; 2 × 0,00707 × 0,99293 = 0,014040 → 0,01404 ; ARNm et acides aminés des deux allèles avec le Doc. 4 : conformes au corrigé)
 
 En-tête : « Exercice 2 (6 points) ». Colonnes « Question », « Les éléments de réponse », « Note » ; les points partiels sont imprimés en bout de ligne, le total de la question dans la colonne « Note ».
 

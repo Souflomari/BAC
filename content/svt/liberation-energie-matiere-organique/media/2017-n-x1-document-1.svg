@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 404" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : voies de production d’ATP. Dans le hyaloplasme, un glucose donne 2 acides pyruviques, 2 ATP et 2 NADH,H⁺. Les 2 acides pyruviques donnent 2 acides lactiques ou entrent dans la mitochondrie. Pour un acide pyruvique : 1 CO₂, 1 NADH,H⁺ et l’acétyle-coA, puis le cycle de Krebs avec 3 NADH,H⁺, 1 FADH₂, 2 CO₂ et 1 ATP. Les NADH,H⁺ et le FADH₂ vont à la phosphorylation oxydative, qui fait la synthèse d’ATP.">
+  <!--
+    Bac SVT, filière SVT, 2017 session normale (NS 32F), page 2/6, document 1. Redessiné d'après le scan.
+    Mêmes étiquettes et mêmes flèches ; cases élargies pour des textes de 12.
+  -->
+  <rect x="3" y="3" width="320" height="322" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <rect x="56" y="14" width="70" height="20" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="91" y="28" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">glucose</text>
+  <rect x="178" y="14" width="126" height="20" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="241" y="28" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">2 acides lactiques</text>
+  <path d="M91 34L91 80.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M91 86L87.4 78L94.6 78Z" fill="var(--figure-ink)"/>
+  <rect x="20" y="86" width="142" height="20" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="91" y="100" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">2 acides pyruviques</text>
+  <text x="10" y="46" fill="var(--figure-ink)" font-size="12" font-weight="600">2ADP+2Pi</text>
+  <path d="M70 42C82 43 90 48 91 56C91 62 86 67 72 68" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M75 64L69 68L75 72" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="30" y="72" fill="var(--figure-ink)" font-size="12" font-weight="600">2ATP</text>
+  <path d="M114 42C100 43 92 48 91 56C92 62 98 67 114 68" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M110 64L116 68L110 72" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="136" y="46" fill="var(--figure-ink)" font-size="12" font-weight="600">2NAD⁺</text>
+  <text x="120" y="72" fill="var(--figure-ink)" font-size="12" font-weight="600">2NADH ,H⁺</text>
+  <path d="M162 98H206C214 98 217 92 217 80V37" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M212.500 42L217 35L221.500 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M191 68C206 68 216 64 217 56C216 49 210 44 198 43" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M203 39L197 43L203 47" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M176 76V88H200V94" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M200 100L200 108.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <path d="M200 113L196.4 106L203.6 106Z" fill="var(--figure-ink)"/>
+  <text x="224" y="60" fill="var(--figure-ink)" font-size="12" font-weight="600">hyaloplasme</text>
+  <text x="221" y="108" fill="var(--figure-ink)" font-size="12" font-weight="600">mitochondrie</text>
+  <rect x="10" y="113" width="307" height="205" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" rx="26"/>
+  <path d="M30 134C41.7 133.7 75.8 132.7 100 132C124.2 131.3 160.7 129.3 175 130C189.3 130.7 183.7 132.7 186 136C188.3 139.3 187.7 145.5 189 150C190.3 154.5 191.7 160.3 194 163C196.3 165.7 200.2 166.5 203 166C205.8 165.5 209.2 165 211 160C212.8 155 211.8 140.8 214 136C216.2 131.2 212 131.8 224 131C236 130.2 272.8 130 286 131C299.2 132 299.2 132.5 303 137C306.8 141.5 308 148.2 309 158C310 167.8 309.8 188.5 309 196C308.2 203.5 304.8 201.8 304 203" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M307 234C307.3 236.2 308.5 240.2 309 247C309.5 253.8 311.5 266.8 310 275C308.5 283.2 306.7 291.3 300 296C293.3 300.7 294 301.8 270 303C246 304.2 176.3 304.2 156 303C135.7 301.8 149.8 301.5 148 296C146.2 290.5 147 275.3 145 270C143 264.7 139.5 263.8 136 264C132.5 264.2 126.5 265.3 124 271C121.5 276.7 122.7 292.7 121 298C119.3 303.3 127.2 302.2 114 303C100.8 303.8 56.7 304.8 42 303C27.3 301.2 29.5 297.5 26 292C22.5 286.5 21.8 280 21 270C20.2 260 19.5 240 21 232C22.5 224 25.2 224.7 30 222C34.8 219.3 45.8 218.8 50 216C54.2 213.2 55.3 208.7 55 205C54.7 201.3 52.2 195.7 48 194C43.8 192.3 34 196.3 30 195C26 193.7 25 193.5 24 186C23 178.5 23 158.7 24 150C25 141.3 29 136.7 30 134" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="72" y="130" fill="var(--figure-ink)" font-size="15" font-weight="600">*</text>
+  <path d="M91 106L91 152.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M91 158L87.4 150L94.6 150Z" fill="var(--figure-ink)"/>
+  <path d="M90 134C90 143 84 147 78 147" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M74 147L81 143.4L81 150.6Z" fill="var(--figure-ink)"/>
+  <text x="32" y="152" fill="var(--figure-ink)" font-size="12" font-weight="600">1 CO₂</text>
+  <path d="M92 134C92 143 98 147 103 147" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M108 147L101 150.6L101 143.4Z" fill="var(--figure-ink)"/>
+  <text x="110" y="152" fill="var(--figure-ink)" font-size="12" font-weight="600">1 NADH ,H⁺</text>
+  <rect x="36" y="158" width="106" height="20" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="89" y="172" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Acétyle - coA</text>
+  <path d="M89 178L89 183" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="89" cy="213" r="30" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="89" y="209" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Cycle de</text>
+  <text x="89" y="223" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Krebs</text>
+  <path d="M117 201C118 204 119 205 121 205" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M127 205L120 208.6L120 201.4Z" fill="var(--figure-ink)"/>
+  <text x="129" y="209" fill="var(--figure-ink)" font-size="12" font-weight="600">3NADH ,H⁺</text>
+  <path d="M117 224C118 227 119 228 121 228" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M127 228L120 231.6L120 224.4Z" fill="var(--figure-ink)"/>
+  <text x="129" y="232" fill="var(--figure-ink)" font-size="12" font-weight="600">1 FADH₂</text>
+  <path d="M67 233C66 238 62 242 60 244" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M55 247L59.3 240.4L62.9 246.6Z" fill="var(--figure-ink)"/>
+  <text x="28" y="262" fill="var(--figure-ink)" font-size="12" font-weight="600">2CO₂</text>
+  <path d="M94 243C95 250 98 254 101 256" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M107 259L99.1 258.6L102.7 252.4Z" fill="var(--figure-ink)"/>
+  <text x="88" y="274" fill="var(--figure-ink)" font-size="12" font-weight="600">1ATP</text>
+  <path d="M196 196H201V236H196" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M196 215L202.1 215" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M207 215L200 218.6L200 211.4Z" fill="var(--figure-ink)"/>
+  <path d="M178 156C196 160 200 172 201 180" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M201 180C202 187 206 190 209 193" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M214 198L206.5 195.6L211.6 190.5Z" fill="var(--figure-ink)"/>
+  <rect x="207" y="200" width="103" height="34" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" rx="5"/>
+  <text x="258.5" y="214" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Phosphorylation</text>
+  <text x="258.5" y="228" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">oxydative</text>
+  <path d="M246 234C250 240 250 246 250 254" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M245.500 249L250 256L254.500 249" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="236" y="272" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Synthèse d’ATP</text>
+  <rect x="14" y="334" width="298" height="50" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="163" y="347" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">*Les réactions représentées</text>
+  <text x="163" y="362" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">dans la mitochondrie se rapportent</text>
+  <text x="163" y="377" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">à un seul acide pyruvique.</text>
+  <text x="163" y="399" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

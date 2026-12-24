@@ -5061,3 +5061,311 @@ entries:
           **L'oubli fréquent :** la phrase de comparaison. Elle vaut 0,25 point.
 
           **Le piège :** faire un échiquier de 16 cases. La mère est r//r : elle donne toujours r, donc deux sortes de gamètes seulement.
+
+  # 2026 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2026-normale-filiere-svt.md.
+  - id: bk-2026-n-x3
+    title: "Le pelage du hamster syrien"
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière SVT, code NS 32F, page imprimée 14/11 (https://www.svtsciences.com/2026/06/bacsvtbiof2026.html, scan relayé) ; corrigé RB 32F,
+        pages 4 et 5 sur 5 (même page de relais). Scans sans texte, lus à l'œil. Barème : 1,5 + 0,75 + 0,75 = 3. L'illustration du hamster
+        est remplacée par une silhouette, qui ne porte aucune donnée. Tournures gardées : « du croisements » (deux fois), « du poils », « dominat ».
+    note_maison: |-
+      **« Caractère intermédiaire » ?** Le corrigé écrit ces mots pour les femelles noires tachetées de jaune. Le bon mot est **codominance** : les deux couleurs se voient, côte à côte. Un caractère intermédiaire serait une couleur mélangée, comme le rose entre le rouge et le blanc.
+    intro: |-
+      Afin d'étudier le mode de transmission de deux caractères héréditaires : la couleur du pelage (pelage jaune et pelage noir) et la longueur des poils (poils courts et poils longs) chez le hamster syrien (le document ci-contre), on réalise les croisements suivants:
+
+      [[figure:2026-n-x3-document]]
+
+      **Croisement 1 :** entre des mâles à pelage jaune et à poils courts (lignée pure), et des femelles à pelage noir et à poils longs (lignée pure).
+
+      Les résultats observés chez la descendance F₁ montrent que :
+
+      - Toutes les femelles présentent un pelage noir tacheté de jaune et des poils courts.
+      - Tous les mâles présentent un pelage noir et des poils courts.
+
+      **Croisement 2 :** entre des mâles à pelage noir et à poils longs (lignée pure), et des femelles à pelage jaune et à poils courts (lignée pure).
+
+      Les résultats observés chez la descendance F'₁ montrent que :
+
+      - Toutes les femelles présentent un pelage noir tacheté de jaune et des poils courts.
+      - Tous les mâles présentent un pelage jaune et des poils courts.
+
+      ***NB : Utiliser les symboles (N ou n) pour l'allèle responsable du pelage noir ; (J ou j) pour l'allèle responsable du pelage jaune ; (A, a) pour les allèles du gène responsable de la longueur des poils.***
+    questions:
+      - id: "1"
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **1.** En vous basant sur les résultats des deux croisements 1 et 2, **déterminez** le mode de transmission des deux caractères héréditaires étudiés, puis **montrez** que les deux gènes sont indépendants. **(1.5 pt)**
+        corrige_officiel: |-
+          **Mode de transmission des deux caractères**
+
+          **- Pour la couleur du pelage :** **0.5pt**
+
+          - La génération F₁ est hétérogène pour la couleur de pelage, malgré que les parents soient de lignée pure → exception de la première loi de Mendel (accepter aussi que le croisement réciproque donne des résultats différents)→ gène de la couleur est lié au sexe (porté par chromosome X).
+          - Les femelles de F₁ sont noires tachetées de jaune → caractère intermédiaire → codominance entre l'allèle responsable du pelage jaune (J) et l'allèle responsable du pelage noir (N).
+
+          **- Pour la longueur des poils :** **0.5 pt**
+
+          - Le croisement réciproque donne les mêmes résultats que le premier croisement → gène de la longueur est porté par un chromosome autosomal.
+          - Dans les deux croisements F1 et F₁' ont des poils courts→ l'allèle responsable du poils courts est dominat (A) et l'allèle responsable du poils longs est récessif (a).
+
+          **-Démonstration que les deux gènes sont indépendants** **0.5pt**
+
+          - Le gène de la couleur est porté par un chromosome sexuel (X) et le gène de la longueur des poils est porté par un autosome.
+          - Les deux gènes sont portés par des chromosomes différents, donc les deux gènes sont indépendants.
+        reasoning: |-
+          Traite **un caractère à la fois**. Pour chacun : quel chromosome ? quelle relation entre les allèles ?
+
+          **La couleur.**
+
+          | | Femelles | Mâles |
+          |---|---|---|
+          | F₁ | noir tacheté de jaune | **noir** |
+          | F'₁ | noir tacheté de jaune | **jaune** |
+
+          - Les mâles et les femelles diffèrent, et les mâles changent d'un croisement à l'autre. Les mâles ont toujours la couleur de leur **mère** : c'est elle qui leur donne leur X. Le gène est sur **X**.
+          - Les femelles montrent **les deux** couleurs : aucun allèle ne cache l'autre. Ils sont **codominants**. On écrit donc N et J, deux majuscules.
+
+          **La longueur.** Tout le monde a des poils courts, mâles et femelles, dans les deux croisements. Le gène est sur un **autosome**. « Court » cache « long » : court est **dominant** (A), long est récessif (a).
+
+          **L'indépendance.** Un gène est sur X, l'autre sur un autosome : deux chromosomes **différents**, donc deux gènes **indépendants**.
+
+          **Le piège :** chercher des proportions, comme 9, 3, 3, 1. Il n'y en a pas ici. L'indépendance se montre par la **place** des gènes.
+      - id: 2-a
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **2. a.** À l'aide d'un échiquier de croisement, **donnez** l'interprétation chromosomique du croisements 1. **(0.75 pt)**
+        corrige_officiel: |-
+          **2.a Interprétation chromosomique du croisement 1 :**
+
+          | Parents : | P₀ ♂ | P₀ ♀ |
+          |---|:-:|:-:|
+          | Phénotypes | [J,A] | [N, a] |
+          | Génotypes | $X^{J}Y$ , A//A | $X^{N}X^{N}$ ; a//a |
+          | Gamètes : **0.25 pt** | ½ $X^{J}$ A/ ; ½ Y A/ | 1 $X^{N}$ a/ |
+
+          Echiquier de croisement : **0.25 pt**
+
+          | γtes ♀ \ γtes ♂ | ½ $X^{J}$ A/ | ½ Y A/ |
+          |:-:|:-:|:-:|
+          | 1 $X^{N}$ a/ | $X^{N}X^{J}$ ; A//a ½ ♀ [NJ, A] | $X^{N}Y$ , A//a ½♂ [N, A] |
+
+          Les résultats obtenus en F₁ : ½ ♀ [NJ, A] ; ½♂ [N, A] **0.25 pt**
+        reasoning: |-
+          **1. Les parents.** Ils sont de lignée pure, donc homozygotes.
+
+          - Le mâle est jaune, à poils courts : $X^{J}Y$ A//A.
+          - La femelle est noire, à poils longs : $X^{N}X^{N}$ a//a.
+
+          **2. Les gamètes.** Chaque gamète prend **un** chromosome sexuel et **un** allèle de la longueur. Le mâle en donne deux sortes, $X^{J}$ A et Y A. La femelle n'en donne qu'une, $X^{N}$ a.
+
+          **3. L'échiquier.** Deux cases suffisent.
+
+          - $X^{N}X^{J}$ A//a : une **femelle** noire tachetée de jaune, à poils courts.
+          - $X^{N}Y$ A//a : un **mâle** noir, à poils courts.
+
+          **4. Comparer.** C'est exactement ce que donne l'énoncé pour F₁.
+
+          **Le piège :** écrire un allèle sur le Y. Le Y ne porte pas ce gène.
+      - id: 2-b
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **2.b.** À l'aide d'un échiquier de croisement, **donnez** l'interprétation chromosomique du croisements 2. **(0.75 pt)**
+        corrige_officiel: |-
+          **2.b. Interprétation chromosomique du croisement 2 :**
+
+          | Parents : | P₀ ♂ | P₀ ♀ |
+          |---|:-:|:-:|
+          | Phénotypes | [N, a] | [J, A] |
+          | Génotypes | $X^{N}Y$ , a//a | $X^{J}X^{J}$ ; A//A |
+          | Gamètes : **0.25 pt** | ½ $X^{N}$ a/ ; ½ Y a/ | 1 $X^{J}$ A/ |
+
+          Echiquier de croisement : **0.25 pt**
+
+          | γtes ♀ \ γtes ♂ | ½ $X^{N}$ a/ | ½ Y a/ |
+          |:-:|:-:|:-:|
+          | 1 $X^{J}$ A/ | $X^{N}X^{J}$ ; A//a ½ ♀ [NJ, A] | $X^{J}Y$ ; A//a ½♂ [J, A] |
+
+          Les résultats obtenus en F'₁ : ½ ♀ [NJ, A] ; ½♂ [J, A] **0.25 pt**
+        reasoning: |-
+          C'est le croisement **réciproque** : les caractères du mâle et de la femelle sont échangés. La méthode ne change pas.
+
+          **1. Les parents.** Mâle noir à poils longs : $X^{N}Y$ a//a. Femelle jaune à poils courts : $X^{J}X^{J}$ A//A.
+
+          **2. Les gamètes.** Le mâle : $X^{N}$ a ou Y a. La femelle : seulement $X^{J}$ A.
+
+          **3. L'échiquier.**
+
+          - $X^{N}X^{J}$ A//a : une **femelle** noire tachetée de jaune, à poils courts.
+          - $X^{J}Y$ A//a : un **mâle** jaune, à poils courts.
+
+          **4. Comparer.** C'est bien F'₁. Les femelles sont les mêmes qu'en F₁. Seuls les **mâles** changent : leur X vient de leur mère.
+
+          **L'oubli fréquent :** la ligne des résultats, avec ♀ et ♂. Elle vaut 0,25 point.
+
+  # 2017 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2017-normale-filiere-svt.md.
+  - id: bk-2017-n-x3
+    title: "Yeux et corps des moustiques"
+    source:
+      year: 2017
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session normale, filière SVT, code NS 32F, page 4 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-normale-sujet.pdf) ;
+        corrigé NR 32F, page 3 sur 4 (même dossier, examen-national-svt-2eme-bac-svt-2017-normale-corrige.pdf). Scans sans texte, lus à l'œil. Barème : 0,5 + 1 + 1 + 0,5 = 3.
+        Effectifs 159, 162, 65 et 64, total 450 : pourcentages refaits. L'échiquier du corrigé, une ligne et quatre colonnes, est servi debout.
+    note_maison: |-
+      **28,66 ou 28,67 ?** Les deux sont bons. Le corrigé ajoute deux pourcentages déjà coupés : 14,22 + 14,44 = 28,66. Le calcul direct donne 129 ÷ 450 = 28,67 %. Un écart au deuxième chiffre après la virgule vient seulement de l'arrondi.
+
+      **Le « + » dans p+ et n+.** Il désigne l'allèle de la souche **sauvage**. Ici, l'allèle sauvage est aussi le dominant, mais c'est le croisement 1 qui le prouve, pas la notation.
+    intro: |-
+      Dans le cadre de l'étude de la transmission de deux caractères héréditaires chez les moustiques : la couleur des yeux et la couleur du corps, on réalise les croisements suivants:
+
+      **Croisements 1:** entre un moustique de souche sauvage aux yeux pourpres et à corps gris et un moustique de souche mutante aux yeux clairs et à corps noir. La génération F₁ issue de ce croisement est composée de moustiques qui sont tous à phénotype sauvage.
+
+      **Croisements 2:** entre les femelles de la génération F₁ et des mâles aux yeux clairs et à corps noir. La génération F'₂ issue de ce croisement est composée de :
+
+      - 159 moustiques aux yeux pourpres et à corps gris.
+      - 162 moustiques aux yeux clairs et à corps noir.
+      - 65 moustiques aux yeux clairs et à corps gris.
+      - 64 moustiques aux yeux pourpres et à corps noir.
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/transmission
+        stem: |-
+          **1.** Que **déduisez**-vous des résultats du croisement 1? **(0, 5 pt)**
+        corrige_officiel: |-
+          **+Déductions à partir des résultats du croisement 1:** **0,25×2**
+
+          - Les parents sont de races pures selon la première loi de Mendel ;
+          - L'allèle responsable de la couleur grise du corps est dominant par rapport à l'allèle responsable de la couleur noir du corps, et l'allèle responsable de la couleur pourpre des yeux est dominant par rapport à l'allèle responsable de la couleur claire des yeux.
+        reasoning: |-
+          **Ce qu'on lit.** Tous les moustiques F₁ se ressemblent, et ils ressemblent au parent sauvage : yeux pourpres, corps gris.
+
+          **Ce qu'on en déduit.** Deux choses, dans cet ordre.
+
+          - F₁ est **homogène** : les parents sont de **race pure** (première loi de Mendel).
+          - Ce qui se voit en F₁ est **dominant** : pourpre domine clair, gris domine noir.
+
+          **L'oubli fréquent :** ne donner la dominance que pour **un** caractère. Il y en a deux : fais une phrase pour les yeux, une pour le corps.
+      - id: "2"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **2.** En exploitant les résultats du croisement 2, **montrez,** en **justifiant** votre réponse, que les deux gènes étudiés sont liés puis **expliquez**, par des schémas convenables, le phénomène à l'origine des différents types de gamètes produits par les femelles de la génération F₁. **(1 pt)**
+
+          **Utilisez les symboles suivants :**
+
+          - **n+ et n : pour les allèles du gène responsable de la couleur du corps ;**
+          - **p+ et p : pour les allèles du gène responsable de la couleur des yeux.**
+        corrige_officiel: |-
+          **+Les deux gènes sont liés :** La génération F'₂ est le résultat d'un croisement test, le pourcentage des phénotypes parentaux est supérieur à celui des phénotypes recombinés → les deux gènes étudiés sont liés **0,5 pt**
+
+          **+Schéma du crossing over à l'origine des gamètes des femelles F₁ :** **0,5 pt**
+
+          [[figure:2017-n-x3-corrige-crossing-over]]
+        reasoning: |-
+          **D'abord, le type de croisement.** La femelle F₁ est croisée avec un mâle double récessif : c'est un **croisement-test**. Chaque descendant montre donc le gamète reçu de sa mère.
+
+          **Ensuite, les pourcentages.** Total : 159 + 162 + 65 + 64 = **450**.
+
+          | Phénotype | Nombre | Type |
+          |:-:|:-:|---|
+          | [p+, n+] | 159 | parental |
+          | [p, n] | 162 | parental |
+          | [p, n+] | 65 | recombiné |
+          | [p+, n] | 64 | recombiné |
+
+          Parentaux : 321 ÷ 450 = **71,33 %**. Recombinés : 129 ÷ 450 = **28,67 %**.
+
+          Avec des gènes indépendants, on aurait 50 % et 50 %. Ici, les parentaux dominent : les gènes sont **liés**.
+
+          **Enfin, le schéma.** Le phénomène est le **crossing-over**, en prophase I de la méiose. Dessine quatre étapes :
+
+          1. les deux chromosomes homologues, l'un avec p+ et n+, l'autre avec p et n, deux chromatides chacun ;
+          2. deux chromatides se **croisent** entre les deux gènes ;
+          3. elles **échangent** leurs extrémités ;
+          4. les quatre chromatides séparées : p+ n+, p+ n, p n+, p n.
+
+          Trace les deux chromosomes de deux façons différentes : l'échange se voit tout de suite.
+
+          **Le piège :** faire échanger **toutes** les chromatides. Deux seulement échangent.
+
+          **Pourquoi les parentaux sont-ils les plus nombreux ?** Parce que ce crossing-over n'a pas lieu dans toutes les méioses. Sans lui, les quatre gamètes sont parentaux.
+      - id: "3"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **3. Donnez** l'interprétation chromosomique du croisement 2, en vous aidant d'un échiquier de croisement. **(1 pt)**
+        corrige_officiel: |-
+          **Interprétation chromosomique des résultats du croisement 2:** **0,5 pt**
+
+          | Parents | ♀F₁ | x | ♂ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes | [p+ ; n+] | | [p ; n] |
+          | Génotypes | $\dfrac{p+\ \ n+}{\overline{\,p\ \ \ \ n\,}}$ | | $\dfrac{p\ \ n}{\overline{\,p\ \ n\,}}$ |
+
+          | Gamètes de ♀F₁ | Gamètes de ♂ |
+          |:-:|:-:|
+          | $\underline{p+\ \ n+}$ 35,33% | $\underline{p\ \ n}$ 100% |
+          | $\underline{p\ \ n}$ 36% | |
+          | $\underline{p+\ \ n}$ 14,22% | |
+          | $\underline{p\ \ n+}$ 14,44% | |
+
+          Echiquier de croisement : **0,5 pt**
+
+          | ♀ \ ♂ | $\underline{p\ \ n}$ 100% |
+          |:-:|:-:|
+          | $\underline{p+\ \ n+}$ 35,33% | $\dfrac{p+\ \ n+}{\overline{\,p\ \ \ \ n\,}}$ [p+, n+] 35,33% |
+          | $\underline{p\ \ n}$ 36% | $\dfrac{p\ \ n}{\overline{\,p\ \ n\,}}$ [p, n] 36% |
+          | $\underline{p+\ \ n}$ 14,22% | $\dfrac{p+\ \ n}{\overline{\,p\ \ \ \ n\,}}$ [p+, n] 14,22% |
+          | $\underline{p\ \ n+}$ 14,44% | $\dfrac{p\ \ n+}{\overline{\,p\ \ \ \ n\,}}$ [p, n+] 14,44% |
+        reasoning: |-
+          Suis toujours le même ordre : phénotypes, génotypes, gamètes, échiquier.
+
+          **Les génotypes.** Le mâle est double récessif : p et n sur ses deux chromosomes. La femelle F₁ a reçu un chromosome de chaque parent : l'un porte **p+ et n+**, l'autre **p et n**.
+
+          **Les gamètes.** Le mâle n'en fait qu'un type. La femelle en fait quatre, avec les pourcentages du croisement :
+
+          - 159 ÷ 450 = 35,33 % et 162 ÷ 450 = 36 % : les **parentaux** ;
+          - 64 ÷ 450 = 14,22 % et 65 ÷ 450 = 14,44 % : les **recombinés**.
+
+          **L'échiquier.** Quatre cases. Dans chacune : le génotype, le phénotype, le pourcentage.
+
+          **Vérifie :** 35,33 + 36 + 14,22 + 14,44 = 99,99, donc 100 à l'arrondi près.
+
+          **Le piège :** échanger 14,22 et 14,44. Relis l'énoncé : 65, ce sont les yeux **clairs** et le corps **gris**, donc [p, n+].
+      - id: "4"
+        points: 0.5
+        revoir: pilote/transmission
+        stem: |-
+          **4. Calculez** la distance entre les deux gènes étudiés puis **établissez** la carte factorielle de ces deux gènes. **(0, 5 pt)**
+        corrige_officiel: |-
+          +le pourcentage des phénotypes recombiné 28,66%, donc la distance entre les deux gènes étudiés est 28,66 cMg **0,25 pt**
+
+          **la carte factorielle :** **0,25 pt**
+
+          [[figure:2017-n-x3-corrige-carte]]
+        reasoning: |-
+          **La règle :** 1 % de recombinés = **1 centimorgan** (cMg).
+
+          Recombinés : (65 + 64) ÷ 450 = 129 ÷ 450 = 28,67 %. La distance est d'environ **28,7 cMg**.
+
+          **La carte.** Un trait pour le chromosome, deux repères pour les deux gènes, et la distance entre eux. Écris une échelle : par exemple, 1 cm pour 5 cMg, soit environ 5,7 cm.
+
+          **Le piège :** mettre p+ et n+ sur la carte. Une carte place des **gènes** (couleur des yeux, couleur du corps), pas des allèles.

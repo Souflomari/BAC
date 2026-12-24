@@ -4283,3 +4283,509 @@ entries:
           **Ce que cela veut dire.** Environ une personne sur 30 porte l'allèle, alors qu'un enfant sur 3600 est malade. Un allèle récessif se cache surtout chez les personnes saines.
 
           **Le piège :** oublier le 2. L'allèle n peut venir de la mère ou du père : cela fait deux façons d'être porteur.
+
+  # 2026 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2026-normale-filiere-svt.md.
+  - id: bk-2026-n-x2
+    title: "L'épidermolyse bulleuse"
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière SVT, code NS 32F, pages imprimées 14/7 à 14/10 (https://www.svtsciences.com/2026/06/bacsvtbiof2026.html, scan relayé) ;
+        corrigé RB 32F, pages 2 à 4 sur 5 (même page de relais). Scans sans texte, lus à l'œil. Barème : 0,75 + 1,5 + 0,5 + 0,5 + 0,5 + 0,75 + 1 + 0,5 = 6.
+        Tournures gardées : « l'autres », « ullistrant », « responsable la maladie », « Don, ». Document 5 : les barres, lues le long des
+        lignes pointillées, tombent sur 10, 20 et 25.
+    note_maison: |-
+      **Document 2 : où est l'intégrine ?** Le dessin du sujet la fait partir du derme. Le texte dit qu'elle est dans la membrane des cellules de l'**épiderme** : c'est le texte qui a raison. Elle tient ces cellules à la membrane basale. La réponse ne change pas : longue et fonctionnelle, elle accroche ; courte, elle n'accroche plus.
+
+      **10 % ou 0 % ?** Le document 1 donne 10 % d'intégrine fonctionnelle chez la personne malade. Le document 5 ne montre aucune barre sans gentamicine. Le sujet n'explique pas cet écart. Réponds document par document : 10 % à la question 1, rien à la question 3.
+    intro: |-
+      Dans le cadre de l'étude des mécanismes de l'expression et de la transmission de l'information génétique, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 1 : L'épidermolyse bulleuse** est une maladie génétique rare du tissu conjonctif qui apparaît dès la naissance ou pendant l'enfance, caractérisée par l'apparition de bulles douloureuses sur la peau et les muqueuses après de légers traumatismes ou frottements.
+
+          L'épidermolyse bulleuse est associée à une protéine membranaire appelée intégrine α6β4. Cette protéine joue un rôle dans l'adhérence des cellules de l'épiderme à la membrane basale, assurant ainsi la cohésion et la résistance mécanique de la peau. Le document 1 présente la quantité de la protéine intégrine α6β4 fonctionnelle chez une personne saine et chez une personne malade. Le document 2 présente un schéma simplifié montrant la relation entre l'intégrine α6β4, située dans la membrane des cellules de l'épiderme, et les composants de la membrane basale, chez une personne saine et chez une personne malade.
+
+          | Document 1 | Chez la personne saine | Chez la personne malade |
+          |---|:-:|:-:|
+          | Quantité de la protéine intégrine α6β4 fonctionnelle | 100% | 10% |
+
+          [[figure:2026-n-x2-document-2]]
+
+          **1.** En vous basant sur les documents 1 et 2, **comparez** la quantité de la protéine intégrine α6β4 fonctionnelle chez la personne saine et chez la personne malade, puis **montrez** la relation protéine – caractère héréditaire. **(0.75 pt)**
+        corrige_officiel: |-
+          **Comparaison de la quantité de la protéine intégrine α6β4 fonctionnelle chez la personne saine et chez la personne malade :** **0,25 pt**
+
+          Chez la personne saine, la quantité de la protéine intégrine α6β4 fonctionnelle est élevée (100 %), contrairement à la personne malade qui ne possède que 10 % d'intégrine fonctionnelle.
+
+          **La relation protéine – caractère héréditaire** **0.5 pt**
+
+          - La protéine d'intégrine α6β4 fonctionnelle → adhérence (cohésion) entre l'épiderme et la membrane basale → peau saine.
+          - La protéine d'intégrine α6β4 non fonctionnelle → faible adhérence entre l'épiderme et la membrane basale → déplacement de l'épiderme → épidermolyse bulleuse.
+        reasoning: |-
+          **Ce qu'on lit.** Document 1 : 100 % contre 10 %. Document 2 : mets les deux colonnes côte à côte.
+
+          | | Personne saine | Personne malade |
+          |---|---|---|
+          | **Intégrine (la protéine)** | longue, elle accroche | courte, elle n'accroche pas |
+          | Épiderme | tient à la membrane basale | se décolle |
+          | **Peau (le caractère)** | saine | avec des bulles |
+
+          **Ce qu'on en déduit.** Une seule chose change au départ : la **protéine**. La peau change ensuite.
+
+          **Ce qu'on écrit.** La comparaison **avec les deux nombres**, puis une chaîne de flèches pour chaque personne.
+
+          **L'oubli fréquent :** une seule chaîne. La relation se voit en comparant les **deux** personnes. Finis par : la protéine change, donc le caractère change.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2 :** Les recherches ont montré que la synthèse de la protéine intégrine α6β4 est contrôlée par un gène portant le nom ITGB4. Le document 3 présente deux fragments de brins non transcrits de deux allèles du gène ITGB4 : l'un chez une personne saine et l'autres chez une personne malade. Le document 4 présente le tableau du code génétique.
+
+          [[figure:2026-n-x2-document-3]]
+
+          [[figure:2026-n-x2-document-4]]
+
+          **2.** En vous basant sur les documents 3 et 4, **donnez** les séquences d'ARNm et d'acides aminés correspondant à chacun des fragments des allèles ITGB4 chez la personne saine et chez la personne malade, puis **expliquez** l'origine génétique de l'épidermolyse bulleuse. **(1.5 pts)**
+        corrige_officiel: |-
+          **Les séquences d'ARNm et d'acides aminés correspondant à chacun des fragments des allèles ITGB4 chez la personne saine et chez la personne malade :**
+
+          **- Chez la personne saine :** **0.5pt**
+
+          ARN m : CAG ACC GAG GAC CGA GGA CGG
+
+          Acides aminés : **Gln – Thr – Ac.glu – Ac.asp – Arg – Gly – Arg**
+
+          **- Chez la personne malade :** **0.5pt**
+
+          ARN m : CAG ACC GAG GAC UGA GGA CGG
+
+          Acides aminés : **Gln – Thr – Ac.glu – Ac.asp**
+
+          **Explication de l'origine génétique de l'épidermolyse bulleuse** **0.5pt**
+
+          Mutation par substitution au niveau du 5ᵉ triplet → substitution du nucléotide C par T au niveau du brin d'ADN non transcrit (substitution du nucléotide G par A au niveau du brin d'ADN transcrit) → apparition d'un codon stop → arrêt de la traduction → synthèse d'une protéine d'intégrine α6β4 non fonctionnelle (courte) → faible adhérence entre l'épiderme et la membrane basale→ la maladie de l'épidermolyse bulleuse.
+        reasoning: |-
+          **1. L'ARNm.** On te donne le brin **non transcrit** : l'ARNm lui ressemble. Recopie-le et remplace chaque **T** par **U**.
+
+          **2. Les acides aminés.** Lis codon par codon dans le tableau.
+
+          | Triplet | Personne saine | Personne malade |
+          |:-:|:-:|:-:|
+          | 1 | CAG Gln | CAG Gln |
+          | 2 | ACC Thr | ACC Thr |
+          | 3 | GAG Ac.glu | GAG Ac.glu |
+          | 4 | GAC Ac.asp | GAC Ac.asp |
+          | 5 | **CGA Arg** | **UGA STOP** |
+          | 6 | GGA Gly | |
+          | 7 | CGG Arg | |
+
+          **3. La mutation.** Une seule lettre change, au triplet 5 : **C devient T**. C'est une **substitution**.
+
+          **4. L'effet.** UGA est un codon **stop**. La traduction s'arrête là : la protéine est trop courte et ne fonctionne pas. L'épiderme tient mal : c'est la maladie.
+
+          **Le piège :** continuer à traduire après le stop. Rien ne vient après : laisse les cases vides.
+
+          **L'autre piège :** chercher le brin complémentaire. Ce serait juste avec le brin **transcrit**.
+      - id: "3"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 3 :** Dans l'espoir de trouver un traitement à cette maladie (épidermolyse bulleuse), des études récentes ont porté sur l'utilisation d'un antibiotique appelé gentamicine chez les personnes malades.
+
+          Le document 5 présente des résultats montrant l'effet de la gentamicine chez une personne atteinte d'épidermolyse bulleuse.
+
+          [[figure:2026-n-x2-document-5]]
+
+          **3.** À partir du document 5, **montrez** que le traitement par la gentamicine a un effet positif sur la personne atteinte d'épidermolyse bulleuse. **(0.5 pt)**
+        corrige_officiel: |-
+          **Démonstration de l'effet positif de la gentamicine chez la personne atteinte d'épidermolyse bulleuse.**
+
+          En absence du traitement par la gentamicine (0 µg/ml), il n'y a pas de synthèse de la protéine d'intégrine α6β4 fonctionnelle. Cependant l'augmentation de la concentration de la gentamicine (de 6.25 à 25 µg/ml) entraine une augmentation progressive du taux de synthèse de la protéine d'intégrine α6β4 fonctionnelle, passant de 10 % à 25 % **0,25pt**
+
+          →La gentamicine restaure la production de la protéine d'intégrine α6β4 fonctionnelle chez la personne malade. **0,25pt**
+        reasoning: |-
+          **Ce qu'on lit.** Commence par le **témoin**, à 0 : pas de barre, donc pas d'intégrine fonctionnelle. Puis monte : 10 % à 6,25 ; 20 % à 12,5 ; 25 % à 25 µg/ml.
+
+          **Ce qu'on en déduit.** Plus il y a de gentamicine, plus la cellule fabrique d'intégrine **fonctionnelle**. Or c'est elle qui manque au malade : l'effet est positif.
+
+          **Ce qu'on écrit.** Sans traitement → avec traitement, des nombres, puis la conclusion.
+
+          **Le piège :** dire que la personne est guérie. À la plus forte dose, on arrive à **25 %**, pas à 100 %.
+      - id: "4"
+        revoir: pilote/expression-genetique
+        stem: |-
+          Le document 6 présente un schéma ullistrant l'action de la gentamicine sur les ribosomes lors de la traduction dans les cellules cutanées d'une personne malade :
+
+          - Figure (a) : avant le traitement par la gentamicine.
+          - Figure (b) : après le traitement par la gentamicine.
+
+          [[figure:2026-n-x2-document-6a]]
+
+          [[figure:2026-n-x2-document-6b]]
+
+          **4.** En vous basant sur le document 6, **proposez** une explication du mode d'action de la gentamicine dans le traitement de certaines formes d'épidermolyse bulleuse. **(0.5 pt)**
+        corrige_officiel: |-
+          **Mode d'action de la gentamicine**
+
+          Traitement à la gentamicine → fixation sur le ribosome → lecture du codon STOP → incorporation d'un acide aminé (dans ce cas Gln) → poursuite forcée de la traduction → production d'une protéine complète (intégrine α6β4 fonctionnelle) → amélioration de l'état de la personne malade.
+        reasoning: |-
+          **Ce qu'on lit.** Regarde ce qui change au **site A**, sur le codon UGA.
+
+          - **Avant** : le site A reste vide. Aucun ARNt ne vient sur un codon stop. La traduction s'arrête.
+          - **Après** : la gentamicine est fixée sur le ribosome. Un ARNt entre au site A et apporte **Gln**. Le suivant, avec Gly, arrive déjà.
+
+          **Ce qu'on en déduit.** Le ribosome lit le stop comme un codon ordinaire. Il passe dessus et continue jusqu'au bout.
+
+          **Ce qu'on écrit.** Une chaîne : fixation sur le ribosome → un acide aminé mis à la place du stop → traduction complète → protéine fonctionnelle.
+
+          **Pourquoi « certaines formes » seulement ?** Parce que ce remède ne sert que si la maladie vient d'un **codon stop** apparu trop tôt.
+
+          **Le piège :** dire que la gentamicine répare le gène. L'ADN et l'ARNm portent toujours la mutation : elle agit sur la **traduction**.
+      - id: "5"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **Donnée 4 :** Le document 7 présente l'arbre généalogique (pedigree) d'une famille dont certains membres sont touchés par la maladie de l'épidermolyse bulleuse.
+
+          [[figure:2026-n-x2-document-7]]
+
+          En vous basant sur le document 7 et en utilisant les symboles **M** et **m** pour désigner les allèles du gène étudié :
+
+          **5. Montrez** que l'allèle responsable la maladie de l'épidermolyse bulleuse est récessif et porté par un chromosome non sexuel (autosome). **(0.5 pt)**
+        corrige_officiel: |-
+          **Mode de transmission** *(Accepter toute réponse logique)*
+
+          **- Relation entre les allèles :** **0.25 pt**
+
+          Des parents sains (II₁ et II₂), donnent naissance à des enfants malades → l'allèle responsable de la maladie de l'épidermolyse bulleuse est récessif.
+
+          **- Chromosome portant l'allèle :** **0.25 pt**
+
+          - La maladie touche des femmes et des hommes cela montre que l'allèle n'est pas porté par le chromosome Y ;
+          - L'allèle responsable de la maladie est récessif → le père II₂ sain → donne naissance à une fille III₃ malade → l'allèle n'est pas porté par le chromosome X.
+
+          Don, l'allèle est porté par un chromosome non sexuel (autosome).
+        reasoning: |-
+          Deux étapes, toujours dans cet ordre.
+
+          **1. Récessif ?** Cherche deux parents **sains** avec un enfant **malade** : II₁ et II₂ ont III₁ et III₃. Les parents portent l'allèle sans être malades : il est caché. Il est **récessif**.
+
+          **2. Autosome ?** Élimine les deux chromosomes sexuels.
+
+          - **Pas sur Y** : III₃ est une fille malade, et une fille n'a pas de Y.
+          - **Pas sur X** : si le gène était sur X, III₃ aurait reçu un X malade de son père. Cet homme n'a qu'un X : il serait malade. Or II₂ est **sain**.
+
+          Il reste un **autosome**.
+
+          **Le piège :** écarter X avec un garçon malade. Son X vient de sa mère : il ne dit rien sur le père. C'est la **fille malade** qui décide.
+      - id: "6"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **6.** Sachant que l'individu III₂ est hétérozygote, **déterminez** la probabilité pour que le fœtus IV₁ soit sain, **justifiez** votre réponse en vous aidant d'un échiquier de croisement. **(0.75 pt)**
+        corrige_officiel: |-
+          **La probabilité pour que le fœtus IV₁ soit sain sachant que l'individu III₂ est hétérozygote M//m.**
+
+          | Parents : | III₆♂ | x | III₂♀ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes : | [m] | x | [M] |
+          | Génotypes : | m//m | x | M//m |
+          | Gamètes : **0.25 pt** | 1 m/ | x | ½M/ ; ½m/ |
+
+          Echiquier de croisement : **0.25 pt**
+
+          | ♂ \ ♀ | ½ M/ | ½ m/ |
+          |:-:|:-:|:-:|
+          | 1 m/ | M//m ½ [M] | m//m ½ [m] |
+
+          → La probabilité pour que le couple (III₂ x III₆) donne naissance à un enfant sain est 1/2 (50%) **0,25pt**
+        reasoning: |-
+          **1. Les génotypes.** Le père III₆ est malade : il lui faut deux allèles récessifs, **m//m**. La mère III₂ est **M//m** : l'énoncé le dit.
+
+          **2. Les gamètes.** Le père ne donne que **m**. La mère donne **M** une fois sur deux, **m** une fois sur deux.
+
+          **3. L'échiquier.** Deux cases suffisent : M//m, sain, ½ ; m//m, malade, ½.
+
+          **Ce qu'on écrit.** La probabilité que IV₁ soit sain est **1/2**, soit 50 %.
+
+          **L'oubli fréquent :** la phrase finale. Elle vaut 0,25 point.
+
+          **Le piège :** répondre 3/4. Ce serait juste avec **deux** parents hétérozygotes. Ici, le père est malade.
+      - id: 7-a
+        revoir: pilote/genetique-populations
+        stem: |-
+          **Donnée 5 :** Les épidermolyses bulleuses touchent environ une personne parmi 20000 dans le monde.
+
+          Sachant que cette population obéit à la loi de Hardy-Weinberg (population équilibrée) :
+
+          ***NB : Utiliser cinq (5) chiffres après la virgule.***
+
+          **7. a. Calculez** la fréquence de l'allèle anormal (muté) et celle de l'allèle normal (sauvage). **(1 pt)**
+        corrige_officiel: |-
+          **7.a- Calcul de la fréquence de l'allèle anormal et la fréquence de l'allèle normal**
+
+          **- Fréquence de l'allèle anormal (m) :** **0,5pt**
+
+          Le génotype d'un individu homozygote atteint est : (mm)
+
+          f(mm) = 1/20000 = q²
+
+          f(m) = q = √(1/20000) = 0.00707
+
+          **- Fréquence de l'allèle normal (M) :** **0,5pt**
+
+          p+q = 1 ; p = 1 – q
+
+          f(M) = p = 1- 0.00707 = 0.99293
+        reasoning: |-
+          **Le point de départ.** Les malades sont **m//m**. À l'équilibre, leur fréquence est **q²**. Donc q² = 1/20000.
+
+          **L'allèle m.** On prend la racine carrée : q = √(1/20000) = 0,0070710…, soit **0,00707** avec cinq chiffres.
+
+          **L'allèle M.** p + q = 1, donc p = 1 − 0,00707 = **0,99293**.
+
+          **Vérifie toujours :** 0,00707 + 0,99293 = 1.
+
+          **Le piège :** oublier la racine et écrire q = 1/20000 = 0,00005. C'est la fréquence des **malades**, pas celle de l'allèle.
+      - id: 7-b
+        revoir: pilote/genetique-populations
+        stem: |-
+          **7. b. Calculez** la fréquence des individus sains porteurs de l'allèle responsable de la maladie dans la population. **(0.5 pt)**
+        corrige_officiel: |-
+          **7.b- Fréquence des individus sains porteurs (hétérozygotes) :** **0,5pt**
+
+          Les porteurs sains sont les hétérozygotes, de fréquence 2pq :
+
+          f(Mm) = 2pq = 2 x 0,00707 x 0,99293 = 0,01404
+        reasoning: |-
+          **Qui sont-ils ?** Un porteur sain a l'allèle m sans être malade : il est **M//m**. À l'équilibre, sa fréquence est **2pq**.
+
+          **Le calcul.** 2 × 0,99293 × 0,00707 = **0,01404**.
+
+          **Ce que cela veut dire.** Environ 1 personne sur 71 porte l'allèle, alors qu'une seule sur 20000 est malade. Un allèle récessif se cache chez les porteurs.
+
+          **Le piège :** oublier le 2. L'allèle m peut venir de la mère ou du père : cela fait deux façons d'être porteur.
+
+  # 2017 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2017-normale-filiere-svt.md.
+  - id: bk-2017-n-x2
+    title: "La mucoviscidose"
+    source:
+      year: 2017
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session normale, filière SVT, code NS 32F, pages 3 et 4 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 2 et 3 sur 4 (même dossier, examen-national-svt-2eme-bac-svt-2017-normale-corrige.pdf). Scans sans texte, lus à l'œil.
+        Barème : 1 + 1,5 + 0,75 + 1,25 + 1 + 0,5 = 6. Document 3 : tableau servi debout. Le corrigé écrit « danc » pour « donc » : gardé.
+    note_maison: |-
+      **Question 2 : un seul acide aminé manque.** L'extrait du code ne donne que ce qu'il faut pour cet exercice. Le reste de la protéine est identique : trois nucléotides enlevés, c'est un triplet entier, donc le **cadre de lecture** ne bouge pas.
+
+      **Question 4 : ce que supposent ces calculs.** La loi de Hardy-Weinberg vaut pour une grande population, avec des mariages au hasard, sans mutation, ni sélection, ni migration. L'énoncé te dit de la considérer comme vraie ici : tu n'as pas à le démontrer.
+    intro: |-
+      La mucoviscidose est une maladie génétique caractérisée par la production de mucus visqueux par les cellules épithéliales surtout au niveau pulmonaire et digestif. Afin de déterminer l'origine génétique de cette maladie on présente les données suivantes :
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/expression-genetique
+        stem: |-
+          En 1989 des chercheurs ont établi la relation entre les symptômes de la mucoviscidose et une protéine membranaire CFTR. Cette protéine permet la sortie des ions Cl⁻, nécessaire à la production d'un mucus fluide. Le document 1 présente la relation entre l'état de cette protéine et le degré de fluidité du mucus chez un sujet sain et un autre atteint de mucoviscidose.
+
+          [[figure:2017-n-x2-document-1]]
+
+          **1.** En exploitant les données du document 1, **montrez** l'origine des symptômes de la maladie puis **déduisez** la relation protéine – caractère. **(1pt)**
+        corrige_officiel: |-
+          **+ Origine des symptômes de la maladie :** Protéine CFTR anormale → ne s'intègre pas dans la membrane des cellules épithéliales → pas de sortie de Cl⁻ → accumulation de mucus visqueux difficile à évacuer → apparition des symptômes de la maladie **0,5 pt**
+
+          **+ la relation protéine-caractère :**
+
+          Protéine CFTR normale → sujet à phénotype normale.
+
+          Protéine CFTR anormale → sujet atteint de la mucoviscidose.
+
+          => Tout changement de la protéine conduit à un changement au niveau du phénotype du caractère **0,5 pt**
+        reasoning: |-
+          **Ce qu'on lit.** Compare les deux cellules, de bas en haut.
+
+          | | Sujet sain | Sujet malade |
+          |---|---|---|
+          | Protéine CFTR | dans la membrane | reste dans la cellule |
+          | Ions Cl⁻ | sortent | ne sortent pas |
+          | Mucus | fluide, il s'écoule | visqueux |
+
+          **Ce qu'on en déduit.** Une protéine anormale donne un caractère anormal. Si la **protéine** change, le **caractère** change.
+
+          **Ce qu'on écrit.** D'abord la chaîne de causes, avec des flèches. Ensuite, une phrase générale sur la relation protéine – caractère.
+
+          **L'oubli fréquent :** cette phrase générale. Elle vaut 0,5 point, la moitié de la question.
+      - id: "2"
+        points: 1.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          la synthèse de la protéine CFTR est contrôlée par un gène qui porte le même nom. Le document 2 présente deux fragments de l'allèle CFTR (brins transcrits), l'un chez un sujet sain et l'autre chez un sujet atteint de la mucoviscidose. le document 3 présente un extrait du tableau du code génétique.
+
+          [[figure:2017-n-x2-document-2]]
+
+          **Document 3**
+
+          | Codons | Acides aminés |
+          |:-:|:-:|
+          | AAU, AAC | Asn |
+          | AUC, AUA | Ile |
+          | UUU, UUC | Phe |
+          | GGU, GGA | Gly |
+          | GUU, GUC | Val |
+          | UCC, UCG | Ser |
+          | UGA, UAA | Non sens |
+
+          **2.** En vous basant sur les documents 2 et 3, **donnez** les séquences de l'ARNm et des acides aminés correspondant à chacun des fragments de l'allèle CFTR chez le sujet sain et chez le sujet malade, puis **expliquez** l'origine génétique de la mucoviscidose. **(1.5 pts)**
+        corrige_officiel: |-
+          **+ séquence de l'ARNm :**
+
+          Le sujet sain : AAU-AUC-AUC-UUU-GGU-GUU-UCC **0,25 pt**
+
+          Le sujet malade : AAU-AUC-AUC-GGU-GUU-UCC **0,25 pt**
+
+          **+ séquence d'acides aminés :**
+
+          Le sujet sain : Asn-Ile-Ile-Phe-Gly-Val-Ser **0,25 pt**
+
+          Le sujet malade : Asn-Ile-Ile-Gly-Val-Ser **0,25 pt**
+
+          **+Explication de l'origine génétique de la maladie :** Mutation par délétion du triplet nucléotidique AAA numéro 508 → synthèse de protéine CFTR anormale → apparition de la maladie de mucoviscidose **0,5 pt**
+        reasoning: |-
+          **De l'ADN à l'ARNm.** Le document donne le brin **transcrit** : écris le complémentaire. A donne U, T donne A, C donne G, G donne C.
+
+          | Triplet | ADN | ARNm | Acide aminé |
+          |:-:|:-:|:-:|:-:|
+          | 505 | TTA | AAU | Asn |
+          | 506 | TAG | AUC | Ile |
+          | 507 | TAG | AUC | Ile |
+          | **508** | **AAA** | **UUU** | **Phe** |
+          | 509 | CCA | GGU | Gly |
+          | 510 | CAA | GUU | Val |
+          | 511 | AGG | UCC | Ser |
+
+          Chez le malade, la ligne **508** n'existe pas. Tout le reste est pareil.
+
+          **Ce qu'on en déduit.** Trois nucléotides ont disparu : c'est une **délétion**. La protéine perd un acide aminé, la **Phe**. Elle est anormale, et la maladie apparaît.
+
+          **Ce qu'on écrit.** Les quatre séquences, puis une phrase : quelle mutation, où, avec quel effet.
+
+          **Le piège :** écrire T dans l'ARNm. Dans l'ARN, il n'y a pas de T : c'est **U**.
+
+          **L'oubli fréquent :** le numéro du triplet. Le document le donne exprès : dis « triplet 508 ».
+      - id: 3-a
+        points: 0.75
+        revoir: pilote/genetique-humaine
+        stem: |-
+          le document 4 présente l'arbre généalogique d'une famille touchée par la mucoviscidose.
+
+          [[figure:2017-n-x2-document-4]]
+
+          **3.** En vous basant sur le document 4 :
+
+          **a.** **Montrez** que l'allèle responsable de la maladie est récessif et porté par un autosome (chromosome non sexuel). **(0.75pt)**
+        corrige_officiel: |-
+          **a. Mode de transmission de la maladie :**
+
+          **+ l'allèle responsable de la maladie est récessif** : des parents sains donnent naissance à des enfants atteints **0,25 pt**
+
+          **+ l'allèle responsable de la maladie est porté par des autosomes** : accepter toute réponse logique qui montre que cet allèle n'est pas porté par le chromosome X ni par le chromosome Y tel:
+
+          - n'est pas porté par Y : des femmes atteintes par la maladie **0,25 pt**
+          - n'est pas porté par X : la fille III₃ malade descend d'un père sain II₁ **0,25 pt**
+        reasoning: |-
+          Trois petites preuves, une par quart de point.
+
+          **1. Récessif.** Cherche deux parents **sains** avec un enfant **malade** : II₁ et II₂ ont III₃. Ils portent l'allèle sans être malades : il est caché.
+
+          **2. Pas sur Y.** I₁ et III₃ sont des **femmes** malades, et une femme n'a pas de Y.
+
+          **3. Pas sur X.** Si le gène était sur X, III₃ aurait reçu un X malade de son père. Cet homme n'a qu'un X : il serait malade. Or II₁ est **sain**.
+
+          Ni Y, ni X : c'est un **autosome**.
+
+          **Le piège :** écarter X avec II₃, le garçon malade. Son X vient de sa mère : il ne dit rien sur le père. C'est la **fille malade** qui décide.
+      - id: 3-b
+        points: 1.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b.** **Déterminez** la probabilité pour que le fœtus III₄ soit atteint de la mucoviscidose. **Justifiez** votre réponse en utilisant l'échiquier de croisement. **(1.25pts)**
+
+          **(Utilisez le symbole M et m pour les deux allèles du gène étudié).**
+        corrige_officiel: |-
+          **b. La probabilité pour que le fœtus III₄ soit malade :** **0,5 pt**
+
+          | Parents : | II₁ | x | II₂ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes : | [M] | | [M] |
+          | Génotypes : | M//m | | M//m |
+          | Gamètes : | ½ M/ ; ½ m/ | | ½ M/ ; ½ m/ |
+
+          Echiquier de croisement : **0,5 pt**
+
+          | | M/ ½ | m/ ½ |
+          |:-:|:-:|:-:|
+          | M/ ½ | M//M [M] ¼ | M//m [M] ¼ |
+          | m/ ½ | M//m [M] ¼ | m//m [m] ¼ |
+
+          La probabilité pour que le fœtus III₄ soit atteint est de 1/4 **0,25 pt**
+        reasoning: |-
+          **1. Les génotypes des parents.** II₁ et II₂ sont sains : chacun a au moins un **M**. Leur fille III₃ est malade, **m//m** : elle a reçu un m de chacun. Les deux parents sont donc **M//m**.
+
+          **2. Les gamètes.** Chaque parent donne **M** une fois sur deux, et **m** une fois sur deux.
+
+          **3. L'échiquier.** Quatre cases, chacune ½ × ½ = ¼. Une seule est malade : **m//m**.
+
+          **Ce qu'on écrit.** La probabilité que III₄ soit atteint est **1/4**, soit 25 %.
+
+          **Le piège :** dire « ils ont déjà un enfant malade, donc le prochain sera sain ». Chaque grossesse repart de zéro : c'est toujours 1/4.
+
+          **L'oubli fréquent :** justifier que les parents sont M//m. Écris-le avec III₃.
+      - id: 4-a
+        points: 1
+        revoir: pilote/genetique-populations
+        stem: |-
+          La mucoviscidose est une maladie génétique très répandue. Elle touche environ une naissance sur 2500 nouveau nés en Europe. En considérant que cette population obéit à la loi de Hardy-Weinberg.
+
+          **4.** **a.** **Calculez** la fréquence de l'allèle responsable de la maladie et celle de l'allèle normal dans la population étudiée. **(1pt)**
+        corrige_officiel: |-
+          **a. - la fréquence de l'allèle responsable de la maladie :**
+
+          f(m//m) = 1/2500 = q² danc f(m) = q = $\sqrt{q^2}$ = $\sqrt{1/2500}$ = 0.02 **0,5 pt**
+
+          **- la fréquence de l'allèle normale :** f(M) = p = 1 - q = 0.98 **0,5 pt**
+        reasoning: |-
+          **Par où commencer ?** Toujours par les **malades**. L'allèle est récessif : un malade est **m//m**, et sa fréquence est **q²**.
+
+          1. q² = 1/2500 = 0,0004.
+          2. q = √0,0004 = **0,02**. Sans calculatrice : √2500 = 50, donc q = 1/50.
+          3. p = 1 − q = 1 − 0,02 = **0,98**.
+
+          **Le piège :** écrire q = 1/2500. Ce nombre est la fréquence des **malades**, pas celle de l'allèle. Il faut la racine carrée.
+      - id: 4-b
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **b.** **Calculez** la fréquence des individus porteurs sains de la maladie. **(0.5pt)**
+        corrige_officiel: |-
+          **b. fréquence des individus hétérozygotes :** f(M//m) = 2pq = (0.98 × 0.02) × 2 = 0.0392 **0,5 pt**
+        reasoning: |-
+          Un **porteur sain** a l'allèle malade sans la maladie : il est **hétérozygote**, M//m. Sa fréquence est **2pq**.
+
+          2 × 0,98 × 0,02 = **0,0392**, soit près de 4 %. Cela fait environ une personne sur 25.
+
+          **Le piège :** oublier le **2**. On est M//m de deux façons : m vient du père, ou m vient de la mère.
+
+          **Compare :** 1 malade sur 2500, mais 1 porteur sur 25. L'allèle se cache surtout chez des personnes saines.

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 318" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3, figure a : diagramme pression-température, température de 0 à 1000 °C, pression jusqu’à 2 GPa, profondeur graduée 25 et 50 km. Trois domaines qui se suivent quand la pression augmente. R₁ : plagioclase, chlorite et actinote, vers 200 °C et 0,3 GPa. R₂ : plagioclase et glaucophane, vers 310 °C et 0,9 GPa. R₃ : grenat et jadeite, vers 460 °C et 1,7 GPa.">
+  <!--
+    Bac SVT, filière SVT, 2017 session normale (NS 32F), page 6/6, document 3 de l’exercice 4, figure a. Redessiné d'après le scan.
+    La ligne « Domaine de stabilité de l’assemblage minéralogique », imprimée trois fois dans la légende, est écrite une fois.
+  -->
+  <defs><pattern id="2017-n-x4-document-3a-v" width="4" height="8" patternUnits="userSpaceOnUse"><path d="M2 0V8" stroke="var(--figure-ink)" stroke-width="1.1"/></pattern><pattern id="2017-n-x4-document-3a-h" width="8" height="4.5" patternUnits="userSpaceOnUse"><path d="M0 2H8" stroke="var(--figure-ink)" stroke-width="1.1"/></pattern><pattern id="2017-n-x4-document-3a-d" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="var(--figure-ink)"/><circle cx="5.5" cy="5.5" r=".9" fill="var(--figure-ink)"/></pattern></defs>
+  <rect x="1.5" y="1.5" width="323" height="294" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M40 42L135.5 43.1L168.5 138.3L150.4 118.7L120.5 86.8L59.8 86.8Z" fill="url(#2017-n-x4-document-3a-v)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M59.8 86.8L120.5 86.8L150.4 118.7L99.4 171.4Z" fill="url(#2017-n-x4-document-3a-h)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M150.4 118.7L168.5 138.3L168.5 238.6L133.7 247.5L99.4 171.4Z" fill="url(#2017-n-x4-document-3a-d)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M40 42L312.4 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M318 42L310 45.6L310 38.4Z" fill="var(--figure-ink)"/>
+  <path d="M40 42L40 250.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M40 256.5L36.4 248.5L43.6 248.5Z" fill="var(--figure-ink)"/>
+  <path d="M40 36L40 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="40" y="31" fill="var(--figure-ink)" font-size="12" text-anchor="middle">0</text>
+  <path d="M65.1 36L65.1 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M88.8 36L88.8 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="88.8" y="31" fill="var(--figure-ink)" font-size="12" text-anchor="middle">200</text>
+  <path d="M112.6 36L112.6 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M135.5 36L135.5 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="135.5" y="31" fill="var(--figure-ink)" font-size="12" text-anchor="middle">400</text>
+  <path d="M158.8 36L158.8 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M182.6 36L182.6 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="182.6" y="31" fill="var(--figure-ink)" font-size="12" text-anchor="middle">600</text>
+  <path d="M205.9 36L205.9 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M229.6 36L229.6 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="229.6" y="31" fill="var(--figure-ink)" font-size="12" text-anchor="middle">800</text>
+  <path d="M253 36L253 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M276.3 36L276.3 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="276.3" y="31" fill="var(--figure-ink)" font-size="12" text-anchor="middle">1000</text>
+  <text x="320" y="15" fill="var(--figure-ink)" font-size="12" text-anchor="end" font-weight="600">Température (°C)</text>
+  <path d="M33 87.9L40 87.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="31" y="91.9" fill="var(--figure-ink)" font-size="12" text-anchor="end" font-weight="600">0.5</text>
+  <path d="M33 137.2L40 137.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="31" y="141.2" fill="var(--figure-ink)" font-size="12" text-anchor="end" font-weight="600">1</text>
+  <path d="M33 185.4L40 185.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="31" y="189.4" fill="var(--figure-ink)" font-size="12" text-anchor="end" font-weight="600">1.5</text>
+  <path d="M33 231.8L40 231.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="31" y="235.8" fill="var(--figure-ink)" font-size="12" text-anchor="end" font-weight="600">2</text>
+  <path d="M40 118.7L47 118.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="122.7" fill="var(--figure-ink)" font-size="12" font-weight="600">25</text>
+  <path d="M40 196L47 196" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="200" fill="var(--figure-ink)" font-size="12" font-weight="600">50</text>
+  <circle cx="88.8" cy="72.8" r="12" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="88.8" y="77.3" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">R₁</text>
+  <circle cx="114.4" cy="131" r="12" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="114.4" y="135.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">R₂</text>
+  <circle cx="150.4" cy="210.6" r="12" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="150.4" y="215.1" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">R₃</text>
+  <text x="6" y="271.5" fill="var(--figure-ink)" font-size="12" font-weight="600">Pression</text>
+  <text x="6" y="285.5" fill="var(--figure-ink)" font-size="12" font-weight="600">(GPa)</text>
+  <text x="66" y="271.5" fill="var(--figure-ink)" font-size="12" font-weight="600">Profondeur</text>
+  <text x="66" y="285.5" fill="var(--figure-ink)" font-size="12" font-weight="600">(Km)</text>
+  <text x="312" y="279.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">Figure (a)</text>
+  <text x="184" y="82" fill="var(--figure-ink)" font-size="12" font-weight="600">Domaine de</text>
+  <text x="184" y="96" fill="var(--figure-ink)" font-size="12" font-weight="600">stabilité de</text>
+  <text x="184" y="110" fill="var(--figure-ink)" font-size="12" font-weight="600">l’assemblage</text>
+  <text x="184" y="124" fill="var(--figure-ink)" font-size="12" font-weight="600">minéralogique :</text>
+  <rect x="184" y="138" width="26" height="15" fill="url(#2017-n-x4-document-3a-v)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <text x="215" y="149" fill="var(--figure-ink)" font-size="12">plagioclase +</text>
+  <text x="215" y="163" fill="var(--figure-ink)" font-size="12">chlorite +</text>
+  <text x="215" y="177" fill="var(--figure-ink)" font-size="12">actinote</text>
+  <rect x="184" y="187" width="26" height="15" fill="url(#2017-n-x4-document-3a-h)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <text x="215" y="198" fill="var(--figure-ink)" font-size="12">plagioclase +</text>
+  <text x="215" y="212" fill="var(--figure-ink)" font-size="12">glaucophane</text>
+  <rect x="184" y="222" width="26" height="15" fill="url(#2017-n-x4-document-3a-d)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <text x="215" y="233" fill="var(--figure-ink)" font-size="12">grenat +</text>
+  <text x="215" y="247" fill="var(--figure-ink)" font-size="12">jadeite</text>
+  <text x="163" y="313" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

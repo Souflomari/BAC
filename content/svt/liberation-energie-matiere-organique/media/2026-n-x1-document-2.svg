@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 573.5" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : schéma de deux coupes transversales au niveau du muscle, échelle 100 µm. Une coupe chez le jeune athlète, une coupe chez le marathonien. Dans chacune, deux motifs distinguent les fibres de type I et les fibres de type II ; il faut comparer les surfaces qu’elles occupent.">
+  <!--
+    Sujet de SVT 2026, session normale, filière SVT (NS 32F), exercice 1, document 2, page 14/4.
+    Schéma simplifié (le sujet le dit aussi). Contours des fibres relevés sur le scan. Les fibres de type I du marathonien se touchent :
+    leurs limites, à peine visibles sur le scan, ne sont pas redessinées.
+  -->
+  <defs><pattern id="2026-n-x1-document-2-ii" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="var(--figure-surface)"/><circle cx="1.2" cy="1.2" r=".8" fill="var(--figure-ink-soft)"/><circle cx="3.7" cy="3.7" r=".8" fill="var(--figure-ink-soft)"/></pattern></defs>
+  <text x="20" y="18" fill="var(--figure-ink)" font-size="12.5">Coupe transversale au niveau du muscle</text>
+  <text x="20" y="35" fill="var(--figure-ink)" font-size="12.5" font-weight="600">chez le jeune athlète</text>
+  <rect x="20" y="44" width="291.6" height="178.2" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M26.8 60.2L40.2 60.2L55.1 45.4L55.1 52.1L67.2 81.8L51 100.7L33.5 102.1L22.7 87.2Z" fill="var(--figure-ink)" stroke="var(--figure-surface)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M83.5 83.2L95.6 68.3L124 98L128 46.7L132.1 52.1L141.5 57.5L171.2 54.8L173.9 84.5L156.4 95.3L149.6 135.8L111.8 141.2L84.8 116.9Z" fill="var(--figure-ink)" stroke="var(--figure-surface)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M194.2 89.9L219.8 98L217.1 137.2L203.6 152L190.1 135.8Z" fill="var(--figure-ink)" stroke="var(--figure-surface)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M236 44L281.9 44L281.9 65.6L248.2 76.4Z" fill="var(--figure-ink)" stroke="var(--figure-surface)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M253.6 137.2L298.1 125L311.6 108.8L311.6 180.4L292.7 192.5L284.6 166.9L250.9 170.9Z" fill="var(--figure-ink)" stroke="var(--figure-surface)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M44.3 44L52.4 49.4L67.2 81.8L84.8 80.5L92.9 67L84.8 44" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M22.7 103.4L51 100.7L52.4 146.6L22.7 147.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M52.4 146.6L67.2 145.2L70 127.7L87.5 119.6L109.1 143.9L95.6 184.4L68.6 179L67.2 145.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M67.2 81.8L51 100.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M84.8 80.5L84.8 119.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M22.7 147.9L52.4 146.6L30.8 192.5L22.7 192.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M30.8 192.5L47 193.9L68.6 179L95.6 184.4L109.1 187.1L140.2 175L149.6 137.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M47 193.9L45.7 222.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M68.6 222.2L82.1 181.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M109.1 187.1L110.5 222.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M140.2 175L167.2 176.3L168.5 202L138.8 222.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M167.2 176.3L186.1 165.5L203.6 152" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M168.5 202L191.5 203.3L211.7 173.6L203.6 152" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M190.1 135.8L149.6 135.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M211.7 173.6L237.4 172.2L250.9 170.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M191.5 203.3L196.9 222.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M196.9 222.2L233.3 210.1L250.9 214.1L284.6 197.9L292.7 192.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M237.4 172.2L233.3 210.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M250.9 214.1L249.5 222.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M284.6 197.9L292.7 222.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M292.7 212.8L311.6 212.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M217.1 137.2L250.9 135.8L248.2 110.2L246.8 92.6L219.8 98" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M246.8 92.6L248.2 76.4L236 44" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M250.9 135.8L298.1 125" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M250.9 135.8L250.9 170.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M246.8 92.6L287.3 88.6L311.6 108.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M287.3 88.6L290 71L281.9 65.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M290 71L311.6 65.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M194.2 89.9L200.9 77.8L214.4 65.6L209 44" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M214.4 65.6L236 52.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M173.9 84.5L194.2 89.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M200.9 77.8L219.8 98" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M156.4 95.3L149.6 135.8L190.1 135.8L194.2 89.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M95.6 68.3L124 98L128 46.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <text x="20" y="258" fill="var(--figure-ink)" font-size="12.5">Coupe transversale au niveau du muscle</text>
+  <text x="20" y="275" fill="var(--figure-ink)" font-size="12.5" font-weight="600">chez le marathonien</text>
+  <rect x="20" y="284" width="291.6" height="179.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M52.4 340.7L65.9 324.5L79.4 323.1L83.5 360.9L67.2 367.7L64.6 385.2L51 385.2Z" fill="var(--figure-surface)"/>
+  <path d="M52.4 340.7L65.9 324.5L79.4 323.1L83.5 360.9L67.2 367.7L64.6 385.2L51 385.2Z" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M129.4 293.4L141.5 297.5L140.2 333.9L119.9 339.4L128 313.7Z" fill="var(--figure-surface)"/>
+  <path d="M129.4 293.4L141.5 297.5L140.2 333.9L119.9 339.4L128 313.7Z" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M144.2 297.5L167.2 293.4L168.5 324.5L151 333.9L144.2 327.2Z" fill="var(--figure-surface)"/>
+  <path d="M144.2 297.5L167.2 293.4L168.5 324.5L151 333.9L144.2 327.2Z" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M233.3 284L280.6 285.4L279.2 304.2L249.5 313.7Z" fill="var(--figure-surface)"/>
+  <path d="M233.3 284L280.6 285.4L279.2 304.2L249.5 313.7Z" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M192.8 328.6L217.1 343.4L213.1 381.2L202.2 390.6L184.7 377.1Z" fill="var(--figure-surface)"/>
+  <path d="M192.8 328.6L217.1 343.4L213.1 381.2L202.2 390.6L184.7 377.1Z" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M194.2 446L213.1 417.6L234.7 420.4L236 444.6L219.8 462.2L196.9 460.9Z" fill="var(--figure-surface)"/>
+  <path d="M194.2 446L213.1 417.6L234.7 420.4L236 444.6L219.8 462.2L196.9 460.9Z" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M256.2 452.8L292.7 436.6L294.1 463.6L256.2 462.2Z" fill="var(--figure-surface)"/>
+  <path d="M256.2 452.8L292.7 436.6L294.1 463.6L256.2 462.2Z" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M287.3 406.9L310.2 390.6L310.2 424.4L292.7 431.1Z" fill="var(--figure-surface)"/>
+  <path d="M287.3 406.9L310.2 390.6L310.2 424.4L292.7 431.1Z" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M20 487.6L60.5 487.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M20 482.6L20 487.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M60.5 482.6L60.5 487.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="70" y="489.6" fill="var(--figure-ink)" font-size="12.5">100 µm</text>
+  <rect x="20" y="503.6" width="28" height="14" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="56" y="515.5" fill="var(--figure-ink)" font-size="12.5">Fibres de type I</text>
+  <rect x="20" y="525.5" width="28" height="14" fill="url(#2026-n-x1-document-2-ii)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="56" y="537.5" fill="var(--figure-ink)" font-size="12.5">Fibres de type II</text>
+  <text x="163" y="563.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>
