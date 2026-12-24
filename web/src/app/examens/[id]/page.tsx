@@ -155,6 +155,7 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
         reasoning: q.reasoning,
         corrigeOfficiel: q.corrigeOfficiel,
         points: q.points,
+        numero: q.numero,
         chapitre: chapitreDe(q.revoir),
       })),
     })),

@@ -10,7 +10,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 
 ## Ce qui existe
 
-- **L'application** (`web/`) : 62 notions à l'ancien format, 63 épreuves réelles en mode examen (vingt-quatre de SVT. Filière SVT : 2024, 2022, 2020 et 2017, normale et rattrapage ; 2023 rattrapage ; 2026, 2025, 2021, 2019 et 2016 normale. Filière PC : 2024, normale et rattrapage ; 2023 et 2021 rattrapage. Filière SM-A : 2024 et 2023, normale et rattrapage ; 2022 rattrapage ; 2020 normale), un modèle apprenant qui
+- **L'application** (`web/`) : 62 notions à l'ancien format, 65 épreuves réelles en mode examen (vingt-six de SVT. Filière SVT : 2024, 2022, 2020 et 2017, normale et rattrapage ; 2023 rattrapage ; 2026, 2025, 2021, 2019 et 2016 normale. Filière PC : 2024 et 2023, normale et rattrapage ; 2021 rattrapage. Filière SM-A : 2026 normale ; 2024 et 2023, normale et rattrapage ; 2022 rattrapage ; 2020 normale), un modèle apprenant qui
   reste sur l'appareil. Branche `claude/vibrant-fermi-v1lxj5` (PR 2 en brouillon, ne pas toucher) ; aperçu :
   https://bac-pink.vercel.app. Vercel classe cette adresse en « Production » et la met à jour à chaque poussée de la branche ;
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
@@ -23,7 +23,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     evolution-spontanee ;
   - SVT, 12 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A).
-  - Le second semestre reste en grande partie à l'ancien format.
+  - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
@@ -39,13 +39,20 @@ dit quand une leçon est finie.
    d'épreuve par question, « Refais tes erreurs » en fin de leçon, la recherche dans les leçons.
    **Les corrigés** de maths et de physique-chimie du premier semestre ont tous été recalculés, chaque constat vérifié
    avant correction (22 décembre). Beaucoup d'années n'ont pas de corrigé officiel : un enseignant reste utile.
-   **Épreuves de SVT** : vingt-quatre sont faites (liste plus haut).
+   **Épreuves de SVT** : vingt-six sont faites (liste plus haut).
    La suite et l'ordre conseillé : [`epreuves-disponibles.md`](sujets/svt/epreuves-disponibles.md).
    **« Explique-moi autrement »** : après deux erreurs, l'élève demande une seconde explication, par un autre chemin.
    Écrit et relu pour toutes les leçons du premier semestre. Règles : [kit de leçon, § 4 bis](refonte/08-kit-de-lecon.md) ; compte à jour : `pilotes-paris.mjs`.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
-2. **Fusionner** particule-chargee (second semestre) : écrite, relue (science, exercices, navigateur) et corrigée ; PR en brouillon.
+2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC) est écrite et
+   relue, PR en brouillon ; puis `dechets` et `eaux` (SVT, filière PC). Reste `climat`, dont le plan est prêt.
+   Ces trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
+   filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
+   [climat](refonte/specs/air-climat-nucleaire.md) ; [ce que le bac demande](sujets/svt/matieres-organiques-pc.md),
+   question par question. L'unité se place après la génétique, comme dans le cadre.
+3. **Le confort du site** (points de la [répétition générale](audits/2026-12-24-repetition-generale.md)) : repris le
+   24 décembre. Restent un vrai téléphone et Safari, jamais essayés.
 
 Restes connus :
 - SM-A : les « cycles de développement » (cadre svt-sma 1.1.3 et 1.1.5), un exercice dans 15 des 22 sujets de 2016 à 2026,
@@ -81,7 +88,7 @@ Le jour de l'ouverture : `SITE_OUVERT` et `SITE_URL` dans `web/src/lib/site.ts`.
 **Dans les leçons** (défaut : laisser tel quel)
 6. cinetique : un bécher de diiode dessiné rose, un texte qui dit « bleu ». 7. ondes-progressives : énoncé du bac replié
 à partir de 900 px. 8. respiration-fermentation : RH₂ au-dessus du cycle de Krebs. 9. genetique-populations : cinq points
-de sa PR. 10. biometrie : sujet SM-A 2026 normale non transcrit (rapport 58).
+de sa PR. 10. (fait : biométrie, sujet SM-A 2026 normale).
 
 **Plus anciennes**
 11. Les questions de [la bible](bible/QUESTIONS.md). 12. Médias générés : jamais à la place d'un manipulable (défaut).

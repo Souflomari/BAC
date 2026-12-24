@@ -241,6 +241,7 @@ entries:
           - math: '\boxed{\text{Vrai}}'
             note: "L'affirmation reformule exactement la définition de l'énergie de liaison (chapitre 3)."
       - id: q1b
+        numero: "2-1-b"
         stem: |-
           **b-** (0,25 pt) Le tritium est plus stable que le deutérium.
         reasoning: |-

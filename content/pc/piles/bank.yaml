@@ -156,11 +156,13 @@ entries:
       - $1\text{F} = 96500\ \text{C.mol}^{-1}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Préciser l'anode de la pile. Justifier.
         reasoning: |-
           Ne pars pas d'une règle apprise « électrode par électrode » — c'est exactement le piège testé au chapitre 4 (« réduction, ça diminue, donc c'est négatif »). Pars de l'observation expérimentale, elle décide tout. La masse de l'électrode de chrome **diminue** : du chrome métallique disparaît donc de la lame, ce qui signifie qu'il est **oxydé**, $Cr \rightarrow Cr^{3+} + 3\,e^-$. Or, par définition (chapitre 4), l'électrode où se produit l'oxydation est l'**anode**. L'électrode de chrome est donc l'anode. Le dépôt observé sur l'argent confirme la cohérence de l'ensemble : c'est la trace d'une réduction $Ag^{+} + e^- \rightarrow Ag$, donc l'argent est la cathode.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Représenter le schéma conventionnel de la pile.
         reasoning: |-
@@ -169,6 +171,7 @@ entries:
           - math: '(-)\ Cr_{(s)}\ \vert\ Cr^{3+}_{(aq)}\ \Vert\ Ag^{+}_{(aq)}\ \vert\ Ag_{(s)}\ (+)'
             note: "Anode (borne moins, chrome) à gauche ; cathode (borne plus, argent) à droite ; barre simple = interface électrode-solution, double barre = pont salin."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,75 pt)** Écrire les équations aux électrodes ainsi que l'équation bilan lors du fonctionnement de la pile.
         reasoning: |-
@@ -183,6 +186,7 @@ entries:
           - math: 'Cr + 3\,Ag^{+} \rightarrow Cr^{3+} + 3\,Ag'
             note: "Équation bilan : somme des deux demi-équations équilibrées ; les électrons s'annulent."
       - id: q4
+        numero: "4"
         stem: |-
           **(0,5 pt)** Sachant que la quantité d'électricité débitée par la pile pendant la durée $\Delta t$ est $Q = 5{,}79\ \text{C}$, déterminer la variation $\Delta m$ de la masse de l'électrode de chrome.
         reasoning: |-
@@ -239,6 +243,7 @@ entries:
       - $1\text{F} = 96500\ \text{C.mol}^{-1}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           (0,5 pt) Préciser parmi les deux électrodes de nickel et d'argent, celle au niveau de laquelle se produit la réaction d'oxydation. Justifier votre réponse.
         reasoning: |-
@@ -256,6 +261,7 @@ entries:
 
           **Le piège classique.** Ne confonds pas avec l'électrolyse, où l'oxydation a lieu à l'électrode reliée au pôle **positif** du générateur. Dans une PILE, qui fonctionne spontanément, l'oxydation a lieu au pôle négatif. Le mot commun est « anode » (oxydation dans les deux cas), et c'est le signe qui change.
       - id: q2
+        numero: "2"
         stem: |-
           (0,5 pt) Écrire l'équation bilan de la réaction lors du fonctionnement de la pile.
         reasoning: |-
@@ -279,6 +285,7 @@ entries:
 
           **Le contrôle.** Vérifie la conservation des charges : à gauche $2\times(+1) = +2$, à droite $+2$. Et celle des éléments : un nickel et deux argents de chaque côté.
       - id: q3
+        numero: "3"
         stem: |-
           (0,5 pt) Déterminer, en heures, la durée nécessaire pour que la partie immergée de l'électrode de nickel disparaisse totalement.
         reasoning: |-
@@ -306,6 +313,7 @@ entries:
 
           **Les deux conversions à ne pas rater.** Les milliampères en ampères (facteur $10^{3}$), et les secondes en heures (facteur $3600$). Un ordre de grandeur de quelques heures pour une pile de laboratoire est plausible — si tu trouvais quelques secondes ou plusieurs mois, une conversion serait tombée.
       - id: q4
+        numero: "4"
         stem: |-
           (0,5 pt) Calculer, à la fin de la réaction, la concentration effective des ions $\text{Ni}^{2+}$.
         reasoning: |-
@@ -389,6 +397,7 @@ entries:
       On souligne que la réaction modélisant la transformation qui a eu lieu est totale.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           (0,5 pt) Indiquer, en justifiant, l'électrode positive de la pile.
         reasoning: |-
@@ -412,6 +421,7 @@ entries:
 
           **Et pourquoi le critère $Q_{r,i}$ contre $K$ ne sert pas ici.** Le réflexe du chapitre 3 serait de comparer $Q_{r,i} = \dfrac{[\text{Zn}^{2+}]_i}{[\text{Fe}^{2+}]_i}$ à $K$. Comme l'énoncé impose $C_2 = C_1$, on obtient bien $Q_{r,i} = 1$ — mais $K$ n'est PAS donné. Le critère est donc muet, et c'est délibéré : ce sujet-là te fait entrer par la mesure électrique. Ne va pas inventer une valeur de $K$, et n'invoque pas de potentiels standards $E°$ : ils ne sont pas au programme.
       - id: q2
+        numero: "2"
         stem: |-
           (0,75 pt) Écrire l'équation de la réaction au niveau de chaque électrode, et déduire l'équation bilan lors du fonctionnement de la pile.
         reasoning: |-
@@ -435,6 +445,7 @@ entries:
 
           **Le second piège, plus grave : le sens d'écriture.** Le couple $\text{Zn}^{2+}/\text{Zn}$ se note conventionnellement oxydant sur réducteur, ce qui pousse à écrire $\text{Zn}^{2+} + 2\,e^- \rightarrow \text{Zn}$. C'est la RÉDUCTION du zinc — l'inverse de ce qui se passe dans cette pile. Une demi-équation d'électrode s'écrit toujours dans le sens réellement observé, jamais dans le sens de la notation du couple.
       - id: q3
+        numero: "3"
         stem: |-
           (1 pt) La pile fonctionne pendant la durée $\Delta t = 10\ \text{min}$. Montrer que la variation de la masse de la plaque de fer a pour expression $\Delta m = \dfrac{I.\Delta t.M(\text{Fe})}{2.F}$. Calculer sa valeur.
         reasoning: |-
@@ -750,6 +761,7 @@ entries:
       - La constante d'équilibre associée à la réaction $3\,\text{Cu}^{2+}_{(aq)} + 2\,\text{Al}_{(s)} \underset{(2)}{\overset{(1)}{\rightleftarrows}} 3\,\text{Cu}_{(s)} + 2\,\text{Al}^{3+}_{(aq)}$ est : $K = 10^{200}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Écrire l'expression du quotient de réaction $Q_{r,i}$ à l'état initial puis calculer sa valeur.
         reasoning: |-
@@ -770,6 +782,7 @@ entries:
           - math: '\boxed{Q_{r,i} \approx 1{,}538}'
             note: "Application numérique."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Préciser le sens d'évolution spontanée du système chimique lors du fonctionnement de la pile. Justifier.
         reasoning: |-
@@ -781,6 +794,7 @@ entries:
 
           Le piège nommé de cette question. Ne pas conclure « $Q_{r,i}$ petit, donc ça recule » : un $Q_{r,i}$ petit signifie au contraire qu'il y a proportionnellement peu de produits et beaucoup de réactifs par rapport à ce que l'équilibre exigerait — la réaction directe a encore tout le chemin à faire pour rejoindre $K$, donc elle avance (chapitre 3 de la notion Évolution spontanée).
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Représenter le schéma conventionnel de la pile étudiée.
         reasoning: |-
@@ -793,6 +807,7 @@ entries:
           - math: '(-)\ \text{Al}_{(s)}\ \vert\ \text{Al}^{3+}_{(aq)}\ \Vert\ \text{Cu}^{2+}_{(aq)}\ \vert\ \text{Cu}_{(s)}\ (+)'
             note: "Anode (borne moins, aluminium) à gauche ; cathode (borne plus, cuivre) à droite ; barre simple = interface électrode-solution, double barre = pont salin."
       - id: q4
+        numero: "4"
         stem: |-
           **(0,75 pt)** Trouver la quantité d'électricité $q$, débitée lorsque la concentration des ions cuivriques devient $\left[\text{Cu}^{2+}_{(aq)}\right] = 1{,}6\times10^{-1}\ \text{mol.L}^{-1}$.
         reasoning: |-

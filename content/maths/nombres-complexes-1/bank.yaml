@@ -94,6 +94,7 @@ entries:
       **Nombres complexes**
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,75 pt)** Résoudre dans l'ensemble $\mathbb{C}$ des nombres complexes l'équation : $z^2 - 2z + 4 = 0$
         reasoning: |-
@@ -110,6 +111,7 @@ entries:
           - math: 'S = \left\{\, 1 - i\sqrt{3}\ ;\ 1 + i\sqrt{3} \,\right\}'
             note: "Deux solutions conjuguées. On garde a = 1 - i racine de 3, celle qui sert dans la suite."
       - id: q2
+        numero: "2-a"
         stem: |-
           Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$, $B$, $C$ et $D$ d'affixes respectives $a = 1 - i\sqrt{3}$, $b = 2 + 2i$, $c = \sqrt{3} + i$ et $d = -2 + 2\sqrt{3}$
 
@@ -126,6 +128,7 @@ entries:
           - math: 'a - d = -\sqrt{3}\,(c - d)'
             note: "Les deux expressions coïncident : l'égalité est vérifiée."
       - id: q3
+        numero: "2-b"
         stem: |-
           **(0,25 pt)** En déduire que les points $A$, $C$ et $D$ sont alignés.
         reasoning: |-
@@ -140,6 +143,7 @@ entries:
           - math: 'A,\ C,\ D \ \text{alignés}'
             note: "Deux vecteurs colinéaires issus de D : les trois points sont alignés."
       - id: q4
+        numero: "3"
         stem: |-
           **(0,5 pt)** On considère $z$ l'affixe d'un point $M$ et $z'$ l'affixe de $M'$ image de $M$ par la rotation $R$ de centre $O$ et d'angle $\dfrac{-\pi}{3}$
 
@@ -158,6 +162,7 @@ entries:
           - math: '\dfrac{1}{2}\,a = e^{-i\pi/3} \implies z'' = e^{-i\pi/3}\,z = \dfrac{1}{2}\,a\,z'
             note: "Les deux nombres coïncident : la rotation s'écrit bien z prime = un demi a z."
       - id: q5
+        numero: "4-a"
         stem: |-
           Soient $H$ l'image du point $B$ par la rotation $R$, $h$ son affixe et $P$ le point d'affixe $p$ tel que $p = a - c$
 
@@ -178,6 +183,7 @@ entries:
           - math: 'i\,p = i\,(1 - \sqrt{3}) - i^2(1 + \sqrt{3}) = (1 + \sqrt{3}) + i\,(1 - \sqrt{3}) = h'
             note: "i fois p redonne exactement h : l'égalité h = ip est vérifiée."
       - id: q6
+        numero: "4-b"
         stem: |-
           **(0,5 pt)** Montrer que le triangle $OHP$ est rectangle et isocèle en $O$
         reasoning: |-
@@ -220,6 +226,7 @@ entries:
       Dans le plan complexe rapporté à un repère orthonormé $(O,\vec{u},\vec{v})$, on considère le point $A$ d'affixe $a = -1 - i\sqrt{3}$, le point $B$ d'affixe $b = -1 + i\sqrt{3}$ et la translation $t$ de vecteur $\overrightarrow{OA}$
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Prouver que l'affixe du point $D$ image du point $B$ par la translation $t$ est $d = -2$
         reasoning: |-
@@ -230,6 +237,7 @@ entries:
           - math: 'd = -2'
             note: "Les parties imaginaires s'annulent : il reste le réel -2."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** On considère la rotation $R$ de centre $D$ et d'angle $\left(\dfrac{2\pi}{3}\right)$.
 
@@ -248,6 +256,7 @@ entries:
           - math: 'c = d - 2 = -2 - 2 = -4'
             note: "On ajoute d = -2 pour retrouver c."
       - id: q3
+        numero: "3-a"
         stem: |-
           **(0,5 pt)** Écrire le nombre $\dfrac{b-c}{a-c}$ sous forme trigonométrique
         reasoning: |-
@@ -264,6 +273,7 @@ entries:
           - math: '\dfrac{b-c}{a-c} = \cos\!\left(\dfrac{\pi}{3}\right) + i\sin\!\left(\dfrac{\pi}{3}\right)'
             note: "Forme trigonométrique du quotient."
       - id: q4
+        numero: "3-b"
         stem: |-
           **(0,5 pt)** En déduire que $\left(\dfrac{b-c}{a-c}\right)^2 = \dfrac{c-d}{b-d}$
         reasoning: |-
@@ -276,6 +286,7 @@ entries:
           - math: '\left(\dfrac{b-c}{a-c}\right)^2 = \dfrac{c-d}{b-d}'
             note: "Les deux membres valent le même nombre e puissance i2pi/3."
       - id: q5
+        numero: "4-a"
         stem: |-
           Soient $(\Gamma)$ le cercle de centre $D$ et de rayon $2$, $(\Gamma')$ le cercle de centre $O$ et de rayon $4$ et $M$ un point d'affixe $z$ appartenant aux deux cercles $(\Gamma)$ et $(\Gamma')$
 
@@ -286,6 +297,7 @@ entries:
           - math: 'M \in (\Gamma) \iff |z - d| = 2 \iff |z - (-2)| = 2 \iff |z+2| = 2'
             note: "Équation du cercle de centre D et de rayon 2, avec d = -2."
       - id: q6
+        numero: "4-b"
         stem: |-
           **(0,5 pt)** Prouver que $z + \bar{z} = -8$ *(remarquer que $|z| = 4$)*
         reasoning: |-
@@ -298,6 +310,7 @@ entries:
           - math: '16 + 2(z+\bar{z}) + 4 = 4 \implies z + \bar{z} = -8'
             note: "|z| = 4 donc |z| carré = 16 ; on isole z plus z barre."
       - id: q7
+        numero: "4-c"
         stem: |-
           **(0,25 pt)** En déduire que les cercles $(\Gamma)$ et $(\Gamma')$ se coupent en un point unique qu'on déterminera
         reasoning: |-
@@ -338,6 +351,7 @@ entries:
       Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$, $B$, $C$ et $D$ d'affixes respectives $a = \sqrt{2} + i\sqrt{2}$, $b = 1 + \sqrt{2} + i$, $c = \bar{b}$ et $d = 2i$
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,25 pt)** Écrire le nombre complexe $a$ sous forme trigonométrique.
         reasoning: |-
@@ -350,6 +364,7 @@ entries:
           - math: 'a = 2\left(\cos\dfrac{\pi}{4} + i\sin\dfrac{\pi}{4}\right)'
             note: "Forme trigonométrique de a."
       - id: q2
+        numero: "2-a"
         stem: |-
           **(0,25 pt)** Vérifier que $b - d = c$
         reasoning: |-
@@ -362,6 +377,7 @@ entries:
           - math: 'b - d = (1+\sqrt2) - i = \bar{b} = c'
             note: "Les deux expressions coïncident."
       - id: q3
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** Montrer que $(\sqrt{2} + 1)(b - a) = b - d$ et déduire que les points $A$, $B$ et $D$ sont alignés.
         reasoning: |-
@@ -380,6 +396,7 @@ entries:
           - math: '\overrightarrow{DB} = (\sqrt2+1)\,\overrightarrow{AB} \implies A,\ D,\ B\ \text{alignés}'
             note: "Coefficient réel : les deux vecteurs, partageant le point B, sont colinéaires."
       - id: q4
+        numero: "3-a"
         stem: |-
           **(0,25 pt)** Vérifier que $ac = 2b$
         reasoning: |-
@@ -394,6 +411,7 @@ entries:
           - math: '2b = 2(1+\sqrt2+i) = (2+2\sqrt2) + 2i = ac'
             note: "Les deux expressions coïncident."
       - id: q5
+        numero: "3-b"
         stem: |-
           **(0,5 pt)** En déduire que $2\arg(b) \equiv \dfrac{\pi}{4}\ [2\pi]$
         reasoning: |-
@@ -412,6 +430,7 @@ entries:
           - math: '\arg(a) = \dfrac{\pi}{4} \implies 2\arg(b) \equiv \dfrac{\pi}{4}\ [2\pi]'
             note: "Valeur de arg(a) obtenue à la question 1."
       - id: q6
+        numero: "4-a"
         stem: |-
           Soit $R$ la rotation de centre $O$ et d'angle $\dfrac{\pi}{4}$ et qui transforme chaque point $M$ du plan d'affixe $z$ en un point $M'$ d'affixe $z'$.
 
@@ -428,6 +447,7 @@ entries:
           - math: '\dfrac{1}{2}\,a = e^{i\pi/4} \implies z'' = \dfrac{1}{2}\,a\,z'
             note: "Les deux nombres coïncident : la rotation s'écrit bien z prime = un demi a z."
       - id: q7
+        numero: "4-b"
         stem: |-
           **(0,5 pt)** En déduire que $R(C) = B$ et que $R(A) = D$
         reasoning: |-
@@ -444,6 +464,7 @@ entries:
           - math: 'R(A):\quad \dfrac{1}{2}a^2 = \dfrac{1}{2}(4i) = 2i = d \implies R(A) = D'
             note: "d = 2i est l'affixe donnée pour D."
       - id: q8
+        numero: "4-c"
         stem: |-
           **(0,5 pt)** Montrer que $\dfrac{b-a}{c-a} = \left(\dfrac{\sqrt{2}-1}{2}\right)a$, puis déduire une mesure de l'angle $(\overrightarrow{AC}, \overrightarrow{AB})$
         reasoning: |-
@@ -494,6 +515,7 @@ entries:
       **Nombres complexes**
     questions:
       - id: q1
+        numero: "1-a"
         stem: |-
           Dans l'ensemble $\mathbb{C}$ des nombres complexes, on considère l'équation :
 
@@ -514,6 +536,7 @@ entries:
           - math: '\Delta = 16\sqrt3-32 = -4(\sqrt6-\sqrt2)^2'
             note: "Les deux expressions coïncident : l'égalité est vérifiée."
       - id: q2
+        numero: "1-b"
         stem: |-
           **(1 pt)** En déduire les solutions de l'équation $(E)$.
         reasoning: |-
@@ -526,6 +549,7 @@ entries:
           - math: 'S = \left\{\, (\sqrt2+\sqrt6) - i(\sqrt6-\sqrt2)\ ;\ (\sqrt2+\sqrt6) + i(\sqrt6-\sqrt2) \,\right\}'
             note: "Deux solutions conjuguées ; la seconde est exactement le nombre a de la question suivante."
       - id: q3
+        numero: "2-a"
         stem: |-
           Soient les nombres complexes $a = \left(\sqrt{6} + \sqrt{2}\right) + i\left(\sqrt{6} - \sqrt{2}\right)$, $b = 1 + i\sqrt{3}$ et $c = \sqrt{2} + i\sqrt{2}$
 
@@ -546,6 +570,7 @@ entries:
           - math: '\bar c\,c = |c|^2 = (\sqrt2)^2+(\sqrt2)^2 = 4 \implies ac = 4b'
             note: "c fois c barre vaut le module de c au carré, ici 4 : on retrouve ac = 4b."
       - id: q4
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** Écrire les nombres complexes $b$ et $c$ sous forme trigonométrique.
         reasoning: |-
@@ -560,6 +585,7 @@ entries:
           - math: 'c = 2\left(\cos\dfrac{\pi}{4}+i\sin\dfrac{\pi}{4}\right)'
             note: "Forme trigonométrique de c."
       - id: q5
+        numero: "2-c"
         stem: |-
           **(0,5 pt)** En déduire que $a = 4\left(\cos\dfrac{\pi}{12} + i\sin\dfrac{\pi}{12}\right)$
         reasoning: |-
@@ -572,6 +598,7 @@ entries:
           - math: 'a = 4\left(\cos\dfrac{\pi}{12}+i\sin\dfrac{\pi}{12}\right)'
             note: "Forme trigonométrique de a, avec module 4 et argument pi sur 12."
       - id: q6
+        numero: "3-a"
         stem: |-
           Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $B$, $C$ et $D$ d'affixes respectives $b$, $c$ et $d$ telle que $d = a^4$. Soit $z$ l'affixe d'un point $M$ du plan et $z'$ l'affixe de $M'$ image de $M$ par la rotation $R$ de centre $O$ et d'angle $\dfrac{\pi}{12}$
 
@@ -586,6 +613,7 @@ entries:
           - math: '\dfrac14\,a = e^{i\pi/12} \implies z'' = \dfrac14\,a\,z'
             note: "Les deux coïncident : la rotation s'écrit bien z prime = un quart a z."
       - id: q7
+        numero: "3-b"
         stem: |-
           **(0,25 pt)** Déterminer l'image du point $C$ par la rotation $R$
         reasoning: |-
@@ -596,6 +624,7 @@ entries:
           - math: 'R(C) = B'
             note: "L'image de C par R est le point B."
       - id: q8
+        numero: "3-c"
         stem: |-
           **(0,25 pt)** Déterminer la nature du triangle $OBC$.
         reasoning: |-
@@ -608,6 +637,7 @@ entries:
           - math: 'OBC \ \text{isocèle en}\ O'
             note: "OC = OB : le triangle est isocèle en O (l'angle en O, pi sur 12, n'est pas droit)."
       - id: q9
+        numero: "3-d"
         stem: |-
           **(0,75 pt)** Montrer que $a^4 = 128b$ et en déduire que les points $O$, $B$ et $D$ sont alignés
         reasoning: |-
@@ -658,6 +688,7 @@ entries:
       **Nombres complexes**
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,75 pt)** Résoudre dans l'ensemble $\mathbb{C}$ des nombres complexes, l'équation : $z^2 - \sqrt{3}z + 1 = 0$
         reasoning: |-
@@ -672,6 +703,7 @@ entries:
           - math: 'S = \left\{\, \dfrac{\sqrt3}{2}-\dfrac12 i\ ;\ \dfrac{\sqrt3}{2}+\dfrac12 i \,\right\}'
             note: "Deux solutions conjuguées."
       - id: q2
+        numero: "2-a"
         stem: |-
           Soient les nombres complexes $a = e^{i\frac{\pi}{6}}$ et $b = \dfrac{3}{2} + i\dfrac{\sqrt{3}}{2}$
 
@@ -684,6 +716,7 @@ entries:
           - math: 'a = \dfrac{\sqrt3}{2} + \dfrac12 i'
             note: "Valeurs remarquables : cosinus de pi sur 6 = racine de 3 sur 2, sinus de pi sur 6 = un demi."
       - id: q3
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** Vérifier que $\overline{a}b = \sqrt{3}$
         reasoning: |-
@@ -696,6 +729,7 @@ entries:
           - math: '\bar a\,b = \dfrac{3\sqrt3}{4} + \dfrac{\sqrt3}{4} = \dfrac{4\sqrt3}{4} = \sqrt3'
             note: "Les parties en i s'annulent ; on remplace i carré par -1 dans le dernier terme et on additionne."
       - id: q4
+        numero: "3"
         stem: |-
           Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$, $B$ et $C$ d'affixes respectives $a$, $b$ et $\overline{a}$.
 
@@ -714,6 +748,7 @@ entries:
           - math: 'b = \sqrt3\,a,\ \sqrt3 \in \mathbb{R} \implies B = h(A),\ h \ \text{homothétie de centre}\ O \ \text{et de rapport}\ \sqrt3'
             note: "Coefficient réel positif entre b et a : B est l'image de A par l'homothétie de centre O et de rapport racine de 3."
       - id: q5
+        numero: "4-a"
         stem: |-
           Soient $z$ l'affixe d'un point $M$ du plan et $z'$ l'affixe du point $M'$ image de $M$ par la rotation $R$ de centre $A$ et d'angle $\dfrac{\pi}{2}$
 
@@ -728,6 +763,7 @@ entries:
           - math: 'z'' = a + i(z-a)'
             note: "On isole z prime."
       - id: q6
+        numero: "4-b"
         stem: |-
           **(0,25 pt)** Soit $d$ l'affixe du point $D$ image de $C$ par la rotation $R$, montrer que $d = a + 1$
         reasoning: |-
@@ -742,6 +778,7 @@ entries:
           - math: 'd = a+1'
             note: "On reporte : d = a plus 1."
       - id: q7
+        numero: "4-c"
         stem: |-
           **(0,5 pt)** Soit $I$ le point d'affixe le nombre $1$, montrer que $ADIO$ est un losange.
         reasoning: |-
@@ -760,6 +797,7 @@ entries:
           - math: 'AD = DI \implies ADIO \ \text{est un losange}'
             note: "Parallélogramme avec deux côtés adjacents égaux : c'est un losange."
       - id: q8
+        numero: "5-a"
         stem: |-
           **(0,75 pt)** Vérifier que $d - b = \dfrac{\sqrt{3} - 1}{2}(1 - i)$ ; en déduire un argument du nombre $d - b$
         reasoning: |-
@@ -776,6 +814,7 @@ entries:
           - math: '\arg(1-i) = -\dfrac{\pi}{4}, \quad \dfrac{\sqrt3-1}{2}>0 \implies \arg(d-b) = -\dfrac{\pi}{4}\ [2\pi]'
             note: "1 moins i a pour argument moins pi sur 4 (angle remarquable) ; un coefficient réel positif ne le change pas."
       - id: q9
+        numero: "5-b"
         stem: |-
           **(0,5 pt)** Écrire le nombre $1 - b$ sous forme trigonométrique.
         reasoning: |-
@@ -790,6 +829,7 @@ entries:
           - math: '1-b = \cos\!\left(-\dfrac{2\pi}{3}\right)+i\sin\!\left(-\dfrac{2\pi}{3}\right)'
             note: "Forme trigonométrique de 1 moins b (module 1)."
       - id: q10
+        numero: "5-c"
         stem: |-
           **(0,5 pt)** Déduire une mesure de l'angle $\left(\overrightarrow{BI}, \overrightarrow{BD}\right)$
         reasoning: |-
@@ -833,6 +873,7 @@ entries:
       Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$ et $B$ d'affixes respectives $a = \sqrt{3}(1-i)$ et $b = 2 + \sqrt{3} + i$
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Vérifier que $|a| = \sqrt{6}$ et que $\arg(a) \equiv \dfrac{-\pi}{4}\ [2\pi]$
         reasoning: |-
@@ -847,6 +888,7 @@ entries:
           - math: '\sqrt3>0 \implies \arg(a) = \arg(1-i) = -\dfrac{\pi}{4}\ [2\pi]'
             note: "Un facteur réel positif ne change pas l'argument."
       - id: q2
+        numero: "2-a"
         stem: |-
           **(0,75 pt)** Montrer que $\dfrac{b}{a} = \dfrac{3 + \sqrt{3}}{6} + \left(\dfrac{1 + \sqrt{3}}{2}\right)i$ puis vérifier que $\dfrac{b}{a} = \dfrac{3 + \sqrt{3}}{3}e^{i\frac{\pi}{3}}$
         reasoning: |-
@@ -867,6 +909,7 @@ entries:
           - math: '\dfrac{3+\sqrt3}{3}e^{i\pi/3} = \dfrac{3+\sqrt3}{3}\left(\dfrac12+i\dfrac{\sqrt3}{2}\right) = \dfrac{3+\sqrt3}{6} + i\,\dfrac{(3+\sqrt3)\sqrt3}{6} = \dfrac{3+\sqrt3}{6}+i\,\dfrac{1+\sqrt3}{2}'
             note: "On développe l'autre écriture : mêmes parties réelle et imaginaire."
       - id: q3
+        numero: "2-b"
         stem: |-
           **(0,75 pt)** En déduire une forme trigonométrique du complexe $b$ puis vérifier que $b^{24}$ est un nombre réel.
         reasoning: |-
@@ -885,6 +928,7 @@ entries:
           - math: '\arg(b^{24}) \equiv 0\ [2\pi] \implies b^{24} \in \mathbb{R}'
             note: "Argument nul modulo deux pi : b puissance 24 est réel, et positif."
       - id: q4
+        numero: "3-a"
         stem: |-
           Soit $R$ la rotation de centre $O$ et d'angle $\dfrac{\pi}{6}$, qui transforme chaque point $M$ du plan d'affixe $z$ en un point $M'$ d'affixe $z'$. On pose $R(B) = B'$, $R(A) = A'$ et $R(A') = A''$
 
@@ -905,6 +949,7 @@ entries:
           - math: '\arg(a'') = -\dfrac{\pi}{4}+\dfrac{\pi}{6} = \dfrac{-3\pi+2\pi}{12} = -\dfrac{\pi}{12}'
             note: "On reporte l'argument de a, moins pi sur 4 (question 1)."
       - id: q5
+        numero: "3-b"
         stem: |-
           **(0,5 pt)** Montrer que l'affixe du point $A''$ est $a'' = \sqrt{6}\,e^{i\frac{\pi}{12}}$ et en déduire que les points $O$, $A''$ et $B$ sont alignés.
         reasoning: |-
@@ -923,6 +968,7 @@ entries:
           - math: '\dfrac{\sqrt6\,e^{i\pi/12}}{b} \in \mathbb{R}_{+}^{*}'
             note: "Rapport réel strictement positif entre les deux affixes : les vecteurs sont colinéaires, donc les trois points sont alignés."
       - id: q6
+        numero: "3-c"
         stem: |-
           **(0,5 pt)** Montrer que $b'$, l'affixe du point $B'$, vérifie $b' = \left(\dfrac{3 + \sqrt{3}}{3}\right)\overline{a}$
         reasoning: |-
@@ -943,6 +989,7 @@ entries:
           - math: '|b''| = \left|\dfrac{3+\sqrt3}{3}\overline{a}\right| \ \text{et} \ \arg(b'') = \arg\!\left(\dfrac{3+\sqrt3}{3}\overline{a}\right) \implies b'' = \dfrac{3+\sqrt3}{3}\overline{a}'
             note: "Même module et même argument : les deux nombres sont égaux."
       - id: q7
+        numero: "3-d"
         stem: |-
           **(0,5 pt)** En déduire que le triangle $OAB'$ est rectangle en $O$
         reasoning: |-
@@ -993,6 +1040,7 @@ entries:
       La « question 2)b) » que cite le sujet est celle où l'on montre que $b = d \cdot a$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,75 pt)** Résoudre dans l'ensemble $\mathbb{C}$ des nombres complexes l'équation : $2z^2 + 2z + 5 = 0$
         reasoning: |-
@@ -1009,6 +1057,7 @@ entries:
           - math: 'S = \left\{\, -\dfrac12-\dfrac32 i\ ;\ -\dfrac12+\dfrac32 i \,\right\}'
             note: "Deux solutions conjuguées. On garde -1/2 + 3/2 i, celle qui sert dans la suite."
       - id: q2
+        numero: "2-a"
         stem: |-
           Dans le plan complexe rapporté à un repère orthonormé direct $(O, \vec{u}, \vec{v})$, on considère la rotation $R$ de centre $O$ et d'angle $\dfrac{2\pi}{3}$
 
@@ -1023,6 +1072,7 @@ entries:
           - math: 'd = \cos\dfrac{2\pi}{3}+i\sin\dfrac{2\pi}{3}'
             note: "Forme trigonométrique de d (module 1)."
       - id: q3
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** On considère le point $A$ d'affixe $a = -\dfrac{1}{2} + \dfrac{3}{2}i$ et le point $B$ image du point $A$ par la rotation $R$. Soit $b$ l'affixe du point $B$, montrer que $b = d \cdot a$
         reasoning: |-
@@ -1035,6 +1085,7 @@ entries:
           - math: 'b = e^{i2\pi/3}\,a = d\cdot a'
             note: "On remplace : b = d fois a."
       - id: q4
+        numero: "3-a"
         stem: |-
           Soit $t$ la translation de vecteur $\overrightarrow{OA}$ et $C$ l'image de $B$ par la translation $t$ et $c$ l'affixe de $C$
 
@@ -1053,6 +1104,7 @@ entries:
           - math: 'c = a\left(\dfrac12+\dfrac{\sqrt3}{2}i\right)'
             note: "L'égalité annoncée."
       - id: q5
+        numero: "3-b"
         stem: |-
           **(0,75 pt)** Déterminer $\arg\left(\dfrac{c}{a}\right)$ puis en déduire que le triangle $OAC$ est équilatéral.
         reasoning: |-

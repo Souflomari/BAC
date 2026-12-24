@@ -114,9 +114,17 @@ export const EXERCICES = [
         questions: [q1, q2, q3, q4, q5],
         correction: [
           { tex: `v_{0x}=v_0\\cos\\alpha=${v0}\\times\\cos ${al}^\\circ=${nb(tir.vx, 2)}\\ ${UV}`, r: "le cosinus pour la composante du côté de l’angle" },
-          { tex: `v_y=-g\\,t+v_0\\sin\\alpha=-${G}\\times${fl(tt, 1)}+${nb(tir.vy, 2)}=${nb(v, 2)}\\ ${UV}`, r: "$a_y=-g$ sur un axe montant" },
-          { t: "Sur $Ox$, $a_x=0$ : la vitesse horizontale se conserve. Dans le repère de l’énoncé ($Oy$ vers le haut), $a_y=-g$ : $\\vec a=\\vec g$ en tout point." },
-          { t: forme === 0 ? "Équations différentielles (axe $Oy$ vers le haut) : $a_x=0$ et $a_y=-g$." : forme === 1 ? "Équations différentielles : avec $\\vec j\\,'$ vers le bas, $\\vec g=+g\\,\\vec j\\,'$, donc $a_{y'}=+g$ ; sur $Ox$, $a_x=0$." : "Les expressions de $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ et $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$ sont les équations de $v_x$ et $v_y$, déjà intégrées une fois à partir de $a_x=0$ et $a_y=-g$." },
+          { tex: `v_{0y}=v_0\\sin\\alpha=${v0}\\times\\sin ${al}^\\circ=${nb(tir.vy, 2)}\\ ${UV}`, r: "le sinus pour l’autre composante" },
+          { tex: `v_y=-g\\,t+v_{0y}=-${G}\\times${fl(tt, 1)}+${nb(tir.vy, 2)}=${nb(v, 2)}\\ ${UV}`, r: "$a_y=-g$ sur un axe montant" },
+          { tex: "m\\,\\vec a=\\vec P=m\\,\\vec g\\ \\Rightarrow\\ \\vec a=\\vec g", r: "le poids est la seule force" },
+          { t: "Sur $Ox$, $\\vec g$ n’a pas de coordonnée : $a_x=0$, donc $v_x$ est constante. Le mouvement de la projection sur $Ox$ est rectiligne uniforme." },
+          forme === 0
+            ? { t: "Sur $Oy$ vers le haut, $\\vec g$ a pour coordonnée $-g$ : $a_y=-g$. Avec $a_x=\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}$ et $a_y=\\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}$, on obtient :" }
+            : forme === 1
+              ? { t: "Avec $\\vec j\\,'$ vers le bas, $\\vec g=+g\\,\\vec j\\,'$, donc $a_{y'}=+g$. Avec $a_x=\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}$ et $a_{y'}=\\dfrac{\\mathrm{d}v_{y'}}{\\mathrm{d}t}$, on obtient :" }
+              : { t: "Sur $Oy$ vers le haut, $a_y=-g$. On intègre une fois $a_x=0$ et $a_y=-g$, avec la vitesse initiale : $v_x=v_0\\cos\\alpha$ et $v_y=-g\\,t+v_0\\sin\\alpha$. Avec $v_x=\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ et $v_y=\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$, on obtient :" },
+          { t: `${eq.ok}.` },
+          { t: `${lieu === "sommet" ? "Au sommet" : lieu === "montée" ? "Pendant la montée" : "Pendant la descente"}, comme en tout point, $\\vec a=\\vec g$ : l’accélération est verticale, vers le bas.` },
         ],
       };
     },
@@ -551,6 +559,18 @@ export const EXERCICES = [
           [{ t: "sort de ce plan", fb: "Le poids $\\vec P=-m\\,g\\,\\vec j$ est dans ce plan : rien ne crée de vitesse hors de lui.", erreur: "mouvement non plan" },
             { t: "se fait sur une droite verticale", fb: "La vitesse initiale a une coordonnée horizontale : elle se conserve, le mouvement n’est pas vertical.", erreur: "mouvement pris pour vertical" }], "le mouvement est plan"),
       ];
+      // la correction de chaque question, dans l'ordre de `banque`
+      const explications = [
+        "Les deux balles : à la verticale, elles partent sans vitesse et ont la même accélération $\\vec g$. La vitesse horizontale ne change pas la chute : elles touchent le sol ensemble.",
+        "La pierre et le mât : à l’horizontale, aucune force n’agit sur la pierre. Elle garde la vitesse du navire et tombe au pied du mât.",
+        "Les deux masses : $m\\,\\vec a=m\\,\\vec g$, donc $\\vec a=\\vec g$. La masse se simplifie : la trajectoire est la même.",
+        "La vitesse au sommet : la balle ne monte plus, $v_y=0$. Mais $v_x=v_0\\cos\\alpha$ ne change jamais : la vitesse est horizontale, non nulle.",
+        "L’accélération au sommet : le poids agit toujours, et $m\\,\\vec a=m\\,\\vec g$. Donc $\\vec a=\\vec g$, au sommet comme ailleurs.",
+        "La montée et la descente : $v_y=v_0\\sin\\alpha-g\\,t$ s’annule au sommet, à $t_S=\\dfrac{v_0\\sin\\alpha}{g}$. Le retour au niveau du départ se fait à $2\\,t_S$ : la descente dure autant que la montée.",
+        "Les deux angles : la portée vaut $\\dfrac{v_0^2\\sin 2\\alpha}{g}$. Or $\\sin(2\\times 30^\\circ)=\\sin 60^\\circ$ et $\\sin(2\\times 60^\\circ)=\\sin 120^\\circ=\\sin 60^\\circ$ : la portée est la même.",
+        "La chute libre : c’est le mouvement d’un corps soumis à son seul poids. La direction et la valeur de la vitesse initiale n’y changent rien.",
+        "Le plan du mouvement : la vitesse initiale et l’accélération $\\vec g$ sont dans le plan $(O,\\vec i,\\vec j)$. Rien ne fait sortir le projectile de ce plan : il y reste.",
+      ];
       const ordre = h.melange(banque.map((_, i) => i)).slice(0, 4);
       const questions = ordre.map((i) => banque[i]());
       return {
@@ -558,7 +578,7 @@ export const EXERCICES = [
         questions,
         correction: [
           { t: "Le poids est vertical : il ne change que la vitesse verticale. À l’horizontale, aucune force : la vitesse se conserve." },
-          { tex: "m\\,\\vec a=m\\,\\vec g\\ \\Rightarrow\\ \\vec a=\\vec g", r: "en chute libre, la masse ne joue pas" },
+          ...ordre.map((i, n) => ({ t: `${"abcd"[n]}) ${explications[i]}` })),
         ],
       };
     },

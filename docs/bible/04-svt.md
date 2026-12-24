@@ -160,7 +160,7 @@ l'auteur [À VÉRIFIER]. État : dossier `content/svt/<slug>` existant, ou « ab
 | Geo4 | Granitisation : anatexie et granite intrusif | ✓ | ✓ | — | idem | dans les Parties I de géologie [PROPRE, à recompter] | moyenne | partielle : `granitisation-deformation` (sans granite intrusif) |
 | M1 | Ordures ménagères | — | ✓ | — | 25 % (C-S2 p. 19) | PC 2024 R (Partie I) | faible | **absente** |
 | M2 | Pollutions des milieux naturels | — | ✓ | — | 25 % | PC 2024 R (margines, barrage Sahla), PC 2026 N (pergélisol) | moyenne | **absente** |
-| M3 | Matières radioactives et énergie nucléaire | — | ✓ | — | 25 % | non relevé [NT] | moyenne | **absente** |
+| M3 | Matières radioactives et énergie nucléaire | — | ✓ | — | 25 % | PC 2017 R (en partie) | moyenne | **absente** |
 | M4 | Contrôle de la qualité et de la salubrité | — | ✓ | — | hors du tableau de spécification (C-S2 p. 19) | non relevé [NT] | faible | **absente** |
 
 **Hors cadre mais présents dans l'application** : `role-enzymes` (aucune capacité ; prérequis de
@@ -1956,8 +1956,9 @@ infrarouges (ondes électromagnétiques).
 
 ### M3. Les matières radioactives et l'énergie nucléaire   (absente de l'application)
 
-**Filières et poids.** `svt-pc 3.3.1` à `3.3.7`. Fréquence : aucun exercice relevé dans les sujets
-relus [NT] ; à recompter sur 2016-2025.
+**Filières et poids.** `svt-pc 3.3.1` à `3.3.7`. Fréquence, 2016 à 2026 : une partie
+d'exercice (2017 rattrapage) et des items de première partie
+([inventaire](../sujets/svt/matieres-organiques-pc.md), lu une fois).
 
 **Ce que le bac demande.** Formuler un problème lié à l'utilisation des matières radioactives et
 de l'énergie nucléaire ; exploiter des données ; montrer **avantages et dangers** ; poser la

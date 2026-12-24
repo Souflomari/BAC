@@ -4789,3 +4789,392 @@ entries:
           **Le piège :** oublier le **2**. On est M//m de deux façons : m vient du père, ou m vient de la mère.
 
           **Compare :** 1 malade sur 2500, mais 1 porteur sur 25. L'allèle se cache surtout chez des personnes saines.
+
+  # 2026, session normale, filière SM-A : la partie I. `examen_seul` : elle mêle maladies héréditaires, caryotype et méiose.
+  - id: bk-2026-n-x0-sma
+    title: "Restitution des connaissances"
+    intro: |-
+      L'utilisation d'une calculatrice non programmable est autorisée
+    examen_seul: true
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière Sciences Mathématiques A, code NS 36F, pages imprimées 2 et 3 sur 10 (PDF numérisé,
+        relayé par svtsciences.com ; adresses dans docs/sujets/svt/epreuve-2026-normale-filiere-sm-a.md) ; corrigé RA 36F,
+        page 1 sur 4. Barème : I 2 (1 + 1) + II 2 (0,5 x 4) + III 1 (0,25 x 4) = 5. Les points, imprimés dans une colonne à
+        gauche de chaque question, sont mis à la fin de la question. Coquilles du corrigé gardées : « tels que », « liens de
+        parentés », « grave avant la naissance ».
+    note_maison: |-
+      **Écrire une formule chromosomique.** Le sujet écrit « AA » pour une **paire** d'autosomes : 19AA veut dire 19 paires, donc 38 chromosomes. D'autres sujets comptent les autosomes un par un : 38A. Les deux écritures sont justes, mais on ne les mélange pas : « 38AA » voudrait dire 76 autosomes.
+    questions:
+      - id: I-1
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **I. Répondez** sur votre feuille de production aux questions suivantes :
+
+          **1. Définissez** ce qui suit : **(1 pt)**
+
+          **a.** Trisomie.
+
+          **b.** Arbre généalogique.
+        corrige_officiel: |-
+          **Acceptez toute définition correcte, à titre d'exemple :**
+
+          - **a. Trisomie :** anomalie chromosomique du nombre caractérisée par la présence de trois chromosomes homologues au lieu de deux à l'état normal pour une paire donnée **(0.5 pt)**
+          - **b. Arbre généalogique :** représentation graphique conventionnelle qui illustre les phénotypes et les liens de parentés entre les membres d'une famille sur plusieurs générations **(0.5 pt)**
+        reasoning: |-
+          **Trisomie.** Découpe le mot : « tri » veut dire **trois**. Il faut trois idées :
+
+          - c'est une anomalie du **nombre** de chromosomes ;
+          - il y a **trois** chromosomes homologues au lieu de deux ;
+          - cela touche **une** paire. Exemple : la paire 21, dans la trisomie 21.
+
+          **Arbre généalogique.** C'est un dessin de la famille. Dis ce qu'il montre :
+
+          - les **liens de parenté**, sur plusieurs générations ;
+          - le **phénotype** de chacun : sain ou atteint.
+
+          **Le piège :** écrire que la trisomie, c'est « avoir trois chromosomes ». Une personne trisomique 21 en a 47. C'est **une paire** qui en compte trois.
+      - id: I-2
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. Citez :** **(1 pt)**
+
+          **a.** Deux techniques du diagnostic prénatal des maladies génétiques chez l'Homme.
+
+          **b.** Deux intérêts du diagnostic prénatal des maladies génétiques chez l'Homme.
+        corrige_officiel: |-
+          **Acceptez deux réponses correctes tels que :**
+
+          **a.** Techniques du diagnostic prénatal des maladies génétiques chez l'Homme. **(0.5 pt)**
+
+          Échographie ; Analyse d'ADN ; Amniocentèse ; Choriocentèse …etc.
+
+          **b.** Intérêts du diagnostic prénatal des maladies génétiques chez l'Homme. **(0.5 pt)**
+
+          - Révéler le génotype du fœtus
+          - Mettre en évidence certaines anomalies chromosomiques chez le fœtus
+          - Identifier les maladies héréditaires grave avant la naissance.
+        reasoning: |-
+          « Prénatal » veut dire **avant la naissance**. On étudie le fœtus.
+
+          **a. Comment fait-on ?** Deux noms suffisent. Par exemple :
+
+          - l'**échographie** : une image du fœtus ;
+          - l'**amniocentèse** : on prélève du liquide amniotique, qui contient des cellules du fœtus.
+
+          **b. À quoi cela sert ?** Deux phrases courtes. Par exemple :
+
+          - voir une **anomalie des chromosomes**, comme une trisomie ;
+          - savoir avant la naissance si le fœtus a une **maladie héréditaire grave**.
+
+          **Le piège :** mélanger les deux listes. En a, on attend des **techniques**. En b, on attend des **raisons**.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** sur votre feuille de production les couples **(1,…), (2,…), (3,…), (4,…)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte.
+
+          **1. La formule chromosomique d'une cellule portant 20 paires de chromosomes, dont une paire de gonosomes ZZ, est :** **(0.5 pt)**
+
+          **a.** 2n = 20AA+ZZ.
+
+          **b.** 2n = 19AA+ZZ.
+
+          **c.** 2n = 38 AA+ZZ.
+
+          **d.** 2n = 40A+ZZ.
+        corrige_officiel: |-
+          (1 : b) — **(0.5 pt)**
+        reasoning: |-
+          Il y a 20 paires **en tout**. La paire ZZ est **comprise** dedans.
+
+          20 − 1 = **19** paires d'autosomes. « AA » désigne une paire : on écrit 19AA+ZZ. Réponse **b**.
+
+          **Pour vérifier :** compte les chromosomes. 19 paires font 38, plus les deux Z : 40. C'est bien 20 paires.
+
+          **Le piège :** la suggestion a. Elle ajoute ZZ à 20 paires d'autosomes, ce qui ferait 21 paires. Lis bien « **dont** une paire ».
+      - id: II-2
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **2. Le clivage des centromères des chromosomes pendant la méiose entraîne la séparation des :** **(0.5 pt)**
+
+          **a.** chromosomes homologues à l'anaphase I.
+
+          **b.** chromosomes homologues à l'anaphase II.
+
+          **c.** chromatides du chromosome à l'anaphase II.
+
+          **d.** chromatides du chromosome à l'anaphase I.
+        corrige_officiel: |-
+          (2 : c) — **(0.5 pt)**
+        reasoning: |-
+          Le centromère est le point qui **tient ensemble** les deux chromatides d'un chromosome.
+
+          **Quoi ?** S'il se coupe, ce sont les **chromatides** qui se séparent. On élimine a et b.
+
+          **Quand ?** En anaphase I, les chromosomes homologues se séparent, mais chacun garde ses deux chromatides : le centromère reste entier. Il se coupe à l'**anaphase II**. Réponse **c**.
+
+          **À retenir :** anaphase I, les homologues ; anaphase II, les chromatides.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **3. Au cours de la métaphase de la division équationnelle, la cellule est :** **(0.5 pt)**
+
+          **a.** diploïde avec des tétrades à l'équateur.
+
+          **b.** diploïde avec des chromosomes bichromatidiens.
+
+          **c.** haploïde avec des chromosomes bichromatidiens.
+
+          **d.** haploïde avec des tétrades à l'équateur.
+        corrige_officiel: |-
+          (3 : c) — **(0.5 pt)**
+        reasoning: |-
+          La division **équationnelle** est la **deuxième** division de la méiose. On cherche donc la métaphase II.
+
+          **Haploïde ou diploïde ?** La première division a déjà séparé les homologues. Chaque cellule est à n : **haploïde**. On élimine a et b.
+
+          **Des tétrades ?** Une tétrade est une paire d'homologues. Il n'y a plus de paires. On élimine d.
+
+          **Bichromatidiens ?** Oui : les chromatides ne se séparent qu'après, à l'anaphase II. Réponse **c**.
+
+          **Le piège :** croire qu'une cellule haploïde a forcément des chromosomes à une chromatide. Ce sont deux choses différentes : n compte les **chromosomes**, pas les chromatides.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **4. Le crossing-over se déroule pendant la division :** **(0.5 pt)**
+
+          **a.** réductionnelle et entraîne le brassage interchromosomique.
+
+          **b.** réductionnelle et entraîne le brassage intrachromosomique.
+
+          **c.** équationnelle et entraîne le brassage interchromosomique.
+
+          **d.** équationnelle et entraîne le brassage intrachromosomique.
+        corrige_officiel: |-
+          (4 : b) — **(0.5 pt)**
+        reasoning: |-
+          Le crossing-over est un échange de morceaux entre deux chromosomes homologues **appariés**.
+
+          **Quand ?** Les homologues ne sont côte à côte qu'en prophase I, dans la première division : la **réductionnelle**. On élimine c et d.
+
+          **Quel brassage ?** L'échange change le contenu **à l'intérieur** d'un chromosome. « **Intra** » veut dire « à l'intérieur ». Réponse **b**.
+
+          **Le piège :** le brassage **inter**chromosomique. Lui vient du hasard de la séparation des paires, à l'anaphase I.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **III. Recopiez,** sur votre feuille de production, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre « **Vrai** » ou « **Faux** ». **(1 pt)**
+
+          **a.** Pour un allèle morbide dominant, les enfants des parents atteints sont toujours atteints.
+        corrige_officiel: |-
+          (a : faux) — **(0.25 pt)**
+        reasoning: |-
+          Cherche un **contre-exemple**. Un seul suffit pour répondre « faux ».
+
+          Prends deux parents atteints **hétérozygotes** : M//s et M//s, avec M dominant (malade) et s récessif (sain). Chacun peut donner s. Un enfant s//s est **sain** : une chance sur quatre. **Faux.**
+
+          **Le mot qui alerte :** « **toujours** ». Ce serait vrai seulement si l'un des parents était M//M.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b.** Le phénotype est normal chez une personne portant une translocation chromosomique réciproque.
+        corrige_officiel: |-
+          (b : vrai) — **(0.25 pt)**
+        reasoning: |-
+          Dans une translocation **réciproque**, deux chromosomes échangent des morceaux. Rien n'est perdu, rien n'est ajouté : la personne a **tous ses gènes**. Elle est, en général, en bonne santé. **Vrai.**
+
+          **Ce qui peut poser problème :** ses **enfants**. Certains de ses gamètes portent un morceau en trop ou en moins.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **c.** La formule chromosomique d'une fille atteinte du syndrome de Turner est : 2n = 44AA+X.
+        corrige_officiel: |-
+          (c : faux) — **(0.25 pt)**
+        reasoning: |-
+          Une fille atteinte du syndrome de Turner n'a qu'**un** X. Elle a 45 chromosomes : 44 autosomes et un X.
+
+          Regarde ce qui est écrit : « 44**AA** ». AA est une **paire**. 44 paires feraient 88 autosomes. **Faux.**
+
+          **Ce qu'il faudrait écrire :** 2n − 1 = 45 = 44A + X, ou 22AA + X.
+
+          **Le piège :** répondre « vrai » dès qu'on lit « 44 » et un seul X. Vérifie aussi « 2n » : ici, il manque un chromosome, on écrit 2n **− 1**.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **d.** Dans le cas des maladies génétiques récessives, le mariage consanguin augmente la probabilité d'avoir des enfants atteints.
+        corrige_officiel: |-
+          (d : vrai) — **(0.25 pt)**
+        reasoning: |-
+          « Consanguin » veut dire : entre personnes de la **même famille**, des cousins par exemple.
+
+          Pour une maladie récessive, l'enfant atteint a reçu l'allèle malade de ses **deux** parents. Deux cousins ont des grands-parents en commun : ils ont plus de chances de porter le **même** allèle rare, reçu du même ancêtre. Le risque augmente. **Vrai.**
+
+          **Attention :** « augmente la probabilité » ne veut pas dire que tous leurs enfants seront atteints.
+
+  # 2023, session normale, filière Sciences Physiques : l'exercice 2 (hypercholestérolémie familiale).
+  - id: bk-2023-n-x2-pc
+    title: "L'hypercholestérolémie familiale et le gène LDLR"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 2"
+    bareme_total: 2.5
+    duration_min: 15
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Physiques, code NS 34F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-normale-sujet.pdf)
+        ; corrigé NR 34F, page 2 sur 4 (même adresse, « corrige »). Barème : 0,5 + 0,5 + 1,5 = 2,5. Les courbes et les
+        schémas sont redessinés ; la légende des figures b et c est répétée sous chacune. Le tableau du code génétique
+        (document 4) est servi debout, mêmes codons. Coquilles du corrigé gardées : « à l'extérieurs », « Chez » avec
+        majuscule au milieu d'une phrase.
+    intro: |-
+      L'hypercholestérolémie familiale (HCF) est une maladie héréditaire qui se caractérise par un taux de cholestérol sanguin supérieur à la normale. Afin d'expliquer l'origine génétique de l'une des formes de cette maladie on présente les données suivantes :
+
+      **Donnée 1 :** Le cholestérol est transporté dans le sang sous forme de particules appelées LDL (*Low-Density Lipoprotein*). La figure (a) du document 1 présente un schéma simplifié d'une particule LDL.
+
+      Pour déterminer le devenir des LDL au niveau cellulaire, des cellules d'une personne saine et d'une personne atteinte de HCF sont cultivées en présence de LDL radioactifs. Le même document montre l'évolution de la quantité de LDL (estimée par la radioactivité) à l'intérieur des cellules et à leurs surfaces chez une personne saine (figure b) et chez une personne malade (figure c).
+
+      [[figure:2023-n-pc-x2-document-1a]]
+
+      [[figure:2023-n-pc-x2-document-1b]]
+
+      [[figure:2023-n-pc-x2-document-1c]]
+
+      **Document 1**
+
+      **Donnée 2 :** Les particules LDL sont capables de se fixer sur des récepteurs membranaires de nature protéique. Le document 2 représente le rôle de ces récepteurs dans l'entrée des particules LDL à l'intérieur des cellules chez une personne saine (figure a) et chez une personne malade (figure b).
+
+      [[figure:2023-n-pc-x2-document-2a]]
+
+      [[figure:2023-n-pc-x2-document-2b]]
+
+      **Document 2**
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1. En se basant** sur le document 1, **comparer** les résultats obtenus chez la personne malade à ceux obtenus chez la personne saine. **(0.5pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          La quantité des LDL à la surface des cellules, chez la personne atteinte de la maladie, diminue lentement (de 11UA à 10UA) alors qu'elle diminue rapidement chez la personne saine (de 11UA à 2UA). **(0.25)**
+
+          La quantité des LDL intracellulaire, Chez la personne atteinte de la maladie, reste relativement stable (à une valeur de 2 UA), alors qu'elle augmente rapidement (de 2UA à 10UA) avant de se stabiliser chez la personne saine à 10UA **(0.25)**
+        reasoning: |-
+          Deux courbes par figure, donc deux comparaisons. Prends-les **une par une**.
+
+          | | Personne saine | Personne malade |
+          |---|:-:|:-:|
+          | À la surface (tirets) | 11 → 2 | 11 → 10 |
+          | À l'intérieur (trait plein) | 2 → 10 | reste vers 2 |
+
+          - **À la surface :** les LDL disparaissent vite chez la personne saine, presque pas chez la malade.
+          - **À l'intérieur :** les LDL augmentent vite chez la personne saine, puis restent vers 10. Chez la malade, rien ne change.
+
+          **Le sens de tout ça :** chez la personne saine, les LDL **entrent** dans la cellule. Chez la malade, ils restent **dehors**.
+
+          **Le piège :** mélanger les deux traits. Lis d'abord la légende : tirets = surface, trait plein = intérieur.
+      - id: "2"
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **2. En se basant** sur les données précédentes et sur le document 2, **montrer** la relation protéine – caractère. **(0.5 pt)**
+        corrige_officiel: |-
+          **Relation protéine caractère :**
+
+          Chez la personne saine : Les récepteurs protéiques LDL sont normaux → Entrée des LDL à l'intérieur des cellules → diminution de la quantité des LDL à l'extérieurs des cellules → taux normal de cholestérol sanguin → caractère normal. **(0.25)**
+
+          Chez la personne malade: Les récepteurs protéiques LDL sont anormaux → Pas d'entrée des particules LDL à l'intérieur des cellules → accumulation des particules LDL à l'extérieurs des cellules → taux de cholestérol sanguin supérieur à la normale → caractère anormal (HCF) **(0.25)**
+        reasoning: |-
+          « Relation protéine – caractère » : montre que **si la protéine change, le caractère change**.
+
+          - la **protéine**, ici : le récepteur des LDL ;
+          - le **caractère**, ici : le taux de cholestérol dans le sang.
+
+          Écris deux chaînes, une par personne :
+
+          1. **Saine :** récepteur normal → les LDL entrent dans les cellules → il en reste peu dans le sang → cholestérol **normal**.
+          2. **Malade :** récepteur anormal → les LDL n'entrent pas → ils s'accumulent dans le sang → cholestérol **trop élevé** : c'est l'HCF.
+
+          **Puis conclus :** le changement de la protéine a changé le caractère. Le caractère dépend de la protéine.
+
+          **Le piège :** écrire que les LDL ne se fixent pas chez la malade. Regarde la figure (b) : la particule est posée sur les récepteurs. Ce qui manque, c'est l'**entrée**.
+      - id: "3"
+        points: 1.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 3 :** La synthèse des récepteurs LDL est contrôlée par un gène nommé LDLR. Le document 3 présente un fragment du brin non transcrit de l'allèle LDLR normal et un autre de l'allèle LDLR anormal responsable de la maladie HCF. Le document 4 présente un extrait du code génétique.
+
+          [[figure:2023-n-pc-x2-document-3]]
+
+          **Document 3**
+
+          | Codons | Acides aminés |
+          |:-:|:-:|
+          | **UGC, UGU** | Cys |
+          | **CAA, CAG** | Gln |
+          | **UUU, UUC** | Phe |
+          | **AGG, AGA** | Arg |
+          | **AAU, AAC** | Asn |
+          | **UCC, UCG** | Ser |
+          | **GAA, GAG** | Glu |
+          | **UAG, UGA** | Non-sens |
+
+          **Document 4**
+
+          **3. En se basant** sur les documents 3 et 4, **donner** les séquences d'ARNm et des acides aminés correspondant aux fragments des deux allèles étudiés, puis **expliquer** l'origine génétique de la maladie. **(1.5pts)**
+        corrige_officiel: |-
+          **Séquences des ARNm et d'acides aminés** :
+
+          - L'allèle normal :
+            - ARNm : AGA AAC GAG UUC CAG UGC CAA **(0.25)**
+            - Séquence d'acides aminés : Arg - Asn - Glu - Phe - Gln - Cys - Gln **(0.25)**
+          - L'allèle anormal :
+            - ARNm : AGA AAC GAG UUC UAG UGC CAA **(0.25)**
+            - Séquence d'acides aminés : Arg - Asn - Glu - Phe **(0.25)**
+
+          **Explication de l'origine génétique de la maladie HCF :**
+
+          Mutation par substitution du nucléotide C par T au niveau du triplet 33 du brin non transcrit du gène LDLR → Apparition d'un codon stop (UAG) au niveau de l'ARNm → Synthèse d'une protéine incomplète → récepteur LDL non fonctionnel → Pas d'entrée des particules LDL à l'intérieur des cellules → taux de cholestérol sanguin supérieur à la normale → maladie HCF **(0.5)**
+        reasoning: |-
+          **1. Lis quel brin est donné.** C'est le brin **non transcrit**. L'ARNm lui ressemble : il suffit de remplacer **T par U**.
+
+          | Triplet | ARNm normal | ARNm anormal |
+          |:-:|:-:|:-:|
+          | 29 | AGA : Arg | AGA : Arg |
+          | 30 | AAC : Asn | AAC : Asn |
+          | 31 | GAG : Glu | GAG : Glu |
+          | 32 | UUC : Phe | UUC : Phe |
+          | **33** | **CAG : Gln** | **UAG : stop** |
+          | 34 | UGC : Cys | |
+          | 35 | CAA : Gln | |
+
+          **2. Arrête-toi au codon stop.** « Non-sens » veut dire : aucun acide aminé. La chaîne s'arrête après Phe. Laisse vides les lignes 34 et 35, mais écris quand même tout l'**ARNm** : lui est complet.
+
+          **3. Explique, de l'ADN à la maladie.** Au triplet 33, CAG est devenu TAG : **C est remplacé par T**. C'est une **substitution**. Donc :
+
+          codon stop trop tôt → récepteur **trop court** → il ne marche pas → les LDL n'entrent pas → le cholestérol reste dans le sang → **HCF**.
+
+          **Le piège :** écrire l'ARNm complémentaire du brin donné (UCU, UUG…). Ce serait juste avec le brin **transcrit**. Ici, on a l'autre.
