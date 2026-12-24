@@ -324,7 +324,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>*E*_{c} est donc la courbe II, qui part de zéro. Regarde toujours le départ : il dit quelle courbe est laquelle.</p>" },
       } },
     { cle: "deux-fois", beat: 5, scene: "courbe", set: C("energies", { tit: "*E*_{pe} au cours du temps", sub: "le même solide, lâché à *t* = 0" }), sujet: "la période du mouvement, lue sur une courbe d’énergie",
-      text: [`*E*_{pe} est au plus haut à *t* = 0, puis à ${fr(T0 / 2, 2)} s, puis à ${fr(T0, 2)} s.`, "On cherche la durée d’un aller-retour complet du solide."],
+      text: ["*E*_{pe} est au plus haut à *t* = 0. Lis la date des crêtes suivantes.", "On cherche la durée d’un aller-retour complet du solide."],
       pari: {
         label: ix("La période *T*_{0} du mouvement est…"),
         reveal: [{ p: { bas: 1 }, d: 900 }],
@@ -409,7 +409,7 @@ return monterLecon(root, (ctx) => {
       pari: {
         label: ix("Entre ces deux crêtes, Δ*E*_{m} = ?"),
         ...VF([
-          [mJ(DEM), true, `Oui : ½·*K*·(${fr(X2 / 100, 2)}² − ${fr(X / 100, 2)}²), soit ${fr(EM + DEM, 0)} − ${fr(EM, 0)} = ${mJ(DEM)}.`],
+          [mJ(DEM), true, `Oui : le ressort garde ${mJ(EM)} sur la première crête, ${mJ(EM + DEM)} sur la seconde. L’arrivée moins le départ : ${fr(EM + DEM, 0)} − ${fr(EM, 0)}.`],
           [mJ(-EM / 2), false, "Tu as divisé l’énergie par deux, comme l’écart. L’écart est au carré.", "Calcule *E*_{pe} pour chacune des deux crêtes."],
           [mJ(-DEM), false, "La valeur est bonne, pas le signe. Une variation est l’arrivée moins le départ.", "L’énergie a-t-elle augmenté ou diminué ?"],
         ]),
@@ -515,9 +515,9 @@ return monterLecon(root, (ctx) => {
         label: ix("En plus de ½·K·*x*², *E*_{P} contient…"),
         reveal: [{ p: { rv: 1 }, d: 700 }],
         ...VF([
-          ["m·g·a/2", true, "Oui : G est à la hauteur *a*/2 au-dessus de (P)."],
+          ["½·m·g·a", true, "Oui : G est à la hauteur *a*/2 au-dessus de (P)."],
           ["m·g·a", false, "Tu as pris le haut du cube. L’altitude qui compte est celle de G.", "À quelle hauteur est le centre d’un cube ?"],
-          ["rien d’autre", false, "Ce serait vrai si la référence passait par G. Ici, elle est sous le cube.", "D’où compte-t-on les hauteurs ?"],
+          ["m·g·*x*", false, "*x* est une position sur le plan horizontal, pas une hauteur.", "Quand le cube glisse, monte-t-il ?"],
         ]),
         apres: { tex: [[tx`E_P(t)=\tfrac12 K\,x^2(t)+\dfrac{m\,g\,a}{2}`, "E_P(t) = ½·K·x²(t) + m·g·a/2"]], html: "<p>Une constante soulève toute la cuvette. Elle ne change rien au mouvement.</p>" },
       } },
@@ -532,7 +532,7 @@ return monterLecon(root, (ctx) => {
           [`${g(S23.fA)} g`, false, "Tu as écrit m·g·a au lieu de m·g·a/2.", "À quelle hauteur est G ?"],
           [`${g(S23.fH)} g`, false, "Tu as lu le haut de la courbe. Là, le ressort est déformé : il compte aussi.", "Quand *x* = 0, où est-on sur la courbe ?"],
         ]),
-        apres: { html: `<p>Une oscillation couvre deux crêtes d’énergie : *T*_{0} = ${fr(S23.T, 1)} s. On en tire K = 4π²·m/*T*_{0}² ≈ ${fr(S23.K, 1)} ${uk}.</p><p>À *t* = 0, *E*_{P} est à mi-hauteur : cos²φ = ½. Avec le sens du départ donné par l’énoncé, φ se choisit comme dans la leçon précédente.</p>` },
+        apres: { html: `<p>Une oscillation couvre deux crêtes d’énergie : *T*_{0} = ${fr(S23.T, 1)} s. On en tire K = 4π²·m/*T*_{0}² ≈ ${fr(S23.K, 1)} ${uk}.</p><p>À *t* = 0, le ressort a la moitié de son maximum : cos²φ = ½. L’énoncé dit *x* > 0, et *E*_{P} baisse : le solide va vers O. Donc φ = +π/4.</p>` },
       } },
     { cle: "sm23-v", beat: 8, scene: "courbe", tag: sms, set: C("sm23", { tit: "SM 2023 N, figure 2", sub: `m = ${g(S23.m)} g` }), sujet: "la vitesse à un instant, lue sur une courbe d’énergie",
       html: () => passer("retour"),

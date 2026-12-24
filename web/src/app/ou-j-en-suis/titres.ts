@@ -48,6 +48,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "mouvement-plan": "Mouvement plan : le projectile",
   "particule-chargee": "La particule chargée dans un champ uniforme",
   "oscillateur-elastique": "L’oscillateur élastique",
+  "energie-ressort": "L’énergie du ressort",
   dechets: "Les ordures ménagères",
   denombrement: "Compter un tirage",
 };
