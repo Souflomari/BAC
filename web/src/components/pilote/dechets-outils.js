@@ -32,7 +32,7 @@ export const COURBES = {
   dbo: { nom: "DBO₅", max: 50000, pas: 10000,
     aere: [[0, 44000], [10, 25000], [20, 6000], [30, 1300], [60, 700]], temoin: [[0, 44000], [10, 36000], [20, 32000], [30, 10000], [40, 9700], [50, 8900], [60, 7500]] },
   dco: { nom: "DCO", max: 80000, pas: 20000,
-    aere: [[0, 71000], [10, 28000], [20, 11500], [25, 8000], [30, 8000], [40, 4300], [60, 800]], temoin: [[0, 71000], [10, 58000], [20, 54000], [30, 52700], [40, 51000], [60, 47000]] },
+    aere: [[0, 71000], [11, 26000], [20, 11500], [23, 9000], [30, 9000], [40, 4300], [60, 800]], temoin: [[0, 71000], [10, 58000], [20, 54000], [30, 52700], [40, 51000], [60, 47000]] },
 };
 /** lecture d'une courbe à une date, par interpolation */
 export function lire(k, qui, t) {
@@ -61,7 +61,7 @@ export const CHAINES = {
   aeration: ["des aérateurs envoient de l’air", "le lixiviat s’enrichit en dioxygène", "les microbes aérobies deviennent plus actifs", "la matière organique est oxydée", "la DBO₅ diminue"],
 };
 export const VALEURS = [
-  ["le compostage", "un engrais pour l’agriculture"],
+  ["le compostage", "un fertilisant pour l’agriculture"],
   ["la production du biogaz", "du méthane pour l’énergie"],
   ["l’incinération", "de la chaleur, donc de l’énergie"],
   ["le recyclage", "une matière première pour refaire des objets"],

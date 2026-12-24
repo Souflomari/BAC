@@ -12,7 +12,7 @@ const C = { ink: "var(--color-text-primary)", a: "var(--color-signal)", dim: "va
 const cap = (...n) => n.map((k) => `svt-pc 3.1.${k}`);
 const X = {
   o2: "avec et sans dioxygène échangés", tech: "technique qui ne va pas avec le but ou le déchet", enfouir: "enfouir pris pour valoriser", dur: "part et durée confondues", vie: "sans air, plus rien ne vit",
-  feu: "brûler fait tout disparaître", sol: "le sol nettoie tout", lu: "valeurs lues sans la phrase qui va avec", sens: "sens sans valeur, ou changement de sens oublié", crit: "critères ou lieux échangés",
+  feu: "brûler fait tout disparaître", sol: "le sol nettoie tout", lu: "valeurs lues sans la phrase qui va avec", sens: "sens sans valeur, ou changement de sens oublié", crit: "critères ou lieux échangés", dbo: "la DBO₅ prise pour une réserve",
   inte: "économique et écologique échangés", maillon: "maillon oublié ou mal placé", def: "définition incomplète ou voisine", pb: "hypothèse prise pour un problème", mes: "mesure qui protège autre chose", calc: "écart mal calculé",
 };
 /** Un QCM : [texte, juste ?, explication, erreur], mélangé. */
@@ -184,7 +184,7 @@ const ex5 = {
 
 /* =============================== 6 : forme bac, un lixiviat aéré =============================== */
 const ex6 = {
-  id: "exercice-type", titre: "Un lixiviat dans deux bacs", niveau: 3, capacites: cap(4, 5, 6, 7), erreurs: [X.crit, X.lu, X.maillon, X.o2],
+  id: "exercice-type", titre: "Un lixiviat dans deux bacs", niveau: 3, capacites: cap(4, 5, 6, 7), erreurs: [X.crit, X.lu, X.maillon, X.o2, X.dbo],
   gen(h) {
     const D0 = h.pick([20000, 30000, 40000]), max = 50000, k1 = h.pick([0.06, 0.07, 0.08]), k2 = h.pick([0.012, 0.015, 0.018]), t = h.pick([10, 20]), v = (k) => Math.round((D0 * Math.exp(-k * t)) / 100) * 100;
     const a = v(k1), b = v(k2), tol = (x) => ({ abs: Math.max(1500, 0.13 * x) }); // au moins 1 500 mg/L : ce qu’on lit au téléphone
@@ -203,7 +203,11 @@ const ex6 = {
           ["air → microbes anaérobies plus actifs → méthane produit → DBO₅ plus basse", 0, "Les microbes anaérobies travaillent sans dioxygène. Ici, on envoie de l’air.", X.o2],
           ["air → matière organique apportée → microbes nourris → DBO₅ plus basse", 0, "L’air apporte du dioxygène, pas de matière organique.", X.maillon],
         ], "Pars de ce qu’on ajoute dans le bac 1."),
-        { type: "nombre", q: `Lis maintenant la DBO₅ du bac 2 au jour ${t}.`, reponse: b, tol: tol(b), unite: "mg/L", indice: `Monte depuis ${t} jours jusqu’aux tirets, puis va à gauche.`, pieges: [{ v: a, fb: "Tu as lu le trait plein : c’est le bac 1.", erreur: X.crit }] },
+        qcm(h, "Au jour 0, la DBO₅ est très élevée. Que contient ce lixiviat ?", [
+          ["Beaucoup de matière à oxyder", 1],
+          ["Beaucoup de dioxygène dissous", 0, "La DBO₅ mesure le dioxygène demandé, pas celui qui est là.", X.dbo],
+          ["Beaucoup de gaz comme le CO₂", 0, "La DBO₅ ne mesure pas un gaz présent : elle mesure une demande en dioxygène.", X.dbo],
+        ], "Le D de DBO₅ veut dire « demande ». Qui demande, et pour quoi faire ?"),
       ],
       correction: [{ t: `Au jour ${t} : environ ${fr(a)}${NB}mg/L dans le bac 1, et environ ${fr(b)}${NB}mg/L dans le bac 2.` }, { t: "Comparer : la DBO₅ baisse plus vite dans le lixiviat aéré que dans le témoin." }, { t: `Expliquer : ${CHAINES.aeration.join(" → ")}.` }],
     };
@@ -222,11 +226,11 @@ const ITEMS = [
 ];
 const VFX = [
   ["2024, rattrapage", "Les ordures ménagères au Maroc se caractérisent par une humidité élevée et une grande teneur en matière organique.", true, "C’est ce que montre le document de 2018 : 60\u00a0% d’humidité et 80\u00a0% de matière organique.", X.crit],
-  ["2024, rattrapage", "L’incinération est une technique qui permet la diminution du volume des ordures ménagères avec la production d’énergie électrique.", true, "La chaleur du four sert à produire de l’électricité, et il ne reste que des cendres.", X.feu],
+  ["2024, rattrapage", "L’incinération est une technique qui permet la diminution du volume des ordures ménagères avec la production d’énergie électrique.", true, "La chaleur du four sert à produire de l’électricité, et ce qui reste prend bien moins de place.", X.feu],
   ["2019, rattrapage", "Le biogaz résulte de l’oxydation des déchets organiques en anaérobie sous l’action des microorganismes.", true, "Le corrigé répond « vrai ». L’indice qui compte est « en anaérobie » : sans dioxygène.", X.o2],
   ["2025, rattrapage", "Le compostage permet la diminution du volume des déchets organiques et la production des fertilisants du sol.", true, "Une part de la matière part en CO₂ et en vapeur d’eau. Le reste est le compost.", X.tech],
   [null, "Le compost se forme dans une cuve fermée, quand le dioxygène manque.", false, "Sans dioxygène, c’est du biogaz. Le compost demande de l’air.", X.o2],
-  [null, "L’enfouissement valorise les déchets organiques en produisant un engrais.", false, "Enfouir isole le déchet. C’est le compostage qui donne un engrais.", X.enfouir],
+  [null, "L’enfouissement valorise les déchets organiques en produisant un fertilisant.", false, "Enfouir isole le déchet. C’est le compostage qui donne un fertilisant.", X.enfouir],
   [null, "Après l’incinération, il ne reste ni cendres ni fumées à traiter.", false, "Il reste des cendres, et des fumées à filtrer.", X.feu],
   [null, "Un sol perméable empêche le lixiviat d’atteindre la nappe.", false, "Perméable veut dire : qui laisse passer l’eau.", X.sol],
 ];

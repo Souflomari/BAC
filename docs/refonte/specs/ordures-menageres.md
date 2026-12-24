@@ -457,4 +457,6 @@ items cités de 2016 R, 2019 R, 2020 N, 2021 R, 2023 N, 2024 N, 2024 R et 2025 R
 - `produits` : les étiquettes des restes sont « une sorte de terreau » et « un reste pâteux », pour tenir dans leur case au téléphone.
 - `bac-comparer` : la date est donnée (20ᵉ jour), puisque la figure la repère déjà.
 - Une phrase ou une chaîne se construit bloc par bloc : un mauvais bloc se grise et reçoit un retour ; les blocs disparaissent quand tout est posé.
+- Après la relecture : la DCO aérée passe par (11 j ; 26 000) et son palier est à 9 000 mg/L, remesuré sur l’image ; `interet` dit « fertilisant », pas « engrais ».
+- `pluie` dit que les épluchures enfouies « mettent des années » : EPA, 2023, *Quantifying Methane Emissions from Landfilled Food Waste* (la moitié du carbone dégradée en 3,6 ans) ; ATSDR, *Landfill Gas Primer*, ch. 2 (gaz pendant 20 ans et plus). Lus par extraits de recherche.
 - La fiche `loi-77-15` n'est pas écrite (la leçon n'en parle pas), ni les fiches `compostage` et `digestat` à part : `compost` et `methanisation` les remplacent.

@@ -64,16 +64,16 @@ const PH = {
     ko: { "moins de déchets dans la nature": "C’est un intérêt <i>écologique</i>. La question dit <i>économique</i> : qui y gagne de l’argent ou une ressource ?" },
     faux: (t, n) => ["Le compost ressemble à un terreau. À qui sert-il ?", "Quel gaz du biogaz brûle ?", "Que donne un feu ?", "Que fait-on d’une vieille canette ?"][n],
     fin: () => corrige("Compostage : l’obtention d’un complexe semblable à l’humus utilisable en agriculture.", "Production du biogaz : obtention d’une quantité importante du méthane utilisé dans la production d’énergie.", "Incinération : production d’énergie.", "Recyclage : utilisation des déchets (le papier, le plastique et le verre) comme matière première pour fabriquer d’autres matériaux.") },
-  lixiviat: { q: "Que vient", lien: " → ", but: ["en premier", "en deuxième", "en troisième", "en quatrième", "en dernier"], sc: "schema", param: "lx",
+  lixiviat: { q: "Qu’est-ce qui vient", lien: " → ", but: ["en premier", "en deuxième", "en troisième", "en quatrième", "en dernier"], sc: "schema", param: "lx",
     L: CHAINES.puits,
     ko: { "le sol nettoie tout le lixiviat": "Un sol en retient une part, pas tout. S’il nettoyait tout, un puits voisin d’une décharge ne serait jamais pollué." },
     faux: (t, n) => (n === 0 ? "Pars du jus, sous la décharge. Que fait-il en premier ?" : `Qu’arrive-t-il juste après « ${CHAINES.puits[n - 1]} » ?`),
     fin: () => `<p>Environnement, santé, économie : le programme demande les trois.</p><p>En 2016, « L’infiltration du lixiviat dans le sol provoque : » attendait « la pollution des nappes phréatiques ».</p>` },
   "bac-comparer": { q: "Que choisis-tu", lien: " ", but: ["ce qui se passe dans le lixiviat aéré", "l’autre lixiviat", "deux valeurs à la même date"],
     L: ["La DBO₅ baisse plus vite dans le lixiviat aéré", "que dans le témoin :", `au 20ᵉ jour, environ ${fr(DBO20.aere)} contre ${fr(DBO20.temoin)} mg/L`],
-    ko: { "La DBO₅ baisse beaucoup dans le lixiviat aéré": "Où est le témoin ? Comparer, c’est les deux dans la même phrase.", "et reste stable dans le témoin": "Regarde les tirets : ils descendent aussi, plus lentement." },
+    ko: { "La DBO₅ baisse beaucoup dans le lixiviat aéré": "Où est le témoin ? Comparer, c’est les deux dans la même phrase.", "et reste stable dans le témoin": "Regarde les tirets : ils descendent aussi, moins vite au début." },
     fin: (sc) => { sc.p.k = "dco"; sc.p.mk = 0; sc.p.su = "Et la DCO : document 4, figure b"; sc.render(); return corrige("DBO5 : diminution rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins … 0.5 pt", "DCO : diminution rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins où le DCO diminue légèrement après le 10ème jour … 0.5 pt"); } },
-  "bac-chaine": { q: "Que vient", lien: " → ", but: ["en premier", "en deuxième", "en troisième", "en quatrième", "en dernier"], sc: "schema", param: "lx",
+  "bac-chaine": { q: "Qu’est-ce qui vient", lien: " → ", but: ["en premier", "en deuxième", "en troisième", "en quatrième", "en dernier"], sc: "schema", param: "lx",
     L: CHAINES.aeration,
     ko: { "la matière organique donne du méthane": "Avec ou sans dioxygène, ici ?" },
     faux: (t, n) => (n === 0 ? "Pars de ce qui diffère entre les deux bacs du dessin." : `Qu’arrive-t-il juste après « ${CHAINES.aeration[n - 1]} » ?`),
@@ -130,7 +130,7 @@ const STEPS = [
     [`Ils baissent de moitié, de ${pc(part("me", 2004))} en 2004 à ${pc(part("me", 2013))} en 2013`, false, "C’est vrai pour la fin. Il manque la montée depuis 1960.", "Que se passe-t-il avant 2004 ?"]]) } },
 { cle: "risque", beat: 1, scene: "table", tag: TAG18, set: { ...T0, T: "entier" }, sujet: "le risque d’une composante",
   text: ["La question demande aussi de montrer le risque pour l’environnement.", { t: "Quelles composantes restent un danger pendant des siècles ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { h: 1, h2: 2, hc: 5 }, d: 1 }], apres: { html: corrige("Les ordures ménagères constituent une menace pour l’environnement au Maroc vu <b>la variété</b> de sa composition et son enrichissement par <b>le plastique et les métaux</b> qui demandent <b>une longue durée</b> pour leur décomposition dans la nature") + "<p>Trois idées, pour 0,5 point.</p>" }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { h: 1, h2: 2, hc: 5 }, d: 1 }], apres: { html: corrige("Les ordures ménagères constituent une menace pour l’environnement au Maroc vu la variété de sa composition et son enrichissement par le plastique et les métaux qui demandent une longue durée pour leur décomposition dans la nature") + "<p>Trois idées, pour 0,5 point.</p>" }, ...VF([
     ["Le plastique et les métaux", true, "Oui : 450 ans, et 200 à 500 ans. Ce qu’on jette s’ajoute à ce qui est déjà là."],
     ["Les matières organiques", false, "C’est la plus grande part, mais elles se décomposent en 3 à 6 mois.", "Quelle colonne parle de durée ?"],
     ["Le papier et le carton", false, "3 à 12 mois : c’est court. Leur part baisse aussi.", "Cherche les durées en années, pas en mois."]]) } },
@@ -197,7 +197,7 @@ const STEPS = [
     ["De la chaleur, de l’eau et du méthane", false, "Le méthane vient de microbes sans dioxygène. Un four brûle avec de l’air, et sans microbes.", "Qui fabrique le méthane ?"]]) } },
 { cle: "pluie", beat: 3, scene: "schema", set: { ...K0, jeu: "decharge", terre: 1, ti: "Une décharge recouverte, vue en coupe", su: "" },
   text: ["Ce qui reste part à la décharge.", "On la recouvre de terre, et l’herbe pousse.", { t: "Dix ans après, que sort-il encore de ces ordures ?", fort: true }],
-  pari: { reveal: [{ p: { pluie: 1 }, d: 900 }, { p: { jus: 1 }, d: 1100 }, { p: { gaz: 1 }, d: 900 }], apres: { html: "Ce jus s’appelle le [[lixiviat]] : de l’eau chargée de matière organique, de microbes et de métaux." }, ...BET([
+  pari: { reveal: [{ p: { pluie: 1 }, d: 900 }, { p: { jus: 1 }, d: 1100 }, { p: { gaz: 1 }, d: 900 }], apres: { html: "Ce jus s’appelle le [[lixiviat]] : de l’eau chargée de matière organique, de microbes et de métaux.<p>Le tableau disait 3 à 6 mois, dans la nature. Enfouies et sans air, les épluchures mettent des années.</p>" }, ...BET([
     ["Rien : la terre les a enfermées", "La terre laisse passer la pluie. Et dessous, les microbes travaillent sans air."],
     ["Un jus sale, mais pas de gaz", "Le jus, oui. Mais des épluchures tassées, sans air : pense au marais."],
     ["Un jus sale, et un gaz qui brûle", "La pluie traverse, et emporte ce qu’elle dissout. Les microbes sans air font du méthane.", 1]]) } },
@@ -211,8 +211,8 @@ const STEPS = [
   text: ["Le lixiviat est sous la décharge, sur un sol [[permeable|perméable]].", { t: "Construis la suite, avec cinq maillons sur six.", fort: true }] },
 { cle: "casier", beat: 3, scene: "feuille", tag: "Sciences Physiques, 2025 rattrapage", set: { page: "casier", n: 0 }, sujet: "le but de l’enfouissement",
   html: () => cite("La technique d’enfouissement des déchets vise :", "a. la valorisation des déchets plastiques.", "b. la valorisation des déchets en produisant du compost.", "c. le dépôt des déchets dans des casiers pour éviter la pollution de l’environnement.", "d. la valorisation des déchets métalliques."),
-  text: ["Une décharge peut être préparée pour moins polluer. C’est l’[[enfouissement]].", { t: "Quelle proposition du sujet choisis-tu ?", fort: true }],
-  pari: { label: "Réponds", fixe: true, reveal: [{ p: { n: 1 }, d: 700 }], ...VF([
+  text: ["Une décharge peut être préparée pour moins polluer. C’est l’enfouissement.", { t: "Quelle proposition du sujet choisis-tu ?", fort: true }],
+  pari: { label: "Réponds", fixe: true, reveal: [{ p: { n: 1 }, d: 700 }], apres: { html: "Le mot à retenir : [[enfouissement]]." }, ...VF([
     ["La proposition a", false, "[[valoriser|Valoriser]], c’est tirer quelque chose du déchet. Un plastique enfoui reste là, sans servir.", "Récupère-t-on quelque chose d’utile quand on enfouit ?"],
     ["La proposition b", false, "Un compost se fait à l’air, et on le récupère. Un déchet enfoui ne l’est pas.", "Récupère-t-on quelque chose d’utile quand on enfouit ?"],
     ["La proposition c", true, "Oui : enfouir, c’est isoler le déchet du sol et de l’eau. On n’en tire rien."],
@@ -242,10 +242,10 @@ const STEPS = [
     ["Les ordures ménagères constituent une menace pour l’environnement au Maroc vu la variété de sa composition et son enrichissement par le plastique et les métaux qui demandent une longue durée pour leur décomposition dans la nature", "montrer · 0,5", { h: 1, h2: 2, hc: 5 }],
   ].map(([h, r, p]) => ({ tex: "", alt: h, h, r, p, d: 1 })) },
 { cle: "bac-valoriser", beat: 4, scene: "barres", set: { jeu: "pays", v: 0, ti: "Trois pays, deux taux", su: "Document 2, valeurs du corrigé" }, sujet: "proposer deux techniques",
-  html: () => volet("Relire la question 2 et le corrigé", cite(Q18[2]) + corrige("La matière organique : augmentation de son pourcentage dans les ordures ménagères au Maroc (80%) par rapport à la France (30%) et USA (18%) … 0.25 pt", "L’humidité : augmentation de son taux dans les ordures ménagères au Maroc (60%) par rapport à la France (35%) et USA (33%) … 0.25 pt", "Les ordures ménagères au Maroc sont caractérisés par leur richesse en matière organique et par leur taux élevé d’humidité … 0.5 pt")) + question(Q18[3]),
+  html: () => volet("Relire la question 2 et le corrigé", cite(Q18[2]) + corrige("La matière organique : augmentation de son pourcentage dans les ordures ménagères au Maroc (80%) par rapport à la France (30%) et USA (18%) … 0.25 pt", "L’humidité : : augmentation de son taux dans les ordures ménagères au Maroc (60%) par rapport à la France (35%) et USA (33%) … 0.25 pt", "Les ordures ménagères au Maroc sont caractérisés par leur richesse en matière organique et par leur taux élevé d’humidité … 0.5 pt")) + question(Q18[3]),
   text: ["La question 2, tu l’as déjà faite. La question 3 part de là.", { t: "Quelles techniques proposes-tu ?", fort: true }],
   pari: { label: "Réponds", apres: { html: corrige("Vu que les ordures ménagères du Maroc sont riche en matière organique on peut utiliser comme technique de traitement : le compostage et la bio- méthanisation … 0.5pt") }, ...VF([
-    ["Le compostage et la méthanisation", true, "Oui : toutes les deux se nourrissent de matière organique, et l’eau ne les gêne pas."],
+    ["Le compostage et la méthanisation", true, "Oui : dans les deux, des microbes se nourrissent de matière organique, et ils ont besoin d’humidité. Le compost, on le retourne pour lui garder de l’air."],
     ["Le recyclage et l’enfouissement", false, "Recycler sert au métal ou au papier. Enfouir ne valorise rien.", "Que contiennent surtout ces ordures ?"],
     ["L’incinération et l’enfouissement", false, "Des ordures humides brûlent mal. Et enfouir ne valorise rien.", "Qui se nourrit de matière organique ?"]]) } },
 { cle: "dbo", beat: 4, scene: "feuille", tag: TAG18, set: { page: "dbo", n: 0 }, sujet: "lire la DBO₅",
@@ -341,7 +341,7 @@ const CTL = {
         root.querySelectorAll("[data-bloc]").forEach((b) => { const t = b.dataset.bloc, i = P.L.findIndex((x) => ty(x) === t || x === t), pose = i >= 0 && i < n; b.disabled = fini || pose || Z.ko.has(t); b.classList.toggle("de-place", pose); });
         root.querySelector(".de-chips").hidden = fini; // tout est posé : la phrase et le corrigé prennent la place
         const ph = $("#deph"); if (ph) ph.innerHTML = ty(n ? P.L.slice(0, n).join(P.lien) + (fini ? "." : ` ${P.lien.trim() || ""} …`) : "…");
-        $("#demsg").innerHTML = ty((msg ? msg + "<br>" : "") + (fini ? "<b>C’est complet.</b>" : `<b>${P.q}${/^Que (rapporte|vient)/.test(P.q) ? ` ${P.but[n]} ?` : ` pour ${P.but[n]} ?`}</b>`));
+        $("#demsg").innerHTML = ty((msg ? msg + "<br>" : "") + (fini ? "<b>C’est complet.</b>" : `<b>${P.q}${/^(Que rapporte|Qu’est-ce)/.test(P.q) ? ` ${P.but[n]} ?` : ` pour ${P.but[n]} ?`}</b>`));
         $("#defin").innerHTML = fini ? motsHTML(ty(P.fin(sc))) : ""; };
       root.querySelectorAll("[data-bloc]").forEach((b) => b.addEventListener("click", () => {
         const n = Z.n; if (n >= P.L.length) return; const t = b.dataset.bloc, i = P.L.findIndex((x) => ty(x) === t || x === t);

@@ -56,7 +56,7 @@ export const DECHETS: CatalogueLecon = {
     mesures: { capacites: MES, juste: 0, options: [{ t: "Un fond étanche sous la décharge", e: "aucune" }, { t: "Une couche de terre sur la décha", e: "dec.sol-nettoie" }, { t: "Des puits fermés, et de l’eau li", e: "dec.mesure-a-cote" }] },
     "bac-verbes": { capacites: DON, juste: 0, options: [{ t: "Repérer les verbes qui disent qu", e: "aucune" }, { t: "Recopier le tableau, sans oublie", e: "dec.valeurs-sans-phrase" }, { t: "Chercher dans le cours ce qu’est", e: "aucune" }] },
     "bac-valoriser": { capacites: VAL, juste: 0, options: [{ t: "Le compostage et la méthanisatio", e: "aucune" }, { t: "Le recyclage et l’enfouissement", e: "dec.techniques-se-valent" }, { t: "L’incinération et l’enfouissemen", e: "dec.techniques-se-valent" }] },
-    dbo: { capacites: DON, juste: 0, options: [{ t: "Il y a beaucoup de matière à oxy", e: "aucune" }, { t: "Il y a beaucoup de dioxygène dis", e: "aucune" }, { t: "Il y a beaucoup de microbes mort", e: "aucune" }] },
+    dbo: { capacites: DON, juste: 0, options: [{ t: "Il y a beaucoup de matière à oxy", e: "aucune" }, { t: "Il y a beaucoup de dioxygène dis", e: "dec.dbo-reserve" }, { t: "Il y a beaucoup de microbes mort", e: "dec.dbo-reserve" }] },
     "seul-comparer": { capacites: DON, juste: 0, options: [{ t: "Les cinq métaux sont plus concen", e: "aucune" }, { t: "Le cuivre est le plus concentré", e: "dec.valeurs-sans-phrase" }, { t: "Les cinq métaux sont présents da", e: "dec.valeurs-sans-phrase" }] },
     "seul-expliquer": { capacites: EXP, juste: 0, options: [{ t: "tannage → déchets chargés en mét", e: "aucune" }, { t: "tannage → métaux versés dans l’o", e: "dec.maillon" }, { t: "tannage → cuir chargé en métaux", e: "dec.maillon" }] },
     definir: { capacites: MOY, juste: 0, options: [{ t: "Un liquide issu de l’eau qui tra", e: "aucune" }, { t: "Un liquide très sale et toxique,", e: "dec.definition-incomplete" }, { t: "Un gaz issu de la fermentation d", e: "dec.definition-incomplete" }] },
@@ -109,6 +109,7 @@ export const DECHETS: CatalogueLecon = {
         "valeurs lues sans la phrase qui va avec": "dec.valeurs-sans-phrase",
         "maillon oublié ou mal placé": "dec.maillon",
         "avec et sans dioxygène échangés": "dec.avec-sans-o2",
+        "la DBO₅ prise pour une réserve": "dec.dbo-reserve",
       },
     },
     "partie-un": {
