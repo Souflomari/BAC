@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-46 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+47 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -16,8 +16,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
   la branche continuent à mettre cet aperçu à jour. La fusion vers `main` reste sa décision.
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
-  - maths, 15 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
-    integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM) ;
+  - maths, 16 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
+    integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
+    denombrement (toutes filières, première des quatre leçons de probabilités) ;
   - physique-chimie, 18 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, cinetique, transformations-non-totales, acides-bases, dosage,
     evolution-spontanee ;

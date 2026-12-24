@@ -428,3 +428,10 @@ Tous les nombres recalculés par énumération (`denombrement-outils.js` compare
 - **Calcul** : `bac-c` annonçait quatre calculs sans les montrer ; compter « exactement deux » est un chemin juste mais long : la question demande maintenant le plus court.
 - **Énoncé incomplet** : `inter` réfutait 35 par « 14 et 21 », jamais donnés avant ; ils entrent dans le texte, et leur calcul dans la suite.
 - **Sources** : « soie » retiré de l'écran ; plus aucun [À VÉRIFIER] affiché.
+
+**Écarts pris en écrivant, après la relecture de la leçon** (elle fait foi sur ces points) :
+- `double` : les options disent maintenant combien de fois les trios de rouges sont comptés, au lieu de « juste » ou « fausse ».
+- `fin` : « ou » se résume par « on ajoute, moins les communs », et « on divise par le nombre d'ordres » porte sa condition, sans remise.
+- `inter` et `reunion` nomment l'intersection et la réunion, les mots du cadre ; la leçon dit ce que note $A\cup B$.
+- Bilan de fin : une ligne « les couleurs prises pour des cas égaux » ; un piège n'est plus rangé sous un autre nom que le sien.
+- Exercices : un tirage est rejeté quand une erreur visée donnerait la bonne réponse ; la tolérance est celle de la consigne (0,001).
