@@ -221,11 +221,12 @@ Tolérance 2 % sur un calcul, 12 % sur une lecture. Rejet : un leurre à moins d
 | 3 | `oe-lire-x` | R, 2 | courbe x(t) sur quadrillage : X_m, T₀, φ parmi 0, π, ±π/2, ±π/3, puis x(t) | 1.4.4.6, 9 ; 1.4.3.6, 9 | PHASE, +10, +11, +12 |
 | 4 | `oe-ed` | P, 2 | démonstration à trous, sens de l'axe tiré : bilan, projection, équation, T₀ | 1.4.4.7, 10 ; 1.4.3.7, 10 | EQD, +6, +8 |
 | 5 | `oe-lire-va` | P, 3 | v(t) ou ẍ(t) donnée : T₀, X_m, φ, puis K ; force de rappel à un instant (forme SVT 2019 N, 2024 N) | 1.4.4.5, 6, 8, 11 ; 1.4.3.5, 6, 8, 11 | +13, +14, +15 |
-| 6 | `oe-mesures` | E, 2 | un relevé, dispersion comprise : chronométrages pour plusieurs masses, d'où K (TP 5) ; ou enregistrement amorti, d'où le régime, la pseudo-période et le type d'amortissement | 1.4.4.3, 4, 11, 12 ; 1.4.3.3, 4, 11, 12 | AMO-1, AMO-2, AMO-4 |
-| 7 | `oe-resonance` | R, 2 | situation décrite : qui est l'excitateur ? à quelle période la résonance ? quelle courbe pour le fort amortissement ? | 1.4.4.29, 30 ; 1.4.3.13, 14 | RES-1, RES-2, RES-3 |
+| 6 | `oe-mesures` | E, 2 | chronométrages pour plusieurs masses, dispersion comprise : T₀, K, puis une prévision (TP 5) | 1.4.4.11 ; 1.4.3.11 | +1, +9 |
+| 7 | `oe-amorti` | E, 2 | un enregistrement amorti : le régime, la pseudo-période, le type d'amortissement | 1.4.4.3, 4, 12 ; 1.4.3.3, 4, 12 | AMO-1, AMO-2, AMO-4 |
+| 8 | `oe-resonance` | R, 2 | situation décrite : qui est l'excitateur ? à quelle période la résonance ? quelle courbe pour le fort amortissement ? | 1.4.4.29, 30 ; 1.4.3.13, 14 | RES-1, RES-2, RES-3 |
 
 **Poids par gabarit** : forts pour `oe-periode`, `oe-lire-x` et `oe-lire-va` (les tâches les plus payées du relevé), faibles pour `oe-facteur` et `oe-resonance`.
-Gabarit 6 : tirer un vrai écart entre les deux types (la droite et la géométrique diffèrent de plus de 10 % à la troisième crête).
+Gabarit 7 : tirer un vrai écart entre les deux types (la droite et la géométrique diffèrent de plus de 10 % à la troisième crête).
 
 ## 8. Contrôles, histoire, incertitudes
 
@@ -263,3 +264,6 @@ Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat 
 - **`excitateur`** : deux courbes au lieu d'un moteur animé, qui serait une scène d'un type nouveau.
 - **Énigme** : Skylab, avec sa source ; la phrase « personne ne règle l'ampleur » est retirée, la source dit que l'astronaute libère lui-même le siège.
 - **`fin`** ajoutée, comme dans les autres leçons.
+- **Pendant l'écriture** : le gabarit 6 est coupé en deux (`oe-mesures`, `oe-amorti`) : ses deux formes exerçaient deux capacités, et l'écran n'en annonce qu'une.
+  `lire-periode` propose 1,0, 0,5 et 2,0 s ; le troisième choix de `v-t` retourne le facteur ; les choix d'`excitateur` sont en mots, car l'énoncé donne les deux durées.
+  `trois-reglages` a un bouton « Ajoute 50 g », pour régler sans viser le curseur au doigt.
