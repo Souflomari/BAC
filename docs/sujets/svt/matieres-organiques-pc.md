@@ -10,6 +10,8 @@
 > l'eau et le vivant ; 2018 R et 2022 R (exercice du domaine) pour les ordures ; et les items de première partie du §5 qui touchent ces deux
 > leçons. Les autres extraits (2017 R, 2020 R, 2022 N, 2026 N) n'ont été lus qu'une fois : à relire sur l'image avant de les copier dans une leçon. Les colonnes « Thème », « Ce qui est demandé » et « Tâches » sont de nous.
 > Déjà vérifiées par un second lecteur, dans leur propre fichier : 2021 R, 2023 R, 2024 N et 2024 R (`epreuve-*-filiere-pc.md`).
+> **Air, climat et nucléaire : second lecteur passé le 24 décembre**, sujets et corrigés ouverts, sur 2017 R, 2020 R (exercice 4), 2022 N et 2026 N,
+> et sur les items de première partie qui les touchent (2016 R, 2019 R, 2020 N, 2021 R, 2023 N, 2024 R, 2025 R).
 >
 > **Sources.** 2016 à 2025 : `https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-<année>-<normale|rattrapage>-<sujet|corrige>.pdf`.
 > 2026 : `https://tawjih.pro/api/documents/file/bac-2026-sciences-physiques-option-francais-svt-<normale|rattrapage>-sujet-tawjih-pro.pdf`
@@ -325,6 +327,14 @@ Corrigé 3 : « Culture du riz dans les sols submergés → milieu anaérobie �
 libération du méthane (CH4) » (0,5). Corrigé 2, dernière ligne : « Augmentation des superficies des rizières → augmentation des émissions de méthane → accentuation du
 réchauffement climatique » (0,25). Corrigé 5 : « drainage puis irrigation du sol des rizières » ; « introduction des bactéries méthanotrophes dans les rizières ».
 
+1. « En exploitant la figure (a) du document 1, décrivez la variation de la quantité du méthane dans l'atmosphère. (0.5 pt) »
+
+Corrigé 1 (0,25 × 2) : « Entre 1600 et 1800, la quantité du CH4 reste stable à 650 UA » ; « Entre 1800 et 2000, la quantité du CH4 a subi une augmentation progressive.
+Elle passe de 650 UA à 1600 UA ». Corrigé 4 : 120 000 t en 1950, 1 200 000 t en 1986 (0,25 chacun), puis (1) « Après 1950, il y a eu une augmentation de la superficie
+des rizières et de la production du riz → dégagement important de méthane par fermentation → la production de méthane par les rizières est passée de 120 000 tonnes par an
+en 1950 à 1 200 000 tonnes par an en 1986 (10 fois plus) → contribution à l'augmentation des émissions de méthane à l'échelle mondiale ».
+Document 3, nos lectures : 3a, environ 680 et 130 μmol/m² (corrigé : 700 et 100) ; 3b, avec méthanotrophes 200 puis environ 280, sans 200 puis environ 1480 (corrigé : 200 stable, et 1600).
+
 ### 2026 N, exercice 3 (NS 34F, p. 10 à 12 ; RA 34F, p. 2 et 3)
 
 Variation de la température dans l'Arctique (document 3, l'axe porte la variation) : de 1,5 à 0 °C entre 1940 et 1980, puis de 0 à 3 °C entre 1980 et 2020. Documents 1 et 2 : température selon la profondeur, en hiver et en été ; surface dégelée à Yamal en 2004 et 2016. Prévision 2020 à 2100 : pergélisol 10 à 1,5 million de km² ; CO₂ 0,8 à 7 Gt/an ; CH₄ 0,01 à 0,03 Gt/an.
@@ -343,7 +353,8 @@ anaérobies → consommation du méthane par les bactéries méthanotrophes pour
 ### 2017 R, exercice 4 (RS 34F, p. 5 et 6 ; RR 34F)
 
 Électricité mondiale en 2006 : charbon 41 %, gaz 21 %, pétrole 6 %, hydraulique 16 %, nucléaire 13 %, autres renouvelables 3 %. Document 3 (a), rejets : iode 4260 et 408 PBq, césium 168 et 85 PBq
-(Tchernobyl, Fukushima). Document 3 (b), estimation des décès après Tchernobyl : goitre 137000 cas, 13700 décès ; sang 12000 et 8040 ; autres 123000 et 71340.
+(Tchernobyl, Fukushima). Figure b du document 1, « Emission de CO₂ en g/kWh », nos lectures : charbon 1055, pétrole 960, gaz 820, solaire 150, éolien 75, hydroélectrique 50, nucléaire 35.
+Document 2 (Maroc) : fossile 77 % en 2009, 62 % en 2015, 58 % attendus en 2020. Document 3 (b), estimation des décès après Tchernobyl : goitre 137000 cas, 13700 décès ; sang 12000 et 8040 ; autres 123000 et 71340.
 
 3. « En exploitant les données du document 3, déterminez les effets de l'utilisation de l'énergie nucléaire dans la production de l'électricité. (1pt) »
 4. « A partir des données précédentes, donnez votre opinion à propos des choix énergétiques du Maroc par rapport au modèle d'énergie nucléaire adopté par d'autres pays. (1pt) »
@@ -353,8 +364,8 @@ Corrigé 3 : « L'utilisation d'énergie nucléaire compte un risque de la libé
 
 ### 2020 R, exercice 4 au choix, question 3 (RS 34F, p. 6 et 7 ; RR 34F, p. 4)
 
-« En vous basant sur le document 4 et 5, exprimez votre opinion sur l'efficacité de la décision prise par les pays producteurs de CFC. Justifiez votre réponse. (1.5 pts) » Émissions de CFC :
-450 tonnes en 1995, 120 en 2004. Durée de vie et capacité de destruction : CFC 100 ans et 1 ; HFC 28 ans et 0 ; HCFC 1,6 an et 0,01.
+« En vous basant sur le document 4 et 5, exprimez votre opinion sur l'efficacité de la décision prise par les pays producteurs de CFC. Justifiez votre réponse. (1.5 pts) » Document 4, « Émissions (tonnes éq. CFC) »
+**dans la région de Wallonie** : 450 en 1995, 120 en 2004 (corrigé ; nos lectures, 453 et 125). Durée de vie et capacité de destruction : CFC 100 ans et 1 ; HFC 28 ans et 0 ; HCFC 1,6 an et 0,01.
 
 ### Items de la première partie, les plus instructifs
 
@@ -383,5 +394,8 @@ Corrigé 3 : « L'utilisation d'énergie nucléaire compte un risque de la libé
 | 2018 R | 70 % de matière organique au document 1 (2013), 80 % au document 2 : deux sources, à ne pas mélanger |
 | 2020 N, II-3 | les gaz à effet de serre y absorbent le « rayonnement solaire » ; c'est l'infrarouge émis par la Terre (2026 N : « gaz à effet de serre qui absorbent les rayonnements infrarouges ») |
 | 2019 R, II-4 | déchets « type B » : « faible activité […] et de longue durée » ; la classification française dit « moyenne activité à vie longue » |
-| 2022 N | 2 000 000 ha de rizières « à l'échelle mondiale » : donnée du sujet, à ne pas reprendre comme un fait [À VÉRIFIER] |
+| 2022 N | 2 000 000 ha de rizières « à l'échelle mondiale » : donnée du sujet, à ne pas reprendre comme un fait |
 | 2017 R | iode 4260 PBq : bien plus que les 1760 PBq d'iode 131 retenus par l'UNSCEAR (2000). Donnée du sujet, qui ne dit pas quels isotopes |
+| 2017 R, document 2 | la colonne 2009 fait 110 % (fossile 77, hydraulique 29, éolien 4), et la barre du fossile monte à 70 |
+| 2022 N, document 1a | la courbe est presque plate jusque vers 1850 ; le corrigé place le départ de la hausse en 1800 |
+| 2022 N, document 3 | le corrigé arrondit fort ses lectures (voir l'extrait) |

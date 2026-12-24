@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-48 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+49 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -21,9 +21,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   - physique-chimie, 18 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, cinetique, transformations-non-totales, acides-bases, dosage,
     evolution-spontanee ;
-  - SVT, 14 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+  - SVT, 15 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A),
-    dechets et eaux (Sciences Physiques : les deux premières des trois leçons sur les matières organiques et inorganiques).
+    dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
@@ -47,7 +47,13 @@ dit quand une leçon est finie.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC),
-   `dechets` et `eaux` (SVT, filière PC) sont faites ; `climat` est en cours.
+   `dechets`, `eaux` et `climat` (SVT, filière PC) sont faites.
+   Ces trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
+   filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
+   [climat](refonte/specs/air-climat-nucleaire.md) ; [ce que le bac demande](sujets/svt/matieres-organiques-pc.md),
+   question par question. L'unité se place après la génétique, comme dans le cadre. Six questions du bac gardent
+   `sans-lecon/matieres-organiques` : les margines, le lieu de stockage du CO₂, le plastique (deux), les hydrocarbures en
+   mer, la radioactivité en médecine.
    **Probabilités et géométrie dans l'espace** (maths, encore à l'ancien format sur le site) : six plans prêts, partis de
    [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
    [`denombrement`](refonte/specs/denombrement.md) (en cours), [plans et sphères](refonte/specs/geometrie-plans-spheres.md) (faite), puis
@@ -55,11 +61,13 @@ dit quand une leçon est finie.
    [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md),
    [compléments SM](refonte/specs/probabilites-sm.md). Les leçons de 40 étapes ne sont pas coupées en deux (décidé le
    24 décembre : des leçons en ligne en ont jusqu'à 53). Leurs sujets viennent du sas : un second lecteur ouvre chaque
-   scan avant d'écrire. **Fin de la mécanique** (rotation, oscillateurs, énergie, atome) : plans en cours.
-   Ces trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
-   filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
-   [climat](refonte/specs/air-climat-nucleaire.md) ; [ce que le bac demande](sujets/svt/matieres-organiques-pc.md),
-   question par question. L'unité se place après la génétique, comme dans le cadre.
+   scan avant d'écrire. **Fin de la mécanique** : sept plans prêts, partis du
+   [relevé de 87 sujets](sujets/pc/fin-mecanique-releve.md). L'ordre d'écriture :
+   [`oscillateur-elastique`](refonte/specs/oscillateur-elastique.md) (en cours), [`energie-ressort`](refonte/specs/energie-ressort.md)
+   (ces deux-là valent aussi pour la SVT), [`rotation`](refonte/specs/rotation.md), [`pendules`](refonte/specs/pendules.md),
+   [`energie-pendules`](refonte/specs/energie-pendules.md), [`ressort-incline`](refonte/specs/ressort-incline.md),
+   [`atome`](refonte/specs/atome.md). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
+   scène existante n'est pas un type de scène nouveau. Ne pas se servir du pendule de SM 2024 R : ses données sont impossibles.
 3. **Le confort du site** (points de la [répétition générale](audits/2026-12-24-repetition-generale.md)) : repris le
    24 décembre. Restent un vrai téléphone et Safari, jamais essayés.
 

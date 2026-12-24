@@ -51,6 +51,7 @@ import { EXERCICES as biometrie } from "./biometrie.js";
 import { EXERCICES as cycles } from "./cycles.js";
 import { EXERCICES as eaux } from "./eaux.js";
 import { EXERCICES as plansSpheres } from "./plans-spheres.js";
+import { EXERCICES as climat } from "./climat.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 import { EXERCICES as particuleChargee } from "./particule-chargee.js";
 import { EXERCICES as dechets } from "./dechets.js";
@@ -101,6 +102,7 @@ export const CATALOGUE = {
   cycles,
   eaux,
   "plans-spheres": plansSpheres,
+  climat,
   "mouvement-plan": mouvementPlan,
   "particule-chargee": particuleChargee,
   dechets,

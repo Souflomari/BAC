@@ -96,6 +96,7 @@ const MOTS_LECON: Record<string, string> = {
   transmission: "Mendel génétique croisement",
   eaux: "pollution DBO5 DCO eutrophisation nitrates bioaccumulation pesticides",
   "plans-spheres": "géométrie espace produit scalaire orthogonal vecteur normal équation cartésienne plan distance sphère tangent cercle représentation paramétrique",
+  climat: "effet de serre CO2 méthane réchauffement pergélisol ozone CFC pluies acides nucléaire radioactivité déchets énergies renouvelables",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
   dechets: "ordures compostage compost méthanisation biogaz méthane incinération recyclage lixiviat décharge tri DBO5",

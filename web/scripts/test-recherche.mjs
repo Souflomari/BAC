@@ -17,7 +17,7 @@ test("l'index de la recherche suit les leçons (sinon : node --no-warnings scrip
 test("un mot du cours mène à l'étape qui l'explique", () => {
   const index = JSON.parse(readFileSync(FICHIER, "utf8"));
   const lecon = (mot) => index.filter((x) => [...x.m, ...x.p].some(([, t]) => t === mot)).map((x) => x.l);
-  assert.deepEqual(lecon("demi-vie"), ["radioactivite"]);
+  assert.deepEqual(lecon("demi-vie"), ["radioactivite", "climat"]);
   assert.ok(lecon("condensateur").includes("dipole-rc"));
   assert.ok(index.every((x) => [...x.m, ...x.p].every(([etape, t]) => etape && t && !/[<>_\\]/.test(t))));
 });

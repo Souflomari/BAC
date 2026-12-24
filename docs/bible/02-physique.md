@@ -189,7 +189,7 @@ dossier `content/pc/<slug>` existant, ou « absente ».
 | M6 | Rotation autour d'un axe fixe | ✓ | ✓ | — | idem | 2011 R, 2024 ; SM R 2026 (poulie) | haute | `rotation-axe-fixe` (scène 3D manège) |
 | M7 | Systèmes oscillants (élastique, pesant, torsion ; amortissement ; résonance) | ✓ | ✓ | ressort horizontal | idem | 2018, 2023, 2025 ; PC N, PC R, SM N, SM R, SVT N, SVT R 2026 (01 : 5-6/10) | moyenne à haute | `systemes-oscillants` |
 | M8 | Aspects énergétiques des oscillateurs | ✓ | ✓ | ressort | idem | dans M7 (2018, 2023, 2025 ; 2026) | moyenne | `aspects-energetiques` |
-| M9 | Atome et mécanique de Newton | ✓ | ✓ | — | idem | **aucun** exercice trouvé (21 couvertures lues) | faible | `atome-mecanique-newton` |
+| M9 | Atome et mécanique de Newton | ✓ | ✓ | — | idem | **aucun** en PC (36 sujets lus) ; **deux en SM** : 2013 R, 2017 N | faible | `atome-mecanique-newton` |
 
 **Ce que dit le tableau.** La physique de l'application couvre le cadre PC presque entier ; il
 lui manque **ce qui est propre à SM** (E4 et la moitié électrique de M4) et elle n'a **pas de
@@ -1666,9 +1666,9 @@ E_pp ↔ E_c, 1ère Bac).
 ### M9. Atome et mécanique de Newton   (`atome-mecanique-newton`)
 
 **Filières et poids.** `pc-pc 1.4.6.1` à `1.4.6.5` (5 tirets) ; SM identique ; **rien en SVT**.
-Sous-domaine mécanique. Fréquence : **aucun exercice** sur les 21 couvertures de sujets PC lues
-(2008-2025 N, 3 rattrapages) [`docs/sujets/pc/atome-mecanique-newton.md`] ; aucun en 2026. Le
-chapitre peut tomber en **question de cours** (QCM, vrai / faux) [PROPRE, hypothèse].
+Sous-domaine mécanique. Fréquence : **aucun exercice en PC** sur 36 sujets lus en entier (2008-2025) ;
+**deux en SM** sur 31 (2010-2025) : 2013 R (2,25 points) et 2017 N (1 point)
+[`docs/sujets/pc/fin-mecanique-releve.md`] ; aucun en 2026. Le chapitre peut tomber en **question de cours** (QCM, vrai / faux) [PROPRE, hypothèse].
 
 **Ce que le bac demande.** Les expressions de la force gravitationnelle et de la force
 électrostatique ; l'énergie de l'atome est **quantifiée** ; la mécanique de Newton **ne permet pas**
