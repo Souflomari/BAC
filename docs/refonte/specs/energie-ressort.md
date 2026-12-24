@@ -48,7 +48,7 @@ E_pe, E_c le gagne : E_m constante → 7. aux extrémités tout est en E_pe, en 
 atteindre la ligne E_m → 9. à mi-chemin, un quart en E_pe, trois quarts en E_c → 10. lire un diagramme en x², en x, en t → **pause, rappel** →
 11. dériver E_m redonne l'équation → 12. le frottement fait descendre la ligne → 13. le bac.
 
-**Valeurs de la leçon** : m = 250 g, K = 25 N·m⁻¹, X_m = 4,0 cm. E_m = 20 mJ, v_max = 0,40 m·s⁻¹, T₀ = 0,63 s. En X_m/2 : E_pe = 5 mJ, E_c = 15 mJ,
+**Valeurs de la leçon** : m = 250 g, K = 25 N·m⁻¹, X_m = 4,0 cm. E_m = 20 mJ, V_max = 0,40 m·s⁻¹, T₀ = 0,63 s. En X_m/2 : E_pe = 5 mJ, E_c = 15 mJ,
 v = 0,35 m·s⁻¹.
 
 ## 3. La figure-clé : la cuvette d'énergie
@@ -67,7 +67,7 @@ ses fonctions de courbe existantes ; le segment devient une lecture chiffrée.
 | 4 | `em-constante` | `reveal` : la ligne horizontale E_m, au niveau du lâcher |
 | 5 | `ec-lue` | le solide en −3 cm ; `reveal` : le segment qui est E_c |
 | 6 | `mi-chemin` | arrêt en X_m/2 ; `reveal` : les parts 5 et 15 mJ |
-| 7 | `frottement-pari` | le solide frotte ; `reveal` : la ligne descend, les bords se rapprochent |
+| 7 | `frottement-pari` | l'eau freine le solide ; `reveal` : la ligne descend, les bords se rapprochent |
 
 **Ses paris** : `aire-pari`, `mi-chemin-pari` (posé en 2, résolu en 13), `double-ecart`, `frottement-pari`.
 
@@ -95,9 +95,9 @@ ses fonctions de courbe existantes ; le segment devient une lecture chiffrée.
 | 9 | `epe-masse` Q | Même ressort, même écart, un solide deux fois plus lourd. « E_pe est… » | ✓ « la même » · ✗ « deux fois plus grande » (EPE-M) · ✗ « deux fois plus petite » (EPE-M). `apres` : ni la masse ni la vitesse n'entrent dans ½·K·x² ; ce n'est pas m·g·h |
 | | **4. Le solide et le ressort** | | |
 | 10 | `em-constante` D, Q | Sans frottement, seule F⃗ travaille. La ligne E_m n'est pas encore tracée. Ligne 1 : ΔE_c = W(F⃗). Ligne 2 : W(F⃗) = −ΔE_pe. « Donc… » | ✓ E_c + E_pe est constante · ✗ E_c et E_pe sont constantes (+7) · ✗ E_c = E_pe (EGAL). `apres` : E_m = E_c + E_pe (E_pp reste nulle : le plan est horizontal et sert de référence) |
-| 11 | `deux-bouts` Q | La cuvette, la ligne E_m, le solide en X_m ; aucun segment. « En X_m, l'énergie mécanique est… » | ✓ « tout entière en E_pe » · ✗ « tout entière en E_c » (+8) · ✗ « nulle à cet instant » (EC-EM). `apres` : E_m = ½·K·X_m² = ½·m·v_max² |
+| 11 | `deux-bouts` Q | La cuvette, la ligne E_m, le solide en X_m ; aucun segment. « En X_m, l'énergie mécanique est… » | ✓ « tout entière en E_pe » · ✗ « tout entière en E_c » (+8) · ✗ « nulle à cet instant » (EC-EM). `apres` : E_m = ½·K·X_m² = ½·m·V_max² |
 | 12 | `ec-lue` Q | La cuvette, le solide en x = −3 cm. « E_c est la hauteur… » | ✓ « entre la parabole et la ligne E_m » · ✗ « entre l'axe et la parabole » (+8) · ✗ « entre l'axe et la ligne E_m » (EC-EM). `apres` : la ligne coupe la parabole en ±X_m : au-delà, E_c serait négative |
-| 13 | `mi-chemin` D, Q | Cuvette sans nombres ni quadrillage, le solide encore en X_m. x = X_m/2. « E_pe = ? » | ✓ ¼·E_m · ✗ ½·E_m (+1) · ✗ ¾·E_m (+8). `reveal` : il va en X_m/2, les deux parts se dessinent. `apres` : il reste ¾·E_m pour E_c, donc v = v_max·√(3/4) = 0,87·v_max. L'énigme est résolue. Phrase forte : « À mi-chemin, le ressort n'a gardé qu'un quart. » |
+| 13 | `mi-chemin` D, Q | Cuvette sans nombres ni quadrillage, le solide encore en X_m. x = X_m/2. « E_pe = ? » | ✓ ¼·E_m · ✗ ½·E_m (+1) · ✗ ¾·E_m (+8). `reveal` : il va en X_m/2, les deux parts se dessinent. `apres` : il reste ¾·E_m pour E_c, donc v = V_max·√(3/4) = 0,87·V_max. L'énigme est résolue. Phrase forte : « À mi-chemin, le ressort n'a gardé qu'un quart. » |
 | 14 | `vitesse-point` D, Q | m = 250 g ; en x = 3,2 cm, E_pe = 12,8 mJ ; E_m = 20 mJ. « v = ? » | ✓ 0,24 m·s⁻¹ · ✗ 0,32 m·s⁻¹ (+8) · ✗ 0,40 m·s⁻¹ (EC-EM). `apres` : E_c = E_m − E_pe, puis v = √(2·E_c/m) : c'est la question la plus fréquente |
 | 15 | `trois-reglages` M | Curseurs K, X_m, position x ; la cuvette et les barres. Défi : E_m = 45 mJ avec K = 25 N·m⁻¹ | Réussi quand la valeur affichée est 45 mJ avec K = 25 N·m⁻¹ (X_m = 6,0 cm). Phrase forte : « La position change le partage, jamais la somme. » |
 | | **5. Lire un diagramme** | | |
@@ -109,7 +109,7 @@ ses fonctions de courbe existantes ; le segment devient une lecture chiffrée.
 | 20 | `ed-energie` D, Q | E_m = ½·m·ẋ² + ½·K·x² est constante. « En dérivant par rapport au temps : » | ✓ m·ẋ·ẍ + K·x·ẋ = 0 · ✗ m·ẍ + K·x·ẋ = 0 (+10) · ✗ m·ẋ + K·x = 0 (+10) |
 | 21 | `ed-fin` Q | On met ẋ en facteur ; ẋ n'est pas toujours nul. « Il reste… » | ✓ ẍ + (K/m)·x = 0 · ✗ ẋ + (K/m)·x = 0 (+10) · ✗ ẍ + (m/K)·x = 0 (+15). `apres` : la même équation que par la deuxième loi |
 | | **7. Le frottement** | | |
-| 22 | `frottement-pari` P | Le solide frotte. « Après une oscillation, l'énergie mécanique est… » | ✗ « la même » (EM-CONS) · « plus petite » · ✗ « plus grande » (FROT). `apres` : la ligne descend, X_m aussi ; l'énergie perdue est passée en chaleur, elle ne revient pas |
+| 22 | `frottement-pari` P | Une petite plaque, sous le solide, traîne dans l'eau. « Après une oscillation, l'énergie mécanique est… » | ✗ « la même » (EM-CONS) · « plus petite » · ✗ « plus grande » (FROT). `apres` : la ligne descend, X_m aussi ; l'énergie perdue est passée en chaleur, elle ne revient pas |
 | 23 | `bilan-f` D, Q | Deux forces travaillent : ΔE_c = W(F⃗) + W(f⃗), et W(F⃗) = −ΔE_pe. « W(f⃗) = ? » | ✓ ΔE_m · ✗ ΔE_c (+5) · ✗ ΔE_pe (+5). `apres` : le travail du frottement est négatif |
 | 24 | `delta-em` D, Q | X_m passe de 4,0 à 2,0 cm. Aux deux instants, v = 0. « ΔE_m = ? » | ✓ −15 mJ · ✗ −10 mJ (+1, amplitude moitié, énergie moitié) · ✗ 15 mJ (SIGNE). `apres` : c'est ce que le frottement a pris |
 | | **8. Au bac** | | |
@@ -245,3 +245,11 @@ Second passage critique, avant d'écrire. Les quatre sujets cités ont été rel
 - **`travail`** : les trois lignes parlent de la main ; l'élève fait seul le passage au ressort.
 - **`fin`** ajoutée : 37 étapes, `rappel` en 19.
 - **Laissés hors de la leçon** : les points [À VÉRIFIER] et [NT] de la fiche M8 (forces vives, expérience au capteur, accroche historique).
+
+## 11. Changements après l'écriture (relectures de la science et des exercices)
+
+- **Le frottement est celui de l'eau.** Le plan disait « le solide frotte » et la scène montre une enveloppe exponentielle : c'est un frottement fluide. Un support
+  rugueux donnerait des crêtes en ligne droite (leçon `oscillateur-elastique`, étape `types`). Même précision dans `er-amorti` : « un liquide le freine ».
+- **Conditions dites** : « sans frottement » dans les phrases à retenir ; la conservation de E_m est à vérifier avant de dériver ; V_max, comme dans la leçon 1.
+- **Gabarits** : les nombres écrits d'une correction se soustraient et se convertissent exactement ; ≈ pour un résultat arrondi ; les axes ne portent plus la réponse
+  (`er-diagramme-x`) ; dans `er-travail`, le cas symétrique se demande en mots ; chaque retour décrit l'erreur qu'il reconnaît ; tolérance de 3 %.
