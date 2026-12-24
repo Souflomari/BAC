@@ -5080,7 +5080,7 @@ entries:
         relayé par svtsciences.com ; adresses dans docs/sujets/svt/epreuve-2026-normale-filiere-sm-a.md) ; corrigé RA 36F,
         pages 1 et 2 sur 4. Barème : 1 + 1 + 1 + 2 (1 + 1) = 5. Coquille gardée : « une série de mitose ». Document 1
         redessiné en schéma : mêmes étapes, mêmes mots, mêmes flèches. Figure du cycle du corrigé redessinée. Sur le corrigé,
-        la photo coupe deux fins de ligne (« pour », « couleur ») ; elles sont complétées.
+        la photo coupe trois fins de ligne (« descendants », « pour », « couleur ») ; elles sont complétées.
     note_maison: |-
       **Question 1 : ce que l'énoncé ne dit pas.** Il écrit que les cellules (b₁) et (b₂) sont libérées « par mitoses », mais il ne dit rien pour les cellules (a). C'est à toi de trouver la **méiose** : le thalle (I) est à 2n et les cellules (a) donnent un thalle à n.
 
@@ -5228,6 +5228,7 @@ entries:
           **PL₁, avec le troisième croisement.**
 
           - PL₄ est petite, vert clair : [g,f], tout est récessif. C'est un **croisement-test**. Les descendants montrent donc directement les gamètes de PL₁.
+          - Il y a **quatre** sortes de descendants. PL₁ fait donc quatre sortes de gamètes : elle est hétérozygote pour les **deux** gènes.
           - On lit 49 %, 49 %, 1 %, 1 %. Si les gènes étaient indépendants, on aurait 25 % partout. Les deux gènes sont **liés**.
           - Les gamètes les plus nombreux sont les gamètes parentaux : **G f** (grande, vert clair) et **g F** (petite, vert foncé). Ce sont les deux chromosomes de PL₁ : **Gf//gF**.
 

@@ -4491,7 +4491,7 @@ entries:
         corrige_officiel: |-
           (b : vrai) — **(0.25 pt)**
         reasoning: |-
-          Dans une translocation **réciproque**, deux chromosomes échangent des morceaux. Rien n'est perdu, rien n'est ajouté : la personne a **tous ses gènes**. Elle est en bonne santé. **Vrai.**
+          Dans une translocation **réciproque**, deux chromosomes échangent des morceaux. Rien n'est perdu, rien n'est ajouté : la personne a **tous ses gènes**. Elle est, en général, en bonne santé. **Vrai.**
 
           **Ce qui peut poser problème :** ses **enfants**. Certains de ses gamètes portent un morceau en trop ou en moins.
       - id: III-c

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 438" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Corrigé : les deux polygones de fréquences dans le même repère. Axe horizontal : nombre de gousses par plant, de 12 à 29. Axe vertical : nombre de plantes, de 0 à 70. Population P₂, trait plein : 4, 18, 27, 43, 70, 41, 20 et 17 plantes pour 12 à 19 gousses, un sommet à 16. Population P′₂, tirets : 7, 11, 26, 30, 42, 52, 39, 24 et 9 plantes pour 21 à 29 gousses, un sommet à 26.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -28 560 466" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Corrigé : les deux polygones de fréquences dans le même repère. Axe horizontal : nombre de gousses par plant, de 12 à 29. Axe vertical : nombre de plantes, de 0 à 70. Population P₂, trait plein : 4, 18, 27, 43, 70, 41, 20 et 17 plantes pour 12 à 19 gousses, un sommet à 16. Population P′₂, tirets : 7, 11, 26, 30, 42, 52, 39, 24 et 9 plantes pour 21 à 29 gousses, un sommet à 26.">
   <!--
     Corrigé officiel de SVT 2026, session normale, filière SM-A (RA 36F), exercice 2, question 4, page 3.
     Points calculés depuis les tableaux des documents 2 et 3 (sur le corrigé, petit et penché, quelques points sont placés
@@ -109,4 +109,5 @@
   <text x="374" y="28.6" fill="var(--figure-ink)" font-size="13" text-anchor="start">Population P<tspan font-size="9" dy="4">2</tspan><tspan dy="-4"></tspan></text>
   <path d="M330 44L366 44" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
   <text x="374" y="48.6" fill="var(--figure-ink)" font-size="13" text-anchor="start">Population P’<tspan font-size="9" dy="4">2</tspan><tspan dy="-4"></tspan></text>
+  <text x="280" y="-8" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Polygones des fréquences des populations P<tspan font-size="9" dy="4">2</tspan><tspan dy="-4"> et P’</tspan><tspan font-size="9" dy="4">2</tspan><tspan dy="-4"></tspan></text>
 </svg>

@@ -1897,7 +1897,7 @@ entries:
         formules sont des images sur le sujet. Les polygones du corrigé sont retracés depuis les tableaux, à l'échelle demandée.
         Coquilles gardées : « présente, les paramètres », « nombre de gousse », « égale à celui ».
     note_maison: |-
-      **Question 2 : deux arrondis.** L'écart type vaut 1,7668 : on arrondit à **1,77**, le corrigé coupe à 1.76. La borne haute vaut 25,608 + 1,767 = 27,375 : il écrit 27.36. Il accepte ± 0.01. Garde trois décimales dans tes calculs et arrondis à la fin.
+      **Question 2 : deux arrondis.** L'écart type vaut 1,7668 : on arrondit à **1,77**, le corrigé coupe à 1.76. Avec 1.76, il trouve 27.36 pour la borne haute. Le calcul exact donne 27,375, qui s'arrondit à 27,38. Comme il accepte ± 0.01, écris **27,37**.
 
       **Question 3 : le mot « étendue ».** Le corrigé dit que l'étendue est plus élevée dans P₁. L'étendue est la plus grande valeur moins la plus petite : 28 − 21 = 7 pour P₁, 19 − 12 = 7 pour P₂. Elle est **la même**. Ce qui est plus élevé, ce sont les **valeurs** elles-mêmes : de 21 à 28 contre 12 à 19. Sur ta copie, appuie-toi sur la **moyenne** et le **mode**.
     intro: |-
@@ -2012,7 +2012,7 @@ entries:
           **8. L'intervalle.** Enlève σ à la moyenne, puis ajoute-le.
 
           - 25,608 − 1,767 = **23,84**
-          - 25,608 + 1,767 = **27,37** ou 27,38 selon l'arrondi
+          - 25,608 + 1,767 = 27,375 : écris **27,37** (le corrigé trouve 27.36, à 0.01 près)
 
           **Vérifie :** la moyenne tombe près de la valeur la plus fréquente, 26. C'est normal.
 
@@ -2094,7 +2094,7 @@ entries:
 
           **4. Les points.** Un point par valeur. Exemple : 16 gousses, 70 plantes. Relie les points d'une même population par des segments, à la règle.
 
-          **5. La légende.** Un trait plein pour P₂, des tirets pour P'₂.
+          **5. Le titre et la légende.** « Polygones des fréquences des populations P₂ et P'₂ ». Un trait plein pour P₂, des tirets pour P'₂.
 
           **Le piège :** relier le dernier point de P₂ (19) au premier de P'₂ (21). Ce sont **deux** polygones séparés. Laisse aussi la place de la classe 20, même si elle est vide.
       - id: "5"
@@ -2120,7 +2120,7 @@ entries:
 
           **Pourquoi cette différence ?** Une sélection ne marche que si les plantes ont des génotypes **différents**.
 
-          - Dans P₁, rien n'a changé. On en déduit que ses plantes ont le même génotype : leurs différences viennent du milieu, et ne se transmettent pas.
+          - Dans P₁, le mode n'a pas changé, et la moyenne presque pas (25,61 puis 25,78). On en déduit que ses plantes ont le même génotype : leurs différences viennent du milieu, et ne se transmettent pas.
           - Dans P₂, on en déduit qu'il y avait plusieurs génotypes. Choisir les meilleures plantes a isolé les plus productives.
 
           **Le piège :** le mot « Montrez l'efficacité » laisse croire que la sélection marche dans les deux cas. Réponds pour **chacune** : la réponse n'est pas la même.
@@ -2148,7 +2148,7 @@ entries:
 
       **Question 3 : les arrondis.** 0,6561 × 5000 = 3280,5 et 0,0361 × 5000 = 180,5. Le corrigé écrit 3280 et 181, pour que le total fasse 5000. Écrire 3280,5 et 180,5 est juste aussi.
 
-      **Question 5 :** le corrigé écrit que la drépanocytose agit contre « les individus portant l'allèle HbS ». Sois plus précis : elle réduit surtout la vie des **homozygotes** HbS//HbS, comme le dit l'énoncé.
+      **Question 5 :** le corrigé écrit que la drépanocytose agit contre « les individus portant l'allèle HbS ». Sois plus précis : elle réduit surtout la vie des **homozygotes** HbS//HbS, comme le dit l'énoncé. De même, il écrit que le paludisme agit contre « les individus portant l'allèle HbA ». Ce sont surtout les **homozygotes** HbA//HbA : les HbA//HbS portent aussi HbA, et ils sont peu infectés.
     intro: |-
       La drépanocytose et le paludisme sont deux maladies qui influent sur la structure génétique de certaines populations humaines. Afin de comprendre la relation entre ces maladies et la variation de la structure génétique des populations, on propose les données suivantes :
 
@@ -2262,18 +2262,24 @@ entries:
 
           **2. Les effectifs théoriques.** On multiplie chaque fréquence par 5000.
 
-          | Génotype | Fréquence | Théorique | Observé |
-          |:-:|:-:|:-:|:-:|
-          | HbA//HbA | p² = 0,6561 | 3280 | 3200 |
-          | HbA//HbS | 2pq = 0,3078 | 1539 | 1700 |
-          | HbS//HbS | q² = 0,0361 | 181 | 100 |
+          - HbA//HbA : p² = 0,6561, donc 3280
+          - HbA//HbS : 2pq = 0,3078, donc 1539
+          - HbS//HbS : q² = 0,0361, donc 181
+
+          Mets-les à côté des effectifs observés :
+
+          | Génotype | Théorique | Observé |
+          |:-:|:-:|:-:|
+          | HbA//HbA | 3280 | 3200 |
+          | HbA//HbS | 1539 | 1700 |
+          | HbS//HbS | 181 | 100 |
 
           **3. Compare et conclus.** Il y a plus d'hétérozygotes que prévu (1700 contre 1539), et moins de HbS//HbS (100 contre 181). Les écarts sont grands : la population **n'est pas en équilibre**.
 
           **Le piège :** s'arrêter à p² = 0,6561. On demande des **effectifs** : multiplie par 5000.
       - id: "4"
         points: 0.5
-        revoir: pilote/genetique-populations
+        revoir: svt/genetique-populations
         stem: |-
           **4.** En vous basant sur les résultats de cette étude, **déterminez** la relation entre le génotype des individus et le taux d'infection par le paludisme. **(0.5 pt)**
         corrige_officiel: |-
@@ -2294,7 +2300,7 @@ entries:
           **Le piège :** comparer les **nombres d'enfants** (3200, 1700, 100). Ils disent combien d'enfants ont ce génotype, pas combien sont infectés. Prends le **taux**.
       - id: "5"
         points: 1.5
-        revoir: pilote/genetique-populations
+        revoir: svt/genetique-populations
         stem: |-
           **5.** En vous basant sur les données précédentes, **montrez** l'effet de la mutation et de la sélection naturelle exercé par la drépanocytose et le paludisme sur la structure génétique des populations de l'Afrique. **(1.5 pt)**
         corrige_officiel: |-
@@ -2313,7 +2319,7 @@ entries:
 
           **1. La mutation (0,5 pt).** Elle a créé un **nouvel allèle**, HbS (question 1). Il y a deux allèles au lieu d'un : la diversité génétique **augmente**.
 
-          **2. La drépanocytose (0,25 pt).** Les HbS//HbS vivent moins longtemps et ont moins d'enfants. Ils transmettent moins HbS. La sélection joue **contre** HbS.
+          **2. La drépanocytose (0,25 pt).** Les HbS//HbS vivent moins longtemps et ont moins d'enfants. Ils transmettent moins HbS. La sélection joue **contre** HbS. Seule, elle ferait reculer HbS : la diversité génétique **diminuerait**.
 
           **3. Le paludisme (0,5 pt).** Les porteurs de HbS sont moins infectés (question 4).
 

@@ -27,7 +27,7 @@
 > **Mise en page.** Sur ce sujet, chaque question est dans un cadre ; ses points sont dans une colonne à gauche, un code QR à droite. Les points sont
 > ici à la fin de la question. Les losanges et les puces deviennent des listes.
 
-Statut: transcrit le 2026-12-24.
+Statut: transcrit le 2026-12-24, relu le même jour par un second lecteur, PDF ouverts : énoncés, corrigés, barème, figures et calculs.
 
 ---
 
@@ -280,7 +280,7 @@ Gamètes : **(0.25 pt)**
 
 Descendance : ¼ [G, F] ; ¼ [G, f] ; ¼ [g, F] et ¼ [g, f] **(0.25 pt)**
 
-*(« une série de mitose » : tel quel. Les puces « ● Donnée 1 : » et « ● Donnée 2 : » sont soulignées sur le sujet. À la question 4a, la photo du corrigé coupe deux fins de ligne : « hétérozygotes po… » est lu « pour », « coule… » est lu « couleur ». Les génotypes sont écrits en fraction à double trait, les gamètes soulignés. La case de droite de la première ligne de l'échiquier porte g f au-dessus de G f, comme imprimé.)*
+*(« une série de mitose » : tel quel. Les puces « ● Donnée 1 : » et « ● Donnée 2 : » sont soulignées sur le sujet. À la question 4a, la photo du corrigé coupe trois fins de ligne : « descendant… » est lu « descendants », « hétérozygotes po… » est lu « pour », « coule… » est lu « couleur ». Les génotypes sont écrits en fraction à double trait, les gamètes soulignés. La case de droite de la première ligne de l'échiquier porte g f au-dessus de G f, comme imprimé.)*
 
 ---
 
