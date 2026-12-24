@@ -7,7 +7,7 @@
 > Sujets : `docs/sujets/maths/geometrie-espace.md` (2022 N et 2023 N, vérifiés) et le sas `_incoming/maths-probabilites-espace-2010-2025.md`.
 > Leçon minée, non portée : `content/maths/geometrie_espace/` (R3).
 
-**30 étapes**, « Vérifie » en 15ᵉ (50 %). Six gabarits.
+**32 étapes**, « Vérifie » en 14ᵉ (44 %). Six gabarits.
 
 ## 1. Portée
 
@@ -17,22 +17,23 @@
 |---|---|---|
 | `sexp 2.3.1` (p. 4) « Calculer l'aire d'un triangle en utilisant le produit vectoriel » | `longueur`, `rectangle`, `moitie`, `seul-aire` | G3 |
 | `sexp 2.3.2` (p. 4) « Déterminer une équation d'un plan défini par trois points non alignés. » | `tabouret`, `deux-conditions`, `alignes`, `trois-points`, `controle`, `bac-copie` | G2 |
-| `sexp 2.3.3` (p. 4) « Utiliser la distance d'un point à une droite pour résoudre des problèmes géométriques. » | `hauteur`, `quel-point`, `droite-sphere`, `bac-distance`, `seul-aire` | G4 |
+| `sexp 2.3.3` (p. 4) « Utiliser la distance d'un point à une droite pour résoudre des problèmes géométriques. » | `hauteur`, `quel-point`, `distance-droite`, `bac-distance`, `seul-aire` | G4 |
 | `sexp 2.3.4` (p. 4) « Appliquer le produit vectoriel pour résoudre des problèmes géométriques. » | `dresse` à `colineaires`, tout le bac | G1, G5, G6 |
-| `sexp 2.2.6` (p. 3) (**partiel** : droite et sphère) | `droite-sphere`, `bac-tangente` | G4 |
+| `sexp 2.2.6` (p. 3) « Utiliser la distance d'un point à un plan pour résoudre des problèmes géométriques (positions relatives d'un plan et d'une sphère et d'une droite et d'une sphère …). » | `droite-sphere`, `bac-tangent`, `bac-tangente`, `seul-pied`, `seul-contact` à `seul-paralleles` | G4, G6 |
+| Réinvesties de la leçon 1 : `sexp 2.2.1`, `2.2.2`, `2.2.3`, `2.2.4` | `savoir`, `trois-points`, `bac-copie`, `bac-tangente`, `seul-rayon` | G2, G6 |
 
 ### 1.2 Hors de cette leçon
-- Le produit mixte, le volume d'un tétraèdre, la droite d'intersection de deux plans : absents du cadre et des 16 sessions lues.
+- Le produit mixte, le volume d'un tétraèdre, la représentation paramétrique de la droite commune à deux plans : absents du cadre et des 16 sessions lues. Montrer que deux plans se coupent suivant une droite donnée (2023 R, 3 b) est dans la leçon 1, `seul-deux-plans`.
 - La définition par le sinus : une fiche. L'étape `longueur` donne l'aire, ce que le cadre demande.
 
 ### 1.3 Ce que l'élève sait déjà
-Écrire un plan avec un point et une normale, une distance à un plan, comparer d et R (leçon 1). `savoir` teste le premier ; les deux autres sont rappelés dans la figure quand ils servent.
+Écrire un plan avec un point et une normale, une distance à un plan, comparer cette distance au rayon, lire une sphère développée (leçon 1) ; un milieu, l'aire d'un parallélogramme (collège, tronc commun **[À VÉRIFIER]**). `savoir` teste le premier ; les deux autres sont rappelés dans la figure quand ils servent.
 
 ## 2. La chaîne des idées
 
 1. **Énigme.** Un tabouret à trois pieds boite-t-il ?
 2. **Il manque la normale.** Trois points donnent deux vecteurs du plan ; il en faut un perpendiculaire aux deux.
-3. **Le fabriquer.** Le produit vectoriel, composante par composante. Un contrôle gratuit : deux produits scalaires nuls.
+3. **Le fabriquer.** Le produit vectoriel, composante par composante. Le contrôle, deux produits scalaires nuls, trouve l'erreur de la ligne du milieu.
 4. **S'il est nul**, les points sont alignés : pas de plan.
 5. **Sa longueur** est une aire. Le triangle en est la moitié.
 6. **Une aire donne une hauteur** : la distance d'un point à une droite.
@@ -51,21 +52,23 @@ Scène `dresse` : copie adaptée de `mobile`, décor `biais` (`particule-chargee
 | `diago` | 0 à 1 : la diagonale coupe le parallélogramme en deux triangles |
 | `haut` | 0 à 1 : la hauteur issue de B sur (AC) |
 
-**Garde (M9)** : `w` 0 avant `dresse` ; `inv` 0 avant `ordre` ; `th` bloqué à 60° avant `colineaires`.
+**À écrire** (la scène source est figée) : l'angle `th` piloté par l'élève, le remplissage, la bascule `inv`, la diagonale et la hauteur ; un décor `tabouret` (sol, trois pieds, quatre pieds). Pas de type de scène nouveau.
+
+**Garde (M9)** : `w` 0 avant la réponse de `dresse` ; `inv` 0 avant `ordre` ; `th` bloqué à 60° avant `colineaires`.
 **Exactitude** : l'aire dessinée en perspective n'est pas l'aire vraie ; une petite vue de dessus, en vraie grandeur, est liée à la scène dès `longueur` (M2).
-**Mouvement réduit** : trois états (60°, 90°, 180°). **À 390 px** : la vue de dessus passe dessous.
+**Mouvement réduit** : trois états (60°, 30°, 0°). **À 390 px** : la vue de dessus passe dessous.
 
 | Scène | Copiée de | Étapes |
 |---|---|---|
 | `dresse` | `mobile`, décor `biais` (`particule-chargee-scenes-a.js`) | `tabouret` à `ordre`, `colineaires`, `longueur` à `moitie`, `hauteur` |
-| `composantes` | `table` (`respiration-fermentation-scenes-a.js`) : trois lignes, deux colonnes ; la ligne calculée se masque | `premiere` à `verifier`, `rappel`, `bac-copie`, `seul-milieu` |
-| `coupe` | `plan` (`complexes-3-scenes-b.js`) | `quel-point`, `droite-sphere`, `bac-tangente`, `bac-distance` |
-| `tranche` | la scène de la leçon 1 | `bac-tangent`, `seul-contact`, `seul-paralleles` |
+| `composantes` | `table` (`respiration-fermentation-scenes-a.js`) : trois lignes, deux colonnes ; la ligne calculée se masque | `premiere`, `milieu`, `alignes`, `rappel`, `trois-points`, `controle`, `distance-droite`, `bac-geste`, `bac-copie`, `seul-milieu`, `seul-aire`, `seul-rayon` |
+| `coupe` | `plan` (`complexes-3-scenes-b.js`) | `quel-point`, `droite-sphere` (paramètres : distance et rayon), `bac-tangente`, `bac-distance` |
+| `tranche` | la scène de la leçon 1 | `bac-tangent`, `seul-pied`, `seul-contact`, `seul-distance`, `seul-paralleles` |
 | `end` | `complexes-3-scenes-c.js` | `fin` |
 
 **Outils** (`produit-vectoriel-outils.js`) : `vect(u,v)`, `norme`, `planTrois(A,B,C)`, `aireTri(A,B,C)`, `distDroite(M,A,u)`, et ceux de la leçon 1. Chaque `vect` affiché est contrôlé par deux produits scalaires.
 
-## 4. Les 30 étapes
+## 4. Les 32 étapes
 
 P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la bonne ; C1 à C10 : §5. « Scène » dit ce qui est visible **avant** la réponse.
 
@@ -82,110 +85,103 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 **2. `tabouret`, P**
 - Scène : `dresse` : un sol irrégulier ; un tabouret à trois pieds, une chaise à quatre pieds.
-- Texte : « Sur un sol irrégulier, une chaise à quatre pieds peut boiter. » « Et un tabouret à trois pieds ? »
-- « Il boite aussi, parfois » : « Pour boiter, il faut un pied en l'air. Trois bouts de pied sont toujours dans un même plan. »
+- Texte : « Boiter, c'est avoir un pied en l'air. » « Sur un sol irrégulier, une chaise à quatre pieds peut boiter. » « Et un tabouret à trois pieds ? »
+- « Il boite aussi, parfois » : « Trois bouts de pied sont toujours dans un même plan : aucun ne reste en l'air. »
 - « Il ne boite jamais » (`vrai`) : « Oui : trois points non alignés sont dans un plan, et un seul. »
 - « Cela dépend de la longueur des pieds » : « Des pieds inégaux le font pencher, pas boiter. »
-- Après : « Au bac, on te donne trois points A, B, C. À toi de trouver l'équation du plan (ABC). »
+- Après : « Au bac, on te donne trois points et, le plus souvent, l'équation du plan (ABC). À toi de la démontrer. »
 
 **3. `deux-conditions`, Q**
 - Scène : `dresse` : le plan, A, B, C, $\overrightarrow{AB}$ et $\overrightarrow{AC}$ ; pas de normale.
 - Texte : « Un point du plan, tu en as trois. » « Il manque un vecteur normal $\vec n$. » « À quoi doit-il être orthogonal ? »
 - ✓ « À $\overrightarrow{AB}$ et à $\overrightarrow{AC}$ » : « Oui : deux directions du sol suffisent pour planter le mât droit. »
-- ✗ « À $\overrightarrow{AB}$ seulement » (C2) : « Un mât orthogonal à (AB) peut encore pencher. » Indice : « Combien de directions faut-il pour que le mât soit droit ? »
+- ✗ « À $\overrightarrow{AB}$ seulement » (C2) : « Un mât orthogonal à (AB) peut encore pencher. » Indice : « Si le mât penche vers l'arrière, reste-t-il orthogonal à $\overrightarrow{AB}$ ? »
 - ✗ « À $\overrightarrow{OA}$ et à $\overrightarrow{OB}$ » (C1) : « L'origine O n'est pas forcément dans le plan. » Indice : « Quels vecteurs sont couchés dans le plan ? »
 
-### Partie 2. Fabriquer la normale
+### Partie 2. Deux vecteurs, un troisième
 
 **4. `dresse`, P** · figure-clé
-- Scène : `dresse` : $\vec u$ et $\vec v$ dans le plan horizontal, à 60° ; pas de troisième vecteur.
-- Texte : « Deux vecteurs $\vec u$ et $\vec v$ dans un plan horizontal. » « On cherche un vecteur orthogonal aux deux. » « Où le trouver ? »
-- « Dans le plan, entre les deux » (C2) : « Entre les deux, il fait un angle de 30° avec chacun, pas un angle droit. »
-- « Dressé, à la verticale » (`vrai`) : « Oui. C'est la direction de $\vec u \wedge \vec v$, le **produit vectoriel**. »
-- « Il n'en existe aucun » : « Le mât de la leçon précédente en est un. »
-- Après : le vecteur se dresse, avec ses deux équerres.
+- Scène : `dresse` : $\vec u$ et $\vec v$ dans un plan horizontal, à 60° ; pas de troisième vecteur.
+- Texte : « Deux vecteurs $\vec u$ et $\vec v$ dans un plan horizontal. » « On cherche des vecteurs non nuls, orthogonaux aux deux à la fois. » « Combien y en a-t-il ? »
+- « Aucun » (C2) : « Pense au mât : il est orthogonal à toutes les directions du sol. »
+- « Un seul » : « Le mât en est un. Un mât deux fois plus haut en est un autre. »
+- « Une infinité » (`vrai`) : « Oui, tous sur la même verticale : vers le haut ou vers le bas, courts ou longs. »
+- Après : l'un d'eux se dresse, avec ses deux équerres : « $\vec u \wedge \vec v$, le **produit vectoriel** ».
 
 **5. `ordre`, P** · tag « Dublin, 1843 »
 - Scène : $\vec i$, $\vec j$ dans le plan ; $\vec i \wedge \vec j = \vec k$, vers le haut.
-- Texte : « En 1843, Hamilton invente une multiplication où l'ordre compte. » « Elle donnera le produit vectoriel. » « Si $\vec i \wedge \vec j = \vec k$, que vaut $\vec j \wedge \vec i$ ? »
+- Texte : « À Dublin, en 1843, Hamilton trouve une multiplication qui donnera le produit vectoriel. » « Il échange les deux facteurs, et regarde le résultat. » « Si $\vec i \wedge \vec j = \vec k$, que vaut $\vec j \wedge \vec i$ ? »
 - « $\vec k$ aussi » (C3) : « C'est vrai des nombres : 2 × 3 = 3 × 2. Ici, l'ordre change le sens. »
 - « $-\vec k$ » (`vrai`) : « Oui : même direction, même longueur, sens opposé. »
 - « $\vec 0$ » (C3) : « Il reste orthogonal aux deux. Seul son sens change. »
 - Après : le vecteur bascule vers le bas. « $\vec v \wedge \vec u = -(\vec u \wedge \vec v)$. Les deux sont normaux au plan. »
 
 **6. `premiere`, D, l'élève choisit la ligne** · scène `composantes`
-- Scène : $\vec u$(1 ; 2 ; 3) et $\vec v$(2 ; 1 ; 1) en deux colonnes ; la ligne des x est masquée.
-- Texte : « Pour la première composante, on **cache la première ligne**. » « Il reste 2 et 1, puis 3 et 1. » « On croise : en descendant, moins en montant. Que trouves-tu ? »
-- ✓ « 2×1 − 3×1 » : « Oui : −1. »
-- ✗ « 2×1 + 3×1 » (C4) : « On soustrait le second produit. » Indice : « En descendant, **moins** en montant. »
-- ✗ « 1×2 » (C5) : « C'est multiplier la ligne cachée. La première composante n'utilise pas les x. » Indice : « Quelle ligne est cachée ? »
+- Scène : $\vec u$(1 ; 2 ; 3) et $\vec v$(2 ; 1 ; 4) en deux colonnes ; la ligne des x est masquée.
+- Texte : « Dans un repère orthonormé direct, on calcule $\vec u \wedge \vec v$ ligne par ligne. » « Pour la première composante, on **cache la première ligne**. » « On croise : en descendant, moins en montant. Que trouves-tu ? »
+- ✓ « 2×4 − 3×1 » : « Oui : 8 − 3 = 5. »
+- ✗ « 2×4 + 3×1 » (C4) : « On soustrait le second produit. » Indice : « En descendant, **moins** en montant. »
+- ✗ « 2×1 − 3×4 » (C5) : « Tu as multiplié sans croiser. » Indice : « Relie par une diagonale : 2 avec quel nombre ? »
 
 **7. `milieu`, Q** · scène `composantes`
-- Scène : les mêmes colonnes ; la ligne des y masquée ; la première composante, −1, écrite.
-- Texte : « Pour la deuxième, on cache la ligne du milieu. » « Attention : ici, on commence par **le bas**. » « z de $\vec u$ fois x de $\vec v$, moins x de $\vec u$ fois z de $\vec v$. Que trouves-tu ? »
-- ✓ « 5 » : « Oui : 3×2 − 1×1. »
-- ✗ « −5 » (C4) : « Tu as commencé par le haut : 1×1 − 3×2. C'est le piège de la ligne du milieu. » Indice : « On commence par 3×2. »
-- ✗ « 7 » (C4) : « Tu as ajouté. On soustrait. » Indice : « 3×2, moins quoi ? »
-- Après : la troisième se fait comme la première : « 1×1 − 2×2 = −3. $\vec u \wedge \vec v$(−1 ; 5 ; −3) ».
+- Scène : les mêmes colonnes ; une copie : « 2×4 − 3×1 = 5 », « 1×4 − 3×2 = −2 », « 1×1 − 2×2 = −3 » ; $\vec w$(5 ; −2 ; −3).
+- Texte : « Un élève fait les trois lignes de la même façon et trouve $\vec w$(5 ; −2 ; −3). » « Contrôle : $\vec u \cdot \vec w$ = 5 − 4 − 9 = −8. Il fallait 0. » « Un seul signe est faux. Quelle composante corriges-tu ? »
+- ✓ « La deuxième » : « Oui : avec 2, on a 5 + 4 − 9 = 0, et avec $\vec v$ : 10 + 2 − 12 = 0. »
+- ✗ « La première » (C4) : « Avec −5 : −5 − 4 − 9 ne fait pas 0. » Indice : « Change un signe à la fois, et refais le contrôle. »
+- ✗ « La troisième » (C4) : « Avec 3 : 5 − 4 + 9 ne fait pas 0. » Indice : « Change un signe à la fois, et refais le contrôle. »
+- Après : « **La ligne du milieu commence par le bas** : 3×2 − 1×4 = 2. » « Deux produits scalaires nuls : garde ce contrôle. Il vérifie la direction, pas le sens ni la longueur. »
 
-**8. `verifier`, Q**
-- Scène : `composantes` : une copie : « $\vec u$(1 ; 2 ; 3), $\vec v$(2 ; 1 ; 1), $\vec w$(−1 ; −5 ; −3) ».
-- Texte : « Un élève propose $\vec w$(−1 ; −5 ; −3). » « Calcule $\vec u \cdot \vec w$, sans refaire le reste. » « Que dis-tu de sa réponse ? »
-- ✓ « Fausse : le produit scalaire vaut −20 » : « Oui : −1 − 10 − 9. Un produit vectoriel est orthogonal à $\vec u$ : il faut 0. »
-- ✗ « Juste : le produit scalaire vaut 0 » : « Recalcule : 1×(−1) + 2×(−5) + 3×(−3). » Indice : « Ajoute les trois produits. »
-- ✗ « On ne peut rien dire sans refaire le calcul » (C2) : « $\vec w$ doit être orthogonal à $\vec u$. Cela se teste. » Indice : « Quel angle entre $\vec u$ et $\vec u \wedge \vec v$ ? »
-- Après : « Avec 5 au milieu : −1 + 10 − 9 = 0, et −2 + 5 − 3 = 0. **Deux produits scalaires nuls : garde ce contrôle.** »
-
-**9. `colineaires`, P** · figure-clé, geste de l'élève après la réponse
+**8. `colineaires`, P** · figure-clé, geste de l'élève après la réponse
 - Scène : `dresse`, $\vec v$ à 60°, le vecteur dressé.
-- Texte : « On fait tourner $\vec v$ jusqu'à l'aligner sur $\vec u$. » « Que devient le vecteur dressé ? »
-- « Il garde sa longueur » (C6) : « Regarde l'aire entre les deux vecteurs : elle s'écrase. »
-- « Il devient nul » (`vrai`) : « Oui : alignés, les deux vecteurs ne dessinent plus de plan. »
-- « Il se couche sur $\vec u$ » (C2) : « Il reste vertical, et raccourcit. »
-- Après : l'élève tourne $\vec v$ de 0 à 180° : nul aux deux bouts.
+- Texte : « On referme l'angle : $\vec v$ tourne vers $\vec u$, de 60° à 0°. » « Que devient le vecteur dressé ? »
+- « Il garde sa longueur » (C6) : « Fais tourner $\vec v$ : plus l'angle se ferme, plus il raccourcit. »
+- « Il raccourcit, puis devient nul » (`vrai`) : « Oui : alignés, les deux vecteurs ne fixent plus un plan. »
+- « Il se couche sur $\vec u$ » (C2) : « Il reste orthogonal à $\vec u$, donc vertical. »
+- Après : l'élève referme l'angle. « Contrôle : (1 ; 2 ; 3) et (2 ; 4 ; 6) donnent (0 ; 0 ; 0). »
 
-**10. `alignes`, Q**
+**9. `alignes`, Q**
 - Scène : `composantes` : $\overrightarrow{AB}$(1 ; 2 ; −1), $\overrightarrow{AC}$(−2 ; −4 ; 2).
 - Texte : « Trois points A, B, C. » « On te donne ces deux vecteurs. » « Que peux-tu dire des trois points ? »
 - ✓ « Ils sont alignés » : « Oui : $\overrightarrow{AC} = -2\overrightarrow{AB}$, et $\overrightarrow{AB} \wedge \overrightarrow{AC} = \vec 0$. »
-- ✗ « Ils forment un triangle rectangle en A » (C2) : « Il faudrait un produit **scalaire** nul. Ici, il vaut −12. » Indice : « Calcule la première composante de $\overrightarrow{AB} \wedge \overrightarrow{AC}$. »
+- ✗ « Ils forment un triangle rectangle en A » (C7) : « Il faudrait un produit **scalaire** nul. Ici, il vaut −12. » Indice : « Calcule la première composante de $\overrightarrow{AB} \wedge \overrightarrow{AC}$. »
 - ✗ « Ils définissent un plan et un seul » (C6) : « Le tabouret aurait ses trois pieds sur une ligne : il bascule. » Indice : « Compare les coordonnées des deux vecteurs. »
 - Après : « $\overrightarrow{AB} \wedge \overrightarrow{AC} \neq \vec 0$ : A, B, C ne sont pas alignés. Le bac 2023 le demande, au rattrapage. »
 
 ### Partie 3. Sa longueur
 
-**11. `longueur`, P** · figure-clé
-- Scène : `dresse` et la vue de dessus ; $\vec u$ et $\vec v$ de longueurs 4 et 3, à 30° ; le parallélogramme rempli.
-- Texte : « Les longueurs de $\vec u$ et $\vec v$ ne changent pas : 4 et 3. » « On fait tourner $\vec v$. » « Quand le vecteur dressé est-il le plus long ? »
-- « Quand l'angle est le plus petit » (C6) : « À 0°, il est nul. »
-- « Quand l'angle est droit » (`vrai`) : « Oui : le parallélogramme est alors un rectangle, le plus grand possible. »
-- « Il a toujours la même longueur » (C6) : « Il s'annule quand les vecteurs s'alignent. »
-- Après : « ‖$\vec u \wedge \vec v$‖ = **aire du parallélogramme**. »
+**10. `longueur`, P** · figure-clé, geste de l'élève après la réponse
+- Scène : `dresse` et la vue de dessus ; $\vec u$ et $\vec v$ de longueurs 4 et 3, à 30° ; le parallélogramme tracé.
+- Texte : « Les longueurs de $\vec u$ et $\vec v$ ne changent pas : 4 et 3. » « On ouvre l'angle, de 30° à 150°. » « Quand le vecteur dressé est-il le plus long ? »
+- « À 30° » (C6) : « Souviens-toi : quand l'angle se ferme, il raccourcit. »
+- « À 90° » (`vrai`) : « Oui. Regarde le parallélogramme : lui aussi est alors le plus grand. »
+- « À 150° » (C6) : « À 180°, les vecteurs sont encore alignés : il raccourcit déjà. »
+- Après : l'élève ouvre l'angle ; le vecteur et le parallélogramme grandissent et diminuent ensemble.
 
-**12. `rectangle`, Q**
-- Scène : la vue de dessus à 90° ; côtés 4 et 3.
-- Texte : « À 90°, le parallélogramme est un rectangle de côtés 4 et 3. » « Quelle est la longueur de $\vec u \wedge \vec v$ ? »
-- ✓ « 12 » : « Oui : l'aire du rectangle. »
-- ✗ « 5 » (C7) : « C'est la diagonale, donc ‖$\vec u + \vec v$‖. » Indice : « Quelle est l'aire ? »
-- ✗ « 0 » (C7) : « C'est le produit **scalaire** qui est nul à angle droit. » Indice : « Quelle est l'aire ? »
+**11. `rectangle`, Q**
+- Scène : la vue de dessus à 90° ; $\vec u$(4 ; 0 ; 0), $\vec v$(0 ; 3 ; 0).
+- Texte : « Calculons : $\vec u \wedge \vec v$ = (0 ; 0 ; 12). » « Sa longueur est 12. » « À quoi ce nombre est-il égal, sur la figure ? »
+- ✓ « À l'aire du rectangle » : « Oui : 4 × 3 = 12. »
+- ✗ « Au périmètre du rectangle » : « Il vaut 14. » Indice : « Calcule-le : 4 + 3 + 4 + 3. »
+- ✗ « Au produit scalaire $\vec u \cdot \vec v$ » (C7) : « Il est nul : les vecteurs sont à angle droit. » Indice : « Que vaut le produit scalaire à angle droit ? »
+- Après : « C'est vrai à tout angle : ‖$\vec u \wedge \vec v$‖ = **aire du parallélogramme**. »
 
-**13. `moitie`, Q**
+**12. `moitie`, Q**
 - Scène : un parallélogramme construit sur $\overrightarrow{AB}$ et $\overrightarrow{AC}$ ; pas de diagonale.
-- Texte : « ‖$\overrightarrow{AB} \wedge \overrightarrow{AC}$‖ = 12. » « Quelle est l'aire du **triangle** ABC ? »
-- ✓ « 6 » : « Oui : la diagonale coupe le parallélogramme en deux triangles égaux. »
-- ✗ « 12 » (C8) : « C'est le parallélogramme entier. » Indice : « Combien de triangles ABC dans le parallélogramme ? »
-- ✗ « 24 » (C8) : « Tu as multiplié par 2. Le triangle est plus petit que le parallélogramme. » Indice : « Combien de triangles ABC dans le parallélogramme ? »
+- Texte : « ‖$\overrightarrow{AB} \wedge \overrightarrow{AC}$‖ = 20. » « Quelle est l'aire du **triangle** ABC ? »
+- ✓ « 10 » : « Oui : la diagonale coupe le parallélogramme en deux triangles de même aire. »
+- ✗ « 20 » (C8) : « C'est le parallélogramme entier. » Indice : « Trace [BC] : combien de triangles ? »
+- ✗ « 40 » (C8) : « Tu as multiplié par 2. Le triangle est plus petit que le parallélogramme. » Indice : « Trace [BC] : combien de triangles ? »
 - Après : « Aire(ABC) = ½ ‖$\overrightarrow{AB} \wedge \overrightarrow{AC}$‖ »
 
-**14. `hauteur`, Q**
-- Scène : le même parallélogramme ; base AC = 6 ; la hauteur issue de B en pointillé, sans nombre.
-- Texte : « L'aire vaut 12, et la base AC mesure 6. » « La hauteur est la distance de B à la droite (AC). » « Que vaut-elle ? »
-- ✓ « 2 » : « Oui : aire du parallélogramme = base × hauteur, et 12 = 6 × 2. »
-- ✗ « 1 » (C8) : « Tu as pris l'aire du triangle sans son ½ de l'autre côté. » Indice : « 12 est l'aire du parallélogramme : base × hauteur. »
-- ✗ « 72 » (C9) : « On divise l'aire par la base. » Indice : « 6 × ? = 12. »
+**13. `hauteur`, Q**
+- Scène : le même parallélogramme, d'aire 20 ; AC = 5, AB = 6 ; la hauteur issue de B en pointillé, sans nombre.
+- Texte : « Le parallélogramme a pour aire 20. Sa base AC mesure 5. » « Quelle est la distance de B à la droite (AC) ? »
+- ✓ « 4 » : « Oui : c'est la hauteur, et 5 × 4 = 20. »
+- ✗ « 6 » (C9) : « C'est AB, un chemin penché. La distance se mesure à angle droit. » Indice : « Quelle longueur, sur la figure, est cette distance ? »
+- ✗ « 2 » (C8) : « Tu as pris l'aire du triangle, puis oublié son ½. » Indice : « Aire du parallélogramme = base × hauteur. »
 - Après : « $d(M,(D)) = \dfrac{\lVert\overrightarrow{AM} \wedge \vec u\rVert}{\lVert\vec u\rVert}$, avec A sur (D) et $\vec u$ sa direction. »
 
-**15. `rappel`, Q, « Vérifie »**
+**14. `rappel`, Q, « Vérifie »**
 - Scène : `composantes` : $\vec u$(1 ; 0 ; 2), $\vec v$(0 ; 1 ; 1), aucune ligne masquée.
 - Texte : « Pause. Sans regarder en arrière. » « $\vec u$(1 ; 0 ; 2) et $\vec v$(0 ; 1 ; 1). » « Que vaut $\vec u \wedge \vec v$ ? »
 - ✓ « (−2 ; −1 ; 1) » : « Oui. Contrôle : −2 + 0 + 2 = 0, et 0 − 1 + 1 = 0. »
@@ -194,48 +190,60 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 ### Partie 4. S'en servir
 
-**16. `trois-points`, D, l'élève choisit la ligne**
-- Scène : A(1 ; 0 ; 0), B(0 ; 2 ; 0), C(0 ; 0 ; 2) ; $\overrightarrow{AB}$(−1 ; 2 ; 0), $\overrightarrow{AC}$(−1 ; 0 ; 2) ; $\overrightarrow{AB} \wedge \overrightarrow{AC}$(4 ; 2 ; 2).
-- Texte : « Le vecteur normal est trouvé : (4 ; 2 ; 2), ou plus simplement (2 ; 1 ; 1). » « Le plan passe par A(1 ; 0 ; 0). » « Quelle est son équation ? »
-- ✓ « 2x + y + z − 2 = 0 » : « Oui : 2(x − 1) + y + z = 0. »
-- ✗ « 2x + y + z = 0 » : « A n'y est pas : 2 ne fait pas 0. » Indice : « Remplace par A pour trouver la constante. »
-- ✗ « −x + 2y + 1 = 0 » (C1) : « Tu as pris $\overrightarrow{AB}$ comme normale. Il est couché dans le plan. » Indice : « Quel vecteur est orthogonal au plan ? »
+**15. `trois-points`, Q**
+- Scène : A(1 ; 0 ; 0), B(0 ; 2 ; 0), C(0 ; 0 ; 2) ; $\overrightarrow{AB}$(−1 ; 2 ; 0), $\overrightarrow{AC}$(−1 ; 0 ; 2).
+- Texte : « On calcule : $\overrightarrow{AB} \wedge \overrightarrow{AC}$ = (4 ; 2 ; 2). » « On veut un vecteur normal au plan (ABC), aussi simple que possible. » « Lequel prends-tu ? »
+- ✓ « (2 ; 1 ; 1) » : « Oui : la moitié de (4 ; 2 ; 2), même direction. »
+- ✗ « (−1 ; 2 ; 0) » (C1) : « C'est $\overrightarrow{AB}$ : il est couché dans le plan. » Indice : « Quel vecteur est orthogonal au plan ? »
+- ✗ « (1 ; 0 ; 0) » (C1) : « Ce sont les coordonnées de A, un point du plan. » Indice : « Quel vecteur est orthogonal au plan ? »
+- Après : « 2(x − 1) + y + z = 0, soit 2x + y + z − 2 = 0. »
 
-**17. `controle`, Q**
+**16. `controle`, Q**
 - Scène : l'équation 2x + y + z − 2 = 0 et les trois points.
-- Texte : « Tu as ton équation. Il reste vingt secondes. » « Quel contrôle prouve qu'elle est juste ? »
+- Texte : « Tu as ton équation. » « Quel contrôle prouve qu'elle est juste ? »
 - ✓ « A, B et C la vérifient tous les trois » : « Oui : 2 − 2, 2 − 2, 2 − 2. Un seul plan passe par trois points non alignés. »
 - ✗ « A la vérifie, puisqu'on est parti de A » (C1) : « A la vérifie même si la normale est fausse. » Indice : « Combien de points fixent un plan ? »
-- ✗ « La normale a des coordonnées entières » : « Cela ne prouve rien. » Indice : « Combien de points fixent un plan ? »
+- ✗ « A et B la vérifient tous les deux » (C1) : « Une infinité de plans passent par A et B. » Indice : « Combien de points fixent un plan ? »
 
-**18. `quel-point`, Q**
+**17. `quel-point`, Q**
 - Scène : `coupe` : une droite (D), deux de ses points A et A′ ; un point M ; deux parallélogrammes de même base, à peine tracés.
 - Texte : « Dans la formule, A est un point de la droite (D). » « Tu en choisis un autre, A′. » « La distance trouvée change-t-elle ? »
 - ✓ « Non : même base, même hauteur » : « Oui : le parallélogramme penche autrement, son aire reste la même. »
 - ✗ « Oui : AM et A′M sont différentes » (C9) : « La distance à la droite n'est ni AM ni A′M : c'est la hauteur. » Indice : « La hauteur bouge-t-elle ? »
 - ✗ « Oui, sauf si A est au pied de la hauteur » (C9) : « Le pied donne AM = distance. Les autres points donnent la même aire. » Indice : « La hauteur bouge-t-elle ? »
 
-**19. `droite-sphere`, Q**
-- Scène : `coupe` : une sphère de rayon 2 en coupe ; une droite à la distance √2 du centre ; les points communs non marqués.
-- Texte : « La distance du centre à une droite se compare aussi au rayon. » « Ici, d = √2 et R = 2. » « Que partagent la droite et la sphère ? »
-- ✓ « Deux points » : « Oui : d < R, la droite traverse. »
-- ✗ « Un cercle » (C10) : « C'est un plan qui coupe en cercle. Une droite entre, puis sort. » Indice : « Une aiguille traverse une orange : combien de trous ? »
-- ✗ « Un seul point » (C10) : « Il faudrait d = R. » Indice : « √2 est-il plus petit que 2 ? »
-- Après : « d = R : tangente, un point. d > R : aucun. » Tag « bac 2017, rattrapage ».
+**18. `distance-droite`, Q** · tag « Sciences expérimentales, 2017 rattrapage » · question 2 b) (0,75)
+- Scène : `table` : Ω(1 ; 1 ; 1), le centre d'une sphère de rayon 2 ; (Δ) passe par A(1 ; −2 ; 2), direction $\vec u$(0 ; 1 ; −1).
+- Texte : « Le sujet demande si la droite (Δ) coupe la sphère. » « $\overrightarrow{\Omega A}$(0 ; −3 ; 1), donc $\overrightarrow{\Omega A} \wedge \vec u$ = (2 ; 0 ; 0). » « Quelle est la distance de Ω à (Δ) ? »
+- ✓ « √2 » : « Oui : 2/‖$\vec u$‖ = 2/√2 = √2. »
+- ✗ « 2 » (C8) : « C'est l'aire du parallélogramme. On la divise par la base, ‖$\vec u$‖. » Indice : « Aire = base × hauteur. Quelle est la base ? »
+- ✗ « √10 » (C9) : « C'est ΩA, un chemin penché. » Indice : « Aire = base × hauteur. Quelle est la base ? »
+- Après, la phrase du sujet : « « Montrer que $\lVert\overrightarrow{\Omega A}\wedge\vec u\rVert=\sqrt2\,\lVert\vec u\rVert$ » : c'est ce que tu viens de faire. »
+
+**19. `droite-sphere`, Q** · la suite de la question
+- Scène : `coupe` : la sphère de rayon 2 en coupe, sans la droite ; « d(Ω,(Δ)) = √2 ».
+- Texte : « La distance du centre à la droite est √2. Le rayon est 2. » « Que partagent la droite (Δ) et la sphère ? »
+- ✓ « Deux points » : « Oui : √2 < 2, la droite traverse. »
+- ✗ « Un cercle » (C10) : « C'est un plan qui coupe en cercle. Une droite entre, puis sort. » Indice : « Une aiguille traverse une orange : que perce-t-elle ? »
+- ✗ « Un seul point » (C10) : « Il faudrait une distance égale au rayon. » Indice : « √2 est-il plus petit que 2 ? »
+- Après : la droite apparaît. « Distance égale à R : tangente. Plus grande que R : aucun point. »
 
 ### Partie 5. Au bac : à toi
 
 **20. `bac-geste`, Q** · tag « Sciences expérimentales, 2022 normale »
-- Scène : l'énoncé, mot pour mot : « on considère les points $A(0,1,1)$, $B(1,2,0)$ et $C(-1,1,2)$ » ; « Montrer que $\overrightarrow{AB} \wedge \overrightarrow{AC} = \vec{i} + \vec{k}$ ».
-- Texte : « Trois points au bac 2022. » « Quel est le premier geste ? »
+- Scène : l'énoncé, mot pour mot : « Dans l'espace rapporté à un repère orthonormé direct $(O;\vec{i},\vec{j},\vec{k})$, on considère les points $A(0,1,1)$, $B(1,2,0)$ et $C(-1,1,2)$ » ; « Montrer que $\overrightarrow{AB} \wedge \overrightarrow{AC} = \vec{i} + \vec{k}$ ».
+- Texte : « Cet exercice vaut 3 points. » « Quel est le premier geste ? »
 - ✓ « Écrire les coordonnées de $\overrightarrow{AB}$ et $\overrightarrow{AC}$ » : « Oui : arrivée moins départ. (1 ; 1 ; −1) et (−1 ; 0 ; 1). »
 - ✗ « Croiser les coordonnées de A, B et C » (C1) : « On croise des **vecteurs**, pas des points. » Indice : « Quels vecteurs sont dans la formule ? »
 - ✗ « Partir de $\vec i + \vec k$ pour retrouver $\overrightarrow{AB}$ » : « On part des données pour arriver au résultat. » Indice : « Que connais-tu au départ ? »
 
-**21. `bac-copie`, exemple commenté (`deriv`, lignes révélées)** · questions 1 et 2 (1,25)
-- Scène : `composantes` : la copie s'écrit ; à droite, la raison.
-- Texte : « Suis la copie. » « Avant chaque ligne, cache la bonne rangée. »
-- Lignes : « $\overrightarrow{AB}$(1 ; 1 ; −1), $\overrightarrow{AC}$(−1 ; 0 ; 1) » ; « 1×1 − (−1)×0 = 1 » ; « (−1)×(−1) − 1×1 = 0 » (la ligne du milieu commence par le bas) ; « 1×0 − 1×(−1) = 1 » ; « $\vec i + \vec k$ est normal à (ABC) : x + z + d = 0 ; avec A, d = −1 » ; « (S) : (x − 1)² + (y − 1)² + (z − 2)² = 2 ».
+**21. `bac-copie`, D, exemple commenté, l'élève choisit une ligne** · questions 1 et 2 (1,25)
+- Scène : `composantes` : la copie s'écrit ; à droite, la raison ; la troisième composante est vide.
+- Texte : « Suis la copie. » « Avant chaque ligne, cache la bonne rangée. » « Quelle est la troisième composante ? »
+- Lignes : « $\overrightarrow{AB}$(1 ; 1 ; −1), $\overrightarrow{AC}$(−1 ; 0 ; 1) » ; « 1×1 − (−1)×0 = 1 » ; « (−1)×(−1) − 1×1 = 0 » (la ligne du milieu commence par le bas ; ici elle est nulle, et une erreur de signe ne se verrait pas) ; **la ligne à choisir** ; « $\vec i + \vec k$ est normal à (ABC) : x + z + d = 0 ; avec A, d = −1 » ; « (S) : (x − 1)² + (y − 1)² + (z − 2)² = 2 ».
+- ✓ « 1×0 − 1×(−1) » : « Oui : 0 + 1 = 1. »
+- ✗ « 1×0 − 1×1 » (C4) : « La première coordonnée de $\overrightarrow{AC}$ est −1. » Indice : « Cache la dernière rangée, et relis les signes. »
+- ✗ « 1×(−1) − 1×0 » (C4) : « Seule la ligne du milieu commence par le bas. » Indice : « Pour la dernière rangée, par où commence-t-on ? »
 
 **22. `bac-tangent`, Q** · question 3 (0,5)
 - Scène : `tranche` : (ABC) : x + z − 1 = 0 ; Ω(1 ; 1 ; 2), R = √2.
@@ -245,7 +253,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 - ✗ « d(Ω,(ABC)) = √2 = R, donc c'est en A » : « Le plan est tangent, oui. Pourquoi en A ? » Indice : « Que faut-il savoir de A ? »
 
 **23. `bac-tangente`, Q** · question 4 a) et 4 b) (0,25 + 0,5)
-- Scène : `coupe` : (Δ) : x = −1 + t ; y = 1 ; z = 2 + t ; la ligne « (t − 2)² + 0 + t² = 2 ».
+- Scène : `coupe`, sans la droite ; la réponse à 4 a), commentée : (Δ) : x = −1 + t ; y = 1 ; z = 2 + t ; la ligne « (t − 2)² + 0 + t² = 2 ».
 - Texte : « (Δ) passe par C et a pour direction $\vec i + \vec k$. » « On remplace dans (S), et on développe : 2(t − 1)² = 0. » « Que conclus-tu ? »
 - ✓ « Tangente en D(0 ; 1 ; 3) » : « Oui : une seule solution, t = 1. »
 - ✗ « Sécante en deux points » (C10) : « t = 1 est la seule solution. » Indice : « Pour quels t un carré est-il nul ? »
@@ -259,43 +267,58 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 - ✗ « AC / 2 = √2/2 » (C8) : « Aucun triangle à couper en deux ici. » Indice : « Quel point de (Δ) est le plus proche de A ? »
 
 **25. `seul-milieu`, Q** · tag « Sciences expérimentales, 2023 normale » · question 1 a) (0,25)
-- Scène : l'énoncé, mot pour mot : « on considère les points $A(0,1,4)$, $B(2,1,2)$, $C(2,5,0)$ et $\Omega(3,4,4)$. » ; « Montrer que $\overrightarrow{AB} \wedge \overrightarrow{AC} = 4\left(2\vec{i} + \vec{j} + 2\vec{k}\right)$ ».
+- Scène : l'énoncé, mot pour mot : « Dans l'espace rapporté à un repère orthonormé direct $(O,\vec{i},\vec{j},\vec{k})$, on considère les points $A(0,1,4)$, $B(2,1,2)$, $C(2,5,0)$ et $\Omega(3,4,4)$. » ; « Montrer que $\overrightarrow{AB} \wedge \overrightarrow{AC} = 4\left(2\vec{i} + \vec{j} + 2\vec{k}\right)$ ».
 - Texte : « À toi. Calcule d'abord sur ta feuille. » « $\overrightarrow{AB}$(2 ; 0 ; −2), $\overrightarrow{AC}$(2 ; 4 ; −4). » « Quelle ligne est celle du milieu ? »
-- ✓ « (−2)×2 − 2×(−4) = 4 » : « Oui. Avec 8 en haut et 8 en bas : 4(2 ; 1 ; 2). »
-- ✗ « 2×(−4) − (−2)×2 = −4 » (C4) : « La ligne du milieu commence par le bas. » Indice : « z de $\overrightarrow{AB}$ fois x de $\overrightarrow{AC}$, d'abord. »
-- ✗ « (−2)×2 + 2×(−4) = −12 » (C4) : « On soustrait le second produit. » Indice : « Et vérifie : $\overrightarrow{AC}$ doit donner 0. »
+- ✓ « (−2)×2 − 2×(−4) » : « Oui : 4. Avec 8 en haut et 8 en bas : 4(2 ; 1 ; 2). »
+- ✗ « 2×(−4) − (−2)×2 » (C4) : « La ligne du milieu commence par le bas. » Indice : « Cache la ligne du milieu : par où commence-t-on ? »
+- ✗ « (−2)×2 + 2×(−4) » (C4) : « On soustrait le second produit. » Indice : « Entre les deux produits, quel signe ? »
 
 **26. `seul-aire`, Q** · question 1 b) (0,5)
-- Scène : ‖4(2 ; 1 ; 2)‖ = 12 ; $\overrightarrow{AC}$(2 ; 4 ; −4).
+- Scène : $\overrightarrow{AB} \wedge \overrightarrow{AC}$ = 4(2 ; 1 ; 2) ; $\overrightarrow{AC}$(2 ; 4 ; −4).
 - Texte : « « En déduire l'aire du triangle $ABC$ et la distance $d(B,(AC))$ » » « Que trouves-tu ? »
-- ✓ « 6, puis 2 » : « Oui : la moitié de 12, puis 12 divisé par AC = 6. »
+- ✓ « 6, puis 2 » : « Oui : la norme est 4 × 3 = 12, sa moitié 6 ; puis 12 divisé par AC = 6. »
 - ✗ « 12, puis 2 » (C8) : « 12 est l'aire du parallélogramme. » Indice : « Quelle part du parallélogramme est le triangle ? »
-- ✗ « 6, puis 1 » (C8) : « Pour la distance, on divise l'aire du **parallélogramme** par la base. » Indice : « 12 = AC × hauteur. »
+- ✗ « 6, puis 1 » (C8) : « Pour la distance, on divise l'aire du **parallélogramme** par la base. » Indice : « Aire du parallélogramme = AC × hauteur. »
 
-**27. `seul-contact`, Q** · questions 2 et 3 (0,25 + 0,5 + 0,5 + 0,5)
-- Scène : `tranche` : D milieu de [AC] ; « « Vérifier que $\overrightarrow{D\Omega} = \dfrac{1}{4}\left(\overrightarrow{AB} \wedge \overrightarrow{AC}\right)$ » » ; (S) : centre Ω, rayon 3.
-- Texte : « D(1 ; 3 ; 2), donc $\overrightarrow{D\Omega}$(2 ; 1 ; 2) : normal au plan (ABC). » « « Montrer que le plan $(ABC)$ est tangent à la sphère $(S)$ en un point que l'on déterminera. » » « Quel est ce point ? »
-- ✓ « D » : « Oui : (DΩ) est perpendiculaire au plan, D est dedans, et DΩ = 3 = R. »
-- ✗ « B » : « ΩB = √14, plus que 3. » Indice : « Quel point du plan est le pied de la perpendiculaire issue de Ω ? »
-- ✗ « Ω » (C10) : « Ω est le centre : il n'est pas dans le plan. » Indice : « Quel point du plan est le pied de la perpendiculaire issue de Ω ? »
+**27. `seul-pied`, Q** · question 2 (0,25 + 0,5)
+- Scène : `table` : D(1 ; 3 ; 2), milieu de [AC] ; « « Vérifier que $\overrightarrow{D\Omega} = \dfrac{1}{4}\left(\overrightarrow{AB} \wedge \overrightarrow{AC}\right)$ » » : (2 ; 1 ; 2), c'est fait.
+- Texte : « « En déduire que $d(\Omega,(ABC)) = 3$. » » « DΩ = 3. » « Pourquoi DΩ est-elle la distance de Ω au plan ? »
+- ✓ « (DΩ) est perpendiculaire au plan, et D est dedans » : « Oui : D est le pied de la perpendiculaire issue de Ω. »
+- ✗ « D est le milieu du segment [AC], qui est dedans » : « Un milieu n'a aucune raison d'être le point le plus proche de Ω. » Indice : « Quel point du plan est le plus proche de Ω ? »
+- ✗ « D est le point de [AC] le plus proche de Ω » (C9) : « Sur [AC], oui. Il faut le plus proche dans tout le plan. » Indice : « Quel point du plan est le plus proche de Ω ? »
 
-**28. `seul-distance`, Q** · question 4 (0,5), premier pas
+**28. `seul-rayon`, Q** · question 3 a) (0,5)
+- Scène : « Soit $(S)$ la sphère d'équation $x^2 + y^2 + z^2 - 6x - 8y - 8z + 32 = 0$ ».
+- Texte : « « Déterminer le centre et le rayon de la sphère $(S)$ » » « Que trouves-tu ? »
+- ✓ « (3 ; 4 ; 4) et 3 » : « Oui : le centre est Ω, et R² = 9 + 16 + 16 − 32 = 9. »
+- ✗ « (−3 ; −4 ; −4) et 3 » : « x² − 6x est le début de (x − 3)². » Indice : « Pour quel x le carré (x − 3)² est-il nul ? »
+- ✗ « (3 ; 4 ; 4) et √32 » : « 32 n'est pas R² : les trois carrés complétés comptent. » Indice : « Que faire de −9, −16 et −16 ? »
+
+**29. `seul-contact`, Q** · question 3 b) (0,5)
+- Scène : `tranche`, sans plan : la sphère de centre Ω et de rayon 3 ; « d(Ω,(ABC)) = 3 ».
+- Texte : « « Montrer que le plan $(ABC)$ est tangent à la sphère $(S)$ en un point que l'on déterminera. » » « La distance est égale au rayon : il est tangent. » « En quel point ? »
+- ✓ « En D » : « Oui : D est le pied de la perpendiculaire issue de Ω, et DΩ = 3. »
+- ✗ « En B » : « B est dans le plan, mais ΩB = √14, plus que 3. » Indice : « Quel point du plan est à la distance 3 de Ω ? »
+- ✗ « En Ω » (C10) : « Ω est le centre : il n'est pas dans le plan. » Indice : « Quel point du plan est à la distance 3 de Ω ? »
+
+**30. `seul-distance`, Q** · question 4 (0,5), premier pas
 - Scène : `tranche` : « « Soient $(Q_1)$ et $(Q_2)$ les deux plans parallèles à $(ABC)$ tels que chacun d'eux coupe $(S)$ suivant un cercle de rayon $\sqrt{5}$ » » ; R = 3.
 - Texte : « Le rayon du cercle est donné. » « À quelle distance de Ω sont ces deux plans ? »
 - ✓ « 2 » : « Oui : d² = R² − r² = 9 − 5. »
 - ✗ « √14 » : « d serait plus grand que R : aucun point commun. » Indice : « Dans le triangle rectangle, quel côté est l'hypoténuse ? »
 - ✗ « 3 − √5 » : « Les longueurs se combinent par leurs carrés. » Indice : « Dans le triangle rectangle, quel côté est l'hypoténuse ? »
 
-**29. `seul-paralleles`, Q** · question 4, fin
-- Scène : « 2x + y + 2z + k = 0 » ; Ω(3 ; 4 ; 4) donne 18 + k.
-- Texte : « Plans parallèles à (ABC) : même normale, seule la constante change. » « Il faut |18 + k| / 3 = 2. » « Quelles valeurs de k ? »
-- ✓ « −12 et −24 » : « Oui : 18 + k = 6 ou −6. Un plan de chaque côté de Ω. »
-- ✗ « −12 seulement » : « La valeur absolue donne deux cas, et le sujet annonce deux plans. » Indice : « Quels nombres ont pour valeur absolue 6 ? »
-- ✗ « −7 et −11 » : « Tu as décalé de 2 la constante de (ABC), −9. Une distance se divise par ‖$\vec n$‖. » Indice : « |18 + k| = 6. »
+**31. `seul-paralleles`, Q** · question 4, fin
+- Scène : (ABC) : 2x + y + 2z − 9 = 0 ; Ω(3 ; 4 ; 4) ; un plan parallèle : 2x + y + 2z + k = 0.
+- Texte : « Un plan parallèle à (ABC) a la même normale : seule la constante k change. » « Il doit être à la distance 2 de Ω. » « Que vaut k ? »
+- ✓ « −12 ou −24 » : « Oui : |18 + k|/3 = 2, donc 18 + k = 6 ou −6. Un plan de chaque côté de Ω. »
+- ✗ « −12 seulement » : « La valeur absolue donne deux cas, et le sujet annonce deux plans. » Indice : « Quels nombres ont la même valeur absolue ? »
+- ✗ « −7 ou −11 » : « Tu as décalé −9 de 2. Une distance se divise par ‖$\vec n$‖. » Indice : « Écris la distance de Ω à ce plan, avec k. »
+- Après : « $(Q_1)$ : 2x + y + 2z − 12 = 0 et $(Q_2)$ : 2x + y + 2z − 24 = 0. »
 
 ### Partie 6. Bilan
 
-**30. `fin`**
+**32. `fin`**
 - Retour au tabouret : trois points, un plan, une normale.
 - Quatre lignes : « Trois points : deux vecteurs, un produit vectoriel, une normale. » · « Contrôle : deux produits scalaires nuls. » · « Sa longueur : le parallélogramme. La moitié : le triangle. » · « Divisée par la base : la distance à la droite. »
 - Puis « piège → exercice » (§5).
@@ -305,47 +328,55 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 | | Conception | Étape qui la réfute | Aussi | Gabarit |
 |---|---|---|---|---|
 | C1 | Point, vecteur du plan et normale confondus (`normal-vs-directeur`) | `trois-points` | `savoir`, `deux-conditions`, `bac-geste`, `bac-tangente` | G2 |
-| C2 | Orthogonal à un seul vecteur suffit ; $\vec u \wedge \vec v$ dans le plan | `deux-conditions` | `dresse`, `verifier`, `colineaires`, `alignes` | G1 |
+| C2 | Orthogonal à un seul vecteur suffit ; $\vec u \wedge \vec v$ dans le plan | `deux-conditions` | `dresse`, `colineaires` | G1 |
 | C3 | L'ordre ne compte pas | `ordre` | | G1 |
-| C4 | Signe de la ligne du milieu (`produit-vectoriel-ordre-composantes`) | `milieu` | `premiere`, `rappel`, `seul-milieu` | G1 |
+| C4 | Signe de la ligne du milieu (`produit-vectoriel-ordre-composantes`) | `milieu` | `premiere`, `rappel`, `bac-copie`, `seul-milieu` | G1 |
 | C5 | Multiplier ligne par ligne | `premiere` | `rappel` | G1 |
 | C6 | Vecteurs alignés : rien ne change (`colinearite-mal-testee`) | `colineaires` | `alignes`, `longueur` | G5 |
-| C7 | Produit scalaire et vectoriel confondus (`scalaire-vectoriel-confondus`) | `rectangle` | `bac-distance` | G3 |
-| C8 | Le ½ oublié, ou mis partout (`aire-oubli-demi`) | `moitie` | `hauteur`, `seul-aire`, `bac-distance` | G3, G4 |
-| C9 | La distance à la droite est la distance à un de ses points | `quel-point` | `hauteur` | G4 |
+| C7 | Produit scalaire et vectoriel confondus (`scalaire-vectoriel-confondus`) | `rectangle` | `alignes`, `bac-distance` | G3 |
+| C8 | Le ½ oublié, ou mis partout (`aire-oubli-demi`) | `moitie` | `hauteur`, `distance-droite`, `seul-aire`, `bac-distance` | G3, G4 |
+| C9 | La distance à la droite est la distance à un de ses points | `quel-point` | `hauteur`, `distance-droite`, `seul-pied` | G4 |
 | C10 | Une droite coupe une sphère comme un plan (`secantes-comme-dans-le-plan`) | `droite-sphere` | `bac-tangente`, `seul-contact` | G4 |
 
 ## 6. Au bac
 
 - **Commenté** : 2022 N, exercice 1, entier (3 points).
-- **Mené par l'élève** : 2023 N, exercice 1, entier (3 points) ; le sujet donne $\overrightarrow{D\Omega}$, l'élève n'a pas besoin de la formule de la distance.
-- Le produit vectoriel ouvre 10 exercices sur 16, toujours avec un résultat donné : le contrôle par produits scalaires permet de le refaire jusqu'à tomber juste.
-- L'aire est demandée en 2017 N et 2023 N ; la distance d'un point à une droite en 2017 R, 2022 N, 2023 N et 2025 N, et trois fois sur quatre sans la formule (un angle droit suffit : 2022 N, 2025 N ; l'aire : 2023 N).
+- **Mené par l'élève** : 2023 N, exercice 1 (3 points), toutes les questions ; 2 a) est donnée comme faite. Le sujet donne $\overrightarrow{D\Omega}$ : l'élève n'a pas besoin de la formule de la distance. 2017 R, 2 b) sert dans la partie 4.
+- Le produit vectoriel paraît dans 12 sessions sur 16 et ouvre 9 exercices. Quand le résultat est donné, le contrôle par produits scalaires permet de refaire le calcul jusqu'à tomber juste.
+- L'aire est demandée en 2017 N et 2023 N ; la distance d'un point à une droite en 2017 R, 2022 N, 2023 N et 2025 N, et trois fois sur quatre sans la formule (un angle droit suffit : 2022 N, 2025 N ; l'aire : 2023 N). 2022 R, 1 a) à c), le demande sans le nommer : (ΩA) est perpendiculaire à (Δ), et ΩA = 3 = R.
 
 ## 7. Exercices générés (`exercices/produit-vectoriel.js`, tous `filieres: ['PC','SVT']`)
 
 | Gabarit | Niv. | Capacité | Tirage et questions | Leurres |
 |---|---|---|---|---|
-| G1 `composantes` | 1 | 2.3.4 | Deux vecteurs entiers de −4 à 4 : une composante, puis le vecteur, puis le contrôle | C3, C4, C5 |
+| G1 `composantes` | 1 | 2.3.4 | Deux vecteurs entiers de −4 à 4 : une composante, puis le vecteur, puis le contrôle ; une fois sur quatre avec un paramètre, comme 2025 N, 3 a) | C3, C4, C5 |
 | G2 `plan-trois-points` | 2 | 2.3.2 | Trois points : normale simplifiée, équation | C1 ; constante au mauvais signe |
 | G3 `aire` | 2 | 2.3.1 | Trois points, norme entière une fois sur deux : aire du triangle | C7, C8 |
 | G4 `point-droite` | 2 | 2.3.3, 2.2.6 | Une droite, une sphère : distance du centre, position | C8, C9, C10 |
 | G5 `alignes` | 1 | 2.3.4 | Trois points alignés ou presque : alignés ? | C6 |
 | G6 `type-bac` | 3 | toutes | Forme de 2019 N et 2023 N : produit vectoriel, plan, sphère, position, puis une question (aire, distance, plans parallèles) | tous |
 
+Niveaux 1, 2, 3 : les trois niveaux d'habileté du cadre (SExp 50/35/15) ; la séance tire selon ces poids.
 Rejets : une composante du milieu nulle dans G1 (elle cache C4) ; trois points alignés dans G2, G3 et G6 ; une norme en radical de plus de deux chiffres ; un plan qui passe par O dans G2 (la constante nulle cache l'erreur).
 
 ## 8. Contrôles, histoire, points non sourcés
 
-**Recalculé par script** : (−1 ; 5 ; −3) et ses deux contrôles ; −20 ; (−2 ; −1 ; 1) ; (4 ; 2 ; 2) ; 2022 N : (1 ; 0 ; 1), √2, D(0 ; 1 ; 3), √2 ; 2023 N : (8 ; 4 ; 8), 12, 6, 2, D(1 ; 3 ; 2), ΩB = √14, k = −12 et −24 ; 2017 R : √2 contre 2.
+**Recalculé par script** : (1 ; 2 ; 3) ∧ (2 ; 1 ; 4) = (5 ; 2 ; −3) et ses deux contrôles ; −8 avec le signe faux ; (4 ; 0 ; 0) ∧ (0 ; 3 ; 0) = (0 ; 0 ; 12) ; (−2 ; −1 ; 1) ; (4 ; 2 ; 2) ; 2022 N : (1 ; 0 ; 1), √2, D(0 ; 1 ; 3), √2 ; 2023 N : (8 ; 4 ; 8), 12, 6, 2, D(1 ; 3 ; 2), ΩB = √14, R = 3, k = −12 et −24 ; 2017 R : (2 ; 0 ; 0), √2 contre 2.
 
-**Histoire : une place.** W. R. Hamilton, Dublin, 16 octobre 1843 : les quaternions, où ij = k et ji = −k [S : [lettres publiées par Trinity College Dublin](https://www.maths.tcd.ie/pub/HistMath/People/Hamilton/Letters/BroomeBridge.html), [Wikipedia](https://en.wikipedia.org/wiki/History_of_quaternions), lus par extrait]. Le produit vectoriel en est tiré plus tard ; Gibbs et Heaviside l'isolent dans les années 1880 [V dans la bible, B5]. L'étape dit « donnera », pas « invente le produit vectoriel ».
+**Histoire : une place.** W. R. Hamilton, Dublin, 16 octobre 1843 : les quaternions, où ij = k et ji = −k [S : [lettres publiées par Trinity College Dublin](https://www.maths.tcd.ie/pub/HistMath/People/Hamilton/Letters/BroomeBridge.html), [Wikipedia](https://en.wikipedia.org/wiki/History_of_quaternions), lus par extrait]. Le produit vectoriel en est tiré plus tard ; Gibbs et Heaviside l'isolent ; la bible donne 1901 (B5), la date de leurs premiers travaux est **[À VÉRIFIER]**. Cette phrase n'est pas à l'écran. L'étape dit « donnera », pas « invente le produit vectoriel ».
 
 **Points ouverts.**
 - La règle d'orientation (trois doigts, tire-bouchon) : une fiche, `repere-direct`. Aucun des sujets lus ne demande le sens du vecteur.
-- « Vingt secondes » (`controle`) : un ordre de grandeur, à couper si la voix du produit ne l'admet pas.
+- 2017 R vient du sas : un second lecteur avant la construction de `distance-droite`. 2025 R n'est pas confirmé sur un scan.
 - La notation « ∧ » est celle des sujets.
 
 **Décidé par défaut.** La règle « cache une ligne » est la seule enseignée. En PC, la leçon sur la particule chargée montre la même figure : une phrase de `fin` y renvoie, en PC seulement.
 
 **Fiches** : `produit-vectoriel`, `repere-direct`, `aire-parallelogramme`, `distance-point-droite`, `colineaires`, `hamilton`.
+
+## 9. Critiques traitées (24 décembre 2026)
+
+Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat vérifié avant d'être suivi.
+- **Suivi, bloquants** : nouvelles valeurs à `premiere` ; `milieu` et `verifier` fondues : le contrôle trouve l'erreur, la règle vient après ; les résultats ne sont plus dans les options de `seul-milieu` ; l'aire est constatée sur un calcul (`rectangle`) avant d'être énoncée ; valeurs distinctes à `moitie` et `hauteur` ; 2017 R se calcule ; 2023 N est mené en entier (`seul-pied`, `seul-rayon`).
+- **Suivi** : `dresse` demande combien de vecteurs conviennent ; `trois-points` demande la normale ; l'élève choisit une ligne de `bac-copie` ; citation entière de 2.2.6 ; « repère orthonormé direct » ; décompte des sessions ; paramètre de 2025 N dans G1.
+- **Suivi en partie** : la règle d'orientation reste en fiche : aucun sujet lu ne demande le sens du vecteur.
