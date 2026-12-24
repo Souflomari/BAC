@@ -28,8 +28,8 @@ export function jeuRessort(ctx, O, D) {
   const { lab, setFx } = O;
   const { L, setL, setC, setT, fleche, ou } = D;
   const MUR = 66, OX = 540, PX = 36;                                // le mur, l'origine, 36 unités par cm
-  const RANG = { un: [360, 360], deux: [232, 520], courbe: [168, 168], eau: [150, 150] };
-  const GX0 = 130, GX1 = 930;                                       // le cadre des courbes
+  const RANG = { un: [360, 360], deux: [232, 520], courbe: [180, 180], eau: [160, 160] };
+  const GX0 = 130, GX1 = 880;                                       // le cadre des courbes
 
   /** la durée écoulée : l'inverse de l'adoucissement du lecteur commun, tronçon par tronçon */
   const inv = (k) => (k < 0.5 ? Math.cbrt(k / 4) : 1 - Math.cbrt(2 * (1 - k)) / 2);
@@ -82,7 +82,6 @@ export function jeuRessort(ctx, O, D) {
     E("path", { d: "M-14 -80A12 12 0 0 1 -2 -66", class: "k-ink nofill", "stroke-width": 5, "stroke-linecap": "round" }, m.as);
     // les flèches
     const dbl = (a) => ({ i: fleche(m.g, "ink", 6), a: fleche(m.g, "a", 6.5), li: lab(m.g, 0, 0, a, "nw-g s-ink", "middle"), la: lab(m.g, 0, 0, a, "nw-g s-a", "middle") });
-    m.Fh = E("rect", { class: "s-bg", height: 22 }, m.g);                        // F⃗ se détache du ressort qu'elle longe
     m.F = dbl("*F⃗*");
     m.v = fleche(m.g, "ink", 5); m.vl = lab(m.g, 0, 0, "*v⃗*", "nw-g s-ink", "middle");
     m.P = fleche(m.g, "ink", 6); m.Pl = lab(m.g, 0, 0, "*P⃗*", "nw-g s-ink", "start");
@@ -112,14 +111,15 @@ export function jeuRessort(ctx, O, D) {
     m.plq.setAttribute("x", (cx - 4).toFixed(1)); m.plq.setAttribute("y", sol);
     // les forces : F⃗ s'applique au point d'attache ; sa longueur suit l'écart
     const lF = -x * (p.dispo === "un" ? 40 : 28) * ou(p.F), xa = cx - av, a = p.Fa > 0.5, vF = Math.abs(lF) > 8 ? ou(p.F) : 0;
-    m.Fh.setAttribute("x", (xa + lF * 1.04).toFixed(1)); m.Fh.setAttribute("y", y - 11); m.Fh.setAttribute("width", Math.max(0, -lF * 1.04 - 3).toFixed(1)); m.Fh.style.opacity = vF && lF < 0 ? 1 : 0;
+    // le ressort s'efface un peu sous la flèche qui le longe
+    m.sp.style.opacity = lF < 0 ? 1 - 0.65 * vF : 1; setT(m.G, 12, h > 80 ? 38 : 10);
     for (const [f, t, on] of [[m.F.i, m.F.li, !a], [m.F.a, m.F.la, a]]) {
       f.set(xa, y, xa + lF, y); f.g.style.opacity = on ? vF : 0;
       setT(t, xa + lF * 0.6, y - h / 2 - 6); t.style.opacity = on && Math.abs(lF) > 30 ? vF : 0;
     }
     const lv = o.v * 4.2 * ou(p.v);
     m.v.set(cx, y - h / 2 - 22, cx + lv, y - h / 2 - 22); m.v.g.style.opacity = ou(p.v);
-    setT(m.vl, cx + lv * 0.5, y - h / 2 - 40); m.vl.style.opacity = Math.abs(lv) > 24 ? ou(p.v) : 0;
+    setT(m.vl, cx + lv + Math.sign(lv) * 24, y - h / 2 - 12); m.vl.style.opacity = Math.abs(lv) > 24 ? ou(p.v) : 0;
     m.P.set(cx, y, cx, y + 118 * ou(p.P)); m.P.g.style.opacity = ou(p.P); setT(m.Pl, cx + 16, y + 112); m.Pl.style.opacity = p.P > 0.5 ? ou(p.P) : 0;
     m.R.set(cx, sol, cx, sol - 118 * ou(p.R)); m.R.g.style.opacity = ou(p.R); setT(m.Rl, cx + 16, sol - 104); m.Rl.style.opacity = p.R > 0.5 ? ou(p.R) : 0;
     m.G.style.opacity = p.P > 0.01 || p.R > 0.01 ? 0 : 1;
@@ -132,7 +132,7 @@ export function jeuRessort(ctx, O, D) {
     c.ax = E("path", { class: "k-ink nofill", "stroke-width": 2.5 }, c.g);
     c.tx = E("g", {}, c.g);
     c.nom = lab(c.g, GX0 + 12, 0, nom, "nw-l s-ink", "start");
-    c.t = lab(c.g, GX1 + 14, 0, "*t* (s)", "nw-s s-c", "start");
+    c.t = lab(c.g, GX1 + 22, 0, "*t* (s)", "nw-s s-c", "start");
     c.tr = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, c.g);
     c.pt = E("circle", { r: 9, class: "s-a" }, c.g);
     return c;
@@ -149,10 +149,10 @@ export function jeuRessort(ctx, O, D) {
     if (c.cle !== cle) {
       c.cle = cle; c.tx.textContent = "";
       const n = p.tmax > 3 ? 1 : 0.5;
-      for (let u = n; u <= p.tmax - 0.01; u += n) lab(c.tx, X(u), yc + 32, fr(u, n < 1 ? 1 : 0), "nw-s s-c", "middle");
+      for (let u = n; u <= p.tmax - 0.01; u += n) lab(c.tx, X(u), y1 + 30, fr(u, n < 1 ? 1 : 0), "nw-s s-c", "middle");
       if (yp > 0) for (let v = -Math.floor(ym / yp) * yp; v <= ym + 1e-6; v += yp) lab(c.tx, GX0 - 12, Y(v) + 9, Math.abs(v) < 1e-6 ? "0" : fr(v, yp % 1 ? 1 : 0), "nw-s s-c", "end");
     }
-    setT(c.nom, GX0 + 12, y0 - 6); setT(c.t, GX1 - 24, yc - 14);
+    setT(c.nom, GX0 + 12, y0 - 6); setT(c.t, GX1 + 22, yc + 9);
     const fin = plein ? p.tmax : clamp(t, 0, p.tmax), n = Math.max(2, Math.round((fin / p.tmax) * 260));
     let s = "";
     for (let i = 0; i <= n; i++) { const u = (fin * i) / n; s += `${i ? "L" : "M"}${X(u).toFixed(1)} ${Y(fn(u)).toFixed(1)}`; }
@@ -184,7 +184,7 @@ export function jeuRessort(ctx, O, D) {
       if (p.dispo === "deux") poser(r.m2, y2, pos(o2, t), h2[0], h2[1], p, { axe: p.axe, r: p.r2, n: p.n2, v: vit(o2, t) });
       setFx(r.ch, `*t* = ${fr(t, 2)} s`); r.ch.style.opacity = ou(p.chrono);
       // les courbes
-      const o = ou(p.gx), c2 = ou(p.c2), y0 = eau ? 440 : 318, yb = 660 - 202 * c2;
+      const o = ou(p.gx), c2 = ou(p.c2), y0 = eau ? 450 : 330, yb = 660 - 196 * c2;
       r.cx.g.style.opacity = o; r.cx.g.style.display = o > 0 ? "" : "none";
       const estV = p.q2 !== "a";
       r.cv.g.style.display = o * c2 > 0 && estV ? "" : "none"; r.ca.g.style.display = o * c2 > 0 && !estV ? "" : "none";
@@ -195,7 +195,7 @@ export function jeuRessort(ctx, O, D) {
         if (c2 > 0) {
           const c = estV ? r.cv : r.ca; c.g.style.opacity = o * ou(c2 * 2 - 1);
           const am = (estV ? w : w * w) * (p.X / 100), pas = estV ? 0.1 : 1, ym = Math.max(pas * 2, Math.ceil((am * 1.08) / pas) * pas);
-          poserCadre(c, p, 520, 690, estV ? (u) => vit(o1, u) / 100 : (u) => acc(o1, u) / 100, ym, pas, estV ? 0.2 : 2, t, p.plein);
+          poserCadre(c, p, 530, 662, estV ? (u) => vit(o1, u) / 100 : (u) => acc(o1, u) / 100, ym, pas, estV ? 0.2 : 2, t, p.plein);
         }
         const tA = p.T, tB = 1.25 * p.T;
         r.A.setAttribute("transform", `translate(${q.X(tA).toFixed(1)} ${q.Y(pos(o1, tA)).toFixed(1)})`);

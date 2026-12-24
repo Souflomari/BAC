@@ -29,10 +29,10 @@ export function scenesB(ctx, O, FIN) {
     if (o.gv) for (let k = Math.ceil(o.v0 / o.gv - 1e-6); k * o.gv <= o.v1 + 1e-6; k++) d += `M${o.x0} ${Y(k * o.gv).toFixed(1)}H${o.x1}`;
     if (d) E("path", { d, class: "k-dim nofill", "stroke-width": 1.2, opacity: 0.45 }, g);
     E("path", { d: `M${o.x0} ${o.y0 - 16}V${o.y1}M${o.x0} ${Y(0)}H${o.x1 + 16}`, class: "k-ink nofill", "stroke-width": 2.5 }, g);
-    (o.lu || []).forEach(([u, s, dx]) => { L(g, "k-ink", 2.5, X(u), Y(0) - 5, X(u), Y(0) + 5); lab(g, X(u) + (dx || 0), Y(0) + 34, s, "nw-s s-c", "middle"); });
+    (o.lu || []).forEach(([u, s, dx]) => { L(g, "k-ink", 2.5, X(u), Y(0) - 5, X(u), Y(0) + 5); lab(g, X(u) + (dx || 0), o.bas ? o.y1 + 32 : Y(0) + 34, s, "nw-s s-c", "middle"); });
     (o.lv || []).forEach(([v, s]) => { L(g, "k-ink", 2.5, o.x0 - 5, Y(v), o.x0 + 5, Y(v)); lab(g, o.x0 - 14, Y(v) + 9, s, "nw-s s-c", "end"); });
     if (o.nv) lab(g, o.x0 + 14, o.y0 - 8, o.nv, "nw-l s-ink", "start");
-    if (o.nu) lab(g, o.x1 + 16, Y(0) - 14, o.nu, "nw-s s-c", "end");
+    if (o.nu) lab(g, o.x1 + 26, Y(0) + 9, o.nu, "nw-s s-c", "start");
     return { X, Y };
   }
   const trace = (fn, u0, u1, G, n = 260) => { let d = ""; for (let i = 0; i <= n; i++) { const u = u0 + ((u1 - u0) * i) / n; d += `${i ? "L" : "M"}${G.X(u).toFixed(1)} ${G.Y(fn(u)).toFixed(1)}`; } return d; };
@@ -48,7 +48,7 @@ export function scenesB(ctx, O, FIN) {
         s.rgN = fns.map((f, i) => {
           const y0 = 132 + i * 196, G = graphe(g, { x0: 90, x1: 900, y0, y1: y0 + 140, u: 4, v0: -1.1, v1: 1.1, nv: "", nu: i === 2 ? "*t*" : "" });
           lab(g, 44, y0 + 80, "*x*", "nw-l s-ink", "middle");
-          plein(g, f, 4, G); return lab(g, 890, y0 + 2, noms[i], "nw-g s-a", "end");
+          plein(g, f, 4, G); return lab(g, 890, y0 - 14, noms[i], "nw-g s-a", "end");
         });
       },
       render(s) { s.rgN.forEach((t) => (t.style.opacity = ou(s.p.rv))); },
@@ -70,7 +70,7 @@ export function scenesB(ctx, O, FIN) {
       build(g, s) {
         const P = [["le moteur", EXC.Te, 0.8], ["le solide, laissé seul", EXC.T0, 0.8], ["le solide, entraîné par le moteur", EXC.Te, 0.9]];
         s.exG = P.map(([n, T, a], i) => {
-          const y0 = 146 + i * 196, G = graphe(g, { x0: 70, x1: 910, y0, y1: y0 + 122, u: 6, v0: -1, v1: 1, gu: 1, lu: i === 2 ? [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"]] : [], nu: i === 2 ? "*t* (s)" : "" });
+          const y0 = 146 + i * 196, G = graphe(g, { x0: 70, x1: 880, y0, y1: y0 + 122, u: 6, v0: -1, v1: 1, gu: 1, lu: i === 2 ? [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"]] : [], nu: i === 2 ? "*t* (s)" : "" });
           lab(g, 86, y0 - 12, n, "nw-l s-ink", "start");
           const f = (u) => a * Math.cos((2 * PI * u) / T);
           if (i < 2) { plein(g, f, 6, G); return null; }
@@ -98,7 +98,7 @@ export function scenesB(ctx, O, FIN) {
     },
     lirev: {
       build(g, s) {
-        const G = graphe(g, { x0: 130, x1: 900, y0: 170, y1: 640, u: 4, v0: -0.25, v1: 0.25, gu: 0.5, gv: 0.05, lu: [[1, "1"], [2, "2"], [3, "3"]], lv: [[0.1, "0,1"], [0, "0"], [-0.1, "−0,1"]], nv: "*v*_{x} (m·s^{−1})", nu: "*t* (s)" });
+        const G = graphe(g, { bas: 1, x0: 130, x1: 880, y0: 170, y1: 640, u: 4, v0: -0.25, v1: 0.25, gu: 0.5, gv: 0.05, lu: [[1, "1"], [2, "2"], [3, "3"]], lv: [[0.1, "0,1"], [0, "0"], [-0.1, "−0,1"]], nv: "*v*_{x} (m·s^{−1})", nu: "*t* (s)" });
         plein(g, (u) => -LV.V * Math.sin((2 * PI * u) / LV.T), 4, G);
         s.lvR = E("g", {}, g); point(s.lvR, G.X(1.5), G.Y(LV.V)); lab(s.lvR, G.X(1.5) + 18, G.Y(LV.V) - 14, "*V*_{max}", "nw-g s-a", "start");
       },

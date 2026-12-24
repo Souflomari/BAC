@@ -1,6 +1,6 @@
 /**
  * Catalogue d'apprentissage de la leçon `oscillateur-elastique` (format v3)
- * et de ses 7 gabarits d'exercices.
+ * et de ses 8 gabarits d'exercices.
  *
  * DÉRIVÉ PAR LECTURE de `components/pilote/oscillateur-elastique-moteur.js` (les étapes à options, leur
  * `indice` et leur `fb`) et de `components/pilote/exercices/oscillateur-elastique.js` (les libellés `erreur`,
@@ -127,7 +127,7 @@ export const OSCILLATEUR_ELASTIQUE: CatalogueLecon = {
       },
     },
     "oe-lire-va": {
-      capacites: ["pc-sm 1.4.4.5", "pc-pc 1.4.4.5", "pc-svt 1.4.3.5", "pc-sm 1.4.4.6", "pc-pc 1.4.4.6", "pc-svt 1.4.3.6", "pc-sm 1.4.4.8", "pc-pc 1.4.4.8", "pc-svt 1.4.3.8", "pc-sm 1.4.4.11", "pc-pc 1.4.4.11", "pc-svt 1.4.3.11"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.4.6", "pc-pc 1.4.4.6", "pc-svt 1.4.3.6", "pc-sm 1.4.4.5", "pc-pc 1.4.4.5", "pc-svt 1.4.3.5", "pc-sm 1.4.4.8", "pc-pc 1.4.4.8", "pc-svt 1.4.3.8", "pc-sm 1.4.4.11", "pc-pc 1.4.4.11", "pc-svt 1.4.3.11"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "demi-période prise pour T₀": "osc.demi-periode",
         "hauteur de la courbe prise pour Xₘ": "osc.hauteur-longueur",
@@ -141,18 +141,23 @@ export const OSCILLATEUR_ELASTIQUE: CatalogueLecon = {
       },
     },
     "oe-mesures": {
-      capacites: ["pc-sm 1.4.4.3", "pc-pc 1.4.4.3", "pc-svt 1.4.3.3", "pc-sm 1.4.4.4", "pc-pc 1.4.4.4", "pc-svt 1.4.3.4", "pc-sm 1.4.4.11", "pc-pc 1.4.4.11", "pc-svt 1.4.3.11", "pc-sm 1.4.4.12", "pc-pc 1.4.4.12", "pc-svt 1.4.3.12"], niveau: 2, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.4.11", "pc-pc 1.4.4.11", "pc-svt 1.4.3.11"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "régime apériodique mal reconnu": "osc.regimes-confondus",
-        "le frottement oublié": "osc.regimes-confondus",
-        "demi-pseudo-période": "osc.demi-periode",
-        "durée totale prise pour T": "inattention",
-        "solide et fluide permutés": "osc.enveloppe",
-        "la pseudo-période suit l’amplitude": "osc.amplitude-periode",
         "durée totale prise pour T₀": "inattention",
         "carrés oubliés": "osc.racine",
         "2π oublié": "osc.deux-pi",
         "période proportionnelle à la masse": "osc.racine",
+      },
+    },
+    "oe-amorti": {
+      capacites: ["pc-sm 1.4.4.3", "pc-pc 1.4.4.3", "pc-svt 1.4.3.3", "pc-sm 1.4.4.4", "pc-pc 1.4.4.4", "pc-svt 1.4.3.4", "pc-sm 1.4.4.12", "pc-pc 1.4.4.12", "pc-svt 1.4.3.12"], niveau: 2, optionsQcm: 3,
+      erreurs: {
+        "le frottement oublié": "osc.regimes-confondus",
+        "régime apériodique mal reconnu": "osc.regimes-confondus",
+        "demi-pseudo-période": "osc.demi-periode",
+        "durée totale prise pour T": "inattention",
+        "solide et fluide permutés": "osc.enveloppe",
+        "la pseudo-période suit l’amplitude": "osc.amplitude-periode",
       },
     },
     "oe-resonance": {

@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * Les 7 gabarits d'exercices de la leçon « L'oscillateur élastique » (plan : docs/refonte/specs/oscillateur-elastique.md §7).
+ * Les 8 gabarits d'exercices de la leçon « L'oscillateur élastique » (plan : docs/refonte/specs/oscillateur-elastique.md §7).
  * Chaque réponse est calculée par le code ; un piège à moins de deux tolérances de la réponse, ou d'un autre piège, est
  * rejeté. Tolérance : 2 % pour un calcul depuis des valeurs imprimées, 12 % pour ce qui se lit sur une figure (elle porte un
  * quadrillage et les points utiles tombent sur des nœuds) et pour ce qui se calcule depuis cette lecture.
@@ -50,18 +50,18 @@ function fl(x1, y1, x2, y2, c = ENC, w = 3) {
  * `nomV` : le nom de l'axe vertical ; un nombre tous les deux carreaux
  */
 function figCourbe({ fn, dt, nt, dv, nv, nomV, alt, crete }) {
-  const x0 = 58, k = 312 / nt, W = 400, kv = Math.min(30, 100 / nv), yc = 38 + nv * kv, H = yc + nv * kv + 16;
+  const x0 = 58, k = 286 / nt, W = 400, kv = Math.min(30, 100 / nv), yc = 38 + nv * kv, H = yc + nv * kv + 26;
   const X = (t) => x0 + (t / dt) * k, Y = (v) => yc - (v / dv) * kv; let g = "";
   for (let i = 1; i <= nt; i++) g += ln(x0 + i * k, yc - nv * kv, x0 + i * k, yc + nv * kv, GRIS, 0.9, ' stroke-opacity="0.5"');
   for (let j = -nv; j <= nv; j++) if (j) g += ln(x0, yc - j * kv, x0 + nt * k, yc - j * kv, GRIS, 0.9, ' stroke-opacity="0.5"');
-  g += fl(x0, yc + nv * kv, x0, 14, ENC, 2) + fl(x0, yc, W - 6, yc, ENC, 2);
+  g += fl(x0, yc + nv * kv, x0, 14, ENC, 2) + fl(x0, yc, 357, yc, ENC, 2);
   for (let j = -nv; j <= nv; j++) if (j % 2 === 0) g += txt(x0 - 8, yc - j * kv + 6, (j < 0 ? "−" : "") + net(Math.abs(j) * dv), "end", GRIS, 16);
-  for (let i = 2; i < nt; i += 2) g += txt(x0 + i * k, yc + 20, net(i * dt), "middle", GRIS, 16);
-  g += txt(x0 + 12, 24, nomV, "start") + txt(W - 4, yc - 12, `${it("t")} (s)`, "end");
+  for (let i = 2; i < nt; i += 2) g += txt(x0 + i * k, yc + nv * kv + 19, net(i * dt), "middle", GRIS, 16);
+  g += txt(x0 + 12, 24, nomV, "start") + txt(361, yc + 6, `${it("t")} (s)`, "start");
   let d = ""; const n = 300, tm = nt * dt;
   for (let i = 0; i <= n; i++) { const t = (tm * i) / n; d += `${i ? "L" : "M"}${X(t).toFixed(1)} ${Y(fn(t)).toFixed(1)}`; }
   g += `<path d="${d}" fill="none" stroke="${ENC}" stroke-width="3" stroke-linejoin="round"/>`;
-  if (crete) g += `<circle cx="${X(crete[0]).toFixed(1)}" cy="${Y(crete[1]).toFixed(1)}" r="6" fill="${ACC}"/>${txt(X(crete[0]) + 12, Y(crete[1]) + (crete[1] > 0 ? 20 : -8), "M", "start", ACC, 20)}`;
+  if (crete) g += `<circle cx="${X(crete[0]).toFixed(1)}" cy="${Y(crete[1]).toFixed(1)}" r="6" fill="${ACC}"/>${txt(X(crete[0]), Y(crete[1]) + (crete[1] > 0 ? -11 : 26), "M", "middle", ACC, 20)}`;
   return svg(W, Math.round(H), alt, g);
 }
 /** le montage : mur, ressort, solide écarté ; s = 1 : l'axe va vers la droite */
@@ -279,7 +279,7 @@ const GABARITS = [
     id: "oe-lire-va",
     titre: "Une courbe qui n’est pas la position",
     niveau: 3,
-    capacites: capa(5, 6, 8, 11),
+    capacites: capa(6, 5, 8, 11),
     erreurs: ["demi-période prise pour T₀", "hauteur de la courbe prise pour Xₘ", "facteur du mauvais côté", "un seul facteur 2π/T₀", "2π oublié", "grammes non convertis", "carrés oubliés", "vitesse mal reliée à la position", "accélération du signe de x"],
     gen(h) {
       const acc = h.pick([true, false]), m = 50 * h.int(2, 12);
@@ -323,36 +323,45 @@ const GABARITS = [
     },
   },
 
-  /* 6 : des mesures */
+  /* 6 : un tableau de mesures */
   {
     id: "oe-mesures",
     titre: "Exploiter des mesures",
     niveau: 2,
-    capacites: capa(3, 4, 11, 12),
-    erreurs: ["durée totale prise pour T₀", "carrés oubliés", "période proportionnelle à la masse", "2π oublié", "demi-pseudo-période", "durée totale prise pour T", "régime apériodique mal reconnu", "le frottement oublié", "solide et fluide permutés", "la pseudo-période suit l’amplitude"],
+    capacites: capa(11),
+    erreurs: ["durée totale prise pour T₀", "carrés oubliés", "période proportionnelle à la masse", "2π oublié"],
     gen(h) {
-      if (h.pick(["tp", "amorti"]) === "tp") {
-        const t = tire(() => {
-          const K = h.int(8, 30), ms = [100, 200, 300, 400], d = ms.map((m) => +(10 * periode(m / 1000, K) * (1 + h.int(-6, 6) / 1000)).toFixed(1)), i = h.int(1, 2), m2 = h.pick([600, 800, 900]);
-          return { K, ms, d, i, m2, T: d[i] / 10 };
-        }, (s) => s.T >= 0.35 && s.T <= 1.6 && Math.abs(s.T - 1) > 0.08);
-        const m = t.ms[t.i] / 1000, K = (4 * PI * PI * m) / t.T ** 2, T2 = t.T * Math.sqrt(t.m2 / t.ms[t.i]);
-        return {
-          enonce: `<p>On accroche des solides de masses différentes au même ressort horizontal. À chaque fois, on chronomètre 10 oscillations. ${PROPRE}</p>${tableau([["$m$ (g)", ...t.ms.map(String)], ["durée de 10 oscillations (s)", ...t.d.map((x) => x.toFixed(1).replace(".", ","))]])}`,
-          questions: [
-            nombre(`Donner la période propre pour $m=${t.ms[t.i]}${u("g")}$.`, t.T, TOL, "s", "Combien d’oscillations a-t-on chronométrées ?", [[t.d[t.i], "C’est la durée de 10 oscillations.", "durée totale prise pour T₀"]], "T₀ à partir de 10 oscillations"),
-            nombre("Avec cette mesure, calculer la raideur $K$ du ressort.", K, { rel: 0.04 }, "N·m⁻¹", "Élève $T_0=2\\pi\\sqrt{\\dfrac{m}{K}}$ au carré, et mets $m$ en kilogrammes.", [
-              [(2 * PI * m) / t.T, "Tu as oublié les carrés.", "carrés oubliés"],
-              [m / t.T ** 2, "Tu as oublié le facteur $4\\pi^2$.", "2π oublié"]], "K = 4π²·m/T₀²"),
-            nombre(`Prévoir la période propre pour une masse de $${t.m2}${u("g")}$.`, T2, { rel: 0.05 }, "s", "La période suit la racine carrée de la masse.", [[(t.T * t.m2) / t.ms[t.i], "La période n’est pas proportionnelle à la masse. Vérifie dans le tableau : de 100 à 400 g, la durée est-elle multipliée par 4 ?", "période proportionnelle à la masse"]], "T₀ suit la racine de m"),
-          ],
-          correction: [
-            { tex: `T_0=\\dfrac{${nb(t.d[t.i], 3)}}{10}=${nb(t.T)}${u("s")}`, r: "chronométrer 10 oscillations réduit l’erreur de mesure" },
-            { tex: `K=\\dfrac{4\\pi^2\\,m}{T_0^2}=${nb(K)}${NM}`, r: "une autre colonne donne une valeur voisine : les mesures ne sont jamais parfaites" },
-            { tex: `T_0'=2\\pi\\sqrt{\\dfrac{${netT(t.m2 / 1000)}}{${nb(K)}}}=${nb(T2)}${u("s")}` },
-          ],
-        };
-      }
+      const t = tire(() => {
+        const K = h.int(8, 30), ms = [100, 200, 300, 400], d = ms.map((m) => +(10 * periode(m / 1000, K) * (1 + h.int(-6, 6) / 1000)).toFixed(1)), i = h.int(1, 2), m2 = h.pick([600, 800, 900]);
+        return { K, ms, d, i, m2, T: d[i] / 10 };
+      }, (s) => s.T >= 0.35 && s.T <= 1.6 && Math.abs(s.T - 1) > 0.08);
+      const m = t.ms[t.i] / 1000, K = (4 * PI * PI * m) / t.T ** 2, T2 = t.T * Math.sqrt(t.m2 / t.ms[t.i]);
+      return {
+        enonce: `<p>On accroche des solides de masses différentes au même ressort horizontal. À chaque fois, on chronomètre 10 oscillations. ${PROPRE}</p>${tableau([["$m$ (g)", ...t.ms.map(String)], ["durée de 10 oscillations (s)", ...t.d.map((x) => x.toFixed(1).replace(".", ","))]])}`,
+        questions: [
+          nombre(`Donner la période propre pour $m=${t.ms[t.i]}${u("g")}$.`, t.T, TOL, "s", "Combien d’oscillations a-t-on chronométrées ?", [[t.d[t.i], "C’est la durée de 10 oscillations.", "durée totale prise pour T₀"]], "T₀ à partir de 10 oscillations"),
+          nombre("Avec cette mesure, calculer la raideur $K$ du ressort.", K, { rel: 0.04 }, "N·m⁻¹", "Élève $T_0=2\\pi\\sqrt{\\dfrac{m}{K}}$ au carré, et mets $m$ en kilogrammes.", [
+            [(2 * PI * m) / t.T, "Tu as oublié les carrés.", "carrés oubliés"],
+            [m / t.T ** 2, "Tu as oublié le facteur $4\\pi^2$.", "2π oublié"]], "K = 4π²·m/T₀²"),
+          nombre(`Prévoir la période propre pour une masse de $${t.m2}${u("g")}$.`, T2, { rel: 0.05 }, "s", "La période suit la racine carrée de la masse.", [[(t.T * t.m2) / t.ms[t.i], "La période n’est pas proportionnelle à la masse. Vérifie dans le tableau : de 100 à 400 g, la durée est-elle multipliée par 4 ?", "période proportionnelle à la masse"]], "T₀ suit la racine de m"),
+        ],
+        correction: [
+          { tex: `T_0=\\dfrac{${nb(t.d[t.i], 3)}}{10}=${nb(t.T)}${u("s")}`, r: "chronométrer 10 oscillations réduit l’erreur de mesure" },
+          { tex: `K=\\dfrac{4\\pi^2\\,m}{T_0^2}=${nb(K)}${NM}`, r: "une autre colonne donne une valeur voisine : les mesures ne sont jamais parfaites" },
+          { tex: `T_0'=2\\pi\\sqrt{\\dfrac{${netT(t.m2 / 1000)}}{${nb(K)}}}=${nb(T2)}${u("s")}` },
+        ],
+      };
+    },
+  },
+
+  /* 7 : un enregistrement amorti */
+  {
+    id: "oe-amorti",
+    titre: "Des crêtes qui baissent",
+    niveau: 2,
+    capacites: capa(3, 4, 12),
+    erreurs: ["demi-pseudo-période", "durée totale prise pour T", "régime apériodique mal reconnu", "le frottement oublié", "solide et fluide permutés", "la pseudo-période suit l’amplitude"],
+    gen(h) {
       const solide = h.pick([true, false]), n = h.pick([2, 4]), dt = h.pick([0.1, 0.2, 0.25, 0.5]), T = n * dt;
       const X0 = 5, dec = 1, q = 0.6;                                  // crêtes : 5 ; 4 ; 3 ; 2 ou 5 ; 3 ; 1,8 ; 1,1
       const w = (2 * PI) / T;
@@ -361,7 +370,7 @@ const GABARITS = [
       const cr = solide ? [5, 4, 3, 2] : [5, 3, 1.8, 1.1], ordre = h.pick(["solide", "fluide"]);
       const nt = 3 * n + (n === 2 ? 1 : 0);
       return {
-        enonce: `<p>On lâche un solide accroché à un ressort horizontal. On enregistre sa position. Les crêtes sont à ${cr.slice(0, 4).map((x) => net(x)).join(" ; ")} cm.</p>`,
+        enonce: `<p>On lâche un solide accroché à un ressort horizontal. On enregistre sa position. Les crêtes sont à ${cr.slice(0, 4).map((x) => net(x)).join(" ; ")} cm.</p>`,
         figure: figCourbe({ fn: solide ? fSol : fFlu, dt, nt, dv: 1, nv: 5, nomV: `${it("x")} (cm)`, alt: `Courbe x(t) dont les crêtes baissent, sur quadrillage : un carreau vaut 1 cm en hauteur et ${net(dt)} s en largeur` }),
         questions: [
           qcm(h, "Le régime de ces oscillations est…", "pseudo-périodique", [["périodique", "En régime périodique, toutes les crêtes ont la même hauteur.", "le frottement oublié"], ["apériodique", "Apériodique veut dire sans oscillation. Ici, le solide repasse plusieurs fois par O.", "régime apériodique mal reconnu"]], "reconnaître le régime"),
@@ -379,7 +388,7 @@ const GABARITS = [
     },
   },
 
-  /* 7 : l'excitateur et la résonance */
+  /* 8 : l'excitateur et la résonance */
   {
     id: "oe-resonance",
     titre: "Un système entraîné",

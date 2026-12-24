@@ -6,7 +6,7 @@ const O = (...n) => n.flatMap((k) => [`pc-sm 1.4.4.${k}`, `pc-pc 1.4.4.${k}`, `p
 const C = (id) => `osc.${id}`;
 const q = (caps, ...labs) => [caps, ...labs.map((x) => (x === "-" || x === "i" || x.includes(".") ? x : C(x)))];
 export default {
-  nom: "OSCILLATEUR_ELASTIQUE", matiere: "physique", entete: entete("oscillateur-elastique", 7, false).replace("2026-11-24", "2026-12-24"),
+  nom: "OSCILLATEUR_ELASTIQUE", matiere: "physique", entete: entete("oscillateur-elastique", 8, false).replace("2026-11-24", "2026-12-24"),
   nouvelles: [],
   caps: {
     RAPPEL: O(5), LIRE: O(6, 9), EQ: O(7), SOLUTION: O(7, 8), T0: O(10), PERIODE: O(11), DERIVER: O(8), PHASE: O(9), COURBE: O(6, 8),
@@ -95,6 +95,8 @@ export default {
       "carrés oubliés": C("racine"),
       "période proportionnelle à la masse": C("racine"),
       "2π oublié": C("deux-pi"),
+    },
+    "oe-amorti": {
       "demi-pseudo-période": C("demi-periode"),
       "durée totale prise pour T": "i",
       "régime apériodique mal reconnu": C("regimes-confondus"),
