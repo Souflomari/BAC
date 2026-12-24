@@ -97,11 +97,11 @@ export const CONDITIONNELLES: CatalogueLecon = {
       capacites: ["maths-sexp 2.5.3", "maths-sm 2.3.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "un chemin oublié": "den.cas-separes",
-        "départ cru à chances égales": "cond.depart-egal",
-        "opérations de l’arbre confondues": "cond.arbre-operations",
         "les deux sens de « sachant » échangés": "cond.sens-echange",
         "« sachant » et « à la fois » confondus": "cond.inter-sachant",
         "l’information oubliée": "cond.univers-garde",
+        "départ cru à chances égales": "cond.depart-egal",
+        "opérations de l’arbre confondues": "cond.arbre-operations",
       },
     },
     "independance": {
@@ -121,12 +121,12 @@ export const CONDITIONNELLES: CatalogueLecon = {
       erreurs: {
         "indépendance supposée": "cond.produit-suppose",
         "ordre compté à tort": "den.ordre-mal-retire",
-        "un chemin oublié": "den.cas-separes",
         "« sachant » et « à la fois » confondus": "cond.inter-sachant",
         "indépendants et incompatibles confondus": "cond.independants-incompatibles",
         "les deux sens de « sachant » échangés": "cond.sens-echange",
         "la barre lue comme une division": "cond.barre-division",
         "l’information oubliée": "cond.univers-garde",
+        "un chemin oublié": "den.cas-separes",
         "égalité jugée sur des arrondis": "cond.egalite-arrondie",
       },
     },

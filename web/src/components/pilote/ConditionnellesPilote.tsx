@@ -22,7 +22,7 @@ export function ConditionnellesPilote() {
       pourquoi={
         <>
           <li>
-            <b>Ton test est positif.</b> Es-tu malade ? Tu paries, puis tu comptes.
+            <b>Ton test est positif.</b> Es-tu malade ? Tu paries, puis tu comptes.
           </li>
           <li>
             <b>Une information fait sortir des cas du jeu.</b> Tu recomptes parmi ceux qui restent.
