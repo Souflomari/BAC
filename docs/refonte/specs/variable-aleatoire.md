@@ -494,3 +494,38 @@ Changé en écrivant :
 | `seul-produit` | 1/4 | 1/18 = 1/6 × 2/6 : la boule reçue oubliée en haut |
 | `bac-esperance` | une troisième ligne d'une autre forme | 0 × 1/3 + 1 × 1/3 + 2 × 1/3 |
 | `bac-controle` | des phrases de longueurs différentes | trois options de même forme |
+
+## 11. Relectures de la leçon écrite (24 décembre 2026)
+
+Trois lecteurs neufs : la science, les exercices, le navigateur. Chaque constat a été revérifié avant d'être corrigé.
+
+### Corrigé
+
+| Où | Défaut | Correction |
+|---|---|---|
+| `somme` | le cadre vide de la colonne manquante avait la hauteur de la réponse, 4/10 | un « ? » |
+| `galton` | les parois passaient par le milieu des colonnes de billes | parois décalées d'une demi-case |
+| les cinq paris | la bonne option toujours en deuxième (un pari garde l'ordre de l'auteur) | places variées |
+| `variance`, autre explication | notes 0 et 2, moyenne 1 : les trois options donnaient 1 | notes 0 et 4 : 4, 6 et 36 |
+| `moyenne-bin` | « Contrôle » suivait deux formules et n'en contrôlait qu'une | V(X) = 2/3 contrôlée aussi |
+| `gain` | une seule option portait « −5 » | quatrième option, (1/2, 1/2, −5) |
+| `moyenne-carres`, `centre` | options et formule plus larges qu'un écran de 360 px | le terme de la valeur 0 n'est pas écrit ; la formule tient sur deux lignes |
+| `centre` | « 1,7 » écrit sous la graduation 2 | à gauche de la pointe |
+| `seul-trois` | « B » désignait à la fois l'événement et les boules blanches | boules sans lettre |
+| `bac-geste`, `seul-produit` | coupes de la citation non signalées | « […] » |
+| `fin` | « non : un chemin après l'autre » faux pour 2017 R, où l'on compte ; deux étapes rangées sous un mauvais diagnostic | règle et diagnostics corrigés |
+| exercice 2 | lire p(X ≥ s) à l'envers donnait parfois la bonne valeur ; une valeur atteinte par deux erreurs | ces tirages sont rejetés |
+| exercice 5 | la question 4 donnait la réponse d'une autre ; une seule réponse juste par question n'était pas dit ; expériences sans numéro | cas remplacé, énoncé complété, expériences numérotées |
+| exercice 6, produit | la moyenne simple parfois égale à l'espérance | tirages rejetés |
+| exercices 4, 6 et 7 | libellés d'erreur qui contredisaient leur retour ; p donné sans dire d'où il vient | trois libellés neufs, une ligne ajoutée |
+
+### Laissé, avec la raison
+
+- La variété des formes « arrêt » et « 2010 » est petite (5 et 6 énoncés) : les nombres qui gardent une loi simple sont rares.
+- La planche a quatre rangées, celle de Galton davantage : la scène le dit.
+
+### Non vérifié
+
+- « Différents paramètres », dans le cadre officiel, lu comme E, V et σ : notre lecture, aucune source ne le précise.
+- La notation C avec les deux indices et « Card Ω » : mêmes réserves que la leçon 1.
+- Koenig et Bernoulli ne sont pas affichés : leurs dates n'ont pas été vérifiées.
