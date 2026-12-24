@@ -113,6 +113,7 @@ entries:
       [[figure:2011-r-x1-figure-1]]
     questions:
       - id: q1
+        revoir: pilote/rotation
         stem: |-
           **(1,5 pt)** **1-1-** En appliquant la deuxième loi de Newton et la R.F.D en cas de rotation sur le système (Poulie, $S_1$, fil), montrer que l'accélération $a_{G_1}$ du mouvement de $G_1$ est :
 
@@ -153,6 +154,7 @@ entries:
               On multiplie numérateur et dénominateur par r carré : on
               retrouve exactement la forme demandée.
       - id: q2
+        revoir: pilote/rotation
         stem: |-
           **(0,75 pt)** **1-2-** L'étude expérimentale du mouvement de $G_1$ a permis d'établir l'équation horaire $z = 0{,}2\,t^2$, avec $z$ en mètre et $t$ en seconde. Déterminer le moment d'inertie $J_\Delta$ de la poulie $(\mathcal{P})$ par rapport à l'axe $(\Delta)$.
         reasoning: |-
@@ -237,6 +239,7 @@ entries:
       On étudie le mouvement du système mécanique $\{(C)\,;\,(\mathcal{S})\}$ dans un repère lié à un référentiel terrestre supposé galiléen. On repère la position d'un point du cylindre à chaque instant $t$ par son abscisse angulaire $\theta$, et la position du centre d'inertie $G$ de $(C)$ par son abscisse $x$ suivant l'axe $(O, \vec{i})$.
     questions:
       - id: q1
+        revoir: pilote/rotation
         stem: |-
           **1-** L'équation horaire du mouvement d'un point du cylindre $(\mathcal{S})$ s'écrit : $\theta(t) = 20\,t^2$, avec $\theta$ en rad et $t$ en s.
 
@@ -258,6 +261,7 @@ entries:
           - math: '\boxed{a_G = 4\ \text{m/s}^2}'
             note: "Valeur donnée par l'énoncé, bien vérifiée."
       - id: q2
+        revoir: pilote/rotation
         stem: |-
           **1-2-** (0,75 pt) Déterminer la distance $d$ parcourue par $G$ pendant les deux premières secondes.
         reasoning: |-
@@ -272,6 +276,7 @@ entries:
           - math: '\boxed{d = 8\ \text{m}}'
             note: "Distance parcourue pendant les deux premières secondes."
       - id: q3
+        revoir: pilote/rotation
         stem: |-
           **2-** (1 pt) En appliquant la deuxième loi de Newton et la relation fondamentale de la dynamique dans le cas de la rotation au système mécanique $\{(C)\,;\,(\mathcal{S})\}$, montrer que :
 

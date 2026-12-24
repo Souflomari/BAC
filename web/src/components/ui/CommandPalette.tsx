@@ -86,6 +86,7 @@ const MOTS_LECON: Record<string, string> = {
   "mouvement-plan": "chute libre parabole",
   "oscillateur-elastique": "ressort pendule élastique raideur période propre amortissement résonance mécanique",
   "energie-ressort": "ressort énergie potentielle élastique mécanique cinétique travail force de rappel conservation frottement diagramme",
+  rotation: "poulie treuil cylindre moment d’inertie moment d’une force couple abscisse angulaire vitesse angulaire accélération angulaire RFD tension tours",
   "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
   dosage: "titrage pH équivalence",

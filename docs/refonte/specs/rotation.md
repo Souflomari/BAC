@@ -82,7 +82,7 @@ circulaire du jeu `couloirs` (`particule-chargee`) pour les étapes 3 à 6, le j
 | 2 | `cylindres-pari` P | Les deux cylindres, leurs masses et rayons, la même charge. « Arrive en bas la première… » | « la charge du cylindre plein » · ✗ « la charge du cylindre creux » (+2) · ✗ « aucune, elles arrivent ensemble » (MASSE). `apres` : on l'observe, on ne l'explique pas encore. Rien à l'écran ne dit avant le choix qu'une charge devance l'autre |
 | | **2. Décrire la rotation** | | |
 | 3 | `deux-points` Q | Un disque ; M au bord, M′ à mi-rayon. « En une seconde, M et M′ ont en commun… » | ✓ « l'angle balayé » · ✗ « la distance parcourue » (OMEGA) · ✗ « la vitesse en m·s⁻¹ » (OMEGA). `apres` : l'abscisse angulaire θ, en radians, repère tout le solide ; s = R·θ, v = R·θ̇ |
-| 4 | `theta-pp` Q | L'accélération angulaire θ̈ dit de combien θ̇ change chaque seconde. Ici θ̇ passe de 2,0 à 8,0 rad·s⁻¹ en 3,0 s, régulièrement. « θ̈ = ? » | ✓ 2,0 rad·s⁻² · ✗ 2,7 rad·s⁻² (+12) · ✗ 0,50 rad·s⁻² (+3). `apres` : l'unité, des rad·s⁻¹ gagnés par seconde |
+| 4 | `theta-pp` Q | L'accélération angulaire θ̈ dit de combien θ̇ change chaque seconde. Ici θ̇ passe de 4,0 à 10,0 rad·s⁻¹ en 3,0 s, régulièrement. « θ̈ = ? » | ✓ 2,0 rad·s⁻² · ✗ 3,3 rad·s⁻² (+12) · ✗ 0,50 rad·s⁻² (+3). `apres` : l'unité, des rad·s⁻¹ gagnés par seconde |
 | 5 | `acceleration` D, Q | De v = R·θ̇ et a_N = v²/R. « a_N = ? » | ✓ R·θ̇² · ✗ θ̇²/R (+4, carré oublié sur R) · ✗ R²·θ̇² (+4, division oubliée). `apres` : a_T = dv/dt = R·θ̈ |
 | 6 | `a-calc` Q | R = 0,10 m, θ̇ = 5,0 rad·s⁻¹ constante. « L'accélération de M, au bord, vaut… » | ✓ 2,5 m·s⁻² · ✗ 0 m·s⁻² (+5) · ✗ 0,50 m·s⁻² (+4 : c'est v). `apres` : a_T = 0, toute l'accélération est dirigée vers l'axe |
 | | **3. Ce qui fait tourner** | | |

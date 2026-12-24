@@ -1,0 +1,32 @@
+/* eslint-disable */
+// @ts-nocheck
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "sav-moment": "Pense à une porte. Tu pousses avec une force : elle tourne mieux si tu pousses loin des gonds. La force et la distance aident toutes les deux. Quelle opération grandit quand l’une ou l’autre grandit ?",
+  "deux-points": "Dessine un rayon sur un disque, puis fais-le tourner. Le rayon reste-t-il droit ? Suis ses deux extrémités, puis un point du milieu. Qu’est-ce qui est pareil pour eux, et qu’est-ce qui ne l’est pas ?",
+  "theta-pp": "Pense à ton argent de poche. Tu as 5 pièces, et 14 pièces trois jours plus tard. Combien en as-tu gagné chaque jour ? Regarde ce que tu as calculé en premier, et fais pareil avec θ̇.",
+  "acceleration": "Essaie avec des nombres : *R* = 2 et θ̇ = 3. Calcule *v*, puis *v*²/*R*. Remplace ensuite *R* et θ̇ dans chaque réponse. Laquelle redonne ton résultat ?",
+  "a-calc": "Tu es sur un manège qui tourne régulièrement. Tu sens pourtant qu’il faut te tenir. Cherche d’abord ta vitesse, puis mets-la dans *v*²/*R*.",
+  "axe-pari": "Essaie d’ouvrir une porte en poussant sur ses gonds, aussi fort que tu veux. Regarde maintenant chaque flèche : laquelle agit comme une main posée loin des gonds ?",
+  "rfd": "Remplis deux colonnes. À gauche : la force, la masse, l’accélération. À droite, pour un disque sur son axe : ce qui le lance, ce qui le retient, sa façon d’accélérer. Lis la colonne de droite dans le même ordre.",
+  "rfd-calc": "Fais-le en trois temps. Calcule le moment du fil. Pose à côté celui du frottement, avec son signe. Que vaut le total ? Il reste une division.",
+  "sans-moment": "Pense à une fusée dans l’espace, moteurs coupés. Rien ne la pousse, rien ne la freine. Que devient sa vitesse ? Le disque sans fil est dans la même situation, en rotation.",
+  "mruv": "Vérifie à l’envers. Dérive chaque réponse par rapport à *t* : un terme en *t*² donne 2·*t*, un terme en *t* donne un nombre, un nombre donne zéro. Laquelle redonne la ligne écrite au-dessus ?",
+  "tours": "Coupe le calcul en deux. Quel angle le disque a-t-il parcouru, en radians ? Ensuite, découpe cet angle en tours : un tour fait un peu plus de six radians.",
+  "rappel": "Deux personnes agissent sur une même porte : l’une l’ouvre, l’autre la retient. Quel est l’effet total ? C’est lui que tu partages ensuite par ce qui résiste.",
+  "deux-lois": "Cache la charge avec ta main. Regarde la poulie seule. Qu’est-ce qui la touche à son bord ? Écris le moment de cette force, et rien d’autre.",
+  "lien": "Enroule une ficelle autour d’un verre, puis tire. Quand le verre fait un tour, quelle longueur de ficelle sort ? Que se passe-t-il avec un verre plus large ?",
+  "acc": "Remplace par des nombres : *m*·*g* = 10, *m* = 1 et *J*_{Δ}/*R*² = 4. La loi devient 10 − 4·*a* = 1·*a*. Trouve *a*, puis cherche la réponse qui donne ce nombre.",
+  "pc24-a": "Entraîne-toi avec *z* = 5·*t*², la chute libre. Dérive une fois : tu as la vitesse. Dérive encore : tu as l’accélération. Refais les mêmes gestes ici.",
+  "pc24-geste": "Mets-toi à la place du cylindre. Le moteur te fait tourner dans un sens. Qui te retient ? Écris ce moment qui te retient : quelle lettre n’a pas encore de valeur ?",
+  "pc24-b": "Mets-toi à la place de la charge, le regard vers le haut de la pente. Qui te tire vers l’avant ? Qui te tire vers l’arrière ? Compte en positif ce qui va vers l’avant.",
+  "sm24-a": "Pense à un taxi : il y a la prise en charge, puis le prix de chaque kilomètre. Ici, trouve la valeur de départ, puis ce que θ̇ gagne en une seconde. Combien de secondes passent ?",
+  "sm24-b": "Passe par la vitesse de M, en mètres par seconde. Le rayon doit être en mètres. Mets ensuite cette vitesse dans *v*²/r.",
+  "sm24-c": "Tu es dans un ascenseur qui part vers le bas. Le plancher te porte-t-il autant qu’à l’arrêt ? Le fil joue ici le rôle du plancher. Écris la différence entre le poids et la tension, puis relie-la à l’accélération.",
+  "sm22-a": "Deux questions, l’une après l’autre. Quelle est la vitesse angulaire à la fin des dix secondes ? Quelle est sa valeur moyenne, si on part de zéro ? Tu as alors l’angle, puis les tours.",
+  "sm22-b": "Essaie avec des nombres : m = 1, R = 2, g = 10, J_{Δ} = 3. Alors T = 10 − 2·θ̈, et la loi du cylindre devient 20 − 4·θ̈ − k·θ̇ = 3·θ̈. Rassemble les θ̈ à droite.",
+  "sm22-c": "Pense à un parachutiste. À la fin, sa vitesse ne bouge plus : l’air compense exactement ce qui l’entraîne. Écris ici cette égalité entre les deux moments.",
+  "pc11-a": "Tu as la loi de la poulie : 𝓜 moins le moment du fil vaut *J*_{Δ}·θ̈. Il reste à écrire θ̈ avec a. Quand le fil monte d’une longueur, de quel angle la poulie tourne-t-elle ?",
+  "pc11-b": "Avance pas à pas. Dérive z deux fois : tu as a. Calcule la tension, puis son moment. Soustrais-le de 𝓜, sans arrondir. Il reste ce petit nombre à relier à θ̈.",
+  "retour": "Transforme d’abord le cylindre en masse : calcule *J*_{Δ}/*R*². Ajoute-la à celle de la charge. Un seul poids, celui de la charge, doit mettre tout cela en mouvement. Que vaut *a* ?",
+};
