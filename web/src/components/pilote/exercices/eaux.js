@@ -66,7 +66,7 @@ const ex2 = {
     const V = M.map(([, , n, a, b, c], i) => [ent(a), ent(b), i === egal ? n : sous.includes(i) ? Math.max(1, Math.round(n * 0.6)) : ent(c)]);
     const dep = V.map((v, i) => depasse(v[2], M[i][2])), nb = dep.filter(Boolean).length, i = h.int(0, 3), j = (i + h.int(1, 3)) % 4, nom = (k) => (k === 3 ? "L’ammonium" : `La ${M[k][0]}`), S = (k, s) => u(V[k][s], M[k][1]);
     return {
-      enonce: `On mesure la pollution d’un oued. La station 1, avant la ville, sert de référence. Les normes sont choisies pour l’exercice.${tab(["en mg/L", "St. 1", "St. 2", "St. 3", "Norme"], M.map((m, k) => [Maj(m[0]), ...V[k].map((v) => fr(v)), `≤ ${m[2]}`]))}`,
+      enonce: `On mesure la pollution d’un oued. La station 1, avant la ville, sert de référence. Les normes sont choisies pour l’exercice.${tab(["en mg/L", `St.${NBS}1`, `St.${NBS}2`, `St.${NBS}3`, "Norme"], M.map((m, k) => [Maj(m[0]), ...V[k].map((v) => fr(v)), `≤ ${m[2]}`]))}`,
       questions: [
         qcm(h, `Quelle phrase compare ${i === 3 ? "l’ammonium" : `la ${M[i][0]}`} de la station 2 à la référence ?`, [
           [`${nom(i)} passe de ${S(i, 0)} à la station 1 à ${S(i, 1)} à la station 2`, true, "Oui : la même mesure, dans deux stations, avec ses deux valeurs."],
@@ -106,7 +106,7 @@ const ex3 = {
           [Maj(A.eco), true, "Oui : on parle d’argent gagné, perdu ou dépensé."],
           ["Les poissons les plus fragiles disparaissent de cette partie de l’eau", false, "C’est une conséquence pour l’environnement.", X.impact],
           ["Les baigneurs tombent plus souvent malades après avoir avalé cette eau", false, "C’est une conséquence pour la santé.", X.impact]], "Laquelle se compte en dirhams ?"),
-        { type: "texte", q: "Situation 2 : range les quatre maillons, de la cause à la conséquence.", reponse: rep, aide: "les quatre lettres, séparées par des espaces", indice: "Commence par ce qui arrive dans le milieu. Finis par la mesure.", pieges: [{ v: inv, fb: "Tu es parti de la conséquence. Pars de la cause.", erreur: X.chaine }] },
+        { type: "texte", q: "Situation 2 : range les quatre maillons, de la cause à la conséquence.", reponse: rep, aide: "quatre lettres, dans l’ordre", indice: "Commence par ce qui arrive dans le milieu. Finis par la mesure.", pieges: [{ v: inv, fb: "Tu es parti de la conséquence. Pars de la cause.", erreur: X.chaine }] },
       ],
       correction: [{ t: `Situation 1 : rejet de matière organique → des microbes l’oxydent en respirant → le dioxygène dissous diminue.` }, { t: `Conséquence économique : ${A.eco}.` }, { t: `Situation 2 : ${rep.split(" ").join(" → ")}, c’est-à-dire ${B.L.join(" → ")}.` }],
     };
@@ -119,10 +119,10 @@ const ex4 = {
   gen(h) {
     const W = h.melange([{ k: "ok", no3: h.int(12, 30), cf: 0, sf: 0 }, { k: "egal", no3: 50, cf: 0, sf: 0 }, { k: "no3", no3: h.int(62, 84), cf: 0, sf: 0 }, { k: "bact", no3: h.int(8, 26), cf: h.int(3, 40), sf: h.int(2, 30) }]).map((w, i) => ({ ...w, n: `P${i + 1}` }));
     const nom = (...K) => etListe(W.filter((w) => K.includes(w.k)).map((w) => w.n)), moy = W.reduce((s, w) => s + w.no3, 0) / 4;
-    const E = [["DBO₅ (mg/L)", 10, h.int(4, 9) * 10], ["DCO (mg/L)", 40, h.int(9, 18) * 10], ["Coliformes (/100 mL)", 1000, h.int(12, 60) * 1000]], q = h.int(0, 2);
+    const E = [["DBO₅ (mg/L)", 10, h.int(4, 9) * 10], ["DCO (mg/L)", 40, h.int(9, 18) * 10], ["Coliformes (/100 mL)", 1000, h.int(12, 60) * 1000]], q = h.int(0, 2);
     E[q][2] = E[q][1]; const court = ["la DBO₅", "la DCO", "les coliformes"], hors = [0, 1, 2].filter((i) => i !== q);
     return {
-      enonce: `<b>Quatre puits.</b> L’eau du puits ${nom("bact")} est la plus limpide. Une eau potable a 50 mg/L de nitrates au plus, et aucune bactérie fécale.${tab(["", ...W.map((w) => w.n)], [["Nitrates (mg/L)", ...W.map((w) => fr(w.no3))], ["Coliformes (/100 mL)", ...W.map((w) => fr(w.cf))], ["Streptocoques (/100 mL)", ...W.map((w) => fr(w.sf))]])}<b>Une eau traitée</b>, à la sortie d’une station d’épuration :${tab(["", "Mesure", "Norme d’irrigation"], E.map(([n, no, v]) => [n, fr(v), `≤ ${fr(no)}`]))}`,
+      enonce: `<b>Quatre puits.</b> L’eau du puits ${nom("bact")} est la plus limpide. Une eau potable a 50 mg/L de nitrates au plus, et aucune bactérie fécale.${tab(["", ...W.map((w) => w.n)], [["Nitrates (mg/L)", ...W.map((w) => fr(w.no3))], ["Coliformes (/100 mL)", ...W.map((w) => fr(w.cf))], ["Streptocoques (/100 mL)", ...W.map((w) => fr(w.sf))]])}<b>Une eau traitée</b>, à la sortie d’une station d’épuration :${tab(["", "Mesure", "Norme d’irrigation"], E.map(([n, no, v]) => [n, fr(v), `≤ ${fr(no)}`]))}`,
       questions: [
         qcm(h, "Quels puits donnent une eau potable, d’après ces mesures ?", [
           [`${nom("ok", "egal")}, et aucun autre puits`, true, "Oui : ces deux puits respectent les trois lignes. 50 est permis par la norme."],
@@ -183,7 +183,7 @@ const ex6 = {
           ["Il descend plus bas, juste au tuyau", false, "Les microbes ont toujours besoin de temps, et l’eau avance pendant ce temps.", X.creux],
           ["Il garde sa valeur, mais plus loin", false, "Plus de matière à oxyder demande plus de dioxygène : le creux descend.", X.dilue]], "Souviens-toi du tuyau que tu as réglé dans la leçon."),
       ],
-      correction: [{ t: `Le point le plus bas est vers ${fr(xc, 0)} km, à ${fr1(yc)} mg/L environ.` }, { t: "Avant lui, les microbes consomment plus de dioxygène que l’air n’en redonne. Après lui, il reste moins de matière à oxyder, et l’air l’emporte." }, { t: "Avec un rejet plus fort, le creux est plus profond, au même endroit." }],
+      correction: [{ t: `Le point le plus bas est vers ${fr(xc, 0)} km, à ${fr1(yc)}${NBS}mg/L environ.` }, { t: "Avant lui, les microbes consomment plus de dioxygène que l’air n’en redonne. Après lui, il reste moins de matière à oxyder, et l’air l’emporte." }, { t: "Avec un rejet plus fort, le creux est plus profond, au même endroit." }],
     };
   },
 };
@@ -256,9 +256,9 @@ const ex9 = {
       enonce: `Des ${r} attaquent ${cu}. On compare un pesticide, appliqué chaque année, et ${p}, qui les ${p === "des coccinelles" ? "mangent" : "mange"}. On compte les ${r} par plante.${tab(["", "Au départ", "Fin de la période 1", "Fin de la période 2"], [["Pesticide", fr(d), a, fr(c)], ["Prédateur", fr(d), b, e]])}`,
       questions: [
         qcm(h, "Quelle phrase est juste, période par période ?", [
-          ["Le pesticide est plus efficace en période 1, et le prédateur en période 2", true, "Oui : tu as jugé chaque période avec ses propres nombres."],
-          ["Le pesticide est plus efficace en période 1, et encore en période 2", false, `Regarde la fin de la période 2 : ${fr(c)} avec le pesticide, ${e} avec le prédateur.`, X.partiel],
-          ["Le prédateur est plus efficace en période 1, et encore en période 2", false, `Regarde la fin de la période 1 : ${a} avec le pesticide, ${b} avec le prédateur.`, X.partiel]], "Compare les deux lignes, une colonne à la fois."),
+          ["Le pesticide est plus efficace en période 1, et le prédateur en période 2", true, "Oui : tu as jugé chaque période avec ses propres nombres."],
+          ["Le pesticide est plus efficace en période 1, et encore en période 2", false, `Regarde la fin de la période 2 : ${fr(c)} avec le pesticide, ${e} avec le prédateur.`, X.partiel],
+          ["Le prédateur est plus efficace en période 1, et encore en période 2", false, `Regarde la fin de la période 1 : ${a} avec le pesticide, ${b} avec le prédateur.`, X.partiel]], "Compare les deux lignes, une colonne à la fois."),
         qcm(h, `Le pesticide n’a jamais été arrêté. Pourquoi les ${r} reviennent-${l} en période 2 ?`, [
           [`Quelques ${r} résistaient déjà, et leurs petits ont pris la place`, true, "Oui : le pesticide a laissé vivre les résistants, et eux seuls se sont reproduits."],
           [`Quelques ${r} se sont ${f ? "habituées" : "habitués"} au pesticide, à force d’en recevoir`, false, `Aucun animal n’apprend à résister. Le pesticide trie : qui survit ?`, X.habitude],
@@ -286,8 +286,8 @@ const ex10 = {
       questions: [
         { type: "nombre", q: "Quelle est la plus grande teneur en nitrates ?", reponse: v1, tol: { abs: 8 }, unite: "mg/L", indice: "Le sommet, puis l’axe de gauche.", pieges: [{ v: v0, fb: "C’est la valeur du début. Cherche le sommet.", erreur: X.lecture }, { v: v2, fb: "C’est la valeur de la fin. Cherche le sommet.", erreur: X.lecture }] },
         qcm(h, "Quelle phrase décrit le mieux le début de la courbe ?", [
-          [`De ${A(0)} à ${A(t1)}, la teneur reste stable, près de ${v0} mg/L`, true, "Oui : la période, la variation, la valeur."],
-          [`De ${A(0)} à ${A(t1)}, la teneur reste stable, près de ${v1} mg/L`, false, `${v1} mg/L, c’est le sommet. Lis la hauteur de la courbe entre ces deux dates.`, X.lecture],
+          [`De ${A(0)} à ${A(t1)}, la teneur reste stable, près de ${v0}${NBS}mg/L`, true, "Oui : la période, la variation, la valeur."],
+          [`De ${A(0)} à ${A(t1)}, la teneur reste stable, près de ${v1}${NBS}mg/L`, false, `${v1} mg/L, c’est le sommet. Lis la hauteur de la courbe entre ces deux dates.`, X.lecture],
           ["Au début, la teneur reste stable, puis elle augmente beaucoup", false, "Le sens est juste. Il manque les dates et les valeurs.", X.valeur],
           [`De ${A(0)} à ${A(t1)}, les agriculteurs mettent très peu d’engrais`, false, "C’est une explication, et le document n’en parle pas. Décrire, c’est dire ce qu’on voit.", X.donnee]], "Que faut-il écrire pour qu’un lecteur puisse redessiner la courbe ?"),
         qcm(h, "Que montre le tableau sur l’eau usée ?", [
@@ -295,7 +295,7 @@ const ex10 = {
           ["Elle augmente le rendement du blé, et elle convient à la laitue", false, `Lis la dernière colonne : ${fr(cu)} coliformes par gramme, contre ${cb}.`, X.partiel],
           ["Elle contamine la laitue, et elle diminue le rendement du blé", false, `Lis la colonne du blé : ${ble} quintaux, contre ${ble2} et ${plu}. Polluée ne veut pas dire moins fertile.`, X.donnee]], "Lis chaque colonne séparément."),
       ],
-      correction: [{ t: `De ${A(0)} à ${A(t1)} : stable, près de ${v0} mg/L. De ${A(t1)} à ${A(t2)} : elle monte jusqu’à ${v1} mg/L. De ${A(t2)} à ${A(t3)} : elle descend jusqu’à ${v2} mg/L.` }, { t: `Le blé rend ${ble} quintaux/ha avec l’eau usée, contre ${ble2} et ${plu} : l’eau usée nourrit la plante.` }, { t: `Mais la laitue porte ${fr(cu)} coliformes par gramme, contre ${cb} : elle est bien plus contaminée.` }],
+      correction: [{ t: `De ${A(0)} à ${A(t1)} : stable, près de ${v0}${NBS}mg/L. De ${A(t1)} à ${A(t2)} : elle monte jusqu’à ${v1}${NBS}mg/L. De ${A(t2)} à ${A(t3)} : elle descend jusqu’à ${v2}${NBS}mg/L.` }, { t: `Le blé rend ${ble} quintaux/ha avec l’eau usée, contre ${ble2} et ${plu} : l’eau usée nourrit la plante.` }, { t: `Mais la laitue porte ${fr(cu)} coliformes par gramme, contre ${cb} : elle est bien plus contaminée.` }],
     };
   },
 };

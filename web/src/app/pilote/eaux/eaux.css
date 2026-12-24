@@ -27,7 +27,10 @@
 .pilote[data-pilote="eaux"] :is(.ctl-btn, .ea-pas, .ea-nb, .ea-cur input):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
 
 /* les maillons à choisir, l'un sous l'autre, puis la chaîne posée */
-.pilote[data-pilote="eaux"] .ea-pile { display: grid; gap: 8px; margin-top: 8px; }
+.pilote[data-pilote="eaux"] .ea-pile { display: grid; gap: 8px; margin-top: 4px; }
+/* au téléphone, le premier choix se voit au-dessus de la barre du bas ; au clavier, elle ne cache pas le choix atteint */
+.pilote[data-pilote="eaux"] #eadit { margin: 4px 0; }
+.pilote[data-pilote="eaux"] .ea-choix { scroll-margin-block: 72px 88px; }
 .pilote[data-pilote="eaux"] .ea-pile:empty { display: none; }
 .pilote[data-pilote="eaux"] .ea-choix.ctl-btn { margin: 0; padding: 8px 12px; border-width: 1px; font-weight: 400; text-align: left; line-height: 1.35; }
 .pilote[data-pilote="eaux"] .ea-chaine { margin: 12px 0 4px; padding-left: 26px; list-style: decimal; display: grid; gap: 6px; font-size: 1rem; line-height: 1.4; }
