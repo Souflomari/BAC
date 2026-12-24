@@ -190,6 +190,7 @@ export const mots={
   initiation:{t:'initiation',d:'Première phase de la traduction : le ribosome se fixe sur l’ARNm et se place au codon d’initiation AUG ; l’ARNt de la méthionine s’y apparie, au site P.'},
   elongation:{t:'élongation',d:'Deuxième phase de la traduction : un ARNt arrive au site A, une liaison peptidique relie son acide aminé à la chaîne, puis le ribosome avance d’un codon. Elle se répète codon après codon.'},
   terminaison:{t:'terminaison',d:'Dernière phase de la traduction : un codon stop arrive au site A. Aucun ARNt ne lui correspond : la chaîne est libérée et le ribosome se détache.'},
+  polysome:{t:'polysome',d:'Un seul ARN messager et plusieurs ribosomes qui le lisent à la suite. Chacun fabrique sa propre chaîne : une seule copie du gène donne ainsi beaucoup de protéines identiques. On dit aussi polyribosome.'},
   sites:{t:'sites P et A',d:'Les deux places du ribosome où s’installent les ARNt. Au site P, l’ARNt qui tient la chaîne en cours ; au site A, l’ARNt qui arrive avec l’acide aminé suivant.',fig:FIG.sites},
   peptidique:{t:'liaison peptidique',d:'La liaison chimique qui relie deux acides aminés voisins dans une chaîne. Le ribosome en forme une à chaque codon lu.',fig:FIG.peptidique},
   arnt:{t:'ARN de transfert',d:'Petite molécule d’ARN qui fait le lien entre le message et la protéine. Un bout porte un acide aminé, l’autre bout porte un anticodon. On l’écrit ARNt.',fig:FIG.arnt},
