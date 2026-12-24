@@ -95,6 +95,7 @@ const MOTS_LECON: Record<string, string> = {
   "genie-genetique": "OGM plasmide",
   transmission: "Mendel génétique croisement",
   eaux: "pollution DBO5 DCO eutrophisation nitrates bioaccumulation pesticides",
+  "plans-spheres": "géométrie espace produit scalaire orthogonal vecteur normal équation cartésienne plan distance sphère tangent cercle représentation paramétrique",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
   dechets: "ordures compostage compost méthanisation biogaz méthane incinération recyclage lixiviat décharge tri DBO5",

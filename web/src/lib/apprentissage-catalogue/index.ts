@@ -51,6 +51,7 @@ import { INTEGRATION_PARTIES } from "./integration-parties";
 import { BIOMETRIE } from "./biometrie";
 import { CYCLES } from "./cycles";
 import { EAUX } from "./eaux";
+import { PLANS_SPHERES } from "./plans-spheres";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
 import { DECHETS } from "./dechets";
@@ -100,6 +101,7 @@ export const LECONS: CatalogueLecon[] = [
   BIOMETRIE,
   CYCLES,
   EAUX,
+  PLANS_SPHERES,
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
   DECHETS,
