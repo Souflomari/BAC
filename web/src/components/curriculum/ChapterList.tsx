@@ -175,7 +175,7 @@ export function ChapterList({ subject, units }: { subject: string; units: UnitVi
         .filter((c) => chapterInFiliere(c, activeFiliere))
         .map((c) => ({ ...c, pilotes: c.pilotes?.filter((p) => chapterInFiliere(p, activeFiliere)) })),
     }))
-    .filter((u) => u.chapters.length > 0);
+    .filter((u) => u.chapters.length > 0 || (u.pilotes?.length ?? 0) > 0);
 
   if (visibleUnits.length === 0) {
     return (

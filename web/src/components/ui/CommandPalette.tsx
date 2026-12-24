@@ -90,6 +90,7 @@ const MOTS_LECON: Record<string, string> = {
   "expression-genetique": "ARN transcription traduction codon",
   "genie-genetique": "OGM plasmide",
   transmission: "Mendel génétique croisement",
+  eaux: "pollution DBO5 DCO eutrophisation nitrates bioaccumulation pesticides",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
 };

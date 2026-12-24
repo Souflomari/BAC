@@ -229,6 +229,11 @@ const SVT: Subject = {
       ],
     },
     {
+      // pas de chapitre de cours : seulement des leçons interactives, rangées ici par `unite` (lib/pilotes.ts)
+      title: "Utilisation des matières organiques et inorganiques",
+      chapters: [],
+    },
+    {
       title: "Immunologie",
       chapters: [
         { slug: "soi-non-soi", title: "Le soi et le non-soi", filieres: ["svt"] },
@@ -546,7 +551,7 @@ export function nextInParcours(currentId: string, builtIds: Set<string>): string
 
 /** Ce que le cadre d'une filière demande et que le site n'enseigne pas encore : l'élève doit le savoir. */
 export const PAS_ENCORE_COUVERT: Partial<Record<SubjectId, Partial<Record<FiliereId, string>>>> = {
-  svt: { pc: "Pas encore de cours sur l’utilisation des matières organiques et inorganiques (25 % de l’épreuve)." },
+  svt: { pc: "L’utilisation des matières organiques et inorganiques (25 % de l’épreuve) n’est encore enseignée qu’en partie." },
 };
 
 /**

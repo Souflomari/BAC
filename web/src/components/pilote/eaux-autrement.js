@@ -1,0 +1,21 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "qui": "Pense à une cuisine. Tu enlèves le cuisinier, tu laisses les légumes et le feu : rien ne cuit. Ici, le sucre est là, et le dioxygène aussi, puisqu’on a aéré. Cherche ce qui manque encore dans ce flacon.",
+  "dbo5": "Tu pars avec 20 dirhams et tu rentres avec 12. On ne te demande pas ce qu’il y a dans ta poche ce soir. On te demande ce que tu as dépensé. Fais la même chose avec le dioxygène du flacon.",
+  "dco": "Donne un plat à un enfant difficile : il laisse des morceaux. Mets le même plat dans un feu : tout brûle. Les microbes ressemblent à l’enfant, le produit chimique au feu. Lequel des deux demande le plus de dioxygène, et pourquoi ?",
+  "remonte": "Pense à un seau percé, sous un robinet qui coule toujours pareil. Quand le trou est grand, le niveau descend. Quand le trou se bouche peu à peu, le niveau remonte tout seul. Dans la rivière, qu’est-ce qui joue le trou, et qu’est-ce qui joue le robinet ?",
+  "grille": "Fais comme pour une taille de chaussure : tu cherches entre quelles bornes ton nombre tombe, sans regarder le magasin. Prends une mesure à la fois et pose ton doigt sur la grille. Fais-le trois fois, puis lis le nom de la colonne.",
+  "habitants": "Tu entres dans une classe vide un lundi. La salle est propre, l’air est bon. Mais les plantes du bord de la fenêtre sont mortes. Que te disent ces plantes, que l’air de ce lundi ne te dit pas ?",
+  "rappel": "Reviens au flacon du début, et remplace le sucre par du lait. Les microbes voient seulement de la nourriture. Suis ce qu’ils font pendant que l’eau descend la rivière. Quel gaz de l’eau change alors ?",
+  "cout": "Pense à une chemise à laver. Plus elle est sale, plus tu mets de savon, et le savon se paie. Remplace la chemise par l’eau de l’oued. Écris les étapes dans l’ordre, sans en sauter une.",
+  "nappe": "Pose du sel sur du sable, puis verse de l’eau dessus. Goûte l’eau qui sort en bas : elle est salée. Dans le champ, qu’est-ce qui joue le sel, le sable et l’eau qui sort ?",
+  "sante": "La barre d’un saut en hauteur juge chaque sauteur, un par un. On ne juge pas le groupe entier, et avoir sauté ne suffit pas. Ici, la ligne en pointillé joue la barre. Compte les puits qui la passent.",
+  "monte": "Tu mets une pièce par jour dans une tirelire qui ne s’ouvre pas. Un autre vide ta tirelire dans la sienne, et il en prend cent comme la tienne. Aucune pièce n’a été fabriquée. Où est passé tout l’argent, et pourquoi ?",
+  "moule": "Regarde un filtre à café après cent tasses : l’eau est passée, et quelque chose est resté. Le mollusque laisse passer des litres d’eau chaque jour. Demande-toi ce que chaque litre laisse derrière lui.",
+  "hypothese": "Deux élèves accusent chacun un coupable. L’un a une idée possible, l’autre a une idée et des relevés. Le juge ne regarde que le dossier. Cherche dans le tableau : de quoi parlent les mesures ?",
+  "cochenille": "Un filet laisse passer les petits poissons. Tu pêches chaque jour avec le même filet. Au bout d’un moment, il ne reste que des petits, et leurs petits. Remplace le filet par le DDT : qui reste sur l’arbre ?",
+  "bac-puits": "Trois questions, dans l’ordre. Que demande la norme ? Quels puits ne la respectent pas ? D’où viennent les bactéries ? Une bonne phrase répond aux trois, sans oublier un puits et sans en accuser un de trop.",
+  "bac-irrigation": "Prends une règle et cache tout sauf une ligne du tableau. Lis la mesure, puis la norme, et dis « dessus » ou « pas dessus ». Descends la règle d’une ligne. À la fin, cite les lignes où tu as dit « dessus ».",
+  "seul-decision": "Un panneau interdit de se baigner. Pour le défendre, il te faut deux choses : ce qu’on a mesuré dans l’eau, et le mal que cela peut faire. Avec une seule des deux, on peut te demander « et alors ? ». Cherche la réponse qui a les deux.",
+  "definir": "Une définition répond à deux questions : qu’est-ce qui se passe, et à cause de quoi ? Repense au lac vu en coupe, et à ce qui arrivait par le bord. Cherche la phrase qui parle des deux.",
+};

@@ -65,6 +65,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "cycles", matiere: "svt", unite: "Génétique", titre: "Cycles de développement et cycles chromosomiques (SM-A)", filieres: ["sm-a"] },
   { cle: "transmission", matiere: "svt", chapitre: "transmission-caracteres", titre: "Les lois de la transmission des caractères", filieres: ["svt", "pc", "sm-a"] },
   { cle: "heredite-sexe", matiere: "svt", chapitre: "transmission-caracteres", titre: "Hérédité liée au sexe et codominance", filieres: ["svt", "pc", "sm-a"] },
+  { cle: "eaux", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les eaux polluées et ce qui s’y accumule", filieres: ["pc"] },
   { cle: "genetique-humaine", matiere: "svt", chapitre: "genetique-humaine", titre: "Arbres, hérédité liée au sexe, caryotypes", filieres: ["svt", "sm-a"] },
   { cle: "biometrie", matiere: "svt", chapitre: "genetique-populations", titre: "La biométrie (SM-A)", filieres: ["sm-a"] },
   { cle: "genetique-populations", matiere: "svt", chapitre: "genetique-populations", titre: "L’équilibre de Hardy-Weinberg", filieres: ["svt", "sm-a"] },

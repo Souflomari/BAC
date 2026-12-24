@@ -49,6 +49,7 @@ import { EXERCICES as respirationFermentation } from "./respiration-fermentation
 import { EXERCICES as integrationParties } from "./integration-parties.js";
 import { EXERCICES as biometrie } from "./biometrie.js";
 import { EXERCICES as cycles } from "./cycles.js";
+import { EXERCICES as eaux } from "./eaux.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 
 export const CATALOGUE = {
@@ -95,6 +96,7 @@ export const CATALOGUE = {
   "integration-parties": integrationParties,
   biometrie,
   cycles,
+  eaux,
   "mouvement-plan": mouvementPlan,
 };
 
