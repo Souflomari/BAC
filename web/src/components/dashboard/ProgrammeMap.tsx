@@ -115,7 +115,7 @@ export function ProgrammeMap({ notions }: { notions: NotionMeta[] }) {
                   contient la matière avant qu'on l'ouvre. Un fait du programme, pas un progrès. */}
               {sujet && sujet.units.length > 0 ? (
                 <ul role="list" className="mt-4 flex-1 space-y-1.5 text-body-sm text-secondary">
-                  {unitsForFiliere(sujet, filiereActive?.id ?? null).map((u) => (
+                  {unitsForFiliere(sujet, filiereActive?.id ?? null).filter((u) => u.chapters.length > 0).map((u) => (
                     <li key={u.title} className="flex items-baseline justify-between gap-3">
                       <span className="min-w-0">{frenchTypography(u.title.replace(" — ", " : "))}</span>
                       <span className="tnum shrink-0 font-mono text-caption text-tertiary">{u.chapters.length}</span>
