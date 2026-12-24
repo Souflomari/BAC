@@ -77,7 +77,7 @@ circulaire du jeu `couloirs` (`particule-chargee`) pour les étapes 3 à 6, le j
 | # | Clé, forme | À l'écran avant ; question | Options ; ce qui suit |
 |---|---|---|---|
 | | **0. Ce qu'il faut savoir** | | |
-| 1 | `sav-moment` V | Une force de 10 N, perpendiculaire à une clé, à 0,20 m de l'axe. « Son moment vaut… » | ✓ 2,0 N·m · ✗ 50 N·m (+1) · ✗ 10 N·m (BRAS) |
+| 1 | `sav-moment` V | Une force de 10 N, perpendiculaire à une clé, à 0,20 m de l'axe. « Son moment vaut… » | ✓ 2 N·m · ✗ 50 N·m (+1) · ✗ 10 N·m (BRAS) |
 | | **1. L'énigme** | | |
 | 2 | `cylindres-pari` P | Les deux cylindres, leurs masses et rayons, la même charge. « Arrive en bas la première… » | « la charge du cylindre plein » · ✗ « la charge du cylindre creux » (+2) · ✗ « aucune, elles arrivent ensemble » (MASSE). `apres` : on l'observe, on ne l'explique pas encore. Rien à l'écran ne dit avant le choix qu'une charge devance l'autre |
 | | **2. Décrire la rotation** | | |
@@ -93,7 +93,7 @@ circulaire du jeu `couloirs` (`particule-chargee`) pour les étapes 3 à 6, le j
 | 10 | `rfd` D, Q | En translation : ΣF⃗ = m·a⃗. On remplace chaque grandeur par celle de la rotation. « On obtient… » | ✓ ΣM_Δ = J_Δ·θ̈ · ✗ ΣF = J_Δ·θ̈ (BRAS) · ✗ ΣM_Δ = m·θ̈ (MASSE) · ✗ ΣF = m·θ̈ (BRAS). Quatre options : les deux choix (F ou M, m ou J) croisés, sinon la bonne est celle qui partage un trait avec chaque leurre. `apres` : la relation fondamentale de la dynamique pour la rotation, un sens positif choisi ; J_Δ en kg·m² |
 | 11 | `rfd-calc` Q | J_Δ = 0,020 kg·m². Un fil tire au bord (R = 0,10 m) avec 4,0 N ; un frottement a un moment de −0,10 N·m. « θ̈ = ? » | ✓ 15 rad·s⁻² · ✗ 20 rad·s⁻² (+14) · ✗ 25 rad·s⁻² (+7) |
 | | **5. La rotation uniformément variée** | | |
-| 12 | `sans-moment` Q | La poulie tourne ; le fil casse, plus aucun frottement. « Elle… » | ✓ « garde la même vitesse angulaire » · ✗ « ralentit et s'arrête » (RFD) · ✗ « garde la même accélération angulaire » (DERIV). `apres` : ΣM_Δ = 0 donne θ̈ = 0 |
+| 12 | `sans-moment` Q | Un fil fait tourner la poulie de plus en plus vite ; il casse, aucun frottement. « Elle… » | ✓ « garde la même vitesse angulaire » · ✗ « ralentit et s'arrête » (RFD) · ✗ « garde la même accélération angulaire » (DERIV). `apres` : ΣM_Δ = 0 donne θ̈ = 0 |
 | 13 | `mruv` D, Q | θ̈ constante, θ̇₀ et θ₀ à t = 0. « θ(t) = ? » | ✓ ½·θ̈·t² + θ̇₀·t + θ₀ · ✗ θ̈·t² + θ̇₀·t + θ₀ (+8) · ✗ θ̈·t + θ̇₀ (DERIV : c'est θ̇). `apres` : les équations de la translation, avec des angles |
 | 14 | `tours` Q | Départ sans vitesse, θ̈ = 2,0 rad·s⁻². « Nombre de tours en 10 s : » | ✓ 16 · ✗ 100 (+9) · ✗ 32 (+8) |
 | 15 | `rappel` V, pause | Sans la leçon sous les yeux : un disque, J_Δ = 0,050 kg·m², moments : +0,60 N·m (moteur) et −0,20 N·m (frottement). « θ̈ = ? » | ✓ 8,0 rad·s⁻² · ✗ 12 rad·s⁻² (+14) · ✗ 0,13 rad·s⁻² (RFD, relation inversée). **Position : 15/32, 47 %** |
@@ -105,7 +105,7 @@ circulaire du jeu `couloirs` (`particule-chargee`) pour les étapes 3 à 6, le j
 | 20 | `deux-reglages` M | Curseurs J_Δ et m ; la charge descend. Défi : trouver un réglage qui donne a = 5,0 m·s⁻² (R = 0,10 m, g = 10 m·s⁻²). J_Δ/R² s'affiche en kilogrammes, à côté de m | Quatre réglages réussissent. `apres` : a vaut la moitié de g dès que J_Δ/R² = m, la poulie compte alors autant que la charge. Ne pas nommer le cylindre plein : l'énigme se règle à l'étape 32 |
 | | **7. Au bac** | | |
 | 21 | `pc24-a` Q | PC 2024 N, énoncé et données ; θ(t) = 20t². La question 1-1, qui donne le résultat, n'est montrée qu'après. « θ̈ = ? » | ✓ 40 rad·s⁻² · ✗ 20 rad·s⁻² (+8) · ✗ 40·t rad·s⁻² (DERIV) · ✗ 20·t rad·s⁻² (+8 et DERIV). Quatre options croisées. `apres` : a_G = r·θ̈ = 4 m·s⁻² |
-| 22 | `pc24-geste` Q | On cherche le moment 𝓜 du moteur. « La loi du cylindre donne 𝓜, à condition de connaître d'abord… » | ✓ « la tension du câble » · ✗ « la masse du cylindre » (MASSE) · ✗ « le poids du cylindre » (DIR). `apres` : cette tension se trouve avec l'autre solide ; premier geste, écrire la loi de la charge |
+| 22 | `pc24-geste` Q | On cherche le moment 𝓜 du moteur. « La loi du cylindre donne 𝓜, à condition de connaître d'abord… » | ✓ « la tension du câble » · ✗ « la masse du cylindre » (MASSE) · ✗ « le poids de la charge » (POULIE). `apres` : cette tension se trouve avec l'autre solide ; premier geste, écrire la loi de la charge |
 | 23 | `pc24-b` modèle rédigé, Q | Question 2. La charge monte la pente ; axe vers le haut de la pente. « Sa loi s'écrit… » | ✓ T − m·g·sin α = m·a_G · ✗ T + m·g·sin α = m·a_G (+7) · ✗ T = m·a_G (+14). `apres` : cylindre, 𝓜 − T·r = J_Δ·θ̈ ; on remplace T et θ̈ = a_G/r, on trouve l'expression demandée ; 𝓜 = 1,1·10² N·m ; d = r·θ(2) = 8 m |
 | 24 | `sm24-a` Q | SM 2024 N, figure 2 : θ̇ va de 10 rad·s⁻¹ à t = 0 à 20 rad·s⁻¹ à 0,25 s, en ligne droite. « θ̇ à t₁ = 3 s ? » (θ̈ vaut 40, comme à l'étape 21 : la demander ferait reconnaître le nombre) | ✓ 130 rad·s⁻¹ · ✗ 120 rad·s⁻¹ (+12) · ✗ 250 rad·s⁻¹ (+12, pente prise depuis zéro). `apres` : θ̈ = 40 rad·s⁻² ; rotation uniformément variée, accélérée |
 | 25 | `sm24-b` Q | θ̇ = 130 rad·s⁻¹ à t₁ = 3 s, r = 5 cm. « a_n = ? » | ✓ 845 m·s⁻² · ✗ 6,5 m·s⁻² (+4 : carré oublié) · ✗ 2,0 m·s⁻² (+4 : c'est a_t). `apres` : a_t = r·θ̈ = 2,0 m·s⁻² |
@@ -187,11 +187,11 @@ Tolérance 2 % sur un calcul, 12 % sur une lecture. Rejet : leurre à moins de 2
 |---|---|---|---|---|---|
 | 1 | `rot-cinematique` | R, 1 | θ(t) ou θ̇(t) donnée : θ̈, nature, θ à t, nombre de tours | 1.4.3.1, 2, 6 | +8, +9, DERIV |
 | 2 | `rot-acceleration` | R, 1 | R, θ̇, θ̈ : v, a_T, a_N d'un point ; comparer deux points | 1.4.3.3 | +4, +5, OMEGA |
-| 3 | `rot-moments` | R, 2 | trois forces sur un solide : lesquelles ont un moment ? ΣM_Δ, puis θ̈ ; unité de J_Δ ; variante : disque et deux masselottes, l'expression de J_Δ donnée dans l'énoncé | 1.4.3.4, 5 | DIR, BRAS, MASSE, +6, +14, additivité |
+| 3 | `rot-moments` | R, 2 | trois forces sur un solide : lesquelles ont un moment ? ΣM_Δ, puis θ̈ ; d'où viennent les kg·m² ; variante : disque et deux masselottes, l'expression de J_Δ donnée dans l'énoncé | 1.4.3.4, 5 | DIR, BRAS, MASSE, +6, +14, additivité |
 | 4 | `rot-frein` | E, 2 | enregistrement de θ̇(t), points avec dispersion, d'une poulie sous un moment connu, puis libre : θ̈ par la pente, J_Δ, couple de frottement, tours jusqu'à l'arrêt ; dire quoi mesurer pour vérifier la relation (TP 4) | 1.4.3.4, 6 | RFD, +3, +9, +12 |
 | 5 | `rot-charge` | P, 3 | charge suspendue et cylindre : démonstration à trous, a, T, J_Δ depuis une droite θ̇(t) | 1.4.3.6, 7 | POULIE, +11, +12 |
 | 6 | `rot-treuil` | P, 3 | moteur qui monte une charge, verticale ou sur une pente : a, 𝓜 ou J_Δ (formes PC 2011 R, 2024 N) | 1.4.3.7 | +7, +11, POULIE |
-| 7 | `rot-air` | P, 3 | forme SM 2022 R : équation en θ̇, τ, ω limite, dimension de τ | 1.4.3.4, 7 (`filieres: ["SM"]`) | DERIV, +7, +11 |
+| 7 | `rot-air` | P, 3 | forme SM 2022 R : équation en θ̇, τ, ω limite, tension au départ et à la fin | 1.4.3.4, 7 (`filieres: ["SM"]`) | DERIV, +7, +11 |
 
 ## 8. Contrôles, histoire, incertitudes
 
@@ -229,3 +229,11 @@ Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat 
 - **`rappel`** : le leurre 0,020 (relation multipliée) devient 0,13 (relation inversée), l'erreur que nomme la conception RFD.
 - **Citation PC 2011 R** : la formule imprimée porte un « M » droit.
 - **Points réglés** : a = m·g/(m + J_Δ/R²) est démontrée à l'étape 19. **Laissés hors de la leçon** : la patineuse et le tabouret (moment cinétique, hors cadre), toute accroche historique (aucune source vérifiée).
+
+### 9.2 Changements pendant l'écriture
+
+- **Unités dans les exercices** : le champ d'une réponse affiche son unité. Demander « l'unité de θ̈ », « l'unité de J_Δ » ou « la dimension de τ »
+  aurait été une question dont la réponse est à l'écran. On demande ce que dit θ̈ constante, d'où viennent les kg·m², et la tension en régime permanent.
+- **`theta-pp`** : θ̇ part de 4,0 (et non 2,0) ; la réponse était écrite dans le texte.
+- **`sans-moment`** : le disque accélère tant que le fil tire. À vitesse constante, la scène aurait montré l'idée fausse que l'étape réfute.
+- **Citation PC 2011 R, 1-2** : le scan écrit « L'étude Expérimentale », une virgule et « 0,2.t² » ; la copie du dépôt, qui l'avait lissée, est corrigée.

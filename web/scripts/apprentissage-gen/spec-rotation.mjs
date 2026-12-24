@@ -48,6 +48,7 @@ export default {
       "vitesse de départ oubliée": C("depart-oublie"),
     },
     "rot-acceleration": {
+      "vitesse angulaire prise pour la vitesse": C("omega-v"),
       "carré oublié": C("composantes"),
       "cm non convertis": "i",
       "a_T et a_N échangées": C("composantes"),
@@ -57,6 +58,7 @@ export default {
       "carré sur le rayon": C("composantes"),
     },
     "rot-moments": {
+      "cm non convertis": "i",
       "moment d’une force qui passe par l’axe": C("force-axe"),
       "force prise pour un moment": C("bras"),
       "frottement oublié": C("resistant-oublie"),
@@ -77,6 +79,9 @@ export default {
       "expérience mal conçue": "-",
     },
     "rot-charge": {
+      "signe en regroupant": C("signe-moment"),
+      "résultante prise pour la tension": "i",
+      "racine oubliée": "i",
       "tension prise égale au poids": C("tension-poids"),
       "inertie de la charge oubliée": C("charge-oubliee"),
       "inertie du cylindre oubliée": C("poulie-sans-inertie"),
@@ -98,6 +103,8 @@ export default {
       "inertie de la charge oubliée": C("charge-oubliee"),
     },
     "rot-air": {
+      "inertie du cylindre oubliée": C("poulie-sans-inertie"),
+      "tension supposée plus grande que le poids": C("tension-grande"),
       "inertie de la charge oubliée": C("charge-oubliee"),
       "signe en regroupant": C("signe-moment"),
       "régime permanent mal posé": C("derivees"),

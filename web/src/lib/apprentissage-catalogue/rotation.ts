@@ -72,7 +72,7 @@ export const ROTATION: CatalogueLecon = {
   },
   gabarits: {
     "rot-cinematique": {
-      capacites: ["pc-sm 1.4.3.1", "pc-pc 1.4.3.1", "pc-sm 1.4.3.2", "pc-pc 1.4.3.2", "pc-sm 1.4.3.6", "pc-pc 1.4.3.6"], niveau: 1, optionsQcm: 4,
+      capacites: ["pc-sm 1.4.3.1", "pc-pc 1.4.3.1", "pc-sm 1.4.3.2", "pc-pc 1.4.3.2", "pc-sm 1.4.3.6", "pc-pc 1.4.3.6"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "½ mal compté": "rot.demi",
         "θ, θ̇ et θ̈ confondues": "rot.derivees",
@@ -84,9 +84,10 @@ export const ROTATION: CatalogueLecon = {
       capacites: ["pc-sm 1.4.3.3", "pc-pc 1.4.3.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "cm non convertis": "inattention",
-        "rayon oublié": "rot.a-theta",
+        "vitesse angulaire prise pour la vitesse": "rot.omega-v",
         "vitesse prise pour l’accélération": "rot.composantes",
         "a_T et a_N échangées": "rot.composantes",
+        "rayon oublié": "rot.a-theta",
         "carré oublié": "rot.composantes",
         "carré sur le rayon": "rot.composantes",
         "même valeur en tout point": "rot.omega-v",
@@ -102,6 +103,7 @@ export const ROTATION: CatalogueLecon = {
         "moment d’une force qui passe par l’axe": "rot.force-axe",
         "frottement oublié": "rot.resistant-oublie",
         "signe d’un moment": "rot.signe-moment",
+        "cm non convertis": "inattention",
         "force prise pour un moment": "rot.bras",
         "unité de J_Δ": "rot.unite-j",
       },
@@ -122,19 +124,22 @@ export const ROTATION: CatalogueLecon = {
       capacites: ["pc-sm 1.4.3.6", "pc-pc 1.4.3.6", "pc-sm 1.4.3.7", "pc-pc 1.4.3.7"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "pente inversée": "rot.pente-inversee",
-        "départ non nul oublié": "rot.depart-oublie",
         "tension prise égale au poids": "rot.tension-poids",
-        "signe dans la loi de la charge": "rot.tension-grande",
         "a et θ̈ confondues": "rot.a-theta",
         "cm non convertis": "inattention",
         "R mal placé": "inattention",
+        "départ non nul oublié": "rot.depart-oublie",
+        "signe dans la loi de la charge": "rot.tension-grande",
         "inertie du cylindre oubliée": "rot.poulie-sans-inertie",
         "inertie de la charge oubliée": "rot.charge-oubliee",
+        "signe en regroupant": "rot.signe-moment",
+        "résultante prise pour la tension": "inattention",
         "½ mal compté": "rot.demi",
+        "racine oubliée": "inattention",
       },
     },
     "rot-treuil": {
-      capacites: ["pc-sm 1.4.3.7", "pc-pc 1.4.3.7"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.3.7", "pc-pc 1.4.3.7"], niveau: 3, optionsQcm: 4,
       erreurs: {
         "½ mal compté": "rot.demi",
         "signe dans la loi de la charge": "rot.signe-moment",
@@ -146,14 +151,16 @@ export const ROTATION: CatalogueLecon = {
       },
     },
     "rot-air": {
-      capacites: ["pc-sm 1.4.3.4", "pc-pc 1.4.3.4", "pc-sm 1.4.3.7", "pc-pc 1.4.3.7"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.3.4", "pc-pc 1.4.3.4", "pc-sm 1.4.3.7", "pc-pc 1.4.3.7"], niveau: 3, optionsQcm: 4,
       erreurs: {
-        "signe en regroupant": "rot.signe-moment",
+        "inertie du cylindre oubliée": "rot.poulie-sans-inertie",
         "inertie de la charge oubliée": "rot.charge-oubliee",
+        "signe en regroupant": "rot.signe-moment",
         "τ inversé": "inattention",
         "R mal placé": "inattention",
         "régime permanent mal posé": "rot.derivees",
         "tension prise égale au poids": "rot.tension-poids",
+        "tension supposée plus grande que le poids": "rot.tension-grande",
       },
     },
   },

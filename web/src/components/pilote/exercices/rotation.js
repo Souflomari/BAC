@@ -1,8 +1,8 @@
 // @ts-nocheck
 /**
  * Les 7 gabarits d'exercices de la leçon « La rotation autour d'un axe fixe » (plan : docs/refonte/specs/rotation.md §7).
- * Chaque réponse est calculée par le code ; un piège à moins de deux tolérances de la réponse, ou d'un autre piège, est
- * rejeté. Tolérance : 2 % pour un calcul, 12 % pour ce qui se lit sur une figure, 15 % pour ce qui se calcule depuis cette lecture.
+ * Chaque réponse est calculée par le code ; si une erreur classique tombe dans la
+ * tolérance de la réponse, le tirage entier est refait (`trop`) : elle ne peut pas être notée juste. Tolérance : 2 % pour un calcul, 12 % pour ce qui se lit sur une figure, 15 % pour ce qui se calcule depuis cette lecture.
  *
  * Capacités : 1.4.3.x en SM et en PC, mêmes numéros. Rien en SVT.
  */
@@ -14,6 +14,10 @@ const PI = Math.PI;
 const capa = (...n) => n.flatMap((k) => [`pc-sm 1.4.3.${k}`, `pc-pc 1.4.3.${k}`]);
 
 const u = (s) => `\\ \\mathrm{${s}}`;
+/** écriture scientifique, avec « = » ou « ≈ » */
+const sci = (x) => { const e = Math.floor(Math.log10(x) + 1e-9), m = x / 10 ** e; return `${eg(m)}\\times10^{${e}}`; };
+/** un coefficient devant une lettre : 1 ne s’écrit pas */
+const co = (x) => (x === 1 ? "" : `${netT(x)}\\,`);
 const RS = u("rad\\cdot s^{-1}"), RS2 = u("rad\\cdot s^{-2}"), MS = u("m\\cdot s^{-1}"), MS2 = u("m\\cdot s^{-2}"), NM = u("N\\cdot m"), KG = u("kg"), KM2 = u("kg\\cdot m^2"), N = u("N"), M = u("m"), SEC = u("s"), RAD = u("rad"), CM = u("cm");
 const uRS = "rad·s⁻¹", uRS2 = "rad·s⁻²", uMS2 = "m·s⁻²", uKM2 = "kg·m²", uNM = "N·m";
 const TP = "\\dot\\theta", TPP = "\\ddot\\theta", JD = "J_\\Delta", MD = "\\sum M_\\Delta";
@@ -25,10 +29,12 @@ const exT = (x) => String(+x.toFixed(6)).replace(".", "{,}");                   
 /** « = » si la valeur écrite est exacte, « ≈ » si elle est arrondie */
 const eg = (x, c = 3) => { const t = nb(x, c); return `${Math.abs(Number(t.replace("{,}", ".").replace(",", ".").replace(/[^0-9.-]/g, "")) - x) < 1e-9 * Math.max(1, Math.abs(x)) ? "=" : "\\approx "}${t}`; };
 
+let trop = 0;                                                                       // des erreurs trop proches de la réponse, dans le tirage en cours
 function pieges(rep, tol, liste) {
   const seuil = Math.abs(rep) * tol.rel, garde = [];
   for (const p of liste) {
-    if (!Number.isFinite(p.v) || Math.abs(p.v - rep) <= 2 * seuil) continue;
+    if (!Number.isFinite(p.v)) continue;
+    if (Math.abs(p.v - rep) <= 1.15 * seuil) { trop++; continue; }
     if (garde.some((q) => Math.abs(q.v - p.v) <= 2 * tol.rel * Math.abs(q.v))) continue;
     garde.push(p);
   }
@@ -77,7 +83,7 @@ const TPT = `<tspan font-style="italic">θ</tspan><tspan dx="-7.5" dy="-13" font
 const LIEN = "Le fil ne glisse pas : $a=R\\,\\ddot\\theta$.";
 
 /** un disque et ses forces : des flèches nommées [x1, y1, x2, y2, nom, x, y] */
-const disque = (forces, alt, plus = "") => svg(400, 270, alt, `<circle cx="200" cy="135" r="80" fill="none" stroke="${ENC}" stroke-width="3"/>${plus}<circle cx="200" cy="135" r="5" fill="${ENC}"/>` + txt(184, 126, "(Δ)", "end", GRIS, 16) + forces.map(([a, b, c, d, nom, x, y]) => fl(a, b, c, d) + txt(x, y, nom, "middle", ENC, 19)).join(""));
+const disque = (forces, alt, plus = "") => svg(400, 270, alt, `<circle cx="200" cy="135" r="80" fill="none" stroke="${ENC}" stroke-width="3"/>${plus}<circle cx="200" cy="135" r="5" fill="${ENC}"/>` + txt(186, 160, "(Δ)", "end", GRIS, 16) + forces.map(([a, b, c, d, nom, x, y]) => fl(a, b, c, d) + txt(x, y, nom, "middle", ENC, 19) + `<path d="M${x - 9} ${y - 19}H${x + 9}M${x + 4} ${y - 23}L${x + 9} ${y - 19}L${x + 4} ${y - 15}" fill="none" stroke="${ENC}" stroke-width="1.6"/>`).join(""));
 const vec = (nom, i) => `${it(nom)}${i ? `<tspan dy="5" font-size="13">${i}</tspan><tspan dy="-5">&#8203;</tspan>` : ""}`;
 
 const GABARITS = [
@@ -91,7 +97,7 @@ const GABARITS = [
     gen(h) {
       const t = tire(() => ({ a: h.int(1, 12), w: h.int(0, 10), T: h.int(2, 10) }), (s) => s.a * s.T !== s.w && (s.w === 0 || s.w * s.T > 0.15 * 0.5 * s.a * s.T * s.T) && s.a * s.T + s.w <= 120);
       const angle = 0.5 * t.a * t.T * t.T + t.w * t.T, wf = t.a * t.T + t.w, n = angle / (2 * PI), parTheta = h.pick([true, false]);
-      const plusW = t.w ? `+${t.w}\\,t` : "", eqT = `\\theta(t)=${netT(t.a / 2)}\\,t^2${plusW}`, eqW = `${TP}(t)=${t.a}\\,t${t.w ? `+${t.w}` : ""}`;
+      const plusW = t.w ? `+${co(t.w)}t` : "", eqT = `\\theta(t)=${co(t.a / 2)}t^2${plusW}`, eqW = `${TP}(t)=${co(t.a)}t${t.w ? `+${t.w}` : ""}`;
       const nature = h.pick([true, false]);
       return {
         enonce: `<p>Un disque tourne autour d’un axe fixe. ${parTheta ? `L’abscisse angulaire d’un de ses points est $${eqT}$` : `Sa vitesse angulaire est $${eqW}$`}, avec ${parTheta ? "$\\theta$ en radians" : `$${TP}$ en $\\mathrm{rad\\cdot s^{-1}}$`} et $t$ en secondes.${parTheta ? "" : " À $t=0$, $\\theta=0$."}</p>`,
@@ -104,9 +110,9 @@ const GABARITS = [
               [`uniforme, car $${TPP}$ est constante`, `Uniforme veut dire : $${TP}$ constante, donc $${TPP}=0$.`, "θ, θ̇ et θ̈ confondues"],
               [`uniformément varié, car $${TP}$ est constante`, `Regarde $${TP}(t)$ : elle change avec $t$.`, "θ, θ̇ et θ̈ confondues"],
               [`uniforme, car $${TP}$ est constante`, `$${TP}$ dépend de $t$ : elle n’est pas constante.`, "θ, θ̇ et θ̈ confondues"]], "la nature du mouvement")
-            : qcm(h, `Pendant chaque seconde, la vitesse angulaire augmente…`, "toujours de la même quantité", [
-              ["d’une quantité de plus en plus grande", `C’est l’angle parcouru en une seconde qui grandit. $${TPP}$, elle, est constante.`, "θ, θ̇ et θ̈ confondues"],
-              ["d’une quantité de plus en plus petite", `$${TPP}$ dit de combien $${TP}$ augmente chaque seconde. Dépend-elle de $t$ ?`, "θ, θ̇ et θ̈ confondues"]], "ce que dit θ̈ constante"),
+            : qcm(h, `Pendant chaque seconde, la vitesse angulaire augmente…`, "d’une quantité constante", [
+              ["d’une quantité croissante", `C’est l’angle parcouru en une seconde qui grandit. $${TPP}$, elle, est constante.`, "θ, θ̇ et θ̈ confondues"],
+              ["d’une quantité décroissante", `$${TPP}$ dit de combien $${TP}$ augmente chaque seconde. Dépend-elle de $t$ ?`, "θ, θ̇ et θ̈ confondues"]], "ce que dit θ̈ constante"),
           parTheta
             ? nombre(`Calculer la vitesse angulaire à $t=${t.T}${SEC}$.`, wf, TOL, uRS, "Dérive $\\theta(t)$, puis remplace $t$.", [
               ...(t.w ? [[t.a * t.T, "Tu as oublié le terme constant de la dérivée.", "vitesse de départ oubliée"]] : []),
@@ -115,7 +121,7 @@ const GABARITS = [
               ...(t.w ? [[0.5 * t.a * t.T * t.T, "Tu as oublié la vitesse angulaire de départ.", "vitesse de départ oubliée"]] : []),
               [t.a * t.T * t.T + t.w * t.T, "Tu as oublié le facteur $\\dfrac12$.", "½ mal compté"], [wf, `C’est $${TP}$, pas l’angle.`, "θ, θ̇ et θ̈ confondues"]], "l’angle parcouru"),
           nombre(`Combien de tours le disque a-t-il faits entre $t=0$ et $t=${t.T}${SEC}$ ?`, n, TOL, "tours", "Calcule l’angle parcouru, puis compare-le à un tour en radians.", [
-            [angle, "C’est l’angle en radians. Un tour fait $2\\pi$ radians.", "radians comptés comme des tours"], [angle / PI, "Un tour fait $2\\pi$ radians, pas $\\pi$.", "radians comptés comme des tours"], [(t.a * t.T * t.T + t.w * t.T) / (2 * PI), "Tu as oublié le facteur $\\dfrac12$ dans l’angle.", "½ mal compté"]], "le nombre de tours"),
+            [angle, "C’est l’angle en radians. Un tour fait $2\\pi$ radians.", "radians comptés comme des tours"], ...(t.w ? [[(0.5 * t.a * t.T * t.T) / (2 * PI), "Tu as oublié la vitesse angulaire de départ dans l’angle.", "vitesse de départ oubliée"]] : []), [(t.a * t.T * t.T + t.w * t.T) / (2 * PI), t.w ? "Tu as oublié le facteur $\\dfrac12$ dans l’angle." : "C’est deux fois trop. Vérifie le facteur $\\dfrac12$ dans l’angle, puis ce que vaut un tour en radians.", "½ mal compté"], [angle / PI, "Un tour fait $2\\pi$ radians, pas $\\pi$.", "radians comptés comme des tours"]], "le nombre de tours"),
         ],
         correction: [
           { tex: parTheta ? `${eqT}\\ \\Rightarrow\\ ${eqW}\\ \\Rightarrow\\ ${TPP}=${t.a}${RS2}` : `${eqW}\\ \\Rightarrow\\ ${TPP}=${t.a}${RS2}`, r: "on dérive par rapport au temps" },
@@ -134,14 +140,14 @@ const GABARITS = [
     titre: "L’accélération d’un point",
     niveau: 1,
     capacites: capa(3),
-    erreurs: ["carré oublié", "cm non convertis", "a_T et a_N échangées", "rayon oublié", "vitesse prise pour l’accélération", "même valeur en tout point", "carré sur le rayon"],
+    erreurs: ["carré oublié", "cm non convertis", "a_T et a_N échangées", "rayon oublié", "vitesse prise pour l’accélération", "même valeur en tout point", "carré sur le rayon", "vitesse angulaire prise pour la vitesse"],
     gen(h) {
       const t = tire(() => ({ r: 5 * h.int(1, 10), w: h.int(2, 20), al: h.int(1, 20) }), (s) => { const R = s.r / 100, n = R * s.w * s.w; return Math.abs(n / (R * s.al) - 1) > 0.08 && s.w !== s.al && n <= 60 && n >= 0.3; });
       const R = t.r / 100, v = R * t.w, at = R * t.al, an = R * t.w * t.w, k = h.pick([2, 3]), mot = k === 2 ? "deux" : "trois", surW = h.pick([true, false]);
       return {
         enonce: `<p>Un disque de rayon $R=${t.r}${CM}$ tourne autour de son axe. À un instant donné, $${TP}=${t.w}${RS}$ et $${TPP}=${t.al}${RS2}$.</p><p>M est un point de son bord.</p>`,
         questions: [
-          nombre("Calculer la vitesse de M.", v, TOL, "m·s⁻¹", "Quel arc M parcourt-il quand le disque tourne d’un radian ?", [[100 * v, "Le rayon doit être en mètres.", "cm non convertis"], [t.w, "C’est la vitesse angulaire. Il manque le rayon.", "rayon oublié"], [an, `Pas de carré ici : $v=R\\,${TP}$.`, "vitesse prise pour l’accélération"]], "v = R·θ̇"),
+          nombre("Calculer la vitesse de M.", v, TOL, "m·s⁻¹", "Quel arc M parcourt-il quand le disque tourne d’un radian ?", [[100 * v, "Le rayon doit être en mètres.", "cm non convertis"], [t.w, "C’est la vitesse angulaire. Il manque le rayon.", "vitesse angulaire prise pour la vitesse"], [an, `Pas de carré ici : $v=R\\,${TP}$.`, "vitesse prise pour l’accélération"]], "v = R·θ̇"),
           nombre("Calculer l’accélération tangentielle $a_T$ de M.", at, TOL, uMS2, "$a_T$ est la dérivée de $v$.", [[an, "C’est $a_N$. $a_T$ mesure le changement de la valeur de $v$.", "a_T et a_N échangées"], [t.al, `C’est $${TPP}$. Il manque le rayon.`, "rayon oublié"], [100 * at, "Le rayon doit être en mètres.", "cm non convertis"]], "a_T = R·θ̈"),
           nombre("Calculer l’accélération normale $a_N$ de M.", an, TOL, uMS2, "$a_N=\\dfrac{v^2}{R}$ : écris-la avec la vitesse angulaire.", [[v, "Tu as oublié le carré : c’est la vitesse.", "carré oublié"], [at, "C’est $a_T$. $a_N$ dépend de la vitesse angulaire.", "a_T et a_N échangées"], [t.w * t.w, "Il manque le rayon.", "rayon oublié"], [R * R * t.w * t.w, "C’est $v^2$. Il reste à diviser par $R$.", "carré sur le rayon"], [100 * an, "Le rayon doit être en mètres.", "cm non convertis"]], "a_N = R·θ̇²"),
           surW
@@ -164,7 +170,7 @@ const GABARITS = [
     titre: "Ce qui fait tourner, ce qui résiste",
     niveau: 2,
     capacites: capa(4, 5),
-    erreurs: ["moment d’une force qui passe par l’axe", "force prise pour un moment", "frottement oublié", "signe d’un moment", "carré de la distance oublié", "masselotte ou disque oublié", "unité de J_Δ", "seule la masse compte", "relation inversée"],
+    erreurs: ["moment d’une force qui passe par l’axe", "force prise pour un moment", "frottement oublié", "signe d’un moment", "carré de la distance oublié", "masselotte ou disque oublié", "unité de J_Δ", "seule la masse compte", "relation inversée", "cm non convertis"],
     gen(h) {
       const unite = () => qcm(h, `$${JD}$ se mesure en $\\mathrm{kg\\cdot m^2}$, car on additionne…`, "la masse de chaque point × (sa distance à l’axe)²", [["la masse de chaque point × l’aire de tout le disque", "L’aire est la même pour tous les points. Ce qui compte, c’est où chaque point se trouve.", "seule la masse compte"], ["la masse de chaque point × (sa vitesse)²", "Des kilogrammes par des $\\mathrm{m^2\\cdot s^{-2}}$ : ce sont des joules. L’inertie ne dépend pas de la vitesse.", "unité de J_Δ"]], "ce que mesure J_Δ");
       if (h.pick([true, false])) {
@@ -176,7 +182,7 @@ const GABARITS = [
           figure: disque([[280, 135, 280, 225, vec("F", 1), 306, 206], rad ? [143.4, 78.4, 180, 115, vec("F", 2), 126, 70] : [200, 135, 200, 215, vec("P"), 180, 206]], `Un disque sur son axe ; F1 tangente au bord droit, vers le bas ; ${rad ? "F2 au bord, pointée vers l’axe" : "le poids P au centre, vers le bas"}`),
           questions: [
             qcm(h, `Parmi $\\vec F_1$ et ${autre}, a un moment non nul par rapport à (Δ)…`, "$\\vec F_1$ seule", [[`${autre} seule`, `La droite de ${autre} passe par l’axe : son moment est nul.`, "moment d’une force qui passe par l’axe"], ["les deux forces", `La droite de ${autre} passe par l’axe : son moment est nul.`, "moment d’une force qui passe par l’axe"]], "les forces qui ont un moment"),
-            nombre("Calculer la somme des moments, comptée positivement dans le sens de $\\vec F_1$.", t.S, TOL, uNM, "Moment de $\\vec F_1$ : force × distance à l’axe. Le frottement freine.", [[m, "Tu as oublié le frottement.", "frottement oublié"], [m + t.f, "Le frottement freine : son moment est négatif.", "signe d’un moment"], [t.F, "C’est la force. Son moment est la force multipliée par le rayon.", "force prise pour un moment"], [t.F - t.f, "Tu as soustrait un moment d’une force. Calcule d’abord le moment de $\\vec F_1$.", "force prise pour un moment"]], "la somme des moments"),
+            nombre("Calculer la somme des moments, comptée positivement dans le sens de $\\vec F_1$.", t.S, TOL, uNM, "Moment de $\\vec F_1$ : force × distance à l’axe. Le frottement freine.", [[m, "Tu as oublié le frottement.", "frottement oublié"], [m + t.f, "Le frottement freine : son moment est négatif.", "signe d’un moment"], [t.F * t.r - t.f, "Le rayon doit être en mètres.", "cm non convertis"], [t.F, "C’est la force. Son moment est la force multipliée par le rayon.", "force prise pour un moment"], [t.F - t.f, "Tu as soustrait un moment d’une force. Calcule d’abord le moment de $\\vec F_1$.", "force prise pour un moment"]], "la somme des moments"),
             nombre(`Calculer l’accélération angulaire $${TPP}$.`, al, TOL, uRS2, "Quelle relation lie la somme des moments et l’accélération angulaire ?", [[m / t.J, "Tu as oublié le frottement.", "frottement oublié"], [(m + t.f) / t.J, "Le frottement freine : son moment est négatif.", "signe d’un moment"], [t.S * t.J, "Tu as multiplié par $J_\\Delta$. Plus il est grand, plus le disque est lent à lancer.", "relation inversée"], [t.J / t.S, "Tu as divisé dans l’autre sens.", "relation inversée"]], "la relation fondamentale"),
             unite(),
           ],
@@ -216,25 +222,24 @@ const GABARITS = [
     gen(h) {
       const t = tire(() => { const t1 = h.pick([2, 3, 4]), w = h.pick([8, 12, 16, 20, 24]), t2 = h.pick([4, 5, 6, 8]), a1 = w / t1, a2 = w / t2, J = h.pick([0.01, 0.02, 0.03, 0.04, 0.05]); return { t1, t2, w, a1, a2, J, Mo: J * (a1 + a2), f: J * a2 }; }, (s) => s.t1 !== s.t2 && s.t1 + s.t2 <= 11 && Math.abs(s.Mo * 1000 - Math.round(s.Mo * 1000)) < 1e-9);
       const T = t.t1 + t.t2, dv = t.w <= 12 ? 2 : 4, fn = (x) => (x <= t.t1 ? t.a1 * x : t.w - t.a2 * (x - t.t1)), jeu = [0.35, -0.3, 0.25, -0.35, 0.3, -0.25, 0.3, -0.3, 0.2, -0.3, 0.25];
-      const angle = 0.5 * t.w * t.t2, n = angle / (2 * PI), Ja = t.Mo / t.a1;
+      const angle = 0.5 * t.w * t.t2, n = angle / (2 * PI), tours = h.pick([true, false]), Ja = t.Mo / t.a1;
       return {
         enonce: `<p>On enregistre la vitesse angulaire d’une poulie. De 0 à ${t.t1} s, un moteur exerce un moment constant $M_m=${exT(t.Mo)}${NM}$. On coupe ensuite le moteur.</p><p>Le frottement exerce tout le temps le même moment, de valeur $M_f$ inconnue. Les points sont les mesures, les traits les droites qui passent au plus près.</p>`,
         figure: figure({ i1: T + 1, du: 1, j1: Math.round(t.w / dv) + 1, dv, nu: Array.from({ length: Math.floor((T + 1) / 2) + 1 }, (_, i) => 2 * i), nv: Array.from({ length: Math.floor(t.w / dv / 2) + 1 }, (_, i) => 2 * i), nomU: `${it("t")} (s)`, nomV: `${TPT} (rad·s⁻¹)`, courbes: [{ fn, a: 0, b: T }], points: Array.from({ length: T - 1 }, (_, i) => [i + 1, fn(i + 1) + jeu[i % jeu.length] * dv * 0.3]), alt: `Vitesse angulaire en fonction du temps, sur quadrillage : une droite monte de 0 à ${t.t1} s, puis une autre descend jusqu’à zéro à ${T} s` }),
         questions: [
           nombre(`Déterminer $${TPP}_1$, l’accélération angulaire quand le moteur tourne.`, t.a1, LU, uRS2, "C’est la pente de la première droite.", [[t.t1 / t.w, "Tu as divisé la durée par la variation.", "pente inversée"], [t.w, "C’est la variation de vitesse. Il reste à diviser par la durée.", "variation mal lue"]], "la pente au démarrage"),
           nombre(`Déterminer $${TPP}_2$, l’accélération angulaire une fois le moteur coupé, avec son signe.`, -t.a2, LU, uRS2, "La droite descend. Compte la durée depuis la coupure.", [[t.a2, `La vitesse angulaire diminue : $${TPP}_2$ est négative.`, "signe d’un moment"], [-t.w / T, "Compte la durée depuis la coupure du moteur, pas depuis $t=0$.", "variation mal lue"], [-t.t2 / t.w, "Tu as divisé la durée par la variation.", "pente inversée"]], "la pente au freinage"),
-          nombre(`Calculer le moment d’inertie $${JD}$ de la poulie.`, t.J, CL, uKM2, `Écris la relation fondamentale deux fois : $M_m-M_f=${JD}\\,${TPP}_1$, puis $-M_f=${JD}\\,${TPP}_2$. Soustrais.`, [[Ja, "Tu as oublié le frottement pendant le démarrage.", "frottement oublié"], [t.Mo / Math.abs(t.a1 - t.a2), "En soustrayant, fais attention aux signes : $" + TPP + "_2$ est négative.", "signe d’un moment"]], "le moment d’inertie"),
-          h.pick([true, false])
+          nombre(`Calculer le moment d’inertie $${JD}$ de la poulie.`, t.J, CL, uKM2, `Écris la relation fondamentale pour chaque phase, puis soustrais.`, [[Ja, "Tu as oublié le frottement pendant le démarrage.", "frottement oublié"], [t.Mo / Math.abs(t.a1 - t.a2), "En soustrayant, fais attention aux signes : $" + TPP + "_2$ est négative.", "signe d’un moment"]], "le moment d’inertie"),
+          tours
             ? nombre("Combien de tours la poulie fait-elle entre la coupure du moteur et l’arrêt ?", n, CL, "tours", "L’angle est l’aire sous la droite.", [[2 * n, "La vitesse angulaire n’est pas constante : l’aire est celle d’un triangle.", "½ mal compté"], [angle, "C’est l’angle en radians.", "radians comptés comme des tours"]], "les tours jusqu’à l’arrêt")
             : nombre("Calculer la valeur $M_f$ du moment de frottement, en N·m.", t.f, CL, uNM, "Une fois le moteur coupé, le frottement agit seul.", [[t.J * t.a1, "Pendant le démarrage, le frottement n’est pas seul à agir.", "variation mal lue"], [t.Mo, "C’est le moment du moteur.", "frottement oublié"]], "le moment de frottement"),
-          qcm(h, `Pour vérifier la relation $${MD}=${JD}\\,${TPP}$, on garde la même poulie, on change…`, `le moment moteur, et on mesure $${TPP}$`, [[`la durée, et on mesure $${TPP}$`, "La durée n’est pas dans la relation à vérifier.", "expérience mal conçue"], [`la durée, et on mesure $${JD}$`, "Ni l’une ni l’autre ne varie avec le moment : tu ne vérifies pas la relation.", "expérience mal conçue"], [`le moment moteur, et on mesure $${JD}$`, `$${JD}$ appartient à la poulie : il ne change pas.`, "expérience mal conçue"]], "vérifier la relation par l’expérience"),
+          qcm(h, `Pour vérifier la relation $${MD}=${JD}\\,${TPP}$, on garde la même poulie, on change…`, `le moment moteur, et on mesure $${TPP}$`, [[`la durée, et on mesure $${TPP}$`, "La durée n’est pas dans la relation à vérifier.", "expérience mal conçue"], ["la durée, et on mesure la masse", "Ni la durée ni la masse ne sont dans cette relation.", "expérience mal conçue"], ["le moment moteur, et on mesure la masse", "C’est la même poulie : sa masse ne change pas.", "expérience mal conçue"]], "vérifier la relation par l’expérience"),
         ],
         correction: [
           { tex: `${TPP}_1=\\dfrac{${t.w}-0}{${t.t1}}${eg(t.a1)}${RS2}\\qquad ${TPP}_2=\\dfrac{0-${t.w}}{${t.t2}}${eg(-t.a2)}${RS2}` },
           { tex: `M_m-M_f=${JD}\\,${TPP}_1\\qquad -M_f=${JD}\\,${TPP}_2` },
-          { tex: `${JD}=\\dfrac{M_m}{${TPP}_1-${TPP}_2}=\\dfrac{${exT(t.Mo)}}{${nb(t.a1)}+${nb(t.a2)}}\\approx ${exT(t.J)}${KM2}`, r: "la différence des deux lignes" },
-          { tex: `M_f=-${JD}\\,${TPP}_2\\approx ${nb(t.f)}${NM}` },
-          { tex: `\\theta=\\dfrac12\\times${t.w}\\times${t.t2}=${netT(angle)}${RAD}\\ \\Rightarrow\\ n=\\dfrac{${netT(angle)}}{2\\pi}${eg(n)}${u("tours")}`, r: "l’aire du triangle, de la coupure à l’arrêt" },
+          { tex: `${JD}=\\dfrac{M_m}{${TPP}_1-${TPP}_2}=\\dfrac{${exT(t.Mo)}}{${nb(t.a1)}+${nb(t.a2)}}${eg(t.J)}${KM2}`, r: "la différence des deux lignes" },
+          tours ? { tex: `\\theta=\\dfrac12\\times${t.w}\\times${t.t2}=${netT(angle)}${RAD}\\ \\Rightarrow\\ n=\\dfrac{${netT(angle)}}{2\\pi}${eg(n)}${u("tours")}`, r: "l’aire du triangle, de la coupure à l’arrêt" } : { tex: `M_f=-${JD}\\,${TPP}_2${eg(t.f)}${NM}` },
           { t: `On change le moment moteur et on mesure $${TPP}$ à chaque fois. Si la relation est vraie, $${TPP}$ en fonction de la somme des moments donne une droite qui passe par l’origine.` },
         ],
       };
@@ -247,44 +252,44 @@ const GABARITS = [
     titre: "Une charge qui descend",
     niveau: 3,
     capacites: capa(6, 7),
-    erreurs: ["tension prise égale au poids", "inertie de la charge oubliée", "inertie du cylindre oubliée", "signe dans la loi de la charge", "a et θ̈ confondues", "cm non convertis", "pente inversée", "départ non nul oublié", "R mal placé", "½ mal compté"],
+    erreurs: ["tension prise égale au poids", "inertie de la charge oubliée", "inertie du cylindre oubliée", "signe dans la loi de la charge", "a et θ̈ confondues", "cm non convertis", "pente inversée", "départ non nul oublié", "R mal placé", "½ mal compté", "signe en regroupant", "résultante prise pour la tension", "racine oubliée"],
     gen(h) {
-      const loi = () => qcm(h, "La relation fondamentale, appliquée au cylindre, s’écrit…", `$T\\,R=${JD}\\,${TPP}$`, [[`$m\\,g\\,R=${JD}\\,${TPP}$`, "Le poids de la charge agit sur la charge. Le cylindre, lui, est tiré par le fil.", "tension prise égale au poids"], [`$(m\\,g-T)\\,R=${JD}\\,${TPP}$`, "$m\\,g-T$ est la somme des forces sur la charge. Le cylindre est un autre solide.", "tension prise égale au poids"]], "la loi du cylindre");
+      const loi = (obj, R) => qcm(h, `La relation fondamentale, appliquée ${obj === "poulie" ? "à la poulie" : "au cylindre"}, s’écrit…`, `$T\\,${R}=${JD}\\,${TPP}$`, [[`$m\\,g\\,${R}=${JD}\\,${TPP}$`, `Le poids de la charge agit sur la charge. ${obj === "poulie" ? "La poulie, elle, est tirée" : "Le cylindre, lui, est tiré"} par le fil.`, "tension prise égale au poids"], [`$(m\\,g-T)\\,${R}=${JD}\\,${TPP}$`, `$m\\,g-T$ est la somme des forces sur la charge. ${obj === "poulie" ? "La poulie" : "Le cylindre"} est un autre solide.`, "tension prise égale au poids"]], "la loi du cylindre");
       if (h.pick([true, false])) {
-        const t = tire(() => { const m = h.int(1, 20) / 10, r = 5 * h.int(1, 6), M0 = h.int(1, 30) / 10, J = +(M0 * (r / 100) ** 2).toFixed(6); return { m, r, J, M0, a: accCharge(m, J, r / 100), H: h.int(2, 12) / 4 }; }, (s) => s.a >= 1.5 && s.a <= 8.5 && Math.abs(s.a - 5) > 0.3 && Math.abs(s.M0 - s.m) > 0.15 && s.J >= 1e-4 && Number.isInteger(Math.round(s.J * 1e7) / 10));
+        const t = tire(() => { const m = h.int(1, 20) / 10, r = 5 * h.int(1, 6), M0 = h.int(1, 30) / 10, J = +(M0 * (r / 100) ** 2).toFixed(6); return { m, r, J, M0, a: accCharge(m, J, r / 100), H: h.int(2, 12) / 4 }; }, (s) => s.a >= 1.5 && s.a <= 8.5 && Math.abs(s.a - 5) > 0.3 && Math.abs(s.M0 - s.m) > 0.15 && s.J >= 1e-4 && Number(s.J.toPrecision(3)) === s.J);
         const Te = t.m * (G - t.a), tC = Math.sqrt((2 * t.H) / t.a), al = t.a / (t.r / 100);
         return {
           enonce: `<p>Un fil inextensible, de masse négligeable, est enroulé sur un cylindre de rayon $R=${t.r}${CM}$ et de moment d’inertie $${JD}=${exT(t.J)}${KM2}$. Il porte une charge de masse $m=${netT(t.m)}${KG}$.</p><p>On lâche la charge sans vitesse. Le fil ne glisse pas, les frottements sont négligeables, $g=10${MS2}$.</p>`,
           questions: [
-            loi(),
-            nombre("Calculer l’accélération $a$ de la charge.", t.a, TOL, uMS2, `Charge : $m g-T=m a$. Cylindre : $T R=${JD}\\,${TPP}$. Fil : $a=R\\,${TPP}$. Élimine $T$.`, [[G, "Ce serait une chute libre. Le cylindre résiste.", "inertie du cylindre oubliée"], [(t.m * G) / t.M0, "Tu as pris $T=m g$ : la charge, elle aussi, doit être accélérée.", "inertie de la charge oubliée"], [(t.m * G) / (t.m - t.M0), "En rassemblant les termes en $a$, un signe a changé.", "signe dans la loi de la charge"], [al, `C’est $${TPP}$, l’accélération angulaire.`, "a et θ̈ confondues"], [(t.m * G) / (t.m + t.J), `Il manque le rayon : c’est $\\dfrac{${JD}}{R^2}$ qui s’ajoute à $m$.`, "R mal placé"]], "l’accélération de la charge"),
-            nombre("Calculer la tension $T$ du fil.", Te, TOL, "N", "Reprends la loi de la charge.", [[t.m * G, "C’est le poids. Avec $T=P$, la charge n’accélérerait pas.", "tension prise égale au poids"], [t.m * (G + t.a), "La charge accélère vers le bas : la tension est plus petite que le poids.", "signe dans la loi de la charge"], [t.m * t.a, "C’est la somme des forces, pas la tension.", "tension prise égale au poids"]], "la tension du fil"),
-            nombre(`Combien de temps la charge met-elle à descendre de $${netT(t.H)}${M}$ ?`, tC, TOL, "s", "Le mouvement est uniformément varié, sans vitesse de départ.", [[Math.sqrt(t.H / t.a), "Dans $z=\\dfrac12 a t^2$, il y a un facteur $\\dfrac12$.", "½ mal compté"], [Math.sqrt((2 * t.H) / G), "Tu as pris $g$ au lieu de $a$.", "inertie du cylindre oubliée"], [(2 * t.H) / t.a, "C’est $t^2$. Il manque la racine carrée.", "R mal placé"]], "la durée de la descente"),
+            loi("cylindre", "R"),
+            nombre("Calculer l’accélération $a$ de la charge.", t.a, TOL, uMS2, `Écris la loi de chaque solide, puis $a=R\\,${TPP}$. Élimine $T$.`, [[G, "Ce serait une chute libre. Le cylindre résiste.", "inertie du cylindre oubliée"], [(t.m * G) / t.M0, "Tu as pris $T=m g$ : la charge, elle aussi, doit être accélérée.", "inertie de la charge oubliée"], [(t.m * G) / (t.m - t.M0), "En rassemblant les termes en $a$, un signe a changé.", "signe en regroupant"], [al, `C’est $${TPP}$, l’accélération angulaire.`, "a et θ̈ confondues"], [(t.m * G) / (t.m + t.J), `Il manque le rayon : c’est $\\dfrac{${JD}}{R^2}$ qui s’ajoute à $m$.`, "R mal placé"]], "l’accélération de la charge"),
+            nombre("Calculer la tension $T$ du fil.", Te, TOL, "N", "Reprends la loi de la charge.", [[t.m * G, "C’est le poids. Avec $T=P$, la charge n’accélérerait pas.", "tension prise égale au poids"], [t.m * (G + t.a), "La charge accélère vers le bas : la tension est plus petite que le poids.", "signe dans la loi de la charge"], [t.m * t.a, "C’est la somme des forces, pas la tension.", "résultante prise pour la tension"]], "la tension du fil"),
+            nombre(`Combien de temps la charge met-elle à descendre de $${netT(t.H)}${M}$ ? Garde trois chiffres.`, tC, TOL, "s", "Le mouvement est uniformément varié, sans vitesse de départ.", [[Math.sqrt(t.H / t.a), "Dans $z=\\dfrac12 a t^2$, il y a un facteur $\\dfrac12$.", "½ mal compté"], [Math.sqrt((2 * t.H) / G), "Tu as pris $g$ au lieu de $a$.", "inertie du cylindre oubliée"], [(2 * t.H) / t.a, "C’est $t^2$. Il manque la racine carrée.", "racine oubliée"]], "la durée de la descente"),
           ],
           correction: [
             { tex: `m\\,g-T=m\\,a\\qquad T\\,R=${JD}\\,${TPP}\\qquad a=R\\,${TPP}` },
             { tex: `T=\\dfrac{${JD}\\,a}{R^2}\\ \\Rightarrow\\ a=\\dfrac{m\\,g}{m+\\dfrac{${JD}}{R^2}}=\\dfrac{${netT(t.m * G)}}{${netT(t.m)}+${netT(t.M0)}}${eg(t.a)}${MS2}` },
-            { tex: `T=m\\,(g-a)${eg(Te)}${N}`, r: "plus petite que le poids : la charge accélère vers le bas" },
-            { tex: `z=\\dfrac12 a\\,t^2\\ \\Rightarrow\\ t=\\sqrt{\\dfrac{2z}{a}}${eg(tC)}${SEC}` },
+            { tex: `T=m\\,(g-a)=${netT(t.m)}\\times(10-${nb(t.a, 4)})${eg(Te)}${N}`, r: "plus petite que le poids : la charge accélère vers le bas" },
+            { tex: `z=\\dfrac12 a\\,t^2\\ \\Rightarrow\\ t=\\sqrt{\\dfrac{2z}{a}}=\\sqrt{\\dfrac{2\\times${netT(t.H)}}{${nb(t.a, 4)}}}${eg(tC)}${SEC}` },
           ],
         };
       }
-      const t = tire(() => { const du = h.pick([0.1, 0.2, 0.5]), dv = h.pick([5, 10, 20]), k = h.pick([1, 2]), n0 = h.pick([0, 0, 1, 2]), al = (k * dv) / du, r = h.pick([2, 4, 5, 6, 8, 10]), m = h.pick([0.1, 0.2, 0.25, 0.4, 0.5, 1]); return { du, dv, k, n0, al, r, m, a: (al * r) / 100 }; }, (s) => s.a >= 1.2 && s.a <= 8);
+      const t = tire(() => { const du = h.pick([0.1, 0.2, 0.5]), dv = h.pick([5, 10, 20]), k = h.pick([1, 2]), n0 = h.pick([0, 0, 1, 2]), al = (k * dv) / du, r = h.pick([2, 4, 5, 6, 8, 10]), m = h.pick([0.1, 0.2, 0.25, 0.4, 0.5]); return { du, dv, k, n0, al, r, m, a: (al * r) / 100 }; }, (s) => s.a >= 1.8 && s.a <= 6.5);
       const Te = t.m * (G - t.a), J = (Te * t.r) / 100 / t.al, w0 = t.n0 * t.dv, nU = t.k === 1 ? 5 : 3, fin = nU * t.k + t.n0;
       return {
-        enonce: `<p>Un fil enroulé sur une poulie de rayon $r=${t.r}${CM}$ porte une charge de masse $m=${netT(1000 * t.m)}${u("g")}$. La charge descend. Le fil ne glisse pas, les frottements sont négligeables, $g=10${MS2}$.</p><p>La figure donne la vitesse angulaire de la poulie.</p>`,
+        enonce: `<p>Un fil inextensible, de masse négligeable, est enroulé sur une poulie de rayon $r=${t.r}${CM}$. Il porte une charge de masse $m=${netT(1000 * t.m)}${u("g")}$. La charge descend. Le fil ne glisse pas, les frottements sont négligeables, $g=10${MS2}$.</p><p>La figure donne la vitesse angulaire de la poulie.</p>`,
         figure: figure({ i1: nU + 1, du: t.du, j1: fin + 1, dv: t.dv, nu: [0, 1, 2], nv: [0, 1, 2], nomU: `${it("t")} (s)`, nomV: `${TPT} (rad·s⁻¹)`, courbes: [{ fn: (x) => w0 + t.al * x, a: 0, b: nU * t.du }], alt: `Vitesse angulaire en fonction du temps : une droite sur quadrillage, un carreau vaut ${net(t.du)} s en largeur et ${net(t.dv)} rad/s en hauteur` }),
         questions: [
           nombre(`Déterminer l’accélération angulaire $${TPP}$ de la poulie.`, t.al, LU, uRS2, "C’est la pente de la droite : une variation divisée par une durée.", [[1 / t.al, "Tu as divisé la durée par la variation.", "pente inversée"], ...(t.n0 ? [[(w0 + t.al * nU * t.du) / (nU * t.du), `La droite ne part pas de zéro : prends la variation de $${TP}$.`, "départ non nul oublié"]] : [])], "la pente de θ̇(t)"),
-          loi(),
-          nombre("Calculer la tension $T$ du fil.", Te, CL, "N", LIEN + " Écris ensuite la loi de la charge.", [[t.m * G, "C’est le poids. Avec $T=P$, la charge n’accélérerait pas.", "tension prise égale au poids"], [t.m * (G + t.a), "La charge accélère vers le bas : la tension est plus petite que le poids.", "signe dans la loi de la charge"], [Math.abs(t.m * (G - t.al)), `$${TPP}$ n’est pas l’accélération de la charge : il manque le rayon.`, "a et θ̈ confondues"]], "la tension du fil"),
+          loi("poulie", "r"),
+          nombre("Calculer la tension $T$ du fil.", Te, CL, "N", LIEN.replace("R", "r") + " Écris ensuite la loi de la charge.", [[t.m * G, "C’est le poids. Avec $T=P$, la charge n’accélérerait pas.", "tension prise égale au poids"], [t.m * (G + t.a), "La charge accélère vers le bas : la tension est plus petite que le poids.", "signe dans la loi de la charge"], [t.m * (G - t.al), `$${TPP}$ n’est pas l’accélération de la charge : il manque le rayon.`, "a et θ̈ confondues"]], "la tension du fil"),
           nombre(`Calculer le moment d’inertie $${JD}$ de la poulie.`, J, { rel: 0.2 }, uKM2, `Reprends la loi de la poulie, avec la tension trouvée.`, [[(t.m * G * t.r) / 100 / t.al, "Tu as mis le poids à la place de la tension.", "tension prise égale au poids"], [(Te * t.r) / t.al, "Le rayon doit être en mètres.", "cm non convertis"], [Te / t.al, "Le moment du fil est $T\\,r$ : il manque le rayon.", "R mal placé"]], "le moment d’inertie"),
         ],
         correction: [
           { tex: `${TPP}=\\dfrac{${netT(t.al * nU * t.du)}}{${netT(nU * t.du)}}${eg(t.al)}${RS2}`, r: `la variation de $${TP}$ divisée par la durée` },
           { tex: `a=r\\,${TPP}=${netT(t.r / 100)}\\times${netT(t.al)}=${netT(t.a)}${MS2}` },
           { tex: `m\\,g-T=m\\,a\\ \\Rightarrow\\ T=m\\,(g-a)=${netT(t.m)}\\times(10-${netT(t.a)})=${exT(Te)}${N}` },
-          { tex: `T\\,r=${JD}\\,${TPP}\\ \\Rightarrow\\ ${JD}=\\dfrac{${exT(Te)}\\times${netT(t.r / 100)}}{${netT(t.al)}}\\approx ${frTex(J * 1000, 2)}\\times10^{-3}${KM2}` },
+          { tex: `T\\,r=${JD}\\,${TPP}\\ \\Rightarrow\\ ${JD}=\\dfrac{${exT(Te)}\\times${netT(t.r / 100)}}{${netT(t.al)}}${sci(J)}${KM2}` },
         ],
       };
     },
@@ -298,22 +303,22 @@ const GABARITS = [
     capacites: capa(7),
     erreurs: ["signe dans la loi de la charge", "tension prise égale au poids", "inertie du cylindre oubliée", "pente mal projetée", "a et θ̈ confondues", "½ mal compté", "inertie de la charge oubliée"],
     gen(h) {
-      const t = tire(() => { const al = h.pick([0, 0, 30]), m = 10 * h.int(2, 20), r = h.pick([10, 15, 20, 25]), k = h.int(1, 8) / 10, J = h.pick([1, 2, 3, 4, 5, 6, 8]); return { al, m, r, k, a: 2 * k, J }; }, (s) => { const T = s.m * (s.a + G * (s.al ? 0.5 : 1)), M1 = (T * s.r) / 100, M2 = (s.J * s.a * 100) / s.r; return M2 / M1 > 0.08 && M2 / M1 < 1.5 && s.a / G > 0.05; });
+      const t = tire(() => { const al = h.pick([0, 0, 30]), m = 10 * h.int(2, 15), r = h.pick([10, 15, 20, 25]), k = h.int(1, 8) / 10, J = h.pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.5, 2]); return { al, m, r, k, a: 2 * k, J }; }, (s) => { const T = s.m * (s.a + G * (s.al ? 0.5 : 1)), M1 = (T * s.r) / 100, M2 = (s.J * s.a * 100) / s.r; return s.J / (s.r / 100) ** 2 <= 100 && M2 / M1 > 0.05 && M2 / M1 < 1.5 && s.a / G > 0.05; });
       const pente = t.al > 0, R = t.r / 100, p = t.m * G * (pente ? 0.5 : 1), Te = p + t.m * t.a, tpp = t.a / R, Mo = Te * R + t.J * tpp;
       const PS = pente ? "m\\,g\\sin\\alpha" : "m\\,g", axe = pente ? "x" : "z";
       return {
-        enonce: `<p>Un moteur fait tourner un cylindre de rayon $r=${t.r}${CM}$ et de moment d’inertie $${JD}=${t.J}${KM2}$. Un câble, qui ne glisse pas, hisse une charge de masse $m=${t.m}${KG}$ ${pente ? `le long d’une pente sans frottement, inclinée de $\\alpha=30^\\circ$` : "à la verticale"}.</p><p>La position de la charge, comptée vers le haut${pente ? " de la pente" : ""}, est $${axe}(t)=${netT(t.k)}\\,t^2$, en mètres. $g=10${MS2}$.${pente ? " $\\sin 30^\\circ=0{,}5$." : ""}</p>`,
+        enonce: `<p>Un moteur fait tourner un cylindre de rayon $r=${t.r}${CM}$ et de moment d’inertie $${JD}=${netT(t.J)}${KM2}$. Un câble de masse négligeable, qui ne glisse pas, hisse une charge de masse $m=${t.m}${KG}$ ${pente ? `le long d’une pente inclinée de $\\alpha=30^\\circ$` : "à la verticale"}.</p><p>La position de la charge, comptée vers le haut${pente ? " de la pente" : ""}, est $${axe}(t)=${netT(t.k)}\\,t^2$, en mètres. On néglige les frottements. $g=10${MS2}$.${pente ? " $\\sin 30^\\circ=0{,}50$ et $\\cos 30^\\circ=0{,}87$." : ""}</p>`,
         questions: [
           nombre("Calculer l’accélération $a$ de la charge.", t.a, TOL, uMS2, `Dérive $${axe}(t)$ deux fois.`, [[t.k, "Le nombre devant $t^2$ vaut $\\dfrac12 a$.", "½ mal compté"]], "l’accélération de la charge"),
-          qcm(h, "Pour la charge, la deuxième loi de Newton s’écrit…", `$T-${PS}=m\\,a$`, [[`$${PS}-T=m\\,a$`, "La charge accélère vers le haut : c’est la tension qui l’emporte.", "signe dans la loi de la charge"], pente ? [`$T-m\\,g\\cos\\alpha=m\\,a$`, "Le long de la pente, la composante du poids est $m\\,g\\sin\\alpha$.", "pente mal projetée"] : [`$T+m\\,g=m\\,a$`, "Le poids tire vers le bas : il est compté en négatif.", "signe dans la loi de la charge"]], "la loi de la charge"),
-          nombre("Calculer la tension $T$ du câble.", Te, TOL, "N", "Isole $T$ dans la loi de la charge.", [[p, "C’est la tension d’une charge immobile. Ici, elle accélère.", "tension prise égale au poids"], [p - t.m * t.a, "La charge accélère vers le haut : la tension dépasse ce qui la retient.", "signe dans la loi de la charge"], ...(pente ? [[t.m * (G + t.a), "Sur une pente, seule la composante $m\\,g\\sin\\alpha$ retient la charge.", "pente mal projetée"]] : [])], "la tension du câble"),
+          qcm(h, "Pour la charge, la deuxième loi de Newton s’écrit…", `$T-${PS}=m\\,a$`, [[`$${PS}-T=m\\,a$`, "La charge accélère vers le haut : c’est la tension qui l’emporte.", "signe dans la loi de la charge"], pente ? [`$T-m\\,g\\cos\\alpha=m\\,a$`, "Le long de la pente, la composante du poids est $m\\,g\\sin\\alpha$.", "pente mal projetée"] : [`$T+m\\,g=m\\,a$`, "Le poids tire vers le bas : il est compté en négatif.", "signe dans la loi de la charge"], pente ? ["$m\\,g\\cos\\alpha-T=m\\,a$", "La charge accélère vers le haut, et la composante du poids le long de la pente est $m\\,g\\sin\\alpha$.", "pente mal projetée"] : ["$-T-m\\,g=m\\,a$", "Le câble tire vers le haut : $T$ est comptée en positif.", "signe dans la loi de la charge"]], "la loi de la charge"),
+          nombre("Calculer la tension $T$ du câble.", Te, TOL, "N", "Isole $T$ dans la loi de la charge.", [[p, "C’est la tension d’une charge immobile. Ici, elle accélère.", "tension prise égale au poids"], [p - t.m * t.a, "La charge accélère vers le haut : la tension dépasse ce qui la retient.", "signe dans la loi de la charge"], ...(pente ? [[t.m * (G + t.a), "Sur une pente, seule la composante $m\\,g\\sin\\alpha$ retient la charge.", "pente mal projetée"], [t.m * (0.87 * G + t.a), "Le long de la pente, c’est le sinus qui compte.", "pente mal projetée"]] : [])], "la tension du câble"),
           nombre("Calculer le moment $\\mathcal M$ exercé par le moteur.", Mo, TOL, uNM, `Cylindre : $\\mathcal M-T\\,r=${JD}\\,${TPP}$, avec $a=r\\,${TPP}$.`, [[Te * R, "Tu as oublié l’inertie du cylindre.", "inertie du cylindre oubliée"], [Te * R + t.J * t.a, `Tu as pris $${TPP}=a$. Il manque le rayon.`, "a et θ̈ confondues"], [Te * R - t.J * tpp, "Le câble freine le cylindre : isole $\\mathcal M$ pas à pas.", "signe dans la loi de la charge"], [p * R + t.J * tpp, "Tu as pris la tension d’une charge immobile.", "inertie de la charge oubliée"], [Te * R + t.J * t.a * R, `$${TPP}=\\dfrac ar$, et non $a\\,r$.`, "a et θ̈ confondues"]], "le moment du moteur"),
         ],
         correction: [
           { tex: `a=\\ddot ${axe}=2\\times${netT(t.k)}=${netT(t.a)}${MS2}` },
           { tex: `T-${PS}=m\\,a\\ \\Rightarrow\\ T=${netT(p)}+${t.m}\\times${netT(t.a)}=${netT(Te)}${N}` },
           { tex: `${TPP}=\\dfrac ar=\\dfrac{${netT(t.a)}}{${netT(R)}}${eg(tpp)}${RS2}`, r: "le câble ne glisse pas" },
-          { tex: `\\mathcal M=T\\,r+${JD}\\,${TPP}=${netT(Te)}\\times${netT(R)}+${t.J}\\times${nb(tpp)}${eg(Mo, 4)}${NM}` },
+          { tex: `\\mathcal M=T\\,r+${JD}\\,${TPP}=${netT(Te)}\\times${netT(R)}+${netT(t.J)}\\times\\dfrac{${netT(t.a)}}{${netT(R)}}${eg(Mo, 4)}${NM}` },
         ],
       };
     },
@@ -326,19 +331,19 @@ const GABARITS = [
     niveau: 3,
     capacites: capa(4, 7),
     filieres: ["SM"],
-    erreurs: ["inertie de la charge oubliée", "signe en regroupant", "régime permanent mal posé", "τ inversé", "tension prise égale au poids", "R mal placé"],
+    erreurs: ["inertie du cylindre oubliée", "tension supposée plus grande que le poids", "inertie de la charge oubliée", "signe en regroupant", "régime permanent mal posé", "τ inversé", "tension prise égale au poids", "R mal placé"],
     gen(h) {
-      const t = tire(() => { const m = h.int(1, 20) / 10, r = 5 * h.int(1, 4), M0 = h.int(2, 30) / 10, k = h.pick([1, 2, 4, 5, 8, 10, 20, 25, 40]) / 1000; return { m, r, M0, k, J: +(M0 * (r / 100) ** 2).toFixed(6) }; }, (s) => { const R = s.r / 100, w = (s.m * G * R) / s.k, ta = ((s.m + s.M0) * R * R) / s.k, q = s.M0 / s.m; return w <= 300 && w >= 10 && ta >= 0.3 && ta <= 20 && q > 0.25 && q < 4 && Math.abs(q - 1) > 0.15 && Math.abs(s.J * 1e4 - Math.round(s.J * 1e4)) < 1e-6; });
+      const t = tire(() => { const m = h.int(1, 20) / 10, r = 5 * h.int(1, 4), M0 = h.int(2, 30) / 10, k = h.pick([1, 2, 4, 5, 8, 10, 20, 25, 40, 50, 80, 100]) / 1000; return { m, r, M0, k, J: +(M0 * (r / 100) ** 2).toFixed(6) }; }, (s) => { const R = s.r / 100, w = (s.m * G * R) / s.k, ta = ((s.m + s.M0) * R * R) / s.k, q = s.M0 / s.m; return w <= 200 && w >= 10 && ta >= 0.3 && ta <= 2 && q > 0.25 && q < 4 && Math.abs(q - 1) > 0.15 && Math.abs(s.J * 1e4 - Math.round(s.J * 1e4)) < 1e-6; });
       const R = t.r / 100, w = (t.m * G * R) / t.k, Jt = t.J + t.m * R * R, tau = Jt / t.k, tot = `${JD}+m\\,R^2`, fin = h.pick([true, false]);
       return {
-        enonce: `<p>Une charge de masse $m=${netT(t.m)}${KG}$ descend au bout d’un fil enroulé sur un cylindre de rayon $R=${t.r}${CM}$ et de moment d’inertie $${JD}=${exT(t.J)}${KM2}$. Le fil ne glisse pas.</p><p>L’air exerce sur le cylindre un moment $-k\\,${TP}$, avec $k=${exT(t.k)}${u("N\\cdot m\\cdot s\\cdot rad^{-1}")}$. $g=10${MS2}$.</p>`,
+        enonce: `<p>Une charge de masse $m=${netT(t.m)}${KG}$ descend au bout d’un fil enroulé sur un cylindre de rayon $R=${t.r}${CM}$ et de moment d’inertie $${JD}=${exT(t.J)}${KM2}$. Le fil, inextensible et de masse négligeable, ne glisse pas. On lâche la charge sans vitesse.</p><p>L’air exerce sur le cylindre un moment $-k\\,${TP}$, avec $k=${exT(t.k)}${u("N\\cdot m\\cdot s\\cdot rad^{-1}")}$. Les autres frottements sont négligeables. $g=10${MS2}$.</p>`,
         questions: [
-          qcm(h, `L’équation du mouvement s’écrit $m\\,g\\,R-k\\,${TP}=\\dots$`, `$\\left(${tot}\\right)${TPP}$`, [[`$${JD}\\,${TPP}$`, "Tu as pris $T=m\\,g$. La charge aussi doit être accélérée.", "inertie de la charge oubliée"], [`$\\left(${JD}-m\\,R^2\\right)${TPP}$`, `Le terme $-m\\,R^2\\,${TPP}$ change de signe en changeant de côté.`, "signe en regroupant"]], "l’équation du mouvement"),
-          nombre("Calculer le temps caractéristique $\\tau$ du mouvement.", tau, TOL, "s", `Divise l’équation pour que $${TPP}$ soit seule. $\\dfrac1\\tau$ est devant $${TP}$.`, [[t.J / t.k, "Tu as oublié l’inertie de la charge.", "inertie de la charge oubliée"], [Math.abs(t.J - t.m * R * R) / t.k, "Les deux inerties s’ajoutent.", "signe en regroupant"], [1 / tau, "C’est $\\dfrac1\\tau$.", "τ inversé"], [(t.J + t.m * R) / t.k, "La charge compte pour $m\\,R^2$.", "R mal placé"]], "le temps caractéristique"),
+          qcm(h, `L’équation du mouvement s’écrit $m\\,g\\,R-k\\,${TP}=\\dots$`, `$\\left(${tot}\\right)${TPP}$`, [[`$m\\,R^2\\,${TPP}$`, "Le cylindre aussi doit être mis en mouvement.", "inertie du cylindre oubliée"], [`$${JD}\\,${TPP}$`, "Tu as pris $T=m\\,g$. La charge aussi doit être accélérée.", "inertie de la charge oubliée"], [`$\\left(${JD}-m\\,R^2\\right)${TPP}$`, `Le terme $-m\\,R^2\\,${TPP}$ change de signe en changeant de côté.`, "signe en regroupant"]], "l’équation du mouvement"),
+          nombre(`L’équation s’écrit aussi $${TPP}+\\dfrac{${TP}}{\\tau}=A$. Calculer $\\tau$.`, tau, TOL, "s", `Divise l’équation de la question d’avant pour que $${TPP}$ soit seule.`, [[t.J / t.k, "Tu as oublié l’inertie de la charge.", "inertie de la charge oubliée"], [(t.J - t.m * R * R) / t.k, "Les deux inerties s’ajoutent.", "signe en regroupant"], [1 / tau, "C’est $\\dfrac1\\tau$.", "τ inversé"], [(t.J + t.m * R) / t.k, "La charge compte pour $m\\,R^2$.", "R mal placé"]], "le temps caractéristique"),
           nombre("Calculer la vitesse angulaire limite $\\omega$.", w, TOL, uRS, `Quand $${TP}$ ne change plus, que vaut $${TPP}$ ?`, [[(t.m * G * R) / Jt, `C’est $${TPP}$ au départ, quand $${TP}=0$.`, "régime permanent mal posé"], [(t.m * G) / t.k, "Il manque le rayon : c’est un moment qu’il faut compenser.", "R mal placé"]], "la vitesse angulaire limite"),
           fin
-            ? qcm(h, "Quand la vitesse angulaire est devenue constante, la tension du fil est…", "égale au poids de la charge", [["plus petite que ce poids", "C’est vrai tant que la charge accélère. Ici, elle descend à vitesse constante.", "régime permanent mal posé"], ["plus grande que ce poids", "Alors la charge ralentirait. Sa vitesse est constante.", "régime permanent mal posé"]], "la tension en régime permanent")
-            : qcm(h, "Juste après le lâcher, la tension du fil est…", "plus petite que le poids", [["égale au poids de la charge", "Alors la charge n’accélérerait pas. Or elle démarre.", "tension prise égale au poids"], ["plus grande que le poids", "Alors la charge monterait.", "tension prise égale au poids"]], "la tension au départ"),
+            ? qcm(h, "Quand la vitesse angulaire est devenue constante, la tension du fil est…", "égale au poids", [["plus petite que le poids", "C’est vrai tant que la charge accélère. Ici, elle descend à vitesse constante.", "régime permanent mal posé"], ["plus grande que le poids", "Alors la charge ralentirait. Sa vitesse est constante.", "régime permanent mal posé"]], "la tension en régime permanent")
+            : qcm(h, "Juste après le lâcher, la tension du fil est…", "plus petite que le poids", [["égale au poids", "Alors la charge n’accélérerait pas. Or elle démarre.", "tension prise égale au poids"], ["plus grande que le poids", "Alors la charge monterait.", "tension supposée plus grande que le poids"]], "la tension au départ"),
         ],
         correction: [
           { tex: `T=m\\,(g-R\\,${TPP})\\qquad T\\,R-k\\,${TP}=${JD}\\,${TPP}`, r: "la charge, puis le cylindre" },
@@ -352,4 +357,4 @@ const GABARITS = [
   },
 ];
 
-export const EXERCICES = GABARITS.map((e) => ({ ...e, gen(h) { return insecable(e.gen(h)); } }));
+export const EXERCICES = GABARITS.map((e) => ({ ...e, gen(h) { let x; for (let i = 0; i < 400; i++) { trop = 0; x = e.gen(h); if (!trop) break; } return insecable(x); } }));
