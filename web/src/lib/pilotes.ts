@@ -72,6 +72,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "genetique-populations", matiere: "svt", chapitre: "genetique-populations", titre: "L’équilibre de Hardy-Weinberg", filieres: ["svt", "sm-a"] },
   { cle: "dechets", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les ordures ménagères", filieres: ["pc"] },
   { cle: "eaux", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les eaux polluées et ce qui s’y accumule", filieres: ["pc"] },
+  { cle: "climat", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "L’air, le climat et l’énergie nucléaire", filieres: ["pc"] },
 ];
 
 export function pilotesDuChapitre(matiere: SubjectId, chapitre: string): LeconPilote[] {

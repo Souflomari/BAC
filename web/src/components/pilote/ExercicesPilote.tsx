@@ -292,7 +292,7 @@ export function ExercicesPilote({
       if (s.choix == null) return;
       const o = q.options[s.choix];
       juste = !!o.ok;
-      message = juste ? "Juste." : o.fb || "Ce n’est pas ça.";
+      message = o.fb || (juste ? "Juste." : "Ce n’est pas ça.");
       if (!juste && o.erreur) erreur = o.erreur;
     } else if (q.type === "texte") {
       const v = normaliser(s.saisie);

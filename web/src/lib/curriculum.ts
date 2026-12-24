@@ -560,9 +560,7 @@ export function nextInParcours(currentId: string, builtIds: Set<string>): string
 // browser storage, no side effects — so every consumer narrows the same way.
 
 /** Ce que le cadre d'une filière demande et que le site n'enseigne pas encore : l'élève doit le savoir. */
-export const PAS_ENCORE_COUVERT: Partial<Record<SubjectId, Partial<Record<FiliereId, string>>>> = {
-  svt: { pc: "L’utilisation des matières organiques et inorganiques (25 % de l’épreuve) n’est encore enseignée qu’en partie." },
-};
+export const PAS_ENCORE_COUVERT: Partial<Record<SubjectId, Partial<Record<FiliereId, string>>>> = {};
 
 /**
  * True iff `chapter` belongs to `filiereId`. A chapter with no `filieres`
