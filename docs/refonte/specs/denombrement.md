@@ -1,10 +1,10 @@
 # Compter un tirage : plan v3 (`denombrement`, maths, toutes les filières)
 
-> **Statut : plan proposé le 24 décembre 2026, rien n'est construit.** Leçon 1 sur 4 des probabilités ; le découpage, les fréquences et les scènes
+> **Statut : plan relu une seconde fois et corrigé le 24 décembre 2026 (§10), leçon écrite dessus (`/pilote/denombrement`).** Leçon 1 sur 4 des probabilités ; le découpage, les fréquences et les scènes
 > disponibles sont dans [`demande-probabilites-espace.md`](demande-probabilites-espace.md). Les textes d'écran sont des propositions à polir ;
 > les réponses et la position de chaque question sont arrêtées.
 > Étiquettes : [V] vérifié sur la source citée ; [S] source secondaire ; [À VÉRIFIER] non sourcé ; [DÉDUIT] notre lecture, aucun texte ne l'imprime.
-> Sujets : `docs/sujets/maths/denombrement.md` (vérifiés) et le sas `_incoming/maths-probabilites-espace-2010-2025.md` (second lecteur à passer).
+> Sujets : `docs/sujets/maths/denombrement.md` (vérifiés) et le sas `_incoming/maths-probabilites-espace-2010-2025.md` (2024 R, exercice 3 : second lecteur passé).
 > Leçon minée, non portée : `content/maths/denombrement/` (R1 à R7, conceptions `mc.math.maths_denombrement.*`).
 
 **35 étapes**, « Vérifie » en 18ᵉ (51 %). Six gabarits.
@@ -26,7 +26,7 @@
 - La formule générale des permutations avec répétition (anagrammes) : même raison. Le seul cas utile, les places d'une couleur, est l'étape `places`.
 
 ### 1.3 Ce que l'élève sait déjà
-Une probabilité est un nombre entre 0 et 1 ; un dé a six issues également probables (`savoir` le teste ; niveau « 1ère Bac » à confirmer en SExp, bible B3 [À VÉRIFIER]). Un élève de SM a vu les combinaisons en 1ère (bible, B3) ;
+Une probabilité est un nombre entre 0 et 1 ; un dé a six issues également probables (`savoir` le teste et le redonne : la leçon ne dépend d'aucune hypothèse sur la 1ère). Un élève de SM a vu les combinaisons en 1ère (bible, B3) ;
 un élève de PC ou de SVT, non. La leçon part donc de zéro, et l'élève de SM va vite : aucune étape ne lui est retirée.
 
 ## 2. La chaîne des idées
@@ -68,7 +68,7 @@ Scène `grille` : copie adaptée de `rencontre` (`genetique-populations-scenes-a
 
 ## 4. Les 35 étapes
 
-P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = dérivation ; M = manipulation. ✓ la bonne ; C1 à C10 : la conception du leurre (§5). La dernière phrase du texte est la phrase `fort`.
+P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = dérivation ; M = manipulation. ✓ la bonne ; C1 à C11 : la conception du leurre (§5). La dernière phrase du texte est la phrase `fort`.
 « Scène » dit ce qui est visible **avant** la réponse.
 
 ### Partie 0. Ce qu'il faut savoir
@@ -83,9 +83,9 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 
 ### Partie 1. Les pompons de Marrakech
 
-**2. `pompons`, P (`sansMarque`)** · tag « Marrakech, vers 1200 »
-- Scène : `urne` : dix bobines de soie, numérotées de 1 à 10 ; un pompon à trois brins.
-- Texte : « Ibn Mun'im enseigne à Marrakech. Il étudie des pompons de soie. » « Il a dix couleurs, et chaque pompon en mêle trois différentes. » « Combien de pompons différents peut-il faire ? »
+**2. `pompons`, P (120 est marqué vrai à partir de `retour`)** · tag « Marrakech, vers 1200 »
+- Scène : `urne` : dix bobines, numérotées de 1 à 10 ; un pompon à trois brins.
+- Texte : « À Marrakech, Ibn Mun'im se pose une question de pompons. » « Il a des fils de dix couleurs. Chaque pompon en mêle trois différentes. » « Combien de pompons différents peut-on faire ? »
 - « 30 », « 120 », « 720 » : un seul retour pour les trois : « Garde ton idée. On la teste d'abord sur un cas plus petit. »
 - Après : « Prenons cinq couleurs et deux brins. Là, on peut tout dessiner. »
 
@@ -106,9 +106,9 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 - Après : la diagonale pâlit et sort. « Cinq choix, puis **quatre** : 5 × 4 = 20. »
 
 **5. `ordre`, P** · figure-clé, geste de l'élève
-- Scène : les 20 cases. L'élève en touche au moins deux : chacune dessine à côté son pompon noué.
-- Texte : « Chaque case donne deux fils. On les noue : cela fait un pompon. » « Touche quelques cases et regarde les pompons. » « Combien de pompons **différents** obtient-on avec ces 20 cases ? »
-- « 20 » (C3) : « Touche RO, puis OR : deux cases, un seul pompon. Chaque pompon est compté deux fois. »
+- Scène : les 20 cases. Deux rangées de boutons (premier fil, second fil), ou un doigt sur la grille : la case choisie dessine à côté son pompon noué.
+- Texte : « Chaque case donne deux fils. On les noue : cela fait un pompon. » « Choisis quelques cases et regarde les pompons. » « Combien de pompons **différents** obtient-on avec ces 20 cases ? »
+- « 20 » (C3) : « Essaie RO, puis OR : deux cases, un seul pompon. Chaque pompon est compté deux fois. »
 - « 10 » (`vrai`) : « Oui : chaque pompon occupe deux cases. Il y en a deux fois moins que de cases. »
 - « 15 » : « 15, c'est avec les pompons d'une seule couleur. La diagonale est déjà partie. »
 - Après : la moitié basse se rabat sur la moitié haute. « Un pompon n'a ni premier ni second fil : l'ordre ne compte plus. 20 / 2 = 10. »
@@ -124,9 +124,9 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 **7. `puissance`, Q**
 - Scène : `places` : trois cases vides, 1er, 2e, 3e fil ; les cinq couleurs à côté.
 - Texte : « Trois fils maintenant, au lieu de deux. » « Une couleur prise peut resservir. » « Combien de listes de trois fils ? »
-- ✓ « 5³ » : « Oui : 5 × 5 × 5 = 125. Le nombre de choix en bas, le nombre de fois en haut. »
-- ✗ « 3⁵ » (C2) : « Ce serait cinq fils, avec trois couleurs. » Indice : « Combien de choix pour le premier fil ? »
-- ✗ « 5 × 3 » (C1) : « Chaque début de deux fils ouvre cinq suites. » Indice : « Il y avait 25 listes de deux fils. Et ensuite ? »
+- ✓ « 125 » : « Oui : 5 × 5 × 5, qu'on écrit 5³. »
+- ✗ « 243 » (C2) : « C'est 3⁵ : cinq fils, avec trois couleurs. » Indice : « Combien de choix pour le premier fil ? »
+- ✗ « 15 » (C1) : « C'est 5 × 3. Mais chaque début de deux fils ouvre cinq suites. » Indice : « Il y avait 25 listes de deux fils. Et ensuite ? »
 - Après : « p tirages successifs **avec remise** parmi n : $n^p$. »
 
 ### Partie 2. De deux à trois
@@ -140,7 +140,7 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 - Après : « Ce nombre se note $A_5^3$ : on part de 5, on multiplie 3 facteurs qui descendent de 1 en 1. »
 
 **9. `paquets`, P**
-- Scène : `table` : les 60 listes, en tout petit ; une seule est lisible, ROV.
+- Scène : `table` : les 60 listes, en tout petit ; une seule est lisible, ROV ; elles ne sont pas encore rangées en paquets.
 - Texte : « Un pompon rouge, orange et vert. » « Dans les 60 listes, on trouve ROV. » « Combien de listes donnent ce même pompon, en tout ? »
 - « 3 listes » : « Une par couleur en tête, mais chaque tête laisse encore deux ordres pour les autres. »
 - « 6 listes » (`vrai`) : « Oui : trois choix pour le premier, deux pour le deuxième, un pour le dernier. »
@@ -148,7 +148,7 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 - Après : les six listes s'allument : ROV, RVO, ORV, OVR, VRO, VOR. « 3 × 2 × 1 = 6 se note 3! (factorielle 3). »
 
 **10. `diviser`, D, l'élève choisit la ligne**
-- Scène : `table` : les 60 listes, rangées en paquets ; le nombre de paquets n'est pas écrit.
+- Scène : `table` : les 60 listes, rangées en paquets ; seul le premier est lisible, et le nombre de paquets n'est pas écrit.
 - Texte : « On a 60 listes de trois fils. » « On cherche le nombre de pompons. » « Quelle ligne écris-tu ? »
 - ✓ « 60 / 6 » : « Oui : chaque pompon occupe six listes. Autant de pompons que de paquets de six. »
 - ✗ « 60 / 2 » (C3) : « On divisait par 2 avec deux fils. Avec trois, il y a six ordres. » Indice : « Combien de listes pour rouge, orange et vert ? »
@@ -164,12 +164,12 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 - Après : « 30 ajoutait les choix, 720 comptait les ordres. Il y a 120 pompons. » « Le livre d'Ibn Mun'im a un chapitre entier sur ces comptes. » [S, §8]
 
 **12. `symetrie`, Q**
-- Scène : dix boules ; huit entourées, deux laissées.
-- Texte : « On choisit 8 boules parmi 10. » « Choisir celles qu'on prend, c'est aussi choisir celles qu'on laisse. » « Combien de choix ? »
+- Scène : dix boules, aucune entourée.
+- Texte : « Une urne contient dix boules. On en prend huit, d'une seule poignée. » « Le calcul direct est long. Cherche un chemin plus court. » « Combien de poignées possibles ? »
 - ✓ « 45 » : « Oui : autant que de façons d'en laisser 2, soit (10 × 9) / 2. »
 - ✗ « 90 » (C3) : « 10 × 9 compte chaque paire laissée deux fois. » Indice : « Laisser A et B, ou B et A : est-ce différent ? »
-- ✗ « 80 » : « 8 est le nombre de boules prises, pas un second choix. Compte les paires laissées. » Indice : « Combien de boules laisse-t-on ? »
-- Après : « $C_{10}^{8} = C_{10}^{2}$. Prends toujours le plus petit des deux. » « Et $C_5^3 = C_5^2 = 10$ : ce n'était pas un hasard. »
+- ✗ « 80 » (C1) : « C'est 10 × 8. Mais 8 est le nombre de boules prises, pas un second choix. » Indice : « Combien de boules restent dans l'urne ? »
+- Après : huit boules s'entourent, deux restent. « Choisir celles qu'on prend, c'est choisir celles qu'on laisse. » « $C_{10}^{8} = C_{10}^{2}$. Prends toujours le plus petit des deux. » « Et $C_5^3 = C_5^2 = 10$ : ce n'était pas un hasard. »
 
 **13. `tous`, Q**
 - Scène : sept boules dans l'urne.
@@ -183,7 +183,7 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 
 **14. `proba`, Q**
 - Scène : `grille` repliée, dix cases ; les cinq boules sont R₁, R₂, R₃, B₁, B₂ (« B : blanche »). Aucune hachure.
-- Texte : « Trois boules rouges, deux blanches. On en tire deux simultanément. » « La main ne les distingue pas. Nous, on les numérote pour compter : dix cases de même chance. » « Quelle est la probabilité d'avoir deux rouges ? »
+- Texte : « Trois boules rouges, deux blanches. On en tire deux simultanément. » « La main ne les distingue pas. Nous, on les numérote : toutes les cases ont la même chance. » « Quelle est la probabilité d'avoir deux rouges ? »
 - ✓ « 3/10 » : « Oui : R₁R₂, R₁R₃, R₂R₃. Trois cases sur dix. »
 - ✗ « 1/3 » (C10) : « Deux rouges, deux blanches ou une de chaque : trois cas, mais pas la même chance. Ce sont les cases qui ont la même chance. » Indice : « Nomme les cases qui n'ont que des R. »
 - ✗ « 3/5 » : « C'est la probabilité de tirer une rouge en une seule fois. Ici, il en faut deux. » Indice : « Compte des cases, pas des boules. »
@@ -207,10 +207,10 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 
 **17. `ou`, D, l'élève choisit la ligne**
 - Scène : la grille repliée, sans hachure ; une copie : « p(même couleur) = … ».
-- Texte : « On veut deux boules de même couleur. » « Les dix cases sont sous tes yeux. » « Quelle ligne donne la probabilité ? »
+- Texte : « On veut deux boules de même couleur. » « Quelle ligne donne la probabilité ? »
 - ✓ « (3 + 1) / 10 » : « Oui : 3 cases toutes rouges, 1 case toute blanche. Deux cas séparés : on ajoute. »
 - ✗ « (3 × 1) / 10 » (C5) : « Aucune case n'est à la fois toute rouge et toute blanche. On n'enchaîne pas deux choix : on ajoute deux cas. » Indice : « Nomme toutes les cases qui conviennent. »
-- ✗ « 3 / 10 » (C5) : « Il manque la case B₁B₂ : deux blanches ont aussi la même couleur. » Indice : « Nomme toutes les cases qui conviennent. »
+- ✗ « (3 + 2) / 10 » (C10) : « 2 est le nombre de boules blanches. Elles ne font qu'une seule case, B₁B₂. » Indice : « Nomme toutes les cases qui conviennent. »
 - Après : « Contrôle : 4/10 + 6/10 = 1. Même couleur, ou deux couleurs : il n'y a rien d'autre. »
 
 **18. `rappel`, Q, « Vérifie »**
@@ -242,15 +242,15 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 - Texte : « Deux boules tirées parmi trois rouges et deux blanches. » « On cherche la probabilité d'avoir au moins une rouge. » « Quelle ligne est juste ? »
 - ✓ « 1 − 1/10 » : « Oui : une seule case n'a aucune rouge, B₁B₂. Il reste 9/10. »
 - ✗ « 1 − 3/10 » (C6) : « 3/10, c'est deux rouges. Le contraire d'« au moins une », c'est « aucune ». » Indice : « Quelle case n'a pas de R ? »
-- ✗ « 6/10 » (C6) : « C'est exactement une rouge. Deux rouges conviennent aussi. » Indice : « La paire R₁R₂ convient-elle ? »
+- ✗ « 1 − 6/10 » (C6) : « 6/10, c'est exactement une rouge. Ce n'est pas le contraire. » Indice : « La paire R₁R₂ convient-elle ? »
 - Après : neuf cases se hachurent d'un coup, puis B₁B₂ reste vide. « Par le chemin long : 6/10 + 3/10 = 9/10. »
 
 **22. `inter`, Q** · tag « Urne du bac 2018, session normale »
 - Scène : `urne` : cinq rouges portant 1 ; 1 ; 2 ; 2 ; 2, quatre blanches portant 1 ; 2 ; 2 ; 2.
-- Texte : « Trois boules tirées simultanément parmi neuf : 84 tirages. » « On veut la même couleur **et** le même nombre, à la fois. » « Combien de tirages conviennent ? »
+- Texte : « On tire trois boules simultanément : 84 tirages. » « 14 donnent trois boules de même couleur. 21 donnent trois boules de même nombre. » « Combien donnent les deux à la fois ? »
 - ✓ « 2 » : « Oui : les trois rouges portant 2, ou les trois blanches portant 2. $C_3^3 + C_3^3$. »
 - ✗ « 35 » (C7) : « Tu as ajouté les 14 tirages de même couleur et les 21 de même nombre. Il faut ceux qui sont dans les deux listes. » Indice : « Écris un tirage qui convient, avec ses couleurs et ses nombres. »
-- ✗ « 294 » (C7) : « Tu as multiplié 14 par 21 : plus que les 84 tirages. Ce ne sont pas deux choix qui se suivent. » Indice : « Écris un tirage qui convient, avec ses couleurs et ses nombres. »
+- ✗ « 1 » : « Tu as trouvé une seule couleur. Regarde aussi l'autre. » Indice : « Écris un tirage qui convient. L'autre couleur en donne-t-elle un ? »
 - Après : « A : même couleur. B : même nombre. « A et B à la fois » se note $A \cap B$ : on cherche les tirages **communs**. $p(A \cap B) = \dfrac{2}{84} = \dfrac{1}{42}$. »
 
 **23. `reunion`, Q** · même urne, question ajoutée (le sujet ne la pose pas)
@@ -282,18 +282,18 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 **26. `bac-geste`, Q** · tag « Sciences expérimentales, 2019 normale »
 - Scène : l'énoncé, mot pour mot : « Une urne contient dix boules : trois boules vertes, six boules rouges et une boule noire indiscernables au toucher. On tire au hasard et simultanément trois boules de l'urne. » Puis les trois événements A, B, C.
 - Texte : « Voici l'exercice 3 de 2019. Il vaut 3 points. » « Quel est le premier geste ? »
-- ✓ « Repérer « simultanément », puis compter tous les tirages » : « Oui : c'est $C_{10}^{3} = 120$, et il servira à toutes les questions. »
-- ✗ « Calculer d'abord p(A), puisque c'est la première question » : « p(A) a un dénominateur. C'est lui qu'il faut d'abord. » Indice : « Que mets-tu en bas de la fraction ? »
-- ✗ « Compter les trois couleurs : une chance sur trois chacune » (C10) : « Les couleurs n'ont pas la même chance : six rouges, une seule noire. Compte des boules. » Indice : « Quel mot de l'énoncé dit comment on tire ? »
+- ✓ « Compter tous les tirages de trois boules » : « Oui : c'est $C_{10}^{3} = 120$, et il servira à toutes les questions. »
+- ✗ « Calculer directement la probabilité de A » : « p(A) a un dénominateur. C'est lui qu'il faut d'abord. » Indice : « Que mets-tu en bas de la fraction ? »
+- ✗ « Donner une chance sur trois à chaque couleur » (C10) : « Les couleurs n'ont pas la même chance : six rouges, une seule noire. Compte des boules. » Indice : « Quel mot de l'énoncé dit comment on tire ? »
 - Après : « 120, comme les pompons : trois objets parmi dix. »
 
 **27. `bac-copie`, D, exemple commenté, l'élève choisit une ligne** · question 1, p(A)
 - Scène : la copie s'écrit ligne à ligne ; à droite, la raison ; la troisième ligne est vide.
 - Texte : « Le sujet demande : « Montrer que p(A) = 1/120 et p(B) = 7/40 ». » « A : « Obtenir trois boules vertes. » » « Quelle est la ligne qui manque ? »
-- Lignes : « Le tirage est simultané, et les boules sont indiscernables : il y a équiprobabilité. » ; « Card Ω = $C_{10}^{3}$ = 120 » ; **la ligne à choisir** ; « p(A) = 1/120 ».
-- ✓ « Card A = $C_3^3$ = 1 » : « Oui : les trois vertes, et c'est la seule façon. »
-- ✗ « Card A = $C_3^1$ = 3 » : « C'est choisir **une** verte. Il en faut trois. » Indice : « Combien de vertes faut-il prendre, parmi combien ? »
-- ✗ « Card A = $A_3^3$ = 6 » (C4) : « Tu comptes les ordres en haut, alors que 120 est compté sans ordre. » Indice : « Comment a-t-on compté 120 ? »
+- Lignes : « Le tirage est simultané, et les boules sont indiscernables : il y a équiprobabilité. » ; « Card Ω = $C_{10}^{3}$ = 120 » ; **la ligne à choisir** ; après la réponse seulement, « p(A) = 1/120 ».
+- ✓ « Card A = $C_3^3$ » : « Oui : les trois vertes, et c'est la seule façon. Card A = 1. »
+- ✗ « Card A = $C_3^1$ » : « C'est choisir **une** verte. Il en faut trois. » Indice : « Combien de vertes faut-il prendre, parmi combien ? »
+- ✗ « Card A = $A_3^3$ » (C4) : « Cela fait 6 : tu comptes les ordres en haut, alors que 120 est compté sans ordre. » Indice : « Comment a-t-on compté 120 ? »
 
 **28. `bac-b`, Q** · question 1, p(B) (2 points avec p(A))
 - Scène : l'urne : V V V, R R R R R R, N ; la ligne « Card B = … » vide.
@@ -304,10 +304,10 @@ P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = déri
 
 **29. `bac-c`, Q** · question 2 (1 point)
 - Scène : la même urne ; p(A) = 1/120, p(B) = 7/40 ; aucune ligne écrite.
-- Texte : « C : « Obtenir au moins deux boules de même couleur. » » « Par où commences-tu ? »
+- Texte : « C : « Obtenir au moins deux boules de même couleur. » » « Quel est le chemin le plus court ? »
 - ✓ « Compter les tirages de trois couleurs différentes » : « Oui : c'est le contraire de C, et il est court : 3 × 6 × 1 = 18. »
-- ✗ « Compter les tirages d'exactement deux boules de même couleur » (C11) : « Il y en a 81, en quatre calculs, et il manque encore les 21 tirages d'une seule couleur. » Indice : « Dans quels tirages C échoue-t-il ? »
-- ✗ « Reprendre p(B), qui vient d'être calculé » (C6) : « B, c'est trois de même couleur. « Au moins deux » en accepte aussi deux. » Indice : « Dans quels tirages C échoue-t-il ? »
+- ✗ « Compter les tirages d'exactement deux boules de même couleur » (C11) : « Ce chemin aboutit, mais il est long : il y en a 81, et il manque encore les 21 tirages d'une seule couleur. » Indice : « Dans quels tirages C échoue-t-il ? »
+- ✗ « Compter encore les tirages de trois boules de même couleur » (C6) : « B, c'est trois de même couleur. « Au moins deux » en accepte aussi deux. » Indice : « Dans quels tirages C échoue-t-il ? »
 - Après : « $p(C) = 1 - \dfrac{18}{120} = \dfrac{17}{20}$ » « « Au moins » dans l'énoncé : regarde d'abord si le contraire est plus court. »
 
 **30. `seul-total`, Q** · tag « Sciences expérimentales, 2024 rattrapage » · question 1 (0,25)
@@ -398,15 +398,15 @@ Le code énumère tous les tirages et compare à la formule, pour chaque graine.
 
 **Recalculé par script** (énumération) : 25, 20, 10 ; 60, 10 ; 720, 120 ; 45 ; 210 ; 3/10, 6/20, 6/10, 4/10, 9/10 ; 2018 N : 84, 14, 21, 2, 33 ; 2024 N : 21, 5 ; 48/216 ; 2019 N : 1/120, 7/40, 17/20, et 81 + 21 + 18 = 120 ; 2024 R : 336, 1/14, 5/56, 51/56 ; 2022 N : 1/3, et la copie fautive 48/120.
 
-**Histoire : une place.** Ibn Mun'im, mathématicien et médecin à Marrakech vers 1200, mort en 1228. Son livre, *Fiqh al-ḥisāb*, consacre un chapitre entier à la combinatoire ; il y compte des pompons de soie, dont ceux de 3 couleurs parmi 10.
+**Histoire : une place.** Ibn Mun'im, mathématicien et médecin à Marrakech vers 1200, mort en 1228. Son livre, *Fiqh al-ḥisāb*, consacre un chapitre entier à la combinatoire ; il y demande combien de pompons de 3 couleurs on fait avec des fils de 10 couleurs. La soie n'est pas à l'écran : la source lue dit « fils de couleur ».
 [S : module pédagogique de la [MAA](https://old.maa.org/sites/default/files/pdf/upload_library/46/Schwartz_Modules/combos+sums+(Stats+Finite).pdf), lu par extrait ; [Wikipedia](https://en.wikipedia.org/wiki/Ahmad_ibn_Munim_al-Abdari)]
-La traduction de référence est celle d'A. Djebbar ([Orsay, 1985](https://bibliotheque.imo.universite-paris-saclay.fr/media/filer_public/fb/b1/fbb1f217-5037-44f8-b667-29dbcc0523e5/d_djebbar_85_01.pdf)), non lue ici. Ne pas dire « le premier au monde ». **[À VÉRIFIER]** : que son texte donne bien 120 ; l'écran ne le lui attribue pas.
+La traduction de référence est celle d'A. Djebbar ([Orsay, 1985](https://bibliotheque.imo.universite-paris-saclay.fr/media/filer_public/fb/b1/fbb1f217-5037-44f8-b667-29dbcc0523e5/d_djebbar_85_01.pdf)), non lue ici. Ne pas dire « le premier au monde ». Que son texte donne lui-même 120 n'est pas vérifié (Djebbar inaccessible le 24 décembre : erreur 503) : l'écran ne le lui attribue pas.
 
 **Points ouverts.**
-- $C_n^p$ et $A_n^p$ : un [cours marocain de SM](https://www.alloschool.com/element/136058/pdf) écrit $C_n^k$ [S] ; rien de lu pour $A_n^p$, et aucun document officiel **[À VÉRIFIER]**. La fiche `combinaison` montre aussi $\binom{n}{p}$.
-- « Card Ω » : même statut. Notre outil accepte aussi une phrase en français ; aucun barème lu ne tranche.
-- 2024 R (`seul-*`) vient du sas : un second lecteur avant la construction.
-- L'exigence « il y a équiprobabilité » dans la copie : usage, aucun barème lu ne la chiffre **[À VÉRIFIER]**.
+- $C_n^p$ et $A_n^p$ : un [cours marocain de SM](https://www.alloschool.com/element/136058/pdf) écrit $C_n^k$ [S] ; rien de lu pour $A_n^p$, et aucun document officiel. Décision du 24 décembre : on garde les deux ; les fiches `combinaison` et `arrangement` disent en mots ce que chaque écriture compte, et `combinaison` montre aussi $\binom{n}{p}$.
+- « Card Ω » : aucun barème lu ne tranche ; la fiche `cardinal` dit qu'une phrase en français convient aussi à la leçon.
+- 2024 R (`seul-*`) : relu mot pour mot sur le scan le 24 décembre (element/145811, upload-87502, p. 3), conforme.
+- L'exigence « il y a équiprobabilité » dans la copie : la leçon la donne comme la raison du calcul, jamais comme une exigence du correcteur.
 
 **Décidé par défaut.** Les fils et les boules portent des lettres, jamais une couleur seule. Une seule histoire. Le triangle de Pascal est une fiche.
 
@@ -419,3 +419,12 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **Suivi** : `puissance` remis dans l'ordre, sur les mêmes fils ; 25 ajouté à `sans-remise` ; `deux-comptes` montre enfin le mélange ; `ou` en trois lignes ; `traduire` avant `contraire`, avec une intruse, sur une urne dite ; `bac-copie` avec une ligne à choisir ; `seul-a` rendue à l'élève ; `somme` ajoutée (deux sujets la demandent) ; la lettre B réservée à « blanche » ; chaque scène rattachée à une scène existante ; retours de `places` et `double` réparés.
 - **Suivi en partie** : le tirage multiple reste montré dans `deux-comptes` sans contredire `simultane` (« une seule fois », puis « la même part »).
 - **Non suivi** : retirer $A_n^p$ des écrans. Les sujets ne l'impriment pas, mais l'élève en a besoin pour écrire son calcul ; la réserve est au §8.
+
+## 10. Seconde relecture, avant l'écriture (24 décembre 2026)
+
+Tous les nombres recalculés par énumération (`denombrement-outils.js` compare chaque valeur à sa formule), les cinq sujets cités relus sur les scans.
+- **Réponse donnée d'avance** : `symetrie` (le texte disait l'idée et la scène montrait les deux boules laissées), `bac-copie` (« = 1 » se lisait avec 1/120 et 120), `paquets` (les listes étaient déjà rangées par six), `proba` (« dix cases » écrivait le dénominateur).
+- **Options** : `ou` avait deux leurres égaux, (3 × 1)/10 et 3/10 ; `au-moins`, `puissance`, `bac-geste` et `bac-c` avaient une option d'une autre forme ; à `inter`, 294 était exclu par « 84 tirages ».
+- **Calcul** : `bac-c` annonçait quatre calculs sans les montrer ; compter « exactement deux » est un chemin juste mais long : la question demande maintenant le plus court.
+- **Énoncé incomplet** : `inter` réfutait 35 par « 14 et 21 », jamais donnés avant ; ils entrent dans le texte, et leur calcul dans la suite.
+- **Sources** : « soie » retiré de l'écran ; plus aucun [À VÉRIFIER] affiché.
