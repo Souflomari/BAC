@@ -31,7 +31,7 @@ export default {
     valeurs: ["LOI", "-", VO, VO, VO],
     somme: ["LOI", "-", EG, "i"],
     evenement: ["LOI", "-", EV, EV],
-    gain: ["LOI", "-", PS, EG],
+    gain: ["LOI", "-", PS, EG, EG],
     longue: ["", "-", "i", "-"],
     esperance: ["", "-", EG, "i"],
     centre: ["LOI", "-", MS, MS],

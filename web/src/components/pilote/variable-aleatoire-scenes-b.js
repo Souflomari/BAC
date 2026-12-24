@@ -162,7 +162,7 @@ export function scenesB(ctx, O) {
   /* ============================== urne ============================== */
   const URNES = {
     r17: [["blanches", "BBBBB"], ["rouges", "RRR"], ["vertes", "VV"]],
-    r23: [["blanches", "BBBB"], ["noires", "NN"]], n25: [["blanches", "0111"], ["noires", "01"]],
+    r23: [["blanches", "    "], ["noires", "  "]], n25: [["blanches", "0111"], ["noires", "01"]],
   };
   scene("urne", {
     p: { u: "r17", s: [], so: 0, l: [], n: 0, res: 0, ti: "", su: "" },
@@ -193,7 +193,7 @@ export function scenesB(ctx, O) {
     build(g) {
       fx(g, 70, 92, "Un nombre au hasard, quatre gestes", "s-ink va-f", "start", 38);
       const I = [["Les valeurs d’abord", ["sans la liste, on en oublie une"]], ["La somme fait 1", ["un contrôle gratuit, à chaque tableau"]],
-        ["L’espérance", ["chaque valeur fois sa probabilité, puis on ajoute"]], ["Répété à l’identique, *n* fois ?", ["oui : loi binomiale", "non : un chemin après l’autre, à la main"]]];
+        ["L’espérance", ["chaque valeur fois sa probabilité, puis on ajoute"]], ["Répété à l’identique, *n* fois ?", ["oui : loi binomiale", "non : compter les tirages, ou suivre les chemins"]]];
       this.it = I.map(([a, B], i) => {
         const G = E("g", {}, g), y = [170, 280, 390, 500][i];
         fx(G, 70, y, String(i + 1), "s-a va-f", "start", 40); fx(G, 124, y, a, "s-ink va-f", "start", 36);

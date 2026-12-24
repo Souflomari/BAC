@@ -49,7 +49,7 @@ export function scenesA(ctx, O) {
       this.nx = fx(this.A, 84, AX + 46, "", "s-dim va-f", "middle", 36);
       this.v = Array.from({ length: 5 }, () => fx(this.A, 0, AX + 46, "", "s-ink va-f", "middle", 38));
       this.c = Array.from({ length: 5 }, () => fx(g, 0, 0, "", "s-ink va-f", "middle", 36));
-      this.vide = E("rect", { width: W, class: "k-dim nofill", "stroke-width": 3, "stroke-dasharray": "7 7", rx: 6 }, g);
+      this.vide = fx(g, 0, AX - 22, "?", "s-ink va-f", "middle", 72); // pas de cadre : sa hauteur donnerait la réponse
       this.pt = E("g", {}, g); E("path", { d: "M0 0 L20 30 H-20 Z", class: "s-a" }, this.pt); this.ptt = fx(this.pt, 34, 74, "", "s-a va-f", "start", 36);
       this.l = fx(g, 500, 156, "", "s-ink va-f", "middle", 35);
       // les dix tirages ; la première à se ranger est devant
@@ -61,7 +61,7 @@ export function scenesA(ctx, O) {
       // la planche à clous
       this.P = E("g", {}, g);
       for (let r = 0; r < 4; r++) for (let q = 0; q <= r; q++) E("circle", { cx: 500 + (q - r / 2) * 130, cy: 150 + r * 46, r: 8, class: "s-ink" }, this.P);
-      for (let q = 0; q < 6; q++) E("line", { x1: 500 + (q - 3) * 130, y1: 345, x2: 500 + (q - 3) * 130, y2: AX, class: "k-dim", "stroke-width": 3 }, this.P);
+      for (let q = 0; q < 6; q++) E("line", { x1: 500 + (q - 2.5) * 130, y1: 345, x2: 500 + (q - 2.5) * 130, y2: AX, class: "k-dim", "stroke-width": 3 }, this.P);
       E("line", { x1: 110, y1: AX + 1, x2: 890, y2: AX + 1, class: "k-ink", "stroke-width": 4 }, this.P);
       this.bi = BILLES.map(() => E("circle", { r: 18, class: "s-a" }, this.P));
       this.ga = LOIS.galton.n.map((n, k) => fx(this.P, 500 + (k - 2) * 130, AX + 48, ecr([n, 16]), "s-ink va-f", "middle", 36));
@@ -89,7 +89,7 @@ export function scenesA(ctx, O) {
       this.v.forEach((t, i) => { const a = col && i < L.x.length; show(t, a ? 1 : 0); if (a) { setFx(t, String(L.x[i])); t.setAttribute("x", f1(X[i])); } });
       const cpl = u01(p.cpl);
       this.c.forEach((t, i) => { const a = col && i < L.x.length; show(t, a ? u01(p.cpt) * (i === p.trou ? cpl : 1) : 0); if (a) { setFx(t, ecr([L.n[i], L.d])); t.setAttribute("x", f1(X[i])); t.setAttribute("y", f1(AX - L.n[i] * H - 14)); t.setAttribute("class", `va-f ${z && so > 0.02 && p.s.includes(i) ? "s-a" : "s-ink"}`); } });
-      const tr = z && p.trou >= 0 ? 1 - cpl : 0; show(this.vide, tr); if (tr) { this.vide.setAttribute("x", f1(X[p.trou] - W / 2)); this.vide.setAttribute("y", AX - 200); this.vide.setAttribute("height", 198); }
+      const tr = z && p.trou >= 0 ? 1 - cpl : 0; show(this.vide, tr); if (tr) this.vide.setAttribute("x", f1(X[p.trou]));
       if (z) this.z.forEach(({ i, r }) => { show(r, i === p.trou ? cpl : 1); r.setAttribute("class", `cell va-cadre${so > 0.02 && p.s.includes(i) ? " hl-a" : ""}`); });
       // la pointe
       const [en, ed] = [L.x.reduce((s, x, i) => s + x * L.n[i], 0), L.d], ex = X[0] + (en / ed - L.x[0]) * (X[1] - X[0]), mo = u01(p.moy);
