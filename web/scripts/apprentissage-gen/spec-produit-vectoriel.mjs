@@ -11,7 +11,7 @@ const MIL = B("vect-milieu"), ORDRE = B("vect-ordre"), CROISE = B("vect-croise")
 const L = {
   "signe de la composante du milieu": MIL, "facteurs échangés": ORDRE, "composantes multipliées sans croiser": CROISE, "produit vectoriel nul mal lu": NUL, "le ½ de l’aire mal placé": DEMI,
   "aire et distance confondues": BASE, "distance prise sur un chemin penché": PENCHE, "nombre seul au mauvais signe": SIGNE, "vecteur normal confondu avec un vecteur du plan": NORMAL, "position mal lue": POSIT,
-  "formule de la distance mal formée": FORMULE, "rayon du cercle mal calculé": PYTH, "point de contact mal placé": CENTRE, "point de départ oublié": ECHANGE, "un signe perdu": SIGNE, "norme mal calculée": "-",
+  "formule de la distance mal formée": FORMULE, "rayon du cercle mal calculé": PYTH, "point de contact mal placé": CENTRE, "point de départ oublié": "-", "produit scalaire et produit vectoriel confondus": "-", "un signe perdu": SIGNE, "norme mal calculée": "-",
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/produit-vectoriel.js");
 export default {

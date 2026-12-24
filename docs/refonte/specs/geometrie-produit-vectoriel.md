@@ -351,14 +351,14 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 ## 7. Exercices générés (`exercices/produit-vectoriel.js`, tous `filieres: ['PC','SVT']`)
 
-| Gabarit | Niv. | Capacité | Tirage et questions | Leurres |
+| Gabarit (ordre de la page) | Niv. | Capacité | Tirage et questions | Leurres |
 |---|---|---|---|---|
-| G1 `composantes` | 1 | 2.3.4 | Deux vecteurs entiers de −4 à 4 : une composante, puis le vecteur, puis le contrôle ; une fois sur quatre avec un paramètre, comme 2025 N, 3 a) | C3, C4, C5 |
-| G2 `plan-trois-points` | 2 | 2.3.2 | Trois points : normale simplifiée, équation | C1 ; constante au mauvais signe |
-| G3 `aire` | 2 | 2.3.1 | Trois points, norme entière une fois sur deux : aire du triangle | C7, C8 |
-| G4 `point-droite` | 2 | 2.3.3, 2.2.6 | Une droite, une sphère : distance du centre, position | C8, C9, C10 |
-| G5 `alignes` | 1 | 2.3.4 | Trois points alignés ou presque : alignés ? | C6 |
-| G6 `type-bac` | 3 | toutes | Forme de 2019 N et 2023 N : produit vectoriel, plan, sphère, position, puis une question (aire, distance, plans parallèles) | tous |
+| `composantes` | 1 | 2.3.4 | Deux vecteurs entiers de −4 à 4 : le calcul d'une composante, le vecteur, puis l'ordre des facteurs ; une fois sur quatre avec un paramètre, comme 2025 N, 3 a) | C3, C4, C5 |
+| `alignes` | 1 | 2.3.4 | Trois points alignés ou presque : une composante, la conclusion, un quatrième point à placer sur la droite | C6, C7 |
+| `plan-trois-points` | 2 | 2.3.2 | Trois points : normale simplifiée, nombre seul, un quatrième point du plan | C1, C4 ; nombre seul au mauvais signe |
+| `aire` | 2 | 2.3.1, 2.3.3 | Trois points, norme entière une fois sur deux : produit vectoriel, aire, distance d'un sommet à un côté | C3, C4, C8, C9 |
+| `point-droite` | 2 | 2.3.3, 2.2.6 | Une droite, une sphère : produit vectoriel, distance du centre, position | C4, C8, C9, C10 |
+| `type-bac` | 3 | toutes | Forme de 2019 N et 2023 N : produit vectoriel, plan, distance, cercle ou point de contact, puis une question (aire, distance, plans parallèles) | tous |
 
 Niveaux 1, 2, 3 : les trois niveaux d'habileté du cadre (SExp 50/35/15) ; la séance tire selon ces poids.
 Rejets : une composante du milieu nulle dans G1 (elle cache C4) ; trois points alignés dans G2, G3 et G6 ; une norme en radical de plus de deux chiffres ; un plan qui passe par O dans G2 (la constante nulle cache l'erreur).
@@ -390,3 +390,13 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **Leurres que l'étape d'avant écartait** : « Aucun » à `dresse`, « + » à `premiere`, remplacés par une erreur réelle.
 - **Une figure à l'échelle** pour 2022 N : Ω, A, C et D ont tous y = 1 ; ils sont dans un même plan de coupe, et ΩACD y est un carré de côté √2.
 - **[À VÉRIFIER]** : 2017 R est relu sur son scan ; l'aire du parallélogramme n'est plus supposée acquise ; la date de Gibbs et de Heaviside n'est pas à l'écran.
+
+### Écarts entre ce plan et la leçon écrite (24 décembre 2026)
+- **`tabouret`** : les trois options ont la même forme (« Il boitera, à certains endroits », « Il ne boitera à aucun endroit », « Il boitera si ses pieds sont inégaux »).
+- **`savoir`** : « un vecteur normal », et non « son » : un plan en a une infinité, et `dresse` le demande.
+- **`ordre`** : la multiplication de Hamilton n'est pas appelée produit vectoriel ; la fiche `hamilton` dit ij = k et ji = −k.
+- **`seul-milieu`** : la question demande « la deuxième composante » ; « la ligne du milieu » livrait la règle.
+- **`bac-tangent`** : le leurre « AC = √2 » donnait la réponse de `bac-distance`, deux étapes plus loin. Il devient « A est sur (AC) ».
+- **`seul-pied`** : le retour dit pourquoi l'angle est droit (*DΩ⃗* est colinéaire au produit vectoriel).
+- **`seul-paralleles`** : la figure nomme (Q₁), puis (Q₂) ; elle portait le nom de (ABC), qui est tangent.
+- **Exercices** : la bonne longueur n'est plus toujours au même rang parmi les trois options ; le contrôle proposé à l'élève démasque toujours l'erreur (il ne marche pas avec un vecteur dont le nombre du milieu est 0) ; la normale est toujours simplifiée, avec un premier nombre positif.

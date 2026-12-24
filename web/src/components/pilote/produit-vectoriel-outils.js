@@ -22,8 +22,8 @@ const par = (x) => (x < 0 ? `(−${-x})` : String(x)), parT = (x) => (x < 0 ? `(
 export const ligneVect = (u, v, i) => { const [p, q] = produits6(u, v)[i]; return `${par(p[0])}×${par(p[1])} − ${par(q[0])}×${par(q[1])}`; };
 export const texLigne = (u, v, i) => { const [p, q] = produits6(u, v)[i]; return `${parT(p[0])}\\times${parT(p[1])}-${parT(q[0])}\\times${parT(q[1])}`; };
 /** le vecteur colinéaire le plus simple : on divise par le plus grand diviseur commun */
-export const simple = (w) => { const g = w.reduce((a, x) => pgcd(a, x), 0) || 1; return w.map((x) => x / g || 0); };
-export const pg = (w) => w.reduce((a, x) => pgcd(a, x), 0) || 1;
+export const pg = (w) => w.reduce((a, x) => (x ? pgcd(a, x) : a), 0) || 1;      // les zéros ne comptent pas : pgcd(0, 0) vaut 1
+export const simple = (w) => { const g = pg(w); return w.map((x) => x / g || 0); };
 /** l'équation du plan (ABC), avec la normale simplifiée */
 export const planTrois = (A, B, C) => planPar(A, simple(vect(vec(A, B), vec(A, C))));
 /** le carré de l'aire du parallélogramme construit sur AB⃗ et AC⃗ ; l'aire du triangle en est la moitié de la racine */

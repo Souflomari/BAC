@@ -49,11 +49,11 @@ return monterLecon(root, (ctx) => {
     seul: { ti: `A${co(N23.A)} · B${co(N23.B)} · C${co(N23.C)}`, nu: AB, nv: AC, u: AB3, v: AC3, r: [{ n: 1, t: lig(AB3, AC3, 0) }, { n: 1, fort: 1, t: lig(AB3, AC3, 1) }, { n: 1, t: lig(AB3, AC3, 2) }], b: [{ n: 1, t: `${co(W3)} = 4${co(n3)}` }] },
   };
   const TABLES = {
-    controle: { ti: "Une copie, avec une faute", lignes: [{ t: eqPlan(P0f) }, { t: `A${co(TROIS.A)}` }, { t: `B${co(TROIS.B)}` }, { t: `C${co(TROIS.C)}` }] },
+    controle: { ti: "Une copie, avec une faute", lignes: [{ t: eqPlan(P0f) }, { t: `A${co(TROIS.A)}` }, { t: `B${co(TROIS.B)}` }, { t: `C${co(TROIS.C)}` }, { n: 1, fort: 1, t: "en B : −2 − 2 = −4" }] },
     r17: { ti: "Un point et une droite", lignes: [{ t: `Ω${co(R17.O)}` }, { t: `(Δ) passe par A${co(R17.A)}` }, { t: `direction : *u⃗*${co(R17.u)}` }, { t: `*ΩA⃗* ∧ *u⃗* = ${co(W17)}` }, { n: 1, fort: 1, t: `*d*(Ω, (Δ)) = ${srac(D17.n2)}/${srac(D17.u2)} = √2` }] },
     enonce: { ti: "L’énoncé", pas: 66, lignes: [{ petit: 1, t: "« Dans l’espace rapporté à un repère orthonormé" }, { petit: 1, t: "direct (*O* ; *i⃗*, *j⃗*, *k⃗*), on considère les points" }, { petit: 1, t: `*A*${virg(N22.A)}, *B*${virg(N22.B)} et *C*${virg(N22.C)} »` }, { petit: 1, t: "« Montrer que *AB⃗* ∧ *AC⃗* = *i⃗* + *k⃗* »" }] },
-    aire: { ti: "Le même sujet", lignes: [{ t: `${AB} ∧ ${AC} = 4${co(n3)}` }, { t: `${AC}${co(AC3)}` }] },
-    pied: { ti: "D est le milieu de [AC]", lignes: [{ t: `D${co(N23.D)}  ·  Ω${co(N23.O)}` }, { t: "« Vérifier que *DΩ⃗* = ¼ ( *AB⃗* ∧ *AC⃗* ) »" }, { t: `*DΩ⃗*${co(DO3)}` }] },
+    aire: { ti: "Le même sujet", lignes: [{ t: `${AB} ∧ ${AC} = 4${co(n3)}` }, { t: `${AC}${co(AC3)}` }, { n: 1, fort: 1, t: "12 ÷ 2 = 6   ·   12 ÷ 6 = 2" }] },
+    pied: { ti: "D est le milieu de [AC]", lignes: [{ t: `D${co(N23.D)}  ·  Ω${co(N23.O)}` }, { t: "« Vérifier que *DΩ⃗* = ¼ ( *AB⃗* ∧ *AC⃗* ) »" }, { t: `*DΩ⃗*${co(DO3)}` }, { n: 1, fort: 1, t: "D : le pied de la perpendiculaire" }] },
     rayon: { ti: "Le même sujet", lignes: [{ petit: 1, t: "« Soit (*S*) la sphère d’équation" }, { t: `${eqDev(N23.k)} »` }, { n: 1, fort: 1, t: eqSphere(N23.S.O, N23.S.R2) }] },
   };
   const FIN = [
@@ -110,7 +110,7 @@ return monterLecon(root, (ctx) => {
   const STEPS = [
     /* ===== 0. Ce qu'il faut savoir ===== */
     { cle: "savoir", beat: 0, scene: "dresse", set: SOL({ u: 0, v: 0, eq: 0, w: 1, th: 90, a: 1, nw: "*n⃗*", tit: `A${co(SAV.A)}`, sub: `*n⃗*${co(SAV.n)}` }), sujet: "écrire l’équation d’un plan avec un point et une normale",
-      text: [`Un plan passe par A${co(SAV.A)}.`, `Son [[vecteur-normal|vecteur normal]] est *n⃗*${co(SAV.n)}.`],
+      text: [`Un plan passe par A${co(SAV.A)}.`, `*n⃗*${co(SAV.n)} est un [[vecteur-normal|vecteur normal]] à ce plan.`],
       verifie: { label: "Quelle est son équation ?", ...VF([
         [eqPlan(SAV.P), true, "Oui : 1(*x* − 3) + 2*y* + 1(*z* − 1) = 0, développé."],
         ["3*x* + *z* − 4 = 0", false, "Tu as mis le point à la place de la normale.", "Quels nombres se placent devant *x*, *y*, *z* ?"],
@@ -144,7 +144,7 @@ return monterLecon(root, (ctx) => {
       ]), reveal: [{ p: { vert: 1 }, d: 900, w: 500 }, { p: { w: 1 }, d: 1300 }],
       apres: { html: "<p>On en choisit un, qui se calcule. C’est le <b>[[produit-vectoriel|produit vectoriel]]</b> de *u⃗* et *v⃗*. On le note *u⃗* ∧ *v⃗*.</p>" } } },
     { cle: "ordre", beat: 2, scene: "dresse", tag: "Dublin, 1843", set: SOL({ lu: 3, lv: 3, th: 90, w: 1, nu: "*i⃗*", nv: "*j⃗*", nw: "*k⃗*", nw2: "−*k⃗*", tit: "*i⃗* ∧ *j⃗* = *k⃗*" }),
-      text: ["À Dublin, en 1843, [[hamilton|Hamilton]] trouve une multiplication d’un genre nouveau. Le produit vectoriel en viendra.", "Un calcul y donne *i⃗* ∧ *j⃗* = *k⃗*. On échange les deux facteurs."],
+      text: ["À Dublin, en 1843, [[hamilton|Hamilton]] trouve une multiplication d’un genre nouveau. Le produit vectoriel en viendra.", "Avec nos vecteurs, elle donne *i⃗* ∧ *j⃗* = *k⃗*. On échange les deux facteurs."],
       pari: { label: "Que vaut *j⃗* ∧ *i⃗* ?", ...BET([
         ["*k⃗*", "C’est vrai des nombres : 2 × 3 = 3 × 2. Ici, l’ordre change le sens."],
         ["−*k⃗*", "Oui : même direction, même longueur, sens opposé.", 1],
@@ -158,7 +158,7 @@ return monterLecon(root, (ctx) => {
         ["3×1 − 2×4", false, "Tu as commencé en montant : tu trouves −5.", "Pars du nombre en haut à gauche, puis descends."],
         ["2×1 − 3×4", false, "Tu as multiplié sans croiser.", "Relie par une diagonale : 2 avec quel nombre ?"],
       ]) } },
-    { cle: "milieu", beat: 2, scene: "composantes", set: JEU("milieu"), sujet: "le signe de la composante du milieu",
+    { cle: "milieu", beat: 2, scene: "composantes", set: JEU("milieu"), sujet: "trouver une faute avec le contrôle",
       text: ["Un élève fait les trois lignes de la même façon.", "Contrôle : *u⃗* · *w⃗* = −8. Il fallait 0. Un seul signe est faux."],
       verifie: { label: "Quelle composante corriges-tu ?", reveal: [{ p: { J: "juste", cache: 2, cr: 0, rv: 0 }, d: 1 }, { p: { cr: 1 }, d: 700, w: 200 }, { p: { cr: 2 }, d: 700, w: 200 }, { p: { rv: 1 }, d: 600, w: 700 }, { p: { cache: 0 }, d: 1 }], ...VF([
         ["La deuxième", true, "Oui : avec 2, on a 5 + 4 − 9 = 0. Et avec *v⃗* : 10 + 2 − 12 = 0."],
@@ -172,8 +172,8 @@ return monterLecon(root, (ctx) => {
         ["Il raccourcit, jusqu’à 0", "Oui : alignés, les deux vecteurs ne fixent plus un plan.", 1],
         ["Il se couche sur *u⃗*", "Il reste orthogonal à *u⃗* : il ne peut pas se coucher."],
       ]), reveal: [{ p: { tit: "On referme l’angle" }, d: 1 }, { p: { th: 0 }, d: 2600 }],
-      apres: { html: "<p>*u⃗* ∧ *v⃗* = *0⃗* quand les vecteurs sont [[colineaires|colinéaires]], et seulement alors. Contrôle : (1 ; 2 ; 3) ∧ (2 ; 4 ; 6) = (0 ; 0 ; 0).</p>" + PLACE } } },
-    { cle: "alignes", beat: 2, scene: "composantes", set: JEU("alignes"), sujet: "reconnaître trois points alignés",
+      apres: { html: "<p>*u⃗* ∧ *v⃗* = *0⃗* quand les vecteurs sont [[colineaires|colinéaires]], et seulement alors. Contrôle : <span class=\"nw\">(1 ; 2 ; 3) ∧ (2 ; 4 ; 6) = (0 ; 0 ; 0)</span>.</p>" + PLACE } } },
+    { cle: "alignes", beat: 2, scene: "composantes", set: JEU("alignes"), sujet: "lire deux vecteurs partis du même point",
       text: ["On te donne trois points A, B, C.", `On a calculé *AB⃗*${co(ALI.u)} et *AC⃗*${co(ALI.v)}.`],
       verifie: { label: "Que peux-tu dire des trois points ?", reveal: rv(), ...VF([
         ["Ils sont alignés", true, "Oui : *AC⃗* = −2 *AB⃗*, donc *AB⃗* ∧ *AC⃗* = *0⃗*."],
@@ -196,7 +196,7 @@ return monterLecon(root, (ctx) => {
         ["À l’aire du rectangle", true, "Oui : 4 × 3 = 12."],
         ["Au périmètre du rectangle", false, "Il vaut 14.", "Calcule-le : 4 + 3 + 4 + 3."],
         ["Au produit scalaire *u⃗* · *v⃗*", false, "Il est nul : les vecteurs sont à angle droit.", "Que vaut le produit scalaire à angle droit ?"],
-      ]), apres: { html: "<p>C’est vrai à tout angle : ‖*u⃗* ∧ *v⃗*‖ est l’<b>[[aire-parallelogramme|aire du parallélogramme]]</b> construit sur *u⃗* et *v⃗*.</p>" } } },
+      ]), apres: { html: "<p>C’est vrai à tout angle : ‖*u⃗* ∧ *v⃗*‖ mesure une <b>[[aire-parallelogramme|aire]]</b>, celle du parallélogramme construit sur *u⃗* et *v⃗*.</p>" } } },
     { cle: "moitie", beat: 3, scene: "coupe", set: COUPE({ ...MO, tit: "Le parallélogramme construit sur *AB⃗* et *AC⃗*" }), sujet: "l’aire d’un triangle",
       text: [`On donne ‖*AB⃗* ∧ *AC⃗*‖ = ${MOI.aire}.`],
       verifie: { label: "Quelle est l’aire du triangle ABC ?", reveal: [{ p: { t1: "10", t2: "10", diag: 1 }, d: 1000 }], ...VF([
@@ -214,7 +214,7 @@ return monterLecon(root, (ctx) => {
     { cle: "rappel", beat: 3, scene: "composantes", tag: "Vérifie", set: JEU("rappel"), sujet: "calculer un produit vectoriel",
       text: ["Pause. Réponds sans regarder en arrière.", `Voici *u⃗*${co(RAP.u)} et *v⃗*${co(RAP.v)}.`],
       verifie: { label: "Que vaut *u⃗* ∧ *v⃗* ?", reveal: rv(), ...VF([
-        [co(WR), true, "Oui. Contrôle : −2 + 0 + 2 = 0, et 0 − 1 + 1 = 0."],
+        [co(WR), true, "Oui. Contrôle : −2 + 0 + 2 = 0, et <span class=\"nw\">0 − 1 + 1 = 0</span>."],
         [co([WR[0], -WR[1], WR[2]]), false, "Contrôle avec *v⃗* : 0 + 1 + 1 = 2, pas 0. C’est le signe du milieu.", "Fais le contrôle avec *v⃗*."],
         [co(RAP.u.map((x, i) => x * RAP.v[i])), false, "Tu as multiplié ligne par ligne, sans croiser.", "Cache une ligne, croise les deux autres."],
       ]) } },
@@ -229,7 +229,7 @@ return monterLecon(root, (ctx) => {
       ]), apres: { tex: [[`2(x-1)+y+z=0`, "2(x − 1) + y + z = 0"], [texPlan(P0), eqPlan(P0).replace(/\*/g, "")]], html: "<p>La fin, tu la connais : un point, une normale, une équation.</p>" } } },
     { cle: "controle", beat: 4, scene: "table", set: TAB("controle"), sujet: "contrôler l’équation d’un plan",
       text: ["Une autre copie part des mêmes points. Elle a une faute de signe au milieu.", `Elle trouve ${eqPlan(P0f)}.`],
-      verifie: { label: "Quel point révèle la faute ?", ...VF([
+      verifie: { label: "Quel point révèle la faute ?", reveal: rv(), ...VF([
         ["B", true, "Oui : −2 − 2 = −4, pas 0."],
         ["A", false, "2 − 2 = 0 : A vérifie cette équation, car la copie est partie de A.", "Mets chaque point dans l’équation."],
         ["C", false, "2 − 2 = 0 : C la vérifie aussi.", "Mets chaque point dans l’équation."],
@@ -242,12 +242,12 @@ return monterLecon(root, (ctx) => {
         ["Elle diminue, comme l’angle", false, "L’angle se ferme, mais A′M s’allonge.", "Trace la perpendiculaire à (*D*) issue de M."],
       ]), apres: { html: "<p>Choisis le point de la droite le plus simple.</p>" } } },
     { cle: "distance-droite", beat: 4, scene: "table", tag: SE + "2017 rattrapage", set: TAB("r17"), sujet: "calculer la distance d’un point à une droite",
-      text: ["Question 2 b), 0,75 point. Le produit vectoriel est déjà calculé."],
+      text: ["Question 2 b), 0,75 point. Le produit vectoriel est déjà calculé."],
       verifie: { label: "Quelle est la distance de Ω à (Δ) ?", reveal: rv(), ...VF([
         [srac(2), true, "Oui : 2/‖*u⃗*‖ = 2/√2 = √2."],
         ["2", false, "C’est l’aire du parallélogramme. On la divise par la base, ‖*u⃗*‖.", "Aire = base × hauteur. Quelle est la base ?"],
         [long(OA17), false, "C’est *ΩA*, un chemin penché.", "Aire = base × hauteur. Quelle est la base ?"],
-      ]), apres: { html: "<p>Le sujet l’écrit : « Montrer que <span class=\"nw\">‖*ΩA⃗* ∧ *u⃗*‖ = √2 ‖*u⃗*‖</span> ». C’est la même égalité, avant de diviser.</p>" } } },
+      ]), apres: { html: "<p>Le sujet l’écrit : « Montrer que <span class=\"nw\">‖*ΩA⃗* ∧ *u⃗*‖ = √2 ‖*u⃗*‖</span> ». C’est la même égalité, avant de diviser. *ΩA⃗* ou *AΩ⃗* : le sens change, pas la longueur.</p>" } } },
     { cle: "droite-sphere", beat: 4, scene: "coupe", tag: SE + "2017 rattrapage", set: COUPE({ dc: "perce", tit: "Une sphère de centre Ω et de rayon 2", sub: "*d*(Ω, (Δ)) = √2" }), sujet: "la position d’une droite et d’une sphère",
       text: ["La suite de la question. La sphère (*S*) a pour centre Ω et pour rayon 2.", "La distance de Ω à la droite (Δ) est √2."],
       verifie: { label: "Que partagent la droite et la sphère ?", reveal: [{ p: { rv: 1 }, d: 1000 }], ...VF([
@@ -258,7 +258,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 5. Au bac ===== */
     { cle: "bac-geste", beat: 5, scene: "table", tag: SE + "2022 normale", set: TAB("enonce"), sujet: "commencer un calcul de produit vectoriel",
-      text: ["Cet exercice vaut 3 points. Voici sa question 1 a), 0,5 point."],
+      text: ["Cet exercice vaut 3 points. Voici sa question 1 a), 0,5 point."],
       verifie: { label: "Quel est le premier geste ?", ...VF([
         ["Écrire les coordonnées de *AB⃗* et *AC⃗*", true, `Oui : arrivée moins départ. ${co(AB2)} et ${co(AC2)}.`],
         ["Croiser les coordonnées de A, B et C", false, "On croise des <b>vecteurs</b>, pas des points.", "Quels vecteurs sont dans la formule ?"],
@@ -280,10 +280,10 @@ return monterLecon(root, (ctx) => {
       verifie: { label: "Pourquoi le point de contact est-il A ?", reveal: [{ p: { ra: 1 }, d: 800 }], ...VF([
         ["Parce que *ΩA* = √2", true, "Oui : A est dans le plan, et à la distance *R* du centre. Il est donc aussi sur la sphère."],
         ["Parce que A est dans (ABC)", false, "B et C y sont aussi.", "Que faut-il de plus que d’être dans le plan ?"],
-        ["Parce que AC = √2", false, "C’est vrai, mais cette longueur ne part pas du centre.", "De quel point mesure-t-on un rayon ?"],
+        ["Parce que A est sur (AC)", false, "Tout point de (AC) est dans le plan. Il n’est pas pour autant sur la sphère.", "Que faut-il de plus que d’être dans le plan ?"],
       ]) } },
     { cle: "bac-tangente", beat: 5, scene: "coupe", tag: SE + "2022 normale", set: COUPE({ dc: "carre", pC: 1, tit: "(Δ) passe par C, de direction *i⃗* + *k⃗*", sub: `*x* = ${affine(-1, 1)} ; *y* = 1 ; *z* = ${affine(2, 1)}` }), sujet: "le point où une droite touche une sphère",
-      text: ["Question 4 b), 0,5 point.", "« Montrer que la droite (Δ) est tangente à la sphère (*S*) en un point *D* dont on déterminera les coordonnées »"],
+      text: ["Question 4 b), 0,5 point.", "« Montrer que la droite (Δ) est tangente à la sphère (*S*) en un point *D* dont on déterminera les coordonnées »"],
       deriv: [
         { tex: tx`(t-2)^2+0+t^2=2`, alt: "(t − 2)² + 0 + t² = 2", r: "(Δ) dans l’équation de (*S*)" },
         { tex: tx`2(t-1)^2=0`, alt: "2(t − 1)² = 0", r: "développé, rangé : une seule solution, donc tangente" },
@@ -294,42 +294,42 @@ return monterLecon(root, (ctx) => {
         ["(−2 ; 1 ; 1)", false, "C’est *t* = −1.", "Pour quel *t* le carré est-il nul ?"],
       ]) } },
     { cle: "bac-distance", beat: 5, scene: "coupe", tag: SE + "2022 normale", set: COUPE({ dc: "carre", dl: 1, pA: 1, pC: 1, tit: "La droite (Δ) et le point A", sub: `*AC⃗*${co(AC2)}` }), sujet: "une distance à une droite, sans la formule",
-      text: ["Question 4 c), 0,5 point.", "« Calculer le produit scalaire *AC⃗* · (*i⃗* + *k⃗*), puis en déduire la distance *d*(*A*, (Δ)) »", "Le produit scalaire vaut −1 + 0 + 1 = 0."],
+      text: ["Question 4 c), 0,5 point.", "« Calculer le produit scalaire *AC⃗* · (*i⃗* + *k⃗*), puis en déduire la distance *d*(*A*, (Δ)) »", "Le produit scalaire vaut −1 + 0 + 1 = 0."],
       verifie: { label: "Et la distance ?", reveal: [{ p: { ac: 1 }, d: 800 }], ...VF([
         [long(AC2), true, "Oui : (AC) est perpendiculaire à (Δ) en C. La distance est AC : pas besoin de la formule."],
         ["0", false, "C’est le produit scalaire. A n’est pas sur (Δ).", "Quel angle font (AC) et (Δ) ?"],
         ["√2/2", false, "Il n’y a pas d’aire à couper en deux ici.", "Quel point de (Δ) est le plus proche de A ?"],
       ]) } },
     { cle: "seul-milieu", beat: 5, scene: "composantes", tag: SE + "2023 normale", set: JEU("seul", 2), sujet: "le signe de la composante du milieu",
-      text: ["À toi. Question 1 a), 0,25 point.", "« Montrer que <span class=\"nw\">*AB⃗* ∧ *AC⃗* = 4(2*i⃗* + *j⃗* + 2*k⃗*)</span> »", "Calcule d’abord sur ta feuille."],
+      text: ["À toi. Question 1 a), 0,25 point.", "« Montrer que <span class=\"nw\">*AB⃗* ∧ *AC⃗* = 4(2*i⃗* + *j⃗* + 2*k⃗*)</span> »", "Calcule d’abord sur ta feuille."],
       verifie: { label: "Quel calcul donne la deuxième composante ?", reveal: CROIX, ...VF([
         [ligneVect(AB3, AC3, 1), true, "Oui : −4 + 8 = 4. Avec 8 en haut et 8 en bas : 4(2 ; 1 ; 2)."],
         ["2×(−4) − (−2)×2", false, "Tu trouves −4. La ligne du milieu commence par le bas.", "Fais le calcul, puis compare avec le résultat du sujet."],
         ["2×2 − (−2)×(−4)", false, "Tu as multiplié sans croiser.", "Relie par une diagonale : −2 avec quel nombre ?"],
       ]) } },
     { cle: "seul-aire", beat: 5, scene: "table", tag: SE + "2023 normale", set: TAB("aire"), sujet: "une aire, puis une distance",
-      text: ["Question 1 b), 0,5 point.", "« En déduire l’aire du triangle *ABC* et la distance *d*(*B*, (*AC*)) »"],
-      verifie: { label: "Que trouves-tu ?", ...VF([
+      text: ["Question 1 b), 0,5 point.", "« En déduire l’aire du triangle *ABC* et la distance *d*(*B*, (*AC*)) »"],
+      verifie: { label: "Que trouves-tu ?", reveal: rv(), ...VF([
         ["6, puis 2", true, "Oui : la norme est 4 × 3 = 12, sa moitié 6. Puis 12 divisé par AC = 6."],
         ["12, puis 2", false, "12 est l’aire du parallélogramme.", "Quelle part du parallélogramme est le triangle ?"],
         ["6, puis 1", false, "Pour la distance, on divise l’aire du <b>parallélogramme</b> par la base.", "Aire du parallélogramme = AC × hauteur."],
       ]) } },
     { cle: "seul-pied", beat: 5, scene: "table", tag: SE + "2023 normale", set: TAB("pied"), sujet: "reconnaître une distance à un plan",
-      text: ["La question 2 a) est faite. Question 2 b), 0,5 point.", "« En déduire que *d*(Ω, (*ABC*)) = 3. »", "D est dans le plan, et *DΩ* = 3."],
-      verifie: { label: "Quelle raison en fait la distance de Ω au plan ?", ...VF([
-        ["(DΩ) est perpendiculaire au plan (ABC)", true, "Oui : D est le pied de la perpendiculaire issue de Ω."],
+      text: ["La question 2 a) est faite. Question 2 b), 0,5 point.", "« En déduire que *d*(Ω, (*ABC*)) = 3. »", "D est dans le plan, et *DΩ* = 3."],
+      verifie: { label: "Quelle raison en fait la distance de Ω au plan ?", reveal: rv(), ...VF([
+        ["(DΩ) est perpendiculaire au plan (ABC)", true, "Oui : *DΩ⃗* est colinéaire à *AB⃗* ∧ *AC⃗*, donc normal au plan. D est le pied de la perpendiculaire."],
         ["D est le milieu du segment [AC]", false, "Un milieu n’a aucune raison d’être le point le plus proche de Ω.", "Quel point du plan est le plus proche de Ω ?"],
         ["D est le point de [AC] le plus proche de Ω", false, "Sur [AC], oui. Il faut le plus proche dans tout le plan.", "Quel point du plan est le plus proche de Ω ?"],
       ]) } },
     { cle: "seul-rayon", beat: 5, scene: "table", tag: SE + "2023 normale", set: TAB("rayon"), sujet: "lire le centre et le rayon d’une sphère",
-      text: ["Question 3 a), 0,5 point.", "« Déterminer le centre et le rayon de la sphère (*S*) »"],
+      text: ["Question 3 a), 0,5 point.", "« Déterminer le centre et le rayon de la sphère (*S*) »"],
       verifie: { label: "Que trouves-tu ?", reveal: rv(), ...VF([
         ["(3 ; 4 ; 4) et 3", true, "Oui : le centre est Ω, et *R*² = 9 + 16 + 16 − 32 = 9."],
         ["(−3 ; −4 ; −4) et 3", false, "*x*² − 6*x* est le début de (*x* − 3)².", "Pour quel *x* le carré (*x* − 3)² est-il nul ?"],
         ["(3 ; 4 ; 4) et 9", false, "9, c’est *R*². Il reste la racine.", "À droite de l’équation, est-ce *R* ou *R*² ?"],
       ]) } },
     { cle: "seul-contact", beat: 5, scene: "tranche", tag: SE + "2023 normale", set: T({ d: 3, tit: "La sphère (*S*), de rayon 3", sub: "*d*(Ω, (ABC)) = 3" }), sujet: "le point de contact d’un plan tangent",
-      text: ["Question 3 b), 0,5 point.", "« Montrer que le plan (*ABC*) est tangent à la sphère (*S*) en un point que l’on déterminera. »", "La distance est égale au rayon : il est tangent."],
+      text: ["Question 3 b), 0,5 point.", "« Montrer que le plan (*ABC*) est tangent à la sphère (*S*) en un point que l’on déterminera. »", "La distance est égale au rayon : il est tangent."],
       verifie: { label: "En quel point ?", reveal: [{ p: { plan: 1 }, d: 800 }, { p: { nH: "D", pH: 1, axe: 1, nA: "B", da: (Math.sqrt(norme2(vec(N23.D, N23.B))) * 5) / 3, pA: 1 }, d: 600 }], ...VF([
         ["En D", true, "Oui : D est le pied de la perpendiculaire issue de Ω, et *DΩ* = 3."],
         ["En B", false, `B est dans le plan, mais *ΩB* = ${long(vec(N23.O, N23.B))}, plus que 3.`, "Quel point du plan est à la distance 3 de Ω ?"],
@@ -342,9 +342,9 @@ return monterLecon(root, (ctx) => {
         ["√14", false, "Cette distance serait plus grande que *R* : aucun point commun.", "Dans le triangle rectangle, quel côté est l’hypoténuse ?"],
         ["3 − √5", false, "Pythagore relie les carrés des longueurs.", "Dans le triangle rectangle, quel côté est l’hypoténuse ?"],
       ]) } },
-    { cle: "seul-paralleles", beat: 5, scene: "tranche", tag: SE + "2023 normale", set: T({ d: 2, plan: 1, disq: 1, tit: `(ABC) : ${eqPlan(N23P)}`, sub: `Ω${co(N23.O)}` }), sujet: "deux plans parallèles, à une distance donnée",
+    { cle: "seul-paralleles", beat: 5, scene: "tranche", tag: SE + "2023 normale", set: T({ d: 2, plan: 1, disq: 1, q1: "(*Q*_{1})", tit: `Ω${co(N23.O)}`, sub: `(ABC) : ${eqPlan(N23P)}` }), sujet: "deux plans parallèles, à une distance donnée",
       text: ["« Déterminer une équation cartésienne pour chacun des deux plans (*Q*_{1}) et (*Q*_{2}) »", "Un plan parallèle à (ABC) a la même normale : <span class=\"nw\">2*x* + *y* + 2*z* + *k* = 0</span>.", "Il doit être à la distance 2 de Ω."],
-      verifie: { label: "Que vaut *k* ?", reveal: [{ p: { p2: 1 }, d: 1000 }], ...VF([
+      verifie: { label: "Que vaut *k* ?", reveal: [{ p: { q2: "(*Q*_{2})", p2: 1 }, d: 1000 }], ...VF([
         ["−12 ou −24", true, "Oui : |18 + *k*|/3 = 2, donc 18 + *k* = 6 ou −6. Un plan de chaque côté de Ω."],
         ["−16 ou −20", false, "Tu as oublié de diviser par ‖*n⃗*‖ = 3 : la distance serait 2/3.", "Écris la distance de Ω à ce plan, avec *k*."],
         ["−7 ou −11", false, "Tu as décalé −9 de 2. Ce n’est pas une distance.", "Écris la distance de Ω à ce plan, avec *k*."],

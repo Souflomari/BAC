@@ -108,25 +108,28 @@ export function scenesB(ctx, O, JEUX, TABLES, FIN) {
     p: { J: "premiere", cache: 0, cr: 0, rv: 0 },
     build(g) {
       this.ti = titre(g);
-      this.te = [0, 1].map((j) => lab(g, xc(j), Y0 - 24, "", "nw-g s-ink", "middle"));
+      const tg = this.tg = E("g", {}, g);
+      this.te = [0, 1].map((j) => lab(tg, xc(j), Y0 - 24, "", "nw-g s-ink", "middle"));
       this.R = [0, 1, 2].map((i) => {
-        const s = E("g", {}, g); E("rect", { x: X0, y: Y0 + RH * i, width: WL + 2 * WC, height: RH, class: "cell" }, s); lab(s, X0 + WL / 2, yr(i) + 11, ["*x*", "*y*", "*z*"][i], "nw-l s-c", "middle");
+        const s = E("g", {}, tg); E("rect", { x: X0, y: Y0 + RH * i, width: WL + 2 * WC, height: RH, class: "cell" }, s); lab(s, X0 + WL / 2, yr(i) + 11, ["*x*", "*y*", "*z*"][i], "nw-l s-c", "middle");
         return [0, 1].map((j) => lab(s, xc(j), yr(i) + 12, "", "nw-g s-ink", "middle"));
       });
-      this.x1 = L(g, "k-a", 6, 0, 0, 0, 0); this.x2 = L(g, "k-ink", 4, 0, 0, 0, 0, { "stroke-dasharray": "8 9" });
-      this.c = E("g", {}, g); this.cr = E("rect", { x: X0 + 3, width: WL + 2 * WC - 6, height: RH - 6, class: "cell pv-cache" }, this.c); this.ct = lab(this.c, X0 + (WL + 2 * WC) / 2, 0, "ligne cachée", "nw-l s-c", "middle");
+      this.c = E("g", {}, tg); this.cr = E("rect", { x: X0 + 3, width: WL + 2 * WC - 6, height: RH - 6, class: "cell pv-cache" }, this.c); this.ct = lab(this.c, X0 + (WL + 2 * WC) / 2, 0, "ligne cachée", "nw-l s-c", "middle");
+      this.x1 = L(tg, "k-a", 6, 0, 0, 0, 0); this.x2 = L(tg, "k-ink", 4, 0, 0, 0, 0, { "stroke-dasharray": "8 9" });
       this.r = [0, 1, 2].map((i) => lab(g, 735, yr(i) + 11, "", "nw-l s-ink", "middle"));
-      this.b = [0, 1, 2].map((i) => lab(g, 500, 528 + 50 * i, "", "nw-g s-ink", "middle"));
+      this.b = [0, 1, 2].map((i) => lab(g, 500, 538 + 48 * i, "", "nw-g s-ink", "middle"));
     },
     render() {
       const p = this.p, J = JEUX[p.J]; if (!J) return; this.ti.set(J.ti || "", J.su || "");
       const vis = (n) => ou((p.rv - (n || 0)) * 2 + 1);
+      this.tg.setAttribute("transform", `translate(${J.r ? 0 : 500 - X0 - WL / 2 - WC} 0)`);   // sans lignes de calcul, le tableau est au milieu
       this.te.forEach((t, j) => setFx(t, j ? J.nv || "*v⃗*" : J.nu || "*u⃗*"));
       this.R.forEach((r, i) => r.forEach((t, j) => setFx(t, String((j ? J.v : J.u)[i]).replace("-", "−"))));
       const c = Math.round(p.cache); show(this.c, c > 0 ? 1 : 0);
       if (c > 0) {
         this.cr.setAttribute("y", Y0 + RH * (c - 1) + 3); setT(this.ct, X0 + (WL + 2 * WC) / 2, yr(c - 1) + 11);
         const [h, b] = [0, 1, 2].filter((i) => i !== c - 1), G = xc(0) + 40, D2 = xc(1) - 40, des = [G, yr(h), D2, yr(b)], mon = [G, yr(b), D2, yr(h)], [p1, p2] = c === 2 ? [mon, des] : [des, mon];
+        show(this.ct, c === 2 ? 1 - ou(p.cr * 2) : 1);                                        // la croix passe sur la ligne cachée du milieu
         const tr = (l, q, s) => { setL(l, q[0], q[1], q[0] + (q[2] - q[0]) * s, q[1] + (q[3] - q[1]) * s); show(l, s > 0.01 ? 1 : 0); };
         tr(this.x1, p1, ou(p.cr)); tr(this.x2, p2, ou(p.cr - 1));
       } else { show(this.x1, 0); show(this.x2, 0); }

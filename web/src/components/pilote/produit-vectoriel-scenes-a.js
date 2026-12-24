@@ -149,7 +149,7 @@ export function scenesA(ctx, O) {
      tri tO tH tr   le triangle ΩHM et ses étiquettes      pH nH pA nA da   les points H et A du plan, et la distance HA
      p2       0 à 1 : le plan symétrique, de l'autre côté de Ω ; q1 q2 : les noms des deux plans
      ===================================================================================== */
-  const CX = 480, CY = 352, UU = 37;
+  const CX = 480, CY = 380, UU = 37;
   scene("tranche", {
     p: { d: 3, R: 3, plan: 0, disq: 0, axe: 0, tri: 0, tO: "", tH: "", tr: "", pH: 0, nH: "H", pA: 0, nA: "A", da: 4, p2: 0, q1: "", q2: "", tit: "", sub: "", bas: "" },
     build(g) {
