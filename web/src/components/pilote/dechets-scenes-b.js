@@ -14,10 +14,10 @@ const f1 = (v) => Number(v).toFixed(1);
 
 /** les feuilles : [texte, classe, nombre de lignes déjà écrites pour qu'elle paraisse] */
 export const PAGES = {
-  tri: { ti: "Un item de première partie", L: [["E1 : transport vers le recyclage", 0], ["E2 : collecte", 0], ["E3 : tri à la maison", 0], ["E4 : déchargement au centre", 0], ["E5 : tri au centre", 0], ["maison, collecte, centre, recyclage", 1, "a"]] },
-  casier: { ti: "Un item de première partie", L: [["Enfouir des déchets, pour quoi faire ?", 0], ["Isoler le déchet : on n’en tire rien.", 1, "a"]] },
+  tri: { ti: "Un item de première partie", t: 36, L: [["E1 : transport vers le recyclage", 0], ["E2 : collecte", 0], ["E3 : tri à la maison", 0], ["E4 : déchargement au centre", 0], ["E5 : tri au centre", 0], ["maison, collecte, centre, recyclage", 1, "a"]] },
+  casier: { ti: "Un item de première partie", t: 38, L: [["Enfouir, pour quoi faire ?", 0], ["a : valoriser le plastique", 0], ["b : faire du compost", 0], ["c : éviter la pollution", 0], ["d : valoriser le métal", 0], ["réponse : isoler le déchet", 1, "a"]] },
   dbo: { ti: "Le lixiviat, au départ de l’étude", L: [[`DBO₅ : ${fr(DBO0)} mg/L`, 0, "g"], ["Une rivière « excellente » : moins de 3 mg/L", 1, "a"], ["(grille d’un sujet de 2022)", 1]] },
-  definir: { ti: "Ta copie", L: [["Lixiviat :", 0, "g"], ["ce que c’est : un liquide", 1], ["d’où il vient : l’eau qui traverse", 1], ["ce qu’il contient : des polluants", 1]] },
+  definir: { ti: "Ta copie", t: 34, L: [["Lixiviat :", 0, "g"], ["ce que c’est : un liquide", 1], ["d’où il vient : l’eau qui traverse", 1], ["ce qu’il contient : des polluants", 1]] },
 };
 
 export function scenesB(ctx, O) {
@@ -64,8 +64,8 @@ export function scenesB(ctx, O) {
       pt(G, "M90 270 Q110 190 280 180 Q450 190 470 270 L440 372 L120 372Z", "s-bg k-ink", 3.5); epluchures(G, 130, 205, 300, 160, 34, 13); fx(G, 510, 236, "décharge", "de-l s-ink", "start", 25); ln(G, "k-ink", 2, 504, 230, 462, 246);
       this.te = E("g", {}, G); pt(this.te, "M84 270 Q104 180 280 168 Q456 180 476 270", "k-ink nofill", 15); for (let i = 0; i < 24; i++) { const u = i / 23, x = 100 + u * 360, y = 262 - 100 * Math.sqrt(Math.max(0, 1 - ((x - 280) / 190) ** 2)); pt(this.te, `M${f1(x)} ${f1(y + 4)} l-5 -16 M${f1(x)} ${f1(y + 4)} l5 -16`, "k-ink", 2); }
       this.pl = E("g", {}, G); for (let i = 0; i < 9; i++) ln(this.pl, "k-dim", 4, 110 + i * 42, 112 + (i % 2) * 14, 102 + i * 42, 140 + (i % 2) * 14); fx(this.pl, 510, 136, "pluie", "de-l s-ink", "start", 25);
-      this.ju = E("g", {}, G); pt(this.ju, "M124 376 L436 376 L424 400 L136 400Z", "s-a", 1); fx(this.ju, 456, 402, "jus", "de-l s-a", "start", 25);
-      this.ga = E("g", {}, G); [[210, 150], [280, 132], [350, 150]].forEach(([x, y]) => fl(this.ga, x, y + 14, x, y - 24, "a", 4, 14)); fx(this.ga, 376, 134, "gaz", "de-l s-a", "start", 25);
+      this.ju = E("g", {}, G); pt(this.ju, "M124 376 L436 376 L424 400 L136 400Z", "s-a", 1); this.juT = fx(this.ju, 456, 402, "jus", "de-l s-a", "start", 25);
+      this.ga = E("g", {}, G); [[210, 150], [280, 132], [350, 150]].forEach(([x, y]) => fl(this.ga, x, y + 14, x, y - 24, "a", 4, 14)); fx(this.ga, 510, 176, "gaz", "de-l s-a", "start", 25);
       this.pu = E("g", {}, G); re(this.pu, 786, 214, 88, 300, "s-bg k-ink", { "stroke-width": 4 }); this.eauP = re(this.pu, 789, 452, 82, 60, "s-dim", { opacity: 0.4 }); pt(this.pu, "M776 214 L884 214 M796 214 L796 156 L864 156 L864 214 M830 156 L830 260", "k-ink nofill", 4); fx(this.pu, 830, 138, "puits", "de-l s-ink", "middle", 25);
       const LX = [], lx = (f) => { const q = E("g", {}, G); f(q); LX.push(q); }; this.LX = LX;
       lx((q) => [180, 280, 380].forEach((x) => fl(q, x, 404, x, 448, "a")));
@@ -92,7 +92,7 @@ export function scenesB(ctx, O) {
       show(this.eau, p.eau); show(this.el, p.q || p.out ? 0 : 1); show(this.f1, 1 - p.vap); show(this.f2, p.vap); show(this.va, p.vap); show(this.qq, p.q * (1 - p.out)); show(this.ou, p.out);
       show(this.rs, p.rep); show(this.co, p.coeur);
       this.va4.forEach((v, i) => { const on = i < Math.round(p.pl); show(v.q, on ? 0 : 1); show(v.t, on ? 1 : 0); v.r.setAttribute("class", `s-bg ${i === Math.round(p.pl) ? "k-a" : "k-dim"}`); v.r.setAttribute("stroke-dasharray", on ? "0" : "7 6"); });
-      show(this.te, p.terre); show(this.pl, p.pluie); show(this.ju, p.jus); show(this.ga, p.gaz); show(this.pu, p.puits); show(this.cs, p.casier);
+      show(this.te, p.terre); show(this.pl, p.pluie); show(this.ju, p.jus); show(this.juT, 1 - p.casier); show(this.ga, p.gaz); show(this.pu, p.puits); show(this.cs, p.casier);
       show(this.solT, 1 - p.casier);
       const net = 1 - p.casier; this.LX.forEach((q, i) => show(q, clamp(p.lx - i, 0, 1) * net)); show(this.eauP, 0.4);
       this.AX.forEach((q, i) => show(q, clamp(p.lx - i, 0, 1))); show(this.mo2, 1 - 0.75 * clamp(p.lx - 3, 0, 1));
@@ -110,7 +110,7 @@ export function scenesB(ctx, O) {
     render() {
       const p = this.p, P = PAGES[p.page]; if (!P) return; this.T.set(P.ti, "");
       const pas = Math.min(96, 440 / P.L.length);
-      this.L.forEach((t, i) => { const r = P.L[i]; setFx(t, r ? r[0] : "", r && r[2] === "g" ? 38 : 30); t.setAttribute("y", f1(196 + i * pas)); t.setAttribute("class", `de-l ${r && r[2] === "a" ? "s-a" : "s-ink"}`); show(t, r ? (r[1] ? p.n : 1) : 0); });
+      this.L.forEach((t, i) => { const r = P.L[i]; setFx(t, r ? r[0] : "", r && r[2] === "g" ? 40 : P.t || 30); t.setAttribute("y", f1(196 + i * pas)); t.setAttribute("class", `de-l ${r && r[2] === "a" ? "s-a" : "s-ink"}`); show(t, r ? (r[1] ? p.n : 1) : 0); });
     },
   });
 

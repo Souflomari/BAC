@@ -66,7 +66,7 @@ export function scenesA(ctx, O) {
       for (let i = 0; i < 12; i++) { const x = 190 + i * 44 + R() * 16, y = 462 + R() * 88; E("path", { d: "M-20 0 Q0 -14 20 0 Q0 14 -20 0Z M-20 0 L24 0", class: "k-ink s-bg", "stroke-width": 2.5, transform: `translate(${f1(x)} ${f1(y)}) rotate(${f1(R() * 160)})` }, Fe); }
       fx(Fe, 445, 594, "feuilles mortes", "de-l s-ink", "middle", 25);
       const Mi = (this.Mi = E("g", {}, M));
-      for (let i = 0; i < 34; i++) E("ellipse", { cx: f1(190 + R() * 520), cy: f1(448 + R() * 112), rx: 6, ry: 3.2, class: "s-a", transform: `rotate(${f1(R() * 30)} 445 500)` }, Mi);
+      for (let i = 0; i < 34; i++) { const x = f1(190 + R() * 520), y = f1(448 + R() * 112); E("ellipse", { cx: x, cy: y, rx: 6, ry: 3.2, class: "s-a", transform: `rotate(${f1(R() * 90)} ${x} ${y})` }, Mi); }
       fx(Mi, 948, 500, "microbes,", "de-l s-a", "end", 25); fx(Mi, 948, 532, "très grossis", "de-l s-a", "end", 25); ln(Mi, "k-a", 2.5, 800, 505, 722, 505);
       this.Fl = E("g", {}, M); flacon(this.Fl, 850, 200, 0.92); flamme(this.Fl, 850, 196, 1.05); fx(this.Fl, 850, 350, "flamme bleue", "de-l s-ink", "middle", 25);
       /* les deux bacs */

@@ -52,8 +52,8 @@ export const SACS = [{ nom: "A", ce: "épluchures, restes", eau: 60 }, { nom: "B
 
 /* ---------- les produits, selon le dioxygène ---------- */
 export const produits = (o2) => (o2
-  ? { milieu: "aérobie", gaz: "du CO₂ et de la vapeur d’eau", reste: "un reste émietté, comme un terreau", technique: "compostage", brule: false }
-  : { milieu: "anaérobie", gaz: "un gaz qui brûle", reste: "un reste liquide et pâteux", technique: "méthanisation", brule: true });
+  ? { milieu: "aérobie", gaz: "du CO₂ et de la vapeur d’eau", reste: "une sorte de terreau", technique: "compostage", brule: false }
+  : { milieu: "anaérobie", gaz: "un gaz qui brûle", reste: "un reste pâteux", technique: "méthanisation", brule: true });
 
 /* ---------- les chaînes, dans l'ordre ---------- */
 export const CHAINES = {
@@ -72,7 +72,7 @@ const lig = (id, x = {}) => ({ l: compo(id).nom, c: compo(id).v.map(pc), ...x })
 export const TABLES = {
   plastique: { ti: "Ordures ménagères au Maroc", su: "Part du plastique, document 1 (2018)", cols: ["", ...ANNEES], rows: [lig("pl")] },
   metaux: { ti: "Ordures ménagères au Maroc", su: "Parts en %, document 1 (2018)", cols: ["", ...ANNEES], rows: [lig("pl"), lig("me")] },
-  entier: { ti: "Ordures ménagères au Maroc", su: "Document 1 : part de chaque composante, et durée de décomposition dans la nature", cols: ["", ...ANNEES, "Durée"], rows: COMPOSANTES.map((c) => ({ l: c.nom, c: [...c.v.map(pc), c.duree] })) },
+  entier: { ti: "Ordures ménagères au Maroc", su: "Document 1 : parts en %, et durée dans la nature", cols: ["", ...ANNEES, "Durée"], rows: COMPOSANTES.map((c) => ({ l: c.nom, c: [...c.v.map(pc), c.duree] })) },
   lourds: { ti: "Métaux dans deux lixiviats (ppm)", su: "Document 2 : étude de 1999", cols: ["", "Marrakech", "Rabat"], rows: METAUX.map((m) => ({ l: `${m.nom} (${m.s})`, c: [fr(m.marrakech), fr(m.rabat)] })) },
 };
 
@@ -142,7 +142,7 @@ export function outilsDe(ctx) {
     if (t.__s !== s) fill(t, s);
   }
   function titre(g, t, s, x = 500, anchor = "middle") {
-    const T = fx(g, x, 64, t || "", "t-titre s-ink", anchor), S = fx(g, x, 92, s || "", "t-sous", anchor);
+    const T = fx(g, x, 62, t || "", "t-titre s-ink", anchor), S = fx(g, x, 100, s || "", "t-sous", anchor);
     return { T, S, set(a, b) { setFx(T, a || ""); setFx(S, b || ""); } };
   }
   return { fx, setFx, titre, ty };

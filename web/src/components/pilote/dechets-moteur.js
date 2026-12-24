@@ -55,16 +55,16 @@ const PH = {
     L: ["La matière organique est plus abondante au Maroc", `(${pc(MA.mo)})`, `qu’en France (${pc(FRA.mo)}) et aux USA (${pc(USA.mo)})`],
     ko: { [`La matière organique fait ${pc(MA.mo)} au Maroc`]: "Une valeur seule ne compare rien.", [`que l’humidité (${pc(MA.hu)})`]: "Tu compares deux grandeurs. Garde la même, et change de pays." },
     fin: () => `<p>Pour l’humidité, c’est la même phrase : elle est plus élevée au Maroc (${pc(MA.hu)}) qu’en France (${pc(FRA.hu)}) et aux USA (${pc(USA.hu)}).</p><p>Ici, ${pc(MA.mo)} de matière organique. Le tableau d’avant disait ${pc(part("mo", 2013))} : c’est un autre document. Cite toujours celui de la question.</p>` },
-  produits: { q: "Quelle étiquette", lien: null, but: ["bac ouvert : le gaz", "bac ouvert : le reste", "bac fermé : le gaz", "bac fermé : le reste"], sc: "bacs",
+  produits: { q: "Quelle étiquette", lien: null, but: ["le gaz du bac ouvert", "le reste du bac ouvert", "le gaz du bac fermé", "le reste du bac fermé"], sc: "bacs",
     L: [AV.gaz, AV.reste, SA.gaz, SA.reste],
     faux: (t, n) => (t === SA.gaz ? "Ce bac-là a de l’air. Dans lequel manque-t-il du dioxygène ?" : t === AV.gaz ? "Il s’en forme aussi, mais mêlé au gaz qui brûle. Quel bac n’a que lui ?" : n % 2 === 0 ? "C’est un reste, pas un gaz." : "Lequel des deux bacs est retourné, et reçoit de l’air ?"),
-    fin: () => "<p>Le terreau s’appelle le [[compost]]. Le gaz qui brûle, mêlé à du CO₂, s’appelle le [[biogaz]].</p>" },
+    fin: () => "<p>Cette sorte de terreau s’appelle le [[compost]]. Le gaz qui brûle, mêlé à du CO₂, s’appelle le [[biogaz]].</p>" },
   interet: { q: "Que rapporte", lien: null, but: VALEURS.map(([a]) => a), sc: "schema",
     L: VALEURS.map(([, b]) => b),
     ko: { "moins de déchets dans la nature": "C’est un intérêt <i>écologique</i>. La question dit <i>économique</i> : qui y gagne de l’argent ou une ressource ?" },
     faux: (t, n) => ["Le compost ressemble à un terreau. À qui sert-il ?", "Quel gaz du biogaz brûle ?", "Que donne un feu ?", "Que fait-on d’une vieille canette ?"][n],
     fin: () => corrige("Compostage : l’obtention d’un complexe semblable à l’humus utilisable en agriculture.", "Production du biogaz : obtention d’une quantité importante du méthane utilisé dans la production d’énergie.", "Incinération : production d’énergie.", "Recyclage : utilisation des déchets (le papier, le plastique et le verre) comme matière première pour fabriquer d’autres matériaux.") },
-  lixiviat: { q: "Quel maillon", lien: " → ", but: ["maillon 1", "maillon 2", "maillon 3", "maillon 4", "maillon 5"], sc: "schema", param: "lx",
+  lixiviat: { q: "Que vient", lien: " → ", but: ["en premier", "en deuxième", "en troisième", "en quatrième", "en dernier"], sc: "schema", param: "lx",
     L: CHAINES.puits,
     ko: { "le sol nettoie tout le lixiviat": "Un sol en retient une part, pas tout. S’il nettoyait tout, un puits voisin d’une décharge ne serait jamais pollué." },
     faux: (t, n) => (n === 0 ? "Pars du jus, sous la décharge. Que fait-il en premier ?" : `Qu’arrive-t-il juste après « ${CHAINES.puits[n - 1]} » ?`),
@@ -73,7 +73,7 @@ const PH = {
     L: ["La DBO₅ baisse plus vite dans le lixiviat aéré", "que dans le témoin :", `au 20ᵉ jour, environ ${fr(DBO20.aere)} contre ${fr(DBO20.temoin)} mg/L`],
     ko: { "La DBO₅ baisse beaucoup dans le lixiviat aéré": "Où est le témoin ? Comparer, c’est les deux dans la même phrase.", "et reste stable dans le témoin": "Regarde les tirets : ils descendent aussi, plus lentement." },
     fin: (sc) => { sc.p.k = "dco"; sc.p.mk = 0; sc.p.su = "Et la DCO : document 4, figure b"; sc.render(); return corrige("DBO5 : diminution rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins … 0.5 pt", "DCO : diminution rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins où le DCO diminue légèrement après le 10ème jour … 0.5 pt"); } },
-  "bac-chaine": { q: "Quel maillon", lien: " → ", but: ["maillon 1", "maillon 2", "maillon 3", "maillon 4", "maillon 5"], sc: "schema", param: "lx",
+  "bac-chaine": { q: "Que vient", lien: " → ", but: ["en premier", "en deuxième", "en troisième", "en quatrième", "en dernier"], sc: "schema", param: "lx",
     L: CHAINES.aeration,
     ko: { "la matière organique donne du méthane": "Avec ou sans dioxygène, ici ?" },
     faux: (t, n) => (n === 0 ? "Pars de ce qui diffère entre les deux bacs du dessin." : `Qu’arrive-t-il juste après « ${CHAINES.aeration[n - 1]} » ?`),
@@ -195,7 +195,7 @@ const STEPS = [
     ["De la chaleur, des cendres et des fumées", true, "Oui : le volume baisse beaucoup, d’environ 90\u00a0%. Mais il reste des cendres, et des fumées à filtrer."],
     ["De la chaleur, et plus aucun déchet", false, "La matière ne se change pas en chaleur dans un feu. Elle part en gaz et en cendres.", "Que reste-t-il dans une cheminée ?"],
     ["De la chaleur, de l’eau et du méthane", false, "Le méthane vient de microbes sans dioxygène. Un four brûle avec de l’air, et sans microbes.", "Qui fabrique le méthane ?"]]) } },
-{ cle: "pluie", beat: 3, scene: "schema", set: { ...K0, jeu: "decharge", terre: 1, ti: "Une décharge recouverte, vue en coupe", su: "Un schéma, sans échelle" },
+{ cle: "pluie", beat: 3, scene: "schema", set: { ...K0, jeu: "decharge", terre: 1, ti: "Une décharge recouverte, vue en coupe", su: "" },
   text: ["Ce qui reste part à la décharge.", "On la recouvre de terre, et l’herbe pousse.", { t: "Dix ans après, que sort-il encore de ces ordures ?", fort: true }],
   pari: { reveal: [{ p: { pluie: 1 }, d: 900 }, { p: { jus: 1 }, d: 1100 }, { p: { gaz: 1 }, d: 900 }], apres: { html: "Ce jus s’appelle le [[lixiviat]] : de l’eau chargée de matière organique, de microbes et de métaux." }, ...BET([
     ["Rien : la terre les a enfermées", "La terre laisse passer la pluie. Et dessous, les microbes travaillent sans air."],
@@ -255,7 +255,7 @@ const STEPS = [
     ["Il y a beaucoup de dioxygène dissous", false, "C’est une demande, pas une réserve.", "Dans la définition, le dioxygène est-il fourni ou consommé ?"],
     ["Il y a beaucoup de microbes morts", false, "La DBO₅ ne compte pas les microbes. Elle mesure ce qu’ils demandent.", "Quelle grandeur mesure-t-on : des microbes, ou du dioxygène ?"]]) } },
 { cle: "bac-comparer", beat: 4, scene: "courbe", set: { k: "dbo", mk: 1, ti: "Lixiviat aéré et lixiviat témoin", su: "Document 4, figure a, redessinée" }, html: () => question(Q18[4]), ...construire("bac-comparer"),
-  text: ["Commence par la DBO₅, et choisis une date.", { t: "Construis la phrase qui compare.", fort: true }] },
+  text: ["Commence par la DBO₅, au 20ᵉ jour.", { t: "Construis la phrase qui compare.", fort: true }] },
 { cle: "bac-chaine", beat: 4, scene: "schema", set: { ...K0, jeu: "aeration", ti: "Deux bacs de lixiviat", su: "Document 3, redessiné et simplifié" }, html: () => question(Q18[5]) + volet("La remarque du document 3", cite("Remarque : la force du courant d’air généré par les aérateurs du dispositif d’aération contribue à la dégradation des matières oxydables")), ...construire("bac-chaine"),
   text: ["Cherche ce qui diffère entre les deux bacs.", { t: "Construis la chaîne jusqu’à la DBO₅.", fort: true }] },
 { cle: "seul-comparer", beat: 4, scene: "table", tag: "Sciences Physiques, 2022 rattrapage", set: { ...T0, T: "lourds" }, sujet: "comparer deux lixiviats", html: () => question(Q22),
@@ -339,8 +339,9 @@ const CTL = {
       const montrer = (anime) => { if (!P.sc) return; st.base[prm] = Z.n; st.pre[prm] = Z.n; if (anime) { ctx.stop(); ctx.tween(sc, { [prm]: Z.n }, 600); } };
       const sync = (msg) => { const n = Z.n, fini = n >= P.L.length;
         root.querySelectorAll("[data-bloc]").forEach((b) => { const t = b.dataset.bloc, i = P.L.findIndex((x) => ty(x) === t || x === t), pose = i >= 0 && i < n; b.disabled = fini || pose || Z.ko.has(t); b.classList.toggle("de-place", pose); });
+        root.querySelector(".de-chips").hidden = fini; // tout est posé : la phrase et le corrigé prennent la place
         const ph = $("#deph"); if (ph) ph.innerHTML = ty(n ? P.L.slice(0, n).join(P.lien) + (fini ? "." : ` ${P.lien.trim() || ""} …`) : "…");
-        $("#demsg").innerHTML = ty((msg ? msg + "<br>" : "") + (fini ? "<b>C’est complet.</b>" : `<b>${P.q}${P.q === "Que rapporte" ? ` ${P.but[n]} ?` : ` pour ${P.but[n]} ?`}</b>`));
+        $("#demsg").innerHTML = ty((msg ? msg + "<br>" : "") + (fini ? "<b>C’est complet.</b>" : `<b>${P.q}${/^Que (rapporte|vient)/.test(P.q) ? ` ${P.but[n]} ?` : ` pour ${P.but[n]} ?`}</b>`));
         $("#defin").innerHTML = fini ? motsHTML(ty(P.fin(sc))) : ""; };
       root.querySelectorAll("[data-bloc]").forEach((b) => b.addEventListener("click", () => {
         const n = Z.n; if (n >= P.L.length) return; const t = b.dataset.bloc, i = P.L.findIndex((x) => ty(x) === t || x === t);
