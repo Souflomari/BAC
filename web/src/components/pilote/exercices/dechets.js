@@ -111,13 +111,13 @@ const ex3 = {
   gen(h) {
     const [o2, s] = h.pick(CAS), P = produits(o2);
     return {
-      enonce: `${s} Pense à l’endroit où sont les microbes, au cœur de cette matière.`,
+      enonce: s,
       questions: [
         qcm(h, "Quel gaz les microbes rejettent-ils surtout ?", [
           ["Du CO₂, presque pas de méthane", o2, ...(o2 ? [] : ["Il faudrait que l’air entre. Relis la situation.", X.o2])],
           ["Du méthane, avec du CO₂", !o2, ...(o2 ? ["Le méthane se forme quand le dioxygène manque. Ici, l’air entre.", X.o2] : [])],
           ["Aucun gaz, faute de microbes", 0, o2 ? "La matière organique et l’air suffisent à nourrir beaucoup de microbes." : "Certains microbes vivent sans dioxygène. Pense à la boue du marais.", X.vie],
-        ], "Cherche d’abord si l’air entre jusqu’aux microbes."),
+        ], "Pense à l’endroit où sont les microbes, au cœur de cette matière. L’air y entre-t-il ?"),
         qcm(h, "Quelle technique utilise ce même travail des microbes ?", [
           ["Le compostage", o2, ...(o2 ? [] : ["Le compostage a besoin d’air. Ici, il n’entre pas.", X.o2])],
           ["La méthanisation", !o2, ...(o2 ? ["La méthanisation se fait dans une cuve fermée. Ici, l’air entre.", X.o2] : [])],
@@ -167,7 +167,7 @@ const ex5 = {
     // la conséquence citée ne doit pas donner le maillon caché : toutes les questions sont à l’écran ensemble
     const [ct, cl] = h.pick(CONS.filter(([t, c]) => (i === 3 ? c !== "santé" : !/métaux|microbes/.test(t))));
     const D = ["santé", "économie", "environnement"], fb = { santé: "La santé, c’est le corps des habitants. Ici, qui est touché ?", économie: "L’économie, c’est l’argent et le travail. Ici, qui est touché ?", environnement: "L’environnement, c’est l’eau, le sol, les êtres vivants. Ici, qui est touché ?" };
-    const trou = P.map((x, j) => (j === i ? "<b>?</b>" : x)).join(" → ");
+    const trou = `${P[i - 1]} → <b>?</b> → ${P[i + 1]}`;
     const faux = { 2: [["l’eau du puits devient bien plus abondante", "Le lixiviat apporte des polluants. Le maillon d’après parle de maladie."], ["l’eau du puits redevient potable", "Lis le maillon d’après : des habitants tombent malades."]], 3: [["les habitants décident de construire ensemble un nouveau puits", "Un nouveau puits n’explique pas qu’il faille traiter cette eau."], ["la nappe reçoit moins d’eau de pluie qu’avant la décharge", "La pluie n’a pas changé. Pars des microbes et des métaux de l’eau."]] }[i];
     return {
       enonce: `${s} La pluie traverse les déchets. Un puits se trouve tout près.`,
@@ -176,8 +176,9 @@ const ex5 = {
           ["Oui, car le lixiviat descend jusqu’à la nappe", men, ...(men ? [] : ["Le fond arrête le lixiviat, et on le recueille.", X.maillon])],
           ["Non, car le lixiviat est arrêté puis recueilli", !men, ...(men ? ["Rien ne l’arrête ici. Relis ce qu’il y a sous les déchets.", X.maillon] : [])],
           ["Non, car le sol nettoie tout ce qui le traverse", 0, "Un sol retient une part des polluants, pas tout.", X.sol],
+          ["Oui, car le lixiviat s’évapore puis retombe en pluie", 0, "Ce qui s’évapore, c’est de l’eau. Les polluants restent dans le liquide, en bas.", X.maillon],
         ], "Suis la pluie : où va-t-elle après les déchets ?"),
-        qcm(h, `Voici une chaîne, pour une décharge sans protection : ${trou}. Quel maillon manque ?`, [[Maj(P[i]), 1], ...faux.map(([t, f]) => [Maj(t), 0, f, X.maillon])], "Le maillon manquant est l’effet de celui d’avant, et la cause de celui d’après."),
+        qcm(h, `Voici un morceau de chaîne, pour une autre décharge, sans protection : ${trou}. Quel maillon manque ?`, [[Maj(P[i]), 1], ...faux.map(([t, f]) => [Maj(t), 0, f, X.maillon])], "Le maillon manquant est l’effet de celui d’avant, et la cause de celui d’après."),
         qcm(h, `« ${ct}. » De quel domaine est cette conséquence ?`, D.map((x) => [Maj(x), x === cl, ...(x === cl ? [] : [fb[x], X.dom])]), "Demande-toi qui est touché : la nature, le corps des gens, ou leur argent."),
       ],
       correction: [{ t: men ? "Rien n’arrête le lixiviat. Il s’infiltre, et peut atteindre la nappe." : "Le fond étanche arrête le lixiviat, et on le traite. Le puits est protégé tant que le fond tient." }, { t: `La chaîne complète : ${P.join(" → ")}.` }, { t: `Cette conséquence touche ${{ santé: "la santé", économie: "l’économie", environnement: "l’environnement" }[cl]}.` }],
@@ -212,7 +213,7 @@ const ex6 = {
           ["Beaucoup de gaz comme le CO₂", 0, "La DBO₅ ne mesure pas un gaz présent : elle mesure une demande en dioxygène.", X.dbo],
         ], "Le D de DBO₅ veut dire « demande ». Qui demande, et pour quoi faire ?"),
       ],
-      correction: [{ t: `Au jour ${t}, dans le bac 1 : environ ${fr(a)}${NB}mg/L.` }, { t: "Comparer : la DBO₅ baisse plus vite dans le lixiviat aéré que dans le témoin." }, { t: `Expliquer : ${CHAINES.aeration.join(" → ")}.` }, { t: "Au départ, la DBO₅ est élevée : ce lixiviat contient beaucoup de matière organique, que les microbes vont oxyder." }],
+      correction: [{ t: `Au jour ${t}, dans le bac 1 : environ ${fr(a)}${NB}mg/L.` }, { t: "Comparer : la DBO₅ baisse plus vite dans le bac 1, aéré, que dans le bac 2, le témoin." }, { t: `Expliquer : ${CHAINES.aeration.join(" → ")}.` }, { t: "Au départ, la DBO₅ est élevée : ce lixiviat contient beaucoup de matière organique, que les microbes vont oxyder." }],
     };
   },
 };

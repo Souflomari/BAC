@@ -81,7 +81,7 @@ export function scenesA(ctx, O) {
       this.air = E("g", {}, B);
       [330, 390, 450].forEach((y) => fl(this.air, 50, y, 136, y, "a")); fx(this.air, 66, 304, "O₂", "de-l s-a", "middle", 25);
       this.o2d = E("g", {}, B); [[640, 330], [720, 390], [810, 340], [668, 456], [790, 462]].forEach(([x, y]) => { E("circle", { cx: x, cy: y, r: 24, class: "s-bg k-a", "stroke-width": 3 }, this.o2d); fx(this.o2d, x, y + 8, "O₂", "de-l s-ink", "middle", 21); });
-      this.te = E("g", {}, B); CX.forEach((cx, i) => { flacon(this.te, cx - 60, 124 + (i ? 26 : 26), 0.62); if (i) flamme(this.te, cx - 60, 148, 0.72); fx(this.te, cx - 24, 200, i ? "le gaz brûle" : "rien ne brûle", "de-l s-ink", "start", 25); });
+      this.te = E("g", {}, B); CX.forEach((cx, i) => { flacon(this.te, cx - 60, 158, 0.62); if (i) flamme(this.te, cx - 60, 156, 0.5); fx(this.te, cx - 24, 200, i ? "le gaz brûle" : "rien ne brûle", "de-l s-ink", "start", 25); });
       this.no = E("g", {}, B); CX.forEach((cx, i) => fx(this.no, cx, 566, i ? "bac fermé" : "bac ouvert, retourné", "de-l s-ink", "middle", 25));
       this.mi = E("g", {}, B); CX.forEach((cx, i) => fx(this.mi, cx, 622, PR[i].milieu, "de-l s-ink", "middle", 25));
       this.te2 = E("g", {}, B); CX.forEach((cx, i) => fx(this.te2, cx, 622, PR[i].technique, "de-l s-a", "middle", 25));
@@ -148,7 +148,8 @@ export function scenesA(ctx, O) {
         const L = i === 0 ? { l: T.cols[0], c: T.cols.slice(1) } : T.rows[i - 1]; show(R.gg, L ? 1 : 0); if (!L) return;
         const y = i === 0 ? TY : TY + HH + (i - 1) * RH, h = i === 0 ? HH : RH;
         R.r.setAttribute("y", y); R.r.setAttribute("height", h);
-        const on = i > 0 && (Math.round(p.h) === i - 1 || Math.round(p.h2) === i - 1), col = Math.round(p.hc);
+        // le numéro de ligne porte celui du tableau (+10 pour le tableau entier) : la surbrillance d'une étape ne passe pas dans la suivante
+        const lg = (v) => Math.abs(v - Math.round(v)) < 0.02 && Math.round(v) - (p.T === "entier" ? 10 : 0) === i - 1, on = i > 0 && (lg(p.h) || lg(p.h2)), col = Math.round(p.hc);
         R.hl.setAttribute("y", y); R.hl.setAttribute("height", h); R.hl.setAttribute("x", col > 0 ? x0(col) : 40); R.hl.setAttribute("width", col > 0 ? w(col) : W); show(R.hl, on ? 1 : 0);
         R.cs.forEach(([a, b], j) => {
           const t = j < nc ? String(j === 0 ? L.l : L.c[j - 1]) : "", D = coupe(t, j === 0 ? (nc === 3 ? 20 : 11) : der && j === nc - 1 ? 9 : 14), cx = j === 0 ? 56 : x0(j) + w(j) / 2, cy = y + h / 2 + 9;

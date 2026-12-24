@@ -47,17 +47,17 @@ const motsHTML = (h) => h.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]((?:\u202F|\u
 
 /* ---------- construire : des blocs à choisir, dans l'ordre ---------- */
 const PH = {
-  decrire: { q: "Que choisis-tu", lien: " ", but: ["le sens", "le départ : une valeur et sa date", "l’arrivée : une valeur et sa date"],
+  decrire: { qs: ["Ça monte, ou ça baisse ?", "D’où part-on : quelle valeur, en quelle année ?", "Où arrive-t-on : quelle valeur, en quelle année ?"], lien: " ",
     L: ["La part du plastique augmente", `de ${pc(part("pl", 1960))} en 1960`, `à ${pc(part("pl", 2013))} en 2013`],
-    ko: { "Le plastique est très présent": "C’est une impression. Dis d’abord dans quel sens ça va.", [`à ${pc(part("pl", 2013))}`]: "Une valeur sans date ne dit pas quand.", "de 1960 à 2013": "Le sens et les dates y sont. Il manque les nombres que tu as lus." },
+    ko: { "Le plastique est très présent": "C’est une impression. Dis d’abord dans quel sens ça va.", [`à ${pc(part("pl", 2013))}`]: "Une valeur sans date ne dit pas quand.", "de 1960 à 2013": "Les dates y sont. Il manque les nombres que tu as lus." },
     fin: () => corrige("Le plastique : augmentation importante de son pourcentage de 0,3% en 1960 à 10% en 2013") + "<p>Le sens, deux valeurs, deux dates : 0,25 point.</p>" },
-  comparer: { q: "Que choisis-tu", lien: " ", but: ["la grandeur, et le pays où elle est la plus forte", "la valeur de ce pays", "les deux autres pays"],
+  comparer: { qs: ["Dans quel pays y en a-t-il le plus ?", "Quelle est la valeur de ce pays ?", "Et dans les deux autres pays ?"], lien: " ",
     L: ["La matière organique est plus abondante au Maroc", `(${pc(MA.mo)})`, `qu’en France (${pc(FRA.mo)}) et aux USA (${pc(USA.mo)})`],
     ko: { [`La matière organique fait ${pc(MA.mo)} au Maroc`]: "Une valeur seule ne compare rien.", [`que l’humidité (${pc(MA.hu)})`]: "Tu compares deux grandeurs. Garde la même, et change de pays." },
     fin: () => `<p>Pour l’humidité, c’est la même phrase : elle est plus élevée au Maroc (${pc(MA.hu)}) qu’en France (${pc(FRA.hu)}) et aux USA (${pc(USA.hu)}).</p><p>Ici, ${pc(MA.mo)} de matière organique. Le tableau d’avant disait ${pc(part("mo", 2013))} : c’est un autre document. Cite toujours celui de la question.</p>` },
   produits: { q: "Quelle étiquette", lien: null, but: ["le gaz du bac ouvert", "le reste du bac ouvert", "le gaz du bac fermé", "le reste du bac fermé"], sc: "bacs",
     L: [AV.gaz, AV.reste, SA.gaz, SA.reste],
-    faux: (t, n) => (t === SA.gaz ? "Ce bac-là a de l’air. Dans lequel manque-t-il du dioxygène ?" : t === AV.gaz ? "Il s’en forme aussi, mais mêlé au gaz qui brûle. Quel bac n’a que lui ?" : n % 2 === 0 ? "C’est un reste, pas un gaz." : "Lequel des deux bacs est retourné, et reçoit de l’air ?"),
+    faux: (t, n) => ([AV.gaz, SA.gaz].includes(t) !== (n % 2 === 0) ? (n % 2 ? "C’est un gaz. On cherche ce qui reste dans le bac." : "C’est un reste. On cherche le gaz.") : t === SA.gaz ? "Ce bac-là a de l’air. Dans lequel manque-t-il du dioxygène ?" : t === AV.gaz ? "Il s’en forme aussi, mais mêlé au gaz qui brûle. Quel bac n’a que lui ?" : "Lequel des deux bacs est retourné, et reçoit de l’air ?"),
     fin: () => "<p>Cette sorte de terreau s’appelle le [[compost]]. Le gaz qui brûle, mêlé à du CO₂, s’appelle le [[biogaz]].</p>" },
   interet: { q: "Que rapporte", lien: null, but: VALEURS.map(([a]) => a), sc: "schema",
     L: VALEURS.map(([, b]) => b),
@@ -69,7 +69,7 @@ const PH = {
     ko: { "le sol nettoie tout le lixiviat": "Un sol en retient une part, pas tout. S’il nettoyait tout, un puits voisin d’une décharge ne serait jamais pollué." },
     faux: (t, n) => (n === 0 ? "Pars du jus, sous la décharge. Que fait-il en premier ?" : `Qu’arrive-t-il juste après « ${CHAINES.puits[n - 1]} » ?`),
     fin: () => `<p>Environnement, santé, économie : le programme demande les trois.</p><p>En 2016, « L’infiltration du lixiviat dans le sol provoque : » attendait « la pollution des nappes phréatiques ».</p>` },
-  "bac-comparer": { q: "Que choisis-tu", lien: " ", but: ["ce qui se passe dans le lixiviat aéré", "l’autre lixiviat", "deux valeurs à la même date"],
+  "bac-comparer": { qs: ["Que fait la DBO₅ dans le lixiviat aéré, face à l’autre ?", "Et dans l’autre lixiviat ?", "Quels nombres le montrent, à la même date ?"], lien: " ",
     L: ["La DBO₅ baisse plus vite dans le lixiviat aéré", "que dans le témoin :", `au 20ᵉ jour, environ ${fr(DBO20.aere)} contre ${fr(DBO20.temoin)} mg/L`],
     ko: { "La DBO₅ baisse beaucoup dans le lixiviat aéré": "Où est le témoin ? Comparer, c’est les deux dans la même phrase.", "et reste stable dans le témoin": "Regarde les tirets : ils descendent aussi, moins vite au début." },
     fin: (sc) => { sc.p.k = "dco"; sc.p.mk = 0; sc.p.su = "Et la DCO : document 4, figure b"; sc.render(); return corrige("DBO5 : diminution rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins … 0.5 pt", "DCO : diminution rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins où le DCO diminue légèrement après le 10ème jour … 0.5 pt"); } },
@@ -124,13 +124,13 @@ const STEPS = [
   text: ["Au bac, on te demande de décrire une évolution.", { t: "Construis la phrase pour le plastique, avec trois blocs.", fort: true }] },
 { cle: "metaux", beat: 1, scene: "table", set: { ...T0, T: "metaux", h: 1 }, sujet: "décrire quand le sens change",
   text: ["Les métaux ne suivent pas la même allure.", "Lis la ligne en entier avant d’écrire.", { t: "Quelle phrase la décrit le mieux ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { hc: 3 }, d: 1 }], apres: { html: `Le corrigé de 2018 ne cite que les deux bouts : « de 0.4% en 1960 à 2% en 2013 ». Ta phrase le dit presque aussi : ajoute la valeur de départ, ${pc(part("me", 1960))}, et tu as tout.` }, ...VF([
-    [`Ils montent à ${pc(part("me", 2004))} en 2004, puis baissent à ${pc(part("me", 2013))} en 2013`, true, "Oui : quand le sens change, on cite la valeur où il change."],
-    [`Ils montent sans arrêt, de ${pc(part("me", 1960))} en 1960 à ${pc(part("me", 2013))} en 2013`, false, "Les deux bouts sont justes. Mais entre 2004 et 2013, la valeur descend.", "Compare 2004 et 2013."],
-    [`Ils baissent de moitié, de ${pc(part("me", 2004))} en 2004 à ${pc(part("me", 2013))} en 2013`, false, "C’est vrai pour la fin. Il manque la montée depuis 1960.", "Que se passe-t-il avant 2004 ?"]]) } },
+  pari: { label: "Réponds", reveal: [{ p: { hc: 3 }, d: 1 }], apres: { html: `Le corrigé de 2018 ne cite que les deux bouts : « de 0.4% en 1960 à 2% en 2013 ». La bonne phrase dit plus : elle cite aussi la valeur où le sens change.` }, ...VF([
+    [`Ils montent de ${pc(part("me", 1960))} en 1960 à ${pc(part("me", 2004))} en 2004, puis baissent à ${pc(part("me", 2013))} en 2013`, true, "Oui : quand le sens change, on cite la valeur où il change."],
+    [`Ils montent sans arrêt, avec ${pc(part("me", 1960))} en 1960 au départ, et ${pc(part("me", 2013))} en 2013 à l’arrivée`, false, "Les deux bouts sont justes. Mais entre 2004 et 2013, la valeur descend.", "Compare 2004 et 2013."],
+    [`Ils baissent de moitié, avec ${pc(part("me", 2004))} en 2004 au départ, et ${pc(part("me", 2013))} en 2013 à l’arrivée`, false, "C’est vrai pour la fin. Il manque la montée depuis 1960.", "Que se passe-t-il avant 2004 ?"]]) } },
 { cle: "risque", beat: 1, scene: "table", tag: TAG18, set: { ...T0, T: "entier" }, sujet: "le risque d’une composante",
   text: ["La question demande aussi de montrer le risque pour l’environnement.", { t: "Quelles composantes restent un danger pendant des siècles ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { h: 1, h2: 2, hc: 5 }, d: 1 }], apres: { html: corrige("Les ordures ménagères constituent une menace pour l’environnement au Maroc vu la variété de sa composition et son enrichissement par le plastique et les métaux qui demandent une longue durée pour leur décomposition dans la nature") + "<p>Trois idées, pour 0,5 point.</p>" }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { h: 11, h2: 12, hc: 5 }, d: 1 }], apres: { html: corrige("Les ordures ménagères constituent une menace pour l’environnement au Maroc vu la variété de sa composition et son enrichissement par le plastique et les métaux qui demandent une longue durée pour leur décomposition dans la nature") + "<p>Trois idées, pour 0,5 point.</p>" }, ...VF([
     ["Le plastique et les métaux", true, "Oui : 450 ans, et 200 à 500 ans. Ce qu’on jette s’ajoute à ce qui est déjà là."],
     ["Les matières organiques", false, "C’est la plus grande part, mais elles se décomposent en 3 à 6 mois.", "Quelle colonne parle de durée ?"],
     ["Le papier et le carton", false, "3 à 12 mois : c’est court. Leur part baisse aussi.", "Cherche les durées en années, pas en mois."]]) } },
@@ -139,7 +139,7 @@ const STEPS = [
 { cle: "deduire", beat: 1, scene: "barres", set: { jeu: "pays", v: 0, ti: "Trois pays, deux taux", su: "Document 2, valeurs du corrigé" }, sujet: "déduire une caractéristique",
   text: ["Tu as comparé. Maintenant, la question dit <i>déduisez</i>.", { t: "Quelle phrase va plus loin que les barres ?", fort: true }],
   pari: { label: "Réponds", apres: { html: corrige("Les ordures ménagères au Maroc sont caractérisés par leur richesse en matière organique et par leur taux élevé d’humidité … 0.5 pt") }, ...VF([
-    ["Les ordures du Maroc sont surtout organiques, et elles sont très humides", true, "Oui : tu dis ce que les nombres veulent dire."],
+    ["Les ordures du Maroc sont surtout organiques, et elles sont très humides", true, "Oui : cette phrase dit ce que les nombres montrent."],
     [`Les ordures du Maroc ont ${pc(MA.mo)} de matière organique et ${pc(MA.hu)} d’eau`, false, "Ce sont encore les valeurs lues. Dis ce qu’elles montrent face aux autres pays.", "Ces taux sont-ils forts ou faibles ?"],
     ["Les ordures du Maroc sont plus abondantes que celles des deux autres pays", false, "Le document donne des taux, pas des tonnes. Il ne dit rien de la quantité.", "Les barres sont-elles en %, ou en tonnes ?"]]) } },
 
@@ -156,7 +156,7 @@ const STEPS = [
   text: ["Voici une définition du sujet de 2020.", { t: "Quelle technique décrit-elle ?", fort: true }],
   pari: { label: "Réponds", fixe: true, reveal: [{ p: { tech: 1 }, d: 700 }], apres: { html: `L’autre bac, c’est la [[methanisation|méthanisation]], ou production du biogaz. Le sujet la décrit ainsi :${cite("Se produit en anaérobie sous l’action des microorganismes qui décomposent la matière organique par fermentation.")}` }, ...VF([
     ["La production du biogaz", false, "Le biogaz se forme sans dioxygène : en anaérobie.", "« Aérobie », c’est quel bac ?"],
-    ["Le compostage", true, "Oui : « aérobie », c’est le bac ouvert."],
+    ["Le compostage", true, "Oui : le mot « aérobie » décide. C’est le bac ouvert."],
     ["L’incinération", false, "Incinérer, c’est brûler. Aucun microbe n’y travaille.", "Quelle technique a besoin de microbes ?"],
     ["Le recyclage", false, "Recycler, c’est refaire un objet avec la matière d’un autre. Aucun microbe n’y travaille.", "Quelle technique a besoin de microbes ?"]]) } },
 { cle: "bruler", beat: 2, scene: "schema", set: { ...K0, eau: 1, ti: "Brûler les ordures", su: "Un schéma : ni quantité, ni échelle" }, sujet: "l’effet de l’humidité",
@@ -205,13 +205,13 @@ const STEPS = [
   text: ["Près d’une décharge, l’eau d’un puits sent mauvais.", "Au bac, tu dois savoir <i>formuler un problème</i>.", { t: "Laquelle de ces phrases en est un ?", fort: true }],
   pari: { label: "Réponds", ...VF([
     ["Comment une décharge peut-elle polluer un puits voisin ?", true, "Oui : une question, née des faits, à laquelle une étude peut répondre. On y répond maintenant."],
-    ["La décharge a peut-être pollué l’eau du puits voisin.", false, "C’est une hypothèse : une réponse possible. Le problème vient avant, et c’est une question.", "Laquelle de ces phrases attend une réponse ?"],
+    ["La décharge a peut-être pollué l’eau du puits voisin.", false, "C’est une hypothèse : une réponse possible. Le problème vient avant, et c’est une question.", "Laquelle est une question qu’une mesure peut trancher ?"],
     ["Faut-il interdire toutes les décharges dans ce pays ?", false, "C’est une question d’opinion, plus large que les faits.", "Laquelle peut se vérifier par des mesures ?"]]) } },
 { cle: "lixiviat", beat: 3, scene: "schema", set: { ...K0, jeu: "decharge", terre: 1, jus: 1, puits: 1, ti: "Du jus jusqu’à la santé", su: "Un schéma, sans échelle" }, ...construire("lixiviat"),
   text: ["Le lixiviat est sous la décharge, sur un sol [[permeable|perméable]].", { t: "Construis la suite, avec cinq maillons sur six.", fort: true }] },
 { cle: "casier", beat: 3, scene: "feuille", tag: "Sciences Physiques, 2025 rattrapage", set: { page: "casier", n: 0 }, sujet: "le but de l’enfouissement",
   html: () => cite("La technique d’enfouissement des déchets vise :", "a. la valorisation des déchets plastiques.", "b. la valorisation des déchets en produisant du compost.", "c. le dépôt des déchets dans des casiers pour éviter la pollution de l’environnement.", "d. la valorisation des déchets métalliques."),
-  text: ["Une décharge peut être préparée pour moins polluer. C’est l’enfouissement.", { t: "Quelle proposition du sujet choisis-tu ?", fort: true }],
+  text: ["Il reste une technique : l’enfouissement. On met les déchets sous la terre.", { t: "Quelle proposition du sujet choisis-tu ?", fort: true }],
   pari: { label: "Réponds", fixe: true, reveal: [{ p: { n: 1 }, d: 700 }], apres: { html: "Le mot à retenir : [[enfouissement]]." }, ...VF([
     ["La proposition a", false, "[[valoriser|Valoriser]], c’est tirer quelque chose du déchet. Un plastique enfoui reste là, sans servir.", "Récupère-t-on quelque chose d’utile quand on enfouit ?"],
     ["La proposition b", false, "Un compost se fait à l’air, et on le récupère. Un déchet enfoui ne l’est pas.", "Récupère-t-on quelque chose d’utile quand on enfouit ?"],
@@ -220,26 +220,26 @@ const STEPS = [
 { cle: "mesures", beat: 3, scene: "schema", tag: "Sciences Physiques, 2020 normale", set: { ...K0, jeu: "decharge", terre: 0, jus: 1, puits: 1, lx: 3, ti: "Où couper la chaîne ?", su: "Un schéma, sans échelle" }, sujet: "proposer des mesures",
   html: () => cite("<b>Proposez</b> deux mesures appropriées pour réduire l’impact des déchets ménagers sur les eaux souterraines. (1pt)"),
   text: ["Une bonne mesure coupe un lien de ta chaîne.", { t: "Quelles deux mesures choisis-tu ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { lx: 0 }, d: 900 }, { p: { casier: 1 }, d: 900 }], apres: { html: corrige("Implantation de décharges contrôlées respectant les normes de protection de l’environnement.", "Traitement du lixiviat.", "Traitement des eaux usées.") + "<p>Deux suffisent : 0,5 point chacune.</p>" }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { casier: 1 }, d: 1600 }], apres: { html: corrige("Implantation de décharges contrôlées respectant les normes de protection de l’environnement.", "Traitement du lixiviat.", "Traitement des eaux usées.") + "<p>Deux suffisent : 0,5 point chacune.</p><p>Le dessin montre une décharge équipée dès le départ. Une nappe déjà polluée ne se nettoie pas aussi vite.</p>" }, ...VF([
     ["Un fond étanche sous la décharge, et le traitement du lixiviat", true, "Oui : la première coupe l’infiltration, la seconde nettoie le jus recueilli."],
-    ["Une couche de terre sur la décharge, et des arbres autour", false, "La pluie traverse la terre. Le lixiviat se forme toujours, et descend.", "La terre arrête-t-elle la pluie ?"],
+    ["Une couche de terre sur la décharge, et des arbres plantés tout autour", false, "La pluie traverse la terre. Le lixiviat se forme toujours, et descend.", "La terre arrête-t-elle la pluie ?"],
     ["Des puits fermés, et de l’eau livrée par camion", false, "On protège les habitants, un temps. La nappe, elle, continue à recevoir le lixiviat.", "La nappe est-elle moins polluée ?"]]) } },
 
 /* ===== 4. au bac : à toi ===== */
 { cle: "bac-verbes", beat: 4, scene: "table", tag: TAG18, set: { ...T0, T: "entier" }, sujet: "lire la consigne", html: () => question(Q18[1]),
   text: ["Voici l’exercice de 2018 en entier. Tu connais déjà ses deux premiers documents.", { t: "Quel est ton premier geste ?", fort: true }],
   pari: { label: "Réponds", ...VF([
-    ["Repérer les verbes qui disent quoi faire", true, "Oui : décrire, puis montrer. Deux verbes, donc deux réponses, et des points pour chacune."],
+    ["Repérer les verbes qui disent quoi faire", true, "Oui : il faut décrire, puis montrer. Deux verbes, donc deux réponses, et des points pour chacune."],
     ["Recopier le tableau, sans oublier de valeur", false, "Le tableau est déjà sur le sujet. Les points vont à ce que tu en dis.", "Combien de choses la question demande-t-elle ?"],
     ["Chercher dans le cours ce qu’est un déchet", false, "La question part du document. Le cours viendra pour expliquer.", "Par quels mots la question commence-t-elle ?"]]) } },
 { cle: "bac-copie", beat: 4, scene: "table", set: { ...T0, T: "entier" }, ctl: "lignes", html: () => volet("Relire la question 1", cite(Q18[1])),
   text: ["Voici la réponse du corrigé à la question 1, ligne par ligne.", { t: "Avant chaque ligne, dis-toi quel verbe elle sert.", fort: true }],
   deriv: [
-    ["La matière organique : faible diminution de son pourcentage de 75% en 1960 à 70% en 2013", "décrire · 0,25", { h: 0 }],
-    ["Le plastique : augmentation importante de son pourcentage de 0,3% en 1960 à 10% en 2013", "décrire · 0,25", { h: 1 }],
-    ["Les métaux : augmentation de son pourcentage de 0.4% en 1960 à 2% en 2013", "décrire · 0,25", { h: 2 }],
-    ["Le papier-carton : diminution importante de son pourcentage de 20% en 1960 à 7% en 2013", "décrire · 0,25", { h: 3 }],
-    ["Les ordures ménagères constituent une menace pour l’environnement au Maroc vu la variété de sa composition et son enrichissement par le plastique et les métaux qui demandent une longue durée pour leur décomposition dans la nature", "montrer · 0,5", { h: 1, h2: 2, hc: 5 }],
+    ["La matière organique : faible diminution de son pourcentage de 75% en 1960 à 70% en 2013", "décrire · 0,25", { h: 10 }],
+    ["Le plastique : augmentation importante de son pourcentage de 0,3% en 1960 à 10% en 2013", "décrire · 0,25", { h: 11 }],
+    ["Les métaux : augmentation de son pourcentage de 0.4% en 1960 à 2% en 2013", "décrire · 0,25", { h: 12 }],
+    ["Le papier-carton : diminution importante de son pourcentage de 20% en 1960 à 7% en 2013", "décrire · 0,25", { h: 13 }],
+    ["Les ordures ménagères constituent une menace pour l’environnement au Maroc vu la variété de sa composition et son enrichissement par le plastique et les métaux qui demandent une longue durée pour leur décomposition dans la nature", "montrer · 0,5", { h: 11, h2: 12, hc: 5 }],
   ].map(([h, r, p]) => ({ tex: "", alt: h, h, r, p, d: 1 })) },
 { cle: "bac-valoriser", beat: 4, scene: "barres", set: { jeu: "pays", v: 0, ti: "Trois pays, deux taux", su: "Document 2, valeurs du corrigé" }, sujet: "proposer deux techniques",
   html: () => volet("Relire la question 2 et le corrigé", cite(Q18[2]) + corrige("La matière organique : augmentation de son pourcentage dans les ordures ménagères au Maroc (80%) par rapport à la France (30%) et USA (18%) … 0.25 pt", "L’humidité : : augmentation de son taux dans les ordures ménagères au Maroc (60%) par rapport à la France (35%) et USA (33%) … 0.25 pt", "Les ordures ménagères au Maroc sont caractérisés par leur richesse en matière organique et par leur taux élevé d’humidité … 0.5 pt")) + question(Q18[3]),
@@ -341,13 +341,16 @@ const CTL = {
         root.querySelectorAll("[data-bloc]").forEach((b) => { const t = b.dataset.bloc, i = P.L.findIndex((x) => ty(x) === t || x === t), pose = i >= 0 && i < n; b.disabled = fini || pose || Z.ko.has(t); b.classList.toggle("de-place", pose); });
         root.querySelector(".de-chips").hidden = fini; // tout est posé : la phrase et le corrigé prennent la place
         const ph = $("#deph"); if (ph) ph.innerHTML = ty(n ? P.L.slice(0, n).join(P.lien) + (fini ? "." : ` ${P.lien.trim() || ""} …`) : "…");
-        $("#demsg").innerHTML = ty((msg ? msg + "<br>" : "") + (fini ? "<b>C’est complet.</b>" : `<b>${P.q}${/^(Que rapporte|Qu’est-ce)/.test(P.q) ? ` ${P.but[n]} ?` : ` pour ${P.but[n]} ?`}</b>`));
+        $("#demsg").innerHTML = ty((msg ? msg + "<br>" : "") + (fini ? "<b>C’est complet.</b>" : `<b>${P.qs ? P.qs[n] : P.q + (/^(Que rapporte|Qu’est-ce)/.test(P.q) ? ` ${P.but[n]} ?` : ` pour ${P.but[n]} ?`)}</b>`));
         $("#defin").innerHTML = fini ? motsHTML(ty(P.fin(sc))) : ""; };
       root.querySelectorAll("[data-bloc]").forEach((b) => b.addEventListener("click", () => {
         const n = Z.n; if (n >= P.L.length) return; const t = b.dataset.bloc, i = P.L.findIndex((x) => ty(x) === t || x === t);
         if (i === n) { Z.n = n + 1; Z.ko = new Set(); montrer(true); sync("Oui."); ctx.majNav(); }
-        else { const k = P.ko && Object.keys(P.ko).find((x) => ty(x) === t || x === t); Z.ko.add(t); sync(k ? P.ko[k] : P.faux ? P.faux(P.L[i], n) : `Pas à cette place. Il faut d’abord ${P.but[n]}.`); }
+        else { const k = P.ko && Object.keys(P.ko).find((x) => ty(x) === t || x === t); Z.ko.add(t); sync(k ? P.ko[k] : P.faux ? P.faux(P.L[i], n) : "Pas à cette place."); }
         const s = root.querySelector("[data-bloc]:not([disabled])"); if (s) s.focus({ preventScroll: true });
+        // au téléphone, la scène reste collée en haut : le retour et la phrase doivent rester visibles sous elle
+        const d = root.querySelector(".stage-wrap").getBoundingClientRect(), m = ($("#deph") || $("#demsg")).getBoundingClientRect();
+        if (d.right > m.left && m.top < d.bottom + 8) window.scrollBy(0, m.top - d.bottom - 8);
       }));
       montrer(false); sync("");
     } },

@@ -63,9 +63,9 @@ export function scenesB(ctx, O) {
       this.solT = fx(G, 560, 312, "sol perméable", "de-l s-ink", "start", 25); fx(G, 60, 496, "eau souterraine", "de-l s-ink", "start", 25); fx(G, 60, 580, "roche imperméable", "de-l s-ink", "start", 25);
       pt(G, "M90 270 Q110 190 280 180 Q450 190 470 270 L440 372 L120 372Z", "s-bg k-ink", 3.5); epluchures(G, 130, 205, 300, 160, 34, 13); fx(G, 510, 236, "décharge", "de-l s-ink", "start", 25); ln(G, "k-ink", 2, 504, 230, 462, 246);
       this.te = E("g", {}, G); pt(this.te, "M84 270 Q104 180 280 168 Q456 180 476 270", "k-ink nofill", 15); for (let i = 0; i < 24; i++) { const u = i / 23, x = 100 + u * 360, y = 262 - 100 * Math.sqrt(Math.max(0, 1 - ((x - 280) / 190) ** 2)); pt(this.te, `M${f1(x)} ${f1(y + 4)} l-5 -16 M${f1(x)} ${f1(y + 4)} l5 -16`, "k-ink", 2); }
-      this.pl = E("g", {}, G); for (let i = 0; i < 9; i++) ln(this.pl, "k-dim", 4, 110 + i * 42, 112 + (i % 2) * 14, 102 + i * 42, 140 + (i % 2) * 14); fx(this.pl, 510, 136, "pluie", "de-l s-ink", "start", 25);
+      this.pl = E("g", {}, G); for (let i = 0; i < 5; i++) ln(this.pl, "k-dim", 4, 110 + i * 42, 112 + (i % 2) * 14, 102 + i * 42, 140 + (i % 2) * 14); fx(this.pl, 70, 100, "pluie", "de-l s-ink", "start", 25);
       this.ju = E("g", {}, G); pt(this.ju, "M124 376 L436 376 L424 400 L136 400Z", "s-a", 1); this.juT = fx(this.ju, 456, 402, "jus", "de-l s-a", "start", 25);
-      this.ga = E("g", {}, G); [[210, 150], [280, 132], [350, 150]].forEach(([x, y]) => fl(this.ga, x, y + 14, x, y - 24, "a", 4, 14)); fx(this.ga, 510, 176, "gaz", "de-l s-a", "start", 25);
+      this.ga = E("g", {}, G); [[335, 146], [385, 158], [432, 184]].forEach(([x, y]) => fl(this.ga, x, y + 14, x, y - 24, "a", 4, 14)); fx(this.ga, 510, 176, "gaz", "de-l s-a", "start", 25);
       this.pu = E("g", {}, G); re(this.pu, 786, 214, 88, 300, "s-bg k-ink", { "stroke-width": 4 }); this.eauP = re(this.pu, 789, 452, 82, 60, "s-dim", { opacity: 0.4 }); pt(this.pu, "M776 214 L884 214 M796 214 L796 156 L864 156 L864 214 M830 156 L830 260", "k-ink nofill", 4); fx(this.pu, 830, 138, "puits", "de-l s-ink", "middle", 25);
       const LX = [], lx = (f) => { const q = E("g", {}, G); f(q); LX.push(q); }; this.LX = LX;
       lx((q) => [180, 280, 380].forEach((x) => fl(q, x, 404, x, 448, "a")));
@@ -73,7 +73,7 @@ export function scenesB(ctx, O) {
       lx((q) => { re(q, 789, 452, 82, 60, "s-a", { opacity: 0.45 }); });
       lx((q) => { E("circle", { cx: 922, cy: 176, r: 17, class: "s-bg k-a", "stroke-width": 4 }, q); pt(q, "M922 194 L922 238 M900 212 L944 212 M922 238 L906 268 M922 238 L938 268", "k-a nofill", 4); });
       lx((q) => { fx(q, 700, 580, "traitement : coûteux", "de-l s-a", "middle", 25); });
-      this.cs = E("g", {}, G); pt(this.cs, "M82 264 L112 388 L448 388 L478 264", "k-ink nofill", 11); fl(this.cs, 448, 402, 560, 402, "ink", 6, 18); re(this.cs, 566, 372, 210, 56, "s-bg k-ink", { rx: 6, "stroke-width": 3.5 }); fx(this.cs, 671, 409, "traitement", "de-l s-ink", "middle", 25);
+      this.cs = E("g", {}, G); pt(this.cs, "M78 264 L116 412 L444 412 L482 264", "k-ink nofill", 11); fl(this.cs, 420, 389, 546, 389, "ink", 6, 18); re(this.cs, 552, 361, 196, 56, "s-bg k-ink", { rx: 6, "stroke-width": 3.5 }); fx(this.cs, 650, 398, "traitement", "de-l s-ink", "middle", 25);
       /* le document 3 de 2018 : deux bacs de lixiviats */
       G = J("aeration"); const cuve = (cx) => { pt(G, `M${cx - 150} 236 L${cx - 118} 470 L${cx + 118} 470 L${cx + 150} 236`, "k-ink nofill", 4.5); pt(G, `M${cx - 140} 300 L${cx + 140} 300 L${cx + 118} 468 L${cx - 118} 468Z`, "s-dim", 0, { opacity: 0.22 }); };
       cuve(260); cuve(720); ln(G, "k-ink", 3, 60, 472, 940, 472); fx(G, 260, 514, "lixiviat témoin", "de-l s-ink", "middle", 26); fx(G, 720, 514, "lixiviat aéré", "de-l s-ink", "middle", 26);
@@ -84,6 +84,7 @@ export function scenesB(ctx, O) {
       ax((q) => { fx(q, 720, 160, "air", "de-l s-a", "middle", 26); });
       ax((q) => [[650, 350], [780, 340], [720, 420]].forEach(([x, y]) => { E("circle", { cx: x, cy: y, r: 23, class: "s-bg k-a", "stroke-width": 3 }, q); fx(q, x, y + 8, "O₂", "de-l s-ink", "middle", 21); }));
       ax((q) => { const Q = graine(6); for (let i = 0; i < 30; i++) E("ellipse", { cx: f1(620 + Q() * 200), cy: f1(316 + Q() * 140), rx: 7, ry: 4, class: "s-a" }, q); });
+      G.insertBefore(AX[2], AX[1]); // les microbes passent derrière les bulles : « O₂ » se lit
       ax(() => {}); ax((q) => { fx(q, 720, 622, "DBO₅ en baisse", "de-l s-a", "middle", 26); });
     },
     render() {
@@ -92,9 +93,10 @@ export function scenesB(ctx, O) {
       show(this.eau, p.eau); show(this.el, p.q || p.out ? 0 : 1); show(this.f1, 1 - p.vap); show(this.f2, p.vap); show(this.va, p.vap); show(this.qq, p.q * (1 - p.out)); show(this.ou, p.out);
       show(this.rs, p.rep); show(this.co, p.coeur);
       this.va4.forEach((v, i) => { const on = i < Math.round(p.pl); show(v.q, on ? 0 : 1); show(v.t, on ? 1 : 0); v.r.setAttribute("class", `s-bg ${i === Math.round(p.pl) ? "k-a" : "k-dim"}`); v.r.setAttribute("stroke-dasharray", on ? "0" : "7 6"); });
-      show(this.te, p.terre); show(this.pl, p.pluie); show(this.ju, p.jus); show(this.juT, 1 - p.casier); show(this.ga, p.gaz); show(this.pu, p.puits); show(this.cs, p.casier);
+      show(this.te, p.terre); show(this.pl, p.pluie); show(this.ju, p.jus); show(this.juT, 1 - p.casier); show(this.ga, p.gaz); show(this.pu, p.puits); show(this.cs, 2 * p.casier);
       show(this.solT, 1 - p.casier);
-      const net = 1 - p.casier; this.LX.forEach((q, i) => show(q, clamp(p.lx - i, 0, 1) * net)); show(this.eauP, 0.4);
+      const net = clamp(2 - 2 * p.casier, 0, 1); // le fond d'abord, la pollution coupée ensuite
+      this.LX.forEach((q, i) => show(q, clamp(p.lx - i, 0, 1) * net)); show(this.eauP, 0.4);
       this.AX.forEach((q, i) => show(q, clamp(p.lx - i, 0, 1))); show(this.mo2, 1 - 0.75 * clamp(p.lx - 3, 0, 1));
     },
   });
