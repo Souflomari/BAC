@@ -169,7 +169,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           [`${fr(XL, 1)} cm`, true, "Oui : de l’axe jusqu’à une crête."],
           [`${fr(2 * XL, 1)} cm`, false, "Tu as mesuré d’un creux à une crête. L’amplitude part de O.", "D’où part la mesure : du creux, ou de l’axe ?"],
-          [`${fr(XL / 2, 1)} cm`, false, "Tu as compté 1 cm entre deux nombres écrits. Il y en a 2.", "Entre 0 et 2, combien y a-t-il d’intervalles ?"],
+          [`${fr(XL / 2, 1)} cm`, false, "Tu as compté 1 cm d’un nombre écrit au suivant. L’écart est de 2 cm.", "Entre 0 et 2, combien y a-t-il d’intervalles ?"],
         ]),
         apres: { html: "<p>La courbe monte et descend autour de zéro, toujours entre −*X*_{m} et +*X*_{m}.</p>" },
       } },
@@ -219,7 +219,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["*F*_{x} = −*K*·*x*", true, "Oui : la force et l’écart sont toujours de sens opposés."],
           ["*F*_{x} = *K*·*x*", false, "Avec ce signe, un écart à droite donnerait une force à droite. Le solide s’éloignerait de O.", "Ici *x* > 0. De quel signe doit être *F*_{x} ?"],
-          ["*F*_{x} = *K*·*X*_{m}", false, "Tu as pris l’écart le plus grand. La force change pendant le mouvement.", "Que doit valoir la force quand le solide est en O ?"],
+          ["*F*_{x} = *K*·*X*_{m}", false, "Tu as pris l’écart le plus grand, mais la force change pendant le mouvement. Et le signe est à revoir : elle pointe vers O.", "Que doit valoir la force quand le solide est en O ?"],
         ]),
         apres: { html: "<p>*x* > 0 donne *F*_{x} &lt; 0. *x* &lt; 0 donne *F*_{x} > 0. Le signe moins veut dire « vers O ».</p>" },
       } },
@@ -250,7 +250,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["−(2π/*T*_{0})²·*x*", true, "Oui : chaque dérivation sort un facteur 2π/*T*_{0}, et le cosinus revient avec un signe moins."],
           ["(2π/*T*_{0})²·*x*", false, "Tu as perdu le signe moins de la première dérivation.", "La dérivée de cos est-elle sin ou −sin ?"],
-          ["(2π/*T*_{0})·*x*", false, "Tu as compté une seule fois le facteur 2π/*T*_{0}. On dérive deux fois, et un signe moins sort.", "Combien de fois sort-on le facteur *u*′ ?"],
+          ["−(2π/*T*_{0})·*x*", false, "Tu as compté une seule fois le facteur 2π/*T*_{0}. On dérive deux fois.", "Combien de fois sort-on le facteur *u*′ ?"],
         ]),
         apres: { html: "<p>*ẍ* est donc proportionnelle à *x*, avec un signe moins : la forme de notre équation. Le mouvement est dit <b>rectiligne sinusoïdal</b>.</p>" },
       } },
@@ -370,7 +370,7 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[tx`X_m=\dfrac{V_{max}\,T_0}{2\pi}`, "Xₘ = V_max·T₀/(2π)"]] },
       } },
     { cle: "raideur", beat: 5, scene: "mobile", set: R({ tps: dates(0, RD_T * 3), T: RD_T, tit: "Mesurer une raideur", sub: `*m* = ${g(RD.m)} g · ${RD.n} oscillations en ${fr(RD.dt, 0)} s` }), seq: [{ p: { av: 1 }, d: 1000 * RD_T * 3, w: 300 }], sujet: "trouver K à partir de T₀",
-      text: ["On chronomètre plusieurs oscillations d’affilée : la mesure est plus précise.", `Le solide pèse ${g(RD.m)} g. Il fait ${RD.n} oscillations en ${fr(RD.dt, 0)} s.`],
+      text: ["On chronomètre plusieurs oscillations d’affilée : la mesure est plus précise.", `Le solide a une masse de ${g(RD.m)} g. Il fait ${RD.n} oscillations en ${fr(RD.dt, 0)} s.`],
       deriv: [
         { tex: tx`T_0=\dfrac{${fr(RD.dt, 0)}}{${RD.n}}=${fr(RD_T, 2).replace(",", "{,}")}\ \mathrm{s}`, alt: `T₀ = ${fr(RD.dt, 0)}/${RD.n} = ${fr(RD_T, 2)} s`, r: "la durée d’une seule oscillation" },
         { tex: tx`T_0^{\,2}=4\pi^2\,\dfrac{m}{K}`, alt: "T₀² = 4π²·m/K", r: "on élève la formule au carré" },
@@ -462,7 +462,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 8. Au bac ===== */
-    { cle: "svt19-geste", beat: 8, scene: "mobile", tag: svt, set: R({ axe: 0, tit: "SVT 2019 R, exercice 3, partie 2", sub: "*m* = 0,24 kg · π² = 10" }), sujet: "commencer par le système et les forces",
+    { cle: "svt19-geste", beat: 8, scene: "mobile", tag: svt, set: R({ axe: 0, tit: "SVT 2019 R, exercice 3, partie 2", sub: "*m* = 0,24 kg · π² = 10" }), sujet: "le premier geste d’une question de mécanique",
       text: ["« On écarte (S) de sa position d’équilibre d’une distance *X*_{m} et on l’abandonne sans vitesse initiale. »", `Question 1.1 (${pts(S19.bareme[0])} pt) : « En appliquant la deuxième loi de Newton, établir l’équation différentielle vérifiée par l’abscisse *x*. »`],
       pari: {
         label: "Ton premier geste :",
@@ -529,7 +529,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: `<p>*T*_{0} = ${fr(P23.T, 1)} s. À toi, sur ta copie, la question 3 (${pts(P23.bareme[2])} pt) : « Vérifier que la constante de raideur k a pour valeur k = 50 N.m⁻¹ (on prend π² = 10 ). » Avec *m* = ${g(P23.m)} g.</p><details class="detail"><summary>Voir le calcul</summary><p>k = 4π²·*m*/*T*_{0}² = 40 × ${fr(P23.m, 1)}/${fr(P23.T, 1)}² = ${fr(P23.K, 0)} N.m⁻¹.</p></details>` },
       } },
     { cle: "sm22", beat: 8, scene: "courbe", tag: sms, set: C("sm22", { tit: "SM 2022 R, figure 5", sub: "une plaque liée au solide (S) crée des frottements" }), sujet: "libres, forcées, pseudo-périodiques : juger des affirmations",
-      text: [`Question 2-3 (${pts(S22.bareme[2])} pt) : « Donner le nombre d’affirmations justes parmi les affirmations suivantes : »`, `« a- La pseudo-période des oscillations est T = ${fr(S22.Tfaux, 1)} s.<br>b- Les oscillations observées sont des oscillations forcées.<br>c- Les oscillations observées sont des oscillations libres.<br>d- Les oscillations observées sont des oscillations apériodiques. »`],
+      text: [`Question 2-3 (${pts(S22.bareme[2])} pt) : « Donner le nombre d’affirmations justes parmi les affirmations suivantes : »`, `« a- La pseudo-période des oscillations est T = ${fr(S22.Tfaux, 1)} s. <br>b- Les oscillations observées sont des oscillations forcées. <br>c- Les oscillations observées sont des oscillations libres. <br>d- Les oscillations observées sont des oscillations apériodiques. »`],
       pari: {
         label: "Une affirmation juste est…",
         reveal: [{ p: { rv: 1 }, d: 800 }],

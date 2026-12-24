@@ -53,8 +53,8 @@ export const OSCILLATEUR_ELASTIQUE: CatalogueLecon = {
     bilan: { capacites: EQ, juste: 0, options: [{ t: "F⃗ seule", e: "aucune" }, { t: "F⃗ et R⃗", e: "osc.verticales-sur-axe" }, { t: "F⃗ et P⃗", e: "osc.verticales-sur-axe" }] },
     signe: { capacites: EQ, juste: 0, options: [{ t: "Fx = −K·x", e: "aucune" }, { t: "Fx = K·x", e: "osc.signe-rappel" }, { t: "Fx = K·Xm", e: "osc.x-xm" }] },
     ed: { capacites: EQ, juste: 0, options: [{ t: "ẍ + (K/m)·x = 0", e: "aucune" }, { t: "ẍ − (K/m)·x = 0", e: "osc.signe-rappel" }, { t: "ẍ + (m/K)·x = 0", e: "osc.t0-inverse" }] },
-    verif: { capacites: SOLUTION, juste: 0, options: [{ t: "−(2π/T0)²·x", e: "aucune" }, { t: "(2π/T0)²·x", e: "inattention" }, { t: "(2π/T0)·x", e: "osc.facteur-derivation" }] },
-    t0: { capacites: T0, juste: 0, options: [{ t: "2π·√(m/K)", e: "aucune" }, { t: "2π·√(K/m)", e: "osc.t0-inverse" }, { t: "√(K/m)/(2π)", e: "osc.deux-pi" }] },
+    verif: { capacites: SOLUTION, juste: 0, options: [{ t: "−(2π/T0)²·x", e: "aucune" }, { t: "(2π/T0)²·x", e: "inattention" }, { t: "−(2π/T0)·x", e: "osc.facteur-derivation" }] },
+    t0: { capacites: T0, juste: 0, options: [{ t: "2π·√(m/K)", e: "aucune" }, { t: "2π·√(K/m)", e: "osc.t0-inverse" }, { t: "√(K/m)/(2π)", e: "inattention" }] },
     masse: { capacites: PERIODE, juste: 0, options: [{ t: "deux fois plus grande", e: "aucune" }, { t: "quatre fois plus grande", e: "osc.racine" }, { t: "la même que l’autre", e: "osc.masse-sans-effet" }] },
     rappel: { capacites: PERIODE, juste: 0, options: [{ t: "1,3 s", e: "aucune" }, { t: "31 s", e: "osc.t0-inverse" }, { t: "0,20 s", e: "osc.deux-pi" }] },
     "v-t": { capacites: DERIVER, juste: 0, options: [{ t: "−(2π/T0)·Xm·sin(2πt/T0 + φ)", e: "aucune" }, { t: "(2π/T0)·Xm·sin(2πt/T0 + φ)", e: "inattention" }, { t: "−(T0/2π)·Xm·sin(2πt/T0 + φ)", e: "osc.facteur-derivation" }] },
@@ -75,7 +75,7 @@ export const OSCILLATEUR_ELASTIQUE: CatalogueLecon = {
     "svt19-c": { capacites: COURBE, juste: 0, options: [{ t: "ẍ est nulle", e: "aucune" }, { t: "ẍ est maximale", e: "osc.vitesse-hauteur" }, { t: "ẍ est minimale", e: "osc.vitesse-hauteur" }] },
     pc23: { capacites: PHASE, juste: 0, options: [{ t: "+π/3", e: "aucune" }, { t: "−π/3", e: "osc.phase-sens" }, { t: "+π/6", e: "osc.phase-cosinus" }] },
     sm22: { capacites: LIBRE, juste: 0, options: [{ t: "c : elles sont libres", e: "aucune" }, { t: "b : elles sont forcées", e: "osc.libres-forcees" }, { t: "d : elles sont apériodiques", e: "osc.regimes-confondus" }] },
-    retour: { capacites: PERIODE, juste: 0, options: [{ t: "K·T0²/(4π²)", e: "aucune" }, { t: "4π²·T0²/K", e: "osc.racine" }, { t: "4π²·K/T0²", e: "osc.t0-inverse" }] },
+    retour: { capacites: PERIODE, juste: 0, options: [{ t: "K·T0²/(4π²)", e: "aucune" }, { t: "4π²·T0²/K", e: "osc.t0-inverse" }, { t: "4π²·K/T0²", e: "osc.t0-inverse" }] },
   },
   gabarits: {
     "oe-periode": {

@@ -120,8 +120,9 @@ export function jeuRessort(ctx, O, D) {
     const lv = o.v * 4.2 * ou(p.v);
     m.v.set(cx, y - h / 2 - 22, cx + lv, y - h / 2 - 22); m.v.g.style.opacity = ou(p.v);
     setT(m.vl, cx + lv + Math.sign(lv) * 24, y - h / 2 - 12); m.vl.style.opacity = Math.abs(lv) > 24 ? ou(p.v) : 0;
-    m.P.set(cx, y, cx, y + (h / 2 + 84) * ou(p.P)); m.P.g.style.opacity = ou(p.P); setT(m.Pl, cx + 16, y + h / 2 + 78); m.Pl.style.opacity = p.P > 0.5 ? ou(p.P) : 0;
-    m.R.set(cx, sol, cx, sol - (h + 66) * ou(p.R)); m.R.g.style.opacity = ou(p.R); setT(m.Rl, cx + 16, sol - h - 30); m.Rl.style.opacity = p.R > 0.5 ? ou(p.R) : 0;
+    const lP = h / 2 + 100;                                             // P⃗ et R⃗ se compensent : la même longueur
+    m.P.set(cx, y, cx, y + lP * ou(p.P)); m.P.g.style.opacity = ou(p.P); setT(m.Pl, cx + 16, y + lP - 6); m.Pl.style.opacity = p.P > 0.5 ? ou(p.P) : 0;
+    m.R.set(cx, sol, cx, sol - lP * ou(p.R)); m.R.g.style.opacity = ou(p.R); setT(m.Rl, cx + 16, sol - lP + 24); m.Rl.style.opacity = p.R > 0.5 ? ou(p.R) : 0;
     m.G.style.opacity = p.P > 0.01 || p.R > 0.01 ? 0 : 1;
   }
 

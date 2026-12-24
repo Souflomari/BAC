@@ -21,7 +21,7 @@ export default {
     signe: q("EQ", "-", "signe-rappel", "x-xm"),
     ed: q("EQ", "-", "signe-rappel", "t0-inverse"),
     verif: q("SOLUTION", "-", "i", "facteur-derivation"),
-    t0: q("T0", "-", "t0-inverse", "deux-pi"),
+    t0: q("T0", "-", "t0-inverse", "i"),
     masse: q("PERIODE", "-", "racine", "masse-sans-effet"),
     rappel: q("PERIODE", "-", "t0-inverse", "deux-pi"),
     "v-t": q("DERIVER", "-", "i", "facteur-derivation"),
@@ -40,7 +40,7 @@ export default {
     "svt19-c": q("COURBE", "-", "vitesse-hauteur", "vitesse-hauteur"),
     pc23: q("PHASE", "-", "phase-sens", "phase-cosinus"),
     sm22: q("LIBRE", "-", "libres-forcees", "regimes-confondus"),
-    retour: q("PERIODE", "-", "racine", "t0-inverse"),
+    retour: q("PERIODE", "-", "t0-inverse", "t0-inverse"),
   },
   g: {
     "oe-periode": {

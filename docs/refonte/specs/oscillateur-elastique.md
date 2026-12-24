@@ -107,23 +107,23 @@ enveloppes) ; `courbe` jeu `resonance` (`rlc-force-scenes-b.js`) avec l'amplitud
 | 8 | `amplitude-pari` P | Deux solides et deux ressorts identiques, lâchés de 3 et de 6 cm. « Le solide lâché de 6 cm repasse par O… » | ✗ « après l'autre » (ISO) · « en même temps » · ✗ « avant l'autre » (+3). `apres` : deux fois plus de chemin, mais deux fois plus de vitesse. L'équation le confirmera |
 | | **3. L'équation** | | |
 | 9 | `bilan` Q | Système {solide}, référentiel terrestre supposé galiléen, axe horizontal, frottements négligeables ; P⃗, R⃗, F⃗ dessinés. « Le long de l'axe, il reste… » | ✓ « F⃗ seule » · ✗ « F⃗ et R⃗ » (+6) · ✗ « F⃗ et P⃗ » (+6) |
-| 10 | `signe` Q | x compté depuis O, où le ressort n'est pas déformé. « La projection de F⃗ sur l'axe est… » | ✓ F_x = −K·x · ✗ F_x = K·x (EQD) · ✗ F_x = −K·X_m (+7). `apres` : x > 0 donne F_x < 0 ; x < 0 donne F_x > 0. Le signe moins dit « vers O » |
+| 10 | `signe` Q | x compté depuis O, où le ressort n'est pas déformé. « La projection de F⃗ sur l'axe est… » | ✓ F_x = −K·x · ✗ F_x = K·x (EQD) · ✗ F_x = K·X_m (+7). `apres` : x > 0 donne F_x < 0 ; x < 0 donne F_x > 0. Le signe moins dit « vers O » |
 | 11 | `ed` D, Q | −K·x = m·a_x et a_x = ẍ. « On obtient : » | ✓ ẍ + (K/m)·x = 0 · ✗ ẍ − (K/m)·x = 0 (EQD) · ✗ ẍ + (m/K)·x = 0 (FORM). `apres` : le leurre au signe moins donnerait un solide qui s'éloigne sans revenir |
 | 12 | `verif` D, Q | La courbe tracée ressemble à un cosinus d'amplitude X_m et de période T₀. On essaie x = X_m·cos(2πt/T₀ + φ) ; φ règle le départ, on y revient. On dérive deux fois. « ẍ = ? » | ✓ −(2π/T₀)²·x · ✗ (2π/T₀)²·x (+8) · ✗ −(2π/T₀)·x (+8). `apres` : le mouvement est rectiligne sinusoïdal |
-| 13 | `t0` D, Q | On compare avec l'équation : (2π/T₀)² = K/m. « T₀ = ? » | ✓ 2π√(m/K) · ✗ 2π√(K/m) (FORM) · ✗ √(m/K)/(2π) (FORM). `apres` : X_m n'y est pas : le pari de l'étape 8 est expliqué. Fréquence propre f₀ = 1/T₀. Dans le circuit LC, L et 1/C jouaient les rôles de m et K |
+| 13 | `t0` D, Q | On compare avec l'équation : (2π/T₀)² = K/m. « T₀ = ? » | ✓ 2π√(m/K) · ✗ 2π√(K/m) (FORM) · ✗ √(K/m)/(2π) (c'est f₀). `apres` : X_m n'y est pas : le pari de l'étape 8 est expliqué. Fréquence propre f₀ = 1/T₀. Dans le circuit LC, L et 1/C jouaient les rôles de m et K |
 | | **4. Des réglages** | | |
 | 14 | `masse` Q | m devient 4m, même ressort. « La période devient… » | ✓ « deux fois plus grande » · ✗ « quatre fois plus grande » (+9) · ✗ « la même » (+22) |
 | 15 | `trois-reglages` M | Curseurs m, K, X_m ; T₀ et f₀ affichés ; K = 10 N·m⁻¹ au départ. Défi : obtenir T₀ = 2,0 s sans toucher à K | Réussi quand T₀ affichée vaut 2,0 s avec K = 10 (m = 1,00 ou 1,05 kg, pas de 0,05). Si K a changé, le message le dit. `apres` : X_m n'y a rien changé |
 | 16 | `rappel` V, pause | Sans la leçon sous les yeux : « Un solide de 0,40 kg, un ressort de 10 N·m⁻¹. T₀ = ? » | ✓ 1,3 s · ✗ 31 s (FORM) · ✗ 0,20 s (FORM, 2π oublié). **Position : 16/36, 44 %** |
 | | **5. La vitesse et l'accélération** | | |
 | 17 | `v-t` D, Q | x = X_m·cos(2πt/T₀ + φ). « v_x = dx/dt = ? » | ✓ −(2π/T₀)·X_m·sin(2πt/T₀ + φ) · ✗ (2π/T₀)·X_m·sin(2πt/T₀ + φ) (+8) · ✗ −X_m·sin(2πt/T₀ + φ) (+8). `apres` : V_max = 2πX_m/T₀ |
-| 18 | `phase` D, Q | Autre lancer : à t = 0, x = X_m/2 et le solide va vers la droite. Lignes : cos φ = 1/2 ; v(0) = −(2π/T₀)·X_m·sin φ. « φ = ? » | ✓ −π/3 · ✗ +π/3 (PHASE) · ✗ −π/6 (+12). `apres` : cos φ laisse deux angles ; v(0) > 0 demande sin φ < 0 |
+| 18 | `phase` D, Q | Autre lancer : à t = 0, x = X_m/2 et le solide va vers la droite. Lignes : cos φ = 1/2 ; v(0) = −(2π/T₀)·X_m·sin φ. « φ = ? » | ✓ −π/3 · ✗ +π/3 (PHASE) · ✗ +π/6 (+12). `apres` : cos φ laisse deux angles ; v(0) > 0 demande sin φ < 0 |
 | 19 | `vitesse-courbe` Q | La courbe x(t) ; A est une crête, B le passage par zéro en descendant. « En B, v_x est… » | ✓ « négative » · ✗ « nulle » (+13) · ✗ « positive » (+13). `apres` : v_x est la pente de x ; en B elle est la plus raide |
 | 20 | `accel-courbe` Q | Même courbe. « En A, l'accélération a_x est… » | ✓ « négative » · ✗ « nulle » (+18) · ✗ « positive » (+14). `apres` : ẍ = −(K/m)·x, toujours du signe opposé à x ; la force y vaut F_x = −K·X_m = −0,50 N |
 | 21 | `lire-v` Q | Une courbe v_x(t) à lire : amplitude 0,20 m·s⁻¹, période 2,0 s. « X_m = ? » | ✓ 6,4 cm · ✗ 20 cm (+15) · ✗ 63 cm (+16). `apres` : X_m = V_max·T₀/(2π) |
 | 22 | `raideur` D, Q | m = 200 g, 20 oscillations en 10 s. Ligne 1 : T₀ = 0,50 s. Ligne 2 : T₀² = 4π²·m/K. « K = ? » | ✓ 32 N·m⁻¹ · ✗ 2,5 N·m⁻¹ (+16, carrés oubliés) · ✗ 32 000 N·m⁻¹ (+1, grammes) |
 | | **6. Le frottement** | | |
-| 23 | `amorti-pari` P | Le solide traîne une plaque dans l'eau. « D'une oscillation à la suivante… » | « l'amplitude diminue, la durée presque pas » · ✗ « l'amplitude et la durée diminuent » (AMO-1) · ✗ « la durée diminue, l'amplitude presque pas » (AMO-1). `apres` : la pseudo-période T est voisine de T₀ quand l'amortissement est faible |
+| 23 | `amorti-pari` P | Le solide traîne une plaque dans l'eau. « D'une oscillation à la suivante… » | « l'amplitude diminue, la durée reste la même » · ✗ « l'amplitude et la durée diminuent » (AMO-1) · ✗ « la durée diminue, l'amplitude reste la même » (AMO-1). `apres` : la pseudo-période T est voisine de T₀ quand l'amortissement est faible |
 | 24 | `regimes` Q | Trois courbes sans nom : oscille en décroissant ; revient sans dépasser zéro ; oscille sans décroître. « La courbe du plus fort frottement est celle qui… » | ✓ « revient sans osciller » · ✗ « oscille en décroissant » (AMO-2) · ✗ « garde son amplitude » (AMO-3). `apres` : apériodique, pseudo-périodique, périodique |
 | 25 | `types` Q | Sur une table sèche, le frottement garde la même valeur ; dans l'eau, il grandit avec la vitesse. Deux suites de crêtes : I (4,0 ; 3,2 ; 2,4 ; 1,6 cm), II (4,0 ; 2,8 ; 2,0 ; 1,4 cm). « La table sèche a donné… » | ✓ « la suite I » · ✗ « la suite II » (AMO-4) · ✗ « l'une ou l'autre » (AMO-4). `apres` : frottement solide, enveloppe droite ; frottement fluide, enveloppe courbe. Au bac, on reconnaît la **forme** de l'enveloppe ; comparer différences et rapports est une aide [DÉDUIT] |
 | | **7. Un moteur au bout du ressort** | | |
@@ -136,8 +136,8 @@ enveloppes) ; `courbe` jeu `resonance` (`rlc-force-scenes-b.js`) avec l'amplitud
 | 31 | `svt19-b` Q | Figure 3, à lire : ẍ(0) et T₀ ne sont pas donnés avant la réponse ; π² = 10. « X_m = ? » | ✓ 4 cm · ✗ 40 cm (+15) · ✗ 13 cm (+15, un seul facteur 2π/T₀). `apres` : K = 2,4 N·m⁻¹ |
 | 32 | `svt19-c` Q | Question 2 : « les instants où la vitesse de G est maximale », sur [0 ; 3 s]. « Ce sont les instants où… » | ✓ « ẍ = 0 » · ✗ « ẍ est la plus grande » (+13) · ✗ « ẍ est la plus petite » (+13). `apres` : 0,5 s, 1,5 s, 2,5 s ; V = 2πX_m/T₀ ≈ 0,13 m·s⁻¹. En comptant le signe de v_x, seul 1,5 s convient : le dire |
 | 33 | `pc23` Q | PC 2023 R, figure 3 : x(0) = 1 cm, X_m = 2 cm, T₀ = 0,4 s, lancé « dans le sens négatif ». « φ = ? » | ✓ +π/3 · ✗ −π/3 (PHASE) · ✗ +π/6 (+12). `apres` : question 3, à faire sur la copie : K = 4π²·m/T₀² |
-| 34 | `sm22` Q | SM 2022 R, figure 5, et les affirmations de 2-3 citées ; la première oscillation finit à 0,4 s. « Est juste : » | ✓ « l'affirmation c » · ✗ « l'affirmation b » (+17) · ✗ « l'affirmation d » (AMO-2). `apres` : a est fausse aussi, donc une seule est juste : 1. Le sujet demande encore de vérifier que l'amortissement est fluide |
-| 35 | `retour` D, Q | Siège et astronaute : on connaît K, on chronomètre T₀. « La masse est… » | ✓ K·T₀²/(4π²) · ✗ K·T₀/(2π) (FORM) · ✗ 4π²·K/T₀² (FORM). `apres` : K = 600 N·m⁻¹, 10 oscillations en 23 s : 80 kg, dont 10 kg de siège. L'ampleur n'a jamais servi. Phrase forte : « Le ressort mesure la masse par le temps. » |
+| 34 | `sm22` Q | SM 2022 R, figure 5, et les affirmations de 2-3 citées ; la première oscillation finit à 0,4 s. « Est juste : » | ✓ « c : elles sont libres » · ✗ « b : elles sont forcées » (+17) · ✗ « d : elles sont apériodiques » (AMO-2). `apres` : a est fausse aussi, donc une seule est juste : 1. Le sujet demande encore de vérifier que l'amortissement est fluide |
+| 35 | `retour` D, Q | Siège et astronaute : on connaît K, on chronomètre T₀. « La masse est… » | ✓ K·T₀²/(4π²) · ✗ 4π²·T₀²/K (FORM) · ✗ 4π²·K/T₀² (FORM). `apres` : K = 600 N·m⁻¹, 10 oscillations en 23 s : 80 kg, dont 10 kg de siège. L'ampleur n'a jamais servi. Phrase forte : « Le ressort mesure la masse par le temps. » |
 | 36 | `fin`, scène `end` | Ce que tu as compris, en sept lignes ; le bilan et les renvois piège par piège | |
 
 Étape modèle rédigé : 29, avec un retour à chaque ligne. Sujets PC et SM en parcours SVT (33, 34) : la scène dit « Sujet PC », « Sujet SM », « notion à ton programme ».
@@ -161,7 +161,7 @@ Identifiants de `content/pc/systemes-oscillants/items.yaml` ; « + » : ajoutée
 | AMO-4 | un seul type de frottement, ou jugé à la rapidité | **`types`** |
 | RES-1 | condition de résonance mal comprise | **`resonance-pari`** |
 | RES-2 | rôle de l'amortissement inversé | **`resonance-amorti`** |
-| RES-3 | excitateur et résonateur confondus | **`excitateur`** ; gabarit 7 |
+| RES-3 | excitateur et résonateur confondus | **`excitateur`** ; gabarit 8 |
 | +1, +2 | cm ou g non convertis ; raideur divisée par l'allongement | `sav-ressort`, `raideur` |
 | +3 | plus d'écart, plus de force, donc plus court | **`amplitude-pari`** |
 | +4, +5 | la force dépend du mouvement : dans son sens, ou nulle à l'arrêt ; la force s'inverse avant O | `sens-rappel` ; `milieu-pari` |
@@ -219,7 +219,7 @@ Tolérance 2 % sur un calcul, 12 % sur une lecture. Rejet : un leurre à moins d
 | 1 | `oe-periode` | R, 1 | m ∈ [50 ; 800] g, K ∈ [5 ; 60] N·m⁻¹ : T₀, f₀ ; ou n oscillations en Δt et m donnés : K | 1.4.4.11 ; 1.4.3.11 | FORM, +1, +11, +16 |
 | 2 | `oe-facteur` | R, 1 | m, K ou X_m multipliés par 2, 4, 9 : que devient T₀ ? | 1.4.4.11 ; 1.4.3.11 | ISO, RAID, +9 |
 | 3 | `oe-lire-x` | R, 2 | courbe x(t) sur quadrillage : X_m, T₀, φ parmi 0, π, ±π/2, ±π/3, puis x(t) | 1.4.4.6, 9 ; 1.4.3.6, 9 | PHASE, +10, +11, +12 |
-| 4 | `oe-ed` | P, 2 | démonstration à trous, sens de l'axe tiré : bilan, projection, équation, T₀ | 1.4.4.7, 10 ; 1.4.3.7, 10 | EQD, +6, +8 |
+| 4 | `oe-ed` | P, 2 | démonstration à trous, sens de l'axe tiré : bilan, projection, équation, T₀ | 1.4.4.5, 7, 10 ; 1.4.3.5, 7, 10 | EQD, +6, +8 |
 | 5 | `oe-lire-va` | P, 3 | v(t) ou ẍ(t) donnée : T₀, X_m, φ, puis K ; force de rappel à un instant (forme SVT 2019 N, 2024 N) | 1.4.4.5, 6, 8, 11 ; 1.4.3.5, 6, 8, 11 | +13, +14, +15 |
 | 6 | `oe-mesures` | E, 2 | chronométrages pour plusieurs masses, dispersion comprise : T₀, K, puis une prévision (TP 5) | 1.4.4.11 ; 1.4.3.11 | +1, +9 |
 | 7 | `oe-amorti` | E, 2 | un enregistrement amorti : le régime, la pseudo-période, le type d'amortissement | 1.4.4.3, 4, 12 ; 1.4.3.3, 4, 12 | AMO-1, AMO-2, AMO-4 |

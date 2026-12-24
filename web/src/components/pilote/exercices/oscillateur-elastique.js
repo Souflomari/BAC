@@ -76,7 +76,7 @@ function figMontage(s, cote) {
 function figResonance(inv) {
   const x0 = 40, yb = 190, X = (t) => x0 + t * 110, amp = (t, z) => { if (t < 0.02) return 0; const r = 1 / t; return 1 / Math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2); };
   const tr = (z, w, da) => { let d = ""; for (let i = 0; i <= 260; i++) { const t = (3.1 * i) / 260; d += `${i ? "L" : "M"}${X(t).toFixed(1)} ${(yb - amp(t, z) * 30).toFixed(1)}`; } return `<path d="${d}" fill="none" stroke="${ENC}" stroke-width="${w}"${da ? ' stroke-dasharray="9 6"' : ""}/>`; };
-  const g = fl(x0, yb, x0, 12, ENC, 2) + fl(x0, yb, 394, yb, ENC, 2) + txt(x0 + 12, 24, "amplitude", "start") + txt(392, yb + 24, "période de l’excitateur", "end") + tr(0.11, 3.2) + tr(0.33, 3.2, 1) + txt(X(1.22), 80, inv ? "Q" : "P", "start", ENC, 20) + txt(X(1.75), 175, inv ? "P" : "Q", "start", ENC, 20);
+  const g = fl(x0, yb, x0, 12, ENC, 2) + fl(x0, yb, 394, yb, ENC, 2) + txt(x0 + 12, 24, "amplitude", "start") + txt(392, yb + 24, "période de l’excitateur", "end") + tr(0.11, 3.2) + tr(0.33, 3.2, 1) + txt(X(1.22), 80, inv ? "Q" : "P", "start", ENC, 20) + txt(X(0.94), 174, inv ? "P" : "Q", "start", ENC, 20);
   return svg(400, 222, `Deux courbes de résonance : ${inv ? "Q" : "P"}, en trait plein, haute et étroite ; ${inv ? "P" : "Q"}, en tirets, basse et large`, g);
 }
 
@@ -148,7 +148,7 @@ const GABARITS = [
             [1000 * K, "Tu as laissé la masse en grammes.", "grammes non convertis"],
             [m / t.T ** 2, "Tu as oublié le facteur $4\\pi^2$.", "2π oublié"],
             [t.T ** 2 / (4 * PI * PI * m), "Tu as trouvé l’inverse de $K$.", "facteur du mauvais côté"]], "K = 4π²·m/T₀²")],
-          correction: [corT, { tex: `T_0^2=4\\pi^2\\,\\dfrac{m}{K}\\ \\Rightarrow\\ K=\\dfrac{4\\pi^2\\,m}{T_0^2}=${nb(K)}${NM}`, r: "$m$ en kilogrammes" }],
+          correction: [corT, { tex: `T_0^2=4\\pi^2\\,\\dfrac{m}{K}\\ \\Rightarrow\\ K=\\dfrac{4\\pi^2\\,m}{T_0^2}=${nb(K)}${NM}`, r: "$m$ en kilogrammes ; calcul fait avec la valeur non arrondie de $T_0$" }],
         };
       }
       const M = (t.K * t.T ** 2) / (4 * PI * PI);
@@ -273,7 +273,7 @@ const GABARITS = [
           qcm(h, "On remplace $x$ par $X_m\\cos\\left(\\dfrac{2\\pi}{T_0}t+\\varphi\\right)$ dans l’équation. On trouve…", `$T_0^2=\\dfrac{4\\pi^2\\,${m}}{${k}}$`, FT, "l’expression de T₀"),
         ],
         correction: [
-          { tex: `\\vec P+\\vec R+\\vec F=${m}\\,\\vec a_G`, r: "deuxième loi de Newton ; $\\vec P$ et $\\vec R$ sont verticales, leur projection sur l’axe est nulle" },
+          { tex: `\\vec P+\\vec R+\\vec F=${m}\\,\\vec a_G`, r: "système : le solide ; $\\vec P$ et $\\vec R$ sont verticales, leur projection sur l’axe est nulle" },
           { tex: `F_x=-${k}\\,x=${nb(F, 3)}${u("N")}`, r: `ici $x=${X}${u("cm")}$, car l’axe va vers la ${s > 0 ? "droite" : "gauche"}` },
           { tex: `-${k}\\,x=${m}\\,\\ddot x\\ \\Rightarrow\\ \\ddot x+\\dfrac{${k}}{${m}}\\,x=0`, r: "le sens de l’axe ne change pas l’équation" },
           { tex: `\\ddot x=-\\left(\\dfrac{2\\pi}{T_0}\\right)^2x\\ \\Rightarrow\\ \\left(\\dfrac{2\\pi}{T_0}\\right)^2=\\dfrac{${k}}{${m}}`, r: "on dérive le cosinus deux fois" },
@@ -357,7 +357,7 @@ const GABARITS = [
           nombre(`Prévoir la période propre pour une masse de $${t.m2}${u("g")}$.`, T2, { rel: 0.05 }, "s", "La période suit la racine carrée de la masse.", [[(t.T * t.m2) / t.ms[t.i], "La période n’est pas proportionnelle à la masse. Vérifie dans le tableau : de 100 à 400 g, la durée est-elle multipliée par 4 ?", "période proportionnelle à la masse"]], "T₀ suit la racine de m"),
         ],
         correction: [
-          { tex: `T_0=\\dfrac{${t.d[t.i].toFixed(1).replace(".", "{,}")}}{10}=${nb(t.T)}${u("s")}`, r: "chronométrer 10 oscillations réduit l’erreur de mesure" },
+          { tex: `T_0=\\dfrac{${t.d[t.i].toFixed(1).replace(".", "{,}")}}{10}=${netT(t.T)}${u("s")}`, r: "chronométrer 10 oscillations réduit l’erreur de mesure" },
           { tex: `K=\\dfrac{4\\pi^2\\,m}{T_0^2}=${nb(K)}${NM}`, r: "une autre colonne donne une valeur voisine : les mesures ne sont jamais parfaites" },
           { tex: `T_0'=2\\pi\\sqrt{\\dfrac{${netT(t.m2 / 1000)}}{${nb(K)}}}=${nb(T2)}${u("s")}`, r: "calcul fait avec la valeur non arrondie de $K$" },
         ],
