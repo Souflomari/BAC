@@ -1,0 +1,32 @@
+/* eslint-disable */
+// @ts-nocheck
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "sav-test": "Assieds-toi dans une voiture qui tourne, compteur bloqué. Sens-tu quelque chose qui te pousse ? Alors l’accélération n’est pas nulle. Maintenant regarde les unités : une accélération est en m·s⁻². Avec des m·s⁻¹ et des mètres, quelle combinaison donne des m·s⁻² ?",
+  "poids": "Oublie les 9,11 et les 8,0 : ne garde que les puissances de dix. La masse est en 10^{−31}, et *g* vaut 10. Le poids est donc en 10 puissance combien ? La force est en 10^{−16}. Lequel de ces deux exposants est le plus bas ?",
+  "e-u-d": "Imagine un escalier de 200 V à monter en 4 cm. « Volts par mètre » veut dire : combien de volts on monterait en un mètre entier, au même rythme. Un mètre, c’est 25 fois 4 cm. Trouves-tu un nombre plus grand ou plus petit que 200 ?",
+  "analogie": "Pose ton doigt sur la figure, sur l’électron. Dans quelle direction la force le pousse-t-elle : le long des plaques, ou vers une plaque ? Une seule des deux coordonnées de la vitesse change. Ensuite, pense à *a* = *F*/*m* : la force seule suffit-elle ?",
+  "trajectoire-e": "Prends des nombres simples : |*q*|·*E*/*m* = 2, *v*_{0} = 2, *x* = 4. L’électron met *t* = 4/2 = 2 s. Il monte de ½ × 2 × 2² = 4. Remplace dans chaque réponse, avec |*q*|·*E* = 2 et *m* = 1 : laquelle donne 4 ?",
+  "sortie": "Dessine un couloir large de 4 cm. Tu marches au milieu. Combien de centimètres peux-tu faire vers la gauche avant de toucher le mur ? Est-ce la largeur du couloir ? Sa longueur compte-t-elle ?",
+  "deflexion": "Dessine un triangle rectangle : la base va du milieu des plaques à l’écran, la hauteur est *D*. L’angle au milieu des plaques est θ. Mets θ = 45° : la hauteur est alors égale à la base. Quelle réponse donne *D* = base ?",
+  "double-vitesse": "Deux effets se multiplient. Deux fois plus lent, l’électron reste deux fois plus longtemps entre les plaques : *v*_{y} double. Et *v*_{0}, à côté, est divisée par deux. Que devient alors la pente *v*_{y}/*v*_{0} ?",
+  "sens-main": "Autre méthode : un tire-bouchon. Tourne-le de *v⃗* vers *B⃗*, par le plus court chemin. Ici *v⃗* va vers la droite et *B⃗* s’enfonce dans la feuille. Pose la feuille sur la table : *v⃗* va vers ta droite, *B⃗* vers le sol. Une vis tournée de la droite vers le sol avance-t-elle vers toi, ou loin de toi ? Sur la feuille, c’est de quel côté ?",
+  "sens-electron": "Garde le résultat d’avant : pour *q* > 0, la flèche montait. Multiplie maintenant ce vecteur par −1. Un vecteur multiplié par −1 garde sa direction. Que devient son sens ?",
+  "tangente": "Fais tourner une pierre au bout d’une ficelle, à vitesse constante. La ficelle tire vers ta main. Tire-t-elle vers l’avant de la pierre, dans le sens où elle avance ? La force de Lorentz joue le rôle de la ficelle. Quelle part de cette force est le long du mouvement ?",
+  "rayon": "Teste avec ce que tu as vu : champ doublé, cercle deux fois plus petit. Remplace *B* par 2·*B* dans chaque réponse. Laquelle se divise par deux ? S’il en reste deux, compte les *v*_{0} : à gauche *v*_{0}², à droite *v*_{0}. Combien en reste-t-il ?",
+  "rappel": "Fais-le en deux temps. D’abord le sens : l’électron est négatif, le proton positif. Est-ce la même flèche ? Ensuite la longueur : dans |*q*|·*v*·*B*, une seule des trois lettres a changé. Par combien ?",
+  "deux-ions": "Deux chariots identiques attachés ensemble, chacun tiré par son propre élastique. L’ensemble pèse deux fois plus, et il est tiré deux fois plus fort. Tourne-t-il plus large qu’un chariot tout seul ?",
+  "lire-trace": "Suppose d’abord que la charge est positive. Main droite : doigts vers la droite, paume vers toi. Où va le pouce ? La trace aurait dû se courber de ce côté. Regarde la figure : est-ce le cas ?",
+  "deflexion-b": "Prends un cas extrême : un couloir très étroit. ℓ est presque nul, et l’électron n’est presque pas dévié : θ est presque 0. Quel rapport devient presque nul ? Et parmi sin et cos, lequel vaut 0 quand θ = 0 ?",
+  "ecran-b": "Éclaire un mur avec une lampe de poche, puis tourne-la d’un petit angle. Plus le mur est loin, plus la tache se déplace. Dans quelle réponse *D* grandit-elle quand l’écran s’éloigne, et aussi quand θ grandit ?",
+  "bac": "Imagine que tu vois une voiture prendre un virage, de haut. Sans rien savoir du moteur, tu sais de quel côté elle est poussée. Comment ? Que te montre la figure 1, au voisinage de O ?",
+  "bac-a": "Contrôle les unités. À droite, il faut une force : charge × vitesse × champ. À gauche, masse × accélération. L’accélération d’un virage, en m·s⁻², s’écrit avec combien de fois la vitesse ?",
+  "bac-b": "Écris les deux rayons l’un sous l’autre, sans rien simplifier. Pour Li⁺, au dénominateur : *e*·*B*. Pour X²⁺, que mets-tu à la place de *e* ? Divise ensuite le second par le premier : où se retrouve le 2 ?",
+  "sm16-a": "Suis la droite (T) avec le doigt, sur la figure. Où commence-t-elle, sur l’axe ? Où finit-elle ? La distance horizontale entre ces deux points porte une lettre. Laquelle ?",
+  "sm16-b": "Pars de la fin : le faisceau va tout droit. La force électrique tire vers (P), en haut. La force magnétique doit donc tirer vers où ? L’électron est négatif : *v⃗* ∧ *B⃗* est de l’autre côté. Cherche avec la main droite la paume qui convient.",
+  "sm16-c": "Remplace *V*_{0} par *U*/(ℓ·*B*) dans la première ligne, avec le carré sur tout. Écris *U*² en haut, ℓ²·*B*² en bas. Puis barre ce qui est à la fois en haut et en bas : une fois *U*, une fois ℓ. Que reste-t-il ?",
+  "sm21": "Pense à la portée d’un projectile : *v*_{0}²·sin 2α/*g*. Ici, le proton revient à la même hauteur, à la distance *L*. À la place de *g*, il y a *e*·*U*_{0}/(*m*_{p}·*d*). Écris *L* = portée, puis isole *U*_{0}.",
+  "q1": "Lis la phrase de la copie pour un proton, puis pour un électron. Les deux particules, lancées de la même façon, seraient-elles poussées du même côté ? Qu’as-tu vu quand on a remplacé la charge positive ?",
+  "q2": "Un voisin te dit : « *R* est constant, parce que *V* est constante. » Demande-lui : comment le sais-tu ? Quelle projection de la deuxième loi répond à cette question ? Est-elle dans la copie ?",
+  "q3": "Refais le dessin à l’échelle : deux plaques à 2,0 cm l’une de l’autre, et l’électron qui entre au milieu. Marque un point 1,5 cm plus haut que l’entrée. Est-il entre les plaques ?",
+};
