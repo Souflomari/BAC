@@ -11,7 +11,7 @@ const OR = "den.ordre-mal-retire", HB = "den.haut-bas-differents", OP = "cond.ar
 const L = {
   "des valeurs crues également probables": EG, "une valeur oubliée, ou de trop": VO, "valeur et probabilité confondues": VP, "une perte comptée positive": PS, "l’espérance prise pour la moyenne simple": MS,
   "le carré mal placé": CA, "la variance à l’envers": CA, "les échecs oubliés": EC, "le nombre de chemins oublié": CH, "les paramètres confondus": NP, "loi binomiale mal reconnue": BR, "un événement mal traduit": EV,
-  "un tirage mal compté": "-", "la somme non contrôlée": SO, "l’urne qui change, oubliée": UN,
+  "un tirage mal compté": "-", "la somme non contrôlée": SO, "l’urne qui change, oubliée": UN, "des probabilités ajoutées à tort": OP, "un chemin arrêté trop tôt": "-", "la formule de V(X) incomplète": NP,
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/variable-aleatoire.js");
 const { hasard } = await import("../../src/components/pilote/exercices/hasard.js");

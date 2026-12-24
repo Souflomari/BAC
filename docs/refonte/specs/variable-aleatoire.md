@@ -476,6 +476,8 @@ Le plan relu d'un œil critique, tous ses calculs refaits (justes), les cinq suj
 | `seul-arret` | une somme, qui dépasse 1 | 2/6 × 4/5 ✓ ; 2/6 × 4/6 ; C₂¹ × 2/6 × 4/6 |
 | `cartes` | les cartes répétaient les options | la scène montre les trois questions à poser, sans réponse |
 
+Exercices : le plan refusait un dénominateur final au-dessus de 1 000. La règle ne vaut que pour les lois ; une loi binomiale la dépasse vite (16 875), et la valeur décimale à 0,001 près est acceptée partout.
+
 La scène `loi` n'a pas de `sig` : aucune étape ne s'en sert.
 
 Changé en écrivant :

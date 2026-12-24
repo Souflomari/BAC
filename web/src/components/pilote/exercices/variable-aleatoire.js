@@ -16,7 +16,7 @@ import { bin, binom, comb, depuis, esp, esp2, fois, loi, memes, pareil, plus, pr
 const LOI = ["maths-sexp 2.5.5", "maths-sm 2.3.5"], BIN = ["maths-sexp 2.5.6", "maths-sm 2.3.7"];
 const E = {
   egal: "des valeurs crues également probables", valeur: "une valeur oubliée, ou de trop", melange: "valeur et probabilité confondues", signe: "une perte comptée positive", simple: "l’espérance prise pour la moyenne simple",
-  carre: "le carré mal placé", signeV: "la variance à l’envers", echecs: "les échecs oubliés", chemins: "le nombre de chemins oublié", np: "les paramètres confondus", faux: "loi binomiale mal reconnue", evt: "un événement mal traduit", compte: "un tirage mal compté", somme: "la somme non contrôlée", urne: "l’urne qui change, oubliée",
+  carre: "le carré mal placé", signeV: "la variance à l’envers", echecs: "les échecs oubliés", chemins: "le nombre de chemins oublié", np: "les paramètres confondus", faux: "loi binomiale mal reconnue", evt: "un événement mal traduit", compte: "un tirage mal compté", somme: "la somme non contrôlée", urne: "l’urne qui change, oubliée", ajout: "des probabilités ajoutées à tort", court: "un chemin arrêté trop tôt", fv: "la formule de V(X) incomplète",
 };
 const nTex = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,");
 const fr = ([a, b]) => (b === 1 ? nTex(a) : a < 0 ? `-\\dfrac{${nTex(-a)}}{${nTex(b)}}` : `\\dfrac{${nTex(a)}}{${nTex(b)}}`);
@@ -35,6 +35,7 @@ const nombre = (q, f, L, indice, { unite = LIRE, tol = 0.001, p = false } = {}) 
   pieges: L.reduce((a, [g, fb, erreur]) => { const v = val(g); return Number.isFinite(v) && v !== 0 && Math.abs(v - val(f)) > 2 * tol && a.every((x) => Math.abs(x.v - v) > 2 * tol) ? [...a, { v, fb: p && v > 1 ? `${fb} Et une probabilité ne dépasse jamais 1.` : fb, erreur }] : a; }, []),
 });
 const proba = (q, f, L, indice) => nombre(q, f, L, indice, { p: true });
+const reste = (k) => (k === 1 ? "l’autre" : "les autres");
 const mot = (k) => ["zéro", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"][k];
 const bl = (k, c) => `${mot(k)} boule${k > 1 ? "s" : ""} ${c}${k > 1 ? "s" : ""}`;
 const Maj = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -88,13 +89,13 @@ export const EXERCICES = [
             [liste(suiteDe(1, hi + 1)), `Deux choses à revoir : la valeur $0$ existe, et la valeur $${hi + 1}$ est impossible.`, E.valeur]], `Combien de boules ${c}s au minimum ? Et au maximum ?`),
           proba(`Que vaut $p(X=${k})$ ?`, prob(L, k), [
             [[1, L.x.length], "Les valeurs de $X$ n’ont pas la même chance. Ce sont les tirages qui ont la même chance.", E.egal],
-            [[comb(r, k), T], `Tu as choisi les ${c}s seulement. Il faut aussi choisir les autres boules.`, E.compte],
-            [[comb(r, k) + comb(b, m - k), T], "Les unes, puis les autres : on multiplie, on n’ajoute pas.", E.compte]], `Choisis d’abord ${k > 1 ? `les ${k} boules ${c}s` : `la boule ${c}`}, puis les autres.`),
+            [[comb(r, k), T], `Tu as choisi ${k > 1 ? `les ${c}s` : `la ${c}`} seulement. Il faut aussi choisir ${m - k > 1 ? "les autres boules" : "l’autre boule"}.`, E.compte],
+            [[comb(r, k) + comb(b, m - k), T], "Les unes, puis les autres : on multiplie, on n’ajoute pas.", E.compte]], `Choisis d’abord ${k > 1 ? `les ${mot(k)} boules ${c}s` : `la boule ${c}`}, puis ${reste(m - k)}.`),
           proba(`Quelle est la probabilité de tirer au moins une boule ${c} ?`, au, [
             [prob(L, 1), "C’est « exactement une ». Deux ou plus conviennent aussi.", E.evt], [prob(L, 0), "C’est le contraire : aucune.", E.evt]], `Le contraire est plus court : aucune boule ${c}.`),
         ],
         correction: [
-          { t: `$X$ prend les valeurs ${liste(L.x)}.` },
+          { t: `$X$ prend les valeurs ${liste(L.x)} : on peut ne tirer que des ${d}s, et ${r > m ? `on ne tire que ${mot(m)} boules` : `il n’y a que ${mot(r)} ${c}s`}.` },
           { tex: `p(X=${k})=\\dfrac{${C(r, k)}\\times ${C(b, m - k)}}{${C(n, m)}}=${frS(prob(L, k))}`, r: "Tirage simultané, boules indiscernables : tous les tirages ont la même chance." },
           { tex: `p(X\\geq 1)=1-p(X=0)=1-${fr(prob(L, 0))}=${frS(au)}`, r: `Aucune boule ${c} : ${mot(m)} boules ${d}s.` },
           { tex: L.x.map((x, i) => `\\dfrac{${L.n[i]}}{${T}}`).join("+") + "=1", r: "Contrôle : la somme de toutes les probabilités de la loi." },
@@ -106,34 +107,34 @@ export const EXERCICES = [
   /* 2 — l'espérance : un jeu, ou une loi à compléter */
   {
     id: "esperance", titre: "L’espérance", niveau: 1, capacites: LOI,
-    erreurs: [E.egal, E.signe, E.simple, E.melange, E.somme, E.evt],
+    erreurs: [E.egal, E.signe, E.simple, E.melange, E.somme, E.evt, E.compte],
     gen(h) {
       if (h.pick([true, false])) {
-        const [k, a, c] = tirer(() => [h.pick([1, 2]), h.int(4, 30), h.int(2, 9)], ([k, a, c]) => { const e = [k * a - (6 - k) * c, 6], z = (c * (6 - k)) / k; return Number.isInteger(z) && z !== a && a !== c && e[0] % 6 !== 0 && loin(e, [a - c, 2], [k * a + (6 - k) * c, 6], [k, 6], [k * a - k * c, 6]); });
+        const [k, a, c] = tirer(() => [h.pick([1, 2]), h.int(4, 30), h.int(2, 9)], ([k, a, c]) => { const e = [k * a - (6 - k) * c, 6], z = (c * (6 - k)) / k; return Number.isInteger(z) && z !== a && a !== c && e[0] % 6 !== 0 && loin(e, [a - c, 2], [k * a + (6 - k) * c, 6], [k, 6], [k * a - k * c, 6], [(6 - k) * a - k * c, 6]); });
         const G = depuis(suiteDe(1, 6).map((f) => (f > 6 - k ? a : -c))), e = esp(G), z = (c * (6 - k)) / k, faces = k === 1 ? "6" : "5 ou 6";
         const o = (u, v, s) => `$p(G=${a})=\\dfrac{${u}}{6}$ et $p(G=${s < 0 ? "-" : ""}${c})=\\dfrac{${v}}{6}$`;
         return {
           enonce: `<p>On lance un dé équilibré. Si l’on obtient ${faces}, on gagne ${a} points. Sinon, on perd ${c} points.</p><p>$G$ est le nombre de points gagnés en une partie. Une perte se compte avec un signe moins.</p>`,
           questions: [
-            qcm(h, "Quelle est la loi de $G$ ?", o(k, 6 - k, -1), [[o(3, 3, -1), `Deux valeurs, mais pas la même chance : ${k === 1 ? "une seule face fait" : "deux faces font"} gagner.`, E.egal], [o(6 - k, k, -1), "Les deux probabilités sont échangées. Compte les faces qui font gagner.", E.melange]], "Compte les faces qui font gagner, puis celles qui font perdre."),
-            nombre("Que vaut l’espérance $E(G)$ ?", e, [[[a - c, 2], "C’est la moyenne simple des deux valeurs. Elles n’ont pas la même chance.", E.simple], [[k * a + (6 - k) * c, 6], "Tu as compté la perte comme un gain. Garde le signe moins.", E.signe], [[k * a - k * c, 6], `Compte les faces qui font perdre : il y en a ${mot(6 - k)}.`, E.egal]], "Chaque valeur est multipliée par sa probabilité, puis on ajoute."),
-            nombre("On garde la même perte. Combien de points faudrait-il gagner pour que l’espérance soit nulle ?", [z, 1], [[[c, 1], "Gagner et perdre n’arrivent pas aussi souvent. Le gain doit payer toutes les pertes.", E.simple], [[(6 * c) / k, 1], `Tu as compté six faces perdantes. Il y en a ${mot(6 - k)}.`, E.egal]], "Imagine six parties, une par face. Combien de points perds-tu en tout ?", { unite: "", tol: 0.01 }),
+            qcm(h, "Quelle est la loi de $G$ ?", o(k, 6 - k, -1), [[o(3, 3, -1), `Deux valeurs, mais pas la même chance : ${k === 1 ? "une seule face fait" : "deux faces font"} gagner.`, E.egal], [o(6 - k, k, -1), "Les deux probabilités sont échangées. Compte les faces qui font gagner.", E.evt]], "Compte les faces qui font gagner, puis celles qui font perdre."),
+            nombre("Que vaut l’espérance $E(G)$ ?", e, [[[a - c, 2], "C’est la moyenne simple des deux valeurs. Elles n’ont pas la même chance.", E.simple], [[k * a + (6 - k) * c, 6], "Tu as compté la perte comme un gain. Garde le signe moins.", E.signe], [[k * a - k * c, 6], `Compte les faces qui font perdre : il y en a ${mot(6 - k)}.`, E.egal], [[(6 - k) * a - k * c, 6], "Les deux probabilités sont échangées. On gagne moins souvent que l’on perd.", E.evt]], "Chaque valeur est multipliée par sa probabilité, puis on ajoute."),
+            nombre("On garde la même perte. Combien de points faudrait-il gagner pour que l’espérance soit nulle ?", [z, 1], [[[c, 1], "Gagner et perdre n’arrivent pas aussi souvent. Le gain doit payer toutes les pertes.", E.simple], [[(6 * c) / k, 1], `Tu as compté six faces perdantes. Il y en a ${mot(6 - k)}.`, E.compte]], "Imagine six parties, une par face. Combien de points perds-tu en tout ?", { unite: "", tol: 0.01 }),
           ],
           correction: [
             { tex: `p(G=${a})=\\dfrac{${k}}{6}\\qquad p(G=-${c})=\\dfrac{${6 - k}}{6}`, r: `Le dé donne ${faces} dans ${k} cas sur 6.` },
             { tex: `E(G)=${a}\\times\\dfrac{${k}}{6}+(-${c})\\times\\dfrac{${6 - k}}{6}=${frS(e)}`, r: "Chaque valeur fois sa probabilité." },
-            { tex: `${k === 1 ? "x" : `${k}x`}=${6 - k}\\times ${c}\\quad\\text{donc}\\quad x=${z}`, r: "Sur six faces, le total gagné doit être égal au total perdu." },
+            { tex: `${k === 1 ? "x" : `${k}x`}=${6 - k}\\times ${c}\\quad\\text{donc}\\quad x=${z}`, r: "$x$ est le gain cherché. Sur six faces, le total gagné doit être égal au total perdu." },
           ],
         };
       }
       const S = h.pick([["le nombre de buts d’une équipe en un match", "Ces nombres sont inventés."], ["le nombre d’enfants d’une famille prise au hasard dans un village", "Ces nombres sont inventés."], ["le nombre de pannes d’une machine en un mois", "Ces nombres sont inventés."]]);
-      const [L, j, s] = tirer(() => { const d = h.pick([10, 20]), n = [0, 0, 0, 0].map(() => h.int(1, d / 2)); return [n.reduce((a, b) => a + b, 0) === d ? loi([0, 1, 2, 3], n, d) : null, h.int(1, 3), h.int(1, 2)]; }, ([L, j, s]) => { if (!L) return false; const e = esp(L), q = L.x.filter((x) => x >= s).reduce((a, x) => a + L.n[x], 0); return j !== s && e[0] % L.d !== 0 && new Set(L.n).size >= 3 && loin(e, simple(L), [mode(L), 1], [1, 1]) && loin([L.n[j], L.d], [1, 4], [L.d - L.n[j], L.d]) && loin([q, L.d], [L.n[s], L.d], [q - L.n[s], L.d]); });
+      const [L, j, s] = tirer(() => { const d = h.pick([10, 20]), n = [0, 0, 0, 0].map(() => h.int(1, d / 2)); return [n.reduce((a, b) => a + b, 0) === d ? loi([0, 1, 2, 3], n, d) : null, h.int(1, 3), h.int(1, 2)]; }, ([L, j, s]) => { if (!L) return false; const e = esp(L), q = L.x.filter((x) => x >= s).reduce((a, x) => a + L.n[x], 0); return j !== s && e[0] % L.d !== 0 && new Set(L.n).size >= 3 && loin(e, simple(L), [mode(L), 1], [1, 1]) && loin([L.n[j], L.d], [1, 4], [L.d - L.n[j], L.d]) && loin([q, L.d], [L.n[s], L.d], [q - L.n[s], L.d], [L.d - q, L.d], [L.d - q + L.n[s], L.d]) && L.n.filter((x) => x === Math.max(...L.n)).length === 1; });
       const e = esp(L), q = L.x.filter((x) => x >= s).reduce((a, x) => a + L.n[x], 0);
       return {
         enonce: `<p>$X$ est ${S[0]}. ${S[1]} Voici sa loi, avec une case vide.</p>${tableau(L.x, L.n.map((n, i) => (i === j ? null : [n, L.d])))}`,
         questions: [
           proba(`Que vaut $p(X=${j})$ ?`, [L.n[j], L.d], [[[1, 4], "Quatre valeurs, mais pas la même chance pour chacune.", E.egal], [[L.d - L.n[j], L.d], "C’est la somme des trois autres. Il faut ce qui manque pour aller à 1.", E.somme]], "Toutes les probabilités d’une loi, ajoutées, font 1."),
-          proba(`Que vaut $p(X\\geq ${s})$ ?`, [q, L.d], [[[L.n[s], L.d], `C’est $X=${s}$ seulement. Les valeurs plus grandes conviennent aussi.`, E.evt], [[q - L.n[s], L.d], `Tu as oublié la valeur $${s}$ elle-même.`, E.evt], [[L.d - q, L.d], "C’est le contraire.", E.evt]], `Quelles valeurs de $X$ sont égales à ${s}, ou plus grandes ?`),
+          proba(`Que vaut $p(X\\geq ${s})$ ?`, [q, L.d], [[[L.n[s], L.d], `C’est $X=${s}$ seulement. Les valeurs plus grandes conviennent aussi.`, E.evt], [[q - L.n[s], L.d], `Tu as oublié la valeur $${s}$ elle-même.`, E.evt], [[L.d - q, L.d], "C’est le contraire : les valeurs plus petites.", E.evt], [[L.d - q + L.n[s], L.d], `C’est $X\\leq ${s}$ : le signe est lu à l’envers.`, E.evt]], `Quelles valeurs de $X$ sont égales à ${s}, ou plus grandes ?`),
           nombre("Que vaut l’espérance $E(X)$ ?", e, [[simple(L), "C’est la moyenne de 0, 1, 2 et 3, sans leurs probabilités.", E.simple], [[mode(L), 1], "C’est la valeur la plus probable, pas la moyenne.", E.simple], [[1, 1], "C’est la somme des probabilités. Multiplie chacune par sa valeur.", E.melange], [[e[0], 4 * L.d], "On ne divise pas par 4 : les probabilités font déjà la moyenne.", E.simple]], "Remplis d’abord la case vide. Puis multiplie chaque valeur par sa probabilité."),
         ],
         correction: [
@@ -153,7 +154,7 @@ export const EXERCICES = [
       const carre = h.pick([true, false]), quatre = h.pick([true, false]);
       const L = tirer(() => { const x = quatre ? [0, 1, 2, 3] : h.pick([[0, 1, 2], [-1, 0, 2], [0, 1, 3], [-1, 1, 2], [1, 2, 4]]), n = x.map(() => h.int(1, 6)); return n.reduce((a, b) => a + b, 0) === 10 ? loi(x, n, 10) : null; }, (L) => {
         const e = esp(L), f = esp2(L), v = varr(L), s = Math.sqrt(val(v));
-        return e[0] % 10 !== 0 && f[0] !== e[0] && (Math.abs(s * 10 - Math.round(s * 10)) < 1e-9) === (carre && quatre) && loin(e, simple(L), f) && loin(f, [e[0] ** 2, 100]) && loin(v, plus(f, [-e[0], 10]), [Math.round(s * 1e4), 1e4], f, [1, 1]) && loin([Math.round(s * 1e4), 1e4], plus(f, [-e[0], 10]), fois(v, [1, 2]));
+        return e[0] % 10 !== 0 && f[0] !== e[0] && (Math.abs(s * 10 - Math.round(s * 10)) < 1e-9) === (carre && quatre) && Math.abs(val(v) - s) > 0.025 && loin(e, simple(L), f) && loin([e[0] ** 2, 100], [L.x.reduce((a, x, i) => a + x * L.n[i] ** 2, 0), 100]) && loin(f, [e[0] ** 2, 100]) && loin(v, plus(f, [-e[0], 10]), [Math.round(s * 1e4), 1e4], f, [1, 1]) && loin([Math.round(s * 1e4), 1e4], plus(f, [-e[0], 10]), fois(v, [1, 2]));
       });
       const e = esp(L), f = esp2(L), v = varr(L), s = Math.sqrt(val(v)), S = [s, 1], exact = Math.abs(s * 10 - Math.round(s * 10)) < 1e-9;
       return {
@@ -177,7 +178,7 @@ export const EXERCICES = [
   /* 4 — la loi binomiale */
   {
     id: "binomiale", titre: "Compter des succès", niveau: 2, capacites: BIN,
-    erreurs: [E.echecs, E.chemins, E.evt, E.egal, E.np, E.melange],
+    erreurs: [E.echecs, E.chemins, E.evt, E.egal, E.np, E.melange, E.ajout, E.fv],
     gen(h) {
       const [R, n, k] = tirer(() => [h.pick(REPETER)(h), h.int(3, 5), h.int(1, 3)], ([R, n, k]) => { const p = red(R.p), [a, b] = p, q = [b - a, b]; return k < n && 2 * k !== n && 2 * a !== b && b ** n <= 20000 && n * a % b !== 0 && loin([b ** n - (b - a) ** n, b ** n], [(b - a) ** n, b ** n], [b ** n - a ** n, b ** n], bin(n, p, 1)) && loin([n * a, b], p, [n, 2], fois([n, 1], q)) && loin([n * a * (b - a), b * b], [n * a, b], fois(p, q), [n * a * a, b * b]); });
       const p = red(R.p), [a, b] = p, q = [b - a, b], B = binom(n, p), au = [b ** n - (b - a) ** n, b ** n], ex = memes([n * a, b], esp(B)), v = memes([n * a * (b - a), b * b], varr(B)), [P, Q] = pq(p);
@@ -188,11 +189,12 @@ export const EXERCICES = [
             [ligne(n, p, k, { q: 0 }), `Il manque ${n - k > 1 ? `les ${mot(n - k)} échecs` : "l’échec"}. ${n - k > 1 ? "Ils doivent" : "Il doit"} arriver aussi.`, E.echecs],
             [ligne(n, p, k, { c: false }), "C’est un seul chemin. Les succès peuvent venir à d’autres rangs.", E.chemins],
             [ligne(n, p, k, { e: n - k, q: k }), "Les succès et les échecs sont échangés.", E.np]], "Trois choses à écrire : le nombre de chemins, les succès, les échecs."),
-          proba("Quelle est la probabilité d’avoir au moins un succès ?", au, [[[(b - a) ** n, b ** n], "C’est la probabilité de n’avoir aucun succès : le contraire.", E.evt], [[b ** n - a ** n, b ** n], "Tu as retiré « que des succès ». Le contraire de « au moins un succès », c’est « aucun succès ».", E.evt], [bin(n, p, 1), "C’est « exactement un ». Deux ou plus conviennent aussi.", E.evt], [[n * a, b], "Tu as ajouté les probabilités. Des chemins sont comptés plusieurs fois.", E.chemins]], "Passe par le contraire : aucun succès."),
+          proba("Quelle est la probabilité d’avoir au moins un succès ?", au, [[[(b - a) ** n, b ** n], "C’est la probabilité de n’avoir aucun succès : le contraire.", E.evt], [[b ** n - a ** n, b ** n], "Tu as retiré « que des succès ». Le contraire de « au moins un succès », c’est « aucun succès ».", E.evt], [bin(n, p, 1), "C’est « exactement un ». Deux ou plus conviennent aussi.", E.evt], [[n * a, b], "Tu as ajouté les probabilités. Des chemins sont comptés plusieurs fois.", E.ajout]], "Passe par le contraire : aucun succès."),
           nombre("Que vaut $E(X)$ ?", ex, [[p, "C’est la probabilité d’un succès, pour une seule fois.", E.melange], [[n, 2], "Succès ou échec, mais pas une chance sur deux.", E.egal], [fois([n, 1], q), "C’est le nombre d’échecs que l’on attend.", E.np]], "Un nombre de répétitions, fois la chance d’un succès."),
-          nombre("Que vaut $V(X)$ ?", v, [[ex, "C’est l’espérance. Il manque un facteur.", E.np], [fois(p, q), "Il manque le nombre de répétitions.", E.np], [[n * a * a, b * b], "Le second facteur est la probabilité d’un échec.", E.echecs]], "$V(X)=np(1-p)$ pour une loi binomiale."),
+          nombre("Que vaut $V(X)$ ?", v, [[ex, "C’est l’espérance. Il manque un facteur.", E.fv], [fois(p, q), "Il manque le nombre de répétitions.", E.fv], [[n * a * a, b * b], "Le second facteur est la probabilité d’un échec.", E.echecs]], "$V(X)=np(1-p)$ pour une loi binomiale."),
         ],
         correction: [
+          { tex: `p=${frS(R.p)}`, r: `Succès : ${R.succes}.` },
           { t: `La même expérience, ${mot(n)} fois, sans influence d’une fois sur l’autre : $X$ suit la loi binomiale de paramètres $${n}$ et $${fr(p)}$.` },
           { tex: `p(X=${k})=${ligne(n, p, k).slice(1, -1)}=${frS(bin(n, p, k))}`, r: `${comb(n, k)} chemins, de même probabilité.` },
           { tex: `p(X\\geq 1)=1-${pui(Q, n)}=${frS(au)}`, r: "Le contraire : que des échecs." },
@@ -208,21 +210,22 @@ export const EXERCICES = [
     id: "binomiale-ou-non", titre: "Binomiale, ou non ?", niveau: 2, capacites: BIN,
     erreurs: [E.faux, E.np],
     gen(h) {
-      const OUI = "Oui, rien ne change d’une fois à l’autre", DEP = "Non, la suite dépend du début", NBF = "Non, le nombre de fois n’est pas fixé";
+      const OUI = "Oui, rien ne change d’une fois à l’autre", DEP = "Non, les chances changent en route", NBF = "Non, le nombre de fois n’est pas fixé";
       const CAS = {
         oui: () => h.pick([
           () => { const n = h.int(4, 9); return `On lance ${mot(n)} fois un dé équilibré. $X$ est le nombre de 6.`; },
-          () => { const [c, d] = h.pick(COUL); return `Une urne contient ${bl(h.int(3, 6), c)} et ${bl(h.int(2, 5), d)}. On tire ${mot(h.int(3, 5))} boules, successivement et avec remise. $X$ est le nombre de boules ${c}s.`; },
-          () => `Un questionnaire a ${mot(h.int(5, 10))} questions, avec trois réponses proposées à chaque fois. On répond au hasard partout. $X$ est le nombre de bonnes réponses.`,
+          // pas d'urne avec remise ici : la dernière question en décrit une, et la dit binomiale
+          () => { const b = h.int(4, 6); return `Une roue a ${mot(b)} secteurs égaux, dont ${mot(h.int(2, b - 2))} gagnants. On la fait tourner ${mot(h.int(3, 8))} fois. $X$ est le nombre de tours gagnants.`; },
+          () => `Un questionnaire a ${mot(h.int(5, 10))} questions, avec trois réponses proposées à chaque fois, dont une seule est juste. On répond au hasard partout. $X$ est le nombre de bonnes réponses.`,
         ])(),
         dep: () => h.pick([
-          () => { const [c, d] = h.pick(COUL); return `Une urne contient ${bl(h.int(4, 6), c)} et ${bl(h.int(4, 6), d)}. On tire ${mot(h.int(3, 4))} boules, successivement et sans remise. $X$ est le nombre de boules ${c}s.`; },
+          () => { const [c, d] = h.pick(COUL); return `Une urne contient ${bl(h.int(4, 6), c)} et ${bl(h.int(4, 6), d)}. On tire au hasard ${mot(h.int(3, 4))} boules, successivement et sans remise. $X$ est le nombre de boules ${c}s.`; },
           () => `Une classe a ${h.int(12, 16)} filles et ${h.int(12, 16)} garçons. On choisit au hasard ${mot(h.int(3, 5))} élèves différents. $X$ est le nombre de filles choisies.`,
-          () => `On prend ${mot(h.int(4, 5))} cartes en même temps dans un jeu de 32 cartes. $X$ est le nombre de rois.`,
+          () => `On prend au hasard ${mot(h.int(4, 5))} cartes en même temps dans un jeu de 32 cartes. $X$ est le nombre de rois.`,
         ])(),
         arret: () => h.pick([
           () => "On lance un dé équilibré jusqu’au premier 6. $X$ est le nombre de lancers.",
-          () => { const [c, d] = h.pick(COUL); return `Une urne contient ${bl(h.int(2, 4), c)} et ${bl(h.int(4, 6), d)}. On tire une boule, on la remet, et on recommence jusqu’à la première boule ${c}. $X$ est le nombre de tirages.`; },
+          () => { const [c, d] = h.pick(COUL); return `Une urne contient ${bl(h.int(2, 4), c)} et ${bl(h.int(4, 6), d)}. On tire une boule au hasard, on la remet, et on recommence jusqu’à la première boule ${c}. $X$ est le nombre de tirages.`; },
           () => "On lance une pièce équilibrée jusqu’à obtenir pile pour la première fois. $X$ est le nombre de lancers.",
         ])(),
       };
@@ -237,14 +240,14 @@ export const EXERCICES = [
       // une dernière expérience, dite binomiale : ses paramètres
       const [N, K, m] = tirer(() => [h.int(6, 12), h.int(2, 5), h.int(3, 8)], ([N, K, m]) => K < N && 2 * K !== N && m !== N && m !== K), [c] = h.pick(COUL), par = (n, f) => `$${n}$ et $${fr(red(f))}$`;
       return {
-        enonce: `<p>Trois expériences. Chaque fois, demande-toi si $X$ suit une loi binomiale.</p><ol>${D.map((x) => `<li>${x}</li>`).join("")}</ol><p>Une quatrième, pour la dernière question. Une urne contient ${mot(N) === undefined ? N : mot(N)} boules, dont ${mot(K)} ${c}s. On en tire une, on note sa couleur, on la remet. On fait cela ${mot(m)} fois. $Y$ est le nombre de boules ${c}s.</p>`,
+        enonce: `<p>Trois expériences. Chaque fois, demande-toi si $X$ suit une loi binomiale.</p><ol>${D.map((x) => `<li>${x}</li>`).join("")}</ol><p>Une quatrième, pour la dernière question. Une urne contient ${mot(N) === undefined ? N : mot(N)} boules, dont ${mot(K)} ${c}s. On en tire une au hasard, on note sa couleur, on la remet. On fait cela ${mot(m)} fois. $Y$ est le nombre de boules ${c}s.</p>`,
         questions: [
           ...T.map(q),
           qcm(h, "$Y$ suit une loi binomiale. Quels sont ses paramètres ?", par(m, [K, N]), [[par(N, [K, N]), "C’est le nombre de boules dans l’urne. Le premier paramètre est le nombre de tirages.", E.np], [par(m, [N - K, N]), `C’est la probabilité de ne pas tirer une boule ${c}.`, E.np], [par(N, [N - K, N]), "Le premier paramètre est le nombre de tirages. Le second est la probabilité de ce que $Y$ compte.", E.np]], "Combien de fois recommence-t-on ? Et que compte $Y$ ?"),
         ],
         correction: [
           ...T.map((t, i) => ({ t: `Expérience ${i + 1} : ${t === "oui" ? "binomiale. La même expérience, un nombre fixé de fois." : t === "dep" ? "pas binomiale. Rien n’est remis, donc les chances changent." : "pas binomiale. On ne sait pas d’avance quand on s’arrête."}` })),
-          { t: `$Y$ suit la loi binomiale de paramètres ${par(m, [K, N])} : ${mot(m)} tirages, et ${mot(K)} boules ${c}s sur ${N}.` },
+          { t: `$Y$ suit la loi binomiale de paramètres ${par(m, [K, N])} : ${mot(m)} tirages, et ${mot(K)} boules ${c}s sur ${N}${red([K, N])[1] === N ? "" : `, soit $${frS([K, N])}$`}.` },
         ],
       };
     },
@@ -253,7 +256,7 @@ export const EXERCICES = [
   /* 6 — la forme du bac */
   {
     id: "type-bac", titre: "Un sujet complet", niveau: 3, capacites: [...LOI, ...BIN],
-    erreurs: [E.compte, E.egal, E.simple, E.chemins, E.echecs, E.urne, E.evt, E.faux, E.somme, E.melange],
+    erreurs: [E.compte, E.egal, E.simple, E.chemins, E.echecs, E.urne, E.evt, E.faux, E.somme, E.melange, E.ajout, E.court],
     gen(h) {
       const forme = h.pick(["urne", "arret", "repete", "produit"]);
       if (forme === "urne") { // 2017 rattrapage : quatre boules, trois couleurs, deux de la couleur comptée
@@ -262,9 +265,9 @@ export const EXERCICES = [
         return {
           enonce: `<p>Une urne contient ${bl(x, "blanche")}, ${bl(y, "rouge")} et deux boules vertes, indiscernables au toucher. On tire au hasard, simultanément, ${mot(m)} boules.</p><p>$X$ est le nombre de boules vertes tirées.</p>`,
           questions: [
-            proba("Que vaut $p(X=2)$ ?", prob(L, 2), [[[comb(n, m - 2), L.d], "Les deux vertes sont déjà prises. Choisis le reste parmi les autres boules.", E.compte], [[comb(x, m - 2), L.d], "Tu as choisi le reste parmi les blanches. Les rouges conviennent aussi.", E.compte], [[1, 3], "Les trois valeurs n’ont pas la même chance.", E.egal]], "Prends les deux vertes, puis choisis les autres boules."),
+            proba("Que vaut $p(X=2)$ ?", prob(L, 2), [[[comb(n, m - 2), L.d], "Les deux vertes sont déjà prises. Choisis le reste parmi les autres boules.", E.compte], [[comb(x, m - 2), L.d], "Tu as choisi le reste parmi les blanches. Les rouges conviennent aussi.", E.compte], [[1, 3], "Les trois valeurs n’ont pas la même chance.", E.egal]], `Prends les deux vertes, puis choisis ${m > 3 ? "les autres boules" : "l’autre boule"}.`),
             proba("Que vaut $p(X=0)$ ?", prob(L, 0), [[[comb(x, m), L.d], "Tu n’as pris que des blanches. Les rouges ne sont pas vertes non plus.", E.compte], [[comb(y, m), L.d], "Tu n’as pris que des rouges. Les blanches ne sont pas vertes non plus.", E.compte], [[L.d - L.n[2], L.d], "Tu as retiré les tirages à deux vertes. Il reste ceux qui en ont une.", E.evt], [[1, 3], "Les trois valeurs n’ont pas la même chance.", E.egal]], "Combien de boules ne sont pas vertes ?"),
-            nombre("Que vaut $E(X)$ ?", e, [[simple(L), "C’est la moyenne de 0, 1 et 2, sans leurs probabilités.", E.simple], [[mode(L), 1], "C’est la valeur la plus probable, pas la moyenne.", E.simple], [[e[0], 3 * L.d], "On ne divise pas par 3 : les probabilités font déjà la moyenne.", E.simple]], "Écris d’abord toute la loi, et contrôle que sa somme fait 1."),
+            nombre("Que vaut $E(X)$ ?", e, [[simple(L), "C’est la moyenne de 0, 1 et 2, sans leurs probabilités. C’est aussi la valeur la plus probable, pas l’espérance.", E.simple], [[e[0], 3 * L.d], "On ne divise pas par 3 : les probabilités font déjà la moyenne.", E.simple]], "Écris d’abord toute la loi, et contrôle que sa somme fait 1."),
           ],
           correction: [
             { tex: `\\text{Card}\\,\\Omega=${C(n, m)}=${nTex(L.d)}`, r: "Tirage simultané, boules indiscernables : tous les tirages ont la même chance." },
@@ -280,8 +283,8 @@ export const EXERCICES = [
         return {
           enonce: `<p>Une urne contient ${bl(w, "blanche")} et deux boules noires, indiscernables au toucher. On tire des boules une par une, sans remise. On s’arrête à la première boule blanche.</p><p>$X$ est le nombre de tirages effectués.</p>`,
           questions: [
-            proba("Que vaut $p(X=2)$ ?", p2, [[fois([2, n], [w, n]), "La première boule n’est pas remise : il en reste une de moins.", E.urne], [fois([2, 1], fois([2, n], [w, n])), "C’est la formule binomiale. Ici, un seul ordre convient, et l’urne change.", E.faux], [[1, 3], "Les trois valeurs n’ont pas la même chance.", E.egal], [plus([2, n], [w, n - 1]), "Le long d’un chemin, on multiplie.", E.chemins]], "Un seul chemin : une noire, puis une blanche."),
-            proba("Que vaut $p(X=3)$ ?", p3, [[plus([1, 1], [-p2[0], p2[1]]), "Tu as retiré $p(X=2)$ de 1. Il faut retirer aussi $p(X=1)$.", E.somme], [[2, n], "Une première noire ne suffit pas. Il en faut une seconde.", E.chemins], [fois([2, n], [2, n]), "La seconde noire est tirée dans une urne qui a changé.", E.urne]], "Que doit-il se passer aux deux premiers tirages ?"),
+            proba("Que vaut $p(X=2)$ ?", p2, [[fois([2, n], [w, n]), "La première boule n’est pas remise : il en reste une de moins.", E.urne], [fois([2, 1], fois([2, n], [w, n])), "C’est la formule binomiale. Ici, un seul ordre convient, et l’urne change.", E.faux], [[1, 3], "Les trois valeurs n’ont pas la même chance.", E.egal], [plus([2, n], [w, n - 1]), "Le long d’un chemin, on multiplie.", E.ajout]], "Un seul chemin : une noire, puis une blanche."),
+            proba("Que vaut $p(X=3)$ ?", p3, [[plus([1, 1], [-p2[0], p2[1]]), "Tu as retiré $p(X=2)$ de 1. Il faut retirer aussi $p(X=1)$.", E.somme], [[2, n], "Une première noire ne suffit pas. Il en faut une seconde.", E.court], [fois([2, n], [2, n]), "La seconde noire est tirée dans une urne qui a changé.", E.urne]], "Que doit-il se passer aux deux premiers tirages ?"),
             proba("Quelle est la probabilité de tirer au moins une boule noire ?", noir, [[p3, "$X=2$ commence aussi par une noire.", E.evt], [plus([1, 1], [-p3[0], p3[1]]), "Tu as retiré $X=3$. Aucune noire, c’est $X=1$.", E.evt], [p2, "$X=3$ contient aussi des noires.", E.evt]], "Pour quelle valeur de $X$ n’y a-t-il aucune noire ?"),
             nombre("Que vaut $E(X)$ ?", e, [[[2, 1], "C’est la moyenne de 1, 2 et 3, sans leurs probabilités.", E.simple], [[1, 1], "C’est la valeur la plus probable, pas la moyenne.", E.simple]], "Écris toute la loi, puis multiplie chaque valeur par sa probabilité."),
           ],
@@ -314,13 +317,14 @@ export const EXERCICES = [
         };
       }
       // 2023 normale : la boule de U passe dans V, X est le produit
-      const [u, v] = tirer(() => [[h.int(1, 3), h.int(1, 3), h.int(1, 3)], [h.int(1, 4), h.int(1, 4)]], ([u, v]) => { const m = v[0] + v[1] + 1, n = u[0] + u[1] + u[2]; if (n < 4 || n > 7 || m < 4 || m > 7 || u[1] === u[2]) return false; const p4 = fois([u[2], n], [v[1] + 1, m]), p1 = fois([u[1], n], [v[0] + 1, m]), p2 = plus(fois([u[1], n], [v[1], m]), fois([u[2], n], [v[0], m])); return loin(p4, fois([u[2], n], [v[1], m - 1]), fois([u[2], n], [v[1], m]), [1, 4], [u[2], n]) && loin(p2, fois([u[1], n], [v[1], m]), fois([u[2], n], [v[0], m]), [1, 4], p1) && loin(p2, plus(fois([u[1], n], [v[1], m - 1]), fois([u[2], n], [v[0], m - 1]))); });
+      const [u, v] = tirer(() => [[h.int(1, 3), h.int(1, 3), h.int(1, 3)], [h.int(1, 4), h.int(1, 4)]], ([u, v]) => { const m = v[0] + v[1] + 1, n = u[0] + u[1] + u[2]; if (n < 4 || n > 7 || m < 4 || m > 7 || u[1] === u[2]) return false; const p4 = fois([u[2], n], [v[1] + 1, m]), p1 = fois([u[1], n], [v[0] + 1, m]), p2 = plus(fois([u[1], n], [v[1], m]), fois([u[2], n], [v[0], m])); const U = [0, 1, 2].flatMap((x, i) => Array(u[i]).fill(x)), W = [1, 2].flatMap((x, i) => Array(v[i]).fill(x)), L = depuis(U.flatMap((a) => [...W, a].map((b) => a * b))), sans = depuis(U.flatMap((a) => W.map((b) => a * b)));
+        return loin(esp(L), simple(L), esp(sans)) && loin([1, 4], plus(fois([u[1], n], [v[1], m - 1]), fois([u[2], n], [v[0], m - 1]))) && loin(p4, fois([u[2], n], [v[1], m - 1]), fois([u[2], n], [v[1], m]), [1, 4], [u[2], n]) && loin(p2, fois([u[1], n], [v[1], m]), fois([u[2], n], [v[0], m]), [1, 4], p1) && loin(p2, plus(fois([u[1], n], [v[1], m - 1]), fois([u[2], n], [v[0], m - 1]))); });
       const n = u[0] + u[1] + u[2], m = v[0] + v[1] + 1, U = [0, 1, 2].flatMap((x, i) => Array(u[i]).fill(x)), W = [1, 2].flatMap((x, i) => Array(v[i]).fill(x));
       const L = depuis(U.flatMap((a) => [...W, a].map((b) => a * b))), c12 = fois([u[1], n], [v[1], m]), c21 = fois([u[2], n], [v[0], m]), p2 = memes(plus(c12, c21), prob(L, 2)), p4 = memes(fois([u[2], n], [v[1] + 1, m]), prob(L, 4)), p1 = memes(fois([u[1], n], [v[0] + 1, m]), prob(L, 1)), p0 = memes([u[0], n], prob(L, 0)), e = esp(L);
       return {
         enonce: `<p>L’urne $U$ contient ${mot(n)} boules, qui portent les nombres $${U.join("\\,;\\ ")}$. L’urne $V$ contient ${mot(m - 1)} boules, qui portent les nombres $${W.join("\\,;\\ ")}$. Les boules sont indiscernables au toucher.</p><p>On tire une boule de $U$ et on note son nombre $a$. On la met dans $V$. Puis on tire une boule de $V$ et on note son nombre $b$. $X$ est le produit $ab$.</p>`,
         questions: [
-          proba("Que vaut $p(X=4)$ ?", p4, [[fois([u[2], n], [v[1], m - 1]), "$V$ a reçu une boule, et elle porte un 2.", E.urne], [fois([u[2], n], [v[1], m]), "La boule reçue porte un 2 : elle compte aussi en haut.", E.urne], [[1, 4], "Quatre valeurs, mais pas la même chance.", E.egal], [[u[2], n], "C’est la première boule seule. La seconde doit porter un 2 aussi.", E.chemins]], "Un seul chemin : 2, puis 2. Écris ce que contient alors $V$."),
+          proba("Que vaut $p(X=4)$ ?", p4, [[fois([u[2], n], [v[1], m - 1]), "$V$ a reçu une boule, et elle porte un 2.", E.urne], [fois([u[2], n], [v[1], m]), "La boule reçue porte un 2 : elle compte aussi en haut.", E.urne], [[1, 4], "Quatre valeurs, mais pas la même chance.", E.egal], [[u[2], n], "C’est la première boule seule. La seconde doit porter un 2 aussi.", E.court]], "Un seul chemin : 2, puis 2. Écris ce que contient alors $V$."),
           proba("Que vaut $p(X=2)$ ?", p2, [[c12, "Tu as suivi un seul chemin. 2 puis 1 convient aussi.", E.chemins], [c21, "Tu as suivi un seul chemin. 1 puis 2 convient aussi.", E.chemins], [plus(fois([u[1], n], [v[1], m - 1]), fois([u[2], n], [v[0], m - 1])), "$V$ a reçu une boule. Elle en contient une de plus.", E.urne], [[1, 4], "Quatre valeurs, mais pas la même chance.", E.egal]], "Deux chemins donnent un produit égal à 2."),
           nombre("Que vaut $E(X)$ ?", e, [[simple(L), "C’est la moyenne de 0, 1, 2 et 4, sans leurs probabilités.", E.simple], [[e[0], 4 * L.d], "On ne divise pas par 4 : les probabilités font déjà la moyenne.", E.simple]], "Écris toute la loi : les valeurs 0, 1, 2 et 4. Contrôle que la somme fait 1."),
         ],
@@ -338,12 +342,12 @@ export const EXERCICES = [
   /* 7 — la forme du bac SM : 2010 et 2013 rattrapages */
   {
     id: "type-bac-sm", titre: "Un sujet de sciences mathématiques", niveau: 3, filieres: ["SM"], capacites: ["maths-sm 2.3.5", "maths-sm 2.3.7"],
-    erreurs: [E.urne, E.carre, E.signeV, E.simple, E.echecs, E.chemins, E.np, E.egal, E.melange],
+    erreurs: [E.urne, E.carre, E.signeV, E.simple, E.echecs, E.chemins, E.np, E.egal, E.melange, E.fv],
     gen(h) {
       if (h.pick([true, false])) { // 2010 : sans remise, jusqu'à la première blanche ; loi, E, E(X²), V
-        const w = h.pick([4, 5, 6, 7, 8, 9]), n = w + 2, L = loiArret(w, 2), e = esp(L), f = esp2(L), v = varr(L), p2 = prob(L, 2);
+        const w = h.pick([5, 6, 7, 8, 9, 10]), n = w + 2, L = loiArret(w, 2), e = esp(L), f = esp2(L), v = varr(L), p2 = prob(L, 2);
         return {
-          enonce: `<p>Une urne contient ${bl(w, "blanche")} et deux boules rouges, indiscernables au toucher. On extrait les boules l’une après l’autre et sans remise. On arrête à la première boule blanche.</p><p>$X$ est le nombre de boules tirées.</p>`,
+          enonce: `<p>Une urne contient ${bl(w, "blanche")} et deux boules rouges, indiscernables au toucher. On extrait les boules l’une après l’autre et sans remise. On s’arrête à la première boule blanche.</p><p>$X$ est le nombre de boules tirées.</p>`,
           questions: [
             proba("Que vaut $p(X=2)$ ?", p2, [[fois([2, n], [w, n]), "La première boule n’est pas remise : il en reste une de moins.", E.urne], [[1, 3], "Les trois valeurs n’ont pas la même chance.", E.egal]], "Un seul chemin : une rouge, puis une blanche."),
             nombre("Que vaut $E(X)$ ?", e, [[[2, 1], "C’est la moyenne de 1, 2 et 3, sans leurs probabilités.", E.simple]], "Écris toute la loi, et contrôle que sa somme fait 1."),
@@ -368,9 +372,10 @@ export const EXERCICES = [
           qcm(h, "Que faut-il écrire en premier ?", `$X$ suit la loi binomiale de paramètres $4$ et $${fr(p)}$`, [[`$X$ suit la loi binomiale de paramètres $${r + b}$ et $${fr(p)}$`, "C’est le nombre de boules dans l’urne. Compte les tirages.", E.np], [`$X$ suit la loi binomiale de paramètres $4$ et $${fr(q)}$`, "C’est la probabilité d’une rouge. $X$ compte les noires.", E.np], [`$X$ suit la loi binomiale de paramètres $${r + b}$ et $${fr(q)}$`, "Le premier paramètre est le nombre de tirages. Le second est la probabilité d’une noire.", E.np]], "Combien de fois répète-t-on ? Et que compte $X$ ?"),
           proba(`Que vaut $p(X=${k})$ ?`, pk, [[[pk[0], pk[1] * 4], "C’est un seul chemin. Les noires peuvent venir à d’autres rangs.", E.chemins], [[4 * p[0] ** k, p[1] ** k], `Il manque ${k === 3 ? "la boule rouge" : "les boules rouges"}.`, E.echecs], [bin(4, p, 4 - k), "Les succès et les échecs sont échangés.", E.np], [[1, 5], "Cinq valeurs, mais pas la même chance.", E.egal]], "Le nombre de chemins, les noires, les rouges."),
           nombre("Que vaut $E(X)$ ?", ex, [[p, "C’est la probabilité d’une noire, pour un seul tirage.", E.melange], [[2, 1], "C’est la moyenne simple de 0, 1, 2, 3 et 4.", E.simple]], "$X$ suit une loi binomiale."),
-          nombre("Que vaut $V(X)$ ?", v, [[ex, "C’est l’espérance. Il manque un facteur.", E.np], [fois(p, q), "Il manque le nombre de répétitions.", E.np]], "$V(X)=np(1-p)$ pour une loi binomiale."),
+          nombre("Que vaut $V(X)$ ?", v, [[ex, "C’est l’espérance. Il manque un facteur.", E.fv], [fois(p, q), "Il manque le nombre de répétitions.", E.fv]], "$V(X)=np(1-p)$ pour une loi binomiale."),
         ],
         correction: [
+          { tex: `p=${frS([b, r + b])}`, r: "Succès : la boule est noire." },
           { t: `Quatre tirages identiques, avec remise : $X$ suit la loi binomiale de paramètres $4$ et $${fr(p)}$.` },
           { tex: `p(X=${k})=${ligne(4, p, k).slice(1, -1)}=${frS(pk)}`, r: `${comb(4, k)} chemins, de même probabilité.` },
           { tex: `E(X)=4\\times${fr(p)}=${frS(ex)}`, r: "$E(X)=np$." },
