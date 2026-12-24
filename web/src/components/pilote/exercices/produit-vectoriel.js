@@ -14,6 +14,7 @@ import { num, texco, texPlan, texrac, texq, racine, pgcd, pied, qadd, qmul, affi
 import { sca, vec, norme2, planPar, val, vect, texLigne, simple, pg } from "../produit-vectoriel-outils.js";
 
 const D = (s) => `$${s}$`;
+const bloc = (s) => D(`{${s}}`);                                             // une égalité qui ne se coupe pas en fin de ligne
 const F = ["PC", "SVT"];
 const X = {
   milieu: "signe de la composante du milieu", ordre: "facteurs échangés", croise: "composantes multipliées sans croiser", nul: "produit vectoriel nul mal lu", demi: "le ½ de l’aire mal placé",
@@ -332,11 +333,11 @@ const ex6 = {
         { tex: texPlan(P), r: "A, B et C vérifient cette équation." },
         { tex: `d(\\Omega,(ABC))=\\dfrac{|${dansPlan(P, O)}|}{${L}}=\\dfrac{${Math.abs(V)}}{${L}}=${d}`, r: "On met $\\Omega$ dans l’équation, puis on divise par la norme." },
         tangent
-          ? { t: `On part de $\\Omega$, dans la direction du vecteur normal, jusqu’au plan : $${V}+${L * L}t=0$, donc $t=${texq(t)}$. Le point de contact est $${texco(H)}$.` }
+          ? { t: `On part de $\\Omega$, dans la direction du vecteur normal, jusqu’au plan : ${bloc(`${V}+${L * L}t=0`)}, donc $t=${texq(t)}$. Le point de contact est $${texco(H)}$.` }
           : { tex: `r=\\sqrt{${R}^2-${d}^2}=${texrac(r2)}`, r: "Pythagore, avec $R$ pour hypoténuse." },
         ...(fin === 0 ? [{ tex: `\\text{Aire}(ABC)=\\dfrac12\\lVert${PV}\\rVert=\\dfrac12\\times${texR(N)}=${texR(N, 4)}`, r: "La moitié du parallélogramme." }]
           : fin === 1 ? quotient(`d(C,(AB))=\\dfrac{\\lVert${PV}\\rVert}{AB}`, N, u2, "L’aire du parallélogramme, divisée par la base AB.")
-            : [{ t: `La distance de $\\Omega$ à un tel plan est $\\dfrac{|${v0 || ""}${v0 ? "+" : ""}k|}{${L}}=${e}$. Donc $${v0 ? `${v0}+` : ""}k=${e * L}$ ou $${v0 ? `${v0}+` : ""}k=-${e * L}$${v0 ? ` : $k=${kk[0]}$ ou $k=${kk[1]}$` : ""}.` }]),
+            : [{ t: `La distance de $\\Omega$ à un tel plan est $\\dfrac{|${v0 || ""}${v0 ? "+" : ""}k|}{${L}}=${e}$. Donc ${bloc(`${v0 ? `${v0}+` : ""}k=${e * L}`)} ou ${bloc(`${v0 ? `${v0}+` : ""}k=-${e * L}`)}${v0 ? ` : $k=${kk[0]}$ ou $k=${kk[1]}$` : ""}.` }]),
       ],
     };
   }); },

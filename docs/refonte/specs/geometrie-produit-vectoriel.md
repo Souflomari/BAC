@@ -396,7 +396,7 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **`savoir`** : « un vecteur normal », et non « son » : un plan en a une infinité, et `dresse` le demande.
 - **`ordre`** : la multiplication de Hamilton n'est pas appelée produit vectoriel ; la fiche `hamilton` dit ij = k et ji = −k.
 - **`seul-milieu`** : la question demande « la deuxième composante » ; « la ligne du milieu » livrait la règle.
-- **`bac-tangent`** : le leurre « AC = √2 » donnait la réponse de `bac-distance`, deux étapes plus loin. Il devient « A est sur (AC) ».
+- **`bac-tangent`** : le leurre « AC = √2 » donnait la réponse de `bac-distance`, deux étapes plus loin. Il devient « A est sur la droite (AC) », et la bonne réponse n'est plus la seule à porter un nombre.
 - **`seul-pied`** : le retour dit pourquoi l'angle est droit (*DΩ⃗* est colinéaire au produit vectoriel).
 - **`seul-paralleles`** : la figure nomme (Q₁), puis (Q₂) ; elle portait le nom de (ABC), qui est tangent.
 - **Exercices** : la bonne longueur n'est plus toujours au même rang parmi les trois options ; le contrôle proposé à l'élève démasque toujours l'erreur (il ne marche pas avec un vecteur dont le nombre du milieu est 0) ; la normale est toujours simplifiée, avec un premier nombre positif.

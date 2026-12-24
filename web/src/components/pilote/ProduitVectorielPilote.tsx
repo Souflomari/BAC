@@ -22,7 +22,7 @@ export function ProduitVectorielPilote() {
       pourquoi={
         <>
           <li>
-            <b>Un tabouret à trois pieds.</b> Trois points donnent un plan. La leçon « Plans et sphères » finissait sur cette
+            <b>Un tabouret à trois pieds.</b> Trois points donnent un plan. La leçon « Plans et sphères » finissait sur cette
             question&#8239;: comment écrire ce plan sans vecteur normal&#8239;?
           </li>
           <li>

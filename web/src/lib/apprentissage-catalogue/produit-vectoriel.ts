@@ -56,7 +56,7 @@ export const PRODUIT_VECTORIEL: CatalogueLecon = {
     "droite-sphere": { capacites: POS, juste: 0, options: [{ t: "Deux points", e: "aucune" }, { t: "Un cercle", e: "esp.position" }, { t: "Un seul point", e: "esp.position" }] },
     "bac-geste": { capacites: CALC, juste: 0, options: [{ t: "Écrire les coordonnées de AB⃗ et", e: "aucune" }, { t: "Croiser les coordonnées de A, B", e: "aucune" }, { t: "Calculer les longueurs AB et AC", e: "aucune" }] },
     "bac-copie": { capacites: CALC, juste: 0, options: [{ t: "1×0 − 1×(−1)", e: "aucune" }, { t: "1×0 − 1×1", e: "inattention" }, { t: "1×(−1) − 1×0", e: "esp.vect-ordre" }] },
-    "bac-tangent": { capacites: POS, juste: 0, options: [{ t: "Parce que ΩA = √2", e: "aucune" }, { t: "Parce que A est dans (ABC)", e: "aucune" }, { t: "Parce que A est sur (AC)", e: "aucune" }] },
+    "bac-tangent": { capacites: POS, juste: 0, options: [{ t: "Parce que A est à la distance R", e: "aucune" }, { t: "Parce que A est dans le plan (AB", e: "aucune" }, { t: "Parce que A est sur la droite (A", e: "aucune" }] },
     "bac-tangente": { capacites: DROITE, juste: 0, options: [{ t: "(0 ; 1 ; 3)", e: "aucune" }, { t: "(1 ; 0 ; 1)", e: "esp.point-direction" }, { t: "(−2 ; 1 ; 1)", e: "esp.t-commun" }] },
     "bac-distance": { capacites: DIST, juste: 0, options: [{ t: "√2", e: "aucune" }, { t: "0", e: "aucune" }, { t: "√2/2", e: "aucune" }] },
     "seul-milieu": { capacites: CALC, juste: 0, options: [{ t: "(−2)×2 − 2×(−4)", e: "aucune" }, { t: "2×(−4) − (−2)×2", e: "esp.vect-milieu" }, { t: "2×2 − (−2)×(−4)", e: "esp.vect-croise" }] },

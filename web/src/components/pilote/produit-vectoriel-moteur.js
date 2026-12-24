@@ -111,7 +111,7 @@ return monterLecon(root, (ctx) => {
     /* ===== 0. Ce qu'il faut savoir ===== */
     { cle: "savoir", beat: 0, scene: "dresse", set: SOL({ u: 0, v: 0, eq: 0, w: 1, th: 90, a: 1, nw: "*n⃗*", tit: `A${co(SAV.A)}`, sub: `*n⃗*${co(SAV.n)}` }), sujet: "écrire l’équation d’un plan avec un point et une normale",
       text: [`Un plan passe par A${co(SAV.A)}.`, `*n⃗*${co(SAV.n)} est un [[vecteur-normal|vecteur normal]] à ce plan.`],
-      verifie: { label: "Quelle est son équation ?", ...VF([
+      verifie: { label: "Quelle est son équation ?", ...VF([
         [eqPlan(SAV.P), true, "Oui : 1(*x* − 3) + 2*y* + 1(*z* − 1) = 0, développé."],
         ["3*x* + *z* − 4 = 0", false, "Tu as mis le point à la place de la normale.", "Quels nombres se placent devant *x*, *y*, *z* ?"],
         [eqPlan([...SAV.n, 4]), false, "Remplace par A : 3 + 0 + 1 + 4 ne fait pas 0.", "Remplace *x*, *y*, *z* par ceux de A."],
@@ -278,9 +278,9 @@ return monterLecon(root, (ctx) => {
     { cle: "bac-tangent", beat: 5, scene: "coupe", tag: SE + "2022 normale", set: COUPE({ dc: "carre", pl: 1, pA: 1, pC: 1, tit: "Ω, A et C sont dans le plan *y* = 1", sub: "la figure est tracée dans ce plan" }), sujet: "le point de contact d’un plan tangent",
       text: ["Question 3, 0,5 point.", "« Montrer que le plan (*ABC*) est tangent à la sphère (*S*) au point *A* »", "On trouve <span class=\"nw\">*d*(Ω, (ABC)) = |1 + 2 − 1|/√2 = √2</span>. C’est *R* : le plan est tangent."],
       verifie: { label: "Pourquoi le point de contact est-il A ?", reveal: [{ p: { ra: 1 }, d: 800 }], ...VF([
-        ["Parce que *ΩA* = √2", true, "Oui : A est dans le plan, et à la distance *R* du centre. Il est donc aussi sur la sphère."],
-        ["Parce que A est dans (ABC)", false, "B et C y sont aussi.", "Que faut-il de plus que d’être dans le plan ?"],
-        ["Parce que A est sur (AC)", false, "Tout point de (AC) est dans le plan. Il n’est pas pour autant sur la sphère.", "Que faut-il de plus que d’être dans le plan ?"],
+        ["Parce que A est à la distance *R* de Ω", true, "Oui : *ΩA* = √2 = *R*, donc A est aussi sur la sphère. Et il est dans le plan."],
+        ["Parce que A est dans le plan (ABC)", false, "B et C y sont aussi.", "Que faut-il de plus que d’être dans le plan ?"],
+        ["Parce que A est sur la droite (AC)", false, "Tout point de (AC) est dans le plan. Il n’est pas pour autant sur la sphère.", "Que faut-il de plus que d’être dans le plan ?"],
       ]) } },
     { cle: "bac-tangente", beat: 5, scene: "coupe", tag: SE + "2022 normale", set: COUPE({ dc: "carre", pC: 1, tit: "(Δ) passe par C, de direction *i⃗* + *k⃗*", sub: `*x* = ${affine(-1, 1)} ; *y* = 1 ; *z* = ${affine(2, 1)}` }), sujet: "le point où une droite touche une sphère",
       text: ["Question 4 b), 0,5 point.", "« Montrer que la droite (Δ) est tangente à la sphère (*S*) en un point *D* dont on déterminera les coordonnées »"],
