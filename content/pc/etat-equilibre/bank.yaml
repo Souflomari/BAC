@@ -125,6 +125,7 @@ entries:
       $$C_6H_5COOH_{(aq)} + H_2O_{(\ell)} \rightleftharpoons C_6H_5COO^-_{(aq)} + H_3O^+_{(aq)}$$
     questions:
       - id: q1
+        numero: "1-1"
         stem: |-
           **(0,75 pt)** Montrer que le taux d'avancement final de la réaction est $\tau = 0{,}072$.
         reasoning: |-
@@ -143,6 +144,7 @@ entries:
           - math: '\boxed{\tau = \dfrac{2{,}76\times10^{-2}}{10\times(3{,}23\times10^{-3}+35\times10^{-3})} \approx 0{,}072}'
             note: "Application numérique : sigma = 2,76e-2 S/m, C = 10 mol/m3, lambda1+lambda2 = 38,23e-3 S.m2/mol."
       - id: q2
+        numero: "1-2"
         stem: |-
           **(0,75 pt)** Trouver l'expression du quotient de la réaction à l'équilibre $Q_{r,\text{éq}}$ en fonction de $C$ et $\tau$.
         reasoning: |-
@@ -155,6 +157,7 @@ entries:
           - math: '\boxed{Q_{r,eq} = \dfrac{(\tau C)(\tau C)}{C(1-\tau)} = \dfrac{C\,\tau^2}{1-\tau}}'
             note: "Concentrations rapportees a c-standard = 1 mol/L, Qr est donc sans unité (chapitre 4)."
       - id: q3
+        numero: "1-3"
         stem: |-
           **(0,75 pt)** Déduire la valeur de la constante $pK_A$ du couple $(C_6H_5COOH / C_6H_5COO^-)$.
         reasoning: |-

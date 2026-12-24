@@ -2415,6 +2415,7 @@ entries:
           - math: '\boxed{\Delta E = |\Delta m|\times931{,}5 = 0{,}0002\times931{,}5 \approx 0{,}186\ \text{MeV}}'
             note: "Équivalence masse-énergie (notion Noyaux, masse et énergie), conversion par 1u = 931,5 MeV/c2."
       - id: q4
+        numero: "2"
         stem: |-
           **2- Datation par le carbone 14 :** (1 pt)
 

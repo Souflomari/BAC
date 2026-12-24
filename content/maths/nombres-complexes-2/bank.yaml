@@ -241,6 +241,7 @@ entries:
       Un rapport de deux affixes code à la fois un rapport de longueurs (son module) et un angle (son argument) : c'est l'outil central du chapitre (chapitre 7), et c'est lui qui relie les deux parties de l'exercice.
     questions:
       - id: q1a
+        numero: "1-a (partie I)"
         stem: |-
           **(0,25 pt)** Montrer que le discriminant de l'équation $(E)$ est non nul.
         reasoning: |-
@@ -257,6 +258,7 @@ entries:
           - math: 'm \notin \mathbb{R} \implies m \neq 1 \implies (m-1)^2 \neq 0, \quad\text{et } 2i \neq 0 \implies \Delta \neq 0'
             note: "m non réel donc m ≠ 1 : le discriminant ne s'annule pas."
       - id: q1b
+        numero: "1-b (partie I)"
         stem: |-
           **(0,5 pt)** Déterminer $z_1$ et $z_2$, les deux solutions de l'équation $(E)$
         reasoning: |-
@@ -271,6 +273,7 @@ entries:
           - math: 'z_1 = \frac{(1+i)(2m)}{2} = (1+i)m, \qquad z_2 = \frac{(1+i)(2)}{2} = 1+i'
             note: "Signe + : (1+m)+(m−1) = 2m. Signe − : (1+m)−(m−1) = 2."
       - id: q2a
+        numero: "2-a (partie I)"
         stem: |-
           On suppose dans cette question que $m = e^{i\theta}$ avec $0 < \theta < \pi$
 
@@ -289,6 +292,7 @@ entries:
           - math: '|z_1+z_2| = 2\sqrt2\,\cos\tfrac{\theta}{2}, \qquad \arg(z_1+z_2) = \frac{\pi}{4} + \frac{\theta}{2}\ [2\pi]'
             note: "Module positif (cos(θ/2) > 0) ; argument π/4 + θ/2."
       - id: q2b
+        numero: "2-b (partie I)"
         stem: |-
           **(0,25 pt)** Montrer que si $z_1 z_2 \in \mathbb{R}$ alors $z_1 + z_2 = 2i$
         reasoning: |-
@@ -305,6 +309,7 @@ entries:
           - math: 'z_1 + z_2 = (1+i)(m+1) = (1+i)(i+1) = (1+i)^2 = 2i'
             note: "On remplace m = i : la somme vaut 2i."
       - id: q1a2
+        numero: "1-a (partie II)"
         stem: |-
           **II –** Le plan complexe est rapporté à un repère orthonormé direct $(O;\vec{u},\vec{v})$
 
@@ -325,6 +330,7 @@ entries:
           - math: '\omega = \frac{c+d}{2} = \frac{(1-i) - (1-i)m}{2} = \frac{(1-i)(1-m)}{2}'
             note: "Affixe du milieu = moyenne des affixes ; on factorise par (1−i)."
       - id: q1b2
+        numero: "1-b (partie II)"
         stem: |-
           **(0,25 pt)** Calculer $\dfrac{b-a}{\omega}$
         reasoning: |-
@@ -339,6 +345,7 @@ entries:
           - math: '\frac{1+i}{1-i} = \frac{(1+i)^2}{(1-i)(1+i)} = \frac{2i}{2} = i \implies \frac{b-a}{\omega} = -2i'
             note: "(1+i)/(1−i) = i (méthode du conjugué)."
       - id: q1c2
+        numero: "1-c (partie II)"
         stem: |-
           **(0,5 pt)** En déduire que $(O\Omega) \perp (AB)$ et que $AB = 2\,O\Omega$
         reasoning: |-
@@ -353,6 +360,7 @@ entries:
           - math: '\arg\!\left(\frac{b-a}{\omega}\right) = \arg(-2i) = -\frac{\pi}{2} = \big(\vec{O\Omega},\,\vec{AB}\big) \implies (O\Omega)\perp(AB)'
             note: "Argument ±π/2 : les directions sont orthogonales."
       - id: q2a2
+        numero: "2-a (partie II)"
         stem: |-
           La droite $(O\Omega)$ coupe la droite $(AB)$ au point $H$ d'affixe $h$
 
@@ -373,6 +381,7 @@ entries:
           - math: '\frac{h}{b-a} = \frac{h}{\omega}\times\frac{\omega}{b-a} = \underbrace{\frac{h}{\omega}}_{\in\,\mathbb{R}}\times\frac{i}{2} \in i\mathbb{R}'
             note: "Réel × (i/2) = imaginaire pur."
       - id: q2b2
+        numero: "2-b (partie II)"
         stem: |-
           **(0,25 pt)** En déduire $h$ en fonction de $m$
         reasoning: |-
@@ -424,6 +433,7 @@ entries:
       **Deuxième partie.** La comparaison de $OQ$ et $PR$, longueurs et directions, tient en un seul rapport de complexes (chapitre 7).
     questions:
       - id: q1
+        numero: "1 (partie 1)"
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{C}$ l'équation $(E)$ (On remarque que $m$ est une solution de l'équation $(E)$).
         reasoning: |-
@@ -440,6 +450,7 @@ entries:
           - math: 'S = \left\{\, m,\ \ \dfrac{m(1+i\sqrt3)}{2},\ \ \dfrac{m(1-i\sqrt3)}{2} \,\right\}'
             note: "Les trois solutions de (E) : m (donnée) et les deux racines du facteur quadratique."
       - id: q2a
+        numero: "2-a (partie 1)"
         stem: |-
           On note $z_1$ et $z_2$ les deux autres solutions de l'équation $(E)$ autre que $m$.
 
@@ -452,6 +463,7 @@ entries:
           - math: '\dfrac{1}{z_1}+\dfrac{1}{z_2} = \dfrac{z_1+z_2}{z_1z_2} = \dfrac{m}{m^2} = \dfrac{1}{m}'
             note: "On regroupe au même dénominateur puis on simplifie par m (m non nul, donné)."
       - id: q2b
+        numero: "2-b (partie 1)"
         stem: |-
           **(0,5 pt)** Dans le cas où $m = 1 + e^{i\frac{\pi}{3}}$, écrire sous la forme algébrique $z_1$ et $z_2$.
         reasoning: |-
@@ -468,6 +480,7 @@ entries:
           - math: 'z_2 = \sqrt3\,e^{i\pi/6}\times e^{-i\pi/3} = \sqrt3\,e^{-i\pi/6} = \dfrac{3}{2} - i\dfrac{\sqrt3}{2}'
             note: "π/6−π/3=−π/6 ; cos(π/6)=√3/2, sin(π/6)=1/2."
       - id: q3
+        numero: "1 (partie 2)"
         stem: |-
           **Deuxième partie :**
 
@@ -488,6 +501,7 @@ entries:
           - math: 'O,\ A,\ B \ \text{non alignés}'
             note: "Chapitre 7 : rapport non réel ⟹ pas d'alignement."
       - id: q4a
+        numero: "2-a (partie 2)"
         stem: |-
           **(1 pt)** Montrer que l'affixe de $P$ est $p = m\,\dfrac{\sqrt{2}}{2}\,e^{i\frac{7\pi}{12}}$ et que l'affixe de $R$ est $r = m\,\dfrac{\sqrt{2}}{2}\,e^{-i\frac{7\pi}{12}}$.
         reasoning: |-
@@ -504,6 +518,7 @@ entries:
           - math: 'R:\ (z,z'')=(b,0) \implies r = \dfrac{0-ib}{1-i} = -ib\times\dfrac{\sqrt2}{2}e^{i\pi/4} = m\,e^{-i\pi/3}\times\dfrac{\sqrt2}{2}e^{-i\pi/4} = m\,\dfrac{\sqrt2}{2}\,e^{-i\frac{7\pi}{12}}'
             note: "R envoie B sur O : z=b, z′=0. $−i=e^{−iπ/2}$, donc −π/2+π/4=−π/4, puis −π/3−π/4=−7π/12."
       - id: q4b
+        numero: "2-b (partie 2)"
         stem: |-
           **(0,5 pt)** Montrer que l'affixe de $Q$ est $q = m\sqrt{2}\,\sin\!\left(\dfrac{7\pi}{12}\right)$.
         reasoning: |-
@@ -522,6 +537,7 @@ entries:
           - math: 'q = m\,\dfrac{1+\sqrt3}{2} = m\sqrt2\,\sin\!\left(\dfrac{7\pi}{12}\right)'
             note: "Les deux écritures coïncident."
       - id: q5
+        numero: "3 (partie 2)"
         stem: |-
           **(0,5 pt)** Montrer que $OQ = PR$ et que les deux droites $(OQ)$ et $(PR)$ sont perpendiculaires.
         reasoning: |-
@@ -573,6 +589,7 @@ entries:
       La relation $p + qj + rj^2 = 0$ se relit à travers le chapitre 7 : c'est elle qui donne la nature du triangle $PQR$.
     questions:
       - id: q1
+        numero: "1 (partie I)"
         stem: |-
           **(0,5 pt)** Vérifier que : $j^3 = 1$ et $1 + j + j^2 = 0$.
         reasoning: |-
@@ -585,6 +602,7 @@ entries:
           - math: '1+j+j^2 = 1+\left(-\tfrac12+\tfrac{\sqrt3}{2}i\right)+\left(-\tfrac12-\tfrac{\sqrt3}{2}i\right) = 0'
             note: "Les parties imaginaires s'annulent deux à deux ; il reste 1−½−½=0."
       - id: q2a
+        numero: "2-a (partie I)"
         stem: |-
           **(0,25 pt)** Montrer que le discriminant de l'équation $(E_m)$ est : $\Delta = \big(m(1-j)\big)^2$
         reasoning: |-
@@ -599,6 +617,7 @@ entries:
           - math: '\big(m(1-j)\big)^2 = m^2(1-j)^2 = m^2(-3j) = -3m^2j = \Delta'
             note: "Les deux expressions coïncident."
       - id: q2b
+        numero: "2-b (partie I)"
         stem: |-
           **(0,5 pt)** Déterminer $z_1$ et $z_2$ les deux solutions de l'équation $(E_m)$.
         reasoning: |-
@@ -613,6 +632,7 @@ entries:
           - math: 'z_1=m, \qquad z_2=mj \qquad (\text{contrôle\,: } z_1+z_2=m(1+j)=-mj^2\ \checkmark,\ z_1z_2=m^2j\ \checkmark)'
             note: "Vérification par les relations coefficients-racines (Viète) sur (E_m)."
       - id: q3
+        numero: "3 (partie I)"
         stem: |-
           **(0,5 pt)** Dans cette question, on suppose que $m = 1 + i$. Montrer que $(z_1 + z_2)^{2022}$ est un imaginaire pur.
         reasoning: |-
@@ -631,6 +651,7 @@ entries:
           - math: '(z_1+z_2)^{2022} = \big(\sqrt2\big)^{2022}e^{i\,3\pi/2}, \qquad e^{i3\pi/2}=-i'
             note: "Argument 3π/2 : c'est un imaginaire pur (axe imaginaire, direction −i)."
       - id: q4
+        numero: "1 (partie II)"
         stem: |-
           **II –** Le plan complexe est muni d'un repère orthonormé direct $(O;\vec{u},\vec{v})$.
 
@@ -647,6 +668,7 @@ entries:
           - math: '\varphi\ \text{est la rotation de centre}\ O\ \text{et pour angle}\ \dfrac{\pi}{3}'
             note: "z′=cz avec |c|=1 : rotation pure, de centre O (z=0 fixe) et d'angle arg(c)=π/3 (chapitre 6)."
       - id: q5
+        numero: "2-a (partie II)"
         stem: |-
           On considère les points $A$, $B$ et $C$ d'affixes respectives $m$, $mj$ et $mj^2$, et on note $A'(a')$, $B'(b')$ et $C'(c')$ les images respectives des points $A$, $B$ et $C$ par l'application $\varphi$, et soient $P(p)$, $Q(q)$ et $R(r)$ les milieux respectifs des segments $[BA']$, $[CB']$ et $[AC']$.
 
@@ -663,6 +685,7 @@ entries:
           - math: 'c''=(1+j)(mj^2)=-mj^4=-mj'
             note: "φ(C) ; j⁴=j³×j=j."
       - id: q6
+        numero: "2-b (partie II)"
         stem: |-
           **(0,25 pt)** Montrer que : $p + qj + rj^2 = 0$.
         reasoning: |-
@@ -675,6 +698,7 @@ entries:
           - math: 'p+qj+rj^2 = \dfrac{m}{2}\Big[(j-j^2)+(1-j)+(j^2-1)\Big] = \dfrac{m}{2}\times 0 = 0'
             note: "Les six termes s'annulent deux à deux (télescopage)."
       - id: q7
+        numero: "2-c (partie II)"
         stem: |-
           **(0,5 pt)** En déduire que le triangle $PQR$ est équilatéral.
         reasoning: |-
@@ -723,6 +747,7 @@ entries:
       La partie I traite $(E_\alpha)$ en général. La dernière question de la partie II est une synthèse : elle réutilise le discriminant, la somme et le produit des racines, et la condition sur $|z_1 - z_2|$.
     questions:
       - id: q1a
+        numero: "1-a (partie I)"
         stem: |-
           **(0,25 pt)** Montrer que le discriminant de l'équation $(E_\alpha)$ est $\Delta = -4(1 + \alpha)$.
         reasoning: |-
@@ -733,6 +758,7 @@ entries:
           - math: '\Delta = -4(1+\alpha)'
             note: "On factorise par −4."
       - id: q1b
+        numero: "1-b (partie I)"
         stem: |-
           **(0,25 pt)** Déterminer l'ensemble des valeurs $\alpha$ pour lesquelles l'équation $(E_\alpha)$ admette dans l'ensemble $\mathbb{C}$ deux solutions distinctes.
         reasoning: |-
@@ -745,6 +771,7 @@ entries:
           - math: '\alpha \in \mathbb{C}-\{-1\}'
             note: "Ensemble cherché : tout le plan complexe, sauf le point −1."
       - id: q2
+        numero: "2 (partie I)"
         stem: |-
           **(0,5 pt)** On note $z_1$ et $z_2$ les deux solutions de l'équation $(E_\alpha)$. Déterminer $z_1 + z_2$ et $z_1 z_2$.
         reasoning: |-
@@ -755,6 +782,7 @@ entries:
           - math: 'z_1z_2 = \dfrac{c}{a} = \alpha'
             note: "Viète, produit."
       - id: q3a
+        numero: "1-a (partie II)"
         stem: |-
           **Partie II :**
 
@@ -773,6 +801,7 @@ entries:
           - math: 'z_1 = i\big[1+(m-1)\big] = im, \qquad z_2 = i\big[1-(m-1)\big] = i(2-m)'
             note: "On développe les deux crochets."
       - id: q3b
+        numero: "1-b (partie II)"
         stem: |-
           **(0,25 pt)** En déduire que les points $O$, $M_1$ et $M_2$ sont alignés.
         reasoning: |-
@@ -785,6 +814,7 @@ entries:
           - math: 'O,\ M_1,\ M_2\ \text{alignés}'
             note: "Trois points portés par la même droite (l'axe imaginaire) sont alignés."
       - id: q4a
+        numero: "2-a (partie II)"
         stem: |-
           On suppose que les points $O$, $M_1$ et $M_2$ ne sont pas alignés.
 
@@ -799,6 +829,7 @@ entries:
           - math: '\dfrac{z_1}{z_2}\ \text{imaginaire pur} \iff \mathrm{Re}\!\left(\dfrac{z_1}{z_2}\right)=0 \iff \mathrm{Re}\!\left(z_1\overline{z_2}\right)=0'
             note: "|z2|² > 0 : le quotient est nul exactement quand le numérateur l'est."
       - id: q4b
+        numero: "2-b (partie II)"
         stem: |-
           **(0,5 pt)** Montrer que : $|z_1 - z_2|^2 = |z_1 + z_2|^2 - 4\,\mathrm{Re}\!\left(z_1\overline{z_2}\right)$.
         reasoning: |-
@@ -813,6 +844,7 @@ entries:
           - math: '|z_1-z_2|^2 = \Big[|z_1+z_2|^2-2\,\mathrm{Re}\!\left(z_1\overline{z_2}\right)\Big]-2\,\mathrm{Re}\!\left(z_1\overline{z_2}\right) = |z_1+z_2|^2-4\,\mathrm{Re}\!\left(z_1\overline{z_2}\right)'
             note: "On reporte dans la première identité."
       - id: q4c
+        numero: "2-c (partie II)"
         stem: |-
           **(0,25 pt)** En déduire que $\dfrac{z_1}{z_2}$ est un imaginaire pur si et seulement si $|z_1 - z_2| = 2$.
         reasoning: |-
@@ -825,6 +857,7 @@ entries:
           - math: '\dfrac{z_1}{z_2}\ \text{imaginaire pur} \iff \mathrm{Re}\!\left(z_1\overline{z_2}\right)=0 \iff |z_1-z_2|^2=4 \iff |z_1-z_2|=2'
             note: "On enchaîne avec l'équivalence de la question (a) ; le module est positif, donc |z1−z2|²=4 équivaut à |z1−z2|=2."
       - id: q5a
+        numero: "3-a (partie II)"
         stem: |-
           **(0,25 pt)** Montrer que : $(z_1 - z_2)^2 = \Delta$.
         reasoning: |-
@@ -837,6 +870,7 @@ entries:
           - math: '(z_1-z_2)^2 = -4(1+\alpha) = \Delta'
             note: "C'est exactement Δ (Partie I, question 1a)."
       - id: q5b
+        numero: "3-b (partie II)"
         stem: |-
           **(0,5 pt)** Déterminer l'ensemble $\Gamma$ des points $\Omega$ pour que le triangle $OM_1 M_2$ soit rectangle en $O$.
         reasoning: |-
@@ -915,6 +949,7 @@ entries:
       **Partie II.** Dans le produit des rapports d'affixes, **chaque** différence se factorise par $m$ : $m$ se simplifie entièrement et il ne reste qu'une fonction de $k$. Ce n'est pas un hasard : multiplier par $m$ est une rotation-homothétie de centre $O$ (chapitre 6), qui ne change ni les rapports de longueurs ni les angles. Un rapport de deux affixes encode un rapport de longueurs et un angle (chapitre 7) ; ici on en prend deux, à deux sommets différents, et leur produit devient un test de cocyclicité.
     questions:
       - id: q1a
+        numero: "1-a (partie I)"
         stem: |-
           **(0,25 pt)** Vérifier que le discriminant de l'équation $(E)$ est $\Delta = (im)^2$
         reasoning: |-
@@ -939,6 +974,7 @@ entries:
           - math: 'm \in \mathbb{C}^* \implies \Delta = -m^2 \neq 0'
             note: "Non nul : l'équation aura deux racines distinctes (pas de discussion de signe dans ℂ)."
       - id: q1b
+        numero: "1-b (partie I)"
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{C}$ l'équation $(E)$
         reasoning: |-
@@ -971,6 +1007,7 @@ entries:
           - math: 'm+(1+i)m = (2+i)m = -\dfrac{b}{a}, \qquad m\times(1+i)m = (1+i)m^2 = \dfrac{c}{a}'
             note: "Contrôle par somme et produit des racines (chapitre 1) : les deux coïncident avec les coefficients."
       - id: q2
+        numero: "2 (partie I)"
         stem: |-
           Soient $z_1$ et $z_2$ les deux solutions de $(E)$
 
@@ -1002,6 +1039,7 @@ entries:
           - math: '|z_1z_2| = \sqrt2\,r^2 > 0, \qquad \arg(z_1z_2) = 2\theta+\dfrac{\pi}{4}\ [2\pi]'
             note: "Le coefficient est bien strictement positif : c'est une vraie forme exponentielle."
       - id: q3
+        numero: "1 (partie II)"
         stem: |-
           **Partie II :** Le plan complexe est rapporté à un repère orthonormé direct $(O, \vec{e_1}, \vec{e_2})$
 
@@ -1042,6 +1080,7 @@ entries:
           - math: 'h(O,k) : \ z_4 - 0 = k\,(z_1-0) \implies z_4 = k\,z_1 = km'
             note: "Homothétie de centre O : l'écriture se réduit à une multiplication par k."
       - id: q4
+        numero: "2 (partie II)"
         stem: |-
           **(0,75 pt)** Donner la forme algébrique de $\dfrac{z_4 - z_2}{z_4 - z_1} \times \dfrac{z_3 - z_1}{z_3 - z_2}$
         reasoning: |-
@@ -1084,6 +1123,7 @@ entries:
           - math: 'R = \dfrac{(3k-4)-i(k+2)}{2(k-1)} = \dfrac{3k-4}{2(k-1)} - i\,\dfrac{k+2}{2(k-1)}'
             note: "Forme algébrique : le dénominateur 2(k−1) est réel, donc la séparation est immédiate."
       - id: q5
+        numero: "3 (partie II)"
         stem: |-
           **(0,75 pt)** En déduire que les points $M_1, M_2, M_3$ et $M_4$ sont cocycliques si et seulement si $k = -2$
         reasoning: |-
@@ -1173,6 +1213,7 @@ entries:
       **Question 3.** La cocyclicité s'obtient ici par un argument de géométrie élémentaire (parallélogramme, puis carré), sans nouvel outil.
     questions:
       - id: q1a
+        numero: "1-a"
         stem: |-
           **(0,5 pt)** Résoudre dans l'ensemble $\mathbb{C}$ l'équation d'inconnue $z$
 
@@ -1187,6 +1228,7 @@ entries:
           - math: 'S = \{\,c,\ a+b\,\} \qquad (c\neq a+b,\ \text{racines distinctes, hypothèse donnée})'
             note: "Ensemble des solutions de (E)."
       - id: q1b
+        numero: "1-b"
         stem: |-
           **(0,5 pt)** On suppose dans cette question que : $a = i$, $b = e^{i\frac{\pi}{3}}$ et $c = a - b$
 
@@ -1205,6 +1247,7 @@ entries:
           - math: 'S = \left\{\, \dfrac{\sqrt6-\sqrt2}{2}\,e^{i\frac{11\pi}{12}},\ \ \dfrac{\sqrt6+\sqrt2}{2}\,e^{i\frac{5\pi}{12}} \,\right\}'
             note: "Les deux solutions de (E), c puis a+b, sous forme exponentielle."
       - id: q2a
+        numero: "2-a"
         stem: |-
           Le plan complexe est rapporté à un repère orthonormé direct $(O, \vec{u}, \vec{v})$.
 
@@ -1231,6 +1274,7 @@ entries:
           - math: '2q = (a+c)+i(c-a) = c+a+(c-a)i'
             note: "Résultat demandé pour q."
       - id: q2b
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** Calculer : $\dfrac{p-d}{q-d}$
         reasoning: |-
@@ -1245,6 +1289,7 @@ entries:
           - math: '\dfrac{p-d}{q-d} = i \qquad (\text{pour}\ q\neq d)'
             note: "Rapport constant, indépendant de a, b, c. Le sujet suppose q ≠ d : il ne le dit pas, mais si b − a = i(c − a), les points P, Q et D sont confondus et le rapport n'existe pas."
       - id: q2c
+        numero: "2-c"
         stem: |-
           **(0,5 pt)** En déduire la nature du triangle $PDQ$
         reasoning: |-
@@ -1257,6 +1302,7 @@ entries:
           - math: 'PDQ\ \text{est rectangle et isocèle en}\ D'
             note: "Les deux conclusions combinées."
       - id: q3a
+        numero: "3-a"
         stem: |-
           Soient $E$ le symétrique de $B$ par rapport à $P$ et $F$ le symétrique de $C$ par rapport à $Q$ et $K$ le milieu du segment $[EF]$
 
@@ -1273,6 +1319,7 @@ entries:
           - math: 'k = \dfrac{2a+(b+c)+i(c-b)}{2} - \dfrac{b+c}{2} = \dfrac{2a+i(c-b)}{2} = a+\dfrac{i}{2}(c-b)'
             note: "Le terme (b+c)/2 se simplifie exactement avec d."
       - id: q3b
+        numero: "3-b"
         stem: |-
           **(0,5 pt)** Montrer que les points $K$, $P$, $Q$ et $D$ sont cocycliques.
         reasoning: |-
@@ -1320,6 +1367,7 @@ entries:
       La forme exponentielle de $u$ sert deux fois : pour les deux suites, à travers $u^{n+1} = u^n \times u$, puis pour les points $A_n$, à travers le rapport de complexes du chapitre 7.
     questions:
       - id: q1a
+        numero: "1-a"
         stem: |-
           **(0,5 pt)** Écrire sous forme exponentielle les nombres complexes : $1 - i$ et $1 + \sqrt{3}\,i$.
         reasoning: |-
@@ -1334,6 +1382,7 @@ entries:
           - math: '1+\sqrt3\,i = 2\,e^{i\pi/3}'
             note: "Forme exponentielle du second nombre."
       - id: q1b
+        numero: "1-b"
         stem: |-
           **(0,25 pt)** Montrer que : $\dfrac{(1-i)(1+\sqrt{3}\,i)}{2\sqrt{2}} = e^{i\frac{\pi}{12}}$
         reasoning: |-
@@ -1346,6 +1395,7 @@ entries:
           - math: '\dfrac{(1-i)(1+\sqrt3\,i)}{2\sqrt2} = \dfrac{2\sqrt2\,e^{i\pi/12}}{2\sqrt2} = e^{i\pi/12}'
             note: "Le facteur module 2√2 se simplifie exactement."
       - id: q1c
+        numero: "1-c"
         stem: |-
           **(0,25 pt)** En déduire que : $\tan\!\left(\dfrac{\pi}{12}\right) = 2 - \sqrt{3}$
         reasoning: |-
@@ -1360,6 +1410,7 @@ entries:
           - math: '\dfrac{\sqrt3-1}{\sqrt3+1} = \dfrac{(\sqrt3-1)^2}{(\sqrt3+1)(\sqrt3-1)} = \dfrac{4-2\sqrt3}{2} = 2-\sqrt3'
             note: "Méthode du conjugué (chapitre 1) : on multiplie par (√3−1)/(√3−1)."
       - id: q1d
+        numero: "1-d"
         stem: |-
           **(0,5 pt)** Montrer que : $u = (\sqrt{6} - \sqrt{2})\,e^{i\frac{\pi}{12}}$
         reasoning: |-
@@ -1374,6 +1425,7 @@ entries:
           - math: 'u = (\sqrt6-\sqrt2)\,e^{i\pi/12}, \qquad \text{et de façon équivalente\,: } u = \dfrac{e^{i\pi/12}}{\cos(\pi/12)}'
             note: "Les deux écritures de u seront réutilisées : la première ici, la seconde à la question 2b."
       - id: q2a
+        numero: "2-a"
         stem: |-
           On considère les deux suites numériques $(x_n)_{n \in \mathbb{N}}$ et $(y_n)_{n \in \mathbb{N}}$ définies par :
 
@@ -1394,6 +1446,7 @@ entries:
           - math: '\forall n\in\mathbb{N},\ x_n+iy_n=u^n'
             note: "Initialisation + hérédité : la propriété est vraie pour tout n (principe de récurrence)."
       - id: q2b
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** En déduire que pour tout $n \in \mathbb{N}$ : $x_n = \dfrac{\cos\!\left(\frac{n\pi}{12}\right)}{\left(\cos\frac{\pi}{12}\right)^n}$ et $y_n = \dfrac{\sin\!\left(\frac{n\pi}{12}\right)}{\left(\cos\frac{\pi}{12}\right)^n}$
         reasoning: |-
@@ -1408,6 +1461,7 @@ entries:
           - math: 'x_n = \dfrac{\cos(n\pi/12)}{\left(\cos(\pi/12)\right)^n}, \qquad y_n = \dfrac{\sin(n\pi/12)}{\left(\cos(\pi/12)\right)^n}'
             note: "Identification partie réelle / partie imaginaire ; (cos π/12)^n est réel."
       - id: q3a
+        numero: "3-a"
         stem: |-
           Le plan complexe est rapporté à un repère orthonormé direct $(O; \vec{e_1}, \vec{e_2})$. Pour tout entier naturel $n$, on note $A_n$ le point d'affixe $u^n$.
 
@@ -1424,6 +1478,7 @@ entries:
           - math: 'O,\,A_0,\,A_n\ \text{alignés} \iff n \in \{0,\,12,\,24,\,36,\ldots\}'
             note: "Les multiples de 12 dans ℕ."
       - id: q3b
+        numero: "3-b"
         stem: |-
           **(0,5 pt)** Montrer que pour tout entier $n$, le triangle $O A_n A_{n+1}$ est rectangle en $A_n$.
         reasoning: |-
@@ -1501,6 +1556,7 @@ entries:
       **Partie II.** Sur le cercle unité, une seule identité, démontrée à la première question, transforme toute condition géométrique (parallélisme, perpendicularité) en identité algébrique sur $a$, $b$, $c$. Un rapport de deux affixes de vecteurs encode une direction : réel pour des directions parallèles, imaginaire pur pour des directions perpendiculaires (chapitre 7).
     questions:
       - id: q1a
+        numero: "1-a"
         stem: |-
           Soit $(x, y) \in \left(\mathbb{R}_+\right)^2$ une solution du système $(S)$. On pose : $z = \sqrt{x} + i\sqrt{y}$
 
@@ -1535,6 +1591,7 @@ entries:
           - math: 'z+\dfrac{1}{z} = \dfrac{12}{5} + \dfrac{4}{5}i'
             note: "Les deux lignes de (S) valent 12/5 et 4/5."
       - id: q1b
+        numero: "1-b"
         stem: |-
           **(0,75 pt)** Montrer que : $z^2 - \left(\dfrac{12}{5} + \dfrac{4}{5}i\right)z + 1 = 0$, en déduire les valeurs possibles de $z$
 
@@ -1581,6 +1638,7 @@ entries:
           - math: 'z_1+z_2 = \dfrac{12+4i}{5} = -\dfrac{b}{a} \qquad z_1z_2 = \dfrac{(2+i)(2-i)}{5} = \dfrac{5}{5} = 1 = \dfrac{c}{a}'
             note: "Contrôle par somme et produit des racines (chapitre 1) : on retrouve exactement les coefficients."
       - id: q1c
+        numero: "1-c"
         stem: |-
           **(0,25 pt)** En déduire les valeurs du couple $(x, y)$
         reasoning: |-
@@ -1607,6 +1665,7 @@ entries:
           - math: '(x,y) = (4,1)\quad\text{(seul couple possible)}'
             note: "Condition NÉCESSAIRE seulement : la vérification reste à faire, c'est la question 2."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Résoudre dans $\left(\mathbb{R}_+\right)^2$ le système $(S)$
         reasoning: |-
@@ -1637,6 +1696,7 @@ entries:
           - math: 'S = \left\{\,(4,1)\,\right\}'
             note: "Analyse (questions 1) + synthèse (cette vérification) : l'ensemble des solutions est fermé."
       - id: q3
+        numero: "1"
         stem: |-
           **PARTIE II :**
 
@@ -1671,6 +1731,7 @@ entries:
           - math: '|z| \geq 0\ \text{et}\ |z|^2 = 1 \implies |z| = 1'
             note: "Le module est positif ou nul : la racine −1 est exclue. Ligne à ne pas sauter."
       - id: q4a
+        numero: "2-a"
         stem: |-
           **(0,5 pt)** La droite passant par $A$ et parallèle à $(BC)$ coupe le cercle $(U)$ au point $P(p)$
 
@@ -1707,6 +1768,7 @@ entries:
           - math: 'ap = bc,\ a \neq 0\ (|a|=1) \implies p = \dfrac{bc}{a}'
             note: "Division licite : un point du cercle unité n'est jamais nul."
       - id: q4b
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** La droite passant par $A$ et perpendiculaire à $(BC)$ coupe le cercle $(U)$ au point $Q(q)$. Montrer que : $q = -p$
         reasoning: |-
@@ -1737,6 +1799,7 @@ entries:
           - math: 'q = -\dfrac{bc}{a} = -p'
             note: "P et Q sont diamétralement opposés sur (U) : [PQ] est un diamètre."
       - id: q4c
+        numero: "2-c"
         stem: |-
           **(0,5 pt)** La droite passant par $C$ et parallèle à $(AB)$ coupe le cercle $(U)$ au point $R(r)$
 
@@ -1820,6 +1883,7 @@ entries:
       Le rapport $\dfrac{b}{a}$ ne dépend pas de $\alpha$ : toute la partie II s'appuie sur ce résultat, à travers le rapport de deux affixes (chapitre 7). La cocyclicité s'obtient par le théorème de Thalès, sans nouvel outil.
     questions:
       - id: q1a
+        numero: "1-a (partie I)"
         stem: |-
           **(0,25 pt)** Vérifier que le discriminant de l'équation $(E_\alpha)$ est : $\Delta_\alpha = \left(2^\alpha e^{i\alpha}(1-2i)\right)^2$
         reasoning: |-
@@ -1836,6 +1900,7 @@ entries:
           - math: '\Delta_\alpha = 2^{2\alpha}e^{i2\alpha}(1-2i)^2 = \big[2^\alpha e^{i\alpha}(1-2i)\big]^2'
             note: "Les deux expressions coïncident : Δ_α est bien ce carré."
       - id: q1b
+        numero: "1-b (partie I)"
         stem: |-
           **(0,5 pt)** En déduire les deux solutions $a$ et $b$ de l'équation $(E_\alpha)$ avec $|a| < |b|$.
         reasoning: |-
@@ -1850,6 +1915,7 @@ entries:
           - math: '\left|2^\alpha e^{i\alpha}\right| = 2^\alpha < 2^{\alpha+1} = \left|2^{\alpha+1}e^{i(\alpha+\pi/2)}\right| \implies a = 2^\alpha e^{i\alpha}, \quad b = 2^{\alpha+1}\,e^{i\left(\alpha+\frac{\pi}{2}\right)}'
             note: "$2^α < 2^{α+1}$ pour tout α réel : la plus petite en module est a."
       - id: q2
+        numero: "2 (partie I)"
         stem: |-
           **(0,25 pt)** Vérifier que $\dfrac{b}{a}$ est un imaginaire pur.
         reasoning: |-
@@ -1862,6 +1928,7 @@ entries:
           - math: '\dfrac{b}{a} = 2i\ \text{est un imaginaire pur (non nul), et ne dépend même pas de}\ \alpha'
             note: "Résultat constant."
       - id: q3a
+        numero: "1-a (partie II)"
         stem: |-
           **Partie II :**
 
@@ -1888,6 +1955,7 @@ entries:
           - math: '\dfrac{h}{b-a} = \dfrac{\text{aff}(\vec{OH})}{\text{aff}(\vec{AB})}\ \text{imaginaire pur (}\lambda\neq0\text{)} \implies (OH)\perp(AB)'
             note: "Comme au chapitre 7 : un rapport de deux affixes de vecteurs imaginaire pur signale des directions perpendiculaires."
       - id: q3b
+        numero: "1-b (partie II)"
         stem: |-
           **(0,5 pt)** Montrer que : $\dfrac{h-a}{b-a} = \dfrac{1}{\lambda^2+1}$ puis en déduire que les points $H$, $A$ et $B$ sont alignés.
         reasoning: |-
@@ -1902,6 +1970,7 @@ entries:
           - math: '\dfrac{1}{\lambda^2+1}\in\mathbb{R} \implies \dfrac{h-a}{b-a}\in\mathbb{R} \implies H,\,A,\,B\ \text{alignés}'
             note: "Chapitre 7 : rapport (des affixes de AH et AB) réel ⟺ alignement."
       - id: q4a
+        numero: "2-a (partie II)"
         stem: |-
           Soient $I(m)$ le milieu du segment $[OH]$ et $J(n)$ le milieu du segment $[HB]$.
 
@@ -1918,6 +1987,7 @@ entries:
           - math: '\dfrac{n}{m-a} = -\dfrac{b}{a} = -\lambda i'
             note: "b/a=λi (notation posée en tête de la partie II)."
       - id: q4b
+        numero: "2-b (partie II)"
         stem: |-
           **(0,5 pt)** En déduire que les droites $(OJ)$ et $(AI)$ sont perpendiculaires et que $OJ = |\lambda|\,AI$.
         reasoning: |-
@@ -1928,6 +1998,7 @@ entries:
           - math: '\left|\dfrac{n}{m-a}\right| = |-\lambda i| = |\lambda| = \dfrac{OJ}{AI} \implies OJ = |\lambda|\,AI'
             note: "Chapitre 7 : le module donne le rapport des longueurs."
       - id: q4c
+        numero: "2-c (partie II)"
         stem: |-
           **(0,25 pt)** Soit $K$ le point d'intersection des droites $(OJ)$ et $(AI)$. Montrer que les points $K$, $I$, $H$ et $J$ sont cocycliques.
         reasoning: |-
@@ -1952,6 +2023,7 @@ entries:
           - math: 'H\ \text{est aussi sur le cercle de diamètre}\ [IJ] \implies K,\,I,\,H,\,J\ \text{cocycliques}'
             note: "H et K sur le même cercle de diamètre [IJ] : les quatre points y sont tous."
       - id: q4d
+        numero: "2-d (partie II)"
         stem: |-
           **(0,25 pt)** Montrer que les droites $(IJ)$ et $(OA)$ sont perpendiculaires.
         reasoning: |-
@@ -2005,6 +2077,7 @@ entries:
       **Partie 2.** Après une rotation (chapitre 6), un rapport de deux affixes code à la fois l'alignement et l'angle droit (chapitre 7, l'outil central du chapitre). La dernière question construit la cocyclicité à partir de deux cercles de Thalès imbriqués.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Vérifier que le discriminant de l'équation $(E)$ est : $\Delta = (2im)^2$
         reasoning: |-
@@ -2019,6 +2092,7 @@ entries:
           - math: '\Delta = \big[4m^2+8(1+i)m+8i\big] - \big[8m^2+8(1+i)m+8i\big] = -4m^2 = (2im)^2'
             note: "Tout s'annule sauf les termes en m² : il reste −4m², soit (2im)² puisque (2im)² = 4i²m² = −4m²."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{C}$ l'équation $(E)$
         reasoning: |-
@@ -2031,6 +2105,7 @@ entries:
           - math: 'z_2 = \dfrac{(m+1+i)-im}{2} = \dfrac{m(1-i)+(1+i)}{2} = \dfrac{(1-i)(m+i)}{2}'
             note: "Signe − : m−im = m(1−i) ; on vérifie que (1−i)(m+i) redonne bien (1−i)m + (1+i) — même numérateur."
       - id: q1a2
+        numero: "1-a"
         stem: |-
           **Partie 2 :** Le plan complexe est rapporté à un repère orthonormé direct $(O,\vec{e_1},\vec{e_2})$
 
@@ -2049,6 +2124,7 @@ entries:
           - math: 'iz_2+1 = \dfrac{1+i}{2}(m+1) = z_1'
             note: "On factorise par (1+i)/2 : c'est exactement z1."
       - id: q1b2
+        numero: "1-b"
         stem: |-
           **(0,5 pt)** Montrer que $M_1$ est l'image de $M_2$ par la rotation de centre le point $\Omega$ d'affixe $\omega = \dfrac{1+i}{2}$ et d'angle de mesure $\dfrac{\pi}{2}$
         reasoning: |-
@@ -2061,6 +2137,7 @@ entries:
           - math: 'M_1\ \text{est l''image de}\ M_2\ \text{par la rotation de centre}\ \Omega\left(\dfrac{1+i}{2}\right)\ \text{et d''angle}\ \dfrac{\pi}{2}'
             note: "Multiplicateur i : module 1, argument π/2 (chapitre 6)."
       - id: q2a2
+        numero: "2-a"
         stem: |-
           **(0,5 pt)** Vérifier que : $\dfrac{z_2-m}{z_1-m} = i\,\dfrac{m-1}{m-i}$
         reasoning: |-
@@ -2075,6 +2152,7 @@ entries:
           - math: '\dfrac{1+i}{1-i} = \dfrac{(1+i)^2}{(1-i)(1+i)} = \dfrac{2i}{2} = i \implies \dfrac{z_2-m}{z_1-m} = i\,\dfrac{m-1}{m-i}'
             note: "Méthode du conjugué (chapitre 1) : (1+i)/(1−i) = i."
       - id: q2b2
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** Montrer que si les points $M$, $M_1$ et $M_2$ sont alignés alors $M$ appartient au cercle $(\Gamma)$ de diamètre $[AB]$
         reasoning: |-
@@ -2091,6 +2169,7 @@ entries:
           - math: '\dfrac{b-m}{a-m}\in i\mathbb{R} \implies \widehat{\big(\vec{MA},\vec{MB}\big)} = \dfrac{\pi}{2} \implies M\in(\Gamma)\ \text{cercle de diamètre}\ [AB]'
             note: "Chapitre 7 : rapport imaginaire pur = angle droit ; Thalès : M voit [AB] sous un angle droit ⟹ M sur le cercle de diamètre [AB]."
       - id: q2c2
+        numero: "2-c"
         stem: |-
           **(0,75 pt)** Déterminer l'ensemble des points $M$ pour que les points $\Omega$, $M$, $M_1$ et $M_2$ soient cocycliques (remarquer que : $\dfrac{z_1-\omega}{z_2-\omega} = i$)
         reasoning: |-

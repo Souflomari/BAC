@@ -153,6 +153,7 @@ entries:
       $$\text{CH}_3\text{COOC}_2\text{H}_{5(aq)} + \text{HO}^-_{(aq)} \rightarrow \text{CH}_3\text{COO}^-_{(aq)} + \text{C}_2\text{H}_5\text{OH}_{(aq)}$$
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,75 pt)** Dresser le tableau d'avancement de cette réaction et déterminer la valeur de l'avancement final $x_f$ sachant que cette réaction est totale.
         reasoning: |-
@@ -273,6 +274,7 @@ entries:
       [[figure:2024-n-x1-figure-1]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,75 pt)** Répondre par vrai ou faux (sans justification) aux affirmations suivantes :
 
@@ -290,6 +292,7 @@ entries:
 
           **c. Vrai.** C'est exactement le mécanisme du chapitre 4 : la vitesse d'une réaction dépend directement de la fréquence des chocs efficaces entre entités réactives — plus ils sont nombreux et efficaces, plus la réaction avance vite.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Déterminer graphiquement $t_{1/2}$, le temps de demi-réaction.
         reasoning: |-
@@ -302,6 +305,7 @@ entries:
           - math: '\boxed{t_{1/2} \approx 24\ \text{h}}'
             note: "Lecture graphique : abscisse du point de la figure 1 où x = 0,25 mmol."
       - id: q3
+        numero: "3"
         stem: |-
           **(1 pt)** Déterminer, en unité $\text{mmol.L}^{-1}.\text{h}^{-1}$, la vitesse volumique de la réaction à l'instant $t_1$.
         reasoning: |-
@@ -584,6 +588,7 @@ entries:
       **L'échelle verticale de la figure 1 est fausse.** Son palier, lu sur l'axe, vaut environ $740\ \text{hPa}$, alors que les données de l'énoncé imposent $\Delta P_{max} \approx 227\ \text{hPa}$. Le temps de demi-réaction n'en souffre pas : il se lit à mi-hauteur du palier, quelle que soit l'échelle. N'utilise donc jamais une valeur de $\Delta P$ lue sur cette courbe.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Soitent $n_i(H_3O^+)$ et $n_i(Zn)$ les quantités de matière initiales respectivement des ions oxonium et du Zn. Recopier, sur votre copie de rédaction, le tableau descriptif suivant et le compléter.
 
@@ -602,6 +607,7 @@ entries:
           | Intermédiaire | $x$ | $n_i(Zn)-x$ | $n_i(H_3O^+)-2x$ | $x$ | $x$ | en excès |
           | Maximal | $x_{max}$ | $n_i(Zn)-x_{max}$ | $n_i(H_3O^+)-2x_{max}$ | $x_{max}$ | $x_{max}$ | en excès |
       - id: q2
+        numero: "2"
         stem: |-
           **(1 pt)** Calculer $n_i(H_3O^+)$ et $n_i(Zn)$.
         reasoning: |-
@@ -616,6 +622,7 @@ entries:
           - math: '\boxed{n_i(Zn) \approx 9{,}17\times10^{-3}\ \text{mol}}'
             note: "Quantité initiale de zinc."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Déterminer le réactif limitant et déduire l'avancement maximal $x_{max}$ de la réaction.
         reasoning: |-
@@ -628,6 +635,7 @@ entries:
           - math: '\boxed{x_{max} = n_i(Zn) \approx 9{,}17\times10^{-3}\ \text{mol}}'
             note: "Zn a un coefficient 1 : x_max vaut directement sa quantité initiale."
       - id: q4
+        numero: "4"
         stem: |-
           **(1 pt)** Par application de la loi des gaz parfaits, et à l'aide du tableau descriptif précédent, établir l'expression de l'avancement $x(t)$ de la réaction à un instant $t$ en fonction de $R$, $T$, $V$ et $\Delta P$, où $\Delta P = P - P_0$, avec $P_0$ la pression initiale mesurée à l'instant $t_0 = 0$ et $P$ la pression mesurée à l'instant $t$.
         reasoning: |-
@@ -640,6 +648,7 @@ entries:
           - math: '\boxed{x(t) = \frac{\Delta P \cdot V}{R\cdot T}}'
             note: "Expression demandée."
       - id: q5
+        numero: "5"
         stem: |-
           **(0,5 pt)** Soit $\Delta P_{max} = P_{max}-P_0$ la variation maximale de la pression et $x_{max}$ l'avancement maximal de la réaction. Montrer la relation : $x(t) = x_{max}\dfrac{\Delta P}{\Delta P_{max}}$.
         reasoning: |-
@@ -652,6 +661,7 @@ entries:
           - math: '\boxed{x(t) = x_{max}\,\frac{\Delta P}{\Delta P_{max}}}'
             note: "Relation demandée."
       - id: q6
+        numero: "6"
         stem: |-
           **(1 pt)** Une étude expérimentale a permis de traçer la courbe de la figure 1, traduisant les variations de $\Delta P$ en fonction du temps. Trouver graphiquement la valeur du temps de demi-réaction $t_{1/2}$.
 

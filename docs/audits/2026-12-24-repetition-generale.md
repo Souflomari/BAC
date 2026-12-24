@@ -60,14 +60,34 @@ Tests ajoutés : `test-parcours-lecons.mjs` (reprise et leçon suivante de chaqu
 
 ### Confort
 
-- Bilan d'épreuve : « 5e question » quand le numéro imprimé (« 1) a) ») n'est pas reconnu. Le lien, lui, est juste.
-- Retour depuis une leçon : on revient au seuil de l'épreuve, puis « Reprendre la correction ».
-- Page SVT : « 11 chapitres » annoncés, 10 affichés. Le compte et la description ne suivent pas la filière.
-- Le menu dit « Choisis ta filière » même quand elle est choisie.
-- La recherche ne tolère pas une faute (« logarythme ») et propose des leçons d'autres filières.
-- `/pilote/maquettes` (page de travail, non indexée, liée nulle part) s'ouvre si on tape son adresse.
-- À 200 % sur téléphone, les textes de certaines figures se chevauchent (« Du gène à la protéine », atelier).
+- 31 questions sur 2 046 gardent leur rang dans le bilan (« 5e question ») : leur numéro imprimé n'a pas pu être retrouvé
+  avec certitude dans les transcriptions (physique-chimie, sessions normales 2018, 2020 et 2021).
 - La taille de police réglée dans le navigateur est sans effet ; le zoom et le réglage A+ du site marchent.
+
+## Points de confort repris (branche `corrections/confort-site`)
+
+Vrais, corrigés :
+
+- **Bilan d'épreuve** : le numéro imprimé remplace le rang (« question 1-a »). Sans numéro reconnu, 818 questions étaient
+  nommées par leur rang. Quand les numéros repartent de 1, le bilan ajoute la partie (« question 2-a (partie B) »).
+- **Retour depuis une leçon** : l'élève retrouve sa correction, au même endroit du bilan, avec ses notes et son temps.
+- **Page d'une matière** : le compte et la description suivent la filière. Le onzième chapitre de SVT, « rôle des
+  enzymes », n'est au programme d'aucune des quatre filières ; sans filière choisie, il est compté et affiché.
+- **Menu** : « Changer de filière (PC) » quand elle est choisie.
+- **Recherche** : une faute est rattrapée et la correction est dite (« Résultats pour « logarithme » »). Les leçons de la
+  filière passent devant ; les autres restent trouvables.
+- **`/pilote/maquettes`** et sa page d'exercices : 404 en production. Un contrôle de la CI s'en sert ; il ouvre la page
+  avec `PAGES_DE_TRAVAIL=1`.
+- **À 200 % sur téléphone** : la scène garde sa largeur de téléphone et défile dans son cadre. Règle commune aux
+  44 leçons ; au-dessus de 260 px de large, rien ne change.
+- **Corrections d'exercices** : dipôle RC 10 (question c), projectile 1 et 7, dipôle RL 10 donnent toutes les étapes. Les
+  textes des figures de dipôle RL, à 7 ou 8 px sur un écran de 360 px, en font 10.
+
+Faux :
+
+- « derivé » était déjà trouvé : la recherche plie les accents, et « derive » est le début de « dérivée ».
+- Le texte à 8 px ne touchait pas que l'exercice 10 de dipôle RL : les exercices 2, 3, 8, 9 et 14 aussi, à 360 px
+  seulement (rien à 390 px).
 
 ## Pas vérifié
 

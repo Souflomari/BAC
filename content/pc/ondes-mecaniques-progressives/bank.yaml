@@ -179,6 +179,7 @@ entries:
       [[figure:2018-n-x2-figure-2]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Les ondes ultrasonores sont-elles longitudinales ou transversales ? Justifier.
         reasoning: |-
@@ -186,6 +187,7 @@ entries:
 
           L'onde ultrasonore est donc longitudinale, et non transversale (qui exigerait un déplacement perpendiculaire à la propagation, comme sur une corde).
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** En exploitant la figure 2, déterminer la valeur du retard temporel $\tau$ entre les deux ondes reçues.
         reasoning: |-
@@ -196,6 +198,7 @@ entries:
           - math: '\boxed{\tau = 4{,}0\ \text{ms} = 4{,}0\times10^{-3}\ \text{s}}'
             note: "Retard entre l'onde reçue dans l'air (plus lente) et celle reçue dans le pétrole."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,75 pt)** Montrer que l'expression de $\tau$ s'écrit sous la forme :
 
@@ -210,6 +213,7 @@ entries:
           - math: '\boxed{\tau = L\left(\frac{1}{V_{air}} - \frac{1}{V_p}\right)}'
             note: "On met L en facteur."
       - id: q4
+        numero: "4"
         stem: |-
           **(0,75 pt)** Trouver la valeur approchée de la célérité $V_p$.
         reasoning: |-
@@ -392,6 +396,7 @@ entries:
 
           L'affirmation est vraie : l'onde sonore ne se propage pas dans le vide.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,25 pt)** Déterminer la durée $\Delta t$ mise par le signal pour arriver au récepteur $R$.
         reasoning: |-
@@ -402,6 +407,7 @@ entries:
           - math: '\boxed{\Delta t = 2{,}5\ \text{ms}}'
             note: "Retard entre l'émission (signal a) et la réception (signal b)."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Calculer la célérité $v$ des ondes sonores dans l'air.
         reasoning: |-
@@ -453,6 +459,7 @@ entries:
       Un caillou jeté, en un point O, dans une cuve contenant de l'eau de profondeur $h$, provoque la formation d'une onde circulaire qui se propage à la surface de l'eau. (Figure ci-dessous)
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Choisir la proposition juste parmi les propositions suivantes :
 
@@ -588,6 +595,7 @@ entries:
       **Donnée :** La célérité du son dans l'air est $v = 340\ \text{m.s}^{-1}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,25 pt)** Définir une onde mécanique longitudinale.
         reasoning: |-
@@ -603,6 +611,7 @@ entries:
 
           **Le piège nommé de cette question.** Ne définir que la seconde moitié — « les points du milieu vibrent parallèlement à la propagation » — en oubliant de dire ce qu'est une onde **mécanique**. C'est la faute la plus fréquente sur cette question, et elle coûte la moitié du point. Le piège miroir, celui que l'item **d)** de la question suivante te tend justement, consiste à croire que « longitudinale » signifie que la matière avance avec l'onde : non, elle oscille sur place.
       - id: q2
+        numero: "2"
         stem: |-
           **(1 pt)** Répondre par vrai ou faux (sans justification) aux propositions suivantes :
 
@@ -634,6 +643,7 @@ entries:
 
           **Le piège nommé de cette question.** C'est l'item **d)**, et il est tendu par le mot « longitudinale ». Comme le déplacement de la matière y est parallèle à la propagation, on se laisse convaincre que la matière « accompagne » l'onde. Elle ne l'accompagne pas : elle oscille sur place, dans cette direction-là. Le mot « longitudinale » décrit la **direction** de l'oscillation, jamais un déplacement d'ensemble. Piège secondaire, sur l'item **b)** : croire que la diffraction est un phénomène qui « transforme » l'onde. Elle ne modifie ni $\lambda$, ni $v$, ni $T$ — seulement la forme du front.
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Déterminer le retard temporel $\tau$ avec lequel le son arrive en $M_2$ par rapport à $M_1$.
         reasoning: |-
@@ -653,6 +663,7 @@ entries:
 
           **Le piège nommé de cette question.** Il est double, et les deux formes se ressemblent. (i) Compter la **largeur** d'une salve — environ 1 division — au lieu de l'écart entre les deux : la largeur, c'est la durée de la salve émise, elle n'a rien à voir avec le retard. (ii) Compter du **début** de (A) à la **fin** de (B) : on ajoute alors la largeur de la salve au retard, et on trouve $5$ divisions, donc $2{,}5\ \text{ms}$. La règle qui protège des deux : on compare toujours deux points **homologues** des deux signaux.
       - id: q4
+        numero: "4"
         stem: |-
           **(0,75 pt)** Déterminer la valeur de $\ell$.
         reasoning: |-
@@ -779,6 +790,7 @@ entries:
           - math: '\boxed{y_B(t) = y_A(t - \tau)}'
             note: "Relation du retard (chapitre 4) : B reproduit le mouvement de A, décalé de tau."
       - id: q2
+        numero: "2"
         stem: |-
           **2- Détermination de l'épaisseur d'une nappe souterraine de pétrole :**
 

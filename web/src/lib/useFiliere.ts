@@ -31,6 +31,9 @@ function read(): FiliereId | null {
   }
 }
 
+/** Chaque composant a son état : cet événement les accorde quand l'un d'eux change la filière. */
+const CHANGEE = "bac-filiere-changee";
+
 export function useFiliere() {
   const [filiere, setFiliereState] = useState<FiliereId | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -38,6 +41,9 @@ export function useFiliere() {
   useEffect(() => {
     setFiliereState(read());
     setMounted(true);
+    const suivre = (e: Event) => setFiliereState((e as CustomEvent<FiliereId | null>).detail);
+    window.addEventListener(CHANGEE, suivre);
+    return () => window.removeEventListener(CHANGEE, suivre);
   }, []);
 
   const setFiliere = useCallback((id: FiliereId | null) => {
@@ -48,6 +54,7 @@ export function useFiliere() {
       /* storage unavailable — session-only, no persistence */
     }
     setFiliereState(id);
+    window.dispatchEvent(new CustomEvent(CHANGEE, { detail: id }));
   }, []);
 
   return { filiere, setFiliere, mounted };

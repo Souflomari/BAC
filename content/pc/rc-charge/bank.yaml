@@ -417,6 +417,7 @@ entries:
       **« De nouveau ».** Le sujet a déjà fait déterminer $C_2$ dans sa partie 1, avec un générateur de courant. Les trois questions d'ici se traitent sans ce premier résultat.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par la tension $u_{C_2}(t)$ au cours de la décharge du condensateur.
         reasoning: |-
@@ -429,6 +430,7 @@ entries:
           - math: '\boxed{R\,C_2\frac{du_{C_2}}{dt} + u_{C_2} = 0}'
             note: "Forme standard : même équation qu'à la charge, mais second membre nul."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** La solution de cette équation différentielle est de la forme $u_{C_2}(t) = E\, e^{-t/\tau}$. Trouver l'expression de la constante de temps $\tau$ en fonction de $R$ et $C_2$.
         reasoning: |-
@@ -441,6 +443,7 @@ entries:
           - math: '1 - \frac{R\,C_2}{\tau} = 0 \implies \boxed{\tau = R\,C_2}'
             note: "Le facteur restant doit s'annuler à tout instant : ceci impose tau = R C2, le même groupement qu'à la charge."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Déterminer de nouveau la valeur de la capacité $C_2$.
         reasoning: |-
@@ -508,6 +511,7 @@ entries:
       [[figure:2018-n-x3-figure-2]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Quel est l'intérêt de monter des condensateurs en parallèle ?
         reasoning: |-
@@ -515,6 +519,7 @@ entries:
 
           L'intérêt de l'association en parallèle est d'obtenir, à partir de composants disponibles, une capacité équivalente plus grande que celle de chacun des deux condensateurs pris séparément — donc de stocker davantage de charge sous une même tension.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,75 pt)** En exploitant la courbe de la figure 2, déterminer la valeur de la capacité $C_{eq}$ du condensateur équivalent aux deux condensateurs $(c_1)$ et $(c_2)$.
         reasoning: |-
@@ -527,6 +532,7 @@ entries:
           - math: '\boxed{C_{eq} = 10\times10^{-6}\ \text{F} = 10\ \mu\text{F}}'
             note: "Résultat demandé."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** En déduire la valeur de la capacité $C_2$.
         reasoning: |-
@@ -589,6 +595,7 @@ entries:
       [[figure:2021-n-x4-figure-2]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Montrer que l'équation différentielle vérifiée par la tension $u_c(t)$ s'écrit sous la forme : $\dfrac{du_c}{dt} = -\dfrac{1}{RC}u_c + \dfrac{E}{RC}$.
         reasoning: |-
@@ -603,6 +610,7 @@ entries:
           - math: '\boxed{\frac{du_c}{dt} = -\frac{1}{RC}\,u_c + \frac{E}{RC}}'
             note: "On divise par RC et on sépare les deux termes du second membre : forme demandée."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** En exploitant la courbe de la figure 2, montrer que la capacité du condensateur est : $C = 12\ \mu\text{F}$.
         reasoning: |-
@@ -674,6 +682,7 @@ entries:
       [[figure:2021-r-x4-figure-2]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           (0,5 pt) Montrer que la valeur de $R_1$ est : $R_1 = 120\ \Omega$.
         reasoning: |-
@@ -695,6 +704,7 @@ entries:
 
           **Le piège de cette question.** Il est double, et les deux moitiés sont dans l'ordonnée. D'abord l'unité : l'axe est en MILLIAMPÈRES, et oublier le facteur $10^{-3}$ donne $R_1 = 0{,}12\ \Omega$ — une résistance absurde, mais qui ne se dénonce pas toute seule si on ne regarde pas l'ordre de grandeur. Ensuite le quadrillage : les traits horizontaux valent $6{,}25\ \text{mA}$ et un seul sur quatre est chiffré ($0$, $25$, $50$) ; c'est le chiffrage $50$ qu'on lit, pas un décompte de divisions.
       - id: q2
+        numero: "2"
         stem: |-
           (0,5 pt) Montrer que l'équation différentielle vérifiée par l'intensité du courant s'écrit sous la forme : $i + R_1 C\,\dfrac{di}{dt} = 0$.
         reasoning: |-
@@ -722,6 +732,7 @@ entries:
 
           **Le piège de cette question.** C'est la disparition de $E$, et elle surprend. L'équation en $u_C$ avait un second membre ($E$ ou $E/RC$) ; celle en $i$ n'en a pas — elle est *sans second membre*. Rien ne s'est perdu : dériver une constante l'efface, voilà tout. Et cette différence a un sens physique, que la question suivante exploite — sans second membre, la solution tend vers zéro, ce qui est bien le comportement du courant, alors que $u_C$, elle, tendait vers $E$.
       - id: q3
+        numero: "3"
         stem: |-
           (0,5 pt) Déterminer l'expression de la constante de temps $\tau$ pour que la fonction $i = I_0.e^{-\frac{t}{\tau}}$ soit solution de cette équation différentielle.
         reasoning: |-
@@ -745,6 +756,7 @@ entries:
 
           **Le piège de cette question.** Il est logique, pas calculatoire. Beaucoup écrivent « le produit est nul donc l'exponentielle est nulle » et cherchent une valeur de $t$ : c'est l'erreur. On ne cherche pas UN instant qui annule l'expression, on cherche la condition pour que l'équation tienne à TOUS les instants. C'est précisément parce que $e^{-t/\tau}$ ne s'annule jamais qu'on a le droit de simplifier par elle — et c'est ce droit qui livre $\tau = R_1 C$.
       - id: q4
+        numero: "4"
         stem: |-
           (0,5 pt) Déterminer, graphiquement, la valeur de $\tau$, puis en déduire que $C = 100\ \mu\text{F}$.
         reasoning: |-

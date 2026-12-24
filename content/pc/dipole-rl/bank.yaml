@@ -182,6 +182,7 @@ entries:
       [[figure:2020-n-x4-figure-2]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Montrer que l'équation différentielle vérifiée par l'intensité du courant $i(t)$ s'écrit ainsi :
           $$\dfrac{di}{dt} + \dfrac{R+r}{L}\,i = \dfrac{E}{L}$$
@@ -197,6 +198,7 @@ entries:
           - math: '\boxed{\dfrac{di}{dt} + \dfrac{R+r}{L}\,i = \dfrac{E}{L}}'
             note: "On divise par L : c'est exactement la forme demandée."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** En exploitant les deux courbes $(C_1)$ et $(C_2)$, lorsque le régime permanent est atteint, déterminer la valeur de $r$.
         reasoning: |-
@@ -211,6 +213,7 @@ entries:
           - math: '\boxed{r = 10\ \Omega}'
             note: "Palier de (C2) au voisinage de 1 V."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Vérifier que $L = 1\ \text{H}$.
         reasoning: |-
@@ -1543,6 +1546,7 @@ entries:
           - math: '\boxed{r = 5\ \Omega}'
             note: "Résistance interne de la bobine."
       - id: q6
+        numero: "2-3"
         stem: |-
           **b -** **(0,5 pt)** Vérifier que la valeur de l'inductance de la bobine est $L = 182\ \text{mH}$.
         reasoning: |-
@@ -1673,6 +1677,7 @@ entries:
           - math: '\boxed{E = 10\ \text{V}}'
             note: "Lecture de la droite horizontale de la figure 2 (10 carreaux de 1 V)."
       - id: q1-2b
+        numero: "1-2-b"
         stem: |-
           **b-** (0,5 pt) La valeur de la constante de temps $\tau$.
         reasoning: |-
@@ -1689,6 +1694,7 @@ entries:
           - math: '\boxed{\tau = 2\ \text{ms}}'
             note: "La courbe u_R passe par 5,7 V à t = 2 ms (étiquette imprimée sur l'axe)."
       - id: q1-2c
+        numero: "1-2-c"
         stem: |-
           **c-** (0,75 pt) La résistance $r$ de la bobine.
         reasoning: |-

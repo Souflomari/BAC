@@ -11,7 +11,7 @@
  *
  * cmdk : la seule bibliothèque ajoutée pour ça (prévue et budgétée au plan
  * REFONTE-STUDIO §R2). Accessible par construction (combobox ARIA,
- * navigation aux flèches), filtrage flou intégré.
+ * navigation aux flèches) ; le filtre est le nôtre (`lib/recherche`).
  *
  * Cœur calme : elle s'ouvre à la demande (⌘K / Ctrl+K / le bouton du
  * header), jamais seule ; Échap ferme ; aucun état n'est fabriqué.
@@ -24,7 +24,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTransitionRouter } from "next-view-transitions";
 import { Command } from "cmdk";
 import { subjectLabel, subjectLabelCourt, notionHref, subjectHref } from "@/lib/subjects";
-import { sortByProgramme } from "@/lib/curriculum";
+import { chapterInFiliere, getFiliere, isNotionInFiliere, sortByProgramme, SUBJECTS } from "@/lib/curriculum";
+import { corrige, filtreNet, motsDe, normalise } from "@/lib/recherche";
+import { useFiliere } from "@/lib/useFiliere";
+import { frenchTypography } from "@/lib/frenchTypography";
 import { Icon } from "./Icon";
 
 export interface NotionPourPalette {
@@ -95,33 +98,6 @@ const MOTS_LECON: Record<string, string> = {
   "genetique-populations": "génétique populations",
 };
 
-/** Accents pliés, casse pliée — « genetique » trouve « génétique ». */
-function normalise(s: string): string {
-  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’ʼ]/g, "'").toLowerCase();
-}
-
-/**
- * Le filtre maison — substring STRICTE, jamais de sauts de lettres.
- *
- * Le scorer flou de cmdk assemble n'importe quelle requête en piochant des
- * lettres éparses ; nos values portent le nom long de la matière
- * (« …Sciences de la Vie et de la Terre »), ce qui suffit à compléter
- * presque tout — sondé : « atelier » classait une notion SVT devant l'Atelier
- * lui-même. Ici : chaque mot de la requête doit apparaître d'un bloc.
- * Prévisible, honnête, insensible aux accents.
- */
-function filtreNet(value: string, search: string): number {
-  const v = normalise(value);
-  const q = normalise(search).trim();
-  if (!q) return 1;
-  const mots = q.split(/\s+/);
-  if (!mots.every((m) => v.includes(m))) return 0;
-  const premier = mots[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  if (new RegExp(`^${premier}`).test(v)) return 3; // préfixe
-  if (new RegExp(`[\\s-]${premier}`).test(v)) return 2; // début de mot
-  return 1; // au milieu d'un mot
-}
-
 /** L'intérieur des leçons (scripts/index-recherche.mjs) : l = leçon, p = parties, m = mots des fiches, [étape, texte]. */
 type IndexLecon = { l: string; p: [string, string][]; m: [string, string][] };
 interface Endroit {
@@ -133,13 +109,24 @@ interface Endroit {
 const FICHIER_INDEX = "/pilote/recherche.json";
 const ENDROITS_MAX = 12;
 
-/** Les endroits des leçons qui répondent à la recherche, les meilleurs d'abord ; rien avant deux lettres. */
-function endroits(index: Endroit[], recherche: string): Endroit[] {
+/** Le mot-clé (cmdk) d'une entrée que la filière choisie n'étudie pas : elle passe après toutes les autres. */
+const HORS_FILIERE = ["hors-filiere"];
+
+const valeurLecon = (l: (typeof PILOTES_PROPOSES)[number]) => `${l.titre} ${l.cle} ${MOTS_LECON[l.cle] ?? ""} leçon interactive ${motsMatiere(l.matiere)}`;
+/** « immunologie », « électricité » : l'unité d'un chapitre, que son titre ne dit pas toujours. */
+const UNITE = new Map<string, string>(Object.values(SUBJECTS).flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => [`${s.id}/${c.slug}`, u.title] as const))));
+const valeurNotion = (n: NotionPourPalette) => `${n.title} ${UNITE.get(`${n.subject}/${n.slug}`) ?? ""} ${motsMatiere(n.subject)}`;
+const valeurEpreuve = (e: EpreuvePourPalette) => `examen national ${e.year} ${e.session} bac epreuve sujet annales ${e.filiere} ${e.filiereLabel}`;
+const ALLER_EXAMENS = "examens blancs epreuves reelles bac chrono";
+const ALLER_ACCUEIL = "accueil session programme";
+
+/** Les endroits des leçons qui répondent à la recherche, ceux de la filière puis les meilleurs d'abord ; rien avant deux lettres. */
+function endroits(index: Endroit[], recherche: string, horsFiliere: Set<string>): Endroit[] {
   if (recherche.trim().length < 2) return [];
   return index
     .map((e, rang) => ({ e, rang, score: filtreNet(e.texte, recherche) }))
     .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || a.e.texte.length - b.e.texte.length || a.rang - b.rang)
+    .sort((a, b) => Number(horsFiliere.has(a.e.lecon)) - Number(horsFiliere.has(b.e.lecon)) || b.score - a.score || a.e.texte.length - b.e.texte.length || a.rang - b.rang)
     .slice(0, ENDROITS_MAX)
     .map((x) => x.e);
 }
@@ -198,7 +185,27 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
         demande.current = false;
       });
   }, [ouverte]);
-  const trouves = useMemo(() => endroits(index, recherche), [index, recherche]);
+  const { filiere } = useFiliere();
+  const horsFiliere = useMemo(() => {
+    const matieres = getFiliere(filiere)?.subjects.map((s) => s.id);
+    return new Set<string>(matieres ? PILOTES_PROPOSES.filter((l) => !matieres.includes(l.matiere) || !chapterInFiliere(l, filiere)).map((l) => l.cle) : []);
+  }, [filiere]);
+  const notionHors = (n: NotionPourPalette) => !!filiere && !isNotionInFiliere(`${n.subject}/${n.slug}`, filiere);
+  const vocabulaire = useMemo(
+    () => motsDe([...PILOTES_PROPOSES.map(valeurLecon), ...index.map((e) => e.texte), ...notions.map(valeurNotion), ...epreuves.map(valeurEpreuve), ALLER_EXAMENS, ALLER_ACCUEIL]),
+    [index, notions, epreuves]
+  );
+  const lue = useMemo(() => corrige(recherche, vocabulaire), [recherche, vocabulaire]);
+  const corrigee = lue !== normalise(recherche).trim().replace(/\s+/g, " ");
+  // cmdk note chaque entrée avec la recherche brute : c'est la recherche corrigée qui compte.
+  const filtre = useCallback(
+    (value: string, search: string, motsCles?: string[]) => {
+      const score = filtreNet(value, search === recherche ? lue : corrige(search, vocabulaire));
+      return motsCles?.includes(HORS_FILIERE[0]) ? score / 10 : score;
+    },
+    [vocabulaire, recherche, lue]
+  );
+  const trouves = useMemo(() => endroits(index, lue, horsFiliere), [index, lue, horsFiliere]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -245,7 +252,7 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
   // très bien : cet ordre-ci ne gouverne que le parcours à blanc.
   const parMatiere = ORDRE_MATIERES.map((m) => ({
     id: m,
-    notions: sortByProgramme(notions.filter((n) => n.subject === m)),
+    notions: sortByProgramme(notions.filter((n) => n.subject === m)).sort((a, b) => Number(notionHors(a)) - Number(notionHors(b))),
   })).filter((g) => g.notions.length > 0);
 
   return (
@@ -254,7 +261,7 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
       onOpenChange={changer}
       label="Rechercher une notion"
       className="palette-commande"
-      filter={filtreNet}
+      filter={filtre}
     >
       <div className="flex items-center gap-2 border-b border-subtle px-4">
         {/* La loupe, cohérente avec le header — le chevron orphelin lisait
@@ -274,12 +281,18 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
         <Command.Empty className="px-3 py-6 text-center text-body-sm text-tertiary">
           Rien ne correspond — essaie un autre mot.
         </Command.Empty>
+        {corrigee && (
+          <p className="px-3 pb-1 pt-2 text-body-sm text-secondary" role="status">
+            {frenchTypography(`Résultats pour « ${lue} »`)}
+          </p>
+        )}
         {/* Les leçons interactives d'abord : « méiose », « dosage » ou « muscle » ne trouvaient rien. */}
         <Command.Group heading="Leçons interactives" className="palette-groupe">
-          {PILOTES_PROPOSES.map((l) => (
+          {[...PILOTES_PROPOSES].sort((a, b) => Number(horsFiliere.has(a.cle)) - Number(horsFiliere.has(b.cle))).map((l) => (
             <Command.Item
               key={l.cle}
-              value={`${l.titre} ${l.cle} ${MOTS_LECON[l.cle] ?? ""} leçon interactive ${motsMatiere(l.matiere)}`}
+              value={valeurLecon(l)}
+              keywords={horsFiliere.has(l.cle) ? HORS_FILIERE : undefined}
               onSelect={() => va(`/pilote/${l.cle}`)}
               className="palette-item"
             >
@@ -294,6 +307,7 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
               <Command.Item
                 key={`${e.lecon}#${e.etape}#${e.texte}`}
                 value={`${e.texte} · ${e.titre}`}
+                keywords={horsFiliere.has(e.lecon) ? HORS_FILIERE : undefined}
                 onSelect={() => vaEtape(e)}
                 className="palette-item"
               >
@@ -321,7 +335,8 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
             {g.notions.map((n) => (
               <Command.Item
                 key={`${n.subject}/${n.slug}`}
-                value={`${n.title} ${motsMatiere(n.subject)}`}
+                value={valeurNotion(n)}
+                keywords={notionHors(n) ? HORS_FILIERE : undefined}
                 onSelect={() => va(notionHref(n.subject, n.slug))}
                 className="palette-item"
               >
@@ -342,7 +357,7 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
             {epreuves.map((e) => (
               <Command.Item
                 key={e.id}
-                value={`examen national ${e.year} ${e.session} bac epreuve sujet annales ${e.filiere} ${e.filiereLabel}`}
+                value={valeurEpreuve(e)}
                 onSelect={() => va(`/examens/${e.id}`)}
                 className="palette-item"
               >
@@ -353,11 +368,11 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
           </Command.Group>
         )}
         <Command.Group heading="Aller à" className="palette-groupe">
-          <Command.Item value="examens blancs epreuves reelles bac chrono" onSelect={() => va("/examens")} className="palette-item">
+          <Command.Item value={ALLER_EXAMENS} onSelect={() => va("/examens")} className="palette-item">
             <Icon name="arrow-right" size={14} className="shrink-0 text-accent" />
             Examens blancs — les épreuves réelles
           </Command.Item>
-          <Command.Item value="accueil session programme" onSelect={() => va("/")} className="palette-item">
+          <Command.Item value={ALLER_ACCUEIL} onSelect={() => va("/")} className="palette-item">
             <Icon name="arrow-right" size={14} className="shrink-0 text-tertiary" />
             Accueil
           </Command.Item>

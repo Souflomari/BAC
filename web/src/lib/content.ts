@@ -273,6 +273,8 @@ export interface ExerciseQuestion {
   corrigeOfficiel?: string;
   /** Banque : `points` — les points de la question quand son énoncé ne les imprime pas (ils viennent du corrigé officiel). */
   points?: number;
+  /** Banque : `numero` — le numéro imprimé sur le sujet (« 2-a »), quand l'énoncé transcrit ne le porte pas. Relevé sur docs/sujets, jamais déduit du rang. */
+  numero?: string;
   /** Banque : `revoir` — « svt/<notion> » ou « pilote/<cle> », quand la question ne relève pas de la notion qui l'héberge. */
   revoir?: string;
 }
@@ -767,7 +769,7 @@ export function loadNotion(id: string): NotionContent | null {
           intro?: string;
           note_maison?: string;
           examen_seul?: boolean;
-          questions?: Array<{ id?: string; part?: string; stem?: string; reasoning?: string; corrige_officiel?: string; points?: number; revoir?: string }>;
+          questions?: Array<{ id?: string; part?: string; stem?: string; reasoning?: string; corrige_officiel?: string; points?: number; numero?: string; revoir?: string }>;
         }>;
       } | null;
       if (parsed && Array.isArray(parsed.entries)) {
@@ -788,7 +790,7 @@ export function loadNotion(id: string): NotionContent | null {
                   }
                 }
               }
-              questions.push({ id: q.id, part: q.part, partOfficiel: (q as { part_officiel?: boolean }).part_officiel === true, stem: q.stem, reasoning: q.reasoning, steps: steps.length > 0 ? steps : undefined, corrigeOfficiel: q.corrige_officiel, points: q.points, revoir: q.revoir });
+              questions.push({ id: q.id, part: q.part, partOfficiel: (q as { part_officiel?: boolean }).part_officiel === true, stem: q.stem, reasoning: q.reasoning, steps: steps.length > 0 ? steps : undefined, corrigeOfficiel: q.corrige_officiel, points: q.points, numero: q.numero, revoir: q.revoir });
             }
           }
           if (questions.length === 0) continue;

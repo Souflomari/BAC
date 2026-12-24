@@ -199,6 +199,7 @@ entries:
       - La masse molaire du plomb : $M(Pb) = 207{,}2\ \text{g.mol}^{-1}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,25 pt)** Donner le nom de l'électrode (anode ou cathode) au niveau de laquelle se forme le dibrome.
         reasoning: |-
@@ -206,6 +207,7 @@ entries:
 
           Le dibrome se forme donc à l'**anode**.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,75 pt)** Écrire les équations des réactions aux électrodes, ainsi que l'équation bilan lors de l'électrolyse.
         reasoning: |-
@@ -218,6 +220,7 @@ entries:
           - math: 'Pb^{2+} + 2\,Br^- \rightarrow Pb_{(s)} + Br_{2(g)}'
             note: "Bilan : les 2 électrons de chaque côté s'éliminent."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Déterminer la valeur de l'intensité $I$ du courant électrique passant dans le circuit pendant la durée $\Delta t$.
         reasoning: |-
@@ -238,6 +241,7 @@ entries:
           - math: '\boxed{I \approx 5{,}4\ \text{A}}'
             note: "Intensité du courant impose par le générateur."
       - id: q4
+        numero: "4"
         stem: |-
           **(0,5 pt)** Calculer, dans les conditions de l'expérience, le volume $V$ du gaz dibrome formé pendant $\Delta t$.
         reasoning: |-
@@ -295,11 +299,13 @@ entries:
       - La masse molaire du zinc : $M(\text{Zn}) = 65{,}4\ \text{g.mol}^{-1}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Parmi les deux électrodes A et B, préciser l'anode. Justifier la réponse.
         reasoning: |-
           L'anode se définit sans ambiguïté, en électrolyse comme en pile : c'est l'électrode où se produit l'oxydation (chapitre 2). Reste à savoir laquelle des deux, A ou B, est concernée — et c'est le générateur qui tranche (chapitre 3) : sa borne $+$ arrache des électrons à l'électrode qu'elle alimente, ce qui y force précisément une oxydation. Sur le schéma, la borne $+$ du générateur $G$ est reliée à l'**électrode B**. C'est donc B qui est l'anode ; l'électrode A, reliée à la borne $-$, est la cathode (siège de la réduction).
       - id: q2
+        numero: "2"
         stem: |-
           **(0,75 pt)** Écrire l'équation de la réaction à chaque électrode et l'équation bilan lors de l'électrolyse.
         reasoning: |-
@@ -312,6 +318,7 @@ entries:
           - math: 'Zn^{2+}_{(aq)} + 2\,I^-_{(aq)} \rightarrow Zn_{(s)} + I_{2(g)}'
             note: "Bilan : les 2 électrons de chaque côté s'éliminent."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,75 pt)** Pendant la durée $\Delta t$ de l'électrolyse, un courant électrique d'intensité constante $I = 0{,}5\ \text{A}$ circule dans le circuit ; il se forme alors un dépôt de zinc de masse $m = 1{,}6\ \text{g}$. Déterminer $\Delta t$ en minutes.
         reasoning: |-
@@ -388,6 +395,7 @@ entries:
       [[figure:2022-n-x1-figure-1]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Identifier l'électrode qui joue le rôle de la cathode. Justifier votre réponse.
         reasoning: |-
@@ -429,6 +437,7 @@ entries:
 
           B réduit exactement l'ion donné dans les données, $Cr^{3+}_{(aq)}$, en chrome métal $Cr_{(s)}$ — cohérent avec le dépôt de chrome observé sur la plaque d'acier. $\boxed{\text{B}}$.
       - id: q4
+        numero: "3"
         stem: |-
           **(0,75 pt)** L'électrolyse a duré $\Delta t = 2\ \text{h}$. Déterminer la masse $m(Cr)$ de chrome déposé sur la plaque d'acier.
         reasoning: |-
@@ -504,6 +513,7 @@ entries:
       - $I = 82\ \text{mA}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Parmi les propositions suivantes, choisir la proposition juste.
 
@@ -530,6 +540,7 @@ entries:
 
           **Le piège de cette question.** Il est double, et les deux moitiés visent le même réflexe : appliquer à l'électrolyse ce qu'on a appris de la pile. D'abord la polarité — dans une pile, l'anode est la borne $-$ ; ici c'est l'exact opposé (chapitre 3), et un élève qui transporte la règle de la pile choisit A au lieu de B. Ensuite l'ordre alphabétique : rien n'oblige (A) à être à gauche et (B) à droite, et sur ce schéma c'est justement l'inverse — c'est le signe imprimé à côté du cercle $G$ qu'on lit, pas l'ordre des lettres.
       - id: q2
+        numero: "2"
         stem: |-
           **(1 pt)** Écrire l'équation de la réaction qui se produit au niveau de la cathode et celle qui se produit au niveau de l'anode.
         reasoning: |-
@@ -548,6 +559,7 @@ entries:
           - math: '2\,Br^{-}_{(aq)} \rightleftharpoons Br_{2(aq)} + 2\,e^-'
             note: "Anode = électrode (B), borne + : oxydation des ions bromure."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,25 pt)** Écrire l'équation bilan de la réaction de cette électrolyse.
         reasoning: |-
@@ -564,6 +576,7 @@ entries:
           - math: '\boxed{Zn^{2+}_{(aq)} + 2\,Br^{-}_{(aq)} \rightarrow Zn_{(s)} + Br_{2(aq)}}'
             note: "Somme : les 2 électrons de chaque côté s'éliminent, flèche simple pour une équation bilan."
       - id: q4
+        numero: "4"
         stem: |-
           **(1 pt)** Au bout d'une heure $(\Delta t = 1\,\text{h})$ d'électrolyse, il se dépose une masse $m(\text{Zn})$ de zinc sur l'une des électrodes. Établir la relation : $m(\text{Zn}) = \dfrac{I.\Delta t.M(\text{Zn})}{2F}$. Calculer la valeur de $m(\text{Zn})$.
         reasoning: |-
@@ -670,6 +683,7 @@ entries:
       - $1\text{F} = 9{,}65\cdot10^{4}\ \text{C.mol}^{-1}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,75 pt)** Faire un schéma du dispositif expérimental utilisé pour cette électrolyse, en précisant l'anode et le sens du courant dans le circuit extérieur de l'électrolyseur.
         reasoning: |-
@@ -685,6 +699,7 @@ entries:
 
           **Le piège de cette question.** Ne pars jamais d'une polarité devinée pour en déduire les électrodes : c'est l'inverse. Aucune polarité n'est donnée dans l'énoncé — c'est le mécanisme observé (dépôt de métal = réduction, dégagement de $\text{Cl}_2$ = oxydation) qui fixe l'anode et la cathode ; la polarité n'en est qu'une conséquence, via le chapitre 3. Deviner une borne au hasard avant de raisonner sur les observations, c'est courir une chance sur deux de se tromper.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,75 pt)** Écrire l'équation de la réaction chimique ayant lieu au niveau de chaque électrode ainsi que l'équation bilan.
         reasoning: |-
@@ -703,6 +718,7 @@ entries:
           - math: '\boxed{2\,Au^{3+}_{(aq)} + 6\,Cl^-_{(aq)} \rightarrow 2\,Au_{(s)} + 3\,Cl_{2(g)}}'
             note: "Bilan : les 6 électrons de chaque côté s'éliminent."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,75 pt)** Trouver, en minutes (min), la durée $\Delta t$ nécessaire au dépôt d'une masse d'or $m(\text{Au}) = 0{,}031\ \text{g}$.
         reasoning: |-
@@ -931,6 +947,7 @@ entries:
       **Deux « Partie I » dans le même exercice.** Le sujet numérote « Partie I » ses deux parties : le suivi d'une transformation par mesure de pression, puis celle-ci. Elles sont indépendantes, et rien ici ne dépend de la première.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(1 pt)** Écrire la demi-équation modélisant la transformation ayant lieu au voisinage de chaque électrode.
         reasoning: |-
@@ -941,6 +958,7 @@ entries:
           - math: '2\,H_2O_{(\ell)} \rightleftharpoons O_{2(g)} + 4\,H^+_{(aq)} + 4\,e^-'
             note: "Anode = électrode de graphite : oxydation de l'eau, dégagement de dioxygène."
       - id: q2
+        numero: "2"
         stem: |-
           **(1 pt)** Trouver l'expression de la masse $m(Ag)$ d'argent formé en fonction de : $I$, $\Delta t$, $M(Ag)$ et $\mathcal{F}$. Calculer sa valeur.
         reasoning: |-
@@ -959,6 +977,7 @@ entries:
           - math: '\boxed{m(Ag) = 1{,}40\times10^{-2}\times108 \approx 1{,}51\ \text{g}}'
             note: "Masse d'argent déposée pendant Delta t."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** On dispose de deux solutions $(S_1)$ et $(S_2)$ de nitrate d'argent, de concentrations respectives $C_1 = 1{,}8\times10^{-2}\ \text{mol.L}^{-1}$ et $C_2 = 3\times10^{-2}\ \text{mol.L}^{-1}$ et de même volume $V = 0{,}5\ \text{L}$. Déterminer parmi ces deux solutions celle qui permet d'obtenir la masse $m(Ag)$.
         reasoning: |-
