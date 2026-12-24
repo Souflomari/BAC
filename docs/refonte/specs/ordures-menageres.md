@@ -252,7 +252,7 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 **20. `lixiviat`, M (`ctl: lignes`)** · sujet « de la décharge à la santé »
 - Scène : la coupe, avec le lixiviat sous la décharge ; la suite n'est pas dessinée.
 - Texte : « Le lixiviat est sous la décharge, sur un sol perméable. » « Construis la suite, avec cinq maillons sur six. »
-- Ordre : « le lixiviat s'infiltre dans le sol » → « la [[nappe|nappe]] reçoit le lixiviat » → « l'eau du puits contient microbes et métaux » → « les habitants qui boivent l'eau du puits peuvent tomber malades » → « il faut traiter l'eau : cela coûte cher ». Intrus : « le sol nettoie le lixiviat » (C6), retour « Un sol en retient une part, pas tout. Si c'était vrai, l'eau du puits serait bonne. »
+- Ordre : « le lixiviat s'infiltre dans le sol » → « la [[nappe|nappe]] reçoit le lixiviat » → « l'eau du puits contient des microbes et des métaux » → « les habitants qui boivent l'eau du puits peuvent tomber malades » → « il faut traiter l'eau : cela coûte cher ». Intrus : « le sol nettoie le lixiviat » (C6), retour « Un sol en retient une part, pas tout. Si c'était vrai, l'eau du puits serait bonne. »
 - Après : la réponse de 2016 R, III-1, mot pour mot : « la pollution des nappes phréatiques. » « Environnement, santé, économie : le cadre demande les trois. »
 
 **21. `casier`, Q, `fixe`** · 0,5 pt · sujet « la décharge contrôlée » · tag « Sciences Physiques, 2025 rattrapage »
@@ -460,3 +460,4 @@ items cités de 2016 R, 2019 R, 2020 N, 2021 R, 2023 N, 2024 N, 2024 R et 2025 R
 - Après la relecture : la DCO aérée passe par (11 j ; 26 000) et son palier est à 9 000 mg/L, remesuré sur l’image ; `interet` dit « fertilisant », pas « engrais ».
 - `pluie` dit que les épluchures enfouies « mettent des années » : EPA, 2023, *Quantifying Methane Emissions from Landfilled Food Waste* (la moitié du carbone dégradée en 3,6 ans) ; ATSDR, *Landfill Gas Primer*, ch. 2 (gaz pendant 20 ans et plus). Lus par extraits de recherche.
 - La fiche `loi-77-15` n'est pas écrite (la leçon n'en parle pas), ni les fiches `compostage` et `digestat` à part : `compost` et `methanisation` les remplacent.
+- Exercices, après leur relecture : l'intérêt (exercice 4) porte sur une autre technique que celle à choisir ; la source d'un vrai ou faux ne s'affiche qu'à la correction (les items officiels trouvés sont tous vrais) ; les tirages où une question répond à une autre sont écartés (exercices 5, 7 et 8) ; l'exercice 6 demande le sens d'une DBO₅ élevée à la place de la seconde lecture.

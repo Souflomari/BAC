@@ -14,11 +14,12 @@ const X = {
   o2: "avec et sans dioxygène échangés", tech: "technique qui ne va pas avec le but ou le déchet", enfouir: "enfouir pris pour valoriser", dur: "part et durée confondues", vie: "sans air, plus rien ne vit",
   feu: "brûler fait tout disparaître", sol: "le sol nettoie tout", lu: "valeurs lues sans la phrase qui va avec", sens: "sens sans valeur, ou changement de sens oublié", crit: "critères ou lieux échangés", dbo: "la DBO₅ prise pour une réserve",
   inte: "économique et écologique échangés", maillon: "maillon oublié ou mal placé", def: "définition incomplète ou voisine", pb: "hypothèse prise pour un problème", mes: "mesure qui protège autre chose", calc: "écart mal calculé",
+  env: "tableau lu à l’envers", qte: "taux pris pour une quantité", dom: "domaines échangés", stable: "baisse lente prise pour stable", opi: "opinion prise pour un problème", pol: "mesure qui pollue",
 };
 /** Un QCM : [texte, juste ?, explication, erreur], mélangé. */
 const qcm = (h, q, L, indice) => ({ type: "qcm", q, ...(indice ? { indice } : {}), options: h.melange(L.map(([t, ok, fb, erreur]) => (ok ? { t, ok: true, ...(fb ? { fb } : {}) } : { t, fb, erreur }))) });
 const cite = (t) => `<blockquote style="border-left:2px solid var(--color-border-strong);padding-left:12px;margin:8px 0">${t}</blockquote>`;
-const liste = (L) => `<ul style="list-style:disc;padding-left:1.2em">${L.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+const liste = (L) => `<ul style="list-style:none;padding-left:.6em">${L.map((x) => `<li>${x}</li>`).join("")}</ul>`;
 const Maj = (s) => s[0].toUpperCase() + s.slice(1);
 
 /* ---------- les figures ---------- */
@@ -48,7 +49,7 @@ function courbes(D0, k1, k2, max, nom) {
 
 /* =============================== 1 : lire une évolution =============================== */
 const ex1 = {
-  id: "lire-evolution", titre: "Décrire une ligne d’un tableau", niveau: 1, capacites: cap(4, 2), erreurs: [X.sens, X.lu, X.calc, X.dur],
+  id: "lire-evolution", titre: "Décrire une ligne d’un tableau", niveau: 1, capacites: cap(4, 2), erreurs: [X.env, X.lu, X.calc, X.dur, X.sens],
   gen(h) {
     const an = h.pick([[1980, 1995, 2010, 2020], [1970, 1990, 2005, 2015], [1985, 1998, 2008, 2018]]);
     const mo = [h.int(66, 70), h.int(62, 65), h.int(58, 61), h.int(54, 57)], monte = [h.int(2, 4), h.int(5, 7), h.int(8, 10), h.int(11, 13)], pic = [h.int(1, 2), h.int(4, 5), h.int(7, 8), h.int(3, 4)], pa = [h.int(15, 18), h.int(12, 14), h.int(9, 11), h.int(6, 8)];
@@ -57,24 +58,24 @@ const ex1 = {
     const de = (i, j) => `de ${pc(L[i])} en ${an[i]} à ${pc(L[j])} en ${an[j]}`;
     const opts = q === "Métaux"
       ? [[`Elle monte ${de(0, 2)}, puis baisse à ${pc(L[3])} en ${an[3]}`, 1], [`Elle monte sans arrêt, ${de(0, 3)}, sur toute la période`, 0, `Les deux bouts sont justes. Mais après ${an[2]}, la valeur descend.`, X.sens], [`Elle vaut ${pc(L[0])}, ${pc(L[1])}, ${pc(L[2])} puis ${pc(L[3])} selon l’année du tableau`, 0, "Ce sont les valeurs lues. Il manque le sens.", X.lu]]
-      : (() => { const u = L[3] > L[0]; return [[`Elle ${u ? "augmente" : "diminue"}, ${de(0, 3)}`, 1], [`Elle vaut ${pc(L[0])} en ${an[0]} et ${pc(L[3])} en ${an[3]}`, 0, "Ce sont les valeurs lues. Il manque le sens.", X.lu], [`Elle ${u ? "diminue" : "augmente"}, ${de(3, 0)}`, 0, `Tu as lu la ligne de droite à gauche. Le temps va de ${an[0]} à ${an[3]}.`, X.sens]]; })();
+      : (() => { const u = L[3] > L[0]; return [[`Elle ${u ? "augmente" : "diminue"}, ${de(0, 3)}`, 1], [`Elle vaut ${pc(L[0])} en ${an[0]} et ${pc(L[3])} en ${an[3]}`, 0, "Ce sont les valeurs lues. Il manque le sens.", X.lu], [`Elle ${u ? "diminue" : "augmente"}, ${de(3, 0)}`, 0, `Tu as lu la ligne de droite à gauche. Le temps va de ${an[0]} à ${an[3]}.`, X.env]]; })();
     const e = Math.abs(L[2] - L[0]);
     return {
-      enonce: `Une ville d’étude a trié ses ordures ménagères quatre fois (données inventées). Voici la part de chaque composante.${tableau(["", ...an, "Durée"], Object.keys(v).map((k) => [k, ...v[k].map(pc), D[k]]))}« Durée » : le temps de décomposition dans la nature.`,
+      enonce: `Une ville d’étude a trié ses ordures ménagères quatre fois (données inventées). Voici la part de chaque composante.${tableau(["", ...an, "Durée"], Object.keys(v).map((k) => [k, ...v[k].map(pc), D[k]]))}« Durée » : le temps de décomposition dans la nature. Le reste du sac : du verre, des textiles, etc.`,
       questions: [
         qcm(h, `Quelle phrase décrit le mieux la part ${art} ?`, opts, "Une description dit le sens, les valeurs et les dates."),
         { type: "nombre", q: `De combien de points la part ${art} change-t-elle entre ${an[0]} et ${an[2]} ?`, reponse: e, tol: { abs: 0.05 }, unite: "points", indice: `Lis les deux valeurs, en ${an[0]} et en ${an[2]}, puis fais la différence.`,
           pieges: [{ v: Math.abs(L[3] - L[0]), fb: `Tu as pris la valeur de ${an[3]}. La question s’arrête en ${an[2]}.`, erreur: X.calc }, { v: L[2] + L[0], fb: "Tu as additionné. Un changement est une différence.", erreur: X.calc }].filter((p) => Math.abs(p.v - e) > 0.5) },
-        qcm(h, "Laquelle de ces composantes reste le plus longtemps dans la nature ?", [["Le plastique", 1], ["Les matières organiques", 0, "C’est la plus grande part. Mais la question parle de durée.", X.dur], ["Le papier", 0, "Il se décompose en quelques mois.", X.dur]], "Quelle colonne parle de temps ?"),
+        qcm(h, "Parmi ces trois composantes, laquelle reste le plus longtemps dans la nature ?", [["Le plastique", 1], ["Les matières organiques", 0, "C’est la plus grande part. Mais la question parle de durée.", X.dur], ["Le papier", 0, "Il se décompose en quelques mois.", X.dur]], "Quelle colonne parle de temps ?"),
       ],
-      correction: [{ t: opts[0][0].replace(/^Elle/, `La part ${art}`) + "." }, { t: `Écart entre ${an[0]} et ${an[2]} : ${Math.max(L[0], L[2])} − ${Math.min(L[0], L[2])} = ${e} points.` }, { t: `Le plastique reste ${compo("pl").duree}. Les matières organiques, elles, disparaissent en ${compo("mo").duree}.` }],
+      correction: [{ t: opts[0][0].replace(/^Elle/, `La part ${art}`) + "." }, { t: `Écart entre ${an[0]} et ${an[2]} : ${Math.max(L[0], L[2])} − ${Math.min(L[0], L[2])} = ${e} points.` }, { t: `Le plastique reste ${compo("pl").duree}. Les matières organiques, elles, se décomposent en ${compo("mo").duree}.` }],
     };
   },
 };
 
 /* =============================== 2 : comparer des lieux =============================== */
 const ex2 = {
-  id: "comparer-lieux", titre: "Comparer trois lieux, puis déduire", niveau: 1, capacites: cap(4, 2), erreurs: [X.crit, X.lu],
+  id: "comparer-lieux", titre: "Comparer trois lieux, puis déduire", niveau: 1, capacites: cap(4, 2), erreurs: [X.crit, X.lu, X.qte],
   gen(h) {
     const noms = h.pick([["Ville A", "Ville B", "Ville C"], ["Quartier 1", "Quartier 2", "Quartier 3"]]), dans = noms[0][0] === "V" ? "dans la v" : "dans le q", fort = h.int(0, 2);
     const mo = [0, 1, 2].map((i) => (i === fort ? h.int(68, 82) : 0)), hu = [0, 1, 2].map((i) => (i === fort ? h.int(55, 65) : 0)); const pe = h.melange([h.int(16, 24), h.int(28, 36)]), ph = h.melange([h.int(25, 30), h.int(33, 40)]);
@@ -92,7 +93,7 @@ const ex2 = {
         qcm(h, `Que peut-on déduire des ordures jetées ${F} ?`, [
           ["Elles sont humides et riches en matière organique", 1],
           [`Elles ont ${pc(mo[fort])} de matière organique et ${pc(hu[fort])} d’eau`, 0, "Ce sont encore les valeurs lues. Dis ce qu’elles montrent.", X.lu],
-          ["Elles sont plus lourdes que celles des deux autres lieux", 0, "Le document donne des taux, pas des tonnes.", X.crit],
+          ["Elles sont plus lourdes que celles des deux autres lieux", 0, "Le document donne des taux, pas des tonnes.", X.qte],
         ], "Déduire, c’est dire ce que les nombres montrent, sans leur ajouter rien."),
       ],
       correction: [{ t: `La matière organique est plus abondante ${F} (${pc(mo[fort])}) que ${ou(b)} (${pc(mo[b])}) et ${ou(c)} (${pc(mo[c])}).` }, { t: `L’humidité aussi est plus élevée ${F} : ${pc(hu[fort])}, contre ${pc(hu[b])} et ${pc(hu[c])}.` }, { t: "Déduction : ces ordures sont riches en matière organique, et humides." }],
@@ -106,21 +107,21 @@ const CAS = [
   [false, "Du fumier et des restes de repas remplissent une cuve. On ferme la cuve et on la laisse pleine."], [false, "Des feuilles mortes sont tombées au fond d’un étang. La vase les a recouvertes."], [false, "Un gros tas d’herbe coupée est trempé par la pluie. Il est tassé, et personne ne le retourne."], [false, "Des épluchures sont au fond d’une vieille décharge, sous des mètres d’ordures tassées."],
 ];
 const ex3 = {
-  id: "avec-sans-o2", titre: "Que font les microbes ici ?", niveau: 1, capacites: cap(3), erreurs: [X.vie, X.o2],
+  id: "avec-sans-o2", titre: "Que font les microbes ici ?", niveau: 1, capacites: cap(3), erreurs: [X.vie, X.o2, X.tech],
   gen(h) {
     const [o2, s] = h.pick(CAS), P = produits(o2);
     return {
       enonce: `${s} Pense à l’endroit où sont les microbes, au cœur de cette matière.`,
       questions: [
         qcm(h, "Quel gaz les microbes rejettent-ils surtout ?", [
-          ["Du CO₂, sans méthane", o2, ...(o2 ? [] : ["Il faudrait que l’air entre. Relis la situation.", X.o2])],
+          ["Du CO₂, presque pas de méthane", o2, ...(o2 ? [] : ["Il faudrait que l’air entre. Relis la situation.", X.o2])],
           ["Du méthane, avec du CO₂", !o2, ...(o2 ? ["Le méthane se forme quand le dioxygène manque. Ici, l’air entre.", X.o2] : [])],
           ["Aucun gaz, faute de microbes", 0, o2 ? "La matière organique et l’air suffisent à nourrir beaucoup de microbes." : "Certains microbes vivent sans dioxygène. Pense à la boue du marais.", X.vie],
         ], "Cherche d’abord si l’air entre jusqu’aux microbes."),
         qcm(h, "Quelle technique utilise ce même travail des microbes ?", [
           ["Le compostage", o2, ...(o2 ? [] : ["Le compostage a besoin d’air. Ici, il n’entre pas.", X.o2])],
           ["La méthanisation", !o2, ...(o2 ? ["La méthanisation se fait dans une cuve fermée. Ici, l’air entre.", X.o2] : [])],
-          ["L’incinération", 0, "Incinérer, c’est brûler. Aucun microbe n’y travaille.", X.o2],
+          ["L’incinération", 0, "Incinérer, c’est brûler. Aucun microbe n’y travaille.", X.tech],
         ], "Une technique travaille avec de l’air, une autre sans."),
       ],
       correction: [{ t: o2 ? "L’air entre : le milieu est aérobie. Les microbes respirent, et rejettent du CO₂ et de la vapeur d’eau." : "L’air n’entre pas : le milieu est anaérobie. Les microbes fermentent, et rejettent du méthane mêlé à du CO₂." }, { t: `C’est ce que fait la technique appelée ${P.technique}.` }],
@@ -130,25 +131,25 @@ const ex3 = {
 
 /* =============================== 4 : quelle filière =============================== */
 const FIL = {
-  compostage: { sacs: [["des épluchures et des tontes de gazon", 70], ["des restes de fruits et légumes d’un marché", 80]], but: "nourrir les champs autour de la ville", ok: "Le compostage", eco: "un engrais à vendre ou à utiliser", nat: "moins de déchets organiques dans la nature" },
-  methanisation: { sacs: [["des restes de cantine, très mouillés", 75], ["du fumier et des épluchures", 80]], but: "produire un gaz pour chauffer des maisons", ok: "La méthanisation", eco: "un gaz qui remplace un achat d’énergie", nat: "moins de méthane perdu dans l’air" },
-  incineration: { sacs: [["du bois et des chiffons, secs", 12], ["du papier sale et des cartons gras, secs", 15]], but: "produire de l’électricité et réduire le volume", ok: "L’incinération", eco: "de l’énergie électrique à vendre", nat: "un volume de déchets plus petit à enfouir" },
-  recyclage: { sacs: [["des canettes et des boîtes en métal", 3], ["des bouteilles en verre", 2]], but: "refaire des objets neufs", ok: "Le recyclage", eco: "une matière première moins chère", nat: "moins de minerai ou de sable à extraire" },
+  compostage: { sacs: [["des épluchures et des tontes de gazon", 70], ["des restes de fruits et légumes d’un marché", 80]], but: "nourrir les champs autour de la ville", ok: "Le compostage", eco: "un fertilisant à vendre ou à utiliser", nat: "moins de déchets organiques dans la nature", nom: "le compostage", va: (e) => `ce déchet est organique et humide (${e}) : les microbes peuvent le décomposer à l’air, et le but est un fertilisant` },
+  methanisation: { sacs: [["des restes de cantine, très mouillés", 75], ["du fumier et des épluchures", 80]], but: "produire un gaz pour chauffer des maisons", ok: "La méthanisation", eco: "un gaz qui remplace un achat d’énergie", nat: "moins de méthane perdu dans l’air", nom: "la méthanisation", va: (e) => `ce déchet est organique et humide (${e}) : les microbes peuvent le fermenter, et le but est un gaz` },
+  incineration: { sacs: [["du bois et des chiffons, secs", 12], ["du papier sale et des cartons gras, secs", 15]], but: "produire de l’électricité et réduire le volume", ok: "L’incinération", eco: "de l’énergie électrique à vendre", nat: "un volume de déchets plus petit à enfouir", nom: "l’incinération", va: (e) => `ce déchet est sec (${e} d’eau) : il brûle bien, et le but est de l’électricité` },
+  recyclage: { sacs: [["des canettes et des boîtes en métal", 3], ["des bouteilles en verre", 2]], but: "refaire des objets neufs", ok: "Le recyclage", eco: "une matière première moins chère", nat: "moins de mines et de carrières dans le paysage", nom: "le recyclage", va: () => "ce déchet n’est pas organique et ne brûle pas, mais sa matière peut resservir" },
 };
 const ex4 = {
-  id: "quelle-filiere", titre: "Choisir une technique pour un déchet", niveau: 2, capacites: cap(3, 5), erreurs: [X.tech, X.enfouir, X.feu, X.inte],
+  id: "quelle-filiere", titre: "Choisir une technique pour un déchet", niveau: 2, capacites: cap(3, 5), erreurs: [X.tech, X.enfouir, X.inte, X.feu],
   gen(h) {
     const k = h.pick(Object.keys(FIL)), F = FIL[k], [s, eau] = h.pick(F.sacs), eco = h.int(0, 1) === 0;
     const non = { compostage: { incineration: "Ce déchet est très humide : il brûle mal. Et un four ne nourrit pas un champ.", recyclage: "Recycler sert à refaire un objet. Des épluchures ne redeviennent pas un objet." }, methanisation: { incineration: "Ce déchet est très humide : l’eau prendrait une grande part de la chaleur.", compostage: "Le compostage donne un terreau, et du CO₂. Aucun gaz à brûler." }, incineration: { compostage: "Les microbes ont besoin d’eau. Et un compost ne donne pas d’électricité.", methanisation: "Ce déchet est trop sec pour les microbes, qui ont besoin d’eau." }, recyclage: { compostage: "Aucun microbe ne décompose ce déchet : il n’est pas organique.", incineration: "Ce déchet ne brûle pas : il ressortirait du four avec les cendres." } }[k];
-    const autres = Object.keys(non);
-    const G = [[Maj(eco ? F.eco : F.nat), 1], [Maj(eco ? F.nat : F.eco), 0, eco ? "C’est un gain pour la nature. La question parle d’argent ou de ressource." : "C’est un gain d’argent ou de ressource. La question parle de la nature.", X.inte], [k === "incineration" ? "Plus aucune cendre à traiter" : "Plus aucun déchet dans la ville", 0, k === "incineration" ? "Il reste toujours des cendres, et des fumées à filtrer." : "Cette technique ne traite qu’un seul type de déchet. Les autres restent.", X.feu]];
+    const autres = Object.keys(non), k2 = h.pick(Object.keys(FIL).filter((x) => x !== k)), F2 = FIL[k2];
+    const G = [[Maj(eco ? F2.eco : F2.nat), 1], [Maj(eco ? F2.nat : F2.eco), 0, eco ? "C’est un gain pour la nature. La question parle d’argent." : "C’est un gain d’argent. La question parle de la nature.", X.inte], k2 === "incineration" ? ["Plus aucune cendre ni aucune fumée à traiter", 0, "Il reste toujours des cendres, et des fumées à filtrer.", X.feu] : ["Plus aucun déchet à ramasser ni à trier en ville", 0, "Cette technique ne traite qu’un seul type de déchet. Les autres restent.", X.tech]];
     return {
       enonce: `Une commune trie ${s}. Leur humidité est d’environ ${pc(eau)} (valeur inventée). Son but : ${F.but}.`,
       questions: [
         qcm(h, "Quelle technique lui conseilles-tu ?", [[F.ok, 1], ...autres.map((x) => [FIL[x].ok, 0, non[x], X.tech]), ["L’enfouissement", 0, "Enfouir isole le déchet. On n’en tire rien d’utile.", X.enfouir]], "Regarde trois choses : la matière, l’humidité, le but."),
-        qcm(h, `Quel est l’intérêt <b>${eco ? "économique" : "écologique"}</b> de ce choix ?`, G, eco ? "Économique : qui y gagne de l’argent ou une ressource ?" : "Écologique : qu’est-ce qui va mieux dans la nature ?"),
+        qcm(h, `Une autre commune, avec d’autres déchets, choisit ${F2.nom}. Quel est l’intérêt <b>${eco ? "économique" : "écologique"}</b> de ce choix ?`, G, eco ? "Économique : que peut-on vendre, ou ne plus acheter ?" : "Écologique : qu’est-ce qui va mieux dans la nature ?"),
       ],
-      correction: [{ t: `${F.ok} convient : la matière, l’humidité et le but vont ensemble.` }, { t: `Intérêt économique : ${F.eco}.` }, { t: `Intérêt écologique : ${F.nat}.` }],
+      correction: [{ t: `${F.ok} convient : ${F.va(pc(eau))}.` }, { t: `Pour ${F2.nom}, l’intérêt économique : ${F2.eco}.` }, { t: `Son intérêt écologique : ${F2.nat}.` }],
     };
   },
 };
@@ -160,22 +161,24 @@ const SITES = [
 ];
 const CONS = [["Des habitants tombent malades après avoir bu l’eau du puits", "santé"], ["La commune paie une station pour traiter l’eau", "économie"], ["Des paysans perdent leur récolte et leur revenu", "économie"], ["L’eau souterraine contient des métaux lourds", "environnement"], ["Des plantes et des poissons d’un cours d’eau voisin meurent", "environnement"], ["Un enfant a une infection de l’intestin à cause des microbes de l’eau", "santé"]];
 const ex5 = {
-  id: "chaine-lixiviat", titre: "Une décharge près d’un puits", niveau: 2, capacites: cap(6, 7), erreurs: [X.maillon, X.sol, X.inte],
+  id: "chaine-lixiviat", titre: "Une décharge près d’un puits", niveau: 2, capacites: cap(6, 7), erreurs: [X.maillon, X.sol, X.dom],
   gen(h) {
-    const [men, s] = h.pick(SITES), i = h.int(1, 3), P = CHAINES.puits, [ct, cl] = h.pick(CONS);
+    const [men, s] = h.pick(SITES), i = h.int(2, 3), P = CHAINES.puits;
+    // la conséquence citée ne doit pas donner le maillon caché : toutes les questions sont à l’écran ensemble
+    const [ct, cl] = h.pick(CONS.filter(([t, c]) => (i === 3 ? c !== "santé" : !/métaux|microbes/.test(t))));
     const D = ["santé", "économie", "environnement"], fb = { santé: "La santé, c’est le corps des habitants. Ici, qui est touché ?", économie: "L’économie, c’est l’argent et le travail. Ici, qui est touché ?", environnement: "L’environnement, c’est l’eau, le sol, les êtres vivants. Ici, qui est touché ?" };
     const trou = P.map((x, j) => (j === i ? "<b>?</b>" : x)).join(" → ");
-    const faux = { 1: [["l’eau de pluie remonte vers les déchets", "L’eau descend. Que rencontre-t-elle sous le sol ?"], ["le sol retient tout le lixiviat", "Alors l’eau du puits serait propre. Lis le maillon d’après."]], 2: [["l’eau du puits devient bien plus abondante", "Le lixiviat apporte des polluants. Le maillon d’après parle de maladie."], ["l’eau du puits redevient potable", "Lis le maillon d’après : des habitants tombent malades."]], 3: [["les habitants décident de construire ensemble un nouveau puits", "Un nouveau puits n’explique pas qu’il faille traiter cette eau."], ["la nappe reçoit moins d’eau de pluie qu’avant la décharge", "La pluie n’a pas changé. Pars des microbes et des métaux de l’eau."]] }[i];
+    const faux = { 2: [["l’eau du puits devient bien plus abondante", "Le lixiviat apporte des polluants. Le maillon d’après parle de maladie."], ["l’eau du puits redevient potable", "Lis le maillon d’après : des habitants tombent malades."]], 3: [["les habitants décident de construire ensemble un nouveau puits", "Un nouveau puits n’explique pas qu’il faille traiter cette eau."], ["la nappe reçoit moins d’eau de pluie qu’avant la décharge", "La pluie n’a pas changé. Pars des microbes et des métaux de l’eau."]] }[i];
     return {
       enonce: `${s} La pluie traverse les déchets. Un puits se trouve tout près.`,
       questions: [
         qcm(h, "L’eau du puits est-elle menacée ?", [
-          ["Oui, car le lixiviat peut atteindre la nappe", men, ...(men ? [] : ["Le fond arrête le lixiviat, et on le recueille.", X.maillon])],
+          ["Oui, car le lixiviat descend jusqu’à la nappe", men, ...(men ? [] : ["Le fond arrête le lixiviat, et on le recueille.", X.maillon])],
           ["Non, car le lixiviat est arrêté puis recueilli", !men, ...(men ? ["Rien ne l’arrête ici. Relis ce qu’il y a sous les déchets.", X.maillon] : [])],
           ["Non, car le sol nettoie tout ce qui le traverse", 0, "Un sol retient une part des polluants, pas tout.", X.sol],
         ], "Suis la pluie : où va-t-elle après les déchets ?"),
         qcm(h, `Voici une chaîne, pour une décharge sans protection : ${trou}. Quel maillon manque ?`, [[Maj(P[i]), 1], ...faux.map(([t, f]) => [Maj(t), 0, f, X.maillon])], "Le maillon manquant est l’effet de celui d’avant, et la cause de celui d’après."),
-        qcm(h, `« ${ct}. » De quel domaine est cette conséquence ?`, D.map((x) => [Maj(x), x === cl, ...(x === cl ? [] : [fb[x], X.inte])]), "Demande-toi qui est touché : la nature, le corps des gens, ou leur argent."),
+        qcm(h, `« ${ct}. » De quel domaine est cette conséquence ?`, D.map((x) => [Maj(x), x === cl, ...(x === cl ? [] : [fb[x], X.dom])]), "Demande-toi qui est touché : la nature, le corps des gens, ou leur argent."),
       ],
       correction: [{ t: men ? "Rien n’arrête le lixiviat. Il s’infiltre, et peut atteindre la nappe." : "Le fond étanche arrête le lixiviat, et on le traite. Le puits est protégé tant que le fond tient." }, { t: `La chaîne complète : ${P.join(" → ")}.` }, { t: `Cette conséquence touche ${{ santé: "la santé", économie: "l’économie", environnement: "l’environnement" }[cl]}.` }],
     };
@@ -184,9 +187,9 @@ const ex5 = {
 
 /* =============================== 6 : forme bac, un lixiviat aéré =============================== */
 const ex6 = {
-  id: "exercice-type", titre: "Un lixiviat dans deux bacs", niveau: 3, capacites: cap(4, 5, 6, 7), erreurs: [X.crit, X.lu, X.maillon, X.o2, X.dbo],
+  id: "exercice-type", titre: "Un lixiviat dans deux bacs", niveau: 3, capacites: cap(4, 5, 6, 7), erreurs: [X.crit, X.lu, X.stable, X.maillon, X.o2, X.dbo],
   gen(h) {
-    const D0 = h.pick([20000, 30000, 40000]), max = 50000, k1 = h.pick([0.06, 0.07, 0.08]), k2 = h.pick([0.012, 0.015, 0.018]), t = h.pick([10, 20]), v = (k) => Math.round((D0 * Math.exp(-k * t)) / 100) * 100;
+    const D0 = h.pick([20000, 30000, 40000]), max = D0 + 10000, k1 = h.pick([0.06, 0.07, 0.08]), k2 = h.pick([0.012, 0.015, 0.018]), t = h.pick([10, 20]), v = (k) => Math.round((D0 * Math.exp(-k * t)) / 100) * 100;
     const a = v(k1), b = v(k2), tol = (x) => ({ abs: Math.max(1500, 0.13 * x) }); // au moins 1 500 mg/L : ce qu’on lit au téléphone
     return {
       enonce: `On verse un même lixiviat dans deux bacs. On envoie de l’air dans le bac 1. Le bac 2 est le témoin. On suit la DBO₅ pendant 60 jours (données inventées, sur le modèle du sujet 2018 rattrapage).`,
@@ -196,20 +199,20 @@ const ex6 = {
         qcm(h, "Quelle phrase compare les deux bacs ?", [
           ["La DBO₅ baisse plus vite dans le bac 1 que dans le bac 2", 1],
           ["La DBO₅ baisse très vite dans le bac 1 au fil des jours", 0, "Où est le bac 2 ? Une comparaison parle des deux.", X.lu],
-          ["La DBO₅ baisse dans le bac 1 et reste stable dans le bac 2", 0, "Les tirets descendent aussi, plus lentement.", X.lu],
+          ["La DBO₅ baisse dans le bac 1 et reste stable dans le bac 2", 0, "Les tirets descendent aussi, plus lentement.", X.stable],
         ], "La même grandeur, les deux bacs, une seule phrase."),
         qcm(h, "Quelle chaîne explique ce qui se passe dans le bac 1 ?", [
           ["air → microbes aérobies plus actifs → matière organique oxydée → DBO₅ plus basse", 1],
           ["air → microbes anaérobies plus actifs → méthane produit → DBO₅ plus basse", 0, "Les microbes anaérobies travaillent sans dioxygène. Ici, on envoie de l’air.", X.o2],
-          ["air → matière organique apportée → microbes nourris → DBO₅ plus basse", 0, "L’air apporte du dioxygène, pas de matière organique.", X.maillon],
+          ["air → beaucoup de matière organique apportée → microbes nourris → DBO₅ plus basse", 0, "L’air apporte du dioxygène, pas de matière organique.", X.maillon],
         ], "Pars de ce qu’on ajoute dans le bac 1."),
         qcm(h, "Au jour 0, la DBO₅ est très élevée. Que contient ce lixiviat ?", [
-          ["Beaucoup de matière à oxyder", 1],
+          ["Beaucoup de matière organique", 1],
           ["Beaucoup de dioxygène dissous", 0, "La DBO₅ mesure le dioxygène demandé, pas celui qui est là.", X.dbo],
           ["Beaucoup de gaz comme le CO₂", 0, "La DBO₅ ne mesure pas un gaz présent : elle mesure une demande en dioxygène.", X.dbo],
         ], "Le D de DBO₅ veut dire « demande ». Qui demande, et pour quoi faire ?"),
       ],
-      correction: [{ t: `Au jour ${t} : environ ${fr(a)}${NB}mg/L dans le bac 1, et environ ${fr(b)}${NB}mg/L dans le bac 2.` }, { t: "Comparer : la DBO₅ baisse plus vite dans le lixiviat aéré que dans le témoin." }, { t: `Expliquer : ${CHAINES.aeration.join(" → ")}.` }],
+      correction: [{ t: `Au jour ${t}, dans le bac 1 : environ ${fr(a)}${NB}mg/L.` }, { t: "Comparer : la DBO₅ baisse plus vite dans le lixiviat aéré que dans le témoin." }, { t: `Expliquer : ${CHAINES.aeration.join(" → ")}.` }, { t: "Au départ, la DBO₅ est élevée : ce lixiviat contient beaucoup de matière organique, que les microbes vont oxyder." }],
     };
   },
 };
@@ -220,7 +223,7 @@ const ABCD = "abcd";
 const item = (src, stem, props, j, fbs) => ({ src, stem, props, j, fbs });
 const ITEMS = [
   item("2016, rattrapage", "L’infiltration du lixiviat dans le sol provoque :", ["la production du méthane.", "l’effet de serre.", "les pluies acides.", "la pollution des nappes phréatiques."], 3, [["Le méthane vient de microbes sans dioxygène, pas du liquide qui s’infiltre.", X.maillon], ["L’effet de serre vient de gaz, dans l’air. Le lixiviat est un liquide, dans le sol.", X.maillon], ["Les pluies acides viennent de gaz rejetés dans l’air.", X.maillon]]),
-  item("2020, normale", "Au Maroc les ordures ménagèrs se caractérisent par :", ["un taux élevé d’humidité ;", "un taux faible d’humidité ;", "une faible quantité en matière organique ;", "une faible quantité en matière recyclable."], 0, [null, ["Le document de 2018 donne 60\u00a0% au Maroc, contre 35\u00a0% et 33\u00a0% ailleurs.", X.crit], ["C’est la plus grande part du sac : 70\u00a0% en 2013.", X.crit], ["Plastique, métaux et papier se recyclent. Le corrigé n’attend pas cette réponse.", X.crit]]),
+  item("2020, normale", "Au Maroc les ordures ménagèrs se caractérisent par :", ["un taux élevé d’humidité ;", "un taux faible d’humidité ;", "une faible quantité en matière organique ;", "une faible quantité en matière recyclable."], 0, [null, ["Le document de 2018 donne 60\u00a0% au Maroc, contre 35\u00a0% et 33\u00a0% ailleurs.", X.crit], ["C’est la plus grande part du sac : 70\u00a0% en 2013.", X.crit], ["Plastique, métaux et papier se recyclent, mais ce n’est pas ce qui distingue ces ordures. Le corrigé retient l’eau.", X.crit]]),
   item("2023, normale", "La valorisation optimale des déchets métalliques consiste en leur :", ["enfouissement.", "incinération.", "recyclage.", "méthanisation."], 2, [["Un métal enfoui est perdu : on n’en tire rien.", X.enfouir], ["Un métal ne brûle pas : il ressort avec les cendres.", X.tech], null, ["Les microbes décomposent la matière organique, pas un métal.", X.tech]]),
   item("2025, rattrapage", "La production du biogaz se fait par des microorganismes qui décomposent :", ["la matière organique par fermentation.", "la matière inorganique par fermentation.", "la matière organique par respiration.", "la matière inorganique par respiration."], 0, [null, ["Inorganique : du métal, du verre. Les microbes n’en font pas de gaz.", X.tech], ["La respiration demande du dioxygène. Le biogaz se forme sans lui.", X.o2], ["Ni la matière, ni la voie ne conviennent.", X.o2]]),
 ];
@@ -235,27 +238,29 @@ const VFX = [
   [null, "Un sol perméable empêche le lixiviat d’atteindre la nappe.", false, "Perméable veut dire : qui laisse passer l’eau.", X.sol],
 ];
 const PB = [
-  ["Autour d’une décharge, les habitants sentent une odeur de gaz.", "Comment des ordures enterrées peuvent-elles produire un gaz ?", "Le gaz vient peut-être des épluchures enterrées sous la terre.", "Faut-il punir ceux qui jettent trop d’ordures ?"],
-  ["En aval d’une décharge, les poissons d’un oued disparaissent.", "Quel est l’effet de la décharge sur l’eau de cet oued ?", "Les poissons meurent sans doute à cause du lixiviat rejeté.", "Ne vaut-il pas mieux vivre loin d’un oued ?"],
+  ["Autour d’une décharge, des bulles de gaz sortent du sol mouillé.", "Comment des ordures enterrées peuvent-elles produire un gaz ?", "Le gaz vient peut-être des épluchures enterrées sous la terre.", "Faut-il punir ceux qui jettent trop d’ordures ?"],
+  ["En aval d’une décharge, les poissons d’un oued disparaissent.", "Pourquoi les poissons de cet oued disparaissent-ils peu à peu ?", "Les poissons meurent sans doute à cause du lixiviat rejeté.", "Ne vaut-il pas mieux vivre loin d’un oued ?"],
   ["Une ville produit chaque année plus de déchets humides.", "Quelle technique convient à des déchets aussi humides ?", "Le compostage est sûrement la solution pour cette ville.", "Les habitants de cette ville sont-ils assez sérieux ?"],
 ];
 const MES = {
   "les eaux souterraines": { ok: ["Un casier au fond étanche, et le traitement du lixiviat", "Une décharge contrôlée, et le traitement du lixiviat"], ko: [["Un filtre sur les fumées, et des camions plus propres", "Cela protège l’air. La nappe reçoit toujours le lixiviat."], ["Une couche de terre sur la décharge, et une clôture", "La pluie traverse la terre. Le lixiviat descend toujours."]] },
-  "l’air": { ok: ["Un filtre sur les fumées du four, et le captage du biogaz", "Le captage du méthane de la décharge, et un four à fumées filtrées"], ko: [["Un fond étanche sous la décharge, et un puits plus profond", "Cela concerne l’eau. Les gaz sortent toujours."], ["Un feu à l’air libre chaque soir, et des sacs plus épais", "Un feu à l’air libre rejette toutes ses fumées."]] },
+  "l’air": { ok: ["Un filtre sur les fumées du four, et le captage du biogaz", "Le captage du méthane de la décharge, et un four à fumées filtrées"], ko: [["Un fond étanche sous la décharge, et un puits plus profond", "Cela concerne l’eau. Les gaz sortent toujours."], ["Un feu à l’air libre chaque soir, et des sacs plus épais", "Un feu à l’air libre rejette toutes ses fumées.", X.pol]] },
 };
 const ex7 = {
-  id: "partie-un", titre: "Questions de première partie", niveau: 1, capacites: cap(1, 3, 8), erreurs: [X.enfouir, X.tech, X.crit, X.pb, X.mes, X.o2, X.feu, X.maillon, X.sol],
+  id: "partie-un", titre: "Questions de première partie", niveau: 1, capacites: cap(1, 3, 8), erreurs: [X.enfouir, X.tech, X.sol, X.opi, X.pb, X.mes, X.o2, X.crit, X.pol, X.feu, X.maillon],
   gen(h) {
-    const I = h.pick(ITEMS), [src, aff, vrai, fb, er] = h.pick(VFX), [fait, q, hyp, op] = h.pick(PB), cible = h.pick(Object.keys(MES)), M = MES[cible];
+    // les quatre questions sont à l’écran ensemble : on écarte les tirages où l’une répond à l’autre
+    const I = h.pick(ITEMS), n = ITEMS.indexOf(I), cible = h.pick(Object.keys(MES).filter((c) => n !== 0 || c === "l’air")), M = MES[cible], ok = h.pick(M.ok);
+    const [src, aff, vrai, fb, er] = h.pick(VFX.filter(([, t, , , e], i) => !(n === 0 && e === X.sol) && !(n === 1 && i === 0) && !(n === 3 && e === X.o2) && !(cible === "l’air" && /fumées/.test(t)))), [fait, q, hyp, op] = h.pick(PB);
     return {
       enonce: `Quatre questions courtes, comme en première partie du bac.<br><b>Item du sujet ${I.src}</b> : « ${I.stem} »${liste(I.props.map((p, i) => `${ABCD[i]}. ${p}`))}`,
       questions: [
         { type: "qcm", q: "Pour l’item ci-dessus, quelle lettre choisis-tu ?", indice: "Élimine d’abord ce qui parle d’autre chose.", options: I.props.map((_, i) => (i === I.j ? { t: ABCD[i], ok: true } : { t: ABCD[i], fb: I.fbs[i][0], erreur: I.fbs[i][1] })) },
-        { type: "qcm", q: `${src ? `Sujet ${src} : « ${aff} »` : aff} Vrai ou faux ?`, indice: "Cherche le mot qui décide : la technique, l’air, ou ce qui reste.", options: [{ t: "Vrai", ...(vrai ? { ok: true } : { fb, erreur: er }) }, { t: "Faux", ...(vrai ? { fb, erreur: er } : { ok: true }) }] },
-        qcm(h, `${fait} Quelle phrase formule un problème scientifique ?`, [[q, 1], [hyp, 0, "C’est une réponse possible, donc une hypothèse. Le problème est la question d’avant.", X.pb], [op, 0, "C’est une question d’opinion. Aucune mesure n’y répond.", X.pb]], "Un problème est une question à laquelle une étude peut répondre."),
-        qcm(h, `Quelles deux mesures protègent ${cible} ?`, [[h.pick(M.ok), 1], ...M.ko.map(([t, f]) => [t, 0, f, X.mes])], "Pour chaque mesure, demande-toi ce qu’elle arrête, et où."),
+        { type: "qcm", q: `« ${aff} » Vrai ou faux ?`, indice: "Cherche le mot qui décide, puis compare-le à ce que tu sais de la leçon.", options: [{ t: "Vrai", ...(vrai ? { ok: true } : { fb, erreur: er }) }, { t: "Faux", ...(vrai ? { fb, erreur: er } : { ok: true }) }] },
+        qcm(h, `${fait} Quelle phrase formule un problème scientifique ?`, [[q, 1], [hyp, 0, "C’est une réponse possible, donc une hypothèse. Le problème est la question d’avant.", X.pb], [op, 0, "C’est une question d’opinion. Aucune mesure n’y répond.", X.opi]], "Un problème est une question à laquelle une étude peut répondre."),
+        qcm(h, `Quelles deux mesures protègent ${cible} ?`, [[ok, 1], ...M.ko.map(([t, f, e]) => [t, 0, f, e || X.mes])], "Pour chaque mesure, demande-toi ce qu’elle arrête, et où."),
       ],
-      correction: [{ t: `Item : réponse ${ABCD[I.j]}, « ${I.props[I.j].replace(/\s*[;.]$/, "")} ».` }, { t: `${vrai ? "Vrai" : "Faux"}. ${fb}` }, { t: `Le problème : « ${q} »` }, { t: `Pour protéger ${cible} : ${M.ok[0][0].toLowerCase() + M.ok[0].slice(1)}.` }],
+      correction: [{ t: `Item : réponse ${ABCD[I.j]}, « ${I.props[I.j].replace(/\s*[;.]$/, "")} ».` }, { t: `${vrai ? "Vrai" : "Faux"}. ${fb}${src ? ` (Sujet ${src}.)` : ""}` }, { t: `Le problème : « ${q} »` }, { t: `Pour protéger ${cible} : ${ok[0].toLowerCase() + ok.slice(1)}.` }],
     };
   },
 };
@@ -269,15 +274,15 @@ const DEFS = [
   { m: "L’enfouissement", src: "2023, normale", d: "Enterrer les déchets dans une décharge contrôlée.", proche: ["L’incinération", "Incinérer, c’est brûler dans un four.", X.def] },
 ];
 const ECRIRE = [
-  { m: "l’incinération", c: ["2025, rattrapage", "Technique de traitement des déchets qui consiste à les brûler dans des fours. Elle permet de réduire le volume des déchets et de produire de l’énergie électrique"], ok: "Brûler les déchets dans un four, pour réduire leur volume et produire de l’énergie", ko: [["Brûler les déchets dans un four, à une température élevée et bien réglée", "Il manque le but : moins de volume, et de l’énergie.", X.def], ["Faire fermenter les déchets dans une cuve, pour produire un gaz qui brûle", "C’est la méthanisation. Le gaz brûle après, pas les déchets.", X.def]] },
-  { m: "le fertilisant organique", c: ["2019, rattrapage", "fertilisant obtenu par la décomposition de la matière organique des déchets en aérobie sous l’action des microorganismes"], ok: "Un fertilisant né de la matière organique, décomposée par des microbes avec du dioxygène", ko: [["Un fertilisant né de la matière organique, décomposée par des microbes sans dioxygène", "Le corrigé dit « en aérobie » : avec du dioxygène.", X.o2], ["Un fertilisant né d’une usine chimique, riche en nitrates et très bon pour les plantes", "C’est un engrais chimique. Ici, tout part de la matière organique.", X.def]] },
-  { m: "le tri des ordures ménagères", c: ["2020, normale", "opération visant à séparer les ordures ménagères en différentes catégories en vue d’en faciliter leur élimination par des processus spécifiques à chaque catégorie."], ok: "Séparer les ordures en catégories, pour traiter chacune avec la technique qui lui va", ko: [["Séparer les ordures en catégories, à la maison ou bien dans un centre de tri", "Il manque le but : pourquoi sépare-t-on ?", X.def], ["Transformer les ordures en matière première, pour refaire des objets tout neufs", "C’est le recyclage. Il vient après le tri.", X.def]] },
-  { m: "le lixiviat", c: ["2025, rattrapage", "Liquide résiduel, issu de l’infiltration de l’eau à travers les déchets, enrichi de polluants organiques , de métaux lourds et de microbes."], ok: "Un liquide issu de l’eau qui a traversé les déchets, chargé de polluants et de microbes", ko: [["Un liquide sombre et nauséabond, dangereux pour les eaux et pour les habitants", "Tu dis ses effets. Il manque d’où il vient.", X.def], ["Un gaz issu des microbes qui travaillent sous les déchets, chargé en méthane", "C’est le biogaz. Le lixiviat est un liquide.", X.def]] },
+  { m: "l’incinération", c: ["2025, rattrapage", "Technique de traitement des déchets qui consiste à les brûler dans des fours. Elle permet de réduire le volume des déchets et de produire de l’énergie électrique"], ok: "Brûler les déchets dans un four, pour réduire leur volume et produire de l’énergie", ko: [["Réduire le volume des déchets, puis en tirer de la chaleur et de l’énergie électrique", "Il manque le moyen : les brûler dans un four.", X.def], ["Faire fermenter les déchets dans une cuve, pour produire un gaz qui brûle", "C’est la méthanisation. Le gaz brûle après, pas les déchets.", X.def]] },
+  { m: "le fertilisant organique", c: ["2019, rattrapage", "fertilisant obtenu par la décomposition de la matière organique des déchets en aérobie sous l’action des microorganismes"], ok: "Un fertilisant né de la matière organique, décomposée par des microbes avec du dioxygène", ko: [["Un fertilisant né de la matière organique, décomposée par des microbes sans dioxygène", "Le corrigé dit « en aérobie » : avec du dioxygène.", X.o2], ["Un fertilisant né d’une usine chimique, riche en nitrates et vendu en sacs pour les plantes", "C’est un engrais chimique. Ici, tout part de la matière organique.", X.def]] },
+  { m: "le tri des ordures ménagères", c: ["2020, normale", "opération visant à séparer les ordures ménagères en différentes catégories en vue d’en faciliter leur élimination par des processus spécifiques à chaque catégorie."], ok: "Séparer les ordures en catégories, pour traiter chacune avec la technique qui lui va", ko: [["Séparer les ordures en catégories, à la maison d’abord, puis dans un grand centre de tri", "Il manque le but : pourquoi sépare-t-on ?", X.def], ["Transformer les ordures en matière première, pour refaire des objets tout neufs", "C’est le recyclage. Il vient après le tri.", X.def]] },
+  { m: "le lixiviat", c: ["2025, rattrapage", "Liquide résiduel, issu de l’infiltration de l’eau à travers les déchets, enrichi de polluants organiques , de métaux lourds et de microbes."], ok: "Un liquide issu de l’eau qui a traversé les déchets, chargé de polluants et de microbes", ko: [["Un liquide sombre et nauséabond, dangereux pour les eaux, le sol et les habitants voisins", "Tu dis ses effets. Il manque d’où il vient.", X.def], ["Un gaz issu des microbes qui travaillent sous les déchets, chargé en méthane", "C’est le biogaz. Le lixiviat est un liquide.", X.def]] },
 ];
 const ex8 = {
   id: "definir-nommer", titre: "Du mot à la définition", niveau: 1, capacites: cap(3), erreurs: [X.o2, X.def],
   gen(h) {
-    const E = h.pick(ECRIRE), A = h.pick(DEFS.filter((d) => d.m.toLowerCase() !== E.m && !(d.m === "Le tri" && E.m.startsWith("le tri"))));
+    const E = h.pick(ECRIRE), A = h.pick(DEFS.filter((d) => d.m.toLowerCase() !== E.m && !(d.m === "Le tri" && E.m.startsWith("le tri")) && !(d.m === "Le compostage" && E.m === "le fertilisant organique") && !(d.m === "La méthanisation" && E.m === "l’incinération")));
     const tiers = h.pick(["Le recyclage", "L’incinération", "Le compostage", "L’enfouissement"].filter((x) => x !== A.m && x !== A.proche[0]));
     const fbT = { "Le recyclage": "Recycler, c’est refaire un objet avec la matière d’un autre.", "L’incinération": "Incinérer, c’est brûler dans un four.", "Le compostage": "Le compostage laisse des microbes travailler à l’air, pour faire un terreau.", "L’enfouissement": "Enfouir, c’est déposer le déchet dans le sol, à part." }[tiers];
     return {
@@ -286,7 +291,7 @@ const ex8 = {
         qcm(h, "Quel mot correspond à cette définition ?", [[A.m, 1], [A.proche[0], 0, A.proche[1], A.proche[2]], [tiers, 0, fbT, X.def]], "Souligne le mot qui décide : la matière, l’air, ou ce qu’on obtient."),
         qcm(h, `Écris d’abord sur ta feuille une définition pour « ${E.m} ». Laquelle a tout ce qu’il faut ?`, [[E.ok, 1], ...E.ko.map(([t, f, e]) => [t, 0, f, e])], "Vérifie : ce que c’est, d’où ça vient ou comment on fait, et à quoi ça mène."),
       ],
-      correction: [{ t: `La définition est celle de : ${A.m[0].toLowerCase() + A.m.slice(1)}.` }, { t: `Pour « ${E.m} », le corrigé de ${E.c[0]} écrit : « ${E.c[1]} »` }],
+      correction: [{ t: `Le mot défini : ${A.m[0].toLowerCase() + A.m.slice(1)}.` }, { t: `Pour « ${E.m} », le corrigé (${E.c[0]}) écrit : « ${E.c[1]} »` }],
     };
   },
 };

@@ -57,7 +57,7 @@ export const produits = (o2) => (o2
 
 /* ---------- les chaînes, dans l'ordre ---------- */
 export const CHAINES = {
-  puits: ["le lixiviat s’infiltre dans le sol", "la nappe reçoit le lixiviat", "l’eau du puits contient microbes et métaux", "les habitants qui boivent l’eau du puits peuvent tomber malades", "il faut traiter l’eau : cela coûte cher"],
+  puits: ["le lixiviat s’infiltre dans le sol", "la nappe reçoit le lixiviat", "l’eau du puits contient des microbes et des métaux", "les habitants qui boivent l’eau du puits peuvent tomber malades", "il faut traiter l’eau : cela coûte cher"],
   aeration: ["des aérateurs envoient de l’air", "le lixiviat s’enrichit en dioxygène", "les microbes aérobies deviennent plus actifs", "la matière organique est oxydée", "la DBO₅ diminue"],
 };
 export const VALEURS = [

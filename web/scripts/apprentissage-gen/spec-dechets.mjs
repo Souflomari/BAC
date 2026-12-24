@@ -10,7 +10,8 @@ const O2 = B("avec-sans-o2"), TECH = B("techniques-se-valent"), DUR = B("abondan
 const L = {
   "avec et sans dioxygène échangés": O2, "technique qui ne va pas avec le but ou le déchet": TECH, "enfouir pris pour valoriser": TECH, "part et durée confondues": DUR, "sans air, plus rien ne vit": VIE,
   "brûler fait tout disparaître": FEU, "le sol nettoie tout": SOL, "valeurs lues sans la phrase qui va avec": LU, "sens sans valeur, ou changement de sens oublié": SENS, "critères ou lieux échangés": "i",
-  "économique et écologique échangés": INTE, "maillon oublié ou mal placé": MAILLON, "définition incomplète ou voisine": DEF, "hypothèse prise pour un problème": HYP, "mesure qui protège autre chose": MESURE, "écart mal calculé": "i", "la DBO₅ prise pour une réserve": DBO,
+  "économique et écologique échangés": INTE, "maillon oublié ou mal placé": MAILLON, "définition incomplète ou voisine": DEF, "hypothèse prise pour un problème": HYP, "mesure qui protège autre chose": MESURE, "écart mal calculé": "i", "la DBO₅ prise pour une réserve": DBO, "domaines échangés": INTE, "mesure qui pollue": MESURE, "tableau lu à l’envers": "i",
+  "taux pris pour une quantité": "-", "baisse lente prise pour stable": "-", "opinion prise pour un problème": "-",
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/dechets.js");
 export default {

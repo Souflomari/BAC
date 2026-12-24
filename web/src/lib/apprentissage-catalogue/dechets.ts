@@ -65,10 +65,11 @@ export const DECHETS: CatalogueLecon = {
     "lire-evolution": {
       capacites: ["svt-pc 3.1.4", "svt-pc 3.1.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "sens sans valeur, ou changement de sens oublié": "dec.sens-incomplet",
+        "tableau lu à l’envers": "inattention",
         "valeurs lues sans la phrase qui va avec": "dec.valeurs-sans-phrase",
         "écart mal calculé": "inattention",
         "part et durée confondues": "dec.abondant-durable",
+        "sens sans valeur, ou changement de sens oublié": "dec.sens-incomplet",
       },
     },
     "comparer-lieux": {
@@ -76,6 +77,7 @@ export const DECHETS: CatalogueLecon = {
       erreurs: {
         "critères ou lieux échangés": "inattention",
         "valeurs lues sans la phrase qui va avec": "dec.valeurs-sans-phrase",
+        "taux pris pour une quantité": "aucune",
       },
     },
     "avec-sans-o2": {
@@ -83,6 +85,7 @@ export const DECHETS: CatalogueLecon = {
       erreurs: {
         "sans air, plus rien ne vit": "dec.sans-air-rien-ne-vit",
         "avec et sans dioxygène échangés": "dec.avec-sans-o2",
+        "technique qui ne va pas avec le but ou le déchet": "dec.techniques-se-valent",
       },
     },
     "quelle-filiere": {
@@ -90,8 +93,8 @@ export const DECHETS: CatalogueLecon = {
       erreurs: {
         "technique qui ne va pas avec le but ou le déchet": "dec.techniques-se-valent",
         "enfouir pris pour valoriser": "dec.techniques-se-valent",
-        "brûler fait tout disparaître": "dec.feu-fait-disparaitre",
         "économique et écologique échangés": "dec.economique-ecologique",
+        "brûler fait tout disparaître": "dec.feu-fait-disparaitre",
       },
     },
     "chaine-lixiviat": {
@@ -99,7 +102,7 @@ export const DECHETS: CatalogueLecon = {
       erreurs: {
         "maillon oublié ou mal placé": "dec.maillon",
         "le sol nettoie tout": "dec.sol-nettoie",
-        "économique et écologique échangés": "dec.economique-ecologique",
+        "domaines échangés": "dec.economique-ecologique",
       },
     },
     "exercice-type": {
@@ -107,6 +110,7 @@ export const DECHETS: CatalogueLecon = {
       erreurs: {
         "critères ou lieux échangés": "inattention",
         "valeurs lues sans la phrase qui va avec": "dec.valeurs-sans-phrase",
+        "baisse lente prise pour stable": "aucune",
         "maillon oublié ou mal placé": "dec.maillon",
         "avec et sans dioxygène échangés": "dec.avec-sans-o2",
         "la DBO₅ prise pour une réserve": "dec.dbo-reserve",
@@ -117,13 +121,15 @@ export const DECHETS: CatalogueLecon = {
       erreurs: {
         "enfouir pris pour valoriser": "dec.techniques-se-valent",
         "technique qui ne va pas avec le but ou le déchet": "dec.techniques-se-valent",
-        "critères ou lieux échangés": "inattention",
+        "le sol nettoie tout": "dec.sol-nettoie",
+        "opinion prise pour un problème": "aucune",
         "hypothèse prise pour un problème": "dec.probleme-hypothese",
         "mesure qui protège autre chose": "dec.mesure-a-cote",
         "avec et sans dioxygène échangés": "dec.avec-sans-o2",
+        "critères ou lieux échangés": "inattention",
+        "mesure qui pollue": "dec.mesure-a-cote",
         "brûler fait tout disparaître": "dec.feu-fait-disparaitre",
         "maillon oublié ou mal placé": "dec.maillon",
-        "le sol nettoie tout": "dec.sol-nettoie",
       },
     },
     "definir-nommer": {
