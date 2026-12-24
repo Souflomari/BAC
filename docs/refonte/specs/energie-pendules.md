@@ -5,7 +5,7 @@
 > [`07`](../07-regles-du-format.md), [`08`](../08-kit-de-lecon.md), [`09`](../09-regles-du-mouvement.md). Fiche : bible M8
 > (`docs/bible/02-physique.md` l. 1602-1662). Relevé : [`fin-mecanique-releve.md`](../../sujets/pc/fin-mecanique-releve.md).
 >
-> **30 étapes** (25 en parcours PC), 1 manipulation, 7 gabarits.
+> **37 étapes** (34 en parcours PC), 1 manipulation, 8 gabarits.
 
 ## 1. Portée
 
@@ -14,19 +14,20 @@ Mêmes identifiants et libellés en PC (p. 13, `pc-pc.yaml` l. 356-363) et en SM
 
 | Id | Libellé | Étapes |
 |---|---|---|
-| `1.4.5.7` | « Déterminer le travail du couple de torsion. » | 3, 4, 17 |
-| `1.4.5.8` | « Connaître et exploiter l'expression de l'énergie potentielle de torsion. » | 4, 5, 18 |
-| `1.4.5.9` | « Connaître et exploiter la relation entre le travail du couple de torsion et la variation de l'énergie potentielle de torsion. » | 4, 17 |
-| `1.4.5.10` | « Connaître et exploiter l'expression de l'énergie mécanique du pendule de torsion. » | 5, 6, 19 |
-| `1.4.5.11` | « Exploiter la conservation et la non-conservation de l'énergie mécanique du pendule de torsion. » | 6, 7, 19 |
-| `1.4.5.12` | « Exploiter les diagrammes d'énergie. » | 7, 13, 14, 18 à 28 |
-| `1.4.5.13` | « Exploiter l'expression de l'énergie potentielle de pesanteur et l'expression de l'énergie cinétique pour déterminer l'énergie mécanique du pendule pesant dans le cas de faibles oscillations. » | 8 à 12, 20, 21 |
-| `1.4.5.14` | « Exploiter la conservation de l'énergie mécanique du pendule pesant dans le cas de faibles oscillations. » | 11, 12, 16, 22, 28 |
+| `1.4.5.7` | « Déterminer le travail du couple de torsion. » | 3, 4, 19, 31 |
+| `1.4.5.8` | « Connaître et exploiter l'expression de l'énergie potentielle de torsion. » | 4, 5, 20, 21 |
+| `1.4.5.9` | « Connaître et exploiter la relation entre le travail du couple de torsion et la variation de l'énergie potentielle de torsion. » | 4, 19, 31 |
+| `1.4.5.10` | « Connaître et exploiter l'expression de l'énergie mécanique du pendule de torsion. » | 5, 6, 22, 30 |
+| `1.4.5.11` | « Exploiter la conservation et la non-conservation de l'énergie mécanique du pendule de torsion. » | 6 à 8, 22, 23, 30, 31 |
+| `1.4.5.12` | « Exploiter les diagrammes d'énergie. » | 7, 16, 17, 20, 23, 25, 26, 28, 32 à 34, 36 |
+| `1.4.5.13` | « Exploiter l'expression de l'énergie potentielle de pesanteur et l'expression de l'énergie cinétique pour déterminer l'énergie mécanique du pendule pesant dans le cas de faibles oscillations. » | 9 à 11, 15, 24, 26 |
+| `1.4.5.14` | « Exploiter la conservation de l'énergie mécanique du pendule pesant dans le cas de faibles oscillations. » | 12 à 15, 26 à 29, 36 |
 
 - **« dans le cas de faibles oscillations »** : le cadre s'arrête là. Le pendule qui fait le tour est pourtant tombé en SM (2010 R, avec le diagramme donné), et PC 2009 R
-  demande un angle de 60°. L'énigme et les étapes 13 et 14 en parlent, par le diagramme seulement ; le sujet SM 2010 R porte le bandeau « Sujet SM (pour aller plus loin) ».
+  demande un angle de 60°. L'énigme et les étapes 16 à 18 en parlent, par le diagramme seulement ; le sujet SM 2010 R porte le bandeau « Sujet SM (pour aller plus loin) » en PC, « Tombé en SM, 2010 R » en SM.
+- **L'équation différentielle par l'énergie** n'est nommée par aucun libellé ; tombée huit fois en SM, une en PC (2023 N, 0,75 pt) : étape 15.
 - **Non-conservation pour le pendule pesant** : pas nommée par `1.4.5.14`, tombée en SM (2015 R). Même geste que pour le ressort ; gabarit 7.
-- **La tension du fil par Freinet** : tombée en PC (2009 R, 1,5 pt) et en SM (2012 N) ; elle relève de `1.4.1` (deuxième loi, base de Freinet). Une étape (16), parce qu'elle
+- **La tension du fil par Freinet** : tombée en PC (2009 R, 1,5 pt) et en SM (2012 N) ; elle relève de `1.4.1` (deuxième loi, base de Freinet). Une étape (14), parce qu'elle
   demande la vitesse par conservation.
 
 ### 1.2 Hors de cette leçon
@@ -44,8 +45,8 @@ Pas à 142° : elle fait le tour, et recommence. On doit pouvoir le dire avant d
 **Le fil : « une vallée et une ligne : tant que la ligne touche les bords, il oscille ; au-dessus, il tourne. »**
 
 1. Un fil tordu range de l'énergie comme un ressort : E_pt = ½·C·θ² → 2. W_C = −ΔE_pt → 3. E_m = ½·J_Δ·θ̇² + ½·C·θ² → 4. la même cuvette → 5. la barre qui monte : son centre s'élève de
-d·(1 − cos θ), pas de d ni d'un arc → 6. pour les petits angles, 1 − cos θ ≈ θ²/2 : la cuvette revient → 7. vitesse en bas → 8. pour les grands angles, la vallée a un sommet → 9. la
-ligne E_m au-dessus ou au-dessous du sommet → **pause, rappel** → 10. la tension du fil → 11. le bac → 12. deux rappels opposés : le gravimètre.
+d·(1 − cos θ), pas de d ni d'un arc → 6. pour les petits angles, 1 − cos θ ≈ θ²/2 : la cuvette revient → 7. vitesse en bas, tension du fil, équation → 8. pour les grands angles, la vallée a un sommet → 9. la
+ligne E_m au-dessus ou au-dessous du sommet → **pause, rappel** → 10. le bac → 11. deux rappels opposés : le gravimètre.
 
 **Valeurs** : torsion J_Δ = 2,0·10⁻³ kg·m², C = 2,0·10⁻² N·m·rad⁻¹, θ_m = 0,50 rad, E_m = 2,5 mJ. Barre m = 0,50 kg, ℓ = 80 cm, J_Δ = m·ℓ²/3 = 0,107 kg·m², d = 40 cm, g = 9,8 m·s⁻² :
 m·g·d = 1,96 J, sommet à 3,92 J.
@@ -62,10 +63,10 @@ ligne dans `courbe`, l'angle donné en lecture.
 | 2 | `lire-cuvette` | la parabole ½·C·θ² |
 | 3 | `hauteur` | la barre écartée ; `reveal` : la hauteur gagnée par G |
 | 4 | `vallee` | la parabole s'ouvre et devient la vraie courbe, avec ses sommets en ±π |
-| 5 | `deux-lignes` | deux lignes E_m, 1,33 et 5,33 J ; `reveal` : laquelle coupe la vallée |
+| 5 | `deux-lignes` | la ligne de 5,33 J au-dessus de celle de 1,33 J ; `reveal` : le segment E_c au sommet |
 | 6 | `sm19-a` | la parabole soulevée de m·g·ℓ |
 
-**Ses paris** : `tour-pari` (résolu en 14), `hauteur`, `deux-lignes`.
+**Ses paris** : `tour-pari` (résolu en 17), `hauteur`, `ralentit`, `tension`.
 
 ## 4. Les étapes
 
@@ -83,34 +84,43 @@ ligne dans `courbe`, l'angle donné en lecture.
 | 5 | `em-torsion` Q | Plan horizontal du mouvement : E_pp constante, prise nulle. « E_m = ? » | ✓ ½·J_Δ·θ̇² + ½·C·θ² · ✗ ½·m·θ̇² + ½·C·θ² (TRANS) · ✗ ½·J_Δ·θ̇² + ½·J_Δ·θ² (EPT-J) |
 | 6 | `vitesse-torsion` D, Q | C = 2,0·10⁻² N·m·rad⁻¹, θ_m = 0,50 rad, J_Δ = 2,0·10⁻³ kg·m². Ligne : ½·C·θ_m² = ½·J_Δ·θ̇_max². « θ̇_max = ? » | ✓ 1,6 rad·s⁻¹ · ✗ 2,5 rad·s⁻¹ (V2, racine oubliée) · ✗ 5,0 rad·s⁻¹ (+4) |
 | 7 | `lire-cuvette` Q | La parabole ½·C·θ², la ligne E_m = 2,5 mJ, le pendule en 0,25 rad. « E_c = ? » | ✓ 1,9 mJ · ✗ 1,3 mJ (+1) · ✗ 0,63 mJ (+5). `apres` : trois quarts, comme pour le ressort à mi-chemin |
+| 8 | `amorti-torsion` D, Q | L'air freine le pendule : d'une crête à la suivante, θ passe de 0,50 à 0,40 rad ; θ̇ = 0 aux deux crêtes. « ΔE_m = ? » | ✓ −0,90 mJ · ✗ 0 mJ (EM-CONS) · ✗ 0,90 mJ (SIGNE). `apres` : ΔE_m = ½·C·(0,40² − 0,50²) ; la ligne descend, l'énergie part en chaleur |
 | | **3. La barre qui monte** | | |
-| 8 | `hauteur` P | La barre écartée de θ ; G à la distance d de l'axe. « G s'est élevé de… » | ✗ d (HAUT) · ✗ d·θ (HAUT) · « d·(1 − cos θ) ». `apres` : d moins d·cos θ, la distance verticale de l'axe à G |
-| 9 | `epp` D, Q | Référence : la position la plus basse de G. « E_pp = ? » | ✓ m·g·d·(1 − cos θ) · ✗ m·g·d·cos θ (+6) · ✗ m·g·d·sin θ (+6) |
-| 10 | `petit` D, Q | Pour θ petit, cos θ ≈ 1 − θ²/2 (donné, comme au bac). « E_pp ≈ ? » | ✓ ½·m·g·d·θ² · ✗ m·g·d·θ² (DEMI) · ✗ −½·m·g·d·θ² (SIGNE). `apres` : encore une cuvette ; m·g·d joue le rôle de C |
-| 11 | `ed-energie` D, Q | E_m = ½·J_Δ·θ̇² + ½·m·g·d·θ² est constante. On dérive et on simplifie par θ̇. « Il reste… » | ✓ J_Δ·θ̈ + m·g·d·θ = 0 · ✗ J_Δ·θ̇ + m·g·d·θ = 0 (+7) · ✗ J_Δ·θ̈ + ½·m·g·d·θ² = 0 (+7). `apres` : la même équation que par la relation de la dynamique |
-| 12 | `bas` Q | Un pendule simple, L = 1,0 m, lâché de 0,20 rad sans vitesse, g = 9,8 m·s⁻². « Sa vitesse en bas est… » | ✓ 0,63 m·s⁻¹ · ✗ 0,39 m·s⁻¹ (V2) · ✗ 2,0 m·s⁻¹ (HAUT, hauteur prise égale à L·θ). `apres` : v = θ_m·√(g·L) |
-| | **4. Osciller ou tourner** | | |
-| 13 | `vallee` Q | La courbe m·g·d·(1 − cos θ), sans approximation. « Son sommet, à θ = π, vaut… » | ✓ 2·m·g·d · ✗ m·g·d (HAUT) · ✗ ½·m·g·d·π² (+8). `apres` : 3,92 J ; l'approximation des petits angles ne vaut plus |
-| 14 | `deux-lignes` P | Les deux lignes, 1,33 J et 5,33 J. « La barre oscille… » | « seulement pour la ligne de 1,33 J » · ✗ « pour les deux » (+9) · ✗ « seulement pour la ligne de 5,33 J » (+9). `apres` : la ligne basse coupe la vallée à ±71° ; la haute ne la touche jamais, E_c ne s'annule pas. L'énigme est résolue |
-| 15 | `trois-reglages` M | Curseur : vitesse de départ. Défi : la plus petite vitesse, à 0,1 rad·s⁻¹ près, pour laquelle la barre fait le tour | Réussi à 8,6 rad·s⁻¹. `apres` : ½·J_Δ·θ̇₀² = 2·m·g·d |
-| 16 | `tension` D, Q | Pendule simple au passage en bas. Freinet, axe vers le centre : T − m·g = m·v²/L. « En bas, la tension est… » | ✓ « plus grande que le poids » · ✗ « égale au poids » (+10) · ✗ « plus petite que le poids » (+10). `apres` : en un angle θ, T = m·g·cos θ + m·v²/L |
-| 17 | `rappel` V, pause | Sans la leçon sous les yeux : C = 0,10 N·m·rad⁻¹, de θ₁ = 0,40 rad à θ₂ = 0. « W_C = ? » | ✓ 8,0 mJ · ✗ −8,0 mJ (SIGNE) · ✗ 16 mJ (RECT). **Position : 17/30, 57 %** |
+| 9 | `hauteur` P | La barre écartée de θ ; G à la distance d de l'axe ; aucune cote. « G s'est élevé de… » | ✗ d·cos θ (+6) · « d·(1 − cos θ) » · ✗ d·sin θ (+6). `apres` : d moins d·cos θ, la distance verticale de l'axe à G |
+| 10 | `epp` D, Q | Référence : la position la plus basse de G. « E_pp = ? » | ✓ m·g·d·(1 − cos θ) · ✗ −m·g·d·cos θ (+13, juste si la référence est sur l'axe) · ✗ m·g·d·sin θ (+6) |
+| 11 | `petit` D, Q | Pour θ petit, cos θ ≈ 1 − θ²/2 (donné, comme au bac). « E_pp ≈ ? » | ✓ ½·m·g·d·θ² · ✗ m·g·d·θ² (DEMI) · ✗ −½·m·g·d·θ² (+14). `apres` : encore une cuvette ; m·g·d joue le rôle de C |
+| 12 | `ralentit` P | Le pendule monte, sans frottement, et ralentit. « Pendant la montée, son énergie mécanique… » | ✗ « diminue » (RALENTIR) · « reste la même » · ✗ « augmente » (+5). `apres` : les barres : E_c baisse, E_pp gagne exactement autant. E_m n'est pas plus grande en bas qu'en haut (EM-BAS) : seul le poids travaille, l'axe ne travaille pas |
+| 13 | `bas` Q | Un pendule simple, L = 1,0 m, lâché de 0,20 rad sans vitesse, g = 9,8 m·s⁻². « Sa vitesse en bas est… » | ✓ 0,63 m·s⁻¹ · ✗ 0,39 m·s⁻¹ (V2, racine oubliée) · ✗ 2,0 m·s⁻¹ (HAUT, hauteur prise égale à L·θ). `apres` : v = θ_m·√(g·L) |
+| 14 | `tension` P, D | La bille au bout de son fil passe en bas ; seule la flèche du poids est tracée. « La tension du fil est… » | ✗ « égale au poids » (+10) · « plus grande que le poids » · ✗ « plus petite que le poids » (+10). `apres` : Freinet, axe vers le centre : T − m·g = m·v²/L ; en un angle θ, T = m·g·cos θ + m·v²/L |
+| 15 | `ed-energie` D, Q | E_m = ½·J_Δ·θ̇² + ½·m·g·d·θ² est constante. On dérive et on simplifie par θ̇. « Il reste… » | ✓ J_Δ·θ̈ + m·g·d·θ = 0 · ✗ J_Δ·θ̇ + m·g·d·θ = 0 (+7) · ✗ J_Δ·θ̈ + ½·m·g·d·θ² = 0 (+7). `apres` : la même équation que par la relation de la dynamique |
+| | **4. Osciller ou tourner [bandeau]** | | |
+| 16 | `vallee` Q | La courbe m·g·d·(1 − cos θ), sans approximation. « Son sommet, à θ = π, vaut… » | ✓ 2·m·g·d · ✗ m·g·d (+12) · ✗ ½·m·g·d·π² (+8). `apres` : 3,92 J ; l'approximation des petits angles ne vaut plus |
+| 17 | `deux-lignes` D, Q | L'énigme, sur la vallée : à 5 rad·s⁻¹, la ligne est à 1,33 J et coupe la courbe en ±71°. À 10 rad·s⁻¹, elle est à 5,33 J. « Au sommet, il reste E_c = ? » | ✓ 1,41 J · ✗ 0 J (+9) · ✗ 5,33 J (EC-EM). `apres` : elle passe le sommet sans s'arrêter : elle tourne. L'énigme est résolue |
+| 18 | `trois-reglages` M | Curseur : vitesse de départ. Défi : la plus petite vitesse, à 0,1 rad·s⁻¹ près, pour laquelle la barre fait le tour | Réussi à 8,6 rad·s⁻¹. `apres` : ½·J_Δ·θ̇₀² = 2·m·g·d |
+| 19 | `rappel` V, pause | Sans la leçon sous les yeux : C = 0,10 N·m·rad⁻¹, de θ₁ = 0,40 rad à θ₂ = 0,20 rad. « W_C = ? » | ✓ 6,0 mJ · ✗ −6,0 mJ (SIGNE) · ✗ 2,0 mJ (+3). **Position : 19/37, 51 %** |
 | | **5. Au bac** | | |
-| 18 | `pc19-a` modèle rédigé, Q | PC 2019 R, partie 2 ; figure 4, E_pt(t). Question 1 rédigée jusqu'à E_pt,max = 0,05 J. θ_m = 0,5 rad. « C = ? » | ✓ 0,40 N·m·rad⁻¹ · ✗ 0,20 N·m·rad⁻¹ (RECT) · ✗ 0,32 N·m·rad⁻¹ (GRAD, 0,04 J lu) |
-| 19 | `pc19-b` Q | Question 3 : t₁ = 0,3 s ; E_pt y vaut 0,025 J. « E_c1 = ? » | ✓ 25 mJ · ✗ 50 mJ (EC-EM) · ✗ 0 mJ (+5) |
-| 20 | `pc16-a` Q | PC 2016 N, question 1. « E_m = ? » | ✓ ½·m·L²·θ̇² + ½·m·g·L·θ² · ✗ ½·m·θ̇² + ½·m·g·L·θ² (TRANS) · ✗ ½·m·L²·θ̇² + m·g·L·θ² (DEMI). `apres` : J_Δ = m·L² |
-| 21 | `pc16-b` Q | Figure 3 : E_c(θ), sommet 40 mJ. « E_m = ? » | ✓ 40 mJ · ✗ 30 mJ (GRAD) · ✗ 20 mJ (+5). `apres` : au sommet, θ = 0 et E_p = 0 ; θ_max = 0,2 rad |
-| 22 | `pc16-c` D, Q | 2.3 : m = 350 g. « v_max = ? » | ✓ 0,48 m·s⁻¹ · ✗ 0,34 m·s⁻¹ (DEMI) · ✗ 0,23 m·s⁻¹ (V2) |
-| 23 | `pc16-d` D, Q | Question 3 : E_p = E_c, donc E_p = E_m/2. « θ₁ et θ₂ valent… » | ✓ ± 0,14 rad · ✗ ± 0,10 rad (+1) · ✗ ± 0,05 rad (V2). `apres` : θ_max/√2 |
-| 24 | `sm10-a` Q | SM 2010 R, figure 3 : E_m1 = 0,5 J, E_m2 = 2,5 J, sommets de E_p à 2 J. « Dans l'expérience (2), la tige… » | ✓ « tourne toujours dans le même sens » · ✗ « oscille entre −π et π » (+9) · ✗ « monte et s'arrête en haut » (+9) |
-| 25 | `sm10-b` Q | Expérience (1) : la ligne coupe la courbe à une division de l'axe, trois divisions valent π. « θ_max = ? » | ✓ π/3 · ✗ 2π/3 (LARG) · ✗ π (GRAD). `apres` : m = E_m1/(g·(ℓ/2)·(1 − cos θ_max)) = 0,34 kg |
-| 26 | `sm10-c` Q | 2.3, expérience (2). « E_c varie entre… » | ✓ 0,5 J et 2,5 J · ✗ 0 J et 2,5 J (EC-EM) · ✗ 0 J et 2 J (+5) |
-| 27 | `sm19-a` D, Q | SM 2019 N : la tige est au-dessus de l'axe, un ressort spiral la redresse. Référence en O : E_pp = m·g·ℓ·cos θ. « E_p = ? » | ✓ ½·(C − m·g·ℓ)·θ² + m·g·ℓ · ✗ ½·(C + m·g·ℓ)·θ² + m·g·ℓ (SIGNE) · ✗ ½·C·θ² + m·g·ℓ (+11) |
-| 28 | `sm19-b` Q | Figure 4 : E_p vaut 590 mJ aux bords, 580 mJ en 0,125 rad ; J_Δ = 2,5·10⁻² kg·m². « \|θ̇\| en 0,125 rad = ? » | ✓ 0,89 rad·s⁻¹ · ✗ 0,63 rad·s⁻¹ (DEMI) · ✗ 0,80 rad·s⁻¹ (V2, racine oubliée) |
-| 29 | `ralentit` Q | Un pendule sans frottement ralentit en montant. « Son énergie mécanique… » | ✓ « reste la même » · ✗ « diminue en montant » (RALENTIR) · ✗ « est maximale en bas » (EM-BAS). `apres` : E_c diminue, E_pp augmente d'autant |
-| 30 | `retour` D, Q, puis `end` | La barre de l'énigme, m·g·d = 1,96 J. « Lancée avec E_c = 3,5 J, elle… » | ✓ « revient sur ses pas » · ✗ « fait le tour » (+12) · ✗ « s'arrête à l'horizontale » (+12). `apres` : 3,5 J < 3,92 J ; elle dépasse l'horizontale (1,96 J). Phrase forte : « Sous le sommet, il oscille ; au-dessus, il tourne. » |
+| 20 | `pc19-a` modèle rédigé, Q | PC 2019 R, partie 2 ; figure 4, E_pt(t) ; question 1. « Premier geste : lire… » | ✓ « la valeur la plus haute de la courbe » · ✗ « la valeur de la courbe à t₁ = 0,3 s » (+15) · ✗ « la valeur imprimée sur l'axe » (GRAD). `apres` : la copie rédigée : E_pt,max = 0,05 J, quand θ = ±θ_m |
+| 21 | `pc19-k` Q | La suite de la question 1 : θ_m = 0,5 rad. « C = ? » | ✓ 0,40 N·m·rad⁻¹ · ✗ 0,20 N·m·rad⁻¹ (DEMI) · ✗ 0,32 N·m·rad⁻¹ (GRAD, 0,04 J lu) |
+| 22 | `pc19-m` Q | Question 2, « montrer que E_m = 0,05 J ». « La raison : quand E_pt est maximale, E_c est… » | ✓ « nulle » · ✗ « maximale » (+5) · ✗ « égale à E_pt » (+16). `apres` : le pendule fait demi-tour, θ̇ = 0 ; c'est la phrase qui vaut 0,5 pt |
+| 23 | `pc19-b` Q | Question 3 : t₁ = 0,3 s. « La ligne à écrire : E_c1 = ? » | ✓ E_m − E_pt(t₁) · ✗ E_pt(t₁) (+5) · ✗ ½·C·θ_m² (EC-EM). `apres` : 50 − 25 = 25 mJ ; ici les deux énergies sont égales, d'où l'importance de la ligne |
+| 24 | `pc16-a` Q | PC 2016 N, question 1. « E_m = ? » | ✓ ½·m·L²·θ̇² + ½·m·g·L·θ² · ✗ ½·m·θ̇² + ½·m·g·L·θ² (TRANS) · ✗ ½·m·L²·θ̇² + m·g·L·θ² (DEMI). `apres` : J_Δ = m·L² |
+| 25 | `pc16-l` Q | Figure 3 : E_c(θ), une arche. « θ_max = ? » | ✓ 0,2 rad · ✗ 0,4 rad (LARG) · ✗ 0,1 rad (GRAD). `apres` : là où E_c s'annule |
+| 26 | `pc16-b` Q | La même figure, le sommet de l'arche une division au-dessus de « 30 ». « E_m = ? » | ✓ 40 mJ · ✗ 30 mJ (GRAD) · ✗ 0 mJ (+5, lu au bord). `apres` : au sommet, θ = 0 et E_p = 0 |
+| 27 | `pc16-c` D, Q | 2.3 : m = 350 g. « v_max = ? » | ✓ 0,48 m·s⁻¹ · ✗ 0,34 m·s⁻¹ (DEMI) · ✗ 0,23 m·s⁻¹ (V2) |
+| 28 | `pc16-d` D, Q | Question 3 : E_p = E_c, donc E_p = E_m/2. « θ₁ et θ₂ valent… » | ✓ ± 0,14 rad · ✗ ± 0,10 rad (+1) · ✗ ± 0,02 rad (V2, racine oubliée). `apres` : θ_max/√2 |
+| 29 | `pc23` D, Q | PC 2023 N, balançoire lâchée de 9°, ℓ = 2,4 m, g = 10 m·s⁻². Ligne : ½·m·ℓ²·θ̇_max² = ½·m·g·ℓ·θ₀². « θ̇_max = ? » | ✓ 0,32 rad·s⁻¹ · ✗ 18 rad·s⁻¹ (DEG) · ✗ 0,10 rad·s⁻¹ (V2, racine oubliée). `apres` : θ₀ = 9·π/180 = 0,157 rad. La question 2-2 est l'étape 15 |
+| 30 | `pc25-em` D, Q | PC 2025 R, pendule de torsion, J_Δ = 6,67·10⁻³ kg·m² ; figure 3, θ̇(t), sommet 0,25 rad·s⁻¹. Question 3-1. « E_m = ? » | ✓ 0,21 mJ · ✗ 0,42 mJ (DEMI) · ✗ 0,83 mJ (V2). `apres` : au sommet de θ̇, le fil n'est pas tordu : E_m = ½·J_Δ·θ̇_max² |
+| 31 | `pc25-w` D, Q | Question 3-2 : θ̇ = 0 à t₁ = 0 ; 0,20 rad·s⁻¹ à t₂ = 3,4 s. « W_C = ? » | ✓ 0,13 mJ · ✗ −0,13 mJ (SIGNE) · ✗ 0,08 mJ (+5). `apres` : W_C = −ΔE_pt = ΔE_c : le fil rend de l'énergie à la barre |
+| 32 | `sm10-a` Q | SM 2010 R, figure 3 : E_m1 = 0,5 J, E_m2 = 2,5 J, sommets de E_p à 2 J. « Dans l'expérience (2), la tige… » | ✓ « tourne toujours dans le même sens » · ✗ « oscille entre −π et π » (+9) · ✗ « monte et s'arrête en haut » (+9) |
+| 33 | `sm10-b` Q | Expérience (1) : l'axe est gradué en π, trois divisions par π. « θ_max = ? » | ✓ π/3 · ✗ 2π/3 (LARG) · ✗ π (GRAD). `apres` : m = E_m1/(g·(ℓ/2)·(1 − cos θ_max)) = 0,34 kg |
+| 34 | `sm10-c` Q | 2.3, expérience (2). « E_c varie entre… » | ✓ 0,5 J et 2,5 J · ✗ 0 J et 2,5 J (EC-EM) · ✗ 0 J et 2 J (+5) |
+| 35 | `sm19-a` D, Q | SM 2019 N : la tige est au-dessus de l'axe, un ressort spiral la redresse. Référence en O : E_pp = m·g·ℓ·cos θ. « E_p = ? » | ✓ ½·(C − m·g·ℓ)·θ² + m·g·ℓ · ✗ ½·(C + m·g·ℓ)·θ² + m·g·ℓ (+11) · ✗ ½·C·θ² + m·g·ℓ (+11) |
+| 36 | `sm19-b` Q | Figure 4 : E_p vaut 590 mJ aux bords, 580 mJ en 0,125 rad ; J_Δ = 2,5·10⁻² kg·m². « \|θ̇\| en 0,125 rad = ? » | ✓ 0,89 rad·s⁻¹ · ✗ 0,63 rad·s⁻¹ (DEMI) · ✗ 0,80 rad·s⁻¹ (V2, racine oubliée) |
+| 37 | `retour` D, Q, puis `end` | La barre de l'énigme, m·g·d = 1,96 J. « Lancée avec E_c = 3,5 J, elle… » | ✓ « revient sur ses pas » · ✗ « fait le tour » (+12) · ✗ « s'arrête à l'horizontale » (+12). `apres` : 3,5 J < 3,92 J ; elle dépasse l'horizontale (1,96 J). Phrase forte : « L'énergie ne se voit pas ; sur un dessin, si. » |
 
-Étape modèle rédigé : 18. Parcours PC : 24 à 28 se passent.
+Étape modèle rédigé : 20, complétée par l'élève en 23. Parcours PC : 32 à 34 se passent ; il reste 34 étapes, rappel à 56 %. 35 et 36 restent en PC : PC 2016 R
+porte sur le même dispositif (E_c(θ), 1,75 pt).
+La partie 4 et 37 portent le bandeau « Pour aller plus loin : les grandes amplitudes » ; en SM, il ajoute « Tombé en SM, 2010 R ». La dernière phrase vaut pour les deux filières.
 
 ## 5. Conceptions → étapes (B5)
 
@@ -118,33 +128,38 @@ Identifiants `mc.physics.pc_energie.*` ; « + » : ajoutées, **à valider par u
 
 | Id | Conception | Étape qui la réfute (autres) |
 |---|---|---|
-| RECT (`torsion-moment-traite-constant`) | W = moment × angle | **`aire-torsion`** (17, 18) |
+| RECT (`torsion-moment-traite-constant`) | W = moment × angle | **`aire-torsion`** |
 | EPT-J (`torsion-ep-depend-inertie-j`) | E_pt dépend de J_Δ | **`em-torsion`** ; gabarit 1 |
-| TRANS (`torsion-ec-formule-translation`) | E_c = ½mv² avec θ̇ à la place de v | **`em-torsion`** (20) |
+| TRANS (`torsion-ec-formule-translation`) | E_c = ½mv² avec θ̇ à la place de v | **`em-torsion`** (24) |
 | RALENTIR (`pendule-ralentir-egale-perdre-energie`) | il ralentit, donc il perd de l'énergie | **`ralentit`** |
-| HAUT (`pendule-hauteur-egale-longueur-fil`) | hauteur = L ou arc L·θ | **`hauteur`** (12, 13) |
-| EM-BAS (`pendule-em-maximale-en-bas`) | E_m maximale en bas | **`ralentit`** |
-| SIGNE (`rappel-travail-signe-operateur`) | signe du travail de rappel | **`w-couple`** (10, 17, 27) |
-| DEG (`torsion-lecture-angle-non-converti`) | degrés dans une formule en radians | gabarits 1 et 3 |
-| GRAD, LARG (`diagramme-…`) | graduation imprimée ; largeur totale | **`pc19-a`**, `pc16-b` ; **`sm10-b`** |
-| DEMI, V2, EC-EM | ½ oublié ; carré oublié ; E_c prise pour E_m | `sav-ec`, `petit` ; `vitesse-torsion`, `bas` ; `pc19-b`, `sm10-c` |
-| +1, +2 | deux fois plus vite, deux fois plus haut ; l'angle ne dépend pas de la vitesse | **`tour-pari`** |
+| HAUT (`pendule-hauteur-egale-longueur-fil`) | hauteur = L ou arc L·θ | **`bas`** ; gabarit 3 |
+| EM-BAS (`pendule-em-maximale-en-bas`) | E_m maximale en bas | **`ralentit`** (dite) |
+| SIGNE (`rappel-travail-signe-operateur`) | signe du travail de rappel | **`w-couple`** (8, 19, 31) |
+| DEG (`torsion-lecture-angle-non-converti`) | degrés dans une formule en radians | **`pc23`** ; gabarits 1 et 3 |
+| GRAD, LARG (`diagramme-…`) | graduation imprimée ; largeur totale | **`pc19-a`**, `pc19-k`, `pc16-l`, `pc16-b` ; **`pc16-l`**, `sm10-b` |
+| DEMI, V2, EC-EM | ½ oublié ; carré oublié ; E_c prise pour E_m | `sav-ec`, `petit`, `pc19-k`, `pc25-em` ; `vitesse-torsion`, `bas`, `pc23` ; `deux-lignes`, `pc19-b`, `sm10-c` |
+| +1, +2 | proportion : vitesse double, angle double ; moitié de l'angle, moitié de l'énergie ; l'angle ne dépend pas de la vitesse | **`tour-pari`** (17) ; +1 aussi `lire-cuvette`, `pc16-d` |
 | +3, +4 | (θ₁ − θ₂)² ; C·θ_m/J_Δ pris pour θ̇ | `w-couple` ; `vitesse-torsion` |
-| +5 | E_p donnée à la place de E_c, ou part mal prise | `lire-cuvette`, `pc19-b`, `sm10-c` |
-| +6, +7 | hauteur en cos ou sin ; dérivée d'un carré | `epp` ; `ed-energie` |
+| +5 | E_p donnée à la place de E_c, ou part mal prise | `lire-cuvette`, `ralentit`, `pc19-m`, `pc19-b`, `pc16-b`, `pc25-w`, `sm10-c` |
+| +6, +7 | hauteur en cos ou sin ; dérivée d'un carré | `hauteur`, `epp` ; `ed-energie` |
 | +8 | approximation des petits angles employée partout | **`vallee`** |
 | +9 | la ligne au-dessus du sommet mal interprétée | **`deux-lignes`**, `sm10-a` |
 | +10 | T = P au passage en bas | **`tension`** |
-| +11, +12 | pesanteur oubliée ; sommet confondu avec l'horizontale | `sm19-a` ; `retour` |
+| +13, +14 | référence de E_pp oubliée ; signe perdu dans 1 − (1 − θ²/2) | `epp` ; `petit` |
+| +15, +16 | autre instant que celui demandé ; E_c = E_p à tout instant | `pc19-a` ; `pc19-m` |
+| EM-CONS (`em-conservee-malgre-frottement`) | E_m conservée malgré le frottement | **`amorti-torsion`** ; gabarit 7 |
+| +11, +12 | pesanteur oubliée ou comptée à l'envers ; sommet confondu avec l'horizontale | `sm19-a` ; `vallee`, `retour` |
 
 ## 6. Au bac (B6)
 
 | Sujet | Rôle | Vérifié |
 |---|---|---|
-| [PC 2019 R](https://www.alloschool.com/element/94419), partie 2 (2 pts) | exemple commenté : 18, 19 | lu sur image |
-| [PC 2016 N](https://www.alloschool.com/element/57699) (2,5 pts) | complété : 20 à 23 | lu sur image |
-| [SM 2010 R](https://www.alloschool.com/element/57606), 2ème partie, question 2 (1,75 pt) | complété, bandeau : 24 à 26 | lu sur image |
-| [SM 2019 N](https://www.alloschool.com/element/68288), partie II, questions 2-1 et 2-4 (1,5 pt) | complété, bandeau : 27, 28 | lu sur image |
+| [PC 2019 R](https://www.alloschool.com/element/94419), partie 2 (2 pts) | exemple commenté : 20, 23 | lu sur image |
+| [PC 2016 N](https://www.alloschool.com/element/57699) (2,5 pts) | complété : 24, 26 à 28 | lu sur image |
+| [PC 2023 N](https://www.alloschool.com/element/142476), partie II, question 2-1 (0,5 pt) | complété : 29 | transcription du dépôt |
+| [PC 2025 R](https://www.alloschool.com/element/145799), partie II, question 3 (1,25 pt) | complété : 30, 31 | transcription du dépôt, valeurs recalculées |
+| [SM 2010 R](https://www.alloschool.com/element/57606), 2ème partie, question 2 (1,75 pt) | complété, bandeau : 32 à 34 | lu sur image |
+| [SM 2019 N](https://www.alloschool.com/element/68288), partie II, questions 2-1 et 2-4 (1,5 pt) | complété, bandeau : 35, 36 | lu sur image |
 
 **PC 2019 R.** « 1. Déterminer l'énergie potentielle de torsion maximale E_pt max et déduire la constante de torsion C. » (0,75) « 2. sachant que l'énergie mécanique E_m du pendule étudié se
 conserve, montrer que E_m = 0,05 J . » (0,5) « 3. Trouver la valeur de l'énergie cinétique E_c1 du pendule à l'instant t₁ = 0,3 s . » (0,75)
@@ -152,6 +167,12 @@ conserve, montrer que E_m = 0,05 J . » (0,5) « 3. Trouver la valeur de l'éner
 **PC 2016 N.** « 1. Ecrire, dans le cas de faibles oscillations, l'expression de l'énergie mécanique E_m du pendule en fonction de m , g , L , θ et la vitesse angulaire θ̇ . » (0,75)
 « 2.1. L'abscisse angulaire maximale θ_max . » (0,25) « 2.2. L'énergie mécanique E_m du pendule. » (0,25) « 2.3. La vitesse linéaire maximale v_max du pendule. » (0,5) « 3. Calculer les deux
 abscisses angulaires θ₁ et θ₂ pour lesquelles l'énergie potentielle est égale à l'énergie cinétique. » (0,75) Données : m = 350 g, L = 58 cm, g = 9,81 m·s⁻².
+
+**PC 2023 N.** « 2-1. Déterminer la vitesse angulaire maximale θ̇_max du centre d'inertie G. » (0,5) « 2-2. Établir l'équation différentielle du mouvement vérifiée par l'abscisse angulaire θ(t). » (0,75) θ₀ = 9°,
+J_Δ = m.ℓ², ℓ = 2,4 m, g = 10 m.s⁻².
+
+**PC 2025 R.** « En s'aidant du graphique de la figure 3 et en exploitant la conservation de l'énergie mécanique : » « 3-1. Calculer E_m l'énergie mécanique du système étudié. » (0,5) « 3-2. Déterminer W_C le
+travail du couple de torsion entre les instants t₁ = 0 s et t₂ = 3,4 s. » (0,75)
 
 **SM 2010 R.** « 2.1- Déterminer à l'aide du graphe, de la figure (3), la nature du mouvement de la tige dans chaque expérience . » (0,5) « 2.2- Préciser à partir du graphe la valeur maximale de
 l'abscisse angulaire θ du pendule dans l'expérience (1) . En déduire la masse m de la tige . » (0,75) « 2.3-Au cours de l'expérience (2) , l'énergie cinétique de la tige varie entre une valeur
@@ -169,18 +190,32 @@ Tolérance 2 % sur un calcul, 12 % sur une lecture. Rejet : leurre à moins de 2
 | 1 | `ep-torsion` | R, 1 | C, θ (parfois en degrés) : E_pt, W_C entre deux angles ; effet de J_Δ × 2 | 1.4.5.7 à 9 | RECT, SIGNE, EPT-J, DEG |
 | 2 | `ep-torsion-v` | R, 2 | J_Δ, C, θ_m : E_m, θ̇_max, θ̇ en un angle | 1.4.5.10, 11 | TRANS, V2, +1 |
 | 3 | `ep-pesant` | R, 2 | m, d, θ : hauteur, E_pp exacte et approchée, vitesse en bas | 1.4.5.13, 14 | HAUT, +6, DEMI, DEG |
-| 4 | `ep-diagramme-t` | P, 3 | E_pt(t) ou E_pp(t) : E_m, T₀ (double de la période lue), C ou m, E_c, W (formes PC 2013 N, 2019 R) | 1.4.5.9 à 12 | GRAD, SIGNE, période de l'énergie |
-| 5 | `ep-diagramme-theta` | P, 3 | E_c(θ) ou E_p(θ) : θ_m, E_m, v_max, angles où E_c = E_p | 1.4.5.12 à 14 | GRAD, LARG, +1 |
-| 6 | `ep-tour` | P, 3 | vallée et ligne : oscille ou tourne, θ_max, E_c minimale et maximale | 1.4.5.12 (`filieres: ["SM"]`) | +8, +9, LARG |
-| 7 | `ep-demontre` | E, 3 | démonstration à trous : E_m, sa dérivée, l'équation ; ou ΔE_m entre deux crêtes amorties | 1.4.5.11, 13, 14 | +7, DEMI, SIGNE |
+| 4 | `ep-diagramme-t` | P, 3 | E_pt(t) ou E_pp(t) : E_m, T₀ (double de la période lue), C et J_Δ, ou m, E_c, W (formes PC 2013 N, 2019 R, 2014 R question 4) | 1.4.5.9 à 12 | GRAD, SIGNE, période de l'énergie |
+| 5 | `ep-diagramme-theta` | P, 3 | E_c(θ) ou E_p(θ) : θ_m, E_m, v_max, C et J_Δ, angles où E_c = E_p (formes PC 2016 N, 2017 N, 2013 R) | 1.4.5.12 à 14 | GRAD, LARG, +1 |
+| 6 | `ep-tour` | P, 3 | vallée et ligne : oscille ou tourne, θ_max, E_c minimale et maximale ; bandeau « pour aller plus loin » en PC | 1.4.5.12 (hors faibles oscillations) | +8, +9, LARG |
+| 7 | `ep-cretes` | E, 3 | relevé des crêtes d'un pendule réel, dispersion comprise : E_m à chaque crête, ΔE_m par oscillation, l'expliquer | 1.4.5.11, 14 | EM-CONS, SIGNE, +3 |
+| 8 | `ep-demontre` | P, 3 | démonstration à trous : E_pp approchée, E_m, sa dérivée, l'équation (formes PC 2018 R, 2023 N) | 1.4.5.13, 14 | +7, +14, DEMI |
 
 ## 8. Contrôles, histoire, incertitudes
 
-- **Énigme** : ½·0,1067·25 = 1,33 J, cos θ = 1 − 1,33/1,96 = 0,32, θ = 71° ; à 10 rad·s⁻¹, 5,33 J, il reste 1,41 J au sommet. Vitesse limite √(2·3,92/0,1067) = 8,57 rad·s⁻¹.
-- **6** : √(C/J_Δ)·θ_m = 3,16·0,50 = 1,58 rad·s⁻¹ ; sans racine 2,5 ; C·θ_m/J_Δ = 5,0. **7** : ½·0,02·0,25² = 0,63 mJ ; E_c = 1,88 mJ. **12** : 0,20·√9,8 = 0,626 m·s⁻¹ ; √(2·9,8·0,20) = 1,98.
+- **Énigme** : ½·0,1067·25 = 1,33 J, cos θ = 1 − 1,33/1,96 = 0,32, θ = 71° ; à 10 rad·s⁻¹, 5,33 J, il reste 1,41 J au sommet. Monter à 142° demande 3,50 J, soit 8,1 rad·s⁻¹ : à dire dans l'`apres` de 37. Vitesse limite √(2·3,92/0,1067) = 8,57 rad·s⁻¹.
+- **`vitesse-torsion`** : √(C/J_Δ)·θ_m = 3,16·0,50 = 1,58 rad·s⁻¹ ; sans racine 2,5 ; C·θ_m/J_Δ = 5,0. **`lire-cuvette`** : ½·0,02·0,25² = 0,63 mJ ; E_c = 1,88 mJ. **`amorti-torsion`** : 0,01·(0,16 − 0,25) = −0,90 mJ. **`rappel`** : 0,05·(0,16 − 0,04) = 6,0 mJ. **`bas`** : 0,20·√9,8 = 0,626 m·s⁻¹ ; √(2·9,8·0,20) = 1,98.
 - **PC 2019 R** : C = 2·0,05/0,25 = 0,40 ; à 0,3 s, la courbe de E_pt (période 0,4 s) vaut 25 mJ.
 - **PC 2016 N** : √(2·0,040/0,35) = 0,478 ; ½·m·g·L·θ_max² = 39,8 mJ, cohérent avec la lecture ; 0,20/√2 = 0,141 rad.
+- **PC 2023 N** : 0,1571·√(10/2,4) = 0,321 rad·s⁻¹ ; en degrés, 18,4 ; sans racine, 0,103.
+- **PC 2025 R** : ½·6,67·10⁻³·0,25² = 0,208 mJ ; à 3,4 s, ½·6,67·10⁻³·0,20² = 0,133 mJ, lecture à 0,01 près ; reste 0,075 mJ en E_pt.
 - **SM 2010 R** : m·g·ℓ = 2 J donne aussi m = 0,34 kg.
 - **SM 2019 N** : m·g·ℓ = 573,6 mJ avec g = 9,82 (question 2-3-2) ; E_p(0,2) = 590,1 ; E_p(0,125) = 580,0 ; θ̇ = √(2·0,010/0,025) = 0,89 rad·s⁻¹.
 - **Histoire** : aucune accroche propre [NT].
 - **Points ouverts** : les jeux `cuvette` et `pendule` ; les conceptions « + ».
+
+## 9. Changements après relecture
+
+Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat a été revérifié avant d'être suivi.
+
+- **Tâches manquantes** : la non-conservation du pendule de torsion (`1.4.5.11`) et le travail du couple au bac (PC 2025 R, 0,75 pt) ont leurs étapes ; l'angle en degrés aussi (PC 2023 N).
+- **Réponses qui se lisaient ou se gagnaient par hasard** : `tension` affichait sa relation ; `pc19-b` donnait 25 mJ par une ligne fausse (on choisit la ligne) ; `pc16-b`, `sm10-b` disaient leur lecture.
+- **Ordre** : `ralentit` devient un pari au moment où l'idée sert ; tension et équation avant la vallée.
+- **Faibles oscillations** : la partie 4 dépasse le cadre et le dit ; elle garde l'énigme, parce qu'elle seule fait lire une ligne au-dessus d'un sommet.
+- **SM 2019 N reste en PC** : PC 2016 R porte sur le même dispositif.
+- **Gabarits** : le niveau E porte sur un relevé de crêtes ; la démonstration passe en P.
