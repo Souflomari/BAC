@@ -66,7 +66,7 @@ Scène `grille` : copie adaptée de `rencontre` (`genetique-populations-scenes-a
 
 **Outils** (`denombrement-outils.js`) : `puis(n,p)`, `arr(n,p)`, `comb(n,p)`, et `enum(urne, p, mode)`, qui énumère les tirages un à un. Toute valeur affichée est calculée deux fois, par la formule et par l'énumération ; un test compare.
 
-## 4. Les 32 étapes
+## 4. Les 35 étapes
 
 P = pari (`BET`) ; Q = question (`VF`, second essai après l'indice) ; D = dérivation ; M = manipulation. ✓ la bonne ; C1 à C10 : la conception du leurre (§5). La dernière phrase du texte est la phrase `fort`.
 « Scène » dit ce qui est visible **avant** la réponse.
