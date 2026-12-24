@@ -48,9 +48,9 @@ export function scenesB(ctx, O) {
     render() {
       const p = this.p, U = URNES[p.u] || URNES.cinq, nr = U.rows.length, nommee = !!U.rows[0][0], pm = !!U.pompon;
       this.T.set(p.ti, p.su);
-      const max = Math.max(...U.rows.map(([, r]) => r.length)), DX = 96, DY = 98, nl = Math.max(p.l.length, p.res); // la place des lignes est gardée dès l’entrée : l’urne ne saute pas
-      const H = nr * DY + 40, y0 = nl ? 134 : 170 + (3 - nr) * 40, W = max * DX + 44 + (nommee ? 170 : 0), x0 = pm ? 40 : 500 - W / 2;
-      this.vase.setAttribute("d", `M${f1(x0)} ${y0} V${y0 + H - 26} Q${f1(x0)} ${y0 + H} ${f1(x0 + 26)} ${y0 + H} H${f1(x0 + W - 26)} Q${f1(x0 + W)} ${y0 + H} ${f1(x0 + W)} ${y0 + H - 26} V${y0}`);
+      const max = Math.max(...U.rows.map(([, r]) => r.length)), DX = 96, DY = 98, nl = p.l.length ? 1 : u01(p.res); // la place des lignes est gardée dès l’entrée : l’urne ne saute pas
+      const H = nr * DY + 40, y0 = lerp(170 + (3 - nr) * 40, 134, nl), W = max * DX + 44 + (nommee ? 170 : 0), x0 = pm ? 40 : 500 - W / 2;
+      this.vase.setAttribute("d", `M${f1(x0)} ${f1(y0)} V${f1(y0 + H - 26)} Q${f1(x0)} ${f1(y0 + H)} ${f1(x0 + 26)} ${f1(y0 + H)} H${f1(x0 + W - 26)} Q${f1(x0 + W)} ${f1(y0 + H)} ${f1(x0 + W)} ${f1(y0 + H - 26)} V${f1(y0)}`);
       let k = 0;
       this.b.forEach((b, i) => {
         const r = Math.floor(i / NB_MAX), q = i % NB_MAX, t = U.rows[r] && U.rows[r][1][q];
@@ -71,7 +71,7 @@ export function scenesB(ctx, O) {
   const PL = {
     fils: { h: ["1er fil", "2e fil", "3e fil"], stock: FILS, ch: ["5 choix", "5 choix", "5 choix"] },
     podium: { h: ["or", "argent", "bronze"], stock: ["1", "2", "3", "4", "5", "6", "7"], ch: ["7 choix", "6 choix", "5 choix"] },
-    tirages: { h: ["1er tirage", "2e tirage", "3e tirage"], stock: ["B", "B", "N", "N", "N", "N"], ch: [], ord: [["B", "B", "N"], ["B", "N", "B"], ["N", "B", "B"]] },
+    tirages: { h: ["1er tirage", "2e tirage", "3e tirage"], stock: ["B", "B", "N", "N", "N", "N"], ch: [], ord: ["BBN", "BNB", "NBB"].map((t) => [...t]), nb: { B: 2, N: 4 } },
   };
   scene("places", {
     p: { j: "fils", co: 0, od: 0, ti: "", su: "" },
@@ -80,14 +80,14 @@ export function scenesB(ctx, O) {
       this.B = [0, 1, 2].map((i) => { const x = 170 + i * 230; return { x, h: fx(g, x + 100, 176, "", "s-ink dn-f", "middle", 33), r: E("rect", { x, y: 196, width: 200, height: 110, rx: 8, class: "cell" }, g), t: fx(g, x + 100, 266, "", "s-a dn-f", "middle", 36) }; });
       this.S = E("g", {}, g);
       this.st = Array.from({ length: 7 }, () => { const G = E("g", {}, this.S); E("circle", { r: 38, class: "cell dn-boule" }, G); return { G, t: fx(G, 0, 12, "", "s-ink dn-f", "middle", 36) }; });
-      this.O = [0, 1, 2].map((i) => { const G = E("g", {}, g), y = 366 + i * 78; const L = [0, 1, 2].map((c) => fx(G, 270 + c * 230, y, "", "s-ink dn-f", "middle", 38)); return { G, L }; });
+      this.O = [0, 1, 2].map((i) => { const G = E("g", {}, g), y = 366 + i * 78; const L = [0, 1, 2].map((c) => fx(G, 270 + c * 230, y, "", "s-ink dn-f", "middle", 38)); return { G, L, n: fx(G, 850, y, "", "s-a dn-f", "start", 38) }; });
     },
     render() {
-      const p = this.p, D = PL[p.j] || PL.fils, n = D.stock.length, od = D.ord ? u01(p.od / 3) : 0;
+      const p = this.p, D = PL[p.j] || PL.fils, n = D.stock.length, od = D.ord ? u01(p.od) : 0; // les boules descendent d’abord, les trois rangées s’écrivent ensuite
       this.T.set(p.ti, p.su);
       this.B.forEach((b, i) => { setFx(b.h, D.h[i]); setFx(b.t, D.ch[i] || ""); show(b.t, u01(p.co * 3 - i)); });
       this.st.forEach((s, i) => { const t = D.stock[i]; show(s.G, t ? 1 - 0.65 * od : 0); if (!t) return; s.G.setAttribute("transform", `translate(${f1(500 + (i - (n - 1) / 2) * 104)} ${f1(lerp(430, 604, od))})`); setFx(s.t, t); });
-      this.O.forEach((o, i) => { show(o.G, D.ord ? u01(p.od - i) : 0); o.L.forEach((t, c) => setFx(t, D.ord ? D.ord[i][c] : "")); });
+      this.O.forEach((o, i) => { show(o.G, D.ord ? u01(p.od - 1 - i) : 0); o.L.forEach((t, c) => setFx(t, D.ord ? `${D.ord[i][c]} : ${D.nb[D.ord[i][c]]} choix` : "")); setFx(o.n, D.ord ? `→ ${D.ord[i].reduce((x, c) => x * D.nb[c], 1)}` : ""); });
     },
   });
 
@@ -96,7 +96,7 @@ export function scenesB(ctx, O) {
   const rangs = {};
   const PLACE = LISTES.map((t, i) => { const q = GROUPES.indexOf([...t].sort().join("")); const j = (rangs[q] = (rangs[q] ?? -1) + 1); return { t: t.map((k) => FILS[k]).join(""), q, i, j }; });
   scene("listes", {
-    p: { suites: 0, tri: 0, un: 0, lit: 0, tout: 0, fin: 0, k: "", ti: "", su: "" },
+    p: { suites: 0, tri: 0, un: 0, lit: 0, tout: 0, fin: 0, k: "", ko: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g, "", "");
       this.A = E("g", {}, g); this.B = E("g", {}, g);
@@ -121,7 +121,7 @@ export function scenesB(ctx, O) {
         L.t.setAttribute("class", `dn-f ${rov ? "s-a" : "s-ink"}`);
       });
       this.cad.forEach((c, q) => { c.setAttribute("class", `nofill ${q ? "k-ink" : "k-a"}`); show(c, q ? u01(p.tout * 10 - q) : Math.max(tri > 0.98 ? 1 : 0, 0)); });
-      setFx(this.K, p.k); show(this.K, u01(p.tout * 4 - 3));
+      setFx(this.K, p.k); show(this.K, u01(p.ko));
     },
   });
 
@@ -146,9 +146,9 @@ export function scenesB(ctx, O) {
       fx(this.C, 500, 176, "3 blanches, 3 vertes, 4 rouges : on en tire trois", "s-ink dn-f", "middle", 33);
       E("rect", { x: 150, y: 206, width: 700, height: 150, rx: 8, class: "cell" }, this.C);
       fx(this.C, 190, 296, "*p*(D) =", "s-ink dn-f", "start", 38);
-      fx(this.C, 590, 264, "C_{4}^{2} × C_{8}^{1}", "s-ink dn-f", "middle", 36);
-      E("line", { x1: 370, y1: 284, x2: 810, y2: 284, class: "k-ink", "stroke-width": 3 }, this.C);
-      fx(this.C, 590, 330, "120", "s-ink dn-f", "middle", 38);
+      fx(this.C, 575, 264, "C_{4}^{2} × C_{8}^{1}", "s-ink dn-f", "middle", 36);
+      E("line", { x1: 340, y1: 284, x2: 810, y2: 284, class: "k-ink", "stroke-width": 3 }, this.C);
+      fx(this.C, 575, 330, "120", "s-ink dn-f", "middle", 38);
       this.d = ["R_{1} R_{2}  puis  R_{3}", "R_{1} R_{3}  puis  R_{2}", "R_{2} R_{3}  puis  R_{1}"].map((t, i) => fx(this.C, 500, 420 + i * 58, t, "s-ink dn-f", "middle", 38));
       this.dt = fx(this.C, 500, 610, "le même trio, compté trois fois", "s-a dn-f", "middle", 34);
     },
@@ -167,13 +167,12 @@ export function scenesB(ctx, O) {
     p: { n: 0 },
     build(g) {
       fx(g, 70, 92, "Devant un tirage, quatre questions", "s-ink dn-f", "start", 38);
-      const I = [["Remet-on la boule ?", "oui : toutes les cases ; non : sans la diagonale"], ["L’ordre compte-t-il ?", "non, et sans remise : on divise par le nombre d’ordres"],
-        ["Puis, ou, à la fois, au moins ?", "on multiplie ; on ajoute, moins les communs ; les communs ; on passe par le contraire"], ["Le haut est-il compté comme le bas ?", "avec ordre des deux côtés, ou sans ordre"]];
-      this.it = I.map(([a, b], i) => {
-        const G = E("g", {}, g), y = 172 + i * 112 + (i > 2 ? 36 : 0);
+      const I = [["Remet-on la boule ?", ["oui : toutes les cases ; non : sans la diagonale"]], ["L’ordre compte-t-il ?", ["non, et sans remise : on divise par le nombre d’ordres"]],
+        ["Quel mot relie les conditions ?", ["« puis » : on multiplie", "« ou » : on ajoute, moins les communs", "« à la fois » : les communs", "« au moins » : on pense au contraire"]], ["Le haut est-il compté comme le bas ?", ["avec ordre des deux côtés, ou sans ordre"]]];
+      this.it = I.map(([a, B], i) => {
+        const G = E("g", {}, g), y = [160, 258, 356, 580][i];
         fx(G, 70, y, String(i + 1), "s-a dn-f", "start", 40); fx(G, 124, y, a, "s-ink dn-f", "start", 36);
-        const [b1, b2] = b.length > 58 ? [b.slice(0, b.lastIndexOf(" ", 46)), b.slice(b.lastIndexOf(" ", 46) + 1)] : [b, ""];
-        fx(G, 124, y + 42, b1, "s-dim dn-p", "start", 31); if (b2) fx(G, 124, y + 78, b2, "s-dim dn-p", "start", 31);
+        B.forEach((b, k) => fx(G, 124, y + 40 + k * 38, b, "s-dim dn-p", "start", 31));
         return G;
       });
     },

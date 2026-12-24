@@ -435,3 +435,8 @@ Tous les nombres recalculés par énumération (`denombrement-outils.js` compare
 - `inter` et `reunion` nomment l'intersection et la réunion, les mots du cadre ; la leçon dit ce que note $A\cup B$.
 - Bilan de fin : une ligne « les couleurs prises pour des cas égaux » ; un piège n'est plus rangé sous un autre nom que le sien.
 - Exercices : un tirage est rejeté quand une erreur visée donnerait la bonne réponse ; la tolérance est celle de la consigne (0,001).
+- `diviser` : les options gardent toutes le 6 (÷, ×, −), puisque l'étape d'avant vient de le donner ; « diviser par p » se teste à `retour`.
+- `ordre` : le pli montre d'abord OR rejoindre RO, seule, puis les neuf autres cases une à une.
+- `places` : chaque rangée porte ses trois nombres de choix et son 16 ; `reunion` : la figure dit les deux tirages comptés deux fois.
+- `seul-total` : options sur une ligne ; `seul-c` : p(B) n'est plus rappelé au-dessus de la question.
+- `fin` : « puis », « ou », « à la fois », « au moins » ont chacun leur ligne.

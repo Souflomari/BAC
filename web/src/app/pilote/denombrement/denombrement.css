@@ -22,5 +22,10 @@
 .pilote[data-pilote="denombrement"] .dn-cite { margin: 6px 0 10px; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
 .pilote[data-pilote="denombrement"] .dn-cite p { margin: 4px 0; }
 .pilote[data-pilote="denombrement"] .dn-couple .dn-src { margin: 0; }
+@media (min-width: 900px) {
+  .pilote[data-pilote="denombrement"] .dn-couple > div { display: grid; grid-template-columns: 88px 1fr; align-items: center; }
+  .pilote[data-pilote="denombrement"] .dn-couple .dn-fils { margin-top: 0; }
+  .pilote[data-pilote="denombrement"] .dn-fil.ctl-btn { min-height: 38px; padding: 4px; }
+}
 .pilote[data-pilote="denombrement"] .dn-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
 .pilote[data-pilote="denombrement"] .dn-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }

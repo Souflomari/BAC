@@ -164,7 +164,7 @@ export const EXERCICES = [
         correction: [
           { tex: `\\text{Card }\\Omega=${facteurs(n)}=${nTex(O)}`, r: m === X ? "L’ordre compte, et une boule tirée ne revient pas." : "L’ordre compte, et la boule est remise à chaque fois." },
           { tex: `p(A)=1-\\dfrac{${facteurs(kc)}}{${nTex(O)}}=1-\\dfrac{${nTex(N[k])}}{${nTex(O)}}=${fr(bon, O)}`, r: aucune ? "Le contraire d’« au moins une rouge », c’est « aucune rouge » : trois bleues." : "Le contraire d’« au plus deux rouges », c’est « trois rouges »." },
-          { tex: `3\\times ${r}\\times ${m === X ? r - 1 : r}\\times ${b}=${nTex(N[2])}`, r: "La bleue sort en premier, en deuxième ou en troisième : trois places." },
+          { tex: `3\\times(${r}\\times ${m === X ? r - 1 : r}\\times ${b})=${nTex(N[2])}`, r: "La bleue sort en premier, en deuxième ou en troisième : trois places. Pour chaque place, le produit entre parenthèses." },
           { tex: `p(\\text{deux rouges})=${frS(N[2], O)}` , r: "On divise par le nombre de tirages possibles." },
         ],
       };
@@ -213,7 +213,7 @@ export const EXERCICES = [
     id: "type-bac", titre: "Trois couleurs, trois boules : la forme du bac", niveau: 3, capacites: [...MOD, ...PRO],
     erreurs: [E.double, E.cas, E.impossible, E.contraire, E.ordre, E.divise, E.quotient, E.somme],
     gen(h) {
-      const [r, v, j] = tirer(() => [h.int(3, 6), h.int(2, 4), h.int(1, 2)], ([x, y, z]) => x + y + z >= 8 && x + y + z <= 10 && x !== y && y !== z && x * y * z !== comb(x, 3) + comb(y, 3)), n = r + v + j;
+      const [r, v, j] = tirer(() => [h.int(3, 6), h.int(2, 4), h.int(1, 2)], ([x, y, z]) => x + y + z >= 8 && x + y + z <= 10 && x !== y && y !== z && x * y * z !== comb(x, 3) + comb(y, 3) && !(x === 6 && y === 3)), n = r + v + j;
       const U = urne([r, "r"], [v, "v"], [j, "j"]), O = deux(comb(n, 3), tirages(n, 3, S).length), M = deux(comb(r, 3) + comb(v, 3), compte(U, 3, S, meme));
       const D = deux(comb(r, 2) * (n - r) + comb(r, 3), compte(U, 3, S, (t) => nb(t, "r") >= 2)), T = deux(r * v * j, compte(U, 3, S, (t) => new Set(t.map((x) => x.c)).size === 3));
       deux(comb(r, 2) * (n - r), compte(U, 3, S, (t) => nb(t, "r") === 2));
@@ -232,7 +232,7 @@ export const EXERCICES = [
         correction: [
           { tex: `\\text{Card }\\Omega=${Ct(n, 3)}=\\dfrac{${prod(n, 3)}}{6}=${O}`, r: `Tirage simultané : trois boules parmi ${mot(n)}, sans ordre.` },
           { tex: `p(\\text{même couleur})=\\dfrac{${Ct(r, 3)}${comb(v, 3) ? `+${Ct(v, 3)}` : ""}}{${O}}=${comb(v, 3) ? `\\dfrac{${comb(r, 3)}+${comb(v, 3)}}{${O}}=` : ""}${frS(M, O)}`, r: comb(v, 3) ? "Trois rouges, ou trois vertes. Trois jaunes : impossible." : "Trois rouges seulement. Il n’y a pas assez de vertes, ni de jaunes." },
-          { tex: `${Ct(r, 2)}\\times ${Ct(n - r, 1)}+${Ct(r, 3)}=${comb(r, 2) * (n - r)}+${comb(r, 3)}=${D}`, r: "Exactement deux rouges, ou exactement trois : deux cas séparés." },
+          { tex: `${Ct(r, 2)}\\times ${Ct(n - r, 1)}+${Ct(r, 3)}=${comb(r, 2) * (n - r)}+${comb(r, 3)}=${D}`, r: `Exactement deux rouges et une des ${mot(n - r)} autres boules, ou exactement trois rouges : deux cas séparés.` },
           { tex: `1-\\dfrac{${r}\\times ${v}\\times ${j}}{${O}}=1-\\dfrac{${T}}{${O}}=${fr(O - T, O)}`, r: "Le contraire : trois couleurs toutes différentes." },
         ],
       };

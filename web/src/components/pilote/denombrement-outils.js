@@ -94,7 +94,8 @@ export function outilsDn(ctx) {
     String(str).split(/(\^\{[^}]*\}|_\{[^}]*\})/).forEach((part) => {
       if (!part) return;
       const n = items.length, avant = bas; bas = part.startsWith("_{") ? part.length - 3 : 0;
-      if (part.startsWith("^{")) { ital(part.slice(2, -1), -0.42 * fs, true); if (avant && items[n]) items[n].dx = -0.6 * avant; }
+      if (part.startsWith("^{")) { ital(part.slice(2, -1), (avant ? -0.54 : -0.42) * fs, true); // au-dessus d’un indice : un peu plus haut, ils ne se touchent pas
+        if (avant && items[n]) items[n].dx = -0.6 * avant; }
       else if (part.startsWith("_{")) ital(part.slice(2, -1), 0.24 * fs, true);
       else ital(part, 0, false);
     });

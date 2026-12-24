@@ -8,7 +8,8 @@
  * `grille` :
  *   lab   « fils » (R, O, V, J, N) ou « boules » (R₁ R₂ R₃ B₁ B₂)
  *   fill  0 à 25 : les cases se remplissent dans l'ordre ; diag 0 à 1 : la diagonale pâlit et sort
- *   pli   0 à 1 : la moitié sous la diagonale se rabat sur l'autre (chaque case va à sa symétrique)
+ *   pli   0 à 1 : la moitié sous la diagonale se rabat sur l'autre : OR rejoint RO d'abord, seule, puis les neuf autres une à une ;
+ *         une case ne s'efface qu'une fois posée sur sa symétrique
  *   sel   la case choisie par l'élève (« RO ») : encadrée, et son pompon noué à côté
  *   ev, evo   les cases d'un événement (indices de V5) et leur mise en valeur, de 0 à 1 ; k, ko : le compte sous la grille
  * `trois` : la même grille en petit, pleine, sans diagonale, repliée ; ou deux grilles de boules, pour comparer deux comptes.
@@ -42,9 +43,12 @@ export function scenesA(ctx, O) {
   O.pompon = pompon;
 
   const CW = 106, CH = 82, GY = 172;
+  /** le trajet (de 0 à 1) et l'effacement (de 0 à 1) de la case du dessous de rang q pendant le pli */
+  const SOUS = CASES.map((x, i) => (x.r > x.c ? i : -1)).filter((i) => i >= 0);
+  const vol = (i, pli) => { const q = SOUS.indexOf(i), t0 = q ? 0.33 + (q - 1) * 0.062 : 0, d = q ? 0.11 : 0.2, x = u01((pli - t0) / d); return [x * x * (3 - 2 * x), u01((pli - t0 - d - 0.01) / 0.05)]; };
   scene("grille", {
     p: { lab: "fils", fill: 0, diag: 0, pli: 0, gx: 235, sel: "", ev: [], evo: 0, k: "", ko: 0, ti: "", su: "" },
-    onCell: null,
+    onCell: null, onPli: null,
     build(g) {
       this.T = titre(g, "", "");
       this.G = E("g", {}, g);
@@ -65,16 +69,17 @@ export function scenesA(ctx, O) {
     },
     render() {
       const p = this.p, N = p.lab === "boules" ? BOULES : FILS, pli = u01(p.pli), dg = u01(p.diag), evo = u01(p.evo);
-      this.T.set(p.ti, p.su);
+      this.T.set(p.ti, p.su); [this.T.T, this.T.S].forEach((t) => t.setAttribute("x", f1(p.gx + CW * 2.5))); // le titre reste au-dessus de la grille
+      if (pli > 0 && this.onPli) { const f = this.onPli; this.onPli = null; f(); }
       this.G.setAttribute("transform", `translate(${f1(p.gx)} 0)`);
       N.forEach((t, i) => { setFx(this.hc[i], t); setFx(this.hr[i], t); show(this.hr[i], u01(p.fill - i * 5)); });
       const sel = p.lab === "fils" && p.sel ? [FILS.indexOf(p.sel[0]), FILS.indexOf(p.sel[1])] : null;
       this.C.forEach((c, i) => {
-        const { r, c: q } = CASES[i], bas = r > q, m = bas ? pli : 0;
+        const { r, c: q } = CASES[i], bas = r > q, [m, parti] = bas ? vol(i, pli) : [0, 0];
         const X = lerp(q, r, m) * CW, Y = GY + lerp(r, q, m) * CH;
         c.cg.setAttribute("transform", `translate(${f1(X)} ${f1(Y)})`);
         setFx(c.t, N[r] + N[q]);
-        const a = u01(p.fill - i) * (r === q ? 1 - dg : 1) * (bas ? 1 - u01((pli - 0.7) / 0.3) : 1);
+        const a = u01(p.fill - i) * (r === q ? 1 - dg : 1) * (1 - parti);
         const on = p.ev.includes(i), choisi = sel && sel[0] === r && sel[1] === q;
         c.cg.style.opacity = a * (on || !p.ev.length ? 1 : 1 - 0.55 * evo);
         c.cg.style.pointerEvents = a > 0.5 ? "" : "none"; c.cg.style.cursor = this.onCell && a > 0.5 ? "pointer" : "";

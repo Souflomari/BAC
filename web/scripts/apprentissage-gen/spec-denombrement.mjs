@@ -23,7 +23,7 @@ export default {
     simultane: ["MOD", "-", OR, RE],
     puissance: ["MOD", "-", "i", AJ],
     "trois-fils": ["MOD", "-", AJ, RE],
-    diviser: ["MOD", "-", OR, OR],
+    diviser: ["MOD", "-", "i", "i"],
     retour: ["MOD", "-", OR, OR],
     symetrie: ["MOD", "-", OR, "i"],
     tous: ["MOD", "-", "-", OR],
