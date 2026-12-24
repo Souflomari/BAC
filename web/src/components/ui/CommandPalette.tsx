@@ -81,6 +81,7 @@ const MOTS_LECON: Record<string, string> = {
   "rlc-libre": "RLC circuit",
   "rlc-force": "RLC résonance",
   "mouvement-plan": "chute libre parabole",
+  "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
   dosage: "titrage pH équivalence",
   "acides-bases": "pH pKa",

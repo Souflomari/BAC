@@ -18,12 +18,12 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
   - maths, 15 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM) ;
-  - physique-chimie, 17 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
-    rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, cinetique, transformations-non-totales, acides-bases, dosage,
+  - physique-chimie, 18 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+    rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, cinetique, transformations-non-totales, acides-bases, dosage,
     evolution-spontanee ;
   - SVT, 12 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A).
-  - À écrire : particule-chargee (SM). Le second semestre reste en grande partie à l'ancien format.
+  - Le second semestre reste en grande partie à l'ancien format.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
