@@ -55,6 +55,7 @@ import { CLIMAT } from "./climat";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
 import { DECHETS } from "./dechets";
+import { DENOMBREMENT } from "./denombrement";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -105,6 +106,7 @@ export const LECONS: CatalogueLecon[] = [
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
   DECHETS,
+  DENOMBREMENT,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

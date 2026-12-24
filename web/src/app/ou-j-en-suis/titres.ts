@@ -48,6 +48,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "mouvement-plan": "Mouvement plan : le projectile",
   "particule-chargee": "La particule chargée dans un champ uniforme",
   dechets: "Les ordures ménagères",
+  denombrement: "Compter un tirage",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;

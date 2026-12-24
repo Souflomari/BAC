@@ -97,6 +97,7 @@ entries:
       « Simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) : chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
     questions:
       - id: q1
+        revoir: pilote/denombrement
         numero: "1"
         stem: |-
           **(2 pt)** Montrer que $p(A) = \dfrac{1}{120}$ et $p(B) = \dfrac{7}{40}$
@@ -114,6 +115,7 @@ entries:
           - math: 'p(B) = \dfrac{21}{120} = \dfrac{7}{40}'
             note: "On simplifie la fraction par 3 : 21 sur 120 égale 7 sur 40."
       - id: q2
+        revoir: pilote/denombrement
         numero: "2"
         stem: |-
           **(1 pt)** Calculer $p(C)$.
@@ -167,6 +169,7 @@ entries:
       « Simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) : chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
     questions:
       - id: q1
+        revoir: pilote/denombrement
         numero: "1"
         stem: |-
           **(0,75 pt)** Montrer que $p(A) = \dfrac{1}{6}$ ; où $A$ est l'évènement « N'obtenir aucune boule rouge »
@@ -180,6 +183,7 @@ entries:
           - math: 'p(A) = \dfrac{20}{120} = \dfrac{1}{6}'
             note: "Quotient de dénombrements, simplifié par 20."
       - id: q2
+        revoir: pilote/denombrement
         numero: "2"
         stem: |-
           **(0,75 pt)** Calculer $p(B)$ ; où $B$ est l'évènement « Obtenir trois boules blanches ou trois boules vertes »
@@ -191,6 +195,7 @@ entries:
           - math: 'p(B) = \dfrac{2}{120} = \dfrac{1}{60}'
             note: "Même dénominateur 120 que pour toutes les questions de l'exercice."
       - id: q3
+        revoir: pilote/denombrement
         numero: "3"
         stem: |-
           **(0,75 pt)** Montrer que $p(C) = \dfrac{1}{2}$ ; où $C$ est l'évènement « Obtenir exactement une boule rouge »
@@ -206,6 +211,7 @@ entries:
           - math: 'p(C) = \dfrac{60}{120} = \dfrac{1}{2}'
             note: "Quotient de dénombrements, dénominateur 120."
       - id: q4
+        revoir: pilote/denombrement
         numero: "4"
         stem: |-
           **(0,75 pt)** Calculer $p(D)$ ; où $D$ est l'évènement « Obtenir au moins deux boules rouges »
@@ -254,6 +260,7 @@ entries:
       « Simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) : chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
     questions:
       - id: q1
+        revoir: pilote/denombrement
         numero: "1"
         stem: |-
           **(0,5 pt)** Montrer que $p(A) = \dfrac{1}{3}$, où $A$ est l'évènement « les deux boules tirées portent le même numéro »
@@ -267,6 +274,7 @@ entries:
           - math: 'p(A) = \dfrac{7}{21} = \dfrac13'
             note: "Quotient de dénombrements, simplifié par 7."
       - id: q2
+        revoir: pilote/denombrement
         numero: "2"
         stem: |-
           **(0,5 pt)** Montrer que $p(B) = \dfrac{5}{21}$, où $B$ est l'évènement « La somme des numéros des boules tirées est 4 »
@@ -282,6 +290,7 @@ entries:
           - math: 'p(B) = \dfrac{5}{21}'
             note: "Quotient de dénombrements, dénominateur 21."
       - id: q3
+        revoir: pilote/denombrement
         numero: "3"
         stem: |-
           **(0,5 pt)** Calculer $p(A \cap B)$
@@ -352,6 +361,7 @@ entries:
       « Simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) : chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
     questions:
       - id: q1
+        revoir: pilote/denombrement
         numero: "1"
         stem: |-
           **(1,5 pt)** Montrer que $p(A) = \dfrac{1}{6}$, $p(B) = \dfrac{1}{4}$ et $p(C) = \dfrac{1}{42}$

@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-48 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+49 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -16,8 +16,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
   la branche continuent à mettre cet aperçu à jour. La fusion vers `main` reste sa décision.
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
-  - maths, 15 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
-    integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM) ;
+  - maths, 16 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
+    integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
+    denombrement (toutes filières, première des quatre leçons de probabilités) ;
   - physique-chimie, 18 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, cinetique, transformations-non-totales, acides-bases, dosage,
     evolution-spontanee ;
@@ -56,7 +57,7 @@ dit quand une leçon est finie.
    mer, la radioactivité en médecine.
    **Probabilités et géométrie dans l'espace** (maths, encore à l'ancien format sur le site) : six plans prêts, partis de
    [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
-   [`denombrement`](refonte/specs/denombrement.md) et [plans et sphères](refonte/specs/geometrie-plans-spheres.md) (en cours), puis
+   [`denombrement`](refonte/specs/denombrement.md) (écrite), [plans et sphères](refonte/specs/geometrie-plans-spheres.md) (en cours), puis
    [probabilités conditionnelles](refonte/specs/probabilites-conditionnelles.md),
    [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md),
    [compléments SM](refonte/specs/probabilites-sm.md). Les leçons de 40 étapes ne sont pas coupées en deux (décidé le
