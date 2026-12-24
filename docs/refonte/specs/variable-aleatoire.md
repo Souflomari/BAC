@@ -509,7 +509,7 @@ Trois lecteurs neufs : la science, les exercices, le navigateur. Chaque constat 
 | `galton` | les parois passaient par le milieu des colonnes de billes | parois décalées d'une demi-case |
 | les cinq paris | la bonne option toujours en deuxième (un pari garde l'ordre de l'auteur) | places variées |
 | `variance`, autre explication | notes 0 et 2, moyenne 1 : les trois options donnaient 1 | notes 0 et 4 : 4, 6 et 36 |
-| `moyenne-bin` | « Contrôle » suivait deux formules et n'en contrôlait qu'une | V(X) = 2/3 contrôlée aussi |
+| `moyenne-bin` | « Contrôle » suivait deux formules et n'en contrôlait qu'une ; avec les deux, trop de nombres jamais montrés | la loi des trois lancers est affichée, et le contrôle porte sur E(X) seulement |
 | `gain` | une seule option portait « −5 » | quatrième option, (1/2, 1/2, −5) |
 | `moyenne-carres`, `centre` | options et formule plus larges qu'un écran de 360 px | le terme de la valeur 0 n'est pas écrit ; la formule tient sur deux lignes |
 | `centre` | « 1,7 » écrit sous la graduation 2 | à gauche de la pointe |
@@ -520,10 +520,19 @@ Trois lecteurs neufs : la science, les exercices, le navigateur. Chaque constat 
 | exercice 5 | la question 4 donnait la réponse d'une autre ; une seule réponse juste par question n'était pas dit ; expériences sans numéro | cas remplacé, énoncé complété, expériences numérotées |
 | exercice 6, produit | la moyenne simple parfois égale à l'espérance | tirages rejetés |
 | exercices 4, 6 et 7 | libellés d'erreur qui contredisaient leur retour ; p donné sans dire d'où il vient | trois libellés neufs, une ligne ajoutée |
+| `loi`, `galton` | le verdict s'affichait 4 s avant la fin de l'expérience | `apresScene` : retour neutre, puis la conclusion |
+| `galton` | les billes passaient sur le sous-titre ; la conclusion ne disait pas quel nombre suit la loi ; les fractions restaient un instant au retour en arrière | départ plus bas ; X est nommé ; les fractions partent avec les billes |
+| `bac-copie` | les options portaient leur résultat : 2/15 × 210 = 28 suffisait pour choisir | options sans résultat |
+| `bac-esperance`, `longue`, formules courtes | options plus larges que l'écran à 360 px, « 2 000 » et « p(X=2) = 2/15 » coupés en fin de ligne | une fraction ; rien ne se coupe |
+| `chemin`, `seul-param` | une phrase dite deux fois ; « sans aide », alors que l'aide est là | phrases changées |
+| liens vers les leçons 1 et 2 | ils ressemblaient au texte | soulignés |
+| exercices 2, 5 et 7 | fractions qui se touchaient à 360 px ; « en route » pour des cartes prises ensemble ; une égalité coupée | fractions plus petites ; cartes prises une à une ; deux lignes |
 
 ### Laissé, avec la raison
 
 - La variété des formes « arrêt » et « 2010 » est petite (5 et 6 énoncés) : les nombres qui gardent une loi simple sont rares.
+- `seul-produit` à 1280 × 800 : il faut faire défiler pour voir les options. L'énoncé du bac est cité, et le raccourcir enlèverait des données utiles.
+- `valeurs` : si l'élève a sauté l'étape puis revient avec « Retour », l'axe 0, 1, 2 s'efface en une demi-seconde. L'effacement est dans le noyau commun.
 - La planche a quatre rangées, celle de Galton davantage : la scène le dit.
 
 ### Non vérifié
@@ -531,3 +540,4 @@ Trois lecteurs neufs : la science, les exercices, le navigateur. Chaque constat 
 - « Différents paramètres », dans le cadre officiel, lu comme E, V et σ : notre lecture, aucune source ne le précise.
 - La notation C avec les deux indices et « Card Ω » : mêmes réserves que la leçon 1.
 - Koenig et Bernoulli ne sont pas affichés : leurs dates n'ont pas été vérifiées.
+- Un vrai téléphone, un lecteur d'écran, le zoom du texte.
