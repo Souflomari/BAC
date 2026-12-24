@@ -26,6 +26,13 @@
 .pilote[data-pilote="rotation"] [data-pilote-scene] .t-sous { font-size: 22px; }
 .pilote[data-pilote="rotation"] [data-pilote-scene] .t-tick { font-size: 22px; }
 
+/* disques, poulies et charges : un contour qui se voit (la règle commune .cell passait devant l'encre demandée) */
+.pilote[data-pilote="rotation"] [data-pilote-scene] .cell.k-ink { stroke: var(--st-ink); stroke-width: 3; }
+.pilote[data-pilote="rotation"] [data-pilote-scene] .cell.k-dim { stroke: var(--st-dim); stroke-width: 2; }
+
+/* le J italique déborde à gauche : il mangeait l'espace qui le précède */
+.pilote[data-pilote="rotation"] .ro-j { margin-left: .14em; }
+
 /* les deux curseurs de la manipulation */
 .pilote[data-pilote="rotation"] .nw-cur { display: grid; gap: 4px; margin: 8px 0 4px; }
 .pilote[data-pilote="rotation"] .nw-cur label { display: grid; grid-template-columns: 2.4rem 1fr 7rem; align-items: center; gap: 10px; font-size: 1.0625rem; }

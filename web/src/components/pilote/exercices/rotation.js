@@ -78,8 +78,17 @@ function figure({ i0 = 0, i1, du, j0 = 0, j1, dv, nu, nv, nomU, nomV, courbes = 
 const cell = "border:1px solid var(--color-border-soft);padding:5px 5px;text-align:center";
 const tableau = (L) => `<table style="border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums"><tbody>${L.map((l) => `<tr>${l.map((c, i) => `<t${i ? "d" : "h"} style="${cell}${i ? "" : ";text-align:left"}">${c}</t${i ? "d" : "h"}>`).join("")}</tr>`).join("")}</tbody></table>`;
 /** une formule courte ne se coupe pas en fin de ligne, dans l'énoncé, les questions, les retours et la correction */
-const insecable = (v) => (typeof v === "string" ? v.replace(/\$([^$]+)\$/g, (m, f) => (f.length <= 48 && !f.startsWith("{") ? "${" + f + "}$" : m)) : Array.isArray(v) ? v.map(insecable) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, insecable(x)])) : v);
-const TPT = `<tspan font-style="italic">θ</tspan><tspan dx="-7.5" dy="-13" font-size="17" font-weight="700">.</tspan><tspan dx="1" dy="13">&#8203;</tspan>`;   // θ̇ dans une figure : le point est dessiné, il manque à beaucoup de polices
+const insecable = (v) => (typeof v === "string" ? v.replace(/\$([^$]+)\$/g, (m, f) => (f.length <= 72 && !f.startsWith("{") ? "${" + f + "}$" : m)) : Array.isArray(v) ? v.map(insecable) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, insecable(x)])) : v);
+/** dans la correction, une ligne trop longue ne se coupe qu’après « = », « ≈ » ou « ⇒ » : chaque membre reste entier */
+function groupe(tex) {
+  let n = 0, m = "", r = ""; const pose = () => { r += m.trim() ? `{${m}}` : m; m = ""; };
+  for (const x of tex.match(/\\(?:approx|Rightarrow|qquad|[a-zA-Z]+|.)|[^\\]/g)) {
+    if (x === "{") n++; if (x === "}") n--;
+    if (!n && (x === "=" || x === "\\approx" || x === "\\Rightarrow" || x === "\\qquad")) { pose(); r += x; } else m += x;
+  }
+  pose(); return r;
+}
+const TPT = `<tspan font-style="italic">θ</tspan><tspan dx="-7.5" dy="-15" font-size="17" font-weight="700">.</tspan><tspan dx="1" dy="15">&#8203;</tspan>`;   // θ̇ dans une figure : le point est dessiné, il manque à beaucoup de polices
 const LIEN = "Le fil ne glisse pas : $a=R\\,\\ddot\\theta$.";
 
 /** un disque et ses forces : des flèches nommées [x1, y1, x2, y2, nom, x, y] */
@@ -239,8 +248,8 @@ const GABARITS = [
           { tex: `${TPP}_1=\\dfrac{${t.w}-0}{${t.t1}}${eg(t.a1)}${RS2}`, r: "pendant que le moteur tourne" },
           { tex: `${TPP}_2=\\dfrac{0-${t.w}}{${t.t2}}${eg(-t.a2)}${RS2}`, r: "après la coupure" },
           { tex: `M_m-M_f=${JD}\\,${TPP}_1\\qquad -M_f=${JD}\\,${TPP}_2` },
-          { tex: `${JD}=\\dfrac{M_m}{${TPP}_1-${TPP}_2}=\\dfrac{${exT(t.Mo)}}{${nb(t.a1)}+${nb(t.a2)}}${eg(t.J)}${KM2}`, r: "la différence des deux lignes" },
-          tours ? { tex: `\\theta=\\dfrac12\\times${t.w}\\times${t.t2}=${netT(angle)}${RAD}\\ \\Rightarrow\\ n=\\dfrac{${netT(angle)}}{2\\pi}${eg(n)}${u("tours")}`, r: "l’aire du triangle, de la coupure à l’arrêt" } : { tex: `M_f=-${JD}\\,${TPP}_2${eg(t.f)}${NM}` },
+          { tex: `${JD}=\\dfrac{M_m}{${TPP}_1-${TPP}_2}=\\dfrac{${exT(t.Mo)}}{${nb(t.a1)}+${nb(t.a2)}}=${exT(t.J)}${KM2}`, r: "la différence des deux lignes" },
+          tours ? { tex: `\\theta=\\dfrac12\\times${t.w}\\times${t.t2}=${netT(angle)}${RAD}\\ \\Rightarrow\\ n=\\dfrac{${netT(angle)}}{2\\pi}${eg(n)}${u("tours")}`, r: "l’aire du triangle, de la coupure à l’arrêt" } : { tex: `M_f=-${JD}\\,${TPP}_2=${exT(t.f)}${NM}` },
           { t: `On change le moment moteur et on mesure $${TPP}$ à chaque fois. Si la relation est vraie, $${TPP}$ en fonction de la somme des moments donne une droite qui passe par l’origine.` },
         ],
       };
@@ -358,4 +367,4 @@ const GABARITS = [
   },
 ];
 
-export const EXERCICES = GABARITS.map((e) => ({ ...e, gen(h) { let x; for (let i = 0; i < 400; i++) { trop = 0; x = e.gen(h); if (!trop) break; } return insecable(x); } }));
+export const EXERCICES = GABARITS.map((e) => ({ ...e, gen(h) { let x; for (let i = 0; i < 400; i++) { trop = 0; x = e.gen(h); if (!trop) break; } return insecable({ ...x, correction: x.correction.map((c) => (c.tex ? { ...c, tex: groupe(c.tex) } : c)) }); } }));

@@ -76,7 +76,7 @@ return monterLecon(root, (ctx) => {
   const sv = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}").replace(/⁻³/g, "^{−3}");   // texte de scène : exposants en balisage
 
   /* l'état complet du jeu : la scène garde ses paramètres d'une étape à l'autre, on les pose donc tous */
-  const R = (dec, o) => ({ dec, tit: "", sub: "", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", co: 0, cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0, ...o });
+  const R = (dec, o) => ({ dec, tit: "", sub: "", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0, ...o });
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", rv: 0, rw: 0, tr: 1, ...o });
   const pcs = "Sujet PC", sms = "Tombé en SM", smp = "Tombé en SM · pour aller plus loin en PC";
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
@@ -243,11 +243,11 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 5. La rotation uniformément variée ===== */
-    { cle: "sans-moment", beat: 5, scene: "mobile", set: R("moteur", { F: 1, w0: 0.5, a2: 1.1, tc: 1.6, tps: "0;1.6;4.8", tit: "Un disque tiré par un fil", sub: "aucun frottement" }), seq: [{ p: { av: 1 }, d: 1500, w: 300 }], sujet: "le mouvement quand la somme des moments est nulle",
+    { cle: "sans-moment", beat: 5, scene: "mobile", set: R("moteur", { F: 1, w0: 0.5, a2: 1.1, tc: 1.6, tps: "0;1.6", tit: "Un disque tiré par un fil", sub: "aucun frottement" }), seq: [{ p: { av: 1 }, d: 1500, w: 300 }], sujet: "le mouvement quand la somme des moments est nulle",
       text: ["Le disque tourne, tiré par un fil. Le fil casse. Il n’y a aucun frottement."],
       pari: {
         label: "Après la rupture, le disque…",
-        reveal: [{ p: { co: 1, sub: "le fil a cassé" }, d: 500 }, { p: { av: 2 }, d: 3000 }],
+        reveal: [{ p: { av: 0, tps: "0;4.8", sub: "le fil casse en route" }, d: 1 }, { p: { av: 1 }, d: 4500 }],   // d’un seul trait : le fil casse disque en marche
         ...VF([
           ["garde sa vitesse angulaire", true, "Oui : plus aucun moment, donc θ̈ = 0."],
           ["garde son accélération angulaire", false, "Sans moment, rien ne change plus sa vitesse angulaire.", "Que vaut la somme des moments, une fois le fil cassé ?"],
@@ -302,7 +302,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>La poulie n’est pas un simple renvoi : il faut la faire tourner. C’est la tension qui s’en charge, et la charge le paie en accélération.</p>" },
       } },
-    { cle: "deux-lois", beat: 6, scene: "mobile", set: R("charge", { kT: 0.5, P: 1, T: 1, Tp: 1, se: 1, tit: "Deux solides, deux lois", sub: "sens positif : celui de la descente" }), sujet: "la loi de la poulie, avec la tension",
+    { cle: "deux-lois", beat: 6, scene: "mobile", set: R("charge", { kT: 0.42, P: 1, T: 1, Tp: 1, se: 1, tit: "Deux solides, deux lois", sub: "sens positif : celui de la descente" }), sujet: "la loi de la poulie, avec la tension",
       text: ["On étudie chaque solide à part. Le fil est sans masse : il tire autant à ses deux bouts, avec la même tension *T*. La poulie tourne sans frottement."],
       deriv: [{ tex: tx`m\,g-T=m\,a`, alt: "m·g − T = m·a", r: "la charge, deuxième loi de Newton" }],
       pari: {
@@ -325,7 +325,7 @@ return monterLecon(root, (ctx) => {
           ["*a* = θ̈/*R*", false, "Pour le même angle, une grande poulie déroule plus de fil, pas moins.", "Double le rayon, pour le même angle : la charge descend-elle plus ou moins ?"],
         ]),
       } },
-    { cle: "acc", beat: 6, scene: "mobile", set: R("charge", { kT: 0.5, P: 1, T: 1, Tp: 1, se: 1, tit: "Trois équations, trois inconnues", sub: "on cherche *a*" }), sujet: "l’accélération d’une charge pendue à une poulie",
+    { cle: "acc", beat: 6, scene: "mobile", set: R("charge", { kT: 0.42, P: 1, T: 1, Tp: 1, se: 1, tit: "Trois équations, trois inconnues", sub: "on cherche *a*" }), sujet: "l’accélération d’une charge pendue à une poulie",
       text: ["On remplace θ̈ par *a*/*R* dans la loi de la poulie, puis *T* dans celle de la charge.", "Rassemble les termes en *a* du même côté."],
       deriv: [
         { tex: tx`T=\dfrac{J_\Delta\,a}{R^2}`, alt: "T = J_Δ·a/R²", r: "la poulie" },
@@ -434,7 +434,7 @@ return monterLecon(root, (ctx) => {
           [fr(S22.n2, 0), false, "Tu as oublié le facteur ½.", "La vitesse angulaire est-elle la même pendant les dix secondes ?"],
         ]),
       } },
-    { cle: "sm22-b", beat: 7, scene: "mobile", tag: smp, set: R("charge", { kT: 0.5, cote: -1, ax: 1, pq: 1, P: 1, T: 1, Tp: 1, se: 1, fr: 1, lfr: "air", tit: "SM 2022 R, deuxième cas", sub: "des plaques freinent le cylindre" }), sujet: "l’équation du mouvement avec la résistance de l’air",
+    { cle: "sm22-b", beat: 7, scene: "mobile", tag: smp, set: R("charge", { kT: 0.42, cote: -1, ax: 1, pq: 1, P: 1, T: 1, Tp: 1, se: 1, fr: 1, lfr: "air", tit: "SM 2022 R, deuxième cas", sub: "des plaques freinent le cylindre" }), sujet: "l’équation du mouvement avec la résistance de l’air",
       html: () => passer("pc11-a"),
       text: ["On fixe des plaques légères sur le cylindre. L’air exerce alors un moment −k·θ̇, qui grandit avec la vitesse angulaire.", "On remplace *T* dans la loi du cylindre."],
       deriv: [
@@ -514,9 +514,15 @@ return monterLecon(root, (ctx) => {
   /* la scène `mobile` saute à l'état de départ (d = 1 ms) : un fondu montrerait un décor à moitié changé ; les animations sont dans `reveal` */
   STEPS.forEach((st) => { if (st.scene === "mobile" && st.d == null) st.d = 1; });
 
+  /** une égalité courte ne se coupe pas ; une longue se coupe devant « = », ou devant une opération si le morceau reste long */
+  const souder = (s) => s.replace(/(>|[^\s<]) ([=≈×÷+−/]) (?=\S)/g, "$1\u00a0$2\u00a0").split(" ").map((mot) => {
+    const long = (x) => x.replace(/<[^>]*>/g, "").length;
+    if (long(mot) <= 24) return mot;
+    return mot.split(/(?=\u00a0[=≈]\u00a0)/).map((m) => (long(m) <= 30 ? m : m.replace(/\u00a0([×÷+−])\u00a0/g, "\u00a0<wbr>$1\u00a0"))).join("").replace(/\u00a0([=≈])\u00a0/g, "\u00a0<wbr>$1\u00a0");
+  }).join(" ");
   // espace insécable entre nombre et unité
   const pct = (s) => (typeof s === "string"
-    ? s.replace(/(\d) %/g, "$1\u202f%").replace(/(\d|<\/sup>) (rad·s⁻¹|rad·s⁻²|m·s⁻¹|m·s⁻²|kg·m²|N·m|m\.s⁻²|tours|rad|cm|kg|g|m|s|N|pt)(?=[\s.,;:)<]|$)/g, "$1\u00a0$2")
+    ? souder(s.replace(/<i>J<\/i>/g, "<i class=\"ro-j\">J</i>").replace(/(\d) %/g, "$1\u202f%").replace(/(\d|<\/sup>) (rad·s⁻¹|rad·s⁻²|m·s⁻¹|m·s⁻²|kg·m²|N·m|m\.s⁻²|tours|rad|cm|kg|g|m|s|N|pt)(?=[\s.,;:)<]|$)/g, "$1\u00a0$2"))
     : s);
   const pctP = (p) => (typeof p === "string" ? pct(ix(p)) : p && typeof p === "object" ? { ...p, t: pct(ix(p.t)) } : p);
   const pctOpts = (P) => {
@@ -564,12 +570,12 @@ return monterLecon(root, (ctx) => {
   const CTL = {
     reglages: {
       html: () => `<div class="ctl"><p class="ro-res" id="ro-res" aria-live="polite"></p>
+<p class="small" id="ro-etat" aria-live="polite"></p>
 <div class="nw-cur">
 <label><span><i>m</i></span><input id="ro-m" type="range" min="0" max="${REG.m.length - 1}" step="1" value="${REG.m.length - 1}" aria-label="Masse de la charge, en kilogrammes"><output id="ro-mo" for="ro-m"></output></label>
 <label><span><i>J</i><sub>Δ</sub></span><input id="ro-j" type="range" min="0" max="${REG.J.length - 1}" step="1" value="0" aria-label="Moment d’inertie de la poulie, en kilogrammes mètres carrés"><output id="ro-jo" for="ro-j"></output></label></div>
 <div class="ctl-btns"><button type="button" class="ctl-btn" id="ro-plus">Prends une poulie plus difficile à lancer</button></div>
 <p class="ro-cmp" id="ro-cmp"></p>
-<p class="small" id="ro-etat" aria-live="polite"></p>
 <p class="say fort" id="ro-fort" hidden><i>a</i> vaut la moitié de <i>g</i> quand <i>J</i><sub>Δ</sub>/<i>R</i>² = <i>m</i> : la poulie compte alors autant que la charge.</p></div>`,
       init() {
         const s = scenes.mobile, im = $("#ro-m"), ij = $("#ro-j"), plus = $("#ro-plus"), et = $("#ro-etat"), fort = $("#ro-fort");

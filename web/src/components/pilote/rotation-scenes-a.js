@@ -10,7 +10,7 @@
  *           "point"      un disque, un point M au bord, M′ à mi-rayon (m2) ; v, at, an : les flèches ; ar : l'angle et les arcs balayés
  *           "deux"       deux disques, la même force à mi-rayon (A) et au bord (B)
  *           "plateaux"   deux plateaux portant quatre masses : masses doublées, distances doublées
- *           "moteur"     un disque seul : mo le moteur, fr le frottement, F un fil qui tire ; co : le fil cassé ; lmo lfr lF les noms
+ *           "moteur"     un disque seul : mo le moteur, fr le frottement, F un fil qui tire ; tc : l'instant où il casse ; lmo lfr lF les noms
  *           "charge"     une poulie et sa charge : cote (1 : le fil descend à droite, −1 : à gauche) ; P T Tp les flèches (0 → 1), Ta Tpa : en
  *                        accent ; kT la longueur de T⃗ comparée à P⃗ ; Po Ro poids et réaction sur la poulie, br le bras de levier ;
  *                        se : le fil coupé en deux ; li : l'arc et le fil déroulé ; mo un moteur ; pq des plaques ; mq M₀, M et θ ;
@@ -175,8 +175,9 @@ export function jeuPoulie(ctx, O, D) {
       render(p, t) {
         const th = angle(p), x = t.cx + t.r; t.d.set(t.cx, t.cy, th);
         op(t.mo.g, p.mo); op(t.lmo, p.mo); setFx(t.lmo, p.lmo); op(t.fr.g, p.fr); op(t.lfr, p.fr); setFx(t.lfr, p.lfr);
-        op(t.fil, p.F * (1 - p.co)); const y = t.cy + 90 + 260 * ou(p.co);
-        setL(t.f1, x, p.co > 0.01 ? y - 60 : t.cy, x, y); t.F.set(x, y, x, y + 130, 20); setT(t.lF, x + 24, y + 110); setFx(t.lF, p.lF);
+        const co = p.tc > 0 ? clamp((duree(p) - p.tc) / 0.4, 0, 1) : 0;      // après l’instant tc, le fil est cassé : il tombe
+        op(t.fil, p.F * (1 - co)); const y = t.cy + 90 + 260 * co;
+        setL(t.f1, x, co > 0 ? y - 60 : t.cy, x, y); t.F.set(x, y, x, y + 130, 20); setT(t.lF, x + 24, y + 110); setFx(t.lF, p.lF);
       },
     },
 
@@ -231,7 +232,7 @@ export function jeuPoulie(ctx, O, D) {
         E("path", { d: cercle(B[0], B[1], 96, 0, -al), class: "k-ink nofill", "stroke-width": 3 }, g); lab(g, B[0] + 62, B[1] - 14, "*α*", "nw-g s-ink", "middle");
         const C = (t.C = P(690, H - r)); E("path", { d: `M${C[0]} ${C[1]}V${C[1] + 130}M${C[0] - 50} ${C[1] + 130}H${C[0] + 50}`, class: "k-ink nofill", "stroke-width": 4 }, g);
         t.d = disque(g, r); t.c = L(g, "k-ink", 5, 0, 0, 0, 0); t.b = bloc(g, 104, 72); t.lb = lab(g, 0, 0, "(C)", "nw-g s-ink", "end");
-        t.mo = courbee(g, "ink", 6); t.mo.set(C[0], C[1], r + 30, -0.8, 0.6); t.lmo = lab(g, C[0] + r + 48, C[1] - 40, "", "nw-g s-ink", "start"); lab(g, C[0] + r + 48, C[1] + 60, "cylindre", "nw-l s-ink", "start");
+        t.mo = courbee(g, "ink", 6); t.mo.set(C[0], C[1], r + 30, -0.8, 0.6); t.lmo = lab(g, C[0] + r + 48, C[1] - 40, "", "nw-g s-ink", "start"); lab(g, C[0] + 62, C[1] + 106, "cylindre", "nw-l s-ink", "start");
         t.x = E("g", {}, g); const a = fleche(t.x, "ink", 3), p1 = P(50, 34), p2 = P(180, 34); a.set(p1[0], p1[1], p2[0], p2[1], 16); lab(t.x, p2[0] - 20, p2[1] + 2, "*x*", "nw-g s-ink", "middle");
         t.P = fleche(g, "ink", 7); t.T = fleche(g, "ink", 7); t.N = fleche(g, "ink", 7); t.lP = lab(g, 0, 0, "*P⃗*", "nw-g s-ink", "start"); t.lT = lab(g, 0, 0, "*T⃗*", "nw-g s-ink", "end"); t.lN = lab(g, 0, 0, "*R⃗*_{N}", "nw-g s-ink", "end");
       },
@@ -246,7 +247,7 @@ export function jeuPoulie(ctx, O, D) {
   };
 
   return {
-    p: { dec: "charge", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", co: 0, cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0 },
+    p: { dec: "charge", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0 },
     build(g, s) { s.po = {}; Object.keys(DEC).forEach((k) => { const t = (s.po[k] = { gr: E("g", {}, g) }); DEC[k].build(t.gr, t); }); },
     render(s) { Object.keys(DEC).forEach((k) => { s.po[k].gr.style.display = k === s.p.dec ? "" : "none"; }); DEC[s.p.dec].render(s.p, s.po[s.p.dec]); },
   };

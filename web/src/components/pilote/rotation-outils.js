@@ -89,15 +89,14 @@ export const P11 = (() => {
 export function outilsMvt(ctx) {
   const O = communs(ctx), { E } = ctx;
   function points(t) {
-    const fs = t.__fs || 26;
     for (const sp of Array.from(t.querySelectorAll ? t.querySelectorAll("tspan") : [])) {
       const m = /^(.*)θ([\u0307\u0308])$/.exec(sp.textContent || "");
       if (!m) continue;
       sp.textContent = `${m[1]}θ`;
-      const n = m[2] === "\u0308" ? 2 : 1, suiv = sp.nextSibling, l = n === 2 ? 0.44 : 0.24;   // largeur d'un ou de deux points, écrits en « . »
-      const p = E("tspan", { text: n === 2 ? ".." : ".", dx: (-(n === 2 ? 0.44 : 0.33) * fs).toFixed(1), dy: (-0.86 * fs).toFixed(1), "font-size": (0.8 * fs).toFixed(1), "font-style": "normal", "font-weight": 700, "letter-spacing": 0 });
+      const n = m[2] === "\u0308" ? 2 : 1, suiv = sp.nextSibling;
+      const p = E("tspan", { text: n === 2 ? ".." : ".", dx: n === 2 ? "-0.55em" : "-0.41em", dy: "-0.95em", "font-size": "0.8em", "font-style": "normal", "font-weight": 700, "letter-spacing": 0 });
       t.insertBefore(p, suiv);
-      if (suiv) { const d = Number(suiv.getAttribute("dy") || 0); suiv.setAttribute("dy", (d + 0.86 * fs).toFixed(1)); suiv.setAttribute("dx", (0.09 * fs).toFixed(1)); }
+      t.insertBefore(E("tspan", { text: "\u200b", dx: "0.09em", dy: "0.76em" }), suiv);   // tout en em : les points suivent le corps du texte, agrandi au téléphone compris
     }
   }
   const setFx = (t, s) => { if (t.__r === s) return; t.__r = s; t.__s = null; O.setFx(t, s); points(t); };
