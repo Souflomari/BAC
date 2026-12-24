@@ -451,3 +451,29 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **Suivi** : 2023 N, question 3, promise par la leçon 2, est là (`seul-produit`) ; 2023 R, 1 c), une binomiale que le sujet ne nomme pas ; 2025 N, 2 a), le tableau ; `reconnaitre` part d'une formule qui donne un nombre faux ; un geste de l'élève dans `loi` ; `variance` en deux temps ; S̄ pour l'échec ; règle des valeurs de G1 corrigée ; « équitable » et « toute loterie » retirés ; `galton` marquée « pour aller plus loin ».
 - **Suivi en partie** : $V = np(1-p)$ reste dans un « Après », vérifiée sur un cas, et travaillée dans G4 : la variance d'une binomiale n'est dans aucun sujet lu.
 - **Non suivi** : une simulation à la partie 3. Ce serait une scène nouvelle ; l'idée est notée au §8.
+
+## 10. Corrections avant l'écriture (24 décembre 2026)
+
+Le plan relu d'un œil critique, tous ses calculs refaits (justes), les cinq sujets cités relus sur leur scan (conformes). **Ce paragraphe l'emporte sur le §4.**
+
+| Étape | Défaut du plan | Ce qui est écrit |
+|---|---|---|
+| `savoir` | 9/25 : seule option sur 25, donc écartée sans calcul | 3/10 ✓ ; 6/10 (part des rouges dans l'urne : une boule, pas deux) ; 3/20 (en haut sans ordre, en bas avec) |
+| `jeu` | trois retours identiques, et le pari n'était jamais tranché | options de même forme ; la réponse se montre à `longue` |
+| `nombre` | « 6/10 » donnait p(X=1), question de `loi` | « 1/10 », la probabilité de cette case |
+| `gain` | la bonne partageait un trait avec chaque leurre | (1/6, 5/6, −5) ✓ ; (1/6, 5/6, +5) ; (1/2, 1/2, +5) |
+| `esperance` | la seule ligne sans signe moins, la seule divisée par 2 | trois lignes de même forme : chances 1/6 et 5/6 ✓ ; 1/2 et 1/2 ; 1/6 et 1/6 |
+| `deux-jeux` | « même espérance » avant que le mot serve à comparer | « même moyenne », même forme pour les trois |
+| `variance` | 1,7² − 3,7 : négatif, écarté d'un coup d'œil | (3,7 − 1,7)², qui vaut 4 |
+| `chemin` | 1/3 + 2/3 + 2/3 dépasse 1 ; « 1/3 » seul de sa forme | 1/3 × 2/3 × 2/3 ✓ ; 1/3 × 1/3 × 1/3 ; 1/3 + 1/3 + 1/3 |
+| `chemins` | 8 × 4/27 dépasse 1 | 6 × 4/27 (les ordres de trois objets différents) |
+| `formule` | la bonne partageait une moitié avec chaque leurre | les trois ont C₄² ; seuls les échecs changent : (2/3)² ✓ ; rien ; (1/3)². C8 reste à `chemins`, `seul-x2`, `seul-trois` |
+| `bac-geste` | « 0 à 4 », seule option écrite autrement | « 0, 1, 2, 3 et 4 » |
+| `bac-copie` | une somme parmi deux produits | C₂² × C₈² ✓ ; C₂² × C₁₀² ; C₂² × C₅² (les rouges oubliées) |
+| `bac-zero` | C₅⁴ = 5, trop petit pour être cru | C₈² = 28 (deux boules au lieu de quatre) |
+| `seul-param` | la bonne, croisement exact des deux leurres | (3, 1/6) ✓ ; (9, 1/6) ; (9, 1/4) |
+| `seul-trois` | même défaut | quatre options, en croix |
+| `seul-arret` | une somme, qui dépasse 1 | 2/6 × 4/5 ✓ ; 2/6 × 4/6 ; C₂¹ × 2/6 × 4/6 |
+| `cartes` | les cartes répétaient les options | la scène montre les trois questions à poser, sans réponse |
+
+La scène `loi` n'a pas de `sig` : aucune étape ne s'en sert.
