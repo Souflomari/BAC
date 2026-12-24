@@ -11,7 +11,7 @@
  */
 import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./denombrement-autrement";
-import { V, FILS, ent, simp, outilsDn } from "./denombrement-outils";
+import { V, FILS, comb, ent, simp, outilsDn } from "./denombrement-outils";
 import { scenesA, avecRouges } from "./denombrement-scenes-a";
 import { scenesB } from "./denombrement-scenes-b";
 
@@ -198,7 +198,7 @@ const STEPS = [
     [M("1-\\dfrac{6}{10}", "1 − 6/10"), false, "6/10, c’est exactement une rouge. Ce n’est pas le contraire d’« au moins une ».", "Quelle case n’a pas de R ?"]]) } },
 { cle: "inter", beat: 4, scene: "urne", tag: "Urne du bac 2018, session normale", sujet: "deux conditions à la fois", set: { ...U0, res: 3, u: "n18", ti: "Cinq rouges, quatre blanches", su: "Chaque boule porte un nombre : 1 ou 2" },
   text: [`On tire trois boules simultanément : ${V.t18} tirages.`, `${V.c18} donnent trois boules de même couleur. ${V.n18} donnent trois boules de même nombre.`, { t: "Combien donnent les deux à la fois ?", fort: true }],
-  pari: { reveal: [{ p: { s: [2, 3, 4, 6, 7, 8], so: 1 }, d: 900 }, { p: { l: ["3 rouges portant 2, ou 3 blanches portant 2", `même couleur : ${Ctxt(5, 3)} + ${Ctxt(4, 3)} = ${V.c18}`, `même nombre : ${Ctxt(3, 3)} + ${Ctxt(6, 3)} = ${V.n18}`], n: 3 }, d: 1200 }], apres: { tex: [[`p(A\\cap B)=\\dfrac{${V.cn18}}{${V.t18}}=\\dfrac{${simp(V.cn18, V.t18)[0]}}{${simp(V.cn18, V.t18)[1]}}`, `p(A et B) = ${V.cn18}/${V.t18} = ${fs(V.cn18, V.t18)}`]], html: `A : même couleur. B : même nombre. « A et B à la fois » se note ${M("A\\cap B", "A inter B")} : c’est l’<b>intersection</b>, les tirages communs.` }, ...VF([
+  pari: { reveal: [{ p: { s: [2, 3, 4, 6, 7, 8], so: 1 }, d: 900 }, { p: { l: ["3 rouges portant 2, ou 3 blanches portant 2", `même couleur : ${comb(5, 3)} + ${comb(4, 3)} = ${V.c18}`, `même nombre : ${comb(3, 3)} + ${comb(6, 3)} = ${V.n18}`], n: 3 }, d: 1200 }], apres: { tex: [[`p(A\\cap B)=\\dfrac{${V.cn18}}{${V.t18}}=\\dfrac{${simp(V.cn18, V.t18)[0]}}{${simp(V.cn18, V.t18)[1]}}`, `p(A et B) = ${V.cn18}/${V.t18} = ${fs(V.cn18, V.t18)}`]], html: `A : même couleur. B : même nombre. « A et B à la fois » se note ${M("A\\cap B", "A inter B")} : c’est l’<b>intersection</b>, les tirages communs.` }, ...VF([
     [ent(V.cn18), true, "Oui : les trois rouges portant 2, ou les trois blanches portant 2."],
     [ent(V.c18 + V.n18), false, `Tu as ajouté ${V.c18} et ${V.n18}. Il faut les tirages qui sont dans les deux listes.`, "Écris un tirage qui convient, avec ses couleurs et ses nombres."],
     ["1", false, "Tu as trouvé une seule couleur. L’autre donne aussi un tirage.", "Écris un tirage qui convient. L’autre couleur en donne-t-elle un ?"]]) } },
@@ -284,7 +284,6 @@ const STEPS = [
 { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],
   text: [`Dix couleurs, trois brins : ${V.pompons} pompons. Dix boules, trois tirées : ${V.pompons} poignées.`, { t: "C’est le même compte. Seul l’habillage change.", fort: true }], html: () => finHTML() },
 ];
-function Ctxt(n, p) { return `C_{${n}}^{${p}}`; }
 
 /* ---------- les mots ---------- */
 const mots = {
