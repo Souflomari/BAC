@@ -7,7 +7,7 @@
  *
  * Capacités : les identifiants se croisent entre filières (1.4.2.13 est F = qE en SM, la force de Lorentz en PC) : chaque
  * gabarit les porte préfixés. Le champ électrique (gabarits 1, 2 et 5) est hors examen PC : `filieres: ["SM"]`.
- * Les vitesses restent sous 3·10⁷ m·s⁻¹ : la deuxième loi de Newton y vaut.
+ * Les vitesses restent sous 3,1·10⁷ m·s⁻¹ : la deuxième loi de Newton y vaut.
  */
 import { frTex, sciTex } from "./nombre.js";
 
@@ -20,7 +20,7 @@ const P = {
 const donnee = (p) => `${p.un} (charge $${p.q < 0 ? "-e" : p.q === 1 ? "+e" : "+2e"}$, masse $m=${sciTex(p.m, p.c)}\\ \\mathrm{kg}$)`;
 const TOL = { rel: 0.02 }, LU = { rel: 0.12 };
 const ECRIRE = "Pour une puissance de dix, écris par exemple 3,2 × 10^-5.";
-const DONE = "On donne $e=1{,}6\\times 10^{-19}\\ \\mathrm{C}$. Le poids est négligé.";
+const CHARGE = "On donne $e=1{,}6\\times 10^{-19}\\ \\mathrm{C}$.", DONE = `${CHARGE} Le poids est négligé.`;
 const rad = (d) => (d * Math.PI) / 180;
 
 const u = (s) => `\\ \\mathrm{${s}}`;
@@ -74,9 +74,9 @@ function figIons(dA, dX, s, nA) {
   for (let i = 0; i <= 12; i++) { const X = x + s * i * k; g += ln(X, y, X, 20, GRIS, 0.6, ' stroke-opacity="0.5"') + txt(X, y + 24, String(i), "middle", GRIS, 17); }
   for (let j = 0; y - j * k > 18; j++) g += ln(x, y - j * k, x + s * 12 * k, y - j * k, GRIS, j ? 0.6 : 2, j ? ' stroke-opacity="0.5"' : "");
   const demi = (d, t) => `<path d="M${x} ${y}A${(d * k) / 2} ${(d * k) / 2} 0 0 ${s > 0 ? 1 : 0} ${x + s * d * k} ${y}" fill="none" stroke="${ENC}" stroke-width="3"${t ? ' stroke-dasharray="9 7"' : ""}/>`;
-  g += demi(dA, true) + demi(dX, false) + fl(x, y, x, y - 62) + vec(x - s * 24, y - 46, "V");
+  g += demi(dA, true) + demi(dX, false) + fl(x, y, x, y - 62) + vec(x - s * 24, y - 46, "V") + txt(x - s * 20, y + 2, "O");
   g += `<g>${ln(20, y + 46, 62, y + 46, ENC, 3, ' stroke-dasharray="9 7"')}${txt(70, y + 52, nA, "start")}${ln(210, y + 46, 252, y + 46, ENC, 3)}${txt(260, y + 52, "X²⁺", "start")}</g>`;
-  return svg(W, y + 66, `Deux trajectoires en demi-cercle partant de O, sur un axe gradué en centimètres : en tirets jusqu’à ${dA}, en trait plein jusqu’à ${dX}`, g);
+  return svg(W, y + 66, `Deux trajectoires en demi-cercle partant de O, sur un axe gradué en centimètres : vers la ${s > 0 ? "droite" : "gauche"} ; en tirets, ${nA}, jusqu’à ${dA} ; en trait plein, X²⁺, jusqu’à ${dX}`, g);
 }
 /** un quart de cercle sur quadrillage, entrée à gauche */
 function figTrace(n, s, b) {
@@ -85,7 +85,7 @@ function figTrace(n, s, b) {
   g += `<path d="M${x} ${y}A${n * k} ${n * k} 0 0 ${s > 0 ? 0 : 1} ${x + n * k} ${y - s * n * k}" fill="none" stroke="${ENC}" stroke-width="3.5"/>`;
   g += fl(6, y, x - 2, y) + `<circle cx="${x}" cy="${y}" r="5" fill="${ENC}"/><circle cx="${x + n * k}" cy="${y - s * n * k}" r="5" fill="${ENC}"/>`;
   g += vec(28, y + (s > 0 ? -14 : 40), "v") + rond(x + (N - 0.5) * k, s > 0 ? 20 + (N - 0.5) * k : 20 + 0.5 * k, b, 13, ENC) + vec(x + (N - 1.5) * k, (s > 0 ? 20 + (N - 0.5) * k : 20 + 0.5 * k) + 9, "B");
-  return svg(W, H, `Une trace en quart de cercle sur un quadrillage ; la particule entre à gauche et sort ${n} carreaux plus loin, vers le ${s > 0 ? "haut" : "bas"}`, g);
+  return svg(W, H, `Une trace en quart de cercle sur un quadrillage ; la particule entre à gauche ; ${n} carreaux plus loin, la trace va vers le ${s > 0 ? "haut" : "bas"}. Champ magnétique vers l’${b > 0 ? "avant" : "arrière"}`, g);
 }
 
 export const EXERCICES = [
@@ -98,11 +98,11 @@ export const EXERCICES = [
     capacites: ["pc-sm 1.4.2.13"],
     erreurs: ["E = U·d", "cm non convertis", "charge négative vers la plaque −", "charge positive vers la plaque +", "force le long de la vitesse", "charge 2e prise pour e", "d oublié dans la force", "poids jugé important"],
     gen(h) {
-      const p = P[h.pick(["electron", "proton", "alpha"])], U = 50 * h.int(1, 20), d = h.int(2, 20) / 2, haut = h.pick(["+", "−"]);
+      const p = P[h.pick(["electron", "proton", "alpha"])], U = 50 * h.int(1, 20), d = h.int(3, 19) / 2, haut = h.pick(["+", "−"]);
       const E = U / (d / 100), F = Math.abs(p.q) * QE * E, versA = (p.q > 0) === (haut === "−");
       const attire = p.q > 0 ? "−" : "+";
       return {
-        enonce: `<p>Deux plaques horizontales, (A) en haut et (B) en bas, sont distantes de $d=${nb(d, d >= 10 ? 3 : 2)}${u("cm")}$. La tension entre elles est $U=${U}${u("V")}$. La plaque (A) porte les charges « ${haut} ».</p><p>Entre à l’horizontale, au milieu, ${donnee(p)}. ${DONE} ${ECRIRE}</p>`,
+        enonce: `<p>Deux plaques horizontales, (A) en haut et (B) en bas, sont distantes de $d=${nb(d, d >= 10 ? 3 : 2)}${u("cm")}$. La tension entre elles est $U=${U}${u("V")}$. La plaque (A) porte les charges « ${haut} ».</p><p>Entre à l’horizontale, au milieu, ${donnee(p)}. ${CHARGE} ${ECRIRE}</p>`,
         questions: [
           nombre("Calculer la valeur $E$ du champ entre les plaques.", E, TOL, "V·m⁻¹", "Quelle opération, sur des volts et des mètres, donne des volts par mètre ?", [
             { v: (U * d) / 100, fb: "Tu as multiplié $U$ par $d$. Des volts par mètre viennent d’une division : $E=\\dfrac{U}{d}$.", erreur: "E = U·d" },
@@ -112,7 +112,7 @@ export const EXERCICES = [
             { t: versA ? "vers la plaque (B)" : "vers la plaque (A)", fb: `La charge est ${p.q > 0 ? "positive" : "négative"} : elle est attirée par la plaque chargée « ${attire} ».`, erreur: p.q > 0 ? "charge positive vers la plaque +" : "charge négative vers la plaque −" },
             { t: "vers la sortie", fb: "La force électrique suit le champ $\\vec E$, perpendiculaire aux plaques. Elle ne suit pas la vitesse.", erreur: "force le long de la vitesse" }], "le sens de F⃗ = q·E⃗"),
           nombre("Calculer l’intensité $F$ de la force électrique.", F, TOL, "N", "$F=|q|\\,E$ : quelle est la charge de cette particule ?", [
-            { v: QE * U, fb: "Tu as oublié la distance $d$ : la force dépend de $E$, pas de $U$ seule.", erreur: "d oublié dans la force" },
+            { v: Math.abs(p.q) * QE * U, fb: "Tu as oublié la distance $d$ : la force dépend de $E$, pas de $U$ seule.", erreur: "d oublié dans la force" },
             { v: (F * d * d) / 1e4, fb: "Tu es parti de $E=U\\times d$. Le champ est $E=\\dfrac{U}{d}$.", erreur: "E = U·d" },
             { v: F / 100, fb: "Tu as gardé $d$ en centimètres dans $E$.", erreur: "cm non convertis" },
             ...(p.q === 2 ? [{ v: QE * E, fb: "La charge de cet ion est $2e$, pas $e$.", erreur: "charge 2e prise pour e" }] : [])], "F = |q|·E"),
@@ -137,7 +137,7 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["SM"],
     capacites: ["pc-sm 1.4.2.14", "pc-sm 1.4.2.13"],
-    erreurs: ["signe de la coordonnée de a⃗", "axes permutés", "½ oublié", "carré perdu", "masse oubliée", "force constante, vitesse constante", "cercle dans E⃗", "V₀ non projetée", "½ perdu dans U₀"],
+    erreurs: ["signe de la coordonnée de a⃗", "axes permutés", "½ oublié", "½ oublié dans v²", "montée en ligne droite", "carré perdu", "masse oubliée", "force constante, vitesse constante", "cercle dans E⃗", "V₀ non projetée", "½ perdu dans U₀"],
     gen(h) {
       const forme = h.pick(["parallele", "parallele", "repos", "oblique"]);
       if (forme === "parallele") {
@@ -178,7 +178,7 @@ export const EXERCICES = [
               { t: "rectiligne uniforme", fb: "La force est constante, donc c’est l’accélération qui est constante, pas la vitesse.", erreur: "force constante, vitesse constante" },
               { t: "circulaire uniforme", fb: "Un cercle demande une force qui tourne avec la vitesse. Dans $\\vec E$ uniforme, la force garde sa direction.", erreur: "cercle dans E⃗" }], "départ sans vitesse"),
             nombre("Calculer la valeur de l’accélération.", a, TOL, "m·s⁻²", "Écris la deuxième loi : $e\\,E=m\\,a$.", [{ v: QE * t.E, fb: "C’est la force, en newtons. Il reste à diviser par la masse.", erreur: "masse oubliée" }], "a = |q|·E/m"),
-            nombre(`Calculer la vitesse après un parcours de $${t.D}${u("cm")}$.`, t.v, TOL, "m·s⁻¹", "Élimine $t$ entre $v=a\\,t$ et la distance parcourue.", [{ v: t.v / Math.SQRT2, fb: "Le ½ de $x=\\frac{1}{2}a\\,t^2$ a disparu : il donne $v^2=2\\,a\\,x$.", erreur: "½ oublié" }], "v² = 2·a·x"),
+            nombre(`Calculer la vitesse après un parcours de $${t.D}${u("cm")}$.`, t.v, TOL, "m·s⁻¹", "Élimine $t$ entre $v=a\\,t$ et la distance parcourue.", [{ v: t.v / Math.SQRT2, fb: "Le ½ de $x=\\frac{1}{2}a\\,t^2$ a disparu : il donne $v^2=2\\,a\\,x$.", erreur: "½ oublié dans v²" }], "v² = 2·a·x"),
           ],
           correction: [
             { tex: `a=\\dfrac{e\\,E}{m}=${nb(a)}${u("m\\cdot s^{-2}")}`, r: "la force est constante, donc l’accélération aussi" },
@@ -190,9 +190,9 @@ export const EXERCICES = [
       const p = P.proton, t = tire(() => {
         const L = h.int(8, 30), al = h.pick([20, 25, 30, 35, 40, 45]), d = h.int(4, 16), V0 = h.int(20, 70) * 1e4, k = (V0 * V0 * Math.sin(rad(2 * al))) / (L / 100);
         return { L, al, d, V0, U0: (p.m * d * k) / 100 / QE, ym: (L * Math.tan(rad(al))) / 4 };
-      }, (s) => s.ym < 0.42 * s.d);
+      }, (s) => s.ym < 0.42 * s.d && s.L >= 1.5 * s.d);
       return {
-        enonce: `<p>Deux plaques horizontales de longueur $L=${t.L}${u("cm")}$ sont distantes de $d=${t.d}${u("cm")}$. En O, au milieu, entre ${donnee(p)}. Sa vitesse, $V_0=${nb(t.V0, 2)}${u("m\\cdot s^{-1}")}$, fait un angle $\\alpha=${t.al}^\\circ$ avec l’axe $Ox$, vers le haut.</p><p>La tension $U_0$ est réglée pour que le proton sorte en S, au bout des plaques, à la même hauteur que O. ${DONE}</p>`,
+        enonce: `<p>Deux plaques horizontales de longueur $L=${t.L}${u("cm")}$ sont distantes de $d=${t.d}${u("cm")}$. En O, au milieu, entre ${donnee(p)}. Sa vitesse, $V_0=${nb(t.V0, 2)}${u("m\\cdot s^{-1}")}$, fait un angle $\\alpha=${t.al}^\\circ$ avec l’axe $Ox$, vers le haut. $Ox$ est parallèle aux plaques, $Oy$ est vertical et monte.</p><p>La tension $U_0$ est réglée pour que le proton sorte en S, au bout des plaques, à la même hauteur que O. ${DONE}</p>`,
         questions: [
           qcm(h, "L’équation horaire $x(t)$ est…", "$x=V_0\\cos\\alpha\\;t$", [
             { t: "$x=V_0\\sin\\alpha\\;t$", fb: "Le sinus donne la coordonnée verticale de $\\vec V_0$.", erreur: "V₀ non projetée" },
@@ -201,7 +201,7 @@ export const EXERCICES = [
             { v: t.U0 / 2, fb: "Tu as perdu le ½ de $y(t)$ en résolvant $y=0$.", erreur: "½ perdu dans U₀" },
             { v: t.U0 / Math.cos(rad(t.al)), fb: "Tu as écrit $L=V_0\\,t$ : sur $Ox$, la vitesse est $V_0\\cos\\alpha$.", erreur: "V₀ non projetée" }], "la tension pour sortir en S"),
           nombre("À quelle hauteur maximale au-dessus de O le proton monte-t-il ?", t.ym, TOL, "cm", "Au plus haut, $V_y=0$ : c’est à la moitié du trajet.", [
-            { v: 2 * t.ym, fb: "Tu as oublié le ½ dans $y(t)$.", erreur: "½ oublié" }], "la hauteur maximale"),
+            { v: 2 * t.ym, fb: "C’est la hauteur en ligne droite, sans force. La force ramène le proton vers le bas.", erreur: "montée en ligne droite" }], "la hauteur maximale"),
         ],
         correction: [
           { tex: `x=V_0\\cos\\alpha\\;t`, r: "aucune force sur $Ox$" },
@@ -222,7 +222,7 @@ export const EXERCICES = [
     erreurs: ["signe de q oublié", "main retournée", "F⃗ le long de B⃗", "F⃗ le long de v⃗", "v oublié dans F", "charge 2e prise pour e", "charge nulle déviée", "B⃗ agit sur une charge au repos"],
     gen(h) {
       const p = P[h.pick(["electron", "proton", "alpha", "electron"])], v = h.pick(DIRS), b = h.pick([1, -1]), w = vB(v, b), F = p.q > 0 ? w : opp(w);
-      const V = p.q < 0 ? h.int(5, 28) * 1e6 : h.int(2, 90) * 1e5, B = h.int(2, 60) / 100, I = Math.abs(p.q) * QE * V * B, mot = p.q < 0 ? "électron" : "ion";
+      const V = p.q < 0 ? h.int(5, 28) * 1e6 : h.int(2, 90) * 1e5, B = h.int(2, 60) / 100, I = Math.abs(p.q) * QE * V * B, mot = p.q < 0 ? "sur l’électron" : p.q === 1 ? "sur le proton" : "sur l’ion";
       const forme = h.pick(["sens", "sens", "sens", "signe", "signe", "champ", "champ", "repos"]);
       const err = p.q > 0 ? "main retournée" : "signe de q oublié";
       const qI = nombre("Calculer l’intensité $F$ de la force.", I, TOL, "N", "$\\vec v$ est perpendiculaire à $\\vec B$ : $F=|q|\\,v\\,B$.", [
@@ -255,12 +255,12 @@ export const EXERCICES = [
         correction: [{ t: `$\\vec v$ va ${v.n}, $\\vec B$ vers ${b > 0 ? "l’avant" : "l’arrière"} : $\\vec v\\wedge\\vec B$ va ${w.n}.` }, { t: `$\\vec F$ va ${F.n} : ${p.q > 0 ? "même sens, donc $q>0$" : "sens opposé, donc $q<0$"}.` }],
       };
       if (forme === "champ") return {
-        enonce: `<p>Dans un champ magnétique uniforme, perpendiculaire à la figure, passe ${donnee(p)}, avec ${val}. La figure montre $\\vec v$ et la force $\\vec F$. ${DONE} ${ECRIRE}</p>`,
+        enonce: `<p>Dans un champ magnétique uniforme, perpendiculaire à $\\vec v$, passe ${donnee(p)}, avec ${val}. La figure montre $\\vec v$ et la force $\\vec F$. ${DONE} ${ECRIRE}</p>`,
         figure: figLorentz(v, 0, p.q, F),
         questions: [
-          qcm(h, "Le champ $\\vec B$ est dirigé…", b > 0 ? "vers l’avant de la figure" : "vers l’arrière de la figure", [
-            { t: b > 0 ? "vers l’arrière de la figure" : "vers l’avant de la figure", fb: p.q > 0 ? "Refais le geste : doigts le long de $\\vec v$, pouce le long de $\\vec F$. La paume regarde vers où va $\\vec B$." : "La charge est négative : $\\vec v\\wedge\\vec B$ est opposé à $\\vec F$. C’est ce sens-là que donne le pouce.", erreur: err },
-            { t: "le long de la force", fb: "$\\vec F$ est toujours perpendiculaire à $\\vec B$.", erreur: "F⃗ le long de B⃗" }], "le sens de B⃗"),
+          qcm(h, "Le champ $\\vec B$ est dirigé…", b > 0 ? "vers l’avant" : "vers l’arrière", [
+            { t: b > 0 ? "vers l’arrière" : "vers l’avant", fb: p.q > 0 ? "Refais le geste : doigts le long de $\\vec v$, pouce le long de $\\vec F$. La paume regarde vers où va $\\vec B$." : "La charge est négative : $\\vec v\\wedge\\vec B$ est opposé à $\\vec F$. C’est ce sens-là que donne le pouce.", erreur: err },
+            { t: F.n, fb: "C’est la direction de la force. $\\vec F$ est toujours perpendiculaire à $\\vec B$.", erreur: "F⃗ le long de B⃗" }], "le sens de B⃗"),
           qI,
         ],
         correction: [{ t: `$q${p.q > 0 ? ">" : "<"}0$ : $\\vec v\\wedge\\vec B$ va ${w.n}. Avec $\\vec v$ ${v.n}, $\\vec B$ est dirigé vers ${b > 0 ? "l’avant ($\\odot$)" : "l’arrière ($\\otimes$)"}.` }, cor],
@@ -269,7 +269,7 @@ export const EXERCICES = [
         enonce: `<p>Dans un champ magnétique uniforme passe ${donnee(p)}, avec ${val}. ${sym} ${DONE} ${ECRIRE}</p>`,
         figure: figLorentz(v, b, p.q, null),
         questions: [
-          qcm(h, `La force magnétique sur l’${mot} est dirigée…`, F.n, [
+          qcm(h, `La force magnétique ${mot} est dirigée…`, F.n, [
             { t: opp(F).n, fb: p.q > 0 ? "Refais le geste de la main droite : la paume se tourne vers où va $\\vec B$." : "C’est le sens de $\\vec v\\wedge\\vec B$. La charge est négative : la force est opposée.", erreur: err },
             { t: v.n, fb: "La force magnétique est perpendiculaire à $\\vec v$ : elle ne pousse pas vers l’avant.", erreur: "F⃗ le long de v⃗" }], "le sens de F⃗"),
           qI,
@@ -296,22 +296,22 @@ export const EXERCICES = [
       return {
         enonce: `<p>Dans un champ magnétique uniforme, $B=${Bt}$, entre ${donnee(p)}. Sa vitesse, $v_0=${nb(t.v, 2)}${u("m\\cdot s^{-1}")}$, est perpendiculaire à $\\vec B$. ${DONE}</p>`,
         questions: [
-          qcm(h, "Dans le champ, le mouvement est…", "circulaire uniforme", [
-            { t: "circulaire accéléré", fb: "$\\vec F$ est perpendiculaire à $\\vec v$ : sur la tangente, $m\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=0$. La vitesse garde sa valeur.", erreur: "la force de Lorentz accélère" },
-            { t: "parabolique accéléré", fb: "Une parabole demande une force constante. Ici, la force tourne avec la vitesse.", erreur: "trajectoire parabolique dans B⃗" }], "la nature du mouvement"),
+          qcm(h, "Dans le champ, le mouvement est…", "circulaire, à vitesse constante", [
+            { t: "circulaire, de plus en plus rapide", fb: "$\\vec F$ est perpendiculaire à $\\vec v$ : sur la tangente, $m\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=0$. La vitesse garde sa valeur.", erreur: "la force de Lorentz accélère" },
+            { t: "parabolique, de plus en plus rapide", fb: "Une parabole demande une force constante. Ici, la force tourne avec la vitesse.", erreur: "trajectoire parabolique dans B⃗" }], "la nature du mouvement"),
           nombre("Calculer le rayon de courbure de la trajectoire.", 100 * t.R, TOL, "cm", "Projette la deuxième loi sur la normale : $m\\dfrac{v_0^2}{\\rho}=|q|\\,v_0\\,B$.", [
-            { v: 200 * t.R, fb: p.q === 2 ? "Tu as pris la charge $e$. Celle de cet ion est $2e$." : "C’est le diamètre. Le rayon est deux fois plus petit.", erreur: p.q === 2 ? "charge 2e prise pour e" : "diamètre pris pour rayon" },
+            { v: 200 * t.R, fb: p.q === 2 ? "C’est deux fois trop grand. As-tu pris $e$ au lieu de $2e$, ou donné le diamètre ?" : "C’est le diamètre. Le rayon est deux fois plus petit.", erreur: p.q === 2 ? "charge 2e prise pour e" : "diamètre pris pour rayon" },
             { v: t.R, fb: "Ta valeur est en mètres : la question la demande en centimètres.", erreur: "mètres au lieu de centimètres" },
             { v: 100 * t.R * t.v, fb: "Il reste une vitesse en trop : $v_0$ se simplifie une fois.", erreur: "v₀ non simplifiée" }], "R = m·v₀/(|q|·B)"),
-          qcm(h, surB ? `On multiplie $B$ par ${k}. Le rayon est…` : `On multiplie $v_0$ par ${k}. Le rayon est…`, surB ? `divisé par ${k}` : `multiplié par ${k}`, [
-            { t: surB ? `multiplié par ${k}` : `divisé par ${k}`, fb: surB ? "Une force plus grande courbe davantage : le cercle se resserre." : "$v_0$ est au numérateur de $R$. Plus la particule est rapide, moins elle tourne serré.", erreur: surB ? "champ plus grand, cercle plus grand" : "vitesse plus grande, cercle plus petit" },
+          qcm(h, surB ? `On multiplie $B$ par ${k}. Le rayon est…` : `On divise $v_0$ par ${k}. Le rayon est…`, `divisé par ${k}`, [
+            { t: `multiplié par ${k}`, fb: surB ? "Une force plus grande courbe davantage : le cercle se resserre." : "$v_0$ est au numérateur de $R$. Une particule plus lente tourne plus serré.", erreur: surB ? "champ plus grand, cercle plus grand" : "vitesse plus grande, cercle plus petit" },
             { t: "le même", fb: surB ? "$B$ est au dénominateur de $R$ : il compte." : "$v_0$ est au numérateur de $R$ : elle compte.", erreur: surB ? "le rayon ne dépend pas de B" : "le rayon ne dépend pas de v₀" }], "l’effet de B et de v₀ sur le rayon"),
         ],
         correction: [
-          { t: "La force de Lorentz agit seule. Elle est perpendiculaire à $\\vec v$ : sur la tangente, $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=0$, donc $v=v_0$." },
+          { t: "La force de Lorentz agit seule. Elle est perpendiculaire à $\\vec v$ : sur la tangente, $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=0$, donc $v=v_0$. Le mouvement est uniforme." },
           { tex: `m\\,\\dfrac{v_0^2}{\\rho}=|q|\\,v_0\\,B\\ \\Rightarrow\\ \\rho=\\dfrac{m\\,v_0}{|q|\\,B}`, r: "sur la normale ; $\\rho$ est constant, la trajectoire est un cercle" },
           { tex: `R=${nb(100 * t.R)}${u("cm")}`, r: `$|q|=${Math.abs(p.q) === 2 ? "2e" : "e"}$, $B$ en teslas` },
-          { t: surB ? `$B$ est au dénominateur de $R$ : le rayon est divisé par ${k}.` : `$v_0$ est au numérateur de $R$ : le rayon est multiplié par ${k}.` },
+          { t: surB ? `$B$ est au dénominateur de $R$ : le rayon est divisé par ${k}.` : `$v_0$ est au numérateur de $R$ : le rayon est divisé par ${k}.` },
         ],
       };
     },
@@ -326,17 +326,16 @@ export const EXERCICES = [
     capacites: ["pc-sm 1.4.2.14", "pc-sm 1.4.2.13"],
     erreurs: ["½ oublié", "comparer à d au lieu de d/2", "comparer à la longueur des plaques", "la parabole continue", "la vitesse reprend sa direction", "ℓ pris pour L", "déviation arrêtée à la sortie", "V₀ non élevée au carré", "sens de variation inversé", "comparer à d dans V₀ minimale", "carré pris pour U"],
     gen(h) {
-      const m = P.electron.m, t = tire(() => {
-        const U = 10 * h.int(5, 60), d = h.int(2, 6), l = h.int(4, 12), L = h.int(20, 50), V0 = h.int(12, 30) * 1e6, a = (QE * U) / (m * (d / 100)), y = (a * (l / 100) ** 2) / (2 * V0 * V0);
+      const m = P.electron.m, fin = h.pick(["U", "V", "min"]), k = fin === "V" ? 2 : h.pick([2, 3]), t = tire(() => {
+        const U = 10 * h.int(5, 60), d = h.int(2, 6), l = h.int(4, 12), L = h.int(20, 50), V0 = (fin === "V" ? h.int(10, 15) : h.int(12, 30)) * 1e6, a = (QE * U) / (m * (d / 100)), y = (a * (l / 100) ** 2) / (2 * V0 * V0);
         return { U, d, l, L, V0, y, D: (a * (l / 100) * (L / 100)) / (V0 * V0), vm: (l / d) * Math.sqrt((QE * U) / m) };
-      }, (s) => 100 * s.y < 0.42 * s.d && s.y > 0.001 && s.D < 0.2 && s.l !== s.d && s.l < 0.5 * s.L && s.vm > 1e6);
-      const k = h.pick([2, 3]), fin = h.pick(["U", "V", "min"]);
+      }, (s) => 100 * s.y < 0.42 * s.d && s.y > 0.001 && s.D < 0.2 && s.l > s.d && s.l < 0.5 * s.L && s.vm > 1e6);
       const q5 = fin === "min"
-        ? nombre("Calculer la plus petite vitesse $V_0$ pour laquelle l’électron sort encore des plaques.", t.vm, TOL, "m·s⁻¹", "À la limite, l’électron frôle le bord de la plaque : combien vaut alors $y(\\ell)$ ?", [
+        ? nombre("Calculer la plus petite vitesse $V_0$ pour laquelle l’électron sort encore des plaques. " + ECRIRE, t.vm, TOL, "m·s⁻¹", "À la limite, l’électron frôle le bord de la plaque : combien vaut alors $y(\\ell)$ ?", [
           { v: t.vm / Math.SQRT2, fb: "Tu as pris $y(\\ell)=d$. L’électron part du milieu.", erreur: "comparer à d dans V₀ minimale" }], "la vitesse minimale pour sortir")
-        : qcm(h, fin === "U" ? `On multiplie $U$ par ${k}, et l’électron sort encore. La distance $D$ est…` : `On multiplie $V_0$ par ${k}. La distance $D$ est…`, fin === "U" ? `multipliée par ${k}` : `divisée par ${k * k}`, [
-          { t: fin === "U" ? `multipliée par ${k * k}` : `divisée par ${k}`, fb: fin === "U" ? "$U$ n’est pas au carré dans $D$. C’est $V_0$ qui l’est." : "$V_0$ est au carré, au dénominateur de $D$.", erreur: fin === "U" ? "carré pris pour U" : "V₀ non élevée au carré" },
-          { t: fin === "U" ? `divisée par ${k}` : `multipliée par ${k * k}`, fb: fin === "U" ? "$U$ est au numérateur : la force grandit avec elle." : "Un électron plus rapide reste moins longtemps dans le champ : il est moins dévié.", erreur: "sens de variation inversé" }], "les variations de D");
+        : qcm(h, fin === "U" ? `On divise $U$ par ${k}. La distance $D$ est…` : `On multiplie $V_0$ par ${k}. La distance $D$ est…`, fin === "U" ? `divisée par ${k}` : `divisée par ${k * k}`, [
+          { t: fin === "U" ? `divisée par ${k * k}` : `divisée par ${k}`, fb: fin === "U" ? "$U$ n’est pas au carré dans $D$. C’est $V_0$ qui l’est." : "$V_0$ est au carré, au dénominateur de $D$.", erreur: fin === "U" ? "carré pris pour U" : "V₀ non élevée au carré" },
+          { t: fin === "U" ? `multipliée par ${k}` : `multipliée par ${k * k}`, fb: fin === "U" ? "$U$ est au numérateur : la force diminue avec elle." : "Un électron plus rapide reste moins longtemps dans le champ : il est moins dévié.", erreur: "sens de variation inversé" }], "les variations de D");
       return {
         enonce: `<p>Un électron entre en O avec la vitesse $V_0=${nb(t.V0, 2)}${u("m\\cdot s^{-1}")}$, parallèle à deux plaques et à égale distance des deux. Longueur des plaques : $\\ell=${t.l}${u("cm")}$. Écart : $d=${t.d}${u("cm")}$. Tension : $U=${t.U}${u("V")}$.</p><p>Un écran est placé à $L=${t.L}${u("cm")}$ du <b>milieu</b> des plaques. $m=9{,}11\\times 10^{-31}${u("kg")}$. ${DONE}</p>`,
         questions: [
@@ -357,7 +356,7 @@ export const EXERCICES = [
           { t: "Après les plaques, plus de force : le mouvement est rectiligne uniforme, dans la direction de la vitesse de sortie." },
           { tex: `\\tan\\theta=\\dfrac{e\\,U\\,\\ell}{m\\,d\\,V_0^2}`, r: "la pente à la sortie" },
           { tex: `D=L\\tan\\theta=${nb(100 * t.D)}${u("cm")}`, r: "$L$ part du milieu des plaques" },
-          fin === "min" ? { tex: `V_{0,min}=\\dfrac{\\ell}{d}\\sqrt{\\dfrac{e\\,U}{m}}=${nb(t.vm)}${u("m\\cdot s^{-1}")}`, r: "à la limite, $y(\\ell)=\\dfrac{d}{2}$" } : { tex: `D=\\dfrac{e\\,U\\,\\ell\\,L}{m\\,d\\,V_0^2}`, r: "$D$ est proportionnelle à $U$ et à $\\dfrac{1}{V_0^2}$" },
+          fin === "min" ? { tex: `V_{0,min}=\\dfrac{\\ell}{d}\\sqrt{\\dfrac{e\\,U}{m}}=${nb(t.vm)}${u("m\\cdot s^{-1}")}`, r: "à la limite, $y(\\ell)=\\dfrac{d}{2}$" } : { tex: `D=\\dfrac{e\\,U\\,\\ell\\,L}{m\\,d\\,V_0^2}`, r: `$D$ est proportionnelle à $U$ et à $\\dfrac{1}{V_0^2}$ : elle est divisée par ${fin === "U" ? k : k * k}` },
         ],
       };
     },
@@ -369,10 +368,10 @@ export const EXERCICES = [
     titre: "Des ions dans un champ magnétique",
     niveau: 3,
     capacites: ["pc-sm 1.4.2.15", "pc-sm 1.4.2.16", "pc-pc 1.4.2.13", "pc-pc 1.4.2.14"],
-    erreurs: ["diamètre pris pour rayon", "rapport inversé", "charge 2e oubliée", "masse mal déduite du rapport", "main retournée", "F⃗ le long de B⃗", "le cercle continue hors du champ", "la vitesse reprend sa direction", "cos au lieu de sin", "ℓ pris pour L", "R en mètres"],
+    erreurs: ["diamètre pris pour rayon", "rapport inversé", "charge 2e oubliée", "masse mal déduite du rapport", "main retournée", "F⃗ le long de B⃗", "la force de Lorentz accélère", "la force de Lorentz freine", "cos au lieu de sin", "ℓ pris pour L", "R en mètres"],
     gen(h) {
       if (h.int(0, 2) > 0) {
-        const T = [["Li", 6.015, "Mg", 23.985, 2], ["Li", 6.015, "Ti", 47.948, 4], ["Li", 7.016, "Ca", 41.959, 3], ["Li", 7.016, "Fe", 55.935, 4], ["Be", 9.012, "Fe", 53.94, 3], ["C", 12.0, "Ti", 47.948, 2], ["O", 15.995, "Ti", 47.948, 1.5], ["Ne", 19.992, "Ni", 59.931, 1.5]];
+        const T = [["Li", 6.015, "Mg", 23.985, 2], ["Li", 6.015, "Ti", 47.948, 4], ["Li", 7.016, "Ca", 41.959, 3], ["Li", 7.016, "Fe", 55.935, 4], ["Be", 9.012, "Fe", 53.94, 3], ["C", 12.0, "Ti", 47.948, 2], ["Ne", 19.992, "Ni", 59.931, 1.5]];
         const DEUX = [["Be", 9.012], ["Mg", 23.985], ["Ca", 39.963], ["Ti", 47.948], ["Zn", 63.929], ["Sr", 87.906], ["Cd", 113.903], ["Ba", 137.905]];
         const [A, mA, X, mX, r] = h.pick(T), dA = h.pick(r === 1.5 ? [4, 6, 8] : r === 4 ? [2, 3] : r === 3 ? [2, 3, 4] : [2, 3, 4, 5, 6]), dX = dA * r, s = h.pick([1, -1]);
         const loin = DEUX.filter(([n, m]) => n !== X && Math.abs(m / mX - 1) > 0.25), oubli = r * mA;
@@ -380,7 +379,7 @@ export const EXERCICES = [
         const ion = ([n, m]) => `$\\mathrm{${n}^{2+}}$, de masse $${frTex(m, 3)}${u("u")}$`;
         const fbM = (m) => `Avec cette masse et la charge $2e$, le rapport $\\dfrac{R_X}{R_{${A}}}$ vaudrait ${frTex(m / (2 * mA), 1).replace("{,}", ",")}. Compare à la figure.`;
         return {
-          enonce: `<p>Deux ions, $\\mathrm{${A}^{+}}$ et $\\mathrm{X^{2+}}$, entrent en O avec la même vitesse $\\vec V$, dans un champ magnétique uniforme $\\vec B$ perpendiculaire à la figure. L’axe est gradué en centimètres. La masse de $\\mathrm{${A}^{+}}$ est $m=${frTex(mA, 3)}${u("u")}$. Le poids est négligé.</p>`,
+          enonce: `<p>Deux ions, $\\mathrm{${A}^{+}}$ et $\\mathrm{X^{2+}}$, entrent en O avec la même vitesse $\\vec V$, dans un champ magnétique uniforme $\\vec B$ perpendiculaire à $\\vec V$. L’axe est gradué en centimètres. La masse de $\\mathrm{${A}^{+}}$ est $m=${frTex(mA, 3)}${u("u")}$. Le poids est négligé.</p>`,
           figure: figIons(dA, dX, s, `${A}⁺`),
           questions: [
             qcm(h, "Le champ $\\vec B$ est dirigé…", s > 0 ? "vers l’avant ($\\odot$)" : "vers l’arrière ($\\otimes$)", [
@@ -409,15 +408,15 @@ export const EXERCICES = [
         enonce: `<p>Un champ magnétique uniforme, $B=${Bt}$, règne dans un couloir de largeur $\\ell=${t.l}${u("cm")}$. Il est nul ailleurs. Entre perpendiculairement au bord et au champ ${donnee(p)}, avec $V=${nb(t.V, 2)}${u("m\\cdot s^{-1}")}$. ${DONE}</p>`,
         questions: [
           nombre("Calculer le rayon $R$ de la trajectoire dans le couloir.", 100 * t.R, TOL, "cm", "$R=\\dfrac{m\\,V}{|q|\\,B}$, avec $B$ en teslas.", [{ v: t.R, fb: "Ta valeur est en mètres : la question la demande en centimètres.", erreur: "R en mètres" }], "R = m·V/(|q|·B)"),
-          qcm(h, "Après le couloir, la particule…", "va tout droit, déviée", [
-            { t: "continue sur le cercle", fb: "Hors du champ, il n’y a plus de force : rien ne la fait tourner.", erreur: "le cercle continue hors du champ" },
-            { t: "reprend sa direction d’entrée", fb: "Sans force, elle garde la direction qu’elle a au bord. Rien ne la ramène à celle du départ.", erreur: "la vitesse reprend sa direction" }], "le mouvement hors du champ"),
+          qcm(h, "À la sortie du couloir, la vitesse de la particule est…", "égale à $V$", [
+            { t: "supérieure à $V$", fb: "La force magnétique est perpendiculaire à $\\vec V$ : elle fait tourner la vitesse sans en changer la valeur.", erreur: "la force de Lorentz accélère" },
+            { t: "inférieure à $V$", fb: "Rien ne freine la particule. La force magnétique est perpendiculaire à $\\vec V$.", erreur: "la force de Lorentz freine" }], "la valeur de la vitesse"),
           nombre("Calculer l’angle $\\theta$, en degrés, entre $\\vec V$ à l’entrée et $\\vec V$ à la sortie.", th, { rel: 0.03 }, "°", "Dessine les deux rayons, à l’entrée et à la sortie : l’angle au centre est aussi $\\theta$.", [{ v: 90 - th, fb: "Tu as pris le cosinus : $\\ell$ est le côté opposé à $\\theta$.", erreur: "cos au lieu de sin" }], "sin θ = ℓ/R"),
           nombre(`Un écran est à $L=${t.L}${u("cm")}$ du milieu du couloir. L’angle est petit : on admet que la droite de sortie passe par ce milieu. Calculer la distance $D$, sur l’écran, entre les points touchés sans champ et avec le champ.`, D, { rel: 0.035 }, "cm", "Dans le grand triangle, $D$ est le côté opposé à $\\theta$.", [{ v: (D * t.l) / t.L, fb: "Tu as pris la largeur du couloir à la place de $L$.", erreur: "ℓ pris pour L" }], "la déflexion magnétique"),
         ],
         correction: [
           { tex: `R=\\dfrac{m\\,V}{e\\,B}=${nb(100 * t.R)}${u("cm")}`, r: "deuxième loi, projetée sur la normale" },
-          { t: "Hors du champ, plus de force : le mouvement est rectiligne uniforme." },
+          { t: "La force est perpendiculaire à la vitesse : dans le couloir, sa valeur ne change pas. Hors du champ, plus de force : la particule va tout droit." },
           { tex: `\\sin\\theta=\\dfrac{\\ell}{R}\\ \\Rightarrow\\ \\theta=${nb(th)}^\\circ`, r: "les rayons tournent du même angle que la vitesse" },
           { tex: `D=L\\tan\\theta=${nb(D)}${u("cm")}`, r: "l’angle est petit : $D\\approx\\dfrac{L\\,\\ell}{R}$ convient aussi" },
         ],
@@ -436,19 +435,19 @@ export const EXERCICES = [
       const n = h.int(3, 8), c = h.pick([2, 3, 4, 5]), s = h.pick([1, -1]), b = h.pick([1, -1]), R = (n * c) / 100;
       const neg = (b > 0) === (s > 0); // $\\odot$ et v⃗ vers la droite : v⃗ ∧ B⃗ vers le bas
       const mq = neg ? P.electron.m / QE : h.pick([1.67e-27, 3.32e-27, 1.17e-26]) / QE;
-      const v = neg ? h.int(8, 28) * 1e6 : h.int(4, 40) * 1e5, B = Number(((mq * v) / R).toPrecision(3)), rep = (R * B) / v;
+      const { v, B } = tire(() => { const w = neg ? h.int(8, 28) * 1e6 : h.int(4, 40) * 1e5; return { v: w, B: Number(((mq * w) / R).toPrecision(3)) }; }, (z) => z.B < 2), rep = (R * B) / v;
       const Bt = B < 0.05 ? `${nb(1000 * B)}${u("mT")}` : `${nb(B)}${u("T")}`;
       return {
-        enonce: `<p>Une particule entre dans une région où règne un champ magnétique uniforme, perpendiculaire à la figure. La figure montre sa trace, jusqu’à la sortie. Un carreau représente $${c}${u("cm")}$.</p><p>On donne $v=${nb(v, 2)}${u("m\\cdot s^{-1}")}$ et $B=${Bt}$. $\\otimes$ : vers l’arrière ; $\\odot$ : vers l’avant. Le poids est négligé. ${ECRIRE}</p>`,
+        enonce: `<p>Une particule entre dans une région où règne un champ magnétique uniforme, perpendiculaire à la figure. La figure montre sa trace dans le champ. Un carreau représente $${c}${u("cm")}$.</p><p>On donne $v=${nb(v, 2)}${u("m\\cdot s^{-1}")}$ et $B=${Bt}$. $\\otimes$ : vers l’arrière ; $\\odot$ : vers l’avant. Le poids est négligé. ${ECRIRE}</p>`,
         figure: figTrace(n, s, b),
         questions: [
-          qcm(h, "À la sortie, la vitesse de la particule est…", `égale à $v$`, [
+          qcm(h, "Au bout de la trace, la vitesse de la particule est…", `égale à $v$`, [
             { t: "supérieure à $v$", fb: "La force magnétique est perpendiculaire à $\\vec v$ : elle fait tourner la vitesse sans en changer la valeur.", erreur: "la force de Lorentz accélère" },
             { t: "inférieure à $v$", fb: "Rien ne freine la particule. La force magnétique est perpendiculaire à $\\vec v$.", erreur: "la force de Lorentz freine" }], "la valeur de la vitesse"),
           qcm(h, "La charge de la particule est…", neg ? "négative" : "positive", [
             { t: neg ? "positive" : "négative", fb: "Compare la force, du côté où la trace se courbe, au sens de $\\vec v\\wedge\\vec B$ à l’entrée.", erreur: "signe de q oublié" },
             { t: "nulle", fb: "Sans charge, pas de force magnétique : la trace serait droite.", erreur: "charge nulle déviée" }], "le signe de la charge"),
-          nombre("Déterminer le rayon $R$ de la trace.", 100 * R, LU, "cm", "À l’entrée, le rayon est vertical. À la sortie, la vitesse a tourné d’un quart de tour. Où est le centre ?", [
+          nombre("Déterminer le rayon $R$ de la trace.", 100 * R, LU, "cm", "À l’entrée, le rayon est vertical. Au bout de la trace, la vitesse a tourné d’un quart de tour. Où est le centre ?", [
             { v: 200 * R, fb: "C’est le diamètre. Le centre est à la verticale du point d’entrée.", erreur: "diamètre pris pour rayon" },
             { v: n, fb: `Tu as compté les carreaux. Un carreau représente ${c} cm.`, erreur: "carreau pris pour 1 cm" }], "lire un rayon"),
           nombre("En déduire le rapport $\\dfrac{m}{|q|}$.", rep, LU, "kg·C⁻¹", "Isole $\\dfrac{m}{|q|}$ dans $R=\\dfrac{m\\,v}{|q|\\,B}$.", [
@@ -458,7 +457,7 @@ export const EXERCICES = [
         correction: [
           { t: "La force de Lorentz est perpendiculaire à $\\vec v$ : le mouvement est uniforme." },
           { t: `La trace se courbe vers le ${s > 0 ? "haut" : "bas"} : la force aussi. À l’entrée, $\\vec v\\wedge\\vec B$ va vers le ${b > 0 ? "bas" : "haut"}. ${neg ? "Sens opposés : $q<0$." : "Même sens : $q>0$."}` },
-          { tex: `R=${n}\\times ${c}=${n * c}${u("cm")}`, r: "un quart de cercle : le centre est à la verticale de l’entrée, à la hauteur de la sortie" },
+          { tex: `R=${n}\\times ${c}=${n * c}${u("cm")}`, r: "un quart de cercle : le centre est à la verticale de l’entrée, à la hauteur du bout de la trace" },
           { tex: `\\dfrac{m}{|q|}=\\dfrac{R\\,B}{v}=${nb(rep)}${u("kg\\cdot C^{-1}")}`, r: "$R$ en mètres, $B$ en teslas" },
         ],
       };

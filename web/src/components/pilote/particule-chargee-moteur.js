@@ -212,7 +212,7 @@ return monterLecon(root, (ctx) => {
           ["*y* = |*q*|·*E*·*x*²/(2·*m*·*v*_{0})", false, "Tu as mis *x* au carré, pas *v*_{0}. Le carré porte sur tout le quotient.", "(*x*/*v*_{0})² = ?"],
           ["*y* = |*q*|·*E*·*x*²/(*m*·*v*_{0}²)", false, "Tu as perdu le ½ de la primitive de *t*.", "Que devient le ½ de la première ligne ?"],
         ]),
-        apres: { html: "<p>C’est une parabole. Si *v⃗*_{0} est nulle, ou le long de *E⃗*, les mêmes équations donnent une droite.</p>" },
+        apres: { html: "<p>C’est une parabole. Si *v⃗*_{0} est nulle, ou le long de *E⃗*, l’équation *q*·*E⃗* = *m*·*a⃗* reste la même, mais la trajectoire est une droite.</p>" },
       } },
     { cle: "sortie", beat: 2, scene: "mobile", tag: SM, set: C("plaques", { sg: 1, tr: 1, cy: 1, cd: 1, tit: "Sort-il des plaques ?", sub: `ℓ = ${lP} cm · *d* = ${dP} cm · *y*(ℓ) = ${yP} mm` }), sujet: "la condition de sortie : y(ℓ) < d/2",
       text: ["L’électron est entré au milieu, à égale distance des deux plaques. Au bout des plaques, *x* = ℓ."],
@@ -222,7 +222,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["*y*(ℓ) < *d*/2", true, "Oui : du milieu à une plaque, il y a *d*/2."],
           ["*y*(ℓ) < *d*", false, "Tu as pris l’écart entier. L’électron part du milieu : il n’a que la moitié de *d* devant lui.", "Quelle distance sépare O de la plaque du haut ?"],
-          ["*y*(ℓ) < ℓ", false, "Tu compares à la longueur des plaques. *y* se mesure dans l’autre direction, vers une plaque.", "Qu’est-ce que l’électron risque de toucher ?"],
+          ["*y*(ℓ) < ℓ/2", false, "Tu as pris la moitié de la longueur des plaques. *y* se mesure dans l’autre direction, vers une plaque.", "Qu’est-ce que l’électron risque de toucher ?"],
         ]),
         apres: { html: `<p>${yP} mm < ${dP2} mm : il sort.</p>` },
       } },
@@ -265,7 +265,7 @@ return monterLecon(root, (ctx) => {
           ["deux fois plus grande", false, "Tu as oublié le carré : *D* varie comme 1/*v*_{0}².", "Dans *D*, à quelle puissance est *v*_{0} ?"],
           ["quatre fois plus petite", false, "Tu as inversé le sens. Un électron plus lent reste plus longtemps dans le champ.", "*v*_{0} est-elle au numérateur ou au dénominateur ?"],
         ]),
-        apres: { html: `<p>*D* passe de ${D50} à ${D50L} cm. La tension, elle, n’est pas au carré : *U* doublée, *D* doublée.</p>` },
+        apres: { html: `<p>*D* passe d’environ ${D50} cm à ${D50L} cm. La tension, elle, n’est pas au carré : *U* doublée, *D* doublée.</p>` },
       } },
 
     /* ===== 4. La force magnétique (4 étapes) ===== */
@@ -454,7 +454,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 7. Retour à l'énigme (1 étape) ===== */
     { cle: "retour", beat: 7, scene: "mobile", set: C("double", { lg: 1, tit: "Les couloirs, allongés", sub: "" }),
-      text: ["Voici l’électron de l’énigme. On allonge les deux couloirs, et on les élargit.", "(Le couloir électrique est hors examen PC.)"],
+      text: ["Voici l’électron de l’énigme. On allonge les deux couloirs, et on les élargit, sans changer les champs.", "(Le couloir électrique est hors examen PC.)"],
       pari: {
         label: "Lequel ramène l’électron vers l’entrée ?",
         reveal: [{ p: { tr: 1 }, d: 2600 }, { p: { dr: 1 }, d: 600 }, { p: { sg: 1, fl: 1 }, d: 1600 }],
@@ -592,7 +592,7 @@ return monterLecon(root, (ctx) => {
       text: ["Une copie devait montrer que le mouvement est circulaire uniforme. Voici sa phrase. Que lui manque-t-il ?"],
       verifie: {
         ...VF([
-          ["d*V*/d*t* = 0 : *V* constante n’est pas montrée", true, "Oui : on projette d’abord sur la tangente."],
+          ["la preuve que la valeur de *V* est constante", true, "Oui : on projette d’abord sur la tangente."],
           ["la valeur de *R*, calculée avec les données", false, "Un nombre ne prouve rien sur la nature du mouvement. Il faut une ligne de raisonnement.", "Quel mot de la phrase n’est justifié par aucune ligne ?"],
           ["rien : *R* donne la nature du mouvement", false, "La formule de *R* suppose déjà *V* constante. Il faut le montrer avant.", "D’où sait-on que *V* ne change pas ?"],
         ]),
@@ -602,9 +602,9 @@ return monterLecon(root, (ctx) => {
       text: [horsPC, "Une copie : l’électron est entré au milieu des plaques. Quelle est l’erreur ?"],
       verifie: {
         ...VF([
-          ["la limite : il faut comparer à *d*/2", true, "Oui : l’électron part du milieu, il heurte la plaque."],
-          ["la limite : il faut comparer à ℓ", false, "ℓ est la longueur des plaques. *y* se mesure vers une plaque.", "Dans quelle direction mesure-t-on *y* ?"],
-          ["aucune : *y*(ℓ) est bien sous *d*", false, "Il n’y a que la moitié de *d* entre l’entrée et la plaque.", "D’où part l’électron ?"],
+          ["la limite : la plaque est à la moitié de *d*", true, "Oui : l’électron part du milieu, il heurte la plaque."],
+          ["la limite : il faut comparer *y*(ℓ) à ℓ", false, "ℓ est la longueur des plaques. *y* se mesure vers une plaque.", "Dans quelle direction mesure-t-on *y* ?"],
+          ["aucune : *y*(ℓ) est bien plus petite que *d*", false, "Il n’y a que la moitié de *d* entre l’entrée et la plaque.", "D’où part l’électron ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
@@ -680,7 +680,7 @@ return monterLecon(root, (ctx) => {
           $("#so-b").textContent = `${fr(B, 1)} T`; $("#so-v").innerHTML = `${ctx.fr(v / 1e5, 1)} × 10<sup>5</sup> m·s⁻¹`;
           sc.p.B = B; sc.p.v0 = v; sc.p.q = q; sc.render();
           if (bon) S.pchCib.add(q);
-          et.textContent = `Charge ${q > 0 ? "positive" : "négative"}. ${bon ? "Cible touchée." : R < R_CIBLE ? "Demi-cercle trop petit." : "Demi-cercle trop grand."}${S.pchCib.size === 1 ? " Change maintenant le signe de la charge." : ""}`;
+          et.textContent = `Charge ${q > 0 ? "positive" : "négative"}. ${bon ? "Cible touchée." : R < R_CIBLE ? "Rayon trop petit." : "Rayon trop grand."}${S.pchCib.size === 1 ? " Change maintenant le signe de la charge." : ""}`;
           bq.disabled = !S.pchCib.size;
           fort.hidden = S.pchCib.size < 2; bq.setAttribute("aria-pressed", String(q < 0)); ctx.majNav();
         };

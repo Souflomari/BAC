@@ -20,7 +20,7 @@
  *   B       le champ (T)     ctr tri  le centre et les rayons ; le triangle     f0  F⃗ à l'entrée, en pointillé     tr2  la seconde trace
  *   rv      la révélation d'un décor simple        lect  une ligne de texte calculé, en bas
  */
-import { ENI, ENI_E, ENI_B, PL, DB, CE, ION, R_CIBLE, N16, N21, rIon, plaques, cercle, sinD, cosD, fr, sciF } from "./particule-chargee-outils";
+import { SAV, ENI, ENI_E, ENI_B, PL, DB, CE, ION, R_CIBLE, N16, N21, rIon, plaques, cercle, sinD, cosD, fr, sciF } from "./particule-chargee-outils";
 import { outilsDessin } from "./mouvement-plan-dessin";
 
 const NF = 4;
@@ -84,7 +84,7 @@ export function scenesA(ctx, O) {
         chemin(g, "k-dim", 4, TIR).setAttribute("d", ptsPath(suite(-0.95, 40, 1.9 / 39).map(P)));
         L(g, "k-dim", 3, cx, cy, cx, cy - R, { "stroke-dasharray": "5 8" });
         E("circle", { cx, cy, r: 6, class: "s-ink" }, g); lab(g, cx + 18, cy + 8, "centre", "nw-l s-ink");
-        lab(g, cx + 18, cy - 130, "4,0 m", "nw-l s-ink");
+        lab(g, cx + 18, cy - 130, `${fr(SAV.r, 1)} m`, "nw-l s-ink");
         E("circle", { cx, cy: cy - R, r: 15, class: "s-ink" }, g);
         fleche(g, "ink", 5).set(cx + 15, cy - R, cx + 190, cy - R); lab(g, cx + 190, cy - R - 18, "*v⃗*", "nw-g s-ink", "middle", 32);
         t.a = fleche(g, "a", 6); t.al = lab(g, cx - 20, cy - R + 130, "*a⃗*", "nw-g s-a", "end", 32);
@@ -210,7 +210,7 @@ export function scenesA(ctx, O) {
       },
       draw(p, t) {
         const { x, y } = t, s = p.q > 0 ? -1 : 1, h = 95 * p.fk;
-        t.pt.set(x, y, p.q); t.v.set(x, y, x + (p.fk > 1.5 ? 260 : 180) * p.va, y, 18); show(t.vl, p.va); setT(t.vl, x + (p.fk > 1.5 ? 270 : 190), y - 24);
+        t.pt.set(x, y, p.q); t.v.set(x, y, x + 180 * (p.fk > 1.5 ? 2 : 1) * p.va, y, 18); show(t.vl, p.va); setT(t.vl, x + (p.fk > 1.5 ? 370 : 190), y - 24);
         t.f.set(x, y, x, y + s * h * ou(p.f), 18); setT(t.fl, x + 24, y + s * (h - 26) + 10); show(t.fl, ou(p.f * 2 - 1));
         t.fo.set(x, y, x, y - s * 95, 16); show(t.fo.g, p.fo);
       },

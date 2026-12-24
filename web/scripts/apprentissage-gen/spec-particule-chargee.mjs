@@ -59,7 +59,9 @@ export default {
       "½ oublié": "mvp.equation-trajectoire",
       "carré perdu": "mvp.equation-trajectoire",
       "½ perdu dans U₀": "mvp.equation-trajectoire",
-      "force constante, vitesse constante": "-",
+      "force constante, vitesse constante": "lois.vitesse-liee-force",
+      "½ oublié dans v²": "mvp.erreur-cinematique",
+      "montée en ligne droite": "-",
       "V₀ non projetée": "mvp.v0-non-projetee",
     },
     "pc-lorentz": {
@@ -98,8 +100,8 @@ export default {
       "carré pris pour U": "-",
     },
     "pc-ions": {
-      "le cercle continue hors du champ": C("cercle-hors-champ"),
-      "la vitesse reprend sa direction": C("direction-reprise"),
+      "la force de Lorentz accélère": C("lorentz-accelere"),
+      "la force de Lorentz freine": C("lorentz-accelere"),
       "ℓ pris pour L": C("geometrie-deflexion"),
       "cos au lieu de sin": C("geometrie-deflexion"),
       "F⃗ le long de B⃗": C("force-le-long-b"),
