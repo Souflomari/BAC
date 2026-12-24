@@ -9,7 +9,7 @@
  *   · `decroit` : ce qui reste d'une quantité radioactive (`tr` : le tracé), et trois fûts (jeu `futs`, `n`) ; copiée de la loi de « Radioactivité ».
  * Un seul rouge dans `serre` : les infrarouges absorbés et renvoyés.
  */
-import { temperature, degres, reste, CESIUM, FUTS, GARDE, TERRE, clamp, lerp } from "./climat-outils.js";
+import { temperature, degres, reste, CESIUM, FUTS, GARDE, TERRE, clamp, lerp, fr } from "./climat-outils.js";
 
 const f1 = (v) => Number(v).toFixed(1);
 
@@ -50,8 +50,8 @@ export function scenesA(ctx, O) {
       // un marais : l'eau, des roseaux
       const M = (this.M = E("g", {}, S)); E("path", { d: `M120 ${SOL} Q420 ${SOL + 74} 860 ${SOL} Z`, class: "cl-eau" }, M);
       [170, 200, 236, 760, 796, 822].forEach((x, i) => E("path", { d: `M${x} ${SOL + 6} L${x + 4} ${SOL - 62 - (i % 3) * 12} M${x + 2} ${SOL - 20} q-16 -16 -20 -40`, class: "k-ink nofill", "stroke-width": 5, "stroke-linecap": "round" }, M));
-      [430, 500, 575].forEach((x, i) => { [0, 1, 2].forEach((j) => E("circle", { cx: x + (j % 2) * 12, cy: SOL - 24 - j * 40 - i * 8, r: 8 - j, class: "s-bg k-ink", "stroke-width": 3.5 }, M)); });
-      this.mt = E("g", {}, M); fx(this.mt, 600, SOL - 106, "méthane", "cl-n s-ink");
+      [575, 612, 650].forEach((x, i) => { [0, 1, 2].forEach((j) => E("circle", { cx: x + (j % 2) * 12, cy: SOL - 24 - j * 40 - i * 8, r: 8 - j, class: "s-bg k-ink", "stroke-width": 3.5 }, M)); });
+      this.mt = E("g", {}, M); fx(this.mt, 612, SOL - 150, "méthane", "cl-n s-ink", "middle");
       // deux Terres
       [[270, degres(TERRE.nue), "avec la seule", "lumière du Soleil"], [730, degres(TERRE.vue), "la nôtre,", "mesurée"]].forEach(([x, t, u, v], i) => {
         if (i) this.anneau = E("circle", { cx: x, cy: 320, r: 176, class: "nofill k-a", "stroke-width": 16 }, D);
@@ -71,7 +71,7 @@ export function scenesA(ctx, O) {
       show(this.sort, ir * ret * clamp(1.15 - a, 0.15, 1)); show(this.ret, ret * clamp(0.15 + a, 0, 1) * (a > 0.01 ? 1 : 0));
       show(this.noms, p.noms); show(this.nomR, Math.min(p.noms, ret) * (a > 0.01 ? 1 : 0));
       show(this.th, p.temp); setFx(this.tv, degres(temperature(a)));
-      show(this.M, p.marais); show(this.mt, p.marais * (1 - ir));
+      show(this.M, p.marais); show(this.mt, p.marais);
       show(this.anneau, p.r); show(this.nomAir, p.r);
     },
   });
@@ -90,7 +90,8 @@ export function scenesA(ctx, O) {
         E("rect", { x: 66, y, width: 48, height: 92, class: "s-ink" }, gg);
         E("rect", { x: 150, y: y + 6, width: 560, height: 80, rx: 14, class: "s-bg k-ink", "stroke-width": 5 }, gg);
         Array.from({ length: 11 }, () => E("circle", { cx: f1(180 + R() * 500), cy: f1(y + 20 + R() * 24), r: 5, class: "s-dim" }, gg)); fx(gg, 152, y - 6, n, "cl-n s-ink");
-        const on = E("g", {}, gg); onde(on, 120, y + 66, 706, y + 66, "ink", 6, 8, 34);
+        const on = E("g", {}, gg), M = k > 0.9 ? 1 : 5; // un gaz qui absorbe : l'onde faiblit le long du tube
+        for (let m = 0; m < M; m++) { const w = lerp(1, k * 0.75, M > 1 ? m / (M - 1) : 0), o = onde(on, 120 + (586 * m) / M, y + 66, 120 + (586 * (m + 1)) / M, y + 66, "ink", 2 + 4 * w, 8, 34); if (m < M - 1) o.lastChild.remove(); show(o, w); }
         E("rect", { x: 750, y: y + 14, width: 224, height: 64, class: "s-bg k-ink", "stroke-width": 5 }, gg);
         const q = fx(gg, 862, y + 60, "?", "cl-g s-dim", "middle"), b = E("rect", { x: 753, y: y + 17, height: 58, class: k > 0.9 ? "cl-plein" : "s-a" }, gg);
         return { on, q, b, k };
@@ -127,7 +128,8 @@ export function scenesA(ctx, O) {
         [180, 480].forEach((y) => E("line", { x1: x - 104, y1: y, x2: x + 104, y2: y, class: "k-ink", "stroke-width": 10, "stroke-linecap": "round" }, gg));
         const q = fx(gg, x, 346, "?", "cl-g s-dim", "middle");
         fx(gg, x, 546, n, "cl-n s-ink", "middle"); fx(gg, x, 588, "demi-vie :", "cl-p s-dim", "middle"); fx(gg, x, 626, d, "cl-p s-ink", "middle");
-        return { niv, q, r };
+        const l = r < 1e-6 ? "≈ 0" : r < 0.01 ? `≈ 1/${fr(Math.round(1 / r / 100) * 100)}` : `≈ ${fr(Math.round(r * 100))} %`, res = fx(gg, x, 156, l, "cl-g s-a", "middle");
+        return { niv, q, r, res };
       });
     },
     render() {
@@ -136,7 +138,7 @@ export function scenesA(ctx, O) {
       const P = []; for (let i = 0; i <= 60; i++) { const t = (fin * i) / 60; P.push(`${f1(X(t))},${f1(Y(80 * reste(t, CESIUM)))}`); }
       this.cv.setAttribute("points", P.join(" ")); show(this.cv, tr > 0.004 ? 1 : 0);
       this.pts.forEach((q) => show(q.gg, clamp((fin - q.t) / 5, 0, 1)));
-      this.f.forEach((f, i) => { const k = clamp(p.n - i, 0, 1), h = 296 * lerp(1, f.r, k); show(f.q, 1 - k * 3); show(f.niv, k * 4); f.niv.setAttribute("y", f1(478 - h)); f.niv.setAttribute("height", f1(Math.max(0.1, h))); });
+      this.f.forEach((f, i) => { const k = clamp(p.n - i, 0, 1), h = 296 * lerp(1, f.r, k); show(f.q, 1 - k * 3); show(f.niv, k * 4); show(f.res, k * 3 - 2); f.niv.setAttribute("y", f1(478 - h)); f.niv.setAttribute("height", f1(Math.max(0.1, h))); });
     },
   });
 }

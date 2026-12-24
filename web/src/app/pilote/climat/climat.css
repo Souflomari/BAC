@@ -32,6 +32,7 @@
 .pilote[data-pilote="climat"] .cl-choix.ctl-btn { margin: 0; padding: 8px 12px; border-width: 1px; font-weight: 400; text-align: left; line-height: 1.35; }
 .pilote[data-pilote="climat"] .cl-chaine { margin: 12px 0 4px; padding-left: 26px; list-style: decimal; display: grid; gap: 6px; font-size: 1rem; line-height: 1.4; }
 .pilote[data-pilote="climat"] .cl-chaine.cl-num { list-style: none; padding-left: 0; }
+.pilote[data-pilote="climat"] .cl-chaine.cl-idees { list-style: disc; }
 .pilote[data-pilote="climat"] .cl-phrase { margin: 12px 0 4px; padding-left: 14px; border-left: 3px solid var(--color-text-primary); font-size: 1.0625rem; line-height: 1.5; }
 .pilote[data-pilote="climat"] .cl-suite:not(:empty) { margin: 12px 0; font-size: 1rem; line-height: 1.5; }
 .pilote[data-pilote="climat"] .cl-suite p { margin: 8px 0; }

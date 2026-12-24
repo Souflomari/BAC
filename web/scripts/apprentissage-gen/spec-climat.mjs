@@ -8,9 +8,9 @@ const UV = B("ultraviolets"), GAZ = B("un-gaz-pour-un-autre"), ABOND = B("gaz-ab
   CHLORE = B("chlore-consomme"), DEF = B("definition-voisine"), NOYAU = B("noyau-detruit"), OZONE = B("ozone-toujours-bon"), AIR = B("microbes-du-methane");
 // les libellés d'erreur des gabarits
 const L = {
-  "ultraviolets pris pour des infrarouges": UV, "le gaz le plus abondant cru le plus actif": ABOND, "chaîne en désordre ou coupée": ORDRE, "effet retourné": RETOUR, "un gaz pris pour un autre": GAZ, "une seule figure lue": FIGURE, "la mauvaise opération": CALCUL,
-  "mesure qui vise une autre cause": CIBLE, "observation, hypothèse et problème échangés": ROLES, "énergie naturelle crue renouvelable": RENOUV, "plus rien après deux demi-vies": RIEN, "une demi-vie de trop ou de moins": RANG, "un objet irradié cru radioactif": IRRADIE,
-  "avis sans donnée": AVIS, "données sans avis": SANSAVIS, "une valeur lue au mauvais endroit": LECTURE, "le chlore cru consommé": CHLORE, "définition voisine": DEF, "la chaleur ou la dilution crue détruire la radioactivité": NOYAU, "irradiation et contamination confondues": IRRADIE, "une donnée qui appuie l’avis contraire": "-",
+  "ultraviolets pris pour des infrarouges": UV, "le gaz le plus abondant pris pour le plus actif": ABOND, "une chaîne en désordre ou coupée": ORDRE, "un effet compris dans l’autre sens": RETOUR, "un gaz pris pour un autre": GAZ, "une seule figure lue": FIGURE, "la mauvaise opération": CALCUL,
+  "une mesure qui vise une autre cause": CIBLE, "observation, hypothèse et problème échangés": ROLES, "une énergie naturelle prise pour renouvelable": RENOUV, "plus rien après deux demi-vies": RIEN, "une demi-vie de trop ou de moins": RANG, "un objet irradié pris pour un objet radioactif": IRRADIE,
+  "avis sans donnée": AVIS, "données sans avis": SANSAVIS, "une valeur lue au mauvais endroit": LECTURE, "le chlore pris pour un gaz consommé": CHLORE, "une définition prise pour une autre": DEF, "la chaleur ou la dilution prise pour un moyen de détruire la radioactivité": NOYAU, "irradiation et contamination confondues": IRRADIE, "une donnée qui appuie l’avis contraire": "-",
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/climat.js");
 export default {

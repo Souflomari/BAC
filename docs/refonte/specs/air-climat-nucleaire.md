@@ -215,7 +215,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 **16. `captage`, Q** · 0,5 pt · sujet « justifier une technique » · tag « Sciences Physiques, 2024 normale »
 - Scène : `courbe` : trois scénarios pour 2100, +1,5, +2,5 et +4,5 °C, valeurs du corrigé.
 - Texte : « Le [[captage|captage]] prend le CO₂ à la sortie des usines et le stocke dans des sédiments profonds. » « Sans mesures, le scénario 3 donne +4,5 °C. » « Comment justifies-tu cette technique ? »
-- ✓ « Moins de CO₂ dans l'air → réchauffement limité → on évite les 4,5 °C » : « Oui : la chaîne du corrigé, avec la valeur du document au bout. »
+- ✓ « Moins de CO₂ dans l'air → climat moins chaud → on évite les 4,5 °C » : « Oui : la chaîne du corrigé, avec la valeur du document au bout. »
 - ✗ « Plus de CO₂ dans le sol → le sol se refroidit → on évite les 4,5 °C » : « Le CO₂ stocké ne refroidit rien. Il manque seulement dans l'air. » Indice : « Où le CO₂ agit-il sur la température ? »
 - ✗ « Moins de CO₂ dans l'air → océan plus chaud → on évite les 4,5 °C » : « Moins de CO₂, c'est moins de chaleur retenue, donc un océan moins chaud. » Indice : « Reprends la boucle de l'étape d'avant. »
 - Après : les trois calculs du corrigé (0,75).
@@ -275,7 +275,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - Ensuite, sur une feuille : « Définis *trou d'ozone*, puis *effet de serre*. » Comparaison avec les corrigés 2021 R et 2016 R, mot pour mot.
 
 **24. `deux-ozones`, Q** · sujet « deux ozones »
-- Scène : une coupe de l'air, du sol à 50 km ; aucun jugement.
+- Scène : une coupe de l'air, du sol à 35 km ; aucun jugement.
 - Texte : « L'été, en ville, on respire aussi de l'ozone. » « Il se forme près du sol, avec les gaz des voitures et la lumière. » « Que fait cet ozone-là ? » (une question en oui ou non se devinait)
 - ✓ « Il irrite les poumons et retient de la chaleur » : « Oui : le même gaz protège là-haut et pollue ici. L'item 2025 R, IV-1, « L'ozone troposphérique est un gaz à effet de serre résultant de la pollution de l'air. », est *vrai*. »
 - ✗ « Il monte peu à peu et répare le trou d'ozone » (K10) : « Il réagit et disparaît bien avant d'y arriver. » Indice : « À quelle altitude est la couche d'ozone ? »
@@ -307,7 +307,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 **28. `sources`, Q** · sujet « classer les énergies »
 - Scène : cinq vignettes : gaz naturel, charbon, vent, chaleur de la Terre, uranium.
 - Texte : « Cinq énergies, trois phrases d'élèves. » « Laquelle est juste ? »
-- ✓ « La chaleur de la Terre est une énergie renouvelable » : « Oui : c'est la [[geothermie|géothermie]]. On ne brûle rien, et elle se reconstitue. »
+- ✓ « La chaleur interne de la Terre est une énergie renouvelable » : « Oui : c'est la [[geothermie|géothermie]]. On ne brûle rien, et elle se reconstitue. »
 - ✗ « Le gaz naturel est une énergie renouvelable » (K7) : « *Naturel* ne veut pas dire renouvelable. Il a mis des millions d'années à se former. » Indice : « Combien de temps pour refaire du gaz ? »
 - ✗ « L'uranium est une énergie fossile, comme le charbon » (K7) : « C'est un minerai, en quantité limitée : ni fossile, ni renouvelable. » Indice : « De quoi vient le charbon ? D'êtres vivants. Et l'uranium ? »
 - Après : l'item 2023 N, II-1, mot pour mot, *faux* : « La production de l'énergie électrique dans une centrale nucléaire nécessite l'utilisation d'un carburant fossile. » Puis la définition des énergies renouvelables, à écrire et à comparer (corrigé 2020 N).
@@ -516,5 +516,14 @@ Deux lecteurs neufs (pédagogie, fidélité au bac), 36 constats. Vérifiés sur
 - Erreurs corrigées : la règle des dix demi-vies, la citation de 2026 N (« la variation de la température a augmenté »), les deux flèches vers l'atmosphère du document 4 de 2026 N, « goitre » mis pour cancer de la thyroïde dans 2017 R.
 - `seul-opinion` donne maintenant une ligne sur le nucléaire ; `balance` a autant de cartes sourcées des deux côtés que les corrigés en donnent.
 - Laissé : 1,2 mol/L de CO₂ dans l'océan est la valeur du sujet 2024 N, dite comme telle.
+
+**Relecture dans le navigateur (24 décembre).** Un lecteur neuf, 360 × 800, clair et sombre ; 28 constats vérifiés un à un.
+- Réponse donnée d'avance : `rayons` (« en absorbent » désignait le rayonnement du sol), `chlore` (la seconde idée du corrigé 2020 R se lisait à l'étape d'avant ; elle passe après la question), la note de l'énoncé de `boucle`. `bac-nucleaire` : une seule option avait une flèche.
+- Retour invisible : au téléphone, le message d'une carte fausse se cachait derrière la figure. Il se place sous la carte touchée.
+- `regler` : juge sur la valeur affichée ; la suite va à 17 °C, pas à 22. `electricite` : « ces sources » ne renvoyait à rien si l'élève commençait par là. `relier` : des puces, puisque l'ordre est libre.
+- Figures : l'onde faiblit dans les tubes qui absorbent ; il reste de l'ozone à la fin de `chlore` ; le reste est écrit sur chaque fût ; `rappel`, `riziere` et `iode` sont dégagés ; la couche d'ozone va de 15 à 35 km.
+- Ajoutés sur source nommée : où vivent les méthanotrophes d'une rizière (surface du sol et racines, PMC4479796 et PMC93059) ; les HFC sont de puissants gaz à effet de serre (EPA), une limite à citer dans `opinion`.
+- Exercice 2 : un leurre porte maintenant sur la même activité, pour que le mot commun ne désigne plus la réponse.
+- Laissés : le bilan des exercices et le « Juste. » sans explication (composant commun) ; deux gestes dans `dechets`, `hypothese` et `mesures` ; un second point d'arrêt après `bac-copie`, proposé par le lecteur, qui est une décision du propriétaire.
 
 **Fichiers à déclarer** (kit 08) : les mêmes que pour `cycles` (`cycles-de-developpement.md`, fin du §14), avec `climat`.

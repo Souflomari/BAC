@@ -28,7 +28,7 @@ export function scenesB(ctx, O) {
       E("rect", { x: 40, y: 390, width: 920, height: 260, class: "cell" }, g); sol(g, 390, 40, 960);
       for (let i = 0; i < 6; i++) { const x = 110 + i * 92; E("path", { d: `M${x} 392 L${x} 190 M${x} 300 q-28 -40 -34 -86 M${x} 280 q28 -40 34 -86 M${x} 392 q-18 34 -30 58 M${x} 392 q2 40 0 76 M${x} 392 q18 34 30 58`, class: "k-ink nofill", "stroke-width": 5, "stroke-linecap": "round" }, g); }
       fx(g, 940, 356, "couche d’eau", "cl-n s-ink", "end"); fx(g, 940, 440, "sol", "cl-n s-ink", "end"); fx(g, 60, 620, "matière organique, microbes", "cl-p s-ink");
-      fx(g, 60, 146, "dioxygène de l’air", "cl-p s-dim"); fleche(g, 700, 160, 740, 288, "dim", 5);
+      fx(g, 800, 156, "dioxygène de l’air", "cl-p s-dim", "end"); fleche(g, 830, 140, 830, 236, "dim", 5);
       this.bul = E("g", {}, g); [[660, 600], [706, 540], [676, 480], [716, 420], [684, 350], [712, 270]].forEach(([x, y], i) => E("circle", { cx: x, cy: y, r: 13 - i * 0.6, class: "s-bg k-a", "stroke-width": 5 }, this.bul)); fx(this.bul, 748, 560, "méthane", "cl-n s-a");
     },
     /* deux verres sous la même cloche */
@@ -78,10 +78,10 @@ export function scenesB(ctx, O) {
       sol(V, 520, 70, 450); fx(V, 260, 570, "infrarouges du sol", "cl-p s-ink", "middle"); fx(V, 260, 612, "retenus par le CO₂…", "cl-p s-ink", "middle"); E("rect", { x: 70, y: 240, width: 380, height: 56, class: "cl-air" }, V); onde(V, 180, 510, 180, 306, "ink", 8); onde(V, 330, 306, 330, 510, "a", 8);
       sol(V, 520, 550, 930); fx(V, 740, 570, "ultraviolets du Soleil", "cl-p s-ink", "middle"); fx(V, 740, 612, "moins bien filtrés", "cl-p s-ink", "middle"); [[550, 130], [800, 130]].forEach(([x, w]) => E("rect", { x, y: 240, width: w, height: 56, class: "cl-air" }, V)); fleche(V, 740, 212, 740, 508, "ink", 8); [600, 880].forEach((x) => fleche(V, x, 206, x, 244, "ink", 6));
     },
-    /* l'air en coupe, du sol à 50 km */
+    /* l'air en coupe, du sol à 35 km */
     air(g) {
       E("rect", { x: 200, y: 180, width: 740, height: 190, class: "cl-air" }, g); fx(g, 570, 285, "couche d’ozone", "cl-n s-ink", "middle");
-      [[180, "50 km"], [370, "15 km"], [600, "sol"]].forEach(([y, t]) => { E("line", { x1: 180, y1: y, x2: 940, y2: y, class: y === 600 ? "k-ink" : "k-dim", "stroke-width": y === 600 ? 5 : 3, ...(y === 600 ? {} : { "stroke-dasharray": "10 10" }) }, g); fx(g, 164, y + 10, t, "cl-p s-ink", "end"); });
+      [[180, "35 km"], [370, "15 km"], [600, "sol"]].forEach(([y, t]) => { E("line", { x1: 180, y1: y, x2: 940, y2: y, class: y === 600 ? "k-ink" : "k-dim", "stroke-width": y === 600 ? 5 : 3, ...(y === 600 ? {} : { "stroke-dasharray": "10 10" }) }, g); fx(g, 164, y + 10, t, "cl-p s-ink", "end"); });
       [470, 545, 620, 700, 780].forEach((x, i) => E("rect", { x, y: 600 - 60 - (i % 3) * 34, width: 58, height: 60 + (i % 3) * 34, class: "s-bg k-ink", "stroke-width": 5 }, g));
       for (let i = 0; i < 9; i++) { const x = 440 + i * 52, y = 456 + (i % 2) * 22; [[-11, 5], [0, -7], [11, 5]].forEach(([a, b]) => E("circle", { cx: x + a, cy: y + b, r: 8, class: "s-bg k-ink", "stroke-width": 3 }, g)); }
       fx(g, 645, 428, "ozone de la ville", "cl-n s-ink", "middle"); fx(g, 645, 648, "l’été, dans une ville", "cl-p s-dim", "middle");
@@ -117,9 +117,10 @@ export function scenesB(ctx, O) {
       sol(g, 520); reacteur(g, 130, 518, 0.95); nuage(g, 330, 270, 0.9, "cl-air k-dim"); fleche(g, 430, 240, 640, 240, "dim", 6); fx(g, 535, 214, "vent", "cl-p s-dim", "middle");
       [790, 860, 925].forEach((x, i) => maison(g, x, 518, 1.05 + (i % 2) * 0.15)); fx(g, 860, 568, "village", "cl-n s-ink", "middle"); fx(g, 170, 568, "centrale", "cl-n s-ink", "middle");
       E("line", { x1: 280, y1: 610, x2: 740, y2: 610, class: "k-dim", "stroke-width": 3 }, g); [280, 740].forEach((x) => E("line", { x1: x, y1: 598, x2: x, y2: 622, class: "k-dim", "stroke-width": 3 }, g)); fx(g, 510, 650, "200 km", "cl-p s-dim", "middle");
-      const V = (this.lait = E("g", {}, g)); [470, 520, 570, 620].forEach((x) => E("line", { x1: x, y1: 330, x2: x - 12, y2: 372, class: "k-a", "stroke-width": 6, "stroke-linecap": "round" }, V));
+      const V = (this.lait = E("g", {}, g)); nuage(V, 545, 330, 0.62, "cl-air k-a"); [490, 530, 570, 610].forEach((x) => E("line", { x1: x, y1: 344, x2: x - 12, y2: 386, class: "k-a", "stroke-width": 6, "stroke-linecap": "round" }, V));
       for (let x = 420; x <= 470; x += 14) E("path", { d: `M${x} 518 l-5 -34`, class: "k-a", "stroke-width": 5, "stroke-linecap": "round" }, V);
       E("path", { d: "M505 512 L505 456 Q505 432 530 432 L610 432 L632 410 L656 424 L640 452 L624 460 L624 512 M530 512 L530 470 M600 512 L600 470", class: "s-bg k-ink", "stroke-width": 5, "stroke-linejoin": "round" }, V);
+      E("path", { d: "M682 516 L682 474 L692 462 L692 450 L712 450 L712 462 L722 474 L722 516 Z", class: "s-bg k-a", "stroke-width": 5, "stroke-linejoin": "round" }, V);
       [["herbe", 440], ["vache", 566], ["lait", 700]].forEach(([t, x]) => fx(V, x, 568, t, "cl-n s-a", "middle"));
     },
     /* après l'accident, et les déchets */
@@ -142,7 +143,7 @@ export function scenesB(ctx, O) {
       for (const k in this.G) show(this.G[k], p.lieu === k ? 1 : 0);
       [this.bul, this.v[0], this.v[1], this.ox, this.cr, this.lait, this.cis].forEach((x) => show(x, r)); show(this.cq, 1 - r * 2);
       show(this.jo, 1 - r * 2); show(this.jv, r * 2 - 1);
-      this.o3.forEach((x, i) => show(x.gg, 1 - clamp(r * (this.o3.length + 1) - i, 0, 1)));
+      this.o3.forEach((x, i) => show(x.gg, i > 13 ? 1 : 1 - clamp(r * (14 + 1) - i, 0, 1)));
       this.bo.forEach((b, i) => show(b, i ? clamp(p.n - i + 1, 0, 1) : 1)); this.ba.forEach((b, i) => show(b, clamp(p.n - i, 0, 1)));
     },
   });
