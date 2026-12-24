@@ -6,14 +6,33 @@
 > relire avec le modèle le plus fort, dans une conversation neuve.** Rien n'est fusionné par Antigravity.
 
 > **Lot courant** (c'est cette ligne que tu suis quand on ne te dit pas quel genre traiter ; Claude la
-> change et la pousse, tu la relis à chaque lancement) : **le lot 9, genre `relire`, dans l'ordre des lignes.**
+> change et la pousse, tu la relis à chaque lancement) : **le lot 10, genre `relire`, dans l'ordre des lignes.**
 > Depuis le 11 décembre ([ADR 0052](../decisions/0052-decisions-du-11-decembre.md)), tu es le
 > second relecteur de chaque leçon et tu n'en écris plus : les lots 6, 7 et 8 sont fermés, ne reprends aucune de
-> leurs lignes. (Ordre changé le 2026-12-11.)
+> leurs lignes. (Ordre changé le 2026-12-24.)
 >
 > Les lots 1 à 5 sont fermés : la correction d'acides-bases, la seconde passe du dosage et les leçons du RLC
 > libre et de la génétique humaine se finissent chez Claude ; ne les reprends pas
 > ([ADR 0049](../decisions/0049-chaine-v2-modeles-ouverture.md), [la chaîne](../PIPELINE.md)).
+
+## Lot 10 — relire les leçons que tu n'as pas encore vues (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md))
+
+Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par leçon, un seul rapport, rien corrigé.
+
+| # | Leçon | Route | Branche | État | PR | Bilan |
+|---|---|---|---|---|---|---|
+| 1 | Dénombrement | `denombrement` | `antigravity/relecture-denombrement` | à faire | | |
+| 2 | Probabilités conditionnelles | `conditionnelles` | `antigravity/relecture-conditionnelles` | à faire | | |
+| 3 | Plans et sphères | `plans-spheres` | `antigravity/relecture-plans-spheres` | à faire | | |
+| 4 | L'oscillateur élastique | `oscillateur-elastique` | `antigravity/relecture-oscillateur-elastique` | à faire | | |
+| 5 | L'énergie du ressort | `energie-ressort` | `antigravity/relecture-energie-ressort` | à faire | | |
+| 6 | Particule chargée dans un champ | `particule-chargee` | `antigravity/relecture-particule-chargee` | à faire | | |
+| 7 | Hérédité liée au sexe | `heredite-sexe` | `antigravity/relecture-heredite-sexe` | à faire | | |
+| 8 | Cycles de développement | `cycles` | `antigravity/relecture-cycles` | à faire | | |
+| 9 | Ordures ménagères | `dechets` | `antigravity/relecture-dechets` | à faire | | |
+| 10 | Eaux polluées | `eaux` | `antigravity/relecture-eaux` | à faire | | |
+| 11 | Air, climat, nucléaire | `climat` | `antigravity/relecture-climat` | à faire | | |
+| 12 | Le produit vectoriel | `produit-vectoriel` | `antigravity/relecture-produit-vectoriel` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
@@ -35,17 +54,17 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 
 | # | Leçon | Route | Branche | État | PR | Bilan |
 |---|---|---|---|---|---|---|
-| 1 | Limites et continuité en un point | `limites` | `antigravity/relecture-limites` | à faire | | |
-| 2 | Dérivation et étude de fonctions | `derivation` | `antigravity/relecture-derivation` | à faire | | |
-| 3 | Le théorème des valeurs intermédiaires | `tvi` | `antigravity/relecture-tvi` | à faire | | |
-| 4 | Nombres complexes, deuxième partie | `complexes-2` | `antigravity/relecture-complexes-2` | à faire | | |
-| 5 | Nombres complexes, troisième partie | `complexes-3` | `antigravity/relecture-complexes-3` | à faire | | |
-| 6 | Lois de Newton | `lois-de-newton` | `antigravity/relecture-lois-de-newton` | à faire | | |
-| 7 | Évolution spontanée d'un système chimique | `evolution-spontanee` | `antigravity/relecture-evolution-spontanee` | à faire | | |
-| 8 | Cinétique chimique | `cinetique` | `antigravity/relecture-cinetique` | à faire | | |
-| 9 | Ondes mécaniques progressives | `ondes-progressives` | `antigravity/relecture-ondes-progressives` | à faire | | |
-| 10 | Ondes mécaniques progressives périodiques | `ondes-periodiques` | `antigravity/relecture-ondes-periodiques` | à faire | | |
-| 11 | Équations différentielles | `equations-differentielles` | `antigravity/relecture-equations-differentielles` | à faire | | |
+| 1 | Limites et continuité en un point | `limites` | `antigravity/relecture-limites` | fait | | rapport rendu |
+| 2 | Dérivation et étude de fonctions | `derivation` | `antigravity/relecture-derivation` | fait | | rapport rendu |
+| 3 | Le théorème des valeurs intermédiaires | `tvi` | `antigravity/relecture-tvi` | fait | | rapport rendu |
+| 4 | Nombres complexes, deuxième partie | `complexes-2` | `antigravity/relecture-complexes-2` | fait | | rapport rendu |
+| 5 | Nombres complexes, troisième partie | `complexes-3` | `antigravity/relecture-complexes-3` | fait | | rapport rendu |
+| 6 | Lois de Newton | `lois-de-newton` | `antigravity/relecture-lois-de-newton` | fait | | rapport rendu |
+| 7 | Évolution spontanée d'un système chimique | `evolution-spontanee` | `antigravity/relecture-evolution-spontanee` | fait | | rapport rendu |
+| 8 | Cinétique chimique | `cinetique` | `antigravity/relecture-cinetique` | fait | | rapport rendu |
+| 9 | Ondes mécaniques progressives | `ondes-progressives` | `antigravity/relecture-ondes-progressives` | fait | | rapport rendu |
+| 10 | Ondes mécaniques progressives périodiques | `ondes-periodiques` | `antigravity/relecture-ondes-periodiques` | fait | | rapport rendu |
+| 11 | Équations différentielles | `equations-differentielles` | `antigravity/relecture-equations-differentielles` | fait | | rapport rendu |
 
 ## Lot 8 — étalonnage : relire quatre états passés (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 

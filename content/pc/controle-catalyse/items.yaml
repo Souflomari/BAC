@@ -621,8 +621,8 @@ items:
         misconception: mc.physics.pc_controle_catalyse.reactif-limitant-ou-pertes-invoques
         feedback: >
           Il n'existe pas de réaction inverse ici : le sous-produit est un
-          acide carboxylique, pas de l'eau, et le carboxylate ne peut pas se
-          reformer en anhydride. Rien ne « ronge » l'ester obtenu.
+          acide carboxylique, pas de l'eau, et sans eau rien ne recoupe
+          l'ester. Rien ne « ronge » l'ester obtenu.
       - id: C
         text: "On ne peut pas calculer le rendement sans connaître la quantité exacte d'anhydride introduite."
         correct: false

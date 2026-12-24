@@ -1192,9 +1192,10 @@ force : le poids constant, le frottement qui grandit, la résultante qui fond ju
 tardif de Viviani) ; **Stevin et de Groot** ont vraiment lâché deux boules de plomb du clocher de
 Delft et l'ont publié en **1586** [V]
 ([Leaning Tower experiment](https://en.wikipedia.org/wiki/Galileo%27s_Leaning_Tower_of_Pisa_experiment)).
-② **Apollo 15, 2 août 1971** : David Scott lâche un marteau de 1,32 kg et une plume de faucon de
-0,03 kg sur la Lune ; ils touchent le sol ensemble [V]
-([NASA NSSDC](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html)). Le sujet
+② **Apollo 15, 2 août 1971** : David Scott lâche un marteau de 1,32 kg et une plume de faucon sur
+la Lune ; ils touchent le sol ensemble [V]
+([NASA NSSDC](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html) ; la page donne
+0,03 kg pour la plume et note que c'est trop : ne pas citer cette masse ; le jour n'y est pas). Le sujet
 SVT 2026 refait l'expérience « dans une chambre vide » de la NASA [OFF-sujet].
 ③ **Euler** propose sa méthode dans *Institutionum calculi integralis* (1768-1770) [V]
 ([Euler method](https://en.wikipedia.org/wiki/Euler_method)) ; c'est encore ainsi que les
