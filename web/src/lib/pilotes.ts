@@ -39,6 +39,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "complexes-4", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Compléments pour les SM", filieres: ["sm-a", "sm-b"] },
   { cle: "denombrement", matiere: "maths", chapitre: "denombrement", titre: "Compter un tirage" },
   { cle: "conditionnelles", matiere: "maths", chapitre: "probabilites-conditionnelles", titre: "Sachant que…" },
+  { cle: "plans-spheres", matiere: "maths", chapitre: "geometrie-espace", titre: "Plans et sphères", filieres: ["pc", "svt"] },
   // physique-chimie
   { cle: "ondes-progressives", matiere: "pc", chapitre: "ondes-mecaniques-progressives", titre: "Les ondes mécaniques progressives" },
   { cle: "ondes-periodiques", matiere: "pc", chapitre: "ondes-mecaniques-periodiques", titre: "Les ondes progressives périodiques" },
@@ -53,6 +54,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "lois-de-newton", matiere: "pc", chapitre: "lois-de-newton", titre: "Les lois de Newton" },
   { cle: "mouvement-plan", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "Mouvement plan : le projectile" },
   { cle: "particule-chargee", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "La particule chargée dans un champ uniforme", filieres: ["sm-a", "sm-b", "pc"] },
+  { cle: "oscillateur-elastique", matiere: "pc", chapitre: "systemes-oscillants", titre: "L’oscillateur élastique : solide et ressort" },
   { cle: "cinetique", matiere: "pc", chapitre: "suivi-temporel-vitesse", titre: "La cinétique chimique" },
   { cle: "transformations-non-totales", matiere: "pc", chapitre: "transformations-deux-sens", titre: "Transformations non totales" },
   { cle: "acides-bases", matiere: "pc", chapitre: "reactions-acido-basiques", titre: "État d’équilibre, acides et bases" },

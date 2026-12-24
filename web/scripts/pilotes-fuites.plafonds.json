@@ -43,9 +43,11 @@
   "biometrie": 0,
   "cycles": 0,
   "eaux": 0,
+  "plans-spheres": 0,
   "climat": 0,
   "mouvement-plan": 0,
   "particule-chargee": 0,
+  "oscillateur-elastique": 0,
   "dechets": 0,
   "denombrement": 0,
   "conditionnelles": 0

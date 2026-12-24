@@ -3,7 +3,7 @@
 > **Second lecteur passé le 24 décembre 2026 pour trois exercices seulement**, mot pour mot sur les images : SExp 2018 rattrapage (ex. 3),
 > SExp 2022 rattrapage (ex. 4), SExp 2025 normale (ex. 3). Conformes, sauf un point final ajouté dans 2018 et dans 2025, retiré ici.
 >
-> **Statut du reste du fichier : non vérifié par un second lecteur.** Transcrit le 24 décembre 2026 pour les six plans de
+> **Statut : non vérifié par un second lecteur, sauf ces trois exercices et la géométrie de 2018, 2022, 2023 et 2024 (rattrapages), notée sous leur titre.** Transcrit le 24 décembre 2026 pour les six plans de
 > [`demande-probabilites-espace.md`](../../refonte/specs/demande-probabilites-espace.md). Chaque page a été lue deux fois par la même
 > séance, et chaque valeur imprimée a été recalculée par script (dénombrement complet des tirages, calcul formel pour la géométrie) : toutes
 > concordent. Ce n'est pas la vérification indépendante que demande le [`README.md`](README.md) ; elle reste à faire avant toute banque.
@@ -40,6 +40,8 @@
 
 ## SExp 2018, session de rattrapage (element/94709, upload 70460, p. 2 et 3)
 
+> Second lecteur, 24 décembre 2026 : la partie **géométrie** (exercice 1) comparée mot pour mot au scan (upload 70460, page 0002), barèmes compris : conforme. Le signe ℝ manque sur le scan. L'exercice de probabilités reste à relire.
+
 **Exercice 1 : (3 points )** Dans l'espace rapporté à un repère orthonormé direct $(O,\vec i,\vec j,\vec k)$, on considère la sphère $(S)$ de centre $\Omega(2,1,2)$ et de rayon $3$ et le plan $(P)$ passant par le point $A(-1,0,3)$ et dont $\vec u(4,0,-3)$ est un vecteur normal .
 - 1) (0,5) Montrer qu'une équation de $(S)$ est $x^2+y^2+z^2-4x-2y-4z=0$
 - 2) (0,5) Vérifier qu'une équation cartésienne du plan $(P)$ est $4x-3z+13=0$
@@ -55,6 +57,8 @@
 - 3) (0,5) Sachant que l'événement $B$ est réalisé, calculer la probabilité d'obtenir deux boules portant le même nombre .
 
 ## SExp 2022, session de rattrapage (element/136591, upload 84500, p. 2 et 3)
+
+> Second lecteur, 24 décembre 2026 : la partie **géométrie** (exercice 2) comparée mot pour mot au scan (upload 84500, page 0002), barèmes compris : conforme. L'exercice de probabilités reste à relire.
 
 **Exercice 2 (3 points) :** Dans l'espace rapporté à un repère orthonormé direct $(O,\vec i,\vec j,\vec k)$, on considère les deux points $A(1,-1,1)$ et $B(5,1,-3)$. Soit $(S)$ la sphère de centre $\Omega(3,0,-1)$ et de rayon $R=3$, et $(\Delta)$ la droite passant par le point $A$ et de vecteur directeur $\vec u(2,-2,1)$
 - 1) a) (0,25) Calculer la distance $\Omega A$
@@ -74,6 +78,8 @@
 - b) (0,5) Calculer la probabilité d'obtenir au moins deux boules vertes.
 
 ## SExp 2023, session de rattrapage (element/142250, upload 85161, p. 2 et 3)
+
+> Second lecteur, 24 décembre 2026 : la partie **géométrie** (exercice 2) comparée mot pour mot au scan (upload 85161, page 0002), barèmes compris : conforme. L'exercice de probabilités reste à relire.
 
 **Exercice 2 (3points) :** Dans l'espace rapporté à un repère orthonormé direct $(O,\vec i,\vec j,\vec k)$, on considère les points $A(2,1,2)$ ; $B(-2,0,5)$ ; $C(4,-5,7)$ et $\Omega(1,-1,0)$. On pose $\vec u=\overrightarrow{\Omega A}$. Soit $(S)$ la sphère de centre $\Omega$ et de rayon $R=3$
 - 1) a) (0,5) Montrer que $\overrightarrow{AB}\wedge\overrightarrow{AC}=13\vec u$ et déduire que les points A , B et C ne sont pas alignés.
@@ -98,6 +104,8 @@
 - d) (0,5) Quelle est la probabilité d'obtenir au moins une boule noire ?
 
 ## SExp 2024, session de rattrapage (element/145811, upload 87502, p. 2 et 3)
+
+> Second lecteur, 24 décembre 2026 : la partie **géométrie** (exercice 1) comparée mot pour mot au scan (upload 87502, page 0002), barèmes compris : conforme. L'exercice de probabilités reste à relire.
 
 **Exercice 1 (3points) :** Dans l'espace rapporté à un repère orthonormé $(O,\vec i,\vec j,\vec k)$, on considère les deux points $A(1,1,0)$ et $\Omega(-1,1,-2)$ et le plan $(P)$ d'équation $x+z-1=0$
 - 1) a) (0,5) Vérifier que $A$ est un point du plan $(P)$ et donner un vecteur normal de $(P)$.

@@ -50,9 +50,11 @@ import { EXERCICES as integrationParties } from "./integration-parties.js";
 import { EXERCICES as biometrie } from "./biometrie.js";
 import { EXERCICES as cycles } from "./cycles.js";
 import { EXERCICES as eaux } from "./eaux.js";
+import { EXERCICES as plansSpheres } from "./plans-spheres.js";
 import { EXERCICES as climat } from "./climat.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 import { EXERCICES as particuleChargee } from "./particule-chargee.js";
+import { EXERCICES as oscillateurElastique } from "./oscillateur-elastique.js";
 import { EXERCICES as dechets } from "./dechets.js";
 import { EXERCICES as denombrement } from "./denombrement.js";
 import { EXERCICES as conditionnelles } from "./conditionnelles.js";
@@ -102,9 +104,11 @@ export const CATALOGUE = {
   biometrie,
   cycles,
   eaux,
+  "plans-spheres": plansSpheres,
   climat,
   "mouvement-plan": mouvementPlan,
   "particule-chargee": particuleChargee,
+  "oscillateur-elastique": oscillateurElastique,
   dechets,
   denombrement,
   conditionnelles,
