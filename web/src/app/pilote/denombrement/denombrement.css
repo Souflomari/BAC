@@ -1,0 +1,26 @@
+/* Leçon « Compter un tirage » (dénombrement) : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="denombrement"] ; couleurs : jetons seulement. */
+
+/* texte de scène : la taille vient de la scène (grande, elle se lit au téléphone) */
+.pilote[data-pilote="denombrement"] [data-pilote-scene] .dn-f { font-weight: 600; }
+.pilote[data-pilote="denombrement"] [data-pilote-scene] .dn-p { font-weight: 400; }
+.pilote[data-pilote="denombrement"] [data-pilote-scene] .dn-boule { stroke: var(--st-ink); stroke-width: 2.5; }
+
+/* les deux rangées de fils (la case choisie), les listes de nombres à relier : en contour, le noir plein est à « Suivant » */
+.pilote[data-pilote="denombrement"] .dn-fils { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 4px; }
+.pilote[data-pilote="denombrement"] .dn-listes { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilote[data-pilote="denombrement"] .dn-listes[hidden] { display: none; }
+.pilote[data-pilote="denombrement"] :is(.dn-fil, .dn-liste).ctl-btn { font: 600 1.0625rem/1.2 var(--font-ui); min-width: 0; min-height: 44px; margin: 0; padding: 6px 12px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="denombrement"] .dn-liste.ctl-btn { flex: 1 0 auto; min-width: 84px; }
+.pilote[data-pilote="denombrement"] :is(.dn-fil, .dn-liste).ctl-btn:hover:not(:disabled) { background: var(--color-surface-container-low); }
+.pilote[data-pilote="denombrement"] .dn-fil.ctl-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-text-primary); background: var(--color-surface-container-low); }
+.pilote[data-pilote="denombrement"] :is(.dn-fil, .dn-liste).ctl-btn:disabled { opacity: .4; cursor: default; }
+.pilote[data-pilote="denombrement"] :is(.dn-fil, .dn-liste).ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* les lignes d'un sujet */
+.pilote[data-pilote="denombrement"] .dn-src { margin: 12px 0 0; font-size: 0.9375rem; color: var(--color-text-secondary); }
+.pilote[data-pilote="denombrement"] .dn-cite { margin: 6px 0 10px; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="denombrement"] .dn-cite p { margin: 4px 0; }
+.pilote[data-pilote="denombrement"] .dn-couple .dn-src { margin: 0; }
+.pilote[data-pilote="denombrement"] .dn-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="denombrement"] .dn-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }

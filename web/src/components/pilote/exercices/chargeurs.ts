@@ -54,6 +54,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   "mouvement-plan": () => import("./mouvement-plan.js"),
   "particule-chargee": () => import("./particule-chargee.js"),
   dechets: () => import("./dechets.js"),
+  denombrement: () => import("./denombrement.js"),
 };
 
 /** Les gabarits générés de la leçon ; une liste vide pour un nom inconnu. */
