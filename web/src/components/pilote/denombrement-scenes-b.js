@@ -61,8 +61,8 @@ export function scenesB(ctx, O) {
         setFx(b.t, t); show(b.o, on ? u01(p.so) : 0);
       });
       this.nm.forEach((t, r) => { const x = nommee && U.rows[r]; setFx(t, x ? U.rows[r][0] : ""); t.setAttribute("x", f1(x0 + 184)); t.setAttribute("y", f1(y0 + 78 + r * DY)); });
-      const yl = y0 + H + (pm ? 96 : 56), pas = p.l.some((x) => /[_^]/.test(x)) ? 64 : 46; // sous les brins du pompon ; plus d’air quand une ligne porte indices et exposants
-      this.L.forEach((t, i) => { setFx(t, p.l[i] || ""); t.setAttribute("y", f1(yl + i * pas)); show(t, p.l[i] ? u01(p.n - i) : 0); });
+      const yl = y0 + H + (pm ? 96 : 56); // sous les brins du pompon
+      this.L.forEach((t, i) => { setFx(t, p.l[i] || ""); t.setAttribute("y", f1(yl + i * 46)); show(t, p.l[i] ? u01(p.n - i) : 0); });
       show(this.P.G, pm ? 1 : 0); if (pm) this.P.set(U.pompon);
     },
   });
