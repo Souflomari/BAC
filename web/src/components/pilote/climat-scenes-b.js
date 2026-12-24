@@ -92,7 +92,7 @@ export function scenesB(ctx, O) {
       E("path", { d: "M208 392 q-20 -40 12 -70 q30 -34 90 -44", class: "k-dim nofill", "stroke-width": 9, "stroke-linecap": "round" }, g); fleche(g, 340, 268, 480, 250, "dim", 6); fx(g, 400, 214, "vent", "cl-p s-dim", "middle");
       nuage(g, 660, 270, 1.35); for (let i = 0; i < 9; i++) E("line", { x1: 560 + i * 32, y1: 300 + (i % 2) * 20, x2: 550 + i * 32, y2: 350 + (i % 2) * 20, class: "k-ink", "stroke-width": 5, "stroke-linecap": "round" }, g);
       [500, 570, 640].forEach((x, i) => sapin(g, x, 578, 1.1 + (i % 2) * 0.15)); E("path", { d: "M730 582 Q840 650 960 582 Z", class: "cl-eau k-ink", "stroke-width": 4 }, g); fx(g, 845, 672, "lac de pêche", "cl-p s-ink", "middle"); fx(g, 570, 632, "forêt", "cl-p s-ink", "middle");
-      this.ox = E("g", {}, g); fx(this.ox, 60, 270, "oxydes de soufre", "cl-n s-a"); fx(this.ox, 60, 308, "et d’azote", "cl-n s-a");
+      this.ox = E("g", {}, g); fx(this.ox, 40, 246, "oxydes de soufre", "cl-n s-a"); fx(this.ox, 40, 284, "et d’azote", "cl-n s-a");
     },
     /* cinq énergies */
     energies(g) {
