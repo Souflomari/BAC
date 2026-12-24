@@ -112,7 +112,7 @@ export const EXERCICES = [
       if (h.pick([true, false])) {
         const [k, a, c] = tirer(() => [h.pick([1, 2]), h.int(4, 30), h.int(2, 9)], ([k, a, c]) => { const e = [k * a - (6 - k) * c, 6], z = (c * (6 - k)) / k; return Number.isInteger(z) && z !== a && a !== c && e[0] % 6 !== 0 && loin(e, [a - c, 2], [k * a + (6 - k) * c, 6], [k, 6], [k * a - k * c, 6], [(6 - k) * a - k * c, 6]); });
         const G = depuis(suiteDe(1, 6).map((f) => (f > 6 - k ? a : -c))), e = esp(G), z = (c * (6 - k)) / k, faces = k === 1 ? "6" : "5 ou 6";
-        const o = (u, v, s) => `$p(G=${a})=\\frac{${u}}{6}$ et ${"$"}{p(G=${s < 0 ? "-" : ""}${c})=\\frac{${v}}{6}}$`;
+        const o = (u, v, s) => `$p(G=${a})=${u}/6$ et ${"$"}{p(G=${s < 0 ? "-" : ""}${c})=${v}/6}$`;
         return {
           enonce: `<p>On lance un dé équilibré. Si l’on obtient ${faces}, on gagne ${a} points. Sinon, on perd ${c} points.</p><p>$G$ est le nombre de points gagnés en une partie. Une perte se compte avec un signe moins.</p>`,
           questions: [

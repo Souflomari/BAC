@@ -526,7 +526,7 @@ Trois lecteurs neufs : la science, les exercices, le navigateur. Chaque constat 
 | `bac-esperance`, `longue`, formules courtes | options plus larges que l'écran à 360 px, « 2 000 » et « p(X=2) = 2/15 » coupés en fin de ligne | une fraction ; rien ne se coupe |
 | `chemin`, `seul-param` | une phrase dite deux fois ; « sans aide », alors que l'aide est là | phrases changées |
 | liens vers les leçons 1 et 2 | ils ressemblaient au texte | soulignés |
-| exercices 2, 5 et 7 | fractions qui se touchaient à 360 px ; « en route » pour des cartes prises ensemble ; une égalité coupée | fractions plus petites ; cartes prises une à une ; deux lignes |
+| exercices 2, 5 et 7 | fractions qui se touchaient à 360 px ; « en route » pour des cartes prises ensemble ; une égalité coupée | fractions écrites 2/6 ; cartes prises une à une ; deux lignes |
 
 ### Laissé, avec la raison
 
