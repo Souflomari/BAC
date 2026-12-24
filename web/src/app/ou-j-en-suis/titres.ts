@@ -48,6 +48,7 @@ export const TITRES_LECONS: Record<string, string> = {
   climat: "L’air, le climat et l’énergie nucléaire",
   "mouvement-plan": "Mouvement plan : le projectile",
   "particule-chargee": "La particule chargée dans un champ uniforme",
+  "oscillateur-elastique": "L’oscillateur élastique",
   dechets: "Les ordures ménagères",
   denombrement: "Compter un tirage",
 };
