@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-47 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+48 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -50,7 +50,7 @@ dit quand une leçon est finie.
    `dechets` et `eaux` (SVT, filière PC) sont faites ; `climat` est en cours.
    **Probabilités et géométrie dans l'espace** (maths, encore à l'ancien format sur le site) : six plans prêts, partis de
    [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
-   [`denombrement`](refonte/specs/denombrement.md) (en cours), puis [plans et sphères](refonte/specs/geometrie-plans-spheres.md),
+   [`denombrement`](refonte/specs/denombrement.md) (en cours), [plans et sphères](refonte/specs/geometrie-plans-spheres.md) (faite), puis
    [probabilités conditionnelles](refonte/specs/probabilites-conditionnelles.md),
    [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md),
    [compléments SM](refonte/specs/probabilites-sm.md). Les leçons de 40 étapes ne sont pas coupées en deux (décidé le

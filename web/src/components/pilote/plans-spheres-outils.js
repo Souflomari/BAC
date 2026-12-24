@@ -45,7 +45,7 @@ export const droiteSphere = (A, u, S) => { const w = vec(S.O, A); return { a: no
 
 /* ---------- écritures ---------- */
 export const co = (M) => `(${M.map(sq).join(" ; ")})`;
-export const texco = (M) => `(${M.map(texq).join("\\,;\\,")})`;
+export const texco = (M) => { const f = M.some((x) => Q(x)[1] !== 1); return `${f ? "\\left" : ""}(${M.map(texq).join("\\,;\\,")}${f ? "\\right" : ""})`; };
 /** « x − 2y + 2z − 5 = 0 » ; `f` met en forme la lettre (*x* dans une scène, x en TeX) */
 export const ligne = (coefs, f = (l) => `*${l}*`, moins = "−") => {
   const L = ["x", "y", "z", ""], out = [];

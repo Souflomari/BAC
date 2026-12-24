@@ -458,3 +458,19 @@ Tous les calculs refaits à la main : justes. Corrigé avant d'écrire :
 - **Option seule de son camp** (oui contre deux non) : `dedans`, `deux-plans`, `un-seul-t`, `bac-h`, `seul-centre` ont des questions et des options nouvelles.
 - **Forme** : `seul-deux-plans` (trois options de même longueur) ; la place de l'option vraie varie d'un pari à l'autre ; `orange` marque son option vraie et la tranche à `coupe`.
 - **Dehors faute de source** : le niveau où s'enseignent les coordonnées de l'espace ; tout point de barème pour la phrase de comparaison.
+
+### Écarts entre ce plan et la leçon écrite (24 décembre 2026)
+
+Quand les deux diffèrent, la leçon fait foi. Les raisons viennent des contrôles et des captures :
+- **Leurres** : `rayon`, 3ᵉ option « R² = 5 − 4 − 1 − 9 » ; `pied`, 3ᵉ « (5 + t) + (−3 − 2t) + (6 + 2t) − 5 = 0 » ;
+  `seul-deux-plans`, 3ᵉ « (Q) ⊥ (ABC) » ; `plus-court`, « Elle est égale à CA », sans justification.
+- **Questions sans oui ni non** : `un-seul-t` demande ce que donne t = 1 pour les autres lignes ; `seul-centre` demande quel
+  argument répond ; `vide` propose trois ensembles de points.
+- **Après la réponse** : `deux-plans` ajoute la règle des plans parallèles (normales colinéaires), utile aux exercices.
+- **Exercices** : dans un tirage tangent de G7, le rayon est demandé et n'est pas donné ; les rayons de G6 varient ; un leurre du
+  centre part dans le mauvais sens le long de la normale quand H est fractionnaire.
+- **Relecture des exercices** : la normale (2 ; 3 ; 6) est retirée (centres en septièmes) ; une droite qui passe par l'origine est
+  refusée (point et direction échangés y donnent la même droite) ; G4 demande l'ensemble « MA⃗ · MB⃗ = 0 » (2.2.5) ; (Δ) est
+  définie dans l'énoncé de G7, dont la figure la nomme.
+- **Relecture de la science** : le point de `un-seul-t` s'appelle F (E sert à `signe`) ; le nom (Δ) n'apparaît sur la sphère qu'à
+  partir de `bac-h` ; fiche `colineaires` ajoutée ; les traits pleins du cercle suivent sa vraie partie visible.

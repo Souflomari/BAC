@@ -11,6 +11,7 @@ const L = {
   "un signe perdu": SIGNE, "le produit scalaire pris pour un vecteur": VECTEUR, "vecteur normal confondu avec le point ou un autre vecteur": NORMAL, "point et direction échangés": ECHANGE, "une valeur de t oubliée ou inventée": UNT,
   "la distance prise jusqu’au point donné": DONNE, "formule de la distance mal formée": FORMULE, "centre ou rayon mal lu": CR, "diamètre et centre confondus": DIAM, "rayon du cercle mal calculé": PYTH, "centre du cercle mal placé": CENTRE,
   "un seul plan vérifié": SEUL, "position mal lue": POS, "sommes et produits échangés": VECTEUR, "signe et angle mal reliés": ANGLE,
+  "départ oublié ou mauvais point de départ": ECHANGE, "terme constant oublié": "i",
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/plans-spheres.js");
 export default {

@@ -47,7 +47,7 @@ export const PLANS_SPHERES: CatalogueLecon = {
     droite: { capacites: DROITE, juste: 0, options: [{ t: "x = 5 + t ; y = −3 − 2t ; z = 6", e: "aucune" }, { t: "x = 1 + 5t ; y = −2 − 3t ; z = 2", e: "esp.point-direction" }, { t: "x = 5 + 2t ; y = −3 + 2t ; z = 6", e: "esp.normal-autre" }] },
     "un-seul-t": { capacites: DROITE, juste: 0, options: [{ t: "y est bon, z est faux", e: "aucune" }, { t: "z est bon, y est faux", e: "esp.signe-perdu" }, { t: "y et z sont bons", e: "esp.t-commun" }] },
     pied: { capacites: DROITE, juste: 0, options: [{ t: "(5 + t) − 2(−3 − 2t) + 2(6 + 2t)", e: "aucune" }, { t: "(5 + t) − 2(−3 − 2t) + 2(6 + 2t)", e: "inattention" }, { t: "(5 + t) + (−3 − 2t) + (6 + 2t) −", e: "esp.normal-autre" }] },
-    "plus-court": { capacites: [], juste: null, options: [{ t: "Elle est plus petite que CA", e: "aucune" }, { t: "Elle vaut CA, puisque A est dans", e: "aucune" }, { t: "Elle change selon le point A cho", e: "aucune" }] },
+    "plus-court": { capacites: [], juste: null, options: [{ t: "Elle est plus petite que CA", e: "aucune" }, { t: "Elle est égale à CA", e: "aucune" }, { t: "Elle change selon le point A cho", e: "aucune" }] },
     distance: { capacites: DIST, juste: 0, options: [{ t: "18 / ‖n⃗‖", e: "aucune" }, { t: "18 / ‖n⃗‖²", e: "esp.distance-formule" }, { t: "18 × ‖n⃗‖", e: "esp.distance-formule" }] },
     signe: { capacites: DIST, juste: 0, options: [{ t: "2", e: "aucune" }, { t: "−2", e: "esp.distance-formule" }, { t: "6", e: "esp.distance-formule" }] },
     sphere: { capacites: SPHERE, juste: 0, options: [{ t: "(x − 1)² + (y + 2)² + z² = 9", e: "aucune" }, { t: "(x − 1)² + (y + 2)² + z² = 3", e: "esp.centre-rayon" }, { t: "(x + 1)² + (y − 2)² + z² = 9", e: "esp.centre-rayon" }] },
@@ -66,7 +66,7 @@ export const PLANS_SPHERES: CatalogueLecon = {
     "bac-copie": { capacites: DIST, juste: 0, options: [{ t: "|4 + 2 + 0 + 3| / √(4 + 4 + 1)", e: "aucune" }, { t: "|4 − 2 + 0 + 3| / √(4 + 4 + 1)", e: "esp.signe-perdu" }, { t: "|4 + 2 + 0| / √(4 + 4 + 1)", e: "esp.distance-formule" }] },
     "bac-droite": { capacites: DROITE, juste: 0, options: [{ t: "x = 2 + 2t ; y = −1 − 2t ; z = t", e: "aucune" }, { t: "x = −1 + 2t ; y = −2t ; z = −1 +", e: "esp.point-direction" }, { t: "x = 2 + 2t ; y = −2 − t ; z = 1", e: "esp.point-direction" }] },
     "bac-h": { capacites: DROITE, juste: 0, options: [{ t: "t = −1", e: "aucune" }, { t: "t = 1", e: "esp.signe-perdu" }, { t: "Aucun t", e: "esp.t-commun" }] },
-    "bac-mediatrice": { capacites: SCAL, juste: 0, options: [{ t: "(Δ) est orthogonale à (AB) et pa", e: "aucune" }, { t: "(Δ) est orthogonale à (AB) et pa", e: "aucune" }, { t: "(Δ) passe par Ω et par le milieu", e: "aucune" }] },
+    "bac-mediatrice": { capacites: SCAL, juste: 0, options: [{ t: "(Δ) est orthogonale à (AB) et pa", e: "aucune" }, { t: "(Δ) est orthogonale à (AB) et el", e: "aucune" }, { t: "(Δ) passe par Ω et elle passe pa", e: "aucune" }] },
     "seul-h": { capacites: DROITE, juste: 0, options: [{ t: "(−2/5 ; 1 ; 19/5)", e: "aucune" }, { t: "(22/5 ; 1 ; 1/5)", e: "esp.signe-perdu" }, { t: "(−2/5 ; 0 ; 19/5)", e: "inattention" }] },
     "seul-tangent": { capacites: DIST, juste: 0, options: [{ t: "3", e: "aucune" }, { t: "15", e: "esp.distance-formule" }, { t: "15/7", e: "esp.distance-formule" }] },
     "seul-contact": { capacites: DIST, juste: 0, options: [{ t: "En H", e: "aucune" }, { t: "En A", e: "esp.centre-cercle" }, { t: "En Ω", e: "esp.centre-cercle" }] },
@@ -78,8 +78,8 @@ export const PLANS_SPHERES: CatalogueLecon = {
     "orthogonaux": {
       capacites: ["maths-sexp 2.1.1", "maths-sexp 2.1.2", "maths-sexp 2.1.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "sommes et produits échangés": "esp.scalaire-vecteur",
         "le produit scalaire pris pour un vecteur": "esp.scalaire-vecteur",
+        "sommes et produits échangés": "esp.scalaire-vecteur",
         "un signe perdu": "esp.signe-perdu",
         "signe et angle mal reliés": "esp.signe-angle",
       },
@@ -87,8 +87,8 @@ export const PLANS_SPHERES: CatalogueLecon = {
     "plan": {
       capacites: ["maths-sexp 2.2.1", "maths-sexp 2.1.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "vecteur normal confondu avec le point ou un autre vecteur": "esp.normal-autre",
         "un signe perdu": "esp.signe-perdu",
+        "vecteur normal confondu avec le point ou un autre vecteur": "esp.normal-autre",
       },
     },
     "droite-et-plan": {
@@ -97,6 +97,7 @@ export const PLANS_SPHERES: CatalogueLecon = {
         "point et direction échangés": "esp.point-direction",
         "vecteur normal confondu avec le point ou un autre vecteur": "esp.normal-autre",
         "un signe perdu": "esp.signe-perdu",
+        "départ oublié ou mauvais point de départ": "esp.point-direction",
       },
     },
     "sphere": {
@@ -111,8 +112,8 @@ export const PLANS_SPHERES: CatalogueLecon = {
       erreurs: {
         "formule de la distance mal formée": "esp.distance-formule",
         "rayon du cercle mal calculé": "esp.rayon-cercle",
-        "un signe perdu": "esp.signe-perdu",
         "centre du cercle mal placé": "esp.centre-cercle",
+        "un signe perdu": "esp.signe-perdu",
         "position mal lue": "esp.position",
         "la distance prise jusqu’au point donné": "esp.distance-point-donne",
       },
@@ -120,6 +121,7 @@ export const PLANS_SPHERES: CatalogueLecon = {
     "droite-et-sphere": {
       capacites: ["maths-sexp 2.2.6"], niveau: 2, optionsQcm: 3,
       erreurs: {
+        "terme constant oublié": "inattention",
         "un signe perdu": "esp.signe-perdu",
         "une valeur de t oubliée ou inventée": "esp.t-commun",
         "centre ou rayon mal lu": "esp.centre-rayon",
@@ -132,6 +134,7 @@ export const PLANS_SPHERES: CatalogueLecon = {
         "vecteur normal confondu avec le point ou un autre vecteur": "esp.normal-autre",
         "formule de la distance mal formée": "esp.distance-formule",
         "point et direction échangés": "esp.point-direction",
+        "départ oublié ou mauvais point de départ": "esp.point-direction",
         "centre du cercle mal placé": "esp.centre-cercle",
         "centre ou rayon mal lu": "esp.centre-rayon",
         "rayon du cercle mal calculé": "esp.rayon-cercle",

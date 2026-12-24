@@ -44,7 +44,7 @@ return monterLecon(root, (ctx) => {
     scalaire: { ti: "Deux vecteurs", w0: 250, rows: [{ c: ["", "1", "2", "3"] }, { c: ["*u⃗*", ...SC.u.map(sq)] }, { c: ["*v⃗*", ...SC.v.map(sq)] }, { n: 1, fort: 1, c: ["produits", ...SC.u.map((x, i) => sq(x * SC.v[i]))] }] },
     equation: { ti: "Un plan, un point quelconque", lignes: [{ t: `A${co(A)}` }, { t: `*n⃗*${co(n)}` }, { t: "M(*x* ; *y* ; *z*)" }, { n: 1, fort: 1, t: eqP }] },
     normal: { ti: "Un plan", lignes: [{ t: "3*x* − *z* + 4 = 0" }, { n: 1, fort: 1, t: "3*x* + 0*y* − 1*z* + 4 = 0" }] },
-    un: { ti: "Une droite, un point", lignes: [{ t: drS(C, n) }, { t: "E(6 ; −5 ; 10)" }, { n: 1, fort: 1, t: `*t* = 1 donne ${co(plus(C, n, 1))}` }] },
+    un: { ti: "Une droite, un point", lignes: [{ t: drS(C, n) }, { t: "F(6 ; −5 ; 10)" }, { n: 1, fort: 1, t: `*t* = 1 donne ${co(plus(C, n, 1))}` }] },
     distance: { ti: "De C au plan", su: eqP, lignes: [{ t: `C${co(C)}` }, { petit: 1, t: `${DC.v} : l’équation du plan, où l’on a mis C` }, { petit: 1, t: `${DC.n2} = 1² + (−2)² + 2² = ‖*n⃗*‖²` }] },
     rappel: { ti: "Un plan, un point", lignes: [{ t: `(*P*) : ${eqPlan(RAP.P)}` }, { t: `Ω${co(RAP.O)}` }, { n: 1, fort: 1, t: `*d*(Ω, (*P*)) = ${dRap.h}/3 = ${dRap.d}` }] },
     carre: { ti: "Une équation développée", lignes: [{ t: eqDev(DEV.k) }, { t: "*x*² − 4*x*" }, { n: 1, fort: 1, t: "*x*² − 4*x* = (*x* − 2)² − 4" }] },
@@ -62,7 +62,7 @@ return monterLecon(root, (ctx) => {
   };
   const FIN = [
     ["Le plan : un point et une normale.", "*AM⃗* · *n⃗* = 0 donne son équation"],
-    ["La distance : l’équation, puis ‖*n⃗*‖.", "on met le point dans l’équation, on divise"],
+    ["La distance : l’équation, puis ‖*n⃗*‖.", "le point dans l’équation, valeur absolue, on divise"],
     ["La sphère : le centre, puis *R*².", "on complète les trois carrés"],
     ["Couper : compare *ΩH* et *R*.", "*r*² = *R*² − *ΩH*², et le centre est en H"],
   ];
@@ -140,7 +140,7 @@ return monterLecon(root, (ctx) => {
       pari: { label: "À quel angle vaut-il 0 ?", ...BET([
         ["À 90°", "Oui : positif avant l’angle droit, négatif après.", 1],
         ["À 180°", "Là, le nombre est le plus négatif possible. Il passe par 0 bien avant."],
-        ["À 0°", "Là, les vecteurs ont la même direction : le nombre est le plus grand possible."],
+        ["À 0°", "Là, les vecteurs ont la même direction et le même sens : le nombre est le plus grand possible."],
       ]), reveal: [{ p: { th: 130 }, d: 2200 }, { p: { th: 90 }, d: 1200, w: 300 }],
       apres: { html: "<p>*u⃗* · *v⃗* = 0 : les vecteurs sont <b>[[orthogonal-perpendiculaire|orthogonaux]]</b>. Tourne *v⃗* pour le vérifier.</p>" } } },
     { cle: "mat", beat: 2, scene: "mat", set: SOL({ pen: 1, dt: 0.5, th: 0.5, tit: "Un mât planté dans le sol" }),
@@ -156,7 +156,7 @@ return monterLecon(root, (ctx) => {
       verifie: { label: "Que vaut *AM⃗* · *n⃗*, et où est M ?", reveal: [{ p: { m: 1 }, d: 1200 }], ...VF([
         [`${nAM} : M est dans le plan`, true, "Oui : 2 − 4 + 2 = 0. *AM⃗* est couché dans le plan."],
         ["8 : M est hors du plan", false, "Le deuxième produit est négatif : le total n’est pas 8.", "2 × (−2) fait combien ?"],
-        [`${nAM} : M est sur le mât`, false, "Sur le mât, *AM⃗* serait colinéaire à *n⃗*. Un produit nul dit l’angle droit.", "Quel angle le mât fait-il avec le sol ?"],
+        [`${nAM} : M est sur le mât`, false, "Sur le mât, *AM⃗* serait un multiple de *n⃗*. Un produit nul dit l’angle droit.", "Quel angle le mât fait-il avec le sol ?"],
       ]), apres: { html: "<p>M est dans le plan quand *AM⃗* · *n⃗* = 0, et seulement alors.</p>" } } },
     { cle: "equation", beat: 2, scene: "table", set: TAB("equation"), sujet: "écrire l’équation d’un plan",
       text: ["Même règle, avec un point quelconque M.", "On écrit que *AM⃗* · *n⃗* est nul."],
@@ -178,7 +178,7 @@ return monterLecon(root, (ctx) => {
         ["(1 ; 2 ; 1) · (1 ; 0 ; −1)", true, "Oui : 1 + 0 − 1 = 0. Les normales sont à angle droit, les plans aussi."],
         ["(1 ; 2 ; 1) · (1 ; −1 ; 3)", false, "Le second vecteur normal est mal lu : pas de *y*, et 3 n’est devant rien.", "Relis les nombres devant *x*, *y*, *z*."],
         ["(1 ; 2 ; 1) = *k* × (1 ; 0 ; −1)", false, "Des normales colinéaires, ce sont des plans parallèles.", "Deux murs face à face : que dire de leurs normales ?"],
-      ]), apres: { html: "<p>Deux plans sont perpendiculaires quand leurs normales sont orthogonales. Ils sont parallèles quand leurs normales sont colinéaires.</p>" } } },
+      ]), apres: { html: "<p>Deux plans sont perpendiculaires quand leurs normales sont orthogonales. Ils sont parallèles quand leurs normales sont [[colineaires|colinéaires]].</p>" } } },
     { cle: "avancer", beat: 2, scene: "mat", ctl: "avance", set: SOL({ n: 0, a: 0, c: 1, nc: 1, vt: 0, t: 0, tit: `Depuis C${co(C)}`, sub: `*n⃗*${co(n)}` }), seq: [{ p: { vt: 1 }, d: 300, w: 300 }, { p: { t: 1 }, d: 1100 }], sujet: "avancer de t fois un vecteur",
       text: [`Un point C est au-dessus d’un plan. On se déplace depuis C, le long de *n⃗*.`, { t: `Avec *t* = 1, on ajoute une fois *n⃗* : on arrive en ${co(plus(C, n, 1))}.`, a: 1 }],
       verifie: { label: "Où est-on avec *t* = −1 ?", reveal: [{ p: { t: -1 }, d: 1600 }], ...VF([
@@ -196,10 +196,10 @@ return monterLecon(root, (ctx) => {
         [dr(C, AM), false, "Cette direction est couchée dans le plan : la droite lui serait parallèle.", "Quel vecteur est perpendiculaire au plan ?"],
       ]), apres: { tex: [[texDroite(C, n), `x = 5 + t ; y = −3 − 2t ; z = 6 + 2t (t ∈ ℝ)`]], html: "<p>La normale du <b>plan</b> est la direction de la <b>droite</b> qui lui est perpendiculaire.</p>" } } },
     { cle: "un-seul-t", beat: 3, scene: "table", set: TAB("un"), sujet: "dire si un point est sur une droite",
-      text: ["Voici la droite, et un point E.", "Pour E, *x* = 6 donne *t* = 1."],
+      text: ["Voici la droite, et un point F.", "Pour F, *x* = 6 donne *t* = 1."],
       verifie: { label: "Que donne *t* = 1 pour les autres lignes ?", reveal: rv(), ...VF([
-        ["*y* est bon, *z* est faux", true, "Oui : *z* vaudrait 8, pas 10. E n’est pas sur la droite : un seul *t* doit donner les trois coordonnées."],
-        ["*z* est bon, *y* est faux", false, "Avec *t* = 1, *y* vaut −3 − 2 = −5 : c’est bien le *y* de E.", "Calcule −3 − 2 × 1."],
+        ["*y* est bon, *z* est faux", true, "Oui : *z* vaudrait 8, pas 10. F n’est pas sur la droite : un seul *t* doit donner les trois coordonnées."],
+        ["*z* est bon, *y* est faux", false, "Avec *t* = 1, *y* vaut −3 − 2 = −5 : c’est bien le *y* de F.", "Calcule −3 − 2 × 1."],
         ["*y* et *z* sont bons", false, "Deux lignes sur trois sont d’accord, *x* et *y*. Pas la dernière.", "Calcule *z* pour *t* = 1."],
       ]) } },
     { cle: "pied", beat: 3, scene: "mat", set: SOL({ c: 1, dr: 1, a: 0, tit: "La droite perce le plan", sub: eqP }), sujet: "le point où une droite perce un plan",
@@ -214,13 +214,13 @@ return monterLecon(root, (ctx) => {
         ["(5 + *t*) + (−3 − 2*t*) + (6 + 2*t*) − 5 = 0", false, "Les nombres devant *y* et *z* ont disparu.", "Quels nombres sont devant *x*, *y*, *z* ?"],
       ]), apres: { html: "<p>*t* est négatif : de C au plan, on va dans le sens contraire de *n⃗*. Contrôle : 3 − 2 + 4 − 5 = 0.</p>" } } },
     { cle: "plus-court", beat: 3, scene: "mat", set: SOL({ c: 1, ca: 1, tit: "Un point et un plan" }),
-      text: ["A est un point du plan. C n’y est pas.", "On mesure la longueur CA."],
+      text: ["A est un point du plan. C n’est pas dans le plan, ni juste au-dessus de A.", "On mesure la longueur CA."],
       pari: { label: "Que dire de la distance de C au plan ?", ...BET([
         ["Elle est plus petite que CA", "Oui : on garde le chemin le plus court. Il va en H, le pied de la perpendiculaire.", 1],
-        ["Elle vaut CA, puisque A est dans le plan", "A est un point parmi une infinité. Un autre est plus proche de C."],
+        ["Elle est égale à CA", "A est un point parmi une infinité. Un autre est plus proche de C."],
         ["Elle change selon le point A choisi", "CA change avec A. La distance au plan, elle, est celle du point le plus proche : il n’y en a qu’un."],
       ]), reveal: [{ p: { hh: 1, ch: 1 }, d: 1400 }],
-      apres: { html: `<p>De C à H : deux fois *n⃗*. La longueur de *n⃗*, sa <b>norme</b>, est ‖*n⃗*‖ = √(1 + 4 + 4) = ${nn}. Donc CH = ${DC.d}.</p>` } } },
+      apres: { html: `<p>De C à H, on fait deux pas, chacun long comme *n⃗*. La longueur de *n⃗*, sa <b>norme</b>, est <span style="white-space:nowrap">‖*n⃗*‖ = √(1 + 4 + 4)</span> = ${nn}. Donc CH = ${DC.d}.</p>` } } },
     { cle: "distance", beat: 3, scene: "table", set: TAB("distance"), sujet: "la distance d’un point à un plan",
       text: ["On veut un raccourci, sans chercher H.", "On repart de l’équation en *t*."],
       deriv: [
@@ -232,7 +232,7 @@ return monterLecon(root, (ctx) => {
         ["18 / ‖*n⃗*‖", true, "Oui : une norme se simplifie. 18/3 = 6, comme CH."],
         ["18 / ‖*n⃗*‖²", false, "C’est |*t*|, le nombre de pas : 2. Un pas mesure ‖*n⃗*‖.", "Multiplie |*t*| par ‖*n⃗*‖."],
         ["18 × ‖*n⃗*‖", false, "Cela donne 54, et CH vaut 6.", "Multiplie |*t*| par ‖*n⃗*‖, puis simplifie."],
-      ]), apres: { tex: [[tx`d(M,(P))=\dfrac{|ax_M+by_M+cz_M+d|}{\sqrt{a^2+b^2+c^2}}`, "d(M, (P)) = |a·x + b·y + c·z + d| / √(a² + b² + c²)"]], html: "<p>En haut : M dans l’équation du plan. En bas : la norme de *n⃗*. C’est la [[distance-point-plan|distance d’un point à un plan]].</p>" } } },
+      ]), apres: { tex: [[tx`d(M,(P))=\dfrac{|ax_M+by_M+cz_M+d|}{\sqrt{a^2+b^2+c^2}}`, "d(M, (P)) = |a·x + b·y + c·z + d| / √(a² + b² + c²)"]], html: "<p>Ici, M est un point quelconque, et (*P*) a pour équation *ax* + *by* + *cz* + *d* = 0. En haut : les coordonnées de M dans l’équation. En bas : la norme de *n⃗*. C’est la [[distance-point-plan|distance d’un point à un plan]].</p>" } } },
     { cle: "signe", beat: 3, scene: "mat", set: SOL({ a: 0, n: 1, e: 1, tit: `E${co(PE)}`, sub: eqP }), sujet: "le signe dans la distance",
       text: ["E est de l’autre côté du plan.", `L’équation, avec E, donne 1 − 0 − 2 − 5 = ${sq(DE.v)}.`],
       verifie: { label: "Quelle est la distance de E au plan ?", reveal: [{ p: { e2: 1 }, d: 900 }], ...VF([
@@ -272,7 +272,7 @@ return monterLecon(root, (ctx) => {
       ]) } },
     { cle: "rayon", beat: 4, scene: "table", set: TAB("rayon"), sujet: "lire le rayon d’une sphère",
       text: ["Chaque carré complété ajoute un nombre : on le retire aussitôt.", "Il reste à passer les nombres à droite."],
-      deriv: [{ tex: tx`(x-2)^2-4+(y+1)^2-1+(z-3)^2-9+5=0`, alt: "(x − 2)² − 4 + (y + 1)² − 1 + (z − 3)² − 9 + 5 = 0", r: "les trois carrés, et le 5 de départ" }],
+      deriv: [{ tex: tx`\begin{aligned}&(x-2)^2-4+(y+1)^2-1\\&\quad+(z-3)^2-9+5=0\end{aligned}`, alt: "(x − 2)² − 4 + (y + 1)² − 1 + (z − 3)² − 9 + 5 = 0", r: "les trois carrés, et le 5 de départ" }],
       verifie: { label: "Quelle ligne donne *R*² ?", reveal: rv(), ...VF([
         ["*R*² = 4 + 1 + 9 − 5", true, "Oui : *R*² = 9, donc *R* = 3."],
         ["*R*² = 4 + 1 + 9 + 5", false, "Le 5 est à gauche : il change de signe en passant à droite.", "Dans « … + 5 = 0 », que devient le 5 à droite ?"],
@@ -286,7 +286,7 @@ return monterLecon(root, (ctx) => {
         ["Toute une sphère", false, "*R*² = −3 est impossible : le signe compte.", "Une somme de carrés peut-elle valoir −3 ?"],
       ]), apres: { html: "<p>Un nombre positif à droite : une sphère. Zéro : un seul point. Un nombre négatif : rien.</p>" } } },
     { cle: "angle-droit", beat: 4, scene: "coupe", set: COUPE({ dc: "vu", ph: 60, tit: "Voir [AB] à angle droit" }),
-      text: ["A et B sont fixes.", "On cherche les points M de l’espace tels que *MA⃗* · *MB⃗* = 0."],
+      text: ["A et B sont fixes.", "On cherche les points M de l’espace tels que <span style='white-space:nowrap'>*MA⃗* · *MB⃗* = 0</span>."],
       pari: { label: "Que forment-ils ?", ...BET([
         ["Le plan perpendiculaire à [AB] en son milieu", "C’est l’ensemble MA = MB : égales distances, pas angle droit."],
         ["La sphère de centre A qui passe par B", "Pour ces points, MA = AB. L’angle en M n’est pas droit."],
@@ -312,7 +312,7 @@ return monterLecon(root, (ctx) => {
         ["*r*² = 5² − 3²", true, "Oui : *ΩM* = 5 est l’hypoténuse. *r*² = 16, donc *r* = 4 cm."],
         ["*r*² = 5² + 3²", false, "*r* serait plus grand que le rayon de l’orange.", "Quel côté est l’hypoténuse ?"],
         ["*r* = 5 − 3", false, "2 cm, c’est ce qui dépasse du plan, le long de l’axe.", "Pythagore relie-t-il les longueurs, ou leurs carrés ?"],
-      ]), apres: { tex: [[tx`r=\sqrt{R^2-\Omega H^2}`, "r = √(R² − ΩH²)"]] } } },
+      ]), apres: { tex: [[tx`r=\sqrt{R^2-\Omega H^2}`, "r = √(R² − ΩH²)"]], html: "<p>Le bord de la tranche est un cercle : ce sont les points communs au plan et à la sphère.</p>" } } },
     { cle: "trois-cas", beat: 5, scene: "table", set: TAB("cas"), sujet: "compter les points communs",
       text: ["Une sphère a pour rayon 3.", "Un plan est à la distance 3 de son centre."],
       verifie: { label: "Combien de points communs ?", reveal: rv(1000), ...VF([
@@ -362,7 +362,7 @@ return monterLecon(root, (ctx) => {
         [dr(N24.A, N24.n), false, "La direction est bonne, mais elle part de A.", "Par quel point passe (Δ) ?"],
         [dr(N24.n, N24.O), false, "Le point et la direction sont échangés.", "Où es-tu quand *t* = 0 ?"],
       ]) } },
-    { cle: "bac-h", beat: 6, scene: "tranche", tag: SE + "2024 normale", set: T({ d: 3, plan: 1, axe: 1, tit: drS(N24.O, N24.n), sub: `(*P*) : ${eqPlan(N24.P)}` }), sujet: "le centre du cercle de coupe",
+    { cle: "bac-h", beat: 6, scene: "tranche", tag: SE + "2024 normale", set: T({ d: 3, plan: 1, axe: 1, lD: 1, tit: drS(N24.O, N24.n), sub: `(*P*) : ${eqPlan(N24.P)}` }), sujet: "le centre du cercle de coupe",
       text: ["Question 4 b), 0,5 point.", `« Montrer que le point *H*${virg(N24H.H)} est le centre du cercle (*Γ*) »`, "Le centre est le point commun à (Δ) et à (*P*)."],
       verifie: { label: "Pour quel *t* la droite (Δ) passe-t-elle par H ?", reveal: [{ p: { pH: 1 }, d: 500 }, { p: { disq: 1 }, d: 800 }], ...VF([
         [`*t* = ${sq(N24H.t)}`, true, "Oui : *x* = 0, *y* = 1, *z* = −1. Et 0 − 2 − 1 + 3 = 0 : H est aussi dans (*P*)."],
@@ -372,9 +372,9 @@ return monterLecon(root, (ctx) => {
     { cle: "bac-mediatrice", beat: 6, scene: "coupe", tag: SE + "2024 normale", set: COUPE({ dc: "med", lect: 0, tit: `A${co(N24.A)} · B${co(N24.B)}` }), sujet: "reconnaître une médiatrice",
       text: ["Question 4 c), 0,5 point.", "« Montrer que la droite (Δ) est une médiatrice du segment [*AB*] »"],
       verifie: { label: "Que faut-il montrer ?", reveal: [{ p: { rv: 1 }, d: 1000 }], ...VF([
-        ["(Δ) est orthogonale à (AB) et passe par son milieu", true, "Oui : *AB⃗* · *n⃗* = 4 − 4 + 0 = 0, et le milieu de [AB] est H(0 ; 1 ; −1)."],
-        ["(Δ) est orthogonale à (AB) et passe par Ω", false, "Rien ne dit alors qu’elle coupe [AB] en son milieu.", "Où une médiatrice coupe-t-elle le segment ?"],
-        ["(Δ) passe par Ω et par le milieu de [AB]", false, "Il manque l’angle droit.", "Quel angle une médiatrice fait-elle avec le segment ?"],
+        ["(Δ) est orthogonale à (AB) et passe par le milieu de [AB]", true, "Oui : *AB⃗* · *n⃗* = 4 − 4 + 0 = 0, et le milieu de [AB] est H(0 ; 1 ; −1)."],
+        ["(Δ) est orthogonale à (AB) et elle passe par Ω", false, "Rien ne dit alors qu’elle coupe [AB] en son milieu.", "Où une médiatrice coupe-t-elle le segment ?"],
+        ["(Δ) passe par Ω et elle passe par le milieu de [AB]", false, "Il manque l’angle droit.", "Quel angle une médiatrice fait-elle avec le segment ?"],
       ]) } },
     { cle: "seul-h", beat: 6, scene: "table", tag: SE + "2018 rattrapage", set: TAB("r18"), sujet: "le point où une droite perce un plan",
       text: ["À toi, maintenant. Question 3 b), 0,5 point.", "« Déterminer les coordonnées de *H* point d’intersection de la droite (Δ) et du plan (*P*) »"],
@@ -392,7 +392,7 @@ return monterLecon(root, (ctx) => {
       ]) } },
     { cle: "seul-contact", beat: 6, scene: "tranche", tag: SE + "2018 rattrapage", set: T({ d: 3, R: 3, da: 2.36, tit: `H${co(R18H.H)} · A${co(R18.A)}`, sub: `*d*(Ω, (*P*)) = ${R18D.d} et *R* = ${R18.R}` }), sujet: "le point de contact d’un plan tangent",
       text: ["Question 4 b), 0,75 point.", "« Montrer que le plan (*P*) est tangent à la sphère (*S*) en un point que l’on déterminera. »", "3 = *R* : le plan est tangent."],
-      verifie: { label: "En quel point ?", reveal: [{ p: { plan: 1 }, d: 800 }, { p: { pH: 1, pA: 1, axe: 1 }, d: 600 }], ...VF([
+      verifie: { label: "En quel point ?", reveal: [{ p: { plan: 1 }, d: 800 }, { p: { pH: 1, pA: 1, axe: 1, lD: 1 }, d: 600 }], ...VF([
         ["En H", true, "Oui : le point de contact est le pied de la perpendiculaire issue de Ω."],
         ["En A", false, `A est dans (*P*), mais *ΩA* = ${long(vec(R18.O, R18.A))}, plus que 3.`, "Quel point du plan est à la distance 3 de Ω ?"],
         ["En Ω", false, "Ω est le centre : il n’est ni sur la sphère, ni dans le plan.", "Quel point du plan est à la distance 3 de Ω ?"],
@@ -401,7 +401,7 @@ return monterLecon(root, (ctx) => {
       text: ["Un autre sujet. Question 3 c), 0,5 point.", "« Déterminer les deux valeurs de *a* pour lesquelles le plan (*P*_{a}) est tangent à la sphère (*S*). »"],
       verifie: { label: "Que trouves-tu ?", ...VF([
         ["*a* = 1 et *a* = 3", true, "Oui : 3*a* − 6 = 3 ou 3*a* − 6 = −3. Un plan de chaque côté."],
-        ["*a* = 2 et *a* = 3", false, "*a* = 2 donne *d* = 0 : le plan passe par le centre.", "|3*a* − 6| doit valoir *R*."],
+        ["*a* = 2 et *a* = 3", false, "*a* = 2 donne une distance nulle : le plan passe par le centre.", "|3*a* − 6| doit valoir *R*."],
         ["*a* = −3 et *a* = 3", false, "Pour *a* = −3, la distance vaut 15.", "Quels nombres ont pour valeur absolue 3 ?"],
       ]) } },
     { cle: "seul-centre", beat: 6, scene: "table", tag: SE + "2024 rattrapage", set: TAB("centre"), sujet: "le centre du cercle de coupe",
@@ -440,7 +440,8 @@ return monterLecon(root, (ctx) => {
   const mots = {
     coordonnees: { t: "repère orthonormé", d: "Trois axes perpendiculaires deux à deux, avec la même unité. Chaque point a trois coordonnées : *x*, *y*, *z*. L’idée de décrire les figures par des nombres vient de Descartes, en 1637." },
     "produit-scalaire": { t: "produit scalaire", d: "*u⃗* · *v⃗* = *xx*′ + *yy*′ + *zz*′, dans un repère orthonormé. C’est un nombre, qui peut être négatif." },
-    "vecteur-normal": { t: "vecteur normal", d: "Un vecteur non nul, perpendiculaire à toutes les droites du plan. Un plan en a une infinité, tous colinéaires." },
+    "vecteur-normal": { t: "vecteur normal", d: "Un vecteur non nul, orthogonal à toutes les droites du plan. Un plan en a une infinité, tous colinéaires." },
+    colineaires: { t: "vecteurs colinéaires", d: "Deux vecteurs de même direction : l’un est l’autre multiplié par un nombre. (2 ; −4 ; 4) et (1 ; −2 ; 2) sont colinéaires." },
     "representation-parametrique": { t: "représentation paramétrique", d: "Trois égalités qui donnent *x*, *y*, *z* en fonction d’un nombre *t*. On y lit un point (pour *t* = 0) et une direction (les nombres devant *t*)." },
     "distance-point-plan": { t: "distance d’un point à un plan", d: "La longueur du plus court chemin du point au plan. Elle va jusqu’au pied de la perpendiculaire. Elle est nulle quand le point est dans le plan." },
     sphere: { t: "sphère", d: "Tous les points de l’espace à la distance *R* d’un centre Ω. C’est la surface seule : le centre n’en fait pas partie." },
