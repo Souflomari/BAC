@@ -69,8 +69,8 @@ export const BACTERIES = [["P1", "0", "0"], ["P2", "1 à 1000", "1 à 1000"], ["
 export const STEP = [
   { nom: "DBO₅ (mg/L)", e: 455, s: 73, n: 10 },
   { nom: "DCO (mg/L)", e: 792, s: 100, n: 40 },
-  { nom: "Coliformes (/100 mL)", e: 1e7, s: 2e4, n: 1e3, t: ["10⁷", "2·10⁴", "≤ 10³"] },
-  { nom: "Streptocoques (/100 mL)", e: 1e7, s: 1e3, n: 1e3, t: ["10⁷", "10³", "≤ 10³"] },
+  { nom: "Coliformes (/100 mL)", e: 1e7, s: 2e4, n: 1e3, t: ["10⁷", "2·10⁴", "≤ 10³"] },
+  { nom: "Streptocoques (/100 mL)", e: 1e7, s: 1e3, n: 1e3, t: ["10⁷", "10³", "≤ 10³"] },
 ];
 
 /* ---------- ce qui s'accumule ---------- */

@@ -17,7 +17,7 @@ import { scenesC } from "./eaux-scenes-c";
 
 const FIN = [
   ["Trop de matière organique : le dioxygène manque.", "Des microbes l’oxydent, et ils respirent."],
-  ["Trop d’engrais : des algues, puis plus de dioxygène.", "Au fond, les algues mortes sont décomposées."],
+  ["Trop d’engrais : des algues, puis moins de dioxygène.", "Au fond, les algues mortes sont décomposées."],
   ["Un toxique s’élimine très lentement : il s’accumule.", "Et il monte dans la chaîne alimentaire."],
   ["Une eau se juge à une norme, ligne par ligne.", "Mesure, norme, verdict."],
 ];
@@ -70,7 +70,7 @@ const CHAINES = {
   chaine: { M: ["la décharge apporte de la matière organique", "les bactéries se multiplient", "les bactéries consomment plus de dioxygène", "le dioxygène dissous diminue en S₂"], X: [["la décharge absorbe le dioxygène de l’eau", "Une décharge ne respire pas. Qui respire ici ?"]], ordre: [2, 4, 0, 3, 1],
     I: ["Pars de ce qui arrive dans l’oued.", "Cette nourriture arrive : qui en profite d’abord ?", "Elles sont plus nombreuses. Que font-elles ensuite ?", "Finis par la mesure du document."], P: [{ r: 1 }],
     suite: `Le corrigé (1 pt) :${cite("« La station S2 est située en aval d’une décharge publique → les conditions sont favorables à une importante multiplication bactérienne → Augmentation de la consommation de dioxygène → diminution de sa concentration par rapport à la station S1. »")}<p>Il passe tout de suite aux bactéries. Notre premier maillon dit pourquoi elles se multiplient.</p>` },
-  ordre: { M: ["4. Apport excessif en nitrates et en phosphates", "3. Multiplication des algues en surface", "5. Arrêt de la pénétration de la lumière et interruption de la photosynthèse et décomposition des algues mortes par les bactéries aérobies en profondeur", "2. Diminution de la quantité de dioxygène dissoute dans l’eau profonde", "1. Mort des êtres vivants"], X: [], ordre: [4, 3, 1, 0, 2],
+  ordre: { numeros: 1, M: ["4. Apport excessif en nitrates et en phosphates", "3. Multiplication des algues en surface", "5. Arrêt de la pénétration de la lumière et interruption de la photosynthèse et décomposition des algues mortes par les bactéries aérobies en profondeur", "2. Diminution de la quantité de dioxygène dissoute dans l’eau profonde", "1. Mort des êtres vivants"], X: [], ordre: [4, 3, 1, 0, 2],
     I: ["Qu’est-ce qui arrive en premier dans le lac ?", "De quoi se nourrissent les algues ? C’est déjà là.", "Que se passe-t-il sous une couche d’algues ?", "Qui consomme le dioxygène au fond ? Et de quoi meurent les êtres vivants ?", "Il ne reste que la dernière conséquence."], P: [{ nut: 1 }, { alg: 1 }, { mort: 1 }, { jg: 1, fond: 0.08 }, { vie: 0 }],
     suite: `<p>C’est la réponse officielle : 4 → 3 → 5 → 2 → 1.</p><p>On appelle ce phénomène l’[[eutrophisation|eutrophisation]].</p>` },
   sahla: { M: ["les huileries rejettent des margines (périodes 1 et 3)", "les margines enrichissent l’eau en matière organique, azote et phosphates", "les algues et les bactéries se multiplient (périodes 2 et 4)", "le degré d’eutrophisation monte vers 5 UA"], X: [["les algues se multiplient (périodes 1 et 3)", "Lis la courbe : pendant ces périodes, elle reste près de 0,5."]], ordre: [4, 3, 1, 0, 2],
@@ -174,7 +174,7 @@ const STEPS = [
 { cle: "chaine", beat: 2, scene: "carte", tag: "Sciences Physiques, 2022 rattrapage", set: { lieu: "decharge", r: 0, ti: "L’oued Boufekrane", su: "" }, ctl: "chaine", need: chaineFaite("chaine"), needLabel: "Pose les maillons", sujet: "expliquer par une chaîne",
   text: ["« Expliquez la différence de concentration en dioxygène dissout dans les deux stations. »", { t: "Pose les maillons, de la cause à la mesure.", fort: true }] },
 { cle: "bac-copie", beat: 2, scene: "bac", tag: "Sciences Physiques, 2022 rattrapage", set: { jeu: "copie", n: 0, ti: "La question 1 sur la copie", su: "2,5 points" }, ctl: "lignes", html: () => enonce("r22"),
-  text: ["La question 1 en entier, comme on l’écrit sur une copie.", { t: "Avant chaque ligne, devine le verbe qu’elle sert : <i>décrire</i>, <i>déduire</i> ou <i>expliquer</i> ?", fort: true }],
+  text: ["La question 1 en entier, comme on l’écrit sur une copie.", { t: "Avant chaque ligne, devine : va-t-elle <i>décrire</i>, <i>déduire</i> ou <i>expliquer</i> ?", fort: true }],
   deriv: [
     { tex: "", alt: "Trois verbes dans la question, donc trois sortes de lignes.", h: "Trois verbes dans la question, donc trois sortes de lignes.", r: "Souligne-les avant d’écrire." },
     { tex: "", alt: "description", h: "« Lorsqu’on passe de la station S1 à la station S2, on note une augmentation importante de la DBO5, (de 8 mg/L à 300 mg/L), de la DCO (de 30mg/L à 900 mg/L) et une diminution de la quantité d’O₂ dissout, (de 4,5mg/L à 0,5 mg/L) »", r: "Décrire : chaque mesure, avec son départ et son arrivée. 0,5 pt.", p: { n: 1 } },
@@ -278,8 +278,8 @@ const STEPS = [
 { cle: "bac-irrigation", beat: 5, scene: "table", tag: "Sciences Physiques, 2025 normale", set: { T: "stepn", hr: [0, 1, 2], hl: 0 }, sujet: "juger ligne par ligne",
   text: ["« Montrer que les eaux traitées par la STEP étudiée ne peuvent pas être réutilisées dans l’irrigation. » (0,5 pt)", "Le tableau donne quatre mesures à la sortie, et quatre normes.", { t: "Lesquelles cites-tu ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hl: 1 }, d: 700 }], apres: { html: `Le corrigé (0,5 pt) :${cite("« Les valeurs de la DBO5, de la DCO et la concentration des coliformes fécaux dans l’eau à la sortie de la STEP sont supérieures aux normes marocaines d’irrigation »")}` }, ...VF([
-    ["La DBO₅, la DCO et les coliformes", true, "Oui : ces trois-là dépassent. Les streptocoques sont à 10³, et la norme est ≤ 10³."],
-    ["Les quatre mesures du tableau", false, "Relis les streptocoques : 10³ pour une norme ≤ 10³. Ils sont à la norme.", "Que veut dire le signe ≤ ?"],
+    ["La DBO₅, la DCO et les coliformes", true, "Oui : ces trois-là dépassent. Les streptocoques sont à 10³, et la norme est ≤ 10³."],
+    ["Les quatre mesures du tableau", false, "Relis les streptocoques : 10³ pour une norme ≤ 10³. Ils sont à la norme.", "Que veut dire le signe ≤ ?"],
     ["Seulement les deux sortes de bactéries", false, "73 pour une norme de 10, 100 pour 40 : la matière organique dépasse aussi.", "Compare aussi les deux premières lignes."]]) } },
 { cle: "bac-mesures", beat: 5, scene: "bac", tag: "Sciences Physiques, 2025 normale", set: { jeu: "relier", n: 0, ti: "À chaque cause sa mesure", su: "" }, ctl: "relier", need: () => S.eaLi.n >= PAIRES.length, needLabel: "Relie les quatre causes", sujet: "à chaque cause sa mesure", html: () => enonce("n25d"),
   text: ["La question 4 demande de proposer des mesures. (0,5 pt)", "Une bonne mesure répond à une cause.", { t: "Donne à chaque cause sa mesure.", fort: true }] },
@@ -361,7 +361,7 @@ const CTL = {
       const attendus = () => (C.libre ? C.libre(Z.pose) : [Z.pose.length]);
       const sync = (msg) => {
         const fini = Z.pose.length >= C.M.length;
-        $("#eapose").innerHTML = !Z.pose.length ? "" : ty(C.phrase ? `<p class="ea-phrase">${Z.pose.map((i) => C.M[i]).join(" ")}${fini ? "" : " …"}</p>` : `<ol class="ea-chaine">${Z.pose.map((i) => `<li>${C.M[i]}</li>`).join("")}</ol>`);
+        $("#eapose").innerHTML = !Z.pose.length ? "" : ty(C.phrase ? `<p class="ea-phrase">${Z.pose.map((i) => C.M[i]).join(" ")}${fini ? "" : " …"}</p>` : `<ol class="ea-chaine${C.numeros ? " ea-num" : ""}">${Z.pose.map((i) => `<li>${C.M[i]}</li>`).join("")}</ol>`);
         $("#eadit").innerHTML = ty(msg || (fini ? "" : C.phrase ? "Choisis le premier morceau." : "Choisis le premier maillon."));
         $("#eachx").innerHTML = fini ? "" : C.ordre.filter((i) => !Z.pose.includes(i)).map((i) => `<button type="button" class="ctl-btn ea-choix" data-m="${i}"${Z.ko.has(i) ? " disabled" : ""}>${ty(tous[i])}</button>`).join("");
         $("#eafin").innerHTML = fini ? fiches(ty(suite())) : "";

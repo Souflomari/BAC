@@ -26,14 +26,14 @@ export function scenesC(ctx, O, { FIN, COPIE, PAIRES }) {
     build(g) {
       this.T = titre(g); this.G = {};
       const D = (this.G.dco = E("g", {}, g)), YD = axe(D, 1000, [0, 250, 500, 750, 1000], "mg/L");
-      [["DBO₅", BOUFEKRANE.S2.dbo], ["DCO", BOUFEKRANE.S2.dco]].forEach(([n, v], i) => { const x = 330 + i * 380; E("rect", { x: x - 80, y: YD(v), width: 160, height: Y0 - YD(v), class: "cell", "stroke-width": 4 }, D); fx(D, x, YD(v) - 16, fr(v), "ea-g s-ink", "middle"); fx(D, x, Y0 + 44, n, "ea-n s-ink", "middle"); });
+      [["DBO₅", BOUFEKRANE.S2.dbo], ["DCO", BOUFEKRANE.S2.dco]].forEach(([n, v], i) => { const x = 330 + i * 380; E("rect", { x: x - 80, y: YD(v), width: 160, height: Y0 - YD(v), class: "ea-barre", "stroke-width": 4 }, D); fx(D, x, YD(v) - 16, fr(v), "ea-g s-ink", "middle"); fx(D, x, Y0 + 44, n, "ea-n s-ink", "middle"); });
       const P = (this.G.puits = E("g", {}, g)), YP = axe(P, 150, [0, 50, 100, 150], "nitrates (mg/L)");
-      this.hp = PUITS.map(([n, v], i) => { const x = 185 + i * 140, a = { x: x - 42, y: YP(v), width: 84, height: Y0 - YP(v) }; E("rect", { ...a, class: "cell", "stroke-width": 4 }, P); const h = E("rect", { ...a, class: "ea-hl" }, P); fx(P, x, Y0 + 44, n, "ea-n s-ink", "middle"); return v > SEUIL_NO3 ? h : (h.remove && h.remove(), null); });
+      this.hp = PUITS.map(([n, v], i) => { const x = 185 + i * 140, a = { x: x - 42, y: YP(v), width: 84, height: Y0 - YP(v) }; E("rect", { ...a, class: "ea-barre", "stroke-width": 4 }, P); const h = E("rect", { ...a, class: "ea-hl" }, P); fx(P, x, Y0 + 44, n, "ea-n s-ink", "middle"); return v > SEUIL_NO3 ? h : (h.remove && h.remove(), null); });
       E("line", { x1: X0, y1: YP(SEUIL_NO3), x2: X1, y2: YP(SEUIL_NO3), class: "k-ink", "stroke-width": 5, "stroke-dasharray": "16 10" }, P);
       fx(P, 500, 690, "en pointillé : le seuil tolérable", "ea-p s-dim", "middle");
       const M = (this.G.reactifs = E("g", {}, g)), YM = axe(M, 150, [0, 50, 100, 150], "mg/L");
-      MKANSA.forEach(([n, a, b], i) => { const x = 250 + i * 280; [[a, -52, "cell"], [b, 52, "ea-plein"]].forEach(([v, dx, c]) => { E("rect", { x: x + dx - 44, y: YM(v), width: 88, height: Y0 - YM(v), class: c, "stroke-width": 4 }, M); fx(M, x + dx, YM(v) - 14, fr(v), "ea-n s-ink", "middle"); }); fx(M, x, Y0 + 42, n, "ea-p s-ink", "middle"); });
-      E("rect", { x: 70, y: 668, width: 28, height: 28, class: "cell", "stroke-width": 4 }, M); fx(M, 112, 692, "huileries à l’arrêt", "ea-p s-ink"); E("rect", { x: 500, y: 668, width: 28, height: 28, class: "ea-plein", "stroke-width": 4 }, M); fx(M, 542, 692, "huileries en activité", "ea-p s-ink");
+      MKANSA.forEach(([n, a, b], i) => { const x = 250 + i * 280; [[a, -52, "ea-barre"], [b, 52, "ea-plein"]].forEach(([v, dx, c]) => { E("rect", { x: x + dx - 44, y: YM(v), width: 88, height: Y0 - YM(v), class: c, "stroke-width": 4 }, M); fx(M, x + dx, YM(v) - 14, fr(v), "ea-n s-ink", "middle"); }); fx(M, x, Y0 + 42, n, "ea-p s-ink", "middle"); });
+      E("rect", { x: 70, y: 668, width: 28, height: 28, class: "ea-barre", "stroke-width": 4 }, M); fx(M, 112, 692, "huileries à l’arrêt", "ea-p s-ink"); E("rect", { x: 500, y: 668, width: 28, height: 28, class: "ea-plein", "stroke-width": 4 }, M); fx(M, 542, 692, "huileries en activité", "ea-p s-ink");
     },
     render() { const p = this.p; this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0); this.hp.forEach((h) => h && show(h, p.hl)); },
   });

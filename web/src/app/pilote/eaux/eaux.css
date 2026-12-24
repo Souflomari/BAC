@@ -10,6 +10,7 @@
 .pilote[data-pilote="eaux"] .ea-eau { fill: var(--st-fb); }
 .pilote[data-pilote="eaux"] .ea-fleuve { fill: none; stroke: var(--st-fb); }
 .pilote[data-pilote="eaux"] .ea-bande { fill: var(--st-fb); }
+.pilote[data-pilote="eaux"] .ea-barre { fill: var(--st-fb); stroke: var(--st-ink); }
 .pilote[data-pilote="eaux"] .ea-plein { fill: var(--st-c); stroke: var(--st-ink); }
 .pilote[data-pilote="eaux"] .ea-hl { fill: var(--st-fa); stroke: var(--st-a); stroke-width: 4; }
 
@@ -30,6 +31,7 @@
 .pilote[data-pilote="eaux"] .ea-pile:empty { display: none; }
 .pilote[data-pilote="eaux"] .ea-choix.ctl-btn { margin: 0; padding: 8px 12px; border-width: 1px; font-weight: 400; text-align: left; line-height: 1.35; }
 .pilote[data-pilote="eaux"] .ea-chaine { margin: 12px 0 4px; padding-left: 26px; list-style: decimal; display: grid; gap: 6px; font-size: 1rem; line-height: 1.4; }
+.pilote[data-pilote="eaux"] .ea-chaine.ea-num { list-style: none; padding-left: 0; }
 .pilote[data-pilote="eaux"] .ea-phrase { margin: 12px 0 4px; padding-left: 14px; border-left: 3px solid var(--color-text-primary); font-size: 1.0625rem; line-height: 1.5; }
 .pilote[data-pilote="eaux"] .ea-suite:not(:empty) { margin: 12px 0; font-size: 1rem; line-height: 1.5; }
 .pilote[data-pilote="eaux"] .ea-suite p { margin: 8px 0; }

@@ -44,12 +44,12 @@ export function scenesA(ctx, O) {
       // l'eau bouillie
       const Q = graine(23);
       [[175, "1", ["on fait bouillir", "l’eau"]], [500, "2", ["on refroidit,", "puis on aère"]], [825, "3", ["on ferme, avec", "du sucre"]]].forEach(([x, n, L], i) => {
-        fx(B, x, 160, n, "ea-g s-ink", "middle");
+        fx(B, x, 150, n, "ea-g s-ink", "middle");
         flacon(B, x, 215, 0.72, i === 0 ? 0 : 12, Q, { bouchon: i === 2, sucre: i === 2 ? 5 : 0 });
         L.forEach((l, j) => fx(B, x, 580 + j * 38, l, "ea-p s-ink", "middle"));
       });
       ["M150 508 q14 -22 0 -40", "M175 508 q14 -26 0 -46", "M200 508 q14 -22 0 -40"].forEach((d) => E("path", { d, class: "k-a nofill", "stroke-width": 5, "stroke-linecap": "round" }, B));
-      [[470, 190], [500, 176], [530, 190]].forEach(([x, y]) => fleche(B, x, y - 26, x, y + 18, "dim", 4));
+      [466, 500, 534].forEach((x) => fleche(B, x, 176, x, 232, "dim", 4));
       [350 - 12, 662].forEach((x) => fleche(B, x - 20, 390, x + 20, 390, "dim", 5));
       // la DBO₅ : le même flacon, au début et cinq jours plus tard
       const U = graine(5);
@@ -93,7 +93,7 @@ export function scenesA(ctx, O) {
       [0, 50, 100, 150].forEach((x) => { E("line", { x1: X(x), y1: Y0, x2: X(x), y2: Y0 + 10, class: "k-ink", "stroke-width": 4 }, g); fx(g, X(x), Y0 + 42, String(x), "ea-p s-ink", "middle"); });
       fx(g, X1, Y0 + 42, "200 km", "ea-p s-ink", "end");
       fx(g, 40, Y1 - 28, "dioxygène dissous (mg/L)", "ea-p s-ink", "start");
-      fx(g, 500, 706, "points noirs : la matière organique", "ea-p s-dim", "middle");
+      fx(g, 500, 706, "un point : un peu de matière organique", "ea-p s-dim", "middle");
       this.lg = E("g", {}, g);
       E("line", { x1: X0, y1: Y(RIV.limite), x2: X1, y2: Y(RIV.limite), class: "k-ink", "stroke-width": 3.5, "stroke-dasharray": "14 9" }, this.lg);
       fx(this.lg, X1, Y(RIV.limite) + 36, `limite : ${RIV.limite} mg/L`, "ea-p s-ink", "end");

@@ -24,7 +24,7 @@ export function scenesB(ctx, O) {
     /* la Moulouya et son affluent : aucune mesure */
     moulouya(g) {
       E("path", { d: "M20 560 C260 500 520 620 980 520", class: "ea-fleuve", "stroke-width": 130 }, g);
-      E("path", { d: "M330 110 C340 260 470 330 560 530", class: "ea-fleuve", "stroke-width": 56 }, g);
+      E("path", { d: "M330 110 C340 260 460 330 540 502", class: "ea-fleuve", "stroke-width": 56 }, g);
       usine(g, 180, 290); fx(g, 180, 335, "sucrerie", "ea-p s-ink", "middle");
       [560, 625, 690].forEach((x, i) => maison(g, x, 262 + (i % 2) * 14, 1)); fx(g, 625, 325, "ville de Zaio", "ea-p s-ink", "middle");
       fx(g, 420, 170, "oued Sebra", "ea-p s-dim", "start");
@@ -59,7 +59,7 @@ export function scenesB(ctx, O) {
       const larve = (x, y, absent) => { const gg = E("g", { transform: `translate(${x} ${y})` }, g), a = { class: absent ? "nofill k-dim" : "s-bg k-ink", "stroke-width": 4.5, ...(absent ? { "stroke-dasharray": "9 8" } : {}) };
         E("ellipse", { cx: 0, cy: 0, rx: 50, ry: 17, ...a }, gg); [-26, 0, 26].forEach((dx) => { E("path", { d: `M${dx} 16 L${dx - 10} 36 M${dx} -16 L${dx - 10} -36`, ...a }, gg); }); E("path", { d: "M-48 0 L-86 -14 M-48 0 L-88 0 M-48 0 L-86 14", ...a }, gg); };
       larve(420, 392, true); larve(620, 380, true); larve(820, 392, true);
-      fx(g, 620, 300, "disparus", "ea-p s-dim", "middle");
+      fx(g, 620, 300, "disparus", "ea-p s-ink", "middle");
       [[330, 500], [540, 530], [760, 495]].forEach(([x, y]) => E("path", { d: `M${x} ${y} q18 -22 36 0 t36 0 t36 0`, class: "k-ink nofill", "stroke-width": 8, "stroke-linecap": "round" }, g));
       fx(g, 640, 590, "des vers sont encore là", "ea-p s-ink", "middle");
       this.avant = E("g", {}, g); fx(this.avant, 500, 668, "avant lundi : l’eau a manqué de dioxygène", "ea-n s-a", "middle");
