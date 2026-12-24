@@ -109,7 +109,11 @@
 .exos-bilan-n { font-weight: 700; }
 .exos-bilan-r { color: var(--color-text-secondary); font-size: 0.9375rem; }
 .exos-bilan li.b-premier .exos-bilan-r { color: var(--color-success); }
-.exos-liste { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; font-size: 1rem; line-height: 1.5; }
+/* les paragraphes n'ont pas de marge à eux : sans ces règles, le titre des erreurs et les boutons touchaient le texte */
+.exos-texte + .exos-petit { margin-top: 8px; }
+.exos-texte + .exos-h3, .exos-petit + .exos-h3 { margin-top: 28px; }
+.exos-texte + .exos-actions, .exos-petit + .exos-actions { margin-top: 24px; }
+.exos-liste { list-style: disc; margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; font-size: 1rem; line-height: 1.5; }
 
 @keyframes exos-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .exos-lignes li { animation: none; } }

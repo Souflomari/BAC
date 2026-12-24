@@ -52,6 +52,7 @@ import { BIOMETRIE } from "./biometrie";
 import { CYCLES } from "./cycles";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
+import { DECHETS } from "./dechets";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -99,6 +100,7 @@ export const LECONS: CatalogueLecon[] = [
   CYCLES,
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
+  DECHETS,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

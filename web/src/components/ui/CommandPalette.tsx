@@ -96,6 +96,7 @@ const MOTS_LECON: Record<string, string> = {
   transmission: "Mendel génétique croisement",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
+  dechets: "ordures compostage compost méthanisation biogaz méthane incinération recyclage lixiviat décharge tri DBO5",
 };
 
 /** L'intérieur des leçons (scripts/index-recherche.mjs) : l = leçon, p = parties, m = mots des fiches, [étape, texte]. */

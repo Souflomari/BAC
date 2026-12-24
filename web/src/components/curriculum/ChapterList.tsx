@@ -175,7 +175,7 @@ export function ChapterList({ subject, units }: { subject: string; units: UnitVi
         .filter((c) => chapterInFiliere(c, activeFiliere))
         .map((c) => ({ ...c, pilotes: c.pilotes?.filter((p) => chapterInFiliere(p, activeFiliere)) })),
     }))
-    .filter((u) => u.chapters.length > 0);
+    .filter((u) => u.chapters.length + (u.pilotes?.length ?? 0) + (u.pilotesApres?.length ?? 0) > 0);
 
   if (visibleUnits.length === 0) {
     return (
@@ -219,12 +219,14 @@ export function ChapterList({ subject, units }: { subject: string; units: UnitVi
             {unit.title}
           </h2>
           <LiensPilotes pilotes={unit.pilotes} className="border-b border-border-subtle py-2 pl-14" />
-          <ul role="list" className="divide-y divide-border-subtle">
-            {unit.chapters.map((c) => {
-              numero += 1;
-              return <ChapterRow key={c.slug} subject={subject} chapter={c} numero={numero} />;
-            })}
-          </ul>
+          {unit.chapters.length > 0 && (
+            <ul role="list" className="divide-y divide-border-subtle">
+              {unit.chapters.map((c) => {
+                numero += 1;
+                return <ChapterRow key={c.slug} subject={subject} chapter={c} numero={numero} />;
+              })}
+            </ul>
+          )}
           <LiensPilotes pilotes={unit.pilotesApres} className="border-t border-border-subtle py-2 pl-14" />
         </section>
       ))}
