@@ -9,6 +9,10 @@
 .pilote[data-pilote="variable-aleatoire"] [data-pilote-scene] .va-cadre { stroke: var(--st-ink); stroke-width: 2; }
 .pilote[data-pilote="variable-aleatoire"] [data-pilote-scene] .va-cadre.hl-a { stroke: var(--st-a); stroke-width: 4; }
 
+/* une formule courte ne se coupe pas ; un lien dans une phrase se voit */
+.pilote[data-pilote="variable-aleatoire"] .va-n { white-space: nowrap; }
+.pilote[data-pilote="variable-aleatoire"] a[href="/pilote/denombrement"],
+.pilote[data-pilote="variable-aleatoire"] a[href="/pilote/conditionnelles"] { text-decoration: underline; text-underline-offset: 3px; }
 
 /* les valeurs de X à choisir : en contour, le noir plein est à « Suivant » */
 .pilote[data-pilote="variable-aleatoire"] .va-listes { display: flex; flex-wrap: wrap; gap: 8px; }

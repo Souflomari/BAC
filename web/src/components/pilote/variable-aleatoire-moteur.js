@@ -26,7 +26,8 @@ scenesA(ctx, O);
 scenesB(ctx, O);
 
 /* ---------- les formules ---------- */
-const M = (tex, alt) => `<span class="m" data-tex="${tex}">${alt}</span>`;
+// une formule courte (« p(X=2) = 2/15 ») ne se coupe pas en fin de ligne ; une longue le peut
+const M = (tex, alt) => { const m = `<span class="m" data-tex="${tex}">${alt}</span>`; return alt.length <= 16 ? `<span class="va-n">${m}</span>` : m; };
 const dt = ([a, b]) => `\\dfrac{${a}}{${b}}`;
 const F = (f) => M(dt(f), ecr(f));
 const X = M("X", "X"), Z = M("Z", "Z"), G = M("G", "G"), Y = M("Y", "Y"), ECHEC = M("\\bar S", "S̄");
@@ -50,6 +51,8 @@ const BEATS = [
   { name: "Autour de la moyenne", court: "Écart" }, { name: "Répéter la même expérience", court: "Répéter" }, { name: "Au bac : à toi", court: "Bac" }, { name: "Bilan", court: "Bilan" },
 ];
 const BET = (t) => ({ opts: t.map(([x, fb, v]) => (v ? { t: x, fb, vrai: true } : { t: x, fb })) });
+// le verdict attend la fin de l’expérience (`apresScene`) : le retour est le même pour les trois options
+const REG_LOI = "Pari noté. Regarde les sept tirages se ranger.", REG_GALTON = "Pari noté. Regarde les billes tomber.";
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 // l'état de base de chaque scène : rien ne reste de l'étape d'avant
@@ -111,10 +114,10 @@ const STEPS = [
   text: ["Chaque tirage va au-dessus de sa valeur de X.", { t: "Range le tirage encadré.", fort: true }] },
 { cle: "loi", beat: 2, scene: "loi", set: { ...D0, ax: 1, range: 3 },
   text: ["Trois tirages sont rangés. Les sept autres vont suivre.", { t: "À quoi vont ressembler les trois colonnes ?", fort: true }],
-  pari: { reveal: [{ p: { range: 10 }, d: 3400 }, { p: { cpt: 1 }, d: 600 }], apres: { tex: [tab([0, 1, 2], [[1, 10], [6, 10], [3, 10]])], html: "C’est la [[loi-de-probabilite|loi de probabilité]] de X. Au bac, on l’écrit dans ce tableau : les valeurs en haut, les probabilités en bas." }, ...BET([
-    ["Trois colonnes de même hauteur", "Trois valeurs ne veut pas dire trois chances égales. Ce sont les <b>tirages</b> qui ont la même chance."],
-    ["La plus haute au-dessus de 2", "Les rouges sont plus nombreuses, mais seules trois paires sont toutes rouges."],
-    ["La plus haute au-dessus de 1", "Oui : six tirages ont une rouge et une blanche.", 1]]) } },
+  pari: { apresScene: true, reveal: [{ p: { range: 10 }, d: 3400 }, { p: { cpt: 1 }, d: 600 }], apres: { tex: [tab([0, 1, 2], [[1, 10], [6, 10], [3, 10]])], html: "Ce sont les <b>tirages</b> qui ont la même chance, pas les valeurs : six tirages ont une rouge et une blanche, trois seulement ont deux rouges. C’est la [[loi-de-probabilite|loi de probabilité]] de X. Au bac, on l’écrit dans ce tableau : les valeurs en haut, les probabilités en bas." }, ...BET([
+    ["Trois colonnes de même hauteur", REG_LOI],
+    ["La plus haute au-dessus de 2", REG_LOI],
+    ["La plus haute au-dessus de 1", REG_LOI, 1]]) } },
 { cle: "somme", beat: 2, scene: "loi", sujet: "la probabilité qui manque", set: { ...Z0, trou: [2] },
   text: [`${Z} est le nombre de buts d’une équipe en un match.`, "Voici sa loi. Une colonne manque.", { t: "Que vaut p(Z=2) ?", fort: true }],
   pari: { reveal: [{ p: { cpl: 1 }, d: 900 }], apres: { html: "Un contrôle gratuit : quand un tableau de loi est fini, <b>fais la somme</b>. Elle vaut 1." }, ...VF([
@@ -139,8 +142,8 @@ const STEPS = [
 { cle: "longue", beat: 3, scene: "des", sujet: "le total après 600 parties", set: { ...JEU, l: ["600 parties : environ 100 fois un 6"], n: 1 },
   text: ["Joue 600 fois : on attend environ cent 6.", "Chacune des autres parties te coûte 5 points.", { t: "Quel total attends-tu ?", fort: true }],
   pari: { reveal: [{ p: { l: ["gagnés : 100 × 20 = 2 000", "perdus : 500 × 5 = 2 500"] }, d: 1 }, { p: { n: 2 }, d: 600 }], apres: { html: "500 points perdus en 600 parties : tu finis avec bien moins de points. Cela fait −5/6 de point par partie, en moyenne." }, ...VF([
-    ["Environ −500", true, "Oui : 100 × 20 = 2 000 gagnés, et 500 × 5 = 2 500 perdus."],
-    ["Environ +1 500", false, "Tu as retiré 500, le nombre de parties perdues. Mais chacune coûte 5 points.", "Combien de <b>points</b> perds-tu en tout ?"],
+    ["Environ −500", true, "Oui : 100 × 20 = 2 000 gagnés, et 500 × 5 = 2 500 perdus."],
+    ["Environ +1 500", false, "Tu as retiré 500, le nombre de parties perdues. Mais chacune coûte 5 points.", "Combien de <b>points</b> perds-tu en tout ?"],
     ["Environ 0", false, "Compare les points gagnés aux points perdus : les deux totaux sont différents.", "Calcule séparément ce que tu gagnes et ce que tu perds."]]) } },
 { cle: "esperance", beat: 3, scene: "table", sujet: "le calcul de l’espérance", set: { ...T0, R: [["*g*_{i}", "20", "−5"], ["*p*(*G* = *g*_{i})", "1/6", "5/6"]], ti: "La loi de G", su: "Les points gagnés en une partie" },
   text: ["En moyenne, on perd 5/6 de point par partie.", "On veut retrouver ce nombre sans jouer 600 fois, avec la loi seule.", { t: "Quelle ligne le donne ?", fort: true }],
@@ -199,7 +202,7 @@ const STEPS = [
   pari: { reveal: [{ p: { w: ["n0", "n1", "n2"], wo: 1 }, d: 900 }, { p: { ch: ["n2"], cho: 1, l: "1/3 × 2/3 × 2/3 = 4/27", lo: 1 }, d: 800 }], ...VF([
     [M("\\frac13\\times\\frac23\\times\\frac23", "1/3 × 2/3 × 2/3"), true, "Oui : le long d’un chemin, on multiplie. Chaque échec compte aussi."],
     [M("\\frac13\\times\\frac13\\times\\frac13", "1/3 × 1/3 × 1/3"), false, "C’est le chemin à trois succès. Ici, il y a deux échecs.", "Que se passe-t-il au deuxième lancer ?"],
-    [M("\\frac13+\\frac13+\\frac13", "1/3 + 1/3 + 1/3"), false, "Tu trouves 1 : ce chemin serait certain. Le long d’un chemin, on multiplie.", "Le long d’un chemin, quelle opération fait-on ?"]]) } },
+    [M("\\frac13+\\frac13+\\frac13", "1/3 + 1/3 + 1/3"), false, "Tu trouves 1 : ce chemin serait certain. Et les deux échecs manquent.", "Le long d’un chemin, quelle opération fait-on ?"]]) } },
 { cle: "chemins", beat: 5, scene: "arbre", sujet: "exactement un succès", set: { ...A0, a: "trois", ti: "Trois lancers, tous les chemins", su: "Succès : 1/3 ; échec : 2/3" },
   text: ["On veut <b>exactement un</b> succès en trois lancers.", `Le chemin S, ${ECHEC}, ${ECHEC} convient, et sa probabilité est 4/27.`, { t: "Quelle est la probabilité cherchée ?", fort: true }],
   pari: { reveal: [{ p: { ch: feuilles(1), cho: 1 }, d: 1100 }, { p: { w: feuilles(1).map((f) => `t${f}`), wo: 1 }, d: 600 }], apres: { tex: [["3\\times\\dfrac{4}{27}=\\dfrac{12}{27}=\\dfrac{4}{9}", "3 × 4/27 = 12/27 = 4/9"]], html: "Les trois chemins ont les mêmes facteurs, dans un autre ordre : le même produit." }, ...VF([
@@ -220,10 +223,10 @@ const STEPS = [
     [M(`${C(4, 2)}\\left(\\frac13\\right)^2\\left(\\frac13\\right)^2`, "C(4,2) (1/3)² (1/3)²"), false, "La probabilité d’un échec n’est pas 1/3.", "Avec quelles faces échoue-t-on ?"]]) } },
 { cle: "galton", beat: 5, scene: "loi", tag: "Pour aller plus loin · Londres, années 1870", set: { ...L0, m: "galton", ti: "Une planche à clous", su: "Quatre rangées de clous (celle de Galton en a plus)" },
   text: ["[[galton|Francis Galton]] fait tomber des billes sur une planche à clous.", "À chaque clou, une bille va à gauche ou à droite, avec la même chance.", { t: "Où arrivent le plus de billes ?", fort: true }],
-  pari: { reveal: [{ p: { b: 16 }, d: 4200 }, { p: { cpt: 1 }, d: 600 }], apres: { html: "Voici les 16 chemins possibles, une bille pour chacun. C’est la loi binomiale de paramètres 4 et 1/2, dessinée par des billes." }, ...BET([
-    ["Dans les cases du bord", "Pour finir au bord, il faut aller quatre fois du même côté : un seul chemin sur seize pour chaque bord."],
-    ["Dans la case du milieu", "Oui : deux fois à gauche et deux fois à droite, dans n’importe quel ordre. Six chemins sur seize.", 1],
-    ["Autant dans chaque case", "Chaque clou est équilibré, mais les cases n’ont pas le même nombre de chemins."]]) } },
+  pari: { apresScene: true, reveal: [{ p: { b: 16 }, d: 4200 }, { p: { cpt: 1 }, d: 600 }], apres: { html: "Voici les 16 chemins possibles, une bille pour chacun. Six finissent au milieu : deux fois à gauche et deux fois à droite, dans n’importe quel ordre. Un seul va tout au bord de chaque côté. X est le nombre de fois où la bille va à droite : X suit la loi binomiale de paramètres 4 et 1/2." }, ...BET([
+    ["Dans les cases du bord", REG_GALTON],
+    ["Dans la case du milieu", REG_GALTON, 1],
+    ["Autant dans chaque case", REG_GALTON]]) } },
 { cle: "reconnaitre", beat: 5, scene: "loi", set: { ...D0, ax: 1, range: 10, cpt: 1, l: `une copie : *p*(X=1) = C_{2}^{1} × 3/5 × 2/5 = 12/25`, lo: 1, su: "Deux boules, simultanément" },
   text: ["Pour compter les rouges, on peut aussi tirer les deux boules l’une après l’autre, <b>sans remise</b>.", "Une copie utilise la loi binomiale et trouve 12/25. Nos colonnes donnent 6/10.", { t: "Pourquoi la formule se trompe-t-elle ici ?", fort: true }],
   pari: { apres: { html: "Loi binomiale : la <b>même</b> expérience à deux issues, répétée un nombre <b>fixé</b> de fois, sans influence d’une fois sur l’autre." }, ...BET([
@@ -238,7 +241,7 @@ const STEPS = [
     ["On lance un dé jusqu’au premier 6. X : nombre de lancers", false, "Le nombre de lancers n’est pas fixé d’avance.", "Sait-on d’avance combien de fois on répète ?"]]) } },
 { cle: "moyenne-bin", beat: 5, scene: "des", sujet: "l’espérance d’une binomiale", set: { ...F0, g: ["", "", "", "", "S", "S"], ti: "Soixante lancers", su: "Succès S : 5 ou 6" },
   text: ["On lance un dé 60 fois. X est le nombre de 5 et de 6.", { t: "Que vaut E(X) ?", fort: true }],
-  pari: { reveal: [{ p: { l: ["60 × 1/3 = 20"], n: 1 }, d: 700 }], apres: { tex: [["E(X)=np\\qquad V(X)=np(1-p)", "E(X) = np et V(X) = np(1−p)"]], html: "Ces deux formules sont pour la loi binomiale seulement. Contrôle avec trois lancers : (0 × 8 + 1 × 12 + 2 × 6 + 3 × 1)/27 = 1, et 3 × 1/3 = 1. De même, E(X²) − 1² = 45/27 − 1 = 2/3, et 3 × 1/3 × 2/3 = 2/3." }, ...VF([
+  pari: { reveal: [{ p: { l: ["60 × 1/3 = 20"], n: 1 }, d: 700 }], apres: { tex: [["E(X)=np\\qquad V(X)=np(1-p)", "E(X) = np et V(X) = np(1−p)"], tab([0, 1, 2, 3], [[8, 27], [12, 27], [6, 27], [1, 27]])], html: "Ces deux formules sont pour la loi binomiale seulement. Contrôle avec trois lancers, dont voici la loi : E(X) = (12 + 12 + 3)/27 = 1. Et la formule donne 3 × 1/3 = 1." }, ...VF([
     ["20", true, "Oui : un lancer sur trois est un succès, sur 60 lancers."],
     ["30", false, "Succès ou échec, mais pas une chance sur deux.", "Quelle est la probabilité d’un succès ?"],
     [F([1, 3]), false, "C’est la probabilité pour un seul lancer. On attend un nombre de succès.", "Combien de lancers fais-tu ?"]]) } },
@@ -253,10 +256,10 @@ const STEPS = [
 { cle: "bac-copie", beat: 6, scene: "urne", tag: TAG17, sujet: "le calcul de p(X=2)", set: { ...U17 },
   text: [`Question 2 a) : « Montrer que ${M("p(X=2)=\\frac{2}{15}", "p(X=2) = 2/15")} ».`, "La première ligne est écrite.", { t: "Quel calcul compte les tirages qui conviennent ?", fort: true }],
   deriv: [{ tex: `\\text{Card}\\,\\Omega=${C(10, 4)}=210`, alt: "Card Ω = C(10,4) = 210", r: "Tirage simultané, boules indiscernables : tous les tirages ont la même chance." }],
-  pari: { reveal: [{ p: { s: [8, 9], so: 1 }, d: 700 }], apres: { tex: [["p(X=2)=\\dfrac{28}{210}=\\dfrac{2}{15}", "p(X=2) = 28/210 = 2/15"]] }, ...VF([
-    [M(`${C(2, 2)}\\times ${C(8, 2)}=28`, "C(2,2) × C(8,2) = 28"), true, "Oui : les deux vertes, puis deux boules parmi les huit autres."],
-    [M(`${C(2, 2)}\\times ${C(10, 2)}=45`, "C(2,2) × C(10,2) = 45"), false, "Les vertes sont déjà prises : il reste huit boules, pas dix.", "Parmi quelles boules choisit-on les deux autres ?"],
-    [M(`${C(2, 2)}\\times ${C(5, 2)}=10`, "C(2,2) × C(5,2) = 10"), false, "Tu as pris les deux autres parmi les blanches. Les rouges conviennent aussi.", "Parmi quelles boules choisit-on les deux autres ?"]]) } },
+  pari: { reveal: [{ p: { s: [8, 9], so: 1 }, d: 700 }], apres: { tex: [[`${C(2, 2)}\\times ${C(8, 2)}=1\\times 28=28`, "C(2,2) × C(8,2) = 1 × 28 = 28"], ["p(X=2)=\\dfrac{28}{210}=\\dfrac{2}{15}", "p(X=2) = 28/210 = 2/15"]] }, ...VF([
+    [M(`${C(2, 2)}\\times ${C(8, 2)}`, "C(2,2) × C(8,2)"), true, "Oui : les deux vertes, puis deux boules parmi les huit autres."],
+    [M(`${C(2, 2)}\\times ${C(10, 2)}`, "C(2,2) × C(10,2)"), false, "Les vertes sont déjà prises : il reste huit boules, pas dix.", "Parmi quelles boules choisit-on les deux autres ?"],
+    [M(`${C(2, 2)}\\times ${C(5, 2)}`, "C(2,2) × C(5,2)"), false, "Tu as pris les deux autres parmi les blanches. Les rouges conviennent aussi.", "Parmi quelles boules choisit-on les deux autres ?"]]) } },
 { cle: "bac-zero", beat: 6, scene: "urne", tag: TAG17, sujet: "le calcul de p(X=0)", set: { ...U17, l: ["*p*(X=2) = 2/15", "*p*(X=1) = 8/15, trouvée à la question 1"], n: 2 },
   text: [`Question 2 b) : « Déterminer la loi de probabilité de la variable aléatoire ${X} […] »`, "Il reste p(X=0).", { t: "Quel calcul compte les tirages sans verte ?", fort: true }],
   pari: { reveal: [{ p: { s: V17, so: 1 }, d: 800 }], apres: { tex: [["p(X=0)=\\dfrac{70}{210}=\\dfrac{5}{15}", "p(X=0) = 70/210 = 5/15"]], html: "1 − 8/15 − 2/15 donne aussi 5/15. Mais compter laisse un contrôle : 5/15 + 8/15 + 2/15 = 1." }, ...VF([
@@ -270,13 +273,13 @@ const STEPS = [
     ["La case 112/210, trop grande", false, "Une probabilité peut dépasser 1/2. Seule, cette case ne dit rien.", "Quel contrôle porte sur toute la ligne ?"],
     ["Les trois cases, inégales", false, "Trois valeurs n’ont pas à avoir la même chance.", "Quel contrôle porte sur toute la ligne ?"]]) } },
 { cle: "bac-esperance", beat: 6, scene: "table", tag: TAG17, sujet: "rédiger l’espérance", set: { ...T0, R: [TX, [PX, "5/15", "8/15", "2/15"]], ti: "La loi de X" },
-  text: [`Fin de la question 2 b) : « […] montrer que l’espérance mathématique ${EX("X")} est égale à ${M("\\frac45", "4/5")} ».`, { t: "Quelle ligne le montre ?", fort: true }],
+  text: [`Fin de la question 2 b) : « […] montrer que l’espérance mathématique ${EX("X")} est égale <span class="va-n">à ${M("\\frac45", "4/5")} »</span>.`, { t: "Quelle ligne le montre ?", fort: true }],
   pari: { reveal: [{ p: { k: "8/15 + 4/15 = 12/15 = 4/5", ko: 1 }, d: 700 }], ...VF([
     [M("0\\times\\frac5{15}+1\\times\\frac8{15}+2\\times\\frac2{15}", "0 × 5/15 + 1 × 8/15 + 2 × 2/15"), true, "Oui : chaque valeur fois sa probabilité."],
-    [M("\\left(0\\times\\frac5{15}+1\\times\\frac8{15}+2\\times\\frac2{15}\\right)\\div 3", "(0 × 5/15 + 1 × 8/15 + 2 × 2/15) ÷ 3"), false, "Les probabilités font déjà la moyenne. On ne divise pas une seconde fois.", "Faut-il encore diviser ?"],
+    [M("\\dfrac{0\\times\\frac5{15}+1\\times\\frac8{15}+2\\times\\frac2{15}}{3}", "(0 × 5/15 + 1 × 8/15 + 2 × 2/15) ÷ 3"), false, "Les probabilités font déjà la moyenne. On ne divise pas une seconde fois.", "Faut-il encore diviser ?"],
     [M("0\\times\\frac13+1\\times\\frac13+2\\times\\frac13", "0 × 1/3 + 1 × 1/3 + 2 × 1/3"), false, "Cela donne 1. Les trois valeurs n’ont pas la même chance.", "Relis les probabilités du tableau."]]) } },
 { cle: "seul-param", beat: 6, scene: "table", tag: TAG18, sujet: "les paramètres d’une binomiale", set: { ...T0, f: ["neuf boules, on en tire trois ensemble", "A : trois boules de même couleur", "*p*(A) = 1/6"], n: 3, ti: "L’expérience, et la question 1" }, html: () => enonce(E18),
-  text: ["Un autre sujet : cette fois, tu travailles sans aide.", `Question 2 a) : « Déterminer les paramètres de la variable aléatoire binomiale ${X} ».`, { t: "Que réponds-tu ?", fort: true }],
+  text: ["Un autre sujet : cette fois, c’est toi qui fais tout.", `Question 2 a) : « Déterminer les paramètres de la variable aléatoire binomiale ${X} ».`, { t: "Que réponds-tu ?", fort: true }],
   pari: { ...VF([
     [M("n=3\\text{ et }p=\\frac16", "n = 3 et p = 1/6"), true, "Oui : trois répétitions, et le succès est A."],
     [M("n=9\\text{ et }p=\\frac16", "n = 9 et p = 1/6"), false, "Neuf, c’est le nombre de boules. <i>n</i> compte les répétitions.", "Combien de fois refait-on l’expérience ?"],
@@ -320,7 +323,7 @@ const STEPS = [
     [F([1, 3]), false, "C’est 2/6 : une première noire. Il en faut une seconde.", "Quel chemin mène à X = 3 ?"]]) } },
 { cle: "seul-noire", beat: 6, scene: "table", tag: TAG23R, sujet: "traduire « au moins une noire »", set: { ...T0, R: [["*X* = *x*_{i}", "1", "2", "3"], [PX, "10/15", "4/15", "1/15"]], ti: "La loi de X", su: "X : le nombre de tirages jusqu’à la première blanche" },
   text: ["Question 2 d) : « Quelle est la probabilité d’obtenir au moins une boule noire ? »", { t: "Que trouves-tu ?", fort: true }],
-  pari: { reveal: [{ p: { hl: [2, 3] }, d: 1 }], apres: { html: "Par le contraire, « blanche tout de suite » : 1 − 10/15 = 5/15 = 1/3." }, ...VF([
+  pari: { reveal: [{ p: { hl: [2, 3] }, d: 1 }], apres: { html: "Par le contraire, « blanche tout de suite » : <span class=\"va-n\">1 − 10/15</span> = 5/15 = 1/3." }, ...VF([
     [F([5, 15]), true, "Oui : une noire sort dès que X vaut 2 ou 3."],
     [F([1, 15]), false, "X = 2 commence aussi par une noire.", "Pour quelles valeurs de X une noire est-elle sortie ?"],
     [F([14, 15]), false, "Tu as retiré X = 3. Mais aucune noire, c’est X = 1.", "Quand n’y a-t-il aucune noire ?"]]) } },

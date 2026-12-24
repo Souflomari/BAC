@@ -56,7 +56,7 @@ export const VARIABLE_ALEATOIRE: CatalogueLecon = {
     cartes: { capacites: BIN, juste: 0, options: [{ t: "On tire quatre boules avec remis", e: "aucune" }, { t: "On tire trois boules sans remise", e: "va.binomiale-mal-reconnue" }, { t: "On lance un dé jusqu’au premier", e: "va.binomiale-mal-reconnue" }] },
     "moyenne-bin": { capacites: BIN, juste: 0, options: [{ t: "20", e: "aucune" }, { t: "30", e: "va.valeurs-egales" }, { t: "1/3", e: "va.valeur-probabilite" }] },
     "bac-geste": { capacites: LOI, juste: 0, options: [{ t: "Écrire que X prend les valeurs 0", e: "aucune" }, { t: "Écrire que X prend les valeurs 0", e: "va.valeurs-mal-listees" }, { t: "Écrire que X suit une loi binomi", e: "va.binomiale-mal-reconnue" }] },
-    "bac-copie": { capacites: LOI, juste: 0, options: [{ t: "C(2,2) × C(8,2) = 28", e: "aucune" }, { t: "C(2,2) × C(10,2) = 45", e: "aucune" }, { t: "C(2,2) × C(5,2) = 10", e: "aucune" }] },
+    "bac-copie": { capacites: LOI, juste: 0, options: [{ t: "C(2,2) × C(8,2)", e: "aucune" }, { t: "C(2,2) × C(10,2)", e: "aucune" }, { t: "C(2,2) × C(5,2)", e: "aucune" }] },
     "bac-zero": { capacites: LOI, juste: 0, options: [{ t: "C(8,4) = 70", e: "aucune" }, { t: "C(8,2) = 28", e: "aucune" }, { t: "C(10,4) − 28 = 182", e: "va.evenement-mal-traduit" }] },
     "bac-controle": { capacites: LOI, juste: 0, options: [{ t: "La somme des trois cases", e: "aucune" }, { t: "La case 112/210, trop grande", e: "aucune" }, { t: "Les trois cases, inégales", e: "va.valeurs-egales" }] },
     "bac-esperance": { capacites: LOI, juste: 0, options: [{ t: "0 × 5/15 + 1 × 8/15 + 2 × 2/15", e: "aucune" }, { t: "(0 × 5/15 + 1 × 8/15 + 2 × 2/15)", e: "va.moyenne-simple" }, { t: "0 × 1/3 + 1 × 1/3 + 2 × 1/3", e: "va.moyenne-simple" }] },

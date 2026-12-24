@@ -112,7 +112,7 @@ export const EXERCICES = [
       if (h.pick([true, false])) {
         const [k, a, c] = tirer(() => [h.pick([1, 2]), h.int(4, 30), h.int(2, 9)], ([k, a, c]) => { const e = [k * a - (6 - k) * c, 6], z = (c * (6 - k)) / k; return Number.isInteger(z) && z !== a && a !== c && e[0] % 6 !== 0 && loin(e, [a - c, 2], [k * a + (6 - k) * c, 6], [k, 6], [k * a - k * c, 6], [(6 - k) * a - k * c, 6]); });
         const G = depuis(suiteDe(1, 6).map((f) => (f > 6 - k ? a : -c))), e = esp(G), z = (c * (6 - k)) / k, faces = k === 1 ? "6" : "5 ou 6";
-        const o = (u, v, s) => `$p(G=${a})=\\dfrac{${u}}{6}$ et ${"$"}{p(G=${s < 0 ? "-" : ""}${c})=\\dfrac{${v}}{6}}$`;
+        const o = (u, v, s) => `$p(G=${a})=\\frac{${u}}{6}$ et ${"$"}{p(G=${s < 0 ? "-" : ""}${c})=\\frac{${v}}{6}}$`;
         return {
           enonce: `<p>On lance un dé équilibré. Si l’on obtient ${faces}, on gagne ${a} points. Sinon, on perd ${c} points.</p><p>$G$ est le nombre de points gagnés en une partie. Une perte se compte avec un signe moins.</p>`,
           questions: [
@@ -221,7 +221,7 @@ export const EXERCICES = [
         dep: () => h.pick([
           () => { const [c, d] = h.pick(COUL); return `Une urne contient ${bl(h.int(4, 6), c)} et ${bl(h.int(4, 6), d)}. On tire au hasard ${mot(h.int(3, 4))} boules, successivement et sans remise. $X$ est le nombre de boules ${c}s.`; },
           () => `Une classe a ${h.int(12, 16)} filles et ${h.int(12, 16)} garçons. On choisit au hasard ${mot(h.int(3, 5))} élèves différents. $X$ est le nombre de filles choisies.`,
-          () => `On prend au hasard ${mot(h.int(4, 5))} cartes en même temps dans un jeu de 32 cartes. $X$ est le nombre de rois.`,
+          () => `On prend au hasard ${mot(h.int(4, 5))} cartes, l’une après l’autre et sans les remettre, dans un jeu de 32 cartes. $X$ est le nombre de rois.`,
         ])(),
         arret: () => h.pick([
           () => "On lance un dé équilibré jusqu’au premier 6. $X$ est le nombre de lancers.",
@@ -355,7 +355,8 @@ export const EXERCICES = [
             nombre("Que vaut $V(X)$ ?", v, [[plus(f, [-e[0], e[1]]), "Tu as calculé $E(X^2)-E(X)$. Il manque un carré sur $E(X)$.", E.carre], [[-v[0], v[1]], "Les deux termes sont échangés. Une variance n’est jamais négative.", E.signeV]], "La moyenne des carrés, moins le carré de la moyenne."),
           ],
           correction: [
-            { tex: `p(X=1)=${frS([w, n])}\\qquad p(X=2)=\\dfrac{2}{${n}}\\times\\dfrac{${w}}{${n - 1}}=${fr(red(p2))}`, r: "Blanche tout de suite ; ou rouge, puis blanche." },
+            { tex: `p(X=1)=${frS([w, n])}`, r: "Blanche tout de suite." },
+            { tex: `p(X=2)=\\dfrac{2}{${n}}\\times\\dfrac{${w}}{${n - 1}}=${fr(red(p2))}`, r: "Rouge, puis blanche." },
             { tex: `p(X=3)=\\dfrac{2}{${n}}\\times\\dfrac{1}{${n - 1}}=${fr(red(prob(L, 3)))}`, r: "Rouge, rouge, puis forcément blanche. La somme des trois fait 1." },
             { tex: `E(X)=1\\times${fr(red([w, n]))}+2\\times${fr(red(p2))}+3\\times${fr(red(prob(L, 3)))}=${fr(red(e))}`, r: "Chaque valeur fois sa probabilité." },
             { tex: `E(X^2)=1\\times${fr(red([w, n]))}+4\\times${fr(red(p2))}+9\\times${fr(red(prob(L, 3)))}=${fr(red(f))}`, r: "Les valeurs au carré, les mêmes probabilités." },

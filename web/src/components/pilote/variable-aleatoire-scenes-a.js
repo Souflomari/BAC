@@ -108,10 +108,10 @@ export function scenesA(ctx, O) {
         this.bi.forEach((c, i) => {
           const B = BILLES[i], t = u01((p.b - i * 0.8) / 4) * 5, r = Math.min(4, Math.floor(t)), f = t - r;
           const cx = (n) => 500 + (B.c.slice(0, n).reduce((a, b) => a + (b ? 1 : -1), 0)) * 65, cy = (n) => 126 + n * 46, fin = AX - 20 - B.h * 38;
-          const a = Math.max(0, r - 0), x = t >= 5 ? cx(4) : r === 0 ? 500 : lerp(cx(a - 1), cx(a), f), y = t >= 5 ? fin : r === 0 ? lerp(96, cy(0), f) : r < 4 ? lerp(cy(a - 1), cy(a), f) : lerp(cy(3), fin, f);
+          const a = Math.max(0, r - 0), x = t >= 5 ? cx(4) : r === 0 ? 500 : lerp(cx(a - 1), cx(a), f), y = t >= 5 ? fin : r === 0 ? lerp(116, cy(0), f) : r < 4 ? lerp(cy(a - 1), cy(a), f) : lerp(cy(3), fin, f);
           c.setAttribute("cx", f1(x)); c.setAttribute("cy", f1(y)); show(c, u01(t * 4));
         });
-        this.ga.forEach((t) => show(t, u01(p.cpt)));
+        this.ga.forEach((t) => show(t, u01(p.cpt) * u01(p.b - 15))); // au retour en arrière, les fractions partent avec les billes
       }
       if (m === "deux") this.j.forEach((e) => e.forEach(({ x, t }) => { t.setAttribute("x2", f1(lerp(500, x, u01(p.ec)))); show(t, p.ec > 0.01 ? 1 : 0); }));
     },
