@@ -2082,7 +2082,7 @@ entries:
     questions:
       - id: "1"
         points: 1.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **1.** En se basant sur le document 1 et sur vos connaissances, **décrire** la variation du degré d'eutrophisation des eaux du barrage Sahla au cours des périodes 1 à 4 puis **expliquer** le degré d'eutrophisation durant des périodes 2 et 4. **(1.5pt)**
         corrige_officiel: |-
@@ -2120,7 +2120,7 @@ entries:
           **Le piège :** écrire que les huileries rejettent les margines pendant les périodes 2 et 4. C'est le contraire : la cause est en hiver, l'effet vient ensuite.
       - id: "2"
         points: 1.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **Donnée 2 :** L'Office National de l'Eau Potable (ONEP) a rencontré des difficultés à produire une eau de qualité à un prix acceptable surtout dans les régions exposées à une pollution par les margines. Pour comprendre l'impact de la pollution des eaux par les margines sur le coût de la production des eaux potables, on propose le document 2 qui présente les quantités moyennes des réactifs de traitement utilisés pour la production de 1m³ d'eau potable par la station de traitement M'kansa (Région de Fès) des eaux de l'Oued Sbou durant la période normale (entre avril et octobre) et durant la période d'activité des huileries (entre novembre et mars) entre 1994 et 1996.
 
@@ -3792,7 +3792,7 @@ entries:
           **L'oubli fréquent :** le faible coût. Il n'est pas une propriété physique, mais il fait partie de la réponse.
       - id: "2"
         points: 1
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **Donnée 2 :** Pour déterminer le degré de contamination et la distribution des particules de microplastique et de nanoplastique dans un écosystème aquatique, on propose le document 3 qui présente l'évolution de la concentration de ces particules dans les maillons d'une chaîne alimentaire de cet écosystème.
 
@@ -3857,7 +3857,7 @@ entries:
           **L'oubli fréquent :** le passage par le **sang**. C'est lui qui explique que des organes éloignés soient touchés.
       - id: "4"
         points: 2
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **Donnée 4 :** Dans le but de protéger les écosystèmes et la santé humaine contre les effets néfastes des microplastiques et des nanoplastiques, des études cherchent à remplacer le plastique pétrochimique par le bioplastique à base des matières organiques naturelles tels que le maïs, la pomme de terre, les algues ou encore la banane. Le tableau du document 5 présente certaines caractéristiques de ces deux types de plastiques.
 
@@ -3926,7 +3926,7 @@ entries:
     questions:
       - id: I-1
         points: 0.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **I. Définissez** les notions suivantes : l'eutrophisation – le trou d'ozone **(1 pt)**
 
@@ -3981,7 +3981,7 @@ entries:
           **L'oubli fréquent :** l'intérêt économique. Écrire « compostage, recyclage » sans rien d'autre ne répond qu'à la moitié de la question.
       - id: III-1
         points: 0.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **III.** Pour chaque item numéroté de 1 à 4, une seule proposition est correcte. **Recopiez** les couples suivants : (1 ; …) ; (2 ; …) ; (3 ; …) ; (4 ; …), et **écrivez** pour chaque couple la lettre correspondant à la proposition correcte. **(2 pts)**
 
@@ -4007,7 +4007,7 @@ entries:
           - d : l'ennemi naturel **réduit** le nombre d'insectes. Il ne les élimine pas tous. Le mot « totale » doit t'alerter.
       - id: III-2
         points: 0.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **2- L'enrichissement des eaux d'un lac en matière minérale provoque directement une :**
 
@@ -4122,7 +4122,7 @@ entries:
           La phrase est **vraie**.
       - id: IV-4
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **4-** La détermination de la qualité des milieux aquatiques se base sur l'indice biotique.
         corrige_officiel: |-
@@ -5068,7 +5068,7 @@ entries:
     questions:
       - id: I-1
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **I. Recopier** le numéro de chaque définition et **donner** le terme ou l'expression qui lui correspond. **(1pt)**
 
@@ -5205,7 +5205,7 @@ entries:
           **Le piège :** c. L'effet de serre se passe dans l'atmosphère, pas dans le sous-sol.
       - id: III-3
         points: 0.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/eaux
         stem: |-
           **3. La bioaccumulation correspond à l'augmentation de la concentration d'un polluant dans les :**
 
