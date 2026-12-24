@@ -336,6 +336,18 @@ function MenuCompact({
             </DropdownMenu.Item>
             <DropdownMenu.Item asChild>
               <Link
+                href="/ou-j-en-suis"
+                className={cn(
+                  "flex min-h-touch items-center px-2.5",
+                  "state-layer focus-ring",
+                  "text-body-sm font-medium text-primary"
+                )}
+              >
+                Où j’en suis
+              </Link>
+            </DropdownMenu.Item>
+            <DropdownMenu.Item asChild>
+              <Link
                 href="/commencer"
                 className={cn(
                   "flex min-h-touch items-center px-2.5",
@@ -411,7 +423,7 @@ function MenuCompact({
 }
 
 /**
- * Navigation primaire (≥ « expanded ») : deux destinations, page courante
+ * Navigation primaire (≥ « expanded ») : trois destinations, page courante
  * soulignée d'un trait rouge de 2 px.
  */
 function NavPrincipale() {
@@ -419,6 +431,7 @@ function NavPrincipale() {
   const liens: { href: string; label: string; actif: boolean }[] = [
     { href: "/", label: "Accueil", actif: chemin === "/" },
     { href: "/examens", label: "Examens blancs", actif: chemin.startsWith("/examens") },
+    { href: "/ou-j-en-suis", label: "Où j’en suis", actif: chemin === "/ou-j-en-suis" },
   ];
   return (
     // Deux contraintes mesurées par dom-truth (CI 2026-10-21) : une commande
@@ -433,7 +446,9 @@ function NavPrincipale() {
           href={l.href}
           aria-current={l.actif ? "page" : undefined}
           className={cn(
-            "flex h-11 shrink-0 items-center whitespace-nowrap border-b-2 px-3 text-body font-medium no-underline",
+            "h-11 shrink-0 items-center whitespace-nowrap border-b-2 px-3 text-body font-medium no-underline",
+            // à 840 px la barre n'a la place que de deux liens ; le troisième y sortait coupé
+            l.href === "/ou-j-en-suis" ? "hidden bp-large:flex" : "flex",
             "transition-colors duration-micro ease-enter focus-ring",
             l.actif ? "border-signal text-primary" : "border-transparent text-secondary hover:text-primary",
           )}

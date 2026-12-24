@@ -15,7 +15,7 @@ import { CATALOGUE } from "@/components/pilote/exercices/catalogue";
 
 import { getSubject, subjectChapterCount, subjectAvailableCount, SUBJECTS, type SubjectId } from "@/lib/curriculum";
 import { subjectLabel } from "@/lib/subjects";
-import { pilotesDeLUnite, pilotesDuChapitre, type LeconPilote } from "@/lib/pilotes";
+import { pilotesDeLUnite, pilotesDuChapitre, suitLesChapitres, type LeconPilote } from "@/lib/pilotes";
 import { PageShell } from "@/components/ui/PageShell";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ChapterList, type UnitView } from "@/components/curriculum/ChapterList";
@@ -63,9 +63,14 @@ export default function SubjectPage({ params }: { params: { subject: string } })
 
   // Chaque chapitre conserve sa restriction `filieres` ; le resserrement par
   // filière se fait côté client dans `ChapterList` (composant client).
+  const deLUnite = (u: (typeof subject.units)[number], apres: boolean) =>
+    pilotesDeLUnite(subject.id, u.title)
+      .filter((p) => suitLesChapitres(p, u.chapters.map((c) => c.slug)) === apres)
+      .map(vuePilote);
   const units: UnitView[] = subject.units.map((u) => ({
     title: u.title,
-    pilotes: pilotesDeLUnite(subject.id, u.title).map(vuePilote),
+    pilotes: deLUnite(u, false),
+    pilotesApres: deLUnite(u, true),
     chapters: u.chapters.map((c) => {
       const available = builtIds.has(`${subject.id}/${c.slug}`);
       const pilotes = pilotesDuChapitre(subject.id, c.slug).map(vuePilote);

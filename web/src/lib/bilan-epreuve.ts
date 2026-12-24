@@ -9,6 +9,9 @@
 
 export type VerdictCopie = "juste" | "partiel" | "faux";
 
+/** Le rang du « Problème » qui ferme un sujet de maths : il n'a pas de numéro, et n'emprunte pas celui d'un exercice. */
+export const NUMERO_PROBLEME = 99;
+
 /** « 2-3 », « 1.2.1 » : le numéro que le sujet imprime en tête de la question, s'il est transcrit. */
 export function numeroImprime(stem: string): string | null {
   const trouves = [...stem.matchAll(/\*\*\s*(\d+(?:\s*[.\-]\s*(?:\d+|[a-z](?![a-zà-ÿ])))*\s*[a-z]?)\s*[.\-)°]*\s*(?:\*\*|\()/g)];

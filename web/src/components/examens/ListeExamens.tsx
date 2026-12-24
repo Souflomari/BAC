@@ -7,9 +7,8 @@
  * Au rendu serveur (et sans filière enregistrée), toutes les épreuves sont
  * affichées (« Toutes »), préservant le crawl statique et les balayages
  * `dom-truth.mjs:4246-4385`. Une fois hydraté, si l'élève a choisi une filière
- * (`useFiliere`), le filtre se positionne automatiquement sur son flux d'examen
- * (PC → Physique-Chimie PC ; SVT → SVT ; SM-A/B → Maths SM) tout en
- * gardant « Toutes » et les autres flux à un tap.
+ * (`useFiliere`), le filtre se positionne sur « Ma filière » : toutes les épreuves qu'elle passe, dans toutes ses
+ * matières (un élève de PC a aussi des maths et de la SVT), « Toutes » et chaque flux restant à un tap.
  *
  * Tous les boutons de filtre sont `disabled` jusqu'à l'hydratation (ADR 0032 /
  * `dom-truth.mjs:706`) et respectent `min-h-touch` (≥ 48 px).
@@ -44,12 +43,14 @@ export interface GroupeExamens {
   liste: EpreuveResume[];
 }
 
-function fluxParDefaut(filiere: FiliereId | null): string {
-  if (filiere === "sm-a" || filiere === "sm-b") return "SM";
-  if (filiere === "svt") return "SVT";
-  if (filiere === "pc") return "SPC";
-  return "toutes";
-}
+/** Les flux d'épreuves que passe chaque filière (« SExp » : PC et SVT ont la même épreuve de maths). */
+const FLUX_DE: Record<FiliereId, string[]> = {
+  "sm-a": ["SM", "SVT-SM-A"],
+  "sm-b": ["SM"],
+  pc: ["SPC", "SExp", "SVT-PC"],
+  svt: ["SVT", "SExp"],
+};
+const MIENNES = "ma-filiere";
 
 function LigneEpreuve({ ep }: { ep: EpreuveResume }) {
   return (
@@ -112,11 +113,15 @@ export function ListeExamens({
 
   useEffect(() => {
     if (!mounted || choixManuel) return;
-    const cible = fluxParDefaut(filiere);
-    if (cible === "toutes" || groupes.some((g) => g.id === cible)) {
-      setFiltre(cible);
-    }
-  }, [mounted, filiere, choixManuel, groupes]);
+    setFiltre(filiere ? MIENNES : "toutes");
+  }, [mounted, filiere, choixManuel]);
+
+  const miennes = mounted && filiere ? groupes.filter((g) => FLUX_DE[filiere].includes(g.id)) : [];
+  const onglets = [
+    ...(miennes.length > 0 ? [{ id: MIENNES, onglet: "Ma filière", n: miennes.reduce((n, g) => n + g.liste.length, 0) }] : []),
+    { id: "toutes", onglet: "Toutes", n: total },
+    ...groupes.map((g) => ({ id: g.id, onglet: g.onglet, n: g.liste.length })),
+  ];
 
   const selectionner = (id: string) => {
     setChoixManuel(true);
@@ -124,7 +129,7 @@ export function ListeExamens({
   };
 
   const groupesVisibles =
-    filtre === "toutes" ? groupes : groupes.filter((g) => g.id === filtre);
+    filtre === "toutes" ? groupes : filtre === MIENNES ? miennes : groupes.filter((g) => g.id === filtre);
 
   // Trois colonnes sur ordinateur : un groupe de plus se range sous la colonne la plus courte.
   const colonnes: GroupeExamens[][] = groupesVisibles.slice(0, 3).map((g) => [g]);
@@ -140,32 +145,7 @@ export function ListeExamens({
         aria-label="Filtrer les épreuves par filière"
         className="mb-8 flex flex-wrap gap-2 border-b border-subtle pb-4"
       >
-        <button
-          type="button"
-          onClick={() => selectionner("toutes")}
-          aria-pressed={filtre === "toutes"}
-          disabled={!hydrated}
-          aria-busy={!hydrated || undefined}
-          className={cn(
-            "inline-flex min-h-touch items-center gap-2 border px-3.5 text-body-sm font-medium",
-            "state-layer focus-ring transition-colors duration-micro ease-enter",
-            filtre === "toutes"
-              ? "border-accent bg-accent text-on-accent"
-              : "border-subtle bg-surface-raised text-secondary hover:border-soft hover:text-primary"
-          )}
-        >
-          <span>Toutes</span>
-          <span
-            className={cn(
-              "font-mono text-caption tnum",
-              filtre === "toutes" ? "text-on-accent" : "text-tertiary"
-            )}
-          >
-            {total}
-          </span>
-        </button>
-
-        {groupes.map((g) => {
+        {onglets.map((g) => {
           const actif = filtre === g.id;
           return (
             <button
@@ -190,7 +170,7 @@ export function ListeExamens({
                   actif ? "text-on-accent" : "text-tertiary"
                 )}
               >
-                {g.liste.length}
+                {g.n}
               </span>
             </button>
           );

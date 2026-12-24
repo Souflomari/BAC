@@ -6,7 +6,7 @@
  * expression-genetique. L'ordre de la liste est l'ordre d'étude à l'intérieur d'un chapitre.
  */
 
-import type { FiliereId, SubjectId } from "@/lib/curriculum";
+import { chapterInFiliere, DEFAULT_SUBJECT_ORDER, getFiliere, type FiliereId, type SubjectId } from "@/lib/curriculum";
 
 export interface LeconPilote {
   cle: string;
@@ -76,4 +76,23 @@ export function pilotesDuChapitre(matiere: SubjectId, chapitre: string): LeconPi
 
 export function pilotesDeLUnite(matiere: SubjectId, unite: string): LeconPilote[] {
   return PILOTES_PROPOSES.filter((p) => p.matiere === matiere && !p.chapitre && p.unite === unite);
+}
+
+/** Une leçon sans chapitre se range à sa place d'étude : en tête de l'unité, ou après ses chapitres (le muscle vient après la respiration). */
+export function suitLesChapitres(p: LeconPilote, chapitres: string[]): boolean {
+  const rangs = PILOTES_PROPOSES.flatMap((x, i) => (x.matiere === p.matiere && x.chapitre && chapitres.includes(x.chapitre) ? [i] : []));
+  return rangs.length > 0 && PILOTES_PROPOSES.indexOf(p) > Math.max(...rangs);
+}
+
+/** Les leçons d'une filière dans l'ordre d'étude : ses matières dans son ordre, puis l'ordre de la liste. */
+export function parcoursDesLecons(filiere: FiliereId | null): LeconPilote[] {
+  const matieres = getFiliere(filiere)?.subjects.map((s) => s.id) ?? DEFAULT_SUBJECT_ORDER;
+  return matieres.flatMap((m) => PILOTES_PROPOSES.filter((p) => p.matiere === m && chapterInFiliere(p, filiere)));
+}
+
+/** La leçon qui suit `cle` pour cette filière ; à la fin d'une matière, la première de la suivante. */
+export function leconSuivante(cle: string, filiere: FiliereId | null): LeconPilote | null {
+  const parcours = parcoursDesLecons(filiere);
+  const i = parcours.findIndex((p) => p.cle === cle);
+  return i >= 0 ? (parcours[i + 1] ?? null) : null;
 }

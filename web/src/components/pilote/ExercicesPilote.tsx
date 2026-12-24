@@ -22,7 +22,9 @@
 import { journal, lireJournal } from "@/lib/journal";
 import { Link } from "@/components/ui/Lien";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useFiliere } from "@/lib/useFiliere";
 import { useHydrated } from "@/lib/useHydrated";
+import { leconSuivante } from "@/lib/pilotes";
 import { chargerExercices } from "./exercices/chargeurs";
 import { hasard, nouvelleGraine } from "./exercices/hasard";
 import { NIVEAUX, normaliser } from "./exercices/modele";
@@ -161,6 +163,8 @@ export function ExercicesPilote({
   lecon: string;
 }) {
   const pret = useHydrated();
+  const { filiere, mounted } = useFiliere();
+  const suivante = leconSuivante(nom, mounted ? filiere : null);
   // les exercices de cette leçon seulement, demandés au serveur après l'affichage de la page
   const [charge, setCharge] = useState<{ exercices: Gabarit[]; documents: ExerciceDocument[] } | null>(null);
   const [panne, setPanne] = useState(false);
@@ -248,6 +252,22 @@ export function ExercicesPilote({
     const on = ol?.querySelector<HTMLElement>(".on");
     if (ol && on) ol.scrollLeft += on.getBoundingClientRect().left - ol.getBoundingClientRect().left - ol.clientWidth / 2 + 22;
   }, [k]);
+
+  // changer d'exercice ramène en haut, sur son titre : l'écran gardait la hauteur du précédent et ouvrait le suivant
+  // au milieu de ses questions (téléphone, 24 décembre)
+  const change = useRef(false);
+  const aller = (i: number) => {
+    change.current = true;
+    setK(i);
+  };
+  useEffect(() => {
+    const h = change.current ? document.querySelector<HTMLElement>(".exos .exos-h") : null;
+    if (!h) return; // l'exercice se tire encore : l'effet repasse au rendu suivant
+    change.current = false;
+    window.scrollTo({ top: 0 });
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  });
 
   // le temps mis à répondre : depuis l'affichage de l'énoncé, puis depuis la réponse précédente
   const tVue = useRef(0);
@@ -372,7 +392,7 @@ export function ExercicesPilote({
                 className={`exos-pastille b-${b}${i === k ? " on" : ""}`}
                 aria-current={i === k ? "step" : undefined}
                 aria-label={`Exercice ${i + 1} : ${x.titre} — ${LIBELLE_BILAN[b]}`}
-                onClick={() => setK(i)}
+                onClick={() => aller(i)}
               >
                 {i + 1}
               </button>
@@ -386,7 +406,7 @@ export function ExercicesPilote({
               className={`exos-pastille sur-document${N + i === k ? " on" : ""}`}
               aria-current={N + i === k ? "step" : undefined}
               aria-label={`Exercice ${N + i + 1} : ${d.titre} — sur le document`}
-              onClick={() => setK(N + i)}
+              onClick={() => aller(N + i)}
             >
               {N + i + 1}
             </button>
@@ -396,7 +416,7 @@ export function ExercicesPilote({
           <button
             type="button"
             className={`exos-pastille fin${k === NT ? " on" : ""}`}
-            onClick={() => setK(NT)}
+            onClick={() => aller(NT)}
             aria-label="Le bilan"
           >
             ✓
@@ -443,7 +463,7 @@ export function ExercicesPilote({
               ↻ Nouveaux nombres
             </button>
             <span className="exos-graine">tirage n° {grainesDoc[kd]}</span>
-            <button type="button" className="exos-btn" onClick={() => setK(k + 1)}>
+            <button type="button" className="exos-btn" onClick={() => aller(k + 1)}>
               {k === NT - 1 ? "Voir le bilan →" : "Exercice suivant →"}
             </button>
           </div>
@@ -508,7 +528,7 @@ export function ExercicesPilote({
                 setGrainesDoc(documents.map(() => nouvelleGraine()));
                 setOuverts([]);
                 setDeja({});
-                setK(0);
+                aller(0);
               }}
             >
               {autresTirages ? "Recommencer avec d’autres énoncés" : "Recommencer avec d’autres nombres"}
@@ -516,6 +536,11 @@ export function ExercicesPilote({
             <Link href={lecon} className="exos-btn ghost">
               ← Revoir la leçon
             </Link>
+            {suivante && (
+              <Link href={`/pilote/${suivante.cle}`} className="exos-btn ghost">
+                Leçon suivante : {typo(suivante.titre)} →
+              </Link>
+            )}
           </div>
           {piles}
         </main>
@@ -674,7 +699,7 @@ export function ExercicesPilote({
             {autresTirages ? "↻ Autre tirage" : "↻ Nouveaux nombres"}
           </button>
           <span className="exos-graine">tirage n° {e.graine}</span>
-          <button type="button" className="exos-btn" onClick={() => setK(k + 1)}>
+          <button type="button" className="exos-btn" onClick={() => aller(k + 1)}>
             {k === NT - 1 ? "Voir le bilan →" : "Exercice suivant →"}
           </button>
         </div>

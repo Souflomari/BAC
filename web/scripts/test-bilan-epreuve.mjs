@@ -5,6 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
+import fs from "node:fs";
 import path from "node:path";
 import jitiFactory from "jiti";
 
@@ -45,6 +46,13 @@ test("le numéro imprimé est lu, jamais inventé", () => {
   assert.equal(numeroImprime("**2-2- (0,5 pt)** Déterminer"), "2-2");
   assert.equal(numeroImprime("**(0,25 pt)** Vérifier"), null);
   assert.equal(nomDeQuestion("**(0,25 pt)** Vérifier", 2), "3e question");
+});
+
+test("le « Problème » d'un sujet de maths compte pour lui-même, jamais avec un exercice", () => {
+  const e = listEpreuves().find((x) => x.id === "sexp-2022-normale");
+  assert.equal(e.nbExercices, 5);
+  const page = fs.readFileSync(path.join(WEB, "src/app/examens/[id]/page.tsx"), "utf8");
+  assert.match(page, /Problème.*return NUMERO_PROBLEME/);
 });
 
 test("sur les vraies épreuves : tout faux coûte exactement les points du sujet, et les ancres sont uniques", async () => {
