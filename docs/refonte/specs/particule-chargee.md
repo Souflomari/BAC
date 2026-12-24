@@ -6,12 +6,11 @@
 > bible M4 (`docs/bible/02-physique.md` l. 1290-1361). Leçon minée, non portée : `content/pc/chute-mouvements-plans/`
 > (`lesson.md` R6, `items.yaml` l. 52, 430-470, 1095-1167, `media/champ-magnetique.json`).
 >
-> **37 étapes** (26 en parcours PC), 1 manipulation, 7 gabarits. Deuxième version, 2026-12-22, révisée après deux critiques
-> (pédagogie, fidélité au bac) ; la révision elle-même n'a pas été relue.
+> **39 étapes** (26 en parcours PC), 1 manipulation, 7 gabarits. Troisième version, 2026-12-24 : la révision du 22 décembre a été
+> relue avant l'écriture. Ce que la relecture a changé est au §9.
 >
-> **Ouvert avant la mise en ligne** (§6, §8) : 2016 N à transcrire et à vérifier ; la section AlloSchool 3331 (sujets SM) à
-> prospecter pour le champ électrique ; la définition de la « déflexion magnétique » à trancher. Les parties 5 à 7 peuvent
-> s'écrire avant, sauf l'étape 26.
+> **Les trois points ouverts sont fermés** (§6, §8) : 2016 N est transcrit et contrôlé sur le PDF ; deux sujets SM réels portent
+> sur le champ électrique (2016 R et 2021 N) ; la déflexion magnétique est une distance sur l'écran.
 
 ## 1. Portée
 
@@ -19,10 +18,10 @@
 
 | SM (`pc-sm.yaml`, p. 11) | PC (`pc-pc.yaml`, p. 11) | Libellé | Étapes |
 |---|---|---|---|
-| `1.4.2.13` (l. 304) | absent | « Connaitre et exploiter les relations F⃗ = qE⃗ et E = U / d . » | 4, 5 |
-| `1.4.2.14` (l. 305) | absent | « Appliquer la deuxième loi de Newton dans le cas d'une particule chargée pour : * établir les équations différentielles du mouvement. * établir les équations horaires du mouvement et les exploiter. * trouver l'équation de la trajectoire et l'exploiter pour calculer la déflexion électrostatique. » | 6 à 11, 32, 33 |
-| `1.4.2.15` (l. 306) | `1.4.2.13` (l. 291) | « Connaître les caractéristiques de la force de Lorentz et la règle pour déterminer son sens. » | 12 à 15, 21, 23, 28, 29 |
-| `1.4.2.16` (l. 307) | `1.4.2.14` (l. 292) | « Appliquer la deuxième loi de Newton dans le cas d'une particule chargée se trouvant dans un champ magnétique uniforme, avec B⃗ perpendiculaire à v⃗0 pour : * déterminer la nature du mouvement. * calculer la déflexion magnétique. » | 16 à 20, 22, 24 à 26, 30, 31 |
+| `1.4.2.13` (l. 304) | absent | « Connaitre et exploiter les relations F⃗ = qE⃗ et E = U / d . » | 4, 5, 32, 34, 35 |
+| `1.4.2.14` (l. 305) | absent | « Appliquer la deuxième loi de Newton dans le cas d'une particule chargée pour : * établir les équations différentielles du mouvement. * établir les équations horaires du mouvement et les exploiter. * trouver l'équation de la trajectoire et l'exploiter pour calculer la déflexion électrostatique. » | 6 à 11, 32, 34, 35, 38 |
+| `1.4.2.15` (l. 306) | `1.4.2.13` (l. 291) | « Connaître les caractéristiques de la force de Lorentz et la règle pour déterminer son sens. » | 12 à 15, 21, 23, 28, 29, 33, 36 |
+| `1.4.2.16` (l. 307) | `1.4.2.14` (l. 292) | « Appliquer la deuxième loi de Newton dans le cas d'une particule chargée se trouvant dans un champ magnétique uniforme, avec B⃗ perpendiculaire à v⃗0 pour : * déterminer la nature du mouvement. * calculer la déflexion magnétique. » | 16 à 20, 22, 24 à 26, 30, 31, 37 |
 
 Annexe SM p. 23 (l. 531) : « mouvement d'une particule chargée dans un champ électrique uniforme. - mouvement d'une
 particule chargée dans un champ magnétique uniforme. »
@@ -37,14 +36,15 @@ du mouvement (accéléré - retardé). » C'est l'argument du cadre pour « unif
 - **Les identifiants se croisent** : `1.4.2.13` est F⃗ = qE⃗ en SM et la force de Lorentz en PC. Chaque gabarit porte un objet
   `capacites` par filière, jamais une liste commune.
 - **Bandeau**, formule entière de `mouvement-plan.md` §1.5 : « Programme SM seulement, hors examen PC (pour aller plus
-  loin) », bouton « Passer à la suite ». Il couvre les parties 3 et 4 (vers l'étape 12), les étapes 32-33 (vers l'étape 34)
-  et l'étape 36. Les étapes 2 et 27 montrent un couloir électrique aux PC : une ligne « Le couloir électrique est hors examen
+  loin) », bouton « Passer à la suite ». Il couvre les étapes 4 à 11 (vers l'étape 12), les étapes 32 à 35 (vers l'étape 36)
+  et l'étape 38. Les étapes 2 et 27 montrent un couloir électrique aux PC : une ligne « Le couloir électrique est hors examen
   PC. » Rien n'est masqué (ADR 0052, point 4). Parcours PC : 26 étapes.
 
 ### 1.2 Hors cadre de cette leçon, et pourquoi
 Chaque frontière cite le cadre, ou porte **[DÉDUIT]** quand elle vient d'un silence.
 - B⃗ non perpendiculaire à v⃗₀ (hélice) : exclu par le libellé, « avec B⃗ perpendiculaire à v⃗0 ».
-- E⃗ et B⃗ superposés (filtre de vitesse) [DÉDUIT].
+- E⃗ et B⃗ superposés : le cadre ne les nomme pas, mais **le sujet SM 2016 R les a posés** (questions 2-1 et 2-2 : les deux forces se
+  compensent). La leçon les montre une fois, dans ce sujet (étape 33), sans en faire une partie.
 - Cyclotron, spectromètre de masse [DÉDUIT] : possibles comme habillage d'un sujet, jamais comme savoir exigé.
 - Énergie potentielle électrostatique [DÉDUIT] ; acquis de 1ère Bac SM [SEC] (bible l. 1317).
 - Vitesses relativistes [DÉDUIT]. `1.4.1.6` demande le « domaine de validité » de la deuxième loi : l'énigme dit une fois « v₀ est
@@ -53,7 +53,8 @@ Chaque frontière cite le cadre, ou porte **[DÉDUIT]** quand elle vient d'un si
   « ne travaille pas » reste dans une fiche.
 
 **Une restriction que le cadre ne fait pas** : `1.4.2.14` ne dit rien de la direction de v⃗₀. La leçon développe v⃗₀ parallèle aux
-plaques ; le cas v⃗₀ le long de E⃗, ou départ sans vitesse, tient en une ligne à l'étape 7 et une variante du gabarit 2.
+plaques ; le cas v⃗₀ le long de E⃗, ou départ sans vitesse, tient en une ligne à l'étape 7 et une variante du gabarit 2. Le cas v⃗₀
+oblique est tombé au bac SM (2021 N) : c'est l'étape 35, et une autre variante du gabarit 2.
 
 ### 1.3 Ce que l'élève sait déjà
 De `lois-de-newton` : ΣF⃗ = m·a⃗_G et la méthode ; la **base de Freinet** (orthographe du cadre), a_T = dv/dt, a_N = v²/ρ,
@@ -140,13 +141,13 @@ répond au 3 : même dessin, flèches fixes contre flèches qui tournent.
 | 8 | `sortie` Q | ℓ = 8,0 cm, d = 4,0 cm ; y(ℓ) = 7,0 mm affiché ; entrée au milieu. « L'électron sort des plaques si… » | ✓ y(ℓ) < d/2 · ✗ y(ℓ) < d (+8) · ✗ y(ℓ) < ℓ (+8). `apres` : 7,0 mm < 20 mm, il sort |
 | | **4. Jusqu'à l'écran [SM]** | | |
 | 9 | `apres-plaques` P | L'électron au bord des plaques. « Ensuite, il… » | « va tout droit, dans la direction de sortie » · ✗ « continue sur la parabole » (L-d) · ✗ « reprend la direction de v⃗₀ » (+9) |
-| 10 | `deflexion` D, Q | Lignes : tan θ = v_y/v₀ = \|q\|Eℓ/(m·v₀²) ; la droite de sortie passe par le milieu des plaques (admis après calcul de y(ℓ)/tan θ = ℓ/2) ; écran à L du milieu. « D = ? » | ✓ L·tan θ · ✗ ℓ·tan θ (+10) · ✗ L·sin θ (+10). `apres` : D = \|q\|·U·ℓ·L/(m·d·v₀²) = 5,3 cm pour L = 30 cm |
+| 10 | `deflexion` D, Q | Lignes : tan θ = v_y/v₀ = \|q\|Eℓ/(m·v₀²) ; la droite de sortie passe par le milieu des plaques (admis après calcul de y(ℓ)/tan θ = ℓ/2) ; écran à L du milieu. « D = ? » | ✓ L·tan θ · ✗ ℓ·tan θ (+10) · ✗ L/tan θ (+10). `apres` : D = \|q\|·U·ℓ·L/(m·d·v₀²) = 5,3 cm pour L = 30 cm |
 | 11 | `double-vitesse` Q | U ramenée à 50 V : D = 1,3 cm pour v₀ = 2,0·10⁷. « On divise v₀ par deux. La déflexion est… » | ✗ « deux fois plus grande » (+11) · ✓ « quatre fois plus grande » · ✗ « quatre fois plus petite » (+11). `apres` : D = 5,3 cm, l'électron passe encore entre les plaques ; U doublée, D doublée |
 | | **5. La force magnétique [PC, SM]** | Une phrase : « Reste la question : dans le second couloir, pourquoi la vitesse ne gagne-t-elle rien ? » | |
-| 12 | `immobile-pari` P | « Un fil sans courant près d'un aimant ne bouge pas. » B⃗ uniforme (⊗), un électron posé sans vitesse. « Il… » | « reste immobile » · ✗ « part en ligne droite » (+12) · ✗ « se met à tourner » (+12) |
-| 13 | `lorentz` Q | Encart de biais seul : v⃗, B⃗ et F⃗, sans formule. « F⃗ est… » | ✓ « perpendiculaire à v⃗ et à B⃗ » · ✗ « dans la direction de B⃗ » (+13) · ✗ « dans la direction de v⃗ » (L-a). `apres` : on la note F⃗ = q·v⃗ ∧ B⃗, la force de Lorentz ; fiche `[[produit-vectoriel]]` |
+| 12 | `immobile-pari` P | « Un aimant pousse un fil parcouru par un courant. Un courant, ce sont des charges en mouvement. » B⃗ uniforme (⊗), un électron posé sans vitesse. « Il… » | « reste immobile » · ✗ « part en ligne droite » (+12) · ✗ « se met à tourner » (+12) |
+| 13 | `lorentz` P | Vue de biais : v⃗ et B⃗ seuls (F⃗ paraît à la révélation : dessinée avant, elle donnait la réponse). « F⃗ est… » | « perpendiculaire à v⃗ et à B⃗ » · ✗ « dans la direction de B⃗ » (+13) · ✗ « dans la direction de v⃗ » (L-a). `apres` : on la note F⃗ = q·v⃗ ∧ B⃗, la force de Lorentz ; fiche `[[produit-vectoriel]]` |
 | 14 | `sens-main` Q | B⃗ ⊗, une charge **positive** vers la droite ; la règle de la main pour v⃗ ∧ B⃗. « F⃗ est… » | ✓ « vers le haut » · ✗ « vers le bas » (+20, main retournée) · ✗ « vers l'arrière de la figure » (+13). `apres` : l'intensité, quand v⃗ ⊥ B⃗, est F = \|q\|·v·B |
-| 15 | `sens-electron` Q | Même figure, un électron. « F⃗ est… » | ✓ « vers le bas » · ✗ « vers le haut » (L-b) · ✗ « nulle » (L-b). `apres` : v⃗ ∧ B⃗ n'a pas changé, q < 0 retourne F⃗ |
+| 15 | `sens-electron` Q | Même figure, un électron. « F⃗ est… » | ✓ « vers le bas » · ✗ « vers le haut » (L-b) · ✗ « vers la gauche » (L-a, la charge négative serait freinée). `apres` : v⃗ ∧ B⃗ n'a pas changé, q < 0 retourne F⃗ |
 | | **6. Le cercle** | | |
 | 16 | `tourne-pari` P | L'électron a tourné d'un quart de tour, v⃗ dessinée, F⃗ d'entrée en pointillé. « Ici, F⃗… » | « a tourné aussi » · ✗ « a gardé sa direction » (L-e, le projectile) · ✗ « s'est annulée » (+7) |
 | 17 | `tangente` D, Q | Lignes : ΣF⃗ = F⃗ = m·a⃗ ; F⃗ ⊥ v⃗. « Sur la tangente : » | ✓ m·dv/dt = 0 · ✗ m·dv/dt = \|q\|·v·B (L-a) · ✗ m·v²/ρ = 0 (+7). `apres` : a⃗·v⃗ = 0, v = v₀, mouvement uniforme ; la raison de l'énigme. La trace se referme |
@@ -158,24 +159,26 @@ répond au 3 : même dessin, flèches fixes contre flèches qui tournent.
 | 23 | `lire-trace` Q | Une trace entre vers la droite et se courbe vers le haut ; B⃗ ⊙. « La charge est… » | ✓ « négative » · ✗ « positive » (L-b) · ✗ « nulle » (+21). `apres`, trois lignes : F⃗ du côté du virage, vers le haut ; v⃗ ∧ B⃗ vers le bas ; sens opposés, q < 0. Même méthode pour trouver B⃗ quand q est connue |
 | | **7. La déflexion magnétique** | | |
 | 24 | `sortie-b` P | Couloir de champ de largeur ℓ ; en SM, « comme après les plaques ? ». « À la sortie, l'électron… » | ✗ « continue sur le cercle » (L-d) · « va tout droit, dévié » · ✗ « reprend la direction de v⃗₀ » (+9) |
-| 25 | `deflexion-b` D, Q | Le centre C, les rayons d'entrée et de sortie. Ligne : v⃗ est perpendiculaire au rayon à l'entrée et à la sortie, donc l'angle en C est l'angle θ dont v⃗ a tourné. « Dans le triangle : » | ✓ sin θ = ℓ/R · ✗ cos θ = ℓ/R (+10) · ✗ sin θ = R/ℓ (+10). `apres` : ℓ = 8,0 cm, R = 45,6 cm, θ = 10° |
-| 26 | `ecran-b` D, Q | Écran à L = 30 cm du milieu du couloir ; pour un petit angle, la droite de sortie passe presque par ce milieu (dessiné ici, sans renvoi à l'étape 10). « La distance D sur l'écran : » | ✓ L·tan θ · ✗ ℓ·tan θ (+10) · ✗ L·sin θ (+10). `apres` : θ petit, D ≈ L·ℓ/R = \|q\|·B·ℓ·L/(m·v₀) = 5,3 cm. **Définition à trancher (§8 point 3)** |
+| 25 | `deflexion-b` D, Q | Le centre C, les rayons d'entrée et de sortie. Ligne : v⃗ est perpendiculaire au rayon à l'entrée et à la sortie, donc l'angle en C est l'angle θ dont v⃗ a tourné. « Dans le triangle : » | ✓ sin θ = ℓ/R · ✗ cos θ = ℓ/R (+10) · ✗ sin θ = R/ℓ (+10). `apres` : le couloir de l'énigme, ℓ = 8,0 cm, R = 11,4 cm, θ = 45° |
+| 26 | `ecran-b` D, Q | Écran à L = 30 cm du milieu du couloir ; pour un petit angle, la droite de sortie passe presque par ce milieu (dessiné ici, sans renvoi à l'étape 10). « La distance D sur l'écran : » | ✓ L·tan θ · ✗ ℓ·tan θ (+10) · ✗ L/tan θ (+10). `apres` : θ petit, tan θ ≈ sin θ, D ≈ L·ℓ/R = \|q\|·B·ℓ·L/(m·v₀) = 5,3 cm. C'est la **déflexion magnétique** (§8 point 3). Jamais L·sin θ en leurre : c'est l'approximation même que la suite retient |
 | | **8. Retour** | | |
-| 27 | `retour` P | Les deux couloirs de l'énigme. « On les allonge. Lequel ramène l'électron en arrière ? » | « le magnétique » · ✗ « l'électrique » (E-3) · ✗ « les deux » (E-3). `apres` : le retour du §2 |
+| 27 | `retour` P | Les deux couloirs de l'énigme. « On les allonge. Lequel ramène l'électron vers l'entrée ? » | « le magnétique » · ✗ « l'électrique » (E-3) · ✗ « les deux » (E-3). `apres` : le retour du §2 |
 | | **9. Au bac** (§6) | | |
 | 28 | `bac` Q | 2016 N, question 1 seule. « Pour trouver le sens de F⃗ en O, on part… » | ✓ « du côté où la trajectoire se courbe » · ✗ « du sens de B⃗ » (+17, il n'est pas encore connu) · ✗ « du sens de V⃗ » (L-a) |
 | 29 | `bac-ed` D | questions 1 et 2 commentées | sans action |
 | 30 | `bac-a` Q | question 3 ; système, référentiel, force, a_T = 0 déjà écrits. « Ligne suivante ? » | ✓ m_Li·V²/ρ = e·V·B · ✗ m_Li·V/ρ = e·V·B (+6) · ✗ m_Li·V²/ρ = e·B (+14) |
 | 31 | `bac-b` Q | questions 4 et 5, tableau des ions caché. « R_X/R_Li = ? » | ✓ m_X/(2·m_Li) · ✗ m_X/m_Li (+16, charge 2e oubliée) · ✗ 2·m_X/m_Li (+16, 2e placé à l'envers). `apres` : la figure donne 2, donc m_X = 4·m_Li = 24,06 u ; le tableau apparaît, c'est ²⁴Mg²⁺ |
-| 32 | `ex2-a` Q [SM] | **énoncé de la leçon, étiqueté comme tel**, hors du titre « Au bac » : proton, U = 500 V, d = 5,0 cm, ℓ = 10 cm, v₀ = 4,0·10⁵ m·s⁻¹, entrée au milieu. « Expression de y(ℓ) : » | ✓ e·U·ℓ²/(2·m·d·v₀²) · ✗ e·U·ℓ²/(m·d·v₀²) (½ oublié) · ✗ e·U·ℓ²/(2·m·d·v₀) (+11). `apres` : 3,0 cm > 2,5 cm : il heurte la plaque |
-| 33 | `ex2-b` Q [SM] | « Vitesse minimale pour sortir, expression : » | ✓ (ℓ/d)·√(e·U/m) · ✗ (ℓ/d)·√(2·e·U/m) (½ oublié) · ✗ (ℓ/d)·√(e·U/(2·m)) (+8, d pour d/2). `apres` : 4,4·10⁵ m·s⁻¹ |
+| 32 | `sm16-a` Q [SM] | **2016 R (SM)**, Mécanique, partie I, questions 1-1 et 1-2 ; attention aux lettres : dans ce sujet d est la longueur des plaques et ℓ leur écart. Lignes de la 1-1, puis tan θ = e·U·d/(ℓ·m·V₀²). « Ligne suivante pour O'M : » | ✓ O'M = D·tan θ · ✗ O'M = d·tan θ (+10) · ✗ O'M = y_S (+9, il ne monterait plus) |
+| 33 | `sm16-b` Q [SM] | question 2-1 : avec B⃗ en plus, le faisceau arrive en O' : tout droit, donc les deux forces se compensent. « B⃗ est dirigé… » | ✓ « vers l'arrière de la figure » · ✗ « vers l'avant de la figure » (L-b) · ✗ « vers le bas de la figure » (+13). `apres` : question 2-2, e·E = e·V₀·B, V₀ = E/B |
+| 34 | `sm16-c` Q [SM] | question 3. « e/m = ? » | ✓ U·O'M/(D·d·ℓ·B²) · ✗ U·O'M/(D·d·ℓ·B) (+11, carré perdu) · ✗ U·ℓ³·O'M/(D·d·B²) (E-1). `apres` : 1,76·10¹¹ C·kg⁻¹, ce que Thomson cherchait |
+| 35 | `sm21` Q [SM] | **2021 N (SM)**, exercice 5, partie II : V⃗₀ oblique. Lignes : le faisceau revient en S, donc F⃗ vers le bas ; x(t), y(t). Question 3 : « U₀ = ? » | ✓ m·d·V₀²·sin 2α/(e·L) · ✗ m·d·V₀²·sin 2α/(2·e·L) (½ oublié) · ✗ 2·m·d·V₀²·sin α/(e·L) (V₀ non projetée). `apres` : 641 V ; question 4 : 0,61 cm |
 | | **10. Bilan** (copies fautives, une raison par option) | | |
-| 34 | `q1` V | « Électron, B⃗ ⊗ : F⃗ a le sens de v⃗ ∧ B⃗. » | ✓ q < 0, sens opposé · ✗ F⃗ a le sens de B⃗ (+13) · ✗ aucune erreur (L-b) |
-| 35 | `q2` V | « R = m·V/(e·B), donc le mouvement est circulaire uniforme. » | ✓ il manque dv/dt = 0 : v constante n'est pas démontrée · ✗ il manque la valeur de R (+17) · ✗ aucune erreur (L-a) |
-| 36 | `q3` V [SM] | « Entrée au milieu, y(ℓ) = 1,5 cm < d = 2,0 cm, donc il sort. » | ✓ il faut comparer à d/2 : il heurte la plaque · ✗ il faut comparer à ℓ (+8) · ✗ aucune erreur (+8) |
-| 37 | `fin` | deux blocs. **PC et SM** : q·v⃗ ∧ B⃗ ⊥ v⃗ ; circulaire uniforme, R ; hors du champ, une droite ; déflexion. **SM seulement, hors examen PC** : qE⃗ constante, parabole ; E = U/d ; D en 1/v₀². Renvois aux gabarits, piège par piège | |
+| 36 | `q1` V | « Électron, B⃗ ⊗ : F⃗ a le sens de v⃗ ∧ B⃗. » | ✓ q < 0, sens opposé · ✗ F⃗ a le sens de B⃗ (+13) · ✗ aucune erreur (L-b) |
+| 37 | `q2` V | « R = m·V/(e·B), donc le mouvement est circulaire uniforme. » | ✓ il manque dv/dt = 0 : v constante n'est pas démontrée · ✗ il manque la valeur de R (+17) · ✗ aucune erreur (L-a) |
+| 38 | `q3` V [SM] | « Entrée au milieu, y(ℓ) = 1,5 cm < d = 2,0 cm, donc il sort. » | ✓ il faut comparer à d/2 : il heurte la plaque · ✗ il faut comparer à ℓ (+8) · ✗ aucune erreur (+8) |
+| 39 | `fin` | deux blocs. **PC et SM** : q·v⃗ ∧ B⃗ ⊥ v⃗ ; circulaire uniforme, R ; hors du champ, une droite ; déflexion. **SM seulement, hors examen PC** : qE⃗ constante, parabole ; E = U/d ; D en 1/v₀². Renvois aux gabarits, piège par piège | |
 
-Le rappel est la 21ᵉ étape sur 37 (57 %, A8) ; en parcours PC, la 13ᵉ sur 26 (50 %). A7 : seules 29 et 37 sont sans action. Dans les
+Le rappel est la 21ᵉ étape sur 39 (54 %, A8) ; en parcours PC, la 13ᵉ sur 26 (50 %). A7 : seules 29 et 39 sont sans action. Dans les
 paris P, la réponse sans croix est celle que la figure montre. Le mot du sujet est « **intensité** » (2016 N, question 1) :
 introduit à l'étape 14, employé ensuite.
 
@@ -192,12 +195,12 @@ E- : bible M4, partie électrique ; + : ajoutées ici, sans source, à valider p
 
 | Id | Conception | Étape où la révélation la réfute (autres) |
 |---|---|---|
-| L-a | la force de Lorentz accélère la particule | **`couloirs-pari`** (13, 17, 28, 35) |
-| L-b | le signe de la charge ne compte pas | **`sens-electron`** (21, 23, 34) |
+| L-a | la force de Lorentz accélère la particule | **`couloirs-pari`** (13, 15, 17, 28, 37) |
+| L-b | le signe de la charge ne compte pas | **`sens-electron`** (21, 23, 33, 36) |
 | L-c | champ plus grand, cercle plus grand | **`champ-double`** (19) |
 | L-d | hors du champ, elle continue de tourner | **`sortie-b`** (9) |
 | L-e | dans B⃗, une parabole, comme un projectile (`items.yaml` l. 55) : F⃗ garde sa direction | **`tourne-pari`** (gabarits 4 et 7) |
-| E-1 | E = U·d | **`e-u-d`** |
+| E-1 | E = U·d | **`e-u-d`** (34) |
 | E-2 | a = \|q\|·E, masse oubliée | **`analogie`** |
 | E-3 | dans E⃗, un cercle aussi | **`retour`** (gabarit 7) |
 | +1 | une charge négative va vers la plaque − | **`thomson-pari`** |
@@ -205,12 +208,12 @@ E- : bible M4, partie électrique ; + : ajoutées ici, sans source, à valider p
 | +3, +4 | cm non convertis ; poids jugé important | `e-u-d` ; `poids` |
 | +5 | axes permutés | `analogie` |
 | +6, +7 | a_N = v/ρ ; v constante, donc a⃗ ou F⃗ nulle | `sav-test`, `bac-a` ; `tourne-pari`, `tangente` |
-| +8 | condition de sortie : d au lieu de d/2 | `sortie`, `ex2-b`, `q3` |
-| +9 | la force cesse, la vitesse reprend sa direction | **`apres-plaques`**, `sortie-b` |
-| +10 | géométrie de la déflexion (ℓ et L, sin et cos) | `deflexion`, `deflexion-b`, `ecran-b` |
-| +11 | déflexion en 1/v₀, ou sens de variation inversé | **`double-vitesse`**, `ex2-a` |
+| +8 | condition de sortie : d au lieu de d/2 | `sortie`, `q3` |
+| +9 | la force cesse, la vitesse reprend sa direction | **`apres-plaques`**, `sortie-b`, `sm16-a` |
+| +10 | géométrie de la déflexion (ℓ et L, sin et cos) | `deflexion`, `deflexion-b`, `ecran-b`, `sm16-a` |
+| +11 | déflexion en 1/v₀, ou sens de variation inversé | **`double-vitesse`**, `sm16-c` |
 | +12 | un champ magnétique met en mouvement une charge au repos | **`immobile-pari`** |
-| +13 | F⃗ le long de B⃗ | `lorentz`, `sens-main`, `q1` |
+| +13 | F⃗ le long de B⃗ | `lorentz`, `sens-main`, `sm16-b`, `q1` |
 | +14, +15 | v oublié dans F ; v₀ non simplifié dans R | `rappel`, `bac-a` ; `rayon` |
 | +16 | m seule compte dans R, la charge de l'ion oubliée | `deux-ions`, `bac-b` |
 | +17 | partir d'une grandeur non connue, ou d'un calcul que la question ne demande pas | `bac`, `q2` |
@@ -219,21 +222,21 @@ E- : bible M4, partie électrique ; + : ajoutées ici, sans source, à valider p
 | +21 | une charge nulle peut être déviée par B⃗ | `lire-trace` |
 
 Un leurre principal par pari : 2 L-a, 4 +1, 9 +9, 12 +12, 16 L-e, 18 L-c, 24 L-d, 27 E-3. L'erreur « ½ oublié » (`trajectoire-e`,
-`ex2-a`, `ex2-b`) et « carré perdu » (`trajectoire-e`) reprennent C-2 et N-I-9 de `mouvement-plan`.
+`sm21`) et « carré perdu » (`trajectoire-e`) reprennent C-2 et N-I-9 de `mouvement-plan`.
 
 ## 6. Au bac (B6)
 
-**État du corpus.** Recherche dans tout `docs/sujets/` (« champ magnétique », « Lorentz », « champ électrique »,
-« champ électrostatique », « particule chargée », « déflexion ») : **aucun énoncé transcrit**. Une seule mention, dans
-`pc/atome-mecanique-newton.md` l. 36-37 : « mouvement d'une **particule chargée dans un champ magnétique/électrique
-uniforme** (2016 N […]) ». L'énoncé ne porte en fait que sur le champ magnétique.
+**État du corpus** (24 décembre). Trois énoncés, transcrits et relus deux fois, contrôlés une fois de plus sur les pages des PDF
+(mêmes empreintes MD5) :
 
-**Le sujet, lu à la source ce jour, pas encore dans le corpus** : bac PC 2016, session normale, NS28F, Exercice IV, Partie I
-(3 pts), p. 6-7 sur 8, [PDF moutamadris.ma](https://moutamadris.ma/wp-content/uploads/2020/02/examens-nationaux-2bac-sciences-physiques-fr-pc-2016-n.pdf),
-pages lues comme images. Une seule lecture : **à transcrire dans `docs/sujets/_incoming/`, puis à vérifier selon son README avant
-tout affichage.** Seconde source du même sujet, déjà recensée : AlloSchool `course-422/upload-45091`, 8 p. (`docs/sujets/pc/INDEX.md`
-l. 144). À relire en priorité : la masse « 39,952 » du calcium (la valeur physique est voisine de 39,96 u : faute de lecture ou
-coquille du sujet ; la réponse ne change pas).
+| Sujet | Fichier | Ce qu'il apporte |
+|---|---|---|
+| PC 2016 N, Exercice IV, partie I (3 pts) | `docs/sujets/_incoming/pc-2016-n.md` | le champ magnétique : étapes 28 à 31 |
+| SM 2016 R, Mécanique, partie I (2,5 pts) | `docs/sujets/_incoming/pc-sm-2016-r.md` | l'expérience de Thomson, E⃗ puis E⃗ et B⃗ : étapes 32 à 34 |
+| SM 2021 N, Exercice 5, partie II (1,75 pt) | `docs/sujets/_incoming/pc-sm-2021-n.md` | E⃗ avec V⃗₀ oblique : étape 35 |
+
+La masse « 39,952 » du calcium est bien celle imprimée (la valeur physique est voisine de 39,96 u ; la réponse n'en dépend pas).
+Rappel de l'énoncé de 2016 N :
 
 - Titre : « Etude du mouvement d'une particule chargée dans un champ magnétique uniforme ».
 - « Deux particules chargées Li⁺ et X²⁺ sont introduites en un point O, avec la même vitesse initiale V⃗, dans un espace où
@@ -259,10 +262,8 @@ centre, la méthode de `lire-trace` ; F = e·V·B = 8,0·10⁻¹⁵ N ;
 q > 0, donc V⃗ ∧ B⃗ vers la droite : B⃗ est ⊙). L'élève complète : une ligne de la 3, le rapport des rayons à la 4-5. **Piège à ne pas créer** :
 l'axe n'a pas d'unité ; le calcul donne R_Li = 1,25 cm, la figure 1,5 graduation. Ne jamais écrire « 3 cm ».
 
-**Écart à B6, à dire tel quel** : un seul sujet réel sert aux deux rôles, et le champ électrique (32-33) s'appuie sur un énoncé
-de la leçon, sans barème et sans attribution, et ne dit jamais « comme au bac ». À lever en prospectant la section AlloSchool 3331
-(§8, point 2). Les deux sujets SM de 2026 sont déjà dépouillés, sans particule chargée (`docs/bible/sources/verification-pc.md`
-l. 248-263).
+**B6.** En PC, un seul sujet réel sert aux deux rôles (questions 1 et 2 commentées, 3 à 5 complétées). En SM, 2016 R est complété par
+l'élève à trois endroits et 2021 N à un.
 
 ## 7. Exercices générés
 
@@ -276,15 +277,14 @@ question nomme la grandeur : « l'angle θ » ou « la distance D sur l'écran �
 | # | id | Niveau | Tirage et réponse | SM ; PC | Leurres |
 |---|---|---|---|---|---|
 | 1 | `pc-champ-e` | R, 1 | U ∈ [50 ; 1000] V, d ∈ [1 ; 10] cm, électron, proton ou α : E, F, sens de F⃗, F comparée au poids | 1.4.2.13 ; — | E-1, +3, +1, +4 |
-| 2 | `pc-horaires-e` | R, 2 | j⃗ tiré vers + ou vers − : équations différentielles, x(t), y(t), y(x) ; **variante** : v⃗₀ nulle ou le long de E⃗, vitesse après une distance donnée | 1.4.2.14 ; — | E-2, +5, ½ oublié, signe |
+| 2 | `pc-horaires-e` | R, 2 | j⃗ tiré vers + ou vers − : équations différentielles, x(t), y(t), y(x) ; **variantes** : départ sans vitesse, vitesse après une distance donnée ; v⃗₀ oblique (forme 2021 N) | 1.4.2.14 ; — | E-2, +5, ½ oublié, signe |
 | 3 | `pc-lorentz` | R, 1 | v⃗ parmi 4 directions, B⃗ ⊗ ou ⊙, signe de q : sens et intensité de F⃗ ; ou sens de F⃗ donné, B⃗ ou signe de q à trouver ; charge au repos une fois sur huit | 1.4.2.15 ; 1.4.2.13 | L-b, +13, +12, +14, +20 |
 | 4 | `pc-rayon` | R, 2 | B tiré selon la particule, R rejeté hors de [1 cm ; 1 m] : nature du mouvement, R ; effet de B ou v₀ × k | 1.4.2.16 ; 1.4.2.14 | L-e (nature : parabolique), L-a, L-c, +15, +16 |
 | 5 | `pc-ecran` | P, 3 | plaques puis écran : sort-il ? mouvement après les plaques ; D ; U ou v₀ × k ; v₀ minimale | 1.4.2.14 ; — | +8, +9, +10, +11 |
 | 6 | `pc-ions` | P, 3 | forme 2016 N, valeurs neuves : rapport des rayons lu **sur des nœuds du quadrillage**, ion à identifier parmi des masses écartées de plus de 25 % ; ou couloir : direction après la sortie, θ, D | 1.4.2.16 ; 1.4.2.14 | +16, L-c, L-d, +9, diamètre pris pour rayon |
 | 7 | `pc-trace` | E, 3 | document : une trace dans une région de champ sur quadrillage, v₀ et B donnés ; E⃗ ou B⃗ ? signe de q ? R lu, m/\|q\| déduit (12 %, hérités de la lecture) | les quatre ; 1.4.2.13-14 (traces B⃗ seulement) | E-3, L-e, L-b, L-a, diamètre pour rayon |
 
-En PC, les gabarits 1, 2 et 5 sont hors examen. Tant que `noyau.js` n'a pas de variable de filière (ADR 0052, point 4), ils ne sont
-pas retirés : ils portent l'étiquette « Programme SM seulement, hors examen PC ». Aucun gabarit pour la SVT.
+En PC, les gabarits 1, 2 et 5 sont hors examen : ils portent `filieres: ["SM"]`, que la page affiche (« filières SM seulement »). Aucun gabarit pour la SVT.
 
 ## 8. Contrôles, histoire, incertitudes
 
@@ -297,32 +297,59 @@ pas retirés : ils portent l'étiquette « Programme SM seulement, hors examen P
   lent heurterait une plaque (y(ℓ) = 2,81 cm > 2,0). À 50 V, y(ℓ) passe de 1,76 à 7,03 mm et D de 1,32 à 5,27 cm.
 - **Partie 7** : B = 0,25 mT, v₀ = 2,0·10⁷ : R = 45,6 cm ; sin θ = 0,1756, θ = 10,1° ; D = 5,35 cm exact, 5,27 cm approché.
 - **`champ-double`** (v₀ = 2,0·10⁷) : 5,69 puis 2,85 cm. **`poids`** : F/P = 8,8·10¹³.
-- **`ex2`** : E = 1,0·10⁴, a = 9,58·10¹¹, t = 2,5·10⁻⁷ s, y = 2,99 cm ; v_min = 4,38·10⁵ m·s⁻¹.
+- **2016 R** : V₀ = U/(ℓ·B) = 5,94·10⁷ m·s⁻¹ ; e/m = 1,76·10¹¹ C·kg⁻¹. **2021 N** : U₀ = 641 V ; y_max = 2,89 cm ; 3,5 − 2,89 = 0,61 cm.
 - **2016 N** : R_Li = 9,985·10⁻²²/8,0·10⁻²⁰ = 1,25 cm ; m_X = 4 × 6,015 = 24,06 u.
 - **Sens** : ⊗, charge vers la droite : v⃗ ∧ B⃗ vers le haut (14, 21), électron vers le bas (15) ; ⊙ : v⃗ ∧ B⃗ vers le bas (23).
 
 **Histoire (2 places).**
 1. `thomson-pari` : en 1897, Thomson dévie les rayons cathodiques avec un champ électrique ; Hertz n'y était pas parvenu, ce
-   que Thomson attribue au gaz resté dans les tubes. [V] encyclopédie :
+   que Thomson attribue au gaz resté dans les tubes. Le sujet 2016 R raconte la même expérience. [V] encyclopédie :
    [J. J. Thomson](https://en.wikipedia.org/wiki/J._J._Thomson), consultée le 2026-12-22 ; article de 1897 non lu.
 2. Fiche `electron` : par les deux déflexions, il trouve un rapport masse/charge plus de mille fois plus petit que celui de
    l'ion H⁺ ; Nobel 1906. [V] même source. Aston (bible M4 ②) reste hors du fil : une date sans pari (B8).
 
-**Ouvert, à ne pas afficher d'ici là.**
-1. **2016 N** : transcription et seconde lecture (§6).
-2. **Section AlloSchool 3331** (`docs/audits/gisement-arabophone.md` l. 90 : PC pour Sciences Maths, 67 éléments, 2008 à 2024, N et
-   R ; l. 818 : « n'a pas été prospectée ») : y chercher un sujet sur 1.4.2.13-14. Deux recherches web rapides
-   n'ont rien donné ; ce n'est pas la preuve qu'il n'en existe pas. D'ici là, 32-33 restent un énoncé de la leçon,
-   et la partie SM ne se met pas en ligne sans l'accord du propriétaire sur ce manque.
-3. **La définition de la « déflexion magnétique »** : le cadre ne la donne pas. L'ancienne leçon prend l'angle θ
-   (`content/pc/chute-mouvements-plans/lesson.md` l. 411-417) ; ce plan donne θ (25), puis la distance D (26), et chaque question
-   nomme la sienne. L compté depuis le milieu est aussi un choix. À trancher sur un sujet (la section 3331) ou un manuel.
-4. La forme donnée à la règle du sens : l'ancienne leçon enseigne la main droite, la bible cite les « trois doigts ».
+**Tranché le 24 décembre.**
+1. **2016 N** : transcrit et vérifié (§6).
+2. **Sujets SM sur le champ électrique** : 2016 R et 2021 N (§6). La section AlloSchool 3331 (sujets en arabe, 2008 à 2024) n'a
+   pas été dépouillée : elle peut en contenir d'autres.
+3. **La déflexion magnétique** est la distance, sur l'écran, entre le point atteint sans champ et le point atteint avec le champ. Le
+   cadre ne la définit pas ; deux cours marocains de 2ᵉ Bac le font : AlloSchool, SM, `element/124307` (« On appelle déviation magnétique la
+   distance D_m = O'P », puis D_m = D·ℓ·|q|·B/(m·v₀) pour un petit angle) ; N. Naceiri Mrabti, livre 2ᵉ Bac BIOF, p. 52 (« la déflexion
+   magnétique c'est grandeur D_m = AA' »). Le premier compte la distance à l'écran depuis le croisement de la tangente et de l'axe, comme le
+   sujet 2016 R pour la « déviation électrique O'M » ; le second depuis l'entrée, avec L ≫ ℓ. La leçon garde le premier choix et le dit.
+4. **La règle du sens** : la main droite, doigts dans le sens de v⃗, paume tournée vers où va B⃗, le pouce donne v⃗ ∧ B⃗ (même livre, p. 50,
+   qui l'écrit avec q·v⃗). Pour q < 0, la leçon retourne ensuite F⃗.
+
+**Reste ouvert.**
 5. Les conceptions « + » viennent du raisonnement de l'auteur, pas d'une enquête auprès d'élèves.
-6. À reporter après vérification de 2016 N : `atome-mecanique-newton.md` l. 36 et la bible l. 1296 disent « magnétique /
-   électrique », alors que l'énoncé ne porte que sur le champ magnétique.
+6. La bible (M4) écrit encore que les sujets SM 2019-2025 n'ont pas été dépouillés : 2021 N l'est maintenant, les autres non.
 
 **Décisions prises par défaut.** E⃗ avant B⃗ : la partie électrique prolonge le projectile, la magnétique rompt avec lui ; une
 phrase rouvre l'énigme à l'étape 12. Une seule leçon pour les deux : l'énigme a besoin des deux couloirs, et un élève de PC la
 comprend sans calcul électrique. Dessin plan plutôt que 3D : la scène 3D reste dans l'ancienne leçon ; la porter dans un pilote
 serait un type nouveau, donc une décision du propriétaire (07 §3 point 3).
+
+## 9. Ce que la relecture du 24 décembre a changé
+
+- **Leurre juste (26, et 10 par cohérence)** : L·sin θ est l'approximation que la correction retient (sin θ = ℓ/R, D ≈ L·ℓ/R). Remplacé par L/tan θ.
+- **Réponse soufflée (12)** : « Un fil sans courant près d'un aimant ne bouge pas » donnait « reste immobile ». Remplacé par le lien
+  entre courant et charges en mouvement, qui laisse raisonner.
+- **Leurre vide (15)** : « nulle » ne correspondait à aucune erreur ; remplacé par « vers la gauche ».
+- **Frontière fausse (§1.2)** : « E⃗ et B⃗ superposés » était déduit hors cadre ; un sujet SM l'a posé.
+- **Énoncé inventé remplacé** : `ex2-a` et `ex2-b` laissent la place à deux sujets réels (`sm16-a`, `sm16-b`, `sm16-c`, `sm21`).
+- **Parties regroupées** : « Le poids » rejoint « L'énigme » ; la leçon a dix parties, numérotées de 0 à 9 dans le code.
+- **Sens dans l'énigme** : pour que les deux traces montent, B⃗ y est ⊙ et la plaque du haut est la plaque + ; ni l'un ni l'autre n'est dessiné
+  avant `retour`.
+- **Figure qui répondait (13)** : F⃗ était dessinée avant la question. L'étape devient un pari, F⃗ paraît après.
+- **Deux jeux de nombres (25)** : la figure et le calcul reprennent le couloir de l'énigme (45°) ; le petit angle n'arrive qu'à l'étape 26.
+- **Unité de E (5)** : le texte donne l'unité (V·m⁻¹), pas la relation : l'élève la retrouve.
+
+### Après l'écriture : ce que les relectures ont changé
+
+- **Vitesse constante à l'écran** : le lecteur amortit ses transitions, donc l'électron « uniforme » semblait accélérer. Les décors
+  défont cet amorti sur l'avancée ; `noyau.js` n'a pas changé.
+- **Gabarit 5** : « on multiplie U, et l'électron sort encore » était faux pour un tirage sur trois. La question divise U.
+- **Gabarits 2 (oblique), 5 et 6 (couloir)** : un schéma coté, sans trajectoire, accompagne l'énoncé.
+- **Gabarit 6 (couloir)** : la question sur la direction après la sortie se lisait dans les suivantes ; elle porte maintenant sur la valeur
+  de la vitesse.
+- **Écart au §7** : le gabarit 7 ne demande pas « E⃗ ou B⃗ ? », et le niveau 3 demande la valeur sans exiger d'abord l'expression littérale.

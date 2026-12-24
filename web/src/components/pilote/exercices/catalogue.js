@@ -51,6 +51,7 @@ import { EXERCICES as biometrie } from "./biometrie.js";
 import { EXERCICES as cycles } from "./cycles.js";
 import { EXERCICES as eaux } from "./eaux.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
+import { EXERCICES as particuleChargee } from "./particule-chargee.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -98,6 +99,7 @@ export const CATALOGUE = {
   cycles,
   eaux,
   "mouvement-plan": mouvementPlan,
+  "particule-chargee": particuleChargee,
 };
 
 export { SEANCES } from "./seances.js";
