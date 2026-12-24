@@ -390,7 +390,7 @@ export const EXERCICES = [
         const es = reelNum ? e1 : e2;
         const lieuQ = qcm(h, `Les points $M$ d’affixe $z$ tels que $\\dfrac{${diffZ(a)}}{${diffZ(b)}}$ soit ${reel ? "un réel non nul" : "un imaginaire pur non nul"} forment…`.replace(/\(([^()]*)\)/g, "($1)"), lieu, [
           faute(reel ? "le cercle de diamètre $[UV]$, privé de $U$ et de $V$" : "la droite $(UV)$, privée de $U$ et de $V$", reel ? "Tu as pris un angle droit : un quotient réel donne un angle nul ou plat, $M$ est alors sur la droite $(UV)$." : "Tu as pris un angle nul : un imaginaire pur donne un angle droit en $M$, donc le cercle de diamètre $[UV]$.", "cercle et droite confondus"),
-          faute("la médiatrice de $[UV]$", "Tu as lu le module à la place de l’argument : l’égalité $UM = VM$ donne la médiatrice, pas un argument.", "module lu à la place de l’argument")]);
+          faute("la médiatrice de $[UV]$, privée du milieu de $[UV]$", "Tu as lu le module à la place de l’argument : l’égalité $UM = VM$ donne la médiatrice, pas un argument.", "module lu à la place de l’argument")]);
         return {
           enonce: `<p>Le plan est rapporté à un repère orthonormé direct. On donne $U(${T(a)})$ et $V(${T(b)})$ pour la première question. Pour la seconde : $A(${T(A_)})$, $B(${T(B_)})$, $C(${T(C_)})$ et $D(${T(D_)})$, avec $A$, $B$, $C$ non alignés.</p>`,
           questions: [

@@ -320,9 +320,9 @@ export const EXERCICES = [
       return {
         enonce: `<p>Soit $k(x) = ${cx} + \\ln x$ pour $x > 0$ (forme du bac 2019, 3-a). Étudie le signe de $k$ sur $]0, 1]$.</p>`,
         questions: [
-          qcm(h, "Quel est le signe de $k'(x) = " + c + " + \\dfrac1x$ ?", "le signe de la dérivée de k", "positif sur $]0,+\\infty[$ : $k$ est strictement croissante", [
-            { t: "négatif sur $]0, 1[$ : $x - 1 < 0$", fb: "Tu as lu le signe de $k(x)$ pour celui de $k'$. $k'(x) = " + c + " + \\frac1x$ est une somme de deux nombres positifs.", erreur: "signe de k pris pour celui de k′" },
-            { t: "nul en $x = 1$ : $k(1) = 0$", fb: "Tu as pris la valeur de $k$ pour le signe de $k'$. $k(1) = 0$, mais $k'(1) = " + (c + 1) + "$.", erreur: "la valeur de g prise pour le signe de g′" },
+          qcm(h, "Quel est le signe de $k'(x) = " + c + " + \\dfrac1x$ ?", "le signe de la dérivée de k", "positif sur $]0,+\\infty[$ : $\\frac1x > 0$ quand $x > 0$", [
+            { t: "négatif sur $]0, 1[$ : $x - 1 < 0$ quand $x < 1$", fb: "Tu as lu le signe de $k(x)$ pour celui de $k'$. $k'(x) = " + c + " + \\frac1x$ est une somme de deux nombres positifs.", erreur: "signe de k pris pour celui de k′" },
+            { t: "nul en $x = 1$ : $k(1) = 0$, et $k$ y change de signe", fb: "Tu as pris la valeur de $k$ pour le signe de $k'$. $k(1) = 0$, mais $k'(1) = " + (c + 1) + "$.", erreur: "la valeur de g prise pour le signe de g′" },
           ]),
           qcm(h, "Pour $x \\leqslant 1$, on compare $k(x)$ et $k(1)$. Que donne la monotonie de $k$ ?", "conclure sur un intervalle par la monotonie", "$k(x) \\leqslant k(1)$ : l’ordre est conservé", [
             { t: "$k(x) \\geqslant k(1)$ : l’ordre est renversé", fb: "Tu as inversé le sens de variation : $k'(x) > 0$, donc $k$ est croissante et conserve l’ordre.", erreur: "sens de variation lu à l’envers" },

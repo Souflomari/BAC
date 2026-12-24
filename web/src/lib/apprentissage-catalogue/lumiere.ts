@@ -89,7 +89,7 @@ export const LUMIERE: CatalogueLecon = {
         "ultraviolet et infrarouge échangés": "lumiere.spectre",
         "visible mal borné": "lumiere.spectre",
         "condition sur a lue à l’envers": "lumiere.condition-a",
-        "dispersif confondu avec le vide": "lumiere.dispersion",
+        "dispersif lu à l’envers": "lumiere.dispersion",
         "dispersif pris pour absorbant": "lumiere.dispersion",
         "le rouge est le plus dévié": "lumiere.dispersion",
         "tous les rayons autant déviés": "lumiere.dispersion",

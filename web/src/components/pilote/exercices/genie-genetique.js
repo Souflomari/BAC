@@ -312,11 +312,11 @@ export const EXERCICES = [
           enonce: `<p>Avant le génie génétique, l’insuline des malades était extraite du pancréas d’animaux. Document : trois insulines comparées à l’insuline humaine.</p>${tableau(["insuline", "différence avec l’insuline humaine"], lignes)}`,
           questions: [
             { type: "qcm", q: "En vous basant sur le document, quelle insuline est la plus proche de l’insuline humaine ? (1 pt, indicatif)", options: h.melange([
-              opt(`celle de la bactérie : ${dAA(I.bacterie.diff)}`, true),
-              opt(`celle de bœuf : ${dAA(I.boeuf.diff)}`, false, "Plus la différence est grande, plus l’insuline est éloignée de l’humaine : lecture inversée du tableau.", "lecture inversée du tableau"),
-              opt(`celle de porc : ${dAA(I.porc.diff)}`, false, `Une différence ${deNb(I.porc.diff)} acide aminé est petite, mais la ligne de la bactérie ${I.bacterie.diff === 0 ? "n’en compte aucun" : `en compte ${nbOuAucun(I.bacterie.diff)}`} : elle est plus proche.`, "données non exploitées")]) },
+              opt("l’insuline fournie par la bactérie", true),
+              opt("l’insuline fournie par le bœuf", false, "Plus la différence est grande, plus l’insuline est éloignée de l’humaine : lecture inversée du tableau.", "lecture inversée du tableau"),
+              opt("l’insuline fournie par le porc", false, `Une différence ${deNb(I.porc.diff)} acide aminé est petite, mais la ligne de la bactérie ${I.bacterie.diff === 0 ? "n’en compte aucun" : `en compte ${nbOuAucun(I.bacterie.diff)}`} : elle est plus proche.`, "données non exploitées")]) },
             { type: "qcm", q: "Déduisez l’importance du génie génétique pour les malades. (1 pt, indicatif)", options: h.melange([
-              opt("la bactérie donne une insuline sans différence avec l’humaine, sans pancréas d’animal", true),
+              opt("la bactérie donne une insuline identique à l’humaine : on se passe de pancréas d’animaux", true),
               opt("l’insuline de porc ne diffère pas de l’humaine : le génie génétique ne sert à rien", false, `Le tableau donne ${nbMot(I.porc.diff)} acide aminé de différence pour le porc : elle n’est pas identique.`, "lecture inversée du tableau"),
               opt("le génie génétique rend l’insuline moins chère : la bactérie coûte moins que le porc", false, "Le document ne parle pas du prix : une conclusion doit s’appuyer sur les données du document.", "conclure sans les données")]) },
           ],

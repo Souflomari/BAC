@@ -457,14 +457,14 @@ export const EXERCICES = [
         qs.push({ type: "nombre", q: `Quel est le palier de la courbe ${k + 1}, en mA ?`, reponse: pal(S), tol, unite: "mA", indice: "Le palier est $I_0 = E/(R + r)$.",
           pieges: pieges(pal(S), tol, [{ v: (S.E / S.R) * 1e3, fb: "Tu as oublié $r$ : le palier est $E/(R + r)$.", erreur: "r oubliée dans le palier" }]) });
       } else if (mode === "L") {
-        qs.push({ type: "qcm", q: "Comment le palier des trois courbes $i(t)$ dépend-il de $L$ ?", options: h.melange([
-          { t: "il ne dépend pas de $L$ : seule la durée de la montée change", ok: true },
-          { t: "il croît avec $L$ : la bobine stocke plus de courant", fb: "Tu as cru que $L$ change le palier. En courant constant, $\\mathrm{d}i/\\mathrm{d}t = 0$ : $L$ disparaît.", erreur: "L change le palier" },
-          { t: "il décroît quand $L$ croît : la bobine s’oppose davantage", fb: "Tu as cru qu’une bobine plus grande limite le courant final. Elle ne fait que freiner la montée : le palier ne dépend pas de $L$.", erreur: "L change le palier" }]) });
+        qs.push({ type: "qcm", q: "Quand $L$ change, qu’est-ce qui change dans les courbes $i(t)$ ?", options: h.melange([
+          { t: "seulement $\\tau$ : $L$ règle la durée de la montée", ok: true },
+          { t: "seulement le palier : $L$ règle le courant final", fb: "Tu as cru que $L$ change le palier. En courant constant, $\\mathrm{d}i/\\mathrm{d}t = 0$ : $L$ disparaît. Elle figure dans $\\tau = L/(R + r)$.", erreur: "L change le palier" },
+          { t: "le palier et $\\tau$ : $L$ figure dans les deux", fb: "Tu as cru que la bobine limite aussi le courant final. Elle ne fait que freiner la montée : le palier $E/(R + r)$ ne contient pas $L$.", erreur: "L change le palier" }]) });
         qs.push({ type: "nombre", q: `Quelle est la constante de temps de la courbe ${k + 1}, en ms ?`, reponse: tau(S), tol, unite: "ms", indice: "$\\tau = L/(R + r)$, avec $L$ en henrys.",
           pieges: pieges(tau(S), tol, [{ v: (S.L / S.R) * 1e3, fb: "Tu as oublié $r$ : $\\tau = L/(R + r)$.", erreur: "r oubliée dans τ" }]) });
       } else {
-        qs.push({ type: "qcm", q: "Quand $R$ change, que changent les courbes $i(t)$ ?", options: h.melange([
+        qs.push({ type: "qcm", q: "Quand $R$ change, qu’est-ce qui change dans les courbes $i(t)$ ?", options: h.melange([
           { t: "le palier et $\\tau$ : $R + r$ figure dans les deux", ok: true },
           { t: "seulement $\\tau$, comme pour un dipôle RC", fb: "Tu as transféré RC. Ici, $R$ figure aussi dans le palier $E/(R + r)$ : il change avec $\\tau$.", erreur: "R ne change que τ (comme en RC)" },
           { t: "seulement le palier : $R$ ne règle que la hauteur", fb: "Tu as pensé que $R$ ne règle que la hauteur. $R$ figure aussi dans $\\tau = L/(R + r)$.", erreur: "R ne change que le palier" }]) });

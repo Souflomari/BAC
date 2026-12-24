@@ -684,10 +684,10 @@ export const EXERCICES = [
       ];
       const positionF = { t: `${sens}, car $(u_n)$ est ${croit ? "majorée" : "minorée"} par $${croit ? bT : aT}$ : elle ne peut que ${croit ? "monter" : "descendre"}`, fb: `Tu as lu le sens sur la position des $u_n$. Ici la suite est bien ${sens}, mais être ${croit ? "majorée" : "minorée"} ne le prouve pas. On étudie le signe de $f(u_n) - u_n$.`, erreur: "majorée ou minorée prise pour le sens" };
       const conv = [
-        { t: `elle converge, vers un réel $\\ell \\in ${I}$`, ok: true },
-        { t: `elle converge vers $${bT}$, la borne de l’intervalle`, fb: "Tu as pris un majorant ou une borne pour la limite. Elle converge, mais sa limite se calcule avec $\\ell = f(\\ell)$.", erreur: "un majorant pris pour la limite", si: lim !== b },
+        { t: `elle converge vers un réel $\\ell \\in ${I}$, car elle est monotone et bornée`, ok: true },
+        { t: `elle converge vers $${bT}$, car $${bT}$ borne l’intervalle`, fb: "Tu as pris un majorant ou une borne pour la limite. Elle converge, mais sa limite se calcule avec $\\ell = f(\\ell)$.", erreur: "un majorant pris pour la limite", si: lim !== b },
         { t: "elle tend vers $+\\infty$, car elle est monotone", fb: "Tu as oublié la borne : monotone et bornée, elle converge.", erreur: "croissante donc +∞" },
-        { t: "on ne peut pas conclure", fb: "Tu as oublié le critère : monotone et bornée, elle converge (critère admis).", erreur: "critère non appliqué" },
+        { t: `on ne peut pas conclure : rester dans $${I}$ ne dit rien d’une limite`, fb: "Tu as oublié le critère : monotone et bornée, elle converge (critère admis).", erreur: "critère non appliqué" },
       ].filter((o) => o.si !== false);
       const pl = [
         { v: b, fb: `Tu as pris la borne $${bT}$ pour la limite. Elle vérifie $f(\\ell) = \\ell$ et reste dans $${I}$ : ce n’est pas la borne.`, erreur: "un majorant pris pour la limite" },

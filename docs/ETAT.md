@@ -46,8 +46,6 @@ dit quand une leçon est finie.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire** particule-chargee (second semestre) : plan révisé, à relire ; trois sujets du bac transcrits et vérifiés.
-3. **Compter les ruses par question** : le contrôle de la branche `corrections/ruses` (commit f0eaf4c1) est plus juste,
-   mais signale quinze leçons au-dessus de leur plafond ; il entre quand elles sont reprises.
 
 Restes connus :
 - SM-A : les « cycles de développement » (cadre svt-sma 1.1.3 et 1.1.5), un exercice dans 15 des 22 sujets de 2016 à 2026,

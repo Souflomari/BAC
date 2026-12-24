@@ -69,7 +69,7 @@ export const EXERCICES = [
     titre: "Questions de cours sur la lumière",
     niveau: 1,
     capacites: C("1.1.3.1", "1.1.3.5", "1.1.3.6", "1.1.3.7", "1.1.3.8"),
-    erreurs: ["lumière prise pour une onde mécanique", "la lumière nécessiterait un milieu", "monochromatique et polychromatique confondues", "unités du visible non converties", "ultraviolet et infrarouge échangés", "la fréquence change avec la célérité", "indice inférieur à 1", "indice pris pour une célérité", "dispersif pris pour absorbant", "dispersif confondu avec le vide", "visible mal borné", "le rouge est le plus dévié", "tous les rayons autant déviés", "condition sur a lue à l’envers", "diffraction prise pour une ombre"],
+    erreurs: ["lumière prise pour une onde mécanique", "la lumière nécessiterait un milieu", "monochromatique et polychromatique confondues", "unités du visible non converties", "ultraviolet et infrarouge échangés", "la fréquence change avec la célérité", "indice inférieur à 1", "indice pris pour une célérité", "dispersif pris pour absorbant", "dispersif lu à l’envers", "visible mal borné", "le rouge est le plus dévié", "tous les rayons autant déviés", "condition sur a lue à l’envers", "diffraction prise pour une ombre"],
     gen(h) {
       const uv = h.pick([250, 300, 350]), ir = h.pick([850, 900, 1000, 1200]);
       const nmForme = h.int(0, 1) === 0;
@@ -92,12 +92,12 @@ export const EXERCICES = [
           faux: [{ t: "infrarouge", fb: "L’infrarouge est au-delà du rouge, vers les grandes longueurs d’onde ; l’ultraviolet est en deçà du violet.", erreur: "ultraviolet et infrarouge échangés" }, { t: "visible", fb: "Tu as pris toute longueur d’onde de quelques centaines de nanomètres pour du visible. Le visible a ses bornes.", erreur: "visible mal borné" }], sujet: "ultraviolet ou infrarouge", g: "visible" },
         { q: `Une radiation a pour longueur d’onde dans le vide $\\lambda_0=${ir}\\ ${m("nm")}$. Elle est…`, ok: "infrarouge",
           faux: [{ t: "ultraviolette", fb: "Tu as lu « ultra » comme « au-delà » en longueur d’onde. L’ultraviolet est en deçà du violet : longueur d’onde plus petite.", erreur: "ultraviolet et infrarouge échangés" }, { t: "visible", fb: "Tu as pris toute longueur d’onde de quelques centaines de nanomètres pour du visible. Le visible a ses bornes.", erreur: "visible mal borné" }], sujet: "ultraviolet ou infrarouge", g: "visible" },
-        { q: "Une radiation lumineuse passe de l’air dans l’eau. Sa fréquence…", ok: "ne change pas",
+        { q: "Une radiation lumineuse passe de l’air dans l’eau. Sa fréquence…", ok: "reste la même, celle de la source",
           faux: [{ t: "diminue, comme sa célérité", fb: "La fréquence est celle de la source : elle ne change pas. Ce sont la célérité et la longueur d’onde qui diminuent.", erreur: "la fréquence change avec la célérité" }, { t: "augmente, pour compenser la célérité", fb: "La fréquence ne compense rien : elle est celle de la source et ne change pas d’un milieu à l’autre.", erreur: "la fréquence change avec la célérité" }], sujet: "la fréquence ne change pas", g: "freq" },
         { q: "L’indice de réfraction $n$ d’un milieu transparent vérifie…", ok: "$n \\geqslant 1$",
           faux: [{ t: "$n \\leqslant 1$", fb: "Comme $v < c$ dans un milieu matériel, $n = c/v$ est plus grand que 1.", erreur: "indice inférieur à 1" }, { t: "$n$ est une célérité, en $\\mathrm{m\\cdot s^{-1}}$", fb: "L’indice est un rapport $c/v$ : un nombre sans unité.", erreur: "indice pris pour une célérité" }], sujet: "l’indice est au moins 1", g: "indice" },
         { q: "Un milieu transparent est dit dispersif si…", ok: "la célérité de la lumière y dépend de sa fréquence",
-          faux: [{ t: "il absorbe une partie de la lumière", fb: "Dispersif parle de la célérité, pas de l’absorption.", erreur: "dispersif pris pour absorbant" }, { t: "son indice vaut 1", fb: "L’indice vaut 1 dans le vide, qui n’est pas dispersif. Dispersif veut dire : la célérité dépend de la fréquence.", erreur: "dispersif confondu avec le vide" }], sujet: "milieu dispersif", g: "disp" },
+          faux: [{ t: "il absorbe une partie de la lumière qui le traverse", fb: "Dispersif parle de la célérité, pas de l’absorption.", erreur: "dispersif pris pour absorbant" }, { t: "son indice est le même pour toutes les couleurs", fb: "C’est le contraire : dans un milieu dispersif, la célérité, donc l’indice, dépend de la fréquence, c’est-à-dire de la couleur.", erreur: "dispersif lu à l’envers" }], sujet: "milieu dispersif", g: "disp" },
         { q: "Un prisme en verre est éclairé par de la lumière blanche. On constate que la radiation la plus déviée est…", ok: "le violet",
           faux: [{ t: "le rouge", fb: "Tu associes grande longueur d’onde et grande déviation. On constate l’inverse : le violet est le plus dévié, le rouge le moins.", erreur: "le rouge est le plus dévié" }, { t: "aucune : toutes sont autant déviées", fb: "Le verre n’a pas le même indice pour toutes les radiations : elles ne sortent pas dans la même direction.", erreur: "tous les rayons autant déviés" }], sujet: "le violet est le plus dévié", g: "mono" },
         { q: "Pour observer la diffraction de la lumière par une fente de largeur $a$, il faut que $a$ soit…", ok: "petite, de l’ordre de la longueur d’onde",
@@ -113,7 +113,7 @@ export const EXERCICES = [
         "0,4 µm et 0,8 µm": "Le visible va du violet (400 nm) au rouge (800 nm) ; 400 nm font 0,4 µm.",
         "ultraviolette": `${uv} nm est en deçà de la borne du violet, 400 nm.`,
         "infrarouge": `${ir} nm est au-delà de la borne du rouge, 800 nm.`,
-        "ne change pas": "La fréquence est fixée par la source : seules la célérité et la longueur d’onde changent d’un milieu à l’autre.",
+        "reste la même, celle de la source": "La fréquence est fixée par la source : seules la célérité et la longueur d’onde changent d’un milieu à l’autre.",
         "$n \\geqslant 1$": "Dans un milieu matériel $v<c$, donc $n=c/v\\geqslant 1$ : c’est un rapport, sans unité.",
         "la célérité de la lumière y dépend de sa fréquence": "Dans un milieu dispersif, l’indice, donc la célérité, change d’une radiation à l’autre.",
         "le violet": "Le violet a le plus grand indice, donc la plus faible célérité : il est le plus dévié.",
@@ -317,8 +317,8 @@ export const EXERCICES = [
         [{ t: "laser, écran, fente", fb: "L’écran doit recevoir la lumière après la fente : il vient en dernier.", erreur: "ordre du montage inversé" }, { t: "laser, fente, écran collé à la fente", fb: "Collé à la fente, l’écran ne montre pas l’étalement : l’éventail n’a pas la place de s’ouvrir. L’écran doit être loin.", erreur: "écran contre la fente" }], "l’ordre des éléments");
       const hor = h.int(0, 1) === 0, secu = h.int(0, 1) === 0;
       const q3 = secu
-        ? qcm(h, "Quelle précaution prendre avec le laser ?", "ne jamais diriger le faisceau vers un œil",
-          [{ t: "regarder le faisceau de face pour le régler", fb: "Un faisceau laser peut blesser l’œil : on ne le regarde jamais de face.", erreur: "laser dirigé vers un œil" }, { t: "éteindre la lumière de la salle pour mieux le voir", fb: "Éteindre la salle ne protège pas les yeux : la précaution est de ne jamais diriger le faisceau vers un œil.", erreur: "précaution confondue avec un confort d’observation" }], "sécurité avec un laser")
+        ? qcm(h, "Quelle précaution prendre avec le laser ?", "garder le faisceau à l’écart des yeux",
+          [{ t: "regarder le faisceau de face, mais brièvement", fb: "Même un instant, un faisceau laser peut blesser l’œil : on ne le regarde jamais de face.", erreur: "laser dirigé vers un œil" }, { t: "éteindre la salle, pour mieux voir le faisceau", fb: "Éteindre la salle ne protège pas les yeux : la précaution est de garder le faisceau à l’écart des yeux.", erreur: "précaution confondue avec un confort d’observation" }], "sécurité avec un laser")
         : qcm(h, `La fente est ${hor ? "horizontale" : "verticale"}. Sur l’écran, les taches s’alignent…`, hor ? "verticalement" : "horizontalement",
           [{ t: hor ? "horizontalement" : "verticalement", fb: "Tu fais suivre la tache à la fente. La lumière s’étale perpendiculairement à la fente, dans la direction où elle est étroite.", erreur: "tache alignée comme la fente" }, { t: "en anneaux autour de l’axe", fb: "Les anneaux sont ceux d’un trou rond. Une fente est étroite dans une seule direction : la lumière ne s’étale que dans celle-là.", erreur: "une fente donnerait des anneaux" }], "direction des taches");
       return {

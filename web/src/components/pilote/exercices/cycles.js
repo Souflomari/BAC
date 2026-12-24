@@ -330,7 +330,7 @@ const ex8 = {
       const L = [[JUST[t], true]];
       if (t === "haplodiplophasique") { const x = h.pick(["diplophasique", "haplophasique"]);
         L.push([JUST[x], false, `Alors une seule des deux phases aurait un corps. Ici, les deux en ont un.`, X.cercle]);
-        L.push(!/fougère|tulipe/.test(qui || "") || h.int(0, 1) ? [`Les spores et les gamètes sont en ${N}`, false, `C’est vrai aussi d’un cycle haplophasique. Cherche plutôt combien de corps vivent, et dans quelle phase.`, X.cercle] : [`Le corps le plus visible est en ${D}`, false, `C’est vrai aussi d’un cycle diplophasique. La taille ne décide pas du type.`, X.visible]);
+        L.push(!/fougère|tulipe/.test(qui || "") || h.int(0, 1) ? [`Les gamètes sont en ${N}, le zygote est en ${D}`, false, `C’est vrai de tous les cycles. Cherche plutôt combien de corps vivent, et dans quelle phase.`, X.cercle] : [`Le corps le plus visible est en ${D}`, false, `C’est vrai aussi d’un cycle diplophasique. La taille ne décide pas du type.`, X.visible]);
       } else {
         L.push([JUST[t === "diplophasique" ? "haplophasique" : "diplophasique"], false, `${sens} Cette phrase justifie l’autre type.`, X.ordre]);
         L.push(h.int(0, 1) ? [JUST.haplodiplophasique, false, "Un seul corps pousse dans ce cycle. Cette phrase va avec un cycle haplodiplophasique.", X.cercle] : t === "diplophasique" ? [`Le corps le plus visible est en ${D}`, false, "C’est vrai aussi de la fougère, qui est haplodiplophasique. La place de la méiose décide.", X.visible] : [`Les cellules qui s’unissent sont en ${N}`, false, "C’est vrai de tous les cycles. Cherche ce qui n’est vrai que de celui-ci.", X.cercle]);

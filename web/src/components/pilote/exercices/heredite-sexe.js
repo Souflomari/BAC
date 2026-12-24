@@ -74,7 +74,7 @@ export const EXERCICES = [
     erreurs: ["part prise sur toute la descendance", "un gène de l’X traité comme un autosome", "le résultat des mâles donné aux femelles", "un caractère récessif de l’X réservé aux mâles", "la moitié des gamètes de la mère oubliée", "le X du père donné au fils", "l’allèle dominant du père oublié"],
     gen(h) {
       const l = h.pick(LETTRES), [D, d] = l, g = { x: gene(l) };
-      const cas = h.pick(["AM", "AF", "AF", "BF", "BM", "BT"]), A = cas[0] === "A", qui = cas[1];
+      const cas = h.pick(["AM", "AF", "AF", "BF", "BF", "BM", "BT"]), A = cas[0] === "A", qui = cas[1];
       const mere = [D, d], pere = A ? [D, "Y"] : [d, "Y"];
       const F2 = croiser({ x: mere }, { x: pere }, g), P = parSexe(F2), T = surTout(F2);
       const p = (qui === "F" ? P.F : qui === "M" ? P.M : T)[`[${d}]`] || 0;
