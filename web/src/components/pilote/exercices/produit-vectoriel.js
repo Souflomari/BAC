@@ -34,7 +34,7 @@ const signes = (h, u) => u.map((x) => (x && h.int(0, 1) ? -x : x));
 const zeros = (u) => u.filter((x) => !x).length, grand = (...L) => Math.max(...L.flat().map(Math.abs));
 const milieuFaux = (w) => [w[0], -w[1] || 0, w[2]];
 const sansCroiser = (u, v) => u.map((x, i) => x * v[i] || 0);
-const NOM = (L, M) => `${L}${D(texco(M))}`;
+const NOM = (L, M) => D(`\\text{${L}}${texco(M)}`);                          // la lettre reste avec ses coordonnées
 const par = (x) => (x < 0 ? `(${x})` : String(x));
 const produits = (u, v) => u.map((x, i) => `${i ? par(x) : x}\\times${par(v[i])}`).join("+");
 const orthogonal = (h, n, m = 3) => { for (let i = 0; i < 400; i++) { const v = pt(h, m); if (norme2(v) && sca(v, n) === 0) return v; } return null; };
@@ -47,7 +47,7 @@ const VAB = "\\overrightarrow{AB}", VAC = "\\overrightarrow{AC}", PV = `${VAB}\\
 const normeTex = (w) => `\\sqrt{${w.map((x) => `${par(x)}^2`).join("+")}}`;
 /** la valeur de l’équation en M, écrite : « 2×(−1) − 3 + 5 » */
 const dansPlan = (P, M) => [0, 1, 2].map((i) => (P[i] ? `${P[i] < 0 ? "-" : "+"}${Math.abs(P[i]) === 1 ? "" : `${Math.abs(P[i])}\\times`}${P[i] === 1 && !P.slice(0, i).some((x) => x) ? M[i] : par(M[i])}` : "")).join("").replace(/^\+/, "") + (P[3] ? `${P[3] < 0 ? "-" : "+"}${Math.abs(P[3])}` : "");
-const lignesW = (u, v, w) => [0, 1, 2].map((i) => ({ tex: `${texLigne(u, v, i)}=${w[i]}`, r: ["Première rangée cachée.", "Rangée du milieu cachée : on commence par le bas.", "Troisième rangée cachée."][i] }));
+const lignesW = (u, v, w) => [0, 1, 2].map((i) => ({ tex: `${texLigne(u, v, i)}=${w[i]}`, r: ["Première ligne cachée.", "Ligne du milieu cachée : on commence par le bas.", "Troisième ligne cachée."][i] }));
 /** le contrôle qui démasque le signe du milieu : avec un vecteur dont le nombre du milieu n’est pas 0 (sinon, il donne 0) */
 const temoin = (u, U, V) => (u[1] ? U : V);
 const fbMil = (u, U, V) => `Contrôle : son produit scalaire avec $${temoin(u, U, V)}$ n’est pas nul. La ligne du milieu commence par le bas.`;
@@ -82,7 +82,7 @@ const quotient = (debut, N, u2, raison) => {
   return b.m === 1 ? [{ tex: `${debut}=${brut}${brut === fin ? "" : `=${fin}`}`, r: raison }]
     : [{ tex: `${debut}=${brut}`, r: raison }, { tex: `${brut}=${fin}`, r: `On multiplie en haut et en bas par $\\sqrt{${b.m}}$ : la racine du bas s’en va.` }];
 };
-const IND_W = "Cache une rangée, croise les deux autres. Puis contrôle avec deux produits scalaires.";
+const IND_W = "Cache une ligne, croise les deux autres. Puis contrôle avec deux produits scalaires.";
 
 /* ===== 1 : les composantes ===== */
 function parametre(h) {
@@ -97,12 +97,12 @@ function parametre(h) {
         [T(k(-b), a * c, k(a)), fbMil(u, "\\vec u", "\\vec v"), X.milieu],
         [T(k(b), a * c, k(-a)), "C’est $\\vec v\\wedge\\vec u$ : l’ordre des deux vecteurs change le sens.", X.ordre],
       ], "Garde la lettre $m$ comme un nombre, et croise."),
-      nb(`Pour quelle valeur de $m$ la troisième composante de $\\vec u\\wedge\\vec v$ vaut-elle ${a * m0} ?`, m0, [[-m0, "Le signe est faux. Écris la troisième composante, en fonction de $m$.", X.signe]], "Cache la troisième rangée : tu obtiens une équation en $m$."),
+      nb(`Pour quelle valeur de $m$ la troisième composante de $\\vec u\\wedge\\vec v$ vaut-elle ${a * m0} ?`, m0, [[-m0, "Le signe est faux. Écris la troisième composante, en fonction de $m$.", X.signe]], "Cache la troisième ligne : tu obtiens une équation en $m$."),
     ],
     correction: [
-      { tex: `0\\times${par(c)}-${par(b)}\\times m=${k(-b)}`, r: "Première rangée cachée." },
-      { tex: `${b}\\times0-${par(a)}\\times${par(c)}=${-a * c}`, r: "Rangée du milieu cachée : on commence par le bas." },
-      { tex: `${a}\\times m-0\\times0=${k(a)}`, r: "Troisième rangée cachée." },
+      { tex: `0\\times${par(c)}-${par(b)}\\times m=${k(-b)}`, r: "Première ligne cachée." },
+      { tex: `${b}\\times0-${par(a)}\\times${par(c)}=${-a * c}`, r: "Ligne du milieu cachée : on commence par le bas." },
+      { tex: `${a}\\times m-0\\times0=${k(a)}`, r: "Troisième ligne cachée." },
       { t: `La troisième composante vaut ${a * m0} : $${k(a)}=${a * m0}$, donc $m=${m0}$.` },
     ],
   };
@@ -116,20 +116,21 @@ const ex1 = {
     const [a, b] = [[1, 2], [2, 0], [0, 1]][i], N = ["première", "deuxième", "troisième"][i];
     if (u[a] * v[a] - u[b] * v[b] === w[i]) return null;                    // « sans croiser » donnerait le bon nombre
     const faux = [D(texco(milieuFaux(w))), fbMil(u, "\\vec u", "\\vec v"), X.milieu];
-    const autre = h.int(0, 2) ? [D(texco(opp(w))), "Les deux contrôles sont bons, mais tu as calculé $\\vec v\\wedge\\vec u$ : tous les signes sont changés.", X.ordre] : [D(texco(sansCroiser(u, v))), "Tu as multiplié rangée par rangée. Il faut croiser.", X.croise];
+    const autre = h.int(0, 2) ? [D(texco(opp(w))), "Les deux contrôles sont bons, mais tu as calculé $\\vec v\\wedge\\vec u$ : tous les signes sont changés.", X.ordre] : [D(texco(sansCroiser(u, v))), "Tu as multiplié ligne par ligne. Il faut croiser.", X.croise];
     return {
       enonce: `<p>L’espace est rapporté à un repère orthonormé direct. On donne $\\vec u${texco(u)}$ et $\\vec v${texco(v)}$.</p>`,
       questions: [
         qcm(h, `Quel calcul donne la ${N} composante de $\\vec u\\wedge\\vec v$ ?`, D(texLigne(u, v, i)), [
           [D(texLigne(v, u, i).replace(/^(.*?)\\times(.*?)-(\(-\d+\)|\d+)\\times(.*)$/, "$2\\times$1-$4\\times$3")), i === 1 ? "La ligne du milieu commence par le bas." : "Pour cette ligne, on commence par le haut, à gauche.", i === 1 ? X.milieu : X.ordre],
           [D(`${par(u[a])}\\times${par(v[a])}-${par(u[b])}\\times${par(v[b])}`), "Tu as multiplié sans croiser. Relie les nombres en diagonale.", X.croise],
-        ], "Cache une rangée. Laquelle ?"),
+        ], "Cache une ligne. Laquelle ?"),
         qcm(h, "Que vaut $\\vec u\\wedge\\vec v$ ?", D(texco(w)), [faux, autre], IND_W),
         nb("Que vaut la première composante de $\\vec v\\wedge\\vec u$ ?", -w[0], [[w[0], "C’est celle de $\\vec u\\wedge\\vec v$. Ici, les deux vecteurs sont échangés.", X.ordre]], "Que change-t-on quand on échange les deux vecteurs ?"),
       ],
       correction: [
         ...lignesW(u, v, w),
-        { tex: `${produits(u, w)}=0\\quad\\text{et}\\quad ${produits(v, w)}=0`, r: "Le contrôle : deux produits scalaires nuls." },
+        { tex: `${produits(u, w)}=0`, r: "Le contrôle, avec $\\vec u$ : un produit scalaire nul." },
+        { tex: `${produits(v, w)}=0`, r: "Et avec $\\vec v$ : un produit scalaire nul." },
         { t: `On échange les deux vecteurs : tous les signes changent. $\\vec v\\wedge\\vec u=${texco(opp(w))}$.` },
       ],
     };
@@ -156,7 +157,7 @@ const ex2 = {
           oui ? ["ils définissent un plan", "Le produit vectoriel est nul : une infinité de plans passent par ces trois points.", X.nul] : ["ils sont alignés", w[i] ? "Tu as trouvé une composante non nulle : cela suffit, ils ne sont pas alignés." : "Il faut que les <b>trois</b> composantes soient nulles. Calcule les autres.", X.nul],
           ["ils forment un triangle rectangle en A", "Il faudrait un produit <b>scalaire</b> nul entre les deux vecteurs.", X.scalaire],
         ], "Calcule les trois composantes."),
-        nb(`On donne aussi E$(${coord.join("\\,;\\,")})$. Quelle valeur de $m$ met E sur la droite $(AB)$ ?`, E[l], [[q * u[l], "C’est la coordonnée de $\\overrightarrow{AE}$. Il reste à ajouter celle de A.", X.depart]], `Par quel nombre faut-il multiplier $${VAB}$ pour obtenir $\\overrightarrow{AE}$ ?`),
+        nb(`On donne aussi $\\text{E}(${coord.join("\\,;\\,")})$. Quelle valeur de $m$ met E sur la droite $(AB)$ ?`, E[l], [[q * u[l], "C’est la coordonnée de $\\overrightarrow{AE}$. Il reste à ajouter celle de A.", X.depart]], `Par quel nombre faut-il multiplier $${VAB}$ pour obtenir $\\overrightarrow{AE}$ ?`),
       ],
       correction: [
         { t: `$${VAB}${texco(u)}$ et $${VAC}${texco(v)}$.` },
@@ -185,7 +186,7 @@ const ex3 = {
           [D(texco(n1)), fbMil(u, VAB, VAC), X.milieu],
           [D(texco(nu)), `Il a la direction de $${VAB}$ : il est couché dans le plan.`, X.normal],
         ], `Calcule $${PV}$, puis simplifie.`),
-        nb(`On écrit l’équation de $(ABC)$ avec le vecteur normal de la question a) : $ax+by+cz+d=0$. Que vaut $d$ ?`, P[3], [
+        nb(`On écrit l’équation de $(ABC)$ avec le vecteur normal de la question a) : ${bloc("ax+by+cz+d=0")}. Que vaut $d$ ?`, P[3], [
           [-P[3], "Remplace $x$, $y$, $z$ par les coordonnées de A : tu ne trouves pas 0.", X.constante],
           [P1[3], `Ton vecteur normal a un signe faux au milieu. Contrôle-le avec $${temoin(u, VAB, VAC)}$.`, X.milieu],
         ], "Le point A doit vérifier l’équation."),
@@ -198,7 +199,8 @@ const ex3 = {
         { t: `$${VAB}${texco(u)}$ et $${VAC}${texco(v)}$.` },
         ...lignesW(u, v, w),
         ...(g !== 1 ? [{ tex: `${texco(w)}=${fois(g)}${texco(n)}`, r: "On garde le vecteur le plus simple : il a la même direction." }] : []),
-        { tex: texPlan(P), r: `A vérifie l’équation : $d=-(${produits(n, A)})=${P[3]}$. Contrôle avec B et C.` },
+        { tex: `d=-(${produits(n, A)})=${P[3]}`, r: "A vérifie l’équation." },
+        { tex: texPlan(P), r: "Contrôle avec B et C." },
         { tex: `${dansPlan(P, E)}=0`, r: `Le point $${texco(E)}$ est donc dans le plan.` },
       ],
     };

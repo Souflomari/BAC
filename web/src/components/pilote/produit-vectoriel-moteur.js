@@ -45,14 +45,14 @@ return monterLecon(root, (ctx) => {
     alignes: { ti: "Trois points A, B, C", nu: AB, nv: AC, ...ALI, b: [{ n: 1, fort: 1, t: `${AC} = −2 ${AB}` }] },
     rappel: { ti: "Deux vecteurs", ...RAP, b: [{ n: 1, fort: 1, t: `*u⃗* ∧ *v⃗* = ${co(WR)}` }] },
     trois: { ti: `A${co(TROIS.A)} · B${co(TROIS.B)} · C${co(TROIS.C)}`, nu: AB, nv: AC, u: AB0, v: AC0, b: [{ t: `${AB} ∧ ${AC} = ${co(W0)}` }, { n: 1, fort: 1, t: `(ABC) : ${eqPlan(P0)}` }] },
-    copie: { ti: `A${co(N22.A)} · B${co(N22.B)} · C${co(N22.C)}`, nu: AB, nv: AC, u: AB2, v: AC2, r: [{ t: lig(AB2, AC2, 0) }, { t: lig(AB2, AC2, 1) }, { n: 1, fort: 1, t: lig(AB2, AC2, 2) }] },
+    copie: { ti: `A${co(N22.A)} · B${co(N22.B)} · C${co(N22.C)}`, nu: AB, nv: AC, u: AB2, v: AC2, r: [{ n: 1, t: lig(AB2, AC2, 0) }, { n: 2, t: lig(AB2, AC2, 1) }, { n: 3, fort: 1, t: lig(AB2, AC2, 2) }] },
     seul: { ti: `A${co(N23.A)} · B${co(N23.B)} · C${co(N23.C)}`, nu: AB, nv: AC, u: AB3, v: AC3, r: [{ n: 1, t: lig(AB3, AC3, 0) }, { n: 1, fort: 1, t: lig(AB3, AC3, 1) }, { n: 1, t: lig(AB3, AC3, 2) }], b: [{ n: 1, t: `${co(W3)} = 4${co(n3)}` }] },
   };
   const TABLES = {
     controle: { ti: "Une copie, avec une faute", lignes: [{ t: eqPlan(P0f) }, { t: `A${co(TROIS.A)}` }, { t: `B${co(TROIS.B)}` }, { t: `C${co(TROIS.C)}` }, { n: 1, fort: 1, t: "en B : −2 − 2 = −4" }] },
     r17: { ti: "Un point et une droite", lignes: [{ t: `Ω${co(R17.O)}` }, { t: `(Δ) passe par A${co(R17.A)}` }, { t: `direction : *u⃗*${co(R17.u)}` }, { t: `*ΩA⃗* ∧ *u⃗* = ${co(W17)}` }, { n: 1, fort: 1, t: `*d*(Ω, (Δ)) = ${srac(D17.n2)}/${srac(D17.u2)} = √2` }] },
     enonce: { ti: "L’énoncé", pas: 66, lignes: [{ petit: 1, t: "« Dans l’espace rapporté à un repère orthonormé" }, { petit: 1, t: "direct (*O* ; *i⃗*, *j⃗*, *k⃗*), on considère les points" }, { petit: 1, t: `*A*${virg(N22.A)}, *B*${virg(N22.B)} et *C*${virg(N22.C)} »` }, { petit: 1, t: "« Montrer que *AB⃗* ∧ *AC⃗* = *i⃗* + *k⃗* »" }] },
-    aire: { ti: "Le même sujet", lignes: [{ t: `${AB} ∧ ${AC} = 4${co(n3)}` }, { t: `${AC}${co(AC3)}` }, { n: 1, fort: 1, t: "12 ÷ 2 = 6   ·   12 ÷ 6 = 2" }] },
+    aire: { ti: "Le même sujet", lignes: [{ t: `${AB} ∧ ${AC} = 4${co(n3)}` }, { t: `${AC}${co(AC3)}` }, { n: 1, fort: 1, t: "aire du triangle : 12 ÷ 2 = 6" }, { n: 1, fort: 1, t: "distance : 12 ÷ 6 = 2" }] },
     pied: { ti: "D est le milieu de [AC]", lignes: [{ t: `D${co(N23.D)}  ·  Ω${co(N23.O)}` }, { t: "« Vérifier que *DΩ⃗* = ¼ ( *AB⃗* ∧ *AC⃗* ) »" }, { t: `*DΩ⃗*${co(DO3)}` }, { n: 1, fort: 1, t: "D : le pied de la perpendiculaire" }] },
     rayon: { ti: "Le même sujet", lignes: [{ petit: 1, t: "« Soit (*S*) la sphère d’équation" }, { t: `${eqDev(N23.k)} »` }, { n: 1, fort: 1, t: eqSphere(N23.S.O, N23.S.R2) }] },
   };
@@ -78,7 +78,9 @@ return monterLecon(root, (ctx) => {
       .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")
       .replace(/\u0001(\d+)\u0002/g, (m, k) => vecs[Number(k)]);
   };
-  const ix = (s) => (typeof s !== "string" ? s : s.split(/(<[^>]+>|\[\[[^\]|]*\|)/).map((p, i) => (i % 2 ? p : conv(p))).join(""));
+  // un calcul et un triplet ne se coupent pas en fin de ligne : espaces insécables autour des signes
+  const souder = (p) => p.replace(/ ([=≠<>+−×÷∧·]) /g, "\u00a0$1\u00a0").replace(/([\dkt]) ; (?=[−\d])/g, "$1\u00a0;\u00a0");
+  const ix = (s) => (typeof s !== "string" ? s : s.split(/(<[^>]+>|\[\[[^\]|]*\|)/).map((p, i) => (i % 2 ? p : conv(souder(p)))).join(""));
 
   const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j, vrai: !!j })) });
   const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
@@ -176,14 +178,14 @@ return monterLecon(root, (ctx) => {
     { cle: "alignes", beat: 2, scene: "composantes", set: JEU("alignes"), sujet: "lire deux vecteurs partis du même point",
       text: ["On te donne trois points A, B, C.", `On a calculé *AB⃗*${co(ALI.u)} et *AC⃗*${co(ALI.v)}.`],
       verifie: { label: "Que peux-tu dire des trois points ?", reveal: rv(), ...VF([
-        ["Ils sont alignés", true, "Oui : *AC⃗* = −2 *AB⃗*, donc *AB⃗* ∧ *AC⃗* = *0⃗*."],
-        ["Ils forment un triangle rectangle en A", false, "Il faudrait un produit <b>scalaire</b> nul. Ici, il vaut −12.", "Calcule la première composante de *AB⃗* ∧ *AC⃗*."],
+        ["Ils sont alignés", true, "Oui : *AC⃗* = −2 *AB⃗*, donc *AB⃗* ∧ *AC⃗* = *0⃗*."],
+        ["Ils forment un triangle rectangle en A", false, "Il faudrait un produit <b>scalaire</b> nul. Ici, il vaut −12.", "Un angle droit en A demande *AB⃗* · *AC⃗* = 0. Calcule ce produit."],
         ["Ils définissent un plan et un seul", false, "Le tabouret aurait ses trois pieds sur une ligne : il basculerait.", "Compare les coordonnées des deux vecteurs."],
       ]), apres: { html: "<p>Si *AB⃗* ∧ *AC⃗* ≠ *0⃗*, les points A, B, C ne sont pas alignés. Le sujet de 2023, au rattrapage, demande de le déduire ainsi.</p>" } } },
 
     /* ===== 3. Sa longueur ===== */
     { cle: "longueur", beat: 3, scene: "dresse", ctl: "ouvre", set: SOL({ th: 30, w: 1, par: 1, ds: 1, la: 1, lect: 1, nw: VUV, tit: "Deux longueurs fixes : 4 et 3" }),
-      text: ["Les longueurs de *u⃗* et *v⃗* ne changent pas : 4 et 3.", "On ouvre l’angle, de 30° à 150°."],
+      text: ["Les longueurs de *u⃗* et *v⃗* ne changent pas : 4 et 3.", "On ouvre l’angle, de 30° à 150°."],
       pari: { label: "Quand le vecteur dressé est-il le plus long ?", ...BET([
         ["À 30°", "Souviens-toi : quand l’angle se ferme, il raccourcit."],
         ["À 90°", "Oui. Regarde le parallélogramme : lui aussi est alors le plus grand.", 1],
@@ -209,7 +211,7 @@ return monterLecon(root, (ctx) => {
       verifie: { label: "Quelle est la distance de B à la droite (AC) ?", reveal: [{ p: { th: "4" }, d: 400 }], ...VF([
         ["4", true, "Oui : c’est la hauteur, et 5 × 4 = 20."],
         ["6", false, "C’est AB, un chemin penché. La distance se mesure à angle droit.", "Quel trait de la figure est cette distance ?"],
-        ["2", false, "Tu as pris l’aire du triangle, puis oublié son ½.", "Aire du parallélogramme = base × hauteur."],
+        ["2", false, "Tu as divisé 10, l’aire du triangle. C’est celle du parallélogramme, 20, qu’on divise.", "Aire du parallélogramme = base × hauteur."],
       ]), apres: { tex: [[tx`d(M,(D))=\dfrac{\lVert\overrightarrow{AM}\wedge\vec u\rVert}{\lVert\vec u\rVert}`, "d(M, (D)) = ‖AM ∧ u‖ / ‖u‖"]], html: "<p>En haut, l’aire. En bas, la base. A est un point de la droite (*D*), et *u⃗* sa direction. C’est la [[distance-point-droite|distance d’un point à une droite]].</p>" } } },
     { cle: "rappel", beat: 3, scene: "composantes", tag: "Vérifie", set: JEU("rappel"), sujet: "calculer un produit vectoriel",
       text: ["Pause. Réponds sans regarder en arrière.", `Voici *u⃗*${co(RAP.u)} et *v⃗*${co(RAP.v)}.`],
@@ -264,17 +266,17 @@ return monterLecon(root, (ctx) => {
         ["Croiser les coordonnées de A, B et C", false, "On croise des <b>vecteurs</b>, pas des points.", "Quels vecteurs sont dans la formule ?"],
         ["Calculer les longueurs AB et AC", false, "Une longueur ne donne pas de composante.", "Que mets-tu dans les deux colonnes ?"],
       ]) } },
-    { cle: "bac-copie", beat: 5, scene: "composantes", tag: SE + "2022 normale", set: JEU("copie", 3), sujet: "calculer une composante, dans une copie",
-      text: ["Suis la copie.", "Avant chaque ligne, dis-toi quelle rangée est cachée."],
+    { cle: "bac-copie", beat: 5, scene: "composantes", tag: SE + "2022 normale", set: JEU("copie", 1), sujet: "calculer une composante, dans une copie",
+      text: ["Suis la copie.", "Avant chaque calcul, dis-toi quelle ligne est cachée."],
       deriv: [
-        { tex: `${texLigne(AB2, AC2, 0)}=${W2[0]}`, alt: lig(AB2, AC2, 0), r: "première ligne cachée" },
-        { tex: `${texLigne(AB2, AC2, 1)}=${W2[1]}`, alt: lig(AB2, AC2, 1), r: "le milieu commence par le bas" },
+        { tex: `${texLigne(AB2, AC2, 0)}=${W2[0]}`, alt: lig(AB2, AC2, 0), r: "première ligne cachée", p: { cache: 1, rv: 1 }, d: 500 },
+        { tex: `${texLigne(AB2, AC2, 1)}=${W2[1]}`, alt: lig(AB2, AC2, 1), r: "ligne du milieu cachée : on commence par le bas", p: { cache: 2, rv: 2 }, d: 500 },
       ],
-      verifie: { label: "Quel calcul donne la troisième composante ?", reveal: CROIX, ...VF([
+      verifie: { label: "Quel calcul donne la troisième composante ?", reveal: [{ p: { cache: 3 }, d: 1 }, ...CROIX.slice(0, 2), { p: { rv: 3 }, d: 600 }], ...VF([
         [ligneVect(AB2, AC2, 2), true, "Oui : 0 + 1 = 1."],
         ["1×0 − 1×1", false, "La première coordonnée de *AC⃗* est −1.", "Relis les signes dans la colonne de *AC⃗*."],
-        ["1×(−1) − 1×0", false, "Seule la ligne du milieu commence par le bas.", "Pour la dernière rangée, par où commence-t-on ?"],
-      ]), apres: { tex: [[tx`\overrightarrow{AB}\wedge\overrightarrow{AC}=\vec i+\vec k`, "AB ∧ AC = i + k"], [texPlan(P2), eqPlan(P2).replace(/\*/g, "")], [texSphere(N22.O, N22.R2), eqSphere(N22.O, N22.R2).replace(/\*/g, "")]], html: "<p>La copie continue. *i⃗* + *k⃗* est normal à (ABC) : *x* + *z* + *d* = 0, et A donne *d* = −1. Puis la question 2 : la sphère de centre Ω(1 ; 1 ; 2) et de rayon √2.</p>" } } },
+        ["1×(−1) − 1×0", false, "Seule la ligne du milieu commence par le bas.", "Pour la dernière ligne, par où commence-t-on ?"],
+      ]), apres: { tex: [[tx`\overrightarrow{AB}\wedge\overrightarrow{AC}=\vec i+\vec k`, "AB ∧ AC = i + k"], [texPlan(P2), eqPlan(P2).replace(/\*/g, "")]], html: "<p>La copie continue. *i⃗* + *k⃗* est normal à (ABC) : *x* + *z* + *d* = 0, et A donne *d* = −1. Puis la question 2, la sphère de centre Ω(1 ; 1 ; 2) et de rayon √2 : " + eqSphere(N22.O, N22.R2) + ".</p>" } } },
     { cle: "bac-tangent", beat: 5, scene: "coupe", tag: SE + "2022 normale", set: COUPE({ dc: "carre", pl: 1, pA: 1, pC: 1, tit: "Ω, A et C sont dans le plan *y* = 1", sub: "la figure est tracée dans ce plan" }), sujet: "le point de contact d’un plan tangent",
       text: ["Question 3, 0,5 point.", "« Montrer que le plan (*ABC*) est tangent à la sphère (*S*) au point *A* »", "On trouve <span class=\"nw\">*d*(Ω, (ABC)) = |1 + 2 − 1|/√2 = √2</span>. C’est *R* : le plan est tangent."],
       verifie: { label: "Pourquoi le point de contact est-il A ?", reveal: [{ p: { ra: 1 }, d: 800 }], ...VF([
@@ -316,7 +318,7 @@ return monterLecon(root, (ctx) => {
       ]) } },
     { cle: "seul-pied", beat: 5, scene: "table", tag: SE + "2023 normale", set: TAB("pied"), sujet: "reconnaître une distance à un plan",
       text: ["La question 2 a) est faite. Question 2 b), 0,5 point.", "« En déduire que *d*(Ω, (*ABC*)) = 3. »", "D est dans le plan, et *DΩ* = 3."],
-      verifie: { label: "Quelle raison en fait la distance de Ω au plan ?", reveal: rv(), ...VF([
+      verifie: { label: "Pourquoi la distance de Ω au plan est-elle *DΩ* ?", reveal: rv(), ...VF([
         ["(DΩ) est perpendiculaire au plan (ABC)", true, "Oui : *DΩ⃗* est colinéaire à *AB⃗* ∧ *AC⃗*, donc normal au plan. D est le pied de la perpendiculaire."],
         ["D est le milieu du segment [AC]", false, "Un milieu n’a aucune raison d’être le point le plus proche de Ω.", "Quel point du plan est le plus proche de Ω ?"],
         ["D est le point de [AC] le plus proche de Ω", false, "Sur [AC], oui. Il faut le plus proche dans tout le plan.", "Quel point du plan est le plus proche de Ω ?"],
@@ -395,7 +397,9 @@ return monterLecon(root, (ctx) => {
   const brancher = (id) => {
     const i = $(`#${id}`), o = $(`#${id}-o`); if (!i) return;
     const lire = (v) => `${fr(v, 0)}°`; o.innerHTML = lire(Number(i.value));
-    i.addEventListener("input", () => { ctx.stop(); const v = Number(i.value), s = scenes.dresse; o.innerHTML = lire(v); s.p.th = v; if (s.p.ds) s.p.lect = 2; else s.p.tit = "On referme l’angle"; s.render(); });
+    i.addEventListener("input", () => { ctx.stop(); const v = Number(i.value), s = scenes.dresse; s.p.th = v; if (s.p.ds) s.p.lect = 2; else s.p.tit = `L’angle entre *u⃗* et *v⃗* : ${lire(v)}`; s.render(); });
+    // pendant une animation, le curseur suit la figure
+    scenes.dresse.suivre = (th) => { if (!i.isConnected) return; const t = lire(Math.round(th)); if (o.innerHTML !== t) { i.value = String(th); o.innerHTML = t; } };
   };
   const CTL = {
     ferme: { html: () => curseur("pv-f", 0, 90, 0), init() { brancher("pv-f"); } },

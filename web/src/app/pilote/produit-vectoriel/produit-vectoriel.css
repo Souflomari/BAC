@@ -5,6 +5,9 @@
 .pilote[data-pilote="produit-vectoriel"] sup, .pilote[data-pilote="produit-vectoriel"] sub { line-height: 0; }
 .pilote[data-pilote="produit-vectoriel"] .nw { white-space: nowrap; }
 
+/* la police du site n’a pas le signe ∧ : on le prend dans celle des formules, pour ne pas dépendre de l’appareil */
+.pilote[data-pilote="produit-vectoriel"] { --font-ui: var(--font-archivo-ext), var(--font-archivo-latin), KaTeX_Main; font-family: var(--font-ui), system-ui, sans-serif; }
+
 /* le curseur d'une étape à pari n'arrive qu'avec la réponse : avant, il la donnerait */
 .pilote[data-pilote="produit-vectoriel"] .apres:empty ~ .pv-ctl { display: none; }
 .pilote[data-pilote="produit-vectoriel"] .pv-place { height: 52px; }

@@ -42,7 +42,7 @@ export const CHAISE = (() => {
   return { C: C.map((q) => [...q, P.h(...q)]), leve, ecart, P };
 })();
 export const TABOURET = (() => {
-  const c = [1.2, 0], F = [-0.5, 1.6, 3.7].map((t) => pose([c[0] + 0.48 * Math.cos(t), c[1] + 0.48 * Math.sin(t)]));
+  const c = [1.2, 0], F = [1.15, 3.24, 5.34].map((t) => pose([c[0] + 0.48 * Math.cos(t), c[1] + 0.48 * Math.sin(t)]));
   return { c, F, P: planDe(F) };
 })();
 
@@ -100,7 +100,7 @@ export function scenesA(ctx, O) {
       const dos = [3, 2].map((i) => haut(Pc, C[i], 1.5)); sg(si[3], dos[0]); sg(si[2], dos[1]); sg(dos[0], dos[1], 10);
       const bas2 = pose(C[leve].slice(0, 2)); L(b, "k-a", 4, ...P(C[leve]), ...P(bas2), { "stroke-dasharray": "5 6" });
       E("circle", { r: 7, class: "s-a", cx: P(C[leve])[0], cy: P(C[leve])[1] }, b);
-      const pl = P(C[leve]); this.air = lab(b, pl[0] - 16, pl[1] + 44, "en l’air", "nw-l s-a ps-halo", "middle");
+      const pl = P(C[leve]); this.air = lab(b, pl[0] + 20, pl[1] + 14, "en l’air", "nw-l s-a ps-halo", "start");
       lab(b, 250, 150, "la chaise", "nw-l s-ink", "middle"); lab(b, 720, 150, "le tabouret", "nw-l s-ink", "middle");
       const T = this.T = E("g", {}, b); this.tpl = E("path", { class: "f-a k-a", "stroke-width": 3, "stroke-dasharray": "7 7" }, b); b.insertBefore(this.tpl, T);
       const { F, P: Pt, c } = TABOURET, h = 0.86, ce = haut(Pt, [...c, Pt.h(...c)], h);
@@ -117,7 +117,8 @@ export function scenesA(ctx, O) {
         this.T.setAttribute("transform", `translate(0 ${(-92 * (1 - ou(p.tb))).toFixed(1)})`);
         show(this.tpl, p.tp); this.pieds.forEach((c) => show(c, p.tp)); return;
       }
-      const ds = ou(p.ds), V = vue(0.42, 0.42, lerp(150, 105, ds), lerp(410, 435, ds), lerp(455, 335, ds)), P = (q) => V.P(au(q)), O0 = [0, 0, 0], up = [0, 1, 0];
+      const ds = ou(p.ds), V = vue(-0.5, 0.42, lerp(150, 105, ds), lerp(410, 435, ds), lerp(455, 335, ds)), P = (q) => V.P(au(q)), O0 = [0, 0, 0], up = [0, 1, 0];
+      if (this.suivre) this.suivre(p.th);
       const a = (p.th * Math.PI) / 180, du = [1, 0, 0], dv = [Math.cos(a), Math.sin(a), 0], U = du.map((x) => x * p.lu * S), W = dv.map((x) => x * p.lv * S);
       this.nap.setAttribute("d", `${ptsPath([[-1.5, -0.6, 0], [3.2, -0.6, 0], [3.2, 1.65, 0], [-1.5, 1.65, 0]].map(P))}Z`);
       this.para.setAttribute("d", `${ptsPath([O0, U, U.map((x, i) => x + W[i]), W].map(P))}Z`); show(this.para, p.par);
@@ -134,12 +135,12 @@ export function scenesA(ctx, O) {
       const [A, B, C] = this.pt; setC(A.c, ...o); setT(A.t, o[0] - 4, o[1] + 44); show(A.g, Math.max(p.a, p.pts)); setC(B.c, ...pu); setT(B.t, pu[0] + 28, pu[1] + 12); show(B.g, p.pts); setC(C.c, ...pv); setT(C.t, pv[0], pv[1] - 20); show(C.g, p.pts);
       // la vue de dessus
       show(this.des, ds); if (ds <= 0) return;
-      const k = 52, x0 = 370, y0 = 588, D = (x, y) => [x0 + k * x, y0 - k * y], vx = p.lv * Math.cos(a), vy = p.lv * Math.sin(a);
+      const k = 52, x0 = 400, y0 = 588, D = (x, y) => [x0 + k * x, y0 - k * y], vx = p.lv * Math.cos(a), vy = p.lv * Math.sin(a);
       this.dp.setAttribute("d", `${ptsPath([D(0, 0), D(p.lu, 0), D(p.lu + vx, vy), D(vx, vy)])}Z`); show(this.dp, p.par);
       this.du.set(...D(0, 0), ...D(p.lu, 0), 18); this.dv.set(...D(0, 0), ...D(vx, vy), 18);
       this.da.setAttribute("d", p.th > 3 ? ptsPath(suite(30, (t) => D(0.7 * Math.cos(a * t), 0.7 * Math.sin(a * t)))) : "M0 0");
-      setFx(this.lu, p.la ? String(p.lu) : ""); setT(this.lu, x0 + (k * p.lu) / 2, y0 + 38); setFx(this.lv, p.la ? String(p.lv) : ""); setT(this.lv, x0 + (k * vx) / 2 - 26 * Math.sin(a), y0 - (k * vy) / 2 - 12 - 8 * Math.cos(a) ** 2);
-      setFx(this.li[0], p.lect ? `angle : ${fr(p.th, 0)}°` : ""); setFx(this.li[1], p.lect > 1 ? `longueur : ${fr(aire, 1).replace(/,0$/, "")}` : "");
+      setFx(this.lu, p.la ? String(p.lu) : ""); setT(this.lu, x0 + (k * p.lu) / 2, y0 + 38); setFx(this.lv, p.la ? String(p.lv) : ""); setT(this.lv, x0 + (k * vx) / 2 - 30 * Math.sin(a), y0 - (k * vy) / 2 + 11 - 30 * Math.cos(a));
+      setFx(this.li[0], p.lect ? `angle : ${fr(p.th, 0)}°` : ""); setFx(this.li[1], p.lect > 1 ? `vecteur dressé : ${fr(aire, 1).replace(/,0$/, "")}` : "");
     },
   });
 

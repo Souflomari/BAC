@@ -243,11 +243,11 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 **21. `bac-copie`, D, exemple commenté, l'élève choisit une ligne** · questions 1 et 2 (1,25)
 - Scène : `composantes` : la copie s'écrit ; à droite, la raison ; la troisième composante est vide.
-- Texte : « Suis la copie. » « Avant chaque ligne, cache la bonne rangée. » « Quelle est la troisième composante ? »
+- Texte : « Suis la copie. » « Avant chaque calcul, dis-toi quelle ligne est cachée. » « Quelle est la troisième composante ? »
 - Lignes : « $\overrightarrow{AB}$(1 ; 1 ; −1), $\overrightarrow{AC}$(−1 ; 0 ; 1) » ; « 1×1 − (−1)×0 = 1 » ; « (−1)×(−1) − 1×1 = 0 » (la ligne du milieu commence par le bas ; ici elle est nulle, et une erreur de signe ne se verrait pas) ; **la ligne à choisir** ; « $\vec i + \vec k$ est normal à (ABC) : x + z + d = 0 ; avec A, d = −1 » ; « (S) : (x − 1)² + (y − 1)² + (z − 2)² = 2 ».
 - ✓ « 1×0 − 1×(−1) » : « Oui : 0 + 1 = 1. »
-- ✗ « 1×0 − 1×1 » (C4) : « La première coordonnée de $\overrightarrow{AC}$ est −1. » Indice : « Cache la dernière rangée, et relis les signes. »
-- ✗ « 1×(−1) − 1×0 » (C4) : « Seule la ligne du milieu commence par le bas. » Indice : « Pour la dernière rangée, par où commence-t-on ? »
+- ✗ « 1×0 − 1×1 » (C4) : « La première coordonnée de $\overrightarrow{AC}$ est −1. » Indice : « Cache la dernière ligne, et relis les signes. »
+- ✗ « 1×(−1) − 1×0 » (C4) : « Seule la ligne du milieu commence par le bas. » Indice : « Pour la dernière ligne, par où commence-t-on ? »
 
 **22. `bac-tangent`, Q** · question 3 (0,5)
 - Scène : `coupe`, décor `carre` : le plan y = 1, qui contient Ω, A, C et D, à l'échelle ; la trace de (ABC), le cercle, sans rayon tracé.
@@ -286,7 +286,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 
 **27. `seul-pied`, Q** · question 2 (0,25 + 0,5)
 - Scène : `table` : D(1 ; 3 ; 2), milieu de [AC] ; « « Vérifier que $\overrightarrow{D\Omega} = \dfrac{1}{4}\left(\overrightarrow{AB} \wedge \overrightarrow{AC}\right)$ » » : (2 ; 1 ; 2), c'est fait.
-- Texte : « « En déduire que $d(\Omega,(ABC)) = 3$. » » « D est dans le plan, et DΩ = 3. » « Quelle raison en fait la distance de Ω au plan ? »
+- Texte : « « En déduire que $d(\Omega,(ABC)) = 3$. » » « D est dans le plan, et DΩ = 3. » « Pourquoi la distance de Ω au plan est-elle DΩ ? »
 - ✓ « (DΩ) est perpendiculaire au plan (ABC) » : « Oui : D est le pied de la perpendiculaire issue de Ω. »
 - ✗ « D est le milieu du segment [AC] » : « Un milieu n'a aucune raison d'être le point le plus proche de Ω. » Indice : « Quel point du plan est le plus proche de Ω ? »
 - ✗ « D est le point de [AC] le plus proche de Ω » (C9) : « Sur [AC], oui. Il faut le plus proche dans tout le plan. » Indice : « Quel point du plan est le plus proche de Ω ? »
