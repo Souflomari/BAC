@@ -14,7 +14,7 @@ export function EnergieRessortPilote() {
     <PiloteCoquille
       nom="energie-ressort"
       matiere="Physique-chimie · 2ᵉ Bac"
-      titre="L’oscillateur élastique : solide et ressort"
+      titre="L’énergie de l’oscillateur solide-ressort"
       filieres="SM · PC · SVT"
       exercices="/pilote/energie-ressort/exercices"
       monter={monterPilote}

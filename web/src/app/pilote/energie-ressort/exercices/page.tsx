@@ -36,7 +36,7 @@ export default function ExercicesEnergieRessortPage() {
         <ExercicesPilote
           nom="energie-ressort"
           matiere="Physique · 2ᵉ Bac"
-          titre="L’énergie de l’oscillateur solide-ressort : solide et ressort"
+          titre="L’énergie de l’oscillateur solide-ressort"
           libelles={libellesLisibles(ids)}
           lecon="/pilote/energie-ressort"
         />
