@@ -55,6 +55,7 @@ import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 import { EXERCICES as particuleChargee } from "./particule-chargee.js";
 import { EXERCICES as oscillateurElastique } from "./oscillateur-elastique.js";
 import { EXERCICES as dechets } from "./dechets.js";
+import { EXERCICES as denombrement } from "./denombrement.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -106,6 +107,7 @@ export const CATALOGUE = {
   "particule-chargee": particuleChargee,
   "oscillateur-elastique": oscillateurElastique,
   dechets,
+  denombrement,
 };
 
 export { SEANCES } from "./seances.js";
