@@ -79,7 +79,8 @@
 .exos-lignes li { display: grid; gap: 2px; padding: 8px 12px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); animation: exos-rise .35s ease both; }
 /* comme dans les leçons : seule la dernière ligne montrée porte le rouge */
 .exos-lignes li:last-child { border-left-color: var(--color-signal); }
-.exos-f { overflow-x: auto; }
+/* un bloc qui défile en largeur coupe aussi ce qui dépasse en hauteur : le bas d'une fraction descend de 6 à 7 px sous la ligne */
+.exos-f { overflow-x: auto; padding-block: 2px 8px; }
 .exos-f .katex-display { margin: 0; text-align: left; }
 /* aucune transition dans une formule : avec « réduire les animations », la règle globale donne 0,01 ms à toute
    transition, et tout changement de style devient asynchrone ; la mesure prise juste après (ajusterFormules)
