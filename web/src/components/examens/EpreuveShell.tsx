@@ -499,6 +499,31 @@ function lireSauvegarde(cle: string): Sauvegarde | null {
   }
 }
 
+/**
+ * Le lien d'un chapitre quitte la correction : on retient, pour cet onglet, où l'élève en était. Au retour, la page
+ * rouvre la correction à cet endroit au lieu du seuil. Lu une seule fois : une visite suivante repasse par le seuil,
+ * où l'on peut recommencer à zéro.
+ */
+const CLE_RETOUR = "bac-examen-retour";
+type Retour = { id: string; ancre: string | null };
+function retenirRetour(id: string, lien: Element) {
+  try {
+    sessionStorage.setItem(CLE_RETOUR, JSON.stringify({ id, ancre: lien.closest("[id]")?.id ?? null } satisfies Retour));
+  } catch {
+    /* stockage refusé : on repasse par le seuil */
+  }
+}
+function prendreRetour(id: string): Retour | null {
+  try {
+    const r = JSON.parse(sessionStorage.getItem(CLE_RETOUR) || "null");
+    if (r?.id !== id) return null;
+    sessionStorage.removeItem(CLE_RETOUR);
+    return r;
+  } catch {
+    return null;
+  }
+}
+
 export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
   const [phase, setPhase] = useState<Phase>("seuil");
   const cleSauvegarde = `${CLE_EXAMEN}${epreuve.id}`;
@@ -608,11 +633,14 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
   // persistante — présente dès le seuil, sinon rien n'est lu — dit la phase.
   const [annonce, setAnnonce] = useState("");
   const focusFait = useRef<Phase>("seuil");
+  // Le retour d'une leçon : l'endroit quitté, tant qu'on ne l'a pas retrouvé.
+  const retour = useRef<Retour | null>(null);
   useEffect(() => {
     if (phase === "seuil" || focusFait.current === phase) return;
     if (phase === "encours" && reveleSujet < 1) return;
     if (phase === "correction" && reveleCorrige < 1) return;
     focusFait.current = phase;
+    if (phase === "correction" && retour.current) return;
     const cible = document.querySelector<HTMLElement>(
       phase === "encours" ? "[data-exam-exo] h2" : "[data-exam-corrige]"
     );
@@ -626,6 +654,26 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
         : "Le corrigé est affiché — note chaque question au barème."
     );
   }, [phase, reveleSujet, reveleCorrige]);
+  useEffect(() => {
+    if (!retour.current || phase !== "correction" || reveleSujet < nbUnites || reveleCorrige < nbUnites) return;
+    const { ancre } = retour.current;
+    retour.current = null;
+    setAnnonce("Ta correction est affichée, là où tu l’avais laissée.");
+    const cible = ancre ? document.getElementById(ancre) : null;
+    if (!cible) return;
+    cible.tabIndex = -1;
+    cible.focus({ preventScroll: true });
+    cible.scrollIntoView({ block: "start" });
+  }, [phase, reveleSujet, reveleCorrige, nbUnites]);
+  // L'élève fait défiler pendant que la page se remplit : on ne le déplace plus.
+  useEffect(() => {
+    const oublier = () => {
+      if (retour.current) retour.current.ancre = null;
+    };
+    const gestes = ["wheel", "touchmove", "keydown"] as const;
+    gestes.forEach((g) => window.addEventListener(g, oublier, { passive: true }));
+    return () => gestes.forEach((g) => window.removeEventListener(g, oublier));
+  }, []);
   const statut = (
     <p role="status" className="sr-only">
       {annonce}
@@ -680,6 +728,15 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
     setPhase(reprise?.phase ?? "encours");
     window.scrollTo({ top: 0 });
   }, [Md]);
+
+  // Revenu d'une leçon ouverte depuis la correction : elle se rouvre d'elle-même.
+  useEffect(() => {
+    if (gardee?.phase !== "correction" || phase !== "seuil") return;
+    const r = prendreRetour(epreuve.id);
+    if (!r) return;
+    retour.current = r;
+    void ouvrir(gardee);
+  }, [gardee, phase, epreuve.id, ouvrir]);
 
   const terminer = useCallback(() => {
     chronoFinal.current = secondes;
@@ -902,6 +959,10 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
     <div
       data-sujet-complet={sujetComplet ? "" : undefined}
       data-corrige-complet={corrigeComplet ? "" : undefined}
+      onClickCapture={(e) => {
+        const lien = enCorrection && e.target instanceof Element ? e.target.closest('a[href^="/"]') : null;
+        if (lien) retenirRetour(epreuve.id, lien);
+      }}
     >
       {statut}
       {/* Barre d’épreuve — sticky, sobre. Le chrono est un FAIT, pas une
@@ -1142,8 +1203,8 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
               className="border-t border-subtle bp-large:col-span-8 bp-large:col-start-5"
               data-bilan-a-reprendre
             >
-              {aReprendre.map((c) => (
-                <li key={cleChapitre(c)} className="border-b border-subtle py-4">
+              {aReprendre.map((c, k) => (
+                <li key={cleChapitre(c)} id={`a-reprendre-${k + 1}`} className="scroll-mt-40 border-b border-subtle py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <h3 className="min-w-0 break-words text-body-lg font-semibold text-primary">{c.notionTitle}</h3>
                     <p className="text-body-sm text-secondary tnum">
