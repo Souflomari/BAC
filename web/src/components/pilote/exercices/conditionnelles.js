@@ -226,7 +226,7 @@ export const EXERCICES = [
         [NI]: [NI, cas === "oui" ? "Compare encore : le produit et l’intersection sont égaux." : "Regarde $p(A\\cap B)$ : peuvent-ils arriver ensemble ?", cas === "oui" ? E.arrondi : E.incomp],
       };
       return {
-        enonce: `<p>Pour deux événements $A$ et $B$ d’une même expérience, on donne :</p><p>$p(A)=${fr(pA)}$, $p(B)=${fr(pB)}$ et $p(A\\cap B)=${tI}$.</p>`,
+        enonce: `<p>Pour deux événements $A$ et $B$ d’une même expérience, on donne :</p><p>\${p(A)}=${fr(pA)}$, \${p(B)}=${fr(pB)}$ et \${p(A\\cap B)}=${tI}$.</p>`,
         questions: [
           proba("Que vaut $p(A)\\times p(B)$ ?", Pr, [[plus(pA, pB), "Tu as ajouté. On demande un produit.", E.chemin], [pI, "C’est $p(A\\cap B)$. Calcule le produit sans le supposer égal.", E.produit]], "Multiplie les deux hauts, puis les deux bas."),
           qcm(h, "Que dis-tu de $A$ et $B$ ?", bonne, [OUI, INC, NI].filter((x) => x !== bonne).map((x) => F[x]), "Deux questions : l’intersection est-elle nulle ? Est-elle égale au produit ?"),
