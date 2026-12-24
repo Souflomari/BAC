@@ -45,6 +45,7 @@ export const TITRES_LECONS: Record<string, string> = {
   cycles: "Cycles de développement et cycles chromosomiques",
   "mouvement-plan": "Mouvement plan : le projectile",
   "particule-chargee": "La particule chargée dans un champ uniforme",
+  dechets: "Les ordures ménagères",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
