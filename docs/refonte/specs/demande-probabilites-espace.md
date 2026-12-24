@@ -17,7 +17,7 @@
 | | SExp (PC, SVT) | SM |
 |---|---|---|
 | Géométrie dans l'espace | un exercice de 3 points dans **16 sessions sur 16** | hors du cadre (relève de la 1ère Bac, `maths-sm.yaml` l. 144) |
-| Probabilités | un exercice de 2 à 3 points dans **16 sessions sur 16** | **0 session normale** ; 7 rattrapages sur les 15 de 2010 à 2025 ouverts ou recensés |
+| Probabilités | un exercice de 2 à 3 points dans **16 sessions sur 16** | **0 session normale** ; 7 rattrapages sur les 15 de 2010 à 2025 ouverts ou recensés (2014 R ne l'est pas) |
 | Poids au cadre | géométrie 15 % ; complexes et probabilités ensemble 30 % | arithmétique et probabilités ensemble 15 % |
 | Calculatrice | non programmable autorisée | interdite (« L'usage de la calculatrice n'est pas autorisé », page 1 depuis 2015 R) |
 
@@ -106,7 +106,7 @@ position du plan et de la sphère · **CE** le point H (centre du cercle, point 
 
 Ce que les tableaux disent :
 - **Une seule histoire** : un plan, une sphère, la distance du centre au plan, puis le point H. Elle fait plus de la moitié des points.
-- **Le produit vectoriel ouvre 10 exercices sur 16**, avec un résultat donné. Il sert à trouver un vecteur normal. L'aire tombe deux fois (2017 N, 2023 N), la distance d'un point à une droite cinq fois (2017 N, 2017 R, 2022 N, 2023 N, 2025 N).
+- **Le produit vectoriel ouvre 10 exercices sur 16**, avec un résultat donné. Il sert à trouver un vecteur normal. L'aire tombe deux fois (2017 N, 2023 N), la distance d'un point à une droite quatre fois (2017 R, 2022 N, 2023 N, 2025 N).
 - **Rien n'est demandé** sur le produit mixte, le volume d'un tétraèdre ou la droite donnée par deux équations de plans. L'ancienne leçon y consacre une partie entière (R4) : ce n'est ni dans le cadre ni dans les sujets.
 
 ## 4. Les probabilités en SM : 7 rattrapages
@@ -140,10 +140,10 @@ Le reste, soit cinq capacités sur sept, est le même texte à quelques mots pr�
 | 3 | La variable aléatoire et la loi binomiale (`variable-aleatoire`) | toutes | sexp 2.5.5, 2.5.6 ; sm 2.3.5, 2.3.7 | 32 %, 9 sessions | 34 |
 | 4 | Probabilités : compléments pour les SM (`probabilites-sm`) | SM-A, SM-B | sm 2.3.6, et 2.3.1, 2.3.5 avec un paramètre | 0 | 20 |
 | 5 | Plans et sphères (`plans-spheres`) | PC, SVT | sexp 2.1, 2.2 | les 4 tâches du haut du tableau, 16 sessions | 38 |
-| 6 | Le produit vectoriel (`produit-vectoriel`) | PC, SVT | sexp 2.3, 2.2.6 côté droite | 24 % avec la droite et la sphère, 12 sessions | 30 |
+| 6 | Le produit vectoriel (`produit-vectoriel`) | PC, SVT | sexp 2.3, 2.2.6 côté droite | 23 % avec la droite et la sphère, 13 sessions | 30 |
 
 **Pourquoi trois leçons de probabilités pour tous, et pas une ou deux.** Une seule ferait près de cent étapes. Les tâches du bac se rangent en trois gestes qui s'enchaînent :
-compter les cas ; changer d'univers quand on apprend quelque chose ; ranger les résultats par valeur. Chaque session SExp demande le premier ; aucune n'a demandé les trois.
+compter les cas ; changer d'univers quand on apprend quelque chose ; ranger les résultats par valeur. Chaque session SExp demande le premier ; trois seulement demandent les trois (2022 R, 2023 N, 2025 N).
 La leçon 2 est la moins payée en SExp. Elle reste à part parce que « sachant que » est l'idée la plus mal comprise du chapitre (bible, B3), et qu'elle porte 4 points sur 19 en SM.
 
 **Pourquoi une leçon SM à part.** Même modèle que `complexes-4` (ADR 0052) : ce qui n'est qu'au cadre SM n'est jamais montré à un élève de PC ou de SVT. La fonction de répartition, le tirage à n boules et le rang d'arrivée
