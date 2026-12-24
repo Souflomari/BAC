@@ -61,7 +61,7 @@ function figCourbe({ fn, dt, nt, dv, nv, nomV, alt, crete }) {
   let d = ""; const n = 300, tm = nt * dt;
   for (let i = 0; i <= n; i++) { const t = (tm * i) / n; d += `${i ? "L" : "M"}${X(t).toFixed(1)} ${Y(fn(t)).toFixed(1)}`; }
   g += `<path d="${d}" fill="none" stroke="${ENC}" stroke-width="3" stroke-linejoin="round"/>`;
-  if (crete) g += `<circle cx="${X(crete[0]).toFixed(1)}" cy="${Y(crete[1]).toFixed(1)}" r="6" fill="${ACC}"/>${txt(X(crete[0]), Y(crete[1]) + (crete[1] > 0 ? -11 : 26), "M", "middle", ACC, 20)}`;
+  if (crete) g += `<circle cx="${X(crete[0]).toFixed(1)}" cy="${Y(crete[1]).toFixed(1)}" r="6" fill="${ACC}"/>${txt(X(crete[0]), Y(crete[1]) + (crete[1] > 0 ? -11 : 21), "M", "middle", ACC, 20)}`;
   return svg(W, Math.round(H), alt, g);
 }
 /** le montage : mur, ressort, solide écarté ; s = 1 : l'axe va vers la droite */
@@ -349,7 +349,7 @@ const GABARITS = [
       return {
         enonce: `<p>On accroche des solides de masses différentes au même ressort horizontal. À chaque fois, on chronomètre 10 oscillations. ${PROPRE}</p>${tableau([["$m$ (g)", ...t.ms.map(String)], ["durée de 10 oscillations (s)", ...t.d.map((x) => x.toFixed(1).replace(".", ","))]])}`,
         questions: [
-          nombre(`Donner la période propre pour $m=${t.ms[t.i]}${u("g")}$.`, t.T, TOL, "s", "Combien d’oscillations a-t-on chronométrées ?", [[t.d[t.i], "C’est la durée de 10 oscillations.", "durée totale prise pour T₀"]], "T₀ à partir de 10 oscillations"),
+          nombre(`Donner la période propre pour ${"${m=" + t.ms[t.i] + u("g") + "}$"}.`, t.T, TOL, "s", "Combien d’oscillations a-t-on chronométrées ?", [[t.d[t.i], "C’est la durée de 10 oscillations.", "durée totale prise pour T₀"]], "T₀ à partir de 10 oscillations"),
           nombre("Avec cette mesure, calculer la raideur $K$ du ressort.", K, { rel: 0.04 }, "N·m⁻¹", "Élève $T_0=2\\pi\\sqrt{\\dfrac{m}{K}}$ au carré, et mets $m$ en kilogrammes.", [
             [(2 * PI * m) / t.T, "Tu as oublié les carrés.", "carrés oubliés"],
             [1000 * K, "Tu as laissé la masse en grammes.", "grammes non convertis"],
