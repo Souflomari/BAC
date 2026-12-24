@@ -76,7 +76,7 @@ const CHAINES = {
   sahla: { M: ["les huileries rejettent des margines (périodes 1 et 3)", "les margines enrichissent l’eau en matière organique, azote et phosphates", "les algues et les bactéries se multiplient (périodes 2 et 4)", "le degré d’eutrophisation monte vers 5 UA"], X: [["les algues se multiplient (périodes 1 et 3)", "Lis la courbe : pendant ces périodes, elle reste près de 0,5."]], ordre: [4, 3, 1, 0, 2],
     I: ["Pars de ce que font les huileries.", "Que reçoit l’eau du barrage ?", "Qui se nourrit de tout cela ?", "Finis par ce que la courbe mesure."],
     suite: `Le corrigé (3 × 0,25 pt) :${cite("« Rejets des margines riches en matières organiques et en composés azotés et phosphatés par les huileries en amont du barrage Sahla durant les périodes 1 et 3 → Multiplication importante des algues et des bactéries dans les eaux du barrage durant les périodes 2 et 4 → augmentation du degré d’eutrophisation des eaux du barrage Sahla »")}<p>Le sujet ne parle pas de la chaleur de l’été : ne l’écris pas comme une donnée.</p>` },
-  maladie: { M: ["des engrais azotés sont utilisés en grande quantité", "les nitrates dépassent 50 mg/L dans l’eau des puits", "des habitants boivent l’eau des puits", "la méthémoglobinémie devient possible"], X: [["les nitrates font pousser des algues dans les puits", "C’était le lac. Un puits est à l’ombre, et on parle ici de santé."]], ordre: [1, 3, 4, 0, 2],
+  maladie: { M: ["des engrais azotés sont utilisés en grande quantité", "les nitrates dépassent 50 mg/L dans l’eau des puits", "des habitants boivent l’eau des puits", "la méthémoglobinémie devient possible"], X: [["les nitrates font pousser des algues dans les puits", "Ça, c’était le lac. Dans un puits, il n’y a pas de lumière pour les algues."]], ordre: [1, 3, 4, 0, 2],
     I: ["Pars du champ.", "Que montre le document 1 ?", "Comment ces nitrates entrent-ils dans le corps ?", "Finis par la santé."],
     suite: `Le corrigé, la mise en relation (0,75 pt) :${cite("« L’utilisation massive des engrais azotés dans l’agriculture → augmentation de la concentration des nitrates dans les eaux des puits (> 50mg/L) → consommation des eaux contaminées et atteinte possible par la Méthémoglobinémie. »")}Et sa ligne sur le document 2 (0,25 pt) :${cite("« La consommation des eaux de puits contenant les nitrates a causé la Méthémoglobinémie (97,3%) et a entrainé la mort de 8.6% des personnes atteintes »")}` },
   "bac-comparer": { phrase: 1, M: ["La DBO₅ baisse", "de 455 mg/L à l’entrée", "à 73 mg/L à la sortie,", "donc le traitement réduit la matière organique."], X: [["à 100 mg/L à la sortie,", "100, c’est la DCO. Garde la même ligne du tableau."], ["donc le traitement rend l’eau propre.", "Baisser n’est pas passer sous une norme. Dis seulement ce que la station fait."]], ordre: [4, 1, 5, 0, 3, 2],
@@ -137,7 +137,7 @@ const STEPS = [
     ["Le dioxygène, que l’eau avait dissous", false, "L’ébullition le chasse, mais on a aéré l’eau ensuite. Il est revenu.", "Que fait-on après avoir refroidi l’eau ?"]]) } },
 { cle: "dbo5", beat: 1, scene: "flacons", set: { jeu: "dbo", v: 0, ti: "Le même flacon, à cinq jours d’écart", su: "fermé, dans le noir" }, sujet: "calculer une DBO₅",
   text: ["Au début, le flacon contient 9 mg/L de dioxygène.", "Après cinq jours à l’obscurité, il en reste 3.", "La [[dbo5|DBO₅]] est la demande des microbes pendant ces cinq jours.", { t: "Combien vaut-elle ici ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { v: 1 }, d: 700 }], apres: { html: "Eau peu chargée : DBO₅ petite. Eau très chargée : DBO₅ grande. Elle peut dépasser 300 : une telle eau viderait le flacon, alors on la dilue d’abord, puis on multiplie." }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { v: 1 }, d: 700 }], apres: { html: "Eau peu chargée : DBO₅ petite. Eau très chargée : DBO₅ grande. Elle peut dépasser 300 : une telle eau viderait le flacon. On la dilue donc, et on en tient compte dans le calcul." }, ...VF([
     ["6 mg/L", true, "Oui : la DBO₅ est ce qui a été consommé, 9 moins 3."],
     ["3 mg/L", false, "C’est ce qui reste. La DBO₅ compte ce que les microbes ont pris.", "Que veut dire le D de DBO₅ ?"],
     ["12 mg/L", false, "Tu as ajouté. Une consommation est une différence : ce qu’il y avait, moins ce qui reste.", "Combien de dioxygène a disparu ?"]]) } },
@@ -177,19 +177,19 @@ const STEPS = [
   text: ["La question 1 en entier, comme on l’écrit sur une copie.", { t: "Avant chaque ligne, devine : va-t-elle <i>décrire</i>, <i>déduire</i> ou <i>expliquer</i> ?", fort: true }],
   deriv: [
     { tex: "", alt: "Trois verbes dans la question, donc trois sortes de lignes.", h: "Trois verbes dans la question, donc trois sortes de lignes.", r: "Souligne-les avant d’écrire." },
-    { tex: "", alt: "description", h: "« Lorsqu’on passe de la station S1 à la station S2, on note une augmentation importante de la DBO5, (de 8 mg/L à 300 mg/L), de la DCO (de 30mg/L à 900 mg/L) et une diminution de la quantité d’O₂ dissout, (de 4,5mg/L à 0,5 mg/L) »", r: "Décrire : chaque mesure, avec son départ et son arrivée. 0,5 pt.", p: { n: 1 } },
+    { tex: "", alt: "description", h: "« Lorsqu’on passe de la station S1 à la station S2, on note une augmentation importante de la DBO5, (de 8 mg/L à 300 mg/L), de la DCO (de 30mg/L à 900 mg/L) et une diminution de la quantité d’O₂ dissout, (de 4,5mg/L à 0,5 mg/L) »", r: "Décrire : chaque mesure, du départ à l’arrivée. 0,5 pt.", p: { n: 1 } },
     { tex: "", alt: "qualité de S1", h: "« Pour la station S1 : Les teneurs analysées des paramètres (DBO5, DCO, dioxygène dissout) montrent que la qualité des eaux est moyenne »", r: "Déduire : le verdict de la grille. 0,5 pt.", p: { n: 2 } },
     { tex: "", alt: "qualité de S2", h: "« Pour la station S2 […] montrent que la qualité des eaux est très mauvaise »", r: "Déduire, pour l’autre station. 0,5 pt.", p: { n: 3 } },
     { tex: "", alt: "la chaîne", h: "« La station S2 est située en aval d’une décharge publique → les conditions sont favorables à une importante multiplication bactérienne → Augmentation de la consommation de dioxygène → diminution de sa concentration par rapport à la station S1. »", r: "Expliquer : la chaîne, de la cause à la mesure. 1 pt.", p: { n: 4 } },
   ] },
 { cle: "claire", beat: 2, scene: "carte", set: { lieu: "verre", r: 0, ti: "L’eau d’un puits", su: "" }, sujet: "la potabilité",
-  text: ["L’eau d’un puits est limpide et sans odeur.", "Personne ne l’a encore analysée.", { t: "Que peux-tu dire de cette eau ?", fort: true }],
+  text: ["L’eau d’un puits est limpide et sans odeur.", { t: "Que peux-tu dire de cette eau ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 1400 }], apres: { html: "L’analyse : 20 [[coliformes|bactéries fécales]] dans 100 mL. La norme du sujet 2025 en demande zéro : cette eau n’est pas potable. <i>Très peu</i> ne suffit pas." }, ...BET([
     ["On peut la boire : une pollution se verrait, ou elle sentirait", "Une bactérie ne se voit pas dans un verre. Regarde l’analyse."],
     ["On ne sait pas encore si on peut la boire : il faut une analyse", "Oui : on juge une eau par une mesure et une norme.", 1],
     ["On ne peut pas la boire : l’eau d’un puits est toujours polluée", "Certains puits sont bons. Tu en verras deux au bac 2025."]]) } },
 { cle: "habitants", beat: 2, scene: "carte", set: { lieu: "vase", r: 0, ti: "Une rivière, lundi", su: "" }, sujet: "l’indice biotique",
-  text: ["Lundi, l’eau d’une rivière est bien oxygénée.", "Dans la vase, les animaux qui ont besoin de beaucoup de dioxygène ont disparu.", { t: "Que conclus-tu ?", fort: true }],
+  text: ["Lundi, l’eau d’une rivière est bien oxygénée.", "Au fond, les animaux qui ont besoin de beaucoup de dioxygène ont disparu.", { t: "Que conclus-tu ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 700 }], apres: { html: "Pour l’eau, on compte les animaux de la vase : IB. Pour un sol, on fait pareil : [[ibqs|IBQS]]. L’IBQS est tombé en 2025, au rattrapage." }, ...VF([
     ["L’eau a manqué de dioxygène avant lundi", true, "Oui : les animaux gardent la trace du passé. C’est l’idée de l’[[ib|indice biotique]]."],
     ["L’eau est bonne, et la mesure de lundi le prouve", false, "Elle le prouve pour lundi. Avant, la vase a vécu autre chose.", "Pourquoi ces animaux seraient-ils partis ?"],
@@ -202,7 +202,7 @@ const STEPS = [
     ["Il augmente, grâce aux algues", "Le jour et en surface, oui. Mais ces algues meurent, tombent au fond, et des microbes les décomposent."],
     ["Il diminue, malgré les algues", "Oui : mortes, elles deviennent de la matière organique. Au fond, des microbes la décomposent en respirant.", 1],
     ["Il ne change pas : le fond est trop loin", "Les algues mortes tombent. Le fond reçoit tout ce que la surface a produit."]]) } },
-{ cle: "ordre", beat: 3, scene: "carte", tag: "Sciences Physiques, 2025 rattrapage", set: { ...LAC0, ti: "Le même lac, avant", su: "" }, ctl: "chaine", need: chaineFaite("ordre"), needLabel: "Range les évènements", sujet: "l’eutrophisation dans l’ordre",
+{ cle: "ordre", beat: 3, scene: "carte", tag: "Sciences Physiques, 2025 rattrapage", set: { ...LAC0, ti: "Le même lac, depuis le début", su: "" }, d: 1, ctl: "chaine", need: chaineFaite("ordre"), needLabel: "Range les évènements", sujet: "l’eutrophisation dans l’ordre",
   text: ["Le bac te donne cinq évènements, mêlés et numérotés.", { t: "Range-les, de la cause à la conséquence.", fort: true }] },
 { cle: "rappel", beat: 3, scene: "carte", set: { ...LAC0, lieu: "laiterie", ti: "Une petite rivière", su: "" }, sujet: "une eau trop chargée",
   text: ["Pause. Sans regarder en arrière.", "Une laiterie verse du lait dans une petite rivière.", { t: "Que mesures-tu quelques kilomètres plus bas ?", fort: true }],
@@ -250,9 +250,9 @@ const STEPS = [
 { cle: "moule", beat: 4, scene: "table", tag: "Sciences Physiques, 2019 normale", set: { T: "anza", hr: [], hl: 0 }, sujet: "l’eau et le mollusque",
   text: ["Plage d’Anza, automne 2010. Dans l’eau : 0,32 ng/L de pesticide. Dans un mollusque : 985 ng/kg, environ 3 000 fois plus.", "Il se nourrit en filtrant l’eau de mer.", { t: "Pourquoi cet écart ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `<p>La question demande les deux saisons : l’été aussi, 0,80 et 1920. L’explication du corrigé (0,5 pt) :</p>${cite("« Le mollusque bivalve se nourrit par filtration des eaux de mer ce qui entraine l’accumulation des pesticides dans ses tissus (bioaccumulation). »")}<p>Et 985 divisé par 0,32 : ce rapport porte un nom. Tu le retrouveras.</p>` }, ...VF([
-    ["Le pesticide de l’eau filtrée reste dans son corps", true, "Oui : litre après litre, il le garde dans ses tissus."],
+    ["Litre après litre, le pesticide reste dans son corps", true, "Oui : l’eau filtrée ressort, et le pesticide s’accumule dans ses tissus."],
     ["Il vit là où l’eau de mer est la plus polluée", false, "L’eau et l’animal viennent de la même plage. L’écart est entre les deux.", "Où a-t-on prélevé l’eau ?"],
-    ["Il est en bout de chaîne et mange des poissons", false, "Il filtre l’eau : il est au début de la chaîne.", "Relis comment il se nourrit."]]) } },
+    ["L’écart vient des unités : l’une par litre, l’autre par kg", false, "Un litre d’eau de mer pèse environ un kilogramme. L’écart est bien réel.", "Combien pèse un litre d’eau ?"]]) } },
 { cle: "hypothese", beat: 4, scene: "table", tag: "Sciences Physiques, 2016 normale", set: { T: "anguille", hr: [0, 1, 2], hl: 0 }, sujet: "vérifier une hypothèse",
   text: ["Dans le Sebou, l’anguille se fait rare. Hypothèse 1 : les barrages. Hypothèse 2 : la pollution par les usines.", "Le sujet donne trois [[metaux-lourds|métaux]] mesurés dans l’anguille. Il dit qu’ils viennent tous des usines.", { t: "Quelle hypothèse est vérifiée ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hl: 1 }, d: 700 }], apres: { html: `<p>Le corrigé : « L’hypothèse vérifiée est la deuxième hypothèse » (0,25 pt), avec sa raison (0,75 pt).</p><p>Ces données soutiennent l’hypothèse 2. Elles ne prouvent pas que les barrages n’ont aucun effet.</p>` }, ...VF([
@@ -264,7 +264,7 @@ const STEPS = [
   pari: { label: "Réponds", apres: { html: `<p>Avec le prédateur, la [[lutte-biologique|lutte biologique]], elles restent rares. Question 4 : « déduisez la méthode adéquate au traitement des orangers et à la préservation des écosystèmes de la baie d’Agadir. » Le corrigé (1 pt) :</p>${cite("« la lutte biologique qui permet la continuité de l’élimination des cochenilles sans polluer l’environnement. »")}<p>Une [[alternative|alternative]] se défend avec deux raisons : elle marche, et elle ne pollue pas.</p>` }, ...VF([
     ["Les cochenilles résistantes survivent et se multiplient", true, "Oui : le corrigé attend le mot <i>résistance</i> (0,5 pt)."],
     ["Les cochenilles se sont habituées, une par une, au DDT", false, "Aucune n’apprend à résister. Quelques-unes résistaient déjà, et elles seules ont eu des petits.", "Qui survit au traitement ?"],
-    ["Les cochenilles reviennent, car le DDT a été arrêté", false, "Le traitement continue pendant toute la période 2.", "Qu’est-ce qui a changé : le produit, ou l’insecte ?"]]) } },
+    ["Le DDT perd sa force, et n’agit plus sur les insectes", false, "Le produit est le même. Ce sont les cochenilles qui ont changé.", "Qu’est-ce qui a changé : le produit, ou l’insecte ?"]]) } },
 
 /* ===== 5. au bac ===== */
 { cle: "bac-puits", beat: 5, scene: "table", tag: "Sciences Physiques, 2025 normale", set: { T: "bact", hr: [1, 2, 3, 4], hl: 0 }, sujet: "montrer un impact", html: () => enonce("n25b"),
@@ -290,11 +290,11 @@ const STEPS = [
 { cle: "seul-fbc", beat: 5, scene: "table", tag: "Sciences Physiques, 2026 rattrapage", set: { T: "fbc", hr: [], hl: 0 }, ctl: "nombre", need: () => S.eaNb.fini, needLabel: "Calcule d’abord", sujet: "le facteur de bioconcentration", html: () => enonce("r26b"),
   text: ["Le [[fbc|FBC]] : la concentration dans les moules, divisée par la concentration dans l’eau.", { t: "Calcule le FBC du cadmium.", fort: true }] },
 { cle: "seul-decision", beat: 5, scene: "table", tag: "Sciences Physiques, 2026 rattrapage", set: { T: "jorf", hr: [1], hl: 0 }, sujet: "justifier par une norme", html: () => enonce("r26d"),
-  text: ["S₂ est au droit d’un complexe industriel. D’après le sujet, la récolte est interdite à partir de 2 mg/kg.", "Pourquoi cette décision est-elle importante, et pourquoi ne pas manger les moules de S₂ ? Écris ta réponse sur une feuille.", { t: "Laquelle est complète ?", fort: true }],
+  text: ["S₂ est juste en face d’un complexe industriel. D’après le sujet, la récolte est interdite à partir de 2 mg/kg.", "Pourquoi cette décision est-elle importante, et pourquoi ne pas manger les moules de S₂ ? Écris ta réponse sur une feuille.", { t: "Laquelle est complète ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hl: 1 }, d: 700 }], apres: { html: "Corrigé officiel introuvable : c’est la réponse de la leçon, à titre indicatif." }, ...VF([
     ["S₂ dépasse 2 toute l’année, et le cadmium nuit à la santé", true, "Oui : la mesure, la norme, et la raison de la norme. Le document 4 porte sur des souris : dis-le."],
-    ["S₂ dépasse la limite de 2 mg/kg pendant toute l’année", false, "C’est juste, et c’est la moitié. Il manque pourquoi on interdit : l’effet sur la santé.", "La question a deux parties. À laquelle réponds-tu ?"],
-    ["S₂ est près d’une usine, donc ses moules sont dangereuses", false, "L’usine est une cause possible. Ce qui interdit, c’est la mesure face à la limite.", "Quelle valeur compares-tu à 2 ?"]]) } },
+    ["S₂ dépasse 2 toute l’année, et la récolte y est interdite", false, "C’est juste, et c’est la moitié. Il manque pourquoi on interdit : l’effet sur la santé.", "La question a deux parties. À laquelle réponds-tu ?"],
+    ["S₂ est près d’une usine, et une usine pollue les moules", false, "L’usine est une cause possible. Ce qui interdit, c’est la mesure face à la limite.", "Quelle valeur compares-tu à 2 ?"]]) } },
 { cle: "definir", beat: 5, scene: "bac", tag: "Sciences Physiques, 2021 rattrapage", set: { jeu: "mot", n: 0, ti: "Première partie", su: "0,5 point" }, sujet: "définir l’eutrophisation",
   text: ["En première partie, on te demande de définir. Ici : <i>eutrophisation</i>.", "Écris ta définition sur une feuille.", { t: "Laquelle a tout ce qu’il faut ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé (0,5 pt) :${cite("« phénomène lié à la prolifération excessive des algues à la surface des eaux suite à leur enrichissement en substances minérales et organiques. »")}` }, ...VF([
@@ -374,21 +374,24 @@ const CTL = {
           if (p) { garder(st, p); ctx.stop(); ctx.tween(sc, p, 900); }
           sync(fini ? (C.phrase ? "<b>Ta phrase est complète.</b>" : "<b>Ta chaîne est complète.</b>") : "Oui. Et ensuite ?"); ctx.majNav();
         } else { Z.ko.add(i); const x = i >= C.M.length ? C.X[i - C.M.length][1] : `Pas maintenant. ${C.I[Z.pose.length]}`; sync(x); }
+        ctx.voir($("#eadit"));
         if (Z.pose.length >= C.M.length) { const n = $("#next"); if (n) n.focus({ preventScroll: true }); } else suivantLibre("[data-m]");
       };
       sync(Z.pose.length && Z.pose.length < C.M.length ? "Et ensuite ?" : "");
     } },
   // le tuyau à régler : le plus gros rejet qui garde le dioxygène à la limite ou au-dessus
-  regler: { html: () => ty(`<p class="ctl-note" id="eadit" aria-live="polite"></p><div class="ctl ea-regle"><button type="button" class="ctl-btn alt" id="eamontre" hidden disabled>Montre-moi</button><button type="button" class="ea-pas" id="eamoins" aria-label="Moins de rejet">−</button><label class="ea-cur"><span>Rejet : <b id="eaval"></b></span><input type="range" id="earj" min="0" max="30" step="1" value="4"></label><button type="button" class="ea-pas" id="eaplus" aria-label="Plus de rejet">+</button><button type="button" class="ctl-btn" id="eavalid">Valider</button></div>`),
+  regler: { html: () => ty(`<div id="eazone"><p class="ctl-note" id="eadit" aria-live="polite"></p><div class="ctl ea-regle"><button type="button" class="ctl-btn alt" id="eamontre" hidden disabled>Montre-moi</button><button type="button" class="ea-pas" id="eamoins" aria-label="Moins de rejet">−</button><label class="ea-cur"><span>Rejet : <b id="eaval"></b></span><input type="range" id="earj" min="0" max="30" step="1" value="4"></label><button type="button" class="ea-pas" id="eaplus" aria-label="Plus de rejet">+</button><button type="button" class="ctl-btn" id="eavalid">Valider</button></div></div>`),
     init(st) {
       const sc = scenes.riviere, r = $("#earj"), G = S.eaRg, MAX = rejetMax();
       const dire = (L) => { $("#eaval").textContent = `${L}\u00a0mg/L`; r.setAttribute("aria-valuetext", `rejet ${L} milligrammes par litre, dioxygène au plus bas ${fr1(creux(L).o2)}`); };
-      const poser = (v) => { const L = clamp(Math.round(v), 0, 30); ctx.stop(); garder(st, { rejet: L }); Object.assign(sc.p, st.base); sc.render(); r.value = String(L); dire(L); };
-      const voir = () => { const b = $("#eamontre"), on = !G.fini && G.err >= 2; b.hidden = !on; b.disabled = !on; $("#eavalid").disabled = G.fini; $("#eadit").innerHTML = ty(G.dit); };
+      // le conseil vaut pour le rejet validé : il s’efface dès que le rejet bouge, sans déplacer le curseur sous le doigt
+      const poser = (v) => { if (!G.fini && G.dit) { G.dit = ""; $("#eadit").style.visibility = "hidden"; }
+        const L = clamp(Math.round(v), 0, 30); ctx.stop(); garder(st, { rejet: L }); Object.assign(sc.p, st.base); sc.render(); r.value = String(L); dire(L); };
+      const voir = () => { const b = $("#eamontre"), on = !G.fini && G.err >= 2; b.hidden = !on; b.disabled = !on; $("#eavalid").disabled = G.fini; $("#eadit").style.visibility = ""; $("#eadit").innerHTML = ty(G.dit); };
       const reussi = (aide) => { G.fini = true; G.dit = `${aide ? "" : "Oui. "}Avec ${MAX} mg/L, le dioxygène descend à ${fr1(creux(MAX).o2)}, juste à la limite. Pour le dioxygène, c’est la limite de l’eau <i>bonne</i> dans la grille du bac 2022.<br>As-tu remarqué ? Le creux descend, mais il reste au même endroit.`; voir(); ctx.majNav(); };
       r.addEventListener("input", () => poser(+r.value));
       $("#eamoins").addEventListener("click", () => poser(+r.value - 1)); $("#eaplus").addEventListener("click", () => poser(+r.value + 1));
-      $("#eavalid").addEventListener("click", () => { if (G.fini) return; const L = +r.value; if (L === MAX) return reussi(false); G.err++; G.dit = L > MAX ? "Regarde le creux : il passe sous 5. Baisse le rejet." : L >= MAX - 2 ? "Presque : il reste un peu de place au-dessus de 5. Monte encore." : "Elle supporte plus. Monte encore."; voir(); });
+      $("#eavalid").addEventListener("click", () => { if (G.fini) return; const L = +r.value; if (L === MAX) return reussi(false); G.err++; G.dit = L > MAX ? "Regarde le creux : il passe sous 5. Baisse le rejet." : L >= MAX - 2 ? "Presque : il reste un peu de place au-dessus de 5. Monte encore." : "Elle supporte plus. Monte encore."; voir(); ctx.voir($("#eazone")); });
       $("#eamontre").addEventListener("click", () => { if (G.fini) return; ctx.stop(); garder(st, { rejet: MAX }); r.value = String(MAX); dire(MAX); ctx.tween(sc, { rejet: MAX }, 900); reussi(true); });
       const L0 = Math.round(st.base.rejet); r.value = String(L0); dire(L0); voir();
     } },
@@ -405,6 +408,7 @@ const CTL = {
           const i = +b.dataset.r;
           if (i === Z.n) { Z.n++; Z.ko = new Set(); garder(st, { n: Z.n }); ctx.stop(); ctx.tween(sc, { n: Z.n }, 600); sync(Z.n >= N ? "<b>Chaque mesure répond à sa cause.</b>" : "Oui."); ctx.majNav(); }
           else { Z.ko.add(i); sync("Cette mesure est utile, mais elle n’agit pas sur cette cause."); }
+          ctx.voir($("#eadit"));
           if (Z.n < N) suivantLibre("[data-r]"); else { const n = $("#next"); if (n) n.focus({ preventScroll: true }); }
         }));
       };
@@ -418,7 +422,7 @@ const CTL = {
       $("#eaecrit button").addEventListener("click", () => { S.eaF[st.cle] = true; montrer(); ctx.majNav(); const n = $("#next"); if (n) n.focus({ preventScroll: true }); });
     } },
   // un calcul à écrire : les erreurs reconnues reçoivent leur retour
-  nombre: { html: () => ty(`<p class="ctl-note" id="eadit" aria-live="polite"></p><form class="ctl ea-form" id="eaform" novalidate><button type="button" class="ctl-btn alt" id="eamontre" hidden disabled>Montre-moi</button><label for="eanb">FBC =</label><input type="text" inputmode="text" autocomplete="off" id="eanb" class="ea-nb"><button type="submit" class="ctl-btn">Vérifier</button></form><div class="ea-suite" id="eafin"></div>`),
+  nombre: { html: () => ty(`<div id="eazone"><p class="ctl-note" id="eadit" aria-live="polite"></p><form class="ctl ea-form" id="eaform" novalidate><button type="button" class="ctl-btn alt" id="eamontre" hidden disabled>Montre-moi</button><label for="eanb">FBC =</label><input type="text" inputmode="text" autocomplete="off" id="eanb" class="ea-nb"><button type="submit" class="ctl-btn">Vérifier</button></form></div><div class="ea-suite" id="eafin"></div>`),
     init() {
       const G = S.eaNb, V = Math.round(fbc(OUALIDIA.moule, OUALIDIA.eau)), pres = (x, y, tol = 0.02) => Math.abs(x - y) <= tol * y;
       const lire = (s) => { const t = String(s).replace(/[\s\u00a0\u202f]/g, "").replace(",", "."); return /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; };
@@ -428,7 +432,7 @@ const CTL = {
       $("#eaform").addEventListener("submit", (e) => { e.preventDefault(); if (G.fini) return; const x = lire($("#eanb").value);
         if (Number.isFinite(x) && pres(x, V)) return fini(false);
         G.err++;
-        G.dit = !Number.isFinite(x) ? "Écris un nombre, par exemple 120 ou 0,5." : pres(x, 1 / V, 0.05) ? "Tu as divisé l’eau par la moule. Le facteur dit combien de fois <i>plus</i> dans la moule." : [10, 100, 1000, 0.1, 0.01, 0.001].some((k) => pres(x, V * k)) ? "Compte les zéros : 0,0006, c’est 6 dix-millièmes." : "Reprends la division : la moule en haut, l’eau en bas."; voir(); });
+        G.dit = !Number.isFinite(x) ? "Écris un nombre, par exemple 120 ou 0,5." : pres(x, 1 / V, 0.05) ? "Tu as divisé l’eau par la moule. Le facteur dit combien de fois <i>plus</i> dans la moule." : [10, 100, 1000, 0.1, 0.01, 0.001].some((k) => pres(x, V * k)) ? "Compte les zéros : 0,0006, c’est 6 dix-millièmes." : "Reprends la division : la moule en haut, l’eau en bas."; voir(); ctx.voir($("#eazone")); });
       $("#eamontre").addEventListener("click", () => { if (!G.fini) fini(true); });
       voir();
     } },

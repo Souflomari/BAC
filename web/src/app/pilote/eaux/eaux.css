@@ -7,6 +7,7 @@
 .pilote[data-pilote="eaux"] [data-pilote-scene] .ea-p { font-size: 30px; font-weight: 400; }
 .pilote[data-pilote="eaux"] [data-pilote-scene] .ea-n { font-size: 30px; font-weight: 700; }
 .pilote[data-pilote="eaux"] [data-pilote-scene] .ea-g { font-size: 44px; font-weight: 700; }
+.pilote[data-pilote="eaux"] [data-pilote-scene] .ea-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 10px; stroke-linejoin: round; }   /* « au plus bas », lisible quand la limite passe derrière */
 .pilote[data-pilote="eaux"] .ea-eau { fill: var(--st-fb); }
 .pilote[data-pilote="eaux"] .ea-fleuve { fill: none; stroke: var(--st-fb); }
 .pilote[data-pilote="eaux"] .ea-bande { fill: var(--st-fb); }

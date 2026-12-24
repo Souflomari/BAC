@@ -78,7 +78,7 @@ export function scenesB(ctx, O) {
       this.lum = [230, 420, 610, 800].map((x) => E("line", { x1: x, y1: 200, x2: x - 26, y2: 540, class: "k-line", "stroke-width": 5, "stroke-dasharray": "3 16", "stroke-linecap": "round" }, g));
       const R = graine(31);
       this.algues = Array.from({ length: 58 }, (_, i) => E("ellipse", { cx: f1(100 + ((i * 97) % 800) + R() * 14), cy: f1(203 + R() * 42), rx: 14, ry: 7, class: "s-ink" }, g));
-      this.morts = Array.from({ length: 30 }, (_, i) => ({ y: 300 + R() * 275, e: E("ellipse", { cx: f1(180 + ((i * 131) % 640)), cy: 260, rx: 11, ry: 5.5, class: "s-dim" }, g) }));
+      this.morts = Array.from({ length: 30 }, (_, i) => ({ y: 558 + R() * 34, e: E("ellipse", { cx: f1(180 + ((i * 131) % 640)), cy: 260, rx: 11, ry: 5.5, class: "s-dim" }, g) }));
       this.nut = E("g", {}, g); fx(this.nut, 24, 126, "nitrates et phosphates", "ea-p s-ink", "start"); fleche(this.nut, 70, 142, 118, 204, "ink", 6);
       this.vie = [poisson(g, 350, 375, 0.9), poisson(g, 590, 395, 0.8), poisson(g, 480, 310, 0.7)];
       this.vieAbs = E("g", {}, g); fx(this.vieAbs, 470, 440, "les êtres vivants meurent", "ea-n s-ink", "middle");
@@ -98,7 +98,7 @@ export function scenesB(ctx, O) {
       E("rect", { x: 745, y: 225, width: 90, height: 385, class: "s-bg k-ink", "stroke-width": 5 }, g); E("rect", { x: 748, y: 540, width: 84, height: 67, class: "ea-eau" }, g); E("path", { d: "M725 225 L790 160 L855 225 Z", class: "s-bg k-ink", "stroke-width": 5, "stroke-linejoin": "round" }, g);
       fx(g, 875, 215, "puits", "ea-n s-ink");
       E("line", { x1: 470, y1: 236, x2: 715, y2: 236, class: "k-dim", "stroke-width": 3 }, g); fx(g, 592, 222, "100 m", "ea-p s-dim", "middle");
-      this.traj = E("g", {}, g); [140, 250, 360].forEach((x) => fleche(this.traj, x, 290, x + 12, 535, "a", 7)); fleche(this.traj, 400, 585, 735, 585, "a", 7); fx(this.traj, 390, 400, "l’eau descend", "ea-n s-a"); fx(this.traj, 390, 440, "avec les nitrates", "ea-n s-a");
+      this.traj = E("g", {}, g); [175, 268, 360].forEach((x) => fleche(this.traj, x, 290, x + 12, 535, "a", 7)); fleche(this.traj, 400, 585, 735, 585, "a", 7); fx(this.traj, 390, 400, "l’eau descend", "ea-n s-a"); fx(this.traj, 390, 440, "avec les nitrates", "ea-n s-a");
     },
   };
 
@@ -109,7 +109,7 @@ export function scenesB(ctx, O) {
       const p = this.p, r = clamp(p.r, 0, 1);
       this.T.set(p.ti, p.su);
       for (const k in this.G) show(this.G[k], p.lieu === k ? 1 : 0);
-      [this.suite, this.lait, this.avant, this.ana, this.traj].forEach((x) => show(x, r)); show(this.limpide, 1 - r * 1.6);
+      [this.suite, this.lait, this.avant, this.traj].forEach((x) => show(x, r)); show(this.limpide, 1 - r * 2); show(this.ana, r * 2 - 1);
       // le lac
       const a = clamp(p.alg, 0, 1), m = clamp(p.mort, 0, 1);
       this.algues.forEach((e, i) => show(e, clamp(a * 60 - i, 0, 1)));

@@ -488,4 +488,9 @@ Deux lecteurs neufs (pédagogie, fidélité au bac), 36 constats. Vérifiés sur
 - Rapport CF/SF : le sujet 2017 N ne donne que le seuil 0,7. Barre de P4 : 135, pas 140. S₂ de 2026 R : jusqu'à 7,1.
 - Les questions du bac, trop longues pour l'écran, vont dans l'énoncé replié, mot pour mot ; le texte de l'étape reste court.
 
+**Relecture au navigateur, leçon écrite (24 décembre).** Écarts avec les étapes décrites plus haut.
+- `claire` : « Personne ne l’a encore analysée » donnait la réponse, retiré.
+- `moule` et `cochenille` : deux leurres étaient contredits par l’énoncé. Ils deviennent « l’écart vient des unités » et « le DDT perd sa force ». Écarté : « le prédateur a disparu, tué par le DDT », qui est une cause réelle de retour des ravageurs.
+- `seul-decision` : les trois options ont deux parties ; la bonne ne se reconnaît plus à sa forme.
+
 **Fichiers à déclarer** (kit 08) : les mêmes que pour `cycles` (`cycles-de-developpement.md`, fin du §14), avec `eaux`.

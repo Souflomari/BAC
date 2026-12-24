@@ -99,7 +99,7 @@ export function scenesA(ctx, O) {
       fx(this.lg, X1, Y(RIV.limite) + 36, `limite : ${RIV.limite} mg/L`, "ea-p s-ink", "end");
       this.c = E("polyline", { class: "k-b nofill", "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
       this.cr = E("g", {}, g);
-      this.pt = E("circle", { r: 13, class: "s-a" }, this.cr); this.pl = fx(this.cr, 0, 0, "", "ea-n s-a", "start");
+      this.pt = E("circle", { r: 13, class: "s-a" }, this.cr); this.pl = fx(this.cr, 0, 0, "", "ea-n ea-halo s-a", "start");
     },
     render() {
       const p = this.p, L = clamp(p.rejet, 0, RIV.rejetMax), k = clamp(p.o2, 0, 1);

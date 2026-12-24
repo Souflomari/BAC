@@ -80,7 +80,7 @@ export function scenesC(ctx, O, { FIN, COPIE, PAIRES }) {
       const place = [[[100, 246], [196, 356], [226, 236]], Array.from({ length: 9 }, (_, i) => [438 + (i % 5) * 22, 288 + Math.floor(i / 5) * 22]), Array.from({ length: 30 }, (_, i) => [768 + (i % 8) * 13, 312 + Math.floor(i / 8) * 12])];
       this.pts = place.map((P) => P.map(([x, y]) => E("circle", { cx: x, cy: y, r: 6, class: "s-a" }, g)));
     },
-    render() { const p = this.p; this.T.set(p.ti, p.su); show(this.gr, p.v); show(this.un, p.v); show(this.q, 1 - p.v * 1.5); this.pts.forEach((P, i) => P.forEach((c, j) => show(c, clamp(p.acc * (P.length + 1) * 1.2 - j, 0, 1)))); },
+    render() { const p = this.p; this.T.set(p.ti, p.su); show(this.gr, p.v * 2 - 1); show(this.un, p.v * 2 - 1); show(this.q, 1 - p.v * 2); this.pts.forEach((P, i) => P.forEach((c, j) => show(c, clamp(clamp(p.acc * 3 - i, 0, 1) * (P.length + 1) * 1.2 - j, 0, 1)))); },
   });
 
   /* ============================== bac ============================== */
