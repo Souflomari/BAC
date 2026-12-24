@@ -68,6 +68,8 @@ export interface ExamQuestionData {
   /** Les éléments de réponse du ministère, quand la banque les porte à part. */
   corrigeOfficiel?: string;
   points?: number;
+  /** Le numéro imprimé sur le sujet, quand l'énoncé ne le porte pas. */
+  numero?: string;
   /** Le chapitre de la question, quand il n'est pas celui du morceau. */
   chapitre?: RefChapitre;
 }
@@ -358,6 +360,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
                       seulement. Exception transitoire (`part_officiel`) : il
                       porte une donnée du sujet, sans laquelle la question ne
                       se fait pas. */}
+                  {q.numero && <p className="mb-1 text-body-sm font-semibold text-secondary tnum">Question {q.numero}</p>}
                   {(enCorrection || q.partOfficiel) && q.part && (
                     <p
                       className={cn(

@@ -114,11 +114,13 @@ entries:
       [[figure:2019-n-x2-figure]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** L'onde qui se propage à la surface de l'eau est-elle transversale ou longitudinale ? Justifier.
         reasoning: |-
           Le critère est toujours le même : comparer la direction dans laquelle le milieu est perturbé à la direction dans laquelle l'onde avance. *(Cette définition générale de « onde transversale » vient du chapitre précédent, « Ondes mécaniques progressives » — elle se lit directement au chapitre 5 de cette leçon, qui définit l'onde longitudinale comme celle où la perturbation est parallèle à la propagation.)* À la surface de l'eau, chaque point du milieu monte et descend verticalement — la surface se creuse et se bombe — tandis que l'onde progresse horizontalement de $S$ vers $M$. La perturbation est perpendiculaire à la direction de propagation : l'onde est transversale.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,25 pt)** Déterminer la longueur d'onde $\lambda$ de l'onde étudiée.
         reasoning: |-
@@ -126,6 +128,7 @@ entries:
 
           $$\lambda = 1{,}5\ \text{cm} = 1{,}5\times10^{-2}\ \text{m}$$
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Déduire la célérité $V$ de l'onde à la surface de l'eau.
         reasoning: |-
@@ -138,6 +141,7 @@ entries:
           - math: '\boxed{V = 0{,}30\ \text{m.s}^{-1}}'
             note: "Célérité de l'onde à la surface de l'eau."
       - id: q4
+        numero: "4"
         stem: |-
           **(0,5 pt)** Le point $M$, situé à la distance $d = SM$ du point $S$, est le front de l'onde à l'instant de date $t_1$. Exprimer le retard temporel $\tau$ du mouvement de $M$ par rapport au mouvement de $S$, en fonction de la période $T$ de l'onde. Calculer $\tau$.
         reasoning: |-

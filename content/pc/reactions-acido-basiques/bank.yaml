@@ -159,6 +159,7 @@ entries:
       On prépare, à $25\,^\circ\text{C}$, une solution aqueuse $S$ d'acide benzoïque de concentration $C = 10^{-3}\ \text{mol.L}^{-1}$ et de volume $V = 1\ \text{L}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Écrire l'équation de la réaction entre l'acide benzoïque et l'eau.
         reasoning: |-
@@ -166,6 +167,7 @@ entries:
 
           $$\text{C}_6\text{H}_5\text{COOH}_{(aq)} + \text{H}_2\text{O}_{(l)} \rightleftharpoons \text{C}_6\text{H}_5\text{COO}^-_{(aq)} + \text{H}_3\text{O}^+_{(aq)}$$
       - id: q2
+        numero: "2"
         stem: |-
           **(0,75 pt)** Dresser le tableau d'avancement de la réaction.
         reasoning: |-
@@ -179,6 +181,7 @@ entries:
 
           À l'équilibre, $[\text{C}_6\text{H}_5\text{COO}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq} = y_f$ : les deux produits sont formés à parts égales, ce qui servira juste après.
       - id: q3
+        numero: "3-1"
         stem: |-
           La mesure de la conductivité de la solution $S$ donne $\sigma = 8{,}6 \cdot 10^{-3}\ \text{S.m}^{-1}$.
 
@@ -191,6 +194,7 @@ entries:
           - math: '\sigma = \lambda_1\,[\text{H}_3\text{O}^+] + \lambda_2\,[\text{H}_3\text{O}^+] = (\lambda_1 + \lambda_2)\,[\text{H}_3\text{O}^+]'
             note: "Les deux produits sont à égale concentration (tableau d'avancement)."
       - id: q4
+        numero: "3-2"
         stem: |-
           **(0,75 pt)** Montrer que le taux d'avancement final $\tau$ de la réaction s'écrit ainsi : $\tau = \dfrac{\sigma}{C(\lambda_1 + \lambda_2)}$. Calculer sa valeur.
         reasoning: |-
@@ -203,6 +207,7 @@ entries:
           - math: '\tau = \dfrac{8{,}6 \times 10^{-3}}{1 \times \left(35 \times 10^{-3} + 3{,}23 \times 10^{-3}\right)} \approx 0{,}22'
             note: "Application numérique avec C = 1 mol/m^3 : tau vaut environ 0,22, soit 22 %."
       - id: q5
+        numero: "4"
         stem: |-
           **(0,75 pt)** Trouver l'expression de la constante d'équilibre $K$ associée à la réaction entre l'acide benzoïque et l'eau en fonction de $C$ et $\tau$.
         reasoning: |-
@@ -213,11 +218,13 @@ entries:
           - math: 'K = \dfrac{C\,\tau^{2}}{1-\tau}'
             note: "Le C au numérateur se simplifie une fois."
       - id: q6
+        numero: "5"
         stem: |-
           **(0,25 pt)** Que représente la constante d'équilibre $K$ associée à cette réaction chimique ?
         reasoning: |-
           $K$ est la constante d'équilibre de la réaction de l'acide benzoïque **avec l'eau**. Or cette réaction met en jeu l'acide $\text{C}_6\text{H}_5\text{COOH}$ face au couple de l'eau : sa constante d'équilibre est, par définition, la **constante d'acidité** $K_A$ du couple $\text{C}_6\text{H}_5\text{COOH}/\text{C}_6\text{H}_5\text{COO}^-$. C'est ce lien $K = K_A$ qui autorise, à la question suivante, le passage au $pK_A$.
       - id: q7
+        numero: "6"
         stem: |-
           **(0,75 pt)** En déduire la valeur du $pK_A$ du couple $\text{C}_6\text{H}_5\text{COOH}_{(aq)}/\text{C}_6\text{H}_5\text{COO}^-_{(aq)}$.
         reasoning: |-
@@ -228,6 +235,7 @@ entries:
           - math: 'pK_A = -\log K_A = -\log\left(6{,}5 \times 10^{-5}\right) \approx 4{,}2'
             note: "Valeur attendue pour le couple de l'acide benzoïque."
       - id: q8
+        numero: "7"
         stem: |-
           **(0,5 pt)** Déterminer, parmi les deux espèces $\text{C}_6\text{H}_5\text{COOH}$ et $\text{C}_6\text{H}_5\text{COO}^-$, l'espèce chimique prédominante dans la solution $S$.
         reasoning: |-
@@ -477,6 +485,7 @@ entries:
           - math: 'pK_A = -\log K_A = -\log\left(1{,}77 \times 10^{-5}\right) \approx 4{,}75'
             note: "Valeur à confronter au tableau des pKA."
       - id: q8
+        numero: "3"
         stem: |-
           **(0,75 pt)** Déterminer le volume $V_{b1}$ de la solution $S_b$ versée, au cours du dosage, pour que : $\dfrac{[\text{AH}_{(aq)}]}{[\text{A}^-_{(aq)}]} = 2{,}24$
         reasoning: |-
@@ -584,6 +593,7 @@ entries:
       [[figure:2021-r-x1-figure-2]]
     questions:
       - id: q1
+        numero: "1 (partie I)"
         stem: |-
           **(1 pt)** Le schéma de la figure 2 représente le montage expérimental utilisé pour effectuer ce dosage. Nommer les éléments numérotés sur cette figure.
         reasoning: |-
@@ -598,6 +608,7 @@ entries:
 
           **Le piège de cette figure.** Les repères (2) et (4) montrent tous les deux la burette. Regarde où s'arrête la pointe : (2) touche la paroi, **au-dessus** du liquide, c'est le **récipient** ; (4) entre **dans** le liquide, c'est le **contenu**. Second piège : ne cherche pas deux électrodes dans le bécher. Il n'y en a qu'une, celle du pH-mètre ; les traits verticaux noirs sont les parois du bécher.
       - id: q2
+        numero: "2 (partie I)"
         stem: |-
           **(0,5 pt)** Écrire l'équation de la réaction du dosage.
         reasoning: |-
@@ -619,6 +630,7 @@ entries:
 
           **Le piège.** Regarde la question 5 : ce sera le **même** acide face à une base, et pourtant l'autre flèche. Ce n'est pas une hésitation d'écriture. Ici la base est $HO^-$, base forte, et $K \approx 10^{10}$ — flèche simple. Là-bas la base sera l'**eau**, et $K = K_A \approx 1{,}8\times10^{-4}$ — réaction très limitée, double flèche. La flèche se choisit sur la valeur de $K$, jamais sur l'habitude ni sur le fait qu'« il s'agit d'un acide faible ».
       - id: q3
+        numero: "3 (partie I)"
         stem: |-
           **(0,25 pt)** Déterminer, graphiquement, le volume $V_{bE}$ à l'équivalence.
         reasoning: |-
@@ -634,6 +646,7 @@ entries:
 
           **Le piège.** Sur la courbe dérivée, on cherche le **maximum** du pic, pas un endroit où la dérivée s'annule. Le réflexe « un extremum, c'est là où la dérivée est nulle » vient d'ailleurs et trompe ici : ce n'est pas le pH qu'on maximise, c'est **sa dérivée**. Chercher $\dfrac{d\text{pH}}{dV_b} = 0$ te renverrait vers les deux paliers plats, loin de l'équivalence, là où il ne se passe précisément rien. Et on ne lit pas non plus $V_{bE}$ à l'abscisse où $\text{pH} = 7$ : sur cette courbe, $\text{pH} = 7$ tombe quelque part sur la montée du saut, **avant** son milieu.
       - id: q4
+        numero: "4 (partie I)"
         stem: |-
           **(0,5 pt)** Déduire la valeur de la concentration $C_a$.
         reasoning: |-
@@ -651,6 +664,7 @@ entries:
 
           **Le piège.** Ici $V_a = V_{bE} = 15\ \text{mL}$, donc $C_a = C_b$. C'est une coïncidence de ce sujet, pas une règle : la relation d'équivalence ne dit jamais que les volumes sont égaux, elle dit que les **produits** $CV$ le sont. Si $V_{bE}$ avait valu $18\ \text{mL}$, on aurait trouvé $C_a = 0{,}12\ \text{mol.L}^{-1}$ sans que rien ne change à la méthode. Et retiens la nature de la relation : une égalité de quantités de matière, jamais une valeur de pH imposée.
       - id: q5
+        numero: "1 (partie II)"
         stem: |-
           **II- Étude de la solution $S_a$**
 
@@ -721,6 +735,7 @@ entries:
 
           **Le piège.** « Prédominer » ne veut pas dire « être seul ». Retourne le rapport : $\dfrac{[AH]}{[A^-]} = \dfrac{1}{4{,}35\times10^{-2}} \approx 23$. Il y a donc environ $23$ molécules $\text{HCOOH}$ pour un seul ion $\text{HCOO}^-$ — l'ion est très minoritaire, mais il est bel et bien là : chaque ion $\text{HCOO}^-$ formé a libéré un ion $\text{H}_3\text{O}^+$, et c'est cela qui rend la solution acide.
       - id: q8
+        numero: "3 (partie II)"
         stem: |-
           **(0,5 pt)** Déterminer la valeur du $pK_A$ du couple $AH/A^-$.
         reasoning: |-
@@ -740,6 +755,7 @@ entries:
 
           **Le piège, et il concerne la figure 1.** Le chapitre 11 offre un raccourci séduisant : à la **demi-équivalence**, $V_b = \dfrac{V_{bE}}{2} = 7{,}5\ \text{mL}$, on lit $\text{pH} \approx pK_A$ directement sur la courbe. Applique-le à la figure de ce sujet : à $7{,}5\ \text{mL}$, la courbe $C_1$ donne $\text{pH} \approx 4{,}8$, donc $pK_A \approx 4{,}8$ — et non $3{,}74$. Qui croire ? **Le calcul.** Cette figure n'est tracée fidèlement qu'au voisinage du saut ; ailleurs elle est qualitative, et elle se trahit elle-même : elle part de $\text{pH} \approx 3{,}2$ en $V_b = 0$ alors que l'énoncé mesure $\text{pH} = 2{,}38$ pour cette même solution $S_a$. La règle à retenir vaut bien au-delà de ce sujet : sur une figure d'examen, on lit ce que l'énoncé demande d'y lire — ici $V_{bE}$, et rien d'autre — et l'on calcule tout le reste.
       - id: q9
+        numero: "1 (partie III)"
         stem: |-
           **III- Influence de la dilution sur le taux d'avancement final**
 
@@ -767,6 +783,7 @@ entries:
 
           **Le piège.** $x_{max}$ ne se lit sur aucune courbe : il se **calcule** à partir de ce qu'on a versé dans le bécher, $C\,V$. C'est un avancement fictif, celui d'une réaction qui n'a pas eu lieu — et le confondre avec l'avancement réellement mesuré vide la définition de $\tau$ de tout son sens. Note aussi que $V$ disparaît : $\tau$ ne dépend pas de la taille de la prise d'essai, seulement de $C$ et du pH. C'est ce qui rend la question suivante possible.
       - id: q10
+        numero: "2 (partie III)"
         stem: |-
           **(0,5 pt)** Recopier le tableau suivant et le compléter en exploitant la courbe de la figure 3 :
 
@@ -806,6 +823,7 @@ entries:
 
           **Le piège.** Sur la figure 3, $\tau$ est en ordonnée et le **pH** en abscisse — pas la concentration. Celui qui cherche $C$ sur un axe cherchera longtemps : $C$ n'est jamais lu, il est toujours déduit. Et vérifie l'ordre de grandeur de tes lectures d'ordonnée : le haut du cadre est à $\tau \approx 1{,}25$, mais $\tau$ est un rapport de deux avancements, donc il ne peut jamais dépasser $1$ — une lecture au-dessus de $1$ est une lecture fausse.
       - id: q11
+        numero: "3 (partie III)"
         stem: |-
           **(0,25 pt)** En déduire l'effet de la dilution sur le taux d'avancement final de la réaction.
         reasoning: |-
@@ -985,6 +1003,7 @@ entries:
       La mesure du pH de la solution $S_a$ donne $\text{pH} = 3{,}1$.
     questions:
       - id: q1
+        numero: "1-1"
         stem: |-
           **(0,5 pt)** Écrire l'équation de la réaction entre l'acide propanoïque et l'eau.
         reasoning: |-
@@ -992,6 +1011,7 @@ entries:
 
           $$\text{C}_2\text{H}_5\text{COOH}_{(aq)} + \text{H}_2\text{O}_{(l)} \rightleftharpoons \text{C}_2\text{H}_5\text{COO}^-_{(aq)} + \text{H}_3\text{O}^+_{(aq)}$$
       - id: q2
+        numero: "1-2"
         stem: |-
           **(0,75 pt)** Calculer le taux d'avancement final $\tau$ de cette réaction. Que peut-on conclure ?
         reasoning: |-
@@ -1002,6 +1022,7 @@ entries:
           - math: '\tau = \dfrac{[\text{H}_3\text{O}^+]_{eq}}{C_a} = \dfrac{7{,}9\times10^{-4}}{5\times10^{-2}} \approx 1{,}6\times10^{-2} = 1{,}6\ \%'
             note: "tau = avancement final / avancement maximal (chapitre 7) ; le maximal correspond a [H3O+] = Ca. Tau très petit (1,6 %) : conclusion, l'acide propanoïque est un acide faible, très peu dissocie."
       - id: q3
+        numero: "1-3"
         stem: |-
           **(0,75 pt)** Exprimer le quotient de réaction $Q_{r,\text{éq}}$ à l'équilibre en fonction de $C_a$ et $[\text{H}_3\text{O}^+_{(aq)}]_{\text{éq}}$. Calculer sa valeur.
         reasoning: |-
@@ -1012,6 +1033,7 @@ entries:
           - math: 'Q_{r,\text{éq}} = \dfrac{\left(7{,}9\times10^{-4}\right)^{2}}{5\times10^{-2} - 7{,}9\times10^{-4}} \approx 1{,}28\times10^{-5}'
             note: "Application numérique avec Ca = 5.10^-2 mol/L."
       - id: q4
+        numero: "1-4"
         stem: |-
           **(0,5 pt)** En déduire la valeur du $pK_A$ du couple $\text{C}_2\text{H}_5\text{COOH}_{(aq)}/\text{C}_2\text{H}_5\text{COO}^-_{(aq)}$.
         reasoning: |-
@@ -1022,6 +1044,7 @@ entries:
           - math: 'pK_A = -\log K_A = -\log\left(1{,}28\times10^{-5}\right) \approx 4{,}89'
             note: "Valeur proche de celle tabulée pour l'acide propanoïque (4,87)."
       - id: q5
+        numero: "2-1"
         stem: |-
           **2-Dosage d'une solution aqueuse d'acide propanoïque**
 
@@ -1037,6 +1060,7 @@ entries:
 
           $$\text{C}_2\text{H}_5\text{COOH}_{(aq)} + \text{HO}^-_{(aq)} \rightarrow \text{C}_2\text{H}_5\text{COO}^-_{(aq)} + \text{H}_2\text{O}_{(l)}$$
       - id: q6
+        numero: "2-2"
         stem: |-
           **(0,25 pt)** Déterminer graphiquement le volume $V_{bE}$ de la solution $S_b$ versé à l'équivalence.
         reasoning: |-
@@ -1044,6 +1068,7 @@ entries:
 
           $$V_{bE} = 20{,}0\ \text{mL}$$
       - id: q7
+        numero: "2-3"
         stem: |-
           **(0,5 pt)** Vérifier la valeur de la concentration $C_a$.
         reasoning: |-
@@ -1052,6 +1077,7 @@ entries:
           - math: 'C_a = \dfrac{C_b\,V_{bE}}{V_a} = \dfrac{5\times10^{-2} \times 20{,}0}{20} = 5\times10^{-2}\ \text{mol/L}'
             note: "VbE = 20,0 mL (question précédente), Va = 20 mL, Cb = 5.10^-2 mol/L : on retrouve exactement la valeur de Ca utilisée dans la sous-partie 1."
       - id: q8
+        numero: "2-4"
         stem: |-
           **(0,5 pt)** La solution $S_a$ a été préparée en diluant 10 fois une solution aqueuse $S_0$ d'acide propanoïque. Déterminer la masse $m$ d'acide propanoïque pur dissout dans un litre de la solution $S_0$.
 
@@ -1064,6 +1090,7 @@ entries:
           - math: 'm = C_0 \times M = 0{,}5 \times 74 = 37\ \text{g}'
             note: "Masse dissoute dans 1 L de S0 (concentration molaire fois masse molaire)."
       - id: q9
+        numero: "2-5"
         stem: |-
           **(0,5 pt)** Pour un volume $V_b = 5\ \text{mL}$ de la solution $S_b$ versée, déterminer le pourcentage de la forme acide du couple $\text{C}_2\text{H}_5\text{COOH}_{(aq)}/\text{C}_2\text{H}_5\text{COO}^-_{(aq)}$ dans le mélange réactionnel.
         reasoning: |-
@@ -1414,6 +1441,7 @@ entries:
       **Deux valeurs viennent de la partie 1 du même exercice.** La solution $S_A$ d'acide éthanoïque a pour concentration $C_A = 5\cdot10^{-2}\ \text{mol.L}^{-1}$, et la question 1.3 fait établir $pK_{A1} = pK_A\left(\text{CH}_3\text{COOH}_{(aq)}/\text{CH}_3\text{COO}^-_{(aq)}\right) \simeq 4{,}79$.
     questions:
       - id: q1
+        numero: "2-1"
         stem: |-
           **(0,75 pt)** Écrire l'équation de la réaction qui se produit entre les ions méthanoate et l'acide éthanoïque.
         reasoning: |-
@@ -1421,6 +1449,7 @@ entries:
 
           $$\text{CH}_3\text{COOH}_{(aq)} + \text{HCOO}^-_{(aq)} \rightleftharpoons \text{CH}_3\text{COO}^-_{(aq)} + \text{HCOOH}_{(aq)}$$
       - id: q2
+        numero: "2-2"
         stem: |-
           **(0,75 pt)** Trouver l'expression du quotient de réaction à l'équilibre $Q_{r,\text{éq}}$ associée à cette réaction en fonction des constantes d'acidité $K_{A1}$ et $K_{A2}$ des couples intervenant. Calculer sa valeur sachant que $pK_{A2} = pK_A\left(\text{HCOOH}_{(aq)}/\text{HCOO}^-_{(aq)}\right) = 3{,}75$.
         reasoning: |-
@@ -1431,6 +1460,7 @@ entries:
           - math: 'Q_{r,\text{éq}} = 10^{\,pK_{A2}-pK_{A1}} = 10^{\,3{,}75-4{,}79} = 10^{-1{,}04} \approx 9{,}1\times10^{-2}'
             note: "Application numérique avec pKA1 = 4,79 (donnée du S1) et pKA2 = 3,75."
       - id: q3
+        numero: "2-3"
         stem: |-
           **(0,5 pt)** Trouver l'expression du pH du mélange réactionnel en fonction de $pK_{A1}$ et $pK_{A2}$. Calculer sa valeur.
         reasoning: |-
@@ -1531,6 +1561,7 @@ entries:
       - le point d'équivalence $E$ de coordonnées ($V_{AE} = 20\ \text{mL}$, $\text{pH}_E = 5{,}8$).
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Définir une base selon Bronsted.
         reasoning: |-
@@ -1546,6 +1577,7 @@ entries:
 
           **Le piège de cette question.** Ne dis pas « une base est une espèce qui libère des ions $HO^-$ ». C'est la définition d'**Arrhenius**, plus ancienne et plus étroite, et elle est fausse ici : la triméthylamine ne contient aucun $HO^-$ à libérer — elle est basique parce qu'elle **capte** un proton, pas parce qu'elle en cède un. Second piège, symétrique : la demi-équation ne se rend jamais seule sur une copie comme « la réaction ». Le proton $H^+$ n'existe pas libre en solution ; une demi-équation n'est qu'une **écriture comptable**, il faut toujours un second couple pour qu'une réaction ait lieu (chapitre 2) — c'est exactement l'objet de la question suivante.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Écrire l'équation modélisant la réaction qui a lieu lors du dosage.
         reasoning: |-
@@ -1567,6 +1599,7 @@ entries:
 
           **Le piège.** Ce dosage-ci est le **miroir** de celui du cours. Au chapitre 10, on versait la base forte $\text{HO}^-$ sur un acide faible ; ici on verse l'acide fort $\text{H}_3\text{O}^+$ sur une base faible. Ne recopie donc pas mécaniquement l'équation-type $AH + HO^- \to A^- + H_2O$ : ici l'eau est encore produite, mais c'est la **base** qui est titrée et l'ion oxonium qui est consommé. Conséquence à garder en tête pour toute la partie : au fil du dosage, le pH **descend** ($9{,}9$ en $Q$, puis $5{,}8$ en $E$), il ne monte pas.
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Déterminer la valeur de $C_B$.
         reasoning: |-
@@ -1584,6 +1617,7 @@ entries:
 
           **Le piège.** Ici $V_B = V_{AE} = 20\ \text{mL}$, donc $C_B = C_A$. C'est une coïncidence de ce sujet, pas une règle : la relation d'équivalence ne dit jamais que les volumes sont égaux, elle dit que les **produits** $CV$ le sont. Si $V_{AE}$ avait valu $25\ \text{mL}$, on aurait trouvé $C_B = 5\cdot10^{-2}\ \text{mol.L}^{-1}$ sans que rien ne change à la méthode. Et surtout : n'utilise pas le point $Q$ ici. $Q$ est à $V_A = 10\ \text{mL}$, ce n'est **pas** l'équivalence — la relation $C_AV_A = C_BV_B$ n'y est pas valable, et l'appliquer à $Q$ donnerait $C_B$ deux fois trop petit.
       - id: q4
+        numero: "4"
         stem: |-
           **(0,5 pt)** Déduire que le patient est atteint du syndrome de l'odeur de poisson pourri.
         reasoning: |-
@@ -1611,6 +1645,7 @@ entries:
 
           **Une honnêteté sur ce sujet, à lire et à ne pas rendre.** L'écart est de **neuf** ordres de grandeur. Une urine à $0{,}4\ \text{mol.L}^{-1}$ de triméthylamine, comme un seuil diagnostique posé à $2{,}2\cdot10^{-10}\ \text{mol.L}^{-1}$, sont l'un et l'autre hors de toute réalité physiologique : la comparaison demandée est vraie de façon triviale, quel que soit le sens dans lequel on applique la dilution. C'est le choix du sujet officiel. Réponds à la question telle qu'elle est posée — mais ne prends pas cet exercice pour un modèle de dosage biologique réaliste.
       - id: q5
+        numero: "5"
         stem: |-
           **(0,5 pt)** Justifier la nature acide $(\text{pH}_E < 7)$ du mélange réactionnel à l'équivalence.
         reasoning: |-
@@ -1630,6 +1665,7 @@ entries:
 
           **Le piège.** Ce raisonnement est le **miroir exact** de celui du chapitre 10, et transposer sans réfléchir coûte le point. Dans le cours, on dosait un acide faible par une base forte : il ne restait que la **base** conjuguée à l'équivalence, d'où $\text{pH}_E > 7$. Ici on dose une base faible par un acide fort : il ne reste que l'**acide** conjugué, d'où $\text{pH}_E < 7$. Retiens la règle générale plutôt que le cas : *à l'équivalence, c'est le conjugué de l'espèce titrée qui est seul en scène, et c'est lui qui impose le pH.* L'équivalence n'est à $\text{pH} = 7$ que dans le cas particulier acide fort / base forte — jamais comme règle.
       - id: q6
+        numero: "6"
         stem: |-
           **(0,5 pt)** Parmi les indicateurs colorés cités dans le tableau ci-dessous, indiquer en justifiant celui qui convient le mieux pour ce dosage.
 
@@ -1653,6 +1689,7 @@ entries:
 
           **Le piège.** L'énoncé ne fournit pas de courbe : le réflexe « je regarde où la bande coupe le saut » n'a rien à regarder. Ce n'est pas un problème, parce que le critère n'a jamais eu besoin de la courbe — il a besoin du seul $\text{pH}_E$, et l'énoncé te le donne en clair dans les coordonnées du point $E$. Deuxième piège, celui qui fait perdre le point : ne choisis pas la phénolphtaléine sous prétexte que « la solution de départ est basique » ($\text{pH} = 9{,}9$ en $Q$). Le pH de départ n'entre pas dans le critère ; seul compte le pH **à l'équivalence**. Et ne cherche pas non plus l'indicateur qui vire près de $7$ : la neutralité est une propriété de l'eau ($pK_e$, chapitre 4), sans aucun rapport avec le $\text{pH}_E$ de ce dosage-ci.
       - id: q7
+        numero: "7"
         stem: |-
           **(0,75 pt)** En se basant sur le tableau d'avancement de la réaction de dosage, trouver la valeur du rapport $\dfrac{\left[(\text{CH}_3)_3\text{NH}^+_{(aq)}\right]}{\left[(\text{CH}_3)_3\text{N}_{(aq)}\right]}$ pour $V_A = 10\ \text{mL}$.
         reasoning: |-
@@ -1686,6 +1723,7 @@ entries:
 
           **Le piège.** Ne divise pas par le volume trop tôt, et ne te trompe pas de volume si tu le fais : le mélange occupe $V_B + V_A = 30\ \text{mL}$, pas $V_B = 20\ \text{mL}$, et surtout pas $V_{tot} = 40\ \text{mL}$ (qui est le volume **à l'équivalence**, pas ici). L'erreur est sans conséquence sur ce rapport-ci, où le volume se simplifie — mais elle est fatale dès qu'on demande une concentration. Second piège : le réactif limitant à $V_A = 10\ \text{mL}$ est l'**acide versé**, pas la base. Tant qu'on est avant l'équivalence, c'est toujours le titrant qui manque ; la base titrée, elle, est encore en excès.
       - id: q8
+        numero: "8"
         stem: |-
           **(0,5 pt)** Déduire que la valeur du $\text{pK}_A$ du couple $(\text{CH}_3)_3\text{NH}^+_{(aq)}/(\text{CH}_3)_3\text{N}_{(aq)}$ est $\text{pK}_A = 9{,}9$.
         reasoning: |-
@@ -1753,6 +1791,7 @@ entries:
       [[figure:2024-n-x1-figure-2]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Écrire l'équation modélisant la réaction qui a lieu lors de ce dosage.
         reasoning: |-
@@ -1760,6 +1799,7 @@ entries:
 
           $$AH_{(aq)} + \text{HO}^-_{(aq)} \rightarrow A^-_{(aq)} + \text{H}_2\text{O}_{(l)}$$
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Déterminer graphiquement le volume $V_{BE}$ versé à l'équivalence.
         reasoning: |-
@@ -1767,6 +1807,7 @@ entries:
 
           $$V_{BE} = 25{,}0\ \text{mL}$$
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Déterminer la valeur de $C_A$.
         reasoning: |-
@@ -1775,6 +1816,7 @@ entries:
           - math: 'C_A = \dfrac{C_B\,V_{BE}}{V_A} = \dfrac{1{,}50\times10^{-2} \times 25{,}0}{15{,}0} = 2{,}5\times10^{-2}\ \text{mol/L}'
             note: "VBE = 25,0 mL (question précédente), VA = 15,0 mL, CB = 1,50.10^-2 mol/L."
       - id: q4
+        numero: "4"
         stem: |-
           **(0,75 pt)** En déduire la masse $m$ restante de vitamine C dans le comprimé laissé à l'air libre.
         reasoning: |-
@@ -1785,6 +1827,7 @@ entries:
           - math: 'm = n(AH)_{\text{total}} \times M = 1{,}25\times10^{-3} \times 176 \approx 0{,}22\ \text{g}'
             note: "Sur les 250 mg initiaux, il manque environ 30 mg, soit 12 % : cette part de la vitamine C a été oxydée par le dioxygène de l'air."
       - id: q5
+        numero: "5-1"
         stem: |-
           **(0,5 pt)** À partir de l'expression de la constante d'acidité $K_A$ du couple $AH_{(aq)}/A^-_{(aq)}$, établir l'expression de son $pK_A$ en fonction du $pH$ du mélange réactionnel et des concentrations molaires $[AH_{(aq)}]_{\text{éq}}$ et $[A^-_{(aq)}]_{\text{éq}}$ à l'équilibre.
         reasoning: |-
@@ -1795,6 +1838,7 @@ entries:
           - math: 'pK_A = \text{pH} + \log\left(\dfrac{[AH_{(aq)}]_{\text{éq}}}{[A^-_{(aq)}]_{\text{éq}}}\right)'
             note: "Réécriture de log([A-]/[AH]) = pH - pKA (chapitre 6), dans l'autre sens."
       - id: q6
+        numero: "5-2"
         stem: |-
           **(0,75 pt)** Pour un volume $V_B$ versé de $S_B$ tel que $0 < V_B < V_{BE}$, montrer, en s'aidant du tableau d'avancement de la réaction de dosage, que : $\dfrac{[AH_{(aq)}]_{\text{eq}}}{[A^-_{(aq)}]_{\text{eq}}} = \dfrac{V_{BE}}{V_B} - 1$.
         reasoning: |-
@@ -1805,6 +1849,7 @@ entries:
           - math: '\dfrac{[AH_{(aq)}]_{\text{eq}}}{[A^-_{(aq)}]_{\text{eq}}} = \dfrac{n(AH)}{n(A^-)} = \dfrac{C_B(V_{BE}-V_B)}{C_B V_B} = \dfrac{V_{BE}}{V_B} - 1'
             note: "Même volume total pour les deux espèces : le rapport des concentrations est le rapport des quantités de matière."
       - id: q7
+        numero: "5-3"
         stem: |-
           **(0,75 pt)** On choisit $V_B = 8{,}5\ \text{mL}$. Déduire de ce qui précède la valeur du $pK_A$ du couple $AH_{(aq)}/A^-_{(aq)}$.
         reasoning: |-
@@ -1815,6 +1860,7 @@ entries:
           - math: 'pK_A = \text{pH} + \log(1{,}94) = 3{,}76 + 0{,}29 \approx 4{,}05'
             note: "pH lu sur la courbe (C1) à VB = 8,5 mL, environ 3,76 (figure 2) ; valeur cohérente avec la lecture directe à la demi-équivalence VBE/2 = 12,5 mL."
       - id: q8
+        numero: "5-4"
         stem: |-
           **(0,5 pt)** Déterminer la valeur de la constante d'équilibre $K$ associée à l'équation de la réaction de dosage.
         reasoning: |-
@@ -2206,6 +2252,7 @@ entries:
       Le volume de la solution $(S_B)$ versé à l'équivalence est $V_{BE} = 9{,}6\ \text{mL}$.
     questions:
       - id: q1
+        numero: "1-1"
         stem: |-
           **(0,5 pt)** Écrire l'équation chimique modélisant la réaction de dosage.
         reasoning: |-
@@ -2213,6 +2260,7 @@ entries:
 
           $$\text{HSO}_3^-{}_{(aq)} + \text{HO}^-_{(aq)} \rightarrow \text{SO}_3^{2-}{}_{(aq)} + \text{H}_2\text{O}_{(l)}$$
       - id: q2
+        numero: "1-2"
         stem: |-
           **(0,75 pt)** Déterminer la valeur de $C_A$.
         reasoning: |-
@@ -2221,6 +2269,7 @@ entries:
           - math: 'C_A = \dfrac{C_B\,V_{BE}}{V_A} = \dfrac{0{,}10 \times 9{,}6}{20{,}0} = 4{,}8\times10^{-2}\ \text{mol/L}'
             note: "VBE = 9,6 mL (donnée), VA = 20,0 mL, CB = 0,10 mol/L."
       - id: q3
+        numero: "1-3"
         stem: |-
           **(0,25 pt)** Déduire que $C_0 = 4{,}80\ \text{mol.L}^{-1}$.
         reasoning: |-
@@ -2229,6 +2278,7 @@ entries:
           - math: 'C_0 = 100 \times C_A = 100 \times 4{,}8\times10^{-2} = 4{,}80\ \text{mol/L}'
             note: "S0 diluée 100 fois donne SA : on remonte en multipliant par 100."
       - id: q4
+        numero: "1-4"
         stem: |-
           **(0,75 pt)** Justifier si l'indication inscrite sur l'étiquette du flacon est vérifiée.
         reasoning: |-
@@ -2237,6 +2287,7 @@ entries:
           - math: 'C_0 \times M = 4{,}80 \times 104 = 499{,}2\ \text{g/L} \approx 500\ \text{g/L}'
             note: "Concentration massique = concentration molaire fois masse molaire ; l'indication de l'étiquette est vérifiée (écart d'arrondi)."
       - id: q5
+        numero: "1-5"
         stem: |-
           **(0,75 pt)** Déterminer la valeur de la constante d'équilibre $K$ associée à l'équation de la réaction de dosage.
         reasoning: |-
@@ -2245,6 +2296,7 @@ entries:
           - math: 'K = \dfrac{K_A}{K_e} = 10^{\,pK_e - pK_A} = 10^{\,14 - 7{,}2} = 10^{6{,}8} \approx 6{,}3\times10^{6}'
             note: "Même construction qu'au chapitre 10 : K est énorme, ce qui justifie a posteriori la flèche simple de la question 1."
       - id: q6
+        numero: "1-6"
         stem: |-
           **(0,75 pt)** En se basant sur le tableau d'avancement de la réaction de dosage à l'équivalence, trouver la concentration molaire $C_{eq}$ de la solution de sulfite de sodium $\left(2\text{Na}^+_{(aq)} + \text{SO}_3^{2-}{}_{(aq)}\right)$ obtenue à l'équivalence.
         reasoning: |-
@@ -2566,6 +2618,7 @@ entries:
       $$\text{C}_3\text{H}_7\text{COOH}_{(aq)} + \text{H}_2\text{O}_{(l)} \rightleftharpoons \text{C}_3\text{H}_7\text{COO}^-_{(aq)} + \text{H}_3\text{O}^+_{(aq)}$$
     questions:
       - id: q1
+        numero: "1-1"
         stem: |-
           **(0,75 pt)** Déterminer le taux d'avancement final de la réaction. En déduire.
         reasoning: |-
@@ -2592,6 +2645,7 @@ entries:
           - math: '\boxed{\tau \approx 0{,}0389 = 3{,}89\ \%}'
             note: "Réaction limitée (tau << 1) : c'est ce que le contexte permet de déduire, voir le raisonnement."
       - id: q2
+        numero: "1-2"
         stem: |-
           **(0,75 pt)** Trouver, en fonction de $C$ et du $pH$, l'expression du quotient de réaction $Q_{r,eq}$ à l'équilibre, puis calculer sa valeur.
         reasoning: |-
@@ -2618,6 +2672,7 @@ entries:
           - math: '\boxed{Q_{r,eq} \approx 1{,}57\times10^{-5}}'
             note: "Valeur à l'équilibre."
       - id: q3
+        numero: "1-3"
         stem: |-
           **(0,5 pt)** En déduire la valeur du $pK_A$ du couple $\text{C}_3\text{H}_7\text{COOH}_{(aq)}\,/\,\text{C}_3\text{H}_7\text{COO}^-_{(aq)}$.
         reasoning: |-

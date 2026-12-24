@@ -48,6 +48,28 @@ test("le numéro imprimé est lu, jamais inventé", () => {
   assert.equal(nomDeQuestion("**(0,25 pt)** Vérifier", 2), "3e question");
 });
 
+test("« 1) a) » est un numéro, et celui de la banque passe avant le rang", () => {
+  assert.equal(numeroImprime("**1) a)** (0,5 pt) Montrer"), "1-a");
+  assert.equal(numeroImprime("**3)** Montrer"), "3");
+  assert.equal(numeroImprime("**4)** On considère $(D)$\n\n**a)** (0,25 pt) Déterminer"), "4-a");
+  assert.equal(numeroImprime("**4)** On pose\n\n**a)** (0,25 pt) x\n\n**b)** (0,25 pt) y"), "4");
+  assert.equal(nomDeQuestion("**(0,25 pt)** Vérifier", 4, "q5", "1-a"), "question 1-a");
+});
+
+test("sur les vraies épreuves : presque toute question porte son numéro imprimé, et aucun n'est écrit de travers", () => {
+  let parRang = 0;
+  for (const e of listEpreuves()) {
+    for (const x of e.exercices) {
+      for (const [i, q] of x.entry.questions.entries()) {
+        if (q.numero !== undefined) assert.match(q.numero, /^[0-9IVX]+([-.][0-9a-zivx]+)*( \(.+\))?$/, `${e.id} ${x.notionSlug} ${q.id}`);
+        if (/^\d+(re|e) question$/.test(nomDeQuestion(q.stem, i, q.id, q.numero))) parRang++;
+      }
+    }
+  }
+  // 818 avant la correction. Les 31 qui restent : le numéro imprimé n'a pas pu être retrouvé avec certitude.
+  assert.ok(parRang <= 31, `${parRang} questions nommées par leur rang`);
+});
+
 test("le « Problème » d'un sujet de maths compte pour lui-même, jamais avec un exercice", () => {
   const e = listEpreuves().find((x) => x.id === "sexp-2022-normale");
   assert.equal(e.nbExercices, 5);
@@ -69,6 +91,15 @@ test("sur les vraies épreuves : tout faux coûte exactement les points du sujet
     const ancres = r.flatMap((c) => c.questions.map((q) => q.ancre));
     assert.equal(new Set(ancres).size, ancres.length, e.id);
   }
+});
+
+test("quand les numéros repartent de 1 à chaque partie, le bilan dit la partie", () => {
+  const e = listEpreuves().find((x) => x.id === "sm-2022-normale");
+  const x = e.exercices.find((y) => y.entry.id === "bk-2022-n-x1");
+  const v = Object.fromEntries(x.entry.questions.map((q) => [`0:${q.id}`, "faux"]));
+  const noms = chapitresAReprendre([{ numero: 1, subject: "maths", notionSlug: "l", notionTitle: "L", questions: x.entry.questions }], v, new Map()).flatMap((c) => c.questions.map((q) => q.nom));
+  assert.equal(new Set(noms).size, noms.length);
+  assert.ok(noms.includes("question 1") && noms.includes("question 2-a (partie B)") && noms.includes("question 2-a (partie E)"));
 });
 
 test("un chapitre visé par son seul cours écrit ne se mêle pas à ses leçons interactives", () => {

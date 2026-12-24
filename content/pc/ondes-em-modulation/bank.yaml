@@ -157,6 +157,7 @@ entries:
       [[figure:2017-n-x3-figure-4]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,75 pt)** Montrer, en précisant les expressions de $A$ et de $m$, que la tension $u_s(t)$ s'écrit sous la forme :
 
@@ -173,6 +174,7 @@ entries:
           - math: '\boxed{A = k\,P_m\,U_0 \qquad m = \frac{S_m}{U_0}}'
             note: "Réponse aux deux expressions demandées."
       - id: q2
+        numero: "2-1"
         stem: |-
           En exploitant la courbe de la figure 4 :
 
@@ -187,6 +189,7 @@ entries:
           - math: 'T_p = \frac{10\ \text{ms}}{10} = 1\ \text{ms} \implies F_p = \frac{1}{1\times10^{-3}} = 1000\ \text{Hz} = 1\ \text{kHz}'
             note: "Porteuse : dix oscillations complètes entre les repères 5 ms et 15 ms."
       - id: q3
+        numero: "2-2"
         stem: |-
           En exploitant la courbe de la figure 4 :
 
@@ -267,6 +270,7 @@ entries:
       **Données :** Sensibilité verticale : $1\ \text{V/div}$. Sensibilité horizontale : $2\ \text{ms/div}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,25 pt)** Définir la modulation d'amplitude.
         reasoning: |-
@@ -274,6 +278,7 @@ entries:
 
           La modulation d'amplitude est le procédé qui consiste à faire varier l'amplitude d'une tension porteuse sinusoïdale de fréquence fixe $F_p$, au rythme d'un signal informatif basse fréquence $s(t)$, la fréquence de l'oscillation rapide restant, elle, inchangée.
       - id: q2a
+        numero: "2-1"
         stem: |-
           Déterminer graphiquement :
 
@@ -288,6 +293,7 @@ entries:
           - math: 'F_p \approx 3\ \text{oscillations/div} \times \frac{10\ \text{div}}{20\ \text{ms}} = \frac{30}{20\times10^{-3}} = 1500\ \text{Hz}'
             note: "Comptage des oscillations de u1 (porteuse) sur l'écran entier (10 div = 20 ms) ; lecture fine."
       - id: q2b
+        numero: "2-2"
         stem: |-
           Déterminer graphiquement :
 
@@ -300,6 +306,7 @@ entries:
           - math: 'S_m = (2{,}00 - 1{,}5)\ \text{div} \times 1\ \text{V/div} = 0{,}5\ \text{V}'
             note: "Écart entre le maximum de u2 et sa valeur moyenne U0."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** La modulation réalisée dans ce cas sera-t-elle de bonne qualité ? Justifier votre réponse.
         reasoning: |-
@@ -499,6 +506,7 @@ entries:
       **Le piège de la figure 5.** Les deux flèches donnent l'échelle des axes : chacune couvre une seule division. La flèche « $1\ \text{ms}$ » n'est la période ni de la porteuse, ni du signal modulant.
     questions:
       - id: q1
+        numero: "3-1"
         stem: |-
           **(0,5 pt)** Choisir la bonne proposition :
 
@@ -522,6 +530,7 @@ entries:
           - math: '\boxed{\text{proposition B}: f_p = 4\ \text{kHz}}'
             note: "Seule B est juste : A et D échangent porteuse et signal modulant (4 kHz revient à la porteuse, 200 Hz reviendrait au signal, pas l'inverse) ; C avance une valeur erronée (100 Hz) pour le signal modulant."
       - id: q2a
+        numero: "3-1-a"
         stem: |-
           Répondre par vrai ou faux en justifiant :
 
@@ -536,6 +545,7 @@ entries:
           - math: '\boxed{m = 0{,}5 \neq 0{,}4 \implies \text{affirmation fausse}}'
             note: "La valeur proposée (0,4) ne correspond pas à la valeur lue (0,5) ; l'affirmation est fausse."
       - id: q2b
+        numero: "3-2-b"
         stem: |-
           Répondre par vrai ou faux en justifiant :
 
@@ -548,6 +558,7 @@ entries:
           - math: '\boxed{U_0 = 4\ \text{V} \neq 2\ \text{V} \implies \text{affirmation fausse}}'
             note: "La valeur proposée (2 V) ne correspond pas à la valeur lue (4 V) ; l'affirmation est fausse."
       - id: q3
+        numero: "3-3"
         stem: |-
           **(0,5 pt)** Représenter l'allure du spectre de fréquences du signal modulé $u(t)$ sans respect d'échelle très précise.
         reasoning: |-
@@ -769,11 +780,13 @@ entries:
       **Le condensateur « précédemment utilisé ».** Sa capacité, $C_0 = 1\ \mu\text{F}$, a été établie dans la partie 1 du même exercice (charge d'un condensateur par un générateur de courant) : la question 3-3 s'en sert sans la rappeler.
     questions:
       - id: q1
+        numero: "3-1"
         stem: |-
           **(0,25 pt)** Quel est le rôle de l'étage 2 ?
         reasoning: |-
           L'étage 2 regroupe une diode $D$ et un dipôle $R$-$C_0$ : c'est très exactement le détecteur de crête décrit au chapitre 5 — la diode ne laisse passer que la partie positive de l'oscillation rapide déjà sélectionnée par l'étage 1, et le condensateur $C_0$, chargé quasi instantanément à chaque sommet puis se déchargeant plus lentement dans $R$, retrace l'enveloppe de la tension. Le rôle de l'étage 2 est donc la démodulation : extraire le signal informatif basse fréquence (l'enveloppe) de l'onde déjà sélectionnée en fréquence par l'étage 1 (le circuit bouchon du chapitre 6).
       - id: q2
+        numero: "3-2"
         stem: |-
           **(0,75 pt)** Trouver la valeur $C_1$ à laquelle il faut ajuster la capacité $C$ pour capter le signal modulé de fréquence $f_p = 162\ \text{kHz}$ sachant que $L = 2\ \text{mH}$ (on prend $\pi^2 = 10$).
         reasoning: |-
@@ -790,6 +803,7 @@ entries:
           - math: '\boxed{C_1 \approx 4{,}76\times10^{-10}\ \text{F} \approx 476\ \text{pF}}'
             note: "Ordre de grandeur réaliste d'un condensateur d'accord (chapitre 6)."
       - id: q3
+        numero: "3-3"
         stem: |-
           **(0,5 pt)** La fréquence du signal modulant est $f_s = 5\ \text{kHz}$. Si on ajuste $R$ à la valeur $R_0 = 1{,}5\ \text{k}\Omega$, aura-t-on une démodulation de bonne qualité ? Justifier.
         reasoning: |-

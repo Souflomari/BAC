@@ -12,17 +12,27 @@ export type VerdictCopie = "juste" | "partiel" | "faux";
 /** Le rang du « Problème » qui ferme un sujet de maths : il n'a pas de numéro, et n'emprunte pas celui d'un exercice. */
 export const NUMERO_PROBLEME = 99;
 
-/** « 2-3 », « 1.2.1 » : le numéro que le sujet imprime en tête de la question, s'il est transcrit. */
+/** « 2-3 », « 1.2.1 », « 1-a » pour « 1) a) » : le numéro que le sujet imprime en tête de la question, s'il est transcrit. */
 export function numeroImprime(stem: string): string | null {
-  const trouves = [...stem.matchAll(/\*\*\s*(\d+(?:\s*[.\-]\s*(?:\d+|[a-z](?![a-zà-ÿ])))*\s*[a-z]?)\s*[.\-)°]*\s*(?:\*\*|\()/g)];
+  const trouves = [...stem.matchAll(/\*\*\s*(\d+(?:\s*[.\-)]\s*(?:\d+|[a-z](?![a-zà-ÿ])))*\s*[a-z]?)\s*[.\-)°]*\s*(?:\*\*|\()/g)];
   const dernier = trouves[trouves.length - 1];
-  return dernier ? dernier[1].replace(/\s+/g, "") : null;
+  if (!dernier) return null;
+  const n = dernier[1].replace(/\s+/g, "").replace(/\)/g, "-");
+  // « **4)** On considère… **a)** (0,25 pt) » : la question est 4-a. Avec plusieurs lettres, elle reste « 4 ».
+  const lettres = [...stem.slice(dernier.index).matchAll(/\*\*\s*([a-z])\s*[)\-.]\s*(?:\*\*|\()/g)];
+  return lettres.length === 1 && !/[a-z]$/.test(n) ? `${n}-${lettres[0][1]}` : n;
 }
 
-/** Le texte du lien vers une question : son numéro imprimé, sinon son rang dans l'exercice. */
-export function nomDeQuestion(stem: string, rang: number, id?: string): string {
+/** « **Partie II** », « **B-** », « **II -** » : la partie que cet énoncé ouvre. Les numéros y repartent de 1. */
+export function partieOuverte(stem: string): string | null {
+  const m = stem.match(/\*\*\s*(?:Partie\s+([IVX]+|[A-E])\b|([A-E]|[IVX]+)\s*[-–]\s*\*\*)/);
+  return m ? (m[1] ?? m[2]) : null;
+}
+
+/** Le texte du lien vers une question : son numéro imprimé (`numero` de la banque quand l'énoncé ne le porte pas), sinon son rang dans l'exercice. */
+export function nomDeQuestion(stem: string, rang: number, id?: string, numero?: string): string {
   // Un identifiant qui n'est pas « q1 », « q2 »… EST le numéro imprimé (« 2-a », « III-4 » : les sujets de SVT).
-  const n = id && !/^q/.test(id) ? id : numeroImprime(stem);
+  const n = numero ?? (id && !/^q/.test(id) ? id : numeroImprime(stem));
   return n ? `question ${n}` : rang === 0 ? "1re question" : `${rang + 1}e question`;
 }
 
@@ -38,7 +48,7 @@ export interface MorceauEpreuve extends RefChapitre {
   /** 0 : la partie I d'un sujet de SVT (restitution des connaissances). */
   numero: number | null;
   /** `chapitre` : celui de la question, quand il n'est pas celui du morceau. */
-  questions: { id: string; stem: string; chapitre?: RefChapitre }[];
+  questions: { id: string; stem: string; numero?: string; chapitre?: RefChapitre }[];
 }
 
 /** Un même chapitre visé par ses leçons, ou par son seul cours écrit, donne deux entrées : les liens diffèrent. */
@@ -83,7 +93,9 @@ export function chapitresAReprendre(
   exercices.forEach((exo, i) => {
     const avant = exo.numero == null ? 0 : (vues.get(exo.numero) ?? 0);
     if (exo.numero != null) vues.set(exo.numero, avant + exo.questions.length);
+    let partie: string | null = null;
     exo.questions.forEach((q, k) => {
+      partie = partieOuverte(q.stem) ?? partie;
       const rang = avant + k;
       const cle = `${i}:${q.id}`;
       const verdict = verdicts[cle];
@@ -97,7 +109,7 @@ export function chapitresAReprendre(
       }
       const pts = bareme.get(cle) ?? 0;
       c.perdus += pts - (gagnes ? gagnes(cle) : verdict === "faux" ? 0 : pts / 2);
-      c.questions.push({ cle, ancre: ancreQuestion(i, q.id), numero: exo.numero, nom: nomDeQuestion(q.stem, rang, q.id), verdict });
+      c.questions.push({ cle, ancre: ancreQuestion(i, q.id), numero: exo.numero, nom: nomDeQuestion(q.stem, rang, q.id, q.numero) + (partie && !q.numero && /^q/.test(q.id) ? ` (partie ${partie})` : ""), verdict });
     });
   });
   // À égalité de points, l'ordre du sujet (le tri est stable).

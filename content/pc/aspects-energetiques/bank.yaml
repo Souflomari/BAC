@@ -134,6 +134,7 @@ entries:
       La lettre $G$ désigne deux choses dans ce sujet : la constante d'attraction universelle dans l'introduction, puis le centre d'inertie de la tige. Les questions n'utilisent que le second.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Écrire l'expression de l'énergie mécanique du pendule en fonction de $C$, $J_\Delta$, $\theta$ et la vitesse angulaire $\dot\theta$.
         reasoning: |-
@@ -150,6 +151,7 @@ entries:
           - math: '\boxed{E_m = \frac{1}{2}J_\Delta\,\dot\theta^2 + \frac{1}{2}C\,\theta^2}'
             note: "Énergie mécanique du pendule de torsion."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,75 pt)** Déterminer la valeur de la constante de torsion $C$ du fil en acier.
         reasoning: |-
@@ -174,6 +176,7 @@ entries:
           - math: '\boxed{C \approx 0{,}05\ \text{N.m.rad}^{-1}}'
             note: "Constante de torsion du fil en acier."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,75 pt)** Sachant que la vitesse angulaire maximale est $\dot\theta_{max} = 2{,}31\ \text{rad.s}^{-1}$, Trouver la valeur de $J_\Delta$.
         reasoning: |-
