@@ -1875,3 +1875,459 @@ entries:
           **Ce que tu écris :** « Le polygone est unimodal, de mode 154 cm : l'échantillon est homogène. Environ 68 % des chevaux mesurent entre 150,02 et 158,36 cm : les valeurs sont regroupées autour de la moyenne. »
 
           **Le piège :** confondre le **mode** et la **moyenne**. Le mode, 154 cm, est la valeur la plus fréquente. La moyenne, 154,19 cm, se calcule. Ici, elles sont presque égales.
+
+  # 2026, session normale, filière SM-A : l'exercice 2 (biométrie, qui a sa propre leçon : `examen_seul`).
+  - id: bk-2026-n-x2-sma
+    title: "Le nombre de gousses chez la fève"
+    examen_seul: true
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière Sciences Mathématiques A, code NS 36F, pages imprimées 6 à 8 sur 10 (PDF numérisé,
+        relayé par svtsciences.com ; adresses dans docs/sujets/svt/epreuve-2026-normale-filiere-sm-a.md) ; corrigé RA 36F,
+        pages 2 et 3 sur 4. Barème : 0,5 + 1,75 + 0,5 + 1,25 + 1 = 5. Le dessin de la plante est remplacé par un schéma. Les
+        tableaux, imprimés couchés, sont servis debout, mêmes nombres ; celui du corrigé est servi en deux morceaux. Les deux
+        formules sont des images sur le sujet. Les polygones du corrigé sont retracés depuis les tableaux, à l'échelle demandée.
+        Coquilles gardées : « présente, les paramètres », « nombre de gousse », « égale à celui ».
+    note_maison: |-
+      **Question 2 : deux arrondis.** L'écart type vaut 1,7668 : on arrondit à **1,77**, le corrigé coupe à 1.76. Avec 1.76, il trouve 27.36 pour la borne haute. Le calcul exact donne 27,375, qui s'arrondit à 27,38. Comme il accepte ± 0.01, écris **27,37**.
+
+      **Question 3 : le mot « étendue ».** Le corrigé dit que l'étendue est plus élevée dans P₁. L'étendue est la plus grande valeur moins la plus petite : 28 − 21 = 7 pour P₁, 19 − 12 = 7 pour P₂. Elle est **la même**. Ce qui est plus élevé, ce sont les **valeurs** elles-mêmes : de 21 à 28 contre 12 à 19. Sur ta copie, appuie-toi sur la **moyenne** et le **mode**.
+    intro: |-
+      La fève (*Vicia faba*) est une plante (document 1) appréciée pour ses graines riches en protéines et en fibres.
+
+      [[figure:2026-n-sma-x2-document-1]]
+
+      Pour montrer l'intérêt de la sélection artificielle dans l'amélioration de la productivité de cette plante, on propose les données suivantes :
+
+      **Donnée 1 :**
+
+      L'étude de la distribution du Nombre de Gousses par Plant (NGP), chez deux populations statistiques de fève (P₁) et (P₂), a donné les résultats présentés par le tableau du document 2.
+
+      **Document 2**
+
+      | P₁ : NGP | Nombre de plantes |
+      |:-:|:-:|
+      | 21 | 5 |
+      | 22 | 11 |
+      | 23 | 18 |
+      | 24 | 26 |
+      | 25 | 36 |
+      | 26 | 60 |
+      | 27 | 51 |
+      | 28 | 33 |
+
+      | P₂ : NGP | Nombre de plantes |
+      |:-:|:-:|
+      | 12 | 4 |
+      | 13 | 18 |
+      | 14 | 27 |
+      | 15 | 43 |
+      | 16 | 70 |
+      | 17 | 41 |
+      | 18 | 20 |
+      | 19 | 17 |
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          **1. Déterminez** en **justifiant** votre réponse, le type de la variation étudiée. **(0.5 pt)**
+        corrige_officiel: |-
+          - **Type de variation :** variation discontinue. **(0.25 pt)**
+          - **Justification :** la variable ne peut prendre que les valeurs entières dans son intervalle de variation **(0.25 pt)**
+        reasoning: |-
+          Pose-toi une question : est-ce que je **compte**, ou est-ce que je **mesure** ?
+
+          Ici, on compte des gousses : 21, 22, 23… Une plante ne peut pas avoir 21,5 gousses. Il y a des **trous** entre les valeurs. La variation est **discontinue**.
+
+          **Ce que tu écris :** « La variation est discontinue, car le nombre de gousses ne prend que des valeurs entières. »
+
+          **Pour comparer :** une taille ou une masse se mesure. Toutes les valeurs sont possibles entre deux nombres : la variation serait **continue**.
+      - id: "2"
+        points: 1.75
+        revoir: pilote/biometrie
+        stem: |-
+          **2. Calculez** la moyenne arithmétique, l'écart type et l'intervalle de confiance $[\,\overline{X}-\sigma\ ;\ \overline{X}+\sigma\,]$ de la distribution du NGP chez la population (P₁), en utilisant un tableau d'application de calcul des paramètres statistiques. **(1.75 pt)**
+
+          On donne :
+
+          $\sigma = \sqrt{\dfrac{\sum_{1}^{i} f_i\,(x_i - \overline{X})^2}{n}}$ Et $\overline{X} = \dfrac{\sum_{1}^{i}(f_i\,x_i)}{n}$
+        corrige_officiel: |-
+          On donne 0.25 pt pour chaque colonne juste à l'exception des 2 premières colonnes **(1pt)**
+
+          | $(x_i)$ | $(f_i)$ | $f_i\,x_i$ | $x_i-\overline{X}$ |
+          |:-:|:-:|:-:|:-:|
+          | 21 | 5 | 105 | -4.608 |
+          | 22 | 11 | 242 | -3.608 |
+          | 23 | 18 | 414 | -2.608 |
+          | 24 | 26 | 624 | -1.608 |
+          | 25 | 36 | 900 | -0.608 |
+          | 26 | 60 | 1560 | 0.392 |
+          | 27 | 51 | 1377 | 1.392 |
+          | 28 | 33 | 924 | 2.392 |
+          | **Total** | 240 | 6146 | |
+
+          | $(x_i)$ | $(x_i-\overline{X})^2$ | $f_i(x_i-\overline{X})^2$ |
+          |:-:|:-:|:-:|
+          | 21 | 21.234 | 106.17 |
+          | 22 | 13.018 | 143.198 |
+          | 23 | 6.802 | 122.436 |
+          | 24 | 2.586 | 67.236 |
+          | 25 | 0.370 | 13.32 |
+          | 26 | 0.154 | 9.24 |
+          | 27 | 1.938 | 98.838 |
+          | 28 | 5.722 | 188.826 |
+          | **Total** | | 749.264 |
+
+          - Moyenne arithmétique : $\overline{X}$ = 25.608 gousses par plant **(0.25 pt)**
+          - Ecart type : σ = 1.76 gousses par plant **(0.25 pt)**
+          - Intervalle de confiance : [23.84 ; 27.36] **(0.25 pt)**
+
+          **Remarque : Acceptez des valeurs ± 0.01**
+        reasoning: |-
+          Le tableau rapporte **1 point** sur 1,75. Remplis-le colonne par colonne. Il est coupé en deux ici pour tenir sur un téléphone ; sur ta copie, fais-en un seul.
+
+          **1. L'effectif total.** Additionne les plantes : n = **240**.
+
+          **2. La colonne $f_i\,x_i$.** Première ligne : 5 × 21 = 105. Total : 6 146.
+
+          **3. La moyenne.** 6 146 ÷ 240 = **25,608** gousses par plant.
+
+          **4. L'écart à la moyenne.** 21 − 25,608 = −4,608. Il est négatif sous la moyenne, positif au-dessus.
+
+          **5. Le carré.** (−4,608)² = 21,234. Un carré n'est jamais négatif.
+
+          **6. Le carré fois l'effectif.** 5 × 21,234 = 106,17. Total : 749,264.
+
+          **7. L'écart type.** 749,264 ÷ 240 = 3,122. Puis la racine : √3,122 ≈ **1,77** gousse par plant.
+
+          **8. L'intervalle.** Enlève σ à la moyenne, puis ajoute-le.
+
+          - 25,608 − 1,767 = **23,84**
+          - 25,608 + 1,767 = 27,375 : écris **27,37** (le corrigé trouve 27.36, à 0.01 près)
+
+          **Vérifie :** la moyenne tombe près de la valeur la plus fréquente, 26. C'est normal.
+
+          **Les deux oublis fréquents :** multiplier par $f_i$ à la dernière colonne, et prendre la **racine** à la fin.
+      - id: "3"
+        points: 0.5
+        revoir: pilote/biometrie
+        stem: |-
+          Le tableau suivant présente, les paramètres statistiques de la distribution du NGP chez la population P₂.
+
+          | Paramètre | Population P₂ |
+          |---|:-:|
+          | **Mode** | 16 |
+          | **Moyenne arithmétique** (Gousses/Plant) | 15,85 |
+          | **Variance** | 2,691 |
+          | **Écart-type** (Gousses/Plant) | 1,64 |
+          | **Intervalle de confiance** | [14,21 ; 17,49] |
+
+          **3.** D'après ce qui précède, **déterminez** en **justifiant** votre réponse, laquelle des deux populations est la plus productive. **(0.5 pt)**
+        corrige_officiel: |-
+          - **La population la plus productive :** la population (P₁) **(0.25 pt)**
+          - **Justification :** l'étendue, la moyenne et le mode de la distribution du nombre de gousse sont plus élevés dans la population P₁ que dans la population P₂ **(0.25 pt)**
+        reasoning: |-
+          « Productive » veut dire : qui donne **beaucoup de gousses** par plant. Compare les valeurs centrales.
+
+          | | P₁ | P₂ |
+          |---|:-:|:-:|
+          | Moyenne | 25,61 | 15,85 |
+          | Mode | 26 | 16 |
+
+          P₁ a une moyenne et un mode plus élevés, d'environ **10 gousses** par plant. La plus productive est **P₁**.
+
+          **Ce que tu écris :** la population, puis « car » et les deux nombres pour chacune.
+
+          **Le piège :** choisir avec l'**écart type**. Il dit si les plantes se ressemblent, pas si elles produisent beaucoup.
+      - id: "4"
+        points: 1.25
+        revoir: pilote/biometrie
+        stem: |-
+          **Donnée 2 :**
+
+          Afin d'améliorer la productivité des plantes de fève, un agriculteur a effectué une sélection artificielle dans chacune des deux populations (P₁) et (P₂).
+
+          Le tableau du document 3 présente la distribution du NGP des deux populations (P'₁) et (P'₂) :
+
+          - (P'₁) issue des graines de plantes de la population (P₁) dont le NGP dépasse 25.
+          - (P'₂) issue des graines de plantes de la population (P₂) dont le NGP dépasse 18.
+
+          **Document 3**
+
+          | NGP | P'₁ : nombre de plantes | P'₂ : nombre de plantes |
+          |:-:|:-:|:-:|
+          | 21 | 0 | 7 |
+          | 22 | 11 | 11 |
+          | 23 | 17 | 26 |
+          | 24 | 22 | 30 |
+          | 25 | 32 | 42 |
+          | 26 | 43 | 52 |
+          | 27 | 39 | 39 |
+          | 28 | 21 | 24 |
+          | 29 | 15 | 9 |
+
+          **4. Réalisez** dans le même repère, les polygones de fréquences des populations (P₂) et (P'₂). **(1.25 pt)**
+
+          ***Utilisez l'échelle :** 1 cm pour 10 plantes et 0.5 cm pour chaque classe.*
+        corrige_officiel: |-
+          **Réalisation des polygones de fréquences correctes selon l'échelle proposée :** Respect de l'échelle **(0.5 pt)** représentation correcte des polygones **(0.75 pt)**
+
+          [[figure:2026-n-sma-x2-corrige-polygones]]
+        reasoning: |-
+          **1. Choisis les bonnes lignes.** On demande **P₂** (document 2) et **P'₂** (document 3). Pas P₁.
+
+          **2. Les axes.** En bas, le nombre de gousses, de 12 à 29. Sur le côté, le nombre de plantes, de 0 à 70. Écris le nom de chaque axe.
+
+          **3. L'échelle.** Elle vaut 0,5 point.
+
+          - 1 cm pour 10 plantes : 70 plantes se placent à 7 cm de haut.
+          - 0,5 cm par classe : deux classes tous les centimètres.
+
+          **4. Les points.** Un point par valeur. Exemple : 16 gousses, 70 plantes. Relie les points d'une même population par des segments, à la règle.
+
+          **5. Le titre et la légende.** « Polygones des fréquences des populations P₂ et P'₂ ». Un trait plein pour P₂, des tirets pour P'₂.
+
+          **Le piège :** relier le dernier point de P₂ (19) au premier de P'₂ (21). Ce sont **deux** polygones séparés. Laisse aussi la place de la classe 20, même si elle est vide.
+      - id: "5"
+        points: 1
+        revoir: pilote/biometrie
+        stem: |-
+          **5. Montrez** l'efficacité de la sélection artificielle dans l'amélioration de la productivité de la fève dans chacune des populations (P₁) et (P₂). **(1 pt)**
+        corrige_officiel: |-
+          **L'efficacité de la sélection artificielle dans l'amélioration de la productivité de la fève dans chacune des deux populations :**
+
+          - La sélection artificielle dans la population P₁ → obtention d'une population (P'₁) avec un mode de distribution du nombre de gousses égale à celui de la population mère P₁ → pas d'amélioration de la productivité de la fève → sélection inefficace **(0.5)**
+          - La sélection artificielle dans la population P₂ → obtention d'une population (P'₂) avec un mode de distribution du nombre de gousses supérieur à celui de la population mère P₂ → amélioration de la productivité de la fève → sélection efficace **(0.5)**
+        reasoning: |-
+          Compare chaque population **fille** à sa population **mère**. Le plus rapide est le **mode**, la valeur la plus fréquente.
+
+          | | Mère | Fille |
+          |---|:-:|:-:|
+          | P₁ → P'₁ | 26 | 26 |
+          | P₂ → P'₂ | 16 | 26 |
+
+          - **P₁ :** le mode n'a pas bougé. La productivité ne s'améliore pas : la sélection est **inefficace**.
+          - **P₂ :** le mode passe de 16 à 26. La productivité augmente : la sélection est **efficace**.
+
+          **Pourquoi cette différence ?** Une sélection ne marche que si les plantes ont des génotypes **différents**.
+
+          - Dans P₁, le mode n'a pas changé, et la moyenne presque pas (25,61 puis 25,78). On en déduit que ses plantes ont le même génotype : leurs différences viennent du milieu, et ne se transmettent pas.
+          - Dans P₂, on en déduit qu'il y avait plusieurs génotypes. Choisir les meilleures plantes a isolé les plus productives.
+
+          **Le piège :** le mot « Montrez l'efficacité » laisse croire que la sélection marche dans les deux cas. Réponds pour **chacune** : la réponse n'est pas la même.
+
+  # 2026, session normale, filière SM-A : l'exercice 3.
+  - id: bk-2026-n-x3-sma
+    title: "Drépanocytose et paludisme en Afrique"
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 3"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière Sciences Mathématiques A, code NS 36F, pages imprimées 8 à 10 sur 10 (PDF numérisé,
+        relayé par svtsciences.com ; adresses dans docs/sujets/svt/epreuve-2026-normale-filiere-sm-a.md) ; corrigé RA 36F,
+        pages 3 et 4 sur 4. Barème : 0,75 + 0,5 + 1,75 + 0,5 + 1,5 = 5. Document 1 : chaque séquence, imprimée sur une ligne,
+        est coupée en trois lignes. Documents 2 et 3 : tableaux servis debout, mêmes nombres. Le corrigé écrit 3280 pour
+        3280,5 et 181 pour 180,5 ; le total fait 5000.
+    note_maison: |-
+      **Deux fréquences différentes pour HbS.** Le document 2 donne « environ 0.63 » en Afrique équatoriale. Le document 3 donne, par le calcul, **0,19** dans une population de cette région. Les deux nombres ne vont pas ensemble : le sujet ne l'explique pas. Pour chaque question, sers-toi du document qu'elle cite.
+
+      **Question 3 : les arrondis.** 0,6561 × 5000 = 3280,5 et 0,0361 × 5000 = 180,5. Le corrigé écrit 3280 et 181, pour que le total fasse 5000. Écrire 3280,5 et 180,5 est juste aussi.
+
+      **Question 5 :** le corrigé écrit que la drépanocytose agit contre « les individus portant l'allèle HbS ». Sois plus précis : elle réduit surtout la vie des **homozygotes** HbS//HbS, comme le dit l'énoncé. De même, il écrit que le paludisme agit contre « les individus portant l'allèle HbA ». Ce sont surtout les **homozygotes** HbA//HbA : les HbA//HbS portent aussi HbA, et ils sont peu infectés.
+    intro: |-
+      La drépanocytose et le paludisme sont deux maladies qui influent sur la structure génétique de certaines populations humaines. Afin de comprendre la relation entre ces maladies et la variation de la structure génétique des populations, on propose les données suivantes :
+
+      **Donnée 1 :**
+
+      La drépanocytose est une maladie fréquente en Afrique, elle est liée à la présence d'une chaîne β globine anormale de l'hémoglobine des globules rouges. Le gène qui contrôle la chaîne β est porté par le chromosome 11 chez l'Homme. Ce gène se présente sous deux formes alléliques : l'allèle (HbA) qui contrôle la synthèse de la chaîne β globine normale et l'allèle (HbS) qui contrôle la synthèse de la chaîne β globine anormale. Le document 1 présente une partie de la séquence nucléotidique de chacun des deux allèles.
+
+      [[figure:2026-n-sma-x3-document-1]]
+    questions:
+      - id: "1"
+        points: 0.75
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** À partir des données du document 1, **comparez** les deux allèles HbA et HbS, puis **déduisez** l'origine du phénotype atteint chez l'Homme. **(0.75 pt)**
+        corrige_officiel: |-
+          **Comparaison des deux allèles :**
+
+          La séquence nucléotidique est la même pour les deux allèles HbS et HbA à l'exception du deuxième nucléotide du triplet numéro 7 (T en HbA substitué par A en HbS) **(0.5 pt)**
+
+          **Déduction :** Le phénotype atteint résulte d'un allèle mutant dû à une mutation ponctuelle par substitution **(0.25 pt)**
+        reasoning: |-
+          **1. Compare triplet par triplet.** Mets ton doigt sur le triplet 1 de chaque allèle, puis le 2… Tout est pareil jusqu'au triplet **7** :
+
+          - HbA : C**T**C
+          - HbS : C**A**C
+
+          Après, tout redevient pareil.
+
+          **2. Décris la différence.** Donne trois choses : le **numéro** du triplet, la **place** du nucléotide (le deuxième), et le **changement** (T remplacé par A).
+
+          **3. Nomme la mutation.** Un nucléotide est remplacé par un autre : c'est une **substitution**. Aucun n'est ajouté ni perdu, les triplets suivants ne bougent pas.
+
+          **4. Déduis.** L'allèle HbS est un allèle **muté**. Il donne une chaîne β anormale : c'est l'origine de la maladie.
+
+          **Le piège :** s'arrêter à « les deux séquences sont différentes ». Commence par dire qu'elles sont **identiques, sauf** au triplet 7.
+      - id: "2"
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          La drépanocytose réduit fortement l'espérance de vie chez les individus homozygotes (HbS//HbS), en raison des complications chroniques (anémie, atteinte d'organes, …). D'après un rapport de l'organisation mondiale de la santé (OMS), la fréquence de l'allèle HbS a été estimée chez des populations de différentes régions de l'Afrique. Les résultats sont présentés dans le document 2.
+
+          **Document 2**
+
+          | Population | Fréquence de l'allèle HbS |
+          |---|:-:|
+          | Afrique du sud | Moins de 0.1 |
+          | Afrique équatoriale | Environ 0.63 |
+          | Afrique du nord | de 0.1 à 0.14 |
+
+          **2. Comparez** les fréquences de l'allèle (HbS) des trois populations, puis **déduisez** à propos de la répartition de la drépanocytose en Afrique. **(0.5 pt)**
+        corrige_officiel: |-
+          **Comparaison des fréquences de l'allèle (HbS) des trois populations :**
+
+          La fréquence de l'allèle (HbS) dans les deux populations d'Afrique du sud et d'Afrique du nord (ne dépassant pas 0.14) est plus faible que celle dans la population d'Afrique équatoriale (environ 0.63) **(0.25 pt)**
+
+          **Déduction :** La drépanocytose est plus répandue dans la population d'Afrique équatoriale que dans celles d'Afrique du sud et d'Afrique du nord **(0.25 pt)**
+        reasoning: |-
+          **Compare**, avec les nombres : l'Afrique équatoriale est à 0,63 environ. Les deux autres régions ne dépassent pas 0,14.
+
+          **Déduis** : plus l'allèle HbS est fréquent, plus il y a de personnes HbS//HbS, donc malades. La drépanocytose est plus répandue en **Afrique équatoriale**.
+
+          **Ce que tu écris :** une phrase de comparaison avec des chiffres, puis une phrase qui commence par « Donc ».
+
+          **Le piège :** écrire « 63 % des gens sont malades ». 0,63 est la fréquence de l'**allèle**, pas celle des malades.
+      - id: "3"
+        points: 1.75
+        revoir: pilote/genetique-populations
+        stem: |-
+          **Donnée 2 :**
+
+          Le paludisme (fièvre des marais) est une infection mortelle causée par « *Plasmodium falciparum* », un parasite très répandu en Afrique équatoriale. Une étude, menée dans une population de l'Afrique équatoriale, a estimé le taux d'infection par ce parasite, chez 5000 enfants, en fonction du génotype des individus pour le gène β globine. Le tableau du document 3 présente les résultats de cette étude.
+
+          **Document 3**
+
+          | Génotype | Nombre d'enfants | Taux d'infection (%) |
+          |:-:|:-:|:-:|
+          | **HbA//HbA** | 3 200 | 15 |
+          | **HbA//HbS** | 1 700 | 5 |
+          | **HbS//HbS** | 100 | 2 |
+
+          **3.** En vous référant à la loi de Hardy-Weinberg, **calculez** l'effectif théorique de chaque génotype dans cette population, puis **vérifiez** son état d'équilibre. **(1.75 pt)**
+
+          ***N.B :** La population est considérée en équilibre lorsque les différences entre les effectifs théoriques et les effectifs observés ne sont pas significatives (très faibles).*
+        corrige_officiel: |-
+          **Calcul des effectifs théoriques de chaque génotype dans cette population :**
+
+          **-Calcul des fréquences alléliques :** **(0.25 pt ×2)**
+
+          f(HbA) = 3200/5000 +1/2(1700/5000) = 0.81 = p
+
+          f(HbS)= 100 /5000 + 1/2 (1700/5000) = 0.19= q
+
+          **-Calcul de l'effectif théorique de chaque génotype selon la loi de H-W :** **(0.25 pt ×3)**
+
+          - L'effectif des HbA//HbA = p² × le nombre total = 0.6561× 5000 = 3280 individus.
+          - L'effectif des HbA//HbS = 2pq × le nombre total = 0.3078 × 5000 = 1539 individus.
+          - L'effectif des HbS//HbS = q² × le nombre total = 0.0361× 5000 =181 individus.
+
+          **-Vérification de l'état d'équilibre :** **(0.5 pt)**
+
+          Les effectifs théoriques sont très différents des effectifs observés donc la population étudiée n'est pas en équilibre.
+        reasoning: |-
+          Trois étapes, toujours dans cet ordre.
+
+          **1. Les fréquences des allèles.** Un homozygote compte en entier, un hétérozygote compte pour **moitié**.
+
+          - p = f(HbA) = 3200/5000 + ½ × 1700/5000 = 0,64 + 0,17 = **0,81**
+          - q = f(HbS) = 100/5000 + ½ × 1700/5000 = 0,02 + 0,17 = **0,19**
+
+          **Vérifie :** 0,81 + 0,19 = 1.
+
+          **2. Les effectifs théoriques.** On multiplie chaque fréquence par 5000.
+
+          - HbA//HbA : p² = 0,6561, donc 3280
+          - HbA//HbS : 2pq = 0,3078, donc 1539
+          - HbS//HbS : q² = 0,0361, donc 181
+
+          Mets-les à côté des effectifs observés :
+
+          | Génotype | Théorique | Observé |
+          |:-:|:-:|:-:|
+          | HbA//HbA | 3280 | 3200 |
+          | HbA//HbS | 1539 | 1700 |
+          | HbS//HbS | 181 | 100 |
+
+          **3. Compare et conclus.** Il y a plus d'hétérozygotes que prévu (1700 contre 1539), et moins de HbS//HbS (100 contre 181). Les écarts sont grands : la population **n'est pas en équilibre**.
+
+          **Le piège :** s'arrêter à p² = 0,6561. On demande des **effectifs** : multiplie par 5000.
+      - id: "4"
+        points: 0.5
+        revoir: svt/genetique-populations
+        stem: |-
+          **4.** En vous basant sur les résultats de cette étude, **déterminez** la relation entre le génotype des individus et le taux d'infection par le paludisme. **(0.5 pt)**
+        corrige_officiel: |-
+          **Relation entre le génotype des individus et le taux d'infection par le paludisme (acceptez toute réponse logique) :**
+
+          Le taux d'infection par le paludisme diminue en présence de l'allèle HbS dans le génotype de l'individu.
+        reasoning: |-
+          Lis la dernière colonne du document 3, dans l'ordre des génotypes :
+
+          - aucun HbS : **15 %** d'infectés ;
+          - un HbS : **5 %** ;
+          - deux HbS : **2 %**.
+
+          Plus il y a d'allèles HbS, moins il y a d'infections. L'allèle HbS **protège** contre le paludisme.
+
+          **Ce que tu écris :** la relation, puis les trois nombres qui la montrent.
+
+          **Le piège :** comparer les **nombres d'enfants** (3200, 1700, 100). Ils disent combien d'enfants ont ce génotype, pas combien sont infectés. Prends le **taux**.
+      - id: "5"
+        points: 1.5
+        revoir: svt/genetique-populations
+        stem: |-
+          **5.** En vous basant sur les données précédentes, **montrez** l'effet de la mutation et de la sélection naturelle exercé par la drépanocytose et le paludisme sur la structure génétique des populations de l'Afrique. **(1.5 pt)**
+        corrige_officiel: |-
+          **Effet de la mutation :**
+
+          - La mutation ponctuelle a augmenté la diversité génétique dans la population par l'apparition d'un nouvel allèle HbS. **(0.5pt)**
+
+          **Effet de la sélection naturelle :**
+
+          - **La drépanocytose :** exerce une sélection naturelle négative sur les individus portant l'allèle HbS, ce qui diminue la diversité génétique au sein de la population **(0.25 pt)**
+          - **Le paludisme :** exerce une sélection naturelle positive sur les individus portant l'allèle HbS et une sélection naturelle négative sur les individus portant l'allèle HbA **(0.25 x 2 pt)**
+
+          L'effet combiné de ces facteurs maintient la diversité génétique au sein des populations de l'Afrique **(0.25 pt)**
+        reasoning: |-
+          C'est la question de synthèse. Fais quatre petits paragraphes, un par idée.
+
+          **1. La mutation (0,5 pt).** Elle a créé un **nouvel allèle**, HbS (question 1). Il y a deux allèles au lieu d'un : la diversité génétique **augmente**.
+
+          **2. La drépanocytose (0,25 pt).** Les HbS//HbS vivent moins longtemps et ont moins d'enfants. Ils transmettent moins HbS. La sélection joue **contre** HbS. Seule, elle ferait reculer HbS : la diversité génétique **diminuerait**.
+
+          **3. Le paludisme (0,5 pt).** Les porteurs de HbS sont moins infectés (question 4).
+
+          - Il **favorise** les porteurs de HbS : sélection positive.
+          - Il **défavorise** les HbA//HbA, les plus infectés : sélection négative.
+
+          **4. Le bilan (0,25 pt).** Une maladie enlève HbS, l'autre le garde. Les deux effets se compensent : les **deux allèles restent** dans la population. La diversité est maintenue.
+
+          **Le lien avec la question 3 :** les plus avantagés sont les **hétérozygotes** HbA//HbS. Ils n'ont pas la forme grave de la drépanocytose, et ils résistent mieux au paludisme. C'est pour cela qu'ils sont plus nombreux que prévu.
+
+          **Le piège :** dire que la sélection fait toujours disparaître un allèle. Ici, elle le **conserve**.

@@ -1890,3 +1890,200 @@ entries:
           **Ce qu'on écrit.** La cause (pression et température), les deux transformations avec le numéro de la réaction, puis l'origine de l'eau.
 
           **Le piège :** répondre que l'eau vient directement de la mer. Elle sort des **minéraux** de la croûte océanique, pendant le métamorphisme.
+
+  # 2023, session normale, filière Sciences Physiques : l'exercice 4 (massif de l'Arize, Pyrénées).
+  - id: bk-2023-n-x4-pc
+    title: "Le massif de l'Arize et ses cinq roches"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 4"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Physiques, code NS 34F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-normale-sujet.pdf)
+        ; corrigé NR 34F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 0,5 + 1 + 1,5 + 1 + 1 = 5. La coupe, la
+        carte, le diagramme et les géothermes sont redessinés d'après les tracés du sujet ; le document 3 est servi en tableau.
+        Sur la coupe, le motif ondulé n'a pas de légende dans le sujet : il est gardé sans nom. Coquilles gardées :
+        « Micashiste », « représentes », « celle de du gneiss », « Données 5 », « qu'a subit », « Chl » et « Chlor », « Mus » et « Musc » ; dans le corrigé,
+        « présences des plis », « composition minéralogiques », « a subit ».
+    note_maison: |-
+      **Un motif sans nom.** Sur la coupe (document 1), les zones à petites vagues ne sont pas dans la légende du sujet. Tu n'en as pas besoin pour répondre. Ne les prends pas pour des plis : les plis sont les gros traits ondulés dans le schiste.
+    intro: |-
+      La formation des chaînes de montagnes laisse de nombreux indices tectoniques et pétrographiques. Afin de montrer l'importance de ces indices dans la reconstitution de l'histoire géologique d'une région on présente les données suivantes :
+
+      **Donnée 1 :** Le massif de l'Arize est situé dans les Pyrénées (chaîne de montagnes récente).
+
+      Les chercheurs proposent que la région de l'Arize a connu une collision entre deux croûtes continentales. Le document 1 présente une coupe géologique simplifiée de cette région.
+
+      [[figure:2023-n-pc-x4-document-1]]
+
+      **Document 1**
+    questions:
+      - id: "1"
+        points: 0.5
+        stem: |-
+          **1.** A partir des données du document 1, **dégager** les indices tectoniques de cette collision et **donner** leur signification. **(0.5 pt)**
+        corrige_officiel: |-
+          - **Indices tectoniques** : présences des plis, des failles et des chevauchements. **(0.25)**
+          - **Signification :** la région a subi une compression (accepter zone de rapprochement). **(0.25)**
+        reasoning: |-
+          **« Tectonique »** veut dire : ce qui montre que les roches ont été **déformées**. Lis la légende de la coupe, puis retrouve chaque signe dessus.
+
+          - les **plis** : les couches ondulées dans le schiste, à gauche ;
+          - les **failles** et les **chevauchements** : les traits obliques, avec leurs demi-flèches.
+
+          **Leur signification.** Pour plisser une feuille de papier, tu la pousses des deux côtés. Pour les roches, c'est pareil : elles ont été **comprimées**. Les deux croûtes se sont **rapprochées**.
+
+          **L'oubli fréquent :** la signification. Elle vaut la moitié des points.
+
+          **Le piège :** citer le granite ou le schiste. Ce sont des **roches**, pas des déformations.
+      - id: "2"
+        points: 1
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **Donnée 2 :** Afin de vérifier la proposition des chercheurs, une étude de cinq roches du massif de l'Arize a été réalisée. Le document 2 présente un extrait simplifié d'une carte géologique de ce massif. Le tableau du document 3 montre certains minéraux index des roches de ce massif.
+
+          [[figure:2023-n-pc-x4-document-2]]
+
+          **Document 2**
+
+          | Minéraux index \ Les roches | $R1$ | $R2$ | $R3$ | $R4$ | $R5$ |
+          |---|:-:|:-:|:-:|:-:|:-:|
+          | Chlorite | + | - | - | - | - |
+          | Biotite | - | + | + | + | + |
+          | Andalousite | + | + | + | - | - |
+          | Muscovite | - | + | + | - | - |
+          | Sillimanite | - | - | - | + | + |
+          | Feldspath potassique | - | - | - | + | + |
+
+          \+ : Présence du minéral.
+
+          \- : Absence du minéral.
+
+          **Document 3**
+
+          **2.** A partir des données du document 3, **déterminer** les changements de la composition minéralogique en passant de $R1$ à $R2$ et de $R3$ à $R4$. **(1 pt)**
+        corrige_officiel: |-
+          **Les changements de la composition minéralogiques** :
+
+          - En passant de la roche $R1$ à la roche $R2$ : disparition de la chlorite et apparition de la biotite et de la muscovite. **(0.5)**
+          - En passant de la roche $R3$ à la roche $R4$ : disparition de l'andalousite et de la muscovite et apparition de la sillimanite et du feldspath potassique. **(0.5)**
+        reasoning: |-
+          Compare **deux colonnes** seulement, ligne par ligne. Un + qui devient − : le minéral **disparaît**. Un − qui devient + : il **apparaît**.
+
+          **De $R1$ à $R2$ :**
+
+          - disparaît : la **chlorite** ;
+          - apparaissent : la **biotite** et la **muscovite** ;
+          - l'andalousite reste.
+
+          **De $R3$ à $R4$ :**
+
+          - disparaissent : l'**andalousite** et la **muscovite** ;
+          - apparaissent : la **sillimanite** et le **feldspath potassique** ;
+          - la biotite reste.
+
+          **Le piège :** comparer $R2$ à $R3$. Le tableau y est identique, et la question ne le demande pas.
+      - id: "3"
+        points: 1.5
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **Donnée 3 :** A partir de la composition minéralogique des roches de ce massif, les chercheurs ont pu déterminer les conditions de pression et de température dans lesquelles sont formées ces roches. Le document 4 présente l'emplacement des roches de ce massif selon les conditions de pression et de température ainsi que les domaines de stabilité de certains minéraux index.
+
+          [[figure:2023-n-pc-x4-document-4]]
+
+          **Document 4**
+
+          **3. En exploitant** les données des documents 3 et 4, **expliquer** les changements observés dans la composition minéralogique en passant de la roche $R1$ à $R2$ et de $R3$ à $R4$. **(1.5 pt)**
+        corrige_officiel: |-
+          **Explication**:
+
+          - De $R1$ à $R2$ : augmentation de la température et de la pression → passage du domaine de stabilité de la chlorite vers le domaine de stabilité de la biotite et de la muscovite → disparition de la chlorite et apparition de la biotite et de la muscovite. **(0.75)**
+          - De $R3$ à $R4$ : augmentation de la température et de la pression → passage des domaines de stabilité de l'andalousite et de la muscovite vers les domaines de stabilité de la sillimanite et du feldspath potassique → disparition de l'andalousite et de la muscovite et apparition de la sillimanite et du feldspath potassique. **(0.75)**
+        reasoning: |-
+          **L'idée.** Un minéral n'existe que dans son **domaine de stabilité**, une zone du diagramme. Si la roche change de zone, le minéral se transforme en un autre.
+
+          Pour chaque passage, réponds à trois questions : que font T et P ? Quelle courbe est traversée ? Quel minéral remplace quel autre ?
+
+          **De $R1$ à $R2$.**
+
+          - T monte (environ 350 → 440 °C) et P monte (environ 0,2 → 0,27 GPa).
+          - On traverse la courbe **1**.
+          - On quitte le domaine de la **chlorite**. On entre dans celui de la **biotite** et de la **muscovite**.
+
+          **De $R3$ à $R4$.**
+
+          - T monte (environ 500 → 660 °C) et P monte (environ 0,3 → 0,4 GPa).
+          - On traverse une courbe **2** : l'**andalousite** laisse la place à la **sillimanite**.
+          - On traverse la courbe **3** : la **muscovite** laisse la place au **feldspath potassique**.
+
+          **Le piège :** oublier que l'axe de la pression descend. Plus un point est **bas**, plus la pression est **forte**.
+
+          **L'oubli fréquent :** de $R3$ à $R4$, il y a **deux** courbes à citer.
+      - id: "4"
+        points: 1
+        revoir: svt/granitisation-deformation
+        stem: |-
+          **Donnée 4 :** La migmatite $R5$ est caractérisée par deux structures : une structure qui ressemble à celle de du gneiss et une structure qui ressemble à celle du granite (roche magmatique).
+
+          **4. En se basant** sur le document 4, sur vos connaissances et sachant que la migmatite provient du gneiss, **expliquer** le mode de formation de la migmatite. **(1pt)**
+        corrige_officiel: |-
+          **Explication du mode de formation de la migmatite** :
+
+          Augmentation de la température et de la pression de la roche $R4$ (de structure foliée) → Dépassement de la courbe 4 et fusion partielle (anatexie) → Formation d'un mélange de magma et de fragments solides (gneiss) → refroidissement lent du magma en profondeur et formation de la migmatite (structure foliée-grenue). **(1)**
+        reasoning: |-
+          Le gneiss est la roche **$R4$**, la migmatite la roche **$R5$**. Regarde la courbe **4** : elle sépare le solide du début de la fusion. $R4$ est juste **avant**, $R5$ est juste **après**.
+
+          Raconte dans l'ordre :
+
+          1. la température et la pression du gneiss $R4$ **augmentent** ;
+          2. la courbe 4 est franchie : une **partie** de la roche fond. C'est l'**anatexie** ;
+          3. on a un mélange : du **magma** et du gneiss resté **solide** ;
+          4. le magma refroidit **lentement**, en profondeur, et cristallise.
+
+          **Relie aux deux structures de l'énoncé :**
+
+          - la partie qui n'a pas fondu garde les feuillets du **gneiss** : structure foliée ;
+          - la partie qui a fondu ressemble au **granite** : structure grenue, à gros cristaux.
+
+          **Le piège :** écrire que tout le gneiss a fondu. On aurait alors un granite, sans feuillets. La fusion est **partielle**.
+      - id: "5"
+        points: 1
+        stem: |-
+          **Données 5 :** Les roches de $R1$ à $R5$ gardent, par leurs compositions minéralogiques, une mémoire des conditions de pression et de température qu'a subit la région de l'Arize. Afin d'expliquer l'évolution de ces conditions, le document 5 montre le gradient géothermique dans différentes zones du globe terrestre.
+
+          [[figure:2023-n-pc-x4-document-5]]
+
+          **Document 5**
+
+          **5. En exploitant** les documents 4 et 5, **dégager** les conditions de pression et de température dans lesquelles s'est formée chacune des roches ($R1$, $R3$ et $R5$) et **justifier** que cette région a connu une collision. **(1 pt)**
+        corrige_officiel: |-
+          - **les conditions de température et de pression** dans lesquelles se sont formées les roches de la région d'Arize:
+
+          | | $R1$ | $R3$ | $R5$ |
+          |---|:-:|:-:|:-:|
+          | Pression GPa | 0.2 | 0.3 | 0.5 |
+          | Température °C | 350 | 500 | 700 |
+
+          **(0.25 pt x 3)**
+
+          - La projection de ces valeurs de conditions de pression et de température sur le graphe du document 5 montre que cette région a subit une collision **(0.25 pt)**
+        reasoning: |-
+          **1. Lis les trois points sur le document 4.** Monte tout droit pour la température, va tout droit à gauche pour la pression.
+
+          - $R1$ : environ 350 °C et 0,2 GPa
+          - $R3$ : environ 500 °C et 0,3 GPa
+          - $R5$ : environ 700 °C et 0,5 GPa
+
+          **2. Place ces trois points sur le document 5.** Attention à l'axe : on passe de 0 à 200 sans lire 100. Les trois tombent sur la bande la plus **haute**, ou tout près de son bord : c'est le **géotherme de collision**.
+
+          **3. Vérifie avec les autres bandes.** À 0,5 GPa, on lit entre 300 et 400 °C sur le géotherme normal, et moins encore sur celui de subduction. $R5$ est à **700 °C** : seule la collision convient.
+
+          **4. Conclus.** Les roches se sont formées dans les conditions d'une collision. Les chercheurs avaient raison.
+
+          **Le piège :** affirmer « il y a eu collision » sans parler de la **projection** sur le document 5. C'est elle la preuve.

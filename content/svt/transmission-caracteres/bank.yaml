@@ -5369,3 +5369,382 @@ entries:
           **La carte.** Un trait pour le chromosome, deux repères pour les deux gènes, et la distance entre eux. Écris une échelle : par exemple, 1 cm pour 5 cMg, soit environ 5,7 cm.
 
           **Le piège :** mettre p+ et n+ sur la carte. Une carte place des **gènes** (couleur des yeux, couleur du corps), pas des allèles.
+
+  # 2026, session normale, filière SM-A : l'exercice 1. `examen_seul` : les questions 1 et 2 portent sur le cycle.
+  - id: bk-2026-n-x1-sma
+    title: "Un champignon du sol, puis la fève"
+    examen_seul: true
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière Sciences Mathématiques A, code NS 36F, pages imprimées 4 à 6 sur 10 (PDF numérisé,
+        relayé par svtsciences.com ; adresses dans docs/sujets/svt/epreuve-2026-normale-filiere-sm-a.md) ; corrigé RA 36F,
+        pages 1 et 2 sur 4. Barème : 1 + 1 + 1 + 2 (1 + 1) = 5. Coquille gardée : « une série de mitose ». Document 1
+        redessiné en schéma : mêmes étapes, mêmes mots, mêmes flèches. Figure du cycle du corrigé redessinée. Sur le corrigé,
+        la photo coupe trois fins de ligne (« descendants », « pour », « couleur ») ; elles sont complétées.
+    note_maison: |-
+      **Question 1 : ce que l'énoncé ne dit pas.** Il écrit que les cellules (b₁) et (b₂) sont libérées « par mitoses », mais il ne dit rien pour les cellules (a). C'est à toi de trouver la **méiose** : le thalle (I) est à 2n et les cellules (a) donnent un thalle à n.
+
+      **« Conditions défavorables »** ne change rien au cycle : cela dit seulement à quel moment le thalle (I) forme les structures (A).
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Pour mettre en évidence les rôles de la méiose et de la fécondation dans la transmission des caractères héréditaires et la diversité génétique, on propose les données suivantes :
+
+      **Donnée 1 :**
+
+      Les *Allomyces* sont des champignons, de formule chromosomique 2n=16, qui jouent un rôle dans la fertilité du sol. Dans les conditions défavorables, le thalle (I) produit des structures (A) qui libèrent des cellules flagellées (a). Ces cellules germent pour former des thalles (II). Le thalle (II) produit des structures (B₁) et (B₂) qui libèrent respectivement, par mitoses, des cellules flagellées (b₁) et (b₂). L'union des deux cellules (b₁) et (b₂) donne une cellule (c) qui forme, suite à une série de mitose, le thalle (I). Le document 1 représente le cycle de développement d'un Allomyces.
+
+      [[figure:2026-n-sma-x1-document-1]]
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/cycles
+        stem: |-
+          **1.** À partir des données précédentes, **déterminez en justifiant** votre réponse, le rôle et la formule chromosomique des deux thalles I et II. **(1 pt)**
+        corrige_officiel: |-
+          **Le rôle et la formule chromosomique des deux thalles :**
+
+          - **Thalle I :** génération sporogène diploïde « 2n=16 » car il produit des spores haploïdes par méiose (acceptez toute réponse correcte) **(0.5 pt)**
+          - **Thalle II :** génération gamétogène haploïde « n=8 » car il produit des gamètes par mitose (acceptez toute réponse correcte) **(0.5 pt)**
+        reasoning: |-
+          **1. Cherche d'abord la fécondation.** « L'union des deux cellules (b₁) et (b₂) donne une cellule (c). » Deux cellules qui s'unissent : ce sont des **gamètes**. Donc (c) est le **zygote**, à 2n.
+
+          **2. Suis le cycle à partir de (c).**
+
+          - (c) fait des mitoses et donne le thalle (I). Une mitose ne change pas le nombre de chromosomes : le thalle (I) est à **2n = 16**.
+          - Le thalle (II) donne les gamètes « par mitoses ». Un gamète est à n, donc le thalle (II) est à **n**. 16 ÷ 2 = 8 : **n = 8**.
+
+          **3. Où est la méiose ?** On passe de 2n (thalle I) à n (thalle II). Entre les deux, il y a la structure (A) et les cellules (a). La **méiose** a lieu là. Les cellules (a) germent sans s'unir : ce sont des **spores**.
+
+          **4. Le rôle.** C'est ce que chaque thalle produit :
+
+          - thalle (I) : des spores, il est **sporogène** ;
+          - thalle (II) : des gamètes, il est **gamétogène**.
+
+          **Ce que tu écris, pour chacun :** le rôle, la formule, puis « car il produit… par… ».
+
+          **Le piège :** croire que (a) est un gamète parce qu'elle nage, comme (b₁). Regarde ce qu'elle **fait** : elle germe toute seule.
+      - id: "2"
+        points: 1
+        revoir: pilote/cycles
+        stem: |-
+          **2. Réalisez** le cycle chromosomique de ce champignon et **déduisez** son type. **(1 pt)**
+        corrige_officiel: |-
+          **Cycle chromosomique du champignon :** **(0.75 pt)**
+
+          [[figure:2026-n-sma-x1-corrige-cycle]]
+
+          **Type de cycle :** cycle haplodiplophasique **(0.25 pt)**
+        reasoning: |-
+          **1. Trace un cercle et place les deux moments clés**, face à face.
+
+          - La **méiose**, à gauche : de 2n à n.
+          - La **fécondation**, à droite : de n à 2n.
+
+          **2. Trace les deux moitiés.**
+
+          - En haut, de la méiose à la fécondation : **trait simple**, phase à n. Écris « Thalle II (n) ».
+          - En bas, de la fécondation à la méiose : **trait double**, phase à 2n. Écris « Thalle I (2n) ».
+
+          **3. Place les cellules.** (a) juste après la méiose. (b₁) et (b₂) juste avant la fécondation. (c) juste après.
+
+          **4. La légende.** Dis ce que veulent dire le trait simple et le trait double.
+
+          **5. Le type.** Il y a un vrai organisme à n, le thalle II, **et** un vrai organisme à 2n, le thalle I. Le cycle est **haplodiplophasique**.
+
+          **Le piège :** ne dessiner qu'une ligne qui arrive à la fécondation. Il faut **deux** gamètes, (b₁) et (b₂).
+      - id: "3"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **Donnée 2 :**
+
+          La fève (*Vicia faba*) est une plante d'une valeur économique importante. Parmi les caractères héréditaires étudiés chez cette plante : la taille de la plante et la couleur des feuilles.
+
+          Des croisements ont été réalisés entre des plantes de fève de différents phénotypes :
+
+          - Plantes (PL₁) de grande taille et à feuilles vert foncé.
+          - Plantes (PL₂) de grande taille et à feuilles vert clair.
+          - Plantes (PL₃) de petite taille et à feuilles vert foncé.
+          - Plantes (PL₄) de petite taille et à feuilles vert clair.
+
+          **Premier croisement (PL₁ × PL₁) :** Ce croisement a donné des plantes de différents phénotypes, parmi elles des plantes de petite taille et à feuilles vert clair.
+
+          **3. Déterminez** en **justifiant** votre réponse, la relation de dominance entre les allèles de chaque gène. **(1 pt)**
+        corrige_officiel: |-
+          **- Relation de dominance avec justification :**
+
+          - L'allèle responsable de la grande taille des plantes est dominant et l'allèle responsable de la petite taille est récessif **(0.25pt)**
+          - L'allèle responsable de la couleur vert foncé des feuilles est dominant et l'allèle responsable de la couleur vert clair est récessif **(0.25pt)**
+
+          **Justification :** La présence des plantes de petites tailles à feuilles vert clair parmi les descendants des plantes (PL₁) **(0.5 pt)**
+        reasoning: |-
+          **Ce qu'on lit.** Les deux parents sont PL₁ : **grands**, à feuilles **vert foncé**. Parmi leurs descendants, il y a des plantes **petites**, à feuilles **vert clair**.
+
+          **Ce qu'on en déduit.** Ces deux caractères ne se voyaient pas chez les parents. Pourtant, ce sont les parents qui ont donné les allèles. Ils les portaient donc **cachés**. Un allèle caché est **récessif**.
+
+          - Petite taille : récessif. Grande taille : **dominant**.
+          - Vert clair : récessif. Vert foncé : **dominant**.
+
+          **Ce que tu écris :** les deux relations, une par gène, puis « car deux plantes PL₁ ont donné des plantes petites à feuilles vert clair ». Cette phrase rapporte la **moitié** des points.
+
+          **Le piège :** parler de la première loi de Mendel. Ici, les descendants ne se ressemblent pas tous : les parents PL₁ ne sont **pas** de race pure.
+      - id: "4a"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **Deuxième croisement (PL₂ × PL₃)**, ce croisement a donné :
+
+          - 25% des plantes de grande taille et à feuilles vert clair.
+          - 25% des plantes de petite taille et à feuilles vert foncé.
+          - 25% des plantes de grande taille et à feuilles vert foncé.
+          - 25% des plantes de petite taille et à feuilles vert clair.
+
+          **Troisième croisement (PL₁ × PL₄)**, ce croisement a donné :
+
+          - 49% des plantes de grande taille et à feuilles vert clair.
+          - 49% des plantes de petite taille et à feuilles vert foncé.
+          - 1% des plantes de grande taille et à feuilles vert foncé.
+          - 1% des plantes de petite taille et à feuilles vert clair.
+
+          **4.** À partir des données du deuxième et du troisième croisement :
+
+          **a. Déterminez** en **justifiant** votre réponse, le génotype de chacune des plantes (PL₁), (PL₂) et (PL₃). **(1pt)**
+
+          ***Utilisez les symboles :***
+
+          - ***(G)** et **(g)** pour les allèles du gène responsable de la taille des plantes.*
+          - ***(F)** et **(f)** pour les allèles du gène responsable de la couleur des feuilles.*
+        corrige_officiel: |-
+          **a. Le génotype de chacune des plantes (PL₁), (PL₂) et (PL₃) :**
+
+          - **le génotype de (PL₁) :** Le troisième croisement est un test cross entre des plantes (PL₄) aux phénotypes récessifs [g,f] et des plantes (PL₁) aux phénotypes dominants [G,F], qui a donné quatre phénotypes avec des proportions différentes : deux majoritaires ( [G,f] et [g,F] ) et deux minoritaires ( [G,F] et [g,f]) **(0.25 pt)**
+          - Donc la plante (PL₁) est hybride et les deux gènes étudiés sont liés. Son génotype est : Gf//gF. **(0.25 pt)**
+          - **Le génotype des plantes (PL₂) et (PL₃) :** Le deuxième croisement a donné parmi les descendants des plantes de phénotypes doubles récessifs [g , f], donc les plantes (PL₂) sont hétérozygotes pour le caractère "taille de la plante" et les plantes (PL₃) sont hétérozygotes pour le caractère " couleur des feuilles" **(0.25 pt)**
+          - Donc les génotypes sont : (PL₂) : Gf//gf et (PL₃) : gF//gf **(0.25pt)**
+        reasoning: |-
+          Commence par le **troisième** croisement : c'est lui qui dit si les gènes sont liés.
+
+          **PL₁, avec le troisième croisement.**
+
+          - PL₄ est petite, vert clair : [g,f], tout est récessif. C'est un **croisement-test**. Les descendants montrent donc directement les gamètes de PL₁.
+          - Il y a **quatre** sortes de descendants. PL₁ fait donc quatre sortes de gamètes : elle est hétérozygote pour les **deux** gènes.
+          - On lit 49 %, 49 %, 1 %, 1 %. Si les gènes étaient indépendants, on aurait 25 % partout. Les deux gènes sont **liés**.
+          - Les gamètes les plus nombreux sont les gamètes parentaux : **G f** (grande, vert clair) et **g F** (petite, vert foncé). Ce sont les deux chromosomes de PL₁ : **Gf//gF**.
+
+          **PL₂ et PL₃, avec le deuxième croisement.**
+
+          - Des descendants sont [g,f] : ils ont reçu **g f** de **chacun** des deux parents.
+          - PL₂ est grande, vert clair. Vert clair est récessif : f des deux côtés. Elle porte aussi g, donc **Gf//gf**.
+          - PL₃ est petite, vert foncé : g des deux côtés. Elle porte aussi f, donc **gF//gf**.
+
+          **Le piège :** écrire PL₁ = GF//gf, par habitude. Avec GF//gf, les plantes les plus nombreuses seraient [G,F] et [g,f]. Ici, ce sont les plus **rares**.
+
+          **Autre piège :** conclure « gènes indépendants » à cause des quatre fois 25 % du deuxième croisement. Ce n'est pas un croisement-test. Le troisième croisement tranche.
+      - id: "4b"
+        points: 1
+        revoir: pilote/transmission
+        stem: |-
+          **b.** À l'aide d'un échiquier de croisement, **réalisez** l'interprétation chromosomique des résultats du deuxième croisement. **(1pt)**
+        corrige_officiel: |-
+          **b. Interprétation chromosomique des résultats du deuxième croisement :**
+
+          | | PL₂ | × | PL₃ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes : | [G , f] | | [g , F] |
+          | Génotypes : | $\dfrac{G\ f}{\overline{\,g\ \ f\,}}$ | | $\dfrac{g\ F}{\overline{\,g\ \ f\,}}$ |
+
+          Gamètes : **(0.25 pt)**
+
+          - PL₂ : ½ $\underline{G\ f}$ ; ½ $\underline{g\ f}$
+          - PL₃ : ½ $\underline{g\ F}$ ; ½ $\underline{g\ f}$
+
+          Échiquier de croisement : **(0.5 pt)**
+
+          | γ PL₂ \ γ PL₃ | ½ $\underline{g\ F}$ | ½ $\underline{g\ f}$ |
+          |:-:|:-:|:-:|
+          | ½ $\underline{G\ f}$ | $\dfrac{G\ f}{\overline{\,g\ \ F\,}}$ ¼ [G, F] | $\dfrac{g\ f}{\overline{\,G\ \ f\,}}$ ¼ [G, f] |
+          | ½ $\underline{g\ f}$ | $\dfrac{g\ F}{\overline{\,g\ \ f\,}}$ ¼ [g, F] | $\dfrac{g\ f}{\overline{\,g\ \ f\,}}$ ¼ [g, f] |
+
+          Descendance : ¼ [G, F] ; ¼ [G, f] ; ¼ [g, F] et ¼ [g, f] **(0.25 pt)**
+        reasoning: |-
+          Suis toujours le même ordre : phénotypes, génotypes, gamètes, échiquier, descendance.
+
+          **1. Les génotypes** viennent de la question a : PL₂ est Gf//gf, PL₃ est gF//gf.
+
+          **2. Les gamètes.** Chaque parent a deux chromosomes, donc deux sortes de gamètes, ½ chacune.
+
+          - PL₂ : G f ou g f.
+          - PL₃ : g F ou g f.
+
+          **Et le crossing-over ?** Il ne change rien ici. Dans PL₂, les deux chromosomes portent **f** : échanger f contre f ne crée rien de nouveau. C'est pareil pour g dans PL₃.
+
+          **3. L'échiquier.** 2 × 2 = 4 cases, ½ × ½ = **¼** chacune.
+
+          **4. La descendance.** ¼ de chaque phénotype, soit 25 %.
+
+          **Compare avec l'énoncé :** il donne quatre fois 25 %. L'interprétation est juste. Écris cette phrase sur ta copie.
+
+          **Le piège :** donner quatre sortes de gamètes à chaque parent. PL₂ et PL₃ ne sont hétérozygotes que pour **un** gène.
+
+  # 2023, session normale, filière Sciences Physiques : l'exercice 3 (le pelage des chats).
+  - id: bk-2023-n-x3-pc
+    title: "Le pelage des chats : la couleur et la taille des poils"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 3"
+    bareme_total: 2.5
+    duration_min: 15
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Physiques, code NS 34F, pages 4 et 5 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-normale-sujet.pdf)
+        ; corrigé NR 34F, pages 2 et 3 sur 4 (même adresse, « corrige »). Barème : 0,5 + 1 + 1 = 2,5. Les tableaux des
+        deux croisements sont servis debout, mêmes mots. Dans le corrigé, la flèche entre les génotypes et les gamètes
+        n'est pas reprise. Coquilles du corrigé gardées : « chromosomes différents », « les 2 gènes sont indépendant », « refutée ».
+    note_maison: |-
+      **Les symboles.** Le corrigé écrit les allèles de la couleur **sous** le X. Ton professeur les écrit peut-être en haut : $X^{N}$, $X^{O}$. Les deux écritures sont justes. Garde la même partout.
+
+      **Un mâle n'est jamais bicolore ici.** Il n'a qu'un seul X, donc un seul allèle de la couleur : noir **ou** orange.
+    intro: |-
+      Dans le cadre de l'étude de la transmission des caractères héréditaires chez les diploïdes, on propose l'étude de la transmission de deux caractères chez les chats :
+
+      - la couleur du pelage : couleur orange ou couleur noire ou bicolore.
+      - la taille des poils : poils longs ou poils ras (très courts).
+
+      Deux croisements entre des parents de races pures ont été réalisés.
+
+      | | **Croisement 1** |
+      |---|---|
+      | **Parents** | Mâle de couleur orange et à poils longs |
+      | | X |
+      | | Femelle de couleur noire et à poils ras |
+      | **Descendance** | - 50% mâles de couleur noire à poils ras |
+      | | - 50% femelles bicolores à poils ras |
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **1. En exploitant** les résultats de ce croisement, **déterminer** le type de dominance pour chaque gène. **Justifier** la réponse. **(0.5pt)**
+        corrige_officiel: |-
+          **Type de dominance :**
+
+          - Pour le gène codant la couleur du pelage : Apparition d'un phénotype intermédiaire au niveau de la descendance (pelage bicolore). → codominance entre l'allèle codant la couleur orange (O) et l'allèle codant la couleur noire du pelage (N) **(0.25)**
+          - Pour le gène codant la taille des poils : le phénotype de la descendance est parental (poils ras) → dominance complète : l'allèle codant les poils ras est dominant (R) et l'allèle codant les poils longs est récessif (ℓ). **(0.25)**
+        reasoning: |-
+          Un gène à la fois. Pose toujours la même question : à qui ressemblent les descendants ?
+
+          **La couleur.** Les femelles sont **bicolores** : ni comme le père, ni comme la mère. On voit l'orange **et** le noir. Les deux allèles s'expriment : c'est la **codominance**.
+
+          **La taille des poils.** Un parent a les poils longs, l'autre les poils ras. **Tous** les descendants ont les poils **ras**. L'allèle « ras » cache l'allèle « long » : c'est la **dominance complète**. Ras est dominant (**R**), long est récessif (**ℓ**).
+
+          **Le piège :** regarder les mâles pour la couleur. Ils sont noirs, et on croit que le noir domine. Ce sont les femelles bicolores qui donnent la réponse. La question 2 dira pourquoi les mâles sont différents.
+      - id: "2"
+        points: 1
+        revoir: pilote/heredite-sexe
+        stem: |-
+          Afin d'expliquer la relation entre les deux gènes étudiés, deux hypothèses ont été proposées :
+
+          - **Hypothèse 1 :** Les deux gènes étudiés sont liés et portés par le même chromosome X.
+          - **Hypothèse 2 :** Les deux gènes étudiés sont indépendants, l'un est porté par le chromosome X et l'autre est porté par un autosome.
+
+          Pour vérifier les hypothèses proposées, un deuxième croisement entre des parents de races pures a été réalisé. Le tableau ci-dessous présente les résultats obtenus.
+
+          | | **Croisement 2** |
+          |---|---|
+          | **Parents** | Mâle de couleur noire et à poils ras |
+          | | X |
+          | | Femelle de couleur orange et à poils longs |
+          | **Descendance** | - 50% mâles de couleur orange à poils ras |
+          | | - 50% femelles bicolores à poils ras |
+
+          **2. En se basant** sur les deux croisements, **montrer** que les deux gènes étudiés sont indépendants, puis **vérifier** les deux hypothèses proposées. **(1pt)**
+        corrige_officiel: |-
+          **Les deux gènes étudiés sont indépendants :**
+
+          - Pour le caractère de la couleur du pelage (accepter les arguments tels que) : la 1ère loi de Mendel n'est pas vérifiée ; les deux croisements donnent des résultats différents ; au niveau de la descendance, on a une différence phénotypique entre les mâles et les femelles) → Le gène codant la couleur du pelage est lié au sexe et porté par le chromosome X **(0.25)**
+          - Pour le caractère de la taille des poils (accepter les arguments tels que) : la 1ère loi de Mendel est vérifiée au niveau des deux croisements ; le croisement réciproque a donné les mêmes résultats → Le gène codant la taille des poils est porté par un autosome **(0.25)**
+          - Les deux gènes sont portés par deux paires de chromosomes différents → les 2 gènes sont indépendant **(0.25)**
+
+          L'hypothèse (2) est validée et l'hypothèse (1) est refutée **(0.25)**
+        reasoning: |-
+          Le croisement 2 est l'**inverse** du croisement 1 : on a échangé le père et la mère. Compare les descendants, un caractère à la fois.
+
+          | | Croisement 1 | Croisement 2 |
+          |---|:-:|:-:|
+          | Couleur des mâles | noire | orange |
+          | Couleur des femelles | bicolore | bicolore |
+          | Taille des poils | ras | ras |
+
+          1. **La couleur change.** Les mâles ont la couleur de leur **mère**. C'est normal si le gène est sur le X : un mâle reçoit son X de sa mère. Le gène de la couleur est porté par **X**.
+          2. **La taille des poils ne change pas.** Tous ont les poils ras, mâles et femelles, dans les deux croisements. Le sexe ne joue aucun rôle : ce gène est sur un **autosome**.
+          3. **Conclus.** Un gène sur X, l'autre sur un autosome : deux chromosomes différents. Les gènes sont **indépendants**.
+          4. **Vérifie.** L'hypothèse 2 est **validée**, l'hypothèse 1 est **rejetée**.
+
+          **Pour t'en convaincre :** si le gène des poils était aussi sur X, les mâles du croisement 2 auraient reçu l'allèle « long » de leur mère. Ils auraient les poils **longs**. Or ils ont les poils ras.
+
+          **L'oubli fréquent :** écrire un verdict pour **chaque** hypothèse.
+      - id: "3"
+        points: 1
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **3. En se basant** sur un échiquier de croisement, **réaliser** l'interprétation chromosomique du croisement 2. **(1 pt)**
+
+          **Utiliser** les symboles suivants :
+
+          - **N** ou **n** pour l'allèle responsable de la couleur noire et **O** ou **o** pour l'allèle responsable de la couleur orange.
+          - **L** ou **ℓ** pour l'allèle responsable des poils longs et **R** ou **r** pour l'allèle responsable des poils ras.
+        corrige_officiel: |-
+          **Interprétation chromosomique du deuxième croisement :**
+
+          | Parents : | ♂ P1 | X | ♀ P2 |
+          |---|:-:|:-:|:-:|
+          | Phénotypes : | [N , R] | | [O , ℓ] |
+          | Génotypes : | $X_{N}Y$ R//R | | $X_{O}X_{O}$ ℓ//ℓ |
+          | Gamètes : | $X_{N}$ R/ 50% ; $Y$ R/ 50% | | $X_{O}$ ℓ/ 100% |
+
+          Génotypes : **(0.25)** Gamètes : **(0.25)**
+
+          Echiquier de croisement : **(0.25)**
+
+          | Gamète ♀ \ Gamète ♂ | $X_{N}$ R/ 50% | $Y$ R/ 50% |
+          |:-:|:-:|:-:|
+          | $X_{O}$ ℓ/ 100% | $X_{N}X_{O}$ R//ℓ 50% ♀ [NO , R] | $X_{O}Y$ R//ℓ 50% ♂ [O , R] |
+
+          Les résultats théoriques sont : 50% ♀ [NO , R], et 50% ♂ [O , R]. Donc les résultats théoriques sont conformes aux résultats de l'expérience. **(0.25)**
+        reasoning: |-
+          **Choisis d'abord les symboles.**
+
+          - Couleur : codominance, donc deux **majuscules**, N et O, écrites avec le X.
+          - Poils : ras domine, donc **R** et **ℓ**.
+
+          **1. Les parents.** Ils sont de race pure.
+
+          - Mâle noir, poils ras : $X_{N}Y$ et R//R. Il n'a qu'**un** X.
+          - Femelle orange, poils longs : $X_{O}X_{O}$ et ℓ//ℓ.
+
+          **2. Les gamètes.** Chaque gamète prend **un** chromosome sexuel et **un** allèle des poils.
+
+          - Le mâle en fait deux sortes : $X_{N}$ R et $Y$ R, 50 % chacune.
+          - La femelle en fait une seule : $X_{O}$ ℓ.
+
+          **3. L'échiquier.** Deux cases :
+
+          - $X_{N}X_{O}$ R//ℓ : femelle, bicolore, poils ras ;
+          - $X_{O}Y$ R//ℓ : mâle, orange, poils ras.
+
+          **4. Compare avec l'énoncé.** Il donne 50 % de mâles orange à poils ras et 50 % de femelles bicolores à poils ras. C'est pareil. **Écris cette phrase** : elle compte dans les 0,25 derniers points.
+
+          **Le piège :** mettre un allèle de la couleur sur le Y. Le **Y** n'en porte pas.
