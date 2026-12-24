@@ -37,7 +37,7 @@ return monterLecon(root, (ctx) => {
 
   const FIN = [
     ["*v* = *R*·*θ̇* ; *a*_{T} = *R*·*θ̈* ; *a*_{N} = *R*·*θ̇*²", "un angle pour tout le solide, une vitesse pour chaque point"],
-    ["Moment = force × distance à l’axe", "nul si la droite de la force passe par l’axe"],
+    ["Moment = force × distance", "la distance de l’axe à la droite de la force ; nul si elle passe par l’axe"],
     ["*J*_{Δ}, en kg·m²", "chaque masse compte avec le carré de sa distance à l’axe"],
     ["Σ*M*_{Δ} = *J*_{Δ}·*θ̈*", "un sens positif, puis les moments avec leur signe"],
     ["*θ* = ½·*θ̈*·*t*² + *θ̇*_{0}·*t* + *θ*_{0}", "si les moments sont constants ; un tour vaut 2π rad"],
@@ -76,7 +76,7 @@ return monterLecon(root, (ctx) => {
   const sv = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}").replace(/⁻³/g, "^{−3}");   // texte de scène : exposants en balisage
 
   /* l'état complet du jeu : la scène garde ses paramètres d'une étape à l'autre, on les pose donc tous */
-  const R = (dec, o) => ({ dec, tit: "", sub: "", av: 0, tps: "0", w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", co: 0, cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0, ...o });
+  const R = (dec, o) => ({ dec, tit: "", sub: "", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", co: 0, cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0, ...o });
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", rv: 0, rw: 0, tr: 1, ...o });
   const pcs = "Sujet PC", sms = "Tombé en SM", smp = "Tombé en SM · pour aller plus loin en PC";
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
@@ -103,7 +103,7 @@ return monterLecon(root, (ctx) => {
       verifie: {
         label: "Son moment vaut…",
         ...VF([
-          [`${fr(SAV_M, 1)} ${uM}`, true, `Oui : ${fr(SAV.F, 0)} × ${fr(SAV.d, 2)}.`],
+          [`${fr(SAV_M, 0)} ${uM}`, true, `Oui : ${fr(SAV.F, 0)} × ${fr(SAV.d, 2)}.`],
           [`${fr(SAV_Q, 0)} ${uM}`, false, "Tu as divisé la force par la distance.", "L’unité est N·m : quelle opération fait-on entre des newtons et des mètres ?"],
           [`${fr(SAV.F, 0)} ${uM}`, false, "Tu as donné la force seule. La distance à l’axe compte aussi.", "Quelles sont les deux données de l’énoncé ?"],
         ]),
@@ -135,7 +135,7 @@ return monterLecon(root, (ctx) => {
           ["la distance parcourue", false, "M suit un cercle deux fois plus grand : son arc est plus long.", "Compare les deux cercles : ont-ils la même longueur ?"],
           ["la vitesse en m·s⁻¹", false, "Dans la même durée, M parcourt un arc plus long : il va plus vite.", "Lequel des deux points fait le plus de chemin ?"],
         ]),
-        apres: { tex: [[tx`s=R\,\theta\qquad v=R\,\dot\theta`, "s = R·θ et v = R·θ̇"]], html: "<p>Un seul angle repère tout le solide : son [[abscisse]] *θ*, en radians. La vitesse angulaire θ̇ est la dérivée de *θ*.</p>" },
+        apres: { tex: [[tx`s=R\,\theta\qquad v=R\,\dot\theta`, "s = R·θ et v = R·θ̇"]], html: "<p>*R* est la distance du point à l’axe, *s* l’arc parcouru.</p><p>Un seul angle repère tout le solide : son [[abscisse]] *θ*, en radians. La vitesse angulaire θ̇ est la dérivée de *θ*.</p>" },
       } },
     { cle: "theta-pp", beat: 2, scene: "courbe", set: C("pente", { tit: "La vitesse angulaire augmente", sub: "de façon régulière" }), sujet: "calculer une accélération angulaire",
       text: ["L’accélération angulaire θ̈ dit de combien θ̇ change chaque seconde.", `Ici, θ̇ passe de ${fr(TPP.w1, 1)} à ${fr(TPP.w2, 1)} ${uw} en ${fr(TPP.t, 1)} s.`],
@@ -150,7 +150,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: `<p>L’unité se lit dans la phrase : des ${uw} gagnés chaque seconde, donc des ${ua}.</p>` },
       } },
     { cle: "acceleration", beat: 2, scene: "mobile", set: R("point", { v: 1, w0: 1, tps: "0.75", tit: "L’accélération du point M", sub: "M est sur le bord du disque" }), sujet: "les deux composantes de l’accélération d’un point",
-      text: ["M décrit un cercle. Tu connais déjà ses deux accélérations dans la base de Freinet.", "On remplace *v* par *R*·θ̇."],
+      text: ["M décrit un cercle. Tu connais déjà les deux composantes de son accélération, dans la base de Freinet.", "On remplace *v* par *R*·θ̇."],
       deriv: [
         { tex: tx`a_T=\dfrac{dv}{dt}`, alt: "a_T = dv/dt", r: "le long du mouvement" },
         { tex: tx`a_N=\dfrac{v^2}{R}`, alt: "a_N = v²/R", r: "vers l’axe" },
@@ -161,7 +161,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { an: 1 }, d: 800 }, { p: { at: 1 }, d: 800 }],
         ...VF([
           ["*R*·θ̇^{2}", true, "Oui : *R*²·θ̇^{2}, divisé par *R*."],
-          ["θ̇^{2}/*R*", false, "Le carré porte aussi sur *R*.", "Que vaut (*R*·θ̇)² ? Écris les deux facteurs."],
+          ["θ̇^{2}/*R*", false, "Tu as remplacé *v* par θ̇. Il manque *R*.", "Que vaut (*R*·θ̇)² ? Écris les deux facteurs."],
           ["*R*²·θ̇^{2}", false, "C’est *v*². Il reste à diviser.", "Dans *a*_{N}, qu’y a-t-il sous *v*² ?"],
         ]),
         apres: { tex: [[tx`a_T=R\,\ddot\theta\qquad a_N=R\,\dot\theta^{\,2}`, "a_T = R·θ̈ et a_N = R·θ̇²"]], html: "<p>θ̇ et θ̈ sont les mêmes pour tout le solide. *a*_{T} et *a*_{N} changent avec la distance à l’axe.</p>" },
@@ -202,7 +202,7 @@ return monterLecon(root, (ctx) => {
           ["le fil et le poids", false, "Le poids s’applique au centre : sa droite passe par l’axe.", "À quelle distance de l’axe passe la droite de *P⃗* ?"],
           ["les trois forces", false, "Une force existe, mais son moment peut être nul.", "Pour chaque force, prolonge la flèche. Passe-t-elle par l’axe ?"],
         ]),
-        apres: { html: "<p>Une force dont la droite passe par l’axe, ou qui lui est parallèle, ne le fait pas tourner.</p>" },
+        apres: { html: "<p>Une force dont la droite passe par l’axe, ou est parallèle à l’axe, ne fait pas tourner le solide.</p>" },
       } },
 
     /* ===== 4. Ce qui résiste ===== */
@@ -229,7 +229,7 @@ return monterLecon(root, (ctx) => {
           ["Σ*M*_{Δ} = *m*·θ̈", false, "La masse seule ne suffit pas : sa place compte.", "Qu’est-ce qui résistait, avec les deux plateaux ?"],
           ["Σ*F* = *m*·θ̈", false, "Tu as seulement changé l’accélération. Les deux autres grandeurs changent aussi.", "Qu’est-ce qui fait tourner ? Qu’est-ce qui résiste ?"],
         ]),
-        apres: { html: `<p>C’est la relation fondamentale de la dynamique pour la rotation. On choisit un sens positif : un moment qui freine compte en négatif.</p><p>*J*_{Δ} se mesure en ${uJ}.</p>` },
+        apres: { html: `<p>C’est la relation fondamentale de la dynamique pour la rotation. On prend en général le sens du mouvement comme sens positif. Un moment qui freine compte alors en négatif.</p><p>*J*_{Δ} se mesure en ${uJ}.</p>` },
       } },
     { cle: "rfd-calc", beat: 4, scene: "mobile", set: R("moteur", { F: 1, lF: `${fr(RFD.F, 1)} N`, fr: 1, lfr: "frottement", tit: "Un fil tire au bord", sub: `*R* = ${fr(RFD.R, 2)} m · *J*_{Δ} = ${fr(RFD.J, 3)} ${uJ}` }), sujet: "calculer θ̈ avec la relation fondamentale",
       text: [`Un fil tire au bord du disque avec ${fr(RFD.F, 1)} N. Le rayon vaut ${fr(RFD.R, 2)} m, et *J*_{Δ} = ${fr(RFD.J, 3)} ${uJ}.`, `Un frottement freine le disque : son moment vaut −${fr(RFD.f, 2)} ${uM}.`],
@@ -243,7 +243,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 5. La rotation uniformément variée ===== */
-    { cle: "sans-moment", beat: 5, scene: "mobile", set: R("moteur", { F: 1, w0: 1.5, tps: "0;1.2;3.4", tit: "Un disque tiré par un fil", sub: "aucun frottement" }), seq: [{ p: { av: 1 }, d: 1500, w: 300 }], sujet: "le mouvement quand la somme des moments est nulle",
+    { cle: "sans-moment", beat: 5, scene: "mobile", set: R("moteur", { F: 1, w0: 0.5, a2: 1.1, tc: 1.6, tps: "0;1.6;4.8", tit: "Un disque tiré par un fil", sub: "aucun frottement" }), seq: [{ p: { av: 1 }, d: 1500, w: 300 }], sujet: "le mouvement quand la somme des moments est nulle",
       text: ["Le disque tourne, tiré par un fil. Le fil casse. Il n’y a aucun frottement."],
       pari: {
         label: "Après la rupture, le disque…",
@@ -263,7 +263,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { rv: 1 }, d: 800 }, { p: { rw: 1 }, d: 800 }],
         ...VF([
           ["½·θ̈·*t*² + θ̇_{0}·*t* + *θ*_{0}", true, "Oui. L’aire sous la droite donne l’angle parcouru : un rectangle et un triangle."],
-          ["θ̈·*t*² + θ̇_{0}·*t* + *θ*_{0}", false, "Dérive ton expression : elle donne 2·θ̈·*t*, et non θ̈·*t*.", "Quelle fonction a pour dérivée *t* ?"],
+          ["θ̈·*t*² + θ̇_{0}·*t* + *θ*_{0}", false, "Dérive ton expression : elle commence par 2·θ̈·*t*, et non par θ̈·*t*.", "Quelle fonction a pour dérivée *t* ?"],
           ["θ̈·*t* + θ̇_{0}", false, "C’est θ̇(*t*), la ligne au-dessus. On cherche l’angle, pas la vitesse angulaire.", "Pour passer de θ̇ à *θ*, faut-il dériver ou intégrer ?"],
         ]),
         apres: { html: "<p>Ce sont les équations du mouvement rectiligne uniformément varié, écrites avec des angles.</p>" },
@@ -273,7 +273,7 @@ return monterLecon(root, (ctx) => {
       pari: {
         label: `Nombre de tours en ${fr(TRS.t, 0)} s…`,
         ...VF([
-          [fr(TRS_N, 0), true, `Oui : *θ* = ½ × ${fr(TRS.a, 1)} × ${fr(TRS.t, 0)}² = ${fr(TRS_R, 0)} rad, soit ${fr(TRS_R, 0)}/2π tours.`],
+          [fr(TRS_N, 0), true, `Oui : *θ* = ½ × ${fr(TRS.a, 1)} × ${fr(TRS.t, 0)}² = ${fr(TRS_R, 0)} rad. On divise par 2π : environ ${fr(TRS_N, 1)} tours.`],
           [fr(TRS_R, 0), false, "C’est l’angle, en radians. Un tour en contient plus de six.", "Combien de radians y a-t-il dans un tour ?"],
           [fr(2 * TRS_N, 0), false, "Tu as oublié le facteur ½.", "Dans l’équation horaire, quel nombre est devant θ̈ ?"],
         ]),
@@ -298,12 +298,12 @@ return monterLecon(root, (ctx) => {
         ...BET([
           ["égale au poids", "Alors les deux forces s’annuleraient, et la charge n’accélérerait pas."],
           ["plus petite que le poids", "La charge accélère vers le bas : la force du bas l’emporte.", 1],
-          ["plus grande que le poids", "Alors la charge accélérerait vers le haut. Ce serait le cas d’une charge qu’on hisse."],
+          ["plus grande que le poids", "Alors la charge accélérerait vers le haut. Ce serait le cas d’une charge qu’on hisse de plus en plus vite."],
         ]),
         apres: { html: "<p>La poulie n’est pas un simple renvoi : il faut la faire tourner. C’est la tension qui s’en charge, et la charge le paie en accélération.</p>" },
       } },
-    { cle: "deux-lois", beat: 6, scene: "mobile", set: R("charge", { P: 1, T: 1, Tp: 1, se: 1, tit: "Deux solides, deux lois", sub: "sens positif : celui de la descente" }), sujet: "la loi de la poulie, avec la tension",
-      text: ["On étudie chaque solide à part. Le fil est sans masse : il tire autant à ses deux bouts, avec la même tension *T*."],
+    { cle: "deux-lois", beat: 6, scene: "mobile", set: R("charge", { kT: 0.5, P: 1, T: 1, Tp: 1, se: 1, tit: "Deux solides, deux lois", sub: "sens positif : celui de la descente" }), sujet: "la loi de la poulie, avec la tension",
+      text: ["On étudie chaque solide à part. Le fil est sans masse : il tire autant à ses deux bouts, avec la même tension *T*. La poulie tourne sans frottement."],
       deriv: [{ tex: tx`m\,g-T=m\,a`, alt: "m·g − T = m·a", r: "la charge, deuxième loi de Newton" }],
       pari: {
         label: "Pour la poulie, on écrit…",
@@ -320,12 +320,12 @@ return monterLecon(root, (ctx) => {
         label: "On en déduit…",
         reveal: [{ p: { li: 1 }, d: 100 }, { p: { av: 1 }, d: 2400 }],
         ...VF([
-          ["*a* = *R*·θ̈", true, "Oui : le même chemin à chaque instant, donc la même vitesse et la même accélération."],
+          ["*a* = *R*·θ̈", true, "Oui : le même chemin à chaque instant. *a* est donc l’accélération *a*_{T} du bord."],
           ["*a* = θ̈", false, "*a* est en m·s⁻², θ̈ en rad·s⁻². Il manque une longueur entre les deux.", "Quelle est la longueur de l’arc, pour un angle *θ* ?"],
-          ["*a* = θ̈/*R*", false, "Pour le même angle, une grande poulie déroule plus de fil, pas moins.", "Double le rayon : la charge descend-elle plus ou moins ?"],
+          ["*a* = θ̈/*R*", false, "Pour le même angle, une grande poulie déroule plus de fil, pas moins.", "Double le rayon, pour le même angle : la charge descend-elle plus ou moins ?"],
         ]),
       } },
-    { cle: "acc", beat: 6, scene: "mobile", set: R("charge", { P: 1, T: 1, Tp: 1, se: 1, tit: "Trois équations, une inconnue", sub: "on cherche *a*" }), sujet: "l’accélération d’une charge pendue à une poulie",
+    { cle: "acc", beat: 6, scene: "mobile", set: R("charge", { kT: 0.5, P: 1, T: 1, Tp: 1, se: 1, tit: "Trois équations, trois inconnues", sub: "on cherche *a*" }), sujet: "l’accélération d’une charge pendue à une poulie",
       text: ["On remplace θ̈ par *a*/*R* dans la loi de la poulie, puis *T* dans celle de la charge.", "Rassemble les termes en *a* du même côté."],
       deriv: [
         { tex: tx`T=\dfrac{J_\Delta\,a}{R^2}`, alt: "T = J_Δ·a/R²", r: "la poulie" },
@@ -365,7 +365,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["la tension du câble", true, "Oui : le câble retient le cylindre, avec un moment qui s’oppose à 𝓜."],
           ["la masse du cylindre", false, "Dans une rotation, c’est *J*_{Δ} qui résiste, et l’énoncé le donne.", "Quelle grandeur remplace la masse dans une rotation ?"],
-          ["le poids du cylindre", false, "Le poids du cylindre passe par l’axe : son moment est nul.", "Où s’applique le poids du cylindre ?"],
+          ["le poids de la charge", false, "Le poids de la charge agit sur la charge. Le cylindre, lui, est tiré par le câble.", "Qu’est-ce qui touche vraiment le cylindre ?"],
         ]),
         apres: { html: "<p>Cette tension agit aussi sur la charge. Le premier geste est donc d’écrire la loi de la charge.</p>" },
       } },
@@ -384,7 +384,7 @@ return monterLecon(root, (ctx) => {
             [tx`\mathcal M-T\,r=J_\Delta\,\dfrac{a_G}{r}`, "ℳ − T·r = J_Δ·a_G/r"],
             [tx`\mathcal M=\dfrac{a_G}{r}\left(J_\Delta+m\,r^2\right)+m\,g\,r\sin\alpha`, "ℳ = (a_G/r)·(J_Δ + m·r²) + m·g·r·sin α"],
           ],
-          html: `<p>La charge, le cylindre, puis *T* remplacée : c’est l’expression que la question 2 (${pts(P24.bareme[2])} pt) demande de montrer. Avec J_{Δ} = 2.10⁻² kg.m², 𝓜 ≈ ${fr(P24.Mo, 0)} ${uM}.</p>`,
+          html: `<p>La charge, le cylindre, puis *T* remplacée : c’est l’expression que la question 2 (${pts(P24.bareme[2])} pt) demande de montrer. Avec J_{Δ} = 2.10⁻² kg.m², 𝓜 ≈ ${fr(P24.Mo, 0)} N.m.</p>`,
         },
       } },
     { cle: "sm24-a", beat: 7, scene: "courbe", tag: sms, set: C("sm24", { tit: "SM 2024 N, figure 2", sub: "la poulie d’une charge qui descend" }), sujet: "exploiter la droite θ̇(t)",
@@ -405,8 +405,8 @@ return monterLecon(root, (ctx) => {
         label: ix("a_{n} = ?"),
         ...VF([
           [`${fr(S24.an, 0)} ${um}`, true, `Oui : r·θ̇^{2} = ${fr(S24.r, 2)} × ${fr(S24.w1, 0)}².`],
-          [`${fr(S24.v, 1)} ${um}`, false, "C’est r·θ̇, la vitesse de M.", "Quelle grandeur est au carré dans *a*_{N} ?"],
-          [`${fr(S24.at, 1)} ${um}`, false, "C’est a_{t} = r·θ̈, l’autre composante.", "Laquelle des deux dépend de θ̇ ?"],
+          [`${fr(S24.v, 1)} ${um}`, false, "C’est r·θ̇, la vitesse de M.", "a_{n} est notre *a*_{N}. Quelle grandeur y est au carré ?"],
+          [`${fr(S24.at, 1)} ${um}`, false, "C’est a_{t} = r·θ̈, l’autre composante.", "Laquelle des deux composantes dépend de θ̇ ?"],
         ]),
         apres: { html: `<p>a_{t} = r·θ̈ = ${fr(S24.r, 2)} × ${fr(S24.tpp, 0)} = ${fr(S24.at, 1)} ${um}. Le fil ne glisse pas : c’est aussi l’accélération du corps (S).</p>` },
       } },
@@ -429,12 +429,12 @@ return monterLecon(root, (ctx) => {
         label: "Nombre de tours…",
         reveal: [{ p: { rv: 1 }, d: 800 }],
         ...VF([
-          [fr(S22.n, 0), true, `Oui : θ̈ = ${fr(S22.tpp, 0)} ${ua}, donc *θ* = ½ × ${fr(S22.tpp, 0)} × 10² = ${fr(S22.th, 0)} rad, à diviser par 2π.`],
+          [fr(S22.n, 0), true, `Oui : θ̈ = ${fr(S22.tpp, 0)} ${ua}, donc *θ* = ½ × ${fr(S22.tpp, 0)} × 10² = ${fr(S22.th, 0)} rad, à diviser par 2π : environ ${fr(S22.n, 1)}.`],
           [fr(S22.th, 0), false, "C’est l’angle, en radians.", "Combien de radians dans un tour ?"],
           [fr(S22.n2, 0), false, "Tu as oublié le facteur ½.", "La vitesse angulaire est-elle la même pendant les dix secondes ?"],
         ]),
       } },
-    { cle: "sm22-b", beat: 7, scene: "mobile", tag: smp, set: R("charge", { cote: -1, ax: 1, pq: 1, P: 1, T: 1, Tp: 1, se: 1, fr: 1, lfr: "air", tit: "SM 2022 R, deuxième cas", sub: "des plaques freinent le cylindre" }), sujet: "l’équation du mouvement avec la résistance de l’air",
+    { cle: "sm22-b", beat: 7, scene: "mobile", tag: smp, set: R("charge", { kT: 0.5, cote: -1, ax: 1, pq: 1, P: 1, T: 1, Tp: 1, se: 1, fr: 1, lfr: "air", tit: "SM 2022 R, deuxième cas", sub: "des plaques freinent le cylindre" }), sujet: "l’équation du mouvement avec la résistance de l’air",
       html: () => passer("pc11-a"),
       text: ["On fixe des plaques légères sur le cylindre. L’air exerce alors un moment −k·θ̇, qui grandit avec la vitesse angulaire.", "On remplace *T* dans la loi du cylindre."],
       deriv: [
@@ -448,7 +448,7 @@ return monterLecon(root, (ctx) => {
           ["J_{Δ}·θ̈", false, "Tu as pris *T* = m·g. Le terme m·R·θ̈ a disparu.", "Développe m·(g − R·θ̈)·R. Combien de termes trouves-tu ?"],
           ["(J_{Δ} − m·R²)·θ̈", false, "Le terme −m·R²·θ̈ change de signe quand il change de côté.", "Ajoute m·R²·θ̈ des deux côtés."],
         ]),
-        apres: { tex: [[tx`\dfrac{d\dot\theta}{dt}+\dfrac{1}{\tau}\,\dot\theta=A,\quad \tau=\dfrac{J_\Delta+m\,R^2}{k}`, "dθ̇/dt + (1/τ)·θ̇ = A, avec τ = (J_Δ + m·R²)/k"]], html: `<p>On divise par J_{Δ} + m·R² : c’est la forme demandée aux questions 2-1 et 2-2 (${pts(S22.bareme[3])} pt chacune). Ici, A = m·g·R/(J_{Δ} + m·R²).</p>` },
+        apres: { tex: [[tx`\dfrac{d\dot\theta}{dt}+\dfrac{1}{\tau}\,\dot\theta=A,\quad \tau=\dfrac{J_\Delta+m\,R^2}{k}`, "dθ̇/dt + (1/τ)·θ̇ = A, avec τ = (J_Δ + m·R²)/k"]], html: `<p>On divise par J_{Δ} + m·R² : c’est la forme demandée aux questions 2-1 et 2-2 (${pts(S22.bareme[3])} pt chacune). Ici, A = m·g·R/(J_{Δ} + m·R²).</p><p>θ̇/τ et dθ̇/dt ont la même dimension : τ est donc un temps.</p>` },
       } },
     { cle: "sm22-c", beat: 7, scene: "courbe", tag: smp, set: C("regime", { tr: 0, tit: "SM 2022 R, deuxième cas", sub: "la vitesse angulaire se stabilise" }), seq: [{ p: { tr: 1 }, d: 2600, w: 300 }], sujet: "la vitesse angulaire limite",
       html: () => passer("pc11-a"),
@@ -459,7 +459,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["m·g·R / k", true, "Oui : θ̇ constante, donc θ̈ = 0. Il reste m·g·R = k·ω."],
           ["m·g·R / (J_{Δ} + m·R²)", false, "C’est θ̈ au départ, quand θ̇ = 0. On cherche la fin.", "Quand θ̇ ne change plus, que vaut θ̈ ?"],
-          ["k / (J_{Δ} + m·R²)", false, "C’est 1/τ. Cette valeur ne dépend même pas du poids de (S).", "Quand θ̇ ne change plus, que vaut θ̈ ?"],
+          ["k / (J_{Δ} + m·R²)", false, "C’est 1/τ. L’intensité de la pesanteur n’y figure même pas.", "Quand θ̇ ne change plus, que vaut θ̈ ?"],
         ]),
         apres: { html: `<p>Question 2-3 (${pts(S22.bareme[5])} pt) : « Exprimer ω en fonction de m, g, R et k. » L’inertie n’y est pas : elle fixe la durée pour y arriver, pas la valeur finale.</p><p>La courbe a la forme de la tension d’un condensateur qu’on charge.</p>` },
       } },
@@ -479,12 +479,12 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`a_{G_1}=\dfrac{\mathcal M\,r-m_1\,g\,r^2}{m_1\,r^2+J_\Delta}`, "a_G1 = (ℳ·r − m₁·g·r²)/(m₁·r² + J_Δ)"]], html: `<p>On multiplie par r, puis on met a en facteur : c’est l’expression que la question 1-1 (${pts(P11.bareme[0])} pt) demande de montrer.</p>` },
       } },
-    { cle: "pc11-b", beat: 7, scene: "mobile", tag: pcs, set: R("charge", { monte: 1, ax: 1, mo: 1, lmo: "104,2 N.m", lb: "50 kg", P: 1, tit: "PC 2011 R, première situation", sub: `r = ${fr(100 * P11.r, 0)} cm · g = ${fr(G, 0)} m.s^{−2}` }), sujet: "trouver un moment d’inertie à partir du mouvement",
+    { cle: "pc11-b", beat: 7, scene: "mobile", tag: pcs, set: R("charge", { monte: 1, ax: 1, mo: 1, lmo: `${fr(P11.Mo, 1)} N.m`, lb: "50 kg", P: 1, tit: "PC 2011 R, première situation", sub: `r = ${fr(100 * P11.r, 0)} cm · g = ${fr(G, 0)} m.s^{−2}` }), sujet: "trouver un moment d’inertie à partir du mouvement",
       text: [`Données : m_{1} = ${fr(P11.m, 0)} kg, r = ${fr(100 * P11.r, 0)} cm, 𝓜 = ${fr(P11.Mo, 1)} N.m, g = ${fr(G, 0)} m.s⁻².`, `Question 1-2 (${pts(P11.bareme[1])} pt) : « L'étude Expérimentale du mouvement de G_{1}, a permis d'établir l'équation horaire z = 0,2.t², avec z en mètre et t en seconde. Déterminer le moment d'inertie J_{Δ}. »`],
       deriv: [{ tex: tx`\mathcal M-m_1(g+a)\,r=J_\Delta\,\dfrac{a}{r}`, alt: "ℳ − m₁·(g + a)·r = J_Δ·a/r", r: "à toi : d’abord a, puis J_{Δ}" }],
       pari: {
         label: ix("J_{Δ} = ?"),
-        reveal: [{ p: { T: 1, kT: 1.12 }, d: 900 }],
+        reveal: [{ p: { T: 1, kT: P11.T / (P11.m * G) }, d: 900 }],
         ...VF([
           [`${fr(P11.J, 2)} ${uJ}`, true, `Oui : a = ${fr(P11.a, 1)} ${um}, T = ${fr(P11.T, 0)} N, et (104,2 − 104) × 0,2 / 0,4.`],
           [`${fr(P11.fa, 1)} ${uJ}`, false, "Tu as pris a = 0,2. C’est ½·a qui est devant t².", "Dérive z deux fois. Que vaut a ?"],
@@ -495,7 +495,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 8. Retour et bilan ===== */
     { cle: "retour", beat: 8, scene: "mobile", set: R("cylindres", { J: 1, tps: `0;${T_ENI}`, tit: "Retour à l’énigme", sub: `cylindres : ${fr(ENI.M, 1)} kg, ${fr(100 * ENI.R, 0)} cm` }), sujet: "l’accélération de la charge selon la place de la matière",
-      text: [`La charge a une masse *m* = ${fr(ENI.m, 1)} kg, et *R* = ${fr(ENI.R, 2)} m. Le moment d’inertie de chaque cylindre est écrit dessous.`, "Calcule l’accélération de la charge du cylindre creux."],
+      text: [`La charge a une masse *m* = ${fr(ENI.m, 1)} kg, et *R* = ${fr(ENI.R, 2)} m. Le moment d’inertie de chaque cylindre est écrit dessous. Aucun frottement.`, "Calcule l’accélération de la charge du cylindre creux."],
       deriv: [{ tex: tx`a=\dfrac{m\,g}{m+\dfrac{J_\Delta}{R^2}}`, alt: "a = m·g/(m + J_Δ/R²)", r: "avec *g* = 10 m·s⁻²" }],
       pari: {
         label: ix("Pour le creux, *a* = ?"),
@@ -556,7 +556,7 @@ return monterLecon(root, (ctx) => {
     const bets = [["cylindres-pari", "tu avais prévu que la charge du plein gagne", "l’écart entre les deux cylindres t’avait surpris"], ["ou-pousser", "tu savais qu’une force agit plus au bord", "l’effet de la distance t’avait surpris"], ["inertie-pari", "tu avais vu que la distance compte plus que la masse", "le poids de la distance dans l’inertie t’avait surpris"], ["tension-pari", "tu avais vu que la tension est plus petite que le poids", "la tension plus petite que le poids t’avait surpris"]]
       .map(([k, o, n]) => { const b = bet(k); return b == null ? null : b ? o : n; }).filter(Boolean);
     return `<p class="res">${pct(`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`)}</p><a class="lien-exos" href="/pilote/rotation/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(" ; ")}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Dériver, compter des tours : exercice 1.</li><li>Les deux accélérations d’un point : exercice 2.</li><li>Quelles forces font tourner : exercice 3.</li><li>Exploiter un enregistrement : exercice 4.</li><li>Une charge qui descend : exercice 5.</li><li>Un moteur qui hisse : exercice 6.</li><li>La résistance de l’air, en SM : exercice 7.</li></ol></div>')}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(" ; ")}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Dériver, compter des tours : exercice 1.</li><li>Les deux composantes de l’accélération : exercice 2.</li><li>Quelles forces font tourner : exercice 3.</li><li>Exploiter un enregistrement : exercice 4.</li><li>Une charge qui descend : exercice 5.</li><li>Un moteur qui hisse : exercice 6.</li><li>La résistance de l’air, en SM : exercice 7.</li></ol></div>')}</details>`;
   }
 
   /* ---------- la manipulation : m et J_Δ ---------- */
@@ -567,7 +567,7 @@ return monterLecon(root, (ctx) => {
 <div class="nw-cur">
 <label><span><i>m</i></span><input id="ro-m" type="range" min="0" max="${REG.m.length - 1}" step="1" value="${REG.m.length - 1}" aria-label="Masse de la charge, en kilogrammes"><output id="ro-mo" for="ro-m"></output></label>
 <label><span><i>J</i><sub>Δ</sub></span><input id="ro-j" type="range" min="0" max="${REG.J.length - 1}" step="1" value="0" aria-label="Moment d’inertie de la poulie, en kilogrammes mètres carrés"><output id="ro-jo" for="ro-j"></output></label></div>
-<div class="ctl-btns"><button type="button" class="ctl-btn" id="ro-plus">Prends une poulie plus lourde à lancer</button></div>
+<div class="ctl-btns"><button type="button" class="ctl-btn" id="ro-plus">Prends une poulie plus difficile à lancer</button></div>
 <p class="ro-cmp" id="ro-cmp"></p>
 <p class="small" id="ro-etat" aria-live="polite"></p>
 <p class="say fort" id="ro-fort" hidden><i>a</i> vaut la moitié de <i>g</i> quand <i>J</i><sub>Δ</sub>/<i>R</i>² = <i>m</i> : la poulie compte alors autant que la charge.</p></div>`,

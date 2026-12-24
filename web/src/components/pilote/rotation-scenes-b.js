@@ -8,7 +8,7 @@
  *   sm24     SM 2024 N, figure 2, redessinée            sm22   SM 2022 R, figure 2, redessinée
  *   regime   θ̇ qui monte puis se stabilise (SM 2022 R, deuxième cas ; la forme, sans nombre)
  */
-import { TPP, S24, S22 } from "./rotation-outils";
+import { fr, TPP, S24, S22 } from "./rotation-outils";
 import { outilsDessin } from "./lois-de-newton-dessin";
 
 export function scenesB(ctx, O, FIN) {
@@ -38,7 +38,7 @@ export function scenesB(ctx, O, FIN) {
         const G = graphe(g, { x0: 170, x1: 850, y0: 170, y1: 600, u: 4, v: 12, gu: 1, gv: 2, lu: [[1, "1"], [2, "2"], [3, "3"], [4, "4"]], lv: [[2, "2"], [4, "4"], [6, "6"], [8, "8"], [10, "10"], [12, "12"], [0, "0"]], nv: NV, nu: "*t* (s)" });
         droite(g, G, 0, TPP.w1, TPP.t, TPP.w2); point(g, G, 0, TPP.w1); point(g, G, TPP.t, TPP.w2);
         s.pe = E("g", {}, g); E("path", { d: `M${G.X(0)} ${G.Y(TPP.w1)}H${G.X(TPP.t)}V${G.Y(TPP.w2)}`, class: "k-a nofill", "stroke-width": 4, "stroke-dasharray": "10 8" }, s.pe);
-        lab(s.pe, G.X(1.5), G.Y(TPP.w1) + 38, "3,0 s", "nw-g s-a", "middle"); lab(s.pe, G.X(TPP.t) + 16, G.Y(7) + 10, "+6,0", "nw-g s-a", "start");
+        lab(s.pe, G.X(1.5), G.Y(TPP.w1) + 38, `${fr(TPP.t, 1)} s`, "nw-g s-a", "middle"); lab(s.pe, G.X(TPP.t) + 16, G.Y(7) + 10, `+${fr(TPP.w2 - TPP.w1, 1)}`, "nw-g s-a", "start");
       },
       render(s) { s.pe.style.opacity = ou(s.p.rv); },
     },

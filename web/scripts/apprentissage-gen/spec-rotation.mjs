@@ -28,7 +28,7 @@ export default {
     lien: q("LIEN", "-", "a-theta", "a-theta"),
     acc: q("DEUX", "-", "signe-moment", "i"),
     "pc24-a": q("HORAIRE", "-", "demi", "derivees", "derivees"),
-    "pc24-geste": q("DEUX", "-", "masse", "force-axe"),
+    "pc24-geste": q("DEUX", "-", "masse", "tension-poids"),
     "pc24-b": q("DEUX", "-", "signe-moment", "resistant-oublie"),
     "sm24-a": q("HORAIRE", "-", "depart-oublie", "depart-oublie"),
     "sm24-b": q("POINT", "-", "composantes", "composantes"),

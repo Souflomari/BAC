@@ -2,7 +2,7 @@
 // @ts-nocheck
 /* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
 export const AUTREMENT = {
-  "sav-moment": "Pense à une porte. Tu pousses avec une force : elle tourne mieux si tu pousses loin des gonds. La force et la distance aident toutes les deux. Quelle opération grandit quand l’une ou l’autre grandit ?",
+  "sav-moment": "Regarde l’unité demandée : N·m. Elle se lit « newton fois mètre ». Reprends les deux données de l’énoncé, avec leurs unités. Laquelle des trois réponses respecte cette lecture ?",
   "deux-points": "Dessine un rayon sur un disque, puis fais-le tourner. Le rayon reste-t-il droit ? Suis ses deux extrémités, puis un point du milieu. Qu’est-ce qui est pareil pour eux, et qu’est-ce qui ne l’est pas ?",
   "theta-pp": "Pense à ton argent de poche. Tu as 5 pièces, et 14 pièces trois jours plus tard. Combien en as-tu gagné chaque jour ? Regarde ce que tu as calculé en premier, et fais pareil avec θ̇.",
   "acceleration": "Essaie avec des nombres : *R* = 2 et θ̇ = 3. Calcule *v*, puis *v*²/*R*. Remplace ensuite *R* et θ̇ dans chaque réponse. Laquelle redonne ton résultat ?",

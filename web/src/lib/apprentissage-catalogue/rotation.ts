@@ -38,10 +38,10 @@ export const ROTATION: CatalogueLecon = {
   signature:
     "sav-moment,cylindres-pari,deux-points,theta-pp,acceleration,a-calc,ou-pousser,axe-pari,inertie-pari,rfd,rfd-calc,sans-moment,mruv,tours,rappel,tension-pari,deux-lois,lien,acc,deux-reglages,pc24-a,pc24-geste,pc24-b,sm24-a,sm24-b,sm24-c,sm22-a,sm22-b,sm22-c,pc11-a,pc11-b,retour,fin",
   questions: {
-    "sav-moment": { capacites: RFD, juste: 0, options: [{ t: "2,0 N·m", e: "aucune" }, { t: "50 N·m", e: "rot.moment-quotient" }, { t: "10 N·m", e: "rot.bras" }] },
+    "sav-moment": { capacites: RFD, juste: 0, options: [{ t: "2 N·m", e: "aucune" }, { t: "50 N·m", e: "rot.moment-quotient" }, { t: "10 N·m", e: "rot.bras" }] },
     "cylindres-pari": { capacites: [], juste: null, options: [{ t: "la charge du cylindre plein", e: "aucune" }, { t: "la charge du cylindre creux", e: "aucune" }, { t: "aucune, elles arrivent ensemble", e: "aucune" }] },
     "deux-points": { capacites: ANGLE, juste: 0, options: [{ t: "l’angle balayé", e: "aucune" }, { t: "la distance parcourue", e: "rot.omega-v" }, { t: "la vitesse en m·s⁻¹", e: "rot.omega-v" }] },
-    "theta-pp": { capacites: ACCANG, juste: 0, options: [{ t: "2,0 rad·s⁻²", e: "aucune" }, { t: "2,7 rad·s⁻²", e: "rot.depart-oublie" }, { t: "0,50 rad·s⁻²", e: "rot.pente-inversee" }] },
+    "theta-pp": { capacites: ACCANG, juste: 0, options: [{ t: "2,0 rad·s⁻²", e: "aucune" }, { t: "3,3 rad·s⁻²", e: "rot.depart-oublie" }, { t: "0,50 rad·s⁻²", e: "rot.pente-inversee" }] },
     acceleration: { capacites: POINT, juste: 0, options: [{ t: "R·θ̇2", e: "aucune" }, { t: "θ̇2/R", e: "rot.composantes" }, { t: "R²·θ̇2", e: "rot.composantes" }] },
     "a-calc": { capacites: POINT, juste: 0, options: [{ t: "2,5 m·s⁻²", e: "aucune" }, { t: "0 m·s⁻²", e: "rot.uniforme-sans-a" }, { t: "0,50 m·s⁻²", e: "rot.composantes" }] },
     "ou-pousser": { capacites: [], juste: null, options: [{ t: "avec A", e: "aucune" }, { t: "avec B", e: "aucune" }, { t: "avec A ou B, autant", e: "aucune" }] },
@@ -58,7 +58,7 @@ export const ROTATION: CatalogueLecon = {
     lien: { capacites: LIEN, juste: 0, options: [{ t: "a = R·θ̈", e: "aucune" }, { t: "a = θ̈", e: "rot.a-theta" }, { t: "a = θ̈/R", e: "rot.a-theta" }] },
     acc: { capacites: DEUX, juste: 0, options: [{ t: "m·g / (m + JΔ/R²)", e: "aucune" }, { t: "m·g / (m − JΔ/R²)", e: "rot.signe-moment" }, { t: "(m·g − JΔ/R²) / m", e: "inattention" }] },
     "pc24-a": { capacites: HORAIRE, juste: 0, options: [{ t: "40 rad·s⁻²", e: "aucune" }, { t: "20 rad·s⁻²", e: "rot.demi" }, { t: "40·t rad·s⁻²", e: "rot.derivees" }, { t: "20·t rad·s⁻²", e: "rot.derivees" }] },
-    "pc24-geste": { capacites: DEUX, juste: 0, options: [{ t: "la tension du câble", e: "aucune" }, { t: "la masse du cylindre", e: "rot.masse" }, { t: "le poids du cylindre", e: "rot.force-axe" }] },
+    "pc24-geste": { capacites: DEUX, juste: 0, options: [{ t: "la tension du câble", e: "aucune" }, { t: "la masse du cylindre", e: "rot.masse" }, { t: "le poids de la charge", e: "rot.tension-poids" }] },
     "pc24-b": { capacites: DEUX, juste: 0, options: [{ t: "T − m·g·sin α = m·aG", e: "aucune" }, { t: "T + m·g·sin α = m·aG", e: "rot.signe-moment" }, { t: "T = m·aG", e: "rot.resistant-oublie" }] },
     "sm24-a": { capacites: HORAIRE, juste: 0, options: [{ t: "130 rad·s⁻¹", e: "aucune" }, { t: "120 rad·s⁻¹", e: "rot.depart-oublie" }, { t: "250 rad·s⁻¹", e: "rot.depart-oublie" }] },
     "sm24-b": { capacites: POINT, juste: 0, options: [{ t: "845 m·s⁻²", e: "aucune" }, { t: "6,5 m·s⁻²", e: "rot.composantes" }, { t: "2,0 m·s⁻²", e: "rot.composantes" }] },

@@ -20,7 +20,7 @@
  *   w0, a2  la vitesse et l'accélération angulaires DESSINÉES (rad par seconde de scène) : θ = w0·t + ½·a2·t² ; positif dans le sens des
  *           aiguilles d'une montre. Le fil se déroule toujours de r·θ : la charge et le bord avancent d'autant.
  */
-import { ENI } from "./rotation-outils";
+import { fr, ENI, SAV } from "./rotation-outils";
 
 export function jeuPoulie(ctx, O, D) {
   const { E, clamp } = ctx;
@@ -35,7 +35,8 @@ export function jeuPoulie(ctx, O, D) {
     const a = clamp(p.av, 0, n), i = Math.min(n - 1, Math.floor(a));
     return T[i] + (T[i + 1] - T[i]) * inv(clamp(a - i, 0, 1));
   };
-  const angle = (p) => { const t = duree(p); return p.w0 * t + 0.5 * p.a2 * t * t; };
+  /** θ(t) ; si tc > 0, le moment cesse à l’instant tc : ensuite, la vitesse angulaire atteinte ne change plus */
+  const angle = (p) => { const t = duree(p), u = p.tc > 0 ? Math.min(t, p.tc) : t; return p.w0 * t + p.a2 * u * (t - u / 2); };
   const op = (e, v) => { e.style.opacity = ou(v); };
 
   /** une flèche courbe autour de (cx, cy) : de l'angle a à l'angle b (radians, sens des aiguilles si b > a) */
@@ -78,9 +79,9 @@ export function jeuPoulie(ctx, O, D) {
         E("rect", { x: X0, y: y - 13, width: X1 + 30 - X0, height: 26, class: "s-bg" }, g);
         E("path", { d: `M${X0 + 52} ${y}L${X0 + 26} ${y + 45}H${X0 - 26}L${X0 - 52} ${y}L${X0 - 26} ${y - 45}H${X0 + 26}Z`, class: "cell k-ink", "stroke-width": 4 }, g);
         E("circle", { cx: X0, cy: y, r: 8, class: "s-ink" }, g); lab(g, X0, y - 66, "axe", "nw-l s-ink", "middle");
-        const f = fleche(g, "ink", 7); f.set(X1, y, X1, y + 170, 20); lab(g, X1 + 24, y + 130, "10 N", "nw-g s-ink", "start");
+        const f = fleche(g, "ink", 7); f.set(X1, y, X1, y + 170, 20); lab(g, X1 + 24, y + 130, `${fr(SAV.F, 0)} N`, "nw-g s-ink", "start");
         const d = fleche(g, "ink", 3), e = fleche(g, "ink", 3), z = y + 100; d.set(490, z, X0, z); e.set(490, z, X1 - 8, z);
-        L(g, "k-dim", 2, X0, y + 60, X0, z + 16); lab(g, 490, z + 44, "0,20 m", "nw-g s-ink", "middle");
+        L(g, "k-dim", 2, X0, y + 60, X0, z + 16); lab(g, 490, z + 44, `${fr(SAV.d, 2)} m`, "nw-g s-ink", "middle");
       },
       render() {},
     },
@@ -91,7 +92,7 @@ export function jeuPoulie(ctx, O, D) {
           const o = { cx, cy: 270, r: 90 }; potence(g, cx, o.cy);
           o.d = disque(g, o.r, i ? "creux" : "plein"); o.fil = L(g, "k-ink", 3, 0, 0, 0, 0); o.b = bloc(g, 78, 54);
           lab(g, cx - 14, 124, i ? "creux" : "plein", "nw-g s-ink", "end").setAttribute("x", cx - 70);
-          o.m = lab(g, 0, 0, "1,0 kg", "nw-l s-ink", "start");
+          o.m = lab(g, 0, 0, `${fr(ENI.m, 1)} kg`, "nw-l s-ink", "start");
           o.J = lab(g, cx - 40, 690, "", "nw-l s-ink", "middle"); o.a = lab(g, cx - 108, 480, "", "nw-g s-a", "middle"); return o;
         });
         t.niv = L(g, "k-a", 3, 0, 0, 0, 0, { "stroke-dasharray": "10 8" });
@@ -101,7 +102,7 @@ export function jeuPoulie(ctx, O, D) {
         const Y = t.y.map((o, i) => {
           const th = (0.5 * a[i] * s * s) / ENI.R, x = o.cx + o.r, y = 400 + o.r * th;         // 90 unités pour 10 cm : tout est à l'échelle
           o.d.set(o.cx, o.cy, th); setL(o.fil, x, o.cy, x, y - 27); o.b.set(x, y); setT(o.m, x + 50, y + 10);
-          setFx(o.J, p.J > 0.5 ? `*J*_{Δ} = ${i ? "0,020" : "0,010"} kg·m²` : ""); setFx(o.a, p.J > 1.5 ? (i ? "3,3 m·s^{−2}" : "5,0 m·s^{−2}") : ""); return y;
+          setFx(o.J, p.J > 0.5 ? `*J*_{Δ} = ${fr(i ? ENI.Jc : ENI.Jp, 3)} kg·m²` : ""); setFx(o.a, p.J > 1.5 ? `${fr(a[i], 1)} m·s^{−2}` : ""); return y;
         });
         setL(t.niv, 300, Y[0] + 27, 870, Y[0] + 27); op(t.niv, (Y[0] - Y[1]) / 30 - 1);
       },
@@ -209,9 +210,9 @@ export function jeuPoulie(ctx, O, D) {
         t.chr.forEach((c, k) => { const v = petit && k <= p.ch; c.style.opacity = v ? 1 : 0; if (v) setC(c, x + s * 76, 348 + 600 * 0.5 * p.ac * (0.05 * k) ** 2); });
         const LP = 118, f = (h, l, k, x0, y0, dy, dx, a) => { h.set(x0, y0, x0, y0 + dy * ou(k), 18); setT(l, x0 + dx, y0 + dy * ou(k) + (dy > 0 ? 2 : 22)); l.setAttribute("text-anchor", a); op(l, k > 0.97 ? 1 : 0); };
         const dd = s > 0 ? "start" : "end", gg = s > 0 ? "end" : "start";
-        f(t.P, t.lP, p.P, x, y, LP + 31, s * 22, dd);
+        f(t.P, t.lP, p.P, x, y, LP, s * 22, dd);
         f(t.T, t.lT, p.T, x, haut, -LP * p.kT, s * 22, dd); f(t.Ta, t.lTa, p.Ta, x, haut, -LP * p.kT, s * 22, dd);
-        f(t.Tp, t.lTp, p.Tp, x, cy, LP * p.kT * (se > 0.5 ? 0.62 : 1), s * 22, dd); f(t.Tpa, t.lTpa, p.Tpa, x, cy, LP * p.kT, s * 22, dd);
+        f(t.Tp, t.lTp, p.Tp, x, cy, LP * p.kT, s * 22, dd); f(t.Tpa, t.lTpa, p.Tpa, x, cy, LP * p.kT, s * 22, dd);
         f(t.Po, t.lPo, p.Po, cx, cy, 70, -20, "end"); f(t.Ro, t.lRo, p.Ro, cx, cy, -140, -20, "end");
         t.br.set(cx, cy, cx + s * (r - 2) * ou(p.br), cy); setT(t.lbr, cx + (s * r) / 2, cy - 16); op(t.lbr, p.br > 0.97 ? 1 : 0);
         const ms = p.monte ? -s : s; t.mo.set(cx, cy, 154, ms > 0 ? -2.75 : -0.39, ms > 0 ? -2.09 : -1.05); op(t.mo.g, p.mo); setFx(t.lmo, p.lmo); setT(t.lmo, cx - ms * 236, cy - 116); op(t.lmo, p.mo);
@@ -238,13 +239,13 @@ export function jeuPoulie(ctx, O, D) {
         t.d.set(t.C[0], t.C[1], th); t.b.set(G0[0], G0[1], -45); setL(t.c, c1[0], c1[1], c2[0], c2[1]);
         setT(t.lb, G0[0] - 70, G0[1] + 6); op(t.lb, 1 - ou(p.P)); op(t.mo.g, p.mo); op(t.lmo, p.mo); setFx(t.lmo, p.lmo); op(t.x, p.x);
         const f = (h, l, k, d, len, dx, dy) => { const o = d === t.u ? c1 : G0, q = [o[0] + d[0] * len * ou(k), o[1] + d[1] * len * ou(k)]; h.set(o[0], o[1], q[0], q[1], 18); setT(l, q[0] + dx, q[1] + dy); op(l, k > 0.97 ? 1 : 0); };
-        f(t.P, t.lP, p.P, [0, 1], 150, 18, 0); f(t.T, t.lT, p.T, t.u, 130, -22, 0); f(t.N, t.lN, p.RN, t.n, 106, -14, 8);
+        f(t.P, t.lP, p.P, [0, 1], 150, 18, 0); f(t.T, t.lT, p.T, t.u, 166, -22, 0); f(t.N, t.lN, p.RN, t.n, 106, -14, 8);
       },
     },
   };
 
   return {
-    p: { dec: "charge", av: 0, tps: "0", w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", co: 0, cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0 },
+    p: { dec: "charge", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", co: 0, cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0 },
     build(g, s) { s.po = {}; Object.keys(DEC).forEach((k) => { const t = (s.po[k] = { gr: E("g", {}, g) }); DEC[k].build(t.gr, t); }); },
     render(s) { Object.keys(DEC).forEach((k) => { s.po[k].gr.style.display = k === s.p.dec ? "" : "none"; }); DEC[s.p.dec].render(s.p, s.po[s.p.dec]); },
   };

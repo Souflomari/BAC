@@ -76,8 +76,8 @@ $G_1$ coïncide avec l'origine $O$ du repère à l'instant $t_0 = 0$.
    rotation sur le système (Poulie, $S_1$, fil), montrer que l'accélération
    $a_{G_1}$ du mouvement de $G_1$ est :
    $$a_{G_1} = \frac{\mathcal{M}\cdot r - m_1\cdot g\cdot r^2}{m_1\cdot r^2 + J_\Delta}$$
-2. **1-2.** (0,75) L'étude expérimentale du mouvement de $G_1$ a permis d'établir
-   l'équation horaire $z = 0{,}2\,t^2$, avec $z$ en mètre et $t$ en seconde.
+2. **1-2.** (0,75) L'étude Expérimentale du mouvement de $G_1$, a permis d'établir
+   l'équation horaire $z = 0{,}2.t^2$, avec $z$ en mètre et $t$ en seconde.
    Déterminer le moment d'inertie $J_\Delta$.
 
 *Figure 1 (schéma) :* la poulie $(\mathcal{P})$ (disque) tourne autour de l'axe
