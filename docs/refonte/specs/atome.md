@@ -29,7 +29,7 @@ passait la moitié de son temps ; le cadre demande seulement de **savoir** que N
 orbitales : non.
 
 ### 1.3 Ce que l'élève sait déjà
-`lumiere` : c = λ·ν, le spectre visible, le prisme. `noyaux` : l'électronvolt, 1 eV = 1,602·10⁻¹⁹ J, un diagramme d'énergie à lire. `lois-de-newton` : la force centrale d'un satellite, v = √(G·M/r), toute
+`lumiere` : c = λ·ν, le spectre visible, le prisme. `noyaux` : l'électronvolt, 1 eV = 1,602·10⁻¹⁹ J, un diagramme d'énergie à lire. [`satellites`](satellites.md) (à écrire avant celle-ci) : la force centrale d'un satellite, v = √(G·M/r), toute
 altitude possible. Loi de Coulomb : tronc commun ou 1ère Bac selon la filière [À VÉRIFIER], donc construite à l'étape 3.
 
 ## 2. L'énigme et la chaîne des idées

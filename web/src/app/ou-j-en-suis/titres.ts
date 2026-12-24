@@ -45,6 +45,7 @@ export const TITRES_LECONS: Record<string, string> = {
   cycles: "Cycles de développement et cycles chromosomiques",
   eaux: "Les eaux polluées et ce qui s’y accumule",
   "plans-spheres": "Plans et sphères",
+  "produit-vectoriel": "Le produit vectoriel",
   climat: "L’air, le climat et l’énergie nucléaire",
   "mouvement-plan": "Mouvement plan : le projectile",
   "particule-chargee": "La particule chargée dans un champ uniforme",

@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-54 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+55 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -16,10 +16,10 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
   la branche continuent à mettre cet aperçu à jour. La fusion vers `main` reste sa décision.
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
-  - maths, 18 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
+  - maths, 19 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
     denombrement et conditionnelles (toutes filières, les deux premières des quatre leçons de probabilités),
-    plans-spheres (PC et SVT, première des deux leçons de géométrie dans l'espace) ;
+    plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
   - physique-chimie, 21 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique,
     energie-ressort, rotation, cinetique,
@@ -33,10 +33,16 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  27 leçons : 2 en écriture, 6 avec un plan prêt, et une vingtaine sans plan : **chute verticale avec frottement** et
-  **satellites, Kepler** (oubliées des plans de mécanique, alors que 10 des 22 sujets de physique-chimie du site les demandent),
-  piles, électrolyse, estérification, contrôle de l'évolution, arithmétique, structures algébriques, intégrales (compléments SM),
-  facteurs de variation d'une population et espèce, immunologie, géologie.
+  26 leçons : 2 en écriture, 11 avec un plan prêt, et 13 avec un plan écrit mais **pas encore relu**. Dans la liste : **chute verticale avec frottement** et
+  **satellites, Kepler** (plans prêts, [chute](refonte/specs/chute-verticale.md) et [satellites](refonte/specs/satellites.md) ; oubliées jusqu'ici, alors que 10 des 22 sujets de physique-chimie du site les demandent),
+  [piles](refonte/specs/piles.md), [électrolyse](refonte/specs/electrolyse.md), [estérification](refonte/specs/esterification.md) et
+  [contrôle de l'évolution](refonte/specs/controle-evolution.md) (plans prêts), puis, plans écrits le 24 décembre et à relire avant d'écrire :
+  [arithmetique-bezout](refonte/specs/arithmetique-bezout.md), [arithmetique-fermat](refonte/specs/arithmetique-fermat.md), [structures-groupes](refonte/specs/structures-groupes.md),
+  [structures-corps](refonte/specs/structures-corps.md), [integrales-sm](refonte/specs/integrales-sm.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md),
+  [evolution-populations](refonte/specs/evolution-populations.md) (SVT et SM-A), [immunite-soi](refonte/specs/immunite-soi.md),
+  [immunite-reponse](refonte/specs/immunite-reponse.md), [immunite-aides](refonte/specs/immunite-aides.md), [geologie-chaines](refonte/specs/geologie-chaines.md),
+  [geologie-subduction](refonte/specs/geologie-subduction.md) et [geologie-granites](refonte/specs/geologie-granites.md) (géologie : SVT et PC). Avant `geologie-granites`,
+  transcrire PC 2025 R, seul exercice lu sur le granite intrusif ; avant `immunite-aides`, SVT 2023 N et 2025 R.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 
 ## En cours
@@ -69,7 +75,7 @@ dit quand une leçon est finie.
    [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
    [`denombrement`](refonte/specs/denombrement.md) (écrite), [plans et sphères](refonte/specs/geometrie-plans-spheres.md) (écrite),
    [probabilités conditionnelles](refonte/specs/probabilites-conditionnelles.md) (écrite : `conditionnelles`), puis
-   [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md),
+   [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md) (écrite),
    [compléments SM](refonte/specs/probabilites-sm.md). Les leçons de 40 étapes ne sont pas coupées en deux (décidé le
    24 décembre : des leçons en ligne en ont jusqu'à 53). Leurs sujets viennent du sas : un second lecteur ouvre chaque
    scan avant d'écrire. **Fin de la mécanique** : sept plans prêts, partis du
