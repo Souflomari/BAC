@@ -5,8 +5,10 @@
 > `eaux-polluees.md` et `air-climat-nucleaire.md`.
 >
 > **Statut : lu une fois, le 24 décembre 2026.** Sujets et corrigés ouverts en entier pour ce domaine (couche texte quand elle existe,
-> image sinon). Les extraits du §5 sont recopiés mot pour mot, coquilles comprises, mais seuls **2018 R et 2022 R (exercice du domaine) et les items
-> 3.1 de la première partie ont eu un second lecteur**, le même jour, sur les PDF. Le reste est à relire sur l'image avant de le copier dans une leçon. Les colonnes « Thème », « Ce qui est demandé » et « Tâches » sont de nous.
+> image sinon). Les extraits du §5 sont recopiés mot pour mot, coquilles comprises.
+> **Second lecteur passé le même jour**, PDF ouverts : 2016 N, 2017 N, 2018 N, 2019 N, 2021 N, 2022 R, 2025 N et 2026 R (sujet seul) pour
+> l'eau et le vivant ; 2018 R et 2022 R (exercice du domaine) pour les ordures ; et les items de première partie du §5 qui touchent ces deux
+> leçons. Les autres extraits (2017 R, 2020 R, 2022 N, 2026 N) n'ont été lus qu'une fois : à relire sur l'image avant de les copier dans une leçon. Les colonnes « Thème », « Ce qui est demandé » et « Tâches » sont de nous.
 > Déjà vérifiées par un second lecteur, dans leur propre fichier : 2021 R, 2023 R, 2024 N et 2024 R (`epreuve-*-filiere-pc.md`).
 >
 > **Sources.** 2016 à 2025 : `https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-<année>-<normale|rattrapage>-<sujet|corrige>.pdf`.
@@ -231,8 +233,10 @@ microorganismes qui oxydent la matière organique, ce qui explique l'augmentatio
 
 ### 2025 N, exercice 3 (NS 34F, p. 5 et 6 ; NR 34F, p. 4 et 5)
 
-Document 1 : nitrates de six puits ; seuil tolérable 50 mg/L. Lecture : P1 40, P2 125, P3 115, P4 140, P5 95, P6 45 (nos lectures du graphique, à ± 5).
-Document 3 : bactéries fécales, 0 dans P1 et P6, de 1 à 2000 pour 100 mL dans P2 à P5 ; « L'organisation mondiale de la santé recommande
+Document 1 : nitrates de six puits ; seuil tolérable 50 mg/L. Lecture au zoom (300 dpi) : P1 40, P2 125, P3 115, P4 135, P5 95, P6 45 (à ± 5 ;
+le corrigé donne 40 et 45, et « entre 90 et 140 » pour P2 à P5).
+Document 3 : bactéries fécales pour 100 mL, 0 dans P1 et P6, de 1 à 1000 dans P2 et P5, de 1001 à 2000 dans P3 et P4 (cercles de taille croissante) ;
+donnée 2 : 81 % de la population de Madagh utilise des fosses septiques ; « L'organisation mondiale de la santé recommande
 l'absence totale des coliformes et des streptocoques fécaux dans les eaux potables. »
 
 | Les paramètres | Entrée de la STEP | Sortie de la STEP | Normes marocaines des eaux d'irrigation |
@@ -250,12 +254,14 @@ l'absence totale des coliformes et des streptocoques fécaux dans les eaux potab
 Corrigé 1, fin : « L'utilisation massive des engrais azotés dans l'agriculture → augmentation de la concentration des nitrates dans les eaux des puits (> 50mg/L) →
 consommation des eaux contaminées et atteinte possible par la Méthémoglobinémie. » (0,75). Corrigé 3b : « Les valeurs de la DBO5, de la DCO et la concentration des
 coliformes fécaux dans l'eau à la sortie de la STEP sont supérieures aux normes marocaines d'irrigation » (0,5) : les streptocoques, eux, sont à la norme.
-Corrigé 4 : « Réduire l'utilisation des engrais azotés. » ; « Installation d'une STEP pour traiter les eaux usées domestiques. » (0,25 chacune, d'autres acceptées).
+Corrigé 4 : « Réduire l'utilisation des engrais azotés. » ; « Installation d'une STEP pour traiter les eaux usées domestiques. » (0,25 chacune). Le corrigé accepte
+aussi « Remplacer les engrais azotés par des fertilisants organiques. » et « Installation d'un réseau d'assainissement pour collecter et évacuer les eaux usées. »
 
 ### 2026 R, exercice 3 (RS 34F, p. 6 à 9 ; corrigé introuvable)
 
 Document 1, teneur en cadmium des phosphates (mg/Kg) : Chine 10, Maroc 50, Russie 6. Document 2 : cadmium des moules (mg/kg) en trois stations du littoral, quatre
-saisons ; S₂, près du complexe de Jorf Lasfar, de 4,5 à 7 ; S₁ et S₃ sous 1,2 (nos lectures). Document 3 : moules 1.44 mg/Kg, eau de la lagune 0.0006 mg/L ;
+saisons ; nos lectures, été, automne, hiver, printemps : S₂, au droit du complexe de Jorf Lasfar, 4,5, 4,5, 7,1, 5,6 ; S₁ 0,35, 0,2, 0,35, 0,2 ;
+S₃ 0,65, 0,25, 0,95, 0,65 : S₁ et S₃ restent sous 1. Document 3 (lagune d'Oualidia, un autre lieu que S₂) : moules 1.44 mg/Kg, eau de la lagune 0.0006 mg/L ;
 « FBC < 2000 : le Cd non bioaccumulable », « 2000 ≤ FBC < 5000 : le Cd est bioaccumulable », « FBC ≥ 5000 : le Cd est très bioaccumulable ».
 Donnée 4 : « Selon l'Arrêté ministériel n°1950-17, l'office national de sécurité sanitaire des produits alimentaires (ONSSA) a décidé que les moules provenant de
 zones où la concentration en cadmium est supérieure ou égale à 2 mg/Kg de tissus de moules ne doivent pas être récoltées en vue de la consommation humaine. »
@@ -265,6 +271,9 @@ zones où la concentration en cadmium est supérieure ou égale à 2 mg/Kg de ti
 3. « En exploitant le document 4, déduire les effets du cadmium sur la santé des souris. » (1 pt)
 4. « En se basant sur la donnée 4 et sur ce qui précède, montrer l'importance de la décision prise par l'ONSSA d'interdire la récolte des moules, puis justifier pourquoi les moules de la station S2 ne doivent pas être consommées. » (1 pt)
 
+Document 4 (souris), nos lectures : poids relatif du cerveau 100 % à la dose 0, 96 vers 3 mg, 92 vers 7,5, 87 à 15 mg ; gamètes femelles, environ 10 (traitées)
+contre 25 (non traitées).
+
 Déduit, non officiel : FBC = 1,44 / 0,0006 = 2400, donc bioaccumulable.
 
 ### 2019 N, exercice 4, question 2 (NS 34F, p. 6 ; NR 34F)
@@ -273,6 +282,34 @@ Eau de la plage d'Anza 0,80 puis 0,32 ng/L ; mollusque bivalve 1920 puis 985 ng/
 pesticide enregistrée dans les eaux à celle enregistrée dans les tissus du mollusque bivalve durant l'été et l'automne de l'année 2010, puis expliquez la
 différence observée. (0.75pt) » Corrigé : « Le mollusque bivalve se nourrit par filtration des eaux de mer ce qui entraine l'accumulation des pesticides dans ses
 tissus (bioaccumulation). » (0,5). Le corrigé écrit « durant le printemps et l'été » : le document dit été et automne.
+
+Document 2, pesticides dans l'eau, nos lectures (ng/L), de l'hiver 2009 à l'automne 2010 : S₁ 10, 42, 47, 50, 150, 310, 240, 15 ; S₂ 20, 130, 20, 12, 43, 120, 52, 13.
+Document 4, cochenilles par arbre, nos lectures ; l'axe est coupé entre 600 et 800 et ses graduations ne sont pas régulières (20, 100 à 600, 800, 1000, 1400).
+DDT : 1400 (1964), 20 (1965), 100, 40 (1966), 335, 100 (1967), 330, 250, 1400 (1968), 1000, 1300 (1969). Lutte biologique : 1400 (1964), 1000 (1965),
+290, 200, 40 (1966), 100, 50, puis 10 à 25. Période 1 : 1964 à 1966 ; période 2 : 1966 à 1969.
+
+3. « En vous basant sur le document 4 et vos connaissances : a- Déterminez le traitement le plus efficace durant la période 1 et durant la période 2. Justifiez votre réponse. (1pt) b- Expliquez l'évolution du nombre des cochenilles dans le cas de traitement par le DDT pendant la période 2. (0.5pt) »
+4. « En vous basant sur les données précédentes et vos connaissances, déduisez la méthode adéquate au traitement des orangers et à la préservation des écosystèmes de la baie d'Agadir. Justifiez votre réponse. (1pt) »
+
+Corrigé 3b : « L'augmentation du nombre de cochenilles au cours de la période 2 malgré l'utilisation de la DDT, est expliquée par le développement des cochenilles d'une
+résistance contre DDT. » (0,5). Corrigé 4 : « la lutte biologique qui permet la continuité de l'élimination des cochenilles sans polluer l'environnement. » (1).
+
+### 2021 N, exercice sur les eaux usées de Taza (NS 34F, p. 5 et 6 ; NR 34F, p. 3 et 4 ; lu sur image)
+
+Document 2, quatre sites (oued Jâouna, oued Dfali, oued Larbâa, oued Taza, notés OJ, OD, OA, OT) :
+
+| Paramètre | OJ | OD | OA | OT | Norme |
+|---|---|---|---|---|---|
+| Conductivité (µS/cm) | 2800 | 4000 | 5873 | 1200 | 800 |
+| DBO5 (mg/L) | 800-1300 | 800-1300 | 1300-1800 | 400-800 | 8 |
+| Fer (mg/L) | 4 | -- | 70 | 22 | 5 |
+| Coliformes fécaux (germes/100 mL) | 5300 | 7500 | 75.10⁷ | 1600 | 1000 |
+
+Document 4a, rendement (quintaux/ha ; eau usée, eau de barrage avec engrais, pluie) : blé tendre 57, 53, 8 ; luzerne 356, 285, 0. Document 4b, laitue
+(eau usée, eau de barrage) : plomb 0.3 et 0.1 µg/g ; fer 5.8 et 1.2 ; coliformes 3.22 10⁴ et 67 ; clostridiums 2.84 10³ et 0.
+
+Corrigé 1b : OA C4S3 (0,25), OT C3S1 (0,25), OD et OJ C4S2 (0,5). Corrigé 2a : amélioration du rendement (0,25 + 0,5) et contamination bactériologique et
+chimique (0,25 + 0,5). Corrigé 2b : consommation de plantes contaminées (0,5). Corrigé 3 : station d'épuration ; décharge contrôlée loin des oueds.
 
 ### 2022 N, exercice 2 (NS 34F, p. 3 à 5 ; NR 34F, p. 2 et 3)
 
@@ -340,6 +377,8 @@ Corrigé 3 : « L'utilisation d'énergie nucléaire compte un risque de la libé
 |---|---|
 | 2025 N, corrigé 3a | bactéries « /mL » ; le sujet dit « /100 mL » |
 | 2019 N, corrigé 2 | « printemps et l'été » ; le document dit été et automne |
+| 2021 N, document 3 | l'oued OA mesuré à 5873 µS/cm est placé sous 5000 : l'axe du diagramme s'arrête là |
+| 2023 R, document 5 | une cinquième ligne, « Coût de production : Elevé » pour le bioplastique, que le corrigé 4 ne reprend pas |
 | 2017 N, corrigé 2 | rapport du puits P2 donné à 0,006 ; 57 / 8000 = 0,0071 |
 | 2018 R | 70 % de matière organique au document 1 (2013), 80 % au document 2 : deux sources, à ne pas mélanger |
 | 2020 N, II-3 | les gaz à effet de serre y absorbent le « rayonnement solaire » ; c'est l'infrarouge émis par la Terre (2026 N : « gaz à effet de serre qui absorbent les rayonnements infrarouges ») |

@@ -433,7 +433,7 @@ Les sources ne s'accordent pas sur l'année exacte (1873, 1875 ou 1877) : l'écr
 Galton est aussi le fondateur de l'eugénisme ; la fiche `galton` le dit en une phrase, l'étape ne le célèbre pas. Jacques Bernoulli (1713) : non sourcé dans la bible, non utilisé.
 
 **Points ouverts.**
-- **La longueur** : 40 étapes, la plus longue des six. Si la mesure le confirme, la couper après `rappel` : « la variable aléatoire » (`savoir` à `rappel`, 2017 R, 2023 R question 2, 2023 N) et « la loi binomiale » (`chemin` à `moyenne-bin`, 2018 N, 2025 N, 2023 R 1 c). Chaque moitié se tient seule. Décision du propriétaire.
+- **La longueur** : 40 étapes, la plus longue des six. Si la mesure le confirme, la couper après `rappel` : « la variable aléatoire » (`savoir` à `rappel`, 2017 R, 2023 R question 2, 2023 N) et « la loi binomiale » (`chemin` à `moyenne-bin`, 2018 N, 2025 N, 2023 R 1 c). Chaque moitié se tient seule. Décidé le 24 décembre 2026 : la leçon reste entière.
 - 2017 R, 2023 R et 2025 N viennent du sas : un second lecteur avant la construction de ces étapes.
 - $C_n^k$ et « Card Ω » : mêmes réserves que dans la leçon 1 (§8).
 - Idée à part : un bouton qui joue 10, 100, 600 parties et trace la moyenne qui se stabilise. Aucune scène du moteur ne le fait ; non utilisée ici.

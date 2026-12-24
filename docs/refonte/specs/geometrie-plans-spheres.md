@@ -432,7 +432,7 @@ Rejets : H égal au point donné A, sauf quand la question porte sur lui ; d = 0
 **Histoire** : aucune place dans les étapes. La géométrie par coordonnées (Descartes, 1637) est en fiche, `coordonnees` [V dans la bible, B5]. La mouche au plafond n'est pas sourcée : ne pas l'écrire.
 
 **Points ouverts.**
-- **Longueur** : 40 étapes, autant que les plus longs plans récents. Une coupure en deux leçons est possible après `signe` (le plan et la distance ; la sphère et la coupe) : décision du propriétaire.
+- **Longueur** : 40 étapes, autant que les plus longs plans récents. Une coupure en deux leçons est possible après `signe` (le plan et la distance ; la sphère et la coupe). Décidé le 24 décembre 2026 : la leçon reste entière.
 - 2018 R, 2022 R, 2023 R et 2024 R viennent du sas : un second lecteur avant la construction de leurs étapes.
 - La scène `tranche` montre une sphère dont l'axe est horizontal : (Δ) l'est donc aussi. Le mât de `mat` est vertical. Une phrase de `tranche` le dit : « Le mât est couché : c'est l'axe. »
 - Le sol de `mat` est penché dans le repère de l'énoncé ($\vec n$ n'est pas vertical). Aucun axe n'est dessiné sur cette scène, pour ne pas dire le contraire.

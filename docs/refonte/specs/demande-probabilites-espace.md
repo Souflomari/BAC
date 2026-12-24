@@ -25,7 +25,7 @@ Les 16 sessions SExp : normale et rattrapage de 2016 à 2019 et de 2022 à 2025.
 Sur les vingt sessions de 2016 à 2025, c'est donc 16 sur 20 (`CENSUS.md` classe 2020 N et 2021 N « atypiques » ; 2020 R et 2021 R : page 1 seule lue).
 **À deux, ces exercices font 5 à 6 points sur 20 dans chacune de ces 16 sessions, en PC et en SVT.**
 
-**À corriger ailleurs, pas ici.** Le dépôt écrit « 6 rattrapages SM sur 13 » (bible, `01-programme-bac-maroc.md`). Avec 2019 R (un exercice de 3 points) et
+**Corrigé ailleurs à l'intégration.** Le dépôt écrivait « 6 rattrapages SM sur 13 » (bible, `01-programme-bac-maroc.md`). Avec 2019 R (un exercice de 3 points) et
 2021 R (aucun), ouverts pour ce relevé, c'est 7 sur 15. Les rattrapages SM 2020, 2022, 2023, 2024 et 2025 sont repris de `CENSUS.md`, pas relus ici.
 
 ## 2. Les probabilités en SExp, question par question
