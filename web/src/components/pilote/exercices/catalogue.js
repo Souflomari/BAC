@@ -55,6 +55,7 @@ import { EXERCICES as climat } from "./climat.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 import { EXERCICES as particuleChargee } from "./particule-chargee.js";
 import { EXERCICES as dechets } from "./dechets.js";
+import { EXERCICES as denombrement } from "./denombrement.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -106,6 +107,7 @@ export const CATALOGUE = {
   "mouvement-plan": mouvementPlan,
   "particule-chargee": particuleChargee,
   dechets,
+  denombrement,
 };
 
 export { SEANCES } from "./seances.js";

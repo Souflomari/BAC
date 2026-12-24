@@ -115,6 +115,8 @@
 - b) (0,5) Déterminer la valeur du réel $m$ pour que $(Q_m)$ soit perpendiculaire au plan $(P)$
 - c) (0,25) Existe-t-il un plan $(Q_m)$ qui coupe la sphère $(S)$ suivant un cercle de centre $A$ ? Justifier.
 
+> Exercice 3 : vérifié par un second lecteur le 24 décembre 2026, mot pour mot sur le scan (upload 87502, p. 3). L'exercice 1 ne l'est pas.
+
 **Exercice 3 (2points) :** Une urne contient huit boules : quatre boules blanches, trois boules noires et une boule verte. Toutes les boules sont indiscernables au toucher. On tire au hasard successivement et sans remise trois boules de l'urne.
 - 1) (0,25) Vérifier que le nombre de tirages possibles est égal à $336$
 - 2) (0,5) Calculer la probabilité de l'évènement $A$ : « Tirer trois boules blanches ».

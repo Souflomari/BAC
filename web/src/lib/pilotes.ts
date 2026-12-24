@@ -37,6 +37,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "complexes-2", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Tourner et agrandir" },
   { cle: "complexes-3", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Euler, linéarisation, ensembles de points" },
   { cle: "complexes-4", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Compléments pour les SM", filieres: ["sm-a", "sm-b"] },
+  { cle: "denombrement", matiere: "maths", chapitre: "denombrement", titre: "Compter un tirage" },
   { cle: "plans-spheres", matiere: "maths", chapitre: "geometrie-espace", titre: "Plans et sphères", filieres: ["pc", "svt"] },
   // physique-chimie
   { cle: "ondes-progressives", matiere: "pc", chapitre: "ondes-mecaniques-progressives", titre: "Les ondes mécaniques progressives" },
