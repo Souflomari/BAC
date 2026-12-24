@@ -279,6 +279,8 @@ function MenuCompact({
   onSignOut: () => void;
 }) {
   const hydrated = useHydrated();
+  const { filiere, mounted } = useFiliere();
+  const choisie = mounted ? getFiliere(filiere) : undefined;
   const sujetsPublies = sujets.filter((id) => notions.some((n) => n.subject === id));
   return (
     <div className="bp-expanded:hidden">
@@ -355,7 +357,7 @@ function MenuCompact({
                   "text-body-sm text-secondary hover:text-primary"
                 )}
               >
-                Choisis ta filière
+                {choisie ? frenchTypography(`Changer de filière (${choisie.short})`) : "Choisis ta filière"}
               </Link>
             </DropdownMenu.Item>
             <div className="my-1.5 border-t border-subtle" />
