@@ -91,9 +91,9 @@ const libelleTexte = (s: string) => typo(s.trim().replace(/\s*[;,]\s*$/, ".")).r
 /** « x_G(t) » du cadre se lit x avec G en indice : Unicode n'a pas ces lettres en indice, `lisible` ne peut pas le faire */
 const libelleCadre = (s: string) =>
   libelleTexte(s)
-    .split(/((?<!\p{L})\p{L}_(?:\{[^{}]+\}|\p{L}+))/u)
+    .split(/(^|[^\p{L}])(\p{L}_(?:\{[^{}]+\}|\p{L}+))/u)
     .map((t, i) => {
-      if (i % 2 === 0) return t;
+      if (i % 3 !== 2) return t;
       return (
         <Fragment key={i}>
           <i>{t[0]}</i>
