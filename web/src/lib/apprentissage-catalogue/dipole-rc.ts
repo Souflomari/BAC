@@ -186,7 +186,7 @@ export const DIPOLE_RC: CatalogueLecon = {
         "τ = fin de la charge": "rc.tau-fin-charge",
         "2τ pris pour la durée du régime transitoire": "aucune",
         "régime permanent avec i ≠ 0": "rc.condensateur-conduit",
-        "u_C dépasse E": "aucune",
+        "u_C dépasse sa valeur finale": "aucune",
         "100 % atteint": "rc.tau-fin-charge",
         "100 % atteint (5τ)": "aucune",
         "0 % atteint (5τ)": "aucune",
