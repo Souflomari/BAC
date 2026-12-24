@@ -1,15 +1,15 @@
 # L'air, le climat et l'énergie nucléaire : plan v3 (`climat`, SVT, filière Sciences Physiques)
 
-> **Statut : plan proposé le 24 décembre 2026, rien n'est construit.** Leçon 3 sur 3 du domaine 3 (25 % de l'épreuve), après
+> **Statut : version révisée relue en entier et corrigée le 24 décembre 2026 (§15), avant d'écrire `/pilote/climat`.** Leçon 3 sur 3 du domaine 3 (25 % de l'épreuve), après
 > [`dechets`](ordures-menageres.md) (son §0 donne le découpage et sa raison) et [`eaux`](eaux-polluees.md). Les textes d'écran sont des propositions à polir ; les réponses et la
 > position de chaque question sont arrêtées.
 > Étiquettes : [V] vérifié sur la source citée ; [S] source secondaire ou lue par extraits ; [À VÉRIFIER] non sourcé. « Déduit » : vient de
 > nous, aucun corrigé ne l'imprime. « Donnée du sujet » : le bac la donne, nous ne la garantissons pas ailleurs.
 >
-> **Source unique des sujets :** `docs/sujets/svt/matieres-organiques-pc.md` (lu une fois, second lecteur à passer), et
+> **Source unique des sujets :** `docs/sujets/svt/matieres-organiques-pc.md` (second lecteur passé sur les sujets cités ici), et
 > `docs/sujets/svt/epreuve-2024-normale-filiere-pc.md`, `epreuve-2021-rattrapage-filiere-pc.md` (déjà relus).
 
-**38 étapes**, le rappel en 17ᵉ (45 %). C'est la plus longue des trois : si le propriétaire la veut plus courte, la coupe naturelle passe avant la partie 5.
+**39 étapes**, le rappel en 17ᵉ (44 %). C'est la plus longue des trois. Décision du 24 décembre : une seule leçon, avec un vrai point d'arrêt avant la partie 5 (`halte`, 26ᵉ étape : un rappel court, puis « tu peux t'arrêter ici » ; le lecteur retrouve cette étape au retour).
 
 **Pourquoi cette leçon.** 5 exercices sur 16, dont celui de 2026 normale, et l'effet de serre dans six premières parties. Ces exercices ne se ressemblent pas par le thème, mais par le geste :
 **plusieurs figures à relier**. L'élève calcule, formule un problème, propose une hypothèse, la vérifie, donne une opinion appuyée sur des données.
@@ -62,7 +62,7 @@ Le pouvoir de réchauffement chiffré de chaque gaz : en fiche, aucun sujet ne l
 | Titre au catalogue | « L'air, le climat et l'énergie nucléaire » |
 | `pourquoi` | « **Une Terre gelée.** Tu cherches d'où vient notre douceur. » · « **Une expérience de 1859.** Tu paries avec Tyndall. » · « **Une atmosphère à régler.** Tu cherches la nôtre. » · « **La rigueur du bac.** Des questions réelles, avec le barème des corrigés. » |
 
-`BEATS` : 0 « Une Terre à −18 °C » (1) · 1 « Ce qui retient la chaleur » (2 à 5) · 2 « Relier des figures » (6 à 12) · 3 « Problème, hypothèse, vérification » (13 à 20) · 4 « L'ozone et la pluie » (21 à 25) · 5 « L'énergie et l'atome » (26 à 33) · 6 « Au bac : à toi » (34 à 37) · 7 « Bilan » (38).
+`BEATS` : 0 « Une Terre à −18 °C » (1) · 1 « Ce qui retient la chaleur » (2 à 5) · 2 « Relier des figures » (6 à 12) · 3 « Problème, hypothèse, vérification » (13 à 20) · 4 « L'ozone et la pluie » (21 à 26) · 5 « L'énergie et l'atome » (27 à 34) · 6 « Au bac : à toi » (35 à 38) · 7 « Bilan » (39).
 
 ## 4. La figure-clé : une atmosphère à régler
 
@@ -80,14 +80,15 @@ Le pouvoir de réchauffement chiffré de chaque gaz : en fiche, aucun sujet ne l
 
 Les diagrammes circulaires de 2017 R et 2022 N se redessinent en bâtons ou en tableau : aucune scène circulaire n'existe, et on n'en demande pas.
 
-`serre`, paramètre `a` (0 à 1) : la part des infrarouges du sol que l'atmosphère absorbe. **Modèle à une couche** : T = [S(1 − A) / (4σ(1 − a/2))]^(1/4), S = 1361 W/m², A = 0,30.
+`serre`, paramètre `a` (0 à 1) : la part des infrarouges du sol que l'atmosphère absorbe. **Modèle à une couche** : T = [S(1 − A) / (4σ(1 − a/2))]^(1/4), S = 1361 W/m², A = 0,294 (avec 0,30, le modèle donne −18,6 °C et l'écran contredirait le titre).
 
 | a | Température moyenne au sol |
 |---|---|
-| 0 | −18,6 °C |
-| 0,50 | 0,4 °C |
-| 0,78 | 14,9 °C |
-| 0,85 | 19,2 °C |
+| 0 | −18,0 °C |
+| 0,50 | 1,0 °C |
+| 0,77 | 14,9 °C |
+| 0,85 | 19,8 °C |
+| 1 | 30,2 °C |
 
 Le sous-titre dit « modèle simplifié ». Il sert à montrer le **sens** d'une variation ; ne jamais y lire une prévision du climat.
 
@@ -95,7 +96,7 @@ Le sous-titre dit « modèle simplifié ». Il sert à montrer le **sens** d'une
 
 **Outils** (`climat-outils.js`) : `temperature(a)`, `methane(hectares)` (× 0,6), `ecart(emis, absorbe)`, `reste(t, T)`. Toute réponse en sort.
 
-## 5. Les 38 étapes
+## 5. Les 39 étapes
 
 P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second essai après l'indice). M = manipulation. ✓ la bonne ; K1 à K11 : la conception du leurre (§6). La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est visible **avant** la réponse.
 
@@ -132,7 +133,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - Après : l'item 2020 N, II-3, avec ses **cinq** évènements mot pour mot, et sa réponse officielle c, « 3 → 1 → 2 → 4 → 5 ». « Le sujet y écrit « rayonnement solaire » pour les gaz. Au bac, écris *infrarouge*, comme le sujet 2026. »
 
 **5. `regler`, M (`ctl` : curseur `a` ; `need` : température entre 14 et 16 °C)** · sujet « régler l'atmosphère »
-- Scène : `serre`, départ à a = 0, −18,6 °C.
+- Scène : `serre`, départ à a = 0, −18 °C.
 - Texte : « Voici une atmosphère sans gaz à effet de serre. » « Ajoutes-en avec le curseur. » « Trouve notre Terre : 15 °C en moyenne. »
 - `needLabel` : « Amène la température à 15 °C ». Après 15, une question avant de rendre le curseur : « On ajoute encore un peu de ces gaz : monte, baisse, ou ne bouge pas ? » Puis : « Elle monte. L'effet de serre est naturel ; notre pollution l'augmente. Quand le bac demande le gaz de la pollution, il attend ce gaz ajouté. »
 
@@ -141,7 +142,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 **6. `riziere`, Q** · 0,5 pt · sujet « le méthane des rizières » · tag « Sciences Physiques, 2022 normale »
 - Scène : une rizière en coupe : l'eau, le sol, des racines.
 - Texte : « Le riz pousse dans un sol couvert d'eau. » « La question 3 demande d'expliquer la formation du méthane. » « Quelle chaîne écris-tu ? »
-- ✓ « sol sous l'eau → pas de dioxygène → fermentation → méthane » : « Oui : c'est le marais de Volta, planté de riz. »
+- ✓ « sol sous l'eau → pas de dioxygène → fermentation → méthane » : « Oui : sans air, des microbes fermentent la matière organique du sol, comme dans un marais. »
 - ✗ « sol sous l'eau → plus de dioxygène → respiration → méthane » : « L'eau empêche l'air d'entrer, et la respiration donne du CO₂. » Indice : « Une boue sous l'eau reçoit-elle de l'air ? »
 - ✗ « plants de riz → photosynthèse → fermentation → méthane » : « La plante ne fabrique pas de méthane. Cherche qui vit dans le sol. » Indice : « Quels microbes le sujet cite-t-il ? »
 - Après : la chaîne du corrigé, mot pour mot.
@@ -157,7 +158,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - Scène : les trois figures, réduites ; rien n'est surligné.
 - Texte : la question 2, mot pour mot. « Donnée 1 : les rizières remplacent les marécages. » « Quel gaz relie les trois figures ? Construis la relation. »
 - Cartes : « les surfaces de rizières augmentent » · « les rizières donnent 31 % du méthane émis » · « le méthane compte pour 18 % du réchauffement » · « le méthane de l'air augmente après 1800 » · « la riziculture accentue le réchauffement ».
-- Contrôle : la première carte et la dernière sont fixes ; les trois autres, dans **n'importe quel ordre** (le corrigé donne b, c, a, sans l'exiger). Chaque carte posée s'associe ensuite à sa figure.
+- Contrôle : la première carte et la dernière sont fixes ; les trois autres, dans **n'importe quel ordre** (le corrigé donne b, c, a, sans l'exiger). Le retour nomme la figure lue par la carte ; pas de second geste, l'étape est déjà longue.
 - Intrus : « le CO₂ compte pour 49 % du réchauffement », retour « C'est vrai, mais la question parle de riz. Quel gaz en sort ? »
 - Après : « Chaque idée vaut 0,25 », et la dernière ligne du corrigé, mot pour mot.
 
@@ -168,14 +169,14 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - Après : « En 1950 : 120 000 t. Dix fois moins de surface, dix fois moins de méthane. Ces surfaces sont celles du sujet. »
 
 **10. `solutions`, Q** · 0,25 pt · sujet « proposer une solution à partir d'un document »
-- Scène : `barres` : sol submergé 700, sol drainé puis irrigué 100 (μmol/m²).
+- Scène : `barres` : sol submergé 700, sol drainé puis irrigué 100 (μmol/m²), dites « valeurs du corrigé » (nos lectures : environ 680 et 130).
 - Texte : « On vide la rizière de son eau, puis on l'irrigue à nouveau. » « Les émissions tombent de 700 à 100. » « Pourquoi ? »
 - ✓ « L'air entre dans le sol, et la fermentation ralentit » : « Oui : tu as coupé la première flèche de la chaîne. C'est une des deux solutions du corrigé. »
 - ✗ « L'eau évacuée emporte le méthane avec elle » : « Un peu, peut-être. Mais le sol en refabriquerait aussitôt s'il restait sans air. » Indice : « De quoi les microbes du méthane ont-ils besoin ? »
 - ✗ « Le riz pousse moins, donc il émet moins de gaz » : « Le riz n'émet pas ce méthane, et le document ne parle pas de récolte. » Indice : « Qui fabrique le méthane ? »
 
 **11. `methanotrophes`, Q** · 0,75 pt · sujet « des bactéries qui consomment le méthane »
-- Scène : `courbe` : deux sols pendant deux jours, l'un avec, l'autre sans ces bactéries ; les noms sous les courbes manquent.
+- Scène : `courbe` : deux sols pendant deux jours, l'un avec, l'autre sans ces bactéries. Le sujet écrit leurs noms ; la leçon les cache et le dit. Valeurs du corrigé (nos lectures : 200 puis environ 280 ; 200 puis environ 1480).
 - Texte : « D'autres bactéries consomment le méthane et rejettent du CO₂. Il leur faut du dioxygène. » « Courbe 1 : 200, stable. Courbe 2 : de 200 à 1600 en deux jours. » « Que conclus-tu ? »
 - ✓ « Courbe 1 : elles sont là ; en apporter réduirait les émissions » : « Oui : c'est la seconde solution du corrigé. Ce sont les [[methanotrophe|méthanotrophes]]. »
 - ✗ « Courbe 2 : elles sont là ; leur travail libère plus de gaz » : « Elles rejettent du CO₂, mais on mesure ici le méthane. » Indice : « Que mesure l'axe vertical ? »
@@ -185,7 +186,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - Scène : la copie à gauche, la raison et les points à droite.
 - Texte : « L'exercice entier, comme sur une copie. » « Avant chaque ligne, dis-toi quelle figure elle lit. »
 - Lignes, mot pour mot du corrigé, avec les points : question 1 (0,5) ; 2 (1,25) ; 3 (0,5) ; 4 (0,25 + 0,25 + 1) ; 5 (3 comparaisons à 0,25, 2 solutions à 0,25).
-- Une ligne à choisir, l'explication « après 1950 » (1 pt) : ✓ « surface × 10 → fermentation plus importante → émission × 10 » ; ✗ « émission × 10 → surface × 10 » ; ✗ « chaque hectare libère dix fois plus ». Retour du dernier : « Le sujet donne 0,6 tonne par hectare les deux années. »
+- L'explication « après 1950 » (1 pt) est une ligne de la copie, avec sa raison : « chaque hectare libère autant ; il y en a dix fois plus ». (Le lecteur ne joint pas une question à un exemple commenté.)
 
 ### Partie 3. Problème, hypothèse, vérification
 
@@ -267,35 +268,42 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 **23. `ozone-ou-serre`, Q** · sujet « deux phénomènes à ne pas confondre »
 - Scène : la phrase du journal, seule. Les deux vignettes (sol et infrarouges ; haute atmosphère et ultraviolets) viennent après la réponse.
 - Texte : « Un journal écrit : *le trou d'ozone laisse entrer la chaleur, donc la Terre se réchauffe*. » « Que réponds-tu ? »
-- ✓ « Le trou laisse passer des ultraviolets ; le réchauffement vient des gaz à effet de serre » : « Oui : deux gaz, deux rayonnements, deux problèmes. »
-- ✗ « C'est exact : par le trou, l'atmosphère reçoit bien plus de chaleur venue du Soleil » (K2) : « Le trou laisse passer un peu plus d'ultraviolets, pas beaucoup plus de chaleur. » Indice : « Que filtre l'ozone de haute altitude ? »
-- ✗ « C'est l'inverse : c'est le réchauffement de la Terre qui a percé la couche d'ozone » (K2) : « Le trou vient de produits chlorés. Tu viens de voir leur chlore à l'œuvre. » Indice : « Un gaz peut-il être détruit par un autre ? »
+- ✓ « Le trou laisse passer des ultraviolets ; la chaleur est retenue par d'autres gaz » : « Oui : deux gaz, deux rayonnements, deux problèmes. »
+- ✗ « Le trou laisse passer la chaleur du Soleil ; elle réchauffe toute la planète » (K2) : « Le trou laisse passer un peu plus d'ultraviolets, pas beaucoup plus de chaleur. » Indice : « Que filtre l'ozone de haute altitude ? »
+- ✗ « Le trou est percé par la chaleur du sol ; elle détruit l'ozone en montant » (K2) : « Le trou vient de produits chlorés. Tu viens de voir leur chlore à l'œuvre. » Indice : « Un gaz peut-il être détruit par un autre ? »
 - Ensuite, sur une feuille : « Définis *trou d'ozone*, puis *effet de serre*. » Comparaison avec les corrigés 2021 R et 2016 R, mot pour mot.
 
 **24. `deux-ozones`, Q** · sujet « deux ozones »
 - Scène : une coupe de l'air, du sol à 50 km ; aucun jugement.
-- Texte : « L'été, en ville, on respire aussi de l'ozone. » « Il se forme près du sol, avec les gaz des voitures et la lumière. » « Est-ce une bonne nouvelle ? »
-- ✓ « Non : ici, il irrite les poumons et retient la chaleur » : « Oui : le même gaz protège là-haut et pollue ici. L'item 2025 R, IV-1, « L'ozone troposphérique est un gaz à effet de serre résultant de la pollution de l'air. », est *vrai*. »
-- ✗ « Oui : il monte ensuite et répare le trou d'ozone » (K10) : « Il réagit et disparaît bien avant d'y arriver. » Indice : « À quelle altitude est la couche d'ozone ? »
-- ✗ « Oui : il nous protège des ultraviolets en ville » (K10) : « Le filtre est là-haut. Près du sol, on respire surtout un polluant. » Indice : « Où se trouve cet ozone par rapport à ton nez ? »
+- Texte : « L'été, en ville, on respire aussi de l'ozone. » « Il se forme près du sol, avec les gaz des voitures et la lumière. » « Que fait cet ozone-là ? » (une question en oui ou non se devinait)
+- ✓ « Il irrite les poumons et retient de la chaleur » : « Oui : le même gaz protège là-haut et pollue ici. L'item 2025 R, IV-1, « L'ozone troposphérique est un gaz à effet de serre résultant de la pollution de l'air. », est *vrai*. »
+- ✗ « Il monte peu à peu et répare le trou d'ozone » (K10) : « Il réagit et disparaît bien avant d'y arriver. » Indice : « À quelle altitude est la couche d'ozone ? »
+- ✗ « Il arrête les ultraviolets et protège la ville » (K10) : « Le filtre est là-haut. Près du sol, on respire surtout un polluant. » Indice : « Où se trouve cet ozone par rapport à ton nez ? »
 
 **25. `pluies`, Q** · sujet « les pluies acides »
 - Scène : une centrale, un nuage, une forêt, un lac de pêche.
 - Texte : « Une centrale brûle du charbon. » « Plus loin, sous le vent, la pluie est très acide : la forêt et la pêche en souffrent. » « Quels gaz en sont la cause ? »
-- ✓ « Les oxydes de soufre et d'azote » : « Oui : dans l'eau du nuage, ils donnent des acides. L'environnement et l'économie sont touchés. C'est l'item 2016 R, IV-3, *vrai*. »
-- ✗ « Le CO₂, qui se dissout dans la pluie » : « Il la rend un peu acide, partout. Ici elle l'est bien plus : le charbon contient aussi du soufre. » Indice : « Quels autres gaz sortent d'un charbon qui n'est pas pur ? »
-- ✗ « Les CFC, qui libèrent du chlore » (K2) : « Eux attaquent l'ozone, en altitude. » Indice : « Une centrale à charbon rejette-t-elle des CFC ? »
+- ✓ « Les oxydes de soufre et d'azote des fumées » : « Oui : dans l'eau du nuage, ils donnent des acides. L'environnement et l'économie sont touchés. C'est l'item 2016 R, IV-3, *vrai*. »
+- ✗ « Le CO₂ des fumées, bien plus abondant » : « Il la rend un peu acide, partout. Ici elle l'est bien plus : le charbon contient aussi du soufre. » Indice : « Quels autres gaz sortent d'un charbon qui n'est pas pur ? »
+- ✗ « Les CFC et le chlore contenus dans les fumées » (K2) : « Eux attaquent l'ozone, en altitude. » Indice : « Une centrale à charbon rejette-t-elle des CFC ? »
+
+**26. `halte`, M (`ctl` : relier)** · sujet « trois gaz, trois problèmes » · **le point d'arrêt**
+- Scène : trois causes à gauche ; rien à droite.
+- Texte : « Un court rappel. » « Tu connais maintenant trois problèmes de l'air. » « Donne à chaque gaz son effet. »
+- Paires : « le CO₂ et le méthane » et « absorbent les infrarouges du sol » ; « le chlore des CFC » et « détruit l'ozone de haute altitude » ; « les oxydes de soufre et d'azote » et « rendent la pluie acide ». Erreur (K2) : « Cet effet existe, mais il vient d'un autre gaz. »
+- Après : « Tu peux t'arrêter ici : la leçon garde ta place sur cet appareil. Il reste l'énergie, l'atome, et quatre questions du bac. »
+- Reprise : le lecteur commun mémorise l'étape et les réponses ; au retour, l'élève retombe sur ce rappel, à refaire, avant la partie 5. À essayer dans un navigateur.
 
 ### Partie 5. L'énergie et l'atome
 
-**26. `electricite`, M (`ctl: lignes`)** · question 1-a, 1,5 pt · sujet « de l'électricité à l'effet de serre » · tag « Sciences Physiques, 2017 rattrapage »
+**27. `electricite`, M (`ctl: lignes`)** · question 1-a, 1,5 pt · sujet « de l'électricité à l'effet de serre » · tag « Sciences Physiques, 2017 rattrapage »
 - Scène : `barres` : charbon 41 %, gaz 21 %, pétrole 6 %, hydraulique 16 %, nucléaire 13 %, autres 3 % ; à côté, le CO₂ émis par chaque source.
 - Texte : la question 1-a, mot pour mot. « Lis les deux figures, puis construis la relation. »
 - Ordre : « le charbon, le gaz et le pétrole donnent 68 % de l'électricité » → « ces sources fossiles émettent le plus de CO₂ » → « le CO₂ s'accumule dans l'air » → « l'effet de serre s'aggrave ». Les deux premières cartes sont acceptées dans les deux ordres.
-- Intrus : « le nucléaire émet le plus de CO₂ » (K7), retour « Relis la figure b : sa barre est l'une des plus basses. »
-- Après : le corrigé, mot pour mot (0,5 × 3). Valeurs de la figure b à relire sur l'image avant de construire.
+- Intrus : « le nucléaire émet le plus de CO₂ » (K7), retour « Relis la figure b : sa barre est la plus basse. »
+- Après : le corrigé, mot pour mot (0,5 × 3). Figure b, « Emission de CO₂ en g/kWh », nos lectures : charbon 1055, pétrole 960, gaz 820, solaire 150, éolien 75, hydroélectrique 50, nucléaire 35 (la plus basse).
 
-**27. `sources`, Q** · sujet « classer les énergies »
+**28. `sources`, Q** · sujet « classer les énergies »
 - Scène : cinq vignettes : gaz naturel, charbon, vent, chaleur de la Terre, uranium.
 - Texte : « Cinq énergies, trois phrases d'élèves. » « Laquelle est juste ? »
 - ✓ « La chaleur de la Terre est une énergie renouvelable » : « Oui : c'est la [[geothermie|géothermie]]. On ne brûle rien, et elle se reconstitue. »
@@ -303,7 +311,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - ✗ « L'uranium est une énergie fossile, comme le charbon » (K7) : « C'est un minerai, en quantité limitée : ni fossile, ni renouvelable. » Indice : « De quoi vient le charbon ? D'êtres vivants. Et l'uranium ? »
 - Après : l'item 2023 N, II-1, mot pour mot, *faux* : « La production de l'énergie électrique dans une centrale nucléaire nécessite l'utilisation d'un carburant fossile. » Puis la définition des énergies renouvelables, à écrire et à comparer (corrigé 2020 N).
 
-**28. `irradie`, P**
+**29. `irradie`, P**
 - Scène : une fraise sous une source, dans une boîte fermée.
 - Texte : « Certains noyaux sont instables : ils se désintègrent et émettent un rayonnement. C'est la [[radioactivite-naturelle|radioactivité]]. » « Pour tuer les microbes, on expose des fraises à ce rayonnement, puis on les retire. » « Que mesure un compteur posé dessus ? »
 - « Beaucoup : elles sont devenues radioactives » (K4) : « Être éclairé par une lampe ne transforme pas en lampe. Le rayonnement est passé, la source est restée. »
@@ -311,14 +319,14 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - « Rien : une fraise n'est jamais radioactive » (K6) : « Tout aliment l'est un peu, naturellement. Mais tu as raison sur un point : la boîte n'y a rien ajouté. »
 - Après : « Recevoir un rayonnement : [[irradiation|irradiation]]. Porter ou avaler de la matière radioactive : [[contamination|contamination]]. » Puis deux usages à citer, mot pour mot du corrigé 2016 R, II-1.
 
-**29. `iode`, Q** · sujet « de l'accident à la santé »
+**30. `iode`, Q** · sujet « de l'accident à la santé »
 - Scène : une centrale, le vent, un village à 200 km. La prairie, la vache et le lait n'apparaissent qu'après la réponse.
 - Texte : « En 1986, l'accident de Tchernobyl disperse de l'iode radioactif. » « Des enfants l'accumulent dans la thyroïde, une glande du cou. » « Comment est-il arrivé jusqu'à eux, si loin ? »
 - ✓ « Il est tombé sur l'herbe, puis passé dans le lait » : « Oui : contamination, par la chaîne alimentaire. Ces rayonnements peuvent causer des cancers : c'est l'item 2023 N, II-4, *vrai*. »
 - ✗ « Le rayonnement de la centrale a voyagé jusqu'à eux » (K4) : « À cette distance, l'air l'a arrêté depuis longtemps. C'est la matière qui a voyagé. » Indice : « Qu'est-ce que le vent peut transporter ? »
 - ✗ « Ils ont côtoyé des personnes déjà irradiées » (K4) : « Une personne irradiée n'est pas une source. Cherche ce qui est entré dans leur corps. » Indice : « Qu'est-ce que ces enfants ont pu avaler ? »
 
-**30. `demi-vie`, Q** · sujet « ce qui reste »
+**31. `demi-vie`, Q** · sujet « ce qui reste »
 - Scène : `decroit` : 80 noyaux au départ, axe en demi-vies, courbe non tracée.
 - Texte : « Le césium 137 a une [[demi-vie|demi-vie]] de 30 ans. » « On part d'une quantité donnée. » « Que reste-t-il après 60 ans ? »
 - ✓ « Un quart » : « Oui : la moitié, puis la moitié de la moitié. »
@@ -326,14 +334,14 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - ✗ « La moitié » : « C'est ce qui reste après 30 ans. Il s'en passe encore 30. » Indice : « Combien de demi-vies dans 60 ans ? »
 - Après : l'item 2019 R, III-4, *faux* au corrigé.
 
-**31. `dechets`, M (`ctl: schema`, relier), puis assembler** · sujet « le problème des déchets nucléaires »
+**32. `dechets`, M (`ctl: schema`, relier), puis assembler** · sujet « le problème des déchets nucléaires »
 - Scène : `decroit` : trois fûts : iode 131, 8 jours ; césium 137, 30 ans ; plutonium 239, 24 100 ans.
 - Texte : « On garde trois déchets pendant 300 ans. » « Que reste-t-il de chacun ? Relie. »
 - Paires : iode 131 et « plus rien de mesurable » ; césium 137 et « environ un millième » ; plutonium 239 et « presque tout ». Erreur (K5) : « Compte les demi-vies dans 300 ans. »
 - Ensuite, le problème à assembler : « Comment isoler » · « des déchets actifs pendant des milliers d'années » · « de l'eau, du sol et des êtres vivants ? » Intrus : « des déchets qui ne perdent jamais leur activité », retour « Ils la perdent, très lentement. »
 - Après : l'item 2025 R, IV-4, *vrai*, mot pour mot.
 
-**32. `proteger`, Q** · sujet « réduire les effets du nucléaire »
+**33. `proteger`, Q** · sujet « réduire les effets du nucléaire »
 - Scène : la chaîne de `iode` : rejet → vent → herbe → lait → enfant ; et un site de déchets.
 - Texte : « Une bonne mesure coupe une flèche. » « Quelle paire protège la santé après un accident, et l'eau pendant des siècles ? »
 - ✓ « Interdire le lait touché, et confiner les déchets loin des nappes » : « Oui : deux flèches coupées. La première coûte cher aux éleveurs : l'économie est touchée aussi. »
@@ -341,7 +349,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - ✗ « Interdire le lait touché, et planter des arbres près des déchets » : « La première est bonne. Les arbres absorbent du CO₂ ; ils n'arrêtent pas des noyaux radioactifs. » Indice : « Quelle flèche coupent les arbres ? »
 - « Déduit » : aucun corrigé ne propose de mesure sur le nucléaire.
 
-**33. `balance`, M (`ctl: schema`, ranger)** · 1 pt · sujet « avantages et dangers » · tag « Sciences Physiques, 2021 rattrapage »
+**34. `balance`, M (`ctl: schema`, ranger)** · 1 pt · sujet « avantages et dangers » · tag « Sciences Physiques, 2021 rattrapage »
 - Scène : une balance vide et un bac « ne répond pas à la question » ; sept cartes mêlées.
 - Texte : la question V, mot pour mot. « Elle parle de production d'énergie. » « Range chaque carte. »
 - Avantages : « pas de gaz à effet de serre à la centrale », « un faible coût de production ». Dangers : « les fuites radioactives lors d'un accident », « des déchets actifs très longtemps », « l'eau réchauffée autour des centrales ». Hors question : « des examens médicaux », « la stérilisation d'aliments ».
@@ -350,7 +358,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 
 ### Partie 6. Au bac : à toi
 
-**34. `bac-nucleaire`, Q** · question 3, 1 pt · sujet « déduire des effets » · tag « Sciences Physiques, 2017 rattrapage »
+**35. `bac-nucleaire`, Q** · question 3, 1 pt · sujet « déduire des effets » · tag « Sciences Physiques, 2017 rattrapage »
 - Scène : le document 3, figures a et b.
 - Texte : la question 3, mot pour mot. « Figure a : des rejets d'iode et de césium. Figure b : des cancers et des décès estimés. » « Quelle réponse utilise les deux ? »
 - ✓ « Un accident libère de l'iode et du césium → pollution, cancers et décès » : « Oui : environnement et santé, reliés par la même cause. »
@@ -358,20 +366,20 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - ✗ « Un accident libère 4260 PBq d'iode à Tchernobyl et 408 à Fukushima » : « Ce sont des valeurs lues. Dis leurs effets. » Indice : « Quel mot de la question parle de conséquences ? »
 - Après : la ligne du corrigé, mot pour mot. « Ces nombres sont des estimations du sujet ; d'autres études en donnent de différents. »
 
-**35. `opinion`, M (`ctl: lignes`, assembler)** · question 3, 1,5 pt · sujet « justifier une opinion » · tag « Sciences Physiques, 2020 rattrapage »
-- Scène : le document 4 (CFC : 450 tonnes en 1995, 120 en 2004) et le document 5 (durée de vie et capacité de destruction).
+**36. `opinion`, M (`ctl: lignes`, assembler)** · question 3, 1,5 pt · sujet « justifier une opinion » · tag « Sciences Physiques, 2020 rattrapage »
+- Scène : le document 4 (émissions **de la région de Wallonie**, en tonnes équivalent CFC : 450 en 1995, 120 en 2004 d'après le corrigé) et le document 5 (durée de vie et capacité de destruction).
 - Texte : la question 3, mot pour mot. « Un avis, puis une donnée de chaque document. » « Construis ta réponse. »
-- Blocs : un avis au choix, « Cette décision est efficace » ou « Cette décision est utile, mais pas suffisante » · « car les CFC baissent de 450 à 120 tonnes entre 1995 et 2004 » · « et leurs remplaçants durent moins longtemps et détruisent peu ou pas l'ozone ».
+- Blocs : un avis au choix, « Cette décision est efficace » ou « Cette décision est utile, mais pas suffisante » · « car en Wallonie les émissions baissent de 450 à 120 tonnes entre 1995 et 2004 » · « et leurs remplaçants durent moins longtemps et détruisent peu ou pas l'ozone ».
 - Intrus : « car il faut protéger la planète » (K8), retour « C'est vrai, mais aucun document ne le montre. » Sans avis en tête : « Les données y sont. Et toi, qu'en penses-tu ? » (K8)
 - Après : le corrigé, mot pour mot (0,5 × 3) ; il accepte toute opinion logique.
 
-**36. `seul-opinion`, écrire puis comparer** · question 4, 1 pt · tag « Sciences Physiques, 2017 rattrapage »
-- Scène : les documents 1 à 3 de 2017 R. Le 1 et le 3 ont été lus ; pour le 2 (Maroc : fossile 77 % en 2009, 62 % en 2015, 58 % attendus en 2020), le corrigé de la question 2 est affiché, mot pour mot.
+**37. `seul-opinion`, écrire puis comparer** · question 4, 1 pt · tag « Sciences Physiques, 2017 rattrapage »
+- Scène : les documents 1 à 3 de 2017 R. Le 1 et le 3 ont été lus ; pour le 2 (Maroc : fossile 62 % en 2015, 58 % attendus en 2020 ; la colonne 2009 du sujet fait 110 %, on ne la reprend pas), le corrigé de la question 2 est affiché, mot pour mot.
 - Texte : la question 4, mot pour mot. « Écris ton opinion sur une feuille. Le corrigé accepte les deux positions, si elles sont justifiées. » « Coche ce que ta réponse contient. »
 - Liste à cocher : « mon avis, en une phrase » ; « une donnée sur le CO₂ ou les énergies renouvelables » ; « une donnée sur le risque nucléaire » ; « un mot de liaison : *car*, *donc*, *mais* ». Il manque une case : « Ajoute-la à ta copie avant de continuer. »
-- Après : la réponse du corrigé, mot pour mot, précédée de « Un exemple, pas la seule réponse ».
+- Après : la réponse du corrigé, mot pour mot, précédée de « Un exemple, pas la seule réponse ». Elle est contre le nucléaire : on ajoute un second exemple, de la leçon et annoncé comme tel, qui défend l'autre position avec les mêmes documents.
 
-**37. `mesures`, écrire, puis Q** · 1 pt · sujet « réduire l'effet du CO₂ » · tag « Sciences Physiques, 2025 rattrapage »
+**38. `mesures`, écrire, puis Q** · 1 pt · sujet « réduire l'effet du CO₂ » · tag « Sciences Physiques, 2025 rattrapage »
 - Scène : aucune.
 - Texte : « Citer deux solutions permettant de réduire l'impact de la pollution par le CO2 sur l'environnement. » (citation) « Écris tes deux solutions. » « Puis choisis la paire qui convient entièrement. »
 - ✓ « Des énergies renouvelables, et des arbres plantés » : « Oui : moins d'émissions, plus d'absorption. Ce sont les exemples du corrigé ; toute autre solution logique convient. »
@@ -381,7 +389,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 
 ### Partie 7. Bilan
 
-**38. `fin`**
+**39. `fin`**
 - Quatre lignes : « Effet de serre : des infrarouges du sol, retenus par des gaz. » · « Ozone d'en haut : un filtre à ultraviolets. » · « Une boucle : la conséquence relance la cause. » · « Une demi-vie : la moitié de ce qui reste. »
 - Les gestes : « Plusieurs figures : trouve le maillon commun. Problème : une question. Hypothèse : une cause possible. Opinion : un avis et deux données. » Puis « piège → exercice » (§6).
 
@@ -401,7 +409,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 | K10 | L'ozone est toujours bon | `deux-ozones` | | G4 |
 | K11 | Problème, hypothèse, observation : mêmes phrases | `hypothese` | `probleme`, `verifier` | G3 |
 
-Dérogation à B5 : « une centrale peut exploser comme une bombe » (bible, M3) reste hors du fil, aucun sujet ne la touche ; une fiche, avec la source du §8.
+Dérogation à B5 : « une centrale peut exploser comme une bombe » (bible, M3) reste dehors : aucun sujet ne la touche, et aucune source d'agence n'a été trouvée pour l'enrichissement du combustible.
 
 ## 7. Histoire : une place, à prédire
 
@@ -415,19 +423,18 @@ Dérogation à B5 : « une centrale peut exploser comme une bombe » (bible, M3)
 | Fait | Étape | Source |
 |---|---|---|
 | −18 °C sans atmosphère, 15 °C observés | `gelee` | [S : [CEA](https://www.cea.fr/multimedia/Documents/publications/clefs-cea/archives/fr/clefs200857memoA.pdf)] |
-| Modèle à une couche, a = 0,78 pour 288 K | `regler` | [S : [Idealized greenhouse model](https://en.wikipedia.org/wiki/Idealized_greenhouse_model), [Penn State](https://courses.ems.psu.edu/meteo469/node/198)] ; recalculé |
-| Effet de serre et ozone : deux phénomènes | `ozone-ou-serre` | [S : [NOAA, questions sur l'ozone](https://csl.noaa.gov/)] |
+| Modèle à une couche, a = 0,77 pour 288 K | `regler` | [S : [Idealized greenhouse model](https://en.wikipedia.org/wiki/Idealized_greenhouse_model), [Penn State](https://courses.ems.psu.edu/meteo469/node/198)] ; recalculé |
+| Effet de serre et ozone : deux phénomènes ; l'ozone n'est pas la cause principale du réchauffement | `ozone-ou-serre` | [S : [NOAA, 2022, question 17](https://www.al.noaa.gov/assessments/ozone/2022/downloads/twentyquestions/Q17.pdf) ; [NASA](https://science.nasa.gov/climate-change/faq/is-the-ozone-hole-causing-climate-change/)] |
 | Un atome de chlore détruit plus de 100 000 molécules d'ozone | `chlore` | [V : [EPA](https://www.epa.gov/ozone-layer-protection/frequently-asked-questions-about-ozone-layer)]. La [NOAA](https://www.csl.noaa.gov/assessments/ozone/2014/twentyquestions/Q9.pdf) dit « up to tens of thousands » : l'option dit donc « des milliers », le nombre va dans « Après » avec son auteur |
 | Ozone près du sol : oxydes d'azote, composés organiques et lumière ; il irrite les voies respiratoires | `deux-ozones` | [V : [EPA](https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics) ; [Agence européenne pour l'environnement](https://climate-adapt.eea.europa.eu/en/observatory/topics/health-impacts/ground-level-ozone/ground-level-ozone)] ; sujets 2021 R, 2025 R |
 | Tout aliment contient du potassium 40 radioactif (banane : 130 Bq/kg) | `irradie` | [V : [IRSN](https://expo-radioactivite.irsn.fr/s1p7-la-radioactivite-dans-les-aliments)] |
-| Combustible de centrale : uranium enrichi à 3 à 5 %, contre environ 90 % pour une bombe | fiche | [S : [Futura](https://www.futura-sciences.com/planete/actualites/russie-attaque-centrale-nucleaire-zaporojie-cest-situation-precedent-97124/)] ; source d'une agence à trouver |
 | Faible coût de production du nucléaire | `balance` | Corrigé 2021 R seulement ; discuté ailleurs, l'écran le dit |
 | Pluies acides : SO₂ et NOx | `pluies` | [V : [EPA](https://www.epa.gov/acidrain)] ; 2016 R, IV-3 |
-| Un aliment irradié ne devient pas radioactif | `irradie` | [S : CORDIS ; OMS, dose jusqu'à 10 kGy, énergie limitée] |
+| Un aliment irradié ne devient pas radioactif | `irradie` | [S : [CDC](https://www.cdc.gov/radiation-health/food-irradiation/index.html) ; [EPA](https://epa.gov/radtown/food-irradiation)] |
 | Iode 131, 8 jours ; césium 137, 30 ans | `demi-vie`, `dechets` | [V : [INRS](https://www.inrs.fr/risques/rayonnements-ionisants/generalites.html)] |
-| Plutonium 239, 24 100 ans | `dechets` | [S : CEA] ; reste après 300 ans : 2^(−300/24 100) = 0,991 |
-| Lait contaminé, thyroïde, enfants | `iode` | [S : [ministère japonais de l'Environnement](https://www.env.go.jp/en/), d'après l'UNSCEAR ; ASNR 2021] |
-| Classement par activité et durée de vie | `dechets` | 2025 R, IV-4 ; [S : Andra] |
+| Plutonium 239, 24 100 ans | `dechets` | [S : [CEA, Clefs CEA](https://www.cea.fr/multimedia/Documents/publications/clefs-cea/archives/fr/019_25p-boullis_53fr.pdf)] ; reste après 300 ans : 2^(−300/24 100) = 0,991 |
+| Lait contaminé, thyroïde, enfants | `iode` | [S : [OMS](https://www.who.int/news-room/questions-and-answers/item/radiation-the-chernobyl-accident) ; [ONU, résumé de l'UNSCEAR](https://unis.unvienna.org/unis/en/pressrels/2011/unisinf398.html)] |
+| Classement par activité et durée de vie | `dechets` | 2025 R, IV-4 ; [S : [ministère français de l'Écologie](https://www.ecologie.gouv.fr/politiques-publiques/demantelement-gestion-dechets-radioactifs)] |
 | Électricité nucléaire : presque pas de CO₂ | `balance` | corrigé 2021 R ; [S : médiane GIEC 2014, 12 g/kWh contre 820 pour le charbon, [synthèse EPR2](https://debatpublic.fr/sites/default/files/2024-10/Synthese-Intensite-carbone-de-l-EPR2.pdf)] |
 | CO₂ dissous selon la température | `ocean` | Donnée du sujet 2024 N |
 | Rizières, 200 000 et 2 000 000 ha | `calculer` | Donnée du sujet 2022 N, invraisemblable à l'échelle du monde : dire « le sujet compte » |
@@ -436,12 +443,12 @@ Dérogation à B5 : « une centrale peut exploser comme une bombe » (bible, M3)
 
 | Sujet | Rôle | État |
 |---|---|---|
-| 2022 N, exercice 2 | exemple commenté, les cinq questions (`riziere` à `bac-copie`) | extrait lu une fois |
+| 2022 N, exercice 2 | exemple commenté, les cinq questions (`riziere` à `bac-copie`) | relu |
 | 2024 N, exercice 3, Q1, Q3, Q4 | `probleme`, `ocean`, `boucle`, `captage` | relu |
-| 2026 N, exercice 3 | l'élève construit (`hypothese`, `verifier`, `amplifie`) | extrait lu une fois, image |
-| 2020 R, exercice 4 (au choix) | `cycle`, `opinion` | extrait lu une fois |
-| 2017 R, exercice 4, Q1-a, Q3, Q4 | `electricite`, `bac-nucleaire`, `seul-opinion` | extrait lu une fois |
-| 2021 R, V ; 2025 R, II | `balance`, `mesures` | 2021 R relu ; 2025 R lu une fois |
+| 2026 N, exercice 3 | l'élève construit (`hypothese`, `verifier`, `amplifie`) | relu, corrigé compris, sur image |
+| 2020 R, exercice 4 (au choix) | `cycle`, `opinion` | relu |
+| 2017 R, exercice 4, Q1-a, Q3, Q4 | `electricite`, `bac-nucleaire`, `seul-opinion` | relu |
+| 2021 R, V ; 2025 R, II | `balance`, `mesures` | relus |
 
 ## 10. Fiches de glossaire
 
@@ -484,10 +491,9 @@ Défauts à éviter : nommer « infrarouge » avant `rayons` ; donner un avis de
 
 ## 14. Reste à vérifier
 
-- Second lecteur sur 2017 R, 2020 R, 2022 N, 2026 N ; documents 1 et 2 de 2026 N lus sur image.
-- Adresses exactes des pages pour la NOAA (ozone et serre), le CEA (plutonium), l'Andra et CORDIS : seules les racines des sites sont notées ici.
-- L'effet des rayonnements sur l'ADN n'est pas écrit dans la leçon : à sourcer avant de l'ajouter **[À VÉRIFIER]**.
-- Figure b de 2017 R (CO₂ par source) et figure a (part du Maroc) : à lire sur image.
+- Les sources [S] du §8 ont été lues par extraits, pas ouvertes en entier.
+- Les valeurs lues sur les figures des sujets (2017 R figure b, 2022 N document 3, 2020 R document 4) sont des lectures à l'œil ; quand le corrigé en imprime une, c'est elle que l'écran montre.
+- Laissés dehors, faute de source d'agence : l'effet des rayonnements sur l'ADN, l'enrichissement de l'uranium.
 
 ## 15. Critiques traitées (24 décembre 2026)
 
@@ -495,6 +501,11 @@ Deux lecteurs neufs (pédagogie, fidélité au bac), 36 constats. Vérifiés sur
 - **Retenu.** Erreurs : documents 1 et 2 de 2026 N mal décrits, cause et effet retournés dans `verifier`, ordre du corrigé 2022 N refusé, courbe de l'océan contredite par la chaîne, avantages hors question dans `balance`. Le CO₂ des fossiles n'était enseigné nulle part. Réponses données d'avance (`gelee`, `rayons`, `chlore`, `iode`, `pluies`). L'élève construit désormais le problème, la relation, la vérification et l'opinion.
 - **Ajouté :** `decrire`, `methanotrophes`, `captage`, `electricite`, `proteger`. **Retiré :** `figures`, fondue dans `relier`. **Déplacé :** `ozone-ou-serre` après `chlore` ; `rappel` avant 2026 N.
 - **Écarté.** « Item de 2025 introuvable » : 2025 R, IV-1 porte bien ces mots. « 2020 N, III-3 » : le sujet dit II-3 ; l'inventaire est corrigé.
-- **Pas relu par un tiers :** la version révisée.
+
+**Troisième lecture, avant d'écrire (24 décembre).** Sujets et corrigés rouverts.
+- Erreurs de fait : le document 4 de 2020 R porte sur la Wallonie, pas sur le monde ; la colonne 2009 du Maroc (2017 R) fait 110 % ; le modèle donnait −18,6 °C sous un titre à −18 °C ; la barre du nucléaire est la plus basse de la figure b.
+- Réponses reconnaissables à leur forme : `ozone-ou-serre`, `pluies`. Question en oui ou non : `deux-ozones`. Réécrites.
+- Ajoutés : `halte`, le point d'arrêt ; un second exemple d'opinion, pour ne pas laisser celui du corrigé passer pour la position de la leçon.
+- Allégés : `relier` (un seul geste), `bac-copie` (la ligne à choisir). Les questions du bac trop longues vont dans l'énoncé replié, mot pour mot.
 
 **Fichiers à déclarer** (kit 08) : les mêmes que pour `cycles` (`cycles-de-developpement.md`, fin du §14), avec `climat`.
