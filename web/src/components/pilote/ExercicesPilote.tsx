@@ -21,7 +21,7 @@
 
 import { journal, lireJournal } from "@/lib/journal";
 import { Link } from "@/components/ui/Lien";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useFiliere } from "@/lib/useFiliere";
 import { useHydrated } from "@/lib/useHydrated";
 import { leconSuivante } from "@/lib/pilotes";
@@ -87,7 +87,20 @@ const etatNeuf = (graine: number, n: number): EtatEx => ({
 });
 
 const lettre = (i: number) => String.fromCharCode(97 + i);
-const libelleCadre = (s: string) => typo(s.trim().replace(/\s*[;,]\s*$/, ".")).replace(/(\p{L})'(\p{L})/gu, "$1’$2");
+const libelleTexte = (s: string) => typo(s.trim().replace(/\s*[;,]\s*$/, ".")).replace(/(\p{L})'(\p{L})/gu, "$1’$2");
+/** « x_G(t) » du cadre se lit x avec G en indice : Unicode n'a pas ces lettres en indice, `lisible` ne peut pas le faire */
+const libelleCadre = (s: string) =>
+  libelleTexte(s)
+    .split(/((?<!\p{L})\p{L}_(?:\{[^{}]+\}|\p{L}+))/u)
+    .map((t, i) => {
+      if (i % 2 === 0) return t;
+      return (
+        <Fragment key={i}>
+          <i>{t[0]}</i>
+          <sub>{t.slice(2).replace(/[{}]/g, "")}</sub>
+        </Fragment>
+      );
+    });
 
 type Bilan = "premier" | "apres" | "corrige" | "encours" | "nonfait";
 
@@ -247,11 +260,16 @@ export function ExercicesPilote({
 
   // au téléphone, la ligne des numéros défile : l'exercice ouvert y reste visible (sans bouger la page)
   const suivi = useRef<HTMLOListElement>(null);
+  const centre = useRef<HTMLElement | null>(null);
   useEffect(() => {
+    // pas de dépendance à [k] : pendant « Préparation des exercices… » la ligne n'existe pas encore, puis elle
+    // naît à gauche ; on la centre donc à chaque nouvelle pastille ouverte, jamais deux fois sur la même
     const ol = suivi.current;
-    const on = ol?.querySelector<HTMLElement>(".on");
+    const on = ol?.querySelector<HTMLElement>(".on") ?? null;
+    if (on === centre.current) return;
+    centre.current = on;
     if (ol && on) ol.scrollLeft += on.getBoundingClientRect().left - ol.getBoundingClientRect().left - ol.clientWidth / 2 + 22;
-  }, [k]);
+  });
 
   // changer d'exercice ramène en haut, sur son titre : l'écran gardait la hauteur du précédent et ouvrait le suivant
   // au milieu de ses questions (téléphone, 24 décembre)

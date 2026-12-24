@@ -204,6 +204,7 @@ entries:
       [[figure:2018-n-x4b-figure-4]]
     questions:
       - id: q1
+        revoir: pilote/oscillateur-elastique
         numero: "1"
         stem: |-
           **(0,75 pt)** Déterminer les valeurs de $X_m$, $T_0$ et $\varphi$.
@@ -219,6 +220,7 @@ entries:
           - math: 'v(0) = -X_m\,\omega_0\sin\varphi = 0'
             note: "Contrôle : la vitesse initiale est bien nulle (sin 0 = 0), comme le veut un lâcher sans vitesse."
       - id: q2
+        revoir: pc/systemes-oscillants
         numero: "2"
         stem: |-
           **(0,5 pt)** Trouver la valeur de l'énergie potentielle élastique $E_{pe1}$ du système mécanique à la date $t_1 = 0{,}5\ \text{s}$.
@@ -234,6 +236,7 @@ entries:
           - math: '\boxed{E_{pe1} \approx 6{,}3\times10^{-2}\ \text{J}}'
             note: "Application numérique."
       - id: q3
+        revoir: pc/systemes-oscillants
         numero: "3"
         stem: |-
           **(0,75 pt)** Calculer le travail $W_{AB}(\vec{F})$ de la force de rappel, lorsque le centre d'inertie $G$ se déplace de la position A d'abscisse $x_A = X_m$ à la position B d'abscisse $x_B = -X_m$.
@@ -332,6 +335,7 @@ entries:
       [[figure:2022-r-x4b-figure-4]]
     questions:
       - id: q1
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **1.** (0,25 pt) Préciser la nature du mouvement de $G$.
         reasoning: |-
@@ -350,6 +354,7 @@ entries:
           - math: '\boxed{\text{mouvement rectiligne sinusoïdal (harmonique), non amorti}}'
             note: "Rectiligne : G reste sur l'axe (O,i). Amplitude constante d'un maximum au suivant : sans frottement, régime périodique (chapitre 7)."
       - id: q2
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **2.** (0,75 pt) Établir, en appliquant la deuxième loi de Newton, l'équation différentielle du mouvement de $G$.
         reasoning: |-
@@ -382,6 +387,7 @@ entries:
           - math: '\boxed{\ddot x + \frac{k}{m}\,x = 0}'
             note: "Forme standard de l'oscillateur harmonique (chapitre 2)."
       - id: q3
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **3.** (0,75 pt) Trouver la valeur de la raideur $k$ du ressort. (On prend $\pi^2 = 10$).
         reasoning: |-
@@ -485,6 +491,7 @@ entries:
       - Pour les oscillations de faible amplitude, on prend $\cos\theta \approx 1 - \dfrac{\theta^2}{2}$ ; $\theta$ en radian.
     questions:
       - id: q1
+        revoir: pc/systemes-oscillants
         numero: "1"
         stem: |-
           **(0,5 pt)** Montrer que l'expression de l'énergie potentielle de pesanteur du pendule à un instant $t$ pour les oscillations de faible amplitude est : $E_{pp} = \dfrac{1}{2}mg\ell\theta^2$.
@@ -500,6 +507,7 @@ entries:
           - math: '\boxed{E_{pp} \approx \frac{1}{2}mg\ell\theta^2}'
             note: "On substitue : c'est bien la forme demandée."
       - id: q2a
+        revoir: pc/systemes-oscillants
         stem: |-
           **2-** En exploitant la conservation de l'énergie mécanique du pendule :
 
@@ -518,6 +526,7 @@ entries:
           - math: '\boxed{\dot\theta_{max} \approx 0{,}32\ \text{rad.s}^{-1}}'
             note: "Cohérent avec l'ordre de grandeur d'une vraie balançoire."
       - id: q2b
+        revoir: pc/systemes-oscillants
         stem: |-
           **2-** En exploitant la conservation de l'énergie mécanique du pendule :
 
@@ -538,6 +547,7 @@ entries:
           - math: '\boxed{\ddot\theta + \frac{g}{\ell}\theta = 0}'
             note: "Même équation que pour le pendule simple, cohérent avec la question suivante."
       - id: q3
+        revoir: pc/systemes-oscillants
         numero: "3"
         stem: |-
           **(0,5 pt)** Calculer la période propre de ce pendule sachant qu'il est analogue à un pendule simple de longueur $\ell$ et de masse $m$.
@@ -651,6 +661,7 @@ entries:
       [[figure:2023-r-x4b-figure-3]]
     questions:
       - id: q1
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **1-** (0,5 pt) En appliquant la deuxième loi de Newton, établir l'équation différentielle vérifiée par l'abscisse $x(t)$.
         reasoning: |-
@@ -683,6 +694,7 @@ entries:
 
           **Les deux pièges nommés de cette question.** Le premier : **écrire $\ddot{x} - \dfrac{k}{m}x = 0$**, c'est-à-dire perdre le signe. L'équation obtenue n'a plus de solution oscillante du tout — ses solutions sont des exponentielles qui divergent, ce qui contredit la figure. Le second : **faire figurer le poids** dans l'équation projetée, par réflexe de plan incliné. Ici le plan est horizontal et le poids est perpendiculaire à l'axe du mouvement : sa projection est nulle, et l'écrire est une faute, pas une précaution.
       - id: q2
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **2-** (0,75 pt) La solution de cette équation différentielle s'écrit $x(t) = X_m\cos\left(\dfrac{2\pi}{T_0}t + \varphi\right)$, avec $T_0$ la période propre de l'oscillateur. En vous aidant du graphe de la figure 3, déterminer les valeurs de $X_m$, $T_0$ et $\varphi$.
         reasoning: |-
@@ -727,6 +739,7 @@ entries:
 
           **Les deux pièges nommés de cette question.** Le premier, et c'est celui qui coûte le plus : **choisir $\varphi = -\pi/3$**, parce que le cosinus donne deux réponses et qu'on prend la première venue. La levée d'ambiguïté ne s'invente pas — elle vient du sens de la vitesse initiale, que l'énoncé prend la peine de préciser justement pour ça. Le second : **mesurer $T_0$ entre un maximum et le minimum voisin**, ce qui donne une demi-période, $0{,}20\ \text{s}$. La conséquence se propage : $k$ serait quadruplé à la question suivante, et vaudrait $200\ \text{N.m}^{-1}$ au lieu des $50$ que l'énoncé annonce.
       - id: q3
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **3-** (0,5 pt) Vérifier que la constante de raideur $k$ a pour valeur $k = 50\ \text{N.m}^{-1}$ (on prend $\pi^2 = 10$).
         reasoning: |-
@@ -766,6 +779,7 @@ entries:
 
           **Le piège nommé de cette question.** **Garder $m$ en grammes** : on obtiendrait $k = 50\,000\ \text{N.m}^{-1}$, la raideur d'un ressort de suspension automobile, pour un solide de $200\ \text{g}$ qui oscille de deux centimètres. Le second, déjà annoncé : une période prise à la moitié, qui quadruple $k$. Dans les deux cas, l'énoncé donne la valeur attendue — c'est précisément le filet de sécurité.
       - id: q4
+        revoir: pc/systemes-oscillants
         stem: |-
           **4-** (0,5 pt) Déterminer la valeur de la variation $\Delta E_{pe}$ de l'énergie potentielle élastique entre l'instant $t_0 = 0$ et l'instant $t_1$ indiqué sur la courbe de la figure 3.
         reasoning: |-
@@ -894,6 +908,7 @@ entries:
       [[figure:2025-n-x4b-figure-3]]
     questions:
       - id: q1
+        revoir: pilote/oscillateur-elastique
         numero: "1"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton, établir l'équation différentielle vérifiée par l'abscisse $x(t)$.
@@ -907,6 +922,7 @@ entries:
           - math: '\boxed{\ddot x + \frac{K}{m}\,x = 0}'
             note: "Forme standard de l'oscillateur harmonique (chapitre 2)."
       - id: q2a
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **2-** La solution de cette équation différentielle s'écrit $x(t) = X_m\cos\left(\dfrac{2\pi}{T_0}t+\varphi\right)$ avec $T_0$ la période propre de l'oscillateur.
 
@@ -923,6 +939,7 @@ entries:
           - math: '\boxed{T_0 = 2\ \text{s} \qquad X_m \approx 4{,}0\times10^{-2}\ \text{m} \qquad \varphi = 0}'
             note: "Phi = 0 : lâcher sans vitesse depuis l'écart positif (énoncé), le cas Premier lancer du chapitre 3 — confirmé par la courbe : v_x(0) = 0, puis v_x décroît."
       - id: q2b
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **2-2.** (0,5 pt) Déduire la valeur de la raideur $K$ (On prend $\pi^2 = 10$).
         reasoning: |-
@@ -935,6 +952,7 @@ entries:
           - math: '\boxed{K = 2{,}5\ \text{N.m}^{-1}}'
             note: "Raideur du ressort."
       - id: q3
+        revoir: pc/systemes-oscillants
         numero: "3"
         stem: |-
           **(0,75 pt)** Déterminer la variation de l'énergie potentielle élastique du système (solide $(S)$ - ressort) entre les instants $t = 1\ \text{s}$ et $t = 2{,}5\ \text{s}$.
@@ -1056,6 +1074,7 @@ entries:
       On étudie le mouvement de ce système dans un repère lié à un référentiel terrestre supposé galiléen, et on repère la position de $AB$ à chaque instant $t$ par son abscisse angulaire $\theta(t)$ par rapport à sa position d'équilibre $\theta = 0$ (Figure 2).
     questions:
       - id: q1
+        revoir: pc/systemes-oscillants
         stem: |-
           **1-** (0,5 pt) En appliquant la relation fondamentale de la dynamique dans le cas de la rotation au pendule de torsion étudié, établir l'équation différentielle du mouvement vérifiée par $\theta(t)$.
         reasoning: |-
@@ -1082,6 +1101,7 @@ entries:
           - math: '\boxed{\ddot\theta + \frac{C}{J_\Delta}\theta = 0}'
             note: "Forme canonique de l'oscillateur harmonique en rotation."
       - id: q2a
+        revoir: pc/systemes-oscillants
         stem: |-
           **2-** La solution de cette équation différentielle s'écrit sous la forme : $\theta(t) = \theta_m\cos\left(\dfrac{2\pi}{T_0}t\right)$ avec $T_0$ étant la période propre de l'oscillateur.
 
@@ -1116,6 +1136,7 @@ entries:
           - math: '\boxed{T_0 = 2\pi\sqrt{\frac{J_\Delta}{C}}}'
             note: "On isole T0."
       - id: q2b
+        revoir: pc/systemes-oscillants
         stem: |-
           **2-2.** (0,75 pt) La courbe de la figure 3 représente l'évolution temporelle de la vitesse angulaire $\dot{\theta}(t)$.
 
@@ -1150,6 +1171,7 @@ entries:
           - math: '\theta_m = 0{,}25\times\frac{4{,}0}{2\pi} \approx \boxed{0{,}16\ \text{rad}}'
             note: "Application numérique, avec theta-point_max = 0,25 rad/s lu sur la figure 3."
       - id: q2c
+        revoir: pc/systemes-oscillants
         stem: |-
           **2-3.** (0,5 pt) Calculer $C$ (on prend $\pi^2 = 10$).
         reasoning: |-
@@ -1176,6 +1198,7 @@ entries:
           - math: '\boxed{C \approx 1{,}7\times10^{-2}\ \text{N.m.rad}^{-1}}'
             note: "Constante de torsion du fil."
       - id: q3a
+        revoir: pc/systemes-oscillants
         stem: |-
           **3-** On prend la position d'équilibre du pendule comme référence de l'énergie potentielle de torsion $(E_{pt} = 0)$ et le plan horizontal passant par $G$ comme référence de l'énergie potentielle de pesanteur $(E_{pp} = 0)$.
 
@@ -1206,6 +1229,7 @@ entries:
           - math: '\boxed{E_m \approx 2{,}1\times10^{-4}\ \text{J}}'
             note: "Énergie mécanique du pendule de torsion."
       - id: q3b
+        revoir: pc/systemes-oscillants
         stem: |-
           En s'aidant du graphique de la figure 3 et en exploitant la conservation de l'énergie mécanique :
 
@@ -1306,6 +1330,7 @@ entries:
       [[figure:2015-n-x4b-figure-3]]
     questions:
       - id: q1
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **1-** (0,5 pt) Quel régime des oscillations mis en évidence par la courbe de la figue 3 ?
         reasoning: |-
@@ -1315,6 +1340,7 @@ entries:
 
           **Le piège de cette question.** Confondre la décroissance de l'AMPLITUDE (bien réelle, visible d'un maximum au suivant) avec une décroissance du RYTHME. Le chapitre 7 le distingue explicitement : ce qui fuit, c'est l'énergie (donc l'amplitude), pas la pseudo-période, qui reste ici très proche d'une valeur constante ($T\approx0{,}60$ s entre les trois maxima relevés) — c'est justement cette régularité du rythme qui permet de reconnaître, sans ambiguïté, que $t_1=1{,}20$ s retombe sur un maximum plutôt qu'à un instant quelconque.
       - id: q2
+        revoir: pc/systemes-oscillants
         stem: |-
           **2-** (1 pt) En calculant la variation de l'énergie potentielle d'élasticité de l'oscillateur entre les instants $t_0 = 0$ et $t_1 = 1{,}2\ \text{s}$, trouver le travail $W(\vec{F})$ de la force de rappel appliquée par le ressort entre ces deux instants.
         reasoning: |-
@@ -1335,6 +1361,7 @@ entries:
           - math: '\boxed{W(\vec F) \approx +5{,}25\times10^{-3}\ \text{J} = +5{,}25\ \text{mJ}}'
             note: "Travail positif : le ressort, en se détendant de x0 vers x1, fournit du travail moteur."
       - id: q3
+        revoir: pc/systemes-oscillants
         stem: |-
           **3-** (1 pt) Déterminer la variation de l' énergie mécanique $\Delta E_m$ du système entre les instants $t_0$ et $t_1$. Donner une explication du résultat obtenu.
         reasoning: |-
@@ -1441,6 +1468,7 @@ entries:
       [[figure:2011-r-x4b-figure-3]]
     questions:
       - id: q2-1
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **(0,75 pt)** **2-1-** Déterminer graphiquement les grandeurs suivantes : l'amplitude $X_m$, la période propre $T_0$ et la phase $\varphi$ à l'origine des dates.
         reasoning: |-
@@ -1465,6 +1493,7 @@ entries:
           - math: '\boxed{\varphi = 0\ \text{rad}}'
             note: "Phase à l'origine des dates."
       - id: q2-2
+        revoir: pilote/oscillateur-elastique
         stem: |-
           **(0,75 pt)** **2-2-** En déduire la valeur de la raideur $K$ du ressort.
         reasoning: |-
@@ -1477,6 +1506,7 @@ entries:
           - math: '\boxed{K \approx 19{,}96 \approx 20\ \text{N.m}^{-1}}'
             note: "Valeur ronde : conforte les trois lectures graphiques de la question 2-1."
       - id: q2-3a
+        revoir: pc/systemes-oscillants
         stem: |-
           **2-3-** On choisit comme état de référence de l'énergie potentielle de pesanteur, le plan horizontal auquel appartient $G_2$ à l'équilibre, et comme état de référence de l'énergie potentielle d'élasticité, lorsque le ressort est non déformé.
 
@@ -1495,6 +1525,7 @@ entries:
           - math: '\boxed{E_C = E_m - \frac{K}{2}x^2 = \frac{K}{2}X_m^2 - \frac{K}{2}x^2 = \frac{K}{2}\left(X_m^2 - x^2\right)}'
             note: "On isole Ec, en égalant les deux expressions de l'énergie mécanique constante."
       - id: q2-3b
+        revoir: pc/systemes-oscillants
         numero: "2-3-b"
         stem: |-
           **(1 pt)** **b-** Trouver l'expression de l'énergie mécanique $E_m$ du système {solide $(S_2)$ – ressort} en fonction de $X_m$ et $K$, et déduire la valeur de la vitesse $V_{G2}$ au passage de $G_2$ à la position d'équilibre dans le sens positif.

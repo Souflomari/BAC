@@ -56,6 +56,7 @@ import { PRODUIT_VECTORIEL } from "./produit-vectoriel";
 import { CLIMAT } from "./climat";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
+import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
 import { DECHETS } from "./dechets";
 import { DENOMBREMENT } from "./denombrement";
 
@@ -110,6 +111,7 @@ export const LECONS: CatalogueLecon[] = [
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
   DECHETS,
+  OSCILLATEUR_ELASTIQUE,
   DENOMBREMENT,
 ];
 
