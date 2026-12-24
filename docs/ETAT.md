@@ -47,8 +47,15 @@ dit quand une leçon est finie.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC),
-   `dechets` et `eaux` (SVT, filière PC) sont faites ; `climat` est en cours. Plans en cours : probabilités et géométrie
-   dans l'espace (maths), qui n'existent qu'à l'ancien format.
+   `dechets` et `eaux` (SVT, filière PC) sont faites ; `climat` est en cours.
+   **Probabilités et géométrie dans l'espace** (maths, encore à l'ancien format sur le site) : six plans prêts, partis de
+   [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
+   [`denombrement`](refonte/specs/denombrement.md) (en cours), puis [plans et sphères](refonte/specs/geometrie-plans-spheres.md),
+   [probabilités conditionnelles](refonte/specs/probabilites-conditionnelles.md),
+   [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md),
+   [compléments SM](refonte/specs/probabilites-sm.md). Les leçons de 40 étapes ne sont pas coupées en deux (décidé le
+   24 décembre : des leçons en ligne en ont jusqu'à 53). Leurs sujets viennent du sas : un second lecteur ouvre chaque
+   scan avant d'écrire. **Fin de la mécanique** (rotation, oscillateurs, énergie, atome) : plans en cours.
    Ces trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
    filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
    [climat](refonte/specs/air-climat-nucleaire.md) ; [ce que le bac demande](sujets/svt/matieres-organiques-pc.md),
