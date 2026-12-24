@@ -48,6 +48,7 @@
   "mouvement-plan": 0,
   "particule-chargee": 0,
   "oscillateur-elastique": 0,
+  "energie-ressort": 0,
   "dechets": 0,
   "denombrement": 0,
   "conditionnelles": 0

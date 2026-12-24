@@ -56,6 +56,7 @@ import { CLIMAT } from "./climat";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
 import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
+import { ENERGIE_RESSORT } from "./energie-ressort";
 import { DECHETS } from "./dechets";
 import { DENOMBREMENT } from "./denombrement";
 import { CONDITIONNELLES } from "./conditionnelles";
@@ -111,6 +112,7 @@ export const LECONS: CatalogueLecon[] = [
   PARTICULE_CHARGEE,
   DECHETS,
   OSCILLATEUR_ELASTIQUE,
+  ENERGIE_RESSORT,
   DENOMBREMENT,
   CONDITIONNELLES,
 ];

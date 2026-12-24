@@ -220,7 +220,7 @@ entries:
           - math: 'v(0) = -X_m\,\omega_0\sin\varphi = 0'
             note: "Contrôle : la vitesse initiale est bien nulle (sin 0 = 0), comme le veut un lâcher sans vitesse."
       - id: q2
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-ressort
         numero: "2"
         stem: |-
           **(0,5 pt)** Trouver la valeur de l'énergie potentielle élastique $E_{pe1}$ du système mécanique à la date $t_1 = 0{,}5\ \text{s}$.
@@ -236,7 +236,7 @@ entries:
           - math: '\boxed{E_{pe1} \approx 6{,}3\times10^{-2}\ \text{J}}'
             note: "Application numérique."
       - id: q3
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-ressort
         numero: "3"
         stem: |-
           **(0,75 pt)** Calculer le travail $W_{AB}(\vec{F})$ de la force de rappel, lorsque le centre d'inertie $G$ se déplace de la position A d'abscisse $x_A = X_m$ à la position B d'abscisse $x_B = -X_m$.
@@ -779,7 +779,7 @@ entries:
 
           **Le piège nommé de cette question.** **Garder $m$ en grammes** : on obtiendrait $k = 50\,000\ \text{N.m}^{-1}$, la raideur d'un ressort de suspension automobile, pour un solide de $200\ \text{g}$ qui oscille de deux centimètres. Le second, déjà annoncé : une période prise à la moitié, qui quadruple $k$. Dans les deux cas, l'énoncé donne la valeur attendue — c'est précisément le filet de sécurité.
       - id: q4
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-ressort
         stem: |-
           **4-** (0,5 pt) Déterminer la valeur de la variation $\Delta E_{pe}$ de l'énergie potentielle élastique entre l'instant $t_0 = 0$ et l'instant $t_1$ indiqué sur la courbe de la figure 3.
         reasoning: |-
@@ -952,7 +952,7 @@ entries:
           - math: '\boxed{K = 2{,}5\ \text{N.m}^{-1}}'
             note: "Raideur du ressort."
       - id: q3
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-ressort
         numero: "3"
         stem: |-
           **(0,75 pt)** Déterminer la variation de l'énergie potentielle élastique du système (solide $(S)$ - ressort) entre les instants $t = 1\ \text{s}$ et $t = 2{,}5\ \text{s}$.
@@ -1340,7 +1340,7 @@ entries:
 
           **Le piège de cette question.** Confondre la décroissance de l'AMPLITUDE (bien réelle, visible d'un maximum au suivant) avec une décroissance du RYTHME. Le chapitre 7 le distingue explicitement : ce qui fuit, c'est l'énergie (donc l'amplitude), pas la pseudo-période, qui reste ici très proche d'une valeur constante ($T\approx0{,}60$ s entre les trois maxima relevés) — c'est justement cette régularité du rythme qui permet de reconnaître, sans ambiguïté, que $t_1=1{,}20$ s retombe sur un maximum plutôt qu'à un instant quelconque.
       - id: q2
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-ressort
         stem: |-
           **2-** (1 pt) En calculant la variation de l'énergie potentielle d'élasticité de l'oscillateur entre les instants $t_0 = 0$ et $t_1 = 1{,}2\ \text{s}$, trouver le travail $W(\vec{F})$ de la force de rappel appliquée par le ressort entre ces deux instants.
         reasoning: |-
@@ -1361,7 +1361,7 @@ entries:
           - math: '\boxed{W(\vec F) \approx +5{,}25\times10^{-3}\ \text{J} = +5{,}25\ \text{mJ}}'
             note: "Travail positif : le ressort, en se détendant de x0 vers x1, fournit du travail moteur."
       - id: q3
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-ressort
         stem: |-
           **3-** (1 pt) Déterminer la variation de l' énergie mécanique $\Delta E_m$ du système entre les instants $t_0$ et $t_1$. Donner une explication du résultat obtenu.
         reasoning: |-
@@ -1506,7 +1506,7 @@ entries:
           - math: '\boxed{K \approx 19{,}96 \approx 20\ \text{N.m}^{-1}}'
             note: "Valeur ronde : conforte les trois lectures graphiques de la question 2-1."
       - id: q2-3a
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-ressort
         stem: |-
           **2-3-** On choisit comme état de référence de l'énergie potentielle de pesanteur, le plan horizontal auquel appartient $G_2$ à l'équilibre, et comme état de référence de l'énergie potentielle d'élasticité, lorsque le ressort est non déformé.
 
@@ -1525,7 +1525,7 @@ entries:
           - math: '\boxed{E_C = E_m - \frac{K}{2}x^2 = \frac{K}{2}X_m^2 - \frac{K}{2}x^2 = \frac{K}{2}\left(X_m^2 - x^2\right)}'
             note: "On isole Ec, en égalant les deux expressions de l'énergie mécanique constante."
       - id: q2-3b
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-ressort
         numero: "2-3-b"
         stem: |-
           **(1 pt)** **b-** Trouver l'expression de l'énergie mécanique $E_m$ du système {solide $(S_2)$ – ressort} en fonction de $X_m$ et $K$, et déduire la valeur de la vitesse $V_{G2}$ au passage de $G_2$ à la position d'équilibre dans le sens positif.

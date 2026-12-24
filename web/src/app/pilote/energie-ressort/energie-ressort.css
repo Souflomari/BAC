@@ -1,0 +1,46 @@
+/* Leçon « L’énergie de l’oscillateur solide-ressort » (V3) : styles scopés sous [data-pilote="energie-ressort"], jetons seulement. */
+
+.pilote[data-pilote="energie-ressort"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
+.pilote[data-pilote="energie-ressort"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="energie-ressort"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="energie-ressort"] .ctl-btn[hidden] { display: none; }
+.pilote[data-pilote="energie-ressort"] .ctl-btn:disabled { opacity: .45; cursor: default; }
+.pilote[data-pilote="energie-ressort"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="energie-ressort"] .saut { margin-top: 4px; }
+.pilote[data-pilote="energie-ressort"] .apres:empty { display: none; }
+.pilote[data-pilote="energie-ressort"] .apres { margin-top: 14px; }
+.pilote[data-pilote="energie-ressort"] .apres .small { margin: 0 0 6px; }
+.pilote[data-pilote="energie-ressort"] sup, .pilote[data-pilote="energie-ressort"] sub { line-height: 0; }
+
+/* dix parties dans la barre du haut : noms courts */
+.pilote[data-pilote="energie-ressort"] .beats { gap: 5px; }
+@media (max-width: 1500px) and (min-width: 900px) {
+  .pilote[data-pilote="energie-ressort"] .pilote-barre { gap: 14px; }
+}
+
+/* scène SVG : tailles lisibles à 390 px */
+.pilote[data-pilote="energie-ressort"] [data-pilote-scene] .nw-t { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="energie-ressort"] [data-pilote-scene] .nw-s { font-size: 28px; }
+.pilote[data-pilote="energie-ressort"] [data-pilote-scene] .nw-l { font-size: 29px; }
+.pilote[data-pilote="energie-ressort"] [data-pilote-scene] .nw-g { font-size: 32px; font-weight: 700; }
+.pilote[data-pilote="energie-ressort"] [data-pilote-scene] .t-sous { font-size: 22px; }
+.pilote[data-pilote="energie-ressort"] [data-pilote-scene] .t-tick { font-size: 22px; }
+
+/* les trois curseurs de la manipulation */
+.pilote[data-pilote="energie-ressort"] .nw-cur { display: grid; gap: 4px; margin: 8px 0 4px; }
+.pilote[data-pilote="energie-ressort"] .nw-cur label { display: grid; grid-template-columns: 2.4rem 1fr 7rem; align-items: center; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="energie-ressort"] .nw-cur input[type="range"] { min-width: 0; height: 44px; accent-color: var(--color-text-primary); }
+.pilote[data-pilote="energie-ressort"] .nw-cur output { font: 700 1.0625rem var(--font-ui); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Au changement de scène : coupe franche. Le fondu de .45 s laissait le graphe de l etape précédente sous la nouvelle figure (deux titres superposés). */
+.pilote[data-pilote="energie-ressort"] .scene { transition: none; }
+
+/* une citation de sujet, dans le panneau */
+.pilote[data-pilote="energie-ressort"] .cite { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--color-text-secondary); }
+.pilote[data-pilote="energie-ressort"] .cite p { margin: 0; }
+
+/* les trois énergies, au-dessus des curseurs */
+.pilote[data-pilote="energie-ressort"] .er-res { margin: 6px 0 4px; font: 700 1.25rem var(--font-ui); font-variant-numeric: tabular-nums; }
+
+/* une formule courte ne se coupe pas en fin de ligne */
+.pilote[data-pilote="energie-ressort"] .er-nc { white-space: nowrap; }
