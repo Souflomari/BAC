@@ -50,7 +50,7 @@ export function scenesA(ctx, O) {
       this.v = Array.from({ length: 5 }, () => fx(this.A, 0, AX + 46, "", "s-ink va-f", "middle", 38));
       this.c = Array.from({ length: 5 }, () => fx(g, 0, 0, "", "s-ink va-f", "middle", 36));
       this.vide = fx(g, 0, AX - 22, "?", "s-ink va-f", "middle", 72); // pas de cadre : sa hauteur donnerait la réponse
-      this.pt = E("g", {}, g); E("path", { d: "M0 0 L20 30 H-20 Z", class: "s-a" }, this.pt); this.ptt = fx(this.pt, 34, 74, "", "s-a va-f", "start", 36);
+      this.pt = E("g", {}, g); E("path", { d: "M0 0 L20 30 H-20 Z", class: "s-a" }, this.pt); this.ptt = fx(this.pt, -28, 38, "", "s-a va-f", "end", 36);
       this.l = fx(g, 500, 156, "", "s-ink va-f", "middle", 35);
       // les dix tirages ; la première à se ranger est devant
       this.D = E("g", {}, g); this.d = [];

@@ -150,7 +150,7 @@ const STEPS = [
     [M("20\\times\\frac16+(-5)\\times\\frac16", "20 × 1/6 + (−5) × 1/6"), false, "Cinq faces font perdre, pas une seule.", "Combien de faces font perdre ?"]]) } },
 { cle: "centre", beat: 3, scene: "loi", sujet: "l’espérance des buts", set: { ...Z0 },
   text: ["Retour aux buts : voici la loi de Z.", { t: "Que vaut son espérance ?", fort: true }],
-  pari: { reveal: [{ p: { moy: 1 }, d: 1200 }], apres: { tex: [["E(Z)=0\\times\\tfrac1{10}+1\\times\\tfrac3{10}+2\\times\\tfrac4{10}+3\\times\\tfrac2{10}=1{,}7", "E(Z) = 0 × 1/10 + 1 × 3/10 + 2 × 4/10 + 3 × 2/10 = 1,7"]], html: "Pose les colonnes sur la pointe : elles tiennent en équilibre. Personne ne marque 1,7 but : c’est une moyenne, pas un résultat." }, ...VF([
+  pari: { reveal: [{ p: { moy: 1 }, d: 1200 }], apres: { tex: [["\\begin{aligned}E(Z)&=0\\times\\tfrac1{10}+1\\times\\tfrac3{10}+2\\times\\tfrac4{10}+3\\times\\tfrac2{10}\\\\&=1{,}7\\end{aligned}", "E(Z) = 0 × 1/10 + 1 × 3/10 + 2 × 4/10 + 3 × 2/10 = 1,7"]], html: "Pose les colonnes sur la pointe : elles tiennent en équilibre. Personne ne marque 1,7 but : c’est une moyenne, pas un résultat." }, ...VF([
     ["1,7", true, "Oui : 0/10 + 3/10 + 8/10 + 6/10 = 17/10."],
     ["1,5", false, "C’est la moyenne de 0, 1, 2 et 3, sans leurs probabilités.", "Multiplie chaque valeur par sa probabilité."],
     ["2", false, "C’est la valeur la plus probable, pas la moyenne.", "Multiplie chaque valeur par sa probabilité."]]) } },
@@ -175,11 +175,11 @@ const STEPS = [
     ["La moyenne des écarts, sans carré", false, "−10 et +10 s’annulent : elle vaut 0 pour les deux jeux.", "Fais ce calcul pour les deux jeux."],
     ["Le carré de la moyenne des écarts", false, "La moyenne des écarts vaut déjà 0, et son carré aussi.", "Fais ce calcul pour les deux jeux."]]) } },
 { cle: "moyenne-carres", beat: 4, scene: "table", sujet: "l’espérance de Z²", set: { ...T0, R: [["*Z* = *z*_{i}", "0", "1", "2", "3"], ["*p*(*Z* = *z*_{i})", "1/10", "3/10", "4/10", "2/10"], ["écart à 1,7", "−1,7", "−0,7", "0,3", "1,3"], ["carré", "2,89", "0,49", "0,09", "1,69"]], ti: "La variance de Z, par les écarts", f: ["*V*(*Z*) = 0,81"], n: 1 },
-  text: ["Avec 1,7, les écarts sont longs à calculer.", `Un chemin plus court passe par ${M("E(Z^2)", "E(Z²)")}, la moyenne des carrés de Z.`, { t: "Quelle ligne donne E(Z²) ?", fort: true }],
-  pari: { apres: { tex: [["E(Z^2)=0+\\tfrac3{10}+\\tfrac{16}{10}+\\tfrac{18}{10}=3{,}7", "E(Z²) = 0 + 3/10 + 16/10 + 18/10 = 3,7"]] }, ...VF([
-    [M("0^2\\times\\frac1{10}+1^2\\times\\frac3{10}+2^2\\times\\frac4{10}+3^2\\times\\frac2{10}", "0² × 1/10 + 1² × 3/10 + 2² × 4/10 + 3² × 2/10"), true, "Oui : les valeurs sont au carré, les probabilités ne changent pas."],
-    [M("0\\times(\\frac1{10})^2+1\\times(\\frac3{10})^2+2\\times(\\frac4{10})^2+3\\times(\\frac2{10})^2", "0 × (1/10)² + 1 × (3/10)² + 2 × (4/10)² + 3 × (2/10)²"), false, "Tu as élevé les probabilités au carré.", "Qu’est-ce qui est au carré dans Z² ?"],
-    [M("\\left(0\\times\\frac1{10}+1\\times\\frac3{10}+2\\times\\frac4{10}+3\\times\\frac2{10}\\right)^2", "(0 × 1/10 + 1 × 3/10 + 2 × 4/10 + 3 × 2/10)²"), false, "C’est le carré de la moyenne. On veut la moyenne des carrés.", "Que fait-on d’abord : le carré, ou la moyenne ?"]]) } },
+  text: ["Avec 1,7, les écarts sont longs à calculer.", `Un chemin plus court passe par ${M("E(Z^2)", "E(Z²)")}, la moyenne des carrés de Z. La valeur 0 ne rapporte rien : on ne l’écrit pas.`, { t: "Quelle ligne donne E(Z²) ?", fort: true }],
+  pari: { apres: { tex: [["E(Z^2)=\\tfrac3{10}+\\tfrac{16}{10}+\\tfrac{18}{10}=3{,}7", "E(Z²) = 3/10 + 16/10 + 18/10 = 3,7"]] }, ...VF([
+    [M("1^2\\times\\frac3{10}+2^2\\times\\frac4{10}+3^2\\times\\frac2{10}", "1² × 3/10 + 2² × 4/10 + 3² × 2/10"), true, "Oui : les valeurs sont au carré, les probabilités ne changent pas."],
+    [M("1\\times(\\frac3{10})^2+2\\times(\\frac4{10})^2+3\\times(\\frac2{10})^2", "1 × (3/10)² + 2 × (4/10)² + 3 × (2/10)²"), false, "Tu as élevé les probabilités au carré.", "Qu’est-ce qui est au carré dans Z² ?"],
+    [M("\\left(1\\times\\frac3{10}+2\\times\\frac4{10}+3\\times\\frac2{10}\\right)^2", "(1 × 3/10 + 2 × 4/10 + 3 × 2/10)²"), false, "C’est le carré de la moyenne. On veut la moyenne des carrés.", "Que fait-on d’abord : le carré, ou la moyenne ?"]]) } },
 { cle: "variance", beat: 4, scene: "table", sujet: "la formule de la variance", set: { ...T0, f: ["*E*(*Z*) = 1,7", "*E*(*Z*^{2}) = 3,7", "*V*(*Z*) = 0,81"], n: 3, ti: "Ce que l’on sait de Z" },
   text: ["Avec ces deux moyennes, on retrouve 0,81 en une ligne.", { t: "Laquelle ?", fort: true }],
   pari: { reveal: [{ p: { k: "3,7 − 2,89 = 0,81", ko: 1 }, d: 700 }], apres: { tex: [["V(X)=E(X^2)-\\left(E(X)\\right)^2", "V(X) = E(X²) − (E(X))²"], ["\\sigma(X)=\\sqrt{V(X)}", "σ(X) = √V(X)"]], html: "On l’admet : cette formule vaut pour toute variable aléatoire. Pour Z, l’écart type vaut 0,9 but." }, ...VF([

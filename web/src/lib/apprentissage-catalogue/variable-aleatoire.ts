@@ -44,7 +44,7 @@ export const VARIABLE_ALEATOIRE: CatalogueLecon = {
     juste: { capacites: LOI, juste: 0, options: [{ t: "25 points", e: "aucune" }, { t: "5 points", e: "va.valeurs-egales" }, { t: "30 points", e: "inattention" }] },
     "deux-jeux": { capacites: [], juste: null, options: [{ t: "Même moyenne, mais pas le même j", e: "aucune" }, { t: "Même moyenne, donc le même jeu", e: "aucune" }, { t: "Le second rapporte plus en moyen", e: "aucune" }] },
     carres: { capacites: [], juste: 0, options: [{ t: "La moyenne des carrés des écarts", e: "aucune" }, { t: "La moyenne des écarts, sans carr", e: "aucune" }, { t: "Le carré de la moyenne des écart", e: "aucune" }] },
-    "moyenne-carres": { capacites: LOI, juste: 0, options: [{ t: "0² × 1/10 + 1² × 3/10 + 2² × 4/1", e: "aucune" }, { t: "0 × (1/10)² + 1 × (3/10)² + 2 ×", e: "va.carre-mal-place" }, { t: "(0 × 1/10 + 1 × 3/10 + 2 × 4/10", e: "va.carre-mal-place" }] },
+    "moyenne-carres": { capacites: LOI, juste: 0, options: [{ t: "1² × 3/10 + 2² × 4/10 + 3² × 2/1", e: "aucune" }, { t: "1 × (3/10)² + 2 × (4/10)² + 3 ×", e: "va.carre-mal-place" }, { t: "(1 × 3/10 + 2 × 4/10 + 3 × 2/10)", e: "va.carre-mal-place" }] },
     variance: { capacites: LOI, juste: 0, options: [{ t: "3,7 − 1,7²", e: "aucune" }, { t: "3,7 − 1,7", e: "va.carre-mal-place" }, { t: "(3,7 − 1,7)²", e: "va.carre-mal-place" }] },
     rappel: { capacites: LOI, juste: 0, options: [{ t: "1", e: "aucune" }, { t: "1,5", e: "va.moyenne-simple" }, { t: "1/3", e: "va.valeur-probabilite" }] },
     chemin: { capacites: BIN, juste: 0, options: [{ t: "1/3 × 2/3 × 2/3", e: "aucune" }, { t: "1/3 × 1/3 × 1/3", e: "inattention" }, { t: "1/3 + 1/3 + 1/3", e: "cond.arbre-operations" }] },
