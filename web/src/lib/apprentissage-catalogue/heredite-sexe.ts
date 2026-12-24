@@ -79,6 +79,8 @@ export const HEREDITE_SEXE: CatalogueLecon = {
         "l’allèle dominant du père oublié": "aucune",
         "un gène de l’X traité comme un autosome": "hs.x-comme-autosome",
         "un caractère récessif de l’X réservé aux mâles": "hs.recessif-x-males",
+        "part prise parmi les mâles seulement": "hs.mauvais-total",
+        "le résultat des femelles donné à tous": "hs.mauvais-total",
       },
     },
     "x-ou-autosome": {

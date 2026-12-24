@@ -71,10 +71,11 @@ export const EXERCICES = [
     titre: "La F₂ d’un gène de l’X",
     niveau: 2,
     capacites: CAP(1),
-    erreurs: ["part prise sur toute la descendance", "un gène de l’X traité comme un autosome", "le résultat des mâles donné aux femelles", "un caractère récessif de l’X réservé aux mâles", "la moitié des gamètes de la mère oubliée", "le X du père donné au fils", "l’allèle dominant du père oublié"],
+    erreurs: ["part prise sur toute la descendance", "un gène de l’X traité comme un autosome", "le résultat des mâles donné aux femelles", "un caractère récessif de l’X réservé aux mâles", "la moitié des gamètes de la mère oubliée", "le X du père donné au fils", "l’allèle dominant du père oublié", "part prise parmi les mâles seulement", "le résultat des femelles donné à tous"],
     gen(h) {
       const l = h.pick(LETTRES), [D, d] = l, g = { x: gene(l) };
-      const cas = h.pick(["AM", "AF", "AF", "BF", "BF", "BM", "BT"]), A = cas[0] === "A", qui = cas[1];
+      // trois réponses justes possibles (½, ¼, aucune) : répondre toujours ½ ne doit pas suffire
+      const cas = h.pick(["AM", "AF", "AF", "AT", "AT", "BF", "BF", "BM", "BT"]), A = cas[0] === "A", qui = cas[1];
       const mere = [D, d], pere = A ? [D, "Y"] : [d, "Y"];
       const F2 = croiser({ x: mere }, { x: pere }, g), P = parSexe(F2), T = surTout(F2);
       const p = (qui === "F" ? P.F : qui === "M" ? P.M : T)[`[${d}]`] || 0;
@@ -90,11 +91,15 @@ export const EXERCICES = [
         opt("¼", false, `Tu as raisonné comme pour un autosome. Une fille reçoit toujours l’X de son père, ici ${X(D)}.`, "un gène de l’X traité comme un autosome"),
         opt("½", false, `Tu as donné aux femelles le résultat des mâles. Une fille a aussi ${X(D)}, reçu de son père.`, "le résultat des mâles donné aux femelles"),
         opt(tous, false, `Tu as donné [${d}] à toutes les femelles. Chacune reçoit ${X(D)} de son père, et ${D} domine.`, "l’allèle dominant du père oublié")];
+      else if (cas === "AT") options = [opt("¼", true),
+        opt("½", false, `Tu as donné la part des mâles. La question porte sur tous les descendants : les femelles comptent aussi, et aucune n’est [${d}].`, "part prise parmi les mâles seulement"),
+        opt(aucun, false, `Tu as donné le résultat des femelles. La moitié des mâles est [${d}], et les mâles comptent parmi les descendants.`, "le résultat des femelles donné à tous"),
+        opt(tous, false, `Tu n’as gardé que l’allèle ${d}. ${mat}`, "la moitié des gamètes de la mère oubliée")];
       else options = [opt("½", true),
         qui === "M" ? surToute : opt("¼", false, `Tu as récité la F₂ de Mendel, valable pour un autosome. Ici le mâle de F₁ est ${X(d, "Y")} : ses gamètes ne portent jamais ${D}.`, "un gène de l’X traité comme un autosome"),
         opt(aucun, false, qui !== "F" ? `Tu as oublié l’allèle ${d} de la mère. ${mat}` : `Tu as cru le caractère [${d}] réservé aux mâles. Une fille est [${d}] quand elle reçoit ${X(d)} de ses deux parents.`, qui !== "F" ? "la moitié des gamètes de la mère oubliée" : "un caractère récessif de l’X réservé aux mâles"),
         opt(tous, false, `Tu n’as gardé que l’allèle ${d}. ${mat}`, "la moitié des gamètes de la mère oubliée")];
-      if (part(p) !== (cas === "AF" ? "0" : "½")) throw new Error("f2-x : la réponse calculée ne suit pas");
+      if (part(p) !== (cas === "AF" ? "0" : cas === "AT" ? "¼" : "½")) throw new Error("f2-x : la réponse calculée ne suit pas");
       return {
         enonce: `<p>${ANIMAL}, un gène porté par X a deux allèles : ${D} domine ${d}. On croise une ♀ [${A ? D : d}] et un ♂ [${A ? d : D}], de lignées pures, puis les individus de F₁ entre eux.</p>`,
         questions: [{ type: "qcm", q: `En F₂, quelle part attend-on de [${d}] parmi ${nom} ?`, options: h.melange(options) }],
