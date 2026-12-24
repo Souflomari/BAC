@@ -39,7 +39,7 @@ function barres(L, [c1, c2]) {
 /** Deux courbes exponentielles : traité (plein), témoin (tirets). */
 function courbes(D0, k1, k2, max, nom) {
   const px = (t) => 74 + t * 5.9, py = (v) => 262 - (v / max) * 214; let s = "";
-  for (let i = 0; i <= 5; i++) { const v = (max / 5) * i; s += `<line x1="74" x2="428" y1="${py(v)}" y2="${py(v)}" stroke="${C.line}" stroke-width="1.5"/>` + T(66, py(v) + 6, fr(v), 16, "end"); }
+  const pas = max > 30000 ? 10000 : 5000; for (let v = 0; v <= max; v += pas) { s += `<line x1="74" x2="428" y1="${py(v)}" y2="${py(v)}" stroke="${C.line}" stroke-width="1.5"/>` + T(66, py(v) + 6, fr(v), 16, "end"); }
   for (let t = 0; t <= 60; t += 10) s += `<line x1="${px(t)}" x2="${px(t)}" y1="48" y2="262" stroke="${C.line}" stroke-width="1.5"/>` + T(px(t), 284, t, 16);
   const tr = (k, w, d) => { let p = ""; for (let t = 0; t <= 60; t += 1.5) p += `${t ? "L" : "M"}${px(t).toFixed(1)} ${py(D0 * Math.exp(-k * t)).toFixed(1)}`; return `<path d="${p}" fill="none" stroke="${C.ink}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ""}/>`; };
   s += tr(k1, 4) + tr(k2, 3, "9 6") + T(428, 306, "temps (jours)", 17, "end");
