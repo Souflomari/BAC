@@ -120,7 +120,7 @@ noté : pas de scène « pendule ». **Version sans ce jeu** : les figures à é
 | 31 | `pc25-a` Q | PC 2025 R, partie II, question 1. « La ligne qui manque : » | ✓ −C·θ = J_Δ·θ̈ · ✗ C·θ = J_Δ·θ̈ (EQD) · ✗ −C·θ = m·θ̈ (+4) |
 | 32 | `pc25-b` Q | Figure 3 : la courbe de θ̇(t), sans autre indication. « θ_m = ? » | ✓ 0,16 rad · ✗ 0,25 rad (+7) · ✗ 0,39 rad (+12). `apres` : T₀ = 4,0 s, θ̇_max = 0,25 rad·s⁻¹, θ_m = θ̇_max·T₀/(2π) |
 | 33 | `pc25-c` Q | J_Δ = 6,67·10⁻³ kg·m², π² = 10. « C = ? » | ✓ 1,7·10⁻² N·m·rad⁻¹ · ✗ 6,7·10⁻² N·m·rad⁻¹ (+5, T₀ pas au carré) · ✗ 4,3 N·m·rad⁻¹ (FORM, multiplié par T₀²) |
-| 34 | `sm12-a` Q | [SM] SM 2012 R : la barre tenue par deux fils, au-dessus et au-dessous, C₁ et C₂. « Le moment total des fils est… » | ✓ −(C₁ + C₂)·θ · ✗ −(C₁ − C₂)·θ (+8) · ✗ −C₁·θ (+8). `apres` : C₁ = C₀·ℓ/z, C₂ = C₀·ℓ/(ℓ − z), d'où l'équation du sujet |
+| 34 | `sm12-a` Q | [SM] SM 2012 R : la barre tenue par deux fils, au-dessus et au-dessous, C₁ et C₂. « Le moment total des fils est… » | ✓ −(C₁ + C₂)·θ · ✗ −(C₁ − C₂)·θ (+8) · ✗ −C₁·θ (+8). `apres` : l'énoncé donne C = k/L, donc C₁ = C₀·ℓ/z, C₂ = C₀·ℓ/(ℓ − z), d'où l'équation du sujet |
 | 35 | `sm12-b` Q | [SM] Figure 2 : θ̈ en fonction de θ, une droite de (−π/4 ; 32) à (π/4 ; −32) en rad et rad·s⁻². « T₀ = ? » | ✓ 0,98 s · ✗ 0,15 s (FORM, racine oubliée) · ✗ 40 s (FORM, inversée). `apres` : −θ̈/θ = (2π/T₀)² = 41 s⁻² |
 | 36 | `retour` D, Q, puis `end` | Au bout de la barre de 60 cm, on colle une bille de même masse m : J_Δ = (4/3)·m·ℓ², masse totale 2m, d = (3/4)·ℓ. « Le fil synchrone mesure… » | ✓ 53 cm · ✗ 40 cm (+13) · ✗ 60 cm (+1). `apres` : 8ℓ/9. Phrase forte : « Torsion, pesanteur ou ressort : toujours la même équation. » |
 
