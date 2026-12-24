@@ -90,15 +90,18 @@ export function outilsDn(ctx) {
       const it = q[0] === "*" && q.length > 2 && q.endsWith("*");
       items.push({ txt: it ? q.slice(1, -1) : q, dy, small, it });
     });
+    let bas = 0; // un exposant qui suit un indice se pose au-dessus de lui, comme dans C_{5}^{3}
     String(str).split(/(\^\{[^}]*\}|_\{[^}]*\})/).forEach((part) => {
       if (!part) return;
-      if (part.startsWith("^{")) ital(part.slice(2, -1), -0.42 * fs, true);
+      const n = items.length, avant = bas; bas = part.startsWith("_{") ? part.length - 3 : 0;
+      if (part.startsWith("^{")) { ital(part.slice(2, -1), -0.42 * fs, true); if (avant && items[n]) items[n].dx = -0.6 * avant; }
       else if (part.startsWith("_{")) ital(part.slice(2, -1), 0.24 * fs, true);
       else ital(part, 0, false);
     });
     const tel = typeof matchMedia === "function" && matchMedia("(max-width: 639px)").matches, R = 0.82;
-    items.forEach(({ txt, dy, small, it }) => {
+    items.forEach(({ txt, dy, small, it, dx }) => {
       const a = { text: txt };
+      if (dx) a.dx = `${dx.toFixed(2)}em`;
       if (tel) {
         const s = small ? R : 1, d = (dy - shift) / fs / s;
         if (Math.abs(d) > 0.001) a.dy = `${d.toFixed(3)}em`;

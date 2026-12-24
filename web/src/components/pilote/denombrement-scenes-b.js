@@ -61,7 +61,7 @@ export function scenesB(ctx, O) {
         setFx(b.t, t); show(b.o, on ? u01(p.so) : 0);
       });
       this.nm.forEach((t, r) => { const x = nommee && U.rows[r]; setFx(t, x ? U.rows[r][0] : ""); t.setAttribute("x", f1(x0 + 184)); t.setAttribute("y", f1(y0 + 78 + r * DY)); });
-      const yl = y0 + H + 56;
+      const yl = y0 + H + (pm ? 96 : 56); // sous les brins du pompon
       this.L.forEach((t, i) => { setFx(t, p.l[i] || ""); t.setAttribute("y", f1(yl + i * 46)); show(t, p.l[i] ? u01(p.n - i) : 0); });
       show(this.P.G, pm ? 1 : 0); if (pm) this.P.set(U.pompon);
     },
@@ -86,7 +86,7 @@ export function scenesB(ctx, O) {
       const p = this.p, D = PL[p.j] || PL.fils, n = D.stock.length, od = D.ord ? u01(p.od / 3) : 0;
       this.T.set(p.ti, p.su);
       this.B.forEach((b, i) => { setFx(b.h, D.h[i]); setFx(b.t, D.ch[i] || ""); show(b.t, u01(p.co * 3 - i)); });
-      this.st.forEach((s, i) => { const t = D.stock[i]; show(s.G, t ? 1 : 0); if (!t) return; s.G.setAttribute("transform", `translate(${f1(500 + (i - (n - 1) / 2) * 104)} ${f1(lerp(430, 604, od))})`); setFx(s.t, t); });
+      this.st.forEach((s, i) => { const t = D.stock[i]; show(s.G, t ? 1 - 0.65 * od : 0); if (!t) return; s.G.setAttribute("transform", `translate(${f1(500 + (i - (n - 1) / 2) * 104)} ${f1(lerp(430, 604, od))})`); setFx(s.t, t); });
       this.O.forEach((o, i) => { show(o.G, D.ord ? u01(p.od - i) : 0); o.L.forEach((t, c) => setFx(t, D.ord ? D.ord[i][c] : "")); });
     },
   });
@@ -145,8 +145,8 @@ export function scenesB(ctx, O) {
       // la copie de 2022 : son calcul, puis les trois façons d'y compter le même trio
       fx(this.C, 500, 176, "3 blanches, 3 vertes, 4 rouges : on en tire trois", "s-ink dn-f", "middle", 33);
       E("rect", { x: 150, y: 206, width: 700, height: 150, rx: 8, class: "cell" }, this.C);
-      fx(this.C, 190, 296, "*p*(D) =", "s-ink dn-f", "start", 40);
-      fx(this.C, 590, 264, "(2 parmi 4) × (1 parmi 8)", "s-ink dn-f", "middle", 36);
+      fx(this.C, 190, 296, "*p*(D) =", "s-ink dn-f", "start", 38);
+      fx(this.C, 590, 264, "C_{4}^{2} × C_{8}^{1}", "s-ink dn-f", "middle", 36);
       E("line", { x1: 370, y1: 284, x2: 810, y2: 284, class: "k-ink", "stroke-width": 3 }, this.C);
       fx(this.C, 590, 330, "120", "s-ink dn-f", "middle", 38);
       this.d = ["R_{1} R_{2}  puis  R_{3}", "R_{1} R_{3}  puis  R_{2}", "R_{2} R_{3}  puis  R_{1}"].map((t, i) => fx(this.C, 500, 420 + i * 58, t, "s-ink dn-f", "middle", 38));
@@ -168,7 +168,7 @@ export function scenesB(ctx, O) {
     build(g) {
       fx(g, 70, 92, "Devant un tirage, quatre questions", "s-ink dn-f", "start", 38);
       const I = [["Remet-on la boule ?", "oui : toutes les cases ; non : sans la diagonale"], ["L’ordre compte-t-il ?", "non : on divise par le nombre d’ordres"],
-        ["Puis, ou, à la fois, au moins ?", "on multiplie, on ajoute, on cherche les communs, on pense au contraire"], ["Le haut est-il compté comme le bas ?", "avec ordre des deux côtés, ou sans ordre"]];
+        ["Puis, ou, à la fois, au moins ?", "on multiplie, on ajoute, les communs, le contraire"], ["Le haut est-il compté comme le bas ?", "avec ordre des deux côtés, ou sans ordre"]];
       this.it = I.map(([a, b], i) => {
         const G = E("g", {}, g), y = 178 + i * 122;
         fx(G, 70, y, String(i + 1), "s-a dn-f", "start", 40); fx(G, 124, y, a, "s-ink dn-f", "start", 36);

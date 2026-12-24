@@ -118,7 +118,7 @@ const STEPS = [
     [ent(V.listes), true, "Oui : 5 × 4 × 3. Après deux fils posés, il reste trois couleurs."],
     ["23", false, `Tu as ajouté 3 à ${V.sansDiag}. Chacun des ${V.sansDiag} débuts a trois suites.`, "RO a trois suites. Et RV ?"],
     ["100", false, "Tu as laissé cinq choix pour le troisième fil. Deux couleurs sont déjà prises.", "Que peut-on mettre après RO ?"]]) } },
-{ cle: "paquets", beat: 2, scene: "listes", set: { ...L0, un: 1, su: `Les ${V.listes} listes ; une seule est écrite, ROV` },
+{ cle: "paquets", beat: 2, scene: "listes", set: { ...L0, un: 1, su: `Les ${V.listes} listes, ROV en tête` },
   text: ["On noue un pompon rouge, orange et vert.", `Parmi les ${V.listes} listes, ROV le donne.`, { t: "Combien de listes donnent ce même pompon, en tout ?", fort: true }],
   pari: { reveal: [{ p: { lit: 1 }, d: 1200 }, { p: { tri: 1 }, d: 1800 }], apres: { tex: [[`3\\times2\\times1=${V.ordres}`, `3 × 2 × 1 = ${V.ordres}`]], html: "ROV, RVO, ORV, OVR, VRO, VOR. Ce produit se note 3! et se lit « [[factorielle]] 3 »." }, ...BET([
     ["2 listes", "C’était vrai avec deux fils. Avec trois, il y a plus de façons de les ranger."],
@@ -152,7 +152,7 @@ const STEPS = [
 /* ===== 3. la probabilité, une part de la grille ===== */
 { cle: "proba", beat: 3, scene: "grille", sujet: "la probabilité, une part de la grille", set: { ...P0, gx: 255, ev: avecRouges(2) },
   text: ["Trois boules rouges, deux blanches. On en tire deux simultanément.", "La main ne les distingue pas. Nous, on les numérote : toutes les cases ont la même chance.", { t: "Quelle est la probabilité d’avoir deux rouges ?", fort: true }],
-  pari: { reveal: [{ p: { evo: 1 }, d: 900 }], apres: { tex: [[`\\dfrac{${Ct(3, 2)}}{${Ct(5, 2)}}=\\dfrac{${V.rr}}{${V.pliee}}`, `C(3,2)/C(5,2) = ${V.rr}/${V.pliee}`]], html: `L’ensemble des cas possibles se note Ω. Son nombre de cas se note [[cardinal|Card Ω]]. Ici, Card Ω = ${V.pliee}.` }, ...VF([
+  pari: { reveal: [{ p: { evo: 1 }, d: 900 }], apres: { tex: [[`\\dfrac{${Ct(3, 2)}}{${Ct(5, 2)}}=\\dfrac{${V.rr}}{${V.pliee}}`, `C(3,2)/C(5,2) = ${V.rr}/${V.pliee}`]], html: `L’ensemble des cas possibles se note Ω. Son nombre de cas se note [[cardinal|Card Ω]]. Ici, Card\u00a0Ω\u00a0=\u00a0${V.pliee}.` }, ...VF([
     [F(V.rr, V.pliee), true, "Oui : R₁R₂, R₁R₃, R₂R₃. Trois cases sur dix."],
     [F(1, 3), false, "Deux rouges, deux blanches, une de chaque : trois cas, mais pas la même chance. Ce sont les cases qui ont la même chance.", "Nomme les cases qui n’ont que des R."],
     [F(3, 5), false, "C’est la probabilité de tirer une rouge en une seule fois. Ici, il en faut deux.", "Compte des cases, pas des boules."]]) } },
@@ -270,7 +270,7 @@ const STEPS = [
 { cle: "seul-c", beat: 5, scene: "urne", tag: TAG24R, sujet: "au moins deux couleurs", set: { ...U0, u: "r24", ti: "Trois tirages successifs, sans remise", su: `p(A) = ${fs(V.a24r, V.t24r)} et p(B) = ${fs(V.b24r, V.t24r)}` },
   text: ["Question 4 : « Calculer la probabilité de l’évènement C : « Obtenir au moins deux couleurs différentes ». »", "Cherche d’abord sur ta feuille.", { t: "Que trouves-tu ?", fort: true }],
   pari: { ...VF([
-    [FS(V.t24r - V.b24r, V.t24r), true, `Oui : « au moins deux couleurs » est le contraire de « une seule couleur ». C’est 1 − ${fs(V.b24r, V.t24r)}.`],
+    [FS(V.t24r - V.b24r, V.t24r), true, `Oui : « au moins deux couleurs » est le contraire de « une seule couleur ». C’est 1\u00a0−\u00a0${fs(V.b24r, V.t24r)}.`],
     [FS(V.b24r, V.t24r), false, "C’est p(B). C est son contraire.", "Quand C échoue-t-il ?"],
     [FS(V.t24r - V.a24r, V.t24r), false, "Tu as fait 1 − p(A). Trois noires ne font pas non plus deux couleurs.", "Quels tirages n’ont qu’une couleur ?"]]) } },
 { cle: "double", beat: 5, scene: "table", tag: "Sciences expérimentales, 2022 normale", sujet: "le même trio compté plusieurs fois", set: { ...T0, T: "copie", ti: "Une copie", su: "" },
