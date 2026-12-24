@@ -16,7 +16,7 @@ Mêmes identifiants et mêmes libellés en PC (p. 11, `pc-pc.yaml` l. 304-310) e
 | Id | Libellé | Étapes |
 |---|---|---|
 | `1.4.3.1` | « Repérer un point du solide en rotation autour d'un axe fixe par son abscisse angulaire. » | 3, 14, 21 |
-| `1.4.3.2` | « Connaître l'expression de l'accélération angulaire et son unité. » | 4, 21, 24 |
+| `1.4.3.2` | « Connaître l'expression de l'accélération angulaire et son unité. » | 4, 21, 24, gabarit 1 |
 | `1.4.3.3` | « Connaître et exploiter les expressions des deux composantes a_N et a_T en fonction des grandeurs angulaires. » | 5, 6, 25 |
 | `1.4.3.4` | « Connaître et appliquer la relation fondamentale de la dynamique dans le cas de la rotation autour d'un axe fixe pour établir l'équation différentielle du mouvement et la résoudre. » | 7 à 12, 15, 28, 29 |
 | `1.4.3.5` | « Connaître l'unité du moment d'inertie. » | 10 (après la réponse), gabarit 3 |
@@ -54,7 +54,7 @@ vite → 12. le bac.
 
 Scène `mobile` copiée de `lois-de-newton-scenes-a.js`, **un jeu nouveau `poulie`** : un disque vu de face avec un rayon repère, un fil, une charge sur un
 axe vertical, les flèches P⃗, T⃗ (sur la charge) et T⃗′ (sur la poulie) ; décors `cylindres` (deux montages côte à côte), `point` (M, M′, a⃗_T, a⃗_N),
-`treuil` (plan incliné du jeu `plan` et cylindre moteur, forme PC 2024 N). **Jeu accepté le 24 décembre 2026 (voir `docs/ETAT.md`).** **Version sans ce jeu** : le mouvement
+`treuil` (plan incliné du jeu `plan` et cylindre moteur, forme PC 2024 N). **Jeu accepté le 24 décembre 2026 (voir `docs/ETAT.md`).** **Version sans ce jeu (non retenue)** : le mouvement
 circulaire du jeu `couloirs` (`particule-chargee`) pour les étapes 3 à 6, le jeu `piste` vertical pour la charge, et le montage en figure fixe
 (`content/pc/rotation-axe-fixe/media/`). `courbe` ou `droite` pour θ̇(t). La scène 3D « manège » de la bible n'est pas dans le kit : non reprise.
 
@@ -81,38 +81,38 @@ circulaire du jeu `couloirs` (`particule-chargee`) pour les étapes 3 à 6, le j
 | | **1. L'énigme** | | |
 | 2 | `cylindres-pari` P | Les deux cylindres, leurs masses et rayons, la même charge. « Arrive en bas la première… » | « la charge du cylindre plein » · ✗ « la charge du cylindre creux » (+2) · ✗ « aucune, elles arrivent ensemble » (MASSE). `apres` : on l'observe, on ne l'explique pas encore. Rien à l'écran ne dit avant le choix qu'une charge devance l'autre |
 | | **2. Décrire la rotation** | | |
-| 3 | `deux-points` Q | Un disque ; M au bord, M′ à mi-rayon. « En une seconde, M et M′ ont… » | ✓ « tourné du même angle » · ✗ « parcouru la même distance » (OMEGA) · ✗ « avancé à la même vitesse, en m·s⁻¹ » (OMEGA). `apres` : l'abscisse angulaire θ, en radians, repère tout le solide ; s = R·θ, v = R·θ̇ |
-| 4 | `theta-pp` Q | L'accélération angulaire θ̈ dit de combien la vitesse angulaire θ̇ change chaque seconde. Ici θ̇ passe de 2,0 à 8,0 rad·s⁻¹ en 3,0 s, régulièrement. « θ̈ = ? » | ✓ 2,0 rad·s⁻² · ✗ 2,0 rad·s⁻¹ (+3) · ✗ 2,7 rad·s⁻² (+12) |
-| 5 | `acceleration` D, Q | De v = R·θ̇, a_T = dv/dt et a_N = v²/R. « a_N = ? » | ✓ R·θ̇² · ✗ R·θ̈ (+4) · ✗ θ̇²/R (+4). `apres` : a_T = R·θ̈ |
-| 6 | `a-calc` Q | R = 0,10 m, θ̇ = 5,0 rad·s⁻¹ constante. « Pour M au bord : » | ✓ a_T = 0 ; a_N = 2,5 m·s⁻² · ✗ a_T = 0 ; a_N = 0 (+5) · ✗ a_T = 2,5 m·s⁻² ; a_N = 0 (+4) |
+| 3 | `deux-points` Q | Un disque ; M au bord, M′ à mi-rayon. « En une seconde, M et M′ ont en commun… » | ✓ « l'angle balayé » · ✗ « la distance parcourue » (OMEGA) · ✗ « la vitesse en m·s⁻¹ » (OMEGA). `apres` : l'abscisse angulaire θ, en radians, repère tout le solide ; s = R·θ, v = R·θ̇ |
+| 4 | `theta-pp` Q | L'accélération angulaire θ̈ dit de combien θ̇ change chaque seconde. Ici θ̇ passe de 2,0 à 8,0 rad·s⁻¹ en 3,0 s, régulièrement. « θ̈ = ? » | ✓ 2,0 rad·s⁻² · ✗ 2,7 rad·s⁻² (+12) · ✗ 0,50 rad·s⁻² (+3). `apres` : l'unité, des rad·s⁻¹ gagnés par seconde |
+| 5 | `acceleration` D, Q | De v = R·θ̇ et a_N = v²/R. « a_N = ? » | ✓ R·θ̇² · ✗ θ̇²/R (+4, carré oublié sur R) · ✗ R²·θ̇² (+4, division oubliée). `apres` : a_T = dv/dt = R·θ̈ |
+| 6 | `a-calc` Q | R = 0,10 m, θ̇ = 5,0 rad·s⁻¹ constante. « L'accélération de M, au bord, vaut… » | ✓ 2,5 m·s⁻² · ✗ 0 m·s⁻² (+5) · ✗ 0,50 m·s⁻² (+4 : c'est v). `apres` : a_T = 0, toute l'accélération est dirigée vers l'axe |
 | | **3. Ce qui fait tourner** | | |
 | 7 | `ou-pousser` P | Un disque, deux forces de même intensité, tangentes : A à mi-rayon, B au bord, appliquées l'une après l'autre. « Le disque démarre le plus vite… » | ✗ « avec A » (BRAS) · « avec B » · ✗ « avec A ou B, autant » (BRAS). `apres` : ce qui fait tourner, c'est le moment, F × distance |
 | 8 | `axe-pari` Q | Une poulie sur son axe : poids P⃗ en son centre, réaction R⃗ de l'axe, un fil qui tire au bord. « Ont un moment par rapport à l'axe : » | ✓ « le fil seul » · ✗ « le fil et le poids » (DIR) · ✗ « les trois forces » (DIR). `apres` : une force dont la droite passe par l'axe ne fait pas tourner |
 | | **4. Ce qui résiste** | | |
 | 9 | `inertie-pari` P | Un plateau, quatre masses identiques à la distance r. Même moment à chaque essai. « Ralentit le plus le démarrage… » | ✗ « doubler les masses » (MASSE) · « doubler les distances à l'axe » · ✗ « l'un ou l'autre, autant » (+13). `apres` : ce qui résiste s'appelle le moment d'inertie J_Δ ; une petite masse m à la distance r y compte pour m·r², et les contributions s'ajoutent (donné, jamais exigé) |
-| 10 | `rfd` D, Q | En translation : ΣF⃗ = m·a⃗. On remplace chaque grandeur par celle de la rotation. « On obtient… » | ✓ ΣM_Δ = J_Δ·θ̈ · ✗ ΣF = J_Δ·θ̈ (BRAS) · ✗ ΣM_Δ = m·θ̈ (MASSE). `apres` : la relation fondamentale de la dynamique pour la rotation, avec un sens positif choisi ; J_Δ en kg·m² |
+| 10 | `rfd` D, Q | En translation : ΣF⃗ = m·a⃗. On remplace chaque grandeur par celle de la rotation. « On obtient… » | ✓ ΣM_Δ = J_Δ·θ̈ · ✗ ΣF = J_Δ·θ̈ (BRAS) · ✗ ΣM_Δ = m·θ̈ (MASSE) · ✗ ΣF = m·θ̈ (BRAS). Quatre options : les deux choix (F ou M, m ou J) croisés, sinon la bonne est celle qui partage un trait avec chaque leurre. `apres` : la relation fondamentale de la dynamique pour la rotation, un sens positif choisi ; J_Δ en kg·m² |
 | 11 | `rfd-calc` Q | J_Δ = 0,020 kg·m². Un fil tire au bord (R = 0,10 m) avec 4,0 N ; un frottement a un moment de −0,10 N·m. « θ̈ = ? » | ✓ 15 rad·s⁻² · ✗ 20 rad·s⁻² (+14) · ✗ 25 rad·s⁻² (+7) |
 | | **5. La rotation uniformément variée** | | |
 | 12 | `sans-moment` Q | La poulie tourne ; le fil casse, plus aucun frottement. « Elle… » | ✓ « garde la même vitesse angulaire » · ✗ « ralentit et s'arrête » (RFD) · ✗ « garde la même accélération angulaire » (DERIV). `apres` : ΣM_Δ = 0 donne θ̈ = 0 |
-| 13 | `mruv` D, Q | θ̈ constante, θ̇₀ et θ₀ à t = 0. « θ(t) = ? » | ✓ ½·θ̈·t² + θ̇₀·t + θ₀ · ✗ θ̈·t² + θ̇₀·t + θ₀ (+8) · ✗ ½·θ̈·t² + θ₀ (+12). `apres` : les équations de la translation, avec des angles |
+| 13 | `mruv` D, Q | θ̈ constante, θ̇₀ et θ₀ à t = 0. « θ(t) = ? » | ✓ ½·θ̈·t² + θ̇₀·t + θ₀ · ✗ θ̈·t² + θ̇₀·t + θ₀ (+8) · ✗ θ̈·t + θ̇₀ (DERIV : c'est θ̇). `apres` : les équations de la translation, avec des angles |
 | 14 | `tours` Q | Départ sans vitesse, θ̈ = 2,0 rad·s⁻². « Nombre de tours en 10 s : » | ✓ 16 · ✗ 100 (+9) · ✗ 32 (+8) |
-| 15 | `rappel` V, pause | Sans la leçon sous les yeux : un disque, J_Δ = 0,050 kg·m², moments : +0,60 N·m (moteur) et −0,20 N·m (frottement). « θ̈ = ? » | ✓ 8,0 rad·s⁻² · ✗ 12 rad·s⁻² (+14) · ✗ 0,020 rad·s⁻² (RFD, multiplié). **Position : 15/32, 47 %** |
+| 15 | `rappel` V, pause | Sans la leçon sous les yeux : un disque, J_Δ = 0,050 kg·m², moments : +0,60 N·m (moteur) et −0,20 N·m (frottement). « θ̈ = ? » | ✓ 8,0 rad·s⁻² · ✗ 12 rad·s⁻² (+14) · ✗ 0,13 rad·s⁻² (RFD, relation inversée). **Position : 15/32, 47 %** |
 | | **6. Une charge et une poulie** | | |
 | 16 | `tension-pari` P | La charge accélère vers le bas, retenue par le fil. « La tension du fil est… » | ✗ « égale au poids » (POULIE) · « plus petite que le poids » · ✗ « plus grande que le poids » (+10). `apres` : si T = P, la charge n'accélérerait pas |
-| 17 | `deux-lois` D, Q | Deux systèmes, un sens positif commun, celui de la descente. Fil sans masse : la même tension T à ses deux bouts. Charge : m·g − T = m·a. « Poulie : » | ✓ T·R = J_Δ·θ̈ · ✗ m·g·R = J_Δ·θ̈ (POULIE) · ✗ T = J_Δ·θ̈ (BRAS). |
+| 17 | `deux-lois` D, Q | Deux systèmes, un sens positif commun, celui de la descente. Fil sans masse : la même tension T à ses deux bouts. Charge : m·g − T = m·a. « Poulie : » | ✓ T·R = J_Δ·θ̈ · ✗ m·g·R = J_Δ·θ̈ (POULIE) · ✗ (m·g − T)·R = J_Δ·θ̈ (POULIE : la force de la charge portée sur la poulie) |
 | 18 | `lien` Q | Le fil est inextensible et ne glisse pas. « Donc… » | ✓ a = R·θ̈ · ✗ a = θ̈ (OMEGA) · ✗ a = θ̈/R (+4) |
-| 19 | `acc` D, Q | T = J_Δ·a/R². On remplace : m·g − J_Δ·a/R² = m·a. « a = ? » | ✓ m·g/(m + J_Δ/R²) · ✗ m·g/(m − J_Δ/R²) (+7) · ✗ m·g/(m + J_Δ·R²) (+4). `apres` : une poulie sans inertie donnerait g ; J_Δ freine |
-| 20 | `deux-reglages` M | Curseurs J_Δ, m ; la charge descend. Défi : a = 5,0 m·s⁻² avec m = 1,0 kg, R = 0,10 m, g = 10 m·s⁻² | Réussi quand J_Δ est à 2 % près de 0,010 kg·m². `apres` : c'est le cylindre plein de l'énigme |
+| 19 | `acc` D, Q | T = J_Δ·a/R². On remplace : m·g − J_Δ·a/R² = m·a. « a = ? » | ✓ m·g/(m + J_Δ/R²) · ✗ m·g/(m − J_Δ/R²) (+7) · ✗ (m·g − J_Δ/R²)/m (le facteur a perdu en route). `apres` : une poulie sans inertie donnerait g ; J_Δ freine |
+| 20 | `deux-reglages` M | Curseurs J_Δ et m ; la charge descend. Défi : trouver un réglage qui donne a = 5,0 m·s⁻² (R = 0,10 m, g = 10 m·s⁻²). J_Δ/R² s'affiche en kilogrammes, à côté de m | Quatre réglages réussissent. `apres` : a vaut la moitié de g dès que J_Δ/R² = m, la poulie compte alors autant que la charge. Ne pas nommer le cylindre plein : l'énigme se règle à l'étape 32 |
 | | **7. Au bac** | | |
-| 21 | `pc24-a` Q | PC 2024 N, énoncé et données ; θ(t) = 20t². La question 1-1, qui donne le résultat, n'est montrée qu'après. « θ̈ = ? » | ✓ 40 rad·s⁻² · ✗ 20 rad·s⁻² (+8) · ✗ 40t rad·s⁻² (DERIV). `apres` : a_G = r·θ̈ = 4 m·s⁻² |
-| 22 | `pc24-geste` Q | On cherche le moment 𝓜 du moteur. « Premier geste : étudier… » | ✓ « la charge, puis le cylindre » · ✗ « le cylindre seul » (+11) · ✗ « la charge seule » (POULIE). `apres` : le fil relie les deux lois |
+| 21 | `pc24-a` Q | PC 2024 N, énoncé et données ; θ(t) = 20t². La question 1-1, qui donne le résultat, n'est montrée qu'après. « θ̈ = ? » | ✓ 40 rad·s⁻² · ✗ 20 rad·s⁻² (+8) · ✗ 40·t rad·s⁻² (DERIV) · ✗ 20·t rad·s⁻² (+8 et DERIV). Quatre options croisées. `apres` : a_G = r·θ̈ = 4 m·s⁻² |
+| 22 | `pc24-geste` Q | On cherche le moment 𝓜 du moteur. « La loi du cylindre donne 𝓜, à condition de connaître d'abord… » | ✓ « la tension du câble » · ✗ « la masse du cylindre » (MASSE) · ✗ « le poids du cylindre » (DIR). `apres` : cette tension se trouve avec l'autre solide ; premier geste, écrire la loi de la charge |
 | 23 | `pc24-b` modèle rédigé, Q | Question 2. La charge monte la pente ; axe vers le haut de la pente. « Sa loi s'écrit… » | ✓ T − m·g·sin α = m·a_G · ✗ T + m·g·sin α = m·a_G (+7) · ✗ T = m·a_G (+14). `apres` : cylindre, 𝓜 − T·r = J_Δ·θ̈ ; on remplace T et θ̈ = a_G/r, on trouve l'expression demandée ; 𝓜 = 1,1·10² N·m ; d = r·θ(2) = 8 m |
-| 24 | `sm24-a` Q | SM 2024 N, figure 2 : θ̇ va de 10 rad·s⁻¹ à t = 0 à 20 rad·s⁻¹ à 0,25 s, en ligne droite. « θ̈ = ? » | ✓ 40 rad·s⁻² · ✗ 80 rad·s⁻² (+12) · ✗ 0,025 rad·s⁻² (+3). `apres` : rotation uniformément variée, accélérée |
-| 25 | `sm24-b` Q | t₁ = 3 s, r = 5 cm. « a_n = ? » | ✓ 845 m·s⁻² · ✗ 720 m·s⁻² (+12) · ✗ 2 m·s⁻² (+4). `apres` : θ̇ = 130 rad·s⁻¹ ; a_t = 2 m·s⁻² |
+| 24 | `sm24-a` Q | SM 2024 N, figure 2 : θ̇ va de 10 rad·s⁻¹ à t = 0 à 20 rad·s⁻¹ à 0,25 s, en ligne droite. « θ̇ à t₁ = 3 s ? » (θ̈ vaut 40, comme à l'étape 21 : la demander ferait reconnaître le nombre) | ✓ 130 rad·s⁻¹ · ✗ 120 rad·s⁻¹ (+12) · ✗ 250 rad·s⁻¹ (+12, pente prise depuis zéro). `apres` : θ̈ = 40 rad·s⁻² ; rotation uniformément variée, accélérée |
+| 25 | `sm24-b` Q | θ̇ = 130 rad·s⁻¹ à t₁ = 3 s, r = 5 cm. « a_n = ? » | ✓ 845 m·s⁻² · ✗ 6,5 m·s⁻² (+4 : carré oublié) · ✗ 2,0 m·s⁻² (+4 : c'est a_t). `apres` : a_t = r·θ̈ = 2,0 m·s⁻² |
 | 26 | `sm24-c` D, Q | m = 100 g, g = 10 m·s⁻², r·θ̈ = 2 m·s⁻², la charge descend. « T = ? » | ✓ 0,80 N · ✗ 1,0 N (POULIE) · ✗ 1,2 N (+7). `apres` : la question 1-3 : J_Δ = T·r/θ̈ = 1,0·10⁻³ kg·m² |
 | 27 | `sm22-a` Q | SM 2022 R, premier cas : θ̇ = 80 rad·s⁻¹ à 1 s, départ de zéro. « Nombre de tours en 10 s : » | ✓ 637 · ✗ 4000 (+9) · ✗ 1273 (+8) |
 | 28 | `sm22-b` D, Q | Deuxième cas : la résistance de l'air a pour moment −k·θ̇. Les deux lois écrites, on remplace T. L'énoncé de 2-1 n'est montré qu'après. « m·g·R − k·θ̇ = ? » | ✓ (J_Δ + m·R²)·θ̈ · ✗ J_Δ·θ̈ (+11) · ✗ (J_Δ − m·R²)·θ̈ (+7). `apres` : τ = (J_Δ + m·R²)/k, un temps |
-| 29 | `sm22-c` Q | « Au bout d'un long moment, la vitesse angulaire est constante. Alors ω = ? » | ✓ m·g·R/k · ✗ m·g·R/(J_Δ + m·R²) (DERIV) · ✗ k/(m·g·R) (RFD). `apres` : la même forme que la charge d'un condensateur |
+| 29 | `sm22-c` Q | « Au bout d'un long moment, la vitesse angulaire est constante. Alors ω = ? » | ✓ m·g·R/k · ✗ m·g·R/(J_Δ + m·R²) (DERIV : c'est θ̈ au départ) · ✗ k/(J_Δ + m·R²) (DERIV : c'est 1/τ). `apres` : la même forme que la charge d'un condensateur |
 | 30 | `pc11-a` D, Q | PC 2011 R, question 1-1 : S₁ monte. T = m₁·(g + a), et 𝓜 − T·r = J_Δ·θ̈. « 𝓜 − m₁·(g + a)·r = ? » | ✓ J_Δ·a/r · ✗ J_Δ·a (OMEGA) · ✗ J_Δ·a·r (+4). `apres` : on multiplie par r et on isole a : l'expression demandée |
 | 31 | `pc11-b` D, Q | Question 1-2 : z = 0,2·t² ; 𝓜 = 104,2 N·m ; r = 20 cm ; m₁ = 50 kg ; g = 10 m·s⁻². « J_Δ = ? » | ✓ 0,10 kg·m² · ✗ 2,2 kg·m² (+8) · ✗ 0,50 kg·m² (OMEGA). `apres` : a = 0,4 m·s⁻² ; T = 520 N, plus que le poids : ici la charge accélère vers le haut |
 | 32 | `retour` Q, puis `end` | Les deux cylindres, m·R² = 0,010 kg·m² pour la charge ; J_Δ = 0,010 (plein) et 0,020 kg·m² (creux). « Pour le creux, a = ? » | ✓ 3,3 m·s⁻² · ✗ 5,0 m·s⁻² (MASSE) · ✗ 10 m·s⁻² (POULIE). `apres` : la charge du plein arrive la première. Phrase forte : « À masse égale, c'est la place de la matière qui décide. » |
@@ -126,22 +126,22 @@ Identifiants `mc.physics.pc_rotation_axe_fixe.*` ; « + » : ajoutées, **à val
 
 | Id | Conception | Étape qui la réfute (autres) |
 |---|---|---|
-| MASSE (`repartition-masse-mal-comprise`) | la masse totale résiste | **`inertie-pari`** (2, 10, 32) |
-| BRAS (`moment-force-sans-bras-de-levier`) | seule l'intensité compte | **`ou-pousser`** (1, 10, 17) |
-| DIR (`moment-force-direction-vs-axe`) | toute force a un moment, où qu'elle passe | **`axe-pari`** |
+| MASSE (`repartition-masse-mal-comprise`) | la masse totale résiste | **`inertie-pari`** (2, 10, 22, 32) |
+| BRAS (`moment-force-sans-bras-de-levier`) | seule l'intensité compte | **`ou-pousser`** (1, 10) |
+| DIR (`moment-force-direction-vs-axe`) | toute force a un moment, où qu'elle passe | **`axe-pari`** (22) |
 | OMEGA (`omega-uniforme-vs-v-variable`) | ω et v confondues | **`deux-points`** (18, 30, 31) |
-| DERIV (`cinematique-angulaire-derivees-confondues`) | θ, θ̇, θ̈ interchangeables | **`pc24-a`** (12, 29) |
-| RFD (`relation-fondamentale-mal-appliquee`) | il faut un moment pour continuer ; relation inversée | **`sans-moment`** (15, 29) |
-| POULIE (bible M6) | la poulie n'est qu'un renvoi, T = P | **`tension-pari`** (17, 22, 26, 32) |
+| DERIV (`cinematique-angulaire-derivees-confondues`) | θ, θ̇, θ̈ interchangeables | **`pc24-a`** (12, 13, 29) |
+| RFD (`relation-fondamentale-mal-appliquee`) | il faut un moment pour continuer ; relation inversée | **`sans-moment`** (15) |
+| POULIE (bible M6) | la poulie n'est qu'un renvoi, T = P | **`tension-pari`** (17, 26, 32) |
 | +1, +2 | F/d ; la matière au bord aide à tourner | `sav-moment` ; `cylindres-pari` |
-| +3 | rad·s⁻¹ et rad·s⁻² confondus, pente inversée | `theta-pp`, `sm24-a` |
-| +4 | a_T, a_N, R au numérateur ou au dénominateur | `acceleration`, `a-calc`, `lien`, `acc`, `sm24-b`, `pc11-a` |
+| +3 | rad·s⁻¹ et rad·s⁻² confondus, pente inversée | `theta-pp`, gabarit 4 |
+| +4 | a_T, a_N, R au numérateur ou au dénominateur | `acceleration`, `a-calc`, `lien`, `sm24-b`, `pc11-a` |
 | +5 | vitesse constante, accélération nulle | **`a-calc`** |
 | +6 | unité de J_Δ (kg, kg·m) | gabarit 3 |
 | +7 | signe d'un moment ou d'une force | `rfd-calc`, `acc`, `pc24-b`, `sm24-c`, `sm22-b` |
 | +8, +9 | ½ oublié ou dérivée mal prise ; radians comptés comme des tours | `mruv`, `tours`, `pc24-a`, `sm22-a`, `pc11-b` |
-| +10, +11 | T > P à la descente ; l'inertie de la charge oubliée | `tension-pari` ; `pc24-geste`, `sm22-b` |
-| +12 | valeur initiale oubliée | `theta-pp`, `mruv`, `sm24-a`, `sm24-b` |
+| +10, +11 | T > P à la descente ; l'inertie de la charge oubliée | `tension-pari` ; `sm22-b` |
+| +12 | valeur initiale oubliée | `theta-pp`, `sm24-a` |
 | +13, +14 | la distance compterait comme la masse, sans carré ; une force ou un moment résistant oublié | **`inertie-pari`** ; `rfd-calc`, `rappel`, `pc24-b` |
 
 `moment-inertie-additivite-erronee` : gabarit 3 (J du cylindre et de deux masselottes). `energie-cinetique-rotation-formule-fausse` et
@@ -162,7 +162,7 @@ La rotation seule est rare : deux sujets PC et deux sujets SM. Les quatre serven
 l'accélération du mouvement de G est : a_G = 4 m.s⁻². (0,5 pt) » « 1-2- Déterminer la distance d parcourue par G pendant les deux premières secondes.
 (0,75 pt) » « 2- En appliquant la deuxième loi de Newton et la relation fondamentale de la dynamique dans le cas de la rotation au système mécanique
 {(C); (𝒞)}, montrer que 𝓜 = (a_G/r)(J_Δ + m.r²) + mgr sin α. Calculer la valeur de 𝓜. (1 pt) » (La lettre du cylindre se lit mal sur le scan ;
-la transcription du dépôt écrit (𝒮). La leçon dit « le cylindre ».) Données : g = 10 m.s⁻² ; r = 10 cm ; m = 100 kg ;
+la transcription du dépôt écrit (𝒮), le second lecteur lit plutôt (𝒞). La leçon dit « le cylindre » et met […] à la place de la lettre.) Données : g = 10 m.s⁻² ; r = 10 cm ; m = 100 kg ;
 α = 45° ; J_Δ = 2.10⁻² kg.m².
 
 **SM 2024 N.** « 1-1- Déterminer, en justifiant votre réponse, la nature du mouvement de la poulie (P) et calculer son accélération angulaire θ̈.
@@ -175,7 +175,7 @@ caractéristique du mouvement et A une constante exprimée en fonction des grand
 et k. (0,25pt) »
 
 **PC 2011 R.** « 1-1- En appliquant la deuxième loi de Newton et la R.F.D en cas de rotation sur le système (Poulie , S₁ , fil), montrer que
-l'accélération a_G1 du mouvement de G₁ est : a_G1 = (𝓜.r − m₁.g.r²)/(m₁.r² + J_Δ). » (1,5) « 1-2- L'étude Expérimentale du mouvement de G₁, a permis
+l'accélération a_G1 du mouvement de G₁ est : a_G1 = (M.r − m₁.g.r²)/(m₁.r² + J_Δ) . » (1,5 ; la formule imprime un « M » droit, le texte un 𝓜) « 1-2- L'étude Expérimentale du mouvement de G₁, a permis
 d'établir l'équation horaire z = 0,2.t², avec z en mètre et t en seconde. Déterminer le moment d'inertie J_Δ. » (0,75)
 
 ## 7. Exercices générés
@@ -217,4 +217,15 @@ Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat 
 - **Au bac** : plus aucune question ne demande un résultat que l'énoncé affiche. Un « premier geste » ouvre l'exemple commenté ; la question à 1,5 point de PC 2011 R a son étape. Le premier cas de
   SM 2022 R sort du bandeau.
 - **Étiquettes et renvois** : étapes 4, 8, 11, 15, 24 et 28 ; tableau 1.1 refait ; gabarit 4 devenu expérimental.
-- **Non suivi** : le dépôt des transcriptions de SM 2022 R et SM 2024 N, hors de cette tâche ; à faire avant l'écriture de la leçon.
+- **Transcriptions** : SM 2022 R (partie I) et SM 2024 N (partie 1) sont déposées dans [`rotation-axe-fixe.md`](../../sujets/pc/rotation-axe-fixe.md).
+
+### 9.1 Corrections avant l'écriture (relecture critique du plan, scans rouverts)
+
+- **Options reconnaissables à leur forme.** Dans dix étapes, la bonne réponse était celle qui partageait un trait avec chaque leurre (`theta-pp`, `acceleration`, `a-calc`, `rfd`, `mruv`, `deux-lois`, `acc`,
+  `pc24-a`, `sm22-c`) ou la réunion des deux autres (`pc24-geste`). Leurres refaits ; `rfd` et `pc24-a` passent à quatre options croisées.
+- **`pc24-geste`** : commencer par le cylindre n'est pas faux, l'ordre des deux lois est libre. La question demande maintenant la grandeur qui manque.
+- **`deux-reglages`** disait « c'est le cylindre plein de l'énigme » : la réponse de l'étape 32 était donnée douze étapes avant. Il dit pourquoi a vaut la moitié de g.
+- **`sm24-a`** : θ̈ vaut 40 rad·s⁻² comme dans PC 2024 N, trois étapes plus tôt. On demande θ̇ à 3 s, qui passe par θ̈ ; `sm24-b` en part.
+- **`rappel`** : le leurre 0,020 (relation multipliée) devient 0,13 (relation inversée), l'erreur que nomme la conception RFD.
+- **Citation PC 2011 R** : la formule imprimée porte un « M » droit.
+- **Points réglés** : a = m·g/(m + J_Δ/R²) est démontrée à l'étape 19. **Laissés hors de la leçon** : la patineuse et le tabouret (moment cinétique, hors cadre), toute accroche historique (aucune source vérifiée).
