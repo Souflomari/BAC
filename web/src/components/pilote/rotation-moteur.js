@@ -76,7 +76,7 @@ return monterLecon(root, (ctx) => {
   const sv = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}").replace(/⁻³/g, "^{−3}");   // texte de scène : exposants en balisage
 
   /* l'état complet du jeu : la scène garde ses paramètres d'une étape à l'autre, on les pose donc tous */
-  const R = (dec, o) => ({ dec, tit: "", sub: "", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0, ...o });
+  const R = (dec, o) => ({ dec, tit: "", sub: "", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, eP: 1, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0, ...o });
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", rv: 0, rw: 0, tr: 1, ...o });
   const pcs = "Sujet PC", sms = "Tombé en SM", smp = "Tombé en SM · pour aller plus loin en PC";
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
@@ -434,7 +434,7 @@ return monterLecon(root, (ctx) => {
           [fr(S22.n2, 0), false, "Tu as oublié le facteur ½.", "La vitesse angulaire est-elle la même pendant les dix secondes ?"],
         ]),
       } },
-    { cle: "sm22-b", beat: 7, scene: "mobile", tag: smp, set: R("charge", { kT: 0.42, cote: -1, ax: 1, pq: 1, P: 1, T: 1, Tp: 1, se: 1, fr: 1, lfr: "air", tit: "SM 2022 R, deuxième cas", sub: "des plaques freinent le cylindre" }), sujet: "l’équation du mouvement avec la résistance de l’air",
+    { cle: "sm22-b", beat: 7, scene: "mobile", tag: smp, set: R("charge", { kT: 0.55, eP: 0.8, cote: -1, ax: 1, pq: 1, P: 1, T: 1, Tp: 1, se: 1, fr: 1, lfr: "air", tit: "SM 2022 R, deuxième cas", sub: "des plaques freinent le cylindre" }), sujet: "l’équation du mouvement avec la résistance de l’air",
       html: () => passer("pc11-a"),
       text: ["On fixe des plaques légères sur le cylindre. L’air exerce alors un moment −k·θ̇, qui grandit avec la vitesse angulaire.", "On remplace *T* dans la loi du cylindre."],
       deriv: [

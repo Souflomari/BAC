@@ -94,7 +94,7 @@ export function outilsMvt(ctx) {
       if (!m) continue;
       sp.textContent = `${m[1]}θ`;
       const n = m[2] === "\u0308" ? 2 : 1, suiv = sp.nextSibling;
-      const p = E("tspan", { text: n === 2 ? ".." : ".", dx: n === 2 ? "-0.55em" : "-0.41em", dy: "-0.95em", "font-size": "0.8em", "font-style": "normal", "font-weight": 700, "letter-spacing": 0 });
+      const p = E("tspan", { text: n === 2 ? ".." : ".", dx: n === 2 ? "-0.5em" : "-0.37em", dy: "-0.86em", "font-size": "0.88em", "font-style": "normal", "font-weight": 700, "letter-spacing": 0 });
       t.insertBefore(p, suiv);
       t.insertBefore(E("tspan", { text: "\u200b", dx: "0.09em", dy: "0.76em" }), suiv);   // tout en em : les points suivent le corps du texte, agrandi au téléphone compris
     }

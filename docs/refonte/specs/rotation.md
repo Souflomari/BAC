@@ -83,7 +83,7 @@ circulaire du jeu `couloirs` (`particule-chargee`) pour les étapes 3 à 6, le j
 | | **2. Décrire la rotation** | | |
 | 3 | `deux-points` Q | Un disque ; M au bord, M′ à mi-rayon. « En une seconde, M et M′ ont en commun… » | ✓ « l'angle balayé » · ✗ « la distance parcourue » (OMEGA) · ✗ « la vitesse en m·s⁻¹ » (OMEGA). `apres` : l'abscisse angulaire θ, en radians, repère tout le solide ; s = R·θ, v = R·θ̇ |
 | 4 | `theta-pp` Q | L'accélération angulaire θ̈ dit de combien θ̇ change chaque seconde. Ici θ̇ passe de 4,0 à 10,0 rad·s⁻¹ en 3,0 s, régulièrement. « θ̈ = ? » | ✓ 2,0 rad·s⁻² · ✗ 3,3 rad·s⁻² (+12) · ✗ 0,50 rad·s⁻² (+3). `apres` : l'unité, des rad·s⁻¹ gagnés par seconde |
-| 5 | `acceleration` D, Q | De v = R·θ̇ et a_N = v²/R. « a_N = ? » | ✓ R·θ̇² · ✗ θ̇²/R (+4, carré oublié sur R) · ✗ R²·θ̇² (+4, division oubliée). `apres` : a_T = dv/dt = R·θ̈ |
+| 5 | `acceleration` D, Q | De v = R·θ̇ et a_N = v²/R. « a_N = ? » | ✓ R·θ̇² · ✗ θ̇²/R (+4, v remplacée par θ̇) · ✗ R²·θ̇² (+4, division oubliée). `apres` : a_T = dv/dt = R·θ̈ |
 | 6 | `a-calc` Q | R = 0,10 m, θ̇ = 5,0 rad·s⁻¹ constante. « L'accélération de M, au bord, vaut… » | ✓ 2,5 m·s⁻² · ✗ 0 m·s⁻² (+5) · ✗ 0,50 m·s⁻² (+4 : c'est v). `apres` : a_T = 0, toute l'accélération est dirigée vers l'axe |
 | | **3. Ce qui fait tourner** | | |
 | 7 | `ou-pousser` P | Un disque, deux forces de même intensité, tangentes : A à mi-rayon, B au bord, appliquées l'une après l'autre. « Le disque démarre le plus vite… » | ✗ « avec A » (BRAS) · « avec B » · ✗ « avec A ou B, autant » (BRAS). `apres` : ce qui fait tourner, c'est le moment, F × distance |
@@ -128,11 +128,11 @@ Identifiants `mc.physics.pc_rotation_axe_fixe.*` ; « + » : ajoutées, **à val
 |---|---|---|
 | MASSE (`repartition-masse-mal-comprise`) | la masse totale résiste | **`inertie-pari`** (2, 10, 22, 32) |
 | BRAS (`moment-force-sans-bras-de-levier`) | seule l'intensité compte | **`ou-pousser`** (1, 10) |
-| DIR (`moment-force-direction-vs-axe`) | toute force a un moment, où qu'elle passe | **`axe-pari`** (22) |
+| DIR (`moment-force-direction-vs-axe`) | toute force a un moment, où qu'elle passe | **`axe-pari`** |
 | OMEGA (`omega-uniforme-vs-v-variable`) | ω et v confondues | **`deux-points`** (18, 30, 31) |
 | DERIV (`cinematique-angulaire-derivees-confondues`) | θ, θ̇, θ̈ interchangeables | **`pc24-a`** (12, 13, 29) |
 | RFD (`relation-fondamentale-mal-appliquee`) | il faut un moment pour continuer ; relation inversée | **`sans-moment`** (15) |
-| POULIE (bible M6) | la poulie n'est qu'un renvoi, T = P | **`tension-pari`** (17, 26, 32) |
+| POULIE (bible M6) | la poulie n'est qu'un renvoi, T = P | **`tension-pari`** (17, 22, 26, 32) |
 | +1, +2 | F/d ; la matière au bord aide à tourner | `sav-moment` ; `cylindres-pari` |
 | +3 | rad·s⁻¹ et rad·s⁻² confondus, pente inversée | `theta-pp`, gabarit 4 |
 | +4 | a_T, a_N, R au numérateur ou au dénominateur | `acceleration`, `a-calc`, `lien`, `sm24-b`, `pc11-a` |
@@ -180,17 +180,17 @@ d'établir l'équation horaire z = 0,2.t², avec z en mètre et t en seconde. D�
 
 ## 7. Exercices générés
 
-Tolérance 2 % sur un calcul, 12 % sur une lecture. Rejet : leurre à moins de 2 %, θ̇ > 300 rad·s⁻¹, a hors de [0,2 ; 0,95·g]. Poids R / E / P : PC
+Tolérance 2 % sur un calcul, 12 % sur une lecture. 15 ou 20 % sur ce qui se calcule depuis une lecture. Rejet : une erreur classique à moins de 1,15 fois la tolérance ; θ̇ > 200 rad·s⁻¹ (exercice 7) ; a hors de [1,5 ; 8,5] ou, avec la figure, de [1,8 ; 6,5], et a proche de 5 (exercice 5). Poids R / E / P : PC
 50/15/35, SM 45/15/40.
 
 | # | id | Niveau | Tirage et réponse | Capacités | Leurres |
 |---|---|---|---|---|---|
 | 1 | `rot-cinematique` | R, 1 | θ(t) ou θ̇(t) donnée : θ̈, nature, θ à t, nombre de tours | 1.4.3.1, 2, 6 | +8, +9, DERIV |
 | 2 | `rot-acceleration` | R, 1 | R, θ̇, θ̈ : v, a_T, a_N d'un point ; comparer deux points | 1.4.3.3 | +4, +5, OMEGA |
-| 3 | `rot-moments` | R, 2 | trois forces sur un solide : lesquelles ont un moment ? ΣM_Δ, puis θ̈ ; d'où viennent les kg·m² ; variante : disque et deux masselottes, l'expression de J_Δ donnée dans l'énoncé | 1.4.3.4, 5 | DIR, BRAS, MASSE, +6, +14, additivité |
+| 3 | `rot-moments` | R, 2 | deux forces et un frottement sur un solide : lesquels ont un moment ? ΣM_Δ, puis θ̈ ; d'où viennent les kg·m² ; variante : disque et deux masselottes, l'expression de J_Δ donnée dans l'énoncé | 1.4.3.4, 5 | DIR, BRAS, MASSE, +6, +14, additivité |
 | 4 | `rot-frein` | E, 2 | enregistrement de θ̇(t), points avec dispersion, d'une poulie sous un moment connu, puis libre : θ̈ par la pente, J_Δ, couple de frottement, tours jusqu'à l'arrêt ; dire quoi mesurer pour vérifier la relation (TP 4) | 1.4.3.4, 6 | RFD, +3, +9, +12 |
-| 5 | `rot-charge` | P, 3 | charge suspendue et cylindre : démonstration à trous, a, T, J_Δ depuis une droite θ̇(t) | 1.4.3.6, 7 | POULIE, +11, +12 |
-| 6 | `rot-treuil` | P, 3 | moteur qui monte une charge, verticale ou sur une pente : a, 𝓜 ou J_Δ (formes PC 2011 R, 2024 N) | 1.4.3.7 | +7, +11, POULIE |
+| 5 | `rot-charge` | P, 3 | charge suspendue et cylindre : la loi du cylindre, a, T, J_Δ depuis une droite θ̇(t) | 1.4.3.6, 7 | POULIE, +11, +12 |
+| 6 | `rot-treuil` | P, 3 | moteur qui monte une charge, verticale ou sur une pente : a, T, 𝓜 (formes PC 2011 R, 2024 N) | 1.4.3.7 | +7, +11, POULIE |
 | 7 | `rot-air` | P, 3 | forme SM 2022 R : équation en θ̇, τ, ω limite, tension au départ et à la fin | 1.4.3.4, 7 (`filieres: ["SM"]`) | DERIV, +7, +11 |
 
 ## 8. Contrôles, histoire, incertitudes
@@ -237,7 +237,7 @@ Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat 
 - **`theta-pp`** : θ̇ part de 4,0 (et non 2,0) ; la réponse était écrite dans le texte.
 - **`sans-moment`** : le disque accélère tant que le fil tire. À vitesse constante, la scène aurait montré l'idée fausse que l'étape réfute.
 - **Citation PC 2011 R, 1-2** : le scan écrit « L'étude Expérimentale », une virgule et « 0,2.t² » ; la copie du dépôt, qui l'avait lissée, est corrigée.
-- **Exercices** : un tirage où une erreur classique tombe dans la tolérance est refait (« T = P » était noté juste dans 4 % des tirages de l'exercice 5).
+- **Exercices** : un tirage où une erreur classique tombe dans la tolérance est refait (dans l'exercice 5, « T = P » ou « T = m·a » était parfois noté juste).
 - **`pc24-geste`** : « le poids du cylindre » devient « le poids de la charge » : deux options sur trois finissaient par « du cylindre », la bonne non.
 
 ### 9.3 Laissé, avec la raison

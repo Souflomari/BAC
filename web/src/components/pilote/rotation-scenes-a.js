@@ -12,7 +12,7 @@
  *           "plateaux"   deux plateaux portant quatre masses : masses doublées, distances doublées
  *           "moteur"     un disque seul : mo le moteur, fr le frottement, F un fil qui tire ; tc : l'instant où il casse ; lmo lfr lF les noms
  *           "charge"     une poulie et sa charge : cote (1 : le fil descend à droite, −1 : à gauche) ; P T Tp les flèches (0 → 1), Ta Tpa : en
- *                        accent ; kT la longueur de T⃗ comparée à P⃗ ; Po Ro poids et réaction sur la poulie, br le bras de levier ;
+ *                        accent ; kT la longueur de T⃗ comparée à P⃗, eP l'échelle des forces ; Po Ro poids et réaction sur la poulie, br le bras de levier ;
  *                        se : le fil coupé en deux ; li : l'arc et le fil déroulé ; mo un moteur ; pq des plaques ; mq M₀, M et θ ;
  *                        ch le nombre de positions gardées (toutes les 0,05 s), ac l'accélération (m·s⁻²) de ces positions
  *           "treuil"     un plan incliné à 45°, une charge tirée par un câble qu'enroule un cylindre ; mo, P T RN, x l'axe
@@ -177,7 +177,7 @@ export function jeuPoulie(ctx, O, D) {
         op(t.mo.g, p.mo); op(t.lmo, p.mo); setFx(t.lmo, p.lmo); op(t.fr.g, p.fr); op(t.lfr, p.fr); setFx(t.lfr, p.lfr);
         const co = p.tc > 0 ? clamp((duree(p) - p.tc) / 0.4, 0, 1) : 0;      // après l’instant tc, le fil est cassé : il tombe
         op(t.fil, p.F * (1 - co)); const y = t.cy + 90 + 260 * co;
-        setL(t.f1, x, co > 0 ? y - 60 : t.cy, x, y); t.F.set(x, y, x, y + 130, 20); setT(t.lF, x + 24, y + 110); setFx(t.lF, p.lF);
+        setL(t.f1, x, co > 0 ? y - 60 : t.cy, x, y); t.F.set(x, y, x, y + (co > 0 ? 0 : 130), 20); setT(t.lF, x + 24, y + 110); setFx(t.lF, p.lF);
       },
     },
 
@@ -209,7 +209,7 @@ export function jeuPoulie(ctx, O, D) {
         const li = p.li > 0.01 && Math.abs(th) > 0.02; setL(t.lf, x, haut - Math.abs(th) * r, x, haut); t.lf.style.opacity = li ? 1 : 0;
         t.arc.setAttribute("d", li ? cercle(cx, cy, r, -PI / 2, -PI / 2 + th) : "");
         t.chr.forEach((c, k) => { const v = petit && k <= p.ch; c.style.opacity = v ? 1 : 0; if (v) setC(c, x + s * 76, 348 + 600 * 0.5 * p.ac * (0.05 * k) ** 2); });
-        const LP = 118, f = (h, l, k, x0, y0, dy, dx, a) => { h.set(x0, y0, x0, y0 + dy * ou(k), 18); setT(l, x0 + dx, y0 + dy * ou(k) + (dy > 0 ? 2 : 22)); l.setAttribute("text-anchor", a); op(l, k > 0.97 ? 1 : 0); };
+        const LP = 118 * p.eP, f = (h, l, k, x0, y0, dy, dx, a) => { h.set(x0, y0, x0, y0 + dy * ou(k), 18); setT(l, x0 + dx, y0 + dy * ou(k) + (dy > 0 ? 2 : 22)); l.setAttribute("text-anchor", a); op(l, k > 0.97 ? 1 : 0); };
         const dd = s > 0 ? "start" : "end", gg = s > 0 ? "end" : "start";
         f(t.P, t.lP, p.P, x, y, LP, s * 22, dd);
         f(t.T, t.lT, p.T, x, haut, -LP * p.kT, s * 22, dd); f(t.Ta, t.lTa, p.Ta, x, haut, -LP * p.kT, s * 22, dd);
@@ -247,7 +247,7 @@ export function jeuPoulie(ctx, O, D) {
   };
 
   return {
-    p: { dec: "charge", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0 },
+    p: { dec: "charge", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, eP: 1, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0 },
     build(g, s) { s.po = {}; Object.keys(DEC).forEach((k) => { const t = (s.po[k] = { gr: E("g", {}, g) }); DEC[k].build(t.gr, t); }); },
     render(s) { Object.keys(DEC).forEach((k) => { s.po[k].gr.style.display = k === s.p.dec ? "" : "none"; }); DEC[s.p.dec].render(s.p, s.po[s.p.dec]); },
   };

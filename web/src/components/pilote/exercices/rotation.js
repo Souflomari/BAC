@@ -26,8 +26,9 @@ const nb = (x, c = 3) => frTex(x, Math.max(0, c - 1 - Math.floor(Math.log10(Math
 const net = (x) => String(+x.toFixed(4)).replace(".", ",").replace("-", "−");      // 0,25 ; 2 : un nombre rond, pour une figure
 const netT = (x) => net(x).replace(",", "{,}").replace("−", "-");
 const exT = (x) => String(+x.toFixed(6)).replace(".", "{,}");                       // toutes les décimales : 26,25 mJ et 0,02625 J vont ensemble
-/** « = » si la valeur écrite est exacte, « ≈ » si elle est arrondie */
-const eg = (x, c = 3) => { const t = nb(x, c); return `${Math.abs(Number(t.replace("{,}", ".").replace(",", ".").replace(/[^0-9.-]/g, "")) - x) < 1e-9 * Math.max(1, Math.abs(x)) ? "=" : "\\approx "}${t}`; };
+/** « = » si la valeur écrite est exacte, « ≈ » si elle est arrondie, ou si un nombre déjà écrit dans le calcul (avant, à ca chiffres) l’était */
+const rond = (x, c) => Math.abs(Number(nb(x, c).replace("{,}", ".").replace(",", ".").replace(/[^0-9.-]/g, "")) - x) < 1e-9 * Math.max(1, Math.abs(x));
+const eg = (x, c = 3, avant = [], ca = 3) => `${rond(x, c) && avant.every((y) => rond(y, ca)) ? "=" : "\\approx "}${nb(x, c)}`;
 
 let trop = 0;                                                                       // des erreurs trop proches de la réponse, dans le tirage en cours
 function pieges(rep, tol, liste) {
@@ -35,7 +36,7 @@ function pieges(rep, tol, liste) {
   for (const p of liste) {
     if (!Number.isFinite(p.v)) continue;
     if (Math.abs(p.v - rep) <= 1.15 * seuil) { trop++; continue; }
-    if (garde.some((q) => Math.abs(q.v - p.v) <= 2 * tol.rel * Math.abs(q.v))) continue;
+    if (garde.some((q) => Math.abs(q.v - p.v) <= 1.05 * tol.rel * Math.abs(q.v))) continue;
     garde.push(p);
   }
   return garde;
@@ -248,8 +249,8 @@ const GABARITS = [
           { tex: `${TPP}_1=\\dfrac{${t.w}-0}{${t.t1}}${eg(t.a1)}${RS2}`, r: "pendant que le moteur tourne" },
           { tex: `${TPP}_2=\\dfrac{0-${t.w}}{${t.t2}}${eg(-t.a2)}${RS2}`, r: "après la coupure" },
           { tex: `M_m-M_f=${JD}\\,${TPP}_1\\qquad -M_f=${JD}\\,${TPP}_2` },
-          { tex: `${JD}=\\dfrac{M_m}{${TPP}_1-${TPP}_2}=\\dfrac{${exT(t.Mo)}}{${nb(t.a1)}+${nb(t.a2)}}=${exT(t.J)}${KM2}`, r: "la différence des deux lignes" },
-          tours ? { tex: `\\theta=\\dfrac12\\times${t.w}\\times${t.t2}=${netT(angle)}${RAD}\\ \\Rightarrow\\ n=\\dfrac{${netT(angle)}}{2\\pi}${eg(n)}${u("tours")}`, r: "l’aire du triangle, de la coupure à l’arrêt" } : { tex: `M_f=-${JD}\\,${TPP}_2=${exT(t.f)}${NM}` },
+          { tex: `${JD}=\\dfrac{M_m}{${TPP}_1-${TPP}_2}=\\dfrac{${exT(t.Mo)}}{${nb(t.a1)}+${nb(t.a2)}}${eg(t.J, 3, [t.a1, t.a2])}${KM2}`, r: "la différence des deux lignes" },
+          tours ? { tex: `\\theta=\\dfrac12\\times${t.w}\\times${t.t2}=${netT(angle)}${RAD}\\ \\Rightarrow\\ n=\\dfrac{${netT(angle)}}{2\\pi}${eg(n)}${u("tours")}`, r: "l’aire du triangle, de la coupure à l’arrêt" } : { tex: `M_f=-${JD}\\,${TPP}_2${eg(t.f)}${NM}` },
           { t: `On change le moment moteur et on mesure $${TPP}$ à chaque fois. Si la relation est vraie, $${TPP}$ en fonction de la somme des moments donne une droite qui passe par l’origine.` },
         ],
       };
@@ -279,12 +280,12 @@ const GABARITS = [
           correction: [
             { tex: `m\\,g-T=m\\,a\\qquad T\\,R=${JD}\\,${TPP}\\qquad a=R\\,${TPP}` },
             { tex: `T=\\dfrac{${JD}\\,a}{R^2}\\ \\Rightarrow\\ a=\\dfrac{m\\,g}{m+\\dfrac{${JD}}{R^2}}=\\dfrac{${netT(t.m * G)}}{${netT(t.m)}+${netT(t.M0)}}${eg(t.a)}${MS2}` },
-            { tex: `T=m\\,(g-a)=${netT(t.m)}\\times(10-${nb(t.a, 4)})${eg(Te)}${N}`, r: "plus petite que le poids : la charge accélère vers le bas" },
-            { tex: `z=\\dfrac12 a\\,t^2\\ \\Rightarrow\\ t=\\sqrt{\\dfrac{2z}{a}}=\\sqrt{\\dfrac{2\\times${netT(t.H)}}{${nb(t.a, 4)}}}${eg(tC)}${SEC}` },
+            { tex: `T=m\\,(g-a)=${netT(t.m)}\\times(10-${nb(t.a, 4)})${eg(Te, 3, [t.a], 4)}${N}`, r: "plus petite que le poids : la charge accélère vers le bas" },
+            { tex: `z=\\dfrac12 a\\,t^2\\ \\Rightarrow\\ t=\\sqrt{\\dfrac{2z}{a}}=\\sqrt{\\dfrac{2\\times${netT(t.H)}}{${nb(t.a, 4)}}}${eg(tC, 3, [t.a], 4)}${SEC}` },
           ],
         };
       }
-      const t = tire(() => { const du = h.pick([0.1, 0.2, 0.5]), dv = h.pick([5, 10, 20]), k = h.pick([1, 2]), n0 = h.pick([0, 0, 1, 2]), al = (k * dv) / du, r = h.pick([2, 4, 5, 6, 8, 10]), m = h.pick([0.1, 0.2, 0.25, 0.4, 0.5]); return { du, dv, k, n0, al, r, m, a: (al * r) / 100 }; }, (s) => s.a >= 1.8 && s.a <= 6.5);
+      const t = tire(() => { const du = h.pick([0.1, 0.2, 0.5]), dv = h.pick([5, 10, 20]), k = h.pick([1, 2]), n0 = h.pick([0, 0, 1, 2]), al = (k * dv) / du, r = h.pick([2, 4, 5, 6, 8, 10]), m = h.pick([0.1, 0.2, 0.25, 0.4, 0.5]); return { du, dv, k, n0, al, r, m, a: (al * r) / 100 }; }, (s) => s.a >= 1.8 && s.a <= 6.5 && (s.a < 4.4 || s.a > 5.5));
       const Te = t.m * (G - t.a), J = (Te * t.r) / 100 / t.al, w0 = t.n0 * t.dv, nU = t.k === 1 ? 5 : 3, fin = nU * t.k + t.n0;
       return {
         enonce: `<p>Un fil inextensible, de masse négligeable, est enroulé sur une poulie de rayon $r=${t.r}${CM}$. Il porte une charge de masse $m=${netT(1000 * t.m)}${u("g")}$. La charge descend. Le fil ne glisse pas, les frottements sont négligeables, $g=10${MS2}$.</p><p>La figure donne la vitesse angulaire de la poulie.</p>`,
@@ -292,7 +293,7 @@ const GABARITS = [
         questions: [
           nombre(`Déterminer l’accélération angulaire $${TPP}$ de la poulie.`, t.al, LU, uRS2, "C’est la pente de la droite : une variation divisée par une durée.", [[1 / t.al, "Tu as divisé la durée par la variation.", "pente inversée"], ...(t.n0 ? [[(w0 + t.al * nU * t.du) / (nU * t.du), `La droite ne part pas de zéro : prends la variation de $${TP}$.`, "départ non nul oublié"]] : [])], "la pente de θ̇(t)"),
           loi("poulie", "r"),
-          nombre("Calculer la tension $T$ du fil.", Te, CL, "N", LIEN.replace("R", "r") + " Écris ensuite la loi de la charge.", [[t.m * G, "C’est le poids. Avec $T=P$, la charge n’accélérerait pas.", "tension prise égale au poids"], [t.m * (G + t.a), "La charge accélère vers le bas : la tension est plus petite que le poids.", "signe dans la loi de la charge"], [t.m * (G - t.al), `$${TPP}$ n’est pas l’accélération de la charge : il manque le rayon.`, "a et θ̈ confondues"]], "la tension du fil"),
+          nombre("Calculer la tension $T$ du fil.", Te, CL, "N", LIEN.replace("R", "r") + " Écris ensuite la loi de la charge.", [[t.m * G, "C’est le poids. Avec $T=P$, la charge n’accélérerait pas.", "tension prise égale au poids"], [t.m * (G + t.a), "La charge accélère vers le bas : la tension est plus petite que le poids.", "signe dans la loi de la charge"], [t.m * t.a, "C’est la somme des forces, pas la tension.", "résultante prise pour la tension"], [t.m * (G - t.al), `$${TPP}$ n’est pas l’accélération de la charge : il manque le rayon.`, "a et θ̈ confondues"]], "la tension du fil"),
           nombre(`Calculer le moment d’inertie $${JD}$ de la poulie.`, J, { rel: 0.2 }, uKM2, `Reprends la loi de la poulie, avec la tension trouvée.`, [[(t.m * G * t.r) / 100 / t.al, "Tu as mis le poids à la place de la tension.", "tension prise égale au poids"], [(Te * t.r) / t.al, "Le rayon doit être en mètres.", "cm non convertis"], [Te / t.al, "Le moment du fil est $T\\,r$ : il manque le rayon.", "R mal placé"]], "le moment d’inertie"),
         ],
         correction: [
