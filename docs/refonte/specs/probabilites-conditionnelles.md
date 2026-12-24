@@ -1,10 +1,10 @@
 # Sachant que… : plan v3 (`conditionnelles`, maths, toutes les filières)
 
-> **Statut : plan proposé le 24 décembre 2026, rien n'est construit.** Leçon 2 sur 4 des probabilités ; le découpage est dans
+> **Statut : plan relu et corrigé le 24 décembre 2026 (§10), leçon écrite d'après lui.** Leçon 2 sur 4 des probabilités ; le découpage est dans
 > [`demande-probabilites-espace.md`](demande-probabilites-espace.md) (§5). Les textes d'écran sont des propositions à polir ;
 > les réponses et la position de chaque question sont arrêtées.
 > Étiquettes : [V] vérifié ; [S] source secondaire ; [À VÉRIFIER] non sourcé ; [DÉDUIT] notre lecture.
-> Sujets : `docs/sujets/maths/{probabilites-conditionnelles,denombrement}.md` (vérifiés) et le sas `_incoming/maths-probabilites-espace-2010-2025.md` (second lecteur à passer).
+> Sujets : `docs/sujets/maths/{probabilites-conditionnelles,denombrement}.md` (vérifiés) et le sas `_incoming/maths-probabilites-espace-2010-2025.md` (second lecteur passé le 24 décembre 2026 pour 2018 R, 2022 R et 2025 N).
 > Leçon minée, non portée : `content/maths/probabilites-conditionnelles/` (R0 à R5 ; R5b et R5c vont à la leçon 3).
 
 **32 étapes**, « Vérifie » en 15ᵉ (47 %). Six gabarits.
@@ -67,6 +67,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 
 **1. `savoir`, Q**
 - Scène : `jeu`, `dix` : les dix boules, couleur en lettre (R, B) et nombre.
+- Scène, corrigée : l'urne en rangées nommées comme dans la leçon 1 (« rouges : 1 1 1 1 2 2 », « bleues : 1 2 2 2 »), pas « R1 », que la leçon 1 réserve à la rouge numéro 1.
 - Texte : « Dix boules, indiscernables au toucher. On en tire une. » « Certaines sont rouges, certaines portent le 1. » « Quelle est la probabilité de tirer une boule rouge **qui porte le 1** ? »
 - ✓ « 4/10 » : « Oui : quatre boules sont rouges et portent le 1, sur dix. »
 - ✗ « 3/10 » (C5) : « 6/10 × 5/10 donne 3/10, mais quatre boules conviennent. Ce produit ne marche pas toujours. » Indice : « Montre du doigt les boules qui conviennent. »
@@ -75,11 +76,11 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 
 ### Partie 1. Le test est positif
 
-**2. `test`, P (`sansMarque`)**
+**2. `test`, P (`vrai` sur « Environ 10 % », `tranche: "retour"`)**
 - Scène : `jeu`, `cent` : cent personnes, toutes pareilles.
-- Texte : « Sur 100 personnes, une seule est malade, et le test la trouve. » « Il donne le bon résultat 91 fois sur 100 : ses 9 erreurs sont des personnes saines, au test positif. » « Ton test est positif. Quelle est la probabilité que tu sois malade ? »
+- Texte : « Sur 100 personnes, une seule est malade, et le test la trouve. » « Il donne le bon résultat 91 fois sur 100 : ses 9 erreurs sont des personnes saines, au test positif. » « Tu es une de ces 100 personnes, prise au hasard. Ton test est positif. Quelle est la probabilité que tu sois malade ? »
 - « Plus de 90 % », « Environ 50 % », « Environ 10 % » : un seul retour pour les trois : « Garde ton idée : on va apprendre à compter. »
-- Après : « On y revient dans cinq étapes. D'abord, une question plus simple. » (« population d'étude, nombres inventés », sous-titre de la scène)
+- Après : « D'abord, une question plus simple. » (« population d'étude, nombres inventés », sous-titre de la scène)
 
 ### Partie 2. Une boule cachée
 
@@ -93,7 +94,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 
 **4. `formule`, D, l'élève choisit la ligne**
 - Scène : les dix boules ; les rouges entourées.
-- Texte : « On a compté 4 boules parmi 6. » « Avec des probabilités : p(R ∩ N) = 4/10 et p(R) = 6/10. » « Quel calcul redonne 4/6 ? »
+- Texte : « On a compté 4 boules parmi 6. » « Avec des probabilités : p(R ∩ N) = 4/10, p(R) = 6/10 et p(N) = 5/10. » « Quel calcul redonne 4/6 ? »
 - ✓ « (4/10) / (6/10) » : « Oui : la part des deux à la fois, rapportée à la part des rouges. »
 - ✗ « (5/10) / (6/10) » (C8) : « La barre de p(N/R) n'est pas une division de p(N) par p(R). Un des 1 est bleu : il ne compte plus. » Indice : « Combien de boules sont rouges **et** portent le 1 ? »
 - ✗ « (4/10) / (5/10) » (C3) : « 5/10, c'est la part des 1. On sait « rouge », pas « 1 ». » Indice : « Quelle information a-t-on donnée ? »
@@ -120,8 +121,8 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 - Texte : « Retour au test. Le signe + marque un test positif. » « Le tien est positif. » « Quelle est la probabilité que tu sois malade ? »
 - ✓ « 1/10 » : « Oui : dix tests positifs, une seule malade. Les neuf autres sont en bonne santé. »
 - ✗ « 1/100 » (C1) : « C'était vrai avant le test. Quatre-vingt-dix personnes viennent de sortir du jeu. » Indice : « Qui est encore possible ? »
-- ✗ « 1 » (C3) : « Le test est positif chez toute personne malade. L'inverse est faux. » Indice : « Combien de personnes portent un + ? »
-- Après : « p(positif/malade) = 1, mais p(malade/positif) = 1/10. Un test positif se vérifie par un second test. »
+- ✗ « 91/100 » : « C'est la part des bons résultats, malades et bien portants ensemble. Ton test à toi est positif. » Indice : « Combien de personnes portent un + ? »
+- Après : « p(positif/malade) = 1, mais p(malade/positif) = 1/10. Ici, un test positif ne dit pas encore que l'on est malade. »
 
 ### Partie 3. Deux temps, un arbre
 
@@ -136,8 +137,8 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 **9. `multiplier`, Q**
 - Scène : l'arbre, avec 3/5 puis 2/4 ; le bout du chemin est vide.
 - Texte : « Trois tirages sur cinq commencent par une rouge. » « Parmi eux, la moitié continue par une rouge. » « Quelle est la probabilité d'avoir deux rouges ? »
-- ✓ « 3/5 × 2/4 » : « Oui : la moitié de trois cinquièmes, soit 3/10. »
-- ✗ « 3/5 + 2/4 » (C4) : « Cela fait 11/10, plus que 1. On prend une part d'une part : on multiplie. » Indice : « Une probabilité peut-elle dépasser 1 ? »
+- ✓ « 3/10 » : « Oui : la moitié de trois cinquièmes, 3/5 × 2/4. »
+- ✗ « 11/10 » (C4) : « Tu as ajouté 3/5 et 2/4. C'est plus que 1. On prend une part d'une part : on multiplie. » Indice : « Une probabilité peut-elle dépasser 1 ? »
 - ✗ « 2/4 » (C2) : « C'est vrai seulement si la première est déjà rouge. » Indice : « La première est-elle toujours rouge ? »
 - Après : « $p(R_1 \cap R_2) = p(R_1) \times p(R_2/R_1)$. La leçon précédente trouvait aussi 3/10, en comptant des paires. »
 
@@ -152,7 +153,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 - Scène : l'arbre complet ; au bout des quatre chemins : 3/10, 3/10, 3/10, 1/10.
 - Texte : « On ne regarde que la **seconde** boule. » « Quelle est la probabilité qu'elle soit rouge ? »
 - ✓ « 6/10 » : « Oui : rouge puis rouge, ou blanche puis rouge. 3/10 + 3/10. »
-- ✗ « 5/4 » (C4) : « Tu as ajouté 2/4 et 3/4, des branches. On ajoute les bouts des chemins. » Indice : « Une probabilité peut-elle dépasser 1 ? »
+- ✗ « 5/8 » (C4) : « Tu as pris le milieu entre 2/4 et 3/4. Mais commencer par une rouge est plus fréquent que par une blanche. » Indice : « Quels chemins finissent par une rouge ? »
 - ✗ « 3/10 » (C4) : « C'est un seul des deux chemins. » Indice : « La première boule était-elle forcément rouge ? »
 - Après : « 6/10, comme la première boule. Tant qu'on ne sait rien de la première, la seconde a la même chance. »
 
@@ -161,7 +162,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 - Texte : « On lance un dé. Avec 1 ou 2, on tire dans U ; sinon, dans V. » « On tire une boule. » « Quelle est la probabilité qu'elle soit rouge ? »
 - ✓ « 1/3 × 3/4 + 2/3 × 1/4 » : « Oui : deux chemins, 3/12 + 2/12 = 5/12. »
 - ✗ « 1/2 × 3/4 + 1/2 × 1/4 » : « Les deux urnes n'ont pas la même chance : deux faces du dé contre quatre. » Indice : « Avec quelles faces tire-t-on dans U ? »
-- ✗ « 3/4 + 1/4 » (C4) : « Cela fait 1 : la rouge serait certaine. Il manque la chance de chaque urne. » Indice : « Multiplie avant d'ajouter. »
+- ✗ « (1/3 + 3/4) × (2/3 + 1/4) » (C4) : « Les opérations sont échangées : le long d'un chemin, on multiplie. » Indice : « Suis d'abord un seul chemin : U, puis rouge. »
 - Après : « $p(R) = p(U) \times p(R/U) + p(V) \times p(R/V)$ : la formule des probabilités totales. »
 
 **13. `rebours`, Q**
@@ -177,7 +178,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 - Texte : « Tu choisis une porte. L'animateur sait où est la voiture. » « Il ouvre toujours une autre porte, avec une chèvre. » « Il te propose de changer. Que vaut-il mieux faire ? »
 - « Garder sa porte » : « Ta porte avait une chance sur trois au départ. Il ouvre une chèvre dans tous les cas : cela ne l'améliore pas. »
 - « Changer de porte » (`vrai`) : « Oui : si ton premier choix est faux, deux fois sur trois, changer te donne la voiture. »
-- « Peu importe : une chance sur deux » (C9) : « Tu as recompté les portes. Mais les deux qui restent n'ont plus la même chance : il a choisi laquelle ouvrir en connaissant la voiture. »
+- « Peu importe, c'est pareil » (C9) : « Tu as recompté les portes. Mais les deux qui restent n'ont plus la même chance : il a choisi laquelle ouvrir en connaissant la voiture. »
 - Après : l'arbre à deux branches : « premier choix juste, 1/3 : changer perd » ; « premier choix faux, 2/3 : changer gagne ». « En 1990, des milliers de lecteurs, dont des docteurs, ont écrit que la bonne réponse était fausse. » [§8]
 
 **15. `rappel`, Q, « Vérifie »**
@@ -202,16 +203,16 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 - Texte : « Dans cette urne, « rouge » et « porte le 1 » sont indépendants. » « La règle du chemin reste vraie. » « Quelle ligne donne p(R ∩ N), sans compter les boules ? »
 - ✓ « 6/12 × 4/12 » : « Oui : p(N/R) vaut p(N). On trouve 2/12, et deux boules rouges portent le 1. »
 - ✗ « 6/12 + 4/12 » (C4) : « Le long d'un chemin, on multiplie. » Indice : « Relis la règle du chemin : quelle opération ? »
-- ✗ « 6/12 × 1 » (C1) : « Savoir « rouge » ne rend pas le 1 certain. » Indice : « Que vaut p(N/R) dans cette urne ? »
+- ✗ « 6/12 ÷ 4/12 » : « On divise pour trouver un « sachant ». Ici, on suit un chemin. » Indice : « Relis la règle du chemin : quelle opération ? »
 - Après : « A et B sont indépendants **quand** $p(A \cap B) = p(A) \times p(B)$. L'égalité suffit, et il la faut exacte. »
 
 **18. `produit`, Q**
 - Scène : l'urne `dix` du début, avec p(R) = 6/10 et p(N) = 5/10.
 - Texte : « Retour à l'urne du début. » « « Rouge » et « porte le 1 » : calcule p(R ∩ N), puis compare. » « Sont-ils indépendants ? »
-- ✓ « Non, car p(R ∩ N) n'est pas égal à 6/10 × 5/10 » : « Oui : quatre boules sur dix d'un côté, 3/10 de l'autre. »
-- ✗ « Oui, car p(R ∩ N) est égal à 6/10 × 5/10 » (C5) : « Tu as supposé l'égalité. Compte : quatre boules sont rouges et portent le 1, pas trois. » Indice : « Obtiens p(R ∩ N) en comptant, sans le produit. »
-- ✗ « Oui, car une boule peut être rouge et porter le 1 » (C6) : « Pouvoir arriver ensemble ne suffit pas. Compare les nombres. » Indice : « Obtiens p(R ∩ N) en comptant, sans le produit. »
-- Après : « Le test : trois nombres, un produit, une comparaison, une phrase. Comparer p(A/B) et p(A) convient aussi. » En PC et SVT seulement : « 0,5 point en 2018, 2024 et 2025. »
+- ✓ « Non, car p(R ∩ N) ≠ p(R) × p(N) » : « Oui : quatre boules sur dix d'un côté, 3/10 de l'autre. »
+- ✗ « Oui, car p(R ∩ N) = p(R) × p(N) » (C5) : « Tu as supposé l'égalité. Compte : quatre boules sont rouges et portent le 1, pas trois. » Indice : « Obtiens p(R ∩ N) en comptant, sans le produit. »
+- ✗ « Oui, car p(R ∩ N) ≠ 0 » (C6) : « Pouvoir arriver ensemble ne suffit pas. Compare les nombres. » Indice : « Obtiens p(R ∩ N) en comptant, sans le produit. »
+- Après : « Le test : trois nombres, un produit, une comparaison, une phrase. Comparer p(A/B) et p(A) convient aussi. » « Au bac des sciences expérimentales, cette question vaut 0,5 point : 2018 rattrapage, 2024 et 2025 normales. » (vrai pour tout lecteur : pas de masquage)
 
 **19. `incompatibles`, P**
 - Scène : l'urne `dix`.
@@ -226,7 +227,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 - Texte : « On tire une boule, on la **remet**, on en tire une autre. » « Trois rouges, deux blanches. » « Quelle est la probabilité d'avoir deux rouges ? »
 - ✓ « 9/25 » : « Oui : l'urne est la même au second tirage. 3/5 × 3/5 : les deux tirages sont indépendants. »
 - ✗ « 3/10 » : « C'était sans remise : 3/5 × 2/4. » Indice : « Que contient l'urne au second tirage ? »
-- ✗ « 6/5 » (C4) : « Tu as ajouté. C'est plus que 1. » Indice : « Une part d'une part : quelle opération ? »
+- ✗ « 9/20 » : « Trois rouges, oui. Mais la boule est remise : il y a de nouveau cinq boules. » Indice : « Que contient l'urne au second tirage ? »
 - Après : « Avec remise, les tirages sont indépendants. La leçon suivante part de là. »
 
 ### Partie 5. Au bac : à toi
@@ -234,16 +235,16 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 **21. `bac-geste`, Q** · tag « Sciences expérimentales, 2018 rattrapage »
 - Scène : `jeu` : les douze boules ; l'énoncé, mot pour mot : « Une urne contient 12 boules indiscernables au toucher : 3 boules de couleur rouge portant chacune le nombre 1 , et 3 boules de couleur rouge portant chacune le nombre 2 , et 6 boules de couleur verte portant chacune le nombre 2 ». Les événements A et B, et « p(A) = 13/22, p(B) = 6/11 ».
 - Texte : « On tire deux boules simultanément. A : même nombre. B : couleurs différentes. » « Question 2 a) : « Montrer que p(A∩B) = 3/11 » » « Quel est le premier geste ? »
-- ✓ « Dire en français ce qu'est A∩B » : « Oui : deux couleurs différentes **et** le même nombre. Ensuite seulement, on compte. »
+- ✓ « Traduire « A∩B » en français » : « Oui : deux couleurs différentes **et** le même nombre. Ensuite seulement, on compte. »
 - ✗ « Multiplier p(A) par p(B) » (C5) : « Ce serait vrai s'ils étaient indépendants. C'est justement la question d'après. » Indice : « Sait-on déjà qu'ils sont indépendants ? »
-- ✗ « Ajouter p(A) et p(B) » : « On trouverait plus que 1. « Et » n'est pas « ou ». » Indice : « Que veut dire le signe ∩ ? »
+- ✗ « Regarder si A et B sont indépendants » : « Pour le savoir, il faut déjà p(A∩B). » Indice : « De quoi a-t-on besoin pour tester l'indépendance ? »
 
 **22. `bac-inter`, Q** · question 2 a) (0,5)
 - Scène : les douze boules ; aucune entourée.
 - Texte : « Couleurs différentes **et** même nombre. » « Il y a 66 tirages en tout. » « Quelles paires de boules conviennent ? »
-- ✓ « Une rouge portant 2 et une verte » : « Oui : 3 × 6 = 18 paires, et 18/66 = 3/11. »
-- ✗ « Une rouge et une verte » : « C'est B. Une rouge portant 1 avec une verte n'a pas le même nombre. » Indice : « Quel nombre portent les vertes ? »
-- ✗ « Deux boules portant 2 » : « Deux vertes portent 2, mais ont la même couleur. » Indice : « Vérifie les deux conditions. »
+- ✓ « Une rouge portant 2, et une verte » : « Oui : 3 × 6 = 18 paires, et 18/66 = 3/11. »
+- ✗ « Une rouge au choix, et une verte » : « C'est B. Une rouge portant 1 avec une verte n'a pas le même nombre. » Indice : « Quel nombre portent les vertes ? »
+- ✗ « Deux boules au choix portant 2 » : « Deux vertes portent 2, mais ont la même couleur. » Indice : « Vérifie les deux conditions. »
 
 **23. `bac-copie`, D, exemple commenté, l'élève choisit la fin** · question 2 b) (0,5)
 - Scène : la copie s'écrit ; à droite, la raison ; la dernière ligne est vide.
@@ -251,14 +252,14 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 - Lignes : « p(A) × p(B) = 13/22 × 6/11 = 39/121 » ; « p(A∩B) = 3/11 = 33/121 » (même dénominateur : la comparaison se voit) ; **la ligne à choisir**.
 - ✓ « 39/121 ≠ 33/121 : A et B ne sont pas indépendants » : « Oui : la comparaison, puis la phrase. »
 - ✗ « 39/121 ≠ 33/121 : A et B sont incompatibles » (C6) : « Incompatibles, ce serait p(A∩B) = 0. » Indice : « Que compare-t-on à un produit ? »
-- ✗ « p(A∩B) ≠ 0 : A et B ne sont pas indépendants » (C6) : « Cela dit seulement qu'ils ne sont pas incompatibles. » Indice : « Que compare-t-on à un produit ? »
+- ✗ « 33/121 ≠ 0 : A et B ne sont pas indépendants » (C6) : « Cela dit seulement qu'ils ne sont pas incompatibles. » Indice : « Que compare-t-on à un produit ? »
 
 **24. `bac-sachant`, Q** · question 3 (0,5)
 - Scène : p(A) = 13/22, p(B) = 6/11, p(A∩B) = 3/11.
 - Texte : « « Sachant que l'événement B est réalisé, calculer la probabilité d'obtenir deux boules portant le même nombre . » » « Quelle ligne écris-tu ? »
 - ✓ « p(A/B) = (3/11) / (6/11) » : « Oui : B est ce que l'on sait, il va en bas. On trouve 1/2. »
 - ✗ « p(A/B) = (3/11) / (13/22) » (C3) : « Tu as divisé par p(A). C'est B que l'on sait. » Indice : « Quel événement suit « Sachant que » ? »
-- ✗ « p(A/B) = 3/11 » (C2) : « C'est p(A∩B), rapporté à tous les tirages. » Indice : « Parmi quels tirages compte-t-on maintenant ? »
+- ✗ « p(A/B) = (13/22) / (6/11) » (C8) : « La barre ne dit pas de diviser p(A) par p(B). On trouverait plus que 1. » Indice : « Parmi les tirages de B, lesquels comptes-tu en haut ? »
 - Après : contrôle en comptant : « B a 36 paires, dont 18 au même nombre : 18/36. »
 
 **25. `seul-branche`, Q** · tag « Sciences expérimentales, 2023 normale » · étape de préparation, le sujet ne la pose pas
@@ -273,7 +274,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 - Texte : « a : le nombre de la première boule ; b : celui de la seconde. » « B : « le produit ab est égal à 2 » » « « Montrer que p(B) = 1/4 » : quelle ligne est juste ? »
 - ✓ « 3/6 × 2/6 + 1/6 × 3/6 » : « Oui : 1 puis 2, ou 2 puis 1. 6/36 + 3/36 = 1/4. »
 - ✗ « 3/6 × 2/6 + 1/6 × 4/6 » : « Pour le second chemin, la boule passée porte le 2. U₂ garde trois boules portant 1. » Indice : « Écris le contenu de U₂ après avoir reçu un 2. »
-- ✗ « 3/6 × 2/6 » (C4) : « Il manque un chemin : 2 × 1 fait aussi 2. » Indice : « Quels couples ont pour produit 2 ? »
+- ✗ « 3/6 × 2/5 + 1/6 × 3/5 » (C1) : « U₂ a reçu une boule : elle en contient six. » Indice : « Combien de boules dans U₂ au second tirage ? »
 
 **27. `seul-sachant`, Q** · question 2 (0,75)
 - Scène : l'arbre complet pour B ; p(B) = 1/4.
@@ -285,9 +286,10 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 **28. `seul-inter`, Q** · tag « Sciences expérimentales, 2022 rattrapage » · question 1 b) (0,75), premier pas
 - Scène : l'énoncé, mot pour mot : « Une urne contient trois boules blanches, quatre boules rouges et cinq boules vertes, indiscernables au toucher. On tire au hasard et simultanément trois boules de l'urne. » 220 tirages.
 - Texte : « Sans arbre cette fois. » « A : « Obtenir exactement deux boules rouges ». B : « Obtenir exactement une boule verte ». » « Quels tirages réalisent A et B à la fois ? »
-- ✓ « Deux rouges et une verte » : « Oui : $C_4^2 \times 5$ = 6 × 5 = 30 tirages. »
-- ✗ « Deux rouges, ou bien une verte » : « C'est « A ou B ». On veut les deux conditions dans le même tirage. » Indice : « Écris un tirage de trois boules qui réalise A. Réalise-t-il B ? »
-- ✗ « Une rouge et une verte » (C2) : « A demande exactement deux rouges, et on tire trois boules. » Indice : « Combien de boules dans un tirage ? »
+- Question, corrigée : « Combien de tirages réalisent A et B à la fois ? »
+- ✓ « 30 » : « Oui : deux rouges et une verte, $C_4^2 \times 5$ = 6 × 5. »
+- ✗ « 11 » : « Tu as ajouté 6 et 5. Deux rouges, puis une verte : on multiplie. » Indice : « Avec deux rouges choisies, combien de vertes possibles ? »
+- ✗ « 60 » : « 4 × 3 × 5 compte chaque paire de rouges deux fois. » Indice : « Le tirage est simultané : l'ordre des deux rouges compte-t-il ? »
 
 **29. `seul-court`, Q** · question 1 b), deuxième pas
 - Scène : l'urne ; « A∩B : 30 tirages » ; p(A) = 12/55, p(B) = 21/44.
@@ -363,10 +365,11 @@ Rejets : p(A/B) = p(B/A), ou p(A/B) = p(A) (le piège disparaît), sauf dans G5 
 
 **Points ouverts.**
 - Le test médical : nombres inventés, dits tels à l'écran. Ne nommer aucune maladie.
-- « Un test positif se vérifie par un second test » : usage médical courant, non sourcé **[À VÉRIFIER]** ; à couper si la source manque.
+- « Un test positif se vérifie par un second test » : usage médical courant, non sourcé **[À VÉRIFIER]** : **coupé**, aucune source ouverte.
 - « 0,5 point » (`produit`) : 2018 R, 2024 N et 2025 N, marge des sujets SExp ; masqué en SM.
-- « Des milliers de lecteurs » (`portes`) : `docs/refonte/02-comprendre-en-profondeur.md` (environ 10 000, d'après Wikipédia) [S].
-- 2018 R, 2022 R et 2025 N viennent du sas : un second lecteur avant la construction de ces étapes.
+- « Des milliers de lecteurs » (`portes`) : article « Monty Hall problem » de Wikipédia, relu le 24 décembre 2026 : « approximately 10,000 readers, including nearly 1,000 with PhDs, wrote to the magazine, most of them calling Savant wrong » [S].
+- $p_B(A)$ : jamais vue dans un sujet lu. La fiche la donne comme une écriture possible, sans rien dire de sa fréquence au bac.
+- 2018 R, 2022 R et 2025 N : comparés aux scans le 24 décembre 2026, conformes à deux points finaux près (corrigés dans le sas).
 
 **Décidé par défaut.** On écrit p(A/B) comme les sujets. L'arbre n'arrive qu'après l'univers réduit : l'élève doit savoir ce que porte une branche avant de la remplir.
 
@@ -378,3 +381,11 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **Suivi, bloquants** : `rappel` donnait 2/5 = 8/20, donc C1 tombait juste (nouveaux nombres : 3/5 contre 8/20, et un rejet dans les gabarits) ; les titres des parties 2 et 4 donnaient l'idée ; la relecture du sas est inscrite.
 - **Suivi** : N pour « porte le 1 », U et V pour les urnes ; `produit` coupé en deux, avec enfin un cas indépendant (`regle`) ; C5 affrontée là où l'élève suppose le produit ; C8 ajoutée ; 2022 R en trois pas, l'indépendance rendue à l'élève ; `bac-copie` avec une ligne à choisir ; « feuille » remplacée par « bout du chemin » ; `portes` marquée « pour aller plus loin » ; points de SM corrigés.
 - **Non suivi** : retirer `portes`. Elle affronte C9, que la leçon risque de créer, et l'élève peut la passer.
+
+## 10. Corrections avant l'écriture (24 décembre 2026)
+
+- **La bonne option se reconnaissait à sa forme** : `retour` (« 1 » parmi des fractions), `multiplier`, `bouts` et `remise` (des leurres au-dessus de 1, écartés sans rien savoir), `regle` (« × 1 »), `formule` (seule ligne faite des deux nombres donnés), `seul-b` (un seul terme contre deux), `bac-copie` et `bac-sachant` (une forme à part). Leurres de même forme, nés d'une erreur qu'un élève fait.
+- **La réponse donnée d'avance** : `seul-inter` demandait « quels tirages » et disait déjà « deux rouges » dans l'énoncé ; il demande maintenant un compte. `test` promettait un nombre d'étapes.
+- **Une étiquette ambiguë** : « R1 » voulait dire « rouge portant 1 » ici, « première rouge » dans la leçon 1. Les rangées sont nommées, comme l'urne de la leçon 1.
+- **Coupé** : le second test médical, sans source.
+- **Calculs refaits** : tous justes, et tenus deux fois par le code (formule et énumération).
