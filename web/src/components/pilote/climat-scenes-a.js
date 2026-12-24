@@ -51,7 +51,7 @@ export function scenesA(ctx, O) {
       const M = (this.M = E("g", {}, S)); E("path", { d: `M120 ${SOL} Q420 ${SOL + 74} 860 ${SOL} Z`, class: "cl-eau" }, M);
       [170, 200, 236, 760, 796, 822].forEach((x, i) => E("path", { d: `M${x} ${SOL + 6} L${x + 4} ${SOL - 62 - (i % 3) * 12} M${x + 2} ${SOL - 20} q-16 -16 -20 -40`, class: "k-ink nofill", "stroke-width": 5, "stroke-linecap": "round" }, M));
       [430, 500, 575].forEach((x, i) => { [0, 1, 2].forEach((j) => E("circle", { cx: x + (j % 2) * 12, cy: SOL - 24 - j * 40 - i * 8, r: 8 - j, class: "s-bg k-ink", "stroke-width": 3.5 }, M)); });
-      this.mt = E("g", {}, M); fx(this.mt, 640, SOL - 70, "méthane", "cl-n s-ink");
+      this.mt = E("g", {}, M); fx(this.mt, 600, SOL - 106, "méthane", "cl-n s-ink");
       // deux Terres
       [[270, degres(TERRE.nue), "avec la seule", "lumière du Soleil"], [730, degres(TERRE.vue), "la nôtre,", "mesurée"]].forEach(([x, t, u, v], i) => {
         if (i) this.anneau = E("circle", { cx: x, cy: 320, r: 176, class: "nofill k-a", "stroke-width": 16 }, D);

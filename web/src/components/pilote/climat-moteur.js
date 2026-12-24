@@ -276,8 +276,8 @@ const STEPS = [
     ["Les oxydes de soufre et d’azote des fumées", true, "Oui : dans l’eau du nuage, ils donnent des acides. C’est la [[pluie-acide|pluie acide]]."],
     ["Le CO₂ des fumées, qui est bien plus abondant", false, "Il la rend un peu acide, partout. Ici elle l’est bien plus : le charbon contient aussi du soufre.", "Quels autres gaz sortent d’un charbon qui n’est pas pur ?"],
     ["Les CFC et le chlore contenus dans les fumées", false, "Eux attaquent l’ozone, en altitude.", "Où as-tu rencontré les CFC : dans une fumée de charbon ?"]]) } },
-{ cle: "halte", beat: 4, scene: "bac", set: { jeu: "relier", n: 0, ti: "Trois gaz, trois effets", su: "" }, ctl: "relier", need: () => S.clLi.halte.n >= PAIRES.length, needLabel: "Relie les trois gaz", sujet: "trois gaz, trois problèmes",
-  text: ["Un court rappel.", "Tu connais maintenant trois problèmes de l’air.", { t: "Donne à chaque gaz son effet.", fort: true }] },
+{ cle: "halte", beat: 4, scene: "bac", set: { jeu: "relier", n: 0, ti: "Trois causes, trois effets", su: "" }, ctl: "relier", need: () => S.clLi.halte.n >= PAIRES.length, needLabel: "Relie les trois groupes", sujet: "trois gaz, trois problèmes",
+  text: ["Un court rappel.", "Tu connais maintenant trois problèmes de l’air.", { t: "Donne à chaque groupe de gaz son effet.", fort: true }] },
 
 /* ===== 5. l'énergie et l'atome ===== */
 { cle: "electricite", beat: 5, scene: "barres", tag: "Sciences Physiques, 2017 rattrapage", set: { jeu: "elec", ti: "L’électricité du monde, en 2006", su: "document 1 ; figure b : valeurs lues" }, ctl: "chaine", need: chaineFaite("electricite"), needLabel: "Construis la relation", sujet: "de l’électricité à l’effet de serre", html: () => enonce("r17a"),
@@ -479,7 +479,7 @@ const CTL = {
   relier: { html: () => RELIER_HTML, init: (st) => monterRelier(st, { P: PAIRES, ordre: [2, 0, 1], question: (p) => `<b>${p.cause[0].toUpperCase()}${p.cause.slice(1)}…</b>`, faux: "Cet effet existe, mais il vient d’un autre gaz.", bien: "<b>Trois causes, trois effets.</b>",
     suite: `<p><b>Tu peux t’arrêter ici.</b> La leçon garde ta place sur cet appareil. Au retour, ce petit rappel te remettra en route.</p><p>Il reste l’énergie, l’atome, et quatre questions du bac.</p>` }) },
   // les trois fûts, puis le problème à poser
-  dechets: { html: () => `${RELIER_HTML}<div id="clsuite" hidden><p class="cl-res">Et le problème que cela pose ? Assemble-le.</p>${CHAINE_HTML}</div>`,
+  dechets: { html: () => `${RELIER_HTML}<div id="clsuite" hidden><p class="cl-res">Et le problème que cela pose ? Assemble la question.</p>${CHAINE_HTML}</div>`,
     init: (st) => monterRelier(st, { P: RESTES, ordre: [1, 2, 0], question: (p) => `Après 300 ans, <b>${p.cause}</b> : que reste-t-il ?`, faux: "Compte les demi-vies dans 300 ans.", bien: "<b>Trois déchets, trois durées.</b> Pour le césium, dix demi-vies : on divise par 2, dix fois de suite.", apres: () => { $("#clsuite").hidden = false; monterChaine(st); } }) },
   // huit cartes, trois places
   balance: { html: () => `<p class="ctl-note" id="cldit" aria-live="polite"></p><div class="ctl cl-pile cl-trois" id="clchx" role="group" aria-label="Où ranger la carte"></div><div class="cl-suite" id="clfin"></div>`,
