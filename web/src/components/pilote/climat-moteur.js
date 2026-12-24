@@ -1,7 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 /**
- * Leçon « Une Terre à −18 °C » : l'air, le climat et l'énergie nucléaire (SVT, 2ᵉ Bac, Sciences Physiques), format v3.
+ * Leçon « Une Terre à −18 °C » : l'air, le climat et l'énergie nucléaire (SVT, 2ᵉ Bac, Sciences Physiques), format v3.
  * Plan d'auteur : docs/refonte/specs/air-climat-nucleaire.md. Sujets et corrigés, mot pour mot, coquilles comprises :
  * docs/sujets/svt/matieres-organiques-pc.md, epreuve-2024-normale-filiere-pc.md et epreuve-2021-rattrapage-filiere-pc.md.
  *
@@ -23,7 +23,7 @@ const FIN = [
   ["Une boucle : la conséquence relance la cause.", "L’océan, le sol gelé."],
   ["Une demi-vie : la moitié de ce qui reste.", "Après deux demi-vies, il reste un quart."],
 ];
-const COPIE = [["1. Décrire", "deux périodes, des valeurs", "0,5"], ["2. Relier", "trois figures, une chaîne", "1,25"], ["3. Expliquer", "du sol sous l’eau au méthane", "0,5"], ["4. Calculer", "puis expliquer la hausse", "1,5"], ["5. Comparer", "puis proposer deux solutions", "1,25"]];
+const COPIE = [["1. Décrire", "deux périodes, des valeurs", "0,5"], ["2. Relier", "quatre idées, une chaîne", "1,25"], ["3. Expliquer", "du sol sous l’eau au méthane", "0,5"], ["4. Calculer", "puis expliquer la hausse", "1,5"], ["5. Comparer", "puis proposer deux solutions", "1,25"]];
 /** halte : trois gaz, trois effets */
 const PAIRES = [
   { cause: "le CO₂ et le méthane", mesure: "absorbent les infrarouges du sol" },
@@ -43,6 +43,7 @@ const CARTES = [
   { t: "les fuites radioactives lors d’un accident", court: "fuites lors d’un accident", bac: "da", r: { av: "Que devient l’iode qui s’échappe ?", ho: "L’accident arrive dans une centrale : la question en parle." } },
   { t: "un faible coût de production", court: "faible coût de production", bac: "av", r: { da: "Un faible coût : pour celui qui paie, est-ce un ennui ?", ho: "Produire de l’énergie a un prix. La carte répond à la question." } },
   { t: "des déchets actifs très longtemps", court: "déchets actifs très longtemps", bac: "da", r: { av: "Pense au troisième fût, après 300 ans.", ho: "Ces déchets sortent de la centrale : la question en parle." } },
+  { t: "beaucoup d’électricité produite", court: "beaucoup d’électricité", bac: "av", r: { da: "Produire beaucoup, pour qui a besoin d’énergie : est-ce un ennui ?", ho: "La question parle de produire de l’énergie. Cette carte aussi." } },
   { t: "la stérilisation d’aliments", court: "stérilisation d’aliments", bac: "ho", r: { av: "C’est utile. Mais on n’en tire pas d’énergie.", da: "Souviens-toi des fraises. Et la question parle d’énergie." } },
   { t: "l’eau réchauffée autour des centrales", court: "eau réchauffée autour", bac: "da", r: { av: "Que devient le dioxygène d’une eau qui chauffe ? Un gaz s’y dissout moins bien.", ho: "La centrale rejette de la chaleur dans l’eau : la question en parle." } },
 ];
@@ -97,28 +98,28 @@ const CHAINES = {
   decrire: { phrase: 1, M: ["Entre 1600 et 1800,", "le CH₄ reste stable, à 650 UA.", "Entre 1800 et 2000,", "le CH₄ augmente de 650 à 1600 UA."], X: [["le CH₄ augmente beaucoup, à cause du riz.", "<i>Décrire</i>, c’est dire ce que montre la courbe. La cause vient à la question suivante."]], ordre: [4, 2, 1, 3, 0],
     I: ["Commence par la première période.", "Que fait la courbe pendant ces deux siècles ?", "Passe à la période suivante.", "Donne le sens, et les deux valeurs."],
     suite: `Le corrigé (0,25 pt par ligne) :${cite("« Entre 1600 et 1800, la quantité du CH4 reste stable à 650 UA »", "« Entre 1800 et 2000, la quantité du CH4 a subi une augmentation progressive. Elle passe de 650 UA à 1600 UA »")}` },
-  relier: { debut: "les surfaces de rizières augmentent", fin: "la riziculture accentue le réchauffement", M: ["les rizières donnent 31 % du méthane émis", "le méthane compte pour 18 % du réchauffement", "le méthane de l’air augmente après 1800"], X: [["le CO₂ compte pour 49 % du réchauffement", "C’est vrai, mais la question parle de riz. Quel gaz en sort ?"]], ordre: [3, 1, 0, 2], libre: (p) => n17(p, 3),
+  relier: { debut: "les surfaces de rizières augmentent", fin: "la riziculture accentue le réchauffement", M: ["les rizières donnent 31 % du méthane émis", "le méthane compte pour 18 % du réchauffement", "le méthane de l’air augmente après 1800"], X: [["le CO₂ compte pour 49 % du réchauffement", "C’est vrai, mais la question parle de riz. Quel gaz en sort ?"]], ordre: [3, 1, 0, 2], libre: (p) => n17(p, 3),
     oui: ["Oui : tu as lu la figure b.", "Oui : tu as lu la figure c.", "Oui : tu as lu la figure a."], I: ["", "", ""], ouvre: "Choisis une carte. L’ordre de ces trois-là est libre.",
     suite: `<p>Chaque idée vaut 0,25. La dernière ligne du corrigé :</p>${cite("« Augmentation des superficies des rizières → augmentation des émissions de méthane → accentuation du réchauffement climatique »")}` },
   probleme: { phrase: 1, M: ["Comment expliquer que", "l’écart entre le CO₂ émis et le CO₂ absorbé", "augmente entre 1995 et 2015 ?"], X: [["Faut-il que", "Une opinion. Les courbes n’y répondent pas."], ["augmente à cause des usines ?", "C’est déjà une réponse. Le problème la cherche."]], ordre: [3, 1, 4, 0, 2],
     I: ["Commence par les mots qui demandent une explication.", "De quoi parles-tu ? Nomme ce que tu as calculé.", "Que fait cet écart ?"],
     suite: `Le corrigé (0,25 pt) :${cite("« Augmentation de la différence entre les quantités émises de CO₂ et celles absorbées par les océans en fonction du temps → accumulation du CO₂ dans l’atmosphère. Comment expliquer cette accumulation ? »")}<p>Il accepte toute formulation logique.</p>` },
-  boucle: { debut: "le climat se réchauffe", retour: "le climat se réchauffe encore", M: ["l’océan se réchauffe", "l’océan dissout une part plus faible du CO₂", "plus de CO₂ reste dans l’air"], X: [["l’océan chaud dissout mieux le CO₂", "Souviens-toi des deux verres."]], ordre: [2, 3, 0, 1], P: [{ n: 1 }, { n: 2 }, { n: 4 }],
+  boucle: { debut: "le climat se réchauffe", retour: "le climat se réchauffe encore", M: ["l’océan se réchauffe", "l’océan dissout une part plus faible du CO₂", "davantage de CO₂ reste dans l’air"], X: [["l’océan chaud dissout mieux le CO₂", "Souviens-toi des deux verres."]], ordre: [2, 3, 0, 1], P: [{ n: 1 }, { n: 2 }, { n: 4 }],
     I: ["Le climat se réchauffe : et l’eau de l’océan ?", "L’eau est plus chaude. Que devient le CO₂ dissous ?", "Où va le CO₂ que l’océan ne prend pas ?"],
     suite: `Le corrigé (0,5 pt) :${cite("« Réchauffement climatique → Augmentation de la température des eaux océaniques → Diminution de la dissolution du CO₂ dans l’eau océanique → Diminution de dépôt de la matière organique et du calcaire dans les sédiments océaniques → Diminution de la capacité de stockage de CO₂ par les océans entre 1995 et 2015. »")}<p>Sa chaîne va en ligne, jusqu’aux sédiments. La boucle est de nous.</p>${volet("L’exploitation du document 3 (0,5 pt)", cite("« Figure(a) : La variation de la température de l’eau océanique augmente de 0.2°C à 0.8°C entre 1995 et 2015. »", "« Figure (b) : La dissolution du CO₂ dans l’eau diminue de 1.2 mol/l à 0 mol/l avec l’augmentation de la température de l’eau de 0°C à 40°C. »"))}` },
-  verifier: { M: ["l’Arctique se réchauffe", "le pergélisol dégèle", "sans dioxygène, les méthanogènes transforment sa matière organique en CH₄", "avec du dioxygène, les méthanotrophes transforment du CH₄ en CO₂", "l’hypothèse est vérifiée"], X: [["le pergélisol dégèle, donc l’Arctique se réchauffe", "Tu as retourné ton hypothèse. Quelle était la cause ?"]], ordre: [3, 1, 5, 4, 0, 2],
+  verifier: { M: ["l’Arctique se réchauffe", "le pergélisol dégèle", "sans dioxygène, des microbes méthanogènes produisent du CH₄", "avec du dioxygène, des méthanotrophes consomment du CH₄ et rejettent du CO₂", "l’hypothèse est vérifiée"], X: [["le pergélisol dégèle, donc l’Arctique se réchauffe", "Ici, on cherche la cause du dégel. L’effet en retour vient à l’étape suivante."]], ordre: [3, 1, 5, 4, 0, 2],
     I: ["Pars de ce que montre la courbe.", "Que fait un sol gelé quand il fait moins froid ?", "Suis le schéma, de gauche à droite.", "Le CH₄ arrive dans l’eau. Qui le consomme ?", "Il reste à conclure."],
-    suite: `Le corrigé, la mise en relation (1 pt) :${cite("« Réchauffement climatique → dégel du pergélisol → production du méthane (CH₄) par des bactéries méthanogènes à partir de la matière organique en conditions anaérobies → consommation du méthane par les bactéries méthanotrophes pour produire du dioxyde de carbone (CO₂) en aérobiose. »")}${volet("L’exploitation du document 3 (0,5 pt), la vérification (0,25 pt)", cite("« Entre 1940 et 1980, la variation de la température diminue de 1.5 à 0°C »", "« Entre 1980 et 2020, la variation de température a augmenté, de 0 à 3°C. »", "« l’hypothèse est vérifiée ou non »"))}` },
+    suite: `Le corrigé, la mise en relation (1 pt) :${cite("« Réchauffement climatique → dégel du pergélisol → production du méthane (CH₄) par des bactéries méthanogènes à partir de la matière organique en conditions anaérobies → consommation du méthane par les bactéries méthanotrophes pour produire du dioxyde de carbone (CO₂) en aérobiose. »")}${volet("L’exploitation du document 3 (0,5 pt), la vérification (0,25 pt)", cite("« Entre 1940 et 1980, la variation de la température diminue de 1.5 à 0°C »", "« Entre 1980 et 2020, la variation de la température a augmenté, de 0 à 3°C. »", "« l’hypothèse est vérifiée ou non »"))}` },
   amplifie: { debut: "le climat se réchauffe", retour: "le climat se réchauffe encore", M: ["le pergélisol dégèle", "la matière organique du sol devient accessible aux microbes", "les microbes libèrent du CO₂ et du CH₄", "ces gaz retiennent plus de chaleur"], X: [["le sol dégelé absorbe le CO₂ de l’air", "Alors le réchauffement ralentirait. Le document montre des émissions qui montent."]], ordre: [3, 4, 1, 0, 2],
     I: ["Lis la figure a : que devient ce sol ?", "Qu’est-ce qui était gelé dans ce sol ?", "Des microbes ont maintenant de quoi manger. Lis les figures b et c.", "Que font ces gaz dans l’air ?"],
     suite: `Le corrigé (1 pt) :${cite("« Le réchauffement climatique → fonte du pergélisol → libération de la matière organique → libération de grandes quantités de gaz à effet de serre (CO₂ et CH₄) → Rétention de la chaleur dans l’atmosphère → amplification du réchauffement climatique. »")}${volet("Les trois lectures du document 5 (0,25 pt chacune)", cite("« Figure (a) : Entre 2020 et 2100, la superficie du pergélisol dans l’Arctique diminue de 10 à 1.5 millions Km². »", "« Figure (b) : Entre 2020 et 2100, la quantité de CO₂ libérée dans l’Arctique augmente de 0.8 à 7 Gt/an. »", "« Figure (c) : Entre 2020 et 2100, la quantité de CH₄ libérée dans l’Arctique augmente, de 0.01 à 0.03 Gt/an. »"))}` },
-  electricite: { M: [`le charbon, le gaz et le pétrole donnent ${fossiles()} % de l’électricité`, "ces sources fossiles émettent le plus de CO₂", "le CO₂ s’accumule dans l’air", "l’effet de serre s’aggrave"], X: [["le nucléaire émet le plus de CO₂", "Relis la figure b : sa barre est la plus basse."]], ordre: [2, 4, 1, 3, 0], libre: (p) => n17(p, 2),
+  electricite: { M: [`le charbon, le gaz et le pétrole donnent ${fossiles()} % de l’électricité`, "ces sources fossiles émettent le plus de CO₂", "le CO₂ s’accumule dans l’air", "l’effet de serre s’aggrave"], X: [["le nucléaire émet le plus de CO₂", "Relis la figure b : sa barre est la plus basse."]], ordre: [2, 4, 1, 3, 0], libre: (p) => n17(p, 2),
     I: ["Commence par ce que montrent les deux figures.", "Il te manque l’autre figure.", "Où va ce CO₂ ?", "Finis par le mot de la question."],
     suite: `Le corrigé (0,5 pt par idée) :${cite("« la figure a : 68% de la production mondiale de l’électricité se fait à partir des ressources fossiles (charbon, gaz et pétrole) »", "« la figure b : la production d’électricité à partir des ressources fossiles émis plus de CO2. »", "« La production d’électricité de sources fossiles libère de grande quantité de CO2 dans l’atmosphère, l’un des gaz à effet de serre, ce qui aggrave l’effet de serre. »")}` },
   dechets: { phrase: 1, M: ["Comment isoler", "des déchets actifs pendant des milliers d’années", "de l’eau, du sol et des êtres vivants ?"], X: [["des déchets qui ne perdent jamais leur activité", "Ils la perdent, très lentement."]], ordre: [3, 2, 0, 1],
     I: ["Commence par les mots qui posent la question.", "De quels déchets parles-tu ?", "De quoi faut-il les séparer ?"],
-    suite: `<p>C’est la problématique des [[dechets-nucleaires|déchets nucléaires]].</p><p>Un item de 2025, au rattrapage : « Les déchets nucléaires peuvent être classés selon leur activité radioactive et leur durée de vie. » Réponse : <i>vrai</i>.</p>` },
-  opinion: { phrase: 1, M: ["Cette décision est efficace,", `car en Wallonie les émissions baissent de ${WALLONIE[1995]} à ${WALLONIE[2004]} tonnes entre 1995 et 2004,`, "et les remplaçants des CFC durent moins longtemps et détruisent peu ou pas l’ozone."], V: [["Cette décision est utile, mais pas suffisante,", 0]], X: [["car il faut protéger la planète,", "C’est vrai, mais aucun document ne le montre."]], ordre: [1, 4, 3, 2, 0],
+    suite: `<p>Les [[dechets-nucleaires|déchets nucléaires]] posent ce problème.</p><p>Un item de 2025, au rattrapage : « Les déchets nucléaires peuvent être classés selon leur activité radioactive et leur durée de vie. » Réponse : <i>vrai</i>.</p>` },
+  opinion: { phrase: 1, M: ["Cette décision est efficace,", `car en Wallonie les émissions baissent de ${WALLONIE[1995]} à ${WALLONIE[2004]} tonnes entre 1995 et 2004,`, "et les remplaçants des CFC durent moins longtemps et détruisent peu ou pas l’ozone."], V: [["Cette décision est en partie efficace,", 0]], X: [["car il faut protéger la planète,", "C’est vrai, mais aucun document ne le montre."]], ordre: [1, 4, 3, 2, 0],
     I: ["Les données y sont. Et toi, qu’en penses-tu ?", "Appuie ton avis sur le premier document.", "Il manque le second document."],
     suite: `Le corrigé (0,5 pt par idée) :${cite("« Document 4 : l’application de l’accord de Copenhague dans la région de Wallonie a permet une diminution importante de la quantité du complexe CFC dans la stratosphère de 450 tonnes en 1995 à 120 tonnes en 2004. »", "« Document 5 : les produits de substitution HFC et HCFC se caractérisent par une durée de vie courte et une capacité de destruction d’ozone très faibles à nulle en comparaison avec les CFC. »", "« Accepter tout opinion logique : La décision prise dans l’accord de Copenhague est efficace pour la protection de la couche d’ozone de sa destruction par le CFC. »")}` },
 };
@@ -138,7 +139,7 @@ neuf();
 
 /* ---------- le script ---------- */
 const BEATS = [
-  { name: "Une Terre à −18 °C", court: "Énigme" }, { name: "Ce qui retient la chaleur", court: "Chaleur" }, { name: "Relier des figures", court: "Relier" }, { name: "Problème, hypothèse, vérification", court: "Chercher" },
+  { name: "Une Terre à −18 °C", court: "Énigme" }, { name: "Ce qui retient la chaleur", court: "Chaleur" }, { name: "Relier des figures", court: "Relier" }, { name: "Problème, hypothèse, vérification", court: "Chercher" },
   { name: "L’ozone et la pluie", court: "Ozone" }, { name: "L’énergie et l’atome", court: "Atome" }, { name: "Au bac : à toi", court: "Au bac" }, { name: "Bilan", court: "Bilan" },
 ];
 const BET = (t) => ({ opts: t.map(([x, fb, v]) => (v ? { t: x, fb, vrai: true } : { t: x, fb })) });
@@ -150,36 +151,36 @@ const SERRE = { jeu: "serre", a: 0.6, lum: 0, chaud: 0, ir: 0, ret: 0, noms: 0, 
 const STEPS = [
 /* ===== 0. l'énigme ===== */
 { cle: "gelee", beat: 0, scene: "serre", set: { ...SERRE, jeu: "terres", r: 0, ti: "Deux températures moyennes", su: "" },
-  text: ["Avec la seule lumière du Soleil, un calcul donne à la Terre −18 °C en moyenne.", "On mesure environ 15 °C.", { t: "D’où viennent ces 33 degrés ?", fort: true }],
+  text: ["Avec la seule lumière du Soleil, un calcul donne à la Terre −18 °C en moyenne.", "On mesure environ 15 °C.", { t: "D’où viennent ces 33 degrés ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 900 }], ...BET([
     ["De la pollution des usines et des voitures", "Elle en ajoute un peu, depuis deux siècles. Mais il faisait déjà doux bien avant les usines."],
     ["De gaz naturellement présents dans l’air", "Oui : sans atmosphère, presque toute l’eau de la planète serait gelée. Cherchons lesquels.", 1],
     ["De la chaleur du centre de la Terre", "Elle existe, mais elle est très faible en surface à côté de celle du Soleil."]]) } },
 
 /* ===== 1. ce qui retient la chaleur ===== */
-{ cle: "tyndall", beat: 1, scene: "tubes", tag: "Londres, 1859", set: { v: 0, ti: "Quatre tubes, quatre gaz", su: "" },
+{ cle: "tyndall", beat: 1, scene: "tubes", tag: "Londres, vers 1860", set: { v: 0, ti: "Quatre tubes, quatre gaz", su: "" },
   text: ["John Tyndall remplit un tube de gaz, devant une plaque chaude.", "Au bout, un détecteur mesure la chaleur qui traverse.", { t: "Quel gaz en arrête une partie ?", fort: true }],
   pari: { reveal: [{ p: { v: 1 }, d: 2400 }], ...BET([
     ["Le diazote et le dioxygène, presque tout l’air", "C’est ce qui est le plus abondant. Pourtant, ils laissent passer presque toute cette chaleur."],
     ["Le CO₂ et la vapeur d’eau, peu abondants dans l’air", "Oui, et c’est la surprise de Tyndall : très peu de gaz suffit.", 1],
     ["Aucun de ces gaz, puisqu’un gaz est transparent", "Transparent pour tes yeux, oui. La plaque chaude émet un rayonnement que tu ne vois pas."]]) } },
-{ cle: "rayons", beat: 1, scene: "serre", set: { ...SERRE, lum: 1, ir: 1, ti: "Le Soleil, l’air, le sol", su: "" }, sujet: "le rayonnement absorbé",
+{ cle: "rayons", beat: 1, scene: "serre", set: { ...SERRE, soleil: 1, lum: 0, ir: 0, ti: "Le Soleil, l’air, le sol", su: "" }, sujet: "le rayonnement absorbé",
   text: ["Le Soleil envoie sa lumière. Le sol, chauffé, émet lui aussi un rayonnement.", "Des gaz comme le CO₂ en absorbent une partie.", { t: "Ils agissent surtout sur quel rayonnement ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { ret: 1, noms: 1 }, d: 1200 }], apres: { html: `Un item du bac (2024, rattrapage) :${cite("« L’effet de serre s’explique par l’absorption d’une partie des rayonnements ultraviolets par le CO2 atmosphérique. »")}Réponse : <i>faux</i>. Ce sont les infrarouges.` }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { lum: 1, ir: 1 }, d: 900 }, { p: { ret: 1, noms: 1 }, d: 1000 }], apres: { html: `Un item du bac (2024, rattrapage) :${cite("« L’effet de serre s’explique par l’absorption d’une partie des rayonnements ultraviolets par le CO2 atmosphérique. »")}Réponse : <i>faux</i>. Ce sont les infrarouges.` }, ...VF([
     ["Les infrarouges émis par le sol", true, "Oui : comme la plaque chaude de Tyndall. On les appelle [[gaz-serre|gaz à effet de serre]]."],
     ["Les ultraviolets venus du Soleil", false, "Eux, c’est l’ozone de haute altitude qui les arrête. C’est une autre histoire.", "Dans l’expérience, qui émettait : un Soleil, ou une plaque chaude ?"],
     ["La lumière visible venue du Soleil", false, "Elle traverse l’air : tu vois le jour. Pense à ce qui repart.", "Que fait un sol chaud, même la nuit ?"]]) } },
 { cle: "ordre", beat: 1, scene: "serre", set: { ...SERRE, ti: "Du Soleil au climat", su: "" }, ctl: "chaine", need: chaineFaite("ordre"), needLabel: "Range les quatre cartes", sujet: "l’effet de serre dans l’ordre",
   text: [{ t: "Range l’histoire, du Soleil au climat.", fort: true }] },
 { cle: "regler", beat: 1, scene: "serre", set: { ...SERRE, a: 0, lum: 1, ir: 1, ret: 1, noms: 1, temp: 1, ti: "Une atmosphère à régler", su: "modèle simplifié" }, ctl: "regler", need: () => S.clRg.q, needLabel: "Règle, puis réponds", sujet: "régler l’atmosphère",
-  text: ["Voici une atmosphère sans gaz à effet de serre.", "Ajoutes-en avec le curseur.", { t: `Trouve notre Terre : 15 °C en moyenne.`, fort: true }] },
+  text: ["Voici une atmosphère sans gaz à effet de serre.", "Ajoutes-en avec le curseur.", { t: `Trouve notre Terre : 15 °C en moyenne.`, fort: true }] },
 
 /* ===== 2. relier des figures ===== */
 { cle: "riziere", beat: 2, scene: "chaine", tag: "Sciences Physiques, 2022 normale", set: { lieu: "riziere", r: 0, ti: "Une rizière, en coupe", su: "" }, sujet: "le méthane des rizières", html: () => enonce("n22c"),
   text: ["Le riz pousse dans un sol couvert d’eau.", "La question 3 demande d’expliquer la formation du méthane.", { t: "Quelle chaîne écris-tu ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 900 }], apres: { html: `Le corrigé (0,5 pt) :${cite("« Culture du riz dans les sols submergés → milieu anaérobie → dégradation anaérobie (fermentation) de la matière organique du sol par les bactéries méthanogènes → libération du méthane (CH4) »")}` }, ...VF([
     ["sol sous l’eau → pas de dioxygène → fermentation → méthane", true, "Oui : sans air, des microbes [[methanogene|méthanogènes]] fermentent la matière organique du sol, comme dans un marais."],
-    ["sol sous l’eau → plus de dioxygène → respiration → méthane", false, "L’eau empêche l’air d’entrer, et la respiration donne du CO₂.", "Une boue sous l’eau reçoit-elle de l’air ?"],
+    ["sol sous l’eau → beaucoup de dioxygène → respiration → méthane", false, "L’eau empêche l’air d’entrer, et la respiration donne du CO₂.", "Une boue sous l’eau reçoit-elle de l’air ?"],
     ["plants de riz → photosynthèse → fermentation → méthane", false, "La plante ne fabrique pas de méthane. Cherche qui vit dans le sol.", "Quel microbe la remarque du sujet cite-t-elle ?"]]) } },
 { cle: "decrire", beat: 2, scene: "courbe", tag: "Sciences Physiques, 2022 normale", set: { jeu: "ch4", ti: "Le méthane de l’air, de 1600 à 2000", su: "document 1, figure a" }, ctl: "chaine", need: chaineFaite("decrire"), needLabel: "Construis les deux phrases", sujet: "décrire une courbe", html: () => enonce("n22a"),
   text: ["« […] décrivez la variation de la quantité du méthane dans l’atmosphère. » (0,5 pt)", "Une phrase par période : les dates, le sens, les valeurs.", { t: "Construis les deux phrases.", fort: true }] },
@@ -188,11 +189,11 @@ const STEPS = [
 { cle: "calculer", beat: 2, scene: "table", tag: "Sciences Physiques, 2022 normale", set: { T: "rizieres", hr: [0], hl: 0 }, ctl: "nombre", need: () => S.clNb.fini, needLabel: "Calcule d’abord", sujet: "calculer une émission", html: () => enonce("n22d"),
   text: [`Un hectare de rizière libère en moyenne ${fr(METHANE_HA)} tonne de méthane par an.`, "En 1986, le sujet compte 2 000 000 ha.", { t: "Combien de tonnes de méthane par an ?", fort: true }] },
 { cle: "solutions", beat: 2, scene: "barres", tag: "Sciences Physiques, 2022 normale", set: { jeu: "sol", ti: "Deux façons d’arroser le riz", su: "document 3, valeurs du corrigé" }, sujet: "proposer une solution à partir d’un document", html: () => enonce("n22e"),
-  text: ["On vide la rizière de son eau, puis on l’irrigue à nouveau.", `Les émissions tombent de ${SOL_RIZ[0][1]} à ${SOL_RIZ[1][1]}.`, { t: "Pourquoi ?", fort: true }],
+  text: ["On vide la rizière de son eau, puis on l’irrigue à nouveau.", `Les émissions tombent de ${SOL_RIZ[0][1]} à ${SOL_RIZ[1][1]} μmol/m².`, { t: "Pourquoi ?", fort: true }],
   pari: { label: "Réponds", ...VF([
     ["L’air entre dans le sol, et la fermentation ralentit", true, "Oui : tu as coupé la première flèche de la chaîne. C’est une des deux solutions du corrigé."],
     ["L’eau évacuée emporte tout le méthane avec elle", false, "Un peu, peut-être. Mais le sol en refabriquerait aussitôt s’il restait sans air.", "Les microbes du méthane travaillent-ils avec ou sans air ?"],
-    ["Le riz pousse moins, donc il émet moins de gaz", false, "Le riz n’émet pas ce méthane, et le document ne parle pas de récolte.", "Qui fabrique le méthane ?"]]) } },
+    ["Le riz pousse moins, donc il émet moins de gaz", false, "Le riz ne fabrique pas ce méthane, et le document ne parle pas de récolte.", "Qui fabrique le méthane ?"]]) } },
 { cle: "methanotrophes", beat: 2, scene: "courbe", tag: "Sciences Physiques, 2022 normale", set: { jeu: "mangeurs", ti: "Deux sols, pendant deux jours", su: "valeurs du corrigé" }, sujet: "des bactéries qui consomment le méthane",
   text: ["D’autres bactéries consomment le méthane et rejettent du CO₂. Il leur faut du dioxygène.", "Un seul des deux sols en contient. Le sujet dit lequel ; ici, c’est à toi de le trouver.", { t: "Que conclus-tu ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé (0,75 pt pour les comparaisons, 0,5 pour les deux solutions). Sa seconde solution :${cite("« introduction des bactéries méthanotrophes dans les rizières »")}` }, ...VF([
@@ -203,7 +204,7 @@ const STEPS = [
   text: ["L’exercice entier, comme sur une copie. Les lignes sont celles du corrigé.", { t: "Avant chaque ligne, dis-toi quelle figure elle lit.", fort: true }],
   deriv: [
     { tex: "", alt: "question 1", h: "« Entre 1600 et 1800, la quantité du CH4 reste stable à 650 UA » ; « Entre 1800 et 2000, […] Elle passe de 650 UA à 1600 UA »", r: "Question 1, décrire : les dates, le sens, les valeurs. 0,5 pt.", p: { n: 1 } },
-    { tex: "", alt: "question 2", h: "« Figure b : les rizières contribuent à la production du méthane à une proportion de 31% » ; « Figure c : le méthane est un gaz à effet de serre qui contribue au réchauffement climatique à une proportion de 18% » […]", r: "Question 2, relier : une idée par figure, puis la chaîne. 1,25 pt.", p: { n: 2 } },
+    { tex: "", alt: "question 2", h: "« Figure b : les rizières contribuent à la production du méthane à une proportion de 31% » ; « Figure c : le méthane est un gaz à effet de serre qui contribue au réchauffement climatique à une proportion de 18% » […]", r: "Question 2, relier : la donnée 1, une idée par figure, puis la chaîne. 1,25 pt.", p: { n: 2 } },
     { tex: "", alt: "question 3", h: "« Culture du riz dans les sols submergés → milieu anaérobie → dégradation anaérobie (fermentation) […] → libération du méthane (CH4) »", r: "Question 3, expliquer : de la cause à la conséquence. 0,5 pt.", p: { n: 3 } },
     { tex: "", alt: "question 4, le calcul", h: "« 200 000 x 0.6 = 120 000 tonnes par an » ; « 2 000 000 x 0.6 = 1 200 000 tonnes par an »", r: "Question 4, calculer : le calcul écrit, avec l’unité. 0,5 pt.", p: { n: 3.5 } },
     { tex: "", alt: "question 4, l’explication", h: "« Après 1950, il y a eu une augmentation de la superficie des rizières […] → dégagement important de méthane par fermentation → […] (10 fois plus) → contribution à l’augmentation des émissions de méthane à l’échelle mondiale »", r: "Puis expliquer : chaque hectare libère autant, et il y en a dix fois plus. 1 pt.", p: { n: 4 } },
@@ -212,21 +213,21 @@ const STEPS = [
 
 /* ===== 3. problème, hypothèse, vérification ===== */
 { cle: "probleme", beat: 3, scene: "courbe", tag: "Sciences Physiques, 2024 normale", set: { jeu: "co2", ti: "Le CO₂ émis et le CO₂ absorbé", su: "document 1, valeurs du corrigé" }, ctl: "chaine", need: chaineFaite("probleme"), needLabel: "Assemble le problème", sujet: "formuler un problème", html: () => enonce("n24a"),
-  text: [`L’écart en 1995 : 25 − 15 = ${E95} Gt/an. En 2015 : 45 − 20 = ${E15}.`, "La question 1 demande de formuler un problème scientifique. Une gigatonne (Gt), c’est un milliard de tonnes.", { t: "Assemble-le.", fort: true }] },
+  text: [`L’écart en 1995 : 25 − 15 = ${E95} Gt/an. En 2015 : 45 − 20 = ${E15} Gt/an.`, "La question 1 demande de formuler un problème scientifique. Une gigatonne (Gt), c’est un milliard de tonnes.", { t: "Assemble-le.", fort: true }] },
 { cle: "ocean", beat: 3, scene: "chaine", set: { lieu: "verres", r: 0, ti: "Deux verres d’eau", su: "" },
-  text: ["Le CO₂ de l’air se dissout dans l’eau.", "Deux verres : l’un à 0 °C, l’autre à 30 °C.", { t: "Lequel en dissout le plus ?", fort: true }],
+  text: ["Le CO₂ de l’air se dissout dans l’eau.", "Deux verres : l’un à 0 °C, l’autre à 30 °C.", { t: "Lequel en dissout le plus ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 1200 }], ...BET([
-    ["L’eau à 30 °C, comme pour le sucre", "Le sucre, oui. Un gaz fait l’inverse : une boisson gazeuse tiède perd ses bulles."],
-    ["L’eau à 0 °C, malgré le froid", `Oui : ${fr(DISSOUS[0][1])} mol/L contre ${fr(DISSOUS[3][1])} dans le document. Un gaz se dissout mieux dans l’eau froide.`, 1],
+    ["L’eau à 30 °C, comme pour le sucre", "Le sucre, oui. Un gaz fait l’inverse : une boisson gazeuse tiède perd ses bulles."],
+    ["L’eau à 0 °C, malgré le froid", `Oui : ${fr(DISSOUS[0][1])} mol/L contre ${fr(DISSOUS[3][1])} dans le document. Un gaz se dissout mieux dans l’eau froide.`, 1],
     ["Autant dans les deux verres d’eau", `La même eau, mais pas la même température : le document passe de ${fr(DISSOUS[0][1])} à ${fr(DISSOUS[3][1])} mol/L.`]]) } },
 { cle: "boucle", beat: 3, scene: "chaine", tag: "Sciences Physiques, 2024 normale", set: { lieu: "boucle", n: 0, ti: "Une histoire qui tourne", su: "" }, ctl: "chaine", need: chaineFaite("boucle"), needLabel: "Construis la boucle", sujet: "une boucle qui s’aggrave", html: () => enonce("n24b"),
-  text: [`L’océan absorbe 15, puis 20 Gt par an.`, `Mais sa <i>part</i> baisse : ${part(15, 25)} % du CO₂ émis en 1995, puis ${part(20, 45)} % en 2015.`, { t: "Construis la suite, qui revient au départ.", fort: true }] },
+  text: [`L’océan absorbe 15, puis 20 Gt par an.`, `Mais sa <i>part</i> baisse : ${part(15, 25)} % du CO₂ émis en 1995, puis ${part(20, 45)} % en 2015.`, { t: "Construis la suite, qui revient au départ.", fort: true }] },
 { cle: "captage", beat: 3, scene: "courbe", tag: "Sciences Physiques, 2024 normale", set: { jeu: "scen", ti: "Trois scénarios pour 2100", su: "valeurs du corrigé" }, sujet: "justifier une technique", html: () => enonce("n24c"),
-  text: ["Le [[captage|captage]] prend le CO₂ à la sortie des usines et le stocke dans des sédiments profonds.", `Sans mesures, c’est le scénario 3 : +${fr(SCENARIOS[2][1])} °C.`, { t: "Comment justifies-tu cette technique ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `Les trois calculs du corrigé (0,75 pt) :${cite("« Scénario 1 : 1.5 – 0 = 1.5 °C »", "« Scénario 2 : 2.5 – 0 = 2.5 °C »", "« Scénario 3 : 4.5 – 0 = 4.5 °C »")}<p>Puis la chaîne vaut 0,5 pt.</p>` }, ...VF([
-    ["Moins de CO₂ dans l’air → réchauffement limité → on évite les 4,5 °C", true, "Oui : la chaîne du corrigé, avec la valeur du document au bout."],
-    ["Plus de CO₂ dans le sol → le sol se refroidit → on évite les 4,5 °C", false, "Le CO₂ stocké ne refroidit rien. Il manque seulement dans l’air.", "Où le CO₂ agit-il sur la température ?"],
-    ["Moins de CO₂ dans l’air → océan plus chaud → on évite les 4,5 °C", false, "Moins de CO₂, c’est moins de chaleur retenue, donc un océan moins chaud.", "Reprends la boucle de l’étape d’avant."]]) } },
+  text: ["Le [[captage|captage]] prend le CO₂ à la sortie des usines et le stocke dans des sédiments profonds.", `Sans mesures, c’est le scénario 3 : +${fr(SCENARIOS[2][1])} °C.`, { t: "Comment justifies-tu cette technique ?", fort: true }],
+  pari: { label: "Réponds", apres: { html: `Les trois calculs du corrigé (0,75 pt) :${cite("« Scénario 1 : 1.5 – 0 = 1.5 °C »", "« Scénario 2 : 2.5 – 0 = 2.5 °C »", "« Scénario 3 : 4.5 – 0 = 4.5 °C »")}<p>Puis la justification (0,5 pt) :</p>${cite("« La technique de captage et de stockage artificiel du CO2 → Stockage du CO2 dans les sédiments profonds → Limiter l’émission du CO2 dans l’atmosphère → Limiter l’augmentation de la température moyenne de la surface terrestre → l’atténuation du réchauffement climatique→ éviter le scénario 3 ayant le plus grand impact sur le réchauffement climatique. »")}` }, ...VF([
+    ["Moins de CO₂ dans l’air → réchauffement limité → on évite les 4,5 °C", true, "Oui : l’idée du corrigé, avec la valeur du document au bout."],
+    ["Davantage de CO₂ dans le sol → le sol se refroidit → on évite les 4,5 °C", false, "Le CO₂ stocké ne refroidit rien. Il manque seulement dans l’air.", "Où le CO₂ agit-il sur la température ?"],
+    ["Moins de CO₂ dans l’air → océan plus chaud → on évite les 4,5 °C", false, "Moins de CO₂, c’est moins de chaleur retenue, donc un océan moins chaud.", "Reprends la boucle de l’étape d’avant."]]) } },
 { cle: "rappel", beat: 3, scene: "serre", set: { ...SERRE, a: 0.5, marais: 1, ti: "Une région de marais", su: "" }, sujet: "des gaz qui réchauffent",
   text: ["Pause. Sans regarder en arrière.", "Une région se couvre de marais. Du méthane monte dans l’air.", { t: "Comment ce méthane réchauffe-t-il le sol ?", fort: true }],
   verifie: { reveal: [{ p: { ir: 1 }, d: 700 }, { p: { ret: 1 }, d: 700 }], ...VF([
@@ -234,10 +235,10 @@ const STEPS = [
     ["Il laisse entrer davantage d’ultraviolets", false, "Le méthane n’ouvre rien vers le ciel. Il retient ce qui repart du sol.", "Un sol chaud émet lui aussi un rayonnement. Que devient-il ?"],
     ["Il renvoie vers le sol la lumière du Soleil", false, "Cette lumière traverse le méthane, à l’aller comme au retour.", "Que mesurait Tyndall au bout de son tube ?"]]) } },
 { cle: "hypothese", beat: 3, scene: "courbe", tag: "Sciences Physiques, 2026 normale", set: { jeu: "gel", ti: "Un sol gelé, au nord de la Russie", su: "" }, sujet: "proposer une hypothèse", html: () => enonce("n26a"),
-  text: ["Le [[pergelisol|pergélisol]] est un sol gelé toute l’année. À Yamal, sa surface dégelée augmente de 2004 à 2016.", "On te demande une hypothèse qui l’explique. Écris-la sur une feuille.", { t: "Puis cherche : laquelle est une hypothèse ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `${liste(["elle propose une cause", "elle parle de la surface dégelée", "des mesures pourraient la vérifier"], "Et la tienne ?")}Le corrigé (0,75 pt) :${cite("« Accepter toute hypothèse logique expliquant la relation entre le réchauffement climatique et la variation de la superficie du pergélisol dégelé. »")}${volet("La description, avant l’hypothèse (0,75 pt)", `<p>Le corrigé accepte toute valeur dans ces intervalles. Couche active : −12 à −2 °C en hiver, −1 à 8 °C en été. Pergélisol : −3 à 0 °C en hiver, −2 à 0 °C en été. Puis :</p>${cite("« Entre 2004 et 2016, la superficie du pergélisol dégelé a augmenté dans la Péninsule de Yamal. »")}`)}` }, ...VF([
+  text: ["Le [[pergelisol|pergélisol]] est un sol gelé toute l’année. À Yamal, une partie a dégelé, et elle s’étend de 2004 à 2016.", "On te demande une hypothèse qui l’explique. Écris-la sur une feuille.", { t: "Puis cherche : laquelle est une hypothèse ?", fort: true }],
+  pari: { label: "Réponds", apres: { html: `${liste(["elle propose une cause", "elle parle de l’étendue dégelée", "des mesures pourraient la vérifier"], "Et la tienne ?")}Le corrigé (0,75 pt) :${cite("« Accepter toute hypothèse logique expliquant la relation entre le réchauffement climatique et la variation de la superficie du pergélisol dégelé. »")}${volet("La description, avant l’hypothèse (0,75 pt)", `<p>Le corrigé accepte toute valeur dans ces intervalles. Couche active : −12 à −2 °C en hiver, −1 à 8 °C en été. Pergélisol : −3 à 0 °C en hiver, −2 à 0 °C en été. Puis :</p>${cite("« Entre 2004 et 2016, la superficie du pergélisol dégelé a augmenté dans la Péninsule de Yamal. »")}`)}` }, ...VF([
     ["Le réchauffement du climat ferait dégeler ce sol", true, "Oui : une cause possible, qu’on pourra vérifier."],
-    ["La surface dégelée augmente de 2004 à 2016", false, "C’est la description. Une hypothèse propose une cause.", "Cette phrase explique-t-elle, ou décrit-elle ?"],
+    ["L’étendue dégelée augmente de 2004 à 2016", false, "C’est la description. Une hypothèse propose une cause.", "Cette phrase explique-t-elle, ou décrit-elle ?"],
     ["On devrait protéger ce sol gelé du dégel", false, "C’est une opinion. Elle ne dit pas pourquoi le sol dégèle.", "Laquelle répond à la question <i>pourquoi</i> ?"]]) } },
 { cle: "verifier", beat: 3, scene: "courbe", tag: "Sciences Physiques, 2026 normale", set: { jeu: "arct", ti: "L’Arctique et son sol dégelé", su: "documents 3 et 4 du sujet" }, ctl: "chaine", need: chaineFaite("verifier"), needLabel: "Construis la relation", sujet: "relier, puis vérifier", html: () => enonce("n26b"),
   text: ["L’hypothèse à vérifier : <i>le réchauffement du climat fait dégeler ce sol</i>.", "La question demande la relation entre le réchauffement et les deux gaz, puis la vérification. (1,75 pt)", { t: "Construis la relation, puis conclus sur l’hypothèse.", fort: true }] },
@@ -253,7 +254,7 @@ const STEPS = [
     ["Le chlore produit du dioxygène, il est utile", false, "Il en produit, en détruisant l’ozone qui nous protège.", "Que devient O₃ ?"]]) } },
 { cle: "chlore", beat: 4, scene: "chaine", set: { lieu: "couche", r: 0, ti: "Un atome de chlore dans l’ozone", su: "" },
   text: ["Un seul atome de chlore entre dans la couche d’ozone.", "Il peut y rester longtemps.", { t: "Combien de molécules d’ozone détruit-il ?", fort: true }],
-  pari: { reveal: [{ p: { r: 1 }, d: 3200 }], apres: { html: "Jusqu’à 100 000, selon l’agence américaine de l’environnement (EPA)." }, ...BET([
+  pari: { reveal: [{ p: { r: 1 }, d: 3200 }], apres: { html: "Plus de 100 000, selon l’agence américaine de l’environnement (EPA)." }, ...BET([
     ["Une seule : une réaction, une molécule", "Oui pour la première réaction. Mais la seconde le rend libre : il recommence."],
     ["Deux : une molécule par réaction", "La seconde réaction n’use pas d’ozone. Elle libère le chlore, qui recommence."],
     ["Des milliers, l’une après l’autre", "Oui : libéré à chaque tour, il recommence.", 1]]) } },
@@ -308,18 +309,18 @@ const STEPS = [
 { cle: "dechets", beat: 5, scene: "decroit", set: { jeu: "futs", n: 0, ti: "Trois fûts, gardés 300 ans", su: "" }, ctl: "dechets", need: chaineFaite("dechets"), needLabel: "Relie, puis assemble", sujet: "le problème des déchets nucléaires",
   text: ["On garde trois déchets pendant 300 ans.", { t: "Que reste-t-il de chacun ?", fort: true }] },
 { cle: "proteger", beat: 5, scene: "chaine", set: { lieu: "site", r: 0, ti: "Deux dangers, deux chemins", su: "" }, sujet: "réduire les effets du nucléaire",
-  text: ["Une bonne mesure coupe une flèche.", { t: "Quelle paire protège la santé après un accident, et l’eau pendant des siècles ?", fort: true }],
+  text: ["Une bonne mesure coupe une flèche.", "Il en faut une après un accident, une autre pour les déchets.", { t: "Quelle paire convient ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 700 }], ...VF([
     ["Interdire le lait touché, et confiner les déchets loin des nappes", true, "Oui : deux flèches coupées. La première coûte cher aux éleveurs : l’économie est touchée aussi."],
     ["Faire bouillir le lait touché, et diluer les déchets dans un fleuve", false, "La chaleur ne change pas un noyau, et diluer répand la matière.", "L’ébullition détruit-elle un atome d’iode ?"],
     ["Interdire le lait touché, et planter des arbres près des déchets", false, "La première est bonne. Les arbres absorbent du CO₂ ; ils n’arrêtent pas des noyaux radioactifs.", "Quelle flèche coupent les arbres ?"]]) } },
-{ cle: "balance", beat: 5, scene: "bac", tag: "Sciences Physiques, 2021 rattrapage", set: { jeu: "balance", av: 0, da: 0, ho: 0, ti: "L’énergie nucléaire", su: "" }, ctl: "balance", need: () => S.clBa.n >= CARTES.length, needLabel: "Range les sept cartes", sujet: "avantages et dangers",
+{ cle: "balance", beat: 5, scene: "bac", tag: "Sciences Physiques, 2021 rattrapage", set: { jeu: "balance", av: 0, da: 0, ho: 0, ti: "L’énergie nucléaire", su: "" }, ctl: "balance", need: () => S.clBa.n >= CARTES.length, needLabel: "Range les huit cartes", sujet: "avantages et dangers",
   text: ["« Citez les avantages et les dangers de l’utilisation des matières radioactives dans la production de l’énergie nucléaire. » (1 pt)", "La question parle de <i>production d’énergie</i>.", { t: "Range chaque carte.", fort: true }] },
 
 /* ===== 6. au bac ===== */
 { cle: "bac-nucleaire", beat: 6, scene: "table", tag: "Sciences Physiques, 2017 rattrapage", set: { T: "accident", hr: [], hl: 0 }, sujet: "déduire des effets", html: () => enonce("r17c"),
-  text: ["La question 3 demande les effets de l’énergie nucléaire. (1 pt)", "En haut, la figure a. En bas, la figure b.", { t: "Quelle réponse utilise les deux ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `Le corrigé (1 pt) :${cite("« L’utilisation d’énergie nucléaire compte un risque de la libération des éléments radioactifs (iode et césium) ce qui entraine de graves conséquences sur l’environnement (pollution nucléaire) et la santé humaine : élévation de cas de cancers et de la morbidité »")}<p>Ces nombres sont des estimations du sujet ; d’autres études en donnent de différents.</p>` }, ...VF([
+  text: ["La question 3 demande les effets de l’énergie nucléaire. (1 pt)", "En haut, la figure a : l’activité rejetée, en pétabecquerels (PBq). En bas, la figure b.", { t: "Quelle réponse utilise les deux ?", fort: true }],
+  pari: { label: "Réponds", apres: { html: `Le corrigé (1 pt) :${cite("« L’utilisation d’énergie nucléaire compte un risque de la libération des éléments radioactifs (iode et césium) ce qui entraine de graves conséquences sur l’environnement (pollution nucléaire) et la santé humaine : élévation de cas de cancers et de la morbidité »")}<p>Le sujet écrit « goitre » : c’est le cancer de la thyroïde. Ces nombres sont ceux du sujet. En 2005, un rapport publié par l’OMS en estimait bien moins : jusqu’à 4000 décès parmi les personnes les plus exposées.</p>` }, ...VF([
     ["Un accident libère de l’iode et du césium → pollution, cancers et décès", true, "Oui : environnement et santé, reliés par la même cause."],
     ["Un accident provoque des cancers, dont beaucoup deviennent mortels", false, "C’est la figure b seule. D’où viennent ces cancers ?", "Que dit la figure a ?"],
     ["Un accident libère 4260 PBq d’iode à Tchernobyl et 408 à Fukushima", false, "Ce sont des valeurs lues. Dis leurs effets.", "Quel mot de la question parle de conséquences ?"]]) } },
@@ -342,7 +343,7 @@ const STEPS = [
 /* ---------- les mots ---------- */
 const mots = {
   "effet-serre": { t: "effet de serre", d: "Au bac : « Phénomène naturel qui résulte de la rétention d’une partie des rayons infrarouges par certains gaz de l’atmosphère et qui permet de maintenir une température convenable à la vie sur terre. » (2024, normale)" },
-  "gaz-serre": { t: "gaz à effet de serre", d: "Un gaz qui absorbe une partie des infrarouges du sol : vapeur d’eau, CO₂, méthane, CFC, oxyde d’azote N₂O, ozone. À masse égale, le méthane réchauffe bien plus que le CO₂, mais il y en a beaucoup moins." },
+  "gaz-serre": { t: "gaz à effet de serre", d: "Un gaz qui absorbe une partie des infrarouges du sol : vapeur d’eau, CO₂, méthane, CFC, protoxyde d’azote N₂O (pas celui des pluies acides), ozone. À masse égale, le méthane réchauffe bien plus que le CO₂, mais il y en a beaucoup moins." },
   methanogene: { t: "méthanogène", d: "Un microbe qui produit du méthane, là où il n’y a pas de dioxygène : marais, rizières, décharges." },
   methanotrophe: { t: "méthanotrophe", d: "Une bactérie qui se nourrit de méthane. Elle a besoin de dioxygène, et elle rejette du CO₂." },
   pergelisol: { t: "pergélisol", d: "Un sol qui reste gelé toute l’année, surtout dans l’Arctique. Au-dessus, une couche mince dégèle l’été : la couche active." },
@@ -435,7 +436,7 @@ function monterRelier(st, { P, ordre, question, faux, bien, suite, apres }) {
 
 const CTL = {
   chaine: { html: () => CHAINE_HTML, init: monterChaine },
-  // la figure-clé : amener la température à 15 °C, puis prévoir la suite
+  // la figure-clé : amener la température à 15 °C, puis prévoir la suite
   regler: { html: () => ty(`<p class="ctl-note" id="cldit" aria-live="polite"></p><div class="ctl cl-regle"><button type="button" class="ctl-btn alt" id="clmontre" hidden disabled>Montre-moi</button><button type="button" class="cl-pas" id="clmoins" aria-label="Moins de gaz">−</button><label class="cl-cur"><span>Gaz à effet de serre</span><input type="range" id="clrj" min="0" max="100" step="1" value="0"></label><button type="button" class="cl-pas" id="clplus" aria-label="Plus de gaz">+</button><button type="button" class="ctl-btn" id="clvalid">Valider</button></div><div class="ctl cl-pile" id="clchx" role="group" aria-label="Ta réponse"></div><div class="cl-suite" id="clfin"></div>`),
     init(st) {
       const sc = scenes.serre, r = $("#clrj"), G = S.clRg, BON = 77, PLUS = 88, T = (v) => temperature(v / 100);
@@ -452,7 +453,7 @@ const CTL = {
           if (i === 0) { G.q = true; G.dit = `Oui : elle monte. Ici, ${degres(T(PLUS))}.`; garder(st, { a: PLUS / 100 }); r.value = String(PLUS); dire(PLUS); ctx.stop(); ctx.tween(sc, { a: PLUS / 100 }, 1400); voir(); ctx.majNav(); versSuivant(); }
           else { G.ko.add(i); G.dit = OPT[i][1]; voir(); suivantLibre("[data-q]"); } }));
       };
-      const reussi = (aide) => { G.fini = true; G.dit = `${aide ? "" : "Oui. "}Voilà notre Terre, à 15 °C : l’air retient une grande part des infrarouges.<br><b>On ajoute encore un peu de ces gaz. Que fait la température ?</b>`; voir(); suivantLibre("[data-q]"); };
+      const reussi = (aide) => { G.fini = true; G.dit = `${aide ? "" : "Oui. "}Voilà notre Terre, à 15 °C : l’air retient une grande part des infrarouges.<br><b>On ajoute encore un peu de ces gaz. Que fait la température ?</b>`; voir(); suivantLibre("[data-q]"); };
       r.addEventListener("input", () => poser(+r.value));
       $("#clmoins").addEventListener("click", () => poser(+r.value - 1)); $("#clplus").addEventListener("click", () => poser(+r.value + 1));
       $("#clvalid").addEventListener("click", () => { if (G.fini) return; const t = T(+r.value); if (t >= 14 && t <= 16) return reussi(false); G.err++; G.dit = t < 14 ? `${degres(t)} : trop froid. Ajoute de ces gaz.` : `${degres(t)} : trop chaud. Enlèves-en.`; voir(); });
@@ -474,12 +475,12 @@ const CTL = {
       $("#clmontre").addEventListener("click", () => { if (!G.fini) fini(true); });
       voir();
     } },
-  relier: { html: () => RELIER_HTML, init: (st) => monterRelier(st, { P: PAIRES, ordre: [2, 0, 1], question: (p) => `<b>${p.cause[0].toUpperCase()}${p.cause.slice(1)}…</b>`, faux: "Cet effet existe, mais il vient d’un autre gaz.", bien: "<b>Trois gaz, trois effets.</b>",
+  relier: { html: () => RELIER_HTML, init: (st) => monterRelier(st, { P: PAIRES, ordre: [2, 0, 1], question: (p) => `<b>${p.cause[0].toUpperCase()}${p.cause.slice(1)}…</b>`, faux: "Cet effet existe, mais il vient d’un autre gaz.", bien: "<b>Trois causes, trois effets.</b>",
     suite: `<p><b>Tu peux t’arrêter ici.</b> La leçon garde ta place sur cet appareil. Au retour, ce petit rappel te remettra en route.</p><p>Il reste l’énergie, l’atome, et quatre questions du bac.</p>` }) },
   // les trois fûts, puis le problème à poser
   dechets: { html: () => `${RELIER_HTML}<div id="clsuite" hidden><p class="cl-res">Et le problème que cela pose ? Assemble-le.</p>${CHAINE_HTML}</div>`,
-    init: (st) => monterRelier(st, { P: RESTES, ordre: [1, 2, 0], question: (p) => `Après 300 ans, <b>${p.cause}</b> : que reste-t-il ?`, faux: "Compte les demi-vies dans 300 ans.", bien: "<b>Trois déchets, trois durées.</b> Pour le césium : dix demi-vies, donc dix fois la moitié.", apres: () => { $("#clsuite").hidden = false; monterChaine(st); } }) },
-  // sept cartes, trois places
+    init: (st) => monterRelier(st, { P: RESTES, ordre: [1, 2, 0], question: (p) => `Après 300 ans, <b>${p.cause}</b> : que reste-t-il ?`, faux: "Compte les demi-vies dans 300 ans.", bien: "<b>Trois déchets, trois durées.</b> Pour le césium, dix demi-vies : on divise par 2, dix fois de suite.", apres: () => { $("#clsuite").hidden = false; monterChaine(st); } }) },
+  // huit cartes, trois places
   balance: { html: () => `<p class="ctl-note" id="cldit" aria-live="polite"></p><div class="ctl cl-pile cl-trois" id="clchx" role="group" aria-label="Où ranger la carte"></div><div class="cl-suite" id="clfin"></div>`,
     init(st) {
       const Z = S.clBa, sc = scenes.bac, N = CARTES.length;
@@ -487,10 +488,10 @@ const CTL = {
         const fini = Z.n >= N, c = CARTES[Z.n];
         $("#cldit").innerHTML = ty((msg ? `${msg}<br>` : "") + (fini ? "" : `Carte ${Z.n + 1} sur ${N} : <b>${c.t}</b>`));
         $("#clchx").innerHTML = fini ? "" : BACS.map(([k, t]) => `<button type="button" class="ctl-btn cl-choix" data-b="${k}"${Z.ko.has(k) ? " disabled" : ""}>${t}</button>`).join("");
-        $("#clfin").innerHTML = fini ? ty(`Le corrigé attend deux avantages (0,5 pt) et deux dangers (0,5 pt), parmi :${cite("« Faible cout de production »", "« pas de libération des gaz à effet de serre »")}${cite("« Pollution nucléaire résultant des explosions »", "« Pollution thermique de l’environnement des réacteurs nucléaires »", "« difficulté de se débarrasser des déchets nucléaires »")}<p>Le coût dépend des pays et des époques : cette réponse est celle du corrigé.</p>`) : "";
+        $("#clfin").innerHTML = fini ? ty(`Le corrigé attend deux avantages (0,5 pt) et deux dangers (0,5 pt), parmi :${cite("« Faible cout de production »", "« pas de libération des gaz à effet de serre »")}<p>Le corrigé de 2017 dit aussi que cette production « est importante ».</p>${cite("« Pollution nucléaire résultant des explosions »", "« Pollution thermique de l’environnement des réacteurs nucléaires »", "« difficulté de se débarrasser des déchets nucléaires »")}<p>Le coût dépend des pays et des époques : cette réponse est celle du corrigé.</p>`) : "";
         root.querySelectorAll("[data-b]").forEach((b) => b.addEventListener("click", () => {
           const k = b.dataset.b, cc = CARTES[Z.n];
-          if (k === cc.bac) { Z.n++; Z.ko = new Set(); const v = { [k]: CARTES.slice(0, Z.n).filter((x) => x.bac === k).length }; garder(st, v); ctx.stop(); ctx.tween(sc, v, 600); sync(Z.n >= N ? "<b>Les sept cartes sont rangées.</b>" : "Oui."); ctx.majNav(); }
+          if (k === cc.bac) { Z.n++; Z.ko = new Set(); const v = { [k]: CARTES.slice(0, Z.n).filter((x) => x.bac === k).length }; garder(st, v); ctx.stop(); ctx.tween(sc, v, 600); sync(Z.n >= N ? "<b>Les huit cartes sont rangées.</b>" : "Oui."); ctx.majNav(); }
           else { Z.ko.add(k); sync(cc.r[k]); }
           if (Z.n < N) suivantLibre("[data-b]"); else versSuivant();
         }));
@@ -500,7 +501,7 @@ const CTL = {
   // la réponse s'écrit sur une feuille, puis se compare
   feuille: { html: () => `<div class="ctl" id="clecrit"><button type="button" class="ctl-btn">J’ai écrit mon opinion</button></div><div class="cl-suite" id="clfin"></div>`,
     init(st) {
-      const montrer = () => { $("#clecrit").innerHTML = ""; $("#clfin").innerHTML = ty(`${liste(["mon avis, en une phrase", "une donnée sur le CO₂ ou les énergies renouvelables", "une donnée sur le risque nucléaire", "un mot de liaison : <i>car</i>, <i>donc</i>, <i>mais</i>"], "Coche ce que ta réponse contient")}<p>Il manque une case ? Ajoute-la à ta copie avant de continuer.</p>${volet("Deux exemples, deux avis", `<p>L’exemple du corrigé, pas la seule réponse (1 pt) :</p>${cite("« La production d’électricité par les centrales nucléaires est importante, mais les dangers qui peuvent surgir suite aux accidents au niveau de ces centrales sont énormes sur l’environnement et la santé de l’homme, c’est pourquoi le Maroc a adopté une stratégie énergétique basée sur les énergies renouvelables, ces dernières même si elles ne produisent pas autant d’énergie que les centrales nucléaires, elles offrent une énergie propre qui ne présente aucun danger sur l’environnement et la santé de l’homme. »")}<p>Un exemple de la leçon, qui défend l’autre avis :</p>${cite(`Le choix du nucléaire se défend aussi : d’après le document 1, il émet très peu de CO₂, alors que les énergies fossiles donnent encore ${MAROC[2015]} % de l’électricité du Maroc en 2015. Mais le document 3 montre le risque d’un accident : il demande donc une surveillance très stricte.`)}<p>Les deux ont un avis, des données et une liaison.</p>`)}${volet("Le corrigé de la question 2, sur le Maroc", cite("« réduction de la production d’électricité de ressource fossiles (figure a) »", "« élévation de l’apport des énergies renouvelables par la construction des parcs éoliens et des centrales solaires (figure b), → ceci permettra au Maroc de diminuer ses émissions de CO2. »"))}`); };
+      const montrer = () => { $("#clecrit").innerHTML = ""; $("#clfin").innerHTML = ty(`${liste(["mon avis, en une phrase", "une donnée sur le CO₂ ou les énergies renouvelables", "une donnée sur le nucléaire : son CO₂, ou son risque", "un mot de liaison : <i>car</i>, <i>donc</i>, <i>mais</i>"], "Coche ce que ta réponse contient")}<p>Il manque une case ? Ajoute-la à ta copie avant de continuer.</p>${volet("Deux exemples, deux avis", `<p>L’exemple du corrigé, pas la seule réponse (1 pt) :</p>${cite("« La production d’électricité par les centrales nucléaires est importante, mais les dangers qui peuvent surgir suite aux accidents au niveau de ces centrales sont énormes sur l’environnement et la santé de l’homme, c’est pourquoi le Maroc a adopté une stratégie énergétique basée sur les énergies renouvelables, ces dernières même si elles ne produisent pas autant d’énergie que les centrales nucléaires, elles offrent une énergie propre qui ne présente aucun danger sur l’environnement et la santé de l’homme. »")}<p>Un exemple de la leçon, qui défend l’autre avis :</p>${cite(`Le choix du nucléaire se défend aussi : d’après le document 1, il émet très peu de CO₂. Or, d’après le document 2, les énergies fossiles donnent encore ${MAROC[2015]} % de l’électricité du Maroc en 2015. Mais le document 3 montre le risque d’un accident : il demande donc une surveillance très stricte.`)}<p>Les deux ont un avis, des données et une liaison.</p>`)}${volet("Le corrigé de la question 2, sur le Maroc", cite("« réduction de la production d’électricité de ressource fossiles (figure a) »", "« élévation de l’apport des énergies renouvelables par la construction des parcs éoliens et des centrales solaires (figure b), → ceci permettra au Maroc de diminuer ses émissions de CO2. »"))}`); };
       if (S.clF[st.cle]) return montrer();
       $("#clecrit button").addEventListener("click", () => { S.clF[st.cle] = true; montrer(); ctx.majNav(); versSuivant(); });
     } },

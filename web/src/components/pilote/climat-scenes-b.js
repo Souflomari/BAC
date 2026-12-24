@@ -1,7 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 /**
- * Scène `chaine` de « Une Terre à −18 °C » : un lieu dessiné et ses repères (patron : `schema` de « Respiration et fermentation »).
+ * Scène `chaine` de « Une Terre à −18 °C » : un lieu dessiné et ses repères (patron : `schema` de « Respiration et fermentation »).
  * Un lieu à la fois (`lieu`) : la rizière, deux verres d'eau, une boucle, les réactions du chlore, la couche d'ozone, le journal,
  * l'air en coupe, la pluie, cinq énergies, des fraises, un village sous le vent, un accident et un site de déchets.
  * `r` : ce que la réponse révèle ; `n` : le nombre de maillons posés dans la boucle.
@@ -45,7 +45,7 @@ export function scenesB(ctx, O) {
     },
     /* une boucle : les maillons posés, puis le retour */
     boucle(g) {
-      const P = [[500, 180], [810, 390], [500, 600], [190, 390]], T = ["le climat se réchauffe", "l’océan se réchauffe", "part de CO₂ dissous plus faible", "plus de CO₂ dans l’air"];
+      const P = [[500, 180], [810, 390], [500, 600], [190, 390]], T = ["le climat se réchauffe", "l’océan se réchauffe", "part de CO₂ dissous plus faible", "davantage de CO₂ dans l’air"];
       this.bo = P.map(([x, y], i) => { const gg = E("g", {}, g); boite(gg, x, y, 300, 118, T[i], 18, i ? "s-bg k-ink" : "cell"); return gg; });
       const A = [[664, 208, 782, 318], [782, 462, 664, 572], [336, 572, 218, 462], [218, 318, 336, 208]];
       this.ba = A.map(([a, b, c, d], i) => { const gg = E("g", {}, g); fleche(gg, a, b, c, d, i === 3 ? "a" : "ink", i === 3 ? 9 : 6); return gg; });
@@ -110,7 +110,7 @@ export function scenesB(ctx, O) {
       E("rect", { x: 60, y: 190, width: 400, height: 370, rx: 10, class: "nofill k-ink", "stroke-width": 6 }, g); E("circle", { cx: 260, cy: 236, r: 24, class: "s-ink" }, g); fx(g, 300, 246, "source", "cl-p s-ink"); [-110, 0, 110].forEach((d) => onde(g, 260 + d * 0.22, 272, 260 + d, 424, "ink", 5, 7, 26)); [150, 260, 370].forEach((x) => F(x, 490)); fx(g, 260, 616, "1. on les expose", "cl-n s-ink", "middle");
       fleche(g, 480, 380, 556, 380, "dim", 6);
       F(700, 490); F(810, 490); E("rect", { x: 660, y: 200, width: 200, height: 120, rx: 10, class: "s-bg k-ink", "stroke-width": 5 }, g); E("path", { d: "M760 322 L760 420", class: "k-ink", "stroke-width": 14 }, g); fx(g, 760, 174, "compteur", "cl-p s-dim", "middle"); fx(g, 760, 616, "2. on les retire", "cl-n s-ink", "middle");
-      this.cq = fx(g, 760, 275, "?", "cl-g s-dim", "middle"); this.cr = E("g", {}, g); fx(this.cr, 760, 270, "comme avant", "cl-n s-a", "middle");
+      this.cq = fx(g, 760, 275, "?", "cl-g s-dim", "middle"); this.cr = E("g", {}, g); ["comme", "avant"].forEach((t, i) => fx(this.cr, 760, 252 + i * 38, t, "cl-n s-a", "middle"));
     },
     /* une centrale accidentée, le vent, un village à 200 km */
     village(g) {

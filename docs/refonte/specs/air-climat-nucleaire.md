@@ -73,10 +73,11 @@ Le pouvoir de réchauffement chiffré de chaque gaz : en fiche, aucun sujet ne l
 | `serre` | `barrage` (`muscle`, figure à flux et paramètres continus), avec un curseur comme `sarcomere` | `gelee`, `rayons`, `ordre`, `regler`, `rappel` |
 | `tubes` | `ballons` (`respiration-fermentation-scenes-a.js`) : trois récipients, une source, un détecteur | `tyndall` |
 | `barres` | `poly`, mode bâtons (`biometrie-scenes-a.js`) | `relier`, `solutions`, `electricite` |
-| `courbe` | `courbe` (`respiration-fermentation-scenes-a.js`) | `decrire`, `methanotrophes`, `probleme`, `captage`, `verifier`, `amplifie`, `opinion` |
-| `chaine` | `schema`, jeu `synthese`, et `ctl: lignes` | `riziere`, `relier`, `boucle`, `hypothese`, `amplifie`, `cycle`, `chlore`, `ozone-ou-serre`, `deux-ozones`, `pluies`, `sources`, `irradie`, `iode`, `proteger`, `balance`, `ocean` |
+| `courbe` | `courbe` (`respiration-fermentation-scenes-a.js`) | `decrire`, `methanotrophes`, `probleme`, `captage`, `hypothese`, `verifier`, `amplifie` |
+| `chaine` | `schema`, jeu `synthese`, et `ctl: lignes` | `riziere`, `ocean`, `boucle`, `cycle`, `chlore`, `ozone-ou-serre`, `deux-ozones`, `pluies`, `sources`, `irradie`, `iode`, `proteger` |
 | `decroit` | `loi` (leçon `radioactivite`) | `demi-vie`, `dechets` |
-| `bac`, `end` | `respiration-fermentation-scenes-c.js` | textes du bac, bilan |
+| `table` | `table` (`biometrie-scenes-b.js`) | `calculer`, `bac-nucleaire`, `opinion`, `seul-opinion` |
+| `bac`, `end` | `respiration-fermentation-scenes-c.js` | textes du bac (`bac-copie`, `mesures`), cartes à relier ou à ranger (`halte`, `balance`), bilan |
 
 Les diagrammes circulaires de 2017 R et 2022 N se redessinent en bâtons ou en tableau : aucune scène circulaire n'existe, et on n'en demande pas.
 
@@ -116,10 +117,10 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - Texte : « John Tyndall remplit un tube de gaz, devant une plaque chaude. » « Au bout, un détecteur mesure la chaleur qui traverse. » « Quel gaz en arrête une partie ? »
 - « Le diazote et le dioxygène, presque tout l'air » : « C'est ce qui est le plus abondant. Pourtant, ils laissent passer presque toute cette chaleur. »
 - « Le CO₂ et la vapeur d'eau, peu abondants dans l'air » (`vrai`) : « Oui, et c'est la surprise de Tyndall : très peu de gaz suffit. »
-- « Aucun : un gaz transparent laisse tout passer » : « Transparent pour tes yeux, oui. La plaque chaude émet un rayonnement que tu ne vois pas. »
+- « Aucun de ces gaz, puisqu'un gaz est transparent » : « Transparent pour tes yeux, oui. La plaque chaude émet un rayonnement que tu ne vois pas. »
 
 **3. `rayons`, Q** · sujet « le rayonnement absorbé »
-- Scène : `serre` : une flèche pleine descend, une flèche ondulée monte, sans nom.
+- Scène : `serre`, sans flèche : une flèche ondulée arrêtée par l'air donnait la réponse. Les deux flèches et leurs noms viennent avec elle.
 - Texte : « Le Soleil envoie sa lumière. Le sol, chauffé, émet lui aussi. » « Des gaz comme le CO₂ en absorbent une partie. » « Ils agissent surtout sur quel rayonnement ? »
 - ✓ « Les infrarouges émis par le sol » : « Oui : comme la plaque chaude de Tyndall. On les appelle [[gaz-serre|gaz à effet de serre]]. »
 - ✗ « Les ultraviolets venus du Soleil » (K1) : « Eux, c'est l'ozone de haute altitude qui les arrête. C'est une autre histoire. » Indice : « Dans l'expérience, qui émettait : un Soleil, ou une plaque chaude ? »
@@ -288,7 +289,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 - ✗ « Les CFC et le chlore contenus dans les fumées » (K2) : « Eux attaquent l'ozone, en altitude. » Indice : « Une centrale à charbon rejette-t-elle des CFC ? »
 
 **26. `halte`, M (`ctl` : relier)** · sujet « trois gaz, trois problèmes » · **le point d'arrêt**
-- Scène : trois causes à gauche ; rien à droite.
+- Scène : `bac`, jeu `relier` : trois causes à gauche ; rien à droite.
 - Texte : « Un court rappel. » « Tu connais maintenant trois problèmes de l'air. » « Donne à chaque gaz son effet. »
 - Paires : « le CO₂ et le méthane » et « absorbent les infrarouges du sol » ; « le chlore des CFC » et « détruit l'ozone de haute altitude » ; « les oxydes de soufre et d'azote » et « rendent la pluie acide ». Erreur (K2) : « Cet effet existe, mais il vient d'un autre gaz. »
 - Après : « Tu peux t'arrêter ici : la leçon garde ta place sur cet appareil. Il reste l'énergie, l'atome, et quatre questions du bac. »
@@ -458,14 +459,16 @@ Dérogation à B5 : « une centrale peut exploser comme une bombe » (bible, M3)
 
 | Gabarit | Niv. | Capacité | Donné et demandé | Leurres (conception) |
 |---|---|---|---|---|
-| G1 `effet-serre` | 1 | 3.2.2 | Une atmosphère, un gaz ajouté ou retiré, ou trois tubes de gaz. Le rayonnement, le sens de la température, l'ordre des évènements | ultraviolets (K1) ; « pollution » (K3) ; diazote |
-| G2 `relier-figures` | 2 | 3.2.2, 3.2.3, 3.2.6 | Une activité, trois petits documents (part des sources, évolution, part au réchauffement), valeurs tirées. Le maillon commun, une émission (2 %), la relation complète, la mesure qui coupe la chaîne | premier gaz au lieu du bon ; division ; une seule figure |
-| G3 `probleme-hypothese` | 2 | 3.2.1, 3.2.3 | Deux courbes et une troisième donnée. L'écart (nombre), le problème, l'hypothèse, la phrase de vérification | observation, hypothèse et problème échangés (K11) ; gaz et eau chaude (K9) |
-| G4 `quel-gaz` | 1 | 3.2.4, 3.2.6 | Un phénomène ou une mesure (serre, ozone d'en haut, ozone du sol, pluie acide). Le gaz, le rayonnement, la mesure adaptée | gaz d'un autre phénomène (K2, K10) ; gaz naturel dit renouvelable (K7) |
-| G5 `atome` | 2 | 3.3.1 à 3.3.5, 3.3.7 | Un isotope et une durée (1 à 6 demi-vies) ; une situation (exposé, contaminé) ; une fuite. La fraction qui reste ; irradiation ou contamination ; la mesure de protection | « rien » (K5) ; fraction d'un rang de trop ; « devient radioactif » (K4) |
-| G6 `opinion` | 3 | 3.2.5, 3.3.5, 3.3.6 | Deux documents tirés, une décision. La réponse complète parmi trois ; puis écrire et cocher | avis sans donnée, donnée sans avis (K8) ; les deux avis possibles sont acceptés |
-| G7 `partie-un` | 1 | 3.2, 3.3 | Items officiels : 2016 R I, II-1, III-2, IV ; 2019 R II-1, II-4, III-2 à 4 ; 2020 N I, II-3 ; 2021 R I, III-3, III-4, IV-1, IV-2, V ; 2023 N I, II, III-1, III-2 ; 2024 N I-4 ; 2024 R III-1, III-4 ; 2025 R II, IV-1, IV-4. Définitions écrites, puis comparées | ceux des sujets |
-| G8 `figures-seul` | 3 | 3.2.2, 3.2.4 | Forme 2020 R, questions 1 et 2-a (ozone et ClO selon l'altitude ou la latitude) ; forme 2017 R, question 2 (l'électricité du Maroc) ; forme 2024 N, question 2 (où finit le CO₂). Décrire, puis relier | lecture d'un seul des deux axes ; chlore dit consommé |
+| G1 `effet-serre` | 1 | 3.2.2, 3.2.3 | Trois tubes de gaz : la chaleur qui traverse, la part dans l'air. Le gaz le plus actif ; la planète en gagne ou en perd, sens et raison ; quatre maillons à ranger | gaz le plus abondant ; ultraviolets (K1) ; effet retourné |
+| G2 `relier-figures` | 2 | 3.2.2, 3.2.3, 3.2.6 | Une activité tirée (élevage, riz, décharges, transport), trois tableaux. Une émission (2 %), la phrase qui relie deux figures, la mesure qui agit sur la cause | l'autre gaz ; une seule figure ; division ; mesure d'un autre problème (K2) |
+| G3 `probleme-hypothese` | 2 | 3.2.1, 3.2.3 | Deux séries, deux dates. L'écart, le problème, l'hypothèse, la mesure qui la vérifierait | observation, hypothèse, problème et opinion échangés (K11) ; mauvaise date |
+| G4 `quel-gaz` | 1 | 3.2.4, 3.2.6 | Deux situations (serre, ozone d'en haut, pluie acide). Le gaz de l'une, la mesure pour l'autre, une énergie renouvelable | gaz ou mesure d'un autre phénomène (K2) ; gaz naturel, uranium (K7) |
+| G5 `atome` | 2 | 3.3.2, 3.3.3, 3.3.4, 3.3.7 | Un isotope et 2 à 5 demi-vies ; une situation ; une fuite. Ce qui reste ; irradiation ou contamination ; la mesure de protection | « rien » (K5) ; un rang de trop ou de moins ; « devient une source » (K4) ; chauffer ou diluer |
+| G6 `opinion` | 3 | 3.2.5, 3.3.5, 3.3.6 | Deux documents, une décision. La copie complète parmi trois, pour un avis tiré au sort ; puis la donnée qui appuie l'avis contraire | avis sans donnée, données sans avis (K8) |
+| G7 `partie-un` | 1 | 3.2, 3.3 | Items officiels, mot pour mot : deux QCM de deux thèmes, puis une proposition vraie parmi trois | ceux des sujets |
+| G8 `ozone-altitude` | 3 | 3.2.2, 3.2.3 | Forme 2020 R, questions 1 et 2-a : l'ozone selon l'altitude, deux années, et le ClO. Lire, décrire, expliquer | mauvais axe ; années échangées ; chlore dit consommé |
+
+Laissés dehors : l'électricité du Maroc (2017 R, question 2) est dans `seul-opinion` ; le lieu final de stockage du CO₂ (2024 N, question 2) n'est pas enseigné, donc pas demandé. K6 et K9 se travaillent dans la leçon seulement.
 
 ## 12. Points de science à surveiller
 

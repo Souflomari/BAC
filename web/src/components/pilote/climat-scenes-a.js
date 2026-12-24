@@ -1,7 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 /**
- * Scènes de « Une Terre à −18 °C », première partie :
+ * Scènes de « Une Terre à −18 °C », première partie :
  *   · `serre` : la figure-clé, réglable. Le Soleil, l'air, le sol ; `a` : la part des infrarouges du sol que l'air absorbe.
  *     Flèche pleine : la lumière (`lum`) ; flèche ondulée : ce que le sol émet (`ir`), ce que l'air en renvoie (`ret`). `noms` les nomme, à la réponse.
  *     Jeu `terres` : deux Terres et leurs températures. `marais` : le sol du rappel. Copiée du barrage de « Muscle », avec un curseur ;
@@ -20,22 +20,22 @@ export function scenesA(ctx, O) {
   /* ============================== serre ============================== */
   const SOL = 590, AIR = [230, 320];
   scene("serre", {
-    p: { jeu: "serre", a: 0.5, lum: 1, chaud: 0, ir: 1, ret: 0, noms: 0, temp: 0, marais: 0, r: 0, ti: "", su: "" },
+    p: { jeu: "serre", a: 0.5, soleil: 0, lum: 1, chaud: 0, ir: 1, ret: 0, noms: 0, temp: 0, marais: 0, r: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g);
       const S = (this.S = E("g", {}, g)), D = (this.D = E("g", {}, g));
       // l'air : une bande, et des gaz de plus en plus nombreux
       E("rect", { x: 40, y: AIR[0], width: 920, height: AIR[1] - AIR[0], class: "cl-air" }, S);
-      const R = graine(29); this.gaz = Array.from({ length: 64 }, (_, i) => E("circle", { cx: f1(56 + ((i * 89) % 880) + R() * 14), cy: f1(AIR[0] + 14 + R() * (AIR[1] - AIR[0] - 28)), r: 6.5, class: "s-ink" }, S));
+      const R = graine(29); this.gaz = Array.from({ length: 64 }, (_, i) => E("circle", { cx: f1(56 + ((i * 89) % 880) + R() * 14), cy: f1(AIR[0] + 14 + R() * (AIR[1] - AIR[0] - 28)), r: 6.5, class: "s-ink" }, S));
       fx(S, 60, AIR[0] - 16, "l’air", "cl-p s-dim");
       E("rect", { x: 40, y: SOL, width: 920, height: 90, class: "cell" }, S);
       this.sc = E("rect", { x: 40, y: SOL, width: 920, height: 90, class: "cl-bande" }, S);
       E("line", { x1: 40, y1: SOL, x2: 960, y2: SOL, class: "k-ink", "stroke-width": 5 }, S);
       this.nsol = fx(S, 60, SOL + 56, "le sol", "cl-n s-ink");
       // le Soleil et sa lumière
-      const L = (this.lum = E("g", {}, S)); E("circle", { cx: 250, cy: 140, r: 34, class: "s-bg k-ink", "stroke-width": 6 }, L);
+      const L = (this.astre = E("g", {}, S)); E("circle", { cx: 250, cy: 140, r: 34, class: "s-bg k-ink", "stroke-width": 6 }, L);
       for (let k = 0; k < 8; k++) { const t = (k * Math.PI) / 4; E("line", { x1: f1(250 + 44 * Math.cos(t)), y1: f1(140 + 44 * Math.sin(t)), x2: f1(250 + 62 * Math.cos(t)), y2: f1(140 + 62 * Math.sin(t)), class: "k-ink", "stroke-width": 6, "stroke-linecap": "round" }, L); }
-      fleche(L, 262, 212, 318, SOL - 8, "ink", 13);
+      this.lum = E("g", {}, S); fleche(this.lum, 262, 212, 318, SOL - 8, "ink", 13);
       // ce que le sol émet : une partie traverse, une partie est arrêtée puis renvoyée
       this.ir = E("g", {}, S); onde(this.ir, 520, SOL - 8, 520, AIR[1] + 6, "ink", 9);
       this.sort = E("g", {}, S); onde(this.sort, 520, AIR[0] - 6, 520, 112, "ink", 7);
@@ -66,7 +66,7 @@ export function scenesA(ctx, O) {
       this.T.set(p.ti, p.su);
       const s = p.jeu === "terres" ? 0 : 1; show(this.S, s); show(this.D, 1 - s);
       this.gaz.forEach((c, i) => show(c, clamp(a * 64 - i, 0, 1) * 0.85));
-      show(this.lum, p.lum); show(this.sc, p.chaud); show(this.ir, ir);
+      show(this.astre, Math.max(p.soleil, p.lum)); show(this.lum, p.lum); show(this.sc, p.chaud); show(this.ir, ir);
       // ce qui sort vers l'espace diminue quand l'air absorbe davantage
       show(this.sort, ir * ret * clamp(1.15 - a, 0.15, 1)); show(this.ret, ret * clamp(0.15 + a, 0, 1) * (a > 0.01 ? 1 : 0));
       show(this.noms, p.noms); show(this.nomR, Math.min(p.noms, ret) * (a > 0.01 ? 1 : 0));
@@ -89,8 +89,8 @@ export function scenesA(ctx, O) {
         const y = 196 + i * 122, gg = E("g", {}, g);
         E("rect", { x: 66, y, width: 48, height: 92, class: "s-ink" }, gg);
         E("rect", { x: 150, y: y + 6, width: 560, height: 80, rx: 14, class: "s-bg k-ink", "stroke-width": 5 }, gg);
-        Array.from({ length: 11 }, () => E("circle", { cx: f1(180 + R() * 500), cy: f1(y + 20 + R() * 12), r: 5, class: "s-dim" }, gg));
-        const on = E("g", {}, gg); onde(on, 120, y + 66, 706, y + 66, "ink", 6, 8, 34); fx(gg, 430, y + 50, n, "cl-n s-ink", "middle");
+        Array.from({ length: 11 }, () => E("circle", { cx: f1(180 + R() * 500), cy: f1(y + 20 + R() * 24), r: 5, class: "s-dim" }, gg)); fx(gg, 152, y - 6, n, "cl-n s-ink");
+        const on = E("g", {}, gg); onde(on, 120, y + 66, 706, y + 66, "ink", 6, 8, 34);
         E("rect", { x: 750, y: y + 14, width: 224, height: 64, class: "s-bg k-ink", "stroke-width": 5 }, gg);
         const q = fx(gg, 862, y + 60, "?", "cl-g s-dim", "middle"), b = E("rect", { x: 753, y: y + 17, height: 58, class: k > 0.9 ? "cl-plein" : "s-a" }, gg);
         return { on, q, b, k };
@@ -115,11 +115,11 @@ export function scenesA(ctx, O) {
       E("line", { x1: X(0), y1: Y(0), x2: X(0), y2: Y(84), class: "k-ink", "stroke-width": 4 }, C);
       [0, 30, 60, 90].forEach((t) => { E("line", { x1: X(t), y1: Y(0), x2: X(t), y2: Y(0) + 10, class: "k-ink", "stroke-width": 4 }, C); fx(C, X(t), Y(0) + 44, String(t), "cl-p s-ink", "middle"); });
       fx(C, X(120), Y(0) + 44, "ans", "cl-p s-ink", "end"); fx(C, 40, 140, "noyaux de césium 137 (milliers)", "cl-p s-ink");
-      E("circle", { cx: X(0), cy: Y(80), r: 12, class: "s-ink" }, C); fx(C, X(0) + 26, Y(80) + 4, "80", "cl-g s-ink");
+      E("circle", { cx: X(0), cy: Y(80), r: 12, class: "s-ink" }, C);
       this.cv = E("polyline", { class: "k-ink nofill", "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }, C);
       this.pts = [[30, "40"], [60, "20"]].map(([t, s]) => { const gg = E("g", {}, C), y = Y(80 * reste(t, CESIUM)); E("line", { x1: X(t), y1: Y(0), x2: X(t), y2: y, class: "k-dim", "stroke-width": 3, "stroke-dasharray": "8 8" }, gg); E("circle", { cx: X(t), cy: y, r: 12, class: "s-a" }, gg); fx(gg, X(t) + 20, y - 14, s, "cl-g s-a"); return { t, gg }; });
       // trois fûts : ce qui reste après le temps de garde
-      fx(F, 500, 676, "trait plein : au départ ; en rouge : ce qui reste", "cl-p s-dim", "middle");
+      fx(F, 500, 676, "en rouge : les noyaux encore radioactifs", "cl-p s-dim", "middle");
       this.f = FUTS.map(([n, T, d], i) => {
         const x = 185 + i * 315, gg = E("g", {}, F), r = reste(GARDE, T);
         const niv = E("rect", { x: x - 90, width: 180, class: "s-a" }, gg);

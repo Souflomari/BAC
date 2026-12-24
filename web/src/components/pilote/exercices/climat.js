@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * Les exercices de la leçon « Une Terre à −18 °C » (l'air, le climat et l'énergie nucléaire, Sciences Physiques).
+ * Les exercices de la leçon « Une Terre à −18 °C » (l'air, le climat et l'énergie nucléaire, Sciences Physiques).
  * Format : voir modele.js. Capacités : svt-pc 3.2 et 3.3 (docs/referentiel/).
  *
  * Tout verdict chiffré est CALCULÉ à partir des nombres tirés. Les valeurs tirées sont inventées, dans les ordres de grandeur des sujets, et
@@ -33,19 +33,19 @@ const ex1 = {
     let ordre = h.melange([0, 1, 2, 3]); while (ordre.every((x, i) => x === i)) ordre = h.melange(ordre);
     const LT = "ABCD".replace(/[ABCD]/g, (c) => ({ A: "P", B: "Q", C: "R", D: "S" })[c]), rep = [0, 1, 2, 3].map((i) => LT[ordre.indexOf(i)]).join(" "), inv = rep.split(" ").reverse().join(" ");
     return {
-      enonce: `Sur une planète imaginaire, l’air contient surtout trois gaz. On remplit un tube de chacun, devant une plaque chaude. On mesure la chaleur qui traverse.${tab(["Gaz", "Chaleur qui traverse", "Part dans l’air"], L.map(([n, p, a]) => [n, `${p} %`, `${fr(a)} %`]))}Voici quatre maillons, en désordre.${liste(ordre.map((i, k) => `<b>${LT[k]}</b> : ${M[i]}`))}`,
+      enonce: `Sur une planète imaginaire, l’air contient surtout trois gaz. On remplit un tube de chacun, devant une plaque chaude. On mesure la chaleur qui traverse.${tab(["Gaz", "Chaleur qui traverse", "Part dans l’air"], L.map(([n, p, a]) => [n, `${p} %`, `${fr(a)} %`]))}Voici quatre maillons, en désordre.${liste(ordre.map((i, k) => `<b>${LT[k]}</b> : ${M[i]}`))}`,
       questions: [
         qcm(h, "Quel gaz agit le plus sur la température de cette planète ?", [
-          [`Le gaz ${g}, car il arrête ${100 - passe[2]} % de la chaleur`, true, "Oui : c’est celui qui retient le plus, même s’il est rare."],
-          [`Le gaz ${N[0]}, car il occupe ${fr(ab[0])} % de l’air`, false, `Il est abondant, mais ${passe[0]} % de la chaleur le traverse. Regarde ce qui est arrêté.`, X.abondant],
-          [`Le gaz ${N[1]}, car il occupe ${fr(ab[1])} % de l’air`, false, `Regarde l’autre colonne : ${passe[1]} % de la chaleur le traverse.`, X.abondant]], "Un gaz agit s’il arrête la chaleur."),
+          [`Le gaz ${g}, car il arrête ${100 - passe[2]} % de la chaleur`, true, "Oui : c’est celui qui retient le plus, même s’il est rare."],
+          [`Le gaz ${N[0]}, car il occupe ${fr(ab[0])} % de l’air`, false, `Il est abondant, mais ${passe[0]} % de la chaleur le traverse. Regarde ce qui est arrêté.`, X.abondant],
+          [`Le gaz ${N[1]}, car il occupe ${fr(ab[1])} % de l’air`, false, `Regarde l’autre colonne : ${passe[1]} % de la chaleur le traverse.`, X.abondant]], "Un gaz agit s’il arrête la chaleur."),
         qcm(h, `La planète ${plus ? "gagne" : "perd"} une grande partie de son gaz ${g}. Que devient la température au sol ?`, [
           [`Elle ${plus ? "monte" : "baisse"} : ${plus ? "plus" : "moins"} d’infrarouges reviennent vers le sol`, true, "Oui : le sol reçoit ce que l’air lui renvoie."],
           [`Elle ${plus ? "baisse" : "monte"} : ${plus ? "moins" : "plus"} de lumière du Soleil arrive au sol`, false, "Ce gaz laisse passer la lumière. Il agit sur ce que le sol émet.", X.inverse],
           [`Elle ${plus ? "monte" : "baisse"} : ${plus ? "plus" : "moins"} d’ultraviolets arrivent jusqu’au sol`, false, "Le sens est bon, mais pas la raison. La plaque chaude n’émet pas d’ultraviolets.", X.uv]], "Que fait ce gaz de la chaleur émise par le sol ?"),
         { type: "texte", q: "Range les quatre maillons, du Soleil à la température.", reponse: rep, aide: "les quatre lettres, séparées par des espaces", indice: "Le Soleil chauffe d’abord le sol, pas l’air.", pieges: [{ v: inv, fb: "Tu es parti de la fin. Pars de la lumière du Soleil.", erreur: X.ordre }] },
       ],
-      correction: [{ t: `Le gaz ${g} arrête ${100 - passe[2]} % de la chaleur : c’est le gaz à effet de serre le plus actif, même à ${fr(ab[2])} % de l’air.` }, { t: `${plus ? "Plus" : "Moins"} de gaz ${g}, donc ${plus ? "plus" : "moins"} d’infrarouges renvoyés vers le sol : la température ${plus ? "monte" : "baisse"}.` }, { t: `${rep.split(" ").join(" → ")}, c’est-à-dire ${M.join(" → ")}.` }],
+      correction: [{ t: `Le gaz ${g} arrête ${100 - passe[2]} % de la chaleur : c’est le gaz à effet de serre le plus actif, même à ${fr(ab[2])} % de l’air.` }, { t: `${plus ? "Plus" : "Moins"} de gaz ${g}, donc ${plus ? "plus" : "moins"} d’infrarouges renvoyés vers le sol : la température ${plus ? "monte" : "baisse"}.` }, { t: `${rep.split(" ").join(" → ")}, c’est-à-dire ${M.join(" → ")}.` }],
     };
   },
 };
@@ -64,16 +64,16 @@ const ex2 = {
     const A = h.pick(ACT), e = h.pick(A.e), N = A.N[2] * h.int(A.N[0] / A.N[2], A.N[1] / A.N[2]), rep = Math.round(N * e), s = h.int(26, 44), s2 = h.int(18, 25), y0 = h.pick([1950, 1960, 1970]), v0 = h.int(20, 40) * 10, v1 = Math.round((v0 * h.int(14, 20)) / 100) * 10, pc = h.int(48, 56), pm = h.int(15, 21), p = A.g === "CO₂" ? pc : pm, po = A.g === "CO₂" ? pm : pc;
     const du = (g) => (g === "CO₂" ? "CO₂" : "méthane");
     return {
-      enonce: `On étudie ${A.n}. ${INVENTE}<br><b>Figure a.</b> D’où vient le ${du(A.g)} de l’air ?${tab(["Source", "Part"], [[Maj(A.n), `${s} %`], [Maj(A.autres[0]), `${s2} %`], ["Autres sources", `${100 - s - s2} %`]])}<b>Figure b.</b> Le ${du(A.g)} de l’air, en UA.${tab([String(y0), "2020"], [[v0, v1]])}<b>Figure c.</b> La part de chaque gaz au réchauffement.${tab(["CO₂", "Méthane", "Autres gaz"], [[`${pc} %`, `${pm} %`, `${100 - pc - pm} %`]])}<b>Donnée.</b> En 2020, une région compte ${fr(N)} ${A.u}. Chaque année, ${A.par} libère en moyenne ${fr(e)} tonne${e >= 2 ? "s" : ""} de ${du(A.g)}.`,
+      enonce: `On étudie ${A.n}. ${INVENTE}<br><b>Figure a.</b> D’où vient le ${du(A.g)} de l’air ?${tab(["Source", "Part"], [[Maj(A.n), `${s} %`], [Maj(A.autres[0]), `${s2} %`], ["Autres sources", `${100 - s - s2} %`]])}<b>Figure b.</b> Le ${du(A.g)} de l’air, en UA.${tab([String(y0), "2020"], [[v0, v1]])}<b>Figure c.</b> La part de chaque gaz au réchauffement.${tab(["CO₂", "Méthane", "Autres gaz"], [[`${pc} %`, `${pm} %`, `${100 - pc - pm} %`]])}<b>Donnée.</b> En 2020, une région compte ${fr(N)} ${A.u}. Chaque année, ${A.par} libère en moyenne ${fr(e)} tonne${e >= 2 ? "s" : ""} de ${du(A.g)}.`,
       questions: [
         { type: "nombre", q: "Quelle masse de ce gaz la région libère-t-elle en un an ?", reponse: rep, tol: { rel: 0.02 }, unite: "tonnes", indice: "Combien pour un ? Et pour tous ?", pieges: [{ v: Math.round(N / e), fb: "Tu as divisé. Chacun ajoute sa part : on multiplie.", erreur: X.calcul }, { v: rep * 10, fb: "Recompte les zéros.", erreur: X.calcul }, { v: rep / 10, fb: "Recompte les zéros.", erreur: X.calcul }].filter((q) => Math.abs(q.v - rep) > 0.05 * rep) },
         qcm(h, `Quelle phrase relie ${A.n} au réchauffement, avec les figures a et c ?`, [
-          [`${s} % de ce gaz vient de là, et il compte pour ${p} % du réchauffement`, true, "Oui : le gaz est le maillon commun aux deux figures."],
-          [`${s} % de ce gaz vient de là, et il compte pour ${po} % du réchauffement`, false, `${po} %, c’est la part du ${du(A.o)}. Quel gaz la figure a étudie-t-elle ?`, X.gaz],
-          [`${s} % du réchauffement vient de là, et ${p} % des autres sources`, false, "La figure a parle des sources d’un gaz, pas du réchauffement. Relis son titre.", X.figure]], "Quel gaz trouve-t-on dans les deux figures ?"),
+          [`${s} % de ce gaz vient de là, et il compte pour ${p} % du réchauffement`, true, "Oui : le gaz est le maillon commun aux deux figures."],
+          [`${s} % de ce gaz vient de là, et il compte pour ${po} % du réchauffement`, false, `${po} %, c’est la part du ${du(A.o)}. Quel gaz la figure a étudie-t-elle ?`, X.gaz],
+          [`${s} % du réchauffement vient de là, et ${p} % des autres sources`, false, "La figure a parle des sources d’un gaz, pas du réchauffement. Relis son titre.", X.figure]], "Quel gaz trouve-t-on dans les deux figures ?"),
         qcm(h, "Quelle mesure agit sur la cause étudiée ici ?", [[A.m, true, "Oui : elle réduit le gaz que cette activité libère."], ...HORS.map(([t, f]) => [t, false, f, X.cible])], "Quel gaz faut-il réduire, et d’où vient-il ?"),
       ],
-      correction: [{ t: `${fr(N)} × ${fr(e)} = ${fr(rep)} tonnes par an.` }, { t: `${Maj(A.n)} donne ${s} % du ${du(A.g)} de l’air (a). Ce gaz passe de ${v0} à ${v1} UA (b). Il compte pour ${p} % du réchauffement (c).` }, { t: `La relation : ${A.plus} → plus de ${du(A.g)} dans l’air → le réchauffement s’accentue.` }, { t: `Une mesure : ${A.m[0].toLowerCase()}${A.m.slice(1)}.` }],
+      correction: [{ t: `${fr(N)} × ${fr(e)} = ${fr(rep)} tonnes par an.` }, { t: `${Maj(A.n)} donne ${s} % du ${du(A.g)} de l’air (a). Ce gaz passe de ${v0} à ${v1} UA (b). Il compte pour ${p} % du réchauffement (c).` }, { t: `La relation : ${A.plus} → plus de ${du(A.g)} dans l’air → le réchauffement s’accentue.` }, { t: `Une mesure : ${A.m[0].toLowerCase()}${A.m.slice(1)}.` }],
     };
   },
 };
@@ -176,9 +176,9 @@ const AVIS = [
     pour: `les émissions sont passées de ${a} à ${b} t par an, et le remplaçant ne détruit pas l’ozone`, contre: `il reste ${b} t émises par an, et le remplaçant coûte ${p} fois plus cher`,
     vP: "la planète est notre bien commun, et chacun doit faire un effort pour elle", vC: "les gouvernements promettent beaucoup, et rien ne change jamais vraiment", neutre: `on émettait ${a} t par an, puis ${b} t, et le remplaçant dure ${v} ans dans l’air`, aP: `Les émissions : ${a} t, puis ${b} t par an`, aC: `Le prix du remplaçant : ${p} fois plus cher` }; },
   (h) => { const a = h.int(80, 92), k = h.int(20, 35), t = h.int(3, 6), r = h.int(40, 80); return {
-    s: "Une cimenterie veut capter son CO₂ et le stocker sous terre.", D1: tab(["CO₂ émis par l’usine (kt/an)", ""], [["Sans captage", r * 10], ["Avec captage", Math.round((r * 10 * (100 - a)) / 100)]]), D2: tab(["Le captage", ""], [["Énergie en plus", `${k} %`], ["Coût", `${t} millions de dirhams par an`]]),
-    pour: `les émissions passent de ${r * 10} à ${Math.round((r * 10 * (100 - a)) / 100)} kt par an, même si le coût est de ${t} millions`, contre: `il faut ${k} % d’énergie en plus et ${t} millions de dirhams chaque année`,
-    vP: "la technique est moderne, et il faut faire confiance aux ingénieurs de l’usine", vC: "cette idée paraît dangereuse, et personne n’en veut près de chez soi", neutre: `l’usine émet ${r * 10} kt de CO₂ par an sans captage, et le captage coûte ${t} millions`, aP: `Les émissions : ${r * 10} kt, puis ${Math.round((r * 10 * (100 - a)) / 100)} kt par an`, aC: `L’énergie : ${k} % en plus` }; },
+    s: "Une cimenterie veut capter son CO₂ et le stocker sous terre.", D1: tab(["CO₂ émis par l’usine (kt/an)", ""], [["Sans captage", r * 10], ["Avec captage", Math.round((r * 10 * (100 - a)) / 100)]]), D2: tab(["Le captage", ""], [["Énergie en plus", `${k} %`], ["Coût", `${t} millions de dirhams par an`]]),
+    pour: `les émissions passent de ${r * 10} à ${Math.round((r * 10 * (100 - a)) / 100)} kt par an, même si le coût est de ${t} millions`, contre: `il faut ${k} % d’énergie en plus et ${t} millions de dirhams chaque année`,
+    vP: "la technique est moderne, et il faut faire confiance aux ingénieurs de l’usine", vC: "cette idée paraît dangereuse, et personne n’en veut près de chez soi", neutre: `l’usine émet ${r * 10} kt de CO₂ par an sans captage, et le captage coûte ${t} millions`, aP: `Les émissions : ${r * 10} kt, puis ${Math.round((r * 10 * (100 - a)) / 100)} kt par an`, aC: `L’énergie : ${k} % en plus` }; },
 ];
 const ex6 = {
   id: "opinion", titre: "Donner son avis, avec des données", niveau: 3, capacites: ["svt-pc 3.2.5", "svt-pc 3.3.5", "svt-pc 3.3.6"], erreurs: [X.avis, X.sansavis, X.figure],

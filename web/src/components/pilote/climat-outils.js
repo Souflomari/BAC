@@ -1,7 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 /**
- * « Une Terre à −18 °C » (climat, SVT, Sciences Physiques) : les nombres, le modèle de température et l'écriture des scènes.
+ * « Une Terre à −18 °C » (climat, SVT, Sciences Physiques) : les nombres, le modèle de température et l'écriture des scènes.
  *
  * Toute valeur affichée ou comparée sort d'ici : la leçon, ses scènes et ses exercices lisent les mêmes données. Les données des
  * sujets sont recopiées de docs/sujets/svt/matieres-organiques-pc.md (second lecteur passé). « lu » : valeur lue sur une courbe ou une barre ;
@@ -22,7 +22,7 @@ export function fr(v, d = 2) {
 export const fr1 = (v) => Number(v).toFixed(1).replace("-", "−").replace(".", ",");
 
 /* ---------- la température ---------- */
-/** albédo 0,294 : voisin de 0,3, arrêté par nous pour retrouver les −18 °C du calcul classique */
+/** albédo 0,294 : voisin de 0,3, arrêté par nous pour retrouver les −18 °C du calcul classique */
 export const TERRE = { S: 1361, A: 0.294, sigma: 5.670374e-8, vue: 15, nue: -18 };
 /** a : la part des infrarouges du sol que l'atmosphère absorbe, de 0 à 1 ; rend des °C */
 export const temperature = (a) => ((TERRE.S * (1 - TERRE.A)) / (4 * TERRE.sigma * (1 - a / 2))) ** 0.25 - 273.15;
@@ -94,8 +94,9 @@ export const TABLES = {
   accident: { ti: "Deux accidents nucléaires", su: "document 3 du sujet", cols: ["Rejets (PBq)", "Tchernobyl", "Fukushima"], rows: [...REJETS.map(([n, a, b]) => ({ l: n, c: [fr(a), fr(b)] })), { l: "Cancers (Tchernobyl)", c: ["Cas estimés", "Décès estimés"], tete: 1 }, ...CANCERS.map(([n, a, b]) => ({ l: n, c: [fr(a), fr(b)] }))] },
   cfc: { ti: "Après l’accord de Copenhague", su: "documents 4 et 5 du sujet", cols: ["Wallonie, en tonnes", "1995", "2004"], rows: [{ l: "Émissions de CFC", c: [fr(WALLONIE[1995]), fr(WALLONIE[2004])] }, { l: "Composé", c: ["Durée de vie (ans)", "Destruction de l’ozone (UA)"], tete: 1 }, ...REMPLACANTS.map(([n, a, b]) => ({ l: n, c: [fr(a), fr(b)] }))] },
   choix: { ti: "Les trois documents", su: "ce que tu peux citer", cols: ["Document", "Ce qu’il montre"], rows: [
-    { l: "1. Le monde", c: [`${fossiles()} % d’électricité fossile, très émettrice de CO₂`] },
-    { l: "2. Le Maroc", c: [`fossile : ${MAROC[2015]} % en 2015, ${MAROC[2020]} % attendus en 2020`] },
+    { l: "1. Le monde", c: [`${fossiles()} % d’électricité fossile, très émettrice de CO₂`] },
+    { l: "1. Le nucléaire", c: [`${ELEC[4][2]} g de CO₂ par kWh ; charbon : ${ELEC[0][2]}`] },
+    { l: "2. Le Maroc", c: [`fossile : ${MAROC[2015]} % en 2015, ${MAROC[2020]} % attendus en 2020`] },
     { l: "2. Ses projets", c: ["soleil, vent et eau"] },
     { l: "3. Des accidents", c: ["iode et césium rejetés, cancers et décès"] }] },
 };
@@ -136,7 +137,7 @@ export function outilsClimat(ctx) {
     return gg;
   }
   /** un hasard à graine fixe : les points sont toujours aux mêmes places */
-  function graine(s) { let x = s; return () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; }; }
+  function graine(s) { let x = s; return () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; }; }
   /** couper une phrase en lignes d'au plus `n` caractères */
   function coupe(s, n) { const L = []; let l = ""; String(s).split(" ").forEach((m) => { if (l && (l + " " + m).length > n) { L.push(l); l = m; } else l = l ? `${l} ${m}` : m; }); if (l) L.push(l); return L; }
   /** un texte sur plusieurs lignes, centré en hauteur sur y */
