@@ -138,11 +138,12 @@ les deux exploitations de documents 0,5 chacune.
 | Eutrophisation (définir, ordonner, cause) | 16 R, 19 R, 21 R (deux fois), 23 N, 25 R |
 | Effet de serre (définir, ordonner, cause, rayonnement absorbé) | 16 R, 19 R, 20 N, 23 N, 24 N, 24 R |
 | Lixiviat (définir, conséquence) | 16 R, 19 R, 23 N, 25 R |
-| Compostage, méthanisation ou biogaz | 16 R, 19 R, 20 N, 21 R, 24 N, 25 R |
-| Incinération | 20 N, 21 R, 24 R, 25 R |
+| Compostage, méthanisation ou biogaz | 16 R, 19 R, 20 N, 21 R, 23 N, 24 N, 25 R |
+| Incinération | 16 R (corrigé), 20 N, 21 R, 23 N, 24 R, 25 R |
 | Tri, recyclage | 16 R, 20 N, 21 R, 23 N, 24 N |
 | Ordures du Maroc : humidité, matière organique | 20 N, 24 R |
-| Enfouissement en casiers | 25 R |
+| Enfouissement, décharge contrôlée | 20 N (corrigé), 23 N, 25 R |
+| Mesures pour les eaux souterraines ou contre le CO₂ | 20 N, 25 R |
 | DBO₅, DCO, indice biotique, IBQS | 16 R, 19 R, 21 R, 25 R |
 | Ozone : couche, trou, ozone troposphérique | 16 R, 19 R, 21 R (deux fois), 23 N, 25 R |
 | Pluies acides ; oxydes d'azote | 16 R, 19 R, 21 R |
@@ -181,10 +182,12 @@ Corrigé, extraits. Q1 : « La matière organique : faible diminution de son pou
 composantes (0,25 chacune) ; « Les ordures ménagères constituent une menace pour l'environnement au Maroc vu la variété de sa composition et son
 enrichissement par le plastique et les métaux qui demandent une longue durée pour leur décomposition dans la nature » (0,5). Q2 : 0,25 + 0,25, puis
 « Les ordures ménagères au Maroc sont caractérisés par leur richesse en matière organique et par leur taux élevé d'humidité » (0,5). Q3 : « le
-compostage et la bio- méthanisation » (0,5). Q5 : « La diminution de la DBO5 des lixiviats aérés est due à leur oxygénation (aération) d'où
+compostage et la bio- méthanisation » (0,5). Q4 : « DBO5 : diminution rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins » (0,5) ; « DCO : diminution
+rapide de sa concentration dans les lixiviats aérés par rapport aux lixiviats témoins où le DCO diminue légèrement après le 10ème jour » (0,5). Lu sur l'image : DBO₅ de 43 000 mg/L au départ à
+environ 6 000 (aéré) et 32 000 (témoin) au 20ᵉ jour ; DCO de 71 000 à environ 10 000 et 54 000. Q5 : « La diminution de la DBO5 des lixiviats aérés est due à leur oxygénation (aération) d'où
 l'augmentation de l'activité des microorganismes aérobies qui oxydent la matière organique » (0,5).
 
-### 2022 R, exercice 4 (RS 34F, p. 4 et 5 ; RR 34F, p. 3 et 4)
+### 2022 R, exercice 3 (RS 34F, p. 4 et 5 ; RR 34F, p. 3 et 4)
 
 Document 1 (b), oued Boufekrane, S₁ en amont et S₂ en aval de la décharge : DBO₅ 8 et 300 ; DCO 30 et 900 ; O₂ dissous 4,5 et 0,5 (mg/L).
 
@@ -318,6 +321,12 @@ Corrigé 3 : « L'utilisation d'énergie nucléaire compte un risque de la libé
 
 ### Items de la première partie, les plus instructifs
 
+- 2020 N, choix 1, III : « Proposez deux mesures appropriées pour réduire l'impact des déchets ménagers sur les eaux souterraines. (1pt) » Corrigé : « Implantation de décharges contrôlées respectant les normes de protection de l'environnement. » ; « Traitement du lixiviat. » ; « Traitement des eaux usées. » (deux, 0,5 chacune)
+- 2025 R, II : « Citer deux solutions permettant de réduire l'impact de la pollution par le CO2 sur l'environnement. (1 pt) » Corrigé : « Utilisation des énergies renouvelables. » ; « Plantation des arbres ( Augmenter la superficie des espaces verts) »
+- 2025 R, corrigé I : incinération, « Technique de traitement des déchets qui consiste à les brûler dans des fours. Elle permet de réduire le volume des déchets et de produire de l'énergie électrique » ; lixiviat, « Liquide résiduel, issu de l'infiltration de l'eau à travers les déchets, enrichi de polluants organiques , de métaux lourds et de microbes. »
+- 2016 R, III-1 : « L'infiltration du lixiviat dans le sol provoque : » (d, « la pollution des nappes phréatiques. ») ; III-4 : « E1 : transport des colis de déchets triés vers les unités de recyclage. E2 : collecte des déchets. E3 : tri des déchets à la maison. E4 : déchargement des déchets au niveau des centres de tri. E5 : tri au niveau des centres de tri. » (a, « E3 → E2 → E4 → E5 →E1. »)
+- 2020 N, IV : « b- Se produit en anaérobie sous l'action des microorganismes qui décomposent la matière organique par fermentation. » (biogaz) ; « c- Se produit en aérobie sous l'action des microorganismes qui oxydent la matière organique. » (compostage)
+- 2025 R, III-2 : « La technique d'enfouissement des déchets vise : » (c, « le dépôt des déchets dans des casiers pour éviter la pollution de l'environnement. »)
 - 2016 R, IV : « 3- Les pluies acides résultent de l'augmentation du taux des oxydes d'azote et des oxydes de soufre dans l'atmosphère. » (vrai) ; « 4- L'amincissement de la couche d'ozone résulte de la réaction de l'ozone avec le dioxyde de carbone. » (faux)
 - 2019 R, III : « 1- Le biogaz résulte de l'oxydation des déchets organiques en anaérobie sous l'action des microorganismes. » (vrai) ; « 4- La demi-vie est le temps au bout duquel toute la matière radioactive est désintégrée. » (faux)
 - 2025 R, IV : « 2. La pollution des eaux par la matière organique entraîne une augmentation du taux de dioxygène dissous. » (faux) ; « 4. Les déchets nucléaires peuvent être classés selon leur activité radioactive et leur durée de vie. » (vrai)

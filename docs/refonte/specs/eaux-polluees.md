@@ -350,7 +350,7 @@ E1 à E4 et E6 viennent de la bible (M2, M4). E5, E7 à E10 sont de nous, d'apr�
 | Sujet | Rôle | État |
 |---|---|---|
 | 2018 N, exercice 3, Q1a | premier geste, exemple commenté (`reference`) | extrait lu une fois |
-| 2022 R, exercice 4, Q1 | exemple commenté : norme puis chaîne (`grille`, `chaine`) | extrait lu une fois |
+| 2022 R, exercice 3, Q1 | exemple commenté : norme puis chaîne (`grille`, `chaine`) | extrait lu une fois |
 | 2025 N, exercice 3 | l'élève choisit les lignes (`sante`, `bac-puits` à `bac-mesures`) | extrait lu une fois ; barres du document 1 à ± 5 |
 | 2018 N, Q2 | retour de l'énigme | extrait lu une fois |
 | 2026 R, exercice 3, Q2 et Q4 | l'élève seul | corrigé introuvable : réponses déduites, à marquer « indicatif » |
