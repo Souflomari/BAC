@@ -52,6 +52,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "oscillateur-elastique": "L’oscillateur élastique",
   dechets: "Les ordures ménagères",
   denombrement: "Compter un tirage",
+  conditionnelles: "Sachant que…",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;

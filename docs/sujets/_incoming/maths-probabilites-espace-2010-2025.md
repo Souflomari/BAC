@@ -1,6 +1,10 @@
 # Probabilités et géométrie dans l'espace : 18 exercices transcrits du scan (sas)
 
-> **Statut : non vérifié par un second lecteur, sauf la géométrie de 2018, 2022, 2023 et 2024 (rattrapages), notée sous leur titre.** Transcrit le 24 décembre 2026 pour les six plans de
+> **Second lecteur passé le 24 décembre 2026, mot pour mot sur les images, pour une partie seulement.** Probabilités : SExp 2018 rattrapage
+> (ex. 3), SExp 2022 rattrapage (ex. 4), SExp 2025 normale (ex. 3), conformes sauf un point final ajouté dans 2018 et dans 2025, retiré ici.
+> Géométrie : 2018, 2022, 2023 et 2024 (rattrapages), notée sous leur titre.
+>
+> **Statut du reste du fichier : non vérifié par un second lecteur.** Transcrit le 24 décembre 2026 pour les six plans de
 > [`demande-probabilites-espace.md`](../../refonte/specs/demande-probabilites-espace.md). Chaque page a été lue deux fois par la même
 > séance, et chaque valeur imprimée a été recalculée par script (dénombrement complet des tirages, calcul formel pour la géométrie) : toutes
 > concordent. Ce n'est pas la vérification indépendante que demande le [`README.md`](README.md) ; elle reste à faire avant toute banque.
@@ -49,7 +53,7 @@
 - 4) a) (0,25) Calculer $d(\Omega,(P))$
 - b) (0,75) Montrer que le plan $(P)$ est tangent à la sphère $(S)$ en un point que l' on déterminera .
 
-**Exercice 3 : (3 points )** Une urne contient 12 boules indiscernables au toucher : 3 boules de couleur rouge portant chacune le nombre 1 , et 3 boules de couleur rouge portant chacune le nombre 2 , et 6 boules de couleur verte portant chacune le nombre 2. On tire au hasard et simultanément deux boules de l'urne. On considère les événements suivants : $A$ : "Obtenir deux boules portant le même nombre " ; $B$ : "Obtenir deux boules de couleurs différentes " ; $C$ : "Obtenir deux boules portant deux nombres dont la somme est égale à 3"
+**Exercice 3 : (3 points )** Une urne contient 12 boules indiscernables au toucher : 3 boules de couleur rouge portant chacune le nombre 1 , et 3 boules de couleur rouge portant chacune le nombre 2 , et 6 boules de couleur verte portant chacune le nombre 2 *(fin de ligne, sans point sur le scan)* On tire au hasard et simultanément deux boules de l'urne. On considère les événements suivants : $A$ : "Obtenir deux boules portant le même nombre " ; $B$ : "Obtenir deux boules de couleurs différentes " ; $C$ : "Obtenir deux boules portant deux nombres dont la somme est égale à 3"
 - 1) (1,5) Montrer que $p(A)=\frac{13}{22}$ et $p(B)=\frac{6}{11}$ et calculer $p(C)$
 - 2) a) (0,5) Montrer que $p(A\cap B)=\frac{3}{11}$
 - b) (0,5) Les événements $A$ et $B$ sont – ils indépendants ? Justifier la réponse.
@@ -139,7 +143,7 @@
 - c) (0,25) Montrer que $d(O,(ABM))=\dfrac{2|m|}{\sqrt{4+2m^2}}$
 - 4) (0,5) Le plan $(ABM)$ coupe la sphère $(S)$ suivant un cercle $(\Gamma_m)$ de rayon $r$. Montrer que $r=\sqrt{2+\dfrac{4}{2+m^2}}$ et déduire que $\sqrt2<r\le2$ , pour tout $m\in\mathbb R$
 
-**Exercice 3 (2.5 points) :** Une urne contient six boules indiscernables au toucher : Quatre boules blanches numérotées : 0 ; 1 ; 1 ; 1 et deux boules noires numérotées : 0 ; 1. On tire au hasard et simultanément deux boules de l'urne. On considère les évènements suivants : $A$ « Les deux boules tirées portent le numéro 1 » $B$ « Les deux boules tirées sont de même couleur »
+**Exercice 3 (2.5 points) :** Une urne contient six boules indiscernables au toucher : Quatre boules blanches numérotées : 0 ; 1 ; 1 ; 1 et deux boules noires numérotées : 0 ; 1 *(fin de ligne, sans point sur le scan)* On tire au hasard et simultanément deux boules de l'urne. On considère les évènements suivants : $A$ « Les deux boules tirées portent le numéro 1 » $B$ « Les deux boules tirées sont de même couleur »
 - 1) a) (0,5) Montrer que $p(A)=\frac25$
 - b) (0,5) Montrer que $p(B)=\frac{7}{15}$
 - c) (0,5) Les évènements $A$ et $B$ sont – ils indépendants ? justifier.
