@@ -68,6 +68,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "genetique-humaine", matiere: "svt", chapitre: "genetique-humaine", titre: "Arbres, hérédité liée au sexe, caryotypes", filieres: ["svt", "sm-a"] },
   { cle: "biometrie", matiere: "svt", chapitre: "genetique-populations", titre: "La biométrie (SM-A)", filieres: ["sm-a"] },
   { cle: "genetique-populations", matiere: "svt", chapitre: "genetique-populations", titre: "L’équilibre de Hardy-Weinberg", filieres: ["svt", "sm-a"] },
+  { cle: "dechets", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les ordures ménagères", filieres: ["pc"] },
 ];
 
 export function pilotesDuChapitre(matiere: SubjectId, chapitre: string): LeconPilote[] {

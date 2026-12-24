@@ -1,0 +1,32 @@
+/* Leçon « Le gaz du marais » (les ordures ménagères) : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="dechets"] ; couleurs : jetons seulement. */
+
+/* texte de scène : la taille vient de la scène (grande, elle se lit au téléphone) */
+.pilote[data-pilote="dechets"] [data-pilote-scene] .de-l { font-weight: 600; }
+.pilote[data-pilote="dechets"] [data-pilote-scene] .de-g { font-weight: 700; }
+.pilote[data-pilote="dechets"] [data-pilote-scene] .de-p { font-weight: 400; }
+
+/* les blocs à choisir : en contour, le noir plein est réservé à « Suivant » */
+.pilote[data-pilote="dechets"] .de-chips { display: grid; gap: 8px; }
+.pilote[data-pilote="dechets"] .de-chip.ctl-btn { font: 600 1rem/1.35 var(--font-ui); min-height: 48px; margin: 0; padding: 8px 14px; text-align: left; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="dechets"] .de-chip.ctl-btn:hover:not(:disabled) { background: var(--color-surface-container-low); }
+.pilote[data-pilote="dechets"] .de-chip.ctl-btn:disabled { opacity: .4; cursor: default; }
+.pilote[data-pilote="dechets"] .de-chip.ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="dechets"] .de-chip.de-place { text-decoration: line-through; }
+/* la phrase qui s'écrit */
+.pilote[data-pilote="dechets"] .de-phrase { margin: 12px 0 0; padding: 12px 14px; min-height: 48px; background: var(--color-surface-container-low); font-size: 1.0625rem; line-height: 1.5; }
+
+/* les lignes d'un sujet ou d'un corrigé, une copie ligne à ligne */
+.pilote[data-pilote="dechets"] .de-src { margin: 12px 0 0; font-size: 0.9375rem; color: var(--color-text-secondary); }
+.pilote[data-pilote="dechets"] .de-cite { margin: 6px 0 10px; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="dechets"] .de-cite p { margin: 4px 0; }
+.pilote[data-pilote="dechets"] .deriv .m.de-ligne { font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.45; overflow: visible; white-space: normal; }
+.pilote[data-pilote="dechets"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="dechets"] .apres p { margin: 6px 0; }
+
+/* la liste à cocher, devant la feuille de l'élève */
+.pilote[data-pilote="dechets"] .de-liste { margin: 6px 0 12px; padding: 0; list-style: none; }
+.pilote[data-pilote="dechets"] .de-liste label { display: flex; gap: 10px; align-items: center; min-height: 40px; font-size: 1rem; line-height: 1.4; cursor: pointer; }
+.pilote[data-pilote="dechets"] .de-liste input { flex: none; width: 20px; height: 20px; accent-color: var(--color-text-primary); }
+.pilote[data-pilote="dechets"] .de-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="dechets"] .de-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }

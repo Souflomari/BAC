@@ -1,0 +1,22 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "boue": "Oublie un fruit dans un sac pendant un mois. Il change, il coule, il sent. Quelque chose le mange, trop petit pour être vu. Au fond du marais, il y a aussi de quoi manger. Demande-toi qui en profite.",
+  "metaux": "Suis la ligne des métaux avec ton doigt, de gauche à droite. Lève-le quand il monte, baisse-le quand il descend. Combien de fois as-tu changé de sens ? Ta phrase doit raconter tout le trajet de ton doigt, pas seulement un bout.",
+  "risque": "Imagine que tu enterres un objet de chaque tas dans ton jardin. Ton arrière-petit-enfant creuse au même endroit. Que trouve-t-il encore ? La grosseur du tas ne compte pas ici. Cherche la colonne qui parle de temps.",
+  "deduire": "Un médecin lit 40 sur un thermomètre. Il ne répète pas « 40 » : il dit « forte fièvre ». Il a comparé avec la normale, puis il a donné le sens. Fais pareil avec les barres du Maroc, sans leur faire dire ce qu’elles ne mesurent pas.",
+  "nommer": "Cache tous les mots de la définition, sauf deux : « aérobie » et « microorganismes ». Le second élimine les techniques sans êtres vivants. Le premier choisit entre les deux bacs : lequel laisse entrer l’air ?",
+  "bruler": "Mets une casserole d’eau sur le feu. Tant qu’il reste de l’eau, le feu travaille pour elle. Remplace la casserole par un sac trempé : à quoi sert le début du feu ? Regarde ensuite ce qui reste pour l’usine.",
+  "lequel": "Pose deux questions à chaque sac. Un feu y prendrait-il facilement ? Des microbes y trouveraient-ils à manger et à boire ? Un sac dit oui à la première question, l’autre dit oui à la seconde.",
+  "rappel": "Serre une éponge pleine d’eau dans ta main : reste-t-il des trous pour l’air ? Le tas est pareil. Souviens-toi de l’autre endroit de la leçon où des feuilles étaient trempées, sans air. Qu’est-ce qui en montait ?",
+  "tri": "Suis une canette vide. Elle est dans ta cuisine. Un camion passe. Il arrive quelque part et se vide. Des gens trient. Un autre camion repart. Écris le numéro de chaque moment, puis cherche ta suite.",
+  "cendres": "Brûle une feuille de papier dans ta tête. Regarde en haut : que vois-tu monter ? Regarde en bas : que reste-t-il ? Une grande usine fait la même chose, avec beaucoup plus de matière.",
+  "probleme": "Lis chaque phrase à voix haute. L’une affirme déjà une réponse. Une autre demande ton avis. Une seule donne envie de prélever de l’eau et de mesurer. C’est celle-là que cherche un scientifique.",
+  "casier": "Pense à un objet que tu enfermes dans une boîte pour qu’il ne salisse rien. Tu ne t’en sers pas : tu le tiens à l’écart. Lis les quatre propositions. Laquelle parle de tenir à l’écart, et non de gagner quelque chose ?",
+  "mesures": "Un robinet fuit sur ton plancher. Tu peux poser un tapis, quitter la pièce, ou mettre une bassine et la vider. Une seule solution protège le plancher. Ici, le plancher, c’est l’eau souterraine.",
+  "bac-verbes": "Un ami te dit : « Achète du pain et poste cette lettre. » Tu comptes deux choses à faire avant de sortir. Fais pareil avec la question : entoure ce qu’on te demande de faire. Tu sauras combien de réponses écrire.",
+  "bac-valoriser": "Reviens aux deux bacs d’épluchures. Ils partaient de la même matière, et chacun donnait quelque chose d’utile. Les ordures du document leur ressemblent-elles ? Écarte ensuite toute réponse où l’on ne récupère rien.",
+  "dbo": "Une classe commande 40 repas. Une autre en commande 2. Le nombre de repas ne dit pas ce qu’il y a dans la cuisine : il dit combien de personnes ont faim. La DBO₅ est une commande de dioxygène. Que dit une très grosse commande ?",
+  "seul-comparer": "Prends deux feuilles : écris « Marrakech » sur l’une, « Rabat » sur l’autre. Recopie un même métal sur les deux. Ta phrase doit parler des deux feuilles, et dire laquelle a le plus grand nombre.",
+  "seul-expliquer": "Suis un seul atome de chrome, de l’atelier jusqu’au jus de la décharge. À chaque arrêt, cherche la phrase du document qui le dit. Si le document ne parle pas d’un arrêt, barre-le.",
+  "definir": "Imagine que ton lecteur n’a jamais vu ce liquide. Il te pose trois questions : c’est quoi ? ça vient d’où ? il y a quoi dedans ? Passe chaque phrase à ces trois questions, et garde celle qui répond aux trois.",
+};

@@ -52,6 +52,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   biometrie: () => import("./biometrie.js"),
   cycles: () => import("./cycles.js"),
   "mouvement-plan": () => import("./mouvement-plan.js"),
+  dechets: () => import("./dechets.js"),
 };
 
 /** Les gabarits générés de la leçon ; une liste vide pour un nom inconnu. */

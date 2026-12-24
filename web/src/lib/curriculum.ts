@@ -228,6 +228,8 @@ const SVT: Subject = {
         { slug: "genetique-populations", title: "La génétique des populations", filieres: ["svt", "sm-a"] },
       ],
     },
+    // Filière Sciences Physiques : des leçons seulement (`pilotes.ts`), pas de chapitre de cours.
+    { title: "Utilisation des matières organiques et inorganiques", chapters: [] },
     {
       title: "Immunologie",
       chapters: [
