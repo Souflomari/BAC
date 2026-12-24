@@ -80,7 +80,7 @@ Le pouvoir de réchauffement chiffré de chaque gaz : en fiche, aucun sujet ne l
 
 Les diagrammes circulaires de 2017 R et 2022 N se redessinent en bâtons ou en tableau : aucune scène circulaire n'existe, et on n'en demande pas.
 
-`serre`, paramètre `a` (0 à 1) : la part des infrarouges du sol que l'atmosphère absorbe. **Modèle à une couche** : T = [S(1 − A) / (4σ(1 − a/2))]^(1/4), S = 1361 W/m², A = 0,294 (avec 0,30, le modèle donne −18,6 °C et l'écran contredirait le titre).
+`serre`, paramètre `a` (0 à 1) : la part des infrarouges du sol que l'atmosphère absorbe. **Modèle à une couche** : T = [S(1 − A) / (4σ(1 − a/2))]^(1/4), S = 1361 W/m², A = 0,294 (albédo voisin de 0,3, arrêté par nous pour retrouver −18 °C ; avec 0,30, le modèle donne −18,6 °C et l'écran contredirait le titre).
 
 | a | Température moyenne au sol |
 |---|---|
