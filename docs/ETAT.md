@@ -18,8 +18,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
   - maths, 15 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM) ;
-  - physique-chimie, 18 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
-    rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, cinetique, transformations-non-totales, acides-bases, dosage,
+  - physique-chimie, 19 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+    rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique, cinetique, transformations-non-totales, acides-bases, dosage,
     evolution-spontanee ;
   - SVT, 14 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A),
@@ -47,7 +47,7 @@ dit quand une leçon est finie.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC),
-   `dechets` et `eaux` (SVT, filière PC) sont faites ; `climat` est en cours.
+   `dechets` et `eaux` (SVT, filière PC), `oscillateur-elastique` (première de sept leçons sur la fin de la mécanique) sont faites ; `climat` est en cours.
    **Probabilités et géométrie dans l'espace** (maths, encore à l'ancien format sur le site) : six plans prêts, partis de
    [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
    [`denombrement`](refonte/specs/denombrement.md) (en cours), puis [plans et sphères](refonte/specs/geometrie-plans-spheres.md),

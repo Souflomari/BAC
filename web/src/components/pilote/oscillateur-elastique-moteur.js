@@ -623,7 +623,7 @@ return monterLecon(root, (ctx) => {
 <label><span><i>K</i></span><input id="oe-k" type="range" min="0" max="${REG.K.length - 1}" step="1" value="${REG.K.indexOf(CIB.K)}" aria-label="Raideur, en newtons par mètre"><output id="oe-ko" for="oe-k"></output></label>
 <label><span><i>X</i><sub>m</sub></span><input id="oe-x" type="range" min="0" max="${REG.X.length - 1}" step="1" value="1" aria-label="Amplitude, en centimètres"><output id="oe-xo" for="oe-x"></output></label></div>
 <p class="oe-res" id="oe-res" aria-live="polite"></p>
-<div class="ctl-btns"><button type="button" class="ctl-btn alt" id="oe-go">Lâcher le solide</button></div>
+<div class="ctl-btns"><button type="button" class="ctl-btn" id="oe-plus">Ajoute 50 g</button><button type="button" class="ctl-btn alt" id="oe-go">Lâcher le solide</button></div>
 <p class="small" id="oe-etat" aria-live="polite"></p>
 <p class="say fort" id="oe-fort" hidden>L’amplitude change la hauteur de la courbe, jamais son rythme.</p></div>`,
       init() {
@@ -640,6 +640,7 @@ return monterLecon(root, (ctx) => {
         };
         const geste = () => { ctx.stop(); maj(); };
         for (const i of [im, ik, xi]) i.addEventListener("input", geste);
+        $("#oe-plus").addEventListener("click", () => { im.value = String((Number(im.value) + 1) % REG.m.length); geste(); });
         go.addEventListener("click", () => { ctx.stop(); sc.p.av = 0; sc.render(); ctx.tween(sc, { av: 1 }, 4000); });
         maj();
       },

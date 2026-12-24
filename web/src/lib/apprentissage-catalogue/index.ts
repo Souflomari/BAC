@@ -53,6 +53,7 @@ import { CYCLES } from "./cycles";
 import { EAUX } from "./eaux";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
+import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
 import { DECHETS } from "./dechets";
 
 export const LECONS: CatalogueLecon[] = [
@@ -103,6 +104,7 @@ export const LECONS: CatalogueLecon[] = [
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
   DECHETS,
+  OSCILLATEUR_ELASTIQUE,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
