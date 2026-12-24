@@ -273,6 +273,7 @@ entries:
       L'exercice complet vaut 2,5 points. Sa question 2, sur l'équation différentielle (1 point), est dans la banque de la leçon « Équations différentielles ».
     questions:
       - id: q1a
+        numero: "1-a"
         stem: |-
           **(0,75 pt)** Vérifier que $x \mapsto xe^x$ est une primitive de la fonction $h$ sur $\mathbb{R}$ ; puis calculer $I = \displaystyle\int_{-1}^0 h(x)\,dx$
         reasoning: |-
@@ -289,6 +290,7 @@ entries:
           - math: 'I = 0 - \bigl(-e^{-1}\bigr) = e^{-1} = \dfrac{1}{e}'
             note: "En 0, x fois e^x vaut 0 ; en -1, il vaut -1/e. Donc I = 0 moins (-1/e) = 1/e."
       - id: q1b
+        numero: "1-b"
         stem: |-
           **(0,75 pt)** À l'aide d'une intégration par parties calculer $J = \displaystyle\int_{-1}^0 (x+1)^2 e^x\, dx$
         reasoning: |-
@@ -394,6 +396,7 @@ entries:
       La suite $(w_n)$ remplace chaque terme $\frac{n}{n^2+k^2}$ par $e^{\frac{n}{n^2+k^2}} - 1$. Comme $e^t - 1 \approx t$ quand $t$ est petit, on devine que $w_n$ et $u_n$ finissent par se confondre, mais deviner ne suffit pas : les questions 2 à 5 construisent, marche après marche, la majoration de l'écart.
     questions:
       - id: q1-a
+        numero: "1-a"
         stem: |-
           **(0,25 pt)** Calculer l'intégrale : $\displaystyle\int_0^1 \frac{1}{1+x^2}\, dx$
         reasoning: |-
@@ -422,6 +425,7 @@ entries:
           - math: '\arctan(1) = \dfrac{\pi}{4},\qquad \arctan(0) = 0 \qquad\Longrightarrow\qquad \int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x = \dfrac{\pi}{4}'
             note: "tan(pi/4) = 1 et tan(0) = 0, avec pi/4 dans l'intervalle de définition de arctan."
       - id: q1-b
+        numero: "1-b"
         stem: |-
           **(0,5 pt)** Pour tout entier $n \geq 1$, on pose : $u_n = \displaystyle\sum_{k=1}^{k=n} \frac{n}{n^2+k^2}$
 
@@ -456,6 +460,7 @@ entries:
           - math: '\lim_{n\to+\infty} u_n = \int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x = \dfrac{\pi}{4}'
             note: "L'intégrale est celle de la question 1-a : rien de nouveau à calculer."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,25 pt)** Montrer que : $\displaystyle\int_0^1 \frac{1}{\left(1+x^2\right)^2}\, dx \leq 1$
         reasoning: |-
@@ -486,6 +491,7 @@ entries:
           - math: '\int_0^1 \dfrac{1}{\left(1+x^2\right)^{2}}\,\mathrm{d}x \leq \int_0^1 1\,\mathrm{d}x = \bigl[x\bigr]_0^1 = 1'
             note: "Comparaison du chapitre 5, bornes dans l'ordre 0 <= 1. Rédaction équivalente : inégalité de la moyenne (chapitre 6) avec M = 1."
       - id: q3-a
+        numero: "3-a"
         stem: |-
           **(0,5 pt)** Montrer que : $\left(\forall x \in [0,1]\right)$ ; $0 \leq e^x - 1 \leq e.x$
         reasoning: |-
@@ -524,6 +530,7 @@ entries:
           - math: '(\forall x \in [0,1])\ ;\quad 0 \leq e^{x} - 1 \leq e\,x'
             note: "g(x) >= 0 se réécrit exactement e^x - 1 <= e.x."
       - id: q3-b
+        numero: "3-b"
         stem: |-
           **(0,25 pt)** En déduire que : $\left(\forall x \in [0,1]\right)$ ; $0 \leq e^x - 1 - x \leq \dfrac{e}{2} x^2$
         reasoning: |-
@@ -562,6 +569,7 @@ entries:
           - math: '(\forall x \in [0,1])\ ;\quad 0 \leq e^{x} - 1 - x \leq \dfrac{e}{2}x^{2}'
             note: "L'erreur commise en remplaçant e^x - 1 par x est d'ordre x au carré."
       - id: q4-a
+        numero: "4-a"
         stem: |-
           Pour tout entier $n \geq 1$, on pose : $w_n = \displaystyle\sum_{k=1}^{k=n} \left( e^{\frac{n}{n^2+k^2}} - 1 \right)$
 
@@ -600,6 +608,7 @@ entries:
           - math: '0 \leq w_n - u_n \leq \dfrac{e}{2}\sum_{k=1}^{n}\left(\dfrac{n}{n^2+k^2}\right)^{2}'
             note: "On additionne les n encadrements : additionner des inégalités de même sens est toujours licite."
       - id: q4-b
+        numero: "4-b"
         stem: |-
           **(0,25 pt)** Montrer que la fonction : $x \mapsto \left(1+x^2\right)^{-2}$ est strictement décroissante sur $[0,1]$
         reasoning: |-
@@ -630,6 +639,7 @@ entries:
           - math: '\left(\forall x \in\ ]0,1]\right)\ ;\ \varphi^{\prime}(x) < 0 \ \Longrightarrow\ \varphi \text{ strictement décroissante sur } [0,1]'
             note: "L'annulation en x = 0 est isolée : elle n'empêche pas la stricte décroissance."
       - id: q4-c
+        numero: "4-c"
         stem: |-
           **(0,25 pt)** En déduire que pour tout entier $n \geq 1$ et pour tout entier $k \in \{1, 2, \ldots, n\}$, on a :
 
@@ -660,6 +670,7 @@ entries:
           - math: '\dfrac{1}{n}\left(1+\left(\dfrac{k}{n}\right)^{2}\right)^{-2} \leq \int_{\frac{k-1}{n}}^{\frac{k}{n}} \left(1+x^2\right)^{-2}\mathrm{d}x'
             note: "Un rectangle de largeur 1/n et de hauteur phi(k/n) tient sous la courbe sur cette tranche."
       - id: q5-a
+        numero: "5-a"
         stem: |-
           **(0,5 pt)** Montrer que pour tout entier $n \geq 1$, on a : $0 \leq w_n - u_n \leq \dfrac{e}{2n}$
         reasoning: |-
@@ -708,6 +719,7 @@ entries:
           - math: '0 \leq w_n - u_n \leq \dfrac{e}{2}\sum_{k=1}^{n} x_k^{2} \leq \dfrac{e}{2}\times\dfrac{1}{n} = \dfrac{e}{2n}'
             note: "Report dans la question 4-a. Contrôle pour n = 1 : racine de e moins 3/2, soit 0,149, contre e/2 = 1,359."
       - id: q5-b
+        numero: "5-b"
         stem: |-
           **(0,5 pt)** En déduire que la suite $(w_n)_{n\geq 1}$ est convergente et déterminer sa limite.
         reasoning: |-

@@ -1144,6 +1144,7 @@ entries:
       - On néglige la résistance de l'air.
     questions:
       - id: q1
+        numero: "1-1"
         stem: |-
           **1- Étude du mouvement sur le plan incliné :**
 
@@ -1174,6 +1175,7 @@ entries:
           - math: '\boxed{\frac{dv_G}{dt} = g\sin\alpha - \frac{f}{m}}'
             note: "On divise par m et on identifie a_G = dv_G/dt."
       - id: q2
+        numero: "1-2"
         stem: |-
           **(0,5 pt)** La solution de cette équation différentielle est de la forme : $v_G(t) = \mathbf{b}.t + \mathbf{c}$. Déterminer les valeurs de $\mathbf{b}$ et de $\mathbf{c}$.
         reasoning: |-
@@ -1190,6 +1192,7 @@ entries:
           - math: '\boxed{b \approx 3{,}598\ \text{m.s}^{-2} \qquad c = v_G(0) = 0}'
             note: "c = 0 car départ sans vitesse initiale depuis A (énoncé)."
       - id: q3
+        numero: "1-3"
         stem: |-
           **(0,5 pt)** Déduire la valeur de $t_B$, l'instant de passage du centre d'inertie $G$ par la position $B$ avec une vitesse égale à $90\ \text{km.h}^{-1}$.
         reasoning: |-
@@ -1208,6 +1211,7 @@ entries:
           - math: '\boxed{t_B \approx 6{,}95\ \text{s}}'
             note: "Instant de passage en B."
       - id: q4
+        numero: "1-4"
         stem: |-
           **(0,5 pt)** Trouver l'intensité $R$ de la force exercée par le plan incliné sur le système $(S)$.
         reasoning: |-
@@ -1230,6 +1234,7 @@ entries:
           - math: '\boxed{R \approx 586{,}6\ \text{N}}'
             note: "Force totale exercée par le plan incliné sur (S)."
       - id: q5
+        numero: "2-1"
         stem: |-
           **2- Étude du mouvement sur le plan horizontal :**
 
@@ -1254,6 +1259,7 @@ entries:
           - math: '\boxed{f\,'' \approx 195\ \text{N}}'
             note: "Intensité du frottement sur le plan horizontal."
       - id: q6
+        numero: "2-2"
         stem: |-
           **(0,5 pt)** Déterminer $t_c$, l'instant d'arrêt du système.
         reasoning: |-
@@ -1268,6 +1274,7 @@ entries:
           - math: '\boxed{t_c \approx 8{,}33\ \text{s}}'
             note: "Instant d'arrêt du système."
       - id: q7
+        numero: "2-3"
         stem: |-
           **(0,5 pt)** Déduire la distance $BC$ parcourue par $G$.
         reasoning: |-

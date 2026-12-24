@@ -61,6 +61,8 @@ export interface Subject {
   label: string;
   /** One calm sentence — what the subject is, student-facing. */
   blurb: string;
+  /** La même phrase, quand une filière n'étudie pas toute la matière. */
+  blurbFiliere?: Partial<Record<FiliereId, string>>;
   /** Provenance of the chapter list, shown nowhere but honest in the source. */
   source: "cadre" | "programme-standard" | "stub";
   units: Unit[];
@@ -89,6 +91,10 @@ const MATHS: Subject = {
   id: "maths",
   label: "Mathématiques",
   blurb: "Analyse, nombres complexes, probabilités et géométrie dans l’espace.",
+  blurbFiliere: {
+    "sm-a": "Analyse, nombres complexes, probabilités, arithmétique et structures algébriques.",
+    "sm-b": "Analyse, nombres complexes, probabilités, arithmétique et structures algébriques.",
+  },
   source: "programme-standard",
   units: [
     {
@@ -211,6 +217,10 @@ const SVT: Subject = {
   id: "svt",
   label: "Sciences de la Vie et de la Terre",
   blurb: "Flux d’énergie, génétique, immunologie et tectonique des plaques.",
+  blurbFiliere: {
+    pc: "Flux d’énergie, génétique et tectonique des plaques.",
+    "sm-a": "Génétique : la transmission des caractères, chez l’être humain et dans les populations.",
+  },
   source: "programme-standard",
   units: [
     {

@@ -290,6 +290,7 @@ entries:
       [[figure:2018-n-x4-figure-2]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(1 pt)** En appliquant la deuxième loi de Newton, montrer que l'équation différentielle vérifiée par la vitesse s'écrit sous la forme : $\dfrac{dv_G}{dt} + \dfrac{1}{\tau}.v_G = A$, en précisant l'expression du temps caractéristique $\tau$ en fonction de $k$ et $m$ et l'expression de la constante $A$ en fonction de $g$, $m$, $\rho$ et $V$.
         reasoning: |-
@@ -304,6 +305,7 @@ entries:
           - math: '\boxed{\frac{dv_G}{dt} + \frac{1}{\tau}\,v_G = A} \qquad \text{avec} \qquad \tau = \frac{m}{k} \qquad \text{et} \qquad A = g - \frac{\rho V g}{m}'
             note: "On identifie terme à terme : le coefficient de v_G donne 1/tau (inchangé par rapport au chapitre 8), le terme constant donne A (qui, lui, contient désormais Archimède)."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Déterminer graphiquement la valeur de la vitesse limite $v_{Glim}$ et la valeur de $\tau$.
         reasoning: |-
@@ -311,6 +313,7 @@ entries:
 
           $$v_{Glim} = 0{,}50\ \text{m.s}^{-1} \qquad \tau = 54\ \text{ms} = 0{,}054\ \text{s}$$
       - id: q3
+        numero: "3"
         stem: |-
           **(1 pt)** Trouver la valeur de $k$ et celle de $A$.
         reasoning: |-
@@ -325,6 +328,7 @@ entries:
           - math: '\boxed{A \approx 9{,}26\ \text{m.s}^{-2}}'
             note: "Cohérent avec l'équation numérique donnée à la question suivante : le pont se referme."
       - id: q4
+        numero: "4"
         stem: |-
           **(1 pt)** L'équation différentielle du mouvement de G s'écrit sous la forme numérique : $\dfrac{dv_G}{dt} = 9{,}26 - 18{,}52.v_G$.
 
@@ -401,6 +405,7 @@ entries:
       Les questions de cette partie sont dans le repère $(C, \vec{i_1}, \vec{j_1})$. L'autre axe dessiné sur la figure 1, $(A, \vec{i})$, sert à la partie I du même exercice.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton, montrer que les équations différentielles vérifiées par les coordonnées $x_G(t)$ et $y_G(t)$ du centre d'inertie G dans le repère $(C, \vec{i_1}, \vec{j_1})$ s'écrivent ainsi : $\dfrac{dx_G}{dt} = V_C.\cos\alpha$ et $\dfrac{dy_G}{dt} = -g.t + V_C.\sin\alpha$
         reasoning: |-
@@ -413,6 +418,7 @@ entries:
           - math: '\boxed{\frac{dx_G}{dt} = V_C\cos\alpha \qquad \frac{dy_G}{dt} = -g\,t + V_C\sin\alpha}'
             note: "Première primitivation, avec la vitesse initiale V_C au point C décomposée comme au chapitre 3 : V_C cos(alpha) et V_C sin(alpha)."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Les expressions numériques des équations horaires $x_G(t)$ et $y_G(t)$ du mouvement de G s'écrivent ainsi : $x_G(t) = 19{,}02.t$ et $y_G(t) = -5.t^2 + 6{,}18.t$ ($x_G$ et $y_G$ exprimées en mètre et $t$ en seconde). Vérifier que la vitesse de G au point C est : $V_C = 20\ \text{m.s}^{-1}$.
         reasoning: |-
@@ -427,6 +433,7 @@ entries:
           - math: '\boxed{V_C \approx 20{,}0\ \text{m.s}^{-1}}'
             note: "Vérification demandée par l'énoncé."
       - id: q3a
+        numero: "3"
         stem: |-
           **(0,5 pt)** On considère qu'un saut est réussi si la condition $CP \geq 30\ \text{m}$ est vérifiée. Montrer que le saut effectué dans ce cas n'est pas réussi.
         reasoning: |-
@@ -441,6 +448,7 @@ entries:
           - math: '\boxed{CP \approx 23{,}5\ \text{m} < 30\ \text{m}}'
             note: "La condition CP >= 30 m n'est pas vérifiée : le saut n'est pas réussi."
       - id: q3b
+        numero: "3"
         stem: |-
           **(0,5 pt)** On considère qu'un saut est réussi si la condition $CP \geq 30\ \text{m}$ est vérifiée. Déterminer la vitesse minimale $V_{min}$ avec laquelle doit passer G par le point C pour que le saut soit réussi.
         reasoning: |-
@@ -498,6 +506,7 @@ entries:
       **Données :** accélération de la pesanteur : $g = 10\ \text{m.s}^{-2}$ ; $m = 2{,}5 \cdot 10^{-2}\ \text{kg}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton sur la bille, montrer que l'équation différentielle du mouvement du centre d'inertie $G$ s'écrit : $\dfrac{dv}{dt} + \dfrac{k}{m}\,v = g$.
         reasoning: |-
@@ -512,6 +521,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} + \frac{k}{m}\,v = g}'
             note: "On range le terme en v à gauche : c'est la forme demandée."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,25 pt)** Trouver l'expression de la vitesse limite $v_\ell$ de $G$ en fonction de $g$, $m$ et $k$.
         reasoning: |-
@@ -522,6 +532,7 @@ entries:
           - math: '\boxed{v_\ell = \frac{mg}{k}}'
             note: "On isole la vitesse limite."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,25 pt)** La courbe de la figure 2 représente l'évolution de la vitesse $v$ du centre d'inertie $G$ de la bille. Déterminer graphiquement la valeur de $v_\ell$.
 
@@ -531,6 +542,7 @@ entries:
 
           $$v_\ell \approx 1{,}5\ \text{m.s}^{-1}$$
       - id: q4
+        numero: "4"
         stem: |-
           **(0,5 pt)** Vérifier que, dans le système international d'unités, l'équation différentielle du mouvement de $G$ s'écrit ainsi : $\dfrac{dv}{dt} = 10 - 6{,}67\,v$.
         reasoning: |-
@@ -541,6 +553,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} = g - \frac{k}{m}\,v = 10 - 6{,}67\,v}'
             note: "On substitue g = 10 et k/m = 6,67 : la forme annoncée est bien vérifiée."
       - id: q5a
+        numero: "5"
         stem: |-
           **(0,5 pt)** À l'aide des données du tableau ci-contre et de la méthode d'Euler, calculer l'accélération $a_1$ à l'instant $t_1$.
 
@@ -558,6 +571,7 @@ entries:
           - math: '\boxed{a_1 \approx 9{,}0\ \text{m.s}^{-2}}'
             note: "Un peu en dessous de g = 10 : la bille accélère encore, mais moins vite, car le frottement a commencé à agir."
       - id: q5b
+        numero: "5"
         stem: |-
           **(0,5 pt)** À l'aide des données du tableau ci-contre et de la méthode d'Euler, calculer la vitesse $v_3$ à l'instant $t_3$ sachant que le pas de calcul est : $\Delta t = 0{,}015\ \text{s}$.
         reasoning: |-
@@ -680,6 +694,7 @@ entries:
           - math: '\boxed{\alpha \approx 40\ \text{(unités SI)}}'
             note: "Ordre de grandeur cohérent pour un frottement quadratique dans l'air."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Sachant que la durée totale du mouvement de G depuis le début de la chute jusqu'à l'arrivée au sol est $\Delta t = 70\ \text{s}$, trouver la distance $d$ parcourue par G durant le régime initial de la phase 2.
         reasoning: |-
@@ -754,6 +769,7 @@ entries:
       [[figure:2021-r-x5-figure-2]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de newton, établir les équations différentielles vérifiées par $v_x$ et $v_y$.
         reasoning: |-
@@ -777,6 +793,7 @@ entries:
 
           **Le piège de cette question — le signe, et d'où il vient.** Le $-$ devant $g$ n'est pas une règle à mémoriser : il vient du choix d'axe lu sur la figure 1, où $\vec{j}$ pointe vers le haut alors que $\vec{g}$ pointe vers le bas. Si l'énoncé avait orienté $\vec{j}$ vers le bas (comme au chapitre 8, pour les chutes freinées), la même projection donnerait $+g$. Regarde toujours la figure avant d'écrire le signe. Second point, tout aussi important : les deux équations sont **indépendantes** — aucune ne contient la composante de l'autre. C'est ce découplage qui permet de traiter le mouvement horizontal et le mouvement vertical séparément dans toute la suite.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Déduire les expressions littérales des équations $v_x(t)$ et $v_y(t)$ en fonction de $V_0$, $\alpha$ et $t$.
         reasoning: |-
@@ -794,6 +811,7 @@ entries:
 
           **Le piège de cette question.** « $v_x$ est constante » ne veut **pas** dire « le mouvement est uniforme ». La norme du vecteur vitesse, elle, change tout le temps, puisque $v_y$ change : c'est le mouvement **horizontal** qui est uniforme, pas le mouvement de la flèche. Et ne confonds pas ces expressions avec les équations horaires $x(t)$ et $y(t)$ : ici on n'a primitivé qu'une seule fois, on parle encore de vitesses. Il faudra primitiver une seconde fois — à la question 4 — pour parler de positions.
       - id: q3-1
+        numero: "3-1"
         stem: |-
           **(0,5 pt)** Trouver, en exploitant les courbes $C_1$ et $C_2$ : l'accélération de la pesanteur $g$.
         reasoning: |-
@@ -813,6 +831,7 @@ entries:
 
           **Le piège de cette question.** Aller chercher $g$ sur $C_1$. La courbe $C_1$ est horizontale, sa pente vaut zéro — et c'est normal, elle traduit $\dfrac{dv_x}{dt} = 0$, c'est-à-dire $a_x = 0$, pas $g$. Une pente nulle sur $C_1$ n'est pas une anomalie du graphe, c'est le résultat de la question 1. La pesanteur ne se lit que sur la composante **verticale**.
       - id: q3-2
+        numero: "3-2"
         stem: |-
           **(0,5 pt)** Trouver, en exploitant les courbes $C_1$ et $C_2$ : l'angle $\alpha$ de tir.
         reasoning: |-
@@ -834,6 +853,7 @@ entries:
 
           **Le piège de cette question.** Inverser le rapport. $\tan\alpha = v_y/v_x$, pas l'inverse : $\arctan(69{,}70/6)$ donnerait $85{,}1°$, un tir quasi vertical, absurde pour une cible à $80\ \text{m}$. La règle qui ne trompe pas : $\alpha$ est mesuré **depuis l'horizontale**, donc le côté adjacent est l'horizontale ($v_x$) et le côté opposé est la verticale ($v_y$) — le rapport opposé sur adjacent, comme toujours.
       - id: q3-3
+        numero: "3-3"
         stem: |-
           **(0,5 pt)** Trouver, en exploitant les courbes $C_1$ et $C_2$ : la vitesse initiale $V_0$.
         reasoning: |-
@@ -851,6 +871,7 @@ entries:
 
           **Le piège de cette question, et il est double.** D'abord, ne **jamais additionner** les composantes : $69{,}70 + 6 = 75{,}7\ \text{m.s}^{-1}$ est faux, une norme n'est pas une somme. Ensuite, l'inverse : ici $V_0$ et $v_x(0)$ sont presque égaux ($70{,}0$ contre $69{,}70$), parce que l'angle est petit et que $\cos 4{,}9° \approx 1$. Cette quasi-égalité est un **contrôle**, jamais une dispense — sur un tir à $45°$, l'écart entre la norme et sa composante horizontale atteindrait $30\ \%$.
       - id: q4
+        numero: "4"
         stem: |-
           **(0,5 pt)** La flèche atteint la cible en un point E situé sur la verticale qui passe par le centre C. Déterminer la vitesse $V_E$ de la flèche au point E.
         reasoning: |-
@@ -949,6 +970,7 @@ entries:
       **Données :** $m = 10\ \text{g}$ ; $\rho_a = 7{,}8\ \text{g.cm}^{-3}$ ; $g = 10\ \text{m.s}^{-2}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** La courbe de la figure 2 présente deux zones. Attribuer à chaque zone le régime correspondant.
         reasoning: |-
@@ -956,6 +978,7 @@ entries:
 
           $$\text{zone1} = \text{régime initial (transitoire)} \qquad \text{zone2} = \text{régime permanent}$$
       - id: q2
+        numero: "2"
         stem: |-
           **(0,75 pt)** Par application de la deuxième loi de Newton, montrer que l'équation différentielle du mouvement de $G$ s'écrit ainsi : $\dfrac{dv}{dt} + \dfrac{1}{\tau}.v = g\!\left(1 - \dfrac{\rho_r}{\rho_a}\right)$ où $\tau$ est le temps caractéristique du mouvement qu'on exprimera en fonction de $m$ et $k$.
         reasoning: |-
@@ -972,6 +995,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} + \frac{1}{\tau}v = g\left(1-\frac{\rho_r}{\rho_a}\right)} \qquad \text{avec} \qquad \tau = \frac{m}{k}'
             note: "On divise par m : le coefficient de v redonne 1/tau comme au chapitre 8 (inchangé par Archimède, qui ne dépend pas de v) ; le terme constant, lui, contient désormais rho_r/rho_a."
       - id: q3a
+        numero: "3"
         stem: |-
           **(0,5 pt)** Déterminer graphiquement la valeur de $\tau$ puis en déduire, dans le système international d'unités, la valeur de $k$.
         reasoning: |-
@@ -986,6 +1010,7 @@ entries:
           - math: '\boxed{k \approx 0{,}10\ \text{kg.s}^{-1}}'
             note: "Application numérique, en unités SI comme demandé."
       - id: q3b
+        numero: "3"
         stem: |-
           **(0,25 pt)** Déterminer graphiquement la valeur de la vitesse limite $V_\ell$.
         reasoning: |-
@@ -993,6 +1018,7 @@ entries:
 
           $$V_\ell \approx 0{,}880\ \text{m.s}^{-1}$$
       - id: q4
+        numero: "4"
         stem: |-
           **(0,75 pt)** Trouver l'expression de la masse volumique $\rho_r$ de l'huile de ricin en fonction de $\tau$, $g$, $\rho_a$ et $V_\ell$. Calculer sa valeur.
         reasoning: |-
@@ -1055,6 +1081,7 @@ entries:
       **Données :** Masse de la Terre : $M_T = 5{,}97 \times 10^{24}\ \text{kg}$ ; Rayon de la Terre : $R_T = 6380\ \text{km}$ ; Constante de gravitation universelle : $G = 6{,}67 \times 10^{-11}\ \text{N.m}^2.\text{kg}^{-2}$.
     questions:
       - id: q1a
+        numero: "1-1"
         stem: |-
           Ce satellite est placé sur une orbite circulaire de centre $O$ et de rayon $r = R_T + h_1$, où $h_1 = 1000\ \text{km}$ (figure 3).
 
@@ -1071,6 +1098,7 @@ entries:
         reasoning: |-
           La loi de gravitation du chapitre 10 fait intervenir la **distance qui sépare les deux corps** — ici, la distance entre le centre de la Terre $O$ et le satellite, pas l'altitude toute seule. Cette distance vaut $R_T+h_1$ (le rayon de la Terre plus l'altitude), jamais $h_1$ seul ni $R_T$ seul. Ça élimine A (utilise $h_1$ seul — ce serait la distance depuis la surface d'une Terre de rayon nul) et C (utilise $R_T$ seul — ce serait la force à la surface même de la Terre, pas à l'altitude du satellite). D est éliminée pour une autre raison, dimensionnelle : elle élève le produit des masses au carré, ce qui n'a pas la forme $Gm_Am_B/r^2$ du chapitre 10. Seule B respecte à la fois la bonne distance et la bonne structure de la loi.
       - id: q1b
+        numero: "1-2"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton, montrer que l'expression de la vitesse $v$ de $S$ est : $v = \sqrt{\dfrac{G.M_T}{R_T+h_1}}$.
         reasoning: |-
@@ -1083,6 +1111,7 @@ entries:
           - math: '\boxed{v = \sqrt{\frac{G\,M_T}{R_T+h_1}}}'
             note: "On prend la racine carrée : c'est l'expression demandée."
       - id: q1c
+        numero: "1-3"
         stem: |-
           **(0,5 pt)** Vérifier que la période de révolution du mouvement de $S$ autour de la Terre est : $T_1 \approx 1{,}75\ \text{h}$.
         reasoning: |-
@@ -1097,6 +1126,7 @@ entries:
           - math: '\boxed{T_1 \approx 1{,}754\ \text{h} \approx 1{,}75\ \text{h}}'
             note: "Conversion en heures (3600 s = 1 h) : la valeur annoncée par l'énoncé est vérifiée."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,75 pt)** Le satellite $S$ est placé sur une autre orbite circulaire située à une altitude $h_2$ de la surface de la Terre. Il a alors un mouvement circulaire uniforme de période de révolution $T_2 = 24\ \text{h}$. En utilisant la troisième loi de Kepler, déterminer l'altitude $h_2$.
         reasoning: |-
@@ -1163,6 +1193,7 @@ entries:
       **Données :** La masse : $m = 80\ \text{g}$ ; L'intensité de la pesanteur : $g = 10\ \text{m.s}^{-2}$.
     questions:
       - id: q1
+        numero: "1-1"
         stem: |-
           **1- Mouvement de la balle en chute libre**
 
@@ -1181,6 +1212,7 @@ entries:
           - math: '\boxed{z(t) = V_0\,t - \frac{1}{2}g\,t^2 = 12\,t - 5\,t^2}'
             note: "Seconde primitivation, avec z0 = 0 au point de lancement O."
       - id: q2a
+        numero: "1-2-1"
         stem: |-
           **(0,5 pt)** En utilisant les équations $v_z(t)$ et $z(t)$ déterminer la hauteur maximale $h$ atteinte par $G$.
         reasoning: |-
@@ -1193,6 +1225,7 @@ entries:
           - math: '\boxed{h \approx 7{,}2\ \text{m}}'
             note: "Hauteur maximale atteinte par G."
       - id: q2b
+        numero: "1-2-2"
         stem: |-
           **(0,5 pt)** En utilisant les équations $v_z(t)$ et $z(t)$ déterminer la valeur algébrique $v_{OZ}$ de la vitesse de $G$ lors de son passage vers le bas par le point $O$.
         reasoning: |-
@@ -1205,6 +1238,7 @@ entries:
           - math: '\boxed{v_{OZ} \approx -12\ \text{m.s}^{-1}}'
             note: "Négative : G repasse par O en descendant, dans le sens opposé à l'axe Z (vers le haut)."
       - id: q3a
+        numero: "2-1"
         stem: |-
           **2- Mouvement de chute de la balle avec frottement**
 
@@ -1223,6 +1257,7 @@ entries:
           - math: '\boxed{\frac{dv_z}{dt} + \frac{1}{\tau}v_z + g = 0} \qquad \text{avec} \qquad \tau=\frac{m}{\lambda}'
             note: "On range tout à gauche : le +g (au lieu du =g du chapitre 8) vient uniquement du choix d'axe vers le haut — exactement la leçon du chapitre 2 sur l'arbitraire du signe."
       - id: q3b
+        numero: "2-2"
         stem: |-
           **(0,25 pt)** Déduire la norme de la vitesse limite du mouvement du centre d'inertie $G$ de la balle.
         reasoning: |-
@@ -1235,6 +1270,7 @@ entries:
           - math: '\boxed{|v_\ell| = g\,\tau \approx 6{,}7\ \text{m.s}^{-1}}'
             note: "Norme de la vitesse limite demandée par l'énoncé."
       - id: q3c
+        numero: "2-3"
         stem: |-
           **(0,75 pt)** Déterminer, en utilisant la méthode d'Euler, la valeur algébrique $v_z(t_i)$ de la vitesse à l'instant $t_i$ sachant que l'accélération du mouvement à l'instant $t_{i-1}$ est $a_{i-1} = 5\ \text{m.s}^{-2}$ et on prend le pas de calcul $\Delta t = 66\ \text{ms}$.
         reasoning: |-
@@ -1318,6 +1354,7 @@ entries:
       On étudie le mouvement du centre d'inertie G du ballon dans le repère $(O, \vec{i}, \vec{j})$ lié à un référentiel terrestre considéré galiléen. L'origine O est situé au niveau du sol (figure 1). On considère que le ballon est en chute libre.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(1 pt)** En appliquant la deuxième loi de Newton, établir les équations horaires $x(t)$ et $y(t)$ du mouvement de G.
         reasoning: |-
@@ -1357,6 +1394,7 @@ entries:
 
           **Le piège de cette question.** C'est la constante $h$, et elle coûte cher parce qu'elle se venge deux questions plus loin. Recopier machinalement le $y(t) = (V_0\sin\alpha)t - \frac{1}{2}gt^2$ du cours, sans le terme $+h$, revient à supposer que le joueur frappe le ballon au ras du sol : la hauteur au filet tomberait alors à $0{,}96\ \text{m}$ au lieu de $3{,}96\ \text{m}$, et la question 3 conclurait — faussement — que le service est dans le filet. La règle qui protège : **la constante d'une primitivation se lit sur la figure, jamais dans le cours.** Ici la figure 1 place A sur l'axe $y$ à la hauteur $h$ ; c'est elle qui dicte $x(0) = 0$ et $y(0) = h$.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Déduire que l'équation de la trajectoire du mouvement de G s'écrit : $y = -\dfrac{1}{2}\dfrac{g}{(V_0\cos\alpha)^2}\,x^2 + (\tan\alpha).x + h$.
         reasoning: |-
@@ -1388,6 +1426,7 @@ entries:
 
           **Le piège de cette question.** Le carré. En élevant $t = \dfrac{x}{V_0\cos\alpha}$ au carré, c'est **tout** le dénominateur qui est élevé au carré : $(V_0\cos\alpha)^2 = V_0^2\cos^2\alpha$, et non $V_0\cos^2\alpha$ ni $V_0^2\cos\alpha$. Numériquement, $15{,}22^2 = 231{,}6$ — écrire $16^2 \times \cos 18° = 243{,}5$ fausse le coefficient de $x^2$ de près de 5 % et la hauteur au filet d'une dizaine de centimètres ($4{,}09\ \text{m}$ au lieu de $3{,}96\ \text{m}$). Second réflexe à garder : ici le $+h$ traverse la substitution **intact**, parce que c'est une constante — il ne se transforme jamais en terme en $x$.
       - id: q3
+        numero: "3"
         stem: |-
           **(0,75 pt)** Montrer que le ballon passe au-dessus du filet (on néglige le rayon du ballon devant $H_f$).
         reasoning: |-
@@ -1415,6 +1454,7 @@ entries:
 
           **Le piège de cette question.** Prendre le point C comme origine des distances. La figure 1 marque C au sol, juste à droite de O, avec la légende « Ligne de fond » — c'est la ligne de fond du camp du **serveur**, pas un point du mouvement, et la cote $D$ ne part **pas** de lui : elle part de la verticale de O. Croire le contraire décalerait l'abscisse du filet de quelques dizaines de centimètres, sans qu'aucun calcul ne le signale. Deuxième piège, plus classique : comparer $y(11)$ à la **flèche** $y_{max} = 4{,}22\ \text{m}$ au lieu de $H_f$. La question ne demande pas si le ballon monte assez haut quelque part, mais s'il est assez haut **là où se trouve le filet** — la hauteur maximale peut très bien dépasser $H_f$ pendant que le ballon, lui, arrive dans le filet.
       - id: q4
+        numero: "4"
         stem: |-
           **(0,75 pt)** Le ballon atteindra le sol à l'instant $t_s = 1{,}41\ \text{s}$. Le ballon tombe-t-il entre le filet et la ligne du fond du camp adverse ? Justifier.
         reasoning: |-
@@ -1498,6 +1538,7 @@ entries:
       **Données :** Intensité de la pesanteur : $g = 10\ \text{m.s}^{-2}$ ; $m_B = 5{,}0\ \text{g}$ ; $\rho_B = 5{,}526 \times 10^{3}\ \text{kg.m}^{-3}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,75 pt)** En appliquant la deuxième loi de Newton, montrer que la vitesse $v_z(t)$ de $G$ obéit à l'équation différentielle : $\dfrac{dv_z}{dt} + \dfrac{1}{\tau}v_z = g\left(1-\dfrac{\rho_L}{\rho_B}\right)$ avec $\tau$ le temps caractéristique du mouvement de $(S)$.
         reasoning: |-
@@ -1514,6 +1555,7 @@ entries:
           - math: '\boxed{\frac{dv_z}{dt} + \frac{1}{\tau}v_z = g\left(1-\frac{\rho_L}{\rho_B}\right)} \qquad \text{avec} \qquad \tau=\frac{m_B}{\mu}'
             note: "On divise par m_B : le coefficient de v_z redonne 1/tau, inchangé par Archimède."
       - id: q2a
+        numero: "2-1"
         stem: |-
           L'exploitation d'un enregistrement vidéo du mouvement de $G$ à l'aide d'un logiciel adéquat, a permis d'obtenir la courbe de la figure 2 représentant l'évolution temporelle de la vitesse $v_z(t)$ de $G$. Dans la figure 2, $(T)$ représente la tangente à la courbe au point d'abscisse $t_0 = 0$.
 
@@ -1525,6 +1567,7 @@ entries:
 
           $$v_\ell \approx 0{,}70\ \text{m.s}^{-1}$$
       - id: q2b
+        numero: "2-2"
         stem: |-
           **(0,25 pt)** Par exploitation de la courbe de la figure 2, déterminer la valeur de : $\tau$ le temps caractéristique du mouvement de $G$.
         reasoning: |-
@@ -1532,6 +1575,7 @@ entries:
 
           $$\tau \approx 0{,}1000\ \text{s}$$
       - id: q2c
+        numero: "2-3"
         stem: |-
           **(0,5 pt)** Par exploitation de la courbe de la figure 2, déterminer la valeur de : l'accélération $a_0$ du mouvement de $G$ à l'instant $t_0 = 0$.
         reasoning: |-
@@ -1544,6 +1588,7 @@ entries:
           - math: '\boxed{a_0 \approx 7{,}0\ \text{m.s}^{-2}}'
             note: "Cohérent avec la pente mesurée de la tangente (T) sur la figure 2."
       - id: q3
+        numero: "3"
         stem: |-
           **(1 pt)** Déduire la valeur de $\mu$ et celle de $\rho_L$.
         reasoning: |-
@@ -1868,6 +1913,7 @@ entries:
       **Données :** Constante de gravitation universelle : $G = 6{,}67 \times 10^{-11}\ \text{kg}^{-1}.\text{m}^3.\text{s}^{-2}$ ; Rayon de la Terre : $R_T = 6380\ \text{km}$ ; Période de révolution : $T = 1\text{h}\,52\text{min}$ ; L'altitude : $h = 1336\ \text{km}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Écrire l'expression vectorielle de la force d'attraction gravitationnelle $\vec{F}$ exercée par la Terre sur $(S)$ dans la base de Freinet $(\vec{u}\,;\,\vec{n})$ (figure 1).
         reasoning: |-
@@ -1875,6 +1921,7 @@ entries:
 
           $$\vec{F} = G\,\frac{m_T\,m_S}{(R_T+h)^2}\,\vec{n}$$
       - id: q2a
+        numero: "2-1"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton : montrer que le mouvement circulaire du centre d'inertie $G_S$ autour de la Terre est uniforme.
         reasoning: |-
@@ -1887,6 +1934,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} = 0}'
             note: "La norme de la vitesse ne varie pas : mouvement circulaire UNIFORME (chapitre 10)."
       - id: q2b
+        numero: "2-2"
         stem: |-
           **(0,75 pt)** En appliquant la deuxième loi de Newton : déterminer $v_S$ la norme de la vitesse de $G_S$ en fonction de $G$, $m_T$, $R_T$ et $h$.
         reasoning: |-
@@ -1899,6 +1947,7 @@ entries:
           - math: '\boxed{v_S = \sqrt{\frac{G\,m_T}{R_T+h}}}'
             note: "Racine carrée : c'est l'expression demandée."
       - id: q2c
+        numero: "2-3"
         stem: |-
           **(0,75 pt)** En appliquant la deuxième loi de Newton : déduire la relation : $\dfrac{T^2}{(R_T + h)^3} = k$ ($k$ étant une constante), traduisant la troisième loi de Kepler relative au mouvement du centre d'inertie $G_S$ autour de la Terre.
         reasoning: |-
@@ -1913,6 +1962,7 @@ entries:
           - math: '\boxed{\frac{T^2}{(R_T+h)^3} = \frac{4\pi^2}{G\,m_T} = k}'
             note: "On réarrange (chapitre 11) : k ne dépend que de la masse de l'astre central, jamais du satellite."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Calculer alors la valeur de la masse $m_T$.
         reasoning: |-

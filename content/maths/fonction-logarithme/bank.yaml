@@ -414,6 +414,7 @@ entries:
       $\ln$ n'existe que sur $]0,+\infty[$, et $(\ln u)' = \dfrac{u'}{u}$ ne se lit que là où $u>0$. Garde en tête la hiérarchie des croissances vue en cours (chapitre 5) : $x$ écrase $\ln x$ à l'infini.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Calculer $\displaystyle\lim_{\substack{x \to 0 \\ x > 0}} f(x)$ puis interpréter le résultat géométriquement
         reasoning: |-
@@ -424,6 +425,7 @@ entries:
           - math: '\lim_{x \to 0^+} f(x) = \lim_{x \to 0^+}\left(x+\tfrac12-\ln x+\tfrac12(\ln x)^2\right) = +\infty'
             note: "Somme de termes qui partent tous vers +infini : pas d'indétermination. Asymptote verticale x=0."
       - id: q2
+        numero: "2-a"
         stem: |-
           **(0,25 pt)** Vérifier que pour tout $x$ de $]0,+\infty[$, $f(x) = x + \dfrac{1}{2} + \left(\dfrac{1}{2}\ln x - 1\right)\ln x$
         reasoning: |-
@@ -434,6 +436,7 @@ entries:
           - math: 'x+\tfrac12+\tfrac12(\ln x)^2-\ln x = x+\tfrac12-\ln x+\tfrac12(\ln x)^2 = f(x)'
             note: "On retrouve f(x) : égalité vérifiée."
       - id: q3
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** En déduire que $\displaystyle\lim_{x \to +\infty} f(x) = +\infty$
         reasoning: |-
@@ -444,6 +447,7 @@ entries:
           - math: '\lim_{x\to+\infty}\left(\tfrac12\ln x-1\right)\ln x = +\infty \implies \lim_{x\to+\infty} f(x) = +\infty'
             note: "Produit de deux termes vers +infini, plus x+1/2 vers +infini."
       - id: q4
+        numero: "2-c"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $\dfrac{(\ln x)^2}{x} = 4\left(\dfrac{\ln\sqrt{x}}{\sqrt{x}}\right)^2$ puis en déduire que $\displaystyle\lim_{x \to +\infty} \dfrac{(\ln x)^2}{x} = 0$
         reasoning: |-
@@ -456,6 +460,7 @@ entries:
           - math: 't=\sqrt{x}\to+\infty, \quad \dfrac{\ln t}{t}\to 0 \implies \dfrac{(\ln x)^2}{x} = 4\left(\dfrac{\ln t}{t}\right)^2 \to 0'
             note: "Croissances comparées (chapitre 5) appliquées à t = racine de x."
       - id: q5
+        numero: "2-d"
         stem: |-
           **(0,75 pt)** Montrer que $(C)$ admet au voisinage de $+\infty$ une branche parabolique de direction asymptotique la droite $(\Delta)$ d'équation $y = x$
         reasoning: |-
@@ -466,6 +471,7 @@ entries:
           - math: 'f(x)-x = \tfrac12-\ln x+\tfrac12(\ln x)^2 \xrightarrow[x\to+\infty]{} +\infty'
             note: "Le terme en (ln x) carré l'emporte : pas d'asymptote, branche parabolique de direction y=x."
       - id: q6
+        numero: "3-a"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x$ de $]0,1]$ : $(x-1) + \ln x \le 0$ et que pour tout $x$ de $[1,+\infty[$ : $(x-1) + \ln x \ge 0$
         reasoning: |-
@@ -478,6 +484,7 @@ entries:
           - math: 'x\le 1 \implies g(x)\le 0 \qquad ; \qquad x\ge 1 \implies g(x)\ge 0'
             note: "Lecture directe de la stricte croissance autour du zéro."
       - id: q7
+        numero: "3-b"
         stem: |-
           **(1 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $f'(x) = \dfrac{x - 1 + \ln x}{x}$
         reasoning: |-
@@ -488,6 +495,7 @@ entries:
           - math: 'f''(x) = \dfrac{x-1+\ln x}{x}'
             note: "Réduction au même dénominateur x."
       - id: q8
+        numero: "3-c"
         stem: |-
           **(0,5 pt)** Dresser le tableau de variations de la fonction $f$
         reasoning: |-
@@ -498,6 +506,7 @@ entries:
           - math: 'f(1) = 1+\tfrac12-\ln 1+\tfrac12(\ln 1)^2 = \tfrac32'
             note: "Minimum de f, atteint en x=1 : f décroît de +infini à 3/2, puis croît de 3/2 à +infini."
       - id: q9
+        numero: "4-a"
         stem: |-
           **(0,5 pt)** Montrer que $f''(x) = \dfrac{2 - \ln x}{x^2}$ pour tout $x$ de $]0,+\infty[$
         reasoning: |-
@@ -508,6 +517,7 @@ entries:
           - math: 'f''''(x) = \dfrac{2-\ln x}{x^2}'
             note: "On regroupe les numérateurs."
       - id: q10
+        numero: "4-b"
         stem: |-
           **(0,5 pt)** En déduire que $(C)$ admet un point d'inflexion dont on déterminera les coordonnées.
         reasoning: |-
@@ -518,6 +528,7 @@ entries:
           - math: 'f(e^2) = e^2+\tfrac12-2+\tfrac12\cdot 2^2 = e^2+\tfrac12'
             note: "ln(e^2)=2. Point d'inflexion I(e^2 , e^2 + 1/2)."
       - id: q11
+        numero: "5-a"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $f(x) - x = \dfrac{1}{2}(\ln x - 1)^2$ et déduire la position relative de $(C)$ et $(\Delta)$
         reasoning: |-
@@ -528,11 +539,13 @@ entries:
           - math: '\tfrac12(\ln x-1)^2 \ge 0 \implies f(x)\ge x, \quad \text{égalité} \iff x=e'
             note: "(C) au-dessus de (Delta) partout, contact unique en (e,e)."
       - id: q12
+        numero: "5-b"
         stem: |-
           **(1 pt)** Construire $(\Delta)$ et $(C)$ dans le même repère $(O,\vec{i},\vec{j})$
         reasoning: |-
           On ne construit pas au hasard : on reporte les éléments déjà établis. La droite $(\Delta):y=x$ d'abord. Pour $(C)$ : l'asymptote verticale $x=0$ (question 1), le minimum $\left(1,\frac32\right)$ (question sur les variations), le point d'inflexion $I\left(e^2,e^2+\frac12\right)$ (question précédente), le fait que $(C)$ reste au-dessus de $(\Delta)$ en la touchant seulement en $(e,e)$, et la branche parabolique de direction $(\Delta)$ au voisinage de $+\infty$ (la courbe s'écarte de plus en plus au-dessus de la première bissectrice). $(C)$ descend de $+\infty$ le long de $x=0$ jusqu'au minimum en $1$, puis remonte en restant au-dessus de $(\Delta)$.
       - id: q13
+        numero: "6-a"
         stem: |-
           **(0,5 pt)** Montrer que la fonction $H : x \mapsto x\ln x - x$ est une primitive de la fonction $h : x \mapsto \ln x$ sur $]0,+\infty[$
         reasoning: |-
@@ -543,6 +556,7 @@ entries:
           - math: 'H''(x) = (\ln x+1)-1 = \ln x = h(x)'
             note: "H'=h sur ]0,+infini[ : H est une primitive de h."
       - id: q14
+        numero: "6-b"
         stem: |-
           **(0,75 pt)** À l'aide d'une intégration par parties, montrer que $\displaystyle\int_1^e (\ln x)^2\, dx = e - 2$
         reasoning: |-
@@ -557,6 +571,7 @@ entries:
           - math: '\int_1^e(\ln x)^2\,dx = 0-(2-e) = e-2'
             note: "Crochet nul moins (2-e)."
       - id: q15
+        numero: "6-c"
         stem: |-
           **(0,5 pt)** Calculer en $cm^2$ l'aire du domaine plan limité par $(C)$ et $(\Delta)$ et les droites d'équations $x = 1$ et $x = e$
         reasoning: |-
@@ -571,6 +586,7 @@ entries:
           - math: '\mathcal{A} = \left(e-\tfrac52\right)\text{cm}^2 \approx 0{,}22\ \text{cm}^2'
             note: "Unité orthonormée 1 cm : aire positive, comme attendu."
       - id: q16
+        numero: "1-a"
         stem: |-
           **Deuxième partie :**
 
@@ -587,6 +603,7 @@ entries:
           - math: 'f(1)=\tfrac32, \quad f(e)=e \implies 1\le\tfrac32\le u_{n+1}\le e'
             note: "f(e)=e car ln e=1. L'encadrement passe au rang n+1."
       - id: q17
+        numero: "1-b"
         stem: |-
           **(0,5 pt)** Montrer que la suite $(u_n)$ est croissante.
         reasoning: |-
@@ -595,6 +612,7 @@ entries:
           - math: 'u_{n+1}-u_n = f(u_n)-u_n = \tfrac12(\ln u_n-1)^2 \ge 0'
             note: "Réutilisation de f(x)-x = 1/2 (ln x - 1) carré, un carré donc positif."
       - id: q18
+        numero: "1-c"
         stem: |-
           **(0,5 pt)** En déduire que la suite $(u_n)$ est convergente.
         reasoning: |-
@@ -603,6 +621,7 @@ entries:
           - math: '(u_n) \text{ croissante et majorée par } e \implies (u_n) \text{ converge}'
             note: "Théorème de la convergence monotone."
       - id: q19
+        numero: "2"
         stem: |-
           **(0,75 pt)** Calculer la limite de la suite $(u_n)$.
         reasoning: |-
@@ -648,6 +667,7 @@ entries:
       La « question 4) b) » que cite le sujet est celle où l'on place $(\Delta)$ par rapport à $(C_f)$.
     questions:
       - id: q1
+        numero: "1-a"
         stem: |-
           **(0,25 pt)** Vérifier que pour tout $x \in ]0,+\infty[$ : $f(x) = \dfrac{3x - 2 - 2x\ln x + x(\ln x)^2}{x}$
         reasoning: |-
@@ -658,6 +678,7 @@ entries:
           - math: 'f(x) = \dfrac{3x-2-2x\ln x+x(\ln x)^2}{x}'
             note: "Chaque terme mis sur le dénominateur commun x."
       - id: q2
+        numero: "1-b"
         stem: |-
           **(0,5 pt)** Montrer que $\displaystyle\lim_{x \to 0^+} x(\ln x)^2 = 0$ et que $\displaystyle\lim_{x \to +\infty} \dfrac{(\ln x)^2}{x} = 0$ *(On peut poser : $t = \sqrt{x}$)*
         reasoning: |-
@@ -668,6 +689,7 @@ entries:
           - math: 't=\sqrt{x}\to+\infty, \quad \dfrac{(\ln x)^2}{x} = \dfrac{4(\ln t)^2}{t^2} = 4\left(\dfrac{\ln t}{t}\right)^2 \to 0'
             note: "Croissances comparées en +infini (chapitre 5)."
       - id: q3
+        numero: "1-c"
         stem: |-
           **(0,5 pt)** Déduire que $\displaystyle\lim_{x \to 0^+} f(x) = -\infty$, puis donner une interprétation géométrique du résultat.
         reasoning: |-
@@ -678,6 +700,7 @@ entries:
           - math: '\lim_{x\to0^+} f(x) = \lim_{x\to0^+}\dfrac{-2}{x} = -\infty'
             note: "Numérateur vers -2, dénominateur vers 0+ : asymptote verticale x=0."
       - id: q4
+        numero: "1-d"
         stem: |-
           **(0,75 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$, puis montrer que la courbe $(C_f)$ admet une branche parabolique de direction l'axe des abscisses au voisinage de $+\infty$
         reasoning: |-
@@ -688,6 +711,7 @@ entries:
           - math: '\dfrac{f(x)}{x} = \dfrac2x-\dfrac{2}{x^2}+\dfrac{(\ln x)^2-2\ln x+1}{x} \xrightarrow[x\to+\infty]{} 0'
             note: "Chaque terme tend vers 0 (croissances comparées, chapitre 5, et question 2) : branche parabolique de direction l'axe des abscisses."
       - id: q5
+        numero: "2"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x \in ]0,+\infty[$ : $f'(x) = \dfrac{2(1 - x + x\ln x)}{x^2}$
         reasoning: |-
@@ -698,6 +722,7 @@ entries:
           - math: 'f''(x) = \dfrac{2-2x(1-\ln x)}{x^2} = \dfrac{2-2x+2x\ln x}{x^2} = \dfrac{2(1-x+x\ln x)}{x^2}'
             note: "Réduction au dénominateur commun x carré, puis facteur 2."
       - id: q6
+        numero: "3-a"
         stem: |-
           En exploitant le tableau de variation ci-dessous, de la fonction dérivée $f'$ de $f$ sur $]0,+\infty[$ :
 
@@ -714,6 +739,7 @@ entries:
           - math: 'f(1) = 2-2+(1-\ln1)^2 = 1'
             note: "Point de repère. f croît de -infini (en 0+) à +infini, en passant par 1 en x=1."
       - id: q7
+        numero: "3-b"
         stem: |-
           **(0,5 pt)** Donner le tableau de signe de la dérivée seconde $f''$ de la fonction $f$ sur $]0,+\infty[$
         reasoning: |-
@@ -726,6 +752,7 @@ entries:
           - math: 'f'' \text{ décroissante sur } ]\beta,+\infty[ \implies f''''(x)<0 \text{ sur } ]\beta,+\infty[, \quad f''''(1)=f''''(\beta)=0'
             note: "Aux deux points où f' change de sens (x=1 et x=beta), f'' s'annule."
       - id: q8
+        numero: "3-c"
         stem: |-
           **(1 pt)** Déduire la concavité de la courbe $(C_f)$ en précisant les abscisses de ses deux points d'inflexion.
         reasoning: |-
@@ -736,6 +763,7 @@ entries:
           - math: '\text{Points d''inflexion en } x=1 \text{ et } x=\beta'
             note: "La concavité change exactement là où f'' s'annule en changeant de signe."
       - id: q9
+        numero: "4-a"
         stem: |-
           La courbe $(C_g)$ ci-contre est la représentation graphique de la fonction $g : x \mapsto f(x) - x$ et qui s'annule en $\alpha$ et $1$ ($\alpha \approx 0,3$)
 
@@ -750,6 +778,7 @@ entries:
           - math: 'g(x)<0 \text{ sur } ]0,\alpha[, \quad g(x)>0 \text{ sur } ]\alpha,1[, \quad g(x)<0 \text{ sur } ]1,+\infty['
             note: "Lecture directe de la courbe (Cg) : g(alpha)=g(1)=0."
       - id: q10
+        numero: "4-b"
         stem: |-
           **(0,5 pt)** Déduire que la droite $(\Delta)$ est en dessous de $(C_f)$ sur l'intervalle $[\alpha,1]$ et au-dessus de $(C_f)$ sur les intervalles $]0,\alpha]$ et $[1,+\infty[$
         reasoning: |-
@@ -762,11 +791,13 @@ entries:
           - math: 'g<0 \text{ sur } ]0,\alpha[ \text{ et } ]1,+\infty[ \implies (\Delta) \text{ au-dessus de } (C_f) \text{ sur ces intervalles}'
             note: "Même traduction, signe opposé."
       - id: q11
+        numero: "5"
         stem: |-
           **(1,5 pt)** Construire la courbe $(C_f)$ et la droite $(\Delta)$ dans le repère $(O,\vec{i},\vec{j})$. *(On prend : $\alpha \approx 0,3$, $\beta \approx 4,9$ et $f(\beta) \approx 1,9$)*
         reasoning: |-
           On reporte tout ce qui a déjà été établi. La droite $(\Delta):y=x$ d'abord. Pour $(C_f)$ : l'asymptote verticale $x=0$ avec $f\to-\infty$ (question 3), la stricte croissance sur tout le domaine (question 6) avec $f(1)=1$, les deux points d'inflexion en $x=1$ et $x=\beta\approx4{,}9$ (avec $f(\beta)\approx1{,}9$ donné), la branche parabolique de direction l'axe des abscisses au voisinage de $+\infty$ (question 4 — la courbe s'aplatit), et la position par rapport à $(\Delta)$ (question précédente : $(C_f)$ en dessous de $(\Delta)$ avant $\alpha$ et après $1$, au-dessus entre $\alpha$ et $1$). La courbe monte de $-\infty$ le long de $x=0$ jusqu'à croiser $(\Delta)$ en $\alpha$, reste au-dessus entre $\alpha$ et $1$, la recroise en $1$, puis continue de monter en dessous de $(\Delta)$, de plus en plus lentement.
       - id: q12
+        numero: "6-a"
         stem: |-
           **(0,5 pt)** Vérifier que la fonction $x \mapsto 2x - x\ln x$ est une primitive de la fonction $x \mapsto 1 - \ln x$ sur $[\alpha,1]$
         reasoning: |-
@@ -777,6 +808,7 @@ entries:
           - math: 'F''(x) = 1-\ln x'
             note: "F est bien une primitive de 1 - ln x sur [alpha,1]."
       - id: q13
+        numero: "6-b"
         stem: |-
           **(1 pt)** En utilisant une intégration par parties, montrer que $\displaystyle\int_\alpha^1 (1 - \ln x)^2\, dx = 5(1 - \alpha) + \alpha(4 - \ln\alpha)\ln\alpha$
         reasoning: |-
@@ -793,6 +825,7 @@ entries:
           - math: '\int_\alpha^1(1-\ln x)^2 dx = 5-5\alpha+4\alpha\ln\alpha-\alpha(\ln\alpha)^2 = 5(1-\alpha)+\alpha(4-\ln\alpha)\ln\alpha'
             note: "Somme des deux morceaux, factorée."
       - id: q14
+        numero: "6-c"
         stem: |-
           **(0,75 pt)** Déduire en fonction de $\alpha$ l'aire de la partie du plan délimitée par la courbe $(C_f)$, l'axe des abscisses et les droites d'équations $x = \alpha$ et $x = 1$
         reasoning: |-
@@ -807,6 +840,7 @@ entries:
           - math: '\mathcal{A} = 7(1-\alpha) + 2(1+2\alpha)\ln\alpha - \alpha(\ln\alpha)^2 \quad \text{cm}^2'
             note: "Regroupement final en fonction de alpha (aire en cm carré, repère orthonormé unité 1 cm)."
       - id: q15
+        numero: "7-a"
         stem: |-
           Soit la suite numérique $(u_n)$ définie par $u_0 \in ]\alpha,1[$ et la relation $u_{n+1} = f(u_n)$, pour tout $n \in \mathbb{N}$
 
@@ -819,6 +853,7 @@ entries:
           - math: '\alpha<u_n<1, \ f \text{ strict. croissante} \implies f(\alpha)<f(u_n)<f(1) \implies \alpha<u_{n+1}<1'
             note: "On applique la stricte croissance de f (question 6) à l'hypothèse de récurrence."
       - id: q16
+        numero: "7-b"
         stem: |-
           **(0,5 pt)** Montrer que la suite $(u_n)$ est croissante. *(on peut utiliser la question 4) b))*
         reasoning: |-
@@ -829,6 +864,7 @@ entries:
           - math: 'u_n\in\,]\alpha,1[ \text{ et } g>0 \text{ sur } ]\alpha,1[ \ (\text{question 9-10}) \implies g(u_n)>0 \implies u_{n+1}>u_n'
             note: "(u_n) est croissante."
       - id: q17
+        numero: "7-c"
         stem: |-
           **(0,75 pt)** En déduire que la suite $(u_n)$ est convergente et calculer sa limite.
         reasoning: |-
@@ -886,6 +922,7 @@ entries:
       $f$ est prolongée par continuité en $0$, et le vérifier est justement la première question. C'est le corollaire des croissances comparées vu en cours (chapitre 5), $x\ln x \to 0$ quand $x\to 0^+$, qui rend ce prolongement possible.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Montrer que $f$ est continue à droite au point $0$.
         reasoning: |-
@@ -896,6 +933,7 @@ entries:
           - math: '\lim_{x\to0^+} f(x) = \lim_{x\to0^+}\left(2x\ln x - 2x\right) = 2\times 0 - 0 = 0 = f(0)'
             note: "Les deux termes tendent vers 0 : continuité à droite en 0 vérifiée."
       - id: q2
+        numero: "2-a"
         stem: |-
           **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$
         reasoning: |-
@@ -906,6 +944,7 @@ entries:
           - math: '\lim_{x\to+\infty}(\ln x - 1) = +\infty \ \text{(chapitre 5)}, \quad \lim_{x\to+\infty} 2x = +\infty \implies \lim_{x\to+\infty} f(x) = +\infty'
             note: "Produit de deux facteurs qui tendent vers plus l'infini."
       - id: q3
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} \dfrac{f(x)}{x}$ puis interpréter géométriquement le résultat
         reasoning: |-
@@ -918,6 +957,7 @@ entries:
           - math: '\lim_{x\to+\infty} \dfrac{f(x)}{x} = +\infty \implies (C) \text{ admet une branche parabolique de direction } (O,\vec{j}) \text{ au voisinage de } +\infty'
             note: "Rapport infini : la courbe grossit plus vite que toute droite issue de l'origine, direction verticale."
       - id: q4
+        numero: "3-a"
         stem: |-
           **(0,75 pt)** Calculer $\displaystyle\lim_{x \to 0^+} \dfrac{f(x)}{x}$ et interpréter géométriquement le résultat
         reasoning: |-
@@ -930,6 +970,7 @@ entries:
           - math: '\lim_{x\to0^+} \dfrac{f(x)}{x} = -\infty \implies (C) \text{ admet une demi-tangente verticale au point } (0,0)'
             note: "Taux d'accroissement infini : tangente verticale à l'origine."
       - id: q5
+        numero: "3-b"
         stem: |-
           **(0,5 pt)** Calculer $f'(x)$ pour tout $x$ de $]0, +\infty[$
         reasoning: |-
@@ -940,6 +981,7 @@ entries:
           - math: 'f''(x) = (2\ln x + 2) - 2 = 2\ln x'
             note: "On retire la dérivée de -2x, qui vaut -2."
       - id: q6
+        numero: "3-c"
         stem: |-
           **(0,5 pt)** Dresser le tableau de variations de la fonction $f$ sur $[0, +\infty[$
         reasoning: |-
@@ -952,6 +994,7 @@ entries:
           - math: 'f(1) = 2\ln 1 - 2 = -2'
             note: "Minimum de f, atteint en x=1. f décroît de f(0)=0 à -2, puis croît de -2 à plus l'infini."
       - id: q7
+        numero: "4-a"
         stem: |-
           **(0,5 pt)** Résoudre dans l'intervalle $]0, +\infty[$ les équations $f(x) = 0$ et $f(x) = x$
         reasoning: |-
@@ -962,11 +1005,13 @@ entries:
           - math: 'f(x)=x \iff 2x\ln x - 3x = 0 \iff x(2\ln x - 3) = 0 \iff \ln x = \dfrac32 \iff x = e^{3/2}'
             note: "Même méthode, x non nul."
       - id: q8
+        numero: "4-b"
         stem: |-
           **(1 pt)** Construire la courbe $(C)$ dans le repère $(O, \vec{i}, \vec{j})$ *(on prend $e^{\frac{3}{2}} \simeq 4.5$)*
         reasoning: |-
           On reporte tout ce qui a déjà été établi. La demi-tangente verticale à l'origine $(0,0)$ (question 4) ; le minimum au point $(1,-2)$ (question 6) ; le zéro de $f$ au point $(e,0)$ et le point $(e^{3/2},e^{3/2})\approx(4{,}5\,;\,4{,}5)$ où $(C)$ croise la droite $y=x$ (question 7) ; et la branche parabolique de direction $(O,\vec{j})$ au voisinage de $+\infty$ (question 3), c'est-à-dire une courbe qui remonte de plus en plus abruptement. $(C)$ part du point $(0,0)$ avec une tangente verticale, descend jusqu'au minimum $(1,-2)$, puis remonte en traversant l'axe des abscisses en $e$ et la droite $y=x$ en $e^{3/2}$.
       - id: q9
+        numero: "5-a"
         stem: |-
           **(0,5 pt)** En utilisant une intégration par parties, montrer que $\displaystyle\int_1^e x\ln x\, dx = \dfrac{1 + e^2}{4}$
         reasoning: |-
@@ -983,6 +1028,7 @@ entries:
           - math: '\int_1^e x\ln x\,dx = \dfrac{e^2}{2} - \left(\dfrac{e^2}{4} - \dfrac14\right) = \dfrac{e^2}{4} + \dfrac14 = \dfrac{1+e^2}{4}'
             note: "Regroupement final."
       - id: q10
+        numero: "5-b"
         stem: |-
           **(0,5 pt)** En déduire : $\displaystyle\int_1^e f(x)\, dx$
         reasoning: |-
@@ -997,6 +1043,7 @@ entries:
           - math: '\int_1^e f(x)\,dx = \dfrac{3-e^2}{2}'
             note: "Regroupement final."
       - id: q11
+        numero: "6-a"
         stem: |-
           **(0,25 pt)** Déterminer le minimum de $f$ sur $]0, +\infty[$
         reasoning: |-
@@ -1007,6 +1054,7 @@ entries:
           - math: 'f(1) = 2\ln 1 - 2 = -2'
             note: "Le minimum de f sur ]0,+infini[ vaut -2, atteint en x=1."
       - id: q12
+        numero: "6-b"
         stem: |-
           **(0,5 pt)** En déduire que pour tout $x$ de $]0, +\infty[$, $\ln x \ge \dfrac{x - 1}{x}$
         reasoning: |-
@@ -1019,6 +1067,7 @@ entries:
           - math: '\ln x \ge 1 - \dfrac1x = \dfrac{x-1}{x}'
             note: "Inégalité demandée."
       - id: q13
+        numero: "7-a"
         stem: |-
           Soit $g$ la restriction de la fonction $f$ à l'intervalle $[1, +\infty[$
 
@@ -1033,11 +1082,13 @@ entries:
           - math: 'g \text{ réalise une bijection de } [1,+\infty[ \text{ sur } J = [-2,+\infty['
             note: "Corollaire du théorème des valeurs intermédiaires (continuité + stricte monotonie), hors socle de cette leçon."
       - id: q14
+        numero: "7-b"
         stem: |-
           **(0,75 pt)** Construire dans le même repère $(O, \vec{i}, \vec{j})$ la courbe représentative de la fonction $g^{-1}$
         reasoning: |-
           La courbe d'une fonction réciproque est le symétrique de la courbe de la fonction de départ par rapport à la droite $(\Delta):y=x$. La courbe de $g$ est la portion de $(C)$ pour $x\ge1$ : elle part du minimum $(1,-2)$, passe par $(e,0)$ et par $(e^{3/2},e^{3/2})$, puis remonte indéfiniment (questions 6 et 7). En reflétant cette portion par rapport à $(\Delta)$, on obtient la courbe de $g^{-1}$, définie sur $J=[-2,+\infty[$, qui part du point $(-2,1)$, passe par $(0,e)$ et par $(e^{3/2},e^{3/2})$ (point fixe commun aux deux courbes, sur $(\Delta)$), puis continue de monter.
       - id: q15
+        numero: "8-a"
         stem: |-
           On considère la fonction $h$ définie sur $\mathbb{R}$ par $\begin{cases} h(x) = x^3 + 3x & ;\ x \le 0 \\ h(x) = 2x\ln x - 2x & ;\ x > 0 \end{cases}$
 
@@ -1052,6 +1103,7 @@ entries:
           - math: '\lim_{x\to0^-} h(x) = \lim_{x\to0^+} h(x) = h(0) = 0 \implies h \text{ continue en } 0'
             note: "Limites à gauche et à droite égales à h(0)."
       - id: q16
+        numero: "8-b"
         stem: |-
           **(0,5 pt)** Étudier la dérivabilité de la fonction $h$ à gauche au point $0$ puis interpréter géométriquement le résultat.
         reasoning: |-
@@ -1064,6 +1116,7 @@ entries:
           - math: '\text{Interprétation\,: } (C_h) \text{ admet en } (0,0) \text{ une demi-tangente à gauche de coefficient directeur } 3'
             note: "Interprétation géométrique de la dérivabilité à gauche."
       - id: q17
+        numero: "8-c"
         stem: |-
           **(0,25 pt)** La fonction $h$ est-elle dérivable au point $0$ ? justifier.
         reasoning: |-
@@ -1131,16 +1184,19 @@ entries:
       La Partie I sert à la Partie II : elle garantit que $e^x-x>0$ pour tout $x$ réel, condition sans laquelle $\ln(e^x-x)$ n'aurait aucun sens (chapitre 2 : $\ln$ n'existe que sur $]0,+\infty[$).
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Tracer dans un même repère orthonormé les courbes $(\mathcal{C}_u)$ et $(\mathcal{C}_v)$ des fonctions $u$ et $v$
         reasoning: |-
           $(\mathcal{C}_v)$ est la droite $y=x$, la première bissectrice. $(\mathcal{C}_u)$ est la courbe de l'exponentielle (chapitre « Fonction exponentielle », hors socle de cette leçon) : elle passe par $(0,1)$, est strictement croissante, tend vers $0$ en $-\infty$ (asymptote horizontale) et vers $+\infty$ en $+\infty$, en restant strictement au-dessus de $(\mathcal{C}_v)$ — c'est justement ce que la question suivante demande de justifier.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,25 pt)** Justifier graphiquement que $e^x - x > 0$ pour tout $x$ de $\mathbb{R}$
         reasoning: |-
           Sur le tracé de la question précédente, $(\mathcal{C}_u)$ reste strictement au-dessus de $(\mathcal{C}_v)$ pour tout $x$ réel — les deux courbes ne se croisent jamais. Lire graphiquement $u(x)>v(x)$ pour tout $x$, c'est lire $e^x>x$, c'est-à-dire $e^x-x>0$.
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Calculer l'aire de la partie du plan délimitée par la courbe $(\mathcal{C}_u)$, la courbe $(\mathcal{C}_v)$ et les droites d'équations $x = 0$ et $x = 1$
         reasoning: |-
@@ -1153,6 +1209,7 @@ entries:
           - math: '\mathcal{A} = e - \dfrac32 \quad \text{unités d''aire}'
             note: "Aire positive, cohérente avec la position relative établie."
       - id: q4
+        numero: "1-a"
         stem: |-
           **Partie II :** On considère la fonction numérique $f$ définie par $f(x) = x + 1 - \ln\left(e^x - x\right)$.
 
@@ -1165,6 +1222,7 @@ entries:
           - math: 'e^x-x>0 \implies \ln(e^x-x) \text{ existe pour tout } x \implies f \text{ est définie sur } \mathbb{R}'
             note: "Le domaine du ln (chapitre 2) est vérifié partout : f est définie sur R tout entier."
       - id: q5
+        numero: "1-b"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x \in \mathbb{R}$, $f(x) = 1 - \ln\left(1 - xe^{-x}\right)$
         reasoning: |-
@@ -1177,6 +1235,7 @@ entries:
           - math: 'f(x) = x+1-\Big(x+\ln(1-xe^{-x})\Big) = 1 - \ln\left(1-xe^{-x}\right)'
             note: "Les x s'annulent."
       - id: q6
+        numero: "1-c"
         stem: |-
           **(0,5 pt)** En déduire que $\displaystyle\lim_{x \to +\infty} f(x) = 1$, puis interpréter géométriquement ce résultat.
         reasoning: |-
@@ -1189,6 +1248,7 @@ entries:
           - math: '\lim_{x\to+\infty} f(x) = 1-0 = 1'
             note: "Asymptote horizontale y=1 en plus l'infini."
       - id: q7
+        numero: "2-a"
         stem: |-
           **(0,25 pt)** Calculer $\displaystyle\lim_{x \to -\infty} f(x)$
         reasoning: |-
@@ -1201,6 +1261,7 @@ entries:
           - math: '\lim_{x\to-\infty} (x+1) = -\infty, \quad \lim_{x\to-\infty} \ln(e^x-x) = +\infty \implies \lim_{x\to-\infty} f(x) = -\infty'
             note: "x+1 tend vers moins l'infini, ln(e^x-x) vers plus l'infini : deux termes qui tirent vers moins l'infini, sans indétermination."
       - id: q8
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** Vérifier que pour tout $x < 0$, $f(x) = x + 1 - \ln(-x) - \ln\left(1 - \dfrac{1}{xe^{-x}}\right)$
         reasoning: |-
@@ -1213,6 +1274,7 @@ entries:
           - math: 'f(x) = x+1-\ln(e^x-x) = x+1-\ln(-x)-\ln\left(1-\dfrac{1}{xe^{-x}}\right)'
             note: "Substitution directe dans f(x)."
       - id: q9
+        numero: "2-c"
         stem: |-
           **(0,75 pt)** Calculer $\displaystyle\lim_{x \to -\infty} \dfrac{f(x)}{x}$ puis déduire que la courbe $(\mathcal{C}_f)$ admet une branche parabolique de direction la droite d'équation $y = x$ au voisinage de $-\infty$
         reasoning: |-
@@ -1229,6 +1291,7 @@ entries:
           - math: 'f(x)-x = 1-\ln(e^x-x) \xrightarrow[x\to-\infty]{} -\infty \quad (\text{question 7})'
             note: "L'écart ne tend pas vers une limite finie : pas d'asymptote, branche parabolique de direction y=x."
       - id: q10
+        numero: "3-a"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x \in \mathbb{R}$ : $f'(x) = \dfrac{1 - x}{e^x - x}$
         reasoning: |-
@@ -1241,6 +1304,7 @@ entries:
           - math: 'f''(x) = \dfrac{1-x}{e^x-x}'
             note: "Simplification du numérateur : les e^x s'annulent."
       - id: q11
+        numero: "3-b"
         stem: |-
           **(0,5 pt)** Étudier le signe de la fonction dérivée de $f$, puis déduire le tableau de variations de $f$ sur $\mathbb{R}$
         reasoning: |-
@@ -1253,6 +1317,7 @@ entries:
           - math: 'f(1) = 1+1-\ln(e-1) = 2-\ln(e-1)'
             note: "Maximum de f, atteint en x=1. f croît de moins l'infini à 2-ln(e-1), puis décroît vers 1 (asymptote)."
       - id: q12
+        numero: "3-c"
         stem: |-
           **(0,75 pt)** Montrer que l'équation $f(x) = 0$ admet une solution unique dans l'intervalle $]-1, 0[$
         reasoning: |-
@@ -1267,6 +1332,7 @@ entries:
           - math: '\implies \exists!\, x_0 \in\, ]-1,0[,\ f(x_0)=0'
             note: "Unicité garantie par la stricte monotonie (injectivité) de f sur cet intervalle."
       - id: q13
+        numero: "4-a"
         stem: |-
           La courbe $(\mathcal{C}_f)$ ci-contre est la représentation graphique de $f$ dans un repère orthonormé.
 
@@ -1285,6 +1351,7 @@ entries:
           - math: 'f(x)=x \text{ admet deux solutions\,: } \alpha<0 \ \text{ et } \ 1<\beta<2'
             note: "Les solutions sont les abscisses des points communs à la courbe et à la droite."
       - id: q14
+        numero: "4-b"
         stem: |-
           **(0,5 pt)** Montrer que : $e^{\alpha} - e^{\beta} = \alpha - \beta$
         reasoning: |-
@@ -1299,6 +1366,7 @@ entries:
           - math: '\big(e^{\alpha}-\alpha\big)-\big(e^{\beta}-\beta\big) = 0 \implies e^{\alpha}-e^{\beta} = \alpha-\beta'
             note: "On soustrait les deux égalités et on regroupe."
       - id: q15
+        numero: "5-a"
         stem: |-
           Soit $g$ la restriction de la fonction $f$ sur l'intervalle $I = ]-\infty, 1]$
 
@@ -1313,6 +1381,7 @@ entries:
           - math: 'g \text{ réalise une bijection de } I \text{ sur } J = \left]-\infty,\, 2-\ln(e-1)\right]'
             note: "Corollaire du théorème des valeurs intermédiaires (continuité + stricte monotonie), hors socle de cette leçon."
       - id: q16
+        numero: "5-b"
         stem: |-
           **(0,75 pt)** Vérifier que $g^{-1}$ est dérivable en $1$ et calculer $\left(g^{-1}\right)'(1)$
         reasoning: |-
@@ -3423,6 +3492,7 @@ entries:
       L'ossature vient de cette leçon : le taux d'accroissement de $\ln$ en $1$ (chapitre 4) et la limite de référence $\dfrac{\ln x}{x}\to0$ (chapitre 5). S'y ajoutent les limites et la continuité, la dérivabilité et l'étude de fonctions, le calcul intégral et les suites. Le théorème des accroissements finis sert deux fois ; la correction l'énonce au moment où il sert.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Montrer que $f$ est continue à droite en $1$.
         reasoning: |-
@@ -3451,6 +3521,7 @@ entries:
           - math: '\lim_{x\to 1^+} f(x) = 1 \times \dfrac{1}{1+1} = \dfrac12 = f(1)'
             note: "Produit des deux limites : f continue à droite en 1."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$ puis interpréter graphiquement le résultat obtenu.
         reasoning: |-
@@ -3834,6 +3905,7 @@ entries:
           - math: 'f(x) \to 0^{+} \text{ quand } x \to +\infty \quad (\text{question 2, asymptote } y=0)'
             note: "Quatrième ingrédient : la courbe s'approche de l'axe des abscisses sans le toucher."
       - id: q7
+        numero: "7"
         stem: |-
           **(0,5 pt)** Montrer que l'équation $f(x) = x - 1$ admet une unique solution $a$ dans $]1,2[$.
         reasoning: |-

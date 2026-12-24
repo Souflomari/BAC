@@ -61,6 +61,8 @@ for (const d of dossiers) {
   }
 }
 
+// La maquette est fermée en production : le serveur lancé ici l'ouvre (avec --base, le lancer avec PAGES_DE_TRAVAIL=1).
+process.env.PAGES_DE_TRAVAIL = "1";
 const serveur = await obtenirServeur(optionArg(args, "--base", null), Number(optionArg(args, "--port", "3947")), "/pilote/maquettes/exercices");
 const navigateur = await lancerNavigateur();
 

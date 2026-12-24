@@ -204,6 +204,7 @@ entries:
       [[figure:2018-n-x4b-figure-4]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,75 pt)** Déterminer les valeurs de $X_m$, $T_0$ et $\varphi$.
         reasoning: |-
@@ -218,6 +219,7 @@ entries:
           - math: 'v(0) = -X_m\,\omega_0\sin\varphi = 0'
             note: "Contrôle : la vitesse initiale est bien nulle (sin 0 = 0), comme le veut un lâcher sans vitesse."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Trouver la valeur de l'énergie potentielle élastique $E_{pe1}$ du système mécanique à la date $t_1 = 0{,}5\ \text{s}$.
         reasoning: |-
@@ -232,6 +234,7 @@ entries:
           - math: '\boxed{E_{pe1} \approx 6{,}3\times10^{-2}\ \text{J}}'
             note: "Application numérique."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,75 pt)** Calculer le travail $W_{AB}(\vec{F})$ de la force de rappel, lorsque le centre d'inertie $G$ se déplace de la position A d'abscisse $x_A = X_m$ à la position B d'abscisse $x_B = -X_m$.
         reasoning: |-
@@ -482,6 +485,7 @@ entries:
       - Pour les oscillations de faible amplitude, on prend $\cos\theta \approx 1 - \dfrac{\theta^2}{2}$ ; $\theta$ en radian.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Montrer que l'expression de l'énergie potentielle de pesanteur du pendule à un instant $t$ pour les oscillations de faible amplitude est : $E_{pp} = \dfrac{1}{2}mg\ell\theta^2$.
         reasoning: |-
@@ -534,6 +538,7 @@ entries:
           - math: '\boxed{\ddot\theta + \frac{g}{\ell}\theta = 0}'
             note: "Même équation que pour le pendule simple, cohérent avec la question suivante."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Calculer la période propre de ce pendule sachant qu'il est analogue à un pendule simple de longueur $\ell$ et de masse $m$.
         reasoning: |-
@@ -889,6 +894,7 @@ entries:
       [[figure:2025-n-x4b-figure-3]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton, établir l'équation différentielle vérifiée par l'abscisse $x(t)$.
         reasoning: |-
@@ -929,6 +935,7 @@ entries:
           - math: '\boxed{K = 2{,}5\ \text{N.m}^{-1}}'
             note: "Raideur du ressort."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,75 pt)** Déterminer la variation de l'énergie potentielle élastique du système (solide $(S)$ - ressort) entre les instants $t = 1\ \text{s}$ et $t = 2{,}5\ \text{s}$.
         reasoning: |-
@@ -1488,6 +1495,7 @@ entries:
           - math: '\boxed{E_C = E_m - \frac{K}{2}x^2 = \frac{K}{2}X_m^2 - \frac{K}{2}x^2 = \frac{K}{2}\left(X_m^2 - x^2\right)}'
             note: "On isole Ec, en égalant les deux expressions de l'énergie mécanique constante."
       - id: q2-3b
+        numero: "2-3-b"
         stem: |-
           **(1 pt)** **b-** Trouver l'expression de l'énergie mécanique $E_m$ du système {solide $(S_2)$ – ressort} en fonction de $X_m$ et $K$, et déduire la valeur de la vitesse $V_{G2}$ au passage de $G_2$ à la position d'équilibre dans le sens positif.
         reasoning: |-

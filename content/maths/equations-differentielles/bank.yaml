@@ -131,6 +131,7 @@ entries:
       L'exercice complet vaut 2,5 points. Sa question 1, sur le calcul intégral (1,5 point), est dans la banque de la leçon « Calcul intégral ».
     questions:
       - id: q2a
+        numero: "2-a"
         stem: |-
           **(0,5 pt)** Résoudre l'équation différentielle $(E) : y'' - 2y' + y = 0$
         reasoning: |-
@@ -147,6 +148,7 @@ entries:
           - math: 'y(x) = (A\,x+B)\,e^{x}, \quad A,B \in \mathbb{R}'
             note: "Solution générale de (E) dans le cas racine double : le facteur (Ax+B) remplace la simple constante C du cas racine simple."
       - id: q2b
+        numero: "2-b"
         stem: |-
           **(0,5 pt)** Montrer que la fonction $h$ est la solution de $(E)$ qui vérifie les conditions $h(0) = 1$ et $h'(0) = 2$
         reasoning: |-

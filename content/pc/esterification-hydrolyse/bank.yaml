@@ -213,6 +213,7 @@ entries:
       [[figure:2023-n-x1-figure]]
     questions:
       - id: q1
+        numero: "3-1"
         stem: |-
           **(0,5 pt)** Écrire l'équation modélisant la réaction qui se produit en utilisant les formules semi-développées.
         reasoning: |-
@@ -222,6 +223,7 @@ entries:
 
           (L'ester ainsi formé, non demandé ici, se nomme par la règle du chapitre 2 l'éthanoate de méthyle — le radical de l'acide éthanoïque donne « éthanoate », celui du méthanol donne « méthyle ».)
       - id: q2
+        numero: "3-2"
         stem: |-
           **(0,5 pt)** Indiquer, en justifiant la réponse, la courbe correspondant à la réaction utilisant le catalyseur.
         reasoning: |-
@@ -229,6 +231,7 @@ entries:
 
           C'est donc la courbe $\boxed{C_1}$ qui correspond à la réaction catalysée.
       - id: q3
+        numero: "3-3"
         stem: |-
           **(0,5 pt)** Déterminer la composition du mélange réactionnel à l'équilibre.
         reasoning: |-
@@ -241,6 +244,7 @@ entries:
           - math: '\boxed{x_{eq} = 0{,}60\ \text{mol}}'
             note: "Donc n(ester)_eq = n(eau)_eq = 0,60 mol : c'est la composition complète du mélange à l'équilibre."
       - id: q4
+        numero: "3-4"
         stem: |-
           **(0,5 pt)** Trouver la valeur de $t_{1/2}$, le temps de demi-réaction dans le cas de la transformation chimique correspondant à la courbe $C_2$.
         reasoning: |-
@@ -253,6 +257,7 @@ entries:
           - math: '\boxed{t_{1/2} \approx 3{,}5\ \text{h}}'
             note: "Lecture graphique : instant où la courbe C2 croise n_a = 0,60 mol."
       - id: q5
+        numero: "3-5"
         stem: |-
           **(0,75 pt)** Calculer le rendement de la transformation chimique étudiée.
         reasoning: |-
@@ -265,6 +270,7 @@ entries:
           - math: '\boxed{r \approx 0{,}667 = 66{,}7\ \%}'
             note: "Exactement le cas particulier K=4 du chapitre 4 (tau = 2/3) : cohérence confirmée par la question suivante, qui donne K=4."
       - id: q6
+        numero: "3-6"
         stem: |-
           **(0,5 pt)** Quand l'état d'équilibre est atteint, on ajoute à l'un des deux mélanges réactionnels la quantité de matière $n = 0{,}1\ \text{mol}$ d'acide éthanoïque. Sachant que la constante d'équilibre de la transformation chimique étudiée est $K = 4$, trouver la nouvelle valeur du rendement de cette transformation.
         reasoning: |-
@@ -709,6 +715,7 @@ entries:
       [[figure:2017-n-x1c-figure]]
     questions:
       - id: q1
+        numero: "2-1"
         stem: |-
           **(0,5 pt)** Quel est l'intérêt d'un chauffage à reflux ?
         reasoning: |-
@@ -716,6 +723,7 @@ entries:
 
           **Le piège de cette question.** Répondre « pour obtenir plus d'ester » : c'est précisément l'idée que le chapitre 5 démonte par le test des deux flacons (avec et sans chauffage/catalyseur), qui atteignent la même composition finale à des vitesses différentes. Le reflux et le catalyseur achètent du temps, jamais de l'ester en plus — c'est tout l'intérêt de comparer ici deux réactifs différents (acide contre anhydride) pour changer réellement le rendement, question 2.3 et 2.4.
       - id: q2
+        numero: "2-2"
         stem: |-
           **(0,75 pt)** Déterminer pour chaque expérience la valeur du temps de demi-réaction $t_{1/2}$. En déduire la réaction la plus rapide.
         reasoning: |-
@@ -736,6 +744,7 @@ entries:
           - math: '\boxed{t_{1/2}(2) < t_{1/2}(1) : \text{la deuxième expérience (anhydride) est la plus rapide}}'
             note: "Un temps de demi-réaction plus petit signifie un état final atteint plus vite (chapitre 5, Suivi temporel)."
       - id: q3
+        numero: "2-3"
         stem: |-
           **(0,75 pt)** Déterminer pour chaque expérience le taux d'avancement final de la réaction. En déduire laquelle des deux réactions chimiques est totale.
         reasoning: |-
@@ -756,6 +765,7 @@ entries:
           - math: '\boxed{\tau_f(2) \approx 1 \implies \text{réaction de l’anhydride TOTALE} \qquad \tau_f(1) \approx 0{,}67 \implies \text{estérification LIMITÉE}}'
             note: "Conclusion demandée par l'énoncé."
       - id: q4
+        numero: "2-4"
         stem: |-
           **(0,75 pt)** En utilisant les formules semi-développées, écrire l'équation de la réaction chimique qui se produit lors de la deuxième expérience.
         reasoning: |-
@@ -899,6 +909,7 @@ entries:
 
           Le piège nommé de cette question. Répondre « le catalyseur améliore le rendement » : c'est l'idée fausse que le chapitre 5 démonte par le test des deux flacons — même composition finale, vitesses différentes. Reflux et catalyseur achètent du temps, jamais de l'ester en plus ; pour obtenir PLUS d'ester, il faudrait changer de réactif ou déplacer l'équilibre (chapitre 6), ce que cet énoncé ne fait pas.
       - id: q2-3b
+        numero: "2-3-b"
         stem: |-
           **b-** (1 pt) Déterminer, à l'aide du tableau descriptif, la composition molaire du mélange réactionnel à l'équilibre.
         reasoning: |-
@@ -930,6 +941,7 @@ entries:
           - math: '\boxed{0{,}166\ /\ 0{,}166\ /\ 0{,}334\ /\ 0{,}334\ \text{mol}}'
             note: "Composition complète à l'équilibre : acide / alcool / ester / eau."
       - id: q2-3c
+        numero: "2-3-c"
         stem: |-
           **c-** (0,5 pt) Calculer le rendement r de la synthèse de la phéromone (P).
         reasoning: |-

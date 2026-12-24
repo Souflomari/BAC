@@ -65,7 +65,7 @@ const memeChiffre = (a, b) => prox(a, b, 0.03);
 
 /* ---------- les figures, en SVG (des jetons de couleur seulement) ---------- */
 const f1 = (v) => v.toFixed(1);
-const et = (t) => String(t).replace(/_([A-Za-z]+)/g, '<tspan dy="4" font-size="10">$1</tspan><tspan dy="-4">\u200b</tspan>');
+const et = (t) => String(t).replace(/_([A-Za-z]+)/g, '<tspan dy="5" font-size="15">$1</tspan><tspan dy="-5">\u200b</tspan>');
 const encre = "var(--color-text-primary)", gris = "var(--color-text-secondary)", accent = "var(--color-signal)";
 const lbl = (x) => { const s = String(Number(x.toPrecision(6))); return s.replace(".", ","); };
 /** des graduations « rondes » : un pas parmi 1, 2, 5 × 10^k qui donne entre 4 et 8 divisions */
@@ -84,19 +84,20 @@ const surSousGrad = (tau) => {
   const p = pas(6 * tau), q = tau / (p / 5), r = tau / p;
   return Math.abs(q - Math.round(q)) < 1e-6 && Math.abs(r - Math.round(r)) > 1e-6;
 };
-/** un repère : axes gradués (l'axe horizontal passe par y = 0), des courbes (listes de points) et des points */
+/** Les textes font 20 unités sur 640 : 10 px réels sur un téléphone de 360 px.
+ *  Un repère : axes gradués (l'axe horizontal passe par y = 0), des courbes (listes de points) et des points */
 function figure({ x1, y0 = 0, y1, xs, ys, xn, yn, sousX = 0, courbes, droites = [], points = [], etiq = [], aria }) {
-  const L = 84, R = 600, T = 26, B = 262, X = (x) => L + ((R - L) * x) / x1, Y = (y) => B - ((B - T) * (y - y0)) / (y1 - y0), Z = Y(0);
+  const L = 84, R = 600, T = 36, B = 272, X = (x) => L + ((R - L) * x) / x1, Y = (y) => B - ((B - T) * (y - y0)) / (y1 - y0), Z = Y(0);
   let g = `<line x1="${L}" x2="${R + 8}" y1="${f1(Z)}" y2="${f1(Z)}" stroke="${encre}" stroke-width="1.5"/><line x1="${L}" x2="${L}" y1="${T - 8}" y2="${B}" stroke="${encre}" stroke-width="1.5"/>`;
   if (sousX > 0) for (let k = 1; k * sousX <= x1 * (1 + 1e-9); k++) { const v = k * sousX, xv = f1(X(v)); g += `<line x1="${xv}" x2="${xv}" y1="${T}" y2="${f1(Z)}" stroke="${gris}" stroke-width="0.6" stroke-opacity="0.45"/><line x1="${xv}" x2="${xv}" y1="${f1(Z)}" y2="${f1(Z + 3)}" stroke="${encre}"/>`; }
-  for (const v of xs) g += `<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${f1(Z)}" y2="${f1(Z + 5)}" stroke="${encre}"/><text x="${f1(X(v))}" y="${f1(Math.max(Z, B) + 22)}" text-anchor="middle" font-size="14" fill="${gris}">${lbl(v)}</text>`;
-  for (const v of ys) g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 5)}" text-anchor="end" font-size="14" fill="${gris}">${lbl(v)}</text>`;
+  for (const v of xs) g += `<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${f1(Z)}" y2="${f1(Z + 5)}" stroke="${encre}"/><text x="${f1(X(v))}" y="${f1(Math.max(Z, B) + 27)}" text-anchor="middle" font-size="20" fill="${gris}">${lbl(v)}</text>`;
+  for (const v of ys) g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 7)}" text-anchor="end" font-size="20" fill="${gris}">${lbl(v)}</text>`;
   for (const c of courbes) g += `<path d="${c.map(([x, y], i) => `${i ? "L" : "M"}${f1(X(x))} ${f1(Y(y))}`).join("")}" fill="none" stroke="${encre}" stroke-width="2.5"/>`;
   for (const [xa, ya, xb, yb] of droites) g += `<line x1="${f1(X(xa))}" y1="${f1(Y(ya))}" x2="${f1(X(xb))}" y2="${f1(Y(yb))}" stroke="${accent}" stroke-width="2" stroke-dasharray="6 5"/>`;
-  for (const [x, y, t] of etiq) g += `<text x="${f1(X(x) + 8)}" y="${f1(Y(y) + 20)}" font-size="16" font-weight="600" fill="${encre}">${t}</text>`;
+  for (const [x, y, t, dx = 8, dy = 25] of etiq) g += `<text x="${f1(X(x) + dx)}" y="${f1(Y(y) + dy)}" font-size="22" font-weight="600" fill="${encre}">${t}</text>`;
   for (const [x, y] of points) g += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="4" fill="${accent}"/>`;
-  g += `<text x="${R + 8}" y="${B + 46}" text-anchor="end" font-size="14" fill="${encre}">${et(xn)}</text><text x="${L + 8}" y="${T - 10}" font-size="14" fill="${encre}">${et(yn)}</text>`;
-  return `<svg viewBox="0 0 640 ${B + 56}" role="img" aria-label="${aria}">${g}</svg>`;
+  g += `<text x="${R + 8}" y="${B + 56}" text-anchor="end" font-size="20" fill="${encre}">${et(xn)}</text><text x="${L + 8}" y="${T - 14}" font-size="20" fill="${encre}">${et(yn)}</text>`;
+  return `<svg viewBox="0 0 640 ${B + 66}" role="img" aria-label="${aria}">${g}</svg>`;
 }
 const echant = (f, a, b, n = 120) => Array.from({ length: n + 1 }, (_, k) => { const x = a + ((b - a) * k) / n; return [x, f(x)]; });
 /** un écran d'oscilloscope : 10 divisions de large, 8 de haut ; la montée de u_R et sa tangente à l'origine */
@@ -476,12 +477,19 @@ export const EXERCICES = [
       const pasT = pas(tmax), pasI = pas(pmax * 1.1);
       const fig = figure({ x1: tmax, y1: pmax * 1.1, xs: grad(tmax, pasT), ys: grad(pmax * 1.1, pasI), xn: "t (ms)", yn: "i (mA)",
         courbes: etats.map((s) => echant((t) => pal(s) * (1 - Math.exp(-t / tau(s))), 0, tmax)),
-        etiq: etats.map((s, j) => [2.2 * tau(s), (1 - Math.exp(-2.2)) * pal(s), String(j + 1)]), aria: "Trois courbes numérotées de l’intensité i en fonction du temps" });
+        // courbe raide : le numéro se met à droite, pas dessous, où il toucherait la courbe voisine
+        etiq: etats.map((s, j) => [2.2 * tau(s), (1 - Math.exp(-2.2)) * pal(s), String(j + 1), ...((pal(s) * tmax) / (pmax * tau(s)) > 12 ? [12, 11] : [])]), aria: "Trois courbes numérotées de l’intensité i en fonction du temps" });
       return {
         enonce: `<p>On étudie l’établissement du courant dans un dipôle RL, trois fois, en ne changeant que ${mode === "E" ? "la tension $E$" : mode === "L" ? "l’inductance $L$" : "la résistance $R$"} : ${desc}. Les autres grandeurs : ${fixe}. La figure montre les trois courbes $i(t)$, numérotées.</p>`,
         figure: fig,
         questions: qs,
-        correction: [{ t: `Palier : $I_0 = E/(R + r)$ ; constante de temps : $\\tau = L/(R + r)$. $E$ ne change que le palier, $L$ ne change que $\\tau$, $R$ change les deux.` }, { tex: `\\text{courbe } ${k + 1}\\ :\\ I_0 = ${num(pal(S), 3)}\\ \\text{mA}\\ ,\\ \\tau = ${num(tau(S), 3)}\\ \\text{ms}`, r: "Les valeurs de la courbe interrogée." }],
+        correction: [
+          { t: `Palier : $I_0 = E/(R + r)$ ; constante de temps : $\\tau = L/(R + r)$. ${mode === "E" ? "$E$ figure dans $I_0$, pas dans $\\tau$ : même $\\tau$, paliers différents." : mode === "L" ? "$L$ figure dans $\\tau$, pas dans $I_0$ : seul $\\tau$ change." : "$R$ figure dans les deux : le palier et $\\tau$ changent."}` },
+          { tex: `\\text{courbe } ${k + 1}\\ :\\ R + r = ${num(S.R, 3)} + ${num(S.r, 3)} = ${num(S.R + S.r, 3)}\\ \\Omega`, r: "La résistance totale du circuit." },
+          mode === "E"
+            ? { tex: `I_0 = \\dfrac{E}{R + r} = \\dfrac{${num(S.E, 3)}}{${num(S.R + S.r, 3)}} = ${num(pal(S) / 1e3, 3)}\\ \\text{A} = ${num(pal(S), 3)}\\ \\text{mA}`, r: `Le palier de la courbe ${k + 1}.` }
+            : { tex: `\\tau = \\dfrac{L}{R + r} = \\dfrac{${num(S.L, 3)}}{${num(S.R + S.r, 3)}} = ${num(tau(S) / 1e3, 3)}\\ \\text{s} = ${num(tau(S), 3)}\\ \\text{ms}`, r: `La constante de temps de la courbe ${k + 1}.` },
+        ],
       };
     },
   },
