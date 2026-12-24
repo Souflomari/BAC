@@ -6,6 +6,7 @@
 "use client";
 
 import { getSubject, unitsForFiliere, type SubjectId } from "@/lib/curriculum";
+import { PILOTES_PROPOSES } from "@/lib/pilotes";
 import { useFiliere } from "@/lib/useFiliere";
 
 export function ResumeMatiere({ subject, construits }: { subject: SubjectId; construits: string[] }) {
@@ -16,6 +17,13 @@ export function ResumeMatiere({ subject, construits }: { subject: SubjectId; con
 
   const unites = unitsForFiliere(matiere, active);
   const chapitres = unites.flatMap((u) => u.chapters);
+  // une unité peut n'avoir que des leçons interactives (`unite`, lib/pilotes.ts) : la liste la montre, le compte aussi
+  const deLecons = matiere.units.filter(
+    (u) =>
+      u.chapters.length === 0 &&
+      PILOTES_PROPOSES.some((p) => p.matiere === matiere.id && p.unite === u.title && (!active || !p.filieres || p.filieres.includes(active))),
+  ).length;
+  const nbUnites = unites.filter((u) => u.chapters.length > 0).length + deLecons;
   const total = chapitres.length;
   const dispo = chapitres.filter((c) => construits.includes(c.slug)).length;
   const compte =
@@ -40,7 +48,7 @@ export function ResumeMatiere({ subject, construits }: { subject: SubjectId; con
             <>
               <span aria-hidden="true" className="text-tertiary">·</span>
               <span className="tnum whitespace-nowrap">
-                {unites.length} {unites.length > 1 ? "unités" : "unité"}
+                {nbUnites} {nbUnites > 1 ? "unités" : "unité"}
               </span>
             </>
           )}

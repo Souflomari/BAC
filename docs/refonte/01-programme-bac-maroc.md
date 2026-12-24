@@ -274,7 +274,7 @@ habituelle **40 %** · situations inhabituelles par synthèse **20 %**.
 | Nombres complexes | 3,5 | 29/29 |
 | Structures algébriques | 3,5 (3,5-4,5) | 28/29 (absent 2021 N ; au choix avec l'arithmétique en 2020 N et R) |
 | Arithmétique | 3 | **16/16 normales**, 8/13 rattrapages |
-| Probabilités | 3 | **0/16 normales**, 6/13 rattrapages (2010 R, 2013 R, 2015 R mixte, 2016 R, 2017 R, 2018 R) |
+| Probabilités | 3 | **0/16 normales**, 7/15 rattrapages (2010 R, 2013 R, 2015 R mixte, 2016 R, 2017 R, 2018 R, 2019 R) |
 
 Exemples récents ([OFF-sujet] consignes) : 2022 N et 2025 N = analyse 10 · complexes 3,5 ·
 arithmétique 3 · structures 3,5 ; 2023 N = analyse 7,75 + 2,25 · complexes 3,5 · arith. 3 ·
