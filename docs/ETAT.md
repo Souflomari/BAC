@@ -23,7 +23,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     evolution-spontanee ;
   - SVT, 12 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A).
-  - À écrire : particule-chargee (SM). Le second semestre reste en grande partie à l'ancien format.
+  - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
@@ -45,7 +45,14 @@ dit quand une leçon est finie.
    Écrit et relu pour toutes les leçons du premier semestre. Règles : [kit de leçon, § 4 bis](refonte/08-kit-de-lecon.md) ; compte à jour : `pilotes-paris.mjs`.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
-2. **Écrire** particule-chargee (second semestre) : plan révisé, à relire ; trois sujets du bac transcrits et vérifiés.
+2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC), puis
+   `dechets` et `eaux` (SVT, filière PC). Reste `climat`, dont le plan est prêt.
+   Ces trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
+   filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
+   [climat](refonte/specs/air-climat-nucleaire.md) ; [ce que le bac demande](sujets/svt/matieres-organiques-pc.md),
+   question par question. L'unité se place après la génétique, comme dans le cadre.
+3. **Le confort du site** (points de la [répétition générale](audits/2026-12-24-repetition-generale.md)) : repris le
+   24 décembre. Restent un vrai téléphone et Safari, jamais essayés.
 
 Restes connus :
 - SM-A : les « cycles de développement » (cadre svt-sma 1.1.3 et 1.1.5), un exercice dans 15 des 22 sujets de 2016 à 2026,
