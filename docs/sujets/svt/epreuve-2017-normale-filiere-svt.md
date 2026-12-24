@@ -35,7 +35,7 @@
 > **Vérifié par le calcul** : 4 × 3 + 2 + 1 = 15 ATP ; ARNm et acides aminés refaits avec l'extrait du code ; échiquier de III₄ : 1/4 ; √(1/2500) = 0,02 ;
 > 2 × 0,98 × 0,02 = 0,0392 ; 159, 162, 65 et 64 sur 450 : 35,33, 36, 14,44 et 14,22 %.
 
-Statut: transcrit, à vérifier par un second lecteur (premier lecteur, 2026-12-24).
+Statut: vérifié par un second lecteur, scans ouverts (2026-12-24).
 
 ---
 
@@ -46,7 +46,7 @@ Source: https://www.alloschool.com/assets/documents/course-398/examen-national-s
 
 **I.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** les couples (1,…) ; (2,…) ; (3,…) ; (4,…), et **donnez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
 
-**1 – Le complexe immun se forme par la liaison entre :**
+**1 – Le complexe immune se forme par la liaison entre :**
 
 **a -** Les lymphocytes Tc et les antigènes;
 
@@ -188,8 +188,6 @@ La cellule produit l'ATP, nécessaire pour son activité, à travers des voies m
 | Taux sanguin d'acide lactique au repos | 1 mmole /ℓ | Supérieur à 5mmol/ℓ |
 | pH du sang | Normal | Acide |
 
-**Schémas représentant les mitochondries**
-
 *(Document 2, dernière colonne : « Schémas représentant les mitochondries » ; personne non traitée, personne traitée ; légende des points : « Des types de protéines de la chaîne respiratoire de la membrane interne mitochondriale. »)*
 
 **2.** En vous basant sur le document 2, **comparez** les résultats obtenus chez la personne traitée par l'INTI et chez la personne non traité par cette substance. **Déduisez**, la voie métabolique influencée par cette substance. **(0,75pt)**
@@ -249,7 +247,7 @@ La mucoviscidose est une maladie génétique caractérisée par la production de
 
 En 1989 des chercheurs ont établi la relation entre les symptômes de la mucoviscidose et une protéine membranaire CFTR. Cette protéine permet la sortie des ions Cl⁻, nécessaire à la production d'un mucus fluide. Le document 1 présente la relation entre l'état de cette protéine et le degré de fluidité du mucus chez un sujet sain et un autre atteint de mucoviscidose.
 
-*(Document 1 : « Cellule épithéliale d’un sujet sain » (Mucus fluide qui s’écoule, Cl⁻, Protéine CFTR normale, noyau) ; « Cellule épithéliale d’un sujet malade » (Mucus visqueux difficile à évacuer, Protéine CFTR anormale, noyau))*
+*(Document 1 : « Cellule épithéliale d’un sujet sain » (Mucus fluide qui s’écoule, Cl⁻, Protéine CFTR normale, noyau) ; « Cellule épithéliale d’un sujet malade » (Mucus visqueux difficile à évacuer, Cl⁻, Protéine CFTR anormale, noyau))*
 
 **1.** En exploitant les données du document 1, **montrez** l'origine des symptômes de la maladie puis **déduisez** la relation protéine – caractère. **(1pt)**
 

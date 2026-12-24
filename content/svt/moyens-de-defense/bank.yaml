@@ -1569,7 +1569,7 @@ entries:
         2017 session normale, filière SVT, code NS 32F, page 1 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-normale-sujet.pdf) ;
         corrigé NR 32F, page 1 sur 4 (même dossier, examen-national-svt-2eme-bac-svt-2017-normale-corrige.pdf). Scans sans texte, lus à l'œil.
         Barème : I (0,5 x 4) + II (0,5 + 0,5) + III (0,25 x 4) + IV (0,5 + 0,5) = 5. Le I et le III sont servis proposition par proposition.
-        « programable » est l'orthographe du sujet.
+        « programable » et « complexe immune » sont les orthographes du sujet.
     questions:
       - id: I-1
         points: 0.5
@@ -1577,7 +1577,7 @@ entries:
         stem: |-
           **I.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** les couples (1,…) ; (2,…) ; (3,…) ; (4,…), et **donnez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
 
-          **1 – Le complexe immun se forme par la liaison entre :**
+          **1 – Le complexe immune se forme par la liaison entre :**
 
           **a -** Les lymphocytes Tc et les antigènes;
 

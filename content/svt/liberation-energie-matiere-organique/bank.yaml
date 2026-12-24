@@ -4951,7 +4951,7 @@ entries:
         reasoning: |-
           **Ce qu'on lit.** Pars de la case « 2 acides pyruviques » et suis les flèches. Il y a **deux** chemins :
 
-          - vers le haut, dans l'**hyaloplasme** : l'acide **lactique** ;
+          - vers le haut, dans le **hyaloplasme** : l'acide **lactique** ;
           - vers le bas, dans la **mitochondrie** : l'acétyle-coA, puis le **cycle de Krebs**.
 
           **Le calcul.** Ramasse tout ce que donne **un** acide pyruvique dans la mitochondrie.
@@ -4990,7 +4990,7 @@ entries:
         reasoning: |-
           **Ce qu'on lit.** Trois comparaisons, toujours dans le même sens : la personne traitée **par rapport à** l'autre.
 
-          - Acide lactique : plus de 5 mmol/L au lieu de 1. C'est plus de **cinq fois** plus.
+          - Acide lactique : plus de 5 mmol/L au lieu de 1. C'est plus de **cinq fois** la valeur normale.
           - pH du sang : **acide** au lieu de normal.
           - Mitochondries : **moins de crêtes**, et 5 points au lieu de 22. Un point, c'est une protéine de la chaîne respiratoire.
 

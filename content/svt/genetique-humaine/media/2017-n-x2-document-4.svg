@@ -7,18 +7,18 @@
   <text x="8" y="49.8" fill="var(--figure-ink)" font-size="12.5" font-weight="600">I</text>
   <text x="8" y="98.8" fill="var(--figure-ink)" font-size="12.5" font-weight="600">II</text>
   <text x="8" y="152.8" fill="var(--figure-ink)" font-size="12.5" font-weight="600">III</text>
-  <path d="M47.6 33.6L47.6 17L103.2 17L103.2 33.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M114.8 45.8L139.2 45.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M126.4 45.8L126.4 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M216.3 45.8L240.7 45.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M47.6 40.1L47.6 17L103.2 17L103.2 40.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M107.3 45.8L145 45.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M126.4 45.8L126.4 91.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M208.8 45.8L246.5 45.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
   <path d="M227.9 45.8L227.9 71.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M174.6 80.4L174.6 71.8L284.8 71.8L284.8 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M227.9 71.8L227.9 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M136.9 94.8L164.7 94.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M174.6 90.5L174.6 71.8L284.8 71.8L284.8 89" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M227.9 71.8L227.9 89" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M130.5 94.8L171.1 94.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
   <path d="M150.8 94.8L150.8 122.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M95.1 138L95.1 122.2L206.5 122.2L206.5 134.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M150.8 122.2L150.8 134.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M58.6 148.8L85.8 148.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M95.1 145.2L95.1 122.2L206.5 122.2L206.5 145.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M150.8 122.2L150.8 145.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M52.2 148.8L91.6 148.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
   <circle cx="47.6" cy="45.8" r="10" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
   <text x="34.6" y="63.8" fill="var(--figure-ink)" font-size="12" text-anchor="middle">1</text>
   <circle cx="103.2" cy="45.8" r="10" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>

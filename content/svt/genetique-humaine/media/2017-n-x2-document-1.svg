@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 250" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : deux cellules épithéliales. Sujet sain : la protéine CFTR normale rejoint la membrane, les ions Cl⁻ sortent, le mucus est fluide et s’écoule. Sujet malade : la protéine CFTR anormale reste dans la cellule, les ions Cl⁻ aussi, le mucus est visqueux et difficile à évacuer.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 250" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : deux cellules épithéliales. Sujet sain : protéine CFTR normale dans la cellule et dans la membrane, Cl⁻ des deux côtés de la membrane, une flèche entre les deux ; mucus fluide qui s’écoule. Sujet malade : protéine CFTR anormale dans la cellule, Cl⁻ dans la cellule ; mucus visqueux difficile à évacuer.">
   <!--
     Bac SVT, filière SVT, 2017 session normale (NS 32F), page 3/6, document 1 de l’exercice 2. Redessiné d'après le scan.
     Contours simplifiés.
@@ -26,6 +26,7 @@
   <text x="58" y="111.3" fill="var(--figure-ink)" font-size="12" font-weight="600">Cl⁻</text>
   <path d="M45.4 121.3C44.7 119.4 41.6 113.5 41.3 110.1C41 106.7 41.9 103.2 43.6 100.8C45.4 98.4 50.5 96.7 51.9 95.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M58.3 94L52.5 99.3L50.6 92.3Z" fill="var(--figure-ink)"/>
+  <text x="173" y="103.9" fill="var(--figure-ink)" font-size="12" font-weight="600">Cl⁻</text>
   <ellipse cx="35.4" cy="169" rx="19" ry="10" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
   <ellipse cx="198.9" cy="169" rx="19" ry="10" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
   <path d="M31.3 162.8C30.7 161 27.7 155.7 27.8 152.3C27.9 148.8 29.9 144.8 31.9 142.3C33.8 139.9 38.2 138.2 39.5 137.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
@@ -36,14 +37,14 @@
   <path d="M82 129.9L71.9 129.9" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M67 129.9L74 126.3L74 133.5Z" fill="var(--figure-ink)"/>
   <text x="86" y="133.9" fill="var(--figure-ink)" font-size="12">Protéine</text>
-  <text x="155" y="147.9" fill="var(--figure-ink)" font-size="12" text-anchor="end">CFTR normale</text>
+  <text x="151" y="147.9" fill="var(--figure-ink)" font-size="12" text-anchor="end">CFTR normale</text>
   <path d="M76 176.1L64.8 173.3" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M60 172.1L67.7 170.3L65.9 177.3Z" fill="var(--figure-ink)"/>
   <text x="80" y="182.1" fill="var(--figure-ink)" font-size="12">noyau</text>
   <path d="M258 127.5L247.9 127.5" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M243 127.5L250 123.9L250 131.1Z" fill="var(--figure-ink)"/>
   <text x="262" y="131.5" fill="var(--figure-ink)" font-size="12">Protéine</text>
-  <text x="322" y="145.5" fill="var(--figure-ink)" font-size="12" text-anchor="end">CFTR anormale</text>
+  <text x="316" y="145.5" fill="var(--figure-ink)" font-size="12" text-anchor="end">CFTR anormale</text>
   <path d="M243 169.6L231.9 169.6" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M227 169.6L234 166L234 173.2Z" fill="var(--figure-ink)"/>
   <text x="248" y="173.6" fill="var(--figure-ink)" font-size="12">noyau</text>

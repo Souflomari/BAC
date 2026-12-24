@@ -5304,7 +5304,9 @@ entries:
 
           Trace les deux chromosomes de deux façons différentes : l'échange se voit tout de suite.
 
-          **Le piège :** faire échanger **toutes** les chromatides. Deux seulement échangent : c'est pour cela que les gamètes parentaux restent les plus nombreux.
+          **Le piège :** faire échanger **toutes** les chromatides. Deux seulement échangent.
+
+          **Pourquoi les parentaux sont-ils les plus nombreux ?** Parce que ce crossing-over n'a pas lieu dans toutes les méioses. Sans lui, les quatre gamètes sont parentaux.
       - id: "3"
         points: 1
         revoir: pilote/transmission
