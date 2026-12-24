@@ -84,7 +84,7 @@ export const PARTICULE_CHARGEE: CatalogueLecon = {
       },
     },
     "pc-horaires-e": {
-      capacites: ["pc-sm 1.4.2.13", "pc-sm 1.4.2.14"], niveau: 2, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.2.14", "pc-sm 1.4.2.13"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "force constante, vitesse constante": "aucune",
         "cercle dans E⃗": "pch.cercle-dans-e",
@@ -126,7 +126,7 @@ export const PARTICULE_CHARGEE: CatalogueLecon = {
       },
     },
     "pc-ecran": {
-      capacites: ["pc-sm 1.4.2.13", "pc-sm 1.4.2.14"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.2.14", "pc-sm 1.4.2.13"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "½ oublié": "mvp.equation-trajectoire",
         "comparer à d au lieu de d/2": "pch.condition-sortie",

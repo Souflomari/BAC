@@ -99,7 +99,7 @@ return monterLecon(root, (ctx) => {
   const horsPC = "Programme SM seulement, hors examen PC (pour aller plus loin).";
   const passer = (cle) => () => `<button type="button" class="ctl-btn alt saut" data-aller="${cle}">Passer à la suite →</button>`;
   const subP = sv(`*U* = ${UP} V · *d* = ${dP} cm · *v*_{0} = ${v0P} ${uv}`);
-  const lireTrace = "1. *F⃗* est du côté où la trace se courbe. 2. On cherche le sens de *v⃗* ∧ *B⃗*. 3. Même sens : *q* > 0. Sens opposés : *q* < 0.";
+  const lireTrace = "1. *F⃗* est du côté où la trace se courbe. 2. On cherche le sens de *v⃗* ∧ *B⃗*. 3. Même sens : *q* > 0. Sens opposés : *q* &lt; 0.";
 
   /* ---------- les 10 parties (39 étapes) ---------- */
   const BEATS = [
@@ -169,7 +169,7 @@ return monterLecon(root, (ctx) => {
           ["vers la plaque −", "Tu penses qu’une charge négative va vers le −. Deux charges de même signe se repoussent."],
           ["vers la sortie, le long de *v⃗*_{0}", "Tu penses que la force suit la vitesse. La force électrique suit le champ, pas le mouvement."],
         ]),
-        apres: { tex: [[tx`\vec{F}=q\,\vec{E}`, "F⃗ = q·E⃗"]], html: "<p>*E⃗* va de la plaque + vers la plaque −. Ici *q* < 0 : *F⃗* est opposée à *E⃗*.</p>" },
+        apres: { tex: [[tx`\vec{F}=q\,\vec{E}`, "F⃗ = q·E⃗"]], html: "<p>*E⃗* va de la plaque + vers la plaque −. Ici *q* &lt; 0 : *F⃗* est opposée à *E⃗*.</p>" },
       } },
     { cle: "e-u-d", beat: 2, scene: "mobile", tag: SM, set: C("plaques", { sg: 1, cd: 1, tit: "La valeur du champ", sub: `*U* = ${UP} V · *d* = ${dP} cm` }), sujet: "E = U/d, avec d en mètres",
       text: ["Entre les plaques, le champ est uniforme : partout la même direction, le même sens, la même valeur.", `Sa valeur se mesure en volts par mètre. La tension est de ${UP} V, l’écart entre les plaques de ${dP} cm.`],
@@ -259,7 +259,7 @@ return monterLecon(root, (ctx) => {
       text: [`On baisse la tension à ${fr(PL50.E * PL.d, 0)} V. La déflexion vaut alors ${D50} cm.`, "On divise maintenant *v*_{0} par deux, sans rien changer d’autre."],
       pari: {
         label: "La déflexion devient…",
-        reveal: [{ p: { gh: PL.v0, v0: PL.v0 / 2, tr: 0, dr: 0, cD: 0 }, d: 1 }, { p: { tr: 1 }, d: 900 }, { p: { dr: 1 }, d: 1500 }, { p: { cD: 1 }, d: 500 }],
+        reveal: [{ p: { gh: PL.v0, v0: PL.v0 / 2, tr: 0, dr: 0, cD: 0, sub: sv(`*U* = ${fr(PL50.E * PL.d, 0)} V · *v*_{0} = ${sciF(PL.v0 / 2, 1)} ${uv} · en pointillé : l’électron d’avant`) }, d: 1 }, { p: { tr: 1 }, d: 900 }, { p: { dr: 1 }, d: 1500 }, { p: { cD: 1 }, d: 500 }],
         ...VF([
           ["quatre fois plus grande", true, "Oui : *v*_{0} est au carré, au dénominateur de *D*."],
           ["deux fois plus grande", false, "Tu as oublié le carré : *D* varie comme 1/*v*_{0}².", "Dans *D*, à quelle puissance est *v*_{0} ?"],
@@ -373,9 +373,9 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`\rho=R=\dfrac{m\,v_0}{|q|\,B}`, "ρ = R = m·v₀/(|q|·B)"]], html: "<p>*m*, *v*_{0}, |*q*| et *B* sont constants, donc ρ aussi : la trajectoire est un cercle. Le mouvement est <b>circulaire uniforme</b>.</p>" },
       } },
-    { cle: "cercle", beat: 5, scene: "mobile", set: C("cible", { q: 1, B: ION.B[4], v0: ION.v[1], tit: "Vise la cible", sub: "un ion entre dans le champ" }), ctl: "cible",
-      need: () => S.pchCib.size > 1, needLabel: "Touche les deux cibles", sujet: "R = m·v₀/(|q|·B), et le signe de q",
-      text: [`Un ion de masse ${sciF(ION.m, 1)} kg et de charge ± *e* entre dans le champ. Il y fait un demi-cercle.`, "Fais-le arriver sur une cible, puis sur l’autre."] },
+    { cle: "cercle", beat: 5, scene: "mobile", set: C("cible", { q: 1, B: ION.B[4], v0: ION.v[2], tit: "Vise la cible", sub: "un ion entre dans le champ" }), ctl: "cible",
+      need: () => S.pchCib.size > 1, needLabel: "Touche les deux cibles d’abord", sujet: "R = m·v₀/(|q|·B), et le signe de q",
+      text: [`Un ion de masse ${sciF(ION.m, 1)} kg et de charge ± *e* entre dans le champ. Il y fait un demi-cercle.`, "Fais-le arriver sur une cible. Ensuite, tu pourras changer le signe de sa charge."] },
     { cle: "rappel", beat: 5, scene: "mobile", set: C("champ", { q: 1, va: 1, fk: 2, tit: "Un proton", sub: "deux fois plus rapide que l’électron" }), sujet: "le sens et l’intensité de la force de Lorentz",
       text: ["Mi-parcours : une pause, puis un rappel.", "Un proton remplace l’électron. Sa charge est + *e*. Il entre deux fois plus vite, dans le même champ."],
       verifie: {
@@ -667,8 +667,8 @@ return monterLecon(root, (ctx) => {
     cible: {
       html: () => `<div class="ctl"><div class="nw-cur">
 <label><span><i>B</i></span><input id="sl-b" type="range" min="0" max="${ION.B.length - 1}" step="1" value="${ION.B.length - 1}" aria-label="Champ magnétique, en teslas"><output id="so-b" for="sl-b"></output></label>
-<label><span><i>v</i><sub>0</sub></span><input id="sl-v" type="range" min="0" max="${ION.v.length - 1}" step="1" value="1" aria-label="Vitesse à l’entrée, en mètres par seconde"><output id="so-v" for="sl-v"></output></label></div>
-<div class="ctl-btns"><button type="button" class="ctl-btn alt" id="pas-q" aria-pressed="false">Changer le signe de la charge</button></div>
+<label><span><i>v</i><sub>0</sub></span><input id="sl-v" type="range" min="0" max="${ION.v.length - 1}" step="1" value="2" aria-label="Vitesse à l’entrée, en mètres par seconde"><output id="so-v" for="sl-v"></output></label></div>
+<div class="ctl-btns"><button type="button" class="ctl-btn alt" id="pas-q" aria-pressed="false" disabled>Changer le signe de la charge</button><button type="button" class="ctl-btn alt" id="pas-b">Essayer un autre champ</button></div>
 <p class="small" id="cib-etat" aria-live="polite"></p>
 <p class="say fort" id="cib-fort" hidden>Le signe de <i>q</i> choisit le côté ; <i>m</i>·<i>v</i><sub>0</sub>/(|<i>q</i>|·<i>B</i>) choisit la taille.</p></div>`,
       init() {
@@ -680,11 +680,13 @@ return monterLecon(root, (ctx) => {
           $("#so-b").textContent = `${fr(B, 1)} T`; $("#so-v").innerHTML = `${ctx.fr(v / 1e5, 1)} × 10<sup>5</sup> m·s⁻¹`;
           sc.p.B = B; sc.p.v0 = v; sc.p.q = q; sc.render();
           if (bon) S.pchCib.add(q);
-          et.textContent = `Charge ${q > 0 ? "positive" : "négative"}. ${bon ? "Cible touchée." : R < R_CIBLE ? "Demi-cercle trop petit." : "Demi-cercle trop grand."}${S.pchCib.size === 1 ? " Il en reste une." : ""}`;
+          et.textContent = `Charge ${q > 0 ? "positive" : "négative"}. ${bon ? "Cible touchée." : R < R_CIBLE ? "Demi-cercle trop petit." : "Demi-cercle trop grand."}${S.pchCib.size === 1 ? " Change maintenant le signe de la charge." : ""}`;
+          bq.disabled = !S.pchCib.size;
           fort.hidden = S.pchCib.size < 2; bq.setAttribute("aria-pressed", String(q < 0)); ctx.majNav();
         };
         const geste = () => { ctx.stop(); maj(); };
         ib.addEventListener("input", geste); iv.addEventListener("input", geste); bq.addEventListener("click", () => { q = -q; geste(); });
+        $("#pas-b").addEventListener("click", () => { ib.value = String((Number(ib.value) + ION.B.length - 1) % ION.B.length); geste(); });
         maj();
       },
     },

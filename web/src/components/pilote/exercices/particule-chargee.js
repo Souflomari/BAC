@@ -62,7 +62,7 @@ const opp = (d) => dir(-d.x, -d.y);
 
 function figLorentz(v, b, q, F) {
   const x = 190, y = 130; let g = "";
-  if (b) [40, 115, 265, 340].forEach((X) => [30, 80, 180, 230].forEach((Y) => (g += rond(X, Y, b))));
+  if (b) [40, 115, 265, 340].forEach((X) => [22, 66, 194, 238].forEach((Y) => (g += rond(X, Y, b))));
   g += fl(x, y, x + v.x * 105, y - v.y * 105) + vec(x + v.x * 105 + (v.x ? 0 : 26), y - v.y * 98 - (v.x ? 14 : 0), "v");
   if (F) g += fl(x, y, x + F.x * 85, y - F.y * 85, ACC) + vec(x + F.x * 85 + (F.x ? 0 : -26), y - F.y * 78 - (F.x ? 14 : 0), "F", ACC);
   g += `<circle cx="${x}" cy="${y}" r="13" fill="${ENC}"/>${q ? txt(x, y + 7, q > 0 ? "+" : "−", "middle", "var(--color-surface-base)", 22) : ""}`;
@@ -121,7 +121,7 @@ export const EXERCICES = [
             { t: "du même ordre", fb: "Calcule $P=m\\,g$ : la masse de la particule est minuscule.", erreur: "poids jugé important" }], "le poids est négligeable"),
         ],
         correction: [
-          { tex: `E=\\dfrac{U}{d}=\\dfrac{${U}}{${nb(d / 100)}}=${nb(E)}${u("V\\cdot m^{-1}")}`, r: "$d$ en mètres" },
+          { tex: `E=\\dfrac{U}{d}=\\dfrac{${U}}{${nb(d / 100, 2)}}=${nb(E)}${u("V\\cdot m^{-1}")}`, r: "$d$ en mètres" },
           { t: `$\\vec F=q\\,\\vec E$, et $\\vec E$ va de la plaque + vers la plaque −. Ici la charge est ${p.q > 0 ? "positive" : "négative"} : la force va vers la plaque « ${attire} », donc vers (${versA ? "A" : "B"}).` },
           { tex: `F=|q|\\,E=${nb(F)}${u("N")}`, r: `$|q|=${Math.abs(p.q) === 2 ? "2e" : "e"}$` },
           { tex: `P=m\\,g=${nb(p.m * 10)}${u("N")}`, r: "très petit devant $F$ : on le néglige" },
@@ -136,7 +136,7 @@ export const EXERCICES = [
     titre: "Équations et trajectoire entre deux plaques",
     niveau: 2,
     filieres: ["SM"],
-    capacites: ["pc-sm 1.4.2.13", "pc-sm 1.4.2.14"],
+    capacites: ["pc-sm 1.4.2.14", "pc-sm 1.4.2.13"],
     erreurs: ["signe de la coordonnée de a⃗", "axes permutés", "½ oublié", "carré perdu", "masse oubliée", "force constante, vitesse constante", "cercle dans E⃗", "V₀ non projetée", "½ perdu dans U₀"],
     gen(h) {
       const forme = h.pick(["parallele", "parallele", "repos", "oblique"]);
@@ -230,7 +230,7 @@ export const EXERCICES = [
         ...(p.q === 2 ? [{ v: I / 2, fb: "La charge de cet ion est $2e$.", erreur: "charge 2e prise pour e" }] : [])], "F = |q|·v·B");
       const cor = { tex: `F=|q|\\,v\\,B=${nb(I)}${u("N")}`, r: "$\\vec v\\perp\\vec B$" };
       const val = `$v=${nb(V, 2)}${u("m\\cdot s^{-1}")}$ et $B=${nb(B, 2)}${u("T")}$`;
-      const sym = "⊗ : vers l’arrière de la figure ; ⊙ : vers l’avant.";
+      const sym = "$\\otimes$ : vers l’arrière de la figure ; $\\odot$ : vers l’avant.";
       if (forme === "repos") return {
         enonce: `<p>Dans un champ magnétique uniforme, $B=${nb(B, 2)}${u("T")}$, on pose sans vitesse ${donnee(p)}. ${DONE} ${ECRIRE}</p>`,
         questions: [
@@ -263,7 +263,7 @@ export const EXERCICES = [
             { t: "le long de la force", fb: "$\\vec F$ est toujours perpendiculaire à $\\vec B$.", erreur: "F⃗ le long de B⃗" }], "le sens de B⃗"),
           qI,
         ],
-        correction: [{ t: `$q${p.q > 0 ? ">" : "<"}0$ : $\\vec v\\wedge\\vec B$ va ${w.n}. Avec $\\vec v$ ${v.n}, $\\vec B$ est dirigé vers ${b > 0 ? "l’avant (⊙)" : "l’arrière (⊗)"}.` }, cor],
+        correction: [{ t: `$q${p.q > 0 ? ">" : "<"}0$ : $\\vec v\\wedge\\vec B$ va ${w.n}. Avec $\\vec v$ ${v.n}, $\\vec B$ est dirigé vers ${b > 0 ? "l’avant ($\\odot$)" : "l’arrière ($\\otimes$)"}.` }, cor],
       };
       return {
         enonce: `<p>Dans un champ magnétique uniforme passe ${donnee(p)}, avec ${val}. ${sym} ${DONE} ${ECRIRE}</p>`,
@@ -311,7 +311,7 @@ export const EXERCICES = [
           { t: "La force de Lorentz agit seule. Elle est perpendiculaire à $\\vec v$ : sur la tangente, $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=0$, donc $v=v_0$." },
           { tex: `m\\,\\dfrac{v_0^2}{\\rho}=|q|\\,v_0\\,B\\ \\Rightarrow\\ \\rho=\\dfrac{m\\,v_0}{|q|\\,B}`, r: "sur la normale ; $\\rho$ est constant, la trajectoire est un cercle" },
           { tex: `R=${nb(100 * t.R)}${u("cm")}`, r: `$|q|=${Math.abs(p.q) === 2 ? "2e" : "e"}$, $B$ en teslas` },
-          { t: surB ? "$B$ est au dénominateur de $R$." : "$v_0$ est au numérateur de $R$." },
+          { t: surB ? `$B$ est au dénominateur de $R$ : le rayon est divisé par ${k}.` : `$v_0$ est au numérateur de $R$ : le rayon est multiplié par ${k}.` },
         ],
       };
     },
@@ -323,7 +323,7 @@ export const EXERCICES = [
     titre: "Des plaques à l’écran",
     niveau: 3,
     filieres: ["SM"],
-    capacites: ["pc-sm 1.4.2.13", "pc-sm 1.4.2.14"],
+    capacites: ["pc-sm 1.4.2.14", "pc-sm 1.4.2.13"],
     erreurs: ["½ oublié", "comparer à d au lieu de d/2", "comparer à la longueur des plaques", "la parabole continue", "la vitesse reprend sa direction", "ℓ pris pour L", "déviation arrêtée à la sortie", "V₀ non élevée au carré", "sens de variation inversé", "comparer à d dans V₀ minimale", "carré pris pour U"],
     gen(h) {
       const m = P.electron.m, t = tire(() => {
@@ -383,8 +383,8 @@ export const EXERCICES = [
           enonce: `<p>Deux ions, $\\mathrm{${A}^{+}}$ et $\\mathrm{X^{2+}}$, entrent en O avec la même vitesse $\\vec V$, dans un champ magnétique uniforme $\\vec B$ perpendiculaire à la figure. L’axe est gradué en centimètres. La masse de $\\mathrm{${A}^{+}}$ est $m=${frTex(mA, 3)}${u("u")}$. Le poids est négligé.</p>`,
           figure: figIons(dA, dX, s, `${A}⁺`),
           questions: [
-            qcm(h, "Le champ $\\vec B$ est dirigé…", s > 0 ? "vers l’avant (⊙)" : "vers l’arrière (⊗)", [
-              { t: s > 0 ? "vers l’arrière (⊗)" : "vers l’avant (⊙)", fb: "Les charges sont positives : $\\vec V\\wedge\\vec B$ va vers le centre des cercles. Refais le geste de la main droite.", erreur: "main retournée" },
+            qcm(h, "Le champ $\\vec B$ est dirigé…", s > 0 ? "vers l’avant ($\\odot$)" : "vers l’arrière ($\\otimes$)", [
+              { t: s > 0 ? "vers l’arrière ($\\otimes$)" : "vers l’avant ($\\odot$)", fb: "Les charges sont positives : $\\vec V\\wedge\\vec B$ va vers le centre des cercles. Refais le geste de la main droite.", erreur: "main retournée" },
               { t: `vers la ${s > 0 ? "droite" : "gauche"} (→)`.replace("(→)", s > 0 ? "(→)" : "(←)"), fb: "C’est la direction de la force en O. $\\vec B$ lui est perpendiculaire.", erreur: "F⃗ le long de B⃗" }], "le sens de B⃗"),
             nombre(`Lire le rayon $R_{${A}}$ de la trajectoire de $\\mathrm{${A}^{+}}$.`, dA / 2, LU, "cm", "De O au point d’arrivée, le demi-cercle a parcouru quelle longueur du cercle ?", [{ v: dA, fb: "C’est le diamètre : la distance de O au point d’arrivée.", erreur: "diamètre pris pour rayon" }], "lire un rayon"),
             nombre(`Déterminer le rapport $\\dfrac{R_X}{R_{${A}}}$.`, r, LU, "", "Lis les deux trajectoires de la même façon.", [{ v: 1 / r, fb: "Tu as inversé : $R_X$ est au numérateur.", erreur: "rapport inversé" }], "le rapport des rayons"),
@@ -393,7 +393,7 @@ export const EXERCICES = [
               { t: ion(f2), fb: fbM(f2[1]), erreur: "masse mal déduite du rapport" }], "identifier un ion"),
           ],
           correction: [
-            { t: `En O, la force va vers le centre des cercles, donc vers la ${s > 0 ? "droite" : "gauche"}. Les charges sont positives : $\\vec V\\wedge\\vec B$ a ce sens, et $\\vec B$ est dirigé vers ${s > 0 ? "l’avant (⊙)" : "l’arrière (⊗)"}.` },
+            { t: `En O, la force va vers le centre des cercles, donc vers la ${s > 0 ? "droite" : "gauche"}. Les charges sont positives : $\\vec V\\wedge\\vec B$ a ce sens, et $\\vec B$ est dirigé vers ${s > 0 ? "l’avant ($\\odot$)" : "l’arrière ($\\otimes$)"}.` },
             { tex: `R_{${A}}=\\dfrac{${dA}}{2}=${frTex(dA / 2, 1)}${u("cm")}\\ ;\\ R_X=\\dfrac{${ent(dX)}}{2}=${frTex(dX / 2, 1)}${u("cm")}`, r: "le demi-cercle donne le diamètre" },
             { tex: `\\dfrac{R_X}{R_{${A}}}=\\dfrac{m_X}{2\\,m}`, r: "$R=\\dfrac{m\\,V}{|q|\\,B}$, avec les charges $2e$ et $e$" },
             { tex: `m_X=2\\times ${frTex(r, r % 1 ? 1 : 0)}\\times ${frTex(mA, 3)}=${frTex(2 * r * mA, 1)}${u("u")}`, r: `c’est $\\mathrm{${X}^{2+}}$` },
@@ -434,12 +434,12 @@ export const EXERCICES = [
     erreurs: ["la force de Lorentz accélère", "la force de Lorentz freine", "signe de q oublié", "charge nulle déviée", "diamètre pris pour rayon", "carreau pris pour 1 cm", "rapport q/m donné", "cm non convertis"],
     gen(h) {
       const n = h.int(3, 8), c = h.pick([2, 3, 4, 5]), s = h.pick([1, -1]), b = h.pick([1, -1]), R = (n * c) / 100;
-      const neg = (b > 0) === (s > 0); // ⊙ et v⃗ vers la droite : v⃗ ∧ B⃗ vers le bas
+      const neg = (b > 0) === (s > 0); // $\\odot$ et v⃗ vers la droite : v⃗ ∧ B⃗ vers le bas
       const mq = neg ? P.electron.m / QE : h.pick([1.67e-27, 3.32e-27, 1.17e-26]) / QE;
       const v = neg ? h.int(8, 28) * 1e6 : h.int(4, 40) * 1e5, B = Number(((mq * v) / R).toPrecision(3)), rep = (R * B) / v;
       const Bt = B < 0.05 ? `${nb(1000 * B)}${u("mT")}` : `${nb(B)}${u("T")}`;
       return {
-        enonce: `<p>Une particule entre dans une région où règne un champ magnétique uniforme, perpendiculaire à la figure. La figure montre sa trace, jusqu’à la sortie. Un carreau représente $${c}${u("cm")}$.</p><p>On donne $v=${nb(v, 2)}${u("m\\cdot s^{-1}")}$ et $B=${Bt}$. ⊗ : vers l’arrière ; ⊙ : vers l’avant. Le poids est négligé. ${ECRIRE}</p>`,
+        enonce: `<p>Une particule entre dans une région où règne un champ magnétique uniforme, perpendiculaire à la figure. La figure montre sa trace, jusqu’à la sortie. Un carreau représente $${c}${u("cm")}$.</p><p>On donne $v=${nb(v, 2)}${u("m\\cdot s^{-1}")}$ et $B=${Bt}$. $\\otimes$ : vers l’arrière ; $\\odot$ : vers l’avant. Le poids est négligé. ${ECRIRE}</p>`,
         figure: figTrace(n, s, b),
         questions: [
           qcm(h, "À la sortie, la vitesse de la particule est…", `égale à $v$`, [
