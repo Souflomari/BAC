@@ -85,6 +85,7 @@ entries:
       - $B$ : "le produit $ab$ est égal à $2$"
     questions:
       - id: q1a
+        revoir: pilote/denombrement
         stem: |-
           **1) a)** (0,5 pt) Calculer $p(A)$ ; la probabilité de l'événement $A$.
         reasoning: |-
@@ -93,6 +94,7 @@ entries:
           - math: 'p(A) = \dfrac{3}{6} = \dfrac{1}{2}'
             note: "Trois boules « 1 » parmi les six de U1 : tirage équiprobable, boules indiscernables."
       - id: q1b
+        revoir: pilote/conditionnelles
         stem: |-
           **1) b)** (0,5 pt) Montrer que $p(B) = \dfrac{1}{4}$ (On peut utiliser l'arbre des possibilités)
         reasoning: |-
@@ -113,6 +115,7 @@ entries:
           - math: 'p(B) = \dfrac{1}{6}+\dfrac{1}{12} = \dfrac{2}{12}+\dfrac{1}{12} = \dfrac{1}{4}'
             note: "Les deux chemins sont incompatibles : on additionne (règle d'or de l'arbre, « additionner en travers »)."
       - id: q2
+        revoir: pilote/conditionnelles
         stem: |-
           **2)** (0,75 pt) Calculer $p(A/B)$ ; probabilité de l'événement $A$ sachant que l'événement $B$ est réalisé.
         reasoning: |-

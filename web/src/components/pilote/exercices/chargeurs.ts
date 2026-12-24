@@ -57,6 +57,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   "particule-chargee": () => import("./particule-chargee.js"),
   dechets: () => import("./dechets.js"),
   denombrement: () => import("./denombrement.js"),
+  conditionnelles: () => import("./conditionnelles.js"),
 };
 
 /** Les gabarits générés de la leçon ; une liste vide pour un nom inconnu. */

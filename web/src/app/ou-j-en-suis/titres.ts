@@ -49,6 +49,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "particule-chargee": "La particule chargée dans un champ uniforme",
   dechets: "Les ordures ménagères",
   denombrement: "Compter un tirage",
+  conditionnelles: "Sachant que…",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
