@@ -37,7 +37,7 @@ return monterLecon(root, (ctx) => {
 
   const FIN = [
     ["*v* = *R*·*θ̇* ; *a*_{T} = *R*·*θ̈* ; *a*_{N} = *R*·*θ̇*²", "un angle pour tout le solide, une vitesse pour chaque point"],
-    ["Moment = force × distance", "la distance de l’axe à la droite de la force ; nul si elle passe par l’axe"],
+    ["Moment = force × distance", "distance de l’axe à la droite de la force"],
     ["*J*_{Δ}, en kg·m²", "chaque masse compte avec le carré de sa distance à l’axe"],
     ["Σ*M*_{Δ} = *J*_{Δ}·*θ̈*", "un sens positif, puis les moments avec leur signe"],
     ["*θ* = ½·*θ̈*·*t*² + *θ̇*_{0}·*t* + *θ*_{0}", "si les moments sont constants ; un tour vaut 2π rad"],

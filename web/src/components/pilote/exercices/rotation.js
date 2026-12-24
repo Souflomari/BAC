@@ -236,7 +236,8 @@ const GABARITS = [
           qcm(h, `Pour vérifier la relation $${MD}=${JD}\\,${TPP}$, on garde la même poulie, on change…`, `le moment moteur, et on mesure $${TPP}$`, [[`la durée, et on mesure $${TPP}$`, "La durée n’est pas dans la relation à vérifier.", "expérience mal conçue"], ["la durée, et on mesure la masse", "Ni la durée ni la masse ne sont dans cette relation.", "expérience mal conçue"], ["le moment moteur, et on mesure la masse", "C’est la même poulie : sa masse ne change pas.", "expérience mal conçue"]], "vérifier la relation par l’expérience"),
         ],
         correction: [
-          { tex: `${TPP}_1=\\dfrac{${t.w}-0}{${t.t1}}${eg(t.a1)}${RS2}\\qquad ${TPP}_2=\\dfrac{0-${t.w}}{${t.t2}}${eg(-t.a2)}${RS2}` },
+          { tex: `${TPP}_1=\\dfrac{${t.w}-0}{${t.t1}}${eg(t.a1)}${RS2}`, r: "pendant que le moteur tourne" },
+          { tex: `${TPP}_2=\\dfrac{0-${t.w}}{${t.t2}}${eg(-t.a2)}${RS2}`, r: "après la coupure" },
           { tex: `M_m-M_f=${JD}\\,${TPP}_1\\qquad -M_f=${JD}\\,${TPP}_2` },
           { tex: `${JD}=\\dfrac{M_m}{${TPP}_1-${TPP}_2}=\\dfrac{${exT(t.Mo)}}{${nb(t.a1)}+${nb(t.a2)}}${eg(t.J)}${KM2}`, r: "la différence des deux lignes" },
           tours ? { tex: `\\theta=\\dfrac12\\times${t.w}\\times${t.t2}=${netT(angle)}${RAD}\\ \\Rightarrow\\ n=\\dfrac{${netT(angle)}}{2\\pi}${eg(n)}${u("tours")}`, r: "l’aire du triangle, de la coupure à l’arrêt" } : { tex: `M_f=-${JD}\\,${TPP}_2${eg(t.f)}${NM}` },

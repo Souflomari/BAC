@@ -139,7 +139,7 @@ export function jeuPoulie(ctx, O, D) {
       build(g, t) {
         t.k = [260, 740].map((cx, i) => {
           const o = { cx, cy: 370, r: 160, q: i ? 160 : 80 }; o.d = disque(g, o.r); o.lv = L(g, "k-dim", 3, 0, 0, 0, 0, { "stroke-dasharray": "8 7" });
-          o.p = E("circle", { r: 8, class: "s-ink" }, g); o.f = fleche(g, "ink", 7); o.l = lab(g, 0, 0, "*F⃗*", "nw-g s-ink", "middle"); lab(g, cx, 610, i ? "B : au bord" : "A : à mi-rayon", "nw-g s-ink", "middle"); return o;
+          o.p = E("circle", { r: 8, class: "s-ink" }, g); o.f = fleche(g, "ink", 7); o.l = lab(g, 0, 0, "*F⃗*", "nw-g s-ink", "middle"); lab(g, cx, 654, i ? "B : au bord" : "A : à mi-rayon", "nw-g s-ink", "middle"); return o;
         });
       },
       render(p, t) {
@@ -183,7 +183,7 @@ export function jeuPoulie(ctx, O, D) {
     charge: {
       build(g, t) {
         t.pot = E("g", {}, g);
-        t.pq = E("g", {}, g); E("path", { d: [0, 1, 2, 3].map((k) => { const a = (k * PI) / 2 + PI / 4, c = Math.cos(a), s = Math.sin(a); return `M${(112 * c).toFixed(1)} ${(112 * s).toFixed(1)}L${(158 * c).toFixed(1)} ${(158 * s).toFixed(1)}`; }).join(""), class: "k-ink", "stroke-width": 9 }, t.pq);
+        t.pq = E("g", {}, g); E("path", { d: [0, 1, 2, 3].map((k) => { const a = (k * PI) / 2 + PI / 4, c = Math.cos(a), s = Math.sin(a); return `M${(112 * c).toFixed(1)} ${(112 * s).toFixed(1)}L${(140 * c).toFixed(1)} ${(140 * s).toFixed(1)}`; }).join(""), class: "k-ink", "stroke-width": 9 }, t.pq);
         t.d1 = disque(g, 120); t.d2 = disque(g, 60);
         t.fil = E("path", { class: "k-ink nofill", "stroke-width": 3 }, g); t.lf = L(g, "k-a", 8, 0, 0, 0, 0); t.arc = E("path", { class: "k-a nofill", "stroke-width": 8 }, g);
         t.chr = Array.from({ length: 8 }, () => E("circle", { r: 7, class: "s-a" }, g));
@@ -213,7 +213,8 @@ export function jeuPoulie(ctx, O, D) {
         f(t.P, t.lP, p.P, x, y, LP, s * 22, dd);
         f(t.T, t.lT, p.T, x, haut, -LP * p.kT, s * 22, dd); f(t.Ta, t.lTa, p.Ta, x, haut, -LP * p.kT, s * 22, dd);
         f(t.Tp, t.lTp, p.Tp, x, cy, LP * p.kT, s * 22, dd); f(t.Tpa, t.lTpa, p.Tpa, x, cy, LP * p.kT, s * 22, dd);
-        f(t.Po, t.lPo, p.Po, cx, cy, 70, -20, "end"); f(t.Ro, t.lRo, p.Ro, cx, cy, -140, -20, "end");
+        f(t.Po, t.lPo, p.Po, cx, cy, 45, -20, "end"); f(t.Ro, t.lRo, p.Ro, cx, cy, -45 - LP * p.kT, -20, "end");
+        setT(t.lTp, x + s * 22, cy + 32); setT(t.lTpa, x + s * 22, cy + 32);
         t.br.set(cx, cy, cx + s * (r - 2) * ou(p.br), cy); setT(t.lbr, cx + (s * r) / 2, cy - 16); op(t.lbr, p.br > 0.97 ? 1 : 0);
         const ms = p.monte ? -s : s; t.mo.set(cx, cy, 154, ms > 0 ? -2.75 : -0.39, ms > 0 ? -2.09 : -1.05); op(t.mo.g, p.mo); setFx(t.lmo, p.lmo); setT(t.lmo, cx - ms * 236, cy - 116); op(t.lmo, p.mo);
         t.fr.set(cx, cy, 172, s < 0 ? 0.3 : 2.84, s < 0 ? 1.2 : 1.94); op(t.fr.g, p.fr); setFx(t.lfr, p.lfr); setT(t.lfr, cx - s * 236, cy + 128); op(t.lfr, p.fr);
@@ -230,8 +231,8 @@ export function jeuPoulie(ctx, O, D) {
         E("path", { d: cercle(B[0], B[1], 96, 0, -al), class: "k-ink nofill", "stroke-width": 3 }, g); lab(g, B[0] + 62, B[1] - 14, "*α*", "nw-g s-ink", "middle");
         const C = (t.C = P(690, H - r)); E("path", { d: `M${C[0]} ${C[1]}V${C[1] + 130}M${C[0] - 50} ${C[1] + 130}H${C[0] + 50}`, class: "k-ink nofill", "stroke-width": 4 }, g);
         t.d = disque(g, r); t.c = L(g, "k-ink", 5, 0, 0, 0, 0); t.b = bloc(g, 104, 72); t.lb = lab(g, 0, 0, "(C)", "nw-g s-ink", "end");
-        t.mo = courbee(g, "ink", 6); t.mo.set(C[0], C[1], r + 30, -1.0, 0.5); t.lmo = lab(g, C[0] + r + 48, C[1] - 40, "", "nw-g s-ink", "start"); lab(g, C[0] + r + 48, C[1] + 60, "cylindre", "nw-l s-ink", "start");
-        t.x = E("g", {}, g); const a = fleche(t.x, "ink", 3), p1 = P(20, -40), p2 = P(230, -40); a.set(p1[0], p1[1], p2[0], p2[1], 16); lab(t.x, p2[0] + 18, p2[1] + 26, "*x*", "nw-g s-ink", "middle");
+        t.mo = courbee(g, "ink", 6); t.mo.set(C[0], C[1], r + 30, -0.8, 0.6); t.lmo = lab(g, C[0] + r + 48, C[1] - 40, "", "nw-g s-ink", "start"); lab(g, C[0] + r + 48, C[1] + 60, "cylindre", "nw-l s-ink", "start");
+        t.x = E("g", {}, g); const a = fleche(t.x, "ink", 3), p1 = P(50, 34), p2 = P(180, 34); a.set(p1[0], p1[1], p2[0], p2[1], 16); lab(t.x, p2[0] - 20, p2[1] + 2, "*x*", "nw-g s-ink", "middle");
         t.P = fleche(g, "ink", 7); t.T = fleche(g, "ink", 7); t.N = fleche(g, "ink", 7); t.lP = lab(g, 0, 0, "*P⃗*", "nw-g s-ink", "start"); t.lT = lab(g, 0, 0, "*T⃗*", "nw-g s-ink", "end"); t.lN = lab(g, 0, 0, "*R⃗*_{N}", "nw-g s-ink", "end");
       },
       render(p, t) {
