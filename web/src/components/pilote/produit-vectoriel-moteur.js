@@ -79,7 +79,7 @@ return monterLecon(root, (ctx) => {
       .replace(/\u0001(\d+)\u0002/g, (m, k) => vecs[Number(k)]);
   };
   // un calcul et un triplet ne se coupent pas en fin de ligne : espaces insécables autour des signes
-  const souder = (p) => p.replace(/ ([=≠<>+−×÷∧·]) /g, "\u00a0$1\u00a0").replace(/([\dkt]) ; (?=[−\d])/g, "$1\u00a0;\u00a0");
+  const souder = (p) => p.replace(/ ([=≠<>+−×÷∧·]) /g, "\u00a0$1\u00a0").replace(/([\dkt]) ; (?=[−\d])/g, "$1\u202f;\u00a0");
   const ix = (s) => (typeof s !== "string" ? s : s.split(/(<[^>]+>|\[\[[^\]|]*\|)/).map((p, i) => (i % 2 ? p : conv(souder(p)))).join(""));
 
   const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j, vrai: !!j })) });

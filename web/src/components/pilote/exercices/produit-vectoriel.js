@@ -131,7 +131,7 @@ const ex1 = {
         ...lignesW(u, v, w),
         { tex: `${produits(u, w)}=0`, r: "Le contrôle, avec $\\vec u$ : un produit scalaire nul." },
         { tex: `${produits(v, w)}=0`, r: "Et avec $\\vec v$ : un produit scalaire nul." },
-        { t: `On échange les deux vecteurs : tous les signes changent. $\\vec v\\wedge\\vec u=${texco(opp(w))}$.` },
+        { t: `On échange les deux vecteurs : tous les signes changent. ${bloc(`\\vec v\\wedge\\vec u=${texco(opp(w))}`)}.` },
       ],
     };
   }); },
@@ -163,7 +163,7 @@ const ex2 = {
         { t: `$${VAB}${texco(u)}$ et $${VAC}${texco(v)}$.` },
         ...lignesW(u, v, w),
         { t: oui ? `Les trois composantes sont nulles : A, B et C sont alignés. On voit aussi que $${VAC}=${k === -1 ? "-" : k}${VAB}$.` : "Une composante au moins n’est pas nulle : A, B et C ne sont pas alignés, ils définissent un plan." },
-        { t: `Pour E : les deux coordonnées connues donnent $\\overrightarrow{AE}=${q}${VAB}$. Donc $m=${A[l]}+${par(q)}\\times${par(u[l])}=${E[l]}$.` },
+        { t: `Pour E : les deux coordonnées connues donnent $\\overrightarrow{AE}=${q}${VAB}$. Donc ${bloc(`m=${A[l]}+${par(q)}\\times${par(u[l])}=${E[l]}`)}.` },
       ],
     };
   }); },

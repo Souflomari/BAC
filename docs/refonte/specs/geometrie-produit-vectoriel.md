@@ -399,4 +399,9 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **`bac-tangent`** : le leurre « AC = √2 » donnait la réponse de `bac-distance`, deux étapes plus loin. Il devient « A est sur la droite (AC) », et la bonne réponse n'est plus la seule à porter un nombre.
 - **`seul-pied`** : le retour dit pourquoi l'angle est droit (*DΩ⃗* est colinéaire au produit vectoriel).
 - **`seul-paralleles`** : la figure nomme (Q₁), puis (Q₂) ; elle portait le nom de (ABC), qui est tangent.
+- **`dresse`** : le plan est vu de l'autre côté ; sous l'angle d'abord choisi, *v⃗* se confondait avec le vecteur dressé entre 60° et 70°. Le curseur suit l'animation.
+- **`bac-copie`** : la figure avance avec la copie (une ligne cachée, son calcul), au lieu de montrer d'emblée le deuxième calcul. L'équation de la sphère est dans la phrase qui l'annonce.
+- **`seul-pied`** : la question est « Pourquoi la distance de Ω au plan est-elle DΩ ? ».
+- **`alignes`** : l'indice du leurre « triangle rectangle » fait calculer le produit scalaire, et non une composante déjà nulle.
+- **Un seul mot, « ligne »**, pour une ligne du tableau : « rangée » a disparu.
 - **Exercices** : la bonne longueur n'est plus toujours au même rang parmi les trois options ; le contrôle proposé à l'élève démasque toujours l'erreur (il ne marche pas avec un vecteur dont le nombre du milieu est 0) ; la normale est toujours simplifiée, avec un premier nombre positif.

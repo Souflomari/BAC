@@ -117,7 +117,7 @@ export function scenesA(ctx, O) {
         this.T.setAttribute("transform", `translate(0 ${(-92 * (1 - ou(p.tb))).toFixed(1)})`);
         show(this.tpl, p.tp); this.pieds.forEach((c) => show(c, p.tp)); return;
       }
-      const ds = ou(p.ds), V = vue(-0.5, 0.42, lerp(150, 105, ds), lerp(410, 435, ds), lerp(455, 335, ds)), P = (q) => V.P(au(q)), O0 = [0, 0, 0], up = [0, 1, 0];
+      const ds = ou(p.ds), V = vue(-0.5, 0.42, lerp(150, 105, ds), lerp(360, 395, ds), lerp(455, 335, ds)), P = (q) => V.P(au(q)), O0 = [0, 0, 0], up = [0, 1, 0];
       if (this.suivre) this.suivre(p.th);
       const a = (p.th * Math.PI) / 180, du = [1, 0, 0], dv = [Math.cos(a), Math.sin(a), 0], U = du.map((x) => x * p.lu * S), W = dv.map((x) => x * p.lv * S);
       this.nap.setAttribute("d", `${ptsPath([[-1.5, -0.6, 0], [3.2, -0.6, 0], [3.2, 1.65, 0], [-1.5, 1.65, 0]].map(P))}Z`);
@@ -129,13 +129,13 @@ export function scenesA(ctx, O) {
       setL(this.vL1, ...o, ...P([0, 0, 1.95])); show(this.vL1, p.vert); setL(this.vL2, ...o, ...P([0, 0, -1.2])); show(this.vL2, p.vert);
       const dr = p.eq * ou(p.w * 2 - 1) * ou(aire); this.e1.setAttribute("d", equerre(V, au(O0), up, au(du), 0.19)); this.e2.setAttribute("d", equerre(V, au(O0), up, au(dv), 0.19)); show(this.e1, dr * p.u); show(this.e2, dr * p.v);
       const mi = (q) => [(o[0] + q[0]) / 2, (o[1] + q[1]) / 2], mu = mi(pu), mv = mi(pv), pts = p.pts > 0;
-      setFx(this.tu, p.nu); setT(this.tu, pts ? mu[0] + 6 : pu[0] + 26, pts ? mu[1] + 44 : pu[1] + 34); show(this.tu, p.u);
-      const g0 = p.th > 100 ? -26 : 0; setFx(this.tv, p.nv); setT(this.tv, pts ? mv[0] - 46 : pv[0] + g0, pts ? mv[1] - 6 : pv[1] - 20); show(this.tv, p.v);
+      setFx(this.tu, p.nu); setT(this.tu, pts ? mu[0] - 14 : pu[0] + 26, pts ? mu[1] + 58 : pu[1] + 34); show(this.tu, p.u);
+      const g0 = p.th > 100 ? -26 : 0; setFx(this.tv, p.nv); setT(this.tv, pts ? mv[0] + 2 : pv[0] + g0, pts ? mv[1] - 24 : pv[1] - 20); show(this.tv, p.v);
       setFx(this.tw, p.nw); setT(this.tw, w[0] - 18, w[1] + 22); show(this.tw, ou(p.w * 3 - 2) * ou(aire)); setFx(this.tw2, p.nw2); setT(this.tw2, w2[0] - 18, w2[1] + 4); show(this.tw2, ou(p.w2 * 3 - 2));
       const [A, B, C] = this.pt; setC(A.c, ...o); setT(A.t, o[0] - 4, o[1] + 44); show(A.g, Math.max(p.a, p.pts)); setC(B.c, ...pu); setT(B.t, pu[0] + 28, pu[1] + 12); show(B.g, p.pts); setC(C.c, ...pv); setT(C.t, pv[0], pv[1] - 20); show(C.g, p.pts);
       // la vue de dessus
       show(this.des, ds); if (ds <= 0) return;
-      const k = 52, x0 = 400, y0 = 588, D = (x, y) => [x0 + k * x, y0 - k * y], vx = p.lv * Math.cos(a), vy = p.lv * Math.sin(a);
+      const k = 52, x0 = 360, y0 = 588, D = (x, y) => [x0 + k * x, y0 - k * y], vx = p.lv * Math.cos(a), vy = p.lv * Math.sin(a);
       this.dp.setAttribute("d", `${ptsPath([D(0, 0), D(p.lu, 0), D(p.lu + vx, vy), D(vx, vy)])}Z`); show(this.dp, p.par);
       this.du.set(...D(0, 0), ...D(p.lu, 0), 18); this.dv.set(...D(0, 0), ...D(vx, vy), 18);
       this.da.setAttribute("d", p.th > 3 ? ptsPath(suite(30, (t) => D(0.7 * Math.cos(a * t), 0.7 * Math.sin(a * t)))) : "M0 0");
@@ -164,7 +164,7 @@ export function scenesA(ctx, O) {
       this.sR = L(g, "k-ink", 5, 0, 0, 0, 0); this.sH = L(g, "k-ink", 5, 0, 0, 0, 0); this.sr = L(g, "k-a", 6, 0, 0, 0, 0);
       this.ang = chemin(g, "k-ink", 3);
       this.pts = ["Ω", "H", "M", "A"].map((n) => { const s = E("g", {}, g); return { g: s, c: E("circle", { r: 8, class: "s-ink" }, s), t: lab(s, 0, 0, n, "nw-g s-ink ps-halo", "middle") }; });
-      this.lR = lab(g, 0, 0, "", "nw-l s-ink ps-halo", "end"); this.lH = lab(g, 0, 0, "", "nw-l s-ink ps-halo", "middle"); this.lr = lab(g, 0, 0, "", "nw-l s-a ps-halo", "start");
+      this.lR = lab(g, 0, 0, "", "nw-l s-ink ps-halo", "end"); this.lH = lab(g, 0, 0, "", "nw-l s-ink ps-halo", "middle"); this.lr = lab(g, 0, 0, "", "nw-l s-ink ps-halo", "start");
       this.t1 = lab(g, 0, 0, "", "nw-l s-ink ps-halo", "middle"); this.t2 = lab(g, 0, 0, "", "nw-l s-ink ps-halo", "middle");
       this.bas = lab(g, 500, 632, "", "nw-l s-ink", "middle");
     },
