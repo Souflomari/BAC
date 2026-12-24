@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-53 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+54 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -16,14 +16,13 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
   la branche continuent à mettre cet aperçu à jour. La fusion vers `main` reste sa décision.
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
-  - maths, 18 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
+  - maths, 19 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
     denombrement et conditionnelles (toutes filières, les deux premières des quatre leçons de probabilités),
-    plans-spheres (PC et SVT, première des deux leçons de géométrie dans l'espace) ;
+    plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
   - physique-chimie, 20 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique,
-    energie-ressort, cinetique,
-    transformations-non-totales, acides-bases, dosage, evolution-spontanee ;
+    energie-ressort, cinetique, transformations-non-totales, acides-bases, dosage, evolution-spontanee ;
   - SVT, 15 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
@@ -33,7 +32,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  27 leçons : 2 en écriture, 8 avec un plan prêt, et environ 17 sans plan. Dans la liste : **chute verticale avec frottement** et
+  26 leçons : 2 en écriture, 7 avec un plan prêt, et environ 17 sans plan. Dans la liste : **chute verticale avec frottement** et
   **satellites, Kepler** (plans prêts, [chute](refonte/specs/chute-verticale.md) et [satellites](refonte/specs/satellites.md) ; oubliées jusqu'ici, alors que 10 des 22 sujets de physique-chimie du site les demandent),
   piles, électrolyse, estérification, contrôle de l'évolution, arithmétique, structures algébriques, intégrales (compléments SM),
   facteurs de variation d'une population et espèce, immunologie, géologie.
@@ -69,7 +68,7 @@ dit quand une leçon est finie.
    [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
    [`denombrement`](refonte/specs/denombrement.md) (écrite), [plans et sphères](refonte/specs/geometrie-plans-spheres.md) (écrite),
    [probabilités conditionnelles](refonte/specs/probabilites-conditionnelles.md) (écrite : `conditionnelles`), puis
-   [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md),
+   [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md) (écrite),
    [compléments SM](refonte/specs/probabilites-sm.md). Les leçons de 40 étapes ne sont pas coupées en deux (décidé le
    24 décembre : des leçons en ligne en ont jusqu'à 53). Leurs sujets viennent du sas : un second lecteur ouvre chaque
    scan avant d'écrire. **Fin de la mécanique** : sept plans prêts, partis du

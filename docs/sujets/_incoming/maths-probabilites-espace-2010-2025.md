@@ -24,6 +24,8 @@
 
 ## SExp 2017, session de rattrapage (element/94535, upload 70381, p. 2)
 
+> Second lecteur, 24 décembre 2026 : la partie **géométrie** (exercice 1) comparée mot pour mot au scan (upload 70381, page 0002), barèmes compris : conforme. L'exercice de probabilités reste à relire.
+
 **Exercice 1 ( 3 points )** L'espace est rapporté à un repère orthonormé direct $(O,\vec i,\vec j,\vec k)$. On considère la sphère $(S)$ d'équation $x^2+y^2+z^2-2x-2y-2z-1=0$ et le plan $(P)$ d'équation $y-z=0$
 - 1) a) (0,5) Montrer que la sphère $(S)$ a pour centre le point $\Omega(1,1,1)$ et pour rayon $2$
 - b) (0,5) Calculer $d(\Omega,(P))$ et en déduire que le plan $(P)$ coupe la sphère $(S)$ suivant un cercle $(C)$
