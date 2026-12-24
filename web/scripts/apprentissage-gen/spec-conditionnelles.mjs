@@ -36,7 +36,7 @@ export default {
     totales: ["CON", "-", EG, OP],
     rebours: ["CON", "-", SE, UN],
     rappel: ["CON", "-", SE, UN],
-    regle: ["IND", "-", OP, "-"],
+    regle: ["IND", "-", IN, "-"],
     produit: ["IND", "-", PR, IC],
     remise: ["IND", "-", RE, RE],
     "bac-geste": ["PRO", "-", PR, "-"],

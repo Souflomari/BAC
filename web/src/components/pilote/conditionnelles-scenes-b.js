@@ -28,7 +28,7 @@ export function scenesB(ctx, O) {
 
   /* ============================== arbre ============================== */
   const X0 = 66, X1 = 330, X2 = 680, XB = 836, CW = 112, CH = 54;
-  const Y2 = { deux: { r: 352, a: [227, 477], b: [165, 290, 415, 540] }, trois: { r: 352, a: [168, 330, 528], b: [265, 395, 463, 593] } };
+  const Y2 = { deux: { r: 352, a: [227, 477], b: [165, 290, 415, 540] }, trois: { r: 352, a: [160, 312, 536], b: [236, 366, 466, 596] } };
   scene("arbre", {
     p: { a: "sans", v: [], w: [], wo: 0, pl: {}, cur: "", ch: [], cho: 0, ho: [], hoo: 0, l: "", lo: 0, ti: "", su: "" },
     build(g) {
@@ -40,7 +40,7 @@ export function scenesB(ctx, O) {
       this.na = [0, 1, 2].map(noeud); this.nb = [0, 1, 2, 3].map(noeud);
       const cadre = () => { const G = E("g", {}, g); return { G, r: E("rect", { x: -CW / 2, y: -CH / 2, width: CW, height: CH, rx: 6, class: "cell cd-cadre" }, G), t: fx(G, 0, 12, "", "s-ink cd-f", "middle", 36) }; };
       this.c = {}; [["a", 3], ["b", 4], ["c", 4]].forEach(([k, n]) => { for (let i = 0; i < n; i++) this.c[k + i] = cadre(); });
-      this.z = fx(g, X1 + 54, 180, "ici, le produit vaut 0", "s-dim cd-f", "start", 32);
+      this.z = fx(g, X1 + 54, 172, "ici, le produit vaut 0", "s-dim cd-f", "start", 32);
       this.K = fx(g, 500, 632, "", "s-ink cd-f", "middle", 36);
     },
     render() {

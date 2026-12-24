@@ -43,7 +43,7 @@ export function scenesA(ctx, O) {
       this.C = E("g", {}, g);
       this.h = CENT.map((x, i) => {
         const P = E("g", { transform: `translate(${500 + (i % 10 - 4.5) * PAS} ${152 + Math.floor(i / 10) * PAS})` }, this.C), v = E("circle", { r: 4, class: "s-dim" }, P), G = E("g", {}, P);
-        return { v, G, c: E("circle", { r: 18, class: "cell" }, G), o: E("circle", { r: 18, class: "k-a nofill", "stroke-width": 6 }, G), t: x.positif ? fx(G, 0, 11, "+", "s-ink cd-f", "middle", 34) : null };
+        return { v, G, c: E("circle", { r: 18, class: "cell cd-pers" }, G), o: E("circle", { r: 18, class: "k-a nofill", "stroke-width": 6 }, G), t: x.positif ? fx(G, 0, 11, "+", "s-ink cd-f", "middle", 34) : null };
       });
       // trois portes, puis les trois cas de même chance
       this.D = E("g", {}, g); this.D1 = E("g", {}, this.D);
@@ -87,7 +87,7 @@ export function scenesA(ctx, O) {
       }
       if (cent) this.h.forEach((h, i) => {
         const out = p.hors.includes(i) ? st : 0;
-        h.G.setAttribute("transform", `scale(${(1 - 0.6 * out).toFixed(3)})`); show(h.G, 1 - out); show(h.v, out);
+        h.G.setAttribute("transform", `scale(${(1 - 0.6 * out).toFixed(3)})`); show(h.G, 1 - out); show(h.v, 0.45 * out);
         show(h.o, p.s.includes(i) ? so : 0); if (h.t) show(h.t, u01(p.sg));
       });
       if (portes) { show(this.D1, 1 - u01(p.cas)); show(this.D2, u01(p.cas - 1)); this.k.forEach((G, r) => show(G, u01(p.cas - 1 - r))); }

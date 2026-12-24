@@ -8,6 +8,8 @@
 .pilote[data-pilote="conditionnelles"] [data-pilote-scene] .cd-cadre { stroke: var(--st-ink); stroke-width: 2; }
 .pilote[data-pilote="conditionnelles"] [data-pilote-scene] .cd-cadre.hl-a { stroke: var(--st-a); stroke-width: 4; }
 
+.pilote[data-pilote="conditionnelles"] [data-pilote-scene] .cd-pers { stroke: var(--st-dim); stroke-width: 2.5; }
+
 /* les fractions à poser dans l'arbre : en contour, le noir plein est à « Suivant » */
 .pilote[data-pilote="conditionnelles"] .cd-listes { display: flex; flex-wrap: wrap; gap: 8px; }
 .pilote[data-pilote="conditionnelles"] .cd-listes[hidden] { display: none; }
