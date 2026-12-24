@@ -22,10 +22,10 @@ export function VariableAleatoirePilote() {
       pourquoi={
         <>
           <li>
-            <b>Un jeu te fait gagner 20 points, parfois.</b> Et après 600 parties ? Tu paries, puis tu calcules.
+            <b>Un jeu te fait gagner 20 points, parfois.</b> Et après 600 parties ? Tu paries, puis tu calcules.
           </li>
           <li>
-            <b>Chaque tirage donne un nombre.</b> Tu ranges les tirages en colonnes : c’est la loi.
+            <b>Chaque tirage donne un nombre.</b> Tu ranges les tirages en colonnes : c’est la loi.
           </li>
           <li>
             <b>Répéter la même expérience.</b> Tu comptes les chemins, et la loi binomiale en sort.
