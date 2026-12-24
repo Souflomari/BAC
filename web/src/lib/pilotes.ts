@@ -39,6 +39,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "complexes-4", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Compléments pour les SM", filieres: ["sm-a", "sm-b"] },
   { cle: "denombrement", matiere: "maths", chapitre: "denombrement", titre: "Compter un tirage" },
   { cle: "plans-spheres", matiere: "maths", chapitre: "geometrie-espace", titre: "Plans et sphères", filieres: ["pc", "svt"] },
+  { cle: "conditionnelles", matiere: "maths", chapitre: "probabilites-conditionnelles", titre: "Sachant que…" },
   // physique-chimie
   { cle: "ondes-progressives", matiere: "pc", chapitre: "ondes-mecaniques-progressives", titre: "Les ondes mécaniques progressives" },
   { cle: "ondes-periodiques", matiere: "pc", chapitre: "ondes-mecaniques-periodiques", titre: "Les ondes progressives périodiques" },

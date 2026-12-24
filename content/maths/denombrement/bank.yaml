@@ -304,6 +304,7 @@ entries:
           - math: 'p(A\cap B) = \dfrac{1}{21}'
             note: "Quotient de dénombrements, dénominateur 21."
       - id: q4
+        revoir: pilote/conditionnelles
         numero: "4"
         stem: |-
           **(0,5 pt)** Les événements $A$ et $B$ sont-ils indépendants ? Justifier.

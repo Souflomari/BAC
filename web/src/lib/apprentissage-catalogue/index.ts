@@ -58,6 +58,7 @@ import { PARTICULE_CHARGEE } from "./particule-chargee";
 import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
 import { DECHETS } from "./dechets";
 import { DENOMBREMENT } from "./denombrement";
+import { CONDITIONNELLES } from "./conditionnelles";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -111,6 +112,7 @@ export const LECONS: CatalogueLecon[] = [
   DECHETS,
   OSCILLATEUR_ELASTIQUE,
   DENOMBREMENT,
+  CONDITIONNELLES,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
