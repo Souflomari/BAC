@@ -18,7 +18,7 @@ import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
 import { loadNotion } from "@/lib/content";
 import { pilotesDuChapitre, PILOTES_PROPOSES } from "@/lib/pilotes";
-import type { RefChapitre } from "@/lib/bilan-epreuve";
+import { NUMERO_PROBLEME, type RefChapitre } from "@/lib/bilan-epreuve";
 import type { FiliereId, SubjectId } from "@/lib/curriculum";
 import { figuresDesEnonces } from "@/lib/figuresEnonceServeur";
 
@@ -55,6 +55,7 @@ const NUMERO_LIBELLE = /Exercice\s+([IVX]+|\d+)/i;
 const ROMAINS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
 function numeroSurLaCopie(label: string | undefined, id: string, parIdentifiant: boolean): number | null {
   if (estRestitution(label)) return 0;
+  if (!parIdentifiant && /^Problème\b/.test(label ?? "")) return NUMERO_PROBLEME;
   if (!parIdentifiant && label) {
     const m = label.match(NUMERO_LIBELLE);
     if (m) {

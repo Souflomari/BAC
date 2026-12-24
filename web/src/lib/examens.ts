@@ -331,6 +331,8 @@ export function listEpreuves(): Epreuve[] {
       ep.nbExercices = new Set(
         ep.exercices.filter((x) => !estRestitution(x.exerciseLabel)).map((x) => {
           const n = aucunLibelleNumerote ? 99 : numeroExercice(x.exerciseLabel);
+          // « Problème » compte pour lui-même : son identifiant porte parfois le numéro d'un exercice voisin (SExp 2022).
+          if (!aucunLibelleNumerote && /^Problème\b/.test(x.exerciseLabel ?? "")) return 99;
           return n === 99 ? numeroDepuisId(x.entry.id) : n;
         })
       ).size;

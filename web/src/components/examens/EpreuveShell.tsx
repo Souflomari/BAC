@@ -40,7 +40,7 @@ import { ptsQuestion, formatPoints } from "@/lib/bareme";
 import { basculer, marquesDuCorrige, pointsGagnes, type CorrigeMarque } from "@/lib/marques-corrige";
 import { CLE_EXAMEN } from "@/lib/journal";
 import { notionHref } from "@/lib/subjects";
-import { ancreQuestion, chapitresAReprendre, chapitresDuMorceau, cleChapitre, type RefChapitre } from "@/lib/bilan-epreuve";
+import { ancreQuestion, chapitresAReprendre, chapitresDuMorceau, cleChapitre, NUMERO_PROBLEME, type RefChapitre } from "@/lib/bilan-epreuve";
 import { EnonceAvecFigures, noeudsFigures } from "@/components/notion/EnonceAvecFigures";
 import { CorrigeOfficiel } from "@/components/notion/CorrigeOfficiel";
 import { PointsCochables } from "@/components/notion/PointCochable";
@@ -105,12 +105,14 @@ export interface EpreuveData {
   exercices: ExamExoData[];
 }
 
-/** « Exercice 3 », ou « Partie I » pour la restitution d'un sujet de SVT. */
+/** « Exercice 3 », « Partie I » pour la restitution d'un sujet de SVT, « Problème » pour celui des sujets de maths. */
 const nomExo = (numero: number | null, court = false) =>
-  numero === 0 ? "Partie I" : numero == null ? "Partie" : `${court ? "Ex." : "Exercice"} ${numero}`;
+  numero === 0 ? "Partie I" : numero === NUMERO_PROBLEME ? (court ? "Pb." : "Problème") : numero == null ? "Partie" : `${court ? "Ex." : "Exercice"} ${numero}`;
 
 type Phase = "seuil" | "encours" | "correction";
 type Verdict = "juste" | "partiel" | "faux";
+/** Ce qu'on imprime à la place du numéro de l'exercice. */
+const chiffreExo = (numero: number | null) => (numero === 0 ? "I" : numero === NUMERO_PROBLEME ? "P" : (numero ?? "·"));
 /** Note une question : en bloc, ou avec les lignes du corrigé officiel que l'élève a cochées. */
 type Noter = (cle: string, verdict: Verdict, coches?: number[]) => void;
 
@@ -299,7 +301,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
             aria-hidden="true"
             className="font-display text-h1 font-bold leading-none text-primary wdth-62 tnum bp-medium:text-display"
           >
-            {exo.numero === 0 ? "I" : exo.numero ?? "·"}
+            {chiffreExo(exo.numero)}
           </span>
           <div className="min-w-0">
             {/* `min-w-0 break-words` : sur les vieux sujets SPC l'intitulé EST
@@ -682,6 +684,13 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
     setPhase("correction");
     window.scrollTo({ top: 0 });
   }, [secondes]);
+  // « Terminer » touche « Pause » dans la barre collée : tant que rien n'est noté, un appui par erreur se rattrape.
+  const reprendre = useCallback(() => {
+    setReveleSujet(0);
+    setEnPause(false);
+    setPhase("encours");
+    window.scrollTo({ top: 0 });
+  }, []);
 
   // Barème par question, résolu une fois : tag transcrit sinon part égale.
   const bareme = useMemo(() => {
@@ -860,7 +869,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
                   className="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 border-b border-subtle py-3"
                 >
                   <span aria-hidden="true" className="text-body-sm font-semibold text-tertiary tnum">
-                    {exo.numero === 0 ? "I" : exo.numero ?? "·"}
+                    {chiffreExo(exo.numero)}
                   </span>
                   <span className="min-w-0 break-words text-body-sm text-primary">
                     {exo.exerciseLabel ?? `Exercice ${i + 1}`}
@@ -962,6 +971,15 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
                   {formatDuree(chronoFinal.current)}
                 </span>
               </p>
+            )}
+            {enCorrection && Object.keys(verdicts).length === 0 && (
+              <button
+                type="button"
+                onClick={reprendre}
+                className="min-h-touch border border-field px-4 text-body-sm font-semibold text-primary state-layer focus-ring"
+              >
+                Reprendre l’épreuve
+              </button>
             )}
           </div>
         </div>

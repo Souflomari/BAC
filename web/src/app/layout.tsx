@@ -15,6 +15,7 @@ import { HydrationNotice } from "@/components/ui/HydrationNotice";
 import { SignalVivant } from "@/components/ui/SignalVivant";
 import { GardePreferences } from "@/components/ui/GardePreferences";
 import { BandeauHydratation, FiletHydratation } from "@/components/ui/VeilleHydratation";
+import { RetourApresAncre } from "@/components/ui/RetourApresAncre";
 import "./globals.css";
 
 // ── Fonts (editorial pairing — ADR 0023) ──────────────────────────────────────
@@ -275,6 +276,7 @@ export default function RootLayout({
         {/* « La page se prépare… » tant que React n'a pas pris la main — HANDOFF §11.28. */}
         <HydrationNotice />
         <SignalVivant />
+        <RetourApresAncre />
         <FiletHydratation />
       </body>
     </html>

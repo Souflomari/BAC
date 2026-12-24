@@ -483,7 +483,8 @@ let emp=null;function empreinte(){if(emp)return emp;let h=0x811c9dc5;const s=sig
 function memoriser(){try{localStorage.setItem(CLE_REPRISE,JSON.stringify({sig:signature(),cur,ans:S.ans,first:S.first,essais:S.essais}));}catch{/* stockage refusé : pas de reprise */}}
 function oublier(){try{localStorage.removeItem(CLE_REPRISE);}catch{/* idem */}}
 function reprise(){try{const m=JSON.parse(localStorage.getItem(CLE_REPRISE)||'null');
-  if(!m||m.sig!==signature()||!(m.cur>0)||m.cur>=STEPS.length-1)return 0;
+  // la dernière étape compte : on retrouve son bilan et ses erreurs à refaire ; « Recommencer » est là pour repartir
+  if(!m||m.sig!==signature()||!(m.cur>0)||m.cur>=STEPS.length)return 0;
   Object.assign(S.ans,m.ans);Object.assign(S.first,m.first);Object.assign(S.essais,m.essais);loin=STEPS.reduce((n,x)=>S.ans[x.k]!=null?Math.max(n,x.id):n,m.cur);return m.cur;}catch{return 0;}}
 function updateChrome(st){
   memoriser();

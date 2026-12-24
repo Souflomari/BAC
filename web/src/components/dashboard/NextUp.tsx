@@ -41,13 +41,14 @@
 "use client";
 
 import { Link } from "@/components/ui/Lien";
+import { leconSuivante, pilotesDuChapitre } from "@/lib/pilotes";
 import {
   getFiliere,
   DEFAULT_SUBJECT_ORDER,
+  chapterInFiliere,
   premiereDuParcours,
   nextInParcours,
   type SubjectId,
-  type FiliereId,
 } from "@/lib/curriculum";
 import { useFiliere } from "@/lib/useFiliere";
 import { useStudentState } from "@/lib/student-state";
@@ -109,7 +110,7 @@ function subjectOrder(filiereId: string | null): SubjectId[] {
 
 export function NextUp({ notions }: { notions: NotionMeta[] }) {
   const { filiere, mounted } = useFiliere();
-  const { state, nextUp } = useStudentState();
+  const { nextUp } = useStudentState();
   const activeFiliere = mounted ? filiere : null;
   const builtIds = new Set(notions.map((n) => n.id));
 
@@ -143,21 +144,21 @@ export function NextUp({ notions }: { notions: NotionMeta[] }) {
     }
   }
 
-  // ANCRE : la notion que la carte de session propose au même instant —
-  // celle que l'élève reprend, ou, à défaut d'état, la première du parcours.
-  // Cette ligne annonce ce qui vient APRÈS elle. Sans cette ancre, les deux
-  // surfaces nommaient la même notion (« commence ici X » / « ensuite X »)
-  // ou, pire, deux notions différentes.
-  const ancre =
-    state?.lastSession?.notionId ??
-    premiereDuParcours(builtIds, activeFiliere, subjectOrder(activeFiliere));
-  const suivanteId = ancre ? nextInParcours(ancre, builtIds) : null;
-  if (!suivanteId) return null;
-
+  // ANCRE : ce que la carte du dessus propose au même instant — la première leçon du
+  // parcours (une leçon commencée se reprend dans SessionDuJour, qui remplace les deux). Cette ligne annonce la leçon
+  // interactive qui vient APRÈS, dans la même filière ; sans leçon interactive, le chapitre construit suivant.
+  const ancre = premiereDuParcours(builtIds, activeFiliere, subjectOrder(activeFiliere));
+  const [matiere, chapitre] = (ancre ?? "/").split("/");
+  const enCours = pilotesDuChapitre(matiere as SubjectId, chapitre).find((p) => chapterInFiliere(p, activeFiliere));
+  const lecon = enCours ? leconSuivante(enCours.cle, activeFiliere) : null;
+  const suivanteId = !lecon && ancre ? nextInParcours(ancre, builtIds) : null;
   const meta = notions.find((n) => n.id === suivanteId);
-  if (!meta) return null;
-  const [pickSubject, pickSlug] = suivanteId.split("/");
-  const pick = { subject: pickSubject as SubjectId, slug: pickSlug };
+  const suite = lecon
+    ? { href: `/pilote/${lecon.cle}`, titre: lecon.titre }
+    : meta
+      ? { href: notionHref(meta.subject, meta.slug), titre: meta.title }
+      : null;
+  if (!suite) return null;
 
   return (
     <section aria-label="Quoi étudier ensuite" className="max-w-list">
@@ -168,10 +169,10 @@ export function NextUp({ notions }: { notions: NotionMeta[] }) {
         <span>{frenchTypography("Ensuite dans le parcours :")}</span>
         <Link
           // Pas de `prefetch` : c'est la notion d'APRÈS celle que propose la carte (380 ko pour rien, sur l'accueil).
-          href={notionHref(pick.subject, pick.slug)}
+          href={suite.href}
           className={RECO_LINK_CLASS}
         >
-          {frenchTypography(meta.title)}
+          {frenchTypography(suite.titre)}
         </Link>
       </p>
     </section>

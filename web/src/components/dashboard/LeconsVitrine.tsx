@@ -13,6 +13,8 @@
 
 import { Link } from "@/components/ui/Lien";
 import { frenchTypography } from "@/lib/frenchTypography";
+import { PILOTES_PROPOSES } from "@/lib/pilotes";
+import { DansFiliere } from "./DansFiliere";
 import { CATALOGUE } from "@/components/pilote/exercices/catalogue";
 
 const NB = CATALOGUE as Record<string, unknown[]>;
@@ -158,14 +160,14 @@ export function LeconsVitrine({ className }: { className?: string }) {
       <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-t-2 border-accent pt-5">
         <h2 className="font-display text-h2 font-bold text-primary">Leçons interactives</h2>
         <p className="text-body-sm text-secondary">
-          Trois pour commencer. Les autres sont dans chaque matière, plus bas.
+          Pour commencer. Les autres sont dans chaque matière, plus bas.
         </p>
       </div>
       <ul role="list" className="mt-6 grid grid-cols-1 gap-6 bp-medium:grid-cols-3">
         {LECONS.map(({ cle, href, matiere, titre, description, Vignette }) => {
           const nb = NB[cle]?.length ?? 0;
           return (
-            <li key={cle} className="min-w-0">
+            <DansFiliere key={cle} filieres={PILOTES_PROPOSES.find((p) => p.cle === cle)?.filieres}>
               <Link
                 href={href}
                 data-lien-pilote=""
@@ -187,7 +189,7 @@ export function LeconsVitrine({ className }: { className?: string }) {
                   </span>
                 </span>
               </Link>
-            </li>
+            </DansFiliere>
           );
         })}
       </ul>

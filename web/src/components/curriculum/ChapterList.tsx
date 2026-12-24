@@ -43,6 +43,8 @@ export interface UnitView {
   title: string;
   /** Les leçons interactives dont le chapitre n'existe pas encore dans le programme de l'application. */
   pilotes?: PiloteView[];
+  /** Les mêmes, quand elles s'étudient après les chapitres de l'unité. */
+  pilotesApres?: PiloteView[];
   chapters: ChapterView[];
 }
 
@@ -168,6 +170,7 @@ export function ChapterList({ subject, units }: { subject: string; units: UnitVi
     .map((u) => ({
       ...u,
       pilotes: u.pilotes?.filter((p) => chapterInFiliere(p, activeFiliere)),
+      pilotesApres: u.pilotesApres?.filter((p) => chapterInFiliere(p, activeFiliere)),
       chapters: u.chapters
         .filter((c) => chapterInFiliere(c, activeFiliere))
         .map((c) => ({ ...c, pilotes: c.pilotes?.filter((p) => chapterInFiliere(p, activeFiliere)) })),
@@ -222,6 +225,7 @@ export function ChapterList({ subject, units }: { subject: string; units: UnitVi
               return <ChapterRow key={c.slug} subject={subject} chapter={c} numero={numero} />;
             })}
           </ul>
+          <LiensPilotes pilotes={unit.pilotesApres} className="border-t border-border-subtle py-2 pl-14" />
         </section>
       ))}
     </div>
