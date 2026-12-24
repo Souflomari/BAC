@@ -149,7 +149,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>L’unité se lit dans la phrase : des ${uw} gagnés chaque seconde, donc des ${ua}.</p>` },
       } },
-    { cle: "acceleration", beat: 2, scene: "mobile", set: R("point", { v: 1, tit: "L’accélération du point M", sub: "M est sur le bord du disque" }), sujet: "les deux composantes de l’accélération d’un point",
+    { cle: "acceleration", beat: 2, scene: "mobile", set: R("point", { v: 1, w0: 1, tps: "0.75", tit: "L’accélération du point M", sub: "M est sur le bord du disque" }), sujet: "les deux composantes de l’accélération d’un point",
       text: ["M décrit un cercle. Tu connais déjà ses deux accélérations dans la base de Freinet.", "On remplace *v* par *R*·θ̇."],
       deriv: [
         { tex: tx`a_T=\dfrac{dv}{dt}`, alt: "a_T = dv/dt", r: "le long du mouvement" },
@@ -166,7 +166,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`a_T=R\,\ddot\theta\qquad a_N=R\,\dot\theta^{\,2}`, "a_T = R·θ̈ et a_N = R·θ̇²"]], html: "<p>θ̇ et θ̈ sont les mêmes pour tout le solide. *a*_{T} et *a*_{N} changent avec la distance à l’axe.</p>" },
       } },
-    { cle: "a-calc", beat: 2, scene: "mobile", set: R("point", { v: 1, w0: 1.4, tps: "0;1", tit: "Une rotation uniforme", sub: sc(`*R* = ${fr(ACC.R, 2)} m · *θ̇* = ${fr(ACC.w, 1)} ${uw}`) }), seq: [{ p: { av: 1 }, d: 2400, w: 300 }], sujet: "l’accélération d’un point quand la rotation est uniforme",
+    { cle: "a-calc", beat: 2, scene: "mobile", set: R("point", { v: 1, w0: 1.4, tps: "0.55;1.6", tit: "Une rotation uniforme", sub: sc(`*R* = ${fr(ACC.R, 2)} m · *θ̇* = ${fr(ACC.w, 1)} ${uw}`) }), seq: [{ p: { av: 1 }, d: 2400, w: 300 }], sujet: "l’accélération d’un point quand la rotation est uniforme",
       text: [`Le disque tourne à vitesse angulaire constante : θ̇ = ${fr(ACC.w, 1)} ${uw}. Son rayon vaut ${fr(ACC.R, 2)} m.`],
       pari: {
         label: "L’accélération de M vaut…",
@@ -180,7 +180,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 3. Ce qui fait tourner ===== */
-    { cle: "ou-pousser", beat: 3, scene: "mobile", set: R("deux", { a2: 1.1, tps: "0;1.5", tit: "Deux disques identiques, arrêtés", sub: "la même force *F⃗*, en deux endroits" }),
+    { cle: "ou-pousser", beat: 3, scene: "mobile", set: R("deux", { a2: 1.1, tps: "0;1.5", tit: "Deux disques identiques", sub: "la même force *F⃗*, départ arrêté" }),
       text: ["On pousse deux disques identiques avec la même force. Elle agit à mi-rayon en A, et au bord en B."],
       pari: {
         label: "Le disque démarre le plus vite…",
@@ -193,7 +193,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>Ce qui fait tourner, ce n’est pas la force seule. C’est son [[moment]] : force × distance à l’axe.</p>" },
       } },
     { cle: "axe-pari", beat: 3, scene: "mobile", set: R("charge", { P: 0, Tp: 1, Po: 1, Ro: 1, kT: 0.6, tit: "Les forces sur la poulie", sub: "le poids *P⃗*, l’axe *R⃗*, le fil *T⃗*′" }), sujet: "les forces qui ont un moment par rapport à l’axe",
-      text: ["Trois forces agissent sur la poulie : son poids *P⃗*, la réaction *R⃗* de l’axe, et le fil qui tire au bord."],
+      text: ["Trois forces agissent sur la poulie : le poids *P⃗* de la poulie, la réaction *R⃗* de l’axe, et la force *T⃗*′ du fil, qui tire au bord."],
       pari: {
         label: "Ont un moment par rapport à l’axe…",
         reveal: [{ p: { br: 1 }, d: 800 }],
@@ -206,7 +206,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 4. Ce qui résiste ===== */
-    { cle: "inertie-pari", beat: 4, scene: "mobile", set: R("plateaux", { a2: 1.1, tps: "0;1.8", tit: "Deux plateaux légers, arrêtés", sub: "le même moment les fait tourner" }),
+    { cle: "inertie-pari", beat: 4, scene: "mobile", set: R("plateaux", { a2: 1.1, tps: "0;1.8", tit: "Deux plateaux légers", sub: "le même moment, départ arrêté" }),
       text: ["Un plateau léger porte quatre masses, à la même distance de l’axe. Un moment le fait démarrer.", "On recommence avec le même moment. Une fois, on double les masses. L’autre fois, on double leurs distances à l’axe."],
       pari: {
         label: "Ce qui ralentit le plus le démarrage, c’est…",
@@ -218,7 +218,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`J_\Delta=m_1r_1^{\,2}+m_2r_2^{\,2}+\dots`, "J_Δ = m₁·r₁² + m₂·r₂² + …"]], html: "<p>Ce qui résiste s’appelle le [[inertie|moment d’inertie]] *J*_{Δ}. Chaque petite masse y compte avec le carré de sa distance à l’axe. Au bac, *J*_{Δ} est donné, ou on le cherche par la dynamique.</p>" },
       } },
-    { cle: "rfd", beat: 4, scene: "mobile", set: R("moteur", { mo: 1, lmo: "un moment", a2: 1.4, tps: "0;1.4", tit: "Un solide sur son axe", sub: "un moment le fait tourner" }), seq: [{ p: { av: 1 }, d: 2200, w: 300 }], sujet: "la relation fondamentale de la dynamique pour la rotation",
+    { cle: "rfd", beat: 4, scene: "mobile", set: R("moteur", { mo: 1, lmo: "un moment", a2: 1.4, tps: "0;1.4", tit: "Un solide sur son axe", sub: "il part de l’arrêt" }), seq: [{ p: { av: 1 }, d: 2200, w: 300 }], sujet: "la relation fondamentale de la dynamique pour la rotation",
       text: ["Tu connais la deuxième loi de Newton. Pour la rotation, il existe une loi de même forme.", "Remplace chaque grandeur par celle qui joue le même rôle."],
       deriv: [{ tex: tx`\sum\vec F=m\,\vec a_G`, alt: "ΣF⃗ = m·a⃗_G", r: "ce qui pousse = ce qui résiste × l’accélération" }],
       pari: {
@@ -243,7 +243,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 5. La rotation uniformément variée ===== */
-    { cle: "sans-moment", beat: 5, scene: "mobile", set: R("moteur", { F: 1, w0: 1.5, tps: "0;1.2;3.4", tit: "Le fil va casser", sub: "aucun frottement" }), seq: [{ p: { av: 1 }, d: 1500, w: 300 }], sujet: "le mouvement quand la somme des moments est nulle",
+    { cle: "sans-moment", beat: 5, scene: "mobile", set: R("moteur", { F: 1, w0: 1.5, tps: "0;1.2;3.4", tit: "Un disque tiré par un fil", sub: "aucun frottement" }), seq: [{ p: { av: 1 }, d: 1500, w: 300 }], sujet: "le mouvement quand la somme des moments est nulle",
       text: ["Le disque tourne, tiré par un fil. Le fil casse. Il n’y a aucun frottement."],
       pari: {
         label: "Après la rupture, le disque…",
@@ -273,7 +273,7 @@ return monterLecon(root, (ctx) => {
       pari: {
         label: `Nombre de tours en ${fr(TRS.t, 0)} s…`,
         ...VF([
-          [fr(TRS_N, 0), true, `Oui : *θ* = ½ × ${fr(TRS.a, 1)} × ${fr(TRS.t, 0)}² = ${fr(TRS_R, 0)} rad, soit ${fr(TRS_R, 0)} / 2π tours.`],
+          [fr(TRS_N, 0), true, `Oui : *θ* = ½ × ${fr(TRS.a, 1)} × ${fr(TRS.t, 0)}² = ${fr(TRS_R, 0)} rad, soit ${fr(TRS_R, 0)}/2π tours.`],
           [fr(TRS_R, 0), false, "C’est l’angle, en radians. Un tour en contient plus de six.", "Combien de radians y a-t-il dans un tour ?"],
           [fr(2 * TRS_N, 0), false, "Tu as oublié le facteur ½.", "Dans l’équation horaire, quel nombre est devant θ̈ ?"],
         ]),
@@ -359,7 +359,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: `<p>Question 1-1 (${pts(P24.bareme[0])} pt) : « Vérifier que l'accélération du mouvement de G est : a_{G} = 4 m.s⁻². » Le câble ne glisse pas : a_{G} = r·θ̈ = ${fr(P24.r, 2)} × ${fr(P24.tpp, 0)}.</p><p>Question 1-2 (${pts(P24.bareme[1])} pt) : la distance *d* parcourue en deux secondes vaut r·*θ*(2) = ${fr(P24.r, 2)} × ${fr(P24.k * 4, 0)} = ${fr(P24.d, 0)} m.</p>` },
       } },
     { cle: "pc24-geste", beat: 7, scene: "mobile", tag: pcs, set: R("treuil", { x: 1, mo: 1, lmo: "moteur", tit: "PC 2024 N, figure 3", sub: "le premier geste" }), sujet: "par où commencer quand deux solides sont liés",
-      text: ["La question 2 demande la valeur de 𝓜, le moment du couple moteur qui agit sur le cylindre.", "Avant de calculer, demande-toi ce qui te manque."],
+      text: ["La question 2 demande le moment 𝓜 du couple moteur qui agit sur le cylindre.", "Avant de calculer, demande-toi ce qui te manque."],
       pari: {
         label: ix("La loi du cylindre donne 𝓜, à condition de connaître d’abord…"),
         ...VF([
@@ -567,24 +567,26 @@ return monterLecon(root, (ctx) => {
 <div class="nw-cur">
 <label><span><i>m</i></span><input id="ro-m" type="range" min="0" max="${REG.m.length - 1}" step="1" value="${REG.m.length - 1}" aria-label="Masse de la charge, en kilogrammes"><output id="ro-mo" for="ro-m"></output></label>
 <label><span><i>J</i><sub>Δ</sub></span><input id="ro-j" type="range" min="0" max="${REG.J.length - 1}" step="1" value="0" aria-label="Moment d’inertie de la poulie, en kilogrammes mètres carrés"><output id="ro-jo" for="ro-j"></output></label></div>
+<div class="ctl-btns"><button type="button" class="ctl-btn" id="ro-plus">Prends une poulie plus lourde à lancer</button></div>
 <p class="ro-cmp" id="ro-cmp"></p>
 <p class="small" id="ro-etat" aria-live="polite"></p>
 <p class="say fort" id="ro-fort" hidden><i>a</i> vaut la moitié de <i>g</i> quand <i>J</i><sub>Δ</sub>/<i>R</i>² = <i>m</i> : la poulie compte alors autant que la charge.</p></div>`,
       init() {
-        const s = scenes.mobile, im = $("#ro-m"), ij = $("#ro-j"), et = $("#ro-etat"), fort = $("#ro-fort");
+        const s = scenes.mobile, im = $("#ro-m"), ij = $("#ro-j"), plus = $("#ro-plus"), et = $("#ro-etat"), fort = $("#ro-fort");
         if (!im || !ij) return;
         const maj = () => {
           const m = REG.m[Number(im.value)], J = REG.J[Number(ij.value)], a = accCharge(m, J, REG.R), ok = reussi(m, J);
           $("#ro-mo").textContent = `${fr(m, 1)} kg`; $("#ro-jo").textContent = `${fr(J, 3)} kg·m²`;
           $("#ro-res").innerHTML = `<span class="ro-nc"><i>a</i> = ${fr(a, 1)} m·s<sup>−2</sup></span>`;
-          $("#ro-cmp").innerHTML = `<span class="ro-nc">la charge : <i>m</i> = ${fr(m, 1)} kg</span> · <span class="ro-nc">la poulie : <i>J</i><sub>Δ</sub>/<i>R</i>² = ${fr(J / REG.R ** 2, 1)} kg</span>`;
+          $("#ro-cmp").innerHTML = `<span class="ro-nc">la charge : <i>m</i> = ${fr(m, 1)} kg</span><br><span class="ro-nc">la poulie : <i>J</i><sub>Δ</sub>/<i>R</i>² = ${fr(J / REG.R ** 2, 1)} kg</span>`;
           Object.assign(s.p, { ac: a }); s.render();
           if (ok) S.roCib = true;
           et.textContent = ok ? "" : a > REG.cible ? "La charge descend trop vite." : "La charge descend trop lentement.";
-          fort.hidden = !ok; ctx.majNav();
+          fort.hidden = !ok; plus.disabled = Number(ij.value) >= REG.J.length - 1; ctx.majNav();
         };
         const geste = () => { ctx.stop(); maj(); };
         for (const i of [im, ij]) i.addEventListener("input", geste);
+        plus.addEventListener("click", () => { ij.value = String(Number(ij.value) + 1); geste(); });
         maj();
       },
     },

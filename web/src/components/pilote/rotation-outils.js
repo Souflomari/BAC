@@ -95,9 +95,9 @@ export function outilsMvt(ctx) {
       if (!m) continue;
       sp.textContent = `${m[1]}θ`;
       const n = m[2] === "\u0308" ? 2 : 1, suiv = sp.nextSibling, l = n === 2 ? 0.44 : 0.24;   // largeur d'un ou de deux points, écrits en « . »
-      const p = E("tspan", { text: n === 2 ? ".." : ".", dx: (-(n === 2 ? 0.44 : 0.33) * fs).toFixed(1), dy: (-0.76 * fs).toFixed(1), "font-size": (0.8 * fs).toFixed(1), "font-style": "normal", "font-weight": 700, "letter-spacing": 0 });
+      const p = E("tspan", { text: n === 2 ? ".." : ".", dx: (-(n === 2 ? 0.44 : 0.33) * fs).toFixed(1), dy: (-0.86 * fs).toFixed(1), "font-size": (0.8 * fs).toFixed(1), "font-style": "normal", "font-weight": 700, "letter-spacing": 0 });
       t.insertBefore(p, suiv);
-      if (suiv) { const d = Number(suiv.getAttribute("dy") || 0); suiv.setAttribute("dy", (d + 0.76 * fs).toFixed(1)); suiv.setAttribute("dx", (0.09 * fs).toFixed(1)); }
+      if (suiv) { const d = Number(suiv.getAttribute("dy") || 0); suiv.setAttribute("dy", (d + 0.86 * fs).toFixed(1)); suiv.setAttribute("dx", (0.09 * fs).toFixed(1)); }
     }
   }
   const setFx = (t, s) => { if (t.__r === s) return; t.__r = s; t.__s = null; O.setFx(t, s); points(t); };
