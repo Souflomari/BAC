@@ -197,7 +197,7 @@ export function scenesB(ctx, O, FIN) {
     svt25: {
       build(g, s) {
         const G = (s.s5G = graphe(g, { x0: 130, x1: 850, y0: 180, y1: 600, u0: -4, u: 4, v0: 0, v1: 50, gu: 1, gv: 10, lv: [[10, "10"]], nv: "*E*_{pe} (mJ)", nu: "" }));
-        [[-4, "−0,04"], [-2, "−0,02"], [0, "0"], [2, "0,02"], [4, "0,04"]].forEach(([u, t]) => lab(g, G.X(u), 636, t, "nw-s s-c", "middle"));
+        [[0, "0"], [1, "0,01"]].forEach(([u, t]) => lab(g, G.X(u), 636, t, "nw-s s-c", "middle"));
         lab(g, 940, 690, "*x*_{G} (m)", "nw-l s-ink", "end");
         plein(g, (x) => epe(S25.K, x), -4, 4, G, "k-ink", 5);
         for (const u of [-4, 4]) E("path", { d: [0, 1, 2, 3, 4, 5, 6].map((i) => `M${G.X(u)} ${G.Y(i * 5.6)}l${u < 0 ? -16 : 16} -12`).join("") + `M${G.X(u)} ${G.Y(0)}V${G.Y(40)}`, class: "k-ink nofill", "stroke-width": 2.5 }, g);

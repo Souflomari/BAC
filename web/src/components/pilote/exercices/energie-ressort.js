@@ -193,7 +193,7 @@ const GABARITS = [
             h.pick([["$\\dfrac12 K\\left(X_m^2+x^2\\right)$", "$E_c$ est ce qui reste quand on retire $E_{pe}$ de $E_m$.", "Eₘ prise pour E_c"], ["$\\dfrac12 K\\left(x^2-X_m^2\\right)$", "Cette expression est négative. Une énergie cinétique ne l’est jamais.", "Eₚₑ prise pour E_c"]])], "l’expression de E_c"),
         ],
         correction: [
-          { tex: `E_m=\\dfrac12 K X_m^2=\\dfrac12 m v_{max}^2\\ \\Rightarrow\\ v_{max}=X_m\\sqrt{\\dfrac{K}{m}}=${cmT(t.X)}\\times\\sqrt{\\dfrac{${t.K}}{${netT(kg)}}}=${nb(t.V)}${MS}` },
+          { tex: `E_m=\\dfrac12 K X_m^2=\\dfrac12 m V_{max}^2\\ \\Rightarrow\\ V_{max}=X_m\\sqrt{\\dfrac{K}{m}}=${cmT(t.X)}\\times\\sqrt{\\dfrac{${t.K}}{${netT(kg)}}}=${nb(t.V)}${MS}` },
           { tex: `E_c=E_m-E_{pe}=${nb(t.E)}-${nb(t.p)}=${nb(t.E - t.p)}${MJ}`, r: "sans frottement, $E_m$ se conserve" },
           { tex: `v=\\sqrt{\\dfrac{2E_c}{m}}=${nb(t.v)}${MS}`, r: "énergie en joules, masse en kilogrammes" },
           { tex: `${P[c][1]}\\ \\Rightarrow\\ E_{pe}=${P[c][2]}\\,E_m\\ \\Rightarrow\\ x^2=${P[c][2]}\\,X_m^2` },
@@ -265,7 +265,7 @@ const GABARITS = [
             [p, "C’est la pente. Elle vaut $\\dfrac12 K$, pas $K$.", "½ oublié"], [p / 2, "Tu as pris la moitié de la pente. C’est la pente qui est la moitié de $K$.", "pente divisée au lieu de doublée"]], "K à partir de la pente"),
           nombre(`On accroche un solide et on le lâche à $X_m=${t.X}${u("cm")}$, sans frottement. Calculer l’énergie mécanique, en millijoules.`, epe(t.K, t.X), { rel: 0.08 }, "mJ", "Au moment du lâcher, toute l’énergie est dans le ressort.", [
             [2 * epe(t.K, t.X), "Tu as oublié le facteur $\\dfrac12$.", "½ oublié"], [5 * t.K * t.X, "Tu as oublié d’élever $X_m$ au carré.", "carré oublié"]], "E_m = ½·K·Xₘ²"),
-          nombre(`La vitesse maximale mesurée est $${netT(t.v)}${MS}$. Calculer la période propre $T_0$.`, t.T, TOL, "s", "$v_{max}=\\dfrac{2\\pi}{T_0}X_m$ : isole $T_0$.", [
+          nombre(`La vitesse maximale mesurée est $${netT(t.v)}${MS}$. Calculer la période propre $T_0$.`, t.T, TOL, "s", "$V_{max}=\\dfrac{2\\pi}{T_0}X_m$ : isole $T_0$.", [
             [t.T / (2 * PI), "Tu as oublié le facteur $2\\pi$.", "2π oublié"], [100 * t.T, "Tu as laissé $X_m$ en centimètres.", "cm non convertis"]], "T₀ = 2πXₘ/v_max"),
         ],
         correction: [
@@ -273,7 +273,7 @@ const GABARITS = [
           { tex: `\\text{pente}=\\dfrac{${netT(p)}\\times10^{-3}}{10\\times10^{-4}}=${nb(p)}${u("J\\cdot m^{-2}")}`, r: `par exemple, la droite passe par $x^2=10${u("cm^2")}$ et $${netT(p)}${MJ}$` },
           { tex: `\\dfrac12 K=${nb(p)}\\ \\Rightarrow\\ K=${nb(t.K)}${NM}` },
           { tex: `E_m=\\dfrac12 K X_m^2=0{,}5\\times${nb(t.K)}\\times${cmT(t.X)}^2=${nb(epe(t.K, t.X) / 1000)}${u("J")}=${nb(epe(t.K, t.X))}${MJ}` },
-          { tex: `T_0=\\dfrac{2\\pi X_m}{v_{max}}=\\dfrac{2\\pi\\times${cmT(t.X)}}{${netT(t.v)}}=${nb(t.T)}${u("s")}` },
+          { tex: `T_0=\\dfrac{2\\pi X_m}{V_{max}}=\\dfrac{2\\pi\\times${cmT(t.X)}}{${netT(t.v)}}=${nb(t.T)}${u("s")}` },
         ],
       };
     },

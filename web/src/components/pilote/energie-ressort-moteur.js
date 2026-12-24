@@ -41,7 +41,7 @@ return monterLecon(root, (ctx) => {
     ["*E*_{pe} = ½·*K*·*x*²", "l’énergie rangée dans le ressort ; la masse n’y entre pas"],
     ["*W*(*F⃗*) = −Δ*E*_{pe}", "seuls le départ et l’arrivée comptent"],
     ["*E*_{m} = *E*_{c} + *E*_{pe}", "sans frottement, elle ne change pas"],
-    ["*E*_{m} = ½·*K*·*X*_{m}² = ½·*m*·*v*_{max}²", "aux deux bouts, puis au passage en O"],
+    ["*E*_{m} = ½·*K*·*X*_{m}² = ½·*m*·*V*_{max}²", "sans frottement : aux deux bouts, puis en O"],
     ["*E*_{c} = *E*_{m} − *E*_{pe}", "le chemin le plus court vers une vitesse"],
     ["Avec un frottement *f⃗* : Δ*E*_{m} = *W*(*f⃗*)", "l’énergie perdue passe en chaleur"],
     ["Un diagramme : nom de l’axe, échelle, bords", "le nombre imprimé n’est que l’échelle"],
@@ -79,7 +79,7 @@ return monterLecon(root, (ctx) => {
   const R = (o) => ({ jeu: "ressort", dispo: "un", tit: "", sub: "", av: 0, tps: "0", X, T: T0, phi: 0, tau: 0, Xb: X, Tb: T0, n1: "", n2: "", r1: 0, r2: 0, g1: 1, g2: 1, siege: 0, F: 0, Fa: 0, v: 0, P: 0, R: 0, eau: 0, chrono: 0, axe: 1, gx: 0, plein: 0, q2: "v", c2: 0, tmax: 2, ym: 7, yp: 2, ab: 0, per: 0, cr: 0, ...o });
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", K, X, x: X, mv: 0, av: 0, tps: "0", q: 1, pg: 9, pd: 9, em: 0, em0: 0, sp: 0, sc: 0, barres: 0, bords: 0, num: 0, xmax: 5, emax: 24, pasx: 2, pase: 5, tri: 0, rect: 0, bande: 0, x12: 0, c2: 0, noms: 0, bas: 0, rv: 0, rw: 0, ...o });
   const subM = sv(`*m* = ${g(M)} g · *K* = ${fr(K, 0)} ${uk}`);
-  const svt = "Sujet SVT · session normale 2025", pcs = "Sujet PC · notion à ton programme", sms = "Sujet SM · pour aller plus loin en PC et en SVT", eqs = "Tombé en SM, et une fois en PC";
+  const svt = "Sujet SVT · session normale 2025", pcs = "Sujet PC · notion à ton programme", sms = "Sujet SM · pour aller plus loin en PC et en SVT", eqs = "Tombé en SM et une fois en PC, avec d’autres oscillateurs";
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
 
   /* ---------- les 10 parties (37 étapes) ---------- */
@@ -125,16 +125,16 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 2. Le travail du ressort ===== */
     { cle: "aire-pari", beat: 2, scene: "courbe", set: C("aire", { x: 0, tit: "La main écarte le solide", sub: "lentement, de O jusqu’à *X*_{m}" }), seq: [{ p: { x: 4 }, d: 2200, w: 300 }],
-      text: ["Une force constante *F*, sur une distance *d*, fournit un travail *F*·*d*.", "Ici, la force de la main grandit : zéro en O, *K*·*X*_{m} au bout."],
+      text: ["Une force constante *F*, qui tire dans le sens du mouvement sur une distance *d*, fournit un travail *F*·*d*.", "Ici, la force de la main grandit : zéro en O, *K*·*X*_{m} au bout."],
       pari: {
         label: ix("Comparé à (*K*·*X*_{m}) × *X*_{m}, le travail de la main est…"),
         reveal: [{ p: { rect: 1 }, d: 700 }, { p: { tri: 1 }, d: 1200, w: 200 }],
         ...BET([
           ["égal", "Tu as pris la force du bout pour tout le trajet. Au début, la main tire à peine."],
-          ["la moitié", "La force part de zéro : en moyenne, elle vaut la moitié de la force du bout.", 1],
+          ["la moitié", "La force part de zéro et grandit régulièrement : en moyenne, elle vaut la moitié de la force du bout.", 1],
           ["le double", "Tu penses que la force qui grandit ajoute du travail. Elle ne dépasse jamais *K*·*X*_{m} : le travail reste sous le rectangle."],
         ]),
-        apres: { tex: [[tx`W_{main}=\tfrac12\,K\,X_m^{\,2}`, "W(main) = ½·K·X_m²"]], html: "<p>Le travail est l’aire sous la droite. C’est un triangle : la moitié du rectangle en pointillé.</p>" },
+        apres: { tex: [[tx`W_{main}=\tfrac12\,K\,X_m^{\,2}`, "W(main) = ½·K·X_m²"]], html: "<p>Sur un tout petit pas, le travail est un rectangle très mince. On les ajoute tous : c’est l’aire sous la droite, la moitié du rectangle en pointillé.</p>" },
       } },
     { cle: "aire-calc", beat: 2, scene: "courbe", set: C("aire", { tri: 1, num: 1, tit: "L’aire du triangle", sub: sv(`*K* = ${fr(K, 0)} ${uk} · *X*_{m} = ${fr(X, 1)} cm`) }), sujet: "le travail pour étirer un ressort",
       text: [`Le ressort de la leçon : *K* = ${fr(K, 0)} ${uk}. La main l’étire de ${fr(X, 1)} cm.`],
@@ -174,12 +174,12 @@ return monterLecon(root, (ctx) => {
           ["½·*K*·(*x*_{2}² − *x*_{1}²)", false, "C’est le travail de la main. Le ressort tire dans l’autre sens.", "Quand on étire le ressort, sa force aide-t-elle ou retient-elle ?"],
           ["½·*K*·(*x*_{1} − *x*_{2})²", false, "Le carré d’une différence n’est pas la différence des carrés.", "Essaie avec 3 et 1 : que valent 3² − 1² et (3 − 1)² ?"],
         ]),
-        apres: { html: "<p>La formule reste vraie si le solide traverse O. Seuls le départ et l’arrivée comptent, pas le chemin.</p>" },
+        apres: { html: "<p>*F⃗* ne dépend que de la position. La formule reste donc vraie quand on lâche le solide, et même s’il traverse O.</p>" },
       } },
 
     /* ===== 3. L'énergie rangée dans le ressort ===== */
     { cle: "epe", beat: 3, scene: "courbe", set: C("cuvette", { x: 0, pg: 0, pd: 0, tit: "Ce que le ressort garde", sub: "selon l’écart *x*" }), seq: [{ p: { x: 4, pd: 4 }, d: 2200, w: 300 }], sujet: "le lien entre le travail du ressort et l’énergie potentielle élastique",
-      text: [`La main a fourni ${mJ(EM)}. Au retour, le ressort les rend : ils étaient rangés en lui.`, "C’est son [[epe|énergie potentielle élastique]] *E*_{pe}. Elle est nulle quand il n’est pas déformé."],
+      text: [`La main a fourni ${mJ(EM)}. Au retour, le ressort les rend : ils étaient rangés en lui.`, "C’est son [[epe|énergie potentielle élastique]] *E*_{pe}. On la compte à partir du ressort non déformé : là, elle est nulle."],
       deriv: [
         { tex: tx`E_{pe}=\tfrac12\,K\,x^2`, alt: "E_pe = ½·K·x²", r: "l’énergie rangée pour un écart *x*" },
         { tex: tx`W(\vec F)=\tfrac12 K x_1^{\,2}-\tfrac12 K x_2^{\,2}`, alt: "W(F⃗) = ½·K·x₁² − ½·K·x₂²", r: "le résultat précédent" },
@@ -222,7 +222,7 @@ return monterLecon(root, (ctx) => {
     { cle: "em-constante", beat: 4, scene: "courbe", set: C("cuvette", { mv: 1, tps: dates(0, T0), tit: "On lâche le solide", sub: "aucun frottement" }), sujet: "la conservation de l’énergie mécanique",
       text: ["Le plan est horizontal : le poids et la réaction ne travaillent pas. Sans frottement, seule *F⃗* travaille."],
       deriv: [
-        { tex: tx`\Delta E_c=W(\vec F)`, alt: "ΔE_c = W(F⃗)", r: "le théorème de l’énergie cinétique" },
+        { tex: tx`\Delta E_c=W(\vec F)`, alt: "ΔE_c = W(F⃗)", r: "théorème de l’énergie cinétique : la somme des travaux" },
         { tex: tx`W(\vec F)=-\Delta E_{pe}`, alt: "W(F⃗) = −ΔE_pe", r: "ce que le ressort perd" },
       ],
       pari: {
@@ -233,7 +233,7 @@ return monterLecon(root, (ctx) => {
           ["chacune est constante", false, "Le solide part de l’arrêt et prend de la vitesse : *E*_{c} change.", "Que devient *E*_{c} quand le solide quitte *X*_{m} ?"],
           ["elles sont toujours égales", false, "Leurs variations sont opposées. Cela ne les rend pas égales.", "Au moment du lâcher, que vaut *E*_{c} ? Et *E*_{pe} ?"],
         ]),
-        apres: { tex: [[tx`E_m=E_c+E_{pe}`, "E_m = E_c + E_pe"]], html: "<p>C’est l’[[em|énergie mécanique]] du système solide-ressort. Regarde les barres : ce que l’une perd, l’autre le gagne.</p><p class=\"small\">L’énergie de pesanteur ne change pas : on la prend nulle sur ce plan.</p>" },
+        apres: { tex: [[tx`E_m=E_c+E_{pe}`, "E_m = E_c + E_pe"]], html: "<p>C’est l’[[em|énergie mécanique]] du système solide-ressort. Regarde les barres : ce que l’une perd, l’autre le gagne.</p><p class=\"small\">L’énergie de pesanteur ne change pas : on la prend nulle à la hauteur de G.</p>" },
       } },
     { cle: "deux-bouts", beat: 4, scene: "courbe", set: C("cuvette", { em: 1, bords: 1, tit: "Au bout de la course", sub: "le solide est en *X*_{m}" }), sujet: "l’énergie à une extrémité de la course",
       text: ["Le solide est en *X*_{m}. Il s’arrête un instant avant de repartir.", "La ligne horizontale marque *E*_{m}."],
@@ -245,7 +245,7 @@ return monterLecon(root, (ctx) => {
           ["tout entière en *E*_{c}", false, "Tu as échangé les deux. Le solide est arrêté.", "Quelle énergie dépend de la vitesse ?"],
           ["nulle à cet instant", false, "Le solide est arrêté, donc *E*_{c} = 0. Mais le ressort est étiré au maximum.", "Si *E*_{m} était nulle, le solide pourrait-il repartir ?"],
         ]),
-        apres: { tex: [[tx`E_m=\tfrac12 K X_m^{\,2}=\tfrac12 m\,v_{max}^{\,2}`, "E_m = ½·K·X_m² = ½·m·v_max²"]], html: "<p>En O, c’est l’inverse : le ressort n’est pas déformé, tout est en *E*_{c}.</p>" },
+        apres: { tex: [[tx`E_m=\tfrac12 K X_m^{\,2}=\tfrac12 m\,V_{max}^{\,2}`, "E_m = ½·K·X_m² = ½·m·V_max²"]], html: "<p>En O, c’est l’inverse : le ressort n’est pas déformé, tout est en *E*_{c}.</p>" },
       } },
     { cle: "ec-lue", beat: 4, scene: "courbe", set: C("cuvette", { x: -3, em: 1, tit: "Quelque part sur la course", sub: "la parabole donne *E*_{pe}" }), sujet: "lire E_c sur un diagramme d’énergie",
       text: ["Le solide passe à gauche de O. La parabole donne *E*_{pe}, la ligne donne *E*_{m}."],
@@ -273,7 +273,7 @@ return monterLecon(root, (ctx) => {
           ["½·*E*_{m}", false, "Tu as pris la moitié, comme pour la distance. Mais le 2 est au carré.", "Que vaut (1/2)² ?"],
           ["¾·*E*_{m}", false, "C’est la part qui reste pour l’autre énergie.", "On demande la part du ressort. Que vaut (1/2)² ?"],
         ]),
-        apres: { tex: [[tx`E_c=\tfrac34 E_m\ \Rightarrow\ v=\sqrt{\tfrac34}\;v_{max}\approx ${tn(fr(RAC34, 2))}\,v_{max}`, `E_c = ¾·E_m, donc v ≈ ${fr(RAC34, 2)}·v_max`]], html: `<p>À mi-chemin, le solide a déjà ${fr(100 * RAC34, 0)} % de sa vitesse maximale : plus de la moitié.</p><p class="say fort">À mi-chemin, le ressort n’a gardé qu’un quart.</p>` },
+        apres: { tex: [[tx`E_c=\tfrac34 E_m\ \Rightarrow\ v=\sqrt{\tfrac34}\;V_{max}\approx ${tn(fr(RAC34, 2))}\,V_{max}`, `E_c = ¾·E_m, donc v ≈ ${fr(RAC34, 2)}·V_max`]], html: `<p>À mi-chemin, le solide a déjà ${fr(100 * RAC34, 0)} % de sa vitesse maximale : plus de la moitié.</p><p class="say fort">À mi-chemin, le ressort n’a gardé qu’un quart.</p>` },
       } },
     { cle: "vitesse-point", beat: 4, scene: "courbe", set: C("cuvette", { x: VP.x, em: 1, num: 1, tit: "La vitesse en un point", sub: `*m* = ${g(M)} g · *x* = ${fr(VP.x, 1)} cm` }), sujet: "la vitesse en un point, par l’énergie",
       text: [`Le même solide, ${g(M)} g, passe en *x* = ${fr(VP.x, 1)} cm. On cherche sa vitesse.`],
@@ -289,7 +289,7 @@ return monterLecon(root, (ctx) => {
           [`${fr(VP.fP, 2)} ${uv}`, false, "Tu as mis *E*_{pe} à la place de *E*_{c}.", "Quelle énergie dépend de la vitesse ? Combien en reste-t-il ?"],
           [`${fr(VP.fM, 2)} ${uv}`, false, "C’est la vitesse en O, quand toute l’énergie est cinétique.", "En ce point, le ressort garde-t-il une part de l’énergie ?"],
         ]),
-        apres: { tex: [[tx`E_c=E_m-E_{pe}\ ;\ v=\sqrt{\dfrac{2E_c}{m}}`, "E_c = E_m − E_pe ; v = √(2·E_c/m)"]], html: "<p>Deux gestes, et cette question revient très souvent au bac. Énergie en joules, masse en kilogrammes.</p>" },
+        apres: { tex: [[tx`E_c=E_m-E_{pe}\ ;\ v=\sqrt{\dfrac{2E_c}{m}}`, "E_c = E_m − E_pe ; v = √(2·E_c/m)"]], html: "<p>Deux gestes, et cette question revient souvent au bac. Énergie en joules, masse en kilogrammes.</p>" },
       } },
     { cle: "trois-reglages", beat: 4, scene: "courbe", set: C("cuvette", { x: 2, em: 1, sp: 1, sc: 1, barres: 1, num: 1, xmax: 8, emax: 80, pase: 20, pasx: 4, tit: "Trois réglages", sub: "à toi de jouer" }), ctl: "reglages",
       need: () => !!S.erCib, needLabel: `Obtiens Eₘ = ${mJ(CIB.E).replace(" ", "\u00a0")}`, sujet: "ce qui fixe l’énergie mécanique : K et Xₘ",
@@ -373,24 +373,24 @@ return monterLecon(root, (ctx) => {
           ["*ẋ* + (*K*/*m*)·*x* = 0", false, "Dans la parenthèse, c’est l’accélération, avec deux points.", "Combien de points vois-tu au-dessus du *x* qui suit *m* ?"],
           ["*ẍ* + (*m*/*K*)·*x* = 0", false, "Tu as retourné la fraction. On divise tout par *m*.", "Que devient *K*·*x* quand on le divise par *m* ?"],
         ]),
-        apres: { html: "<p>Deux chemins, une seule équation. Celui de l’énergie n’a demandé ni bilan des forces ni projection.</p>" },
+        apres: { html: "<p>Deux chemins, une seule équation. Celui de l’énergie ne demande aucune projection. Il faut seulement avoir vérifié que *E*_{m} se conserve.</p>" },
       } },
 
     /* ===== 7. Le frottement ===== */
-    { cle: "frottement-pari", beat: 7, scene: "courbe", set: C("cuvette", { mv: 1, q: FRO.q, em: 1, em0: 1, tps: dates(0, FRO.T), tit: "Cette fois, le solide frotte", sub: `lâché à ${fr(X, 0)} cm de O` }),
-      text: ["Le support n’est plus lisse. On lâche le solide au même endroit.", "La ligne marque *E*_{m} au départ."],
+    { cle: "frottement-pari", beat: 7, scene: "courbe", set: C("cuvette", { mv: 1, q: FRO.q, em: 1, em0: 1, tps: dates(0, FRO.T), tit: "Cette fois, l’eau freine", sub: `lâché à ${fr(X, 0)} cm de O` }),
+      text: ["On fixe sous le solide une petite plaque qui traîne dans l’eau. On le lâche au même endroit.", "La ligne marque *E*_{m} au départ."],
       pari: {
         label: "Après une oscillation, l’énergie mécanique est…",
         reveal: [{ p: { av: 1 }, d: 4600, w: 300 }],
         ...BET([
           ["la même", "Tu penses qu’elle se conserve toujours. C’est vrai sans frottement seulement."],
-          ["plus petite", "Le frottement en prend un peu à chaque trajet.", 1],
+          ["plus petite", "Le frottement en prend à chaque trajet.", 1],
           ["plus grande", "Tu penses que le frottement ajoute de l’énergie. Il freine : il en enlève."],
         ]),
         apres: { html: "<p>La ligne descend, et le solide va moins loin. L’énergie perdue est passée en chaleur : elle ne revient pas.</p>" },
       } },
     { cle: "bilan-f", beat: 7, scene: "courbe", set: C("cuvette", { mv: 1, q: FRO.q, em: 1, em0: 1, av: 1, tps: dates(0, FRO.T), tit: "Une oscillation plus tard", sub: "la ligne est descendue" }), sujet: "le travail du frottement",
-      text: ["Deux forces travaillent maintenant : celle du ressort *F⃗*, et le frottement *f⃗*."],
+      text: ["Deux forces travaillent maintenant : celle du ressort *F⃗*, et le frottement *f⃗* de l’eau."],
       deriv: [
         { tex: tx`\Delta E_c=W(\vec F)+W(\vec f)`, alt: "ΔE_c = W(F⃗) + W(f⃗)", r: "le théorème de l’énergie cinétique" },
         { tex: tx`W(\vec F)=-\Delta E_{pe}`, alt: "W(F⃗) = −ΔE_pe", r: "toujours vrai pour le ressort" },
@@ -404,7 +404,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Le frottement s’oppose au mouvement : son travail est négatif, et *E*_{m} diminue.</p>" },
       } },
-    { cle: "delta-em", beat: 7, scene: "courbe", set: C("amorti", { tit: "Le solide qui frotte", sub: sv(`*K* = ${fr(K, 0)} ${uk}`) }), sujet: "la variation de l’énergie mécanique entre deux crêtes",
+    { cle: "delta-em", beat: 7, scene: "courbe", set: C("amorti", { tit: "Le solide freiné par l’eau", sub: sv(`*K* = ${fr(K, 0)} ${uk}`) }), sujet: "la variation de l’énergie mécanique entre deux crêtes",
       text: [`Une oscillation après le départ, l’écart maximal est passé de ${fr(X, 1)} cm à ${fr(X2, 1)} cm.`, "Sur une crête, le solide est arrêté : *E*_{m} = *E*_{pe}."],
       pari: {
         label: ix("Entre ces deux crêtes, Δ*E*_{m} = ?"),
@@ -474,7 +474,7 @@ return monterLecon(root, (ctx) => {
           [mJ(P17.fR, 1), false, "Tu as pris la force au point B pour tout le trajet. Elle part de zéro.", "Quelle est l’aire : un rectangle ou un triangle ?"],
         ]),
       } },
-    { cle: "pc15-a", beat: 8, scene: "courbe", tag: pcs, set: C("pc15", { tit: "PC 2015 N, figure 3", sub: "k = 20 N.m^{−1}" }), sujet: "le régime d’oscillation lu sur x(t)",
+    { cle: "pc15-a", beat: 8, scene: "courbe", tag: pcs, set: C("pc15", { tit: "PC 2015 N, figure 3", sub: "k = 20 N.m^{−1} · frottements fluides" }), sujet: "le régime d’oscillation lu sur x(t)",
       text: [`Question 1 (${pts(P15.bareme[0])} pt) : « Quel régime des oscillations mis en évidence par la courbe de la figue 3 ? »`],
       pari: {
         label: "Le régime est…",
@@ -485,7 +485,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Des crêtes qui baissent : il y a un frottement. *E*_{m} ne se conserve donc pas.</p>" },
       } },
-    { cle: "pc15-b", beat: 8, scene: "courbe", tag: pcs, set: C("pc15", { rv: 1, tit: "PC 2015 N, figure 3", sub: "k = 20 N.m^{−1}" }), sujet: "le travail de la force de rappel, par la variation de E_pe",
+    { cle: "pc15-b", beat: 8, scene: "courbe", tag: pcs, set: C("pc15", { rv: 1, tit: "PC 2015 N, figure 3", sub: "k = 20 N.m^{−1} · frottements fluides" }), sujet: "le travail de la force de rappel, par la variation de E_pe",
       text: [`Question 2 (${pts(P15.bareme[1])} pt) : « En calculant la variation de l'énergie potentielle d'élasticité de l'oscillateur entre les instants *t*_{0} = 0 et *t*_{1} = 1,2 s, trouver le travail *W*(*F⃗*) de la force de rappel appliquée par le ressort entre ces deux instants. »`],
       deriv: [{ tex: tx`\Delta E_{pe}=\tfrac12 k\,(x_1^{\,2}-x_0^{\,2})`, alt: "ΔE_pe = ½·k·(x₁² − x₀²)", r: "à toi : la valeur, puis le travail" }],
       pari: {
@@ -497,7 +497,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Le ressort est moins étiré à la fin : il a rendu cette énergie.</p>" },
       } },
-    { cle: "pc15-c", beat: 8, scene: "courbe", tag: pcs, set: C("pc15", { rv: 1, tit: "PC 2015 N, figure 3", sub: "k = 20 N.m^{−1}" }), sujet: "la variation de l’énergie mécanique avec frottement",
+    { cle: "pc15-c", beat: 8, scene: "courbe", tag: pcs, set: C("pc15", { rv: 1, tit: "PC 2015 N, figure 3", sub: "k = 20 N.m^{−1} · frottements fluides" }), sujet: "la variation de l’énergie mécanique avec frottement",
       text: [`Question 3 (${pts(P15.bareme[2])} pt) : « Déterminer la variation de l'énergie mécanique Δ*E*_{m} du système entre les instants *t*_{0} et *t*_{1}. Donner une explication du résultat obtenu. »`],
       pari: {
         label: ix("Δ*E*_{m} = ?"),
@@ -510,7 +510,7 @@ return monterLecon(root, (ctx) => {
       } },
     { cle: "sm23-a", beat: 8, scene: "courbe", tag: sms, set: C("cube", { tit: "SM 2023 N, partie 2", sub: "un cube d’arête *a*, posé sur le plan (P)" }), sujet: "l’énergie potentielle totale quand la référence est ailleurs",
       html: () => passer("retour"),
-      text: ["Le solide est un cube homogène. L’énergie de pesanteur est comptée depuis le plan (P), et non depuis G.", `Question 1 (${pts(S23.bareme[0])} pt) : « Etablir l'expression de l'énergie potentielle *E*_{P}(*t*) du système en fonction de K , m , g , a et *x*(*t*) . »`],
+      text: ["Le solide est un cube homogène. L’énergie de pesanteur vaut *m*·*g*·*z*, avec *z* la hauteur de G. Elle est comptée depuis le plan (P).", `Question 1 (${pts(S23.bareme[0])} pt) : « Etablir l'expression de l'énergie potentielle *E*_{P}(*t*) du système en fonction de K , m , g , a et *x*(*t*) . »`],
       pari: {
         label: ix("En plus de ½·K·*x*², *E*_{P} contient…"),
         reveal: [{ p: { rv: 1 }, d: 700 }],
@@ -532,7 +532,7 @@ return monterLecon(root, (ctx) => {
           [`${g(S23.fA)} g`, false, "Tu as écrit m·g·a au lieu de m·g·a/2.", "À quelle hauteur est G ?"],
           [`${g(S23.fH)} g`, false, "Tu as lu le haut de la courbe. Là, le ressort est déformé : il compte aussi.", "Quand *x* = 0, où est-on sur la courbe ?"],
         ]),
-        apres: { html: `<p>Une oscillation couvre deux crêtes d’énergie : *T*_{0} = ${fr(S23.T, 1)} s. On en tire K = 4π²·m/*T*_{0}² ≈ ${fr(S23.K, 1)} ${uk}.</p><p>À *t* = 0, le ressort a la moitié de son maximum : cos²φ = ½. L’énoncé dit *x* > 0, et *E*_{P} baisse : le solide va vers O. Donc φ = +π/4.</p>` },
+        apres: { html: `<p>Deux crêtes d’énergie sont séparées de ${fr(S23.T / 2, 2)} s, la moitié d’une oscillation : *T*_{0} = ${fr(S23.T, 1)} s. On en tire K = 4π²·m/*T*_{0}² ≈ ${fr(S23.K, 1)} ${uk}.</p><p>À *t* = 0, le ressort a la moitié de son maximum : cos²φ = ½. L’énoncé dit *x* > 0, et *E*_{P} baisse : le solide va vers O. Donc φ = +π/4.</p>` },
       } },
     { cle: "sm23-v", beat: 8, scene: "courbe", tag: sms, set: C("sm23", { tit: "SM 2023 N, figure 2", sub: `m = ${g(S23.m)} g` }), sujet: "la vitesse à un instant, lue sur une courbe d’énergie",
       html: () => passer("retour"),
@@ -553,7 +553,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 9. Retour et bilan ===== */
     { cle: "retour", beat: 9, scene: "courbe", set: C("cuvette", { em: 1, bords: 1, tit: "Une dernière question", sub: "aucun frottement" }), sujet: "où les deux énergies sont égales",
-      text: ["À mi-chemin, le ressort garde un quart de l’énergie. Il en garde donc la moitié ailleurs."],
+      text: ["Le solide va de *X*_{m} vers O. On cherche la position où les deux énergies sont égales."],
       pari: {
         label: ix("*E*_{c} et *E*_{pe} sont égales à…"),
         reveal: [{ p: { x: X * RAC12 }, d: 1400 }, { p: { sp: 1, sc: 1, barres: 1 }, d: 700 }],
@@ -562,7 +562,7 @@ return monterLecon(root, (ctx) => {
           [`50 % de *X*_{m}`, false, "À mi-chemin, le ressort garde un quart, pas la moitié.", "Quel nombre, mis au carré, donne ½ ?"],
           [`${fr(100 * RAC34, 0)} % de *X*_{m}`, false, "Ce nombre était la vitesse à mi-chemin. Ici, on cherche une position.", "Quel nombre, mis au carré, donne ½ ?"],
         ]),
-        apres: { html: "<p>Le partage change sans arrêt, la somme jamais. C’est ce qui te donne une vitesse sans jamais suivre le temps.</p><p class=\"say fort\">Ce que le ressort perd, le solide le gagne.</p>" },
+        apres: { html: "<p>Le partage change sans arrêt, la somme jamais. C’est ce qui te donne une vitesse sans jamais suivre le temps.</p><p class=\"say fort\">Sans frottement, ce que le ressort perd, le solide le gagne.</p>" },
       } },
     { cle: "fin", beat: 9, scene: "end", seq: [{ p: { n: 7 }, d: 3800, w: 300 }],
       text: ["Fin de la séance."], html: () => profileHTML() },
@@ -626,14 +626,15 @@ return monterLecon(root, (ctx) => {
 <label><span><i>X</i><sub>m</sub></span><input id="er-x" type="range" min="0" max="${REG.X.length - 1}" step="1" value="1" aria-label="Amplitude, en centimètres"><output id="er-xo" for="er-x"></output></label>
 <label><span><i>x</i></span><input id="er-p" type="range" min="0" max="${REG.f.length - 1}" step="1" value="15" aria-label="Position du solide, en centimètres"><output id="er-po" for="er-p"></output></label></div>
 <div class="ctl-btns"><button type="button" class="ctl-btn" id="er-plus">Écarte de 1 cm de plus</button></div>
-<p class="say fort" id="er-fort" hidden>La position change le partage, jamais la somme.</p></div>`,
+<p class="say fort" id="er-fort" hidden>Sans frottement, la position change le partage, jamais la somme.</p></div>`,
       init() {
         const sc = scenes.courbe, ik = $("#er-k"), xi = $("#er-x"), ip = $("#er-p"), et = $("#er-etat"), fort = $("#er-fort");
         if (!ik || !xi || !ip) return;
+        const d1 = (e) => Math.round(10 * e) / 10;                       // au dixième : la somme affichée tombe juste
         const maj = () => {
           const k = REG.K[Number(ik.value)], A = REG.X[Number(xi.value)], x = A * REG.f[Number(ip.value)], em = epe(k, A), ep = epe(k, x);
           $("#er-ko").textContent = `${fr(k, 0)} ${uk}`; $("#er-xo").textContent = `${fr(A, 0)} cm`; $("#er-po").textContent = `${fr(x, 1)} cm`;
-          $("#er-res").innerHTML = `<i>E</i><sub>m</sub> = ${mJ(em)} · <i>E</i><sub>pe</sub> = ${mJ(ep)} · <i>E</i><sub>c</sub> = ${mJ(Math.round(em) - Math.round(ep))}`;
+          $("#er-res").innerHTML = `<i>E</i><sub>m</sub> = ${mJ(em, 1)} · <i>E</i><sub>pe</sub> = ${mJ(ep, 1)} · <i>E</i><sub>c</sub> = ${mJ(d1(em) - d1(ep), 1)}`;
           Object.assign(sc.p, { K: k, X: A, x }); sc.render();
           const ok = reussi(k, A); if (ok) S.erCib = true;
           et.textContent = ok ? "C’est réglé. Déplace maintenant le solide : que fait la somme ?" : k !== CIB.K ? `Remets K à ${fr(CIB.K, 0)} ${uk} : on ne joue que sur l’amplitude.` : em < CIB.E ? "Pas assez d’énergie." : "Trop d’énergie.";
