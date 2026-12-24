@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 626 746" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : modèle simplifié du fonctionnement de la chaîne respiratoire et de l’ATP synthase, en deux schémas de même forme, individu sain en haut, individu malade en bas. De haut en bas : espace intermembranaire, membrane mitochondriale interne, matrice. NADH,H+ donne NAD+ et 2H+ ; 2 électrons traversent la chaîne respiratoire jusqu’à 1/2 O2 + 2H+, qui donne H2O ; des H+ sortent de la matrice vers l’espace intermembranaire, puis y reviennent par l’ATP synthase, où ADP + Pi donne ATP. Individu sain : flèches en traits pleins, ATP synthase avec un canal normal, 6 H+ dessinés dans l’espace intermembranaire. Individu malade : flèches en pointillés, ATP synthase avec un canal déformé, 9 H+ dessinés dans l’espace intermembranaire. NB : les traits en pointillés indiquent une faible activité.">
+  <!--
+    Sujet de SVT 2023, session normale, filière Sciences Physiques (NS 34F), exercice 1, document 3, page 3.
+    Même schéma, mis debout : les deux individus l’un sous l’autre ; les noms des compartiments, imprimés une fois au milieu, sont répétés à droite.
+  -->
+  <defs><pattern id="2023-n-pc-x1-d-3-prot" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="1.6" fill="var(--figure-ink)"/></pattern></defs>
+  <path d="M12 115l-2 25M16 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="14" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M12 173l-2 -25M16 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="14" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M24 115l-2 25M28 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="26" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M24 173l-2 -25M28 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="26" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M270 115l-2 25M274 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="272" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M270 173l-2 -25M274 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="272" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M282 115l-2 25M286 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="284" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M282 173l-2 -25M286 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="284" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M294 115l-2 25M298 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="296" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M294 173l-2 -25M298 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="296" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M306 115l-2 25M310 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="308" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M306 173l-2 -25M310 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="308" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M318 115l-2 25M322 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="320" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M318 173l-2 -25M322 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="320" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M400 115l-2 25M404 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="402" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M400 173l-2 -25M404 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="402" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M412 115l-2 25M416 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="414" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M412 173l-2 -25M416 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="414" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M424 115l-2 25M428 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="426" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M424 173l-2 -25M428 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="426" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M436 115l-2 25M440 115l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="438" cy="112" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M436 173l-2 -25M440 173l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="438" cy="176" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <rect x="36" y="84" width="230" height="112" rx="10" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <rect x="36" y="84" width="230" height="112" rx="10" fill="var(--figure-ink)" fill-opacity="0.07"/>
+  <text x="158" y="150" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="700">Chaine</text>
+  <text x="158" y="168" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="700">respiratoire</text>
+  <path d="M146 84L146 61" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M146 50L152 62L140 62z" fill="var(--figure-ink)"/>
+  <path d="M146 196V262" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M88 130C104 88 130 112 160 118S206 106 224 128S230 162 234 182" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M236 192L227.8 183.1L237.4 180z" fill="var(--figure-ink)"/>
+  <ellipse cx="82" cy="142" rx="14" ry="14" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="82" y="147" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2e<tspan font-size="10" dy="-5">-</tspan><tspan dy="5"></tspan></text>
+  <path d="M50 226Q56 200 74 198Q82 190 82 168" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M82 158L87 169L77 169z" fill="var(--figure-ink)"/>
+  <path d="M74 198Q94 196 101 212" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M105 222L96 214L105.1 209.9z" fill="var(--figure-ink)"/>
+  <text x="8" y="242" fill="var(--figure-ink)" font-size="14" text-anchor="start">NADH,H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="78" y="242" fill="var(--figure-ink)" font-size="14" text-anchor="start">NAD<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="80" y="262" fill="var(--figure-ink)" font-size="14" text-anchor="start">+2H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <path d="M200 224Q214 198 236 197Q258 198 264 213" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M268 223L259 215L268.1 210.9z" fill="var(--figure-ink)"/>
+  <text x="172" y="242" fill="var(--figure-ink)" font-size="14" text-anchor="start">1/2O<tspan font-size="10" dy="4">2</tspan><tspan dy="-4"></tspan></text>
+  <text x="172" y="262" fill="var(--figure-ink)" font-size="14" text-anchor="start">+ 2H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="254" y="242" fill="var(--figure-ink)" font-size="14" text-anchor="start">H<tspan font-size="10" dy="4">2</tspan><tspan dy="-4">O</tspan></text>
+  <path d="M328 104H354V182H328z" fill="var(--figure-surface)"/>
+  <path d="M328 104H354V182H328z" fill="url(#2023-n-pc-x1-d-3-prot)" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M396 104H370V182H396z" fill="var(--figure-surface)"/>
+  <path d="M396 104H370V182H396z" fill="url(#2023-n-pc-x1-d-3-prot)" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <ellipse cx="336" cy="228" rx="19" ry="44" fill="var(--figure-surface)"/>
+  <ellipse cx="336" cy="228" rx="19" ry="44" fill="url(#2023-n-pc-x1-d-3-prot)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <ellipse cx="388" cy="228" rx="19" ry="44" fill="var(--figure-surface)"/>
+  <ellipse cx="388" cy="228" rx="19" ry="44" fill="url(#2023-n-pc-x1-d-3-prot)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <rect x="356" y="184" width="12" height="86" fill="var(--figure-surface)"/>
+  <path d="M318 284Q340 236 362 238Q386 240 396 270" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M400 282L391.8 273.1L401.4 270z" fill="var(--figure-ink)"/>
+  <path d="M362 56V290" fill="none" stroke="var(--figure-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M362 302L356 289L368 289z" fill="var(--figure-ink)"/>
+  <text x="362" y="320" fill="var(--figure-ink)" font-size="14" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="306" y="302" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ADP</text>
+  <text x="306" y="320" fill="var(--figure-ink)" font-size="14" text-anchor="middle">+ Pi</text>
+  <text x="414" y="300" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ATP</text>
+  <text x="122" y="46" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="182" y="46" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="214" y="60" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="292" y="72" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="362" y="50" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="394" y="72" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <path d="M212 296L316 246" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="132" y="296" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">ATP synthase avec</text>
+  <text x="132" y="314" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">un canal normal</text>
+  <rect x="466" y="22" width="144" height="58" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="538" y="47" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Espace</text>
+  <text x="538" y="65" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">intermembranaire</text>
+  <rect x="466" y="104" width="144" height="80" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="538" y="131" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Membrane</text>
+  <text x="538" y="149" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">mitochondriale</text>
+  <text x="538" y="167" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">interne</text>
+  <rect x="466" y="224" width="144" height="40" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="538" y="249" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Matrice</text>
+  <rect x="466" y="290" width="144" height="30" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="538" y="310" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle" font-weight="700">Individu sain</text>
+  <path d="M10 350H610" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-opacity="0.4"/>
+  <path d="M12 481l-2 25M16 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="14" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M12 539l-2 -25M16 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="14" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M24 481l-2 25M28 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="26" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M24 539l-2 -25M28 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="26" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M270 481l-2 25M274 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="272" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M270 539l-2 -25M274 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="272" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M282 481l-2 25M286 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="284" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M282 539l-2 -25M286 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="284" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M294 481l-2 25M298 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="296" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M294 539l-2 -25M298 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="296" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M306 481l-2 25M310 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="308" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M306 539l-2 -25M310 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="308" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M318 481l-2 25M322 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="320" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M318 539l-2 -25M322 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="320" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M400 481l-2 25M404 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="402" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M400 539l-2 -25M404 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="402" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M412 481l-2 25M416 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="414" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M412 539l-2 -25M416 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="414" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M424 481l-2 25M428 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="426" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M424 539l-2 -25M428 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="426" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M436 481l-2 25M440 481l2 25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="438" cy="478" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <path d="M436 539l-2 -25M440 539l2 -25" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="438" cy="542" rx="4.4" ry="4.4" fill="var(--figure-ink)"/>
+  <rect x="36" y="450" width="230" height="112" rx="10" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <rect x="36" y="450" width="230" height="112" rx="10" fill="var(--figure-ink)" fill-opacity="0.07"/>
+  <text x="158" y="516" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="700">Chaine</text>
+  <text x="158" y="534" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="700">respiratoire</text>
+  <path d="M146 450L146 427" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 5"/>
+  <path d="M146 416L152 428L140 428z" fill="var(--figure-ink)"/>
+  <path d="M146 562V628" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M88 496C104 454 130 478 160 484S206 472 224 494S230 528 234 548" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M236 558L227.8 549.1L237.4 546z" fill="var(--figure-ink)"/>
+  <ellipse cx="82" cy="508" rx="14" ry="14" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="82" y="513" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2e<tspan font-size="10" dy="-5">-</tspan><tspan dy="5"></tspan></text>
+  <path d="M50 592Q56 566 74 564Q82 556 82 534" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M82 524L87 535L77 535z" fill="var(--figure-ink)"/>
+  <path d="M74 564Q94 562 101 578" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M105 588L96 580L105.1 575.9z" fill="var(--figure-ink)"/>
+  <text x="8" y="608" fill="var(--figure-ink)" font-size="14" text-anchor="start">NADH,H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="78" y="608" fill="var(--figure-ink)" font-size="14" text-anchor="start">NAD<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="80" y="628" fill="var(--figure-ink)" font-size="14" text-anchor="start">+2H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <path d="M200 590Q214 564 236 563Q258 564 264 579" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M268 589L259 581L268.1 576.9z" fill="var(--figure-ink)"/>
+  <text x="172" y="608" fill="var(--figure-ink)" font-size="14" text-anchor="start">1/2O<tspan font-size="10" dy="4">2</tspan><tspan dy="-4"></tspan></text>
+  <text x="172" y="628" fill="var(--figure-ink)" font-size="14" text-anchor="start">+ 2H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="254" y="608" fill="var(--figure-ink)" font-size="14" text-anchor="start">H<tspan font-size="10" dy="4">2</tspan><tspan dy="-4">O</tspan></text>
+  <path d="M328 470H350C346 488 358 506 355 516S350 534 352 548H328C326 534 336 524 333 512S324 484 328 470z" fill="var(--figure-surface)"/>
+  <path d="M328 470H350C346 488 358 506 355 516S350 534 352 548H328C326 534 336 524 333 512S324 484 328 470z" fill="url(#2023-n-pc-x1-d-3-prot)" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M396 470H374C378 488 366 506 369 516S374 534 372 548H396C398 534 388 524 391 512S400 484 396 470z" fill="var(--figure-surface)"/>
+  <path d="M396 470H374C378 488 366 506 369 516S374 534 372 548H396C398 534 388 524 391 512S400 484 396 470z" fill="url(#2023-n-pc-x1-d-3-prot)" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <ellipse cx="336" cy="594" rx="19" ry="44" fill="var(--figure-surface)"/>
+  <ellipse cx="336" cy="594" rx="19" ry="44" fill="url(#2023-n-pc-x1-d-3-prot)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <ellipse cx="388" cy="594" rx="19" ry="44" fill="var(--figure-surface)"/>
+  <ellipse cx="388" cy="594" rx="19" ry="44" fill="url(#2023-n-pc-x1-d-3-prot)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <rect x="356" y="550" width="12" height="86" fill="var(--figure-surface)"/>
+  <path d="M318 650Q340 602 362 604Q386 606 396 636" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M400 648L391.8 639.1L401.4 636z" fill="var(--figure-ink)"/>
+  <path d="M362 422V656" fill="none" stroke="var(--figure-ink)" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="9 6"/>
+  <path d="M362 668L356 655L368 655z" fill="var(--figure-ink)"/>
+  <text x="362" y="686" fill="var(--figure-ink)" font-size="14" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="306" y="668" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ADP</text>
+  <text x="306" y="686" fill="var(--figure-ink)" font-size="14" text-anchor="middle">+ Pi</text>
+  <text x="414" y="666" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ATP</text>
+  <text x="112" y="412" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="166" y="406" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="234" y="414" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="262" y="438" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="296" y="418" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="332" y="436" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="364" y="412" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="396" y="432" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <text x="430" y="448" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">H<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"></tspan></text>
+  <path d="M212 662L316 612" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="132" y="662" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">ATP synthase avec</text>
+  <text x="132" y="680" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">un canal déformé</text>
+  <rect x="466" y="388" width="144" height="58" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="538" y="413" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Espace</text>
+  <text x="538" y="431" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">intermembranaire</text>
+  <rect x="466" y="470" width="144" height="80" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="538" y="497" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Membrane</text>
+  <text x="538" y="515" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">mitochondriale</text>
+  <text x="538" y="533" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">interne</text>
+  <rect x="466" y="590" width="144" height="40" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="538" y="615" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Matrice</text>
+  <rect x="466" y="656" width="144" height="30" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="538" y="676" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle" font-weight="700">Individu malade</text>
+  <text x="14" y="730" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="700">NB :</text>
+  <text x="46" y="730" fill="var(--figure-ink)" font-size="14" text-anchor="start">Les traits en pointillés indiquent une faible activité.</text>
+</svg>
