@@ -33,8 +33,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  27 leçons : 2 en écriture, 6 avec un plan prêt, et une vingtaine sans plan : **chute verticale avec frottement** et
-  **satellites, Kepler** (oubliées des plans de mécanique, alors que 10 des 22 sujets de physique-chimie du site les demandent),
+  27 leçons : 2 en écriture, 8 avec un plan prêt, et environ 17 sans plan. Dans la liste : **chute verticale avec frottement** et
+  **satellites, Kepler** (plans prêts, [chute](refonte/specs/chute-verticale.md) et [satellites](refonte/specs/satellites.md) ; oubliées jusqu'ici, alors que 10 des 22 sujets de physique-chimie du site les demandent),
   piles, électrolyse, estérification, contrôle de l'évolution, arithmétique, structures algébriques, intégrales (compléments SM),
   facteurs de variation d'une population et espèce, immunologie, géologie.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
