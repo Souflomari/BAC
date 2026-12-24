@@ -36,7 +36,7 @@ export default function ExercicesOscillateurElastiquePage() {
         <ExercicesPilote
           nom="oscillateur-elastique"
           matiere="Physique · 2ᵉ Bac"
-          titre="L’oscillateur élastique : solide et ressort"
+          titre="L’oscillateur élastique : solide et ressort"
           libelles={libellesLisibles(ids)}
           lecon="/pilote/oscillateur-elastique"
         />
