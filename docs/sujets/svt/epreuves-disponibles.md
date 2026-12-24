@@ -67,12 +67,14 @@ les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
 
 Sujet et corrigé téléchargés de 2016 normale à 2025 normale, sauf 2021 rattrapage (**sujet tronqué**) ; 2025 rattrapage et 2026 absents de ces adresses.
 Ailleurs (tawjih.pro, adresses dans `cycles-de-developpement.md`) : sujet complet de 2021 rattrapage ; version adaptée de 2025 rattrapage ;
-sujet de 2026 rattrapage, **sans corrigé**.
-Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2020 normale, 2022 rattrapage, 2023 et 2024, normale et rattrapage (en entier) ; 2026 normale (exercice 3) ;
+sujet de 2026 rattrapage, **sans corrigé**. Sujet (sans sa page de garde) et corrigé de 2026 normale : svtsciences.com, adresses dans
+[la transcription](epreuve-2026-normale-filiere-sm-a.md).
+Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2020 normale, 2022 rattrapage, 2023 et 2024, normale et rattrapage, 2026 normale (en entier) ;
 les cycles de développement de dix sessions, de 2018 à 2026 (`cycles-de-developpement.md`).
 
 | Épreuve | Documents à surveiller |
 |---|---|
+| **2026 normale** | **tout, en mode examen** (filière `SVT-SM-A`) |
 | 2025 normale | **caryotype** (exercice 2) ; drosophiles et cycle d'un parasite (illustrations) ; carte |
 | **2024 normale** | **tout, en mode examen** (filière `SVT-SM-A`) |
 | **2024 rattrapage** | **tout, en mode examen** (filière `SVT-SM-A`) |
@@ -88,5 +90,5 @@ les cycles de développement de dix sessions, de 2018 à 2026 (`cycles-de-develo
 ## L'ordre conseillé
 
 1. Filière SVT : 2016 normale, 2017 rattrapage, 2019 normale, 2020 normale, 2020 rattrapage, 2021 normale et 2025 normale sont faites. Reste, sans document impossible : 2017 normale (scan pâle).
-2. SM-A : 2020 normale, 2022 rattrapage, 2023 et 2024, normale et rattrapage, sont faites.
+2. SM-A : 2020 normale, 2022 rattrapage, 2023 et 2024, normale et rattrapage, et 2026 normale sont faites.
 3. Sciences Physiques 2023 normale (carte et coupe de l'Arize) ; 2021 rattrapage et 2023 rattrapage sont faites.
