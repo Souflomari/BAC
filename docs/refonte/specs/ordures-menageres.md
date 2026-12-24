@@ -450,3 +450,11 @@ items cités de 2016 R, 2019 R, 2020 N, 2021 R, 2023 N, 2024 N, 2024 R et 2025 R
 - **Option contredite ou reconnaissable** : `deduire` (« sèches », contredit par les barres), `bruler`, `cendres`, `mesures`, `seul-expliquer`.
 - **Science** : la flamme ne « s'éteint » pas au-dessus d'un bac aéré, le gaz recueilli ne prend pas feu ; un compost n'est pas sec ; le tableau donne des parts, pas des quantités.
 - **Charge** : les questions citées passent sous le texte ; `bac-copie` est coupée en deux, et la question 3 est posée à l'élève (32 étapes).
+
+## 17. Écarts entre ce plan et la leçon construite
+
+- `casier` : la question garde l'item de 2025 mot pour mot, avec ses quatre propositions dans l'ordre du sujet ; l'élève choisit « la proposition a, b, c ou d ». La bonne proposition est bien plus longue que les autres : posée en option, elle se reconnaissait à sa forme.
+- `produits` : les étiquettes des restes sont « une sorte de terreau » et « un reste pâteux », pour tenir dans leur case au téléphone.
+- `bac-comparer` : la date est donnée (20ᵉ jour), puisque la figure la repère déjà.
+- Une phrase ou une chaîne se construit bloc par bloc : un mauvais bloc se grise et reçoit un retour ; les blocs disparaissent quand tout est posé.
+- La fiche `loi-77-15` n'est pas écrite (la leçon n'en parle pas), ni les fiches `compostage` et `digestat` à part : `compost` et `methanisation` les remplacent.
