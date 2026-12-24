@@ -289,7 +289,7 @@ export const EXERCICES = [
             type: "qcm",
             q: "Pour quels réels $x$ les deux membres existent-ils ?",
             options: h.melange([
-              { t: "Pour tout réel $x$, même négatif", ok: true },
+              { t: "Pour tout réel $x$, sans condition", ok: true },
               { t: `Pour les réels $x$ tels que $${lin(a, b)} > 0$ et $${lin(c, d)} > 0$`, fb: "Tu as transféré le réflexe de ln. Ce sont les conditions d’existence de ln : $e^{u}$ existe pour tout $u$.", erreur: "conditions d’existence ajoutées" },
               // si les deux conditions du leurre précédent se ramènent à x > 0, il dirait la même chose que celui-ci
               a > 0 && c > 0 && Math.max(-b / a, -d / c) === 0
