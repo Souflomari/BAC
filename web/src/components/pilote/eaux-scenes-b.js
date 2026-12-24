@@ -80,7 +80,7 @@ export function scenesB(ctx, O) {
       this.algues = Array.from({ length: 58 }, (_, i) => E("ellipse", { cx: f1(100 + ((i * 97) % 800) + R() * 14), cy: f1(203 + R() * 42), rx: 14, ry: 7, class: "s-ink" }, g));
       this.morts = Array.from({ length: 30 }, (_, i) => ({ y: 300 + R() * 275, e: E("ellipse", { cx: f1(180 + ((i * 131) % 640)), cy: 260, rx: 11, ry: 5.5, class: "s-dim" }, g) }));
       this.nut = E("g", {}, g); fx(this.nut, 24, 126, "nitrates et phosphates", "ea-p s-ink", "start"); fleche(this.nut, 70, 142, 118, 204, "ink", 6);
-      this.vie = [poisson(g, 350, 440, 0.9), poisson(g, 560, 500, 0.8), poisson(g, 470, 350, 0.7)];
+      this.vie = [poisson(g, 350, 375, 0.9), poisson(g, 590, 395, 0.8), poisson(g, 480, 310, 0.7)];
       this.vieAbs = E("g", {}, g); fx(this.vieAbs, 470, 440, "les êtres vivants meurent", "ea-n s-ink", "middle");
       // la jauge du dioxygène au fond
       this.jg = E("g", {}, g); fx(this.jg, 500, 655, "dioxygène au fond", "ea-p s-ink", "middle"); E("rect", { x: 300, y: 668, width: 400, height: 28, class: "s-bg k-ink", "stroke-width": 4 }, this.jg);

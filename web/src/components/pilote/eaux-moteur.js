@@ -26,7 +26,7 @@ const PAIRES = [
   { cause: "un champ trop fertilisé", mesure: "mettre moins d’engrais azotés" },
   { cause: "des maisons sans égout", mesure: "construire un réseau d’assainissement" },
   { cause: "un insecticide répandu chaque année", mesure: "libérer un prédateur de l’insecte" },
-  { cause: "une usine qui rejette du cadmium", mesure: "traiter les rejets avant l’oued" },
+  { cause: "une usine qui rejette du cadmium", mesure: "traiter les rejets de l’usine" },
 ];
 const ORDRE_PAIRES = [2, 0, 3, 1];
 
@@ -47,7 +47,7 @@ const ENONCES = {
   r22: { t: "L’énoncé (2022 rattrapage, exercice 3, question 1)", d: `<p>1. En vous basant sur les données du document 1,<br>a. <b>Décrivez</b> l’évolution de la DB05, de la DCO et d’O₂ dissout, puis <b>déduisez</b> la qualité de l’eau de ces deux stations. <b>(1.5pt)</b><br>b. <b>Expliquez</b> la différence de concentration en dioxygène dissout dans les deux stations. <b>(1pt)</b></p><p>Oued Boufekrane, mesures de 2015 (mg/L) :</p><ul><li>S₁, en amont de la décharge : DBO₅ 8 ; DCO 30 ; O₂ 4,5</li><li>S₂, en aval de la décharge : DBO₅ 300 ; DCO 900 ; O₂ 0,5</li></ul>`, n: "Les mesures sont résumées ; les questions sont recopiées telles quelles." },
   r25: { t: "L’item (2025 rattrapage, III-4)", d: `<p>L’eutrophisation résulte des évènements suivants :</p><p>1. Mort des êtres vivants ; 2. Diminution de la quantité de dioxygène dissoute dans l’eau profonde ; 3. Multiplication des algues en surface ; 4. Apport excessif en nitrates et en phosphates ; 5. Arrêt de la pénétration de la lumière et interruption de la photosynthèse et décomposition des algues mortes par les bactéries aérobies en profondeur.</p><p>L’ordre chronologique de ces évènements est : (quatre ordres sont proposés)</p>`, n: "" },
   n25: { t: "L’énoncé (2025 normale, exercice 3, question 1)", d: `<p>1. En <b>exploitant</b> les documents 1 et 2, <b>déterminer</b> la relation entre l’utilisation des engrais azotés dans la plaine de Triffa et son impact possible sur la santé. <b>(1.5 pt)</b></p><p>« Les agriculteurs dans cette plaine recourent à l’utilisation massive d’engrais azotés qui constituent une source de nitrates pour les plantes. »</p><p>Document 2 : « La méthémoglobinémie, est une maladie qui empêche le sang de transporter efficacement le dioxygène dans le corps. 97,3 % des cas atteints par cette maladie sont directement liés à une consommation des eaux de puits contaminée par les nitrates. 8,6 % des personnes atteintes sont décédées à cause de cette maladie. »</p>`, n: "Le document 1 est la figure de la scène. Le document 2 vient d’une étude faite en Allemagne sur 745 enfants atteints." },
-  n25b: { t: "L’énoncé (2025 normale, exercice 3, question 2)", d: `<p>« Une étude publiée en 2019 a montré que 81% de la population de la commune de Madagh, située au centre de la plaine de Triffa, utilise les fosses septiques (un système souterrain de collecte des eaux usées) »</p><p>« L’organisation mondiale de la santé recommande l’absence totale des coliformes et des streptocoques fécaux dans les eaux potables. »</p><p>2. <b>En exploitant</b> le document 3, <b>montrer</b> l’impact des fosses septiques sur la potabilité des eaux des six puits étudiés dans la plaine de Triffa. <b>(1pt)</b></p>`, n: "Le document 3 est une carte : la scène en fait un tableau." },
+  n25b: { t: "L’énoncé (2025 normale, exercice 3, question 2)", d: `<p>« Une étude publiée en 2019 a montré que 81% de la population de la commune de Madagh, située au centre de la plaine de Triffa, utilise les fosses septiques (un système souterrain de collecte des eaux usées) à cause de la faible couverture par le réseau d’assainissement qui sert à évacuer les eaux usées. »</p><p>« L’organisation mondiale de la santé recommande l’absence totale des coliformes et des streptocoques fécaux dans les eaux potables. »</p><p>2. <b>En exploitant</b> le document 3, <b>montrer</b> l’impact des fosses septiques sur la potabilité des eaux des six puits étudiés dans la plaine de Triffa. <b>(1pt)</b></p>`, n: "Le document 3 est une carte : la scène en fait un tableau." },
   n25c: { t: "L’énoncé (2025 normale, exercice 3, question 3)", d: `<p>3. En se basant sur les données du document 4 :<br><b>a. Comparer</b> les valeurs des paramètres mesurés à l’entrée et à la sortie de la STEP puis <b>déduire</b> l’importance du traitement des eaux usées par la STEP. <b>(1.5pt)</b><br><b>b. Montrer</b> que les eaux traitées par la STEP étudiée ne peuvent pas être réutilisées dans l’irrigation. <b>(0.5pt)</b></p>`, n: "STEP : station d’épuration des eaux usées." },
   n25d: { t: "L’énoncé (2025 normale, exercice 3, question 4)", d: `<p>4. En utilisant les données précédentes et vos connaissances, <b>proposer</b> une mesure pour préserver les eaux souterraines contre la pollution par les nitrates et une autre mesure pour préserver la qualité des eaux des puits avoisinants la commune de Madagh. <b>(0.5pt)</b></p>`, n: "" },
   n18b: { t: "L’énoncé (2018 normale, exercice 3, question 2)", d: `<p>« La zone industrielle de la ville de Zaio renferme une usine de sucrerie qui déverse ses rejets industriels, constitués principalement de matière organique et chimique, directement dans oued Sebra (affluent de Moulouya). Cet oued reçoit aussi les rejets domestiques de la ville de Zaio. En 2011 les rives de la Moulouya de la région ont jeté des tonnes de poissons morts. »</p><p>2. En exploitant les données des documents 4 et 5, <b>expliquez</b> la mort des poissons dans la Moulouya. <b>(1.75pt)</b></p>`, n: "Le document 5 est le tableau de la scène : S₁, S₂ et S₃ sont ses trois stations." },
@@ -232,7 +232,7 @@ const STEPS = [
     ["Les six puits sont pollués, car tous contiennent des nitrates", false, "En contenir ne suffit pas : c’est le seuil qui juge. P1 et P6 sont dessous.", "Combien de barres passent la ligne des 50 ?"],
     ["Les six puits sont pollués, car leur moyenne dépasse 50 mg/L", false, "La moyenne dépasse bien 50. Mais on ne boit pas une moyenne : chaque puits se compare au seuil.", "Que vaut P1, tout seul ?"]]) } },
 { cle: "maladie", beat: 3, scene: "barres", tag: "Sciences Physiques, 2025 normale", set: { jeu: "puits", hl: 1, ti: "Six puits de la plaine de Triffa", su: "document 1 du sujet" }, ctl: "chaine", need: chaineFaite("maladie"), needLabel: "Pose les maillons", sujet: "de l’engrais à la maladie",
-  text: ["Le document 2 : 97,3 % des cas de [[methemoglobinemie|méthémoglobinémie]] viennent d’une eau de puits riche en nitrates.", "C’est une maladie du sang.", { t: "Construis la mise en relation, du champ à la maladie.", fort: true }] },
+  text: ["Le document 2 : 97,3 % des cas étudiés de [[methemoglobinemie|méthémoglobinémie]] viennent d’une eau de puits riche en nitrates.", "C’est une maladie du sang.", { t: "Construis la mise en relation, du champ à la maladie.", fort: true }] },
 
 /* ===== 4. ce qui s'accumule ===== */
 { cle: "grebes", beat: 4, scene: "chaine", tag: "Clear Lake, Californie", set: { v: 0, acc: 0, ti: "Trois maillons du lac", su: "" },
@@ -242,7 +242,7 @@ const STEPS = [
     ["À peu près autant que dans le plancton : 5 mg par kg", "On a mesuré 1600 mg par kg : trois cents fois plus. L’étape suivante cherche pourquoi."],
     ["Beaucoup plus : des centaines de fois le plancton", "Oui : 1600 mg par kg ont été mesurés dans leur graisse.", 1]]) } },
 { cle: "monte", beat: 4, scene: "chaine", set: { v: 1, acc: 0, ti: "Trois maillons du lac", su: "" }, sujet: "la bioamplification",
-  text: ["Dans le plancton : 5 mg par kg. Dans la graisse des grèbes : 1600.", "Personne n’a rajouté de pesticide.", { t: "D’où vient l’écart ?", fort: true }],
+  text: ["Dans le plancton : 5 mg par kg. Dans la graisse des grèbes : 1600.", "Personne n’a donné de pesticide aux oiseaux.", { t: "D’où vient l’écart ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { acc: 1 }, d: 2600 }], apres: { html: `<p>Même montée au bac, en 2023 : du plastique dans une chaîne alimentaire (en ppm).</p><table class="ea-tab"><tbody>${GOELAND.map(([n, v]) => `<tr><td>${n}</td><td>${fr(v, 4)}</td></tr>`).join("")}</tbody></table><p>Le corrigé attend <i>bioamplification</i>, et accepte <i>bioaccumulation</i>.</p>` }, ...VF([
     ["Le pesticide avalé reste, repas après repas", true, "Oui : il s’élimine très lentement. Dans un organisme : [[bioaccumulation|bioaccumulation]]. D’un maillon à l’autre : [[bioamplification|bioamplification]]."],
     ["L’animal en fabrique lui-même en grandissant", false, "Aucun animal n’en fabrique. Tout vient de ce qu’il avale.", "Que mange un poisson, chaque jour ?"],
@@ -268,7 +268,7 @@ const STEPS = [
 
 /* ===== 5. au bac ===== */
 { cle: "bac-puits", beat: 5, scene: "table", tag: "Sciences Physiques, 2025 normale", set: { T: "bact", hr: [1, 2, 3, 4], hl: 0 }, sujet: "montrer un impact", html: () => enonce("n25b"),
-  text: ["« Montrer l’impact des fosses septiques sur la potabilité des eaux des six puits. » (1 pt)", "La norme du sujet : zéro bactérie fécale.", { t: "Quelle phrase finit ta réponse ?", fort: true }],
+  text: ["« Montrer l’impact des fosses septiques sur la potabilité des eaux des six puits […] » (1 pt)", "La norme du sujet : zéro bactérie fécale.", { t: "Quelle phrase finit ta réponse ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hl: 1 }, d: 700 }], apres: { html: `<p>Les quatre lignes du corrigé, 0,25 pt chacune :</p>${cite("« Les eaux des puits P2, P3, P4 et P5 présentent des concentrations de coliformes et de streptocoques fécaux allant de 1 à 2000 bactéries/100mL »", "« Les eaux des puits P1 et P6 ne contiennent pas de coliformes et de streptocoques fécaux »", "« L’utilisation des fosses septiques entraine la pollution des eaux de puits avoisinants par infiltration des eaux chargées par les coliformes et les streptocoques fécaux »", "« Donc les eaux des puits P2, P3, P4 et P5 qui contiennent des coliformes et des streptocoques fécaux sont non potables selon la recommandation de l’organisation mondiale de la santé et les eaux des puits P1 et P6 (ne contiennent pas de bactéries) sont potables »")}<p>N’oublie pas P1 et P6 : le corrigé en parle aussi.</p>` }, ...VF([
     ["P2 à P5 dépassent la norme, zéro bactérie : eau non potable, à cause des fosses", true, "Oui : la norme, le verdict, la cause."],
     ["P2 à P5 contiennent bien plus de bactéries que P1 et P6, à cause des fosses", false, "La comparaison est juste. Il manque la norme, et le mot <i>potable</i>.", "Quel mot de la question n’apparaît pas ?"],
@@ -284,7 +284,7 @@ const STEPS = [
 { cle: "bac-mesures", beat: 5, scene: "bac", tag: "Sciences Physiques, 2025 normale", set: { jeu: "relier", n: 0, ti: "À chaque cause sa mesure", su: "" }, ctl: "relier", need: () => S.eaLi.n >= PAIRES.length, needLabel: "Relie les quatre causes", sujet: "à chaque cause sa mesure", html: () => enonce("n25d"),
   text: ["La question 4 demande de proposer des mesures. (0,5 pt)", "Une bonne mesure répond à une cause.", { t: "Donne à chaque cause sa mesure.", fort: true }] },
 { cle: "retour-poissons", beat: 5, scene: "table", tag: "Sciences Physiques, 2018 normale", set: { T: "poissons", hr: [], hl: 0 }, ctl: "chaine", need: chaineFaite("retour-poissons"), needLabel: "Construis la réponse", sujet: "expliquer la mort des poissons", html: () => enonce("n18b"),
-  text: ["Te revoilà au bord de la Moulouya. « Expliquez la mort des poissons. » (1,75 pt)", "Le tableau a une référence, S₁.", { t: "Construis la réponse, du tableau à la mort des poissons.", fort: true }] },
+  text: ["Te revoilà au bord de la Moulouya. « […] expliquez la mort des poissons dans la Moulouya. » (1,75 pt)", "Le tableau a une référence, S₁.", { t: "Construis la réponse, du tableau à la mort des poissons.", fort: true }] },
 { cle: "bioplastique", beat: 5, scene: "table", tag: "Sciences Physiques, 2023 rattrapage", set: { T: "bio", hr: [], hl: 0 }, ctl: "feuille", need: () => !!S.eaF.bioplastique, needLabel: "Écris d’abord", sujet: "défendre une alternative", html: () => enonce("r23"),
   text: ["On te demande l’intérêt du bioplastique, puis deux autres solutions. (2 pts)", { t: "Écris ta réponse sur une feuille : une différence par ligne du tableau.", fort: true }] },
 { cle: "seul-fbc", beat: 5, scene: "table", tag: "Sciences Physiques, 2026 rattrapage", set: { T: "fbc", hr: [], hl: 0 }, ctl: "nombre", need: () => S.eaNb.fini, needLabel: "Calcule d’abord", sujet: "le facteur de bioconcentration", html: () => enonce("r26b"),
@@ -304,7 +304,7 @@ const STEPS = [
 
 /* ===== 6. bilan ===== */
 { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],
-  text: ["Une sucrerie ne verse pas de poison, et des poissons meurent.", { t: "Tu sais maintenant écrire pourquoi : la référence, la mesure, la norme, puis la chaîne.", fort: true }], html: () => finHTML() },
+  text: ["Même sans poison, le sucre d’une usine peut tuer des poissons.", { t: "Tu sais maintenant écrire pourquoi : la référence, la mesure, la norme, puis la chaîne.", fort: true }], html: () => finHTML() },
 ];
 
 /* ---------- les mots ---------- */
@@ -320,7 +320,7 @@ const mots = {
   "station-epuration": { t: "station d’épuration", d: "Elle nettoie les eaux usées avant de les rejeter. Des microbes y oxydent la matière organique, dans des bassins où l’on souffle de l’air." },
   margines: { t: "margines", d: "Le liquide sombre qui reste quand on extrait l’huile d’olive. Il est riche en matière organique, en azote et en phosphates." },
   bioaccumulation: { t: "bioaccumulation", d: "La concentration d’un polluant augmente dans les tissus d’un être vivant : il en absorbe plus qu’il n’en élimine." },
-  bioamplification: { t: "bioamplification", d: "La concentration augmente d’un maillon à l’autre de la chaîne alimentaire. Le dernier maillon est le plus chargé." },
+  bioamplification: { t: "bioamplification", d: "La concentration augmente d’un maillon à l’autre de la chaîne alimentaire. Le dernier maillon est le plus chargé. Beaucoup de ces produits se fixent dans la graisse." },
   fbc: { t: "FBC, facteur de bioconcentration", d: "Il dit combien de fois un polluant est plus concentré dans l’animal que dans l’eau où il vit." },
   "lutte-biologique": { t: "lutte biologique", d: "On combat un ravageur avec un autre être vivant, par exemple son prédateur, au lieu d’un pesticide." },
   alternative: { t: "alternative", d: "Une autre solution, qui rend le même service avec moins de dégâts." },
@@ -385,7 +385,7 @@ const CTL = {
       const dire = (L) => { $("#eaval").textContent = `${L}\u00a0mg/L`; r.setAttribute("aria-valuetext", `rejet ${L} milligrammes par litre, dioxygène au plus bas ${fr1(creux(L).o2)}`); };
       const poser = (v) => { const L = clamp(Math.round(v), 0, 30); ctx.stop(); garder(st, { rejet: L }); Object.assign(sc.p, st.base); sc.render(); r.value = String(L); dire(L); };
       const voir = () => { const b = $("#eamontre"), on = !G.fini && G.err >= 2; b.hidden = !on; b.disabled = !on; $("#eavalid").disabled = G.fini; $("#eadit").innerHTML = ty(G.dit); };
-      const reussi = (aide) => { G.fini = true; G.dit = `${aide ? "" : "Oui. "}Avec ${MAX} mg/L, le dioxygène descend à ${fr1(creux(MAX).o2)}, juste à la limite. C’est la limite de l’eau <i>bonne</i> dans la grille du bac 2022.<br>As-tu remarqué ? Le creux descend, mais il reste au même endroit.`; voir(); ctx.majNav(); };
+      const reussi = (aide) => { G.fini = true; G.dit = `${aide ? "" : "Oui. "}Avec ${MAX} mg/L, le dioxygène descend à ${fr1(creux(MAX).o2)}, juste à la limite. Pour le dioxygène, c’est la limite de l’eau <i>bonne</i> dans la grille du bac 2022.<br>As-tu remarqué ? Le creux descend, mais il reste au même endroit.`; voir(); ctx.majNav(); };
       r.addEventListener("input", () => poser(+r.value));
       $("#eamoins").addEventListener("click", () => poser(+r.value - 1)); $("#eaplus").addEventListener("click", () => poser(+r.value + 1));
       $("#eavalid").addEventListener("click", () => { if (G.fini) return; const L = +r.value; if (L === MAX) return reussi(false); G.err++; G.dit = L > MAX ? "Regarde le creux : il passe sous 5. Baisse le rejet." : L >= MAX - 2 ? "Presque : il reste un peu de place au-dessus de 5. Monte encore." : "Elle supporte plus. Monte encore."; voir(); });
@@ -420,7 +420,7 @@ const CTL = {
   // un calcul à écrire : les erreurs reconnues reçoivent leur retour
   nombre: { html: () => ty(`<p class="ctl-note" id="eadit" aria-live="polite"></p><form class="ctl ea-form" id="eaform" novalidate><button type="button" class="ctl-btn alt" id="eamontre" hidden disabled>Montre-moi</button><label for="eanb">FBC =</label><input type="text" inputmode="text" autocomplete="off" id="eanb" class="ea-nb"><button type="submit" class="ctl-btn">Vérifier</button></form><div class="ea-suite" id="eafin"></div>`),
     init() {
-      const G = S.eaNb, V = Math.round(fbc(OUALIDIA.moule, OUALIDIA.eau)), pres = (x, y) => Math.abs(x - y) <= 0.02 * y;
+      const G = S.eaNb, V = Math.round(fbc(OUALIDIA.moule, OUALIDIA.eau)), pres = (x, y, tol = 0.02) => Math.abs(x - y) <= tol * y;
       const lire = (s) => { const t = String(s).replace(/[\s\u00a0\u202f]/g, "").replace(",", "."); return /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; };
       const voir = () => { const b = $("#eamontre"), on = !G.fini && G.err >= 2; b.hidden = !on; b.disabled = !on; $("#eadit").innerHTML = ty(G.dit); $("#eaform").hidden = G.fini;
         $("#eafin").innerHTML = G.fini ? ty(`<p>Et maintenant, sur ta feuille : explique ce nombre.</p>${volet("Compare avec la réponse de la leçon", `<p>${V} est entre 2000 et 5000 : le cadmium est bioaccumulable. La moule filtre l’eau et élimine très peu de cadmium : il s’accumule dans ses tissus.</p><p class="ea-note">Corrigé officiel introuvable : réponse indicative.</p>`)}`) : ""; };
@@ -428,7 +428,7 @@ const CTL = {
       $("#eaform").addEventListener("submit", (e) => { e.preventDefault(); if (G.fini) return; const x = lire($("#eanb").value);
         if (Number.isFinite(x) && pres(x, V)) return fini(false);
         G.err++;
-        G.dit = !Number.isFinite(x) ? "Écris un nombre, par exemple 120 ou 0,5." : pres(x, 1 / V) ? "Tu as divisé l’eau par la moule. Le facteur dit combien de fois <i>plus</i> dans la moule." : [10, 100, 1000, 0.1, 0.01].some((k) => pres(x, V * k)) ? "Compte les zéros : 0,0006, c’est 6 dix-millièmes." : "Reprends la division : la moule en haut, l’eau en bas."; voir(); });
+        G.dit = !Number.isFinite(x) ? "Écris un nombre, par exemple 120 ou 0,5." : pres(x, 1 / V, 0.05) ? "Tu as divisé l’eau par la moule. Le facteur dit combien de fois <i>plus</i> dans la moule." : [10, 100, 1000, 0.1, 0.01, 0.001].some((k) => pres(x, V * k)) ? "Compte les zéros : 0,0006, c’est 6 dix-millièmes." : "Reprends la division : la moule en haut, l’eau en bas."; voir(); });
       $("#eamontre").addEventListener("click", () => { if (!G.fini) fini(true); });
       voir();
     } },

@@ -63,7 +63,8 @@ export const EAUX: CatalogueLecon = {
       capacites: ["svt-pc 3.2.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "la DBO₅ prise pour du dioxygène présent": "eau.dbo-presente",
-        "comparaison sans référence": "eau.sans-reference",
+        "la mauvaise opération": "eau.mauvaise-operation",
+        "conclusion sans donnée": "eau.sans-donnee",
       },
     },
     "trois-stations": {
@@ -89,16 +90,17 @@ export const EAUX: CatalogueLecon = {
         "une eau jugée à l’œil ou à sa place": "eau.a-l-oeil",
         "une moyenne prise pour chaque mesure": "eau.une-seule-mesure",
         "égal à la norme compté comme dépassé": "eau.norme-egale",
-        "un tableau jugé en bloc": "eau.tableau-en-bloc",
       },
     },
     "chaine-alimentaire": {
       capacites: ["svt-pc 3.2.2", "svt-pc 3.2.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "division retournée": "eau.division-retournee",
+        "la mauvaise opération": "eau.mauvaise-operation",
         "le toxique cru fabriqué par l’animal": "eau.toxique-fabrique",
         "la dilution crue suffire": "eau.dilution",
-        "un tableau jugé en bloc": "eau.tableau-en-bloc",
+        "valeur mal placée entre les bornes": "eau.mauvaise-classe",
+        "une valeur lue au mauvais endroit": "eau.sans-valeur",
       },
     },
     "riviere": {
@@ -120,6 +122,7 @@ export const EAUX: CatalogueLecon = {
       capacites: ["svt-pc 3.2.2", "svt-pc 3.4.1"], niveau: 1, optionsQcm: 4,
       erreurs: {
         "plus de vie crue donner plus de dioxygène": "eau.plus-de-vie-dioxygene",
+        "la cause, la suite ou la solution confondues": "eau.definition-voisine",
         "définition voisine": "eau.definition-voisine",
         "chaîne en désordre ou coupée": "eau.chaine-coupee",
       },
@@ -127,17 +130,18 @@ export const EAUX: CatalogueLecon = {
     "alternative": {
       capacites: ["svt-pc 3.2.6"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "une moyenne prise pour chaque mesure": "eau.une-seule-mesure",
+        "une seule ligne ou une seule colonne lue": "eau.une-seule-mesure",
         "résistance prise pour une habitude": "eau.resistance-habitude",
         "conclusion sans donnée": "eau.sans-donnee",
       },
     },
     "decrire-courbe": {
-      capacites: ["svt-pc 3.2.2", "svt-pc 3.4.1"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-pc 3.2.2", "svt-pc 3.4.1"], niveau: 2, optionsQcm: 4,
       erreurs: {
-        "description sans valeur ni date": "eau.sans-valeur",
+        "une valeur lue au mauvais endroit": "eau.sans-valeur",
         "conclusion sans donnée": "eau.sans-donnee",
-        "une moyenne prise pour chaque mesure": "eau.une-seule-mesure",
+        "description sans valeur ni date": "eau.sans-valeur",
+        "une seule ligne ou une seule colonne lue": "eau.une-seule-mesure",
       },
     },
   },

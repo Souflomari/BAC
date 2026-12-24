@@ -53,8 +53,8 @@ export function scenesC(ctx, O, { FIN, COPIE, PAIRES }) {
       const C = (this.G.cochenilles = E("g", {}, g)), XC = (a) => X0 + ((X1 - X0) * (a - 1964.5)) / 5, YC = axe(C, 1500, [0, 500, 1000, 1500], "cochenilles par arbre");
       E("line", { x1: XC(COCHENILLES.coupe), y1: Y1, x2: XC(COCHENILLES.coupe), y2: Y0, class: "k-dim", "stroke-width": 3, "stroke-dasharray": "8 8" }, C);
       fx(C, XC(1965.33), Y0 + 44, "période 1", "ea-n s-ink", "middle"); fx(C, XC(1967.85), Y0 + 44, "période 2", "ea-n s-ink", "middle");
-      [["ddt", "k-ink"], ["lutte", "k-b"]].forEach(([k, c]) => E("polyline", { points: COCHENILLES[k].map(([a, v]) => `${f1(XC(a))},${f1(YC(v))}`).join(" "), class: `${c} nofill`, "stroke-width": 6.5, "stroke-linejoin": "round", ...(k === "lutte" ? { "stroke-dasharray": "16 9" } : {}) }, C));
-      E("line", { x1: 130, y1: 682, x2: 200, y2: 682, class: "k-ink", "stroke-width": 7 }, C); fx(C, 214, 692, "avec le DDT", "ea-p s-ink"); E("line", { x1: 500, y1: 682, x2: 570, y2: 682, class: "k-b", "stroke-width": 7, "stroke-dasharray": "16 9" }, C); fx(C, 584, 692, "avec leur prédateur", "ea-p s-ink");
+      [["ddt", "k-ink"], ["lutte", "k-b"]].forEach(([k, c]) => E("polyline", { points: COCHENILLES[k].map(([a, v]) => `${f1(XC(a))},${f1(YC(v))}`).join(" "), class: `${c} nofill`, "stroke-width": 6.5, "stroke-linejoin": "round", ...(k === "ddt" ? { "stroke-dasharray": "16 9" } : {}) }, C));
+      E("line", { x1: 130, y1: 682, x2: 200, y2: 682, class: "k-ink", "stroke-width": 7, "stroke-dasharray": "16 9" }, C); fx(C, 214, 692, "avec le DDT", "ea-p s-ink"); E("line", { x1: 500, y1: 682, x2: 570, y2: 682, class: "k-b", "stroke-width": 7 }, C); fx(C, 584, 692, "avec leur prédateur", "ea-p s-ink");
     },
     /** une courbe douce qui passe par les points relevés, sans jamais descendre sous zéro */
     lisse(P) { const R = []; for (let i = 0; i < P.length - 1; i++) { const [a, u] = P[i], [b, v] = P[i + 1]; for (let k = 0; k < 10; k++) { const t = k / 10, s = t * t * (3 - 2 * t); R.push([a + (b - a) * t, u + (v - u) * (0.5 * s + 0.5 * t)]); } } R.push(P[P.length - 1]); return R; },
