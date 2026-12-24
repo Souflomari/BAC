@@ -270,7 +270,7 @@ const STEPS = [
 { cle: "rappel-e1", beat: 8, scene: "bilan", sujet: "l’ATP rapporté par la fermentation lactique et par la respiration",
   set: BI({ vis: 3, nm: 3, rep: 0, ng: 0, tit: "Deux voies à partir du glucose", sub: "vues dans la leçon sur la respiration et la fermentation" }),
   text: ["La phosphocréatine s’épuise vite. Deux autres voies refont l’ATP à partir du glucose : tu les as vues dans la leçon sur la respiration et la fermentation.", { t: "Combien d’ATP rapporte chacune, par glucose ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { ng: 1 }, d: 900 }], apres: { html: "La respiration rapporte plus d’ATP par glucose." }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { ng: 1 }, d: 900 }], apres: { html: "La respiration rapporte plus d’ATP par glucose. Ce glucose vient du sang, ou de la réserve du muscle : le [[glycogene|glycogène]]." }, ...VF([
     [`${ATP_GLUCOSE.fermentation} ATP en fermentation lactique, ${ATP_GLUCOSE.respiration} en respiration`, true, `Oui : la fermentation lactique rapporte ${ATP_GLUCOSE.fermentation} ATP par glucose, la respiration ${ATP_GLUCOSE.respiration}.`],
     [`${ATP_GLUCOSE.respiration} ATP dans les deux cas, seule la vitesse change`, false, `Tu as confondu rendement et vitesse. Les deux voies ne rapportent pas autant : ${ATP_GLUCOSE.fermentation} ATP pour la fermentation lactique, ${ATP_GLUCOSE.respiration} pour la respiration.`, "Les deux voies dégradent-elles le glucose aussi complètement l’une que l’autre ?"],
     [`${ATP_GLUCOSE.fermentation} ATP en respiration, ${ATP_GLUCOSE.respiration} en fermentation lactique`, false, `Tu as inversé les deux voies. La respiration oxyde complètement le glucose et rapporte le plus : ${ATP_GLUCOSE.respiration} ATP ; la fermentation lactique, ${ATP_GLUCOSE.fermentation}.`, "Quelle voie va jusqu’à l’oxydation complète du glucose ?"]]) } },
@@ -401,6 +401,7 @@ const mots = {
   sarcomere: { t: "sarcomère", d: "L’unité de la myofibrille, entre deux stries Z. Il contient les filaments d’actine et de myosine." },
   glissement: { t: "glissement des filaments", d: "Les filaments d’actine glissent le long des filaments de myosine, sans changer de longueur : le sarcomère raccourcit. L’idée a été proposée en 1954 par deux équipes, A. Huxley et Niedergerke d’une part, H. Huxley et Hanson d’autre part." },
   phosphocreatine: { t: "phosphocréatine", d: "Une réserve du muscle : elle donne un phosphate à l’ADP et refait ainsi de l’ATP, sans dioxygène." },
+  glycogene: { t: "glycogène", d: "La réserve de glucose du muscle et du foie : une très longue molécule faite de glucoses attachés. Au repos, la cellule en fabrique ; pendant l’effort, elle le découpe pour récupérer du glucose. Chaque sens a son enzyme : si l’une manque, la réserve ne se fait pas, ou ne sert plus." },
   myoglobine: { t: "myoglobine", d: "Une protéine du muscle qui fixe le dioxygène et lui donne sa couleur rouge. Pour aller plus loin : les fibres de type I en sont riches." },
 };
 

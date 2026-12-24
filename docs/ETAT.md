@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 23 décembre 2026.
+> **Une page, réécrite à chaque changement d’état** (règle 18). Dernière réécriture : 24 décembre 2026.
 > L'ancien journal (novembre et décembre, leçon par leçon) se lit avec `git show ab39db91:docs/ETAT.md`.
 
 ## En une phrase

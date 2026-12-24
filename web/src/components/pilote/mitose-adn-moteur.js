@@ -200,7 +200,7 @@ const STEPS = [
 { cle: "coloration", beat: 5, scene: "table", set: TB("feulgen", 3, 3), sujet: "ADN et chromosomes",
   text: ["Le réactif de Feulgen ne colore que l’ADN. On le verse sur une pointe de racine.", { t: "Que montre ce document ?", fort: true }],
   pari: { label: "Réponds",
-    apres: { html: "L’analyse chimique des chromosomes y trouve aussi des protéines : un chromosome = ADN + protéines." },
+    apres: { html: "L’analyse chimique des chromosomes y trouve aussi des protéines : un chromosome = ADN + protéines. L’ADN s’y enroule autour de protéines, les histones, en [[nucleosome|nucléosomes]] : des perles sur un fil." },
     ...VF([
       ["les chromosomes contiennent de l’ADN", true, "Oui : la coloration montre de l’ADN dans les chromosomes, et dans le noyau des cellules qui ne se divisent pas."],
       ["les chromosomes ne sont faits que d’ADN", false, "La coloration montre ce qu’elle colore, pas l’absence d’autre chose : elle prouve de l’ADN, rien de plus.", "Le colorant dit-il ce qu’il ne colore pas ?"],
@@ -422,6 +422,7 @@ const mots = {
   interphase: { t: "interphase", d: "Tout ce qui sépare deux divisions : les phases G₁, S et G₂. La cellule n’y est pas au repos : elle grandit et copie son ADN." },
   "phase-s": { t: "phase S", d: "La phase de l’interphase où l’ADN est copié : la quantité d’ADN double, le nombre de chromosomes ne change pas." },
   "oeil-de-replication": { t: "œil de réplication", d: "Une bulle, le long de l’ADN, là où la copie est en cours : les deux brins sont ouverts et chacun sert de modèle. Les yeux s’agrandissent et se rejoignent." },
+  nucleosome: { t: "nucléosome", d: "Un petit bout d’ADN enroulé autour d’un groupe de protéines, les histones. Vue au microscope électronique, la chromatine ressemble à un collier : chaque perle est un nucléosome." },
   chromatine: { t: "chromatine", d: "L’ADN déroulé et ses protéines, tel qu’il est dans le noyau d’une cellule qui ne se divise pas." },
   mitose: { t: "mitose", d: "La division d’une cellule en deux cellules filles qui ont les mêmes chromosomes qu’elle. Du grec « fil » : Flemming, qui voyait des fils dans le noyau en division, la nomme ainsi en 1882." },
   "cycle-cellulaire": { t: "cycle cellulaire", d: "La suite des étapes d’une cellule, de sa naissance à son partage en deux cellules filles, qui recommencent. Les durées ne sont pas égales." },
