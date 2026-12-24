@@ -56,6 +56,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "mouvement-plan", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "Mouvement plan : le projectile" },
   { cle: "particule-chargee", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "La particule chargée dans un champ uniforme", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "oscillateur-elastique", matiere: "pc", chapitre: "systemes-oscillants", titre: "L’oscillateur élastique : solide et ressort" },
+  { cle: "energie-ressort", matiere: "pc", chapitre: "aspects-energetiques", titre: "L’énergie de l’oscillateur solide-ressort" },
   { cle: "cinetique", matiere: "pc", chapitre: "suivi-temporel-vitesse", titre: "La cinétique chimique" },
   { cle: "transformations-non-totales", matiere: "pc", chapitre: "transformations-deux-sens", titre: "Transformations non totales" },
   { cle: "acides-bases", matiere: "pc", chapitre: "reactions-acido-basiques", titre: "État d’équilibre, acides et bases" },

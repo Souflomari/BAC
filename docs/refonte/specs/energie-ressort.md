@@ -5,7 +5,7 @@
 > [`08`](../08-kit-de-lecon.md), [`09`](../09-regles-du-mouvement.md). Fiche : bible M8 (`docs/bible/02-physique.md` l. 1602-1662). Relevé :
 > [`fin-mecanique-releve.md`](../../sujets/pc/fin-mecanique-releve.md). Leçon minée, non portée : `content/pc/aspects-energetiques/`.
 >
-> **36 étapes** (31 en parcours SVT), 1 manipulation, 7 gabarits.
+> **37 étapes** (32 en parcours SVT), 1 manipulation, 7 gabarits.
 
 ## 1. Portée
 
@@ -48,7 +48,7 @@ E_pe, E_c le gagne : E_m constante → 7. aux extrémités tout est en E_pe, en 
 atteindre la ligne E_m → 9. à mi-chemin, un quart en E_pe, trois quarts en E_c → 10. lire un diagramme en x², en x, en t → **pause, rappel** →
 11. dériver E_m redonne l'équation → 12. le frottement fait descendre la ligne → 13. le bac.
 
-**Valeurs de la leçon** : m = 250 g, K = 25 N·m⁻¹, X_m = 4,0 cm. E_m = 20 mJ, v_max = 0,40 m·s⁻¹, T₀ = 0,63 s. En X_m/2 : E_pe = 5 mJ, E_c = 15 mJ,
+**Valeurs de la leçon** : m = 250 g, K = 25 N·m⁻¹, X_m = 4,0 cm. E_m = 20 mJ, V_max = 0,40 m·s⁻¹, T₀ = 0,63 s. En X_m/2 : E_pe = 5 mJ, E_c = 15 mJ,
 v = 0,35 m·s⁻¹.
 
 ## 3. La figure-clé : la cuvette d'énergie
@@ -67,7 +67,7 @@ ses fonctions de courbe existantes ; le segment devient une lecture chiffrée.
 | 4 | `em-constante` | `reveal` : la ligne horizontale E_m, au niveau du lâcher |
 | 5 | `ec-lue` | le solide en −3 cm ; `reveal` : le segment qui est E_c |
 | 6 | `mi-chemin` | arrêt en X_m/2 ; `reveal` : les parts 5 et 15 mJ |
-| 7 | `frottement-pari` | le solide frotte ; `reveal` : la ligne descend, les bords se rapprochent |
+| 7 | `frottement-pari` | l'eau freine le solide ; `reveal` : la ligne descend, les bords se rapprochent |
 
 **Ses paris** : `aire-pari`, `mi-chemin-pari` (posé en 2, résolu en 13), `double-ecart`, `frottement-pari`.
 
@@ -81,53 +81,54 @@ ses fonctions de courbe existantes ; le segment devient une lecture chiffrée.
 | # | Clé, forme | À l'écran avant ; question | Options ; ce qui suit |
 |---|---|---|---|
 | | **0. Ce qu'il faut savoir** | | |
-| 1 | `sav-ec` V | m = 250 g, v = 0,40 m·s⁻¹. « E_c = ? » | ✓ 20 mJ · ✗ 40 mJ (DEMI) · ✗ 50 mJ (V2, le carré oublié) |
+| 1 | `sav-ec` V | m = 500 g, v = 0,60 m·s⁻¹ (d'autres valeurs que celles de la leçon). « E_c = ? » | ✓ 90 mJ · ✗ 180 mJ (DEMI) · ✗ 150 mJ (V2, le carré oublié) |
 | | **1. L'énigme** | | |
-| 2 | `mi-chemin-pari` P | Le solide oscille entre −4 et 4 cm ; 0,40 m·s⁻¹ en O, 0 en X_m. « En x = 2 cm, sa vitesse est… » | ✗ « la moitié du maximum » (+1) · « plus de la moitié » · ✗ « moins de la moitié » (+13). `apres` : ton pari est noté, sans verdict ; l'étape 13 le tranche |
+| 2 | `mi-chemin-pari` P | Le solide va de X_m à −X_m ; le plus vite en O, arrêté en X_m. Figure immobile : un mouvement montrerait la vitesse. « En X_m/2, sa vitesse est… » | ✗ « la moitié du maximum » (+1) · « plus de la moitié » · ✗ « moins de la moitié » (+13). `apres` : ton pari est noté, sans verdict ; `mi-chemin` le tranche |
 | | **2. Le travail du ressort** | | |
-| 3 | `aire-pari` P | Une force constante F sur une distance d fournit F·d : l'aire d'un rectangle. Ici la main tire lentement de O à X_m ; sa force part de zéro et finit à K·X_m. « Comparé à (K·X_m) × X_m, le travail fourni est… » | ✗ « le même » (RECT) · « la moitié » · ✗ « le double » (+2). `apres` : l'aire sous la droite K·x, un triangle : ½·K·X_m² |
-| 4 | `aire-calc` Q | K = 25 N·m⁻¹, X_m = 4,0 cm. « Le travail fourni vaut… » | ✓ 20 mJ · ✗ 0,50 J (V2, carré de X_m oublié) · ✗ 200 J (+14) |
-| 5 | `signe-retour` Q | Le solide lâché revient de X_m vers O. « Le travail de la force du ressort est… » | ✓ « positif » · ✗ « négatif » (SIGNE) · ✗ « nul » (+3). `apres` : force et déplacement dans le même sens. En s'éloignant de O, le travail est négatif |
-| 6 | `travail` D, Q | De x₁ à x₂, du même côté de O : la main fournit la différence des deux triangles, ½·K·x₂² − ½·K·x₁². Le ressort fait l'opposé. « W(F⃗) = ? » | ✓ ½·K·(x₁² − x₂²) · ✗ ½·K·(x₂² − x₁²) (SIGNE) · ✗ ½·K·(x₁ − x₂)² (+4). `apres` : vrai aussi quand on traverse O ; seuls le départ et l'arrivée comptent |
+| 3 | `aire-pari` P | Une force constante F sur une distance d fournit F·d. Ici la main tire lentement de O à X_m ; sa force part de zéro et finit à K·X_m. À l'écran, la droite seule. « Comparé à (K·X_m) × X_m, le travail de la main est… » | ✗ « égal » (RECT) · « la moitié » · ✗ « le double » (+2). `reveal` : le triangle, et le rectangle en pointillé. `apres` : ½·K·X_m² |
+| 4 | `aire-calc` Q | K = 25 N·m⁻¹, X_m = 4,0 cm. « Le travail fourni vaut… » | ✓ 0,020 J · ✗ 0,040 J (RECT) · ✗ 0,50 J (V2, carré de X_m oublié). `apres` : 0,020 J = 20 mJ |
+| 5 | `signe-retour` Q | On lâche le solide en X_m ; il revient vers O. F⃗ n'est pas dessinée. « Le travail de la force du ressort est… » | ✓ « positif » · ✗ « négatif » (SIGNE) · ✗ « nul » (+3). `reveal` : F⃗, puis le retour. `apres` : force et déplacement dans le même sens. En s'éloignant de O, le travail est négatif |
+| 6 | `travail` D, Q | Lignes données, pour la **main** : de O à x₁, ½·K·x₁² ; de O à x₂, ½·K·x₂² ; donc de x₁ à x₂, la différence. Le solide va lentement : le ressort fait l'opposé de la main. « W(F⃗) = ? » | ✓ ½·K·(x₁² − x₂²) · ✗ ½·K·(x₂² − x₁²) (SIGNE) · ✗ ½·K·(x₁ − x₂)² (+4). `apres` : vrai aussi quand on traverse O ; seuls le départ et l'arrivée comptent |
 | | **3. L'énergie rangée dans le ressort** | | |
-| 7 | `epe` D, Q | La main a fourni 20 mJ ; au retour, le ressort les rend. Entre les deux, ils étaient rangés en lui : énergie potentielle élastique, E_pe = ½·K·x², nulle quand il n'est pas déformé. « Alors W(F⃗) = ? » | ✓ −ΔE_pe · ✗ ΔE_pe (SIGNE) · ✗ −ΔE_c (+5). `apres` : ce que le ressort donne, il le perd |
+| 7 | `epe` D, Q | La main a fourni 20 mJ ; au retour, le ressort les rend. Entre les deux, ils étaient rangés en lui : E_pe = ½·K·x², nulle quand il n'est pas déformé. Rappel donné : ΔE_pe = arrivée − départ. « Alors W(F⃗) = ? » | ✓ −ΔE_pe · ✗ ΔE_pe (SIGNE) · ✗ −ΔE_c (+5). `apres` : ce que le ressort donne, il le perd |
 | 8 | `double-ecart` P | La parabole, coupée à 4 cm. Le ressort écarté de 4 cm garde 20 mJ. « Écarté de 8 cm, il garde… » | ✗ 40 mJ (+6) · 80 mJ · ✗ 160 mJ (+6). `apres` : x², donc quatre fois plus |
 | 9 | `epe-masse` Q | Même ressort, même écart, un solide deux fois plus lourd. « E_pe est… » | ✓ « la même » · ✗ « deux fois plus grande » (EPE-M) · ✗ « deux fois plus petite » (EPE-M). `apres` : ni la masse ni la vitesse n'entrent dans ½·K·x² ; ce n'est pas m·g·h |
 | | **4. Le solide et le ressort** | | |
 | 10 | `em-constante` D, Q | Sans frottement, seule F⃗ travaille. La ligne E_m n'est pas encore tracée. Ligne 1 : ΔE_c = W(F⃗). Ligne 2 : W(F⃗) = −ΔE_pe. « Donc… » | ✓ E_c + E_pe est constante · ✗ E_c et E_pe sont constantes (+7) · ✗ E_c = E_pe (EGAL). `apres` : E_m = E_c + E_pe (E_pp reste nulle : le plan est horizontal et sert de référence) |
-| 11 | `deux-bouts` Q | La cuvette, la ligne E_m, le solide en X_m ; aucun segment. « En X_m, l'énergie mécanique est… » | ✓ « tout entière en E_pe » · ✗ « nulle, le solide est arrêté » (EC-EM) · ✗ « tout entière en E_c » (+8). `apres` : E_m = ½·K·X_m² = ½·m·v_max² |
+| 11 | `deux-bouts` Q | La cuvette, la ligne E_m, le solide en X_m ; aucun segment. « En X_m, l'énergie mécanique est… » | ✓ « tout entière en E_pe » · ✗ « tout entière en E_c » (+8) · ✗ « nulle à cet instant » (EC-EM). `apres` : E_m = ½·K·X_m² = ½·m·V_max² |
 | 12 | `ec-lue` Q | La cuvette, le solide en x = −3 cm. « E_c est la hauteur… » | ✓ « entre la parabole et la ligne E_m » · ✗ « entre l'axe et la parabole » (+8) · ✗ « entre l'axe et la ligne E_m » (EC-EM). `apres` : la ligne coupe la parabole en ±X_m : au-delà, E_c serait négative |
-| 13 | `mi-chemin` D, Q | x = X_m/2. « E_pe = ? » | ✓ ¼·E_m · ✗ ½·E_m (+1) · ✗ ¾·E_m (+8). `apres` : il reste ¾·E_m pour E_c, donc v = v_max·√(3/4) = 0,87·v_max. L'énigme est résolue. Phrase forte : « À mi-chemin, le ressort n'a gardé qu'un quart. » |
-| 14 | `vitesse-point` D, Q | m = 250 g ; en x = 3 cm, E_pe = 11 mJ ; E_m = 20 mJ. « v = ? » | ✓ 0,26 m·s⁻¹ · ✗ 0,40 m·s⁻¹ (EC-EM) · ✗ 0,30 m·s⁻¹ (+8). `apres` : E_c = E_m − E_pe, puis v = √(2·E_c/m) : c'est la question la plus fréquente |
-| 15 | `trois-reglages` M | Curseurs K, X_m, position x ; la cuvette et les barres. Défi : E_m = 45 mJ avec K = 25 N·m⁻¹ | Réussi quand X_m est à 2 % près de 6,0 cm |
+| 13 | `mi-chemin` D, Q | Cuvette sans nombres ni quadrillage, le solide encore en X_m. x = X_m/2. « E_pe = ? » | ✓ ¼·E_m · ✗ ½·E_m (+1) · ✗ ¾·E_m (+8). `reveal` : il va en X_m/2, les deux parts se dessinent. `apres` : il reste ¾·E_m pour E_c, donc v = V_max·√(3/4) = 0,87·V_max. L'énigme est résolue. Phrase forte : « À mi-chemin, le ressort n'a gardé qu'un quart. » |
+| 14 | `vitesse-point` D, Q | m = 250 g ; en x = 3,2 cm, E_pe = 12,8 mJ ; E_m = 20 mJ. « v = ? » | ✓ 0,24 m·s⁻¹ · ✗ 0,32 m·s⁻¹ (+8) · ✗ 0,40 m·s⁻¹ (EC-EM). `apres` : E_c = E_m − E_pe, puis v = √(2·E_c/m) : c'est la question la plus fréquente |
+| 15 | `trois-reglages` M | Curseurs K, X_m, position x ; la cuvette et les barres. Défi : E_m = 45 mJ avec K = 25 N·m⁻¹ | Réussi quand la valeur affichée est 45 mJ avec K = 25 N·m⁻¹ (X_m = 6,0 cm). Phrase forte : « La position change le partage, jamais la somme. » |
 | | **5. Lire un diagramme** | | |
-| 16 | `droite-x2` D, Q | E_pe en fonction de x² : une droite par l'origine, de pente 12,5 J·m⁻². « K = ? » | ✓ 25 N·m⁻¹ · ✗ 12,5 N·m⁻¹ (DEMI) · ✗ 6,3 N·m⁻¹ (DEMI, dans l'autre sens) |
+| 16 | `droite-x2` D, Q | Un autre ressort. E_pe en fonction de x² : une droite par l'origine ; elle passe par 16 cm² et 32 mJ, pente 20 J·m⁻². « K = ? » | ✓ 40 N·m⁻¹ · ✗ 20 N·m⁻¹ (DEMI) · ✗ 10 N·m⁻¹ (DEMI, dans l'autre sens) |
 | 17 | `qui-est-qui` Q | Lâché à t = 0 sans vitesse ; deux courbes en fonction de t, l'une part de 20 mJ, l'autre de zéro. « À t = 0, E_c vaut… » | ✓ 0 mJ · ✗ 10 mJ (EGAL) · ✗ 20 mJ (EC-EM). `apres` : E_c est donc la courbe qui part de zéro |
-| 18 | `deux-fois` Q | E_pe(t) : une crête à 0, à 0,31 s et à 0,63 s. « La période T₀ du mouvement est… » | ✓ 0,63 s · ✗ 0,31 s (+9) · ✗ 1,26 s (+9). `apres` : x² est le même en X_m et en −X_m : deux crêtes par oscillation |
-| 19 | `rappel` V, pause | Sans la leçon sous les yeux : K = 50 N·m⁻¹, de x₁ = 2,0 cm à x₂ = 4,0 cm. « W(F⃗) = ? » | ✓ −30 mJ · ✗ 30 mJ (SIGNE) · ✗ 10 mJ (+4). **Position : 19/36, 53 %** |
+| 18 | `deux-fois` Q | E_pe(t) : une crête à 0, à 0,31 s et à 0,63 s. « La période T₀ du mouvement est… » | ✓ 0,63 s · ✗ 0,31 s (+9) · ✗ 1,26 s (+9). `reveal` : x(t) sous la courbe d'énergie. `apres` : x² est le même en X_m et en −X_m : deux crêtes par oscillation |
+| 19 | `rappel` V, pause | Sans la leçon sous les yeux : K = 50 N·m⁻¹, de x₁ = 2,0 cm à x₂ = 4,0 cm. « W(F⃗) = ? » | ✓ −30 mJ · ✗ 30 mJ (SIGNE) · ✗ −10 mJ (+4, le carré de la différence). **Position : 19/37, 51 %** |
 | | **6. L'équation par l'énergie [bandeau]** | | |
 | 20 | `ed-energie` D, Q | E_m = ½·m·ẋ² + ½·K·x² est constante. « En dérivant par rapport au temps : » | ✓ m·ẋ·ẍ + K·x·ẋ = 0 · ✗ m·ẍ + K·x·ẋ = 0 (+10) · ✗ m·ẋ + K·x = 0 (+10) |
 | 21 | `ed-fin` Q | On met ẋ en facteur ; ẋ n'est pas toujours nul. « Il reste… » | ✓ ẍ + (K/m)·x = 0 · ✗ ẋ + (K/m)·x = 0 (+10) · ✗ ẍ + (m/K)·x = 0 (+15). `apres` : la même équation que par la deuxième loi |
 | | **7. Le frottement** | | |
-| 22 | `frottement-pari` P | Le solide frotte. « Après une oscillation, l'énergie mécanique est… » | ✗ « la même » (EM-CONS) · « plus petite » · ✗ « plus grande » (FROT). `apres` : la ligne descend, X_m aussi ; l'énergie perdue est passée en chaleur, elle ne revient pas |
+| 22 | `frottement-pari` P | Une petite plaque, sous le solide, traîne dans l'eau. « Après une oscillation, l'énergie mécanique est… » | ✗ « la même » (EM-CONS) · « plus petite » · ✗ « plus grande » (FROT). `apres` : la ligne descend, X_m aussi ; l'énergie perdue est passée en chaleur, elle ne revient pas |
 | 23 | `bilan-f` D, Q | Deux forces travaillent : ΔE_c = W(F⃗) + W(f⃗), et W(F⃗) = −ΔE_pe. « W(f⃗) = ? » | ✓ ΔE_m · ✗ ΔE_c (+5) · ✗ ΔE_pe (+5). `apres` : le travail du frottement est négatif |
-| 24 | `delta-em` D, Q | X_m passe de 4,0 à 3,0 cm. Aux deux instants, v = 0. « ΔE_m = ? » | ✓ −8,8 mJ · ✗ 1,3 mJ (+4) · ✗ 8,8 mJ (SIGNE). `apres` : c'est ce que le frottement a pris |
+| 24 | `delta-em` D, Q | X_m passe de 4,0 à 2,0 cm. Aux deux instants, v = 0. « ΔE_m = ? » | ✓ −15 mJ · ✗ −10 mJ (+1, amplitude moitié, énergie moitié) · ✗ 15 mJ (SIGNE). `apres` : c'est ce que le frottement a pris |
 | | **8. Au bac** | | |
-| 25 | `svt25-a` modèle rédigé, Q | SVT 2025 N, figure 4, E_pe en fonction de x_G. On cherche E_pe,max. « Premier geste : lire l'énergie… » | ✓ « au bord de la courbe, en ±4 cm » · ✗ « au centre, en x_G = 0 » (+8) · ✗ « à la valeur imprimée sur l'axe » (GRAD). `apres` : 3.1 rédigée ; 10 mJ est l'échelle, le bord est quatre divisions plus haut : 40 mJ |
-| 26 | `svt25-b` Q | 3.2, X_m = 0,04 m. « K = ? » | ✓ 50 N·m⁻¹ · ✗ 25 N·m⁻¹ (DEMI) · ✗ 13 N·m⁻¹ (LARG, 8 cm pris pour X_m) |
+| 25 | `svt25-a` modèle rédigé, Q | SVT 2025 N, figure 4, E_pe en fonction de x_G. On cherche E_pe,max. « Où la lis-tu ? » | ✓ « au bord, en x_G = ±0,04 m » · ✗ « au centre, en x_G = 0 » (+8) · ✗ « en face du nombre imprimé, 10 » (GRAD). `apres` : 3.1 rédigée ; 10 mJ est l'échelle, le bord est à quatre divisions : 40 mJ |
+| 26 | `svt25-b` Q | 3.2, X_m = 0,04 m. « K = ? » | ✓ 50 N·m⁻¹ · ✗ 25 N·m⁻¹ (DEMI) · ✗ 12,5 N·m⁻¹ (LARG, 8 cm pris pour X_m) |
 | 27 | `svt25-c` Q | 3.3, en x_G = 0,02 m. « E_c = ? » | ✓ 30 mJ · ✗ 20 mJ (EGAL) · ✗ 10 mJ (+8, E_pe donnée à la place) |
 | 28 | `pc17-ec` Q | PC 2017 R, question 3 : X_m = 6 cm, K = 20 N·m⁻¹, à t₁ = 0,3 s ; T₀ = 0,4 s ; φ = 0. « E_C1 = ? » | ✓ 36 mJ · ✗ 0 mJ (+8) · ✗ 27 mJ (+16). `apres` : t₁ = ¾·T₀ : le solide passe en O, tout est en E_c |
 | 29 | `pc17-w` Q | Question 4 : de x_A = 0 à x_B = X_m/2. « W_AB(F⃗) = ? » | ✓ −9,0 mJ · ✗ 9,0 mJ (SIGNE) · ✗ −18 mJ (RECT) |
 | 30 | `pc15-a` Q | PC 2015 N, figure 3 : crêtes 2,5 cm à 0 et 1,0 cm à 1,2 s. « Le régime est… » | ✓ « pseudo-périodique » · ✗ « périodique » (EM-CONS) · ✗ « apériodique » (+11) |
 | 31 | `pc15-b` D, Q | Question 2, k = 20 N·m⁻¹. Ligne : ΔE_pe = ½·k·(x₁² − x₀²). « W(F⃗) = ? » | ✓ 5,25 mJ · ✗ −5,25 mJ (SIGNE) · ✗ 2,25 mJ (+4). `apres` : le ressort a rendu cette énergie |
 | 32 | `pc15-c` Q | Question 3. « ΔE_m = ? » | ✓ −5,25 mJ · ✗ 0 mJ (EM-CONS) · ✗ 5,25 mJ (FROT). `apres` : v = 0 aux deux crêtes, donc ΔE_m = ΔE_pe. L'explication vaut des points : l'élève l'écrit, puis compare avec « les frottements ont dissipé cette énergie » |
-| 33 | `sm23-a` Q | SM 2023 N : cube d'arête a, plan (P) pour référence de E_pp. « E_P(t) est la somme de… » | ✓ ½·K·x² et m·g·a/2 · ✗ ½·K·x² et 0 (+12) · ✗ ½·K·x² et m·g·a (+12). `apres` : une constante soulève la cuvette, elle ne change rien au mouvement |
+| 33 | `sm23-a` Q | SM 2023 N : cube d'arête a, plan (P) pour référence de E_pp. « En plus de ½·K·x², E_P contient… » | ✓ ½·m·g·a · ✗ m·g·a (+12) · ✗ m·g·x (+12, une position prise pour une hauteur). `apres` : une constante soulève la cuvette, elle ne change rien au mouvement |
 | 34 | `sm23-b` Q | Figure 2 : E_P varie de 2 à 8 mJ ; a = 2 cm, g = 10 m·s⁻². « m = ? » | ✓ 20 g · ✗ 10 g (+12) · ✗ 80 g (+12, lu sur 8 mJ). `apres` : la suite, K = 3,2 N·m⁻¹ et φ = +π/4, se fait comme dans `oscillateur-elastique` |
 | 35 | `sm23-v` D, Q | Question 4 : à 0,25 s, la courbe donne E_P = 5 mJ ; son maximum est 8 mJ. « v = ? » | ✓ 0,55 m·s⁻¹ · ✗ 0,89 m·s⁻¹ (EC-EM) · ✗ 0,71 m·s⁻¹ (+8). `apres` : au maximum de E_P, le solide est arrêté : E_m = 8 mJ |
-| 36 | `retour` Q, puis `end` | « Où le solide a-t-il exactement la moitié de sa vitesse maximale ? » | ✓ « à 87 % de X_m » · ✗ « à 50 % de X_m » (+1) · ✗ « à 75 % de X_m » (V2, racine oubliée). `apres` : v = v_max/2 : E_c = E_m/4, E_pe = ¾·E_m, x = X_m·√(3/4). Phrase forte : « Ce que le ressort perd, le solide le gagne. » |
+| 36 | `retour` Q | « Où E_c et E_pe sont-elles égales ? » (87 % s'est déjà affiché en 13 : l'ancienne question se lisait.) | ✓ « à 71 % de X_m » · ✗ « à 50 % de X_m » (+1) · ✗ « à 87 % de X_m » (la valeur de la vitesse prise pour une position). `apres` : E_pe = ½·E_m, donc x² = ½·X_m². Phrase forte : « Ce que le ressort perd, le solide le gagne. » |
+| 37 | `fin`, scène `end` | Le bilan | |
 
 Étape modèle rédigé : 25, puis 27 et 31 complétées par l'élève. La question 2 de PC 2017 R (énergie mécanique, 0,75 pt) se lit dans l'`apres` de 28.
-Parcours SVT : 20, 21, 33 à 35 se passent ; il reste 31 étapes, rappel à 61 %.
+Parcours SVT : 20, 21, 33 à 35 se passent ; il reste 32 étapes, rappel à 59 %.
 
 ## 5. Conceptions → étapes (B5)
 
@@ -139,7 +140,7 @@ Identifiants `mc.physics.pc_energie.*` de `content/pc/aspects-energetiques/items
 | EPE-M (`epe-depend-masse-ou-vitesse`) | E_pe dépend de m ou de v | **`epe-masse`** ; gabarit 1 |
 | SIGNE (`rappel-travail-signe-operateur`) | W de la force du ressort pris du signe du travail fourni | **`signe-retour`** (6, 7, 19, 24, 29, 31) |
 | DEMI (`energie-oublie-facteur-demi`) | ½ oublié | **`sav-ec`**, `droite-x2`, `svt25-b` |
-| V2 (`confusion-v-et-v-carre`) | carré oublié | `sav-ec`, `aire-calc`, `retour` |
+| V2 (`confusion-v-et-v-carre`) | carré oublié | `sav-ec`, `aire-calc` |
 | EGAL (`pendule-em-maximale-en-bas`, seconde moitié) | E_c et E_pe toujours égales | **`em-constante`** (17, 27) |
 | EC-EM (`confond-ec-et-em`) | E_c prise pour E_m | **`deux-bouts`** (12, 14, 17, 35) |
 | EM-CONS (`em-conservee-malgre-frottement`) | E_m conservée malgré le frottement | **`frottement-pari`** (30, 32) |
@@ -155,7 +156,7 @@ Identifiants `mc.physics.pc_energie.*` de `content/pc/aspects-energetiques/items
 | +9 | période de l'énergie prise pour celle du mouvement | **`deux-fois`** |
 | +10 | dérivée d'un carré : ẋ oublié | `ed-energie` |
 | +11 | régimes confondus | `pc15-a` |
-| +13, +14 | plus loin, donc presque arrêté ; centimètres au carré | `mi-chemin-pari` ; `aire-calc` |
+| +13 | plus loin, donc presque arrêté | `mi-chemin-pari` |
 | +15, +16 | rapport K/m inversé ; ¾ du temps pris pour ¾ de l'énergie | `ed-fin` ; `pc17-ec` |
 | +12 | E_pp oubliée, ou comptée depuis le haut du cube | `sm23-a`, `sm23-b` |
 
@@ -210,7 +211,7 @@ Tolérance 2 % sur un calcul, 12 % sur une lecture. Rejet : leurre à moins de 2
 ## 8. Contrôles, histoire, incertitudes
 
 - **Recalculé** : ½·25·0,04² = 20 mJ ; √(2·0,020/0,25) = 0,40 m·s⁻¹ ; en 2 cm, 5 et 15 mJ, v = √(2·0,015/0,25) = 0,346 m·s⁻¹ ; T₀ = 2π√0,01 = 0,628 s ;
-  `vitesse-point` : E_pe = 11,25 mJ, v = √(2·0,00875/0,25) = 0,265 m·s⁻¹, leurres √(2·0,020/0,25) et √(2·0,01125/0,25) ; `trois-reglages` : √(2·0,045/25) = 6,0 cm ; `rappel` : ½·50·(4 − 16)·10⁻⁴ = −30 mJ ; `delta-em` : ½·25·(9 − 16)·10⁻⁴ = −8,75 mJ.
+  `vitesse-point` : E_pe = ½·25·0,032² = 12,8 mJ, v = √(2·0,0072/0,25) = 0,24 m·s⁻¹, leurres √(2·0,0128/0,25) = 0,32 et √(2·0,020/0,25) = 0,40 ; `trois-reglages` : √(2·0,045/25) = 6,0 cm ; `rappel` : ½·50·(4 − 16)·10⁻⁴ = −30 mJ ; `delta-em` : ½·25·(4 − 16)·10⁻⁴ = −15 mJ ; `droite-x2` : 0,032/0,0016 = 20 J·m⁻², K = 40 N·m⁻¹.
 - **SVT 2025 N** : quatre divisions de 10 mJ aux hachures ; K = 2·0,040/0,04² = 50 N·m⁻¹ ; E_c = 40 − 10 = 30 mJ. Contrôle : T₀ = 0,4 s et m = 200 g donnent
   49,3 N·m⁻¹, soit 50 avec π² = 10.
 - **PC 2017 R** : E_m = ½·20·0,06² = 36 mJ ; x(0,3) = 6·cos(3π/2) = 0 ; W = −½·20·0,03² = −9,0 mJ.
@@ -231,3 +232,27 @@ Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat 
 - **Conceptions** : EPE-M a son étape (`epe-masse`). Neuf étiquettes corrigées ; `rappel` et `delta-em` ont des leurres au bon signe.
 - **Bandeaux** : l'équation par l'énergie n'est jamais tombée sur un ressort horizontal ; le sujet SM n'est plus « pour aller plus loin » en SM.
 - **Gabarits** : le niveau E passe à un relevé de mesures ; trois formes tombées ajoutées.
+
+## 10. Changements avant l'écriture (24 décembre 2026)
+
+Second passage critique, avant d'écrire. Les quatre sujets cités ont été relus sur les scans, mot pour mot : conformes, coquilles comprises.
+
+- **Réponses données d'avance** : `sav-ec` donnait 20 mJ, la réponse de `aire-calc` ; `droite-x2` redemandait un K déjà connu ; `mi-chemin` montrait le solide
+  en X_m/2 et des graduations ; `signe-retour` montrait F⃗ ; `aire-pari` montrait l'aire ; `deux-fois` montrait x(t) ; `retour` redemandait 87 %, affiché en 13.
+- **Options reconnaissables à leur forme** : `mi-chemin-pari`, `deux-bouts`, `svt25-a`, `sm23-a` (une justification ou une longueur à part) ; `aire-calc` mêlait J et mJ.
+- **Calculs à refaire** : `vitesse-point` donnait 0,26 ou 0,27 selon l'arrondi de E_pe (x = 3,2 cm tombe juste) ; `rappel` et `delta-em` avaient un leurre au
+  mauvais signe, éliminé sans calcul.
+- **`travail`** : les trois lignes parlent de la main ; l'élève fait seul le passage au ressort.
+- **`fin`** ajoutée : 37 étapes, `rappel` en 19.
+- **Laissés hors de la leçon** : les points [À VÉRIFIER] et [NT] de la fiche M8 (forces vives, expérience au capteur, accroche historique).
+
+## 11. Changements après l'écriture (relectures de la science et des exercices)
+
+- **Le frottement est celui de l'eau.** Le plan disait « le solide frotte » et la scène montre une enveloppe exponentielle : c'est un frottement fluide. Un support
+  rugueux donnerait des crêtes en ligne droite (leçon `oscillateur-elastique`, étape `types`). Même précision dans `er-amorti` : « un liquide le freine ».
+- **Conditions dites** : « sans frottement » dans les phrases à retenir ; la conservation de E_m est à vérifier avant de dériver ; V_max, comme dans la leçon 1.
+- **Gabarits** : les nombres écrits d'une correction se soustraient et se convertissent exactement ; ≈ pour un résultat arrondi ; les axes ne portent plus la réponse
+  (`er-diagramme-x`) ; dans `er-travail`, le cas symétrique se demande en mots ; chaque retour décrit l'erreur qu'il reconnaît ; tolérance de 3 %.
+- **Vu en mouvement** : `frottement-pari` laissait voir la ligne descendre avant la question, le temps du changement d'étape ; le frottement ne s'allume plus qu'à la
+  révélation. Dans `trois-reglages`, les trois valeurs affichées ont toujours une somme juste, et l'échelle change d'un coup.
+- **Lisibilité** : le pointillé rouge ne traverse plus E_pe, les noms I et II sont posés sur leur courbe, les formules courtes ne se coupent plus en fin de ligne.

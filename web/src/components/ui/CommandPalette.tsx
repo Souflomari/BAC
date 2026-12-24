@@ -85,6 +85,7 @@ const MOTS_LECON: Record<string, string> = {
   "rlc-force": "RLC résonance",
   "mouvement-plan": "chute libre parabole",
   "oscillateur-elastique": "ressort pendule élastique raideur période propre amortissement résonance mécanique",
+  "energie-ressort": "ressort énergie potentielle élastique mécanique cinétique travail force de rappel conservation frottement diagramme",
   "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
   dosage: "titrage pH équivalence",
