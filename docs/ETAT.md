@@ -48,20 +48,26 @@ dit quand une leçon est finie.
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC),
    `dechets`, `eaux` et `climat` (SVT, filière PC) sont faites.
-   **Probabilités et géométrie dans l'espace** (maths, encore à l'ancien format sur le site) : six plans prêts, partis de
-   [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
-   [`denombrement`](refonte/specs/denombrement.md) (en cours), puis [plans et sphères](refonte/specs/geometrie-plans-spheres.md),
-   [probabilités conditionnelles](refonte/specs/probabilites-conditionnelles.md),
-   [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md),
-   [compléments SM](refonte/specs/probabilites-sm.md). Les leçons de 40 étapes ne sont pas coupées en deux (décidé le
-   24 décembre : des leçons en ligne en ont jusqu'à 53). Leurs sujets viennent du sas : un second lecteur ouvre chaque
-   scan avant d'écrire. **Fin de la mécanique** (rotation, oscillateurs, énergie, atome) : plans en cours.
    Ces trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
    filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
    [climat](refonte/specs/air-climat-nucleaire.md) ; [ce que le bac demande](sujets/svt/matieres-organiques-pc.md),
    question par question. L'unité se place après la génétique, comme dans le cadre. Six questions du bac gardent
    `sans-lecon/matieres-organiques` : les margines, le lieu de stockage du CO₂, le plastique (deux), les hydrocarbures en
    mer, la radioactivité en médecine.
+   **Probabilités et géométrie dans l'espace** (maths, encore à l'ancien format sur le site) : six plans prêts, partis de
+   [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
+   [`denombrement`](refonte/specs/denombrement.md) et [plans et sphères](refonte/specs/geometrie-plans-spheres.md) (en cours), puis
+   [probabilités conditionnelles](refonte/specs/probabilites-conditionnelles.md),
+   [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md),
+   [compléments SM](refonte/specs/probabilites-sm.md). Les leçons de 40 étapes ne sont pas coupées en deux (décidé le
+   24 décembre : des leçons en ligne en ont jusqu'à 53). Leurs sujets viennent du sas : un second lecteur ouvre chaque
+   scan avant d'écrire. **Fin de la mécanique** : sept plans prêts, partis du
+   [relevé de 87 sujets](sujets/pc/fin-mecanique-releve.md). L'ordre d'écriture :
+   [`oscillateur-elastique`](refonte/specs/oscillateur-elastique.md) (en cours), [`energie-ressort`](refonte/specs/energie-ressort.md)
+   (ces deux-là valent aussi pour la SVT), [`rotation`](refonte/specs/rotation.md), [`pendules`](refonte/specs/pendules.md),
+   [`energie-pendules`](refonte/specs/energie-pendules.md), [`ressort-incline`](refonte/specs/ressort-incline.md),
+   [`atome`](refonte/specs/atome.md). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
+   scène existante n'est pas un type de scène nouveau. Ne pas se servir du pendule de SM 2024 R : ses données sont impossibles.
 3. **Le confort du site** (points de la [répétition générale](audits/2026-12-24-repetition-generale.md)) : repris le
    24 décembre. Restent un vrai téléphone et Safari, jamais essayés.
 
