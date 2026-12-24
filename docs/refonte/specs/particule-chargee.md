@@ -343,3 +343,13 @@ serait un type nouveau, donc une décision du propriétaire (07 §3 point 3).
 - **Figure qui répondait (13)** : F⃗ était dessinée avant la question. L'étape devient un pari, F⃗ paraît après.
 - **Deux jeux de nombres (25)** : la figure et le calcul reprennent le couloir de l'énigme (45°) ; le petit angle n'arrive qu'à l'étape 26.
 - **Unité de E (5)** : le texte donne l'unité (V·m⁻¹), pas la relation : l'élève la retrouve.
+
+### Après l'écriture : ce que les relectures ont changé
+
+- **Vitesse constante à l'écran** : le lecteur amortit ses transitions, donc l'électron « uniforme » semblait accélérer. Les décors
+  défont cet amorti sur l'avancée ; `noyau.js` n'a pas changé.
+- **Gabarit 5** : « on multiplie U, et l'électron sort encore » était faux pour un tirage sur trois. La question divise U.
+- **Gabarits 2 (oblique), 5 et 6 (couloir)** : un schéma coté, sans trajectoire, accompagne l'énoncé.
+- **Gabarit 6 (couloir)** : la question sur la direction après la sortie se lisait dans les suivantes ; elle porte maintenant sur la valeur
+  de la vitesse.
+- **Écart au §7** : le gabarit 7 ne demande pas « E⃗ ou B⃗ ? », et le niveau 3 demande la valeur sans exiger d'abord l'expression littérale.
