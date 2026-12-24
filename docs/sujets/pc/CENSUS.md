@@ -300,7 +300,7 @@ couverture univoque). `Cross/(?)` = cross-lists + mappings incertains.
 | `evolution-spontanee` | 1 | 1 | 2012 N · cross 2020 N |
 | `esterification-hydrolyse` | 2 | 2 | 2018 N, 2023 N · (?) 2012 N, 2025 N |
 | `aspects-energetiques` | 0 | 4 | cross 2018 N, 2023 N, 2025 N · (?) 2017 N (pendule torsion — entrée autonome cible) |
-| `atome-mecanique-newton` | 0 | 0 | **NON SOURCÉ** — absent des 21 couvertures lues 2008–2025 (candidat ship `unsourced`) ; 2025 N Ex IV-P1 (satellite) confirmé **hors périmètre**, classé `chute-mouvements-plans` (voir note de routage) |
+| `atome-mecanique-newton` | 0 | 0 | **NON SOURCÉ** — absent des 21 couvertures lues 2008–2025 (candidat ship `unsourced`) ; tombé en SM (2013 R, 2017 N : `fin-mecanique-releve.md`) ; 2025 N Ex IV-P1 (satellite) confirmé **hors périmètre**, classé `chute-mouvements-plans` (voir note de routage) |
 
 ---
 

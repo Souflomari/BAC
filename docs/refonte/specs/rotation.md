@@ -54,7 +54,7 @@ vite → 12. le bac.
 
 Scène `mobile` copiée de `lois-de-newton-scenes-a.js`, **un jeu nouveau `poulie`** : un disque vu de face avec un rayon repère, un fil, une charge sur un
 axe vertical, les flèches P⃗, T⃗ (sur la charge) et T⃗′ (sur la poulie) ; décors `cylindres` (deux montages côte à côte), `point` (M, M′, a⃗_T, a⃗_N),
-`treuil` (plan incliné du jeu `plan` et cylindre moteur, forme PC 2024 N). **À confirmer par le propriétaire.** **Version sans ce jeu** : le mouvement
+`treuil` (plan incliné du jeu `plan` et cylindre moteur, forme PC 2024 N). **Jeu accepté le 24 décembre 2026 (voir `docs/ETAT.md`).** **Version sans ce jeu** : le mouvement
 circulaire du jeu `couloirs` (`particule-chargee`) pour les étapes 3 à 6, le jeu `piste` vertical pour la charge, et le montage en figure fixe
 (`content/pc/rotation-axe-fixe/media/`). `courbe` ou `droite` pour θ̇(t). La scène 3D « manège » de la bible n'est pas dans le kit : non reprise.
 

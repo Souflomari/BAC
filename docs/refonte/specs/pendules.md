@@ -58,7 +58,7 @@ mouvement ; deux rappels opposés → 13. le bac.
 ## 3. La figure-clé : trois oscillateurs, une équation
 
 Scène `mobile` copiée, **un jeu nouveau `pendule`** : décors `torsion` (barre vue de dessus, fil au centre, arc θ), `pesant` (barre ou solide, axe, G, verticale, arc θ, P⃗, bras de
-levier), `simple` (bille et fil), `compose` (ressort, poulie, charge). La courbe θ(t) de `couple` dessous, même instant. **À confirmer par le propriétaire.** `rlc-libre.md` §3.4 avait
+levier), `simple` (bille et fil), `compose` (ressort, poulie, charge). La courbe θ(t) de `couple` dessous, même instant. **Jeu accepté le 24 décembre 2026 (voir `docs/ETAT.md`).** `rlc-libre.md` §3.4 avait
 noté : pas de scène « pendule ». **Version sans ce jeu** : les figures à étapes existantes de `content/pc/systemes-oscillants/media/` (`bilan-pendule-simple`,
 `pendule-pesant-bras-levier`) en images fixes, et la courbe θ(t) dans `courbe`.
 

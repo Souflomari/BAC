@@ -20,7 +20,7 @@
  *         enonce: 'HTML simple, $formule$ en ligne, $$formule$$ détachée',
  *         figure: '<svg …>',            // facultatif
  *         questions: [
- *           { type: 'qcm', q: '…', options: [{ t: '…', ok: true }, { t: '…', fb: '…', erreur: '…' }] },
+ *           { type: 'qcm', q: '…', options: [{ t: '…', ok: true, fb: 'Oui : …' (facultatif) }, { t: '…', fb: '…', erreur: '…' }] },
  *           { type: 'nombre', q: '…', reponse: 0.693, tol: { abs: 0.005 }, unite: 's',
  *             indice: '…', pieges: [{ v: 0.48, fb: '…', erreur: '…' }] },
  *           { type: 'texte', q: '…', reponse: 'AUG GUG CAC', aide: 'les codons, séparés par des espaces',
@@ -110,6 +110,8 @@ export function defautsTirage(ex, t, { capacitesConnues, rendre, formule }) {
         essai(`${n} option ${j + 1}`, () => rendre(x.t, true));
         malfacons(x.t).forEach((m) => d.push(`${n} option ${j + 1} : ${m}`));
         if (!x.ok && !x.fb) d.push(`${n} option ${j + 1} : mauvaise réponse sans explication`);
+        // la bonne réponse peut dire pourquoi : ce texte s'affiche, il ne doit jamais être celui d'une erreur
+        if (x.ok && x.fb && !/^Oui\b/.test(x.fb)) d.push(`${n} option ${j + 1} : l'explication de la bonne réponse ne commence pas par « Oui »`);
         if (x.fb) essai(`${n} option ${j + 1} (explication)`, () => rendre(x.fb, true));
         if (x.fb) dollars(x.fb).forEach((m) => d.push(`${n} option ${j + 1} (explication) : ${m}`));
       });

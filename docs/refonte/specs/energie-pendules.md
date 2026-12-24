@@ -54,7 +54,7 @@ m·g·d = 1,96 J, sommet à 3,92 J.
 ## 3. La figure-clé : la vallée et la ligne
 
 Scène `courbe` avec le jeu `cuvette` de `energie-ressort`, étendu aux angles : **décors `torsion`, `petit` (½·m·g·d·θ²), `vallee` (m·g·d·(1 − cos θ), de −3π/2 à 3π/2)**. À gauche, le pendule (jeu
-`pendule` de `pendules`), lié par le même θ. Barres E_c, E_p, E_m de `couple`. **À confirmer par le propriétaire**, avec les deux jeux dont elle dépend. **Version sans ces jeux** : la courbe et la
+`pendule` de `pendules`), lié par le même θ. Barres E_c, E_p, E_m de `couple`. **Jeu accepté le 24 décembre 2026 (voir `docs/ETAT.md`)**, avec les deux jeux dont elle dépend. **Version sans ces jeux** : la courbe et la
 ligne dans `courbe`, l'angle donné en lecture.
 
 | # | Étape | Le changement (un seul) |

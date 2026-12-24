@@ -108,7 +108,8 @@ diagramme à points (`nz`). Une scène d'un type vraiment nouveau se signale dan
 
 Un gabarit reçoit un tirage à graine et rend l'énoncé, les questions et la correction ; la réponse
 est calculée par le code ; chaque mauvaise réponse prévue porte son explication et le nom de
-l'erreur classique. Chaque exercice déclare ses `capacites` (identifiants du référentiel). Aucune
+l'erreur classique. La bonne option peut dire pourquoi (`fb: "Oui : …"`, facultatif) : l'élève lit ce texte à la place de « Juste. »,
+et il ne doit pas donner la réponse d'une autre question. Chaque exercice déclare ses `capacites` (identifiants du référentiel). Aucune
 capacité en exercice que la leçon n'enseigne pas (règle B7).
 
 ## 4 bis. « Explique-moi autrement »

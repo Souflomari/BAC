@@ -11,6 +11,11 @@
 > qui, dans l'épreuve PC-SPC, ne donne pas lieu à un exercice d'examen national
 > autonome sur la période couverte.
 
+>
+> **Complément du 24 décembre 2026.** Vrai pour la filière PC : aucun des 36 sujets de 2008 à 2025 lus en entier. **Le chapitre
+> est tombé en SM** : 2013 rattrapage (2,25 points, niveaux de l'hydrogène) et 2017 normale (1 point, laser hélium-néon).
+> Voir [`fin-mecanique-releve.md`](fin-mecanique-releve.md).
+
 ---
 
 ## Aucune entrée sourcée

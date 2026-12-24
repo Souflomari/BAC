@@ -51,7 +51,7 @@ l'élastique.
 ## 3. La figure-clé : trois ressorts qui battent ensemble
 
 Scène `mobile`, jeu `ressort` de `oscillateur-elastique`, avec un paramètre d'angle (0°, 30°, 90°) et un repère « longueur à vide » en pointillé ; le plan vient du jeu `plan`
-(`lois-de-newton-scenes-b.js`). La courbe de `couple` dessous. Le jeu `cuvette` pour l'énergie. **À confirmer par le propriétaire**, avec les deux premières leçons. **Version sans ces
+(`lois-de-newton-scenes-b.js`). La courbe de `couple` dessous. Le jeu `cuvette` pour l'énergie. **Jeu accepté le 24 décembre 2026 (voir `docs/ETAT.md`)**, avec les deux premières leçons. **Version sans ces
 jeux** : le jeu `plan` tel quel, le ressort remplacé par la flèche de sa force ; les trois courbes dans `courbe`.
 
 | # | Étape | Le changement (un seul) |

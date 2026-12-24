@@ -56,7 +56,7 @@ v = 0,35 m·s⁻¹.
 Scène `courbe` copiée de `rlc-libre-scenes-b.js`, avec **un jeu nouveau `cuvette`** : l'axe des x, la parabole E_pe(x), la ligne E_m, un point qui suit
 le solide, et le segment vertical entre la parabole et la ligne (c'est E_c). Dessous, le ressort horizontal (jeu `ressort` de `mobile`, défini dans
 `oscillateur-elastique`), lié par la même abscisse x. À droite, les barres E_c, E_pe, E_m de `couple` (`rlc-libre-scenes-d.js`).
-**À confirmer par le propriétaire**, comme pour la leçon précédente. **Version sans ce jeu** : la parabole et la ligne se tracent dans `courbe` avec
+**Jeu accepté le 24 décembre 2026 (voir `docs/ETAT.md`)**, comme pour la leçon précédente. **Version sans ce jeu** : la parabole et la ligne se tracent dans `courbe` avec
 ses fonctions de courbe existantes ; le segment devient une lecture chiffrée.
 
 | # | Étape | Le changement (un seul) |
