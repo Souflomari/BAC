@@ -1,0 +1,20 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "rayons": "Approche ta main d’un fer à repasser éteint mais encore chaud. Tu sens quelque chose, et pourtant tu ne vois rien sortir. Le sol, l’après-midi, ressemble à ce fer. Cherche le nom de ce qui en part.",
+  "riziere": "Pense à un seau de boue oublié au fond du jardin, recouvert d’eau. Tu le remues : des bulles montent, et l’odeur dit que l’air n’y entre plus. Des microbes y vivent quand même. Suis-les, étape par étape.",
+  "solutions": "Une pâte lève sous un couvercle bien fermé. Tu enlèves le couvercle : les microbes du dessous ne travaillent plus dans les mêmes conditions. Ici, le couvercle, c’est l’eau. Qu’est-ce qui change dans le sol quand elle part ?",
+  "methanotrophes": "Deux éviers se remplissent au même robinet. Dans l’un, quelqu’un vide l’eau à mesure ; dans l’autre, personne. Regarde les deux niveaux après deux jours. Dans quel évier y avait-il quelqu’un, et à quoi sert-il ?",
+  "captage": "Une baignoire se remplit trop vite. Tu peux détourner une partie du robinet vers un seau fermé. Le seau ne refroidit pas la salle de bains : il fait autre chose. Suis le niveau de la baignoire, puis reviens au CO₂.",
+  "rappel": "Une couverture ne chauffe pas : elle garde. Ce n’est pas le Soleil qu’elle retient, c’est ce que ton corps envoie. Remplace le corps par le sol, et la couverture par le méthane. Qu’est-ce qu’elle garde, alors ?",
+  "hypothese": "Un vase est cassé dans le salon. Trois personnes parlent. L’une dit ce qu’elle voit, l’une dit ce qu’il faudrait faire, l’une dit ce qui a pu se passer. Pour chaque phrase du sol gelé, demande-toi qui parle.",
+  "cycle": "Un ouvrier entre dans une pièce, casse une chaise, puis ressort par la même porte, les mains vides. Est-il prêt pour la pièce suivante ? Suis les deux lettres Cl, du début à la fin des deux réactions, avec ton doigt.",
+  "ozone-ou-serre": "Une maison a deux protections : un store contre le soleil qui brûle la peau, et des murs épais qui gardent la chaleur. Un trou dans le store et des murs plus épais, ce sont deux histoires. À laquelle le journal mélange-t-il l’autre ?",
+  "deux-ozones": "La crème solaire protège ta peau. La même crème, avalée, te rend malade. Rien n’a changé, sauf l’endroit où elle se trouve. Regarde où est l’ozone de la ville, et qui est à côté.",
+  "pluies": "Quand tu brûles du bois propre, tu sens la fumée. Quand tu brûles un vieux pneu, l’odeur pique : il y avait autre chose dedans. Le charbon n’est pas pur non plus. Cherche ce que l’autre chose devient dans un nuage.",
+  "sources": "Deux tirelires. Dans l’une, une pièce tombe chaque jour ; tu peux te servir toute ta vie. L’autre a mis des millions d’années à se remplir, et personne n’y remet rien. Classe chaque énergie dans une des deux tirelires.",
+  "iode": "Quelqu’un renverse de la farine devant un ventilateur. Une heure après, on en trouve dans la pièce d’à côté, sur le pain. La lumière de la lampe, elle, n’a pas quitté la cuisine. Ici, qu’est-ce qui est la farine, et où est le pain ?",
+  "demi-vie": "Prends une feuille de papier et déchire-la en deux : jette une moitié. Recommence avec ce que tu tiens encore. As-tu les mains vides ? Compare ce morceau à la feuille du début.",
+  "proteger": "Une rangée de dominos tombe. Pour l’arrêter, tu en retires un au bon endroit. Pose ton doigt sur chaque flèche du dessin, et demande si la mesure retire quelque chose là. Il y a deux rangées : il faut un geste pour chacune.",
+  "bac-nucleaire": "Un détective a deux pages : sur la première, ce qui s’est échappé ; sur la seconde, ce qui est arrivé aux gens. Son rapport doit tenir en une phrase, avec une flèche. Quelle réponse a besoin des deux pages ?",
+  "mesures": "Tu reçois deux clés dans la même enveloppe. L’enveloppe est bonne seulement si les deux ouvrent la même porte. Ici, la porte s’appelle CO₂. Essaie chaque clé, une par une, avant de choisir l’enveloppe.",
+};

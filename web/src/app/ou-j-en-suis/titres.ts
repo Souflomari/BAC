@@ -43,6 +43,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "integration-parties": "Intégration par parties et applications",
   biometrie: "La biométrie",
   cycles: "Cycles de développement et cycles chromosomiques",
+  climat: "L’air, le climat et l’énergie nucléaire",
   "mouvement-plan": "Mouvement plan : le projectile",
   "particule-chargee": "La particule chargée dans un champ uniforme",
 };

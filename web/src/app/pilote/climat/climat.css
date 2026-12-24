@@ -1,0 +1,73 @@
+/* Leçon « Une Terre à −18 °C » : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="climat"] ; couleurs : jetons seulement. */
+
+/* texte de scène, grand : la scène se lit à 360 px (échelle 0,36 environ) */
+.pilote[data-pilote="climat"] [data-pilote-scene] .cl-ti { font-size: 32px; font-weight: 700; }
+.pilote[data-pilote="climat"] [data-pilote-scene] .cl-su { font-size: 28px; font-weight: 400; }
+.pilote[data-pilote="climat"] [data-pilote-scene] .cl-p { font-size: 30px; font-weight: 400; }
+.pilote[data-pilote="climat"] [data-pilote-scene] .cl-n { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="climat"] [data-pilote-scene] .cl-g { font-size: 44px; font-weight: 700; }
+.pilote[data-pilote="climat"] .cl-eau { fill: var(--st-fb); }
+.pilote[data-pilote="climat"] .cl-air { fill: var(--st-fc); }
+.pilote[data-pilote="climat"] .cl-bande { fill: var(--st-fb); }
+.pilote[data-pilote="climat"] .cl-barre { fill: var(--st-fb); stroke: var(--st-ink); }
+.pilote[data-pilote="climat"] .cl-plein { fill: var(--st-c); stroke: var(--st-ink); }
+.pilote[data-pilote="climat"] .cl-hl { fill: var(--st-fa); stroke: var(--st-a); stroke-width: 4; }
+
+/* un exposant dans le panneau ne décale pas la ligne */
+.pilote[data-pilote="climat"] sup { line-height: 0; font-size: 0.72em; }
+.pilote[data-pilote="climat"] [hidden] { display: none !important; }
+
+/* les boutons du panneau : en contour, le noir plein est réservé à « Suivant » */
+.pilote[data-pilote="climat"] .ctl-btn, .pilote[data-pilote="climat"] .cl-pas { font: 600 1rem var(--font-ui); min-height: 48px; padding: 10px 16px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+.pilote[data-pilote="climat"] .cl-pas { min-width: 48px; padding: 0; font-size: 1.25rem; border-width: 1px; }
+.pilote[data-pilote="climat"] .ctl-btn:hover:not(:disabled), .pilote[data-pilote="climat"] .cl-pas:hover { background: var(--color-surface-container-low); }
+.pilote[data-pilote="climat"] .ctl-btn.alt { border-color: transparent; text-decoration: underline; font-weight: 400; }
+.pilote[data-pilote="climat"] .ctl-btn:disabled { opacity: .35; cursor: default; }
+.pilote[data-pilote="climat"] :is(.ctl-btn, .cl-pas, .cl-nb, .cl-cur input):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* les maillons à choisir, l'un sous l'autre, puis la chaîne posée */
+.pilote[data-pilote="climat"] .cl-pile { display: grid; gap: 8px; margin-top: 8px; }
+.pilote[data-pilote="climat"] .cl-pile:empty { display: none; }
+.pilote[data-pilote="climat"] .cl-choix.ctl-btn { margin: 0; padding: 8px 12px; border-width: 1px; font-weight: 400; text-align: left; line-height: 1.35; }
+.pilote[data-pilote="climat"] .cl-chaine { margin: 12px 0 4px; padding-left: 26px; list-style: decimal; display: grid; gap: 6px; font-size: 1rem; line-height: 1.4; }
+.pilote[data-pilote="climat"] .cl-chaine.cl-num { list-style: none; padding-left: 0; }
+.pilote[data-pilote="climat"] .cl-phrase { margin: 12px 0 4px; padding-left: 14px; border-left: 3px solid var(--color-text-primary); font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="climat"] .cl-suite:not(:empty) { margin: 12px 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="climat"] .cl-suite p { margin: 8px 0; }
+
+/* le curseur à régler, le nombre à écrire */
+.pilote[data-pilote="climat"] .cl-regle { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 10px; align-items: end; margin-top: 12px; }
+.pilote[data-pilote="climat"] .cl-cur { display: grid; gap: 2px; min-width: 0; font-size: 0.9375rem; text-align: center; }
+.pilote[data-pilote="climat"] .cl-cur input[type="range"] { width: 100%; min-width: 0; height: 44px; accent-color: var(--color-text-primary); }
+.pilote[data-pilote="climat"] #clvalid { grid-column: 1 / -1; order: 4; }
+.pilote[data-pilote="climat"] .cl-regle #clmontre { grid-column: 1 / -1; order: 5; }
+.pilote[data-pilote="climat"] .cl-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.pilote[data-pilote="climat"] .cl-form #clmontre { order: 5; }
+.pilote[data-pilote="climat"] .cl-nb { width: 9rem; min-height: 48px; font: 700 1.0625rem var(--font-ui); padding: 4px 10px; background: var(--color-surface-base); color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+
+/* l'énoncé, les lignes d'un corrigé, un tableau */
+.pilote[data-pilote="climat"] .cl-enonce { margin-top: 12px; }
+.pilote[data-pilote="climat"] .cl-enonce p, .pilote[data-pilote="climat"] .cl-enonce ul { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="climat"] .cl-enonce ul { padding-left: 20px; list-style: disc; }
+.pilote[data-pilote="climat"] .cl-note, .pilote[data-pilote="climat"] .cl-enonce .cl-note { font-size: 0.9375rem; color: var(--color-text-secondary); }
+.pilote[data-pilote="climat"] .cl-cite { margin: 10px 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="climat"] .cl-cite p { margin: 4px 0; }
+.pilote[data-pilote="climat"] .cl-tab { width: 100%; margin: 10px 0; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.4; }
+.pilote[data-pilote="climat"] .cl-tab td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--color-border-soft); text-align: left; }
+.pilote[data-pilote="climat"] .cl-tab td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* la liste à cocher, devant la feuille de l'élève */
+.pilote[data-pilote="climat"] .cl-liste { margin: 6px 0 12px; padding: 0; list-style: none; }
+.pilote[data-pilote="climat"] .cl-liste label { display: flex; gap: 10px; align-items: center; min-height: 40px; font-size: 1rem; line-height: 1.4; cursor: pointer; }
+.pilote[data-pilote="climat"] .cl-liste input { flex: none; width: 20px; height: 20px; accent-color: var(--color-text-primary); }
+
+/* la copie, ligne à ligne : la police de l'interface, pas celle des maths */
+.pilote[data-pilote="climat"] .deriv .m.cl-ligne { font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.4; overflow: visible; white-space: normal; }
+.pilote[data-pilote="climat"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="climat"] .cl-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="climat"] .cl-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }
+
+/* le retour d'une boucle ; trois places côte à côte quand la largeur le permet */
+.pilote[data-pilote="climat"] .cl-chaine .cl-retour { list-style: none; font-weight: 700; }
+@media (min-width: 420px) { .pilote[data-pilote="climat"] .cl-trois { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pilote[data-pilote="climat"] .cl-trois .cl-choix { text-align: center; } }

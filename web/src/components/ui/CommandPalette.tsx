@@ -94,6 +94,7 @@ const MOTS_LECON: Record<string, string> = {
   "expression-genetique": "ARN transcription traduction codon",
   "genie-genetique": "OGM plasmide",
   transmission: "Mendel génétique croisement",
+  climat: "effet de serre CO2 méthane réchauffement pergélisol ozone CFC pluies acides nucléaire radioactivité déchets énergies renouvelables",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
 };

@@ -50,6 +50,7 @@ import { RESPIRATION_FERMENTATION } from "./respiration-fermentation";
 import { INTEGRATION_PARTIES } from "./integration-parties";
 import { BIOMETRIE } from "./biometrie";
 import { CYCLES } from "./cycles";
+import { CLIMAT } from "./climat";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
 
@@ -97,6 +98,7 @@ export const LECONS: CatalogueLecon[] = [
   INTEGRATION_PARTIES,
   BIOMETRIE,
   CYCLES,
+  CLIMAT,
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
 ];

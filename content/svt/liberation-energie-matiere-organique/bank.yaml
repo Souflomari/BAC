@@ -1786,7 +1786,7 @@ entries:
           **Le piège :** choisir c. Ce serait vrai **pendant** la phase S, pas à la fin.
       - id: III-1
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **III. Recopier** sur votre feuille de rédaction le numéro de chaque proposition et **écrire** devant chacun d'eux « **vrai** » ou « **faux** ». **(1 pt)**
 
@@ -1825,7 +1825,7 @@ entries:
           Réponse : **Vrai**. La technique a aussi un défaut : ses fumées peuvent polluer l'air.
       - id: III-4
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **4.** Les énergies renouvelables sont produites à partir des ressources naturelles renouvelables, tel que : le gaz naturel, le pétrole et le charbon.
         corrige_officiel: |-
@@ -2265,7 +2265,7 @@ entries:
           **Pour t'en souvenir :** avec O₂, compostage et compost ; sans O₂, méthanisation et biogaz.
       - id: I-4
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **4.** Phénomène naturel qui résulte de la rétention d'une partie des rayons infrarouges par certains gaz de l'atmosphère et qui permet de maintenir une température convenable à la vie sur terre.
         corrige_officiel: |-
@@ -2644,7 +2644,7 @@ entries:
     questions:
       - id: "1"
         points: 0.75
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **1.** En **exploitant** les données du document 1, **calculer** la différence entre la quantité des émissions de CO₂ et celle de CO₂ absorbé en 1995 et en 2015, puis **formuler** un problème scientifique en relation avec cette différence. **(0.75pt)**
         corrige_officiel: |-
@@ -2718,7 +2718,7 @@ entries:
           **Le piège :** répondre « l'océan ». L'océan est l'étape du milieu, pas la fin du trajet.
       - id: "3"
         points: 1
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **3.** En **exploitant** le document 3 et les données précédentes, **expliquer** la variation de la différence entre la quantité des émissions de CO₂ et celle de CO₂ absorbée par les océans entre 1995 et 2015. **(1pt)**
         corrige_officiel: |-
@@ -2747,7 +2747,7 @@ entries:
           **L'oubli fréquent :** décrire les deux courbes sans les relier. Le lien, c'est la **température** : elle est dans les deux figures.
       - id: "4"
         points: 1.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **Donnée 3 :** Les experts du GIEC ont proposé trois scénarios possibles de la variation de la température moyenne de la terre à l'horizon de 2100 selon les mesures prises pour l'atténuation du réchauffement climatique (document 4). Parmi ces mesures, la technique de captage et de stockage de CO₂ qui consiste à capter le CO₂ lors de sa production par les usines puis à le stocker dans les sédiments profonds. La capacité de stockage artificiel du CO₂ dans ces sédiments peut atteindre 2000 Gt.
 
@@ -3945,7 +3945,7 @@ entries:
           **L'oubli fréquent :** la cause. « Il y a trop d'algues » ne suffit pas. Écris « **suite à l'enrichissement** de l'eau en substances minérales et organiques ».
       - id: I-2
         points: 0.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **le trou d'ozone**
         corrige_officiel: |-
@@ -4030,7 +4030,7 @@ entries:
           Les champignons, eux, se nourrissent de matière **organique**, pas de matière minérale : d est faux.
       - id: III-3
         points: 0.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **3- Un élément radioactif est caractérisé par une :**
 
@@ -4053,7 +4053,7 @@ entries:
           - d : ce sont les noyaux **instables** qui se désintègrent. Un noyau stable ne bouge pas.
       - id: III-4
         points: 0.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **4 – L'ozone troposphérique :**
 
@@ -4079,7 +4079,7 @@ entries:
           **Le piège :** les réponses a et d. Elles parlent de la **couche** d'ozone, donc de celui du haut.
       - id: IV-1
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **IV. Recopiez** le numéro de chaque suggestion, et **répondez** par « **vrai** » ou « **faux** » : **(1pt)**
 
@@ -4094,7 +4094,7 @@ entries:
           La phrase est **vraie**.
       - id: IV-2
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **2-** Le méthane est un gaz à effet de serre qui provient de l'utilisation des produits chimiques dans le domaine agricole.
         corrige_officiel: |-
@@ -4135,7 +4135,7 @@ entries:
           La phrase est **vraie**.
       - id: V
         points: 1
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **V. Citez** les avantages et les dangers de l'utilisation des matières radioactives dans la production de l'énergie nucléaire. **(1 pt)**
         corrige_officiel: |-
@@ -5083,7 +5083,7 @@ entries:
           **La suite de l'histoire :** les algues meurent, des bactéries les décomposent et consomment l'O₂ de l'eau. Les poissons s'asphyxient.
       - id: I-2
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **2** — Phénomène naturel qui permet de retenir une partie de la chaleur émise par la terre dans l'atmosphère.
         corrige_officiel: |-
@@ -5105,7 +5105,7 @@ entries:
           **Pourquoi c'est grave :** s'il s'infiltre dans le sol, il pollue la nappe d'eau souterraine.
       - id: I-4
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **4** — Energies propres provenant de sources naturelles inépuisables.
         corrige_officiel: |-
@@ -5116,7 +5116,7 @@ entries:
           **Pour comparer :** le charbon et le pétrole s'épuisent. Ce sont des énergies fossiles, **non** renouvelables.
       - id: II-1
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **II. Recopier** le numéro de chaque suggestion et **écrire** devant chacun **« vrai » ou « faux » (1pt)**
 
@@ -5140,7 +5140,7 @@ entries:
           **Le piège :** croire que ce qui soigne ne pollue pas.
       - id: II-3
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **3** — Lors d'un accident nucléaire comme celui de *Tchernobyl*, des éléments radioactifs peuvent se disperser dans l'air, le sol et les eaux.
         corrige_officiel: |-
@@ -5149,7 +5149,7 @@ entries:
           L'explosion envoie des éléments radioactifs dans l'**air**. Le vent les transporte loin. La pluie les fait retomber sur le **sol** et dans les **eaux**. La phrase est **vraie**.
       - id: II-4
         points: 0.25
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **4** — L'exposition aux rayonnements ionisants, provenant de la désintégration des radioéléments, peut provoquer le cancer.
         corrige_officiel: |-
@@ -5158,7 +5158,7 @@ entries:
           Les rayonnements ionisants abîment l'**ADN** des cellules. Une mutation peut faire qu'une cellule se divise sans arrêt : c'est un **cancer**. La phrase est **vraie**.
       - id: III-1
         points: 0.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **III.** Pour chacune des propositions numérotées de 1 à 4, une seule suggestion est correcte. **Recopier** les couples (1 ; …) ; (2 ; …) ; (3 ; …) ; (4 ; …) et **écrire** dans chaque couple la lettre qui correspond à la suggestion correcte. **(2pts)**
 
@@ -5186,7 +5186,7 @@ entries:
           **Le piège :** d. C'est vrai pour l'ozone **stratosphérique**, la « couche d'ozone ».
       - id: III-2
         points: 0.5
-        revoir: sans-lecon/matieres-organiques
+        revoir: pilote/climat
         stem: |-
           **2. La production de l'énergie géothermique se base sur :**
 
