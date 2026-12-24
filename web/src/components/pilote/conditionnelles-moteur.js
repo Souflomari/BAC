@@ -135,7 +135,7 @@ const STEPS = [
     [F([2, 5]), false, "Deux rouges, oui, mais sur combien de boules ?", "Combien de boules reste-t-il ?"]]) } },
 { cle: "multiplier", beat: 3, scene: "arbre", sujet: "le long d’un chemin", set: { ...SANS, v: ["a0", "a1", "b0"] },
   text: ["3 tirages sur 5 commencent par une rouge.", "Parmi eux, 2 sur 4 continuent par une rouge.", { t: "Quelle est la probabilité d’avoir deux rouges ?", fort: true }],
-  pari: { reveal: [{ p: { ch: [0], cho: 1, w: ["c0"] }, d: 900 }, { p: { wo: 1 }, d: 600 }], apres: { tex: [["p(R_1\\cap R_2)=p(R_1)\\times p(R_2/R_1)", "p(R₁ ∩ R₂) = p(R₁) × p(R₂/R₁)"]], html: 'La leçon <a href="/pilote/denombrement">Compter un tirage</a> trouvait aussi 3/10, en comptant des paires.' }, ...VF([
+  pari: { reveal: [{ p: { ch: [0], cho: 1, w: ["c0"] }, d: 900 }, { p: { wo: 1 }, d: 600 }], apres: { tex: [["p(R_1\\cap R_2)=p(R_1)\\times p(R_2/R_1)", "p(R₁ ∩ R₂) = p(R₁) × p(R₂/R₁)"]], html: 'C’est la règle du chemin : le long d’un chemin, on multiplie. La leçon <a href="/pilote/denombrement">Compter un tirage</a> trouvait aussi 3/10, en comptant des paires.' }, ...VF([
     [F(V.rr), true, "Oui : une part d’une part, 3/5 × 2/4 = 6/20 = 3/10."],
     [F([11, 10]), false, "Tu as ajouté 3/5 et 2/4. C’est plus que 1. On prend une part d’une part : on multiplie.", "Une probabilité peut-elle dépasser 1 ?"],
     [F([2, 4]), false, "C’est vrai seulement si la première est déjà rouge.", "La première est-elle toujours rouge ?"]]) } },
@@ -155,17 +155,17 @@ const STEPS = [
     [M("\\left(\\frac13+\\frac34\\right)\\times\\left(\\frac23+\\frac14\\right)", "(1/3 + 3/4) × (2/3 + 1/4)"), false, "Les opérations sont échangées. Le long d’un chemin, on multiplie ; entre les chemins, on ajoute.", "Suis d’abord un seul chemin : U, puis rouge."]]) } },
 { cle: "rebours", beat: 3, scene: "arbre", sujet: "remonter l’arbre", set: { ...A0, a: "de", v: ["a0", "a1", ...B4, ...C4], ti: "Un dé caché, puis une urne", su: "Dé : 1 ou 2, urne U ; sinon, urne V" },
   text: ["Quelqu’un a lancé le dé sans te le montrer.", "La boule tirée est rouge.", { t: "Quelle est la probabilité qu’elle vienne de U ?", fort: true }],
-  pari: { reveal: [{ p: { ho: [1, 3], hoo: 1 }, d: 1500 }, { p: { ch: [0], cho: 1 }, d: 700 }], apres: { tex: [[`p(U/R)=\\dfrac{p(U\\cap R)}{p(R)}=${dt(V.ur)}\\div${dt([5, 12])}`, `p(U/R) = p(U ∩ R) / p(R) = (${ecr(V.ur)}) / (5/12)`]], html: "Le même geste qu’avec la boule cachée : garder ce qui reste possible. Ce calcul à rebours porte un nom : [[bayes|Bayes]]." }, ...VF([
-    [F(V.uSr), true, "Oui : 3/12 sur 5/12. Parmi les chemins rouges, la part de celui qui passe par U."],
+  pari: { reveal: [{ p: { ho: [1, 3], hoo: 1 }, d: 1500 }, { p: { ch: [0], cho: 1 }, d: 700 }], apres: { tex: [[`p(U/R)=\\dfrac{p(U\\cap R)}{p(R)}=${dt(V.ur)}\\div${dt([5, 12])}=${dt(V.uSr)}`, `p(U/R) = p(U ∩ R) / p(R) = (${ecr(V.ur)}) / (5/12) = ${ecr(V.uSr)}`]], html: "Le même geste qu’avec la boule cachée : garder ce qui reste possible. Ce calcul à rebours porte un nom : [[bayes|Bayes]]." }, ...VF([
+    [F(V.uSr), true, "Oui : le chemin rouge qui passe par U pèse 3/12, sur 5/12 pour tous les chemins rouges."],
     [F([3, 4]), false, "C’est p(R/U) : rouge sachant U. On cherche U sachant rouge.", "Que sais-tu, et que cherches-tu ?"],
     [F([1, 3]), false, "C’était vrai avant de voir la boule. U donne plus souvent une rouge : la voir te renseigne.", "Quels chemins finissent par rouge ?"]]) } },
 { cle: "portes", beat: 3, scene: "jeu", tag: "Pour aller plus loin · États-Unis, 1990", set: { ...J0, res: 0, pop: "portes", ti: "Une voiture, deux chèvres", su: "Une seule porte cache la voiture" },
   text: ["La voiture est placée au hasard. Tu choisis la porte 1.", "L’animateur sait où elle est. Il ouvre <b>toujours</b> une autre porte, avec une chèvre.", "Il te propose de changer.", { t: "Que vaut-il mieux faire ?", fort: true }],
-  pari: { reveal: [{ p: { cas: 5 }, d: 3200 }], apres: { html: "En 1990, le magazine <i>Parade</i> publie la réponse : il vaut mieux changer. Des milliers de lecteurs écrivent qu’elle est fausse, dont près de mille titulaires d’un doctorat. Elle est juste." }, ...BET([
+  pari: { reveal: [{ p: { cas: 5 }, d: 3200 }], apres: { html: "Trois cas de même chance : changer gagne dans deux. En 1990, le magazine <i>Parade</i> publie la réponse : il vaut mieux changer. Des milliers de lecteurs écrivent qu’elle est fausse, dont près de mille titulaires d’un doctorat. Elle est juste." }, ...BET([
     ["Garder sa porte", "Ta porte avait une chance sur trois au départ. Il ouvre une chèvre dans tous les cas : cela ne l’améliore pas."],
     ["Changer de porte", "Oui : ton premier choix est faux deux fois sur trois. Dans ces deux cas, changer te donne la voiture.", 1],
     ["Peu importe, c’est pareil", "Tu as recompté les portes. Mais les deux qui restent n’ont plus la même chance : il a choisi laquelle ouvrir en sachant où est la voiture."]]) } },
-{ cle: "rappel", beat: 3, scene: "jeu", sujet: "retrouver qui sort du jeu", set: { ...J0, res: 0, pop: "classe", ti: "Vingt élèves", su: "L : porte des lunettes, G : est gaucher" },
+{ cle: "rappel", beat: 3, scene: "jeu", sujet: "retrouver qui sort du jeu", set: { ...J0, res: 1, pop: "classe", ti: "Vingt élèves", su: "L : porte des lunettes, G : est gaucher" },
   text: ["Pause. Sans regarder en arrière.", "On choisit un élève au hasard : il est gaucher.", { t: "Quelle est la probabilité qu’il porte des lunettes ?", fort: true }],
   verifie: { reveal: [{ p: { hors: DROITIERS, sort: 1 }, d: 1500 }, { p: { s: GL, so: 1 }, d: 700 }], ...VF([
     [F(V.classe), true, "Oui : cinq gauchers, dont trois à lunettes."],
@@ -175,12 +175,12 @@ const STEPS = [
 /* ===== 4. une autre urne ===== */
 { cle: "rien-change", beat: 4, scene: "jeu", set: { ...J0, pop: "douze", ti: "Une nouvelle urne : douze boules", su: "Le nombre est écrit sur la boule" },
   text: ["Je tire une boule de cette urne et je la cache.", "Je te dis : « elle est rouge ».", { t: "La probabilité qu’elle porte le 1 a-t-elle changé ?", fort: true }],
-  pari: { reveal: [{ p: { hors: [6, 7, 8, 9, 10, 11], sort: 1 }, d: 1600 }, { p: { s: [0, 1], so: 1, l: ["avant : 4 sur 12", "après : 2 sur 6"], n: 2 }, d: 900 }], apres: { tex: [["p(N/R)=p(N)", "p(N/R) = p(N)"]], html: "L’information ne sert à rien : on dit que les deux événements sont [[independants|indépendants]]." }, ...BET([
+  pari: { reveal: [{ p: { hors: [6, 7, 8, 9, 10, 11], sort: 1 }, d: 1600 }, { p: { s: [0, 1], so: 1, l: ["avant : 4 sur 12", "après : 2 sur 6"], n: 2 }, d: 900 }], apres: { tex: [["p(N/R)=p(N)", "p(N/R) = p(N)"]], html: "4/12 et 2/6 valent tous les deux 1/3. L’information ne sert à rien : on dit que les deux événements sont [[independants|indépendants]]." }, ...BET([
     ["Elle a augmenté", "Avant : 4 sur 12. Après : 2 sur 6. Compare ces deux fractions."],
     ["Elle a diminué", "Il y a moins de 1, mais aussi moins de boules. Avant, 4 sur 12 ; après, 2 sur 6."],
     ["Elle n’a pas changé", "Oui : 4 sur 12, puis 2 sur 6. C’est toujours 1/3 : la couleur ne renseigne pas sur le nombre.", 1]]) } },
 { cle: "regle", beat: 4, scene: "table", sujet: "la règle du chemin, sans information utile", set: { ...T0, l: ["*p*(R) = 6/12", "*p*(N) = 4/12", "*p*(R ∩ N) = *p*(R) × *p*(N/R)"], n: 3, ti: "La même urne de douze boules", su: "En bas, la règle du chemin" },
-  text: ["Dans cette urne, « rouge » et « porte le 1 » sont indépendants.", "La règle du chemin reste vraie.", { t: "Quelle ligne donne p(R ∩ N), sans compter les boules ?", fort: true }],
+  text: ["Dans cette urne, « rouge » et « porte le 1 » sont indépendants.", "La règle du chemin est écrite en bas de la scène.", { t: "Quelle ligne donne p(R ∩ N), sans compter les boules ?", fort: true }],
   pari: { reveal: [{ p: { k: "6/12 × 4/12 = 2/12", ko: 1 }, d: 700 }], apres: { tex: [["p(A\\cap B)=p(A)\\times p(B)", "p(A ∩ B) = p(A) × p(B)"]], html: "A et B sont indépendants <b>quand</b> cette égalité est vraie. Elle suffit, et il la faut exacte." }, ...VF([
     [M(`${dt(V.r12)}\\times${dt(V.n12)}`, "6/12 × 4/12"), true, "Oui : ici p(N/R) vaut p(N). On trouve 2/12, et deux boules rouges portent bien le 1."],
     [M(`${dt(V.r12)}\\times${dt(V.rn12)}`, "6/12 × 2/12"), false, "2/12, c’est déjà « rouge et 1 à la fois ». Il faut la part des 1 parmi les rouges.", "Dans cette urne, savoir « rouge » change-t-il la probabilité du 1 ?"],
@@ -190,7 +190,7 @@ const STEPS = [
   pari: { reveal: [{ p: { s: RUN, so: 1 }, d: 700 }, { p: { l: ["*p*(R) = 6/10    et    *p*(N) = 5/10", "*p*(R ∩ N) = 4/10, le produit donne 3/10"], n: 2 }, d: 700 }], apres: { html: "Le test : trois nombres, un produit, une comparaison, une phrase. Comparer p(A/B) et p(A) convient aussi. Au bac des sciences expérimentales, cette question vaut 0,5 point en 2018 au rattrapage, en 2024 et en 2025." }, ...VF([
     [`Pas indépendants, car ${M("{p(R\\cap N)}\\neq {p(R)\\times p(N)}", "p(R ∩ N) ≠ p(R) × p(N)")}`, true, "Oui : quatre boules sur dix d’un côté, 3/10 de l’autre."],
     [`Indépendants, car ${M("{p(R\\cap N)}={p(R)\\times p(N)}", "p(R ∩ N) = p(R) × p(N)")}`, false, "Tu as supposé l’égalité. Quatre boules sont rouges et portent le 1, pas trois.", "Obtiens p(R ∩ N) en comptant, sans le produit."],
-    [`Indépendants, car ${M("{p(R\\cap N)\\neq 0}", "p(R ∩ N) ≠ 0")}`, false, "Pouvoir arriver ensemble ne suffit pas. Compare les nombres.", "Obtiens p(R ∩ N) en comptant, puis compare au produit."]]) } },
+    [`Pas indépendants, car ${M("{p(R\\cap N)\\neq 0}", "p(R ∩ N) ≠ 0")}`, false, "Cette raison dit seulement qu’ils peuvent arriver ensemble. Elle ne dit rien de l’indépendance.", "Obtiens p(R ∩ N) en comptant, puis compare au produit."]]) } },
 { cle: "incompatibles", beat: 4, scene: "jeu", set: { ...D0 },
   text: ["Une seule boule tirée. R : elle est rouge. B : elle est bleue.", "R et B ne peuvent pas arriver ensemble.", { t: "R et B sont-ils indépendants ?", fort: true }],
   pari: { reveal: [{ p: { hors: ROUGES, sort: 1 }, d: 1500 }], apres: { tex: [["\\text{incompatibles : }p(A\\cap B)=0", "incompatibles : p(A ∩ B) = 0"], ["\\text{indépendants : }p(A\\cap B)=p(A)\\times p(B)", "indépendants : p(A ∩ B) = p(A) × p(B)"]], html: "Deux mots, deux questions. [[incompatibles|Incompatibles]] : peuvent-ils arriver ensemble ? Indépendants : l’un renseigne-t-il sur l’autre ?" }, ...BET([
@@ -212,7 +212,7 @@ const STEPS = [
     ["Multiplier p(A) par p(B)", false, "Ce serait vrai s’ils étaient indépendants. C’est justement la question d’après.", "Sait-on déjà qu’ils sont indépendants ?"],
     ["Regarder si A et B sont indépendants", false, "Pour le savoir, il faut déjà p(A∩B).", "De quoi a-t-on besoin pour tester l’indépendance ?"]]) } },
 { cle: "bac-inter", beat: 5, scene: "jeu", tag: TAG18, sujet: "compter A∩B", set: { ...J18 },
-  text: ["Couleurs différentes <b>et</b> même nombre.", "Il y a 66 tirages en tout.", { t: "Quelles paires de boules conviennent ?", fort: true }],
+  text: ["Couleurs différentes <b>et</b> même nombre.", `Il y a ${M("C_{12}^{2}=66", "C(12,2) = 66")} tirages en tout.`, { t: "Quelles paires de boules conviennent ?", fort: true }],
   pari: { reveal: [{ p: { s: [3, 4, 5, 6, 7, 8, 9, 10, 11], so: 1 }, d: 900 }, { p: { l: ["3 × 6 = 18 paires"], n: 1 }, d: 600 }], apres: { tex: [[`p(A\\cap B)=${dt([18, 66])}=${dt([3, 11])}`, "p(A ∩ B) = 18/66 = 3/11"]] }, ...VF([
     ["Une rouge portant 2, et une verte", true, "Oui : les vertes portent toutes le 2."],
     ["Une rouge au choix, et une verte", false, "C’est B. Une rouge portant 1 avec une verte n’a pas le même nombre.", "Quel nombre portent les vertes ?"],
@@ -233,21 +233,21 @@ const STEPS = [
     [QO([3, 11], [13, 22]), false, "Tu as divisé par p(A). C’est B que l’on sait.", "Quel événement suit « Sachant que » ?"],
     [QO([13, 22], [6, 11]), false, "La barre de p(A/B) ne dit pas de diviser p(A) par p(B). On trouverait plus que 1.", "Parmi les tirages de B, lesquels comptes-tu en haut ?"]]) } },
 { cle: "seul-branche", beat: 5, scene: "arbre", tag: TAG23, sujet: "l’urne change selon la première boule", set: { ...N23, v: ["a0", "a1", "a2"] }, html: () => enonce(...E23),
-  text: ["Un second exercice, plus seul. D’abord, une branche de son arbre.", "La première boule porte le 1. Elle passe dans l’autre urne.", { t: "Quelle est la probabilité que la seconde porte le 2 ?", fort: true }],
+  text: ["Un second exercice : cette fois, tu travailles sans aide.", "La première boule porte le 1. Elle passe dans l’autre urne.", { t: "Quelle est la probabilité que la seconde porte le 2 ?", fort: true }],
   pari: { reveal: [{ p: { w: ["b1"], wo: 1 }, d: 800 }], ...VF([
     [F([2, 6]), true, `Oui : ${U2} a maintenant six boules, dont deux portent le 2.`],
     [F([2, 5]), false, `${U2} a reçu une boule.`, `Combien de boules dans ${U2} maintenant ?`],
     [F([3, 6]), false, "La boule ajoutée porte le 1, pas le 2.", `Écris le nouveau contenu de ${U2}.`]]) } },
 { cle: "seul-b", beat: 5, scene: "arbre", tag: TAG23, sujet: "les chemins d’un produit", set: { ...N23, z: 1, v: ["a0", "a1", "a2", "b1"], su: "U_{1} : 0 0 1 1 1 2, et U_{2} : 1 1 1 2 2" },
-  text: ["B : « le produit <i>ab</i> est égal à 2 ».", `Question 1 b) : « Montrer que ${M("p(B)=\\dfrac{1}{4}", "p(B) = 1/4")} ».`, { t: "Quelle ligne est juste ?", fort: true }],
+  text: ["<i>a</i> : nombre de la première boule ; <i>b</i> : nombre de la seconde. B : « le produit <i>ab</i> est égal à 2 ».", `Question 1 b) : « Montrer que ${M("p(B)=\\dfrac{1}{4}", "p(B) = 1/4")} ».`, { t: "Quelle ligne est juste ?", fort: true }],
   pari: { reveal: [{ p: { w: ["b0", "b2", "b3", "c1", "c2"], wo: 1 }, d: 900 }, { p: { ch: [1, 2], cho: 1 }, d: 800 }], apres: { tex: [[`p(B)=${dt([6, 36])}+${dt([3, 36])}=${dt([9, 36])}=${dt([1, 4])}`, "p(B) = 6/36 + 3/36 = 9/36 = 1/4"]] }, ...VF([
     [M("\\frac36\\times\\frac26+\\frac16\\times\\frac36", "3/6 × 2/6 + 1/6 × 3/6"), true, "Oui : 1 puis 2, ou bien 2 puis 1."],
     [M("\\frac36\\times\\frac26+\\frac16\\times\\frac46", "3/6 × 2/6 + 1/6 × 4/6"), false, `Dans le second chemin, la boule passée porte le 2. ${U2} garde trois boules portant 1.`, `Écris le contenu de ${U2} après avoir reçu un 2.`],
     [M("\\frac36\\times\\frac26+\\frac16\\times\\frac35", "3/6 × 2/6 + 1/6 × 3/5"), false, `Dans le second chemin aussi, ${U2} a reçu une boule : elle en contient six.`, `Combien de boules dans ${U2} au second tirage ?`]]) } },
 { cle: "seul-sachant", beat: 5, scene: "arbre", tag: TAG23, sujet: "A sachant B, dans l’arbre", set: { ...N23, z: 1, v: ["a0", "a1", "a2", ...B4, "c1", "c2"], ch: [1, 2], cho: 1, su: "En couleur, les deux chemins de B" },
   text: [`Question 2 : « Calculer ${p("A/B")} ; probabilité de l’événement A sachant que l’événement B est réalisé. »`, `A : « la boule tirée de l’urne ${U1} porte le nombre 1 ».`, { t: "Que trouves-tu ?", fort: true }],
-  pari: { reveal: [{ p: { ho: [0, 3], hoo: 1 }, d: 1200 }], apres: { tex: [[`p(A/B)=\\dfrac{p(A\\cap B)}{p(B)}=${dt([6, 36])}\\div${dt([9, 36])}`, "p(A/B) = p(A ∩ B) / p(B) = (6/36) / (9/36)"]] }, ...VF([
-    [F(V.aSb23), true, "Oui : 6 sur 9. Des deux chemins de B, celui qui commence par 1 pèse le double."],
+  pari: { reveal: [{ p: { ho: [0, 3], hoo: 1 }, d: 1200 }], apres: { tex: [[`p(A/B)=\\dfrac{p(A\\cap B)}{p(B)}=${dt([6, 36])}\\div${dt([9, 36])}=${dt([2, 3])}`, "p(A/B) = p(A ∩ B) / p(B) = (6/36) / (9/36) = 2/3"]] }, ...VF([
+    [F(V.aSb23), true, "Oui : le chemin qui commence par 1 pèse 6/36, sur 9/36 pour les deux chemins de B."],
     [FR(V.bSa23), false, "C’est p(B/A), la branche de l’arbre. On te demande l’inverse.", "Que sais-tu : la première boule, ou le produit ?"],
     [FR(V.c12), false, "C’est p(A∩B), le bout d’un seul chemin. Il reste à diviser par p(B).", "Rapporte ce chemin à tous ceux qui donnent 2."]]) } },
 { cle: "seul-inter", beat: 5, scene: "jeu", tag: TAG22, sujet: "compter A∩B, sans arbre", set: { ...J0, pop: "r22", ti: "L’urne du sujet", su: `${V.t22} tirages possibles` }, html: () => enonce(E22),
@@ -258,8 +258,8 @@ const STEPS = [
     ["60", false, "4 × 3 × 5 compte chaque paire de rouges deux fois.", "Le tirage est simultané : l’ordre des deux rouges compte-t-il ?"]]) } },
 { cle: "seul-court", beat: 5, scene: "jeu", tag: TAG22, sujet: "A sachant B, en comptant", set: { ...J0, pop: "r22", ti: "L’urne du sujet", su: "A : deux rouges. B : une verte", l: ["A∩B : 30 tirages sur 220", "*p*(A) = 12/55    et    *p*(B) = 21/44"], n: 2 },
   text: [`Question 1 b) : « Calculer ${p("A/B")} ».`, "Cherche sur ta feuille avant de choisir.", { t: "Que trouves-tu ?", fort: true }],
-  pari: { apres: { tex: [[`p(A/B)=\\dfrac{30}{5\\times C_{7}^{2}}=\\dfrac{30}{105}`, "p(A/B) = 30/(5 × C(7,2)) = 30/105"]], html: "Par la formule, le même résultat : 3/22 divisé par 21/44." }, ...VF([
-    [FR(V.aSb22), true, "Oui : B a 5 × 21 = 105 tirages, une verte et deux autres. On trouve 30 sur 105."],
+  pari: { apres: { tex: [[`p(A/B)=\\dfrac{30}{5\\times C_{7}^{2}}=\\dfrac{30}{105}=\\dfrac{2}{7}`, "p(A/B) = 30/(5 × C(7,2)) = 30/105 = 2/7"]], html: "Par la formule, le même résultat : 3/22 divisé par 21/44." }, ...VF([
+    [FR(V.aSb22), true, "Oui : 5 choix pour la verte, puis 21 paires parmi les sept boules qui ne sont pas vertes. B a 105 tirages, et 30 conviennent."],
     [FR(V.bSa22), false, "Tu as divisé par p(A). C’est p(B/A).", "Quel événement est écrit après la barre ?"],
     [FR(V.i22), false, "C’est p(A∩B) : 30 tirages sur 220.", "Combien de tirages réalisent B ?"]]) } },
 { cle: "seul-indep", beat: 5, scene: "table", tag: TAG22, sujet: "conclure avec p(A/B)", set: { ...T0, l: ["*p*(A/B) = 2/7", "*p*(A) = 12/55", "*p*(B) = 21/44"], n: 3, ti: "Ce que l’on sait", su: "A : deux rouges, B : une verte" },

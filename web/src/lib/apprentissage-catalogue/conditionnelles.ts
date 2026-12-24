@@ -47,7 +47,7 @@ export const CONDITIONNELLES: CatalogueLecon = {
     rappel: { capacites: CON, juste: 0, options: [{ t: "3/5", e: "aucune" }, { t: "3/8", e: "cond.sens-echange" }, { t: "8/20", e: "cond.univers-garde" }] },
     "rien-change": { capacites: [], juste: null, options: [{ t: "Elle a augmenté", e: "aucune" }, { t: "Elle a diminué", e: "aucune" }, { t: "Elle n’a pas changé", e: "aucune" }] },
     regle: { capacites: IND, juste: 0, options: [{ t: "6/12 × 4/12", e: "aucune" }, { t: "6/12 × 2/12", e: "cond.inter-sachant" }, { t: "6/12 × 4/6", e: "aucune" }] },
-    produit: { capacites: IND, juste: 0, options: [{ t: "Pas indépendants, car p(R ∩ N) ≠", e: "aucune" }, { t: "Indépendants, car p(R ∩ N) = p(R", e: "cond.produit-suppose" }, { t: "Indépendants, car p(R ∩ N) ≠ 0", e: "cond.independants-incompatibles" }] },
+    produit: { capacites: IND, juste: 0, options: [{ t: "Pas indépendants, car p(R ∩ N) ≠", e: "aucune" }, { t: "Indépendants, car p(R ∩ N) = p(R", e: "cond.produit-suppose" }, { t: "Pas indépendants, car p(R ∩ N) ≠", e: "cond.independants-incompatibles" }] },
     incompatibles: { capacites: [], juste: null, options: [{ t: "Indépendants : ils n’ont rien en", e: "aucune" }, { t: "Pas indépendants : l’un interdit", e: "aucune" }, { t: "Cela dépend du nombre de boules", e: "aucune" }] },
     remise: { capacites: IND, juste: 0, options: [{ t: "9/25", e: "aucune" }, { t: "3/10", e: "den.remise-confondue" }, { t: "9/20", e: "den.remise-confondue" }] },
     "bac-geste": { capacites: PRO, juste: 0, options: [{ t: "Traduire « A∩B » en français", e: "aucune" }, { t: "Multiplier p(A) par p(B)", e: "cond.produit-suppose" }, { t: "Regarder si A et B sont indépend", e: "aucune" }] },

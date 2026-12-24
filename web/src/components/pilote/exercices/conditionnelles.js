@@ -100,9 +100,9 @@ export const EXERCICES = [
         ? [[TI, `Ce serait : ${pc(x)} ${P.desI}. Ici, c’est ${pc(x)} de l’ensemble.`, E.inter], [IT, `Ce serait : ${pc(x)} de ${P.ceux} qui ${P.sT}. Ici, c’est ${pc(x)} de l’ensemble.`, E.inter]]
         : [[IT, "C’est l’autre sens. Le groupe dont on prend une part va après la barre.", E.sens], [X, `Ce serait : ${pc(x)} de l’ensemble. Ici, on regarde un seul groupe.`, E.inter]], `${pc(x)} de qui ? Cherche le groupe dont on prend une part.`);
       const q2 = deux
-        ? proba(`${P.saitI} Quelle est la probabilité que ${P.qT} ?`, pc_, [[pK, `C’est $p(${I}\\cap ${T})$. Il reste à le rapporter à $p(${I})$.`, E.inter], [[k, t], `Tu as divisé par $p(${T})$. L’information, c’est $${I}$.`, E.sens], [[t, i], `La barre ne dit pas de diviser $p(${T})$ par $p(${I})$. En haut, il faut les deux à la fois.`, E.barre], [fois(pK, pI), "Tu as multiplié. Pour trouver un « sachant », on divise.", E.chemin]], "Écris-la d’abord en notation. Que sait-on ? Cela va en bas.")
+        ? proba(`${P.saitI} Quelle est la probabilité que ${P.qT} ?`, pc_, [[pK, `C’est $p(${I}\\cap ${T})$. Il reste à le rapporter à $p(${I})$.`, E.inter], [[k, t], `Tu as divisé par $p(${T})$. L’information, c’est $${I}$.`, E.sens], [[t, i], `La barre ne dit pas de diviser $p(${T})$ par $p(${I})$. En haut, il faut les deux à la fois.`, E.barre], [fois(pK, pI), "Tu as multiplié. Pour trouver un « sachant », on divise.", E.chemin]], "Écris-la d’abord en notation. Ce que l’on sait va après la barre, puis en bas de la fraction.")
         : proba(`Quelle est la probabilité que ${P.q2} ?`, pK, [[pc_, "C’est une part d’un seul groupe. On veut une part de l’ensemble.", E.inter], [plus(pI, pc_), "Tu as ajouté. On prend une part d’une part : on multiplie.", E.chemin], [fois(pI, pT), `Tu as multiplié $p(${I})$ par $p(${T})$, comme si l’un ne renseignait pas sur l’autre.`, E.produit], [[c, i], "Tu as divisé. On prend une part d’une part : on multiplie.", E.chemin]], "Imagine cent cas. Combien sont dans le premier groupe ? Quelle part de ceux-là convient ?");
-      const q3 = proba(`${P.saitT} Quelle est la probabilité que ${P.qI} ?`, [k, t], [[pc_, `C’est $p(${T}/${I})$, l’autre sens.`, E.sens], [pK, `C’est $p(${I}\\cap ${T})$. Il reste à le rapporter à $p(${T})$.`, E.inter], [[i, t], `La barre ne dit pas de diviser $p(${I})$ par $p(${T})$. En haut, il faut les deux à la fois.`, E.barre], [pI, "C’était vrai avant l’information.", E.univers]], "Écris-la d’abord en notation. Que sait-on ? Cela va en bas.");
+      const q3 = proba(`${P.saitT} Quelle est la probabilité que ${P.qI} ?`, [k, t], [[pc_, `C’est $p(${T}/${I})$, l’autre sens.`, E.sens], [pK, `C’est $p(${I}\\cap ${T})$. Il reste à le rapporter à $p(${T})$.`, E.inter], [[i, t], `La barre ne dit pas de diviser $p(${I})$ par $p(${T})$. En haut, il faut les deux à la fois.`, E.barre], [pI, "C’était vrai avant l’information.", E.univers]], "Écris-la d’abord en notation. Ce que l’on sait va après la barre, puis en bas de la fraction.");
       return {
         enonce, questions: [q1, q2, q3],
         correction: [
@@ -221,12 +221,12 @@ export const EXERCICES = [
       const tI = i ? fr(pI) : "0", OUI = "Ils sont indépendants", INC = "Ils sont incompatibles", NI = "Ils ne sont ni l’un, ni l’autre";
       const bonne = cas === "oui" ? OUI : cas === "incomp" ? INC : NI;
       const F = {
-        [OUI]: [OUI, cas === "incomp" ? "Rien en commun, c’est l’autre mot. Savoir que $B$ est réalisé dit tout sur $A$." : cas === "proche" ? "Les deux nombres sont proches, mais pas égaux. Compare les fractions exactes." : "Le produit et l’intersection ne sont pas égaux.", cas === "incomp" ? E.incomp : cas === "proche" ? E.arrondi : E.produit],
+        [OUI]: [OUI, cas === "incomp" ? "Ils n’arrivent jamais ensemble : cela s’appelle « incompatibles ». Savoir que $B$ est réalisé dit tout sur $A$." : cas === "proche" ? "Les deux nombres sont proches, mais pas égaux. Compare les fractions exactes." : "Le produit et l’intersection ne sont pas égaux.", cas === "incomp" ? E.incomp : cas === "proche" ? E.arrondi : E.produit],
         [INC]: [INC, "Incompatibles veut dire : ils n’arrivent jamais ensemble. Ici, $p(A\\cap B)$ n’est pas nul.", E.incomp],
         [NI]: [NI, cas === "oui" ? "Compare encore : le produit et l’intersection sont égaux." : "Regarde $p(A\\cap B)$ : peuvent-ils arriver ensemble ?", cas === "oui" ? E.arrondi : E.incomp],
       };
       return {
-        enonce: `<p>Pour deux événements $A$ et $B$ d’une même expérience, on donne :</p><p>\${p(A)}=${fr(pA)}$, \${p(B)}=${fr(pB)}$ et \${p(A\\cap B)}=${tI}$.</p>`,
+        enonce: `<p>Pour deux événements $A$ et $B$ d’une même expérience, on donne :</p><p>\${p(A)}=${fr(pA)}$</p><p>\${p(B)}=${fr(pB)}$</p><p>\${p(A\\cap B)}=${tI}$</p>`,
         questions: [
           proba("Que vaut $p(A)\\times p(B)$ ?", Pr, [[plus(pA, pB), "Tu as ajouté. On demande un produit.", E.chemin], [pI, "C’est $p(A\\cap B)$. Calcule le produit sans le supposer égal.", E.produit]], "Multiplie les deux hauts, puis les deux bas."),
           qcm(h, "Que dis-tu de $A$ et $B$ ?", bonne, [OUI, INC, NI].filter((x) => x !== bonne).map((x) => F[x]), "Deux questions : l’intersection est-elle nulle ? Est-elle égale au produit ?"),
@@ -234,7 +234,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `p(A)\\times p(B)=${fr(pA)}\\times${fr(pB)}=${frS(Pr)}`, r: "D’abord le produit." },
-          { tex: ind || !i ? ind ? `${tI}=p(A)\\times p(B)` : `${tI}\\neq${fr(red(Pr))}` : `p(A\\cap B)=${fr([cI, cD])}\\neq${fr([cP, cD])}`, r: cas === "oui" ? "L’intersection est égale au produit : $A$ et $B$ sont indépendants." : cas === "incomp" ? "L’intersection est nulle : $A$ et $B$ sont incompatibles. Elle n’est pas égale au produit : ils ne sont pas indépendants." : `${cas === "proche" ? "L’intersection est proche du produit, mais elle n’est pas égale." : "L’intersection n’est pas égale au produit."} Elle n’est pas nulle non plus : ni indépendants, ni incompatibles.` },
+          { tex: ind || !i ? ind ? `p(A\\cap B)=${tI}=p(A)\\times p(B)` : `p(A\\cap B)=${tI}\\neq${fr(red(Pr))}` : `p(A\\cap B)=${fr([cI, cD])}\\neq${fr([cP, cD])}`, r: cas === "oui" ? "L’intersection est égale au produit : $A$ et $B$ sont indépendants." : cas === "incomp" ? "L’intersection est nulle : $A$ et $B$ sont incompatibles. Elle n’est pas égale au produit : ils ne sont pas indépendants." : `${cas === "proche" ? "L’intersection est proche du produit, mais elle n’est pas égale." : "L’intersection n’est pas égale au produit."} Elle n’est pas nulle non plus : ni indépendants, ni incompatibles.` },
           { tex: `p(A/B)=\\dfrac{p(A\\cap B)}{p(B)}=${i ? `${fr(pI)}\\div${fr(pB)}=${fr(red(AB))}` : "0"}`, r: cas === "oui" ? "On retrouve $p(A)$ : savoir $B$ ne change rien." : cas === "incomp" ? "Quand $B$ est réalisé, $A$ ne peut plus l’être." : "Ce n’est pas $p(A)$ : savoir $B$ change la probabilité de $A$." },
         ],
       };

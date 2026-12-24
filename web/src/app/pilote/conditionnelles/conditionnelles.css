@@ -5,6 +5,7 @@
 .pilote[data-pilote="conditionnelles"] [data-pilote-scene] .cd-f { font-weight: 600; }
 .pilote[data-pilote="conditionnelles"] [data-pilote-scene] .cd-p { font-weight: 400; }
 .pilote[data-pilote="conditionnelles"] [data-pilote-scene] .cd-boule { stroke: var(--st-ink); stroke-width: 2.5; }
+.pilote[data-pilote="conditionnelles"] [data-pilote-scene] .cd-fond { fill: var(--st-bg); stroke: none; }
 .pilote[data-pilote="conditionnelles"] [data-pilote-scene] .cd-cadre { stroke: var(--st-ink); stroke-width: 2; }
 .pilote[data-pilote="conditionnelles"] [data-pilote-scene] .cd-cadre.hl-a { stroke: var(--st-a); stroke-width: 4; }
 

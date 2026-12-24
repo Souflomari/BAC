@@ -396,3 +396,7 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **`retour`** : « le tien aussi » pouvait se lire « tu n'es pas la malade ». L'élève est redit pris au hasard parmi les cent.
 - **`regle`** : la scène montre la règle avec son signe × ; les leurres « + » et « ÷ » tombaient sans rien savoir. Ils portent maintenant sur la valeur de p(N/R).
 - **`seul-b`** : un leurre contredisait la branche écrite juste avant ; l'erreur est passée dans le second chemin.
+- **`rien-change`, `portes`, `multiplier`** : l'égalité 4/12 = 2/6, la raison des trois cas et le nom « règle du chemin » sont écrits dans la suite commune, donc lus aussi après une erreur.
+- **`produit`** : la bonne option était la seule « pas indépendants » ; un leurre porte la même conclusion avec une mauvaise raison.
+- **Exercices** : G6 est coupé en deux, `type-bac` (couleur et nombre, un tirage sur trois indépendant) et `type-bac-sm` (l'urne change selon la première boule, SM seulement). Dans `traduire`, les questions b et c sont posées en mots : en notation, elles donnaient a par élimination.
+- **Laissé** : la question avant l'énoncé du sujet, et le bas des fractions rogné dans les corrections d'exercices (`.exos-f`). Les deux viennent du code commun à toutes les leçons.

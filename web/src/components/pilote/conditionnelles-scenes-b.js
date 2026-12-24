@@ -38,14 +38,14 @@ export function scenesB(ctx, O) {
       E("circle", { cx: X0, cy: 352, r: 9, class: "s-ink" }, g);
       const noeud = () => { const G = E("g", {}, g); E("circle", { r: 34, class: "cell cd-boule" }, G); return { G, t: fx(G, 0, 12, "", "s-ink cd-f", "middle", 36) }; };
       this.na = [0, 1, 2].map(noeud); this.nb = [0, 1, 2, 3].map(noeud);
-      const cadre = () => { const G = E("g", {}, g); return { G, r: E("rect", { x: -CW / 2, y: -CH / 2, width: CW, height: CH, rx: 6, class: "cell cd-cadre" }, G), t: fx(G, 0, 12, "", "s-ink cd-f", "middle", 36) }; };
+      const cadre = () => { const G = E("g", {}, g); E("rect", { x: -CW / 2, y: -CH / 2, width: CW, height: CH, rx: 6, class: "cd-fond" }, G); return { G, r: E("rect", { x: -CW / 2, y: -CH / 2, width: CW, height: CH, rx: 6, class: "cell cd-cadre" }, G), t: fx(G, 0, 12, "", "s-ink cd-f", "middle", 36) }; };
       this.c = {}; [["a", 3], ["b", 4], ["c", 4]].forEach(([k, n]) => { for (let i = 0; i < n; i++) this.c[k + i] = cadre(); });
       this.z = fx(g, X1 + 54, 172, "ici, le produit vaut 0", "s-dim cd-f", "start", 32);
       this.K = fx(g, 500, 632, "", "s-ink cd-f", "middle", 36);
     },
     render() {
       const p = this.p, def = ARBRES[p.a] || ARBRES.sans, trois = def.length === 3, Y = trois ? Y2.trois : Y2.deux, C = CADRES[p.a] || CADRES.sans;
-      this.T.set(p.ti, p.su); show(this.z, trois ? u01(p.z) : 0); setFx(this.K, p.l); show(this.K, u01(p.lo));
+      this.T.set(p.ti, p.su); show(this.z, trois ? u01(p.z) * (p.ho.length ? 1 - u01(p.hoo) : 1) : 0); setFx(this.K, p.l); show(this.K, u01(p.lo));
       const cho = u01(p.cho), hoo = u01(p.hoo), parent = [], noms = []; let k = 0;
       def.forEach(([, , L], i) => (L || []).forEach(([nom]) => { parent[k] = i; noms[k++] = nom; }));
       const dans = (L, i) => L.some((j) => parent[j] === i);
@@ -57,9 +57,10 @@ export function scenesB(ctx, O) {
       };
       this.na.forEach((n, i) => {
         const d = def[i], y = Y.a[i]; show(n.G, d ? 1 : 0); show(this.la[i], 0); show(this.c[`a${i}`].G, 0); if (!d) return;
+        const o = !(d[2] || []).length && p.ho.length ? 1 - hoo : 1; show(n.G, o); // une branche sans suite sort avec les autres
         const on = cho > 0.02 && dans(p.ch, i);
         n.G.setAttribute("transform", `translate(${X1} ${y})`); setFx(n.t, d[0]);
-        seg(this.la[i], X0, Y.r, X1 - 34, y, on, 1); poser(`a${i}`, (X0 + X1) / 2 + 6, (Y.r + y) / 2, false, 1);
+        seg(this.la[i], X0, Y.r, X1 - 34, y, on, o); poser(`a${i}`, (X0 + X1) / 2 + 6, (Y.r + y) / 2, false, o);
       });
       this.nb.forEach((n, j) => {
         const i = parent[j], y = Y.b[j], on = cho > 0.02 && p.ch.includes(j), o = p.ho.includes(j) ? 1 - hoo : 1;
