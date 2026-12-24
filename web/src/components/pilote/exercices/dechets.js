@@ -76,26 +76,26 @@ const ex1 = {
 const ex2 = {
   id: "comparer-lieux", titre: "Comparer trois lieux, puis déduire", niveau: 1, capacites: cap(4, 2), erreurs: [X.crit, X.lu],
   gen(h) {
-    const noms = h.pick([["Ville A", "Ville B", "Ville C"], ["Quartier 1", "Quartier 2", "Quartier 3"]]), fort = h.int(0, 2);
+    const noms = h.pick([["Ville A", "Ville B", "Ville C"], ["Quartier 1", "Quartier 2", "Quartier 3"]]), dans = noms[0][0] === "V" ? "dans la v" : "dans le q", fort = h.int(0, 2);
     const mo = [0, 1, 2].map((i) => (i === fort ? h.int(68, 82) : 0)), hu = [0, 1, 2].map((i) => (i === fort ? h.int(55, 65) : 0)); const pe = h.melange([h.int(16, 24), h.int(28, 36)]), ph = h.melange([h.int(25, 30), h.int(33, 40)]);
     [0, 1, 2].filter((i) => i !== fort).forEach((i, k) => { mo[i] = pe[k]; hu[i] = ph[k]; });
-    const [b, c] = [0, 1, 2].filter((i) => i !== fort), F = noms[fort];
+    const [b, c] = [0, 1, 2].filter((i) => i !== fort), ou = (i) => dans + noms[i].slice(1), F = ou(fort);
     return {
       enonce: `Voici le taux de matière organique et le taux d’humidité des ordures ménagères de trois lieux (données inventées).`,
       figure: barres(noms.map((n, i) => [n, mo[i], hu[i]]), ["matière organique", "humidité"]),
       questions: [
         qcm(h, "Quelle phrase compare la matière organique des trois lieux ?", [
-          [`Elle est plus abondante pour ${F} (${pc(mo[fort])}) que pour ${noms[b]} (${pc(mo[b])}) et ${noms[c]} (${pc(mo[c])})`, 1],
-          [`Elle est de ${pc(mo[fort])} pour ${F}, de ${pc(mo[b])} pour ${noms[b]}, et de ${pc(mo[c])} pour ${noms[c]}`, 0, "Trois valeurs côte à côte. Il manque le mot qui compare : plus, moins, autant.", X.lu],
-          [`Elle est plus abondante pour ${F} (${pc(hu[fort])}) que pour ${noms[b]} (${pc(hu[b])}) et ${noms[c]} (${pc(hu[c])})`, 0, "La phrase est bien faite, mais ces valeurs sont celles de l’humidité.", X.crit],
+          [`Elle est plus abondante ${F} (${pc(mo[fort])}) que ${ou(b)} (${pc(mo[b])}) et ${ou(c)} (${pc(mo[c])})`, 1],
+          [`Elle est de ${pc(mo[fort])} ${F}, de ${pc(mo[b])} ${ou(b)}, et de ${pc(mo[c])} ${ou(c)}`, 0, "Trois valeurs côte à côte. Il manque le mot qui compare : plus, moins, autant.", X.lu],
+          [`Elle est plus abondante ${F} (${pc(hu[fort])}) que ${ou(b)} (${pc(hu[b])}) et ${ou(c)} (${pc(hu[c])})`, 0, "La phrase est bien faite, mais ces valeurs sont celles de l’humidité.", X.crit],
         ], "Une comparaison garde la même grandeur, et dit où elle est la plus forte."),
-        qcm(h, `Que peut-on déduire pour les ordures : ${F} ?`, [
+        qcm(h, `Que peut-on déduire des ordures jetées ${F} ?`, [
           ["Elles sont humides et riches en matière organique", 1],
           [`Elles ont ${pc(mo[fort])} de matière organique et ${pc(hu[fort])} d’eau`, 0, "Ce sont encore les valeurs lues. Dis ce qu’elles montrent.", X.lu],
           ["Elles sont plus lourdes que celles des deux autres lieux", 0, "Le document donne des taux, pas des tonnes.", X.crit],
         ], "Déduire, c’est dire ce que les nombres montrent, sans leur ajouter rien."),
       ],
-      correction: [{ t: `La matière organique est plus abondante pour ${F} (${pc(mo[fort])}) que pour ${noms[b]} (${pc(mo[b])}) et ${noms[c]} (${pc(mo[c])}).` }, { t: `L’humidité aussi est plus élevée pour ${F} : ${pc(hu[fort])}, contre ${pc(hu[b])} et ${pc(hu[c])}.` }, { t: "Déduction : ces ordures sont riches en matière organique, et humides." }],
+      correction: [{ t: `La matière organique est plus abondante ${F} (${pc(mo[fort])}) que ${ou(b)} (${pc(mo[b])}) et ${ou(c)} (${pc(mo[c])}).` }, { t: `L’humidité aussi est plus élevée ${F} : ${pc(hu[fort])}, contre ${pc(hu[b])} et ${pc(hu[c])}.` }, { t: "Déduction : ces ordures sont riches en matière organique, et humides." }],
     };
   },
 };
@@ -187,12 +187,12 @@ const ex6 = {
   id: "exercice-type", titre: "Un lixiviat dans deux bacs", niveau: 3, capacites: cap(4, 5, 6, 7), erreurs: [X.crit, X.lu, X.maillon, X.o2],
   gen(h) {
     const D0 = h.pick([20000, 30000, 40000]), max = 50000, k1 = h.pick([0.06, 0.07, 0.08]), k2 = h.pick([0.012, 0.015, 0.018]), t = h.pick([10, 20]), v = (k) => Math.round((D0 * Math.exp(-k * t)) / 100) * 100;
-    const a = v(k1), b = v(k2), tol = { rel: 0.13 };
+    const a = v(k1), b = v(k2), tol = (x) => ({ abs: Math.max(1500, 0.13 * x) }); // au moins 1 500 mg/L : ce qu’on lit au téléphone
     return {
       enonce: `On verse un même lixiviat dans deux bacs. On envoie de l’air dans le bac 1. Le bac 2 est le témoin. On suit la DBO₅ pendant 60 jours (données inventées, sur le modèle du sujet 2018 rattrapage).`,
       figure: courbes(D0, k1, k2, max, "DBO₅"),
       questions: [
-        { type: "nombre", q: `Lis la DBO₅ du bac 1 au jour ${t}.`, reponse: a, tol, unite: "mg/L", indice: `Monte depuis ${t} jours jusqu’au trait plein, puis va à gauche.`, pieges: [{ v: b, fb: "Tu as lu les tirets : c’est le bac 2.", erreur: X.crit }] },
+        { type: "nombre", q: `Lis la DBO₅ du bac 1 au jour ${t}.`, reponse: a, tol: tol(a), unite: "mg/L", indice: `Monte depuis ${t} jours jusqu’au trait plein, puis va à gauche.`, pieges: [{ v: b, fb: "Tu as lu les tirets : c’est le bac 2.", erreur: X.crit }] },
         qcm(h, "Quelle phrase compare les deux bacs ?", [
           ["La DBO₅ baisse plus vite dans le bac 1 que dans le bac 2", 1],
           ["La DBO₅ baisse très vite dans le bac 1 au fil des jours", 0, "Où est le bac 2 ? Une comparaison parle des deux.", X.lu],
@@ -203,7 +203,7 @@ const ex6 = {
           ["air → microbes anaérobies plus actifs → méthane produit → DBO₅ plus basse", 0, "Les microbes anaérobies travaillent sans dioxygène. Ici, on envoie de l’air.", X.o2],
           ["air → matière organique apportée → microbes nourris → DBO₅ plus basse", 0, "L’air apporte du dioxygène, pas de matière organique.", X.maillon],
         ], "Pars de ce qu’on ajoute dans le bac 1."),
-        { type: "nombre", q: `Lis maintenant la DBO₅ du bac 2 au jour ${t}.`, reponse: b, tol, unite: "mg/L", indice: `Monte depuis ${t} jours jusqu’aux tirets, puis va à gauche.`, pieges: [{ v: a, fb: "Tu as lu le trait plein : c’est le bac 1.", erreur: X.crit }] },
+        { type: "nombre", q: `Lis maintenant la DBO₅ du bac 2 au jour ${t}.`, reponse: b, tol: tol(b), unite: "mg/L", indice: `Monte depuis ${t} jours jusqu’aux tirets, puis va à gauche.`, pieges: [{ v: a, fb: "Tu as lu le trait plein : c’est le bac 1.", erreur: X.crit }] },
       ],
       correction: [{ t: `Au jour ${t} : environ ${fr(a)}${NB}mg/L dans le bac 1, et environ ${fr(b)}${NB}mg/L dans le bac 2.` }, { t: "Comparer : la DBO₅ baisse plus vite dans le lixiviat aéré que dans le témoin." }, { t: `Expliquer : ${CHAINES.aeration.join(" → ")}.` }],
     };
