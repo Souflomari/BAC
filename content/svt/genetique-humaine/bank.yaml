@@ -4571,3 +4571,221 @@ entries:
           **Ce que cela veut dire.** Environ 1 personne sur 71 porte l'allèle, alors qu'une seule sur 20000 est malade. Un allèle récessif se cache chez les porteurs.
 
           **Le piège :** oublier le 2. L'allèle m peut venir de la mère ou du père : cela fait deux façons d'être porteur.
+
+  # 2017 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2017-normale-filiere-svt.md.
+  - id: bk-2017-n-x2
+    title: "La mucoviscidose"
+    source:
+      year: 2017
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 6
+    duration_min: 36
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session normale, filière SVT, code NS 32F, pages 3 et 4 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 2 et 3 sur 4 (même dossier, examen-national-svt-2eme-bac-svt-2017-normale-corrige.pdf). Scans sans texte, lus à l'œil.
+        Barème : 1 + 1,5 + 0,75 + 1,25 + 1 + 0,5 = 6. Document 3 : tableau servi debout. Le corrigé écrit « danc » pour « donc » : gardé.
+    note_maison: |-
+      **Question 2 : un seul acide aminé manque.** L'extrait du code ne donne que ce qu'il faut pour cet exercice. Le reste de la protéine est identique : trois nucléotides enlevés, c'est un triplet entier, donc le **cadre de lecture** ne bouge pas.
+
+      **Question 4 : ce que supposent ces calculs.** La loi de Hardy-Weinberg vaut pour une grande population, avec des mariages au hasard, sans mutation, ni sélection, ni migration. L'énoncé te dit de la considérer comme vraie ici : tu n'as pas à le démontrer.
+    intro: |-
+      La mucoviscidose est une maladie génétique caractérisée par la production de mucus visqueux par les cellules épithéliales surtout au niveau pulmonaire et digestif. Afin de déterminer l'origine génétique de cette maladie on présente les données suivantes :
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/expression-genetique
+        stem: |-
+          En 1989 des chercheurs ont établi la relation entre les symptômes de la mucoviscidose et une protéine membranaire CFTR. Cette protéine permet la sortie des ions Cl⁻, nécessaire à la production d'un mucus fluide. Le document 1 présente la relation entre l'état de cette protéine et le degré de fluidité du mucus chez un sujet sain et un autre atteint de mucoviscidose.
+
+          [[figure:2017-n-x2-document-1]]
+
+          **1.** En exploitant les données du document 1, **montrez** l'origine des symptômes de la maladie puis **déduisez** la relation protéine – caractère. **(1pt)**
+        corrige_officiel: |-
+          **+ Origine des symptômes de la maladie :** Protéine CFTR anormale → ne s'intègre pas dans la membrane des cellules épithéliales → pas de sortie de Cl⁻ → accumulation de mucus visqueux difficile à évacuer → apparition des symptômes de la maladie **0,5 pt**
+
+          **+ la relation protéine-caractère :**
+
+          Protéine CFTR normale → sujet à phénotype normale.
+
+          Protéine CFTR anormale → sujet atteint de la mucoviscidose.
+
+          => Tout changement de la protéine conduit à un changement au niveau du phénotype du caractère **0,5 pt**
+        reasoning: |-
+          **Ce qu'on lit.** Compare les deux cellules, de bas en haut.
+
+          | | Sujet sain | Sujet malade |
+          |---|---|---|
+          | Protéine CFTR | dans la membrane | reste dans la cellule |
+          | Ions Cl⁻ | sortent | ne sortent pas |
+          | Mucus | fluide, il s'écoule | visqueux |
+
+          **Ce qu'on en déduit.** Une protéine anormale donne un caractère anormal. Si la **protéine** change, le **caractère** change.
+
+          **Ce qu'on écrit.** D'abord la chaîne de causes, avec des flèches. Ensuite, une phrase générale sur la relation protéine – caractère.
+
+          **L'oubli fréquent :** cette phrase générale. Elle vaut 0,5 point, la moitié de la question.
+      - id: "2"
+        points: 1.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          la synthèse de la protéine CFTR est contrôlée par un gène qui porte le même nom. Le document 2 présente deux fragments de l'allèle CFTR (brins transcrits), l'un chez un sujet sain et l'autre chez un sujet atteint de la mucoviscidose. le document 3 présente un extrait du tableau du code génétique.
+
+          [[figure:2017-n-x2-document-2]]
+
+          **Document 3**
+
+          | Codons | Acides aminés |
+          |:-:|:-:|
+          | AAU, AAC | Asn |
+          | AUC, AUA | Ile |
+          | UUU, UUC | Phe |
+          | GGU, GGA | Gly |
+          | GUU, GUC | Val |
+          | UCC, UCG | Ser |
+          | UGA, UAA | Non sens |
+
+          **2.** En vous basant sur les documents 2 et 3, **donnez** les séquences de l'ARNm et des acides aminés correspondant à chacun des fragments de l'allèle CFTR chez le sujet sain et chez le sujet malade, puis **expliquez** l'origine génétique de la mucoviscidose. **(1.5 pts)**
+        corrige_officiel: |-
+          **+ séquence de l'ARNm :**
+
+          Le sujet sain : AAU-AUC-AUC-UUU-GGU-GUU-UCC **0,25 pt**
+
+          Le sujet malade : AAU-AUC-AUC-GGU-GUU-UCC **0,25 pt**
+
+          **+ séquence d'acides aminés :**
+
+          Le sujet sain : Asn-Ile-Ile-Phe-Gly-Val-Ser **0,25 pt**
+
+          Le sujet malade : Asn-Ile-Ile-Gly-Val-Ser **0,25 pt**
+
+          **+Explication de l'origine génétique de la maladie :** Mutation par délétion du triplet nucléotidique AAA numéro 508 → synthèse de protéine CFTR anormale → apparition de la maladie de mucoviscidose **0,5 pt**
+        reasoning: |-
+          **De l'ADN à l'ARNm.** Le document donne le brin **transcrit** : écris le complémentaire. A donne U, T donne A, C donne G, G donne C.
+
+          | Triplet | ADN | ARNm | Acide aminé |
+          |:-:|:-:|:-:|:-:|
+          | 505 | TTA | AAU | Asn |
+          | 506 | TAG | AUC | Ile |
+          | 507 | TAG | AUC | Ile |
+          | **508** | **AAA** | **UUU** | **Phe** |
+          | 509 | CCA | GGU | Gly |
+          | 510 | CAA | GUU | Val |
+          | 511 | AGG | UCC | Ser |
+
+          Chez le malade, la ligne **508** n'existe pas. Tout le reste est pareil.
+
+          **Ce qu'on en déduit.** Trois nucléotides ont disparu : c'est une **délétion**. La protéine perd un acide aminé, la **Phe**. Elle est anormale, et la maladie apparaît.
+
+          **Ce qu'on écrit.** Les quatre séquences, puis une phrase : quelle mutation, où, avec quel effet.
+
+          **Le piège :** écrire T dans l'ARNm. Dans l'ARN, il n'y a pas de T : c'est **U**.
+
+          **L'oubli fréquent :** le numéro du triplet. Le document le donne exprès : dis « triplet 508 ».
+      - id: 3-a
+        points: 0.75
+        revoir: pilote/genetique-humaine
+        stem: |-
+          le document 4 présente l'arbre généalogique d'une famille touchée par la mucoviscidose.
+
+          [[figure:2017-n-x2-document-4]]
+
+          **3.** En vous basant sur le document 4 :
+
+          **a.** **Montrez** que l'allèle responsable de la maladie est récessif et porté par un autosome (chromosome non sexuel). **(0.75pt)**
+        corrige_officiel: |-
+          **a. Mode de transmission de la maladie :**
+
+          **+ l'allèle responsable de la maladie est récessif** : des parents sains donnent naissance à des enfants atteints **0,25 pt**
+
+          **+ l'allèle responsable de la maladie est porté par des autosomes** : accepter toute réponse logique qui montre que cet allèle n'est pas porté par le chromosome X ni par le chromosome Y tel:
+
+          - n'est pas porté par Y : des femmes atteintes par la maladie **0,25 pt**
+          - n'est pas porté par X : la fille III₃ malade descend d'un père sain II₁ **0,25 pt**
+        reasoning: |-
+          Trois petites preuves, une par quart de point.
+
+          **1. Récessif.** Cherche deux parents **sains** avec un enfant **malade** : II₁ et II₂ ont III₃. Ils portent l'allèle sans être malades : il est caché.
+
+          **2. Pas sur Y.** I₁ et III₃ sont des **femmes** malades, et une femme n'a pas de Y.
+
+          **3. Pas sur X.** Si le gène était sur X, III₃ aurait reçu un X malade de son père. Cet homme n'a qu'un X : il serait malade. Or II₁ est **sain**.
+
+          Ni Y, ni X : c'est un **autosome**.
+
+          **Le piège :** écarter X avec II₃, le garçon malade. Son X vient de sa mère : il ne dit rien sur le père. C'est la **fille malade** qui décide.
+      - id: 3-b
+        points: 1.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b.** **Déterminez** la probabilité pour que le fœtus III₄ soit atteint de la mucoviscidose. **Justifiez** votre réponse en utilisant l'échiquier de croisement. **(1.25pts)**
+
+          **(Utilisez le symbole M et m pour les deux allèles du gène étudié).**
+        corrige_officiel: |-
+          **b. La probabilité pour que le fœtus III₄ soit malade :** **0,5 pt**
+
+          | Parents : | II₁ | x | II₂ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes : | [M] | | [M] |
+          | Génotypes : | M//m | | M//m |
+          | Gamètes : | ½ M/ ; ½ m/ | | ½ M/ ; ½ m/ |
+
+          Echiquier de croisement : **0,5 pt**
+
+          | | M/ ½ | m/ ½ |
+          |:-:|:-:|:-:|
+          | M/ ½ | M//M [M] ¼ | M//m [M] ¼ |
+          | m/ ½ | M//m [M] ¼ | m//m [m] ¼ |
+
+          La probabilité pour que le fœtus III₄ soit atteint est de 1/4 **0,25 pt**
+        reasoning: |-
+          **1. Les génotypes des parents.** II₁ et II₂ sont sains : chacun a au moins un **M**. Leur fille III₃ est malade, **m//m** : elle a reçu un m de chacun. Les deux parents sont donc **M//m**.
+
+          **2. Les gamètes.** Chaque parent donne **M** une fois sur deux, et **m** une fois sur deux.
+
+          **3. L'échiquier.** Quatre cases, chacune ½ × ½ = ¼. Une seule est malade : **m//m**.
+
+          **Ce qu'on écrit.** La probabilité que III₄ soit atteint est **1/4**, soit 25 %.
+
+          **Le piège :** dire « ils ont déjà un enfant malade, donc le prochain sera sain ». Chaque grossesse repart de zéro : c'est toujours 1/4.
+
+          **L'oubli fréquent :** justifier que les parents sont M//m. Écris-le avec III₃.
+      - id: 4-a
+        points: 1
+        revoir: pilote/genetique-populations
+        stem: |-
+          La mucoviscidose est une maladie génétique très répandue. Elle touche environ une naissance sur 2500 nouveau nés en Europe. En considérant que cette population obéit à la loi de Hardy-Weinberg.
+
+          **4.** **a.** **Calculez** la fréquence de l'allèle responsable de la maladie et celle de l'allèle normal dans la population étudiée. **(1pt)**
+        corrige_officiel: |-
+          **a. - la fréquence de l'allèle responsable de la maladie :**
+
+          f(m//m) = 1/2500 = q² danc f(m) = q = $\sqrt{q^2}$ = $\sqrt{1/2500}$ = 0.02 **0,5 pt**
+
+          **- la fréquence de l'allèle normale :** f(M) = p = 1 - q = 0.98 **0,5 pt**
+        reasoning: |-
+          **Par où commencer ?** Toujours par les **malades**. L'allèle est récessif : un malade est **m//m**, et sa fréquence est **q²**.
+
+          1. q² = 1/2500 = 0,0004.
+          2. q = √0,0004 = **0,02**. Sans calculatrice : √2500 = 50, donc q = 1/50.
+          3. p = 1 − q = 1 − 0,02 = **0,98**.
+
+          **Le piège :** écrire q = 1/2500. Ce nombre est la fréquence des **malades**, pas celle de l'allèle. Il faut la racine carrée.
+      - id: 4-b
+        points: 0.5
+        revoir: pilote/genetique-populations
+        stem: |-
+          **b.** **Calculez** la fréquence des individus porteurs sains de la maladie. **(0.5pt)**
+        corrige_officiel: |-
+          **b. fréquence des individus hétérozygotes :** f(M//m) = 2pq = (0.98 × 0.02) × 2 = 0.0392 **0,5 pt**
+        reasoning: |-
+          Un **porteur sain** a l'allèle malade sans la maladie : il est **hétérozygote**, M//m. Sa fréquence est **2pq**.
+
+          2 × 0,98 × 0,02 = **0,0392**, soit près de 4 %. Cela fait environ une personne sur 25.
+
+          **Le piège :** oublier le **2**. On est M//m de deux façons : m vient du père, ou m vient de la mère.
+
+          **Compare :** 1 malade sur 2500, mais 1 porteur sur 25. L'allèle se cache surtout chez des personnes saines.

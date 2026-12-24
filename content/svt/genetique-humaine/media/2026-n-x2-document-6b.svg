@@ -60,18 +60,18 @@
   <text x="286.4" y="152.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">A</text>
   <path d="M83.7 40.1L112.5 70.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
   <path d="M112.5 70.8L154.4 76.4" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M154.4 76.4L202.7 80.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M154.4 76.4L206.5 80.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
   <circle cx="83.7" cy="40.1" r="16.3" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2.6"/>
   <circle cx="112.5" cy="70.8" r="16.3" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2.6"/>
   <circle cx="154.4" cy="76.4" r="16.3" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2.6"/>
   <text x="154.4" y="74.6" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Ac.</text>
   <text x="154.4" y="86.6" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">asp</text>
-  <circle cx="202.7" cy="80.1" r="16.3" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2.6"/>
-  <text x="202.7" y="84.3" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Gln</text>
+  <circle cx="206.5" cy="80.1" r="16.3" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2.6"/>
+  <text x="206.5" y="84.3" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Gln</text>
   <circle cx="299.5" cy="80.1" r="16.3" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2.6"/>
   <text x="299.5" y="84.3" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Gly</text>
   <text x="105.1" y="33.6" fill="var(--figure-ink)" font-size="12.5" font-weight="600">Chaîne peptidique</text>
-  <path d="M135.8 138.7C134.5 139.8 131.1 143.7 128.3 145.2C125.6 146.8 122.1 148 119 148C115.9 148 113.6 147.7 109.7 145.2C105.9 142.7 101.1 138.1 95.8 133.1C90.5 128.2 81.1 118.4 78.1 115.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M135.8 138.7C134.5 139.8 131.1 143.7 128.3 145.2C125.6 146.8 122.1 148 119 148C115.9 148 113.6 147.7 109.7 145.2C105.9 142.7 101.7 138.6 95.8 133.1C89.9 127.7 78 116.1 74.4 112.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
   <path d="M69.8 107.1L81.1 111.1L74.2 118.3Z" fill="var(--figure-ink)"/>
   <path d="M292.9 108C291.4 107.1 287.1 103.5 283.7 102.4C280.2 101.4 275.7 100.9 272.5 101.5C269.2 102.1 266.8 104.1 264.1 106.2C261.5 108.2 257.9 112.4 256.7 113.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
   <path d="M249.2 120.1L252.5 108.5L260.1 114.9Z" fill="var(--figure-ink)"/>

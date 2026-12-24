@@ -44,7 +44,7 @@
 > **Vérifié par le calcul** : √(1/20000) = 0,00707 ; 1 − 0,00707 = 0,99293 ; 2 × 0,00707 × 0,99293 = 0,01404. ARNm et acides aminés refaits avec le tableau
 > du code. Les deux croisements du hamster et l'échiquier du fœtus refaits.
 
-Statut: transcrit, à vérifier par un second lecteur (premier lecteur, 2026-12-24).
+Statut: vérifié par un second lecteur, scans ouverts (2026-12-24).
 
 ---
 
@@ -55,7 +55,7 @@ Source: https://drive.google.com/file/d/1gsHhRb767b8-LIkXZuIaq-lA3_9DKBq1/view, 
 
 **I. 1. Citez** deux types de cellules qui interviennent dans la réponse immunitaire non spécifique. **(0.5 pt)**
 
-**2. Citez** deux rôles du système du complément. **(0.5 pt)**
+**I. 2. Citez** deux rôles du système du complément. **(0.5 pt)**
 
 **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule proposition correcte. **Recopiez,** sur votre feuille de réponses, les couples : (1,…) ; (2,…) ; (3,…) ; (4,…) et **adressez** à chaque numéro la lettre qui correspond à la proposition correcte. **(2 pts)**
 
@@ -318,7 +318,7 @@ La chaine du Petit Caucase, située principalement en Arménie, se caractérise 
 
 *(Document 1, figure b : coupe AB ; « Chevauchements », « Ophiolites de Vedi », « Lac Sevan », « Suture ophiolitique »)*
 
-*(Légende : Bloc sud-Arménien (Formations volcaniques, Molasses, Socle ancien) ; Zone de suture (Ophiolite, Intrusions plutoniques) ; Marge Eurasiatique (Sédiments anciens, Roches volcaniques, Sédiments océaniques) ; Faille inverse ; Mouvement des blocs rocheux)*
+*(Légende : Bloc sud-Arménien (Formations volcaniques, Molasses) ; Zone de suture (Ophiolite, Intrusions plutoniques) ; Marge Eurasiatique (Sédiments anciens, Roches volcaniques, Sédiments océaniques) ; sous les trois colonnes : Socle ancien ; Faille inverse ; Mouvement des blocs rocheux)*
 
 **1.** À partir du document 1, **dégagez** un indice montrant la convergence entre deux plaques lithosphériques, et un autre indice indiquant la fermeture d'un ancien océan. **(0.5 pt)**
 

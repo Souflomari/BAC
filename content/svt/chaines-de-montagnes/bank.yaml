@@ -1695,8 +1695,10 @@ entries:
 
           | | Pression | Température |
           |---|---|---|
-          | R₁ → R₂ | monte, jusqu'à 600 MPa | **baisse**, de 380 à environ 270 °C |
+          | R₁ → R₂ | monte, de 200 ou 250 à 600 MPa | **baisse**, de 380 à environ 270 °C |
           | R₂ → R₃ | monte beaucoup, de 600 à 1580 MPa | presque la même |
+
+          Le corrigé écrit 350 MPa pour R₁ et 240 °C pour R₂. Une lecture proche est normale : le **sens** des variations est le même.
 
           **Ce qu'on en déduit.** La pression change beaucoup, la température reste basse. C'est la **pression** qui transforme ces roches : c'est un **métamorphisme dynamique**. On le trouve dans une zone de **subduction**, où une plaque froide s'enfonce vite.
 
@@ -1723,7 +1725,7 @@ entries:
           **Ce qu'on lit.** Une coupe, une étape. Demande-toi chaque fois : où est l'océan ? que fait la plaque ?
 
           1. **De −95 à −75 Ma.** L'océan Néotéthys est ouvert. Sa lithosphère plonge vers la droite, et un arc volcanique se forme au-dessus : c'est la **subduction**. Les roches R₁, R₂ et R₃ viennent de là.
-          2. **De −75 à −65 Ma.** L'océan est presque fermé. Le bloc Sud-Arménien arrive contre l'arc, avec un prisme d'accrétion entre les deux. Un continent est trop léger pour plonger : la subduction se **bloque**, et la **collision** commence.
+          2. **De −75 à −65 Ma.** Entre le bloc Sud-Arménien et l'arc, l'océan est presque fermé. Le bloc Sud-Arménien arrive contre l'arc, avec un prisme d'accrétion entre les deux. Un continent est trop léger pour plonger : la subduction se **bloque**, et la **collision** commence.
           3. **De −13 à −6 Ma.** Les deux blocs sont soudés. Entre eux reste un morceau de l'ancien océan : la **suture ophiolitique**. Les roches se cassent et se chevauchent, le relief monte.
 
           **Ce qu'on écrit.** Trois étapes dans l'ordre, avec les deux mots clés : **subduction**, puis **collision**.
@@ -1731,3 +1733,160 @@ entries:
           **L'oubli fréquent :** ne pas nommer les phénomènes. Écrire **subduction** et **collision** rapporte 0,25 point.
 
           **Le piège :** commencer par la collision. Tant qu'il reste de l'océan à avaler, c'est la subduction qui travaille.
+
+  # 2017 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2017-normale-filiere-svt.md.
+  - id: bk-2017-n-x4
+    title: "D'où vient le magma ? Trois hypothèses"
+    source:
+      year: 2017
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session normale, filière SVT, code NS 32F, pages 5 et 6 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-normale-sujet.pdf) ;
+        corrigé NR 32F, page 4 sur 4 (même dossier, examen-national-svt-2eme-bac-svt-2017-normale-corrige.pdf). Scans sans texte, lus à l'œil. Barème : 0,75 x 4 = 3.
+        Documents : points, courbes et graduations relevés en pixels. Les roches R1, R2 et R3 du sujet sont servies avec l'indice en bas : R₁, R₂, R₃.
+        Tournures gardées : « l'aplombe », « du manteau subduite », « Quelque réactions », « Teste ».
+    note_maison: |-
+      **Question 1 : les profondeurs.** Sur le graphique, voici ce qu'on lit, à côté de ce qu'écrit le corrigé :
+
+      | | Lu sur le document 1 | Corrigé |
+      |---|:-:|:-:|
+      | A | environ 115 km | ≈120 km |
+      | B | environ 145 km | ≈140 km |
+      | C | environ 215 km | ≈220 km |
+
+      Le signe « ≈ » veut dire « environ ». Un écart de 5 km est normal : il ne change pas le domaine où tombe la roche.
+
+      **Document 2 : attention aux axes.** La profondeur augmente vers le **bas**. Et sur l'axe des températures, le 0 est dessiné plus près du premier nombre qu'il ne le devrait. Lis avec les traits, pas avec une règle.
+    intro: |-
+      Les zones de subduction sont le siège d'une activité volcanique importante ; les éruptions sont explosives et le refroidissement du magma est à l'origine d'andésites et d'autres roches volcaniques. Le magma provient des profondeurs à la verticale (à l'aplombe) des volcans. Les chercheurs ont proposé trois hypothèses principales sur l'origine de ce magma:
+
+      - **Hypothèse 1 :** Le magma provient de la fusion partielle de la péridotite du manteau supérieur chevauchant
+      - **Hypothèse 2 :** Le magma provient de la fusion partielle d'une roche appartenant à la croûte océanique subduite.
+      - **Hypothèse 3** : Le magma provient de la fusion partielle de la péridotite du manteau subduite.
+
+      Pour tester la validité de ces hypothèses, on présente les données suivantes:
+    questions:
+      - id: "1"
+        points: 0.75
+        revoir: svt/chaines-de-montagnes
+        stem: |-
+          Le document 1 présente la répartition des isothermes dans une zone de subduction et l'emplacement de trois échantillons de roches : l'échantillon (A), l'échantillon (B) et l'échantillon (C).
+
+          [[figure:2017-n-x4-document-1]]
+
+          **1.** En utilisant le document 1, **déterminez** la profondeur et la température dans lesquelles se trouvent chacun des trois échantillons A, B et C. **(0,75pt)**
+        corrige_officiel: |-
+          **Les conditions dans lesquelles se trouvent les échantillons A,B et C :** **0,25×3**
+
+          | Echantillons de roches | A | B | C |
+          |---|:-:|:-:|:-:|
+          | Profondeur (Km) | ≈120 | ≈140 | ≈220 |
+          | Température (°C) | 1000 | 400 | 800 |
+        reasoning: |-
+          **La profondeur.** Pars du point, va tout droit vers la gauche, jusqu'à l'axe. A est un peu plus bas que 100, B juste au-dessus de 150, C un peu plus bas que 200.
+
+          **La température.** Chaque point est posé **sur une isotherme**. Suis cette ligne tiretée jusqu'à son nombre : A est sur 1000, B sur 400, C sur 800.
+
+          **Ce qu'on écrit.** Un tableau, avec les unités : km et °C.
+
+          **Ce qui doit t'étonner.** B est plus profond que A, et pourtant bien plus **froid**. C'est normal : B est dans la plaque qui plonge. Elle descend plus vite qu'elle ne se réchauffe.
+
+          **Le piège :** suivre l'isotherme du mauvais côté. Elles s'enfoncent toutes le long de la plaque : garde le doigt sur la ligne.
+      - id: 2-a
+        points: 0.75
+        revoir: svt/chaines-de-montagnes
+        stem: |-
+          Le document 2 présente les résultats d'expériences sur les conditions de fusion de la péridotite anhydre (non hydratée) et de la péridotite hydratée d'une part (figure a) et celles de la fusion du basalte anhydre et du basalte hydraté d'autre part (figure b).
+
+          **Remarque :** Le basalte est une roche qui appartient à la croûte océanique plongeante.
+
+          [[figure:2017-n-x4-document-2a]]
+
+          [[figure:2017-n-x4-document-2b]]
+
+          **2.** En exploitant la réponse précédente et en vous appuyant sur les figures du document 2:
+
+          **a - Déterminez** le domaine auquel appartient l'échantillon de la roche B et le domaine auquel appartient l'échantillon de la roche C puis **testez** la validité des deux hypothèses 2 et 3. **(0.75 pt)**
+        corrige_officiel: |-
+          **a. + Intervalles** : l'échantillon B appartient au domaine 4, l'échantillon C appartient au domaine 1 **0,5 pt**
+
+          **+Teste des hypothèses:** les deux échantillons appartiennent à des domaines dans lesquels les roches sont à l'état solide (S) et le magma ne peut pas se former, donc les hypothèses 2 et 3 sont invalides **0,25 pt**
+        reasoning: |-
+          **Quelle figure pour quelle roche ?** B vient de la croûte océanique : c'est du **basalte**, figure (b). C vient du manteau : c'est de la **péridotite**, figure (a).
+
+          **Ce qu'on lit.** Place chaque point avec les deux nombres de la question 1.
+
+          - B : 400 °C et 140 km, sur la figure (b). Il tombe dans le **domaine 4**.
+          - C : 800 °C et 220 km, sur la figure (a). Il tombe dans le **domaine 1**.
+
+          **Ce qu'on en déduit.** Les deux domaines sont à **gauche** des deux courbes, même de celle de la roche hydratée. À gauche du solidus, la roche est **solide** : S. Pas de liquide, donc pas de magma.
+
+          **Le test.** L'hypothèse 2 parle de B, l'hypothèse 3 parle de C. Les deux sont **fausses**.
+
+          **L'oubli fréquent :** relier chaque roche à son hypothèse. Écris-le : B teste la 2, C teste la 3.
+      - id: 2-b
+        points: 0.75
+        revoir: svt/chaines-de-montagnes
+        stem: |-
+          **b - Déterminez** le domaine auquel appartient l'échantillon de roche A et **testez** la validité de l'hypothèse 1 puis **montrez** la condition nécessaire à la fusion partielle de cette roche. **(0.75 pt)**
+        corrige_officiel: |-
+          b. **Intervalles** : l'échantillon A appartient au domaine 2 **0,25 pt**
+
+          - **Teste de l'hypothèse :** dans ce domaine la péridotite subit une fusion partielle (S+L) ce qui confirme la validité de l'hypothèse1 **0.25 pt**
+
+          - **La condition essentielle** pour la fusion partielle de la péridotite est la présence de l'eau **0,25 pt**
+        reasoning: |-
+          **Ce qu'on lit.** A est une péridotite : figure (a). À 1000 °C et 120 km, il tombe dans le **domaine 2**.
+
+          **Ce qu'on en déduit.** Le domaine 2 est **entre** les deux courbes. Regarde ce que cela veut dire :
+
+          - à **droite** du solidus de la péridotite **hydratée** (courbe 1) : avec de l'eau, elle fond en partie, S+L ;
+          - à **gauche** du solidus de la péridotite **non hydratée** (courbe 2) : sans eau, elle reste solide.
+
+          **Le test.** La péridotite du manteau chevauchant peut fondre : l'hypothèse 1 est **valide**.
+
+          **La condition.** Il faut de l'**eau**. Elle abaisse la température de fusion de la roche.
+
+          **Le piège :** s'arrêter à « A est dans S+L ». Ce n'est vrai que pour la courbe en **pointillé**. C'est justement ce qui montre le rôle de l'eau.
+      - id: "3"
+        points: 0.75
+        revoir: svt/chaines-de-montagnes
+        stem: |-
+          Afin de déterminer l'origine de l'eau nécessaire à la genèse du magma dans la zone de subduction, on suit les transformations minéralogiques que subissent les roches de la croûte océanique plongeante (les roches R₁, R₂ et R₃) représentées dans le document 1. la figure (a) du document 3 présente les domaines de stabilité de quelques assemblages minéralogiques ainsi que les conditions de pression et de température de la formation des trois roches R₁, R₂ et R₃. la figure (b) du document 3 montre quelques réactions minéralogiques accompagnant le métamorphisme de ces roches.
+
+          [[figure:2017-n-x4-document-3a]]
+
+          **Document 3, figure (b)**
+
+          **Quelque réactions minéralogiques du métamorphisme :**
+
+          ① plagioclase + chlorite + actinote → glaucophane + H₂O
+
+          ② plagioclase + glaucophane → jadeite + grenat + H₂O
+
+          **3.** En exploitant les données du document 3, **expliquez** les changements minéralogiques en passant de la roche R₁ à la roche R₂ et de la roche R₂ à la roche R₃ puis **déduisez** l'origine de l'eau nécessaire à la formation du magma dans les zones de subduction. **(0,75 pt)**
+        corrige_officiel: |-
+          **+ Explication des changements minéralogiques :** subduction de la lithosphère océanique → augmentation de la pression et de la température conduit à des réactions minéralogiques et transformation de la roche R1 en R2 (réaction 1), puis transformation de la roche R2 en R3 (réaction 2) **0.5 pt**
+
+          **+origine de l'eau :** l'eau nécessaire à la genèse des magmas provient des réactions minéralogiques 1 et 2 que subissent les minéraux des roches de la croûte océanique subduite sous l'effet de l'augmentation de la pression et de la température **0.25 pt**
+        reasoning: |-
+          **Ce qu'on lit.** De R₁ à R₃, la plaque s'enfonce : la pression et la température **augmentent** toutes les deux.
+
+          | Passage | Ce qui change | Réaction |
+          |---|---|:-:|
+          | R₁ → R₂ | chlorite et actinote disparaissent, le **glaucophane** apparaît | ① |
+          | R₂ → R₃ | le glaucophane disparaît, **grenat** et **jadéite** apparaissent | ② |
+
+          **Ce qu'on en déduit.** Regarde la fin des deux réactions : **+ H₂O**. En se transformant, les roches de la plaque **perdent de l'eau**.
+
+          **Relie avec la question 2.** Cette eau monte dans le manteau juste au-dessus, là où se trouve A. La péridotite est hydratée : elle fond, et voilà le magma.
+
+          **Ce qu'on écrit.** La cause (pression et température), les deux transformations avec le numéro de la réaction, puis l'origine de l'eau.
+
+          **Le piège :** répondre que l'eau vient directement de la mer. Elle sort des **minéraux** de la croûte océanique, pendant le métamorphisme.

@@ -4745,7 +4745,7 @@ entries:
           - Fibres de type I : la respiration cellulaire (aérobie).
           - Fibres de type II : la fermentation lactique (anaérobie).
         reasoning: |-
-          **Ce qu'on lit.** Descends le tableau ligne par ligne, et compare toujours les **deux** colonnes. Le type I a plus de mitochondries, plus de MDH et de SDH, il est lent et résistant. Le type II a plus de LDH, il est rapide et se fatigue vite.
+          **Ce qu'on lit.** Descends le tableau ligne par ligne, et compare toujours les **deux** colonnes. Le type I a plus de mitochondries, plus de MDH et de SDH ; il est lent, résiste à la fatigue et produit beaucoup d'énergie. Le type II a plus de LDH ; il est rapide, se fatigue vite et produit moins d'énergie.
 
           **Ce qu'on en déduit.** Les enzymes donnent la voie.
 
@@ -4827,6 +4827,8 @@ entries:
           | Fibres de type I | 55 % | **65 %** |
           | Fibres de type II | 45 % | **35 %** |
 
+          Attention à ce qu'on compare. Pour l'effort (document 3), ce sont **deux groupes** : le témoin et le test. Pour les fibres (document 4), c'est le **même groupe**, avant puis après le traitement.
+
           **Ce qu'on en déduit.** La performance augmente. Le type I gagne 10 points, le type II en perd 10, et le total reste 100 % : des fibres de type II sont devenues des fibres de type I.
 
           **Ce qu'on écrit.** L'effet sur la performance, l'effet sur les fibres, puis le verdict : l'hypothèse est **valide**.
@@ -4902,3 +4904,141 @@ entries:
           4. le muscle **résiste mieux à la fatigue** : l'effort dure plus longtemps.
 
           **Le piège :** oublier la fin de la chaîne. ATP **et** résistance à la fatigue valent la moitié des points.
+
+  # 2017 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2017-normale-filiere-svt.md.
+  - id: bk-2017-n-x1
+    title: "La production d'ATP dans la cellule"
+    source:
+      year: 2017
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 1 et 2 sur 4 (même dossier, examen-national-svt-2eme-bac-svt-2017-normale-corrige.pdf). Scans sans texte, lus à l'œil. Barème : 0,75 x 4 = 3.
+        Document 2 : le tableau est servi debout, les deux mitochondries sont redessinées à part. Tournures gardées : « non traité par cette substance », « dans le cas normale ».
+    note_maison: |-
+      **Pourquoi « faible » et pas « nulle » ?** Dans le syndrome de MELAS, seul le complexe CI est en panne. Le FADH₂ donne encore ses électrons à CII : la mitochondrie fabrique donc un peu d'ATP. Le corrigé écrit bien « faible production d'ATP ».
+
+      **Question 4 : ne t'arrête pas à la première moitié.** Elle demande deux choses : montrer que la fermentation domine, puis expliquer les symptômes. Le corrigé donne 0,5 point à la première et 0,25 à la seconde.
+    intro: |-
+      La cellule produit l'ATP, nécessaire pour son activité, à travers des voies métaboliques aérobiques et autres anaérobiques. Chez certaines personnes la perturbation de l'une de ces voies est à l'origine de nombreux symptômes tels que l'accumulation de l'acide lactique dans le sang, la fatigabilité…etc. Pour comprendre la relation entre ces symptômes et la nature de la perturbation métabolique, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Données 1 :** Le document 1 représente les réactions métaboliques principales de production d'ATP au niveau cellulaire dans le cas normal .
+
+          [[figure:2017-n-x1-document-1]]
+
+          **1.** A partir du document 1, **déterminez** le devenir de l'acide pyruvique (pyruvate) au niveau cellulaire, puis **calculez** le bilan énergétique (le nombre de molécules d'ATP) qui résulte de la dégradation d'une molécule d'acide pyruvique à l'intérieur de la mitochondrie. **(0,75 pts)**
+
+          **Remarque : A l'intérieur de la mitochondrie : l'oxydation de 1 NADH,H⁺ donne 3ATP et l'oxydation de 1 FADH₂ donne 2ATP .**
+        corrige_officiel: |-
+          **+ devenir de l'acide pyruvique dans la cellule :**
+
+          Réduction (transformation) de l'acide pyruvique, dans le hyaloplasme, en acide lactique **0,25 pt**
+
+          Oxydation de l'acide pyruvique, dans la mitochondrie, en acétylcoA qui est complètement détruit au cours du cycle de Krebs **0,25 pt**
+
+          **+ Le bilan énergétique de la destruction d'une molécule d'acide pyruvique dans la mitochondrie :**
+
+          (4NADH,H⁺)+(1FADH₂)+(1ATP)= (4x3ATP)+(1x2ATP)+(1ATP) = 15ATP **0,25 pt**
+        reasoning: |-
+          **Ce qu'on lit.** Pars de la case « 2 acides pyruviques » et suis les flèches. Il y a **deux** chemins :
+
+          - vers le haut, dans l'**hyaloplasme** : l'acide **lactique** ;
+          - vers le bas, dans la **mitochondrie** : l'acétyle-coA, puis le **cycle de Krebs**.
+
+          **Le calcul.** Ramasse tout ce que donne **un** acide pyruvique dans la mitochondrie.
+
+          | Produit | Nombre | ATP |
+          |---|:-:|:-:|
+          | NADH,H⁺ | 1 + 3 = 4 | 4 × 3 = 12 |
+          | FADH₂ | 1 | 1 × 2 = 2 |
+          | ATP direct | 1 | 1 |
+          | **Total** | | **15** |
+
+          **L'oubli fréquent :** le premier NADH,H⁺, celui qui sort **avant** le cycle de Krebs. Sans lui, tu trouves 12 au lieu de 15.
+
+          **Le piège :** compter pour un glucose. La question parle d'**un seul** acide pyruvique, et l'encadré du document aussi. Ne multiplie pas par 2.
+      - id: "2"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Données 2 :** Dans le cadre du traitement de certaines maladies virales par l'INTI (inhibiteur de la transcriptase inverse), des examens biochimiques ont montré que ce traitement cause une perturbation dans la production d'énergie au niveau mitochondrial, ce qui est à l'origine de plusieurs symptômes tels que la fatigabilité et le changement de la concentration plasmatique de l'acide lactique. Le document 2 présente les résultats de mesure de la concentration de l'acide lactique produit par les cellules, la valeur du pH sanguin et des schémas de mitochondries chez une personne traitée par l'INTI et chez une autre personne non traitée par cette substance.
+
+          | sujet | Personne non traitée avec INTI | Personne traitée avec INTI |
+          |---|:-:|:-:|
+          | Taux sanguin d'acide lactique au repos | 1 mmole /ℓ | Supérieur à 5mmol/ℓ |
+          | pH du sang | Normal | Acide |
+
+          [[figure:2017-n-x1-document-2]]
+
+          **2.** En vous basant sur le document 2, **comparez** les résultats obtenus chez la personne traitée par l'INTI et chez la personne non traité par cette substance. **Déduisez**, la voie métabolique influencée par cette substance. **(0,75pt)**
+        corrige_officiel: |-
+          **+ comparaison correcte contenant deux éléments parmi :** **0,5 pt**
+
+          - La concentration de l'acide lactique dans le sang, au repos, chez la personne traitée est plus grande que celle de la personne non traitée ;
+          - Le pH sanguin de la personne traitée est acide en comparaison avec la personne non traitée ;
+          - Les mitochondries de la personne traitée possèdent peu de crêtes et de protéines de la chaine respiratoire en comparaison avec la personne normale
+
+          **+Déduction** : la voie métabolique influencée par la substance INTI est la respiration cellulaire **0,25 pt**
+        reasoning: |-
+          **Ce qu'on lit.** Trois comparaisons, toujours dans le même sens : la personne traitée **par rapport à** l'autre.
+
+          - Acide lactique : plus de 5 mmol/L au lieu de 1. C'est plus de **cinq fois** plus.
+          - pH du sang : **acide** au lieu de normal.
+          - Mitochondries : **moins de crêtes**, et 5 points au lieu de 22. Un point, c'est une protéine de la chaîne respiratoire.
+
+          **Ce qu'on en déduit.** Les crêtes et la chaîne respiratoire servent à la **respiration**. C'est donc elle que l'INTI abîme.
+
+          **Le piège :** répondre « la fermentation lactique », parce que l'acide lactique augmente. C'est la **conséquence** : la respiration va mal, alors la cellule fermente davantage. La voie **touchée** est la respiration.
+      - id: "3"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Données 3 :** Le syndrome de MELAS est une myopathie mitochondriale, parmi ses symptômes une accumulation de l'acide lactique et une fatigabilité excessive suite à un exercice musculaire. Le schéma du document 3 représente la localisation du dysfonctionnement observé au niveau mitochondrial dans le cas du syndrome de MELAS.
+
+          [[figure:2017-n-x1-document-3]]
+
+          **3**. En vous basant sur le document 3, **Expliquez** le mécanisme de la synthèse d'ATP au niveau de la membrane interne de la mitochondrie dans le cas normale, puis **montrez** l'effet du dysfonctionnement de ce mécanisme chez une personne atteinte du MELAS. **(0,75 pt)**
+        corrige_officiel: |-
+          **+ Explication** : oxydation de NADH,H⁺ et FADH₂ → flux d'électrons dans la chaine respiratoire → pompage des protons H⁺ vers l'espace inter-membranaire → gradient de protons H⁺ → retour de H⁺ de l'espace inter-membranaire vers la matrice à travers les sphères pédonculées → synthèse d'ATP **0,5 pt**
+
+          **+Effet du dysfonctionnement** : Complexe CI de la chaine respiratoire non fonctionnel → absence d'oxydation de NADH,H⁺ → faible production d'ATP **0,25 pt**
+        reasoning: |-
+          **Le cas normal.** C'est une chaîne de causes. Suis les électrons, puis les protons.
+
+          1. NADH,H⁺ et FADH₂ sont **oxydés** : ils donnent leurs électrons à la chaîne respiratoire.
+          2. Les électrons passent d'un complexe à l'autre, jusqu'à l'O₂, qui devient H₂O.
+          3. Leur passage **pompe** des H⁺ de la matrice vers l'espace entre les deux membranes.
+          4. Les H⁺ s'y accumulent : c'est le **gradient**.
+          5. Ils reviennent par la **sphère pédonculée**, et ce retour fabrique l'**ATP**.
+
+          **Chez la personne atteinte.** Le complexe **CI** est barré. C'est la porte d'entrée de NADH,H⁺ : il n'est plus oxydé. Moins d'électrons, moins de H⁺ pompés, donc **peu d'ATP**.
+
+          **Ce qu'on écrit.** Des flèches, comme le corrigé : elles montrent les causes dans l'ordre.
+
+          **L'oubli fréquent :** le gradient de protons. C'est le lien entre les électrons et l'ATP.
+      - id: "4"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **4**. En exploitant les données précédentes, **montrez** que la voie métabolique dominante dans les deux cas (Traitement par INTI et syndrome de MELAS) est la fermentation lactique, puis **expliquez** les symptômes observés dans ces deux cas. **(0,75 pt)**
+        corrige_officiel: |-
+          **+ La voie métabolique dominante dans les deux cas (MELAS + INTI) :** Dysfonctionnement des mitochondries → la dégradation de l'acide pyruvique dans les mitochondries est perturbée → l'acide pyruvique se transforme en acide lactique dans le hyaloplasme **0,5 pt**
+
+          **+ Explication des symptômes** : Dominance de la voie de la fermentation lactique → accumulation de l'acide lactique et faible production d'ATP → sensation de fatigue **0.25 pt**
+        reasoning: |-
+          **Ce qui est commun aux deux cas.** La mitochondrie marche mal : peu de crêtes et de protéines avec l'INTI, CI en panne dans le MELAS.
+
+          **Ce qu'on en déduit.** Reprends le document 1. L'acide pyruvique a deux chemins. Celui de la mitochondrie est presque fermé : il prend l'autre, vers l'**acide lactique**. C'est la **fermentation lactique**.
+
+          **Les symptômes.** La fermentation explique les deux à la fois :
+
+          - elle fabrique de l'acide lactique : il **s'accumule** dans le sang ;
+          - elle donne très peu d'ATP, 2 par glucose : le muscle manque d'énergie, d'où la **fatigue**.
+
+          **L'oubli fréquent :** ne traiter que l'INTI. La question dit « les deux cas » : nomme-les tous les deux.

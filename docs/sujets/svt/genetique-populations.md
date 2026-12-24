@@ -39,7 +39,7 @@
 
 ## 2026 — session normale — Partie II, Exercice 2 *(filière SVT)*
 Source: https://www.svtsciences.com/2026/06/bacsvtbiof2026.html (PDF : https://drive.google.com/file/d/1gsHhRb767b8-LIkXZuIaq-lA3_9DKBq1/view ; téléchargé par https://drive.usercontent.google.com/download?id=1gsHhRb767b8-LIkXZuIaq-lA3_9DKBq1&export=download&confirm=t), pages 6-9 du PDF (13 pages), pages imprimées 14/7 à 14/10
-Statut: transcrit, à vérifier par un second lecteur (premier lecteur, 2026-12-11 : PDF scanné, lu sur l'image page par page ; zooms 250 dpi sur Doc. 2, Doc. 5, Doc. 6, Doc. 7 ; barème additionné : 0.75 + 1.5 + 0.5 + 0.5 + 0.5 + 0.75 + 1 + 0.5 = 6)
+Statut: vérifié par un second lecteur, scan ouvert (2026-12-24 ; premier lecteur, 2026-12-11 : PDF scanné, lu sur l'image page par page ; zooms 250 dpi sur Doc. 2, Doc. 5, Doc. 6, Doc. 7 ; barème additionné : 0.75 + 1.5 + 0.5 + 0.5 + 0.5 + 0.75 + 1 + 0.5 = 6)
 
 - Filière / épreuve : Sciences Expérimentales, filière Sciences de la Vie et de la Terre — مادة : علوم الحياة والأرض - شعبة العلوم التجريبية مسلك علوم الحياة والأرض (خيار فرنسية) [OFF-sujet, en-tête de chaque page] — durée 3 (h) (« 3 س »), coefficient 7 [OFF-sujet, en-tête de RB 32F p. 1 ; la page de garde du sujet manque au PDF]
 - Session : موضوع الامتحان الوطني الموحد للبكالوريا - الدورة العادية 2026 - المسالك الدولية
@@ -135,7 +135,7 @@ Sachant que cette population obéit à la loi de Hardy-Weinberg (population équ
 
 ### Corrigé officiel — 2026 normale filière SVT, Exercice 2 (RB 32F, pp. 2-4 sur 5)
 Source: https://drive.google.com/file/d/1CsOUKw6o8TdAQ5cz9opP1dE8eG8cJebt/view (téléchargé par https://drive.usercontent.google.com/download?id=1CsOUKw6o8TdAQ5cz9opP1dE8eG8cJebt&export=download&confirm=t), pages 2-4 du PDF (5 pages, mention « Scanné avec CamScanner » au pied de chaque page)
-Statut: transcrit, à vérifier par un second lecteur (premier lecteur, 2026-12-11 : scan lu sur l'image à 200 dpi, calculs de la question 7 relus à 300 dpi ; re-dérivé : √(1/20000) = 0,0070711 → 0,00707 ; 1 − 0,00707 = 0,99293 ; 2 × 0,00707 × 0,99293 = 0,014040 → 0,01404 ; ARNm et acides aminés des deux allèles avec le Doc. 4 : conformes au corrigé)
+Statut: vérifié par un second lecteur, scan ouvert (2026-12-24 ; premier lecteur, 2026-12-11 : scan lu sur l'image à 200 dpi, calculs de la question 7 relus à 300 dpi ; re-dérivé : √(1/20000) = 0,0070711 → 0,00707 ; 1 − 0,00707 = 0,99293 ; 2 × 0,00707 × 0,99293 = 0,014040 → 0,01404 ; ARNm et acides aminés des deux allèles avec le Doc. 4 : conformes au corrigé)
 
 En-tête : « Exercice 2 (6 points) ». Colonnes « Question », « Les éléments de réponse », « Note » ; les points partiels sont imprimés en bout de ligne, le total de la question dans la colonne « Note ».
 

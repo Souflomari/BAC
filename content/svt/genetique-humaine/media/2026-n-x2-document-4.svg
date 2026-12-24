@@ -50,8 +50,8 @@
   <text x="181.5" y="79" fill="var(--figure-ink)" font-size="12" text-anchor="middle">UAC</text>
   <text x="215" y="106.3" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">STOP</text>
   <path d="M197 84L233 84" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
-  <text x="181.5" y="97" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">UAA</text>
-  <text x="181.5" y="115" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">UAG</text>
+  <text x="181.5" y="97" fill="var(--figure-ink)" font-size="12" text-anchor="middle">UAA</text>
+  <text x="181.5" y="115" fill="var(--figure-ink)" font-size="12" text-anchor="middle">UAG</text>
   <path d="M166 66L197 66" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
   <path d="M166 84L197 84" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
   <path d="M166 102L197 102" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
@@ -60,7 +60,7 @@
   <text x="248.5" y="79" fill="var(--figure-ink)" font-size="12" text-anchor="middle">UGC</text>
   <text x="282" y="97.3" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">STOP</text>
   <path d="M264 84L300 84" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
-  <text x="248.5" y="97" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">UGA</text>
+  <text x="248.5" y="97" fill="var(--figure-ink)" font-size="12" text-anchor="middle">UGA</text>
   <text x="282" y="115.3" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Trp</text>
   <path d="M264 102L300 102" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
   <text x="248.5" y="115" fill="var(--figure-ink)" font-size="12" text-anchor="middle">UGG</text>
@@ -119,7 +119,7 @@
   <text x="47.5" y="241" fill="var(--figure-ink)" font-size="12" text-anchor="middle">AUA</text>
   <text x="81" y="259.3" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Met</text>
   <path d="M63 246L99 246" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
-  <text x="47.5" y="259" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">AUG</text>
+  <text x="47.5" y="259" fill="var(--figure-ink)" font-size="12" text-anchor="middle">AUG</text>
   <path d="M32 210L63 210" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
   <path d="M32 228L63 228" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>
   <path d="M32 246L63 246" fill="none" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round"/>

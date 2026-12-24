@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 436" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma du crossing-over chez une femelle F₁, en quatre étapes. 1 : deux chromosomes homologues, l’un avec p+ et n+ sur ses deux chromatides, l’autre avec p et n. 2 : une chromatide de chaque chromosome se croise entre les deux gènes. 3 : les morceaux qui portent n+ et n sont échangés. 4 : quatre chromatides séparées : p+ n+, p+ n, p n+ et p n.">
+  <!--
+    Bac SVT, filière SVT, 2017 session normale, corrigé officiel (NR 32F), page 3/4, question 2 de l’exercice 3.
+    Redessiné d’après le scan : les quatre dessins sont rangés sur deux lignes au lieu d’une. Tireté : chromosome p+ n+ ; trait plein : chromosome p n.
+  -->
+  <path d="M16 10C19.3 14 31.7 26.3 36 34C40.3 41.7 41.7 49.7 42 56C42.3 62.3 41.3 66 38 72C34.7 78 25.7 84 22 92C18.3 100 17.2 107.3 16 120C14.8 132.7 15.2 160 15 168" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M148 10C144.7 14 132.3 26.3 128 34C123.7 41.7 122.3 49.7 122 56C121.7 62.3 122.7 66 126 72C129.3 78 138.3 84 142 92C145.7 100 146.8 107.3 148 120C149.2 132.7 148.8 160 149 168" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M68 10C64.7 14 52.3 26.3 48 34C43.7 41.7 42.3 49.7 42 56C41.7 62.3 42.7 66 46 72C49.3 78 58.3 84 62 92C65.7 100 66.8 107.3 68 120C69.2 132.7 68.8 160 69 168" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M96 10C99.3 14 111.7 26.3 116 34C120.3 41.7 121.7 49.7 122 56C122.3 62.3 121.3 66 118 72C114.7 78 105.7 84 102 92C98.3 100 97.2 107.3 96 120C94.8 132.7 95.2 160 95 168" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M182 10C185.3 14 197.7 26.3 202 34C206.3 41.7 207.7 49.7 208 56C208.3 62.3 207.3 66 204 72C200.7 78 191.7 84 188 92C184.3 100 183.2 107.3 182 120C180.8 132.7 181.2 160 181 168" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M314 10C310.7 14 298.3 26.3 294 34C289.7 41.7 288.3 49.7 288 56C287.7 62.3 288.7 66 292 72C295.3 78 304.3 84 308 92C311.7 100 312.8 107.3 314 120C315.2 132.7 314.8 160 315 168" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M234 10C230.7 14 218.3 26.3 214 34C209.7 41.7 208.3 49.7 208 56C207.7 62.3 208.3 66.3 212 72C215.7 77.7 223.3 82 230 90C236.7 98 247 107 252 120C257 133 258.7 160 260 168" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M262 10C265.3 14 277.7 26.3 282 34C286.3 41.7 287.7 49.7 288 56C288.3 62.3 287.7 66.3 284 72C280.3 77.7 272.7 82 266 90C259.3 98 249 107 244 120C239 133 237.3 160 236 168" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M16 226C19.3 230 31.7 242.3 36 250C40.3 257.7 41.7 265.7 42 272C42.3 278.3 41.3 282 38 288C34.7 294 25.7 300 22 308C18.3 316 17.2 323.3 16 336C14.8 348.7 15.2 376 15 384" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M148 226C144.7 230 132.3 242.3 128 250C123.7 257.7 122.3 265.7 122 272C121.7 278.3 122.7 282 126 288C129.3 294 138.3 300 142 308C145.7 316 146.8 323.3 148 336C149.2 348.7 148.8 376 149 384" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M68 226C64.7 230 52.3 242.3 48 250C43.7 257.7 42.3 265.7 42 272C41.7 278.3 42.7 282 46 288C49.3 294 58.3 301 62 308C65.7 315 67 326.3 68 330" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M68 330L69 384" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M96 226C99.3 230 111.7 242.3 116 250C120.3 257.7 121.7 265.7 122 272C122.3 278.3 121.3 282 118 288C114.7 294 105.7 301 102 308C98.3 315 97 326.3 96 330" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M96 330L95 384" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M180 226C183 230 194 242.3 198 250C202 257.7 203.7 265.7 204 272C204.3 278.3 203 282 200 288C197 294 189.2 301 186 308C182.8 315 181.8 326.3 181 330" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M181 330L180 384" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M218 226C221 230 232 242.3 236 250C240 257.7 241.7 265.7 242 272C242.3 278.3 241 282 238 288C235 294 227.2 301 224 308C220.8 315 219.8 326.3 219 330" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M219 330L218 384" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M256 226C259 230 270 242.3 274 250C278 257.7 279.7 265.7 280 272C280.3 278.3 279 282 276 288C273 294 265.2 301 262 308C258.8 315 257.8 326.3 257 330" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M257 330L256 384" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M294 226C297 230 308 242.3 312 250C316 257.7 317.7 265.7 318 272C318.3 278.3 317 282 314 288C311 294 303.2 301 300 308C296.8 315 295.8 326.3 295 330" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M295 330L294 384" fill="none" stroke="var(--figure-ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M22 84L34 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="7" y="80" fill="var(--figure-ink)" font-size="12.5" font-weight="600">p+</text>
+  <path d="M131 84L143 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="148" y="80" fill="var(--figure-ink)" font-size="12.5" font-weight="600">p</text>
+  <path d="M9 146L21 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="24" y="150" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n+</text>
+  <path d="M143 146L155 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="141" y="150" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">n</text>
+  <path d="M50 84L62 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="64" y="82" fill="var(--figure-ink)" font-size="12.5" font-weight="600">p+</text>
+  <path d="M102 84L114 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="99" y="82" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">p</text>
+  <path d="M62.5 146L74.5 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="61" y="150" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">n+</text>
+  <path d="M89.5 146L101.5 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="104" y="150" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n</text>
+  <path d="M188 84L200 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="173" y="80" fill="var(--figure-ink)" font-size="12.5" font-weight="600">p+</text>
+  <path d="M297 84L309 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="314" y="80" fill="var(--figure-ink)" font-size="12.5" font-weight="600">p</text>
+  <path d="M175 146L187 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="190" y="150" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n+</text>
+  <path d="M309 146L321 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="307" y="150" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">n</text>
+  <path d="M216 84L228 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="230" y="82" fill="var(--figure-ink)" font-size="12.5" font-weight="600">p+</text>
+  <path d="M268 84L280 84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="265" y="82" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">p</text>
+  <path d="M250.5 146L262.5 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="265" y="150" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n+</text>
+  <path d="M233.5 146L245.5 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="231" y="150" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">n</text>
+  <path d="M22 300L34 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="7" y="296" fill="var(--figure-ink)" font-size="12.5" font-weight="600">p+</text>
+  <path d="M131 300L143 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="148" y="296" fill="var(--figure-ink)" font-size="12.5" font-weight="600">p</text>
+  <path d="M9 362L21 362" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="24" y="366" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n+</text>
+  <path d="M143 362L155 362" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="141" y="366" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">n</text>
+  <path d="M50 300L62 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="64" y="298" fill="var(--figure-ink)" font-size="12.5" font-weight="600">p+</text>
+  <path d="M102 300L114 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="99" y="298" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">p</text>
+  <path d="M62.5 362L74.5 362" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="61" y="366" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">n</text>
+  <path d="M89.5 362L101.5 362" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="104" y="366" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n+</text>
+  <path d="M185 300L197 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="182" y="296" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">p+</text>
+  <path d="M174.5 362L186.5 362" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="188" y="366" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n+</text>
+  <path d="M223 300L235 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="220" y="296" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">p+</text>
+  <path d="M212.5 362L224.5 362" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="226" y="366" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n</text>
+  <path d="M261 300L273 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="258" y="296" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">p</text>
+  <path d="M250.5 362L262.5 362" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="264" y="366" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n+</text>
+  <path d="M299 300L311 300" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="296" y="296" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">p</text>
+  <path d="M288.5 362L300.5 362" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="302" y="366" fill="var(--figure-ink)" font-size="12.5" font-weight="600">n</text>
+  <circle cx="82" cy="190" r="9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="82" y="194.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">1</text>
+  <circle cx="248" cy="190" r="9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="248" y="194.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">2</text>
+  <circle cx="82" cy="406" r="9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="82" y="410.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">3</text>
+  <circle cx="248" cy="406" r="9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="248" y="410.5" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">4</text>
+  <text x="163" y="430" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Schéma du crossing-over</text>
+</svg>

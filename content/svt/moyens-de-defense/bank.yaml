@@ -1366,7 +1366,7 @@ entries:
         points: 0.5
         revoir: svt/moyens-de-defense
         stem: |-
-          **2. Citez** deux rôles du système du complément. **(0.5 pt)**
+          **I. 2. Citez** deux rôles du système du complément. **(0.5 pt)**
         corrige_officiel: |-
           **2. Deux rôles du système du complément parmi :** **0,5pt**
 
@@ -1549,3 +1549,217 @@ entries:
           - Restent les deux lymphocytes T. Le **Tₕ** (T₄) lit le **CMH-II** et active les autres : **2 → d**. Le **T₈** lit le **CMH-I** : **4 → c**.
 
           **L'astuce :** multiplie. 4 × 2 = 8 et 8 × 1 = 8 : T₄ avec CMH-II, T₈ avec CMH-I.
+
+  # 2017 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2017-normale-filiere-svt.md.
+  - id: bk-2017-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      ***L'usage de la calculatrice non programable est autorisé***
+    examen_seul: true
+    source:
+      year: 2017
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session normale, filière SVT, code NS 32F, page 1 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-normale-sujet.pdf) ;
+        corrigé NR 32F, page 1 sur 4 (même dossier, examen-national-svt-2eme-bac-svt-2017-normale-corrige.pdf). Scans sans texte, lus à l'œil.
+        Barème : I (0,5 x 4) + II (0,5 + 0,5) + III (0,25 x 4) + IV (0,5 + 0,5) = 5. Le I et le III sont servis proposition par proposition.
+        « programable » est l'orthographe du sujet.
+    questions:
+      - id: I-1
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **I.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** les couples (1,…) ; (2,…) ; (3,…) ; (4,…), et **donnez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1 – Le complexe immun se forme par la liaison entre :**
+
+          **a -** Les lymphocytes Tc et les antigènes;
+
+          **b -** Le complément et les antigènes;
+
+          **c -** Le complément et les anticorps;
+
+          **d -** Les anticorps et les antigènes.
+        corrige_officiel: |-
+          (1, d) — **0,5 pt**
+        reasoning: |-
+          Un **complexe immun**, c'est un **anticorps** accroché à **son antigène**. Réponse **d**.
+
+          **Le piège :** choisir c. Le complément peut se fixer **ensuite**, sur un complexe déjà formé. Il ne le forme pas.
+      - id: I-2
+        points: 0.5
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          **2 – La sérothérapie est un moyen de soutien du système immunitaire qui assure au corps:**
+
+          **a -** Une immunité active contre les antigènes;
+
+          **b -** Une mémoire immunitaire contre les antigènes;
+
+          **c -** Une protection instantanée contre les antigènes;
+
+          **d -** Des lymphocytes spécifiques contre les antigènes.
+        corrige_officiel: |-
+          (2, c) — **0,5 pt**
+        reasoning: |-
+          La **sérothérapie**, c'est injecter des **anticorps déjà fabriqués** par un autre organisme.
+
+          - Ils sont prêts : la protection est **immédiate**.
+          - Le corps du malade n'a rien fabriqué : pas de lymphocytes mémoire, donc une protection **courte**.
+
+          Réponse **c**.
+
+          **Le piège :** confondre avec le **vaccin**. C'est lui qui donne une immunité active et une mémoire, mais il lui faut du temps.
+      - id: I-3
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **3- La mémoire immunitaire se manifeste par :**
+
+          **a -** Des anticorps qui persistent longtemps, à forte dose, dans le corps;
+
+          **b -** Des plasmocytes qui sécrètent de grandes quantités d'anticorps, pour une longue durée;
+
+          **c -** Des lymphocytes spécifiques sensibilisés qui persistent longtemps dans le corps;
+
+          **d -** Des antigènes que l'organisme garde longtemps dans les organes lymphoïdes.
+        corrige_officiel: |-
+          (3, c) — **0,5 pt**
+        reasoning: |-
+          La mémoire est portée par des **cellules** : des lymphocytes B et T qui ont déjà rencontré l'antigène et qui **vivent longtemps**. Réponse **c**.
+
+          **Pourquoi pas a ni b ?** Après la réponse, la plupart des plasmocytes meurent et le taux d'anticorps baisse. Les cellules mémoire, elles, restent.
+      - id: I-4
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **4- Les lymphocytes Tc reconnaissent les cellules infectées suite à la liaison :**
+
+          **a -** Du récepteur T et du marqueur CD₄ avec le déterminant antigénique et le CMHI ;
+
+          **b -** Du récepteur T et du marqueur CD₈ avec le déterminant antigénique et le CMHI;
+
+          **c -** Du récepteur T et du marqueur CD₄ avec le déterminant antigénique et le CMHII;
+
+          **d -** Du récepteur T et du marqueur CD₈ avec le déterminant antigénique et le CMHII.
+        corrige_officiel: |-
+          (4, b) — **0,5 pt**
+        reasoning: |-
+          Le lymphocyte Tc vient d'un lymphocyte **T8**. Il porte donc **CD8**, et CD8 se lie au **CMH I**. Réponse **b**.
+
+          **Pour retenir :** multiplie. CD**8** × CMH **I** = 8 ; CD**4** × CMH **II** = 8. Le produit est toujours 8.
+      - id: II-1
+        points: 0.5
+        revoir: svt/soi-non-soi
+        stem: |-
+          **II. Définissez** ce qui suit :
+
+          **1.** Les gènes du complexe majeur d'histocompatibilité. **(0.5 pt)**
+        corrige_officiel: |-
+          **1. Les gènes du complexe majeur d'histocompatibilité :** réponse correcte telle : ensemble de gènes qui contrôlent les marqueurs membranaires CMH (les protéines CMH). **0,5 pt**
+        reasoning: |-
+          Une définition tient en deux morceaux : **ce que c'est**, puis **à quoi ça sert**.
+
+          - Ce que c'est : un ensemble de **gènes**.
+          - À quoi ça sert : ils commandent la fabrication des **protéines CMH**, les marqueurs du soi portés par la membrane des cellules.
+
+          **Le piège :** définir les protéines CMH à la place des gènes. La question porte sur les **gènes**.
+      - id: II-2
+        points: 0.5
+        revoir: svt/soi-non-soi
+        stem: |-
+          **2.** L'autogreffe. **(0.5 pt)**
+        corrige_officiel: |-
+          **2. L'autogreffe :** réponse correcte telle :greffe d'un tissu ou d'un organe (greffon) d'un donneur qui est lui-même le receveur. **0,5 pt**
+        reasoning: |-
+          « Auto » veut dire **soi-même**. Le donneur et le receveur sont la **même personne**.
+
+          Exemple : après une brûlure, on prend de la peau sur la cuisse du patient et on la pose sur son bras. Les cellules portent les mêmes CMH : il n'y a pas de rejet.
+      - id: III-a
+        points: 0.25
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **III. Recopiez** la lettre de chacune des propositions suivantes, et **écrivez** devant chacune d'elle « vrai » ou « faux » : **(1 pt)**
+
+          **a.** Les Macrophages reconnaissent spécifiquement les antigènes.
+        corrige_officiel: |-
+          a : faux — **0,25 pt**
+        reasoning: |-
+          Le mot qui rend la phrase fausse est « **spécifiquement** ». Un macrophage mange beaucoup d'intrus différents : il est **non spécifique**. Ce sont les lymphocytes B et T qui reconnaissent un seul antigène.
+      - id: III-b
+        points: 0.25
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **b.** Les immunoglobulines sont des protéines sériques qui se lient spécifiquement aux antigènes.
+        corrige_officiel: |-
+          b : vrai — **0,25 pt**
+        reasoning: |-
+          **Immunoglobuline** est l'autre nom de l'**anticorps**. C'est une protéine du sérum, et chaque anticorps ne se lie qu'à **un** antigène. La phrase est vraie.
+      - id: III-c
+        points: 0.25
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **c.** Les histamines se fixent sur les membranes des cellules cibles pour former le complexe d'attaque membranaire.
+        corrige_officiel: |-
+          c : faux — **0,25 pt**
+        reasoning: |-
+          Le **complexe d'attaque membranaire** est fait de protéines du **complément**. Elles percent la membrane de la cellule cible.
+
+          L'**histamine** fait autre chose : elle dilate les vaisseaux dans l'inflammation et dans l'allergie. La phrase est fausse.
+      - id: III-d
+        points: 0.25
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          **d.** La phase de sensibilisation allergique consiste en la fixation des anticorps spécifiques de l'allergène sur les membranes des mastocytes et des basophiles.
+        corrige_officiel: |-
+          d : vrai — **0,25 pt**
+        reasoning: |-
+          L'allergie a deux temps.
+
+          - **Premier contact, la sensibilisation :** le corps fabrique des anticorps **IgE**, qui se fixent sur les **mastocytes** et les **basophiles**. On ne sent rien.
+          - **Deuxième contact :** l'allergène se lie à ces IgE, et les cellules libèrent l'histamine. Les signes apparaissent.
+
+          La phrase décrit le premier temps : elle est vraie.
+      - id: IV-1
+        points: 0.5
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          **IV.** En vous basant sur vos connaissances, **répondez** aux questions suivantes :
+
+          **1.** Qu'est ce qu'une séropositivité vis-à-vis du VIH ? **(0.5 pt)**
+        corrige_officiel: |-
+          **1.Séropositif pour le VIH** : présence d'anticorps spécifiques contre les déterminants antigéniques du VIH dans le sérum. (accepter toute réponse qui indique la présence d'anticorps spécifiques au virus VIH dans le sérum). **0,5 pt**
+        reasoning: |-
+          Coupe le mot : « **séro** » pour sérum, « **positif** » pour le test qui trouve ce qu'il cherche. Et ce qu'il cherche, ce sont les **anticorps anti-VIH**.
+
+          **Ce qu'on écrit.** « Présence, dans le sérum, d'anticorps spécifiques du VIH. »
+
+          **Le piège :** écrire « avoir le SIDA ». Une personne séropositive est infectée, mais elle peut rester des années sans la maladie.
+      - id: IV-2
+        points: 0.5
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          **2.** Citez deux mécanismes différents de destruction des lymphocytes T4 suite à une infection par le VIH. **(0.5 pt)**
+        corrige_officiel: |-
+          **2. Deux mécanismes de destruction des lymphocytes T4 suite à l'infection par VIH tels** : **0,25x2**
+
+          - destruction des LT4 infectées par les lymphocytes LTc ;
+          - Multiplication du VIH dans les LT4 ce qui cause leur mort.
+          - Fixation des anticorps spécifiques au VIH sur les LT4 infectées.
+          - Formation de syncytiums à partir des LT4.
+          - Mort des LT4 infectées par apoptose.
+        reasoning: |-
+          Deux suffisent. Les deux plus simples à retenir :
+
+          - **le virus les tue** : il se multiplie dedans, et la cellule meurt ;
+          - **notre défense les tue** : les lymphocytes Tc détruisent les T4 infectés, comme toute cellule infectée.
+
+          Les autres du corrigé : des anticorps se fixent sur les T4 infectés, des T4 **fusionnent** entre eux (syncytium), ou ils déclenchent leur propre mort (**apoptose**).
+
+          **Le piège :** citer deux fois la même idée. « Le virus se multiplie » et « le virus sort en tuant la cellule » sont un seul mécanisme.
