@@ -1,13 +1,13 @@
 # Les ordures ménagères : plan v3 (`dechets`, SVT, filière Sciences Physiques)
 
-> **Statut : plan proposé le 24 décembre 2026, rien n'est construit.** Leçon 1 sur 3 du domaine 3 (25 % de l'épreuve). Les textes d'écran
+> **Statut : plan relu une seconde fois et corrigé avant l'écriture (§16), leçon en cours de construction.** Leçon 1 sur 3 du domaine 3 (25 % de l'épreuve). Les textes d'écran
 > sont des propositions à polir ; les réponses et la position de chaque question sont arrêtées.
 > Étiquettes : [V] vérifié sur la source citée ; [S] source secondaire ou lue par extraits ; [À VÉRIFIER] non sourcé. « Déduit » : vient de
 > nous, aucun corrigé ne l'imprime. « Donnée du sujet » : le bac la donne, nous ne la garantissons pas ailleurs.
 >
-> **Source unique des sujets :** `docs/sujets/svt/matieres-organiques-pc.md` (lu une fois, second lecteur à passer avant de copier).
+> **Source unique des sujets :** `docs/sujets/svt/matieres-organiques-pc.md` (2018 R et 2022 R relus par un second lecteur sur les PDF).
 
-**31 étapes**, le rappel en 14ᵉ (45 %). Plan critiqué puis révisé le 24 décembre 2026 (§15).
+**32 étapes**, le rappel en 14ᵉ (44 %). Plan critiqué puis révisé le 24 décembre 2026 (§15).
 
 ## 0. Le découpage du domaine 3 : trois leçons
 
@@ -17,7 +17,7 @@
 | 2. [`eaux`](eaux-polluees.md) | 3.2 côté eau et vivant, 3.4 | comparer **des stations** entre elles et à une norme, puis expliquer en chaîne | 2016 N, 2017 N, 2018 N, 2019 N, 2021 N, 2022 R, 2023 R, 2024 R, 2025 N, 2026 R |
 | 3. [`climat`](air-climat-nucleaire.md) | 3.2 côté air et énergie, 3.3 | **relier plusieurs figures** : calcul, hypothèse, vérification, opinion | 2017 R, 2020 R, 2022 N, 2024 N, 2026 N |
 
-**Pourquoi trois.** Une seule leçon ferait plus de 100 étapes (31, 37 et 38 dans les plans). Deux (déchets et eaux d'un côté) en feraient 68 du premier côté. Chaque
+**Pourquoi trois.** Une seule leçon ferait plus de 100 étapes (32, 37 et 38 dans les plans). Deux (déchets et eaux d'un côté) en feraient 68 du premier côté. Chaque
 leçon porte un geste de lecture, et les points sont dans ce geste : sur 71 questions d'exercice, 22 demandent d'expliquer, 16 de comparer,
 11 de proposer des mesures.
 **Pourquoi cet ordre.** La leçon 1 installe l'idée qui sert partout : avec ou sans dioxygène, des microbes ne font pas la même chose de la
@@ -38,7 +38,7 @@ Connaissances : « Les ordures ménagères et leurs natures ; » · « Les moyen
 | 3.1.2 « Déduire les caractéristiques des ordures ménagères ; » | `sac`, `comparer`, `deduire` | G1, G2 |
 | 3.1.3 « Déterminer les moyens d'élimination des ordures ménagères ; » | `deux-bacs`, `nommer`, `lequel`, `tri`, `casier`, `definir` | G3, G4, G8 |
 | 3.1.4 « Exploiter des données relatives à la gestion des ordures ménagères ; » | `decrire`, `metaux`, `comparer`, `bac-comparer`, `seul-comparer` | G1, G2, G6 |
-| 3.1.5 « Montrer/ mettre en évidence l'importance du recyclage et du traitement des ordures ménagères dans les domaines économique et écologique ; » | `interet`, `bac-copie`, `bac-chaine` | G4, G6 |
+| 3.1.5 « Montrer/ mettre en évidence l'importance du recyclage et du traitement des ordures ménagères dans les domaines économique et écologique ; » | `interet`, `bac-valoriser`, `bac-chaine` | G4, G6 |
 | 3.1.6 « Montrer / mettre en évidence les impacts négatifs des ordures ménagères sur l'environnement et l'économie ; » | `risque`, `pluie`, `lixiviat` | G5 |
 | 3.1.7 « Montrer / mettre en évidence les répercussions de la gestion des ordures ménagères sur l'environnement et l'économie ; » | `cendres`, `lixiviat`, `casier`, `seul-expliquer` | G5, G6 |
 | 3.1.8 « Proposer des mesures visant à réduire les effets négatifs des déchets ménagers sur la santé et l'environnement. » | `mesures` | G7 |
@@ -68,7 +68,7 @@ Le méthane comme gaz à effet de serre : une phrase ici, la raison en leçon 3.
 | `pourquoi` | « **Un gaz dans la boue.** Tu paries sur ce qu'il fait près d'une flamme. » · « **Un sac à ouvrir.** Tu lis deux documents du bac 2018. » · « **Deux bacs, la même matière.** Tu choisis ce qui en sort. » · « **La rigueur du bac.** Un exercice réel en entier, puis une question d'un second, avec le barème des corrigés. » |
 
 `BEATS` : 0 « Le gaz du marais » (1, 2) · 1 « Ce qu'il y a dans le sac » (3 à 8) · 2 « Avec ou sans air » (9 à 14) · 3 « Le reste du sac » (15 à 22) ·
-4 « Au bac : à toi » (23 à 30) · 5 « Bilan » (31).
+4 « Au bac : à toi » (23 à 31) · 5 « Bilan » (32).
 
 ## 4. La figure-clé : deux bacs, la même matière
 
@@ -86,7 +86,7 @@ Le méthane comme gaz à effet de serre : une phrase ici, la raison en leçon 3.
 `bacs`, paramètres : `air` (0 ou 1, l'entrée d'air du bac de gauche), `t` (0 à 1, l'avancement), `gaz` (0 à 1, les gaz sont nommés), `reste` (0 à 1, le résidu est nommé),
 `marais` (1 : un seul récipient, la boue sous l'eau). **Qualitatif** : aucune quantité, aucune durée ; la scène le dit dans son sous-titre.
 
-**Ce que l'élève voit, état par état** : 1 la boue et le flacon ; 2 la flamme bleue ; 3 les feuilles et les microbes ; 4 deux bacs, même matière ; 5 (après le pari) l'air entre à gauche ; 6 le dioxygène s'épuise à droite ; 7 la flamme s'éteint à gauche ; 8 elle prend à droite ;
+**Ce que l'élève voit, état par état** : 1 la boue et le flacon ; 2 la flamme bleue ; 3 les feuilles et les microbes ; 4 deux bacs, même matière ; 5 (après le pari) l'air entre à gauche ; 6 le dioxygène s'épuise à droite ; 7 le gaz recueilli à gauche ne prend pas feu ; 8 celui de droite brûle ;
 9 les deux restes ; 10 les noms ; 11 le tas trempé, coupé en deux après la réponse. Un changement par état.
 
 **Règles de la figure.** Un seul rouge : le gaz en question. Avant une question, ni « O₂ », ni « méthane », ni le nom d'une technique si c'est la réponse ; l'`aria-label` non plus.
@@ -94,12 +94,12 @@ Mouvement réduit : l'état final. À 390 px, les deux bacs restent côte à cô
 
 **Outils** (`dechets-outils.js`) : les tableaux de 2018 R et 2022 R, `produits(o2)` (la liste des produits selon la présence de O₂), `chaine(cle)` (les maillons, dans l'ordre). Toute réponse en sort.
 
-## 5. Les 31 étapes
+## 5. Les 32 étapes
 
 P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second essai après l'indice). M = manipulation (`ctl` + `need`). ✓ la bonne ; C1 à C9 : la conception du leurre (§6).
 La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est visible **avant** la réponse.
 
-**Assembler une phrase** (`ctl: lignes`, étapes `decrire`, `comparer`, `bac-comparer`) : l'élève choisit des blocs dans l'ordre et construit la phrase. Elle s'écrit sous ses yeux. La ligne du corrigé ne vient qu'après.
+**Assembler une phrase ou une chaîne** (`ctl: phrase`, des puces dans le panneau, copiées de `ctl: schema` de `cycles` ; `lignes` est déjà le nom du contrôle qui rend un calcul ; étapes `decrire`, `comparer`, `bac-comparer`, `lixiviat`, `bac-chaine`) : l'élève choisit des blocs dans l'ordre et construit la phrase. Elle s'écrit sous ses yeux. La ligne du corrigé ne vient qu'après.
 
 ### Partie 0. Le gaz du marais
 
@@ -113,10 +113,10 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 
 **2. `boue`, Q** · sujet « l'origine du méthane »
 - Scène : la même, avec des feuilles mortes dans la boue.
-- Texte : « Au fond du marais, il y a des feuilles mortes et des êtres microscopiques. » « Le gaz se forme jour après jour. » « Qui le fabrique ? »
-- ✓ « Des microbes, qui se nourrissent des feuilles » : « Oui : ils décomposent la matière organique. Reste à savoir pourquoi ils font du méthane ici. »
-- ✗ « Les feuilles mortes, qui respirent sous l'eau » : « Une feuille morte ne respire plus. Ce sont les microbes qui travaillent. » Indice : « Qui est encore vivant dans cette boue ? »
-- ✗ « La terre, qui laisse monter un gaz profond » : « Le gaz vient de la vase elle-même. Sans feuilles à décomposer, il n'y en aurait pas. » Indice : « De quoi vivent les êtres microscopiques ? »
+- Texte : « Au fond du marais, il y a des feuilles mortes. » « Le gaz se forme jour après jour. » « D'où vient-il ? »
+- ✓ « De microbes, qui se nourrissent des feuilles » : « Oui : ils décomposent la matière organique. Reste à savoir pourquoi ils font du méthane ici. »
+- ✗ « Des feuilles mortes, qui respirent sous l'eau » : « Une feuille morte ne respire plus. Ce sont les microbes qui travaillent. » Indice : « Qui est encore vivant dans cette boue ? »
+- ✗ « De la terre, qui laisse monter un gaz profond » : « Le gaz vient de la vase elle-même. Sans feuilles à décomposer, il n'y en aurait pas. » Indice : « Pourquoi y a-t-il des bulles là où il y a des feuilles ? »
 
 ### Partie 1. Ce qu'il y a dans le sac
 
@@ -131,7 +131,7 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 **4. `decrire`, M (assembler)** · 0,25 pt · sujet « décrire une évolution »
 - Scène : la ligne du plastique : 0,3 % ; 3 % ; 9 % ; 10 %. Rien d'autre.
 - Texte : « La question 1 demande de décrire l'évolution. » « Construis la phrase pour le plastique, avec trois blocs. »
-- Blocs : « Le plastique augmente » · « de 0,3 % en 1960 » · « à 10 % en 2013 ». Intrus : « Le plastique est très présent » (C7), « 10 % » sans date (C7), « de 1960 à 2013 » sans valeur (C8).
+- Blocs : « La part du plastique augmente » · « de 0,3 % en 1960 » · « à 10 % en 2013 ». Intrus : « Le plastique est très présent » (C7), « 10 % » sans date (C7), « de 1960 à 2013 » sans valeur (C8).
 - Retours : intrus 1 « C'est une impression. Dis d'abord dans quel sens ça va. » ; 2 « Une valeur sans date ne dit pas quand. » ; 3 « Le sens et les dates y sont. Il manque les nombres que tu as lus. »
 - Après : la ligne du corrigé, mot pour mot : « Le plastique : augmentation importante de son pourcentage de 0,3% en 1960 à 10% en 2013 ».
 
@@ -153,7 +153,7 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 
 **7. `comparer`, M (assembler)** · 0,25 pt · sujet « comparer trois pays »
 - Scène : `barres` : Maroc 80 et 60, France 30 et 35, USA 18 et 33.
-- Texte : la question 2, mot pour mot. « Commence par la matière organique. » « Construis la phrase qui compare. »
+- Texte : (la question 2, mot pour mot, en citation sous le texte). « Commence par la matière organique. » « Construis la phrase qui compare. »
 - Blocs : « La matière organique est plus abondante au Maroc » · « (80 %) » · « qu'en France (30 %) et aux USA (18 %) ». Intrus : « La matière organique fait 80 % au Maroc » (C7), « que l'humidité (60 %) » (C7).
 - Retours : intrus 1 « Une valeur seule ne compare rien. » ; 2 « Tu compares deux grandeurs. Garde la même, et change de pays. »
 - Après : la même phrase pour l'humidité, à lire. « Ici, 80 % au Maroc. Le tableau de tout à l'heure venait d'une autre étude. Cite toujours le document de la question. »
@@ -163,7 +163,7 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 - Texte : « Tu as comparé. Maintenant, la question dit *déduisez*. » « Quelle phrase va plus loin que les barres ? »
 - ✓ « Les ordures du Maroc sont riches en matière organique et humides » : « Oui : tu dis ce que les nombres veulent dire. Le corrigé donne 0,5 pour cette phrase. »
 - ✗ « Les ordures du Maroc ont 80 % de matière organique et 60 % d'eau » (C7) : « Ce sont encore les valeurs lues. Dis ce qu'elles montrent face aux autres pays. » Indice : « Ces taux sont-ils forts ou faibles ? »
-- ✗ « Les ordures du Maroc sont riches en matière organique, mais sèches » : « La première moitié est juste. Relis l'humidité : 60 % contre 35 et 33. » Indice : « Quelle phrase parle de l'eau ? »
+- ✗ « Les ordures du Maroc sont plus abondantes que celles des deux autres pays » : « Le document donne des taux, pas des tonnes. Il ne dit rien de la quantité. » Indice : « Les barres sont-elles en %, ou en tonnes ? »
 
 ### Partie 2. Avec ou sans air
 
@@ -173,13 +173,13 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 - « Le bac ouvert » (C1) : « Ses microbes sont actifs, mais ils ont de l'air : ils respirent, et rejettent du CO₂, qui ne brûle pas. »
 - « Le bac fermé » (`vrai`) : « Oui : comme la boue sous l'eau, il ne reçoit plus d'air. Ses microbes fermentent, et font du méthane. »
 - « Les deux bacs » (C1) : « La matière est la même. Mais avec ou sans dioxygène, les microbes ne travaillent pas pareil. »
-- Après (l'animation tranche) : l'air entre à gauche ; à droite, le dioxygène s'épuise ; une flamme s'éteint au-dessus du bac de gauche, elle prend au col de celui de droite. « Avec dioxygène, on dit [[aerobie|aérobie]]. Sans, [[anaerobie|anaérobie]]. »
+- Après (l'animation tranche) : l'air entre à gauche ; à droite, le dioxygène s'épuise ; le gaz recueilli à gauche ne prend pas feu ; à droite, une flamme bleue. « Avec dioxygène, on dit [[aerobie|aérobie]]. Sans, [[anaerobie|anaérobie]]. »
 
 **10. `produits`, M (`ctl: schema`)** · sujet « les produits de chaque bac »
 - Scène : les deux bacs, « aérobie » et « anaérobie » écrits dessous.
 - Texte : « Chaque bac donne un gaz et un reste. » « Place les quatre étiquettes. »
-- Étiquettes : aérobie « du CO₂ et de la vapeur d'eau », « un reste sec, comme un terreau » ; anaérobie « un gaz qui brûle », « un reste liquide et pâteux ».
-- Retours : « CO₂ » à droite, « Il s'en forme aussi, mais mêlé au gaz qui brûle. Quel bac n'a que lui ? » ; « gaz qui brûle » à gauche (C1), « Dans quel bac manque-t-il du dioxygène ? » ; restes échangés, « Lequel des deux sèche à l'air ? »
+- Étiquettes : aérobie « du CO₂ et de la vapeur d'eau », « un reste émietté, comme un terreau » ; anaérobie « un gaz qui brûle », « un reste liquide et pâteux ».
+- Retours : « CO₂ » à droite, « Il s'en forme aussi, mais mêlé au gaz qui brûle. Quel bac n'a que lui ? » ; « gaz qui brûle » à gauche (C1), « Dans quel bac manque-t-il du dioxygène ? » ; restes échangés, « Lequel des deux bacs est retourné, et reçoit de l'air ? »
 - Après, les noms : « le terreau s'appelle le [[compost|compost]] ; le gaz qui brûle, avec son CO₂, le [[biogaz|biogaz]] ». Le mot « digestat » va en fiche, « pour aller plus loin » : ni le cadre ni les sujets ne l'emploient.
 
 **11. `nommer`, Q, `fixe`** · 0,25 pt · sujet « nommer la technique » · tag « Sciences Physiques, 2020 normale »
@@ -193,12 +193,12 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 **12. `bruler`, Q** · sujet « l'effet de l'humidité »
 - Scène : un four, un camion d'ordures à 60 % d'eau.
 - Texte : « Une troisième technique : brûler les ordures dans un four. » « La chaleur sert à faire de l'électricité. » « Que change une ordure très humide ? »
-- ✓ « Une part de la chaleur sert d'abord à évaporer l'eau » : « Oui : il en reste moins pour l'électricité. »
-- ✗ « La chaleur augmente, car la vapeur nourrit le feu » : « L'eau ne brûle pas. L'évaporer coûte de la chaleur. » Indice : « Un bois mouillé brûle-t-il mieux qu'un bois sec ? »
-- ✗ « La chaleur ne change pas, car tout finit par brûler » : « La matière sèche brûle, oui. Mais l'eau prend une part de sa chaleur. » Indice : « Que faut-il pour changer de l'eau en vapeur ? »
+- ✓ « La chaleur utile baisse, car l'eau en prend pour s'évaporer » : « Oui : il en reste moins pour l'électricité. »
+- ✗ « La chaleur utile augmente, car la vapeur nourrit le feu » : « L'eau ne brûle pas. L'évaporer coûte de la chaleur. » Indice : « Un bois mouillé brûle-t-il mieux qu'un bois sec ? »
+- ✗ « La chaleur utile ne change pas, car tout finit par brûler » : « La matière sèche brûle, oui. Mais l'eau prend une part de sa chaleur. » Indice : « Que faut-il pour changer de l'eau en vapeur ? »
 
 **13. `lequel`, Q** · sujet « choisir une technique »
-- Scène : deux sacs ouverts : A, épluchures, 60 % d'eau ; B, bois, papier sale et chiffons, 15 % d'eau.
+- Scène : deux sacs ouverts : A, épluchures, 60 % d'eau ; B, bois, papier sale et chiffons, 15 % d'eau. L'écran dit : « humidités inventées ».
 - Texte : « Deux communes veulent produire de l'énergie avec leurs ordures. » « Regarde ce qu'il y a dans chaque sac. » « Que leur conseilles-tu ? »
 - ✓ « La méthanisation pour A, l'incinération pour B » : « Oui : humide et organique pour les microbes, sec pour le four. La technique suit le sac. »
 - ✗ « L'incinération pour A, la méthanisation pour B » (C2) : « Tu as croisé les deux. L'eau gêne le four, pas les microbes : la boue du marais est trempée. » Indice : « Lequel des deux sacs ressemble à la boue ? »
@@ -231,42 +231,42 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 - Scène : un camion entre dans une usine ; la sortie est cachée.
 - Texte : « Un camion d'ordures entre dans un incinérateur. » « Tout ce qui peut brûler brûle. » « Que sort-il de l'usine ? »
 - ✓ « De la chaleur, des cendres et des fumées » : « Oui : le volume baisse d'environ 90 %, mais il reste des cendres, et des fumées à filtrer. »
-- ✗ « De la chaleur seulement : tout a brûlé » (C5) : « La matière ne se change pas en chaleur dans un feu. Elle part en gaz et en cendres. » Indice : « Que reste-t-il dans une cheminée ? »
-- ✗ « De la chaleur et de la vapeur d'eau pure » (C5) : « Il y en a, mais avec d'autres gaz et des poussières. » Indice : « N'y a-t-il que de l'eau dans le sac ? »
+- ✗ « De la chaleur, et plus aucun déchet » (C5) : « La matière ne se change pas en chaleur dans un feu. Elle part en gaz et en cendres. » Indice : « Que reste-t-il dans une cheminée ? »
+- ✗ « De la chaleur, de l'eau et du méthane » (C1) : « Le méthane vient de microbes sans dioxygène. Un four brûle avec de l'air, et sans microbes. » Indice : « Qui fabrique le méthane ? »
 
-**18. `probleme`, Q** · sujet « formuler un problème »
-- Scène : `schema` : une décharge, un sol, un puits. Aucun lien dessiné.
-- Texte : « Ce qui reste part à la décharge. Dix ans après, l'eau du puits voisin sent mauvais. » « Le cadre du bac demande de savoir *formuler un problème*. » « Laquelle de ces phrases en est un ? »
-- ✓ « Comment une décharge peut-elle polluer un puits voisin ? » : « Oui : une question, née des faits, à laquelle une étude peut répondre. On y répond maintenant. »
-- ✗ « La décharge a peut-être pollué l'eau du puits voisin. » : « C'est une hypothèse : une réponse possible. Le problème vient avant, et c'est une question. » Indice : « Laquelle de ces phrases attend une réponse ? »
-- ✗ « Faut-il interdire toutes les décharges dans ce pays ? » : « C'est une question d'opinion, plus large que les faits. » Indice : « Laquelle peut se vérifier par des mesures ? »
-
-**19. `pluie`, P**
+**18. `pluie`, P**
 - Scène : la décharge, couverte d'une couche de terre et d'herbe. Rien dessous.
-- Texte : « On recouvre la décharge de terre, et l'herbe pousse. » « Il pleut chaque hiver. » « Dix ans après, que sort-il encore de ces ordures ? »
+- Texte : « Ce qui reste part à la décharge. » « On la recouvre de terre, et l'herbe pousse. » « Dix ans après, que sort-il encore de ces ordures ? »
 - « Rien : la terre les a enfermées » (C6) : « La terre laisse passer la pluie. Et dessous, les microbes travaillent sans air. »
 - « Un jus sale, mais pas de gaz » : « Le jus, oui. Mais des épluchures tassées, sans air : pense au marais. »
 - « Un jus sale, et un gaz qui brûle » (`vrai`) : « Oui : la pluie traverse et emporte ce qu'elle dissout ; les microbes sans air font du méthane. »
 - Après : le jus se dessine. « Il s'appelle le [[lixiviat|lixiviat]] : de l'eau chargée de matière organique, de microbes et de métaux. »
 
+**19. `probleme`, Q** · sujet « formuler un problème »
+- Scène : `schema` : une décharge, un sol, un puits. Aucun lien dessiné.
+- Texte : « Près d'une décharge, l'eau d'un puits sent mauvais. » « Le cadre du bac demande de savoir *formuler un problème*. » « Laquelle de ces phrases en est un ? »
+- ✓ « Comment une décharge peut-elle polluer un puits voisin ? » : « Oui : une question, née des faits, à laquelle une étude peut répondre. On y répond maintenant. »
+- ✗ « La décharge a peut-être pollué l'eau du puits voisin. » : « C'est une hypothèse : une réponse possible. Le problème vient avant, et c'est une question. » Indice : « Laquelle de ces phrases attend une réponse ? »
+- ✗ « Faut-il interdire toutes les décharges dans ce pays ? » : « C'est une question d'opinion, plus large que les faits. » Indice : « Laquelle peut se vérifier par des mesures ? »
+
 **20. `lixiviat`, M (`ctl: lignes`)** · sujet « de la décharge à la santé »
 - Scène : la coupe, avec le lixiviat sous la décharge ; la suite n'est pas dessinée.
 - Texte : « Le lixiviat est sous la décharge, sur un sol perméable. » « Construis la suite, avec cinq maillons sur six. »
-- Ordre : « le lixiviat s'infiltre dans le sol » → « la [[nappe|nappe]] reçoit le lixiviat » → « l'eau du puits contient microbes et métaux » → « les habitants boivent l'eau du puits et tombent malades » → « il faut traiter l'eau : cela coûte cher ». Intrus : « le sol nettoie le lixiviat » (C6), retour « Un sol en retient une part, pas tout. Si c'était vrai, l'eau du puits serait bonne. »
+- Ordre : « le lixiviat s'infiltre dans le sol » → « la [[nappe|nappe]] reçoit le lixiviat » → « l'eau du puits contient microbes et métaux » → « les habitants qui boivent l'eau du puits peuvent tomber malades » → « il faut traiter l'eau : cela coûte cher ». Intrus : « le sol nettoie le lixiviat » (C6), retour « Un sol en retient une part, pas tout. Si c'était vrai, l'eau du puits serait bonne. »
 - Après : la réponse de 2016 R, III-1, mot pour mot : « la pollution des nappes phréatiques. » « Environnement, santé, économie : le cadre demande les trois. »
 
 **21. `casier`, Q, `fixe`** · 0,5 pt · sujet « la décharge contrôlée » · tag « Sciences Physiques, 2025 rattrapage »
 - Scène : aucune avant la réponse.
 - Texte : l'item III-2, mot pour mot : « La technique d'enfouissement des déchets vise : »
 - Options, mot pour mot : a « la valorisation des déchets plastiques. » ✗ (C2) ; b « la valorisation des déchets en produisant du compost. » ✗ (C2) ; c « le dépôt des déchets dans des casiers pour éviter la pollution de l'environnement. » ✓ ; d « la valorisation des déchets métalliques. » ✗ (C2).
-- Retours : c « Oui : un casier étanche retient le lixiviat, qu'on récupère et qu'on traite. » ; a, b, d « Valoriser, c'est tirer quelque chose du déchet. Enfouir, c'est seulement l'isoler. »
+- Retours : c « Oui : le fond du casier est étanche. On isole le déchet, on n'en tire rien. » ; a, b, d « Valoriser, c'est tirer quelque chose du déchet. Enfouir, c'est seulement l'isoler. »
 - Indice : « Récupère-t-on quelque chose d'utile quand on enfouit ? »
 
 **22. `mesures`, Q** · 1 pt · sujet « proposer des mesures » · tag « Sciences Physiques, 2020 normale »
 - Scène : la chaîne de l'étape 20, avec ses flèches.
 - Texte : « Proposez deux mesures appropriées pour réduire l'impact des déchets ménagers sur les eaux souterraines. » (citation) « Une bonne mesure coupe une flèche de ta chaîne. » « Quelles deux mesures choisis-tu ? »
 - ✓ « Une décharge étanche, et le traitement du lixiviat » : « Oui : la première coupe l'infiltration, la seconde coupe la charge. Ce sont deux réponses du corrigé. »
-- ✗ « Des filtres à fumée, et des arbres autour du site » : « Ces mesures protègent l'air. La question porte sur les eaux souterraines. » Indice : « Quelle flèche mène à la nappe ? »
+- ✗ « Une couche de terre sur la décharge, et des arbres autour » (C6) : « La pluie traverse la terre. Le lixiviat se forme toujours, et descend. » Indice : « La terre arrête-t-elle la pluie ? »
 - ✗ « Des puits fermés, et de l'eau livrée par camion » : « On protège les habitants, un temps. La nappe, elle, continue à recevoir le lixiviat. » Indice : « La nappe est-elle moins polluée ? »
 
 ### Partie 4. Au bac : à toi
@@ -278,32 +278,38 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 - ✗ « Recopier le tableau pour n'oublier aucune valeur » (C7) : « Le tableau est déjà sur le sujet. Les points vont à ce que tu en dis. » Indice : « Combien de choses la question demande-t-elle ? »
 - ✗ « Chercher d'abord dans le cours ce qu'est un déchet » : « La question part du document. Le cours viendra pour expliquer. » Indice : « Par quels mots la question commence-t-elle ? »
 
-**24. `bac-copie`, exemple commenté (`deriv`, lignes révélées)** · questions 1 à 3, 3 pts
+**24. `bac-copie`, exemple commenté (`deriv`, lignes révélées)** · question 1, 1,5 pt
 - Scène : la copie s'écrit ligne à ligne ; à droite, la raison et les points.
-- Texte : « La copie des trois premières questions, ligne par ligne. » « Avant chaque ligne, dis-toi quel verbe elle sert. »
-- Lignes : quatre descriptions (0,25 chacune) ; le risque (0,5) ; deux comparaisons (0,25 chacune) ; la déduction (0,5) ; « le compostage et la méthanisation » (0,5), avec sa raison : « riches en matière organique ». Lignes du corrigé, mot pour mot.
+- Texte : « La copie de la question 1, ligne par ligne. » « Avant chaque ligne, dis-toi quel verbe elle sert. »
+- Lignes : quatre descriptions (0,25 chacune), puis le risque (0,5). Lignes du corrigé, mot pour mot.
 
-**25. `dbo`, Q** · sujet « lire la DBO₅ »
+**25. `bac-valoriser`, Q** · questions 2 et 3 · 0,5 pt pour la 3 · sujet « proposer deux techniques »
+- Scène : la copie de la question 2 : deux comparaisons (0,25 chacune), la déduction (0,5), mot pour mot.
+- Texte : « Tu as déjà construit la réponse 2 : la voici, telle que le corrigé la donne. » « La question 3 part de là. » « Quelles techniques proposes-tu ? » Question 3 en citation.
+- ✓ « Le compostage et la méthanisation » ; ✗ « Le recyclage et l'enfouissement » (C2) ; ✗ « L'incinération et l'enfouissement » (C2).
+- Après : la ligne du corrigé, mot pour mot.
+
+**26. `dbo`, Q** · sujet « lire la DBO₅ »
 - Scène : aucune valeur affichée.
-- Texte : « La suite traite un lixiviat. [[dbo5|DBO₅]] : le dioxygène que des microbes consomment en 5 jours pour oxyder la matière organique d'un litre d'eau. » « [[dco|DCO]] : le même besoin, mais avec un produit chimique, qui oxyde presque tout. » « Une DBO₅ de 43 000 mg/L veut dire : »
+- Texte : « La suite traite un lixiviat. [[dbo5|DBO₅]] : le dioxygène que des microbes consomment en 5 jours pour oxyder la matière organique d'un litre d'eau. » « [[dco|DCO]] : le même besoin, mais avec un produit chimique, qui oxyde presque tout. » « Une DBO₅ de 44 000 mg/L veut dire : »
 - ✓ « beaucoup de matière organique à oxyder » : « Oui : plus il y a à décomposer, plus les microbes demandent de dioxygène. »
 - ✗ « beaucoup de dioxygène dans ce liquide » : « C'est une demande, pas une réserve. » Indice : « Que consomment les microbes, dans la définition ? »
 - ✗ « beaucoup de microbes morts au fond » : « La DBO₅ ne compte pas les microbes. Elle mesure ce qu'ils demandent. » Indice : « Quelle grandeur est en jeu : des microbes, ou du dioxygène ? »
 
-**26. `bac-comparer`, M (assembler)** · question 4, 0,5 pt sur 1 · sujet « comparer deux courbes »
+**27. `bac-comparer`, M (assembler)** · question 4, 0,5 pt sur 1 · sujet « comparer deux courbes »
 - Scène : `courbe` : DBO₅, lixiviat aéré et témoin, 0 à 60 jours ; un repère au 20ᵉ jour.
 - Texte : la question 4, mot pour mot. « Commence par la DBO₅, et choisis une date. » « Construis la phrase. »
 - Blocs : « La DBO₅ baisse plus vite dans le lixiviat aéré » · « que dans le témoin : » · « au 20ᵉ jour, environ 6 000 contre 32 000 mg/L ». Intrus : « La DBO₅ baisse beaucoup dans le lixiviat aéré » (C7), « et reste stable dans le témoin ».
 - Retours : intrus 1 « Où est le témoin ? Comparer, c'est les deux dans la même phrase. » ; 2 « Regarde les tirets : ils descendent aussi, plus lentement. »
 - Après : les deux lignes du corrigé, mot pour mot, DCO comprise (l'autre 0,5) : « où le DCO diminue légèrement après le 10ème jour ».
 
-**27. `bac-chaine`, M (`ctl: lignes`)** · question 5, 0,5 pt sur 1 · sujet « expliquer par une chaîne »
+**28. `bac-chaine`, M (`ctl: lignes`)** · question 5, 0,5 pt sur 1 · sujet « expliquer par une chaîne »
 - Scène : le document 3, les deux bacs de lixiviat ; aucune cause surlignée.
 - Texte : la question 5, mot pour mot. « Cherche ce qui diffère entre les deux bacs. » « Construis la chaîne jusqu'à la DBO₅. »
 - Ordre : « des aérateurs envoient de l'air » → « le lixiviat s'enrichit en dioxygène » → « les microbes aérobies deviennent plus actifs » → « la matière organique est oxydée » → « la DBO₅ diminue ». Intrus : « la matière organique donne du méthane » (C1), retour « Avec ou sans dioxygène, ici ? »
-- Après : les deux lignes du corrigé, mot pour mot. « Pour la DCO, il reprend la remarque du document : la force du courant d'air. »
+- Après : les deux lignes du corrigé (DCO, puis DBO₅), mot pour mot. « Pour la DCO, il reprend la remarque du document : la force du courant d'air. »
 
-**28. `seul-comparer`, Q** · 0,75 pt · sujet « comparer deux lixiviats » · tag « Sciences Physiques, 2022 rattrapage »
+**29. `seul-comparer`, Q** · 0,75 pt · sujet « comparer deux lixiviats » · tag « Sciences Physiques, 2022 rattrapage »
 - Scène : le document 2 : cinq métaux, deux villes.
 - Texte : la question 2 de l'exercice 3, mot pour mot. « Écris d'abord ta comparaison sur une feuille. » « Laquelle s'en rapproche le plus ? »
 - ✓ « Les cinq métaux sont plus élevés à Marrakech : chrome, 420 contre 65 ppm » : « Oui : l'idée générale, puis un couple de valeurs qui la montre. »
@@ -311,15 +317,15 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 - ✗ « Les cinq métaux sont présents dans les deux villes : zinc, 690 et 3 ppm » : « C'est vrai, et cela cache l'essentiel : l'écart entre 690 et 3. » Indice : « Que dit l'écart entre ces deux nombres ? »
 - Après : la ligne du corrigé, mot pour mot.
 
-**29. `seul-expliquer`, Q** · 0,75 pt · sujet « expliquer une composition »
+**30. `seul-expliquer`, Q** · 0,75 pt · sujet « expliquer une composition »
 - Scène : le document 3, en entier.
 - Texte : « Seconde moitié : *expliquez la composition*. » « Écris ta chaîne sur une feuille. » « Laquelle est complète ? »
 - ✓ « tannage → déchets chargés en métaux → décharge → lixiviat chargé » : « Oui : la source, le déchet, le lieu, le résultat. »
-- ✗ « tannage → métaux versés dans l'oued → lixiviat chargé » : « Le document dit où vont ces déchets : à la décharge, pas à l'oued. » Indice : « Où les déchets solides sont-ils stockés ? »
-- ✗ « tannage → cuir de bonne qualité → lixiviat chargé » : « Le cuir est vendu, il ne va pas à la décharge. Suis le déchet. » Indice : « Qu'est-ce qui sort de l'atelier, en plus du cuir ? »
+- ✗ « tannage → métaux versés dans l'oued → décharge → lixiviat chargé » : « Le document dit où vont ces déchets : à la décharge, pas à l'oued. » Indice : « Où les déchets solides sont-ils stockés ? »
+- ✗ « tannage → cuir chargé en métaux → décharge → lixiviat chargé » : « Le cuir est vendu, il ne va pas à la décharge. Suis le déchet. » Indice : « Qu'est-ce qui sort de l'atelier, en plus du cuir ? »
 - Après : la ligne du corrigé, mot pour mot, et une liste à cocher : la source, le déchet, le lieu, le lixiviat.
 
-**30. `definir`, Q** · 0,5 pt · sujet « définir une notion » · tag « Sciences Physiques, 2025 rattrapage »
+**31. `definir`, Q** · 0,5 pt · sujet « définir une notion » · tag « Sciences Physiques, 2025 rattrapage »
 - Scène : aucune.
 - Texte : « En première partie, on te demande de définir. Ici : *lixiviat*. » « Écris ta définition sur une feuille. » « Laquelle a tout ce qu'il faut ? »
 - ✓ « Un liquide issu de l'eau qui traverse les déchets, chargé de polluants » : « Oui : ce que c'est, d'où ça vient, ce que ça contient. »
@@ -329,7 +335,7 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 
 ### Partie 5. Bilan
 
-**31. `fin`**
+**32. `fin`**
 - Retour au marais : « Une décharge tassée et humide, c'est un marais : elle fait du méthane elle aussi. »
 - Quatre lignes : « Avec dioxygène : compost et CO₂. » · « Sans dioxygène : biogaz. » · « Rien ne disparaît : cendres, fumées, lixiviat. » · « La technique dépend du sac. »
 - Les gestes : « Décrire : le sens, les valeurs, les dates, et la valeur où le sens change. Comparer : la même grandeur, deux lieux, une phrase. Expliquer : une chaîne, sans maillon manquant. » Puis « piège → exercice » (§6).
@@ -407,7 +413,7 @@ Trois formes de question seulement (`qcm`, `nombre`, `texte`) et une `figure` SV
 ## 12. Décidé, et ce qui est au propriétaire
 
 Décidé ici : trois leçons ; une seule place d'histoire ; les documents 1 et 2 de 2018 R servent à apprendre la lecture en partie 1 ; en partie 4, l'exercice revient entier et dans l'ordre (copie commentée des questions 1 à 3, puis l'élève construit les réponses 4 et 5), et 2022 R se fait seul.
-**Au propriétaire :** la place de l'unité nouvelle dans l'ordre d'étude de la filière (proposé : après la génétique, comme dans le cadre).
+La place de l'unité nouvelle est décidée : après la génétique, comme dans le cadre.
 
 ## 13. Défauts à éviter
 
@@ -419,7 +425,9 @@ Décidé ici : trois leçons ; une seule place d'histoire ; les documents 1 et 2
 
 ## 14. Reste à vérifier
 
-- Second lecteur sur les extraits de 2018 R et 2022 R ; courbes du document 4 de 2018 R lues sur l'image (DBO₅ au 20ᵉ jour : environ 6 000 et 32 000 mg/L ; départ 43 000).
+- Fait : second lecteur sur 2018 R et 2022 R (§16). Les courbes de 2018 R sont lues sur l'image : valeurs approchées.
+- Le document 1 de 2018 R donne des pourcentages sans dire de quoi (masse, volume). La leçon dit « 70 % des ordures », et `sac` parle de poids : c'est notre lecture.
+- Les faits [S] du §8 n'ont pas été rouverts à la construction.
 - La règle marocaine sur les décharges contrôlées (§8) ; le recyclage du plastique (§6).
 - Les règles mesurées (`pilotes-regles.mjs`) n'ont pas tourné : longueurs contrôlées par un script de lecture du plan, à refaire sur la leçon.
 
@@ -432,3 +440,13 @@ Deux relecteurs neufs, 20 constats de pédagogie et 17 de fidélité au bac, cha
 - **Ajouté** : `metaux`, `mesures` sur 2020 N III (question oubliée), `interet` sur 2021 R II, `definir` et G8, la santé et le coût dans `lixiviat`, la DCO.
 - **Corrigé** : 2022 R est l'exercice 3 ; l'incinération est acceptée au bac ; citation de 2019 R III-1 ; poids des premières parties.
 - **Écarté** : un puits en amont dans la leçon (retiré de G5 à la place) ; « biodégradable disparaît vite » (pas de source).
+
+## 16. Seconde lecture, avant l'écriture (24 décembre 2026)
+
+Un lecteur qui n'avait pas écrit le plan. Sujets de 2018 R et 2022 R relus sur les PDF officiels et leurs corrigés, courbes mesurées sur l'image ;
+items cités de 2016 R, 2019 R, 2020 N, 2021 R, 2023 N, 2024 N, 2024 R et 2025 R relus aussi : conformes.
+- **Valeurs** : DBO₅ de départ 44 000 mg/L, pas 43 000 ; DCO aérée au 20ᵉ jour, environ 11 500, pas 10 000. Les barres de France et des USA se lisent un peu autrement sur l'image ; la leçon prend les valeurs du corrigé.
+- **Réponse donnée d'avance** : `boue` nommait les êtres microscopiques ; `probleme` avant `pluie` réfutait déjà un pari (ordre inversé) ; le retour de `casier` donnait `mesures`.
+- **Option contredite ou reconnaissable** : `deduire` (« sèches », contredit par les barres), `bruler`, `cendres`, `mesures`, `seul-expliquer`.
+- **Science** : la flamme ne « s'éteint » pas au-dessus d'un bac aéré, le gaz recueilli ne prend pas feu ; un compost n'est pas sec ; le tableau donne des parts, pas des quantités.
+- **Charge** : les questions citées passent sous le texte ; `bac-copie` est coupée en deux, et la question 3 est posée à l'élève (32 étapes).
