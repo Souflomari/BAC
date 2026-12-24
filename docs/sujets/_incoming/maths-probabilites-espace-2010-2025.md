@@ -81,7 +81,7 @@
 
 ## SExp 2023, session de rattrapage (element/142250, upload 85161, p. 2 et 3)
 
-> Second lecteur, 24 décembre 2026 : la partie **géométrie** (exercice 2) comparée mot pour mot au scan (upload 85161, page 0002), barèmes compris : conforme. L'exercice de probabilités reste à relire.
+> Second lecteur, 24 décembre 2026 : la partie **géométrie** (exercice 2) comparée mot pour mot au scan (upload 85161, page 0002), barèmes compris : conforme. L'exercice de probabilités (exercice 4) aussi, le même jour : conforme.
 
 **Exercice 2 (3points) :** Dans l'espace rapporté à un repère orthonormé direct $(O,\vec i,\vec j,\vec k)$, on considère les points $A(2,1,2)$ ; $B(-2,0,5)$ ; $C(4,-5,7)$ et $\Omega(1,-1,0)$. On pose $\vec u=\overrightarrow{\Omega A}$. Soit $(S)$ la sphère de centre $\Omega$ et de rayon $R=3$
 - 1) a) (0,5) Montrer que $\overrightarrow{AB}\wedge\overrightarrow{AC}=13\vec u$ et déduire que les points A , B et C ne sont pas alignés.
