@@ -2973,3 +2973,1313 @@ entries:
           **Le piège :** écrire « C remplacé par A » sans dire de quel brin tu parles. C'est vrai sur le brin **transcrit** (GCC → GAC). Sur le brin **non transcrit**, celui du document, c'est G → T. Nomme toujours le brin.
 
           **L'oubli fréquent :** le numéro du triplet, **778**.
+
+  # 2022, session de rattrapage, filière SM-A : l'exercice 2.
+  - id: bk-2022-r-x2-sma
+    title: "L'hémochromatose dans une famille"
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session rattrapage, filière Sciences Mathématiques A, code RS 36F, page 3 sur 5
+        (examen-national-svt-sciences-maths-a-2022-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, page 3 sur 5.
+        Barème : 1.a 0,5 + 1.b 0,75 + 2 0,5 + 3 1 + 4 0,5 = 3,25. Coquille gardée au corrigé : « soin atteint ». Sur le document 2,
+        les deux mots « Allèle » sont imprimés sans symbole ; ils sont servis de même.
+    intro: |-
+      L'hémochromatose est une maladie génétique liée à une mutation du gène HFE, qui code pour une protéine responsable de la régulation de l'absorption intestinale du fer. Les symptômes apparaissent à partir de 30 ans : une fatigue générale, un risque de cirrhose du foie et d'atteinte par le diabète ou le cancer. Le document 1 présente l'arbre généalogique d'une famille dont certains membres sont atteints d'hémochromatose.
+
+      [[figure:2022-r-sma-x2-document-1]]
+    questions:
+      - id: 1-a
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1.** En vous basant sur l'arbre généalogique figurant dans le document 1, **montrez** :
+
+          **a.** que l'allèle responsable de la maladie est récessif. **(0.5 pt)**
+        corrige_officiel: |-
+          **a.** Les parents I₁et I₂ sont sains et ont eu deux enfants malades (II₃ et II₄), donc l'allèle responsable de la maladie est récessif **(0.5 pt)**
+        reasoning: |-
+          Cherche dans l'arbre des parents **sains** qui ont un enfant **malade**.
+
+          **Ce qu'on lit.** I₁ et I₂ sont sains. Leurs enfants II₃ et II₄ sont malades.
+
+          **Ce qu'on en déduit.** Ces enfants ont reçu l'allèle de la maladie de leurs parents. Chez les parents, il était là mais **ne se voyait pas**. Un allèle qui se cache est **récessif**.
+
+          **Ce que tu écris :** les numéros des individus, puis « donc ». Sans numéros, la preuve manque.
+
+          **Le piège :** écrire « la maladie saute une génération ». Ce n'est pas une preuve. La preuve, c'est ce couple-là.
+      - id: 1-b
+        points: 0.75
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b.** si le gène étudié est porté par un autosome ou un chromosome sexuel. **(0.75 pt)**
+        corrige_officiel: |-
+          **b.** -Le gène responsable de la maladie n'est pas porté par le chromosome Y car il y a une femme malade **(0.25 pt)**
+
+          -Le gène responsable de la maladie n'est pas porté par le chromosome X : Présence d'une fille malade (II₃) dont le père est sain **(0.25 pt)**
+
+          - Donc le gène responsable de cette maladie est porté par un autosome.. **(0.25 pt)**
+
+          **Accepter toute justification logique.**
+        reasoning: |-
+          Procède par **élimination** : Y, puis X. Ce qui reste est la réponse. Chaque étape vaut 0,25 point.
+
+          **1. Sur Y ?** Une femme n'a pas de Y. Or **II₃ est une femme malade**. Donc non.
+
+          **2. Sur X ?** Suppose que oui. La maladie est récessive : II₃, malade, aurait l'allèle malade sur ses **deux** X. L'un des deux vient de son père, I₁. Ce père n'a qu'un X : il serait donc **malade**. Or I₁ est sain. Donc non.
+
+          **3. Conclusion.** Ni Y, ni X : le gène est porté par un **autosome**.
+
+          **Le piège :** compter les hommes et les femmes malades. Leur nombre ne prouve rien dans une seule famille. Utilise la fille malade et son père sain.
+      - id: "2"
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. Donnez**, en **justifiant** votre réponse, les génotypes des individus II₁ et II₂. **(0,5pt)**
+
+          ***Utilisez le symbole (H) ou (h) pour l'allèle responsable du phénotype normal et le symbole (M) ou (m) pour l'allèle responsable de la maladie.***
+        corrige_officiel: |-
+          **Génotype des individus:**
+
+          II₁ : H//m , femme saine qui a eu un enfant malade **(0.25 pt)**
+
+          II₂ : H//m homme sain qui a eu un enfant malade **(0.25 pt)**
+        reasoning: |-
+          **D'abord, choisis les lettres.** La majuscule va au dominant. L'allèle normal domine : **H**. L'allèle de la maladie est récessif : **m**.
+
+          **Le raisonnement est le même pour les deux.**
+
+          - II₁ et II₂ sont **sains** : chacun a au moins un H.
+          - Leur fils III₁ est **malade** : il est m//m. Il a reçu un m de sa mère **et** un m de son père.
+          - Chacun des deux a donc un H et un m : **H//m**.
+
+          **Ce que tu écris :** le génotype et sa raison, pour chaque individu.
+
+          **Le piège :** écrire H//h ou M//m. Les symboles viennent ici de deux mots différents. L'hétérozygote s'écrit bien H//m.
+      - id: "3"
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **3. Déterminez**, à l'aide d'un échiquier de croisement, la probabilité pour que l'individu III₂ soit atteint d'hémochromatose. **(1pt)**
+        corrige_officiel: |-
+          Échiquier de croisement : **(0.5 pt)**
+
+          | γ II₂ \ γ II₁ | H/ **1/2** | m/ **1/2** |
+          |:-:|:-:|:-:|
+          | H/ **1/2** | H//H [H] **1/4** | H//m [H] **1/4** |
+          | m/ **1/2** | H//m [H] **1/4** | m//m [m] **1/4** |
+
+          La probabilité pour que l'individu III₂ soin atteint d'hémochromatose est : 25% **(0.5 pt)**
+        reasoning: |-
+          **1. Les gamètes.** Chaque parent est H//m. Il donne **un seul** de ses deux allèles : H avec une chance sur deux, m avec une chance sur deux.
+
+          **2. L'échiquier.** Un parent en haut, l'autre à gauche. Dans chaque case, tu réunis les deux allèles et tu multiplies les deux fractions : ½ × ½ = ¼.
+
+          **3. La lecture.** Une seule case est malade : m//m. Elle vaut ¼.
+
+          La probabilité que III₂ soit atteint est donc **1/4, soit 25 %**.
+
+          **Le piège :** dire « son frère est déjà malade, donc lui a moins de chances de l'être ». Chaque enfant est un **nouveau** tirage. La probabilité reste 1/4.
+      - id: "4"
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          L'analyse de l'ADN par la technique d'électrophorèse, permet de détecter les formes alléliques du gène étudié et de déduire le génotype de l'individu testé.
+
+          Le document 2 présente le résultat obtenu.
+
+          [[figure:2022-r-sma-x2-document-2]]
+
+          **4.** En vous basant sur les résultats de l'analyse génétique, **déduisez** le génotype de l'individu III₂. **Justifiez** votre réponse. **(0.5pt)**
+        corrige_officiel: |-
+          - **Déduction :** Le génotype de l'individu III₂ est H//m **(0,25pt)**
+          - **Justification** : L'analyse génétique révèle que l'individu III₂ possède les deux allèles H et m. Donc il est hétérozygote **(0.25 pt)**
+        reasoning: |-
+          Sur le document, les bandes portent seulement le mot « Allèle ». C'est à toi de les nommer, avec les deux individus témoins.
+
+          **1. Nomme les bandes.**
+
+          - L'individu **malade** est m//m. Il n'a qu'une bande, en bas : la bande du bas est **m**.
+          - L'individu **sain** n'a qu'une bande, en haut : la bande du haut est **H**.
+
+          **2. Lis III₂.** Il a **les deux** bandes. Il a donc un H et un m : **H//m**.
+
+          **Ce que tu écris :** le génotype, puis la raison. Il est hétérozygote, donc sain, et porteur de l'allèle.
+
+          **Un indice de plus :** ses deux bandes sont plus claires. Chacune ne contient qu'une copie de l'allèle, au lieu de deux.
+
+          **Le piège :** « il a la bande du malade, donc il est malade ». La maladie est récessive : il faudrait la bande m **seule**.
+
+  # 2020, session normale, filière SM-A : l'exercice 2.
+  - id: bk-2020-n-x2-sma
+    title: "Daltonisme et surdi-mutité dans deux familles"
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière Sciences Mathématiques A, code NS 36F, pages 2 et 3 sur 3
+        (examen-national-svt-sciences-maths-a-2020-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 2 et 3
+        sur 4. Barème : 1 1 + 2.a 0,5 + 2.b 1,75 = 3,25. Coquilles gardées : « est nait », « son marie », « ne portent pas »,
+        « le future enfant », « si il ». Les numéros des individus sont dans le texte du PDF, cachés sous l'image de l'arbre :
+        ils sont rendus visibles. La légende, à droite sur le sujet, est mise sous l'arbre. L'échiquier du corrigé, 2 lignes sur 4 colonnes, est servi debout, un gamète du père par
+        ligne, mêmes cases. Le « s » du sujet est une lettre d'écriture manuscrite.
+    note_maison: |-
+      **Question 1, une phrase du corrigé est mal écrite.** Il dit « la mère de II₂ est saine et son fils est malade ». La mère de II₂ est I₂ : elle est **daltonienne**. Il faut lire : « la femme **II₂** est saine et son fils **III₃** est malade ». Le raisonnement est alors juste.
+
+      **Question 2.b :** le corrigé écrit « un enfant sain à la fois daltonien et sourd muet ». Le mot « sain » est de trop.
+    intro: |-
+      La femme III ₄ est enceinte et s'inquiète que son futur enfant soit atteint de deux anomalies héréditaires car elle est nait d'une famille de daltoniens et son marie III₅ est issu d'une famille de sourds-muets. Le document suivant présente l'arbre généalogique des deux familles.
+
+      [[figure:2020-n-sma-x2-document]]
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1**-Sachant que le daltonisme est lié au sexe et en se basant sur l'arbre généalogique, **déterminez** le mode de transmission de chacune de ces deux anomalies. **(1pt)**
+        corrige_officiel: |-
+          ● **Anomalie de daltonisme** (accepter toutes justifications correctes par exemple) :
+
+          - L'allèle morbide est lié à X, le père II₃ est malade et sa fille III₄ est saine. Donc l'allèle est récessif. Car si il est dominant la fille III₄ sera malade car elle reçoit le chromosome X de son père.
+          - Le gène responsable de la maladie est porté par le chromosome X, la mère de II₂ est saine et son fils est malade. Donc l'allèle responsable de la maladie est récessif car si il est dominant cette femme sera malade **(0.25 pt)**
+
+          ● **Anomalie de sourds-muets :**
+
+          - Les parents I₃ et I₄ sont sains et ont eu une fille II₅ malade. Donc l'allèle responsable de la maladie est récessif. **(0.25 pt)**
+          - Le gène responsable de la maladie n'est pas porté par le chromosome X: II₅ est une fille malade alors que son père est sain (ou bien son fils est sain) **(0.25 pt)**
+          - Puisque II₅ est femelle, donc le gène n'est pas porté par le chromosome Y **(0.25pt)**
+        reasoning: |-
+          Prends une anomalie à la fois. Pour chacune : dominant ou récessif, puis quel chromosome.
+
+          **Le daltonisme (famille A).** L'énoncé donne « lié au sexe ». Des femmes sont atteintes, donc ce n'est pas Y : le gène est sur **X**. Reste à savoir s'il est récessif.
+
+          - II₃ est daltonien. Il donne son unique X à sa fille III₄.
+          - III₄ a donc reçu l'allèle malade. Pourtant, elle est **saine**.
+          - L'allèle se cache : il est **récessif**.
+
+          **La surdi-mutité (famille B).**
+
+          - **Récessive** : I₃ et I₄ sont sains, leur fille II₅ est atteinte.
+          - **Pas sur Y** : II₅ est une femme.
+          - **Pas sur X** : une femme atteinte aurait l'allèle malade sur ses deux X, dont un reçu de son père. I₃ serait atteint. Or il est sain.
+          - Donc le gène est sur un **autosome**.
+
+          **Ce que tu écris :** « récessif, lié à X » pour le daltonisme ; « récessif, autosomique » pour la surdi-mutité. Chaque fois, avec les numéros.
+
+          **Le piège :** oublier d'écrire la conclusion « autosomique ». Le corrigé élimine X et Y : dis ce qui reste.
+      - id: 2-a
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2-** Sachant que le patrimoine héréditaire de chacun des deux conjoints III₄ et III₅ ne portent pas l'allèle morbide (responsable de l'anomalie) de l'autre famille :
+
+          **a- Donnez** les génotypes de III₄ et III₅ en prenant en considération les deux gènes. **(0.5pt)**
+
+          ***Utilisez :***
+
+          \- *Pour le daltonisme les symboles **D** et **d** pour représenter les allèles.*
+
+          \- *Pour le sourd-muet les symboles **S** et **s** pour représenter les allèles.*
+        corrige_officiel: |-
+          **Génotype des individus:**
+
+          III₄ : $X^DX^d$ **S//S** **(0.25 pt)**
+
+          III₅ : $X^DY$ **S//s** **(0.25 pt)**
+        reasoning: |-
+          Écris les deux gènes pour chaque personne. La phrase de l'énoncé donne la moitié de la réponse.
+
+          **III₄, la femme.**
+
+          - Daltonisme : elle est saine, elle a un D. Son père II₃ est daltonien, il lui a donné d. Elle est $X^DX^d$.
+          - Surdi-mutité : elle ne porte pas l'allèle de l'autre famille. Elle est **S//S**.
+
+          **III₅, son mari.**
+
+          - Daltonisme : c'est un homme sain, il n'a qu'un X. Il est $X^DY$.
+          - Surdi-mutité : il est sain, il a un S. Sa mère II₅ est sourde-muette, donc s//s : elle lui a donné s. Il est **S//s**.
+
+          **Le piège :** écrire deux lettres D pour l'homme. Il n'a qu'**un** X, donc un seul allèle.
+      - id: 2-b
+        points: 1.75
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b- Démontrez**, en utilisant l'échiquier de croisement, que le future enfant de cette femme ne peut pas être à la fois daltonien et sourd muet. **(1.75 pt)**
+        corrige_officiel: |-
+          **La probabilité pour que le couple III₄ et III₅ donnent naissance à un enfant sain à la fois daltonien et sourd muet [d, s] est :**
+
+          | | III₅ ♂ | x | ♀ III₄ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes: | [D,S] | x | [D,S] |
+          | Génotypes: | $X^DY$ ,**S//s** | x | $X^DX^d$ ,**S//S** |
+
+          Gamètes:
+
+          - III₅ ♂ : $X^D$ ,S/ ¼ ; $X^D$ ,s/ ¼ ; Y ,S/ ¼ ; Y, s / ¼
+          - III₄ ♀ : $X^D$ ,S/ ½ ; $X^d$ ,S/ ½
+
+          **(0. 5 pt)**
+
+          | γ♂ \ γ♀ | ($X^D$,S/) 1/2 | ($X^d$, S/ ) 1/2 |
+          |:-:|:-:|:-:|
+          | ($X^D$, S/) 1/4 | $X^DX^D$ ,S//S 1/8 [D,S]♀ | $X^DX^d$ ,S//S 1/8 [D,S]♀ |
+          | ($X^D$, s/) 1/4 | $X^DX^D$ ,S//s 1/8 [D,S]♀ | $X^DX^d$ ,S//s 1/8 [D,S]♀ |
+          | (Y ,S/) 1/4 | $X^DY$, S//S 1/8 [D,S]♂ | $X^dY$ ,S//S 1/8 [d,S]♂ |
+          | (Y, s /) 1/4 | $X^DY$ ,S//s 1/8 [D,S]♂ | $X^dY$ ,S//s 1/8 [d,S]♂ |
+
+          **(1 pt)**
+
+          **La probabilité est 0** **(0.25 pt)**
+        reasoning: |-
+          **1. Les gamètes.** Les deux gènes sont sur des chromosomes différents : ils sont indépendants.
+
+          - Le père, $X^DY$ S//s : quatre sortes de gamètes, ¼ chacune.
+          - La mère, $X^DX^d$ S//S : son deuxième gène donne toujours S. Il ne reste que **deux** sortes, ½ chacune.
+
+          **2. L'échiquier.** 4 × 2 = 8 cases. Chacune vaut ¼ × ½ = **⅛**.
+
+          **3. La lecture.** Cherche une case [d, s]. Il n'y en a **aucune**. La probabilité est **0**.
+
+          **Pourquoi c'est sûr ?** Pour être sourd-muet, il faut s//s, donc un s de chaque parent. La mère n'a pas de s. Tous les enfants entendent.
+
+          **Ce qui reste possible :** deux cases sur huit, soit ¼, donnent un garçon daltonien qui entend, [d, S].
+
+          **Le piège :** s'arrêter à l'échiquier. Écris la phrase finale : « la probabilité est 0 ». Elle vaut 0,25 point.
+
+  # 2020 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2020-rattrapage-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2020-r-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      **L'usage de la calculatrice non programmable est autorisé**
+    examen_seul: true
+    source:
+      year: 2020
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session de rattrapage, filière SVT, code RS 32F, pages 1 et 2 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, page 1 sur 5 (même adresse, « corrige »). Barème : I 2 (0,5 + 0,5 + 0,5 + 0,5) + II 2 (0,5 x 4) + III 1
+        (0,25 x 4) = 5. Le tableau de deux colonnes du II et la liste du III sont servis proposition par proposition.
+    questions:
+      - id: I-1-a
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **I. Répondre,** sur la feuille de rédaction, aux questions suivantes :
+
+          **1. Définir** : **(1 pt)**
+
+          **a-** Arbre généalogique
+        corrige_officiel: |-
+          **1. Définitions (Accepter toute définition correcte):**
+
+          **a. Arbre généalogique :** Représentation schématique des phénotypes d'individus appartenant à la même famille, en utilisant des codes conventionnels, dans le but de suivre leurs caractères héréditaires à travers les générations **0.5**
+        reasoning: |-
+          Trois éléments à placer :
+
+          - **quoi** : un schéma des membres d'une même **famille**, sur plusieurs générations ;
+          - **comment** : avec des symboles convenus (carré pour un homme, cercle pour une femme, plein pour une personne atteinte) ;
+          - **pour quoi faire** : suivre la **transmission** d'un caractère héréditaire.
+
+          **L'oubli fréquent :** le but. Un arbre généalogique ne dit pas seulement qui est parent de qui : il montre qui a le caractère étudié.
+      - id: I-1-b
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b-** Carte chromosomique (Caryotype).
+        corrige_officiel: |-
+          **b. Caryotype :** Arrangement des chromosomes d'une cellule selon leur taille, la disposition du centromère et des bandes colorées **0.5**
+        reasoning: |-
+          Un caryotype, c'est l'ensemble des chromosomes d'**une cellule**, photographiés puis **rangés par paires**.
+
+          Trois critères servent à les ranger. Cite-les :
+
+          - la **taille** ;
+          - la place du **centromère** ;
+          - les **bandes** colorées.
+
+          **Le piège :** confondre avec la carte **factorielle**, qui place des gènes sur un chromosome. Ici, on range des chromosomes entiers.
+      - id: I-2
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. Citer** deux moyens de diagnostic prénatal des anomalies chromosomiques. **(0.5 pt)**
+        corrige_officiel: |-
+          **2. Moyens de diagnostic prénatal des anomalies chromosomiques** (Accepter deux tel)**:**
+
+          - L'échographie
+          - L'isolement des cellules fœtales et la réalisation du caryotype **0.25×2**
+        reasoning: |-
+          « Prénatal » veut dire **avant la naissance**. Deux moyens suffisent, 0,25 point chacun :
+
+          - l'**échographie** : une image du fœtus. Elle montre des signes qui font penser à une anomalie ;
+          - le **caryotype** du fœtus : on prélève des cellules fœtales, par exemple par **amniocentèse**, puis on range leurs chromosomes et on les compte.
+
+          **Le piège :** donner « amniocentèse » et « caryotype » comme deux moyens séparés. L'une est le prélèvement, l'autre l'analyse : le corrigé les compte ensemble.
+      - id: I-3
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **3. Donner** deux exemples de difficultés relatives à l'étude de la génétique humaine. **(0.5 pt)**
+        corrige_officiel: |-
+          **3. Difficultés relatives à l'étude de la génétique humaine (Accepter deux réponses parmi):**
+
+          - L'Homme n'est pas sujet des croisements expérimentaux ;
+          - L'Homme n'est pas sujet d'induction de mutations par des mutagènes ;
+          - Nombre de descendants faible ;
+          - Nombre élevé des chromosomes ;
+          - Longue période de gestation ;
+          - Le cycle de développement est long **0.25×2**
+        reasoning: |-
+          Compare l'Homme à la drosophile, que l'on croise au laboratoire.
+
+          - On ne peut pas organiser de **croisements** entre des personnes.
+          - Un couple a **peu d'enfants** : les proportions ne sont pas fiables.
+          - Il faut plus de vingt ans entre deux **générations**.
+
+          Deux exemples suffisent. Choisis les deux premiers : ils expliquent pourquoi on utilise des arbres généalogiques.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte.
+
+          **Copier**, sur la feuille de rédaction, les couples ci-dessous et **adresser** à chaque numéro la lettre qui correspond à la suggestion correcte. (1,…) (2,…) (3,...) (4,…) **(2 pts)**
+
+          **1. La méiose est constituée d'une:**
+
+          **a.** succession de deux divisions et d'une seule interphase ;
+
+          **b.** division réductionnelle précédée d'une division équationnelle ;
+
+          **c.** division réductionnelle suivie d'une division équationnelle ;
+
+          **d.** succession de deux divisions précédées chacune d'une interphase.
+        corrige_officiel: |-
+          (1,c) — **0.5**
+        reasoning: |-
+          La méiose, ce sont deux divisions, dans cet ordre :
+
+          1. la **réductionnelle** : les chromosomes homologues se séparent, 2n → n ;
+          2. l'**équationnelle** : les deux chromatides de chaque chromosome se séparent, n → n.
+
+          Réponse **c**.
+
+          Les autres :
+
+          - **b** : l'ordre est inversé.
+          - **d** : il n'y a pas d'interphase avant la seconde division. L'ADN n'est copié qu'une fois.
+          - **a** : c'est la plus tentante. Il y a bien une seule interphase, mais elle a lieu **avant** la méiose. Elle n'en fait pas partie.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. Dans le cas d'une maladie héréditaire liée à un allèle dominant porté par le chromosome X :**
+
+          **a.** le père atteint de la maladie est hétérozygote ;
+
+          **b.** une femme saine donne naissance à un garçon malade ;
+
+          **c.** un père atteint de la maladie donne naissance à une fille saine ;
+
+          **d.** un père atteint de la maladie donne naissance à une fille malade.
+        corrige_officiel: |-
+          (2,d) — **0.5**
+        reasoning: |-
+          Un père donne son seul X à **toutes** ses filles. S'il est atteint, ce X porte l'allèle de la maladie. L'allèle est **dominant** : un seul suffit. Toutes ses filles sont malades. Réponse **d**.
+
+          Cela élimine aussi **c**.
+
+          - **a** : un homme n'a qu'un X, donc un seul allèle. Il ne peut pas être hétérozygote pour ce gène.
+          - **b** : un garçon reçoit son X de sa mère. Si elle est saine, elle n'a pas l'allèle, puisqu'il est dominant. Son fils est sain.
+
+          **Le piège :** la proposition b est vraie pour une maladie liée à X **récessive**. Lis bien le mot « dominant ».
+      - id: II-3
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **3. Le brassage intrachromosomique se traduit par :**
+
+          **a.** l'échange des fragments entre les chromosomes non homologues lors de la prophase I ;
+
+          **b.** l'échange des fragments entre les chromosomes homologues lors de la prophase I ;
+
+          **c.** la séparation aléatoire des chromosomes homologues lors de l'anaphase I ;
+
+          **d.** la séparation aléatoire des chromosomes non homologues lors de l'anaphase I.
+        corrige_officiel: |-
+          (3,b) — **0.5**
+        reasoning: |-
+          « **Intra** » veut dire **à l'intérieur** : le brassage se fait au sein d'une même paire. Deux chromosomes **homologues** échangent des morceaux. C'est le crossing-over, en **prophase I**. Réponse **b**.
+
+          Les réponses c et d parlent de l'**anaphase I**. C'est l'autre brassage, l'**inter**chromosomique : les paires se séparent au hasard, indépendamment les unes des autres.
+
+          **Le piège :** la réponse a, qui a la bonne phase mais les mauvais chromosomes. Des chromosomes **non** homologues ne s'apparient pas.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/mitose-adn
+        stem: |-
+          **4. La mitose est une division qui permet :**
+
+          **a.** le brassage intrachromosomique suite au phénomène d'enjambement chromosomique ;
+
+          **b.** la conservation du nombre des chromosomes chez les cellules filles en comparaison avec la cellule mère ;
+
+          **c.** le passage d'une cellule mère diploïde à deux cellules filles haploïdes ;
+
+          **d.** la séparation des chromosomes homologues lors de l'anaphase.
+        corrige_officiel: |-
+          (4,b) — **0.5**
+        reasoning: |-
+          La mitose donne deux cellules filles **identiques** à la cellule mère : même nombre de chromosomes, même information. Réponse **b**.
+
+          Les trois autres décrivent la **méiose** :
+
+          - **a** : l'enjambement (crossing-over) a lieu en prophase I de méiose ;
+          - **c** : le passage de 2n à n se fait en méiose ;
+          - **d** : dans l'anaphase de mitose, ce sont les **chromatides** qui se séparent, pas les homologues.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **III. Copier** sur votre feuille de rédaction, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrire** devant chaque lettre “ **Vrai** ” ou **“Faux”.** **(1 pt)**
+
+          **a.** Le syndrome de Down résulte d'une perte d'un chromosome 21.
+        corrige_officiel: |-
+          (a : Faux) — **0.25**
+        reasoning: |-
+          Le syndrome de Down s'appelle aussi **trisomie 21** : il y a **trois** chromosomes 21. C'est un chromosome de trop, pas une perte. **Faux**.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/mitose-adn
+        stem: |-
+          **b.** La réplication de l'ADN est semi conservative.
+        corrige_officiel: |-
+          (b : Vrai) — **0.25**
+        reasoning: |-
+          Chaque nouvelle molécule d'ADN garde **un brin ancien** et reçoit **un brin neuf**. La moitié est conservée : on dit « semi-conservative ». **Vrai**.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **c.** La formule chromosomique du gamète femelle chez l'Homme est n= 22AA +X.
+        corrige_officiel: |-
+          (c : Faux) — **0.25**
+        reasoning: |-
+          Dans ces formules, **A** représente les autosomes. « 22**AA** » veut dire 22 **paires**, donc 44 autosomes. C'est l'écriture d'une cellule **diploïde**.
+
+          Un gamète est **haploïde** : il n'a qu'un chromosome de chaque paire. L'ovule s'écrit n = 22**A** + X, soit 23 chromosomes.
+
+          La proposition est donc **fausse**.
+
+          **Le piège :** le « n » et le « X » sont justes, et on lit trop vite le double A.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/mitose-adn
+        stem: |-
+          **d.** Les yeux de réplication s'observent lors de la phase **S** de l'interphase.
+        corrige_officiel: |-
+          (d : Vrai) — **0.25**
+        reasoning: |-
+          Un **œil de réplication** est un endroit où l'ADN s'ouvre pour être copié. Or l'ADN est copié pendant la **phase S** de l'interphase. **Vrai**.
+
+  - id: bk-2020-r-x2
+    title: "La maladie de Kennedy : de la protéine à la population"
+    source:
+      year: 2020
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 6.5
+    duration_min: 39
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session de rattrapage, filière SVT, code RS 32F, pages 3, 4 et 5 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, pages 2 et 3 sur 5 (même adresse, « corrige »). Barème : 1 + 1 + 0,75 + 1 + 0,75 + 1 + 1 = 6,5.
+        Le document 2 est servi en deux figures. Coquilles gardées : dans le corrigé, « males », « individu normale », « chez la
+        l'individu », « au du gène AR », « récepteur des androgènes anormale », « GLn », « par est 1/4 », « f(NXXN) ». La consigne sur les
+        symboles, imprimée après la question 4.b, est servie avec la 4.a ; la remarque sur les six chiffres, après la question 6, l'est avec la 5.
+    note_maison: |-
+      **Question 4.a : une erreur de frappe dans le corrigé.** Il donne à II₁ le génotype $X_{N}Y$. Or II₁ est **malade** : il porte l'allèle n. Son génotype est $X_{n}Y$. Le corrigé dit aussi que « ses parents sont hétérozygotes ». C'est vrai de la **mère** seulement. Un homme n'a qu'un X, donc un seul allèle de ce gène : il ne peut pas être hétérozygote.
+
+      **Questions 5 et 6 : les arrondis.** Le corrigé coupe les nombres au lieu de les arrondir. Voici le calcul fait avec la fraction exacte, q = 1/150 000, arrondi seulement à la fin :
+
+      | | Corrigé officiel | Calcul arrondi |
+      |---|:-:|:-:|
+      | q = f(n) | 0.000006 | **0,000007** |
+      | p = f(N) | 0.999994 | **0,999993** |
+      | p² | 0.999988 | **0,999987** |
+      | 2pq | 0.000011 | **0,000013** |
+
+      Pour 2pq, le corrigé repart de ses valeurs déjà coupées, puis coupe encore : 2 × 0,999994 × 0,000006 = 0,0000119999…, qu'il écrit 0,000011. Écris toujours la formule et la division : la méthode est ce que le correcteur vérifie.
+
+      **Document 2 : deux choses qui peuvent te gêner.** Le document montre le triplet **GTC**, mais il parle du triplet **CAG**. Ce sont les deux brins du même ADN : GTC est sur le brin transcrit, CAG est en face, et aussi sur l'ARNm. Ensuite, le premier triplet est TGG et le premier acide aminé est « Ser ». Avec le code génétique, TGG sur le brin transcrit donne ACC sur l'ARNm, donc la **thréonine**. C'est une erreur du sujet. Elle est la même dans les deux figures : elle ne change aucune réponse.
+    intro: |-
+      La maladie de Kennedy est une maladie héréditaire rare qui touche les personnes de sexe masculin. Les personnes atteintes présentent un ensemble de symptômes parmi lesquels une altération du développement des caractères sexuels mâles.
+
+      Afin de déterminer l'origine génétique de la maladie de Kennedy, on présente les données suivantes :
+
+      **Donnée 1** : Les recherches ont montré que cette maladie est associée à un récepteur cytoplasmique de nature protéique qui se lie à des hormones sexuelles (Androgènes) entraînant le développement des caractères sexuels mâles.
+
+      Les figures du document 1 illustrent la relation entre les récepteurs des androgènes et le développement des caractères sexuels mâles chez une personne saine (figure a) et chez une personne atteinte de la maladie de Kennedy (figure b).
+
+      [[figure:2020-r-x2-document-1a]]
+
+      [[figure:2020-r-x2-document-1b]]
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** En se basant sur le document 1, **montrer** la relation protéine-caractère. **(1pt)**
+        corrige_officiel: |-
+          **La relation protéine – caractère :**
+
+          - En présence des récepteurs d'androgènes normaux → la fixation des androgènes sur les récepteurs permet d'avoir un complexe qui active l'expression des gènes cibles → développement des caractères sexuels males → personne normale. **0.25**
+          - En présence des récepteurs d'androgènes anormaux → la fixation des androgènes sur les récepteurs permet d'avoir un complexe qui n'arrive pas à activer l'expression des gènes cibles → altération du développement des caractères sexuels males → personne atteinte de la maladie de Kennedy. **0.25**
+          - Donc une modification au niveau de la protéine « récepteur d'androgène» entraîne une modification au niveau du caractère « personne saine ou atteinte de la maladie de Kennedy » **0.5**
+        reasoning: |-
+          **Ce qu'on lit.** Mets les deux figures côte à côte et suis les flèches.
+
+          | | Figure a | Figure b |
+          |---|---|---|
+          | **Récepteur (la protéine)** | **normal** | **anormal** |
+          | L'androgène se fixe ? | oui | oui |
+          | Activation de l'ADN | oui | non |
+          | Gènes cibles | exprimés | non exprimés |
+          | **Caractères sexuels mâles (le caractère)** | **développés** | **altérés** |
+
+          **Ce qu'on en déduit.** La première différence est le récepteur. Tout le reste en découle.
+
+          **Ce qu'on écrit.** Une phrase par figure, puis la conclusion : **la protéine change, donc le caractère change.**
+
+          **L'oubli fréquent :** la conclusion. Elle vaut la moitié des points.
+
+          **Le piège :** écrire que l'androgène ne se fixe plus sur le récepteur anormal. La figure b montre qu'il se fixe. C'est l'**activation** qui manque.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          La synthèse du récepteur des androgènes est contrôlée par un gène appelé AR situé sur le chromosome X. Le document 2 représente un fragment du gène AR et la séquence des acides aminés correspondante chez un individu sain (figure a) et chez un individu atteint de la maladie de Kennedy (figure b).
+
+          [[figure:2020-r-x2-document-2a]]
+
+          [[figure:2020-r-x2-document-2b]]
+
+          **2.** En se basant sur le document 2, **comparer** les séquences nucléotidiques du gène AR et les séquences des acides aminés entre l'individu sain et l'individu malade. **(1 pt)**
+        corrige_officiel: |-
+          **Comparaison des séquences nucléotidiques du gène AR entre l'individu sain et l'individu malade:**
+
+          - Ressemblance au niveau des séquences nucléotidiques avant et après les répétitions du triplet CAG.
+          - Le triplet CAG est répété 15 fois chez l'individu normale alors qu'il est répété 38 fois chez la l'individu malade. **0.5**
+
+          **Comparaison des séquences des acides aminés entre l'individu sain et l'individu malade :**
+
+          - Ressemblance au niveau des séquences des acides aminés avant et après les répétitions du Glutamine.
+          - l'acide aminé Glutamine est répété 15 fois chez l'individu normal alors qu'il est répété 38 fois chez l'individu malade. **0.5**
+        reasoning: |-
+          « Comparer », c'est dire ce qui est **pareil** et ce qui est **différent**. Fais-le deux fois : pour le gène, puis pour la protéine.
+
+          | | Pareil | Différent |
+          |---|---|---|
+          | **Gène AR** | les triplets avant et après la partie répétée | le triplet CAG : **15** fois chez le sain, **38** fois chez le malade |
+          | **Protéine** | les acides aminés avant et après | la glutamine (Gln) : **15** fois, contre **38** fois |
+
+          Quatre phrases, et la réponse est complète.
+
+          **Un détail à comprendre :** le dessin montre GTC, et le texte dit CAG. C'est normal. Le dessin montre le brin transcrit. En face de G, T, C, il y a C, A, G. Garde le mot du document : « triplet CAG ».
+
+          **L'oubli fréquent :** les ressemblances. Une comparaison qui ne cite que les différences perd des points.
+      - id: "3"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **3.** En se basant sur les documents précédents, **expliquer** l'origine génétique de la maladie de Kennedy. **(0.75 pt)**
+        corrige_officiel: |-
+          **Explication de l'origine génétique de la maladie :**
+
+          Une mutation par répétition (Addition) du triplet CAG 23 fois au du gène AR → incorporation de 23 acides aminées **GLn** supplémentaires au niveau de la séquence peptidique → synthèse d'un récepteur des androgènes anormale → pas d'expression des gènes cibles → altération du développement des caractères sexuels males et apparition de la maladie de Kennedy. **0.75**
+        reasoning: |-
+          Avance toujours dans le même sens : **gène → protéine → caractère**.
+
+          **Le calcul.** Le malade a 38 répétitions, le sain 15 : 38 − 15 = **23** triplets CAG en plus.
+
+          **La chaîne :**
+
+          - **gène** : une mutation par **addition** ajoute 23 triplets CAG au gène AR ;
+          - **protéine** : 23 glutamines en plus, donc un récepteur des androgènes anormal ;
+          - **cellule** : ce récepteur n'active pas les gènes cibles (document 1) ;
+          - **caractère** : les caractères sexuels mâles se développent mal. C'est la maladie de Kennedy.
+
+          **Le piège :** écrire que l'addition décale la lecture. On ajoute ici des triplets **entiers**, 3 nucléotides à la fois. La suite se lit donc comme avant : le document 2 le montre, Phe et Ser sont toujours là.
+      - id: 4-a
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **Donnée 2 :** Le document 3 représente un arbre généalogique d'une famille dont certains membres sont atteints de la maladie de Kennedy.
+
+          [[figure:2020-r-x2-document-3]]
+
+          **4.** En se basant sur le document 3 :
+
+          **a. Montrer** que l'allèle responsable de la maladie est récessif et **déterminer** les génotypes des individus I₂, II₁, III₂. **(1pt)**
+
+          **Utiliser les symboles suivants : N et n pour les allèles du gène étudié.**
+        corrige_officiel: |-
+          **a. L'allèle responsable de la maladie est récessif** (Accepter toute réponse logique tel) **:** **0.25**
+
+          - Les parents I₁ et I₂ (ou II₃ et II₄) sont de phénotypes sains et ont donné naissance à un enfant II₁ (ou III₁) de phénotype malade → ses parents sont hétérozygotes → l'allèle responsable de la maladie est récessif.
+          - Le gène responsable de la maladie est porté par le chromosome sexuel X → la femme I₂ (ou II₃) est saine et a donné naissance à un garçon malade → elle porte donc l'allèle responsable de la maladie → l'allèle responsable de la maladie est récessif.
+
+          **Génotypes des individus I₂, II₁, III₂ :** **0.25×3**
+
+          - I₂ : $X_{N}X_{n}$
+          - II₁ : $X_{N}Y$
+          - III₂ : $X_{N}X_{N}$ ou $X_{N}X_{n}$
+        reasoning: |-
+          **Attention : le corrigé officiel a une erreur de frappe pour II₁.** Voici le raisonnement complet.
+
+          **Récessif.** Regarde I₁ et I₂ : tous deux sont sains, et leur fils II₁ est malade. Le gène est sur X (le sujet le dit). Un garçon reçoit son X de sa **mère**. I₂ lui a donc donné l'allèle de la maladie. Elle le porte, et pourtant elle est saine : l'allèle est **caché**. Il est récessif.
+
+          **Les génotypes.** N est l'allèle normal, n celui de la maladie.
+
+          - **I₂** est saine, donc elle a un N. Elle a transmis n à son fils. Elle est $X_{N}X_{n}$.
+          - **II₁** est un homme **malade**. Il n'a qu'un X, et ce X porte n. Il est $X_{n}Y$.
+          - **III₂** est saine, donc elle a un N, reçu de son père II₄. Sa mère II₃ a eu un fils malade : elle est $X_{N}X_{n}$. Elle a pu donner N ou n. III₂ est donc $X_{N}X_{N}$ **ou** $X_{N}X_{n}$. L'arbre ne permet pas de choisir : écris les deux.
+
+          Tu peux écrire l'allèle en exposant, $X^{N}X^{n}$ : c'est l'habitude dans beaucoup de copies.
+
+          **Le piège :** dire que le père est hétérozygote. Un homme n'a qu'un X : il est $X_{N}Y$ ou $X_{n}Y$.
+      - id: 4-b
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b.** En supposant que la femme III₂ est hétérozygote, **calculer** la probabilité pour que le couple III₂ × III₃ donne naissance à un enfant malade en utilisant l'échiquier de croisement. **(0.75 pt)**
+        corrige_officiel: |-
+          **b. Probabilité pour que le couple III₂ × III₃ donne naissance un enfant malade :**
+
+          | Parents : **0.25** | ♀ III₂ **x** | III₃ ♂ |
+          |---|:-:|:-:|
+          | Phénotypes : | [N] | [N] |
+          | Génotypes : | $X_{N}X_{n}$ | $X_{N}Y$ |
+          | Gamètes : | $X_{N}$ ½ ; $X_{n}$ ½ | $X_{N}$ ½ ; Y ½ |
+
+          Echiquier de croisement : **0.25**
+
+          | Gamètes ♀ \ Gamètes ♂ | $X_{N}$ 1/2 | Y 1/2 |
+          |:-:|:-:|:-:|
+          | $X_{N}$ 1/2 | $X_{N}X_{N}$ [N] 1/4 | $X_{N}Y$ [N] 1/4 |
+          | $X_{n}$ 1/2 | $X_{N}X_{n}$ [N] 1/4 | $X_{n}Y$ [n] 1/4 |
+
+          Probabilité que le couple III₂ × III₃ donne naissance à un enfant malade par est 1/4 **0.25**
+        reasoning: |-
+          **Les parents.** Le sujet dit que III₂ est hétérozygote : $X_{N}X_{n}$. III₃ est un homme sain : $X_{N}Y$.
+
+          **Les gamètes.** Chacun en fait deux sortes, une chance sur deux :
+
+          - la mère : $X_{N}$ ou $X_{n}$ ;
+          - le père : $X_{N}$ ou Y.
+
+          **L'échiquier.** Quatre cases, de probabilité ½ × ½ = ¼ chacune. Une seule est malade : $X_{n}Y$. La probabilité est **1/4**.
+
+          Les deux filles possibles sont saines : elles reçoivent toujours le $X_{N}$ du père. Le malade est forcément un garçon.
+
+          **Le piège :** répondre 1/2. Ce serait la réponse si l'on savait déjà que l'enfant est un **garçon**. La question parle d’« un enfant ».
+      - id: "5"
+        revoir: pilote/genetique-populations
+        stem: |-
+          **Donnée 3 :** La maladie de Kennedy est très rare. Elle touche un homme sur 150 000 dans une population donnée. Considérant que cette population est en équilibre selon la loi de Hardy-Weinberg.
+
+          **5. Calculer** la fréquence de l'allèle responsable de la maladie et celle de l'allèle normal dans la population considérée. **(1pt)**
+
+          **Remarque : Se contenter de six chiffres après la virgule.**
+        corrige_officiel: |-
+          **La fréquence de l'allèle responsable de la maladie et celle de l'allèle normal.** **0.5×2**
+
+          - Fréquence de l'allèle responsable de la maladie :
+
+          on a $f(X_{n}Y)$ = 1/150000 = 0.000006
+
+          puisque : $f(X_{n}Y)$ = q
+
+          donc : f(n) = q = 0.000006
+
+          - La fréquence de l'allèle normal : f(N)= 1 - q= 1 - 0.000006= 0.999994
+        reasoning: |-
+          **Le gène est sur X : cela change le calcul.** Un homme n'a qu'un X, donc un seul allèle. S'il porte n, il est malade. La part des hommes malades est donc **directement** la fréquence de l'allèle n.
+
+          - Allèle de la maladie : q = 1/150 000 = 0,00000667, soit **0,000007** avec six chiffres après la virgule.
+          - Allèle normal : p = 1 − q = **0,999993**.
+
+          Le corrigé écrit 0.000006 et 0.999994, car il coupe le nombre après six chiffres. Le chiffre suivant est un 6 : on arrondit vers le haut. Écris la division sur ta copie, et le correcteur verra d'où vient ton résultat.
+
+          **Le piège :** prendre la racine carrée, q = √(1/150 000). C'est la méthode pour un **autosome**, quand un malade a deux allèles n. Ici, un homme malade n'en a qu'un.
+      - id: "6"
+        revoir: pilote/genetique-populations
+        stem: |-
+          **6. Calculer** la fréquence des femmes porteuses et celle des femmes non porteuses de l'allèle responsable de la maladie. **(1pt)**
+        corrige_officiel: |-
+          **Fréquences des femmes porteuses et des femmes non porteuses de l'allèle responsable de la maladie :**
+
+          Fréquences des femmes non porteuses de l'allèle responsable de la maladie **0.5**
+
+          $f({}_{N}XX_{N})$ = p² = 0.999988
+
+          Fréquences des femmes porteuses de l'allèle responsable de la maladie **0.5**
+
+          $f({}_{N}XX_{n})$= 2pq = 2 × 0.999994 ×0.000006 = 0.000011
+        reasoning: |-
+          Une femme a **deux** X. Pour elle, la loi s'écrit comme d'habitude : p² + 2pq + q² = 1.
+
+          | Femme | Formule | Résultat |
+          |---|:-:|:-:|
+          | non porteuse $X_{N}X_{N}$ | p² | **0,999987** |
+          | porteuse $X_{N}X_{n}$ | 2pq | **0,000013** |
+
+          Ces nombres viennent de la fraction exacte, q = 1/150 000. Si tu repars de tes valeurs arrondies (0,999993 et 0,000007), tu trouves 0,999986 et 0,000014 : c'est la même réponse, à l'arrondi près.
+
+          **Et q² ?** Ce sont les femmes $X_{n}X_{n}$ : environ 4 sur 100 milliards. Avec six chiffres après la virgule, c'est 0. Tu peux donc vérifier : 0,999987 + 0,000013 = 1.
+
+          **Ce que cela veut dire :** environ une femme sur 75 000 est porteuse, sans être malade.
+
+          **Le piège :** oublier le 2 de 2pq. L'allèle n peut venir de la mère ou du père : cela fait deux façons d'être porteuse.
+
+  # 2021 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2021-normale-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2021-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      **L'usage de la calculatrice non programmable est autorisé**
+    examen_seul: true
+    source:
+      year: 2021
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session normale, filière SVT, code NS 32F, pages 1 et 2 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf) ;
+        corrigé NR 32F, page 1 sur 5 (même adresse, « corrige »). Scans sans texte, lus à l'œil. Barème : I 1 (0,5 + 0,5) + II 2
+        (0,5 x 4) + III 1 (0,25 x 4) + IV 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II et la liste du III sont servis
+        proposition par proposition ; les deux tableaux du IV sont servis côte à côte, en un seul.
+    questions:
+      - id: I-a
+        points: 0.5
+        revoir: pilote/mitose-adn
+        stem: |-
+          **I. Définir** les termes suivants : **(1pt)**
+
+          **a.** Mitose.
+        corrige_officiel: |-
+          **Accepter toute définition correcte :**
+
+          **a. Définition de la mitose :** Division cellulaire qui permet la formation, à partir d'une cellule mère, de deux cellules filles génétiquement identiques et portant la même information génétique que la cellule mère. **0.5**
+        reasoning: |-
+          Trois éléments à placer :
+
+          - **ce que c'est** : une **division** cellulaire ;
+          - **ce qu'elle donne** : une cellule mère donne **deux** cellules filles ;
+          - **le plus important** : les deux filles ont la **même information génétique** que la mère.
+
+          **Le piège :** la confondre avec la **méiose**. La méiose donne quatre cellules, avec deux fois moins de chromosomes, et différentes entre elles.
+      - id: I-b
+        points: 0.5
+        revoir: pilote/genie-genetique
+        stem: |-
+          **b.** Enzyme de restriction.
+        corrige_officiel: |-
+          **b. Définition d'une enzyme de restriction:** Enzyme qui permet de découper l'ADN à des sites spécifiques. **0.5**
+        reasoning: |-
+          Deux éléments suffisent :
+
+          - **ce qu'elle fait** : elle **coupe** l'ADN ;
+          - **où** : à un **site précis**, une courte suite de nucléotides qu'elle reconnaît.
+
+          Pense à des ciseaux qui ne coupent qu'à un mot donné.
+
+          **L'oubli fréquent :** écrire seulement « elle coupe l'ADN ». Sans le **site spécifique**, la définition est incomplète.
+
+          **Le piège :** la confondre avec la **ligase**, qui fait l'inverse : elle recolle les morceaux.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte.
+
+          **Copier**, sur la feuille de production, les couples ci-dessous et **adresser** à chaque numéro la lettre qui correspond à la suggestion correcte. (1,…) (2,…) (3,...) (4,…) **(2 pts)**
+
+          **1. L'individu porteur d'une translocation chromosomique équilibrée montre :**
+
+          **a.** une structure anormale des chromosomes et un phénotype normal;
+
+          **b.** une structure anormale des chromosomes et un phénotype anormal;
+
+          **c.** une structure normale des chromosomes et un phénotype normal;
+
+          **d.** une structure normale des chromosomes et un phénotype anormal.
+        corrige_officiel: |-
+          (1,a) — **0.5**
+        reasoning: |-
+          Il y a deux mots à comprendre.
+
+          - **Translocation** : un morceau de chromosome est passé sur un autre chromosome. La **structure** des chromosomes est donc anormale.
+          - **Équilibrée** : rien n'est perdu, rien n'est en trop. La personne a tous ses gènes, en bonne quantité. Son **phénotype** est normal.
+
+          Structure anormale, phénotype normal : réponse **a**.
+
+          **Le piège :** choisir b. La personne porteuse va bien. Ce sont ses **enfants** qui peuvent recevoir un morceau en trop ou en moins.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. La maladie de Turner apparaît chez:**
+
+          **a.** les hommes ayant une formule chromosomique 2n+1 = 22AA+XYY ;
+
+          **b.** les femmes ayant une formule chromosomique 2n-1 = 22AA+X ;
+
+          **c.** les hommes ayant une formule chromosomique 2n - 1= 22AA+Y ;
+
+          **d.** les femmes ayant une formule chromosomique 2n+1 = 22AA+XXX.
+        corrige_officiel: |-
+          (2,b) — **0.5**
+        reasoning: |-
+          Le syndrome de Turner touche une **femme** qui n'a qu'**un seul X**.
+
+          Compte les chromosomes : 22 paires d'autosomes (22AA), soit 44, plus un X. Cela fait **45** au lieu de 46, donc 2n − 1. C'est la réponse **b**.
+
+          **Le piège :** choisir d. XXX a un X **en trop**. Turner, c'est un X **en moins**.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/meiose
+        stem: |-
+          **3. La réduction de la formule chromosomique se déroule lors de :**
+
+          **a.** l'anaphase I de la méiose ;
+
+          **b.** la prophase I de la méiose ;
+
+          **c.** l'anaphase II de la méiose ;
+
+          **d.** la prophase II de la méiose.
+        corrige_officiel: |-
+          (3,a) — **0.5**
+        reasoning: |-
+          « Réduction », c'est passer de **2n** à **n** chromosomes.
+
+          Cherche le moment où les chromosomes **homologues se séparent** : c'est l'**anaphase I**. Chaque pôle reçoit un seul chromosome de chaque paire. Réponse **a**.
+
+          Les autres étapes :
+
+          - en prophase I, les homologues se mettent par paires : rien n'est encore séparé ;
+          - en prophase II, la réduction est déjà faite ;
+          - en anaphase II, ce sont les **chromatides** qui se séparent : le nombre de chromosomes reste n.
+
+          **Le piège :** choisir c. L'anaphase II partage les chromatides, pas les paires.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **4. Un polysome désigne une structure constituée d'une molécule :**
+
+          **a.** d'ARNm liée à plusieurs ARN polymérases ;
+
+          **b.** d'ADN liée à plusieurs ADN polymérases ;
+
+          **c.** d'ARNm liée à plusieurs ribosomes ;
+
+          **d.** d'ADN liée à plusieurs ribosomes.
+        corrige_officiel: |-
+          (4,c) — **0.5**
+        reasoning: |-
+          Découpe le mot : **poly** veut dire « plusieurs », et **some** doit te faire penser à « ribosome ». Un polysome, c'est donc **plusieurs ribosomes**.
+
+          Que lisent les ribosomes ? L'**ARNm**, pendant la traduction. Réponse **c**.
+
+          À quoi cela sert-il ? Plusieurs ribosomes lisent le même ARNm, l'un derrière l'autre. La cellule fabrique ainsi beaucoup de copies d'une protéine en peu de temps.
+
+          **Le piège :** choisir d. Un ribosome ne lit jamais l'ADN : dans nos cellules, l'ADN reste dans le noyau.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **III**. **Copier** sur la feuille de production, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrire** " **Vrai** "ou **"Faux"** devant chaque lettre. **(1 pt)**
+
+          **a.** Chez l'Homme, la cellule diploïde contient deux lots chromosomiques d'origine maternelle.
+        corrige_officiel: |-
+          (a : Faux) — **0.25**
+        reasoning: |-
+          Une cellule diploïde a bien **deux lots** de chromosomes. Mais d'où viennent-ils ?
+
+          - Un lot vient de la **mère**, par l'ovule.
+          - L'autre vient du **père**, par le spermatozoïde.
+
+          La proposition dit « deux lots d'origine maternelle » : **Faux**.
+
+          **Le piège :** lire « deux lots » et répondre Vrai trop vite. Lis jusqu'au dernier mot.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **b.** La fécondation amplifie le brassage chromosomique effectué lors de la méiose.
+        corrige_officiel: |-
+          (b : Vrai) — **0.25**
+        reasoning: |-
+          La méiose fabrique déjà des gamètes très variés. La fécondation en réunit deux **au hasard** : le nombre de combinaisons est multiplié.
+
+          Exemple avec les 23 paires de l'Homme : chaque parent peut faire 2²³ gamètes différents, sans compter les crossing-over. Pour l'œuf, cela fait 2²³ × 2²³ combinaisons.
+
+          La fécondation **amplifie** donc le brassage : **Vrai**.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/genie-genetique
+        stem: |-
+          **c.** Les plasmides sont des molécules d'ARN circulaires utilisées comme outil en génie génétique.
+        corrige_officiel: |-
+          (c : Faux) — **0.25**
+        reasoning: |-
+          Vérifie chaque mot :
+
+          - « circulaires » : juste, un plasmide est un petit anneau ;
+          - « outil en génie génétique » : juste, il transporte un gène dans une bactérie ;
+          - « ARN » : **faux**. Un plasmide est une molécule d'**ADN**.
+
+          Un seul mot faux suffit : **Faux**.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **d.** Le caryotype est une représentation de l'emplacement relatif des gènes sur un chromosome.
+        corrige_officiel: |-
+          (d : Faux) — **0.25**
+        reasoning: |-
+          La phrase décrit une **carte factorielle** : elle place des gènes sur un chromosome.
+
+          Le **caryotype**, lui, montre tous les chromosomes d'une cellule, rangés par paires. On n'y voit pas les gènes. **Faux**.
+
+          **Pour retenir :** caryotype, des chromosomes entiers ; carte factorielle, des gènes.
+      - id: IV
+        revoir: pilote/meiose
+        stem: |-
+          **IV.** Afin de **relier** chaque élément du groupe 1 à la définition correspondante dans le groupe 2, **copier** les couples ci-dessous sur la feuille de production et **adresser** à chaque numéro dans le groupe 1 la lettre qui lui correspond dans le groupe 2. (1, …) (2, …) (3, …) (4, …) **(1 pt)**
+
+          | Groupe 1 | Groupe 2 |
+          |---|---|
+          | **1.** Tétrade | **a.** Mélange des allèles suite à la séparation aléatoire des chromosomes homologues lors de l'anaphase I. |
+          | **2.** Crossing-over (Enjambement chromosomique) | **b.** Changement dans le nombre ou la structure des chromosomes ou dans les deux. |
+          | **3.** Anomalie chromosomique | **c.** Structure formée suite à l'appariement de deux chromosomes homologues lors de la prophase I. |
+          | **4.** Brassage interchromosomique | **d.** Echange de fragments chromosomiques entre les chromosomes homologues lors de la prophase I. |
+        corrige_officiel: |-
+          (1,c ) (2,d) (3,b) (4,a) — **0.25×4**
+        reasoning: |-
+          Cherche dans chaque définition le mot qui décide.
+
+          - **1 → c.** « Appariement » : deux homologues se mettent côte à côte. Cela fait quatre chromatides, d'où le mot **tétrade**.
+          - **2 → d.** « Echange de fragments » : c'est le **crossing-over**.
+          - **3 → b.** « Changement dans le nombre ou la structure » : c'est une **anomalie**.
+          - **4 → a.** « Séparation aléatoire » en anaphase I : c'est le brassage **inter**chromosomique.
+
+          **Le piège :** échanger 2 et 4. Le crossing-over donne le brassage **intra**chromosomique, en prophase I. Le brassage **inter**chromosomique se fait en anaphase I.
+
+  # 2021 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2021-normale-filiere-svt.md.
+  - id: bk-2021-n-x2
+    title: "La maladie de Tay-Sachs : de la protéine à la population"
+    source:
+      year: 2021
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 6.5
+    duration_min: 39
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session normale, filière SVT, code NS 32F, pages 4, 5 et 6 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 2, 3 et 4 sur 5 (même adresse, « corrige »). Scans sans texte, lus à l'œil. Barème : 0,75 + 1,5 + 1 + 1 +
+        0,75 + 1 + 0,5 = 6,5. Le tableau du document 1 est servi ligne par ligne, ses trois colonnes l'une sous l'autre.
+        Tournure gardée dans le corrigé : « une mutation correcte tel que ». Le NB des
+        quatre chiffres, imprimé après la question 5.b, est servi avec la question 5.a, où il sert d'abord.
+    note_maison: |-
+      **Question 5 : les arrondis.** Le corrigé coupe les nombres au lieu de les arrondir. Voici le calcul fait avec la fraction exacte, q = 1/60, arrondi seulement à la fin :
+
+      | | Corrigé | Autre méthode acceptée | Calcul exact |
+      |---|:-:|:-:|:-:|
+      | q | 0.0166 | 0.0141 | **0,0167** |
+      | p | 0.9834 | 0.9859 | **0,9833** |
+      | 2pq | 0.0326 | 0.0278 | **0,0328** |
+
+      L'autre méthode coupe 1/3600 = 0,000277… à 0.0002 **avant** la racine. Le résultat s'éloigne beaucoup : 0,0278 au lieu de 0,0328. Le jour de l'examen, elle a été acceptée. Mais garde la fraction : c'est plus juste, et plus simple.
+    intro: |-
+      La maladie de Tay-Sachs est une maladie héréditaire neurodégénérative dont l'une des formes se déclare vers l'âge de 2 à 3 ans. Parmi ses principaux symptômes : la perte de la motricité, des crises d'épilepsie, des troubles de l'équilibre, une hypersensibilité au bruit, un retard mental et parfois une diminution de la vision. Les enfants atteints par cette maladie décèdent généralement vers l'âge de 5 ans. Afin de comprendre l'origine génétique de cette maladie, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 1 :** Des recherches ont lié cette maladie à l'absence de l'activité de l'enzyme **Hexosaminidase A** (HEX-A) au niveau des vésicules cytoplasmiques nommées « lysosomes ». Dans le cas normal, cette enzyme assure la dégradation d'une substance appelée **Ganglioside2 (GM2).** Dans le cas anormal l'accumulation du GM2 dans les lysosomes devient toxique pour les cellules nerveuses et entraîne leur dégénérescence. Le document 1 présente le devenir du Ganglioside GM2 dans les cellules nerveuses et l'aspect de ces cellules chez un individu sain et chez un individu atteint.
+
+          [[figure:2021-n-x2-document-1a]]
+
+          [[figure:2021-n-x2-document-1b]]
+
+          **1.** En se basant sur le document 1, **montrer** la relation protéine - caractère. **(0.75 pt)**
+        corrige_officiel: |-
+          **Relation protéine – caractère :**
+
+          - Chez l'individu sain : l'enzyme (HEX-A) est fonctionnelle → dégradation du Ganglioside GM2 en GM3 + GNA → pas d'accumulation de GM2 dans les lysosomes des cellules nerveuses → cellules nerveuses normales→ Individu sain **0.25**
+          - Chez l'individu atteint : l'enzyme (HEX-A) est non fonctionnelle → pas de dégradation du GM2 → accumulation de GM2 dans les lysosomes des cellules nerveuses → Intoxication et dégénérescence des cellules nerveuses → atteinte par la maladie de Tay-Sachs **0.25**
+          - La modification de la protéine (l'enzyme HEX-A) entraîne une modification du phénotype de l'individu « Individu sain ou atteint par la maladie de Tay-Sachs » d'où la relation protéine - caractère **0.25**
+        reasoning: |-
+          **Ce qu'on lit.** Mets les deux individus côte à côte et descends du plus petit au plus grand.
+
+          | | Sain | Atteint |
+          |---|---|---|
+          | **HEX-A (la protéine)** | fonctionne | ne fonctionne pas |
+          | GM2 | coupé en GM3 + GNA | s'accumule |
+          | Lysosomes | petits | géants |
+          | Cellule nerveuse | normale | dégénère |
+          | **Individu (le caractère)** | sain | malade |
+
+          **Ce qu'on en déduit.** Une seule chose change au départ : la **protéine**. Tout le reste suit.
+
+          **Ce qu'on écrit.** Une chaîne pour l'individu sain, une pour l'individu atteint, puis la conclusion : **la protéine change, donc le caractère change**.
+
+          **L'oubli fréquent :** la conclusion. Elle vaut un tiers des points.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2 :** La synthèse de l'enzyme **HEX-A** est contrôlée par le gène **HEX-A** qui peut se présenter sous deux formes alléliques : l'allèle normal responsable de la synthèse de l'enzyme **HEX-A** fonctionnelle et l'allèle anormal responsable de la synthèse de l'enzyme **HEX-A** non fonctionnelle. Le document 2 présente un fragment du brin d'ADN non transcrit pour chacun des deux allèles. Le document 3 présente le tableau du code génétique.
+
+          [[figure:2021-n-x2-document-2]]
+
+          [[figure:2021-n-x2-document-3]]
+
+          **2.** En se basant sur les documents 2 et 3, **déterminer** la séquence d'ARNm et la chaîne peptidique qui correspondent à chacun des deux allèles, puis **expliquer** l'origine génétique de la maladie. **(1.5 pt)**
+        corrige_officiel: |-
+          **Séquences d'ARNm et des acides aminés correspondant à chacun des fragments des deux allèles :**
+
+          **- Fragment d'allèle normal** : **0.25×2**
+
+          **ARNm :** CGU - AUA- UCC- UAU- GCC- CCU- GAC
+
+          **Peptide :** Arg - Ile - Ser - Tyr - Ala - Pro - Ac.asp
+
+          **- Fragment d'allèle anormal** : **0.25×2**
+
+          **ARNm :** CGU - AUA- UCU- AUC- CUA- UGC- CCC - UGA- C
+
+          **Peptide** : Arg - Ile - Ser - Ile - Leu - Cys - Pro
+
+          **L'origine génétique de la maladie :** **0.5**
+
+          La mutation par addition de quatre nucléotides au niveau du brin non transcrit de l'ADN a changé le cadre de lecture → synthèse d'ARNm modifié incluant un codon stop par rapport à l'ARNm normal→ synthèse d'une chaîne peptidique anormale → l'enzyme (HEX-A) non fonctionnelle → symptômes de maladie Tay-Sachs
+
+          **Accepter une mutation correcte tel que:**
+
+          - **Addition de TCTA entre les nucléotides 1275 et 1276.**
+          - **Addition de TATC entre les nucléotides 1273 et 1274.**
+          - **Addition de TATC entre les nucléotides 1277 et 1278.**
+          - **Addition de CTAT entre les nucléotides 1276 et 1277.**
+        reasoning: |-
+          **1. L'ARNm.** Le document donne le brin **non transcrit**. C'est le plus simple : l'ARNm lui ressemble. Recopie-le et remplace chaque **T** par **U**.
+
+          **2. Le peptide.** Lis l'ARNm trois lettres par trois lettres, avec le tableau du code.
+
+          | Codon | Allèle normal | Allèle anormal |
+          |:-:|:-:|:-:|
+          | 1 | CGU Arg | CGU Arg |
+          | 2 | AUA Ile | AUA Ile |
+          | 3 | UCC Ser | UCU Ser |
+          | 4 | UAU Tyr | AUC Ile |
+          | 5 | GCC Ala | CUA Leu |
+          | 6 | CCU Pro | UGC Cys |
+          | 7 | GAC Ac.asp | CCC Pro |
+          | 8 | | UGA **STOP** |
+
+          **3. La mutation.** Compte les lettres : 21 dans l'allèle normal, 25 dans l'anormal. Il y a **4 nucléotides en plus** : c'est une **addition**. Pour la placer, compare de gauche à droite : CGTATATC est commun. L'allèle anormal porte ensuite TATC en plus, puis la suite normale CTATGCC… reprend.
+
+          **4. L'effet.** 4 n'est pas un multiple de 3 : la lecture est **décalée**. Dès le codon 4, les acides aminés changent, puis un **STOP** arrive trop tôt. La protéine est anormale et trop courte. L'enzyme ne fonctionne pas : c'est la maladie.
+
+          **Pourquoi le corrigé accepte-t-il plusieurs places ?** Le motif se répète dans l'ADN. Ajouter TCTA, TATC ou CTAT à ces endroits donne exactement la même séquence. Ajouter ATCT entre 1274 et 1275 aussi : le corrigé ne l'écrit pas, mais c'est juste. Une seule réponse suffit.
+
+          **Le piège :** chercher le brin complémentaire. Ce serait juste avec le brin **transcrit**. Ici, on te donne l'autre.
+      - id: "3"
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **Donnée 3 :**
+
+          Le document 4 présente l'arbre généalogique d'une famille dont certains membres sont atteints de la maladie de Tay-Sachs.
+
+          [[figure:2021-n-x2-document-4]]
+
+          **3.** En se basant sur l'arbre généalogique du document 4, **déterminer** le mode de transmission de cette maladie. **Justifier** votre réponse. **(1pt)**
+        corrige_officiel: |-
+          **Le mode de transmission de cette maladie : (Accepter toute réponse logique)**
+
+          - L'allèle responsable de la maladie est récessif **0.25**
+
+          **Justification** : Les parents I₁ et I₂ (ou II₄ et II₅) sont sains et ont donné naissance à une fille II₃ (ou un garçon III₃) atteinte **0.25**
+
+          - Le gène responsable de la maladie est porté par un autosome **0.25**
+
+          **Justification :** La maladie est récessive, la fille II₃ est atteinte et descend d'un père I₂ sain **0.25**
+        reasoning: |-
+          Deux questions, toujours dans cet ordre.
+
+          **1. Dominant ou récessif ?** Cherche deux parents **sains** qui ont un enfant **malade**. Ici : I₁ et I₂, avec leur fille II₃. Les parents portent l'allèle sans être malades : il est caché. L'allèle est **récessif**.
+
+          **2. Sur un autosome ou sur X ?** Prends la **fille malade** II₃ et regarde son **père**, I₂.
+
+          - Si le gène était sur X, la fille malade aurait reçu un X malade de son père.
+          - Un homme n'a qu'un X : ce père serait malade.
+          - Or I₂ est **sain**. Le gène n'est donc pas sur X.
+
+          Et sur Y ? Non plus : une fille n'a pas de Y, et II₃ est malade. Le gène est sur un **autosome**.
+
+          **Ce qu'on écrit.** Chaque affirmation avec son couple ou son individu : récessif (I₁, I₂ et II₃), autosomal (II₃ et I₂).
+
+          **Le piège :** justifier avec le garçon III₃. Il montre bien que l'allèle est récessif, mais il ne permet pas d'écarter X : c'est la **fille** malade qui décide.
+      - id: 4-a
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **4. a. Donner,** en **justifiant** votre réponse, les génotypes des individus I₂, II₂ et III₃. **(1 pt)**
+
+          **(Utiliser les symboles N et n pour désigner les deux allèles)**
+        corrige_officiel: |-
+          **a. Les génotypes des individus I₂, II₂ et III₃ avec justification :**
+
+          - **I₂** : N//n car l'individu est sain et a donné naissance à une fille atteinte. **0.25**
+          - **II₂** : N//n ou N//N car elle est saine et descend de parents hétérozygotes. **0.5**
+          - **III₃** : n//n car il est atteint. **0.25**
+        reasoning: |-
+          **N** est l'allèle normal, dominant. **n** est l'allèle de la maladie, récessif.
+
+          - **III₃** est malade. La maladie est récessive : il lui faut deux n. Il est **n//n**.
+          - **I₂** est sain : il a au moins un N. Sa fille II₃ est n//n : elle a reçu un n de lui. Il est donc **N//n**.
+          - **II₂** est saine : elle a au moins un N. Ses parents sont tous les deux N//n. L'autre allèle peut être N ou n. Elle est **N//N ou N//n**.
+
+          **Ce qu'on écrit.** Un génotype et un « car » pour chacun.
+
+          **Le piège :** choisir un seul génotype pour II₂. Son fils III₁ est sain : cela ne permet pas de trancher. Écris les **deux** : cette réponse vaut 0,5 point.
+      - id: 4-b
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b.** Le couple II₄ et II₅ désire avoir un troisième enfant, **déterminer** la probabilité pour que ce couple donne naissance à un enfant sain. **Justifier** la réponse par l'échiquier de croisement. **(0.75 pt)**
+        corrige_officiel: |-
+          **b. La probabilité pour que le couple (II₄ et II₅) donne naissance à un enfant sain avec justification :**
+
+          Les parents sont hétérozygotes car ils sont sains et ont donné naissance à un enfant atteint.
+
+          | [N] II₄ **x** | II₅ [N] |
+          |:-:|:-:|
+          | N//n | N//n |
+          | ↓ | ↓ |
+          | **½ N/ ; ½ n/** | **½ N/ ; ½ n/** |
+
+          **0.25**
+
+          **Echiquier de croisement :** **0.25**
+
+          | Gamètes des parents | **½ N/** | **½ n/** |
+          |:-:|:-:|:-:|
+          | **½ N/** | **¼ N//N** [N] | **¼ N//n** [N] |
+          | **½ n/** | **¼ N//n** [N] | **¼ n//n** [n] |
+
+          La probabilité pour que le couple II₄ et II₅ donne naissance à un enfant sain est de **¾**. **0.25**
+        reasoning: |-
+          **Les parents.** II₄ et II₅ sont sains, mais leur fils III₃ est malade (n//n). Chacun lui a donné un n. Ils sont tous les deux **N//n**.
+
+          **Les gamètes.** Chacun en fait deux sortes : ½ avec N, ½ avec n.
+
+          **L'échiquier.** Quatre cases, de probabilité ½ × ½ = ¼ chacune.
+
+          - N//N : sain ;
+          - N//n, deux fois : sain, car N est dominant ;
+          - n//n : malade.
+
+          Trois cases sur quatre sont saines : **¾**.
+
+          **Le piège :** dire « ils ont déjà un enfant malade, donc le prochain sera sain ». Le hasard n'a pas de mémoire : à chaque naissance, la probabilité est la même.
+
+          **L'autre piège :** répondre ¼. C'est la probabilité d'un enfant **malade**. Relis la question : elle demande un enfant **sain**.
+      - id: 5-a
+        revoir: pilote/genetique-populations
+        stem: |-
+          **Donnée 4 :** La maladie de Tay-Sachs est assez rare, cependant chez certaines populations d'Amérique du Nord, cette maladie atteint un enfant sur 3600.
+
+          **5.** En se basant sur les données précédentes et considérant que ces populations sont en équilibre de Hardy-Weinberg :
+
+          **a. Calculer** la fréquence de chacun des deux allèles N et n dans ces populations. **(1pt)**
+
+          **NB : Se contenter de quatre chiffres après la virgule.**
+        corrige_officiel: |-
+          **a. La fréquence des deux allèles N et n dans ces populations :**
+
+          On a f(n//n)=1/3600= q² et puisque les populations sont en équilibre. Donc :
+
+          La fréquence de l'allèle n : f(n) = q = √1/3600 = **0.0166** **0.5**
+
+          La fréquence de l'allèle N : f(N)= p=1-q= **0.9834** **0.5**
+
+          **NB : Accepter aussi la méthode de calcul suivante :**
+
+          f (n//n)= q²=1/3600 = 0.0002
+
+          La fréquence de l'allèle n : f(n) = q = √0.0002 = **0.0141**
+
+          La fréquence de l'allèle N : f(N)= p=1-q= **0.9859**
+        reasoning: |-
+          **Le point de départ.** Les malades sont **n//n**. À l'équilibre, leur fréquence est **q²**. Donc q² = 1/3600.
+
+          **L'allèle n.** On prend la racine carrée : q = √(1/3600) = **1/60** = 0,01666…, soit **0,0167** avec quatre chiffres.
+
+          **L'allèle N.** p + q = 1, donc p = 1 − 1/60 = 59/60 = **0,9833**.
+
+          Le corrigé écrit 0.0166 et 0.9834 : il coupe le nombre au lieu de l'arrondir. Les deux passent. Écris le calcul, le correcteur verra d'où vient ton résultat.
+
+          **Le piège :** calculer 1/3600 à la machine, garder 0,0002, puis prendre la racine. On trouve 0,0141 : c'est loin de 0,0167. **Garde la fraction jusqu'au bout**, et arrondis seulement à la fin.
+
+          **L'autre piège :** oublier la racine et écrire q = 1/3600. C'est la fréquence des **malades**, pas celle de l'allèle.
+      - id: 5-b
+        revoir: pilote/genetique-populations
+        stem: |-
+          **b**. **Déduire** la fréquence des individus porteurs sains dans ces populations. **(0.5pt)**
+        corrige_officiel: |-
+          **b. Déduction :** **0.5**
+
+          Les individus porteurs sains sont hétérozygotes de génotype (N//n) → la fréquence des individus porteurs sains dans ces populations est :
+
+          f (N//n)=2pq= 2× 0.0166×0.9834 ≈ **0.0326**
+
+          **NB : Accepter aussi la méthode de calcul suivante :**
+
+          f (N//n)=2pq= 2× 0.0141×0.9859 ≈ **0.0278**
+        reasoning: |-
+          **Qui sont-ils ?** Un porteur sain a l'allèle n, mais n'est pas malade. Il est donc **N//n**.
+
+          **Sa fréquence** est **2pq** :
+
+          2 × 59/60 × 1/60 = 118/3600 = 0,03277…, soit **0,0328**.
+
+          Le corrigé trouve 0.0326, car il part de valeurs déjà coupées. C'est la même réponse, à l'arrondi près.
+
+          **Ce que cela veut dire.** Environ une personne sur 30 porte l'allèle, alors qu'un enfant sur 3600 est malade. Un allèle récessif se cache surtout chez les personnes saines.
+
+          **Le piège :** oublier le 2. L'allèle n peut venir de la mère ou du père : cela fait deux façons d'être porteur.
