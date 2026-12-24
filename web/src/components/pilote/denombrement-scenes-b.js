@@ -33,7 +33,7 @@ export function scenesB(ctx, O) {
   };
   const NR = 3, NB_MAX = 6, R = 38;
   scene("urne", {
-    p: { u: "cinq", s: [], so: 0, l: [], n: 0, ti: "", su: "" },
+    p: { u: "cinq", s: [], so: 0, l: [], n: 0, res: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g, "", "");
       this.vase = E("path", { class: "k-dim nofill", "stroke-width": 4, "stroke-linejoin": "round" }, g);
@@ -48,7 +48,7 @@ export function scenesB(ctx, O) {
     render() {
       const p = this.p, U = URNES[p.u] || URNES.cinq, nr = U.rows.length, nommee = !!U.rows[0][0], pm = !!U.pompon;
       this.T.set(p.ti, p.su);
-      const max = Math.max(...U.rows.map(([, r]) => r.length)), DX = 96, DY = 98, nl = p.l.length;
+      const max = Math.max(...U.rows.map(([, r]) => r.length)), DX = 96, DY = 98, nl = Math.max(p.l.length, p.res); // la place des lignes est gardée dès l’entrée : l’urne ne saute pas
       const H = nr * DY + 40, y0 = nl ? 134 : 170 + (3 - nr) * 40, W = max * DX + 44 + (nommee ? 170 : 0), x0 = pm ? 40 : 500 - W / 2;
       this.vase.setAttribute("d", `M${f1(x0)} ${y0} V${y0 + H - 26} Q${f1(x0)} ${y0 + H} ${f1(x0 + 26)} ${y0 + H} H${f1(x0 + W - 26)} Q${f1(x0 + W)} ${y0 + H} ${f1(x0 + W)} ${y0 + H - 26} V${y0}`);
       let k = 0;
@@ -117,7 +117,7 @@ export function scenesB(ctx, O) {
         const L = this.L[i], X = lerp(i % 10, x.q, tri), Y = lerp(Math.floor(i / 10), x.j, tri), rov = x.q === 0;
         L.G.setAttribute("transform", `translate(${f1(20 + (X + 0.5) * this.CW)} ${f1(150 + (Y + 0.5) * this.CH)})`);
         const v = Math.max(x.t === "ROV" ? u01(p.un) : 0, rov ? u01(p.lit) : 0, u01(p.tout * 10 - x.q));
-        show(L.t, v); show(L.b, (1 - v) * 0.7);
+        show(L.t, u01(1.6 * v - 0.6)); show(L.b, u01(1 - 2.6 * v) * 0.7); // le tiret part avant que les lettres arrivent
         L.t.setAttribute("class", `dn-f ${rov ? "s-a" : "s-ink"}`);
       });
       this.cad.forEach((c, q) => { c.setAttribute("class", `nofill ${q ? "k-ink" : "k-a"}`); show(c, q ? u01(p.tout * 10 - q) : Math.max(tri > 0.98 ? 1 : 0, 0)); });
