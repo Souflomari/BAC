@@ -43,7 +43,8 @@ session normale 2022). Chaque constat est reproduit au moins deux fois et retrou
 9. **« Où j'en suis » manquait au menu** du téléphone et à la barre de l'ordinateur (à partir de la grande largeur).
 10. **SVT : le muscle était rangé avant la respiration**, à l'inverse de l'ordre d'étude.
 11. **À 200 % sur téléphone, la leçon était presque impraticable** : bouton coupé lettre par lettre, scène collée sur
-    la question, page élargie. La même leçon se finit maintenant à cette taille.
+    la question, page élargie. Repris le même jour : à 180 px de large, plus aucune étape des 44 leçons n'élargit la
+    page, et les formules passent à la ligne.
 
 Tests ajoutés : `test-parcours-lecons.mjs` (reprise et leçon suivante de chaque filière) et un cas dans
 `test-bilan-epreuve.mjs`.
@@ -65,6 +66,7 @@ Tests ajoutés : `test-parcours-lecons.mjs` (reprise et leçon suivante de chaqu
 - Le menu dit « Choisis ta filière » même quand elle est choisie.
 - La recherche ne tolère pas une faute (« logarythme ») et propose des leçons d'autres filières.
 - `/pilote/maquettes` (page de travail, non indexée, liée nulle part) s'ouvre si on tape son adresse.
+- À 200 % sur téléphone, les textes de certaines figures se chevauchent (« Du gène à la protéine », atelier).
 - La taille de police réglée dans le navigateur est sans effet ; le zoom et le réglage A+ du site marchent.
 
 ## Pas vérifié

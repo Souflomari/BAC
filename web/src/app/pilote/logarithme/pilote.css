@@ -337,8 +337,16 @@
   .pilote .nav .primary { order: -1; flex: 1 0 100%; }
   .pilote .nav button { padding-top: 6px; padding-bottom: 6px; }
   .pilote .nav #prev { flex: 1; padding-left: 4px; padding-right: 4px; font-size: 0.875rem; }
-  /* une phrase tenue sur une ligne (.nw) élargissait la page et poussait « Suivant » hors de l’écran */
-  .pilote .body, .pilote .body .nw { white-space: normal; overflow-wrap: anywhere; }
+  /* une phrase tenue sur une ligne (.nw), une formule ou une ligne de réglage élargissait la page et poussait « Suivant »
+     hors de l’écran : le texte se coupe, et ce qui ne se coupe pas défile dans son propre bloc */
+  .pilote .body { white-space: normal; }
+  .pilote .nw { white-space: normal !important; }
+  .pilote h1, .pilote .body { overflow-wrap: anywhere; }
+  .pilote .script, .pilote .body * { min-width: 0; }
+  .pilote .body .lg-copie { grid-template-columns: minmax(0, 1fr); }
+  .pilote .body .m:not([data-display="1"]) { display: inline-block; max-width: 100%; overflow: auto hidden; vertical-align: bottom; white-space: normal; }
+  .pilote .body .m:not([data-display="1"]) :is(.katex, .katex-html) { white-space: normal; }
+  .pilote .body > *, .pilote .body .opt { max-width: 100%; overflow-x: auto; }
 }
 /* petit téléphone (360 × 640) : la scène à 42 % repoussait la question hors de l'écran à l'ouverture */
 @media (max-width: 899px) and (max-height: 700px) {
