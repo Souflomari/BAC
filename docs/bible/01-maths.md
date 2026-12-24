@@ -703,7 +703,7 @@ vidéo et la robotique.
 
 **Filières et poids.** `sm 2.3.1`-`2.3.4` ; `sexp 2.5.1`-`2.5.4`. Exercice de probabilités dans
 **6 sujets PC/SVT sur 6** (2 à 3 pts) ; en SM, au cadre mais tiré seulement au rattrapage dans
-l'échantillon (6 rattrapages sur 13, 0 session normale sur 16) [PROPRE].
+l'échantillon (7 rattrapages sur les 15 ouverts ou recensés de 2010 à 2025, 0 session normale sur 16) [PROPRE].
 
 **Ce que le bac demande.** Choisir le bon modèle de dénombrement (tirages successifs avec ou sans
 remise, simultanés : p-listes, arrangements, combinaisons) ; calculer la probabilité d'une
