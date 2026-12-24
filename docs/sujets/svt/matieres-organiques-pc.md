@@ -21,7 +21,7 @@
   apporte le cinquième.
 - Le geste le plus demandé est **expliquer** (13 exercices sur 16), avant **comparer** (12), **proposer des mesures** (11) et **décrire**
   (10). La norme intervient dans 6 exercices.
-- L'eau et ce qui s'y accumule : 11 exercices sur 16. L'air, le climat et l'énergie : 5. Le nucléaire n'a fait qu'une partie d'exercice
+- L'eau et ce qui s'y accumule : 10 exercices sur 16, et 11 avec le lixiviat de 2018 R. L'air, le climat et l'énergie : 5. Le nucléaire n'a fait qu'une partie d'exercice
   (2017 R), mais il revient en première partie.
 
 ## 2. Les 16 exercices, question par question
@@ -158,7 +158,7 @@ Réponses officielles des items fermés : 2016 R (1,d) (2,b) (3,b) (4,a), V F V 
 
 Les questions et les valeurs seulement. L'introduction de chaque exercice se recopie sur l'image au moment de construire.
 
-### 2018 R, exercice 2 (RS 34F, p. 3 et 4 ; RR 34F, p. 2)
+### 2018 R, exercice 2 (RS 34F, p. 3 à 5 ; RR 34F, p. 2)
 
 | Les composantes des ordures ménagères | 1960 | 1999 | 2004 | 2013 | Duré de décomposition dans la nature |
 |---|---|---|---|---|---|
@@ -174,7 +174,8 @@ d'aération contribue à la dégradation des matières oxydables ». Document 4 
 1. « A partir du document 1, décrivez l'évolution de chaque composante des ordures ménagères au Maroc et montrez pourquoi elles présentent un risque pour l'environnement ? (1,5pt) »
 2. « En vous basant sur le document 2, comparez les taux de la matière organique et de l'humidité des ordures ménagères des trois pays et déduisez deux caractéristiques des ordures ménagères au Maroc. (1pt) »
 3. « D'après votre réponse à la question 2 et vos connaissances proposez deux techniques adéquates pour valoriser les ordures ménagères au Maroc. (0,5pt) »
-4 et 5 : comparer l'évolution de la DBO₅ et de la DCO (1 pt), expliquer (1 pt) ; libellé à recopier p. 5.
+4. « En vous basant sur le document 4, Comparez l'évolution de la DBO5 et DCO dans les lixiviats aérés et les lixiviats témoins. (1pt) »
+5. « En vous appuyant sur les documents 3 et 4 et sur vos connaissances, expliquez la variation de la DBO5 et de la DCO dans les lixiviats aérés. (1pt) »
 
 Corrigé, extraits. Q1 : « La matière organique : faible diminution de son pourcentage de 75% en 1960 à 70% en 2013 » (0,25), de même pour les trois autres
 composantes (0,25 chacune) ; « Les ordures ménagères constituent une menace pour l'environnement au Maroc vu la variété de sa composition et son
@@ -215,7 +216,7 @@ des déchets solides provenant du tannage » (0,5 chacune).
 | Station 3 | 8 | 7.13 | 212 | 0.133 |
 
 Document 5 (juillet 2011 ; S₁ de référence) : matières en suspension 13.5 / 1350 / 548 ; O₂ dissous 9.2 / 0 / 1.2 ; DBO₅ 0.8 / 3650 / 280 (S₁ / S₂ / S₃), en mg/L.
-**À recontrôler sur l'image** : la couche texte mêle les lignes S₂ et S₃.
+Tableau relu sur l'image : la couche texte mêle les lignes S₂ et S₃.
 
 1. « En exploitant les documents 1, 2 et 3 : a- Comparez les valeurs des mesures réalisées dans les stations 2 et 3 aux valeurs de la station 1. (1pt) b- Expliquez les résultats enregistrés dans la station 2 en précisant son impact sur les eaux du fleuve Moulouya. (1.5pt) »
 2. « En exploitant les données des documents 4 et 5, expliquez la mort des poissons dans la Moulouya. (1.75pt) »
