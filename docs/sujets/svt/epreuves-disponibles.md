@@ -47,9 +47,12 @@ Sujet et corrigé téléchargés pour les vingt sessions de 2016 à 2025. Image 
 
 Le site n'enseigne pas encore « Utilisation des matières organiques et inorganiques » (domaine 3 du cadre de cette filière, 25 %) :
 les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
+Ce que l'examen y demande, question par question : [`matieres-organiques-pc.md`](matieres-organiques-pc.md).
 
 | Épreuve | Documents à surveiller |
 |---|---|
+| 2026 normale | sujet et corrigé trouvés le 24 décembre (tawjih.pro, svtsciences.com ; image, page 1 absente) : carte de Yamal (exercice 3) |
+| 2026 rattrapage | sujet trouvé le 24 décembre (tawjih.pro, image), **corrigé introuvable** : carte de l'Himalaya, dessin des moules |
 | 2025 normale | plante et cobayes (illustrations) ; carte des puits de Triffa |
 | 2025 rattrapage | carte et coupe des Vosges, nombreux diagrammes (exercice 4) |
 | **2024 normale** | fait |
