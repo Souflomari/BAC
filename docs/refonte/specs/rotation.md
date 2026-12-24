@@ -64,7 +64,7 @@ circulaire du jeu `couloirs` (`particule-chargee`) pour les étapes 3 à 6, le j
 | 3 | `acceleration` | en M, `reveal` : a⃗_T et a⃗_N |
 | 4 | `ou-pousser` | trois forces égales en trois endroits ; `reveal` : le disque part avec l'une |
 | 5 | `inertie-pari` | la matière glisse du centre vers le bord ; `reveal` : le départ est plus lent |
-| 6 | `deux-tensions` | la charge et la poulie séparées, le fil coupé en deux flèches |
+| 6 | `deux-lois` | la charge et la poulie séparées, le fil coupé en deux flèches |
 | 7 | `retour` | les deux montages, avec J_Δ affiché |
 
 **Ses paris** : `cylindres-pari`, `ou-pousser`, `inertie-pari`, `tension-pari`.

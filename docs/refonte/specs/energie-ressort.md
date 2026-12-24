@@ -61,8 +61,8 @@ ses fonctions de courbe existantes ; le segment devient une lecture chiffrée.
 | # | Étape | Le changement (un seul) |
 |---|---|---|
 | 1 | `aire-pari` | la droite F = K·x, de O à X_m ; `reveal` : l'aire sous la droite, un triangle |
-| 2 | `cuvette` | la parabole E_pe(x) se trace pendant que le solide s'écarte |
-| 3 | `ligne` | la ligne horizontale E_m se pose au niveau du lâcher |
+| 2 | `epe` | la parabole E_pe(x) se trace pendant que le solide s'écarte |
+| 3 | `em-constante` | la ligne horizontale E_m se pose au niveau du lâcher |
 | 4 | `deux-bouts` | le solide va de X_m à O ; `reveal` : le segment E_c grandit |
 | 5 | `mi-chemin` | arrêt en X_m/2 ; `reveal` : les parts 5 et 15 mJ |
 | 6 | `double-ecart` | la ligne E_m du lâcher de 8 cm ; `reveal` : quatre fois plus haute |

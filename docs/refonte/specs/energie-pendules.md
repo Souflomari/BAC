@@ -59,11 +59,11 @@ ligne dans `courbe`, l'angle donné en lecture.
 | # | Étape | Le changement (un seul) |
 |---|---|---|
 | 1 | `tour-pari` | la barre lancée à 5 rad·s⁻¹, arrêtée à 71° ; `reveal` : l'essai à 10 rad·s⁻¹, un tour complet |
-| 2 | `cuvette-torsion` | la parabole ½·C·θ² |
+| 2 | `lire-cuvette` | la parabole ½·C·θ² |
 | 3 | `hauteur` | la barre écartée ; `reveal` : la hauteur gagnée par G |
 | 4 | `vallee` | la parabole s'ouvre et devient la vraie courbe, avec ses sommets en ±π |
 | 5 | `deux-lignes` | deux lignes E_m, 1,33 et 5,33 J ; `reveal` : laquelle coupe la vallée |
-| 6 | `gravimetre` | la parabole soulevée de m·g·ℓ |
+| 6 | `sm19-a` | la parabole soulevée de m·g·ℓ |
 
 **Ses paris** : `tour-pari` (résolu en 14), `hauteur`, `deux-lignes`.
 

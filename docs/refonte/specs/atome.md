@@ -5,7 +5,7 @@
 > (`docs/bible/02-physique.md` l. 1666-1730). Relevé : [`fin-mecanique-releve.md`](../../sujets/pc/fin-mecanique-releve.md). Leçon minée, non portée :
 > `content/pc/atome-mecanique-newton/`.
 >
-> **Leçon courte : 20 étapes** (17 en parcours PC), 5 gabarits. Pas de manipulation : aucun réglage n'apprend plus que les flèches de l'échelle.
+> **Leçon courte : 20 étapes** (16 en parcours PC), 5 gabarits. Pas de manipulation : aucun réglage n'apprend plus que les flèches de l'échelle.
 
 ## 1. Portée
 
@@ -92,7 +92,7 @@ ni scène nouvelle.** Hauteurs calculées ; les niveaux serrés près de zéro s
 | 19 | `lampadaire` Q | Une lampe au sodium est orange. « Pour émettre une lumière plus violette, il faut une transition… » | ✓ « plus grande en énergie » · ✗ « plus petite en énergie » (PLANCK) · ✗ « de même énergie, mais plus de photons » (+13). `apres` : plus de photons : plus de lumière, même couleur |
 | 20 | `retour` Q, puis `end` | « L'hydrogène n'émet que certaines couleurs parce que… » | ✓ « seuls certains écarts d'énergie existent » · ✗ « le prisme arrête les autres » (+2) · ✗ « l'électron ne tourne pas assez vite » (FAUX). `apres` : phrase forte : « L'énergie de l'atome est un escalier, pas une rampe. » |
 
-Parcours PC : 15 à 17 et 18 se passent ; 19 et 20 valent pour tous. (17 est la suite de 16 : un seul bandeau pour 15 à 18.)
+Parcours PC : 15 à 18 se passent, sous un seul bandeau ; 19 et 20 valent pour tous.
 
 ## 5. Conceptions → étapes (B5)
 
@@ -124,13 +124,16 @@ Conceptions laissées de côté, avec la raison : celles qui portent sur le calc
 | Sujet | Rôle | Vérifié |
 |---|---|---|
 | [SM 2013 R](https://www.alloschool.com/element/57639), exercice 3, deuxième partie (2,25 pts) | exemple commenté, puis complété : 15 à 17 | lu sur image |
-| [SM 2017 N](https://www.alloschool.com/element/57672), dans l'exercice d'optique (1 pt) | complété : 18 | lu dans le texte du PDF ; énoncé à recopier de l'image avant l'écriture [À VÉRIFIER] |
+| [SM 2017 N](https://www.alloschool.com/element/57672), dans l'exercice d'optique (1 pt) | complété : 18 | lu dans le texte du PDF et sur image |
 
 **SM 2013 R.** « Le savant Planck a supposé que les échanges énergétiques entre la matière et un rayonnement monochromatique de fréquence ν ne peux se faire qu'en quantité déterminé . » « En 1905
 Einstein à introduit la notion de photon en tant que particule de masse nulle et d'énergie E = hν . » « On expose les atomes d'hydrogène dans leurs états fondamentales à des photons d'énergie successives
 1,51 eV et 12,09 eV . » « 1- Décrire à partir de ce diagramme ce qui se produit ? » (1) « 2- Calculer la longueur d'onde λ du rayonnement émis lors de la transition de l'électron du niveau d'énergie n = 2 au
 niveau d'énergie n = 1 » (0,5) « 3- La longueur d'onde λ du rayonnement émis lors de la transition du niveau énergétique m au niveau énergétique n est λ = 489 nm . Déterminer m et n » (0,75) (Les fautes, et
 « Série Palmer », « Série Pachen », sont dans l'original : Balmer, Paschen.)
+
+**SM 2017 N.** « 2-1- Calculer, en électron-volt ( eV), l'énergie du photon associée à la lumière rouge émise. » (0,5) « 2-2- La figure 2 représente un diagramme simplifié des niveaux d'énergie de
+l'atome de néon. La radiation de longueur d'onde λ = 633nm émise par le laser He-Ne est due au passage de l'atome du néon Ne du niveau d'énergie E_n au niveau d'énergie E_p . Déterminer E_n et E_p . » (0,5)
 
 Le diagramme du sujet porte −3,39 eV ; −13,6/4 donne −3,40. La leçon écrit −3,40 et le sujet garde sa valeur : le dire à l'étape 16.
 
@@ -160,4 +163,4 @@ Les niveaux du sodium et du mercure sont à sourcer avant l'écriture [À VÉRIF
 - **14** : à température ordinaire, l'hydrogène atomique froid absorbe surtout depuis n = 1, donc dans l'ultraviolet. Les raies sombres visibles (Balmer) demandent des atomes déjà en n = 2, comme à la surface
   du Soleil. L'énoncé dit « des raies sombres apparaissent », sans dire lesquelles.
 - **Histoire** (bible M9, [V]) : Balmer, 1885, trouve une formule pour les raies de l'hydrogène sans savoir pourquoi elle marche ; Bohr, 1913, l'explique par des niveaux. Fiche à l'étape 11.
-- **Points ouverts** : valeurs du sodium et du mercure ; texte exact de SM 2017 N ; conceptions « + ».
+- **Points ouverts** : valeurs du sodium et du mercure ; conceptions « + ».
