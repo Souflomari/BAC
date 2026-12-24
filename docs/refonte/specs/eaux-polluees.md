@@ -1,12 +1,12 @@
 # Les eaux polluées et ce qui s'y accumule : plan v3 (`eaux`, SVT, filière Sciences Physiques)
 
-> **Statut : plan proposé le 24 décembre 2026, rien n'est construit.** Leçon 2 sur 3 du domaine 3 (25 % de l'épreuve), après
+> **Statut : relu une troisième fois et corrigé le 24 décembre 2026 (§15), puis construit : `/pilote/eaux`.** Leçon 2 sur 3 du domaine 3 (25 % de l'épreuve), après
 > [`dechets`](ordures-menageres.md) (son §0 donne le découpage et sa raison). Les textes d'écran sont des propositions à polir ; les réponses et la
 > position de chaque question sont arrêtées.
 > Étiquettes : [V] vérifié sur la source citée ; [S] source secondaire ou lue par extraits ; [À VÉRIFIER] non sourcé. « Déduit » : vient de
 > nous, aucun corrigé ne l'imprime. « Donnée du sujet » : le bac la donne, nous ne la garantissons pas ailleurs.
 >
-> **Source unique des sujets :** `docs/sujets/svt/matieres-organiques-pc.md` (lu une fois, second lecteur à passer), et
+> **Source unique des sujets :** `docs/sujets/svt/matieres-organiques-pc.md` (second lecteur passé sur les sujets cités ici), et
 > `docs/sujets/svt/epreuve-2024-rattrapage-filiere-pc.md` (déjà relu).
 
 **37 étapes**, le rappel en 17ᵉ (46 %).
@@ -87,7 +87,7 @@ Le diagramme de classement des eaux d'irrigation et l'arrosage par des eaux usé
 
 Le creux ne se déplace pas quand on change le rejet : ne jamais faire dire le contraire à un texte.
 
-**Règles de la figure.** Avant `courant`, la courbe du dioxygène n'est ni dessinée ni décrite dans l'`aria-label`. Un seul rouge : le creux. Aucun poisson n'est dessiné mort. Aucun seuil de survie des poissons n'est affiché **[À VÉRIFIER]** : on se sert de la grille du sujet 2022 R.
+**Règles de la figure.** Avant `courant`, la courbe du dioxygène n'est ni dessinée ni décrite dans l'`aria-label`. Un seul rouge : le creux. Aucun poisson n'est dessiné mort. Aucun seuil de survie des poissons n'est affiché, faute de source : on se sert de la grille du sujet 2022 R.
 
 **Outils** (`eaux-outils.js`) : `o2(L, x)`, `mo(L, x)`, `creux(L)`, `classe(parametre, valeur)` (grille 2022 R), `depasse(valeur, norme, sens)` (le sens vient du sujet : « ≤ 10³ » en 2025 N, interdit dès « supérieure ou égale à 2 » en 2026 R), `fbc(tissus, eau)`. Toute réponse en sort.
 
@@ -251,10 +251,10 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 **21. `sante`, Q** · 0,5 pt · sujet « de l'engrais à la santé » · tag « Sciences Physiques, 2025 normale »
 - Scène : six barres et la ligne des 50 ; aucune couleur de verdict.
 - Texte : la question 1, mot pour mot. « Le seuil tolérable est 50 mg/L. Lis chaque barre. » « Quelle conclusion tires-tu du document 1 ? »
-- ✓ « Quatre puits sur six dépassent le seuil tolérable » : « Oui : P1 (40) et P6 (45) sont dessous ; P2 à P5 vont de 90 à 140, d'après le corrigé. »
-- ✗ « Les six puits sont pollués, car tous ont des nitrates » (E9) : « En contenir ne suffit pas : c'est le seuil qui juge. P1 et P6 sont dessous. » Indice : « Combien de barres passent la ligne des 50 ? »
-- ✗ « Les six puits sont bons en moyenne, sauf peut-être P4 » (E6) : « On ne boit pas une moyenne. Chaque puits se compare au seuil. » Indice : « Que vaut P2 ? »
-- Construction : nos relevés des barres de P2 à P5 vont de 95 à 140 ; dessiner nos relevés, accepter 90 à 140.
+- ✓ « Quatre puits sur six sont pollués, car ils dépassent 50 mg/L » : « Oui : P1 (40) et P6 (45) sont dessous ; P2 à P5 vont de 90 à 140, d'après le corrigé. »
+- ✗ « Les six puits sont pollués, car tous contiennent des nitrates » (E9) : « En contenir ne suffit pas : c'est le seuil qui juge. P1 et P6 sont dessous. » Indice : « Combien de barres passent la ligne des 50 ? »
+- ✗ « Les six puits sont pollués, car leur moyenne dépasse 50 mg/L » (E6a) : « La moyenne dépasse bien 50. Mais on ne boit pas une moyenne : chaque puits se compare au seuil. » Indice : « Que vaut P1, tout seul ? »
+- Construction : nos relevés des barres de P2 à P5 vont de 95 à 135 ; dessiner nos relevés, accepter 90 à 140.
 
 **22. `maladie`, M (`ctl: lignes`)** · 1 pt · sujet « de l'engrais à la maladie »
 - Scène : le document 2, une étude faite en Allemagne sur 745 enfants atteints ; les barres de l'étape d'avant, réduites.
@@ -274,7 +274,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 
 **24. `monte`, Q** · sujet « la bioamplification »
 - Scène : trois maillons : plancton 5, poisson sans valeur, grèbe 1600.
-- Texte : « Du plancton au grèbe, la concentration passe de 5 à 1600 mg par kg. » « Personne n'a rajouté de pesticide. » « D'où vient l'écart ? »
+- Texte : « Dans le plancton : 5 mg par kg. Dans la graisse des grèbes : 1600. » « Personne n'a rajouté de pesticide. » « D'où vient l'écart ? »
 - ✓ « Le pesticide avalé reste, repas après repas » : « Oui : il s'élimine très lentement. Dans un organisme : [[bioaccumulation|bioaccumulation]]. D'un maillon à l'autre : [[bioamplification|bioamplification]]. »
 - ✗ « L'animal en fabrique lui-même en grandissant » (E10) : « Aucun animal n'en fabrique. Tout vient de ce qu'il avale. » Indice : « Que mange un poisson, chaque jour ? »
 - ✗ « Le pesticide du lac devient plus fort avec le temps » : « Dans l'eau, il reste dilué. C'est dans les corps qu'il se concentre. » Indice : « Où a-t-on mesuré 1600 : dans l'eau, ou dans l'oiseau ? »
@@ -345,6 +345,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 **33. `bioplastique`, écrire puis comparer** · question 4, 2 pts · sujet « défendre une alternative » · tag « Sciences Physiques, 2023 rattrapage »
 - Scène : le document 5 de 2023 R, bioplastique et plastique pétrochimique.
 - Texte : la question 4, mot pour mot. « Écris ta réponse sur une feuille : une différence par ligne du tableau. » « Coche ce que tu as écrit. »
+- Le tableau a une cinquième ligne, le coût de production, « Elevé » pour le bioplastique : c'est un inconvénient. Le corrigé n'en parle pas ; la leçon le dit après, sans le lui attribuer.
 - Liste : « les ressources : renouvelables contre épuisables » ; « le besoin en pétrole » ; « les gaz à effet de serre » ; « la toxicité » ; « deux solutions de plus ». Case manquante : « Relis cette ligne du tableau et ajoute la phrase. »
 - Après : le corrigé, mot pour mot (0,25 × 4, puis 0,5 × 2).
 
@@ -356,7 +357,7 @@ P = pari (`BET`, `vrai: true` sur l'option établie). Q = question (`VF`, second
 
 **35. `seul-decision`, Q** · question 4, 1 pt (déduit) · sujet « justifier par une norme »
 - Scène : le document 2, la donnée 4 et le document 4 (effets du cadmium chez la souris).
-- Texte : la question 4, mot pour mot. « Écris d'abord ta réponse sur une feuille. » « En S₂, les moules ont de 4,5 à 7 mg/kg de cadmium ; l'interdiction commence à 2. Quelle réponse ressemble à la tienne ? »
+- Texte : la question 4, mot pour mot. « Écris d'abord ta réponse sur une feuille. » « En S₂, les moules ont de 4,5 à 7,1 mg/kg de cadmium ; l'interdiction commence à 2. Quelle réponse ressemble à la tienne ? »
 - ✓ « S₂ dépasse 2 toute l'année, et le cadmium nuit à la santé » : « Oui : la norme, la mesure, et la raison de la norme. Le document 4 porte sur des souris : dis-le. »
 - ✗ « S₂ dépasse la limite de 2 mg/kg pendant toute l'année » : « C'est juste, et c'est la moitié. Il manque pourquoi on interdit : l'effet sur la santé. » Indice : « La question demande aussi *l'importance de la décision*. »
 - ✗ « S₂ est près d'une usine, donc ses moules sont dangereuses » : « L'usine est une cause possible. Ce qui interdit, c'est la mesure face à la limite. » Indice : « Quelle valeur compares-tu à 2 ? »
@@ -414,9 +415,9 @@ E1 à E4 et E6a viennent de la bible (M2, M4). E5, E6b, E7 à E10 sont de nous, 
 | Maladies transmises par une eau souillée : choléra, typhoïde, dysenterie, hépatite A | fiche | [S : [OMS, eau potable](https://www.who.int/fr/news-room/fact-sheets/detail/drinking-water)] |
 | Eutrophisation : apports d'azote et de phosphore | `algues`, `ordre` | [S : expertise CNRS, Ifremer, INRA, Irstea, 2017, [hal-02791790](https://hal.inrae.fr/hal-02791790)] ; corrigés 2016 R, 2025 R |
 | Indice biotique : invertébrés aquatiques | `habitants` | sujet 2019 R ; [S : [notice IBGN](https://www.nouvelle-aquitaine.developpement-durable.gouv.fr/), extrait]. Aucune durée n'est dite |
-| Rapport CF/SF, seuils 0,7 et 4 | exercice | Donnée du sujet 2017 N ; indice abandonné selon l'[INSPQ](https://www.inspq.qc.ca/node/1854) |
+| Rapport CF/SF, seuil 0,7 (« origine animale (et non humaine) ») | exercice | Donnée du sujet 2017 N, qui ne donne aucun autre seuil ; indice abandonné selon l'[INSPQ](https://www.inspq.qc.ca/node/1854) |
 | Cadmium : reins, os, cancérogène certain | `seul-decision` | [S : sante.fr, extrait] ; le document 4 de 2026 R porte sur des souris |
-| Limite de 2 mg/kg de cadmium dans les moules | `seul-decision` | Donnée du sujet 2026 R ; l'arrêté 1950-17 existe ([ECOLEX/PNUE](https://leap.unep.org/)), la valeur n'y a pas été relue **[À VÉRIFIER]** |
+| Limite de 2 mg/kg de cadmium dans les moules | `seul-decision` | Donnée du sujet 2026 R ; l'arrêté 1950-17 existe ([ECOLEX/PNUE](https://leap.unep.org/)), la valeur n'y a pas été relue : la leçon écrit « d'après le sujet » |
 | Phosphates sédimentaires du Maroc plus riches en cadmium que les roches magmatiques de Russie | G2 | Donnée du sujet 2026 R ; [S : presse, [Le Desk](https://ledesk.ma/enclair/cadmium-dans-les-engrais-ocp-nutricrops-un-temps-davance-sur-lagence-sanitaire-francaise/)]. Sujet discuté : rester sur les données de l'énoncé |
 
 ## 9. Sujets du bac utilisés
@@ -470,10 +471,9 @@ Défauts à éviter : décrire le creux avant `courant` ; annoncer le manque de 
 
 ## 14. Reste à vérifier
 
-- Second lecteur sur 2018 N, 2019 N, 2022 R, 2025 N et 2026 R ; valeurs lues sur graphique (2025 N document 1, 2026 R document 2).
-- Corrigé 2026 R : introuvable. Tant qu'il l'est, `seul-*` porte « indicatif ».
-- Les **[À VÉRIFIER]** du §8.
-- Le corrigé 2021 N : lu sur image, à recopier avant de construire G10.
+- Corrigé 2026 R : introuvable. Les réponses des étapes `seul-*` et de l'exercice qui en vient portent « réponse de la leçon ».
+- Les sources [S] du §8 n'ont pas été relues sur l'original.
+- Les valeurs lues sur les courbes des sujets (2019 N document 4, 2026 R documents 2 et 4) : lecture à l'œil, dite « lecture » à l'écran.
 
 ## 15. Critiques traitées (24 décembre 2026)
 
@@ -481,6 +481,11 @@ Deux lecteurs neufs (pédagogie, fidélité au bac), 36 constats. Vérifiés sur
 - **Retenu.** Erreurs : station 3 dite « proche » contre le corrigé, document 2 pris pour le 3, M'kansa confondue avec Sahla, barrages dits absents du sujet, moule « sans plancton ». Réponses données d'avance (`sante`, titre de la partie 4, `courant`, `habitants`). L'élève construit désormais six phrases ou chaînes. Ajoutés : `maladie`, `cochenille`, `bioplastique`, G9, G10. `bac-deduire` fondu dans `bac-comparer`.
 - **Retenu autrement.** IBQS : une ligne à `habitants` et G8, pas une étape (items de première partie seulement). Eaux usées et irrigation (2021 N) : en exercice. Formuler un problème : en leçon 3.
 - **Écarté.** « Lignes de `bac-copie` sans source » : le corrigé 2022 R, 1a, donne bien ces trois lignes et leurs points.
-- **Pas relu par un tiers :** la version révisée.
+
+**Troisième lecture, avant d'écrire (24 décembre).** Sujets et corrigés rouverts.
+- `sante` : le leurre « bons en moyenne » était contredit par la figure (la moyenne vaut environ 92) ; il devient « leur moyenne dépasse 50 ». Les trois options donnent désormais une raison : la bonne ne se reconnaît plus à sa forme.
+- `bioplastique` : la ligne du coût manquait. `monte` : 1600 est mesuré dans la graisse, pas dans l'oiseau entier : le dire.
+- Rapport CF/SF : le sujet 2017 N ne donne que le seuil 0,7. Barre de P4 : 135, pas 140. S₂ de 2026 R : jusqu'à 7,1.
+- Les questions du bac, trop longues pour l'écran, vont dans l'énoncé replié, mot pour mot ; le texte de l'étape reste court.
 
 **Fichiers à déclarer** (kit 08) : les mêmes que pour `cycles` (`cycles-de-developpement.md`, fin du §14), avec `eaux`.
