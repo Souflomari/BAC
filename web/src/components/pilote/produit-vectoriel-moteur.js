@@ -324,7 +324,7 @@ return monterLecon(root, (ctx) => {
     { cle: "seul-rayon", beat: 5, scene: "table", tag: SE + "2023 normale", set: TAB("rayon"), sujet: "lire le centre et le rayon d’une sphère",
       text: ["Question 3 a), 0,5 point.", "« Déterminer le centre et le rayon de la sphère (*S*) »"],
       verifie: { label: "Que trouves-tu ?", reveal: rv(), ...VF([
-        ["(3 ; 4 ; 4) et 3", true, "Oui : le centre est Ω, et *R*² = 9 + 16 + 16 − 32 = 9."],
+        ["(3 ; 4 ; 4) et 3", true, "Oui : le centre est Ω, et <span class=\"nw\">*R*² = 9 + 16 + 16 − 32 = 9</span>."],
         ["(−3 ; −4 ; −4) et 3", false, "*x*² − 6*x* est le début de (*x* − 3)².", "Pour quel *x* le carré (*x* − 3)² est-il nul ?"],
         ["(3 ; 4 ; 4) et 9", false, "9, c’est *R*². Il reste la racine.", "À droite de l’équation, est-ce *R* ou *R*² ?"],
       ]) } },

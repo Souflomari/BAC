@@ -404,7 +404,7 @@ function messagePari(st,j){const P=st.pari,o=P.opts[j];
   if(!resolu(st))return `<b class="fb-lead">Pas tout à fait.</b> ${motsHTML(tyP((aRefaire(st)&&P.autrement)||o.indice||o.fb||''))} <span class="fb-encore">Choisis une autre réponse.</span>`;
   // après deux erreurs, l'explication de la bonne option suit « La réponse : … » : son « Oui : » initial tombe
   const bon=P.opts.find(x=>x.ok),expl=String(bon.fb||'').replace(/^(Oui|Exactement|Bien vu|Juste|Bravo|C’est ça|C'est ça)\s*[:.,!—–-]?\s*/i,'');
-  return `${motsHTML(tyP(o.fb||''))}<span class="fb-bon"><b>La réponse : ${tyP(bon.t)}.</b> ${motsHTML(tyP(/^(ln|log|exp|[a-z](?![’'])\b)/.test(expl)?expl:expl.charAt(0).toUpperCase()+expl.slice(1)))}</span>${P.autrement&&!aRefaire(st)?'<button type="button" class="autrement">Explique-moi autrement</button>':''}`;}
+  return `${motsHTML(tyP(o.fb||''))}<span class="fb-bon"><b>La réponse : ${tyP(bon.t)}.</b> ${motsHTML(tyP(/^(ln|log|exp|[a-z])(?![’'\p{L}])/u.test(expl)?expl:expl.charAt(0).toUpperCase()+expl.slice(1)))}</span>${P.autrement&&!aRefaire(st)?'<button type="button" class="autrement">Explique-moi autrement</button>':''}`;}
 // le bouton laisse la place au texte, qui prend le focus : un lecteur d'écran le lit, et la suite reste à portée
 function expliquerAutrement(){const st=STEPS[cur],b=$('#fb .autrement');if(!b)return;const d=document.createElement('span');d.className='fb-autrement';d.tabIndex=-1;
   d.innerHTML=`<b>Autrement dit.</b> ${motsHTML(tyP(st.pari.autrement))}`;b.replaceWith(d);renderMath(d);voir(d);d.focus({preventScroll:true});say(plain(d.textContent||''));}
