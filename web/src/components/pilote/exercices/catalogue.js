@@ -50,6 +50,7 @@ import { EXERCICES as integrationParties } from "./integration-parties.js";
 import { EXERCICES as biometrie } from "./biometrie.js";
 import { EXERCICES as cycles } from "./cycles.js";
 import { EXERCICES as eaux } from "./eaux.js";
+import { EXERCICES as climat } from "./climat.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 import { EXERCICES as particuleChargee } from "./particule-chargee.js";
 import { EXERCICES as dechets } from "./dechets.js";
@@ -99,6 +100,7 @@ export const CATALOGUE = {
   biometrie,
   cycles,
   eaux,
+  climat,
   "mouvement-plan": mouvementPlan,
   "particule-chargee": particuleChargee,
   dechets,
