@@ -1,0 +1,33 @@
+/* eslint-disable */
+// @ts-nocheck
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "sav-ressort": "*K* dit combien de newtons il faudrait pour allonger ce ressort d’un mètre entier. Tu ne l’allonges que d’un petit bout de mètre. Quelle fraction d’un mètre as-tu là ? Prends la même fraction de la force.",
+  "sens-rappel": "Mets-toi à la place du ressort. On t’a étiré, et tu veux reprendre ta longueur. Tu es accroché au mur d’un côté, au solide de l’autre. Dans quel sens fais-tu bouger le solide pour raccourcir ?",
+  "lire-courbe": "Pose un doigt sur l’axe du milieu, à la hauteur zéro. Monte jusqu’au sommet de la courbe en comptant les traits. Un trait vaut 1 cm. Vérifie ensuite vers le bas : tu dois compter autant de traits.",
+  "lire-periode": "Suis le solide, pas la courbe : il part de la droite, va tout à gauche, puis revient à droite. À quel moment est-il de retour à son départ ? Cherche cet instant sur l’axe du temps.",
+  "bilan": "Pousse un chariot sur un sol lisse. Appuie dessus, bien verticalement : avance-t-il ? Une force à angle droit de la route ne fait ni avancer ni reculer. Quelles flèches de la figure sont à angle droit de l’axe ?",
+  "signe": "Teste chaque formule sur trois positions : un écart à droite, O, un écart à gauche. À droite, la force va vers la gauche. En O, elle est nulle. À gauche, elle va vers la droite. Quelle formule réussit les trois tests ?",
+  "ed": "Prends des nombres simples : *m* = 1, *K* = 2, *x* = 3. La première ligne donne −6 = *ẍ*. Remplace *ẍ*, *x*, *K* et *m* dans chaque réponse. Laquelle fait bien zéro ?",
+  "verif": "Essaie avec cos(3*t*). Une dérivation donne −3·sin(3*t*). Dérive encore ce résultat. Combien de fois le 3 est-il sorti ? Quel signe reste devant ? Remplace ensuite 3 par 2π/*T*_{0}.",
+  "t0": "Fais un test avec deux solides, sans calcul. Le plus lourd oscille-t-il plus lentement ou plus vite ? Cela élimine déjà une place pour *m*. Ensuite, reprends la dernière ligne et prends la racine de chaque côté : de quel côté est 2π ?",
+  "masse": "Prends des nombres faciles, avec *K* = 1. Pour *m* = 1, la racine vaut 1. Pour *m* = 4, que vaut-elle ? Compare les deux, le facteur 2π est le même.",
+  "rappel": "Écris le calcul en trois petits pas. D’abord *m* divisée par *K* : tu dois trouver moins de 1. Ensuite la racine carrée. Enfin, n’oublie pas le facteur qui est devant la racine.",
+  "v-t": "Dérive d’abord un cas simple : cos(5*t*). Tu trouves −5·sin(5*t*). Qu’est devenu le 5 ? Dans ta formule, ce qui multiplie *t* joue le rôle du 5, et *X*_{m} ne change pas.",
+  "phase": "Fais tourner une aiguille : son ombre sur l’axe horizontal donne *x*. À la moitié de l’amplitude, l’aiguille a deux places possibles, une en haut et une en bas. Elle tourne dans le sens inverse d’une montre. Pour laquelle l’ombre part-elle vers la droite ?",
+  "vitesse-courbe": "Regarde deux instants : un peu avant B, puis un peu après. Écris la position à chaque fois. Le nombre a-t-il grandi ou diminué ? La vitesse dit exactement cela, avec son signe.",
+  "accel-courbe": "Lance une balle vers le haut. Tout en haut, sa vitesse est nulle un instant, et pourtant elle retombe : quelque chose agit toujours. En A, qu’est-ce qui agit sur le solide, et de quel côté ?",
+  "lire-v": "Pense à un tour de manège de rayon *X*_{m} : le chemin d’un tour mesure 2π·*X*_{m}. À la vitesse *V*_{max}, on le parcourt en une période. Calcule la longueur de ce chemin, puis retrouve le rayon.",
+  "raideur": "Commence par ranger tes données : une masse en kilogrammes, une durée en secondes. Calcule la durée d’une oscillation, puis son carré. Écris enfin 4π² fois la masse, et divise par ce carré.",
+  "regimes": "Imagine le solide dans l’air, puis dans l’eau, puis dans du miel. À chaque fois, on l’écarte et on le lâche. Dans le miel, fait-il encore des allers-retours ?",
+  "types": "Compare à deux façons de dépenser. L’une enlève toujours la même somme. L’autre enlève une part de ce qui reste. Écris les baisses entre deux crêtes pour chaque courbe. Quelle suite de baisses est constante ?",
+  "excitateur": "Quelqu’un te prend la main et la fait monter et descendre, sans jamais s’arrêter. Au début, tu résistes un peu. Après une minute, quel rythme suit ta main : le tien ou le sien ?",
+  "resonance-amorti": "Pousse une balançoire au bon rythme, mais les pieds de l’enfant traînent dans le sable. Monte-t-elle aussi haut ? Et si tu te trompes un peu de rythme, vois-tu encore une grande différence ?",
+  "svt19-geste": "Lis la phrase du sujet et entoure le nom de la loi. Cette loi parle d’une somme. Une somme de quoi ? Et sur quel objet ? Tu ne peux rien écrire avant d’avoir ces deux réponses.",
+  "svt19-a": "Compte les étages : position, vitesse, accélération. Descends d’un étage à chaque dérivation. Au premier, cos devient −sin. Au second, que devient sin ? À chaque étage, un facteur 2π/*T*_{0} sort.",
+  "svt19-b": "Fais le calcul en deux temps. D’abord la durée entre deux creux de la courbe, sur l’axe du temps. Ensuite, isole *X*_{m} dans la ligne du dessus : l’accélération est multipliée par *T*_{0}², puis divisée par 4π². Garde des mètres jusqu’au bout.",
+  "svt19-c": "Pense à une balançoire. À quel endroit passe-t-elle le plus vite : tout en haut, ou au milieu ? Au milieu, le ressort n’est ni étiré ni comprimé. Que vaut alors la force, et donc l’accélération ?",
+  "pc23": "Deux questions, l’une après l’autre. Quelle fraction de l’amplitude lis-tu à *t* = 0 ? Cherche l’angle qui a ce cosinus. Ensuite le signe : sin φ est positif quand le départ se fait vers les *x* négatifs. Que dit l’énoncé ?",
+  "sm22": "Prends les mots un par un. « Forcées » : cherche un moteur dans le montage. « Libres » : on lâche, et on ne touche plus à rien. « Apériodiques » : sans aller-retour. Que vois-tu sur la courbe ?",
+  "retour": "Vérifie avec les unités. *K* est en newtons par mètre, donc en kg par seconde carrée. Il faut une masse à la fin. Par quoi multiplier des kg/s² pour ne garder que des kg ?",
+};

@@ -57,6 +57,7 @@ export const MATIERES: Record<string, Matiere> = {
   eaux: "svt",
   "mouvement-plan": "physique",
   "particule-chargee": "physique",
+  "oscillateur-elastique": "physique",
   "ondes-progressives": "physique",
   "ondes-periodiques": "physique",
   modulation: "physique",

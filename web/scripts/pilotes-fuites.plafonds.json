@@ -45,5 +45,6 @@
   "eaux": 0,
   "mouvement-plan": 0,
   "particule-chargee": 0,
+  "oscillateur-elastique": 0,
   "dechets": 0
 }
