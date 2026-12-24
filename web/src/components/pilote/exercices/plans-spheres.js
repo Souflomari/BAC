@@ -75,7 +75,7 @@ const ex1 = {
       enonce: `<p>Dans un repère orthonormé, on donne $\\vec u${texco(u)}$ et $\\vec v${texco(v)}$.</p>`,
       questions: [
         qcm(h, "Quelle ligne calcule $\\vec u\\cdot\\vec v$ ?", D(produits(u, v)), [
-          [D(`\\left(${u.map((x, i) => `${x}\\times${par(v[i])}`).join("\\,;\\,")}\\right)`), "Il manque l’addition. Un produit scalaire est un nombre, pas un vecteur.", X.vecteur],
+          [u.map((x, i) => D(`${i ? "" : "("}${x}\\times${par(v[i])}${i < 2 ? "\\,;" : ")"}`)).join(" "), "Il manque l’addition. Un produit scalaire est un nombre, pas un vecteur.", X.vecteur],
           [D(u.map((x, i) => `(${x}+${par(v[i])})`).join("\\times")), "On multiplie les coordonnées de même nom, puis on ajoute. Pas l’inverse.", "sommes et produits échangés"],
         ]),
         nb("Que vaut $\\vec u\\cdot\\vec v$ ?", p, [[faux, "Tu as perdu un signe moins : un produit de deux nombres de signes contraires est négatif.", X.signe], [-p, "Reprends le signe de chaque produit, puis ajoute.", X.signe]].filter(([w]) => w !== p), "Calcule les trois produits à part, avec leur signe."),

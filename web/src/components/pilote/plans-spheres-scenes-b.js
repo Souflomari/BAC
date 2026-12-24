@@ -37,7 +37,7 @@ export function scenesB(ctx, O, TABLES, FIN) {
         t.v.set(500, 470, x, y, 18); setT(t.vt, 500 + 300 * Math.cos(a), 480 - 300 * Math.sin(a) + (p.th > 160 || p.th < 15 ? -34 : 0));
         const droit = Math.abs(p.th - 90) < 0.5; show(t.eq, droit ? 1 : 0); t.eq.setAttribute("d", equerre([500, 470], [830, 470], [500, 200], 34));
         t.arc.setAttribute("d", arc(500, 470, 74, 0, a)); show(t.arc, droit ? 0 : 1);
-        setFx(t.at, `${fr(p.th, 0)}°`); setT(t.at, 500 + 122 * Math.cos(a / 2), 480 - 122 * Math.sin(a / 2));
+        setFx(t.at, `${fr(p.th, 0)}°`); setT(t.at, 500 + 122 * Math.cos(a / 2), p.th < 25 ? 522 : 480 - 122 * Math.sin(a / 2));
         const s = 20 * Math.cos(a); setFx(t.pr, p.lect ? `*u⃗* · *v⃗* = ${fr(Math.abs(s) < 1e-9 ? 0 : s, Math.abs(s) < 1e-9 ? 0 : 1)}` : ""); t.pr.setAttribute("class", `nw-g ${droit ? "s-a" : "s-ink"}`);
       },
     },

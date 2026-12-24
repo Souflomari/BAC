@@ -474,3 +474,5 @@ Quand les deux diffèrent, la leçon fait foi. Les raisons viennent des contrôl
   définie dans l'énoncé de G7, dont la figure la nomme.
 - **Relecture de la science** : le point de `un-seul-t` s'appelle F (E sert à `signe`) ; le nom (Δ) n'apparaît sur la sphère qu'à
   partir de `bac-h` ; fiche `colineaires` ajoutée ; les traits pleins du cercle suivent sa vraie partie visible.
+- **Relecture au navigateur** : le curseur arrive à l'écran avec la réponse ; AM⃗ s'efface quand la droite de `droite` perce le plan
+  (elle semblait passer par M) ; à `tranche`, « à 2,5 cm du centre », car H n'est nommé qu'à `centre`.

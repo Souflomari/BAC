@@ -51,7 +51,7 @@ export function scenesA(ctx, O) {
      ===================================================================================== */
   const CX = 480, CY = 352, U = 37;
   scene("tranche", {
-    p: { d: 3, R: 5, ra: 1, vol: 1, plan: 0, disq: 0, axe: 0, lD: 0, cout: 0, tri: 0, tO: "", tH: "", tr: "", nH: "H", pA: 0, pH: 0, pM: 0, da: 4.45, ray: 0, lr2: 0, mi: 0, m1: "", m2: "", lect: 0, tit: "", sub: "", bas: "" },
+    p: { d: 3, R: 5, ra: 1, vol: 1, plan: 0, disq: 0, axe: 0, lD: 0, cout: 0, tri: 0, tO: "", tH: "", tr: "", nH: "H", pA: 0, pH: 0, pM: 0, da: 5.3, ray: 0, lr2: 0, mi: 0, m1: "", m2: "", lect: 0, tit: "", sub: "", bas: "" },
     build(g) {
       this.ti = titre(g);
       this.axe1 = L(g, "k-dim", 3.5, 0, 0, 0, 0, { "stroke-dasharray": "10 8" });
@@ -63,7 +63,7 @@ export function scenesA(ctx, O) {
       this.cou = E("g", {}, g);
       this.couL = L(this.cou, "k-a", 5, 0, 0, 0, 0); this.couC = L(this.cou, "k-dim", 3, 0, 0, 0, 0, { "stroke-dasharray": "6 7" });
       this.couT = lab(this.cou, 0, 0, "", "nw-l s-ink ps-halo", "middle");
-      this.axe2 = L(g, "k-ink", 3.5, 0, 0, 0, 0); this.axe3 = L(g, "k-ink", 3.5, 0, 0, 0, 0); this.axT = lab(g, 0, 0, "(Δ)", "nw-l s-ink ps-halo", "end");
+      this.axe2 = L(g, "k-ink", 3.5, 0, 0, 0, 0); this.axe3 = L(g, "k-ink", 3.5, 0, 0, 0, 0); this.axT = lab(g, 0, 0, "(Δ)", "nw-l s-ink ps-halo", "start");
       this.arc = chemin(g, "k-ink", 5);
       this.sR = L(g, "k-ink", 5, 0, 0, 0, 0); this.sH = L(g, "k-ink", 5, 0, 0, 0, 0); this.sr = L(g, "k-a", 6, 0, 0, 0, 0);
       this.ang = chemin(g, "k-ink", 3);
@@ -104,7 +104,7 @@ export function scenesA(ctx, O) {
       // l'axe (Δ), perpendiculaire au plan
       const g1 = V.P([-7.6, 0, 0]), g2 = V.P([-Rf, 0, 0]), g3 = V.P([8.6, 0, 0]);
       // à gauche l'axe sort de la sphère vers l'œil ; à droite il sort derrière, et ne se voit qu'au-delà du contour
-      setL(this.axe1, ...g2, ...g3); show(this.axe1, p.axe); setL(this.axe2, ...V.P([Rf / Math.sqrt(1 - V.prof([1, 0, 0]) ** 2), 0, 0]), ...g3); show(this.axe2, p.axe); setL(this.axe3, ...g1, ...g2); show(this.axe3, p.axe); setT(this.axT, g3[0] - 6, g3[1] - 18); show(this.axT, p.axe * p.lD);
+      setL(this.axe1, ...g2, ...g3); show(this.axe1, p.axe); setL(this.axe2, ...V.P([Rf / Math.sqrt(1 - V.prof([1, 0, 0]) ** 2), 0, 0]), ...g3); show(this.axe2, p.axe); setL(this.axe3, ...g1, ...g2); show(this.axe3, p.axe); setT(this.axT, g3[0] + 12, g3[1] + 10); show(this.axT, p.axe * p.lD);
       // le triangle ΩHM
       const e = clamp(p.tri * 1.6, 0, 1), s = clamp(p.tri * 1.6 - 0.6, 0, 1);
       setL(this.sH, ...O0, ...H); show(this.sH, d > 0.05 ? e : 0);
@@ -113,7 +113,7 @@ export function scenesA(ctx, O) {
       const [pO, pH, pM, pA] = this.pts;
       setFx(this.m[0], p.m1); setFx(this.m[1], p.m2); this.m.forEach((x) => show(x, p.mi));
       setC(pO.c, ...O0); setT(pO.t, O0[0] - 24, O0[1] + 40); show(pO.g, p.ra >= -1e-6 ? 1 - ou(p.mi) : 0); show(pO.t, p.lr2 > 0 ? 0 : 1);
-      setC(pH.c, ...H); setT(pH.t, H[0] + 26, H[1] + 40); setFx(pH.t, p.nH); show(pH.g, Math.max(p.pH, e * p.tri, p.lect && Math.abs(p.d - p.R) < 0.05 ? 1 : 0));
+      setC(pH.c, ...H); if (p.pA > 0 && d > Rf - 0.01) setT(pH.t, H[0] - 28, H[1] - 20); else setT(pH.t, H[0] + 26, H[1] + 40); setFx(pH.t, p.nH); show(pH.g, Math.max(p.pH, e * p.tri, p.lect && Math.abs(p.d - p.R) < 0.05 ? 1 : 0));
       setC(pM.c, ...M); setT(pM.t, M[0] + 18, M[1] - 20); show(pM.g, Math.max(p.pM, r > 0.05 ? s : 0));
       if (p.ray > 0) {   // le rayon qui balaie : M suit le bout de l'arc
         const m = [CX + rs * Math.cos(am), CY + rs * Math.sin(am)];
@@ -122,11 +122,11 @@ export function scenesA(ctx, O) {
       const A = V.P([d, -0.72 * p.da, 0.694 * p.da]); setC(pA.c, ...A); setT(pA.t, A[0] + 26, A[1] + 12); show(pA.g, p.pA);
       const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       const mR = mid(O0, M), mH = mid(O0, H), mr = mid(H, M);
-      setFx(this.lR, p.tO); setT(this.lR, mR[0] - 12, mR[1] - 10); if (p.ray > 0) setT(this.lR, O0[0] - 14, O0[1] - 90); show(this.lR, Math.max(s, p.ray));
+      setFx(this.lR, p.tO); setT(this.lR, mR[0] - 12, mR[1] - 10); if (p.ray > 0) setT(this.lR, O0[0] + (rs / 2) * Math.cos(am) + 26 * Math.sin(am) + 9, O0[1] + (rs / 2) * Math.sin(am) - 26 * Math.cos(am) + 10); show(this.lR, Math.max(s, p.ray));
       setFx(this.lH, p.tH); setT(this.lH, mH[0] + 6, mH[1] + 44); show(this.lH, e);
       setFx(this.lr, p.tr); setT(this.lr, mr[0] + 14, mr[1] + 6); show(this.lr, r > 0.05 ? s : 0);
       const rr = Math.sqrt(Math.max(0, p.R * p.R - p.d * p.d));
-      setFx(this.bas, p.lect ? `*ΩH* = ${fr(p.d, 1)} cm · ${p.d < p.R - 1e-9 ? `rayon de la tranche : ${fr(rr, 1)} cm` : p.d < p.R + 1e-9 ? "un seul point" : "le couteau passe à côté"}` : p.lr2 > 0 ? (p.ra >= -1e-6 ? `à droite : ${fr(4 * p.ra * p.ra, 1).replace(",0", "")}` : "à droite : un nombre négatif") : p.bas);
+      setFx(this.bas, p.lect ? `à ${fr(p.d, 1)} cm du centre · ${p.d < p.R - 1e-9 ? `rayon de la tranche : ${fr(rr, 1)} cm` : p.d < p.R + 1e-9 ? "un seul point" : "le couteau passe à côté"}` : p.lr2 > 0 ? (p.ra >= -1e-6 ? `à droite : ${fr(4 * p.ra * p.ra, 1).replace(",0", "")}` : "à droite : un nombre négatif") : p.bas);
     },
   });
 
@@ -146,10 +146,11 @@ export function scenesA(ctx, O) {
       this.ti = titre(g);
       const V = this.V = vue(W.phi, W.psi, W.U, W.cx, W.cy);
       this.P = (q) => V.P(au(q));
-      this.sous = E("g", {}, g); this.drb = L(this.sous, "k-ink", 5, 0, 0, 0, 0); this.eS = L(this.sous, "k-dim", 3.5, 0, 0, 0, 0, { "stroke-dasharray": "7 8" });
+      this.sous = E("g", {}, g); this.drb = L(this.sous, "k-ink", 5, 0, 0, 0, 0);
       this.ptE = { c: E("circle", { r: 9, class: "s-ink" }, this.sous), t: lab(this.sous, 0, 0, "", "nw-l s-ink ps-halo", "start") };
       const sol = [[-2.1, -1.5], [2.3, -1.5], [2.3, 1.55], [-2.1, 1.55]];
       E("path", { class: "cell ps-sol", d: `${ptsPath(sol.map(([a, b]) => this.P([a, b, 0])))}Z` }, g);
+      this.eS = L(g, "k-ink", 3.5, 0, 0, 0, 0, { "stroke-dasharray": "7 8" }); this.eP = E("circle", { r: 7, class: "s-ink" }, g);   // le trajet de E au plan, et son pied
       this.mur = E("g", {}, g);
       E("path", { class: "cell ps-plan", d: `${ptsPath([[2.3, 1.55, 0], [-2.1, 1.55, 0], [-2.1, 1.55, 2.1], [2.3, 1.55, 2.1]].map(this.P))}Z` }, this.mur);
       this.murF = fleche(this.mur, "ink", 6); const m0 = this.P([0.9, 1.55, 1.05]), m1 = this.P([0.9, 0.55, 1.05]);
@@ -186,7 +187,7 @@ export function scenesA(ctx, O) {
       setL(this.drb, ...vH, vH[0], Math.max(y2, vH[1])); show(this.drb, y2 > vH[1] ? 1 : 0);
       setC(this.pC.c, ...vC); setT(this.pC.t, vC[0] + (p.nc > 0 ? -20 : 20), vC[1] + 10); this.pC.t.setAttribute("text-anchor", p.nc > 0 ? "end" : "start"); setFx(this.pC.t, p.tc || "C"); show(this.pC.g, p.c);
       const nc = P([C[0], C[1], C[2] + 1]); this.ncF.set(...vC, ...nc, 18); show(this.ncF.g, p.nc); setT(this.ncT, nc[0] - 16, nc[1] + 26); show(this.ncT, p.nc);
-      const vt = P([C[0], C[1], C[2] + p.t]); setC(this.pT.c, ...vt); setT(this.pT.t, vt[0] + 20, vt[1] + 10 + 38 * Math.min(0, p.t)); setFx(this.pT.t, p.vt > 0 ? `*t* = ${fr(p.t, Math.abs(p.t - Math.round(p.t)) < 1e-6 ? 0 : 1)}` : ""); show(this.pT.g, p.vt);
+      const vt = P([C[0], C[1], C[2] + p.t]); setC(this.pT.c, ...vt); setT(this.pT.t, vt[0] + 20, vt[1] + 10 - 38 * Math.max(0, 1 - Math.abs(p.t + 1))); setFx(this.pT.t, p.vt > 0 ? `*t* = ${fr(p.t, Math.abs(p.t - Math.round(p.t)) < 1e-6 ? 0 : 1)}` : ""); show(this.pT.g, p.vt);
       // H et le triangle rectangle CHA
       setC(this.pH.c, ...vH); setT(this.pH.t, vH[0] + 20, vH[1] + 30); show(this.pH.g, p.hh);
       setL(this.caL, ...vC, ...vA); show(this.caL, p.ca);
@@ -194,7 +195,7 @@ export function scenesA(ctx, O) {
       const lg = Math.hypot(H[0], H[1]) || 1, vers = [-H[0] / lg, -H[1] / lg, 0];
       this.heq.setAttribute("d", equerre(V, au(h3(H)), up, au(vers), 0.2)); show(this.heq, Math.max(p.ch, p.hh * f));
       // E, de l'autre côté du plan
-      const vE = P(Ep), vF = P(h3(Ep)); setC(this.ptE.c, ...vE); setT(this.ptE.t, vE[0] + 20, vE[1] + 12); setFx(this.ptE.t, p.te || "E"); show(this.ptE.c, p.e); show(this.ptE.t, p.e); setL(this.eS, ...vF, ...vE); show(this.eS, p.e2);
+      const vE = P(Ep), vF = P(h3(Ep)); setC(this.ptE.c, ...vE); setT(this.ptE.t, vE[0] + 20, vE[1] + 12); setFx(this.ptE.t, p.te || "E"); show(this.ptE.c, p.e); show(this.ptE.t, p.e); setL(this.eS, ...vF, ...vE); show(this.eS, p.e2); setC(this.eP, ...vF); show(this.eP, p.e2);
       setC(this.pA.c, ...vA); setT(this.pA.t, vA[0] - 6, vA[1] + 44); show(this.pA.g, p.a);
     },
   });

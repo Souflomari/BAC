@@ -119,8 +119,8 @@ export function outilsPS(ctx) {
       if (!txt.includes(MARQUE)) continue;
       sp.textContent = txt.replace(MARQUE, ""); sp.setAttribute("font-style", "normal");
       const suiv = sp.nextSibling;
-      t.insertBefore(E("tspan", { text: "→", dx: (-1.14 * fs).toFixed(1), dy: (-0.6 * fs).toFixed(1), "font-size": (0.95 * fs).toFixed(1) }, t), suiv);
-      if (suiv) { suiv.setAttribute("dy", (Number(suiv.getAttribute("dy") || 0) + 0.6 * fs).toFixed(1)); suiv.setAttribute("dx", (0.2 * fs).toFixed(1)); }
+      t.insertBefore(E("tspan", { text: "→", dx: (-1.58 * fs).toFixed(1), dy: (-0.8 * fs).toFixed(1), "font-size": (0.95 * fs).toFixed(1), textLength: (1.4 * fs).toFixed(1), lengthAdjust: "spacingAndGlyphs" }, t), suiv);
+      if (suiv) { suiv.setAttribute("dy", (Number(suiv.getAttribute("dy") || 0) + 0.8 * fs).toFixed(1)); suiv.setAttribute("dx", (0.18 * fs).toFixed(1)); }
     }
   }
   const marquer = (s) => String(s).replace(/\*([A-ZΩ]{2})⃗\*/g, `*$1${MARQUE}*`);

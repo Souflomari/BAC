@@ -88,7 +88,9 @@ return monterLecon(root, (ctx) => {
   const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
 
   /* l'état complet d'une scène : elle garde ses paramètres d'une étape à l'autre, on les pose donc tous */
-  const T = (o) => ({ d: 3, R: 5, ra: 1, vol: 1, plan: 0, disq: 0, axe: 0, cout: 0, tri: 0, tO: "", tH: "", tr: "", nH: "H", pA: 0, pH: 0, pM: 0, da: 4.45, ray: 0, lr2: 0, mi: 0, m1: "", m2: "", lect: 0, tit: "", sub: "", bas: "", ...o });
+  /** la place du curseur, réservée dans la suite de la réponse : le lecteur amène ainsi le curseur à l’écran avec elle */
+  const PLACE = '<div class="ps-place"></div>';
+  const T = (o) => ({ d: 3, R: 5, ra: 1, vol: 1, plan: 0, disq: 0, axe: 0, cout: 0, tri: 0, tO: "", tH: "", tr: "", nH: "H", pA: 0, pH: 0, pM: 0, da: 5.3, ray: 0, lr2: 0, mi: 0, m1: "", m2: "", lect: 0, tit: "", sub: "", bas: "", ...o });
   const SOL = (o) => ({ th: 0.5, dt: 0, n: 0, pen: 0, m: 0, mur: 0, c: 0, nc: 0, t: 0, vt: 0, dr: 0, hh: 0, ca: 0, ch: 0, e: 0, e2: 0, a: 1, tc: "", te: "", tit: "", sub: "", bas: "", ...o });
   const COUPE = (o) => ({ dc: "droit", th: 40, lect: 1, ph: 60, ci: 0, sp: 0, rv: 0, tit: "", sub: "", ...o });
   const TAB = (k) => ({ T: k, rv: 0 });
@@ -112,7 +114,7 @@ return monterLecon(root, (ctx) => {
     /* ===== 0. Ce qu'il faut savoir ===== */
     { cle: "savoir", beat: 0, scene: "table", set: TAB("savoir"), sujet: "la distance entre deux points de l’espace",
       text: ["Voici deux points, dans un [[coordonnees|repère orthonormé]] de l’espace.", `Leurs coordonnées diffèrent de ${ecart.join(", ").replace(/, (\d)$/, " et $1")}.`],
-      verifie: { label: "Quelle est la distance AB ?", ...VF([
+      verifie: { label: "Quelle est la distance AB ?", ...VF([
         ["3", true, "Oui : √(2² + 1² + 2²) = √9."],
         ["5", false, "Tu as ajouté les écarts. C’est le trajet en suivant les axes, plus long que la ligne droite.", "Élève chaque écart au carré."],
         ["9", false, "C’est AB². Il reste la racine.", "Quelle est la dernière opération ?"],
@@ -142,7 +144,7 @@ return monterLecon(root, (ctx) => {
         ["À 180°", "Là, le nombre est le plus négatif possible. Il passe par 0 bien avant."],
         ["À 0°", "Là, les vecteurs ont la même direction et le même sens : le nombre est le plus grand possible."],
       ]), reveal: [{ p: { th: 130 }, d: 2200 }, { p: { th: 90 }, d: 1200, w: 300 }],
-      apres: { html: "<p>*u⃗* · *v⃗* = 0 : les vecteurs sont <b>[[orthogonal-perpendiculaire|orthogonaux]]</b>. Tourne *v⃗* pour le vérifier.</p>" } } },
+      apres: { html: "<p>*u⃗* · *v⃗* = 0 : les vecteurs sont <b>[[orthogonal-perpendiculaire|orthogonaux]]</b>. Tourne *v⃗* pour le vérifier.</p>" + PLACE } } },
     { cle: "mat", beat: 2, scene: "mat", set: SOL({ pen: 1, dt: 0.5, th: 0.5, tit: "Un mât planté dans le sol" }),
       text: ["Un mât est planté droit dans le sol, au point A.", "On trace des droites sur le sol, toutes par A."],
       pari: { label: "Avec lesquelles le mât fait-il un angle droit ?", ...BET([
@@ -185,12 +187,12 @@ return monterLecon(root, (ctx) => {
         [co(plus(C, n, -1)), true, "Oui : on retire une fois *n⃗*. On part dans l’autre sens."],
         [co(C.map((x) => -x)), false, "Tu as multiplié C par −1. C’est *n⃗* que l’on multiplie par *t*.", "On part toujours de C."],
         ["(4 ; −5 ; 4)", false, "−3 moins (−2) fait −1.", "Refais la deuxième coordonnée."],
-      ]), apres: { html: "<p>Fais glisser *t* : le point court sur une droite.</p>" } } },
+      ]), apres: { html: "<p>Fais glisser *t* : le point court sur une droite.</p>" + PLACE } } },
 
     /* ===== 3. Du point au plan ===== */
     { cle: "droite", beat: 3, scene: "mat", set: SOL({ c: 1, nc: 1, m: 1, tit: `C${co(C)} · *n⃗*${co(n)}`, sub: `*AM⃗*${co(AM)}, dans le plan` }), sujet: "la droite perpendiculaire à un plan",
       text: ["On veut la droite qui passe par C, perpendiculaire au plan.", "Une [[representation-parametrique|représentation paramétrique]] donne *x*, *y*, *z* pour chaque *t*."],
-      verifie: { label: "Laquelle décrit cette droite ?", reveal: [{ p: { dr: 1 }, d: 1400 }], ...VF([
+      verifie: { label: "Laquelle décrit cette droite ?", reveal: [{ p: { m: 0 }, d: 500 }, { p: { dr: 1 }, d: 1400 }], ...VF([
         [dr(C, n), true, "Oui : on part de C, on ajoute *t* fois *n⃗*."],
         [dr(n, C), false, "Le point et la direction sont échangés.", "Où es-tu quand *t* = 0 ?"],
         [dr(C, AM), false, "Cette direction est couchée dans le plan : la droite lui serait parallèle.", "Quel vecteur est perpendiculaire au plan ?"],
@@ -276,7 +278,7 @@ return monterLecon(root, (ctx) => {
       verifie: { label: "Quelle ligne donne *R*² ?", reveal: rv(), ...VF([
         ["*R*² = 4 + 1 + 9 − 5", true, "Oui : *R*² = 9, donc *R* = 3."],
         ["*R*² = 4 + 1 + 9 + 5", false, "Le 5 est à gauche : il change de signe en passant à droite.", "Dans « … + 5 = 0 », que devient le 5 à droite ?"],
-        ["*R*² = 5 − 4 − 1 − 9", false, "Tu trouves −9. Un nombre qui passe à droite change de signe, tous les quatre.", "Que deviennent −4, −1 et −9 à droite ?"],
+        ["*R*² = 5 − 4 − 1 − 9", false, "Tu trouves −9. En passant à droite, −4, −1, −9 et 5 changent tous de signe.", "Que deviennent −4, −1 et −9 à droite ?"],
       ]) } },
     { cle: "vide", beat: 4, scene: "tranche", set: T({ d: 0, ra: -0.1, mi: 1, m1: eqDev(VIDE.k), m2: "(*x* − 1)² + *y*² + *z*² = −3" }), sujet: "quand il n’y a pas de sphère",
       text: ["Une autre équation, le même travail.", "On arrive à (*x* − 1)² + *y*² + *z*² = −3."],
@@ -302,7 +304,7 @@ return monterLecon(root, (ctx) => {
         ["Moins de 2,5 cm", "Près du centre, la tranche est encore presque aussi large que l’orange."],
         ["2,5 cm, la moitié", "Le rayon ne baisse pas régulièrement. Glisse le plan et regarde."],
       ]), reveal: [{ p: { d: 2.5, sub: "le mât est couché : c’est l’axe", axe: 1 }, d: 2000 }, { p: { lect: 1 }, d: 200 }],
-      apres: { html: "<p>À toi : fais glisser le plan, du centre jusqu’au-delà du bord.</p>" } } },
+      apres: { html: "<p>À toi : fais glisser le plan, du centre jusqu’au-delà du bord.</p>" + PLACE } } },
     { cle: "coupe", beat: 5, scene: "tranche", set: T({ d: 3, plan: 1, disq: 1, tit: "Retour à l’orange", sub: "coupée à 3 cm du centre" }), seq: [{ p: { tri: 1, tO: "5", tH: "3", tr: "*r*" }, d: 1600, w: 300 }], sujet: "le rayon du cercle de coupe",
       text: () => {
         const j = S.first.orange, mot = ["2 cm", "4 cm", "5 cm"][j];
@@ -358,7 +360,7 @@ return monterLecon(root, (ctx) => {
     { cle: "bac-droite", beat: 6, scene: "table", tag: SE + "2024 normale", set: TAB("droite"), sujet: "la droite perpendiculaire à un plan",
       text: ["Question 4 a), 0,5 point.", "« Déterminer une représentation paramétrique de la droite (Δ) passant par Ω et perpendiculaire au plan (*P*) »"],
       verifie: { label: "Laquelle convient ?", ...VF([
-        [dr(N24.O, N24.n), true, "Oui : départ Ω, direction *n⃗*."],
+        [dr(N24.O, N24.n), true, "Oui : on part de Ω, dans la direction de *n⃗*."],
         [dr(N24.A, N24.n), false, "La direction est bonne, mais elle part de A.", "Par quel point passe (Δ) ?"],
         [dr(N24.n, N24.O), false, "Le point et la direction sont échangés.", "Où es-tu quand *t* = 0 ?"],
       ]) } },
@@ -407,7 +409,7 @@ return monterLecon(root, (ctx) => {
     { cle: "seul-centre", beat: 6, scene: "table", tag: SE + "2024 rattrapage", set: TAB("centre"), sujet: "le centre du cercle de coupe",
       text: ["Question 3 c), 0,25 point.", "« Existe-t-il un plan (*Q*_{m}) qui coupe la sphère (*S*) suivant un cercle de centre *A* ? Justifier. »", `On a *ΩA⃗*${co(vec(R24.O, R24.A))}.`],
       verifie: { label: "Quel argument répond à la question ?", ...VF([
-        ["Aucune normale n’est colinéaire à *ΩA⃗*", true, "Oui, et la réponse est non : si A est le centre, (ΩA) est perpendiculaire au plan. Or (1 ; 1 ; *m*) et (2 ; 0 ; 2) ne sont jamais colinéaires : *y* vaut 1, puis 0."],
+        ["Aucune normale n’est colinéaire à *ΩA⃗*", true, "Oui, et la réponse est non : si A est le centre, (ΩA) est perpendiculaire au plan. Or (1 ; 1 ; *m*) et (2 ; 0 ; 2) ne sont jamais colinéaires : le premier a pour *y* 1, le second 0."],
         ["A n’est pas un point de la sphère (*S*)", false, `C’est vrai, *ΩA* = ${long(vec(R24.O, R24.A))} < 3. Mais le centre du cercle n’est jamais sur la sphère.`, "Le centre d’un cercle est-il sur le bord ?"],
         ["A est un point de tous les plans (*Q*_{m})", false, "Être dans le plan ne suffit pas pour être le centre.", "Quelle droite relie Ω au centre du cercle ?"],
       ]) } },
@@ -459,7 +461,7 @@ return monterLecon(root, (ctx) => {
       .map(([k, t]) => { const ok = ctx.juste(k); return `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${t}</li>`; }).join("");
     return `<p class="res">${phrase}${faits ? ` Tu as aussi fait ${faits} pari${faits > 1 ? "s" : ""}.` : ""}</p><a class="lien-exos" href="/pilote/plans-spheres/exercices">Faire les exercices →</a>
 <details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul><div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Un signe perdu, l’angle droit : exercice 1.</li><li>L’équation d’un plan, sa normale : exercice 2.</li><li>Le point et la direction, le bon ${ix("*t*")} : exercice 3.</li><li>Le centre et le rayon d’une sphère : exercice 4.</li><li>La distance, le cercle, son centre : exercice 5.</li><li>Une droite et une sphère : exercice 6.</li></ol></div></details>
-<p class="small">La suite : et si on ne te donne que trois points du plan, sans vecteur normal ? C’est la leçon suivante.</p>`;
+<p class="small">La suite du chapitre : et si on ne te donne que trois points du plan, sans vecteur normal ?</p>`;
   }
 
   /* ---------- les gestes : un curseur, montré après la réponse (la feuille de style le cache avant) ---------- */
@@ -479,7 +481,7 @@ return monterLecon(root, (ctx) => {
       init() { brancher("ps-t", (v) => `<span class="nw">${sq(v)} : ${co(plus(C, n, v))}</span>`, (v) => { const s = scenes.mat; s.p.vt = 1; s.p.t = v; s.render(); }); },
     },
     glisse: {
-      html: () => curseur("ps-d", "<i>ΩH</i>", "Distance du plan au centre, en centimètres", 0, 6.5, 0.1, 2.5),
+      html: () => curseur("ps-d", "distance", "Distance du plan au centre, en centimètres", 0, 6.5, 0.1, 2.5),
       init() { brancher("ps-d", (v) => `${fr(v, 1)} cm`, (v) => { const s = scenes.tranche; Object.assign(s.p, { d: v, lect: 1, axe: 1 }); s.render(); }); },
     },
   };
