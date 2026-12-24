@@ -1,13 +1,13 @@
 # La variable aléatoire et la loi binomiale : plan v3 (`variable-aleatoire`, maths, toutes les filières)
 
-> **Statut : plan proposé le 24 décembre 2026, rien n'est construit.** Leçon 3 sur 4 des probabilités ; le découpage est dans
+> **Statut : plan relu et corrigé le 24 décembre 2026 (§10), leçon écrite d'après lui (§11).** Leçon 3 sur 4 des probabilités ; le découpage est dans
 > [`demande-probabilites-espace.md`](demande-probabilites-espace.md) (§5). Les textes d'écran sont des propositions à polir ;
 > les réponses et la position de chaque question sont arrêtées.
 > Étiquettes : [V] vérifié ; [S] source secondaire ; [À VÉRIFIER] non sourcé ; [DÉDUIT] notre lecture.
 > Sujets : `docs/sujets/maths/{denombrement,probabilites-conditionnelles}.md` (vérifiés) et le sas `_incoming/maths-probabilites-espace-2010-2025.md`
-> (second lecteur à passer). Leçon minée, non portée : `content/maths/probabilites-conditionnelles/` (R5b, R5c).
+> (second lecteur passé le 24 décembre 2026 pour les sujets cités). Leçon minée, non portée : `content/maths/probabilites-conditionnelles/` (R5b, R5c).
 
-**40 étapes**, « Vérifie » en 17ᵉ (42 %). Six gabarits.
+**41 étapes** (40 au plan, plus `ranger`), « Vérifie » en 18ᵉ (44 %). Sept gabarits : les six du §7, et la variante SM.
 
 ## 1. Portée
 
@@ -477,3 +477,18 @@ Le plan relu d'un œil critique, tous ses calculs refaits (justes), les cinq suj
 | `cartes` | les cartes répétaient les options | la scène montre les trois questions à poser, sans réponse |
 
 La scène `loi` n'a pas de `sig` : aucune étape ne s'en sert.
+
+Changé en écrivant :
+
+| Étape | Au plan | Ce qui est écrit, et pourquoi |
+|---|---|---|
+| `ranger` | un geste dans `loi` | une étape à part, avant `loi` : le geste et le pari ne se disputent plus l'écran |
+| `valeurs`, et le même choix dans G1 et G7 | trois options ; la bonne partageait un trait avec chaque leurre | quatre, en croix (« 1, 2 et 3 » ajoutée) |
+| `chemins` | « 4/27 » | « 1 × 4/27 » : les trois options ont la même forme |
+| `seul-param` | (9, 1/4) | (9, 1/3) : 1/4 est p(B), que l'élève ne voit pas dans cette leçon |
+| `seul-x2` | 5/72 ✓, 5/216, 1/12 | des produits (3 × 1/36 × 5/6 ✓) : le sujet écrit p(X=1) = 25/72, et 72 désignait la réponse |
+| `seul-trois` | p³ seul | C₅³ p³ : les échecs oubliés, sans option plus courte que les autres |
+| `seul-loi` | 1/3, les trois valeurs crues égales | même valeur, retour sur « une première noire » : c'est le calcul 2/6 |
+| `seul-produit` | 1/4 | 1/18 = 1/6 × 2/6 : la boule reçue oubliée en haut |
+| `bac-esperance` | une troisième ligne d'une autre forme | 0 × 1/3 + 1 × 1/3 + 2 × 1/3 |
+| `bac-controle` | des phrases de longueurs différentes | trois options de même forme |

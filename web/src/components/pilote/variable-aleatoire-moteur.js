@@ -105,7 +105,8 @@ const STEPS = [
   pari: { apres: { html: "Commence toujours par cette liste. Sans elle, on oublie une valeur." }, ...VF([
     ["0, 1 et 2", true, "Oui : B₁B₂ n’a aucune rouge, et on ne tire que deux boules."],
     ["1 et 2", false, "Il existe un tirage sans aucune rouge.", "Regarde chaque case : y a-t-il toujours un R ?"],
-    ["0, 1, 2 et 3", false, "Il y a trois rouges dans l’urne, mais on ne prend que deux boules.", "Combien de boules tires-tu ?"]]) } },
+    ["0, 1, 2 et 3", false, "Il y a trois rouges dans l’urne, mais on ne prend que deux boules.", "Combien de boules tires-tu ?"],
+    ["1, 2 et 3", false, "Tu as numéroté les rouges de l’urne. X compte les rouges <b>tirées</b> : il y en a parfois zéro, et jamais trois.", "Combien de rouges au moins ? Combien au plus ?"]]) } },
 { cle: "ranger", beat: 2, scene: "loi", ctl: "ranger", set: { ...D0, ax: 1, cadre: 0 }, need: () => S.va.n >= POSES.length, needLabel: "Range les trois tirages",
   text: ["Chaque tirage va au-dessus de sa valeur de X.", { t: "Range le tirage encadré.", fort: true }] },
 { cle: "loi", beat: 2, scene: "loi", set: { ...D0, ax: 1, range: 3 },
@@ -280,11 +281,11 @@ const STEPS = [
     [M("n=9\\text{ et }p=\\frac16", "n = 9 et p = 1/6"), false, "Neuf, c’est le nombre de boules. <i>n</i> compte les répétitions.", "Combien de fois refait-on l’expérience ?"],
     [M("n=9\\text{ et }p=\\frac13", "n = 9 et p = 1/3"), false, "Neuf, c’est le nombre de boules, et 1/3 la part de boules tirées. X compte les réalisations de A.", "Que compte X ?"]]) } },
 { cle: "seul-x2", beat: 6, scene: "arbre", tag: TAG18, sujet: "p(X=2), deux succès sur trois", set: { ...A0, a: "trois-2", ti: "Trois répétitions", su: "*n* = 3 et *p* = 1/6" },
-  text: [`Question 2 b) : « Montrer que ${M("p(X=1)=\\frac{25}{72}", "p(X=1) = 25/72")} et calculer ${M("p(X=2)", "p(X=2)")} ».`, "Écris les deux calculs sur ta feuille.", { t: "Que trouves-tu pour p(X=2) ?", fort: true }],
+  text: [`Question 2 b) : « Montrer que ${M("p(X=1)=\\frac{25}{72}", "p(X=1) = 25/72")} et calculer ${M("p(X=2)", "p(X=2)")} ».`, "Écris les deux calculs sur ta feuille.", { t: "Quel calcul donne p(X=2) ?", fort: true }],
   pari: { reveal: [{ p: { ch: feuilles(2), cho: 1 }, d: 1000 }, { p: { w: feuilles(2).map((f) => `t${f}`), wo: 1 }, d: 600 }], apres: { tex: [[`p(X=1)=${C(3, 1)}\\times\\tfrac16\\times\\left(\\tfrac56\\right)^2=\\tfrac{75}{216}=\\tfrac{25}{72}`, "p(X=1) = C(3,1) × 1/6 × (5/6)² = 75/216 = 25/72"], [`p(X=2)=${C(3, 2)}\\times\\left(\\tfrac16\\right)^2\\times\\tfrac56=\\tfrac{15}{216}=\\tfrac{5}{72}`, "p(X=2) = C(3,2) × (1/6)² × 5/6 = 15/216 = 5/72"]] }, ...VF([
-    [F([5, 72]), true, "Oui : trois chemins, et 5/216 pour chacun."],
-    [F([5, 216]), false, "C’est un seul chemin. L’échec peut venir en premier, en deuxième ou en troisième.", "Combien de chemins ont deux succès ?"],
-    [F([1, 12]), false, "Tu as fait 3 × (1/6)². Il manque la probabilité de l’échec.", "Que se passe-t-il à la répétition qui reste ?"]]) } },
+    [M("3\\times\\frac1{36}\\times\\frac56", "3 × 1/36 × 5/6"), true, "Oui : trois chemins, et 5/216 pour chacun."],
+    [M("1\\times\\frac1{36}\\times\\frac56", "1 × 1/36 × 5/6"), false, "C’est un seul chemin. L’échec peut venir en premier, en deuxième ou en troisième.", "Combien de chemins ont deux succès ?"],
+    [M("3\\times\\frac1{36}\\times\\frac16", "3 × 1/36 × 1/6"), false, "Le dernier facteur est celui de l’échec, et un échec n’a pas une chance sur six.", "Quelle est la probabilité que A ne se réalise pas ?"]]) } },
 { cle: "seul-tableau", beat: 6, scene: "table", tag: TAG25, sujet: "compléter un tableau de loi", set: { ...T0, R: [["*X* = *x*_{i}", "0", "1", "2", "3"], [PX, "27/125", "?54/125", "?36/125", "?8/125"]], ti: "Le tableau du sujet", su: "On a déjà *p*(A) = 2/5" }, html: () => enonce(E25),
   text: ["Question 2 a) : « Recopier et compléter le tableau ci-dessous […] »", "Remplis les trois cases vides sur ta feuille.", { t: "Que vaut p(X=1) ?", fort: true }],
   pari: { reveal: [{ p: { wo: 1 }, d: 800 }], apres: { html: "Contrôle : 27 + 54 + 36 + 8 = 125. La somme fait bien 1." }, ...VF([

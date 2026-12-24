@@ -84,7 +84,8 @@ export const EXERCICES = [
         questions: [
           qcm(h, "Quelles valeurs $X$ peut-elle prendre ?", liste(L.x), [
             [liste(suiteDe(1, hi)), `On peut tirer ${mot(m)} boules ${d}s : la valeur $0$ existe.`, E.valeur],
-            [liste(trop), r > m ? `Il y a ${mot(r)} boules ${c}s, mais on n’en tire que ${mot(m)} en tout.` : `On tire ${mot(m)} boules, mais l’urne n’a que ${mot(r)} boules ${c}s.`, E.valeur]], `Combien de boules ${c}s au minimum ? Et au maximum ?`),
+            [liste(trop), r > m ? `Il y a ${mot(r)} boules ${c}s, mais on n’en tire que ${mot(m)} en tout.` : `On tire ${mot(m)} boules, mais l’urne n’a que ${mot(r)} boules ${c}s.`, E.valeur],
+            [liste(suiteDe(1, hi + 1)), `Deux choses à revoir : la valeur $0$ existe, et la valeur $${hi + 1}$ est impossible.`, E.valeur]], `Combien de boules ${c}s au minimum ? Et au maximum ?`),
           proba(`Que vaut $p(X=${k})$ ?`, prob(L, k), [
             [[1, L.x.length], "Les valeurs de $X$ n’ont pas la même chance. Ce sont les tirages qui ont la même chance.", E.egal],
             [[comb(r, k), T], `Tu as choisi les ${c}s seulement. Il faut aussi choisir les autres boules.`, E.compte],
@@ -364,7 +365,7 @@ export const EXERCICES = [
       return {
         enonce: `<p>Une urne contient ${bl(r, "rouge")} et ${bl(b, "noire")}, indiscernables au toucher. On tire au hasard quatre boules, successivement et avec remise.</p><p>$X$ est le nombre de boules noires tirées.</p>`,
         questions: [
-          qcm(h, "Que faut-il écrire en premier ?", `$X$ suit la loi binomiale de paramètres $4$ et $${fr(p)}$`, [[`$X$ suit la loi binomiale de paramètres $${r + b}$ et $${fr(p)}$`, "C’est le nombre de boules dans l’urne. Compte les tirages.", E.np], [`$X$ suit la loi binomiale de paramètres $4$ et $${fr(q)}$`, "C’est la probabilité d’une rouge. $X$ compte les noires.", E.np]], "Combien de fois répète-t-on ? Et que compte $X$ ?"),
+          qcm(h, "Que faut-il écrire en premier ?", `$X$ suit la loi binomiale de paramètres $4$ et $${fr(p)}$`, [[`$X$ suit la loi binomiale de paramètres $${r + b}$ et $${fr(p)}$`, "C’est le nombre de boules dans l’urne. Compte les tirages.", E.np], [`$X$ suit la loi binomiale de paramètres $4$ et $${fr(q)}$`, "C’est la probabilité d’une rouge. $X$ compte les noires.", E.np], [`$X$ suit la loi binomiale de paramètres $${r + b}$ et $${fr(q)}$`, "Le premier paramètre est le nombre de tirages. Le second est la probabilité d’une noire.", E.np]], "Combien de fois répète-t-on ? Et que compte $X$ ?"),
           proba(`Que vaut $p(X=${k})$ ?`, pk, [[[pk[0], pk[1] * 4], "C’est un seul chemin. Les noires peuvent venir à d’autres rangs.", E.chemins], [[4 * p[0] ** k, p[1] ** k], `Il manque ${k === 3 ? "la boule rouge" : "les boules rouges"}.`, E.echecs], [bin(4, p, 4 - k), "Les succès et les échecs sont échangés.", E.np], [[1, 5], "Cinq valeurs, mais pas la même chance.", E.egal]], "Le nombre de chemins, les noires, les rouges."),
           nombre("Que vaut $E(X)$ ?", ex, [[p, "C’est la probabilité d’une noire, pour un seul tirage.", E.melange], [[2, 1], "C’est la moyenne simple de 0, 1, 2, 3 et 4.", E.simple]], "$X$ suit une loi binomiale."),
           nombre("Que vaut $V(X)$ ?", v, [[ex, "C’est l’espérance. Il manque un facteur.", E.np], [fois(p, q), "Il manque le nombre de répétitions.", E.np]], "$V(X)=np(1-p)$ pour une loi binomiale."),

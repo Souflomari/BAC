@@ -1,7 +1,7 @@
 /* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
 export const AUTREMENT = {
   "savoir": "Écris les dix paires sur dix papiers et mets-les dans un sac. Tu tires un seul papier. Combien de papiers portent deux R ? Compare ce nombre à tous les papiers du sac.",
-  "nombre": "Imagine un compteur collé à l’urne. Il regarde les deux boules sorties et n’ajoute 1 que pour une rouge. Il voit R₁, puis B₂. Quel nombre affiche-t-il ?",
+  "nombre": "Imagine un compteur collé à l’urne. Il regarde les deux boules sorties et n’avance d’un cran que pour une rouge. Il voit R₁, puis B₂. Quel nombre affiche-t-il ?",
   "valeurs": "Joue avec trois jetons rouges et deux blancs. Essaie d’en prendre deux avec le moins de rouges possible, puis avec le plus de rouges possible. Quels nombres de rouges as-tu obtenus ?",
   "somme": "Dix matchs, dix cases à remplir. Une case pour 0 but, trois pour 1 but, deux pour 3 buts. Combien de cases restent libres pour 2 buts ?",
   "evenement": "Imagine dix fiches de match, une par case. Prends en main toutes celles où l’équipe a marqué 2 buts, ou davantage. Combien de fiches as-tu en main ?",

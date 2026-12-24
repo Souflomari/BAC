@@ -128,6 +128,7 @@ entries:
           - math: 'p(A/B) = \dfrac{p(A\cap B)}{p(B)} = \dfrac{1/6}{1/4} = \dfrac{4}{6} = \dfrac{2}{3}'
             note: "On divise par p(B), le dénominateur qui restreint l'univers à B (chapitre 2) — pas par p(A)."
       - id: q3a
+        revoir: pilote/variable-aleatoire
         stem: |-
           **3)** Soit $X$ la variable aléatoire qui associe à chaque résultat de l'expérience, le produit $ab$
 
@@ -142,6 +143,7 @@ entries:
           - math: 'p(X=0) = p(a=0) = \dfrac{2}{6} = \dfrac{1}{3}'
             note: "Deux boules « 0 » parmi les six de U1."
       - id: q3b
+        revoir: pilote/variable-aleatoire
         stem: |-
           **3) b)** (0,5 pt) Donner la loi de probabilité de $X$ (Remarquer que les valeurs prises par $X$ sont : $0$ ; $1$ ; $2$ et $4$)
         reasoning: |-
@@ -164,6 +166,7 @@ entries:
           - math: '\begin{array}{c|cccc} x_i & 0 & 1 & 2 & 4 \\ \hline p(X=x_i) & \dfrac{1}{3} & \dfrac{1}{3} & \dfrac{1}{4} & \dfrac{1}{12} \end{array}'
             note: "Loi de probabilité de X, présentée en tableau."
       - id: q3c
+        revoir: pilote/variable-aleatoire
         stem: |-
           **3) c)** (0,5 pt) On considère les événements :
 
