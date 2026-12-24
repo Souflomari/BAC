@@ -135,11 +135,11 @@ Le reste, soit cinq capacités sur sept, est le même texte à quelques mots pr�
 
 | N° | Leçon (nom de code) | Filières | Cadre | Ce qu'elle pèse en SExp | Étapes |
 |---|---|---|---|---|---|
-| 1 | Compter un tirage (`denombrement`) | toutes | sexp 2.5.1, 2.5.2 ; sm 2.3.1, 2.3.2 | 54 % des points, 16 sessions | 34 |
-| 2 | Sachant que… (`conditionnelles`) | toutes | sexp 2.5.3, 2.5.4, 2.5.2 ; sm 2.3.3, 2.3.4 | 14 %, 6 sessions | 30 |
+| 1 | Compter un tirage (`denombrement`) | toutes | sexp 2.5.1, 2.5.2 ; sm 2.3.1, 2.3.2 | 54 % des points, 16 sessions | 32 |
+| 2 | Sachant que… (`conditionnelles`) | toutes | sexp 2.5.3, 2.5.4, 2.5.2 ; sm 2.3.3, 2.3.4 | 14 %, 6 sessions | 29 |
 | 3 | La variable aléatoire et la loi binomiale (`variable-aleatoire`) | toutes | sexp 2.5.5, 2.5.6 ; sm 2.3.5, 2.3.7 | 32 %, 9 sessions | 34 |
-| 4 | Probabilités : compléments pour les SM (`probabilites-sm`) | SM-A, SM-B | sm 2.3.6, et 2.3.1, 2.3.5 avec un paramètre | 0 | 20 |
-| 5 | Plans et sphères (`plans-spheres`) | PC, SVT | sexp 2.1, 2.2 | les 4 tâches du haut du tableau, 16 sessions | 38 |
+| 4 | Probabilités : compléments pour les SM (`probabilites-sm`) | SM-A, SM-B | sm 2.3.6, et 2.3.1, 2.3.5 avec un paramètre | 0 | 22 |
+| 5 | Plans et sphères (`plans-spheres`) | PC, SVT | sexp 2.1, 2.2 | les 4 tâches du haut du tableau, 16 sessions | 37 |
 | 6 | Le produit vectoriel (`produit-vectoriel`) | PC, SVT | sexp 2.3, 2.2.6 côté droite | 23 % avec la droite et la sphère, 13 sessions | 30 |
 
 **Pourquoi trois leçons de probabilités pour tous, et pas une ou deux.** Une seule ferait près de cent étapes. Les tâches du bac se rangent en trois gestes qui s'enchaînent :
@@ -147,7 +147,7 @@ compter les cas ; changer d'univers quand on apprend quelque chose ; ranger les 
 La leçon 2 est la moins payée en SExp. Elle reste à part parce que « sachant que » est l'idée la plus mal comprise du chapitre (bible, B3), et qu'elle porte 4 points sur 19 en SM.
 
 **Pourquoi une leçon SM à part.** Même modèle que `complexes-4` (ADR 0052) : ce qui n'est qu'au cadre SM n'est jamais montré à un élève de PC ou de SVT. La fonction de répartition, le tirage à n boules et le rang d'arrivée
-tiennent en 20 étapes. Un élève de SM suit les leçons 1, 2, 3, puis 4.
+tiennent en 22 étapes. Un élève de SM suit les leçons 1, 2, 3, puis 4.
 
 **Pourquoi deux leçons d'espace, et cet ordre.** Le bac commence par le produit vectoriel, mais l'élève qui ne sait pas ce qu'est un vecteur normal calcule sans voir. La leçon 5 part donc du vecteur normal et va jusqu'au cercle d'intersection.
 Elle suffit à elle seule à trois exercices complets : 2018 R, 2024 N et 2024 R. La leçon 6 répond à la question qui reste : « et si on ne me donne que trois points ? ».
