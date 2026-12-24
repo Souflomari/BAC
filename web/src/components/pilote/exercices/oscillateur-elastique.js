@@ -80,7 +80,7 @@ function figResonance(inv) {
   return svg(400, 222, `Deux courbes de résonance : ${inv ? "Q" : "P"}, en trait plein, haute et étroite ; ${inv ? "P" : "Q"}, en tirets, basse et large`, g);
 }
 
-const cell = "border:1px solid var(--color-border-soft);padding:5px 8px;text-align:center";
+const cell = "border:1px solid var(--color-border-soft);padding:5px 5px;text-align:center";
 const tableau = (L) => `<table style="border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums"><tbody>${L.map((l) => `<tr>${l.map((c, i) => `<t${i ? "d" : "h"} style="${cell}${i ? "" : ";text-align:left"}">${c}</t${i ? "d" : "h"}>`).join("")}</tr>`).join("")}</tbody></table>`;
 /** une donnée chiffrée de l'énoncé ne se coupe pas en fin de ligne */
 const insecable = (s) => s.replace(/\$([^$]+)\$/g, (_, f) => "${" + f + "}$");
@@ -229,8 +229,8 @@ const GABARITS = [
             [(2 * PI) ** 2 * X / 100 / c.T ** 2, "C’est la plus grande accélération : une seule dérivation suffit.", "carré de trop"]], "V_max = 2πXₘ/T₀"),
         ],
         correction: [
-          { t: `De l’axe à une crête, on compte ${X} carreaux de 1 cm : $X_m=${X}${u("cm")}$.` },
-          { t: `Une oscillation couvre ${c.n} carreaux de ${net(c.dt)} s : $T_0=${netT(c.T)}${u("s")}$.` },
+          { t: `De l’axe à une crête, on compte ${X} carreaux de 1\u00a0cm : $X_m=${X}${u("cm")}$.` },
+          { t: `Une oscillation couvre ${c.n} carreaux de ${net(c.dt)}\u00a0s : $T_0=${netT(c.T)}${u("s")}$.` },
           { t: `À $t=0$, $\\cos\\varphi=\\dfrac{x(0)}{X_m}=${netT(p.c)}$${p.s ? ` et la courbe ${p.s > 0 ? "descend : $\\sin\\varphi>0$" : "monte : $\\sin\\varphi<0$"}` : ""}. Donc ${phiT(p)}.` },
           { tex: `V_{max}=\\dfrac{2\\pi X_m}{T_0}=${nb(V, 2)}${u("m\\cdot s^{-1}")}`, r: "$X_m$ en mètres" },
         ],
@@ -324,7 +324,7 @@ const GABARITS = [
           qcm(h, "À l’instant du point M, le solide est…", lieu, pos, acc ? "relier l’accélération à la position" : "relier la vitesse à la position"),
         ],
         correction: [
-          { t: `Une oscillation couvre ${c.n} carreaux de ${net(c.dt)} s : $T_0=${netT(c.T)}${u("s")}$.` },
+          { t: `Une oscillation couvre ${c.n} carreaux de ${net(c.dt)}\u00a0s : $T_0=${netT(c.T)}${u("s")}$.` },
           acc ? { tex: `X_m=\\dfrac{\\ddot x_{max}\\,T_0^2}{4\\pi^2}=\\dfrac{${netT(c.A)}\\times${netT(c.T)}^2}{4\\pi^2}=${nb(c.X, 2)}${u("m")}=${nb(100 * c.X, 2)}${u("cm")}`, r: "deux dérivations : le facteur est au carré" } : { tex: `X_m=\\dfrac{V_{max}\\,T_0}{2\\pi}=\\dfrac{${netT(c.A)}\\times${netT(c.T)}}{2\\pi}=${nb(c.X, 2)}${u("m")}=${nb(100 * c.X, 2)}${u("cm")}`, r: "une dérivation : un seul facteur" },
           { tex: `K=\\dfrac{4\\pi^2\\,m}{T_0^2}=${nb(Kc)}${NM}`, r: "$m$ en kilogrammes" },
           { t: acc ? `En M, $\\ddot x$ est ${haut > 0 ? "positive et maximale" : "négative, à son extrême"}. Comme $\\ddot x=-\\dfrac{K}{m}x$, le solide est du côté opposé : ${lieu}.` : `En M, le solide va le plus vite : il passe en O. $v_x$ est ${haut > 0 ? "positive" : "négative"} : il va vers la ${haut > 0 ? "droite" : "gauche"}.` },
@@ -357,7 +357,7 @@ const GABARITS = [
           nombre(`Prévoir la période propre pour une masse de $${t.m2}${u("g")}$.`, T2, { rel: 0.05 }, "s", "La période suit la racine carrée de la masse.", [[(t.T * t.m2) / t.ms[t.i], "La période n’est pas proportionnelle à la masse. Vérifie dans le tableau : de 100 à 400 g, la durée est-elle multipliée par 4 ?", "période proportionnelle à la masse"]], "T₀ suit la racine de m"),
         ],
         correction: [
-          { tex: `T_0=\\dfrac{${nb(t.d[t.i], 3)}}{10}=${nb(t.T)}${u("s")}`, r: "chronométrer 10 oscillations réduit l’erreur de mesure" },
+          { tex: `T_0=\\dfrac{${t.d[t.i].toFixed(1).replace(".", "{,}")}}{10}=${nb(t.T)}${u("s")}`, r: "chronométrer 10 oscillations réduit l’erreur de mesure" },
           { tex: `K=\\dfrac{4\\pi^2\\,m}{T_0^2}=${nb(K)}${NM}`, r: "une autre colonne donne une valeur voisine : les mesures ne sont jamais parfaites" },
           { tex: `T_0'=2\\pi\\sqrt{\\dfrac{${netT(t.m2 / 1000)}}{${nb(K)}}}=${nb(T2)}${u("s")}`, r: "calcul fait avec la valeur non arrondie de $K$" },
         ],
@@ -391,8 +391,8 @@ const GABARITS = [
         ],
         correction: [
           { t: "Le solide oscille et ses crêtes baissent : le régime est pseudo-périodique." },
-          { t: `D’une crête à la suivante, on compte ${n} carreaux de ${net(dt)} s : $T=${netT(T)}${u("s")}$. C’est la pseudo-période.` },
-          { t: solide ? "Chaque crête perd la même hauteur, 1 cm : l’enveloppe est une droite. Le frottement est solide." : "Les baisses sont de plus en plus petites : l’enveloppe est une courbe qui s’aplatit. Le frottement est fluide." },
+          { t: `D’une crête à la suivante, on compte ${n} carreaux de ${net(dt)}\u00a0s : $T=${netT(T)}${u("s")}$. C’est la pseudo-période.` },
+          { t: solide ? "Chaque crête perd la même hauteur, 1\u00a0cm : l’enveloppe est une droite. Le frottement est solide." : "Les baisses sont de plus en plus petites : l’enveloppe est une courbe qui s’aplatit. Le frottement est fluide." },
           { t: "Quand l’amortissement est faible, la pseudo-période est voisine de la période propre $T_0$." },
         ],
       };

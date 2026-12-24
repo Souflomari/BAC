@@ -194,7 +194,7 @@ export function jeuRessort(ctx, O, D) {
         const w = (2 * Math.PI) / p.T;
         if (c2 > 0) {
           const c = estV ? r.cv : r.ca; c.g.style.opacity = o * ou(c2 * 4 - 3);
-          const am = (estV ? w : w * w) * (p.X / 100), pas = estV ? 0.1 : 1, ym = Math.max(pas * 2, Math.ceil((am * 1.08) / pas) * pas);
+          const am = (estV ? w : w * w) * (p.X / 100), pas = estV ? 0.1 : 1, ym = Math.max(pas * 2, am * 1.08);
           poserCadre(c, p, 530, 662, estV ? (u) => vit(o1, u) / 100 : (u) => acc(o1, u) / 100, ym, pas, estV ? 0.2 : 2, t, p.plein);
         }
         const tA = p.T, tB = 1.25 * p.T;

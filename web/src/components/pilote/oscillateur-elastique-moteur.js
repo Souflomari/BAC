@@ -133,12 +133,12 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["dirigée vers la gauche", true, "Oui : le ressort étiré tire le solide vers O."],
           ["dirigée vers la droite", false, "Tu as suivi le geste de la main. Le ressort, lui, est étiré : il tire de l’autre côté.", "Un élastique étiré tire-t-il vers toi ou vers son point d’attache ?"],
-          ["nulle, car rien ne bouge", false, "Le solide est immobile parce que ta main le retient. Le ressort étiré tire quand même.", "Si tu lâches le solide, reste-t-il sur place ?"],
+          ["nulle à cet instant", false, "Le solide est immobile parce que ta main le retient. Le ressort étiré tire quand même.", "Si tu lâches le solide, reste-t-il sur place ?"],
         ]),
-        apres: { html: "<p>À gauche de O, le ressort est comprimé : il pousse vers la droite. Des deux côtés, la force pointe vers O. On l’appelle [[rappel|force de rappel]].</p>" },
+        apres: { html: "<p>La main déplace le solide à gauche de O. Le ressort est comprimé : il pousse vers la droite. Des deux côtés, la force pointe vers O. On l’appelle [[rappel|force de rappel]].</p>" },
       } },
     { cle: "milieu-pari", beat: 2, scene: "mobile", set: R({ F: 1, tps: dates(0, T0 / 4, T0 / 2, T0), tit: "On lâche", sub: subM }), seq: [{ p: { av: 1 }, d: 1300, w: 500 }],
-      text: [`On lâche le solide à ${fr(X1, 1)} cm de O, sans le pousser. Aucun frottement.`, "Le voici en O. La force y est nulle."],
+      text: [`On lâche le solide à ${fr(X1, 1)} cm de O, sans le pousser. Aucun frottement.`, { t: "Le voici en O. La force y est nulle.", a: 1 }],
       pari: {
         label: "Juste après, le solide…",
         reveal: [{ p: { v: 1 }, d: 600 }, { p: { av: 2 }, d: 1300, w: 500 }, { p: { av: 3 }, d: 2600, w: 300 }],
@@ -219,7 +219,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["*F*_{x} = −*K*·*x*", true, "Oui : la force et l’écart sont toujours de sens opposés."],
           ["*F*_{x} = *K*·*x*", false, "Avec ce signe, un écart à droite donnerait une force à droite. Le solide s’éloignerait de O.", "Ici *x* > 0. De quel signe doit être *F*_{x} ?"],
-          ["*F*_{x} = −*K*·*X*_{m}", false, "Tu as pris l’écart le plus grand. C’est vrai à une extrémité, pas à tout instant.", "Que doit valoir la force quand le solide est en O ?"],
+          ["*F*_{x} = *K*·*X*_{m}", false, "Tu as pris l’écart le plus grand. La force change pendant le mouvement.", "Que doit valoir la force quand le solide est en O ?"],
         ]),
         apres: { html: "<p>*x* > 0 donne *F*_{x} &lt; 0. *x* &lt; 0 donne *F*_{x} > 0. Le signe moins veut dire « vers O ».</p>" },
       } },
@@ -250,7 +250,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["−(2π/*T*_{0})²·*x*", true, "Oui : chaque dérivation sort un facteur 2π/*T*_{0}, et le cosinus revient avec un signe moins."],
           ["(2π/*T*_{0})²·*x*", false, "Tu as perdu le signe moins de la première dérivation.", "La dérivée de cos est-elle sin ou −sin ?"],
-          ["−(2π/*T*_{0})·*x*", false, "Tu as compté une seule fois le facteur 2π/*T*_{0}. On dérive deux fois.", "Combien de fois sort-on le facteur *u*′ ?"],
+          ["(2π/*T*_{0})·*x*", false, "Tu as compté une seule fois le facteur 2π/*T*_{0}. On dérive deux fois, et un signe moins sort.", "Combien de fois sort-on le facteur *u*′ ?"],
         ]),
         apres: { html: "<p>*ẍ* est donc proportionnelle à *x*, avec un signe moins : la forme de notre équation. Le mouvement est dit <b>rectiligne sinusoïdal</b>.</p>" },
       } },
@@ -266,7 +266,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["2π·√(*m*/*K*)", true, "Oui : 2π/*T*_{0} = √(*K*/*m*), puis on retourne la fraction."],
           ["2π·√(*K*/*m*)", false, "Tu as oublié de retourner la fraction. *T*_{0} est au dénominateur dans la dernière ligne.", "Un ressort plus raide donne-t-il une période plus grande ou plus petite ?"],
-          ["√(*m*/*K*)/(2π)", false, "Tu as mis 2π du mauvais côté.", "Multiplie par *T*_{0} les deux côtés de 2π/*T*_{0} = √(*K*/*m*)."],
+          ["√(*K*/*m*)/(2π)", false, "C’est l’inverse : le nombre d’oscillations par seconde. On cherche la durée d’une seule.", "Multiplie par *T*_{0} les deux côtés de 2π/*T*_{0} = √(*K*/*m*)."],
         ]),
         apres: {
           tex: [[tx`T_0=2\pi\sqrt{\dfrac{m}{K}}\ ;\ f_0=\dfrac{1}{T_0}`, "T₀ = 2π√(m/K) ; f₀ = 1/T₀"]],
@@ -288,7 +288,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>Un aller-retour en bas dure autant que deux allers-retours en haut. Une masse change la durée : garde cette idée pour l’astronaute.</p>" },
       } },
     { cle: "trois-reglages", beat: 4, scene: "mobile", set: R({ dispo: "courbe", gx: 1, plein: 1, tps: "0;4", tmax: 4, ym: 8, tit: "Trois réglages", sub: "à toi de jouer" }), ctl: "reglages",
-      need: () => !!S.oeCib, needLabel: `Obtiens *T*_{0} = ${fr(CIB.T, 1)} s`.replace(/\*|_\{|\}/g, ""), sujet: "ce qui change T₀ : m et K, pas Xₘ",
+      need: () => !!S.oeCib, needLabel: `Obtiens T₀ = ${fr(CIB.T, 1)}\u00a0s`, sujet: "ce qui change T₀ : m et K, pas Xₘ",
       text: [`Trouve une masse qui donne *T*_{0} = ${fr(CIB.T, 1)} s, avec *K* = ${fr(CIB.K, 0)} ${uk}.`, "Essaie aussi de changer l’amplitude."] },
     { cle: "rappel", beat: 4, scene: "mobile", set: R({ tit: "Une pause", sub: "sans revenir en arrière" }), sujet: "calculer T₀",
       text: ["De mémoire, sans relire la leçon.", `Un solide de ${fr(RAP.m, 2)} kg est accroché à un ressort de ${fr(RAP.K, 0)} ${uk}.`],
@@ -329,7 +329,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["−π/3", true, "Oui : *v*_{x}(0) > 0 demande sin φ < 0."],
           ["+π/3", false, "Le cosinus est bon, mais avec cet angle le solide partirait vers la gauche.", "Avec φ = π/3, de quel signe est −sin φ ?"],
-          ["−π/6", false, "Le signe est bon. Mais cos(π/6) vaut √3/2, pas 1/2.", "Quel angle a un cosinus de 1/2 ?"],
+          ["+π/6", false, "cos(π/6) vaut √3/2, pas 1/2. Et le signe est à revoir : le solide part vers la droite.", "Quel angle a un cosinus de 1/2 ?"],
         ]),
         apres: { html: "<p>Ici, cos φ laisse deux angles. Le sens du départ choisit le bon.</p><p class=\"say fort\">Pour φ, il faut la position et le sens.</p>" },
       } },
@@ -369,7 +369,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`X_m=\dfrac{V_{max}\,T_0}{2\pi}`, "Xₘ = V_max·T₀/(2π)"]] },
       } },
-    { cle: "raideur", beat: 5, scene: "mobile", set: R({ tps: dates(0, RD_T * 3), T: RD_T, tit: "Mesurer une raideur", sub: `*m* = ${g(RD.m)} g · ${RD.n} oscillations en ${fr(RD.dt, 0)} s` }), seq: [{ p: { av: 1 }, d: 3000, w: 300 }], sujet: "trouver K à partir de T₀",
+    { cle: "raideur", beat: 5, scene: "mobile", set: R({ tps: dates(0, RD_T * 3), T: RD_T, tit: "Mesurer une raideur", sub: `*m* = ${g(RD.m)} g · ${RD.n} oscillations en ${fr(RD.dt, 0)} s` }), seq: [{ p: { av: 1 }, d: 1000 * RD_T * 3, w: 300 }], sujet: "trouver K à partir de T₀",
       text: ["On chronomètre plusieurs oscillations d’affilée : la mesure est plus précise.", `Le solide pèse ${g(RD.m)} g. Il fait ${RD.n} oscillations en ${fr(RD.dt, 0)} s.`],
       deriv: [
         { tex: tx`T_0=\dfrac{${fr(RD.dt, 0)}}{${RD.n}}=${fr(RD_T, 2).replace(",", "{,}")}\ \mathrm{s}`, alt: `T₀ = ${fr(RD.dt, 0)}/${RD.n} = ${fr(RD_T, 2)} s`, r: "la durée d’une seule oscillation" },
@@ -424,7 +424,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 7. Un moteur au bout du ressort ===== */
-    { cle: "excitateur", beat: 7, scene: "courbe", set: C("excitateur", { tit: "Qui impose le rythme ?", sub: "un trait vertical toutes les secondes" }), sujet: "la période d’un système entraîné",
+    { cle: "excitateur", beat: 7, scene: "courbe", set: C("excitateur", { tit: "Un moteur entraîne le solide", sub: "un trait vertical toutes les secondes" }), sujet: "la période d’un système entraîné",
       text: [`Laissé seul, un solide fait une oscillation en ${fr(EXC.T0, 1)} s.`, `Un moteur tire maintenant l’autre bout du ressort. Il fait un tour en ${fr(EXC.Te, 1)} s. On attend que le mouvement s’installe.`],
       pari: {
         label: "Une oscillation du solide dure…",
@@ -448,7 +448,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>C’est la <b>résonance</b> : l’amplitude devient très grande quand la période de l’excitateur est voisine de *T*_{0}. Pense à une balançoire : on la pousse à son rythme.</p>" },
       } },
-    { cle: "resonance-amorti", beat: 7, scene: "courbe", set: C("resonance", { tr: 1, rv: 1, nf: 1, tit: "Et avec beaucoup de frottement ?", sub: "le même montage" }), sujet: "l’effet de l’amortissement sur la résonance",
+    { cle: "resonance-amorti", beat: 7, scene: "courbe", set: C("resonance", { tr: 1, rv: 1, nf: 1, tit: "Et avec beaucoup de frottement ?", sub: "même solide, même ressort" }), sujet: "l’effet de l’amortissement sur la résonance",
       text: ["On recommence tout, avec une grande plaque dans l’eau. L’amortissement est fort."],
       pari: {
         label: "La bosse de la courbe devient…",
@@ -529,14 +529,14 @@ return monterLecon(root, (ctx) => {
         apres: { html: `<p>*T*_{0} = ${fr(P23.T, 1)} s. À toi, sur ta copie, la question 3 (${pts(P23.bareme[2])} pt) : « Vérifier que la constante de raideur k a pour valeur k = 50 N.m⁻¹ (on prend π² = 10 ). » Avec *m* = ${g(P23.m)} g.</p><details class="detail"><summary>Voir le calcul</summary><p>k = 4π²·*m*/*T*_{0}² = 40 × ${fr(P23.m, 1)}/${fr(P23.T, 1)}² = ${fr(P23.K, 0)} N.m⁻¹.</p></details>` },
       } },
     { cle: "sm22", beat: 8, scene: "courbe", tag: sms, set: C("sm22", { tit: "SM 2022 R, figure 5", sub: "une plaque liée au solide (S) crée des frottements" }), sujet: "libres, forcées, pseudo-périodiques : juger des affirmations",
-      text: [`Question 2-3 (${pts(S22.bareme[2])} pt) : « Donner le nombre d’affirmations justes parmi les affirmations suivantes : »`, `« a- La pseudo-période des oscillations est T = ${fr(S22.Tfaux, 1)} s. b- Les oscillations observées sont des oscillations forcées. c- Les oscillations observées sont des oscillations libres. d- Les oscillations observées sont des oscillations apériodiques. »`],
+      text: [`Question 2-3 (${pts(S22.bareme[2])} pt) : « Donner le nombre d’affirmations justes parmi les affirmations suivantes : »`, `« a- La pseudo-période des oscillations est T = ${fr(S22.Tfaux, 1)} s.<br>b- Les oscillations observées sont des oscillations forcées.<br>c- Les oscillations observées sont des oscillations libres.<br>d- Les oscillations observées sont des oscillations apériodiques. »`],
       pari: {
         label: "Une affirmation juste est…",
         reveal: [{ p: { rv: 1 }, d: 800 }],
         ...VF([
-          ["l’affirmation c", true, "Oui : on lâche le solide, et rien ne l’entretient."],
-          ["l’affirmation b", false, "Forcées voudrait dire qu’un excitateur entretient le mouvement. Ici, on lâche le solide et on regarde.", "Y a-t-il un moteur dans ce montage ?"],
-          ["l’affirmation d", false, "Apériodique veut dire : sans oscillation. Ici, le solide repasse plusieurs fois par O.", "Combien de fois la courbe coupe-t-elle l’axe ?"],
+          ["c : elles sont libres", true, "Oui : on lâche le solide, et rien ne l’entretient."],
+          ["b : elles sont forcées", false, "Forcées voudrait dire qu’un excitateur entretient le mouvement. Ici, on lâche le solide et on regarde.", "Y a-t-il un moteur dans ce montage ?"],
+          ["d : elles sont apériodiques", false, "Apériodique veut dire : sans oscillation. Ici, le solide repasse plusieurs fois par O.", "Combien de fois la courbe coupe-t-elle l’axe ?"],
         ]),
         apres: { html: `<p>a est fausse aussi : on lit ${fr(S22.T, 1)} s entre deux crêtes. La réponse du sujet est donc 1.</p><p class="small">Question 2-2 : l’amortissement est fluide, car l’enveloppe des crêtes est une courbe, pas une droite.</p>` },
       } },
@@ -553,7 +553,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { chrono: 1 }, d: 300 }, { p: { av: 1 }, d: 1000 * AST_T }],
         ...VF([
           ["*K*·*T*_{0}²/(4π²)", true, "Oui : une durée, une raideur, et on a la masse."],
-          ["*K*·*T*_{0}/(2π)", false, "Tu as perdu le carré. Il porte sur *T*_{0} et sur 2π.", "Pars de la deuxième ligne, pas de la première."],
+          ["4π²·*T*_{0}²/*K*", false, "Avec cette formule, un ressort plus raide donnerait une masse plus petite, pour la même durée.", "Dans la deuxième ligne, comment faire passer *K* de l’autre côté ?"],
           ["4π²·*K*/*T*_{0}²", false, "Avec cette formule, une oscillation plus lente donnerait une masse plus petite.", "Multiplie la deuxième ligne par *K*, puis divise par 4π²."],
         ]),
         apres: { html: `<p>Avec des valeurs inventées : *K* = ${fr(AST.K, 0)} ${uk}, ${AST.n} oscillations en ${fr(AST.dt, 0)} s. On trouve ${fr(AST_M, 0)} kg. Le siège a une masse de ${fr(AST.siege, 0)} kg : l’astronaute, ${fr(AST_H, 0)} kg.</p><p>On n’a jamais eu besoin de l’amplitude.</p><p class="say fort">Le ressort mesure la masse par le temps.</p>` },
@@ -608,23 +608,23 @@ return monterLecon(root, (ctx) => {
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["ed", "établir l’équation différentielle"], ["t0", "l’expression de *T*_{0}"], ["phase", "trouver φ avec la position et le sens"], ["svt19-b", "exploiter une courbe d’accélération"], ["types", "frottement solide ou fluide"]];
     const rows = Q.map(([k, t]) => { const ok = ctx.juste(k); return `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(t)}</li>`; }).join("");
-    const bets = [["amplitude-pari", "tu avais prévu que l’amplitude ne change pas le rythme", "l’amplitude sans effet sur le rythme t’avait surpris"], ["raideur-pari", "tu savais qu’un ressort raide va plus vite", "le ressort raide, plus rapide, t’avait surpris"], ["amorti-pari", "tu avais vu que le frottement baisse les crêtes sans changer la durée", "la durée presque inchangée t’avait surpris"], ["resonance-pari", "tu avais trouvé le rythme de la résonance", "le rythme de la résonance t’avait surpris"]]
+    const bets = [["amplitude-pari", "tu avais prévu que l’amplitude ne change pas le rythme", "l’amplitude sans effet sur le rythme t’avait surpris"], ["raideur-pari", "tu savais qu’un ressort raide va plus vite", "le ressort raide, plus rapide, t’avait surpris"], ["amorti-pari", "tu avais vu que le frottement baisse les crêtes sans raccourcir la durée", "la durée inchangée t’avait surpris"], ["resonance-pari", "tu avais trouvé le rythme de la résonance", "le rythme de la résonance t’avait surpris"]]
       .map(([k, o, n]) => { const b = bet(k); return b == null ? null : b ? o : n; }).filter(Boolean);
     return `<p class="res">${pct(`${phrase} Tes paris : ${pv.length} faits.`)}</p><a class="lien-exos" href="/pilote/oscillateur-elastique/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(" ; ")}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Calculer *T*_{0} ou *K* : exercice 1.</li><li>Ce qui change la période : exercice 2.</li><li>Lire *X*_{m}, *T*_{0} et φ sur *x*(*t*) : exercice 3.</li><li>Établir l’équation : exercice 4.</li><li>Lire une courbe de vitesse ou d’accélération : exercice 5.</li><li>Mesures et amortissement : exercice 6.</li><li>Excitateur et résonance : exercice 7.</li></ol></div>')}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(" ; ")}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Calculer *T*_{0} ou *K* : exercice 1.</li><li>Ce qui change la période : exercice 2.</li><li>Lire *X*_{m}, *T*_{0} et φ sur *x*(*t*) : exercice 3.</li><li>Établir l’équation : exercice 4.</li><li>Lire une courbe de vitesse ou d’accélération : exercice 5.</li><li>Exploiter des mesures : exercice 6.</li><li>Amortissement : exercice 7.</li><li>Excitateur et résonance : exercice 8.</li></ol></div>')}</details>`;
   }
 
   /* ---------- la manipulation : m, K et X_m ---------- */
-  S.oeCib = false;
+  S.oeCib = false; S.oeAmp = false;                                    // cible atteinte ; amplitude changée après la cible
   const CTL = {
     reglages: {
-      html: () => `<div class="ctl"><div class="nw-cur">
+      html: () => `<div class="ctl"><p class="oe-res" id="oe-res" aria-live="polite"></p>
+<p class="small" id="oe-etat" aria-live="polite"></p>
+<div class="nw-cur">
 <label><span><i>m</i></span><input id="oe-m" type="range" min="0" max="${REG.m.length - 1}" step="1" value="4" aria-label="Masse, en kilogrammes"><output id="oe-mo" for="oe-m"></output></label>
 <label><span><i>K</i></span><input id="oe-k" type="range" min="0" max="${REG.K.length - 1}" step="1" value="${REG.K.indexOf(CIB.K)}" aria-label="Raideur, en newtons par mètre"><output id="oe-ko" for="oe-k"></output></label>
 <label><span><i>X</i><sub>m</sub></span><input id="oe-x" type="range" min="0" max="${REG.X.length - 1}" step="1" value="1" aria-label="Amplitude, en centimètres"><output id="oe-xo" for="oe-x"></output></label></div>
-<p class="oe-res" id="oe-res" aria-live="polite"></p>
 <div class="ctl-btns"><button type="button" class="ctl-btn" id="oe-plus">Ajoute 50 g</button><button type="button" class="ctl-btn alt" id="oe-go">Lâcher le solide</button></div>
-<p class="small" id="oe-etat" aria-live="polite"></p>
 <p class="say fort" id="oe-fort" hidden>L’amplitude change la hauteur de la courbe, jamais son rythme.</p></div>`,
       init() {
         const sc = scenes.mobile, im = $("#oe-m"), ik = $("#oe-k"), xi = $("#oe-x"), go = $("#oe-go"), et = $("#oe-etat"), fort = $("#oe-fort");
@@ -632,14 +632,15 @@ return monterLecon(root, (ctx) => {
         const maj = () => {
           const m = REG.m[Number(im.value)], k = REG.K[Number(ik.value)], x = REG.X[Number(xi.value)], t = periode(m, k);
           $("#oe-mo").textContent = `${fr(m, 2)} kg`; $("#oe-ko").textContent = `${fr(k, 0)} ${uk}`; $("#oe-xo").textContent = `${fr(x, 0)} cm`;
-          $("#oe-res").innerHTML = `<i>T</i><sub>0</sub> = ${fr(t, 1)} s · <i>f</i><sub>0</sub> = ${fr(1 / t, 2)} Hz`;
+          $("#oe-res").innerHTML = `<i>T</i><sub>0</sub> = ${fr(t, 1)} s · <i>f</i><sub>0</sub> = ${fr(1 / t, 1)} Hz`;
           Object.assign(sc.p, { T: t, X: x, g1: 0.75 + 0.45 * m, av: 0 }); sc.render();
           if (reussi(m, k)) S.oeCib = true;
           et.textContent = reussi(m, k) ? "C’est réglé. Change maintenant l’amplitude : que fait la période ?" : k !== CIB.K ? `Remets K à ${fr(CIB.K, 0)} ${uk} : on ne joue que sur la masse.` : t < CIB.T ? "Trop rapide." : "Trop lent.";
-          fort.hidden = !S.oeCib; ctx.majNav();
+          fort.hidden = !S.oeAmp; ctx.majNav();
         };
         const geste = () => { ctx.stop(); maj(); };
         for (const i of [im, ik, xi]) i.addEventListener("input", geste);
+        xi.addEventListener("input", () => { if (S.oeCib) { S.oeAmp = true; fort.hidden = false; } });
         $("#oe-plus").addEventListener("click", () => { im.value = String((Number(im.value) + 1) % REG.m.length); geste(); });
         go.addEventListener("click", () => { ctx.stop(); sc.p.av = 0; sc.render(); ctx.tween(sc, { av: 1 }, 4000); });
         maj();
@@ -657,7 +658,7 @@ return monterLecon(root, (ctx) => {
 
   return {
     BEATS, STEPS, CTL, mots, autrement: Object.fromEntries(Object.entries(AUTREMENT).map(([k, t]) => [k, ix(t)])),
-    reset() { S.oeCib = false; },
+    reset() { S.oeCib = false; S.oeAmp = false; },
     plain: (s) => s.replace(/⃗/g, "").replace(/ẍ/g, "x seconde").replace(/→/g, " vers ").replace(/m·s⁻²/g, " mètres par seconde carrée ").replace(/m·s⁻¹/g, " mètres par seconde ").replace(/N·m⁻¹/g, " newtons par mètre "),
     demonter() { root.removeEventListener("click", surSaut); },
   };

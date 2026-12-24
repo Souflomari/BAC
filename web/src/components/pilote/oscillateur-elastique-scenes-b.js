@@ -46,7 +46,7 @@ export function scenesB(ctx, O, FIN) {
         const fns = [(u) => Math.exp(-u / 2.4) * Math.cos(2 * PI * u), (u) => (1 + 2.4 * u) * Math.exp(-2.4 * u), (u) => Math.cos(2 * PI * u)];
         const noms = ["pseudo-périodique", "apériodique", "périodique"];
         s.rgN = fns.map((f, i) => {
-          const y0 = 132 + i * 196, G = graphe(g, { x0: 90, x1: 900, y0, y1: y0 + 140, u: 4, v0: -1.1, v1: 1.1, nv: "", nu: i === 2 ? "*t*" : "" });
+          const y0 = 156 + i * 190, G = graphe(g, { x0: 90, x1: 900, y0, y1: y0 + 136, u: 4, v0: -1.1, v1: 1.1, nv: "", nu: i === 2 ? "*t*" : "" });
           lab(g, 44, y0 + 80, "*x*", "nw-l s-ink", "middle");
           plein(g, f, 4, G); return lab(g, 890, y0 - 14, noms[i], "nw-g s-a", "end");
         });
@@ -106,19 +106,19 @@ export function scenesB(ctx, O, FIN) {
     },
     svt19: {
       build(g, s) {
-        const G = graphe(g, { x0: 150, x1: 850, y0: 180, y1: 640, u: 4, v0: -0.4, v1: 0.4, gu: 1, gv: 0.2, lu: [[1, "1", 20]], lv: [[0.2, "0,2"], [0, "0"]], nv: "*ẍ* (m.s^{−2})", nu: "" });
+        const G = graphe(g, { x0: 150, x1: 850, y0: 180, y1: 640, u: 4, v0: -0.4, v1: 0.4, gu: 1, gv: 0.2, lu: [[1, "1", -18]], lv: [[0.2, "0,2"], [0, "0"]], nv: "*ẍ* (m.s^{−2})", nu: "" });
         lab(g, 890, G.Y(0) - 16, "*t* (s)", "nw-s s-c", "end");
         plein(g, (u) => -S19.a * Math.cos((2 * PI * u) / S19.T), 4, G);
         s.s19L = E("g", {}, g); point(s.s19L, G.X(0), G.Y(-S19.a)); lab(s.s19L, G.X(0) - 12, G.Y(-S19.a) + 8, "−0,4", "nw-g s-a", "end");
         const a = fleche(s.s19L, "a", 4), b = fleche(s.s19L, "a", 4); a.set(G.X(2), 662, G.X(1), 662); b.set(G.X(2), 662, G.X(3), 662); lab(s.s19L, G.X(2), 704, "*T*_{0}", "nw-g s-a", "middle");
         s.s19Z = E("g", {}, g); S19.t.forEach((t) => { point(s.s19Z, G.X(t), G.Y(0), "s-a", 10); });
-        [[0.5, "0,5 s", -46], [1.5, "1,5 s", 50], [2.5, "2,5 s", -46]].forEach(([t, n, dx]) => lab(s.s19Z, G.X(t) + dx, G.Y(0) - 18, n, "nw-l s-a", "middle"));
+        [[0.5, "0,5 s", -46, -18], [1.5, "1,5 s", -44, 38], [2.5, "2,5 s", -46, -18]].forEach(([t, n, dx, dy]) => lab(s.s19Z, G.X(t) + dx, G.Y(0) + dy, n, "nw-l s-a", "middle"));
       },
       render(s) { s.s19L.style.opacity = ou(s.p.rv); s.s19Z.style.opacity = ou(s.p.rw); },
     },
     pc23: {
       build(g, s) {
-        const G = graphe(g, { x0: 130, x1: 900, y0: 180, y1: 620, u: 0.85, v0: -2.2, v1: 2.2, gu: 0.05, gv: 0.5, lu: [[0.1, "0,1"], [0.2, "0,2"]], lv: [[1, "1"], [0, "0"], [-1, "−1"]], nv: "*x* (cm)" });
+        const G = graphe(g, { bas: 1, x0: 130, x1: 900, y0: 180, y1: 620, u: 0.85, v0: -2.2, v1: 2.2, gu: 0.05, gv: 0.5, lu: [[0.1, "0,1"], [0.2, "0,2"]], lv: [[1, "1"], [0, "0"], [-1, "−1"]], nv: "*x* (cm)" });
         lab(g, 940, G.Y(0) - 16, "*t* (s)", "nw-s s-c", "end");
         plein(g, (u) => P23.X * Math.cos((2 * PI * u) / P23.T + P23.phi), 0.85, G);
         const t1 = P23.T * (1 - P23.phi / (2 * PI)); L(g, "k-ink", 2.5, G.X(t1), G.Y(P23.X), G.X(t1), G.Y(0), { "stroke-dasharray": "8 6" }); lab(g, G.X(t1), G.Y(0) + 36, "*t*_{1}", "nw-l s-ink", "middle");
@@ -130,7 +130,7 @@ export function scenesB(ctx, O, FIN) {
     },
     sm22: {
       build(g, s) {
-        const G = graphe(g, { x0: 110, x1: 910, y0: 190, y1: 610, u: 1.2, v0: -1, v1: 1.5, gu: 0.05, gv: 0.25, lu: [[0.1, "0,1"], [0.2, "0,2"], [0.3, "0,3"], [0.4, "0,4"]], lv: [[0, "0"]], nv: "*x*", nu: "" });
+        const G = graphe(g, { bas: 1, x0: 110, x1: 910, y0: 190, y1: 610, u: 1.2, v0: -1, v1: 1.5, gu: 0.05, gv: 0.25, lu: [[0.1, "0,1"], [0.2, "0,2"], [0.3, "0,3"], [0.4, "0,4"]], lv: [[0, "0"]], nv: "*x*", nu: "" });
         lab(g, 950, G.Y(0) - 14, "*t* (s)", "nw-s s-c", "end");
         plein(g, x22, 1.2, G);
         s.s22 = E("g", {}, g); const y = G.Y(1.18), a = fleche(s.s22, "a", 4), b = fleche(s.s22, "a", 4), m = G.X(S22.T / 2);
