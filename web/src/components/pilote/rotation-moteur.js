@@ -515,14 +515,17 @@ return monterLecon(root, (ctx) => {
   STEPS.forEach((st) => { if (st.scene === "mobile" && st.d == null) st.d = 1; });
 
   /** une égalité courte ne se coupe pas ; une longue se coupe devant « = », ou devant une opération si le morceau reste long */
-  const souder = (s) => s.replace(/(>|[^\s<]) ([=≈×÷+−/]) (?=\S)/g, "$1\u00a0$2\u00a0").split(" ").map((mot) => {
+  const souder = (s) => s.replace(/(>|[^\s<]) ([=≈×÷+−/]) (?=\S)/g, "$1\u00a0$2\u00a0").split(/ (?![^<]*>)/).map((mot) => {
     const long = (x) => x.replace(/<[^>]*>/g, "").length;
-    if (long(mot) <= 24) return mot;
+    if (long(mot) <= 24) {      // une lettre posée en formule (θ̈) se détacherait de son « = » malgré l'espace insécable
+      const o = (mot.match(/<(?!\/|wbr|br)[^>]*>/g) || []).length, f = (mot.match(/<\//g) || []).length;
+      return /\u00a0[=≈×÷+−/]\u00a0/.test(mot) && o === f && !/<\/?(p|div)\b/.test(mot) ? `<span class="ro-nc">${mot}</span>` : mot;
+    }
     return mot.split(/(?=\u00a0[=≈]\u00a0)/).map((m) => (long(m) <= 30 ? m : m.replace(/\u00a0([×÷+−])\u00a0/g, "\u00a0<wbr>$1\u00a0"))).join("").replace(/\u00a0([=≈])\u00a0/g, "\u00a0<wbr>$1\u00a0");
   }).join(" ");
   // espace insécable entre nombre et unité
   const pct = (s) => (typeof s === "string"
-    ? souder(s.replace(/<i>J<\/i>/g, "<i class=\"ro-j\">J</i>").replace(/(\d) %/g, "$1\u202f%").replace(/(\d|<\/sup>) (rad·s⁻¹|rad·s⁻²|m·s⁻¹|m·s⁻²|kg·m²|N·m|m\.s⁻²|tours|rad|cm|kg|g|m|s|N|pt)(?=[\s.,;:)<]|$)/g, "$1\u00a0$2"))
+    ? souder(s.replace(/<i>J<\/i>/g, "<i class=\"ro-j\">J</i>").replace(/<i>T<\/i> /g, "<i class=\"ro-t\">T</i> ").replace(/(\d) %/g, "$1\u202f%").replace(/(\d|<\/sup>) (rad·s⁻¹|rad·s⁻²|m·s⁻¹|m·s⁻²|kg·m²|N·m|m\.s⁻²|tours|rad|cm|kg|g|m|s|N|pt)(?=[\s.,;:)<]|$)/g, "$1\u00a0$2"))
     : s);
   const pctP = (p) => (typeof p === "string" ? pct(ix(p)) : p && typeof p === "object" ? { ...p, t: pct(ix(p.t)) } : p);
   const pctOpts = (P) => {

@@ -237,3 +237,12 @@ Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat 
 - **`theta-pp`** : θ̇ part de 4,0 (et non 2,0) ; la réponse était écrite dans le texte.
 - **`sans-moment`** : le disque accélère tant que le fil tire. À vitesse constante, la scène aurait montré l'idée fausse que l'étape réfute.
 - **Citation PC 2011 R, 1-2** : le scan écrit « L'étude Expérimentale », une virgule et « 0,2.t² » ; la copie du dépôt, qui l'avait lissée, est corrigée.
+- **Exercices** : un tirage où une erreur classique tombe dans la tolérance est refait (« T = P » était noté juste dans 4 % des tirages de l'exercice 5).
+- **`pc24-geste`** : « le poids du cylindre » devient « le poids de la charge » : deux options sur trois finissaient par « du cylindre », la bonne non.
+
+### 9.3 Laissé, avec la raison
+
+- ½·M·R² et M·R² sont donnés sans démonstration : le cadre les fournit dans l'énoncé.
+- Les conceptions du §5 marquées « + » viennent de la logique des calculs, pas d'une étude : à valider par un enseignant.
+- La patineuse et l'histoire restent hors de la leçon (§9.1). Le pendule de torsion et le pendule pesant attendent leurs leçons.
+

@@ -31,7 +31,8 @@
 .pilote[data-pilote="rotation"] [data-pilote-scene] .cell.k-dim { stroke: var(--st-dim); stroke-width: 2; }
 
 /* le J italique déborde à gauche : il mangeait l'espace qui le précède */
-.pilote[data-pilote="rotation"] .ro-j { margin-left: .14em; }
+.pilote[data-pilote="rotation"] .ro-j { margin-left: .09em; }
+.pilote[data-pilote="rotation"] .ro-t { margin-right: .09em; }
 
 /* les deux curseurs de la manipulation */
 .pilote[data-pilote="rotation"] .nw-cur { display: grid; gap: 4px; margin: 8px 0 4px; }
