@@ -1,0 +1,31 @@
+/* eslint-disable */
+// @ts-nocheck
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "savoir": "Pense à une porte avec un code. Le vecteur normal fabrique la porte : ses trois nombres se placent devant les lettres. Le point A est la clé : ses coordonnées doivent ouvrir la porte, donc donner 0. Essaie la clé dans chaque réponse.",
+  "deux-conditions": "Plante un crayon droit sur une table. Pour vérifier qu’il est droit, tu poses une équerre contre lui, d’un côté. Il peut encore pencher dans l’autre sens. Que fais-tu de plus ? Et l’équerre, où est-elle posée ?",
+  "premiere": "Trace une grande croix entre les deux rangées qui restent. Un trait descend de gauche à droite, l’autre monte. Chaque trait relie un nombre de *u⃗* à un nombre de *v⃗*. Quel trait suis-tu d’abord ?",
+  "milieu": "Écris le contrôle comme une addition de trois termes : 5, −4 et −9. Tu as le droit de changer le signe d’un seul terme. Essaie chacun des trois : avec lequel la somme devient-elle nulle ?",
+  "alignes": "Pars de A et marche jusqu’à B. Reviens en A, puis marche jusqu’à C. Pour comparer les deux directions, divise chaque coordonnée de *AC⃗* par celle de *AB⃗*. Que remarques-tu ?",
+  "rectangle": "Imagine une feuille quadrillée posée sur la figure, avec des carreaux de côté 1. Compte les carreaux dans une rangée, puis les rangées. Compte ensuite les pas pour faire le tour. Lequel des deux comptes retrouves-tu dans le texte ?",
+  "moitie": "Découpe un parallélogramme dans une feuille, puis coupe-le d’un coin au coin opposé. Tourne un des morceaux et pose-le sur l’autre. Que peux-tu dire des deux morceaux ? Lequel est ABC ?",
+  "hauteur": "Pousse un paquet de feuilles bien droit pour qu’il penche. La base et la hauteur ne changent pas, le côté penché s’allonge. L’aire, elle, se calcule avec deux de ces longueurs. Lesquelles ? Tu en connais une, et tu connais l’aire.",
+  "rappel": "Écris les deux vecteurs en colonnes, côte à côte. Avec un doigt, cache une rangée : les quatre nombres qui restent donnent un résultat, à écrire dans la rangée cachée. Fais-le trois fois, puis contrôle avec *u⃗* et avec *v⃗*.",
+  "trois-points": "Un mât de 2 mètres et un mât de 4 mètres, plantés au même endroit, montrent la même direction. Le produit vectoriel est un mât. Par quel nombre peux-tu diviser ses trois coordonnées ? Les deux autres réponses sont-elles des mâts ?",
+  "controle": "L’équation est une balance : un point du plan doit la mettre à 0. Pèse les trois points, l’un après l’autre. Deux d’entre eux la mettent à 0. Lequel la fait pencher ?",
+  "quel-point": "Tu es au bord d’une route toute droite. Tu veux savoir à combien de mètres elle passe. Tu peux partir d’une borne ou d’une autre pour ton calcul. La route a-t-elle bougé ? Et toi ?",
+  "distance-droite": "Tu connais la surface d’un parallélogramme et la longueur de sa base. Tu cherches sa hauteur. La surface est la longueur de (2 ; 0 ; 0). La base est la longueur de *u⃗*(0 ; 1 ; −1) : calcule-la. Quelle opération te donne la hauteur ?",
+  "droite-sphere": "Prends une perle et une aiguille bien droite. L’aiguille passe plus près du centre que la surface de la perle. Suis sa pointe avec le doigt : combien de fois passe-t-elle à travers la surface ?",
+  "bac-geste": "Relis le calcul demandé, et nomme ce qu’il y a de chaque côté du signe ∧. Ce sont des flèches, pas des points. L’énoncé te donne-t-il les coordonnées de ces flèches ?",
+  "bac-copie": "Pour la troisième composante, quelle rangée caches-tu ? Il reste quatre nombres, dont deux dans la colonne de *AC⃗*. Recopie-les avec leur signe avant de croiser.",
+  "bac-tangent": "Pose un ballon au sol. Le point où il touche a deux qualités : il est au sol, et il est sur le ballon. L’énoncé donne déjà la première à A. Quelle longueur faut-il mesurer pour la seconde, et à partir de quel point ?",
+  "bac-tangente": "La droite est un trajet, et *t* est l’heure. La copie a trouvé l’équation 2(*t* − 1)² = 0. À quelle heure le trajet touche-t-il la sphère ? Regarde où tu es à cette heure, coordonnée par coordonnée.",
+  "bac-distance": "Tu veux rejoindre une route par le chemin le plus court : tu marches à angle droit. Le produit scalaire vient de te dire l’angle entre (AC) et la route. Où arrives-tu sur la route ? Quelle longueur as-tu parcourue ?",
+  "seul-milieu": "Écris la première rangée encore une fois, sous la troisième. Pour la composante du milieu, garde alors les deux dernières rangées de ton tableau. Croise-les : en descendant, moins en montant. D’où pars-tu ?",
+  "seul-aire": "Deux questions, une seule surface. La longueur du produit vectoriel donne le parallélogramme entier. Pour la première question, combien de triangles y a-t-il dedans ? Pour la seconde, reprends la surface entière et divise-la par la longueur AC.",
+  "seul-pied": "Tu tiens une lampe au bout d’un fil au-dessus du sol. Pour mesurer sa hauteur, tu ne tends pas le fil de travers. Que dois-tu savoir du fil, par rapport au sol entier ? Cherche ce que dit l’égalité de la question 2 a).",
+  "seul-rayon": "Range les termes par lettre : ceux en *x*, ceux en *y*, ceux en *z*. Pour chaque lettre, cherche le carré qui commence de la même façon. Ajoute ce qui manque des deux côtés. À la fin, le nombre à droite est-il une longueur, ou le carré d’une longueur ?",
+  "seul-contact": "Pose une balle sur une table. Le point de contact est l’endroit de la table le plus proche du centre de la balle. Relis la question 2 : quel point du plan est à la distance 3 de Ω ?",
+  "seul-distance": "Trace le triangle ΩHM sur ta feuille : H au centre du cercle, M sur son bord. Écris 3 et √5 sur les bons côtés. L’angle droit est en H : quel côté est en face ? Il reste à trouver le troisième côté.",
+  "seul-paralleles": "Mets Ω dans l’équation du plan : tu obtiens 18 + *k*. Ce nombre n’est pas encore une distance : il est ‖*n⃗*‖ fois trop grand. Combien doit-il valoir, au signe près ? Il y a deux signes possibles, donc deux valeurs de *k*.",
+};

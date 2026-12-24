@@ -52,6 +52,7 @@ import { BIOMETRIE } from "./biometrie";
 import { CYCLES } from "./cycles";
 import { EAUX } from "./eaux";
 import { PLANS_SPHERES } from "./plans-spheres";
+import { PRODUIT_VECTORIEL } from "./produit-vectoriel";
 import { CLIMAT } from "./climat";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
@@ -104,6 +105,7 @@ export const LECONS: CatalogueLecon[] = [
   CYCLES,
   EAUX,
   PLANS_SPHERES,
+  PRODUIT_VECTORIEL,
   CLIMAT,
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
