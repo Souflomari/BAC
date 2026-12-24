@@ -36,8 +36,8 @@ export const FIGURE_RACONTEE = [
 /** Une note de la maison : ce qu'un sujet officiel n'imprime jamais. */
 export const NOTE_MAISON = [
   [/(?<![\p{L}])chapitres?(?![\p{L}])/iu, "renvoi à un chapitre de la leçon"],
-  // « brin(s) » ou « fragment(s) (non) transcrit(s) » : l'ADN d'un sujet de SVT, pas une note de transcription.
-  [/\(\s*sic\b|tel(?:le)?s? qu['’]imprim|fid[èe]le(?:ment)? (?:au|du) scan|(?<!\b(?:brin|fragment)s? (?:non )?)transcri(?:t|te|ption)|à confirmer|\bscan\b/iu, "note de transcription"],
+  // « brin(s) » ou « fragment(s) (d'ADN) (non) transcrit(s) » : l'ADN d'un sujet de SVT, pas une note de transcription.
+  [/\(\s*sic\b|tel(?:le)?s? qu['’]imprim|fid[èe]le(?:ment)? (?:au|du) scan|(?<!\b(?:brin|fragment)s? (?:d['’]ADN )?(?:non )?)transcri(?:t|te|ption)|à confirmer|\bscan\b/iu, "note de transcription"],
   [/interpr[ée]tation attendue|point de méthode|point de vigilance|garde en tête|le fil (?:de|conducteur|du)|carte des domaines|les outils mobilis|l['’]exercice (?:enchaîne|mobilise|construit|combine)|ce que fait cet exercice|deux techniques reviennent|cette carte est/iu, "commentaire de la maison"],
   [/(?<![\p{L}])(?:notions? «|banque)/iu, "renvoi interne à l'application"],
   [/cette carte|portée de cette|reprise ici|chaque question (?:construit|prépare)|cet exercice (?:construit|reprend|enchaîne|mobilise)|\*\*(?:partie [IVX\d]+|(?:première|deuxième|seconde) partie)\*\*\s+(?:étudie|place|construit|résout|plante)/iu, "présentation de la maison"],

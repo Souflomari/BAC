@@ -4704,3 +4704,360 @@ entries:
           **Pour vérifier :** les mâles font 6/12, les femelles 6/12. Les chats sans queue font 8/12, soit ⅔. On retrouve le croisement II.
 
           **Le piège :** garder 16 en bas des fractions. Les M//M ne sont pas nés : on compte les **vivants**, donc sur **12**.
+
+  # 2020 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2020-rattrapage-filiere-svt.md.
+  - id: bk-2020-r-x3
+    title: "Taille, fruits et feuilles chez la tomate"
+    source:
+      year: 2020
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3.5
+    duration_min: 21
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session de rattrapage, filière SVT, code RS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, pages 4 et 5 sur 5 (même adresse, « corrige »). Barème : 0,75 + 0,75 + 1 + 0,5 + 0,5 = 3,5. Le tableau de la
+        génération F'2, l'échiquier du corrigé et le tableau des croisements 3 et 4 sont servis debout, mêmes textes et mêmes
+        nombres. Coquilles gardées, dans le corrigé : « responsable de de taille normale », « par-rapport », « phénotypes recombiné »,
+        « CMg » puis « cMg ». Le symbole V et v, imprimé après la question 3.b, y est servi.
+    note_maison: |-
+      **Question 2.b : deux colonnes échangées dans le corrigé.** Sous « Plantes de la génération F₁ », il écrit [n ; ℓ] et les gamètes de la lignée mutante. Sous « Plantes de la lignée mutante », il écrit [N; L] et les quatre gamètes de F₁. C'est l'inverse : F₁ est [N ; L] et fait quatre sortes de gamètes ; la lignée mutante est [n ; ℓ] et n'en fait qu'une. L'échiquier du corrigé, lui, est juste.
+    intro: |-
+      Dans le cadre de l'étude de la transmission des caractères héréditaires chez la tomate, on propose les résultats des croisements suivants :
+
+      **1er croisement :** Réalisé entre une lignée de tomate sauvage (plante de **taille normale et à fruit lisse**) et une lignée mutante (plante de **taille naine et à fruit velouté**). Les plantes de la première génération F₁ sont toutes de phénotype sauvage.
+    questions:
+      - id: "1"
+        revoir: pilote/transmission
+        stem: |-
+          **1.** Que peut-on **déduire** des résultats de ce croisement ? **(0.75 pt)**
+        corrige_officiel: |-
+          **Déductions à partir du premier croisement:** **0,25×3**
+
+          - les parents sont de lignes pures.
+          - l'allèle responsable de de taille normale (N) est dominant par-rapport à l'allèle responsable de la taille naine (n).
+          - l'allèle responsable du fruit lisse (L) est dominant par-rapport à l'allèle responsable du fruit velouté (ℓ).
+        reasoning: |-
+          **Ce qu'on lit.** Les plantes de F₁ sont **toutes** pareilles : taille normale, fruit lisse.
+
+          **Ce qu'on en déduit.** Trois choses, 0,25 point chacune.
+
+          - F₁ est homogène : d'après la 1ère loi de Mendel, les parents sont de **lignée pure**.
+          - Pour la taille, « normale » apparaît et « naine » a disparu. L'allèle de la taille normale, **N**, est dominant ; **n** est récessif.
+          - Pour le fruit, « lisse » apparaît et « velouté » a disparu. L'allèle du fruit lisse, **L**, est dominant ; **ℓ** est récessif.
+
+          **L'oubli fréquent :** traiter les deux caractères en une seule phrase, ou oublier la lignée pure.
+
+          **Le piège :** dire déjà que les gènes sont liés ou indépendants. Une F₁ homogène ne permet pas de le savoir : il faut le croisement suivant.
+      - id: 2-a
+        revoir: pilote/transmission
+        stem: |-
+          **2ème croisement** : Réalisé entre des plantes de tomates de la lignée mutante et des plantes de la génération F₁. Le tableau suivant présente les résultats de la génération F’₂ obtenue :
+
+          | **Phénotypes des plantes de la génération F’₂** | **Répartition des phénotypes dans la génération F’₂** |
+          |---|:-:|
+          | Plantes de taille normale et à fruit lisse | 476 |
+          | Plantes de taille naine et à fruit velouté | 480 |
+          | Plantes de taille normale et à fruit velouté | 21 |
+          | Plantes de taille naine et à fruit lisse | 23 |
+
+          **2. a. Montrer** que les gènes étudiés sont liés et **déduire** la distance relative entre ces deux gènes. **(0.75 pt)**
+        corrige_officiel: |-
+          **a. Les deux gènes sont liés :** La génération F’₂ est le résultat d'un croisement test, le pourcentage des phénotypes parentaux (95.6%) est supérieur à celui des phénotypes recombinés (4.4%) → **Les deux gènes étudiés sont liés**. **0.5**
+
+          **Déduction :** Le pourcentage des phénotypes recombiné est 4.4 %, donc la distance entre les deux gènes étudiés est 4.4 CMg. **0.25**
+        reasoning: |-
+          **Reconnaître le croisement.** F₁ est croisée avec la lignée mutante, qui est double récessive. C'est un **croisement-test**.
+
+          **Compter.** Total : 476 + 480 + 21 + 23 = **1000** plantes.
+
+          | Phénotype | Nombre | Type |
+          |:-:|:-:|---|
+          | normale, lisse | 476 | parental |
+          | naine, velouté | 480 | parental |
+          | normale, velouté | 21 | recombiné |
+          | naine, lisse | 23 | recombiné |
+
+          - Parentaux : (476 + 480) ÷ 1000 = **95,6 %**.
+          - Recombinés : (21 + 23) ÷ 1000 = **4,4 %**.
+
+          **Comparer.** Si les gènes étaient indépendants, on aurait 50 % de parentaux et 50 % de recombinés. On en est très loin : les gènes sont **liés**.
+
+          **La distance.** 1 % de recombinés correspond à 1 cMg. La distance est donc **4,4 cMg**.
+
+          **Le piège :** ne prendre qu'une des deux classes recombinées (2,1 ou 2,3). Il faut les **deux**.
+      - id: 2-b
+        revoir: pilote/transmission
+        stem: |-
+          **b. Donner**, **en utilisant** l'échiquier de croisement, l'interprétation chromosomique des résultats du deuxième croisement. **(1pt)**
+
+          **Utiliser** les symboles suivants :
+
+          - **N et n** pour les allèles du gène responsable de la taille des plantes;
+          - **L et ℓ** pour les allèles du gène responsable de l'aspect des fruits.
+        corrige_officiel: |-
+          **b. L'interprétation chromosomique des résultats du deuxième croisement :**
+
+          | Parents | Plantes de la génération F₁ **x** | Plantes de la lignée mutante |
+          |---|:-:|:-:|
+          | Phénotypes | [n ; ℓ] | [N; L] |
+          | Génotypes **0.25** | $\dfrac{n\ \ \ell}{\overline{\,n\ \ \ell\,}}$ | $\dfrac{N\ \ L}{\overline{\,n\ \ \ell\,}}$ |
+          | Gamètes **0.25** | 100% $\underline{n\ \ \ell}$ | $\underline{N\ \ L}$ 47.6% ; $\underline{n\ \ \ell}$ 48% ; $\underline{N\ \ \ell}$ 2.1% ; $\underline{n\ \ L}$ 2.3% |
+
+          Echiquier de croisement : **0.5**
+
+          | γ F₁ \ γ P | $\underline{n\ \ \ell}$ 1 |
+          |:-:|:-:|
+          | $\underline{N\ \ L}$ 47.6% | $\dfrac{N\ \ L}{\overline{\,n\ \ \ell\,}}$ 47.6% [N; L] |
+          | $\underline{n\ \ \ell}$ 48% | $\dfrac{n\ \ \ell}{\overline{\,n\ \ \ell\,}}$ 48% [n; ℓ] |
+          | $\underline{N\ \ \ell}$ 2.1% | $\dfrac{N\ \ \ell}{\overline{\,n\ \ \ell\,}}$ 2.1% [N; ℓ] |
+          | $\underline{n\ \ L}$ 2.3% | $\dfrac{n\ \ L}{\overline{\,n\ \ \ell\,}}$ 2.3% [n; L] |
+        reasoning: |-
+          **Attention : dans le corrigé, les deux parents sont échangés.** Voici le bon ordre.
+
+          **1. Les parents.**
+
+          | | F₁ | Lignée mutante |
+          |---|:-:|:-:|
+          | Phénotype | [N ; L] | [n ; ℓ] |
+          | Génotype | $\dfrac{N\ \ L}{\overline{\,n\ \ \ell\,}}$ | $\dfrac{n\ \ \ell}{\overline{\,n\ \ \ell\,}}$ |
+
+          F₁ a reçu le chromosome N L du parent sauvage et le chromosome n ℓ du parent mutant.
+
+          **2. Les gamètes.** La lignée mutante n'en fait qu'une sorte : n ℓ, 100 %. Chaque plante de F’₂ montre donc directement le gamète reçu de F₁ :
+
+          - 476 sur 1000, soit **47,6 %** : N L ;
+          - 480 sur 1000, soit **48 %** : n ℓ ;
+          - 21 sur 1000, soit **2,1 %** : N ℓ ;
+          - 23 sur 1000, soit **2,3 %** : n L.
+
+          Les deux premiers sont les gamètes parentaux. Les deux derniers sont recombinés : ils viennent d'un **crossing-over** en prophase I de méiose, chez F₁. Écris cette phrase, même si le corrigé ne la donne pas.
+
+          **3. L'échiquier.** Quatre cases, avec dans chacune le génotype, le phénotype et le pourcentage. Vérifie : 47,6 + 48 + 2,1 + 2,3 = 100.
+
+          **Le piège :** écrire N//n L//ℓ. Cette écriture est pour des gènes **indépendants**. Ici, les deux allèles d'un même chromosome restent du même côté du trait.
+      - id: 3-a
+        revoir: pilote/transmission
+        stem: |-
+          Pour déterminer la position relative d'un troisième gène responsable de la couleur des feuilles (couleur verte ; couleur tachetée) par rapport aux deux autres gènes, on propose les résultats du 3ème et du 4ème croisement.
+
+          | Croisements | Phénotypes des parents | Résultats |
+          |---|---|---|
+          | **3ème croisement** | Entre des plantes de **taille normale** et à **feuilles vertes** hétérozygotes pour les deux caractères et des plantes doubles récessives de **taille naine** et à **feuilles tachetées** | 878 plantes de phénotypes parentaux ; 122 plantes de phénotypes recombinés |
+          | **4ème croisement** | Entre des plantes à **fruit lisse** et à **feuilles vertes** hétérozygotes pour les deux caractères et des plantes doubles récessives à **fruit velouté** et à **feuilles tachetées** | 834 plantes de phénotypes parentaux ; 166 plantes de phénotypes recombinés |
+
+          **3.** En se basant sur les résultats du 3ème et du 4ème croisement :
+
+          **a. Déterminer** la distance relative entre le gène responsable de la taille de la plante et celui responsable de la couleur des feuilles d'une part et la distance relative entre le gène responsable de l'aspect du fruit et celui responsable de la couleur des feuilles d'autre part. **(0.5 pt)**
+        corrige_officiel: |-
+          a. **La distance relative entre le gène responsable de la taille de la plante et celui responsable de la couleur des feuilles est :**
+
+          Le pourcentage des phénotypes recombiné est 12.2 %, donc la distance entre les deux gènes étudiés est 12.2 cMg.
+
+          **La distance relative entre le gène responsable de l'aspect du fruit et celui responsable de la couleur des feuilles :**
+
+          Le pourcentage des phénotypes recombiné est 16.6 %, donc la distance entre les deux gènes étudiés est 16.6 cMg.
+
+          **0.25x2**
+        reasoning: |-
+          Les deux croisements sont des croisements-tests. La méthode est la même qu'à la question 2.a : compter les recombinés, les diviser par le total.
+
+          | Croisement | Recombinés sur le total | Distance |
+          |---|:-:|:-:|
+          | 3ème : taille, feuilles | 122 ÷ 1000 = 12,2 % | **12,2 cMg** |
+          | 4ème : fruit, feuilles | 166 ÷ 1000 = 16,6 % | **16,6 cMg** |
+
+          Les totaux : 878 + 122 = 1000 et 834 + 166 = 1000.
+
+          **Ce qu'on écrit :** le pourcentage, puis la distance. Dis chaque fois entre quels gènes.
+
+          **Le piège :** mélanger les deux croisements. Avant de calculer, repère les **deux** caractères étudiés dans chacun.
+      - id: 3-b
+        revoir: pilote/transmission
+        stem: |-
+          **b. Etablir** la carte factorielle des trois gènes étudiés. **(0.5 pt)**
+
+          **Utiliser** le symbole **V et v** pour les allèles du gène responsable de la couleur des feuilles.
+        corrige_officiel: |-
+          **b.** La carte factorielle des trois gènes étudiés : (**Accepter toute échelle convenable)** **0.5**
+
+          [[figure:2020-r-x3-corrige-carte]]
+        reasoning: |-
+          Rassemble les trois distances :
+
+          - fruit – taille (L – N) : 4,4 cMg ;
+          - taille – feuilles (N – V) : 12,2 cMg ;
+          - fruit – feuilles (L – V) : 16,6 cMg.
+
+          **Trouver l'ordre.** La plus grande distance sépare les deux gènes des **bouts** : L et V. Le troisième, N, est donc **entre** les deux.
+
+          **Vérifier.** 4,4 + 12,2 = **16,6**. Les petites distances redonnent la grande : l'ordre L, N, V est le bon.
+
+          **Dessiner.** Choisis une échelle et écris-la, par exemple 1 cm pour 2 cMg. L – N mesure alors 2,2 cm, et N – V mesure 6,1 cm. Note les allèles (L, ℓ), (N, n), (V, v) et les distances.
+
+          **Le piège :** placer les gènes dans l'ordre des croisements, sans regarder les distances. L'ordre peut aussi se lire dans l'autre sens, V, N, L : c'est la même carte.
+
+  # 2021 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2021-normale-filiere-svt.md.
+  - id: bk-2021-n-x3
+    title: "Couleur et aspect du pelage chez le chien Cocker"
+    source:
+      year: 2021
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session normale, filière SVT, code NS 32F, page 6 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 4 et 5 sur 5 (même adresse, « corrige »). Scans sans texte, lus à l'œil. Barème : 1 + 0,5 + 0,5 + 1 = 3.
+        Les dessins de chiens des croisements 1 et 2 sont remplacés par un schéma. L'échiquier du corrigé, imprimé en quatre colonnes,
+        est servi debout, mêmes cases. Les symboles, imprimés après la question 3.b, sont servis avec la question 1, où ils servent d'abord. Tournure gardée dans le corrigé : « pelage noire et uni ».
+    intro: |-
+      Dans le cadre de l'étude de la transmission de deux caractères héréditaires chez le chien Cocker : la couleur (Noir ou roux) et l'aspect (Uni ou tacheté) du pelage, on propose les croisements suivants :
+
+      [[figure:2021-n-x3-croisement-1]]
+
+      [[figure:2021-n-x3-croisement-2]]
+    questions:
+      - id: "1"
+        revoir: pilote/transmission
+        stem: |-
+          **1.** Que peut-on **déduire** des résultats des deux croisements 1 et 2 ? **(1pt)**
+
+          **Utiliser les symboles suivants :**
+
+          - R et r pour les allèles responsables de la couleur du pelage.
+          - B et b pour les allèles responsables de l'aspect du pelage.
+        corrige_officiel: |-
+          **D'après le premier et le deuxième croisement on peut déduire que :**
+
+          - les parents sont des races pures dans chacun des deux croisements **0.25**
+          - l'allèle responsable de la couleur noire « R » est dominant et celui responsable de la couleur rousse « r » est récessif **0.25**
+          - l'allèle responsable de l'aspect uni « B » est dominant et celui responsable de l'aspect tacheté « b » est récessif **0.25**
+          - le gène de la couleur du pelage et celui de l'aspect du pelage sont portés par des autosomes (Les deux caractères étudiés ne sont pas liés au sexe) **0.25**
+        reasoning: |-
+          **Ce qu'on lit.** Dans chaque croisement, tous les chiots se ressemblent. Et le NB dit que le croisement réciproque donne le même résultat.
+
+          **Ce qu'on en déduit.** Quatre choses, 0,25 point chacune.
+
+          1. Les chiots sont tous pareils : d'après la 1ère loi de Mendel, les parents sont de **race pure**.
+          2. Croisement 1 : la couleur noire apparaît, le roux a disparu. L'allèle de la couleur noire, **R**, est **dominant** ; **r** est récessif.
+          3. Croisement 2 : l'aspect uni apparaît, le tacheté a disparu. L'allèle de l'aspect uni, **B**, est **dominant** ; **b** est récessif.
+          4. Le croisement réciproque donne la même chose : les gènes ne sont pas sur les chromosomes sexuels. Ils sont sur des **autosomes**. (C'est la leçon sur l'hérédité liée au sexe qui l'explique.)
+
+          **L'oubli fréquent :** le point 4. Le NB est là pour lui.
+
+          **Attention aux lettres :** R n'est pas « roux ». Le sujet donne R et r à la **couleur** : la majuscule va à l'allèle dominant, celui de la couleur noire.
+      - id: "2"
+        revoir: pilote/transmission
+        stem: |-
+          **Croisement 3:** Le croisement d'un chien à pelage noir et d'aspect uni avec une chienne à pelage roux et d'aspect tacheté a donné les résultats suivants :
+
+          - 25 % chiots à pelage noir et d'aspect uni ;
+          - 25 % chiots à pelage roux et d'aspect tacheté ;
+          - 25 % chiots à pelage noir et d'aspect tacheté ;
+          - 25 % chiots à pelage roux et d'aspect uni.
+
+          **2. Déterminer,** en **justifiant** la réponse, si les deux gènes étudiés sont liés ou indépendants. **(0.5pt)**
+        corrige_officiel: |-
+          **Les deux gènes sont indépendants :** car le troisième croisement est un test-cross qui a donné quatre phénotypes différents et équiprobables (Avec des pourcentages égaux). **0.5**
+        reasoning: |-
+          **Reconnaître le croisement.** La chienne est rousse et tachetée : deux caractères récessifs. C'est un **croisement-test** (test-cross). Elle ne donne que des gamètes r b. Les chiots montrent donc directement les gamètes du père.
+
+          **Lire les nombres.** Quatre phénotypes, **25 % chacun**. Le père fait donc quatre sortes de gamètes en quantités **égales**.
+
+          **Conclure.** C'est la marque de deux gènes **indépendants**, portés par deux paires de chromosomes différentes.
+
+          **Pour comparer.** Si les gènes étaient liés, les deux phénotypes des parents seraient bien plus nombreux que les deux autres.
+
+          **Ce qu'on écrit.** La réponse, puis deux raisons : c'est un test-cross, et les quatre phénotypes sont en proportions égales.
+      - id: 3-a
+        revoir: pilote/transmission
+        stem: |-
+          **Croisement 4:** Le croisement d'un chien à pelage noir et d'aspect uni avec une chienne à pelage roux et d'aspect uni a donné une descendance constituée de :
+
+          - 3 chiots à pelage noir et d'aspect uni ;
+          - 3 chiots à pelage roux et d'aspect uni ;
+          - 1 chiot à pelage noir et d'aspect tacheté ;
+          - 1 chiot à pelage roux et d'aspect tacheté.
+
+          **3. a. Déterminer** le génotype de chacun des parents du 4ème croisement. **Justifier** votre réponse **(0.5 pt)**
+        corrige_officiel: |-
+          **a. Génotype des parents :**
+
+          - Le parent à phénotype dominant (pelage noire et uni) est hétérozygote R //r B//b.
+
+          **Justification** : Le croisement a donné des descendants doubles récessifs roux et tachetés **0.25**
+
+          - Le parent à pelage roux et uni est homozygote pour la couleur du pelage mais hétérozygote pour l'aspect du pelage : r//r B//b
+
+          **Justification** : Le parent a un phénotype récessif pour la couleur et le croisement a donné des descendants tachetés **0.25**
+        reasoning: |-
+          Cherche le chiot **double récessif** : un chiot est roux et tacheté. Il est r//r b//b. Il a donc reçu **r b** de son père et **r b** de sa mère.
+
+          **Le père**, à pelage noir et uni :
+
+          - son phénotype montre qu'il a R et B ;
+          - il a donné r et b ;
+          - il est **R//r B//b**.
+
+          **La mère**, à pelage roux et uni :
+
+          - elle est rousse, caractère récessif : **r//r** ;
+          - elle est unie, donc elle a B, mais elle a donné b : **B//b** ;
+          - elle est **r//r B//b**.
+
+          **Ce qu'on écrit.** Un génotype et une justification par parent.
+
+          **Le piège :** écrire B//B pour la mère parce qu'elle est unie. Avec B//B, aucun chiot ne serait tacheté.
+      - id: 3-b
+        revoir: pilote/transmission
+        stem: |-
+          **b. Interpréter** les résultats du 4ème croisement en vous aidant de l'échiquier de croisement. **(1 pt)**
+        corrige_officiel: |-
+          **b. Interprétation des résultats :**
+
+          | Phénotypes : | [R, B] **×** | [r, B] |
+          |---|:-:|:-:|
+          | Génotypes : | R //r B//b | r//r B//b |
+          | Gamètes : **0.25** | ¼ R/B/ ; ¼ r/b/ | ½ r/B/ ; ½ r /b/ |
+          | | ¼R/b/ ; ¼ r/B/ | |
+
+          Echiquier de croisement : **0.25**
+
+          | gamètes | ½ r/B/ | ½ r /b/ |
+          |:-:|:-:|:-:|
+          | ¼ R/B/ | R //r B//B 1 /8 **[R, B]** | R //r B//b 1 /8 **[R, B]** |
+          | ¼ r/b/ | r //r B//b 1 /8 **[r, B]** | r //r b//b 1 /8 **[r, b]** |
+          | ¼ R/b/ | R //r B//b 1 /8 **[R,B]** | R //r b//b 1 /8 **[R, b]** |
+          | ¼ r/B/ | r //r B//B 1 /8 **[r, B]** | r //r B//b 1 /8 **[r, B]** |
+
+          Résultats : **3 /8 [R, B]** **3 /8 [r, B]** **1 /8 [r, b]** **1 /8 [R, b]** **0.25**
+
+          Les résultats théoriques sont identiques aux résultats expérimentaux **0.25**
+        reasoning: |-
+          **1. Les gamètes.** Les gènes sont indépendants (question 2).
+
+          - Le père R//r B//b en fait **quatre** sortes, ¼ chacune : R B, R b, r B, r b.
+          - La mère r//r B//b n'en fait que **deux**, ½ chacune : r B et r b.
+
+          **2. L'échiquier.** 4 × 2 = **8 cases**. Chacune vaut ¼ × ½ = **1/8**.
+
+          **3. Compter les phénotypes.**
+
+          - noir, uni [R, B] : 3 cases, **3/8** ;
+          - roux, uni [r, B] : 3 cases, **3/8** ;
+          - noir, tacheté [R, b] : 1 case, **1/8** ;
+          - roux, tacheté [r, b] : 1 case, **1/8**.
+
+          **4. Comparer.** Il y a 3 + 3 + 1 + 1 = 8 chiots : 3/8, 3/8, 1/8, 1/8. C'est **exactement** ce que prévoit l'échiquier.
+
+          **L'oubli fréquent :** la phrase de comparaison. Elle vaut 0,25 point.
+
+          **Le piège :** faire un échiquier de 16 cases. La mère est r//r : elle donne toujours r, donc deux sortes de gamètes seulement.

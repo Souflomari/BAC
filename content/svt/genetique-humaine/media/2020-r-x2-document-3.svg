@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 404" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : arbre généalogique, quatre générations. Carré : homme ; cercle : femme ; losange : fœtus ; symbole plein : malade ; symbole vide : sain. Couple I1 (homme sain) et I2 (femme saine) : enfants II1 (homme malade), II2 (homme sain), II3 (femme saine). Couple II3 et II4 (homme sain) : enfants III1 (homme malade), III2 (femme saine). Couple III2 et III3 (homme sain) : un fœtus, IV1.">
+  <!--
+    Sujet de SVT 2020, session de rattrapage, filière SVT (RS 32F), exercice 2, document 3, page 4.
+    Individu par individu, aux positions du PDF ; hauteurs des individus d'une même génération égalisées.
+  -->
+  <text x="14" y="35" fill="var(--figure-ink)" font-size="14">I</text>
+  <text x="14" y="117" fill="var(--figure-ink)" font-size="14">II</text>
+  <text x="14" y="211" fill="var(--figure-ink)" font-size="14">III</text>
+  <text x="14" y="289" fill="var(--figure-ink)" font-size="14">IV</text>
+  <path d="M120.1 30V56H193.8V30" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M157 56L157 76" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M78.7 112V76H225.7V112" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M156.4 76L156.4 112" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M225.7 112V140H295.2V112" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M261.7 140L261.7 164" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M189.6 206V164H336.8V206" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M336.8 206V236H446.8V206" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M393.3 236L393.3 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="106.1" y="16" width="28" height="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="193.8" cy="30" r="15.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="64.7" y="98" width="28" height="28" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="142.4" y="98" width="28" height="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="225.7" cy="112" r="15.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="281.2" y="98" width="28" height="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="175.6" y="192" width="28" height="28" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="336.8" cy="206" r="15.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="432.8" y="192" width="28" height="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M393.3 266L410.3 284L393.3 302L376.3 284z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="100.1" y="60" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <text x="213.8" y="60" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <text x="58.7" y="142" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <text x="136.4" y="142" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <text x="205.7" y="142" fill="var(--figure-ink)" font-size="13" text-anchor="middle">3</text>
+  <text x="315.2" y="142" fill="var(--figure-ink)" font-size="13" text-anchor="middle">4</text>
+  <text x="169.6" y="236" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <text x="316.8" y="236" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <text x="466.8" y="236" fill="var(--figure-ink)" font-size="13" text-anchor="middle">3</text>
+  <text x="365.3" y="300" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <rect x="36" y="316" width="28" height="28" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="76" y="335" fill="var(--figure-ink)" font-size="13">Homme sain</text>
+  <rect x="36" y="350" width="28" height="28" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="76" y="369" fill="var(--figure-ink)" font-size="13">Homme malade</text>
+  <circle cx="270" cy="328" r="15.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="298" y="333" fill="var(--figure-ink)" font-size="13">Femme saine</text>
+  <path d="M270 348L287 366L270 384L253 366z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="298" y="371" fill="var(--figure-ink)" font-size="13">Fœtus</text>
+  <text x="250" y="398" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

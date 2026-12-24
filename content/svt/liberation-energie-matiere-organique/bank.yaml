@@ -4358,3 +4358,334 @@ entries:
           5. moins d'ATP → une contraction de plus **faible amplitude**.
 
           **Pourquoi le muscle se contracte-t-il encore ?** Regarde le document 1 : le plateau est plus bas, mais pas nul. L'ATP des voies anaérobies le permet. La fermentation n'a pas besoin de la mitochondrie, donc le cyanure ne la bloque pas.
+
+  # 2020 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2020-rattrapage-filiere-svt.md.
+  - id: bk-2020-r-x1
+    title: "L'intolérance à l'effort dans la glycogénose de type 0"
+    source:
+      year: 2020
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session de rattrapage, filière SVT, code RS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, pages 1 et 2 sur 5 (même adresse, « corrige »). Barème : 1 + 1,25 + 1,25 + 1,5 = 5. Les trois documents
+        sont redessinés ; la phrase imprimée sous la figure 2 et la remarque du document 1 sont servies en texte.
+        Écritures gardées : « renouvèlement », « précedentes », « Temps en (min) ».
+    note_maison: |-
+      **Question 2, l'exercice intense.** Le corrigé écrit « à moins de 10 UA au bout de 90 min ». Sur la courbe, à 90 min, on lit environ **14 UA**. D'où vient l'écart ? L'axe vertical ne commence pas à 0 : il commence à **10**. La courbe s'arrête un peu au-dessus de l'axe, donc un peu au-dessus de 10. Sur ta copie, « environ 14 » ou « environ 15 UA » conviennent : on lit une courbe à l'œil.
+
+      **Document 1, figure 2.** Le sujet écrit « Phosphorylase » sur la flèche glucose → glucose 1-phosphate. Dans la vraie cellule, la phosphorylase travaille dans l'autre sens : elle **découpe** le glycogène. Cela ne change aucune réponse. L'enzyme qui compte ici est la glycogène synthétase.
+    intro: |-
+      **Partie II : Raisonnement scientifique et expression écrite et graphique (15 pts)**
+
+      La contraction musculaire nécessite un renouvèlement permanent des molécules d'ATP. Certaines personnes souffrent, dès la petite enfance, d'une maladie nommée **Glycogénose de type 0 (GSD-0)** dont l'intolérance à l'effort musculaire est l'un des symptômes. Afin d'expliquer l'origine métabolique de cette intolérance, on propose l'exploitation des données suivantes :
+
+      **Donnée 1 :** La figure 1 du document 1 présente deux schémas simplifiés de coupes transversales au niveau de deux échantillons de muscles squelettiques d'un enfant souffrant de la maladie **GSD-0** et d'un enfant sain de même âge. La figure 2 représente des étapes de la synthèse du glycogène à partir de molécules de glucose qui sont mis en réserve dans la cellule musculaire pour subvenir à ses besoins énergétiques.
+
+      [[figure:2020-r-x1-document-1a]]
+
+      [[figure:2020-r-x1-document-1b]]
+
+      **La phosphorylase et la glycogène synthétase** sont des enzymes présentes dans les cellules musculaires.
+
+      **Remarque :** Les enfants atteints de la **GSD-0** présentent un déficit dans le fonctionnement de l'enzyme **glycogène synthétase**.
+    questions:
+      - id: "1"
+        revoir: svt/liberation-energie-matiere-organique
+        stem: |-
+          **1.** En se basant sur le document 1, **dégager** la différence observée entre le muscle de l'enfant atteint et celui de l'enfant sain puis **expliquer** cette différence. **(1pt)**
+        corrige_officiel: |-
+          **Différence observée :**
+
+          La quantité de glycogène dans les cellules musculaires de l'enfant atteint est faible par rapport à celle chez l'enfant sain **0.25**
+
+          **Explication :**
+
+          Les enfants atteints de la maladie présentent un déficit dans le fonctionnement de l'enzyme glycogène synthétase → déficit dans la synthèse du glycogène dans la cellule musculaire → faible quantité de glycogène stocké dans leurs cellules musculaires **0.75**
+        reasoning: |-
+          **Ce qu'on lit (figure 1).** Repère d'abord dans la légende le dessin du glycogène : un semis de petits carrés. Puis compare une cellule de chaque côté.
+
+          - Enfant sain : le glycogène remplit presque toute la cellule.
+          - Enfant atteint : il n'y en a que de petites taches.
+
+          **Ce qu'on en déduit (figure 2 et remarque).** Le glycogène se fabrique en deux étapes. La dernière, glucose 1-phosphate → glycogène, a besoin de la **glycogène synthétase**. La remarque dit que cette enzyme fonctionne mal chez les malades.
+
+          **Ce qu'on écrit.** Une phrase pour la différence, puis la chaîne :
+
+          - la glycogène synthétase fonctionne mal ;
+          - la cellule fabrique peu de glycogène ;
+          - sa réserve de glycogène est faible.
+
+          **L'oubli fréquent :** s'arrêter à « il y a moins de glycogène ». Cette phrase vaut 0,25 point. L'explication par l'enzyme en vaut 0,75.
+      - id: "2"
+        revoir: svt/liberation-energie-matiere-organique
+        stem: |-
+          **Donnée 2 :** Le document 2 présente les résultats de la mesure de la teneur en glycogène du muscle de la cuisse chez une personne normale, en fonction de l'intensité de l'effort musculaire.
+
+          [[figure:2020-r-x1-document-2]]
+
+          **2.** En se basant sur les données du document 2, **décrire** l'évolution de la teneur en glycogène du muscle en fonction de l'intensité de l'effort musculaire, puis **déduire** la relation entre l'intensité de l'effort musculaire et la consommation du glycogène. **(1.25 pts)**
+        corrige_officiel: |-
+          **Description :** **0.25×3**
+
+          - Dans le cas de l'exercice peu intense : la teneur en glycogène diminue progressivement de 100 UA à 70 UA au bout de deux heures de l'effort musculaire.
+          - Dans le cas de l'exercice modéré : la teneur en glycogène diminue rapidement de 100 UA à 40 UA au bout de deux heures de l'effort musculaire.
+          - Dans le cas de l'exercice intense : la teneur en glycogène diminue d'une façon très rapide de 100 UA à moins de 10 UA au bout de 90 min de l'effort musculaire.
+
+          **Déduction :**
+
+          La consommation du glycogène dans les cellules musculaires augmente avec l'augmentation de l'effort musculaire **0.5**
+        reasoning: |-
+          **Ce qu'on lit.** Les trois courbes partent du même point, 100 UA, et descendent toutes. Ce qui change, c'est la **vitesse**. Pour chaque courbe, note le départ, l'arrivée et la durée.
+
+          | Exercice | Départ | Arrivée | Durée |
+          |---|:-:|:-:|:-:|
+          | peu intense | 100 UA | 70 UA | 120 min |
+          | modéré | 100 UA | environ 40 UA | 120 min |
+          | intense | 100 UA | environ 15 UA | 90 min |
+
+          **Attention à l'axe vertical :** il commence à 10, pas à 0. Pour l'exercice intense, le corrigé dit « moins de 10 UA » ; la courbe donne environ 15. La note à la fin de l'exercice l'explique.
+
+          **Ce qu'on en déduit.** Plus l'effort est intense, plus le muscle **consomme** de glycogène, et plus vite.
+
+          **Ce qu'on écrit.** Trois phrases avec des nombres (0,25 point chacune), puis la relation (0,5 point).
+
+          **Le piège :** écrire « plus l'effort est intense, plus le glycogène augmente ». La teneur **baisse**. C'est la **consommation** qui augmente.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 3 :** Le document 3 représente les voies métaboliques de la synthèse et de l'utilisation d'ATP au niveau de la cellule musculaire.
+
+          [[figure:2020-r-x1-document-3]]
+
+          **3.** En vous aidant des documents 2 et 3, **expliquer** la relation entre la consommation du glycogène et l'intensité de l'effort musculaire. **(1.25 pts)**
+        corrige_officiel: |-
+          **Explication :** **0.25×5**
+
+          Augmentation de l'effort musculaire → Augmentation de la consommation d'ATP lors de la contraction musculaire → Activation des voies métaboliques de synthèse d'ATP dans les cellules musculaires (glycolyse, cycle de Krebs, réactions de la chaîne respiratoire, fermentation lactique) → augmentation de la consommation du glucose nécessaire à la synthèse d'ATP → augmentation de la consommation du glycogène.
+        reasoning: |-
+          Le document 2 montre **que** le glycogène est consommé. Le document 3 montre **pourquoi**. Lis le document 3 à l'envers : pars de la contraction et remonte jusqu'au glycogène.
+
+          1. L'effort augmente.
+          2. La myofibrille se contracte plus : elle consomme plus d'**ATP** (ATP → ADP + Pi).
+          3. La cellule doit refaire cet ATP. Elle accélère la **glycolyse**, puis le **cycle de Krebs et la chaîne respiratoire**, et la **fermentation lactique**.
+          4. Ces voies partent du **glucose** : la cellule en consomme plus.
+          5. Ce glucose vient du **glycogène** : la réserve baisse plus vite.
+
+          Cinq maillons, cinq fois 0,25 point.
+
+          **Le piège :** sauter l'ATP et écrire « le muscle travaille, donc il brûle du glycogène ». Le muscle n'utilise pas le glycogène directement. L'intermédiaire, c'est l'**ATP**.
+      - id: "4"
+        revoir: pilote/muscle
+        stem: |-
+          **4.** En vous appuyant sur les données précedentes, **expliquer** l'origine métabolique de la maladie **GSD-0**. **(1.5 pts)**
+        corrige_officiel: |-
+          **Explication:**
+
+          Augmentation de l'effort musculaire → consommation accrue du glycogène stocké dans les muscles et libération de plus de glucose → synthèse de grande quantité d'ATP indispensable à la contraction musculaire **0.25×3**
+
+          Les personnes souffrant de la maladie GSD-0 présentent un déficit dans le fonctionnement de la glycogène synthétase → la quantité de glycogène stocké dans les cellules musculaires est très faible → l'intolérance à l'effort musculaire **0.25×3**
+        reasoning: |-
+          C'est la question de synthèse. Fais-la en deux temps : ce qui se passe normalement, puis ce qui manque chez le malade.
+
+          **Normalement, pendant un effort** (questions 2 et 3) :
+
+          - le muscle puise dans son glycogène ;
+          - le glycogène donne du glucose ;
+          - le glucose sert à refaire beaucoup d'ATP, et le muscle se contracte.
+
+          **Chez la personne atteinte** (question 1) :
+
+          - la glycogène synthétase fonctionne mal ;
+          - le muscle a très peu de glycogène en réserve ;
+          - pendant l'effort, il manque vite de glucose, donc d'ATP. Le muscle ne peut pas continuer : c'est l'**intolérance à l'effort**.
+
+          **L'oubli fréquent :** ne traiter que la seconde partie. La première vaut la moitié des points.
+
+          Le corrigé passe directement du glycogène à l'intolérance. Ajoute le maillon « peu d'ATP » : c'est lui qui explique le symptôme.
+
+  # 2021 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2021-normale-filiere-svt.md.
+  - id: bk-2021-n-x1
+    title: "L'acide cyanhydrique et la respiration cellulaire"
+    source:
+      year: 2021
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 5.5
+    duration_min: 33
+    sourcing:
+      status: sourced
+      note: >-
+        2021 session normale, filière SVT, code NS 32F, pages 2, 3 et 4 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf) ;
+        corrigé NR 32F, pages 1 et 2 sur 5 (même adresse, « corrige »). Scans sans texte, lus à l'œil. Barème : 1,5 + 1 + 2 + 1 = 5,5.
+        Les légendes de t1 et t2 et le NB, imprimés dans le cadre du document 1, sont servis sous les deux figures. Tournures gardées
+        dans le corrigé : « valeurs proches à celles », « Réduction de transporteurs d'électrons et des protons », « entraine ».
+    note_maison: |-
+      **Question 2 : « la concentration de H⁺ était nulle ».** Lis plutôt : elle est **au niveau 0 du graphique**. Dans l'eau, il y a toujours un peu d'H⁺ : une concentration vraiment nulle n'existe pas. Le 0 du document sert de point de départ. Sur ta copie, écris « stable, au niveau 0 » : c'est ce que montre la courbe.
+    intro: |-
+      **Partie II : Raisonnement scientifique et expression écrite et graphique (15 pts)**
+
+      Dans la nuit du mercredi 12 août 2015, deux terribles explosions ont secoué la zone industrielle du port de la ville de Tianjin en Chine causant plus d'une centaine de morts et plus de 700 blessés. De nombreuses substances chimiques dangereuses sont habituellement entreposées dans cette zone, notamment le cyanure de sodium à l'origine d'un gaz très toxique, l'acide cyanhydrique (HCN) qui entraîne la mort par asphyxie cellulaire et tissulaire. Afin de comprendre l'effet de l'acide cyanhydrique sur le métabolisme respiratoire et sa relation avec l'asphyxie, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 1 :**
+
+          On place une suspension mitochondriale dans un milieu convenable riche en dioxygène (O₂), puis on suit l'évolution des concentrations d'O₂ et d'ATP dans ce milieu. Les figures du document 1 présentent les conditions expérimentales et les résultats obtenus.
+
+          [[figure:2021-n-x1-document-1a]]
+
+          [[figure:2021-n-x1-document-1b]]
+
+          **t₁ : Ajout du pyruvate**
+
+          **t₂ : Ajout d'ADP+Pi**
+
+          **NB : Au début de l'expérience, les mitochondries contiennent une faible quantité d'ADP+ Pi.**
+
+          **1.** En se basant sur les données du document 1, **décrire** la variation de la concentration en O₂ et en ATP dans le milieu, puis **déduire** l'effet de l'ajout du pyruvate et de l'ADP + Pi sur le métabolisme respiratoire mitochondrial. **(1.5 pt)**
+        corrige_officiel: |-
+          **Description :**
+
+          **+ Variation de la concentration d'O₂ :** **0.5**
+
+          - Avant l'ajout du pyruvate, la concentration d'O₂ est constante aux environs de 90%.
+          - Suite à l'ajout du pyruvate (t₁), la concentration d'O₂ diminue au début puis tend à se stabiliser vers 70%.
+          - Après l'ajout de l'ADP + Pi (t₂), la concentration d'O₂ diminue rapidement pour atteindre 30% environ.
+
+          **+ Variation de la concentration d'ATP :** **0.5**
+
+          - Avant l'ajout du pyruvate, la concentration en ATP est constante aux environs de 37 UA.
+          - Suite à l'ajout du pyruvate (t₁), la concentration en ATP marque une faible augmentation jusqu'à atteindre 50 UA environ.
+          - Après l'ajout de l'ADP + Pi (t₂), la concentration en ATP augmente rapidement pour atteindre plus de 90 UA.
+
+          **NB : accepter des valeurs proches à celles proposées dans les éléments de réponse**
+
+          **Déduction :** **0.5**
+
+          Le pyruvate et l'ADP + Pi activent la consommation de dioxygène et la production d'ATP au niveau de la mitochondrie.
+
+          (**Accepter** : Le pyruvate et l'ADP + Pi activent la respiration mitochondriale).
+        reasoning: |-
+          **Ce qu'on lit.** Coupe chaque courbe en trois morceaux : avant t₁, entre t₁ et t₂, après t₂.
+
+          | | O₂ (%) | ATP (UA) |
+          |---|:-:|:-:|
+          | avant t₁ | 90 | 37 |
+          | de t₁ à t₂ | 90 → 70 | 37 → 50 |
+          | après t₂ | 70 → 30 | 50 → plus de 90 |
+
+          Les deux courbes vont en sens contraire : quand O₂ baisse, ATP monte.
+
+          **Ce qu'on en déduit.**
+
+          - Le **pyruvate** met la respiration en route. Mais elle ralentit vite : la mitochondrie a peu d'ADP + Pi (c'est le NB).
+          - L'**ADP + Pi** la relance, beaucoup plus fort. Il est la matière première de l'ATP.
+
+          **Ce qu'on écrit.** Trois phrases avec des nombres pour O₂, trois pour ATP, puis une phrase de déduction : le pyruvate et l'ADP + Pi **activent** la consommation d'O₂ et la production d'ATP.
+
+          **L'oubli fréquent :** décrire sans nombres, ou s'arrêter avant la déduction. Elle vaut 0,5 point.
+      - id: "2"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 2** : Des mitochondries, sans membranes externes, sont placées dans une solution dépourvue de dioxygène et enrichie en donneurs d'électrons (NADH, H⁺). La variation de la concentration des protons H⁺ dans la solution est ensuite mesurée avant et après l'injection d'une quantité limitée de dioxygène. Les figures a et b du document 2 présentent respectivement les conditions et les résultats de cette expérience.
+
+          [[figure:2021-n-x1-document-2a]]
+
+          [[figure:2021-n-x1-document-2b]]
+
+          **2.** En se basant sur les données du document 2, **décrire** l'évolution de la concentration des protons H⁺ dans la solution, puis **déduire** l'effet de l'injection du dioxygène sur le déplacement des protons H⁺ à travers la membrane mitochondriale interne. **(1pt)**
+        corrige_officiel: |-
+          **Description :** **0.5**
+
+          - Avant l'injection d'O₂, la concentration de H⁺ était nulle dans le milieu.
+          - Juste après l'injection d'O₂, la concentration de H⁺ augmente brusquement pour atteindre une valeur maximale (plus de 40.10⁻⁹ mol/L) puis diminue progressivement pour retrouver sa valeur initiale après 240 s.
+
+          **Déduction de l'effet de l'injection du dioxygène sur le déplacement des protons H⁺:**
+
+          L'O₂ active la sortie des protons H⁺ de la matrice vers le milieu extérieur à travers la membrane mitochondriale interne **0.5**
+        reasoning: |-
+          **Ce qu'on lit.** Trois moments :
+
+          - avant 0 s, sans O₂ : la courbe est plate, au niveau 0 ;
+          - à 0 s, on injecte O₂ : la courbe monte d'un coup, jusqu'à environ **45·10⁻⁹ mol/L** ;
+          - ensuite elle redescend lentement et revient au départ à **240 s**.
+
+          **Ce qu'on en déduit.** Les mitochondries n'ont plus de membrane externe. La solution touche donc directement la membrane **interne**. Si H⁺ augmente dans la solution, c'est que des H⁺ sont **sortis de la matrice**. Et ils sortent seulement quand il y a de l'O₂.
+
+          **Ce qu'on écrit.** O₂ active la sortie des H⁺ de la matrice vers l'extérieur, à travers la membrane interne.
+
+          **Pourquoi la courbe redescend-elle ?** La quantité d'O₂ est **limitée**. Quand il n'y en a plus, les H⁺ ne sortent plus, et ils rentrent peu à peu dans la matrice.
+
+          **Le piège :** dire que l'O₂ apporte des H⁺. L'O₂ n'en contient pas : les H⁺ viennent de la matrice.
+      - id: "3"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 3** :
+
+          Le schéma du document 3 résume les réactions du métabolisme respiratoire mitochondrial et la relation entre la dégradation du pyruvate et la synthèse d'ATP.
+
+          [[figure:2021-n-x1-document-3]]
+
+          **3.** En s'appuyant sur le document 3, **expliquer** la variation des concentrations d'O₂, des protons H⁺ et d'ATP enregistrée dans les expériences des documents 1 et 2. **(2pts)**
+        corrige_officiel: |-
+          **Explication de la variation de la concentration d'O₂, des protons H⁺ et d'ATP :**
+
+          Ajout du pyruvate à la suspension mitochondriale → dégradation du pyruvate dans la matrice → Réduction de transporteurs d'électrons et des protons. **0.5**
+
+          → oxydation des transporteurs réduits dans la chaîne respiratoire couplée à la réduction d'O₂ → consommation du dioxygène. (fig a doc 1) **0.5**
+
+          → expulsion (pompage) des protons H⁺ de la matrice vers l'espace inter-membranaire → augmentation de la concentration des protons H⁺ dans l'espace intermembranaire et formation du gradient de protons H⁺ de part et d'autre de la membrane interne mitochondriale (fig b doc 2) **0.5**
+
+          → retour des protons H⁺ vers la matrice (diminution de la concentration des protons H⁺ dans le milieu extérieur) à travers les sphères pédonculées → phosphorylation de l'ADP et synthèse d'ATP (fig b doc 1) **0.5**
+        reasoning: |-
+          Quatre maillons, 0,5 point chacun. Suis les flèches du document 3, du pyruvate à l'ATP.
+
+          1. **Le pyruvate est dégradé** dans la matrice (acétyl-CoA, puis cycle de Krebs). Cela charge des transporteurs : on obtient **NADH,H⁺** et **FADH₂**.
+          2. **Ils donnent leurs électrons** à la chaîne, de T₁ à T₆. Au bout, c'est **O₂** qui les reçoit et devient H₂O. Voilà pourquoi **O₂ baisse** (document 1, figure a).
+          3. **Le passage des électrons fait sortir des H⁺** par T₁, T₄ et T₆. Voilà pourquoi **H⁺ augmente** dehors (document 2, figure b). Là, sans membrane externe, la solution joue le rôle de l'espace intermembranaire.
+          4. **Les H⁺ reviennent** dans la matrice par la **sphère pédonculée**. Ce retour lui donne l'énergie pour faire ADP + Pi → **ATP**. Voilà pourquoi **H⁺ redescend** et **ATP monte** (document 1, figure b).
+
+          **Ce qu'on écrit.** Ces quatre maillons avec des flèches. À chaque fois, dis **quelle courbe** tu viens d'expliquer.
+
+          **L'oubli fréquent :** raconter le schéma sans revenir aux courbes. La question demande d'expliquer les **variations**.
+      - id: "4"
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 4 :** Pour comprendre la relation entre l'exposition à l'acide cyanhydrique (HCN) et les états d'asphyxie enregistrés suite aux explosions dans la zone industrielle du port de la ville de Tianjin, on propose les données du document 4.
+
+          La figure a du document 4 présente l'évolution des concentrations d'O₂ et d'ATP dans une suspension mitochondriale enrichie en O₂ et en ADP + Pi suite à l'ajout du NADH,H⁺ et du HCN. La figure b du même document représente le mécanisme de la phosphorylation oxydative au niveau de la mitochondrie et le site d'action du HCN.
+
+          [[figure:2021-n-x1-document-4a]]
+
+          [[figure:2021-n-x1-document-4b]]
+
+          **4.** En exploitant les données du document 4, **expliquer** l'asphyxie due à l'exposition à l'acide cyanhydrique. **(1pt)**
+        corrige_officiel: |-
+          **Explication de l'asphyxie due à l'exposition à l'HCN:** **1**
+
+          L'exposition à l'acide cyanhydrique (HCN) entraine l'inhibition du transporteur T₆ → les électrons n'arrivent plus à l'accepteur final qui est O₂ (Pas de réduction d'O₂) ce qui explique l'arrêt de la consommation d'O₂ → arrêt de la phosphorylation oxydative ce qui explique l'arrêt de la synthèse d'ATP.
+
+          ⇒ les cellules sont incapables d'utiliser l'O₂ même en sa présence d'où l'asphyxie.
+        reasoning: |-
+          **Ce qu'on lit.**
+
+          - Figure a : après l'ajout du HCN, les deux courbes deviennent **plates**. O₂ ne baisse plus (environ 37 UA). ATP ne monte plus (100 UA).
+          - Figure b : le HCN bloque **T₆**, le dernier transporteur, celui qui donne les électrons à O₂.
+
+          **Ce qu'on en déduit.** Une cause, puis ses effets :
+
+          1. HCN bloque T₆ ;
+          2. les électrons n'arrivent plus à O₂ : **O₂ n'est plus consommé** ;
+          3. la chaîne s'arrête, les H⁺ ne sortent plus : **plus d'ATP** ;
+          4. la cellule a de l'O₂, mais ne peut pas s'en servir. C'est l'**asphyxie**.
+
+          **Le piège :** écrire que l'O₂ manque. Il est bien là : à la fin de l'expérience, il en reste 37 UA. Ce qui manque, c'est la possibilité de l'**utiliser**.
