@@ -68,7 +68,7 @@ les questions qui en relèvent portent `revoir: sans-lecon/matieres-organiques`.
 Sujet et corrigé téléchargés de 2016 normale à 2025 normale, sauf 2021 rattrapage (**sujet tronqué**) ; 2025 rattrapage et 2026 absents de ces adresses.
 Ailleurs (tawjih.pro, adresses dans `cycles-de-developpement.md`) : sujet complet de 2021 rattrapage ; version adaptée de 2025 rattrapage ;
 sujet de 2026 rattrapage, **sans corrigé**.
-Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2023 et 2024, normale et rattrapage (en entier) ; 2026 normale (exercice 3) ;
+Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2020 normale, 2022 rattrapage, 2023 et 2024, normale et rattrapage (en entier) ; 2026 normale (exercice 3) ;
 les cycles de développement de dix sessions, de 2018 à 2026 (`cycles-de-developpement.md`).
 
 | Épreuve | Documents à surveiller |
@@ -79,13 +79,14 @@ les cycles de développement de dix sessions, de 2018 à 2026 (`cycles-de-develo
 | **2023 normale** | **tout, en mode examen** (filière `SVT-SM-A`) |
 | **2023 rattrapage** | **tout, en mode examen** (filière `SVT-SM-A`) |
 | 2022 normale | **photos de caryotypes** de moustique, doublées d'un schéma (exercice 2) |
-| 2022 rattrapage | cycle de la tulipe (long à redessiner) |
+| **2022 rattrapage** | **tout, en mode examen** (filière `SVT-SM-A`) |
 | 2021 normale | cycle d'une algue (illustration) |
-| 2020 normale, 2020 rattrapage | cheval, poissons (illustrations) |
+| **2020 normale** | **tout, en mode examen** (filière `SVT-SM-A`) |
+| 2020 rattrapage | poissons (illustration) |
 | 2016 à 2019 | fichiers ouverts, documents non regardés |
 
 ## L'ordre conseillé
 
 1. Filière SVT : 2016 normale, 2017 rattrapage, 2019 normale, 2020 normale et 2025 normale sont faites. Restent, sans document impossible : 2020 rattrapage, 2021 normale, 2017 normale (scan pâle).
-2. SM-A 2022 rattrapage (cycle de la tulipe à redessiner) ; 2023 et 2024, normale et rattrapage, sont faites.
+2. SM-A : 2020 normale, 2022 rattrapage, 2023 et 2024, normale et rattrapage, sont faites.
 3. Sciences Physiques 2023 normale (carte et coupe de l'Arize) ; 2021 rattrapage et 2023 rattrapage sont faites.

@@ -2973,3 +2973,288 @@ entries:
           **Le piège :** écrire « C remplacé par A » sans dire de quel brin tu parles. C'est vrai sur le brin **transcrit** (GCC → GAC). Sur le brin **non transcrit**, celui du document, c'est G → T. Nomme toujours le brin.
 
           **L'oubli fréquent :** le numéro du triplet, **778**.
+
+  # 2022, session de rattrapage, filière SM-A : l'exercice 2.
+  - id: bk-2022-r-x2-sma
+    title: "L'hémochromatose dans une famille"
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session rattrapage, filière Sciences Mathématiques A, code RS 36F, page 3 sur 5
+        (examen-national-svt-sciences-maths-a-2022-rattrapage-sujet.pdf, AlloSchool, course-400) ; corrigé RR 36F, page 3 sur 5.
+        Barème : 1.a 0,5 + 1.b 0,75 + 2 0,5 + 3 1 + 4 0,5 = 3,25. Coquille gardée au corrigé : « soin atteint ». Sur le document 2,
+        les deux mots « Allèle » sont imprimés sans symbole ; ils sont servis de même.
+    intro: |-
+      L'hémochromatose est une maladie génétique liée à une mutation du gène HFE, qui code pour une protéine responsable de la régulation de l'absorption intestinale du fer. Les symptômes apparaissent à partir de 30 ans : une fatigue générale, un risque de cirrhose du foie et d'atteinte par le diabète ou le cancer. Le document 1 présente l'arbre généalogique d'une famille dont certains membres sont atteints d'hémochromatose.
+
+      [[figure:2022-r-sma-x2-document-1]]
+    questions:
+      - id: 1-a
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1.** En vous basant sur l'arbre généalogique figurant dans le document 1, **montrez** :
+
+          **a.** que l'allèle responsable de la maladie est récessif. **(0.5 pt)**
+        corrige_officiel: |-
+          **a.** Les parents I₁et I₂ sont sains et ont eu deux enfants malades (II₃ et II₄), donc l'allèle responsable de la maladie est récessif **(0.5 pt)**
+        reasoning: |-
+          Cherche dans l'arbre des parents **sains** qui ont un enfant **malade**.
+
+          **Ce qu'on lit.** I₁ et I₂ sont sains. Leurs enfants II₃ et II₄ sont malades.
+
+          **Ce qu'on en déduit.** Ces enfants ont reçu l'allèle de la maladie de leurs parents. Chez les parents, il était là mais **ne se voyait pas**. Un allèle qui se cache est **récessif**.
+
+          **Ce que tu écris :** les numéros des individus, puis « donc ». Sans numéros, la preuve manque.
+
+          **Le piège :** écrire « la maladie saute une génération ». Ce n'est pas une preuve. La preuve, c'est ce couple-là.
+      - id: 1-b
+        points: 0.75
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b.** si le gène étudié est porté par un autosome ou un chromosome sexuel. **(0.75 pt)**
+        corrige_officiel: |-
+          **b.** -Le gène responsable de la maladie n'est pas porté par le chromosome Y car il y a une femme malade **(0.25 pt)**
+
+          -Le gène responsable de la maladie n'est pas porté par le chromosome X : Présence d'une fille malade (II₃) dont le père est sain **(0.25 pt)**
+
+          - Donc le gène responsable de cette maladie est porté par un autosome.. **(0.25 pt)**
+
+          **Accepter toute justification logique.**
+        reasoning: |-
+          Procède par **élimination** : Y, puis X. Ce qui reste est la réponse. Chaque étape vaut 0,25 point.
+
+          **1. Sur Y ?** Une femme n'a pas de Y. Or **II₃ est une femme malade**. Donc non.
+
+          **2. Sur X ?** Suppose que oui. La maladie est récessive : II₃, malade, aurait l'allèle malade sur ses **deux** X. L'un des deux vient de son père, I₁. Ce père n'a qu'un X : il serait donc **malade**. Or I₁ est sain. Donc non.
+
+          **3. Conclusion.** Ni Y, ni X : le gène est porté par un **autosome**.
+
+          **Le piège :** compter les hommes et les femmes malades. Leur nombre ne prouve rien dans une seule famille. Utilise la fille malade et son père sain.
+      - id: "2"
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2. Donnez**, en **justifiant** votre réponse, les génotypes des individus II₁ et II₂. **(0,5pt)**
+
+          ***Utilisez le symbole (H) ou (h) pour l'allèle responsable du phénotype normal et le symbole (M) ou (m) pour l'allèle responsable de la maladie.***
+        corrige_officiel: |-
+          **Génotype des individus:**
+
+          II₁ : H//m , femme saine qui a eu un enfant malade **(0.25 pt)**
+
+          II₂ : H//m homme sain qui a eu un enfant malade **(0.25 pt)**
+        reasoning: |-
+          **D'abord, choisis les lettres.** La majuscule va au dominant. L'allèle normal domine : **H**. L'allèle de la maladie est récessif : **m**.
+
+          **Le raisonnement est le même pour les deux.**
+
+          - II₁ et II₂ sont **sains** : chacun a au moins un H.
+          - Leur fils III₁ est **malade** : il est m//m. Il a reçu un m de sa mère **et** un m de son père.
+          - Chacun des deux a donc un H et un m : **H//m**.
+
+          **Ce que tu écris :** le génotype et sa raison, pour chaque individu.
+
+          **Le piège :** écrire H//h ou M//m. Les symboles viennent ici de deux mots différents. L'hétérozygote s'écrit bien H//m.
+      - id: "3"
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **3. Déterminez**, à l'aide d'un échiquier de croisement, la probabilité pour que l'individu III₂ soit atteint d'hémochromatose. **(1pt)**
+        corrige_officiel: |-
+          Échiquier de croisement : **(0.5 pt)**
+
+          | γ II₂ \ γ II₁ | H/ **1/2** | m/ **1/2** |
+          |:-:|:-:|:-:|
+          | H/ **1/2** | H//H [H] **1/4** | H//m [H] **1/4** |
+          | m/ **1/2** | H//m [H] **1/4** | m//m [m] **1/4** |
+
+          La probabilité pour que l'individu III₂ soin atteint d'hémochromatose est : 25% **(0.5 pt)**
+        reasoning: |-
+          **1. Les gamètes.** Chaque parent est H//m. Il donne **un seul** de ses deux allèles : H avec une chance sur deux, m avec une chance sur deux.
+
+          **2. L'échiquier.** Un parent en haut, l'autre à gauche. Dans chaque case, tu réunis les deux allèles et tu multiplies les deux fractions : ½ × ½ = ¼.
+
+          **3. La lecture.** Une seule case est malade : m//m. Elle vaut ¼.
+
+          La probabilité que III₂ soit atteint est donc **1/4, soit 25 %**.
+
+          **Le piège :** dire « son frère est déjà malade, donc lui a moins de chances de l'être ». Chaque enfant est un **nouveau** tirage. La probabilité reste 1/4.
+      - id: "4"
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          L'analyse de l'ADN par la technique d'électrophorèse, permet de détecter les formes alléliques du gène étudié et de déduire le génotype de l'individu testé.
+
+          Le document 2 présente le résultat obtenu.
+
+          [[figure:2022-r-sma-x2-document-2]]
+
+          **4.** En vous basant sur les résultats de l'analyse génétique, **déduisez** le génotype de l'individu III₂. **Justifiez** votre réponse. **(0.5pt)**
+        corrige_officiel: |-
+          - **Déduction :** Le génotype de l'individu III₂ est H//m **(0,25pt)**
+          - **Justification** : L'analyse génétique révèle que l'individu III₂ possède les deux allèles H et m. Donc il est hétérozygote **(0.25 pt)**
+        reasoning: |-
+          Sur le document, les bandes portent seulement le mot « Allèle ». C'est à toi de les nommer, avec les deux individus témoins.
+
+          **1. Nomme les bandes.**
+
+          - L'individu **malade** est m//m. Il n'a qu'une bande, en bas : la bande du bas est **m**.
+          - L'individu **sain** n'a qu'une bande, en haut : la bande du haut est **H**.
+
+          **2. Lis III₂.** Il a **les deux** bandes. Il a donc un H et un m : **H//m**.
+
+          **Ce que tu écris :** le génotype, puis la raison. Il est hétérozygote, donc sain, et porteur de l'allèle.
+
+          **Un indice de plus :** ses deux bandes sont plus claires. Chacune ne contient qu'une copie de l'allèle, au lieu de deux.
+
+          **Le piège :** « il a la bande du malade, donc il est malade ». La maladie est récessive : il faudrait la bande m **seule**.
+
+  # 2020, session normale, filière SM-A : l'exercice 2.
+  - id: bk-2020-n-x2-sma
+    title: "Daltonisme et surdi-mutité dans deux familles"
+    source:
+      year: 2020
+      session: normale
+      filiere: "SVT-SM-A"
+      exercise_label: "Exercice 2"
+    bareme_total: 3.25
+    duration_min: 20
+    sourcing:
+      status: sourced
+      note: >-
+        2020 session normale, filière Sciences Mathématiques A, code NS 36F, pages 2 et 3 sur 3
+        (examen-national-svt-sciences-maths-a-2020-normale-sujet.pdf, AlloSchool, course-400) ; corrigé NR 36F, pages 2 et 3
+        sur 4. Barème : 1 1 + 2.a 0,5 + 2.b 1,75 = 3,25. Coquilles gardées : « est nait », « son marie », « ne portent pas »,
+        « le future enfant », « si il ». Les numéros des individus sont dans le texte du PDF, cachés sous l'image de l'arbre :
+        ils sont rendus visibles. La légende, à droite sur le sujet, est mise sous l'arbre. L'échiquier du corrigé, 2 lignes sur 4 colonnes, est servi debout, un gamète du père par
+        ligne, mêmes cases. Le « s » du sujet est une lettre d'écriture manuscrite.
+    note_maison: |-
+      **Question 1, une phrase du corrigé est mal écrite.** Il dit « la mère de II₂ est saine et son fils est malade ». La mère de II₂ est I₂ : elle est **daltonienne**. Il faut lire : « la femme **II₂** est saine et son fils **III₃** est malade ». Le raisonnement est alors juste.
+
+      **Question 2.b :** le corrigé écrit « un enfant sain à la fois daltonien et sourd muet ». Le mot « sain » est de trop.
+    intro: |-
+      La femme III ₄ est enceinte et s'inquiète que son futur enfant soit atteint de deux anomalies héréditaires car elle est nait d'une famille de daltoniens et son marie III₅ est issu d'une famille de sourds-muets. Le document suivant présente l'arbre généalogique des deux familles.
+
+      [[figure:2020-n-sma-x2-document]]
+    questions:
+      - id: "1"
+        points: 1
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **1**-Sachant que le daltonisme est lié au sexe et en se basant sur l'arbre généalogique, **déterminez** le mode de transmission de chacune de ces deux anomalies. **(1pt)**
+        corrige_officiel: |-
+          ● **Anomalie de daltonisme** (accepter toutes justifications correctes par exemple) :
+
+          - L'allèle morbide est lié à X, le père II₃ est malade et sa fille III₄ est saine. Donc l'allèle est récessif. Car si il est dominant la fille III₄ sera malade car elle reçoit le chromosome X de son père.
+          - Le gène responsable de la maladie est porté par le chromosome X, la mère de II₂ est saine et son fils est malade. Donc l'allèle responsable de la maladie est récessif car si il est dominant cette femme sera malade **(0.25 pt)**
+
+          ● **Anomalie de sourds-muets :**
+
+          - Les parents I₃ et I₄ sont sains et ont eu une fille II₅ malade. Donc l'allèle responsable de la maladie est récessif. **(0.25 pt)**
+          - Le gène responsable de la maladie n'est pas porté par le chromosome X: II₅ est une fille malade alors que son père est sain (ou bien son fils est sain) **(0.25 pt)**
+          - Puisque II₅ est femelle, donc le gène n'est pas porté par le chromosome Y **(0.25pt)**
+        reasoning: |-
+          Prends une anomalie à la fois. Pour chacune : dominant ou récessif, puis quel chromosome.
+
+          **Le daltonisme (famille A).** L'énoncé donne « lié au sexe ». Des femmes sont atteintes, donc ce n'est pas Y : le gène est sur **X**. Reste à savoir s'il est récessif.
+
+          - II₃ est daltonien. Il donne son unique X à sa fille III₄.
+          - III₄ a donc reçu l'allèle malade. Pourtant, elle est **saine**.
+          - L'allèle se cache : il est **récessif**.
+
+          **La surdi-mutité (famille B).**
+
+          - **Récessive** : I₃ et I₄ sont sains, leur fille II₅ est atteinte.
+          - **Pas sur Y** : II₅ est une femme.
+          - **Pas sur X** : une femme atteinte aurait l'allèle malade sur ses deux X, dont un reçu de son père. I₃ serait atteint. Or il est sain.
+          - Donc le gène est sur un **autosome**.
+
+          **Ce que tu écris :** « récessif, lié à X » pour le daltonisme ; « récessif, autosomique » pour la surdi-mutité. Chaque fois, avec les numéros.
+
+          **Le piège :** oublier d'écrire la conclusion « autosomique ». Le corrigé élimine X et Y : dis ce qui reste.
+      - id: 2-a
+        points: 0.5
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **2-** Sachant que le patrimoine héréditaire de chacun des deux conjoints III₄ et III₅ ne portent pas l'allèle morbide (responsable de l'anomalie) de l'autre famille :
+
+          **a- Donnez** les génotypes de III₄ et III₅ en prenant en considération les deux gènes. **(0.5pt)**
+
+          ***Utilisez :***
+
+          \- *Pour le daltonisme les symboles **D** et **d** pour représenter les allèles.*
+
+          \- *Pour le sourd-muet les symboles **S** et **s** pour représenter les allèles.*
+        corrige_officiel: |-
+          **Génotype des individus:**
+
+          III₄ : $X^DX^d$ **S//S** **(0.25 pt)**
+
+          III₅ : $X^DY$ **S//s** **(0.25 pt)**
+        reasoning: |-
+          Écris les deux gènes pour chaque personne. La phrase de l'énoncé donne la moitié de la réponse.
+
+          **III₄, la femme.**
+
+          - Daltonisme : elle est saine, elle a un D. Son père II₃ est daltonien, il lui a donné d. Elle est $X^DX^d$.
+          - Surdi-mutité : elle ne porte pas l'allèle de l'autre famille. Elle est **S//S**.
+
+          **III₅, son mari.**
+
+          - Daltonisme : c'est un homme sain, il n'a qu'un X. Il est $X^DY$.
+          - Surdi-mutité : il est sain, il a un S. Sa mère II₅ est sourde-muette, donc s//s : elle lui a donné s. Il est **S//s**.
+
+          **Le piège :** écrire deux lettres D pour l'homme. Il n'a qu'**un** X, donc un seul allèle.
+      - id: 2-b
+        points: 1.75
+        revoir: pilote/genetique-humaine
+        stem: |-
+          **b- Démontrez**, en utilisant l'échiquier de croisement, que le future enfant de cette femme ne peut pas être à la fois daltonien et sourd muet. **(1.75 pt)**
+        corrige_officiel: |-
+          **La probabilité pour que le couple III₄ et III₅ donnent naissance à un enfant sain à la fois daltonien et sourd muet [d, s] est :**
+
+          | | III₅ ♂ | x | ♀ III₄ |
+          |---|:-:|:-:|:-:|
+          | Phénotypes: | [D,S] | x | [D,S] |
+          | Génotypes: | $X^DY$ ,**S//s** | x | $X^DX^d$ ,**S//S** |
+
+          Gamètes:
+
+          - III₅ ♂ : $X^D$ ,S/ ¼ ; $X^D$ ,s/ ¼ ; Y ,S/ ¼ ; Y, s / ¼
+          - III₄ ♀ : $X^D$ ,S/ ½ ; $X^d$ ,S/ ½
+
+          **(0. 5 pt)**
+
+          | γ♂ \ γ♀ | ($X^D$,S/) 1/2 | ($X^d$, S/ ) 1/2 |
+          |:-:|:-:|:-:|
+          | ($X^D$, S/) 1/4 | $X^DX^D$ ,S//S 1/8 [D,S]♀ | $X^DX^d$ ,S//S 1/8 [D,S]♀ |
+          | ($X^D$, s/) 1/4 | $X^DX^D$ ,S//s 1/8 [D,S]♀ | $X^DX^d$ ,S//s 1/8 [D,S]♀ |
+          | (Y ,S/) 1/4 | $X^DY$, S//S 1/8 [D,S]♂ | $X^dY$ ,S//S 1/8 [d,S]♂ |
+          | (Y, s /) 1/4 | $X^DY$ ,S//s 1/8 [D,S]♂ | $X^dY$ ,S//s 1/8 [d,S]♂ |
+
+          **(1 pt)**
+
+          **La probabilité est 0** **(0.25 pt)**
+        reasoning: |-
+          **1. Les gamètes.** Les deux gènes sont sur des chromosomes différents : ils sont indépendants.
+
+          - Le père, $X^DY$ S//s : quatre sortes de gamètes, ¼ chacune.
+          - La mère, $X^DX^d$ S//S : son deuxième gène donne toujours S. Il ne reste que **deux** sortes, ½ chacune.
+
+          **2. L'échiquier.** 4 × 2 = 8 cases. Chacune vaut ¼ × ½ = **⅛**.
+
+          **3. La lecture.** Cherche une case [d, s]. Il n'y en a **aucune**. La probabilité est **0**.
+
+          **Pourquoi c'est sûr ?** Pour être sourd-muet, il faut s//s, donc un s de chaque parent. La mère n'a pas de s. Tous les enfants entendent.
+
+          **Ce qui reste possible :** deux cases sur huit, soit ¼, donnent un garçon daltonien qui entend, [d, S].
+
+          **Le piège :** s'arrêter à l'échiquier. Écris la phrase finale : « la probabilité est 0 ». Elle vaut 0,25 point.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 284" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : électrophorèse de l’ADN, trois pistes. Le dépôt d’ADN est en haut, la migration va vers le bas. Deux niveaux de bandes, marqués tous les deux « Allèle ». Individu malade : une seule bande, foncée, au niveau du bas. Individu sain : une seule bande, foncée, au niveau du haut. Individu III2 : deux bandes claires, une à chaque niveau.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SM-A (RS 36F), exercice 2, document 2, page 3.
+    Bandes et pistes aux coordonnées du sujet. Sur le sujet, une bande seule est rose foncé, les deux bandes de III2 sont rose clair :
+    la différence est gardée. Les deux mots « Allèle » sont imprimés sans symbole.
+  -->
+  <rect x="3" y="3" width="614" height="250" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="0" y="0" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600" transform="translate(30 122) rotate(90)">Sens de migration</text>
+  <path d="M58 28L58 199" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M58 208L53.2 198L62.8 198z" fill="var(--figure-ink)"/>
+  <rect x="80" y="18" width="100" height="186" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="96" y="40" width="68" height="20" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" rx="8" stroke-dasharray="6 4"/>
+  <rect x="96" y="150" width="68" height="20" rx="7" fill="var(--figure-ink)" fill-opacity="0.9"/>
+  <rect x="232" y="18" width="100" height="186" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="248" y="40" width="68" height="20" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" rx="8" stroke-dasharray="6 4"/>
+  <rect x="248" y="98" width="68" height="20" rx="7" fill="var(--figure-ink)" fill-opacity="0.9"/>
+  <rect x="384" y="18" width="100" height="186" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="400" y="40" width="68" height="20" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" rx="8" stroke-dasharray="6 4"/>
+  <rect x="400" y="98" width="68" height="20" rx="7" fill="var(--figure-ink)" fill-opacity="0.45"/>
+  <rect x="400" y="150" width="68" height="20" rx="7" fill="var(--figure-ink)" fill-opacity="0.45"/>
+  <text x="130" y="232" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Individu malade</text>
+  <text x="282" y="232" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Individu sain</text>
+  <text x="434" y="232" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Individu III<tspan dy="4" font-size="10">2</tspan></text>
+  <text x="500" y="46" fill="var(--figure-ink)" font-size="14" text-anchor="start">Dépôt</text>
+  <text x="500" y="63" fill="var(--figure-ink)" font-size="14" text-anchor="start">d’ADN</text>
+  <text x="500" y="113" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="600">Allèle</text>
+  <text x="500" y="165" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="600">Allèle</text>
+  <text x="310" y="275" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

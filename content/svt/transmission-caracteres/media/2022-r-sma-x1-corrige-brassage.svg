@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 480" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Corrigé : le crossing-over chez F1. Tétrade : un chromosome à deux chromatides, R et d sur chacune, et son homologue, J et D sur chacune. Crossing-over : une chromatide de chaque chromosome échange son extrémité, d contre D. On obtient un chromosome avec une chromatide R d et une chromatide R D, et un chromosome avec une chromatide J d et une chromatide J D. Gamètes possibles, de gauche à droite : R d, R D, J d, J D.">
+  <!--
+    Corrigé officiel de SVT 2022, session de rattrapage, filière SM-A (RR 36F), exercice 1, question 6, page 2.
+    Même suite que le corrigé, étirée en hauteur : la tétrade et le crossing-over en haut, la séparation puis les quatre gamètes
+    dessous. Les deux chromosomes sont distingués par le trait, plein ou tireté : ajout de la maison.
+  -->
+  <path d="M76 24L76 116" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M96 24L96 116" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M76 38L96 38" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="76" cy="62" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="96" cy="62" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="70" y="67" fill="var(--figure-ink)" font-size="15" text-anchor="end">R</text>
+  <text x="102" y="67" fill="var(--figure-ink)" font-size="15" text-anchor="start">R</text>
+  <ellipse cx="76" cy="96" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="96" cy="96" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="70" y="101" fill="var(--figure-ink)" font-size="15" text-anchor="end">d</text>
+  <text x="102" y="101" fill="var(--figure-ink)" font-size="15" text-anchor="start">d</text>
+  <path d="M150 24L150 116" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <path d="M170 24L170 116" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <path d="M150 38L170 38" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="150" cy="62" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="170" cy="62" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="144" y="67" fill="var(--figure-ink)" font-size="15" text-anchor="end">J</text>
+  <text x="176" y="67" fill="var(--figure-ink)" font-size="15" text-anchor="start">J</text>
+  <ellipse cx="150" cy="96" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="170" cy="96" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="144" y="101" fill="var(--figure-ink)" font-size="15" text-anchor="end">D</text>
+  <text x="176" y="101" fill="var(--figure-ink)" font-size="15" text-anchor="start">D</text>
+  <text x="124" y="150" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Tétrade</text>
+  <path d="M212 70L253 70" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M262 70L252 74.8L252 65.2z" fill="var(--figure-ink)"/>
+  <path d="M330 24L330 116" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M434 24L434 116" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <path d="M356 24L356 70L408 88L408 116" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M408 24L408 70L356 88L356 116" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <path d="M330 38L356 38" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M408 38L434 38" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="330" cy="58" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="324" y="63" fill="var(--figure-ink)" font-size="15" text-anchor="end">R</text>
+  <ellipse cx="330" cy="102" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="324" y="107" fill="var(--figure-ink)" font-size="15" text-anchor="end">d</text>
+  <ellipse cx="356" cy="58" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="362" y="63" fill="var(--figure-ink)" font-size="15" text-anchor="start">R</text>
+  <ellipse cx="356" cy="102" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="362" y="107" fill="var(--figure-ink)" font-size="15" text-anchor="start">D</text>
+  <ellipse cx="408" cy="58" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="402" y="63" fill="var(--figure-ink)" font-size="15" text-anchor="end">J</text>
+  <ellipse cx="408" cy="102" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="402" y="107" fill="var(--figure-ink)" font-size="15" text-anchor="end">d</text>
+  <ellipse cx="434" cy="58" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="440" y="63" fill="var(--figure-ink)" font-size="15" text-anchor="start">J</text>
+  <ellipse cx="434" cy="102" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="440" y="107" fill="var(--figure-ink)" font-size="15" text-anchor="start">D</text>
+  <text x="382" y="150" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Crossing-over</text>
+  <path d="M340 164L224.3 210.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M216 214L223.5 205.8L227.1 214.7z" fill="var(--figure-ink)"/>
+  <path d="M420 164L438.4 205.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M442 214L433.6 206.8L442.4 202.9z" fill="var(--figure-ink)"/>
+  <path d="M172 224L172 279" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M172 279L172 316" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="172" cy="258" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="166" y="263" fill="var(--figure-ink)" font-size="15" text-anchor="end">R</text>
+  <ellipse cx="172" cy="302" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="166" y="307" fill="var(--figure-ink)" font-size="15" text-anchor="end">d</text>
+  <path d="M198 224L198 279" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M198 279L198 316" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <ellipse cx="198" cy="258" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="204" y="263" fill="var(--figure-ink)" font-size="15" text-anchor="start">R</text>
+  <ellipse cx="198" cy="302" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="204" y="307" fill="var(--figure-ink)" font-size="15" text-anchor="start">D</text>
+  <path d="M172 238L198 238" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M424 224L424 279" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <path d="M424 279L424 316" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="424" cy="258" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="418" y="263" fill="var(--figure-ink)" font-size="15" text-anchor="end">J</text>
+  <ellipse cx="424" cy="302" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="418" y="307" fill="var(--figure-ink)" font-size="15" text-anchor="end">d</text>
+  <path d="M450 224L450 279" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <path d="M450 279L450 316" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <ellipse cx="450" cy="258" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="456" y="263" fill="var(--figure-ink)" font-size="15" text-anchor="start">J</text>
+  <ellipse cx="450" cy="302" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="456" y="307" fill="var(--figure-ink)" font-size="15" text-anchor="start">D</text>
+  <path d="M424 238L450 238" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M174 330L115.3 372.7" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M108 378L113.3 368.2L118.9 376z" fill="var(--figure-ink)"/>
+  <path d="M66 392L102 392" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M102 392L134 392" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="88" cy="392" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="88" y="412" fill="var(--figure-ink)" font-size="15" text-anchor="middle">R</text>
+  <ellipse cx="114" cy="392" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="114" y="412" fill="var(--figure-ink)" font-size="15" text-anchor="middle">d</text>
+  <path d="M196 330L237.6 371.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M244 378L233.5 374.3L240.3 367.5z" fill="var(--figure-ink)"/>
+  <path d="M218 392L254 392" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M254 392L286 392" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <ellipse cx="240" cy="392" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="240" y="412" fill="var(--figure-ink)" font-size="15" text-anchor="middle">R</text>
+  <ellipse cx="266" cy="392" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="266" y="412" fill="var(--figure-ink)" font-size="15" text-anchor="middle">D</text>
+  <path d="M426 330L386.2 371.5" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M380 378L383.5 367.5L390.4 374.1z" fill="var(--figure-ink)"/>
+  <path d="M338 392L374 392" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <path d="M374 392L406 392" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="360" cy="392" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="360" y="412" fill="var(--figure-ink)" font-size="15" text-anchor="middle">J</text>
+  <ellipse cx="386" cy="392" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="386" y="412" fill="var(--figure-ink)" font-size="15" text-anchor="middle">d</text>
+  <path d="M448 330L508.6 372.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M516 378L505.1 376.2L510.6 368.3z" fill="var(--figure-ink)"/>
+  <path d="M490 392L526 392" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <path d="M526 392L558 392" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 3"/>
+  <ellipse cx="512" cy="392" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="512" y="412" fill="var(--figure-ink)" font-size="15" text-anchor="middle">J</text>
+  <ellipse cx="538" cy="392" rx="2.6" ry="2.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="538" y="412" fill="var(--figure-ink)" font-size="15" text-anchor="middle">D</text>
+  <path d="M62 424Q62 436 76 436L298 436Q312 436 312 446Q312 436 326 436L546 436Q560 436 560 424" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="312" y="464" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Gamètes possibles</text>
+</svg>

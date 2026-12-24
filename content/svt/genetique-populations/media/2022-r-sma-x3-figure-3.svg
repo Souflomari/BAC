@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 596 269" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : histogramme de la longueur de la corolle, en millimètres, chez F2. Fréquences lues, environ : 49 mm, 2,8 ; 54 mm, 4,8 ; 59 mm, 13,1 ; 64 mm, 8,6 ; 69 mm, 21,3 ; 74 mm, 14,9 ; 79 mm, 9,9 ; 84 mm, 7,3 ; 89 mm, 4,2. Moyenne 71,37 mm ; écart type 9,97 mm.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SM-A (RS 36F), exercice 3, document, figure 3, page 4.
+    Hauteurs mesurées sur le sujet agrandi (300 points par pouce), arrondies au dixième : 2,8 ; 4,8 ; 13,1 ; 8,6 ; 21,3 ; 14,9 ; 9,9 ; 7,3 ; 4,2.
+    Aucun effectif n'est imprimé sur les barres. La fleur est un schéma ; seule la longueur du tube change d'une figure à l'autre.
+  -->
+  <path d="M52 169L58 169" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="174" fill="var(--figure-ink)" font-size="14" text-anchor="end">0</text>
+  <path d="M58 142L504 142" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 142L58 142" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="147" fill="var(--figure-ink)" font-size="14" text-anchor="end">10</text>
+  <path d="M58 115L504 115" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 115L58 115" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="120" fill="var(--figure-ink)" font-size="14" text-anchor="end">20</text>
+  <path d="M58 88L504 88" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 88L58 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="93" fill="var(--figure-ink)" font-size="14" text-anchor="end">30</text>
+  <rect x="76" y="161.4" width="42" height="7.6" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="120" y="156" width="42" height="13" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="164" y="133.6" width="42" height="35.4" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="208" y="145.8" width="42" height="23.2" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="252" y="111.5" width="42" height="57.5" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="296" y="128.8" width="42" height="40.2" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="340" y="142.3" width="42" height="26.7" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="384" y="149.3" width="42" height="19.7" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="428" y="157.7" width="42" height="11.3" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <path d="M97 159L97 176" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="97" y="193" fill="var(--figure-ink)" font-size="14" text-anchor="middle">49</text>
+  <path d="M141 159L141 176" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="141" y="193" fill="var(--figure-ink)" font-size="14" text-anchor="middle">54</text>
+  <path d="M185 159L185 176" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="185" y="193" fill="var(--figure-ink)" font-size="14" text-anchor="middle">59</text>
+  <path d="M229 159L229 176" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="229" y="193" fill="var(--figure-ink)" font-size="14" text-anchor="middle">64</text>
+  <path d="M273 159L273 176" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="273" y="193" fill="var(--figure-ink)" font-size="14" text-anchor="middle">69</text>
+  <path d="M317 159L317 176" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="317" y="193" fill="var(--figure-ink)" font-size="14" text-anchor="middle">74</text>
+  <path d="M361 159L361 176" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="361" y="193" fill="var(--figure-ink)" font-size="14" text-anchor="middle">79</text>
+  <path d="M405 159L405 176" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="405" y="193" fill="var(--figure-ink)" font-size="14" text-anchor="middle">84</text>
+  <path d="M449 159L449 176" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="449" y="193" fill="var(--figure-ink)" font-size="14" text-anchor="middle">89</text>
+  <path d="M58 169L518 169" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M526 169L516 173.5L516 164.5z" fill="var(--figure-ink)"/>
+  <path d="M58 169L58 72" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M58 62L62.5 72L53.5 72z" fill="var(--figure-ink)"/>
+  <text x="20" y="46" fill="var(--figure-ink)" font-size="14" text-anchor="start">Fréquences</text>
+  <text x="180" y="24" fill="var(--figure-ink)" font-size="14" text-anchor="start"><tspan font-style="italic">X̄</tspan> = 71,37 mm</text>
+  <text x="180" y="46" fill="var(--figure-ink)" font-size="14" text-anchor="start"><tspan font-style="italic">σ</tspan> = 9,97mm</text>
+  <path d="M544 135.0L540 73.0L548 73.0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M544 135.0L540 73.0L548 73.0z" fill="var(--figure-ink)" fill-opacity="0.05"/>
+  <path d="M544 73.0q-7 -9.0 0 -20.2q7 11.2 0 20.2z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" transform="rotate(-62 544 73.0)"/>
+  <path d="M544 73.0q-7 -9.0 0 -20.2q7 11.2 0 20.2z" fill="var(--figure-ink)" fill-opacity="0.14" transform="rotate(-62 544 73.0)"/>
+  <path d="M544 73.0q-7 -10.2 0 -23.0q7 12.8 0 23.0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" transform="rotate(-28 544 73.0)"/>
+  <path d="M544 73.0q-7 -10.2 0 -23.0q7 12.8 0 23.0z" fill="var(--figure-ink)" fill-opacity="0.14" transform="rotate(-28 544 73.0)"/>
+  <path d="M544 73.0q-7 -10.2 0 -23.0q7 12.8 0 23.0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" transform="rotate(28 544 73.0)"/>
+  <path d="M544 73.0q-7 -10.2 0 -23.0q7 12.8 0 23.0z" fill="var(--figure-ink)" fill-opacity="0.14" transform="rotate(28 544 73.0)"/>
+  <path d="M544 73.0q-7 -9.0 0 -20.2q7 11.2 0 20.2z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" transform="rotate(62 544 73.0)"/>
+  <path d="M544 73.0q-7 -9.0 0 -20.2q7 11.2 0 20.2z" fill="var(--figure-ink)" fill-opacity="0.14" transform="rotate(62 544 73.0)"/>
+  <path d="M544 143.0L539 125.0L544 130.0L549 125.0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M544 143.0L539 125.0L544 130.0L549 125.0z" fill="var(--figure-ink)" fill-opacity="0.5"/>
+  <path d="M544 143L548 165" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="526" y="215" fill="var(--figure-ink)" font-size="14" text-anchor="end">La longueur de la corolle (mm)</text>
+  <text x="20" y="239" fill="var(--figure-ink)" font-size="14" text-anchor="start"><tspan font-weight="600">Figure 3</tspan> : Distribution de la longueur de la</text>
+  <text x="20" y="257" fill="var(--figure-ink)" font-size="14" text-anchor="start">corolle chez F2</text>
+</svg>
