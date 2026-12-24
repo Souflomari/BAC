@@ -112,16 +112,16 @@ export function jeuRessort(ctx, O, D) {
     // les forces : F⃗ s'applique au point d'attache ; sa longueur suit l'écart
     const lF = -x * (p.dispo === "un" ? 40 : 28) * ou(p.F), xa = cx - av, a = p.Fa > 0.5, vF = Math.abs(lF) > 8 ? ou(p.F) : 0;
     // le ressort s'efface un peu sous la flèche qui le longe
-    m.sp.style.opacity = lF < 0 ? 1 - 0.65 * vF : 1; setT(m.G, 12, h > 80 ? 38 : 10);
+    m.sp.style.opacity = lF < 0 ? 1 - 0.65 * vF : 1; setT(m.G, 12, h > 90 ? 38 : 10);
     for (const [f, t, on] of [[m.F.i, m.F.li, !a], [m.F.a, m.F.la, a]]) {
       f.set(xa, y, xa + lF, y); f.g.style.opacity = on ? vF : 0;
-      setT(t, xa + lF * 0.6, y - h / 2 - 6); t.style.opacity = on && Math.abs(lF) > 30 ? vF : 0;
+      setT(t, xa + lF * 0.6, lF > 0 ? y - 14 : y - h / 2 - 6); t.style.opacity = on && Math.abs(lF) > 30 ? vF : 0;
     }
     const lv = o.v * 4.2 * ou(p.v);
     m.v.set(cx, y - h / 2 - 22, cx + lv, y - h / 2 - 22); m.v.g.style.opacity = ou(p.v);
     setT(m.vl, cx + lv + Math.sign(lv) * 24, y - h / 2 - 12); m.vl.style.opacity = Math.abs(lv) > 24 ? ou(p.v) : 0;
-    m.P.set(cx, y, cx, y + 118 * ou(p.P)); m.P.g.style.opacity = ou(p.P); setT(m.Pl, cx + 16, y + 112); m.Pl.style.opacity = p.P > 0.5 ? ou(p.P) : 0;
-    m.R.set(cx, sol, cx, sol - 118 * ou(p.R)); m.R.g.style.opacity = ou(p.R); setT(m.Rl, cx + 16, sol - 104); m.Rl.style.opacity = p.R > 0.5 ? ou(p.R) : 0;
+    m.P.set(cx, y, cx, y + (h / 2 + 84) * ou(p.P)); m.P.g.style.opacity = ou(p.P); setT(m.Pl, cx + 16, y + h / 2 + 78); m.Pl.style.opacity = p.P > 0.5 ? ou(p.P) : 0;
+    m.R.set(cx, sol, cx, sol - (h + 66) * ou(p.R)); m.R.g.style.opacity = ou(p.R); setT(m.Rl, cx + 16, sol - h - 30); m.Rl.style.opacity = p.R > 0.5 ? ou(p.R) : 0;
     m.G.style.opacity = p.P > 0.01 || p.R > 0.01 ? 0 : 1;
   }
 
@@ -193,7 +193,7 @@ export function jeuRessort(ctx, O, D) {
         const q = poserCadre(r.cx, p, y0, yb, (u) => pos(o1, u), p.ym, 1, c2 > 0.5 ? Math.max(4, p.yp) : p.yp, t, p.plein);
         const w = (2 * Math.PI) / p.T;
         if (c2 > 0) {
-          const c = estV ? r.cv : r.ca; c.g.style.opacity = o * ou(c2 * 2 - 1);
+          const c = estV ? r.cv : r.ca; c.g.style.opacity = o * ou(c2 * 4 - 3);
           const am = (estV ? w : w * w) * (p.X / 100), pas = estV ? 0.1 : 1, ym = Math.max(pas * 2, Math.ceil((am * 1.08) / pas) * pas);
           poserCadre(c, p, 530, 662, estV ? (u) => vit(o1, u) / 100 : (u) => acc(o1, u) / 100, ym, pas, estV ? 0.2 : 2, t, p.plein);
         }
