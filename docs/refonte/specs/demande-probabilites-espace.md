@@ -6,11 +6,11 @@
 > [`geometrie-plans-spheres`](geometrie-plans-spheres.md) · [`geometrie-produit-vectoriel`](geometrie-produit-vectoriel.md).
 >
 > **Sources.** SExp : `docs/sujets/maths/{denombrement,probabilites-conditionnelles,geometrie-espace}.md` (2018 N, 2019 N, 2022 N, 2023 N,
-> 2024 N, vérifiés) ; les onze autres sessions lues sur les scans d'AlloSchool pour ce relevé, dont une partie est transcrite dans
+> 2024 N, vérifiés) ; les onze autres sessions ouvertes pour ce relevé, dix sur les scans d'AlloSchool et une (2025 R) dans une version retapée ; une partie est transcrite dans
 > [`_incoming/maths-probabilites-espace-2010-2025.md`](../../sujets/_incoming/maths-probabilites-espace-2010-2025.md) (lue deux fois, pas de second lecteur).
 > 2025 R n'existe en ligne que retapée : elle compte dans les tableaux, elle n'est citée nulle part.
 > **Contrôle.** Toutes les valeurs imprimées par les 32 exercices SExp et les 7 exercices SM ont été recalculées par script (tirages énumérés un à
-> un, géométrie en calcul formel). Aucune ne contredit un énoncé.
+> un, géométrie en calcul formel). Aucune ne contredit un énoncé. Les corrigés des dix entrées `bank.yaml` de ces notions (2018 N à 2024 N) ont été relus ligne à ligne : aucun écart.
 
 ## 1. En une page
 
@@ -108,8 +108,10 @@ position du plan et de la sphère · **CE** le point H (centre du cercle, point 
 
 Ce que les tableaux disent :
 - **Une seule histoire** : un plan, une sphère, la distance du centre au plan, puis le point H. Elle fait plus de la moitié des points.
-- **Le produit vectoriel ouvre 10 exercices sur 16**, avec un résultat donné. Il sert à trouver un vecteur normal. L'aire tombe deux fois (2017 N, 2023 N), la distance d'un point à une droite quatre fois (2017 R, 2022 N, 2023 N, 2025 N).
-- **Rien n'est demandé** sur le produit mixte, le volume d'un tétraèdre ou la droite donnée par deux équations de plans. L'ancienne leçon y consacre une partie entière (R4) : ce n'est ni dans le cadre ni dans les sujets.
+- **Le produit vectoriel ouvre 9 exercices sur 16** et paraît dans 12 sessions (en 2025 N, il vient à la question 3). Il sert surtout à trouver un vecteur normal. L'aire tombe deux fois (2017 N, 2023 N), la distance d'un point à une droite quatre fois (2017 R, 2022 N, 2023 N, 2025 N).
+- **Rien n'est demandé** sur le produit mixte, le volume d'un tétraèdre ou une représentation paramétrique de la droite commune à deux plans. L'ancienne leçon y consacre une partie entière (R4) : ce n'est ni dans le cadre ni dans les sujets.
+- **Une exception, une fois** : 2023 R, 3 b) (0,5) « Montrer que les plans $(Q)$ et $(ABC)$ se coupent suivant la droite $(BC)$ ». La droite est donnée : deux points communs suffisent. Comptée en OR.
+- **Conventions du comptage.** Une question à deux gestes compte pour le premier : 2018 N, 1 (1 point) est comptée en PV, donc PL paraît en fait dans 15 sessions, toutes sauf 2017 R. 2022 R, 1 a) (ΩA) sert la perpendicularité : OR. 2017 R, 2 a) donne une direction : PA.
 
 ## 4. Les probabilités en SM : 7 rattrapages
 
@@ -138,18 +140,18 @@ Le reste, soit six capacités sur sept, est le même texte à quelques mots prè
 | N° | Leçon (nom de code) | Filières | Cadre | Ce qu'elle pèse en SExp | Étapes |
 |---|---|---|---|---|---|
 | 1 | Compter un tirage (`denombrement`) | toutes | sexp 2.5.1, 2.5.2 ; sm 2.3.1, 2.3.2 | 54 % des points, 16 sessions | 35 |
-| 2 | Sachant que… (`conditionnelles`) | toutes | sexp 2.5.3, 2.5.4, 2.5.2 ; sm 2.3.3, 2.3.4 | 14 %, 6 sessions | 29 |
-| 3 | La variable aléatoire et la loi binomiale (`variable-aleatoire`) | toutes | sexp 2.5.5, 2.5.6 ; sm 2.3.5, 2.3.7 | 32 %, 9 sessions | 34 |
-| 4 | Probabilités : compléments pour les SM (`probabilites-sm`) | SM-A, SM-B | sm 2.3.6, et 2.3.1, 2.3.5 avec un paramètre | 0 | 22 |
-| 5 | Plans et sphères (`plans-spheres`) | PC, SVT | sexp 2.1, 2.2 | DP, SP, PL, CE, PA, OR : 77 %, 16 sessions | 37 |
-| 6 | Le produit vectoriel (`produit-vectoriel`) | PC, SVT | sexp 2.3, 2.2.6 côté droite | 23 % avec la droite et la sphère, 13 sessions | 30 |
+| 2 | Sachant que… (`conditionnelles`) | toutes | sexp 2.5.3, 2.5.4, 2.5.2 ; sm 2.3.3, 2.3.4 | 14 %, 6 sessions | 32 |
+| 3 | La variable aléatoire et la loi binomiale (`variable-aleatoire`) | toutes | sexp 2.5.5, 2.5.6 ; sm 2.3.5, 2.3.7 | 32 %, 9 sessions | 40 |
+| 4 | Probabilités : compléments pour les SM (`probabilites-sm`) | SM-A, SM-B | sm 2.3.6, et 2.3.1, 2.3.5 avec un paramètre | 0 | 24 |
+| 5 | Plans et sphères (`plans-spheres`) | PC, SVT | sexp 2.1, 2.2 | DP, SP, PL, CE, PA, OR : 77 %, 16 sessions | 40 |
+| 6 | Le produit vectoriel (`produit-vectoriel`) | PC, SVT | sexp 2.3, 2.2.6 côté droite | 23 % avec la droite et la sphère, 13 sessions | 32 |
 
-**Pourquoi trois leçons de probabilités pour tous, et pas une ou deux.** Une seule ferait près de cent étapes. Les tâches du bac se rangent en trois gestes qui s'enchaînent :
+**Pourquoi trois leçons de probabilités pour tous, et pas une ou deux.** Une seule ferait plus de cent étapes. Les tâches du bac se rangent en trois gestes qui s'enchaînent :
 compter les cas ; changer d'univers quand on apprend quelque chose ; ranger les résultats par valeur. Chaque session SExp demande le premier ; trois seulement demandent les trois (2022 R, 2023 N, 2025 N).
 La leçon 2 est la moins payée en SExp. Elle reste à part parce que « sachant que » est l'idée la plus mal comprise du chapitre (bible, B3), et qu'elle porte 4 points sur 19 en SM.
 
 **Pourquoi une leçon SM à part.** Même modèle que `complexes-4` (ADR 0052) : ce qui n'est qu'au cadre SM n'est jamais montré à un élève de PC ou de SVT. Seule la fonction de répartition est dans ce cas ; le paramètre n n'a été observé qu'en SM [DÉDUIT]. La fonction de répartition, le tirage à n boules et la loi d'un rang parmi n
-tiennent en 22 étapes. Un élève de SM suit les leçons 1, 2, 3, puis 4.
+tiennent en 24 étapes. Un élève de SM suit les leçons 1, 2, 3, puis 4.
 
 **Pourquoi deux leçons d'espace, et cet ordre.** Le bac commence par le produit vectoriel, mais l'élève qui ne sait pas ce qu'est un vecteur normal calcule sans voir. La leçon 5 part donc du vecteur normal et va jusqu'au cercle d'intersection.
 Elle suffit à elle seule à trois exercices complets : 2018 R, 2024 N et 2024 R. La leçon 6 répond à la question qui reste : « et si on ne me donne que trois points ? ».
@@ -182,3 +184,4 @@ Elle suffit à elle seule à trois exercices complets : 2018 R, 2024 N et 2024 R
 - Les corrigés officiels de maths ne sont pas dans le dépôt : aucun plan ne dit « le corrigé accepte ». Les barèmes cités sont ceux de la marge des sujets.
 - Les notations $C_n^p$ et $A_n^p$ : ce sont celles des manuels marocains selon l'usage, sans source au dépôt **[À VÉRIFIER]**. Les sujets lus n'en impriment aucune. Le sujet écrit $p(A/B)$ : on écrit comme lui.
 - Le sens de la fonction de répartition, $p(X\le x)$ ou $p(X<x)$ : voir le plan 4.
+- **La longueur des leçons 3 et 5** : 40 étapes chacune, le haut de ce que font les plans récents. Une coupure est possible dans les deux (voir leur §8) : décision du propriétaire.
