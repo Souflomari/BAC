@@ -22,10 +22,10 @@ export function DenombrementPilote() {
       pourquoi={
         <>
           <li>
-            <b>Une question de Marrakech.</b> Des pompons de couleurs : tu paries sur leur nombre.
+            <b>Une question de Marrakech.</b> Des pompons de couleurs : tu paries sur leur nombre.
           </li>
           <li>
-            <b>Une seule grille.</b> Tu la remplis, tu la coupes, tu la plies : trois façons de compter.
+            <b>Une seule grille.</b> Tu la remplis, tu la coupes, tu la plies : trois façons de compter.
           </li>
           <li>
             <b>Une probabilité est une part.</b> Tu la lis sur la grille, avant d’écrire une formule.
