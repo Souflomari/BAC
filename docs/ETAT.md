@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-49 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+50 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -19,8 +19,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   - maths, 16 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
     denombrement (toutes filières, première des quatre leçons de probabilités) ;
-  - physique-chimie, 19 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
-    rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique, cinetique,
+  - physique-chimie, 20 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+    rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique, energie-ressort,
+    cinetique,
     transformations-non-totales, acides-bases, dosage, evolution-spontanee ;
   - SVT, 15 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A),
@@ -48,8 +49,8 @@ dit quand une leçon est finie.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC),
-   `dechets`, `eaux` et `climat` (SVT, filière PC), `oscillateur-elastique` (première de sept leçons sur la fin de la
-   mécanique) sont faites.
+   `dechets`, `eaux` et `climat` (SVT, filière PC), `oscillateur-elastique` et `energie-ressort` (les deux premières de sept
+   leçons sur la fin de la mécanique) sont faites.
    Les trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
    filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
    [climat](refonte/specs/air-climat-nucleaire.md) ; [ce que le bac demande](sujets/svt/matieres-organiques-pc.md),
@@ -65,7 +66,7 @@ dit quand une leçon est finie.
    24 décembre : des leçons en ligne en ont jusqu'à 53). Leurs sujets viennent du sas : un second lecteur ouvre chaque
    scan avant d'écrire. **Fin de la mécanique** : sept plans prêts, partis du
    [relevé de 87 sujets](sujets/pc/fin-mecanique-releve.md). L'ordre d'écriture :
-   [`oscillateur-elastique`](refonte/specs/oscillateur-elastique.md) (faite), [`energie-ressort`](refonte/specs/energie-ressort.md)
+   [`oscillateur-elastique`](refonte/specs/oscillateur-elastique.md) (faite), [`energie-ressort`](refonte/specs/energie-ressort.md) (faite)
    (ces deux-là valent aussi pour la SVT), [`rotation`](refonte/specs/rotation.md), [`pendules`](refonte/specs/pendules.md),
    [`energie-pendules`](refonte/specs/energie-pendules.md), [`ressort-incline`](refonte/specs/ressort-incline.md),
    [`atome`](refonte/specs/atome.md). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
