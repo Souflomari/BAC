@@ -519,7 +519,7 @@ export const EXERCICES = [
     titre: "Les idées du projectile en questions courtes",
     niveau: 1,
     capacites: CAP(["1.4.2.11", "1.4.2.12"], ["1.4.2.7", "1.4.2.8"]),
-    erreurs: ["la vitesse horizontale soutient la balle", "plus de vitesse, plus vite au sol", "l’élan du navire s’use en tombant", "la pierre est poussée vers l’avant", "vitesse verticale au sommet", "mouvement pris pour vertical", "a⃗ dans le sens de la vitesse", "la masse change la trajectoire", "vitesse nulle au sommet", "a⃗ nulle au sommet", "descente plus courte que la montée", "descente plus longue que la montée", "angle optimal le plus grand", "angle optimal le plus petit", "chute libre confondue avec chute verticale", "mouvement non plan"],
+    erreurs: ["la vitesse horizontale soutient la balle", "plus de vitesse, plus vite au sol", "l’élan du navire s’use en tombant", "la pierre est poussée vers l’avant", "vitesse verticale au sommet", "mouvement pris pour vertical", "a⃗ dans le sens de la vitesse", "la masse change la trajectoire", "vitesse nulle au sommet", "a⃗ nulle au sommet", "descente plus courte que la montée", "descente plus longue que la montée", "portée proportionnelle à l’angle", "angle optimal le plus petit", "chute libre confondue avec chute verticale", "mouvement non plan"],
     gen(h) {
       const m1 = h.pick([50, 100, 200]), m2 = m1 * h.pick([5, 10]);
       const banque = [
@@ -543,7 +543,7 @@ export const EXERCICES = [
             { t: "plus que la montée", fb: "Tu penses que la descente part d’une vitesse nulle et prend plus de temps. Elle regagne la vitesse verticale perdue en montant.", erreur: "descente plus longue que la montée" }], "la descente dure autant que la montée"),
         () => qcm(h, "À vitesse initiale fixée, on tire sous $30^\\circ$ puis sous $60^\\circ$. La portée sous $60^\\circ$ est…", "la même que sous $30^\\circ$",
           [{ t: "plus petite que sous $30^\\circ$", fb: "Tu penses qu’un tir plus tendu va toujours plus loin. La portée dépend de $\\sin 2\\alpha$, qui a la même valeur pour $30^\\circ$ et $60^\\circ$.", erreur: "angle optimal le plus petit" },
-            { t: "le double de celle sous $30^\\circ$", fb: "Tu as doublé la portée avec l’angle. Elle dépend de $\\sin 2\\alpha$, qui a la même valeur pour $30^\\circ$ et $60^\\circ$.", erreur: "angle optimal le plus grand" }], "α et 90° − α"),
+            { t: "le double de celle sous $30^\\circ$", fb: "Tu as doublé la portée avec l’angle. Elle dépend de $\\sin 2\\alpha$, qui a la même valeur pour $30^\\circ$ et $60^\\circ$.", erreur: "portée proportionnelle à l’angle" }], "α et 90° − α"),
         () => qcm(h, "Un projectile est « en chute libre » quand…", "seul son poids agit sur lui",
           [{ t: "il tombe verticalement", fb: "La chute libre n’impose pas une trajectoire verticale : un projectile lancé obliquement est en chute libre.", erreur: "chute libre confondue avec chute verticale" },
             { t: "sa vitesse est nulle au départ", fb: "Un projectile lancé avec une vitesse initiale est en chute libre tant qu’il n’est soumis qu’à son poids.", erreur: "chute libre confondue avec chute verticale" }], "la définition de la chute libre"),
