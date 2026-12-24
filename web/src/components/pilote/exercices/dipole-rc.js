@@ -512,6 +512,9 @@ export const EXERCICES = [
         correction: [
           { tex: `${T.charge ? "\\dfrac{u_C}{E} = 1 - e^{-" + T.n + "}" : "\\dfrac{u_C}{E} = e^{-" + T.n + "}"} \\approx ${num(part, 3)}\\ \\%`, r: T.charge ? "La part atteinte à la charge." : "La part qui reste à la décharge." },
           { tex: `5\\tau = 5 \\times ${num(tvA, 3)} = ${num(dur, 3)}\\ ${uTex(tU)}`, r: "La durée du régime transitoire." },
+          { t: `En régime permanent, $u_C$ ne varie plus : $\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = 0$.` },
+          { tex: `i = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = 0\\ ,\\ u_R = R\\,i = 0`, r: "Plus aucun courant ne circule." },
+          { tex: T.charge ? "u_C = E - u_R = E" : "u_C = -u_R = 0", r: T.charge ? "Le condensateur est chargé." : "Le condensateur est déchargé." },
         ],
       };
     },

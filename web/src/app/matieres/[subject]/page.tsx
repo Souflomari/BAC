@@ -2,8 +2,7 @@
  * Page matière — /matieres/[subject] (rapport 04 : G-04-008, G-04-014, ADR 0045).
  *
  * Catalogue des unités et chapitres d'une matière :
- *   - en-tête sobre avec la couverture réelle du cadre affichée une seule fois
- *     en `GeistMono` (`header [data-couverture]`, contrat `dom-truth.mjs:426`) ;
+ *   - en-tête sobre, avec la description et la couverture de la filière choisie (`ResumeMatiere`) ;
  *   - liste des unités et chapitres (`ChapterList`) : les leçons interactives
  *     d'abord (nombre d'exercices lu depuis `CATALOGUE`), le cours écrit ensuite.
  */
@@ -13,12 +12,13 @@ import { notFound } from "next/navigation";
 import { listNotions } from "@/lib/content";
 import { CATALOGUE } from "@/components/pilote/exercices/catalogue";
 
-import { getSubject, subjectChapterCount, subjectAvailableCount, SUBJECTS, type SubjectId } from "@/lib/curriculum";
+import { getSubject, SUBJECTS, type SubjectId } from "@/lib/curriculum";
 import { subjectLabel } from "@/lib/subjects";
 import { pilotesDeLUnite, pilotesDuChapitre, suitLesChapitres, type LeconPilote } from "@/lib/pilotes";
 import { PageShell } from "@/components/ui/PageShell";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ChapterList, type UnitView } from "@/components/curriculum/ChapterList";
+import { ResumeMatiere } from "@/components/curriculum/ResumeMatiere";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
 
@@ -85,15 +85,6 @@ export default function SubjectPage({ params }: { params: { subject: string } })
     }),
   }));
 
-  const total = subjectChapterCount(subject);
-  const available = subjectAvailableCount(subject, builtIds);
-  const metaLine =
-    total === 0
-      ? "0 chapitre publié"
-      : available === total
-        ? `${total} chapitre${total > 1 ? "s" : ""}`
-        : `${available}/${total} chapitres disponibles`;
-
   return (
     <PageShell epreuves={manifesteEpreuves()} notions={manifestePourHeader()} width="page">
       <header className="mb-8 bp-medium:mb-10">
@@ -104,40 +95,8 @@ export default function SubjectPage({ params }: { params: { subject: string } })
           <h1 className="min-w-0 break-words font-display text-h1 bp-medium:text-display font-bold text-primary">
             {subjectLabel(subject.id)}
           </h1>
-          <p className="mt-3 text-lead text-secondary">
-            {subject.blurb}
-          </p>
-          <p className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-caption text-secondary">
-            <span>2ᵉ Bac · Sciences</span>
-            <span aria-hidden="true" className="text-tertiary">·</span>
-            {/* L'attribut garde la fraction machine (balayage dom-truth) et la
-                police GeistMono (dom-truth.mjs:426) — affiché une seule fois. */}
-            <span data-couverture={`${available}/${total}`} className="tnum whitespace-nowrap text-primary">
-              {metaLine}
-            </span>
-            {total > 0 && (
-              <>
-                <span aria-hidden="true" className="text-tertiary">·</span>
-                <span className="tnum whitespace-nowrap">
-                  {subject.units.length} {subject.units.length > 1 ? "unités" : "unité"}
-                </span>
-              </>
-            )}
-          </p>
         </div>
-
-        {total > 0 && available < total && (
-          <div
-            className="mt-5 h-1 max-w-[420px] overflow-hidden bg-surface-container-lowest"
-            role="img"
-            aria-label={`${available} chapitres disponibles sur ${total}`}
-          >
-            <div
-              className="h-full bg-accent"
-              style={{ width: `${Math.round((available / Math.max(total, 1)) * 100)}%` }}
-            />
-          </div>
-        )}
+        <ResumeMatiere subject={subject.id} construits={[...metaBySlug.keys()]} />
         <div aria-hidden="true" className="mt-6 h-0.5 bg-accent" />
       </header>
 

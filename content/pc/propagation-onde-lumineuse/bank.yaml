@@ -229,6 +229,7 @@ entries:
       [[figure:2021-n-x2-figure-1]]
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,25 pt)** Choisir parmi les propositions suivantes, celle qui est juste. L'expérience précédente montre que la lumière blanche :
 

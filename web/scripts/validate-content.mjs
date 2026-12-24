@@ -285,7 +285,7 @@ const SOURCING_STATUSES = new Set(["sourced", "unsourced", "not-applicable"]);
 /** Les clés d'une banque que `web/src/lib/content.ts` lit (et `sourcing`, qui reste côté auteur). */
 const CLES_BANQUE = {
   entree: new Set(["id", "title", "source", "bareme_total", "duration_min", "sourcing", "intro", "note_maison", "examen_seul", "questions"]),
-  question: new Set(["id", "part", "part_officiel", "stem", "reasoning", "steps", "corrige_officiel", "points", "revoir"]),
+  question: new Set(["id", "part", "part_officiel", "stem", "reasoning", "steps", "corrige_officiel", "points", "numero", "revoir"]),
 };
 const SOURCE_YEAR_RE = /(19|20)\d{2}/;
 const SOURCE_SESSION_RE = /normale|rattrapage/;

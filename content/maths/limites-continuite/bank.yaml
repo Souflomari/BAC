@@ -113,6 +113,7 @@ entries:
       On considère la fonction numérique $g$ définie sur $]0,+\infty[$ par $g(x) = 2\sqrt{x} - 2 - \ln x$
     questions:
       - id: q1a
+        numero: "1-a"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $g'(x) = \dfrac{\sqrt{x} - 1}{x}$
         reasoning: |-
@@ -125,6 +126,7 @@ entries:
           - math: 'g''(x) = \dfrac{\sqrt{x}}{x} - \dfrac{1}{x} = \dfrac{\sqrt{x}-1}{x}'
             note: "On regroupe sur le même dénominateur x : c'est exactement le résultat annoncé."
       - id: q1b
+        numero: "1-b"
         stem: |-
           **(0,5 pt)** Montrer que $g$ est croissante sur $[1,+\infty[$
         reasoning: |-
@@ -137,6 +139,7 @@ entries:
           - math: 'g''(x) = \dfrac{\sqrt{x}-1}{x} \ge 0 \ \text{sur}\ [1,+\infty[ \implies g \ \text{croissante sur}\ [1,+\infty['
             note: "Numérateur positif ou nul, dénominateur strictement positif : le quotient est positif ou nul, donc g est croissante (règle du signe de la dérivée, hors du corps de cette leçon)."
       - id: q1c
+        numero: "1-c"
         stem: |-
           **(0,5 pt)** en déduire que pour tout $x$ de $[1,+\infty[$, $0 \le \ln x \le 2\sqrt{x}$ *(remarquer que $2\sqrt{x} - 2 \le 2\sqrt{x}$)*
         reasoning: |-
@@ -153,6 +156,7 @@ entries:
           - math: '0 \le \ln x \le 2\sqrt{x} \quad \text{sur}\ [1,+\infty['
             note: "On enchaîne les deux inégalités ; la borne inférieure ln x supérieur ou égal à 0 vient de la croissance du logarithme (ln 1 = 0), un résultat de la fonction logarithme."
       - id: q1d
+        numero: "1-d"
         stem: |-
           **(1 pt)** Montrer que pour tout $x$ de $[1,+\infty[$, $0 \le \dfrac{(\ln x)^3}{x^2} \le \dfrac{8}{\sqrt{x}}$ et en déduire $\displaystyle\lim_{x \to +\infty} \dfrac{(\ln x)^3}{x^2}$
         reasoning: |-
@@ -171,6 +175,7 @@ entries:
           - math: '\lim_{x\to+\infty} \dfrac{(\ln x)^3}{x^2} = 0'
             note: "Théorème des gendarmes : une expression coincée entre deux bornes qui tendent vers la même limite tend elle aussi vers cette limite (croissances comparées : ln x est négligeable devant x carré)."
       - id: q2a
+        numero: "2-a"
         stem: |-
           **(0,75 pt)** Montrer que la fonction $G : x \mapsto x\left(-1 + \dfrac{4}{3}\sqrt{x} - \ln x\right)$ est une primitive de $g$ sur $]0,+\infty[$
         reasoning: |-
@@ -185,6 +190,7 @@ entries:
           - math: 'G''(x) = \left(-1+2\sqrt{x}\right)-\left(\ln x+1\right) = 2\sqrt{x}-2-\ln x = g(x)'
             note: "On assemble les deux dérivées : on retrouve exactement g(x). G est donc une primitive de g sur l'intervalle donné."
       - id: q2b
+        numero: "2-b"
         stem: |-
           **(0,75 pt)** Calculer l'intégrale $\displaystyle\int_1^4 g(x)\,dx$
         reasoning: |-
@@ -230,6 +236,7 @@ entries:
       **Fonctions numériques**
     questions:
       - id: q1a
+        numero: "1-a"
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{R}$ l'équation : $e^{2x} - 4e^x + 3 = 0$
         reasoning: |-
@@ -248,6 +255,7 @@ entries:
           - math: 'S = \{0\,;\ \ln 3\}'
             note: "Les deux solutions de l'équation."
       - id: q1b
+        numero: "1-b"
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{R}$ l'inéquation : $e^{2x} - 4e^x + 3 \le 0$
         reasoning: |-
@@ -264,6 +272,7 @@ entries:
           - math: 'S = [0,\ \ln 3]'
             note: "Ensemble solution de l'inéquation."
       - id: q1c
+        numero: "1-c"
         stem: |-
           **(0,5 pt)** Calculer $\displaystyle\lim_{x \to 0} \dfrac{e^{2x} - 4e^x + 3}{e^{2x} - 1}$
         reasoning: |-
@@ -282,6 +291,7 @@ entries:
           - math: '\lim_{x\to 0} \dfrac{e^{2x}-4e^x+3}{e^{2x}-1} = -1'
             note: "Résultat final de la limite."
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Montrer que l'équation $e^{2x} + e^x + 4x = 0$ admet une solution dans l'intervalle $[-1, 0]$
         reasoning: |-

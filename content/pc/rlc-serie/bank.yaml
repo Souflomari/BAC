@@ -187,6 +187,7 @@ entries:
       **La bascule.** En position (1), le condensateur se chargeait sous la tension du générateur. En position (2), il se retrouve seul avec la bobine, dont la résistance est négligeable.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,25 pt)** Montrer que l'équation différentielle vérifiée par la tension $u_c(t)$ aux bornes du condensateur s'écrit : $\dfrac{d^{2}u_c}{dt^{2}} + \dfrac{1}{LC}\, u_c = 0$.
         reasoning: |-
@@ -201,6 +202,7 @@ entries:
           - math: '\boxed{\frac{d^2u_c}{dt^2} + \frac{1}{LC}\,u_c = 0}'
             note: "Substitution dans la loi des mailles et division par LC : la forme demandée."
       - id: q2a
+        numero: "2"
         stem: |-
           **(0,5 pt)** L'une des trois courbes (a), (b) ou (c) de la figure 3 représente, pour cette expérience, l'évolution de la tension $u_c(t)$.
 
@@ -212,6 +214,7 @@ entries:
 
           La courbe **(b)** représente $u_c(t)$ : amplitude constante (cohérent avec l'équation idéale, sans terme d'amortissement) et départ à l'extremum $+10\ \text{V}$ (cohérent avec la charge maximale acquise avant la bascule de $K$).
       - id: q2b
+        numero: "2-2"
         stem: |-
           **(0,25 pt)** Trouver la période propre $T_0$ de l'oscillateur LC.
         reasoning: |-
@@ -219,6 +222,7 @@ entries:
 
           $$T_0 \approx 20\ \text{ms}$$
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Déterminer l'inductance $L$ de la bobine. (On prend $\pi^{2} = 10$).
         reasoning: |-
@@ -231,6 +235,7 @@ entries:
           - math: '\boxed{L = 1\ \text{H}}'
             note: "Valeur ronde, cohérente avec l'ordre de grandeur d'une bobine de ce type de montage bac."
       - id: q4a
+        numero: "4"
         stem: |-
           **(0,5 pt)** À l'aide de la courbe représentant l'évolution de la tension $u_c(t)$ pour cette expérience, trouver l'énergie totale $E_t$ du circuit.
         reasoning: |-
@@ -241,6 +246,7 @@ entries:
           - math: '\boxed{E_t = 5\times10^{-4}\ \text{J}}'
             note: "Application numérique, avec C = 10 microF (Partie I) et U0 = 10 V (amplitude lue sur la courbe b)."
       - id: q4b
+        numero: "4-2"
         stem: |-
           **(0,5 pt)** En déduire l'énergie magnétique $E_{m1}$ emmagasinée dans la bobine à l'instant $t_1 = 12\ \text{ms}$.
         reasoning: |-
@@ -300,11 +306,13 @@ entries:
       Après fermeture du circuit, on visualise, à l'aide d'un système d'acquisition informatisé, des oscillations pseudopériodiques représentant les variations de la charge $q(t)$ du condensateur.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,25 pt)** Pourquoi observe-t-on des oscillations pseudopériodiques ?
         reasoning: |-
           Le chapitre 4 pose exactement cette question, et la réponse est celle du chapitre 5 : la bobine a une résistance propre $r$ non nulle (elle n'est pas idéale) — $r$ dissipe de l'énergie par effet Joule à chaque cycle (chapitre 4, « R est le frein »), donc l'amplitude des oscillations décroît d'un cycle à l'autre. C'est précisément la signature du régime pseudo-périodique (chapitre 5) : oscillations présentes, mais amplitude qui s'amortit progressivement.
       - id: q2a
+        numero: "2"
         stem: |-
           **(0,5 pt)** Pour obtenir des oscillations électriques entretenues, un générateur $G$ délivrant une tension proportionnelle à l'intensité du courant $u_G(t) = k\, i(t)$ est inséré en série dans le circuit précédent. Établir l'équation différentielle vérifiée par la charge $q(t)$.
         reasoning: |-
@@ -317,6 +325,7 @@ entries:
           - math: '\boxed{L\frac{d^2q}{dt^2} + (r-k)\frac{dq}{dt} + \frac{q}{C} = 0}'
             note: "Même structure qu'au chapitre 8, avec r à la place de R (seule résistance ici)."
       - id: q2b
+        numero: "2-2"
         stem: |-
           **(0,25 pt)** En ajustant le paramètre $k$ sur la valeur $k = 5$ (exprimée dans le système d'unités international), les oscillations deviennent sinusoïdales (figure 6). Déterminer la valeur de $r$.
 
@@ -329,6 +338,7 @@ entries:
           - math: '\boxed{r = 5\ \Omega}'
             note: "Application numérique directe, k = 5 SI étant donné par l'énoncé."
       - id: q2c
+        numero: "2-3"
         stem: |-
           **(0,75 pt)** En exploitant la courbe de la figure 6, trouver la valeur de l'inductance $L$ de la bobine.
         reasoning: |-
@@ -405,6 +415,7 @@ entries:
       **La bobine précédente.** C'est celle de la partie I du même exercice (réponse d'un dipôle RL à un échelon de tension). On y a établi son inductance $L = 1\ \text{H}$ et sa résistance $r = 10\ \Omega$ : les questions sur $C$, $k_0$ et l'énergie s'en servent.
     questions:
       - id: q1a
+        numero: "1 (partie II)"
         stem: |-
           **(0,25 pt)** Quel est le régime d'oscillation mis en évidence par la courbe de la figure 4 ?
         reasoning: |-
@@ -412,6 +423,7 @@ entries:
 
           Le régime est **pseudo-périodique**.
       - id: q1b
+        numero: "2 (partie II)"
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par la tension $u_c(t)$.
         reasoning: |-
@@ -426,6 +438,7 @@ entries:
           - math: '\boxed{\frac{d^2u_c}{dt^2} + \frac{R+r}{L}\frac{du_c}{dt} + \frac{1}{LC}\,u_c = 0}'
             note: "Division par LC ; forme standard du cas amorti (chapitre 6), R+r jouant le rôle de la résistance totale."
       - id: q1c
+        numero: "3 (partie II)"
         stem: |-
           **(0,5 pt)** Sachant que la pseudopériode est égale à la période propre, trouver la capacité $C$ du condensateur. (On prend : $\pi^{2} = 10$).
         reasoning: |-
@@ -440,6 +453,7 @@ entries:
           - math: '\boxed{C = 2{,}5\ \mu\text{F}}'
             note: "Valeur ronde, cohérente avec les autres sujets."
       - id: q2a
+        numero: "1 (partie III)"
         stem: |-
           **III - Entretien des oscillations dans un circuit RLC série**
 
@@ -462,6 +476,7 @@ entries:
           - math: '\boxed{k_0 = 100\ \text{(unités SI)}}'
             note: "k0 est homogène à une résistance (u_G = k.i), donc s'exprime en ohms."
       - id: q2b
+        numero: "2 (partie III)"
         stem: |-
           **(0,75 pt)** Sachant que l'expression de l'intensité $i(t)$ dans le circuit s'écrit ainsi : $i(t) = I_m\cos\!\left(\dfrac{2\pi}{T_0}\, t + \varphi\right)$, déterminer les valeurs de $I_m$, $T_0$ et $\varphi$.
         reasoning: |-
@@ -476,6 +491,7 @@ entries:
           - math: '\boxed{\varphi = \frac{\pi}{2}}'
             note: "Seul phi = pi/2 donne à la fois cos(phi)=0 et une pente négative à l'origine (phi = -pi/2 donnerait une pente positive)."
       - id: q2c
+        numero: "3 (partie III)"
         stem: |-
           **(0,5 pt)** Déterminer l'énergie totale $E_t$ du circuit.
         reasoning: |-
@@ -486,6 +502,7 @@ entries:
           - math: '\boxed{E_t \approx 3{,}2\times10^{-5}\ \text{J}}'
             note: "Application numérique."
       - id: q2d
+        numero: "4 (partie III)"
         stem: |-
           **(0,5 pt)** Trouver l'énergie électrique $E_{e1}$ emmagasinée dans le condensateur à l'instant $t_1 = 16\ \text{ms}$.
         reasoning: |-
@@ -574,6 +591,7 @@ entries:
       **La lecture de $Q_m$.** Seules les valeurs $72$, $0$ et $-72$ sont chiffrées sur la figure 4, mais les grands traits sont réguliers : le trait suivant vaut $144\ \mu\text{C}$.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,25 pt)** Préciser, parmi les trois régimes d'oscillations, le régime mis en évidence par la courbe de la figure 4.
         reasoning: |-
@@ -581,6 +599,7 @@ entries:
 
           Le régime est **périodique**.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par la charge $q(t)$ du condensateur.
         reasoning: |-
@@ -593,6 +612,7 @@ entries:
           - math: '\boxed{L\frac{d^2q}{dt^2} + \frac{q}{C} = 0}'
             note: "Substitution dans la loi des mailles et regroupement : forme standard du cas idéal (chapitre 3)."
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Trouver l'expression de la période propre $T_0$ de l'oscillateur en fonction de $L$ et de $C$ pour que l'expression $q(t) = Q_m \cos\!\left(\dfrac{2\pi}{T_0}\,t\right)$ soit solution de cette équation différentielle.
         reasoning: |-
@@ -605,6 +625,7 @@ entries:
           - math: '\boxed{T_0 = 2\pi\sqrt{LC}}'
             note: "On isole T0 : même expression qu'au chapitre 3, retrouvée ici par la même méthode de substitution."
       - id: q4
+        numero: "4"
         stem: |-
           **(0,25 pt)** Déterminer graphiquement la valeur de $T_0$.
         reasoning: |-
@@ -612,6 +633,7 @@ entries:
 
           $$T_0 = 21\ \text{ms}$$
       - id: q5
+        numero: "5"
         stem: |-
           **(0,5 pt)** En déduire la valeur de $L$. (on prend $\pi^{2} = 10$).
         reasoning: |-
@@ -676,6 +698,7 @@ entries:
       **Les composants précédents.** Le condensateur ($C = 100\ \mu\text{F}$) vient de la partie I du même exercice, la bobine ($L = 0{,}51\ \text{H}$, $r = 5\ \Omega$) de la partie II.
     questions:
       - id: q1
+        numero: "1"
         stem: |-
           **(0,5 pt)** Affecter chaque courbe à la résistance qui lui correspond.
         reasoning: |-
@@ -692,6 +715,7 @@ entries:
 
           **Le piège de cette question.** Ne cherche pas à départager les deux courbes sur leur **période** : elles ont exactement la même. Les extrema de (a) et ceux de (b) tombent aux mêmes dates ($\approx 22$, $45$, $67\ \text{ms}$) — c'est visible directement sur la figure 5. Le rythme est fixé par $L$ et $C$, jamais par $R$ (chapitre 4, chapitre 7 étape 4) ; $R$ ne contrôle que la vitesse d'extinction. Un élève qui répond « (b) a une période plus courte donc sa résistance est plus grande » invente une différence que le graphe ne montre pas.
       - id: q2
+        numero: "2"
         stem: |-
           **(0,5 pt)** Déterminer, graphiquement, la pseudopériode $T$ des oscillations obtenues avec la résistance $R_3$. Vérifier que cette pseudopériode est approximativement égale à la période propre $T_0$ du circuit idéal LC.
         reasoning: |-
@@ -725,6 +749,7 @@ entries:
 
           **Les deux pièges de cette question.** Le premier est de mesurer $T$ entre un maximum et le minimum qui suit : sur la figure 5, cet écart vaut $22{,}5\ \text{ms}$ — c'est $T/2$, la moitié de la réponse. Une pseudopériode se lit toujours entre deux extrema **de même sens**. Le second est de croire que $T = T_0$ en général : c'est faux, et l'énoncé prend soin d'écrire « approximativement ». L'égalité n'est approchée que tant que l'amortissement reste faible — applique-la à la courbe (b), fortement amortie, et tu sors du domaine de validité.
       - id: q3
+        numero: "3"
         stem: |-
           **(0,5 pt)** Les courbes de la figure 6 représentent, pour la résistance $R_3$, l'évolution de l'énergie électrique $E_e(t)$ emmagasinée dans le condensateur ainsi que l'évolution de l'énergie magnétique $E_m(t)$ emmagasinée dans la bobine.
 
@@ -829,6 +854,7 @@ entries:
       **La figure 1.** Elle appartient à la section 1 du même exercice (réponse d'un dipôle RC à un échelon de tension) : en position (1), le condensateur se charge sous $E = 12\ \text{V}$ ; en position (2), il est relié à la bobine seule. Le condensateur « totalement chargé » porte donc une tension de $12\ \text{V}$ à $t = 0$.
     questions:
       - id: q1
+        numero: "2-1-1"
         stem: |-
           **(0,25 pt)** Montrer que l'équation différentielle vérifiée par la tension $u_C(t)$ s'écrit sous la forme : $\dfrac{d^2u_C}{dt^2} + \dfrac{1}{LC}u_C = 0$.
         reasoning: |-
@@ -843,6 +869,7 @@ entries:
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{1}{LC}\,u_C = 0}'
             note: "Substitution dans la loi des mailles et division par LC : la forme demandée."
       - id: q2
+        numero: "2-1-2"
         stem: |-
           **(0,5 pt)** Choisir, parmi les courbes $(C_1)$, $(C_2)$ et $(C_3)$ de la figure 3, la courbe qui représente l'évolution de la tension $u_C(t)$. Justifier votre réponse.
 
@@ -852,6 +879,7 @@ entries:
 
           La courbe **$(C_1)$** représente $u_C(t)$ : amplitude constante (cohérent avec l'équation idéale) et amplitude $12\ \text{V}$ (cohérent avec $U_0 = E$).
       - id: q3
+        numero: "2-1-3-a"
         stem: |-
           **(0,5 pt)** La solution de l'équation différentielle précédente est : $u_C(t) = U_0\cos\!\left(\dfrac{2\pi}{T_0}t\right)$ où $U_0$ est la valeur maximale de la tension et $T_0$ la période propre des oscillations. Trouver l'expression de $T_0$ en fonction de $L$ et $C$.
         reasoning: |-
@@ -864,6 +892,7 @@ entries:
           - math: '\boxed{T_0 = 2\pi\sqrt{LC}}'
             note: "On isole T0 : même expression qu'au chapitre 3."
       - id: q4
+        numero: "2-1-3-b"
         stem: |-
           **(0,5 pt)** Montrer que la valeur de l'inductance est : $L = 0{,}05\ \text{H}$. (on prend $\pi^2 = 10$).
         reasoning: |-
@@ -878,6 +907,7 @@ entries:
           - math: '\boxed{L = 0{,}05\ \text{H}}'
             note: "Valeur ronde ; confirme rétroactivement que la lecture T0 = 10 ms était la bonne (elle redonne exactement la période mesurée sur C1)."
       - id: q5
+        numero: "2-2-1"
         stem: |-
           **2.2. Deuxième cas :**
 
@@ -892,6 +922,7 @@ entries:
           - math: '\boxed{E_t = \frac{1}{2}C\,u_C(t)^2 + \frac{1}{2}L\,i(t)^2}'
             note: "Somme des deux énergies stockées à l'instant t (chapitre 2), valable dans les deux cas ; seule la constance de cette somme diffère entre le cas idéal et le cas amorti."
       - id: q6
+        numero: "2-2-2"
         stem: |-
           **(0,75 pt)** En exploitant les courbes de la figure 4, trouver l'énergie $\Delta E$ dissipée dans le circuit entre les instants $t_0 = 0$ et $t_1 = 9\ \text{ms}$.
         reasoning: |-
@@ -1147,6 +1178,7 @@ entries:
       **Le piège de la figure 4.** Les deux flèches donnent l'échelle des axes : chacune couvre une seule division. La flèche « $0{,}5\ \text{ms}$ » n'est pas une période.
     questions:
       - id: q1
+        numero: "2-1"
         stem: |-
           **(0,25 pt)** Établir l'équation différentielle vérifiée par la tension $u_C(t)$ entre les bornes du condensateur.
         reasoning: |-
@@ -1159,6 +1191,7 @@ entries:
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{1}{LC}\,u_C = 0}'
             note: "Forme standard du cas idéal (chapitre 3)."
       - id: q2
+        numero: "2-2-1"
         stem: |-
           La courbe de la figure 4 représente les variations de la tension $u_C(t)$ en fonction du temps.
 
@@ -1177,6 +1210,7 @@ entries:
           - math: '\boxed{C = 0{,}1\ \mu\text{F}}'
             note: "Valeur ronde, cohérente avec les autres sujets."
       - id: q3
+        numero: "2-2-2"
         stem: |-
           **(0,75 pt)** Trouver l'énergie magnétique $E_m$ emmagasinée dans la bobine à l'instant $t = 1{,}8\ \text{ms}$.
         reasoning: |-
@@ -1482,11 +1516,13 @@ entries:
       [[figure:2024-n-x4-figure-2]]
     questions:
       - id: q1
+        numero: "1-1"
         stem: |-
           **(0,25 pt)** Expliquer de point de vue énergétique l'amortissement observé des oscillations dans le circuit.
         reasoning: |-
           Même réponse qu'à la question 1 du sujet 2018, et le cœur du chapitre 4 : ce circuit comporte deux éléments résistifs — le conducteur ohmique $R_0$ ET la résistance propre $r$ de la bobine — qui dissipent tous deux de l'énergie par effet Joule à chaque passage de courant ($P = Ri^2 > 0$, toujours positive, chapitre 4 : « R est le frein »). L'énergie totale du circuit (chapitre 2) diminue donc à chaque cycle, ce qui se traduit par une amplitude qui décroît d'une oscillation à l'autre — la signature même du régime pseudo-périodique (chapitre 5).
       - id: q2
+        numero: "1-2"
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par la tension $u_C(t)$ aux bornes du condensateur.
         reasoning: |-
@@ -1501,11 +1537,13 @@ entries:
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{R_0+r}{L}\frac{du_C}{dt} + \frac{1}{LC}\,u_C = 0}'
             note: "Division par LC ; forme standard du cas amorti (chapitre 6), R0+r jouant le rôle de la résistance totale."
       - id: q3
+        numero: "1-3"
         stem: |-
           **(0,5 pt)** Indiquer, en justifiant, dans quel dipôle est principalement emmagasinée l'énergie totale de l'oscillateur à l'instant $t_1$ puis à l'instant $t_2$ (figure 2).
         reasoning: |-
           C'est exactement la mise en garde du chapitre 2 (« arrête-toi — qui stocke quoi, à quel instant ? ») : condensateur et bobine ne stockent jamais leur maximum au même instant, ils sont en opposition de phase. $t_1$ est un passage par zéro de $u_C$ : le condensateur est vide, $E_C = 0$ — toute l'énergie restante est donc dans la **bobine** (magnétique). $t_2$ est un extremum de $u_C$ : le courant y est nul (chapitre 2, un extremum de tension coïncide avec un zéro de courant), donc $E_L = 0$ — toute l'énergie restante est dans le **condensateur** (électrique). C'est précisément le motif du pendule d'énergie du chapitre 2, transposé au régime amorti : l'échange $E_C \leftrightarrow E_L$ continue à l'intérieur de chaque cycle, même si l'enveloppe totale décroît.
       - id: q4
+        numero: "1-4"
         stem: |-
           **(0,75 pt)** Calculer $E_j = |\Delta E_t|$ l'énergie dissipée par effet Joule dans le circuit entre les instants $t = 0$ et $t = t_2$.
         reasoning: |-
@@ -1866,6 +1904,7 @@ entries:
       **Le piège de la figure 3.** La double flèche « $7\times10^{-5}\ \text{s}$ » couvre une seule division : c'est l'étalon de l'axe des temps, pas la pseudo-période. La pseudo-période se lit entre deux maxima consécutifs, soit quatre divisions.
     questions:
       - id: q1
+        numero: "2-1"
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par $u_C(t)$.
         reasoning: |-
@@ -1878,6 +1917,7 @@ entries:
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{r}{L}\frac{du_C}{dt} + \frac{1}{LC_0}\,u_C = 0}'
             note: "Division par LC0 ; forme standard du cas amorti (chapitre 6), r jouant seul le rôle de la résistance totale."
       - id: q2
+        numero: "2-2-1"
         stem: |-
           **(0,5 pt)** En exploitant la courbe de la figure 3, déterminer la valeur de la pseudopériode des oscillations.
         reasoning: |-
@@ -1888,6 +1928,7 @@ entries:
           - math: '\boxed{T = 2{,}8\times10^{-4}\ \text{s}}'
             note: "Pseudo-période ; cohérente avec T0 = 2 pi sqrt(L C0) = 2,81e-4 s (L=2mH, Partie 3 du même sujet ; C0=1 microF, Partie 1)."
       - id: q3
+        numero: "2-2-2"
         stem: |-
           **(0,5 pt)** En exploitant la courbe de la figure 3, déterminer le signe de l'intensité du courant $i$ entre l'instant $t_A$ et l'instant $t_B$.
         reasoning: |-
@@ -1895,6 +1936,7 @@ entries:
 
           Le courant $i$ est **négatif** entre $t_A$ et $t_B$.
       - id: q4
+        numero: "2-3"
         stem: |-
           **(0,5 pt)** Montrer que : $\dfrac{dE_T}{dt} = -r \cdot i^2$, avec $E_T$ l'énergie totale du circuit à un instant $t$.
         reasoning: |-
@@ -1911,6 +1953,7 @@ entries:
           - math: '\boxed{\frac{dE_T}{dt} = -r\,i^2}'
             note: "Le terme u_C i se simplifie exactement : il ne reste que la dissipation par effet Joule dans r."
       - id: q5
+        numero: "2-4"
         stem: |-
           **(0,5 pt)** Calculer $|E_{th}|$ l'énergie dissipée par effet Joule dans le circuit entre les instants $t = 0$ et $t = t_A$.
         reasoning: |-

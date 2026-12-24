@@ -86,21 +86,24 @@ export function PiloteCoquille({
         </div>
       </div>
       <div className="pilote-main">
-        <section className="stage-wrap" aria-label="Scène animée">
-          <div className="plaque" id="plaque" />
-          <svg
-            data-pilote-scene=""
-            viewBox="0 0 1000 720"
-            preserveAspectRatio="xMidYMid meet"
-            role="img"
-            aria-label={sceneLabel}
-          />
-          <div className="stage-foot">
-            <button type="button" className="rejouer" id="rejouer" {...attente}>
-              ↺ Rejouer l’étape
-            </button>
-          </div>
-        </section>
+        {/* sans effet d’ordinaire (display: contents) : le cadre où la scène défile quand la page est agrandie à 200 % */}
+        <div className="scene-cadre">
+          <section className="stage-wrap" aria-label="Scène animée">
+            <div className="plaque" id="plaque" />
+            <svg
+              data-pilote-scene=""
+              viewBox="0 0 1000 720"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label={sceneLabel}
+            />
+            <div className="stage-foot">
+              <button type="button" className="rejouer" id="rejouer" {...attente}>
+                ↺ Rejouer l’étape
+              </button>
+            </div>
+          </section>
+        </div>
         <aside className="script" id="script">
           {/* le compteur : discret, en tête du texte ; `#count` garde la phrase entière pour les
               lecteurs d'écran et pour le parcours automatique */}
