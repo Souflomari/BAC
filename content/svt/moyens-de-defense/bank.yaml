@@ -1323,3 +1323,229 @@ entries:
           **Pour ne plus confondre :** le virus est **dehors** → anticorps. Le virus est **dedans** → LTc.
 
           **Le piège :** écrire que l'anticorps **tue** le virus. Il le bloque et le signale. C'est le phagocyte qui le détruit.
+
+  # 2026 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2026-normale-filiere-svt.md.
+  - id: bk-2026-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      ***Il est permis d'utiliser la calculatrice non programmable***
+    examen_seul: true
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière SVT, code NS 32F, pages imprimées 14/2 et 14/3 (https://www.svtsciences.com/2026/06/bacsvtbiof2026.html, scan relayé, page de garde absente) ;
+        corrigé RB 32F, page 1 sur 5 (même page de relais). Scans sans texte, lus à l'œil. Barème : I 1 (0,5 + 0,5) + II 2 (0,5 x 4) + III 1 (0,25 x 4) +
+        IV 1 (0,25 x 4) = 5. Le tableau du II et la liste du III sont servis proposition par proposition. « Payer » (pour Peyer) est
+        l'orthographe du sujet.
+    questions:
+      - id: I-1
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **I. 1. Citez** deux types de cellules qui interviennent dans la réponse immunitaire non spécifique. **(0.5 pt)**
+        corrige_officiel: |-
+          **1. Deux types de cellules qui interviennent dans la réponse immunitaire non spécifique :** **0,5pt**
+
+          - Les macrophages.
+          - Les polynucléaires (neutrophiles).
+        reasoning: |-
+          « Non spécifique » veut dire : la même réponse contre tous les intrus. Cherche donc les cellules qui **mangent** sans choisir, les **phagocytes** :
+
+          - les **macrophages**, dans les tissus ;
+          - les **polynucléaires neutrophiles**, qui arrivent par le sang.
+
+          **Le piège :** citer un lymphocyte B ou un lymphocyte T. Chacun ne reconnaît qu'un seul antigène : c'est la réponse **spécifique**.
+      - id: I-2
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **2. Citez** deux rôles du système du complément. **(0.5 pt)**
+        corrige_officiel: |-
+          **2. Deux rôles du système du complément parmi :** **0,5pt**
+
+          - Formation du CAM et lyse des agents pathogènes ;
+          - Facilitation de la phagocytose (opsonisation) ;
+          - Attraction des phagocytes (C3a et C5a).
+        reasoning: |-
+          Le **complément** est un groupe de protéines du sang. Une fois activé, il fait trois choses. Deux suffisent :
+
+          1. **percer** : des protéines s'assemblent en un tube, le **complexe d'attaque membranaire** (CAM). Il troue la membrane du microbe, qui éclate ;
+          2. **marquer** : des protéines se collent sur le microbe. Le phagocyte l'attrape mieux : c'est l'**opsonisation** ;
+          3. **appeler** : de petits morceaux (C3a, C5a) attirent les phagocytes.
+
+          **Le piège :** écrire « il aide à la défense ». C'est trop vague. Dis ce qu'il **fait** au microbe ou au phagocyte.
+      - id: II-1
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule proposition correcte. **Recopiez,** sur votre feuille de réponses, les couples : (1,…) ; (2,…) ; (3,…) ; (4,…) et **adressez** à chaque numéro la lettre qui correspond à la proposition correcte. **(2 pts)**
+
+          **1. Les organes lymphoïdes centraux sont :**
+
+          **a-** Les plaques de Payer et le thymus.
+
+          **b-** Les ganglions lymphatiques et le thymus.
+
+          **c-** La moelle osseuse et le thymus.
+
+          **d-** La rate et les ganglions lymphatiques.
+        corrige_officiel: |-
+          (1, c) — **0,5pt**
+        reasoning: |-
+          Un organe lymphoïde **central** est l'endroit où les lymphocytes **naissent** ou **mûrissent**. Il n'y en a que deux :
+
+          - la **moelle osseuse** : tous y naissent, et les lymphocytes B y mûrissent ;
+          - le **thymus** : les lymphocytes T y mûrissent.
+
+          Réponse **c**.
+
+          La rate, les ganglions et les plaques de Peyer sont **périphériques** : les lymphocytes déjà mûrs y rencontrent l'antigène.
+
+          **Le piège :** voir « thymus » et cocher a ou b. Il faut que les **deux** organes soient centraux.
+      - id: II-2
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **2. Par rapport à la réponse immunitaire primaire, la réponse secondaire est :**
+
+          **a-** Moins rapide et plus forte.
+
+          **b-** Moins rapide et moins forte.
+
+          **c-** Plus rapide et plus forte.
+
+          **d-** Plus rapide et moins forte.
+        corrige_officiel: |-
+          (2, c) — **0,5pt**
+        reasoning: |-
+          Au premier contact, le corps garde des **lymphocytes mémoire**. Ils sont nombreux et déjà prêts.
+
+          Au deuxième contact avec le **même** antigène :
+
+          - ils démarrent tout de suite : la réponse est **plus rapide** ;
+          - ils sont plus nombreux : la réponse est **plus forte**.
+
+          Réponse **c**. C'est le principe du vaccin.
+      - id: II-3
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **3. Le complexe immun se forme par liaison entre :**
+
+          **a-** Les anticorps et le complément.
+
+          **b-** Les anticorps et l'antigène.
+
+          **c-** Les antigènes et le complément.
+
+          **d-** Les lymphocytes Tc et l'antigène.
+        corrige_officiel: |-
+          (3, b) — **0,5pt**
+        reasoning: |-
+          Un **complexe immun**, c'est un **anticorps** accroché à **son antigène**. Réponse **b**.
+
+          **Le piège :** choisir a. Le complément peut venir se fixer **ensuite**, sur un complexe déjà formé. Il ne le forme pas.
+      - id: II-4
+        points: 0.5
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          **4. Au cours de la phase de la sensibilisation allergique :**
+
+          **a-** Les plasmocytes secrètent les immunoglobulines de type E (IgE).
+
+          **b-** Les mastocytes secrètent les immunoglobulines de type E (IgE).
+
+          **c-** Les plasmocytes secrètent l'histamine.
+
+          **d-** Les mastocytes secrètent l'histamine.
+        corrige_officiel: |-
+          (4, a) — **0,5pt**
+        reasoning: |-
+          Une allergie se fait en deux temps.
+
+          | | Sensibilisation (1ᵉʳ contact) | Réaction (contact suivant) |
+          |---|---|---|
+          | Qui agit | les **plasmocytes** | les **mastocytes** |
+          | Ce qui sort | les **IgE** | l'**histamine** |
+
+          La question parle de la **sensibilisation** : réponse **a**. Les IgE se fixent ensuite sur les mastocytes, qui attendent.
+
+          **Le piège :** choisir d. La phrase est vraie, mais pour l'**autre** phase. Relis toujours le début de la phrase.
+      - id: III-1
+        points: 0.25
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **III. Recopiez,** sur votre feuille de réponses, le numéro qui correspond à chaque proposition parmi les propositions suivantes, et **écrivez** devant chacun d'eux « **vrai** » ou « **faux** ». **(1 pt)**
+
+          **1** Au cours de la réaction immunitaire non spécifique il y a sécrétion des histamines et des prostaglandines.
+        corrige_officiel: |-
+          1- Vrai — **0.25pt**
+        reasoning: |-
+          **Vrai.** Pense à une écharde dans le doigt : rouge, chaud, gonflé, douloureux. C'est l'**inflammation**, une réaction **non spécifique**.
+
+          L'**histamine** et les **prostaglandines** la déclenchent. Elles dilatent les vaisseaux, et les prostaglandines participent à la douleur.
+      - id: III-2
+        points: 0.25
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **2** Au cours de la réaction immunitaire spécifique, les lymphocytes T₄ reconnaissent directement l'antigène.
+        corrige_officiel: |-
+          2- Faux — **0.25pt**
+        reasoning: |-
+          **Faux.** Le mot qui rend la phrase fausse est « **directement** ».
+
+          Un lymphocyte T₄ ne voit pas un antigène libre. Il lui faut une cellule qui le lui **présente** : elle montre un morceau de l'antigène sur une molécule **CMH-II**.
+
+          **Pour ne plus confondre :** le lymphocyte **B** reconnaît l'antigène directement ; le lymphocyte **T** a besoin d'une présentation.
+      - id: III-3
+        points: 0.25
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **3** Les lymphocytes B interviennent dans la réaction immunitaire spécifique humorale.
+        corrige_officiel: |-
+          3- Vrai — **0.25pt**
+        reasoning: |-
+          **Vrai.** « Humorale » veut dire : par les liquides du corps, avec des **anticorps**.
+
+          Les lymphocytes **B** deviennent des **plasmocytes**, et les plasmocytes sécrètent les anticorps.
+      - id: III-4
+        points: 0.25
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          **4** Le VIH se fixe sur les lymphocytes T₄ après reconnaissance entre la protéine gp₁₂₀ et le récepteur CD₈.
+        corrige_officiel: |-
+          4- Faux — **0.25pt**
+        reasoning: |-
+          **Faux.** La protéine gp₁₂₀ du virus reconnaît le récepteur **CD₄**. C'est pour cela qu'il attaque les lymphocytes T₄, qui le portent.
+
+          Le récepteur CD₈ est sur les lymphocytes **T₈**.
+
+          **Le piège :** le début de la phrase est juste. L'erreur est le tout dernier mot : lis jusqu'au bout.
+      - id: IV
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **IV. Recopiez,** sur votre feuille de réponses, les couples : (1,…) ; (2,…) ; (3,…) ; (4,…) et **adressez** à chacune des cellules effectrices de la réponse immunitaire de l'ensemble **1** la lettre qui lui correspond parmi leurs fonctions indiquées dans l'ensemble **2.** **(1 pt)**
+
+          | Ensemble 1 | Ensemble 2 |
+          |---|---|
+          | **1-** Lymphocyte B | **a-** intervient dans la réponse immunitaire non spécifique en détruisant l'antigène. |
+          | **2-** Lymphocyte Tₕ | **b-** se différencie en plasmocyte sécrétrice d'anticorps. |
+          | **3-** Macrophage | **c-** reconnait les antigènes présentés par les protéines du complexe CMH-I. |
+          | **4-** Lymphocyte T₈ | **d-** reconnait les antigènes présentés par les protéines du complexe CMH-II et active les réponses immunitaires spécifiques. |
+        corrige_officiel: |-
+          (1, b) ; (2, d) ; (3, a) ; (4, c) — **0.25pt x 4**
+        reasoning: |-
+          Commence par les plus sûrs.
+
+          - **1 → b.** Lymphocyte B, plasmocyte, anticorps : les trois vont ensemble.
+          - **3 → a.** Le macrophage mange l'intrus, quel qu'il soit : non spécifique.
+          - Restent les deux lymphocytes T. Le **Tₕ** (T₄) lit le **CMH-II** et active les autres : **2 → d**. Le **T₈** lit le **CMH-I** : **4 → c**.
+
+          **L'astuce :** multiplie. 4 × 2 = 8 et 8 × 1 = 8 : T₄ avec CMH-II, T₈ avec CMH-I.

@@ -15,6 +15,7 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 
 | Épreuve | Sujet | Corrigé | Déjà transcrit | Documents à surveiller |
 |---|---|---|---|---|
+| **2026 normale** | oui, image sans texte, sans page de garde (svtsciences.com) | oui, image sans texte | **tout, en mode examen** | — |
 | **2024 normale** | oui | oui | **tout, en mode examen** | — |
 | **2024 rattrapage** | oui | oui | **tout, en mode examen** | — |
 | **2025 normale** | oui, image sans texte | oui | **tout, en mode examen** | — |
@@ -36,7 +37,7 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 | **2016 normale** | oui | oui | **tout, en mode examen** | — |
 | 2016 rattrapage | oui | oui | rien | **lames minces** (exercice 4, document 2) ; carte des Alpes |
 
-2026 : absent de ces adresses. Exercices 2 et 3 de la session normale déjà transcrits depuis une autre source (voir les fichiers voisins).
+2026 : absent de ces adresses. Session normale faite depuis une autre source (`epreuve-2026-normale-filiere-svt.md`) ; rattrapage non cherché.
 Avant 2016 : pas de version française à ces adresses.
 
 ## Sciences Physiques

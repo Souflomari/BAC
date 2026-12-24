@@ -48,13 +48,13 @@
 > (`https://tawjih.pro/api/documents/file/bac-2026-sciences-physiques-option-francais-svt-rattrapage-sujet-tawjih-pro.pdf`)
 > [NC] ; aucun corrigé officiel RR 34F 2026 repéré.
 >
-> **Trouvé depuis, pas encore transcrit ici (2026-12-22).** Le sujet **SVT
+> **Transcrit ailleurs (2026-12-24).** Le sujet **SVT
 > filière SVT 2026 normale (NS 32F 2026)**, absent d'AlloSchool le 2026-12-12
 > (`course-398`), est relayé par
 > `https://www.svtsciences.com/2026/06/bacsvtbiof2026.html`, avec ses éléments
 > de réponse officiels (RB 32F). Son Exercice 1 (3 points, pages imprimées 14/4 à
 > 14/6 : fibres musculaires de type I / II, LDH / MDH / SDH, AICAR) relève de
-> cette notion et **reste à transcrire**. Liens et empreintes des fichiers :
+> cette notion ; il est transcrit dans `epreuve-2026-normale-filiere-svt.md`. Liens et empreintes des fichiers :
 > `heredite-liee-au-sexe-codominance.md` (Exercice 3) ; l'Exercice 2 est dans
 > `genetique-populations.md`.
 >

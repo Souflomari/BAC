@@ -1570,3 +1570,164 @@ entries:
           **Le piège :** les hypothèses parlent de « ce complexe », c'est-à-dire du **Chenaillet** seul. Ne les applique pas à Queyras et à Viso.
 
           **L'oubli fréquent :** écrire les deux verdicts, clairement, à la fin.
+
+  # 2026 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2026-normale-filiere-svt.md.
+  - id: bk-2026-n-x4
+    title: "La chaîne du Petit Caucase"
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière SVT, code NS 32F, pages imprimées 14/12 à 14/14 (https://www.svtsciences.com/2026/06/bacsvtbiof2026.html, scan relayé) ;
+        corrigé RB 32F, page 5 sur 5 (même page de relais). Scans sans texte, lus à l'œil. Barème : 0,5 + 0,75 + 0,75 + 1 = 3. Carte, coupes et lames
+        minces redessinées : contours simplifiés, relevés sur le scan. Document 3 : points et graduations relevés en pixels. Les roches R1, R2 et R3 du sujet
+        sont servies avec l'indice en bas : R₁, R₂, R₃.
+    note_maison: |-
+      **Question 3 : les nombres.** Sur le graphique, voici ce qu'on lit, à côté de ce qu'écrit le corrigé :
+
+      | | Lu sur le document 3 | Corrigé |
+      |---|:-:|:-:|
+      | R₁ | 380 °C, 200 à 250 MPa | 380 °C, 350 MPa |
+      | R₂ | 270 °C, 600 MPa | 240 °C, 600 MPa |
+      | R₃ | 290 °C, 1580 MPa | 300 °C, 1580 MPa |
+
+      Ne t'inquiète pas si tu trouves comme dans la première colonne. Ce qui compte, c'est le **sens** : la pression monte beaucoup, la température baisse puis change très peu.
+
+      **Question 2 : feldspaths et plagioclase.** Le plagioclase est lui-même un feldspath. Le corrigé les sépare parce que le document 2 leur donne deux étiquettes, Fp et Pl. Fais comme lui : lis les étiquettes.
+    intro: |-
+      La chaine du Petit Caucase, située principalement en Arménie, se caractérise par la présence d'un complexe ophiolitique réparti sur plus de 1000 km, témoignant de mouvements lithosphériques importants datant d'environ 90 millions d'années. Afin d'étudier la formation de cette chaine de montagne et sa relation avec la tectonique des plaques, on propose les données suivantes :
+    questions:
+      - id: "1"
+        revoir: svt/chaines-de-montagnes
+        stem: |-
+          **Donnée 1** : le document 1 présente une carte géologique simplifiée de la région du Petit Caucase (figure a) et une coupe géologique réalisée dans la même région selon le segment AB (figure b).
+
+          [[figure:2026-n-x4-document-1a]]
+
+          [[figure:2026-n-x4-document-1b]]
+
+          [[figure:2026-n-x4-document-1-legende]]
+
+          **1.** À partir du document 1, **dégagez** un indice montrant la convergence entre deux plaques lithosphériques, et un autre indice indiquant la fermeture d'un ancien océan. **(0.5 pt)**
+        corrige_officiel: |-
+          **Un indice montrant la convergence entre deux plaques lithosphériques :** **0,25pt**
+
+          - Présence de déformations tectoniques (failles inverses et chevauchements).
+
+          **Un indice indiquant la fermeture d'un ancien océan parmi :** **0,25pt**
+
+          - Présence de suture ophiolitique ;
+          - Des sédiments océaniques.
+        reasoning: |-
+          Une question, deux indices. Cherche-les un par un.
+
+          **La convergence.** Deux plaques qui se rapprochent **compriment** les roches. Cherche une trace de compression : les **failles inverses** et les **chevauchements**, sur la carte (traits à triangles) et sur la coupe (blocs poussés vers le haut).
+
+          **L'ancien océan.** Cherche une roche qui vient du fond d'un océan, posée au milieu d'un continent : l'**ophiolite**, dans la **suture ophiolitique** entre les deux blocs. Les sédiments océaniques marchent aussi.
+
+          **Ce qu'on écrit.** Chaque indice à côté de ce qu'il montre.
+
+          **Le piège :** citer le lac Sevan comme reste de l'océan. C'est un lac d'aujourd'hui. L'océan, lui, a laissé des **roches**.
+      - id: "2"
+        revoir: svt/chaines-de-montagnes
+        stem: |-
+          **Donnée 2 :** Dans les affleurements ophiolitiques de la zone étudiée, on observe des roches métamorphiques R₁, R₂ et R₃ dont la composition chimique est proche de celle du Gabbro, une roche caractéristique de la lithosphère océanique. Le document 2 présente quatre lames minces correspondant aux roches R₁, R₂, R₃ et au Gabbro, prélevés dans la région d'étude.
+
+          [[figure:2026-n-x4-document-2]]
+
+          **2.** En vous basant sur le document 2, **décrivez** la variation de la composition minéralogique des roches, lorsqu'on passe :
+
+          - Du Gabbro à R₁
+          - De R₁ à R₂
+          - De R₂ à R₃
+
+          **(0.75 pt)**
+        corrige_officiel: |-
+          **Description de la variation de la composition minéralogique des roches**
+
+          - Du Gabbro à R1 : disparition de feldspaths et apparition d'actinote et plagioclase.
+          - De R1 à R2 : disparition d'actinote et apparition de glaucophane.
+          - De R2 à R3 : disparition de glaucophane, pyroxène et plagioclase et apparition de grenat et jadéite.
+        reasoning: |-
+          **Ce qu'on lit.** Note les étiquettes de chaque lame.
+
+          | Roche | Minéraux |
+          |---|---|
+          | Gabbro | pyroxène, feldspaths |
+          | R₁ | pyroxène, plagioclase, actinote |
+          | R₂ | pyroxène, plagioclase, glaucophane |
+          | R₃ | grenat, jadéite |
+
+          **Ce qu'on en déduit.** Compare deux lignes qui se suivent : qu'est-ce qui **disparaît** ? qu'est-ce qui **apparaît** ?
+
+          **Ce qu'on écrit.** Trois phrases, une par passage, avec les deux mots « disparition » et « apparition ».
+
+          **L'oubli fréquent :** dire seulement ce qui apparaît. De R₂ à R₃, **trois** minéraux disparaissent : glaucophane, pyroxène et plagioclase.
+
+          **Le piège :** expliquer trop tôt. « Décrivez » demande ce qu'on voit. La cause vient à la question 3.
+      - id: "3"
+        revoir: svt/chaines-de-montagnes
+        stem: |-
+          Le document 3 illustre le trajet proposé de l'évolution du Gabbro en fonction des conditions de température et de pression.
+
+          [[figure:2026-n-x4-document-3]]
+
+          **3.** En vous basant sur le document 3, **décrivez** l'évolution de la température et de la pression lorsqu'on passe de R₁ à R₂, ensuite de R₂ à R₃, puis **déduisez** le type de métamorphisme responsable de la formation de ces roches. **(0.75 pt)**
+        corrige_officiel: |-
+          **Description de l'évolution de la température et de la pression :** **0,5 pt**
+
+          - De R1 à R2 : ce passage est caractérisé par une forte augmentation de la pression (de 350 à 600 MPa), et une diminution de la température (de 380 à 240°C).
+          - De R2 à R3 : ce passage est caractérisé par une forte augmentation de la pression (de 600 à1580 MPa), et une très faible augmentation de la température (240 à 300°C). (*Accepter une température constante*).
+
+          **Déduction du type de métamorphisme :** **0,25 pt**
+
+          Il s'agit d'un métamorphisme dynamique.
+        reasoning: |-
+          **Avant de lire.** La température est en **haut**. La pression est à **gauche**, et elle augmente vers le **bas**. Descendre, c'est s'enfoncer.
+
+          **Ce qu'on lit.**
+
+          | | Pression | Température |
+          |---|---|---|
+          | R₁ → R₂ | monte, jusqu'à 600 MPa | **baisse**, de 380 à environ 270 °C |
+          | R₂ → R₃ | monte beaucoup, de 600 à 1580 MPa | presque la même |
+
+          **Ce qu'on en déduit.** La pression change beaucoup, la température reste basse. C'est la **pression** qui transforme ces roches : c'est un **métamorphisme dynamique**. On le trouve dans une zone de **subduction**, où une plaque froide s'enfonce vite.
+
+          **Ce qu'on écrit.** Deux phrases avec les valeurs de départ et d'arrivée, puis le nom du métamorphisme.
+
+          **Le piège :** lire l'axe de gauche à l'envers. R₃ est **plus bas** que R₂ sur le dessin : sa pression est donc plus **forte**.
+      - id: "4"
+        revoir: svt/chaines-de-montagnes
+        stem: |-
+          Le document 4 présente les différentes étapes de la formation de la chaine de montagnes du Petit Caucase.
+
+          [[figure:2026-n-x4-document-4]]
+
+          **4.** À partir du document 4 et les données précédentes, **déterminez** les étapes de la formation de la chaine du Petit Caucase, en **précisant** les principaux phénomènes géologiques qui ont affecté la région. **(1 pt)**
+        corrige_officiel: |-
+          **Les étapes de la formation de la chaîne du Petit Caucase :** **0.75 pt**
+
+          - Etape 1 : Subduction de la lithosphère océanique du Néotéthys sous le bloc Eurasiatique due aux forces de convergence ;
+          - Etape 2 : Blocage de la subduction et fermeture de l'ancien océan suivi d'une collision entre les blocs continentaux ;
+          - Etape 3 : Formation de suture ophiolitique, déformations tectoniques et formation de la chaine de Petit Caucase.
+
+          NB : la précision consiste à citer les deux phénomènes géologiques ayant affecté la région, à savoir la subduction et la collision, lors de la présentation des étapes géologiques **0,25 pt**
+        reasoning: |-
+          **Ce qu'on lit.** Une coupe, une étape. Demande-toi chaque fois : où est l'océan ? que fait la plaque ?
+
+          1. **De −95 à −75 Ma.** L'océan Néotéthys est ouvert. Sa lithosphère plonge vers la droite, et un arc volcanique se forme au-dessus : c'est la **subduction**. Les roches R₁, R₂ et R₃ viennent de là.
+          2. **De −75 à −65 Ma.** L'océan est presque fermé. Le bloc Sud-Arménien arrive contre l'arc, avec un prisme d'accrétion entre les deux. Un continent est trop léger pour plonger : la subduction se **bloque**, et la **collision** commence.
+          3. **De −13 à −6 Ma.** Les deux blocs sont soudés. Entre eux reste un morceau de l'ancien océan : la **suture ophiolitique**. Les roches se cassent et se chevauchent, le relief monte.
+
+          **Ce qu'on écrit.** Trois étapes dans l'ordre, avec les deux mots clés : **subduction**, puis **collision**.
+
+          **L'oubli fréquent :** ne pas nommer les phénomènes. Écrire **subduction** et **collision** rapporte 0,25 point.
+
+          **Le piège :** commencer par la collision. Tant qu'il reste de l'océan à avaler, c'est la subduction qui travaille.

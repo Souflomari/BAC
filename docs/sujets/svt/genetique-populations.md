@@ -90,7 +90,7 @@ Les numéros 1 à 7 sont imprimés au-dessus de chaque triplet, chacun avec une 
 • **Donnée 3 :** Dans l'espoir de trouver un traitement à cette maladie (épidermolyse bulleuse), des études récentes ont porté sur l'utilisation d'un antibiotique appelé gentamicine chez les personnes malades.
 Le document 5 présente des résultats montrant l'effet de la gentamicine chez une personne atteinte d'épidermolyse bulleuse.
 
-*Document 5 (histogramme) :* ordonnée « Synthèse de l'intégrine α6β4 fonctionnelle (%) », graduée 0, 5, 10, 15, 20, 25 (lignes pointillées horizontales) ; abscisse « Gentamicine (ug/ml) » (« ug » tel qu'imprimé), valeurs 0 ; 6,25 ; 12,5 ; 25. Pas de barre à 0 ; barres noires : à 6,25, environ 9-10 ; à 12,5, environ 19 ; à 25, environ 24 (lecture d'échelle au zoom 250 dpi, `incertain: true` sur les valeurs exactes ; le corrigé officiel écrit « passant de 10 % à 25 % »).
+*Document 5 (histogramme) :* ordonnée « Synthèse de l'intégrine α6β4 fonctionnelle (%) », graduée 0, 5, 10, 15, 20, 25 (lignes pointillées horizontales) ; abscisse « Gentamicine (ug/ml) » (« ug » tel qu'imprimé), valeurs 0 ; 6,25 ; 12,5 ; 25. Pas de barre à 0 ; barres noires : à 6,25 : 10 ; à 12,5 : 20 ; à 25 : 25 (relecture du 2026-12-24 : la photo penche les lignes pointillées ; en les suivant, le haut de chaque barre tombe sur la ligne. Première lecture, à l'horizontale : 9-10, 19, 24. Le corrigé officiel écrit « passant de 10 % à 25 % »).
 
 3. À partir du document 5, **montrez** que le traitement par la gentamicine a un effet positif sur la personne atteinte d'épidermolyse bulleuse. **(0.5 pt)**
 
