@@ -161,7 +161,7 @@ La dernière phrase du texte est la phrase `fort`. « Scène » dit ce qui est v
 **8. `deduire`, Q** · 0,5 pt · sujet « déduire une caractéristique »
 - Scène : les deux phrases de comparaison.
 - Texte : « Tu as comparé. Maintenant, la question dit *déduisez*. » « Quelle phrase va plus loin que les barres ? »
-- ✓ « Les ordures du Maroc sont riches en matière organique et humides » : « Oui : tu dis ce que les nombres veulent dire. Le corrigé donne 0,5 pour cette phrase. »
+- ✓ « Les ordures du Maroc sont surtout organiques, et elles sont très humides » : « Oui : tu dis ce que les nombres veulent dire. Le corrigé donne 0,5 pour cette phrase. »
 - ✗ « Les ordures du Maroc ont 80 % de matière organique et 60 % d'eau » (C7) : « Ce sont encore les valeurs lues. Dis ce qu'elles montrent face aux autres pays. » Indice : « Ces taux sont-ils forts ou faibles ? »
 - ✗ « Les ordures du Maroc sont plus abondantes que celles des deux autres pays » : « Le document donne des taux, pas des tonnes. Il ne dit rien de la quantité. » Indice : « Les barres sont-elles en %, ou en tonnes ? »
 

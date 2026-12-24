@@ -139,7 +139,7 @@ const STEPS = [
 { cle: "deduire", beat: 1, scene: "barres", set: { jeu: "pays", v: 0, ti: "Trois pays, deux taux", su: "Document 2, valeurs du corrigé" }, sujet: "déduire une caractéristique",
   text: ["Tu as comparé. Maintenant, la question dit <i>déduisez</i>.", { t: "Quelle phrase va plus loin que les barres ?", fort: true }],
   pari: { label: "Réponds", apres: { html: corrige("Les ordures ménagères au Maroc sont caractérisés par leur richesse en matière organique et par leur taux élevé d’humidité … 0.5 pt") }, ...VF([
-    ["Les ordures du Maroc sont riches en matière organique et humides", true, "Oui : tu dis ce que les nombres veulent dire."],
+    ["Les ordures du Maroc sont surtout organiques, et elles sont très humides", true, "Oui : tu dis ce que les nombres veulent dire."],
     [`Les ordures du Maroc ont ${pc(MA.mo)} de matière organique et ${pc(MA.hu)} d’eau`, false, "Ce sont encore les valeurs lues. Dis ce qu’elles montrent face aux autres pays.", "Ces taux sont-ils forts ou faibles ?"],
     ["Les ordures du Maroc sont plus abondantes que celles des deux autres pays", false, "Le document donne des taux, pas des tonnes. Il ne dit rien de la quantité.", "Les barres sont-elles en %, ou en tonnes ?"]]) } },
 
