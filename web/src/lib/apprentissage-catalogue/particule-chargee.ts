@@ -59,11 +59,11 @@ export const PARTICULE_CHARGEE: CatalogueLecon = {
     "ecran-b": { capacites: B, juste: 0, options: [{ t: "L·tan θ", e: "aucune" }, { t: "ℓ·tan θ", e: "pch.geometrie-deflexion" }, { t: "L/tan θ", e: "pch.geometrie-deflexion" }] },
     retour: { capacites: [], juste: null, options: [{ t: "l’électrique", e: "aucune" }, { t: "le magnétique", e: "aucune" }, { t: "les deux", e: "aucune" }] },
     bac: { capacites: LB, juste: 0, options: [{ t: "du côté où la trajectoire se cou", e: "aucune" }, { t: "du sens de B⃗, avec la main droi", e: "pch.sauter-la-tangente" }, { t: "du sens de V⃗, que la force suit", e: "pch.force-le-long-vitesse" }] },
-    "bac-a": { capacites: B, juste: 0, options: [{ t: "mLi·V²/ρ = e·V·B", e: "aucune" }, { t: "mLi·V/ρ = e·V·B", e: "pch.acceleration-normale" }, { t: "mLi·V²/ρ = e·B", e: "pch.vitesse-oubliee" }] },
+    "bac-a": { capacites: B, juste: 0, options: [{ t: "mLi·V ²/ρ = e·V·B", e: "aucune" }, { t: "mLi·V/ρ = e·V·B", e: "pch.acceleration-normale" }, { t: "mLi·V ²/ρ = e·B", e: "pch.vitesse-oubliee" }] },
     "bac-b": { capacites: B, juste: 0, options: [{ t: "mX/(2·mLi)", e: "aucune" }, { t: "mX/mLi", e: "pch.charge-ion" }, { t: "2·mX/mLi", e: "pch.charge-ion" }] },
     "sm16-a": { capacites: EM, juste: 0, options: [{ t: "O′M = D·tan θ", e: "aucune" }, { t: "O′M = d·tan θ", e: "pch.geometrie-deflexion" }, { t: "O′M = yS", e: "pch.direction-reprise" }] },
     "sm16-b": { capacites: L, juste: 0, options: [{ t: "vers l’arrière de la figure", e: "aucune" }, { t: "vers l’avant de la figure", e: "pch.signe-charge-oublie" }, { t: "vers le bas de la figure", e: "pch.force-le-long-b" }] },
-    "sm16-c": { capacites: EM, juste: 0, options: [{ t: "U·O′M/(D·d·ℓ·B²)", e: "aucune" }, { t: "U·O′M/(D·d·ℓ·B)", e: "pch.deflexion-vitesse" }, { t: "U·ℓ³·O′M/(D·d·B²)", e: "pch.champ-u-fois-d" }] },
+    "sm16-c": { capacites: EM, juste: 0, options: [{ t: "U·O′M/(D·d·ℓ·B ²)", e: "aucune" }, { t: "U·O′M/(D·d·ℓ·B)", e: "pch.deflexion-vitesse" }, { t: "U·ℓ³·O′M/(D·d·B ²)", e: "pch.champ-u-fois-d" }] },
     sm21: { capacites: EM, juste: 0, options: [{ t: "mp·d·V0²·sin 2α/(e·L)", e: "aucune" }, { t: "mp·d·V0²·sin 2α/(2·e·L)", e: "mvp.equation-trajectoire" }, { t: "2·mp·d·V0²·sin α/(e·L)", e: "mvp.v0-non-projetee" }] },
     q1: { capacites: L, juste: 0, options: [{ t: "le signe de q : F⃗ est opposée à", e: "aucune" }, { t: "la direction : F⃗ a le sens de B", e: "pch.force-le-long-b" }, { t: "aucune : F⃗ a toujours le sens d", e: "pch.signe-charge-oublie" }] },
     q2: { capacites: B, juste: 0, options: [{ t: "la preuve que la valeur de V est", e: "aucune" }, { t: "la valeur de R, calculée avec le", e: "pch.sauter-la-tangente" }, { t: "rien : R donne la nature du mouv", e: "pch.sauter-la-tangente" }] },
@@ -144,7 +144,7 @@ export const PARTICULE_CHARGEE: CatalogueLecon = {
       },
     },
     "pc-ions": {
-      capacites: ["pc-sm 1.4.2.15", "pc-sm 1.4.2.16", "pc-pc 1.4.2.13", "pc-pc 1.4.2.14"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.2.16", "pc-sm 1.4.2.15", "pc-pc 1.4.2.14", "pc-pc 1.4.2.13"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "F⃗ le long de B⃗": "pch.force-le-long-b",
         "main retournée": "pch.main-retournee",
@@ -160,7 +160,7 @@ export const PARTICULE_CHARGEE: CatalogueLecon = {
       },
     },
     "pc-trace": {
-      capacites: ["pc-sm 1.4.2.15", "pc-sm 1.4.2.16", "pc-pc 1.4.2.13", "pc-pc 1.4.2.14"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.2.16", "pc-sm 1.4.2.15", "pc-pc 1.4.2.14", "pc-pc 1.4.2.13"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "la force de Lorentz freine": "pch.lorentz-accelere",
         "la force de Lorentz accélère": "pch.lorentz-accelere",

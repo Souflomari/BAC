@@ -44,12 +44,12 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les pièges du bilan (scène `quiz`) ---------- */
   const QUIZ = [
-    { titre: "Une copie", tag: "", big: "Électron, *B⃗* vers l’arrière :", sub: "« *F⃗* a le sens de *v⃗* ∧ *B⃗* »", r1: "*F⃗* = *q*·*v⃗* ∧ *B⃗*, avec *q* < 0", r2: "*F⃗* est opposée à *v⃗* ∧ *B⃗*" },
+    { titre: "Une copie", tag: "", big: "Électron, *B⃗* vers l’arrière :", sub: "« *F⃗* a le sens de *v⃗* ∧ *B⃗* »", r1: "*F⃗* = *q*·*v⃗* ∧ *B⃗*, avec *q* < 0", r2: "*F⃗* est opposée à *v⃗* ∧ *B⃗*" },
     { titre: "Une copie", tag: "", big: "« *R* = *m*·*V*/(*e*·*B*),", sub: "donc le mouvement est circulaire uniforme »", r1: "sur la tangente : *m*·d*V*/d*t* = 0, donc *V* est constante", r2: "alors ρ est constant : c’est un cercle" },
     { titre: "Une copie", tag: "", big: `« *y*(ℓ) = ${fr(COPIE3.y, 1)} cm < *d* = ${fr(COPIE3.d, 1)} cm,`, sub: "donc l’électron sort des plaques »", r1: `entrée au milieu : la plaque est à *d*/2 = ${fr(COPIE3.d / 2, 1)} cm`, r2: `${fr(COPIE3.y, 1)} > ${fr(COPIE3.d / 2, 1)} : il heurte la plaque` },
   ];
   const FIN = [
-    ["*F⃗* = *q*·*v⃗* ∧ *B⃗* : perpendiculaire à *v⃗* et à *B⃗*", "charge au repos : aucune force ; *q* < 0 : sens opposé à *v⃗* ∧ *B⃗*"],
+    ["*F⃗* = *q*·*v⃗* ∧ *B⃗* : perpendiculaire à *v⃗* et à *B⃗*", "charge au repos : aucune force ; *q* < 0 : sens opposé à *v⃗* ∧ *B⃗*"],
     ["*v⃗*_{0} ⊥ *B⃗* : mouvement circulaire uniforme", "tangente : *v* = *v*_{0} ; normale : *R* = *m*·*v*_{0}/(|*q*|·*B*)"],
     ["Hors du champ : une droite", "plus de force : la direction de sortie est gardée"],
     ["Déflexion magnétique : sin θ = ℓ/*R*", "sur l’écran, θ petit : *D* ≈ *L*·ℓ/*R*"],
@@ -94,12 +94,12 @@ return monterLecon(root, (ctx) => {
   const sv = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}").replace(/⁻³/g, "^{−3}");   // texte de scène : exposants en balisage
 
   /* l'état complet du jeu : la scène garde ses paramètres d'une étape à l'autre, on les pose donc tous */
-  const C = (decor, o) => ({ jeu: "couloirs", decor, tit: "", sub: "", lect: "", tr: 0, dr: 0, fl: 0, sg: 0, fe: 0, lg: 0, vit: 0, chp: "e", U: PL.U, v0: PL.v0, gh: 0, rep: 0, cy: 0, cd: 0, pr: 0, cD: 0, q: -1, va: 0, fo: 0, f: 0, fk: 1, B: CE.B, ctr: 0, tri: 0, f0: 0, tr2: 0, rv: 0, ...o });
+  const C = (decor, o) => ({ jeu: "couloirs", decor, tit: "", sub: "", lect: "", tr: 0, dep: 0, dr: 0, fl: 0, sg: 0, fe: 0, lg: 0, vit: 0, chp: "e", U: PL.U, v0: PL.v0, gh: 0, rep: 0, cy: 0, cd: 0, pr: 0, cD: 0, q: -1, va: 0, fo: 0, f: 0, fk: 1, B: CE.B, ctr: 0, tri: 0, f0: 0, tr2: 0, rv: 0, ...o });
   const SM = "Programme SM · hors examen PC";
   const horsPC = "Programme SM seulement, hors examen PC (pour aller plus loin).";
   const passer = (cle) => () => `<button type="button" class="ctl-btn alt saut" data-aller="${cle}">Passer à la suite →</button>`;
   const subP = sv(`*U* = ${UP} V · *d* = ${dP} cm · *v*_{0} = ${v0P} ${uv}`);
-  const lireTrace = "1. *F⃗* est du côté où la trace se courbe. 2. On cherche le sens de *v⃗* ∧ *B⃗*. 3. Même sens : *q* > 0. Sens opposés : *q* &lt; 0.";
+  const lireTrace = "<p>1. *F⃗* est du côté où la trace se courbe.</p><p>2. On cherche le sens de *v⃗* ∧ *B⃗*.</p><p>3. Même sens : *q* > 0. Sens opposés : *q* &lt; 0.</p>";
 
   /* ---------- les 10 parties (39 étapes) ---------- */
   const BEATS = [
@@ -135,7 +135,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 1. L'énigme (2 étapes) ===== */
     { cle: "couloirs-pari", beat: 1, scene: "mobile", set: C("double", { tit: "Deux couloirs", sub: sv(`*v*_{0} = ${v0E} ${uv} · à l’entrée, *F* = ${FE} N`) }),
-      text: [`Un électron traverse un couloir de ${lE} cm. Le premier est électrique : la force y est constante, comme un poids. Le second est magnétique.`, "À l’entrée, la force a la même valeur dans les deux. (Le couloir électrique est hors examen PC.)"],
+      text: [`Voici deux couloirs de ${lE} cm. Un électron entre dans chacun. Le premier est électrique : la force y est constante, comme un poids. Le second est magnétique.`, "À l’entrée, la force a la même valeur dans les deux. (Le couloir électrique est hors examen PC.)"],
       pari: {
         label: "L’électron sort plus vite…",
         reveal: [{ p: { tr: 1 }, d: 2600 }, { p: { vit: 1 }, d: 700 }],
@@ -259,7 +259,7 @@ return monterLecon(root, (ctx) => {
       text: [`On baisse la tension à ${fr(PL50.E * PL.d, 0)} V. La déflexion vaut alors ${D50} cm.`, "On divise maintenant *v*_{0} par deux, sans rien changer d’autre."],
       pari: {
         label: "La déflexion devient…",
-        reveal: [{ p: { gh: PL.v0, v0: PL.v0 / 2, tr: 0, dr: 0, cD: 0, sub: sv(`*U* = ${fr(PL50.E * PL.d, 0)} V · *v*_{0} = ${sciF(PL.v0 / 2, 1)} ${uv} · en pointillé : l’électron d’avant`) }, d: 1 }, { p: { tr: 1 }, d: 900 }, { p: { dr: 1 }, d: 1500 }, { p: { cD: 1 }, d: 500 }],
+        reveal: [{ p: { gh: PL.v0, v0: PL.v0 / 2, tr: 0, dr: 0, cD: 0, sub: sv(`*U* = ${fr(PL50.E * PL.d, 0)} V · *v*_{0} = ${sciF(PL.v0 / 2, 1)} ${uv} · en pointillé : l’électron d’avant`) }, d: 1 }, { p: { tr: 1 }, d: 600 }, { p: { dr: 1 }, d: 1950 }, { p: { cD: 1 }, d: 500 }],
         ...VF([
           ["quatre fois plus grande", true, "Oui : *v*_{0} est au carré, au dénominateur de *D*."],
           ["deux fois plus grande", false, "Tu as oublié le carré : *D* varie comme 1/*v*_{0}².", "Dans *D*, à quelle puissance est *v*_{0} ?"],
@@ -294,7 +294,7 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[tx`\vec{F}=q\,\vec{v}\wedge\vec{B}`, "F⃗ = q·v⃗ ∧ B⃗"]], html: "<p>C’est la force de Lorentz. Le signe ∧ est celui du [[vectoriel|produit vectoriel]].</p>" },
       } },
     { cle: "sens-main", beat: 4, scene: "mobile", set: C("champ", { q: 1, va: 1, tit: "Le sens de la force", sub: "une charge positive" }), sujet: "le sens de v⃗ ∧ B⃗, avec la main droite",
-      text: ["Main droite tendue : les doigts suivent *v⃗*, la paume se tourne vers où va *B⃗*. Le pouce donne le sens de *v⃗* ∧ *B⃗*.", "Fais-le devant la figure. Ici *q* > 0."],
+      text: ["Main droite tendue : les doigts suivent *v⃗*, la paume se tourne vers où va *B⃗*. Le pouce donne le sens de *v⃗* ∧ *B⃗*.", "Fais-le devant la figure. Ici *q* > 0."],
       pari: {
         label: ix("*F⃗* est dirigée…"),
         reveal: [{ p: { f: 1 }, d: 1100 }],
@@ -312,14 +312,14 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { fo: 1 }, d: 600 }, { p: { f: 1 }, d: 1100 }],
         ...VF([
           ["vers le bas", true, "Oui : *q* < 0 retourne la force."],
-          ["vers le haut", false, "C’est le sens de *v⃗* ∧ *B⃗*. Il reste à multiplier par *q*, qui est négative.", "Que fait un nombre négatif au sens d’un vecteur ?"],
+          ["vers le haut", false, "C’est le sens de *v⃗* ∧ *B⃗*. Il reste à multiplier par *q*, qui est négative.", "Que fait un nombre négatif au sens d’un vecteur ?"],
           ["vers la gauche", false, "Tu penses qu’une charge négative est freinée. La force magnétique est toujours perpendiculaire à *v⃗*.", "Une force vers la gauche serait-elle perpendiculaire à *v⃗* ?"],
         ]),
-        apres: { html: "<p>*v⃗* ∧ *B⃗* n’a pas changé : il est en pointillé. C’est le signe de *q* qui retourne *F⃗*.</p>" },
+        apres: { html: "<p>*v⃗* ∧ *B⃗* n’a pas changé : il est en pointillé. C’est le signe de *q* qui retourne *F⃗*.</p>" },
       } },
 
     /* ===== 5. Le cercle (8 étapes) ===== */
-    { cle: "tourne-pari", beat: 5, scene: "mobile", set: C("cercle", { tr: 0.25, va: 1, f0: 1, tit: "Un quart de tour plus loin", sub: "un électron" }),
+    { cle: "tourne-pari", beat: 5, scene: "mobile", set: C("cercle", { tr: 0.25, dep: 0.25, va: 1, f0: 1, tit: "Un quart de tour plus loin", sub: "un électron" }),
       text: ["L’électron se courbe. Le voici un quart de tour plus loin.", "La force à l’entrée est en pointillé."],
       pari: {
         label: "À cet endroit, la force…",
@@ -331,7 +331,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Quatre points, quatre directions. En chaque point, *F⃗* est perpendiculaire à *v⃗*.</p>" },
       } },
-    { cle: "tangente", beat: 5, scene: "mobile", set: C("cercle", { tr: 0.25, fl: 1, tit: "La base de Freinet", sub: "*F⃗* en quatre points" }), sujet: "a_T = 0 : le mouvement est uniforme",
+    { cle: "tangente", beat: 5, scene: "mobile", set: C("cercle", { tr: 0.25, dep: 0.25, fl: 1, tit: "La base de Freinet", sub: "*F⃗* (rouge) et *v⃗* (noir) en quatre points" }), sujet: "a_T = 0 : le mouvement est uniforme",
       text: ["Le poids est négligé : la force de Lorentz agit seule. On projette dans la [[freinet|base de Freinet]]."],
       deriv: [
         { tex: tx`q\,\vec{v}\wedge\vec{B}=m\,\vec{a}`, alt: "q·v⃗ ∧ B⃗ = m·a⃗", r: "deuxième loi de Newton" },
@@ -374,7 +374,7 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[tx`\rho=R=\dfrac{m\,v_0}{|q|\,B}`, "ρ = R = m·v₀/(|q|·B)"]], html: "<p>*m*, *v*_{0}, |*q*| et *B* sont constants, donc ρ aussi : la trajectoire est un cercle. Le mouvement est <b>circulaire uniforme</b>.</p>" },
       } },
     { cle: "cercle", beat: 5, scene: "mobile", set: C("cible", { q: 1, B: ION.B[4], v0: ION.v[2], tit: "Vise la cible", sub: "un ion entre dans le champ" }), ctl: "cible",
-      need: () => S.pchCib.size > 1, needLabel: "Touche les deux cibles d’abord", sujet: "R = m·v₀/(|q|·B), et le signe de q",
+      need: () => S.pchCib.size > 1, needLabel: "Touche les 2 cibles", sujet: "R = m·v₀/(|q|·B), et le signe de q",
       text: [`Un ion de masse ${sciF(ION.m, 1)} kg et de charge ± *e* entre dans le champ. Il y fait un demi-cercle.`, "Fais-le arriver sur une cible. Ensuite, tu pourras changer le signe de sa charge."] },
     { cle: "rappel", beat: 5, scene: "mobile", set: C("champ", { q: 1, va: 1, fk: 2, tit: "Un proton", sub: "deux fois plus rapide que l’électron" }), sujet: "le sens et l’intensité de la force de Lorentz",
       text: ["Mi-parcours : une pause, puis un rappel.", "Un proton remplace l’électron. Sa charge est + *e*. Il entre deux fois plus vite, dans le même champ."],
@@ -383,7 +383,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { fo: 1 }, d: 600 }, { p: { f: 1 }, d: 1100 }],
         ...VF([
           ["de sens opposé, deux fois plus grande", true, "Oui : *q* change de signe, et *F* = |*q*|·*v*·*B* double avec *v*."],
-          ["de même sens, deux fois plus grande", false, "Tu as oublié le signe de la charge. *v⃗* ∧ *B⃗* n’a pas changé de sens, mais *q*, si.", "Le proton et l’électron ont-ils des charges de même signe ?"],
+          ["de même sens, deux fois plus grande", false, "Tu as oublié le signe de la charge. *v⃗* ∧ *B⃗* n’a pas changé de sens, mais *q*, si.", "Le proton et l’électron ont-ils des charges de même signe ?"],
           ["de sens opposé, de même valeur", false, "Tu as oublié la vitesse : *F* = |*q*|·*v*·*B*.", "De quelles grandeurs dépend l’intensité de la force ?"],
         ]),
         apres: { html: "<p>En pointillé : la force sur l’électron.</p>" },
@@ -406,11 +406,11 @@ return monterLecon(root, (ctx) => {
         label: "La charge de la particule est…",
         reveal: [{ p: { rv: 1 }, d: 2200 }],
         ...VF([
-          ["négative", true, "Oui : *F⃗* et *v⃗* ∧ *B⃗* ont des sens opposés."],
-          ["positive", false, "Tu as trouvé *F⃗* du côté du virage. Compare-la au sens de *v⃗* ∧ *B⃗*, avec *B⃗* vers toi.", "Avec ⊙, la paume se tourne vers toi. Où va le pouce ?"],
-          ["nulle", false, "Une charge nulle ne subit aucune force magnétique : sa trace serait droite.", "Que vaut *q*·*v⃗* ∧ *B⃗* si *q* = 0 ?"],
+          ["négative", true, "Oui : *F⃗* et *v⃗* ∧ *B⃗* ont des sens opposés."],
+          ["positive", false, "Tu as trouvé *F⃗* du côté du virage. Compare-la au sens de *v⃗* ∧ *B⃗*, avec *B⃗* vers toi.", "Avec ⊙, la paume se tourne vers toi. Où va le pouce ?"],
+          ["nulle", false, "Une charge nulle ne subit aucune force magnétique : sa trace serait droite.", "Que vaut *q*·*v⃗* ∧ *B⃗* si *q* = 0 ?"],
         ]),
-        apres: { html: `<p>${lireTrace}</p><p>La même méthode donne le sens de *B⃗* quand on connaît le signe de *q*.</p>` },
+        apres: { html: `${lireTrace}<p>La même méthode donne le sens de *B⃗* quand on connaît le signe de *q*.</p>` },
       } },
 
     /* ===== 6. La déflexion magnétique (3 étapes) ===== */
@@ -463,7 +463,7 @@ return monterLecon(root, (ctx) => {
           ["le magnétique", "La force tourne avec la vitesse : l’électron fait un demi-tour.", 1],
           ["les deux", "Tu penses qu’une force de côté finit toujours par faire demi-tour. Il faut pour cela que la force tourne aussi."],
         ]),
-        apres: { html: "<p>À gauche, la force garde sa direction. Dès que l’électron est dévié, elle le pousse aussi vers l’avant : *a⃗*·*v⃗* > 0.</p><p><b>La force magnétique fait tourner la vitesse ; elle n’en change pas la valeur.</b></p><p>Thomson a mesuré les deux déviations. À elles deux, elles donnent *v*_{0} et *m*/|*q*| pour l’[[electron|électron]].</p>" },
+        apres: { html: "<p>À gauche, la force garde sa direction. Dès que l’électron est dévié, elle le pousse aussi vers l’avant : *a⃗*·*v⃗* > 0.</p><p><b>La force magnétique fait tourner la vitesse ; elle n’en change pas la valeur.</b></p><p>Thomson a mesuré les deux déviations. À elles deux, elles donnent *v*_{0} et *m*/|*q*| pour un [[electron|électron]].</p>" },
       } },
 
     /* ===== 8. Au bac (8 étapes) ===== */
@@ -485,7 +485,7 @@ return monterLecon(root, (ctx) => {
         { tex: tx`\text{direction : l'axe gradué}`, alt: "direction : l’axe gradué", r: "perpendiculaire à *V⃗* et à *B⃗*" },
         { tex: tx`\text{sens : vers la droite}`, alt: "sens : vers la droite", r: "vers le centre du demi-cercle", p: { f: 1 }, d: 900 },
         { tex: tx`F=e\,V\,B=${TS(N16.F, 1)}\ \mathrm{N}`, alt: `F = e·V·B = ${sciF(N16.F, 1)} N`, r: "l’intensité, car *V⃗* ⊥ *B⃗*" },
-        { tex: tx`\vec{B}\ \text{vers l'avant : }\odot`, alt: "B⃗ vers l’avant : ⊙", r: "question 2 : *e* > 0, donc *V⃗* ∧ *B⃗* va vers la droite", p: { rv: 1 }, d: 700 },
+        { tex: tx`\vec{B}\ \text{vers l'avant : }\odot`, alt: "B⃗ vers l’avant : ⊙", r: "question 2 : *e* > 0, donc *V⃗* ∧ *B⃗* va vers la droite", p: { rv: 1 }, d: 700 },
       ] },
     { cle: "bac-a", beat: 8, scene: "mobile", set: C("16n", { f: 1, rv: 1, tit: "PC 2016 N, question 3", sub: "l’ion Li⁺" }), sujet: "la projection sur la normale",
       text: [`Question 3 (${b16[2]} pt) : « En appliquant la deuxième loi de Newton dans un référentiel galiléen, montrer que le mouvement de l’ion Li⁺ est uniforme et de trajectoire circulaire […] »`],
@@ -497,14 +497,14 @@ return monterLecon(root, (ctx) => {
       pari: {
         label: "Ligne suivante, sur la normale :",
         ...VF([
-          ["*m*_{Li}·*V*²/ρ = *e*·*V*·*B*", true, "Oui : *m*·*a*_{N} = *F*."],
+          ["*m*_{Li}·*V* ²/ρ = *e*·*V*·*B*", true, "Oui : *m*·*a*_{N} = *F*."],
           ["*m*_{Li}·*V*/ρ = *e*·*V*·*B*", false, "L’accélération normale est *V*²/ρ : le carré manque.", "Quelle est l’expression de *a*_{N} ?"],
-          ["*m*_{Li}·*V*²/ρ = *e*·*B*", false, "La vitesse manque dans la force : *F* = *e*·*V*·*B*.", "De quelles trois grandeurs dépend l’intensité de la force ?"],
+          ["*m*_{Li}·*V* ²/ρ = *e*·*B*", false, "La vitesse manque dans la force : *F* = *e*·*V*·*B*.", "De quelles trois grandeurs dépend l’intensité de la force ?"],
         ]),
         apres: { tex: [[tx`\rho=\dfrac{m_{Li}\,V}{e\,B}=R_{Li}`, "ρ = m_Li·V/(e·B) = R_Li"]], html: "<p>ρ est constant : la trajectoire est circulaire. C’est la formule demandée : « R_Li = m_Li.V/(e.B) ».</p>" },
       } },
     { cle: "bac-b", beat: 8, scene: "mobile", set: C("16n", { f: 1, rv: 1, tit: "PC 2016 N, questions 4 et 5", sub: "deux rayons, une même vitesse" }), sujet: "le rapport des rayons de deux ions",
-      text: [`Question 4 (${b16[3]} pt) : déterminer « le rapport R_X/R_Li » avec la figure. Question 5 (${b16[4]} pt) : « identifier X²⁺ en justifiant la réponse », parmi trois ions.`, "On a besoin de l’expression littérale. Attention à la charge de X²⁺."],
+      text: [`Question 4 (${b16[3]} pt) : déterminer « le rapport R_X/R_Li » avec la figure. Question 5 (${b16[4]} pt) : « identifier X²⁺ en justifiant la réponse », parmi trois ions.`, "On a besoin de l’expression littérale."],
       pari: {
         label: ix("*R*_{X}/*R*_{Li} = ?"),
         ...VF([
@@ -538,8 +538,8 @@ return monterLecon(root, (ctx) => {
         label: ix("*B⃗* est dirigé…"),
         reveal: [{ p: { f: 1 }, d: 1000 }, { p: { rv: 1 }, d: 800 }],
         ...VF([
-          ["vers l’arrière de la figure", true, "Oui : la force magnétique doit être vers le bas. Avec *q* < 0, *v⃗* ∧ *B⃗* va vers le haut."],
-          ["vers l’avant de la figure", false, "Avec ⊙, *v⃗* ∧ *B⃗* va vers le bas. L’électron, lui, serait poussé vers le haut, comme par *E⃗*.", "As-tu tenu compte du signe de la charge ?"],
+          ["vers l’arrière de la figure", true, "Oui : la force magnétique doit être vers le bas. Avec *q* < 0, *v⃗* ∧ *B⃗* va vers le haut."],
+          ["vers l’avant de la figure", false, "Avec ⊙, *v⃗* ∧ *B⃗* va vers le bas. L’électron, lui, serait poussé vers le haut, comme par *E⃗*.", "As-tu tenu compte du signe de la charge ?"],
           ["vers le bas de la figure", false, "Tu as mis *B⃗* le long de la force magnétique. Il lui est perpendiculaire.", "Quel angle y a-t-il entre *B⃗* et la force magnétique ?"],
         ]),
         apres: { tex: [[tx`e\,E=e\,V_0\,B\ \Rightarrow\ V_0=\dfrac{E}{B}`, "e·E = e·V₀·B, donc V₀ = E/B"]], html: `<p>C’est la question 2-2 (${bR[3]} pt) : les deux forces se compensent.</p>` },
@@ -553,9 +553,9 @@ return monterLecon(root, (ctx) => {
       pari: {
         label: ix("On remplace *V*_{0} : *e*/*m* = ?"),
         ...VF([
-          ["*U*·O′M/(*D*·*d*·ℓ·*B*²)", true, "Oui : *V*_{0}² = *U*²/(ℓ²·*B*²), puis *U* et ℓ se simplifient une fois."],
+          ["*U*·O′M/(*D*·*d*·ℓ·*B* ²)", true, "Oui : *V*_{0}² = *U*²/(ℓ²·*B*²), puis *U* et ℓ se simplifient une fois."],
           ["*U*·O′M/(*D*·*d*·ℓ·*B*)", false, "Le carré de *V*_{0} porte aussi sur *B*.", "(*U*/(ℓ·*B*))² = ?"],
-          ["*U*·ℓ³·O′M/(*D*·*d*·*B*²)", false, "Tu as pris *E* = *U*·ℓ. Le champ est la tension divisée par l’écart.", "Dans *V*_{0}, ℓ est-il au numérateur ou au dénominateur ?"],
+          ["*U*·ℓ³·O′M/(*D*·*d*·*B* ²)", false, "Tu as pris *E* = *U*·ℓ. Le champ est la tension divisée par l’écart.", "Dans *V*_{0}, ℓ est-il au numérateur ou au dénominateur ?"],
         ]),
         apres: { tex: [[tx`\dfrac{e}{m}\approx${TS(R16.em, 2)}\ \mathrm{C\cdot kg^{-1}}`, `e/m ≈ ${sciF(R16.em, 2)} C·kg⁻¹`]], html: `<p>Avec *U* = ${milliers(R16.U)} V, ℓ = ${cm(R16.l, 0)} cm et *d* = ${cm(R16.d, 0)} cm. C’est ce que Thomson cherchait.</p>` },
       } },
@@ -582,9 +582,9 @@ return monterLecon(root, (ctx) => {
       text: ["Une copie : voici sa phrase. Quelle est son erreur ?"],
       verifie: {
         ...VF([
-          ["le signe de *q* : *F⃗* est opposée à *v⃗* ∧ *B⃗*", true, "Oui : la charge de l’électron est négative."],
+          ["le signe de *q* : *F⃗* est opposée à *v⃗* ∧ *B⃗*", true, "Oui : la charge de l’électron est négative."],
           ["la direction : *F⃗* a le sens de *B⃗*", false, "La force de Lorentz est perpendiculaire à *B⃗*, jamais le long de *B⃗*.", "Quel angle y a-t-il entre *F⃗* et *B⃗* ?"],
-          ["aucune : *F⃗* a toujours le sens de *v⃗* ∧ *B⃗*", false, "C’est vrai pour *q* > 0 seulement. La formule contient *q*, avec son signe.", "Dans *F⃗* = *q*·*v⃗* ∧ *B⃗*, que fait *q* < 0 ?"],
+          ["aucune : *F⃗* a toujours le sens de *v⃗* ∧ *B⃗*", false, "C’est vrai pour *q* > 0 seulement. La formule contient *q*, avec son signe.", "Dans *F⃗* = *q*·*v⃗* ∧ *B⃗*, que fait *q* < 0 ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
@@ -642,7 +642,7 @@ return monterLecon(root, (ctx) => {
   /* ---------- fiches de mots ---------- */
   const mots = {
     deflexion: { t: "déflexion", d: "La distance, sur l’écran, entre le point touché sans champ et le point touché avec le champ. On dit aussi « déviation ». Elle est électrostatique ou magnétique selon le champ. Ici, *L* se compte depuis le milieu du couloir : lis bien l’énoncé, certains cours la comptent depuis l’entrée." },
-    vectoriel: { t: "produit vectoriel", d: "*v⃗* ∧ *B⃗* est un vecteur perpendiculaire à *v⃗* et à *B⃗*. Sa norme vaut *v*·*B* quand ils sont perpendiculaires, et 0 quand ils ont la même direction. Son sens se trouve avec la main droite." },
+    vectoriel: { t: "produit vectoriel", d: "*v⃗* ∧ *B⃗* est un vecteur perpendiculaire à *v⃗* et à *B⃗*. Sa norme vaut *v*·*B* quand ils sont perpendiculaires, et 0 quand ils ont la même direction. Son sens se trouve avec la main droite." },
     freinet: { t: "base de Freinet", d: "Deux vecteurs qui suivent le mobile : l’un sur la tangente, dans le sens du mouvement, l’autre sur la normale, vers le centre de courbure. *a*_{T} = d*v*/d*t* et *a*_{N} = *v*²/ρ." },
     electron: { t: "électron", d: "En 1897, Thomson trouve pour ces rayons un rapport masse/charge plus de mille fois plus petit que celui de l’ion H⁺. Il reçoit le prix Nobel de physique en 1906." },
   };
@@ -653,7 +653,7 @@ return monterLecon(root, (ctx) => {
   function profileHTML() {
     const { phrase } = ctx.bilan();
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
-    const Q = [["q1", "le signe de *q* dans *F⃗* = *q*·*v⃗* ∧ *B⃗*"], ["q2", "montrer que le mouvement est circulaire uniforme"], ["q3", "la condition de sortie des plaques (SM)"]];
+    const Q = [["q1", "le signe de *q* dans *F⃗* = *q*·*v⃗* ∧ *B⃗*"], ["q2", "montrer que le mouvement est circulaire uniforme"], ["q3", "la condition de sortie des plaques (SM)"]];
     const rows = Q.map(([k, t]) => { const ok = ctx.juste(k); return `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(t)}</li>`; }).join("");
     const bets = [["couloirs-pari", "tu avais prévu qu’un seul couloir change la vitesse", "les vitesses de sortie t’avaient surpris"], ["tourne-pari", "tu savais que la force tourne avec la vitesse", "tu pensais que la force restait fixe ou s’annulait"], ["champ-double", "tu avais prévu un cercle plus petit", "la taille du cercle t’avait surpris"], ["retour", "tu avais vu quel couloir fait demi-tour", "le demi-tour t’avait surpris"]]
       .map(([k, o, n]) => { const b = bet(k); return b == null ? null : b ? o : n; }).filter(Boolean);
@@ -680,7 +680,7 @@ return monterLecon(root, (ctx) => {
           $("#so-b").textContent = `${fr(B, 1)} T`; $("#so-v").innerHTML = `${ctx.fr(v / 1e5, 1)} × 10<sup>5</sup> m·s⁻¹`;
           sc.p.B = B; sc.p.v0 = v; sc.p.q = q; sc.render();
           if (bon) S.pchCib.add(q);
-          et.textContent = `Charge ${q > 0 ? "positive" : "négative"}. ${bon ? "Cible touchée." : R < R_CIBLE ? "Rayon trop petit." : "Rayon trop grand."}${S.pchCib.size === 1 ? " Change maintenant le signe de la charge." : ""}`;
+          et.textContent = `Charge ${q > 0 ? "positive" : "négative"}. ${bon ? "Cible touchée." : R < R_CIBLE ? "Rayon trop petit." : "Rayon trop grand."}${bon && S.pchCib.size === 1 ? " Change maintenant le signe de la charge." : ""}`;
           bq.disabled = !S.pchCib.size;
           fort.hidden = S.pchCib.size < 2; bq.setAttribute("aria-pressed", String(q < 0)); ctx.majNav();
         };

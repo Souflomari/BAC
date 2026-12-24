@@ -88,7 +88,32 @@ function figTrace(n, s, b) {
   return svg(W, H, `Une trace en quart de cercle sur un quadrillage ; la particule entre à gauche ; ${n} carreaux plus loin, la trace va vers le ${s > 0 ? "haut" : "bas"}. Champ magnétique vers l’${b > 0 ? "avant" : "arrière"}`, g);
 }
 
-export const EXERCICES = [
+/** une cote : une double flèche fine et sa lettre */
+const cot = (x1, y1, x2, y2, s, tx, ty) => fl(x1, y1, x2, y2, GRIS, 1.6) + fl(x2, y2, x1, y1, GRIS, 1.6) + txt(tx, ty, it(s));
+const TIRETS = ' stroke-dasharray="6 7"';
+const signesP = (x1, x2, y, s) => [0, 1, 2, 3].map((i) => txt(x1 + ((x2 - x1) * (i + 0.5)) / 4, y, s, "middle", ENC, 20)).join("");
+/** des plaques, ou un couloir magnétique, puis un écran : le montage seul, sans la trajectoire ni les réponses */
+function figBanc(plaques) {
+  const x = 62, w = 120, xf = x + w, xm = x + w / 2, xe = 360, y = 112; let g = "";
+  g += ln(x, y, xe, y, GRIS, 1.6, TIRETS) + fl(8, y, x - 4, y) + ln(xe, 20, xe, 200, ENC, 5) + txt(xe - 12, 34, "écran", "end");
+  if (plaques) g += ln(x, y - 44, xf, y - 44, ENC, 7) + ln(x, y + 44, xf, y + 44, ENC, 7) + signesP(x, xf, y - 56, "+") + signesP(x, xf, y + 69, "−") + cot(xf + 14, y - 42, xf + 14, y + 42, "d", xf + 28, y - 14) + vec(26, y - 14, "V") + txt(38, y - 9, "0", "middle", ENC, 13) + txt(x + 12, y + 23, "O");
+  else g += `<rect x="${x}" y="${y - 74}" width="${w}" height="148" fill="none" stroke="${GRIS}" stroke-width="2" stroke-dasharray="4 6"/>` + txt(xm, y - 40, "champ", "middle", GRIS, 18) + vec(26, y - 14, "V");
+  g += ln(xm, y, xm, 246, GRIS, 1.4, TIRETS) + `<circle cx="${xm}" cy="${y}" r="4" fill="${ENC}"/>` + cot(x, 208, xf, 208, "ℓ", x + 26, 202) + cot(xm, 244, xe, 244, "L", (xm + xe) / 2, 236);
+  return svg(400, 256, `Schéma, sans échelle : ${plaques ? "deux plaques horizontales de longueur ℓ, distantes de d, celle du haut positive ; la particule entre en O, au milieu" : "un couloir de largeur ℓ où règne le champ ; la particule entre perpendiculairement au bord"} ; un écran est à la distance L du milieu ${plaques ? "des plaques" : "du couloir"}`, g);
+}
+/** l'entrée oblique entre deux plaques : V₀, α, O et S, sans la trajectoire */
+function figOblique() {
+  const x = 50, xf = 330, y = 112, a = rad(32); let g = ln(x, y - 62, xf, y - 62, ENC, 7) + ln(x, y + 62, xf, y + 62, ENC, 7);
+  g += fl(x, y, xf + 50, y, GRIS, 1.6) + txt(xf + 46, y + 24, it("x")) + fl(x, y + 40, x, 14, GRIS, 1.6) + txt(x - 16, 24, it("y"));
+  g += fl(x, y, x + 88 * Math.cos(a), y - 88 * Math.sin(a)) + vec(x + 92, y - 34, "V") + txt(x + 104, y - 29, "0", "middle", ENC, 13);
+  g += `<path d="M${x + 44} ${y}A44 44 0 0 0 ${(x + 44 * Math.cos(a)).toFixed(1)} ${(y - 44 * Math.sin(a)).toFixed(1)}" fill="none" stroke="${ENC}" stroke-width="1.8"/>` + txt(x + 60, y - 9, it("α"));
+  g += txt(x - 16, y + 7, "O") + `<circle cx="${xf}" cy="${y}" r="5" fill="${ENC}"/>` + txt(xf - 4, y + 26, "S") + cot(xf - 60, y - 58, xf - 60, y + 58, "d", xf - 74, y - 22) + cot(x, y + 92, xf, y + 92, "L", (x + xf) / 2, y + 85);
+  return svg(400, 214, "Schéma, sans échelle : deux plaques horizontales de longueur L, distantes de d ; le proton entre en O, au milieu, avec une vitesse V₀ qui fait un angle α avec l’axe Ox ; S est au bout des plaques, à la hauteur de O", g);
+}
+
+/** une donnée chiffrée de l'énoncé ne se coupe pas en fin de ligne */
+const insecable = (s) => s.replace(/\$([^$]+)\$/g, (_, f) => "${" + f + "}$");
+const GABARITS = [
   /* 1 : le champ entre deux plaques */
   {
     id: "pc-champ-e",
@@ -164,7 +189,7 @@ export const EXERCICES = [
             { tex: `q\\,\\vec E=m\\,\\vec a`, r: "deuxième loi de Newton, référentiel terrestre supposé galiléen" },
             { tex: `a_x=0\\ ;\\ a_y=${s}${a}`, r: `la force va ${pos ? "dans le sens de" : "en sens contraire de"} $\\vec j$` },
             { tex: `x=v_0\\,t\\ ;\\ y=\\dfrac{1}{2}\\,a_y\\,t^2`, r: "départ en O, vitesse initiale sur $Ox$" },
-            { tex: `|y|=\\dfrac{e\\,E\\,x^2}{2\\,m\\,v_0^2}=${nb(1000 * t.y)}${u("mm")}`, r: "on remplace $t$ par $\\dfrac{x}{v_0}$" },
+            { tex: `|y|=\\dfrac{e\\,E\\,x^2}{2\\,m\\,v_0^2}=${nb(1000 * t.y)}${u("mm")}`, r: `on remplace $t$ par $x/v_0$, avec $x=${nb(t.l / 100, 2)}${u("m")}$` },
           ],
         };
       }
@@ -193,6 +218,7 @@ export const EXERCICES = [
       }, (s) => s.ym < 0.42 * s.d && s.L >= 1.5 * s.d);
       return {
         enonce: `<p>Deux plaques horizontales de longueur $L=${t.L}${u("cm")}$ sont distantes de $d=${t.d}${u("cm")}$. En O, au milieu, entre ${donnee(p)}. Sa vitesse, $V_0=${nb(t.V0, 2)}${u("m\\cdot s^{-1}")}$, fait un angle $\\alpha=${t.al}^\\circ$ avec l’axe $Ox$, vers le haut. $Ox$ est parallèle aux plaques, $Oy$ est vertical et monte.</p><p>La tension $U_0$ est réglée pour que le proton sorte en S, au bout des plaques, à la même hauteur que O. ${DONE}</p>`,
+        figure: figOblique(),
         questions: [
           qcm(h, "L’équation horaire $x(t)$ est…", "$x=V_0\\cos\\alpha\\;t$", [
             { t: "$x=V_0\\sin\\alpha\\;t$", fb: "Le sinus donne la coordonnée verticale de $\\vec V_0$.", erreur: "V₀ non projetée" },
@@ -310,7 +336,7 @@ export const EXERCICES = [
         correction: [
           { t: "La force de Lorentz agit seule. Elle est perpendiculaire à $\\vec v$ : sur la tangente, $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=0$, donc $v=v_0$. Le mouvement est uniforme." },
           { tex: `m\\,\\dfrac{v_0^2}{\\rho}=|q|\\,v_0\\,B\\ \\Rightarrow\\ \\rho=\\dfrac{m\\,v_0}{|q|\\,B}`, r: "sur la normale ; $\\rho$ est constant, la trajectoire est un cercle" },
-          { tex: `R=${nb(100 * t.R)}${u("cm")}`, r: `$|q|=${Math.abs(p.q) === 2 ? "2e" : "e"}$, $B$ en teslas` },
+          { tex: `R=${nb(100 * t.R)}${u("cm")}`, r: `$|q|=${Math.abs(p.q) === 2 ? "2e" : "e"}$ et $B=${nb(t.B, 2)}${u("T")}$ ; en mètres, $R=${nb(t.R)}${u("m")}$` },
           { t: surB ? `$B$ est au dénominateur de $R$ : le rayon est divisé par ${k}.` : `$v_0$ est au numérateur de $R$ : le rayon est divisé par ${k}.` },
         ],
       };
@@ -338,6 +364,7 @@ export const EXERCICES = [
           { t: fin === "U" ? `multipliée par ${k}` : `multipliée par ${k * k}`, fb: fin === "U" ? "$U$ est au numérateur : la force diminue avec elle." : "Un électron plus rapide reste moins longtemps dans le champ : il est moins dévié.", erreur: "sens de variation inversé" }], "les variations de D");
       return {
         enonce: `<p>Un électron entre en O avec la vitesse $V_0=${nb(t.V0, 2)}${u("m\\cdot s^{-1}")}$, parallèle à deux plaques et à égale distance des deux. Longueur des plaques : $\\ell=${t.l}${u("cm")}$. Écart : $d=${t.d}${u("cm")}$. Tension : $U=${t.U}${u("V")}$.</p><p>Un écran est placé à $L=${t.L}${u("cm")}$ du <b>milieu</b> des plaques. $m=9{,}11\\times 10^{-31}${u("kg")}$. ${DONE}</p>`,
+        figure: figBanc(true),
         questions: [
           nombre("Calculer la déviation $y(\\ell)$ à la sortie des plaques.", 1000 * t.y, TOL, "mm", "$y=\\dfrac{e\\,U\\,x^2}{2\\,m\\,d\\,V_0^2}$, avec toutes les longueurs en mètres.", [{ v: 2000 * t.y, fb: "Tu as oublié le ½.", erreur: "½ oublié" }], "la déviation à la sortie"),
           qcm(h, "Pour savoir si l’électron touche une plaque, on compare $y(\\ell)$ à…", `$${nb(5 * t.d, 2)}${u("mm")}$`, [
@@ -352,7 +379,7 @@ export const EXERCICES = [
           q5,
         ],
         correction: [
-          { tex: `y(\\ell)=\\dfrac{e\\,U\\,\\ell^2}{2\\,m\\,d\\,V_0^2}=${nb(1000 * t.y)}${u("mm")}`, r: `moins que $\\dfrac{d}{2}=${nb(5 * t.d, 2)}${u("mm")}$ : l’électron sort` },
+          { tex: `y(\\ell)=\\dfrac{e\\,U\\,\\ell^2}{2\\,m\\,d\\,V_0^2}=${nb(1000 * t.y)}${u("mm")}`, r: `avec $\\ell=${nb(t.l / 100, 2)}${u("m")}$ et $d=${nb(t.d / 100, 2)}${u("m")}$ ; moins que $d/2=${nb(5 * t.d, 2)}${u("mm")}$ : l’électron sort` },
           { t: "Après les plaques, plus de force : le mouvement est rectiligne uniforme, dans la direction de la vitesse de sortie." },
           { tex: `\\tan\\theta=\\dfrac{e\\,U\\,\\ell}{m\\,d\\,V_0^2}`, r: "la pente à la sortie" },
           { tex: `D=L\\tan\\theta=${nb(100 * t.D)}${u("cm")}`, r: "$L$ part du milieu des plaques" },
@@ -367,7 +394,7 @@ export const EXERCICES = [
     id: "pc-ions",
     titre: "Des ions dans un champ magnétique",
     niveau: 3,
-    capacites: ["pc-sm 1.4.2.15", "pc-sm 1.4.2.16", "pc-pc 1.4.2.13", "pc-pc 1.4.2.14"],
+    capacites: ["pc-sm 1.4.2.16", "pc-sm 1.4.2.15", "pc-pc 1.4.2.14", "pc-pc 1.4.2.13"],
     erreurs: ["diamètre pris pour rayon", "rapport inversé", "charge 2e oubliée", "masse mal déduite du rapport", "main retournée", "F⃗ le long de B⃗", "la force de Lorentz accélère", "la force de Lorentz freine", "cos au lieu de sin", "ℓ pris pour L", "R en mètres"],
     gen(h) {
       if (h.int(0, 2) > 0) {
@@ -406,6 +433,7 @@ export const EXERCICES = [
       const Bt = t.B < 0.05 ? `${nb(1000 * t.B, 2)}${u("mT")}` : `${nb(t.B, 2)}${u("T")}`, th = (Math.asin(t.s) * 180) / Math.PI, D = t.L * Math.tan(Math.asin(t.s));
       return {
         enonce: `<p>Un champ magnétique uniforme, $B=${Bt}$, règne dans un couloir de largeur $\\ell=${t.l}${u("cm")}$. Il est nul ailleurs. Entre perpendiculairement au bord et au champ ${donnee(p)}, avec $V=${nb(t.V, 2)}${u("m\\cdot s^{-1}")}$. ${DONE}</p>`,
+        figure: figBanc(false),
         questions: [
           nombre("Calculer le rayon $R$ de la trajectoire dans le couloir.", 100 * t.R, TOL, "cm", "$R=\\dfrac{m\\,V}{|q|\\,B}$, avec $B$ en teslas.", [{ v: t.R, fb: "Ta valeur est en mètres : la question la demande en centimètres.", erreur: "R en mètres" }], "R = m·V/(|q|·B)"),
           qcm(h, "À la sortie du couloir, la vitesse de la particule est…", "égale à $V$", [
@@ -415,7 +443,7 @@ export const EXERCICES = [
           nombre(`Un écran est à $L=${t.L}${u("cm")}$ du milieu du couloir. L’angle est petit : on admet que la droite de sortie passe par ce milieu. Calculer la distance $D$, sur l’écran, entre les points touchés sans champ et avec le champ.`, D, { rel: 0.035 }, "cm", "Dans le grand triangle, $D$ est le côté opposé à $\\theta$.", [{ v: (D * t.l) / t.L, fb: "Tu as pris la largeur du couloir à la place de $L$.", erreur: "ℓ pris pour L" }], "la déflexion magnétique"),
         ],
         correction: [
-          { tex: `R=\\dfrac{m\\,V}{e\\,B}=${nb(100 * t.R)}${u("cm")}`, r: "deuxième loi, projetée sur la normale" },
+          { tex: `R=\\dfrac{m\\,V}{e\\,B}=${nb(100 * t.R)}${u("cm")}`, r: `deuxième loi, projetée sur la normale ; $B=${nb(t.B, 2)}${u("T")}$, en mètres $R=${nb(t.R)}${u("m")}$` },
           { t: "La force est perpendiculaire à la vitesse : dans le couloir, sa valeur ne change pas. Hors du champ, plus de force : la particule va tout droit." },
           { tex: `\\sin\\theta=\\dfrac{\\ell}{R}\\ \\Rightarrow\\ \\theta=${nb(th)}^\\circ`, r: "les rayons tournent du même angle que la vitesse" },
           { tex: `D=L\\tan\\theta=${nb(D)}${u("cm")}`, r: "l’angle est petit : $D\\approx\\dfrac{L\\,\\ell}{R}$ convient aussi" },
@@ -429,7 +457,7 @@ export const EXERCICES = [
     id: "pc-trace",
     titre: "Lire une trace",
     niveau: 3,
-    capacites: ["pc-sm 1.4.2.15", "pc-sm 1.4.2.16", "pc-pc 1.4.2.13", "pc-pc 1.4.2.14"],
+    capacites: ["pc-sm 1.4.2.16", "pc-sm 1.4.2.15", "pc-pc 1.4.2.14", "pc-pc 1.4.2.13"],
     erreurs: ["la force de Lorentz accélère", "la force de Lorentz freine", "signe de q oublié", "charge nulle déviée", "diamètre pris pour rayon", "carreau pris pour 1 cm", "rapport q/m donné", "cm non convertis"],
     gen(h) {
       const n = h.int(3, 8), c = h.pick([2, 3, 4, 5]), s = h.pick([1, -1]), b = h.pick([1, -1]), R = (n * c) / 100;
@@ -464,3 +492,5 @@ export const EXERCICES = [
     },
   },
 ];
+
+export const EXERCICES = GABARITS.map((e) => ({ ...e, gen(h) { const x = e.gen(h); return { ...x, enonce: insecable(x.enonce) }; } }));

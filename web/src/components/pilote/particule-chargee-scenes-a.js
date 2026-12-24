@@ -31,6 +31,11 @@ export function scenesA(ctx, O) {
   const { L, setL, setC, setT, fleche, ptsPath, ou } = outilsDessin(ctx);
   const VS = " m·s^{−1}";
 
+  /* Le lecteur amortit toutes ses transitions (départ et arrivée lents). Une particule à vitesse constante aurait alors
+     l'air d'accélérer puis de freiner : `lin` défait cet amorti sur l'avancée, qui redevient proportionnelle au temps.
+     `dep` : l'avancée au départ de la transition, quand elle n'est pas nulle. */
+  const inverse = (k) => (k < 0.5 ? Math.cbrt(k / 4) : 1 - Math.cbrt(2 * (1 - k)) / 2);
+  const lin = (x, dep = 0) => { const k = clamp(x, 0, 1); return k <= dep || dep >= 1 ? k : dep + (1 - dep) * inverse((k - dep) / (1 - dep)); };
   /* ---------- les petites briques ---------- */
   const chemin = (g, cls, w, dash) => E("path", { class: `${cls} nofill`, "stroke-width": w, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, g);
   const TIR = "9 9";
@@ -100,7 +105,7 @@ export function scenesA(ctx, O) {
           const Bx = lg ? 595 : 620, sg = E("g", {}, s);
           plaque(s, A.x, A.x + A.w, A.y0, -1); plaque(s, A.x, A.x + A.w, A.y1, 1);
           E("rect", { x: Bx, y: A.y0 - 12, width: A.w, height: A.y1 - A.y0 + 24, class: "k-dim nofill", "stroke-width": 3, "stroke-dasharray": "4 9" }, s);
-          const yl = A.y0 - (lg ? 42 : 34);
+          const yl = A.y0 - (lg ? 58 : 34);
           lab(s, A.x + A.w / 2, yl, "couloir électrique", "nw-l s-ink", "middle"); lab(s, Bx + A.w / 2, yl, "couloir magnétique", "nw-l s-ink", "middle");
           if (lg) { signes(sg, A.x, A.x + A.w, A.y0 - 26, true, 5); signes(sg, A.x, A.x + A.w, A.y1 + 24, false, 5); champ(sg, suite(Bx + 50, 4, 96), suite(A.y0 + 50, 5, 92), 1); }
           const cotes = [A.x, Bx].map((x0, j) => {
@@ -117,7 +122,7 @@ export function scenesA(ctx, O) {
       draw(p, t) {
         const lg = p.lg > 0.5 ? 1 : 0;
         t.vues.forEach((V, i) => { V.s.style.display = i === lg ? "" : "none"; });
-        const V = t.vues[lg], { A } = V, c = ENI_E.a / (2 * ENI.v0 ** 2), R = ENI_B.R, tr = clamp(p.tr, 0, 1);
+        const V = t.vues[lg], { A } = V, c = ENI_E.a / (2 * ENI.v0 ** 2), R = ENI_B.R, tr = lin(p.tr);
         show(V.sg, p.sg);
         const [a, b] = V.cotes, xm = (A.w / A.k) * tr, th = (lg ? Math.PI : Math.asin(ENI.l / R)) * tr;
         a.tr.setAttribute("d", parab(a.x0, A.ye, A.k, c, xm)); a.pt.set(a.x0 + A.k * xm, A.ye - A.k * c * xm * xm);
@@ -149,7 +154,7 @@ export function scenesA(ctx, O) {
         cote(t.cd).set(X0 + 120, yh + 4, X0 + 120, yb - 4, "*d*", X0 + 138, yb - 60, "start"); cote(t.cd).set(X0, yb + 72, xf, yb + 72, "ℓ", (X0 + xf) / 2, yb + 62);
       },
       draw(p, t) {
-        const m = plaques({ ...PL, U: p.U, v0: p.v0 }), c = m.a / (2 * p.v0 ** 2), x = PL.l * clamp(p.tr, 0, 1);
+        const m = plaques({ ...PL, U: p.U, v0: p.v0 }), c = m.a / (2 * p.v0 ** 2), x = PL.l * lin(p.tr);
         show(t.sg, p.sg); show(t.fe, p.fe * (p.cd > 0.5 ? 0 : 1)); show(t.rep, p.rep); show(t.cy.g, p.cy); show(t.cd, p.cd);
         t.tr.setAttribute("d", parab(t.X0, t.yc, t.k, c, x)); t.pt.set(t.X0 + t.k * x, t.yc - t.k * c * x * x);
         t.four.forEach((it, i) => { const u = PL.l * (0.18 + 0.23 * i), X = t.X0 + t.k * u, Y = t.yc - t.k * c * u * u; paraitre(it, i, p.fl); it.v.g.style.opacity = 0; it.f.set(X, Y, X, Y - 82); it.f.g.style.visibility = u <= x + 1e-9 ? "" : "hidden"; if (i === 0) { setT(t.fl, X + 14, Y - 60); show(t.fl, u <= x + 1e-9 ? ou(p.fl * NF) : 0); } });
@@ -172,11 +177,11 @@ export function scenesA(ctx, O) {
       draw(p, t) {
         const el = p.chp !== "b", m = el ? plaques({ ...PL, U: p.U, v0: p.v0 }) : cercle({ ...DB });
         t.ge.style.display = el ? "" : "none"; t.gb.style.display = el ? "none" : "";
-        const tr = clamp(p.tr, 0, 1), k = t.k, tan = el ? m.tan : Math.tan(Math.asin(m.sin)), D = k * (m.y + tan * (PL.L - PL.l / 2)), ys = t.yc - k * m.y;
+        const tr = lin(p.tr), k = t.k, tan = el ? m.tan : Math.tan(Math.asin(m.sin)), D = k * (m.y + tan * (PL.L - PL.l / 2)), ys = t.yc - k * m.y;
         let x, y;
         if (el) { const c = m.a / (2 * p.v0 ** 2), u = PL.l * tr; t.tr.setAttribute("d", parab(t.X0, t.yc, k, c, u)); x = t.X0 + k * u; y = t.yc - k * c * u * u; }
         else { const h = Math.asin(m.sin) * tr; t.tr.setAttribute("d", arc(t.X0, t.yc, k * m.R, -1, 0, h)); [x, y] = surArc(t.X0, t.yc, k * m.R, -1, h); }
-        const xd = t.xf + (t.xe - t.xf) * clamp(p.dr, 0, 1), yd = ys - (xd - t.xf) * tan;
+        const xd = t.xf + (t.xe - t.xf) * lin(p.dr), yd = ys - (xd - t.xf) * tan;
         setL(t.dr, t.xf, ys, xd, yd); t.dr.style.opacity = p.dr > 0 ? 1 : 0;
         if (p.dr > 0) { x = xd; y = yd; } t.pt.set(x, y);
         setL(t.pr, t.xm, t.yc, t.xf, ys); show(t.pr, p.pr); show(t.gt, p.pr);
@@ -194,7 +199,7 @@ export function scenesA(ctx, O) {
         fleche(g, "ink", 6).set(x, y, x + 270, y, 18); lab(g, x + 286, y + 12, "*v⃗*", "nw-g s-ink", "start", 32);
         fleche(g, "ink", 6).set(x, y, x + 128, y - 108, 18); lab(g, x + 144, y - 88, "*B⃗*", "nw-g s-ink", "start", 32);
         t.f = fleche(g, "a", 7); t.fl = lab(g, x - 22, y - 200, "*F⃗*", "nw-g s-a", "end", 32);
-        t.eq = E("g", {}, g); chemin(t.eq, "k-ink", 3).setAttribute("d", `M${x + 30} ${y}L${x + 30} ${y - 30}L${x} ${y - 30}`); chemin(t.eq, "k-ink", 3).setAttribute("d", `M${x + 25} ${y - 21}L${x + 25} ${y - 51}L${x} ${y - 30}`);
+        t.eq = E("g", {}, g); chemin(t.eq, "k-ink", 3).setAttribute("d", `M${x + 30} ${y}L${x + 30} ${y - 30}L${x} ${y - 30}`); chemin(t.eq, "k-ink", 3).setAttribute("d", `M${x + 46} ${y - 39}L${x + 46} ${y - 103}L${x} ${y - 64}`);
         t.pt = particule(g); t.pt.set(x, y, 1);
       },
       draw(p, t) { t.f.set(t.x, t.y, t.x, t.y - 250 * ou(p.rv), 20); show(t.fl, ou(p.rv * 2 - 1)); show(t.eq, ou(p.rv * 2 - 1)); },
@@ -204,13 +209,13 @@ export function scenesA(ctx, O) {
     champ: {
       build(g, t) {
         const x = 500, y = 370; Object.assign(t, { x, y });
-        champ(g, suite(115, 8, 110), suite(205, 4, 110), -1); lab(g, 60, 150, "*B⃗* ⊗ : vers l’arrière", "nw-l s-ink");
+        champ(g, suite(150, 6, 140), suite(205, 4, 110), -1); lab(g, 60, 150, "*B⃗* ⊗ : vers l’arrière", "nw-l s-ink");
         t.fo = fleche(g, "dim", 5, "10 8"); t.v = fleche(g, "ink", 6); t.vl = lab(g, x + 200, y - 24, "*v⃗*", "nw-g s-ink", "middle", 32);
         t.f = fleche(g, "a", 7); t.fl = lab(g, x + 24, y, "*F⃗*", "nw-g s-a", "start", 32); t.pt = particule(g);
       },
       draw(p, t) {
         const { x, y } = t, s = p.q > 0 ? -1 : 1, h = 95 * p.fk;
-        t.pt.set(x, y, p.q); t.v.set(x, y, x + 180 * (p.fk > 1.5 ? 2 : 1) * p.va, y, 18); show(t.vl, p.va); setT(t.vl, x + (p.fk > 1.5 ? 370 : 190), y - 24);
+        t.pt.set(x, y, p.q); t.v.set(x, y, x + 180 * (p.fk > 1.5 ? 2 : 1) * p.va, y, 18); show(t.vl, p.va); setT(t.vl, x + (p.fk > 1.5 ? 280 : 140), y - 24);
         t.f.set(x, y, x, y + s * h * ou(p.f), 18); setT(t.fl, x + 24, y + s * (h - 26) + 10); show(t.fl, ou(p.f * 2 - 1));
         t.fo.set(x, y, x, y - s * 95, 16); show(t.fo.g, p.fo);
       },
@@ -220,7 +225,7 @@ export function scenesA(ctx, O) {
     cercle: {
       build(g, t) {
         const x = 500, k = 3500; Object.assign(t, { x, k });
-        champ(g, suite(115, 8, 110), suite(155, 5, 110), -1).style.opacity = 0.5; lab(g, 60, 116, "*B⃗* ⊗", "nw-l s-ink");
+        champ(g, suite(115, 8, 110), suite(155, 5, 110), -1).style.opacity = 0.75; lab(g, 60, 116, "*B⃗* ⊗", "nw-l s-ink");
         t.g0 = E("circle", { class: "k-dim nofill", "stroke-width": 4, "stroke-dasharray": TIR }, g);
         t.f0 = fleche(g, "dim", 5, "9 8"); t.tr = chemin(g, "k-ink", 5); t.t2 = chemin(g, "k-a", 6, "16 16"); t.four = quatre(g);
         t.v = fleche(g, "ink", 5); t.vl = lab(g, 0, 0, "*v⃗*", "nw-g s-ink", "start", 32); t.v0 = fleche(g, "ink", 5); t.v0l = lab(g, 0, 0, "*v⃗*_{0}", "nw-l s-ink", "start");
@@ -228,14 +233,14 @@ export function scenesA(ctx, O) {
         t.pt = particule(g);
       },
       draw(p, t) {
-        const { x, k } = t, s = p.q > 0 ? -1 : 1, y0 = p.q > 0 ? 574 : 176, R = (k * CE.B * cercle(CE).R) / p.B, a = 2 * Math.PI * clamp(p.tr, 0, 1), [X, Y] = surArc(x, y0, R, s, a);
+        const { x, k } = t, s = p.q > 0 ? -1 : 1, y0 = p.q > 0 ? 574 : 176, R = (k * CE.B * cercle(CE).R) / p.B, a = 2 * Math.PI * lin(p.tr, p.dep), [X, Y] = surArc(x, y0, R, s, a);
         t.tr.setAttribute("d", arc(x, y0, R, s, 0, a, 90)); t.pt.set(X, Y, p.q);
-        t.t2.setAttribute("d", arc(x, y0, R, s, 0, 2 * Math.PI * clamp(p.tr2, 0, 1), 90)); t.t2.style.opacity = p.tr2 > 0 ? 1 : 0;
+        t.t2.setAttribute("d", arc(x, y0, R, s, 0, 2 * Math.PI * lin(p.tr2), 90)); t.t2.style.opacity = p.tr2 > 0 ? 1 : 0;
         if (p.gh > 0) { const r = (k * CE.B * cercle(CE).R) / p.gh; setC(t.g0, x, y0 + s * r); t.g0.setAttribute("r", r.toFixed(1)); t.g0.style.opacity = 1; } else t.g0.style.opacity = 0;
         t.v.set(X, Y, X + 110 * Math.cos(a) * p.va, Y + s * 110 * Math.sin(a) * p.va, 16); setT(t.vl, X + 110 * Math.cos(a) + 16, Y + s * 110 * Math.sin(a) + 6); show(t.vl, p.va);
-        t.v0.set(x, y0, x + 120 * p.rep, y0, 16); setT(t.v0l, x + 134, y0 + 10); show(t.v0l, p.rep);
+        t.v0.set(x, y0, x + 120 * p.rep, y0, 16); setT(t.v0l, x + 96, y0 + (s < 0 ? 42 : -20)); show(t.v0l, p.rep);
         t.f0.set(x, y0, x, y0 + s * 95, 15); show(t.f0.g, p.f0);
-        t.four.forEach((it, i) => { const h = (Math.PI / 6) * i, [U, V] = surArc(x, y0, R, s, h); paraitre(it, i, p.fl); it.f.set(U, V, U - 95 * Math.sin(h), V + s * 95 * Math.cos(h)); it.v.set(U, V, U + 74 * Math.cos(h), V + s * 74 * Math.sin(h), 12); if (i === NF - 1) it.v.g.style.opacity = 0; });
+        t.four.forEach((it, i) => { const h = (Math.PI / 6) * i, [U, V] = surArc(x, y0, R, s, h); paraitre(it, i, p.fl); it.f.set(U, V, U - 95 * Math.sin(h), V + s * 95 * Math.cos(h)); it.v.set(U, V, U + 74 * Math.cos(h), V + s * 74 * Math.sin(h), 12); if (i === NF - 1 && p.va > 0) it.v.g.style.opacity = 0; });
         const yc = y0 + s * R; setC(t.cc, x, yc); setT(t.cl, x - 18, yc + 10); setL(t.cr, x, yc, x + R * 0.94, yc); setT(t.crl, x + R / 2 - 8, yc - 16); show(t.ct, p.ctr);
       },
     },
@@ -246,7 +251,7 @@ export function scenesA(ctx, O) {
         const x = 250, y = 375, k = 3200; Object.assign(t, { x, y, k });
         const clip = E("clipPath", { id: "pch-clip" }, g); E("rect", { x, y: 116, width: 710, height: 518 }, clip);
         E("rect", { x, y: 116, width: 710, height: 518, class: "k-dim nofill", "stroke-width": 3, "stroke-dasharray": "4 9" }, g);
-        champ(g, suite(330, 6, 110), suite(155, 5, 110), -1).style.opacity = 0.5;
+        champ(g, suite(330, 6, 110), suite(155, 5, 110), -1).style.opacity = 0.75;
         t.cib = [-1, 1].map((s) => { const Y = y + s * 2 * R_CIBLE * k, c = E("g", {}, g); E("circle", { cx: x, cy: Y, r: 20, class: "k-ink nofill", "stroke-width": 4 }, c); const d = E("circle", { cx: x, cy: Y, r: 9, class: "s-a" }, c); lab(c, x - 30, Y + (s < 0 ? -26 : 50), "cible", "nw-l s-ink", "end"); return d; });
         fleche(g, "ink", 5).set(90, y, x - 16, y); lab(g, 150, y - 24, "*v⃗*_{0}", "nw-l s-ink", "middle");
         t.tr = chemin(g, "k-ink", 5); t.tr.setAttribute("clip-path", "url(#pch-clip)"); t.dr = fleche(g, "ink", 4); t.pt = particule(g);
@@ -264,7 +269,7 @@ export function scenesA(ctx, O) {
     trace: {
       build(g, t) {
         const x = 230, y = 560, R = 430; Object.assign(t, { x, y, R });
-        champ(g, suite(120, 8, 110), suite(180, 4, 110), 1).style.opacity = 0.5; lab(g, 940, 130, "*B⃗* ⊙ : vers l’avant", "nw-l s-ink", "end");
+        champ(g, suite(120, 8, 110), suite(180, 4, 110), 1).style.opacity = 0.75; lab(g, 940, 130, "*B⃗* ⊙ : vers l’avant", "nw-l s-ink", "end");
         chemin(g, "k-ink", 5).setAttribute("d", arc(x, y, R, -1, 0, 1.25));
         [0.02, 1.25].forEach((a) => { const [X, Y] = surArc(x, y, R, -1, a); fleche(g, "ink", 5).set(X - 40 * Math.cos(a), Y + 40 * Math.sin(a), X + 12 * Math.cos(a), Y - 12 * Math.sin(a), 24); });
         const a = 0.55, [X, Y] = surArc(x, y, R, -1, a), nx = -Math.sin(a), ny = -Math.cos(a); Object.assign(t, { X, Y, nx, ny });
@@ -283,7 +288,7 @@ export function scenesA(ctx, O) {
       build(g, t) {
         const x = 240, y = 540, k = 3300, R = ENI_B.R * k, w = ENI.l * k, th = Math.asin(ENI_B.sin), xf = x + w, yf = y - ENI_B.y * k, yC = y - R; Object.assign(t, { x, y, R, th, xf, yf });
         E("rect", { x, y: 126, width: w, height: 460, class: "k-dim nofill", "stroke-width": 3, "stroke-dasharray": "4 9" }, g);
-        champ(g, suite(x + 44, 3, 88), suite(210, 4, 100), 1).style.opacity = 0.5; lab(g, xf + 24, 152, "*B⃗* ⊙", "nw-l s-ink");
+        champ(g, suite(x + 44, 3, 88), suite(210, 4, 100), 1).style.opacity = 0.75; lab(g, xf + 24, 152, "*B⃗* ⊙", "nw-l s-ink");
         fleche(g, "ink", 5).set(90, y, x - 14, y); lab(g, 150, y - 24, "*v⃗*_{0}", "nw-l s-ink", "middle");
         cote(g).set(x, 612, xf, 612, "ℓ", xf + 24, 622, "start");
         t.ct = E("g", {}, g); E("circle", { cx: x, cy: yC, r: 7, class: "s-ink" }, t.ct); lab(t.ct, x - 18, yC + 10, "C", "nw-l s-ink", "end");
@@ -294,9 +299,9 @@ export function scenesA(ctx, O) {
         t.pt = particule(g);
       },
       draw(p, t) {
-        const a = t.th * clamp(p.tr, 0, 1), [X, Y] = surArc(t.x, t.y, t.R, -1, a); t.tr.setAttribute("d", arc(t.x, t.y, t.R, -1, 0, a));
-        const d = 310 * clamp(p.dr, 0, 1), c = Math.cos(t.th), s = Math.sin(t.th);
-        t.dr.set(t.xf, t.yf, t.xf + d * c, t.yf - d * s, 18); t.pt.set(X, Y);
+        const a = t.th * lin(p.tr), [X, Y] = surArc(t.x, t.y, t.R, -1, a); t.tr.setAttribute("d", arc(t.x, t.y, t.R, -1, 0, a));
+        const d = 250 * lin(p.dr), e = d > 0 ? d + 75 : 0, c = Math.cos(t.th), s = Math.sin(t.th);
+        t.dr.set(t.xf, t.yf, t.xf + e * c, t.yf - e * s, 18); t.pt.set(X + d * c, Y - d * s);
         t.axe.g.style.display = "none"; show(t.ct, p.ctr); show(t.tri, p.tri);
       },
     },
@@ -322,13 +327,13 @@ export function scenesA(ctx, O) {
       build(g, t) {
         const x = 150, w = 270, yc = 400, h = 76, xi = x + w / 2, xe = 880, pe = 0.4, xf = x + w, ys = yc - (pe * w) / 2, ym = yc - pe * (xe - xi); Object.assign(t, { x, xf, yc });
         plaque(g, x, xf, yc - h, -1); plaque(g, x, xf, yc + h, 1); signes(g, x, xf, yc - h - 30, true, 5); signes(g, x, xf, yc + h + 30, false, 5);
-        lab(g, xf + 16, yc - h + 2, "(P)", "nw-l s-ink"); lab(g, xf + 16, yc + h + 18, "(P′)", "nw-l s-ink");
+        lab(g, x - 14, yc - h + 4, "(P)", "nw-l s-ink", "end"); lab(g, x - 14, yc + h + 16, "(P′)", "nw-l s-ink", "end");
         L(g, "k-ink", 2.5, x - 20, yc, xe, yc); L(g, "k-ink", 7, xe, 146, xe, 600); lab(g, xe, 128, "écran", "nw-l s-ink", "middle");
         fleche(g, "ink", 5).set(x, yc, x + 100, yc, 15); lab(g, x + 82, yc + 42, "*V⃗*_{0}", "nw-l s-ink", "middle"); lab(g, x - 26, yc + 10, "O", "nw-l s-ink", "end");
         t.un = E("g", {}, g);
         chemin(t.un, "k-ink", 5).setAttribute("d", parab(x, yc, 1, pe / (2 * w), w)); L(t.un, "k-ink", 3, xi, yc, xe, ym, { "stroke-dasharray": "10 9" }); L(t.un, "k-ink", 5, xf, ys, xe, ym);
         [[xi, yc], [xf, ys], [xe, ym]].forEach(([a, b]) => E("circle", { cx: a, cy: b, r: 7, class: "s-ink" }, t.un));
-        lab(t.un, xi + 40, yc + 42, "I", "nw-l s-ink", "middle"); lab(t.un, xf + 14, ys + 34, "S", "nw-l s-ink"); lab(t.un, xe + 18, ym + 10, "M", "nw-l s-ink"); lab(t.un, 690, 232, "(T)", "nw-l s-ink", "end");
+        lab(t.un, xi + 40, yc + 42, "I", "nw-l s-ink", "middle"); lab(t.un, xf + 14, ys + 34, "S", "nw-l s-ink"); lab(t.un, xe + 18, ym + 10, "M", "nw-l s-ink"); lab(t.un, 670, 206, "(T)", "nw-l s-ink", "end");
         lab(g, xe + 18, yc + 10, "O′", "nw-l s-ink");
         cote(g).set(76, yc - h, 76, yc + h, "ℓ", 60, yc + 10, "end"); cote(g).set(x, yc + 136, xf, yc + 136, "*d*", xf + 16, yc + 146, "start"); L(g, "k-dim", 2.5, xi, yc + 144, xi, yc + 186, { "stroke-dasharray": "4 9" }); cote(g).set(xi, yc + 186, xe, yc + 186, "*D*", 600, yc + 174);
         t.de = E("g", {}, g); L(t.de, "k-ink", 5, x, yc, xe, yc);
