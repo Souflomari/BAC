@@ -8,7 +8,7 @@
  *   pop    la population : une urne (dix, douze, r18, r22), « classe » (vingt élèves), « cent » (cent personnes), « portes »
  *   hors   les indices de ceux qui sortent ; sort, 0 à 1 : la sortie. À leur place reste un rond vide, en pointillé
  *   s, so  les cas entourés, et leur mise en valeur ; l, n : les lignes écrites dessous, dévoilées une à une ; res : place gardée
- *   sg     « cent » : les signes + des tests positifs ; cas, 0 à 4 : « portes », les trois cas l'un après l'autre
+ *   sg     « cent » : les signes + des tests positifs ; cas, 0 à 4 : « portes », les trois cas l'un après l'autre (« ouverte » : la porte que l'animateur ouvre, toujours une chèvre)
  * Avant une réponse, sort, so, n et cas valent 0, sauf ce qu'une étape d'avant a déjà établi.
  */
 import { CENT, CLASSE, U10, U12, U18R, U22R } from "./conditionnelles-outils";
@@ -49,15 +49,15 @@ export function scenesA(ctx, O) {
       this.D = E("g", {}, g); this.D1 = E("g", {}, this.D);
       [0, 1, 2].forEach((i) => {
         const x = 130 + i * 280; E("rect", { x, y: 160, width: 180, height: 290, rx: 6, class: "cell cd-boule" }, this.D1);
-        if (i < 2) E("circle", { cx: x + 152, cy: 310, r: 8, class: "s-ink" }, this.D1); else fx(this.D1, x + 90, 316, "chèvre", "s-ink cd-f", "middle", 36);
+        E("circle", { cx: x + 152, cy: 310, r: 8, class: "s-ink" }, this.D1);
         fx(this.D1, x + 90, 500, `porte ${i + 1}`, "s-ink cd-f", "middle", 34);
-        fx(this.D1, x + 90, 546, ["la tienne", "fermée", "ouverte"][i], "s-dim cd-f", "middle", 32);
       });
+      fx(this.D1, 220, 546, "la tienne", "s-dim cd-f", "middle", 32); fx(this.D1, 640, 546, "il ouvre l’une des deux", "s-dim cd-f", "middle", 32);
       this.D2 = E("g", {}, this.D);
       ["la tienne", "porte 2", "porte 3"].forEach((t, i) => fx(this.D2, 130 + i * 178, 160, t, "s-dim cd-f", "middle", 32));
       this.k = [0, 1, 2].map((r) => {
         const G = E("g", {}, this.D), y = 184 + r * 132;
-        [0, 1, 2].forEach((c) => { const x = 48 + c * 178, on = c === r; E("rect", { x, y, width: 164, height: 104, rx: 6, class: `cell${on ? " hl-a" : ""}`, "stroke-width": 3 }, G); fx(G, x + 82, y + 63, on ? "voiture" : "chèvre", `${on ? "s-ink" : "s-dim"} cd-f`, "middle", 34); });
+        [0, 1, 2].forEach((c) => { const x = 48 + c * 178, on = c === r; E("rect", { x, y, width: 164, height: 104, rx: 6, class: `cell${on ? " hl-a" : ""}`, "stroke-width": 3 }, G); fx(G, x + 82, y + 63, on ? "voiture" : r && c ? "ouverte" : "chèvre", `${on ? "s-ink" : "s-dim"} cd-f`, "middle", 34); });
         fx(G, 604, y + 63, r ? "changer gagne" : "garder gagne", `${r ? "s-a" : "s-ink"} cd-f`, "start", 36);
         return G;
       });

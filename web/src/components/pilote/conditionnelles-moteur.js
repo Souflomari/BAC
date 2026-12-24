@@ -62,7 +62,7 @@ const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true
 // l'état de base de chaque scène : rien ne reste de l'étape d'avant
 const J0 = { pop: "dix", hors: [], sort: 0, s: [], so: 0, l: [], n: 0, res: 1, sg: 0, cas: 0, su: "" };
 const D0 = { ...J0, ti: "Une urne de dix boules", su: "Le nombre est écrit sur la boule" };
-const A0 = { v: [], w: [], wo: 0, pl: {}, cur: "", ch: [], cho: 0, ho: [], hoo: 0, l: "", lo: 0 };
+const A0 = { v: [], w: [], wo: 0, pl: {}, cur: "", ch: [], cho: 0, ho: [], hoo: 0, l: "", lo: 0, z: 0 };
 const SANS = { ...A0, a: "sans", ti: "Deux boules, l’une après l’autre, sans remise", su: "Trois rouges (R), deux blanches (B)" };
 const T0 = { l: [], n: 0, k: "", ko: 0, su: "" };
 const B4 = ["b0", "b1", "b2", "b3"], C4 = ["c0", "c1", "c2", "c3"];
@@ -71,7 +71,7 @@ const enonce = (...t) => ty(`<p class="cd-src">Le sujet :</p>${cite(...t)}`);
 const TAG18 = "Sciences expérimentales, 2018 rattrapage", TAG23 = "Sciences expérimentales, 2023 normale", TAG22 = "Sciences expérimentales, 2022 rattrapage", TAG25 = "Sciences expérimentales, 2025 normale";
 const U1 = M("U_1", "U₁"), U2 = M("U_2", "U₂");
 const E18 = ["Une urne contient 12 boules indiscernables au toucher : 3 boules de couleur rouge portant chacune le nombre 1 , et 3 boules de couleur rouge portant chacune le nombre 2 , et 6 boules de couleur verte portant chacune le nombre 2", "On tire au hasard et simultanément deux boules de l’urne."];
-const E23 = [`Une urne ${U1} contient six boules portant les nombres : 0 ; 0 ; 1 ; 1 ; 1 ; 2 et une urne ${U2} contient cinq boules portant les nombres : 1 ; 1 ; 1 ; 2 ; 2.`, `« On tire une boule de l’urne ${U1} et on note le nombre <i>a</i> qu’elle porte, puis on la met dans l’urne ${U2}, ensuite on tire une boule de l’urne ${U2} et on note le nombre <i>b</i> qu’elle porte ».`];
+const E23 = [`Une urne ${U1} contient six boules portant les nombres : 0 ; 0 ; 1 ; 1 ; 1 ; 2 et une urne ${U2} contient cinq boules portant les nombres : 1 ; 1 ; 1 ; 2 ; 2.`, "On suppose que les boules des deux urnes sont indiscernables au toucher.", `« On tire une boule de l’urne ${U1} et on note le nombre <i>a</i> qu’elle porte, puis on la met dans l’urne ${U2}, ensuite on tire une boule de l’urne ${U2} et on note le nombre <i>b</i> qu’elle porte ».`];
 const E22 = "Une urne contient trois boules blanches, quatre boules rouges et cinq boules vertes, indiscernables au toucher. On tire au hasard et simultanément trois boules de l’urne.";
 const E25 = "Une urne contient six boules indiscernables au toucher : Quatre boules blanches numérotées : 0 ; 1 ; 1 ; 1 et deux boules noires numérotées : 0 ; 1";
 const J18 = { ...J0, pop: "r18", ti: "L’urne du sujet", su: "Six rouges, six vertes" };
@@ -120,8 +120,8 @@ const STEPS = [
     [p("I/T"), false, "Ce serait : 30 % de ceux qui font du théâtre sont internes.", "30 % de qui ?"],
     [p("I∩T"), false, "Ce serait : 30 % de tout le lycée.", "30 % de qui ?"]]) } },
 { cle: "retour", beat: 2, scene: "jeu", sujet: "le test positif", set: { ...J0, pop: "cent", sg: 1, ti: "Retour au test", su: "Le signe + marque un test positif" },
-  text: ["Une seule de ces 100 personnes est malade, et son test est positif.", "Le tien aussi est positif.", { t: "Quelle est la probabilité que tu sois malade ?", fort: true }],
-  pari: { reveal: [{ p: { hors: SAINS, sort: 1 }, d: 2000 }, { p: { s: MALADE, so: 1 }, d: 700 }], apres: { tex: [[`p(\\text{malade}/\\text{positif})=${dt(V.test)}`, `p(malade/positif) = ${ecr(V.test)}`]], html: "Et p(positif/malade) = 1 : le test trouve toujours la malade. Les deux sens n’ont rien à voir. Ici, un test positif ne dit pas encore que l’on est malade." }, ...VF([
+  text: ["Une seule de ces 100 personnes est malade, et le test la trouve.", "Tu es l’une des 100, prise au hasard. Ton test est positif.", { t: "Quelle est la probabilité que tu sois malade ?", fort: true }],
+  pari: { reveal: [{ p: { hors: SAINS, sort: 1 }, d: 2000 }, { p: { s: MALADE, so: 1 }, d: 700 }], apres: { tex: [[`p(\\text{malade}/\\text{positif})=${dt(V.test)}`, `p(malade/positif) = ${ecr(V.test)}`]], html: "Et p(positif/malade) = 1 : le test trouve toujours la malade. Le même haut, 1. Pas le même bas. Ici, un test positif ne dit pas encore que l’on est malade." }, ...VF([
     [F(V.test), true, "Oui : dix tests positifs, une seule malade. Les neuf autres sont en bonne santé : ce sont des [[faux-positif|faux positifs]]."],
     [F(V.avant), false, "C’était vrai avant le test. Quatre-vingt-dix personnes viennent de sortir du jeu.", "Qui est encore possible ?"],
     [F(V.bonTest), false, "C’est la part des bons résultats, malade et bien portants ensemble. Ton test à toi est positif.", "Combien de personnes portent un + ?"]]) } },
@@ -140,7 +140,7 @@ const STEPS = [
     [F([11, 10]), false, "Tu as ajouté 3/5 et 2/4. C’est plus que 1. On prend une part d’une part : on multiplie.", "Une probabilité peut-elle dépasser 1 ?"],
     [F([2, 4]), false, "C’est vrai seulement si la première est déjà rouge.", "La première est-elle toujours rouge ?"]]) } },
 { cle: "arbre", beat: 3, scene: "arbre", ctl: "placer", set: { ...SANS, v: ["a0", "a1", "b0", "c0"], cur: "b1" }, need: () => S.ar.n >= PLACES.length, needLabel: "Remplis les quatre cadres",
-  text: ["L’urne avait trois rouges et deux blanches.", { t: "Pose chaque fraction dans son cadre.", fort: true }] },
+  text: ["L’urne avait trois rouges et deux blanches.", { t: "Trouve la fraction du cadre en couleur.", fort: true }] },
 { cle: "bouts", beat: 3, scene: "arbre", sujet: "ajouter les chemins", set: { ...SANS, v: ["a0", "a1", ...B4, ...C4] },
   text: ["L’arbre est complet. On ne regarde que la <b>seconde</b> boule.", { t: "Quelle est la probabilité qu’elle soit rouge ?", fort: true }],
   pari: { reveal: [{ p: { ch: [0, 2], cho: 1 }, d: 900 }, { p: { l: "6/20 + 6/20 = 12/20 = 6/10", lo: 1 }, d: 600 }], apres: { html: "6/10, comme la première boule. Tant qu’on ne sait rien de la première, la seconde a la même chance d’être rouge." }, ...VF([
@@ -148,7 +148,7 @@ const STEPS = [
     [F(V.rr), false, "C’est un seul des deux chemins.", "La première boule était-elle forcément rouge ?"],
     [F([5, 8]), false, "Tu as pris le milieu entre 2/4 et 3/4. Mais commencer par une rouge est plus fréquent que par une blanche.", "Quels chemins finissent par une rouge ?"]]) } },
 { cle: "totales", beat: 3, scene: "arbre", sujet: "un dé, puis une urne", set: { ...A0, a: "de", ti: "Un dé, puis une urne", su: "Dé : 1 ou 2, urne U ; sinon, urne V" },
-  text: ["On lance un dé. Avec 1 ou 2, on tire une boule dans l’urne U : trois rouges, une blanche.", "Sinon, on tire dans l’urne V : une rouge, trois blanches.", { t: "Quel calcul donne la probabilité de tirer une rouge ?", fort: true }],
+  text: ["On lance un dé équilibré. Avec 1 ou 2, on tire une boule dans l’urne U : trois rouges, une blanche.", "Sinon, on tire dans l’urne V : une rouge, trois blanches.", { t: "Quel calcul donne la probabilité de tirer une rouge ?", fort: true }],
   pari: { reveal: [{ p: { w: ["a0", "a1", ...B4, ...C4], wo: 1 }, d: 900 }, { p: { ch: [0, 2], cho: 1 }, d: 800 }, { p: { l: `${ecr(V.ur)} + ${ecr(V.vr)} = ${er(V.deR)}`, lo: 1 }, d: 600 }], apres: { tex: [["p(R)=p(U)\\times p(R/U)+p(V)\\times p(R/V)", "p(R) = p(U) × p(R/U) + p(V) × p(R/V)"]], html: "C’est la formule des [[probabilites-totales|probabilités totales]] : tous les chemins qui finissent par « rouge »." }, ...VF([
     [M("\\frac13\\times\\frac34+\\frac23\\times\\frac14", "1/3 × 3/4 + 2/3 × 1/4"), true, "Oui : deux chemins, et on ajoute leurs bouts."],
     [M("\\frac12\\times\\frac34+\\frac12\\times\\frac14", "1/2 × 3/4 + 1/2 × 1/4"), false, "Les deux urnes n’ont pas la même chance : deux faces du dé contre quatre.", "Avec quelles faces tire-t-on dans U ?"],
@@ -160,8 +160,8 @@ const STEPS = [
     [F([3, 4]), false, "C’est p(R/U) : rouge sachant U. On cherche U sachant rouge.", "Que sais-tu, et que cherches-tu ?"],
     [F([1, 3]), false, "C’était vrai avant de voir la boule. U donne plus souvent une rouge : la voir te renseigne.", "Quels chemins finissent par rouge ?"]]) } },
 { cle: "portes", beat: 3, scene: "jeu", tag: "Pour aller plus loin · États-Unis, 1990", set: { ...J0, res: 0, pop: "portes", ti: "Une voiture, deux chèvres", su: "Une seule porte cache la voiture" },
-  text: ["Tu choisis la porte 1. L’animateur sait où est la voiture.", "Il ouvre <b>toujours</b> une autre porte, avec une chèvre. Ici, la 3.", "Il te propose de changer.", { t: "Que vaut-il mieux faire ?", fort: true }],
-  pari: { reveal: [{ p: { cas: 5 }, d: 3200 }], apres: { html: "En 1990, le magazine <i>Parade</i> publie cette réponse. Des milliers de lecteurs, dont des docteurs, écrivent qu’elle est fausse. Elle est juste." }, ...BET([
+  text: ["La voiture est placée au hasard. Tu choisis la porte 1.", "L’animateur sait où elle est. Il ouvre <b>toujours</b> une autre porte, avec une chèvre.", "Il te propose de changer.", { t: "Que vaut-il mieux faire ?", fort: true }],
+  pari: { reveal: [{ p: { cas: 5 }, d: 3200 }], apres: { html: "En 1990, le magazine <i>Parade</i> publie la réponse : il vaut mieux changer. Des milliers de lecteurs écrivent qu’elle est fausse, dont près de mille titulaires d’un doctorat. Elle est juste." }, ...BET([
     ["Garder sa porte", "Ta porte avait une chance sur trois au départ. Il ouvre une chèvre dans tous les cas : cela ne l’améliore pas."],
     ["Changer de porte", "Oui : ton premier choix est faux deux fois sur trois. Dans ces deux cas, changer te donne la voiture.", 1],
     ["Peu importe, c’est pareil", "Tu as recompté les portes. Mais les deux qui restent n’ont plus la même chance : il a choisi laquelle ouvrir en sachant où est la voiture."]]) } },
@@ -218,7 +218,7 @@ const STEPS = [
     ["Une rouge au choix, et une verte", false, "C’est B. Une rouge portant 1 avec une verte n’a pas le même nombre.", "Quel nombre portent les vertes ?"],
     ["Deux boules au choix portant 2", false, "Deux vertes portent 2, mais elles ont la même couleur.", "Vérifie les deux conditions."]]) } },
 { cle: "bac-copie", beat: 5, scene: "table", tag: TAG18, sujet: "rédiger l’indépendance", set: { ...T0, l: ["*p*(A) = 13/22", "*p*(B) = 6/11", "*p*(A∩B) = 3/11"], n: 3, ti: "Ce que l’on sait", su: "A : même nombre, B : couleurs différentes" },
-  text: ["Question 2 b) : « Les événements A et B sont – ils indépendants ? Justifier la réponse. »", { t: "La copie s’arrête à la troisième ligne. Laquelle écris-tu ?", fort: true }],
+  text: ["Question 2 b) : « Les événements A et B sont – ils indépendants ? Justifier la réponse. »", { t: "Deux lignes sont écrites. Laquelle écris-tu ensuite ?", fort: true }],
   deriv: [
     { tex: "p(A)\\times p(B)=\\dfrac{13}{22}\\times\\dfrac{6}{11}=\\dfrac{39}{121}", alt: "p(A) × p(B) = 13/22 × 6/11 = 39/121", r: "D’abord le produit." },
     { tex: "p(A\\cap B)=\\dfrac{3}{11}=\\dfrac{33}{121}", alt: "p(A ∩ B) = 3/11 = 33/121", r: "Le même dénominateur : la comparaison se voit." }],
@@ -238,13 +238,13 @@ const STEPS = [
     [F([2, 6]), true, `Oui : ${U2} a maintenant six boules, dont deux portent le 2.`],
     [F([2, 5]), false, `${U2} a reçu une boule.`, `Combien de boules dans ${U2} maintenant ?`],
     [F([3, 6]), false, "La boule ajoutée porte le 1, pas le 2.", `Écris le nouveau contenu de ${U2}.`]]) } },
-{ cle: "seul-b", beat: 5, scene: "arbre", tag: TAG23, sujet: "les chemins d’un produit", set: { ...N23, v: ["a0", "a1", "a2", "b1"], su: "U_{1} : 0 0 1 1 1 2, et U_{2} : 1 1 1 2 2" },
+{ cle: "seul-b", beat: 5, scene: "arbre", tag: TAG23, sujet: "les chemins d’un produit", set: { ...N23, z: 1, v: ["a0", "a1", "a2", "b1"], su: "U_{1} : 0 0 1 1 1 2, et U_{2} : 1 1 1 2 2" },
   text: ["B : « le produit <i>ab</i> est égal à 2 ».", `Question 1 b) : « Montrer que ${M("p(B)=\\dfrac{1}{4}", "p(B) = 1/4")} ».`, { t: "Quelle ligne est juste ?", fort: true }],
   pari: { reveal: [{ p: { w: ["b0", "b2", "b3", "c1", "c2"], wo: 1 }, d: 900 }, { p: { ch: [1, 2], cho: 1 }, d: 800 }], apres: { tex: [[`p(B)=${dt([6, 36])}+${dt([3, 36])}=${dt([9, 36])}=${dt([1, 4])}`, "p(B) = 6/36 + 3/36 = 9/36 = 1/4"]] }, ...VF([
     [M("\\frac36\\times\\frac26+\\frac16\\times\\frac36", "3/6 × 2/6 + 1/6 × 3/6"), true, "Oui : 1 puis 2, ou bien 2 puis 1."],
     [M("\\frac36\\times\\frac26+\\frac16\\times\\frac46", "3/6 × 2/6 + 1/6 × 4/6"), false, `Dans le second chemin, la boule passée porte le 2. ${U2} garde trois boules portant 1.`, `Écris le contenu de ${U2} après avoir reçu un 2.`],
     [M("\\frac36\\times\\frac26+\\frac16\\times\\frac35", "3/6 × 2/6 + 1/6 × 3/5"), false, `Dans le second chemin aussi, ${U2} a reçu une boule : elle en contient six.`, `Combien de boules dans ${U2} au second tirage ?`]]) } },
-{ cle: "seul-sachant", beat: 5, scene: "arbre", tag: TAG23, sujet: "A sachant B, dans l’arbre", set: { ...N23, v: ["a0", "a1", "a2", ...B4, "c1", "c2"], ch: [1, 2], cho: 1, su: "En couleur, les deux chemins de B" },
+{ cle: "seul-sachant", beat: 5, scene: "arbre", tag: TAG23, sujet: "A sachant B, dans l’arbre", set: { ...N23, z: 1, v: ["a0", "a1", "a2", ...B4, "c1", "c2"], ch: [1, 2], cho: 1, su: "En couleur, les deux chemins de B" },
   text: [`Question 2 : « Calculer ${p("A/B")} ; probabilité de l’événement A sachant que l’événement B est réalisé. »`, `A : « la boule tirée de l’urne ${U1} porte le nombre 1 ».`, { t: "Que trouves-tu ?", fort: true }],
   pari: { reveal: [{ p: { ho: [0, 3], hoo: 1 }, d: 1200 }], apres: { tex: [[`p(A/B)=\\dfrac{p(A\\cap B)}{p(B)}=${dt([6, 36])}\\div${dt([9, 36])}`, "p(A/B) = p(A ∩ B) / p(B) = (6/36) / (9/36)"]] }, ...VF([
     [F(V.aSb23), true, "Oui : 6 sur 9. Des deux chemins de B, celui qui commence par 1 pèse le double."],
@@ -324,7 +324,7 @@ const CTL = {
         const fini = Z.n >= PLACES.length;
         root.querySelectorAll("[data-fr]").forEach((b) => { b.disabled = fini || Z.ko.includes(b.dataset.fr) || PLACES.slice(0, Z.n).some((x) => x.bon === b.dataset.fr); });
         root.querySelector(".cd-listes").hidden = fini;
-        $("#cdmsg").innerHTML = ty((msg ? `${msg}<br>` : "") + (fini ? "<b>L’arbre est rempli.</b>" : `<b>${PLACES[Z.n].q}</b>`));
+        $("#cdmsg").innerHTML = ty((msg ? `${msg}<br>` : "") + (fini ? "<b>Les quatre cadres sont remplis.</b>" : `<b>${PLACES[Z.n].q}</b>`));
         $("#cdfin").innerHTML = fini ? ty("<p>Contrôle : les branches qui partent d’un même point ont pour somme 1. Ici, 2/4 + 2/4, et 3/4 + 1/4.</p>") : "";
       };
       root.querySelectorAll("[data-fr]").forEach((b) => b.addEventListener("click", () => {

@@ -5,7 +5,7 @@
  *   `arbre`  le jeu « synthese » de `schema` (respiration-fermentation-scenes-b.js) : des cadres à remplir et des liaisons ; ici les
  *            blocs sont les fractions de l'arbre. a : l'arbre (ARBRES, conditionnelles-outils.js) ; v : les cadres écrits ; w, wo : ceux
  *            qui s'écrivent, de 0 à 1 ; pl : ce que l'élève a posé ; cur : le cadre à remplir ; ch, cho : les chemins mis en valeur ;
- *            ho, hoo : les chemins qui sortent du jeu ; l, lo : la ligne de calcul.
+ *            ho, hoo : les chemins qui sortent du jeu ; l, lo : la ligne de calcul ; z : la note « ici, le produit vaut 0 » de 2023.
  *            Cadres : a0, a1… au premier étage ; b0, b1… au second ; c0, c1… au bout de chaque chemin.
  *   `table`  le tableau de la même leçon : des lignes dans une feuille (l, n lignes écrites), et une conclusion (k, ko).
  *   `end`    complexes-3-scenes-c.js.
@@ -30,7 +30,7 @@ export function scenesB(ctx, O) {
   const X0 = 66, X1 = 330, X2 = 680, XB = 836, CW = 112, CH = 54;
   const Y2 = { deux: { r: 352, a: [227, 477], b: [165, 290, 415, 540] }, trois: { r: 352, a: [160, 312, 536], b: [236, 366, 466, 596] } };
   scene("arbre", {
-    p: { a: "sans", v: [], w: [], wo: 0, pl: {}, cur: "", ch: [], cho: 0, ho: [], hoo: 0, l: "", lo: 0, ti: "", su: "" },
+    p: { a: "sans", v: [], w: [], wo: 0, pl: {}, cur: "", ch: [], cho: 0, ho: [], hoo: 0, l: "", lo: 0, z: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g, "", "");
       const trait = () => E("line", { class: "k-ink", "stroke-width": 3.5 }, g);
@@ -45,7 +45,7 @@ export function scenesB(ctx, O) {
     },
     render() {
       const p = this.p, def = ARBRES[p.a] || ARBRES.sans, trois = def.length === 3, Y = trois ? Y2.trois : Y2.deux, C = CADRES[p.a] || CADRES.sans;
-      this.T.set(p.ti, p.su); show(this.z, trois ? 1 : 0); setFx(this.K, p.l); show(this.K, u01(p.lo));
+      this.T.set(p.ti, p.su); show(this.z, trois ? u01(p.z) : 0); setFx(this.K, p.l); show(this.K, u01(p.lo));
       const cho = u01(p.cho), hoo = u01(p.hoo), parent = [], noms = []; let k = 0;
       def.forEach(([, , L], i) => (L || []).forEach(([nom]) => { parent[k] = i; noms[k++] = nom; }));
       const dans = (L, i) => L.some((j) => parent[j] === i);

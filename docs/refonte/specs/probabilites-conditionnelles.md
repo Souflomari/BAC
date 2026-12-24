@@ -389,3 +389,10 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **Une étiquette ambiguë** : « R1 » voulait dire « rouge portant 1 » ici, « première rouge » dans la leçon 1. Les rangées sont nommées, comme l'urne de la leçon 1.
 - **Coupé** : le second test médical, sans source.
 - **Calculs refaits** : tous justes, et tenus deux fois par le code (formule et énumération).
+
+## 11. Corrections après l'écriture (24 décembre 2026)
+
+- **`portes`** : la porte ouverte n'a plus de numéro. « Ici, la 3 » demandait une hypothèse de plus (que fait l'animateur quand il a le choix ?), et la méthode de la leçon, appliquée aux trois cas dessinés, menait à 1/2. Les trois cas sont ceux du départ ; la porte ouverte y est marquée.
+- **`retour`** : « le tien aussi » pouvait se lire « tu n'es pas la malade ». L'élève est redit pris au hasard parmi les cent.
+- **`regle`** : la scène montre la règle avec son signe × ; les leurres « + » et « ÷ » tombaient sans rien savoir. Ils portent maintenant sur la valeur de p(N/R).
+- **`seul-b`** : un leurre contredisait la branche écrite juste avant ; l'erreur est passée dans le second chemin.
