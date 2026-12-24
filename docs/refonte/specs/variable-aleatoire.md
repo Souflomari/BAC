@@ -504,6 +504,8 @@ Trois lecteurs neufs : la science, les exercices, le navigateur. Chaque constat 
 | Où | Défaut | Correction |
 |---|---|---|
 | `somme` | le cadre vide de la colonne manquante avait la hauteur de la réponse, 4/10 | un « ? » |
+| `somme` | en arrivant, le numéro de la colonne cachée glissait de −1 à 2 : erreur, et colonne visible un instant | une liste, qui ne glisse pas |
+| `longue` | « environ 500 fois une autre face » écrivait le 500 de la réponse, −500 | l’élève calcule ce nombre |
 | `galton` | les parois passaient par le milieu des colonnes de billes | parois décalées d'une demi-case |
 | les cinq paris | la bonne option toujours en deuxième (un pari garde l'ordre de l'auteur) | places variées |
 | `variance`, autre explication | notes 0 et 2, moyenne 1 : les trois options donnaient 1 | notes 0 et 4 : 4, 6 et 36 |

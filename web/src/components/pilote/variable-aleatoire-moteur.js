@@ -53,7 +53,7 @@ const BET = (t) => ({ opts: t.map(([x, fb, v]) => (v ? { t: x, fb, vrai: true } 
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 // l'état de base de chaque scène : rien ne reste de l'étape d'avant
-const L0 = { ax: 0, range: 0, cadre: -1, s: [], so: 0, cpt: 0, trou: -1, cpl: 0, moy: 0, b: 0, ec: 0, l: "", lo: 0, su: "" };
+const L0 = { ax: 0, range: 0, cadre: -1, s: [], so: 0, cpt: 0, trou: [], cpl: 0, moy: 0, b: 0, ec: 0, l: "", lo: 0, su: "" };
 const D0 = { ...L0, m: "dix", ti: "Trois rouges, deux blanches", su: "Les dix tirages de deux boules, simultanément" };
 const Z0 = { ...L0, m: "Z", cpt: 1, ti: "Les buts d’une équipe en un match", su: "Des nombres inventés" };
 const F0 = { g: [], s: [], so: 0, l: [], n: 0, su: "" };
@@ -115,7 +115,7 @@ const STEPS = [
     ["Trois colonnes de même hauteur", "Trois valeurs ne veut pas dire trois chances égales. Ce sont les <b>tirages</b> qui ont la même chance."],
     ["La plus haute au-dessus de 2", "Les rouges sont plus nombreuses, mais seules trois paires sont toutes rouges."],
     ["La plus haute au-dessus de 1", "Oui : six tirages ont une rouge et une blanche.", 1]]) } },
-{ cle: "somme", beat: 2, scene: "loi", sujet: "la probabilité qui manque", set: { ...Z0, trou: 2 },
+{ cle: "somme", beat: 2, scene: "loi", sujet: "la probabilité qui manque", set: { ...Z0, trou: [2] },
   text: [`${Z} est le nombre de buts d’une équipe en un match.`, "Voici sa loi. Une colonne manque.", { t: "Que vaut p(Z=2) ?", fort: true }],
   pari: { reveal: [{ p: { cpl: 1 }, d: 900 }], apres: { html: "Un contrôle gratuit : quand un tableau de loi est fini, <b>fais la somme</b>. Elle vaut 1." }, ...VF([
     [F([4, 10]), true, "Oui : chaque match est rangé une fois et une seule, donc la somme fait 1."],
@@ -136,9 +136,9 @@ const STEPS = [
     ["p(G=20) = 1/2 et p(G=−5) = 1/2", false, "Deux valeurs, mais une seule face sur six donne 20.", "Combien de faces donnent 20 ?"]]) } },
 
 /* ===== 3. sur un grand nombre de parties ===== */
-{ cle: "longue", beat: 3, scene: "des", sujet: "le total après 600 parties", set: { ...JEU, l: ["600 parties : environ 100 fois un 6", "et environ 500 fois une autre face"], n: 2 },
-  text: ["Joue 600 fois : on attend environ cent 6.", "Chacune des 500 autres parties te coûte 5 points.", { t: "Quel total attends-tu ?", fort: true }],
-  pari: { reveal: [{ p: { l: ["gagnés : 100 × 20 = 2 000", "perdus : 500 × 5 = 2 500"] }, d: 1 }], apres: { html: "500 points perdus en 600 parties : tu finis avec bien moins de points. Cela fait −5/6 de point par partie, en moyenne." }, ...VF([
+{ cle: "longue", beat: 3, scene: "des", sujet: "le total après 600 parties", set: { ...JEU, l: ["600 parties : environ 100 fois un 6"], n: 1 },
+  text: ["Joue 600 fois : on attend environ cent 6.", "Chacune des autres parties te coûte 5 points.", { t: "Quel total attends-tu ?", fort: true }],
+  pari: { reveal: [{ p: { l: ["gagnés : 100 × 20 = 2 000", "perdus : 500 × 5 = 2 500"] }, d: 1 }, { p: { n: 2 }, d: 600 }], apres: { html: "500 points perdus en 600 parties : tu finis avec bien moins de points. Cela fait −5/6 de point par partie, en moyenne." }, ...VF([
     ["Environ −500", true, "Oui : 100 × 20 = 2 000 gagnés, et 500 × 5 = 2 500 perdus."],
     ["Environ +1 500", false, "Tu as retiré 500, le nombre de parties perdues. Mais chacune coûte 5 points.", "Combien de <b>points</b> perds-tu en tout ?"],
     ["Environ 0", false, "Compare les points gagnés aux points perdus : les deux totaux sont différents.", "Calcule séparément ce que tu gagnes et ce que tu perds."]]) } },

@@ -8,7 +8,7 @@
  *   ax     0 : les dix cases au milieu ; 1 : elles montent, l'axe des valeurs paraît
  *   range  0 à 10 : les cases vont une à une au-dessus de leur valeur (les trois premières sont posées par l'élève)
  *   cadre  la case encadrée ; s, so : les cases, ou les colonnes, mises en valeur
- *   cpt    0 à 1 : les hauteurs écrites ; trou : la colonne laissée vide ; cpl, 0 à 1 : elle se remplit
+ *   cpt    0 à 1 : les hauteurs écrites ; trou, une liste (elle ne glisse pas) : la colonne laissée vide ; cpl, 0 à 1 : elle se remplit
  *   moy    0 à 1 : la pointe se pose sous l'axe, au point d'équilibre
  *   b      0 à 16 : les billes descendent, une par chemin ; ec, 0 à 1 : « deux », les écarts au centre
  *   l, lo  une ligne écrite au-dessus des colonnes
@@ -40,7 +40,7 @@ export function scenesA(ctx, O) {
   const colonnes = (n) => { const dx = n === 3 ? 250 : 190; return Array.from({ length: n }, (_, i) => 520 + (i - (n - 1) / 2) * dx); };
 
   scene("loi", {
-    p: { m: "dix", ax: 0, range: 0, cadre: -1, s: [], so: 0, cpt: 0, trou: -1, cpl: 0, moy: 0, b: 0, ec: 0, l: "", lo: 0, ti: "", su: "" },
+    p: { m: "dix", ax: 0, range: 0, cadre: -1, s: [], so: 0, cpt: 0, trou: [], cpl: 0, moy: 0, b: 0, ec: 0, l: "", lo: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g, "", "");
       // l'axe et ses valeurs, communs aux colonnes
@@ -88,9 +88,9 @@ export function scenesA(ctx, O) {
       setFx(this.nx, z ? "*Z* =" : "*X* =");
       this.v.forEach((t, i) => { const a = col && i < L.x.length; show(t, a ? 1 : 0); if (a) { setFx(t, String(L.x[i])); t.setAttribute("x", f1(X[i])); } });
       const cpl = u01(p.cpl);
-      this.c.forEach((t, i) => { const a = col && i < L.x.length; show(t, a ? u01(p.cpt) * (i === p.trou ? cpl : 1) : 0); if (a) { setFx(t, ecr([L.n[i], L.d])); t.setAttribute("x", f1(X[i])); t.setAttribute("y", f1(AX - L.n[i] * H - 14)); t.setAttribute("class", `va-f ${z && so > 0.02 && p.s.includes(i) ? "s-a" : "s-ink"}`); } });
-      const tr = z && p.trou >= 0 ? 1 - cpl : 0; show(this.vide, tr); if (tr) this.vide.setAttribute("x", f1(X[p.trou]));
-      if (z) this.z.forEach(({ i, r }) => { show(r, i === p.trou ? cpl : 1); r.setAttribute("class", `cell va-cadre${so > 0.02 && p.s.includes(i) ? " hl-a" : ""}`); });
+      this.c.forEach((t, i) => { const a = col && i < L.x.length; show(t, a ? u01(p.cpt) * (p.trou.includes(i) ? cpl : 1) : 0); if (a) { setFx(t, ecr([L.n[i], L.d])); t.setAttribute("x", f1(X[i])); t.setAttribute("y", f1(AX - L.n[i] * H - 14)); t.setAttribute("class", `va-f ${z && so > 0.02 && p.s.includes(i) ? "s-a" : "s-ink"}`); } });
+      const tr = z && p.trou.length ? 1 - cpl : 0; show(this.vide, tr); if (tr) this.vide.setAttribute("x", f1(X[p.trou[0]]));
+      if (z) this.z.forEach(({ i, r }) => { show(r, p.trou.includes(i) ? cpl : 1); r.setAttribute("class", `cell va-cadre${so > 0.02 && p.s.includes(i) ? " hl-a" : ""}`); });
       // la pointe
       const [en, ed] = [L.x.reduce((s, x, i) => s + x * L.n[i], 0), L.d], ex = X[0] + (en / ed - L.x[0]) * (X[1] - X[0]), mo = u01(p.moy);
       show(this.pt, col ? mo : 0); this.pt.setAttribute("transform", `translate(${f1(ex)} ${f1(AX + 5 + 24 * (1 - mo))})`); setFx(this.ptt, String(en / ed).replace(".", ","));
