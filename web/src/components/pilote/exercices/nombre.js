@@ -16,7 +16,9 @@ export function lireNombre(s) {
     .replace(/[−–]/g, "-")
     .replace(/,/g, ".");
   if (!t) return NaN;
-  const p = t.match(/^([+-]?\d*\.?\d+)(?:[x×*·.]10\^?\(?([+-]?\d+)\)?)$/i);
+  // « 8×10^6 », « 8×106 ». Avec un point pour signe de multiplication, il faut « ^ » ou un signe (« 8.10^6 », « 8.10-3 ») :
+  // sans lui, « 0,105 » serait lu 0 × 10⁵ et « 1,105 » 100 000.
+  const p = t.match(/^([+-]?\d*\.?\d+)(?:[x×*·]10\^?|\.10(?:\^|(?=\(?[+-])))\(?([+-]?\d+)\)?$/i);
   if (p) return parseFloat(p[1]) * 10 ** parseInt(p[2], 10);
   const p10 = t.match(/^([+-]?)10\^\(?([+-]?\d+)\)?$/i);
   if (p10) return (p10[1] === "-" ? -1 : 1) * 10 ** parseInt(p10[2], 10);
