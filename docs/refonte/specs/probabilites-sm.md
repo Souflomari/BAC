@@ -66,7 +66,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation ; M = ma
 - ✗ « 6/10 » (C1) : « C'est p(X = 1). Zéro est aussi plus petit que 1. » Indice : « Quelles valeurs sont au plus égales à 1 ? »
 - ✗ « 1/10 » : « C'est p(X < 1). Le signe ≤ garde aussi 1. » Indice : « La valeur 1 convient-elle ? »
 
-### Partie 1. L'escalier
+### Partie 1. Jusqu'à x
 
 **2. `jusqua`, M (`ctl: glisser`)** · figure-clé
 - Scène : `loi` en haut ; `escalier` en bas, vide ; x à −1.

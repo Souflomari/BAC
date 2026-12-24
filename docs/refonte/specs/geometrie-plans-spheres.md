@@ -91,7 +91,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 - « 5 cm » : « Comme l'orange entière. Garde ton idée : on la vérifiera. »
 - Après : « Au bac, l'orange est une sphère, le couteau un plan. Il faut d'abord savoir écrire un plan. »
 
-### Partie 2. L'angle droit se calcule
+### Partie 2. Le produit scalaire et le plan
 
 **3. `scalaire`, Q**
 - Scène : `table` : $\vec u$(1 ; 2 ; 2) et $\vec v$(2 ; 1 ; −2), une colonne par coordonnée.
@@ -247,7 +247,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 - « La sphère de centre A qui passe par B » (C9) : « Pour ces points, c'est MA = AB. L'angle en M n'est pas droit. »
 - Après : le cercle, puis « centre : le milieu de [AB] ; rayon : AB/2 ».
 
-### Partie 5. Couper
+### Partie 5. Un plan, une sphère
 
 **23. `tranche`, P** · figure-clé, geste de l'élève après la réponse
 - Scène : la sphère de rayon 5 ; le plan passe par le centre ; d = 0.

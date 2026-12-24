@@ -95,7 +95,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 - ✗ « À $\overrightarrow{AB}$ seulement » (C2) : « Un mât orthogonal à (AB) peut encore pencher. » Indice : « Combien de directions faut-il pour que le mât soit droit ? »
 - ✗ « À $\overrightarrow{OA}$ et à $\overrightarrow{OB}$ » (C1) : « L'origine O n'est pas forcément dans le plan. » Indice : « Quels vecteurs sont couchés dans le plan ? »
 
-### Partie 2. Le vecteur qui se dresse
+### Partie 2. Fabriquer la normale
 
 **4. `dresse`, P** · figure-clé
 - Scène : `dresse` : $\vec u$ et $\vec v$ dans le plan horizontal, à 60° ; pas de troisième vecteur.
@@ -152,7 +152,7 @@ P = pari ; Q = question, second essai après l'indice ; D = dérivation. ✓ la 
 - ✗ « Ils définissent un plan et un seul » (C6) : « Le tabouret aurait ses trois pieds sur une ligne : il bascule. » Indice : « Compare les coordonnées des deux vecteurs. »
 - Après : « $\overrightarrow{AB} \wedge \overrightarrow{AC} \neq \vec 0$ : A, B, C ne sont pas alignés. Le bac 2023 le demande, au rattrapage. »
 
-### Partie 3. Une longueur qui est une aire
+### Partie 3. Sa longueur
 
 **11. `longueur`, P** · figure-clé
 - Scène : `dresse` et la vue de dessus ; $\vec u$ et $\vec v$ de longueurs 4 et 3, à 30° ; le parallélogramme rempli.

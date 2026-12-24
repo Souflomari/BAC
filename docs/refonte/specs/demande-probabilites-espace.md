@@ -16,13 +16,14 @@
 
 | | SExp (PC, SVT) | SM |
 |---|---|---|
-| Géométrie dans l'espace | un exercice de 3 points dans **16 sessions sur 16** | hors du cadre (relève de la 1ère Bac, `maths-sm.yaml` l. 144) |
-| Probabilités | un exercice de 2 à 3 points dans **16 sessions sur 16** | **0 session normale** ; 7 rattrapages sur les 15 de 2010 à 2025 ouverts ou recensés (2014 R ne l'est pas) |
+| Géométrie dans l'espace | un exercice de 3 points dans les **16 sessions** où l'épreuve suit le format courant | hors du cadre (relève de la 1ère Bac, `maths-sm.yaml` l. 144) |
+| Probabilités | un exercice de 2 à 3 points dans les mêmes **16 sessions** | **0 session normale** ; 7 rattrapages sur les 15 de 2010 à 2025 ouverts ou recensés (2014 R ne l'est pas) |
 | Poids au cadre | géométrie 15 % ; complexes et probabilités ensemble 30 % | arithmétique et probabilités ensemble 15 % |
 | Calculatrice | non programmable autorisée | interdite (« L'usage de la calculatrice n'est pas autorisé », page 1 depuis 2015 R) |
 
 Les 16 sessions SExp : normale et rattrapage de 2016 à 2019 et de 2022 à 2025. En 2020 et 2021, les pages de composition lues n'annoncent ni l'un ni l'autre.
-**À deux, ces exercices font 5 à 6 points sur 20, à chaque session, en PC et en SVT.** C'est la plus grosse part prévisible de l'épreuve après le problème.
+Sur les vingt sessions de 2016 à 2025, c'est donc 16 sur 20 (`CENSUS.md` classe 2020 N et 2021 N « atypiques » ; 2020 R et 2021 R : page 1 seule lue).
+**À deux, ces exercices font 5 à 6 points sur 20 dans chacune de ces 16 sessions, en PC et en SVT.**
 
 **À corriger ailleurs, pas ici.** Le dépôt écrit « 6 rattrapages SM sur 13 » (bible, `01-programme-bac-maroc.md`). Avec 2019 R (un exercice de 3 points) et
 2021 R (aucun), ouverts pour ce relevé, c'est 7 sur 15. Les rattrapages SM 2020, 2022, 2023, 2024 et 2025 sont repris de `CENSUS.md`, pas relus ici.
@@ -62,10 +63,11 @@ Un code par question. **C** compter pour une probabilité · **I** intersection 
 
 Ce que les tableaux disent :
 - **Le tirage simultané domine** : 11 sessions sur 16. Successif sans remise : 4 (2016 R, 2023 R, 2024 R, 2025 R). Avec remise : 1 (2019 R). Deux urnes : 1 (2023 N).
-- **La valeur est presque toujours donnée** (« Montrer que p(A) = … ») : les points sont dans le comptage rédigé, pas dans le nombre.
-- **« Au moins »** revient en 2019 N, 2022 N, 2022 R, 2023 R et 2024 R. En 2019 N et 2024 R, l'événement contraire vient d'être calculé.
+- **La valeur est donnée environ deux fois sur trois** (« Montrer que p(A) = … ») : il reste alors à montrer le comptage. Une fois sur trois, l'élève doit trouver seul (2019 N, 2 ; 2022 N, 2 et 4 ; 2023 R, 1a ; 2024 R, 2 et 4).
+- **« Au moins »** revient en 2019 N, 2022 N, 2022 R, 2023 R et 2024 R. En 2024 R, l'événement contraire vient d'être calculé ; en 2019 N, il faut le trouver et le compter.
+- **Une somme de numéros** revient deux fois (2018 R, 2024 N). La réunion avec tirages communs, au cadre, n'est demandée par aucun des sujets lus.
 - **Une loi, ou une répétition**, dans 9 sessions sur 16 (2023 R a les deux). L'espérance : 2017 R et 2025 N. **La variance : jamais.** Le cadre demande pourtant « ses différents paramètres ».
-- La même session enchaîne : ce qui est compté à la question 1 sert à toutes les autres. Une erreur de comptage coûte l'exercice.
+- La même session enchaîne : ce qui est compté à la question 1 sert aux suivantes. Une valeur donnée se réutilise même si on ne l'a pas démontrée.
 
 ## 3. La géométrie dans l'espace en SExp, question par question
 
@@ -129,24 +131,24 @@ Sur 19 points : répétition 5, loi 4,25, conditionnelle 4, comptage 3,75, espé
 3. La calculatrice est interdite : les fractions se simplifient à la main.
 4. Les combinaisons sont déjà vues en 1ère Bac SM ; elles sont nouvelles en SExp (bible, B3).
 5. La géométrie dans l'espace n'existe pas.
-Le reste, soit cinq capacités sur sept, est le même texte à quelques mots près.
+Le reste, soit six capacités sur sept, est le même texte à quelques mots près.
 
 ## 5. Le découpage
 
 | N° | Leçon (nom de code) | Filières | Cadre | Ce qu'elle pèse en SExp | Étapes |
 |---|---|---|---|---|---|
-| 1 | Compter un tirage (`denombrement`) | toutes | sexp 2.5.1, 2.5.2 ; sm 2.3.1, 2.3.2 | 54 % des points, 16 sessions | 32 |
+| 1 | Compter un tirage (`denombrement`) | toutes | sexp 2.5.1, 2.5.2 ; sm 2.3.1, 2.3.2 | 54 % des points, 16 sessions | 35 |
 | 2 | Sachant que… (`conditionnelles`) | toutes | sexp 2.5.3, 2.5.4, 2.5.2 ; sm 2.3.3, 2.3.4 | 14 %, 6 sessions | 29 |
 | 3 | La variable aléatoire et la loi binomiale (`variable-aleatoire`) | toutes | sexp 2.5.5, 2.5.6 ; sm 2.3.5, 2.3.7 | 32 %, 9 sessions | 34 |
 | 4 | Probabilités : compléments pour les SM (`probabilites-sm`) | SM-A, SM-B | sm 2.3.6, et 2.3.1, 2.3.5 avec un paramètre | 0 | 22 |
-| 5 | Plans et sphères (`plans-spheres`) | PC, SVT | sexp 2.1, 2.2 | les 4 tâches du haut du tableau, 16 sessions | 37 |
+| 5 | Plans et sphères (`plans-spheres`) | PC, SVT | sexp 2.1, 2.2 | DP, SP, PL, CE, PA, OR : 77 %, 16 sessions | 37 |
 | 6 | Le produit vectoriel (`produit-vectoriel`) | PC, SVT | sexp 2.3, 2.2.6 côté droite | 23 % avec la droite et la sphère, 13 sessions | 30 |
 
 **Pourquoi trois leçons de probabilités pour tous, et pas une ou deux.** Une seule ferait près de cent étapes. Les tâches du bac se rangent en trois gestes qui s'enchaînent :
 compter les cas ; changer d'univers quand on apprend quelque chose ; ranger les résultats par valeur. Chaque session SExp demande le premier ; trois seulement demandent les trois (2022 R, 2023 N, 2025 N).
 La leçon 2 est la moins payée en SExp. Elle reste à part parce que « sachant que » est l'idée la plus mal comprise du chapitre (bible, B3), et qu'elle porte 4 points sur 19 en SM.
 
-**Pourquoi une leçon SM à part.** Même modèle que `complexes-4` (ADR 0052) : ce qui n'est qu'au cadre SM n'est jamais montré à un élève de PC ou de SVT. La fonction de répartition, le tirage à n boules et le rang d'arrivée
+**Pourquoi une leçon SM à part.** Même modèle que `complexes-4` (ADR 0052) : ce qui n'est qu'au cadre SM n'est jamais montré à un élève de PC ou de SVT. Seule la fonction de répartition est dans ce cas ; le paramètre n n'a été observé qu'en SM [DÉDUIT]. La fonction de répartition, le tirage à n boules et la loi d'un rang parmi n
 tiennent en 22 étapes. Un élève de SM suit les leçons 1, 2, 3, puis 4.
 
 **Pourquoi deux leçons d'espace, et cet ordre.** Le bac commence par le produit vectoriel, mais l'élève qui ne sait pas ce qu'est un vecteur normal calcule sans voir. La leçon 5 part donc du vecteur normal et va jusqu'au cercle d'intersection.
