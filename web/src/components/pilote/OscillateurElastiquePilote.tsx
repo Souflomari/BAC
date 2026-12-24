@@ -14,7 +14,7 @@ export function OscillateurElastiquePilote() {
     <PiloteCoquille
       nom="oscillateur-elastique"
       matiere="Physique-chimie · 2ᵉ Bac"
-      titre="L’oscillateur élastique : solide et ressort"
+      titre="L’oscillateur élastique : solide et ressort"
       filieres="SM · PC · SVT"
       exercices="/pilote/oscillateur-elastique/exercices"
       monter={monterPilote}
