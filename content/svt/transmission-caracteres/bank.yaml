@@ -5286,3 +5286,157 @@ entries:
           **Compare avec l'énoncé :** il donne quatre fois 25 %. L'interprétation est juste. Écris cette phrase sur ta copie.
 
           **Le piège :** donner quatre sortes de gamètes à chaque parent. PL₂ et PL₃ ne sont hétérozygotes que pour **un** gène.
+
+  # 2023, session normale, filière Sciences Physiques : l'exercice 3 (le pelage des chats).
+  - id: bk-2023-n-x3-pc
+    title: "Le pelage des chats : la couleur et la taille des poils"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 3"
+    bareme_total: 2.5
+    duration_min: 15
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Physiques, code NS 34F, pages 4 et 5 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-normale-sujet.pdf)
+        ; corrigé NR 34F, pages 2 et 3 sur 4 (même adresse, « corrige »). Barème : 0,5 + 1 + 1 = 2,5. Les tableaux des
+        deux croisements sont servis debout, mêmes mots. Dans le corrigé, la flèche entre les génotypes et les gamètes
+        n'est pas reprise. Coquilles du corrigé gardées : « chromosomes différents », « les 2 gènes sont indépendant », « refutée ».
+    note_maison: |-
+      **Les symboles.** Le corrigé écrit les allèles de la couleur **sous** le X. Ton professeur les écrit peut-être en haut : $X^{N}$, $X^{O}$. Les deux écritures sont justes. Garde la même partout.
+
+      **Un mâle n'est jamais bicolore ici.** Il n'a qu'un seul X, donc un seul allèle de la couleur : noir **ou** orange.
+    intro: |-
+      Dans le cadre de l'étude de la transmission des caractères héréditaires chez les diploïdes, on propose l'étude de la transmission de deux caractères chez les chats :
+
+      - la couleur du pelage : couleur orange ou couleur noire ou bicolore.
+      - la taille des poils : poils longs ou poils ras (très courts).
+
+      Deux croisements entre des parents de races pures ont été réalisés.
+
+      | | **Croisement 1** |
+      |---|---|
+      | **Parents** | Mâle de couleur orange et à poils longs |
+      | | X |
+      | | Femelle de couleur noire et à poils ras |
+      | **Descendance** | - 50% mâles de couleur noire à poils ras |
+      | | - 50% femelles bicolores à poils ras |
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **1. En exploitant** les résultats de ce croisement, **déterminer** le type de dominance pour chaque gène. **Justifier** la réponse. **(0.5pt)**
+        corrige_officiel: |-
+          **Type de dominance :**
+
+          - Pour le gène codant la couleur du pelage : Apparition d'un phénotype intermédiaire au niveau de la descendance (pelage bicolore). → codominance entre l'allèle codant la couleur orange (O) et l'allèle codant la couleur noire du pelage (N) **(0.25)**
+          - Pour le gène codant la taille des poils : le phénotype de la descendance est parental (poils ras) → dominance complète : l'allèle codant les poils ras est dominant (R) et l'allèle codant les poils longs est récessif (ℓ). **(0.25)**
+        reasoning: |-
+          Un gène à la fois. Pose toujours la même question : à qui ressemblent les descendants ?
+
+          **La couleur.** Les femelles sont **bicolores** : ni comme le père, ni comme la mère. On voit l'orange **et** le noir. Les deux allèles s'expriment : c'est la **codominance**.
+
+          **La taille des poils.** Un parent a les poils longs, l'autre les poils ras. **Tous** les descendants ont les poils **ras**. L'allèle « ras » cache l'allèle « long » : c'est la **dominance complète**. Ras est dominant (**R**), long est récessif (**ℓ**).
+
+          **Le piège :** regarder les mâles pour la couleur. Ils sont noirs, et on croit que le noir domine. Ce sont les femelles bicolores qui donnent la réponse. La question 2 dira pourquoi les mâles sont différents.
+      - id: "2"
+        points: 1
+        revoir: pilote/heredite-sexe
+        stem: |-
+          Afin d'expliquer la relation entre les deux gènes étudiés, deux hypothèses ont été proposées :
+
+          - **Hypothèse 1 :** Les deux gènes étudiés sont liés et portés par le même chromosome X.
+          - **Hypothèse 2 :** Les deux gènes étudiés sont indépendants, l'un est porté par le chromosome X et l'autre est porté par un autosome.
+
+          Pour vérifier les hypothèses proposées, un deuxième croisement entre des parents de races pures a été réalisé. Le tableau ci-dessous présente les résultats obtenus.
+
+          | | **Croisement 2** |
+          |---|---|
+          | **Parents** | Mâle de couleur noire et à poils ras |
+          | | X |
+          | | Femelle de couleur orange et à poils longs |
+          | **Descendance** | - 50% mâles de couleur orange à poils ras |
+          | | - 50% femelles bicolores à poils ras |
+
+          **2. En se basant** sur les deux croisements, **montrer** que les deux gènes étudiés sont indépendants, puis **vérifier** les deux hypothèses proposées. **(1pt)**
+        corrige_officiel: |-
+          **Les deux gènes étudiés sont indépendants :**
+
+          - Pour le caractère de la couleur du pelage (accepter les arguments tels que) : la 1ère loi de Mendel n'est pas vérifiée ; les deux croisements donnent des résultats différents ; au niveau de la descendance, on a une différence phénotypique entre les mâles et les femelles) → Le gène codant la couleur du pelage est lié au sexe et porté par le chromosome X **(0.25)**
+          - Pour le caractère de la taille des poils (accepter les arguments tels que) : la 1ère loi de Mendel est vérifiée au niveau des deux croisements ; le croisement réciproque a donné les mêmes résultats → Le gène codant la taille des poils est porté par un autosome **(0.25)**
+          - Les deux gènes sont portés par deux paires de chromosomes différents → les 2 gènes sont indépendant **(0.25)**
+
+          L'hypothèse (2) est validée et l'hypothèse (1) est refutée **(0.25)**
+        reasoning: |-
+          Le croisement 2 est l'**inverse** du croisement 1 : on a échangé le père et la mère. Compare les descendants, un caractère à la fois.
+
+          | | Croisement 1 | Croisement 2 |
+          |---|:-:|:-:|
+          | Couleur des mâles | noire | orange |
+          | Couleur des femelles | bicolore | bicolore |
+          | Taille des poils | ras | ras |
+
+          1. **La couleur change.** Les mâles ont la couleur de leur **mère**. C'est normal si le gène est sur le X : un mâle reçoit son X de sa mère. Le gène de la couleur est porté par **X**.
+          2. **La taille des poils ne change pas.** Tous ont les poils ras, mâles et femelles, dans les deux croisements. Le sexe ne joue aucun rôle : ce gène est sur un **autosome**.
+          3. **Conclus.** Un gène sur X, l'autre sur un autosome : deux chromosomes différents. Les gènes sont **indépendants**.
+          4. **Vérifie.** L'hypothèse 2 est **validée**, l'hypothèse 1 est **rejetée**.
+
+          **Pour t'en convaincre :** si le gène des poils était aussi sur X, les mâles du croisement 2 auraient reçu l'allèle « long » de leur mère. Ils auraient les poils **longs**. Or ils ont les poils ras.
+
+          **L'oubli fréquent :** écrire un verdict pour **chaque** hypothèse.
+      - id: "3"
+        points: 1
+        revoir: pilote/heredite-sexe
+        stem: |-
+          **3. En se basant** sur un échiquier de croisement, **réaliser** l'interprétation chromosomique du croisement 2. **(1 pt)**
+
+          **Utiliser** les symboles suivants :
+
+          - **N** ou **n** pour l'allèle responsable de la couleur noire et **O** ou **o** pour l'allèle responsable de la couleur orange.
+          - **L** ou **ℓ** pour l'allèle responsable des poils longs et **R** ou **r** pour l'allèle responsable des poils ras.
+        corrige_officiel: |-
+          **Interprétation chromosomique du deuxième croisement :**
+
+          | Parents : | ♂ P1 | X | ♀ P2 |
+          |---|:-:|:-:|:-:|
+          | Phénotypes : | [N , R] | | [O , ℓ] |
+          | Génotypes : | $X_{N}Y$ R//R | | $X_{O}X_{O}$ ℓ//ℓ |
+          | Gamètes : | $X_{N}$ R/ 50% ; $Y$ R/ 50% | | $X_{O}$ ℓ/ 100% |
+
+          Génotypes : **(0.25)** Gamètes : **(0.25)**
+
+          Echiquier de croisement : **(0.25)**
+
+          | Gamète ♀ \ Gamète ♂ | $X_{N}$ R/ 50% | $Y$ R/ 50% |
+          |:-:|:-:|:-:|
+          | $X_{O}$ ℓ/ 100% | $X_{N}X_{O}$ R//ℓ 50% ♀ [NO , R] | $X_{O}Y$ R//ℓ 50% ♂ [O , R] |
+
+          Les résultats théoriques sont : 50% ♀ [NO , R], et 50% ♂ [O , R]. Donc les résultats théoriques sont conformes aux résultats de l'expérience. **(0.25)**
+        reasoning: |-
+          **Choisis d'abord les symboles.**
+
+          - Couleur : codominance, donc deux **majuscules**, N et O, écrites avec le X.
+          - Poils : ras domine, donc **R** et **ℓ**.
+
+          **1. Les parents.** Ils sont de race pure.
+
+          - Mâle noir, poils ras : $X_{N}Y$ et R//R. Il n'a qu'**un** X.
+          - Femelle orange, poils longs : $X_{O}X_{O}$ et ℓ//ℓ.
+
+          **2. Les gamètes.** Chaque gamète prend **un** chromosome sexuel et **un** allèle des poils.
+
+          - Le mâle en fait deux sortes : $X_{N}$ R et $Y$ R, 50 % chacune.
+          - La femelle en fait une seule : $X_{O}$ ℓ.
+
+          **3. L'échiquier.** Deux cases :
+
+          - $X_{N}X_{O}$ R//ℓ : femelle, bicolore, poils ras ;
+          - $X_{O}Y$ R//ℓ : mâle, orange, poils ras.
+
+          **4. Compare avec l'énoncé.** Il donne 50 % de mâles orange à poils ras et 50 % de femelles bicolores à poils ras. C'est pareil. **Écris cette phrase** : elle compte dans les 0,25 derniers points.
+
+          **Le piège :** mettre un allèle de la couleur sur le Y. Le **Y** n'en porte pas.

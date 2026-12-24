@@ -4689,3 +4689,439 @@ entries:
           4. la cellule a de l'O₂, mais ne peut pas s'en servir. C'est l'**asphyxie**.
 
           **Le piège :** écrire que l'O₂ manque. Il est bien là : à la fin de l'expérience, il en reste 37 UA. Ce qui manque, c'est la possibilité de l'**utiliser**.
+
+  # 2023, session normale, filière Sciences Physiques : la Première partie porte en entier sur « Utilisation des matières
+  # organiques et inorganiques », que le site n'enseigne pas encore ; elle ne sert que dans l'épreuve entière (`examen_seul`).
+  - id: bk-2023-n-x0-pc
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
+    examen_seul: true
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Physiques, code NS 34F, pages 1 et 2 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-normale-sujet.pdf)
+        ; corrigé NR 34F, page 1 sur 4 (même adresse, « corrige »). Barème : I 1 (0,25 x 4) + II 1 (0,25 x 4) + III 2
+        (4 x 0,5) + IV 1 (4 x 0,25) = 5. Le sujet imprime « Première partie ». Les tableaux du I, du II et du III sont
+        servis proposition par proposition ; au IV, l'ensemble 2 vient avant l'ensemble 1.
+    questions:
+      - id: I-1
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **I. Recopier** le numéro de chaque définition et **donner** le terme ou l'expression qui lui correspond. **(1pt)**
+
+          **1** — Apport excessif d'éléments minéraux nutritifs, entraînant la prolifération des algues et le déséquilibre d'un écosystème aquatique.
+        corrige_officiel: |-
+          **1-** Eutrophisation **(0.25)**
+        reasoning: |-
+          Les indices : trop d'**éléments nutritifs** (des nitrates, des phosphates), puis trop d'**algues**, dans l'**eau**.
+
+          C'est l'**eutrophisation**. Dans le mot, *trophe* veut dire « nourriture » : l'eau est trop nourrie.
+
+          **La suite de l'histoire :** les algues meurent, des bactéries les décomposent et consomment l'O₂ de l'eau. Les poissons s'asphyxient.
+      - id: I-2
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **2** — Phénomène naturel qui permet de retenir une partie de la chaleur émise par la terre dans l'atmosphère.
+        corrige_officiel: |-
+          **2-** Effet de serre **(0.25)**
+        reasoning: |-
+          La Terre chauffée par le Soleil renvoie de la chaleur. Des gaz de l'atmosphère, comme le CO₂ et la vapeur d'eau, en retiennent une partie. C'est l'**effet de serre**.
+
+          **Le piège :** répondre « réchauffement climatique ». L'effet de serre est **naturel** et utile : sans lui, la Terre serait gelée. Le réchauffement vient de son **augmentation** par nos rejets.
+      - id: I-3
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3** — Liquide résiduel engendré par l'infiltration de l'eau à travers les déchets dans les décharges.
+        corrige_officiel: |-
+          **3-** Lixiviat **(0.25)**
+        reasoning: |-
+          La pluie traverse les déchets. Elle se charge de substances toxiques et de microbes, puis sort en bas. Ce jus sale s'appelle le **lixiviat**.
+
+          **Pourquoi c'est grave :** s'il s'infiltre dans le sol, il pollue la nappe d'eau souterraine.
+      - id: I-4
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **4** — Energies propres provenant de sources naturelles inépuisables.
+        corrige_officiel: |-
+          **4-** Energies renouvelables **(0.25)**
+        reasoning: |-
+          « **Inépuisables** » est l'indice : le soleil, le vent, l'eau, la chaleur de la Terre. Ce sont les **énergies renouvelables**.
+
+          **Pour comparer :** le charbon et le pétrole s'épuisent. Ce sont des énergies fossiles, **non** renouvelables.
+      - id: II-1
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **II. Recopier** le numéro de chaque suggestion et **écrire** devant chacun **« vrai » ou « faux » (1pt)**
+
+          **1** — La production de l'énergie électrique dans une centrale nucléaire nécessite l'utilisation d'un carburant fossile.
+        corrige_officiel: |-
+          **1-** Faux **(0.25)**
+        reasoning: |-
+          Un carburant **fossile**, c'est du charbon, du pétrole ou du gaz. On le brûle.
+
+          Une centrale nucléaire ne brûle rien. Elle utilise de l'**uranium** : ses noyaux se cassent (c'est la fission) et libèrent de la chaleur. La phrase est **fausse**.
+      - id: II-2
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **2** — L'utilisation de substances radioactives dans le domaine médical constitue une source de pollution radioactive.
+        corrige_officiel: |-
+          **2-** Vrai **(0.25)**
+        reasoning: |-
+          À l'hôpital, on utilise des substances radioactives pour voir des organes ou soigner des cancers. Il en reste des **déchets radioactifs**. Mal gérés, ils polluent. La phrase est **vraie**.
+
+          **Le piège :** croire que ce qui soigne ne pollue pas.
+      - id: II-3
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3** — Lors d'un accident nucléaire comme celui de *Tchernobyl*, des éléments radioactifs peuvent se disperser dans l'air, le sol et les eaux.
+        corrige_officiel: |-
+          **3-** Vrai **(0.25)**
+        reasoning: |-
+          L'explosion envoie des éléments radioactifs dans l'**air**. Le vent les transporte loin. La pluie les fait retomber sur le **sol** et dans les **eaux**. La phrase est **vraie**.
+      - id: II-4
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **4** — L'exposition aux rayonnements ionisants, provenant de la désintégration des radioéléments, peut provoquer le cancer.
+        corrige_officiel: |-
+          **4-** Vrai. **(0.25)**
+        reasoning: |-
+          Les rayonnements ionisants abîment l'**ADN** des cellules. Une mutation peut faire qu'une cellule se divise sans arrêt : c'est un **cancer**. La phrase est **vraie**.
+      - id: III-1
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **III.** Pour chacune des propositions numérotées de 1 à 4, une seule suggestion est correcte. **Recopier** les couples (1 ; …) ; (2 ; …) ; (3 ; …) ; (4 ; …) et **écrire** dans chaque couple la lettre qui correspond à la suggestion correcte. **(2pts)**
+
+          **1. L'ozone troposphérique est un gaz qui :**
+
+          **a.** pollue l'air et amplifie l'effet de serre.
+
+          **b.** pollue l'air et minimise l'effet de serre.
+
+          **c.** protège les êtres vivants en absorbant les rayons infrarouges.
+
+          **d.** protège les êtres vivants en absorbant les rayons ultraviolets.
+        corrige_officiel: |-
+          (**1- a**) **(0.5)**
+        reasoning: |-
+          Tout est dans le mot **troposphérique**. L'ozone existe à deux endroits.
+
+          | Où ? | Effet |
+          |---|---|
+          | Troposphère (en bas, l'air qu'on respire) | polluant, irrite les poumons, gaz à effet de serre |
+          | Stratosphère (en haut) | protège des ultraviolets |
+
+          Ici, c'est celui d'en bas : il pollue **et** il amplifie l'effet de serre. Réponse **a**.
+
+          **Le piège :** d. C'est vrai pour l'ozone **stratosphérique**, la « couche d'ozone ».
+      - id: III-2
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **2. La production de l'énergie géothermique se base sur :**
+
+          **a.** la combustion du charbon et du pétrole.
+
+          **b.** la combustion de la biomasse.
+
+          **c.** l'utilisation de la chaleur de l'effet de serre.
+
+          **d.** l'utilisation de la chaleur interne de la terre.
+        corrige_officiel: |-
+          (**2- d**) **(0.5)**
+        reasoning: |-
+          Coupe le mot : *géo* = Terre, *thermique* = chaleur. C'est la chaleur **de l'intérieur** de la Terre. Réponse **d**.
+
+          **Le piège :** c. L'effet de serre se passe dans l'atmosphère, pas dans le sous-sol.
+      - id: III-3
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3. La bioaccumulation correspond à l'augmentation de la concentration d'un polluant dans les :**
+
+          **a.** différents milieux naturels.
+
+          **b.** milieux naturels en fonction du temps.
+
+          **c.** tissus d'un organisme vivant.
+
+          **d.** tissus des êtres vivants d'une génération à l'autre.
+        corrige_officiel: |-
+          (**3- c**) **(0.5)**
+        reasoning: |-
+          *Bio* = vivant. Un être vivant absorbe un polluant plus vite qu'il ne l'élimine. Le polluant s'entasse dans **ses tissus**. Réponse **c**.
+
+          - **a** et **b** parlent des milieux (l'eau, le sol), pas d'un être vivant.
+          - **d** parle de générations : ce n'est pas la définition.
+
+          **À ne pas confondre :** la **bioamplification**, c'est quand la concentration monte d'un maillon à l'autre de la chaîne alimentaire.
+      - id: III-4
+        points: 0.5
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **4. La valorisation optimale des déchets métalliques consiste en leur :**
+
+          **a.** enfouissement.
+
+          **b.** incinération.
+
+          **c.** recyclage.
+
+          **d.** méthanisation.
+        corrige_officiel: |-
+          (**4- c**) **(0.5)**
+        reasoning: |-
+          **Valoriser**, c'est rendre utile. Un métal se fond et se réutilise : on le **recycle**. Réponse **c**.
+
+          - **a.** Enterrer, c'est jeter, pas valoriser.
+          - **b.** Un métal ne brûle pas dans un four à déchets.
+          - **d.** La méthanisation ne marche qu'avec la matière **organique**.
+      - id: IV-1
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **IV. Recopier** les couples (1 ; …) ; (2 ; …) ; (3 ; …) ; (4 ; …) et **attribuer** à chaque numéro de l'ensemble 1 la lettre qui correspond à la proposition correcte de l'ensemble 2. **(1pt)**
+
+          **Ensemble 2 : Technique utilisée**
+
+          | | |
+          |:-:|---|
+          | **a** | Méthanisation. |
+          | **b** | Compostage. |
+          | **c** | Incinération. |
+          | **d** | Tri. |
+          | **e** | Enfouissement. |
+
+          **Ensemble 1 : Principe de gestion des déchets**
+
+          **1** — Enterrer les déchets dans une décharge contrôlée.
+        corrige_officiel: |-
+          **(1- e)** **(0.25)**
+        reasoning: |-
+          Enterrer = mettre dans la terre = **enfouir**. C'est l'**enfouissement** : lettre **e**.
+      - id: IV-2
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **2** — Brûler les déchets dans un four à haute température.
+        corrige_officiel: |-
+          **(2- c)** **(0.25)**
+        reasoning: |-
+          Brûler jusqu'à la cendre, c'est **incinérer**. C'est l'**incinération** : lettre **c**.
+      - id: IV-3
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **3** — Fermenter les déchets organiques pour produire un biogaz.
+        corrige_officiel: |-
+          **(3- a)** **(0.25)**
+        reasoning: |-
+          Le biogaz contient surtout du **méthane** (CH₄). Le mot est dans la réponse : la **méthanisation**, lettre **a**.
+      - id: IV-4
+        points: 0.25
+        revoir: sans-lecon/matieres-organiques
+        stem: |-
+          **4** — Décomposer les déchets organiques pour produire des fertilisants du sol.
+        corrige_officiel: |-
+          **(4- b)** **(0.25)**
+        reasoning: |-
+          Le fertilisant obtenu s'appelle le **compost**. C'est le **compostage** : lettre **b**.
+
+          **3 ou 4 ?** Les deux partent de déchets organiques. Regarde ce qu'on obtient : un **gaz**, c'est la méthanisation ; un **engrais**, c'est le compostage.
+
+          **La lettre en trop :** il y a cinq lettres pour quatre numéros. **d**, le tri, ne sert pas.
+
+  # 2023, session normale, filière Sciences Physiques : l'exercice 1 (syndrome NARP).
+  - id: bk-2023-n-x1-pc
+    title: "Le syndrome NARP : acidose et fatigue musculaire"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 1"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Physiques, code NS 34F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-normale-sujet.pdf)
+        ; corrigé NR 34F, pages 1 et 2 sur 4 (même adresse, « corrige »). Barème : 1 + 1,25 + 0,75 + 1 + 1 = 5. Les
+        diagrammes et le schéma sont redessinés ; le schéma du document 3 est mis debout, un individu sous l'autre. Le
+        tableau du document 2 est servi debout, mêmes nombres. Graphies gardées : « Chaine », « Elevé », « chaine respiratoire ».
+    note_maison: |-
+      **Document 1, figure b.** Aucune valeur n'est écrite sur la barre du malade. Elle s'arrête un peu au-dessus de 2,0 : le corrigé lit **2,2**. Écris « environ 2,2 mmol/L ».
+
+      **Question 4 : la fatigue a deux causes.** Le corrigé cite la fatigue musculaire deux fois : une fois à cause du manque d'ATP, une fois à cause de l'acidose. Écris les deux chemins.
+    intro: |-
+      **Deuxième partie : Raisonnement scientifique et communication écrite et graphique (15 pts)**
+
+      Le syndrome de neuropathie, ataxie, rétinite pigmentaire (NARP), se caractérise par un ensemble de symptômes tels que l'acidose due à l'augmentation de la concentration sanguine de lactate et la fatigue musculaire. Afin d'expliquer l'origine de ces symptômes on présente les données suivantes :
+
+      **Donnée 1 :** Une étude a permis de mesurer les concentrations sanguines de lactate et de pyruvate chez deux individus, l'un sain et l'autre atteint du syndrome de NARP. Les figures (a) et (b) du document 1 présentent les résultats de cette étude. La figure (c) du même document présente le résultat d'une autre étude comparative de certaines propriétés des cellules d'un individu malade et celles d'un individu sain.
+
+      [[figure:2023-n-pc-x1-document-1a]]
+
+      [[figure:2023-n-pc-x1-document-1b]]
+
+      | Figure (c) | Individu sain | Individu malade |
+      |---|:-:|:-:|
+      | **Nombre de mitochondries par cellule** | +++ | +++ |
+      | **Activité des enzymes de la glycolyse** | +++ | +++ |
+      | **Activité mitochondriale** | +++ | + |
+
+      +++ : Valeur élevée
+
+      \+ : Valeur faible
+
+      **Document 1**
+    questions:
+      - id: "1a"
+        points: 1
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **1. En exploitant** les données du document 1 :
+
+          **a. Comparer** les résultats obtenus chez l'individu malade à ceux de l'individu sain. **(1 pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          - Chez l'individu malade, la concentration du pyruvate est plus élevée (0,12 mmol/L) par rapport à sa concentration chez l'individu sain (0,08 mmol/L). **(0.25)**
+          - Chez l'individu malade, la concentration du lactate est plus élevée (2,2 mmol/L) par rapport à sa concentration chez l'individu sain (1 mmol/L). **(0.25)**
+          - Chez les deux individus, le nombre de mitochondries par cellule et l'activité des enzymes de la glycolyse sont élevés alors que l'activité mitochondriale est faible chez l'individu malade par rapport à celle de l'individu sain **(0.5)**
+        reasoning: |-
+          Trois figures, donc trois comparaisons. Pour chacune : « plus élevé » ou « pareil », puis les nombres.
+
+          | | Malade | Sain |
+          |---|:-:|:-:|
+          | Pyruvate (mmol/L) | 0,12 | 0,08 |
+          | Lactate (mmol/L) | environ 2,2 | 1,0 |
+
+          - **Figure a :** le malade a **plus** de pyruvate.
+          - **Figure b :** le malade a **plus** de lactate, environ deux fois plus.
+          - **Figure c :** même nombre de mitochondries, même activité de la glycolyse. **Une seule** différence : l'activité des mitochondries est **faible** chez le malade.
+
+          **L'oubli fréquent :** dire ce qui est pareil. Dans la figure c, c'est ce qui montre où est la panne : dans la mitochondrie, pas avant.
+      - id: "1b"
+        points: 1.25
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **b. Expliquer** la valeur de la concentration du pyruvate et celle du lactate, observées chez l'individu malade. **(1.25 pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          Chez l'individu malade : faible activité mitochondriale → faible oxydation du pyruvate par les mitochondries → concentration élevée du pyruvate → activation de la fermentation lactique → concentration élevée en lactate. **(0.25 x 5)**
+        reasoning: |-
+          Suis le pyruvate. Il est fabriqué par la **glycolyse**, dans le hyaloplasme. Puis il a deux chemins possibles :
+
+          - entrer dans la **mitochondrie**, où il est oxydé : c'est la respiration ;
+          - rester dans le hyaloplasme et devenir du **lactate** : c'est la fermentation lactique.
+
+          Chez le malade, la glycolyse marche bien, mais la mitochondrie marche mal. Déroule la chaîne :
+
+          1. l'activité des mitochondries est faible ;
+          2. elles oxydent **peu** de pyruvate ;
+          3. le pyruvate **s'accumule** : 0,12 au lieu de 0,08 ;
+          4. il part vers la **fermentation lactique** ;
+          5. le lactate **augmente** : 2,2 au lieu de 1.
+
+          Cinq maillons, 0,25 point chacun. Relie-les par « donc ».
+
+          **Le piège :** écrire que la glycolyse est trop active. La figure c dit le contraire : elle est la même chez les deux.
+      - id: "2"
+        points: 0.75
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 2** : Dans deux milieux de cultures convenables, l'un contenant des mitochondries d'un individu sain (milieu 1) et l'autre contenant des mitochondries d'un individu malade (milieu 2), des mesures de certaines propriétés de l'activité mitochondriale ont été effectuées. Le document 2 présente les résultats obtenus.
+
+          | | Milieu 1 | Milieu 2 |
+          |---|:-:|:-:|
+          | O₂ consommé en UA | 0,179 | 0,021 |
+          | Activité de l'ATP synthase en UA | 0,301 | 0,030 |
+          | % d'ATP produite | Elevé | Faible |
+
+          **Document 2**
+
+          **2. En exploitant** les données du document 2, **dégager** les différences observées entre les propriétés des mitochondries de l'individu malade par rapport à celles de l'individu sain. **(0.75pt)**
+        corrige_officiel: |-
+          **Les différences observées** chez l'individu malade par rapport à l'individu sain, on note :
+
+          - une faible consommation mitochondriale d'O₂ **(0.25)**
+          - une faible activité de l'ATP synthase. **(0.25)**
+          - un faible pourcentage de l'ATP produite. **(0.25)**
+        reasoning: |-
+          Repère d'abord qui est qui : milieu 1 = **sain**, milieu 2 = **malade**.
+
+          Trois lignes, trois différences. Chez le malade :
+
+          - l'**O₂ consommé** est plus faible : 0,021 contre 0,179 ;
+          - l'**activité de l'ATP synthase** est plus faible : 0,030 contre 0,301, dix fois moins ;
+          - l'**ATP produite** est faible, au lieu d'élevée.
+
+          **Le piège :** expliquer déjà. « Dégager » veut dire : dire ce qu'on voit. L'explication vient à la question 3.
+      - id: "3"
+        points: 1
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **Donnée 3 :** Le document 3 représente un modèle simplifié du fonctionnement de la chaîne respiratoire et de l'ATP synthase chez un individu sain et chez un individu malade.
+
+          [[figure:2023-n-pc-x1-document-3]]
+
+          **Document 3**
+
+          **3. En exploitant** les données du document 3, **expliquer** les résultats observés chez l'individu malade (document 2). **(1pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          Chez l'individu malade, déformation du canal de l'ATP synthase → Faible retour des protons H⁺ vers la matrice : **(0.5)**
+
+          - faible activité de l'ATP synthase → faible pourcentage de l'ATP produite **(0.25)**
+          - forte accumulation des protons H⁺ au niveau de l'espace intermembranaire → faible activité de la chaine respiratoire → faible consommation d'O₂ **(0.25)**
+        reasoning: |-
+          **Comment ça marche chez l'individu sain ?** La chaîne respiratoire pousse des H⁺ hors de la matrice. Ils reviennent en passant dans le **canal** de l'ATP synthase. Ce retour fait tourner l'ATP synthase, qui fabrique l'**ATP**.
+
+          **Quelle est la panne chez le malade ?** Compare les deux schémas : le canal est **déformé**. Les H⁺ reviennent mal. Tout part de là. Regarde aussi les flèches : elles sont en pointillés, donc tout marche au ralenti.
+
+          **Première conséquence, l'ATP.** Peu de H⁺ passent, donc l'ATP synthase travaille **peu**, donc il y a **peu d'ATP**.
+
+          **Deuxième conséquence, l'O₂.** Les H⁺ restent bloqués dans l'espace intermembranaire. Compte-les sur le schéma : il y en a plus que chez l'individu sain. La chaîne respiratoire a de plus en plus de mal à en pousser d'autres : elle **ralentit**. Les électrons arrivent moins vite à l'O₂, donc l'**O₂ est peu consommé**.
+
+          **Le piège :** dire que la chaîne respiratoire est abîmée. Elle ne l'est pas. Elle est **freinée** par les H⁺ accumulés.
+      - id: "4"
+        points: 1
+        revoir: pilote/respiration-fermentation
+        stem: |-
+          **4. En se basant** sur les données précédentes et vos connaissances, **montrer** la relation entre les voies métaboliques de production d'énergie et les symptômes observés chez la personne atteinte de NARP. **(1pt)**
+        corrige_officiel: |-
+          **Mise en relation :**
+
+          Chez la personne atteinte de NARP :
+
+          - Faible activité de la voie de respiration cellulaire → faible production d'ATP → fatigue musculaire. **(0.5)**
+          - Forte activité de la voie de la fermentation lactique → forte production du lactate → acidose lactique et fatigue musculaire **(0.5)**
+        reasoning: |-
+          Relis l'introduction : les symptômes à expliquer sont l'**acidose** et la **fatigue musculaire**. Les voies sont la **respiration** et la **fermentation lactique**. Fais deux chaînes.
+
+          1. **La respiration est faible.** Elle donne donc peu d'ATP. Le muscle a besoin d'ATP pour se contracter : il se **fatigue** vite.
+          2. **La fermentation lactique est forte**, parce que le pyruvate n'est pas utilisé. Elle donne beaucoup de lactate, qui passe dans le sang : c'est l'**acidose**. Elle fatigue aussi le muscle.
+
+          **Un nombre pour t'aider :** pour un glucose, la fermentation donne seulement **2 ATP**. La respiration en donne beaucoup plus. La fermentation ne remplace donc pas la respiration.
+
+          **Le piège :** ne parler que d'une voie. Chaque voie vaut 0,5 point.

@@ -4522,3 +4522,153 @@ entries:
           Pour une maladie récessive, l'enfant atteint a reçu l'allèle malade de ses **deux** parents. Deux cousins ont des grands-parents en commun : ils ont plus de chances de porter le **même** allèle rare, reçu du même ancêtre. Le risque augmente. **Vrai.**
 
           **Attention :** « augmente la probabilité » ne veut pas dire que tous leurs enfants seront atteints.
+
+  # 2023, session normale, filière Sciences Physiques : l'exercice 2 (hypercholestérolémie familiale).
+  - id: bk-2023-n-x2-pc
+    title: "L'hypercholestérolémie familiale et le gène LDLR"
+    source:
+      year: 2023
+      session: normale
+      filiere: "SVT-PC"
+      exercise_label: "Exercice 2"
+    bareme_total: 2.5
+    duration_min: 15
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session normale, filière Sciences Physiques, code NS 34F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-normale-sujet.pdf)
+        ; corrigé NR 34F, page 2 sur 4 (même adresse, « corrige »). Barème : 0,5 + 0,5 + 1,5 = 2,5. Les courbes et les
+        schémas sont redessinés ; la légende des figures b et c est répétée sous chacune. Le tableau du code génétique
+        (document 4) est servi debout, mêmes codons. Coquilles du corrigé gardées : « à l'extérieurs », « Chez » avec
+        majuscule au milieu d'une phrase.
+    intro: |-
+      L'hypercholestérolémie familiale (HCF) est une maladie héréditaire qui se caractérise par un taux de cholestérol sanguin supérieur à la normale. Afin d'expliquer l'origine génétique de l'une des formes de cette maladie on présente les données suivantes :
+
+      **Donnée 1 :** Le cholestérol est transporté dans le sang sous forme de particules appelées LDL (*Low-Density Lipoprotein*). La figure (a) du document 1 présente un schéma simplifié d'une particule LDL.
+
+      Pour déterminer le devenir des LDL au niveau cellulaire, des cellules d'une personne saine et d'une personne atteinte de HCF sont cultivées en présence de LDL radioactifs. Le même document montre l'évolution de la quantité de LDL (estimée par la radioactivité) à l'intérieur des cellules et à leurs surfaces chez une personne saine (figure b) et chez une personne malade (figure c).
+
+      [[figure:2023-n-pc-x2-document-1a]]
+
+      [[figure:2023-n-pc-x2-document-1b]]
+
+      [[figure:2023-n-pc-x2-document-1c]]
+
+      **Document 1**
+
+      **Donnée 2 :** Les particules LDL sont capables de se fixer sur des récepteurs membranaires de nature protéique. Le document 2 représente le rôle de ces récepteurs dans l'entrée des particules LDL à l'intérieur des cellules chez une personne saine (figure a) et chez une personne malade (figure b).
+
+      [[figure:2023-n-pc-x2-document-2a]]
+
+      [[figure:2023-n-pc-x2-document-2b]]
+
+      **Document 2**
+    questions:
+      - id: "1"
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1. En se basant** sur le document 1, **comparer** les résultats obtenus chez la personne malade à ceux obtenus chez la personne saine. **(0.5pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          La quantité des LDL à la surface des cellules, chez la personne atteinte de la maladie, diminue lentement (de 11UA à 10UA) alors qu'elle diminue rapidement chez la personne saine (de 11UA à 2UA). **(0.25)**
+
+          La quantité des LDL intracellulaire, Chez la personne atteinte de la maladie, reste relativement stable (à une valeur de 2 UA), alors qu'elle augmente rapidement (de 2UA à 10UA) avant de se stabiliser chez la personne saine à 10UA **(0.25)**
+        reasoning: |-
+          Deux courbes par figure, donc deux comparaisons. Prends-les **une par une**.
+
+          | | Personne saine | Personne malade |
+          |---|:-:|:-:|
+          | À la surface (tirets) | 11 → 2 | 11 → 10 |
+          | À l'intérieur (trait plein) | 2 → 10 | reste vers 2 |
+
+          - **À la surface :** les LDL disparaissent vite chez la personne saine, presque pas chez la malade.
+          - **À l'intérieur :** les LDL augmentent vite chez la personne saine, puis restent vers 10. Chez la malade, rien ne change.
+
+          **Le sens de tout ça :** chez la personne saine, les LDL **entrent** dans la cellule. Chez la malade, ils restent **dehors**.
+
+          **Le piège :** mélanger les deux traits. Lis d'abord la légende : tirets = surface, trait plein = intérieur.
+      - id: "2"
+        points: 0.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **2. En se basant** sur les données précédentes et sur le document 2, **montrer** la relation protéine – caractère. **(0.5 pt)**
+        corrige_officiel: |-
+          **Relation protéine caractère :**
+
+          Chez la personne saine : Les récepteurs protéiques LDL sont normaux → Entrée des LDL à l'intérieur des cellules → diminution de la quantité des LDL à l'extérieurs des cellules → taux normal de cholestérol sanguin → caractère normal. **(0.25)**
+
+          Chez la personne malade: Les récepteurs protéiques LDL sont anormaux → Pas d'entrée des particules LDL à l'intérieur des cellules → accumulation des particules LDL à l'extérieurs des cellules → taux de cholestérol sanguin supérieur à la normale → caractère anormal (HCF) **(0.25)**
+        reasoning: |-
+          « Relation protéine – caractère » : montre que **si la protéine change, le caractère change**.
+
+          - la **protéine**, ici : le récepteur des LDL ;
+          - le **caractère**, ici : le taux de cholestérol dans le sang.
+
+          Écris deux chaînes, une par personne :
+
+          1. **Saine :** récepteur normal → les LDL entrent dans les cellules → il en reste peu dans le sang → cholestérol **normal**.
+          2. **Malade :** récepteur anormal → les LDL n'entrent pas → ils s'accumulent dans le sang → cholestérol **trop élevé** : c'est l'HCF.
+
+          **Puis conclus :** le changement de la protéine a changé le caractère. Le caractère dépend de la protéine.
+
+          **Le piège :** écrire que les LDL ne se fixent pas chez la malade. Regarde la figure (b) : la particule est posée sur les récepteurs. Ce qui manque, c'est l'**entrée**.
+      - id: "3"
+        points: 1.5
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 3 :** La synthèse des récepteurs LDL est contrôlée par un gène nommé LDLR. Le document 3 présente un fragment du brin non transcrit de l'allèle LDLR normal et un autre de l'allèle LDLR anormal responsable de la maladie HCF. Le document 4 présente un extrait du code génétique.
+
+          [[figure:2023-n-pc-x2-document-3]]
+
+          **Document 3**
+
+          | Codons | Acides aminés |
+          |:-:|:-:|
+          | **UGC, UGU** | Cys |
+          | **CAA, CAG** | Gln |
+          | **UUU, UUC** | Phe |
+          | **AGG, AGA** | Arg |
+          | **AAU, AAC** | Asn |
+          | **UCC, UCG** | Ser |
+          | **GAA, GAG** | Glu |
+          | **UAG, UGA** | Non-sens |
+
+          **Document 4**
+
+          **3. En se basant** sur les documents 3 et 4, **donner** les séquences d'ARNm et des acides aminés correspondant aux fragments des deux allèles étudiés, puis **expliquer** l'origine génétique de la maladie. **(1.5pts)**
+        corrige_officiel: |-
+          **Séquences des ARNm et d'acides aminés** :
+
+          - L'allèle normal :
+            - ARNm : AGA AAC GAG UUC CAG UGC CAA **(0.25)**
+            - Séquence d'acides aminés : Arg - Asn - Glu - Phe - Gln - Cys - Gln **(0.25)**
+          - L'allèle anormal :
+            - ARNm : AGA AAC GAG UUC UAG UGC CAA **(0.25)**
+            - Séquence d'acides aminés : Arg - Asn - Glu - Phe **(0.25)**
+
+          **Explication de l'origine génétique de la maladie HCF :**
+
+          Mutation par substitution du nucléotide C par T au niveau du triplet 33 du brin non transcrit du gène LDLR → Apparition d'un codon stop (UAG) au niveau de l'ARNm → Synthèse d'une protéine incomplète → récepteur LDL non fonctionnel → Pas d'entrée des particules LDL à l'intérieur des cellules → taux de cholestérol sanguin supérieur à la normale → maladie HCF **(0.5)**
+        reasoning: |-
+          **1. Lis quel brin est donné.** C'est le brin **non transcrit**. L'ARNm lui ressemble : il suffit de remplacer **T par U**.
+
+          | Triplet | ARNm normal | ARNm anormal |
+          |:-:|:-:|:-:|
+          | 29 | AGA : Arg | AGA : Arg |
+          | 30 | AAC : Asn | AAC : Asn |
+          | 31 | GAG : Glu | GAG : Glu |
+          | 32 | UUC : Phe | UUC : Phe |
+          | **33** | **CAG : Gln** | **UAG : stop** |
+          | 34 | UGC : Cys | |
+          | 35 | CAA : Gln | |
+
+          **2. Arrête-toi au codon stop.** « Non-sens » veut dire : aucun acide aminé. La chaîne s'arrête après Phe. Laisse vides les lignes 34 et 35, mais écris quand même tout l'**ARNm** : lui est complet.
+
+          **3. Explique, de l'ADN à la maladie.** Au triplet 33, CAG est devenu TAG : **C est remplacé par T**. C'est une **substitution**. Donc :
+
+          codon stop trop tôt → récepteur **trop court** → il ne marche pas → les LDL n'entrent pas → le cholestérol reste dans le sang → **HCF**.
+
+          **Le piège :** écrire l'ARNm complémentaire du brin donné (UCU, UUG…). Ce serait juste avec le brin **transcrit**. Ici, on a l'autre.

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 366" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : extrait simplifié d’une carte géologique du massif de l’Arize, nord en haut, échelle 2 km. Les roches forment des bandes. Du nord vers le sud : schiste (R1), micaschiste 1 (R2), micaschiste 2 (R3), gneiss (R4), migmatite (R5). Le Cap de Compets (1504 m) est dans le schiste ; Coulat est dans le gneiss.">
+  <!--
+    Sujet de SVT 2023, session normale, filière Sciences Physiques (NS 34F), exercice 4, document 2, page 5.
+    Carte redessinée d’après les tracés vectoriels du PDF, à une échelle près ; légende recomposée, dans l’ordre R1 à R5.
+    Le sujet écrit « Micashiste » : la graphie est gardée.
+  
+    CODES R LÉGITIMES: R1 à R5 sont les noms des cinq roches dans le sujet.
+-->
+  <defs><pattern id="2023-n-pc-x4-d-2-schiste" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M2 2h1.7v1.7h-1.7zM8 8h1.7v1.7h-1.7z" fill="var(--figure-ink)"/></pattern><pattern id="2023-n-pc-x4-d-2-mica1" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="9" height="3.6" fill="var(--figure-ink-soft)"/></pattern><pattern id="2023-n-pc-x4-d-2-mica2" width="16" height="14" patternUnits="userSpaceOnUse"><path d="M1 4H10M9 11H16M0 11H2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/></pattern><pattern id="2023-n-pc-x4-d-2-gneiss" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="3" height="7" fill="var(--figure-ink)"/></pattern><pattern id="2023-n-pc-x4-d-2-migma" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M0 3Q4 9 7 6T14 3M7 6Q9 11 7 12M0 9Q-1 11 0 12M7 0Q9 0 10 4" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1.1"/></pattern></defs>
+  <path d="M497.4 7.7L6.2 7.1C6.4 86.5 6.6 165.9 6.8 245.3L494.8 246.5L497.4 7.7z" fill="var(--figure-surface)"/>
+  <path d="M497.4 7.7L6.2 7.1C6.4 86.5 6.6 165.9 6.8 245.3L494.8 246.5L497.4 7.7z" fill="url(#2023-n-pc-x4-d-2-gneiss)" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M495.9 166.8L497.8 7.7L7.9 7.1C8.1 86.6 8.3 166.1 8.5 245.7L167 246.9L187.3 228.4L199.4 220L207.7 201.4L219.1 192.5L260.5 179.9L302.5 166.1L315.8 169.1L325.4 170.9L347.6 163.8L366.1 164.4L402.4 160.8L428.5 164.4L438.6 166.8L455.2 163.2L464.7 165L470.5 169.7L495.9 166.8z" fill="var(--figure-surface)"/>
+  <path d="M495.9 166.8L497.8 7.7L7.9 7.1C8.1 86.6 8.3 166.1 8.5 245.7L167 246.9L187.3 228.4L199.4 220L207.7 201.4L219.1 192.5L260.5 179.9L302.5 166.1L315.8 169.1L325.4 170.9L347.6 163.8L366.1 164.4L402.4 160.8L428.5 164.4L438.6 166.8L455.2 163.2L464.7 165L470.5 169.7L495.9 166.8z" fill="url(#2023-n-pc-x4-d-2-mica2)" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M6.6 8.3L7.9 232.6L21.9 236.2L34 236.2L58.2 244.6L88.7 242.8L108.4 234.4C115.3 232.5 124.1 233.7 130 231.4C136 229.1 137.1 226.5 144 220.7L171.4 196.1L192.4 175.2L223.6 153.6L257.3 136.9C264.9 133.8 264.2 134.5 269.4 135.1C274.6 135.7 283.1 140 288.5 140.5C293.9 141 294 140.2 301.8 138.1L335.6 127.9L357.2 126.7L375.6 133.3L404.3 136.3C413.6 137.9 424.1 142.6 431.6 142.9C439.2 143.2 441 138.7 449.5 138.1L482.5 139.3L496.5 142.3L498.4 7.7L6.6 8.3z" fill="var(--figure-surface)"/>
+  <path d="M6.6 8.3L7.9 232.6L21.9 236.2L34 236.2L58.2 244.6L88.7 242.8L108.4 234.4C115.3 232.5 124.1 233.7 130 231.4C136 229.1 137.1 226.5 144 220.7L171.4 196.1L192.4 175.2L223.6 153.6L257.3 136.9C264.9 133.8 264.2 134.5 269.4 135.1C274.6 135.7 283.1 140 288.5 140.5C293.9 141 294 140.2 301.8 138.1L335.6 127.9L357.2 126.7L375.6 133.3L404.3 136.3C413.6 137.9 424.1 142.6 431.6 142.9C439.2 143.2 441 138.7 449.5 138.1L482.5 139.3L496.5 142.3L498.4 7.7L6.6 8.3z" fill="url(#2023-n-pc-x4-d-2-mica1)" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M6 204.2L33.5 210.2L47 214.5L68.8 216.9C74.1 218 74 220.8 79 221.2C84 221.6 93.8 220.6 98.8 219.4L109.1 213.9L120.6 211.5C128.4 206.4 143.7 193.1 155.8 183.5L193.6 153.7C204 145.8 206.2 141.5 218 136.1C229.7 130.6 255.7 119.2 264.1 120.9L289 125.7L341.5 110.5L395.3 104.4L422.9 106.9C431.5 109.4 437.8 116.9 447.2 119.6C456.6 122.4 470.7 123.3 479.2 123.3L498.4 119.6L496.5 4.1L5.4 4.7C5.6 71.2 5.8 137.7 6 204.2z" fill="var(--figure-surface)"/>
+  <path d="M6 204.2L33.5 210.2L47 214.5L68.8 216.9C74.1 218 74 220.8 79 221.2C84 221.6 93.8 220.6 98.8 219.4L109.1 213.9L120.6 211.5C128.4 206.4 143.7 193.1 155.8 183.5L193.6 153.7C204 145.8 206.2 141.5 218 136.1C229.7 130.6 255.7 119.2 264.1 120.9L289 125.7L341.5 110.5L395.3 104.4L422.9 106.9C431.5 109.4 437.8 116.9 447.2 119.6C456.6 122.4 470.7 123.3 479.2 123.3L498.4 119.6L496.5 4.1L5.4 4.7C5.6 71.2 5.8 137.7 6 204.2z" fill="url(#2023-n-pc-x4-d-2-schiste)" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M238.7 246.3L496.3 247.5C496.1 226.2 495.9 204.9 495.7 183.6L475.3 175.2L459.4 171L451.8 169.8L443.5 172.8L435.3 170.4L425.1 174L393.3 169.8L376.1 175.2L361.5 180.6L330.9 186L306.7 193.7L286.4 203.9L273 212.3L261.6 224.2L245.7 236.8L240.6 239.8L238.7 246.3z" fill="var(--figure-surface)"/>
+  <path d="M238.7 246.3L496.3 247.5C496.1 226.2 495.9 204.9 495.7 183.6L475.3 175.2L459.4 171L451.8 169.8L443.5 172.8L435.3 170.4L425.1 174L393.3 169.8L376.1 175.2L361.5 180.6L330.9 186L306.7 193.7L286.4 203.9L273 212.3L261.6 224.2L245.7 236.8L240.6 239.8L238.7 246.3z" fill="url(#2023-n-pc-x4-d-2-migma)" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="37.6" y="30.8" width="26" height="72" fill="var(--figure-surface)"/>
+  <path d="M50.6 80.8L50.6 47.8" fill="none" stroke="var(--figure-ink)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50.6 36.8L56.6 48.8L44.6 48.8z" fill="var(--figure-ink)"/>
+  <text x="50.6" y="97.8" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="700">N</text>
+  <rect x="187.2" y="22.8" width="50" height="24" fill="var(--figure-surface)"/>
+  <text x="212.2" y="39.8" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="700">2 Km</text>
+  <path d="M155.2 47.8H269.2" fill="none" stroke="var(--figure-ink)" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="192.0" y="75.8" width="128" height="24" fill="var(--figure-surface)"/>
+  <text x="256.0" y="92.8" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="700">Cap de Compets</text>
+  <rect x="216.0" y="97.8" width="80" height="24" fill="var(--figure-surface)"/>
+  <text x="256.0" y="114.8" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="700">(1504 m)</text>
+  <path d="M332.2 78.6l6 10h-12z" fill="var(--figure-ink)"/>
+  <ellipse cx="253.9" cy="217" rx="9" ry="9" fill="var(--figure-surface)"/>
+  <ellipse cx="253.9" cy="217" rx="6" ry="6" fill="var(--figure-ink)"/>
+  <rect x="172.9" y="205" width="62" height="24" fill="var(--figure-surface)"/>
+  <text x="203.9" y="222" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="700">Coulat</text>
+  <rect x="10" y="266" width="44" height="24" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="10" y="266" width="44" height="24" fill="url(#2023-n-pc-x4-d-2-schiste)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="64" y="283.5" fill="var(--figure-ink)" font-size="15" text-anchor="start">Schiste (R1)</text>
+  <rect x="10" y="300" width="44" height="24" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="10" y="300" width="44" height="24" fill="url(#2023-n-pc-x4-d-2-mica1)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="64" y="317.5" fill="var(--figure-ink)" font-size="15" text-anchor="start">Micashiste 1 (R2)</text>
+  <rect x="10" y="334" width="44" height="24" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="10" y="334" width="44" height="24" fill="url(#2023-n-pc-x4-d-2-mica2)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="64" y="351.5" fill="var(--figure-ink)" font-size="15" text-anchor="start">Micashiste 2 (R3)</text>
+  <rect x="270" y="266" width="44" height="24" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="270" y="266" width="44" height="24" fill="url(#2023-n-pc-x4-d-2-gneiss)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="324" y="283.5" fill="var(--figure-ink)" font-size="15" text-anchor="start">Gneiss (R4)</text>
+  <rect x="270" y="300" width="44" height="24" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="270" y="300" width="44" height="24" fill="url(#2023-n-pc-x4-d-2-migma)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="324" y="317.5" fill="var(--figure-ink)" font-size="15" text-anchor="start">Migmatite (R5)</text>
+</svg>
