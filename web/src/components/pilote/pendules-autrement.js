@@ -1,0 +1,32 @@
+/* eslint-disable */
+// @ts-nocheck
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "sav-equation": "Entraîne-toi avec un nombre plus simple. Dans *ẍ* + 4·*x* = 0, le carré de 2 est devant *x* : la période vaut 2π divisé par 2. Refais les mêmes gestes avec le nombre de l’énoncé.",
+  "couple": "Tords un torchon entre tes deux mains, puis lâche un bout. Regarde de quel côté il tourne. Compare avec le côté où tu l’avais tordu.",
+  "unite-c": "Donne des nombres. Pour 2 rad, le fil exerce 6 N·m. Combien exerce-t-il pour chaque radian ? Regarde l’opération que tu viens de faire, et fais la même avec les unités.",
+  "ed-torsion": "Prends *C* = 6 et *J*_{Δ} = 2. La ligne devient −6·*θ* = 2·θ̈. Isole θ̈, puis mets tout du même côté. Remplace ensuite *C* et *J*_{Δ} dans chaque réponse : laquelle redonne ton équation ?",
+  "t0-torsion": "Teste les réponses sans calcul. Imagine un fil très dur à tordre : la barre revient-elle vite ou lentement ? Imagine ensuite deux barres de même masse, une courte et une longue : laquelle est la plus lente ? Quelle formule donne la bonne réponse les deux fois ?",
+  "inertie": "Écris des nombres. Sous la racine, remplace *J*_{Δ}/*C* par 1, puis par 4. Calcule les deux racines, et compare-les.",
+  "lire-theta": "Pose ton doigt sur la courbe, tout à gauche. À quelle hauteur est-il ? Avance un peu : ton doigt monte ou descend ? Essaie ensuite chaque valeur de *φ* dans cos(*x* + *φ*), pour *x* = 0 puis *x* un peu plus grand.",
+  "bras": "Teste deux positions. Quand la barre pend, *θ* = 0 : le poids tire droit sous l’axe, et ne la fait pas tourner. Quand la barre est à l’horizontale, il tire tout au bout de *d*. Quelle réponse donne les deux bons résultats ?",
+  "ed-pesant": "Écris d’abord la loi du ressort : masse × accélération = −(rappel). Traduis chaque mot pour une rotation. Que devient la masse ? Que devient la force ? Le signe moins change-t-il ?",
+  "ed-petit": "Prends *J*_{Δ} = 2 et *m*·*g*·*d* = 10. La ligne devient 2·θ̈ = −10·*θ*. Quel nombre arrive devant *θ* quand tu isoles θ̈ ? Cherche la réponse qui donne ce nombre.",
+  "t0-pesant": "Reprends la formule du pendule de torsion, 2π·√(*J*_{Δ}/*C*). Le fil n’est plus là : c’est le poids qui ramène. Compare les deux équations, et repère ce qui a pris la place de *C*.",
+  "grand-angle": "Compare deux élastiques, un ferme et un mou, attachés au même objet. Lequel le ramène le plus vite ? Demande-toi maintenant à quel élastique ressemble le vrai rappel, puisqu’il est plus petit que prévu.",
+  "barre-t0": "Fais le calcul en trois temps. Barre d’abord *m* en haut et en bas. Il reste *ℓ*²/3 en haut, *g*·*ℓ*/2 en bas. Barre ensuite un *ℓ* de chaque côté : combien de demis y a-t-il dans un tiers ?",
+  "simple": "Prends *m* = 1, *L* = 3 et *g* = 10. Calcule *m*·*L*², puis *m*·*g*·*L*, puis leur quotient. Quelle réponse contient ce quotient sous sa racine ?",
+  "synchrone": "Enlève 2π et les racines des deux côtés : elles sont les mêmes. Il reste *L*/*g* d’un côté. Que faut-il faire pour garder *L* tout seul ?",
+  "rappel": "Procède par étapes. Divise d’abord ce qui résiste par ce qui ramène. Prends la racine du résultat. Multiplie enfin par un peu plus de 6.",
+  "homogene": "Oublie la racine un instant. Écris *g*/*L* avec les unités : des mètres par seconde carrée, divisés par des mètres. Barre ce qui est en double, puis prends la racine de ce qui reste.",
+  "types": "Prends deux porte-monnaie de 50 dirhams. Du premier, tu retires 10 dirhams chaque jour. Du second, tu retires un cinquième de ce qui reste. Écris les montants des quatre premiers jours, puis regarde les crêtes.",
+  "compose": "Cache la charge et le ressort. Il ne reste que la poulie, avec un fil de chaque côté. Quel fil la fait tourner dans le sens positif ? Quel fil la retient ? Écris ensuite la loi de la rotation, et rien d’autre.",
+  "spirale": "Tiens un balai debout sur ta main, avec un ressort pour t’aider. Si le ressort est trop mou, que fait le balai ? Le ressort et le poids tirent chacun de leur côté : lequel doit gagner ?",
+  "pc13-a": "Une loi est comme une recette : on prépare ses ingrédients avant de l’appliquer. Lis Σ𝓜 = *J*_{Δ}·θ̈. Que faut-il connaître, pour chaque force, avant de remplir le côté gauche ?",
+  "pc13-b": "Fais un seul test, à *t* = 0. cos 0 = 1 et sin 0 = 0. Calcule ce que donne chaque réponse, puis compare avec l’angle d’où la barre est lâchée.",
+  "pc14-a": "Suis la courbe avec ton doigt, depuis le départ. Descends jusqu’au creux, puis remonte jusqu’en haut. Le pendule est revenu à son point de départ. Lis alors le temps, sous ton doigt.",
+  "pc25-a": "Reprends la loi du ressort : −*K*·*x* = *m*·*ẍ*. Change chaque lettre pour une rotation : la raideur, la position, la masse, l’accélération. Garde le signe.",
+  "pc25-b": "Pense à une balançoire. Pour un même angle, un aller-retour très lent donne une petite vitesse. L’angle dépend donc de la vitesse et de la durée. Multiplie-les, puis divise par 2π.",
+  "sm12-a": "Deux amis te retiennent, chacun par une manche, dans le même sens. Leurs efforts s’aident-ils ou se gênent-ils ? Demande-toi si les deux parties du fil sont comme ces deux amis.",
+  "retour": "Remplace *m* et *ℓ* par 1. Calcule *J*_{Δ}, puis *M*·*d*, puis leur quotient. Ce nombre dit quelle part de la barre il faut prendre. Applique-le à 60 cm.",
+};
