@@ -78,7 +78,7 @@ export function lisse(P, n = 12) {
 /* ---------- les tableaux de la scène `table` ; « ¤ » : la case reste « ? » jusqu'à la réponse ---------- */
 const V = (n) => fr(n);
 export const TABLES = {
-  enigme: { ti: "Ne voir aucune couleur", su: "le monde visible en noir, blanc et gris", cols: ["Où ?", "Combien de personnes ?"], rows: [{ l: "dans le monde", c: [`environ 1 sur ${V(PING.monde)}`] }, { l: "à Pingelap", c: ["entre 5 et 10 sur 100"] }] },
+  enigme: { ti: "Ne voir aucune couleur", su: "le monde vu en nuances de gris", cols: ["Où ?", "Combien de personnes ?"], rows: [{ l: "dans le monde", c: [`environ 1 sur ${V(PING.monde)}`] }, { l: "à Pingelap", c: ["entre 5 et 10 sur 100"] }] },
   seule: { ti: "La mutation, seule", su: "une très grande population d’étude", cols: ["", "f(B)"], rows: [{ l: "au départ", c: [V(P0)] }, { l: "1 génération plus tard", c: ["¤" + fr(P0 * (1 - MUT.u), 6)] }, { l: "¤70 000 générations plus tard", c: ["¤environ 0,35"] }] },
   phalene: { ti: "Des papillons sur des troncs", su: "les oiseaux mangent surtout…", cols: ["Lieu", "Les troncs", "Mangés surtout"], rows: [{ l: "Birmingham", c: ["noircis par la suie", "les clairs"] }, { l: "Dorset", c: ["clairs", "¤les sombres"] }] },
   tri: { ti: "Cent individus d’étude", su: "b est récessif", cols: ["Génotype", "Effectif", "Se reproduit ?"], rows: [{ l: "B//B", c: [V(TRI.n[0]), "oui"] }, { l: "B//b", c: [V(TRI.n[1]), "oui"] }, { l: "b//b", c: [V(TRI.n[2]), "non"] }] },

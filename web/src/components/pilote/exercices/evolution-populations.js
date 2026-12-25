@@ -274,7 +274,7 @@ const ex8 = {
 const UNE = "une seule espèce, une seule population", DEUX = "une seule espèce, deux populations", ESPS = "deux espèces différentes";
 const CAS = [
   { t: "Des carpes d’un même étang, claires ou foncées, se reproduisent ensemble. Leurs petits sont fertiles.", r: UNE, i: "même lieu, croisements, petits fertiles" },
-  { t: "Dans un même bois, des coccinelles rouges à points noirs et des coccinelles noires à points rouges s’accouplent. Leurs petits sont fertiles.", r: UNE, i: "même lieu, croisements, petits fertiles" },
+  { t: "Dans un même bois, des coccinelles claires et des coccinelles sombres s’accouplent. Leurs petits sont fertiles.", r: UNE, i: "même lieu, croisements, petits fertiles" },
   { t: "Des grenouilles vivent dans deux lacs séparés par une montagne. Réunies au laboratoire, elles ont des petits fertiles.", r: DEUX, i: "petits fertiles, mais deux lieux sans rencontre" },
   { t: "Des mulots vivent sur deux îles, sans aucun échange. Réunis en élevage, ils donnent des petits, eux-mêmes fertiles.", r: DEUX, i: "petits fertiles, mais deux lieux sans rencontre" },
   { t: "Dans une même prairie, deux sortes de criquets se ressemblent beaucoup. Élevés ensemble, ils n’ont jamais de petits.", r: ESPS, i: "aucun petit, malgré la ressemblance" },
