@@ -12,8 +12,9 @@
 > autonome sur la période couverte.
 
 >
-> **Complément du 24 décembre 2026.** Vrai pour la filière PC : aucun des 36 sujets de 2008 à 2025 lus en entier. **Le chapitre
-> est tombé en SM** : 2013 rattrapage (2,25 points, niveaux de l'hydrogène) et 2017 normale (1 point, laser hélium-néon).
+> **Complément du 25 décembre 2026.** Aucun exercice entier en PC, mais **la relation ΔE = h.ν y est tombée** : 2013 normale (énergie d'un photon en eV)
+> et 2015 normale (énergie d'un photon en J, QCM), 0,5 point chacune, dans les ondes. **En SM** : 2013 rattrapage (2,25 points, niveaux de l'hydrogène),
+> 2015 rattrapage (0,5 point) et 2017 normale (1 point), laser hélium-néon.
 > Voir [`fin-mecanique-releve.md`](fin-mecanique-releve.md).
 
 ---
