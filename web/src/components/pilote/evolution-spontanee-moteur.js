@@ -6,7 +6,7 @@
  * d’« État d’équilibre, acides et bases » (où Q_r et K ont été construits).
  *
  * Dix parties, 32 étapes (l’étape « Berthollet » du plan est sortie : son texte de 1803 n’est pas lu, décision
- * du 2026-12-06) : ce qu’il faut savoir, l’énigme (un mélange qui avance « à l’envers » de son écriture), le
+ * du 2026-12-06) : l’énigme (un mélange qui avance « à l’envers » de son écriture), ce qu’il faut savoir, le
  * quotient de départ, un second mélange, ce qui décide (le critère, le curseur, l’ajout), le retour à l’énigme,
  * préparer un mélange (n = C·V), avec des métaux, deux sujets du bac, le bilan.
  *
@@ -133,8 +133,8 @@ export function monterPilote(root) {
 
     /* ---------- Les 10 parties ---------- */
     const BEATS = [
-      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "L’énigme", court: "Énigme" },
+      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "Le quotient de départ", court: "Départ" },
       { name: "Un second mélange", court: "Second" },
       { name: "Ce qui décide", court: "Décider" },
@@ -146,40 +146,12 @@ export function monterPilote(root) {
     ];
 
     const STEPS = [
-      /* ===== 0. Ce qu'il faut savoir (2) ===== */
-      {
-        cle: "sav-test", beat: 0, scene: "bac", set: BC({ mode: "savoir", k: 0 }), sujet: "la constante d’équilibre entre deux couples (K = K_A1 / K_A2)",
-        text: ["Ce qu’il faut savoir : juste du premier coup, tu passes directement à l’énigme.", "Cette réaction met en jeu deux couples acide/base, dont les pK_A sont donnés. Que vaut sa constante d’équilibre K ?"],
-        verifie: {
-          ...VF([
-            [kS, true, `Oui : K = K_A1 / K_A2 = ${kPk} ≈ ${kS}.`],
-            [qAff(1 / K), false, "K renversé : l’acide qui réagit est CH₃COOH, donc son K_A se place au numérateur, et K = 10<sup>pK_A2 − pK_A1</sup>.", "Quel est l’acide qui cède son proton, avant la double flèche ?"],
-            [fr(PKA.ethan - PKA.benzo, 2), false, "L’écart des pK_A pris pour K : cet écart vaut log K en valeur absolue, pas K.", "L’écart des pK_A donne-t-il K, ou le logarithme de K ?"],
-          ]),
-          apres: saut("sav-test", "melange-pari", "Je le sais : passer à l’énigme", "La suite rappelle l’essentiel. Pour revoir K entre deux couples : <a href=\"/pilote/acides-bases\">leçon sur les acides et les bases</a>."),
-        },
-      },
-      {
-        cle: "sav-qr", beat: 0, scene: "bac", set: BC({ mode: "savoir", k: 1 }), sujet: "l’expression du quotient de réaction",
-        text: [`Pour cette réaction, K = ${kS}.`, "Q_r se calcule pour n’importe quel état du mélange, avec les concentrations de cet instant. Quelle est son expression ?"],
-        verifie: {
-          ...VF([
-            ["[CH₃COO⁻][C₆H₅COOH] / ([CH₃COOH][C₆H₅COO⁻])", true, "Oui : les deux espèces écrites après la double flèche au numérateur, les deux d’avant au dénominateur."],
-            ["[CH₃COOH][C₆H₅COO⁻] / ([CH₃COO⁻][C₆H₅COOH])", false, "Quotient renversé : Q_r s’écrit avec les produits (après la double flèche) au numérateur et les réactifs au dénominateur.", "Dans Q_r, les produits sont-ils au numérateur ou au dénominateur ?"],
-            ["[CH₃COO⁻][C₆H₅COO⁻] / ([CH₃COOH][C₆H₅COOH])", false, "Les bases au numérateur, les acides au dénominateur : le rapport de prédominance d’un couple étendu aux deux. Q_r met les produits en haut, quels qu’ils soient.", "Quelles espèces sont les produits de la réaction : les bases, ou CH₃COO⁻ et C₆H₅COOH ?"],
-          ]),
-          apres: {
-            tex: [[tx`Q_r=\dfrac{[\mathrm{CH_3COO^-}]\,[\mathrm{C_6H_5COOH}]}{[\mathrm{CH_3COOH}]\,[\mathrm{C_6H_5COO^-}]}`, "Q_r = [CH₃COO⁻][C₆H₅COOH] / ([CH₃COOH][C₆H₅COO⁻])"]],
-            html: "<p>Pour cette réaction, les volumes se simplifient : on peut calculer Q_r avec les quantités de matière.</p>",
-          },
-        },
-      },
 
-      /* ===== 1. L'énigme (2) ===== */
+      /* ===== 0. L'énigme (2) ===== */
       {
-        cle: "melange-pari", beat: 1, scene: "echelle",
+        cle: "melange-pari", beat: 0, scene: "echelle",
         set: EC({ ...M("E"), x: 0, ax: 0, bars: 1, nlab: 1, cl: 0, qv: 0, dom: 0, tit: "Quatre espèces dans un bécher", sub: `${n1(1)} mmol de chaque · ${vMl} mL` }),
-        text: [`Dans ${vMl} mL d’eau, on verse ${n1(1)} mmol de chacune des quatre espèces de cette réaction. K = ${kS}.`, "Que se passe-t-il dans le bécher ?"],
+        text: [`Dans ${vMl} mL d’eau, on verse ${n1(1)} mmol de chacune des quatre espèces de cette réaction.`, "Que se passe-t-il dans le bécher ?"],
         pari: {
           apresScene: true,
           reveal: [{ p: { x: 1, note: 1 }, d: 1500 }],
@@ -193,9 +165,37 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "question", beat: 1, scene: "echelle",
+        cle: "question", beat: 0, scene: "echelle",
         set: EC({ ...M("E"), x: 1, stat: 1, ax: 0, bars: 1, nlab: 1, note: 1, tit: "Le bécher de l’énigme", sub: "à la fin de l’évolution" }),
         text: [{ t: "La même réaction, la même écriture, et elle avance à l’envers. Qu’est-ce qui décide du sens ? Peut-on le savoir avant de mélanger ?", fort: true }],
+      },
+      /* ===== 1. Ce qu'il faut savoir (2) ===== */
+      {
+        cle: "sav-test", beat: 1, scene: "bac", set: BC({ mode: "savoir", k: 0 }), sujet: "la constante d’équilibre entre deux couples (K = K_A1 / K_A2)",
+        text: ["Avant de répondre, un rappel : juste du premier coup, tu passes à la suite.", "Cette réaction met en jeu deux couples acide/base, dont les pK_A sont donnés. Que vaut sa constante d’équilibre K ?"],
+        verifie: {
+          ...VF([
+            [kS, true, `Oui : K = K_A1 / K_A2 = ${kPk} ≈ ${kS}.`],
+            [qAff(1 / K), false, "K renversé : l’acide qui réagit est CH₃COOH, donc son K_A se place au numérateur, et K = 10<sup>pK_A2 − pK_A1</sup>.", "Quel est l’acide qui cède son proton, avant la double flèche ?"],
+            [fr(PKA.ethan - PKA.benzo, 2), false, "L’écart des pK_A pris pour K : cet écart vaut log K en valeur absolue, pas K.", "L’écart des pK_A donne-t-il K, ou le logarithme de K ?"],
+          ]),
+          apres: saut("sav-test", "qri-calc", "Je le sais : passer à la suite", "La suite rappelle l’essentiel. Pour revoir K entre deux couples : <a href=\"/pilote/acides-bases\">leçon sur les acides et les bases</a>."),
+        },
+      },
+      {
+        cle: "sav-qr", beat: 1, scene: "bac", set: BC({ mode: "savoir", k: 1 }), sujet: "l’expression du quotient de réaction",
+        text: [`Pour cette réaction, K = ${kS}.`, "Q_r se calcule pour n’importe quel état du mélange, avec les concentrations de cet instant. Quelle est son expression ?"],
+        verifie: {
+          ...VF([
+            ["[CH₃COO⁻][C₆H₅COOH] / ([CH₃COOH][C₆H₅COO⁻])", true, "Oui : les deux espèces écrites après la double flèche au numérateur, les deux d’avant au dénominateur."],
+            ["[CH₃COOH][C₆H₅COO⁻] / ([CH₃COO⁻][C₆H₅COOH])", false, "Quotient renversé : Q_r s’écrit avec les produits (après la double flèche) au numérateur et les réactifs au dénominateur.", "Dans Q_r, les produits sont-ils au numérateur ou au dénominateur ?"],
+            ["[CH₃COO⁻][C₆H₅COO⁻] / ([CH₃COOH][C₆H₅COOH])", false, "Les bases au numérateur, les acides au dénominateur : le rapport de prédominance d’un couple étendu aux deux. Q_r met les produits en haut, quels qu’ils soient.", "Quelles espèces sont les produits de la réaction : les bases, ou CH₃COO⁻ et C₆H₅COOH ?"],
+          ]),
+          apres: {
+            tex: [[tx`Q_r=\dfrac{[\mathrm{CH_3COO^-}]\,[\mathrm{C_6H_5COOH}]}{[\mathrm{CH_3COOH}]\,[\mathrm{C_6H_5COO^-}]}`, "Q_r = [CH₃COO⁻][C₆H₅COOH] / ([CH₃COOH][C₆H₅COO⁻])"]],
+            html: "<p>Pour cette réaction, les volumes se simplifient : on peut calculer Q_r avec les quantités de matière.</p>",
+          },
+        },
       },
 
       /* ===== 2. Le quotient de départ (4) ===== */

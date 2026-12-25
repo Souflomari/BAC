@@ -32,12 +32,12 @@ export const TRANSFORMATIONS_NON_TOTALES: CatalogueLecon = {
   lecon: "transformations-non-totales",
   matiere: "physique",
   signature:
-    "sav-test,sav-ph,sav-rappel,deux-flacons,ecart,question,bronsted,acide,couple,eau-base,couples-eq,ampholyte,tableau,si-totale,xf,comparer,tau-def,tau-formule,curseur-ph,curseur-verifie,limitee,loupe,transfert,inverse,premiers-tics,attendre,palier,qui,vitesses,double-fleche,equilibre,hcl-zoom,rappel,catalyseur,vitesse-avancement,quasi-totale,sens,dilution-pari,dilution-calc,dilution-pourquoi,retour,retour-ph,bac-eq,bac,bac-ed,bac-conclure,bac-2a,bac-2b,q1,q2,q3,fin",
+    "deux-flacons,ecart,question,sav-test,sav-ph,sav-rappel,bronsted,acide,couple,eau-base,couples-eq,ampholyte,tableau,si-totale,xf,comparer,tau-def,tau-formule,curseur-ph,curseur-verifie,limitee,loupe,transfert,inverse,premiers-tics,attendre,palier,qui,vitesses,double-fleche,equilibre,hcl-zoom,rappel,catalyseur,vitesse-avancement,quasi-totale,sens,dilution-pari,dilution-calc,dilution-pourquoi,retour,retour-ph,bac-eq,bac,bac-ed,bac-conclure,bac-2a,bac-2b,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "1,0 × 10−3 mol", e: "aucune" }, { t: "1,0 mol", e: "tnt.quantite-concentration" }, { t: "0,10 mol", e: "tnt.quantite-concentration" }] },
-    "sav-ph": { capacites: PH, juste: 0, options: [{ t: "1,0 × 10−3 mol·L⁻¹", e: "aucune" }, { t: "3,0 mol·L⁻¹", e: "tnt.ph-concentration" }, { t: "1,0 × 103 mol·L⁻¹", e: "inattention" }] },
     "deux-flacons": { capacites: [], juste: null, options: [{ t: "2,0 aussi", e: "aucune" }, { t: "plus de 2,0", e: "aucune" }, { t: "moins de 2,0", e: "aucune" }] },
     ecart: { capacites: PH, juste: 0, options: [{ t: "25 fois moins", e: "aucune" }, { t: "1,4 fois moins", e: "tnt.ph-concentration" }, { t: "1,7 fois moins", e: "tnt.ph-concentration" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "1,0 × 10−3 mol", e: "aucune" }, { t: "1,0 mol", e: "tnt.quantite-concentration" }, { t: "0,10 mol", e: "tnt.quantite-concentration" }] },
+    "sav-ph": { capacites: PH, juste: 0, options: [{ t: "1,0 × 10−3 mol·L⁻¹", e: "aucune" }, { t: "3,0 mol·L⁻¹", e: "tnt.ph-concentration" }, { t: "1,0 × 103 mol·L⁻¹", e: "inattention" }] },
     bronsted: { capacites: [], juste: null, options: [{ t: "NH₃ contient des ions HO⁻ et les", e: "aucune" }, { t: "NH₃ prend un proton H⁺ à l’eau,", e: "aucune" }, { t: "l’eau seule en fournit : NH₃ n’y", e: "aucune" }] },
     acide: { capacites: BRON, juste: 0, options: [{ t: "CH₃COO⁻", e: "aucune" }, { t: "CH₃COOH₂⁺", e: "inattention" }, { t: "HO⁻", e: "tnt.base-ho" }] },
     couple: { capacites: BRON, juste: 0, options: [{ t: "NH₄⁺/NH₃", e: "aucune" }, { t: "NH₃/NH₄⁺", e: "inattention" }, { t: "NH₄⁺/HO⁻", e: "tnt.base-ho" }] },

@@ -4,7 +4,7 @@
  * Leçon « État d’équilibre, puis acides et bases en solution » (`acides-bases`, V3).
  * Plan : docs/refonte/specs/acides-bases.md (fiches C4 et C5). Deuxième leçon pilote de chimie.
  *
- * Douze parties, 51 étapes : ce qu’il faut savoir (sautable), l’énigme (hélianthine jaune à pH 5,0),
+ * Douze parties, 51 étapes : l’énigme (hélianthine jaune à pH 5,0), ce qu’il faut savoir (sautable),
  * le quotient de réaction Q_r, trois flacons et la constante d’équilibre K (puis la dilution),
  * l’eau et K_e (frontière 7), K_A et pK_A (comparaison des acides et des bases), la prédominance
  * (et la distribution en PC et SM, sautable pour SVT), deux couples face à face, l’indicateur coloré,
@@ -187,8 +187,8 @@ export function monterPilote(root) {
 
     /* ---------- Les 12 parties ---------- */
     const BEATS = [
-      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "L’énigme", court: "Énigme" },
+      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "Où en est le mélange", court: "Quotient" },
       { name: "Trois flacons, un même acide", court: "Flacons" },
       { name: "L’eau elle-même", court: "L’eau" },
@@ -202,47 +202,10 @@ export function monterPilote(root) {
     ];
 
     const STEPS = [
-      /* ===== 0. Ce qu'il faut savoir (3) ===== */
-      {
-        cle: "sav-test", beat: 0, scene: "bac", set: BC({ mode: "savoir" }), sujet: "le logarithme décimal d’une puissance de 10",
-        text: ["Ce qu’il faut savoir : juste du premier coup, tu passes directement à l’énigme.", `Que vaut −log(${savX}) ?`],
-        verifie: {
-          ...VF([
-            [`${savRep}`, true, `Oui : log(10<sup>−${savExp}</sup>) = −${savExp}, donc −log(${savX}) = ${savRep}.`],
-            [`${savNeg}`, false, `Signe du « − » oublié : log(10<sup>−${savExp}</sup>) vaut ${savNeg}, et le signe moins devant donne +${savRep}.`, `Que vaut log(10<sup>−${savExp}</sup>) avant de prendre l’opposé ?`],
-            [`10<sup>${savExp}</sup>`, false, `Logarithme et puissance de 10 confondus : log(10<sup>x</sup>) rend l’exposant x, pas une puissance de 10.`, `Que rend log(10<sup>x</sup>) : une puissance de 10, ou l’exposant x ?`],
-          ]),
-          apres: saut("sav-test", "helianthine", "Je le sais : passer à l’énigme", 'La suite rappelle l’essentiel. Pour revoir le logarithme : <a href="/pilote/logarithme">leçon sur le logarithme</a>.'),
-        },
-      },
-      {
-        cle: "sav-eq", beat: 0, scene: "avancement", set: AV({ mode: "conc", cases: 4 }), sujet: "[AH]_éq = C − 10<sup>−pH</sup>",
-        text: ["On dissout un acide AH dans l’eau, à la concentration apportée C : AH + H₂O ⇄ A⁻ + H₃O⁺.", "Le pH à l’équilibre est connu. Que vaut [AH]_éq ?"],
-        verifie: {
-          ...VF([
-            ["C − 10<sup>−pH</sup>", true, "Oui : chaque AH qui réagit donne un H₃O⁺, donc [AH]_éq = C − [H₃O⁺]_éq = C − 10<sup>−pH</sup>."],
-            ["C", false, "Acide faible supposé intact : ce qui a réagi doit être retiré de C, même si c’est peu.", "L’acide a-t-il gardé toutes ses molécules, ou perdu ce qui s’est transformé en A⁻ ?"],
-            ["10<sup>−pH</sup>", false, "Réactif restant et produit formé échangés : 10<sup>−pH</sup> est [H₃O⁺]_éq = [A⁻]_éq, pas [AH]_éq.", "10<sup>−pH</sup> mesure-t-il l’acide restant ou les ions H₃O⁺ formés ?"],
-          ]),
-          reveal: [{ p: { cases: 12 }, d: 700 }],
-        },
-      },
-      {
-        cle: "sav-rappel", beat: 0, scene: "avancement", set: AV({ mode: "conc", cases: 12 }),
-        text: [
-          "Trois relations reviennent dans toute la leçon.",
-          "Le pH et [H₃O⁺] se répondent : [H₃O⁺] = 10<sup>−pH</sup> et pH = −log[H₃O⁺].",
-          "Le logarithme transforme produits et quotients : log(<i>a</i> · <i>b</i>) = log <i>a</i> + log <i>b</i> et log(<i>a</i> / <i>b</i>) = log <i>a</i> − log <i>b</i> ; pour un acide avec l’eau, τ = [H₃O⁺]_éq / C.",
-        ],
-        tex: [
-          [tx`[\mathrm{H_3O^+}]=10^{-\mathrm{pH}}`, "[H₃O⁺] = 10 puissance (−pH)"],
-          [tx`\log\!\left(\dfrac{a}{b}\right)=\log a-\log b`, "log(a/b) = log a − log b"],
-        ],
-      },
 
-      /* ===== 1. L'énigme (3) ===== */
+      /* ===== 0. L'énigme (3) ===== */
       {
-        cle: "helianthine", beat: 1, scene: "solution",
+        cle: "helianthine", beat: 0, scene: "solution",
         set: BE({ ind: "hel", pv: ENIGME.phFlacon, ph: 1, teinte: 0, ref: 1, tit: "Deux gouttes d’hélianthine", sub: `solution de pH ${phFl}` }),
         text: [
           `L’[[helianthine|hélianthine]] est rouge dans l’acide chlorhydrique (pH ${phHcl}) et jaune dans la soude (pH ${phSoude}).`,
@@ -259,7 +222,7 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "virage", beat: 1, scene: "solution", ctl: "virage", needLabel: `Passe sous ${zHelB} puis au-dessus de ${zHelH} d’abord`,
+        cle: "virage", beat: 0, scene: "solution", ctl: "virage", needLabel: `Passe sous ${zHelB} puis au-dessus de ${zHelH} d’abord`,
         set: BE({ ind: "hel", pv: ENIGME.phFlacon, ph: 1, teinte: 1, ref: 1, tit: "Faire varier le pH du flacon", sub: "repère l’intervalle où la teinte change" }),
         text: [
           "Fais descendre puis remonter le pH du flacon.",
@@ -267,11 +230,48 @@ export function monterPilote(root) {
         ],
       },
       {
-        cle: "question", beat: 1, scene: "solution",
+        cle: "question", beat: 0, scene: "solution",
         set: BE({ ind: "hel", pv: ENIGME.phFlacon, ph: 1, teinte: 1, ref: 1, tit: "Deux gouttes d’hélianthine", sub: `bascule observée entre ${zHelB} et ${zHelH}` }),
         text: [
           `La teinte ne change qu’entre ${zHelB} et ${zHelH}, loin de ${ph7}.`,
           { t: `Une solution acide où l’hélianthine a la teinte de la soude : pourquoi, et pourquoi bascule-t-elle dans cette zone plutôt qu’autour de ${ph7} ?`, fort: true },
+        ],
+      },
+      /* ===== 1. Ce qu'il faut savoir (3) ===== */
+      {
+        cle: "sav-test", beat: 1, scene: "bac", set: BC({ mode: "savoir" }), sujet: "le logarithme décimal d’une puissance de 10",
+        text: ["Pour répondre, il faudra passer d’un pH à une concentration. Un test sur le logarithme : juste du premier coup, tu passes à la suite.", `Que vaut −log(${savX}) ?`],
+        verifie: {
+          ...VF([
+            [`${savRep}`, true, `Oui : log(10<sup>−${savExp}</sup>) = −${savExp}, donc −log(${savX}) = ${savRep}.`],
+            [`${savNeg}`, false, `Signe du « − » oublié : log(10<sup>−${savExp}</sup>) vaut ${savNeg}, et le signe moins devant donne +${savRep}.`, `Que vaut log(10<sup>−${savExp}</sup>) avant de prendre l’opposé ?`],
+            [`10<sup>${savExp}</sup>`, false, `Logarithme et puissance de 10 confondus : log(10<sup>x</sup>) rend l’exposant x, pas une puissance de 10.`, `Que rend log(10<sup>x</sup>) : une puissance de 10, ou l’exposant x ?`],
+          ]),
+          apres: saut("sav-test", "qr-monte", "Je le sais : passer à la suite", 'La suite rappelle l’essentiel. Pour revoir le logarithme : <a href="/pilote/logarithme">leçon sur le logarithme</a>.'),
+        },
+      },
+      {
+        cle: "sav-eq", beat: 1, scene: "avancement", set: AV({ mode: "conc", cases: 4 }), sujet: "[AH]_éq = C − 10<sup>−pH</sup>",
+        text: ["On dissout un acide AH dans l’eau, à la concentration apportée C : AH + H₂O ⇄ A⁻ + H₃O⁺.", "Le pH à l’équilibre est connu. Que vaut [AH]_éq ?"],
+        verifie: {
+          ...VF([
+            ["C − 10<sup>−pH</sup>", true, "Oui : chaque AH qui réagit donne un H₃O⁺, donc [AH]_éq = C − [H₃O⁺]_éq = C − 10<sup>−pH</sup>."],
+            ["C", false, "Acide faible supposé intact : ce qui a réagi doit être retiré de C, même si c’est peu.", "L’acide a-t-il gardé toutes ses molécules, ou perdu ce qui s’est transformé en A⁻ ?"],
+            ["10<sup>−pH</sup>", false, "Réactif restant et produit formé échangés : 10<sup>−pH</sup> est [H₃O⁺]_éq = [A⁻]_éq, pas [AH]_éq.", "10<sup>−pH</sup> mesure-t-il l’acide restant ou les ions H₃O⁺ formés ?"],
+          ]),
+          reveal: [{ p: { cases: 12 }, d: 700 }],
+        },
+      },
+      {
+        cle: "sav-rappel", beat: 1, scene: "avancement", set: AV({ mode: "conc", cases: 12 }),
+        text: [
+          "Trois relations reviennent dans toute la leçon.",
+          "Le pH et [H₃O⁺] se répondent : [H₃O⁺] = 10<sup>−pH</sup> et pH = −log[H₃O⁺].",
+          "Le logarithme transforme produits et quotients : log(<i>a</i> · <i>b</i>) = log <i>a</i> + log <i>b</i> et log(<i>a</i> / <i>b</i>) = log <i>a</i> − log <i>b</i> ; pour un acide avec l’eau, τ = [H₃O⁺]_éq / C.",
+        ],
+        tex: [
+          [tx`[\mathrm{H_3O^+}]=10^{-\mathrm{pH}}`, "[H₃O⁺] = 10 puissance (−pH)"],
+          [tx`\log\!\left(\dfrac{a}{b}\right)=\log a-\log b`, "log(a/b) = log a − log b"],
         ],
       },
 

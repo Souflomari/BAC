@@ -4,8 +4,8 @@
  * Leçon « La cinétique chimique », V3 (plan : docs/refonte/specs/cinetique.md).
  *
  * Treize parties, 35 étapes (30 pour un élève de SVT, qui passe les chocs efficaces et le suivi par conductance) :
- * ce qu'il faut savoir (sautable), l'énigme de l'horloge à diiode (la même goutte prend de plus en plus de
- * temps), la réaction, lente ou rapide et les facteurs, les chocs efficaces (PC, SM), suivre la transformation
+ * l'énigme de l'horloge à diiode (la même goutte prend de plus en plus de
+ * temps), ce qu'il faut savoir (sautable), la réaction, lente ou rapide et les facteurs, les chocs efficaces (PC, SM), suivre la transformation
  * (prélever, tremper, doser, tracer x(t)), la vitesse, le temps de demi-réaction, plus chaud, suivre sans prélever
  * (PC, SM), retour à l'énigme, deux sujets du bac (2024 commenté, 2021 à compléter), le bilan.
  *
@@ -135,8 +135,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 13 parties (35 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "La réaction", court: "Réaction" },
     { name: "Lente ou rapide", court: "Facteurs" },
     { name: "Les chocs efficaces (PC, SM)", court: "Chocs" },
@@ -151,22 +151,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
-    { cle: "sav-test", beat: 0, scene: "bac", set: BC({ jeu: "redox", cas: "i2", n: 0 }), sujet: "la demi-équation d’un couple oxydant/réducteur",
-      text: ["Réponds juste du premier coup : tu passes directement à l’énigme.", "Un oxydant capte des électrons."],
-      verifie: {
-        label: ix("La demi-équation du couple I₂/I⁻ ?"),
-        ...VF([
-          ["I₂ + 2e⁻ ⇄ 2I⁻", true, "Oui : I₂ capte deux électrons et donne deux ions I⁻. On conserve les éléments, puis les charges."],
-          ["I₂ + e⁻ ⇄ 2I⁻", false, "Tu n’as compté qu’un électron : les charges ne s’équilibrent pas, −1 d’un côté, −2 de l’autre. Il en faut deux.", "Les deux ions I⁻ portent une charge totale de −2 : combien d’électrons faut-il à gauche ?"],
-          ["I₂ ⇄ 2I⁻ + 2e⁻", false, "Tu as mis les électrons du côté du réducteur. L’oxydant les capte : ils sont à gauche, avec I₂.", "Les électrons sont-ils du côté de l’oxydant ou du côté du réducteur ?"],
-        ]),
-        reveal: [{ p: { n: 1 }, d: 600 }],
-        apres: saut("sav-test", "horloge", "Je le sais : passer à l’énigme", "La suite te le rappelle."),
-      } },
 
-    /* ===== 1. L'énigme (1 étape) ===== */
-    { cle: "horloge", beat: 1, scene: "solution", tag: "années 1860 · Harcourt et Esson", set: SO({ jeu: "horloge", bl: 1 }),
+    /* ===== 0. L'énigme (1 étape) ===== */
+    { cle: "horloge", beat: 0, scene: "solution", tag: "années 1860 · Harcourt et Esson", set: SO({ jeu: "horloge", bl: 1 }),
       text: ["Harcourt et Esson mélangent de l’eau oxygénée, des ions iodure et un acide. Le diiode qui se forme bleuit l’empois.", "Une goutte de thiosulfate détruit aussitôt une quantité fixe de diiode : le bleu disparaît, puis revient. Ils ajoutent chaque fois la même goutte."],
       pari: {
         label: "La durée avant le bleu suivant, comparée à la première :",
@@ -177,6 +164,19 @@ return monterLecon(root, (ctx) => {
           ["plus courte", "La réaction n’accélère pas : chaque goutte attend plus longtemps que la précédente."],
         ]),
         apres: { html: "<p><b>La même goutte prend de plus en plus de temps. Pourquoi ?</b></p>" },
+      } },
+    /* ===== 1. Ce qu'il faut savoir (1 étape) ===== */
+    { cle: "sav-test", beat: 1, scene: "bac", set: BC({ jeu: "redox", cas: "i2", n: 0 }), sujet: "la demi-équation d’un couple oxydant/réducteur",
+      text: ["Pour comprendre l’horloge, il faut écrire sa réaction. D’abord, un rappel.", "Un oxydant capte des électrons."],
+      verifie: {
+        label: ix("La demi-équation du couple I₂/I⁻ ?"),
+        ...VF([
+          ["I₂ + 2e⁻ ⇄ 2I⁻", true, "Oui : I₂ capte deux électrons et donne deux ions I⁻. On conserve les éléments, puis les charges."],
+          ["I₂ + e⁻ ⇄ 2I⁻", false, "Tu n’as compté qu’un électron : les charges ne s’équilibrent pas, −1 d’un côté, −2 de l’autre. Il en faut deux.", "Les deux ions I⁻ portent une charge totale de −2 : combien d’électrons faut-il à gauche ?"],
+          ["I₂ ⇄ 2I⁻ + 2e⁻", false, "Tu as mis les électrons du côté du réducteur. L’oxydant les capte : ils sont à gauche, avec I₂.", "Les électrons sont-ils du côté de l’oxydant ou du côté du réducteur ?"],
+        ]),
+        reveal: [{ p: { n: 1 }, d: 600 }],
+        apres: saut("sav-test", "demi-h2o2", "Je le sais : passer à la suite", "À retenir : l’oxydant et les électrons sont du même côté."),
       } },
 
     /* ===== 2. La réaction (2 étapes) ===== */

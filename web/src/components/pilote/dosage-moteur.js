@@ -3,8 +3,8 @@
 /**
  * Leçon « Le dosage acido-basique », V3 (plan : docs/refonte/specs/dosage-acido-basique.md).
  *
- * Onze parties, 49 étapes (sans la partie optionnelle de conductimétrie) : ce qu'il faut savoir (sautable),
- * l'énigme (une goutte fait virer tout le bécher), la réaction du dosage (équation, K, τ ≈ 1, montage),
+ * Onze parties, 49 étapes (sans la partie optionnelle de conductimétrie) : l'énigme (une goutte fait virer tout le bécher),
+ * ce qu'il faut savoir (sautable), la réaction du dosage (équation, K, τ ≈ 1, montage),
  * dans le bécher (jeton par jeton, équivalence, C_A), la courbe pH = f(V_B) et base faible, repérer
  * l'équivalence (rappel, tangentes, dérivée, demi-équivalence, rapport, pourcentage), l'indicateur coloré,
  * exploiter le résultat (dilution, masse, étiquette, C_eq), retour à l'énigme, deux sujets du bac (2018 et
@@ -157,8 +157,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 11 parties (49 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "La réaction du dosage", court: "Réaction" },
     { name: "Dans le bécher", court: "Bécher" },
     { name: "La courbe", court: "Courbe" },
@@ -171,24 +171,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir (2 étapes) ===== */
-    { cle: "sav-test", beat: 0, scene: "phv", set: PV({ jeu: "axe", axeMode: "predom", rv: 0 }), sujet: "espèce prédominante selon pH et pK_A",
-      text: ["Ce qu’il faut savoir : juste du premier coup, tu passes à l’énigme.", `Une solution est à pH = ${savPh} ; le couple CH₃COOH/CH₃COO⁻ a pK_A = ${pkaS}. Quelle espèce prédomine ?`],
-      verifie: {
-        ...VF([
-          ["CH₃COOH", true, `Oui : pH < pK_A (${savPh} < ${pkaS}), donc la forme acide CH₃COOH prédomine.`],
-          ["CH₃COO⁻", false, "Tu as inversé l’échelle de pH. Sous le pK_A, c’est la forme acide qui prédomine.", "Pour pH < pK_A, est-ce l’acide ou la base qui prédomine ?"],
-          ["aucune des deux, égalité", false, "Tu as lu pK_A comme une zone. L’égalité des deux formes n’a lieu qu’à pH = pK_A.", "À quel pH précis les deux formes sont-elles à égalité ?"],
-        ]),
-        reveal: [{ p: { rv: 1 }, d: 600 }],
-        apres: saut("sav-test", "goutte", "Je le sais : passer à l’énigme", "La suite te le rappelle."),
-      } },
-    { cle: "sav-rappel", beat: 0, scene: "phv", set: PV({ jeu: "axe", axeMode: "predom", rv: 1 }),
-      text: ["Trois rappels utiles pour la suite.", `n = C·V avec V en litres ; [H₃O⁺] = 10^(−pH) et [H₃O⁺][HO⁻] = K_e = 10^(−${PKE}) à 25 °C.`, "Pour pH &lt; pK_A l’acide prédomine, pour pH &gt; pK_A la base prédomine. Si besoin, revois la leçon sur le logarithme."],
-      tex: [[tx`n=C\,V`, 'n = C V'], [tx`[\mathrm{H_3O^+}][\mathrm{HO^-}]=K_e=10^{-${PKE}}`, '[H₃O⁺][HO⁻] = K_e = 10⁻¹⁴']] },
 
-    /* ===== 1. L'énigme (3 étapes) ===== */
-    { cle: "goutte", beat: 1, scene: "dosage", set: DO({ jeu: "enigme", V: V_AV_G, ind: 1, phm: 0, ghost: -1 }),
+    /* ===== 0. L'énigme (3 étapes) ===== */
+    { cle: "goutte", beat: 0, scene: "dosage", set: DO({ jeu: "enigme", V: V_AV_G, ind: 1, phm: 0, ghost: -1 }),
       text: [`Dans un bécher : ${vaS} mL d’une solution d’acide éthanoïque et un peu de [[phenolphtaleine|phénolphtaléine]], incolore.`, `Au-dessus, une [[burette]] de soude à ${cbS} mol·L⁻¹. On a déjà versé ${vAvG} mL sans aucun changement.`, `L’ajout suivant (${dvSaut} mL)…`],
       pari: {
         reveal: [{ p: { V: V_AP_G }, d: 1800 }],
@@ -198,7 +183,7 @@ return monterLecon(root, (ctx) => {
           ["fait virer tout le bécher au rose, d’un coup", `Exactement : ${dvSaut} mL suffisent pour passer d’incolore à rose.`, 1],
         ]),
       } },
-    { cle: "combien", beat: 1, scene: "dosage", tag: "vers 1791 · Descroizilles", set: DO({ jeu: "enigme", V: V_AP_G, ind: 1, phm: 0, ghost: 0 }),
+    { cle: "combien", beat: 0, scene: "dosage", tag: "vers 1791 · Descroizilles", set: DO({ jeu: "enigme", V: V_AP_G, ind: 1, phm: 0, ghost: 0 }),
       text: ["Vers 1791, Descroizilles fabrique un tube gradué pour verser une solution et lire le volume versé, afin de mesurer la force des alcalis puis le titre du vinaigre.", `Avec une solution d’acide éthanoïque deux fois plus concentrée, même volume (${vaS} mL), la couleur basculera vers…`],
       pari: {
         reveal: [{ p: { ghost: 1 }, d: 1200 }],
@@ -208,8 +193,23 @@ return monterLecon(root, (ctx) => {
           [`${combVd} mL`, `Tu as lié concentration et rapidité. Plus d’acide demande plus de soude : ${combV2} mL.`],
         ]),
       } },
-    { cle: "question", beat: 1, scene: "dosage", set: DO({ jeu: "enigme", V: V_AP_G, ind: 1, phm: 0, ghost: 1 }),
+    { cle: "question", beat: 0, scene: "dosage", set: DO({ jeu: "enigme", V: V_AP_G, ind: 1, phm: 0, ghost: 1 }),
       text: [{ t: `Une fraction de millilitre (${dvSaut} mL) fait basculer ce que ${vAvG} mL n’avaient pas touché. Pourquoi ?`, fort: true }, "Et pourquoi ce volume dit-il combien d’acide il y avait dans le bécher ?"] },
+    /* ===== 1. Ce qu'il faut savoir (2 étapes) ===== */
+    { cle: "sav-test", beat: 1, scene: "phv", set: PV({ jeu: "axe", axeMode: "predom", rv: 0 }), sujet: "espèce prédominante selon pH et pK_A",
+      text: ["Pour répondre, il faut savoir quelle espèce domine à un pH donné. Juste du premier coup, tu passes à la suite.", `Une solution est à pH = ${savPh} ; le couple CH₃COOH/CH₃COO⁻ a pK_A = ${pkaS}. Quelle espèce prédomine ?`],
+      verifie: {
+        ...VF([
+          ["CH₃COOH", true, `Oui : pH < pK_A (${savPh} < ${pkaS}), donc la forme acide CH₃COOH prédomine.`],
+          ["CH₃COO⁻", false, "Tu as inversé l’échelle de pH. Sous le pK_A, c’est la forme acide qui prédomine.", "Pour pH < pK_A, est-ce l’acide ou la base qui prédomine ?"],
+          ["aucune des deux, égalité", false, "Tu as lu pK_A comme une zone. L’égalité des deux formes n’a lieu qu’à pH = pK_A.", "À quel pH précis les deux formes sont-elles à égalité ?"],
+        ]),
+        reveal: [{ p: { rv: 1 }, d: 600 }],
+        apres: saut("sav-test", "equation", "Je le sais : passer à la suite", "La suite te le rappelle."),
+      } },
+    { cle: "sav-rappel", beat: 1, scene: "phv", set: PV({ jeu: "axe", axeMode: "predom", rv: 1 }),
+      text: ["Trois rappels utiles pour la suite.", `n = C·V avec V en litres ; [H₃O⁺] = 10^(−pH) et [H₃O⁺][HO⁻] = K_e = 10^(−${PKE}) à 25 °C.`, "Pour pH &lt; pK_A l’acide prédomine, pour pH &gt; pK_A la base prédomine. Si besoin, revois la leçon sur le logarithme."],
+      tex: [[tx`n=C\,V`, 'n = C V'], [tx`[\mathrm{H_3O^+}][\mathrm{HO^-}]=K_e=10^{-${PKE}}`, '[H₃O⁺][HO⁻] = K_e = 10⁻¹⁴']] },
 
     /* ===== 2. La réaction du dosage (4 étapes) ===== */
     { cle: "equation", beat: 2, scene: "dosage", set: DO({ jeu: "enigme", V: V_AV_G, ind: 1, phm: 0, ghost: -1, sub: "la réaction dans le bécher" }), sujet: "l’équation de la réaction de dosage",
