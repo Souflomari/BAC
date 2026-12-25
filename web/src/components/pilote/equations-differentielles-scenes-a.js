@@ -161,6 +161,11 @@ export function scenesA(ctx, O) {
       courbes: [COURBE(FN.rc, { dom: [0, Infinity], cls: "k-a" })],
       asy: { h: RC_E, lab: `palier *E* = ${RC_E} V` },
     },
+    bille: {
+      titre: "Bac PC 2012, session normale", sous: "Mécanique, question 2", xl: "*t* / τ", yl: "*A* *v*_{G} / *B*",
+      courbes: [COURBE(FN.bille, { dom: [0, Infinity], cls: "k-a" })],
+      asy: { h: 1, lab: "palier : *v*_{G} = *B*/*A*", left: true },
+    },
     osc: {
       titre: "Dérivée seconde", sous: `*y*″ = −${OSC.om ** 2}*y*`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.osc, { dom: [0, Infinity], cls: "k-a" })],
