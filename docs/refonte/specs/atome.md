@@ -65,7 +65,7 @@ l'électron, selon Newton, aussi. 4. Toute énergie serait permise, donc toute c
 | # | Clé, forme | Question | Options (✓) ou valeur ; erreurs reconnues |
 |---|---|---|---|
 | | **0. L'énigme** | | |
-| 1 | `raies-pari` P | La lampe à hydrogène, à travers le prisme | la même bande, moins vive · une seule couleur, large · ✓ quelques traits fins, espacés |
+| 1 | `raies-pari` P | La lampe à hydrogène, à travers le prisme | la même bande, mais moins vive · une seule couleur, assez large · ✓ quelques traits fins, espacés |
 | | **1. Ce qu'il faut savoir** (se passe) | | |
 | 2 | `sav-gravite` V | Force de gravitation entre m et m′ | ✓ G·m·m′/r² · G·m·m′/r · G·(m + m′)/r² |
 | 3 | `sav-lumiere` V | La lumière bleue, comparée à la rouge | ✓ λ plus petite, ν plus grande · λ plus grande, ν plus petite · λ plus petite, ν plus petite |
@@ -74,31 +74,31 @@ l'électron, selon Newton, aussi. 4. Toute énergie serait permise, donc toute c
 | 5 | `rapport-forces` P | La force électrique est plus grande… | 10⁹ fois · 10¹⁹ fois · ✓ 10³⁹ fois |
 | 6 | `rapport-r` Q | On double r ; le rapport des deux forces est… | divisé par quatre · ✓ inchangé · divisé par deux |
 | 7 | `satellite` D, Q | Plus haut, un satellite tourne… | ✓ moins vite · plus vite · à la même vitesse |
-| 8 | `rampe` Q | L'électron, selon Newton, peut tourner… | ✓ à toute distance · à certaines distances · à une seule distance |
-| 9 | `couleur` Q | La lampe devrait donc donner… | ✓ toutes les couleurs · quelques couleurs · une seule couleur |
-| 10 | `contradiction` Q | Ce qui est en défaut | la mécanique de Newton, partout · ✓ la mécanique de Newton, dans l'atome · la mesure, mal faite |
+| 8 | `rampe` Q | L'électron, selon Newton, peut tourner… | ✓ à n'importe quelle distance · à certaines distances seulement · à une seule distance, fixée |
+| 9 | `couleur` Q | La lampe devrait donc donner… | ✓ toutes les couleurs, sans trou · quelques couleurs, espacées · une seule couleur, très fine |
+| 10 | `contradiction` Q | Ce qui est en défaut | la mécanique de Newton, dans tous les cas · ✓ la mécanique de Newton, dans l'atome · la mesure des raies de l'hydrogène |
 | | **3. Ce que disent les raies** | | |
-| 11 | `raies-energies` Q | L'énergie de l'atome… | prend toutes les valeurs · ✓ prend certaines valeurs seulement · garde toujours la même valeur |
-| 12 | `escalier` Q | De −1,51 à −3,40 eV, l'atome… | ✓ saute d'un niveau à l'autre · glisse d'un niveau à l'autre · s'arrête entre les deux |
+| 11 | `raies-energies` Q | L'énergie de l'atome… | prend toutes les valeurs possibles · ✓ ne prend que certaines valeurs · garde toujours la même valeur |
+| 12 | `escalier` Q | De −1,51 à −3,40 eV, l'atome… | ✓ passe d'un coup d'un niveau à l'autre · descend peu à peu, en continu · s'arrête un instant à mi-chemin |
 | 13 | `fondamental` Q | L'état fondamental | ✓ −13,6 eV · −0,38 eV · 0 eV |
-| 14 | `descente` N | Énergie du photon, 3 → 2 | 1,89 eV ; 4,91 (somme) ; 1,51 et 3,40 (un niveau) ; −1,89 (signe) |
-| 15 | `grande-marche` P | La raie de 4 → 2, à côté de celle de 3 → 2 | à la même place, plus vive · ✓ plus près du violet · plus loin du violet |
+| 14 | `descente` N | Énergie du photon, 3 → 2 | 1,89 eV ; 4,91 (somme) ; 1,51 et 3,40 (un niveau) ; −1,89 (signe) ; joules ; arrondi trop court |
+| 15 | `grande-marche` P | La raie de 4 → 2, à côté de celle de 3 → 2 | à la même place, mais plus vive · ✓ plus près du violet · encore plus loin du violet |
 | 16 | `planck` D, Q | λ = ? | ✓ h·c/ΔE · ΔE/(h·c) · h·ΔE/c |
-| 17 | `lambda-calc` N | λ de 3 → 2 | 657 nm ; eV non convertis ; mètres |
+| 17 | `lambda-calc` N | λ de 3 → 2 | 657 nm ; eV non convertis ; mètres ; fraction retournée ; eV divisés au lieu de multipliés |
 | 18 | `rappel` V, pause | Photon deux fois plus énergique : λ… | ✓ deux fois plus petite · deux fois plus grande · la même |
-| 19 | `montee` P | Photons de 5,0 ; 10,2 ; 11,0 eV | ✓ celui de 10,2 eV seul · ceux de 10,2 et 11,0 eV · les trois |
+| 19 | `montee` P | Photons de 5,0 ; 10,2 ; 11,0 eV | ✓ le photon de 10,2 eV seulement · ceux de 10,2 et de 11,0 eV · les trois photons, l'un ou l'autre |
 | 20 | `absorption` Q | Les traits qui manquent sont… | ✓ aux places des raies de la lampe · entre les raies de la lampe · à des places au hasard |
-| 21 | `lampadaire` Q | Pour une lumière plus violette | ✓ d'une transition plus grande · d'une transition plus petite · de plus d'atomes à la fois |
+| 21 | `lampadaire` Q | Pour une lumière plus violette | ✓ une transition de plus grande énergie · une transition de plus petite énergie · un plus grand nombre d'atomes de gaz |
 | | **4. Au bac** | | |
 | 22 | `pc15` Q | PC 2015 N, question 3 : les quatre choix du sujet, dans son ordre | 1,17.10⁻⁴⁸ · ✓ 3,75.10⁻¹⁹ · 35,7.10⁻¹⁹ · 3,75.10⁻²⁸ |
-| 23 | `sm13-a` Q, puis rédigé | SM 2013 R, question 1 : le premier geste | ✓ l'énergie de l'atome après absorption · la longueur d'onde du photon · la fréquence du photon |
+| 23 | `sm13-a` Q, puis rédigé | SM 2013 R, question 1 : le premier geste | ✓ l'énergie qu'aurait l'atome après · la longueur d'onde du photon · la fréquence du photon |
 | 24 | `sm13-d` Q | Le photon de 1,51 eV | ✓ non absorbé, l'atome reste à n = 1 · absorbé, l'atome passe à n = 3 · absorbé, l'atome reste à n = 1 |
 | 25 | `sm13-b` N | Question 2, λ de 2 → 1 | 122 nm ; 91 (13,6 seul) ; 73 (somme) ; 366 (3,39 seul) ; mètres |
 | 26 | `sm13-c` N | Question 3 : ΔE pour 489 nm | 2,54 eV ; joules |
 | 27 | `sm13-e` Q | m et n | ✓ 4 et 2 · 3 et 2 · 4 et 1 · 2 et 4 |
 | 28 | `bac-redige` | SM 2017 N, 2-1 et 2-2, sur 1 point | 4 lignes de 0,25 |
 | | **5. Retour et bilan** | | |
-| 29 | `retour` Q | L'hydrogène n'émet que certaines couleurs parce que… | ✓ ses écarts d'énergie sont fixés · le prisme arrête les autres · l'électron tourne toujours pareil |
+| 29 | `retour` Q | L'hydrogène n'émet que certaines couleurs parce que… | ✓ ses écarts d'énergie sont fixés · le prisme arrête les autres couleurs · son électron n'a qu'une vitesse |
 | 30 | `fin` | | phrase forte : « L'énergie de l'atome est un escalier, pas une rampe. » (dite en 29) |
 
 `rappel` : 18/30, 60 %. Bandeaux : « Sujet PC » (22), « Tombé en SM » (23 à 28).
@@ -143,13 +143,13 @@ l'atome de néon. La radiation de longueur d'onde λ = 633nm émise par le laser
 
 ## 7. Exercices générés
 
-Tolérance 2 %. Rejet : leurre à moins de 4 %. Données toujours fournies.
+Tolérance 2 % pour un calcul, 5 nm pour une lecture sur le spectre. Un piège trop proche de la réponse est retiré. Données toujours fournies.
 
 | # | id | Niveau | Tirage et réponse | Capacités |
 |---|---|---|---|---|
 | 1 | `at-cours` | R, 1 | forces : expression, sens, effet d'une distance multipliée ; ce que Newton prévoit et ce qu'on observe | 1.4.6.1, 3 |
 | 2 | `at-planck` | R, 1 | λ donnée : ν, E en joules, E en électronvolts | 1.4.6.4 |
-| 3 | `at-transition` | R, 2 | diagramme de l'hydrogène : ΔE, λ, domaine | 1.4.6.4, 5 |
+| 3 | `at-transition` | R, 2 | diagramme de l'hydrogène, montée ou descente : émission ou absorption, ΔE, λ, domaine | 1.4.6.4, 5 |
 | 4 | `at-photon` | P, 2 | un photon, un atome dans l'état fondamental : énergie atteinte, absorbé ou non, vers quel niveau | 1.4.6.2 |
 | 5 | `at-identifier` | P, 3 | λ mesurée, hydrogène ou néon : ΔE en eV, puis les deux niveaux | 1.4.6.4, 5 |
 | 6 | `at-spectre` | E, 2 | un spectre gradué, brillant ou sombre : lire λ, calculer ΔE, dire si le gaz peut être de l'hydrogène | 1.4.6.4, 5 |
@@ -171,3 +171,11 @@ Tolérance 2 %. Rejet : leurre à moins de 4 %. Données toujours fournies.
 - **Ajouté** : `satellite` (rappel propre), `sav-lumiere`, `lambda-calc`, `bac-redige`.
 - **« Calculer » se tape** : `descente`, `lambda-calc`, `sm13-b`, `sm13-c`.
 - **Ôté** : h·c = 1240 eV·nm (ni programme, ni sujets) ; « ce qui se passe en PC » (la capacité est la même) ; niveaux du sodium et du mercure.
+
+## 10. Changements après les relectures
+
+- **Science** : « l'énergie exacte » vaut pour passer d'un niveau à un autre (au-dessus de 0 eV, l'électron est arraché) ; le prisme dévie vers sa base ; « une partie des atomes »
+  est au niveau 2, pas « beaucoup » ; la distance de 5,3·10⁻¹¹ m est écrite ; *r* et *v* du satellite sont définis ; la bande va de 400 à 800 nm, comme dans `lumiere`.
+- **Nombres tapés** : une unité fausse n'est plus acceptée ; une bonne valeur en joules et un arrondi trop court sont reconnus.
+- **Exercices** : la question de sens ne se devine plus (deux paires d'options opposées) ; montées et descentes ; « aucune des deux raies » peut être juste ; les raies d'un autre gaz ne tombent plus sur les graduations.
+- **Écran** : « Rejouer l'étape » ne recouvre plus la bande ni le bilan à l'ordinateur.

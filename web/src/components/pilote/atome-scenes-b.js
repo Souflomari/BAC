@@ -36,7 +36,7 @@ export function scenesB(ctx, O, FIN) {
 
   scene("niveaux", {
     p: { jeu: "hydro", tit: "", sub: "", lv: 6, v: 1, ze: 1, fl: "", kf: 0, ac: -1, ph: "", kp: 0, bd: 0, bg: "vide", bk: 0, ba: -1, pa: 0, pb: 0, pk: 0 },
-    build(g) { this.ti = titre(g, "", ""); this.ti.S.classList.add("sous-titre"); this.dyn = E("g", {}, g); this.bdG = E("g", {}, g); this.bd = bande(ctx, O, this.bdG, { x0: X0, x1: X1, y: 628, h: 56 }); this.cle = null; },
+    build(g) { this.ti = titre(g, "", ""); this.ti.S.classList.add("sous-titre"); this.dyn = E("g", {}, g); this.bdG = E("g", {}, g); this.bd = bande(ctx, O, this.bdG, { x0: X0, x1: X1, y: 590, h: 56 }); this.cle = null; },
     monter(p) {
       const d = this.dyn, J = JEUX[p.jeu]; d.textContent = ""; this.J = J;
       this.zG = E("g", {}, d);
@@ -63,7 +63,7 @@ export function scenesB(ctx, O, FIN) {
         const f = fleche(d, ok ? "a" : "dim", 6, ok ? "" : "12 9"), y1 = J.niv[0].y;
         const t = lab(d, x, y1 + 42, `${fr(e, Math.abs(e * 10 - Math.round(e * 10)) > 1e-6 ? 2 : 1)} eV`, "nw-s s-ink", "middle");
         // le verdict se lit sous l'énergie, ou à sa suite quand il n'y a qu'un photon : près de la flèche, il croisait la voisine
-        const mot = ok ? "absorbé" : "refusé", c = P.length === 1 ? lab(d, x + 62, y1 + 42, `: ${mot}`, "nw-s s-ink", "start") : lab(d, x, y1 + 80, mot, "nw-s s-ink", "middle");
+        const mot = ok ? "absorbé" : "refusé", c = P.length === 1 ? lab(d, x + 54, y1 + 42, `: ${mot}`, "nw-s s-ink", "start") : lab(d, x, y1 + 80, mot, "nw-s s-ink", "middle");
         return { f, x, y1, y, t, c };
       });
       this.at = E("circle", { cx: 640, r: 15, class: "s-ink" }, d);
@@ -90,7 +90,7 @@ export function scenesB(ctx, O, FIN) {
     build(g) {
       titre(g, "Ce que tu as compris", "");
       this.items = FIN.map((l, i) => {
-        const gg = E("g", {}, g), y = 132 + i * 98;
+        const gg = E("g", {}, g), y = 122 + i * 92;   // la dernière ligne reste au-dessus de « Rejouer l’étape »
         lab(gg, 56, y + 8, String(i + 1), "nw-g s-ink", "start"); lab(gg, 100, y, l[0], "nw-l s-ink", "start"); lab(gg, 100, y + 38, l[1], "nw-s s-c", "start");
         return gg;
       });
