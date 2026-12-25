@@ -389,8 +389,8 @@ const STEPS = [
   text: [`Le parfumeur veut garder la même quantité finale, ${ne} mol, mais l’avoir plus tôt.`, 'Pour cela, il va…'],
   verifie: { reveal: [{ p: { rang: 1 }, d: 1600 }], ...VF([
     ['chauffer et ajouter un catalyseur', true, 'Oui : ces deux gestes raccourcissent l’attente sans toucher au palier.'],
-    ['doubler l’alcool et retirer l’eau', false, 'Ces deux gestes changent le palier ; on cherche ceux qui le gardent.', 'Cherche les gestes qui ont gardé le même palier.'],
-    ['chauffer et retirer l’eau à mesure', false, 'Retirer l’eau change le palier ; on cherche des gestes qui le gardent.', 'Sur sa courbe, la quantité d’ester finissait-elle au même niveau ?']]),
+    ['doubler l’alcool et enlever l’eau', false, 'Ces deux gestes changent le palier ; on cherche ceux qui le gardent.', 'Cherche les gestes qui ont gardé le même palier.'],
+    ['enlever l’eau et ajouter un catalyseur', false, 'Enlever l’eau change le palier ; on cherche des gestes qui le gardent.', 'Quand on enlève l’eau, la quantité d’ester finit-elle au même niveau ?']]),
     apres: { html: '<p><b>Deux gestes font arriver plus tôt au même palier : chauffer, ajouter un catalyseur.</b></p><p class="small">Deux autres font aller plus loin : un réactif en excès, l’eau enlevée. Voilà la réponse à l’énigme.</p>' } } },
 
 /* ===== 6. au bac ===== */

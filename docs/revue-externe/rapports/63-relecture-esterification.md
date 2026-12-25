@@ -581,7 +581,8 @@ Faite sur la branche fusionnée, écrans regardés à 360 × 800, clair et sombr
 
 - Les dix bloquants et les 53 points à corriger du tour 1, puis le bloquant et les trois points du tour 2 : par la chaîne.
 - plus-vite-plus-loin : les titres paraissent une fois les cartes posées ; la bonne option est « chauffer et ajouter un
-  catalyseur » ; la question se réduit à « Pour cela, il va… ».
+  catalyseur » ; la question se réduit à « Pour cela, il va… », et les trois options
+  prennent les mots des cartes, le catalyseur dans un leurre aussi.
 - Exercice 6 : un produit ajouté l'est à partir de 30 % de la quantité de départ.
 - catalyseur-pari : l'étiquette dit « en trait plein : avec acide sulfurique », comme la légende des deux autres courbes.
 - retour : « en quelques jours ». curseur : 90 % affichés suffisent, et la consigne dit « Atteins 90 % ».
