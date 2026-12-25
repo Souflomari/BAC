@@ -51,8 +51,8 @@ export function scenesA(ctx, O) {
           if (c.tete) fx(gg, c.x1, Y1 - 36, c.tete, "ep-n s-ink", "end");
           if (c.eff) val.push(fx(gg, c.x1, Y1 - 36, c.eff, "ep-n s-a", "end"));
           const S = [...c.L.map(pts), ...(c.P || [])], tr = S.map((_, i) => E("polyline", { points: "", class: `${i || c.la ? "k-ink" : "k-a"} nofill`, "stroke-width": i ? 4 : 6, "stroke-linejoin": "round", "stroke-linecap": "round" }, gg));
-          if (c.dep != null) { E("circle", { cx: X(0), cy: Y(c.dep), r: 10, class: "s-ink" }, gg); if (!c.la) fx(gg, X(0) + 20, Y(c.dep) + (c.sous || -22), fr(c.dep), "ep-n s-ink"); }
-          if (c.fin != null) val.push(fx(gg, X(c.G), Y(c.fin) - 22, fr(c.fin), "ep-n s-a", "end"));
+          if (c.dep != null) { E("circle", { cx: X(0), cy: Y(c.dep), r: 10, class: "s-ink" }, gg); if (!c.la && !c.tete) fx(gg, X(0) + 20, Y(c.dep) + (c.sous || -22), fr(c.dep), "ep-n s-ink"); }
+          if (c.fin != null) val.push(fx(gg, X(c.G), Y(c.fin) - 22, `≈ ${fr(c.fin, 2)}`, "ep-n s-a", "end"));
           return { c, X, Y, S, tr, val };
         });
       }
@@ -104,7 +104,7 @@ export function scenesA(ctx, O) {
       const p = this.p; this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0);
       this.bo.forEach((b, i) => { setFx(b.t, i < Math.round(this.h[this.h.length - 1] * 10) ? "B" : "b"); show(b.o, i === p.tire ? 1 : 0); });
       const h = this.h; this.li.setAttribute("points", h.map((v, k) => `${XU(k)},${f1(YU(v))}`).join(" "));
-      this.pt.forEach(({ c, t }, k) => { const v = h[k]; show(c, v == null ? 0 : 1); show(t, v == null ? 0 : 1); if (v == null) return; c.setAttribute("cy", f1(YU(v))); t.setAttribute("y", f1(YU(v) - 18)); setFx(t, fr(v)); });
+      this.pt.forEach(({ c, t }, k) => { const v = h[k]; show(c, v == null ? 0 : 1); show(t, v == null ? 0 : 1); if (v == null) return; c.setAttribute("cy", f1(YU(v))); const bas = v > 0 && (h[k + 1] > v || (k === 5 && h[4] > v)); t.setAttribute("y", f1(bas ? Math.min(YU(v) + 40, 636) : YU(v) - 18)); setFx(t, fr(v)); });
       this.co.forEach((L, i) => L.forEach((c) => show(c, clamp(p.col * 3 - i, 0, 1)))); this.ori.forEach((c) => show(c, p.ori));
       this.al.forEach(({ q, gg }) => { show(q, 1 - p.al * 2); show(gg, p.al * 2 - 1); });
     },

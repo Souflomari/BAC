@@ -46,3 +46,7 @@
 .pilote[data-pilote="evolution-populations"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
 .pilote[data-pilote="evolution-populations"] .apres p { margin: 0 0 8px; }
 .pilote[data-pilote="evolution-populations"] .ep-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+
+/* recommencer le tirage : un lien discret, à la place du bouton une fois les cinq générations tirées */
+.pilote[data-pilote="evolution-populations"] .ep-refaire { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pilote[data-pilote="evolution-populations"] .ep-refaire[hidden] { display: none; }

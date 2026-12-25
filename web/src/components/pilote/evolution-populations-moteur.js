@@ -28,8 +28,9 @@ const FIN = [
 const MOUCHES = ["Les individus à ailes vestigiales sont incapables de voler pour atteindre la nourriture", "La mort des individus à ailes vestigiales", "Diminution de la capacité de reproduction de ces individus et par conséquent la diminution de la transmission de l’allèle \" ailes vestigiales \"", "Diminution de la fréquence du phénotype \"ailes vestigiales\""];
 const CHAINES = {
   clairs: { vide: 2, M: ["sur un tronc noirci, le papillon clair se voit", "les oiseaux en mangent davantage", "les clairs laissent moins de descendants", "l’allèle « clair » est moins transmis", "sa fréquence diminue"] },
-  elephants: { M: ["Création du parc", "arrêt de braconnage des éléphants avec défenses", "avantage pour la nutrition et la reproduction sexuée", "augmentation du nombre des individus avec défenses et diminution des individus sans défenses"] },
-  mouches: { M: MOUCHES },
+  // des mots courts dans les cases : au téléphone, la scène rétrécit ; les mots du corrigé sont dans le panneau
+  elephants: { M: ["création du parc", "fin du braconnage", "avec défenses : plus de petits", "sans défenses : plus rares"] },
+  mouches: { M: ["n’atteignent pas la nourriture", "meurent", "transmettent moins leur allèle", "leur phénotype devient plus rare"] },
 };
 
 /* ---------- les énoncés, mot pour mot ---------- */
@@ -117,9 +118,9 @@ const STEPS = [
 { cle: "derive", beat: 4, scene: "generations", set: GE("derive", `${PETITE} individus`, ETUDE), sujet: "une petite population sans avantage",
   text: [`Vingt individus seulement. Aucun phénotype n’est avantagé. Ni mutation, ni migration. f(B) = ${fr(P0)}.`, { t: "Que fait f(B) en dix générations ?", fort: true }],
   pari: { reveal: [{ p: { a: 1 }, d: 2200 }, { p: { b: 1 }, d: 2200, w: 500 }], ...BET([
-    ["Elle reste à 0,7", "Ce serait vrai dans une très grande population. Ici, elle bouge sans raison visible."],
+    ["Elle reste à 0,7", "Dans une très grande population, elle bougerait à peine. Ici, elle bouge beaucoup, et sans raison visible."],
     ["Elle monte peu à peu", "Elle peut monter, mais aussi descendre : regarde les cinq tracés."],
-    ["Son sens est imprévisible", "Oui : cinq populations, cinq histoires.", 1]]),
+    ["Elle varie au hasard", "Oui : cinq populations, cinq histoires.", 1]]),
     apres: { html: "Chaque tracé est une population de vingt individus. Le hasard choisit quels gamètes passent à la génération suivante. C’est la [[derive-genetique|dérive génétique]]." } } },
 { cle: "tirage", beat: 4, scene: "urne", set: { jeu: "gam", tire: -1, col: 0, ori: 0, al: 0, ti: "L’urne des gamètes", su: "" }, ctl: "tirage", needLabel: "Tire tes cinq générations", sujet: "tirer des gamètes au hasard",
   text: ["À toi d’être le hasard. L’urne montre les gamètes possibles. Un gamète tiré est remis dans l’urne.", "Dix gamètes font cinq individus : la génération suivante. L’urne prend alors leur fréquence.", { t: "Tire cinq générations.", fort: true }] },
@@ -148,7 +149,7 @@ const STEPS = [
     ["Le produit a créé l’allèle de résistance", false, "Tu as cru que le milieu crée l’allèle utile. Il ne fait que trier ce qui existe déjà.", "Sur les boîtes des Lederberg, quand la résistance est-elle apparue ?"]]),
     apres: { html: "Ici, un seul sens, et une raison dans le milieu : c’est la sélection. La dérive n’a ni l’un ni l’autre." } } },
 { cle: "goulot", beat: 5, scene: "barres", set: { ap: 0, ti: "Six allèles d’un même gène", su: "fréquences, population d’étude" }, sujet: "la diversité après une catastrophe",
-  text: ["Une population de 20 000 individus. Une catastrophe laisse vingt survivants, pris au hasard.", "Bien plus tard, la population compte de nouveau 20 000 individus.", { t: "Et ses allèles ?", fort: true }],
+  text: ["Une population de 20 000 individus. Une catastrophe laisse vingt survivants, pris au hasard.", "Bien plus tard, la population compte de nouveau 20 000 individus.", { t: "Que sont devenus ses six allèles ?", fort: true }],
   pari: { reveal: [{ p: { ap: 1 }, d: 1100 }], ...BET([
     ["Les six sont revenus avec l’effectif", "L’effectif est revenu, pas les allèles. Personne ne pouvait les transmettre."],
     ["Les allèles perdus manquent toujours", "Oui : on ne transmet que ce qu’on porte.", 1],
@@ -161,7 +162,7 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { a: 1 }, d: 2600 }, { p: { val: 1 }, d: 600 }], ...VF([
     ["La dérive a fait monter l’allèle", true, "Oui : dans une petite population, un allèle peut monter sans aucun avantage."],
     ["Le typhon l’a fait muter chez d’autres", false, "Tu as cru qu’un événement crée l’allèle. Une mutation est rare, et elle ne dépend pas d’un typhon.", "Un typhon change-t-il l’ADN des gens ?"],
-    ["Les malades ont eu plus de petits", false, "Tu as cherché un avantage. Voir mal n’aide ni à survivre ni à se reproduire.", "Quel avantage donnerait cette maladie ?"]]),
+    ["Les malades ont eu plus d’enfants", false, "Tu as cherché un avantage. Voir mal n’aide ni à survivre ni à se reproduire.", "Quel avantage donnerait cette maladie ?"]]),
     apres: { html: `<p><b>Voilà ta réponse à l’énigme : le hasard, deux fois.</b> Il a choisi les survivants, puis il a pu faire monter l’allèle. Le plus souvent, un allèle aussi rare se perd.</p>${volet("Ce qu’on ne sait pas", "<p>Le trajet exact de la fréquence : la courbe est un calcul, pas une mesure. Les chercheurs pensent qu’un seul survivant, le chef de l’île, portait m.</p><p>Ses descendants se sont unis entre eux. Cela aussi augmente le nombre de malades, sans changer f(m).</p>")}` } } },
 
 /* ===== 6. la migration ===== */
@@ -171,7 +172,7 @@ const STEPS = [
     [fr(ILE.p0), "Chaque arrivée apporte surtout des B. L’île ne peut pas rester là."],
     [fr((ILE.p0 + ILE.pc) / 2), "La moyenne se ferait entre deux populations de même taille qui échangent autant. Ici, le continent ne change pas."],
     [fr(ILE.pc), "Oui : le continent ne bouge pas, donc c’est l’île qui le rejoint.", 1]]),
-    apres: { html: `<p>Dès la première génération : 0,9 × ${fr(ILE.p0)} + 0,1 × ${fr(ILE.pc)} = ${fr(ILE.L[1])}. Au bac, c’est une « migration unidirectionnelle », dans le « modèle insulaire ».</p>${volet("L’item du bac (SM-A 2022 R, II-3)", "<p>La réponse du corrigé est b : « un changement de la structure génétique de la population \"île\" (de petit effectif) ».</p><p>La suggestion c parle de « fréquences alléliques homogènes » entre les deux. Le corrigé ne la retient pas. Coche ce que la migration fait à coup sûr : elle change l’île.</p>")}` } } },
+    apres: { html: `<p>À la génération suivante, 9 habitants sur 10 sont de l’île, et 1 sur 10 vient du continent : 0,9 × ${fr(ILE.p0)} + 0,1 × ${fr(ILE.pc)} = ${fr(ILE.L[1])}. Au bac, c’est une « migration unidirectionnelle », dans le « modèle insulaire ».</p>${volet("L’item du bac (SM-A 2022 R, II-3)", "<p>La réponse du corrigé est b : « un changement de la structure génétique de la population \"île\" (de petit effectif) ».</p><p>La suggestion c parle de « fréquences alléliques homogènes » entre les deux. Le corrigé ne la retient pas. Coche ce que la migration fait à coup sûr : elle change l’île.</p>")}` } } },
 { cle: "fondateurs", beat: 6, scene: "table", tag: T_SMA22, set: TB("fondateurs"), sujet: "l’effet fondateur",
   text: ["Huit oiseaux, poussés par une tempête, arrivent sur une île vide. Eux seuls la peupleront.", { t: "« L’effet fondateur est un phénomène de : »", fort: true }],
   pari: { label: "Réponds", fixe: true, ...VF([
@@ -186,7 +187,7 @@ const STEPS = [
     ["à droite", true, "Oui : trois îles, trois histoires différentes. Rien de commun ne les pousse."],
     ["à gauche", false, "Trois îles montent ensemble, presque du même pas. Le hasard seul ne le ferait presque jamais.", "Le hasard donnerait-il trois tracés presque pareils ?"],
     ["dans les deux", false, "Tu as vu que f(B) change partout. Compare le sens des tracés, dans chaque cadre.", "Dans quel cadre les trois tracés se ressemblent-ils ?"]]),
-    apres: { html: volet("Quatre questions pour nommer le facteur", "<ol class=\"ep-ol\"><li>Un allèle apparaît ? Mutation.</li><li>Des individus arrivent ? Migration.</li><li>Un phénotype est avantagé, et le milieu dit pourquoi ? Sélection naturelle.</li><li>Très peu d’individus, et aucun avantage ? Dérive génétique.</li></ol>") } } },
+    apres: { html: "<p>À gauche, une raison commune fait monter B dans les trois îles : une sélection.</p>" + volet("Quatre questions pour nommer le facteur", "<ol class=\"ep-ol\"><li>Un allèle apparaît ? Mutation.</li><li>Des individus arrivent ? Migration.</li><li>Un phénotype est avantagé, et le milieu dit pourquoi ? Sélection naturelle.</li><li>Très peu d’individus, et aucun avantage ? Dérive génétique.</li></ol>").replace("<details", "<details open") } } },
 
 /* ===== 7. l'espèce ===== */
 { cle: "espece", beat: 7, scene: "table", set: TB("mulet"), sujet: "le critère décisif de l’espèce",
@@ -210,15 +211,15 @@ const STEPS = [
   pari: { label: "Réponds", ...VF([
     [`Il monte de ${L69} % à ${L89} % de 1969 à 1989, puis baisse à ${L93} % en 1993`, true, "Oui : le sens, les dates, les valeurs. Et les deux périodes."],
     [`Il monte de ${L69} % à ${L89} % de 1969 à 1989, car les chasseurs visent les défenses`, false, "« Car » : c’est déjà une explication. Elle vient à la question suivante. Et il manque 1993.", "Cette phrase dit-elle ce qu’on voit, ou pourquoi ?"],
-    [`Il augmente de ${L69} % à ${L93} % entre 1969 et 1993, toujours dans le même sens`, false, "Tu as sauté 1989. Entre 1989 et 1993, le pourcentage baisse.", "Lis les trois colonnes : le sens est-il toujours le même ?"]]),
+    [`Il monte de ${L69} % à ${L93} % entre 1969 et 1993, sans rien d’autre à dire`, false, "Tu as sauté 1989. Entre 1989 et 1993, le pourcentage baisse.", "Lis les trois dates : le sens est-il toujours le même ?"]]),
     apres: { html: `Le corrigé (0,25 pt par ligne) :${cite("« De 1969 à 1989 : le nombre d’éléphants dans la population a diminué de 35000 à 2500 et le pourcentage des femelles sans défenses a augmenté de 10 à 38. »", "« De 1989 à 1993 : le nombre d’éléphants dans la population a augmenté de 2500 à 6000 et le pourcentage des femelles sans défenses a diminué de 38 à 29 »")}` } } },
-{ cle: "bac-chaine", beat: 8, scene: "chaine", tag: T_SMA23, set: { jeu: "elephants", n: 2, plein: 0, ti: "Après la création du parc", su: "la chaîne du corrigé" }, sujet: "expliquer par une chaîne",
+{ cle: "bac-chaine", beat: 8, scene: "chaine", tag: T_SMA23, set: { jeu: "elephants", n: 2, plein: 0, ti: "Après la création du parc", su: "" }, sujet: "expliquer par une chaîne",
   text: [`Question 1-b : « Expliquez ». Après 1989, la chasse s’arrête. Le pourcentage de femelles sans défenses baisse de ${L89} à ${L93}.`, { t: "Si les défenses n’apportaient aucun avantage, que ferait-il ?", fort: true }], html: () => enonce("L’énoncé (exercice 3, question 1-b)", `${E23}<p>« Expliquez l’évolution du pourcentage des femelles sans défense dans la population après la création du parc puis déduisez le facteur responsable de cette évolution. (1pt) »</p>`),
   pari: { label: "Réponds", reveal: [{ p: { n: 4 }, d: 1800 }], ...VF([
     ["il resterait à peu près stable", true, "Oui : sans tri, la fréquence bouge peu. S’il baisse, c’est que les défenses avantagent."],
     ["il continuerait de monter", false, "Il montait à cause de la chasse. La chasse est finie.", "Qu’est-ce qui le faisait monter avant 1989 ?"],
     ["il redescendrait quand même", false, "Sans avantage, rien ne ramène la fréquence en arrière.", "Quelle force la ferait redescendre ?"]]),
-    apres: { html: "<p>Le sujet donne l’avantage : la nourriture et la reproduction. <b>N’oublie jamais le maillon « reproduction ».</b></p><p>Le facteur, chez le corrigé : « la sélection naturelle ».</p>" } } },
+    apres: { html: "<p>Le sujet donne l’avantage : la nourriture et la reproduction. <b>N’oublie jamais le maillon « reproduction ».</b></p><p>Le facteur, chez le corrigé : « la sélection naturelle ».</p>" + volet("La chaîne, dans les mots du corrigé", cite("« Création du parc → arrêt de braconnage des éléphants avec défenses → avantage pour la nutrition et la reproduction sexuée → augmentation du nombre des individus avec défenses et diminution des individus sans défenses »")) } } },
 { cle: "bac-addo", beat: 8, scene: "table", tag: T_SMA23, set: TB("addo"), sujet: "nommer le facteur et le prouver",
   text: ["Une autre population, protégée elle aussi. Mais ici, le pourcentage de femelles sans défenses monte.", { t: "Quel facteur, et quelle donnée le montre ?", fort: true }], html: () => enonce("L’énoncé (exercice 3, donnée 2)", `<p>« En Afrique du Sud, dans la région Addo ; entre 1919 et 1920 la chasse intensive a réduit la population d’éléphants à 11 individus dont la moitié sans défenses. La création d’un parc naturel en 1931 a permis la protection de cette population et l’augmentation du nombre d’éléphants à 400 individus en 2015. »</p><p>« 4. En vous basant sur les données de l’exercice, expliquez l’évolution de la structure génétique de la population du parc Addo. (1.25 pt) »</p>`),
   pari: { label: "Réponds", ...VF([
@@ -233,7 +234,7 @@ const STEPS = [
     ["Elle diminue de 0,8 à 0,1, car ces mouches ne peuvent pas voler", false, "« Car » : tu expliques déjà. Cela vient à la question suivante.", "Est-ce ce que montre la courbe, ou sa cause ?"],
     ["Elle diminue vite avant la 10ᵉ génération, puis de plus en plus lentement", false, "Le sens est juste, mais il manque les valeurs. Lis-les sur l’axe.", "Quels nombres peux-tu lire sur l’axe ?"]]),
     apres: { html: `Le corrigé (0,25 pt) :${cite("« On observe que la fréquence du phénotype ailes vestigiales diminue au fil des générations. Elle passe de 0,8 (la 1ère génération) à 0,1 (la 50ème génération) »")}` } } },
-{ cle: "seul-chaine", beat: 8, scene: "chaine", tag: T_SVT22, set: { jeu: "mouches", n: 0, plein: 0, ti: "La chaîne des mouches à ailes courtes", su: "" }, ctl: "ordre", needLabel: "Termine la chaîne", sujet: "remettre une chaîne en ordre",
+{ cle: "seul-chaine", beat: 8, scene: "chaine", tag: T_SVT22, set: { jeu: "mouches", n: 0, plein: 0, ti: "Les mouches à ailes courtes", su: "" }, ctl: "ordre", needLabel: "Termine la chaîne", sujet: "remettre une chaîne en ordre",
   text: ["La nourriture pend en hauteur. Des ailes vestigiales sont trop petites pour voler.", { t: "Construis la chaîne du corrigé, maillon par maillon.", fort: true }] },
 { cle: "seul-synthese", beat: 8, scene: "table", tag: "SM-A, 2026 normale", set: TB("palu"), sujet: "deux sélections opposées",
   text: ["La drépanocytose abrège la vie des HbS//HbS : sélection négative sur HbS. Le paludisme est une infection mortelle ; voici qui il touche.", { t: "Quelle sélection le paludisme exerce-t-il ?", fort: true }], html: () => enonce("La question 5 (exercice 3)", "<p>« 5. En vous basant sur les données précédentes, montrez l’effet de la mutation et de la sélection naturelle exercé par la drépanocytose et le paludisme sur la structure génétique des populations de l’Afrique. (1.5 pt) »</p>"),
@@ -253,13 +254,13 @@ const STEPS = [
       { t: "J’ai écrit que les souris brunes sont moins visibles pour les chats.", p: 0.25 },
       { t: "J’ai écrit qu’elles sont donc moins mangées, et qu’elles restent nombreuses.", p: 0.25 },
       { t: "J’ai nommé le facteur : la sélection naturelle.", p: 0.25 }],
-    note: "Le corrigé donne 0,5 pt par couleur et 0,25 pt au facteur. Le partage en deux de chaque 0,5 est le nôtre. Il ajoute : sélection favorable pour les brunes, défavorable pour les jaunes. Si tu as aussi écrit que les brunes se reproduisent davantage, c’est juste." } },
+    note: "Le corrigé donne 0,5 pt par couleur et 0,25 pt au facteur. Le partage en deux de chaque 0,5 est le nôtre. Il ajoute : sélection favorable pour les brunes, défavorable pour les jaunes. Si tu as aussi écrit que les brunes se reproduisent davantage, c’est juste. Les brunes baissent aussi, de 31 à 22, mais bien moins que les jaunes." } },
 
 /* ===== 9. bilan ===== */
 { cle: "fin", beat: 9, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 2800, w: 300 }],
   text: ["À Pingelap, l’allèle m n’avantageait personne. Chez vingt survivants, le hasard peut suffire à le rendre fréquent."], html: () => finHTML() },
 ];
-STEPS.forEach((st) => { if (st.scene !== "end" && st.d == null) st.d = 1; if (st.ctl === "calc") st.need = () => !!(S.epCalc[st.cle] && S.epCalc[st.cle].ok); if (st.ctl === "tirage") st.need = () => S.epTir.length > 5; if (st.ctl === "ordre") st.need = () => S.epOrd.pose.length >= MOUCHES.length; });
+STEPS.forEach((st) => { if (st.scene !== "end" && st.d == null) st.d = 1; if (st.ctl === "calc") st.need = () => !!(S.epCalc[st.cle] && S.epCalc[st.cle].ok); if (st.ctl === "tirage") st.need = () => S.epTir.length > 5 || S.epTirFait; if (st.ctl === "ordre") st.need = () => S.epOrd.pose.length >= MOUCHES.length; });
 
 /* ---------- les mots ---------- */
 const mots = {
@@ -288,12 +289,12 @@ const CALC = {
 };
 
 /* ---------- l'état des contrôles ---------- */
-const neuf = () => { S.epCalc = {}; S.epTir = [P0]; S.epOrd = { pose: [], ko: [] }; };
+const neuf = () => { S.epCalc = {}; S.epTir = [P0]; S.epTirFait = false; S.epOrd = { pose: [], ko: [] }; };
 neuf();
 let jeton = 0, minuteur = 0;
 const calme = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const versSuivant = () => { const n = $("#next"); if (n) n.focus({ preventScroll: true }); };
-const FAUX = ["les ailes des drosophiles raccourcissent à force de ne pas servir", "Les mouches naissent ainsi. Leurs ailes ne changent pas pendant leur vie."];
+const FAUX = ["Les ailes des drosophiles raccourcissent à force de ne pas servir", "Les mouches naissent ainsi. Leurs ailes ne changent pas pendant leur vie."];
 const ORDRE = [2, 4, 0, 3, 1], AIDE = ["Pars de ce que le milieu demande aux mouches.", "Elles n’atteignent pas la nourriture. Que leur arrive-t-il ?", "Une mouche morte ne se reproduit plus. Écris-le.", "Finis par ce que montre la courbe."];
 
 const CTL = {
@@ -308,7 +309,7 @@ const CTL = {
         const brut = inp.value.replace(/^[^=]*=/, "").replace(/\.\s*$/, "").trim(), pc = /%\s*$/.test(brut), v = lireNombre(brut.replace(/%\s*$/, "")) / (pc ? 100 : 1);
         if (!Number.isFinite(v)) { fb.innerHTML = ty(`Écris un nombre, par exemple ${K.ex}.`); return; }
         if (proche(v, K.val, { abs: K.abs })) { c.ok = true; c.val = inp.value; ctx.memoriser(); fb.innerHTML = ty(`Oui. ${K.bon}`); fini(); versSuivant(); }
-        else { c.essais++; ctx.memoriser(); const p = K.pieges.find(([x]) => proche(v, x, { abs: K.abs })); fb.innerHTML = ty(`<b>Pas tout à fait.</b> ${p ? p[1] : K.sinon}`); }
+        else { c.essais++; ctx.memoriser(); const p = pc && proche(v * 100, K.val, { abs: K.abs }) ? [0, "Le nombre est bon, mais ce n’est pas un pourcentage. Enlève le signe %."] : K.pieges.find(([x]) => proche(v, x, { abs: K.abs })); fb.innerHTML = ty(`<b>Pas tout à fait.</b> ${p ? p[1] : K.sinon}`); }
         ctx.voir(fb);
       };
       ok.addEventListener("click", tester);
@@ -318,11 +319,12 @@ const CTL = {
   },
   // l'élève est le hasard : dix gamètes par génération, tirés avec remise ; l'urne prend la nouvelle fréquence
   tirage: {
-    html: () => `<div class="ctl"><button type="button" class="ctl-btn" id="eptire">Tirer dix gamètes</button></div><p class="ctl-note" id="epdit" aria-live="polite"></p>`,
+    html: () => `<div class="ctl"><button type="button" class="ctl-btn" id="eptire">Tirer dix gamètes</button><button type="button" class="ep-refaire" id="eprefaire" hidden>Recommencer le tirage</button></div><p class="ctl-note" id="epdit" aria-live="polite"></p>`,
     init() {
       const sc = scenes.urne, b = $("#eptire"), dit = $("#epdit"), H = S.epTir;
-      const bilan = () => { const v = H[H.length - 1]; return `<b>Ta population est à f(B) = ${fr(v)}.</b> ${v === P0 ? "Elle est revenue à son départ, par hasard." : "Rien ne la poussait dans ce sens."} Un autre élève aura une autre courbe. Le corrigé de 2023 appelle ce tirage « l’échantillonnage aléatoire des gamètes ».`; };
-      const pose = () => { sc.h = H.slice(); sc.p.tire = -1; sc.render(); const fini = H.length > 5; b.disabled = fini; b.hidden = fini; };
+      const bilan = () => { const v = H[H.length - 1]; return `<b>Ta population est à f(B) = ${fr(v)}.</b> ${v === P0 ? "Elle est revenue à son départ, par hasard." : v === 0 || v === 1 ? "Un des deux allèles est perdu, par hasard." : "Rien ne la poussait dans ce sens."} Un autre élève aura une autre courbe. Le corrigé de 2023 appelle ce tirage « l’échantillonnage aléatoire des gamètes ».`; };
+      const pose = () => { sc.h = H.slice(); sc.p.tire = -1; sc.render(); const fini = H.length > 5; b.disabled = fini; b.hidden = fini; re.hidden = !fini; if (fini) S.epTirFait = true; }, re = $("#eprefaire");
+      re.addEventListener("click", () => { H.length = 1; ctx.memoriser(); pose(); dit.innerHTML = ty("L’urne est revenue à 7 gamètes B, 3 gamètes b."); b.focus({ preventScroll: true }); });
       pose(); dit.innerHTML = ty(H.length > 5 ? bilan() : H.length > 1 ? `Génération ${H.length - 1} : f(B) = ${fr(H[H.length - 1])}. Tire la suivante.` : "L’urne : 7 gamètes B, 3 gamètes b.");
       b.addEventListener("click", () => {
         if (H.length > 5) return; b.disabled = true; const mon = ++jeton, nB = Math.round(H[H.length - 1] * 10), tir = Array.from({ length: 10 }, () => Math.floor(Math.random() * 10));
@@ -341,7 +343,7 @@ const CTL = {
         const fini = Z.pose.length >= N, dit = $("#epdit"), pile = $("#epchx"); pile.before(dit);
         dit.innerHTML = ty(msg || (fini ? "<b>Ta chaîne est complète.</b>" : Z.pose.length ? "Et ensuite ?" : "Choisis le premier maillon."));
         pile.innerHTML = fini ? "" : ORDRE.filter((i) => !Z.pose.includes(i)).map((i) => `<button type="button" class="ctl-btn ep-choix" data-m="${i}"${Z.ko.includes(i) ? " disabled" : ""}>${ty(T[i])}</button>`).join("");
-        $("#epfin").innerHTML = fini ? ty(`<p>Chaque maillon vaut 0,25 pt. Le dernier 0,25 est pour le facteur :</p>${cite("« Le facteur responsable de la variation de la fréquence phénotypique des individus à ailes vestigiales est la sélection naturelle (sélection négative envers les individus à ailes vestigiales) »")}`) : "";
+        $("#epfin").innerHTML = fini ? ty(`<p>Dans les mots du corrigé :</p><ol class="ep-ol">${MOUCHES.map((m) => `<li>${m}</li>`).join("")}</ol><p>Chaque maillon vaut 0,25 pt. Le dernier 0,25 est pour le facteur :</p>${cite("« Le facteur responsable de la variation de la fréquence phénotypique des individus à ailes vestigiales est la sélection naturelle (sélection négative envers les individus à ailes vestigiales) »")}`) : "";
         const t = rate == null ? null : pile.querySelector(`[data-m="${rate}"]`); if (t) t.after(dit);
         pile.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => clic(+b.dataset.m)));
       };
@@ -359,17 +361,17 @@ const CTL = {
 /* ---------- la fin ---------- */
 function finHTML() {
   const P = [
-    [["chaine", "rappel"], "l’individu qui s’adapte, ou le milieu qui crée l’allèle utile", "« Compléter la chaîne »"],
-    [["fondateurs", "distinguer", "bac-addo"], "la dérive prise pour la sélection ou la migration", "« Quel facteur ? »"],
-    [["fixation"], "ce que la dérive fait aux allèles", "« Après un goulot »"],
-    [["espece", "definition"], "l’espèce et la population confondues", "« Espèce ou population »"],
-    [["bac-decrire", "seul-decrire"], "décrire et expliquer confondus", "« Décrire ou expliquer »"],
+    [["chaine", "rappel"], "l’individu qui s’adapte, ou le milieu qui crée l’allèle utile", "« Compléter la chaîne »", "le milieu trie, il ne crée pas l’allèle utile"],
+    [["fondateurs", "distinguer", "bac-addo"], "la dérive prise pour la sélection ou la migration", "« Quel facteur ? »", "reconnaître la dérive"],
+    [["fixation"], "ce que la dérive fait aux allèles", "« Après un goulot »", "ce que la dérive fait aux allèles"],
+    [["espece", "definition"], "l’espèce et la population confondues", "« Espèce ou population »", "distinguer l’espèce et la population"],
+    [["bac-decrire", "seul-decrire"], "décrire et expliquer confondus", "« Décrire ou expliquer »", "décrire d’abord, expliquer ensuite"],
   ];
   const { phrase } = ctx.bilan(), etat = P.map(([K]) => { const r = K.map((k) => ctx.juste(k)).filter((x) => x != null); return r.length ? r.every(Boolean) : null; });
   const rate = P.filter((_, i) => etat[i] === false).map(([, p, e]) => `<li>${p} : l’exercice ${e}.</li>`).join("");
   const r = ctx.rep("enigme"), ligne = r == null ? "" : r === 2 ? " À l’énigme, tu avais parié sur le hasard : c’était cela." : " À l’énigme, le rôle du hasard t’a surpris.";
   return ty(`<p class="ep-res">${phrase}${ligne}</p><a class="lien-exos" href="/pilote/evolution-populations/exercices">Faire les exercices →</a>`
-    + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${P.map(([, p], i) => `<li class="${etat[i] === true ? "ok" : etat[i] === false ? "ko" : ""}">${etat[i] === true ? "✓" : etat[i] === false ? "✗" : "·"} ${p}</li>`).join("")}</ul>`
+    + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${P.map(([, , , p], i) => `<li class="${etat[i] === true ? "ok" : etat[i] === false ? "ko" : ""}">${etat[i] === true ? "✓" : etat[i] === false ? "✗" : "·"} ${p}</li>`).join("")}</ul>`
     + `${rate ? `<div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${rate}</ol></div>` : ""}</details>`);
 }
 

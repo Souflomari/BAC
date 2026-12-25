@@ -29,7 +29,7 @@ export function scenesB(ctx, O, { FIN, CHAINES }) {
       cadre(320, ALLELES.map((a) => a[1]), "20 000 individus, avant", 0);
       cadre(630, APRES, "20 000 individus, bien plus tard", 1);
     },
-    render() { const p = this.p; this.T.set(p.ti, p.su); show(this.ap, p.ap); show(this.q, 1 - p.ap * 2); },
+    render() { const p = this.p; this.T.set(p.ti, p.su); show(this.ap, p.ap * 2 - 1); show(this.q, 1 - p.ap * 2); },
   });
 
   /* ============================== chaine ============================== */
