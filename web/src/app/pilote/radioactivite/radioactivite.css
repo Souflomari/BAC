@@ -13,6 +13,8 @@
 .pilote[data-pilote="radioactivite"] .saut { margin-top: 4px; }
 .pilote[data-pilote="radioactivite"] .saisie { display: flex; align-items: baseline; gap: 10px; font-size: 1.0625rem; }
 .pilote[data-pilote="radioactivite"] .saisie input { font: 1.0625rem var(--font-ui); padding: 10px 12px; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); width: min(16rem, 100%); }
+.pilote[data-pilote="radioactivite"] .saisie span { white-space: nowrap; }
+.pilote[data-pilote="radioactivite"] .saisie input { flex: 0 1 auto; min-width: 0; }
 .pilote[data-pilote="radioactivite"] .saisie input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
 .pilote[data-pilote="radioactivite"] .saisie input:disabled { color: var(--color-text-secondary); }
 .pilote[data-pilote="radioactivite"] .apres:empty { display: none; }

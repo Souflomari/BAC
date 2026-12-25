@@ -216,10 +216,11 @@ export function scenesA(ctx, O) {
       pts: [{ x: BAC20.x0, y: BAC20.y0, lab: `A(${BAC20.x0} ; ${ent(BAC20.y0)})` }],
       tans: [{ x0: BAC20.x0, y0: BAC20.y0, m: 0, dom: [0.8, 3.2], lab: "point d’inflexion", lx: 0.85, dy: 34, ancre: "start" }],
     },
-    // la figure ne marque pas le point : c'est la réponse à écrire
+    // le point ne paraît que lorsque l'élève compare sa copie : c'est la réponse à écrire
     bac19f: {
       titre: "Bac 2019, session normale", sous: "Problème, question 4", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.bac19f, { dom: [0, Infinity] })],
+      pts: [{ x: Math.E ** 2, y: Math.E ** 2 + 0.5, lab: "(e² ; e² + 1/2)", cote: "g" }],
     },
   };
   Object.keys(LIST).forEach((k) => { if (!FIG[k]) throw new Error("der : pas de fenêtre pour " + k); });

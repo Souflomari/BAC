@@ -43,7 +43,8 @@
  *     jumelle,   // dans `pari`, pour une question : { text, opts } : la même idée, d'autres nombres. Posée après
  *                // l'explication quand l'élève s'est trompé deux fois. Un seul essai, puis on continue : elle ne bloque
  *                // personne. Sans jumelle, la question manquée revient une fois, plus loin (« On y revient »).
- *     redige,    // une réponse écrite sur papier : { sur, consigne, indices, lignes: [{ t, p }], note }. L'élève écrit,
+ *     redige,    // une réponse écrite sur papier : { sur, consigne, indices, lignes: [{ t, p }], note, p }.
+ *               // `p` : ce que la scène montre quand on compare. L'élève écrit,
  *                // puis coche ce qu'il a vraiment écrit en face du modèle. `sur` = la somme des `p`.
  *     // `quitter()`, rendu par la leçon : appelé avant chaque changement d'étape (un geste en cours s'arrête)
  *     cadreToile, // [x, y, l, h] : le cadre de la scène à cette étape, à la place de celui de cadrages.json
@@ -255,7 +256,9 @@ const ctx={root,svg,$,E,defs,lerp,clamp,ease,fr,ty,esc,RM,wait,show,mtext,setMT,
   html:h=>motsHTML(tyP(h)),
   // une animation de scène annulée par le prochain changement d'étape
   tween:(sc,target,d)=>tweenTo(sc,target,d,run),
-  voir:el=>voir(el)};
+  voir:(el,fin)=>voir(el,fin),
+  // une question reposée (« on y revient », « Refaire ») : le texte de l'étape peut alors taire ce qui ne vaut qu'au premier passage
+  revient:()=>!!file};
 
 const L=construire(ctx);
 const BEATS=L.BEATS,CTL=L.CTL||{},MOTS=L.mots||{};
@@ -277,7 +280,7 @@ root.__lecon={STEPS,BEATS,S,scenes,};
 // (acides et bases, noyaux, méiose, 22 décembre). Ces grandeurs-là s'effacent d'un coup ; le reste glisse.
 function aEffacer(st,av,fin){
   if(!st.pari||!av||av.scene!==st.scene)return[];
-  const cles=new Set([...(av.seq||[]),...(av.deriv||[]),...((av.pari&&av.pari.reveal)||[])].flatMap(x=>Object.keys(x.p||{})));
+  const cles=new Set([...(av.seq||[]),...(av.deriv||[]),...((av.pari&&av.pari.reveal)||[]),...(av.redige&&av.redige.p?[av.redige]:[])].flatMap(x=>Object.keys(x.p||{})));
   const nb=k=>typeof fin[k]==='number'&&typeof st.base[k]==='number',B=Object.keys(st.base);
   // un nom, un tableau, un mode change d’un coup : ce qui s’éteint avec lui (de 1 à 0) s’éteint aussi d’un coup
   const change=B.some(k=>!nb(k)&&fin[k]!==st.base[k]);
@@ -315,6 +318,7 @@ async function animate(sc,st,my,fresh){
   montrerPhrases(Infinity);
   if(st.deriv){const n=lignesVues(st);for(let j=0;j<n;j++){const x=st.deriv[j];if(x.p){if(my!==run)return;await tweenTo(sc,x.p,x.d||700,my);}}}
   if(st.pari&&st.pari.reveal&&S.ans[st.k]!=null&&resolu(st))for(const f of st.pari.reveal){if(my!==run)return;await tweenTo(sc,f.p,f.d||900,my);}
+  if(st.redige&&st.redige.p&&S.red[st.k]&&S.red[st.k].vu){if(my!==run)return;await tweenTo(sc,st.redige.p,700,my);}
   if(my===run){S.vu[st.k]=true;planDegonfle();}
 }
 function montrerPhrases(k){root.querySelectorAll('#body .say.later').forEach(p=>{if(+p.dataset.a<=k)p.classList.remove('later');});}
@@ -334,7 +338,7 @@ function go(i){
 function phrases(st){const v=typeof st.text==='function'?st.text():st.text;return (Array.isArray(v)?v:[v]).filter(x=>x!=null&&x!=='').map(x=>typeof x==='string'?{t:x}:x);}
 const motsHTML=h=>String(h).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]((?:\u202F|\u00A0)?[:;.,!?»)]+)?/g,(m,c,t,ponct)=>MOTS[c]?`<span class="nw"><button type="button" class="mot" data-mot="${esc(c)}" aria-expanded="false">${t||c}</button>${ponct||''}</span>`:(t||c)+(ponct||''));
 const texHTML=t=>`<div class="formula">${t.map(([x,alt])=>`<span class="m" data-display="1" data-tex="${esc(x)}">${esc(alt)}</span>`).join('')}</div>`;
-function apresHTML(P){return P.apres?`${P.apres.tex?texHTML(P.apres.tex):''}${P.apres.html?motsHTML(tyP(P.apres.html)):''}`:'';}
+function apresHTML(P){return P.apres&&!(P.apres.premier&&file)?`${P.apres.tex?texHTML(P.apres.tex):''}${P.apres.html?motsHTML(tyP(P.apres.html)):''}`:'';}
 // une ligne de calcul : la dernière montrée porte le trait rouge ; les plus anciennes se compactent
 // (formule + une ligne de raison, un clic les rouvre) pour que la question reste à l'écran
 function classeLigne(j,n,st){return j>=n?'cache':`${!st.pari&&j<n-2?'ancien':''}${j===n-1?' der':''}`;}
@@ -445,21 +449,23 @@ let file=null; // { q: les étapes à refaire, i: celle en cours }
 const ratees=()=>STEPS.filter(x=>x.pari&&isQuiz(x.pari)&&S.first[x.k]!=null&&!x.pari.opts[S.first[x.k]].ok);
 const aRefaire=st=>!!(file&&file.q[file.i]===st);
 function reposer(){const st=file.q[file.i];delete S.ans[st.k];S.essais[st.k]=[];melanger(st.pari);go(st.id);}
-function lancerRefaire(){const q=ratees().filter(x=>!S.refait[x.k]);if(q.length){file={q,i:0};reposer();}}
+const LOT=5; // au plus cinq à la fois : dix-sept questions d'affilée découragent ; le bilan propose les suivantes
+function lancerRefaire(){const q=ratees().filter(x=>!S.refait[x.k]).slice(0,LOT);if(q.length){file={q,i:0};reposer();}}
 function suiteRefaire(){if(file.i<file.q.length-1){file.i++;reposer();}else{const ou=file.retour;file=null;go(ou!=null?ou:STEPS.length-1);}}
 /* On n'avance pas en cliquant au hasard : une question manquée deux fois revient une fois, à la fin de la partie, quand
    l'explication n'est plus sous les yeux. Jamais celle qu'on vient de quitter ; elle attend la partie d'après. Une question
    qui a sa jumelle a déjà eu sa seconde chance. Un seul retour : ensuite on continue, et le bilan la garde. */
 function aRevenir(st){const suite=STEPS[st.id+1];if(!suite||suite.beat===st.beat||file)return false;
   const q=STEPS.filter(x=>x.id<st.id&&x.pari&&isQuiz(x.pari)&&!x.pari.jumelle&&!S.repose[x.k]&&S.ans[x.k]!=null&&!x.pari.opts[S.ans[x.k]].ok);
-  if(!q.length)return false;q.forEach(x=>{S.repose[x.k]=true;});file={q,i:0,retour:suite.id};reposer();return true;}
+  if(!q.length)return false;q.forEach(x=>{S.repose[x.k]=true;});file={q:q.slice(0,2),i:0,retour:suite.id}; // deux au plus ; le bilan garde les autres
+  reposer();return true;}
 /* ---------- la question jumelle ---------- */
 const jumelleDue=st=>!!(st.pari&&st.pari.jumelle&&!file&&!S.jum[st.k]&&resolu(st)&&isQuiz(st.pari)&&!st.pari.opts[S.ans[st.k]].ok);
 function jumelleHTML(st){const J=st.pari.jumelle,a=S.jum[st.k].a;
   return `<div class="pari verifie jumelle${a!=null?' fini':''}"><div class="pari-k"><span>La même idée, d’autres nombres</span></div><p class="jum-t">${motsHTML(tyP(J.text))}</p><div class="opts">${J.ordre.map((j,pos)=>{const o=J.opts[j],c=a==null?'':o.ok?' ok':a===j?' ko':' off',m=a==null?'':o.ok?'✓':a===j?'✗':'';
     return `<button type="button" class="opt${c}" data-jj="${j}"${a!=null?' disabled':''}><kbd>${pos+1}</kbd><span>${tyP(o.t)}</span>${m?`<b class="marque" aria-hidden="true">${m}</b><span class="vh"> (${o.ok?'bonne réponse':'ta réponse, fausse'})</span>`:''}</button>`;}).join('')}</div>${a!=null?`<div class="fb jum-fb${J.opts[a].ok?' du-premier-coup':''}">${motsHTML(tyP(J.opts[a].fb||''))}${J.opts[a].ok?'':` <span class="fb-bon"><b>La réponse : ${tyP(J.opts.find(o=>o.ok).t)}.</b> ${motsHTML(tyP(J.opts.find(o=>o.ok).fb||''))} On continue ; cette question reviendra dans tes révisions.</span>`}</div>`:''}</div>`;}
 function brancherJumelle(st){root.querySelectorAll('.jumelle .opt').forEach(b=>b.addEventListener('click',()=>repondreJumelle(st,+b.dataset.jj)));}
-function poserJumelle(st){const z=$('#jumz');if(!z)return;z.innerHTML=jumelleHTML(st);brancherJumelle(st);renderMath(z);rangerOptions();updateNav();voir(z.firstElementChild);}
+function poserJumelle(st){const z=$('#jumz');if(!z)return;z.innerHTML=jumelleHTML(st);brancherJumelle(st);renderMath(z);rangerOptions();updateNav();voir($('.jum-fb')||z.firstElementChild);}
 function ouvrirJumelle(st){S.jum[st.k]={a:null};memoriser();poserJumelle(st);tVue=performance.now();const b=root.querySelector('.jumelle .opt');b&&b.focus({preventScroll:true});say(plain(st.pari.jumelle.text));}
 function repondreJumelle(st,j){if(!S.jum[st.k]||S.jum[st.k].a!=null)return;S.jum[st.k].a=j;memoriser();
   journal({type:'lecon_jumelle',notion:NOM,cle:st.k,option:j,juste:!!st.pari.jumelle.opts[j].ok,duree:Math.round(performance.now()-tVue)});
@@ -475,7 +481,7 @@ function redigeHTML(st){const R=st.redige,e=S.red[st.k];
 function totalRedige(R,tot){return `<b>${pts(tot)} sur ${pts(R.sur)}.</b> ${tot>=R.sur-1e-9?'C’est une copie complète.':tot===0?'Regarde ce que le correcteur attend, puis réécris-le sans regarder.':'Les lignes non cochées sont celles à réécrire, sans regarder.'}`;}
 function brancherRedige(st){const z=root.querySelector('.redige'),R=st.redige,e=S.red[st.k]||(S.red[st.k]={vu:false,ind:0,c:R.lignes.map(()=>false)});
   const refaire=()=>{z.innerHTML=redigeHTML(st);renderMath(z);brancherRedige(st);updateNav();placerScene();};
-  const go1=z.querySelector('.redige-go');if(go1)go1.addEventListener('click',()=>{e.vu=true;memoriser();refaire();voir(z);const c=z.querySelector('input');c&&c.focus({preventScroll:true});});
+  const go1=z.querySelector('.redige-go');if(go1)go1.addEventListener('click',()=>{e.vu=true;memoriser();refaire();if(R.p){const my=++run;tweenTo(scenes[st.scene],{...st.pre,...R.p},700,my).then(()=>{if(my===run)planDegonfle();});}voir(z);const c=z.querySelector('input');c&&c.focus({preventScroll:true});});
   const aide=z.querySelector('.redige-aide');if(aide)aide.addEventListener('click',()=>{e.ind++;refaire();voir(z);});
   z.querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{e.c[+c.dataset.i]=c.checked;e.touche=true;memoriser();z.querySelector('.redige-tot').innerHTML=totalRedige(R,R.lignes.reduce((n,l,i)=>n+(e.c[i]?l.p:0),0));}));}
 function noterRedige(st){const e=S.red[st.k];if(!e||!e.vu||e.note)return;e.note=true;journal({type:'lecon_redaction',notion:NOM,cle:st.k,sur:st.redige.sur,lignes:e.c.map(Boolean)});}
@@ -488,12 +494,12 @@ function refaireHTML(){const R=ratees();if(!R.length)return '';
   const dit=!n?(pl?'Tu les as toutes retrouvées sans aide.':'Tu l’as retrouvée sans aide.')
     :n<R.length?`Encore ${n} à retrouver sans aide.`
     :`${pl?`${R.length} questions t’ont échappé`:'Une question t’a échappé'} au premier essai. ${pl?'Refais-les':'Refais-la'} maintenant, sans relire la réponse.`;
-  return `<section class="refaire" aria-label="Refaire tes erreurs"><div class="pari-k"><span>Tes erreurs</span></div><p>${dit}</p><ul>${R.map(x=>`<li class="${S.refait[x.k]?'ok':''}">${S.refait[x.k]?'✓':'·'} ${tyP(x.sujet?indices(x.sujet):BEATS[x.beat].name)}</li>`).join('')}</ul>${n?`<button type="button" class="refaire-go">${n>1?`Refaire ces ${n} questions`:'Refaire cette question'}</button>`:''}</section>`;}
+  return `<section class="refaire" aria-label="Refaire tes erreurs"><div class="pari-k"><span>Tes erreurs</span></div><p>${dit}</p><ul>${R.map(x=>`<li class="${S.refait[x.k]?'ok':''}">${S.refait[x.k]?'✓':'·'} ${tyP(x.sujet?indices(x.sujet):BEATS[x.beat].name)}</li>`).join('')}</ul>${n?`<button type="button" class="refaire-go">${n>LOT?`Refaire ${LOT} de ces questions`:n>1?`Refaire ces ${n} questions`:'Refaire cette question'}</button>`:''}</section>`;}
 // l'option vraie d'un pari se montre après le choix ; si la leçon garde sa réponse pour plus loin (`tranche`),
 // seulement quand l'élève a atteint cette étape
 function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&enScene!==st.k&&(!P.tranche||loin>=parCle[P.tranche].id);}
 // le texte de conclusion d'une question ou d'un pari (`apres`), sous le retour
-function montrerApres(st){if(!st.pari.apres)return voir($('#fb'));const ap=$('#apres');ap.innerHTML=apresHTML(st.pari);renderMath(ap);voirFormule($('#fb'),ap);}
+function montrerApres(st){if(!apresHTML(st.pari))return voir($('#fb'));const ap=$('#apres');ap.innerHTML=apresHTML(st.pari);renderMath(ap);voirFormule($('#fb'),ap);}
 // si tout ne tient pas, la formule qui conclut passe avant le commentaire qui la suit, et avant le début du retour
 function voirFormule(fb,ap){const F=[...ap.querySelectorAll('.formula')].pop();if(!F)return voir(fb,ap);
   const [haut,bas]=fenetre(),tient=(a,z)=>z.getBoundingClientRect().bottom-a.getBoundingClientRect().top<=bas-haut;
@@ -595,12 +601,15 @@ const CLE_REPRISE=`pilote:${NOM}:reprise`;
 const signature=()=>STEPS.map(st=>st.k).join(',');
 // la même signature en huit caractères (FNV-1a), pour le journal : `condenser()` de lib/apprentissage.ts
 let emp=null;function empreinte(){if(emp)return emp;let h=0x811c9dc5;const s=signature();for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return emp=(h>>>0).toString(16).padStart(8,'0');}
-function memoriser(){try{localStorage.setItem(CLE_REPRISE,JSON.stringify({sig:signature(),cur,ans:S.ans,first:S.first,essais:S.essais,jum:S.jum,red:S.red,repose:S.repose,lecon:L.etat?L.etat():undefined}));}catch{/* stockage refusé : pas de reprise */}}
+function memoriser(){try{localStorage.setItem(CLE_REPRISE,JSON.stringify({sig:signature(),cur,ans:S.ans,first:S.first,essais:S.essais,jum:S.jum,red:S.red,repose:S.repose,file:file&&{q:file.q.map(x=>x.k),i:file.i,retour:file.retour},lecon:L.etat?L.etat():undefined}));}catch{/* stockage refusé : pas de reprise */}}
 function oublier(){try{localStorage.removeItem(CLE_REPRISE);}catch{/* idem */}}
 function reprise(){try{const m=JSON.parse(localStorage.getItem(CLE_REPRISE)||'null');
   // la dernière étape compte : on retrouve son bilan et ses erreurs à refaire ; « Recommencer » est là pour repartir
   if(!m||m.sig!==signature()||!(m.cur>0)||m.cur>=STEPS.length)return 0;
-  Object.assign(S.ans,m.ans);Object.assign(S.first,m.first);Object.assign(S.essais,m.essais);Object.assign(S.jum,m.jum);Object.assign(S.red,m.red);Object.assign(S.repose,m.repose);if(m.lecon&&L.retablir)L.retablir(m.lecon);loin=STEPS.reduce((n,x)=>S.ans[x.k]!=null?Math.max(n,x.id):n,m.cur);return m.cur;}catch{return 0;}}
+  Object.assign(S.ans,m.ans);Object.assign(S.first,m.first);Object.assign(S.essais,m.essais);Object.assign(S.jum,m.jum);Object.assign(S.red,m.red);Object.assign(S.repose,m.repose);
+  // rechargée pendant « on y revient » : la question en cours, et l'étape où elle ramène, se retrouvent
+  if(m.file&&m.file.q.every(k=>parCle[k])&&parCle[m.file.q[m.file.i]].id===m.cur)file={q:m.file.q.map(k=>parCle[k]),i:m.file.i,...(m.file.retour!=null?{retour:m.file.retour}:{})};
+  if(m.lecon&&L.retablir)L.retablir(m.lecon);loin=STEPS.reduce((n,x)=>S.ans[x.k]!=null?Math.max(n,x.id):n,m.cur);return m.cur;}catch{return 0;}}
 function updateChrome(st){
   memoriser();
   BEATS.forEach((b,k)=>{const steps=STEPS.filter(s=>s.beat===k),f=steps[0].id,done=clamp((cur-f+1)/steps.length,0,1);beatEls[k].querySelector('b').style.width=(done*100)+'%';beatEls[k].classList.toggle('on',k===st.beat);if(k===st.beat)beatEls[k].setAttribute('aria-current','step');else beatEls[k].removeAttribute('aria-current');});

@@ -12,6 +12,8 @@ pas dite, et chaque chapitre proposait côte à côte « Leçon interactive » e
 1. **Première visite** (aucun journal sur l'appareil) : une énigme jouable tout de suite, dans un composant isolé
    (`EnigmeAccueil.tsx`), et un seul bouton vers sa leçon. L'énigme ne donne pas sa réponse. Source du fait : Richter et
    al., *Nature* 546, 2017 (silex chauffés, thermoluminescence ; pas le carbone 14).
+   Après le choix, un geste : tenir le bouton fait passer les années et s'éteindre, un à un, 24 atomes de carbone 14 du
+   crâne ; le temps s'arrête quand il en reste trois, et la question reste ouverte. Sans JavaScript, le choix et le lien suffisent.
 2. **Visite suivante** : « Continuer » (la leçon, l'étape), puis « À revoir aujourd'hui ». Trois questions au plus : d'abord
    ce qui a été manqué, puis ce que le modèle (`apprentissage.ts`) dit dû ; jamais ce qui a été travaillé le jour même.
    Rien à revoir se dit en une ligne. Ni série, ni badge, ni pourcentage, ni score global.

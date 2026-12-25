@@ -679,7 +679,7 @@ export function monterPilote(root) {
           "b) (0,5) En déduire que (C) admet un point d’inflexion dont on déterminera les coordonnées.",
         ]) + ADMIS("ln est strictement croissante sur ]0, +∞[, et ln(e<sup>n</sup>) = n (leçon logarithme)."),
         redige: {
-          sur: 0.5, consigne: "Prends une feuille. Écris le signe, le point, puis la conclusion. Ensuite, on compare.",
+          sur: 0.5, p: { pt: 1 }, consigne: "Prends une feuille. Écris le signe, le point, puis la conclusion. Ensuite, on compare.",
           indices: [`${x_}² est positif : le signe de <i>f</i>″ est celui de 2 − ln ${x_}. Pour quel ${x_} a-t-on ln ${x_} = 2${NNB}?`, `Il reste l’ordonnée : remplace ln ${x_} par 2 dans <i>f</i>(${x_}).`],
           lignes: [
             { t: `<i>f</i>″(${x_}) a le signe de 2 − ln ${x_} : positif avant e², nul en e², négatif après.`, p: 0.25 },

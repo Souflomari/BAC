@@ -114,6 +114,11 @@ export const milliards = (x, d = 1) => `${fr(x / 1e9, d)} milliard${x / 1e9 >= 2
 export const T_I = 8, A0_I = 4.0e6;
 export const LAM_I = Math.LN2 / (T_I * 86400);
 export const T95 = (T_I * Math.log(20)) / Math.LN2;
+// l'iridium 192 (bac 2024) : a₀ = 1,08 × 10⁻² Bq, t½ = 74 jours = 6,3936 × 10⁶ s ; le plutonium 238 (bac 2021) : λ ≈ 7,88 × 10⁻³ an⁻¹, 30 % désintégrés
+export const IRID = { a0: 1.08e-2, t: 6.3936e6, lam: Math.LN2 / 6.3936e6 };
+export const LAM_PU = 7.88e-3, T70 = Math.log(1 / 0.7) / LAM_PU;
+/** la part du potassium 40 du sol disparue en 300 000 ans, en % */
+export const PERTE_SOL = 100 * (1 - 2 ** (-300000 / T_K40));
 // la saisie de N₀ : 1,0 µg d'iode 131
 export const M_I = 131, MASSE_I = 1.0e-6;
 export const N0_I = (MASSE_I / M_I) * NA, A0_SAISIE = LAM_I * N0_I;
@@ -211,7 +216,9 @@ export function outilsScene(ctx) {
     E("line", { x1: X(x0), y1: Y(0), x2: X(x0), y2: Y(ymax) - 12, class: "k-dim", "stroke-width": 1.5 }, gr);
     for (let v = x0; v <= xmax + 1e-9; v += xs) {
       E("line", { x1: X(v), x2: X(v), y1: Y(0), y2: Y(0) + 6, class: "k-dim" }, gr);
-      fx(gr, X(v), Y(0) + 26, xf(v), "t-sous", "middle");
+      // la dernière date, en bout d'axe, se cale à droite : centrée, elle sortait du cadre au téléphone
+      const bout = v + xs > xmax + 1e-9;
+      fx(gr, X(v) + (bout ? 14 : 0), Y(0) + 26, xf(v), "t-sous", bout ? "end" : "middle");
     }
     for (let v = ys; v <= ymax + 1e-9; v += ys) {
       E("line", { x1: X(x0) - 6, x2: X(x0), y1: Y(v), y2: Y(v), class: "k-dim" }, gr);
