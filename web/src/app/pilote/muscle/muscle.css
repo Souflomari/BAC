@@ -51,6 +51,8 @@
 .pilote[data-pilote="muscle"] #tenir { flex: 1 1 100%; min-height: 64px; font-size: 1.125rem; background: var(--color-text-primary); color: var(--color-surface-base); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .pilote[data-pilote="muscle"] #tenir:hover:not(:disabled) { background: var(--color-text-primary); }
 .pilote[data-pilote="muscle"] #tenir.tenu { background: var(--color-signal); border-color: var(--color-signal); }
+/* « Montre-moi » vient d'abord dans le code, sous le grand bouton à l'écran */
+.pilote[data-pilote="muscle"] #montre { order: 1; }
 .pilote[data-pilote="muscle"] #montre[aria-disabled="true"] { opacity: .35; }
 
 /* la courbe de l'élève, en pointillé ; la zone où il la trace */

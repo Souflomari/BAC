@@ -514,7 +514,7 @@ const CTL = {
   ordre: repere("ordre", "cycle", ORDRE, { ordre: true, fini: "C’est le schéma du mécanisme demandé au bac : un tour, un cran." }),
   // pouce : chaque appui est une stimulation ; le tracé défile tant que le muscle n'est pas revenu au repos
   pouce: {
-    html: (st) => `<div class="ctl-btns tenir"><button type="button" class="ctl-btn" id="tenir"><span>Appuie</span></button><button type="button" class="ctl-btn alt" id="montre">Montre-moi</button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
+    html: (st) => `<div class="ctl-btns tenir"><button type="button" class="ctl-btn alt" id="montre">Montre-moi</button><button type="button" class="ctl-btn" id="tenir"><span>Appuie</span></button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
     init(st) {
       const sc = scenes.nerf, b = $("#tenir"), mo = $("#montre"), fb = $("#tfb"), D = st.defi;
       let raf = 0, t = 0, T = 0, ts = [], bas = false, tBas = 0, prochain = 0, auto = null, der = "";
@@ -642,21 +642,22 @@ const CTL = {
       const sc = scenes.cycle, fb = $("#mfb"); let occ = false, mort = false;
       const DIT = {
         "atp-inutile": "L’ATP est là, mais rien ne bouge : un long fil couvre les endroits où la tête s’accroche.",
-        "ca-deja": "Le Ca²⁺ est déjà là. Que manque-t-il à cette tête, accrochée et déjà inclinée ?",
         accroche: "Le Ca²⁺ a écarté le long fil. La tête s’est accrochée, puis elle a tiré : un cran. Elle reste accrochée.",
         cycle: "Avec un ATP, la tête a lâché, s’est redressée, s’est accrochée plus loin et a tiré.",
       };
       const etat = () => ({ k: S.m.k, ca: S.m.ca, n: S.m.n, arr: 0 });
       const poser = () => { Object.assign(st.base, etat()); Object.assign(st.pre, etat()); };
       const phrase = (d) => { fb.innerHTML = ty(DIT[d] + (d === "cycle" && crans(S.m) >= BUT_CRANS ? " <b>Trois crans.</b> Regarde-la : elle est encore accrochée." : "")); };
-      poser(); Object.assign(sc.p, etat()); sc.render(); if (S.m.ca) phrase(S.m.n ? "cycle" : "accroche");
+      // le Ca²⁺ ne s'apporte qu'une fois ; le foyer passe à l'ATP s'il était là
+      const bca = $('[data-q="ca"]'), sync = () => { if (!S.m.ca || bca.disabled) return; const ici = document.activeElement === bca; bca.disabled = true; if (ici) $('[data-q="atp"]').focus({ preventScroll: true }); };
+      poser(); Object.assign(sc.p, etat()); sc.render(); sync(); if (S.m.ca) phrase(S.m.n ? "cycle" : "accroche");
       root.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", async () => {
         if (occ) return; const r = apporter(S.m, b.dataset.q);
         if (!r.fait) { phrase(r.dit); return; }
         occ = true; fb.textContent = ""; prendre(sc, []); const n0 = S.m.n; S.m = r.m; poser(); ctx.memoriser();
         const film = r.fait === "accroche" ? [[{ ca: 1 }, 1300], [{ k: 1 }, 700], [{ k: 2 }, 1100]] : [[{ arr: 1 }, 700], [{ k: 3 }, 800], [{ k: 4 }, 800], null, [{ k: 1 }, 600], [{ k: 2 }, 1000]];
         for (const f of film) { if (mort) return; if (!f) { Object.assign(sc.p, { k: 0, arr: 0, n: n0 + 1 }); sc.render(); } else await ctx.tween(sc, f[0], f[1]); }
-        if (mort) return; Object.assign(sc.p, etat()); sc.render(); occ = false; phrase(r.dit); ctx.majNav(); if (crans(S.m) >= BUT_CRANS) ctx.voir(fb);
+        if (mort) return; Object.assign(sc.p, etat()); sc.render(); occ = false; sync(); phrase(r.dit); ctx.majNav(); if (crans(S.m) >= BUT_CRANS) ctx.voir(fb);
       }));
       geste = { stop() { mort = true; } };
     },
