@@ -231,8 +231,8 @@ export function scenesB(ctx, O) {
       const d = C[p.mode] || { t: "", s: "" };
       this.ti.set(d.t, d.s);
       // la carte du sujet rédigé est très réduite au téléphone : ses textes sont écrits plus grand pour rester lisibles
-      this.ti.S.style.fontSize = this.ti.T.style.fontSize = p.mode === "b15" ? "34px" : "";
-      if (this.sets.b15) this.sets.b15.lignes.forEach((l) => { l.el.style.fontSize = "34px"; });
+      this.ti.S.style.fontSize = this.ti.T.style.fontSize = p.mode === "b15" ? "36px" : "";
+      if (this.sets.b15) this.sets.b15.lignes.forEach((l) => { l.el.style.fontSize = "36px"; });
     },
   });
 
