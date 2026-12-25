@@ -671,18 +671,21 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "bac-redige", beat: 8, scene: "der", set: Z("bac20f", { cb: 1, pt: 1 }), sujet: "rédiger la question 5",
-        text: ["Tu as la formule de <i>f</i>″. À toi d’écrire la question 5 en entier, comme sur ta copie."],
-        html: () => ENONCE([F_5]),
+        cle: "bac-redige", beat: 8, scene: "der", set: Z("bac19f", { cb: 1 }), sujet: "rédiger la question 4 b)",
+        text: ["Un autre sujet, sans aide : Sciences expérimentales 2019, session normale. La formule de <i>f</i>″ est donnée. À toi d’écrire la question b) en entier."],
+        html: () => ENONCE([
+          `Soit f la fonction numérique définie sur ]0, +∞[ par : ${M("f(x)=x+\\dfrac{1}{2}-\\ln x+\\dfrac{1}{2}(\\ln x)^2", "f(x) = x + 1/2 − ln x + (1/2)(ln x)²")}`,
+          `4) a) (0,5) Montrer que ${M("f''(x)=\\dfrac{2-\\ln x}{x^2}", "f″(x) = (2 − ln x)/x²")} pour tout x de ]0, +∞[`,
+          "b) (0,5) En déduire que (C) admet un point d’inflexion dont on déterminera les coordonnées.",
+        ]) + ADMIS("ln est strictement croissante sur ]0, +∞[, et ln(e<sup>n</sup>) = n (leçon logarithme)."),
         redige: {
-          sur: 0.75, consigne: "Prends une feuille. Écris le calcul, le signe, puis la conclusion. Ensuite, on compare.",
-          indices: [`Un point d’inflexion demande deux choses : <i>f</i>″ change de signe en 2, et A est bien sur la courbe.`, `e<sup><i>x</i>−2</sup> est toujours positif. Le signe de <i>f</i>″ dépend donc de −(e<sup><i>x</i>−2</sup> − 1) : compare ${x_} à 2.`],
+          sur: 0.5, consigne: "Prends une feuille. Écris le signe, le point, puis la conclusion. Ensuite, on compare.",
+          indices: [`${x_}² est positif : le signe de <i>f</i>″ est celui de 2 − ln ${x_}. Pour quel ${x_} a-t-on ln ${x_} = 2${NNB}?`, `Il reste l’ordonnée : remplace ln ${x_} par 2 dans <i>f</i>(${x_}).`],
           lignes: [
-            { t: `J’ai calculé <i>f</i>″(${x_}) = −2${E2i}(${E2i} − 1).`, p: 0.25 },
-            { t: `J’ai donné le signe : <i>f</i>″ positive avant 2, nulle en 2, négative après 2.`, p: 0.25 },
-            { t: `J’ai vérifié <i>f</i>(2) = ${ent(T.BAC20.y0)}, puis conclu : <i>f</i>″ change de signe en 2, donc A(2, 2) est un point d’inflexion de (C).`, p: 0.25 },
+            { t: `<i>f</i>″(${x_}) a le signe de 2 − ln ${x_} : positif avant e², nul en e², négatif après.`, p: 0.25 },
+            { t: `<i>f</i>″ change de signe en e², donc (C) a un point d’inflexion, de coordonnées <span class="nw">(e² ; e² + 1/2)</span>.`, p: 0.25 },
           ],
-          note: "Le sujet de 2020 compte 0,75 point pour cette question. Le partage ligne par ligne est le nôtre.",
+          note: "e² + 1/2, (2e² + 1)/2 ou « environ 7,9 » après la valeur exacte : c’est la même réponse. Un tableau de signes vaut la première ligne. Le sujet compte 0,5 point ; le partage est le nôtre.",
         },
       },
 

@@ -204,6 +204,8 @@ export const fLoin = (x) => LOIN.m * x + LOIN.b + LOIN.k / x;
 export const BAC21 = { fg: 3 };
 export const BAC20 = { x0: 2 };
 export const fBac20 = (x) => -x + 2.5 - 0.5 * Math.exp(x - 2) * (Math.exp(x - 2) - 4);
+export const fBac19 = (x) => (x > 0 ? x + 0.5 - Math.log(x) + 0.5 * Math.log(x) ** 2 : NaN); // point d'inflexion (e² ; e² + 1/2)
+if (Math.abs(fBac19(Math.E ** 2) - Math.E ** 2 - 0.5) > 1e-9) throw new Error("bac 2019");
 BAC20.y0 = fBac20(BAC20.x0);                                         // 2
 
 export const Q1 = { n: 3, k: 2 };
@@ -239,6 +241,7 @@ export const FN = {
   bac21g: (x) => x ** 3 + 3 * x,
   bac21d: (x) => (x > 0 ? 2 * x * Math.log(x) - 2 * x : NaN),
   bac20f: fBac20,
+  bac19f: fBac19,
 };
 
 export const FIG = {
@@ -266,4 +269,5 @@ export const FIG = {
   rat: { fen: () => ({ x0: -3, x1: 5, y0: -5, y1: 7 }) },
   bac21h: { fen: () => ({ x0: -1.2, x1: 2, y0: -4.5, y1: 1.5 }) },
   bac20f: { fen: () => ({ x0: -0.5, x1: 4.2, y0: -4, y1: 6 }) },
+  bac19f: { fen: () => ({ x0: 0, x1: 14, y0: 0, y1: 18 }) },
 };

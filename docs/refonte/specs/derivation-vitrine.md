@@ -46,6 +46,8 @@
     à 5 s) : la note du geste disait déjà « il monte, puis il descend ». L'instant de Berlin est donné à une seconde près environ : deux mille tirages
     des chronos à ± 0,02 s le placent entre 6,4 et 7,6 s neuf fois sur dix. Dans `bac`, le leurre « dériver x³ + 3x, puis évaluer en 0 » menait au bon
     résultat ; il laisse la place à « continue, donc dérivable ».
+    `bac-redige` ne redemande plus la question 5 de 2020, corrigée à l'étape d'avant : l'élève rédige la question 4 b) de 2019 N (NS 22F, p. 3, scan
+    comparé mot pour mot), dont ni la figure ni les étapes ne donnent le point (e² ; e² + 1/2).
 
 ## 1. L'idée en une phrase
 
