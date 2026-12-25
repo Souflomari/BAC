@@ -85,7 +85,8 @@ dit quand une leçon est finie.
    [`atome`](refonte/specs/atome.md). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
    scène existante n'est pas un type de scène nouveau. Ne pas se servir du pendule de SM 2024 R : ses données sont impossibles.
 3. **Le confort du site** (points de la [répétition générale](audits/2026-12-24-repetition-generale.md)) : repris le
-   24 décembre. Restent un vrai téléphone et Safari, jamais essayés.
+   24 décembre. Les pages déjà ouvertes marchent sans réseau et le site est joué sur le moteur de Safari dans la CI
+   ([ADR 0056](decisions/0056-hors-ligne-et-safari.md), qui dit aussi comment tout éteindre). Reste un vrai téléphone.
 
 Restes connus :
 - SM-A : les « cycles de développement » (cadre svt-sma 1.1.3 et 1.1.5), un exercice dans 15 des 22 sujets de 2016 à 2026,

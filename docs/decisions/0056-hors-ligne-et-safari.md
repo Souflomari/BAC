@@ -1,0 +1,46 @@
+# ADR 0056 — Les pages déjà ouvertes marchent sans réseau, et le site est joué sur le moteur de Safari
+
+Date : 2026-12-25. Les deux objectifs sont approuvés par le propriétaire le 25 décembre ; les choix ci-dessous sont ceux
+de la séance.
+
+## Décision
+
+1. **Un service worker écrit à la main** (`web/src/lib/hors-ligne/service.js`, servi à `/sw.js`), sans dépendance.
+   Une page gardée est un lot : son HTML et tous les fichiers qu'il réclame, de la même construction. Next nomme ces
+   fichiers par leur contenu ; un vieux HTML ne peut donc recevoir que ses vieux fichiers. La fiche du lot s'écrit en
+   dernier : une copie est entière ou n'existe pas.
+2. **Avec du réseau, la page vient toujours du réseau.** La copie sert quand il manque, rend une erreur 5xx, ou se tait
+   huit secondes. Dans ce dernier cas l'élève peut voir la version d'avant, entière, au lieu d'une page qui ne vient pas.
+3. **Les données de navigation interne (RSC) ne sont jamais gardées.** Sans réseau, Next recharge la page entière, qui
+   vient de sa copie. C'est plus lent d'un instant, et cela exclut le mélange de deux constructions.
+4. **Rien d'avance.** Seule une page ouverte est gardée. La première leçon coûte environ 320 ko de plus, presque tout en
+   polices que ses étapes demanderaient ; ensuite, une page revue coûte moins de 20 ko. Une page atteinte par un lien
+   interne voit son HTML demandé une fois (10 à 50 ko ; 160 à 300 ko pour un « cours écrit », sauté si l'économiseur de
+   données est actif).
+5. **Au plus 30 pages et 40 Mo.** La page vue il y a le plus longtemps part la première. Les vidéos ne sont pas gardées.
+6. **Le manifeste demande `minimal-ui`.** Sur Android, l'élève garde un bouton retour. Sur iPhone, `standalone` ouvrirait
+   un stockage à part, où ses reprises auraient l'air perdues.
+7. **Safari est joué dans un travail de CI à part** (`.github/workflows/safari.yml`), en trois passes : le WebKit de
+   Playwright, un iOS 15.0 simulé (fonctions et règles CSS plus récentes retirées), et un stockage refusé.
+
+## Tout éteindre
+
+`HORS_LIGNE = false` dans `web/src/lib/site.ts`, ou `NEXT_PUBLIC_HORS_LIGNE=0` dans Vercel, puis une mise en ligne. `/sw.js`
+devient alors un script qui efface les copies et se retire, à la visite suivante de chaque appareil. Ne pas supprimer
+`/sw.js` à la place : un appareil qui reçoit une 404 garde son ancien service. Les réponses de l'élève ne sont pas touchées.
+
+## Preuve
+
+`web/scripts/hors-ligne.mjs`, sur le vrai build, à travers un relais qui coupe le réseau : une leçon, ses exercices et une
+épreuve rejoués sans réseau ; deux constructions de suite sans mélange ; une mise en ligne reçue à moitié ; un réseau
+muet ; les bornes de place ; le coût en données ; l'arrêt. `web/scripts/safari.mjs` pour Safari.
+
+## Ce qu'on accepte
+
+- Rien n'a été essayé sur un vrai iPhone ni sur un vrai Android. Un iOS simulé n'est pas un vieil iPhone.
+- Safari peut effacer les copies d'un site non revu depuis sept jours.
+- Le service n'agit pas en développement ni sur localhost, sauf pour son propre essai.
+
+## Retractions and Corrections
+
+Aucune.
