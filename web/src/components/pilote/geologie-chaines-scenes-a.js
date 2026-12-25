@@ -38,12 +38,12 @@ export function lieuxA(ctx, O) {
       const A = E("g", {}, g), B = E("g", {}, g); plaques(A, "ocean", 30, 210, 0.94); plaques(B, "subduction", 30, 210, 0.94);
       fleche(g, 130, 236, 250, 236, "ink", 9); fleche(g, 872, 236, 752, 236, "ink", 9); fx(g, 500, 240, "océan", "ge-n s-ink", "middle");
       fx(g, 300, 560, "plaque de gauche", "ge-n s-ink", "middle"); fx(g, 300, 598, "elle porte aussi un océan", "ge-p s-dim", "middle"); fx(g, 790, 620, "plaque de droite", "ge-n s-ink", "middle"); fx(g, 790, 658, "elle porte un continent", "ge-p s-dim", "middle");
-      return (p) => { show(A, 1 - p.r); show(B, p.r); };
+      return (p) => { show(A, 1 - 2 * p.r); show(B, 2 * p.r - 1); };
     },
     /* les étoffes de James Hall */
     etoffes(g) {
       const N = 5, ep = 26, L0 = 720, P = Array.from({ length: N }, (_, i) => E("path", { class: `${i % 2 ? "s-bg" : "ge-bande"} k-ink`, "stroke-width": 4, "stroke-linejoin": "round" }, g));
-      const poids = E("g", {}, g); E("rect", { x: -300, y: -42, width: 600, height: 42, class: "ge-oph k-ink", "stroke-width": 4 }, poids); fx(poids, 0, -58, "une porte, chargée de poids", "ge-p s-ink", "middle");
+      const poids = E("g", {}, g); E("rect", { x: -225, y: -42, width: 450, height: 42, class: "ge-oph k-ink", "stroke-width": 4 }, poids); fx(poids, 0, -58, "une porte, chargée de poids", "ge-p s-ink", "middle");
       const G = E("g", {}, g), D = E("g", {}, g); [G, D].forEach((x) => E("rect", { x: -13, y: -250, width: 26, height: 250, class: "s-ink" }, x)); fleche(G, -110, -130, -26, -130, "a", 9); fleche(D, 110, -130, 26, -130, "a", 9);
       E("line", { x1: 40, y1: 560, x2: 960, y2: 560, class: "k-ink", "stroke-width": 6 }, g);
       return (p) => {
@@ -89,7 +89,7 @@ export function lieuxA(ctx, O) {
     },
     /* trois plis, leur plan axial */
     types(g) {
-      const F = [{ x: 172, y: 420, a: 0, b: 0, A: 150, w: 62, t: "droit" }, { x: 495, y: 420, a: 46, b: 30, A: 130, w: 48, t: "déversé" }, { x: 830, y: 390, a: 88, b: 84, A: 90, w: 58, t: "couché" }];
+      const F = [{ x: 172, y: 420, a: 0, b: 0, A: 150, w: 62, t: "droit" }, { x: 514, y: 420, a: 46, b: 30, A: 108, w: 42, t: "déversé" }, { x: 830, y: 390, a: 88, b: 84, A: 90, w: 58, t: "couché" }];
       const N = F.map((f, i) => {
         const a = (f.a * PI) / 180, vx = Math.sin(a), vy = -cos(a), b = (f.b * PI) / 180, ux = cos(b), uy = Math.sin(b), pt = (t, d) => { const u = f.w * t, v = f.A * cos(t * 0.86) - d; return `${f1(f.x + u * ux + v * vx)} ${f1(f.y + u * uy + v * vy)}`; };
         const T = Array.from({ length: 41 }, (_, k) => lerp(-1.95, 1.95, k / 40)), arc = (d) => T.map((t) => pt(t, d));
@@ -128,7 +128,7 @@ export function lieuxA(ctx, O) {
       void y0; void M; E("rect", { x: 40, y: top, width: 920, height: bas - top, class: "nofill k-ink", "stroke-width": 5 }, g); trait(g, `M${f1(F(top))} ${top} L${f1(F(bas))} ${bas}`, "k-ink", 9);
       E("path", { d: "M456 230 L480 150 L504 230 M466 196 H494", class: "k-ink nofill", "stroke-width": 6, "stroke-linejoin": "round" }, g); E("line", { x1: 480, y1: 230, x2: 480, y2: 600, class: "ge-halo", "stroke-width": 18 }, g); E("line", { x1: 480, y1: 230, x2: 480, y2: 600, class: "k-a", "stroke-width": 9 }, g);
       fx(g, 520, 176, "le forage", "ge-n s-a"); repere(g, 850, 668, 705, 596, "faille"); fx(g, 170, 452, "couche C", "ge-n s-ink", "middle"); fx(g, 800, 276, "couche C", "ge-n s-ink", "middle");
-      const V = E("g", {}, g); demi(V, 650, 470, 41, -1, "a", 120); fx(V, 690, 430, "ce bloc est monté", "ge-p s-a");
+      const V = E("g", {}, g); demi(V, 650, 470, 41, -1, "a", 120); fx(V, 800, 440, "bloc monté", "ge-n s-a", "middle");
       return (p) => show(V, p.r);
     },
     /* un même calcaire, en haut et en bas */
@@ -137,7 +137,7 @@ export function lieuxA(ctx, O) {
       const B = [200, 480].map((y) => { const a = E("g", {}, g), b = E("g", {}, g); [0, 1, 2].forEach((i) => zone(a, `M250 ${y + 24 + i * 50} H750 V${y + 74 + i * 50} H250 Z`, "calc", 4)); fleche(g, 130, y + 98, 226, y + 98, "ink", 11); fleche(g, 900, y + 98, 804, y + 98, "ink", 11); return { a, b, y }; });
       const H = B[0], y = H.y; [0, 1, 2].forEach((i) => { const a = y + 24 + i * 50, F = (yy) => 420 + (yy - y) * 0.9; zone(H.b, `M290 ${a} H${f1(F(a))} L${f1(F(a + 50))} ${a + 50} H290 Z`, "calc", 4); zone(H.b, `M760 ${a - 34} H${f1(F(a - 34))} L${f1(F(a + 16))} ${a + 16} H760 Z`, "calc", 4); }); trait(H.b, `M${420 - 9} ${y - 12} L${420 + 176} ${y + 184}`, "k-a", 8);
       const D = B[1], Y = (m) => (x) => m - 34 * cos((2 * PI * 2 * (x - 290)) / 420 + PI); [0, 1, 2].forEach((i) => zone(D.b, bande(Y(D.y + 24 + i * 50), Y(D.y + 74 + i * 50), 290, 710, 70), "calc", 4));
-      return (p) => B.forEach((q) => { show(q.a, 1 - p.r); show(q.b, p.r); });
+      return (p) => B.forEach((q) => { show(q.a, 1 - 2 * p.r); show(q.b, 2 * p.r - 1); });
     },
     /* la naissance d'un pli-faille, en quatre images */
     plifaille(g) {

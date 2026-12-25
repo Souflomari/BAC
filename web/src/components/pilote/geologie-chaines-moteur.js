@@ -63,7 +63,7 @@ const liste = (L, t = "Compare avec ta feuille") => `<div class="pari-k">${t}</d
    M : les maillons, dans l'ordre ; X : [maillon en trop, retour] ; ordre : l'ordre des boutons ; I : l'indice si le maillon choisi n'est pas le suivant ;
    phrase : les maillons forment une phrase ; P : ce que la scène montre après chaque maillon. */
 const CHAINES = {
-  doublee: { phrase: 1, M: ["Je lis : le forage traverse deux fois la couche C,", "donc la région s’est raccourcie."], X: [["Je lis : le forage traverse une seule fois la couche C,", "Compte les aplats sombres sur le trajet du forage."], ["donc la région s’est étirée.", "Étire une pile de cartes : les couches s’écartent. Aucune ne passe au-dessus d’elle-même."], ["donc la région s’est décalée sur le côté.", "Un décalage sur le côté ne superpose rien."]], ordre: [3, 2, 1, 4, 0], P: [{}, { r: 1 }],
+  doublee: { phrase: 1, M: ["Je lis : le forage traverse deux fois la couche C,", "donc la région s’est raccourcie."], X: [["Je lis : le forage traverse une seule fois la couche C,", "Suis le forage de haut en bas : combien de fois traverse-t-il la couche C ?"], ["donc la région s’est étirée.", "Étire une pile de cartes : les couches s’écartent. Aucune ne passe au-dessus d’elle-même."], ["donc la région s’est décalée sur le côté.", "Un décalage sur le côté ne superpose rien."]], ordre: [3, 2, 1, 4, 0], P: [{}, { r: 1 }],
     I: ["Commence par ce que tu vois. La déduction vient après.", "Une couche posée au-dessus d’elle-même : la région a-t-elle gagné ou perdu de la longueur ?"],
     suite: `<p>C’est l’œuvre d’une [[faille-inverse|faille inverse]]. Garde ces deux temps : <i>je lis…</i>, puis <i>donc…</i> Ils servent à chaque document.</p>` },
   "pli-faille": { M: ["les couches sont à plat", "la poussée les courbe : un pli se forme", "un flanc du pli s’étire, puis il casse", "le dessus avance sur le dessous"], X: [["la faille déjà faite se courbe, et donne le pli", "Une couche déjà coupée peut-elle encore faire ce pli d’un seul tenant ?"]], ordre: [2, 4, 0, 3, 1], P: [{ n: 1 }, { n: 2 }, { n: 3 }, { n: 4 }],
@@ -79,7 +79,7 @@ const CHAINES = {
     I: ["Tu es au fond de l’eau. Qu’est-ce qui y tombe chaque jour ?", "Sous la boue : une roche qui a touché l’eau.", "Par où la lave est-elle montée ?", "Un magma qui n’est pas sorti refroidit plus bas.", "Il ne reste que le dessous de la croûte."],
     suite: `<p>Une question de 2022, au rattrapage, montre cette pile et demande quatre noms (1 pt). Le corrigé, de haut en bas :</p>${cite("« 1. Basalte en coussinets (pillow lavas) »", "« 2. Filons de Dolérite »", "« 3. Gabbro »", "« 4. Péridotite »")}` },
   etapes: { M: ["les deux continents se rapprochent", "l’océan plonge sous un continent : la subduction", "l’océan se ferme", "les deux continents se heurtent : la collision", "la croûte se plisse, se casse et s’épaissit"], X: [["une dorsale s’ouvre entre les deux continents", "Une dorsale éloigne les plaques. Ici, elles se rapprochent."]], ordre: [3, 5, 1, 4, 0, 2], P: [{ n: 1 }, { n: 2 }, { n: 3 }, { n: 4 }, { n: 5 }],
-    I: ["Au début, un océan sépare deux continents.", "Quelque chose doit céder la place. Quoi ?", "L’océan plonge encore et encore. Que devient-il ?", "Il n’y a plus d’océan entre eux.", "La poussée continue."],
+    I: ["Pour que l’océan se ferme, que doivent d’abord faire les deux continents ?", "Quelque chose doit céder la place. Quoi ?", "L’océan plonge encore et encore. Que devient-il ?", "Il n’y a plus d’océan entre eux.", "La poussée continue."],
     suite: `<p>La trace qui reste entre les deux continents s’appelle une [[suture|suture]].</p>` },
   "bac17-deduire": { phrase: 1, M: ["Je lis : des failles inverses et des nappes de charriage,", "donc la région a subi une compression."], X: [["Je lis : une chaîne qui culmine à 1650 m,", "Une altitude ne dit pas dans quel sens on a poussé. Cherche des roches déformées."], ["donc la région a subi un étirement.", "Reprends le forage : une faille inverse raccourcit-elle, ou allonge-t-elle ?"], ["donc la région a subi une érosion.", "Elle a bien eu lieu, mais ce n’est pas une contrainte tectonique."]], ordre: [3, 2, 4, 0, 1],
     I: ["Commence par la preuve, lue sur la coupe.", "Que disent ces déformations ?"],
@@ -136,7 +136,7 @@ const STEPS = [
   text: ["Une [[plaque|plaque]] porte un océan. L’autre porte un continent.", { t: "Elles se rapprochent. Que fait en général la plaque de l’océan ?", fort: true }],
   verifie: { reveal: [{ p: { r: 1 }, d: 1100 }], ...VF([
     ["Elle plonge sous l’autre", true, "Oui : la plaque de l’océan est la plus dense. C’est la [[subduction|subduction]]."],
-    ["Elle s’arrête contre l’autre", false, "Les plaques continuent d’avancer. Il faut que l’une passe quelque part.", "Laquelle des deux est la plus dense ?"],
+    ["Elle s’arrête contre l’autre", false, "Les plaques continuent d’avancer. Il faut que l’une passe quelque part.", "La plaque de l’océan est la plus dense des deux. Dans quel sens part-elle ?"],
     ["Elle fond au contact de l’autre", false, "Le contact ne la fait pas fondre : c’est de la roche froide et solide.", "Elle reste solide. Par où peut-elle passer ?"]]) } },
 
 /* ===== 2. plier ou casser ===== */
@@ -188,7 +188,7 @@ const STEPS = [
     ["Il est monté du dessous, par une faille", false, "Sous lui, il n’y a que des roches jeunes, et aucune faille qui monte.", "Regarde ce qu’il y a juste sous l’îlot."]]) } },
 { cle: "carte-signe", beat: 3, scene: "coupe", set: LIEU("carte", "", ""), sujet: "lire un chevauchement sur une carte",
   text: ["Sur la carte, une ligne à triangles marque un chevauchement.", "Compare la carte et la coupe.", { t: "De quel côté sont les triangles ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 800 }], apres: { html: `<p>Le paquet du dessus est [[allochtone|allochtone]] : il vient d’ailleurs. Celui du dessous est [[autochtone|autochtone]] : il est resté là. Les triangles ne disent pas dans quel sens on a poussé.</p><p>Une question de 2025, en session normale, montre une coupe comme celle-ci. (1 pt)</p>${cite("« Sur votre feuille de rédaction, donnez le nom de cette structure et les noms des éléments numérotés 1, 2 et 3. »")}<p>1 est un îlot, 2 est un trou, 3 est le contact. Écris les quatre noms.</p>${volet("Compare avec le corrigé", cite("« Nom de la structure : Nappe de charriage ; 1- klippe ; 2- fenêtre ; 3- faille inverse (chevauchement). »"))}` }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 800 }], apres: { html: `<p>Le paquet du dessus est [[allochtone|allochtone]] : il vient d’ailleurs. Celui du dessous est [[autochtone|autochtone]] : il est resté là. Les triangles ne disent pas dans quel sens on a poussé.</p><p>Une question de 2025, en session normale, montre une coupe comme celle-ci. (1 pt)</p>${cite("« Sur votre feuille de rédaction, donnez le nom de cette structure et les noms des éléments numérotés 1, 2 et 3. »")}<p>Sur la figure : 1, l’îlot ; 2, le trou ; 3, le contact. Écris les quatre noms.</p>${volet("Compare avec le corrigé", cite("« Nom de la structure : Nappe de charriage ; 1- klippe ; 2- fenêtre ; 3- faille inverse (chevauchement). »"))}` }, ...VF([
     ["Du côté du paquet du dessus", true, "Oui : autour de l’îlot, ils sont dedans ; autour du trou, ils sont dehors."],
     ["Du côté du paquet du dessous", false, "Regarde l’îlot : ses triangles sont-ils dedans ou dehors ?", "Sur la coupe, quel paquet forme l’îlot ?"],
     ["Du côté du relief le plus haut", false, "Un triangle parle de la position des roches, pas de l’altitude.", "Pose le doigt sur l’îlot : quelle roche y a-t-il sous les triangles ?"]]) } },
@@ -213,9 +213,9 @@ const STEPS = [
 { cle: "sav-croute", beat: 4, scene: "coupe", tag: "SVT, 2019 normale", set: LIEU("croutes", "Deux croûtes à comparer", ""), sujet: "comparer deux croûtes",
   text: ["Un item du bac, mot pour mot. (0,5 pt)", "« En comparaison avec la croûte continentale, la croûte océanique est : »", { t: "Choisis la bonne suite.", fort: true }],
   verifie: { reveal: [{ p: { r: 1 }, d: 1000 }], apres: { html: `<p>Une question de 2025, en session normale, demande « deux différences » entre les deux <i>lithosphères</i>. Le corrigé accepte :</p>${cite("« l’épaisseur, la densité, la composition, l’âge et la localisation. »")}` }, ...VF([
-    ["a. plus épaisse et plus dense;", false, "Plus dense, oui. Pour l’épaisseur, demande-toi laquelle porte les hautes montagnes.", "Une moitié est juste. Laquelle ?"],
-    ["b. plus épaisse et moins dense ;", false, "Si elle était moins dense, plongerait-elle ?", "Souviens-toi : c’est la plaque de l’océan qui plonge."],
-    ["c. moins épaisse et plus dense ;", true, "Oui : c’est parce qu’elle est dense qu’elle plonge."],
+    ["a. plus épaisse et plus dense", false, "Plus dense, oui. Pour l’épaisseur, demande-toi laquelle porte les hautes montagnes.", "Une moitié est juste. Laquelle ?"],
+    ["b. plus épaisse et moins dense", false, "Si elle était moins dense, plongerait-elle ?", "Souviens-toi : c’est la plaque de l’océan qui plonge."],
+    ["c. moins épaisse et plus dense", true, "Oui : c’est parce qu’elle est dense qu’elle plonge."],
     ["d. moins épaisse et moins dense.", false, "Moins épaisse, oui. Mais c’est elle qui plonge.", "Une moitié est juste. Laquelle ?"]]) } },
 { cle: "plonge", beat: 4, scene: "coupe", set: LIEU("serre", "L’océan est fermé", "coupe hors échelle"),
   text: ["Tout l’océan a plongé. Un second continent arrive contre le premier.", "La poussée continue.", { t: "Que fait la croûte continentale ?", fort: true }],
@@ -226,9 +226,9 @@ const STEPS = [
 { cle: "obduction", beat: 4, scene: "coupe", tag: "SVT, 2016 normale", set: LIEU("deux", "Deux coupes", "hors échelle"), sujet: "l’obduction", 
   text: ["Deux coupes : une subduction, une obduction. C’est l’obduction qui laisse les grandes nappes d’ophiolites.", "« La formation des chaînes d’obduction est le résultat: » (0,5 pt)", { t: "Choisis la bonne suite, en regardant les deux coupes.", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 800 }], apres: { html: `<p><b>Retour à l’énigme.</b> Le basalte du Chenaillet vient du fond d’un océan. L’océan s’est fermé, et un morceau de son plancher a été porté sur un continent.</p><p>Par quel chemin exact ? Les coussins seuls ne le disent pas. Un sujet du bac part de cette question, et tu vas la retrouver.</p>` }, ...VF([
-    ["a- Du déplacement d’une lithosphère continentale au dessus d’une lithosphère océanique ;", false, "C’est la coupe A : l’océan est dessous.", "Dans une obduction, laquelle des deux est au-dessus ?"],
-    ["b- Du déplacement d’une lithosphère océanique au dessus d’une lithosphère continentale ;", true, "Oui, la coupe B : l’océan passe dessus. C’est l’[[obduction|obduction]]."],
-    ["c- De l’enfouissement d’une lithosphère océanique sous une lithosphère océanique ;", false, "Il n’y aurait aucun continent dans l’histoire.", "Sur quoi trouve-t-on une ophiolite ?"],
+    ["a- Du déplacement d’une lithosphère continentale au dessus d’une lithosphère océanique", false, "C’est la coupe A : l’océan est dessous.", "Dans une obduction, laquelle des deux est au-dessus ?"],
+    ["b- Du déplacement d’une lithosphère océanique au dessus d’une lithosphère continentale", true, "Oui, la coupe B : l’océan passe dessus. C’est l’[[obduction|obduction]]."],
+    ["c- De l’enfouissement d’une lithosphère océanique sous une lithosphère océanique", false, "Il n’y aurait aucun continent dans l’histoire.", "Sur quoi trouve-t-on une ophiolite ?"],
     ["d- De l’enfouissement d’une lithosphère océanique sous une lithosphère continentale.", false, "Enfouie sous un continent : c’est une subduction.", "Dans une obduction, laquelle des deux est au-dessus ?"]]) } },
 { cle: "trois-chaines", beat: 4, scene: "coupe", set: LIEU("trois", "Trois chaînes de montagnes", "coupes très simplifiées"), ctl: "trois", need: relieFait("trois-chaines", 3), needLabel: "Classe les trois chaînes", sujet: "trois types de chaînes",
   text: ["Trois chaînes, et ce qu’on y trouve.", { t: "Quelle histoire raconte chacune ?", fort: true }] },
@@ -401,7 +401,7 @@ const CTL = {
       const dire = (v) => r.setAttribute("aria-valuetext", `${100 - v} km de long, ${fr(epaisseur(v / 100), 1)} km d’épaisseur`);
       const poser = (v) => { if (G.q) return; const x = clamp(Math.round(v), 0, 30); ctx.stop(); garder(st, { s: x / 100 }); Object.assign(sc.p, st.base); sc.render(); r.value = String(x); dire(x); if (x >= BUT && !G.fini) { G.fini = true; voir(); suivantLibre("[data-q]"); } };
       const voir = () => {
-        r.disabled = G.fini; $("#gemoins").disabled = G.fini; $("#geplus").disabled = G.fini;
+        r.disabled = G.fini; $("#gemoins").disabled = G.fini; $("#geplus").disabled = G.fini; r.closest(".ge-regle").hidden = G.fini;
         $("#gedit").innerHTML = ty(G.fini && !G.q ? `${G.dit ? `${G.dit}<br>` : ""}<b>On la pousse encore, de 100 à 50 km en tout. Que devient l’épaisseur de départ ?</b>` : G.dit);
         $("#gechx").innerHTML = G.fini && !G.q ? OPT.map(([t], i) => `<button type="button" class="ctl-btn ge-choix" data-q="${i}"${G.ko.has(i) ? " disabled" : ""}>${t}</button>`).join("") : "";
         $("#gefin").innerHTML = G.q ? ty(`<p>Raccourcir, c’est épaissir. Une chaîne de montagnes est une région raccourcie.</p><p class="ge-note">Modèle simplifié : on pousse à l’horizontale, et la roche ne sort pas de la figure.</p>`) : "";
@@ -414,7 +414,7 @@ const CTL = {
       const v0 = Math.min(30, Math.round(st.base.s * 100)); r.value = String(v0); dire(v0); voir();
     } },
   mots: relier({ P: MOTS_PLI, ordre: [2, 0, 3, 1], question: (p) => `<b>Repère ${p.cause}</b> : quel est son nom ?`, faux: "Ce mot désigne un autre repère. Suis la flèche, ou l’accolade, jusqu’au bout.", bien: "<b>Les quatre noms sont posés.</b>",
-    suite: `Le corrigé (0,25 pt par nom) :${cite("« 1 : Pli anticlinal ; 2 : Charnière (on peut accepter axe du pli) ; 3: Plan axial ; 4 : flanc »")}<p>Pour le 1, le corrigé écrit « Pli anticlinal » : dis lequel.</p>` }),
+    suite: `Le corrigé (0,25 pt par nom) :${cite("« 1 : Pli anticlinal ; 2 : Charnière (on peut accepter axe du pli) ; 3: Plan axial ; 4 : flanc »")}<p>Pour le 1, n’écris pas seulement « pli » : précise « anticlinal ».</p>` }),
   types: relier({ P: PLIS, ordre: [1, 2, 0], question: (p) => `<b>${p.cause}</b> : quel nom ?`, faux: "Ce nom va à un autre pli. Compare les plans axiaux.", bien: "<b>Droit, déversé, couché.</b>",
     suite: `<p>Plus le plan axial se couche, plus la poussée a emporté le pli d’un côté.</p>` }),
   failles: relier({ P: FAILLES, ordre: [2, 0, 1], question: (p) => `<b>${p.cause}</b> : qu’ont fait les deux blocs ?`, faux: "Suis la même couche de part et d’autre de la cassure, et les demi-flèches.", bien: "<b>Trois mouvements, trois failles.</b>",

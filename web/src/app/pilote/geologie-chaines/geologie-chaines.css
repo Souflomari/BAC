@@ -54,3 +54,9 @@
 .pilote[data-pilote="geologie-chaines"] .ge-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
 .pilote[data-pilote="geologie-chaines"] .ge-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }
 
+
+/* au téléphone, une coupe légendée ne se lit plus sous 224 px : la scène garde cette hauteur, même quand le texte est long */
+@media (max-width: 899px) {
+  .pilote[data-pilote="geologie-chaines"] .stage-wrap { height: max(var(--scene-tel), min(224px, 34svh)); }
+}
+.pilote[data-pilote="geologie-chaines"] .ge-regle[hidden] { display: none; }

@@ -31,7 +31,7 @@ export function scenesC(ctx, O, { FIN = [], PAIRES = [] }) {
       const T = (this.G.trois = E("g", {}, g));
       this.t = PILES.map(([l, L], i) => { const x = 24 + i * 326; fx(T, x + 150, 152, l, "ge-g s-ink", "middle"); L.forEach(([k, t], j) => { const y = 176 + j * 98; zone(T, `M${x} ${y} H${x + 300} V${y + 98} H${x} Z`, k, 5); bloc(T, x + 150, y + 49, t, 15, "ge-n s-ink"); }); return E("rect", { x: x - 10, y: 104, width: 320, height: 574, rx: 12, class: "nofill k-a", "stroke-width": 6 }, T); });
       const D = (this.G.deux = E("g", {}, g));
-      DEUX.forEach(([t, L], i) => { const x = i ? 540 : 40; fx(D, x + 210, 152, t, "ge-ti s-ink", "middle"); let y = 176; L.forEach(([k, n, h]) => { zone(D, `M${x} ${y} H${x + 420} V${y + 98 * h} H${x} Z`, k, 5); bloc(D, x + 210, y + 49 * h, n, 20, "ge-n s-ink"); y += 98 * h; }); });
+      DEUX.forEach(([t, L], i) => { const x = i ? 540 : 40; fx(D, x + 210, 152, t, "ge-ti s-ink", "middle"); let y = 176; L.forEach(([k, n, h]) => { zone(D, `M${x} ${y} H${x + 420} V${y + 98 * h} H${x} Z`, k, 5); bloc(D, x + 210, y + 49 * h, n, 13, "ge-n s-ink"); y += 98 * h; }); });
     },
     render() { const p = this.p; this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0); this.c.forEach((x, i) => show(x, clamp(p.n - i, 0, 1))); this.t.forEach((x, i) => show(x, i === 1 ? p.r : 0)); },
   });

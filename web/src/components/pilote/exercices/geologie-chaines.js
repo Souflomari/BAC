@@ -67,7 +67,7 @@ function svgAxe(a, ou) {
 function svgFaille(d, monte, p1, p2) {
   const m = (x) => (d > 0 ? x : 340 - x), F = (y) => 130 + (y - 30) * 0.5, k = monte > 0 ? -26 : 26, B = 170;
   const bloc = (dessus) => { const y0 = 62 + (dessus ? k : 0); return [[40, y0 + 30, 0.05], [y0 + 30, y0 + 50, 0.38], [y0 + 50, y0 + 74, 0.12], [y0 + 74, B, 0.22]].map(([a, b, o]) => { const c = dessus ? 330 : 10; return ch(`M${m(c)} ${a} L${r1(m(F(a)))} ${a} L${r1(m(F(b)))} ${b} L${m(c)} ${b} Z`, o); }).join(""); };
-  return svg(196, "Une faille inclinée coupe des couches ; la couche sombre est décalée", `${bloc(false)}${bloc(true)}<path d="M${r1(m(F(34)))} 34 L${r1(m(F(B + 8)))} ${B + 8}" stroke="${C.a}" stroke-width="3"/>${txt(m(60), 107, `haut à ${mille(p1)} m`, { w: 700 })}${txt(m(276), 107 + k, `haut à ${mille(p2)} m`, { w: 700 })}${txt(m(60), 190, "bloc 1")}${txt(170, 24, "le sol, aplani\u202f; décalage hors échelle", { c: C.dim })}${txt(m(280), 190, "bloc 2")}`);
+  return svg(196, "Une faille inclinée coupe des couches ; la couche C est décalée", `${bloc(false)}${bloc(true)}<path d="M${r1(m(F(34)))} 34 L${r1(m(F(B + 8)))} ${B + 8}" stroke="${C.a}" stroke-width="3"/>${txt(m(60), 107, `C : haut à ${mille(p1)} m`, { w: 700 })}${txt(m(276), 107 + k, `C : haut à ${mille(p2)} m`, { w: 700 })}${txt(m(60), 190, "bloc 1")}${txt(170, 24, "le sol, aplani\u202f; décalage hors échelle", { c: C.dim })}${txt(m(280), 190, "bloc 2")}`);
 }
 /** une carte : à l'est le paquet du dessus, ses klippes à l'ouest, une fenêtre parfois ; les zones portent une lettre */
 function svgCarte(miroir, kl, fen, lettres, pts, noms) {
@@ -89,7 +89,7 @@ const ex1 = {
     const rangCoeur = coeurVieux === vieux1 ? [5, 4, 3, 2, 1] : [1, 2, 3, 4, 5], nom = a === 0 ? "droit" : a < 60 ? "déversé" : "couché", nC = rangCoeur[4];
     const K = [["Un anticlinal", 1, 1], ["Un anticlinal", 1, 0], ["Un synclinal", 0, 0], ["Un synclinal", 0, 1]];
     const FORME = { droit: "droit : son plan axial est vertical", "déversé": "déversé : son plan axial est penché", "couché": "couché : son plan axial est presque à plat" };
-    const DIT = { "charnière": "l’endroit où le pli tourne le plus", flanc: "le côté du pli, entre deux charnières", "plan axial": "la surface qui partage le pli en deux" };
+    const DIT = { "charnière": "l’endroit où le pli tourne le plus", flanc: "le côté du pli, à partir de la charnière", "plan axial": "la surface qui partage le pli en deux" };
     return {
       enonce: `Deux plis, dans une région inventée. Sur la figure, la couche 1 est la plus <b>${vieux1 ? "ancienne" : "récente"}</b>, la couche 5 la plus <b>${vieux1 ? "récente" : "ancienne"}</b>. Le premier pli est vu ${dessus ? "de dessus" : "en coupe"}. Le second est dessiné en dessous, avec une flèche.`,
       figure: `${dessus ? svgBandes(rangCoeur) : svgPli(anti, rangCoeur)}${svgAxe(a, ou)}`,
@@ -110,7 +110,7 @@ const ex2 = {
     const inv = h.int(0, 1) === 1, d = h.pick([1, -1]), p1 = h.int(9, 16) * 50, dec = h.int(2, 8) * 50, p2 = inv ? p1 - dec : p1 + dec;
     const K = [["Une faille inverse", 1, 1], ["Une faille inverse", 1, 0], ["Une faille normale", 0, 0], ["Une faille normale", 0, 1]], M = [["comprimée", 1, 1], ["comprimée", 1, 0], ["étirée", 0, 0], ["étirée", 0, 1]];
     return {
-      enonce: `${INVENTE} Deux forages donnent la profondeur du haut de la couche sombre, de part et d’autre d’une faille inclinée. Le bloc 2 repose sur la faille : c’est le bloc du dessus. Avant la faille, la couche était à la même profondeur partout. Le bloc 1 n’a pas bougé, et l’érosion a aplani le sol.`,
+      enonce: `${INVENTE} Deux forages donnent la profondeur du haut de la couche C, de part et d’autre d’une faille inclinée. Le bloc 2 repose sur la faille : c’est le bloc du dessus. Avant la faille, la couche était à la même profondeur partout. Le bloc 1 n’a pas bougé, et l’érosion a aplani le sol.`,
       figure: svgFaille(d, inv ? 1 : -1, p1, p2),
       questions: [
         qcm(h, "Quelle est cette faille ?", K.map(([n, t, m]) => { const ok = !!t === inv && !!m === inv; return [`${n} : le bloc 2 est ${m ? "monté" : "descendu"}`, ok, ok ? "Oui : c’est le mouvement du bloc du dessus qui décide." : !!m !== inv ? `Le haut de la couche est à ${mille(p2)} m dans le bloc 2, contre ${mille(p1)} m dans le bloc 1. Le plus petit nombre est le plus haut.` : "Le mouvement est bien lu. C’est le nom qui ne va pas avec lui.", !!m !== inv ? X.bloc : X.nom]; }), "Dans quel bloc la couche est-elle le moins profonde ?"),
