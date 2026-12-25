@@ -56,7 +56,7 @@ export function scenesA(ctx, O) {
     haut(o) { return Math.min(150, Math.max(46, Math.abs(this.X(o[1]) - this.X(o[0])) * 0.5)); },
     render() {
       const p = this.p, X = (v) => this.X(v), n = Math.floor((p.hi - p.lo) / p.pas + 1e-9);
-      const bas = p.A.reduce((m, o) => (o[3] ? Math.max(m, this.haut(o) + (o[2] ? 56 : 20)) : m), 0); // des flèches dessous : les nombres de l'axe passent sous elles
+      const bas = p.A.reduce((m, o, i) => (o[3] ? Math.max(m, (this.haut(o) + (o[2] ? 56 : 20)) * u01(p.f - i)) : m), 0); // des flèches dessous : les nombres de l'axe passent sous elles
       this.T.set(p.ti, p.su);
       this.K.forEach((k, i) => {
         const v = p.lo + i * p.pas, on = i <= n;

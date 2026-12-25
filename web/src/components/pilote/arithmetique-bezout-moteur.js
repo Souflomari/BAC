@@ -70,11 +70,11 @@ const STEPS = [
 /* ===== 0. l'énigme ===== */
 { cle: "tour", beat: 0, scene: "lignes", d: 1, set: { ...L0, L: ["1387 → 138 + 2 × 7 = 152", "152 → 15 + 2 × 2 = 19", "1386 → 138 + 2 × 6 = 150", "150 → 15 + 2 × 0 = 15"], ti: "Un multiple de 19 ?", su: "On barre le dernier chiffre, on ajoute son double" },
   seq: [{ p: { n: 2 }, d: 1500 }, { p: { n: 4 }, d: 1500, w: 300 }],
-  text: ["Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.", "1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.", { t: "On veut la même astuce pour 23. Par quoi remplacer le double ?", fort: true }],
-  pari: { tranche: "bac-u", apres: { html: "La réponse est dans un vrai sujet du bac. Il te faut d’abord trois outils : les congruences, Bézout et Gauss." }, ...BET([
-    ["Par rien : on garde le double", "Garde ton idée. On la testera avec le sujet de 2024."],
-    ["Par un autre nombre, toujours le même", "Garde ton idée. On la testera avec le sujet de 2024.", 1],
-    ["Par un nombre qui change à chaque tour", "Garde ton idée. On la testera avec le sujet de 2024."]]) } },
+  text: ["Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.", "1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.", { t: "On veut la même astuce pour 23. Combien de fois faut-il ajouter le chiffre barré ?", fort: true }],
+  pari: { tranche: "bac-u", apres: { html: "La réponse est dans un vrai sujet du bac. Il te faut d’abord trois outils : les [[congruence|congruences]], [[bezout|Bézout]] et [[gauss|Gauss]]." }, ...BET([
+    ["Deux fois, comme pour 19", "Garde ton idée. On la testera avec le sujet de 2024."],
+    ["Un autre nombre de fois, toujours le même", "Garde ton idée. On la testera avec le sujet de 2024.", 1],
+    ["Un nombre de fois qui change à chaque tour", "Garde ton idée. On la testera avec le sujet de 2024."]]) } },
 
 /* ===== 1. ce qu'il faut savoir ===== */
 { cle: "savoir", beat: 1, scene: "savoir", sujet: "le reste d’une division", set: { tri: 0, rs: 0 },
@@ -95,7 +95,7 @@ const STEPS = [
   text: ["Un nombre négatif a aussi un reste. La règle est la même que pour 43.", { t: "Quel est le reste de −17 dans la division par 5 ?", fort: true }] },
 { cle: "congru", beat: 2, scene: "droite", d: 1, sujet: "deux nombres de même reste", set: { ...D0, lo: -25, hi: 45, T: [-20, 0, 20, 35], pts: [[-17, "−17"], [38, "38"]], A: [[-20, -17, "+3"], [35, 38, "+3"], [-17, 38, "55 = 5 × 11"]], f: 2, ti: "Le même reste", su: "38 = 5 × 7 + 3 et −17 = 5 × (−4) + 3" },
   text: ["38 et −17 ont le même reste dans la division par 5.", { t: "Que dire de leur différence, 38 − (−17) ?", fort: true }],
-  pari: { reveal: [{ p: { f: 3 }, d: 1100 }], apres: { tex: [["a\\equiv b\\ [n]\\iff n\\text{ divise }a-b", "a ≡ b [n] équivaut à : n divise a − b"]], html: "On lit « *a* est [[congruence|congru]] à *b* modulo *n* ». Ici, 38 ≡ −17 [5]." }, ...VF([
+  pari: { reveal: [{ p: { f: 3 }, d: 1100 }], apres: { tex: [["a\\equiv b\\ [n]\\iff n\\text{ divise }a-b", "a ≡ b [n] équivaut à : n divise a − b"]], html: "*a* ≡ *b* [*n*] veut dire : <b>même reste dans la division par *n*</b>. On lit « *a* est [[congruence|congru]] à *b* modulo *n* ». Ici, 38 ≡ −17 [5]." }, ...VF([
     ["C’est un multiple de 5", true, "Oui : 38 + 17 = 55 = 5 × 11. En soustrayant, les deux restes s’annulent."],
     ["C’est un nombre inférieur à 5", false, "38 − (−17) = 55. Les nombres peuvent être très éloignés.", "Calcule cette différence."],
     ["C’est 0, comme pour les restes", false, "Les restes sont égaux, pas les nombres : 38 − (−17) = 55.", "Calcule cette différence."]]) } },
@@ -104,10 +104,10 @@ const STEPS = [
   pari: { reveal: [{ p: { n: 2 }, d: 800 }], ...VF([
     ["0", true, "Oui : 9 + 6 = 15, un multiple de 5."],
     ["4", false, "C’est le reste de *a*² seul. Il manque 2*a*.", "Que vaut 2*a* modulo 5 ?"],
-    ["1", false, "Tu as remplacé *a* par 3 dans *a*², mais par 1 dans 2*a*.", "Remplace *a* par 3 partout."]]) } },
+    ["1", false, "C’est le reste de 2*a* seul. Il manque *a*².", "Que vaut *a*² modulo 5 ?"]]) } },
 { cle: "proprietes", beat: 2, scene: "copie", d: 1, sujet: "prouver qu’on peut multiplier", set: { ...L0, L: ["On suppose : *n* divise *a* − *b* et *c* − *d*.", "On veut : *n* divise *ac* − *bd*.", "!*ac* − *bd* = *ac* − *ad* + *ad* − *bd*", "!= *a*(*c* − *d*) + *d*(*a* − *b*)", "Donc *n* divise *ac* − *bd*."], n: 2, ti: "Pourquoi peut-on multiplier ?", su: "*a* ≡ *b* [*n*] et *c* ≡ *d* [*n*]" },
   text: ["Une preuve commence par deux lignes : ce qu’on suppose, ce qu’on veut.", { t: "Quel geste fait paraître *a* − *b* et *c* − *d* dans *ac* − *bd* ?", fort: true }],
-  pari: { reveal: [{ p: { n: 5 }, d: 2400 }], apres: { tex: [["ac\\equiv bd\\ [n]", "ac ≡ bd [n]"], ["a^k\\equiv b^k\\ [n]", "a puissance k ≡ b puissance k [n]"]], html: "La seconde ligne vient de la première : on multiplie *a* ≡ *b* par elle-même. Pour la somme, *a* + *c* ≡ *b* + *d*, la preuve est directe." }, ...VF([
+  pari: { reveal: [{ p: { n: 5 }, d: 2400 }], apres: { tex: [["ac\\equiv bd\\ [n]", "ac ≡ bd [n]"], ["a^k\\equiv b^k\\ [n]\\quad(k\\in\\mathbb{N}^*)", "a puissance k ≡ b puissance k [n], pour tout entier k non nul"]], html: "La seconde ligne vient de la première : on multiplie *a* ≡ *b* par elle-même. Pour la somme, *a* + *c* ≡ *b* + *d*, la preuve est directe." }, ...VF([
     ["Ajouter et retirer *ad*", true, "Oui : *ad* a une lettre commune avec *ac*, et une avec *bd*."],
     ["Mettre *a* en facteur", false, "*a* est dans *ac*, mais pas dans *bd*.", "Il faut un terme qui ressemble à *ac* et à *bd*."],
     ["Mettre *c* au carré", false, "Aucun carré ne paraît dans *a* − *b* ni dans *c* − *d*.", "Il faut un terme qui ressemble à *ac* et à *bd*."]]) } },
@@ -142,14 +142,14 @@ const STEPS = [
 
 /* ===== 4. Euclide et Bézout ===== */
 { cle: "pas", beat: 4, scene: "droite", d: 1, set: { ...D0, lo: -20, hi: 30, pas: 2, T: [-20, -10, 0, 10, 20, 30], A: [[0, 6, "+6"], [6, 12, "+6"], [12, 2, "−10", 1]], C: suite(-20, 30, 2), pi: 1, ti: "Des sauts de 10 et de 6", su: "Dans les deux sens, autant qu’on veut" }, ctl: "sauts", html: () => sautsHTML(),
-  text: ["Un pion part de 0. Il saute de 10 ou de 6, vers la droite ou vers la gauche. Essaie.", { t: "Quelle est la plus petite case positive qu’il peut atteindre ?", fort: true }],
+  text: ["Un pion part de 0. Il saute de 10 ou de 6, vers la droite ou vers la gauche. Essaie.", { t: "Quelle est la première case, à droite de 0, qu’il peut atteindre ?", fort: true }],
   pari: { reveal: [{ p: { pion: 0 }, d: 300 }, { p: { f: 1, pion: 6 }, d: 700 }, { p: { f: 2, pion: 12 }, d: 700 }, { p: { f: 3, pion: 2 }, d: 900 }, { p: { co: 1 }, d: 1100 }], apres: { html: "Les cases atteintes sont les multiples de 2. Et 2 est le plus grand diviseur commun de 10 et 6, leur [[pgcd|PGCD]], noté 10 ∧ 6." }, ...BET([
     ["La case 1", "10 et 6 sont pairs : le pion reste toujours sur une case paire."],
     ["La case 2", "Oui : 6 + 6 − 10 = 2. La case 1 est hors d’atteinte, car 10 et 6 sont pairs.", 1],
     ["La case 4", "10 − 6 = 4, c’est vrai. Mais 6 + 6 − 10 = 2 : on fait mieux."]]) } },
-{ cle: "euclide-pourquoi", beat: 4, scene: "lignes", d: 1, sujet: "pourquoi Euclide marche", set: { ...L0, L: ["84 = 30 × 2 + 24", "!24 = 84 − 2 × 30", "!84 ∧ 30 = 30 ∧ 24"], n: 1, ti: "Le PGCD de 84 et 30", su: "On divise le grand par le petit" },
+{ cle: "euclide-pourquoi", beat: 4, scene: "lignes", d: 1, sujet: "pourquoi Euclide marche", set: { ...L0, L: ["84 = 30 × 2 + *r*", "!*r* = 84 − 2 × 30 = 24", "!84 ∧ 30 = 30 ∧ 24"], n: 1, ti: "Le PGCD de 84 et 30", su: "On divise le grand par le petit" },
   text: ["Un entier *d* divise 84 et 30.", { t: "Quel autre nombre divise-t-il à coup sûr ?", fort: true }],
-  pari: { reveal: [{ p: { n: 3 }, d: 1500 }], apres: { html: "On recommence avec 30 et 24, plus petits : 30 = 24 × 1 + 6, puis 24 = 6 × 4 + 0. Le <b>dernier reste non nul</b> est le PGCD : 84 ∧ 30 = 6. C’est l’algorithme d’Euclide." }, ...VF([
+  pari: { reveal: [{ p: { n: 3 }, d: 1500 }], apres: { html: "Dans l’autre sens, un diviseur de 30 et de 24 divise 2 × 30 + 24 = 84 : les deux paires ont le même PGCD. On recommence : 30 = 24 × 1 + 6, puis 24 = 6 × 4 + 0. Le <b>dernier reste non nul</b> est le PGCD : 84 ∧ 30 = 6. C’est l’algorithme d’Euclide." }, ...VF([
     ["24", true, "Oui : 24 = 84 − 2 × 30, une combinaison de deux multiples de *d*."],
     ["28", false, "6 divise 84 et 30, mais pas 28.", "Lequel s’écrit avec 84 et 30 seulement ?"],
     ["2", false, "3 divise 84 et 30, mais pas 2.", "Lequel s’écrit avec 84 et 30 seulement ?"]]) } },
@@ -164,7 +164,7 @@ const STEPS = [
 { cle: "remonter-long", beat: 4, scene: "lignes", d: 1, sujet: "remonter trois divisions", set: { ...L0, L: ["50 = 18 × 2 + 14", "18 = 14 × 1 + 4", "14 = 4 × 3 + 2", "2 = 14 − 3 × 4", "!2 = 14 − 3 × (18 − 14)", "!2 = 4 × 14 − 3 × 18"], n: 4, ti: "50 ∧ 18 = 2", su: "On remplace un reste à la fois, en partant du bas" },
   text: ["Trois divisions, cette fois. On remplace d’abord 4 par 18 − 14.", { t: "Quelle ligne obtiens-tu ?", fort: true }],
   pari: { reveal: [{ p: { n: 6 }, d: 1600 }], ...VF([
-    ["2 = 4 × 14 − 3 × 18", true, "Oui : 14 − 3 × 18 + 3 × 14. On garde 14 et 18 sans les multiplier."],
+    ["2 = 4 × 14 − 3 × 18", true, "Oui : 14 − 3 × 18 + 3 × 14. On garde 14 et 18 en vue, sans calculer les produits."],
     ["2 = 1 × 14 − 3 × 18", false, "Tu as oublié le + 3 × 14 qui sort de la parenthèse.", "Développe 3 × (18 − 14) en entier."],
     ["2 = −2 × 14 − 3 × 18", false, "− 3 × (18 − 14) = − 3 × 18 + 3 × 14 : c’est un plus.", "Que devient le signe de 14 ?"]]) } },
 { cle: "coefficient", beat: 4, scene: "lignes", d: 1, set: { ...L0, L: ["50 = 18 × 2 + 14", "2 = 4 × 14 − 3 × 18", "!2 = 4 × (50 − 2 × 18) − 3 × 18", "!2 = 4 × 50 − 11 × 18"], n: 2, ti: "La dernière marche", su: "" }, ctl: "calc",
@@ -177,17 +177,17 @@ const STEPS = [
     ["Ils ont 2 ou 3 pour diviseur commun", false, "2 et 3 sont les coefficients. Avec *n* = 2 : 8 et 5, sans diviseur commun autre que 1.", "Essaie avec *n* = 2."]]) } },
 { cle: "portee", beat: 4, scene: "lignes", d: 1, sujet: "quand la combinaison vaut 2", set: { ...L0, L: ["*au* + *bv* = 2", "!*a* ∧ *b* divise 2", "4 × 3 − 5 × 2 = 2 et 4 ∧ 5 = 1"], n: 1, ti: "Une combinaison qui vaut 2", su: "" },
   text: ["Cette fois, on a trouvé deux entiers *u* et *v* avec *au* + *bv* = 2.", { t: "Que peut valoir le PGCD de *a* et *b* ?", fort: true }],
-  pari: { reveal: [{ p: { n: 3 }, d: 1400 }], apres: { html: "*au* + *bv* = *c* dit seulement que <b>*a* ∧ *b* divise *c*</b>. Le cas *c* = 1 est le seul où l’on conclut tout de suite." }, ...VF([
+  pari: { reveal: [{ p: { n: 3 }, d: 1400 }], apres: { html: "*au* + *bv* = *c* dit seulement que <b>*a* ∧ *b* divise *c*</b>. Quand *c* = 1, on conclut tout de suite : le PGCD vaut 1." }, ...VF([
     ["1 ou 2", true, "Oui : il divise la combinaison, donc il divise 2."],
     ["2, forcément", false, "4 × 3 − 5 × 2 = 2, et pourtant 4 ∧ 5 = 1.", "Que divise un diviseur commun de *a* et *b* ?"],
     ["2 ou plus", false, "Un diviseur commun divise 2 : il ne peut pas le dépasser.", "Que divise un diviseur commun de *a* et *b* ?"]]) } },
 
 /* ===== 5. défaire une multiplication ===== */
 { cle: "inverse", beat: 5, scene: "lignes", d: 1, set: { ...L0, L: ["5 × 7 − 2 × 17 = 1", "!5 × 7 ≡ 1 [17]"], n: 1, ti: "Se débarrasser du 7", su: "7*x* ≡ 4 [17]" }, ctl: "calc",
-  text: ["On veut résoudre 7*x* ≡ 4 [17]. On ne divise pas par 7 : on cherche un entier *u* avec 7*u* ≡ 1 [17].", "Bézout a donné 5 × 7 − 2 × 17 = 1.", { t: "Que vaut *u*, entre 0 et 16 ?", fort: true }] },
+  text: ["On veut résoudre 7*x* ≡ 4 [17]. On ne divise pas par 7 : on cherche un entier *u* avec 7*u* ≡ 1 [17].", "Euclide donne 17 = 7 × 2 + 3, puis 7 = 3 × 2 + 1. On remonte : 5 × 7 − 2 × 17 = 1.", { t: "Que vaut *u*, entre 0 et 16 ?", fort: true }] },
 { cle: "existe", beat: 5, scene: "lignes", d: 1, sujet: "quand un inverse existe", set: { ...L0, L: ["21 = 3 × 7", "!10 × 19 = 190 = 21 × 9 + 1"], n: 1, ti: "Modulo 21", su: "" },
   text: ["Modulo 17, le nombre 7 a un [[inverse-modulo|inverse]].", { t: "Et modulo 21, lequel de ces nombres a un inverse ?", fort: true }],
-  pari: { reveal: [{ p: { n: 2 }, d: 800 }], apres: { tex: [["\\exists u,\\ au\\equiv 1\\ [n]\\iff a\\wedge n=1", "a a un inverse modulo n équivaut à a ∧ n = 1"]], html: "C’est Bézout : *au* ≡ 1 [*n*] veut dire *au* + *nv* = 1. Dans ce cas seulement, on peut simplifier une congruence par *a*." }, ...VF([
+  pari: { reveal: [{ p: { n: 2 }, d: 800 }], apres: { tex: [["\\exists u,\\ au\\equiv 1\\ [n]\\iff a\\wedge n=1", "a a un inverse modulo n équivaut à a ∧ n = 1"]], html: "C’est Bézout : *au* ≡ 1 [*n*] veut dire *au* + *nv* = 1, pour un certain entier *v*. Dans ce cas seulement, on peut simplifier une congruence par *a*." }, ...VF([
     ["10", true, "Oui : 10 ∧ 21 = 1. Son inverse est 19."],
     ["7", false, "7 est premier, mais 7 divise 21. Si 7*u* = 1 + 21*k*, alors 7 divise 1 : impossible.", "Cherche un diviseur commun avec 21."],
     ["9", false, "9 ∧ 21 = 3. Si 9*u* = 1 + 21*k*, alors 3 divise 1 : impossible.", "Cherche un diviseur commun avec 21."]]) } },
@@ -207,7 +207,7 @@ const STEPS = [
 /* ===== 6. Gauss ===== */
 { cle: "gauss-cas", beat: 6, scene: "lignes", d: 1, sujet: "passer d’un produit à un facteur", set: { ...L0, L: ["12 divise 8 × 3, mais pas 3", "12 divise 9 × 4, mais pas 4", "!12 ∧ 35 = 1"], n: 0, ti: "12 divise un produit", su: "Divise-t-il le facteur *c* ?" },
   text: ["12 divise un produit où *c* est un facteur.", { t: "Dans quel cas 12 divise-t-il *c* à coup sûr ?", fort: true }],
-  pari: { reveal: [{ p: { n: 3 }, d: 1700 }], apres: { tex: [["\\left.\\begin{array}{l}a\\text{ divise }bc\\\\ a\\wedge b=1\\end{array}\\right\\}\\Rightarrow a\\text{ divise }c", "Si a divise bc et a ∧ b = 1, alors a divise c"]], html: "C’est le théorème de [[gauss|Gauss]]. Les deux hypothèses sont nécessaires." }, ...VF([
+  pari: { reveal: [{ p: { n: 3 }, d: 1700 }], apres: { tex: [["\\left.\\begin{array}{l}a\\text{ divise }bc\\\\ a\\wedge b=1\\end{array}\\right\\}\\Rightarrow a\\text{ divise }c", "Si a divise bc et a ∧ b = 1, alors a divise c"]], html: "C’est le théorème de [[gauss|Gauss]]. S’il manque une des deux hypothèses, on ne peut pas conclure." }, ...VF([
     ["12 divise 35*c*", true, "Oui : 12 et 35 n’ont aucun diviseur commun autre que 1. *c* doit tout apporter."],
     ["12 divise 8*c*", false, "Avec *c* = 3 : 12 divise 24, mais pas 3. Le 8 apportait déjà un 4.", "Essaie un petit *c*."],
     ["12 divise 9*c*", false, "Avec *c* = 4 : 12 divise 36, mais pas 4. Le 9 apportait déjà un 3.", "Essaie un petit *c*."]]) } },
@@ -230,7 +230,7 @@ const STEPS = [
     ["La ligne 3", true, "Oui : 9 = 6 × 1 + 3. L’hypothèse de Gauss manque."],
     ["La ligne 4", false, "Elle est fausse, mais elle répète la ligne d’avant.", "Vérifie chaque ligne avec les nombres."]]) } },
 { cle: "pourquoi-deux", beat: 6, scene: "lignes", d: 1, set: { ...L0, L: ["*m* = 10*q* + *r*", "10(*q* + *ur*) = 10*q* + 10*ur*", "!10 × 2 = 20 = 19 + 1"], n: 2, ti: "Retour à l’astuce", su: "*q* : ce qui reste quand on barre ; *r* : le chiffre barré" }, ctl: "calc",
-  text: ["L’astuce remplace *m* par *q* + *ur*. On voudrait 10(*q* + *ur*) ≡ *m* [19].", "Il suffit que 10*u* ≡ 1 [19].", { t: "Que vaut *u*, entre 0 et 18 ?", fort: true }] },
+  text: ["L’astuce remplace *m* par *q* + *ur*. On voudrait 10(*q* + *ur*) ≡ *m* [19], pour que 19 divise les deux à la fois.", "Il suffit que 10*u* ≡ 1 [19].", { t: "Que vaut *u*, entre 0 et 18 ?", fort: true }] },
 { cle: "preuve-19", beat: 6, scene: "copie", d: 1, sujet: "prouver l’astuce : premier sens", set: { ...L0, L: ["*m* = 10*q* + *r*. On suppose : 19 divise *m*.", "Or 10(*q* + 2*r*) = *m* + 19*r*.", "Donc 19 divise 10(*q* + 2*r*).", "!Or 19 ∧ 10 = 1. D’après Gauss,", "!19 divise *q* + 2*r*."], n: 3, ti: "Si 19 divise *m*…", su: "…alors 19 divise *q* + 2*r*" },
   text: ["19 divise le produit 10(*q* + 2*r*). On veut qu’il divise *q* + 2*r*.", { t: "Quelle raison écris-tu ?", fort: true }],
   pari: { reveal: [{ p: { n: 5 }, d: 1500 }], ...VF([
@@ -239,7 +239,7 @@ const STEPS = [
     ["10 et *q* + 2*r* sont premiers entre eux", false, "Ce n’est pas la bonne paire, et on n’en sait rien.", "Que demande Gauss sur 19 et 10 ?"]]) } },
 { cle: "preuve-retour", beat: 6, scene: "copie", d: 1, sujet: "prouver l’astuce : l’autre sens", set: { ...L0, L: ["Réciproquement,", "!on suppose : 19 divise *q* + 2*r*.", "!Or *m* = 10(*q* + 2*r*) − 19*r*.", "!Donc 19 divise *m*."], n: 1, ti: "L’autre sens", su: "On veut : 19 divise *m*" },
   text: ["L’astuce dit « si et seulement si ». Il manque un sens.", { t: "Que supposes-tu pour commencer ?", fort: true }],
-  pari: { reveal: [{ p: { n: 4 }, d: 2000 }], apres: { html: "Les deux sens sont prouvés : <b>19 divise *m* si et seulement si 19 divise *q* + 2*r*</b>. À chaque tour, on garde donc la même réponse, avec un nombre plus petit." }, ...VF([
+  pari: { reveal: [{ p: { n: 4 }, d: 2000 }], apres: { html: "Les deux sens sont prouvés : <b>19 divise *m* si et seulement si 19 divise *q* + 2*r*</b>. À chaque tour, la réponse ne change pas. Et tant que le nombre dépasse 19, il diminue." }, ...VF([
     ["19 divise *q* + 2*r*", true, "Oui : on part de la conclusion du premier sens."],
     ["19 divise 10*q* + *r*", false, "10*q* + *r*, c’est *m* : tu supposes ce que tu veux prouver.", "Que faut-il prouver dans ce sens ?"],
     ["19 divise *q* − 2*r*", false, "Ce nombre n’est pas celui de l’astuce.", "Relis la conclusion du premier sens."]]) } },
@@ -276,7 +276,7 @@ const STEPS = [
     ["14 divise *x* + 2", false, "14 divise l’autre facteur, 6 − *y*. Ici, on part de 5.", "Quel nombre divise 14(*x* + 2) ?"],
     ["5 est égal à *x* + 2", false, "C’est un cas parmi d’autres : *x* + 2 peut valoir 0, 5, 10, −5.", "« Divise », est-ce « est égal à » ?"]]) } },
 { cle: "parametre", beat: 7, scene: "droite", d: 1, sujet: "le lien entre x et y", set: { ...D0, lo: -5, hi: 75, pas: 5, T: [0, 70], A: [...suite(0, 56, 14).map((v, i) => [v, v + 14, i === 2 ? "+14" : ""]), ...suite(0, 65, 5).map((v, i) => [70 - v, 65 - v, "", 1])], ti: "14*x* + 5*y* = 2", su: "*x* monte de 1 : +14 ; *y* descend de 1 : −5" },
-  text: ["*x* + 2 = 5*k*. On remplace dans 14(*x* + 2) = 5(6 − *y*).", { t: "Que vaut *y* ?", fort: true }],
+  text: ["Notre équation, divisée par 6, s’écrit 14*x* + 5*y* = 2.", "*x* + 2 = 5*k*. On remplace dans 14(*x* + 2) = 5(6 − *y*).", { t: "Que vaut *y* ?", fort: true }],
   pari: { reveal: [{ p: { f: 5 }, d: 1500 }, { p: { f: 19 }, d: 2200 }], apres: { html: "Cinq sauts de +14, quatorze sauts de −5 : on revient au même total. Quand *x* gagne 5, *y* perd 14, avec <b>le même *k*</b>." }, ...VF([
     ["*y* = 6 − 14*k*", true, "Oui : 14 × 5*k* = 5(6 − *y*), donc 6 − *y* = 14*k*."],
     ["*y* = 6 + 14*k*", false, "6 − *y* = 14*k*. En isolant *y*, le signe change.", "Écris 6 − *y* = …, puis isole *y*."],
@@ -308,26 +308,26 @@ const STEPS = [
     ["70 ≡ 1 [23]", true, "Oui : 70 = 69 + 1. C’est la question 1, puisque 70 = 10 × 7."],
     ["70 ≡ 0 [23]", false, "23 × 3 = 69, pas 70.", "Divise 70 par 23."],
     ["70 ≡ 7 [23]", false, "Le 7 est *u*. Ici, on cherche le reste de 70.", "Divise 70 par 23."]]) } },
-{ cle: "bac-equivalence", beat: 8, scene: "copie", d: 1, tag: TAG24, sujet: "les deux sens d’une équivalence", set: { ...L0, L: ["On suppose : 23 divise *m*.", "Alors 23 divise 10(*q* + 7*r*). Or 23 ∧ 10 = 1.", "D’après Gauss, 23 divise *q* + 7*r*.", "!Réciproquement, si 23 divise *q* + 7*r*,", "!alors 23 divise 10(*q* + 7*r*),", "!donc *m* ≡ 0 [23] : 23 divise *m*."], n: 3, ti: "Question 2 b)", su: "" },
+{ cle: "bac-equivalence", beat: 8, scene: "copie", d: 1, tag: TAG24, sujet: "les deux sens d’une équivalence", set: { ...L0, L: ["On suppose : 23 divise *m*.", "D’après 2 a), 23 divise 10(*q* + 7*r*).", "Or 23 ∧ 10 = 1. D’après Gauss, 23 divise *q* + 7*r*.", "!Réciproquement, si 23 divise *q* + 7*r*,", "!alors 23 divise 10(*q* + 7*r*),", "!donc, d’après 2 a), 23 divise *m*."], n: 3, ti: "Question 2 b)", su: "" },
   html: () => enonce(`b) (0,75) Montrer que : ${M("23", "23")} divise ${M("m \\iff 23", "m équivaut à : 23")} divise ${M("(q + ur)", "(q + ur)")}`),
   text: ["Le premier sens est écrit. On ajoute « Réciproquement ».", { t: "Que supposes-tu ?", fort: true }],
   pari: { reveal: [{ p: { n: 6 }, d: 2000 }], apres: { html: "C’est l’astuce du 19, avec 23. Teste-la : 1541 → 154 + 7 × 1 = 161 → 16 + 7 × 1 = 23." }, ...VF([
-    ["23 divise *q* + 7*r*", true, "Oui. Dans ce sens, Gauss n’est pas utile."],
-    ["23 divise 10*q* + *r*", false, "C’est *m* : tu supposes ce que tu veux prouver.", "D’où part l’autre sens ?"],
-    ["23 divise 10 ou *r*", false, "23 ne divise jamais 10, et rien n’est dit de *r* seul.", "D’où part l’autre sens ?"]]) } },
-{ cle: "bac-systeme", beat: 8, scene: "copie", d: 1, tag: TAG24, sujet: "passer d’un système à une congruence", set: { ...L0, L: ["*x* ≡ 2 [10], *x* ∈ ℕ : *x* = 10*q* + 2, *q* ∈ ℕ.", "*x* ≡ 1 [23], donc 10*q* ≡ −1 [23].", "!7 × 10*q* ≡ −7 [23]", "!*q* ≡ −7 [23] : 23 divise *q* + 7."], n: 2, ti: "Question 3 a)", su: "" },
+    ["La conclusion du premier sens", true, "Oui : 23 divise *q* + 7*r*. Dans ce sens, Gauss n’est pas utile."],
+    ["L’hypothèse du premier sens", false, "C’est « 23 divise *m* » : tu supposes ce que tu veux prouver.", "D’où part l’autre sens ?"],
+    ["Les deux phrases à la fois", false, "Alors il n’y a plus rien à prouver.", "D’où part l’autre sens ?"]]) } },
+{ cle: "bac-systeme", beat: 8, scene: "copie", d: 1, tag: TAG24, sujet: "passer d’un système à une congruence", set: { ...L0, L: ["*x* ≡ 2 [10], *x* ∈ ℕ : *x* = 10*q* + 2, *q* ∈ ℕ.", "*x* ≡ 1 [23], donc 10*q* ≡ −1 [23].", "!7 × 10*q* ≡ −7 [23]", "!Or 70 ≡ 1 [23], donc *q* ≡ −7 [23] :", "!23 divise *q* + 7."], n: 2, ti: "Question 3 a)", su: "" },
   html: () => enonce(E24_3, `a) (0,75) Montrer que si ${M("x", "x")} est une solution du système ${M("(S)", "(S)")} alors il existe ${M("q \\in \\mathbb{N}", "q ∈ ℕ")} tel que ${nw(M("x = 10q + 2", "x = 10q + 2"))} et ${M("23", "23")} divise ${M("(q+7)", "(q+7)")}`),
   text: ["10*q* + 2 ≡ 1 [23], donc 10*q* ≡ −1 [23].", { t: "Que fais-tu pour isoler *q* ?", fort: true }],
-  pari: { reveal: [{ p: { n: 4 }, d: 1500 }], apres: { html: "Autre chemin : *x* − 1 = 10*q* + 1 est un multiple de 23. La question 2 b), avec *r* = 1, donne aussitôt 23 divise *q* + 7." }, ...VF([
+  pari: { reveal: [{ p: { n: 5 }, d: 1500 }], apres: { html: "Autre chemin : *x* − 1 = 10*q* + 1 est un multiple de 23. La question 2 b), avec *r* = 1, donne aussitôt 23 divise *q* + 7." }, ...VF([
     ["Je multiplie les deux côtés par 7", true, "Oui : 7 est l’inverse de 10, trouvé à la question 1."],
-    ["Je divise les deux côtés par 10", false, "On ne divise pas une congruence. On multiplie par l’inverse.", "À quoi sert la question 1 ?"],
+    ["Je divise les deux côtés par 10", false, "−1 divisé par 10 n’est pas un entier. Modulo 23, on multiplie par l’inverse de 10.", "À quoi sert la question 1 ?"],
     ["Je soustrais 10 des deux côtés", false, "10 multiplie *q* : le soustraire ne l’enlève pas.", "À quoi sert la question 1 ?"]]) } },
 { cle: "bac-petit", beat: 8, scene: "droite", d: 1, tag: TAG24, set: { ...D0, lo: 0, hi: 46, pas: 23, pts: [[7, "7"]], A: [[7, 23, "*q* = 16"]], ti: "*q* + 7 est un multiple de 23", su: "Graduée tous les 23 ; *x* = 10*q* + 2" }, ctl: "calc",
   html: () => enonce(E24_3, `b) (0,5) Résoudre dans ${M("\\mathbb{N}", "ℕ")} le système ${M("(S)", "(S)")}`),
   text: ["*q* est un entier naturel, et 23 divise *q* + 7.", { t: "Quelle est la plus petite solution *x* ?", fort: true }] },
-{ cle: "bac-solutions", beat: 8, scene: "copie", d: 1, tag: TAG24, sujet: "écrire toutes les solutions", set: { ...L0, L: ["*q* + 7 = 23*k*, avec *k* ≥ 1, car *q* ≥ 0.", "Pour *k* = 1 : *q* = 16 et *x* = 162.", "!*x* = 162 + 230*t*, avec *t* ∈ ℕ.", "!Réciproquement, 162 = 23 × 7 + 1,", "!et 230 est un multiple de 23 et de 10."], n: 2, ti: "Question 3 b)", su: "" },
+{ cle: "bac-solutions", beat: 8, scene: "copie", d: 1, tag: TAG24, sujet: "écrire toutes les solutions", set: { ...L0, L: ["*q* + 7 = 23*k*, avec *k* ≥ 1, car *q* ≥ 0.", "Pour *k* = 1 : *q* = 16 et *x* = 162.", "!*q* = 23*k* − 7, donc *x* = 230*k* − 68.", "!Avec *t* = *k* − 1 ∈ ℕ : *x* = 162 + 230*t*.", "!Réciproquement, 162 = 23 × 7 + 1 = 10 × 16 + 2,", "!et 230 est un multiple de 23 et de 10."], n: 2, ti: "Question 3 b)", su: "" },
   text: ["*q* augmente de 23 en 23, et *x* = 10*q* + 2.", { t: "Quel est l’ensemble des solutions dans ℕ ?", fort: true }],
-  pari: { reveal: [{ p: { n: 5 }, d: 1900 }], apres: { html: "La réciproque compte ici aussi : 162 + 230*t* est congru à 1 modulo 23, et à 2 modulo 10." }, ...VF([
+  pari: { reveal: [{ p: { n: 6 }, d: 1900 }], apres: { html: "La réciproque compte ici aussi : 162 + 230*t* est congru à 1 modulo 23, et à 2 modulo 10." }, ...VF([
     ["{162 + 230*t* / *t* ∈ ℕ}", true, "Oui : *q* gagne 23, donc *x* gagne 230."],
     ["{162 + 23*t* / *t* ∈ ℕ}", false, "162 + 23 = 185 finit par 5 : il n’est pas congru à 2 modulo 10.", "Quand *q* gagne 23, que gagne *x* ?"],
     ["{162 + 230*t* / *t* ∈ ℤ}", false, "*t* = −1 donne −68. Le sujet cherche dans ℕ.", "Relis l’ensemble où l’on résout."]]) } },
@@ -403,11 +403,11 @@ STEPS.forEach((st) => { if (st.ctl === "calc") { st.need = () => !!(S.calc[st.cl
 const mots = {
   "division-euclidienne": { t: "division euclidienne", d: "Diviser *m* par *n* (*n* > 0), c’est écrire *m* = *nq* + *r* avec 0 ≤ *r* < *n*. *q* est le quotient, *r* le reste." },
   congruence: { t: "congruence", d: "*a* ≡ *b* [*n*] : *a* et *b* ont le même reste dans la division par *n*, ou, ce qui revient au même, *n* divise *a* − *b*. On écrit aussi *a* ≡ *b* (mod *n*)." },
-  base: { t: "base", d: `En base *b*, les chiffres vont de 0 à *b* − 1, et les rangs valent 1, *b*, *b*², et ainsi de suite. On note ${B5(133)}. Certains livres placent le (5) en haut.` },
-  pgcd: { t: "PGCD", d: "Le plus grand diviseur commun de deux entiers. Il se note *a* ∧ *b*. Exemple : 84 ∧ 30 = 6." },
+  base: { t: "base", d: `En base *b*, les chiffres vont de 0 à *b* − 1, et les rangs valent 1, *b*, *b*², et ainsi de suite. On note ${B5(133)}.` },
+  pgcd: { t: "PGCD", d: "Le plus grand diviseur commun de deux entiers. Il se note *a* ∧ *b*. Exemple : 84 ∧ 30 = 6. Si *b* divise *a*, c’est *b* lui-même (*b* > 0)." },
   "premiers-entre-eux": { t: "premiers entre eux", d: "Deux entiers dont le seul diviseur positif commun est 1. Ils n’ont pas besoin d’être premiers : 8 et 9 sont premiers entre eux." },
   bezout: { t: "Bézout", d: "Pour tous entiers *a* et *b* non nuls, il existe des entiers *u* et *v* avec *au* + *bv* = *a* ∧ *b*. Ils ne sont pas uniques." },
-  "inverse-modulo": { t: "inverse modulo n", d: "Un entier *u* avec *au* ≡ 1 [*n*]. Il existe quand *a* ∧ *n* = 1. Bézout le donne : c’est le coefficient de *a*." },
+  "inverse-modulo": { t: "inverse modulo n", d: "Un entier *u* avec *au* ≡ 1 [*n*]. Il existe si et seulement si *a* ∧ *n* = 1. Bézout le donne : c’est le coefficient de *a*." },
   gauss: { t: "Gauss", d: "Si *a* divise *bc* et si *a* ∧ *b* = 1, alors *a* divise *c*. Les deux hypothèses s’écrivent sur la copie." },
   reciproque: { t: "réciproque", d: "L’autre sens. On a montré : « si c’est une solution, alors elle a cette forme ». La réciproque montre : « tout nombre de cette forme est une solution »." },
 };

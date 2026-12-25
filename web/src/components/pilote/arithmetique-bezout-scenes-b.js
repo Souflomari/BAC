@@ -19,7 +19,7 @@ export function scenesB(ctx, O) {
   const feuille = (copie) => ({
     p: { L: [], n: 0, barre: -1, ba: 0, ti: "", su: "" },
     build(g) {
-      this.T = titre(g, "", "");
+      this.T = copie ? titre(g, "", "", 122, "start") : titre(g, "", "");
       if (copie) this.M = E("line", { x1: 96, x2: 96, y1: 140, y2: 560, class: "k-a", "stroke-width": 2.5 }, g);
       this.L = Array.from({ length: RANGS }, () => fx(g, copie ? 122 : 500, 0, "", "s-ink ab-f", copie ? "start" : "middle", 36));
       this.B = E("line", { class: "k-a", "stroke-width": 5, "stroke-linecap": "round" }, g);

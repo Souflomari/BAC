@@ -13,6 +13,7 @@ const L = {
   "coefficient de l’autre nombre pris pour inverse": IN, "inverse donné à la place de la solution": IN, "congruence divisée comme une égalité": DI, "inverse cherché sans vérifier le PGCD": IN,
   "Gauss sans son hypothèse": GA, "mauvaise paire de nombres premiers entre eux": GA, "contre-exemple qui n’en est pas un": "-", "taille prise pour une raison": GA,
   "existence mal jugée": EX, "une seule solution annoncée": EX, "coefficients échangés": SO, "signe de l’équation oublié": SO, "PGCD oublié dans le pas": SO, "solution négative gardée dans ℕ": "i", "q donné à la place de x": "i", "reste oublié dans x": "i",
+  "résultat non réduit": "i", "pas la plus petite solution": "i", "une seule des deux congruences respectée": "-", "coefficient de l’autre nombre donné": EU,
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/arithmetique-bezout.js");
 export default {
