@@ -157,7 +157,7 @@ const GABARITS = [
           correction: [
             { tex: `\\nu=\\dfrac{c}{\\lambda}=\\dfrac{3{,}00\\times10^{8}}{${l}\\times10^{-9}}${sci(nu)}${HZ}` },
             { tex: `E=h\\,\\nu=\\dfrac{h\\,c}{\\lambda}${sci(E)}${J}` },
-            { tex: `E=\\dfrac{E(\\mathrm{J})}{1{,}602\\times10^{-19}}${eg(e)}${EVu}`, r: "1 eV vaut 1,602 × 10⁻¹⁹ J" },
+            { tex: `E=\\dfrac{E(\\mathrm{J})}{1{,}602\\times10^{-19}}${eg(e)}${EVu}`, r: "$1\\ \\mathrm{eV}=1{,}602\\times10^{-19}\\ \\mathrm{J}$" },
           ],
         };
       }
@@ -263,7 +263,7 @@ const GABARITS = [
         ],
         correction: [
           { tex: `E=\\dfrac{h\\,c}{\\lambda}=\\dfrac{6{,}63\\times10^{-34}\\times3{,}00\\times10^{8}}{${netT(l)}\\times10^{-9}}${sci(e * EV)}${J}` },
-          { tex: `E${eg(e)}${EVu}`, r: "on divise par 1,602 × 10⁻¹⁹" },
+          { tex: `E${eg(e)}${EVu}`, r: "on divise par $1{,}602\\times10^{-19}$" },
           { tex: `${neon ? f2(L[p.b]) : eT(L[p.b])}-${neon ? f2(L[p.a]) : `(${eT(L[p.a])})`}=${f2(p.d)}${EVu}`, r: "le seul écart qui convient" },
           { t: `L’atome émet, donc il descend : il passe ${nom(p.b, p.a)}.` },
         ],

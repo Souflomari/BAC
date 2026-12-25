@@ -24,16 +24,16 @@ export function scenesA(ctx, O) {
     build(g) {
       this.ti = titre(g, "", ""); this.ti.S.classList.add("sous-titre");
       const a = (this.app = E("g", {}, g));
-      E("circle", { cx: 150, cy: 215, r: 38, class: "cell k-ink", "stroke-width": 4 }, a);
-      E("path", { d: "M128 215q11 -26 22 0t22 0", class: "k-ink nofill", "stroke-width": 3 }, a);
-      lab(a, 150, 290, "lampe", "nw-s s-ink", "middle");
-      L(a, "k-ink", 5, 270, 130, 270, 200); L(a, "k-ink", 5, 270, 216, 270, 290);
-      L(a, "k-ink", 4, 188, 208, 462, 208);
+      E("circle", { cx: 150, cy: 242, r: 38, class: "cell k-ink", "stroke-width": 4 }, a);
+      E("path", { d: "M128 242q11 -26 22 0t22 0", class: "k-ink nofill", "stroke-width": 3 }, a);
+      lab(a, 150, 317, "lampe", "nw-s s-ink", "middle");
+      L(a, "k-ink", 5, 270, 143, 270, 221); L(a, "k-ink", 5, 270, 237, 270, 315);
+      L(a, "k-ink", 4, 188, 238, 445, 208);
       E("path", { d: "M500 110L590 270H410Z", class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, a);
       lab(a, 500, 312, "prisme", "nw-s s-ink", "middle");
-      L(a, "k-ink", 4, 462, 208, 555, 208);
-      for (let i = 0; i < 8; i++) L(a, "k-dim", 2.5, 555, 208, 838, 160 + i * 15);
-      L(a, "k-ink", 7, 842, 130, 842, 295); lab(a, 842, 332, "écran", "nw-s s-ink", "middle");
+      L(a, "k-ink", 4, 445, 208, 555, 208);
+      for (let i = 0; i < 8; i++) L(a, "k-dim", 2.5, 555, 208, 838, 238 + i * 12);   // le prisme dévie vers sa base : tout l’éventail descend
+      L(a, "k-ink", 7, 842, 215, 842, 345); lab(a, 842, 382, "écran", "nw-s s-ink", "middle");
       this.b = {};
       for (const [k, lams] of [["H", undefined], ["Na", [BANDE.sodium]], ["laser", [P15.lam]]]) {
         const gg = E("g", {}, g), A = E("g", {}, gg), B = E("g", {}, gg);

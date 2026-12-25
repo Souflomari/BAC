@@ -15,8 +15,10 @@
  *  3. [V, sur image] Sujet PC 2015 N, QCM, question 3 : λ = 530 nm ; h = 6,63.10⁻³⁴ ; c = 3.10⁸.
  *  4. Constantes usuelles (k, G, e, masses, rayon de l'atome d'hydrogène), arrondies : elles ne servent qu'au rapport des deux forces.
  */
-import { fr, sciF, outilsMvt } from "./mouvement-plan-outils.js";
-export { fr, sciF, outilsMvt };
+import { fr, sciF as sciX, outilsMvt } from "./mouvement-plan-outils.js";
+export { fr, outilsMvt };
+/** la leçon écrit 3,03·10⁻¹⁹, comme « lumiere » ; le point bas (6,63.10⁻³⁴) reste dans les citations */
+export const sciF = (x, d) => sciX(x, d).replace(/[\s\u00a0]*×[\s\u00a0]*10/, "·10");
 
 /* ---------- constantes ---------- */
 export const H = 6.63e-34, C = 3.0e8, EV = 1.602e-19;
@@ -69,7 +71,7 @@ export const S17 = (() => {
 })();                                                                               // 3,14·10⁻¹⁹ J ; 1,96 eV ; 1,96 ; 1,92
 
 /* ---------- la bande : ce que montre l'écran, du violet au rouge ---------- */
-export const BANDE = { bas: 380e-9, haut: 720e-9, sodium: 589e-9 };
+export const BANDE = { bas: 400e-9, haut: 800e-9, sodium: 589e-9 };
 
 /**
  * Une bande vue de face. Plein : de la lumière ; vide : pas de lumière (cela se lit en clair comme en sombre). Aucune couleur peinte.

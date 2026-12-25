@@ -37,7 +37,7 @@ return monterLecon(root, (ctx) => {
     ["Newton : toute distance, donc toute énergie", "la mécanique de Newton n’explique pas l’atome"],
     ["L’énergie de l’atome est quantifiée", "elle ne prend que certaines valeurs : les niveaux"],
     ["Δ*E* = *h*·ν = *h*·*c*/*λ*", "Δ*E* en joules, *λ* en mètres"],
-    ["Descendre : émettre. Monter : absorber", "pour monter, il faut l’énergie exacte"],
+    ["Descendre : émettre. Monter : absorber", "d’un niveau à un autre, il faut l’énergie exacte"],
     ["Une raie, une transition", "raies brillantes et raies sombres, aux mêmes places"],
   ];
 
@@ -128,9 +128,9 @@ return monterLecon(root, (ctx) => {
           ["*k*·*e*²/*r* : ils se repoussent", false, "Le sens est juste. Mais la distance est au carré, comme pour la gravitation.", "Reprends la formule de la gravitation. Que devient *r* ?"],
           ["*k*·*e*²/*r*² : ils se repoussent", true, "Oui : même forme que la gravitation, mais deux charges de même signe se repoussent."],
         ]),
-        apres: { html: "<p>C’est la loi de Coulomb, pour la force électrostatique. Deux charges de signes contraires s’attirent. La gravitation, elle, attire toujours.</p>" },
+        apres: { html: "<p>C’est la loi de Coulomb. Pour deux charges *q* et *q*′ : *F* = *k*·|*q*·*q*′|/*r*². De signes contraires, elles s’attirent. La gravitation, elle, attire toujours.</p>" },
       } },
-    { cle: "rapport-forces", beat: 2, scene: "mobile", set: M("paire", { n1: "proton", n2: "électron", l1: `force électrique : ${sciF(FORCES.Fe, 1)} N`, l2: `gravitation : ${sciF(FORCES.Fg, 1)} N`, tit: "L’atome d’hydrogène", sub: "un proton, un électron" }),
+    { cle: "rapport-forces", beat: 2, scene: "mobile", set: M("paire", { n1: "proton", n2: "électron", l1: `force électrique : ${sciF(FORCES.Fe, 1)} N`, l2: `gravitation : ${sciF(FORCES.Fg, 1)} N`, tit: "L’atome d’hydrogène", sub: `à ${sciF(FORCES.r, 1)} m l’un de l’autre` }),
       text: ["Un atome d’hydrogène contient un proton et un électron. Les deux forces les attirent l’un vers l’autre."],
       pari: {
         label: "La force électrique est plus grande que la gravitation, environ…",
@@ -155,7 +155,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>On peut donc négliger la gravitation dans l’atome, à toute distance.</p>" },
       } },
     { cle: "satellite", beat: 2, scene: "mobile", set: M("sat", { tit: "Deux satellites de la Terre", sub: "sur deux orbites circulaires" }), sujet: "la vitesse d’un satellite selon sa distance",
-      text: ["Un satellite tourne en cercle autour de la Terre, de masse *M*. La gravitation le retient. Écris la deuxième loi de Newton, vers le centre."],
+      text: ["Un satellite tourne en cercle autour de la Terre, de masse *M*. La gravitation le retient. *r* est sa distance au centre de la Terre, *v* sa vitesse. Écris la deuxième loi de Newton, vers le centre."],
       deriv: [
         { tex: tx`G\,\dfrac{M\,m}{r^2}=m\,\dfrac{v^2}{r}`, alt: "G·M·m/r² = m·v²/r", r: "la force = la masse × l’accélération" },
         { tex: tx`v=\sqrt{\dfrac{G\,M}{r}}`, alt: "v = √(G·M/r)", r: "on isole *v* ; *m* se simplifie" },
@@ -171,7 +171,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>Les deux arcs sont parcourus pendant la même durée.</p>" },
       } },
     { cle: "rampe", beat: 2, scene: "mobile", set: M("atome", { tit: "Un électron autour du noyau", sub: "imaginé comme un satellite" }), sujet: "ce que Newton prévoit pour l’électron",
-      text: ["Imagine maintenant l’électron comme un satellite du noyau. La force a la même forme, avec *k*·*e*² à la place de *G*·*M*·*m*.", "La formule donne alors une vitesse pour chaque valeur de *r* choisie."],
+      text: ["Imagine maintenant l’électron comme un satellite du noyau. La force a la même forme, avec *k*·*e*² à la place de *G*·*M*·*m*.", "La même démarche donne alors une vitesse *v*, qui dépend de *r*."],
       pari: {
         label: "Selon Newton, l’électron peut tourner…",
         reveal: [{ p: { rr: 1 }, d: 2200, w: 200 }],
@@ -257,7 +257,7 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[tx`\Delta E=h\,\nu`, "ΔE = h·ν"]], html: "<p>L’énergie Δ*E* du photon est proportionnelle à sa fréquence ν. *h* est la constante de Planck : *h* = 6,63·10^{−34} J·s.</p>" },
       } },
     { cle: "planck", beat: 3, scene: "niveaux", set: N("hydro", { lv: 3, ze: 0, fl: "3-2", kf: 1, bd: 1, bg: "raies", bk: 1, ac: 0, ba: 0, tit: "Une descente, une raie", sub: ECH }), sujet: "isoler λ dans ΔE = h·ν",
-      text: ["Au bac, on te demande souvent la longueur d’onde *λ*, pas la fréquence. On remplace donc ν."],
+      text: ["Au bac, le sujet donne ou demande presque toujours la longueur d’onde *λ*, pas la fréquence. On remplace donc ν."],
       deriv: [
         { tex: tx`\Delta E=h\,\nu`, alt: "ΔE = h·ν", r: "l’énergie du photon" },
         { tex: tx`\nu=\dfrac{c}{\lambda}`, alt: "ν = c/λ", r: "dans le vide" },
@@ -293,10 +293,10 @@ return monterLecon(root, (ctx) => {
           [`ceux de ${fr(MONTEE.ph[1], 1)} et de ${ev(MONTEE.ph[2], 1)}`, `Avec ${ev(MONTEE.ph[2], 1)}, il arriverait à ${ev(MONTEE.at[2], 1)} : aucun niveau. Il ne peut pas garder une partie et rendre le reste.`],
           ["les trois photons, l’un ou l’autre", `Avec ${ev(MONTEE.ph[0], 1)}, il arriverait à ${ev(MONTEE.at[0], 1)}, et avec ${ev(MONTEE.ph[2], 1)}, à ${ev(MONTEE.at[2], 1)} : aucun niveau.`],
         ]),
-        apres: { html: "<p>L’énergie du photon doit être exactement l’écart entre deux niveaux. Trop, c’est refusé aussi.</p>" },
+        apres: { html: "<p>Pour passer d’un niveau à un autre, il faut exactement l’écart entre les deux. Un peu trop, c’est refusé aussi.</p><p>Dans une lampe, ce sont des chocs qui font monter les atomes.</p>" },
       } },
     { cle: "absorption", beat: 3, scene: "prisme", set: P({ Ag: "raies", Ak: 1, At: "la lampe à hydrogène", Bo: 1, Bg: "noires", Bt: "lumière blanche, après le gaz", tit: "De l’hydrogène, deux expériences", sub: "plein : de la lumière ; vide : rien" }), sujet: "les raies d’absorption",
-      text: ["On fait traverser de l’hydrogène très chaud par de la lumière blanche. Beaucoup d’atomes y sont déjà au niveau *n* = 2.", "À la sortie, il manque quelques couleurs : le gaz les a absorbées."],
+      text: ["On fait traverser de l’hydrogène très chaud par de la lumière blanche. Une partie des atomes y est déjà au niveau *n* = 2.", "À la sortie, il manque quelques couleurs : le gaz les a absorbées."],
       pari: {
         label: "Les couleurs qui manquent sont…",
         reveal: [{ p: { Bk: 1 }, d: 1300 }],
@@ -315,7 +315,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["une transition de plus grande énergie", true, "Oui : plus d’énergie, plus grande fréquence, plus près du violet."],
           ["une transition de plus petite énergie", false, "Alors ν serait plus petite : la raie irait vers le rouge.", "Vers le violet, la fréquence augmente-t-elle ou diminue-t-elle ?"],
-          ["un plus grand nombre de transitions", false, "Plus de transitions identiques, c’est plus de lumière, de la même couleur.", "Deux lampes orange allumées donnent-elles du violet ?"],
+          ["un plus grand nombre d’atomes de gaz", false, "Plus d’atomes, c’est plus de lumière, de la même couleur.", "Deux lampes orange allumées donnent-elles du violet ?"],
         ]),
       } },
 
@@ -332,7 +332,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Question 3, 0,5 point, dans l’exercice sur les ondes. La relation peut donc tomber loin du chapitre de l’atome.</p>" },
       } },
-    { cle: "sm13-a", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, ph: String(S13.ph[1]), tit: "SM 2013 R, exercice 3", sub: "le diagramme du sujet" }), sujet: "par où commencer quand un photon arrive",
+    { cle: "sm13-a", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, ph: String(S13.ph[1]), tit: "SM 2013 R, exercice 3", sub: ECH }), sujet: "par où commencer quand un photon arrive",
       text: ["« On expose les atomes d’hydrogène dans leurs états fondamentales à des photons d’énergie successives 1,51 eV et 12,09 eV . »", "« 1- Décrire à partir de ce diagramme ce qui se produit ? »"],
       pari: {
         label: "Pour chaque photon, on calcule d’abord…",
@@ -344,7 +344,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>Le photon de ${ev(S13.ph[1])}, rédigé :</p><p>${S13.niv[0].t} + ${ev(S13.ph[1])} = ${ev(S13.at[1])}. C’est l’énergie du niveau *n* = 3. L’atome absorbe ce photon et passe de *n* = 1 à *n* = 3.</p>` },
       } },
-    { cle: "sm13-d", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, ph: String(S13.ph[0]), tit: "SM 2013 R, question 1", sub: `le photon de ${ev(S13.ph[0])}` }), sujet: "un photon qui ne convient à aucun niveau",
+    { cle: "sm13-d", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, ph: String(S13.ph[0]), tit: "SM 2013 R, question 1", sub: ECH }), sujet: "un photon qui ne convient à aucun niveau",
       text: [`À toi, pour l’autre photon : ${ev(S13.ph[0])}. L’atome est dans son état fondamental.`],
       pari: {
         label: "Que se passe-t-il ?",
@@ -356,11 +356,11 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>La question vaut ${pts(S13.bareme[0])} point pour les deux photons. Pour chacun, écris l’addition, puis ce qu’elle donne sur le diagramme.</p>` },
       } },
-    { cle: "sm13-b", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, fl: "2-1", kf: 1, ac: 0, tit: "SM 2013 R, question 2", sub: "de *n* = 2 à *n* = 1" }), ctl: "calc", needLabel: "Calcule d’abord", sujet: "calculer λ pour une transition",
+    { cle: "sm13-b", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, fl: "2-1", kf: 1, ac: 0, tit: "SM 2013 R, question 2", sub: ECH }), ctl: "calc", needLabel: "Calcule d’abord", sujet: "calculer λ pour une transition",
       text: ["« 2- Calculer la longueur d’onde λ du rayonnement émis lors de la transition de l’électron du niveau d’énergie n = 2 au niveau d’énergie n = 1 »", "Données : h = 6,63.10^{−34} J.s ; c = 3,00.10^{8} m.s^{−1} ; 1 eV = 1,602.10^{−19} J."] },
-    { cle: "sm13-c", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, tit: "SM 2013 R, question 3", sub: "λ = 489 nm" }), ctl: "calc", needLabel: "Calcule d’abord", sujet: "calculer l’énergie d’un photon, en eV",
+    { cle: "sm13-c", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, tit: "SM 2013 R, question 3", sub: ECH }), ctl: "calc", needLabel: "Calcule d’abord", sujet: "calculer l’énergie d’un photon, en eV",
       text: ["« 3- La longueur d’onde λ du rayonnement émis lors de la transition du niveau énergétique m au niveau énergétique n est λ = 489 nm . Déterminer m et n »", "Commence par l’énergie du photon, en électronvolts. Les données sont celles de la question 2 : h = 6,63.10^{−34} J.s ; c = 3,00.10^{8} m.s^{−1} ; 1 eV = 1,602.10^{−19} J."] },
-    { cle: "sm13-e", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, fl: "4-2", ac: 0, tit: "SM 2013 R, question 3", sub: `énergie du photon : ${ev(S13.dE)}` }), sujet: "retrouver une transition à partir de son énergie",
+    { cle: "sm13-e", beat: 4, scene: "niveaux", tag: sms, set: N("sm13", { ze: 0, fl: "4-2", ac: 0, tit: "SM 2013 R, question 3", sub: ECH }), sujet: "retrouver une transition à partir de son énergie",
       text: [`Le photon a une énergie de ${ev(S13.dE)}. L’atome l’a émis en passant du niveau m au niveau n.`, "Cherche les deux niveaux sur le diagramme."],
       pari: {
         label: "Les deux niveaux sont…",
@@ -396,7 +396,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { kf: 4, bk: 4 }, d: 3600, w: 200 }],
         ...VF([
           ["le prisme arrête les autres couleurs", false, "Avec la lampe à filament, le même prisme laisse passer toutes les couleurs.", "Que donnait ce prisme avec l’autre lampe ?"],
-          ["ses écarts d’énergie sont fixés", true, "Oui : une couleur par écart, et peu d’écarts possibles."],
+          ["ses écarts d’énergie sont fixés", true, "Oui : une couleur par écart, et quatre écarts seulement donnent une couleur visible."],
           ["son électron n’a qu’une vitesse", false, "Avec une seule énergie possible, il n’y aurait aucune perte, donc aucune lumière.", "D’où vient l’énergie du photon ?"],
         ]),
         apres: { html: "<p>Les quatre raies visibles sont les descentes vers *n* = 2, depuis 3, 4, 5 et 6. Les descentes vers *n* = 1 donnent de l’ultraviolet, que l’œil ne voit pas.</p><p class=\"say fort\">L’énergie de l’atome est un escalier, pas une rampe.</p>" },
@@ -440,32 +440,35 @@ return monterLecon(root, (ctx) => {
     raies: { t: "raie", d: "Une couleur très fine, isolée, dans la lumière d’un gaz. En 1885, Balmer trouve une formule qui donne les places des raies de l’hydrogène, sans savoir pourquoi elle marche. En 1913, Bohr l’explique." },
     quantifiee: { t: "énergie quantifiée", d: "Une énergie qui ne prend que certaines valeurs, comme la hauteur de quelqu’un sur un escalier : une marche ou une autre, jamais entre les deux." },
     transition: { t: "transition", d: "Le passage d’un atome d’un niveau d’énergie à un autre. Vers le bas, il émet un photon. Vers le haut, il en absorbe un." },
-    photon: { t: "photon", d: "Un grain de lumière. Il transporte l’énergie *h*·ν, où ν est la fréquence de la lumière." },
+    photon: { t: "photon", d: "Un grain de lumière. Il transporte une énergie, toujours la même pour une couleur donnée." },
   };
   Object.values(mots).forEach((m) => { m.d = pct(ix(m.d)); });
 
   /* ---------- les calculs que l'élève tape : la valeur, ce qui s'affiche une fois trouvée, les erreurs reconnues à leur résultat ---------- */
   S.calc = {};
   const JL = "Le photon est en électronvolts, *h* en J·s : convertis d’abord l’énergie en joules.";
+  const HC = 6.63e-34 * 3e8, EV = 1.602e-19;
+  const DIV = "1 eV vaut 1,602·10^{−19} J : pour passer en joules, on multiplie.", RET = "Tu as retourné la fraction. *λ* = *h*·*c*/Δ*E*.";
+  const AR2 = "La méthode est bonne. Garde deux décimales : les niveaux sont donnés ainsi.", AR3 = "La méthode est bonne. Garde trois chiffres, comme dans les données.";
   const CALC = {
     descente: { nom: "Énergie", unite: "eV", ex: "0,75", val: D32.dE, rel: 0.004, p: { bk: 1 },
       bon: `${ev(NIV[2].E)} − (${ev(NIV[1].E)}) = <b>${ev(D32.dE)}</b>. Une descente, un photon, une raie.`,
       pieges: [[D32.somme, "Tu as ajouté les deux énergies. On cherche ce que l’atome a perdu : l’écart entre les deux niveaux."], [-NIV[2].E, "C’est l’énergie du niveau 3, sans son signe. On cherche l’écart entre deux niveaux."], [-NIV[1].E, "C’est l’énergie du niveau 2, sans son signe. On cherche l’écart entre deux niveaux."],
-        [-D32.dE, "Le bon écart. Le signe moins dit que l’atome perd de l’énergie ; le photon, lui, emporte une énergie positive."], [-D32.somme, "Tu as ajouté les deux énergies. On cherche l’écart entre les deux niveaux."]],
+        [-D32.dE, "Le bon écart. Le signe moins dit que l’atome perd de l’énergie ; le photon, lui, emporte une énergie positive."], [-D32.somme, "Tu as ajouté les deux énergies. On cherche l’écart entre les deux niveaux."], [D32.J, "C’est juste en joules. On demande des électronvolts."], [1.9, AR2]],
       sinon: "Ce n’est pas la bonne valeur. Énergie de départ moins énergie d’arrivée, avec les signes." },
     "lambda-calc": { nom: "<i>λ</i>", unite: "nm", ex: "310", val: nm(D32.lam), rel: 0.01, p: {},
       bon: `${ev(D32.dE)} = ${sciF(D32.J, 2)} J, donc *λ* = *h*·*c*/Δ*E* = ${sciF(D32.lam, 2)} m, soit <b>${n0(D32.lam)} nm</b>. Les mesures donnent bien une raie rouge à cette place.`,
-      pieges: [[D32.lam, "C’est juste en mètres. On demande des nanomètres : 1 nm = 10^{−9} m."], [(6.63e-34 * 3e8) / D32.dE, JL], [((6.63e-34 * 3e8) / D32.dE) * 1e9, JL], [D32.lam * 1e6, "Tu as converti en micromètres. 1 nm = 10^{−9} m."], [nm((6.63e-34 * 3e8) * D32.dE / 1.602e-19), "1 eV vaut 1,602·10^{−19} J : pour passer en joules, on multiplie."],
-        [1e9 * D32.J / (6.63e-34 * 3e8), "Tu as retourné la fraction. *λ* = *h*·*c*/Δ*E*."]],
+      pieges: [[D32.lam, "C’est juste en mètres. On demande des nanomètres : 1 nm = 10^{−9} m."], [(6.63e-34 * 3e8) / D32.dE, JL], [((6.63e-34 * 3e8) / D32.dE) * 1e9, JL], [D32.lam * 1e6, "Tu as converti en micromètres. 1 nm = 10^{−9} m."], [nm(HC / (D32.dE / EV)), DIV], [HC / (D32.dE / EV), "1 eV vaut 1,602·10^{−19} J : pour passer en joules, on multiplie."],
+        [1e9 * D32.J / HC, RET], [D32.J / HC, RET]],
       sinon: "Ce n’est pas la bonne valeur. Trois pas : l’énergie en joules, *λ* = *h*·*c*/Δ*E* en mètres, puis en nanomètres." },
     "sm13-b": { nom: "λ", unite: "nm", ex: "310", val: nm(S13.l21), rel: 0.01, p: {},
       bon: `Δ*E* = ${ev(S13.niv[1].E)} − (${S13.niv[0].t}) = ${ev(S13.d21)}, soit ${sciF(S13.d21 * 1.602e-19, 2)} J. Donc λ = *h*·*c*/Δ*E* = ${sciF(S13.l21, 2)} m, soit <b>${n0(S13.l21)} nm</b> : de l’ultraviolet. La question vaut ${pts(S13.bareme[1])} point.`,
       pieges: [[S13.l21, "C’est juste en mètres. Ici, on écrit la réponse en nanomètres : 1 nm = 10^{−9} m."], [nm(S13.l136), "Tu as pris 13,6 eV, l’énergie d’un seul niveau. Il faut l’écart entre les deux."], [nm(S13.lsom), "Tu as ajouté les deux énergies. Il faut l’écart entre les deux niveaux."], [nm(S13.l339), "Tu as pris 3,39 eV, l’énergie d’un seul niveau. Il faut l’écart entre les deux."],
-        [(6.63e-34 * 3e8) / S13.d21, JL], [((6.63e-34 * 3e8) / S13.d21) * 1e9, JL]],
+        [(6.63e-34 * 3e8) / S13.d21, JL], [((6.63e-34 * 3e8) / S13.d21) * 1e9, JL], [S13.l21 * 1e6, "Tu as converti en micromètres. 1 nm = 10^{−9} m."], [nm(HC / (S13.d21 / EV)), DIV], [HC / (S13.d21 / EV), DIV], [1 / S13.l21, RET], [1e9 / S13.l21, RET], [120, AR3]],
       sinon: "Ce n’est pas la bonne valeur. L’écart entre les deux niveaux en eV, puis en joules, puis λ = *h*·*c*/Δ*E*." },
     "sm13-c": { nom: "Énergie", unite: "eV", ex: "0,75", val: S13.dE, rel: 0.006, p: {},
       bon: `*h*·*c*/λ = ${sciF(S13.J, 2)} J. On divise par 1,602·10^{−19} : <b>${ev(S13.dE)}</b>.`,
-      pieges: [[S13.J, "C’est juste en joules. On demande des électronvolts : divise par 1,602·10^{−19}."], [S13.J * 1.602e-19, "Pour passer des joules aux électronvolts, on divise par 1,602·10^{−19}."], [S13.dE * 1e-9, "Tu as laissé λ en nanomètres. Mets-la en mètres."], [S13.J * 1e-9, "Tu as laissé λ en nanomètres, et le résultat en joules."]],
+      pieges: [[S13.J, "C’est juste en joules. On demande des électronvolts : divise par 1,602·10^{−19}."], [S13.J * 1.602e-19, "Pour passer des joules aux électronvolts, on divise par 1,602·10^{−19}."], [S13.dE * 1e-9, "Tu as laissé λ en nanomètres. Mets-la en mètres."], [S13.J * 1e-9, "Tu as laissé λ en nanomètres, et le résultat en joules."], [2.5, AR2]],
       sinon: "Ce n’est pas la bonne valeur. E = *h*·*c*/λ avec λ en mètres, puis on divise par 1,602·10^{−19}." },
   };
   const mef = (s) => ctx.html(pct(ix(s)));
@@ -479,8 +482,10 @@ return monterLecon(root, (ctx) => {
         if (c.ok) { inp.value = c.val; fb.innerHTML = mef(K.bon); fini(); }
         inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
         const tester = () => {
-          const v = lireNombre(inp.value.replace(/\s*(eV|nm|m|J|joules?)\.?\s*$/i, "")), rel = K.rel;
+          const u = (inp.value.match(/[\s\d](eV|nm|m|J|joules?)\.?\s*$/i) || [])[1], v = lireNombre(inp.value.replace(/\s*(eV|nm|m|J|joules?)\.?\s*$/i, "")), rel = K.rel;
           if (!Number.isFinite(v)) { fb.innerHTML = `Écris un nombre, par exemple ${K.ex}.`; return; }
+          // le bon nombre avec une autre unité n'est pas la bonne réponse
+          if (proche(v, K.val, { rel }) && u && u.toLowerCase() !== K.unite.toLowerCase()) { c.essais++; ctx.memoriser(); fb.innerHTML = `<b>Pas tout à fait.</b> Le nombre est bon, mais l’unité est ${K.unite}.`; ctx.voir(fb); return; }
           if (proche(v, K.val, { rel })) { c.ok = true; c.val = inp.value; ctx.memoriser(); fb.innerHTML = `Oui. ${mef(K.bon)}`; fini(); $("#next").focus(); }
           else { c.essais++; ctx.memoriser(); const p = K.pieges.find(([x]) => proche(v, x, { rel: Math.max(rel, 0.01) })); fb.innerHTML = `<b>Pas tout à fait.</b> ${mef(p ? p[1] : K.sinon)}`; }
           ctx.voir(fb);
