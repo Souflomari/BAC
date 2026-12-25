@@ -39,7 +39,14 @@ export function scenesB(ctx, O, D) {
       this.bil = E("g", {}, g);
       E("circle", { cx: 200, cy: 390, r: 22, class: "s-ink" }, this.bil);
       // les deux forces partent des bords de la bille ; f⃗ et a⃗ suivent la courbe (render)
-      fleche(this.bil, "ink", 6).set(200, 412, 200, 492); this.bf = fleche(this.bil, "a", 6); this.ba = fleche(this.bil, "a", 7);
+      fleche(this.bil, "ink", 6).set(200, 412, 200, 492); this.bf = fleche(this.bil, "a", 6);
+      /* a⃗ à l’entrée, gardée en pointillés : l’image finale (a = 0) ne doit pas contredire la réponse */
+      this.bmem = E("g", {}, this.bil);
+      ligne(this.bmem, "k-dim", 5, 262, 440, 262, 440 - 10 * G * (V_ENTREE / limite(BILLE) - 1), "7 8");
+      const yh = 440 - 10 * G * (V_ENTREE / limite(BILLE) - 1);
+      ligne(this.bmem, "k-dim", 5, 262, yh, 250, yh + 18); ligne(this.bmem, "k-dim", 5, 262, yh, 274, yh + 18);
+      fx(this.bmem, 262, 526, "*a⃗* à l’entrée", "t-sous", "middle");
+      this.ba = fleche(this.bil, "a", 7);
       fx(this.bil, 216, 490, "*P⃗*", "t-cle s-ink"); this.blf = fx(this.bil, 216, 0, "*f⃗*", "t-cle s-a"); this.bla = fx(this.bil, 278, 0, "*a⃗*", "t-cle s-a");
       this.bet = fx(this.bil, 220, 560, "", "t-lab s-ink", "middle");
       this.zone = E("rect", { x: 160, y: 140, width: 780, height: 460, class: "cv-zone" }, g);
@@ -56,6 +63,7 @@ export function scenesB(ctx, O, D) {
         const Lf = 80 * ((o.k * v) / (o.m * G)), La = 10 * ((o.k / o.m) * v - G); // 80 px pour le poids
         this.bf.set(200, 368, 200, 368 - Lf); this.ba.set(262, 440, 262, 440 - La);
         this.blf.setAttribute("y", 368 - Lf + 24); this.bla.setAttribute("y", 440 - La / 2 + 8); this.bla.style.opacity = La >= 6 ? 1 : 0;
+        this.bmem.style.opacity = Math.max(0, Math.min(1, (p.real - 0.15) * 3));
         setFx(this.bet, p.real < 0.02 ? "à l’entrée" : p.real > 0.98 ? "à la fin : *a* = 0" : "en ralentissant");
       }
       if (this.key !== j) { this.key = j; this.R = repere(this.rep, { boite: [j === "entree" ? 400 : 160, 160, 930, 590], ...J }); }
