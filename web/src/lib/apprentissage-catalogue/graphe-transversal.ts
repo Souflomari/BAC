@@ -66,6 +66,7 @@ export const MATIERES: Record<string, Matiere> = {
   "oscillateur-elastique": "physique",
   "energie-ressort": "physique",
   rotation: "physique",
+  atome: "physique",
   "ondes-progressives": "physique",
   "ondes-periodiques": "physique",
   modulation: "physique",
