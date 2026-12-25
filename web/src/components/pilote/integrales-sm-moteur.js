@@ -29,7 +29,7 @@ return monterLecon(root, (ctx) => {
 
   const COPIES = [
     { tag: "Copie 1 sur 2", copie: ["*K*(*x*) = ∫_{*x*²}^{3} *f*(*t*) d*t*", "*K*′(*x*) = −*f*(*x*²)"], lignes: ["*K*(*x*) = *G*(3) − *G*(*x*²)", "*K*′(*x*) = −2*x* *f*(*x*²)"] },
-    { tag: "Copie 2 sur 2", copie: ["*F*(*x*) = (e² − 1) − (e^{2*x*} − 1)/*x*,  *x* > 0", "*f* est continue sur [0 ; 1]", "∫_{0}^{1} *f*(*t*) d*t* = ?"], lignes: ["quand *x* tend vers 0, (e^{2*x*} − 1)/*x* tend vers 2", "∫_{0}^{1} *f*(*t*) d*t* = (e² − 1) − 2 = e² − 3"] },
+    { tag: "Copie 2 sur 2", copie: ["*F*(*x*) = (e² − 1) − (e^{2*x*} − 1)/*x*,  *x* > 0", "*f* est continue sur [0 ; 1]", "∫_{0}^{1} *f*(*t*) d*t* = ?"], lignes: ["quand *x* tend vers 0, (e^{2*x*} − 1)/*x* tend vers 2", "∫_{0}^{1} *f*(*t*) d*t* = (e² − 1) − 2 = e² − 3"] },
   ];
   const FIN = [
     ["*F*(*x*) = ∫_{*a*}^{*x*} *f*(*t*) d*t* donne *F*′(*x*) = *f*(*x*)", "si *f* est continue sur un intervalle qui contient *a*"],
@@ -58,6 +58,7 @@ return monterLecon(root, (ctx) => {
   const I = (a, b, f, alt) => M(D`\int_{${a}}^{${b}}${f}`, alt);
   const ENONCE = (ls) => `<div class="is-sujet">${ls.map((l) => `<p>${l}</p>`).join("")}</div>`;
   const COPIE = (ls) => `<ol class="is-copie">${ls.map((l) => `<li>${ix(l)}</li>`).join("")}</ol>`;
+  const NB = "\u00a0";
   const SAUT = `<button type="button" class="ctl-btn alt saut" data-aller="borne">Passer à la suite →</button>`;
   const CURS = (cle, nom, min, max, pas, val) => `<div class="ctl"><label class="sl"><span>${nom}</span><input type="range" data-curseur="${cle}" min="${min}" max="${max}" step="${pas}" value="${val}"></label></div>`;
   const ft = "f(t)\\,dt";
@@ -83,13 +84,13 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 1. ce qu'il faut savoir ===== */
     { cle: "savoir", beat: 1, scene: "aire", set: A("rien", { k: "sav", t: "Une primitive", s: "*G* est une primitive de *f*", x1: 1, x2: 1, x3: 1 }), ctl: "calc", sujet: "calculer une intégrale avec une primitive",
-      text: ["Avant de répondre à l’énigme, deux rappels : ils serviront tout de suite.", "La fonction *f* est continue sur [0 ; 2]. Sa primitive *G* vérifie *G*(0) = 3 et *G*(2) = 5.", { t: `Calcule ${I(0, 2, ft, "∫₀² f(t) dt")}.`, fort: true }], html: () => SAUT },
+      text: ["Avant de répondre à l’énigme, deux rappels : ils serviront tout de suite.", "La fonction *f* est continue sur [0 ; 2]. Sa primitive *G* vérifie *G*(0) = 3 et *G*(2) = 5.", { t: `Calcule ${I(0, 2, ft, "∫₀² f(t) dt")}.`, fort: true }], saut: true },
     { cle: "savoir-composee", beat: 1, scene: "aire", set: A("rien", { k: "savc", t: "Une fonction composée", x1: 1 }), ctl: "calc", sujet: "dériver une fonction composée",
-      text: ["Second rappel : dériver une fonction composée.", "On pose *h*(*x*) = ln(1 + *x*²).", { t: "Calcule *h*′(2).", fort: true }], html: () => SAUT },
+      text: ["Second rappel : dériver une fonction composée.", "On pose *h*(*x*) = ln(1 + *x*²).", { t: "Calcule *h*′(2).", fort: true }], saut: true },
 
     /* ===== 2. une borne qui bouge ===== */
     { cle: "borne", beat: 2, scene: "aire", set: A("dr", { c1: 1, r1: 1, x2: 1, x4: 1, xb: 0.8 }), sujet: "suivre une aire quand la borne avance",
-      text: [`Ici *f*(*t*) = 2 − *t*, sur [0 ; 4]. On pose *F*(*x*) = ${I(0, "x", ft, "∫₀ˣ f(t) dt")}.`, "La borne *x* part de 0 et avance jusqu’à 4. À chaque *x*, un nombre : *F* est une fonction.", { t: "Où *F*(*x*) est-elle la plus grande ?", fort: true }],
+      text: [`Ici *f*(*t*) = 2 − *t*, sur [0 ; 4]. On pose *F*(*x*) = ${I(0, "x", ft, "∫₀ˣ f(t) dt")}.`, "La borne *x* part de 0 et avance jusqu’à 4. À chaque *x*, un nombre : *F* est une fonction.", { t: "Où *F*(*x*) est-elle la plus grande ?", fort: true }],
       pari: { ...BET([["en *x* = 0", "En 0, la hauteur *f* est la plus grande. Mais *F* compte l’aire : en 0, il n’y en a pas encore."], ["en *x* = 2", "Bien vu. Après 2, la courbe passe sous l’axe, et l’intégrale perd ce qu’elle avait gagné.", 1], ["en *x* = 4", "La région est la plus large en 4. Mais sous l’axe, l’intégrale compte en moins."]]),
         reveal: [{ p: { c2: 1, p1: 1, x1: 1, xb: 2 }, d: 2200 }, { p: { xb: 4, sp: 1, sn: 1 }, d: 2200 }],
         apres: { html: ix("*F* monte jusqu’à *F*(2) = 2, puis redescend : *F*(4) = 0. Au-dessus de l’axe, on ajoute ; au-dessous, on retire. Fais glisser *x*.") + CURS("xb", "<i>x</i>", 0, 4, 0.1, 4) } } },
@@ -98,7 +99,7 @@ return monterLecon(root, (ctx) => {
     { cle: "muette", beat: 2, scene: "aire", set: A("dr", { c1: 1, r1: 1, x2: 1, xb: 1 }), sujet: "ne pas confondre t et x",
       text: [`On revient à *F*(*x*) = ${I(0, "x", "(2-t)\\,dt", "∫₀ˣ (2 − t) dt")}.`, "Deux lettres : *t* et *x*. On remplace *x* par 1.", { t: "Comment s’écrit *F*(1) ?", fort: true }],
       pari: { ...VF([
-        [I(0, 1, "(2-t)\\,dt", "∫₀¹ (2 − t) dt"), true, "Oui : *x* est au bord. La lettre *t* reste dedans : elle parcourt [0 ; 1]."],
+        [I(0, 1, "(2-t)\\,dt", "∫₀¹ (2 − t) dt"), true, "Oui : *x* est au bord. La lettre *t* reste dedans : elle parcourt [0 ; 1]."],
         [I(0, 1, "(2-1)\\,dt", "∫₀¹ (2 − 1) dt"), false, "Tu as remplacé *t* par 1. Or *t* prend toutes les valeurs de 0 à 1, pas une seule.", "Où se trouve *x* dans l’écriture de *F*(*x*) : dans la fonction, ou au bord ?"],
         [I(1, 1, "(2-t)\\,dt", "∫₁¹ (2 − t) dt"), false, "Tu as changé les deux bornes. Celle du bas est 0, elle ne contient pas *x*.", "Une seule borne contient *x*. Laquelle ?"]]),
         apres: { html: ix(`*F*(1) = ${T.fracTxt(T.MUET[0])}. La lettre *t* est [[muette|muette]] : on peut écrire *s* à sa place, rien ne change. La fonction *F* ne dépend que de *x*.`) } } },
@@ -113,16 +114,16 @@ return monterLecon(root, (ctx) => {
       text: ["La figure donne l’idée. La preuve tient en trois lignes, avec une [[primitive|primitive]] *G*.", "On dérive la troisième ligne : *G*′ = *f*, et *G*(*a*) disparaît.", { t: "Pourquoi *G*(*a*) disparaît-il ?", fort: true }],
       pari: { ...VF([
         ["*G*(*a*) est un nombre fixe", true, "Oui : *a* ne bouge pas, donc *G*(*a*) est une constante, et sa dérivée est nulle."],
-        ["*G*(*a*) est égal à 0", false, "Tu as cru *G*(*a*) nul. Au premier rappel, *G*(0) valait 3.", "Au premier rappel, combien valait *G*(0) ?"],
-        ["*f*(*a*) est égal à 0", false, "Tu as cherché du côté de *f*(*a*). Dans l’énigme, *f*(0) = e⁰ = 1, et la règle marche quand même.", "Dans l’énigme, *a* = 0. Que vaut e^{0²} ?"]]),
+        ["*G*(*a*) est toujours nul", false, "Tu as cru *G*(*a*) nul. Au premier rappel, *G*(0) valait 3.", "Au premier rappel, combien valait *G*(0) ?"],
+        ["*f*(*a*) est toujours nul", false, "Tu as cherché du côté de *f*(*a*). Dans l’énigme, *f*(0) = e⁰ = 1, et la règle marche quand même.", "Dans l’énigme, *a* = 0. Que vaut e^{0²} ?"]]),
         reveal: [{ p: { x4: 1 }, d: 700 }],
         apres: { tex: [[D`F(x)=\int_a^x f(t)\,dt\ \Rightarrow\ F'(x)=f(x)`, "F(x) = ∫ₐˣ f(t) dt, donc F′(x) = f(x)"]], html: ix("<b>Le théorème.</b> Si *f* est continue sur un intervalle *I*, et si *a* est dans *I*, alors *F* est dérivable sur *I* et *F*′ = *f*. C’est la primitive de *f* qui s’annule en *a*.") } } },
     { cle: "domaine", beat: 3, scene: "aire", set: A("dom", { c1: 1, l1: 1, r1: 1, x2: 1, x4: 1, xb: 3.4 }), sujet: "trouver où F existe",
       text: [`On pose *F*(*x*) = ${I(2, "x", D`\frac{dt}{t-1}`, "∫₂ˣ dt/(t − 1)")}.`, "La fonction 1/(*t* − 1) n’existe pas en 1.", { t: "Pour quels *x* le théorème s’applique-t-il ?", fort: true }],
       pari: { ...VF([
-        ["*x* dans ]1 ; +∞[", true, "Oui : de 2 à *x*, la fonction doit être continue partout. On peut reculer vers 1, sans l’atteindre."],
+        ["*x* dans ]1 ; +∞[", true, "Oui : de 2 à *x*, la fonction doit être continue partout. On peut reculer vers 1, sans l’atteindre."],
         ["*x* dans ℝ, sauf 1", false, "Tu as retiré seulement 1. Pour aller de 2 à −3, il faut traverser 1 : la fonction n’y est pas continue.", "Prends *x* = −3. En allant de 2 à −3, par où passes-tu ?"],
-        ["*x* dans [2 ; +∞[", false, "Tu as commencé à 2. Mais *x* peut être plus petit que 2 : de 2 à 1,5, la fonction est continue.", "Essaie *x* = 1,5. Y a-t-il un trou entre 1,5 et 2 ?"]]),
+        ["*x* dans [2 ; +∞[", false, "Tu as commencé à 2. Mais *x* peut être plus petit que 2 : de 2 à 1,5, la fonction est continue.", "Essaie *x* = 1,5. Y a-t-il un trou entre 1,5 et 2 ?"]]),
         reveal: [{ p: { xb: 1.3 }, d: 1800 }],
         apres: { html: "On cherche l’intervalle de continuité qui contient la borne fixe, ici 2. C’est là que vit <i>F</i>." } } },
     { cle: "retour", beat: 3, scene: "aire", set: A("enig", { c1: 1, r1: 1, xb: -1 }), sujet: "reculer la borne",
@@ -159,7 +160,7 @@ return monterLecon(root, (ctx) => {
       text: [`Les deux bornes bougent : *L*(*x*) = ${I("x", "2x", D`\frac{dt}{t}`, "∫ₓ²ˣ dt/t")}, pour *x* > 0.`, { t: "Quand *x* avance, que fait l’aire *L*(*x*) ?", fort: true }],
       pari: { ...BET([["elle augmente", "La région s’élargit, c’est vrai. Mais elle devient aussi moins haute."], ["elle diminue", "La courbe descend, c’est vrai. Mais la région s’élargit en même temps."], ["elle ne change pas", "Bien vu : la région s’élargit et s’abaisse, et les deux effets se compensent.", 1]]),
         reveal: [{ p: { xb: 2.1 }, d: 2600 }, { p: { x1: 1 }, d: 500 }],
-        apres: { tex: [[D`L'(x)=2f(2x)-f(x)=\frac{2}{2x}-\frac1x=0`, "L′(x) = 2f(2x) − f(x) = 2/(2x) − 1/x = 0"]], html: ix("Le bord droit ajoute, le bord gauche retire. La dérivée est nulle sur ]0 ; +∞[ : *L* est constante, égale à *L*(1) = ln 2.") } } },
+        apres: { tex: [[D`L'(x)=2f(2x)-f(x)=\frac{2}{2x}-\frac1x=0`, "L′(x) = 2f(2x) − f(x) = 2/(2x) − 1/x = 0"]], html: ix("Le bord droit ajoute, le bord gauche retire. La dérivée est nulle sur ]0 ; +∞[ : *L* est constante, égale à *L*(1) = ln 2.") } } },
     { cle: "rappel", beat: 4, scene: "aire", set: A("rien", { k: "rap", t: "Une borne qui bouge, en bas", x1: 1 }), sujet: "dériver avec une borne 3x en bas",
       text: ["On fait le point. La borne qui bouge est 3*x*, et elle est en bas.", { t: "Que vaut *M*′(1) ?", fort: true }],
       verifie: { label: "Vérifie", ...VF([
@@ -170,7 +171,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 5. au bout du domaine ===== */
     { cle: "valeur-bout", beat: 5, scene: "aire", set: A("bout", { c1: 1, r1: 1, x2: 1, x4: 1, xb: 0.4 }), ctl: "calc", sujet: "trouver l’intégrale au bout, par une limite",
-      text: [`Une fonction *f* est continue sur [0 ; 1]. Pour *x* > 0, un calcul a donné *F*(*x*) = ${I("x", 1, ft, "∫ₓ¹ f(t) dt")} = (e − 1) − (e^{*x*} − 1)/*x*.`, "En 0, cette formule n’a pas de sens. Mais *F* est continue en 0.", { t: `Avec e ≈ 2,718, calcule ${I(0, 1, ft, "∫₀¹ f(t) dt")}.`, fort: true }] },
+      text: [`Une fonction *f* est continue sur [0 ; 1]. Pour *x* > 0, un calcul a donné *F*(*x*) = ${I("x", 1, ft, "∫ₓ¹ f(t) dt")} = (e − 1) − (e^{*x*} − 1)/*x*.`, "En 0, cette formule n’a pas de sens. Mais *F* est continue en 0.", { t: `Avec e ≈ 2,718, calcule ${I(0, 1, ft, "∫₀¹ f(t) dt")}.`, fort: true }] },
     { cle: "infini", beat: 5, scene: "aire", set: A("loin", { c1: 1, r1: 1, x4: 1, xb: 3 }), sujet: "une aire quand x tend vers +∞",
       text: [`On pose *A*(*x*) = ${I(1, "x", D`\frac{dt}{t^2}`, "∫₁ˣ dt/t²")}. La borne *x* part vers +∞ : la région s’allonge sans fin.`, { t: "Vers quoi tend l’aire *A*(*x*) ?", fort: true }],
       pari: { ...BET([["vers +∞", "L’aire augmente toujours, c’est vrai. Mais ce qu’on ajoute devient minuscule."], ["vers 1", "Bien vu : l’aire augmente toujours, sans jamais atteindre 1.", 1], ["vers 0", "C’est la hauteur 1/*t*² qui tend vers 0. L’aire, elle, garde tout ce qu’elle a déjà pris."]]),
@@ -180,8 +181,8 @@ return monterLecon(root, (ctx) => {
       text: [`Retour à *F*(*x*) = ${I(0, "x", "e^{t^2}dt", "∫₀ˣ e^{t²} dt")}, sans formule.`, "On veut prouver que *F*(*x*) tend vers +∞ quand *x* tend vers +∞.", { t: "Quelle ligne le prouve ?", fort: true }],
       pari: { ...VF([
         ["e^{*t*²} ≥ 1, donc *F*(*x*) ≥ *x*", true, "Oui : *F* reste au-dessus de *x*, et *x* tend vers +∞."],
-        ["*F* est croissante, donc *F* tend vers +∞", false, "Tu as conclu trop vite. L’aire sous 1/*t*² est croissante aussi, et elle tend vers 1.", "L’aire sous 1/*t*² était-elle croissante ? Vers quoi tendait-elle ?"],
-        ["*F* est positive, donc *F* tend vers +∞", false, "Être positive ne dit rien de la limite. L’aire sous 1/*t*² est positive, et elle tend vers 1.", "Connais-tu une fonction positive qui ne tend pas vers +∞ ?"]]),
+        ["*F*′(*x*) > 0, donc *F*(*x*) → +∞", false, "Tu as conclu trop vite. L’aire sous 1/*t*² est croissante aussi, et elle tend vers 1.", "L’aire sous 1/*t*² était-elle croissante ? Vers quoi tendait-elle ?"],
+        ["*F*(*x*) > 0, donc *F*(*x*) → +∞", false, "*F* est bien positive, mais cela ne dit rien de la limite. L’aire sous 1/*t*² est positive, et elle tend vers 1.", "Connais-tu une fonction positive qui ne tend pas vers +∞ ?"]]),
         reveal: [{ p: { g1: 1, x1: 1 }, d: 1000 }],
         apres: { html: ix("Le rectangle de hauteur 1 tient sous la courbe : son aire est *x*. On compare les fonctions, puis les intégrales, dans le même ordre, car 0 ≤ *x*.") } } },
 
@@ -212,28 +213,28 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[D`J=\int_0^1(t^5-t^6)\,dt=\frac16-\frac17=\frac1{42}`, "J = ∫₀¹ (t⁵ − t⁶) dt = 1/6 − 1/7 = 1/42"]], html: "La figure se retourne, l’aire reste la même." } } },
 
     /* ===== 7. au bac ===== */
-    { cle: "bac-geste", beat: 7, scene: "aire", set: A("rien", { k: "d22", t: "Bac 2022, session normale", s: "exercice 1, *I* = [0 ; +∞[", x1: 1, x2: 1, x3: 1 }), tag: "Sujet SM 2022", sujet: "commencer une copie sur F",
-      text: ["Question D-1, notée 0,5 point. La courbe est loin : tout se joue dans la première ligne de la copie.", { t: "Par quoi commences-tu ?", fort: true }],
+    { cle: "bac-geste", beat: 7, scene: "aire", set: A("rien", { k: "d22", t: "Bac 2022, session normale", s: "exercice 1, *I* = [0 ; +∞[", x1: 1, x2: 1, x3: 1 }), tag: "Sujet SM 2022", sujet: "commencer une copie sur F",
+      text: ["Question D-1, notée 0,5 point. Pas de figure ici : tout se joue dans la première ligne de la copie.", { t: "Par quoi commences-tu ?", fort: true }],
       html: () => ENONCE([`Montrer que la fonction ${M("F", "F")} est dérivable sur ${M("I", "I")} et calculer ${M("F'(x)", "F′(x)")} pour tout ${M(D`x\in I`, "x ∈ I")}`]),
       pari: { ...VF([
         ["*f* est continue sur *I*", true, "Oui : c’est l’hypothèse du théorème, et elle porte sur *f*."],
         ["*F* est continue sur *I*", false, "Tu es parti de *F*. Sa continuité viendra du théorème : elle ne le prouve pas.", "Le théorème demande une hypothèse. Sur quelle fonction ?"],
         ["*f* est positive sur *I*", false, "Le signe de *f* donne les variations de *F*. Il ne prouve pas qu’elle est dérivable.", "Dans le théorème, demande-t-on le signe de *f* ?"]]),
         apres: { html: "<b>La copie.</b>" + COPIE([
-          "*f* est continue à droite en 0 (question B-1-a), et dérivable, donc continue, sur ]0 ; +∞[ (B-2-a) : *f* est continue sur *I*.",
+          "*f* est continue à droite en 0 (question B-1-a), et dérivable, donc continue, sur ]0 ; +∞[ (B-2-a) : *f* est continue sur *I*.",
           "Donc *f* a une primitive *G* sur *I*, et 1 est dans *I* : *F*(*x*) = *G*(1) − *G*(*x*).",
           "*F* est dérivable sur *I*, et *F*′(*x*) = −*f*(*x*)."]) } } },
     { cle: "bac-limite", beat: 7, scene: "aire", set: A("b22", { c1: 1, r1: 1, x4: 1, x5: 1, xb: 0.4 }), tag: "Sujet SM 2022", sujet: "justifier le passage à la limite",
-      text: ["Question D-2-b, 0,5 point. La question précédente a donné, par parties, *F*(*x*) = 2 ln 2 − (1 + 1/*x*) ln(1 + *x*), pour *x* > 0.", { t: `Quelle phrase permet d’écrire ${I(0, 1, ft, "∫₀¹ f(t) dt")} = lim *F*(*x*) ?`, fort: true }],
+      text: [`Question D-2-b, 0,5 point. On vient de trouver, pour *x* > 0, *F*(*x*) = 2${NB}ln${NB}2 − (1 + 1/*x*)${NB}ln(1 + *x*).`, { t: `Quelle phrase permet d’écrire ${I(0, 1, ft, "∫₀¹ f(t) dt")} = lim *F*(*x*) ?`, fort: true }],
       html: () => ENONCE([`Calculer ${M(D`\lim_{x\to0^+}F(x)`, "lim F(x) quand x → 0⁺")}, puis en déduire que : ${M(D`\int_0^1 f(t)dt=2\ln2-1`, "∫₀¹ f(t) dt = 2 ln 2 − 1")}`]),
       pari: { ...VF([
         ["*F* est continue en 0", true, "Oui : alors la limite de *F* en 0 est *F*(0), et *F*(0) est l’intégrale cherchée."],
         ["*F* est définie en 0", false, "Définie ne suffit pas : une fonction peut avoir une valeur en 0, et une autre limite.", "Une fonction peut-elle sauter en 0, tout en ayant une valeur ?"],
         ["*F* est décroissante sur *I*", false, "C’est vrai, mais cela donne seulement une limite, pas sa valeur.", "Quelle propriété relie la limite en 0 et la valeur en 0 ?"]]),
         reveal: [{ p: { xb: 0 }, d: 1800 }, { p: { x1: 1 }, d: 500 }],
-        apres: { tex: [[D`\Big(1+\frac1x\Big)\ln(1+x)=\ln(1+x)+\frac{\ln(1+x)}{x}\to 0+1`, "(1 + 1/x) ln(1 + x) = ln(1 + x) + ln(1 + x)/x → 0 + 1"]], html: ix("Donc *F*(*x*) tend vers 2 ln 2 − 1. *F* est dérivable sur *I*, donc continue en 0 : l’intégrale vaut 2 ln 2 − 1.") } } },
+        apres: { tex: [[D`\ln(1+x)+\frac{\ln(1+x)}{x}\to 0+1`, "ln(1 + x) + ln(1 + x)/x → 0 + 1"]], html: ix(`C’est (1 + 1/*x*)${NB}ln(1 + *x*), développé. Donc *F*(*x*) tend vers 2${NB}ln${NB}2 − 1. *F* est dérivable sur *I*, donc continue en 0 : l’intégrale vaut 2${NB}ln${NB}2 − 1.`) } } },
     { cle: "bac-aire", beat: 7, scene: "aire", set: A("b22", { k: "cm", c1: 1, r1: 1, x5: 1, xb: 0 }), tag: "Sujet SM 2022", ctl: "calc", sujet: "passer d’une intégrale à une aire en cm²",
-      text: ["Question D-2-c, 0,5 point. Le repère est orthonormé, d’unité 2 cm. Sur [0 ; 1], *f* est positive.", { t: "Avec ln 2 ≈ 0,693, tape l’aire en cm².", fort: true }],
+      text: ["Question D-2-c, 0,5 point. Le repère est orthonormé, d’unité 2 cm. Sur [0 ; 1], *f* est positive.", { t: "Avec ln 2 ≈ 0,693, tape l’aire en cm².", fort: true }],
       html: () => ENONCE([`Calculer en ${M("cm^2", "cm²")}, l’aire du domaine plan limité par la courbe ${M("(C)", "(C)")}, l’axe des abscisses, l’axe des ordonnées et la droite d’équation ${M("x=1", "x = 1")}`]) },
     { cle: "bac-deux", beat: 7, scene: "aire", set: A("b12", { c1: 1, r1: 1, x4: 1, xb: T.B12.x }), tag: "Sujet SM 2012", sujet: "dériver avec deux bornes",
       text: ["Session de rattrapage 2012, exercice 5, 0,75 point. Les deux bornes bougent.", { t: "Que vaut *F*′(*x*) ?", fort: true }],
@@ -247,13 +248,13 @@ return monterLecon(root, (ctx) => {
     { cle: "seul-erreur", beat: 7, scene: "aire", set: A("enig", { t: "Bac 2024, session normale", c1: 1, r1: 1, xb: 1 }), tag: "Sujet SM 2024", sujet: "relire une copie sur F",
       text: ["Exercice 2, question 1-a, 0,5 point. Voici une copie. Une ligne est fausse.", { t: "Laquelle ?", fort: true }],
       html: () => ENONCE([`Soit ${M("F", "F")} la fonction numérique définie sur l’intervalle ${M("[0;1]", "[0;1]")} par : ${M(D`F(x)=\int_0^x e^{t^2}dt`, "F(x) = ∫₀ˣ e^{t²} dt")}`, `Montrer que ${M("F", "F")} est continue, strictement croissante sur ${M("[0;1]", "[0;1]")}`])
-        + COPIE(["*t* ↦ e^{*t*²} est continue sur [0 ; 1].", "Donc *F* est dérivable et *F*′(*x*) = 2*x* e^{*x*²}.", "*F* est dérivable, donc continue sur [0 ; 1].", "*F*′ > 0 sur ]0 ; 1], donc *F* est strictement croissante."]),
+        + COPIE(["*t* ↦ e^{*t*²} est continue sur [0 ; 1].", "Donc *F* est dérivable et *F*′(*x*) = 2*x* e^{*x*²}.", "*F* est dérivable, donc continue sur [0 ; 1].", "*F*′ > 0 sur ]0 ; 1], donc *F* est strictement croissante."]),
       pari: { fixe: true, ...VF([
         ["la ligne 1", false, "La ligne 1 est juste : c’est une fonction composée de fonctions continues.", "e^{*t*²} a-t-elle un trou entre 0 et 1 ?"],
         ["la ligne 2", true, "Oui : 2*x* e^{*x*²} est la dérivée de e^{*x*²}. Celle de *F* est e^{*x*²}."],
         ["la ligne 3", false, "La ligne 3 est juste : une fonction dérivable est continue.", "Une fonction dérivable peut-elle avoir un saut ?"],
         ["la ligne 4", false, "La ligne 4 raisonne bien : une dérivée positive, nulle au plus en un point, donne une fonction strictement croissante.", "Une dérivée positive, que dit-elle des variations ?"]]),
-        apres: { html: ix("La bonne ligne : *F*′(*x*) = e^{*x*²} > 0. La question suivante en découle : *F* est continue et strictement croissante sur [0 ; 1], donc c’est une bijection de [0 ; 1] vers [*F*(0) ; *F*(1)] = [0 ; β].") } } },
+        apres: { html: ix("La bonne ligne : *F*′(*x*) = e^{*x*²} > 0. La question suivante en découle : *F* est continue et strictement croissante sur [0 ; 1], donc c’est une bijection de [0 ; 1] vers [*F*(0) ; *F*(1)] = [0 ; β].") } } },
     { cle: "seul-change", beat: 7, scene: "aire", set: A("b25", { c1: 1, r1: 1, x1: 1 }), tag: "Sujet SM 2025", sujet: "changer de variable sans aide",
       text: [`Bac 2025, session normale, 0,25 point. On pose *t* = e^{*x*} dans ${I(0, D`\frac12`, D`\frac{e^x}{e^{2x}+e}dx`, "∫₀^{1/2} eˣ/(e²ˣ + e) dx")}.`, { t: "Qu’obtient-on ?", fort: true }],
       pari: { ...VF([
@@ -270,20 +271,18 @@ return monterLecon(root, (ctx) => {
         [M(D`\frac1e\,\arctan\frac t{\sqrt e}`, "(1/e) arctan(t/√e)"), false, "Tu as divisé par e, sans compter la dérivée de *t*/√e, qui vaut 1/√e.", "Dérive ta réponse, sans oublier la dérivée de *t*/√e."]]),
         reveal: [{ p: { x4: 1 }, d: 500 }],
         apres: { tex: [[D`\Big[\tfrac1{\sqrt e}\arctan\tfrac t{\sqrt e}\Big]_1^{\sqrt e}=\tfrac1{\sqrt e}\Big(\tfrac\pi4-\arctan\tfrac1{\sqrt e}\Big)`, "[(1/√e) arctan(t/√e)] de 1 à √e = (1/√e)(π/4 − arctan(1/√e))"]],
-          html: ix("Pour *x* > 0, arctan *x* + arctan(1/*x*) a une dérivée nulle : elle est constante, et vaut π/2 (prends *x* = 1). Donc arctan(1/√e) = π/2 − arctan √e, et on arrive au résultat du sujet :") + ENONCE([M(D`\int_0^{\frac12}f(x)dx=\frac{1}{\sqrt e}\left(\arctan(\sqrt e)-\frac\pi4\right)`, "∫₀^{1/2} f(x) dx = (1/√e)(arctan(√e) − π/4)")]) } } },
-    { cle: "bac-redige", beat: 7, scene: "aire", set: A("b17", { c1: 1, r1: 1, x5: 1 }), tag: "Sujet SM 2017", sujet: "rédiger la continuité de F et une intégrale au bout",
+          html: ix("Pour *x* > 0, arctan *x* + arctan(1/*x*) a une dérivée nulle : elle est constante, et vaut π/2 (prends *x* = 1). Donc <span class=\"nw\">arctan(1/√e)</span> = π/2 − arctan √e, et on arrive au résultat du sujet :") + ENONCE([M(D`\int_0^{\frac12}f(x)dx=\frac{1}{\sqrt e}\left(\arctan(\sqrt e)-\frac\pi4\right)`, "∫₀^{1/2} f(x) dx = (1/√e)(arctan(√e) − π/4)")]) } } },
+    { cle: "bac-redige", beat: 7, scene: "aire", set: A("b17", { c1: 1, r1: 1 }), tag: "Sujet SM 2017", sujet: "rédiger la continuité de F et une intégrale au bout",
       text: ["Bac 2017, session normale, exercice 4. À toi d’écrire, sans aide.", "Deux résultats du sujet te sont donnés : la partie 1, et la question 2-b."],
-      html: () => ENONCE([
-        `${M("f(0)=0", "f(0) = 0")} et, pour ${M("x>0", "x > 0")}, ${M(D`f(x)=\Big(1+\frac1x\Big)e^{-\frac1x}`, "f(x) = (1 + 1/x)e^{−1/x}")}. Partie 1 : ${M("f", "f")} est continue à droite en 0 et dérivable sur ${M(D`]0,+\infty[`, "]0, +∞[")}.`,
+      html: () => `<p>${M("f(0)=0", "f(0) = 0")} et, pour ${M("x>0", "x > 0")}, ${M(D`f(x)=\Big(1+\frac1x\Big)e^{-\frac1x}`, "f(x) = (1 + 1/x)e^{−1/x}")}. Partie 1 : ${M("f", "f")} est continue à droite en 0 et dérivable sur ${M(D`]0,+\infty[`, "]0, +∞[")}. Question 2-b : pour ${M("x>0", "x > 0")}, ${M(D`F(x)=e^{-1}-xe^{-\frac1x}`, "F(x) = e⁻¹ − x e^{−1/x}")}.</p>` + ENONCE([
         `On considère la fonction numérique ${M("F", "F")} définie sur ${M(D`[0,+\infty[`, "[0, +∞[")} par : ${M(D`F(x)=\int_x^1 f(t)dt`, "F(x) = ∫ₓ¹ f(t) dt")}`,
         `1. (0,25) Montrer que la fonction ${M("F", "F")} est continue sur l’intervalle ${M(D`[0,+\infty[`, "[0, +∞[")}`,
-        `On a trouvé (2-b) : pour ${M("x>0", "x > 0")}, ${M(D`F(x)=e^{-1}-xe^{-\frac1x}`, "F(x) = e⁻¹ − x e^{−1/x}")}`,
         `2. c) (0,5) Montrer que : ${M(D`\int_0^1 f(t)dt=e^{-1}`, "∫₀¹ f(t) dt = e⁻¹")}`]),
       redige: {
         sur: 0.75, consigne: "Prends une feuille. Écris la question 1, puis la question 2-c. Ensuite, on compare.",
         indices: [ix("Question 1 : le théorème demande une hypothèse sur *f*. La partie 1 te la donne, en deux morceaux."), ix("Question 2-c : la formule de 2-b vaut pour *x* > 0 seulement. Quelle propriété de *F*, prouvée à la question 1, permet d’aller jusqu’à 0 ?")],
         lignes: [
-          { t: ix("J’ai écrit que *f* est continue sur [0 ; +∞[ (continue à droite en 0, dérivable donc continue ailleurs), donc que *F* est dérivable, donc continue sur [0 ; +∞[."), p: 0.25 },
+          { t: ix("J’ai écrit que *f* est continue sur [0 ; +∞[ (continue à droite en 0, dérivable donc continue ailleurs), donc que *F* est dérivable, donc continue sur [0 ; +∞[."), p: 0.25 },
           { t: ix(`J’ai écrit que ${I(0, 1, ft, "∫₀¹ f(t) dt")} = *F*(0) = lim *F*(*x*) en 0^{+}, <b>parce que *F* est continue en 0</b>.`), p: 0.25 },
           { t: ix(`J’ai justifié la limite : quand *x* tend vers 0^{+}, −1/*x* tend vers −∞, donc ${M(D`xe^{-\frac1x}`, "x e^{−1/x}")} tend vers 0, et il reste e^{−1}.`), p: 0.25 },
         ],
@@ -303,7 +302,7 @@ return monterLecon(root, (ctx) => {
       verifie: { label: "Réponds", ...VF([
         ["e² − 3", true, "Oui : *F* est continue en 0, et (e^{2*x*} − 1)/*x* tend vers 2."],
         ["e² − 1", false, "Tu as effacé le terme en *x*. Il ne tend pas vers 0.", "Calcule (e^{2*x*} − 1)/*x* pour *x* = 0,01. Est-ce proche de 0 ?"],
-        ["elle n’existe pas", false, "C’est la formule qui n’existe pas en 0. *f* est continue sur [0 ; 1], donc l’intégrale existe.", "*f* est continue sur [0 ; 1]. A-t-elle une intégrale ?"]]),
+        ["elle n’existe pas", false, "C’est la formule qui n’existe pas en 0. *f* est continue sur [0 ; 1], donc l’intégrale existe.", "*f* est continue sur [0 ; 1]. A-t-elle une intégrale ?"]]),
         reveal: [{ p: { rv: 2 }, d: 1200 }] } },
     { cle: "fin", beat: 8, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2800, w: 300 }],
       text: ["Des bornes comme 2*x*, 3*x* ou *x*² sont déjà tombées au bac : 2010, 2013, 2015. Tu sais les traiter."],
@@ -346,7 +345,7 @@ return monterLecon(root, (ctx) => {
       pieges: [[T.BOUT.efface, "Tu as effacé (e^{*x*} − 1)/*x*. En 0, ce terme ne tend pas vers 0 : c’est une limite connue."], [0.7, "La méthode est bonne. Garde trois décimales.", 1]],
       sinon: "Ce n’est pas la bonne valeur. Cherche la limite de (e^{*x*} − 1)/*x* quand *x* tend vers 0." },
     "bac-aire": { nom: "Aire", unite: "cm²", ex: "2,5", val: T.B22.cm2, rel: 0.004, p: { x1: 1 },
-      bon: `L’intégrale vaut 2 ln 2 − 1 ≈ ${fr(T.B22.ua, 3)} unité d’aire. Une unité d’aire est un carré de 2 cm de côté : 4 cm². Donc 4(2 ln 2 − 1) ≈ <b>${fr(T.B22.cm2, 2)} cm²</b>. *f* est positive sur [0 ; 1] : elle décroît, et *f*(1) = 1 − ln 2 > 0.`,
+      bon: `L’intégrale vaut 2 ln 2 − 1 ≈ ${fr(T.B22.ua, 3)} unité d’aire. Une unité d’aire est un carré de 2 cm de côté : 4 cm². Donc 4(2 ln 2 − 1) ≈ <b>${fr(T.B22.cm2, 2)} cm²</b>. *f* est positive sur [0 ; 1] : elle décroît, et *f*(1) = 1 − ln 2 > 0.`,
       pieges: [[T.B22.ua, "C’est l’intégrale, en unités d’aire. Combien de cm² dans un carré de 2 cm de côté ?"], [2 * T.B22.ua, "Tu as multiplié par 2. Une unité d’aire est un carré : 2 cm sur 2 cm."], [1.5, "La méthode est bonne. Garde deux décimales.", 1]],
       sinon: "Ce n’est pas la bonne valeur. L’intégrale 2 ln 2 − 1, puis la conversion en cm²." },
   };
@@ -354,7 +353,7 @@ return monterLecon(root, (ctx) => {
   const montre = (K) => (Number.isInteger(K.val) ? ent(K.val) : K.val === 0.8 ? "0,8" : fr(K.val, K.unite ? 2 : 3));
   const CTL = {
     calc: {
-      html: (st) => { const K = CALC[st.cle]; return `<div class="ctl"><label class="saisie"><span>${K.nom} ${K.unite ? "≈" : "="}</span><input id="cin" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="par exemple ${K.ex}">${K.unite ? `<span class="unite">${K.unite}</span>` : ""}</label><div class="ctl-btns"><button type="button" class="ctl-btn" id="cok" disabled>Vérifier</button><button type="button" class="ctl-btn alt" id="cvoir">Voir le calcul</button></div></div><div class="ctl-note" id="cfb" aria-live="polite"></div>`; },
+      html: (st) => { const K = CALC[st.cle]; return `<div class="ctl"><label class="saisie"><span>${K.nom} ${K.unite ? "≈" : "="}</span><input id="cin" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="par exemple ${K.ex}">${K.unite ? `<span class="unite">${K.unite}</span>` : ""}</label><div class="ctl-btns"><button type="button" class="ctl-btn" id="cok" disabled>Vérifier</button><button type="button" class="ctl-btn alt" id="cvoir">Voir le calcul</button></div></div><div class="ctl-note" id="cfb" aria-live="polite"></div>${st.saut ? SAUT : ""}`; },
       init(st) {
         const K = CALC[st.cle], c = S.calc[st.cle] || (S.calc[st.cle] = { ok: false, vu: false, val: "", essais: 0 }), inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene];
         const dire = (h) => { fb.innerHTML = h; ctx.renderMath(fb); };

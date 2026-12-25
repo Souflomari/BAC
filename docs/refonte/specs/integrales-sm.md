@@ -49,8 +49,8 @@ Le cadre ne nomme pas le changement de variable : le ranger sous « techniques �
 | Scène | Copiée de | Sert à |
 |---|---|---|
 | `aire` | `aire` (`primitives-scenes-a.js`), jeux ajoutés | toutes les figures |
-| `savoir`, `quiz`, `end` | `primitives-scenes-a.js`, `primitives-scenes-c.js` | savoir, bilan |
-| `table` | `table` (`suites-scenes-b.js`) : des lignes écrites une à une | preuve, copies du bac |
+| `quiz`, `end` | `primitives-scenes-c.js` | bilan |
+| `rien` (jeu de `aire`) | `primitives-scenes-a.js` | la preuve, les rappels ; les copies du bac sont dans le panneau |
 
 **Garde (M9)** : la courbe de F, la tangente, la bande et toute valeur écrite sont absentes jusqu'à la réponse. **Mouvement réduit** : l'état final. **À 390 px** : dix étiquettes au plus. **Outils** : toute valeur affichée est calculée, puis contrôlée par la méthode de Simpson au chargement.
 
@@ -87,7 +87,7 @@ P = pari ; Q = question, second essai après l'indice ; N = nombre à taper ; R 
 ### Partie 5. Au bout du domaine
 **17. `valeur-bout`, N.** f(0) = 1/2, f(t) = (t eᵗ − eᵗ + 1)/t² : continue sur [0 ; 1]. Pour x > 0, ∫ₓ¹ f = (e − 1) − (eˣ − 1)/x. « Avec e ≈ 2,718, calcule ∫₀¹ f. » **0,718** (e − 2). Piège : 1,718 (terme retiré, C11). Le pas décisif : F est continue en 0.
 **18. `infini`, P.** A(x) = ∫₁ˣ dt/t². Vers : +∞ (C12) / 1 ✓ / 0 (C2). Après : 1/t donne ln x, qui tend vers +∞.
-**19. `infini-compare`, Q.** F de l'énigme en +∞, sans formule. « Quelle ligne suffit ? » : e^{t²} ≥ 1, donc F(x) ≥ x ✓ / F est croissante, donc F tend vers +∞ (C12) / F est positive, donc F tend vers +∞ (C12).
+**19. `infini-compare`, Q.** F de l'énigme en +∞, sans formule. « Quelle ligne suffit ? » : e^{t²} ≥ 1, donc F(x) ≥ x ✓ / F′(x) > 0, donc F(x) → +∞ (C12) / F(x) > 0, donc F(x) → +∞ (C12).
 
 ### Partie 6. Changer de variable
 **20. `change-bornes`, Q.** I = ∫₀^{ln 3} eˣ/(eˣ + 1) dx, t = eˣ. t va de 1 à 3 ✓ / de 0 à ln 3 (C13) / de 0 à 3 (C13).
@@ -101,7 +101,7 @@ P = pari ; Q = question, second essai après l'indice ; N = nombre à taper ; R 
 **26. `bac-deux`, Q.** 2012 R, ex. 5, 2)a (0,75) : F(x) = ∫_{1/x}^{x} ln t/(1 + t²) dt. F′(x) = 0 ✓ / 2 ln x/(1 + x²) (signe de (1/x)′) / ln x (facteur (1/x)′ oublié, C8).
 **27. `seul-erreur`, Q.** 2024 N, ex. 2, 1-a (0,5) : une copie de quatre lignes, une fausse. La ligne 2 : « F′(x) = 2x e^{x²} » (C5). Après : la bijection (1-b) en deux lignes.
 **28. `seul-change`, Q.** ∫₀^{1/2} eˣ/(e^{2x} + e) dx, t = eˣ : ∫₁^{√e} dt/(t² + e) ✓ / bornes 0 et 1/2 (C13) / t dt en haut (C14). 0,146 ; 0,179 ; 0,190. L'énoncé (2025 N, I-5-a, 0,25) est cité après.
-**29. `seul-arctan`, Q.** Primitive de 1/(t² + e) : (1/√e) arctan(t/√e) ✓ / arctan(t/√e) / √e arctan(t/√e). L'énoncé (I-5-b, 0,5) est cité après. arctan x + arctan(1/x) = π/2 : dérivée nulle, valeur π/2 en 1 (c'est la question 4 de 2012 R, ex. 5).
+**29. `seul-arctan`, Q.** Primitive de 1/(t² + e) : (1/√e) arctan(t/√e) ✓ / √e arctan(t/√e) / (1/e) arctan(t/√e). L'énoncé (I-5-b, 0,5) est cité après. arctan x + arctan(1/x) = π/2 : dérivée nulle, valeur π/2 en 1 (c'est la question 4 de 2012 R, ex. 5).
 **30. `bac-redige`, R.** 2017 N, ex. 4, partie 2, q1 (0,25) et 2-c (0,5) : 0,75 point. Donnés : la définition de f, « Partie 1 : f est continue à droite en 0 et dérivable sur ]0, +∞[ », « On a trouvé (2-b) : pour x > 0, F(x) = e⁻¹ − x e^{−1/x} ». Partage de la leçon (0,25 × 3) : f continue sur [0, +∞[, donc F dérivable et continue ; ∫₀¹ f = F(0) = lim F **parce que F est continue en 0** ; la limite justifiée et la conclusion.
 
 ### Partie 8. Bilan
@@ -155,7 +155,7 @@ Commenté : 2022 N, D-1, D-2-b, D-2-c. Mené par l'élève : 2012 R, 2024 N, 202
 | G5 `au-bout` | 2 | 1.4.7 | ∫ₓ¹ f = G(1) − G(x), G ayant une limite **non nulle** en 0 : (√(1 + kt) − 1)/t, (e^{kt} − 1)/t, ln(1 + kt)/t | C11 ; la phrase qui justifie |
 | G6 `a-l-infini` | 1 | 1.4.7 | 1/t^r, e^{−kt} : limite tapée si elle est finie ; 1/t : à choisir | C2, C12 |
 | G7 `changer` | 1 | 1.4.1 | changement donné : t = eˣ, 1 + x², a − x ; bornes tapées, nouvelle intégrale | C13, C14, signe |
-| G8 `rediger` | 3 | 1.4.7 | deux variantes séparées : remettre les lignes en ordre ; ou trouver la ligne fausse | hypothèse sur F au lieu de f, C5 |
+| G8 `rediger` | 3 | 1.4.7 | deux variantes séparées : retrouver la ligne effacée ; ou trouver la ligne fausse | hypothèse sur F au lieu de f, C5 |
 
 **Rejets** : deux options égales sur l'intervalle ; f(a) = 0 dans G1 ; k = 1 dans G2 ; une valeur au-dessus de 100 ; une bonne option seule à porter un signe ou un facteur.
 

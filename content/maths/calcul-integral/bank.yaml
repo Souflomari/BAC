@@ -1100,6 +1100,7 @@ entries:
       La bijection réciproque et sa dérivée viennent du chapitre « Dérivabilité et étude des fonctions », et les sommes de Riemann du programme SM : la correction rappelle chaque outil au moment où il sert.
     questions:
       - id: q1a
+        revoir: pilote/integrales-sm
         stem: |-
           **1- a)** (0,5 pt) Montrer que $F$ est continue, strictement croissante sur $[0\,;1]$.
         reasoning: |-
@@ -1176,6 +1177,7 @@ entries:
           - math: 't = u\beta,\ dt = \beta\,du \implies \int_0^1 F^{-1}(u\beta)\,du = \dfrac1\beta\int_0^\beta F^{-1}(t)\,dt = \ell'
             note: "Changement de variable linéaire t = u fois β pour retomber sur la forme demandée."
       - id: q2b
+        revoir: pilote/integrales-sm
         stem: |-
           **2- b)** (0,5 pt) Montrer que $\ell = \dfrac{1}{\beta}\displaystyle\int_0^1 u\,e^{u^2}\,du$
 

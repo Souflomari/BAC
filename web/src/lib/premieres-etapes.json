@@ -134,6 +134,11 @@
   "tag": "1910 · Morgan",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans un élevage de drosophiles, un mâle naît avec des yeux blancs. Thomas Morgan le croise avec ses sœurs, aux yeux rouges, et compte 1 237 mouches aux yeux rouges en F₁.</p><p class=\"say fort\" data-a=\"-1\">Que dit cette F₁ des deux allèles ?</p></div>"
  },
+ "integrales-sm": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Regarde l’aire sous la courbe de e<sup><i>t</i>²</sup>, de 0 à <i>x</i>. On l’appelle <i>F</i>(<i>x</i>).</p><p class=\"say\" data-a=\"-1\">Aucune formule ne donne <i>F</i> avec les fonctions que tu connais : c’est démontré.</p><p class=\"say fort\" data-a=\"-1\">Que <span class=\"nw\">peut-on</span> quand même connaître exactement ?</p></div>"
+ },
  "integration-parties": {
   "partie": "01 — L’énigme",
   "tag": "",

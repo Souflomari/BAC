@@ -26,6 +26,8 @@
 /* une copie, ligne par ligne */
 .pilote[data-pilote="integrales-sm"] .is-copie { margin: 6px 0 10px; padding: 8px 12px 8px 34px; border: 1px solid var(--color-text-secondary); display: grid; gap: 6px; font-size: 1rem; line-height: 1.4; list-style: decimal; }
 
+.pilote[data-pilote="integrales-sm"] .nw { white-space: nowrap; }
+
 /* un nombre à taper */
 .pilote[data-pilote="integrales-sm"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
 .pilote[data-pilote="integrales-sm"] .ctl-btns .ctl-btn { margin-top: 0; }
