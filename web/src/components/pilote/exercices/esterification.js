@@ -188,15 +188,15 @@ export const EXERCICES = [
     capacites: [...CAP(7, 8), ...KC],
     erreurs: ["excès sans effet", "quantité restante mal comptée", "racine impossible gardée"],
     gen(h) {
-      const a = h.dec(0.1, 1.0, 2), r = h.pick([1.5, 2, 3, 4]), b = Number((a * r).toFixed(3)), x = xEq(a, b);
+      const a = h.dec(0.1, 1.0, 2), r = h.pick([1.5, 2, 3, 4]), b = Number((a * r).toFixed(2)), x = xEq(a, b);
       const x2 = (() => { const A = 1 - 1 / K, B = -(a + b), C = a * b; return (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A); })();
       return {
-        enonce: `On mélange ${fr(a, 2)} mol d’acide et ${fr(b, 3)} mol d’alcool. La constante d’équilibre vaut K = ${fr(K, 1)}.`,
+        enonce: `On mélange ${fr(a, 2)} mol d’acide et ${fr(b, 2)} mol d’alcool. La constante d’équilibre vaut K = ${fr(K, 1)}.`,
         questions: [{ type: "nombre", q: "Calcule l’avancement à l’équilibre x (en mol).", reponse: x, tol: T2, unite: "mol", indice: "Écris K avec x, puis résous l’équation du second degré. Une des racines est impossible.", pieges: pieges(x, T2, [
           { v: (2 / 3) * a, fb: "Cette valeur ne tient pas compte de l’excès : avec plus d’alcool, l’équilibre avance davantage.", erreur: "excès sans effet" },
           { v: x2, fb: "Cette racine dépasse la quantité d’acide : elle est impossible.", erreur: "racine impossible gardée" },
           { v: a, fb: "La réaction reste limitée : tout l’acide ne disparaît pas.", erreur: "quantité restante mal comptée" }]) }],
-        correction: [{ tex: `\\dfrac{x^2}{(${tex(a, 2)}-x)(${tex(b, 3)}-x)}=${tex(K, 1)}`, r: "Le quotient à l’équilibre." }, { tex: `x\\approx ${tex(x, 3)}\\ \\text{mol}`, r: "La racine inférieure à la quantité d’acide." }],
+        correction: [{ tex: `\\dfrac{x^2}{(${tex(a, 2)}-x)(${tex(b, 2)}-x)}=${tex(K, 1)}`, r: "Le quotient à l’équilibre." }, { tex: `x\\approx ${tex(x, 3)}\\ \\text{mol}`, r: "La racine inférieure à la quantité d’acide." }],
       };
     },
   },
@@ -214,7 +214,7 @@ export const EXERCICES = [
       const x1 = xEq(n0 + aj, n0);
       const r1 = (100 * x1) / n0;
       return {
-        enonce: `Un mélange équimolaire d’acide et d’alcool (${fr(n0, 2)} mol de chaque) est à l’équilibre, avec K = ${fr(K, 1)}. On ajoute ${fr(aj, 3)} mol d’acide.`,
+        enonce: `Un mélange équimolaire d’acide et d’alcool (${fr(n0, 2)} mol de chaque) est à l’équilibre, avec K = ${fr(K, 1)}. On ajoute ${fr(aj, 2)} mol d’acide.`,
         questions: [
           { type: "nombre", q: "Que vaut le quotient de réaction juste après l’ajout ?", reponse: q, tol: T2, pieges: pieges(q, T2, [
             { v: K, fb: "K est la valeur à l’équilibre ; juste après l’ajout, le mélange n’y est plus.", erreur: "quotient de réaction confondu avec K" },
@@ -226,7 +226,7 @@ export const EXERCICES = [
             { v: (100 * x1) / (n0 + aj), fb: "Tu as divisé par la quantité d’acide, qui est maintenant en excès. Le limitant est l’alcool.", erreur: "rendement sur le réactif en excès" },
             { v: (100 * x0) / n0, fb: "Le rendement d’avant ne reste pas : la réaction a avancé.", erreur: "quotient de réaction confondu avec K" }]) },
         ],
-        correction: [{ tex: `\\dfrac{x^2}{(${tex(n0 + aj, 3)}-x)(${tex(n0, 2)}-x)}=${tex(K, 1)}\\Rightarrow x\\approx ${tex(x1, 3)}`, r: "La nouvelle quantité d’ester." }, { tex: `r=\\dfrac{x}{${tex(n0, 2)}}\\approx ${tex(r1, 1)}\\ \\%`, r: "Le réactif limitant est l’alcool." }],
+        correction: [{ tex: `\\dfrac{x^2}{(${tex(n0 + aj, 2)}-x)(${tex(n0, 2)}-x)}=${tex(K, 1)}\\Rightarrow x\\approx ${tex(x1, 3)}`, r: "La nouvelle quantité d’ester." }, { tex: `r=\\dfrac{x}{${tex(n0, 2)}}\\approx ${tex(r1, 1)}\\ \\%`, r: "Le réactif limitant est l’alcool." }],
       };
     },
   },
