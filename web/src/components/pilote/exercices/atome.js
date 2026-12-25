@@ -174,7 +174,7 @@ const GABARITS = [
         correction: [
           { tex: `\\Delta E=${f2(e, 1)}\\times1{,}602\\times10^{-19}${sci(E)}${J}` },
           { tex: `\\nu=\\dfrac{\\Delta E}{h}${sci(nu)}${HZ}` },
-          { tex: `\\lambda=\\dfrac{c}{\\nu}${sci(lam)}${M}`, r: `soit environ ${Math.round(lam * 1e9)} nm` },
+          { tex: `\\lambda=\\dfrac{c}{\\nu}${sci(lam)}${M}`, r: `soit environ ${Number((lam * 1e9).toPrecision(3))} nm` },
         ],
       };
     },
@@ -202,7 +202,7 @@ const GABARITS = [
         correction: [
           { t: monte ? "L’énergie de l’atome augmente : il absorbe un photon." : "L’énergie de l’atome diminue : il émet un photon." },
           { tex: `\\Delta E=${eT(HY[m - 1])}-(${eT(HY[n - 1])})=${f2(dE)}${EVu}`, r: "l’écart entre les deux niveaux" },
-          { tex: `\\lambda=\\dfrac{h\\,c}{\\Delta E}=\\dfrac{6{,}63\\times10^{-34}\\times3{,}00\\times10^{8}}{${f2(dE)}\\times1{,}602\\times10^{-19}}${sci(lam * 1e-9)}${M}`, r: `soit environ ${Math.round(lam)} nm` },
+          { tex: `\\lambda=\\dfrac{h\\,c}{\\Delta E}=\\dfrac{6{,}63\\times10^{-34}\\times3{,}00\\times10^{8}}{${f2(dE)}\\times1{,}602\\times10^{-19}}${sci(lam * 1e-9)}${M}`, r: `soit environ ${Number(lam.toPrecision(3))} nm` },
           { t: `${FB[d]} C’est le domaine ${DOM[d]}.` },
         ],
       };

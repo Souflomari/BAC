@@ -168,7 +168,7 @@ return monterLecon(root, (ctx) => {
           ["à la même vitesse", false, "*r* figure dans la formule : si *r* change, *v* change.", "Dans la dernière ligne, *v* dépend-elle de *r* ?"],
           ["moins vite", true, "Oui : *r* est sous la fraction."],
         ]),
-        apres: { html: "<p>Les deux arcs sont parcourus pendant la même durée.</p>" },
+        apres: { html: "<p>Les deux arcs sont parcourus pendant la même durée. Le plus court est celui du satellite le plus loin.</p>" },
       } },
     { cle: "rampe", beat: 2, scene: "mobile", set: M("atome", { tit: "Un électron autour du noyau", sub: "imaginé comme un satellite" }), sujet: "ce que Newton prévoit pour l’électron",
       text: ["Imagine maintenant l’électron comme un satellite du noyau. La force a la même forme, avec *k*·*e*² à la place de *G*·*M*·*m*.", "La même démarche donne alors une vitesse *v*, qui dépend de *r*."],
@@ -182,15 +182,15 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Changer de distance, c’est changer d’énergie. Selon Newton, l’atome pourrait donc avoir toutes les énergies.</p>" },
       } },
-    { cle: "couleur", beat: 2, scene: "niveaux", set: N("continu", { fl: "", bd: 1, bg: "plein", tit: "L’énergie de l’atome, selon Newton", sub: "trois pertes d’énergie possibles" }), seq: [{ p: { kf: 3 }, d: 1800, w: 300 }], sujet: "les couleurs prévues par la mécanique de Newton",
-      text: ["Quand un atome perd de l’énergie, il peut la rendre en lumière. L’énergie perdue fixe la couleur de cette lumière.", "Selon Newton, toutes les pertes sont possibles, petites ou grandes."],
+    { cle: "couleur", beat: 2, scene: "niveaux", set: N("continu", { fl: "", bd: 1, bg: "plein", tit: "L’énergie de l’atome, selon Newton", sub: "trois exemples de pertes d’énergie" }), seq: [{ p: { kf: 3 }, d: 1800, w: 300 }], sujet: "les couleurs prévues par la mécanique de Newton",
+      text: ["Quand un atome perd de l’énergie, il peut la rendre en lumière. L’énergie perdue fixe la couleur de cette lumière.", "Selon Newton, aucune perte n’est interdite, petite ou grande."],
       pari: {
         label: "La lampe à hydrogène devrait donc donner…",
         reveal: [{ p: { bk: 1 }, d: 1200 }],
         ...VF([
           ["toutes les couleurs, sans trou", true, "Oui : à chaque perte sa couleur, et toutes les pertes sont permises."],
           ["quelques couleurs, espacées", false, "C’est ce qu’on observe. Mais on demande ici ce que Newton prévoit.", "Si toutes les pertes sont permises, quelle couleur peut manquer ?"],
-          ["une seule couleur, très fine", false, "Une seule couleur voudrait dire une seule perte possible.", "Combien de pertes différentes vois-tu sur la figure ?"],
+          ["une seule couleur, très fine", false, "Une seule couleur voudrait dire une seule perte possible.", "Entre deux flèches de la figure, peux-tu en dessiner une autre, un peu plus longue ?"],
         ]),
       } },
     { cle: "contradiction", beat: 2, scene: "prisme", set: P({ Ag: "plein", Ak: 1, At: "prévu avec Newton", Bo: 1, Bg: "raies", Bk: 1, Bt: "observé", tit: "La lampe à hydrogène", sub: "ce qui est prévu, ce qu’on observe" }), sujet: "la limite de la mécanique de Newton",
@@ -369,7 +369,7 @@ return monterLecon(root, (ctx) => {
           ["m = 3 et n = 2", false, `Cet écart vaut ${ev(S13.d32)}.`, `Pose la soustraction : ${ev(S13.niv[2].E)} moins ${ev(S13.niv[1].E)}.`],
           ["m = 2 et n = 4", false, "L’écart est le bon. Mais pour émettre, l’atome perd de l’énergie : il part du niveau le plus haut.", "Le rayonnement est émis : l’atome monte-t-il ou descend-il ?"],
           ["m = 4 et n = 2", true, `Oui : ${ev(S13.niv[3].E)} − (${ev(S13.niv[1].E)}) = ${ev(S13.d42)}.`],
-          ["m = 4 et n = 1", false, `Cet écart vaut ${ev(S13.d41)}, cinq fois trop.`, "Vérifie aussi le niveau d’arrivée."],
+          ["m = 4 et n = 1", false, `Cet écart vaut ${ev(S13.d41)}, cinq fois trop.`, `Pose la soustraction : ${ev(S13.niv[3].E)} moins ${S13.niv[0].t}.`],
         ]),
         apres: { html: `<p>Deux nombres à comparer : l’énergie du photon, et l’écart entre deux niveaux. La question vaut ${pts(S13.bareme[2])} point.</p>` },
       } },
@@ -454,45 +454,60 @@ return monterLecon(root, (ctx) => {
     descente: { nom: "Énergie", unite: "eV", ex: "0,75", val: D32.dE, rel: 0.004, p: { bk: 1 },
       bon: `${ev(NIV[2].E)} − (${ev(NIV[1].E)}) = <b>${ev(D32.dE)}</b>. Une descente, un photon, une raie.`,
       pieges: [[D32.somme, "Tu as ajouté les deux énergies. On cherche ce que l’atome a perdu : l’écart entre les deux niveaux."], [-NIV[2].E, "C’est l’énergie du niveau 3, sans son signe. On cherche l’écart entre deux niveaux."], [-NIV[1].E, "C’est l’énergie du niveau 2, sans son signe. On cherche l’écart entre deux niveaux."],
-        [-D32.dE, "Le bon écart. Le signe moins dit que l’atome perd de l’énergie ; le photon, lui, emporte une énergie positive."], [-D32.somme, "Tu as ajouté les deux énergies. On cherche l’écart entre les deux niveaux."], [D32.J, "C’est juste en joules. On demande des électronvolts."], [1.9, AR2]],
+        [-D32.dE, "Le bon écart. Le signe moins dit que l’atome perd de l’énergie ; le photon, lui, emporte une énergie positive."], [-D32.somme, "Tu as ajouté les deux énergies. On cherche l’écart entre les deux niveaux."], [D32.J, "C’est juste en joules. On demande des électronvolts.", 1], [NIV[2].E, "C’est l’énergie du niveau 3. On cherche l’écart entre deux niveaux."], [NIV[1].E, "C’est l’énergie du niveau 2. On cherche l’écart entre deux niveaux."], [1.9, AR2]],
       sinon: "Ce n’est pas la bonne valeur. Énergie de départ moins énergie d’arrivée, avec les signes." },
     "lambda-calc": { nom: "<i>λ</i>", unite: "nm", ex: "310", val: nm(D32.lam), rel: 0.01, p: {},
       bon: `${ev(D32.dE)} = ${sciF(D32.J, 2)} J, donc *λ* = *h*·*c*/Δ*E* = ${sciF(D32.lam, 2)} m, soit <b>${n0(D32.lam)} nm</b>. Les mesures donnent bien une raie rouge à cette place.`,
-      pieges: [[D32.lam, "C’est juste en mètres. On demande des nanomètres : 1 nm = 10^{−9} m."], [(6.63e-34 * 3e8) / D32.dE, JL], [((6.63e-34 * 3e8) / D32.dE) * 1e9, JL], [D32.lam * 1e6, "Tu as converti en micromètres. 1 nm = 10^{−9} m."], [nm(HC / (D32.dE / EV)), DIV], [HC / (D32.dE / EV), "1 eV vaut 1,602·10^{−19} J : pour passer en joules, on multiplie."],
+      pieges: [[D32.lam, "C’est juste en mètres. On demande des nanomètres : 1 nm = 10^{−9} m.", 1], [(6.63e-34 * 3e8) / D32.dE, JL], [((6.63e-34 * 3e8) / D32.dE) * 1e9, JL], [D32.lam * 1e6, "Tu as converti en micromètres. 1 nm = 10^{−9} m."], [nm(HC / (D32.dE / EV)), DIV], [HC / (D32.dE / EV), "1 eV vaut 1,602·10^{−19} J : pour passer en joules, on multiplie."],
         [1e9 * D32.J / HC, RET], [D32.J / HC, RET]],
       sinon: "Ce n’est pas la bonne valeur. Trois pas : l’énergie en joules, *λ* = *h*·*c*/Δ*E* en mètres, puis en nanomètres." },
     "sm13-b": { nom: "λ", unite: "nm", ex: "310", val: nm(S13.l21), rel: 0.01, p: {},
       bon: `Δ*E* = ${ev(S13.niv[1].E)} − (${S13.niv[0].t}) = ${ev(S13.d21)}, soit ${sciF(S13.d21 * 1.602e-19, 2)} J. Donc λ = *h*·*c*/Δ*E* = ${sciF(S13.l21, 2)} m, soit <b>${n0(S13.l21)} nm</b> : de l’ultraviolet. La question vaut ${pts(S13.bareme[1])} point.`,
-      pieges: [[S13.l21, "C’est juste en mètres. Ici, on écrit la réponse en nanomètres : 1 nm = 10^{−9} m."], [nm(S13.l136), "Tu as pris 13,6 eV, l’énergie d’un seul niveau. Il faut l’écart entre les deux."], [nm(S13.lsom), "Tu as ajouté les deux énergies. Il faut l’écart entre les deux niveaux."], [nm(S13.l339), "Tu as pris 3,39 eV, l’énergie d’un seul niveau. Il faut l’écart entre les deux."],
-        [(6.63e-34 * 3e8) / S13.d21, JL], [((6.63e-34 * 3e8) / S13.d21) * 1e9, JL], [S13.l21 * 1e6, "Tu as converti en micromètres. 1 nm = 10^{−9} m."], [nm(HC / (S13.d21 / EV)), DIV], [HC / (S13.d21 / EV), DIV], [1 / S13.l21, RET], [1e9 / S13.l21, RET], [120, AR3]],
+      pieges: [[S13.l21, "C’est juste en mètres. Ici, on écrit la réponse en nanomètres : 1 nm = 10^{−9} m.", 1], [nm(S13.l136), "Tu as pris 13,6 eV, l’énergie d’un seul niveau. Il faut l’écart entre les deux."], [nm(S13.lsom), "Tu as ajouté les deux énergies. Il faut l’écart entre les deux niveaux."], [nm(S13.l339), "Tu as pris 3,39 eV, l’énergie d’un seul niveau. Il faut l’écart entre les deux."],
+        [(6.63e-34 * 3e8) / S13.d21, JL], [((6.63e-34 * 3e8) / S13.d21) * 1e9, JL], [S13.l21 * 1e6, "Tu as converti en micromètres. 1 nm = 10^{−9} m."], [nm(HC / (S13.d21 / EV)), DIV], [HC / (S13.d21 / EV), DIV], [1 / S13.l21, RET], [1e9 / S13.l21, RET], [120, AR3], [1.2e-7, AR3]],
       sinon: "Ce n’est pas la bonne valeur. L’écart entre les deux niveaux en eV, puis en joules, puis λ = *h*·*c*/Δ*E*." },
     "sm13-c": { nom: "Énergie", unite: "eV", ex: "0,75", val: S13.dE, rel: 0.006, p: {},
       bon: `*h*·*c*/λ = ${sciF(S13.J, 2)} J. On divise par 1,602·10^{−19} : <b>${ev(S13.dE)}</b>.`,
-      pieges: [[S13.J, "C’est juste en joules. On demande des électronvolts : divise par 1,602·10^{−19}."], [S13.J * 1.602e-19, "Pour passer des joules aux électronvolts, on divise par 1,602·10^{−19}."], [S13.dE * 1e-9, "Tu as laissé λ en nanomètres. Mets-la en mètres."], [S13.J * 1e-9, "Tu as laissé λ en nanomètres, et le résultat en joules."], [2.5, AR2]],
+      pieges: [[S13.J, "C’est juste en joules. On demande des électronvolts : divise par 1,602·10^{−19}.", 1], [S13.J * 1.602e-19, "Pour passer des joules aux électronvolts, on divise par 1,602·10^{−19}."], [S13.dE * 1e-9, "Tu as laissé λ en nanomètres. Mets-la en mètres."], [S13.J * 1e-9, "Tu as laissé λ en nanomètres, et le résultat en joules."], [2.5, AR2]],
       sinon: "Ce n’est pas la bonne valeur. E = *h*·*c*/λ avec λ en mètres, puis on divise par 1,602·10^{−19}." },
   };
   const mef = (s) => ctx.html(pct(ix(s)));
+  /** l'unité écrite après le nombre, et ce qu'elle vaut dans l'unité demandée (absente : une autre grandeur) */
+  const FACTEURS = { eV: { J: 1 / EV, meV: 1e-3, keV: 1e3, MeV: 1e6 }, nm: { m: 1e9, "µm": 1e3, pm: 1e-3, mm: 1e6 } };
+  const uniteDe = (t) => {
+    const m = t.match(/\s*(électron-?\s?volts?|joules?|mètres?|nanomètres?|[a-zµμ]*(?:ev|v|m|j))$/i); if (!m || !/[\d⁰¹²³⁴-⁹)]$/.test(t.slice(0, -m[0].length))) return null;
+    const x = m[1].replace("μ", "µ"), l = x.toLowerCase();
+    const nom = /^électron/.test(l) || l === "ev" ? "eV" : /^joule/.test(l) || l === "j" ? "J" : /^nano/.test(l) || l === "nm" ? "nm" : /^mètre/.test(l) || l === "m" ? "m" : x;
+    return { lu: m[0], nom };
+  };
   const CTL = {
     // un calcul à faire : l'élève tape sa valeur ; une erreur connue est nommée, une autre renvoie à la méthode
     calc: {
       html: (st) => { const K = CALC[st.cle]; return `<div class="ctl"><label class="saisie"><span>${K.nom} =</span><input id="cin" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="par exemple ${K.ex}"><span class="unite">${K.unite}</span></label><div class="ctl-btns"><button type="button" class="ctl-btn" id="cok" disabled>Vérifier</button><button type="button" class="ctl-btn alt" id="cvoir">Voir le calcul</button></div></div><p class="ctl-note" id="cfb" aria-live="polite"></p>`; },
       init(st) {
-        const K = CALC[st.cle], c = S.calc[st.cle] || (S.calc[st.cle] = { ok: false, vu: false, val: "", essais: 0 }), inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene];
+        const K = CALC[st.cle], c = S.calc[st.cle] || (S.calc[st.cle] = { ok: false, vu: false, val: "", essais: 0 }), inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene], montre = K.unite === "nm" ? fr(K.val, 0) : fr(K.val, 2);
         const fini = () => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); Object.assign(sc.p, K.p); sc.render(); ctx.majNav(); };
-        if (c.ok) { inp.value = c.val; fb.innerHTML = mef(K.bon); fini(); }
+        if (c.ok) { inp.value = c.val || montre; fb.innerHTML = mef(K.bon); fini(); }
         inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
         const tester = () => {
-          const u = (inp.value.match(/[\s\d](eV|nm|m|J|joules?)\.?\s*$/i) || [])[1], v = lireNombre(inp.value.replace(/\s*(eV|nm|m|J|joules?)\.?\s*$/i, "")), rel = K.rel;
+          // « ΔE = 1,89 eV. » : on retire ce qui précède « = » et le point final, puis on lit l'unité écrite
+          const brut = inp.value.replace(/^[^=]*=/, "").replace(/\.\s*$/, "").trim(), u = uniteDe(brut), v = lireNombre(u ? brut.slice(0, -u.lu.length) : brut), rel = K.rel;
           if (!Number.isFinite(v)) { fb.innerHTML = `Écris un nombre, par exemple ${K.ex}.`; return; }
-          // le bon nombre avec une autre unité n'est pas la bonne réponse
-          if (proche(v, K.val, { rel }) && u && u.toLowerCase() !== K.unite.toLowerCase()) { c.essais++; ctx.memoriser(); fb.innerHTML = `<b>Pas tout à fait.</b> Le nombre est bon, mais l’unité est ${K.unite}.`; ctx.voir(fb); return; }
-          if (proche(v, K.val, { rel })) { c.ok = true; c.val = inp.value; ctx.memoriser(); fb.innerHTML = `Oui. ${mef(K.bon)}`; fini(); $("#next").focus(); }
-          else { c.essais++; ctx.memoriser(); const p = K.pieges.find(([x]) => proche(v, x, { rel: Math.max(rel, 0.01) })); fb.innerHTML = `<b>Pas tout à fait.</b> ${mef(p ? p[1] : K.sinon)}`; }
+          const f = !u || u.nom === K.unite ? 1 : FACTEURS[K.unite][u.nom], juste = !!f && proche(v * f, K.val, { rel });
+          // la bonne grandeur dans une autre unité n'est pas une erreur : en mètres, elle est acceptée ; sinon on demande la conversion
+          if (juste && (f === 1 || u.nom === "m")) { c.ok = true; c.val = inp.value; ctx.memoriser(); fb.innerHTML = `Oui. ${mef(K.bon)}`; fini(); $("#next").focus(); }
+          else if (juste) fb.innerHTML = `C’est juste en ${u.nom}. Écris-la en ${K.unite}.`;
+          else if (f !== 1 && proche(v, K.val, { rel })) { c.essais++; ctx.memoriser(); fb.innerHTML = `<b>Pas tout à fait.</b> Le nombre est bon, mais l’unité est ${K.unite}.`; }
+          else {
+            const p = K.pieges.find(([x]) => proche(v, x, { rel: Math.max(rel, 0.01) }));
+            if (p && p[2]) fb.innerHTML = mef(p[1]);
+            else { c.essais++; ctx.memoriser(); fb.innerHTML = `<b>Pas tout à fait.</b> ${mef(p ? p[1] : K.sinon)}`; }
+          }
           ctx.voir(fb);
         };
         ok.addEventListener("click", tester);
         inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && inp.value.trim()) { e.preventDefault(); tester(); } });
-        voir.addEventListener("click", () => { c.ok = c.vu = true; ctx.memoriser(); fb.innerHTML = mef(K.bon); fini(); ctx.voir(fb); $("#next").focus(); });
+        voir.addEventListener("click", () => { c.ok = c.vu = true; inp.value = montre; ctx.memoriser(); fb.innerHTML = mef(K.bon); fini(); ctx.voir(fb); $("#next").focus(); });
       },
     },
   };
@@ -504,10 +519,12 @@ return monterLecon(root, (ctx) => {
     const { phrase } = ctx.bilan();
     const Q = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = Q.filter((s) => bet(s.cle) != null);
     const L = [[() => ctx.juste("coulomb"), "la force électrostatique, expression et sens"], [() => ctx.juste("contradiction"), "la limite de la mécanique de Newton"], [() => seul("descente"), "l’énergie d’un photon émis"], [() => seul("sm13-b"), "une longueur d’onde, à partir de deux niveaux"], [() => ctx.juste("sm13-d"), "un photon absorbé ou non"], [() => ctx.juste("sm13-e"), "une transition, à partir d’une longueur d’onde"]];
+    const cal = Object.keys(CALC).map(seul).filter((x) => x != null), nc = cal.filter(Boolean).length;
+    const calculs = cal.length ? ` Calculs réussis du premier coup : ${nc} sur ${cal.length}.` : "";
     const rows = L.map(([f, t]) => { const ok = f(); return `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${t}</li>`; }).join("");
     const bets = [["raies-pari", "tu avais prévu les raies de l’hydrogène", "les raies de l’hydrogène t’avaient surpris"], ["rapport-forces", "tu avais prévu l’écart entre les deux forces", "l’écart entre les deux forces t’avait surpris"], ["grande-marche", "tu avais vu qu’une plus grande marche va vers le violet", "le sens des couleurs t’avait surpris"], ["montee", "tu avais vu qu’il faut l’énergie exacte", "le photon trop énergique, refusé, t’avait surpris"]]
       .map(([k, o, n]) => { const b = bet(k); return b == null ? null : b ? o : n; }).filter(Boolean);
-    return `<p class="res">${pct(`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`)}</p><a class="lien-exos" href="/pilote/atome/exercices">Faire les exercices →</a>
+    return `<p class="res">${pct(`${phrase}${calculs} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`)}</p><a class="lien-exos" href="/pilote/atome/exercices">Faire les exercices →</a>
 <details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(" ; ")}.</p>` : ""}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Les deux forces et ce que prévoit Newton : exercice 1.</li><li>L’énergie d’un photon : exercice 2.</li><li>Une transition de l’hydrogène : exercice 3.</li><li>Un photon absorbé ou non : exercice 4.</li><li>Retrouver les deux niveaux : exercice 5.</li><li>Lire un spectre : exercice 6.</li></ol></div></details>`;
   }
 

@@ -70,7 +70,7 @@ export function scenesA(ctx, O) {
       const s = (this.gs = E("g", {}, g)); this.R = [130, 255];
       this.R.forEach((r) => E("circle", { cx: 500, cy: 400, r, class: "k-dim nofill", "stroke-width": 2.5, "stroke-dasharray": "8 8" }, s));
       this.arc = this.R.map((_, i) => E("path", { class: `${i ? "k-ink" : "k-a"} nofill`, "stroke-width": 7, "stroke-linecap": "round" }, s));
-      E("circle", { cx: 500, cy: 400, r: 52, class: "cell k-ink", "stroke-width": 4 }, s); lab(s, 500, 410, "Terre", "nw-s s-ink", "middle");
+      E("circle", { cx: 500, cy: 400, r: 66, class: "cell k-ink", "stroke-width": 4 }, s); lab(s, 500, 410, "Terre", "nw-s s-ink", "middle");
       this.sat = this.R.map(() => E("rect", { x: -13, y: -13, width: 26, height: 26, class: "s-ink" }, s));
       /* un atome */
       const t = (this.ga = E("g", {}, g));
@@ -92,7 +92,7 @@ export function scenesA(ctx, O) {
         this.f1.set(x1 + s * 36, y, x1 + s * (36 + l), y); this.f2.set(x2 - s * 36, y, x2 - s * (36 + l), y);
         this.f1.g.style.opacity = this.f2.g.style.opacity = p.fo > 0.01 ? 1 : 0;
         this.cote.setAttribute("d", `M${x1.toFixed(1)} 410V440M${x2.toFixed(1)} 410V440M${x1.toFixed(1)} 425H${x2.toFixed(1)}`);
-        this.tr.setAttribute("x", ((x1 + x2) / 2).toFixed(1)); this.tr.setAttribute("y", 470); setFx(this.tr, p.kr > 1.5 ? "2*r*" : "*r*");
+        this.tr.setAttribute("x", ((x1 + x2) / 2).toFixed(1)); this.tr.setAttribute("y", 470); setFx(this.tr, p.kr > 1.5 ? "2*r*" : "*r*"); this.tr.style.opacity = p.kr > 1.01 && p.kr < 1.99 ? 0 : 1;   // en chemin, la distance n’est ni r ni 2r
         setFx(this.l1, p.l1); setFx(this.l2, p.l2); this.l1.style.opacity = this.l2.style.opacity = ou(p.kt);
       } else if (d === "sat") {
         this.R.forEach((r, i) => {

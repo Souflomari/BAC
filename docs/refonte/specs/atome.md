@@ -179,3 +179,5 @@ Tolérance 2 % pour un calcul, 5 nm pour une lecture sur le spectre. Un piège t
 - **Nombres tapés** : une unité fausse n'est plus acceptée ; une bonne valeur en joules et un arrondi trop court sont reconnus.
 - **Exercices** : la question de sens ne se devine plus (deux paires d'options opposées) ; montées et descentes ; « aucune des deux raies » peut être juste ; les raies d'un autre gaz ne tombent plus sur les graduations.
 - **Écran** : « Rejouer l'étape » ne recouvre plus la bande ni le bilan à l'ordinateur.
+- **Navigateur** : une réponse juste en mètres est acceptée ; une bonne valeur dans une autre unité n'est plus comptée comme une erreur ; le bilan compte aussi les quatre calculs ; « 2r » ne s'écrit qu'à l'arrivée de l'électron.
+- **`fondamental`** : ses options étaient des nombres écrits sur la figure ; elles disent maintenant où se trouve le niveau par rapport à 0 eV.

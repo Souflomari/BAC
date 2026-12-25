@@ -62,9 +62,9 @@ export function scenesB(ctx, O, FIN) {
         const x = P.length === 1 ? 460 : X0 + 100 + (i * (X1 - X0 - 200)) / (P.length - 1), at = J.niv[0].E + e, ok = J.niv.some((l) => Math.abs(l.E - at) < 0.006), y = hauteur(J, at);
         const f = fleche(d, ok ? "a" : "dim", 6, ok ? "" : "12 9"), y1 = J.niv[0].y;
         const t = lab(d, x, y1 + 42, `${fr(e, Math.abs(e * 10 - Math.round(e * 10)) > 1e-6 ? 2 : 1)} eV`, "nw-s s-ink", "middle");
-        // le verdict se lit sous l'énergie, ou à sa suite quand il n'y a qu'un photon : près de la flèche, il croisait la voisine
-        const mot = ok ? "absorbé" : "refusé", c = P.length === 1 ? lab(d, x + 54, y1 + 42, `: ${mot}`, "nw-s s-ink", "start") : lab(d, x, y1 + 80, mot, "nw-s s-ink", "middle");
-        return { f, x, y1, y, t, c };
+        // le verdict se lit sous l'énergie, ou à sa suite, dans le même texte, quand il n'y a qu'un photon : près de la flèche, il croisait la voisine
+        const mot = ok ? "absorbé" : "refusé", seul = P.length === 1, val = t.textContent, c = seul ? null : lab(d, x, y1 + 80, mot, "nw-s s-ink", "middle");
+        return { f, x, y1, y, t, c, val, mot };
       });
       this.at = E("circle", { cx: 640, r: 15, class: "s-ink" }, d);
     },
@@ -76,7 +76,7 @@ export function scenesB(ctx, O, FIN) {
       this.N.forEach((n, i) => { n.h.style.opacity = ou(p.lv - i); n.v.style.opacity = ou(p.v); });
       if (this.co) this.co.forEach((c, i) => { const k = clamp(p.kf - i, 0, 1); c.f.set(c.x, c.y1, c.x, lerp(c.y1, c.y2, k)); });
       this.F.forEach((c, i) => { const k = clamp(p.kf - i, 0, 1); c.f.set(c.x, c.y1, c.x, lerp(c.y1, c.y2, k)); });
-      this.P.forEach((c) => { const k = ou(p.kp); c.f.set(c.x, c.y1, c.x, lerp(c.y1, c.y, k)); c.c.style.opacity = ou(p.kp * 4 - 3); });
+      this.P.forEach((c) => { const k = ou(p.kp); c.f.set(c.x, c.y1, c.x, lerp(c.y1, c.y, k)); if (c.c) c.c.style.opacity = ou(p.kp * 4 - 3); else setFx(c.t, p.kp > 0.9 ? `${c.val} : ${c.mot}` : c.val); });
       this.at.style.display = Math.round(p.pa) ? "" : "none";
       const na = Math.round(p.pk > 0.5 ? p.pb : p.pa);
       if (na) this.at.setAttribute("cy", this.J.niv[na - 1].y);
