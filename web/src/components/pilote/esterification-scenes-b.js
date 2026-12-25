@@ -41,6 +41,7 @@ export function scenesB(ctx, O) {
       formule(a, 500, 230, [["CH₃–CH₂–CO–OH"]], 38);
       formule(a, 500, 380, [["CH₃–CO–O–CH₂–CH₃"]], 38);
       formule(a, 500, 530, [["CH₃–CO–O–CO–CH₃"]], 38);
+      ["A", "B", "C"].forEach((n, i) => lab(a, 180, 230 + i * 150, n, "eh-l s-ink", "middle", 34));
       this.gr = [
         lab(a, 500, 276, "–CO₂H, carboxyle : un acide", "eh-l s-a", "middle", 28),
         lab(a, 500, 426, "–CO₂R : un ester", "eh-l s-a", "middle", 28),

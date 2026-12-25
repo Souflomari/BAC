@@ -40,7 +40,7 @@ export const ESTERIFICATION: CatalogueLecon = {
     "quatre-leviers": { capacites: [], juste: null, options: [{ t: "chauffer, ou ajouter un catalyse", e: "aucune" }, { t: "doubler l’alcool, ou enlever l’e", e: "aucune" }, { t: "faire l’un des quatre, au choix", e: "aucune" }] },
     "sav-acide": { capacites: NOM, juste: 0, options: [{ t: "l’acide propanoïque", e: "aucune" }, { t: "l’acide éthanoïque", e: "eh.carbone-co" }, { t: "le propan-1-ol", e: "eh.acide-alcool" }] },
     "sav-critere": { capacites: K, juste: 0, options: [{ t: "dans le sens direct", e: "aucune" }, { t: "dans le sens inverse", e: "aucune" }, { t: "dans aucun sens", e: "aucune" }] },
-    groupes: { capacites: GROUPE, juste: 0, options: [{ t: "CH₃–CO–O–CH₂–CH₃", e: "aucune" }, { t: "CH₃–CH₂–CO–OH", e: "eh.iden" }, { t: "CH₃–CO–O–CO–CH₃", e: "eh.iden" }] },
+    groupes: { capacites: GROUPE, juste: 0, options: [{ t: "la molécule B", e: "aucune" }, { t: "la molécule A", e: "eh.iden" }, { t: "la molécule C", e: "eh.iden" }] },
     equation: { capacites: EQUA, juste: 0, options: [{ t: "CH₃–CO–O–CH₂–CH₃ + H₂O", e: "aucune" }, { t: "CH₃–CO–O–CH₂–CH₃ + H₂", e: "eh.eau" }, { t: "CH₃–CH₂–CO–O–CH₃ + H₂O", e: "eh.acide-alcool" }] },
     nommer: { capacites: NOM, juste: 0, options: [{ t: "propanoate de méthyle", e: "aucune" }, { t: "méthanoate de propyle", e: "eh.nom" }, { t: "éthanoate de méthyle", e: "eh.carbone-co" }] },
     remonter: { capacites: REMONTE, juste: 0, options: [{ t: "l’acide méthanoïque et l’éthanol", e: "aucune" }, { t: "l’acide éthanoïque et le méthano", e: "eh.nom" }, { t: "l’acide propanoïque et le méthan", e: "aucune" }] },

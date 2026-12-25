@@ -35,7 +35,7 @@ scenesB(ctx, O);
 
 const BEATS = [
   { name: 'L’énigme', court: 'Énigme' }, { name: 'Ce qu’il faut savoir', court: 'Savoir' }, { name: 'La réaction', court: 'Réaction' },
-  { name: 'Lente et limitée', court: 'Limitée' }, { name: 'La constante K', court: 'K' }, { name: 'Plus vite, ou plus loin', court: 'Leviers' },
+  { name: 'Au fil des mois', court: 'Temps' }, { name: 'La constante K', court: 'K' }, { name: 'Plus vite, ou plus loin', court: 'Leviers' },
   { name: 'Au bac', court: 'Au bac' }, { name: 'Bilan', court: 'Bilan' }];
 
 /* ---------- raccourcis ---------- */
@@ -219,10 +219,10 @@ const STEPS = [
 { cle: 'groupes', beat: 2, scene: 'mol', set: { mode: 'groupes', rv: 0 }, sujet: 'reconnaître le groupe ester',
   text: ['Voici trois molécules. Regarde ce qui entoure le carbone relié à l’oxygène.', 'L’ester est…'],
   verifie: { reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
-    ['CH₃–CO–O–CH₂–CH₃', true, 'Oui : un groupe CO, puis un O relié à un carbone des deux côtés.'],
-    ['CH₃–CH₂–CO–OH', false, 'Ici l’oxygène porte un H : c’est le groupe carboxyle, donc un acide.', 'Dans un ester, l’oxygène est entre deux carbones. Est-ce le cas ?'],
-    ['CH₃–CO–O–CO–CH₃', false, 'Cette molécule a <b>deux</b> groupes CO autour du O : c’est un anhydride, pas un ester.', 'Compte les groupes CO autour de l’oxygène.']]),
-    apres: { html: '<p class="small">La troisième est un [[anhydride]] : deux groupes CO. On le retrouvera dans le chapitre suivant.</p>' } } },
+    ['la molécule B', true, 'Oui : un groupe CO, puis un O relié à un carbone des deux côtés.'],
+    ['la molécule A', false, 'Ici l’oxygène porte un H : c’est le groupe carboxyle, donc un acide.', 'Dans un ester, l’oxygène est entre deux carbones. Est-ce le cas ?'],
+    ['la molécule C', false, 'Cette molécule a <b>deux</b> groupes CO autour du O : c’est un anhydride, pas un ester.', 'Compte les groupes CO autour de l’oxygène.']]),
+    apres: { html: '<p class="small">La molécule C est un [[anhydride]] : deux groupes CO. On le retrouvera dans le chapitre suivant.</p>' } } },
 { cle: 'equation', beat: 2, scene: 'mol', set: { mode: 'equation', rv: 0 }, sujet: 'écrire l’équation d’estérification',
   text: ['Quand un acide rencontre un alcool, l’acide perd son groupe <b>OH</b> et l’alcool perd son <b>H</b>.', 'Il se forme…'],
   verifie: { reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([

@@ -94,6 +94,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un café est posé à 90&nbsp;°C dans une pièce à 20&nbsp;°C. Au bout de 5 minutes, il est à 62,5&nbsp;°C (modèle idéalisé : tasse très exposée, valeurs arrondies).</p><p class=\"say fort\" data-a=\"-1\">Sur ces 5 premières minutes, il a baissé en moyenne de…</p></div>"
  },
+ "esterification": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un parfumeur mélange 1,00 mol d’acide et 1,00 mol d’alcool pour obtenir un <span class=\"nw\"><span class=\"mot\">ester</span></span> qui sent bon. Après des mois, il a 0,67 mol d’ester, et plus rien ne bouge.</p><p class=\"say\" data-a=\"-1\">Il peut chauffer, ajouter un <span class=\"nw\"><span class=\"mot\">catalyseur</span>,</span> doubler l’alcool, ou enlever l’eau à mesure qu’elle se forme.</p><p class=\"say fort\" data-a=\"-1\">Pour avoir plus d’ester à la fin, il peut…</p></div>"
+ },
  "evolution-spontanee": {
   "partie": "01 — L’énigme",
   "tag": "",
