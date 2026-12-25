@@ -43,6 +43,9 @@ muet, lent, goutte à goutte ou coupé au milieu ; un refus passager de l'héber
 ## Ce qu'on accepte
 
 - Rien n'a été essayé sur un vrai iPhone ni sur un vrai Android. Un iOS simulé n'est pas un vieil iPhone.
+- Le coût en données n'est pas mesuré pour Safari. Sur le WebKit d'essai, garder la première leçon a coûté 768 ko, contre 330 sur
+  Chromium, soit presque tous ses fichiers redemandés. L'essai vérifie donc d'abord, sans le service, si le navigateur a un cache HTTP ; s'il n'en a pas, il le
+  dit et ne juge pas le coût. L'appareil plein, lui, ne se joue que sur Chromium, seul à permettre d'imposer un quota.
 - Safari peut effacer les copies d'un site non revu depuis sept jours.
 - Le service n'agit pas en développement ni sur localhost, sauf pour son propre essai.
 

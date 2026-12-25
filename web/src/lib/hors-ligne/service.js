@@ -66,12 +66,15 @@ async function oublier(fiche) {
   await c.delete(fiche.copie);
 }
 
-/** Un lot est entier si sa copie et tous les fichiers réclamés par le HTML sont là (les annexes ne comptent pas). */
+/**
+ * Un lot est entier si sa copie et tous les fichiers réclamés par le HTML sont là (les annexes ne comptent pas). On
+ * demande les clés, pas les réponses : une réponse ouverte et jamais lue retient sa place même après son effacement.
+ */
 async function estEntier(fiche) {
   const [copies, cache] = [await caches.open(COPIES), await caches.open(FICHIERS)];
-  if (!(await copies.match(fiche.copie))) return false;
-  const la = await Promise.all(fiche.fichiers.slice(0, fiche.requis).map(([u]) => cache.match(u)));
-  return la.every(Boolean);
+  if (!(await copies.keys(fiche.copie)).length) return false;
+  const la = await Promise.all(fiche.fichiers.slice(0, fiche.requis).map(([u]) => cache.keys(u)));
+  return la.every((l) => l.length > 0);
 }
 
 // « Effacer mes données » change de génération : le travail en cours s'arrête et n'écrit plus rien.
@@ -98,7 +101,10 @@ async function demander(url, options, lire) {
 /** Met un fichier nommé par son contenu dans le cache s'il n'y est pas ; rend sa taille. Lève si on ne peut pas l'avoir. */
 async function prendreFichier(cache, url) {
   const deja = await cache.match(url);
-  if (deja) return Number(deja.headers.get("x-octets")) || 0;
+  if (deja) {
+    if (deja.body) deja.body.cancel().catch(() => {});
+    return Number(deja.headers.get("x-octets")) || 0;
+  }
   // La page vient de le charger : il sort en général du cache HTTP du navigateur, sans rien coûter au forfait.
   const { r, corps } = await demander(url, {}, "blob");
   const type = r.headers.get("content-type") || "";
@@ -176,6 +182,8 @@ async function garder({ chemin, adresse, construction, fichiers, economie, html 
     if (!estPage(x.r)) return;
     html = x.corps;
   }
+  // La page affichée est d'une autre construction : ses fichiers n'ont rien à faire dans ce lot.
+  if (construction && constructionDuHtml(html) !== construction) annexes.length = 0;
   const requis = fichiersDuHtml(html);
   if (!requis.length) return;
 
@@ -288,6 +296,8 @@ async function ranger(courante) {
 const attendre = (ms) => new Promise((ok) => setTimeout(ok, ms));
 /** Les pages dont la navigation interne vient d'expirer : Next recharge aussitôt la page, inutile d'attendre deux fois. */
 const muettes = new Map();
+/** Les réponses qu'on n'a pas attendues : « est-elle finalement venue ? » (voir le message « garder »). */
+const tardives = new Map();
 
 async function copieDe(chemin) {
   for (let essai = 0; essai < 2; essai++) { // la fiche a pu être remplacée entre les deux lectures
@@ -330,10 +340,10 @@ async function ouvrirPage(evenement) {
     if (!r) {
       // Trop lent pour cette fois : si la réponse finit par venir, elle devient la copie de la prochaine visite.
       const economie = evenement.request.headers.get("save-data") === "on";
-      // Safari peut abandonner la demande dès que la copie est rendue : on redemande alors la page nous-mêmes.
-      const lire = async (r) => (estPage(r) ? r.text() : "");
-      const redemander = async () => { const x = await demander(evenement.request.url, { cache: "no-cache" }, "text"); return estPage(x.r) ? x.corps : ""; };
-      evenement.waitUntil(entiere.then(lire).catch(redemander).then(async (html) => {
+      // Safari abandonne la demande dès que la copie est rendue : le message « garder » de la page prend alors le relais.
+      const venue = entiere.then((tard) => (estPage(tard) ? tard.text() : "")).catch(() => "");
+      tardives.set(chemin, venue.then(Boolean));
+      evenement.waitUntil(venue.then(async (html) => {
         if (html) await aLaSuite(() => (mienne === generation ? garderOuCeder({ chemin, html, economie }) : undefined));
       }).catch(() => {}));
       return copie;
@@ -394,7 +404,16 @@ self.addEventListener("message", (evenement) => {
   const memePage = typeof m.adresse === "string" && m.adresse.startsWith(self.location.origin + "/") && cheminDe(m.adresse) === chemin;
   const demande = { chemin, adresse: memePage ? m.adresse : undefined, construction: m.construction, fichiers: m.fichiers, economie: m.economie === true };
   const envoyee = generation;
-  evenement.waitUntil(aLaSuite(() => (envoyee === generation ? garderOuCeder(demande) : undefined)));
+  evenement.waitUntil((async () => {
+    // La page affichée est une copie, faute de réponse à temps : si la réponse n'est pas venue, on la redemande ici, hors de la file.
+    const tardive = tardives.get(chemin);
+    tardives.delete(chemin);
+    if (tardive && !demande.economie && !(await Promise.race([tardive, attendre(4000)]))) {
+      const x = await demander(demande.adresse || chemin, { cache: "no-cache" }, "text").catch(() => null);
+      if (x && estPage(x.r)) demande.html = x.corps;
+    }
+    await aLaSuite(() => (envoyee === generation ? garderOuCeder(demande) : undefined));
+  })());
 });
 
 self.addEventListener("install", () => self.skipWaiting()); // sans risque : les lots ne dépendent pas de la version du service

@@ -361,7 +361,16 @@ const SCENARIOS = {
   },
 
   /** Rien d'avance : garder une leçon ne coûte que les polices des étapes suivantes, une fois par appareil. */
-  async forfait({ page, net, verifier, dire }) {
+  async forfait({ navigateur, page, net, verifier, dire }) {
+    // Témoin, sans aucun service : la page redemande un fichier qu'elle vient de charger. Si le banc le reprend au
+    // serveur, ce navigateur n'a pas de cache HTTP ici, et le coût mesuré plus bas ne dirait rien d'un vrai téléphone.
+    const temoin = await (await navigateur.newContext()).newPage();
+    await temoin.goto(net.base + LECON, { waitUntil: "networkidle" });
+    const n0 = net.journal.length;
+    await temoin.evaluate(async () => { for (const s of [...document.querySelectorAll("script[src*='/_next/static/chunks/']")].slice(0, 5)) await (await fetch(s.src)).blob(); });
+    const redemandes = net.journal.length - n0;
+    await temoin.context().close();
+    dire(`témoin sans service : ${redemandes} fichier(s) sur 5 redemandé(s) au serveur`);
     await page.goto(net.base + LECON, { waitUntil: "networkidle" });
     const avant = net.journal.length;
     await attendreGardee(page, LECON);
@@ -369,7 +378,8 @@ const SCENARIOS = {
     const ensuite = net.journal.slice(avant);
     const octets = ensuite.reduce((t, e) => t + e.octets, 0);
     dire(`première leçon gardée : ${ensuite.length} demandes de plus, ${Math.round(octets / 1024)} ko`);
-    verifier(octets <= 350 * 1024, `garder la leçon a coûté ${Math.round(octets / 1024)} ko (350 au plus) : ${ensuite.sort((a, b) => b.octets - a.octets).slice(0, 5).map((e) => `${e.url} ${e.octets}`).join(", ")}`);
+    if (redemandes === 5) dire("COÛT NON MESURABLE ICI : ce navigateur d'essai n'a pas de cache HTTP (ADR 0056)");
+    else verifier(octets <= 350 * 1024, `garder la leçon a coûté ${Math.round(octets / 1024)} ko (350 au plus) : ${ensuite.sort((a, b) => b.octets - a.octets).slice(0, 5).map((e) => `${e.url} ${e.octets}`).join(", ")}`);
     verifier(!ensuite.some((e) => /^\/(pilote|examens|notions|matieres)/.test(e.url) && !e.url.startsWith(LECON)), "une page que l'élève n'a pas ouverte a été demandée");
     const n = net.journal.length;
     await page.goto(net.base + LECON, { waitUntil: "networkidle" });
@@ -386,7 +396,8 @@ const SCENARIOS = {
     net.lenteur = 9000;
     await page.goto(net.base + LECON, { waitUntil: "load" });
     verifier((await construction(page)) === "A", "réseau lent : la première visite devait montrer la copie");
-    await page.waitForTimeout(5000);
+    const ancienne = (await gardees(page)).fiches.find((f) => f.chemin === LECON).construction;
+    await attendreGardee(page, LECON, (f) => f.construction !== ancienne).catch(() => {});
     await net.regler("coupe", contexte);
     await page.goto(net.base + LECON, { waitUntil: "load" });
     verifier((await construction(page)) === "B", `la réponse arrivée trop tard n'a pas mis la copie à jour (demandes : ${net.journal.slice(-6).map((e) => `${e.url} ${e.octets}`).join(", ")})`);
@@ -490,6 +501,21 @@ const SCENARIOS = {
     if (MOTEUR !== "chromium") return dire("non joué : seul Chromium permet d'imposer un quota");
     const cdp = await contexte.newCDPSession(page);
     await cdp.send("Storage.overrideQuotaForOrigin", { origin: net.base, quotaSize: 1.9 * 1024 * 1024 });
+    // Témoin : ce que ce Chromium rend du quota quand on efface une entrée, sans le service.
+    await page.goto(net.base + "/sitemap.xml");
+    const usage = await page.evaluate(async () => {
+      const u = async () => Math.round((await navigator.storage.estimate()).usage / 1024);
+      const c = await caches.open("temoin");
+      await c.put("/x", new Response(new Uint8Array(1e6)));
+      const plein = await u();
+      await c.delete("/x");
+      const aussitot = await u();
+      await new Promise((ok) => setTimeout(ok, 2000));
+      const ensuite = await u();
+      await caches.delete("temoin");
+      return `${plein} ko, puis ${aussitot} ko aussitôt effacé, ${ensuite} ko deux secondes après`;
+    });
+    dire(`témoin, 1 Mo écrit puis effacé : ${usage}`);
     for (const c of [LECON, "/pilote/suites", "/pilote/muscle", "/pilote/logarithme"]) {
       await page.goto(net.base + c, { waitUntil: "load" });
       await attendreGardee(page, c).catch(() => verifier(false, `appareil plein : ${c}, la page d'aujourd'hui, n'est pas gardée`));
@@ -547,10 +573,7 @@ const defauts = [];
 async function lancer([nom, scenario]) {
   const net = await relais(ports);
   const options = { viewport: { width: 390, height: 844 }, reducedMotion: "reduce" };
-  // Un contexte ordinaire de WebKit est une navigation privée, sans cache HTTP sur le disque : le coût en données y serait faux.
-  const contexte = MOTEUR === "webkit" && nom === "forfait"
-    ? await playwright.webkit.launchPersistentContext(path.join(temporaire, "profil"), options)
-    : await navigateur.newContext(options);
+  const contexte = await navigateur.newContext(options);
   await contexte.addInitScript(() => { if (window.__bacHorsLigne === undefined) window.__bacHorsLigne = true; });
   const page = await contexte.newPage();
   const erreurs = [];

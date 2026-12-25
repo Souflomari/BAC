@@ -70,7 +70,7 @@ const RETIRER_API = () => {
 /** Un sélecteur inconnu fait tomber toute sa règle ; une valeur inconnue, sa seule déclaration. */
 function vieillirCss(css) {
   return css
-    .replace(/@supports[^{]*\{/g, (s) => s.replace(/color-mix\(/g, "inconnu(").replace(/(\d)[dsl]v([hw])\b/g, "$1inconnu$2"))
+    .replace(/@supports[^{]*\{/g, (s) => s.replace(/color-mix\(/g, "inconnu(").replace(/:(?:has|focus-visible)\b/g, ":inconnu").replace(/(\d)[dsl]v([hw])\b/g, "$1inconnu$2"))
     .replace(/[^{};]*:(?:has|focus-visible)\b[^{}]*\{[^{}]*\}/g, "")
     .replace(/(?<=[{;])[^{};]*(?:\d(?:d|s|l)v(?:h|w)\b|color-mix\(|overflow(?:-[xy])?:\s*clip|text-wrap)[^{};]*(?=[;}])/g, (d) => (d.trimStart().startsWith("--") ? `${d.slice(0, d.indexOf(":"))}:inconnu(0)` : ""));
 }
@@ -137,7 +137,9 @@ const collage = async (page) => {
   const lire = () => page.evaluate(() => {
     const s = document.querySelector(".pilote .stage-wrap")?.getBoundingClientRect();
     const n = document.querySelector(".pilote .script > .nav")?.getBoundingClientRect();
-    const t = document.querySelector("header")?.getBoundingClientRect();
+    // en haut : l'en-tête du site, ou la barre de la leçon quand elle est collée elle aussi (téléphone)
+    const barre = document.querySelector(".pilote .pilote-barre");
+    const t = { bottom: Math.max(0, ...[document.querySelector("header"), barre && getComputedStyle(barre).position === "sticky" ? barre : null].filter(Boolean).map((e) => e.getBoundingClientRect().bottom)) };
     const g = document.querySelector(".pilote")?.getBoundingClientRect();
     return { scene: s?.top, sceneH: s?.height, barre: n?.bottom, entete: t?.bottom, h: innerHeight, y: scrollY, fin: g?.bottom, texteSeul: !!document.querySelector(".script.texte-seul") };
   });
