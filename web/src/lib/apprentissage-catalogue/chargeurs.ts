@@ -24,6 +24,7 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   "complexes-3": () => import("./complexes-3").then((m) => m.COMPLEXES_3),
   "complexes-4": () => import("./complexes-4").then((m) => m.COMPLEXES_4),
   "structures-groupes": () => import("./structures-groupes").then((m) => m.STRUCTURES_GROUPES),
+  "structures-corps": () => import("./structures-corps").then((m) => m.STRUCTURES_CORPS),
   "expression-genetique": () => import("./expression-genetique").then((m) => m.EXPRESSION_GENETIQUE),
   meiose: () => import("./meiose").then((m) => m.MEIOSE),
   transmission: () => import("./transmission").then((m) => m.TRANSMISSION),

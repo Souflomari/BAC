@@ -24,6 +24,7 @@ import { EXERCICES as complexes2 } from "./complexes-2.js";
 import { EXERCICES as complexes3 } from "./complexes-3.js";
 import { EXERCICES as complexes4 } from "./complexes-4.js";
 import { EXERCICES as structuresGroupes } from "./structures-groupes.js";
+import { EXERCICES as structuresCorps } from "./structures-corps.js";
 import { EXERCICES as acidesBases } from "./acides-bases.js";
 import { EXERCICES as dosage } from "./dosage.js";
 import { EXERCICES as genetiqueHumaine } from "./genetique-humaine.js";
@@ -87,6 +88,7 @@ export const CATALOGUE = {
   "complexes-3": complexes3,
   "complexes-4": complexes4,
   "structures-groupes": structuresGroupes,
+  "structures-corps": structuresCorps,
   "acides-bases": acidesBases,
   dosage,
   "genetique-humaine": genetiqueHumaine,
