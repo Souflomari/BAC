@@ -67,6 +67,12 @@ const ENONCES = {
 <p>1- <b>Déterminez</b> le thalle où se déroule la méiose et le thalle où se déroule la fécondation. <b>(0.5pt)</b></p>
 <p>2- <b>Donnez</b> le type de chaque thalle I, II et III. <b>Justifiez</b> votre réponse en utilisant les structures <b>(a), (b), (c)</b> et <b>(g)</b>. <b>(1.5pt)</b></p>
 <p>3- <b>Représentez</b> schématiquement le cycle chromosomique de cette algue et <b>déduisez</b> son type. <b>(1pt)</b></p>`, n: "Document redessiné." },
+  derbesia: { t: "L’énoncé (SM-A, 2019 rattrapage, exercice 1)", d: `<p><i>Derbesia</i> est une algue verte filamenteuse qui pousse sur des rochers près de la ligne de marée basse ou sur d’autres algues de taille plus grande. Le cycle de développement de cette algue est caractérisé par l’alternance du stade sporophyte filamenteux avec un stade gamétophyte vésiculeux nomé <i>Halicystis</i>. […]</p>
+<p>Le sporophyte filamenteux se caractérise par des sporanges sous forme de ramifications latérales. Les sporanges libèrent une grande quantité de zoospores, à plusieurs flagelles. Les zoospores formés par la méiose, nagent pendant un certain temps, se déposent et germent pour donner un filament qui forme le gamétophyte vésiculeux d’Halicystis. Les noyaux de ce gamétophyte subissent plusieurs mitoses et donnent des gamètes uninucléés.</p>
+<p>[…] Un des gamètes mâles fusionne avec le gamète femelle et un zygote se forme. Le zygote germe pour former un sporophyte filamenteux qui constitue le point de départ d’un nouveau cycle de développement.</p>
+<p>1- En vous basant sur vos connaissances et en exploitant les documents 1 et 2:</p>
+<p>a- <b>Donnez</b> la formule chromosomique du sporophyte filamenteux et des plantes du stade Halicystis. <b>(0.5 pt)</b></p>
+<p>2- <b>Réalisez</b> le cycle chromosomique de <i>Derbesia</i>, et <b>déterminez</b> son type. <b>(0.75 pt)</b></p>`, n: "Le document 1 est ce texte. Le document 2, des dessins en désordre, n’est pas repris : le texte suffit pour ces deux questions." },
 };
 const enonce = (k, ouvert) => { const e = ENONCES[k]; return ty(`<details class="detail cy-enonce"${ouvert ? " open" : ""}><summary>${e.t}</summary>${e.d}<p class="cy-note">${e.n}</p></details>`); };
 const cite = (...L) => `<blockquote class="cy-cite">${L.map((x) => `<p>${x}</p>`).join("")}</blockquote>`;
@@ -266,12 +272,23 @@ const STEPS = [
     ["Une fois, juste avant la fécondation", false, "La place est bonne. Mais chaque gamète sort de sa propre méiose : il en faut deux.", "Combien de gamètes arrivent à la fécondation ?"],
     ["Deux fois, juste après la fécondation", false, `Alors l’œuf ferait sa méiose aussitôt, et l’escargot serait en ${N1}. Or ${H2}.`, `Le corps de l’escargot est-il en ${N1} ou en ${N2} ?`]]) } },
 { cle: "seul", beat: 5, scene: "anti", tag: "SM-A, 2021 normale", set: { doc: 1, fig: 0 }, sujet: "le lieu de la méiose", html: () => enonce("anti", true),
-  text: ["Dernier cycle, sans aide. Lis l’énoncé, réponds sur ta feuille, puis trace le cercle entier.", { t: "Sur ton dessin, où est la méiose ?", fort: true }],
+  text: ["Un cycle sans aide. Lis l’énoncé, réponds sur ta feuille, puis trace le cercle entier.", { t: "Sur ton dessin, où est la méiose ?", fort: true }],
   pari: { label: "Réponds : où est la méiose ?", reveal: [{ p: { doc: 0, fig: 1 }, d: 1000 }],
     apres: { html: `Le corrigé, question 1 puis 2 :${cite("La méiose : se déroule au niveau du thalle III. (accepter : au niveau de l’élément f) … (0.25 pt)", "La fécondation : se déroule au niveau du thalle II … (0.25 pt)")}${cite("Le thalle I ; gamétophyte mâle : issue du développement de la spore (g) et produit les gamètes mâles (a) … (0.5 pt)", "Le thalle II ; gamétophyte femelle : issue du développement de la spore (g) et produit les gamètes femelles (b). … (0.5 pt)", "Le thalle III ; sporophyte : issue du développement du zygote (c) et produit des spores (g). … (0.5 pt)")}Question 3 : la figure (0,75 pt) et « type du cycle : ${type(CYCLES.antithamnion)} » (0,25 pt).${liste()}<p>Le corrigé ne parle pas des cellules (e). Réponse de la leçon : elles sont en ${N2}, car la méiose vient plus tard.</p>` }, ...VF([
     ["Au thalle III, qui donne les cellules (g)", true, "Oui, c’est la réponse du corrigé. Chaque élément (f) libère « 4 cellules (g) », la marque d’une méiose, et chacune germe."],
     ["À l’organe (d), qui donne les cellules (e)", false, "Tu as pris des cellules qui se dispersent pour des spores de méiose. Il n’y a qu’une méiose par tour, et les « 4 cellules (g) » la placent plus loin.", "Relis comment (c) devient l’organe (d) : par quelle division ?"],
     ["Au thalle I, qui donne les cellules (a)", false, `(a) est un gamète, et le thalle I vient d’une cellule (g). Il est déjà en ${N1} : ses gamètes viennent d’une mitose.`, "D’où vient le thalle I ?"]]) } },
+{ cle: "bac-redige", beat: 5, scene: "roue", tag: "SM-A, 2019 rattrapage", set: { ...R0, trait: 0, sym: 0, sens: 1, cas: "derbesia" }, sujet: "les formules et le cycle de Derbesia", html: () => enonce("derbesia", true),
+  text: ["Une algue verte, et deux questions du même exercice.", { t: "Rédige les deux réponses, avec le cercle tracé en entier.", fort: true }],
+  redige: { sur: 1.25, consigne: "Prends une feuille : écris les deux formules, trace le cercle, nomme le type. Ensuite, on compare.", p: { trait: 1, sym: 1, et: 1 },
+    indices: ["Pars de la fusion des deux gamètes : quelle formule a le zygote ? Suis-le jusqu’à la méiose que le texte nomme.", "Le trait est double de la fécondation à la méiose, simple ensuite. Combien de corps poussent, et de quel côté ?"],
+    lignes: [
+      { t: `J’ai écrit que le sporophyte filamenteux est diploïde, ${N2}.`, p: 0.25 },
+      { t: `J’ai écrit que les plantes du stade Halicystis, mâles ou femelles, sont haploïdes, ${N1}.`, p: 0.25 },
+      { t: "Sur mon cercle, la fécondation donne le zygote, et le trait double va jusqu’à la méiose en passant par le sporophyte.", p: 0.25 },
+      { t: "Après la méiose viennent les spores (les zoospores), puis le trait simple avec le gamétophyte et les gamètes.", p: 0.25 },
+      { t: "J’ai écrit le type : haplodiplophasique.", p: 0.25 }],
+    note: "Le corrigé donne 0,25 pt par formule, 0,5 pt au cercle entier et 0,25 pt au type. Le partage du cercle en deux lignes est le nôtre. « Diploïde » ou « 2n », les deux se valent ; un cercle tourné autrement est juste aussi." } },
 
 /* ===== 6. bilan ===== */
 { cle: "q1", beat: 6, scene: "feuille", tag: "SM-A, 2023 normale", set: { page: "spore", rv: 0 }, sujet: "spore ou gamète",

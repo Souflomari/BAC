@@ -25,6 +25,7 @@ export const CYCLES = {
   coelomomyces: cycle("coelomomyces", "Coelomomyces", null, [["(b)", "fecondation"], ["le mycélium \"B\"", "mitoses", 1], ["(d)", "meiose"], ["le mycélium \"D\"", "mitoses", 1], ["(a) et (a')", "mitoses"]], { officiel: "haplodiplophasique" }),
   antithamnion: cycle("antithamnion", "Antithamnion", null, [["(c)", "fecondation"], ["l’organe (d)", "mitoses"], ["les cellules (e)", "mitoses"], ["le thalle III", "mitoses", 1], ["les cellules (g)", "meiose"], ["les thalles I et II", "mitoses", 1], ["(a) et (b)", "mitoses"]], { officiel: "haplodiplophasique" }),
   tulipe: cycle("tulipe", "la tulipe", 12, [["le zygote", "fecondation"], ["la plante feuillée", "mitoses", 1], ["les microspores et les macrospores", "meiose"], ["le grain de pollen et le sac embryonnaire", "mitoses", 1], ["les gamètes", "mitoses"]], { officiel: "haplodiplophasique" }),
+  derbesia: cycle("derbesia", "Derbesia", null, [["le zygote", "fecondation"], ["le sporophyte filamenteux", "mitoses", 1], ["les zoospores", "meiose"], ["le stade Halicystis", "mitoses", 1], ["les gamètes", "mitoses"]], { officiel: "haplodiplophasique" }),
   helix: cycle("helix", "l’escargot", 27, [["l’œuf", "fecondation"], ["l’escargot", "mitoses", 1], ["les gamètes (a₃) et (b₃)", "meiose"]], { officiel: "diplophasique" }),
 };
 
