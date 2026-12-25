@@ -50,7 +50,7 @@ const GARDE = "Pari noté. Garde-le : la leçon le tranche plus loin.";
 
 const BEATS = [
   { name: "Un atoll sans couleurs", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Rappel" }, { name: "D’où vient un allèle nouveau ?", court: "Allèle" },
-  { name: "Des papillons et des oiseaux", court: "Papillons" }, { name: "Vingt individus seulement", court: "Vingt" }, { name: "Peu de survivants", court: "Survivants" },
+  { name: "Des papillons et des oiseaux", court: "Papillons" }, { name: "Vingt individus seulement", court: "Vingt" }, { name: "Peu de survivants", court: "Rescapés" },
   { name: "Des voyageurs", court: "Voyageurs" }, { name: "Une ou deux espèces ?", court: "Espèce" }, { name: "Au bac", court: "Au bac" }, { name: "Bilan", court: "Bilan" },
 ];
 
@@ -209,7 +209,7 @@ const STEPS = [
   text: ["Premier geste : lis le verbe. « Décrivez l’évolution du nombre d’individus et le pourcentage des femelles sans défense dans cette population. »", { t: "Quelle phrase décrit bien le pourcentage ?", fort: true }], html: () => enonce("L’énoncé (exercice 3, question 1-a)", E23),
   pari: { label: "Réponds", ...VF([
     [`Il monte de ${L69} % à ${L89} % de 1969 à 1989, puis baisse à ${L93} % en 1993`, true, "Oui : le sens, les dates, les valeurs. Et les deux périodes."],
-    [`Il monte de ${L69} % à ${L89} %, car les chasseurs visent les défenses`, false, "« Car » : c’est déjà une explication. Elle vient à la question suivante. Et il manque 1993.", "Cette phrase dit-elle ce qu’on voit, ou pourquoi ?"],
+    [`Il monte de ${L69} % à ${L89} % de 1969 à 1989, car les chasseurs visent les défenses`, false, "« Car » : c’est déjà une explication. Elle vient à la question suivante. Et il manque 1993.", "Cette phrase dit-elle ce qu’on voit, ou pourquoi ?"],
     [`Il augmente de ${L69} % à ${L93} % entre 1969 et 1993, toujours dans le même sens`, false, "Tu as sauté 1989. Entre 1989 et 1993, le pourcentage baisse.", "Lis les trois colonnes : le sens est-il toujours le même ?"]]),
     apres: { html: `Le corrigé (0,25 pt par ligne) :${cite("« De 1969 à 1989 : le nombre d’éléphants dans la population a diminué de 35000 à 2500 et le pourcentage des femelles sans défenses a augmenté de 10 à 38. »", "« De 1989 à 1993 : le nombre d’éléphants dans la population a augmenté de 2500 à 6000 et le pourcentage des femelles sans défenses a diminué de 38 à 29 »")}` } } },
 { cle: "bac-chaine", beat: 8, scene: "chaine", tag: T_SMA23, set: { jeu: "elephants", n: 2, plein: 0, ti: "Après la création du parc", su: "la chaîne du corrigé" }, sujet: "expliquer par une chaîne",
@@ -222,9 +222,9 @@ const STEPS = [
 { cle: "bac-addo", beat: 8, scene: "table", tag: T_SMA23, set: TB("addo"), sujet: "nommer le facteur et le prouver",
   text: ["Une autre population, protégée elle aussi. Mais ici, le pourcentage de femelles sans défenses monte.", { t: "Quel facteur, et quelle donnée le montre ?", fort: true }], html: () => enonce("L’énoncé (exercice 3, donnée 2)", `<p>« En Afrique du Sud, dans la région Addo ; entre 1919 et 1920 la chasse intensive a réduit la population d’éléphants à 11 individus dont la moitié sans défenses. La création d’un parc naturel en 1931 a permis la protection de cette population et l’augmentation du nombre d’éléphants à 400 individus en 2015. »</p><p>« 4. En vous basant sur les données de l’exercice, expliquez l’évolution de la structure génétique de la population du parc Addo. (1.25 pt) »</p>`),
   pari: { label: "Réponds", ...VF([
-    [`la dérive : ${ADDO.n} individus en 1920`, true, "Oui : si peu d’individus, donc un tirage au sort. Et le caractère qui monte n’est pas avantagé."],
-    [`la sélection : de ${ADDO.sans[0]} à ${ADDO.sans[1]} %`, false, "Un pourcentage qui monte ne nomme aucun facteur. Ici, la chasse est finie, et ce sont les défenses qui avantagent.", "La sélection favoriserait-elle les femelles sans défenses, une fois protégées ?"],
-    [`le parc : ${ADDO.fin} individus en 2015`, false, "Le parc est un événement, pas un facteur de variation. Il y en a quatre à connaître.", "Le parc est-il un des quatre facteurs ?"]]),
+    ["la dérive : très peu d’individus en 1920", true, "Oui : 11 individus seulement, donc un tirage au sort. Et le caractère qui monte n’est pas avantagé."],
+    ["la sélection : un pourcentage qui monte depuis 1920", false, "Un pourcentage qui monte ne nomme aucun facteur. Ici, la chasse est finie, et ce sont les défenses qui avantagent.", "La sélection favoriserait-elle les femelles sans défenses, une fois protégées ?"],
+    ["le parc : un effectif qui remonte depuis 1920", false, "Le parc est un événement, pas un facteur de variation. Il y en a quatre à connaître.", "Le parc est-il un des quatre facteurs ?"]]),
     apres: { html: `Le corrigé :${cite("« Taille réduite de la population d’éléphants lors de la création du parc → l’échantillonnage aléatoire des gamètes lors de la reproduction sexuée a permis l’augmentation de l’effectif des individus sans défenses dans la population → augmentation de la fréquence de l’allèle « d » responsable du phénotype « sans défenses » et diminution de la fréquence de l’allèle « D » responsable du phénotype « avec défenses ». (1 pt) »", "« C’est la dérive génétique favorisée par l’effet du goulot d’étranglement. (0.25 pt) »")}` } } },
 { cle: "seul-decrire", beat: 8, scene: "generations", tag: T_SVT22, set: GE("ailes", "Des drosophiles en élevage", "document 3 du sujet"), sujet: "décrire une courbe",
   text: ["À toi seul. « Décrivez l’évolution de la fréquence du phénotype « ailes vestigiales » au fil des générations (document 3). »", { t: "Quelle phrase écris-tu ?", fort: true }], html: () => enonce("L’énoncé (exercice 2, donnée 2)", E22N),

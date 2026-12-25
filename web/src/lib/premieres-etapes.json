@@ -99,6 +99,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un café est posé à 90&nbsp;°C dans une pièce à 20&nbsp;°C. Au bout de 5 minutes, il est à 62,5&nbsp;°C (modèle idéalisé : tasse très exposée, valeurs arrondies).</p><p class=\"say fort\" data-a=\"-1\">Sur ces 5 premières minutes, il a baissé en moyenne de…</p></div>"
  },
+ "evolution-populations": {
+  "partie": "01 — Un atoll sans couleurs",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.</p><p class=\"say\" data-a=\"-1\">En 1775, un typhon n’y a laissé qu’une vingtaine de survivants.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi tant de malades aujourd’hui ?</p></div>"
+ },
  "evolution-spontanee": {
   "partie": "01 — L’énigme",
   "tag": "",
