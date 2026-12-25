@@ -332,7 +332,11 @@ const SCENARIOS = {
     await page.waitForSelector(".exos-q");
     dire(`réseau muet : copie affichée en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
     t0 = Date.now();
-    await page.click(`.exos-barre a[href="${LECON}"]`);
+    // un échec dit ce que la page montrait : vu une fois sur Safari le 25 décembre, sans savoir par quoi le lien avait été remplacé
+    await page.click(`.exos-barre a[href="${LECON}"]`).catch(async (e) => {
+      const vu = await page.evaluate(() => `${location.pathname} « ${document.title} » : ${document.body.innerText.replace(/\s+/g, " ").slice(0, 300)}`).catch((x) => `page illisible (${x.message})`);
+      throw new Error(`${String(e.message).split("\n")[0]} ; la page montre ${vu}`);
+    });
     await page.waitForSelector("[data-pilote] #next", { timeout: 20000 }).catch(() => verifier(false, "réseau muet : le lien interne n'aboutit jamais"));
     dire(`réseau muet : lien interne en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   },

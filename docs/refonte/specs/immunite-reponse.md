@@ -151,7 +151,7 @@ Modèle commenté : 19 à 26 (2022 R, tout l'exercice). Complété par l'élève
 |---|---|---|
 | 2022 R, exercice 4 (3 pts) | exemple commenté : 19 à 26 | plasmocytes ≈ 50, 50, 105, 710, 1010 pour 0, 10, 10², 10³, 10⁴ UI/L |
 | 2024 N, exercice 4 (4 pts) | complété : 30 à 33 | LB ≈ 14 000 peu après le jour 7 ; plasmocytes ≈ 14 000, jours 12 à 18 ; ASLO > 3000 UA, jours 14 à 18 |
-| 2024 R, exercice 4 (4 pts) | questions 1 et 4 : 34, 35 ; questions 2, 3 : gabarit 7 | 3400 à 20 700 contre 1900 à 11 000 ; IFN-γ 190 et 37,3 contre 73,2 et 21,1 |
+| 2024 R, exercice 4 (4 pts) | questions 1 et 4 : 34, 35 ; question 2 : gabarit 7 (question 3 : exemple commenté de `immunite-soi`) | 3400 à 20 700 contre 1900 à 11 000 ; IFN-γ 190 et 37,3 contre 73,2 et 21,1 |
 | 2023 R, exercice 4 (3 pts) | questions 1, 2 : 3 à 5 ; question 3 : 23 et gabarit 6 | figure |
 | 2022 N, exercice 3 (3 pts) | questions 2, 3 : 10, 12 à 14 ; question 1 : gabarit 8 | tableau de lyse |
 | 2017 R, exercice 3 (3 pts) | questions 2, 3 : 27 à 29 ; questions 1, 4 : gabarits 8 et 4 | §4, étapes 27 à 29 |

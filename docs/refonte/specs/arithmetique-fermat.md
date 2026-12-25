@@ -22,6 +22,7 @@
 
 ### 1.2 Hors de cette leçon
 - Déjà fait (leçon 1) : division, congruence, numération, Euclide, Bézout, inverse, Gauss, ax + by = c.
+- **À enseigner ici, avant `fondre`** (retiré de la leçon 1, révisée le 25 décembre) : si a et b divisent N et a ∧ b = 1, alors ab divise N ; 6 et 10 divisent 30, 60 non.
 - Hors du cadre, laissé dehors : l'indicatrice d'Euler, les résidus quadratiques comme théorie, le théorème de Wilson, le chiffrement RSA (une ligne dans la fiche `fermat`, « pour aller plus loin »).
 - Pas enseigné ici, et pourtant demandé par des sujets : p divise $C_p^k$ (2023 normale, 3), une somme de puissances (2023 rattrapage), « le plus petit diviseur premier de n » (2022 normale). Voir §6.
 
