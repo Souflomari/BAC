@@ -11,7 +11,8 @@
  * SOURCES — [V] lu sur la source citée ; « à vérifier » : ne s'affiche pas.
  *  1. [V] Sujets de bac, docs/sujets/maths/nombres-complexes-1.md : Sciences expérimentales, 2020, session normale,
  *     exercice 2, question 2 b) et c) (0,5 + 0,5 ; statut vérifié). docs/sujets/maths/nombres-complexes-2.md : Sciences
- *     mathématiques, 2023, session normale, exercice 3, question 1 (0,5 + 0,25 + 0,25 ; statut vérifié).
+ *     mathématiques, 2023, session normale, exercice 3, question 1 (0,5 + 0,25 + 0,25 ; statut vérifié) ;
+ *     nombres-complexes-1.md encore : Sciences expérimentales, 2023, session normale, exercice 2, question 3 (0,25 + 0,5).
  *  2. [V] Euler, Introductio in analysin infinitorum, vol. 1, chap. VIII, § 138 (1748), lu dans la traduction anglaise
  *     d'Ian Bruce (17centurymaths.com), p. 214 : cos v = (e^{+v√−1} + e^{−v√−1})/2. À l'écran : « 1748 », « § 138 »,
  *     la formule et « √−1 » seulement ; le latin (E101) n'est pas lu.
@@ -260,6 +261,11 @@ Q4.cos = cosSin(1)[0];
 Q4.faux = { sans: Q4.re, huit: cscal(Q(1, 4), C(Q4.re)).re, sin: Q4.im };
 check(exStr(Q4.re) === "(√6 + √2)/2" && exStr(Q4.cos) === "(√6 + √2)/4" && exStr(Q4.faux.huit) === "(√6 + √2)/8" && presque(cre(Q4.a) / 2, Math.cos(PI12)), "q4 : (√6 + √2)/2, /4, /8");
 
+/** SExp 2023 normale, exercice 2, question 3 : a = √2 + i√2, b = 1 + √2 + i, c le conjugué de b ; ac = 2b */
+export const B23S = { a: C(R(0, 1), R(0, 1)), b: C(R(1, 1), R(1)) };
+B23S.c = cconj(B23S.b);
+check(ceq(B23S.a, fromPolar(4, 3)) && ceq(cmul(B23S.a, B23S.c), cscal(2, B23S.b)) && presque(2 * Math.atan2(cim(B23S.b), cre(B23S.b)), Math.PI / 4), "bac SExp 2023 : a = 2e^{iπ/4}, ac = 2b, 2arg b = π/4");
+
 /* ---------- les listes fermées de la scène `plan` ---------- */
 /** les fenêtres : x0, x1, y0, y1 (la scène garde le repère orthonormé) */
 export const VUES = {
@@ -268,6 +274,7 @@ export const VUES = {
   med2: { x0: -4.2, x1: 4.2, y0: -3.2, y1: 4.2 },
   cm: { x0: -6.1, x1: 6.1, y0: -6.1, y1: 6.1 },  // symétrique autour de O : ne dépend pas de la réponse ; le cercle (centre 1 − 2i, rayon 3) y tient ; plus de 12 de large : une graduation sur deux
   bac20: { x0: -1.2, x1: 5.2, y0: -1.2, y1: 4.8 },
+  bac23s: { x0: -0.7, x1: 3.4, y0: -1.5, y1: 1.9 },
   bac23: { x0: -1.5, x1: 4.2, y0: -2.2, y1: 2.8 },
 };
 const e = (k, mode = "svg") => expStr(k, mode);
@@ -283,6 +290,7 @@ export const PTS = {
   cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "ds" }],
   bac1: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }],
   bac2: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }, { z: B20.a, nom: "*a*", g: 2, pos: "u" }],
+  bac23s: [{ z: B23S.a, nom: "A", g: 1, pos: "u" }, { z: B23S.b, nom: "B", g: 1, pos: "u" }, { z: B23S.c, nom: "C", g: 1, pos: "d" }],
   b23: [{ z: B23.u, nom: S(B23.u), g: 2, pos: "r" }, { z: B23.v, nom: "1 + √3\u2009*i*", g: 2, pos: "u" }],
   b23b: [{ z: B23.u, nom: S(B23.u), g: 1, pos: "r" }, { z: B23.v, nom: "1 + √3\u2009*i*", g: 1, pos: "u" }, { z: B23.p, nom: `(${exStr(B23.p.re)}) + (${exStr(B23.p.im)})\u2009*i*`, g: 2, pos: "u" }],
 };
@@ -293,6 +301,7 @@ export const SEGS = {
   eul2: [rayon(EUL.moinsMiroir, 2), rayon(EUL.z, 3), { a: EUL.z, b: EUL.diff, g: 3, cls: "k-ink" }, { a: EUL.moinsMiroir, b: EUL.diff, g: 3, cls: "k-ink" }],
   med: MED.ms.flatMap((m, i) => [{ a: MED.a, b: m, g: 2 + i, cls: "k-dim", dash: "5 6" }, { a: MED.b, b: m, g: 2 + i, cls: "k-dim", dash: "5 6" }]),
   bac2: [rayon(B20.a, 2, { cls: "k-dim" })],
+  bac23s: [rayon(B23S.a, 2, { cls: "k-ink" }), rayon(B23S.b, 2, { cls: "k-ink" }), rayon(B23S.c, 2, { cls: "k-ink" })],
   b23: [rayon(B23.u, 2), rayon(B23.v, 2)],
 };
 /** les droites : { l, g, tag } */
