@@ -181,7 +181,7 @@ scene("plan", {
     // le triangle O, z, z + w : tracé avec ses trois sommets (aucune longueur écrite)
     const T3 = p.pts === "tri" && E_.length === 3 ? E_.map((e) => cnum(e.z)) : null;
     set(this.tri, { d: T3 ? `M${fix(X(0))} ${fix(Y(0))}L${fix(X(T3[0].x))} ${fix(Y(T3[0].y))}L${fix(X(T3[2].x))} ${fix(Y(T3[2].y))}Z` : "" }); show(this.tri, T3 ? p.pv : 0);
-    this.ps.forEach((o, k) => { const e = E_[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e.z); dot(o, q.x, q.y, e.nom || Ssvg(e.z), p.pv, 14, -12, (p.pts === "z-cercle" && q.x < 0) || (p.pts === "bac3" && k === 1) ? "g" : false); });
+    this.ps.forEach((o, k) => { const e = E_[k]; if (!e) { show(o.g, 0); return; } const q = e.xy || cnum(e.z); dot(o, q.x, q.y, e.nom || Ssvg(e.z), p.pv, 14, -12, (p.pts === "z-cercle" && q.x < 0) || (p.pts === "bac3" && k === 1) ? "g" : false); });
     // A et B
     [AB.a, AB.b].forEach((c, k) => { const q = cnum(c); dot(this.pa[k], q.x, q.y, `${k ? "B" : "A"}(${Ssvg(c)})`, p.ab, 12, -12, k ? false : "g"); });
     const qa = cnum(AB.a), qb = cnum(AB.b);

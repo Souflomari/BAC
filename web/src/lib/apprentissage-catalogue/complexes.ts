@@ -30,7 +30,7 @@ export const COMPLEXES: CatalogueLecon = {
   lecon: "complexes",
   matiere: "maths",
   signature:
-    "cubique,formule,fausse,bombelli,savoir,sav-rappel,droite,quart,axe-i,quatre-quarts,point-z,partie-imag,egalite,fois-i,fois-i-curseur,somme,produit,carre,conjugue,ou-zzbar,zzbar,z-plus-zbar,conj-prop,diviser,rappel,module,module-calc,module-somme,distance,cercle,somme-carres,x2-moins,canonique,formule-delta,conjuguees,bicarree,sm-signe,sm-delta,sm-resoudre,sm-somme-produit,retour-cube,retour-conj,retour-somme,retour-pourquoi,bac,bac-a,bac-b,bac-c,bac-copie,bac-2,bac-2-racines,q1,q2,q3,fin",
+    "cubique,formule,fausse,bombelli,savoir,sav-rappel,droite,quart,axe-i,quatre-quarts,point-z,partie-imag,egalite,fois-i,fois-i-curseur,somme,produit,carre,conjugue,ou-zzbar,zzbar,z-plus-zbar,conj-prop,diviser,rappel,module,module-calc,module-somme,distance,cercle,somme-carres,x2-moins,canonique,formule-delta,conjuguees,bicarree,sm-signe,sm-delta,sm-resoudre,sm-somme-produit,retour-cube,retour-conj,retour-somme,retour-pourquoi,bac,bac-a,bac-b,bac-c,bac-copie,bac-2,bac-2-racines,bac-redige,q1,q2,q3,fin",
   questions: {
     fausse: { capacites: [], juste: null, options: [{ t: "donne 4, si l’on accepte de calc", e: "aucune" }, { t: "est fausse pour cette équation", e: "aucune" }, { t: "désigne une autre solution, qui", e: "aucune" }] },
     bombelli: { capacites: [], juste: 0, options: [{ t: "on garde i2 = −1 et on abandonne", e: "aucune" }, { t: "on garde la règle des racines et", e: "cx.i-carre-plus-un" }, { t: "on abandonne i : aucun nombre n’", e: "cx.racine-negatif-inexistante" }] },

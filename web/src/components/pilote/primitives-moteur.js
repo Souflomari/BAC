@@ -380,6 +380,17 @@ const STEPS=[
     [m(R`\int_1^4 g(x)\,dx=G(1)-G(4)`,'∫₁⁴ g(x) dx = G(1) − G(4)'),false,`Tu as écrit ${F_}(${I('a')}) − ${F_}(${I('b')}) : la borne du haut vient en premier. Le résultat serait négatif, alors que ${g_} est positive.`,`F(b) − F(a) : quelle borne en premier ?`],
     [m(R`\int_1^4 g(x)\,dx=G(4)`,'∫₁⁴ g(x) dx = G(4)'),false,`Tu as oublié G(1), qui vaut ${FR(T.B20.cG1)} (la ligne de G(1)), pas 0. ${F_}(${I('a')}) se retranche, même quand il n’est pas nul.`,`G(1) vaut-il 0 ? Relis la ligne de G(1).`]]),
     apres:{tex:[[R`\int_1^4 g(x)\,dx=${FT(T.B20.cG4)}-4\ln4-${FT(T.B20.cG1)}=${FT(T.B20.rationnel)}-4\ln4`,`∫₁⁴ g(x) dx = ${FR(T.B20.cG4)} − 4 ln 4 − ${FR(T.B20.cG1)} = ${FR(T.B20.rationnel)} − 4 ln 4`]],html:`Valeur approchée : ${z2(T.B20.v)}. Barème : 2-a, 0,75 point ; 2-b, 0,75 point (barème imprimé du sujet).`}}},
+{cle:'bac-redige',beat:9,scene:'aire',set:Z('bac22',{c1:1,r1:1}),d:1,sujet:'rédiger « vérifier une primitive, puis calculer l’intégrale »',
+  text:['Un autre sujet, sans aide : Sciences expérimentales 2022, session normale, exercice 4.','À toi d’écrire la question 1-a en entier, comme sur ta copie.'],
+  html:()=>ENONCE([`On considère la fonction ${I('h')} définie sur ${m(R`\mathbb{R}`,'ℝ')} par ${m('h(x)=(x+1)e^x','h(x) = (x + 1)eˣ')}`,`1. a) (0,75) Vérifier que ${m(R`x\mapsto xe^x`,'x ↦ x eˣ')} est une primitive de la fonction ${I('h')} sur ${m(R`\mathbb{R}`,'ℝ')} ; puis calculer ${m(R`I=\displaystyle\int_{-1}^0 h(x)\,dx`,'I = ∫_{−1}^0 h(x) dx')}`]),
+  redige:{sur:0.75,p:{x2:1},consigne:'Prends une feuille. Écris la vérification, puis le calcul. Ensuite, on compare.',
+    indices:[`Vérifier une primitive, c’est dériver. Ici, on dérive un produit : ${m("(uv)'=u'v+uv'",'(uv)′ = u′v + uv′')}.`,`Écris ensuite le crochet, borne du haut d’abord : ${F_}(0) − ${F_}(−1). Attention aux deux signes − en −1.`],
+    lignes:[
+      {t:`J’ai dérivé le produit : ${m(R`(xe^x)'=1\times e^x+x\times e^x`,'(x eˣ)′ = 1 × eˣ + x × eˣ')}.`,p:0.25},
+      {t:`J’ai factorisé et conclu : ${m('(x+1)e^x=h(x)','(x + 1)eˣ = h(x)')}, donc c’est une primitive de ${I('h')} sur ${m(R`\mathbb{R}`,'ℝ')}.`,p:0.125},
+      {t:`J’ai écrit le crochet, haut moins bas : ${m(R`I=\left[xe^x\right]_{-1}^{0}`,'I = [x eˣ] de −1 à 0')} ${m(R`{=0-\left(-e^{-1}\right).}`,'= 0 − (−e^{−1}).')}`,p:0.25},
+      {t:`J’ai la valeur : ${m(R`I=\dfrac1e`,'I = 1/e')}.`,p:0.125}],
+    note:`e<sup>−1</sup>, ou « environ ${z2(T.B22.v)} » après la valeur exacte : c’est la même réponse. Le sujet compte 0,75 point ; le partage ligne par ligne est le nôtre.`}},
 
 /* ===== 10. programme SM ===== */
 {cle:'sm-puissance',beat:10,scene:'aire',set:FAM('cbrt'),d:1,sujet:'la primitive de x^r',

@@ -124,6 +124,9 @@ export const BAC1 = { a: 1, b: -4, c: 3 };            // e^{2x} − 4e^x + 3 = 0
 export const BAC2 = { a: 1, b: -1, c: -6 };           // e^{2x} − e^x − 6 = 0 (exercice type) : t = 3 ou t = −2
 export const R1 = racines(BAC1.a, BAC1.b, BAC1.c);    // Δ = 4 ; t = 1 ou 3
 export const R2 = racines(BAC2.a, BAC2.b, BAC2.c);    // Δ = 25 ; t = −2 ou 3
+/** le bac 2020 (SExp, session normale, problème, question 2 b) : f, la droite (Δ) et leur point commun */
+export const BAC20 = { d: (x) => -x + 2.5, f: (x) => -x + 2.5 - 0.5 * Math.exp(x - 2) * (Math.exp(x - 2) - 4), x0: 2 + Math.log(4) };
+if (Math.abs(BAC20.f(BAC20.x0) - BAC20.d(BAC20.x0)) > 1e-9 || BAC20.f(3) <= BAC20.d(3) || BAC20.f(3.6) >= BAC20.d(3.6)) throw new Error("exponentielle : bac 2020, position de (C) et de (Δ)");
 export const LN3 = Math.log(3), LN2_ = Math.log(2);
 
 /* ---------- les outils de scène (liés au noyau) ---------- */

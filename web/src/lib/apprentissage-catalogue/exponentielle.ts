@@ -30,11 +30,11 @@ export const EXPONENTIELLE: CatalogueLecon = {
   lecon: "exponentielle",
   matiere: "maths",
   signature:
-    "bernoulli,semestre,fortune,curseur,plafond,savoir,sav-rappel,defaire,k-curseur,cent,exp-nom,aller-retour,diag,domaine-exp,asymptotes,pliage,passage,somme-produit,preuve-produit,notation,e2x,ek,k-negatif,ek-ineq,inequation,systeme,v-equations,rappel,reflet-pente,pente-hauteur,derivee,eu,h0,v-derivee,tangente0,preuve-tangente,retour-plafond,retour-limite,croissance,course,x-sur-ex,x-ex-moins,bac,bac-sol,bac-copie,bac-ineq,bac-2,bac-2-suite,bac-2-ineq,q1,q2,q3,fin",
+    "bernoulli,semestre,fortune,curseur,plafond,savoir,sav-rappel,defaire,k-curseur,cent,exp-nom,aller-retour,diag,domaine-exp,asymptotes,pliage,passage,somme-produit,preuve-produit,notation,e2x,ek,k-negatif,ek-ineq,inequation,systeme,v-equations,rappel,reflet-pente,pente-hauteur,derivee,eu,h0,v-derivee,tangente0,preuve-tangente,retour-plafond,retour-limite,croissance,course,x-sur-ex,x-ex-moins,bac,bac-sol,bac-copie,bac-ineq,bac-2,bac-2-suite,bac-2-ineq,bac-redige,q1,q2,q3,fin",
   questions: {
-    savoir: { capacites: REGLES, juste: 0, options: [{ t: "2", e: "aucune" }, { t: "1", e: "ln.exposant-reste-puissance" }, { t: "e2", e: "ln.nombre-et-logarithme" }] },
     semestre: { capacites: [], juste: 0, options: [{ t: "2,25", e: "aucune" }, { t: "2", e: "aucune" }, { t: "4", e: "aucune" }] },
     fortune: { capacites: [], juste: null, options: [{ t: "grandit sans limite", e: "aucune" }, { t: "s’approche d’un plafond", e: "aucune" }, { t: "grandit de moins en moins vite,", e: "aucune" }] },
+    savoir: { capacites: REGLES, juste: 0, options: [{ t: "2", e: "aucune" }, { t: "1", e: "ln.exposant-reste-puissance" }, { t: "e2", e: "ln.nombre-et-logarithme" }] },
     defaire: { capacites: [], juste: 0, options: [{ t: "1", e: "aucune" }, { t: "0", e: "ln.zero-et-un" }, { t: "aucun, car ln 0 n’existe pas", e: "aucune" }] },
     cent: { capacites: [], juste: 0, options: [{ t: "un seul", e: "aucune" }, { t: "aucun, ln monte si doucement qu’", e: "aucune" }, { t: "plusieurs", e: "aucune" }] },
     "aller-retour": { capacites: EXP, juste: 0, options: [{ t: "ln(exp x) = x", e: "aucune" }, { t: "exp(ln x) = x", e: "ln.domaine-oublie" }, { t: "les deux sont vraies", e: "ln.domaine-oublie" }] },
@@ -85,8 +85,8 @@ export const EXPONENTIELLE: CatalogueLecon = {
         "diviser par eʳ en ajoutant r": "aucune",
         "(eᵃ)ⁿ = n eᵃ": "exp.exposant-facteur",
         "(eᵃ)ⁿ = e^{a+n}": "aucune",
-        "e^{−a} = eᵃ": "inattention",
         "e^{−a} = −eᵃ": "exp.exposant-negatif",
+        "e^{−a} = eᵃ": "inattention",
       },
     },
     "exp-ln-retour": {

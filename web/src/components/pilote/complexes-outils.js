@@ -360,6 +360,13 @@ export const BQ3_DELTA = BQ3.b ** 2 - 4 * BQ3.a * BQ3.c;
 export const BQ3_SANS_2A = [cadd(C(-BQ3.b), BQ3_SOL.dl), csub(C(-BQ3.b), BQ3_SOL.dl)];         // −6 ± 4i : la division par 2a oubliée
 export const BQ3_SIGNE = [C(-cre(BQ3_SOL.z1), cim(BQ3_SOL.z1)), C(-cre(BQ3_SOL.z2), cim(BQ3_SOL.z2))];   // 3 ± 2i
 
+/** le bac 2020 (SExp, session normale, exercice 2, question 1) : z² − 2(√2 + √6)z + 16 = 0. Racines irrationnelles : en coordonnées décimales */
+export const BAC20_SOL = [1, -1].map((s) => ({ x: Math.sqrt(6) + Math.SQRT2, y: s * (Math.sqrt(6) - Math.SQRT2) }));
+BAC20_SOL.forEach(({ x, y }) => {
+  const b = -2 * (Math.SQRT2 + Math.sqrt(6)), re = x * x - y * y + b * x + 16, im = 2 * x * y + b * y;
+  if (Math.hypot(re, im) > 1e-9 || Math.abs(b * b - 64 + 4 * (Math.sqrt(6) - Math.SQRT2) ** 2) > 1e-9) throw new Error("complexes : bac 2020");
+});
+
 /* ---------- les points, les cercles et les crans de la scène `plan` (liste fermée) ---------- */
 /** les points supplémentaires : clé → [{z, nom?}] */
 export const ENSEMBLES = {
@@ -374,6 +381,7 @@ export const ENSEMBLES = {
   bac: [{ z: C(BAC.d), nom: "D" }],
   bac3: [{ z: C(BAC.d), nom: "D" }, { z: BAC_PT }],
   bac2: [{ z: BAC2_ROUTE[0] }, { z: BAC2_ROUTE[1] }],
+  bac20: BAC20_SOL.map((xy, k) => ({ xy, nom: `*z*_{${k + 1}}` })),
 };
 /** les cercles : clé → [{ w, r, nom? }] (r réel) */
 export const CERCLES = {
