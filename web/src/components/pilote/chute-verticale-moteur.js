@@ -223,7 +223,7 @@ const STEPS=[
     ['<i>v</i> augmente et <i>a</i> est constante',false,'La courbe ne monte plus : la vitesse ne change plus.','La courbe monte-t-elle encore à droite du trait ?']]),
     apres:{html:'<p class="small">Avant le trait : le régime initial ; après : le régime permanent.</p>'}}},
 {cle:'tau-g',beat:4,scene:'note',set:{c:'taug'},sujet:'relier τ et v_ℓ',
-  text:['τ = <i>m</i>/<i>k</i> et <i>v</i><sub>ℓ</sub> = <i>m g</i>/<i>k</i>.',`Une autre bille, poussée d’Archimède négligée : ${vl} = 3,0 ${u1}, <i>g</i> = ${G} ${u2}.`,{t:'τ = ?',fort:true}],
+  text:['τ = <i>m</i>/<i>k</i> et <i>v</i><sub>ℓ</sub> = <i>m g</i>/<i>k</i>.',`Une autre bille, poussée d’Archimède négligée : <span style="white-space:nowrap">${vl} = 3,0 ${u1}</span>, <span style="white-space:nowrap"><i>g</i> = ${G} ${u2}</span>.`,{t:'τ = ?',fort:true}],
   deriv:[{tex:tx`\dfrac{v_\ell}{\tau}=\dfrac{mg/k}{m/k}`,alt:'v_ℓ/τ = (m g/k) / (m/k)',r:'On divise les deux formules.'}],
   verifie:{...VF([
     ['0,30 s',true,'Oui : <i>v</i><sub>ℓ</sub>/τ = <i>g</i>, donc τ = 3,0/10.'],
@@ -259,9 +259,9 @@ const STEPS=[
     ['Comparer les <i>v</i><sub>ℓ</sub> de deux billes de même taille, l’une deux fois plus lourde',true,'Oui : même taille, donc même <i>k</i>. Si la masse double, avec <i>k v</i>, <i>v</i><sub>ℓ</sub> double ; avec <i>k v</i><sup>2</sup>, elle est multipliée par √2.'],
     ['Mesurer la <i>v</i><sub>ℓ</sub> d’une seule de ces billes, puis recommencer avec soin',false,'Un seul nombre : chaque modèle trouve un <i>k</i> qui le donne. Il faut deux mesures.','Avec un seul nombre, peux-tu rejeter un des deux modèles ?'],
     ['Comparer les <i>v</i><sub>ℓ</sub> d’une même bille, lâchée de deux hauteurs différentes',false,'La vitesse limite ne dépend pas de la hauteur de départ, quel que soit le modèle.','La hauteur de départ change-t-elle la vitesse limite ?']])}},
-{cle:'trop-vite',beat:4,scene:'courbe',set:{jeu:'entree',tit:'Trop vite à l’entrée',sub:`elle entre à ${n(V_ENTREE,1)},0 m·s^{−1}`,real:0},sujet:'une vitesse plus grande que v_ℓ',
+{cle:'trop-vite',beat:4,scene:'courbe',set:{jeu:'entree',tit:'Trop vite à l’entrée',sub:`elle entre à ${n(V_ENTREE,1)},0 m·s^{−1}`,real:0,bil:0},sujet:'une vitesse plus grande que v_ℓ',
   text:[`La bille de 50 g entre dans le fluide à ${n(V_ENTREE,1)},0 ${u1} ; sa vitesse limite est ${n(VL,1)},0 ${u1}.`,{t:'Son accélération est dirigée…',fort:true}],
-  pari:{reveal:[{p:{real:1},d:2400}],...BET([
+  pari:{reveal:[{p:{bil:1},d:900},{p:{real:1},d:2600}],...BET([
     ['vers le bas','Le frottement est alors plus grand que le poids : la somme pointe vers le haut.'],
     ['vers le haut','Oui : <i>f</i> dépasse <i>P</i>, la somme pointe vers le haut.',1],
     ['nulle part : elle est nulle','Elle est nulle quand <i>v</i> = <i>v</i><sub>ℓ</sub>. Ici <i>v</i> vaut le double.']]),
@@ -442,7 +442,9 @@ const mots={
 /* ---------- la fin ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].vrai;};
 function profileHTML(){
-  const {phrase}=ctx.bilan();
+  let {phrase}=ctx.bilan();
+  // en SVT, le reste de la leçon n'est pas au programme : on ne le compte pas comme « pas encore fait »
+  if(svt())phrase=phrase.replace(/ \(\d+ pas encore faites?\)/,'').replace(/aux \d+ questions de cette leçon/,'aux questions de cette partie');
   const P=svt()?[[ctx.juste('definition'),'la chute libre vaut aussi en montant','les exercices sans air'],[ctx.juste('ed-libre'),'la composante du poids suit l’axe','les exercices sans air'],[ctx.juste('axe-bas'),'les signes suivent l’axe','les exercices sans air']]:[[ctx.juste('rappel'),'une vitesse limite se calcule avec m en kilogrammes','l’exercice 3'],[ctx.juste('euler-a'),'a se recalcule à chaque ligne d’Euler','l’exercice 6'],[ctx.juste('bac24-rho'),'le « 1 − » d’Archimède','l’exercice 5'],[ctx.juste('axe-bas'),'les signes suivent l’axe','l’exercice 4']];
   const rows=P.map(([ok,t,ex])=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${t}${ok===false?` : refais ${ex}`:''}</li>`).join('');
   const bets=[];const a=bet('apollo-pari');if(a!=null)bets.push(a?'tu savais que la masse ne change rien sans air':'sans air, la masse ne change rien, contrairement à ton pari');

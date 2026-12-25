@@ -23,7 +23,7 @@ export function scenesB(ctx, O, D) {
   };
 
   scene("courbe", {
-    p: { jeu: "trace", tit: "", sub: "", real: 0, pal: 0, tan: 0, five: 0, lect: 0, av: 0, m: BILLE.m, k: BILLE.k, n: 0, dt: 0.05, ex: 0, un: 0, demi: 0 },
+    p: { jeu: "trace", tit: "", sub: "", real: 0, pal: 0, tan: 0, five: 0, lect: 0, av: 0, m: BILLE.m, k: BILLE.k, n: 0, dt: 0.05, ex: 0, un: 0, demi: 0, bil: 0 },
     build(g) {
       this.ti = titre(g, "", "");
       this.rep = E("g", {}, g);
@@ -38,8 +38,10 @@ export function scenesB(ctx, O, D) {
       /* la bille qui entre trop vite, à côté de sa courbe */
       this.bil = E("g", {}, g);
       E("circle", { cx: 200, cy: 390, r: 22, class: "s-ink" }, this.bil);
-      fleche(this.bil, "ink", 6).set(200, 390, 200, 470); fleche(this.bil, "a", 6).set(200, 368, 200, 208); fleche(this.bil, "a", 7).set(262, 440, 262, 340);
-      fx(this.bil, 216, 468, "*P⃗*", "t-cle s-ink"); fx(this.bil, 216, 232, "*f⃗*", "t-cle s-a"); fx(this.bil, 278, 372, "*a⃗*", "t-cle s-a");
+      // les deux forces partent des bords de la bille ; f⃗ et a⃗ suivent la courbe (render)
+      fleche(this.bil, "ink", 6).set(200, 412, 200, 492); this.bf = fleche(this.bil, "a", 6); this.ba = fleche(this.bil, "a", 7);
+      fx(this.bil, 216, 490, "*P⃗*", "t-cle s-ink"); this.blf = fx(this.bil, 216, 0, "*f⃗*", "t-cle s-a"); this.bla = fx(this.bil, 278, 0, "*a⃗*", "t-cle s-a");
+      this.bet = fx(this.bil, 220, 560, "", "t-lab s-ink", "middle");
       this.zone = E("rect", { x: 160, y: 140, width: 780, height: 460, class: "cv-zone" }, g);
       this.zone.style.pointerEvents = "none";
       this.key = ""; this.vals = null;
@@ -48,7 +50,14 @@ export function scenesB(ctx, O, D) {
       const p = this.p, j = p.jeu, J = JEUX[j];
       const demi = j === "euler" && p.demi > 0.5;
       this.ti.set(p.tit, demi ? "pas de 0,025 s (en gris : 0,05 s)" : p.sub);
-      show(this.bil, j === "entree" ? p.real : 0);
+      show(this.bil, j === "entree" ? p.bil : 0);
+      if (j === "entree") {
+        const o = { ...BILLE, v0: V_ENTREE }, v = vF(T_COURBE * p.real, o);
+        const Lf = 80 * ((o.k * v) / (o.m * G)), La = 10 * ((o.k / o.m) * v - G); // 80 px pour le poids
+        this.bf.set(200, 368, 200, 368 - Lf); this.ba.set(262, 440, 262, 440 - La);
+        this.blf.setAttribute("y", 368 - Lf + 24); this.bla.setAttribute("y", 440 - La / 2 + 8); this.bla.style.opacity = La >= 6 ? 1 : 0;
+        setFx(this.bet, p.real < 0.02 ? "à l’entrée" : p.real > 0.98 ? "à la fin : *a* = 0" : "en ralentissant");
+      }
       if (this.key !== j) { this.key = j; this.R = repere(this.rep, { boite: [j === "entree" ? 400 : 160, 160, 930, 590], ...J }); }
       const { X, Y } = this.R, xmax = J.x[1];
       let c0 = "", c1 = "", c2 = "", pal = "", tn = "", five = "", lpal = null, ltan = null;

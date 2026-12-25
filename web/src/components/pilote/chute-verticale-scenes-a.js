@@ -176,9 +176,10 @@ export function scenesA(ctx, O, D, FIN) {
       const F = 240; // px par newton
       const v = balle ? vLibre(Math.min(t, tmax)) : vF(t, o); // vers le haut pour la balle, vers le bas dans le fluide
       const P = p.m * G * F, f = p.k * v * F, A = p.q * P;
-      // vers le haut, la flèche part du bord de la bille : petite, elle reste visible
+      // dans le fluide, chaque force part d'un bord de la bille (le haut vers le haut, le bas vers le bas) : deux forces
+      // égales se voient égales, et une petite reste visible
       const up = (fl, lab, L, dx, on, sens = -1, lx = 14) => {
-        const y0 = sens < 0 && fluide ? y - 22 : y;
+        const y0 = fluide ? y + sens * 22 : y;
         fl.set(bx + dx, y0, bx + dx, y0 + sens * L, on);
         lab.setAttribute("x", bx + dx + lx); lab.setAttribute("y", y0 + sens * L + (sens > 0 ? -4 : 12));
         lab.style.opacity = on > 0.5 && L >= 6 ? 1 : 0;
@@ -198,7 +199,9 @@ export function scenesA(ctx, O, D, FIN) {
       poser(this.memL, bx + 112, y - L0 / 2, bx + 112, y + L0 / 2);
       this.memT.setAttribute("x", bx + 124); this.memT.setAttribute("y", y - L0 / 2 + 6);
       show(this.memG, p.mem);
-      this.date.setAttribute("x", cx); setFx(this.date, "");
+      this.date.setAttribute("x", cx);
+      // à mi-hauteur (vitesse limite), la descente montrée s'arrête au bout de trois secondes : on le dit
+      setFx(this.date, p.mid > 0.5 && p.u > 0.999 ? "image arrêtée : la bille, elle, continue" : "");
       /* la courbe */
       if (!gr) return;
       const vz = balle, key = vz ? "vz" : `v${p.ymax.toFixed(1)}`;
