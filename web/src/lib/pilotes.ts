@@ -83,6 +83,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "biometrie", matiere: "svt", chapitre: "genetique-populations", titre: "La biométrie (SM-A)", filieres: ["sm-a"] },
   { cle: "genetique-populations", matiere: "svt", chapitre: "genetique-populations", titre: "L’équilibre de Hardy-Weinberg", filieres: ["svt", "sm-a"] },
   { cle: "immunite-soi", matiere: "svt", chapitre: "soi-non-soi", titre: "Le soi, le non-soi et la première défense", filieres: ["svt"] },
+  { cle: "immunite-reponse", matiere: "svt", chapitre: "moyens-de-defense", titre: "La réponse immunitaire spécifique", filieres: ["svt"] },
   { cle: "dechets", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les ordures ménagères", filieres: ["pc"] },
   { cle: "eaux", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les eaux polluées et ce qui s’y accumule", filieres: ["pc"] },
   { cle: "climat", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "L’air, le climat et l’énergie nucléaire", filieres: ["pc"] },

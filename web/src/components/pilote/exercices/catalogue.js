@@ -61,6 +61,7 @@ import { EXERCICES as energieRessort } from "./energie-ressort.js";
 import { EXERCICES as rotation } from "./rotation.js";
 import { EXERCICES as atome } from "./atome.js";
 import { EXERCICES as immuniteSoi } from "./immunite-soi.js";
+import { EXERCICES as immuniteReponse } from "./immunite-reponse.js";
 import { EXERCICES as pendules } from "./pendules.js";
 import { EXERCICES as dechets } from "./dechets.js";
 import { EXERCICES as arithmetiqueBezout } from "./arithmetique-bezout.js";
@@ -124,6 +125,7 @@ export const CATALOGUE = {
   rotation,
   atome,
   "immunite-soi": immuniteSoi,
+  "immunite-reponse": immuniteReponse,
   pendules,
   dechets,
   "arithmetique-bezout": arithmetiqueBezout,

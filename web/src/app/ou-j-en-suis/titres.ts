@@ -55,6 +55,7 @@ export const TITRES_LECONS: Record<string, string> = {
   rotation: "La rotation",
   atome: "L’atome et Newton",
   "immunite-soi": "Le soi, le non-soi et la première défense",
+  "immunite-reponse": "La réponse immunitaire spécifique",
   pendules: "Les pendules",
   dechets: "Les ordures ménagères",
   "arithmetique-bezout": "Diviser, Bézout, Gauss",
