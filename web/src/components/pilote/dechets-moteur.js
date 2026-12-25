@@ -40,6 +40,9 @@ const Q18 = {
 };
 const Q22 = "2. <b>En vous basant</b> sur les documents 2 et 3, <b>comparez</b> la concentration en métaux lourds dans les lixiviats dans les deux décharges et <b>expliquez</b> la composition de lixiviat de la décharge de Marrakech. <b>(1.5pt)</b>";
 const DOC3 = "Le tannage est la transformation de la peau animale en cuir en utilisant des produits chimiques. C’est une activité importante dans la ville de Marrakech. 70% à 80% du cuir est produit par le procédé de tannage au chrome. Vue la complexité de la transformation de la peau animale en cuir, les artisans utilisent plusieurs éléments chimiques (Zn, Cu, Ni, As …). Cette activité rejette une quantité importante de déchets solides qui sont stockés dans la décharge publique de Marrakech.";
+// 2024 rattrapage (Sciences Physiques), exercice 3, question 3
+const Q24 = "3. En se basant sur le document 3 et les données précédentes, <b>déterminer</b> l’importance de ce traitement dans la diminution des impacts des margines sur l’environnement et sur l’économie. <b>(1pt)</b>";
+const M24 = ["« […] une quantité non négligeable de déchets riches en matières organiques et en composés azotés et phosphatés comme les margines, que les huileries (unités industrielles d’extraction de l’huile d’olive) déversent directement dans le milieu environnant […] »", "« Remarque : l’électrocoagulation est une technique de traitement des margines, qui utilise le courant électrique pour coaguler et précipiter les substances organiques. »"];
 const volet = (t, d) => ty(`<details class="detail"><summary>${t}</summary>${d}</details>`);
 
 /** les mots à définition, dans ce qu'un contrôle écrit lui-même (le noyau le fait pour les textes d'une étape) */
@@ -276,6 +279,16 @@ const STEPS = [
     ["Un liquide issu de l’eau qui traverse les déchets, chargé de polluants", true, "Oui : ce que c’est, d’où ça vient, ce que ça contient."],
     ["Un liquide très sale et toxique, qu’on trouve sous toutes les décharges", false, "C’est une description. Il manque d’où il vient : l’eau qui traverse.", "Comment ce liquide se forme-t-il ?"],
     ["Un gaz issu de la fermentation des déchets, chargé en méthane", false, "Tu as défini le biogaz. Le lixiviat est un liquide.", "Pense à la pluie sur la décharge."]]) } },
+{ cle: "bac-redige", beat: 4, scene: "schema", cadreToile: [10, 118, 970, 465], tag: "Sciences Physiques, 2024 rattrapage", set: { ...K0, jeu: "margines", ti: "", su: "" }, sujet: "l’intérêt d’un traitement des margines", html: () => question(Q24) + ty(`<p class="de-src">Ce que dit le sujet :</p>${cite(M24[0], M24[1])}<p class="de-src">Ce qu’on a trouvé avant :</p><ul><li>Après les rejets, les algues et les bactéries se multiplient dans les eaux du barrage Sahla : c’est l’eutrophisation.</li><li>À la station de M’kansa, l’eau polluée demande plus de réactifs. Produire un mètre cube d’eau potable coûte environ 5,12 Dh, au lieu de 0,87 Dh.</li></ul>`),
+  text: ["Les margines sont les déchets liquides des huileries d’olive. Le schéma, tiré du document 3, montre un traitement et ce qui en sort.", { t: "Rédige ta réponse : deux idées pour l’environnement, deux pour l’économie.", fort: true }],
+  redige: { sur: 1, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
+    indices: ["Pars de chaque sortie du schéma. Pour chacune, demande-toi ce qu’elle évite, ou ce qu’elle remplace.", "Relie aussi l’eau traitée aux deux résultats trouvés avant : le barrage, et le prix de l’eau."],
+    lignes: [
+      { t: "Environnement. J’ai écrit une idée juste : moins de polluants dans l’eau, ou moins de risque d’eutrophisation, ou moins de pollution par les engrais chimiques.", p: 0.25 },
+      { t: "Environnement. J’en ai écrit une deuxième de cette liste.", p: 0.25 },
+      { t: "Économie. J’ai écrit une idée juste : moins de réactifs, donc une eau potable moins chère ; ou le méthane réduit la facture d’énergie ; ou le fertilisant réduit les dépenses en engrais.", p: 0.25 },
+      { t: "Économie. J’en ai écrit une deuxième de cette liste.", p: 0.25 }],
+    note: "Le corrigé donne 0,5 pt à l’environnement et 0,5 pt à l’économie, et accepte deux idées pour chacun. Nous comptons 0,25 pt par idée." } },
 
 /* ===== 5. bilan ===== */
 { cle: "fin", beat: 5, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],

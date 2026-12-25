@@ -2,7 +2,7 @@
 // @ts-nocheck
 /**
  * Scènes de « Le gaz du marais », seconde moitié. Des copies adaptées de respiration-fermentation (`schema`, `bac`, `end`) :
- *   · `schema` : des blocs et des liaisons ; le jeu choisit le dessin : `four`, `sacs`, `tas`, `relier`, `decharge`, `aeration` ;
+ *   · `schema` : des blocs et des liaisons ; le jeu choisit le dessin : `four`, `sacs`, `tas`, `relier`, `decharge`, `aeration`, `margines` ;
  *   · `feuille` : une feuille où des lignes s'écrivent (`page`, `n`) : un item, une définition ;
  *   · `end` : le bilan. Des schémas : ni échelle, ni quantité.
  */
@@ -86,6 +86,15 @@ export function scenesB(ctx, O) {
       ax((q) => { const Q = graine(6); for (let i = 0; i < 30; i++) E("ellipse", { cx: f1(620 + Q() * 200), cy: f1(316 + Q() * 140), rx: 7, ry: 4, class: "s-a" }, q); });
       G.insertBefore(AX[2], AX[1]); // les microbes passent derrière les bulles : « O₂ » se lit
       ax(() => {}); ax((q) => { fx(q, 720, 622, "DBO₅ en baisse", "de-l s-a", "middle", 26); });
+      /* le document 3 de 2024 : le traitement des margines, et ce qui en sort */
+      G = J("margines");
+      const bo = (x, y, w, h, t, max, k = "s-bg k-dim") => { re(G, x - w / 2, y - h / 2, w, h, k, { rx: 8, "stroke-width": 3 }); etq(G, x, y + 8, t, max, "de-l s-ink"); };
+      bo(130, 180, 220, 96, "margines", 16); fl(G, 246, 180, 306, 180); bo(490, 180, 360, 96, "électrocoagulation", 20); fl(G, 676, 180, 736, 180); bo(850, 180, 220, 96, "décantation", 16);
+      fl(G, 870, 232, 870, 296); bo(850, 350, 220, 96, "boues organiques", 9);
+      fl(G, 870, 402, 870, 468); bo(850, 522, 220, 96, "fertilisant organique", 12, "s-bg k-a");
+      pt(G, "M790 230 L790 262 L400 262", "k-dim nofill", 3); fl(G, 400, 262, 400, 296); fx(G, 420, 290, "eau", "de-l s-ink", "start", 25);
+      bo(400, 350, 300, 96, "cuve fermée", 16); fl(G, 320, 402, 220, 468); fl(G, 460, 402, 540, 468);
+      bo(180, 522, 290, 96, "récupération du méthane", 14, "s-bg k-a"); bo(545, 522, 290, 96, "rejet des eaux traitées", 14, "s-bg k-a");
     },
     render() {
       const p = this.p; this.T.set(p.ti, p.su);
