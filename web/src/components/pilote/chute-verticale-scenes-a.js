@@ -248,7 +248,7 @@ export function scenesA(ctx, O, D, FIN) {
   scene("note", {
     p: { c: "chariot", n: 0, hl: 0 },
     build(g) {
-      this.ti = titre(g, "", "");
+      this.ti = titre(g, "", "", 98);
       this.z = E("g", {}, g);
       this.cle = "";
     },

@@ -17,7 +17,7 @@
  "chute-verticale": {
   "partie": "01 — L’énigme",
   "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une goutte de pluie tombe d’un nuage, à 1500 m. Elle tombe depuis longtemps.</p><p class=\"say fort\" data-a=\"-1\">Entre 500 m d’altitude et le sol, sa vitesse…</p></div>"
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une goutte de pluie tombe d’un nuage, à 1500&nbsp;m. Elle tombe depuis longtemps.</p><p class=\"say fort\" data-a=\"-1\">Entre 500&nbsp;m d’altitude et le sol, sa vitesse…</p></div>"
  },
  "cinetique": {
   "partie": "01 — L’énigme",

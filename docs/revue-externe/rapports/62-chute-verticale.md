@@ -314,11 +314,17 @@ question dit « À l'entrée ». Test ajouté : `web/scripts/test-chute-vertical
 - Deux scènes propres à la leçon (`chute`, `courbe`), pour ne pas modifier les fichiers des autres leçons.
 - Réponse écrite : PC 2022 N, question 4 (0,75 point). Pas de carte métier : aucune source ouverte.
 
+## Relecture finale, après la fusion de la base (Next 15.5, React 19)
+
+Les 44 étapes regardées à 360x800, `bac-redige` avant et après « comparer », en clair et en sombre. Corrigé :
+
+- **bac23-euler** : l'étape dit maintenant que le frottement n'agit que dès le retour en O.
+- **bac-redige** : au téléphone, titre et sous-titre de la carte presque collés une fois la réponse affichée ; deux égalités
+  du barème coupées en fin de ligne.
+
 ## Non corrigé
 
 - **rappel** : la carte des deux modèles reste affichée ; elle n'aide pas la question.
-- **bac23-euler** : l'étape ne dit pas que le frottement n'agit qu'à partir du passage en O ; elle dit seulement, après la réponse, que
-  la balle ralentit vers 6,7 m·s⁻¹.
 - **Exercices** (à discuter 7 à 12) : niveau de l'exercice 6, unités et arrondis des exercices 5 à 7, question de régime à l'exercice 3,
   piège −H à l'exercice 1. Les masses volumiques de l'exercice 5 ont été ramenées entre 800 et 1800 kg·m⁻³.
 - Flèche des vecteurs serrée contre les capitales : elle vient de l'outil commun.

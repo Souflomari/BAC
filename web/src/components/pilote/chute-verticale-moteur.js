@@ -30,7 +30,7 @@ const tx=String.raw;
 const B=outilsMvt(ctx);
 const O={...B,
   fx:(p,x,y,s,c,a)=>{const t=B.fx(p,x,y,'',c,a);B.setFx(t,s);return t;},
-  titre:(g,t,s)=>{const T=O.fx(g,500,64,t||'','t-titre s-ink','middle'),S=O.fx(g,500,92,s||'','t-sous','middle');return {set(a,b){B.setFx(T,a||'');B.setFx(S,b||'');}};}};
+  titre:(g,t,s,y=92)=>{const T=O.fx(g,500,64,t||'','t-titre s-ink','middle'),S=O.fx(g,500,y,s||'','t-sous','middle');return {set(a,b){B.setFx(T,a||'');B.setFx(S,b||'');}};}};
 const D=dessin(ctx,O);
 
 /* ---------- les nombres écrits ---------- */
@@ -340,7 +340,7 @@ const STEPS=[
     [`${n(BAC18.a3*BAC18.dt,3)} ${u1}`,false,'C’est la vitesse gagnée : ajoute-la à 0,126.','La vitesse repart-elle de zéro ?']]),
     apres:{html:`<p class="small">Le pas : ${n(BAC18.dt,3)} s. La ligne suivante, ${n(BAC18.v5,3)}, confirme.</p>`}}},
 {cle:'bac23-euler',beat:6,scene:'note',tag:'PC 2023 · session normale',set:{c:'pc23e'},sujet:'Euler à l’envers',
-  text:[`Balle de 80 g, axe vers le haut, <i>f⃗</i> = −λ<i>v⃗</i>. L’équation : d<i>v<sub>z</sub></i>/d<i>t</i> = −<i>g</i> − <i>v<sub>z</sub></i>/τ, avec τ = <i>m</i>/λ = ${n(BAC23.tau,3)} s.`,`« l’accélération du mouvement à l’instant t<sub>i−1</sub> est a<sub>i−1</sub> = 5 m.s⁻² »`,{t:'<i>v<sub>z</sub></i>(t<sub>i−1</sub>) = ?',fort:true}],
+  text:[`Balle de 80 g, axe vers le haut. Dès qu’elle repasse par O, un frottement agit : <i>f⃗</i> = −λ<i>v⃗</i>. L’équation : d<i>v<sub>z</sub></i>/d<i>t</i> = −<i>g</i> − <i>v<sub>z</sub></i>/τ, avec τ = <i>m</i>/λ = ${n(BAC23.tau,3)} s.`,`« l’accélération du mouvement à l’instant t<sub>i−1</sub> est a<sub>i−1</sub> = 5 m.s⁻² »`,{t:'<i>v<sub>z</sub></i>(t<sub>i−1</sub>) = ?',fort:true}],
   verifie:{...VF([
     [`−${n(-BAC23.vavant,0)} ${u1}`,true,'Oui : <i>v<sub>z</sub></i> = −(<i>a</i> + <i>g</i>) τ.'],
     [`−${n(BAC23.a*BAC23.tau,1)} ${u1}`,false,'<i>g</i> est resté de côté : <i>a</i> = −<i>g</i> − <i>v<sub>z</sub></i>/τ.','Reporte les deux termes de droite de l’équation.'],
@@ -352,8 +352,8 @@ const STEPS=[
     indices:['Que vaut d<i>v</i>/d<i>t</i> quand la vitesse ne change plus ? Reporte-le dans l’équation.','Isole ρ<sub>r</sub> : passe le 1 de l’autre côté, puis multiplie par ρ<sub>a</sub>.'],
     lignes:[
       {t:'J’ai écrit qu’en régime permanent d<i>v</i>/d<i>t</i> = 0 : <i>V</i><sub>ℓ</sub>/τ = <i>g</i>(1 − ρ<sub>r</sub>/ρ<sub>a</sub>).',p:0.25},
-      {t:'J’ai l’expression littérale : ρ<sub>r</sub> = ρ<sub>a</sub> (1 − <span style="white-space:nowrap"><i>V</i><sub>ℓ</sub>/(<i>g</i> τ)</span>).',p:0.25},
-      {t:`J’ai la valeur avec son unité : ρ<sub>r</sub> ≈ ${n(BAC22.rhoR,0)} kg·m<sup>−3</sup> (ou 0,94 g·cm<sup>−3</sup>).`,p:0.25}],
+      {t:'J’ai l’expression littérale : <span style="white-space:nowrap">ρ<sub>r</sub> = ρ<sub>a</sub> (1 − <i>V</i><sub>ℓ</sub>/(<i>g</i> τ))</span>.',p:0.25},
+      {t:`J’ai la valeur avec son unité : <span style="white-space:nowrap">ρ<sub>r</sub> ≈ ${n(BAC22.rhoR,0)} kg·m<sup>−3</sup></span> (ou 0,94 g·cm<sup>−3</sup>).`,p:0.25}],
     note:'Le sujet compte 0,75 point ; le partage ligne par ligne est le nôtre. Une autre méthode juste compte aussi.'}},
 
 /* ===== 7. bilan ===== */
