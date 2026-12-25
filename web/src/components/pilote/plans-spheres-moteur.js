@@ -115,7 +115,7 @@ return monterLecon(root, (ctx) => {
     /* ===== 0. L'orange ===== */
     { cle: "orange", beat: 0, scene: "tranche", set: T({ tit: "Une orange de 5 cm de rayon" }), seq: [{ p: { cout: 1 }, d: 900, w: 400 }],
       text: ["Une orange bien ronde a 5 cm de rayon.", "Tu la coupes à 3 cm de son centre."],
-      pari: { label: "Quel est le rayon de la tranche ?", tranche: "coupe", ...BET([
+      pari: { label: "Quel est le rayon de la tranche\u202f?", tranche: "coupe", ...BET([
         ["2 cm", "Garde ton idée : un triangle la vérifiera."],
         ["4 cm", "Garde ton idée : un triangle la vérifiera.", 1],
         ["5 cm", "Garde ton idée : un triangle la vérifiera."],

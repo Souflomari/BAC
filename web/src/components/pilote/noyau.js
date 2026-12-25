@@ -594,9 +594,12 @@ const beatEls=BEATS.map((b,k)=>{const n=STEPS.filter(s=>s.beat===k).length,btn=d
 // sur leur propre ligne, noms entiers (vu à 1280 px dans 26 leçons). La marge évite de basculer quand la partie en
 // cours, en gras, s'élargit
 function rangerBarre(){const b=$('.pilote-barre'),z=$('#beats');b.classList.remove('serre','deux-lignes');if(innerWidth<900)return;
-  const large=beatEls.reduce((n,e)=>{const r=document.createRange();r.selectNodeContents(e.firstElementChild);return n+r.getBoundingClientRect().width;},0)+8*(beatEls.length-1)+14;
+  const large=beatEls.reduce((n,e)=>{const r=document.createRange();r.selectNodeContents(e.firstElementChild);return n+r.getBoundingClientRect().width;},0)+(parseFloat(getComputedStyle(z).columnGap)||0)*(beatEls.length-1)+14;
   for(const c of ['serre','deux-lignes']){if(z.clientWidth>=large)return;b.classList.add(c);}}
-rangerBarre();window.addEventListener('resize',rangerBarre);if(document.fonts)document.fonts.ready.then(rangerBarre);
+rangerBarre();if(document.fonts)document.fonts.ready.then(rangerBarre);
+// la largeur de la barre elle-même, pas « resize » : l'événement peut précéder la mise en page (vu de 1440 à 1920 px)
+let largeurBarre=0;const obsBarre=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{const l=$('.pilote-barre').offsetWidth;if(l!==largeurBarre){largeurBarre=l;rangerBarre();}}):null;
+if(obsBarre)obsBarre.observe($('.pilote-barre'));else window.addEventListener('resize',rangerBarre);
 /* ---------- la reprise ----------
    Un rechargement, un onglet fermé, un téléphone qui s'éteint : l'élève retrouve son étape et
    ses réponses (sur cet appareil seulement, dans le stockage local ; rien n'est envoyé).
@@ -665,7 +668,7 @@ window.addEventListener('hashchange',surAncre);
 return function demonter(){
   run++;enScene=null;cancelAnimationFrame(rafC);window.removeEventListener('keydown',surTouche);window.removeEventListener('hashchange',surAncre);root.removeEventListener('click',surClic);
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
-  window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);window.removeEventListener('resize',surTaille);window.removeEventListener('resize',rangerBarre);if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
+  window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);window.removeEventListener('resize',surTaille);window.removeEventListener('resize',rangerBarre);if(obsBarre)obsBarre.disconnect();if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
   $('#next').removeEventListener('click',next);$('#prev').removeEventListener('click',surRetour);
   $('#voice').removeEventListener('click',surVoix);$('#why').removeEventListener('click',surPourquoi);btRejouer.forEach(b=>b.removeEventListener('click',rejouer));
   beatEls.forEach(b=>b.remove());while(svg.firstChild)svg.removeChild(svg.firstChild);

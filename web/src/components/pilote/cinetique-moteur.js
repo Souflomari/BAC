@@ -156,7 +156,7 @@ return monterLecon(root, (ctx) => {
     { cle: "horloge", beat: 0, scene: "solution", tag: "années 1860 · Harcourt et Esson", set: SO({ jeu: "horloge", bl: 1 }),
       text: ["Harcourt et Esson mélangent de l’eau oxygénée, des ions iodure et un acide. Le diiode qui se forme bleuit l’empois.", "Une goutte de thiosulfate détruit aussitôt une quantité fixe de diiode : le bleu disparaît, puis revient. Ils ajoutent chaque fois la même goutte."],
       pari: {
-        label: "La durée avant le bleu suivant, comparée à la première :",
+        label: "La durée avant le bleu suivant, comparée à la première\u202f:",
         reveal: [...barres, { p: { fin: 1 }, d: 500 }],
         ...BET([
           ["la même", "Si la réaction gardait son rythme, oui. Elle ne le garde pas : chaque goutte attend plus longtemps que la précédente."],

@@ -114,7 +114,7 @@ return monterLecon(root, (ctx) => {
     /* ===== 0. Trois points ===== */
     { cle: "tabouret", beat: 0, scene: "dresse", set: SOL({ dc: "tab", tit: "Un sol bosselé" }),
       text: ["Boiter, c’est avoir un pied en l’air.", "Sur ce sol bosselé, la chaise à quatre pieds boite. On va poser un tabouret à trois pieds."],
-      pari: { label: "Que fera le tabouret ?", ...BET([
+      pari: { label: "Que fera le tabouret\u202f?", ...BET([
         ["Il boitera, à certains endroits", "Trois bouts de pied sont toujours dans un même plan. On trouve une position où aucun ne reste en l’air."],
         ["Il ne boitera à aucun endroit", "Oui : trois points non alignés sont dans un plan, et un seul.", 1],
         ["Il boitera si ses pieds sont inégaux", "Des pieds inégaux le font pencher, pas boiter."],

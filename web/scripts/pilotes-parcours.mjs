@@ -145,7 +145,8 @@ for (const nom of PILOTES) {
   // largeurs intermédiaires (G-01-014) : la barre des parties ne doit pas se tronquer en interne
   for (const w of [900, 1024, 1100, 1280, 1440, 1920]) {
     await page.setViewportSize({ width: w, height: 800 });
-    await page.waitForTimeout(40);
+    // deux images : la page a reçu « resize » et redessiné, même sur une machine chargée
+    await page.evaluate(() => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f, 40)))));
     const bar = await page.evaluate(() => {
       const b = document.querySelector("#beats");
       const barre = document.querySelector(".pilote-barre");
