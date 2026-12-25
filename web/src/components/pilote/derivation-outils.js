@@ -19,7 +19,7 @@
  * Capacités du cadre 2025 : docs/referentiel/maths-sexp.yaml (1.2.5-1.2.10, 1.2.12, 1.2.13, 1.2.22)
  * et maths-sm.yaml (1.3.1-1.3.6, 1.3.16).
  */
-import { fr, ent, M, NB, outilsScene } from "./exponentielle-outils";
+import { fr, ent, M, NB, outilsScene } from "./exponentielle-outils.js";
 export { fr, ent, M, NB, outilsScene };
 
 /** un nombre pour KaTeX : 2{,}5 */
