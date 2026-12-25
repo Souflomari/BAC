@@ -335,7 +335,7 @@ const STEPS = [
   text: ["Un vrai sujet, mot pour mot. Dans les trois milieux, les myofibrilles sont d’abord relâchées.", { t: "Quelle copie a tous les points ?", fort: true }],
   html: () => CITE(`${S20}, question 1.`, "NB : - Salyrgan : une substance qui bloque l’hydrolyse de l’ATP.", "- EGTA : un chélateur qui fixe les ions Ca⁺⁺ et inhibe leur action.", "1. En se basant sur le document 1, <b>dégager</b> les conditions nécessaires à la contraction musculaire. <b>Justifier</b> votre réponse. (1.5 pt)"),
   pari: { label: "Réponds", apres: { html: "Le corrigé officiel : 0,25 point pour chaque condition, 0,5 point pour chaque justification. Une condition sans son milieu perd les deux tiers des points." }, ...VF([
-    ["le Ca⁺⁺ : sans son action (3), rien. L’hydrolyse de l’ATP : bloquée (2), rien", true, "Oui : deux conditions, et pour chacune le milieu où elle manque."],
+    ["le Ca⁺⁺ : sans son action (3), rien. Un ATP hydrolysé : s’il ne l’est pas (2), rien", true, "Oui : deux conditions, et pour chacune le milieu où elle manque."],
     ["le Ca⁺⁺ et la présence d’ATP : quand les deux sont là (1), il y a contraction", false, "Tu as retenu la présence de l’ATP. Le milieu 2 en contient aussi, et rien ne se passe : ce qui manque, c’est son hydrolyse.", "Le milieu 2 contient-il de l’ATP ? Que lui manque-t-il alors ?"],
     ["le Ca⁺⁺ seulement : sans son action (3), il n’y a pas de contraction", false, "Tu as lu un seul des deux milieux bloqués. Le milieu 2 donne la seconde condition : l’hydrolyse de l’ATP.", "Combien de milieux restent sans contraction, et que manque-t-il dans chacun ?"]]) } },
 { cle: "bac-redige", beat: 8, scene: "labo", set: LA({ ph: 1, ca: 1, tit: "Document 2", sub: "" }), sujet: "expliquer la courbe de tension, phase par phase",
@@ -381,10 +381,10 @@ const STEPS = [
 
 /* ===== 9. bilan ===== */
 { cle: "metier", beat: 9, scene: "metier", set: { n: 0 }, seq: [{ p: { n: 1 }, d: 1100, w: 300 }], sujet: "et après le bac",
-  text: ["Et après le bac ? Ton pouce envoyait un message au muscle. À l’hôpital, on peut écouter ce message.", "Au CHU Hassan II de Fès, des médecins posent de fines aiguilles dans un muscle et lisent ses signaux électriques : c’est l’électromyogramme. Il aide à savoir si une faiblesse vient du muscle ou du nerf.", { t: "Le myographe lit la force ; lui, il lit l’électricité.", fort: true }],
+  text: ["Et après le bac ? Ton pouce envoyait un message au muscle. À l’hôpital, on peut écouter ce message.", "Au CHU Hassan II de Fès, des médecins posent de fines aiguilles dans un muscle et lisent ses signaux électriques : c’est l’électromyogramme. Il aide à savoir si une faiblesse vient du muscle ou du nerf."],
   html: () => '<p class="small">D’après une thèse de médecine de Fès, n° 008/22 (2022), sur les maladies neuromusculaires d’origine génétique.</p>' },
 { cle: "fin", beat: 9, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3600, w: 300 }], sujet: "le bilan",
-  text: ["Tu as commandé un muscle, puis tu es descendu jusqu’à la tête de myosine qui le fait tirer."], html: () => finHTML() },
+  text: ["Tu as commandé un muscle, puis tu as cherché, étage par étage, la tête de myosine qui le fait tirer."], html: () => finHTML() },
 
 ];
 // le besoin et les états de chaque geste : tout ce que l'élève peut atteindre est déclaré
