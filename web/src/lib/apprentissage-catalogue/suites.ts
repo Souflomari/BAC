@@ -30,11 +30,11 @@ export const SUITES: CatalogueLecon = {
   lecon: "suites",
   matiere: "maths",
   signature:
-    "savoir,sav-rappel,comprime,deuxieme-jour,plateau,jours,questions,machine,premiere-marche,escalier,ou-vont,point-fixe,depart,u0-curseur,pas-assez,dominos,heredite-debut,heredite,init-oubliee,v-recurrence,difference,depart-mono,spirale,rappel,theoreme,majorant-3,bornee-oscille,pas-retrecissent,continuite,limite-dose,piege-2u,sans-point-fixe,v-lim-composee,geo-exp,malthus,retour-plafond,retour-vn,retour-formule,retour-jours,retour-dose,bac,bac-heredite,bac-mono,bac-lim,bac-copie,bac-2,bac-2-mono,bac-2-lim,bac-2-cite,q1,q2,q3,fin",
+    "comprime,deuxieme-jour,plateau,jours,questions,savoir,sav-rappel,machine,premiere-marche,escalier,ou-vont,point-fixe,depart,u0-curseur,pas-assez,dominos,heredite-debut,heredite,init-oubliee,v-recurrence,difference,depart-mono,spirale,rappel,theoreme,majorant-3,bornee-oscille,pas-retrecissent,continuite,limite-dose,piege-2u,sans-point-fixe,v-lim-composee,geo-exp,malthus,retour-plafond,retour-vn,retour-formule,retour-jours,retour-dose,bac,bac-heredite,bac-mono,bac-lim,bac-copie,bac-2,bac-2-mono,bac-2-lim,bac-2-cite,q1,q2,q3,fin",
   questions: {
-    savoir: { capacites: AFF, juste: 0, options: [{ t: "96", e: "aucune" }, { t: "13", e: "suites.arith-geo-confondues" }, { t: "192", e: "inattention" }] },
     "deuxieme-jour": { capacites: [], juste: 0, options: [{ t: "1,5", e: "aucune" }, { t: "2", e: "aucune" }, { t: "1", e: "aucune" }] },
     plateau: { capacites: [], juste: null, options: [{ t: "grandit sans limite", e: "aucune" }, { t: "s’approche d’un plafond", e: "aucune" }, { t: "grandit, puis finit par redescen", e: "aucune" }] },
+    savoir: { capacites: AFF, juste: 0, options: [{ t: "96", e: "aucune" }, { t: "13", e: "suites.arith-geo-confondues" }, { t: "192", e: "inattention" }] },
     "premiere-marche": { capacites: [], juste: 0, options: [{ t: "aller à la droite y = x, puis de", e: "aucune" }, { t: "redescendre à la verticale, sur", e: "aucune" }, { t: "lire u1 sur l’axe vertical, c’es", e: "aucune" }] },
     "ou-vont": { capacites: [], juste: null, options: [{ t: "là où la courbe coupe la droite", e: "aucune" }, { t: "là où la courbe coupe l’axe vert", e: "aucune" }, { t: "en haut de la dernière marche", e: "aucune" }] },
     depart: { capacites: [], juste: null, options: [{ t: "2, comme avant", e: "aucune" }, { t: "un plafond plus haut que 2, car", e: "aucune" }, { t: "5 : la suite reste près de son d", e: "aucune" }] },

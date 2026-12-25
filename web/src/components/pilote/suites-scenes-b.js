@@ -17,7 +17,7 @@ export function scenesB(ctx, O) {
 const { E, clamp, show, scene } = ctx;
 const { fx, setFx, titre } = O;
 
-/* ---------- 1. l'énigme : un comprimé chaque matin, la dent de scie de la quantité ---------- */
+/* ---------- 0. l'énigme : un comprimé chaque matin, la dent de scie de la quantité ---------- */
 const U2 = orbite(DOSE2.f, 0, 31);
 scene("doses", {
   p: { n: 1, saw: 0, pts: 0, fin: 0, plaf: 0, bas: 0, tab: 0, dose2: 0 },

@@ -30,10 +30,10 @@ export const GENETIQUE_HUMAINE: CatalogueLecon = {
   lecon: "genetique-humaine",
   matiere: "svt",
   signature:
-    "v-savoir,victoria,difficultes,couple-decisif,deux-axes,fille-pere-sain,genotypes-parents,quart,deux-tiers,independance,garrod,dominant-hetero,dominant-homozygote,rappel,echiquier-x,fille-atteinte,dominant-x,dominant-x-fils,y-lie,reciproques,retour-victoria,chromosomes-victoria,gautier,caryotype-lire,nd-1,origine-t21,nd-2,nd-schema,turner,gene-ou-chromosome,translocation,dpn,opinion,bac-doc,bac-q3,bac-2,bac-2-x,bac-2-suite,bac-p1-qcm,bac-p1-vf,fin",
+    "victoria,v-savoir,difficultes,couple-decisif,deux-axes,fille-pere-sain,genotypes-parents,quart,deux-tiers,independance,garrod,dominant-hetero,dominant-homozygote,rappel,echiquier-x,fille-atteinte,dominant-x,dominant-x-fils,y-lie,reciproques,retour-victoria,chromosomes-victoria,gautier,caryotype-lire,nd-1,origine-t21,nd-2,nd-schema,turner,gene-ou-chromosome,translocation,dpn,opinion,bac-doc,bac-q3,bac-2,bac-2-x,bac-2-suite,bac-p1-qcm,bac-p1-vf,fin",
   questions: {
-    "v-savoir": { capacites: X, juste: 0, options: [{ t: "de sa mère : son père lui donne", e: "aucune" }, { t: "de son père : il lui donne la pa", e: "gh.hemizygotie-ignoree" }, { t: "de l’un ou de l’autre : cela dép", e: "gh.y-comme-autosome" }] },
     victoria: { capacites: [], juste: null, options: [{ t: "d’un de ses parents, qui le port", e: "aucune" }, { t: "d’aucun parent : l’allèle est ap", e: "aucune" }, { t: "d’un grand-parent, sans passer p", e: "aucune" }] },
+    "v-savoir": { capacites: X, juste: 0, options: [{ t: "de sa mère : son père lui donne", e: "aucune" }, { t: "de son père : il lui donne la pa", e: "gh.hemizygotie-ignoree" }, { t: "de l’un ou de l’autre : cela dép", e: "gh.y-comme-autosome" }] },
     difficultes: { capacites: ARBRE, juste: 0, options: [{ t: "on ne choisit pas les unions : p", e: "aucune" }, { t: "la méiose humaine est différente", e: "gh.homme-echappe-mendel" }, { t: "les gènes de l’Homme sont trop n", e: "gh.trop-de-genes" }] },
     "couple-decisif": { capacites: ARBRE, juste: 0, options: [{ t: "récessif : III₂ a reçu cet allèl", e: "aucune" }, { t: "dominant : il s’exprime chez III", e: "gh.dominance-mal-deduite" }, { t: "récessif : peu de personnes sont", e: "gh.recessif-rare" }] },
     "deux-axes": { capacites: ARBRE, juste: 0, options: [{ t: "rien encore : il faut un autre c", e: "aucune" }, { t: "autosome : deux parents sains on", e: "gh.un-test-deux-axes" }, { t: "X : la maladie saute une générat", e: "gh.saut-generation-sexe" }] },

@@ -3,8 +3,8 @@
 /**
  * Leçon « Le dipôle RC », V3 (plan : docs/refonte/specs/dipole-rc.md, §9 prime sur le reste du plan).
  *
- * Treize parties, 56 étapes : ce qu'il faut savoir (sautable), l'énigme (une lampe qui s'allume puis
- * s'éteint dans un circuit coupé, puis se rallume sans générateur), le condensateur (Leyde,
+ * Treize parties, 56 étapes : l'énigme (une lampe qui s'allume puis
+ * s'éteint dans un circuit coupé, puis se rallume sans générateur), ce qu'il faut savoir (sautable), le condensateur (Leyde,
  * armatures, convention récepteur, i = dq/dt, q = Cu, farad, courant constant, association), la charge
  * pas à pas, l'équation différentielle, sa solution (la vérification, les dimensions, i(t), q(t)), la
  * constante de temps (la figure-clé : la courbe u_C(t) lue de trois façons), la décharge, l'énergie
@@ -109,7 +109,7 @@ function rappelFlash(){const j=S.first.flash;if(j==null)return '';
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Le condensateur',court:'Capacité'},
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Le condensateur',court:'Capacité'},
   {name:'La charge, pas à pas',court:'Charge'},{name:'L’équation',court:'Équation'},{name:'La solution',court:'Solution'},
   {name:'La constante de temps',court:'τ'},{name:'La décharge',court:'Décharge'},{name:'L’énergie',court:'Énergie'},
   {name:'Mesurer',court:'Mesurer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
@@ -120,27 +120,15 @@ const QA0=DQ_Q0, QA1=DQ_Q1, DTQ=DQ_DT_MS;          // dq/dt : µC, µC, ms (donc
 const iQ=(QA1-QA0)/DTQ;
 const reste=k=>E_V-uPas(k);                      // ce qui reste à charger après k pas
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'circuit',set:CI({K:1,t:0.08,...ALL}),sujet:'l’additivité des tensions',
-  text:[`Ce qu’il faut savoir : juste du premier coup, tu passes. Dans une boucle série, K est fermé, ${Eh} = ${Ev} V et ${uCh} = ${U_SAV} V. Que vaut ${uRh} ?`],
-  verifie:{...VF([
-    [`${uRh} = ${E_V-U_SAV} V`,true,`Oui : dans une maille, ${uRh} + ${uCh} = ${Eh}, donc ${E_V} − ${U_SAV} = ${E_V-U_SAV} V.`],
-    [`${uRh} = ${E_V+U_SAV} V`,false,`Tu as additionné les deux tensions au lieu de les partager. Dans une maille, ${uRh} + ${uCh} = ${Eh}.`,'La somme des tensions des dipôles est-elle égale à E, ou plus grande ?'],
-    [`${uRh} = ${E_V/U_SAV} V`,false,'Tu as divisé E par u_C : l’additivité est une somme, pas un quotient.','Les tensions se somment-elles, ou se divisent-elles ?'],
-    [`${uRh} = ${U_SAV} V`,false,`Tu as repris ${uCh}. Deux dipôles en série n’ont pas la même tension : ${uRh} = ${Eh} − ${uCh}.`,'Deux dipôles en série ont-ils la même tension ?']]),
-    apres:saut('sav-test','allumage','Je le sais : passer à l’énigme','La suite te le rappelle.')}},
-{cle:'sav-rappel',beat:0,scene:'circuit',set:CI({K:1,t:0.3,...FL('fi','fr')}),
-  text:[`Deux rappels avant d’avancer. L’intensité est un débit de charge : <i>I</i> = <i>Q</i>/Δ<i>t</i>, donc ${fr(2,0)} mA pendant ${fr(5,0)} s apportent ${fr(2e-3*5*1e3,0)} mC.`,
-    `Et la loi d’Ohm s’écrit ${uRh} = ${Rh} ${ih} : la flèche de ${uRh} est opposée à celle de ${ih}.`]},
 
-/* ===== 1. l'énigme ===== */
-{cle:'allumage',beat:1,scene:'circuit',set:CI({jeu:'lampe',K:0,t:0,ch:1}),
+/* ===== 0. l'énigme ===== */
+{cle:'allumage',beat:0,scene:'circuit',set:CI({jeu:'lampe',K:0,t:0,ch:1}),
   text:['Un générateur, un interrupteur K à deux positions, une lampe et un condensateur vide, en série.','Entre les deux armatures du condensateur, il y a un isolant : le circuit est coupé.','Tu bascules K en position 1. La lampe…'],
   pari:{reveal:[{p:{K:1,t:0},d:500},{p:{t:1},d:3200}],...BET([
     ['reste éteinte : l’isolant coupe le circuit','Tu as pensé qu’un isolant coupe tout, tout le temps. Pourtant la lampe s’allume d’abord : à la fin seulement, plus rien ne passe.'],
     ['s’allume et reste allumée','Tu as supposé que le condensateur laisse passer le courant sans fin. En réalité la lampe s’éteint : le courant ne dure que le temps de la charge.'],
     ['s’allume, puis s’éteint peu à peu','Oui : la lampe s’allume, puis s’éteint peu à peu, bien que le circuit soit coupé par un isolant. La suite explique pourquoi.',1]])}},
-{cle:'flash',beat:1,scene:'circuit',set:CI({jeu:'lampe',K:1,t:1}),
+{cle:'flash',beat:0,scene:'circuit',set:CI({jeu:'lampe',K:1,t:1}),
   text:['Le condensateur est resté chargé. On bascule K en position 2 : le générateur sort du circuit.','La lampe reste seule avec le condensateur. Que fait-elle ?'],
   pari:{reveal:[{p:{K:2,t:0},d:700},{p:{t:1},d:3200}],
     apres:{html:'<p>Un courant a passé, un moment, dans un circuit coupé par un isolant.</p><p><b>Pourquoi ? Et qu’est-ce qui règle la durée de la lueur ?</b></p>'},
@@ -148,6 +136,18 @@ const STEPS=[
     ['rien : sans générateur, pas de courant','Tu as pensé qu’un condensateur ne garde rien. Il garde ses charges : la lampe se rallume, puis s’éteint peu à peu.'],
     ['la lampe se rallume, puis s’éteint peu à peu','Oui : le condensateur chargé joue le rôle de générateur, jusqu’à ce qu’il soit vide.',1],
     ['la lampe se rallume et reste allumée','Tu as pris le condensateur pour un générateur qui ne s’épuise pas. Il rend ce qu’il a stocké, puis il est vide : la lampe s’éteint.']])}},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'circuit',set:CI({K:1,t:0.08,...ALL}),sujet:'l’additivité des tensions',
+  text:[`Avant de répondre, un rappel : juste du premier coup, tu passes à la suite. Un conducteur ohmique remplace la lampe, K est en position 1. Dans cette boucle, ${Eh} = ${Ev} V et la tension du condensateur est ${uCh} = ${U_SAV} V.`,`Que vaut ${uRh}, la tension du conducteur ohmique ?`],
+  verifie:{...VF([
+    [`${uRh} = ${E_V-U_SAV} V`,true,`Oui : dans une maille, ${uRh} + ${uCh} = ${Eh}, donc ${E_V} − ${U_SAV} = ${E_V-U_SAV} V.`],
+    [`${uRh} = ${E_V+U_SAV} V`,false,`Tu as additionné les deux tensions au lieu de les partager. Dans une maille, ${uRh} + ${uCh} = ${Eh}.`,'La somme des tensions des dipôles est-elle égale à E, ou plus grande ?'],
+    [`${uRh} = ${E_V/U_SAV} V`,false,'Tu as divisé E par u_C : l’additivité est une somme, pas un quotient.','Les tensions se somment-elles, ou se divisent-elles ?'],
+    [`${uRh} = ${U_SAV} V`,false,`Tu as repris ${uCh}. Deux dipôles en série n’ont pas la même tension : ${uRh} = ${Eh} − ${uCh}.`,'Deux dipôles en série ont-ils la même tension ?']]),
+    apres:saut('sav-test','leyde','Je le sais : passer à la suite','À retenir : dans une boucle série, les tensions s’ajoutent.')}},
+{cle:'sav-rappel',beat:1,scene:'circuit',set:CI({K:1,t:0.3,...FL('fi','fr')}),
+  text:[`Deux rappels avant d’avancer. L’intensité est un débit de charge : <i>I</i> = <i>Q</i>/Δ<i>t</i>, donc ${fr(2,0)} mA pendant ${fr(5,0)} s apportent ${fr(2e-3*5*1e3,0)} mC.`,
+    `Et la loi d’Ohm s’écrit ${uRh} = ${Rh} ${ih} : la flèche de ${uRh} est opposée à celle de ${ih}.`]},
 
 /* ===== 2. le condensateur ===== */
 {cle:'leyde',beat:2,scene:'circuit',tag:'1746',set:CI({jeu:'leyde',rv:0}),
