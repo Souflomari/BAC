@@ -41,7 +41,7 @@ const vi='<i>v</i>',vz='<i>v<sub>z</sub></i>',vl='<i>v</i><sub>ℓ</sub>',ta='τ
 
 const svt=()=>!!S.svt&&['fleches-pari','vlim-pari','lacher'].every(k=>S.first[k]==null)&&!(S.t&&S.t.lacher);
 const FIN_SVT=['Sans air, la masse ne change pas la chute.','Chute libre : seul le poids agit, même en montant.','Les signes suivent l’axe choisi.'];
-const FIN=['Chute libre : seul le poids agit.','Dans un fluide, f grandit avec la vitesse.','Vitesse limite : f et Archimède compensent le poids.','τ = m/k se lit avec la tangente à l’origine.','La poussée d’Archimède ne change pas τ.','Avec f = k v², la vitesse limite est une racine.','Euler : v + a Δt, et a recalculée.'];
+const FIN=['Chute libre : seul le poids agit.','Dans un fluide, *f* grandit avec la vitesse.','Vitesse limite : *f* et Archimède compensent le poids.','τ = *m*/*k* se lit avec la tangente à l’origine.','La poussée d’Archimède ne change pas τ.','Avec *f* = *k* *v*², la vitesse limite est une racine.','Euler : *v* + *a* Δ*t*, et *a* recalculée.'];
 scenesA(ctx,O,D,{pc:FIN,svt:FIN_SVT,estSvt:svt});
 scenesB(ctx,O,D);
 
@@ -260,7 +260,7 @@ const STEPS=[
     ['Mesurer la <i>v</i><sub>ℓ</sub> d’une seule de ces billes, puis recommencer avec soin',false,'Un seul nombre : chaque modèle trouve un <i>k</i> qui le donne. Il faut deux mesures.','Avec un seul nombre, peux-tu rejeter un des deux modèles ?'],
     ['Comparer les <i>v</i><sub>ℓ</sub> d’une même bille, lâchée de deux hauteurs différentes',false,'La vitesse limite ne dépend pas de la hauteur de départ, quel que soit le modèle.','La hauteur de départ change-t-elle la vitesse limite ?']])}},
 {cle:'trop-vite',beat:4,scene:'courbe',set:{jeu:'entree',tit:'Trop vite à l’entrée',sub:`elle entre à ${n(V_ENTREE,1)},0 m·s^{−1}`,real:0,bil:0},sujet:'une vitesse plus grande que v_ℓ',
-  text:[`La bille de 50 g entre dans le fluide à ${n(V_ENTREE,1)},0 ${u1} ; sa vitesse limite est ${n(VL,1)},0 ${u1}.`,{t:'Son accélération est dirigée…',fort:true}],
+  text:[`La bille de 50 g entre dans le fluide à ${n(V_ENTREE,1)},0 ${u1} ; sa vitesse limite est ${n(VL,1)},0 ${u1}.`,{t:'À l’entrée, son accélération est dirigée…',fort:true}],
   pari:{reveal:[{p:{bil:1},d:900},{p:{real:1},d:2600}],...BET([
     ['vers le bas','Le frottement est alors plus grand que le poids : la somme pointe vers le haut.'],
     ['vers le haut','Oui : <i>f</i> dépasse <i>P</i>, la somme pointe vers le haut.',1],
@@ -289,7 +289,7 @@ const STEPS=[
     [`1,00 ${u1}`,false,'Tu as repris <i>a</i><sub>0</sub> : il faut <i>a</i><sub>1</sub>.','Quelle accélération vaut entre 0,05 s et 0,10 s ?'],
     [`8,00 ${u1}`,false,'Il manque Δ<i>t</i> : on ajoute <i>a</i> Δ<i>t</i>.','Que manque-t-il entre <i>a</i> et la vitesse ?']]),
     jumelle:J(`<i>v</i> = 0,40, <i>a</i> = 6,0, Δ<i>t</i> = 0,05 s : la vitesse suivante est…`,[[`0,70 ${u1}`,true,'0,40 + 0,30.'],[`6,40 ${u1}`,false,'Il manque Δ<i>t</i>.'],[`0,30 ${u1}`,false,'On ajoute à la vitesse.']]),
-    apres:{html:`<p class="small">Les lignes 3 et 4 : ${n(EULER[3].v,2)} puis ${n(EULER[4].v,2)} ${u1}.</p>`}}},
+    apres:{html:`<p class="small">Le tableau montre des valeurs arrondies : on calcule avec <i>v</i><sub>2</sub> = 0,875.</p><p class="small">Les lignes 3 et 4 : ${n(EULER[3].v,2)} puis ${n(EULER[4].v,2)} ${u1}.</p>`}}},
 {cle:'pas-pari',beat:5,scene:'courbe',set:{jeu:'euler',tit:'Euler et la valeur exacte',sub:'pas de 0,05 s',n:4,dt:DT,ex:0,demi:0},sujet:'Euler donne une valeur approchée',
   text:[`À la date 0,20 s, Euler donne ${n(EULER[4].v,3)} ${u1} ; la valeur exacte est ${n(vF(0.2,BILLE),3)} ${u1}.`,{t:'Avec un pas deux fois plus petit, l’écart…',fort:true}],
   pari:{reveal:[{p:{ex:1},d:1100},{p:{demi:1},d:1400}],...BET([
@@ -300,7 +300,7 @@ const STEPS=[
 
 /* ===== 6. au bac ===== */
 {cle:'bac24-geste',beat:6,scene:'note',tag:'PC 2024 · session normale',set:{c:'pc24'},sujet:'le premier geste',
-  text:['« 1. En appliquant la deuxième loi de Newton, montrer que la vitesse <i>v<sub>z</sub></i>(<i>t</i>) de G obéit à l’équation différentielle : d<i>v<sub>z</sub></i>/d<i>t</i> + (1/τ) <i>v<sub>z</sub></i> = <i>g</i>(1 − ρ<sub>L</sub>/ρ<sub>B</sub>) »',{t:'Ton premier geste ?',fort:true}],
+  text:['« 1. En appliquant la deuxième loi de Newton, montrer que la vitesse <i>v<sub>z</sub></i>(<i>t</i>) de G obéit à l’équation différentielle : d<i>v<sub>z</sub></i>/d<i>t</i> + (1/τ) <i>v<sub>z</sub></i> = <i>g</i>(1 − ρ<sub>L</sub>/ρ<sub>B</sub>) avec τ le temps caractéristique du mouvement de (S). »',{t:'Ton premier geste ?',fort:true}],
   verifie:{...VF([
     ['système et bilan des forces',true,'Oui : système {bille}, poids, frottement, poussée d’Archimède, puis la deuxième loi.'],
     ['écrire <i>v</i>(<i>t</i>) sous forme d’exponentielle',false,'La solution vient après l’équation ; la question demande d’abord de l’établir.','La question demande-t-elle de résoudre, ou d’établir ?'],
@@ -371,8 +371,12 @@ const STEPS=[
 /* ---------- les vecteurs du panneau, composés par KaTeX ---------- */
 // un nombre et son unité ne se séparent pas en fin de ligne
 const insec=s=>s.replace(/(\d) (?=(?:m|s|g|kg|km\/h)(?![\p{L}])|m·)/gu,'$1\u00a0');
-const vec=s=>typeof s==='string'?insec(s).replace(/<i>([A-Za-z])⃗<\/i>(?:<sub>([^<]*)<\/sub>)?/g,(m,l,ind)=>`<span class="m" data-tex="\\vec{${l}}${ind?`_{${ind}}`:''}">${l}⃗${ind?`<sub>${ind}</sub>`:''}</span>`):s;
-const vecP=P=>{if(!P)return;P.opts.forEach(o=>{o.t=vec(o.t);o.fb=vec(o.fb);o.indice=vec(o.indice);});if(P.apres&&P.apres.html)P.apres.html=vec(P.apres.html);};
+// une égalité ne se coupe pas : espaces dans un symbole composé (m g) et autour des opérateurs, barre de fraction, numéro « 1-2-1 »
+const souder=s=>s.replace(/<i>([^<]{1,9})<\/i>/g,(m,x)=>`<i>${x.replace(/ /g,'\u00a0')}</i>`).replace(/ ([=+−×]) /g,'\u00a0$1\u00a0')
+  .replace(/(<\/(?:i|sub)>|[mgkaτλμρ)])\/(?=<i>|[mgkτλμρ])/g,'$1/\u2060').replace(/(\d)-(?=\d)/g,'$1\u2011');
+// le libellé d'une option reste sans gluon : le catalogue des erreurs le compare tel quel
+const vec=(s,libelle)=>typeof s==='string'?(libelle===true?insec(s):souder(insec(s))).replace(/<i>([A-Za-z])⃗<\/i>(?:<sub>([^<]*)<\/sub>)?/g,(m,l,ind)=>`<span class="m" data-tex="\\vec{${l}}${ind?`_{${ind}}`:''}">${l}⃗${ind?`<sub>${ind}</sub>`:''}</span>`):s;
+const vecP=P=>{if(!P)return;P.opts.forEach(o=>{o.t=vec(o.t,true);o.fb=vec(o.fb);o.indice=vec(o.indice);});if(P.apres&&P.apres.html)P.apres.html=vec(P.apres.html);if(P.jumelle){P.jumelle.text=vec(P.jumelle.text);vecP(P.jumelle);}};
 STEPS.forEach(st=>{
   const T=st.text;
   if(typeof T==='function')st.text=()=>[].concat(T()).map(x=>typeof x==='string'?vec(x):{...x,t:vec(x.t)});
