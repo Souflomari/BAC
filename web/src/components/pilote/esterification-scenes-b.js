@@ -60,7 +60,7 @@ export function scenesB(ctx, O) {
 
       a = groupe("nommer");
       formule(a, 500, 270, [["CH₃–CH₂–CO–"], ["O–CH₃", "s-a"]], 50);
-      lab(a, 500, 334, "en noir : la partie qui porte CO", "eh-s s-c", "middle", 26);
+      lab(a, 500, 334, "en couleur : la partie après CO", "eh-s s-c", "middle", 26);
       this.noR = E("g", {}, a);
       lab(this.noR, 500, 440, "partie avec CO : propanoate", "eh-l s-ink", "middle", 32);
       lab(this.noR, 500, 494, "autre partie : de méthyle", "eh-l s-a", "middle", 32);
@@ -113,7 +113,7 @@ export function scenesB(ctx, O) {
     build(g) {
       this.ti = titre(g, "", "");
       this.sets = {};
-      const cx = [350, 505, 660, 815];
+      const cx = [300, 490, 680, 850];
       Object.entries(T).forEach(([id, d]) => {
         const gg = E("g", {}, g);
         d.cols.forEach((c, i) => { lab(gg, cx[i] + 40, 190, c, "eh-l s-ink", "middle", 30); });
@@ -158,8 +158,9 @@ export function scenesB(ctx, O) {
       this.curT = lab(this.cur, 0, 534, "", "eh-l s-a", "middle", 30);
 
       this.big = E("g", {}, g);
-      lab(this.big, 500, 250, `*K* = ${fr(K, 1)}`, "eh-t s-ink", "middle", 54);
-      lab(this.big, 500, 350, `*Q*_{r} = ${fr(1, 1)}`, "eh-t s-a", "middle", 54);
+      // la taille de la classe l'emporterait sur celle de `lab` : on la pose sur le texte
+      [lab(this.big, 500, 250, `*K* = ${fr(K, 1)}`, "eh-t s-ink", "middle", 54),
+        lab(this.big, 500, 350, `*Q*_{r} = ${fr(1, 1)}`, "eh-t s-a", "middle", 54)].forEach((t) => { t.style.fontSize = "54px"; });
 
       this.bG = E("g", {}, g);
       const noms = ["acide", "alcool", "ester", "eau"];
@@ -200,16 +201,16 @@ export function scenesB(ctx, O) {
     chaud: { t: "Le même mélange, chauffé", s: "K ne varie presque pas ici", l: [["à 20 °C, puis à 60 °C"]] },
     calc_exces: { t: "Deux moles d’alcool", s: "une équation du second degré", l: [["x² / [(1,00 − x)(2,00 − x)] = 4,0"], ["3x² − 12x + 8 = 0"], ["deux racines : 0,85 et 3,15"]] },
     rdt: { t: "Le rendement", s: "", l: [["r = n(ester obtenu) / n(ester maximal)"], ["1,00 mol d’acide"], ["2,00 mol d’alcool"], [`${n2(X_EXCES)} mol d’ester obtenu`], ["si la réaction était totale : ?", "s-c"], [`n maximal = ${n2(1)} mol (l’acide)`, "s-a", 1]] },
-    copie: { t: "La copie d’un élève", s: "0,50 mol d’acide et 0,50 mol d’alcool, à l’équilibre", l: [[`1.  n(acide) = n(alcool) = ${n2(COPIE.reste)} mol`], [`2.  n(ester) = n(eau) = ${n2(COPIE.x)} mol`], [`3.  K = n(ester) / (n(acide) × n(alcool))`], [`4.  K = ${fr(COPIE.faux, 0)}`], ["Correction : K = n(ester) × n(eau)", "s-a", 1], [`/ (n(acide) × n(alcool)) = ${fr(COPIE.juste, 1)}`, "s-a", 1]] },
+    copie: { t: "La copie d’un élève", s: `${n2(COPIE.n)} mol d’acide et ${n2(COPIE.n)} mol d’alcool, à l’équilibre`, l: [[`1.  n(acide) = n(alcool) = ${n2(COPIE.reste)} mol`], [`2.  n(ester) = n(eau) = ${n2(COPIE.x)} mol`], [`3.  K = n(ester) / (n(acide) × n(alcool))`], [`4.  K = ${fr(COPIE.faux, 0)}`], ["Correction : K = n(ester) × n(eau)", "s-a", 1], [`/ (n(acide) × n(alcool)) = ${fr(COPIE.juste, 1)}`, "s-a", 1]] },
     bac23: { t: "Sujet PC 2023, session normale", s: "partie 3 : acide éthanoïque + méthanol", l: [["n₀(acide) = n₀(méthanol) = 0,9 mol"], ["deux mélanges, à la même température θ"], ["une courbe avec catalyseur, l’autre sans"]] },
     q31: { t: "3-1 : la rédaction", s: "écrire l’équation (0,5 point)", l: [["CH₃–CO–OH + CH₃–OH"], ["⇄ CH₃–CO–O–CH₃ + H₂O"]] },
-    b23aj: { t: "3-6 : on ajoute de l’acide", s: "0,1 mol d’acide de plus, au palier (K = 4)", l: [["au palier : ester 0,60 ; eau 0,60"], ["acide 0,30 + 0,1 = 0,40"], ["méthanol 0,30"], [`x nouveau = ${n2(B23.xNeuf)} mol ; limitant : méthanol`, "s-a", 1]] },
+    b23aj: { t: "3-6 : on ajoute de l’acide", s: "", l: [["au palier : ester 0,60 ; eau 0,60"], ["acide 0,30 + 0,1 = 0,40"], ["méthanol 0,30"], [`x nouveau = ${n2(B23.xNeuf)} mol ; limitant : méthanol`, "s-a", 1]] },
     b13: { t: "Sujet PC 2013, rattrapage", s: "2 : synthèse du méthanoate d’éthyle", l: [[`${B13.n0} mmol d’acide méthanoïque`], [`${B13.n0} mmol d’éthanol`], ["quelques gouttes d’acide sulfurique"]] },
     b13ex: { t: "Question 2-6", s: "sujet PC 2013, rattrapage", l: [[`n₁ = ${B13.n1} mmol d’acide méthanoïque`], [`n₂ = ${B13.n2} mmol d’éthanol`], [`à vérifier : x′éq = ${fr(B13.xf2, 1)} mmol`], [`même K qu’en 2-5, à la précision près`, "s-a", 1]] },
     b12: { t: "Sujet PC 2012, session normale", s: "synthèse de l’ester E (acétate de linalyle)", l: [[`${fr(B12.mA, 1)} g d’alcool ROH`], [`${B12.mE} g d’ester E obtenu`], ["mélange équimolaire, catalyseur, reflux"], [`M(ROH) = ${B12.MA} g·mol⁻¹`], [`M(E) = ${B12.ME} g·mol⁻¹`]] },
     b12m: { t: "Question 2-3-b", s: "sujet PC 2012, session normale", l: [["« Proposer deux méthodes différentes"], ["permettant l’augmentation du rendement"], ["de cette réaction. »"]] },
     b15: { t: "Sujet PC 2015, rattrapage", s: "synthèse de la phéromone (P)", l: [[`${fr(B15.V, 1)} mL d’acide éthanoïque pur`], [`${fr(B15.nB, 2)} mol d’alcool (B) C₅H₁₁–OH`], [`${fr(B15.mP, 2)} g de phéromone (P) à l’équilibre`], [`ρ = ${fr(B15.rho, 2)} g·mL⁻¹ (acide pur)`], [`M : acide ${B15.M}, (P) ${B15.MP} g·mol⁻¹`]] },
-    retour: { t: "La dernière question", s: "", l: [["1,00 mol d’un acide cher"], ["objectif : plus de 0,90 mol d’ester"], ["et sans attendre des mois"], ["que prendre, et que faire ?"]] },
+    retour: { t: "La dernière question", s: "", l: [["1,00 mol d’un acide cher"], ["objectif : plus de 0,90 mol d’ester"], ["et l’obtenir en quelques jours"], ["que prendre, et que faire ?"]] },
     rappelK: { t: "Sans regarder la leçon", s: "écris le tableau sur une feuille", l: [[`${fr(N_RAPPEL, 1)} mol d’acide, ${fr(N_RAPPEL, 1)} mol d’alcool`], [`K = ${fr(K, 1)}`], ["quel pourcentage de l’acide a réagi ?"]] },
   };
   scene("carte", {
@@ -229,6 +230,8 @@ export function scenesB(ctx, O) {
       Object.entries(this.sets).forEach(([id, s]) => { show(s.gg, p.mode === id ? 1 : 0); s.lignes.forEach((l) => show(l.el, l.rv ? k : 1)); });
       const d = C[p.mode] || { t: "", s: "" };
       this.ti.set(d.t, d.s);
+      // la carte du sujet rédigé est très réduite au téléphone : son sous-titre reste lisible
+      this.ti.S.style.fontSize = p.mode === "b15" ? "28px" : "";
     },
   });
 

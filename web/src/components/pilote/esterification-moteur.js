@@ -17,7 +17,7 @@ import { lireNombre, proche } from "./exercices/nombre";
 import {
   outilsEh, fr, K, N0, X_EQ, RESTE, T_FIN, JOUR, xt, X_JOUR, XEQ_03, XEQ_03_SANS_RACINE, N_RAPPEL, X_RAPPEL, PCT_RAPPEL,
   PCT_SANS_RACINE, PCT_RESTE, X_EXCES, X_EXCES_2, B_EXCES, R_EXCES, R_FAUX_EXCES, R_FAUX_TOTAL, QR_AJOUT, QR_AJOUT_OUBLI,
-  AJOUT, R_CURSEUR, X_4, B_MAX_CURSEUR, B23, B13, B12, B15, COPIE, T_FROID, T_CHAUD,
+  AJOUT, R_CURSEUR, X_4, B_MAX_CURSEUR, B23, B13, B12, B15, COPIE, T_FROID, T_CHAUD, xModele, xCata, KV, F_CATA,
 } from "./esterification-outils";
 import { scenesA } from "./esterification-scenes-a";
 import { scenesB } from "./esterification-scenes-b";
@@ -52,10 +52,12 @@ const P = (x) => x.toFixed(0);
 S.tps = 0; S.trace = null; S.calc = {}; S.bx = 1; S.bxOk = false;
 let geste = null;
 
+const K_HAUT = 81; // palier à 0,90 mol : une forme que l’élève peut prévoir, pas la réaction
 const FORMES = [
-  ['Plus vite, plus haut', (u) => 0.88 * (1 - Math.exp(-u * 14))],
-  ['Plus vite, même niveau', (u) => X_EQ * (1 - Math.exp(-u * 14))],
-  ['Aussi vite, plus haut', (u) => 0.88 * (1 - Math.exp(-u * 3))],
+  // tirées du modèle : « plus haut » = un K plus grand (même pente au départ), « plus vite » = le facteur du catalyseur
+  ['Plus vite, plus haut', (u) => xModele(u * T_FIN, KV * F_CATA, N0, N0, K_HAUT)],
+  ['Plus vite, même niveau', (u) => xCata(u * T_FIN)],
+  ['Aussi vite, plus haut', (u) => xModele(u * T_FIN, KV, N0, N0, K_HAUT)],
 ];
 
 /* ---------- les calculs tapés ---------- */
@@ -66,7 +68,7 @@ const CALC = {
     pieges: [[XEQ_03_SANS_RACINE, 'Tu as écrit <i>x</i>/(0,30 − <i>x</i>) = 4. Le 4 est la valeur du <b>carré</b> : prends d’abord la racine.'],
       [0.3, 'C’est l’avancement maximal : tout l’acide aurait réagi. La réaction est limitée.'],
       [0.3 - XEQ_03, 'Tu as donné ce qui reste, 0,30 − <i>x</i>. La question demande <i>x</i>.'],
-      [XEQ_03 * XEQ_03, 'Tu as élevé au carré au lieu de prendre la racine.']],
+      [(0.3 * K * K) / (1 + K * K), 'Tu as élevé au carré au lieu de prendre la racine.']],
     sinon: 'Ce n’est pas la bonne valeur. Prends la racine carrée des deux côtés, puis isole <i>x</i>.',
   },
   rendement: {
@@ -95,7 +97,11 @@ const CTL = {
         const t = S.tps * T_FIN;
         if (t < JOUR) return '';
         if (S.tps >= 1) return `Après un jour : ${fr(X_JOUR, 2)} mol. Après des mois : <b>${ne} mol</b>, et cela ne monte plus.`;
-        return `Après un jour : ${fr(X_JOUR, 2)} mol. Après ${t < 1.05 ? 'un mois' : fr(Math.floor(t), 0) + ' mois'} : ${fr(xt(t), 2)} mol.`;
+        // la quantité est celle de la date annoncée : en jours avant un mois, en mois entiers ensuite
+        const jours = Math.round(30 * t), mois = Math.floor(t);
+        const un = `Après un jour : ${fr(X_JOUR, 2)} mol.`;
+        if (t < 1) return jours > 1 ? `${un} Après ${jours} jours : ${fr(xt(jours / 30), 2)} mol.` : un;
+        return `${un} Après ${mois === 1 ? 'un' : mois} mois : ${fr(xt(mois), 2)} mol.`;
       };
       const sync = (tenu) => {
         const fini = S.tps >= 1;
@@ -185,9 +191,6 @@ const CTL = {
   },
 };
 
-/* un bouton « passer » : seulement quand les deux questions d'entrée sont justes dès le premier essai */
-const saut = () => ({ premier: true, get html() { return ctx.juste('sav-acide') && ctx.juste('sav-critere') ? '<button type="button" class="ctl-btn alt saut" data-aller="groupes">Je le sais : passer à la suite →</button>' : '<p class="small">La suite reprend tout cela sur la réaction de l’estérification.</p>'; } });
-
 const STEPS = [
 /* ===== 0. l'énigme ===== */
 { cle: 'quatre-leviers', beat: 0, scene: 'leviers', set: { rang: 0 },
@@ -213,7 +216,7 @@ const STEPS = [
     ['dans le sens direct', true, 'Oui : <i>Q</i><sub>r</sub> est sous <i>K</i>, il monte vers <i>K</i> en formant des produits.'],
     ['dans le sens inverse', false, 'Le sens inverse fait baisser <i>Q</i><sub>r</sub>. Or <i>Q</i><sub>r</sub> est sous <i>K</i> : il doit monter.', 'Vers quelle valeur va le quotient, et dans quel sens doit-il changer ?'],
     ['dans aucun sens', false, 'Le système n’est à l’équilibre que si <i>Q</i><sub>r</sub> = <i>K</i>. Ici les deux valeurs diffèrent.', 'Compare les deux nombres : sont-ils égaux ?']]),
-    apres: saut() } },
+    apres: { html: '<p class="small">La suite reprend tout cela sur la réaction de l’estérification.</p>' } } },
 
 /* ===== 2. la réaction ===== */
 { cle: 'groupes', beat: 2, scene: 'mol', set: { mode: 'groupes', rv: 0 }, sujet: 'reconnaître le groupe ester',
@@ -255,7 +258,7 @@ const STEPS = [
 { cle: 'temps', beat: 3, scene: 'courbe', set: EST({ t: 0, pal: 0 }), ctl: 'temps', needLabel: 'Tiens le bouton',
   text: [`Reprenons le ballon du parfumeur : ${n1} mol d’acide éthanoïque et ${n1} mol d’éthanol.`, 'Garde le doigt sur le bouton : le temps passe, et l’ester se forme.'] },
 { cle: 'lente-limitee', beat: 3, scene: 'courbe', set: EST({ pts: 1 }), sujet: 'lente et limitée',
-  text: ['La courbe montre la quantité d’ester au fil des mois : un début modeste, puis un palier.', 'Cette réaction est…'],
+  text: ['Voici la courbe que tu viens d’obtenir.', 'Cette réaction est…'],
   verifie: { ...VF([
     ['lente et limitée', true, `Oui : il faut des mois, et l’ester s’arrête à ${ne} mol, sur ${n1} possible.`],
     ['lente et totale', false, `Totale voudrait dire ${n1} mol d’ester. La courbe s’arrête à ${ne} mol.`, 'Jusqu’où la courbe monte-t-elle, comparé à ce qu’on pourrait obtenir ?'],
@@ -284,12 +287,12 @@ const STEPS = [
 
 /* ===== 4. la constante K ===== */
 { cle: 'eau-compte', beat: 4, scene: 'tableau', set: ct('quatre'), sujet: 'l’eau compte dans K',
-  text: ['Le mélange contient quatre espèces, dont un peu d’eau <b>formée</b> par la réaction : ici l’eau n’est pas le [[solvant]].', 'Toutes occupent le même volume, qui se simplifie. Alors <i>K</i> s’écrit…'],
+  text: ['Le mélange contient quatre espèces, dans le même volume, qui se simplifie.', '<i>K</i> s’écrit…'],
   verifie: { ...VF([
     ['n(ester) × n(eau) / (n(acide) × n(alcool))', true, 'Oui : les deux produits en haut, les deux réactifs en bas.'],
     ['n(ester) / (n(acide) × n(alcool))', false, 'L’eau est ici un produit comme les autres, pas le solvant : elle a sa place au numérateur.', 'Combien de produits la réaction forme-t-elle ?'],
     ['n(acide) × n(alcool) / (n(ester) × n(eau))', false, 'Le quotient est renversé : les produits vont en haut, les réactifs en bas.', 'Quelles espèces sont les produits de l’estérification ?']]),
-    apres: { html: '<p class="small">Dans un acide ou une base en solution, l’eau est le solvant et n’apparaît pas. Ici elle est un produit : elle compte.</p>' } } },
+    apres: { html: '<p class="small">Dans un acide ou une base en solution, l’eau est le [[solvant]] et n’apparaît pas. Ici elle est un produit : elle compte.</p>' } } },
 { cle: 'k-quatre', beat: 4, scene: 'tableau', set: ct('kq'), sujet: 'calculer K',
   text: ['Au palier, on connaît les quatre quantités. On calcule <i>K</i>.'],
   deriv: [
@@ -306,10 +309,10 @@ const STEPS = [
     ['0,25', true, 'Oui : le quotient est renversé, donc <i>K</i>′ = 1/<i>K</i> = 1/4.'],
     ['4', false, 'C’est la constante de l’estérification. À l’envers, les produits deviennent les réactifs.', 'Écris le quotient de la nouvelle équation : qu’y a-t-il en haut ?'],
     ['−4', false, 'Une constante d’équilibre est un quotient de quantités : elle est toujours positive.', 'Un rapport de quantités de matière peut-il être négatif ?']]) } },
-{ cle: 'calcul-xeq', beat: 4, scene: 'tableau', set: ct('c03'), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'trouver x à l’équilibre avec K',
+{ cle: 'calcul-xeq', beat: 4, scene: 'tableau', set: ct('c03'), d: 1, ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'trouver x à l’équilibre avec K',
   text: ['Nouveau mélange : 0,30 mol d’acide et 0,30 mol d’alcool, avec <i>K</i> = 4,0.', 'Le tableau donne l’équation. Calcule <i>x</i><sub>éq</sub>.'],
   tex: [[tx`\left(\dfrac{x}{0{,}30-x}\right)^{2}=4{,}0`, '(x / (0,30 − x))² = 4,0']] },
-{ cle: 'rappel', beat: 4, scene: 'tableau', set: ct('rappel'), sujet: 'quel pourcentage a réagi',
+{ cle: 'rappel', beat: 4, scene: 'tableau', set: ct('rappel'), d: 1, sujet: 'quel pourcentage a réagi',
   text: ['Pause. Sans relire la leçon, prends une feuille.', `On mélange ${fr(N_RAPPEL, 1)} mol d’acide et ${fr(N_RAPPEL, 1)} mol d’alcool, avec <i>K</i> = 4,0.`, 'Quel pourcentage de l’acide a réagi à l’équilibre ?'],
   verifie: { fixe: true, reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
     [`${PCT_RESTE} %`, false, `${PCT_RESTE} %, c’est la part d’acide qui <b>reste</b>. La question demande la part qui a réagi.`, 'As-tu calculé ce qui a réagi, ou ce qui reste ?'],
@@ -325,7 +328,7 @@ const STEPS = [
     ['au bout d’un jour, pour les deux ballons', false, 'Après un jour, le mélange le plus rapide est en avance. Tu mesurerais la vitesse, pas la quantité finale.', 'Au bout d’un jour, les deux réactions ont-elles fini ?'],
     ['dès que le ballon catalysé ne change plus', false, 'L’autre ballon n’a peut-être pas fini. Comparer alors, c’est comparer deux moments différents de l’histoire.', 'Que se passe-t-il dans le second ballon à ce moment-là ?']]) } },
 { cle: 'trace-cata', beat: 5, scene: 'courbe', set: EST({ ghost: 1, pal: 1 }), ctl: 'trace', needLabel: 'Trace d’abord',
-  text: ['La courbe sans catalyseur est en pointillé. On ajoute quelques gouttes d’acide sulfurique concentré au même mélange.', 'Trace avec le doigt la courbe que tu prévois.'] },
+  text: ['La courbe sans catalyseur est en tirets. On ajoute quelques gouttes d’acide sulfurique concentré au même mélange.', 'Trace avec le doigt la courbe que tu prévois.'] },
 { cle: 'catalyseur-pari', beat: 5, scene: 'courbe', set: EST({ ghost: 1, tr: 1 }), sujet: 'ce que fait un catalyseur',
   text: ['Regarde ta courbe. Avec le catalyseur, la vraie courbe…'],
   pari: { apresScene: true, reveal: [{ p: { cat: 1 }, d: 2400 }], ...BET([
@@ -346,7 +349,7 @@ const STEPS = [
     [`toujours ${ne} mol d’ester`, 'Pari noté. Regarde où la nouvelle courbe s’arrête.'],
     [`entre ${ne} et ${n1} mol d’ester`, 'Pari noté. Regarde où la nouvelle courbe s’arrête.', 1],
     ['1,33 mol d’ester, soit le double', 'Pari noté. Regarde où la nouvelle courbe s’arrête.']]),
-    apres: { html: `<p class="small">Il n’y a que ${n1} mol d’acide : on ne peut pas faire plus de ${n1} mol d’ester.</p>` } } },
+    apres: { html: '<p class="small">Plus d’alcool : la courbe monte plus haut que dans le premier mélange.</p>' } } },
 { cle: 'exces-qr', beat: 5, scene: 'qr', set: { mode: 'ajout', rv: 0 }, sujet: 'ajouter un réactif déplace Q_r',
   text: [`Au palier, on a ${nr} mol d’acide, ${nr} mol d’alcool, ${ne} mol d’ester et ${ne} mol d’eau. On ajoute ${fr(AJOUT, 2)} mol d’alcool.`, 'Juste après, <i>Q</i><sub>r</sub> vaut…'],
   verifie: { reveal: [{ p: { rv: 1 }, d: 1100 }], ...VF([
@@ -364,7 +367,7 @@ const STEPS = [
     [`${fr(X_EXCES, 2)} mol seulement`, true, 'Oui : il n’y a que 1,00 mol d’acide, l’avancement ne peut pas aller au-delà.'],
     [`${fr(X_EXCES_2, 2)} mol seulement`, false, `Avec ${fr(X_EXCES_2, 2)} mol, l’acide tomberait sous zéro : c’est impossible.`, 'Calcule ce qui resterait d’acide avec chaque valeur.'],
     [`${fr(X_EXCES, 2)} mol comme ${fr(X_EXCES_2, 2)} mol`, false, 'Une solution de l’équation n’a de sens que si toutes les quantités restent positives.', 'Toute racine de l’équation donne-t-elle des quantités positives ?']]),
-    apres: { html: `<p class="small">Le palier passe à ${fr(X_EXCES, 2)} mol : c’est le même état que celui qu’on atteint après avoir ajouté l’alcool à l’équilibre.</p>` } } },
+    apres: { html: `<p class="small">Il n’y a que ${n1} mol d’acide : on ne peut pas faire plus de ${n1} mol d’ester. Le palier passe à ${fr(X_EXCES, 2)} mol : c’est le même état que celui qu’on atteint après avoir ajouté l’alcool à l’équilibre.</p>` } } },
 { cle: 'rendement', beat: 5, scene: 'carte', set: ct('rdt'), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'le rendement sur le réactif limitant',
   text: ['Le [[rendement]] <i>r</i> est la quantité d’ester obtenue, divisée par celle qu’on aurait si la réaction était totale.', `Ici : ${n1} mol d’acide, ${fr(B_EXCES, 2)} mol d’alcool, ${fr(X_EXCES, 2)} mol d’ester. Calcule <i>r</i>.`] },
 { cle: 'curseur', beat: 5, scene: 'courbe', set: EST({ exc: 1, xv: 1, bx: 1, pal: 0, t: 0, tit: 'De plus en plus d’alcool', sub: `pour ${n1} mol d’acide` }), ctl: 'alcool', needLabel: 'Dépasse 90 %',
@@ -383,12 +386,12 @@ const STEPS = [
     ['baisse, puisqu’on retire un produit', 'Pari noté. Regarde la nouvelle courbe.']]),
     apres: { html: '<p class="small">Sans eau, <i>Q</i><sub>r</sub> reste sous <i>K</i> : l’estérification continue. L’hydrolyse n’a plus rien pour défaire l’ester.</p>' } } },
 { cle: 'plus-vite-plus-loin', beat: 5, scene: 'leviers', set: { rang: 0 }, sujet: 'vitesse ou quantité finale',
-  text: [`Le parfumeur a assez d’ester à ${ne} mol. Il veut seulement l’avoir plus tôt.`, 'Il va…'],
+  text: [`Le parfumeur veut garder la même quantité finale, ${ne} mol, mais l’avoir plus tôt.`, 'Quels gestes raccourcissent l’attente sans la changer ?'],
   verifie: { reveal: [{ p: { rang: 1 }, d: 1600 }], ...VF([
     ['chauffer et ajouter de l’acide sulfurique', true, 'Oui : ces deux gestes raccourcissent l’attente sans toucher au palier.'],
-    ['doubler la quantité d’alcool au départ', false, 'Ce geste agit sur la quantité d’ester obtenue. Ici, le parfumeur veut gagner du temps.', 'Cherche les gestes qui ont gardé le même palier.'],
-    ['retirer l’eau à mesure qu’elle se forme', false, 'Ce geste fait monter la quantité finale, pas la vitesse. Il faut un geste qui accélère.', 'Lequel des gestes essayés a rendu la courbe plus raide, sans la faire monter ?']]),
-    apres: { html: '<p><b>Deux gestes font arriver plus tôt : chauffer, ajouter un catalyseur.</b></p><p class="small">Deux autres font aller plus loin : un réactif en excès, l’eau enlevée. Voilà la réponse à l’énigme.</p>' } } },
+    ['doubler la quantité d’alcool au départ', false, 'Ce geste change le palier ; on cherche ceux qui le gardent.', 'Cherche les gestes qui ont gardé le même palier.'],
+    ['retirer l’eau à mesure qu’elle se forme', false, 'Ce geste change le palier ; on cherche ceux qui le gardent.', 'Sur sa courbe, la quantité d’ester finissait-elle au même niveau ?']]),
+    apres: { html: '<p><b>Deux gestes font arriver plus tôt au même palier : chauffer, ajouter un catalyseur.</b></p><p class="small">Deux autres font aller plus loin : un réactif en excès, l’eau enlevée. Voilà la réponse à l’énigme.</p>' } } },
 
 /* ===== 6. au bac ===== */
 { cle: 'bac23-geste', beat: 6, scene: 'courbe', set: BAC('b23', 'deux mélanges, deux courbes'), sujet: 'repérer le catalyseur sur une courbe',
@@ -420,9 +423,9 @@ const STEPS = [
 { cle: 'bac13-exces', beat: 6, scene: 'carte', set: ct('b13ex'), sujet: 'vérifier un avancement avec K',
   text: ['2-4, une vitesse, se traite avec la cinétique. 2-6 : « S’assurer que la nouvelle valeur de l’avancement de la réaction à l’équilibre est <i>x</i>′<sub>éq</sub> = 78,5 mmol. »', 'La ligne qui le prouve :'],
   verifie: { reveal: [{ p: { rv: 1 }, d: 800 }], ...VF([
-    ['78,5² / (71,5 × 21,5) ≈ 4,0', true, `Oui : on retrouve le <i>K</i> de 2-5 (${fr(B13.k2, 2)} contre ${fr(B13.k, 2)}), avec d’autres quantités de départ.`],
-    ['78,5² / (21,5 × 21,5) ≈ 13', false, 'Tu as donné la même quantité restante aux deux réactifs. Il reste 150 − 78,5 d’acide, et 100 − 78,5 d’éthanol.', 'Calcule séparément ce qui reste de chaque réactif.'],
-    ['78,5 / (71,5 × 21,5) ≈ 0,05', false, 'Il manque l’eau au numérateur : elle se forme autant que l’ester.', 'Combien de produits y a-t-il dans le quotient ?']]) } },
+    ['78,5² / (71,5 × 21,5)', true, `Oui : ce quotient vaut environ ${fr(B13.k2, 1)}. On retrouve le <i>K</i> de 2-5 (${fr(B13.k2, 2)} contre ${fr(B13.k, 2)}), avec d’autres quantités de départ.`],
+    ['78,5² / (21,5 × 21,5)', false, 'Tu as donné la même quantité restante aux deux réactifs. Il reste 150 − 78,5 d’acide, et 100 − 78,5 d’éthanol.', 'Calcule séparément ce qui reste de chaque réactif.'],
+    ['78,5 / (71,5 × 21,5)', false, 'Il manque l’eau au numérateur : elle se forme autant que l’ester.', 'Combien de produits y a-t-il dans le quotient ?']]) } },
 { cle: 'bac12-rendement', beat: 6, scene: 'carte', set: ct('b12'), sujet: 'un rendement à partir de masses',
   text: ['PC 2012 : « Partant d’une masse <i>m</i><sub>A</sub> = 38,5 g d’alcool ROH, on obtient à la fin de la réaction une masse <i>m</i><sub>E</sub> = 2 g d’ester <i>E</i>. »', '2-3-a : « Calculer le rendement <i>r</i> de cette réaction. »'],
   verifie: { ...VF([
@@ -452,11 +455,11 @@ const STEPS = [
 
 /* ===== 7. bilan ===== */
 { cle: 'retour', beat: 7, scene: 'carte', set: ct('retour'), sujet: 'combiner les deux sortes de gestes',
-  text: ['Dernière question, pour le chimiste : il n’a que 1,00 mol d’un acide cher et veut plus de 0,90 mol d’ester, sans attendre des mois.', 'Il prend…'],
+  text: ['Dernière question, pour le chimiste : il n’a que 1,00 mol d’un acide cher et veut plus de 0,90 mol d’ester, en quelques jours.', 'Il prend…'],
   verifie: { ...VF([
     ['4 mol d’éthanol et de l’acide sulfurique', true, `Oui : un grand excès monte le palier à ${fr(X_4, 2)} mol, le catalyseur y mène vite.`],
     ['1 mol d’éthanol et de l’acide sulfurique', false, `Le palier reste ${ne} mol : le catalyseur fait seulement arriver plus tôt.`, 'Ce mélange monte-t-il le palier au-dessus de 0,90 ?'],
-    ['4 mol d’éthanol à froid, sans catalyseur', false, 'Le palier est assez haut, mais il faudrait des mois pour l’atteindre.', 'Le palier est haut : et la durée ?']]),
+    ['4 mol d’éthanol à froid, sans catalyseur', false, 'Le palier est assez haut, mais il faut plus de deux semaines ; le catalyseur y mène en deux jours.', 'Le palier est haut : mais en combien de temps est-il atteint ?']]),
     apres: { html: `<p class="small">Avec 4 mol d’éthanol, <i>x</i><sub>éq</sub> ≈ ${fr(X_4, 2)} mol. Un geste pour aller loin, un geste pour aller vite.</p>` } } },
 { cle: 'fin', beat: 7, scene: 'end', seq: [{ p: { n: 7 }, d: 3600, w: 300 }],
   text: ['Fin de la leçon. La courbe de ton parfumeur n’a plus de secret.'],
@@ -465,7 +468,7 @@ const STEPS = [
 
 /* ---------- les mots ---------- */
 const mots = {
-  ester: { t: 'ester', d: 'Une molécule qui porte le groupe –CO–O– entre deux chaînes carbonées. Beaucoup sentent bon : on en met dans les parfums et les arômes.' },
+  ester: { t: 'ester', d: 'Une molécule qui porte le groupe –CO–O– relié à une chaîne carbonée du côté du O. Beaucoup sentent bon : on en met dans les parfums et les arômes.' },
   catalyseur: { t: 'catalyseur', d: 'Une espèce qui accélère une réaction sans figurer dans son bilan : on la retrouve à la fin.' },
   anhydride: { t: 'anhydride d’acide', d: 'Une molécule qui porte –CO–O–CO–. Il réagit avec un alcool plus vite et plus complètement que l’acide : chapitre suivant.' },
   equilibre: { t: 'équilibre dynamique', d: 'L’état où les quantités ne changent plus parce que les deux sens de la réaction vont à la même vitesse.' },
@@ -486,10 +489,10 @@ function profileHTML() {
   const rows = Q.map(([ok, t, exo]) => `<li class="${ok === true ? 'ok' : ok === false ? 'ko' : ''}">${ok === true ? '✓' : ok === false ? '✗' : '·'} ${t}${ok === false ? ` : refais ${exo}` : ''}</li>`).join('');
   const bets = [];
   const b1 = bet('quatre-leviers'); if (b1 != null) bets.push(b1 ? 'à l’énigme, tu avais vu les deux bons gestes' : 'à l’énigme, chauffer ou le catalyseur t’avait tenté');
-  const b2 = bet('catalyseur-pari'); if (b2 != null) bets.push(b2 ? 'tu avais prévu le même palier avec le catalyseur' : 'tu pensais que le catalyseur changeait le palier ou pas la vitesse');
+  const b2 = bet('catalyseur-pari'); if (b2 != null) bets.push(b2 ? 'tu avais prévu le même palier avec le catalyseur' : 'tu pensais que le catalyseur ferait monter le palier');
   const b3 = bet('depart-ester'); if (b3 != null) bets.push(b3 ? 'tu avais prévu que les deux ballons se rejoignent' : 'le second ballon t’a surpris');
   return `<p class="res">${phrase}</p><a class="lien-exos" href="/pilote/esterification/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><div class="pari-k">Les pièges</div><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(' ; ')}.</p>` : ''}<div class="next"><div class="pari-k">Dans les exercices</div><ol><li>Reconnaître les groupes.</li><li>Nommer un ester.</li><li>Écrire l’équation.</li><li>Calculer K ou la composition.</li><li>Un réactif en excès.</li><li>Un ajout à l’équilibre.</li><li>Calculer un rendement.</li><li>Doser l’acide restant.</li><li>Le bon geste.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><div class="pari-k">Les pièges</div><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(' ; ')}.</p>` : ''}<div class="next"><div class="pari-k">Dans les exercices</div><ol><li>Reconnaître les groupes.</li><li>Nommer un ester.</li><li>Écrire l’équation.</li><li>Calculer K ou la composition.</li><li>Un réactif en excès.</li><li>Un ajout à l’équilibre.</li><li>Calculer un rendement.</li><li>Doser l’acide restant.</li><li>Durée et quantité finale.</li></ol></div></details>`;
 }
 
 STEPS.forEach((st) => {
@@ -500,10 +503,6 @@ STEPS.forEach((st) => {
   st.etats = st.ctl === 'temps' ? [{ p: { t: 1, pal: 1, pts: 1 } }] : st.ctl === 'calc' ? [{ p: CALC[st.cle].p }] : st.ctl === 'trace' ? [{ p: { tr: 1 } }] : st.etats;
 });
 
-/* « Passer » : le bouton des deux questions d'entrée */
-const surSaut = (e) => { const b = e.target.closest && e.target.closest('[data-aller]'); if (!b || !root.contains(b)) return; const i = STEPS.findIndex((s) => s.cle === b.dataset.aller); if (i >= 0) { e.preventDefault(); ctx.aller(i); } };
-root.addEventListener('click', surSaut);
-
 return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
   etat: () => ({ tps: S.tps, trace: S.trace && S.trace.map((x) => Math.round(x * 1000) / 1000), calc: S.calc, bx: S.bx, bxOk: S.bxOk }),
   retablir(o) {
@@ -513,7 +512,7 @@ return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT,
   reset() { S.tps = 0; S.trace = null; S.calc = {}; S.bx = 1; S.bxOk = false; scenes.courbe.trVals = null; },
   plain: (s) => s.replace(/⇄/g, ' double flèche ').replace(/ ?%/g, ' pour cent').replace(/–/g, ' ').replace(/₂/g, ' 2').replace(/₃/g, ' 3').replace(/→/g, ' flèche '),
   quitter() { if (geste) { geste.stop(); geste = null; } },
-  demonter() { if (geste) geste.stop(); root.removeEventListener('click', surSaut); },
+  demonter() { if (geste) geste.stop(); },
 };
 });
 }

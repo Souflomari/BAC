@@ -43,14 +43,14 @@ export default {
     retour: q("DEPL", "-", "tot", "cinth"),
   },
   g: {
-    "est-groupes": { "acide pris pour un ester": C("iden"), "anhydride pris pour un ester": C("iden"), "alcool pris pour un acide": C("iden"), "ester pris pour un acide": C("iden") },
+    "est-groupes": { "familles confondues": C("iden") },
     "est-nommer": { "les deux parties du nom échangées": C("nom"), "le carbone du CO oublié": C("carbone-co") },
     "est-equation": { "les deux parties du nom échangées": C("nom"), "acide et alcool mal identifiés": C("acide-alcool"), "l’eau oubliée dans l’équation": C("eau") },
-    "est-k": { "racine carrée oubliée": C("alg"), "avancement final pris égal au maximal": C("xmax"), "l’eau absente du quotient": C("eau"), "quotient renversé": C("khyd") },
-    "est-exces": { "excès sans effet": C("exces"), "quantité restante mal comptée": C("reste"), "racine impossible gardée": C("racine") },
+    "est-k": { "racine carrée oubliée": C("alg"), "carré oublié": C("alg"), "avancement final pris égal au maximal": C("xmax"), "quantité restante mal comptée": C("reste"), "un produit oublié dans le quotient": C("alg"), "l’eau absente du quotient": C("eau"), "quotient renversé": C("khyd") },
+    "est-exces": { "excès sans effet": C("exces"), "avancement final pris égal au maximal": C("xmax"), "racine impossible gardée": C("racine") },
     "est-ajout": { "quotient de réaction confondu avec K": C("kq"), "quantité restante mal comptée": C("reste"), "rendement sur le réactif en excès": C("rdt"), "sens contraire": "-" },
     "est-rendement": { "rendement sur le réactif en excès": C("rdt"), "rapport de masses": C("rdt-masse"), "rendement sur le total": C("rdt") },
     "est-dosage": { "acide restant pris pour l’avancement": C("xmax"), "millilitres non convertis": "i" },
-    "est-leviers": { "catalyseur qui donne plus d’ester": C("cata"), "chaleur qui donne plus d’ester": C("chauf"), "vitesse et quantité finale confondues": C("cinth"), "équilibre vu comme un arrêt": C("arret") },
+    "est-leviers": { "catalyseur qui donne plus d’ester": C("cata"), "chaleur qui donne plus d’ester": C("chauf"), "vitesse et quantité finale confondues": C("cinth"), "quantité finale qui diminue": "-" },
   },
 };

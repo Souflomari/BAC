@@ -74,7 +74,8 @@ export const QR = (nE, nW, nA, nB) => (nE * nW) / (nA * nB);
 export const AJOUT = 1.0;
 export const APRES_AJOUT = { acide: RESTE, alcool: RESTE + AJOUT, ester: X_EQ, eau: X_EQ };
 export const QR_AJOUT = QR(X_EQ, X_EQ, RESTE, RESTE + AJOUT); // 1,0
-export const QR_AJOUT_OUBLI = QR(X_EQ, X_EQ, RESTE, AJOUT); // 4/3 : l'alcool déjà là oublié
+const d2 = (v) => Math.round(v * 100) / 100;
+export const QR_AJOUT_OUBLI = QR(d2(X_EQ), d2(X_EQ), d2(RESTE), AJOUT); // 1,4 : l'alcool déjà là oublié, avec les valeurs affichées
 export const X_EXCES = xEq(N0, B_EXCES); // 0,845
 export const X_EXCES_2 = racines(N0, B_EXCES)[1]; // 3,155
 export const R_EXCES = Math.round((100 * X_EXCES) / N0); // 85
@@ -89,7 +90,7 @@ export const X_4 = xEq(N0, 4 * N0); // 0,930
 
 /* la copie à corriger : 0,50 mol + 0,50 mol */
 export const COPIE = (() => {
-  const n = 0.5, x = xEq(n, n), reste = n - x;
+  const n = 0.6, x = xEq(n, n), reste = n - x; // 0,60 : les valeurs affichées tombent juste (K faux = 10)
   return { n, x, reste, faux: x / (reste * reste), juste: (x * x) / (reste * reste) };
 })();
 
@@ -144,7 +145,7 @@ export function outilsEh(ctx) {
   }
   function titre(g, t, s, x = 500) {
     const T = lab(g, x, 54, t || "", "eh-t s-ink", "middle", 30);
-    const S = lab(g, x, 90, s || "", "eh-s s-c", "middle", 24);
+    const S = lab(g, x, 98, s || "", "eh-s s-c", "middle", 24);
     return { T, S, set(a, b) { setFx(T, a || ""); setFx(S, b || ""); } };
   }
   return { ...O, lab, titre };

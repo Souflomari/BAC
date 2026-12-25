@@ -19,6 +19,9 @@ export function scenesA(ctx, O) {
   const L = (parent, cls, w, x1, y1, x2, y2, extra = {}) => E("line", { class: cls, "stroke-width": w, "stroke-linecap": "round", x1, y1, x2, y2, ...extra }, parent);
   const chemin = (fn, a, b, X, Y, n = 150) => { let d = ""; for (let i = 0; i <= n; i++) { const t = a + ((b - a) * i) / n; d += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(fn(t)).toFixed(1); } return d; };
 
+  /** une flèche horizontale : la pointe, petite, a la couleur du trait */
+  const fleche = (parent, c, x1, x2, y) => { const s = x2 > x1 ? 1 : -1; L(parent, `k-${c}`, 5, x1, y, x2 - 14 * s, y); E("path", { d: `M${x2} ${y}l${-18 * s} -9v18z`, class: `s-${c}` }, parent); };
+
   scene("courbe", {
     p: {
       jeu: "est", tit: "", sub: "",
@@ -58,9 +61,10 @@ export function scenesA(ctx, O) {
 
       /* la courbe de l'élève et les variantes */
       this.tr = E("path", { class: "eh-trace" }, A);
-      this.trT = lab(A, X(3.6), Y(0.24), "en pointillé : ta courbe", "eh-s s-c", "start", 24);
+      this.trT = lab(A, X(3.4), Y(0.24), "en points : ta courbe", "eh-s s-c", "start", 24);
+      this.ghT = lab(A, X(3.4), Y(0.13), "en tirets : sans catalyseur", "eh-s s-c", "start", 24);
       this.cat = E("path", { class: "k-a nofill", "stroke-width": 5 }, A);
-      this.catT = lab(A, X(0.9), Y(0.82), "avec acide sulfurique", "eh-s s-a", "start", 24);
+      this.catT = lab(A, X(1.05), Y(0.4), "avec acide sulfurique", "eh-s s-a", "start", 24);
       this.ch = E("path", { class: "k-a nofill", "stroke-width": 5 }, A);
       this.chT = lab(A, X(1.2), Y(0.82), `à ${fr(T_CHAUD, 0)} °C`, "eh-l s-a", "start", 28);
       this.frT = lab(A, X(1.6), Y(0.36), `à ${fr(T_FROID, 0)} °C`, "eh-l s-ink", "start", 28);
@@ -68,14 +72,14 @@ export function scenesA(ctx, O) {
       this.excL = L(A, "k-a", 2, X0, 0, X1, 0, { "stroke-dasharray": "4 8" });
       this.excT = lab(A, X1 - 6, 0, "", "eh-l s-a", "end", 28);
       this.eau = E("path", { class: "k-a nofill", "stroke-width": 5 }, A);
-      this.eauT = lab(A, X(3.4), Y(0.96), "eau retirée à mesure", "eh-s s-a", "start", 24);
+      this.eauT = lab(A, X(3), Y(0.74), "eau retirée à mesure", "eh-s s-a", "start", 24);
       this.un = L(A, "k-dim", 2, X0, Y(1), X1, Y(1), { "stroke-dasharray": "3 6" });
 
       /* les deux sens au palier */
       this.dyn = E("g", {}, A);
-      L(this.dyn, "k-ink", 5, X(3.4), Y(X_EQ) - 56, X(5.2), Y(X_EQ) - 56, { "marker-end": "url(#arw)" });
-      L(this.dyn, "k-a", 5, X(5.2), Y(X_EQ) + 56, X(3.4), Y(X_EQ) + 56, { "marker-end": "url(#arw)" });
-      lab(this.dyn, X(4.3), Y(X_EQ) - 78, "estérification", "eh-l s-ink", "middle", 28);
+      fleche(this.dyn, "ink", X(3.4), X(5.2), Y(X_EQ) - 56);
+      fleche(this.dyn, "a", X(5.2), X(3.4), Y(X_EQ) + 56);
+      lab(this.dyn, X(4.3), Y(X_EQ) - 88, "estérification", "eh-l s-ink", "middle", 28);
       lab(this.dyn, X(4.3), Y(X_EQ) + 96, "hydrolyse", "eh-l s-a", "middle", 28);
       this.egT = lab(A, X(4.3), Y(0.2), "même vitesse : rien ne change", "eh-l s-ink", "middle", 28);
 
@@ -95,7 +99,7 @@ export function scenesA(ctx, O) {
       lab(B, Xb(7), Yb(B23.na(7, B23.T2)) - 12, "C_{2}", "eh-l s-ink", "start", 28);
       this.bP = E("g", {}, B);
       L(this.bP, "k-a", 2.5, X0, Yb(B23.neq), X1, Yb(B23.neq), { "stroke-dasharray": "10 7" });
-      lab(this.bP, X1 - 6, Yb(B23.neq) - 14, `palier : ${fr(B23.neq, 2)} mol d’acide`, "eh-l s-a", "end", 28);
+      lab(this.bP, X1 - 6, Yb(B23.neq) + 34, `palier : ${fr(B23.neq, 2)} mol d’acide`, "eh-l s-a", "end", 28);
       this.bC = E("g", {}, B);
       lab(this.bC, Xb(10), Yb(0.7), "C_{1} : palier atteint d’abord", "eh-l s-a", "start", 28);
       lab(this.bC, Xb(10), Yb(0.6), "mêmes paliers", "eh-l s-a", "start", 28);
@@ -127,6 +131,7 @@ export function scenesA(ctx, O) {
       const trace = (el, fn, v) => { el.setAttribute("d", v > 0.001 ? chemin(fn, 0, T_FIN * clamp(v, 0, 1), X, Y) : ""); show(el, v > 0.001 ? 1 : 0); };
       trace(this.main, xt, u);
       this.main.setAttribute("class", p.ghost > 0.5 ? "eh-fantome nofill" : "k-ink nofill");
+      show(this.ghT, p.ghost > 0.5 && p.tr > 0.5 ? 1 : 0);
       show(this.pal, clamp(p.pal, 0, 1));
       this.mainT.textContent = "";
       show(this.p1, clamp(p.pts, 0, 1)); show(this.p1T, clamp(p.pts, 0, 1));
@@ -144,7 +149,8 @@ export function scenesA(ctx, O) {
       trace(this.exc, xb, p.exc);
       const yb = Y(xEq(N0, b));
       this.excL.setAttribute("y1", yb.toFixed(1)); this.excL.setAttribute("y2", yb.toFixed(1)); show(this.excL, p.exc > 0.95 ? 1 : 0);
-      this.excT.setAttribute("y", (yb - 14).toFixed(1));
+      // près du haut de la grille, l’étiquette passe sous la courbe
+      this.excT.setAttribute("y", (xEq(N0, b) > 0.85 ? yb + 40 : yb - 14).toFixed(1));
       const excNom = `${fr(b, b % 1 ? 1 : 0)} mol d’alcool`;
       setFx(this.excT, p.xv > 0.5 ? `${excNom} : ${fr(xEq(N0, b), 2)} mol` : excNom);
       show(this.excT, p.exc > 0.95 ? 1 : 0);
@@ -176,8 +182,8 @@ export function scenesA(ctx, O) {
       this.colG = E("g", {}, g);
       lab(this.colG, 250, 420, "arriver plus tôt", "eh-t s-ink", "middle", 30);
       lab(this.colG, 750, 420, "aller plus loin", "eh-t s-a", "middle", 30);
-      L(this.colG, "k-ink", 5, 140, 444, 370, 444, { "marker-end": "url(#arw)" });
-      L(this.colG, "k-a", 5, 640, 444, 870, 444, { "marker-end": "url(#arw)" });
+      fleche(this.colG, "ink", 160, 340, 446);
+      fleche(this.colG, "a", 660, 840, 446);
       this.c = GESTES.map(([nom, col], i) => {
         const gg = E("g", {}, g);
         E("rect", { x: -200, y: -38, width: 400, height: 76, rx: 6, class: "cell" }, gg);

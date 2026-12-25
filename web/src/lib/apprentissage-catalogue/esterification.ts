@@ -57,7 +57,7 @@ export const ESTERIFICATION: CatalogueLecon = {
     "catalyseur-pari": { capacites: [], juste: null, options: [{ t: "monte plus vite, et finit plus h", e: "aucune" }, { t: "monte plus vite, et finit au mêm", e: "aucune" }, { t: "monte aussi vite, et finit plus", e: "aucune" }] },
     chauffer: { capacites: CATA, juste: 0, options: [{ t: "on arrive plus tôt au même palie", e: "aucune" }, { t: "on arrive plus tôt, et plus haut", e: "eh.chauf" }, { t: "on arrive en même temps, mais pl", e: "eh.chauf" }] },
     "exces-pari": { capacites: [], juste: null, options: [{ t: "toujours 0,67 mol d’ester", e: "aucune" }, { t: "entre 0,67 et 1,00 mol d’ester", e: "aucune" }, { t: "1,33 mol d’ester, soit le double", e: "aucune" }] },
-    "exces-qr": { capacites: DEPL, juste: 0, options: [{ t: "Qr = 1,0", e: "aucune" }, { t: "Qr = 4,0", e: "eh.kq" }, { t: "Qr = 1,3", e: "eh.reste" }] },
+    "exces-qr": { capacites: DEPL, juste: 0, options: [{ t: "Qr = 1,0", e: "aucune" }, { t: "Qr = 4,0", e: "eh.kq" }, { t: "Qr = 1,4", e: "eh.reste" }] },
     "exces-calcul": { capacites: COMPO, juste: 0, options: [{ t: "0,85 mol seulement", e: "aucune" }, { t: "3,15 mol seulement", e: "eh.racine" }, { t: "0,85 mol comme 3,15 mol", e: "eh.racine" }] },
     "copie-k": { capacites: K, juste: 2, options: [{ t: "La ligne 1", e: "aucune" }, { t: "La ligne 2", e: "aucune" }, { t: "La ligne 3", e: "aucune" }] },
     "eau-pari": { capacites: [], juste: null, options: [{ t: "s’arrête encore à 0,67 mol", e: "aucune" }, { t: "dépasse 0,67 mol et monte vers 1", e: "aucune" }, { t: "baisse, puisqu’on retire un prod", e: "aucune" }] },
@@ -65,7 +65,7 @@ export const ESTERIFICATION: CatalogueLecon = {
     "bac23-geste": { capacites: CATA, juste: 0, options: [{ t: "voir quelle courbe atteint son p", e: "aucune" }, { t: "voir quelle courbe a le palier l", e: "eh.cata" }, { t: "comparer les quantités de départ", e: "eh.courbe" }] },
     "bac23-ajout": { capacites: DEPL, juste: 0, options: [{ t: "environ 70 %", e: "aucune" }, { t: "environ 67 %", e: "eh.n0" }, { t: "environ 63 %", e: "eh.rdt" }] },
     "bac13-k": { capacites: K, juste: 0, options: [{ t: "K ≈ 4,1", e: "aucune" }, { t: "K ≈ 2,0", e: "eh.alg" }, { t: "K ≈ 0,24", e: "eh.khyd" }] },
-    "bac13-exces": { capacites: K, juste: 0, options: [{ t: "78,5² / (71,5 × 21,5) ≈ 4,0", e: "aucune" }, { t: "78,5² / (21,5 × 21,5) ≈ 13", e: "eh.reste" }, { t: "78,5 / (71,5 × 21,5) ≈ 0,05", e: "eh.alg" }] },
+    "bac13-exces": { capacites: K, juste: 0, options: [{ t: "78,5² / (71,5 × 21,5)", e: "aucune" }, { t: "78,5² / (21,5 × 21,5)", e: "eh.reste" }, { t: "78,5 / (71,5 × 21,5)", e: "eh.alg" }] },
     "bac12-rendement": { capacites: RDT, juste: 0, options: [{ t: "r ≈ 4,1 %", e: "aucune" }, { t: "r ≈ 5,2 %", e: "eh.rdt-masse" }, { t: "r ≈ 67 %", e: "eh.n0" }] },
     "bac12-methodes": { capacites: DEPL, juste: 0, options: [{ t: "un réactif en excès ; l’eau enle", e: "aucune" }, { t: "un catalyseur ; un chauffage plu", e: "eh.cata" }, { t: "un catalyseur ; un réactif en ex", e: "eh.cata" }] },
     retour: { capacites: DEPL, juste: 0, options: [{ t: "4 mol d’éthanol et de l’acide su", e: "aucune" }, { t: "1 mol d’éthanol et de l’acide su", e: "eh.tot" }, { t: "4 mol d’éthanol à froid, sans ca", e: "eh.cinth" }] },
@@ -74,10 +74,7 @@ export const ESTERIFICATION: CatalogueLecon = {
     "est-groupes": {
       capacites: ["pc-pc 2.4.1.1", "pc-sm 2.4.1.1", "pc-svt 2.4.8.1"], niveau: 1, optionsQcm: 4,
       erreurs: {
-        "acide pris pour un ester": "eh.iden",
-        "anhydride pris pour un ester": "eh.iden",
-        "alcool pris pour un acide": "eh.iden",
-        "ester pris pour un acide": "eh.iden",
+        "familles confondues": "eh.iden",
       },
     },
     "est-nommer": {
@@ -100,7 +97,10 @@ export const ESTERIFICATION: CatalogueLecon = {
       erreurs: {
         "racine carrée oubliée": "eh.alg",
         "avancement final pris égal au maximal": "eh.xmax",
+        "quantité restante mal comptée": "eh.reste",
         "quotient renversé": "eh.khyd",
+        "un produit oublié dans le quotient": "eh.alg",
+        "carré oublié": "eh.alg",
         "l’eau absente du quotient": "eh.eau",
       },
     },
@@ -109,7 +109,7 @@ export const ESTERIFICATION: CatalogueLecon = {
       erreurs: {
         "excès sans effet": "eh.exces",
         "racine impossible gardée": "eh.racine",
-        "quantité restante mal comptée": "eh.reste",
+        "avancement final pris égal au maximal": "eh.xmax",
       },
     },
     "est-ajout": {
@@ -139,7 +139,7 @@ export const ESTERIFICATION: CatalogueLecon = {
     "est-leviers": {
       capacites: ["pc-pc 2.4.1.5", "pc-sm 2.4.1.5", "pc-svt 2.4.8.5", "pc-pc 2.4.1.6", "pc-sm 2.4.1.6", "pc-svt 2.4.8.7", "pc-pc 2.4.1.7", "pc-sm 2.4.1.7", "pc-svt 2.4.8.8"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "équilibre vu comme un arrêt": "eh.arret",
+        "quantité finale qui diminue": "aucune",
         "vitesse et quantité finale confondues": "eh.cinth",
         "catalyseur qui donne plus d’ester": "eh.cata",
         "chaleur qui donne plus d’ester": "eh.chauf",
