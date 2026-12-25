@@ -254,6 +254,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux cylindres ont la même masse et le même rayon. L’un est plein. L’autre est creux : toute sa matière est au bord.</p><p class=\"say\" data-a=\"-1\">Sur chacun, un fil enroulé porte la même charge de 1,0&nbsp;kg. On lâche tout au même instant.</p></div>"
  },
+ "structures-groupes": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Pour user un matelas également, on change sa position. Il y en a quatre : deux faces, deux bouts.</p><p class=\"say fort\" data-a=\"-1\">Répète un même geste, deux fois ou plus. <span class=\"nw\">Fais-le</span> avec deux gestes.</p></div>"
+ },
  "suites": {
   "partie": "01 — L’énigme",
   "tag": "",
