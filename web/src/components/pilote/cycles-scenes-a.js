@@ -61,6 +61,7 @@ const ETIQ = {
   symb: [["gamétophyte (*n*)", 0.75, -58, 1], ["sporophyte (2*n*)", 0.25, -62, 1]],
   deuxm: [["fécondation", 0, 78, 0], ["méiose", 0.86, 128, 1, "start"], ["gamètes", 0.955, 128, 1, "start"]],
   tracer: [["gamétophyte (*n*)", 0.75, 26, 1], ["sporophyte (2*n*)", 0.25, 50, 1], ["méiose", 0.485, 46, 1], ["fécondation", 0, 78, 1]],
+  derbesia: [["Halicystis (*n*)", 0.75, 26, 1], ["sporophyte (2*n*)", 0.25, 50, 1], ["méiose", 0.485, 46, 1], ["zoospores", 0.575, 52, 1], ["gamètes", 0.905, 92, 1], ["fécondation", 0, 78, 1], ["zygote", 0.05, 44, 1]],
   "": [],
 };
 

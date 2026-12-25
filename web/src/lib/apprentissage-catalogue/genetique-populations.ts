@@ -28,7 +28,7 @@ export const GENETIQUE_POPULATIONS: CatalogueLecon = {
   lecon: "genetique-populations",
   matiere: "svt",
   signature:
-    "enigme,v-savoir,population,freq-genotypes,compter-alleles,p-par-genotypes,gametes-pool,q-carre,deux-pq,somme,yule,p-prime,phenotypes,une-generation,panmixie,conditions,rappel,tester-geste,theoriques,comparer,equilibre-def,on-ne-voit-pas,racine,porteurs,retour,cachette,bac-geste,bac-q,bac-2pq,bac2-p,bac2-theo,bac2-conclure,fin",
+    "enigme,v-savoir,population,freq-genotypes,compter-alleles,p-par-genotypes,gametes-pool,q-carre,deux-pq,somme,yule,p-prime,phenotypes,une-generation,panmixie,conditions,rappel,tester-geste,theoriques,comparer,equilibre-def,on-ne-voit-pas,racine,porteurs,retour,cachette,bac-geste,bac-q,bac-2pq,bac2-p,bac2-theo,bac2-conclure,bac-redige,fin",
   questions: {
     enigme: { capacites: [], juste: null, options: [{ t: "à peu près 1 : porteurs et malad", e: "aucune" }, { t: "à peu près 2 : chaque malade a d", e: "aucune" }, { t: "environ 200 : un porteur, c’est", e: "aucune" }] },
     "v-savoir": { capacites: [], juste: 0, options: [{ t: "¼ : b doit venir des deux parent", e: "aucune" }, { t: "½ : le père donne b une fois sur", e: "gh.alleles-un-seul-parent" }, { t: "¾ : trois cases sur quatre porte", e: "gh.sain-pris-pour-malade" }] },

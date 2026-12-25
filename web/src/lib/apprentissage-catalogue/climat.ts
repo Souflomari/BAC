@@ -33,7 +33,7 @@ export const CLIMAT: CatalogueLecon = {
   lecon: "climat",
   matiere: "svt",
   signature:
-    "gelee,tyndall,rayons,ordre,regler,riziere,decrire,relier,calculer,solutions,methanotrophes,bac-copie,probleme,ocean,boucle,captage,rappel,hypothese,verifier,amplifie,cycle,chlore,ozone-ou-serre,deux-ozones,pluies,halte,electricite,sources,irradie,iode,demi-vie,dechets,proteger,balance,bac-nucleaire,opinion,seul-opinion,mesures,fin",
+    "gelee,tyndall,rayons,ordre,regler,riziere,decrire,relier,calculer,solutions,methanotrophes,bac-copie,probleme,ocean,boucle,captage,rappel,hypothese,verifier,amplifie,cycle,chlore,ozone-ou-serre,deux-ozones,pluies,halte,electricite,sources,irradie,iode,demi-vie,dechets,proteger,balance,bac-nucleaire,opinion,seul-opinion,mesures,bac-redige,fin",
   questions: {
     gelee: { capacites: [], juste: null, options: [{ t: "De la pollution des usines et de", e: "aucune" }, { t: "De gaz naturellement présents da", e: "aucune" }, { t: "De la chaleur du centre de la Te", e: "aucune" }] },
     tyndall: { capacites: [], juste: null, options: [{ t: "Le diazote et le dioxygène, pres", e: "aucune" }, { t: "Le CO₂ et la vapeur d’eau, peu a", e: "aucune" }, { t: "Aucun de ces gaz, puisqu’un gaz", e: "aucune" }] },
