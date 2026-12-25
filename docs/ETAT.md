@@ -58,8 +58,8 @@ dit quand une leçon est finie.
 (figures cadrées, téléphone, question jumelle après deux erreurs, réponse écrite puis comparée) et la première leçon
 vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le pouce, la courbe tracée au doigt). En cours :
 l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055) ; les leçons hors ligne et les essais sur le
-moteur de Safari (ADR 0056). Ensuite : l'énigme avant le contrôle des acquis dans les autres leçons ; la vitrine de maths,
-la dérivation ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer) ; puis celle de
+moteur de Safari (ADR 0056). La vitrine de maths, `derivation`, est écrite et attend sa fusion
+([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer, 53 étapes). Ensuite : l'énigme avant le contrôle des acquis dans les autres leçons ; la vitrine de
 SVT, sans doute le muscle ([idées et sources](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse
 puis le tétanos). Une à la fois. Pour l'ouverture : [le message et ce qu'il faut observer chez les premiers
 élèves](lancement/premiers-eleves.md).
