@@ -16,7 +16,7 @@ const capa = (...n) => n.flatMap((k) => [`pc-sm 1.4.4.${k}`, `pc-pc 1.4.4.${k}`]
 
 const u = (s) => `\\ \\mathrm{${s}}`;
 /** écriture scientifique, avec « = » ou « ≈ » */
-const sci = (x) => { const e = Math.floor(Math.log10(Number(x.toPrecision(3))) + 1e-9), m = x / 10 ** e; return `${eg(m)}\\times10^{${e}}`; };
+const sci = (x) => { const e = Math.floor(Math.log10(Number(x.toPrecision(3))) + 1e-9), m = x / 10 ** e; if (e === 0) return eg(x); return `${eg(m)}\\times10^{${e}}`; };
 /** un coefficient devant une lettre : 1 ne s’écrit pas */
 const co = (x) => (x === 1 ? "" : `${netT(x)}\\,`);
 const NMR = u("N\\cdot m\\cdot rad^{-1}"), NPM = u("N\\cdot m^{-1}"), S2 = u("s^{-2}");
