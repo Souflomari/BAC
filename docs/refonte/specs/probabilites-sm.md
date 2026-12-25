@@ -148,7 +148,8 @@ Deux critiques neuves, pédagogie et fidélité au bac ; chaque constat vérifi�
 
 ## 10. Relectures après l'écriture (25 décembre 2026)
 
-Science et exercices, relus à neuf ; chaque constat vérifié dans le code avant de corriger.
+Science, exercices et navigateur, relus à neuf ; chaque constat vérifié dans le code avant de corriger.
 - **Corrigé, leçon** : « nulle part ailleurs » dans `glisser` ne valait que jusqu'à 1,9 ; deux dessins de la réponse passaient à l'écran à l'entrée de `rang` et de `representer` (posés sans glissement) ; un cercle vide répondait à une question de `representer` ; l'urne de `n-boules` n'est pas celle de la leçon 3 ; un piège de `bac-carres` avait la valeur d'une autre erreur ; une fraction fausse n'est plus appelée « un arrondi » ; les options de `seul-traduire` ont la même forme.
 - **Corrigé, exercices** : dans G3, une question donnait la réponse de la précédente, et quatre boules sur cinq faisaient tomber juste une méthode fausse ; dans G2, un retour ne visait pas la bonne erreur et des hauteurs touchaient un point ; G1 reconnaît la réponse 0, et sa correction dessine F.
+- **Corrigé, navigateur** : en revenant sur une étape à saisie ou à geste, la figure d'une autre étape restait à l'écran ; « Avancer pour moi » donnait la conclusion avant le trait ; « un arrondi » ne se dit plus que de la valeur arrondie ou coupée ; la conclusion de `bac-f` et `enigme-fin` vient dans la vue au téléphone ; le foyer du clavier ne se perd plus.
 - **Laissé** : les escaliers de `bac-f` et `enigme-fin` n'ont ni points pleins ni cercles vides, car leurs plus petites marches font 3 px ; dans `savoir`, 4/10 est aussi la colonne de 2 buts, car la loi est celle de la leçon 3.
