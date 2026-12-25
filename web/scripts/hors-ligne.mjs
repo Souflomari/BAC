@@ -423,14 +423,15 @@ const SCENARIOS = {
   async plein({ page, net, contexte, verifier, dire }) {
     if (MOTEUR !== "chromium") return dire("non joué : seul Chromium permet d'imposer un quota");
     const cdp = await contexte.newCDPSession(page);
-    await cdp.send("Storage.overrideQuotaForOrigin", { origin: net.base, quotaSize: 3.2 * 1024 * 1024 });
+    await cdp.send("Storage.overrideQuotaForOrigin", { origin: net.base, quotaSize: 1.9 * 1024 * 1024 });
     for (const c of [LECON, "/pilote/suites", "/pilote/muscle", "/pilote/logarithme"]) {
       await page.goto(net.base + c, { waitUntil: "load" });
       await attendreGardee(page, c).catch(() => verifier(false, `appareil plein : ${c}, la page d'aujourd'hui, n'est pas gardée`));
     }
     const { fiches } = await gardees(page);
     verifier(fiches.length < 4, "le quota n'a pas été atteint : l'essai ne prouve rien");
-    dire(`quota de 3,2 Mo : restent ${fiches.map((f) => f.chemin).join(", ")}`);
+    const e = await page.evaluate(() => navigator.storage.estimate());
+    dire(`quota ${Math.round(e.quota / 1024)} ko, occupé ${Math.round(e.usage / 1024)} ko : restent ${fiches.map((f) => f.chemin).join(", ")}`);
   },
 
   /** L'arrêt (HORS_LIGNE éteint) : à la visite suivante, plus de service, plus de copies, et la page marche. */

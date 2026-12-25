@@ -16,7 +16,7 @@ de la séance.
 3. **Les données de navigation interne (RSC) ne sont jamais gardées.** Sans réseau, Next recharge la page entière, qui
    vient de sa copie. C'est plus lent d'un instant, et cela exclut le mélange de deux constructions.
 4. **Rien d'avance.** Seule une page ouverte est gardée. La première leçon coûte environ 320 ko de plus, presque tout en
-   polices que ses étapes demanderaient ; ensuite, une page revue coûte moins de 20 ko. Une page atteinte par un lien
+   polices que ses étapes demanderaient ; ensuite, une page revue coûte environ 20 ko. Une page atteinte par un lien
    interne voit son HTML demandé une fois (10 à 70 ko ; 150 à 480 ko pour un « cours écrit »). Avec l'économiseur de
    données, ces cours et les polices d'avance sont sautés.
 5. **Au plus 30 pages et 40 Mo.** La page vue il y a le plus longtemps part la première, et aussi quand l'appareil est
