@@ -17,10 +17,6 @@
 .pilote[data-pilote="muscle"] .mu-chip { margin: 0; text-align: left; }
 .pilote[data-pilote="muscle"] .mu-chip.mu-place { text-decoration: line-through; }
 
-/* le curseur de fréquence : une rangée de 48 px au moins */
-.pilote[data-pilote="muscle"] .mu-cur { display: grid; gap: 4px; font-size: 1rem; }
-.pilote[data-pilote="muscle"] .mu-cur input { width: 100%; min-height: 48px; margin: 0; accent-color: var(--color-text-primary); }
-
 /* un repère numéroté, posé sur la figure ; le repère en cours porte l'accent */
 .pilote[data-pilote="muscle"] .mu-rep { fill: var(--st-cell); stroke: var(--st-ink); stroke-width: 2; }
 .pilote[data-pilote="muscle"] .mu-rep-on { fill: var(--st-cell); stroke: var(--st-a); stroke-width: 4; }
@@ -28,17 +24,53 @@
 /* le bilan de fin : les sous-lignes en poids normal */
 .pilote[data-pilote="muscle"] [data-pilote-scene] .mu-fin2 { font-weight: 400; }
 
-/* la rédaction attendue au bac, ligne à ligne : la police de l'interface, pas celle des maths */
-.pilote[data-pilote="muscle"] .deriv .m.mu-ligne { font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.4; overflow: visible; white-space: normal; }
-.pilote[data-pilote="muscle"] .deriv li.ancien .m.mu-ligne { font-size: 0.9375rem; }
 .pilote[data-pilote="muscle"] .mu-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
 /* ce qui suit la réponse d'un pari : un paragraphe à part */
 .pilote[data-pilote="muscle"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
 .pilote[data-pilote="muscle"] .mot-zone { scroll-margin-bottom: 96px; }
 
 /* un appariement : deux listes, l'une numérotée, l'autre lettrée */
-.pilote[data-pilote="muscle"] .mu-app { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 12px; margin: 4px 0; font-size: 0.9rem; line-height: 1.3; }
+.pilote[data-pilote="muscle"] .mu-app { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 12px; margin: 4px 0 12px; font-size: 0.9375rem; line-height: 1.3; }
 .pilote[data-pilote="muscle"] .mu-app ol { margin: 0; padding-left: 1.4em; list-style: decimal; }
 .pilote[data-pilote="muscle"] .mu-app ul { margin: 0; padding-left: 1.6em; list-style: lower-alpha; }
 .pilote[data-pilote="muscle"] .mu-app li { margin-bottom: 3px; }
 @media (max-width: 480px) { .pilote[data-pilote="muscle"] .mu-app { grid-template-columns: 1fr; } }
+
+/* un sujet du bac, mot pour mot */
+.pilote[data-pilote="muscle"] .mu-cite { margin: 4px 0 6px; padding: 12px 16px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 6px; font-size: 1.0625rem; line-height: 1.45; }
+.pilote[data-pilote="muscle"] .mu-cite p { margin: 0; }
+.dark .pilote[data-pilote="muscle"] .mu-cite { background: var(--color-surface-container-high); }
+
+/* les gestes : le grand bouton qu'on tient ou qu'on tapote, les formes toutes prêtes */
+.pilote[data-pilote="muscle"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilote[data-pilote="muscle"] .ctl-btns .ctl-btn { margin: 0; }
+.pilote[data-pilote="muscle"] .ctl-btn[hidden] { display: none; }
+.pilote[data-pilote="muscle"] .ctl-note:empty { visibility: hidden; }
+.pilote[data-pilote="muscle"] .formes .ctl-btn { font-weight: 500; }
+.pilote[data-pilote="muscle"] .mu-app2 .ctl-btn { flex: 1 1 40%; min-height: 64px; font-size: 1.125rem; touch-action: manipulation; }
+.pilote[data-pilote="muscle"] #tenir { flex: 1 1 100%; min-height: 64px; font-size: 1.125rem; background: var(--color-text-primary); color: var(--color-surface-base); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pilote[data-pilote="muscle"] #tenir:hover:not(:disabled) { background: var(--color-text-primary); }
+.pilote[data-pilote="muscle"] #tenir.tenu { background: var(--color-signal); border-color: var(--color-signal); }
+.pilote[data-pilote="muscle"] #montre[aria-disabled="true"] { opacity: .35; }
+
+/* la courbe de l'élève, en pointillé ; la zone où il la trace */
+.pilote[data-pilote="muscle"] .mu-main { stroke: var(--st-c); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 11; }
+.pilote[data-pilote="muscle"] .mu-doigt { fill: transparent; pointer-events: none; touch-action: none; cursor: crosshair; }
+.pilote[data-pilote="muscle"] .mu-halo { transform-box: fill-box; transform-origin: center; animation: mu-halo 1.6s ease-in-out infinite; }
+@keyframes mu-halo { 50% { transform: scale(1.35); opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .pilote[data-pilote="muscle"] .mu-halo { animation: none; } }
+
+/* l'avant-bras, les cylindres de la descente */
+.pilote[data-pilote="muscle"] .mu-peau { fill: var(--st-cell); }
+.pilote[data-pilote="muscle"] line.mu-peau, .pilote[data-pilote="muscle"] path.mu-peau.nofill { stroke: var(--st-cell); fill: none; }
+.pilote[data-pilote="muscle"] .mu-peau2, .pilote[data-pilote="muscle"] .mu-coupe { fill: var(--st-bg); }
+.pilote[data-pilote="muscle"] line.mu-peau2 { stroke: var(--st-bg); }
+.pilote[data-pilote="muscle"] .mu-sombre { fill: var(--st-ink); fill-opacity: .55; }
+.pilote[data-pilote="muscle"] .mu-fond { fill: var(--st-bg); }
+/* dix parties dans la barre du haut */
+.pilote[data-pilote="muscle"] .beats { gap: 4px; }
+.pilote[data-pilote="muscle"] .nw { white-space: nowrap; }
+
+@media (max-width: 639px) {
+  .pilote[data-pilote="muscle"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
+}

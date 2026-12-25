@@ -133,6 +133,7 @@ export function scenesC(ctx, O, FIN) {
     build(g) {
       this.ti = titre(g, "", "");
       this.cols = [0, 1].map(() => fx(g, 0, 190, "", "t-lab2 s-ink", "middle"));
+      this.tete = fx(g, 80, 190, "", "t-lab2 s-ink", "start");
       this.rows = TABLES.fibres.rows.map(() => ({ g: E("g", {}, g), lab: null }));
       this.rows.forEach((r) => { r.lab = fx(r.g, 80, 0, "", "t-lab2 s-ink", "start"); r.v = [0, 1].map(() => fx(r.g, 0, 0, "", "t-big2 s-ink", "middle")); r.l = E("line", { x1: 60, x2: 940, class: "k-line", "stroke-width": 1.4 }, r.g); });
       this.key = fx(g, 500, 610, "", "t-sous", "middle");
@@ -140,7 +141,7 @@ export function scenesC(ctx, O, FIN) {
     render() {
       const p = this.p, T = TABLES[p.mode] || TABLES.chaleur, nv = T.cols.length;
       this.ti.set(p.tit, p.sub);
-      const x0 = nv === 1 ? [830] : p.mode === "fibres" ? [560, 800] : [620, 830];
+      const x0 = nv === 1 ? [830] : p.mode === "fibres" || p.mode === "bac26" ? [560, 800] : [620, 830];
       this.cols.forEach((c, j) => { setFx(c, T.cols[j] || ""); c.setAttribute("x", x0[j] ?? 0); show(c, j < nv ? 1 : 0); });
       const rows = T.rows.filter((r) => r[2] !== "vf" || p.vf > 0.001), pas = Math.min(74, 330 / T.rows.length);
       this.rows.forEach((r, i) => {
@@ -151,9 +152,10 @@ export function scenesC(ctx, O, FIN) {
         const idx = rows.indexOf(ligne), y = 262 + (idx < 0 ? T.rows.filter((q) => q[2] !== "vf").length : idx) * pas;
         r.g.setAttribute("transform", `translate(0 ${f1(y)})`);
         setFx(r.lab, ligne[0]); r.l.setAttribute("y1", 16); r.l.setAttribute("y2", 16);
-        r.v.forEach((t, j) => { setFx(t, j < nv ? (typeof ligne[1][j] === "string" ? ligne[1][j] : plus(ligne[1][j])) : ""); t.setAttribute("x", x0[j] ?? 0); show(t, j < nv ? clamp(p.v - j, 0, 1) : 0); });
+        r.v.forEach((t, j) => { { const mot = typeof ligne[1][j] === "string" && !/^\++$/.test(ligne[1][j]); t.setAttribute("class", mot ? "t-lab2 s-ink" : "t-big2 s-ink"); } setFx(t, j < nv ? (typeof ligne[1][j] === "string" ? ligne[1][j] : plus(ligne[1][j])) : ""); t.setAttribute("x", x0[j] ?? 0); show(t, j < nv ? clamp(p.v - j, 0, 1) : 0); });
       });
-      setFx(this.key, p.mode === "milieux" || /\+/.test(p.sub) ? "" : "plus il y a de « + », plus la valeur est élevée"); show(this.key, 1);
+      setFx(this.key, T.key ?? (/\+/.test(p.sub) ? "" : "plus il y a de « + », plus la valeur est élevée"));
+      show(this.tete, T.tete ? 1 : 0); setFx(this.tete, T.tete || ""); show(this.key, 1);
     },
   });
 

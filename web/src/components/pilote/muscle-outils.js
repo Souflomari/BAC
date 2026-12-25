@@ -5,8 +5,8 @@
  * exercices sortent d'ici. Plan : docs/refonte/specs/muscle.md §3.4.
  *
  * Chaque constante porte sa source ou le mot « modèle ». Les valeurs de modèle sont des choix de dessin, dits
- * tels : aucune n'est une grandeur physiologique (le plan §1.3 les écarte). Rien de ce qui est sous verrou
- * (sujets non transcrits : DOC26, PLUS26, TAB24R, MILIEUX, le détail 2 + 2 + 34) n'est écrit ici.
+ * tels : aucune n'est une grandeur physiologique (le plan §1.3 les écarte). Les documents du bac redessinés (DOC2, COUPES26,
+ * les tableaux bac20 et bac26) disent d'où ils viennent.
  */
 
 export const NB = " ";
@@ -82,23 +82,83 @@ export function trace(f, n, duree) {
   for (let i = 0; i <= n; i++) { const t = (duree * i) / n; o.push([t, tension(t, ts)]); }
   return o;
 }
-/** le régime d'une fréquence : « isolées » (la trace revient à 0 entre deux stimulations), « imparfait », « parfait » (ondulation sous 2 % du plateau) */
-export function regime(f) {
-  const ts = stimulations(f, 14 / f + T0), a = ts[ts.length - 3], b = ts[ts.length - 2];
+/** le régime d'un tracé quelconque, entre deux instants : « isolées » (il y revient à 0), « imparfait » (il ondule), « parfait » (sous 1,2 %
+ *  d'ondulation, le plateau paraît lisse au rendu ; à la fréquence 8, 1,9 % : encore des festons nets) */
+export function regimeEntre(ts, a, b) {
   let lo = Infinity, hi = -Infinity;
   for (let i = 0; i <= 400; i++) { const v = tension(a + ((b - a) * i) / 400, ts); lo = Math.min(lo, v); hi = Math.max(hi, v); }
-  if (lo < 0.05 * hi) return "isolées";
-  return (hi - lo) / hi < 0.012 ? "parfait" : "imparfait";      // sous 1,2 % d'ondulation, le plateau paraît lisse au rendu (à 8, 1,9 % : encore des festons nets)
+  return lo < 0.05 * hi ? "isolées" : (hi - lo) / hi < 0.012 ? "parfait" : "imparfait";
+}
+/** le régime d'une fréquence régulière */
+export function regime(f) {
+  const ts = stimulations(f, 14 / f + T0);
+  return regimeEntre(ts, ts[ts.length - 3], ts[ts.length - 2]);
 }
 export const REGIMES = ["isolées", "imparfait", "parfait"];
-export const FREQS = [0.5, 0.8, 1.3, 2, 3, 4, 6, 8, 12, 16];            // les fréquences du curseur (modèle, affichées sans unité)
 export const F3 = { a: 0.6, b: 3, c: 12 };                                 // les trois tracés de `tetanos`
-export const DUREE_MYO = 5;                                                // la fenêtre de temps des tracés
+export const FREQS = [0.5, 0.8, 1.3, 2, 3, 4, 6, 8, 12, 16];            // les fréquences des tracés des exercices (modèle, affichées sans unité)
+export const DUREE_MYO = 5;                                                // la fenêtre de temps des tracés des exercices
 export const DECALAGE_DEUX = 0.6;                                          // la seconde stimulation, pendant le relâchement
 export const phases = () => ({ stim: T0, debut: T0 + TL, pic: T0 + TL + TP, fin: T0 + TL + 8 * TP });
 /** l'amplitude de la k-ième secousse d'une série isolée : fibre I (rouge) et fibre II (pâle), décroissance de modèle, II plus rapide */
 export const fatigue = (type, k) => Math.pow(type === "I" ? 0.97 : 0.78, k);
 export const N_FATIGUE = 10, F_FATIGUE = 0.9;
+
+/* ---------- le pouce est le nerf : ce que l'élève obtient avec ses appuis ---------- */
+export const REPOS_MYO = 1.9;                                              // après ce délai sans appui, la courbe est revenue à zéro : le papier s'arrête
+/** deux appuis : « isolées » (retour à zéro entre les deux), « touche » (deux bosses, sans retour à zéro), « une » (trop serrés : une seule bosse) */
+export function lirePaire(gap) {
+  const ts = [0, gap], pas = 0.01; let p1 = 0, creux = Infinity, p2 = 0;
+  for (let t = 0; t <= gap + TL; t += pas) { const v = tension(t, ts); if (v > p1) { p1 = v; creux = v; } else creux = Math.min(creux, v); }
+  for (let t = gap + TL; t <= gap + TL + 1; t += pas) p2 = Math.max(p2, tension(t, ts));
+  const hi = Math.max(p1, p2);
+  return creux < 0.05 * hi ? "isolées" : (p1 - creux) / hi < 0.06 ? "une" : "touche";
+}
+/** le dernier paquet d'appuis : ceux qui se suivent à moins de 1,3 s (au-delà, la courbe est revenue à zéro) */
+export function paquet(ts) { let i = ts.length - 1; while (i > 0 && ts[i] - ts[i - 1] < 1.3) i--; return ts.slice(Math.max(0, i)); }
+export const DUREE_TRI = 2.6;                                              // la fenêtre des trois tracés de l'élève
+/** des appuis rapides qui tiennent le poids en l'air : assez longs pour remplir la fenêtre, sans retour à zéro */
+export function tremble(ts) { const q = paquet(ts), n = q.length; return n > 4 && q[n - 1] - q[0] >= DUREE_TRI - 0.15 && regimeEntre(q, q[0] + 0.5, q[n - 1]) === "imparfait" ? q.map((t) => t - q[0] + T0) : null; }
+/** la machine : ses stimulations, de plus en plus rapprochées */
+export const cadence = (t) => Math.min(16, 4 + t * 5.5);
+
+/* le tracé prédit : deux stimulations rapprochées, dans un cadre de DEUX.T sur DEUX.v */
+export const DEUX = { T: 2.4, v: 1.9, ts: [T0, T0 + DECALAGE_DEUX] };
+/** ce que l'élève a dessiné : combien de bosses, la seconde plus haute ou non, la courbe revient-elle à zéro entre les deux */
+export function formeDeux(v) {
+  const V = v.map((_, i) => ((v[Math.max(0, i - 1)] + v[i] + v[Math.min(v.length - 1, i + 1)]) / 3) * DEUX.v), S = [], C = [];
+  let sens = 1, m = V[0], c = V[0];
+  for (const x of V) {
+    if (sens > 0) { if (x > m) m = x; else if (m - x > 0.12) { if (m > 0.18) S.push(m); sens = -1; c = x; } }
+    else if (x < c) c = x; else if (x - c > 0.12) { C.push(c); sens = 1; m = x; }
+  }
+  if (sens > 0 && m > 0.18 && m - (C[C.length - 1] ?? 0) > 0.12) S.push(m);
+  if (!S.length) return "plate";
+  if (S.length === 1) return "une";
+  if (S.length > 2) return "vagues";
+  if (S[1] < S[0] - 0.12) return "basse";
+  const zero = C[0] < 0.15;
+  return S[1] > S[0] + 0.12 ? (zero ? "haute-zero" : "juste") : zero ? "egales-zero" : "egales";
+}
+
+/* ---------- la machine : l'élève apporte le Ca²⁺ et l'ATP ---------- */
+export const BUT_CRANS = 3;
+export const crans = (m) => m.n + (m.k === 2 ? 1 : 0);
+/** m = { k: 0 (armée, détachée) ou 2 (accrochée, pivotée), ca, n } ; rend l'état d'après, ce qui bouge, et ce qu'on en dit */
+export function apporter(m, quoi) {
+  if (quoi === "ca") {
+    if (m.ca) return { m, fait: "", dit: "ca-deja" };
+    return { m: { k: 2, ca: 1, n: m.n }, fait: "accroche", dit: "accroche" };
+  }
+  if (m.k === 0) return { m, fait: "", dit: "atp-inutile" };
+  return { m: { k: 2, ca: 1, n: m.n + 1 }, fait: "cycle", dit: "cycle" };
+}
+
+/* ---------- le document 2 du sujet 2020 N : la tension d'une fibre, en fraction de la largeur et du palier ---------- */
+// points relevés sur les tracés vectoriels du PDF (médias de la banque, 2020-n-x1-document-2.svg) ; aucun axe n'est gradué
+export const DOC2 = [[0.0,0],[0.0096,0],[0.0237,0],[0.0372,0.012],[0.0451,0.083],[0.056,0.175],[0.0681,0.265],[0.08,0.342],[0.0931,0.417],[0.1089,0.495],[0.1285,0.586],[0.1507,0.68],[0.1747,0.763],[0.2008,0.828],[0.2285,0.882],[0.2532,0.925],[0.2712,0.952],[0.2859,0.966],[0.3028,0.977],[0.3194,0.984],[0.3382,0.988],[0.3704,0.991],[0.4215,0.994],[0.4857,0.998],[0.5567,1],[0.5645,0.805],[0.5726,0.634],[0.581,0.495],[0.5902,0.403],[0.5999,0.343],[0.6101,0.288],[0.6198,0.23],[0.6299,0.178],[0.6415,0.132],[0.655,0.093],[0.67,0.061],[0.6853,0.036],[0.6995,0.02],[0.7139,0.012],[0.7319,0.007],[0.7553,0.002],[0.7823,0.0],[0.8111,0],[0.8146,0.078],[0.8205,0.19],[0.8304,0.303],[0.8456,0.409],[0.8647,0.514],[0.8838,0.608],[0.9025,0.683],[0.9214,0.746],[0.9392,0.8],[0.9558,0.844],[0.9713,0.88],[0.9863,0.911]];
+export const DOC2_PH = { a0: 0.0314, a: 0.3342, b: 0.5567, c: 0.8111 };      // début de A, fins de A, B, C
+export function tensionDoc2(x) { const i = DOC2.findIndex((q) => q[0] >= x); if (i <= 0) return i < 0 ? DOC2[DOC2.length - 1][1] : DOC2[0][1]; const [a, u] = DOC2[i - 1], [b, w] = DOC2[i]; return b === a ? w : u + ((w - u) * (x - a)) / (b - a); }
 
 /* ---------- les réserves d'ATP et de phosphocréatine : des allures, jamais des quantités ---------- */
 export const T_PCR = 15;       // s : « for about 15 seconds » (Wikipedia, Skeletal muscle) ; repère « pour aller plus loin », jamais évalué
@@ -140,8 +200,10 @@ export const plus = (n) => "+".repeat(n);
 export const TABLES = {
   chaleur: { cols: ["repos", "contraction"], rows: [["chaleur dégagée", [1, 3]]] },
   consommation: { cols: ["repos", "contraction"], rows: [["O₂ consommé", [1, 3]], ["glucose consommé", [1, 3]]] },
-  // une expérience écrite pour la leçon (partie « Au bac ») : trois milieux, la tension de myofibrilles isolées
-  milieux: { cols: ["tension"], rows: [["ATP et Ca²⁺", ["présente"]], ["ATP, Ca²⁺ et poison de l’hydrolyse", ["nulle"]], ["ATP, Ca²⁺ et substance qui fixe le Ca²⁺", ["nulle"]]] },
+  // SVT 2020 N, filière SVT, exercice 1, document 1 : les substances et les résultats du sujet
+  bac20: { key: "", tete: "Milieu : substances ajoutées", cols: ["Résultat"], rows: [["1 : Ca⁺⁺ et ATP", ["Contraction"]], ["2 : Ca⁺⁺ , ATP et Salyrgan", ["Pas de contraction"]], ["3 : Ca⁺⁺ , ATP et EGTA", ["Pas de contraction"]]] },
+  // SVT 2026 N, filière SVT, exercice 1, document 1 : les lignes et les valeurs du sujet
+  bac26: { key: "+++ élevé ; + faible", cols: ["Type I", "Type II"], rows: [["MDH, SDH", ["+++", "+"]], ["LDH", ["+", "+++"]], ["Nombre de mitochondries", ["+++", "+"]], ["Vitesse de contraction", ["Lente", "Rapide"]], ["Résistance à la fatigue", ["+++", "+"]], ["Production d’énergie", ["+++", "+"]]] },
   fibres: {
     cols: ["fibres de type I", "fibres de type II"],
     rows: [
@@ -171,6 +233,13 @@ export function coupe(h, pI, lignes = 6, colonnes = 8) {
   }
   return { fibres, N, nI, nII: N - nI, pI: pct(nI, N), pII: pct(N - nI, N), largeur: colonnes + 0.5, hauteur: lignes * 0.866 + 0.2 };
 }
+
+/* ---------- le document 2 du sujet 2026 N : deux coupes, contours relevés sur le scan (médias de la banque) ---------- */
+export const COUPES26 = {
+  l: 291.6, h: 179,
+  athlete: { fond: "II", plus: [[6.8,16.2,20.2,16.2,35.1,1.4,35.1,8.1,47.2,37.8,31,56.7,13.5,58.1,2.7,43.2],[63.5,39.2,75.6,24.3,104,54,108,2.7,112.1,8.1,121.5,13.5,151.2,10.8,153.9,40.5,136.4,51.3,129.6,91.8,91.8,97.2,64.8,72.9],[174.2,45.9,199.8,54,197.1,93.2,183.6,108,170.1,91.8],[216,0,261.9,0,261.9,21.6,228.2,32.4],[233.6,93.2,278.1,81,291.6,64.8,291.6,136.4,272.7,148.5,264.6,122.9,230.9,126.9]], traits: [[24.3,0,32.4,5.4,47.2,37.8,64.8,36.5,72.9,23,64.8,0],[2.7,59.4,31,56.7,32.4,102.6,2.7,103.9],[32.4,102.6,47.2,101.2,50,83.7,67.5,75.6,89.1,99.9,75.6,140.4,48.6,135,47.2,101.2],[47.2,37.8,31,56.7],[64.8,36.5,64.8,75.6],[2.7,103.9,32.4,102.6,10.8,148.5,2.7,148.5],[10.8,148.5,27,149.9,48.6,135,75.6,140.4,89.1,143.1,120.2,131,129.6,93.2],[27,149.9,25.7,178.2],[48.6,178.2,62.1,137.7],[89.1,143.1,90.5,178.2],[120.2,131,147.2,132.3,148.5,158,118.8,178.2],[147.2,132.3,166.1,121.5,183.6,108],[148.5,158,171.5,159.3,191.7,129.6,183.6,108],[170.1,91.8,129.6,91.8],[191.7,129.6,217.4,128.2,230.9,126.9],[171.5,159.3,176.9,178.2],[176.9,178.2,213.3,166.1,230.9,170.1,264.6,153.9,272.7,148.5],[217.4,128.2,213.3,166.1],[230.9,170.1,229.5,178.2],[264.6,153.9,272.7,178.2],[272.7,168.8,291.6,168.8],[197.1,93.2,230.9,91.8,228.2,66.2,226.8,48.6,199.8,54],[226.8,48.6,228.2,32.4,216,0],[230.9,91.8,278.1,81],[230.9,91.8,230.9,126.9],[226.8,48.6,267.3,44.6,291.6,64.8],[267.3,44.6,270,27,261.9,21.6],[270,27,291.6,21.6],[174.2,45.9,180.9,33.8,194.4,21.6,189,0],[194.4,21.6,216,8.1],[153.9,40.5,174.2,45.9],[180.9,33.8,199.8,54],[136.4,51.3,129.6,91.8,170.1,91.8,174.2,45.9],[75.6,24.3,104,54,108,2.7]] },
+  marathonien: { fond: "I", plus: [[32.4,56.7,45.9,40.5,59.4,39.1,63.5,76.9,47.2,83.7,44.6,101.2,31,101.2],[109.4,9.4,121.5,13.5,120.2,49.9,99.9,55.4,108,29.7],[124.2,13.5,147.2,9.4,148.5,40.5,131,49.9,124.2,43.2],[213.3,0,260.6,1.4,259.2,20.2,229.5,29.7],[172.8,44.6,197.1,59.4,193.1,97.2,182.2,106.6,164.7,93.1],[174.2,162,193.1,133.6,214.7,136.4,216,160.6,199.8,178.2,176.9,176.9],[236.2,168.8,272.7,152.6,274.1,179.6,236.2,178.2],[267.3,122.9,290.2,106.6,290.2,140.4,272.7,147.1]], traits: [] },
+};
 
 /* ---------- les repères à légender (manipulations) : la légende juste, et un indice qui ne la donne pas ---------- */
 export const LEG_SARC = [
