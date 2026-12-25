@@ -12,6 +12,7 @@ const L = {
   "ABO, CMH et anticorps confondus": SYS, "marqueur et anticorps échangés": AGAC, "le marqueur du receveur visé au lieu de celui du donneur": VISE, "la même famille crue identique": FRAT, "cases mal comptées": "i", "un allèle du CMH cru dominant": DOM,
   "pas de microbe, donc pas de réaction": GERME, "cause et signe mal associés": "-", "les cellules oubliées dans l’inflammation": PLACE, "étape de la phagocytose mal placée": "-", "la première défense crue spécifique": SPE, "le complément pris pour un anticorps": COMP,
   "valeurs lues sans comparer": EXPL, "expliquer au lieu de déduire": EXPL, "témoin mal choisi": TEM, "les deux lots échangés": "i",
+  "une idée sans rapport avec la question": "-", "goutte mal lue": "i", "une personne confondue avec la population": "-",
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/immunite-soi.js");
 export default {

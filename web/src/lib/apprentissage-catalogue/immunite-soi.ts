@@ -56,31 +56,33 @@ export const IMMUNITE_SOI: CatalogueLecon = {
     "serum-pari": { capacites: [], juste: null, options: [{ t: "Elles survivent : cet animal n’e", e: "aucune" }, { t: "Elles meurent : ce sérum apporte", e: "aucune" }, { t: "Elles meurent : ce sérum rend ce", e: "aucune" }] },
     "serum-temoin": { capacites: RAI, juste: 0, options: [{ t: "Des bactéries et le sérum frais", e: "aucune" }, { t: "Des bactéries et le sérum chauff", e: "ims.temoin" }, { t: "Du sérum frais seul, sans bactér", e: "ims.temoin" }] },
     protocole: { capacites: RAI, juste: 0, options: [{ t: "Deux lots infectés, dont un seul", e: "aucune" }, { t: "Deux lots avec le produit, dont", e: "ims.temoin" }, { t: "Un lot infecté, observé avant pu", e: "ims.temoin" }] },
-    "bloque-pari": { capacites: [], juste: null, options: [{ t: "Moins : l’inflammation la rendai", e: "aucune" }, { t: "Plus : les phagocytes arrivent m", e: "aucune" }, { t: "Autant : l’inflammation n’est qu", e: "aucune" }] },
+    "bloque-pari": { capacites: [], juste: null, options: [{ t: "Moins : l’inflammation les renda", e: "aucune" }, { t: "Plus : les phagocytes arrivent m", e: "aucune" }, { t: "Autant : l’inflammation n’est qu", e: "aucune" }] },
     pont: { capacites: MAR, juste: 0, options: [{ t: "Du non-soi, porté par une molécu", e: "aucune" }, { t: "Du soi, porté par une molécule d", e: "ims.support-peptide" }, { t: "Du non-soi, porté par une molécu", e: "ims.support-peptide" }] },
     "bac24-geste": { capacites: RAI, juste: 0, options: [{ t: "Repérer ce qui change d’un lot à", e: "aucune" }, { t: "Expliquer comment le THC agit su", e: "ims.expliquer-comparer" }, { t: "Comparer la tumeur et la rate du", e: "inattention" }] },
     retour: { capacites: SOI, juste: 0, options: [{ t: "Le rein porte un bloc absent che", e: "aucune" }, { t: "Il manque au rein un bloc présen", e: "ims.manque" }, { t: "Le rein est plus âgé que le corp", e: "aucune" }] },
   },
   gabarits: {
     "soi-greffes": {
-      capacites: ["svt-svt 5.1.1"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 5.1.1"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "ce qui manque au greffon pris pour la cause": "ims.manque",
-        "le rejet attribué à l’opération ou à l’animal": "ims.operation",
         "le rejet jugé sur la ressemblance": "ims.dose",
+        "le rejet attribué à l’opération ou à l’animal": "ims.operation",
       },
     },
     "soi-membrane": {
       capacites: ["svt-svt 5.1.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "un microbe entré cru invisible": "ims.virus-cache",
+        "une idée sans rapport avec la question": "aucune",
         "le support et le peptide confondus": "ims.support-peptide",
         "ABO, CMH et anticorps confondus": "ims.abo-cmh",
+        "un microbe entré cru invisible": "ims.virus-cache",
       },
     },
     "soi-abo": {
       capacites: ["svt-svt 5.1.1"], niveau: 2, optionsQcm: 4,
       erreurs: {
+        "goutte mal lue": "inattention",
         "marqueur et anticorps échangés": "ims.marqueur-anticorps",
         "le marqueur du receveur visé au lieu de celui du donneur": "ims.donneur-vise",
       },
@@ -98,15 +100,16 @@ export const IMMUNITE_SOI: CatalogueLecon = {
       erreurs: {
         "cause et signe mal associés": "aucune",
         "pas de microbe, donc pas de réaction": "ims.sans-microbe",
-        "la première défense crue spécifique": "ims.premiere-specifique",
+        "une idée sans rapport avec la question": "aucune",
         "les cellules oubliées dans l’inflammation": "ims.sans-cellules",
       },
     },
     "inn-phagocytose": {
-      capacites: ["svt-svt 5.2.1", "svt-svt 5.2.6"], niveau: 1, optionsQcm: 3,
+      capacites: ["svt-svt 5.2.1"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "étape de la phagocytose mal placée": "aucune",
         "la première défense crue spécifique": "ims.premiere-specifique",
+        "une idée sans rapport avec la question": "aucune",
       },
     },
     "inn-tubes": {
@@ -122,14 +125,14 @@ export const IMMUNITE_SOI: CatalogueLecon = {
     "soi-partie-un": {
       capacites: ["svt-svt 5.1.1", "svt-svt 5.1.3", "svt-svt 5.2.1", "svt-svt 5.2.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "le complément pris pour un anticorps": "ims.complement-anticorps",
+        "une idée sans rapport avec la question": "aucune",
         "la première défense crue spécifique": "ims.premiere-specifique",
+        "le complément pris pour un anticorps": "ims.complement-anticorps",
         "ABO, CMH et anticorps confondus": "ims.abo-cmh",
         "la même famille crue identique": "ims.fratrie",
         "un allèle du CMH cru dominant": "ims.dominance",
-        "cases mal comptées": "inattention",
+        "une personne confondue avec la population": "aucune",
         "le support et le peptide confondus": "ims.support-peptide",
-        "les cellules oubliées dans l’inflammation": "ims.sans-cellules",
       },
     },
   },
