@@ -16,6 +16,7 @@
  *   A r1 nA nS  orbite : le rayon de l'astre et de l'orbite, à l'écran ; le nom de l'astre ; le nom du satellite
  *   th tr nt  l'angle de départ (degrés, depuis le haut), l'avancée (0 → 1), le nombre de tours
  *   ev f va fr   le vecteur e⃗ ; F⃗ ; v⃗ ; la base (u⃗ ; n⃗)        co cr nh  les cotes R et h ; la cote r ; le nom de h
+ *   ast     le corps qui tourne est un astre (Jupiter, Io) : un disque, pas un satellite
  *   mo      le moteur allumé        s2 r2  un second satellite : « lourd », « outil » (même orbite), « haut », « orbite » (rayon r2)
  *   ge      geo : le second satellite        lect  une ligne de texte calculé, en bas
  */
@@ -71,7 +72,7 @@ export function scenesA(ctx, O) {
       build(g, t) {
         const R = 1000, cy = 1500; void t;
         const sol = ptsPath(suite(60).map((u) => pol(500, cy, R, -0.5 + u)));
-        E("path", { d: `${sol}L980 660L20 660Z`, class: "cell" }, g); chemin(g, "k-ink", 4).setAttribute("d", sol);
+        chemin(g, "k-ink", 4).setAttribute("d", sol);
         lab(g, 500, 590, "Terre", "nw-l s-ink", "middle");
         [[190, 1], [690, 1]].forEach(([x]) => { E("rect", { x, y: 235, width: 120, height: 66, class: "cell" }, g); E("rect", { x, y: 235, width: 120, height: 66, class: "k-ink nofill", "stroke-width": 3 }, g); L(g, "k-ink", 3, x + 40, 235, x + 40, 301); L(g, "k-ink", 3, x + 80, 235, x + 80, 301); });
         E("rect", { x: 310, y: 160, width: 380, height: 216, rx: 34, class: "k-ink nofill", "stroke-width": 5 }, g);
@@ -125,7 +126,7 @@ export function scenesA(ctx, O) {
         const X0 = 150, X1 = 800, y0 = 220, ys = 400, k = 150; Object.assign(t, { X0, X1, y0, k });
         const courbe = (y, u1 = 1) => ptsPath(suite(40).map((u) => [X0 + (X1 - X0) * u * u1, y + k * (u * u1) ** 2])); t.courbe = courbe;
         const sol = ptsPath(suite(40).map((u) => [40 + 860 * u, ys + k * ((40 + 860 * u - X0) / (X1 - X0)) ** 2]));
-        E("path", { d: `${sol}L900 640L40 640Z`, class: "cell" }, g); chemin(g, "k-ink", 4).setAttribute("d", sol); lab(g, 190, 470, "sol", "nw-l s-ink");
+        chemin(g, "k-ink", 4).setAttribute("d", sol); lab(g, 190, 470, "sol", "nw-l s-ink");
         L(g, "k-dim", 3, X0, y0, X1 + 60, y0, { "stroke-dasharray": TIR }); lab(g, X1 + 60, y0 - 18, "sans la chute", "nw-l s-ink", "end");
         fleche(g, "ink", 5).set(X0, y0, X0 + 150, y0); lab(g, X0 + 110, y0 - 18, "*v⃗*", "nw-g s-ink", "middle", 32);
         t.tr = chemin(g, "k-ink", 5); t.b = E("circle", { r: 13, class: "s-ink" }, g);
@@ -134,7 +135,7 @@ export function scenesA(ctx, O) {
         L(t.ap, "k-dim", 3, X0, ys, X1 + 60, ys, { "stroke-dasharray": TIR }); cote(t.ap, "a").set(X1, ys + 4, X1, ys + k - 4, n, X1 + 18, ys + 90, "start");
         cote(t.ap).set(X0, 606, X1, 606, `${fr(V_RAS / 1e3, 1)} km`, (X0 + X1) / 2, 592);
       },
-      draw(p, t) { const u = lin(p.rv); t.tr.setAttribute("d", t.courbe(t.y0, u)); setC(t.b, t.X0 + (t.X1 - t.X0) * u, t.y0 + t.k * u * u); show(t.ap, p.rv > 0.98 ? 1 : 0); },
+      draw(p, t) { const u = lin(p.rv); t.tr.setAttribute("d", t.courbe(t.y0, u)); setC(t.b, t.X0 + (t.X1 - t.X0) * u, t.y0 + t.k * u * u); show(t.ap, u > 0.98 ? 1 : 0); },
     },
 
     /* les trois référentiels */
@@ -142,16 +143,16 @@ export function scenesA(ctx, O) {
       build(g, t) {
         const S = [150, 400], T = [640, 390];
         rondVide(g, S[0], S[1], T[0] - S[0], "k-dim", 2.5, "4 10").setAttribute("clip-path", "url(#sat-clip)");
-        const cl = E("clipPath", { id: "sat-clip" }, g); E("rect", { x: 40, y: 110, width: 920, height: 540 }, cl);
+        const cl = E("clipPath", { id: "sat-clip" }, g); E("rect", { x: 40, y: 168, width: 920, height: 482 }, cl);
         E("circle", { cx: S[0], cy: S[1], r: 40, class: "s-ink" }, g); lab(g, S[0], S[1] + 84, "Soleil", "nw-l s-ink", "middle");
         rondVide(g, T[0], T[1], 150, "k-dim", 3, TIR); astre(g).set(T[0], T[1], 72); lab(g, T[0] + 4, T[1] + 112, "Terre", "nw-l s-ink", "middle");
-        const s = satellite(g), [x, y] = pol(T[0], T[1], 150, 2.1); s.set(x, y, 2.1, 0.8); lab(g, x + 34, y + 44, "station", "nw-l s-ink", "middle");
+        const s = satellite(g), [x, y] = pol(T[0], T[1], 150, 2.1); s.set(x, y, 2.1, 0.8); lab(g, x + 30, y + 30, "station", "nw-l s-ink", "start");
         const etoile = (a, b) => { for (let k = 0; k < 3; k++) { const h = (k * Math.PI) / 3; L(g, "k-ink", 3, a - 10 * Math.cos(h), b - 10 * Math.sin(h), a + 10 * Math.cos(h), b + 10 * Math.sin(h)); } };
         const ST3 = [[470, 160], [790, 150], [930, 330]]; ST3.forEach(([a, b]) => etoile(a, b)); lab(g, 640, 142, "étoiles lointaines", "nw-l s-ink", "middle");
         const vers = (C, par, cls, w, r) => ST3.forEach(([a, b]) => { const l = Math.hypot(a - T[0], b - T[1]); fleche(par, cls, w).set(C[0], C[1], C[0] + ((a - T[0]) / l) * r, C[1] + ((b - T[1]) / l) * r, 13); });
         vers(S, g, "ink", 4, 96); t.ge = E("g", {}, g); vers(T, t.ge, "ink", 4, 116); t.ga = E("g", {}, g); vers(T, t.ga, "a", 6, 116);
         const [gx, gy] = pol(T[0], T[1], 72, -1.9); fleche(g, "ink", 4).set(gx, gy, gx - 62, gy + 21, 13); fleche(g, "ink", 4).set(gx, gy, gx - 21, gy - 62, 13);
-        lab(g, gx - 20, gy + 62, "sol", "nw-l s-ink", "end");
+        lab(g, gx - 78, gy + 62, "sol", "nw-l s-ink", "end");
       },
       draw(p, t) { show(t.ge, 1 - ou(p.rv)); show(t.ga, ou(p.rv)); },
     },
@@ -164,32 +165,34 @@ export function scenesA(ctx, O) {
         t.F = fleche(g, "a", 7); t.v = fleche(g, "ink", 5); t.v2 = fleche(g, "ink", 5); t.e = fleche(g, "ink", 5); t.u = fleche(g, "ink", 5); t.n = fleche(g, "ink", 5);
         t.lF = lab(g, 0, 0, "*F⃗*", "nw-g s-a", "middle", 32); t.lv = lab(g, 0, 0, "*v⃗*", "nw-g s-ink", "middle", 32); t.le = lab(g, 0, 0, "*e⃗*", "nw-g s-ink", "middle", 32); t.lu = lab(g, 0, 0, "*u⃗*", "nw-g s-ink", "middle", 32); t.ln = lab(g, 0, 0, "*n⃗*", "nw-g s-ink", "middle", 32);
         t.mo = E("g", {}, g); t.fm = E("path", { class: "s-dim" }, t.mo); t.lm = lab(t.mo, 0, 0, "moteur", "nw-l s-ink", "middle");
-        t.s2 = satellite(g); t.ou = E("circle", { r: 9, class: "s-ink" }, g); t.l2 = lab(g, 0, 0, "", "nw-l s-ink", "middle"); t.s1 = satellite(g); t.l1 = lab(g, 0, 0, "", "nw-l s-ink", "middle");
+        t.s2 = satellite(g); t.ou = E("circle", { r: 9, class: "s-ink" }, g); t.l2 = lab(g, 0, 0, "", "nw-l s-ink", "middle"); t.s1 = satellite(g); t.as1 = E("circle", { r: 17, class: "s-ink" }, g); t.l1 = lab(g, 0, 0, "", "nw-l s-ink", "middle");
       },
       draw(p, t) {
         const cx = 500, cy = 380, a = p.th * D2R - 2 * Math.PI * p.nt * lin(p.tr), [x, y] = pol(cx, cy, p.r1, a);
         const ux = -Math.cos(a), uy = -Math.sin(a), nx = -Math.sin(a), ny = Math.cos(a);   // u⃗ dans le sens du mouvement, n⃗ vers le centre
-        t.as.set(cx, cy, p.A); setFx(t.na, p.nA); setT(t.na, cx, p.A > 80 ? cy + p.A * 0.62 : cy + p.A + 34);
-        setC(t.c1, cx, cy); t.c1.setAttribute("r", p.r1.toFixed(1)); t.s1.set(x, y, a);
-        const ext = (d, k = 0) => [x - nx * d + ux * k, y - ny * d + uy * k + 10];
-        setFx(t.l1, p.nS); setT(t.l1, ...ext(62)); show(t.l1, p.tr > 0 ? 0 : 1);
+        t.as.set(cx, cy, p.A); setFx(t.na, p.nA); setT(t.na, cx, p.A > 80 ? cy + p.A * 0.62 : (p.r1 < 100 ? p.r1 : p.A) + cy + 34);
+        setC(t.c1, cx, cy); t.c1.setAttribute("r", p.r1.toFixed(1)); const ech = p.r1 < 100 ? 0.6 : 1; t.s1.set(x, y, a, ech); t.s1.g.style.opacity = p.ast ? 0 : 1; setC(t.as1, x, y); t.as1.style.opacity = p.ast ? 1 : 0;
+        /* un nom à côté d'un satellite : dehors, du côté où l'on lit ; sous le satellite quand e⃗ occupe la place */
+        const nom = (l, X0, Y0, b, d) => { const c = Math.sin(b); l.setAttribute("text-anchor", c > 0.3 ? "start" : c < -0.3 ? "end" : "middle"); setT(l, X0 + c * d, Y0 - Math.cos(b) * d + 6); };
+        setFx(t.l1, p.nS); if (p.ev) { t.l1.setAttribute("text-anchor", "start"); setT(t.l1, x + 52, y + 36); } else nom(t.l1, x, y, a, 44); show(t.l1, p.tr > 0 ? 0 : 1);
         const haut = p.s2 === "haut" || p.s2 === "orbite", r2 = haut ? p.r2 : p.r1;
-        const a2 = haut ? p.th * D2R - 2 * Math.PI * p.nt * lin(p.tr) * (p.r1 / r2) ** 1.5 : a + (p.s2 === "outil" ? 0.24 : 0.5), [X, Y] = pol(cx, cy, r2, a2);
+        const a2 = haut ? p.th * D2R - 2 * Math.PI * p.nt * lin(p.tr) * (p.r1 / r2) ** 1.5 : a + (p.s2 === "outil" ? 0.26 : 0.62), [X, Y] = pol(cx, cy, r2, a2);
         setC(t.c2, cx, cy); t.c2.setAttribute("r", r2.toFixed(1)); t.c2.style.opacity = haut ? 1 : 0;
-        t.s2.set(X, Y, a2, p.s2 === "lourd" ? 1.5 : 1); t.s2.g.style.opacity = p.s2 === "lourd" || haut ? 1 : 0; setC(t.ou, X, Y); t.ou.style.opacity = p.s2 === "outil" ? 1 : 0;
-        const n2 = { lourd: "1000 kg", outil: "outil", haut: "", orbite: "" }[p.s2] || ""; setFx(t.l2, n2); const d2 = p.s2 === "outil" ? 46 : 78; setT(t.l2, X + Math.sin(a2) * d2, Y - Math.cos(a2) * d2 + 10); show(t.l2, p.tr > 0 ? 0 : 1);
+        t.s2.set(X, Y, a2, p.s2 === "lourd" ? 1.5 : ech); t.s2.g.style.opacity = p.s2 === "lourd" || haut ? 1 : 0; setC(t.ou, X, Y); t.ou.style.opacity = p.s2 === "outil" ? 1 : 0;
+        const n2 = { lourd: "1000 kg", outil: "outil", haut: "", orbite: "" }[p.s2] || ""; setFx(t.l2, n2); nom(t.l2, X, Y, a2, p.s2 === "outil" ? 24 : 50); show(t.l2, p.tr > 0 ? 0 : 1);
         /* les vecteurs au satellite */
-        const lF = Math.min(120, p.r1 - p.A - 18); t.F.set(x, y, x + nx * lF * ou(p.f), y + ny * lF * ou(p.f), 18); setT(t.lF, x + nx * lF * 0.8 - ux * 34, y + ny * lF * 0.8 - uy * 34 + 10); show(t.lF, ou(p.f * 2 - 1));
+        const lF = Math.min(120, p.r1 - p.A - 18); t.F.set(x, y, x + nx * lF * ou(p.f), y + ny * lF * ou(p.f), 18); const kF = p.co ? 0.36 : 0.8; setT(t.lF, x + nx * lF * kF - ux * 34, y + ny * lF * kF - uy * 34 + 10); show(t.lF, ou(p.f * 2 - 1));
         const lv = 110; t.v.set(x, y, x + ux * lv * p.va, y + uy * lv * p.va, 16); setT(t.lv, ...((q) => [q[0], q[1]])([x + ux * lv - nx * 30, y + uy * lv - ny * 30 + 10])); show(t.lv, p.va);
         const U2 = [-Math.cos(a2), -Math.sin(a2)], k2 = Math.sqrt(p.r1 / r2); t.v2.set(X, Y, X + U2[0] * lv * k2 * (haut ? p.va : 0), Y + U2[1] * lv * k2 * (haut ? p.va : 0), 16);
         t.e.set(x, y, x - nx * 78 * p.ev, y - ny * 78 * p.ev, 15); setT(t.le, x - nx * 78 + ux * 30, y - ny * 78 + uy * 30 + 10); show(t.le, p.ev);
         t.u.set(x, y, x + ux * 84 * p.fr, y + uy * 84 * p.fr, 15); setT(t.lu, x + ux * 84 - nx * 30, y + uy * 84 - ny * 30 + 10); show(t.lu, p.fr);
         t.n.set(x, y, x + nx * 62 * p.fr, y + ny * 62 * p.fr, 15); setT(t.ln, x + nx * 58 + ux * 32, y + ny * 58 + uy * 32 + 10); show(t.ln, p.fr);
-        const B = [x - ux * 20, y - uy * 20]; t.fm.setAttribute("d", `M${(B[0] - nx * 11).toFixed(1)} ${(B[1] - ny * 11).toFixed(1)}L${(B[0] - ux * 50).toFixed(1)} ${(B[1] - uy * 50).toFixed(1)}L${(B[0] + nx * 11).toFixed(1)} ${(B[1] + ny * 11).toFixed(1)}Z`); setT(t.lm, B[0] - ux * 92 - nx * 10, B[1] - uy * 92 - ny * 10 + 10); show(t.mo, p.mo);
+        const B = [x - ux * 20, y - uy * 20]; t.fm.setAttribute("d", `M${(B[0] - nx * 11).toFixed(1)} ${(B[1] - ny * 11).toFixed(1)}L${(B[0] - ux * 50).toFixed(1)} ${(B[1] - uy * 50).toFixed(1)}L${(B[0] + nx * 11).toFixed(1)} ${(B[1] + ny * 11).toFixed(1)}Z`); setT(t.lm, B[0] - ux * 92 - nx * 54, B[1] - uy * 92 - ny * 54 + 10); show(t.mo, p.mo);
         /* les cotes, sur le rayon du satellite */
-        const [sx, sy] = pol(cx, cy, p.A, a), me = (k, q) => [cx + (sx - cx) * k - ux * q, cy + (sy - cy) * k - uy * q + 10];
-        t.cR.set(cx, cy, sx, sy, p.nR, ...me(0.5, 30)); const kh = (1 + p.r1 / p.A) / 2; t.ch.set(sx, sy, x, y, p.nh, ...me(kh, 30)); show(t.co, p.co);
-        const dx = ux * 26, dy = uy * 26, km = (p.r1 / p.A) * 0.62; t.cr.set(cx + dx, cy + dy, x + dx, y + dy, "*r*", cx + (sx - cx) * km + ux * 54, cy + (sy - cy) * km + uy * 54 + 10); show(t.cr.g, p.cr);
+        /* les noms R et h d'un côté du rayon, la cote r de l'autre ; à gauche de la Terre (bac 2025), n⃗ occupe un côté */
+        const [sx, sy] = pol(cx, cy, p.A, a), q = p.th < 0 ? -1 : 1, anc = q > 0 ? "end" : "start", me = (k) => [cx + (sx - cx) * k + ux * 20 * q, cy + (sy - cy) * k + uy * 20 * q + 10, anc];
+        t.cR.set(cx, cy, sx, sy, p.nR, ...me(0.55)); const kh = 1 + (p.r1 / p.A - 1) * (p.fr ? 0.2 : p.nh.includes("km") ? 0.7 : 0.42); t.ch.set(sx, sy, x, y, p.nh, ...me(kh)); show(t.co, p.co);
+        const dx = -ux * 28 * q, dy = -uy * 28 * q, km = (p.r1 / p.A) * 0.7; t.cr.set(cx + dx, cy + dy, x + dx, y + dy, "*r*", cx + (sx - cx) * km + dx * 1.7, cy + (sy - cy) * km + dy * 1.7 + 10, q > 0 ? "start" : "end"); show(t.cr.g, p.cr);
       },
     },
 
@@ -237,7 +240,7 @@ export function scenesA(ctx, O) {
           const pts = suite(40).map((k) => t.pos(x.M0 + t.dM * u * k)), q = pts[39];
           x.arc.setAttribute("d", ptsPath(pts)); x.s.setAttribute("d", `M${t.F[0]} ${t.F[1]}${ptsPath(pts).replace("M", "L")}Z`); x.arc.style.opacity = x.s.style.opacity = u > 0 ? 1 : 0; setC(x.b, q[0], q[1]);
         });
-        show(t.l, p.rv > 0.98 ? 1 : 0);
+        show(t.l, u > 0.98 ? 1 : 0);
       },
     },
 
@@ -257,14 +260,14 @@ export function scenesA(ctx, O) {
         t.di.setAttribute("d", ptsPath([[-16, R + 38], [-10, R + 30], [0, R + 27], [10, R + 30], [16, R + 38]].map(([q, h]) => [cx + h * Math.sin(a) + q * Math.cos(a), cy - h * Math.cos(a) + q * Math.sin(a)])));
         const [ax, ay] = P(R + 24, a); setT(t.la, ax + 34, ay + 26); show(t.la, repos * (1 - p.ge)); setT(t.ls, x + 48, y + 12); show(t.ls, repos * (1 - p.ge));
         const a2 = a + 2.1, [X, Y] = P(r, a2); t.s2.set(X, Y, a2, 1.5); t.s2.g.style.opacity = p.ge > 0 ? ou(p.rv) : 0;
-        setT(t.l5, x + 76, y + 40); show(t.l5, p.ge > 0 ? ou(p.rv) : 0); setT(t.l50, X, Y + 70); show(t.l50, p.ge > 0 ? ou(p.rv) : 0);
+        t.l5.setAttribute("text-anchor", "start"); setT(t.l5, x + 50, y + 8); show(t.l5, p.ge > 0 ? ou(p.rv) : 0); t.l50.setAttribute("text-anchor", "start"); setT(t.l50, X + 48, Y + 44); show(t.l50, p.ge > 0 ? ou(p.rv) : 0);
       },
     },
   };
 
   /* ---------- la scène `mobile` : un seul jeu dans cette leçon ---------- */
   scene("mobile", {
-    p: { jeu: "orbite", decor: "station", tit: "", sub: "", lect: "", rv: 0, c2: 0, c3: 0, c4: 0, A: 110, r1: 225, nA: "Terre", nS: "satellite", nR: "*R*_{T}", nh: "*h*", th: 45, tr: 0, nt: 1, ev: 0, f: 0, va: 0, fr: 0, co: 0, cr: 0, mo: 0, s2: "", r2: 240, ge: 0 },
+    p: { jeu: "orbite", decor: "station", tit: "", sub: "", lect: "", rv: 0, c2: 0, c3: 0, c4: 0, A: 110, r1: 225, nA: "Terre", nS: "satellite", nR: "*R*_{T}", nh: "*h*", th: 45, tr: 0, nt: 1, ev: 0, f: 0, va: 0, fr: 0, co: 0, cr: 0, mo: 0, ast: 0, s2: "", r2: 240, ge: 0 },
     build(g) {
       this.ti = titre(g, "", "");
       this.dec = {};

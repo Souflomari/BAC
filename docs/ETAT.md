@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-56 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+57 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -20,8 +20,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
     denombrement, conditionnelles et variable-aleatoire (toutes filières, trois des quatre leçons de probabilités),
     plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
-  - physique-chimie, 21 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
-    rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique,
+  - physique-chimie, 22 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+    rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, satellites, oscillateur-elastique,
     energie-ressort, rotation, cinetique,
     transformations-non-totales, acides-bases, dosage, evolution-spontanee ;
   - SVT, 15 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
@@ -42,8 +42,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  24 leçons : 11 avec un plan prêt, et 13 avec un plan écrit mais **pas encore relu**. Dans la liste : **chute verticale avec frottement** et
-  **satellites, Kepler** (plans prêts, [chute](refonte/specs/chute-verticale.md) et [satellites](refonte/specs/satellites.md) ; oubliées jusqu'ici, alors que 10 des 22 sujets de physique-chimie du site les demandent),
+  23 leçons : 10 avec un plan prêt, et 13 avec un plan écrit mais **pas encore relu**. Dans la liste : **chute verticale avec frottement**
+  (plan prêt, [chute](refonte/specs/chute-verticale.md) ; oubliée jusqu'ici, alors que 10 des 22 sujets de physique-chimie du site la demandent, elle ou `satellites`, écrite le 25 décembre),
   [piles](refonte/specs/piles.md), [électrolyse](refonte/specs/electrolyse.md), [estérification](refonte/specs/esterification.md) et
   [contrôle de l'évolution](refonte/specs/controle-evolution.md) (plans prêts), puis, plans écrits le 24 décembre et à relire avant d'écrire :
   [arithmetique-bezout](refonte/specs/arithmetique-bezout.md), [arithmetique-fermat](refonte/specs/arithmetique-fermat.md), [structures-groupes](refonte/specs/structures-groupes.md),
@@ -54,8 +54,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   transcrire PC 2025 R, seul exercice lu sur le granite intrusif ; avant `immunite-aides`, SVT 2023 N et 2025 R.
 - **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
   ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). En cours : chute-verticale, esterification ; ensuite
-  satellites et electrolyse si les deux premières sont bonnes. Une leçon jugée : sa PR relue, comme celle d'une séance fille.
-- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 56 leçons l'ont. Énoncés
+  electrolyse si les deux premières sont bonnes. Une leçon jugée : sa PR relue, comme celle d'une séance fille.
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 57 leçons l'ont. Énoncés
   comparés aux banques et aux transcriptions, pas tous aux scans ; aucun essai avec un élève ni sur un vrai téléphone.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 

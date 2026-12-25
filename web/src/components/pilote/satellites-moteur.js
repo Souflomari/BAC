@@ -85,7 +85,7 @@ return monterLecon(root, (ctx) => {
   const sv = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}").replace(/⁻³/g, "^{−3}");   // texte de scène : exposants en balisage
 
   /* l'état complet du jeu : la scène garde ses paramètres d'une étape à l'autre, on les pose donc tous */
-  const C = (decor, o) => ({ jeu: "orbite", decor, tit: "", sub: "", lect: "", rv: 0, c2: 0, c3: 0, c4: 0, A: 110, r1: 225, nA: "Terre", nS: "satellite", nR: "*R*_{T}", nh: "*h*", th: 45, tr: 0, nt: 1, ev: 0, f: 0, va: 0, fr: 0, co: 0, cr: 0, mo: 0, s2: "", r2: 240, ge: 0, ...o });
+  const C = (decor, o) => ({ jeu: "orbite", decor, tit: "", sub: "", lect: "", rv: 0, c2: 0, c3: 0, c4: 0, A: 110, r1: 225, nA: "Terre", nS: "satellite", nR: "*R*_{T}", nh: "*h*", th: 45, tr: 0, nt: 1, ev: 0, f: 0, va: 0, fr: 0, co: 0, cr: 0, mo: 0, ast: 0, s2: "", r2: 240, ge: 0, ...o });
   const pasEchelle = "échelle non respectée";
 
   /* ---------- les 9 parties (38 étapes) ---------- */
@@ -196,7 +196,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { rv: 1 }, d: 1200 }],
         ...BET([
           ["une force vers l’extérieur l’équilibre", "Tu imagines une seconde force. Une seule agit sur le stylo : l’attraction de la Terre. Si elle était équilibrée, il irait tout droit."],
-          ["la cabine tombe en même temps que lui", "Le stylo et la cabine ont la même accélération. L’un ne rattrape jamais l’autre.", 1],
+          ["la cabine tombe avec lui", "Le stylo et la cabine ont la même accélération. L’un ne rattrape jamais l’autre.", 1],
           ["il est trop léger pour tomber", "Tu relies la chute à la masse. Mais *g* = *G*·*M*_{T}/*r*² ne contient pas la masse de l’objet : un camion flotterait aussi."],
         ]),
         apres: { html: "<p>Imagine un ascenseur dont le câble casse : dedans, tout flotte aussi.</p>" },
@@ -356,7 +356,7 @@ return monterLecon(root, (ctx) => {
       } },
     { cle: "droite", beat: 4, scene: "droite", set: { line: 0 }, seq: [{ p: { line: 1 }, d: 1400, w: 300 }], ctl: "calc", sujet: "la masse de l’astre central, depuis T²/r³",
       text: ["On porte *T*² en fonction de *r*³ pour cinq satellites de la Terre. Les points sont alignés avec l’origine : la troisième loi est vérifiée.", `La pente de la droite vaut ${sciF(PENTE, 1)} s²·m^{−3}. Calcule la masse de la Terre, avec *G* = ${sciF(GU, 2)} (SI).`] },
-    { cle: "unites", beat: 4, scene: "mobile", set: C("orbite", { th: -45, co: 1, nh: `${km(UN.h)} km`, nR: `${RTk} km`, tit: "Avant de calculer", sub: "*T* = 1 h 41 min" }), sujet: "T en secondes, r = R + h en mètres",
+    { cle: "unites", beat: 4, scene: "mobile", set: C("orbite", { A: 125, th: -45, co: 1, nh: `${km(UN.h)} km`, nR: `${RTk} km`, tit: "Avant de calculer", sub: "*T* = 1 h 41 min · échelle non respectée" }), sujet: "T en secondes, r = R + h en mètres",
       text: [`Un satellite est à ${km(UN.h)} km d’altitude. Il fait un tour en 1 h 41 min.`],
       pari: {
         label: ix("Dans *T*²/*r*³ = 4π²/(*G*·*M*), on met…"),
@@ -408,17 +408,17 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 7. Au bac (8 étapes) ===== */
-    { cle: "bac25-geste", beat: 7, scene: "mobile", set: C("orbite", { A: 80, r1: 180, th: -45, fr: 1, co: 1, nS: "G_{S}", tit: "Sujet PC 2025 N, exercice 4", sub: "partie 1 · d’après la figure 1" }), sujet: "commencer par le bilan : système, référentiel, force",
+    { cle: "bac25-geste", beat: 7, scene: "mobile", set: C("orbite", { A: 72, r1: 225, th: -45, fr: 1, co: 1, nS: "G_{S}", tit: "Sujet PC 2025 N, exercice 4", sub: "partie 1 · d’après la figure 1" }), sujet: "commencer par le bilan : système, référentiel, force",
       text: ["« Dans le référentiel géocentrique considéré galiléen, (S) décrit une orbite circulaire autour de la Terre avec une période de révolution T. (S) se trouve à une altitude h de la surface de la Terre (figure 1). »", `Question 2-1 (${b25[1]} pt) : « Montrer que le mouvement circulaire du centre d’inertie G_{S} autour de la Terre est uniforme. »`],
       pari: {
         label: "Premier geste :",
         ...VF([
-          ["nommer le système, le référentiel, la force", true, "Oui : sans ce bilan, on ne peut pas écrire la deuxième loi de Newton."],
+          ["nommer le système, puis les forces", true, "Oui : avec le référentiel, c’est le bilan. Sans lui, pas de deuxième loi de Newton."],
           ["écrire que *T*²/*r*³ est une constante", false, "Cette loi se démontre plus loin, à la question 2-3. Elle ne dit rien de la valeur de *v*.", "L’énoncé dit « en appliquant la deuxième loi de Newton ». De quoi a-t-elle besoin ?"],
           ["calculer la vitesse avec *T* et l’altitude", false, "Diviser le tour par *T* suppose déjà le mouvement uniforme : c’est ce qu’il faut montrer.", "Peut-on utiliser ce qu’on doit démontrer ?"],
         ]),
       } },
-    { cle: "bac25-force", beat: 7, scene: "mobile", set: C("orbite", { A: 80, r1: 180, th: -45, fr: 1, co: 1, nS: "G_{S}", tit: "PC 2025 N, question 1", sub: `${b25[0]} pt · d’après la figure 1` }), sujet: "F⃗ dans la base de Freinet, avec R_T + h",
+    { cle: "bac25-force", beat: 7, scene: "mobile", set: C("orbite", { A: 72, r1: 225, th: -45, fr: 1, co: 1, nS: "G_{S}", tit: "PC 2025 N, question 1", sub: `${b25[0]} pt · d’après la figure 1` }), sujet: "F⃗ dans la base de Freinet, avec R_T + h",
       text: ["« Ecrire l’expression vectorielle de la force d’attraction gravitationnelle F⃗ exercée par la Terre sur (S) dans la base de Freinet (u⃗ ; n⃗) (figure 1). »"],
       pari: {
         label: ix("*F⃗* = ?"),
@@ -430,7 +430,7 @@ return monterLecon(root, (ctx) => {
           ["−*G*·*m*_{T}·*m*_{S}/*h*²·*n⃗*", false, "Deux points à revoir : *n⃗* pointe déjà vers la Terre, et la distance se compte depuis O.", "Vers où pointe *n⃗* ? Quelle distance sépare O de G_{S} ?"],
         ]),
       } },
-    { cle: "bac25-copie", beat: 7, scene: "mobile", set: C("orbite", { A: 80, r1: 180, th: -45, fr: 1, f: 1, co: 1, nS: "G_{S}", tit: "PC 2025 N, questions 2-1 à 2-3", sub: `${b25[1]} pt, ${b25[2]} pt et ${b25[3]} pt` }), sujet: "rédiger de la deuxième loi à T²/(R_T + h)³",
+    { cle: "bac25-copie", beat: 7, scene: "mobile", set: C("orbite", { A: 72, r1: 225, th: -45, fr: 1, f: 1, co: 1, nS: "G_{S}", tit: "PC 2025 N, questions 2-1 à 2-3", sub: `${b25[1]} pt, ${b25[2]} pt et ${b25[3]} pt` }), sujet: "rédiger de la deuxième loi à T²/(R_T + h)³",
       text: ["La copie, ligne par ligne. La dernière est pour toi."],
       deriv: [
         { tex: tx`\vec{F}=m_S\,\vec{a}`, alt: "F⃗ = m_S·a⃗", r: "système (S), référentiel géocentrique galiléen" },
@@ -447,9 +447,9 @@ return monterLecon(root, (ctx) => {
           ["2π·(*R*_{T} + *h*)²/(*G*·*m*_{T})", false, "2π doit aussi être au carré. Et 1/*v*_{S}² apporte un facteur (*R*_{T} + *h*) de plus.", "(2π)² = ? Et 1/*v*_{S}² = ?"],
         ]),
       } },
-    { cle: "bac25-masse", beat: 7, scene: "mobile", set: C("orbite", { A: 80, r1: 180, th: -45, co: 1, nS: "G_{S}", tit: "PC 2025 N, question 3", sub: `${b25[4]} pt` }), ctl: "calc", etats: [{ p: { cr: 1 } }], sujet: "la masse de la Terre, depuis T et h",
+    { cle: "bac25-masse", beat: 7, scene: "mobile", set: C("orbite", { A: 72, r1: 225, th: -45, co: 1, nS: "G_{S}", tit: "PC 2025 N, question 3", sub: `${b25[4]} pt` }), ctl: "calc", etats: [{ p: { cr: 1 } }], sujet: "la masse de la Terre, depuis T et h",
       text: [`« Calculer alors la valeur de la masse m_{T}. » (${b25[4]} pt)`, `Données : G = ${sciF(GU, 2)} (SI) ; R_{T} = ${RTk} km ; T = 1 h 52 min ; h = ${km(N25.h)} km.`] },
-    { cle: "bac12-r", beat: 7, scene: "mobile", set: C("orbite", { A: 46, r1: 210, nA: "Soleil", nS: "Jupiter", th: 50, tit: "Sujet PC 2012 R, Mécanique", sub: "Jupiter autour du Soleil" }), sujet: "isoler r dans la troisième loi",
+    { cle: "bac12-r", beat: 7, scene: "mobile", set: C("orbite", { A: 46, r1: 210, ast: 1, nA: "Soleil", nS: "Jupiter", th: 50, tit: "Sujet PC 2012 R, Mécanique", sub: "Jupiter autour du Soleil" }), sujet: "isoler r dans la troisième loi",
       text: ["Jupiter tourne autour du Soleil, sur un cercle de rayon *r*. On a montré que *T*_{J}²/*r*³ = 4π²/(*G*·*M*_{S}).", "Question 1-3 (0,75 pt) : « S’assurer que r ≈ 7,8.10^{11} m. »"],
       pari: {
         label: ix("On isole *r* :"),
@@ -460,11 +460,11 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>Avec *M*_{S} = ${sciF(R12.MS, 0)} kg et *T*_{J} = ${sciF(R12.TJ, 2)} s : *r* ≈ ${sciF(R12.r, 2)} m, la valeur annoncée. Sur la calculatrice, ∛*x* se tape aussi *x*^(1/3).</p>` },
       } },
-    { cle: "bac12-v", beat: 7, scene: "mobile", set: C("orbite", { A: 46, r1: 210, nA: "Soleil", nS: "Jupiter", th: 50, va: 1, tit: "PC 2012 R, question 1-4", sub: "1 pt" }), ctl: "calc", etats: [{ p: { f: 1 } }], sujet: "la vitesse de Jupiter",
+    { cle: "bac12-v", beat: 7, scene: "mobile", set: C("orbite", { A: 46, r1: 210, ast: 1, nA: "Soleil", nS: "Jupiter", th: 50, va: 1, tit: "PC 2012 R, question 1-4", sub: "1 pt" }), ctl: "calc", etats: [{ p: { f: 1 } }], sujet: "la vitesse de Jupiter",
       text: ["« Déterminer la valeur de la vitesse V de révolution de Jupiter autour du soleil. »", `On garde r = ${sciF(R12.rLu, 1)} m et T_{J} = ${sciF(R12.TJ, 2)} s.`] },
-    { cle: "bac12-mj", beat: 7, scene: "mobile", set: C("orbite", { A: 80, r1: 205, nA: "Jupiter", nS: "Io", th: -45, tit: "PC 2012 R, question 2", sub: "Io autour de Jupiter · 1 pt" }), ctl: "calc", etats: [{ p: { f: 1 } }], sujet: "la masse de Jupiter, depuis Io",
+    { cle: "bac12-mj", beat: 7, scene: "mobile", set: C("orbite", { A: 80, r1: 205, ast: 1, nA: "Jupiter", nS: "Io", th: -45, tit: "PC 2012 R, question 2", sub: "Io autour de Jupiter · 1 pt" }), ctl: "calc", etats: [{ p: { f: 1 } }], sujet: "la masse de Jupiter, depuis Io",
       text: [`Io, une lune de Jupiter, est « en mouvement circulaire uniforme à une distance r’ = 4,2.10^{8} m du centre de Jupiter. La période de ce mouvement est T_{I} = 1,77 jours. »`, "« En étudiant le mouvement de Io dans un repère d’origine confondu avec le centre de Jupiter et supposé galiléen, déterminer la masse M_{J} de Jupiter. »"] },
-    { cle: "bac-redige", beat: 7, scene: "mobile", set: C("orbite", { A: 72, r1: 130, r2: 228, s2: "orbite", nS: "", co: 1, nh: "*h*_{1}", th: 45, tit: "Sujet PC 2022 N, exercice 4", sub: `partie 2, question 2 · ${pasEchelle}` }), sujet: "rédiger le calcul d’une altitude avec la troisième loi",
+    { cle: "bac-redige", beat: 7, scene: "mobile", set: C("orbite", { A: 84, r1: 160, r2: 245, s2: "orbite", nS: "", co: 1, nh: "*h*_{1}", th: 45, tit: "Sujet PC 2022 N, exercice 4", sub: `partie 2, question 2 · ${pasEchelle}` }), sujet: "rédiger le calcul d’une altitude avec la troisième loi",
       text: [`Un satellite S est à l’altitude *h*_{1} = ${km(N22.h1)} km. On a trouvé *T*_{1} ≈ ${fr(N22.T1h, 2)} h. On donne *R*_{T} = ${RTk} km.`,
         "« Le satellite S est placé sur une autre orbite circulaire située à une altitude h_{2} de la surface de la Terre. Il a alors un mouvement circulaire uniforme de période de révolution T_{2} = 24 h.",
         "En utilisant la troisième loi de Kepler, déterminer l’altitude h_{2}. »"],
