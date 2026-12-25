@@ -174,7 +174,7 @@ const STEPS = [
 /* ===== 3. le vieux sur le jeune ===== */
 { cle: "glaris", beat: 3, scene: "coupe", tag: "Alpes suisses", set: LIEU("nappe", "Une montagne à l’envers", "coupe hors échelle"),
   text: ["Des roches anciennes reposent sur des roches bien plus jeunes.", "C’est ainsi sur des dizaines de kilomètres.", { t: "Comment est-ce possible ?", fort: true }],
-  pari: { reveal: [{ p: { r: 1 }, d: 1100 }], apres: { html: `<p>C’est le chevauchement de Glaris. En 1866, Arnold Escher y voyait deux grands plis couchés, face à face. En 1884, Marcel Bertrand propose un seul paquet glissé. Il n’était jamais allé sur place ; les géologues lui ont donné raison.</p>` }, ...BET([
+  pari: { reveal: [{ p: { r: 1 }, d: 1100 }], apres: { html: `<p>C’est le chevauchement de Glaris. En 1866, Arnold Escher y voyait deux grands plis couchés, face à face. En 1884, Marcel Bertrand propose un seul paquet glissé. Il n’était pas encore allé sur place ; les géologues ont fini par lui donner raison.</p>` }, ...BET([
     ["Les couches se sont déposées dans cet ordre", "Il faudrait que la couche du dessus soit là avant celle du dessous."],
     ["Deux grands plis se sont couchés face à face", "Un grand géologue l’a cru pendant des années. Il existe plus simple."],
     ["Un grand paquet de roches a glissé par-dessus", "Oui : un seul mouvement explique tout.", 1]]) } },

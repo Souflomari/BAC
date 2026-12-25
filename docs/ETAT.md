@@ -24,9 +24,10 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique,
     energie-ressort, rotation, cinetique,
     transformations-non-totales, acides-bases, dosage, evolution-spontanee ;
-  - SVT, 15 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+  - SVT, 16 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A),
-    dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
+    dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »),
+    geologie-chaines (SVT et PC : la première des trois leçons de géologie).
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
   « À revoir aujourd'hui » (`/revision`, trois questions au plus). Les chapitres sont sur `/matieres`, un seul bouton par
@@ -49,7 +50,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   [arithmetique-bezout](refonte/specs/arithmetique-bezout.md), [arithmetique-fermat](refonte/specs/arithmetique-fermat.md), [structures-groupes](refonte/specs/structures-groupes.md),
   [structures-corps](refonte/specs/structures-corps.md), [integrales-sm](refonte/specs/integrales-sm.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md),
   [evolution-populations](refonte/specs/evolution-populations.md) (SVT et SM-A), [immunite-soi](refonte/specs/immunite-soi.md),
-  [immunite-reponse](refonte/specs/immunite-reponse.md), [immunite-aides](refonte/specs/immunite-aides.md), [geologie-chaines](refonte/specs/geologie-chaines.md),
+  [immunite-reponse](refonte/specs/immunite-reponse.md), [immunite-aides](refonte/specs/immunite-aides.md),
   [geologie-subduction](refonte/specs/geologie-subduction.md) et [geologie-granites](refonte/specs/geologie-granites.md) (géologie : SVT et PC). Avant `geologie-granites`,
   transcrire PC 2025 R, seul exercice lu sur le granite intrusif ; avant `immunite-aides`, SVT 2023 N et 2025 R.
 - **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
