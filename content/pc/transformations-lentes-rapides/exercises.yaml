@@ -98,9 +98,9 @@ exercises:
           - math: '\frac{k}{V} = \frac{0{,}01}{2\cdot10^{-4}} = 50\ \text{m}^{-2}'
             note: "Calcul du préfacteur, à réutiliser dans les deux termes."
           - math: '50 \times (5{,}01 + 19{,}9)\cdot10^{-3} \times 2\cdot10^{-3} = 2{,}49\cdot10^{-3}\ \text{S}'
-            note: "Terme constant : (λ_Na + λ_OH)·n_B, soit ≈ 2,5 mS — c'est bien G à t = 0."
+            note: "Terme constant : ($λ_{\\mathrm{Na}}$ + $λ_{\\mathrm{OH}}$)·$n_{B}$, soit ≈ 2,5 mS — c'est bien G à t = 0."
           - math: '50 \times (5{,}46 - 19{,}9)\cdot10^{-3} = -0{,}72\ \text{S}\cdot\text{mol}^{-1}'
-            note: "Pente : λ_HCO2 − λ_OH est négatif, d'où le signe moins."
+            note: "Pente : $λ_{\\mathrm{HCO2}}$ − $λ_{\\mathrm{OH}}$ est négatif, d'où le signe moins."
           - math: '\boxed{G = -0{,}72\,x + 2{,}5\cdot10^{-3}\ \ (\text{S})}'
             note: "On rassemble les deux termes : la relation demandée est établie."
       - id: q4
@@ -119,7 +119,7 @@ exercises:
           Pour la lecture, les points marqués sur la courbe donnent un encadrement : à $10\ \text{min}$, $G \approx 1{,}84\ \text{mS}$ ; à $20\ \text{min}$, $G \approx 1{,}58\ \text{mS}$. La valeur cherchée est entre les deux, bien plus près de la première : la verticale tombe entre $12$ et $13\ \text{min}$.
         steps:
           - math: 'x_{max} = n_B = 2\cdot10^{-3}\ \text{mol} \implies \frac{x_{max}}{2} = 1\cdot10^{-3}\ \text{mol}'
-            note: "Mélange stœchiométrique et réaction totale : x_max = n_B."
+            note: "Mélange stœchiométrique et réaction totale : $x_{\\mathrm{max}}$ = $n_{B}$."
           - math: 'G(t_{1/2}) = -0{,}72 \times 1\cdot10^{-3} + 2{,}5\cdot10^{-3} = 1{,}78\cdot10^{-3}\ \text{S} = 1{,}78\ \text{mS}'
             note: "Conductance à la demi-réaction : à mi-chemin entre G(0) ≈ 2,5 mS et G(final) ≈ 1,06 mS."
           - math: 't_{1/2} \approx 13\ \text{min}'
@@ -189,7 +189,7 @@ exercises:
           - math: '\sigma = \frac{(35{,}0 + 7{,}63)\cdot10^{-3}}{1{,}0\cdot10^{-4}}\,x = 4{,}26\cdot10^{2}\,x'
             note: "Coefficient POSITIF : σ croît avec x (σ en S·m⁻¹, $x$ en mol)."
           - math: '\sigma_{max} = 4{,}26\cdot10^{2} \times 1{,}0\cdot10^{-3} = 0{,}43\ \text{S}\cdot\text{m}^{-1}'
-            note: "Valeur finale, atteinte quand x = x_max = n_0."
+            note: "Valeur finale, atteinte quand x = $x_{\\mathrm{max}}$ = $n_{0}$."
       - id: q4
         stem: |-
           Justifier, à l'aide des conductivités molaires ioniques, pourquoi $\sigma$ **croît** ici, alors que la conductance **décroissait** dans l'exercice précédent.
@@ -206,7 +206,7 @@ exercises:
           - math: '\sigma(t_{1/2}) = \frac{\sigma_{max}}{2} = \frac{0{,}43}{2} \approx 0{,}21\ \text{S}\cdot\text{m}^{-1}'
             note: "σ proportionnelle à $x$ : demi-avancement ⇔ demi-conductivité."
           - math: '\boxed{t_{1/2} = 10\ \text{min}}'
-            note: "Lu sur la courbe : instant où σ atteint la moitié de σ_max."
+            note: "Lu sur la courbe : instant où σ atteint la moitié de $σ_{\\mathrm{max}}$."
       - id: q6
         part: "Partie 3 — Lien avec le cours"
         stem: |-

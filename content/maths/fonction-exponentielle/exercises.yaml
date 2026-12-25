@@ -268,7 +268,7 @@ exercises:
         steps:
           - math: |-
               u_{n+1} - u_n = f(u_n) - u_n < 0 \qquad (\text{car } 0 < u_n < \ln 4)
-            note: "On réutilise f(x)-x < 0 sur ]0,ln4[ (question 3b) avec x = u_n."
+            note: "On réutilise f(x)-x < 0 sur ]0,ln4[ (question 3b) avec x = $u_{n}$."
       - id: q8c
         stem: |-
           **(0,25 pt)** En déduire que la suite $(u_n)$ est convergente.
@@ -290,7 +290,7 @@ exercises:
             note: "$f(x)-x = x e^{x/2}(e^{x/2}-2)$ ; ses zéros sont 0 et ln4."
           - math: |-
               (u_n) \text{ décroissante},\ u_0 = 1 < \ln 4 \ \Rightarrow\ \ell < \ln 4 \ \Rightarrow\ \ell = 0
-            note: "La suite décroît en partant de 1 < ln4 : la limite ne peut pas être ln4, donc lim u_n = 0."
+            note: "La suite décroît en partant de 1 < ln4 : la limite ne peut pas être ln4, donc lim $u_{n}$ = 0."
 
   # ── r-variation — fresh anti-memorisation twin (NOT a real sujet) ─────────
   # Same deep skills as r-bac (limites de e^x en ±∞, dérivée d'un quotient
@@ -331,10 +331,10 @@ exercises:
         steps:
           - math: |-
               \lim_{x \to -\infty} e^{x} = 0 \ \Rightarrow\ \lim_{x \to -\infty} f(x) = \frac{0-1}{0+1} = -1
-            note: "En -∞, e^x → 0 : f tend vers -1. Asymptote horizontale y=-1."
+            note: "En -∞, $e^{x}$ → 0 : f tend vers -1. Asymptote horizontale y=-1."
           - math: |-
               f(x) = \frac{e^{x}-1}{e^{x}+1} = \frac{1-e^{-x}}{1+e^{-x}} \xrightarrow[x \to +\infty]{} \frac{1-0}{1+0} = 1
-            note: "On divise par e^x ; $e^{-x}$ → 0 en +∞. Asymptote horizontale y=1."
+            note: "On divise par $e^{x}$ ; $e^{-x}$ → 0 en +∞. Asymptote horizontale y=1."
       - id: q2
         stem: |-
           Étudier la position de la courbe $(C)$ par rapport à ses deux asymptotes $y=1$ et $y=-1$.
@@ -362,7 +362,7 @@ exercises:
         steps:
           - math: |-
               f'(x) = \frac{e^{x}(e^{x}+1) - (e^{x}-1)e^{x}}{(e^{x}+1)^2} = \frac{2e^{x}}{(e^{x}+1)^2}
-            note: "Règle du quotient (u/v)'=(u'v-uv')/v^2 ; le numérateur se simplifie en 2e^x."
+            note: "Règle du quotient (u/v)'=(u'v-uv')/v² ; le numérateur se simplifie en $2e^{x}$."
           - math: |-
               e^{x} > 0 \ \Rightarrow\ f'(x) > 0 \ \Rightarrow\ f \text{ strictement croissante},\quad f(\mathbb{R}) = \,]-1,1[
             note: "f continue et strictement croissante d'image ]-1,1[ : bijection de ℝ sur ]-1,1[."
@@ -382,10 +382,10 @@ exercises:
         steps:
           - math: |-
               f''(x) = \frac{2e^{x}(e^{x}+1)^2 - 2e^{x}\cdot 2(e^{x}+1)e^{x}}{(e^{x}+1)^4} = \frac{2e^{x}\left(1-e^{x}\right)}{(e^{x}+1)^3}
-            note: "On dérive $f' = 2e^x (e^x+1)^{-2}$ et on factorise (e^x+1) au numérateur."
+            note: "On dérive $f' = 2e^x (e^x+1)^{-2}$ et on factorise ($e^{x}$+1) au numérateur."
           - math: |-
               1 - e^{x} > 0 \iff x < 0 \ \Rightarrow\ f'' > 0 \text{ sur } ]-\infty,0[ \ (\text{convexe}),\ f'' < 0 \text{ sur } ]0,+\infty[ \ (\text{concave})
-            note: "Le signe de f'' est celui de 1-e^x ; changement de signe en 0."
+            note: "Le signe de f'' est celui de 1-$e^{x}$ ; changement de signe en 0."
           - math: |-
               f'' \text{ change de signe en } 0 \ \Rightarrow\ \text{point d’inflexion } (0, f(0)) = (0, 0)
             note: "L'unique changement de concavité est en x=0 : point d'inflexion à l'origine."
@@ -420,7 +420,7 @@ exercises:
             note: "f(x)-x décroissante et nulle en 0 : négative pour x>0. Avec f croissante, 0<f(x)<x."
           - math: |-
               0 < u_0 = 1 \le 1\ ;\quad 0 < u_n \le 1 \ \Rightarrow\ 0 < f(u_n) \le f(1) < 1 \ \Rightarrow\ 0 < u_{n+1} \le 1
-            note: "Récurrence : f croissante, f(1)=(e-1)/(e+1)≈0,46<1, et f(u_n)>0."
+            note: "Récurrence : f croissante, f(1)=(e-1)/(e+1)≈0,46<1, et f($u_{n}$)>0."
       - id: q8
         stem: |-
           Montrer que la suite $(u_n)$ est décroissante.

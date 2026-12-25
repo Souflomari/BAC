@@ -189,11 +189,11 @@ entries:
           - math: 'x = \dfrac{x_f}{2} = \dfrac{10^{-3}}{2} = 0{,}5\times10^{-3}\ \text{mol}'
             note: "Moitié de l'avancement final trouvé en q1 (définition du chapitre 5)."
           - math: '\sigma\!\left(\tfrac{x_f}{2}\right) = 0{,}25 - 160\times 0{,}5\times10^{-3} = 0{,}25 - 0{,}08'
-            note: "On convertit la condition sur x en condition sur sigma via la relation donnée."
+            note: "On convertit la condition sur x en condition sur σ via la relation donnée."
           - math: '\sigma\!\left(\tfrac{x_f}{2}\right) = 0{,}17\ \text{S.m}^{-1}'
-            note: "Valeur de conductivité correspondant à x = x_f/2."
+            note: "Valeur de conductivité correspondant à x = $x_{f}$/2."
           - math: '\boxed{t_{1/2} \approx 4\ \text{min}}'
-            note: "Lecture graphique : le point de la figure 1 où sigma = 0,17 S/m a pour abscisse 4 min. C'est justement le point où la tangente (T) est tracée."
+            note: "Lecture graphique : le point de la figure 1 où σ = 0,17 S/m a pour abscisse 4 min. C'est justement le point où la tangente (T) est tracée."
       - id: q4
         stem: |-
           **2.3)** **(0,5 pt)** Montrer que la vitesse volumique de la réaction à un instant $t$ s'écrit sous la forme : $v = -\dfrac{1}{160\,V_0} \cdot \dfrac{d\sigma}{dt}$.
@@ -203,11 +203,11 @@ entries:
           - math: 'v = \dfrac{1}{V_0}\dfrac{dx}{dt}'
             note: "Définition de la vitesse volumique de réaction (chapitre 3)."
           - math: '\sigma = 0{,}25 - 160\,x \implies x = \dfrac{0{,}25-\sigma}{160}'
-            note: "On inverse la relation sigma = f(x) donnée dans l'énoncé (0,25 est une constante)."
+            note: "On inverse la relation σ = f(x) donnée dans l'énoncé (0,25 est une constante)."
           - math: '\dfrac{dx}{dt} = -\dfrac{1}{160}\dfrac{d\sigma}{dt}'
-            note: "On dérive par rapport au temps : le signe moins vient de la dérivée de -sigma/160."
+            note: "On dérive par rapport au temps : le signe moins vient de la dérivée de -σ/160."
           - math: '\boxed{v = \dfrac{1}{V_0}\left(-\dfrac{1}{160}\dfrac{d\sigma}{dt}\right) = -\dfrac{1}{160\,V_0}\dfrac{d\sigma}{dt}}'
-            note: "On reporte dans v = (1/V0)(dx/dt) : forme demandée."
+            note: "On reporte dans v = (1/V₀)(dx/dt) : forme demandée."
       - id: q5
         stem: |-
           **2.4)** **(0,5 pt)** Déterminer, en $\text{mol.m}^{-3}.\text{min}^{-1}$, la valeur $v_1$ de cette vitesse à l'instant $t_1 = 4\ \text{min}$.
@@ -633,7 +633,7 @@ entries:
           - math: '9{,}17\times10^{-3} < 0{,}015 \implies Zn\ \text{est le réactif limitant}'
             note: "Le plus petit rapport désigne le réactif limitant : c'est Zn, pas H3O+."
           - math: '\boxed{x_{max} = n_i(Zn) \approx 9{,}17\times10^{-3}\ \text{mol}}'
-            note: "Zn a un coefficient 1 : x_max vaut directement sa quantité initiale."
+            note: "Zn a un coefficient 1 : $x_{\\mathrm{max}}$ vaut directement sa quantité initiale."
       - id: q4
         numero: "4"
         stem: |-
@@ -655,7 +655,7 @@ entries:
           On applique la MÊME relation qu'à la question précédente, mais cette fois à l'état final, où l'avancement vaut $x_{max}$ et la variation de pression $\Delta P_{max}$. Diviser les deux relations terme à terme fait disparaître le facteur $V/(RT)$ — commun aux deux et jamais donné numériquement dans cet énoncé — et ne laisse plus qu'un rapport entre grandeurs mesurables.
         steps:
           - math: '\Delta P_{max}\cdot V = x_{max}\cdot R\cdot T \quad \text{(même relation qu’à la question 4, à l’état final)}'
-            note: "Loi des gaz parfaits appliquée à l'état final, où l'avancement vaut x_max."
+            note: "Loi des gaz parfaits appliquée à l'état final, où l'avancement vaut $x_{\\mathrm{max}}$."
           - math: '\frac{x(t)}{x_{max}} = \frac{\Delta P\cdot V/(R\cdot T)}{\Delta P_{max}\cdot V/(R\cdot T)} = \frac{\Delta P}{\Delta P_{max}}'
             note: "Division terme à terme des deux relations (question 4 et ligne précédente) : V/(RT) se simplifie."
           - math: '\boxed{x(t) = x_{max}\,\frac{\Delta P}{\Delta P_{max}}}'
@@ -981,7 +981,7 @@ entries:
           - math: 'v(20\ \text{min}) = \frac{1}{V}\left.\frac{\mathrm{d}x}{\mathrm{d}t}\right|_{t=20} = \frac{1{,}24\times10^{-3}}{50\times10^{-3}}'
             note: "Définition donnée par l'énoncé : la pente divisée par le volume total."
           - math: '\boxed{v(20\ \text{min}) \approx 2{,}5\times10^{-2}\ \text{mol.L}^{-1}.\text{min}^{-1}}'
-            note: "Toute lecture entre 2,4 et 2,6 x 10^-2 est recevable. Diviser par 15 mL au lieu de 50 donnerait 8,2 x 10^-2 : faux d'un facteur 3,33."
+            note: "Toute lecture entre 2,4 et 2,6 x 10⁻² est recevable. Diviser par 15 mL au lieu de 50 donnerait 8,2 x 10⁻² : faux d'un facteur 3,33."
       - id: q4
         stem: |-
           **3-2-** (0,5 pt) Déterminer graphiquement, la valeur de l'avancement final $x_f$, et le temps de demi-réaction $t_{1/2}$.
@@ -1050,7 +1050,7 @@ entries:
           - math: 'n_i(\text{H}_2\text{O}) = \frac{\rho(\text{H}_2\text{O})\,V(\text{H}_2\text{O})}{M(\text{H}_2\text{O})} = \frac{1 \times 35}{18} \approx 1{,}94\ \text{mol}'
             note: "Quantité initiale d'eau : environ 19 fois celle de l'ester. C'est ce large excès qui pousse l'hydrolyse a 85 pour cent."
           - math: 'x_{\text{max}} = 0{,}100\ \text{mol} \quad\text{(ester limitant)} \qquad x_{\text{éq}} = x_f = 0{,}085\ \text{mol} \quad\text{(lu sur la courbe)}'
-            note: "Ne pas confondre : x_max est calcule (réactif limitant), x_f est LU sur la courbe. C'est x_f qui remplit le tableau."
+            note: "Ne pas confondre : $x_{\\mathrm{max}}$ est calcule (réactif limitant), $x_{f}$ est LU sur la courbe. C'est $x_{f}$ qui remplit le tableau."
           - math: 'n_f(E) = 0{,}100 - 0{,}085 = 0{,}015\ \text{mol} \qquad n_f(\text{H}_2\text{O}) = 1{,}94 - 0{,}085 = 1{,}855\ \text{mol}'
             note: "Les deux réactifs à l'équilibre. L'ester n'a pas disparu : la transformation est limitée."
           - math: '\boxed{n_f(\text{acide}) = n_f(\text{alcool}) = x_{\text{éq}} = 0{,}085\ \text{mol}}'

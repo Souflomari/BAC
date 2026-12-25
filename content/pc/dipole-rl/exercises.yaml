@@ -55,7 +55,7 @@ exercises:
           - math: 'E = u_R + u_L'
             note: "Loi des mailles sur la maille série, orientée par le courant i (convention récepteur)."
           - math: 'u_R = R\,i \qquad u_L = r\,i + L\dfrac{di}{dt}'
-            note: "Loi d'Ohm pour le conducteur R ; relation caractéristique de la bobine (r, L) pour u_L."
+            note: "Loi d'Ohm pour le conducteur R ; relation caractéristique de la bobine (r, L) pour $u_{L}$."
           - math: 'E = R\,i + r\,i + L\dfrac{di}{dt} = (R+r)\,i + L\dfrac{di}{dt}'
             note: "On reporte les deux tensions et on regroupe les termes résistifs R et r."
           - math: '\boxed{\dfrac{di}{dt} + \dfrac{R+r}{L}\,i = \dfrac{E}{L}}'
@@ -72,7 +72,7 @@ exercises:
           - math: 'I_{max} = 100\ \text{mA} = 0{,}1\ \text{A}'
             note: "Valeur du palier de (C1) : l'intensité en régime permanent."
           - math: 'r = \dfrac{u_L(\text{perm})}{I_{max}}'
-            note: "On isole r à partir de u_L = r·i, avec le palier de (C2) pour u_L(perm)."
+            note: "On isole r à partir de $u_{L}$ = r·i, avec le palier de (C2) pour $u_{L}$(perm)."
           - math: 'r = \dfrac{1}{0{,}1} = 10\ \Omega'
             note: "Palier de (C2) au voisinage de 1 V, d'où r = 10 Ω."
       - id: q3
@@ -84,7 +84,7 @@ exercises:
           - math: '\tau = \dfrac{L}{R+r}'
             note: "La constante de temps est l'inverse du coefficient de i dans l'équation différentielle (forme di/dt + i/τ = E/L)."
           - math: '\tau = 0{,}01\ \text{s}'
-            note: "La tangente (T) à l'origine coupe l'asymptote i = I_max à t = 0,01 s."
+            note: "La tangente (T) à l'origine coupe l'asymptote i = $I_{\\mathrm{max}}$ à t = 0,01 s."
           - math: 'L = \tau\,(R+r) = 0{,}01 \times (90 + 10)'
             note: "On isole L ; R = 90 Ω (donnée), r = 10 Ω (question 2)."
           - math: 'L = 0{,}01 \times 100 = 1\ \text{H}'
@@ -115,9 +115,9 @@ exercises:
           La démarche est identique à celle du sujet : loi des mailles sur la maille série, $E = u_{R_0} + u_L$, avec $u_{R_0} = R_0\,i$ pour le conducteur ohmique et $u_L = r\,i + L\frac{di}{dt}$ pour la bobine. On regroupe les deux résistances $R_0$ et $r$ en une résistance totale, puisqu'elles jouent le même rôle. Reconnaître que l'habillage a changé (un seul résistor nommé $R_0$, la résistance interne $r$ inconnue) mais pas la procédure, c'est le point de l'exercice.
         steps:
           - math: 'E = R_0\,i + \left(r\,i + L\dfrac{di}{dt}\right)'
-            note: "Loi des mailles ; u_L contient la résistance interne r ET l'inductance L."
+            note: "Loi des mailles ; $u_{L}$ contient la résistance interne r ET l'inductance L."
           - math: 'E = (R_0 + r)\,i + L\dfrac{di}{dt}'
-            note: "On regroupe les deux termes résistifs en une résistance totale R_0 + r."
+            note: "On regroupe les deux termes résistifs en une résistance totale $R_{0}$ + r."
           - math: '\boxed{\dfrac{di}{dt} + \dfrac{R_0 + r}{L}\,i = \dfrac{E}{L}}'
             note: "On divise par L : forme standard, identique à celle du sujet."
       - id: q2
@@ -127,11 +127,11 @@ exercises:
           En régime permanent, $\frac{di}{dt} = 0$ : l'équation se réduit à $(R_0 + r)\,I_{max} = E$. On connaît $E$ (donnée) et $I_{max}$ (palier de la courbe), donc on en tire la résistance totale $R_0 + r$. Comme $R_0$ est donnée, on isole enfin $r$. Ici c'est $r$ l'inconnue, pas $R$ : on ne peut pas recopier la lecture de $u_L$ du sujet, il faut passer par la valeur finale du courant.
         steps:
           - math: 'R_0 + r = \dfrac{E}{I_{max}} = \dfrac{6}{0{,}040}'
-            note: "En régime permanent, (R_0 + r)·I_max = E ; I_max = 40 mA = 0,040 A."
+            note: "En régime permanent, ($R_{0}$ + r)·$I_{\\mathrm{max}}$ = E ; $I_{\\mathrm{max}}$ = 40 mA = 0,040 A."
           - math: 'R_0 + r = 150\ \Omega'
             note: "Résistance totale du circuit."
           - math: 'r = 150 - R_0 = 150 - 140 = 10\ \Omega'
-            note: "On retranche R_0 = 140 Ω pour isoler la résistance interne r."
+            note: "On retranche $R_{0}$ = 140 Ω pour isoler la résistance interne r."
       - id: q3
         stem: |-
           Déterminer la constante de temps $\tau$ par la méthode des $63\ \%$, puis en déduire l'inductance $L$.
@@ -143,7 +143,7 @@ exercises:
           - math: '\tau = 2{,}0\ \text{ms} = 2{,}0\times10^{-3}\ \text{s}'
             note: "Instant où i = 25 mA, lu sur la courbe."
           - math: 'L = \tau\,(R_0 + r) = 2{,}0\times10^{-3} \times 150 = 0{,}30\ \text{H}'
-            note: "On inverse τ = L/(R_0 + r) ; ici l'inconnue est L."
+            note: "On inverse τ = L/($R_{0}$ + r) ; ici l'inconnue est L."
       - id: q4
         stem: |-
           Calculer l'intensité $i(0^+)$ juste après la fermeture, et justifier pourquoi le courant est continu à $t = 0$ alors qu'une résistance seule laisserait le courant s'établir instantanément.
@@ -158,6 +158,6 @@ exercises:
           « Régime permanent atteint » signifie courant établi, $i = I_{max}$ : on applique $E_L = \frac{1}{2}L\,i^2$ avec la valeur finale $I_{max}$, pas une valeur transitoire. Cette énergie est stockée sous forme magnétique dans la bobine, et reste disponible tant que le courant continue de circuler.
         steps:
           - math: 'E_L = \dfrac{1}{2}L\,I_{max}^2 = \dfrac{1}{2}\times 0{,}30 \times (0{,}040)^2'
-            note: "On prend L = 0,30 H (question 3) et i = I_max = 40 mA = 0,040 A (valeur finale)."
+            note: "On prend L = 0,30 H (question 3) et i = $I_{\\mathrm{max}}$ = 40 mA = 0,040 A (valeur finale)."
           - math: 'E_L = \dfrac{1}{2}\times 0{,}30 \times 1{,}6\times10^{-3} = 2{,}4\times10^{-4}\ \text{J} = 0{,}24\ \text{mJ}'
             note: "Application numérique : énergie magnétique en régime permanent."

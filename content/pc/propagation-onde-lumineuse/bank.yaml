@@ -274,9 +274,9 @@ entries:
           **Le piège de cette question.** Utiliser $\lambda_j = 355\ \text{nm}$ (la valeur dans le prisme) à la place de $\lambda_{0j}$. La formule $\lambda_0 = c/\nu$ n'est valable QUE dans le vide (ou l'air, assimilé au vide) : $c$ y est la vitesse réelle. Dans le prisme, la vitesse est plus faible ($v_j < c$, question 2.2), et diviser $c$ par $\lambda_j$ donnerait une fréquence fausse, plus grande que la vraie. La donnée $\lambda_j$ n'est pas inutile pour autant : c'est elle qu'il faut mobiliser à la question suivante, une fois $\nu_j$ en poche.
         steps:
           - math: '\nu_j = \dfrac{c}{\lambda_{0j}}'
-            note: "Dans le vide, lambda = v/nu avec v = c ; on isole la fréquence."
+            note: "Dans le vide, λ = v/ν avec v = c ; on isole la fréquence."
           - math: '\nu_j = \dfrac{3\times10^{8}}{589\times10^{-9}} \approx 5{,}09\times10^{14}\ \text{Hz}'
-            note: "Application numérique : lambda_0j = 589 nm convertie en mètres."
+            note: "Application numérique : $λ_{0j}$ = 589 nm convertie en mètres."
       - id: q3
         stem: |-
           **2.2)** (0,5 pt) Calculer les célérités $v_j$ et $v_r$ des radiations jaune et rouge dans le prisme.
@@ -304,9 +304,9 @@ entries:
           **Le piège de cette question.** Réutiliser $\lambda_{0j} = 589\ \text{nm}$ (la valeur dans le vide) au lieu de $\lambda_j = 355\ \text{nm}$ (dans le prisme) pour calculer $v_j$. Cela redonnerait $v_j = \lambda_{0j}\nu_j = c$ presque exactement — un résultat qui dit simplement qu'on a refait le calcul du VIDE, pas trouvé la vitesse dans le prisme. La règle à retenir : la vitesse dans un milieu se calcule avec la longueur d'onde mesurée DANS CE MILIEU, jamais avec $\lambda_0$.
         steps:
           - math: 'v_j = \lambda_j\,\nu_j = 355\times10^{-9}\times 5{,}09\times10^{14} \approx 1{,}81\times10^{8}\ \text{m.s}^{-1}'
-            note: "On prend lambda_j (dans le prisme) et nu_j (question 2.1)."
+            note: "On prend $λ_{j}$ (dans le prisme) et $ν_{j}$ (question 2.1)."
           - math: 'v_r = \lambda_r\,\nu_r = 474\times10^{-9}\times 3{,}91\times10^{14} \approx 1{,}85\times10^{8}\ \text{m.s}^{-1}'
-            note: "On prend lambda_r (dans le prisme) et nu_r (donnée)."
+            note: "On prend $λ_{r}$ (dans le prisme) et $ν_{r}$ (donnée)."
       - id: q4
         stem: |-
           **2.3)** (0,25 pt) Quelle propriété du prisme est mise en évidence par les résultats de la question 2.2 ?
@@ -400,7 +400,7 @@ entries:
           - math: 'p = \dfrac{L}{D} = \dfrac{2{,}4\ \text{cm}}{120\ \text{cm}} = 2{,}0\times10^{-2}'
             note: "Pente de la droite, lue sur un point du graphe (grandeur sans dimension)."
           - math: '\lambda = \dfrac{p\,a}{2} = \dfrac{2{,}0\times10^{-2}\times 0{,}06\times10^{-3}}{2} = 6{,}0\times10^{-7}\ \text{m} = 600\ \text{nm}'
-            note: "On isole lambda à partir de la pente p = 2 lambda / a, avec a = 0,06 mm = 6e-5 m."
+            note: "On isole λ à partir de la pente p = 2 λ / a, avec a = 0,06 mm = 6 × 10⁻⁵ m."
       - id: q7
         stem: |-
           **3.3)** (0,5 pt) On fixe l'écran à une distance $D_1 = 2\ \text{m}$ de la fente, et on remplace la fente par un cheveu fin de diamètre $d$. On obtient alors, avec la même radiation de longueur d'onde $\lambda$, une tache centrale de largeur $L_1 = 3\ \text{cm}$.
@@ -426,7 +426,7 @@ entries:
           - math: 'd = \dfrac{2\lambda D_1}{L_1}'
             note: "Même loi que pour la fente, avec le diamètre d à la place de a ; on isole d."
           - math: 'd = \dfrac{2\times 600\times10^{-9}\times 2}{3\times10^{-2}} = 8\times10^{-5}\ \text{m} = 80\ \mu\text{m} = 0{,}08\ \text{mm}'
-            note: "Application numérique : lambda = 600 nm, D_1 = 2 m, L_1 = 3 cm = 0,03 m."
+            note: "Application numérique : λ = 600 nm, $D_{1}$ = 2 m, $L_{1}$ = 3 cm = 0,03 m."
 
   # ── bk-2023-r-x2 — 2023 R, Exercice 2 : diffraction (largeur de fente),
   #    changement de radiation, puis vitesse et longueur d'onde dans n = 1,5 ──
@@ -847,11 +847,11 @@ entries:
           **Le piège nommé de cette question.** Écrire $n_L = \dfrac{L'}{L} = 0{,}75$. Un indice de réfraction est **toujours supérieur ou égal à $1$** : une valeur inférieure à $1$ signifierait une lumière plus rapide que dans le vide. Le sens du rapport se retrouve par le raisonnement — dans le liquide, $\lambda$ **diminue**, donc la tache **rétrécit**, donc $L' < L$, donc $n_L = L/L' > 1$ — mais aussi, en secours, par ce simple contrôle de bon sens.
         steps:
           - math: '\lambda_L = \frac{\lambda_a}{n_L}'
-            note: "La fréquence est invariante (question 1, proposition D) ; seule la vitesse change, donc lambda avec elle."
+            note: "La fréquence est invariante (question 1, proposition D) ; seule la vitesse change, donc λ avec elle."
           - math: 'L = \frac{2\lambda_a D}{a} \qquad\text{et}\qquad L'' = \frac{2\lambda_L D}{a} = \frac{2\lambda_a D}{n_L\,a}'
             note: "Même fente, même distance : a et D sont identiques dans les deux expériences."
           - math: '\frac{L}{L''} = n_L'
-            note: "lambda_a, a et D s'éliminent tous les trois. C'est tout l'intérêt du rapport."
+            note: "$λ_{a}$, a et D s'éliminent tous les trois. C'est tout l'intérêt du rapport."
           - math: 'n_L = \frac{2{,}4}{1{,}8} = \frac{4}{3} = 1{,}3333'
             note: "Le rapport tombe sur une fraction EXACTE : les deux longueurs sont choisies pour cela."
           - math: '\boxed{n_L \simeq 1{,}33}'
@@ -1027,7 +1027,7 @@ entries:
           $$\boxed{\text{B}}$$
         steps:
           - math: 'E = \frac{hc}{\lambda} = \frac{6{,}63\times10^{-34}\times3\times10^{8}}{530\times10^{-9}}'
-            note: "Énergie d'un photon (hors chapitres de cette leçon), avec lambda converti en mètres avant division."
+            note: "Énergie d'un photon (hors chapitres de cette leçon), avec λ converti en mètres avant division."
           - math: '\boxed{E \approx 3{,}75\times10^{-19}\ \text{J}}'
             note: "Réponse B."
 
@@ -1250,11 +1250,11 @@ entries:
           **Les deux pièges de cette question.** Le premier : **oublier le facteur $2$** et écrire $\tan\theta = L_1/D$, ce qui double $\lambda$ et donne $1400\ \text{nm}$ — de l'infrarouge, invisible. Le contrôle de vraisemblance l'attrape immédiatement. Le second : **mélanger les unités**, laisser $a$ en millimètres ou $L_1$ en centimètres ; le résultat sort alors décalé d'un facteur $100$ ou $1000$ sans que le calcul proteste.
         steps:
           - math: '\tan\theta = \frac{L_1/2}{D} = \frac{L_1}{2D} \approx \theta'
-            note: "Géométrie du triangle : L1 est la largeur TOTALE de la tache, l'angle theta n'en couvre que la moitié. D'où le facteur 2."
+            note: "Géométrie du triangle : L1 est la largeur TOTALE de la tache, l'angle θ n'en couvre que la moitié. D'où le facteur 2."
           - math: '\theta = \frac{\lambda}{a}'
-            note: "Écart angulaire de diffraction (chapitre 4) : il ne dépend que de lambda et de a."
+            note: "Écart angulaire de diffraction (chapitre 4) : il ne dépend que de λ et de a."
           - math: '\boxed{\lambda = \frac{a\,L_1}{2D}}'
-            note: "Les deux relations décrivent le même angle : on les égale et on isole lambda."
+            note: "Les deux relations décrivent le même angle : on les égale et on isole λ."
           - math: '\lambda = \frac{6\times10^{-5} \times 3{,}5\times10^{-2}}{2 \times 1{,}5} = \frac{2{,}1\times10^{-6}}{3}'
             note: "Application numérique, toutes les grandeurs converties en unités SI au préalable."
           - math: '\boxed{\lambda = 7{,}0\times10^{-7}\ \text{m} = 700\ \text{nm}}'

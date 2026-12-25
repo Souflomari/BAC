@@ -630,7 +630,7 @@ entries:
           - math: 'z_2 = \dfrac{m(j-1-j^2)}{2}; \quad j^2=-1-j \implies j-1-j^2 = j-1-(-1-j)=2j \implies z_2=mj'
             note: "Même identité, réinjectée pour isoler j²."
           - math: 'z_1=m, \qquad z_2=mj \qquad (\text{contrôle\,: } z_1+z_2=m(1+j)=-mj^2\ \checkmark,\ z_1z_2=m^2j\ \checkmark)'
-            note: "Vérification par les relations coefficients-racines (Viète) sur (E_m)."
+            note: "Vérification par les relations coefficients-racines (Viète) sur ($E_{m}$)."
       - id: q3
         numero: "3 (partie I)"
         stem: |-
@@ -964,7 +964,7 @@ entries:
           **Le piège à éviter.** Lire « $\Delta = -m^2$ » et se dire « le discriminant est négatif ». Cette phrase n'a aucun sens ici : $m$ est un complexe quelconque, donc $-m^2$ est un complexe quelconque, et $\mathbb{C}$ n'est pas ordonné — il n'y a ni positif ni négatif à discuter. La discussion de signe est un réflexe de $\mathbb{R}$ qu'il faut laisser à la porte : dans $\mathbb{C}$, la seule question qui compte est « $\Delta$ est-il nul ou non ? ». Ici $m \neq 0$, donc $\Delta \neq 0$, donc deux racines distinctes.
         steps:
           - math: 'a=1,\quad b=-(2+i)m,\quad c=m^2(1+i) \implies \Delta = b^2-4ac = (2+i)^2m^2 - 4m^2(1+i)'
-            note: "Delta = b carré − 4ac ; le carré efface le signe moins de b."
+            note: "Δ = b carré − 4ac ; le carré efface le signe moins de b."
           - math: '\Delta = m^2\big[(2+i)^2-4(1+i)\big]'
             note: "Les deux termes sont proportionnels à m² : on factorise AVANT de développer."
           - math: '(2+i)^2 = 4+4i+i^2 = 3+4i \implies (2+i)^2-4(1+i) = (3+4i)-(4+4i) = -1'
@@ -995,7 +995,7 @@ entries:
           **Le piège à éviter.** Écrire « $\sqrt{\Delta} = im$ ». Dans $\mathbb{C}$, le symbole $\sqrt{\ }$ n'existe pas : il n'y a aucun moyen de choisir canoniquement l'une des deux racines carrées de $\Delta$ (ici $im$ et $-im$). Écrire $\sqrt{\Delta}$ dans une copie, c'est écrire un objet qui n'est pas défini. Et le choix ne change rien : prendre $\delta = -im$ échange simplement les rôles de $z_1$ et $z_2$, puisque le $\pm$ de la formule balaie déjà les deux possibilités.
         steps:
           - math: '\Delta = (im)^2 \implies \delta = im\ \text{convient}\ (\delta^2 = \Delta)'
-            note: "Une racine carrée de Delta, pas « la » : dans ℂ le symbole racine n'est pas défini."
+            note: "Une racine carrée de Δ, pas « la » : dans ℂ le symbole racine n'est pas défini."
           - math: 'z = \dfrac{-b\pm\delta}{2a} = \dfrac{(2+i)m \pm im}{2} = \dfrac{\big[(2+i)\pm i\big]m}{2}'
             note: "Même formule que dans ℝ ; on factorise par m pour lire les deux signes d'un coup."
           - math: '(2+i)+i = 2+2i \implies z = \dfrac{(2+2i)m}{2} = (1+i)m'
@@ -1156,7 +1156,7 @@ entries:
           - math: '\arg\!\left(\dfrac{z_4-z_2}{z_4-z_1}\right) = \left(\vec{M_4M_1},\vec{M_4M_2}\right), \qquad \arg\!\left(\dfrac{z_3-z_2}{z_3-z_1}\right) = \left(\vec{M_3M_1},\vec{M_3M_2}\right)'
             note: "Chapitre 7 : chaque rapport porte l'angle sous lequel son sommet voit le segment [M1M2]."
           - math: 'R \in \mathbb{R}^* \iff \arg R = 0\ [\pi] \iff \left(\vec{M_4M_1},\vec{M_4M_2}\right) = \left(\vec{M_3M_1},\vec{M_3M_2}\right)\ [\pi]'
-            note: "Un complexe non nul est réel exactement quand son argument vaut 0 modulo pi."
+            note: "Un complexe non nul est réel exactement quand son argument vaut 0 modulo π."
           - math: '\text{Angle inscrit} : \ M_3,\ M_4\ \text{voient}\ [M_1M_2]\ \text{sous le même angle} \iff M_1,M_2,M_3,M_4\ \text{cocycliques ou alignés}'
             note: "Le critère ne donne JAMAIS la cocyclicité seule : le cas aligné doit être écarté à part."
           - math: '\dfrac{z_3-z_1}{z_2-z_1} = \dfrac{m(2i-1)}{m\,i} = 2+i \notin \mathbb{R} \implies M_1,M_2,M_3\ \text{jamais alignés}'
@@ -1311,7 +1311,7 @@ entries:
           $E$ symétrique de $B$ par rapport à $P$ signifie que $P$ est le milieu de $[BE]$ : $p=\dfrac{b+e}{2}$, donc $e=2p-b$. De même, $F$ symétrique de $C$ par rapport à $Q$ donne $f=2q-c$. Le milieu $K$ de $[EF]$ a alors pour affixe $k=\dfrac{e+f}{2}=p+q-\dfrac{b+c}{2}=p+q-d$ — on retombe sur les expressions de $2p$, $2q$ et $d$ déjà connues, et tout se simplifie.
         steps:
           - math: 'e = 2p-b, \qquad f = 2q-c'
-            note: "P milieu de [BE], Q milieu de [CF] (symétrie centrale : le symétrique de M par rapport à Ω a pour affixe 2ω−z_M)."
+            note: "P milieu de [BE], Q milieu de [CF] (symétrie centrale : le symétrique de M par rapport à Ω a pour affixe 2ω−$z_{M}$)."
           - math: 'k = \dfrac{e+f}{2} = p+q-\dfrac{b+c}{2} = p+q-d'
             note: "K milieu de [EF] ; d=(b+c)/2 (question 2b)."
           - math: '2p+2q = \big[(a+b)+i(a-b)\big]+\big[(a+c)+i(c-a)\big] = 2a+(b+c)+i(c-b)'
@@ -1457,9 +1457,9 @@ entries:
           - math: 'u^n = \dfrac{\cos(n\pi/12)+i\sin(n\pi/12)}{\left(\cos(\pi/12)\right)^n}'
             note: "$e^{inπ/12}=\\cos(nπ/12)+i\\sin(nπ/12)$ (définition, chapitre 3)."
           - math: 'x_n+iy_n = u^n = \dfrac{\cos(n\pi/12)}{\left(\cos(\pi/12)\right)^n} + i\,\dfrac{\sin(n\pi/12)}{\left(\cos(\pi/12)\right)^n}'
-            note: "On réutilise x_n+iy_n=u^n (question 2a)."
+            note: "On réutilise $x_{n}$+i·$y_{n}$ = uⁿ (question 2a)."
           - math: 'x_n = \dfrac{\cos(n\pi/12)}{\left(\cos(\pi/12)\right)^n}, \qquad y_n = \dfrac{\sin(n\pi/12)}{\left(\cos(\pi/12)\right)^n}'
-            note: "Identification partie réelle / partie imaginaire ; (cos π/12)^n est réel."
+            note: "Identification partie réelle / partie imaginaire ; (cos π/12)ⁿ est réel."
       - id: q3a
         numero: "3-a"
         stem: |-
@@ -1470,7 +1470,7 @@ entries:
           Chapitre 7 : $O$, $A_0$, $A_n$ sont alignés si et seulement si le rapport $\dfrac{z_{A_n}-z_O}{z_{A_0}-z_O} = \dfrac{u^n}{u^0} = u^n$ est réel. Or $u=(\sqrt6-\sqrt2)e^{i\pi/12}$ (question 1d) a pour module un réel strictement positif, donc $u^n$ (Moivre, chapitre 4) a pour argument $\dfrac{n\pi}{12}$ : il est réel exactement quand cet angle est un multiple de $\pi$.
         steps:
           - math: 'O,\,A_0,\,A_n\ \text{alignés} \iff \dfrac{u^n}{u^0}=u^n\in\mathbb{R}'
-            note: "Chapitre 7 : rapport des affixes de OA_n et OA_0, réel ⟺ alignement."
+            note: "Chapitre 7 : rapport des affixes de OAₙ et OA₀, réel ⟺ alignement."
           - math: 'u^n = (\sqrt6-\sqrt2)^n\,e^{in\pi/12}\quad(\text{Moivre, chapitre 4})'
             note: "$u=(√6−√2)e^{iπ/12}$ (question 1d) ; module $(√6−√2)^n$ réel positif."
           - math: 'u^n\in\mathbb{R} \iff \dfrac{n\pi}{12} \equiv 0\ [\pi] \iff \dfrac{n}{12}\in\mathbb{Z} \iff n\ \text{multiple de}\ 12'
@@ -1485,13 +1485,13 @@ entries:
           Chapitre 7, cette fois au sommet $A_n$ : le rapport $\dfrac{z_O - z_{A_n}}{z_{A_{n+1}}-z_{A_n}} = \dfrac{-u^n}{u^{n+1}-u^n}$ se simplifie en factorisant $u^n$ au dénominateur — $u^n$ disparaît, et il ne reste qu'une constante $\dfrac{-1}{u-1}$, **indépendante de $n$**. Reste à voir si cette constante est imaginaire pure ; ça dépend uniquement de $u-1$, et $u-1=(2-\sqrt3)i$ est déjà, par construction de $u$, un imaginaire pur — donc son inverse (et son opposé) l'est aussi.
         steps:
           - math: '\dfrac{z_O-z_{A_n}}{z_{A_{n+1}}-z_{A_n}} = \dfrac{0-u^n}{u^{n+1}-u^n} = \dfrac{-u^n}{u^n(u-1)} = \dfrac{-1}{u-1}'
-            note: "Chapitre 7, sommet A_n ; on factorise u^n (u≠0, u^n≠0) au dénominateur, il se simplifie."
+            note: "Chapitre 7, sommet $A_{n}$ ; on factorise uⁿ (u≠0, uⁿ≠0) au dénominateur, il se simplifie."
           - math: 'u-1 = \big[1+(2-\sqrt3)i\big]-1 = (2-\sqrt3)i'
             note: "u−1 est déjà un imaginaire pur, par construction de u = 1+(2−√3)i."
           - math: '\dfrac{-1}{u-1} = \dfrac{-1}{(2-\sqrt3)i} = \dfrac{-1}{2-\sqrt3}\times\dfrac{1}{i} = \dfrac{i}{2-\sqrt3}'
             note: "1/i=−i (chapitre 1) ; le facteur réel −1/(2−√3) ne change pas la nature imaginaire pure."
           - math: '\dfrac{i}{2-\sqrt3}\ \text{est imaginaire pur (non nul), indépendant de } n \implies O A_n A_{n+1}\ \text{rectangle en}\ A_n\ \text{pour tout}\ n'
-            note: "Chapitre 7 : rapport imaginaire pur au sommet A_n ⟺ angle droit en A_n, vrai pour tout n."
+            note: "Chapitre 7 : rapport imaginaire pur au sommet $A_{n}$ ⟺ angle droit en $A_{n}$, vrai pour tout n."
 
 
   # ── bk-2023-r-x2 — 2023 RATTRAPAGE, Exercice 2 : système non linéaire remonté dans ℂ ; cercle unité, cordes, p = bc/a ──
@@ -1898,7 +1898,7 @@ entries:
           - math: '(1-2i)^2 = 1-4i-4=-3-4i'
             note: "On vérifie que (1−2i)² donne exactement le même résultat : c'est le carré parfait cherché."
           - math: '\Delta_\alpha = 2^{2\alpha}e^{i2\alpha}(1-2i)^2 = \big[2^\alpha e^{i\alpha}(1-2i)\big]^2'
-            note: "Les deux expressions coïncident : Δ_α est bien ce carré."
+            note: "Les deux expressions coïncident : $Δ_{α}$ est bien ce carré."
       - id: q1b
         numero: "1-b (partie I)"
         stem: |-
@@ -1951,7 +1951,7 @@ entries:
           - math: 'b=\lambda i\,a \implies ab=\lambda i\,a^2, \qquad b^2-a^2 = -\lambda^2a^2-a^2 = -a^2(\lambda^2+1)'
             note: "On remplace b par λia (donné) ; (λi)²=−λ²."
           - math: '\dfrac{h}{b-a} = \dfrac{\lambda i\,a^2}{-a^2(\lambda^2+1)} = -\left(\dfrac{\lambda}{\lambda^2+1}\right)i'
-            note: "Le facteur a² se simplifie (a≠0, racine de (E_α))."
+            note: "Le facteur a² se simplifie (a≠0, racine de ($E_{α}$))."
           - math: '\dfrac{h}{b-a} = \dfrac{\text{aff}(\vec{OH})}{\text{aff}(\vec{AB})}\ \text{imaginaire pur (}\lambda\neq0\text{)} \implies (OH)\perp(AB)'
             note: "Comme au chapitre 7 : un rapport de deux affixes de vecteurs imaginaire pur signale des directions perpendiculaires."
       - id: q3b
@@ -2131,9 +2131,9 @@ entries:
           La relation $z_1=iz_2+1$ (question précédente) est une application affine $z\mapsto iz+1$ envoyant $M_2$ sur $M_1$. Le multiplicateur $i$ a pour module $1$ et pour argument $\dfrac{\pi}{2}$ (chapitre 6) : c'est le signe d'une rotation d'angle $\dfrac{\pi}{2}$, de centre le point fixe de cette application, solution de $\omega=i\omega+1$.
         steps:
           - math: '\omega = i\omega+1 \implies \omega(1-i)=1 \implies \omega = \dfrac{1}{1-i} = \dfrac{1+i}{(1-i)(1+i)} = \dfrac{1+i}{2}'
-            note: "Point fixe de z ↦ iz+1 : on résout omega = i.omega + 1 (méthode du conjugué)."
+            note: "Point fixe de z ↦ iz+1 : on résout ω = i·ω + 1 (méthode du conjugué)."
           - math: 'z_1-\omega = i(z_2-\omega)'
-            note: "Forme décentrée de la rotation (chapitre 6) : z1 − omega = i (z2 − omega), équivalente à z1 = i z2 + (1 − i).omega = i z2 + 1."
+            note: "Forme décentrée de la rotation (chapitre 6) : z1 − ω = i (z2 − ω), équivalente à z1 = i z2 + (1 − i).ω = i z2 + 1."
           - math: 'M_1\ \text{est l''image de}\ M_2\ \text{par la rotation de centre}\ \Omega\left(\dfrac{1+i}{2}\right)\ \text{et d''angle}\ \dfrac{\pi}{2}'
             note: "Multiplicateur i : module 1, argument π/2 (chapitre 6)."
       - id: q2a2
@@ -2182,7 +2182,7 @@ entries:
           Reste un cas dégénéré à exclure : si $M=\Omega$, il n'y a plus que trois points distincts, pas quatre points cocycliques. Or $\Omega=\dfrac{1+i}{2}$ est justement le milieu de $[AB]$, donc un point de la droite $(AB)$ : il faut l'exclure. De même pour $A$ et $B$, déjà exclus par l'énoncé ($m\neq1$ et $m\neq i$) : en ces points, $M$ est confondu avec $M_1$ ou $M_2$. L'ensemble cherché est donc la droite $(AB)$ privée des trois points $A$, $B$ et $\Omega$.
         steps:
           - math: '\dfrac{z_1-\omega}{z_2-\omega} = i\quad(\text{rotation de la question 1-b, chapitre 7}) \implies \Omega M_1=\Omega M_2\ \text{et}\ \widehat{M_1\Omega M_2}=\dfrac{\pi}{2}\ \text{pour tout}\ m'
-            note: "Ceci vaut pour tout m du domaine : Omega est toujours sur le cercle de diamètre [M1M2] (Thalès)."
+            note: "Ceci vaut pour tout m du domaine : Ω est toujours sur le cercle de diamètre [M1M2] (Thalès)."
           - math: '\dfrac{z_1-m}{z_2-m} = \dfrac{1}{i}\cdot\dfrac{m-i}{m-1} = -i\,\dfrac{m-i}{m-1}'
             note: "Inverse du rapport de la question 2-a."
           - math: '\dfrac{z_1-m}{z_2-m}\in i\mathbb{R} \iff \dfrac{m-i}{m-1}\in\mathbb{R} \iff M,\,A,\,B\ \text{alignés (chapitre 7)}'
@@ -2190,4 +2190,4 @@ entries:
           - math: 'M=\Omega \implies m=\dfrac{1+i}{2}\ (\text{milieu de}\ [AB],\ \text{sur}\ (AB)) \implies \text{à exclure (seulement 3 points distincts)}'
             note: "Cas dégénéré à retirer de la droite."
           - math: '\text{Ensemble cherché\,: la droite}\ (AB)\ \text{privée de}\ A,\ B\ \text{et}\ \Omega'
-            note: "A et B sont déjà exclus par l'énoncé (m ≠ 1 et m ≠ i) ; Omega l'est par le cas dégénéré."
+            note: "A et B sont déjà exclus par l'énoncé (m ≠ 1 et m ≠ i) ; Ω l'est par le cas dégénéré."

@@ -76,9 +76,9 @@ exercises:
           Le rendement rapporte l'ester réellement obtenu à celui qu'aurait donné une réaction **totale** : $r = \dfrac{n_E}{n_{max}}$. Il faut donc l'avancement maximal. Le mélange est équimolaire et tous les coefficients stoechiométriques valent $1$ : si la réaction était totale, les deux réactifs s'épuiseraient ensemble. L'avancement maximal vaut alors $x_{max} = n_0$, et l'ester maximal $n_{max} = x_{max} = n_0$. Il ne reste qu'à faire le rapport avec l'ester réellement formé.
         steps:
           - math: 'x_{max} = n_0 = 10^{-3}\ \text{mol} \implies n_{max} = x_{max} = 10^{-3}\ \text{mol}'
-            note: "Mélange équimolaire, coefficients tous égaux à 1 : les deux réactifs s'épuiseraient en même temps si la réaction était totale — l'ester maximal vaut n0."
+            note: "Mélange équimolaire, coefficients tous égaux à 1 : les deux réactifs s'épuiseraient en même temps si la réaction était totale — l'ester maximal vaut n₀."
           - math: 'r = \frac{n_E}{n_{max}} = \frac{6\times10^{-4}}{10^{-3}}'
-            note: "On rapporte l'ester réellement formé (6e-4 mol) à l'ester maximal possible (1e-3 mol)."
+            note: "On rapporte l'ester réellement formé (6 × 10⁻⁴ mol) à l'ester maximal possible (1 × 10⁻³ mol)."
           - math: '\boxed{r = 0{,}60 = 60\ \%}'
             note: "r < 1 confirme le trait « limitée » de la question 1 : la réaction n'a pas épuisé les réactifs."
 
@@ -134,7 +134,7 @@ exercises:
           Comme au sujet : mélange équimolaire, coefficients tous égaux à $1$, donc l'avancement maximal vaut $x_{max} = n_0$ et l'ester maximal $n_{max} = n_0$. On rapporte l'ester formé à ce maximum.
         steps:
           - math: 'n_{max} = x_{max} = n_0 = 0{,}50\ \text{mol}'
-            note: "Équimolaire, coefficients égaux à 1 : l'ester maximal d'une réaction totale vaudrait n0."
+            note: "Équimolaire, coefficients égaux à 1 : l'ester maximal d'une réaction totale vaudrait n₀."
           - math: 'r = \frac{n_E}{n_{max}} = \frac{0{,}33}{0{,}50} = 0{,}66'
             note: "Application numérique."
           - math: '\boxed{r \approx 0{,}66 = 66\ \%}'

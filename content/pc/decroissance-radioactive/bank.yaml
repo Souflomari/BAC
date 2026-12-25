@@ -325,9 +325,9 @@ entries:
           - math: '\frac{a_1}{a_0} = \frac{1}{4} = \left(\frac{1}{2}\right)^2'
             note: "Le rapport demandé est une puissance entière de 1/2 : deux demi-vies exactement, pas besoin du logarithme."
           - math: 't_1 = 2 \times t_{1/2}'
-            note: "Propriété du chapitre 5 : après n demi-vies, il reste 1/2^n du départ, sur N comme sur l'activité."
+            note: "Propriété du chapitre 5 : après n demi-vies, il reste 1/2ⁿ du départ, sur N comme sur l'activité."
           - math: '\boxed{t_1 = 2 \times 3{,}8 = 7{,}6\ \text{jours}}'
-            note: "Application numérique avec la demi-vie donnée t_1/2 = 3,8 jours."
+            note: "Application numérique avec la demi-vie donnée $t_{1}$/2 = 3,8 jours."
 
   # ── bk-2020-n-x3b — 2020 N, Exercice III (volet décroissance) : polonium 210,
   #    constante radioactive et datation par le rapport des activités ──
@@ -513,7 +513,7 @@ entries:
           - math: 'a_1 = a_0\,e^{-\lambda t_1} \quad\Longrightarrow\quad t_1 = \frac{1}{\lambda}\,\ln\!\left(\frac{a_0}{a_1}\right)'
             note: "Rapport retourné pour absorber le signe moins : le résultat est manifestement positif."
           - math: '\frac{1}{\lambda} = \frac{t_{1/2}}{\ln 2} \quad\Longrightarrow\quad t_1 = \frac{t_{1/2}}{\ln 2}\,\ln\!\left(\frac{a_0}{a_1}\right)'
-            note: "Avec t_demi en JOURS : le résultat sort en jours, deux conversions évitées."
+            note: "Avec $t_{\\mathrm{demi}}$ en JOURS : le résultat sort en jours, deux conversions évitées."
           - math: '\frac{a_0}{a_1} = \frac{3{,}5\times10^{11}}{3{,}7\times10^{4}} = 9{,}46\times10^{6} \quad;\quad \ln\!\left(9{,}46\times10^{6}\right) = 16{,}06'
             note: "Le rapport est gigantesque : près de dix millions."
           - math: 't_1 = \frac{138}{0{,}693} \times 16{,}06 = 199{,}1 \times 16{,}06'
@@ -566,11 +566,11 @@ entries:
           Une désintégration $\alpha$ émet un noyau d'hélium $^{4}_{2}\text{He}$. On ne connaît que le père et le type de particule émise : les deux lois de conservation de Soddy, posées au chapitre 3, suffisent à reconstruire le fils sans rien d'autre. On pose le fils inconnu $^{A}_{Z}\text{Y}$ et on applique les deux conservations ensemble — nombre de nucléons ET charge. Le piège classique de l'$\alpha$ est de ne toucher qu'à une seule des deux grandeurs : ici $A$ et $Z$ diminuent tous les deux, car la particule $\alpha$ emporte à la fois 4 nucléons et 2 charges positives. Le $Z$ trouvé se lit ensuite dans le tableau des données.
         steps:
           - math: '^{238}_{94}\text{Pu} \longrightarrow\ ^{A}_{Z}\text{Y} +\ ^{4}_{2}\text{He}'
-            note: "On pose l'équation avec le noyau fils inconnu et la particule alpha."
+            note: "On pose l'équation avec le noyau fils inconnu et la particule α."
           - math: 'A + 4 = 238 \implies A = 234'
             note: "Conservation du nombre de nucléons : la somme des A est la même avant et après."
           - math: 'Z + 2 = 94 \implies Z = 92'
-            note: "Conservation de la charge : la particule alpha emporte 2 charges positives, donc Z du fils diminue de 2."
+            note: "Conservation de la charge : la particule α emporte 2 charges positives, donc Z du fils diminue de 2."
           - math: '\boxed{^{238}_{94}\text{Pu} \longrightarrow\ ^{234}_{92}\text{U} +\ ^{4}_{2}\text{He}}'
             note: "Z = 92 correspond à l'uranium : le fils est l'uranium 234 du tableau."
       - id: q2
@@ -593,7 +593,7 @@ entries:
           - math: 't_{1/2} = \frac{\ln 2}{\lambda} \implies \lambda = \frac{\ln 2}{t_{1/2}}'
             note: "On inverse la relation demi-vie ↔ constante radioactive du chapitre 5."
           - math: '\boxed{\lambda = \frac{\ln 2}{88} \approx \frac{0{,}693}{88} \approx 7{,}88\times10^{-3}\ \text{ans}^{-1}}'
-            note: "Application numérique avec t_1/2 ≈ 88 ans (question 2.1) : on retrouve bien la valeur annoncée."
+            note: "Application numérique avec $t_{1}$/2 ≈ 88 ans (question 2.1) : on retrouve bien la valeur annoncée."
       - id: q4
         stem: |-
           **2.3)** (0,5 pt) Trouver le nombre $N_0$ de noyaux de plutonium 238, présents à $t = 0$, dans ce stimulateur cardiaque. (on prend : $1\ \text{an} = 365\ \text{jours}$).
@@ -605,7 +605,7 @@ entries:
           - math: '\lambda = \frac{7{,}88\times10^{-3}}{365\times24\times3600} \approx 2{,}50\times10^{-10}\ \text{s}^{-1}'
             note: "Conversion de λ en s⁻¹ : le becquerel compte des désintégrations par seconde, pas par an."
           - math: '\boxed{N_0 = \frac{10^{11}}{2{,}50\times10^{-10}} \approx 4{,}0\times10^{20}\ \text{noyaux}}'
-            note: "Application numérique avec a_0 ≈ 10¹¹ Bq lu à l'origine sur la courbe."
+            note: "Application numérique avec $a_{0}$ ≈ 10¹¹ Bq lu à l'origine sur la courbe."
       - id: q5
         stem: |-
           **3)** (0,5 pt) On considère que ce stimulateur fonctionne de façon efficace lorsque le nombre de noyaux de plutonium 238 qui se désintègrent ne dépasse pas 30 % du nombre de noyaux présents dans l'échantillon à $t = 0$. Déterminer, en ans, la durée maximale $t_{max}$ du fonctionnement efficace du stimulateur cardiaque.
@@ -615,7 +615,7 @@ entries:
           - math: 'N_0 - N(t) \leq 0{,}30\,N_0 \iff N(t) \geq 0{,}70\,N_0'
             note: "Traduction de la condition : pas plus de 30 % désintégrés, donc au moins 70 % restants."
           - math: '0{,}70 = e^{-\lambda t_{max}} \implies t_{max} = \frac{1}{\lambda}\ln\!\left(\frac{1}{0{,}70}\right)'
-            note: "À la limite N(t_max) = 0,70 N_0 ; on isole le temps par le logarithme (méthode d'inversion du chapitre 6)."
+            note: "À la limite N($t_{\\mathrm{max}}$) = 0,70 $N_{0}$ ; on isole le temps par le logarithme (méthode d'inversion du chapitre 6)."
           - math: '\boxed{t_{max} = \frac{\ln(1{,}43)}{7{,}88\times10^{-3}} \approx \frac{0{,}357}{7{,}88\times10^{-3}} \approx 45\ \text{ans}}'
             note: "Application numérique avec λ en ans⁻¹ : le résultat sort directement en années."
 
@@ -877,7 +877,7 @@ entries:
           - math: 'N_0 = \frac{a_0}{\lambda} = \frac{4{,}0\times10^{6}}{1{,}003\times10^{-6}}'
             note: "On inverse a = λN (chapitre 5) : le nombre de noyaux se déduit de l'activité et de λ."
           - math: '\boxed{N_0 \approx 3{,}99\times10^{12}\ \text{noyaux}}'
-            note: "Application numérique avec a0 = 4,0×10⁶ Bq lu à l'origine de la courbe."
+            note: "Application numérique avec a₀ = 4,0×10⁶ Bq lu à l'origine de la courbe."
       - id: q5
         stem: |-
           **3.3.** (0,5 pt) En utilisant la loi de décroissance radioactive, déterminer, en jours, l'instant $t_1$ où 95% des noyaux d'iode 131 se sont désintégrés.
@@ -986,7 +986,7 @@ entries:
           - math: '\frac{N_0}{2} = N_0\,e^{-\lambda t_{1/2}}'
             note: "Par définition, la demi-vie est l'instant où il reste la moitié des noyaux initiaux (chapitre 5)."
           - math: '\frac{1}{2} = e^{-\lambda t_{1/2}} \implies \ln\!\left(\frac{1}{2}\right) = -\lambda t_{1/2}'
-            note: "On simplifie par N0, puis on passe au logarithme népérien des deux membres."
+            note: "On simplifie par N₀, puis on passe au logarithme népérien des deux membres."
           - math: '\boxed{t_{1/2} = \frac{\ln 2}{\lambda}}'
             note: "ln(1/2) = -ln 2, d'où la relation demi-vie ↔ constante radioactive établie au chapitre 5."
       - id: q4
@@ -1002,9 +1002,9 @@ entries:
           - math: '\lambda = \frac{\ln 2}{t_{1/2}} \approx \frac{0{,}693}{3{,}89\times10^{8}} \approx 1{,}78\times10^{-9}\ \text{s}^{-1}'
             note: "Relation demi-vie ↔ constante radioactive établie à la question précédente."
           - math: 'N_0 = \frac{m_0}{M}\,N_A = \frac{2\times10^{-6}}{3}\times6{,}02\times10^{23} \approx 4{,}01\times10^{17}\ \text{noyaux}'
-            note: "Le nombre de noyaux se déduit de la masse via la quantité de matière : n = m/M, puis N = n × N_A."
+            note: "Le nombre de noyaux se déduit de la masse via la quantité de matière : n = m/M, puis N = n × $N_{A}$."
           - math: 'N = 0{,}10\,N_0 \approx 4{,}01\times10^{16}\ \text{noyaux}'
-            note: "90 % désintégrés signifie qu'il en reste 10 % — c'est ce nombre restant qui fixe l'activité, pas N0."
+            note: "90 % désintégrés signifie qu'il en reste 10 % — c'est ce nombre restant qui fixe l'activité, pas N₀."
           - math: '\boxed{a_1 = \lambda N \approx 1{,}78\times10^{-9}\times4{,}01\times10^{16} \approx 7{,}1\times10^{7}\ \text{Bq}}'
             note: "Application de a = λN (chapitre 5) au nombre de noyaux restants."
 
@@ -1093,7 +1093,7 @@ entries:
           - math: '\frac{\Delta t}{t_{1/2}} = \frac{730}{74} \approx 9{,}86'
             note: "Nombre de demi-vies écoulées, non entier — on applique la loi exponentielle directement plutôt que de compter des divisions par 2."
           - math: 'N(\Delta t) = N_0 \times 2^{-9{,}86} \approx 0{,}0011\,N_0'
-            note: "La propriété N0/2^n du chapitre 5 se généralise à un nombre non entier de demi-vies via cette même forme en puissance de 2."
+            note: "La propriété N₀/2ⁿ du chapitre 5 se généralise à un nombre non entier de demi-vies via cette même forme en puissance de 2."
           - math: '\boxed{N_d = N_0 - N(\Delta t) \approx 0{,}9989\,N_0 \approx 9{,}95\times10^{4}\ \text{noyaux}}'
             note: "Presque tous les noyaux initiaux ont désintégré : à près de 10 demi-vies écoulées, on frôle le seuil « moins de 0,1 % restant » signalé au chapitre 5 (il en reste environ 0,11 %) — la source est pratiquement épuisée au bout de deux ans, ce qui est précisément le sens du « commenter » demandé."
 
@@ -1395,7 +1395,7 @@ entries:
           - math: 'N_d = N(t_1) - N(t_2) = \frac{a_1}{\lambda} - \frac{a_2}{\lambda} = \frac{a_1 - a_2}{\lambda}'
             note: "On repasse par a = λN (chapitre 5) pour relier le nombre de noyaux à l'activité."
           - math: 'a_1 - a_2 = \frac{a_0}{4} - \frac{a_0}{8} = \frac{a_0}{8}'
-            note: "Avec a1 = a0/4 et a2 = a0/8 établis à la question précédente."
+            note: "Avec a1 = a₀/4 et a2 = a₀/8 établis à la question précédente."
           - math: '\frac{1}{\lambda} = \frac{t_{1/2}}{\ln 2}'
             note: "On réexprime 1/λ en fonction de t1/2 (chapitre 5), pour faire apparaître t1/2 dans le résultat."
           - math: '\boxed{N_d = \frac{a_0}{8}\times\frac{t_{1/2}}{\ln 2} = \frac{a_0\,t_{1/2}}{8\ln 2}}'
@@ -1411,7 +1411,7 @@ entries:
           - math: '\Delta m \approx 4{,}314\times10^{-4}\ \text{u} \implies \Delta E_1 = \Delta m\times931{,}49 \approx 0{,}402\ \text{MeV par désintégration}'
             note: "Conversion via 1 u = 931,49 MeV/c² ; Δm positif, cohérent avec la désintégration β+ trouvée à la question 2."
           - math: 't_{1/2} = 6{,}93\ \text{h} = 6{,}93\times3600 = 24\,948\ \text{s}'
-            note: "Conversion de la demi-vie en secondes, pour rester cohérent avec a0 en becquerels."
+            note: "Conversion de la demi-vie en secondes, pour rester cohérent avec a₀ en becquerels."
           - math: 'N_d = \frac{a_0\,t_{1/2}}{8\ln 2} = \frac{1{,}25\times10^{12}\times24\,948}{8\times0{,}693} \approx 5{,}62\times10^{15}\ \text{noyaux}'
             note: "Application numérique de l'expression établie à la question 3-2."
           - math: '\boxed{E = N_d\times\Delta E_1 \approx 5{,}62\times10^{15}\times0{,}402 \approx 2{,}26\times10^{15}\ \text{MeV}}'
@@ -1663,15 +1663,15 @@ entries:
           **Le piège nommé de cette question.** Confondre $\lambda$ et $t_{1/2}$, et écrire $t_1 = t_{1/2} \times \ln\frac{a_0}{a_1}$ sans diviser par $\ln 2$. On trouverait $1567$ ans au lieu de $2260$ — une erreur de $30\ \%$ que le contrôle en demi-vies débusque immédiatement. Le second piège : **inverser le rapport** et calculer $\ln\frac{a_1}{a_0} = -0{,}273$, ce qui donne un âge **négatif**. Un bois qui aurait un âge négatif devrait mourir dans le futur : le signe est un contrôle, pas une contrariété.
         steps:
           - math: 'a_1 = a_0\,e^{-\lambda t_1}'
-            note: "Le bois récent donne a_0 : c'est l'activité qu'avait le bois ancien au moment de sa mort."
+            note: "Le bois récent donne $a_{0}$ : c'est l'activité qu'avait le bois ancien au moment de sa mort."
           - math: 't_1 = \frac{1}{\lambda}\,\ln\!\left(\frac{a_0}{a_1}\right)'
             note: "Rapport retourné pour absorber le signe moins : le résultat est manifestement positif."
           - math: '\lambda = \frac{\ln 2}{t_{1/2}} \quad\Longrightarrow\quad t_1 = \frac{t_{1/2}}{\ln 2}\,\ln\!\left(\frac{a_0}{a_1}\right)'
-            note: "L'énoncé donne la demi-vie, pas lambda : le pont se fait par la relation du chapitre 5."
+            note: "L'énoncé donne la demi-vie, pas λ : le pont se fait par la relation du chapitre 5."
           - math: 't_1 = \frac{5730}{0{,}6931} \times \ln\!\left(\frac{418}{318}\right) = 8267 \times 0{,}2734'
             note: "Rapport 418/318 = 1,3145 ; son logarithme vaut 0,2734."
           - math: '\boxed{t_1 \approx 2{,}26 \times 10^{3}\ \text{ans}}'
-            note: "Contrôle : 2260 ans = 0,39 demi-vie, et 2^(-0,39) = 0,763 contre 318/418 = 0,761. Cohérent."
+            note: "Contrôle : 2260 ans = 0,39 demi-vie, et 2 puissance −0,39 = 0,763 contre 318/418 = 0,761. Cohérent."
 
   # ── bk-2012-n-x3 — 2012 N, Physique nucleaire (volet decroissance) : datation Uranium-Plomb ──
   #
@@ -1769,11 +1769,11 @@ entries:
           Le sens physique, pour ne pas retenir des chiffres nus : la chaîne compte 8 désintégrations $\alpha$ (qui font tomber $A$ de 238 à 206, par paquets de 4) et 6 désintégrations $\beta^-$ (qui corrigent l'excès de charge que les 8 $\alpha$ ont laissé : 8 émissions $\alpha$ font baisser $Z$ de $92$ à $92-16=76$, et il faut remonter de $76$ à $82$, soit $6$ émissions $\beta^-$).
         steps:
           - math: '238 = 206 + 4y \implies y = 8'
-            note: "Conservation de A : chaque particule alpha (4/2 He) emporte 4 nucléons, l'électron beta n'en emporte aucun."
+            note: "Conservation de A : chaque particule α (4/2 He) emporte 4 nucléons, l'électron β n'en emporte aucun."
           - math: '92 = 82 - x + 2y \implies x = 2y - 10 = 6'
-            note: "Conservation de Z : chaque électron beta emporte une charge -1, chaque alpha une charge +2."
+            note: "Conservation de Z : chaque électron β emporte une charge -1, chaque α une charge +2."
           - math: '\boxed{x = 6 \qquad y = 8}'
-            note: "6 émissions beta-moins et 8 émissions alpha dans la chaîne complète."
+            note: "6 émissions β-moins et 8 émissions α dans la chaîne complète."
       - id: q2
         stem: |-
           **1-2-** (0,5 pt) Donner la composition du noyau d'Uranium 238.
@@ -1821,9 +1821,9 @@ entries:
           - math: 'N_0 = N_U(t) + N_{Pb}(t) \qquad N_U(t) = N_0\,e^{-\lambda t}'
             note: "Tout le plomb vient de l'Uranium disparu (hypothèse de l'énoncé) ; loi de décroissance du chapitre 4."
           - math: 'e^{\lambda t} = 1 + \frac{N_{Pb}(t)}{N_U(t)} \implies t = \frac{1}{\lambda}\ln\!\left(1+\frac{N_{Pb}(t)}{N_U(t)}\right)'
-            note: "On isole t par le logarithme népérien, après avoir divisé le bilan par N_U(t)."
+            note: "On isole t par le logarithme népérien, après avoir divisé le bilan par $N_{U}$(t)."
           - math: 't = \frac{t_{1/2}}{\ln 2}\,\ln\!\left(1+\frac{N_{Pb}(t)}{N_U(t)}\right)'
-            note: "On remplace lambda par ln2/t1/2 (relation demi-vie/constante radioactive du chapitre 5)."
+            note: "On remplace λ par ln2/t1/2 (relation demi-vie/constante radioactive du chapitre 5)."
           - math: '\frac{N_{Pb}(t)}{N_U(t)} = \frac{m_{Pb}(t)/M(^{206}Pb)}{m_U(t)/M(^{238}U)} = \frac{m_{Pb}(t).M(^{238}U)}{m_U(t).M(^{206}Pb)}'
             note: "Pont mole-masse n=m/M puis N=n.NA (chimie générale) ; NA se simplifie exactement dans le rapport."
           - math: '\boxed{t = \frac{t_{1/2}}{\ln 2}\,.\,\ln\!\left(1 + \frac{m_{Pb}(t).M(^{238}U)}{m_{U}(t).M(^{206}Pb)}\right)}'
@@ -1843,7 +1843,7 @@ entries:
           - math: '\frac{t_{1/2}}{\ln 2} = \frac{4{,}5\times10^{9}}{0{,}6931} \approx 6{,}4924\times10^{9}\ \text{ans}'
             note: "Préfacteur de la formule."
           - math: '\boxed{t \approx 6{,}4924\times10^{9} \times 1{,}1546\times10^{-3} \approx 7{,}50\times10^{6}\ \text{ans}}'
-            note: "Âge d'environ 7,5 millions d'années : petit devant la demi-vie 4,5e9 ans, cohérent avec le contrôle de vraisemblance."
+            note: "Âge d'environ 7,5 millions d'années : petit devant la demi-vie 4,5 × 10⁹ ans, cohérent avec le contrôle de vraisemblance."
 
   # ── bk-2010-n-x2 — 2010 N, Physique nucléaire (position 2 du cartouche) :
   #    le Radon 222 ──
@@ -2005,9 +2005,9 @@ entries:
           Conservation de la charge ($Z$) : $92 = 86 + 2x - y$ ; avec $x=4$, $92 = 86 + 8 - y = 94 - y$, donc $y = 2$.
         steps:
           - math: '238 = 222 + 4x \implies x = 4'
-            note: "Conservation du nombre de nucléons A : 4 émissions alpha."
+            note: "Conservation du nombre de nucléons A : 4 émissions α."
           - math: '92 = 86 + 2(4) - y \implies y = 2'
-            note: "Conservation de la charge Z, avec x=4 substitué : 2 émissions beta-."
+            note: "Conservation de la charge Z, avec x=4 substitué : 2 émissions β-."
       - id: q4
         stem: |-
           **2- S'assurer de la pureté de l'air dans une habitation :**
@@ -2031,11 +2031,11 @@ entries:
           $$m_0 = \frac{N_0}{\mathcal{N}_A}\times M(\text{Rn}) = \frac{2{,}431\times10^{9}}{6{,}02\times10^{23}}\times222$$
         steps:
           - math: 't_{1/2} = 3{,}9\times86400 = 336960\ \text{s}'
-            note: "Conversion de la demi-vie en secondes, pour rester cohérent avec a0 en Bq (désintégrations/s)."
+            note: "Conversion de la demi-vie en secondes, pour rester cohérent avec a₀ en Bq (désintégrations/s)."
           - math: 'N_0 = \frac{a_0\,t_{1/2}}{\ln 2} = \frac{5\times10^{3}\times336960}{0{,}6931} \approx 2{,}431\times10^{9}'
-            note: "N0 = a0/lambda, avec lambda = ln2/t1/2 (chapitre 5)."
+            note: "N₀ = a₀/λ, avec λ = ln2/t1/2 (chapitre 5)."
           - math: '\boxed{m_0 = \frac{N_0}{\mathcal{N}_A}\times M(\text{Rn}) \approx 8{,}96\times10^{-13}\ \text{g}}'
-            note: "Pont mole-masse (chimie générale) : n0 = N0/NA, puis m0 = n0.M."
+            note: "Pont mole-masse (chimie générale) : n₀ = N₀/NA, puis m₀ = n₀.M."
       - id: q5
         stem: |-
           **2-2-** (0,5 pt) Calculer le nombre de jours nécessaires pour que la valeur de l'activité à l'intérieur de cette habitation soit égale à la valeur limite maximale recommandée par l'OMS.
@@ -2051,7 +2051,7 @@ entries:
           - math: 't = \frac{t_{1/2}}{\ln 2}\times\ln\!\left(\frac{a_0}{a_1}\right) = \frac{3{,}9}{0{,}6931}\times2{,}8134'
             note: "Inversion de la loi de décroissance (chapitre 6), appliquée à l'activité (chapitre 5)."
           - math: '\boxed{t \approx 15{,}83\ \text{jours}}'
-            note: "Durée pour que l'activité décroisse de a0 = 5000 Bq jusqu'au seuil OMS a1 = 300 Bq, soit environ 15 jours et 20 heures."
+            note: "Durée pour que l'activité décroisse de a₀ = 5000 Bq jusqu'au seuil OMS a1 = 300 Bq, soit environ 15 jours et 20 heures."
 
   # ── bk-2015-n-x2b — 2015 N, Exercice 2 (Physique nucléaire) : Astate 211, QCM ──
   # Sœur de bk-2015-n-x2 (propagation-onde-lumineuse, bloc « Ondes » du même
@@ -2163,9 +2163,9 @@ entries:
           $$\boxed{\text{C}}$$
         steps:
           - math: '\lambda = \frac{37{,}94-37{,}65}{3-0} = \frac{0{,}29}{3} \approx 0{,}09667\ \text{h}^{-1}'
-            note: "Pente de la droite ln(N) = ln(N0) - lambda.t, lue entre les deux points donnés du graphe."
+            note: "Pente de la droite ln(N) = ln(N₀) - λ.t, lue entre les deux points donnés du graphe."
           - math: 't_{1/2} = \frac{\ln 2}{\lambda} = \frac{3\ln 2}{0{,}29}'
-            note: "Chapitre 5 : demi-vie à partir de lambda."
+            note: "Chapitre 5 : demi-vie à partir de λ."
           - math: '\boxed{t_{1/2} \approx 7{,}17\ \text{h}}'
             note: "Réponse C."
 
@@ -2272,7 +2272,7 @@ entries:
           - math: 'Z = 84 - 82 = 2'
             note: "Conservation de la charge (chapitre 3, lois de Soddy)."
           - math: '\boxed{^{4}_{2}\text{He} : \text{particule } \alpha\ \text{(réponse A)}}'
-            note: "Seule l'émission alpha retire 4 nucléons ET 2 charges à la fois."
+            note: "Seule l'émission α retire 4 nucléons ET 2 charges à la fois."
       - id: q2
         stem: |-
           **5-** (0,75 pt) On considère un échantillon radioactif de Polonium 210, de demi-vie $t_{1/2}$. Son activité initiale est $a_0$, et son activité à un instant $t$ est $a(t)$ :
@@ -2297,9 +2297,9 @@ entries:
           **Pourquoi les trois autres échouent — toutes traitent l'exponentielle comme une arithmétique.** A ($1/3$) divise par le nombre de demi-vies : « trois demi-vies, donc divisé par trois ». Or chaque demi-vie divise par deux ce qui RESTE. B ($1/6$) combine les deux nombres de l'énoncé ($2\times3$) sans loi derrière. D ($1/9$) échange les deux nombres de la puissance : $3^2$ au lieu de $2^3$. La seule opération légitime est $2^n$ pour $n$ demi-vies : $2^3 = 8$.
         steps:
           - math: '\frac{a(3\,t_{1/2})}{a_0} = \left(\frac{1}{2}\right)^{3} = \frac{1}{8}'
-            note: "Chaque demi-vie divise l'activité par 2 (chapitre 5) ; trois demi-vies divisent par 2^3."
+            note: "Chaque demi-vie divise l'activité par 2 (chapitre 5) ; trois demi-vies divisent par 2³."
           - math: '\boxed{\text{C\,: } \frac{1}{8}}'
-            note: "Contrôle par la loi : a0.exp(-3.ln2) = a0/8 (chapitre 4)."
+            note: "Contrôle par la loi : a₀.exp(-3.ln2) = a₀/8 (chapitre 4)."
 
   # ── bk-2011-n-x2 — 2011 N, Physique nucléaire : radioactivité du carbone 14
   #    et datation d'une statue en bois ──
@@ -2385,7 +2385,7 @@ entries:
           - math: '\boxed{^{14}_{6}\text{C} \longrightarrow\ ^{14}_{7}\text{N} +\ ^{0}_{-1}e}'
             note: "Équation de la désintégration."
           - math: '\boxed{\text{radioactivité } \beta^-}'
-            note: "La particule émise est un électron : désintégration beta moins."
+            note: "La particule émise est un électron : désintégration β moins."
       - id: q2
         stem: |-
           **1-2-** (0,25 pt) Donner la composition du noyau fils.
@@ -2428,9 +2428,9 @@ entries:
           **Le piège nommé de cette question.** Ne pas inverser le rapport : c'est $a_0/a = 165/135 > 1$ qui va dans le logarithme (l'activité a DIMINUÉ depuis la mort, donc le rapport référence-sur-mesure est plus grand que $1$ et le temps sort positif). Écrire $135/165$ donnerait un âge négatif — un signal d'alarme, pas une convention.
         steps:
           - math: 't = \frac{t_{1/2}}{\ln 2}\,\ln\!\left(\frac{a_0}{a}\right) \qquad \frac{a_0}{a} = \frac{165}{135} \approx 1{,}222'
-            note: "Inversion de la loi de décroissance appliquée à l'activité (chapitres 5 et 6) ; a0 est l'activité du bois RÉCENT."
+            note: "Inversion de la loi de décroissance appliquée à l'activité (chapitres 5 et 6) ; a₀ est l'activité du bois RÉCENT."
           - math: 't = \frac{5570}{0{,}6931}\times\ln(1{,}222) = \frac{5570}{0{,}6931}\times0{,}2007'
-            note: "lambda = ln2/t_1/2, avec la demi-vie DONNÉE par l'énoncé (5570 ans)."
+            note: "λ = ln2/$t_{1}$/2, avec la demi-vie DONNÉE par l'énoncé (5570 ans)."
           - math: '\boxed{t \approx 1612{,}5\ \text{ans} \approx 1613\ \text{ans}}'
             note: "Âge approximatif de la statue."
 
@@ -2669,7 +2669,7 @@ entries:
           - math: 'N_0 = \frac{8000\times 691200}{0{,}693}'
             note: "Application numérique, toutes grandeurs en unités SI."
           - math: '\boxed{N_0 \approx 7{,}98\times10^{9}\ \text{noyaux} \approx 8\times10^{9}}'
-            note: "Valeur attendue : 7,978 x 10^9 noyaux."
+            note: "Valeur attendue : 7,978 x 10⁹ noyaux."
       - id: q4
         stem: |-
           **2-2-** (0,75 pt) Déterminer, en jours, la plus petite durée nécessaires pour la décontamination des épinards par l'iode 131.

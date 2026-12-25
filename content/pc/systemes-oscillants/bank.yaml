@@ -214,9 +214,9 @@ entries:
           Pour $\varphi$, on utilise le départ de la courbe : $x(0) = X_m$, avec une tangente horizontale, donc $v(0) = 0$. C'est le « Premier lancer » du chapitre 3.
         steps:
           - math: 'X_m = 6{,}0\ \text{cm} = 6{,}0\times10^{-2}\ \text{m} \qquad T_0 = 0{,}5\ \text{s}'
-            note: "Lecture sur la figure 4 : X_m est l'écart maximal, T_0 la durée entre deux maxima consécutifs (t = 0 et t = 0,5 s)."
+            note: "Lecture sur la figure 4 : $X_{m}$ est l'écart maximal, $T_{0}$ la durée entre deux maxima consécutifs (t = 0 et t = 0,5 s)."
           - math: 'x(0) = X_m\cos\varphi = X_m \implies \cos\varphi = 1 \implies \boxed{\varphi = 0}'
-            note: "La courbe part de son maximum : x(0) = X_m."
+            note: "La courbe part de son maximum : x(0) = $X_{m}$."
           - math: 'v(0) = -X_m\,\omega_0\sin\varphi = 0'
             note: "Contrôle : la vitesse initiale est bien nulle (sin 0 = 0), comme le veut un lâcher sans vitesse."
       - id: q2
@@ -228,11 +228,11 @@ entries:
           Le chapitre 6 donne l'expression de l'énergie potentielle élastique comme un résultat, $E_{pe}=\frac12Kx^2$ — pas encore démontrée à ce stade du cours (la démonstration est au chapitre Aspects énergétiques), mais utilisable directement ici. Il faut d'abord la position $x(t_1)$, obtenue en réinjectant $t_1$ dans l'équation horaire trouvée à la question précédente.
         steps:
           - math: 'x(t_1) = X_m\cos\left(\frac{2\pi}{T_0}t_1+\varphi\right) = 6{,}0\times10^{-2}\cos\left(\frac{2\pi\times0{,}5}{0{,}5}\right)'
-            note: "On reporte t1 = 0,5 s dans l'équation horaire de la question 1 : T0 = 0,5 s et φ = 0."
+            note: "On reporte t1 = 0,5 s dans l'équation horaire de la question 1 : T₀ = 0,5 s et φ = 0."
           - math: 'x(t_1) = 6{,}0\times10^{-2}\cos(2\pi) = 6{,}0\times10^{-2}\ \text{m}'
-            note: "t1 vaut exactement une période : le solide est revenu à son point de départ, x = +X_m. La figure 4 le montre aussi."
+            note: "t1 vaut exactement une période : le solide est revenu à son point de départ, x = +$X_{m}$. La figure 4 le montre aussi."
           - math: 'E_{pe1} = \frac{1}{2}K\,x(t_1)^2 = \frac{1}{2}\times35\times(6{,}0\times10^{-2})^2'
-            note: "Formule du chapitre 6, Epe = (1/2) K x^2, appliquée à x(t1)."
+            note: "Formule du chapitre 6, Epe = (1/2) K x², appliquée à x(t1)."
           - math: '\boxed{E_{pe1} \approx 6{,}3\times10^{-2}\ \text{J}}'
             note: "Application numérique."
       - id: q3
@@ -248,7 +248,7 @@ entries:
           - math: 'W_{AB}(\vec F) = E_{pe}(A) - E_{pe}(B)'
             note: "Travail d'une force conservative entre A et B = la perte d'énergie potentielle correspondante."
           - math: '\boxed{W_{AB}(\vec F) = 0\ \text{J}}'
-            note: "La différence est nulle : cohérent avec le théorème de l'énergie cinétique, qui donne aussi Delta Ec = 0 entre A et B (vA = vB = 0)."
+            note: "La différence est nulle : cohérent avec le théorème de l'énergie cinétique, qui donne aussi Δ Ec = 0 entre A et B (vA = vB = 0)."
 
   # ── bk-2022-r-x4b — 2022 R, Exercice 4 (Partie 2) : pendule elastique horizontal,
   #    la lecture la plus directe des quatre - periode lue sans ambiguite,
@@ -418,9 +418,9 @@ entries:
           - math: 'T_0 = 1\ \text{s}'
             note: "Lecture directe sur la figure 4, d'un maximum au suivant : pas d'ambiguïté ici."
           - math: 'k = \frac{4\pi^2\,m}{T_0^2}'
-            note: "On retourne T0 = 2.pi.racine(m/k) (chapitre 2)."
+            note: "On retourne T₀ = 2·π·racine(m/k) (chapitre 2)."
           - math: 'k = \frac{4\times10\times0{,}5}{1^2} = \frac{20}{1}'
-            note: "Application numérique, avec pi^2 = 10 imposé par l'énoncé."
+            note: "Application numérique, avec π² = 10 imposé par l'énoncé."
           - math: '\boxed{k = 20\ \text{N.m}^{-1}}'
             note: "Raideur du ressort."
 
@@ -499,7 +499,7 @@ entries:
           L'énergie potentielle de pesanteur, $E_{pp}=mgz$ (définition générale au chapitre *Aspects énergétiques*), demande ici la hauteur $z$ de $G$ au-dessus de sa position d'équilibre $G_0$ — un calcul de géométrie du cercle que ni le chapitre 4 ni le chapitre 6 ne détaillent pas à pas (chapitre 4 travaille avec les forces et les moments, pas les hauteurs). $G$ est à distance $\ell$ du pivot $O$ ; quand la tige fait l'angle $\theta$ avec la verticale, $G$ est à une profondeur $\ell\cos\theta$ sous $O$, contre $\ell$ (profondeur maximale) à l'équilibre — la différence de hauteur par rapport à $G_0$ est donc $z=\ell-\ell\cos\theta=\ell(1-\cos\theta)$. On substitue ensuite l'approximation des petites oscillations donnée dans les données, $\cos\theta\approx1-\theta^2/2$, exactement l'approximation du chapitre 4.
         steps:
           - math: 'z = \ell - \ell\cos\theta = \ell(1-\cos\theta)'
-            note: "Hauteur de G au-dessus de sa position d'équilibre G0 : géométrie du cercle de rayon ell."
+            note: "Hauteur de G au-dessus de sa position d'équilibre G₀ : géométrie du cercle de rayon ell."
           - math: 'E_{pp} = mgz = mg\ell(1-\cos\theta)'
             note: "Formule générale Epp = mgz (chapitre 6, renvoyée au chapitre Aspects énergétiques), appliquée à cette hauteur."
           - math: '1-\cos\theta \approx 1-\left(1-\frac{\theta^2}{2}\right) = \frac{\theta^2}{2}'
@@ -516,13 +516,13 @@ entries:
           La conservation de l'énergie mécanique (chapitre 6, principe des deux réservoirs, ici transposé de l'énergie élastique à l'énergie de pesanteur comme le chapitre 6 le signale explicitement en fin du chapitre) relie l'état de lâcher et le passage par l'équilibre. Au lâcher ($\theta=\theta_0$), $\dot\theta=0$ : toute l'énergie est potentielle, $E_m=E_{pp}(\theta_0)$ (question précédente). Au passage par l'équilibre ($\theta=0$), $E_{pp}=0$ : toute l'énergie est cinétique, $E_m=E_c$. Il faut ici l'énergie cinétique de ROTATION, $E_c=\frac12J_\Delta\dot\theta^2$ — une formule vue au chapitre sur la rotation d'un solide autour d'un axe fixe (le même chapitre auquel le chapitre 4 renvoie déjà pour la loi $J_\Delta\ddot\theta=\sum M_\Delta$), jamais redonnée sous cette forme énergétique dans ce cours-ci, qui ne traite l'énergie cinétique que sous sa forme de translation $\frac12mv^2$ (chapitre 6). On égalise les deux expressions de $E_m$ et on isole $\dot\theta_{max}$.
         steps:
           - math: 'E_m = E_{pp}(\theta_0) + 0 = \frac12mg\ell\theta_0^2'
-            note: "Au lâchage, theta point = 0 (chapitre 6) : toute l'énergie est potentielle."
+            note: "Au lâchage, θ point = 0 (chapitre 6) : toute l'énergie est potentielle."
           - math: 'E_m = 0 + \frac12 J_\Delta\dot\theta_{max}^2 = \frac12 m\ell^2\dot\theta_{max}^2'
-            note: "Au passage par l'équilibre, Epp = 0 (chapitre 6) : toute l'énergie est cinétique de rotation, Ec = (1/2) J_Delta.theta_point^2 (chapitre rotation d'un solide, déjà mobilisé au chapitre 4 pour la loi des moments)."
+            note: "Au passage par l'équilibre, Epp = 0 (chapitre 6) : toute l'énergie est cinétique de rotation, Ec = (1/2) $J_{Δ}$.(dθ/dt)² (chapitre rotation d'un solide, déjà mobilisé au chapitre 4 pour la loi des moments)."
           - math: '\frac12 m\ell^2\dot\theta_{max}^2 = \frac12mg\ell\theta_0^2 \implies \dot\theta_{max} = \theta_0\sqrt{\frac{g}{\ell}}'
-            note: "Conservation de l'énergie mécanique (chapitre 6) : on égalise les deux expressions et on isole theta point max ; la masse m se simplifie."
+            note: "Conservation de l'énergie mécanique (chapitre 6) : on égalise les deux expressions et on isole θ point max ; la masse m se simplifie."
           - math: '\dot\theta_{max} = \left(9\times\frac{\pi}{180}\right)\sqrt{\frac{10}{2{,}4}} = 0{,}157\times2{,}04'
-            note: "Application numérique : theta0 = 9 degrés converti en radians."
+            note: "Application numérique : θ₀ = 9 degrés converti en radians."
           - math: '\boxed{\dot\theta_{max} \approx 0{,}32\ \text{rad.s}^{-1}}'
             note: "Cohérent avec l'ordre de grandeur d'une vraie balançoire."
       - id: q2b
@@ -539,7 +539,7 @@ entries:
           **Le contrôle.** La loi des moments, $J_\Delta\ddot\theta = -mg\ell\sin\theta \approx -mg\ell\theta$ (chapitre 4), redonne la même équation. Sur la copie, elle ne remplace pas la démonstration par l'énergie que l'énoncé demande.
         steps:
           - math: 'E_m = E_c + E_{pp} = \frac12 m\ell^2\dot\theta^2 + \frac12 mg\ell\theta^2'
-            note: "Énergie mécanique à un instant quelconque : Ec de rotation avec J_Delta = m.ell^2, et Epp de la question 1."
+            note: "Énergie mécanique à un instant quelconque : Ec de rotation avec $J_{Δ}$ = m.ell², et Epp de la question 1."
           - math: '\frac{dE_m}{dt} = 0 \implies m\ell^2\,\dot\theta\,\ddot\theta + mg\ell\,\theta\,\dot\theta = 0'
             note: "Frottements négligés : l'énergie mécanique est constante, donc sa dérivée est nulle."
           - math: 'm\ell^2\,\dot\theta\left(\ddot\theta + \frac{g}{\ell}\theta\right) = 0'
@@ -555,7 +555,7 @@ entries:
           L'énoncé confirme ce que le chapitre 4 démontre dans sa « Vérification de cohérence » : avec $J_\Delta=m\ell^2$ et $d=\ell$, ce pendule pesant se comporte exactement comme un pendule simple de longueur $\ell$. On applique donc directement la formule $T_0=2\pi\sqrt{\ell/g}$ du chapitre 4.
         steps:
           - math: 'T_0 = 2\pi\sqrt{\frac{\ell}{g}} = 2\pi\sqrt{\frac{2{,}4}{10}}'
-            note: "Formule du pendule simple (chapitre 4), applicable ici car J_Delta = m.ell^2 et d = ell (vérification de cohérence déjà établie au chapitre 4)."
+            note: "Formule du pendule simple (chapitre 4), applicable ici car $J_{Δ}$ = m.ell² et d = ell (vérification de cohérence déjà établie au chapitre 4)."
           - math: '\boxed{T_0 \approx 3{,}1\ \text{s}}'
             note: "Ordre de grandeur d'une vraie balançoire."
 
@@ -931,13 +931,13 @@ entries:
           Attention : la courbe donnée est celle de la VITESSE $v_x(t)$, pas de la position $x(t)$. Le chapitre 3 le permet directement — $T_0$ reste la durée au bout de laquelle $x$, $\dot x$ ET $\ddot x$ reprennent les mêmes valeurs, donc se lit tout aussi bien sur $v_x(t)=\dot x(t)$ : deux maxima consécutifs de $v_x$, séparés de 2 divisions, avec 1 division $=1\ \text{s}$ (l'étalon donné par la double flèche, PAS la période elle-même). Pour $X_m$, il faut passer par la relation $v(t)=-X_m\omega_0\sin(\omega_0t+\varphi)$ des chapitres 2 et 3 : l'amplitude de $v_x$ vaut $X_m\omega_0$, donc $X_m=v_{x,max}/\omega_0$ — on ne peut pas la lire directement en ordonnée. Pour $\varphi$, l'énoncé donne directement le lâcher : écart positif, sans vitesse initiale — exactement le « Premier lancer » du chapitre 3, qui donne $\varphi=0$ ; la courbe le confirme ($v_x(0)=0$ et décroissante juste après, cohérent avec $v_x(t)=-X_m\omega_0\sin(\omega_0t)<0$ pour $t$ petit positif).
         steps:
           - math: 'T_0 = 2\times(\text{1 division}) = 2\times1\ \text{s} = 2\ \text{s}'
-            note: "Deux maxima consécutifs de v_x (chapitre 3) séparés de 2 divisions ; 1 division = 1 s est l'étalon de l'axe (la double flèche de la figure), PAS la période directement."
+            note: "Deux maxima consécutifs de $v_{x}$ (chapitre 3) séparés de 2 divisions ; 1 division = 1 s est l'étalon de l'axe (la double flèche de la figure), PAS la période directement."
           - math: 'v_{x,max} = 12{,}5\times10^{-2}\ \text{m.s}^{-1} \qquad \omega_0 = \frac{2\pi}{T_0} = \pi\ \text{rad.s}^{-1}'
-            note: "Vitesse maximale lue en ordonnée (tangente aux traits du cadre) ; pulsation déduite de T0 (chapitre 3)."
+            note: "Vitesse maximale lue en ordonnée (tangente aux traits du cadre) ; pulsation déduite de T₀ (chapitre 3)."
           - math: 'X_m = \frac{v_{x,max}}{\omega_0} = \frac{0{,}125}{\pi} \approx 3{,}98\times10^{-2}\ \text{m}'
-            note: "v(t) = -Xm.omega0.sin(...) (chapitres 2 et 3) : l'amplitude de v_x vaut Xm.omega0, donc Xm = v_max / omega0."
+            note: "v(t) = -Xm·ω₀·sin(...) (chapitres 2 et 3) : l'amplitude de $v_{x}$ vaut Xm·ω₀, donc Xm = $v_{\\mathrm{max}}$ / ω₀."
           - math: '\boxed{T_0 = 2\ \text{s} \qquad X_m \approx 4{,}0\times10^{-2}\ \text{m} \qquad \varphi = 0}'
-            note: "Phi = 0 : lâcher sans vitesse depuis l'écart positif (énoncé), le cas Premier lancer du chapitre 3 — confirmé par la courbe : v_x(0) = 0, puis v_x décroît."
+            note: "Φ = 0 : lâcher sans vitesse depuis l'écart positif (énoncé), le cas Premier lancer du chapitre 3 — confirmé par la courbe : $v_{x}$(0) = 0, puis $v_{x}$ décroît."
       - id: q2b
         revoir: pilote/oscillateur-elastique
         stem: |-
@@ -946,9 +946,9 @@ entries:
           le chapitre 2 relie $\omega_0$ à $K$ et $m$ par $\omega_0^2=K/m$ : on inverse, avec $\omega_0=\pi\ \text{rad/s}$ trouvé à la question précédente et $m=250\ \text{g}$ donné.
         steps:
           - math: 'K = m\,\omega_0^2 = m\left(\frac{2\pi}{T_0}\right)^2'
-            note: "On isole K dans omega0^2 = K/m (chapitre 2)."
+            note: "On isole K dans ω₀² = K/m (chapitre 2)."
           - math: 'K = 0{,}250\times\pi^2 = 0{,}250\times10'
-            note: "Application numérique avec pi^2 = 10 (donné par l'énoncé) et T0 = 2 s."
+            note: "Application numérique avec π² = 10 (donné par l'énoncé) et T₀ = 2 s."
           - math: '\boxed{K = 2{,}5\ \text{N.m}^{-1}}'
             note: "Raideur du ressort."
       - id: q3
@@ -960,9 +960,9 @@ entries:
           On calcule d'abord $x(t)$ aux deux instants avec l'équation horaire complète ($X_m\approx4{,}0\times10^{-2}\ \text{m}$, $\omega_0=\pi\ \text{rad/s}$, $\varphi=0$, question 2-1), puis on applique la formule du chapitre 6, $E_{pe}=\frac12Kx^2$, aux deux positions. $t=1\ \text{s}=T_0/2$ ramène le solide à l'extrémité opposée ($x=-X_m$) ; $t=2{,}5\ \text{s}=1{,}25\,T_0$ le ramène au passage par l'équilibre ($x=0$) — ce n'est donc pas une variation triviale entre deux mêmes états.
         steps:
           - math: 'x(1) = X_m\cos(\pi\times1) = -X_m \qquad x(2{,}5) = X_m\cos\left(\pi\times2{,}5\right) = X_m\cos\left(\frac{\pi}{2}\right) = 0'
-            note: "On réinjecte t = 1 s et t = 2,5 s dans x(t) = Xm.cos(omega0.t) (phi = 0, question 2-1)."
+            note: "On réinjecte t = 1 s et t = 2,5 s dans x(t) = Xm·cos(ω₀.t) (φ = 0, question 2-1)."
           - math: 'E_{pe}(1) = \frac12KX_m^2 \qquad E_{pe}(2{,}5) = 0'
-            note: "Formule du chapitre 6, Epe = (1/2) K x^2, appliquée aux deux positions."
+            note: "Formule du chapitre 6, Epe = (1/2) K x², appliquée aux deux positions."
           - math: '\Delta E_{pe} = E_{pe}(2{,}5) - E_{pe}(1) = -\frac12KX_m^2 = -\frac12\times2{,}5\times(4{,}0\times10^{-2})^2'
             note: "Variation entre les deux instants : on retranche l'état initial (t=1s) de l'état final (t=2,5s)."
           - math: '\boxed{\Delta E_{pe} \approx -2{,}0\times10^{-3}\ \text{J}}'
@@ -1095,7 +1095,7 @@ entries:
           **Le piège nommé de cette question.** Oublier de justifier pourquoi le poids et la réaction du fil ne contribuent pas — les citer sans dire qu'ils passent par l'axe, c'est laisser un trou dans le bilan des moments que le correcteur sanctionne, même si l'équation finale est juste.
         steps:
           - math: '\mathcal M_\Delta(\vec P) = \mathcal M_\Delta(\vec R_{fil}) = 0'
-            note: "Le poids et la réaction du fil sont verticaux et passent par l'axe (Delta) : leur moment par rapport à cet axe est nul."
+            note: "Le poids et la réaction du fil sont verticaux et passent par l'axe (Δ) : leur moment par rapport à cet axe est nul."
           - math: 'J_\Delta\,\ddot\theta = \sum \mathcal M_\Delta(\vec F_{ext}) = M_{rappel} = -C\,\theta'
             note: "Relation fondamentale de la dynamique de rotation (chapitre Rotation autour d'un axe fixe), avec le seul moment non nul : le rappel du fil."
           - math: '\boxed{\ddot\theta + \frac{C}{J_\Delta}\theta = 0}'
@@ -1132,9 +1132,9 @@ entries:
           - math: '\ddot\theta(t) = -\left(\frac{2\pi}{T_0}\right)^2\theta(t)'
             note: "On dérive deux fois la solution proposée."
           - math: '-\left(\frac{2\pi}{T_0}\right)^2\theta + \frac{C}{J_\Delta}\theta = 0 \implies \left(\frac{2\pi}{T_0}\right)^2 = \frac{C}{J_\Delta}'
-            note: "On substitue dans l'équation de la question 1, puis on simplifie par theta(t), non identiquement nul."
+            note: "On substitue dans l'équation de la question 1, puis on simplifie par θ(t), non identiquement nul."
           - math: '\boxed{T_0 = 2\pi\sqrt{\frac{J_\Delta}{C}}}'
-            note: "On isole T0."
+            note: "On isole T₀."
       - id: q2b
         revoir: pc/systemes-oscillants
         stem: |-
@@ -1167,9 +1167,9 @@ entries:
           - math: 'T_0 = 5-1 = 7-3 = 4{,}0\ \text{s}'
             note: "Écart entre deux extremums de MÊME nature (deux minima : t=1 et t=5). Deux extremums voisins, eux, ne sont séparés que d'une demi-période."
           - math: '\dot\theta_{max} = \theta_m\,\frac{2\pi}{T_0} \implies \theta_m = \dot\theta_{max}\,\frac{T_0}{2\pi}'
-            note: "L'amplitude de theta-point n'est pas theta_m : c'est theta_m fois 2pi/T0 (dérivée, question 2-1)."
+            note: "L'amplitude de dθ/dt n'est pas $θ_{m}$ : c'est $θ_{m}$ fois 2π/T₀ (dérivée, question 2-1)."
           - math: '\theta_m = 0{,}25\times\frac{4{,}0}{2\pi} \approx \boxed{0{,}16\ \text{rad}}'
-            note: "Application numérique, avec theta-point_max = 0,25 rad/s lu sur la figure 3."
+            note: "Application numérique, avec la vitesse angulaire maximale = 0,25 rad/s lu sur la figure 3."
       - id: q2c
         revoir: pc/systemes-oscillants
         stem: |-
@@ -1192,9 +1192,9 @@ entries:
           **Le piège nommé de cette question.** Oublier d'élever $T_0$ au carré, ou substituer $T_0$ dans une autre unité que la seconde. Le contrôle d'homogénéité : $C$ se mesure en $\text{N.m.rad}^{-1}$, donc $[J_\Delta]/[T_0]^2 = \text{kg.m}^2/\text{s}^2 = \text{N.m}$ (à l'angle, sans dimension, près) — cohérent.
         steps:
           - math: 'C = \frac{4\pi^2\,J_\Delta}{T_0^2}'
-            note: "On retourne T0 = 2.pi.racine(J_Delta/C) de la question 2-1."
+            note: "On retourne T₀ = 2·π·racine($J_{Δ}$/C) de la question 2-1."
           - math: 'C = \frac{4\times10\times6{,}67\times10^{-3}}{16} = \frac{0{,}2668}{16}'
-            note: "Application numérique, avec pi^2=10 imposé par l'énoncé et T0=4,0 s (question 2-2)."
+            note: "Application numérique, avec π²=10 imposé par l'énoncé et T₀=4,0 s (question 2-2)."
           - math: '\boxed{C \approx 1{,}7\times10^{-2}\ \text{N.m.rad}^{-1}}'
             note: "Constante de torsion du fil."
       - id: q3a
@@ -1223,9 +1223,9 @@ entries:
           **Le piège nommé de cette question.** Prendre $\frac12J_\Delta\dot\theta_{max}^2$ pour une énergie **cinétique** seulement, et croire qu'il manque le terme potentiel pour avoir $E_m$. Au point $\theta=0$ précisément, le terme potentiel est nul — ce n'est pas oublié, c'est zéro par construction du point choisi.
         steps:
           - math: 'E_m = \frac12 J_\Delta\,\dot\theta_{max}^2'
-            note: "Au passage par theta=0, l'énergie potentielle de torsion est nulle : toute l'énergie mécanique est cinétique (chapitre 7, aspects énergétiques)."
+            note: "Au passage par θ=0, l'énergie potentielle de torsion est nulle : toute l'énergie mécanique est cinétique (chapitre 7, aspects énergétiques)."
           - math: 'E_m = \frac12\times6{,}67\times10^{-3}\times(0{,}25)^2'
-            note: "Application numérique, avec theta-point_max = 0,25 rad/s lu sur la figure 3."
+            note: "Application numérique, avec la vitesse angulaire maximale = 0,25 rad/s lu sur la figure 3."
           - math: '\boxed{E_m \approx 2{,}1\times10^{-4}\ \text{J}}'
             note: "Énergie mécanique du pendule de torsion."
       - id: q3b
@@ -1256,7 +1256,7 @@ entries:
           - math: '\dot\theta(t_1) = 0 \implies W_C = \frac12 J_\Delta\,\dot\theta^2(t_2)'
             note: "La barre est lâchée sans vitesse initiale à t1=0 (énoncé) : le premier terme s'annule."
           - math: 'W_C = \frac12\times6{,}67\times10^{-3}\times(0{,}20)^2'
-            note: "Lecture de theta-point à t2=3,4 s sur la figure 3 (juste après le maximum de t=3s), PAS theta-point_max."
+            note: "Lecture de dθ/dt à t2=3,4 s sur la figure 3 (juste après le maximum de t=3s), pas la vitesse angulaire maximale."
           - math: '\boxed{W_C \approx 1{,}3\times10^{-4}\ \text{J}}'
             note: "Travail du couple de torsion entre t1=0 et t2=3,4 s."
 
@@ -1351,15 +1351,15 @@ entries:
           $$\Delta E_{pe} = E_{pe}(t_1) - E_{pe}(t_0) = \frac12k\,x_1^2 - \frac12k\,x_0^2 = \frac12k\left(x_1^2-x_0^2\right)$$
         steps:
           - math: 'x_0 = 2{,}50\ \text{cm} = 0{,}0250\ \text{m} \qquad x_1 = 1{,}00\ \text{cm} = 0{,}0100\ \text{m}'
-            note: "Positions lues sur la figure 3 aux instants t0 et t1, converties en mètres."
+            note: "Positions lues sur la figure 3 aux instants t₀ et t1, converties en mètres."
           - math: '\Delta E_{pe} = \frac12k\left(x_1^2-x_0^2\right) = \frac12\times20\times(0{,}0100^2-0{,}0250^2)'
-            note: "Chapitre 6 (Epe = 1/2 k x^2), appliqué aux deux instants."
+            note: "Chapitre 6 (Epe = 1/2 k x²), appliqué aux deux instants."
           - math: '\boxed{\Delta E_{pe} \approx -5{,}25\times10^{-3}\ \text{J} = -5{,}25\ \text{mJ}}'
-            note: "L'énergie potentielle élastique diminue : x1 est plus proche de l'équilibre que x0."
+            note: "L'énergie potentielle élastique diminue : x1 est plus proche de l'équilibre que x₀."
           - math: 'W(\vec F) = -\Delta E_{pe}'
             note: "Travail de la force de rappel = opposé de la variation d'énergie potentielle associée (chapitre Aspects énergétiques, chapitre 6 de cette leçon le signale sans le démontrer)."
           - math: '\boxed{W(\vec F) \approx +5{,}25\times10^{-3}\ \text{J} = +5{,}25\ \text{mJ}}'
-            note: "Travail positif : le ressort, en se détendant de x0 vers x1, fournit du travail moteur."
+            note: "Travail positif : le ressort, en se détendant de x₀ vers x1, fournit du travail moteur."
       - id: q3
         revoir: pilote/energie-ressort
         stem: |-
@@ -1378,13 +1378,13 @@ entries:
           **Le piège de cette question.** Croire qu'il faut recalculer une énergie cinétique aux deux instants, alors que la lecture graphique (question 1, la pseudo-période) dit directement que $t_0$ et $t_1$ sont deux extrema — donc deux instants de vitesse nulle. Chercher $\dot x(t_1)$ par un calcul serait, ici, un détour inutile : c'est la régularité du rythme, pas une formule, qui établit $E_c(t_1)=0$.
         steps:
           - math: '\dot x(t_0)=0 \text{ (lâché sans vitesse initiale)} \qquad \dot x(t_1)=0 \text{ (t1 = 3e maximum, pseudo-période)}'
-            note: "t0 et t1 sont tous deux des extrema de x(t) (figure 3, question 1) : vitesse nulle aux deux bornes."
+            note: "t₀ et t1 sont tous deux des extrema de x(t) (figure 3, question 1) : vitesse nulle aux deux bornes."
           - math: '\Delta E_c = E_c(t_1)-E_c(t_0) = 0-0 = 0'
             note: "Conséquence directe : la variation d'énergie cinétique est nulle."
           - math: '\Delta E_m = \Delta E_c + \Delta E_{pe} = 0 + \Delta E_{pe}'
             note: "Pendule d'énergie (chapitre 6) : Em = Ec + Epe, pas de terme de pesanteur (mouvement horizontal)."
           - math: '\boxed{\Delta E_m \approx -5{,}25\times10^{-3}\ \text{J}}'
-            note: "Identique à Delta Epe de la question 2 : cohérent, puisque Delta Ec = 0."
+            note: "Identique à Δ Epe de la question 2 : cohérent, puisque Δ Ec = 0."
           - math: '\boxed{\Delta E_m < 0}'
             note: "Explication physique du signe négatif : l'énergie mécanique perdue est dissipée par le frottement fluide (chapitre 5 d'Aspects énergétiques ; chapitre 7 de cette leçon, le régime pseudo-périodique)."
 
@@ -1502,7 +1502,7 @@ entries:
           - math: 'T_0 = 2\pi\sqrt{\frac{m_2}{K}} \implies K = \frac{4\pi^2\,m_2}{T_0^2}'
             note: "On retourne la relation du chapitre 2."
           - math: 'K = \frac{4\pi^2\times0{,}182}{(0{,}60)^2}'
-            note: "Application numérique : m2=182 g=0,182 kg, T0=0,60 s (question 2-1)."
+            note: "Application numérique : m2=182 g=0,182 kg, T₀=0,60 s (question 2-1)."
           - math: '\boxed{K \approx 19{,}96 \approx 20\ \text{N.m}^{-1}}'
             note: "Valeur ronde : conforte les trois lectures graphiques de la question 2-1."
       - id: q2-3a

@@ -142,7 +142,7 @@ entries:
           - math: '\tau = \dfrac{x_f}{x_{max}} = \dfrac{\sigma}{C\,(\lambda_1+\lambda_2)}'
             note: "On combine les deux relations précédentes."
           - math: '\boxed{\tau = \dfrac{2{,}76\times10^{-2}}{10\times(3{,}23\times10^{-3}+35\times10^{-3})} \approx 0{,}072}'
-            note: "Application numérique : sigma = 2,76e-2 S/m, C = 10 mol/m3, lambda1+lambda2 = 38,23e-3 S.m2/mol."
+            note: "Application numérique : σ = 2,76 × 10⁻² S/m, C = 10 mol/m3, λ1+λ2 = 38,23 × 10⁻³ S.m2/mol."
       - id: q2
         numero: "1-2"
         stem: |-
@@ -153,7 +153,7 @@ entries:
           - math: 'Q_{r,eq} = \dfrac{[C_6H_5COO^-]_{eq}\,[H_3O^+]_{eq}}{[C_6H_5COOH]_{eq}}'
             note: "Produits sur réactifs, coefficients tous égaux à 1 ; l'eau (solvant) est exclue de Qr (chapitre 4)."
           - math: '[C_6H_5COO^-]_{eq} = [H_3O^+]_{eq} = \tau\,C \qquad [C_6H_5COOH]_{eq} = C - \tau C = C(1-\tau)'
-            note: "x_f = tau x_max = tau C (chapitre 3), réinjecté dans le tableau d'avancement."
+            note: "$x_{f}$ = τ $x_{\\mathrm{max}}$ = τ C (chapitre 3), réinjecté dans le tableau d'avancement."
           - math: '\boxed{Q_{r,eq} = \dfrac{(\tau C)(\tau C)}{C(1-\tau)} = \dfrac{C\,\tau^2}{1-\tau}}'
             note: "Concentrations rapportees a c-standard = 1 mol/L, Qr est donc sans unité (chapitre 4)."
       - id: q3
@@ -166,9 +166,9 @@ entries:
           - math: 'K_A = Q_{r,eq} = \dfrac{C\,\tau^2}{1-\tau}'
             note: "À l'équilibre Qr,eq = K (chapitre 5) ; pour un acide dans l'eau cette constante s'appelle KA."
           - math: 'C = 10\ \text{mol}\cdot\text{m}^{-3} = 1{,}0\times10^{-2}\ \text{mol}\cdot\text{L}^{-1}'
-            note: "Conversion : 1 m3 = 1000 L, donc 10 mol/m3 = 1,0e-2 mol/L."
+            note: "Conversion : 1 m3 = 1000 L, donc 10 mol/m3 = 1,0 × 10⁻² mol/L."
           - math: 'K_A = \dfrac{1{,}0\times10^{-2}\times(0{,}072)^2}{1-0{,}072} \approx 5{,}6\times10^{-5}'
-            note: "Application numérique avec tau = 0,072 (question précédente)."
+            note: "Application numérique avec τ = 0,072 (question précédente)."
           - math: '\boxed{pK_A = -\log K_A = -\log(5{,}6\times10^{-5}) \approx 4{,}25}'
             note: "Cohérent avec la valeur tabulée du pKA de l'acide benzoïque (environ 4,2)."
 
@@ -235,9 +235,9 @@ entries:
           - math: '[CH_3COOH]_{eq} = C_A - x_f \qquad [CH_3COO^-]_{eq} = x_f'
             note: "Tableau d'avancement (chapitre 3) : ce qui reste de l'acide, ce qui s'est formé."
           - math: '\alpha(CH_3COOH) = \dfrac{C_A-x_f}{(C_A-x_f)+x_f} = \dfrac{C_A-x_f}{C_A} = 1-\dfrac{x_f}{C_A}'
-            note: "Le dénominateur se simplifie en C_A (bilan de matière)."
+            note: "Le dénominateur se simplifie en $C_{A}$ (bilan de matière)."
           - math: '\boxed{\alpha(CH_3COOH) = 1-\tau}'
-            note: "x_f/C_A = tau car x_max = C_A ici, stœchiométrie 1 pour 1 (chapitre 3)."
+            note: "$x_{f}$/$C_{A}$ = τ car $x_{\\mathrm{max}}$ = $C_{A}$ ici, stœchiométrie 1 pour 1 (chapitre 3)."
           - math: '[H_3O^+]_{eq} = 10^{-pH} = 10^{-3{,}05} \approx 8{,}91\times10^{-4}\ \text{mol/L}'
             note: "Le pH donne directement la concentration en ions H3O+ à l'équilibre."
           - math: 'x_f = [H_3O^+]_{eq} \qquad \tau = \dfrac{x_f}{C_A} = \dfrac{8{,}91\times10^{-4}}{5\times10^{-2}} \approx 1{,}78\times10^{-2}'
@@ -253,7 +253,7 @@ entries:
           - math: 'K_A = Q_{r,eq} = \dfrac{[CH_3COO^-]_{eq}\,[H_3O^+]_{eq}}{[CH_3COOH]_{eq}}'
             note: "À l'équilibre Qr,eq = K (chapitre 5), eau exclue (chapitre 4)."
           - math: '[CH_3COO^-]_{eq} = [H_3O^+]_{eq} \qquad [CH_3COOH]_{eq} = C_A\,\alpha'
-            note: "Même ion un pour un (question précédente) ; CH3COOHeq = CA alpha par définition de alpha."
+            note: "Même ion un pour un (question précédente) ; CH3COOHeq = CA α par définition de α."
           - math: 'K_A = \dfrac{[H_3O^+]_{eq}^2}{C_A\,\alpha} = \dfrac{(8{,}91\times10^{-4})^2}{5\times10^{-2}\times0{,}982}'
             note: "On réinjecte les valeurs numériques déjà calculées."
           - math: 'K_A \approx \dfrac{7{,}94\times10^{-7}}{4{,}91\times10^{-2}} \approx 1{,}62\times10^{-5}'

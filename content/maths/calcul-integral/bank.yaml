@@ -284,11 +284,11 @@ entries:
           Une fois la primitive $F(x)=x\,e^x$ confirmée, calculer $I$ ne demande rien de plus que la définition du chapitre 2 : $I = F(0)-F(-1)$. le chapitre 2 a déjà réglé une inquiétude possible — le choix de la primitive ne change jamais le résultat, puisqu'une éventuelle constante additive s'annulerait dans la soustraction — donc on prend directement cette primitive, la plus simple à écrire, sans en chercher une autre. Le seul point à surveiller : le signe en $x=-1$, où $F(-1) = -1\times e^{-1} = -e^{-1}$ est négatif, et l'on soustrait ce nombre négatif.
         steps:
           - math: '\bigl(x\,e^x\bigr)^{\prime} = 1\cdot e^x + x\cdot e^x = (x+1)e^x = h(x)'
-            note: "On dérive la candidate x fois e^x (règle du produit) et on retrouve h(x) : c'est bien une primitive de h."
+            note: "On dérive la candidate x fois $e^{x}$ (règle du produit) et on retrouve h(x) : c'est bien une primitive de h."
           - math: 'I = \int_{-1}^{0} h(x)\,\mathrm{d}x = \bigl[x\,e^x\bigr]_{-1}^{0} = 0\cdot e^{0} - (-1)\cdot e^{-1}'
-            note: "Définition du chapitre 2 : F(0) moins F(-1), avec F(x) = x fois e^x."
+            note: "Définition du chapitre 2 : F(0) moins F(-1), avec F(x) = x fois $e^{x}$."
           - math: 'I = 0 - \bigl(-e^{-1}\bigr) = e^{-1} = \dfrac{1}{e}'
-            note: "En 0, x fois e^x vaut 0 ; en -1, il vaut -1/e. Donc I = 0 moins (-1/e) = 1/e."
+            note: "En 0, x fois $e^{x}$ vaut 0 ; en -1, il vaut -1/e. Donc I = 0 moins (-1/e) = 1/e."
       - id: q1b
         numero: "1-b"
         stem: |-
@@ -301,13 +301,13 @@ entries:
           La formule du chapitre 8, $\int u\,v' = [uv] - \int u'v$, transforme alors $J$ en un terme de bord moins $\displaystyle\int_{-1}^{0} 2(x+1)e^x\,\mathrm{d}x$. Et ce n'est pas une nouvelle intégrale à calculer depuis zéro : $(x+1)e^x$, c'est exactement $h(x)$ — la fonction de la question 1a, déjà intégrée sur ce même intervalle. L'intégrale restante vaut donc $2I$, directement, sans reprendre le calcul depuis le départ.
         steps:
           - math: 'u = (x+1)^2,\quad u^{\prime} = 2(x+1),\qquad v^{\prime} = e^x,\quad v = e^x'
-            note: "On dérive (x+1) au carré (ça devient 2(x+1)) et on primitive e^x (ça reste e^x)."
+            note: "On dérive (x+1) au carré (ça devient 2(x+1)) et on primitive $e^{x}$ (ça reste $e^{x}$)."
           - math: 'J = \bigl[(x+1)^2 e^x\bigr]_{-1}^{0} - \int_{-1}^{0} 2(x+1)e^x\,\mathrm{d}x'
             note: "Formule du chapitre 8 : terme de bord moins l'intégrale du produit dérivé fois primitivé."
           - math: '\bigl[(x+1)^2 e^x\bigr]_{-1}^{0} = (0+1)^2 e^{0} - (-1+1)^2 e^{-1} = 1 - 0 = 1'
             note: "En 0 : 1 au carré fois 1 = 1. En -1 : 0 au carré fois 1/e = 0. Le terme de bord vaut 1."
           - math: '\int_{-1}^{0} 2(x+1)e^x\,\mathrm{d}x = 2\int_{-1}^{0} (x+1)e^x\,\mathrm{d}x = 2\int_{-1}^{0} h(x)\,\mathrm{d}x = 2I'
-            note: "(x+1)e^x, c'est exactement h(x) : l'intégrale restante vaut 2 fois I, déjà calculé à la question 1a."
+            note: "(x+1)$e^{x}$, c'est exactement h(x) : l'intégrale restante vaut 2 fois I, déjà calculé à la question 1a."
           - math: 'J = 1 - 2I = 1 - \dfrac{2}{e} = \dfrac{e-2}{e}'
             note: "Terme de bord (1) moins 2I (2/e). Résultat positif car e est environ 2,72, donc supérieur à 2."
 
@@ -419,11 +419,11 @@ entries:
           **Le piège à éviter.** Le réflexe « je divise par la dérivée du dénominateur » : écrire $\displaystyle\int \frac{1}{1+x^2}\,\mathrm{d}x = \frac{\ln(1+x^2)}{2x}$ ou quelque chose d'approchant. Ce réflexe vient de la forme $\dfrac{u^{\prime}}{u}$, dont une primitive est $\ln|u|$ — mais ici le numérateur est $1$, pas $2x$. La forme $\dfrac{u^{\prime}}{u}$ ne s'applique **pas**, et rien ne permet de « sortir » un $\dfrac{1}{2x}$ d'une intégrale : $x$ est la variable d'intégration, jamais une constante qu'on met devant le signe somme. Retiens plutôt le résultat que cette question installe : $\dfrac{\pi}{4}$ est la valeur vers laquelle tout l'exercice va converger, deux fois.
         steps:
           - math: '\left(\arctan x\right)^{\prime} = \dfrac{1}{1+x^2} \qquad (x \in \mathbb{R})'
-            note: "Primitive de référence du programme SM : arctan est la primitive de 1/(1+x^2) qui s'annule en 0."
+            note: "Primitive de référence du programme SM : arctan est la primitive de 1/(1+x²) qui s'annule en 0."
           - math: '\int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x = \bigl[\arctan x\bigr]_0^1 = \arctan(1) - \arctan(0)'
             note: "Définition du chapitre 2 : F(1) moins F(0)."
           - math: '\arctan(1) = \dfrac{\pi}{4},\qquad \arctan(0) = 0 \qquad\Longrightarrow\qquad \int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x = \dfrac{\pi}{4}'
-            note: "tan(pi/4) = 1 et tan(0) = 0, avec pi/4 dans l'intervalle de définition de arctan."
+            note: "tan(π/4) = 1 et tan(0) = 0, avec π/4 dans l'intervalle de définition de arctan."
       - id: q1-b
         numero: "1-b"
         stem: |-
@@ -452,7 +452,7 @@ entries:
           **Le piège à éviter.** Perdre le facteur $\dfrac1n$. C'est LUI qui fait la somme de Riemann : sans lui, la somme $\sum f\!\left(\frac{k}{n}\right)$ compte $n$ termes qui ne tendent pas vers $0$, et elle diverge vers $+\infty$. Second piège, plus discret : s'inquiéter parce que la somme démarre à $k=1$ et non à $k=0$. Les deux conventions — extrémités gauches ou droites des $n$ tranches de $[0,1]$ — donnent la **même** limite ; ce qui compte, c'est que les points $\frac{k}{n}$ balaient $[0,1]$ avec un pas de $\frac1n$.
         steps:
           - math: '\dfrac{n}{n^2+k^2} = \dfrac{n}{n^2\left(1+\left(\frac{k}{n}\right)^2\right)} = \dfrac{1}{n}\cdot\dfrac{1}{1+\left(\frac{k}{n}\right)^{2}}'
-            note: "On factorise n^2 au dénominateur pour ne plus voir que le rapport k/n."
+            note: "On factorise n² au dénominateur pour ne plus voir que le rapport k/n."
           - math: 'u_n = \dfrac{1}{n}\sum_{k=1}^{n} f\!\left(\dfrac{k}{n}\right) \qquad\text{avec}\qquad f(x) = \dfrac{1}{1+x^2}'
             note: "Forme exacte d'une somme de Riemann : le facteur 1/n devant, f(k/n) dedans."
           - math: 'f \text{ continue sur } [0,1] \ \Longrightarrow\ \lim_{n\to+\infty} u_n = \int_0^1 f(x)\,\mathrm{d}x'
@@ -489,7 +489,7 @@ entries:
           - math: '(\forall x \in [0,1])\ ;\quad \dfrac{1}{\left(1+x^2\right)^{2}} \leq 1'
             note: "Passage à l'inverse entre nombres strictement positifs : le sens s'inverse."
           - math: '\int_0^1 \dfrac{1}{\left(1+x^2\right)^{2}}\,\mathrm{d}x \leq \int_0^1 1\,\mathrm{d}x = \bigl[x\bigr]_0^1 = 1'
-            note: "Comparaison du chapitre 5, bornes dans l'ordre 0 <= 1. Rédaction équivalente : inégalité de la moyenne (chapitre 6) avec M = 1."
+            note: "Comparaison du chapitre 5, bornes dans l'ordre 0 ≤ 1. Rédaction équivalente : inégalité de la moyenne (chapitre 6) avec M = 1."
       - id: q3-a
         numero: "3-a"
         stem: |-
@@ -528,7 +528,7 @@ entries:
           - math: 'g(0) = 0 - 1 + 1 = 0 \quad\text{et } g \text{ croissante} \ \Longrightarrow\ (\forall x \in [0,1])\ ;\ g(x) \geq 0'
             note: "Une fonction croissante sur [0,1] est minorée par sa valeur en 0."
           - math: '(\forall x \in [0,1])\ ;\quad 0 \leq e^{x} - 1 \leq e\,x'
-            note: "g(x) >= 0 se réécrit exactement e^x - 1 <= e.x."
+            note: "g(x) ≥ 0 se réécrit exactement $e^{x}$ - 1 ≤ e.x."
       - id: q3-b
         numero: "3-b"
         stem: |-
@@ -561,13 +561,13 @@ entries:
           - math: 'x \in [0,1] \ \Longrightarrow\ [0,x] \subset [0,1] \ \Longrightarrow\ (\forall t \in [0,x])\ ;\ 0 \leq e^{t} - 1 \leq e\,t'
             note: "Question 3-a appliquée à t, après renommage de la variable pour ne pas confondre variable et borne."
           - math: '\int_0^x 0\,\mathrm{d}t \ \leq\ \int_0^x \left(e^{t}-1\right)\mathrm{d}t \ \leq\ \int_0^x e\,t\,\mathrm{d}t'
-            note: "Comparaison du chapitre 5, licite parce que les bornes sont dans l'ordre 0 <= x."
+            note: "Comparaison du chapitre 5, licite parce que les bornes sont dans l'ordre 0 ≤ x."
           - math: '\int_0^x \left(e^{t}-1\right)\mathrm{d}t = \bigl[e^{t} - t\bigr]_0^x = e^{x} - x - 1'
-            note: "Primitive de e^t - 1 : e^t - t. En 0 elle vaut 1, d'où le -1 final."
+            note: "Primitive de $e^{t}$ - 1 : $e^{t}$ - t. En 0 elle vaut 1, d'où le -1 final."
           - math: '\int_0^x e\,t\,\mathrm{d}t = e\left[\dfrac{t^{2}}{2}\right]_0^x = \dfrac{e}{2}x^{2}'
             note: "e est une constante : elle sort par linéarité (chapitre 3)."
           - math: '(\forall x \in [0,1])\ ;\quad 0 \leq e^{x} - 1 - x \leq \dfrac{e}{2}x^{2}'
-            note: "L'erreur commise en remplaçant e^x - 1 par x est d'ordre x au carré."
+            note: "L'erreur commise en remplaçant $e^{x}$ - 1 par x est d'ordre x au carré."
       - id: q4-a
         numero: "4-a"
         stem: |-
@@ -602,9 +602,9 @@ entries:
           - math: 'w_n - u_n = \sum_{k=1}^{n}\left(e^{x_k}-1-x_k\right)'
             note: "Regroupement terme à terme, licite car les deux sommes ont exactement n termes."
           - math: '(\forall k \in \{1,\dots,n\})\ ;\quad n^2+k^2 > n^2 \ \Longrightarrow\ 0 < x_k < \dfrac{n}{n^2} = \dfrac{1}{n} \leq 1'
-            note: "Vérification indispensable : chaque x_k est dans [0,1], donc la question 3-b s'y applique."
+            note: "Vérification indispensable : chaque $x_{k}$ est dans [0,1], donc la question 3-b s'y applique."
           - math: '(\forall k \in \{1,\dots,n\})\ ;\quad 0 \leq e^{x_k}-1-x_k \leq \dfrac{e}{2}x_k^{2}'
-            note: "Question 3-b appliquée à x = x_k."
+            note: "Question 3-b appliquée à x = $x_{k}$."
           - math: '0 \leq w_n - u_n \leq \dfrac{e}{2}\sum_{k=1}^{n}\left(\dfrac{n}{n^2+k^2}\right)^{2}'
             note: "On additionne les n encadrements : additionner des inégalités de même sens est toujours licite."
       - id: q4-b
@@ -631,7 +631,7 @@ entries:
           **Le piège à éviter.** Voir $\varphi^{\prime}(0)=0$ et en conclure que la décroissance n'est « pas stricte » sur $[0,1]$. C'est faux : une dérivée qui s'annule en un point **isolé** n'empêche jamais la stricte monotonie — le théorème demande $\varphi^{\prime} \leq 0$ avec annulation en des points isolés seulement, ce qui est bien le cas ici (seul $x=0$). Ne rate pas non plus l'exposant $-3$ : dériver $u^{-2}$ donne $-2u^{\prime}u^{-3}$, l'exposant **descend** de $1$ même quand il est négatif.
         steps:
           - math: '\varphi(x) = \left(1+x^2\right)^{-2},\qquad u(x) = 1+x^2,\qquad u^{\prime}(x) = 2x'
-            note: "Forme u puissance alpha avec alpha = -2 : la dérivée vaut alpha fois u prime fois u puissance (alpha - 1)."
+            note: "Forme u puissance α avec α = -2 : la dérivée vaut α fois u prime fois u puissance (α - 1)."
           - math: '\varphi^{\prime}(x) = -2 \times 2x \times \left(1+x^2\right)^{-3} = \dfrac{-4x}{\left(1+x^2\right)^{3}}'
             note: "L'exposant descend de 1 : de -2 il passe à -3, même pour un exposant négatif."
           - math: '\left(1+x^2\right)^{3} > 0 \ \Longrightarrow\ \operatorname{signe}\left(\varphi^{\prime}(x)\right) = \operatorname{signe}(-4x)'
@@ -664,11 +664,11 @@ entries:
           - math: '(\forall k \in \{1,\dots,n\})\ ;\quad \left[\tfrac{k-1}{n},\tfrac{k}{n}\right] \subset [0,1]'
             note: "(k-1)/n est positif ou nul et k/n est inférieur ou égal à 1 : la tranche vit bien dans [0,1]."
           - math: '\left(\forall x \in \left[\tfrac{k-1}{n},\tfrac{k}{n}\right]\right)\ ;\quad x \leq \dfrac{k}{n} \ \Longrightarrow\ \varphi(x) \geq \varphi\!\left(\dfrac{k}{n}\right)'
-            note: "phi décroît (question 4-b) : son minimum sur la tranche est atteint à l'extrémité DROITE."
+            note: "φ décroît (question 4-b) : son minimum sur la tranche est atteint à l'extrémité DROITE."
           - math: '\int_{\frac{k-1}{n}}^{\frac{k}{n}} \varphi(x)\,\mathrm{d}x \geq \int_{\frac{k-1}{n}}^{\frac{k}{n}} \varphi\!\left(\dfrac{k}{n}\right)\mathrm{d}x = \varphi\!\left(\dfrac{k}{n}\right) \times \dfrac{1}{n}'
-            note: "phi(k/n) est une constante sur la tranche : son intégrale est la constante fois la longueur 1/n."
+            note: "φ(k/n) est une constante sur la tranche : son intégrale est la constante fois la longueur 1/n."
           - math: '\dfrac{1}{n}\left(1+\left(\dfrac{k}{n}\right)^{2}\right)^{-2} \leq \int_{\frac{k-1}{n}}^{\frac{k}{n}} \left(1+x^2\right)^{-2}\mathrm{d}x'
-            note: "Un rectangle de largeur 1/n et de hauteur phi(k/n) tient sous la courbe sur cette tranche."
+            note: "Un rectangle de largeur 1/n et de hauteur φ(k/n) tient sous la courbe sur cette tranche."
       - id: q5-a
         numero: "5-a"
         stem: |-
@@ -709,7 +709,7 @@ entries:
           - math: 'x_k = \dfrac{n}{n^2+k^2} = \dfrac{1}{n}\left(1+\left(\dfrac{k}{n}\right)^{2}\right)^{-1}'
             note: "Même factorisation qu'à la question 1-b."
           - math: 'x_k^{2} = \dfrac{1}{n^{2}}\left(1+\left(\dfrac{k}{n}\right)^{2}\right)^{-2} = \dfrac{1}{n}\times\left[\dfrac{1}{n}\left(1+\left(\dfrac{k}{n}\right)^{2}\right)^{-2}\right]'
-            note: "Le crochet est EXACTEMENT le membre de gauche de 4-c ; x_k au carré vaut 1/n fois ce crochet."
+            note: "Le crochet est EXACTEMENT le membre de gauche de 4-c ; $x_{k}$ au carré vaut 1/n fois ce crochet."
           - math: 'x_k^{2} \leq \dfrac{1}{n}\int_{\frac{k-1}{n}}^{\frac{k}{n}} \left(1+x^2\right)^{-2}\mathrm{d}x'
             note: "Question 4-c multipliée par 1/n, qui est positif : le sens de l'inégalité est conservé."
           - math: '\sum_{k=1}^{n} x_k^{2} \leq \dfrac{1}{n}\sum_{k=1}^{n}\int_{\frac{k-1}{n}}^{\frac{k}{n}} \left(1+x^2\right)^{-2}\mathrm{d}x = \dfrac{1}{n}\int_{0}^{1}\left(1+x^2\right)^{-2}\mathrm{d}x'
@@ -752,9 +752,9 @@ entries:
           - math: '\lim_{n\to+\infty}\left(w_n - u_n\right) = 0'
             note: "Théorème des gendarmes (Suites numériques, chapitre 7) appliqué aux trois membres."
           - math: 'w_n = u_n + \left(w_n - u_n\right)'
-            note: "L'écriture qui conclut : w_n est la somme de deux suites dont on connaît les limites."
+            note: "L'écriture qui conclut : $w_{n}$ est la somme de deux suites dont on connaît les limites."
           - math: '\lim_{n\to+\infty} w_n = \dfrac{\pi}{4} + 0 = \dfrac{\pi}{4}'
-            note: "Limite d'une somme de deux suites convergentes. La convergence de u_n vient de la question 1-b."
+            note: "Limite d'une somme de deux suites convergentes. La convergence de $u_{n}$ vient de la question 1-b."
 
   # ── bk-2023-n-x2 — 2023 N (SM), Exercice 2 : distances M_kM_(k+1) sur la
   #    courbe de e^x, TAF, sommes de Riemann, limite = integrale de racine
@@ -859,7 +859,7 @@ entries:
           - math: '\exists\, c_k \in\, \left]\dfrac{k}{n},\dfrac{k+1}{n}\right[\ ;\quad h\!\left(\dfrac{k+1}{n}\right) - h\!\left(\dfrac{k}{n}\right) = h^{\prime}(c_k)\left(\dfrac{k+1}{n}-\dfrac{k}{n}\right) \quad (\text{TAF})'
             note: "Théorème des accroissements finis, hors socle de cette leçon, énoncé et appliqué ici à h = exp."
           - math: '\dfrac{k+1}{n}-\dfrac{k}{n} = \dfrac1n \quad\Longrightarrow\quad \boxed{e^{\frac{k+1}{n}} - e^{\frac{k}{n}} = \dfrac1n\,e^{c_k}}'
-            note: "L'écart des abscisses vaut 1/n ; h'(c_k) = e puissance c_k puisque h = exp."
+            note: "L'écart des abscisses vaut 1/n ; h'($c_{k}$) = e puissance $c_{k}$ puisque h = exp."
       - id: q1b
         stem: |-
           **1- b)** (0,25 pt) Montrer que : $\forall k \in \{0\,;1\,;\ldots\,;(n-1)\}\ ;\quad M_kM_{k+1} = \dfrac{1}{n}\sqrt{1 + e^{2c_k}}$
@@ -923,9 +923,9 @@ entries:
           - math: '\varphi(t) = \sqrt{1+e^{2t}} \quad\text{strictement croissante sur } \mathbb{R} \quad (\text{composée de fonctions croissantes})'
             note: "e puissance 2t croissante, plus 1 reste croissant et positif, racine carrée croissante : la composée est croissante."
           - math: '\dfrac{k}{n} < c_k < \dfrac{k+1}{n} \ \Longrightarrow\ \varphi\!\left(\dfrac{k}{n}\right) < \varphi(c_k) < \varphi\!\left(\dfrac{k+1}{n}\right) \quad (\varphi \text{ croissante})'
-            note: "Encadrement de c_k (question 1-a) transporté par la monotonie stricte de phi."
+            note: "Encadrement de $c_{k}$ (question 1-a) transporté par la monotonie stricte de φ."
           - math: '\dfrac1n\sqrt{1+e^{\frac{2k}{n}}} < M_kM_{k+1} < \dfrac1n\sqrt{1+e^{\frac{2(k+1)}{n}}} \quad (\text{multiplication par } \dfrac1n>0)'
-            note: "M_kM_(k+1) = (1/n) phi(c_k) par la question 1-b ; on multiplie l'encadrement de phi(c_k) par 1/n."
+            note: "$M_{\\mathrm{kM}}$_(k+1) = (1/n) φ($c_{k}$) par la question 1-b ; on multiplie l'encadrement de φ($c_{k}$) par 1/n."
           - math: '\boxed{\dfrac1n\sqrt{1+e^{\frac{2k}{n}}} \le M_kM_{k+1} \le \dfrac1n\sqrt{1+e^{\frac{2(k+1)}{n}}}}'
             note: "Le résultat strict implique la version large demandée par l'énoncé."
       - id: q2a
@@ -975,7 +975,7 @@ entries:
           - math: '\sum_{k=0}^{n-1}\dfrac1n\sqrt{1+e^{\frac{2k}{n}}} \le \sum_{k=0}^{n-1} M_kM_{k+1} \le \sum_{k=0}^{n-1}\dfrac1n\sqrt{1+e^{\frac{2(k+1)}{n}}}'
             note: "On additionne les n encadrements de la question 1-c, pour k de 0 à n-1."
           - math: '\boxed{\dfrac1n\sum_{k=0}^{n-1}\sqrt{1+e^{\frac{2k}{n}}} \le S_n \le \dfrac1n\sum_{k=1}^{n}\sqrt{1+e^{\frac{2k}{n}}}}'
-            note: "S_n est le terme du milieu par définition ; les deux bornes viennent d'être réécrites ci-dessus."
+            note: "$S_{n}$ est le terme du milieu par définition ; les deux bornes viennent d'être réécrites ci-dessus."
       - id: q2b
         stem: |-
           **2- b)** (0,5 pt) En déduire que : $\displaystyle\lim_{n \to +\infty} S_n = \int_0^1 \sqrt{1 + e^{2x}}\ dx$
@@ -1025,7 +1025,7 @@ entries:
           - math: '\dfrac1n\sum_{k=0}^{n-1}\sqrt{1+e^{\frac{2k}{n}}} \le S_n \le \dfrac1n\sum_{k=1}^{n}\sqrt{1+e^{\frac{2k}{n}}} \quad (\text{question 2-a}), \quad \text{les deux bornes} \to \int_0^1 \sqrt{1+e^{2x}}\,dx'
             note: "Les deux bornes de l'encadrement de 2-a sont exactement les deux sommes de Riemann ci-dessus."
           - math: '\boxed{\lim_{n\to+\infty} S_n = \int_0^1 \sqrt{1+e^{2x}}\,dx} \quad (\text{théorème des gendarmes})'
-            note: "S_n coincé entre deux suites de même limite : la limite lui est imposée."
+            note: "$S_{n}$ coincé entre deux suites de même limite : la limite lui est imposée."
   # ── bk-2024-n-x2 — 2024 N, Exercice 2 : F(x) = integrale de e^(t^2), sa
   #    bijection reciproque F^-1, somme de Riemann et changement de variable ──
   - id: bk-2024-n-x2
@@ -1168,13 +1168,13 @@ entries:
           **Le piège nommé de cette question.** Confondre le rôle du $\frac1n$ et celui du $\beta$ : le $\frac1n$ est le pas de la subdivision — c'est lui qui fait de $S_n$ une somme de Riemann — tandis que le $\beta$, lui, est **interne** à $F^{-1}$, un simple facteur d'échelle qui redimensionne $[0,1]$ en $[0,\beta]$. Les deux ne jouent pas le même rôle et il ne faut surtout pas les échanger.
         steps:
           - math: '\varphi(u) = F^{-1}(u\beta), \qquad S_n = \dfrac1n\sum_{k=1}^{n} \varphi\!\left(\dfrac{k}{n}\right)'
-            note: "S_n reconnue comme somme de Riemann aux points droits, de pas 1/n."
+            note: "$S_{n}$ reconnue comme somme de Riemann aux points droits, de pas 1/n."
           - math: 'F^{-1} \text{ continue sur } [0,\beta] \ (\text{réciproque de bijection continue}), \quad u \mapsto u\beta \text{ continue} \implies \varphi \text{ continue sur } [0,1]'
             note: "Hypothèse de continuité du théorème des sommes de Riemann, vérifiée par composition."
           - math: 'S_n \xrightarrow[n\to+\infty]{} \int_0^1 \varphi(u)\,du = \int_0^1 F^{-1}(u\beta)\,du \quad (\text{sommes de Riemann, hors socle, programme SM})'
-            note: "Application du théorème des sommes de Riemann à phi, continue sur [0,1]."
+            note: "Application du théorème des sommes de Riemann à φ, continue sur [0,1]."
           - math: 't = u\beta,\ dt = \beta\,du \implies \int_0^1 F^{-1}(u\beta)\,du = \dfrac1\beta\int_0^\beta F^{-1}(t)\,dt = \ell'
-            note: "Changement de variable linéaire t = u fois beta pour retomber sur la forme demandée."
+            note: "Changement de variable linéaire t = u fois β pour retomber sur la forme demandée."
       - id: q2b
         stem: |-
           **2- b)** (0,5 pt) Montrer que $\ell = \dfrac{1}{\beta}\displaystyle\int_0^1 u\,e^{u^2}\,du$
@@ -1208,7 +1208,7 @@ entries:
           - math: 'u = F^{-1}(t) \iff t = F(u) \implies dt = F^{\prime}(u)\,du = e^{u^2}\,du'
             note: "Différentiation de t = F(u), licite car F dérivable de dérivée connue."
           - math: 't=0 \implies u = F^{-1}(0) = 0 \ (\text{car } F(0)=0), \qquad t=\beta \implies u = F^{-1}(\beta) = 1 \ (\text{car } F(1)=\beta)'
-            note: "Bornes transportées via F(0)=0 et F(1)=beta, établies à la question 1-b."
+            note: "Bornes transportées via F(0)=0 et F(1)=β, établies à la question 1-b."
           - math: '\int_0^\beta F^{-1}(t)\,dt = \int_0^1 u\,e^{u^2}\,du \implies \boxed{\ell = \dfrac1\beta\int_0^1 u\,e^{u^2}\,du}'
             note: "Substitution complète : intégrande, différentielle et bornes tous transportés."
       - id: q2c

@@ -2685,7 +2685,7 @@ coverage_summary:
       attributes_to:
         - mc.physics.rlc_serie.energie-consommee-non-conservee
         - mc.physics.rlc_serie.confusion-roles-C-L-stockage
-      note: "M2↔M7: 'E = 0 when u_C = 0' combines the energy-consumed belief (M2) with the failure to see that E_L holds all energy when E_C = 0 (M7)."
+      note: "M2↔M7: 'E = 0 when $u_{C}$ = 0' combines the energy-consumed belief (M2) with the failure to see that $E_{L}$ holds all energy when $E_{C}$ = 0 (M7)."
 
     - item: RLC-M7-3
       choice: D

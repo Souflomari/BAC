@@ -147,7 +147,7 @@ entries:
           Le piège nommé de cette question. Mettre $J_\Delta$ dans le terme de rappel, ou $C$ dans le terme cinétique — les deux réservoirs suivent une règle stricte (chapitre 7) : l'inertie ($J_\Delta$) ne vit jamais dans $E_p$, le rappel ($C$) ne vit jamais dans $E_c$. C'est exactement le même partage que pour le ressort ($m$ dans $E_c$, $k$ dans $E_{pe}$), habillé en rotation.
         steps:
           - math: 'E_c = \frac{1}{2}J_\Delta\,\dot\theta^2 \qquad E_{p,torsion} = \frac{1}{2}C\,\theta^2'
-            note: "Les deux réservoirs (chapitre 7) : inertie de rotation dans E_c, raideur du fil dans E_p."
+            note: "Les deux réservoirs (chapitre 7) : inertie de rotation dans $E_{c}$, raideur du fil dans $E_{p}$."
           - math: '\boxed{E_m = \frac{1}{2}J_\Delta\,\dot\theta^2 + \frac{1}{2}C\,\theta^2}'
             note: "Énergie mécanique du pendule de torsion."
       - id: q2
@@ -168,11 +168,11 @@ entries:
           Le piège nommé de cette question. Lire $E_m$ directement sur l'axe des ordonnées comme si le point $14$ (le dernier trait CHIFFRÉ) était le sommet : le sommet touche en réalité la ligne de grille suivante, non chiffrée, à $16\ \text{mJ}$ — il faut compter une maille de plus.
         steps:
           - math: 'E_m = E_C(\theta=0) = 16\ \text{mJ} = 1{,}6\times10^{-2}\ \text{J}'
-            note: "Sommet de la parabole, une maille au-dessus du 14 (chapitre 6, lecture d'un diagramme d'énergie, transposée à theta)."
+            note: "Sommet de la parabole, une maille au-dessus du 14 (chapitre 6, lecture d'un diagramme d'énergie, transposée à θ)."
           - math: 'E_m = \frac{1}{2}C\,\theta_m^2 \implies C = \frac{2\,E_m}{\theta_m^2}'
-            note: "Aux zéros de E_C (theta = +/- theta_m), toute l'énergie est potentielle de torsion (chapitre 7)."
+            note: "Aux zéros de $E_{C}$ (θ = +/- $θ_{m}$), toute l'énergie est potentielle de torsion (chapitre 7)."
           - math: 'C = \frac{2\times1{,}6\times10^{-2}}{0{,}8^2} = \frac{3{,}2\times10^{-2}}{0{,}64}'
-            note: "theta_m = 0,8 rad (énoncé)."
+            note: "$θ_{m}$ = 0,8 rad (énoncé)."
           - math: '\boxed{C \approx 0{,}05\ \text{N.m.rad}^{-1}}'
             note: "Constante de torsion du fil en acier."
       - id: q3
@@ -191,9 +191,9 @@ entries:
           Le piège nommé de cette question. Réutiliser $\theta_m$ au lieu de $\dot\theta_{max}$ dans la formule de $E_c$, ou l'inverse à la question 2 : les deux questions sont symétriques (l'une exploite le sommet en $E_C$, l'autre les zéros), mais chacune n'utilise qu'UNE seule des deux grandeurs extrêmes — jamais les deux à la fois dans la même expression.
         steps:
           - math: 'E_m = \frac{1}{2}J_\Delta\,\dot\theta_{max}^2 \implies J_\Delta = \frac{2\,E_m}{\dot\theta_{max}^2}'
-            note: "À theta=0, E_p,torsion=0 : toute l'énergie mécanique est cinétique (chapitre 7), même E_m qu'à la question 2."
+            note: "À θ=0, $E_{p}$,torsion=0 : toute l'énergie mécanique est cinétique (chapitre 7), même $E_{m}$ qu'à la question 2."
           - math: 'J_\Delta = \frac{2\times1{,}6\times10^{-2}}{2{,}31^2} = \frac{3{,}2\times10^{-2}}{5{,}336}'
-            note: "theta_dot_max = 2,31 rad/s (énoncé)."
+            note: "La vitesse angulaire maximale vaut 2,31 rad/s (énoncé)."
           - math: '\boxed{J_\Delta \approx 6{,}0\times10^{-3}\ \text{kg.m}^2}'
             note: "Moment d'inertie de la tige."
 
@@ -350,11 +350,11 @@ entries:
           Le piège nommé de cette question. Lire le sommet à $1{,}2\ \text{mJ}$ (six carreaux) au lieu de $1{,}6$ (huit) : le comptage des carreaux est LA lecture porteuse de tout l'exercice — le sommet de (a) est posé sur la ligne majeure, huit carreaux de $0{,}2\ \text{mJ}$ au-dessus de l'axe, et deux recoupements le verrouillent : la courbe (b) atteint la même hauteur à $\pm\theta_m$, et le croisement des deux courbes est à mi-hauteur ($0{,}8\ \text{mJ}$). Une lecture à $1{,}2$ serait incompatible avec ce croisement.
         steps:
           - math: 'E_m = E_C(\theta=0) = 1{,}6\ \text{mJ}'
-            note: "Sommet de (a), huit carreaux de 0,2 mJ — confirmé par le croisement des courbes à E_m/2 = 0,8 mJ."
+            note: "Sommet de (a), huit carreaux de 0,2 mJ — confirmé par le croisement des courbes à $E_{m}$/2 = 0,8 mJ."
           - math: 'E_m = \frac{1}{2}C\,\theta_m^2 \implies C = \frac{2\,E_m}{\theta_m^2}'
             note: "Aux élongations extrêmes, toute l'énergie est potentielle de torsion (chapitre 7)."
           - math: 'C = \frac{2\times1{,}6\times10^{-3}}{0{,}16}'
-            note: "theta_m = 0,4 rad (énoncé)."
+            note: "$θ_{m}$ = 0,4 rad (énoncé)."
           - math: '\boxed{C = 0{,}02\ \text{N.m.rad}^{-1}}'
             note: "Constante de torsion du fil."
       - id: q3
@@ -378,13 +378,13 @@ entries:
           Le piège nommé de cette question. Mélanger les deux réservoirs : à $\theta_1 = 0{,}2\ \text{rad}$, le pendule N'EST NI à l'équilibre ni à l'élongation maximale — il faut soustraire l'énergie potentielle du moment ($4\times10^{-4}\ \text{J}$) avant d'inverser $\frac{1}{2}J_\Delta\dot\theta^2$. Utiliser $E_m$ entière donnerait $|\dot\theta| \approx 1{,}15\ \text{rad.s}^{-1}$, faux.
         steps:
           - math: 'E_C(\theta_1) = E_m - \frac{1}{2}C\,\theta_1^2 = 1{,}6\times10^{-3} - 4\times10^{-4} = 1{,}2\times10^{-3}\ \text{J}'
-            note: "Conservation de E_m (chapitre 7) ; lisible aussi directement sur la courbe (a) à theta = 0,2 rad."
+            note: "Conservation de $E_{m}$ (chapitre 7) ; lisible aussi directement sur la courbe (a) à θ = 0,2 rad."
           - math: 'E_C = \frac{1}{2}J_\Delta\,\dot\theta^2 \implies |\dot\theta| = \sqrt{\frac{2\,E_C}{J_\Delta}}'
-            note: "Énergie cinétique de rotation (leçon Rotation autour d'un axe fixe) : J_Delta joue le rôle de la masse."
+            note: "Énergie cinétique de rotation (leçon Rotation autour d'un axe fixe) : $J_{Δ}$ joue le rôle de la masse."
           - math: '|\dot\theta| = \sqrt{\frac{2\times1{,}2\times10^{-3}}{2{,}4\times10^{-3}}} = \sqrt{1{,}0}'
-            note: "J_Delta = 2,4e-3 kg.m2 (énoncé)."
+            note: "$J_{Δ}$ = 2,4 × 10⁻³ kg.m2 (énoncé)."
           - math: '\boxed{|\dot\theta| = 1{,}0\ \text{rad.s}^{-1}}'
-            note: "Valeur exactement ronde : la lecture E_m = 1,6 mJ se confirme encore."
+            note: "Valeur exactement ronde : la lecture $E_{m}$ = 1,6 mJ se confirme encore."
       - id: q4
         stem: |-
           **4-** (0,75 pt) Calculer le travail du couple de torsion $W_C$ lorsque l'oscillateur passe de la position d'équilibre repérée par l'abscisse angulaire $\theta = 0$, à la position repérée par l'abscisse angulaire $\theta_1$.
@@ -402,6 +402,6 @@ entries:
           - math: 'W_C(0 \to \theta_1) = -\Delta E_{p,torsion} = -\left(\frac{1}{2}C\,\theta_1^2 - 0\right)'
             note: "Travail d'une force conservative = moins la variation de son énergie potentielle (même geste que le poids, chapitre 4)."
           - math: 'W_C = -\frac{1}{2}\times0{,}02\times(0{,}2)^2'
-            note: "C = 0,02 N.m/rad (question 2), theta_1 = 0,2 rad, départ à theta = 0 (E_p nulle)."
+            note: "C = 0,02 N.m/rad (question 2), $θ_{1}$ = 0,2 rad, départ à θ = 0 ($E_{p}$ nulle)."
           - math: '\boxed{W_C = -4\times10^{-4}\ \text{J}}'
             note: "Travail résistant (la barre s'écarte de l'équilibre) = l'énergie perdue par le réservoir cinétique entre les questions 2 et 3."

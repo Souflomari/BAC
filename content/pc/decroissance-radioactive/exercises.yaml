@@ -75,7 +75,7 @@ exercises:
           - math: 't_{1/2} = \frac{\ln 2}{\lambda} \implies \lambda = \frac{\ln 2}{t_{1/2}}'
             note: "On inverse la relation demi-vie ↔ constante radioactive du chapitre 5."
           - math: '\lambda = \frac{\ln 2}{88} \approx \frac{0{,}693}{88} \approx 7{,}88\times10^{-3}\ \text{ans}^{-1}'
-            note: "Application numérique avec t_1/2 ≈ 88 ans : on retrouve bien la valeur annoncée."
+            note: "Application numérique avec $t_{1}$/2 ≈ 88 ans : on retrouve bien la valeur annoncée."
       - id: q4
         stem: |-
           **(0,5 pt)** Trouver le nombre $N_0$ de noyaux de plutonium 238 présents à $t = 0$ dans le stimulateur.
@@ -87,7 +87,7 @@ exercises:
           - math: '\lambda = \frac{7{,}88\times10^{-3}}{365\times24\times3600} \approx 2{,}50\times10^{-10}\ \text{s}^{-1}'
             note: "Conversion de λ en s⁻¹ : le becquerel est une désintégration par seconde."
           - math: 'N_0 = \frac{10^{11}}{2{,}50\times10^{-10}} \approx 4{,}0\times10^{20}\ \text{noyaux}'
-            note: "Application numérique avec a_0 ≈ 10¹¹ Bq lu à l'origine sur la courbe."
+            note: "Application numérique avec $a_{0}$ ≈ 10¹¹ Bq lu à l'origine sur la courbe."
       - id: q5
         part: "Partie III — Durée de fonctionnement efficace"
         stem: |-
@@ -98,7 +98,7 @@ exercises:
           - math: 'N_0 - N(t) \leq 0{,}30\,N_0 \iff N(t) \geq 0{,}70\,N_0'
             note: "Traduction de la condition : pas plus de 30 % désintégrés, donc au moins 70 % restants."
           - math: '0{,}70 = e^{-\lambda t_{max}} \implies t_{max} = \frac{1}{\lambda}\ln\!\left(\frac{1}{0{,}70}\right)'
-            note: "À la limite N(t_max) = 0,70 N_0 ; on isole le temps par le logarithme (méthode du chapitre 6)."
+            note: "À la limite N($t_{\\mathrm{max}}$) = 0,70 $N_{0}$ ; on isole le temps par le logarithme (méthode du chapitre 6)."
           - math: 't_{max} = \frac{\ln(1{,}43)}{7{,}88\times10^{-3}} \approx \frac{0{,}357}{7{,}88\times10^{-3}} \approx 45\ \text{ans}'
             note: "Application numérique avec λ en ans⁻¹ : le résultat sort directement en années."
 
@@ -155,7 +155,7 @@ exercises:
           - math: '\lambda = \frac{\ln 2}{t_{1/2}} = \frac{\ln 2}{8}'
             note: "On inverse la relation demi-vie ↔ constante radioactive."
           - math: '\lambda \approx \frac{0{,}693}{8} \approx 8{,}66\times10^{-2}\ \text{jour}^{-1}'
-            note: "Application numérique : λ en jour⁻¹ (même unité de temps que t_1/2)."
+            note: "Application numérique : λ en jour⁻¹ (même unité de temps que $t_{1}$/2)."
       - id: q4
         stem: |-
           Déterminer le nombre $N_0$ de noyaux d'iode 131 présents à $t = 0$ dans l'échantillon.
@@ -167,7 +167,7 @@ exercises:
           - math: '\lambda = \frac{8{,}66\times10^{-2}}{86\,400} \approx 1{,}00\times10^{-6}\ \text{s}^{-1}'
             note: "Conversion de λ en s⁻¹ : le becquerel est une désintégration par seconde."
           - math: 'N_0 = \frac{4{,}0\times10^{8}}{1{,}00\times10^{-6}} \approx 4{,}0\times10^{14}\ \text{noyaux}'
-            note: "Application numérique avec A_0 = 4,0 × 10⁸ Bq."
+            note: "Application numérique avec $A_{0}$ = 4,0 × 10⁸ Bq."
       - id: q5
         stem: |-
           Au bout de combien de jours l'activité de l'échantillon sera-t-elle tombée à $5\ \%$ de sa valeur initiale $A_0$ ?

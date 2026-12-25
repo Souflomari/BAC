@@ -117,7 +117,7 @@ entries:
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $g'(x) = \dfrac{\sqrt{x} - 1}{x}$
         reasoning: |-
-          Cette question mobilise le calcul de dérivée — un outil du chapitre dérivabilité (« Dérivabilité et étude des fonctions »), en dehors du corps des chapitres 2 à 7 de cette leçon, qui ne traite que limites, continuité et TVI. On admet ici les deux dérivées usuelles : celle de $x\mapsto 2\sqrt{x}$ vaut $\dfrac{1}{\sqrt{x}}$, celle de $x\mapsto -\ln x$ vaut $-\dfrac{1}{x}$ (et la dérivée de la constante $-2$ est nulle). Il ne reste qu'à mettre les deux termes obtenus au même dénominateur $x$ pour retomber exactement sur la forme demandée.
+          Cette question mobilise le calcul de dérivée — un outil du chapitre dérivabilité (« Dérivabilité et étude des fonctions »). On admet ici les deux dérivées usuelles : celle de $x\mapsto 2\sqrt{x}$ vaut $\dfrac{1}{\sqrt{x}}$, celle de $x\mapsto -\ln x$ vaut $-\dfrac{1}{x}$ (et la dérivée de la constante $-2$ est nulle). Il ne reste qu'à mettre les deux termes obtenus au même dénominateur $x$ pour retomber exactement sur la forme demandée.
         steps:
           - math: 'g''(x) = \dfrac{1}{\sqrt{x}} - \dfrac{1}{x}'
             note: "Dérivée terme à terme : dérivée de 2 racine de x égale 1 sur racine de x, dérivée de la constante -2 est nulle, dérivée de moins ln x est moins 1 sur x."
@@ -130,14 +130,14 @@ entries:
         stem: |-
           **(0,5 pt)** Montrer que $g$ est croissante sur $[1,+\infty[$
         reasoning: |-
-          Toujours hors du corps des chapitres 2 à 7 (chapitre dérivabilité) : le sens de variation se lit sur le signe de la dérivée trouvée à la question précédente. Sur $[1,+\infty[$, le numérateur $\sqrt{x}-1$ est positif ou nul (la racine carrée est croissante et vaut $1$ en $x=1$) et le dénominateur $x$ est strictement positif : le quotient est donc positif ou nul, ce qui signe la croissance de $g$.
+          Toujours avec la leçon sur la dérivabilité : le sens de variation se lit sur le signe de la dérivée trouvée à la question précédente. Sur $[1,+\infty[$, le numérateur $\sqrt{x}-1$ est positif ou nul (la racine carrée est croissante et vaut $1$ en $x=1$) et le dénominateur $x$ est strictement positif : le quotient est donc positif ou nul, ce qui signe la croissance de $g$.
         steps:
           - math: 'x \ge 1 \implies \sqrt{x} \ge 1 \implies \sqrt{x}-1 \ge 0'
             note: "La racine carrée est croissante : x supérieur ou égal à 1 entraîne racine de x supérieure ou égale à 1."
           - math: 'x \ge 1 \implies x > 0'
             note: "Le dénominateur x est strictement positif sur [1, plus l'infini[."
           - math: 'g''(x) = \dfrac{\sqrt{x}-1}{x} \ge 0 \ \text{sur}\ [1,+\infty[ \implies g \ \text{croissante sur}\ [1,+\infty['
-            note: "Numérateur positif ou nul, dénominateur strictement positif : le quotient est positif ou nul, donc g est croissante (règle du signe de la dérivée, hors du corps de cette leçon)."
+            note: "Numérateur positif ou nul, dénominateur strictement positif : le quotient est positif ou nul, donc g est croissante (règle du signe de la dérivée, dans une autre leçon)."
       - id: q1c
         numero: "1-c"
         stem: |-
@@ -179,7 +179,7 @@ entries:
         stem: |-
           **(0,75 pt)** Montrer que la fonction $G : x \mapsto x\left(-1 + \dfrac{4}{3}\sqrt{x} - \ln x\right)$ est une primitive de $g$ sur $]0,+\infty[$
         reasoning: |-
-          Vérifier qu'une fonction $G$ est une primitive de $g$ revient à dériver $G$ et à retrouver exactement $g$ — un exercice de dérivation (chapitre dérivabilité, hors du corps des chapitres 2 à 7 de cette leçon) suivi d'une identification. On développe d'abord $G$ pour dériver terme à terme plus facilement, puis on dérive chaque morceau séparément (la dérivée de $x\ln x$ demandant la règle du produit) avant de recombiner et comparer à $g(x) = 2\sqrt{x}-2-\ln x$.
+          Vérifier qu'une fonction $G$ est une primitive de $g$ revient à dériver $G$ et à retrouver exactement $g$ — un exercice de dérivation (chapitre dérivabilité, dans une autre leçon) suivi d'une identification. On développe d'abord $G$ pour dériver terme à terme plus facilement, puis on dérive chaque morceau séparément (la dérivée de $x\ln x$ demandant la règle du produit) avant de recombiner et comparer à $g(x) = 2\sqrt{x}-2-\ln x$.
         steps:
           - math: 'G(x) = x\left(-1+\dfrac{4}{3}\sqrt{x}-\ln x\right) = -x+\dfrac{4}{3}x^{3/2}-x\ln x'
             note: "On développe G en distribuant x : x fois racine de x devient x puissance trois demis."
@@ -194,7 +194,7 @@ entries:
         stem: |-
           **(0,75 pt)** Calculer l'intégrale $\displaystyle\int_1^4 g(x)\,dx$
         reasoning: |-
-          Une fois la primitive $G$ établie, le calcul de l'intégrale est immédiat par le théorème fondamental du calcul intégral — $\displaystyle\int_a^b g(x)\,dx = G(b)-G(a)$ — un résultat du chapitre « Calcul intégral », également hors du corps des chapitres 2 à 7 de cette leçon. Le travail se réduit alors à deux évaluations numériques de $G$, en $4$ puis en $1$, et à leur différence.
+          Une fois la primitive $G$ établie, le calcul de l'intégrale est immédiat par le théorème fondamental du calcul intégral — $\displaystyle\int_a^b g(x)\,dx = G(b)-G(a)$ — un résultat du chapitre « Calcul intégral », dans une autre leçon. Le travail se réduit alors à deux évaluations numériques de $G$, en $4$ puis en $1$, et à leur différence.
         steps:
           - math: '\displaystyle\int_1^4 g(x)\,dx = G(4)-G(1)'
             note: "G est une primitive de g (question précédente) : l'intégrale se calcule directement par différence des valeurs de G aux bornes (chapitre calcul intégral)."
@@ -240,7 +240,7 @@ entries:
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{R}$ l'équation : $e^{2x} - 4e^x + 3 = 0$
         reasoning: |-
-          L'équation mélange $e^{2x}$ et $e^x$ : le réflexe est de reconnaître un trinôme du second degré déguisé, en posant $t=e^x$ (toujours strictement positif — propriété de la fonction exponentielle, chapitre « Fonction exponentielle », en dehors du corps des chapitres 2 à 7 de cette leçon). Comme $e^{2x}=(e^x)^2=t^2$, l'équation devient $t^2-4t+3=0$, un trinôme ordinaire qu'on factorise en $(t-1)(t-3)$. Reste à revenir à $x$ : $e^x=t$ s'inverse par $x=\ln t$, l'exponentielle étant une bijection strictement croissante de $\mathbb{R}$ sur $]0,+\infty[$.
+          L'équation mélange $e^{2x}$ et $e^x$ : le réflexe est de reconnaître un trinôme du second degré déguisé, en posant $t=e^x$ (toujours strictement positif — propriété de la fonction exponentielle, chapitre « Fonction exponentielle », dans une autre leçon). Comme $e^{2x}=(e^x)^2=t^2$, l'équation devient $t^2-4t+3=0$, un trinôme ordinaire qu'on factorise en $(t-1)(t-3)$. Reste à revenir à $x$ : $e^x=t$ s'inverse par $x=\ln t$, l'exponentielle étant une bijection strictement croissante de $\mathbb{R}$ sur $]0,+\infty[$.
         steps:
           - math: 't = e^x \quad (t>0)'
             note: "Changement de variable : on pose t égal e puissance x, toujours strictement positif."
@@ -251,7 +251,7 @@ entries:
           - math: '(t-1)(t-3) = 0 \iff t = 1 \ \text{ou}\ t = 3'
             note: "Un produit nul : au moins un des deux facteurs est nul."
           - math: 't=1 \iff e^x=1 \iff x=0, \qquad t=3 \iff e^x=3 \iff x=\ln 3'
-            note: "On revient à x avec e^x = t : l'exponentielle est bijective, ln inverse chaque valeur strictement positive."
+            note: "On revient à x avec $e^{x}$ = t : l'exponentielle est bijective, ln inverse chaque valeur strictement positive."
           - math: 'S = \{0\,;\ \ln 3\}'
             note: "Les deux solutions de l'équation."
       - id: q1b
@@ -259,14 +259,14 @@ entries:
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{R}$ l'inéquation : $e^{2x} - 4e^x + 3 \le 0$
         reasoning: |-
-          Même changement de variable $t=e^x$ qu'à la question précédente : le trinôme $t^2-4t+3$, factorisé $(t-1)(t-3)$, est négatif ou nul exactement entre ses deux racines, $1\le t\le 3$. Revenir à $x$ demande une précaution supplémentaire par rapport à l'équation : $e^x$ est **strictement croissante** (propriété de l'exponentielle, encore hors du corps des chapitres 2 à 7), donc appliquer $\ln$ aux trois membres de l'encadrement conserve le sens des inégalités — aucune inversion du sens, contrairement à ce qui se passerait avec une fonction décroissante.
+          Même changement de variable $t=e^x$ qu'à la question précédente : le trinôme $t^2-4t+3$, factorisé $(t-1)(t-3)$, est négatif ou nul exactement entre ses deux racines, $1\le t\le 3$. Revenir à $x$ demande une précaution supplémentaire par rapport à l'équation : $e^x$ est **strictement croissante** (propriété de l'exponentielle, dans une autre leçon), donc appliquer $\ln$ aux trois membres de l'encadrement conserve le sens des inégalités — aucune inversion du sens, contrairement à ce qui se passerait avec une fonction décroissante.
         steps:
           - math: 'e^{2x}-4e^x+3\le 0 \iff t^2-4t+3\le 0 \iff (t-1)(t-3)\le 0'
-            note: "Même changement de variable t = e^x qu'à la question précédente."
+            note: "Même changement de variable t = $e^{x}$ qu'à la question précédente."
           - math: '(t-1)(t-3)\le 0 \iff 1\le t\le 3'
             note: "Un trinôme du second degré à coefficient dominant positif est négatif ou nul entre ses deux racines."
           - math: '1\le e^x\le 3'
-            note: "On revient à x avec t = e^x."
+            note: "On revient à x avec t = $e^{x}$."
           - math: '1\le e^x\le 3 \iff \ln 1\le x\le \ln 3 \iff 0\le x\le \ln 3'
             note: "L'exponentielle est strictement croissante : elle conserve l'ordre des inégalités, donc on passe au logarithme sans rien inverser."
           - math: 'S = [0,\ \ln 3]'

@@ -209,7 +209,7 @@ entries:
           - math: 'I_{max} = 100\ \text{mA} = 0{,}1\ \text{A}'
             note: "Palier de (C1) : intensité en régime permanent."
           - math: 'r = \dfrac{u_L(\text{perm})}{I_{max}} = \dfrac{1}{0{,}1}'
-            note: "On isole r, avec le palier de (C2) pour u_L en régime permanent."
+            note: "On isole r, avec le palier de (C2) pour $u_{L}$ en régime permanent."
           - math: '\boxed{r = 10\ \Omega}'
             note: "Palier de (C2) au voisinage de 1 V."
       - id: q3
@@ -222,9 +222,9 @@ entries:
           - math: '\tau = \dfrac{L}{R+r}'
             note: "La constante de temps est l'inverse du coefficient de i, quand le coefficient de di/dt vaut 1 (chapitre 3)."
           - math: '\tau = 0{,}01\ \text{s}'
-            note: "Tangente (T) à l'origine : coupe l'asymptote i = I_max à t = 0,01 s (méthode du chapitre 4)."
+            note: "Tangente (T) à l'origine : coupe l'asymptote i = $I_{\\mathrm{max}}$ à t = 0,01 s (méthode du chapitre 4)."
           - math: 'L = \tau\,(R+r) = 0{,}01\times(90+10)'
-            note: "On isole L ; R = 90 Ohm donnée, r = 10 Ohm question 2."
+            note: "On isole L ; R = 90 Ω donnée, r = 10 Ω question 2."
           - math: '\boxed{L = 1\ \text{H}}'
             note: "La valeur L = 1 H est bien vérifiée."
 
@@ -541,13 +541,13 @@ entries:
           **Le piège de cette question.** Multiplier par $R$ SEULEMENT certains termes de l'équation, ce qui laisse des fractions incohérentes et empêche de retrouver exactement la forme imposée. Deuxième piège, plus profond : écrire $i = \dfrac{E}{R}$ (la valeur de RÉGIME PERMANENT) au lieu de $i=\dfrac{u_R}{R}$ (la loi d'Ohm, valable à CHAQUE instant) — la première est une valeur particulière, la seconde est la relation instantanée dont on a besoin ici.
         steps:
           - math: 'E = u_R + u_{bobine} \qquad \text{avec} \qquad u_{bobine} = r\,i + L_0\,\frac{di}{dt}, \quad i = \frac{u_R}{R}'
-            note: "Loi des mailles (chapitre 3) ; relation caractéristique de la bobine (chapitre 2) ; conversion i = u_R/R (loi d'Ohm)."
+            note: "Loi des mailles (chapitre 3) ; relation caractéristique de la bobine (chapitre 2) ; conversion i = $u_{R}$/R (loi d'Ohm)."
           - math: 'E = u_R + r\,\frac{u_R}{R} + \frac{L_0}{R}\,\frac{du_R}{dt}'
-            note: "On reporte i = u_R/R partout, y compris dans la dérivée."
+            note: "On reporte i = $u_{R}$/R partout, y compris dans la dérivée."
           - math: 'ER = (R+r)\,u_R + L_0\,\frac{du_R}{dt}'
             note: "On multiplie toute l'équation par R pour effacer les fractions."
           - math: '\boxed{\frac{du_R}{dt} + \frac{R+r}{L_0}\,u_R = \frac{ER}{L_0}}'
-            note: "On divise par L0 : exactement la forme demandée."
+            note: "On divise par L₀ : exactement la forme demandée."
       - id: q3
         stem: |-
           **1.3.** (0,25 pt) Déterminer graphiquement la tension $U_0$ aux bornes du conducteur ohmique quand le régime permanent est atteint.
@@ -580,9 +580,9 @@ entries:
           **Le piège de cette question.** $r$ est ici la DIFFÉRENCE de deux nombres proches, $500$ et $490$ : une petite erreur de lecture sur $U_0$ se transforme en grosse erreur relative sur $r$. Lire $U_0=10\ \text{V}$ au lieu de $9{,}8\ \text{V}$ (le piège de la question précédente) donne $R+r=\frac{4900}{10}=490=R$, donc $r=0$ — la bobine deviendrait, à tort, parfaite.
         steps:
           - math: '\frac{du_R}{dt} = 0 \implies R+r = \frac{ER}{U_0}'
-            note: "Régime permanent (chapitre 3, traduit en u_R) : le terme dérivé de l'équation de la question 1.2 s'annule."
+            note: "Régime permanent (chapitre 3, traduit en $u_{R}$) : le terme dérivé de l'équation de la question 1.2 s'annule."
           - math: 'R+r = \frac{10\times490}{9{,}8} = \frac{4900}{9{,}8}'
-            note: "Application numérique : E = 10 V, R = 490 Ohm, U0 = 9,8 V (question 1.3)."
+            note: "Application numérique : E = 10 V, R = 490 Ω, U₀ = 9,8 V (question 1.3)."
           - math: 'R+r = 500\ \Omega \implies r = 500 - 490'
             note: "On isole r."
           - math: '\boxed{r = 10\ \Omega}'
@@ -612,7 +612,7 @@ entries:
           - math: '\tau \approx 1{,}0\ \text{ms} = 1{,}0\times10^{-3}\ \text{s}'
             note: "Tangente (T) à l'origine : coupe le niveau du palier à t = 1,0 ms (méthode du chapitre 4)."
           - math: 'L_0 = \tau\,(R+r) = 1{,}0\times10^{-3}\times500'
-            note: "tau = L0/(R+r) (chapitre 4), avec R+r = 500 Ohm (question 1.4)."
+            note: "τ = L₀/(R+r) (chapitre 4), avec R+r = 500 Ω (question 1.4)."
           - math: '\boxed{L_0 = 0{,}5\ \text{H}}'
             note: "Valeur vérifiée, conforme à l'énoncé."
       - id: q6
@@ -715,7 +715,7 @@ entries:
           - math: 'A + B\,e^{-t/\tau} = I_{max} - I_{max}\,e^{-t/\tau} \implies A = I_{max},\ B = -I_{max}'
             note: "Identification terme à terme avec la forme donnée par l'énoncé."
           - math: '\boxed{A = \dfrac{E}{R} \qquad B = -\dfrac{E}{R}}'
-            note: "Avec I_max = E/R (chapitre 3)."
+            note: "Avec $I_{\\mathrm{max}}$ = E/R (chapitre 3)."
       - id: q2b
         stem: |-
           **(0,5 pt)** **1-2-2.** Montrer que $L = 1\ \text{H}$.
@@ -725,13 +725,13 @@ entries:
           - math: 'I_0 = 5\times 9{,}6 = 48\ \text{mA} = 0{,}048\ \text{A}'
             note: "Lecture du palier sur la figure 2 : 5 divisions, 1 division = 9,6 mA."
           - math: 'R = \dfrac{E}{I_0} = \dfrac{24}{0{,}048}'
-            note: "Régime permanent (chapitre 2) : E = R I_0, la bobine étant de résistance négligeable."
+            note: "Régime permanent (chapitre 2) : E = R $I_{0}$, la bobine étant de résistance négligeable."
           - math: '\boxed{R = 500\ \Omega}'
             note: "Application numérique."
           - math: '\tau \approx 2{,}0\ \text{ms}'
             note: "Tangente (T) à l'origine : coupe le palier au premier trait chiffré de la figure 2 (méthode du chapitre 4)."
           - math: 'L = R\,\tau = 500\times 2\times10^{-3}'
-            note: "On isole L à partir de tau = L/R (chapitre 4)."
+            note: "On isole L à partir de τ = L/R (chapitre 4)."
           - math: '\boxed{L = 1\ \text{H}}'
             note: "Exactement la valeur demandée."
       - id: q3
@@ -745,9 +745,9 @@ entries:
           - math: '\dfrac{di}{dt} = \dfrac{I_{max}}{\tau}\,e^{-t/\tau}'
             note: "Dérivée de i(t), calculée au chapitre 3."
           - math: 'u_L(t) = \dfrac{L}{\tau}\,I_{max}\,e^{-t/\tau} = R\,I_{max}\,e^{-t/\tau} = E\,e^{-t/\tau}'
-            note: "L/tau = R (chapitre 4) et R I_max = E (régime permanent)."
+            note: "L/τ = R (chapitre 4) et R $I_{\\mathrm{max}}$ = E (régime permanent)."
           - math: '\boxed{u_L(t) = 24\,e^{-500\,t}\ \text{V} \qquad (t\ \text{en s})}'
-            note: "Avec E = 24 V et 1/tau = 1/0,002 = 500 par seconde."
+            note: "Avec E = 24 V et 1/τ = 1/0,002 = 500 par seconde."
 
   # ── bk-2024-n-x4 — 2024 N, Exercice 4 (Partie 2) : graphe di/dt en fonction de i ──
   - id: bk-2024-n-x4
@@ -811,7 +811,7 @@ entries:
           - math: 'E = u_{R_1} + u_{bobine}'
             note: "Loi d'additivité des tensions = loi des mailles sur la maille série (chapitre 3)."
           - math: 'u_{R_1} = R_1\,i \qquad u_{bobine} = r\,i + L\dfrac{di}{dt}'
-            note: "Loi d'Ohm pour R1 ; relation caractéristique de la bobine, avec sa résistance interne r (chapitre 2)."
+            note: "Loi d'Ohm pour $R_1$ ; relation caractéristique de la bobine, avec sa résistance interne r (chapitre 2)."
           - math: 'E = R_1\,i + r\,i + L\dfrac{di}{dt} = (R_1+r)\,i + L\dfrac{di}{dt}'
             note: "On regroupe les deux termes résistifs (chapitre 3)."
           - math: '\boxed{\dfrac{di}{dt} = -\dfrac{R_1+r}{L}\,i + \dfrac{E}{L}}'
@@ -851,7 +851,7 @@ entries:
           - math: '\boxed{R_1+r = 1000\ \Omega}'
             note: "Résistance totale du circuit."
           - math: '\tau = \dfrac{L}{R_1+r} = \dfrac{2\times10^{-3}}{1000}'
-            note: "tau = L/R du chapitre 4, avec L de la question 2-2-1."
+            note: "τ = L/R du chapitre 4, avec L de la question 2-2-1."
           - math: '\boxed{\tau = 2\times10^{-6}\ \text{s} = 2\ \mu\text{s}}'
             note: "Constante de temps du circuit."
 
@@ -1021,9 +1021,9 @@ entries:
           **Le piège de cette question.** Garder, par réflexe, un terme $r\,i$ pour la bobine — la relation générale du chapitre 2 porte $ri+L\,di/dt$ ; ici l'énoncé précise que la bobine a une résistance négligeable, donc $r=0$ et ce terme disparaît. L'introduire quand même changerait la forme de l'équation et empêcherait de retrouver exactement celle imposée par l'énoncé.
         steps:
           - math: 'E = u_R + u_{bobine} \qquad \text{avec} \qquad u_{bobine} = L\,\frac{di}{dt}, \quad i = \frac{u_R}{R}'
-            note: "Loi des mailles (chapitre 3) ; bobine de résistance négligeable, pas de terme r i (chapitre 2) ; conversion i = u_R/R (loi d'Ohm)."
+            note: "Loi des mailles (chapitre 3) ; bobine de résistance négligeable, pas de terme r i (chapitre 2) ; conversion i = $u_{R}$/R (loi d'Ohm)."
           - math: 'E = u_R + \frac{L}{R}\frac{du_R}{dt}'
-            note: "On reporte i = u_R/R dans la dérivée."
+            note: "On reporte i = $u_{R}$/R dans la dérivée."
           - math: 'ER = R\,u_R + L\,\frac{du_R}{dt}'
             note: "On multiplie toute l'équation par R pour effacer la fraction."
           - math: '\boxed{\frac{du_R}{dt} + \frac{R}{L}\,u_R = \frac{RE}{L}}'
@@ -1053,7 +1053,7 @@ entries:
           - math: '\tau \approx 1{,}0\ \text{ms} = 1{,}0\times10^{-3}\ \text{s}'
             note: "Tangente (T) à l'origine : coupe le palier au premier trait vertical (méthode du chapitre 4)."
           - math: '0{,}63\times10 = 6{,}3\ \text{V} \quad \text{a } t=1{,}00\ \text{ms}'
-            note: "Contrôle croisé par la méthode des 63% (chapitre 4) : même tau."
+            note: "Contrôle croisé par la méthode des 63% (chapitre 4) : même τ."
           - math: 'I_0 = \frac{u_{R,max}}{R} = \frac{10}{100}'
             note: "Loi d'Ohm sur le palier de la figure 2 (pas de 1,25 V/division, pas 2,5)."
           - math: '\boxed{I_0 = 0{,}1\ \text{A} = 100\ \text{mA}}'
@@ -1073,9 +1073,9 @@ entries:
           **Le piège de cette question.** Reprendre par réflexe $\tau=L/(R+r)$ (la forme générale du chapitre 4 avec une bobine résistive) au lieu de $\tau=L/R$ : ici $r$ est négligeable, l'introduire ferait dépendre $L$ d'une résistance interne qui n'existe pas dans cet énoncé et fausserait le résultat.
         steps:
           - math: '\tau = \frac{L}{R} \implies L = \tau R'
-            note: "tau = L/R (chapitre 4), sans terme r puisque la bobine a une résistance négligeable ici."
+            note: "τ = L/R (chapitre 4), sans terme r puisque la bobine a une résistance négligeable ici."
           - math: 'L = 1{,}0\times10^{-3}\times100'
-            note: "Application numérique : tau = 1,0 ms (question 1-2), R = 100 Ohm (donnée)."
+            note: "Application numérique : τ = 1,0 ms (question 1-2), R = 100 Ω (donnée)."
           - math: '\boxed{L = 0{,}10\ \text{H}}'
             note: "Valeur vérifiée, conforme à l'énoncé."
       - id: q4
@@ -1099,11 +1099,11 @@ entries:
           **Le piège de cette question.** Calculer $u_{bf}$ en oubliant que la question porte sur le régime PERMANENT, et reprendre par réflexe une valeur instantanée de $L\,di/dt$ prise ailleurs sur la courbe (par exemple à la pente à l'origine) — seule la valeur en régime permanent, où $di/dt=0$, est demandée ici, et elle est nulle. Deuxième piège, sur $E_m$ : utiliser $u_{R,max}=10\ \text{V}$ à la place de $I_0=0{,}1\ \text{A}$ dans $\frac12Li^2$ — l'énergie se calcule avec le COURANT, jamais directement avec une tension.
         steps:
           - math: '\frac{di}{dt}=0 \implies u_{bobine} = r\,i = 0 \quad (r \text{ négligeable})'
-            note: "Régime permanent (chapitre 3) : le terme inductif s'annule ; ici r = 0 donc u_bobine = 0."
+            note: "Régime permanent (chapitre 3) : le terme inductif s'annule ; ici r = 0 donc $u_{\\mathrm{bobine}}$ = 0."
           - math: '\boxed{u_{bf} = 0\ \text{V}}'
             note: "La bobine se comporte comme un simple fil en régime permanent."
           - math: 'E_m = \frac12 L I_0^2 = \frac12\times0{,}10\times(0{,}1)^2'
-            note: "Formule du chapitre 5 (notée E_L dans la leçon, E_m ici) ; I0 = 0,1 A de la question 1-2."
+            note: "Formule du chapitre 5 (notée $E_{L}$ dans la leçon, $E_{m}$ ici) ; I₀ = 0,1 A de la question 1-2."
           - math: '\boxed{E_m = 5\times10^{-4}\ \text{J} = 0{,}5\ \text{mJ}}'
             note: "Énergie emmagasinée dans la bobine en régime permanent."
       - id: q5
@@ -1145,7 +1145,7 @@ entries:
           - math: '\text{maille active a } t=0^+ : \text{ bobine} + \text{diode} + R_1 \quad (R \text{ hors circuit})'
             note: "Topologie de la figure 1 : K ouvert coupe la branche du générateur ET celle de R."
           - math: 'u_{R_1} = R_1\,i(0^+) = 1000\times0{,}1'
-            note: "Loi d'Ohm sur R1, avec i(0+) = 0,1 A (question 2-1)."
+            note: "Loi d'Ohm sur $R_1$, avec i(0+) = 0,1 A (question 2-1)."
           - math: '\boxed{u_{R_1} = 100\ \text{V}}'
             note: "Valeur vérifiée, conforme à l'énoncé."
       - id: q7
@@ -1165,11 +1165,11 @@ entries:
           **Le piège de cette question.** Répondre $u_{bo}=+100\ \text{V}$ en gardant le réflexe de l'établissement, où $u_{bobine}$ s'opposait à une tension $E$ elle-même positive. Ici il n'y a plus de générateur : c'est la bobine elle-même qui impose la tension, et seule la loi des mailles, appliquée à la maille réellement active, donne son signe de façon fiable — pas l'intuition.
         steps:
           - math: 'u_{bo} + u_{diode} + u_{R_1} = 0'
-            note: "Loi des mailles sur la maille bobine-diode-R1 (chapitre 3), sans générateur."
+            note: "Loi des mailles sur la maille bobine, diode, $R_1$ (chapitre 3), sans générateur."
           - math: 'u_{diode} = 0 \quad (\text{diode idéale, seuil nul, passante})'
             note: "Donnée de l'énoncé : diode idéale de tension seuil us = 0."
           - math: 'u_{bo} = -u_{R_1} = -100'
-            note: "u_R1 = 100 V (question 2-2)."
+            note: "$u_{R_1}$ = 100 V (question 2-2)."
           - math: '\boxed{u_{bo} = -100\ \text{V}}'
             note: "Tension négative : la bobine restitue l'énergie stockée, elle ne la reçoit plus."
       - id: q8
@@ -1199,7 +1199,7 @@ entries:
           - math: 'N_0 = \frac{1}{2\pi\sqrt{LC}} \quad \text{(résultat de la leçon Circuit RLC série, reenonce ici)}'
             note: "Fréquence propre d'un circuit LC idéal, admise comme connue (hors chapitres de cette leçon)."
           - math: 'LC = 0{,}10\times1\times10^{-6} = 1\times10^{-7}\ \text{s}^2'
-            note: "L = 0,10 H (question 1-3), C = 1 microF (donnée)."
+            note: "L = 0,10 H (question 1-3), C = 1 µF (donnée)."
           - math: '\sqrt{LC} \approx 3{,}162\times10^{-4}\ \text{s}'
             note: "Racine carrée du produit LC."
           - math: '\boxed{N_0 = \frac{1}{2\pi\times3{,}162\times10^{-4}} \approx 503\ \text{Hz}}'
@@ -1229,7 +1229,7 @@ entries:
           - math: '\frac12 C E^2 = \frac12 L I_m^2 \implies I_m = E\sqrt{\frac{C}{L}}'
             note: "Conservation de l'énergie dans un circuit LC idéal (leçon Circuit RLC série, réénoncée ici)."
           - math: '\frac{C}{L} = \frac{1\times10^{-6}}{0{,}10} = 1\times10^{-5}'
-            note: "C = 1 microF (donnée), L = 0,10 H (question 1-3)."
+            note: "C = 1 µF (donnée), L = 0,10 H (question 1-3)."
           - math: 'I_m = 10\times\sqrt{1\times10^{-5}} = 10\times3{,}162\times10^{-3}'
             note: "Application numérique, E = 10 V."
           - math: '\boxed{I_m \approx 3{,}16\times10^{-2}\ \text{A} = 31{,}6\ \text{mA}}'
@@ -1339,9 +1339,9 @@ entries:
           Si — et seulement si — $\dfrac{1}{\tau}=\dfrac{R+r}{L}$, le terme en $e^{-t/\tau}$ s'annule exactement entre les deux occurrences, et il reste $\dfrac{R+r}{L}A=\dfrac{E}{L}$, d'où $A=\dfrac{E}{R+r}$.
         steps:
           - math: '\tau = \frac{L}{R+r} \qquad \text{(inverse du coefficient de } i \text{ dans l''équation, chapitre 3)}'
-            note: "Identification par substitution : c'est la seule valeur de tau qui annule le terme exponentiel."
+            note: "Identification par substitution : c'est la seule valeur de τ qui annule le terme exponentiel."
           - math: '\boxed{A = \frac{E}{R+r} \qquad \tau = \frac{L}{R+r}}'
-            note: "A est la valeur du palier (régime permanent, di/dt=0) ; tau est le temps caractéristique."
+            note: "A est la valeur du palier (régime permanent, di/dt=0) ; τ est le temps caractéristique."
       - id: q4
         stem: |-
           **2-3-** (1 pt) Détérminer les valeurs de $r$ et $L$.
@@ -1365,13 +1365,13 @@ entries:
           - math: 'I_{max} = A \approx 120\ \text{mA} \qquad \tau \approx 1{,}0\ \text{ms}'
             note: "Deux lectures graphiques indépendantes sur la figure 2 : palier et tangente à l'origine (chapitre 4)."
           - math: 'R+r = \frac{E}{A} = \frac{12}{0{,}120} = 100\ \Omega'
-            note: "On inverse A = E/(R+r) ; E = 12 V, R = 92 Ohm donnés par l'énoncé."
+            note: "On inverse A = E/(R+r) ; E = 12 V, R = 92 Ω donnés par l'énoncé."
           - math: '\boxed{r = 100 - 92 = 8\ \Omega}'
             note: "Résistance interne de la bobine."
           - math: 'L = \tau(R+r) = 1{,}0\times10^{-3}\times100'
-            note: "On inverse tau = L/(R+r)."
+            note: "On inverse τ = L/(R+r)."
           - math: '\boxed{L = 0{,}10\ \text{H}}'
-            note: "Inductance de la bobine : valeur ronde, cohérente avec r=8 Ohm."
+            note: "Inductance de la bobine : valeur ronde, cohérente avec r=8 Ω."
 
   # ── bk-2017-n-x3b — 2017 N, Exercice III (Partie I) : réponse d'un dipôle RL à un échelon de tension ──
   #
@@ -1500,7 +1500,7 @@ entries:
           - math: 'L\,\frac{di}{dt} + (R+r)\,i = 0'
             note: "Maille de rupture (chapitre 4) : plus de générateur, résistance totale R+r."
           - math: 'u_R = R\,i \implies \frac{di}{dt} = \frac{1}{R}\frac{du_R}{dt}'
-            note: "Loi d'Ohm pour changer de variable, i vers u_R."
+            note: "Loi d'Ohm pour changer de variable, i vers $u_{R}$."
           - math: '\boxed{\frac{du_R}{dt} + \frac{R+r}{L}\,u_R = 0}'
             note: "Équation différentielle demandée, après multiplication par R."
       - id: q4
@@ -1540,9 +1540,9 @@ entries:
           $$I_p = \frac{E}{R+r} \implies r = \frac{E}{I_p} - R$$
         steps:
           - math: 'I_p = \frac{u_R(0)}{R} = \frac{6{,}00}{60} = 0{,}100\ \text{A}'
-            note: "u_R(0) lu sur la figure 2 : tension aux bornes de R juste après la bascule, quand i vaut encore I_p (continuité du courant, chapitre 2)."
+            note: "$u_{R}$(0) lu sur la figure 2 : tension aux bornes de R juste après la bascule, quand i vaut encore $I_{p}$ (continuité du courant, chapitre 2)."
           - math: 'r = \frac{E}{I_p} - R = \frac{6{,}5}{0{,}100} - 60 = 65-60'
-            note: "On inverse l'expression de I_p (question 1.2)."
+            note: "On inverse l'expression de $I_{p}$ (question 1.2)."
           - math: '\boxed{r = 5\ \Omega}'
             note: "Résistance interne de la bobine."
       - id: q6
@@ -1555,9 +1555,9 @@ entries:
           $$L = \tau\,(R+r) = 2{,}8\times10^{-3}\times65$$
         steps:
           - math: '\tau \approx 2{,}8\ \text{ms}'
-            note: "Tangente à l'origine de la figure 2 (méthode du chapitre 4) : coupe l'axe des temps à t = tau."
+            note: "Tangente à l'origine de la figure 2 (méthode du chapitre 4) : coupe l'axe des temps à t = τ."
           - math: 'L = \tau\,(R+r) = 2{,}8\times10^{-3}\times65'
-            note: "On inverse tau = L/(R+r) (question 2.2), R+r = 65 Ohm (question 2.3-a)."
+            note: "On inverse τ = L/(R+r) (question 2.2), R+r = 65 Ω (question 2.3-a)."
           - math: '\boxed{L \approx 0{,}182\ \text{H} = 182\ \text{mH}}'
             note: "Valeur vérifiée, conforme à celle imposée par l'énoncé."
       - id: q7
@@ -1575,11 +1575,11 @@ entries:
           Le piège nommé de cette question. Utiliser $I_p = 0{,}100\ \text{A}$ directement dans $\frac{1}{2}Li^2$, en oubliant que l'instant demandé, $t_1=\tau$, se situe APRÈS la bascule, en pleine décroissance — le courant y vaut $I_p\,e^{-1} \approx 0{,}368\,I_p$, pas $I_p$ lui-même. Utiliser $I_p$ sans décroissance donnerait une énergie près de $7{,}4$ fois trop grande ($e^2 \approx 7{,}39$).
         steps:
           - math: 'i(\tau) = I_p\,e^{-1} = 0{,}100\times e^{-1} \approx 3{,}68\times10^{-2}\ \text{A}'
-            note: "Décroissance exponentielle du courant après la bascule (chapitre 4), évaluée à t = tau."
+            note: "Décroissance exponentielle du courant après la bascule (chapitre 4), évaluée à t = τ."
           - math: 'E_m = \frac{1}{2}\,L\,i(\tau)^2 = \frac{1}{2}\times0{,}182\times(3{,}68\times10^{-2})^2'
-            note: "Chapitre 5 : énergie emmagasinée, avec le courant INSTANTANÉ i(tau), pas I_p."
+            note: "Chapitre 5 : énergie emmagasinée, avec le courant INSTANTANÉ i(τ), pas $I_{p}$."
           - math: '\boxed{E_m \approx 1{,}23\times10^{-4}\ \text{J}}'
-            note: "Énergie magnétique emmagasinée à l'instant t1 = tau."
+            note: "Énergie magnétique emmagasinée à l'instant t1 = τ."
 
   # ── bk-2015-r-x3 — 2015 R, Exercice 3 (§ 1) : réponse d'un dipôle RL à un échelon de tension ascendant ──
   #
@@ -1690,9 +1690,9 @@ entries:
           Le piège nommé de cette question. Prendre $63\ \%$ de $E = 10\ \text{V}$ (soit $6{,}3\ \text{V}$) au lieu de $63\ \%$ de l'asymptote de LA COURBE LUE ($9{,}0\ \text{V}$) : les deux courbes de la figure n'ont pas la même valeur finale, et $\tau$ se définit par rapport à l'asymptote de l'exponentielle qu'on lit — la lecture fausse donnerait $\tau \approx 2{,}4\ \text{ms}$, et tout l'aval (question 1-3) dériverait.
         steps:
           - math: 'u_R(\tau) = 0{,}63\times u_R^{\infty} = 0{,}63\times9{,}0 \approx 5{,}7\ \text{V}'
-            note: "63 pourcent de l'ASYMPTOTE de u_R (9,0 V), pas de E (10 V) -- chapitre 4."
+            note: "63 pourcent de l'ASYMPTOTE de $u_{R}$ (9,0 V), pas de E (10 V) -- chapitre 4."
           - math: '\boxed{\tau = 2\ \text{ms}}'
-            note: "La courbe u_R passe par 5,7 V à t = 2 ms (étiquette imprimée sur l'axe)."
+            note: "La courbe $u_{R}$ passe par 5,7 V à t = 2 ms (étiquette imprimée sur l'axe)."
       - id: q1-2c
         numero: "1-2-c"
         stem: |-
@@ -1713,11 +1713,11 @@ entries:
           Le piège nommé de cette question. Oublier $r$ dans la loi des mailles du régime permanent (écrire $E = R\,I_p$) : c'est se condamner à trouver $I_p = E/R = 0{,}111\ \text{A}$, incompatible avec la lecture $u_R^{\infty} = 9{,}0\ \text{V}$. L'écart entre $E$ et $u_R^{\infty}$ EST la preuve que la bobine est résistive — c'est même la « grandeur caractérisant la bobine » que l'énoncé annonce vouloir déterminer.
         steps:
           - math: 'I_p = \frac{u_R^{\infty}}{R} = \frac{9{,}0}{90} = 0{,}10\ \text{A}'
-            note: "Courant permanent, lu sur l'asymptote de u_R (loi d'Ohm dans le resistor)."
+            note: "Courant permanent, lu sur l'asymptote de $u_{R}$ (loi d'Ohm dans le resistor)."
           - math: 'E = (R+r)\,I_p \implies r = \frac{E - u_R^{\infty}}{I_p} = \frac{10-9{,}0}{0{,}10}'
             note: "Loi des mailles en régime permanent (chapitre 3) : di/dt = 0, la bobine se réduit à r."
           - math: '\boxed{r = 10\ \Omega}'
-            note: "Le volt manquant entre U_PN et u_R infini, converti en ohms."
+            note: "Le volt manquant entre $U_{\\mathrm{PN}}$ et $u_{R}$ infini, converti en ohms."
       - id: q1-3
         stem: |-
           **1-3-** (0,25 pt) Vérifier que la valeur du coefficient d'inductance de la bobine est : $L = 0{,}2\ \text{H}$.
@@ -1735,7 +1735,7 @@ entries:
           - math: '\tau = \frac{L}{R+r}'
             note: "Constante de temps du dipôle RL (chapitre 4), avec la résistance TOTALE de la maille."
           - math: 'L = \tau\,(R+r) = 2\times10^{-3}\times100'
-            note: "tau = 2 ms (question 1-2b), R + r = 90 + 10 ohms (question 1-2c)."
+            note: "τ = 2 ms (question 1-2b), R + r = 90 + 10 ohms (question 1-2c)."
           - math: '\boxed{L = 0{,}2\ \text{H}}'
             note: "La valeur à vérifier retombe exactement : chaîne de lectures cohérente."
 
@@ -1899,11 +1899,11 @@ entries:
           - math: 'i = \frac{u_R}{R} \qquad \frac{di}{dt} = \frac{1}{R}\frac{du_R}{dt}'
             note: "On exprime l'intensité avec la variable demandée par la question."
           - math: 'E = u_R + \frac{r}{R}u_R + \frac{L}{R}\frac{du_R}{dt}'
-            note: "Substitution : il ne reste plus que u_R et sa dérivée."
+            note: "Substitution : il ne reste plus que $u_{R}$ et sa dérivée."
           - math: '\frac{L}{R}\frac{du_R}{dt} + \frac{R+r}{R}\,u_R = E'
-            note: "On regroupe les termes en u_R."
+            note: "On regroupe les termes en $u_{R}$."
           - math: '\boxed{\frac{L}{R+r}\frac{du_R}{dt} + u_R = \frac{E\,R}{R+r}}'
-            note: "Division par (R+r)/R pour ramener le coefficient de u_R à 1 : la forme demandée apparaît."
+            note: "Division par (R+r)/R pour ramener le coefficient de $u_{R}$ à 1 : la forme demandée apparaît."
           - math: '\boxed{\tau = \frac{L}{R+r} \qquad A = \frac{E\,R}{R+r}}'
             note: "Identification. Attention : la constante de temps porte sur la résistance TOTALE de la maille."
       - id: q2
@@ -1988,7 +1988,7 @@ entries:
           **Le piège de cette question.** Utiliser $R$ seul ($42\ \Omega$) au lieu de $R + r$ : on trouverait $0{,}168\ \text{H}$, soit $17\ \%$ d'erreur. La constante de temps du dipôle RL porte toujours sur la résistance **totale** de la maille — c'est le point que la question 1 avait établi, et qui est réutilisé ici.
         steps:
           - math: '\tau = \frac{L}{R+r} \implies L = \tau\,(R+r)'
-            note: "Expression de tau établie à la question 1, lue à l'envers."
+            note: "Expression de τ établie à la question 1, lue à l'envers."
           - math: '0{,}632\times u_R(\infty) = 0{,}632\times 10{,}00 = 6{,}32\ \text{V} \implies \tau = 4{,}00\ \text{ms}'
             note: "Lecture de la constante de temps sur la figure 2 par la méthode des 63 pourcent (chapitre 4)."
           - math: '\tau = 4{,}00\ \text{ms} = 4{,}00\times10^{-3}\ \text{s} \qquad R + r = 42 + 8{,}4 = 50{,}4\ \Omega'

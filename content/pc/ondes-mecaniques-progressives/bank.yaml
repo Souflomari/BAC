@@ -220,13 +220,13 @@ entries:
           La relation de la question précédente relie $\tau$ (trouvé à la question 2), $L$ et $V_{air}$ (données) à la seule inconnue $V_p$ : on isole $1/V_p$, puis on inverse. Le résultat est une petite différence entre deux termes voisins, donc on garde plusieurs chiffres significatifs à chaque étape pour ne pas perdre la précision finale.
         steps:
           - math: '\frac{1}{V_p} = \frac{1}{V_{air}} - \frac{\tau}{L}'
-            note: "On isole 1/V_p dans la relation de la question précédente."
+            note: "On isole 1/$V_{p}$ dans la relation de la question précédente."
           - math: '\frac{1}{V_p} = \frac{1}{340} - \frac{4{,}0\times10^{-3}}{1{,}84} \approx 2{,}94\times10^{-3} - 2{,}17\times10^{-3}'
-            note: "Application numérique : V_air = 340 m/s, tau = 4,0 ms, L = 1,84 m."
+            note: "Application numérique : $V_{\\mathrm{air}}$ = 340 m/s, τ = 4,0 ms, L = 1,84 m."
           - math: '\frac{1}{V_p} \approx 7{,}7\times10^{-4}\ \text{s.m}^{-1}'
             note: "On garde plusieurs chiffres significatifs : petite différence de deux termes voisins."
           - math: '\boxed{V_p \approx 1{,}3\times10^{3}\ \text{m.s}^{-1}}'
-            note: "On inverse. Bien supérieure à V_air = 340 m/s : le chapitre 4 l'explique par la RIGIDITÉ du liquide, très peu compressible — pas par sa densité, puisqu'à rigidité égale un milieu plus lourd est plus LENT. Le « croît avec la densité » de l'énoncé est un raccourci du sujet."
+            note: "On inverse. Bien supérieure à $V_{\\mathrm{air}}$ = 340 m/s : le chapitre 4 l'explique par la RIGIDITÉ du liquide, très peu compressible — pas par sa densité, puisqu'à rigidité égale un milieu plus lourd est plus LENT. Le « croît avec la densité » de l'énoncé est un raccourci du sujet."
 
   # ── bk-2021-r-x2 — 2021 R : nature de l'onde (vrai/faux), identification d'un métal ──
   - id: bk-2021-r-x2
@@ -494,7 +494,7 @@ entries:
           - math: 'v = \frac{42}{1{,}5} = 28\ \text{cm.s}^{-1}'
             note: "Application numérique."
           - math: '\boxed{v = 0{,}28\ \text{m.s}^{-1}}'
-            note: "Conversion en unités SI (1 cm = 1e-2 m)."
+            note: "Conversion en unités SI (1 cm = 1 × 10⁻² m)."
       - id: q2b
         stem: |-
           **2-2.** (0,5 pt) En déduire la valeur de l'instant $t_2$.
@@ -502,13 +502,13 @@ entries:
           La célérité étant fixée par le milieu (chapitre 4), elle est aussi celle du trajet entre $t=0$ (où le front part de $r=0$, en $O$) et $t_1$. On isole donc $t_1$ à partir de $v=r_1/t_1$ (retard du chapitre 4 appliqué ici entre $O$ et le rayon $r_1$), puis on utilise la relation donnée dans le tableau, $t_2=t_1+1{,}5$, pour obtenir $t_2$.
         steps:
           - math: 't_1 = \frac{r_1}{v} = \frac{14\times10^{-2}}{0{,}28}'
-            note: "Même célérité qu'à la question précédente (chapitre 4 : elle ne dépend que du milieu), appliquée entre O (r=0, t=0) et r_1."
+            note: "Même célérité qu'à la question précédente (chapitre 4 : elle ne dépend que du milieu), appliquée entre O (r=0, t=0) et $r_{1}$."
           - math: '\boxed{t_1 = 0{,}5\ \text{s}}'
             note: "Application numérique."
           - math: 't_2 = t_1 + 1{,}5 = 0{,}5 + 1{,}5'
             note: "Relation donnée dans le tableau de l'énoncé."
           - math: '\boxed{t_2 = 2{,}0\ \text{s}}'
-            note: "Instant correspondant au grand front (r_2 = 56 cm)."
+            note: "Instant correspondant au grand front ($r_{2}$ = 56 cm)."
       - id: q3a
         stem: |-
           **3-** On peut estimer la célérité $v$ de l'onde qui se propage à la surface d'eau par la relation : $v = \sqrt{g.h}$ avec $g = 9{,}8\ \text{m.s}^{-2}$ étant l'intensité de la pesanteur et $h$ la profondeur de l'eau.
@@ -518,9 +518,9 @@ entries:
           C'est exactement l'outil construit au chapitre 4, et sur cette relation-là : sa sous-section « L'outil qui vérifie une formule sans la connaître » traite $v=\sqrt{g.h}$ comme exemple. On refait le geste. On écrit les dimensions de chaque grandeur : $[g]=\text{L.T}^{-2}$ (accélération), $[h]=\text{L}$ (longueur). Le produit $g.h$ a donc pour dimension $\text{L}^2.\text{T}^{-2}$, et sa racine carrée $\text{L.T}^{-1}$ — exactement la dimension d'une vitesse, celle de $v$ dans la définition du chapitre 4 ($v=d/\Delta t$, une longueur sur un temps). La relation est donc homogène.
         steps:
           - math: '[g.h] = \text{L.T}^{-2}\times\text{L} = \text{L}^2.\text{T}^{-2}'
-            note: "Dimension du produit g fois h : g est une accélération (L.T^-2), h une longueur (L)."
+            note: "Dimension du produit g fois h : g est une accélération (L.T⁻²), h une longueur (L)."
           - math: '\left[\sqrt{g.h}\right] = \text{L.T}^{-1} = [v]'
-            note: "La racine carrée donne la dimension d'une vitesse, cohérente avec [v] = [d]/[Delta t] (chapitre 4)."
+            note: "La racine carrée donne la dimension d'une vitesse, cohérente avec [v] = [d]/[Δ t] (chapitre 4)."
       - id: q3b
         stem: |-
           **3-2.** (0,5 pt) Calculer $h$.
@@ -788,7 +788,7 @@ entries:
           C'est exactement l'écriture du retard établie au chapitre 4 : le point $B$ (plus loin de la source que $A$) reproduit le même mouvement que $A$, mais avec un temps de retard $\tau$ — ce qu'il fait à l'instant $t$ est ce que $A$ faisait $\tau$ plus tôt, à l'instant $t - \tau$.
         steps:
           - math: '\boxed{y_B(t) = y_A(t - \tau)}'
-            note: "Relation du retard (chapitre 4) : B reproduit le mouvement de A, décalé de tau."
+            note: "Relation du retard (chapitre 4) : B reproduit le mouvement de A, décalé de τ."
       - id: q2
         numero: "2"
         stem: |-

@@ -142,13 +142,13 @@ entries:
           - math: 'T = \frac{\mathcal{M}}{r} - \frac{J_\Delta\,a_{G_1}}{r^2}'
             note: >-
               On isole la tension T dans la relation fondamentale, en y
-              remplaçant l'accélération angulaire par a_G1 / r.
+              remplaçant l'accélération angulaire par $a_{G1}$ / r.
           - math: 'm_1\,a_{G_1} = \frac{\mathcal{M}}{r} - \frac{J_\Delta\,a_{G_1}}{r^2} - m_1\,g'
             note: >-
               On substitue cette expression de la tension dans l'équation
               de Newton écrite sur (S1) : la tension a disparu.
           - math: 'a_{G_1}\left(m_1 + \frac{J_\Delta}{r^2}\right) = \frac{\mathcal{M}}{r} - m_1\,g'
-            note: "On regroupe tous les termes en a_G1 d'un même côté."
+            note: "On regroupe tous les termes en $a_{G1}$ d'un même côté."
           - math: '\boxed{a_{G_1} = \dfrac{\mathcal{M}\cdot r - m_1\cdot g\cdot r^2}{m_1\cdot r^2 + J_\Delta}}'
             note: >-
               On multiplie numérateur et dénominateur par r carré : on
@@ -166,19 +166,19 @@ entries:
             note: >-
               Identification par comparaison avec la forme générale d'un
               mouvement uniformément accéléré partant du repos, z(t) =
-              (1/2) a t^2.
+              (1/2) a t².
           - math: 'J_\Delta = \dfrac{\mathcal{M}\cdot r - m_1\cdot g\cdot r^2}{a_{G_1}} - m_1\cdot r^2'
             note: >-
               On repart de la relation de la question 1 et on isole cette
-              fois J_Delta au lieu de a_G1.
+              fois $J_{Δ}$ au lieu de $a_{G1}$.
           - math: '\mathcal{M}\cdot r = 104{,}2\times 0{,}20 = 20{,}84 \qquad\qquad m_1\cdot g\cdot r^2 = 50\times 10\times 0{,}20^2 = 20{,}0'
             note: "Calcul séparé des deux termes du numérateur."
           - math: 'J_\Delta = \dfrac{20{,}84 - 20{,}0}{0{,}4} - 50\times 0{,}20^2 = \dfrac{0{,}84}{0{,}4} - 2{,}0 = 2{,}1 - 2{,}0'
             note: >-
-              Le quotient donne la somme (m1 r carré + J_Delta) ; on
-              retranche ensuite m1 r carré pour isoler J_Delta seul.
+              Le quotient donne la somme (m1 r carré + $J_{Δ}$) ; on
+              retranche ensuite m1 r carré pour isoler $J_{Δ}$ seul.
           - math: '\boxed{J_\Delta = 0{,}10\ \text{kg}\cdot\text{m}^2}'
-            note: "Moment d'inertie de la poulie par rapport à son axe (Delta)."
+            note: "Moment d'inertie de la poulie par rapport à son axe (Δ)."
 
   # ── bk-2024-n-x1 — 2024 N, Exercice 5 (Partie 2) : cylindre + cable + charge sur plan incline, couple moteur ──
   - id: bk-2024-n-x1
@@ -254,7 +254,7 @@ entries:
           - math: 'a_G = r\,\ddot\theta'
             note: >-
               Câble inextensible sans glissement sur le cylindre : même
-              relation qu'au chapitre 2 (v = d omega), dérivée une fois de
+              relation qu'au chapitre 2 (v = d·ω), dérivée une fois de
               plus (chapitre 5).
           - math: 'a_G = 0{,}10\times 40'
             note: "Application numérique, r = 10 cm = 0,10 m."
@@ -270,7 +270,7 @@ entries:
           - math: 'x(t) = \frac{1}{2}\,a_G\,t^2'
             note: >-
               Mouvement uniformément accéléré à partir du repos, avec
-              a_G = 4 m/s^2 (question précédente).
+              $a_{G}$ = 4 m/s² (question précédente).
           - math: 'd = x(2) = \frac{1}{2}\times 4\times 2^2'
             note: "Distance parcourue par G entre t = 0 et t = 2 s."
           - math: '\boxed{d = 8\ \text{m}}'
@@ -294,7 +294,7 @@ entries:
             note: >-
               Deuxième loi de Newton sur la charge (C), projetée sur l'axe
               de la pente orienté vers le haut : poids projeté
-              (m g sin alpha) et tension du câble.
+              (m g sin α) et tension du câble.
           - math: 'J_\Delta\,\ddot\theta = \mathcal{M} - T\cdot r'
             note: >-
               Relation fondamentale de la dynamique de rotation sur le
@@ -312,12 +312,12 @@ entries:
             note: "On isole M."
           - math: '\boxed{\mathcal{M} = \frac{a_G}{r}\left(J_\Delta + m\,r^2\right) + m\,g\,r\sin\alpha}'
             note: >-
-              On factorise a_G/r : m a_G r = (a_G/r)(m r carré), on
+              On factorise $a_{G}$/r : m $a_{G}$ r = ($a_{G}$/r)(m r carré), on
               retrouve exactement la forme demandée.
           - math: '\frac{a_G}{r} = \frac{4}{0{,}10} = 40\ \text{s}^{-2}'
             note: "Application numérique du premier facteur."
           - math: 'J_\Delta + m\,r^2 = 2\times10^{-2} + 100\times0{,}10^2 = 0{,}02+1{,}0 = 1{,}02\ \text{kg}\cdot\text{m}^2'
-            note: "Somme entre parenthèses, avec J_Delta et m r carré donnés."
+            note: "Somme entre parenthèses, avec $J_{Δ}$ et m r carré donnés."
           - math: '\frac{a_G}{r}\left(J_\Delta+m\,r^2\right) = 40\times 1{,}02 = 40{,}8\ \text{N}\cdot\text{m}'
             note: "Premier terme de M."
           - math: 'm\,g\,r\sin\alpha = 100\times10\times0{,}10\times\sin45^\circ \approx 100\times10\times0{,}10\times0{,}707 \approx 70{,}7\ \text{N}\cdot\text{m}'
@@ -574,7 +574,7 @@ entries:
           **Les deux pièges de cette question.** D'abord, oublier de justifier que le moment de la réaction de l'axe est nul : c'est un point de barème, pas une évidence. Ensuite, prendre $\ell$ comme bras de levier au lieu de $\ell/2$ : le poids s'applique en $G$, au milieu de la barre, pas en $B$. *(Et remarque que $J_\Delta = \frac13 m\ell^2$ — la valeur « tige, axe à une extrémité » du chapitre 4 — est bien celle que l'énoncé donne : elle est cohérente avec la géométrie décrite.)*
         steps:
           - math: '\mathcal{M}_\Delta(\vec R) = 0'
-            note: "La réaction de l'axe passe par (Delta) : bras de levier nul, donc moment nul (chapitre 3). À justifier, pas à omettre."
+            note: "La réaction de l'axe passe par (Δ) : bras de levier nul, donc moment nul (chapitre 3). À justifier, pas à omettre."
           - math: '\mathcal{M}_\Delta(\vec P) = -\,m\,g\,\frac{\ell}{2}\,\sin\theta'
             note: "Moment du poids appliqué en G, milieu de la barre homogène. Signe négatif : le moment ramène toujours vers l'équilibre."
           - math: 'J_\Delta\,\ddot\theta = \sum\mathcal{M}_\Delta \implies \frac{1}{3}m\ell^2\,\ddot\theta = -\,m\,g\,\frac{\ell}{2}\sin\theta'
@@ -614,9 +614,9 @@ entries:
           - math: '\dot\theta(0) = 0 \implies \sin\varphi = 0 \implies \varphi = 0'
             note: "Lâché sans vitesse initiale : la phase est nulle."
           - math: '\theta(0) = \theta_m \implies \theta_{max} = \theta_m'
-            note: "Lâché depuis l'écart maximal : l'amplitude est theta_m."
+            note: "Lâché depuis l'écart maximal : l'amplitude est $θ_{m}$."
           - math: '\boxed{\theta(t) = \theta_m\cos\!\left(\frac{2\pi}{T_0}\,t\right)}'
-            note: "Équation horaire, en fonction de t, theta_m et T0 seulement, comme la consigne le demande."
+            note: "Équation horaire, en fonction de t, $θ_{m}$ et T₀ seulement, comme la consigne le demande."
       - id: q3
         stem: |-
           **1-3-** (1 pt) Montrer que l'expression de la période propre $T_0$ est : $T_0 = 2\pi\sqrt{\dfrac{2\,\ell}{3g}}$.
@@ -660,7 +660,7 @@ entries:
           - math: '\theta(t) = \theta_m\cos\!\left(\frac{2\pi}{T_0}t\right) \implies \ddot\theta = -\theta_m\left(\frac{2\pi}{T_0}\right)^{2}\cos\!\left(\frac{2\pi}{T_0}t\right)'
             note: "Dérivée seconde de l'équation horaire établie à la question 1-2."
           - math: '\theta_m\cos\!\left(\frac{2\pi}{T_0}t\right)\left[\frac{3g}{2\ell} - \left(\frac{2\pi}{T_0}\right)^{2}\right] = 0'
-            note: "Report de theta et theta point point dans l'équation différentielle, puis factorisation."
+            note: "Report de θ et θ point point dans l'équation différentielle, puis factorisation."
           - math: '\theta_m\cos\!\left(\frac{2\pi}{T_0}t\right) \neq 0 \implies \left(\frac{2\pi}{T_0}\right)^{2} = \frac{3g}{2\ell}'
             note: "L'égalité vaut à tout instant et le facteur n'est pas identiquement nul : c'est le crochet qui s'annule. C'est l'argument qui vaut le point."
           - math: '\boxed{T_0 = 2\pi\sqrt{\frac{2\ell}{3g}}}'
@@ -790,7 +790,7 @@ entries:
           **Les deux pièges de cette question.** D'abord, écrire $E_c = \frac12 m v^2$ : le solide **tourne**, il ne se translate pas, et ses points n'ont pas tous la même vitesse — c'est $\frac12 J_\Delta\dot\theta^2$ qu'il faut, avec le moment d'inertie que l'énoncé donne. Ensuite, oublier de convertir les millijoules en joules : $12{,}6$ au lieu de $12{,}6\times10^{-3}$ ferait sortir une vitesse angulaire trente fois trop grande.
         steps:
           - math: 'E_{pp}\!\left(\tfrac{2}{3}\theta_m\right) \approx 10{,}1\ \text{mJ}'
-            note: "Lecture sur la figure 2 à l'abscisse deux tiers de theta_m : la parabole passe pratiquement sur la ligne 10."
+            note: "Lecture sur la figure 2 à l'abscisse deux tiers de $θ_{m}$ : la parabole passe pratiquement sur la ligne 10."
           - math: 'E_c = E_m - E_{pp} = 22{,}7 - 10{,}1 = 12{,}6\ \text{mJ} = 12{,}6\times10^{-3}\ \text{J}'
             note: "Conservation de l'énergie mécanique (mouvement sans frottements). Conversion en joules faite tout de suite."
           - math: 'J_\Delta = \frac{1}{3}m\ell^2 = \frac{1}{3}\times 0{,}203\times 1{,}5^2 = 0{,}15225\ \text{kg}\cdot\text{m}^2'
@@ -800,4 +800,4 @@ entries:
           - math: '|\dot\theta| = \sqrt{\frac{6\times 12{,}6\times10^{-3}}{0{,}203\times 2{,}25}} = \sqrt{\frac{0{,}0756}{0{,}45675}} = \sqrt{0{,}1655}'
             note: "Application numérique."
           - math: '\boxed{|\dot\theta| \approx 0{,}41\ \text{rad.s}^{-1}}'
-            note: "Valeur attendue : 0,4073 rad par seconde. Une lecture E_m = 22,5 mJ donnerait 0,404 : même réponse à deux chiffres."
+            note: "Valeur attendue : 0,4073 rad par seconde. Une lecture $E_{m}$ = 22,5 mJ donnerait 0,404 : même réponse à deux chiffres."

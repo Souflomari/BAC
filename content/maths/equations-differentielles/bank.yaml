@@ -157,7 +157,7 @@ entries:
           On calcule donc $h'(x)$ (dérivée d'un produit), puis on évalue $h$ et $h'$ en $0$.
         steps:
           - math: 'h(x) = (x+1)e^{x} = (1\times x + 1)e^{x}'
-            note: "h a la forme (Ax+B)e^x avec A = 1 et B = 1 : c'est donc une solution de (E), d'après la question a)."
+            note: "h a la forme (Ax+B)$e^{x}$ avec A = 1 et B = 1 : c'est donc une solution de (E), d'après la question a)."
           - math: "h'(x) = e^{x} + (x+1)e^{x} = (x+2)e^{x}"
             note: "Dérivée d'un produit, u(x) = x+1 et $v(x) = e^{x}$ : (uv)' = u'v + uv'."
           - math: 'h(0) = (0+1)e^{0} = 1'

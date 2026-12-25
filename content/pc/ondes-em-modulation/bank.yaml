@@ -168,7 +168,7 @@ entries:
           - math: 'u_s(t) = k\,u_1(t)\,u_2(t) = k\,P_m\cos(2\pi F_p\,t)\left[U_0 + S_m\cos(2\pi f_s\,t)\right]'
             note: "Définition du multiplieur (énoncé) : on remplace u1 et u2 par leurs expressions."
           - math: 'U_0 + S_m\cos(2\pi f_s\,t) = U_0\left[1 + \frac{S_m}{U_0}\cos(2\pi f_s\,t)\right]'
-            note: "Mise en facteur de U0 (chapitre 3) : c'est ce geste qui fait apparaître A et m."
+            note: "Mise en facteur de U₀ (chapitre 3) : c'est ce geste qui fait apparaître A et m."
           - math: 'u_s(t) = \underbrace{k\,P_m\,U_0}_{A}\left[1 + \underbrace{\frac{S_m}{U_0}}_{m}\cos(2\pi f_s\,t)\right]\cos(2\pi F_p\,t)'
             note: "On reporte : la forme canonique demandée apparaît, avec A et m identifiés."
           - math: '\boxed{A = k\,P_m\,U_0 \qquad m = \frac{S_m}{U_0}}'
@@ -302,9 +302,9 @@ entries:
           Sur la figure 6, l'oscillation $u_2$ (la modulante décalée) oscille entre les traits $+1$ et $+2$ division — sa valeur moyenne donne directement la composante continue $U_0$ (chapitre 3 : $u_2(t)=U_0+s(t)$), et l'écart entre son maximum et cette moyenne donne l'amplitude $S_m$ de la partie variable $s(t)$. La sensibilité verticale ($1\ \text{V/div}$) convertit ces divisions en volts.
         steps:
           - math: 'U_0 = \frac{2{,}00 + 1{,}00}{2}\ \text{div} \times 1\ \text{V/div} = 1{,}5\ \text{V}'
-            note: "Valeur moyenne de u2 (chapitre 3 : U0 est la composante continue) ; sensibilité verticale 1 V/div."
+            note: "Valeur moyenne de u2 (chapitre 3 : U₀ est la composante continue) ; sensibilité verticale 1 V/div."
           - math: 'S_m = (2{,}00 - 1{,}5)\ \text{div} \times 1\ \text{V/div} = 0{,}5\ \text{V}'
-            note: "Écart entre le maximum de u2 et sa valeur moyenne U0."
+            note: "Écart entre le maximum de u2 et sa valeur moyenne U₀."
       - id: q3
         numero: "3"
         stem: |-
@@ -430,9 +430,9 @@ entries:
           - math: 'f_0 = \frac{1}{2\pi\sqrt{LC_1}} \implies \boxed{L = \frac{1}{4\pi^2 f_0^2 C_1}}'
             note: "Condition d'accord (chapitre 6), isolée pour L au lieu de C."
           - math: 'f_0^2 = (1{,}71\times10^5)^2 = 2{,}9241\times10^{10}\ \text{Hz}^2'
-            note: "f0 = 171 kHz convertie en Hz avant d'être élevée au carré."
+            note: "f₀ = 171 kHz convertie en Hz avant d'être élevée au carré."
           - math: '4\pi^2 f_0^2 C_1 = 40\times2{,}9241\times10^{10}\times8{,}54\times10^{-11} \approx 99{,}89'
-            note: "Application numérique : pi^2 = 10 (imposé par l'énoncé), C1 = 85,4 pF = 8,54e-11 F."
+            note: "Application numérique : π² = 10 (imposé par l'énoncé), C1 = 85,4 pF = 8,54 × 10⁻¹¹ F."
           - math: '\boxed{L = \frac{1}{99{,}89} \approx 1{,}00\times10^{-2}\ \text{H} = 10\ \text{mH}}'
             note: "Valeur ronde, cohérente avec l'ordre de grandeur d'un circuit d'accord grandes ondes."
 
@@ -795,7 +795,7 @@ entries:
           - math: 'f_0 = \frac{1}{2\pi\sqrt{LC}} \quad\Longrightarrow\quad C = \frac{1}{(2\pi f_0)^2\,L} = \frac{1}{4\pi^2 f_0^2 L}'
             note: "On isole C dans la condition d'accord (chapitre 6), comme dans l'exemple numérique du chapitre."
           - math: 'C_1 = \frac{1}{4\pi^2\,f_p^2\,L}, \qquad f_p = 162\times10^{3}\ \text{Hz}, \quad L = 2\times10^{-3}\ \text{H}, \quad \pi^2 = 10'
-            note: "On accorde le circuit sur la porteuse à capter (f0 = fp) ; valeurs de l'énoncé, pi^2 = 10 imposé."
+            note: "On accorde le circuit sur la porteuse à capter (f₀ = fp) ; valeurs de l'énoncé, π² = 10 imposé."
           - math: '(162\times10^{3})^2 = 2{,}6244\times10^{10}\ \text{Hz}^2'
             note: "Calcul intermédiaire du carré de la fréquence."
           - math: 'C_1 = \frac{1}{4\times10\times2{,}6244\times10^{10}\times2\times10^{-3}} \approx 4{,}76\times10^{-10}\ \text{F}'
@@ -810,7 +810,7 @@ entries:
           Au chapitre 5, le détecteur de crête ne retrace fidèlement l'enveloppe que si sa décharge, entre deux sommets de la porteuse, respecte un compromis : assez lente pour ne pas redescendre avant le sommet suivant de la porteuse (donc la constante de temps $R_0C_0$ doit être grande devant la période de la porteuse, $1/f_p$), mais assez rapide pour ne pas rater les variations de l'enveloppe elle-même (donc $R_0C_0$ doit rester petit devant la période du signal modulant, $1/f_s$). Le chapitre 5 décrit ce compromis en mots (« charge rapide, décharge lente [qui] rattrape le sommet suivant ») ; ici on le teste numériquement, avec $C_0 = 1\ \mu\text{F}$ — la valeur fixée dans la Partie 1 du même sujet (« Dipôle RC — réponse à un échelon de tension ».md, sujet 2025 session normale, vérifié), puisque l'énoncé de cette Partie 3 renvoie explicitement au condensateur « précédemment utilisé » sans en redonner la valeur ici.
         steps:
           - math: 'R_0 C_0 = 1{,}5\times10^{3} \times 1\times10^{-6} = 1{,}5\times10^{-3}\ \text{s}'
-            note: "Constante de temps du détecteur de crête, avec C0 = 1 microF (Partie 1 du même sujet, « Dipôle RC — réponse à un échelon de tension ».md, vérifié)."
+            note: "Constante de temps du détecteur de crête, avec C₀ = 1 µF (Partie 1 du même sujet, « Dipôle RC — réponse à un échelon de tension »)."
           - math: '\frac{1}{f_p} = \frac{1}{162\times10^{3}} \approx 6{,}2\times10^{-6}\ \text{s} \qquad \frac{1}{f_s} = \frac{1}{5\times10^{3}} = 2{,}0\times10^{-4}\ \text{s}'
             note: "Les deux bornes du critère : période de la porteuse et période du signal modulant."
           - math: 'R_0C_0 = 1{,}5\times10^{-3}\ \text{s} \gg \frac{1}{f_p} = 6{,}2\times10^{-6}\ \text{s}'
@@ -1178,7 +1178,7 @@ entries:
           - math: 'u_S(t) = k\,u_1(t)\,u_2(t) = k\left[U_0+U_{1m}\cos(2\pi f t)\right]U_{2m}\cos(2\pi F t)'
             note: "Définition du multiplieur (énoncé) : on remplace u1 et u2 par leurs expressions."
           - math: 'U_0+U_{1m}\cos(2\pi f t) = U_0\left[1+\frac{U_{1m}}{U_0}\cos(2\pi f t)\right]'
-            note: "Mise en facteur de U0 (chapitre 3) : c'est ce geste qui fait apparaître A et m."
+            note: "Mise en facteur de U₀ (chapitre 3) : c'est ce geste qui fait apparaître A et m."
           - math: 'u_S(t) = \underbrace{k\,U_0\,U_{2m}}_{A}\left[1+\underbrace{\frac{U_{1m}}{U_0}}_{m}\cos(2\pi f t)\right]\cos(2\pi F t)'
             note: "On reporte : la forme canonique demandée apparaît, avec A et m identifiés."
           - math: '\boxed{A = k\,U_0\,U_{2m} \qquad m = \frac{U_{1m}}{U_0}}'
@@ -1556,9 +1556,9 @@ entries:
           - math: 'f = f_0 = \frac{1}{2\pi\sqrt{L_1 C_1}}'
             note: "Condition d'accord : la fréquence propre du circuit bouchon égale la fréquence de l'onde à recevoir (chapitre 6)."
           - math: '\boxed{L_1 = \frac{1}{4\pi^{2} f^{2} C_1}}'
-            note: "On élève les deux membres au carré AVANT d'isoler : c'est là que naissent le 4 pi carré et le f carré."
+            note: "On élève les deux membres au carré AVANT d'isoler : c'est là que naissent le 4 π carré et le f carré."
           - math: 'L_1 = \frac{1}{4\pi^{2} \times \left(1{,}60\times10^{5}\right)^{2} \times 4{,}7\times10^{-10}} = \frac{1}{4{,}75\times10^{2}}'
-            note: "Application numérique. La fréquence est convertie en hertz AVANT tout : 160 kHz = 1,60 x 10^5 Hz."
+            note: "Application numérique. La fréquence est convertie en hertz AVANT tout : 160 kHz = 1,60 x 10⁵ Hz."
           - math: '\boxed{L_1 \approx 2{,}1\times10^{-3}\ \text{H} = 2{,}1\ \text{mH}}'
             note: "Valeur exacte 2,105 mH. Quelques millihenrys : l'ordre de grandeur réel d'une bobine d'accord de récepteur AM."
       - id: q3

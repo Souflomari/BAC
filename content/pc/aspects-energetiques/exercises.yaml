@@ -78,11 +78,11 @@ exercises:
           Le réflexe correct est de **localiser le solide avant de calculer une énergie**. À $t_1 = 0{,}5\ \text{s} = T_0$, une période entière s'est écoulée depuis le lâcher : le solide est revenu à son point de départ. On le vérifie avec l'équation horaire : $x(t_1) = X_m\cos\left(\frac{2\pi\times0{,}5}{0{,}5}\right) = X_m\cos(2\pi) = +X_m$. Le solide est donc à l'allongement maximal. L'énergie potentielle élastique se calcule alors avec $E_{pe} = \frac{1}{2}Kx^2$ (établie au chapitre 6, aire du triangle sous $F = Kx$) — et comme on est à un extrême où la vitesse s'annule, cette valeur est aussi l'énergie mécanique totale : $E_{pe1} = E_m$.
         steps:
           - math: 'x(t_1) = X_m\cos\left(\frac{2\pi\times0{,}5}{0{,}5}\right) = X_m\cos(2\pi) = +X_m'
-            note: "À t1 = T0, le solide est revenu à son point de départ : x = +X_m."
+            note: "À t1 = T₀, le solide est revenu à son point de départ : x = +$X_{m}$."
           - math: 'E_{pe1} = \frac{1}{2}K\,x(t_1)^2 = \frac{1}{2}K\,X_m^2'
-            note: "Énergie potentielle élastique, avec x = +X_m à cet instant."
+            note: "Énergie potentielle élastique, avec x = +$X_{m}$ à cet instant."
           - math: 'E_{pe1} = \frac{1}{2}\times 35 \times (6\times10^{-2})^2 = 6{,}3\times10^{-2}\ \text{J}'
-            note: "Application numérique : K = 35 N/m, X_m = 6×10⁻² m. Soit 63 mJ."
+            note: "Application numérique : K = 35 N/m, $X_{m}$ = 6×10⁻² m. Soit 63 mJ."
       - id: q3
         stem: |-
           **(0,75 pt)** Calculer le travail $W_{AB}(\vec{F})$ de la force de rappel $\vec{F}$ lorsque le centre d'inertie $G$ se déplace de la position $A$ d'abscisse $x_A = X_m$ à la position $B$ d'abscisse $x_B = -X_m$.
@@ -90,9 +90,9 @@ exercises:
           Ici, le résultat est plus subtil qu'il n'en a l'air, et c'est exactement ce que la question teste. Le travail de la force de rappel est l'opposé de la variation de l'énergie potentielle élastique (chapitre 6) : $W_{AB}(\vec{F}) = -\Delta E_{pe} = E_{pe}(x_A) - E_{pe}(x_B)$. Or $E_{pe}$ ne dépend que de $x^2$ : aux deux positions $A$ et $B$, l'abscisse a la même valeur absolue $X_m$, donc **la même énergie potentielle**. La différence est nulle : $W_{AB}(\vec{F}) = 0$. Physiquement, sur la première moitié du trajet ($X_m \to 0$) la force de rappel ramène le solide vers l'équilibre, elle est motrice (travail positif) ; sur la seconde moitié ($0 \to -X_m$) elle s'oppose à l'éloignement, elle est résistante (travail négatif de même valeur) — les deux se compensent exactement. Le solide repart avec la même énergie potentielle qu'au départ.
         steps:
           - math: 'W_{AB}(\vec{F}) = -\Delta E_{pe} = E_{pe}(x_A) - E_{pe}(x_B) = \frac{1}{2}K\,x_A^2 - \frac{1}{2}K\,x_B^2'
-            note: "Le travail de la force de rappel est l'opposé de la variation d'E_pe (chapitre 6)."
+            note: "Le travail de la force de rappel est l'opposé de la variation d'$E_{\\mathrm{pe}}$ (chapitre 6)."
           - math: '\frac{1}{2}K\,X_m^2 - \frac{1}{2}K\,(-X_m)^2 = \frac{1}{2}K\,X_m^2 - \frac{1}{2}K\,X_m^2'
-            note: "x est élevé au carré : (−X_m)² = (X_m)², donc E_pe est la même en A et en B."
+            note: "x est élevé au carré : (−$X_{m}$)² = ($X_{m}$)², donc $E_{\\mathrm{pe}}$ est la même en A et en B."
           - math: '\boxed{W_{AB}(\vec{F}) = 0\ \text{J}}'
             note: "Travail nul : la force de rappel est motrice puis résistante, en compensation exacte."
       - id: q4
@@ -110,7 +110,7 @@ exercises:
           - math: 'E_c = E_{pe} \quad\text{et}\quad E_c + E_{pe} = E_m \implies E_{pe} = \frac{1}{2}E_m'
             note: "Si les deux réservoirs sont égaux, chacun vaut la moitié de l'énergie mécanique."
           - math: '\frac{1}{2}Kx^2 = \frac{1}{2}\left(\frac{1}{2}KX_m^2\right) \implies x^2 = \frac{X_m^2}{2}'
-            note: "On remplace E_pe = ½Kx² et E_m = ½KX_m², puis on simplifie."
+            note: "On remplace $E_{\\mathrm{pe}}$ = ½Kx² et $E_{m}$ = ½K·$X_{m}$², puis on simplifie."
           - math: 'x = \pm\frac{X_m}{\sqrt{2}} = \pm\frac{6\times10^{-2}}{\sqrt{2}} \approx \pm 4{,}2\times10^{-2}\ \text{m}'
             note: "Soit x ≈ ±4,2 cm — ni l'équilibre, ni l'extrême, mais entre les deux."
       - id: q6
@@ -152,7 +152,7 @@ exercises:
           Au lâcher, la vitesse angulaire est nulle ($\dot\theta_0 = 0$), donc l'énergie cinétique de rotation $\frac{1}{2}J\dot\theta^2$ est nulle : **toute** l'énergie est stockée dans le fil tordu. Le réservoir de rappel de la torsion est l'énergie potentielle de torsion $E_{p,tor} = \frac{1}{2}C\theta^2$ (analogue exact de $\frac{1}{2}Kx^2$, avec $C$ au rôle de $k$ et $\theta$ au rôle de $x$). Attention au piège du réservoir : c'est la constante de torsion $C$ qui entre ici, jamais le moment d'inertie $J$ — $J$ ne vit que dans l'énergie cinétique.
         steps:
           - math: 'E_m = \frac{1}{2}J\dot\theta_0^2 + \frac{1}{2}C\theta_0^2 = \frac{1}{2}C\theta_0^2'
-            note: "Au lâcher θ̇₀ = 0, donc E_c = 0 : toute l'énergie est potentielle de torsion."
+            note: "Au lâcher θ̇₀ = 0, donc $E_{c}$ = 0 : toute l'énergie est potentielle de torsion."
           - math: 'E_m = \frac{1}{2}\times 0{,}20 \times (0{,}30)^2 = 9{,}0\times10^{-3}\ \text{J}'
             note: "Application numérique : C = 0,20 N·m/rad, θ₀ = 0,30 rad. J n'intervient pas."
       - id: q2
@@ -172,9 +172,9 @@ exercises:
           C'est rigoureusement la même condition qu'à la question 5 de l'exercice précédent, transposée à la rotation. Si $E_c = E_{p,tor}$ et que leur somme vaut $E_m = \frac{1}{2}C\theta_0^2$, alors chacune vaut la moitié : $E_{p,tor} = \frac{1}{2}E_m$. On résout en $\theta$. Le résultat $\theta = \pm\frac{\theta_0}{\sqrt{2}}$ est le strict analogue de $x = \pm\frac{X_m}{\sqrt{2}}$ — même géométrie du diagramme d'énergie, seul le nom de la variable a changé.
         steps:
           - math: '\frac{1}{2}C\theta^2 = \frac{1}{2}\left(\frac{1}{2}C\theta_0^2\right) \implies \theta^2 = \frac{\theta_0^2}{2}'
-            note: "E_c = E_p impose E_p = E_m/2, avec E_m = ½Cθ₀²."
+            note: "$E_{c}$ = $E_{p}$ impose $E_{p}$ = $E_{m}$/2, avec $E_{m}$ = ½Cθ₀²."
           - math: '\theta = \pm\frac{\theta_0}{\sqrt{2}} = \pm\frac{0{,}30}{\sqrt{2}} \approx \pm 0{,}21\ \text{rad}'
-            note: "Même forme que x = ±X_m/√2 pour le ressort : le diagramme d'énergie est identique."
+            note: "Même forme que x = ±$X_{m}$/√2 pour le ressort : le diagramme d'énergie est identique."
       - id: q4
         part: "Partie B — Pendule pesant"
         stem: |-
@@ -193,7 +193,7 @@ exercises:
           Sans frottement, l'énergie mécanique se conserve. Au lâcher, la vitesse est nulle : toute l'énergie est potentielle de pesanteur, $E_m = mgz$. Au point le plus bas, on prend cette position comme référence d'altitude ($z = 0$, donc $E_{pp} = 0$) : toute l'énergie mécanique y est cinétique, $E_m = \frac{1}{2}mv^2$. On égale les deux et on isole $v$ — la masse se simplifie, exactement comme pour la chute libre (chapitre 3). C'est le même raccourci énergétique : la vitesse au point bas sans jamais résoudre l'équation horaire.
         steps:
           - math: 'mgz = \frac{1}{2}mv^2 \implies v = \sqrt{2gz}'
-            note: "Conservation : toute l'E_pp du départ devient E_c au point bas ; m se simplifie."
+            note: "Conservation : toute l'$E_{\\mathrm{pp}}$ du départ devient $E_{c}$ au point bas ; m se simplifie."
           - math: 'v = \sqrt{2\times 9{,}8 \times 3{,}7\times10^{-2}} \approx \sqrt{0{,}73} \approx 0{,}85\ \text{m/s}'
             note: "Application numérique, avec z = 3,7×10⁻² m trouvé à la question précédente."
       - id: q6

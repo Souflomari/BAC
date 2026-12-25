@@ -92,7 +92,7 @@ exercises:
           - math: '\ln\sqrt{x} = \tfrac{1}{2}\ln x \quad\text{et}\quad (\sqrt{x})^2 = x'
             note: "Propriété racine carrée (chapitre 3) et définition de la racine."
           - math: '4\left(\dfrac{\ln\sqrt{x}}{\sqrt{x}}\right)^2 = 4\cdot\dfrac{\tfrac{1}{4}(\ln x)^2}{x} = \dfrac{(\ln x)^2}{x}'
-            note: "Le carré du numérateur donne 1/4 (ln x)^2 ; le carré du dénominateur donne x ; le 4 compense le 1/4."
+            note: "Le carré du numérateur donne 1/4 (ln x)² ; le carré du dénominateur donne x ; le 4 compense le 1/4."
           - math: '\lim_{t \to +\infty} \dfrac{\ln t}{t} = 0 \ \ (t=\sqrt{x}) \quad\Longrightarrow\quad \lim_{x \to +\infty} \dfrac{(\ln x)^2}{x} = 4\cdot 0^2 = 0'
             note: "Croissances comparées appliquées à t=√x ; le carré d'une quantité tendant vers 0 tend vers 0."
       - id: q2d
@@ -106,7 +106,7 @@ exercises:
           - math: '\dfrac{f(x)}{x} = 1 + \dfrac{1}{2x} - \dfrac{\ln x}{x} + \dfrac{(\ln x)^2}{2x} \xrightarrow[x \to +\infty]{} 1'
             note: "Chaque terme sauf le 1 tend vers 0 (croissances comparées, question 2c) : la pente tend vers 1, la direction de (Δ)."
           - math: 'f(x) - x = \dfrac{1}{2} - \ln x + \dfrac{1}{2}(\ln x)^2 \xrightarrow[x \to +\infty]{} +\infty'
-            note: "Le terme 1/2 (ln x)^2 l'emporte : l'écart à (Δ) part à l'infini, donc pas d'asymptote mais une branche parabolique de direction y=x."
+            note: "Le terme 1/2 (ln x)² l'emporte : l'écart à (Δ) part à l'infini, donc pas d'asymptote mais une branche parabolique de direction y=x."
       - id: q3a
         part: "Première partie — Dérivée, variations et convexité"
         stem: |-
@@ -127,7 +127,7 @@ exercises:
           On dérive terme à terme. La seule subtilité est $\dfrac12(\ln x)^2$ : c'est une composée, on dérive avec $\left(\dfrac12 u^2\right)' = u'\,u$ où $u=\ln x$, donc $u'=\dfrac1x$ — ce qui donne $\dfrac{\ln x}{x}$. Les deux autres termes qui bougent, $x$ et $-\ln x$, donnent $1$ et $-\dfrac1x$. On réduit ensuite au même dénominateur $x$.
         steps:
           - math: 'f''(x) = 1 - \dfrac{1}{x} + \dfrac{1}{2}\cdot 2\ln x \cdot \dfrac{1}{x} = 1 - \dfrac{1}{x} + \dfrac{\ln x}{x}'
-            note: "Dérivée de x : 1 ; de -ln x : -1/x ; de 1/2 (ln x)^2 : ln x /x (dérivée de u^2/2 avec u = ln x, soit u fois u')."
+            note: "Dérivée de x : 1 ; de -ln x : -1/x ; de 1/2 (ln x)² : ln x /x (dérivée de u²/2 avec u = ln x, soit u fois u')."
           - math: 'f''(x) = \dfrac{x - 1 + \ln x}{x}'
             note: "Réduction au même dénominateur x."
       - id: q3c
@@ -147,9 +147,9 @@ exercises:
           On dérive $f'(x) = 1 - \dfrac1x + \dfrac{\ln x}{x}$. Le terme $-\dfrac1x$ se dérive en $\dfrac{1}{x^2}$. Le terme $\dfrac{\ln x}{x}$ est un quotient : $\left(\dfrac{\ln x}{x}\right)' = \dfrac{\frac1x\cdot x - \ln x\cdot 1}{x^2} = \dfrac{1 - \ln x}{x^2}$. On additionne et on regroupe sur $x^2$.
         steps:
           - math: 'f''''(x) = 0 + \dfrac{1}{x^2} + \dfrac{1 - \ln x}{x^2}'
-            note: "Dérivée de -1/x : +1/x^2 ; dérivée du quotient ln x / x : (1 - ln x)/x^2."
+            note: "Dérivée de -1/x : +1/x² ; dérivée du quotient ln x / x : (1 - ln x)/x²."
           - math: 'f''''(x) = \dfrac{1 + 1 - \ln x}{x^2} = \dfrac{2 - \ln x}{x^2}'
-            note: "On regroupe les numérateurs sur le dénominateur commun x^2."
+            note: "On regroupe les numérateurs sur le dénominateur commun x²."
       - id: q4b
         stem: |-
           **(0,5 pt)** En déduire que $(C)$ admet un point d'inflexion dont on déterminera les coordonnées.
@@ -157,9 +157,9 @@ exercises:
           Un point d'inflexion est un point où la convexité change, c'est-à-dire où $f''$ **change de signe**. Le dénominateur $x^2>0$ ne change jamais de signe : tout se joue sur le numérateur $2 - \ln x$, qui s'annule en $\ln x = 2$, soit $x = e^2$, en passant du positif au négatif. La convexité change bien en $x=e^2$ : c'est un point d'inflexion. On calcule son ordonnée en remplaçant $\ln(e^2)=2$.
         steps:
           - math: 'f''''(x) = 0 \iff 2 - \ln x = 0 \iff \ln x = 2 \iff x = e^2'
-            note: "f'' change de signe en x=e^2 (positif avant, négatif après) : point d'inflexion."
+            note: "f'' change de signe en x=e² (positif avant, négatif après) : point d'inflexion."
           - math: 'f(e^2) = e^2 + \tfrac{1}{2} - 2 + \tfrac{1}{2}\cdot 2^2 = e^2 + \tfrac{1}{2}'
-            note: "On remplace ln(e^2)=2 : -ln x donne -2, et 1/2 (ln x)^2 donne 1/2·4=2, qui se compensent. Point d'inflexion I(e^2 , e^2 + 1/2)."
+            note: "On remplace ln(e²)=2 : -ln x donne -2, et 1/2 (ln x)² donne 1/2·4=2, qui se compensent. Point d'inflexion I(e² , e² + 1/2)."
       - id: q5a
         part: "Première partie — Position relative et aire"
         stem: |-
@@ -168,7 +168,7 @@ exercises:
           On calcule $f(x)-x = \dfrac12 - \ln x + \dfrac12(\ln x)^2$ et on reconnaît un carré : $\dfrac12\big[(\ln x)^2 - 2\ln x + 1\big] = \dfrac12(\ln x - 1)^2$. Un carré est toujours $\ge 0$, donc $f(x) \ge x$ : **$(C)$ est au-dessus de $(\Delta)$** sur tout $]0,+\infty[$. L'égalité (contact) a lieu uniquement quand le carré est nul, c'est-à-dire $\ln x = 1$, soit $x = e$ : les deux courbes se touchent au point $(e,e)$.
         steps:
           - math: 'f(x) - x = \tfrac{1}{2} - \ln x + \tfrac{1}{2}(\ln x)^2 = \tfrac{1}{2}\big[(\ln x)^2 - 2\ln x + 1\big] = \tfrac{1}{2}(\ln x - 1)^2'
-            note: "Identité remarquable : (ln x)^2 - 2 ln x + 1 = (ln x - 1)^2."
+            note: "Identité remarquable : (ln x)² - 2 ln x + 1 = (ln x - 1)²."
           - math: '\tfrac{1}{2}(\ln x - 1)^2 \ge 0 \ \Rightarrow\ f(x) \ge x, \quad \text{égalité} \iff \ln x = 1 \iff x = e'
             note: "(C) est au-dessus de (Δ):y=x partout, avec un unique point de contact en (e , e)."
       - id: q5b
@@ -211,9 +211,9 @@ exercises:
           - math: '\int_1^e \ln x\,dx = \big[x\ln x - x\big]_1^e = (e - e) - (0 - 1) = 1'
             note: "Avec la primitive H (question 6a)."
           - math: '\mathcal{A} = \tfrac{1}{2}(e-2) - 1 + \tfrac{1}{2}(e-1) = e - \tfrac{5}{2}'
-            note: "En réutilisant ∫(ln x)^2 = e-2, ∫ln x = 1 et ∫1 = e-1."
+            note: "En réutilisant ∫(ln x)² = e-2, ∫ln x = 1 et ∫1 = e-1."
           - math: '\mathcal{A} = \left(e - \tfrac{5}{2}\right)\ \text{cm}^2 \approx 0{,}22\ \text{cm}^2'
-            note: "Unité orthonormée 1 cm : une unité d'aire vaut 1 cm^2. L'aire est positive, comme attendu."
+            note: "Unité orthonormée 1 cm : une unité d'aire vaut 1 cm². L'aire est positive, comme attendu."
       - id: q7a
         part: "Deuxième partie — La suite $u_0=1$, $u_{n+1}=f(u_n)$"
         stem: |-
@@ -234,7 +234,7 @@ exercises:
           Pour comparer $u_{n+1}$ et $u_n$, on étudie le signe de $u_{n+1} - u_n = f(u_n) - u_n$. Mais on connaît déjà cette différence : la question 5a a montré $f(x) - x = \dfrac12(\ln x - 1)^2$, qui est un carré, donc $\ge 0$. Appliquée à $x = u_n$, elle donne $u_{n+1} - u_n \ge 0$ : la suite est **croissante**.
         steps:
           - math: 'u_{n+1} - u_n = f(u_n) - u_n = \tfrac{1}{2}(\ln u_n - 1)^2 \ge 0'
-            note: "On réutilise f(x)-x = 1/2 (ln x - 1)^2 (question 5a), un carré donc positif."
+            note: "On réutilise f(x)-x = 1/2 (ln x - 1)² (question 5a), un carré donc positif."
       - id: q7c
         stem: |-
           **(0,5 pt)** En déduire que la suite $(u_n)$ est convergente.
@@ -252,7 +252,7 @@ exercises:
           - math: '1 \le u_n \le e \ \Rightarrow\ \ell \in [1,e]\ ; \quad u_{n+1}=f(u_n),\ f \text{ continue} \ \Rightarrow\ \ell = f(\ell)'
             note: "La limite est un point fixe de f, et vit dans [1,e]."
           - math: 'f(\ell) = \ell \iff \tfrac{1}{2}(\ln\ell - 1)^2 = 0 \iff \ln\ell = 1 \iff \ell = e'
-            note: "On réutilise f(x)-x=1/2(ln x -1)^2. Comme e ∈ [1,e] : lim u_n = e."
+            note: "On réutilise f(x)-x=1/2(ln x -1)². Comme e ∈ [1,e] : lim $u_{n}$ = e."
 
   # ── r-variation — fresh anti-memorisation twin (NOT a real sujet) ────────
   # Same deep skills as r-bac (domaine du ln, limites + croissances comparées,
@@ -323,7 +323,7 @@ exercises:
           Pour le signe, le dénominateur $x>0$ ne compte pas : on étudie le numérateur $n(x) = x - 2\ln x + 2$ par sa monotonie. $n'(x) = 1 - \dfrac2x = \dfrac{x-2}{x}$, négatif sur $]0,2[$, positif après : $n$ admet un **minimum** en $x=2$, valant $n(2) = 4 - 2\ln 2 > 0$ (car $2\ln 2 = \ln 4 < 4$). Donc $n(x)>0$ partout, $f'(x)>0$, et $f$ est **strictement croissante**.
         steps:
           - math: 'f''(x) = 1 - \dfrac{2(\ln x - 1)}{x} = \dfrac{x - 2\ln x + 2}{x}'
-            note: "Dérivée de -(ln x -1)^2 : -2(ln x -1)·(1/x). Réduction au dénominateur x."
+            note: "Dérivée de -(ln x -1)² : -2(ln x -1)·(1/x). Réduction au dénominateur x."
           - math: 'n(x) = x - 2\ln x + 2, \quad n''(x) = 1 - \dfrac{2}{x} = \dfrac{x-2}{x}'
             note: "On étudie le signe du numérateur n(x) par sa dérivée : minimum en x=2."
           - math: 'n(2) = 4 - 2\ln 2 > 0 \ \Rightarrow\ n(x) > 0 \ \Rightarrow\ f''(x) > 0 \ \text{ sur } ]0,+\infty['
@@ -368,9 +368,9 @@ exercises:
           - math: '\mathcal{A} = \int_1^e \big(x - f(x)\big)\,dx = \int_1^e (\ln x - 1)^2\,dx = \int_1^e \big((\ln x)^2 - 2\ln x + 1\big)\,dx'
             note: "(Δ) au-dessus de (C) sur [1,e] : on intègre x - f(x). On développe le carré."
           - math: '\mathcal{A} = (e - 2) - 2\cdot 1 + (e - 1) = 2e - 5'
-            note: "En réutilisant ∫(ln x)^2 = e-2, ∫ln x = 1, ∫1 = e-1."
+            note: "En réutilisant ∫(ln x)² = e-2, ∫ln x = 1, ∫1 = e-1."
           - math: '\mathcal{A} = (2e - 5)\ \text{cm}^2 \approx 0{,}44\ \text{cm}^2'
-            note: "Repère orthonormé d'unité 1 cm : l'unité d'aire vaut 1 cm^2. Aire positive."
+            note: "Repère orthonormé d'unité 1 cm : l'unité d'aire vaut 1 cm². Aire positive."
       - id: q9
         part: "Partie D — La suite $u_0=e^2$, $u_{n+1}=f(u_n)$"
         stem: |-
@@ -391,7 +391,7 @@ exercises:
           On étudie le signe de $u_{n+1} - u_n = f(u_n) - u_n$. La question 6 a montré $f(x) - x = -(\ln x - 1)^2 \le 0$. Appliquée à $x = u_n$, elle donne $u_{n+1} - u_n \le 0$ : la suite est **décroissante** (c'est le miroir du sujet, où la même différence était positive).
         steps:
           - math: 'u_{n+1} - u_n = f(u_n) - u_n = -(\ln u_n - 1)^2 \le 0'
-            note: "On réutilise f(x)-x = -(ln x -1)^2 (question 6), opposé d'un carré donc négatif."
+            note: "On réutilise f(x)-x = -(ln x -1)² (question 6), opposé d'un carré donc négatif."
       - id: q11
         stem: |-
           En déduire que $(u_n)$ est convergente et calculer sa limite.
@@ -401,4 +401,4 @@ exercises:
           - math: '(u_n) \text{ décroissante et minorée par } e \ \Longrightarrow\ (u_n) \text{ converge, } \ell \in [e, e^2]'
             note: "Théorème de convergence monotone."
           - math: '\ell = f(\ell) \iff -(\ln\ell - 1)^2 = 0 \iff \ln\ell = 1 \iff \ell = e'
-            note: "La limite est le point fixe de f dans [e, e^2] : lim u_n = e."
+            note: "La limite est le point fixe de f dans [e, e²] : lim $u_{n}$ = e."

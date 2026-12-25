@@ -299,11 +299,11 @@ entries:
           - math: '\vec P + \vec f + \vec F_a = m\vec a'
             note: "Deuxième loi de Newton : le bilan à trois forces du chapitre 8, poussée d'Archimède comprise."
           - math: 'm\frac{dv_G}{dt} = mg - k\,v_G - \rho V g'
-            note: "Projection sur (O, j) orienté vers le bas : poids +mg, frottement -k v_G, Archimède -rho V g (elle pointe vers le haut, contre le sens de l'axe)."
+            note: "Projection sur (O, j) orienté vers le bas : poids +mg, frottement -k $v_{G}$, Archimède -ρ V g (elle pointe vers le haut, contre le sens de l'axe)."
           - math: '\frac{dv_G}{dt} = \left(g - \frac{\rho V g}{m}\right) - \frac{k}{m}\,v_G'
             note: "On divise par m et on regroupe les termes constants d'un côté."
           - math: '\boxed{\frac{dv_G}{dt} + \frac{1}{\tau}\,v_G = A} \qquad \text{avec} \qquad \tau = \frac{m}{k} \qquad \text{et} \qquad A = g - \frac{\rho V g}{m}'
-            note: "On identifie terme à terme : le coefficient de v_G donne 1/tau (inchangé par rapport au chapitre 8), le terme constant donne A (qui, lui, contient désormais Archimède)."
+            note: "On identifie terme à terme : le coefficient de $v_{G}$ donne 1/τ (inchangé par rapport au chapitre 8), le terme constant donne A (qui, lui, contient désormais Archimède)."
       - id: q2
         numero: "2"
         stem: |-
@@ -320,11 +320,11 @@ entries:
           La question 1 a identifié $\tau=m/k$ et $A=g-\rho Vg/m$ — mais pour les *valeurs numériques*, pas besoin de connaître $\rho$, $V$ ni $g$ séparément : on dispose déjà de $m$ (donnée) et de $\tau$, $v_{Glim}$ (lus au graphe, question 2). $\tau=m/k$ s'inverse directement pour donner $k$. Et en régime permanent (chapitre 8 : « annuler l'accélération dans l'équation différentielle »), $0 = A - v_{Glim}/\tau$, donc $A = v_{Glim}/\tau$ — encore une fois, aucune résolution complète de l'équation différentielle, seulement une lecture au régime stabilisé.
         steps:
           - math: 'k = \frac{m}{\tau} = \frac{2\times10^{-2}}{0{,}054}'
-            note: "On inverse tau = m/k (identification de la question 1), avec m donné et tau lu au graphe (question 2)."
+            note: "On inverse τ = m/k (identification de la question 1), avec m donné et τ lu au graphe (question 2)."
           - math: '\boxed{k \approx 0{,}37\ \text{kg.s}^{-1}}'
             note: "Application numérique."
           - math: 'A = \frac{v_{Glim}}{\tau} = \frac{0{,}50}{0{,}054}'
-            note: "En régime permanent (chapitre 8), v_Glim = A tau ; on isole A avec les deux valeurs lues au graphe."
+            note: "En régime permanent (chapitre 8), $v_{\\mathrm{Glim}}$ = A τ ; on isole A avec les deux valeurs lues au graphe."
           - math: '\boxed{A \approx 9{,}26\ \text{m.s}^{-2}}'
             note: "Cohérent avec l'équation numérique donnée à la question suivante : le pont se referme."
       - id: q4
@@ -344,11 +344,11 @@ entries:
           Geste central d'Euler (chapitre 9) : la pente $a_i$ ne se lit jamais dans le tableau, elle se **recalcule** à chaque instant à partir de $v_i$ courant, via l'équation différentielle numérique donnée. On calcule d'abord $a_3$ en évaluant cette équation en $v_3=0{,}126\ \text{m/s}$ (la ligne $t=0{,}015\ \text{s}$) ; puis on avance d'un pas $\Delta t=0{,}005\ \text{s}$ (l'écart entre deux lignes du tableau) avec la formule $v_{i+1}=v_i+a_i\Delta t$ pour obtenir $v_4$.
         steps:
           - math: 'a_3 = 9{,}26 - 18{,}52\times v_3 = 9{,}26 - 18{,}52\times 0{,}126'
-            note: "On évalue l'équation différentielle numérique en v_3 = 0,126 m/s (ligne t = 0,015 s du tableau)."
+            note: "On évalue l'équation différentielle numérique en $v_{3}$ = 0,126 m/s (ligne t = 0,015 s du tableau)."
           - math: '\boxed{a_3 \approx 6{,}93\ \text{m.s}^{-2}}'
             note: "Déjà bien en dessous de A = 9,26 : le frottement mord de plus en plus, exactement le mécanisme du chapitre 8."
           - math: 'v_4 = v_3 + a_3\,\Delta t = 0{,}126 + 6{,}93\times 0{,}005'
-            note: "Récurrence d'Euler entre t = 0,015 s et t = 0,020 s, avec le pas Delta t = 0,005 s lu dans le tableau."
+            note: "Récurrence d'Euler entre t = 0,015 s et t = 0,020 s, avec le pas Δ t = 0,005 s lu dans le tableau."
           - math: '\boxed{v_4 \approx 0{,}161\ \text{m.s}^{-1}}'
             note: "Cohérent avec la suite du tableau (v = 0,192 m/s à t = 0,025 s), qui se reconstitue à l'identique par le même geste."
 
@@ -416,7 +416,7 @@ entries:
           - math: 'a_x = 0 \qquad a_y = -g'
             note: "Projection sur (C, i1, j1) : j1 vertical vers le haut, i1 horizontal, même repère-type qu'au chapitre 3 (g purement vertical)."
           - math: '\boxed{\frac{dx_G}{dt} = V_C\cos\alpha \qquad \frac{dy_G}{dt} = -g\,t + V_C\sin\alpha}'
-            note: "Première primitivation, avec la vitesse initiale V_C au point C décomposée comme au chapitre 3 : V_C cos(alpha) et V_C sin(alpha)."
+            note: "Première primitivation, avec la vitesse initiale $V_{C}$ au point C décomposée comme au chapitre 3 : $V_{C}$ cos(α) et $V_{C}$ sin(α)."
       - id: q2
         numero: "2"
         stem: |-
@@ -425,11 +425,11 @@ entries:
           On identifie d'abord les deux composantes de la vitesse initiale en comparant les équations horaires numériques aux formes générales du chapitre 3 : le coefficient de $t$ dans $x_G(t)$ est $v_{0x}=V_C\cos\alpha$, et celui dans $y_G(t)$ (à côté du terme en $t$, sachant que le coefficient de $t^2$ vaut $-g/2$) est $v_{0y}=V_C\sin\alpha$. Une fois les deux composantes connues, on remonte à la norme par Pythagore — la démarche inverse de la décomposition $v_{0x}=v_0\cos\alpha$, $v_{0y}=v_0\sin\alpha$ vue au chapitre 3.
         steps:
           - math: 'x_G(t) = V_C\cos\alpha \cdot t = 19{,}02\,t \implies V_C\cos\alpha = 19{,}02\ \text{m.s}^{-1}'
-            note: "On identifie le coefficient de t dans x_G(t) à V_C cos(alpha) (chapitre 3)."
+            note: "On identifie le coefficient de t dans $x_{G}$(t) à $V_{C}$ cos(α) (chapitre 3)."
           - math: 'y_G(t) = V_C\sin\alpha \cdot t - \frac{g}{2}t^2 = 6{,}18\,t - 5\,t^2 \implies V_C\sin\alpha = 6{,}18\ \text{m.s}^{-1}'
-            note: "Même identification sur y_G(t) : le coefficient de t donne V_C sin(alpha) (et -g/2 = -5 confirme au passage g = 10 m/s^2)."
+            note: "Même identification sur $y_{G}$(t) : le coefficient de t donne $V_{C}$ sin(α) (et -g/2 = -5 confirme au passage g = 10 m/s²)."
           - math: 'V_C = \sqrt{(V_C\cos\alpha)^2 + (V_C\sin\alpha)^2} = \sqrt{19{,}02^2 + 6{,}18^2}'
-            note: "Norme du vecteur vitesse : on remonte des deux composantes à V_C par Pythagore."
+            note: "Norme du vecteur vitesse : on remonte des deux composantes à $V_{C}$ par Pythagore."
           - math: '\boxed{V_C \approx 20{,}0\ \text{m.s}^{-1}}'
             note: "Vérification demandée par l'énoncé."
       - id: q3a
@@ -446,7 +446,7 @@ entries:
           - math: 'CP = x_G(t_P) = 19{,}02\times 1{,}236'
             note: "La portée est la position horizontale à cet instant, comme au chapitre 5."
           - math: '\boxed{CP \approx 23{,}5\ \text{m} < 30\ \text{m}}'
-            note: "La condition CP >= 30 m n'est pas vérifiée : le saut n'est pas réussi."
+            note: "La condition CP ≥ 30 m n'est pas vérifiée : le saut n'est pas réussi."
       - id: q3b
         numero: "3"
         stem: |-
@@ -455,9 +455,9 @@ entries:
           On réutilise directement la formule de la portée établie au chapitre 5, $D=\dfrac{v_0^2\sin(2\alpha)}{g}$, en gardant l'angle $\alpha=18°$ fixé (rien dans l'énoncé ne le change) et en faisant varier seulement la vitesse au décollage $V_0=V_C$. La vitesse minimale est celle qui amène $D$ exactement au seuil de réussite, $D=30\ \text{m}$ : on résout pour $V_{min}$.
         steps:
           - math: 'D(\alpha, V_0) = \frac{V_0^2\sin(2\alpha)}{g}'
-            note: "Formule de la portée du chapitre 5, avec alpha = 18 degrés fixe (seule la vitesse au tremplin change ici)."
+            note: "Formule de la portée du chapitre 5, avec α = 18 degrés fixe (seule la vitesse au tremplin change ici)."
           - math: '30 = \frac{V_{min}^2\sin(2\times 18^\circ)}{g} \implies V_{min}^2 = \frac{30\,g}{\sin 36^\circ}'
-            note: "On impose CP = 30 m exactement (le seuil de réussite) et on isole V_min."
+            note: "On impose CP = 30 m exactement (le seuil de réussite) et on isole $V_{\\mathrm{min}}$."
           - math: 'V_{min}^2 = \frac{30\times 10}{0{,}588} \approx 510'
             note: "Application numérique avec g = 10 et sin(36 degrés) = 0,588."
           - math: '\boxed{V_{min} \approx 22{,}6\ \text{m.s}^{-1}}'
@@ -549,7 +549,7 @@ entries:
           L'équation établie à la question 1 est $\dfrac{dv}{dt}=g-\dfrac{k}{m}v$, et $g=10\ \text{m.s}^{-2}$ est déjà connu. Pour le coefficient $k/m$, pas besoin de $k$ isolément : en régime permanent $g=\dfrac{k}{m}v_\ell$ (question 2), donc $k/m=g/v_\ell$, avec $v_\ell$ lu à la question 3. On remplace, et le coefficient tombe.
         steps:
           - math: '\frac{k}{m} = \frac{g}{v_\ell} = \frac{10}{1{,}5} \approx 6{,}67\ \text{s}^{-1}'
-            note: "De v_lim = mg/k on tire k/m = g/v_lim, avec v_lim lu sur la figure."
+            note: "De $v_{\\mathrm{lim}}$ = mg/k on tire k/m = g/$v_{\\mathrm{lim}}$, avec $v_{\\mathrm{lim}}$ lu sur la figure."
           - math: '\boxed{\frac{dv}{dt} = g - \frac{k}{m}\,v = 10 - 6{,}67\,v}'
             note: "On substitue g = 10 et k/m = 6,67 : la forme annoncée est bien vérifiée."
       - id: q5a
@@ -567,7 +567,7 @@ entries:
           L'accélération à un instant ne se lit pas dans le tableau : elle se recalcule à partir de la vitesse de ce même instant (chapitre 9), via l'équation différentielle vérifiée à la question 4. On applique donc $a_1 = 10 - 6{,}67\,v_1$ avec $v_1 = 0{,}150\ \text{m.s}^{-1}$.
         steps:
           - math: 'a_1 = 10 - 6{,}67\,v_1 = 10 - 6{,}67\times 0{,}150'
-            note: "On évalue l'équation différentielle en v_1 = 0,150 m/s."
+            note: "On évalue l'équation différentielle en $v_{1}$ = 0,150 m/s."
           - math: '\boxed{a_1 \approx 9{,}0\ \text{m.s}^{-2}}'
             note: "Un peu en dessous de g = 10 : la bille accélère encore, mais moins vite, car le frottement a commencé à agir."
       - id: q5b
@@ -580,7 +580,7 @@ entries:
           - math: 'v_3 = v_2 + a_2\,\Delta t = 0{,}285 + 8{,}10\times 0{,}015'
             note: "Récurrence d'Euler entre t2 et t3, avec les valeurs du tableau."
           - math: '\boxed{v_3 \approx 0{,}41\ \text{m.s}^{-1}}'
-            note: "La suite des vitesses continue de croître vers le palier v_ell = 1,5 m/s."
+            note: "La suite des vitesses continue de croître vers le palier $v_{\\mathrm{ell}}$ = 1,5 m/s."
 
   # ── bk-2021-n-x5 — 2021 N, Exercice V : parachutiste (chute libre puis frottement quadratique) ──
   - id: bk-2021-n-x5
@@ -661,11 +661,11 @@ entries:
           Même méthode qu'au chapitre 8, mais avec le second modèle de frottement présenté là-bas — quadratique, $f=k v^2$ — ici baptisé $\alpha$ plutôt que $k$ (l'énoncé réserve la lettre $k$ à autre chose : le vecteur unitaire de l'axe $\vec k$). Le poids et le frottement sont les deux seules forces ; le frottement s'oppose au mouvement, donc pointe en sens contraire du sens de la chute — c'est-à-dire contre le sens de $\vec k$, exactement comme au chapitre 8.
         steps:
           - math: 'm\vec a = \vec P + \vec F \qquad \text{avec} \qquad \vec F = -\alpha\,v^2\,\vec k'
-            note: "Deuxième loi de Newton : poids et frottement quadratique (chapitre 8, modèle f = k v^2, ici renommé alpha)."
+            note: "Deuxième loi de Newton : poids et frottement quadratique (chapitre 8, modèle f = k v², ici renommé α)."
           - math: 'm\frac{dv}{dt} = mg - \alpha\,v^2'
-            note: "Projection sur l'axe (O, k), orienté vers le bas comme la chute : poids +mg, frottement -alpha v^2 (il s'oppose au mouvement)."
+            note: "Projection sur l'axe (O, k), orienté vers le bas comme la chute : poids +mg, frottement -α v² (il s'oppose au mouvement)."
           - math: '\boxed{\frac{dv}{dt} + \frac{\alpha}{m}\,v^2 = g}'
-            note: "On divise par m et on range le terme en v^2 à gauche."
+            note: "On divise par m et on range le terme en v² à gauche."
       - id: q2b
         stem: |-
           **(0,25 pt)** Trouver l'expression de la vitesse limite $V_\ell$ du mouvement en fonction de $m$, $g$ et $\alpha$.
@@ -675,7 +675,7 @@ entries:
           - math: '\frac{dv}{dt}=0 \implies g - \frac{\alpha}{m}V_\ell^2 = 0'
             note: "Régime permanent : on annule l'accélération, comme au chapitre 8."
           - math: '\boxed{V_\ell = \sqrt{\frac{mg}{\alpha}}}'
-            note: "Racine carrée car le frottement dépend de v^2 (chapitre 8, cas quadratique) et non de v directement."
+            note: "Racine carrée car le frottement dépend de v² (chapitre 8, cas quadratique) et non de v directement."
       - id: q2c
         stem: |-
           **(0,25 pt)** Déterminer graphiquement $V_\ell$.
@@ -690,7 +690,7 @@ entries:
           On isole $\alpha$ dans l'expression symbolique de la question précédente, en utilisant $V_\ell$ lu au graphe (question 2c) et $m$, $g$ donnés.
         steps:
           - math: '\alpha = \frac{mg}{V_\ell^2} = \frac{100\times 10}{5{,}0^2}'
-            note: "On inverse V_ell = racine(mg/alpha), avec V_ell lu au graphe."
+            note: "On inverse $V_{\\mathrm{ell}}$ = racine(mg/α), avec $V_{\\mathrm{ell}}$ lu au graphe."
           - math: '\boxed{\alpha \approx 40\ \text{(unités SI)}}'
             note: "Ordre de grandeur cohérent pour un frottement quadratique dans l'air."
       - id: q3
@@ -701,7 +701,7 @@ entries:
           Aucune formule directe ne donne cette distance : il faut découper le vol en segments dont on connaît chacun la distance parcourue, puis retrancher du total. Trois morceaux : la phase 1, chute libre de durée $\Delta t_1=4\ \text{s}$, dont la distance se calcule par $\frac{1}{2}g\Delta t_1^2$ (chapitre 2) ; le régime permanent de la phase 2, où la vitesse est quasi constante à $V_\ell$ (chapitre 8) sur une durée qu'on obtient en comptant — durée totale $\Delta t=70\ \text{s}$, moins la phase 1, moins les $30\ \text{s}$ de régime initial de la phase 2 lus sur la figure 3 (la ligne pointillée verticale) ; et enfin le régime initial de la phase 2 lui-même, dont la distance $d$ est justement l'inconnue. La hauteur totale de chute $h$ se répartit entre ces trois segments, d'où $d = h - h_1 - h_{perm}$.
         steps:
           - math: 'h_1 = \frac{1}{2}g\,\Delta t_1^2 = \frac{1}{2}\times 10\times 4^2'
-            note: "Phase 1, chute libre (question 1b) : distance parcourue en un temps Delta t1, formule du chapitre 2."
+            note: "Phase 1, chute libre (question 1b) : distance parcourue en un temps Δ t1, formule du chapitre 2."
           - math: '\boxed{h_1 = 80\ \text{m}}'
             note: "Hauteur perdue durant la phase 1 (parachute fermé)."
           - math: 't_{perm} = \Delta t - \Delta t_1 - 30 = 70 - 4 - 30 = 36\ \text{s}'
@@ -987,13 +987,13 @@ entries:
           - math: 'm\vec a = \vec P + \vec f + \vec F_a'
             note: "Deuxième loi de Newton : les trois forces du chapitre 8 — poids, frottement, poussée d'Archimède."
           - math: 'm\frac{dv}{dt} = mg - k\,v - \rho_r V g'
-            note: "Projection sur (O,k) orienté vers le bas : poids +mg, frottement -kv, Archimède -rho_r V g (elle pointe vers le haut)."
+            note: "Projection sur (O,k) orienté vers le bas : poids +mg, frottement -kv, Archimède -$ρ_{r}$ V g (elle pointe vers le haut)."
           - math: 'm = \rho_a V \implies V = \frac{m}{\rho_a}'
-            note: "La bille est homogène : sa propre masse volumique rho_a relie sa masse et son volume — pas une relation du chapitre 8, mais une définition de base (masse volumique) mobilisée ici pour éliminer V."
+            note: "La bille est homogène : sa propre masse volumique $ρ_{a}$ relie sa masse et son volume — pas une relation du chapitre 8, mais une définition de base (masse volumique) mobilisée ici pour éliminer V."
           - math: 'm\frac{dv}{dt} = mg\left(1-\frac{\rho_r}{\rho_a}\right) - k\,v'
-            note: "On substitue V = m/rho_a dans le terme d'Archimède, puis on regroupe les deux termes constants (poids et Archimède) ensemble."
+            note: "On substitue V = m/$ρ_{a}$ dans le terme d'Archimède, puis on regroupe les deux termes constants (poids et Archimède) ensemble."
           - math: '\boxed{\frac{dv}{dt} + \frac{1}{\tau}v = g\left(1-\frac{\rho_r}{\rho_a}\right)} \qquad \text{avec} \qquad \tau = \frac{m}{k}'
-            note: "On divise par m : le coefficient de v redonne 1/tau comme au chapitre 8 (inchangé par Archimède, qui ne dépend pas de v) ; le terme constant, lui, contient désormais rho_r/rho_a."
+            note: "On divise par m : le coefficient de v redonne 1/τ comme au chapitre 8 (inchangé par Archimède, qui ne dépend pas de v) ; le terme constant, lui, contient désormais $ρ_{r}$/$ρ_{a}$."
       - id: q3a
         numero: "3"
         stem: |-
@@ -1006,7 +1006,7 @@ entries:
           Une fois $\tau$ lu, $k$ s'obtient en inversant l'identification $\tau=m/k$ de la question 2 (aucune nouvelle lecture graphique nécessaire).
         steps:
           - math: 'k = \frac{m}{\tau} = \frac{0{,}010}{0{,}100}'
-            note: "On inverse tau = m/k (identification de la question 2), avec m converti en kg (10 g = 0,010 kg) et tau lu au graphe."
+            note: "On inverse τ = m/k (identification de la question 2), avec m converti en kg (10 g = 0,010 kg) et τ lu au graphe."
           - math: '\boxed{k \approx 0{,}10\ \text{kg.s}^{-1}}'
             note: "Application numérique, en unités SI comme demandé."
       - id: q3b
@@ -1025,9 +1025,9 @@ entries:
           L'équation de la question 2 donne, en régime permanent ($dv/dt=0$), $V_\ell/\tau = g\left(1-\rho_r/\rho_a\right)$ — exactement le même geste qu'au chapitre 8 (annuler l'accélération dans l'équation différentielle), mais appliqué ici à une équation qui contient $\rho_r/\rho_a$ au lieu de $v$ seul. On isole $\rho_r$ algébriquement, puis on convertit $\rho_a$ en unités SI ($7{,}8\ \text{g.cm}^{-3} = 7{,}8\times 10^3\ \text{kg.m}^{-3}$) avant l'application numérique.
         steps:
           - math: '\frac{V_\ell}{\tau} = g\left(1-\frac{\rho_r}{\rho_a}\right) \implies \rho_r = \rho_a\left(1-\frac{V_\ell}{g\,\tau}\right)'
-            note: "Régime permanent (question 2, accélération nulle) résolu pour rho_r."
+            note: "Régime permanent (question 2, accélération nulle) résolu pour $ρ_{r}$."
           - math: '\rho_r = 7{,}8\times 10^3\times\left(1-\frac{0{,}880}{10\times 0{,}100}\right)'
-            note: "Application numérique, avec rho_a converti en kg/m3 (7,8 g/cm3 = 7,8e3 kg/m3)."
+            note: "Application numérique, avec $ρ_{a}$ converti en kg/m3 (7,8 g/cm3 = 7,8 × 10³ kg/m3)."
           - math: '\boxed{\rho_r \approx 936\ \text{kg.m}^{-3}}'
             note: "Valeur cohérente avec la masse volumique tabulée de l'huile de ricin (environ 960 kg/m3)."
 
@@ -1107,7 +1107,7 @@ entries:
           - math: 'm_s\frac{v^2}{R_T+h_1} = G\frac{M_T\,m_s}{(R_T+h_1)^2}'
             note: "Deuxième loi projetée sur la normale (chapitre 10), avec la force trouvée à la question 1.1 (option B)."
           - math: 'v^2 = \frac{G\,M_T}{R_T+h_1}'
-            note: "La masse m_s du satellite se simplifie des deux côtés — même mécanisme qu'au chapitre 10."
+            note: "La masse $m_{s}$ du satellite se simplifie des deux côtés — même mécanisme qu'au chapitre 10."
           - math: '\boxed{v = \sqrt{\frac{G\,M_T}{R_T+h_1}}}'
             note: "On prend la racine carrée : c'est l'expression demandée."
       - id: q1c
@@ -1133,11 +1133,11 @@ entries:
           La troisième loi de Kepler (chapitre 11) dit que $T^2/r^3$ est la **même constante** pour toutes les orbites autour d'un même astre — donc pour les deux orbites de ce satellite, $T_1^2/r_1^3 = T_2^2/r_2^3$, avec $r_1=7380\ \text{km}$ et $T_1$ déjà connus (question 1.3). On isole $r_2$, puis on retranche $R_T$ pour obtenir l'altitude $h_2$ demandée.
         steps:
           - math: '\frac{T_1^2}{r_1^3} = \frac{T_2^2}{r_2^3} \implies r_2 = r_1\left(\frac{T_2}{T_1}\right)^{2/3}'
-            note: "Troisième loi de Kepler (chapitre 11) : le rapport T^2/r^3 est le même pour les deux orbites."
+            note: "Troisième loi de Kepler (chapitre 11) : le rapport T²/r³ est le même pour les deux orbites."
           - math: 'r_2 = 7380\times\left(\frac{24}{1{,}754}\right)^{2/3} \approx 4{,}23\times 10^4\ \text{km}'
-            note: "Application numérique, avec T_2 = 24 h et T_1 = 1,754 h dans la même unité."
+            note: "Application numérique, avec $T_{2}$ = 24 h et $T_{1}$ = 1,754 h dans la même unité."
           - math: '\boxed{h_2 = r_2 - R_T \approx 4{,}23\times 10^4 - 6{,}38\times 10^3 \approx 3{,}6\times 10^4\ \text{km}}'
-            note: "On retranche le rayon terrestre : c'est l'altitude géostationnaire (chapitre 11), cohérente avec T_2 = 24 h."
+            note: "On retranche le rayon terrestre : c'est l'altitude géostationnaire (chapitre 11), cohérente avec $T_{2}$ = 24 h."
 
   # ── bk-2023-n-x4 — 2023 N, Exercice 4 (Partie I) : chute d'une balle, frottement linéaire, Euler ──
   - id: bk-2023-n-x4
@@ -1208,9 +1208,9 @@ entries:
           - math: 'a_z = -g'
             note: "Axe Z orienté vers le haut (figure 1) : g pointe en sens opposé, comme au chapitre 2."
           - math: 'v_z(t) = V_0 - g\,t = 12 - 10\,t'
-            note: "Première primitivation, vitesse initiale V0 = 12 m/s vers le haut (chapitre 2)."
+            note: "Première primitivation, vitesse initiale V₀ = 12 m/s vers le haut (chapitre 2)."
           - math: '\boxed{z(t) = V_0\,t - \frac{1}{2}g\,t^2 = 12\,t - 5\,t^2}'
-            note: "Seconde primitivation, avec z0 = 0 au point de lancement O."
+            note: "Seconde primitivation, avec z₀ = 0 au point de lancement O."
       - id: q2a
         numero: "1-2-1"
         stem: |-
@@ -1232,9 +1232,9 @@ entries:
           Comme au chapitre 2 (l'exemple de la balle lancée vers le haut), l'autre instant, en plus de $t=0$, où $z(t)=0$ correspond exactement au double du temps de montée — la symétrie montée-descente. On calcule cet instant, puis on l'injecte dans $v_z(t)$ pour obtenir la valeur algébrique demandée.
         steps:
           - math: 'z(t)=0 \implies t(12-5t)=0 \implies t=0\ \text{ou}\ t_O=2{,}4\ \text{s}'
-            note: "Autre racine de z(t)=0 (chapitre 2) : exactement le double de t_sommet = 1,2 s, la symétrie montée-descente."
+            note: "Autre racine de z(t)=0 (chapitre 2) : exactement le double de $t_{\\mathrm{sommet}}$ = 1,2 s, la symétrie montée-descente."
           - math: 'v_{OZ} = v_z(t_O) = 12-10\times 2{,}4'
-            note: "On substitue dans v_z(t) (question 1)."
+            note: "On substitue dans $v_{z}$(t) (question 1)."
           - math: '\boxed{v_{OZ} \approx -12\ \text{m.s}^{-1}}'
             note: "Négative : G repasse par O en descendant, dans le sens opposé à l'axe Z (vers le haut)."
       - id: q3a
@@ -1264,9 +1264,9 @@ entries:
           Même geste qu'au chapitre 8 : on annule l'accélération dans l'équation différentielle pour trouver le régime permanent, sans jamais résoudre l'équation en entier. Ici $v_\ell$ ressort négative (elle pointe vers le bas, dans le sens opposé à l'axe $Z$ choisi vers le haut) — la norme demandée est sa valeur absolue.
         steps:
           - math: '\frac{dv_z}{dt}=0 \implies -g-\frac{v_\ell}{\tau}=0 \implies v_\ell=-g\,\tau'
-            note: "Régime permanent (chapitre 8) : on annule l'accélération. v_ell négatif car la bille tombe, dans le sens opposé à l'axe Z."
+            note: "Régime permanent (chapitre 8) : on annule l'accélération. $v_{\\mathrm{ell}}$ négatif car la bille tombe, dans le sens opposé à l'axe Z."
           - math: '\tau = \frac{m}{\lambda} = \frac{0{,}080}{0{,}12} \approx 0{,}667\ \text{s}'
-            note: "Application numérique de tau = m/lambda."
+            note: "Application numérique de τ = m/λ."
           - math: '\boxed{|v_\ell| = g\,\tau \approx 6{,}7\ \text{m.s}^{-1}}'
             note: "Norme de la vitesse limite demandée par l'énoncé."
       - id: q3c
@@ -1277,13 +1277,13 @@ entries:
           Ici l'énoncé donne l'accélération $a_{i-1}$, pas la vitesse $v_{i-1}$ — l'inverse de l'application habituelle d'Euler, qui part d'une vitesse connue pour en déduire l'accélération. Il faut donc d'abord **inverser** l'équation différentielle de la question 2-1 pour retrouver $v_{i-1}$ à partir de $a_{i-1}$ donné (une manipulation algébrique, pas une nouvelle idée physique), puis appliquer la récurrence d'Euler standard du chapitre 9, $v_i=v_{i-1}+a_{i-1}\Delta t$, exactement comme d'habitude.
         steps:
           - math: 'a_{i-1} = -g-\frac{v_{i-1}}{\tau} = 5 \implies v_{i-1} = -\tau\left(g+5\right)'
-            note: "On repart de l'équation différentielle (question 2-1) pour retrouver v_(i-1) à partir de a_(i-1) donné — le chapitre 9 part toujours de v_i connu, jamais l'inverse."
+            note: "On repart de l'équation différentielle (question 2-1) pour retrouver $v_{i-1}$ à partir de $a_{i-1}$ donné — le chapitre 9 part toujours de $v_{i}$ connu, jamais l'inverse."
           - math: 'v_{i-1} = -0{,}667\times(10+5) \approx -10\ \text{m.s}^{-1}'
             note: "Application numérique."
           - math: 'v_z(t_i) = v_{i-1} + a_{i-1}\,\Delta t = -10 + 5\times 0{,}066'
-            note: "Récurrence d'Euler standard (chapitre 9), à présent que v_(i-1) est connu."
+            note: "Récurrence d'Euler standard (chapitre 9), à présent que $v_{i-1}$ est connu."
           - math: '\boxed{v_z(t_i) \approx -9{,}67\ \text{m.s}^{-1}}'
-            note: "Cohérent : la bille continue de ralentir en valeur absolue, s'approchant de v_ell = -6,7 m/s."
+            note: "Cohérent : la bille continue de ralentir en valeur absolue, s'approchant de $v_{\\mathrm{ell}}$ = -6,7 m/s."
 
   # ── bk-2023-r-x4 — 2023 R, Exercice 4 (Partie I) : service au volley-ball ──
   - id: bk-2023-r-x4
@@ -1547,13 +1547,13 @@ entries:
           - math: 'm_B\vec a = \vec P + \vec f + \vec F'
             note: "Deuxième loi : les trois forces du chapitre 8 — poids, frottement, poussée d'Archimède."
           - math: 'm_B\frac{dv_z}{dt} = m_B g - \mu\,v_z - \rho_L V_B g'
-            note: "Projection sur (O,k) orienté vers le bas : poids +m_B g, frottement -mu v_z, Archimède -rho_L V_B g."
+            note: "Projection sur (O,k) orienté vers le bas : poids +$m_{B}$ g, frottement -μ $v_{z}$, Archimède -$ρ_{L}$ $V_{B}$ g."
           - math: 'm_B = \rho_B V_B \implies V_B = \frac{m_B}{\rho_B}'
-            note: "La bille est homogène : définition de sa propre masse volumique rho_B."
+            note: "La bille est homogène : définition de sa propre masse volumique $ρ_{B}$."
           - math: 'm_B\frac{dv_z}{dt} = m_B g\left(1-\frac{\rho_L}{\rho_B}\right) - \mu\,v_z'
-            note: "On substitue V_B = m_B/rho_B dans le terme d'Archimède et on regroupe les termes constants."
+            note: "On substitue $V_{B}$ = $m_{B}$/$ρ_{B}$ dans le terme d'Archimède et on regroupe les termes constants."
           - math: '\boxed{\frac{dv_z}{dt} + \frac{1}{\tau}v_z = g\left(1-\frac{\rho_L}{\rho_B}\right)} \qquad \text{avec} \qquad \tau=\frac{m_B}{\mu}'
-            note: "On divise par m_B : le coefficient de v_z redonne 1/tau, inchangé par Archimède."
+            note: "On divise par $m_{B}$ : le coefficient de $v_{z}$ redonne 1/τ, inchangé par Archimède."
       - id: q2a
         numero: "2-1"
         stem: |-
@@ -1582,7 +1582,7 @@ entries:
           À $t=0$, $v_z=0$ : le frottement (qui dépend de $v_z$) est nul, mais la poussée d'Archimède, elle, ne dépend pas de $v_z$ et ne s'annule jamais — donc $a_0$ vaut exactement le terme constant de l'équation différentielle, $g(1-\rho_L/\rho_B)$, qui est aussi, par le même geste qu'au chapitre 8 (annuler l'accélération en régime permanent), égal à $v_\ell/\tau$. On peut donc obtenir $a_0$ sans nouvelle lecture graphique, à partir des deux valeurs déjà lues.
         steps:
           - math: 'a_0 = \left.\frac{dv_z}{dt}\right|_{t=0} = g\left(1-\frac{\rho_L}{\rho_B}\right) = \frac{v_\ell}{\tau}'
-            note: "A t=0, v_z=0 : seul le terme constant subsiste ; régime permanent (chapitre 8) donne aussi v_ell/tau pour ce même terme."
+            note: "A t=0, $v_{z}$=0 : seul le terme constant subsiste ; régime permanent (chapitre 8) donne aussi $v_{\\mathrm{ell}}$/τ pour ce même terme."
           - math: 'a_0 = \frac{0{,}70}{0{,}1000}'
             note: "Application numérique avec les deux valeurs lues au graphe (questions 2-1 et 2-2)."
           - math: '\boxed{a_0 \approx 7{,}0\ \text{m.s}^{-2}}'
@@ -1595,11 +1595,11 @@ entries:
           Deux inversions indépendantes : $\mu$ s'obtient en inversant $\tau=m_B/\mu$ (question 1) avec $\tau$ lu au graphe ; $\rho_L$ s'obtient en isolant $\rho_L$ dans la relation $a_0=g(1-\rho_L/\rho_B)$ établie à la question 2-3, avec $a_0$ lu (ou calculé) juste avant.
         steps:
           - math: '\mu = \frac{m_B}{\tau} = \frac{5{,}0\times 10^{-3}}{0{,}1000}'
-            note: "On inverse tau = m_B/mu (question 1), avec m_B converti en kg (5,0 g = 5,0e-3 kg)."
+            note: "On inverse τ = $m_{B}$/μ (question 1), avec $m_{B}$ converti en kg (5,0 g = 5,0 × 10⁻³ kg)."
           - math: '\boxed{\mu \approx 5{,}0\times 10^{-2}\ \text{kg.s}^{-1}}'
             note: "Application numérique."
           - math: 'a_0 = g\left(1-\frac{\rho_L}{\rho_B}\right) \implies \rho_L = \rho_B\left(1-\frac{a_0}{g}\right)'
-            note: "On reprend la relation de la question 2-3 et on isole rho_L."
+            note: "On reprend la relation de la question 2-3 et on isole $ρ_{L}$."
           - math: '\rho_L = 5{,}526\times 10^3\times\left(1-\frac{7{,}0}{10}\right)'
             note: "Application numérique."
           - math: '\boxed{\rho_L \approx 1{,}66\times 10^3\ \text{kg.m}^{-3}}'
@@ -1943,7 +1943,7 @@ entries:
           - math: 'm_S\frac{v_S^2}{R_T+h} = G\frac{m_T\,m_S}{(R_T+h)^2}'
             note: "Projection de la deuxième loi sur n (chapitre 10), avec la force de la question 1."
           - math: 'v_S^2 = \frac{G\,m_T}{R_T+h}'
-            note: "La masse m_S du satellite se simplifie des deux côtés."
+            note: "La masse $m_{S}$ du satellite se simplifie des deux côtés."
           - math: '\boxed{v_S = \sqrt{\frac{G\,m_T}{R_T+h}}}'
             note: "Racine carrée : c'est l'expression demandée."
       - id: q2c
@@ -1956,7 +1956,7 @@ entries:
           - math: 'v_S = \frac{2\pi(R_T+h)}{T}'
             note: "Vitesse = périmètre du cercle / période (mouvement circulaire uniforme, question 2-1)."
           - math: '\frac{2\pi(R_T+h)}{T} = \sqrt{\frac{G\,m_T}{R_T+h}}'
-            note: "On égale les deux expressions de v_S (question 2-2 et ci-dessus), comme au chapitre 11."
+            note: "On égale les deux expressions de $v_{S}$ (question 2-2 et ci-dessus), comme au chapitre 11."
           - math: '\frac{4\pi^2(R_T+h)^2}{T^2} = \frac{G\,m_T}{R_T+h}'
             note: "On élève les deux membres au carré."
           - math: '\boxed{\frac{T^2}{(R_T+h)^3} = \frac{4\pi^2}{G\,m_T} = k}'
@@ -1969,13 +1969,13 @@ entries:
           On isole $m_T$ dans la relation de la question précédente, puis on convertit les données en unités SI ($T$ en secondes, $R_T+h$ en mètres) avant l'application numérique.
         steps:
           - math: 'm_T = \frac{4\pi^2(R_T+h)^3}{G\,T^2}'
-            note: "On isole m_T dans la relation de la question 2-3."
+            note: "On isole $m_{T}$ dans la relation de la question 2-3."
           - math: 'T = 1\text{h}\,52\text{min} = 6720\ \text{s} \qquad R_T+h = 6380+1336 = 7716\ \text{km} = 7{,}716\times 10^6\ \text{m}'
             note: "Conversions en unités SI."
           - math: 'm_T = \frac{4\pi^2\times(7{,}716\times 10^6)^3}{6{,}67\times 10^{-11}\times 6720^2}'
             note: "Application numérique."
           - math: '\boxed{m_T \approx 6{,}0\times 10^{24}\ \text{kg}}'
-            note: "Cohérent avec la masse réelle de la Terre (environ 5,97e24 kg en table)."
+            note: "Cohérent avec la masse réelle de la Terre (environ 5,97 × 10²⁴ kg en table)."
 
   # ── bk-2025-r-x4 — 2025 R, Exercice 4 (§1) : chute libre d'un skieur,
   #    impact sur un plan incline trouve par intersection de deux courbes ──
@@ -2113,7 +2113,7 @@ entries:
           - math: 'a_x = 0 \qquad a_y = -g = -10\ \text{m.s}^{-2}'
             note: "Projection sur (O, i, j) : j vertical ascendant (chapitre 3), g opposé à j."
           - math: 'V_{0x}=V_0=30\ \text{m.s}^{-1} \qquad V_{0y}=0'
-            note: "V0 est horizontale sur la figure 1 : cas particulier alpha=0 du chapitre 3."
+            note: "V₀ est horizontale sur la figure 1 : cas particulier α=0 du chapitre 3."
           - math: '\boxed{x(t) = 30\,t} \qquad \boxed{y(t) = -5\,t^2}'
             note: "Deux primitivations, avec les conditions initiales x(0)=y(0)=0 (G confondu avec O à t=0)."
       - id: q2
@@ -2145,7 +2145,7 @@ entries:
           - math: 'y = -5\left(\frac{x}{30}\right)^2 = -\frac{5}{900}x^2'
             note: "On reporte dans y(t)."
           - math: '\boxed{y = -5{,}56\times10^{-3}\,x^2}'
-            note: "5/900 = 1/180 = 5,555...e-3, arrondi à 5,56e-3."
+            note: "5/900 = 1/180 = 5,555...e-3, arrondi à 5,56 × 10⁻³."
       - id: q3
         stem: |-
           **3-** (1 pt) Le skieur tombe au point $E$ du plan incliné de l'angle $\alpha = 20°$ par rapport à l'horizontale. Trouver la distance $d = OE$.
@@ -2191,13 +2191,13 @@ entries:
           **Le piège nommé de cette question.** Confondre $x_E$ (l'abscisse) avec $d=OE$ (la distance parcourue le long du plan). $x_E$ n'est que la projection horizontale de $OE$ ; $E$ étant sur une pente à $20°$, la distance réelle le long du plan est plus grande que $x_E$ — c'est précisément pour ça qu'on divise par $\cos\alpha$ (inférieur à 1) plutôt que de recopier $x_E$ tel quel.
         steps:
           - math: 'y_{plan}(x) = -x\tan\alpha'
-            note: "Droite du plan incliné, lue sur la figure 1 : part de O, descend à l'angle alpha sous l'horizontale."
+            note: "Droite du plan incliné, lue sur la figure 1 : part de O, descend à l'angle α sous l'horizontale."
           - math: '-5{,}56\times10^{-3}\,x^2 = -x\tan\alpha \implies x_E = \frac{\tan\alpha}{5{,}56\times10^{-3}}'
             note: "On pose le système trajectoire + plan incliné et on écarte la solution x=0 (le point O lui-même)."
           - math: 'x_E = \frac{0{,}36397}{5{,}56\times10^{-3}} \approx 65{,}5\ \text{m} \qquad y_E \approx -23{,}8\ \text{m}'
-            note: "Application numérique ; y_E vérifié par les deux équations."
+            note: "Application numérique ; $y_{E}$ vérifié par les deux équations."
           - math: '\boxed{d = OE = \frac{x_E}{\cos\alpha} \approx 69{,}7\ \text{m}}'
-            note: "Distance le long du plan, pas la simple abscisse x_E : on divise par cos(alpha)."
+            note: "Distance le long du plan, pas la simple abscisse $x_{E}$ : on divise par cos(α)."
 
   # ── bk-2012-n-x5 — 2012 N, Mecanique : chute d'une bille dans un liquide visqueux, Archimede, Euler ──
   #
@@ -2295,11 +2295,11 @@ entries:
           - math: 'm\vec a = \vec P + \vec F + \vec f'
             note: "Deuxième loi de Newton (chapitre Lois de Newton) ; trois forces, Archimède n'est PAS négligée ici (chapitre 8)."
           - math: 'm\,\frac{dv_G}{dt} = mg - \rho V g - k\,v_G'
-            note: "Projection sur (O,z) descendant : poids +mg, Archimède -rho.V.g (opposée au poids), frottement -k.v_G (opposé au mouvement)."
+            note: "Projection sur (O,z) descendant : poids +mg, Archimède -ρ.V.g (opposée au poids), frottement -k.$v_{G}$ (opposé au mouvement)."
           - math: '\frac{dv_G}{dt} = g - \frac{\rho V g}{m} - \frac{k}{m}\,v_G'
             note: "On divise par la masse m."
           - math: '\boxed{\frac{dv_G}{dt} + \frac{k}{m}\,v_G = g - \frac{\rho V g}{m}}'
-            note: "Forme demandée : A = k/m, B = g - (rho.V.g)/m."
+            note: "Forme demandée : A = k/m, B = g - (ρ.V.g)/m."
       - id: q2
         stem: |-
           **2-** (0,75 pt) Vérifier que l'expression
@@ -2323,11 +2323,11 @@ entries:
           Les deux termes en $e^{-t/\tau}$ s'annulent exactement, et il reste $B$ — c'est-à-dire le membre de droite de l'équation. L'expression proposée est bien solution, **pour tout $t$**, à condition que $\tau=1/A$.
         steps:
           - math: '\frac{dv_G}{dt} = \frac{B}{A}\times\frac1\tau\,e^{-t/\tau} = \frac{B}{A\tau}\,e^{-t/\tau}'
-            note: "Dérivée de v_G(t) : seul le terme exponentiel dépend de t."
+            note: "Dérivée de $v_{G}$(t) : seul le terme exponentiel dépend de t."
           - math: '\frac{dv_G}{dt}+A\,v_G = \frac{B}{A\tau}e^{-t/\tau} + B\left(1-e^{-t/\tau}\right)'
             note: "Substitution dans le membre de gauche de l'équation différentielle."
           - math: '\text{Avec } \tau=\frac1A: \quad \frac{1}{A\tau}=1 \implies \frac{dv_G}{dt}+A\,v_G = B\,e^{-t/\tau} + B - B\,e^{-t/\tau}'
-            note: "C'est la condition tau = 1/A, imposée par l'énoncé, qui fait tomber le coefficient du terme exponentiel à 1."
+            note: "C'est la condition τ = 1/A, imposée par l'énoncé, qui fait tomber le coefficient du terme exponentiel à 1."
           - math: '\boxed{\frac{dv_G}{dt}+A\,v_G = B}'
             note: "Les deux termes exponentiels s'annulent exactement : l'expression proposée vérifie bien l'équation, pour tout t."
       - id: q3
@@ -2339,7 +2339,7 @@ entries:
           - math: '\frac{dv_G}{dt} = 0 \implies A\,V_{\ell im} = B'
             note: "En régime permanent, l'accélération s'annule dans l'équation différentielle (chapitre 8)."
           - math: '\boxed{V_{\ell im} = \frac{B}{A}}'
-            note: "Cohérent avec la limite de v_G(t) quand t devient grand (question 2) : e^(-t/tau) tend vers 0."
+            note: "Cohérent avec la limite de $v_{G}$(t) quand t devient grand (question 2) : $e^{-t/τ}$ tend vers 0."
       - id: q4
         stem: |-
           **4-** (1 pt) On obtient, à l'aide d'un matériel informatique convenable, la courbe de la figure 2, représentant les variations de la vitesse $v_G$ en fonction du temps.
@@ -2353,7 +2353,7 @@ entries:
           - math: '\boxed{V_{\ell im} \approx 1{,}50\ \text{m.s}^{-1}}'
             note: "Ordonnée du palier de la figure 2 (régime permanent)."
           - math: '\boxed{\tau \approx 0{,}20\ \text{s}}'
-            note: "Tangente à l'origine : coupe le palier V_lim à cet instant (méthode du chapitre 8)."
+            note: "Tangente à l'origine : coupe le palier $V_{\\mathrm{lim}}$ à cet instant (méthode du chapitre 8)."
       - id: q5
         stem: |-
           **5-** (1 pt) Déterminer la valeur du coefficient $k$.
@@ -2361,9 +2361,9 @@ entries:
           Ce qu'on cherche et pourquoi ce geste. $k$ n'apparaît directement dans aucune lecture graphique : il faut passer par une combinaison des résultats déjà établis. La question 1 donne $A=k/m$, donc $k=mA$ ; et $\tau=1/A$ (énoncé de la question 2) donne $A=1/\tau$. On enchaîne les deux, avec $\tau$ lu à la question 4 et $m$ donné dans l'énoncé.
         steps:
           - math: 'A = \frac{k}{m} \qquad \tau = \frac1A \implies k = \frac{m}{\tau}'
-            note: "On combine A=k/m (question 1) et tau=1/A (question 2) pour isoler k."
+            note: "On combine A=k/m (question 1) et τ=1/A (question 2) pour isoler k."
           - math: 'k = \frac{4{,}10\times10^{-3}}{0{,}20}'
-            note: "Application numérique : m donné par l'énoncé, tau lu à la question 4."
+            note: "Application numérique : m donné par l'énoncé, τ lu à la question 4."
           - math: '\boxed{k \approx 2{,}05\times10^{-2}\ \text{kg.s}^{-1}}'
             note: "Coefficient de frottement linéaire."
       - id: q6
@@ -2534,7 +2534,7 @@ entries:
           - math: 'm\,a_x = -f_1 \implies a_x = -\frac{f_1}{m}'
             note: "Deuxième loi de Newton, projection sur i (seule f1 a une composante horizontale)."
           - math: 'v_x(t) = v_x(0) + a_x\,t = V_C - \frac{f_1}{m}\,t'
-            note: "Primitivation d'une accélération constante, avec v_x(0)=V_C (chapitre 3)."
+            note: "Primitivation d'une accélération constante, avec $v_{x}$(0)=$V_{C}$ (chapitre 3)."
           - math: '\boxed{v_x(t) = -\frac{f_1}{m}\,t + V_C}'
             note: "Forme demandée."
       - id: q2
@@ -2548,7 +2548,7 @@ entries:
           $$v_x(t_D) = 0 = -\frac{f_1}{m}\,t_D + V_C \implies f_1 = \frac{m\,V_C}{t_D}$$
         steps:
           - math: '0 = -\frac{f_1}{m}\,t_D + V_C \implies f_1 = \frac{m\,V_C}{t_D}'
-            note: "vx(t_D)=0, condition donnée par l'énoncé (question 2-1)."
+            note: "vx($t_{D}$)=0, condition donnée par l'énoncé (question 2-1)."
           - math: 'f_1 = \frac{70\times4{,}67}{0{,}86}'
             note: "Application numérique."
           - math: '\boxed{f_1 \approx 380{,}1\ \text{N}}'
@@ -2576,7 +2576,7 @@ entries:
           - math: 'y(t) = -\frac12\,g\,t^2 \quad \text{(chute libre depuis C, sans vitesse verticale initiale)}'
             note: "Deux primitivations d'une accélération constante -g, origine des positions en C."
           - math: 'h = \frac12\,g\,t_D^2 = \frac12\times9{,}8\times(0{,}86)^2'
-            note: "h est la distance (positive) sous C atteinte à l'instant t_D."
+            note: "h est la distance (positive) sous C atteinte à l'instant $t_{D}$."
           - math: '\boxed{h \approx 3{,}62\ \text{m}}'
             note: "Altitude de C au-dessus de l'eau."
 
@@ -2660,7 +2660,7 @@ entries:
           - math: '\frac{dV}{dt} = -g + \frac{F_A}{m} + \frac{140}{m}\,V^2'
             note: "On divise par m = 70 kg."
           - math: '-g + \frac{F_A}{m} = -9{,}8 + \frac{637}{70} = -9{,}8+9{,}1 = -0{,}7 \qquad \frac{140}{m} = \frac{140}{70} = 2'
-            note: "Les deux termes constants se regroupent en -0,7 ; le coefficient de V^2 vaut 2."
+            note: "Les deux termes constants se regroupent en -0,7 ; le coefficient de V² vaut 2."
           - math: '\frac{dV}{dt} = 2\,V^2 - 0{,}7'
             note: "Substitution des deux valeurs numériques."
           - math: '\boxed{\frac{dV}{dt} - 2\,V^2 + 0{,}7 = 0}'
@@ -2702,13 +2702,13 @@ entries:
           $$V_{i+2} = V_{i+1} + a_{i+1}\,\Delta t$$
         steps:
           - math: 'a_{i+1} = 2\,(-1{,}80)^2 - 0{,}7 = 2\times3{,}24-0{,}7'
-            note: "On réévalue l'équation différentielle de la question 3-1 en V_(i+1) = -1,80 m/s."
+            note: "On réévalue l'équation différentielle de la question 3-1 en $V_{i+1}$ = -1,80 m/s."
           - math: '\boxed{a_{i+1} = 5{,}78\ \text{m.s}^{-2}}'
-            note: "Plus petit que 6,52 : la vitesse diminue en valeur absolue, donc le frottement aussi (chapitre 8), et la vitesse se rapproche de V_lim."
+            note: "Plus petit que 6,52 : la vitesse diminue en valeur absolue, donc le frottement aussi (chapitre 8), et la vitesse se rapproche de $V_{\\mathrm{lim}}$."
           - math: 'V_{i+2} = V_{i+1} + a_{i+1}\,\Delta t = -1{,}80 + 5{,}78\times1{,}5\times10^{-2}'
-            note: "Récurrence d'Euler (chapitre 9) : Delta t = 1,5e-2 s, déduit des dates du tableau."
+            note: "Récurrence d'Euler (chapitre 9) : Δ t = 1,5 × 10⁻² s, déduit des dates du tableau."
           - math: '\boxed{V_{i+2} \approx -1{,}71\ \text{m.s}^{-1}}'
-            note: "Cohérent avec la 3e ligne du tableau : 2x1,71^2-0,7 = 5,148, et le tableau donne 5,15 — le tableau se boucle sur lui-même."
+            note: "Cohérent avec la 3e ligne du tableau : 2x1,71²-0,7 = 5,148, et le tableau donne 5,15 — le tableau se boucle sur lui-même."
 
   # ── bk-2015-n-x4 — 2015 N, Exercice 4 (Première partie) : la balle de golf ──
   # Sœur de bk-2015-n-x4b (systemes-oscillants, Deuxième partie du même
@@ -2798,7 +2798,7 @@ entries:
           - math: 'y(x) = \tan\theta\cdot x - \frac{g}{2V_0^2\cos^2\theta}\,x^2'
             note: "Élimination du temps entre x(t) et y(t) (chapitre 4)."
           - math: '\tan45^\circ = 1 \qquad \frac{g}{2V_0^2\cos^2 45^\circ} = \frac{10}{2\times100\times0{,}5} = 0{,}1'
-            note: "Simplification propre à theta = 45 degrés."
+            note: "Simplification propre à θ = 45 degrés."
           - math: '\boxed{y(x) = x - 0{,}1\,x^2}'
             note: "Équation de la trajectoire (une parabole tournée vers le bas, chapitre 4)."
       - id: q3
@@ -2816,9 +2816,9 @@ entries:
           - math: 't_{sommet} = \frac{V_{0y}}{g} = \frac{7{,}071}{10} \approx 0{,}7071\ \text{s}'
             note: "Instant du sommet : la vitesse verticale s'annule (chapitre 5)."
           - math: 'x_S = V_{0x}\times t_{sommet} = 7{,}071\times0{,}7071'
-            note: "On reporte dans x(t), PAS dans y(x) : x_S est une abscisse, pas une hauteur."
+            note: "On reporte dans x(t), PAS dans y(x) : $x_{S}$ est une abscisse, pas une hauteur."
           - math: '\boxed{x_S = 5{,}000\ \text{m}}'
-            note: "Cohérent avec le sommet de la parabole y = x - 0,1x^2, x = 1/(2x0,1) = 5 (contrôle indépendant)."
+            note: "Cohérent avec le sommet de la parabole y = x - 0,1x², x = 1/(2x0,1) = 5 (contrôle indépendant)."
       - id: q4
         stem: |-
           **4-** (0,75 pt) S'assurer que la balle passe au centre $T$ du trou.
@@ -2842,7 +2842,7 @@ entries:
           **Le piège de cette question.** Chercher $x_T$ en supposant, à tort, que $T$ est directement « en face » de $B$ à la même abscisse — $BC$ est horizontale, donc $y_T=y_B$, mais $x_T \neq x_B$ : $T$ est plus loin le long de $BC$, à la distance $BT$ donnée. Oublier ce décalage ferait comparer $y(x_B)$ (un point de la trajectoire au-dessus de $B$, pas de $T$) à $y_T$ — une comparaison qui ne coïncide pas, et qui ferait conclure à tort que la balle rate le trou.
         steps:
           - math: 'B_x = 2{,}2 + 4\cos24^\circ \approx 2{,}2+3{,}654 = 5{,}854\ \text{m} \qquad B_y = 4\sin24^\circ \approx 1{,}6269\ \text{m}'
-            note: "Coordonnées de B : on suit O-A (horizontal) puis A-B (incliné de alpha)."
+            note: "Coordonnées de B : on suit O-A (horizontal) puis A-B (incliné de α)."
           - math: 'x_T = B_x + BT = 5{,}854 + 2{,}1 \approx 7{,}954\ \text{m} \qquad y_T = B_y \approx 1{,}6269\ \text{m}'
             note: "BC horizontale : même hauteur que B ; T est à 2,1 m de B le long de BC."
           - math: 'y(x_T) = 7{,}954 - 0{,}1\times7{,}954^2 \approx 1{,}627\ \text{m}'
@@ -2938,11 +2938,11 @@ entries:
           - math: 'a_x = 0 \qquad a_y = -g'
             note: "Chute libre : seul le poids agit (air négligé), deuxième loi projetée dans (D, i', j') — chapitre 3."
           - math: 'v_x(t) = v_D\cos\theta \qquad v_y(t) = -g\,t + v_D\sin\theta'
-            note: "Première primitivation, avec les composantes de v_D comme conditions initiales."
+            note: "Première primitivation, avec les composantes de $v_{D}$ comme conditions initiales."
           - math: '\boxed{x(t) = v_D\cos\theta\cdot t \qquad y(t) = -\frac12\,g\,t^2 + v_D\sin\theta\cdot t}'
             note: "Deuxième primitivation, origine des positions en D : x(0) = y(0) = 0."
           - math: '\boxed{y = -\frac{g\,x^2}{2\,v_D^2\cos^2\theta} + x\tan\theta}'
-            note: "Élimination du temps t = x/(v_D.cos(theta)) entre les deux équations horaires (chapitre 4)."
+            note: "Élimination du temps t = x/($v_{D}$.cos(θ)) entre les deux équations horaires (chapitre 4)."
       - id: q2
         stem: |-
           **3-2-** (1 pt) Déterminer $v_D$, la vitesse de $G$ au moment où il quitte le point $D$, sachant que les coordonnées de $G$ à l'arrivée en $P$ sont : $x_G = 15\ \text{m}$ et $y_G = -5\ \text{m}$.
@@ -2960,9 +2960,9 @@ entries:
           - math: 'y_P = -\frac{g\,x_P^2}{2\,v_D^2\cos^2\theta} + x_P\tan\theta'
             note: "P est un point de la trajectoire : on substitue ses coordonnées dans l'équation de la question 3-1."
           - math: 'v_D^2 = \frac{g\,x_P^2}{2\cos^2\theta\left(x_P\tan\theta - y_P\right)}'
-            note: "Isolation algébrique de v_D au carré."
+            note: "Isolation algébrique de $v_{D}$ au carré."
           - math: 'v_D^2 = \frac{10\times15^2}{2\times0{,}5\times\left(15\times1 - (-5)\right)} = \frac{2250}{20} = 112{,}5'
-            note: "theta = 45 degrés : cos carré vaut 0,5 et tan vaut 1 ; x_P.tan(theta) - y_P = 15 + 5 = 20 (le piège de signe)."
+            note: "θ = 45 degrés : cos carré vaut 0,5 et tan vaut 1 ; $x_{P}$.tan(θ) - $y_{P}$ = 15 + 5 = 20 (le piège de signe)."
           - math: '\boxed{v_D = \sqrt{112{,}5} \approx 10{,}6\ \text{m.s}^{-1}}'
             note: "Vitesse de G au moment où il quitte D."
 
@@ -3377,7 +3377,7 @@ entries:
           - math: '\boxed{r = \sqrt[3]{\frac{G\,M_S\,T_J^{\,2}}{4\pi^{2}}}}'
             note: "Inversion de la troisième loi de Kepler établie à la question 1-2-b."
           - math: 'G\,M_S\,T_J^{\,2} = 6{,}67\times10^{-11} \times 2\times10^{30} \times 1{,}399\times10^{17} = 1{,}866\times10^{37}'
-            note: "Numérateur, puissances de dix traitées à part. T_J au carré vaut 1,399 x 10^17."
+            note: "Numérateur, puissances de dix traitées à part. $T_{J}$ au carré vaut 1,399 x 10¹⁷."
           - math: 'r^{3} = \frac{1{,}866\times10^{37}}{4\pi^{2}} = \frac{1{,}866\times10^{37}}{39{,}48} = 4{,}727\times10^{35}\ \text{m}^{3}'
             note: "Rayon au cube."
           - math: 'r = \sqrt[3]{472{,}7\times10^{33}} = \sqrt[3]{472{,}7}\times10^{11}'
@@ -3453,4 +3453,4 @@ entries:
           - math: 'M_J = \frac{39{,}48 \times 7{,}409\times10^{25}}{6{,}67\times10^{-11} \times 2{,}339\times10^{10}} = \frac{2{,}925\times10^{27}}{1{,}560}'
             note: "Application numérique, puissances de dix traitées à part."
           - math: '\boxed{M_J \approx 1{,}88\times10^{27}\ \text{kg}}'
-            note: "Valeur exacte 1,875 x 10^27 kg. La masse réelle de Jupiter est 1,898 x 10^27 kg : écart 1,2 pour cent, dû aux données arrondies."
+            note: "Valeur exacte 1,875 x 10²⁷ kg. La masse réelle de Jupiter est 1,898 x 10²⁷ kg : écart 1,2 pour cent, dû aux données arrondies."

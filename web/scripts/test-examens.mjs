@@ -233,3 +233,39 @@ test("chaque filière d'épreuve a son groupe dans la liste et ses élèves", ()
     assert.match(eleves, new RegExp(`"?${f}"?: \\[`), `${f} n'a pas de filière dans FILIERES_DE`);
   }
 });
+
+/* ── Le corrigé porte ses étapes de calcul (audit du 25 décembre) ────────────────────────────────────────────────
+ * La page d'épreuve recopiait `reasoning` et oubliait `steps` : 1 132 questions de maths et de physique-chimie
+ * s'expliquaient sans jamais donner le calcul ni le résultat, et aucun contrôle ne le voyait. `dom-truth` compte
+ * les étapes affichées d'une épreuve ; ici, on tient les données et le tri des renvois. */
+const { numerosDesChapitres } = jiti(path.join(WEB, "src/lib/chapitres-cites.ts"));
+test("les épreuves de maths et de physique-chimie portent des étapes de calcul, et la page les transmet", () => {
+  const avec = EPREUVES.flatMap((e) => e.exercices.flatMap((x) => x.entry.questions)).filter((q) => q.steps?.length).length;
+  assert.ok(avec > 1000, `${avec} questions avec étapes`);
+  assert.match(readFileSync(path.join(WEB, "src/app/examens/[id]/page.tsx"), "utf8"), /steps: q\.steps/);
+});
+test("les chapitres cités : ceux de cette leçon, ni une étendue, ni une autre leçon", () => {
+  assert.deepEqual(numerosDesChapitres(["Le calcul du chapitre 10 (chapitre 2), puis chapitres 4 et 5."]), [2, 4, 5, 10]);
+  assert.deepEqual(numerosDesChapitres(["au-delà du socle des chapitres 2 à 8"]), []);
+  assert.deepEqual(numerosDesChapitres(["(leçon « Systèmes oscillants », chapitre 5)", "au chapitre 10 de la leçon **Réactions acido-basiques**"]), []);
+  assert.deepEqual(numerosDesChapitres(["chapitre 3 et 4 mol restent"]), [3]);
+});
+
+/* Audit du 25 décembre : les étapes des corrigés, enfin affichées, portaient 976 notes en code (« 2 <= u_n », « pi^2 »,
+ * « 2,81e-4 »). Hors des dollars, une note s'écrit comme une copie. */
+test("les notes des étapes de calcul ne contiennent pas de code", () => {
+  const CODE =
+    /[A-Za-z0-9)]_[A-Za-z0-9({]|<=|>=|!=|\^|->|=>|\bsqrt|\b(?:alpha|beta|gamma|delta|theta|lambda|sigma|omega|tau|rho|pi|Delta|Omega)(?![A-Za-z0-9À-ÿ])|\d\*\w|\w\*\w|\d,\d+e-?\d/;
+  const fautes = [];
+  let vues = 0;
+  for (const e of EPREUVES)
+    for (const x of e.exercices)
+      for (const q of x.entry.questions)
+        for (const s of q.steps ?? []) {
+          if (!s.note) continue;
+          vues++;
+          if (CODE.test(s.note.replace(/\$[^$]*\$/g, ""))) fautes.push(`${x.entry.id} ${q.id} : ${s.note}`);
+        }
+  assert.ok(vues > 3000, `${vues} notes lues`);
+  assert.deepEqual(fautes, []);
+});

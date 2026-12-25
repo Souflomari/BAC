@@ -58,11 +58,11 @@ exercises:
           - math: 'f(x) = 4x\,e^{-x} + 2x^2 - 4x'
             note: "On développe f pour pouvoir dériver terme à terme."
           - math: '\left(4x\,e^{-x}\right)'' = 4e^{-x} + 4x\times(-e^{-x}) = 4e^{-x} - 4x\,e^{-x}'
-            note: "Règle du produit sur 4x fois e^(-x) : u=4x (u'=4), v=e^(-x) (v'=-e^(-x))."
+            note: "Règle du produit sur 4x fois $e^{-x}$ : u=4x (u'=4), v=$e^{-x}$ (v'=-$e^{-x}$)."
           - math: 'f''(x) = 4e^{-x} - 4x\,e^{-x} + 4x - 4'
             note: "On ajoute la dérivée de 2x carré moins 4x, qui vaut 4x-4."
           - math: 'f''(x) = 4e^{-x}(1-x) - 4(1-x)'
-            note: "On factorise : 4e^(-x) - 4x e^(-x) = 4e^(-x)(1-x), et 4x-4 = -4(1-x)."
+            note: "On factorise : $4e^{-x}$ - 4x $e^{-x}$ = $4e^{-x}$(1-x), et 4x-4 = -4(1-x)."
           - math: 'f''(x) = 4(1-x)\left(e^{-x}-1\right) = 4\left(e^{-x}-1\right)(1-x)'
             note: "Un produit ne dépend pas de l'ordre des facteurs : c'est exactement la forme demandée par l'énoncé."
 
@@ -78,7 +78,7 @@ exercises:
           $f'$ est construite comme somme/produit de fonctions dérivables sur $\mathbb{R}$ (mêmes arguments qu'à la question précédente) : elle est donc continue sur $[0,1]$ et dérivable sur $]0,1[$ — les deux hypothèses de régularité sont acquises sans calcul supplémentaire. Reste à vérifier l'hypothèse-clé, $f'(0) = f'(1)$. On calcule les deux valeurs à partir de la forme factorisée obtenue à la question précédente — et il se trouve qu'elles s'annulent toutes les deux, mais chacune pour une raison différente : en $x=0$, c'est le facteur $(e^{-x}-1)$ qui s'annule ; en $x=1$, c'est le facteur $(1-x)$. Rolle s'applique donc à $f'$ sur $[0,1]$, et sa conclusion porte sur la dérivée de $f'$, c'est-à-dire $f''$.
         steps:
           - math: 'f''(0) = 4\left(e^{0}-1\right)(1-0) = 4\times 0\times 1 = 0'
-            note: "En x=0, c'est le facteur (e^(-x)-1) qui s'annule, car e^0=1."
+            note: "En x=0, c'est le facteur ($e^{-x}$-1) qui s'annule, car e⁰=1."
           - math: 'f''(1) = 4\left(e^{-1}-1\right)(1-1) = 4\left(e^{-1}-1\right)\times 0 = 0'
             note: "En x=1, c'est le facteur (1-x) qui s'annule — pour une raison différente qu'en 0."
           - math: 'f''(0) = f''(1) = 0'
@@ -105,11 +105,11 @@ exercises:
           - math: '\Longrightarrow\ f''''''(x) > 0 \quad\text{pour tout } x\in[0,1]'
             note: "f tierce est strictement positive sur tout l'intervalle [0,1]."
           - math: '\exists\ c \text{ strictement entre } x \text{ et } x_0,\quad f''''(x) - f''''(x_0) = f''''''(c)\,(x-x_0)'
-            note: "Théorème des accroissements finis appliqué à f seconde entre x et x0, les deux dans [0,1]."
+            note: "Théorème des accroissements finis appliqué à f seconde entre x et x₀, les deux dans [0,1]."
           - math: 'f''''(x_0) = 0 \ \Longrightarrow\ \dfrac{f''''(x)}{x-x_0} = f''''''(c)'
-            note: "On simplifie grâce à f seconde de x0 = 0 (question précédente), puis on divise par x-x0, non nul car x différent de x0."
+            note: "On simplifie grâce à f seconde de x₀ = 0 (question précédente), puis on divise par x-x₀, non nul car x différent de x₀."
           - math: 'c \in [0,1] \ \Longrightarrow\ f''''''(c) > 0 \ \Longrightarrow\ \dfrac{f''''(x)}{x-x_0} > 0'
-            note: "c est strictement entre x et x0, deux réels de [0,1], donc c y est aussi : le signe établi plus haut s'applique."
+            note: "c est strictement entre x et x₀, deux réels de [0,1], donc c y est aussi : le signe établi plus haut s'applique."
 
       - id: q-3c
         stem: |-
@@ -124,9 +124,9 @@ exercises:
           - math: 'x < x_0 \ \Longrightarrow\ x - x_0 < 0 \ \Longrightarrow\ f''''(x) < 0'
             note: "Un quotient positif impose que le numérateur et le dénominateur aient le même signe."
           - math: 'x > x_0 \ \Longrightarrow\ x - x_0 > 0 \ \Longrightarrow\ f''''(x) > 0'
-            note: "Même raisonnement de l'autre côté de x0."
+            note: "Même raisonnement de l'autre côté de x₀."
           - math: 'f'''' \text{ change de signe en } x_0, \quad x_0 \in\ ]0,1[\ \subset\ \mathbb{R} = \text{dom}(f)'
-            note: "f est définie sur R tout entier, donc en particulier en x0 : aucune restriction de domaine ne fait obstacle ici, contrairement à l'exemple de l'asymptote verticale vu au chapitre 7."
+            note: "f est définie sur R tout entier, donc en particulier en x₀ : aucune restriction de domaine ne fait obstacle ici, contrairement à l'exemple de l'asymptote verticale vu au chapitre 7."
           - math: '\Longrightarrow\ I\left(x_0, f(x_0)\right) \text{ est un point d''inflexion de } (C)'
             note: "Changement de signe de f seconde + domaine vérifié = point d'inflexion, exactement le critère posé au chapitre 7."
 
@@ -157,7 +157,7 @@ exercises:
           - math: 'g(x) = 2(x-1)e^{-x} + x^2 - 4x'
             note: "Fonction donnée par l'énoncé."
           - math: '\left(2(x-1)e^{-x}\right)'' = 2e^{-x} + 2(x-1)\times(-e^{-x}) = e^{-x}\left[2-2(x-1)\right] = 2e^{-x}(2-x)'
-            note: "Règle du produit : u=2(x-1) (u'=2), v=e^(-x) (v'=-e^(-x)), puis on factorise par e^(-x)."
+            note: "Règle du produit : u=2(x-1) (u'=2), v=$e^{-x}$ (v'=-$e^{-x}$), puis on factorise par $e^{-x}$."
           - math: 'g''(x) = 2e^{-x}(2-x) + 2x - 4'
             note: "On ajoute la dérivée de x carré moins 4x, qui vaut 2x-4."
           - math: 'g''(x) = 2e^{-x}(2-x) - 2(2-x) = 2(2-x)\left(e^{-x}-1\right)'
@@ -175,7 +175,7 @@ exercises:
           Attention à l'intervalle : ce n'est plus $[0,1]$ mais $[0,2]$, parce que les racines de $g'$ ne sont plus $0$ et $1$ mais $0$ et $2$ — ce sont les valeurs qui annulent chacun des deux facteurs de la forme factorisée obtenue à la question précédente. On vérifie les deux valeurs séparément, comme pour $f'$.
         steps:
           - math: 'g''(0) = 2\left(e^{0}-1\right)(2-0) = 2\times 0\times 2 = 0'
-            note: "En x=0, c'est le facteur (e^(-x)-1) qui s'annule."
+            note: "En x=0, c'est le facteur ($e^{-x}$-1) qui s'annule."
           - math: 'g''(2) = 2\left(e^{-2}-1\right)(2-2) = 2\left(e^{-2}-1\right)\times 0 = 0'
             note: "En x=2, c'est le facteur (2-x) qui s'annule."
           - math: 'g''(0) = g''(2) = 0'
@@ -200,11 +200,11 @@ exercises:
           - math: '\Longrightarrow\ g''''''(x) > 0 \quad\text{pour tout } x\in[0,2]'
             note: "g tierce est strictement positive sur tout l'intervalle [0,2]."
           - math: '\exists\ c \text{ strictement entre } x \text{ et } x_0,\quad g''''(x) - g''''(x_0) = g''''''(c)\,(x-x_0)'
-            note: "Théorème des accroissements finis appliqué à g seconde entre x et x0, les deux dans [0,2]."
+            note: "Théorème des accroissements finis appliqué à g seconde entre x et x₀, les deux dans [0,2]."
           - math: 'g''''(x_0) = 0 \ \Longrightarrow\ \dfrac{g''''(x)}{x-x_0} = g''''''(c)'
-            note: "On simplifie grâce à g seconde de x0 = 0, puis on divise par x-x0, non nul."
+            note: "On simplifie grâce à g seconde de x₀ = 0, puis on divise par x-x₀, non nul."
           - math: 'c \in [0,2] \ \Longrightarrow\ g''''''(c) > 0 \ \Longrightarrow\ \dfrac{g''''(x)}{x-x_0} > 0'
-            note: "c est strictement entre x et x0, deux réels de [0,2], donc c y est aussi."
+            note: "c est strictement entre x et x₀, deux réels de [0,2], donc c y est aussi."
 
       - id: q-g4
         stem: |-
@@ -217,7 +217,7 @@ exercises:
           - math: 'x < x_0 \ \Longrightarrow\ x - x_0 < 0 \ \Longrightarrow\ g''''(x) < 0'
             note: "Même raisonnement que pour f : un quotient positif impose le même signe au numérateur et au dénominateur."
           - math: 'x > x_0 \ \Longrightarrow\ x - x_0 > 0 \ \Longrightarrow\ g''''(x) > 0'
-            note: "Même raisonnement de l'autre côté de x0."
+            note: "Même raisonnement de l'autre côté de x₀."
           - math: 'g'''' \text{ change de signe en } x_0, \quad x_0 \in\ ]0,2[\ \subset\ \mathbb{R} = \text{dom}(g)'
             note: "g est définie sur R tout entier : aucune restriction de domaine ici non plus."
           - math: '\Longrightarrow\ J\left(x_0, g(x_0)\right) \text{ est un point d''inflexion de } (\Gamma)'

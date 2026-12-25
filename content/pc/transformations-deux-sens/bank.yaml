@@ -238,7 +238,7 @@ entries:
           - math: '\sqrt{K} = \sqrt{10^{4{,}4}} = 10^{2{,}2} \approx 158{,}5'
             note: "Racine carrée d'une puissance de 10 : on divise l'exposant par 2."
           - math: 'x_f = \dfrac{\sqrt{K}}{1+\sqrt{K}}\,n_1 \implies \tau = \dfrac{x_f}{n_1} = \dfrac{\sqrt{K}}{1+\sqrt{K}} = \dfrac{158{,}5}{159{,}5}'
-            note: "On isole xf puis on divise par n1 pour obtenir tau directement."
+            note: "On isole xf puis on divise par n1 pour obtenir τ directement."
           - math: '\boxed{\tau \approx 0{,}994 = 99{,}4\ \%}'
             note: "Très proche de 1 : transformation quasi totale (chapitre 3, état d'équilibre), cohérent avec le K énorme trouvé à la question 1-2."
       - id: q4
@@ -286,7 +286,7 @@ entries:
           - math: 'n(E)_{obtenu} = \dfrac{m_E}{M(E)} = \dfrac{2}{196} \approx 1{,}02\times10^{-2}\ \text{mol}'
             note: "Ester obtenu, à partir de la masse mesurée en fin de réaction."
           - math: 'n_0(\text{ROH}) = \dfrac{m_A}{M(\text{ROH})} = \dfrac{38{,}5}{154} = 0{,}250\ \text{mol} = n(E)_{max}'
-            note: "Alcool introduit au départ ; mélange équimolaire donc n0(acide) = n0(ROH), et la stœchiométrie 1:1 donne n(ester)max = n0(ROH)."
+            note: "Alcool introduit au départ ; mélange équimolaire donc n₀(acide) = n₀(ROH), et la stœchiométrie 1:1 donne n(ester)max = n₀(ROH)."
           - math: 'r = \dfrac{n(E)_{obtenu}}{n(E)_{max}} = \dfrac{1{,}02\times10^{-2}}{0{,}250}'
             note: "Rendement = quantité réellement obtenue / quantité maximale théorique (1:1, équimolaire)."
           - math: '\boxed{r \approx 4{,}08\times10^{-2} \approx 4{,}1\ \%}'

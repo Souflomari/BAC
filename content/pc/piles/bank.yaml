@@ -195,7 +195,7 @@ entries:
           - math: 'n(e^-) = \frac{Q}{F} = \frac{5{,}79}{96500} = 6{,}0\times10^{-5}\ \text{mol}'
             note: "Conversion de la charge débitée en quantité de matière d'électrons, via la constante de Faraday (chapitre 7)."
           - math: 'n(Cr) = \frac{n(e^-)}{3} = \frac{6{,}0\times10^{-5}}{3} = 2{,}0\times10^{-5}\ \text{mol}'
-            note: "Stœchiométrie de l'oxydation Cr -> Cr3+ + 3 e- (question 3) : 3 électrons par atome de chrome consommé."
+            note: "Stœchiométrie de l'oxydation Cr → Cr3+ + 3 e- (question 3) : 3 électrons par atome de chrome consommé."
           - math: '\Delta m = -\,n(Cr)\times M(Cr) = -\,2{,}0\times10^{-5}\times 52 \approx -1{,}0\times10^{-3}\ \text{g}'
             note: "Signe négatif : la masse de l'électrode de chrome diminue. Environ 1,0 mg de chrome a quitte la lame."
   - id: bk-2021-r-x1b
@@ -669,15 +669,15 @@ entries:
           **Le contrôle.** Un centième de centimètre cube de méthanol pour 90 minutes à 45 mA : un ordre de grandeur cohérent avec un courant de laboratoire, pas industriel — rien d'alarmant. (Un corrigé de professeur retrouvé pour ce sujet, non officiel, utilise par erreur $\rho = 0{,}79$ au lieu du $0{,}78$ de l'énoncé — l'écart ne se voit qu'au troisième chiffre significatif ; la valeur retenue ici utilise la donnée officielle de l'énoncé.)
         steps:
           - math: 'Q = I\,\Delta t = 45\times10^{-3}\times5400 = 243\ \text{C}'
-            note: "Charge débitée, Delta t converti en secondes (1h30 = 5400 s)."
+            note: "Charge débitée, Δ t converti en secondes (1h30 = 5400 s)."
           - math: 'n(e^-) = \frac{Q}{\mathcal{F}} = \frac{243}{96500} \approx 2{,}518\times10^{-3}\ \text{mol}'
-            note: "Conversion charge -> quantité d'électrons (chapitre 7)."
+            note: "Conversion charge → quantité d'électrons (chapitre 7)."
           - math: 'n(\text{CH}_3\text{OH}) = \frac{n(e^-)}{6} \approx 4{,}197\times10^{-4}\ \text{mol}'
             note: "Stœchiométrie de la demi-équation d'oxydation (question 2-1) : 6 électrons par méthanol consommé."
           - math: 'm = n\times M \approx 1{,}343\times10^{-2}\ \text{g}'
             note: "Masse de méthanol consommée, M = 32 g/mol."
           - math: '\boxed{V = \frac{m}{\rho} \approx 1{,}72\times10^{-2}\ \text{cm}^3}'
-            note: "Volume via la masse volumique de l'énoncé, rho = 0,78 g/cm3."
+            note: "Volume via la masse volumique de l'énoncé, ρ = 0,78 g/cm3."
 
   # ── bk-2017-n-x1 — 2017 N, Exercice I (Partie I) : la pile aluminium-cuivre ──
   #
@@ -826,7 +826,7 @@ entries:
           - math: '\Delta n(\text{Cu}^{2+}) = (0{,}65-0{,}16)\times0{,}065 \approx 3{,}185\times10^{-2}\ \text{mol}'
             note: "Quantité de Cu2+ consommée, V = 65 mL constant."
           - math: 'n(e^-) = 2\times\Delta n(\text{Cu}^{2+}) \approx 6{,}37\times10^{-2}\ \text{mol}'
-            note: "Demi-équation de l'électrode de cuivre, Cu2+ + 2e- -> Cu : 2 électrons par ion, PAS le coefficient 3 de l'équation bilan globale."
+            note: "Demi-équation de l'électrode de cuivre, Cu2+ + 2e- → Cu : 2 électrons par ion, PAS le coefficient 3 de l'équation bilan globale."
           - math: 'q = n(e^-)\times\mathcal{F} = 6{,}37\times10^{-2}\times9{,}65\times10^{4}'
             note: "Constante de Faraday donnée dans l'énoncé."
           - math: '\boxed{q \approx 6\,147\ \text{C}}'
@@ -974,12 +974,12 @@ entries:
           - math: 'n(\text{Ni}^{2+})_i = [\text{Ni}^{2+}]_i\,V'
             note: "Ni2+ est l'espèce CONSOMMÉE (réduite à la cathode) : c'est elle qui limite, pas Zn2+ qui est produite."
           - math: 'n(e^-) = 2\,n(\text{Ni}^{2+})_i = 2\,[\text{Ni}^{2+}]_i\,V'
-            note: "Demi-équation Ni2+ + 2e- -> Ni : deux électrons par ion Ni2+ consommé."
+            note: "Demi-équation Ni2+ + 2e- → Ni : deux électrons par ion Ni2+ consommé."
           - math: 'Q_{max} = n(e^-)\,\mathcal{F} = I\,\Delta t_{max}'
             note: "Même relation charge-courant-durée que dans toute cette leçon (chapitre 7)."
           - math: '\boxed{\Delta t_{max} = \frac{2\,\mathcal{F}\,[\text{Ni}^{2+}]_i\,V}{I}}'
             note: "Expression physiquement correcte, sur l'espèce réellement limitante."
           - math: '\Delta t_{max} = \frac{2\times9{,}65\times10^4\times10^{-2}\times0{,}150}{0{,}1}'
-            note: "Application numérique, F=9,65e4 C/mol (unité complétée), V=150 mL=0,150 L."
+            note: "Application numérique, F=9,65 × 10⁴ C/mol (unité complétée), V=150 mL=0,150 L."
           - math: '\boxed{\Delta t_{max} \approx 2\,895\ \text{s} \approx 48\ \text{min}}'
             note: "Même valeur numérique qu'avec [Zn2+]i imprimé par l'énoncé, car les deux concentrations initiales sont égales dans ce sujet (coïncidence, pas une règle générale)."

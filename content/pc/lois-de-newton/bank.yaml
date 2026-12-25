@@ -405,9 +405,9 @@ entries:
           - math: 'x(t) = \frac{1}{2}a_G\,t^2 = 2{,}25\,t^2'
             note: "Question 4 : équation horaire, x(0) = 0 en A, v(0) = 0 (départ du repos)."
           - math: 't_B = \sqrt{\frac{2\,AB}{a_G}} = \sqrt{16} = 4{,}0\ \text{s}'
-            note: "Question 5 : condition x(t_B) = AB = 36 m, reportée dans l'équation horaire."
+            note: "Question 5 : condition x($t_{B}$) = AB = 36 m, reportée dans l'équation horaire."
           - math: 'V_B = a_G\,t_B = 4{,}5\times4{,}0 = \boxed{18\ \text{m.s}^{-1}}'
-            note: "Question 6 : vérifié aussi par V_B^2 = 2.a_G.AB = 324, racine 18,0 m/s."
+            note: "Question 6 : vérifié aussi par $V_{B}^{2}$ = 2.$a_{G}$.AB = 324, racine 18,0 m/s."
 
   # ── bk-2022-r-x4 — 2022 R, Exercice 4 (partie 1) : plan incline, montee avec
   #    force motrice puis sans, lecture d'une courbe x = f(t^2) ──
@@ -696,15 +696,15 @@ entries:
           - math: 'a_{1x} = \frac{F-f}{m} - g\sin\alpha'
             note: "Question 1.1 : deuxième loi de Newton projetée, axe orienté vers le HAUT de la pente (sens de la montée)."
           - math: 'x(t) = \frac{1}{2}a_{1x}\,t^2 \qquad \text{pente lue sur } x=f(t^2) \text{ vaut } a_{1x}/2'
-            note: "Le graphe trace x en fonction de t^2 : la pente lue vaut a/2, pas a (piège du facteur 2, question 1.2.1)."
+            note: "Le graphe trace x en fonction de t² : la pente lue vaut a/2, pas a (piège du facteur 2, question 1.2.1)."
           - math: 'a_{1x} = 2\times1 = 2\ \text{m.s}^{-2} \qquad V_A = a_{1x}\,t_A = 2\times2 = 4\ \text{m.s}^{-1}'
-            note: "Pente doublée (question 1.2.1), puis temps t_A = 2 s tiré de OA = 4 m (question 1.2.3)."
+            note: "Pente doublée (question 1.2.1), puis temps $t_{A}$ = 2 s tiré de OA = 4 m (question 1.2.3)."
           - math: 'F = m\left(a_{1x}+g\sin\alpha\right)+f \approx 12\ \text{N}'
             note: "Question 1.2.2 : on retourne l'équation de la question 1.1."
           - math: 'a_{2x} = -g\sin\alpha - \frac{f}{m} \approx -4{,}0\ \text{m.s}^{-2}'
             note: "Question 2.1 : même méthode qu'en 1.1, sans le terme F qui a disparu en A."
           - math: 'AB = -\frac{V_A^2}{2\,a_{2x}} = \boxed{2{,}0\ \text{m}}'
-            note: "Question 2.2 : loi horaire du MRUV reliant vitesses et distance, avec V_B = 0 en B."
+            note: "Question 2.2 : loi horaire du MRUV reliant vitesses et distance, avec $V_{B}$ = 0 en B."
 
   # ── bk-2024-r-x5 — 2024 R, Exercice 5 (partie 1) : plan incline avec frottement ──
   - id: bk-2024-r-x5
@@ -927,7 +927,7 @@ entries:
           - math: 'V_A = 0{,}10\ \text{m.s}^{-1}'
             note: "Ordonnée à l'origine de la droite : le solide est ENVOYÉ depuis A, pas lâché."
           - math: 'V_B = 0{,}10 + 0{,}64 \times 1{,}1 = 0{,}10 + 0{,}704 = 0{,}804\ \text{m.s}^{-1}'
-            note: "t_AB = 1,1 s est HORS du cadre de la figure : on prolonge le modèle, on ne lit plus."
+            note: "$t_{\\mathrm{AB}}$ = 1,1 s est HORS du cadre de la figure : on prolonge le modèle, on ne lit plus."
           - math: '\boxed{V_B \approx 0{,}80\ \text{m.s}^{-1}}'
             note: "Deux chiffres significatifs, la précision réelle des lectures. Cette valeur ouvre la partie 2."
 
@@ -1037,7 +1037,7 @@ entries:
           - math: 'a_x = g\sin\alpha = 9{,}8\times\sin20^\circ'
             note: "Projection sur i1 (le long du plan) : seule la composante motrice du poids agit, N n'a pas de composante ici."
           - math: '\boxed{a_x \approx 3{,}35\ \text{m.s}^{-2} \qquad a_y = 0}'
-            note: "a_y = 0 car le solide reste sur le plan (projection sur j1)."
+            note: "$a_{y}$ = 0 car le solide reste sur le plan (projection sur j1)."
       - id: q2
         stem: |-
           Par application de la deuxième loi de Newton déterminer :
@@ -1049,11 +1049,11 @@ entries:
           $$V_B^2 = V_A^2 + 2\,a_x\,AB = 0 + 2\,a_x\,AB$$
         steps:
           - math: 'V_B^2 = 2\,a_x\,AB = 2\times3{,}35\times2{,}4'
-            note: "Relation vitesse-distance du MRUV (V_A=0, départ sans vitesse initiale en A)."
+            note: "Relation vitesse-distance du MRUV ($V_{A}$=0, départ sans vitesse initiale en A)."
           - math: 'V_B^2 \approx 16{,}08\ \text{m}^2.\text{s}^{-2}'
             note: "Calcul intermédiaire."
           - math: '\boxed{V_B = \sqrt{16{,}08} \approx 4{,}01\ \text{m.s}^{-1}}'
-            note: "Racine carrée du résultat précédent. Cette valeur ne sert pas à la suite : la partie 2 utilise V_C, une donnée indépendante."
+            note: "Racine carrée du résultat précédent. Cette valeur ne sert pas à la suite : la partie 2 utilise $V_{C}$, une donnée indépendante."
       - id: q3
         stem: |-
           Par application de la deuxième loi de Newton déterminer :
@@ -1067,7 +1067,7 @@ entries:
           Même test aux deux cas extrêmes qu'au chapitre 8 : si $\alpha\to0°$ (plan horizontal), $N\to mg$, tout le poids repose sur le plan — cohérent. Si $\alpha\to90°$ (plan vertical), $N\to0$, plus rien ne presse sur un plan qui ne soutient plus rien — cohérent aussi.
         steps:
           - math: 'R = N = mg\cos\alpha = 70\times9{,}8\times\cos20^\circ'
-            note: "Projection sur j1 (question 1-1) : a_y=0 donc N=mg.cos(alpha). L'énoncé nomme cette force R."
+            note: "Projection sur j1 (question 1-1) : $a_{y}$=0 donc N=mg·cos(α). L'énoncé nomme cette force R."
           - math: 'mg = 70\times9{,}8 = 686\ \text{N}'
             note: "Poids du solide, calcul intermédiaire."
           - math: '\boxed{R \approx 686\times0{,}9397 \approx 644{,}6\ \text{N}}'
@@ -1173,7 +1173,7 @@ entries:
           - math: 'm\,a_G = mg\sin\alpha - f'
             note: "Projection sur i' (chapitre 8) : N perpendiculaire donc projection nulle, frottement opposé au mouvement."
           - math: '\boxed{\frac{dv_G}{dt} = g\sin\alpha - \frac{f}{m}}'
-            note: "On divise par m et on identifie a_G = dv_G/dt."
+            note: "On divise par m et on identifie $a_{G}$ = d($v_{G}$)/dt."
       - id: q2
         numero: "1-2"
         stem: |-
@@ -1207,7 +1207,7 @@ entries:
           - math: '90\ \text{km.h}^{-1} = \frac{90}{3{,}6} = 25\ \text{m.s}^{-1}'
             note: "Conversion obligatoire avant de combiner avec b (m/s2)."
           - math: 't_B = \frac{25}{b} = \frac{25}{3{,}598}'
-            note: "Inversion de v_G(t) = b.t (question 1.2, c=0)."
+            note: "Inversion de $v_{G}$(t) = b.t (question 1.2, c=0)."
           - math: '\boxed{t_B \approx 6{,}95\ \text{s}}'
             note: "Instant de passage en B."
       - id: q4
@@ -1228,7 +1228,7 @@ entries:
           Le piège nommé de cette question. Répondre $R = N$ en oubliant le frottement : c'est vrai seulement dans un exercice SANS frottement — ici $f=15\ \text{N}$ n'est pas négligeable devant $N \approx 586\ \text{N}$ face à la précision demandée, et l'énoncé la donne précisément pour qu'elle entre dans ce calcul.
         steps:
           - math: 'N = mg\cos\alpha = 65\times9{,}8\times\cos23^\circ \approx 586{,}4\ \text{N}'
-            note: "Projection sur j' (chapitre 8) : a_G,j'=0, les deux forces perpendiculaires au plan se compensent."
+            note: "Projection sur j' (chapitre 8) : $a_{G}$,j'=0, les deux forces perpendiculaires au plan se compensent."
           - math: 'R = \sqrt{N^2+f^2} = \sqrt{586{,}4^2+15^2}'
             note: "N et f sont perpendiculaires (l'un normal, l'autre tangentiel au plan) : Pythagore pour la résultante de contact."
           - math: '\boxed{R \approx 586{,}6\ \text{N}}'
@@ -1255,7 +1255,7 @@ entries:
           - math: '-f\,'' = m\,a_x'
             note: "Projection sur i (chapitre 6) : sur l'horizontale, seul le frottement a une composante non nulle."
           - math: 'f\,'' = -m\,a_x = -65\times(-3)'
-            note: "a_x est négatif : le mouvement décélère (donnée de l'énoncé)."
+            note: "$a_{x}$ est négatif : le mouvement décélère (donnée de l'énoncé)."
           - math: '\boxed{f\,'' \approx 195\ \text{N}}'
             note: "Intensité du frottement sur le plan horizontal."
       - id: q6
@@ -1270,7 +1270,7 @@ entries:
           - math: 'v(t) = v_0 + a_x\,t'
             note: "Loi horaire, accélération constante (chapitre 7)."
           - math: 't_c = -\frac{v_0}{a_x} = -\frac{25}{-3}'
-            note: "Instant d'arrêt : v(t_c) = 0. v_0 = 25 m/s (donnée, 90 km/h)."
+            note: "Instant d'arrêt : v($t_{c}$) = 0. $v_{0}$ = 25 m/s (donnée, 90 km/h)."
           - math: '\boxed{t_c \approx 8{,}33\ \text{s}}'
             note: "Instant d'arrêt du système."
       - id: q7
@@ -1285,9 +1285,9 @@ entries:
           Le contrôle qui rassure. On peut aussi retrouver $BC$ par $BC = v_0\,t_c + \frac{1}{2}a_x\,t_c^2$ avec $t_c \approx 8{,}33\ \text{s}$ (question 2.2) : $25\times8{,}33 - \frac{1}{2}\times3\times8{,}33^2 \approx 208{,}3-104{,}2 \approx 104{,}2\ \text{m}$ — les deux méthodes se recoupent.
         steps:
           - math: 'BC = -\frac{v_0^2}{2\,a_x} = -\frac{25^2}{2\times(-3)}'
-            note: "Relation vitesse-distance du MRUV (cinématique, non établie dans cette leçon) : v^2 = v0^2+2.a_x.d, avec v=0 à l'arrêt."
+            note: "Relation vitesse-distance du MRUV (cinématique, non établie dans cette leçon) : v² = v₀²+2.$a_{x}$.d, avec v=0 à l'arrêt."
           - math: '\boxed{BC \approx 104{,}17\ \text{m}}'
-            note: "Distance parcourue de B à C, vérifiée indépendamment par BC = v0.t_c + 0,5.a_x.t_c^2."
+            note: "Distance parcourue de B à C, vérifiée indépendamment par BC = v₀.$t_{c}$ + 0,5.$a_{x}$.$t_{c}^{2}$."
 
   # ── bk-2011-n-x4 — 2011 N, Mécanique (situations 1 + 2) : le skieur sur le
   #    plan incliné A'B' puis sur le plan horizontal B'C' ──
@@ -1407,7 +1407,7 @@ entries:
           - math: 'x(t_B) = AB \implies t_B = \sqrt{\frac{2\,AB}{a_G}}'
             note: "Date du passage en B, extraite de l'équation horaire des positions."
           - math: 'v_B = a_G\,t_B = \sqrt{2\,a_G\,AB} = \sqrt{2\times10\times\sin14^\circ\times82{,}7}'
-            note: "Report dans l'équation horaire des vitesses : t_B s'élimine."
+            note: "Report dans l'équation horaire des vitesses : $t_{B}$ s'élimine."
           - math: 'v_B^2 = 2\times10\times\sin14^\circ\times82{,}7 \approx 400{,}1'
             note: "Le 82,7 m de l'énoncé est calibré pour un résultat rond."
           - math: '\boxed{v_B \approx 20{,}0\ \text{m.s}^{-1}}'
@@ -1453,11 +1453,11 @@ entries:
           **Le piège nommé de cette question.** Prendre $v_B$ de la question 1-3 est correct ($20{,}0\ \text{m.s}^{-1}$), parce que l'énoncé précise que la vitesse « ne varie pas lors du passage du plan incliné au plan horizontal » — mais attention à l'ordre du carré : c'est $v_B^2 - v_C^2$ au numérateur (la vitesse DIMINUE), pas l'inverse, sans quoi $f$ sortirait négative.
         steps:
           - math: 'v_C^2 - v_B^2 = 2\,a_G\,L = -\frac{2\,f\,L}{m}'
-            note: "Relation vitesse-déplacement du MRUV entre B et C, avec a_G = -f/m (question 2-1) et BC = L."
+            note: "Relation vitesse-déplacement du MRUV entre B et C, avec $a_{G}$ = -f/m (question 2-1) et BC = L."
           - math: '\boxed{f = \frac{m\left(v_B^2 - v_C^2\right)}{2L}}'
-            note: "Expression demandée : f positive car v_B > v_C."
+            note: "Expression demandée : f positive car $v_{B}$ > $v_{C}$."
           - math: 'f = \frac{65\times\left(20^2 - 12^2\right)}{2\times100} = \frac{65\times256}{200}'
-            note: "Application numérique avec v_B = 20,0 m/s (question 1-3, conservée au passage en B) et v_C = 12 m/s."
+            note: "Application numérique avec $v_{B}$ = 20,0 m/s (question 1-3, conservée au passage en B) et $v_{C}$ = 12 m/s."
           - math: '\boxed{f \approx 83{,}2\ \text{N}}'
             note: "Intensité du frottement."
 
@@ -1577,7 +1577,7 @@ entries:
           - math: '\vec{P} + \vec{R} = m\,\vec{a_G}'
             note: "Deuxième loi de Newton (chapitre 8), bilan à DEUX forces : sans frottement, R est normale au plan."
           - math: 'm\,a_G = mg\sin\alpha'
-            note: "Projection sur i' : le poids projette mg.sin(alpha), R ne projette rien."
+            note: "Projection sur i' : le poids projette mg·sin(α), R ne projette rien."
           - math: '\boxed{a_G = g\sin\alpha = 9{,}8\times\sin 18° \approx 3{,}03\ \text{m.s}^{-2}}'
             note: "Indépendante de la masse."
       - id: q1-2
@@ -1621,7 +1621,7 @@ entries:
           - math: 'v_B^2 = 2\,a_G\,AB'
             note: "Relation vitesse-distance du MRUV (cinématique, non établie dans cette leçon), départ sans vitesse initiale."
           - math: 'v_B = \sqrt{2\times3{,}03\times80}'
-            note: "a_G de la question 1-1, AB = A'B' = 80 m (donnée)."
+            note: "$a_{G}$ de la question 1-1, AB = A'B' = 80 m (donnée)."
           - math: '\boxed{v_B \approx 22{,}0\ \text{m.s}^{-1}}'
             note: "Cohérent avec le tableau d'Euler de la partie 2 (v = 21,77 m/s à t = 0,4 s)."
       - id: q2-1
@@ -1657,9 +1657,9 @@ entries:
           - math: '\vec{P} + \vec{R_N} + \vec{f_1} + \vec{f_2} = m\,\vec{a_G}'
             note: "Deuxième loi de Newton (chapitre 6), bilan à quatre forces sur le plan horizontal."
           - math: 'm\,\frac{dv}{dt} = -6 - 0{,}06\,v^2'
-            note: "Projection sur i : P et R_N verticaux ne projettent rien ; les deux frottements s'opposent au mouvement."
+            note: "Projection sur i : P et $R_{N}$ verticaux ne projettent rien ; les deux frottements s'opposent au mouvement."
           - math: '\boxed{\frac{dv}{dt} + 10^{-3}.v^2 + 0{,}1 = 0}'
-            note: "Division par m = 60 : 6/60 = 0,1 et 0,06/60 = 1e-3 — la forme imprimée retombe exactement."
+            note: "Division par m = 60 : 6/60 = 0,1 et 0,06/60 = 1 × 10⁻³ — la forme imprimée retombe exactement."
       - id: q2-2
         stem: |-
           **2-2-** (1 pt) En exploitant le tableau ci-contre, et en utilisant la méthode d'Euler, calculer les valeurs : $a_{i+1}$ et $v_{i+2}$.
@@ -1691,8 +1691,8 @@ entries:
           - math: 'a_{i+1} = -\left(10^{-3}\times(21{,}54)^2 + 0{,}1\right)'
             note: "L'équation différentielle (question 2-1) évaluée avec la vitesse de la MÊME ligne, $v_{i+1}$ = 21,54 m/s."
           - math: '\boxed{a_{i+1} \approx -0{,}56\ \text{m.s}^{-2}}'
-            note: "Tombe entre -0,57 et -0,55 : la décélération faiblit avec v (terme en v^2)."
+            note: "Tombe entre -0,57 et -0,55 : la décélération faiblit avec v (terme en v²)."
           - math: 'v_{i+2} = v_{i+1} + a_{i+1}\,\Delta t = 21{,}54 - 0{,}564\times0{,}4'
-            note: "Pas d'Euler, Delta t = 0,4 s lu sur la colonne des temps — méthode construite dans la leçon Chute et mouvements plans."
+            note: "Pas d'Euler, Δ t = 0,4 s lu sur la colonne des temps — méthode construite dans la leçon Chute et mouvements plans."
           - math: '\boxed{v_{i+2} \approx 21{,}3\ \text{m.s}^{-1}}'
             note: "Le skieur ralentit : cohérent avec le tableau."

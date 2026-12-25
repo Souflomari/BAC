@@ -135,9 +135,9 @@ entries:
           La relation dérivée au chapitre 3, $\lambda = cT = c/f$, relie exactement les deux grandeurs dont on dispose ici : $\lambda$ vient d'être lue (question 2), et la fréquence $N$ est une donnée de l'énoncé. Il suffit d'isoler la célérité.
         steps:
           - math: 'V = \lambda \, N'
-            note: "On isole V dans la relation lambda = V/N = VT (chapitre 3), avec N donnée par l'énoncé."
+            note: "On isole V dans la relation λ = V/N = VT (chapitre 3), avec N donnée par l'énoncé."
           - math: 'V = 1{,}5\times10^{-2} \times 20'
-            note: "Application numérique : lambda = 1,5 cm = 1,5e-2 m, N = 20 Hz."
+            note: "Application numérique : λ = 1,5 cm = 1,5 × 10⁻² m, N = 20 Hz."
           - math: '\boxed{V = 0{,}30\ \text{m.s}^{-1}}'
             note: "Célérité de l'onde à la surface de l'eau."
       - id: q4
@@ -148,9 +148,9 @@ entries:
           Le mécanisme du retard (chapitre 2) donne $\tau = d/c$, avec ici $d = SM$. Pour l'exprimer en fonction de $T$ plutôt qu'en secondes brutes, on compte combien de longueurs d'onde tient la distance $SM$ : la figure montre environ deux arches complètes entre $S$ et $M$, donc $SM = 2\lambda$. Or le chapitre 3 établit que l'onde avance exactement d'une longueur d'onde $\lambda$ pendant une période $T$ — parcourir $2\lambda$ prend donc $2T$. On retrouve ce résultat par le calcul en remplaçant $c = \lambda/T$ dans $\tau = d/c$ : $\lambda$ se simplifie et il ne reste que le compte de périodes.
         steps:
           - math: '\tau = \frac{d}{V} = \frac{SM}{\lambda/T} = \frac{SM}{\lambda}\,T'
-            note: "On remplace V = lambda/T (de lambda = VT, chapitre 3) : le retard vaut le nombre de longueurs d'onde SM/lambda multiplie par T."
+            note: "On remplace V = λ/T (de λ = VT, chapitre 3) : le retard vaut le nombre de longueurs d'onde SM/λ multiplie par T."
           - math: 'SM = 2\lambda \implies \tau = \frac{2\lambda}{\lambda}\,T = 2\,T'
-            note: "Lecture de la figure : SM vaut environ deux arches complètes, soit 2 lambda. La longueur d'onde se simplifie."
+            note: "Lecture de la figure : SM vaut environ deux arches complètes, soit 2 λ. La longueur d'onde se simplifie."
           - math: 'T = \frac{1}{N} = \frac{1}{20} = 0{,}05\ \text{s}'
             note: "T est l'inverse de la fréquence N donnée par l'énoncé."
           - math: '\boxed{\tau = 2\,T = 0{,}10\ \text{s}}'
@@ -279,7 +279,7 @@ entries:
           D'après le chapitre 3, $\lambda$ est la plus petite distance séparant deux points voisins qui vibrent exactement de la même façon — ici, l'écart entre deux crêtes consécutives. La figure ne permet pas de lire cet écart directement sur la cote imprimée : les deux traits pointillés qui portent la cote « 1 cm » ne tombent pas de deux crêtes voisines, mais de la crête 2 et de la crête 4, avec la crête 3 qui passe entre les deux. La cote couvre donc deux intervalles crête-à-crête consécutifs, soit $2\lambda$, et non $\lambda$.
         steps:
           - math: '1\ \text{cm} = 2\lambda'
-            note: "Les deux traits pointillés tombent des crêtes 2 et 4, pas de deux crêtes voisines : la crête 3 passe entre les deux, donc la cote imprimée couvre deux intervalles crête-à-crête consécutifs, soit 2 lambda (chapitre 3 : lambda est l'écart entre deux points voisins qui vibrent à l'identique)."
+            note: "Les deux traits pointillés tombent des crêtes 2 et 4, pas de deux crêtes voisines : la crête 3 passe entre les deux, donc la cote imprimée couvre deux intervalles crête-à-crête consécutifs, soit 2 λ (chapitre 3 : λ est l'écart entre deux points voisins qui vibrent à l'identique)."
           - math: '\boxed{\lambda = \frac{1}{2} = 0{,}5\ \text{cm} = 5\times10^{-3}\ \text{m}}'
             note: "On divise par 2, pas une lecture directe de la cote imprimée."
       - id: q7
@@ -289,9 +289,9 @@ entries:
           La relation du chapitre 3, $\lambda = c/f$ (ici $\lambda = v/N$), relie la célérité — donnée par l'énoncé — à la fréquence, à trouver. On isole $N$.
         steps:
           - math: 'N = \frac{v}{\lambda}'
-            note: "On isole N dans lambda = v/N (chapitre 3), avec v donnée par l'énoncé et lambda de la question précédente."
+            note: "On isole N dans λ = v/N (chapitre 3), avec v donnée par l'énoncé et λ de la question précédente."
           - math: 'N = \frac{0{,}25}{5\times10^{-3}}'
-            note: "Application numérique : v = 0,25 m/s, lambda = 5e-3 m (soit 0,5 cm)."
+            note: "Application numérique : v = 0,25 m/s, λ = 5 × 10⁻³ m (soit 0,5 cm)."
           - math: '\boxed{N = 50\ \text{Hz}}'
             note: "Fréquence de l'onde."
       - id: q8
@@ -309,7 +309,7 @@ entries:
           - math: '\boxed{\tau = 0{,}2\ \text{s}}'
             note: "Retard du point M par rapport à S."
           - math: 'T = \frac{1}{N} = \frac{1}{50} = 0{,}02\ \text{s} \implies \tau = 10\,T'
-            note: "Vérification en nombre de périodes (chapitre 3) : d = 5 cm = 10 lambda (lambda = 0,5 cm), donc tau = 10 T. Cohérent avec le calcul direct."
+            note: "Vérification en nombre de périodes (chapitre 3) : d = 5 cm = 10 λ (λ = 0,5 cm), donc τ = 10 T. Cohérent avec le calcul direct."
   # ── bk-2022-r-x2 — 2022 R, Exercice 2 (Partie 1) : QCM onde sinusoidale a la
   #    surface de l'eau, tout lu sur une seule courbe y_M(t) ──
   #
@@ -618,7 +618,7 @@ entries:
           **Pourquoi les trois autres échouent.** $200\ \text{m.s}^{-1}$ vient d'un oubli de conversion de $\lambda$ en mètres (garder $4$ au lieu de $0{,}04$). $3\ \text{m.s}^{-1}$ vient d'une longueur d'onde mal lue : $6\ \text{cm}$ au lieu de $4\ \text{cm}$. $8\times10^{-4}\ \text{m.s}^{-1}$ est le quotient $\lambda/N$ au lieu du produit $\lambda\,N$ — une célérité d'une fraction de millimètre par seconde n'aurait d'ailleurs aucun sens pour une ride à la surface de l'eau.
         steps:
           - math: 'v = \lambda\,N = (4\times10^{-2})\times50'
-            note: "Chapitre 3 : lambda = v/N, isole pour v ; lambda convertie en mètres."
+            note: "Chapitre 3 : λ = v/N, isole pour v ; λ convertie en mètres."
           - math: '\boxed{v = 2\ \text{m.s}^{-1}}'
             note: "Célérité de propagation."
       - id: q3

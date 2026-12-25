@@ -353,7 +353,7 @@ entries:
           - math: 'p \mid n \implies p \mid ny'
             note: "p divise n (c'est son plus petit diviseur premier), donc p divise tout multiple de n, en particulier ny."
           - math: '(x+1)^n - x^n = ny \equiv 0 \pmod p'
-            note: "L'équation (E_n) donne (x+1) puissance n moins x puissance n égale ny, congru à 0 modulo p."
+            note: "L'équation ($E_{n}$) donne (x+1) puissance n moins x puissance n égale ny, congru à 0 modulo p."
           - math: '(x+1)^n \equiv x^n \pmod p'
             note: "On réécrit la différence congrue à 0 comme une égalité de congruences."
       - id: q2
@@ -433,7 +433,7 @@ entries:
           - math: 'u = (p-1)q + r'
             note: "Division euclidienne de u par (p-1), chapitre 2."
           - math: 'n\big[(p-1)q + r\big] + (p-1)v = 1'
-            note: "On remplace u dans l'égalité de Bézout nu + (p-1)v = 1."
+            note: "On remplace u dans l'égalité de Bézout ν + (p-1)v = 1."
           - math: 'n(p-1)q + nr + (p-1)v = 1 \implies nr = 1 - (p-1)v - n(p-1)q'
             note: "On développe puis on isole nr."
           - math: 'nr = 1 - (p-1)(v + nq)'
@@ -866,7 +866,7 @@ entries:
 
           ($i$ étant le nombre complexe tel que : $i^2 = -1$)
         reasoning: |-
-          Cette question quitte entièrement le terrain de l'arithmétique : elle mobilise la **forme trigonométrique** d'un nombre complexe et la **formule de Moivre** — un registre qui relève de la notion nombres complexes, absent du corps des chapitres 1 à 11 de la leçon arithmétique. On le convoque ici tel qu'il est enseigné dans cette autre notion.
+          Cette question quitte entièrement le terrain de l'arithmétique : elle mobilise la **forme trigonométrique** d'un nombre complexe et la **formule de Moivre** — un registre qui relève de la notion nombres complexes, et non de la leçon arithmétique. On le convoque ici tel qu'il est enseigné dans cette autre notion.
 
           On écrit $1+i$ sous forme trigonométrique : son module est $|1+i| = \sqrt{1^2+1^2} = \sqrt{2}$, et son argument est $\frac{\pi}{4}$ (car $\cos\frac{\pi}{4} = \sin\frac{\pi}{4} = \frac{\sqrt2}{2}$). Donc $1+i = \sqrt{2}\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)$.
 
@@ -877,7 +877,7 @@ entries:
           puisque $\left(\sqrt2\right)^p = \left(2^{1/2}\right)^p = 2^{p/2}$.
         steps:
           - math: '1+i = \sqrt{2}\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)'
-            note: "Forme trigonométrique de 1 plus i : module racine de 2, argument pi sur 4 (notion nombres complexes, hors leçon arithmétique)."
+            note: "Forme trigonométrique de 1 plus i : module racine de 2, argument π sur 4 (notion nombres complexes, hors leçon arithmétique)."
           - math: '(1+i)^p = \left(\sqrt2\right)^p\left(\cos\frac{p\pi}{4} + i\sin\frac{p\pi}{4}\right)'
             note: "Formule de Moivre, appliquée à la forme trigonométrique précédente."
           - math: '\left(\sqrt2\right)^p = 2^{\frac{p}{2}} \implies (1+i)^p = 2^{\frac{p}{2}}\cos\!\left(p\frac{\pi}{4}\right) + i\,2^{\frac{p}{2}}\sin\!\left(p\frac{\pi}{4}\right)'
@@ -917,7 +917,7 @@ entries:
           Supposons maintenant, par l'absurde, que $(E)$ admette une solution $x$ dans $\mathbb{Z}$. La question 2-b) donnerait alors $2^{\frac{p-1}{2}} \equiv 1 \pmod p$. Combiné à ce qu'on vient d'obtenir, $1 \equiv -1 \pmod p$, c'est-à-dire $p \mid 2$ — impossible, puisque $p$ est un premier impair ($p \geq 3$). Contradiction : $(E)$ n'admet pas de solution dans $\mathbb{Z}$ quand $p \equiv 5 \pmod 8$.
         steps:
           - math: 'p \equiv 5 \pmod 8 \implies \cos\!\left(p\frac{\pi}{4}\right) = \cos\!\left(\frac{5\pi}{4}\right) = -\frac{\sqrt2}{2}'
-            note: "p = 8m+5 : p pi sur 4 vaut 2m pi plus 5 pi sur 4, et le cosinus est périodique de période 2 pi."
+            note: "p = 8m+5 : p π sur 4 vaut 2m π plus 5 π sur 4, et le cosinus est périodique de période 2 π."
           - math: '2^{\frac{p}{2}}\cos\!\left(p\frac{\pi}{4}\right) = -2^{\frac{p}{2}} \times 2^{-\frac12} = -2^{\frac{p-1}{2}}'
             note: "On reporte la valeur du cosinus ; racine de 2 sur 2 vaut 2 puissance moins un demi."
           - math: '-2^{\frac{p-1}{2}} \equiv 1 \pmod p \implies 2^{\frac{p-1}{2}} \equiv -1 \pmod p'
@@ -1076,7 +1076,7 @@ entries:
 
           $$\boxed{p \equiv 1 \pmod q}$$
 
-          **Le piège à éviter.** La rédaction qu'on lit partout écrit directement $p = (p^p)^u \times (p^{q-1})^v$ et conclut. Elle manipule une puissance d'exposant **négatif** — un objet qui n'a de sens que dans le groupe des inversibles modulo $q$, hors du corps de ce chapitre. Le réaménagement des coefficients de Bézout ci-dessus coûte deux lignes et rend l'argument irréprochable : c'est le genre de détail qui sépare une copie juste d'une copie qui « ressemble » à la correction.
+          **Le piège à éviter.** La rédaction qu'on lit partout écrit directement $p = (p^p)^u \times (p^{q-1})^v$ et conclut. Elle manipule une puissance d'exposant **négatif** — un objet qui n'a de sens que dans le groupe des inversibles modulo $q$. Le réaménagement des coefficients de Bézout ci-dessus coûte deux lignes et rend l'argument irréprochable : c'est le genre de détail qui sépare une copie juste d'une copie qui « ressemble » à la correction.
         steps:
           - math: '\mathrm{PGCD}(p,\,q-1) = 1 \implies (\exists\,(u,v) \in \mathbb{Z}^2)\ u\,p + v\,(q-1) = 1'
             note: "Théorème de Bézout (chapitre 5), appliqué aux deux exposants."
@@ -1407,7 +1407,7 @@ entries:
           - math: 'p\neq7 \implies \text{aucune solution dans}\ \mathbb{N}^*\times\mathbb{N}^*'
             note: "Contraposée des questions précédentes : toute solution forcerait p=7."
           - math: 'p=7:\ 7x+y^6=2017,\quad x\geq1 \implies y^6\leq2010 \implies y\in\{1,2,3\}\ (4^6=4096>2010)'
-            note: "x au moins 1 borne y^6 ; seules trois valeurs de y restent possibles."
+            note: "x au moins 1 borne y⁶ ; seules trois valeurs de y restent possibles."
           - math: 'y=1:\ x=\dfrac{2016}{7}=288; \quad y=2:\ x=\dfrac{1953}{7}=279; \quad y=3:\ x=\dfrac{1288}{7}=184'
             note: "Pour chaque valeur de y, x est déterminé et tombe juste (Fermat garantit la divisibilité par 7)."
           - math: 'S = \{(288,1),\ (279,2),\ (184,3)\}\ \text{pour}\ p=7;\ \text{aucune solution sinon}'

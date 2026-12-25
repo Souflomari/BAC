@@ -85,7 +85,7 @@ exercises:
           On calcule $h'(x)$ par la dérivée d'un produit, puis on évalue $h$ et $h'$ en $0$. Comme une solution d'une équation du **second** ordre est entièrement déterminée par la donnée de $y(0)$ **et** $y'(0)$ (deux conditions pour deux constantes $A,B$), vérifier ces deux valeurs suffit à dire que $h$ est **la** solution — pas seulement une solution — associée à ces conditions.
         steps:
           - math: 'h(x) = (x+1)\,e^{x} = (1\cdot x + 1)\,e^{x}'
-            note: "h a la forme (Ax+B)e^x avec A=1 et B=1 : c'est donc une solution de (E)."
+            note: "h a la forme (Ax+B)$e^{x}$ avec A=1 et B=1 : c'est donc une solution de (E)."
           - math: "h'(x) = e^{x} + (x+1)e^{x} = (x+2)e^{x}"
             note: "Dérivée du produit : (uv)' = u'v + uv'."
           - math: "h(0) = (0+1)e^{0} = 1"

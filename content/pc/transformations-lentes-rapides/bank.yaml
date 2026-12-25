@@ -235,7 +235,7 @@ entries:
           - math: 'n_B = C_B \times V = 10 \times 2\cdot10^{-4} = 2\cdot10^{-3}\ \text{mol}'
             note: "Quantité initiale d'hydroxyde de sodium, à partir de la concentration et du volume donnés."
           - math: '\boxed{x_{max} = n_E = n_B = 2\cdot10^{-3}\ \text{mol}}'
-            note: "Mélange stœchiométrique (n_E = n_B) et réaction totale (flèche simple) : les deux réactifs s'épuisent ensemble."
+            note: "Mélange stœchiométrique ($n_{E}$ = $n_{B}$) et réaction totale (flèche simple) : les deux réactifs s'épuisent ensemble."
       - id: q3
         stem: |-
           **3.** (1 pt) Montrer que la conductance $G$ dans le milieu réactionnel vérifie la relation : $G = -0{,}72\,x + 2{,}5\cdot10^{-3}$ (S).
@@ -290,9 +290,9 @@ entries:
           - math: '50\times2\cdot10^{-3}\times(5{,}01+19{,}9)\cdot10^{-3} = 2{,}491\cdot10^{-3}\ \text{S} \approx 2{,}5\cdot10^{-3}\ \text{S}'
             note: "Terme constant : coïncide avec G(0) lu sur la figure 1, contrôle gratuit."
           - math: '50\times(5{,}46-19{,}9)\cdot10^{-3} = -0{,}722\ \text{S.mol}^{-1} \approx -0{,}72\ \text{S.mol}^{-1}'
-            note: "Pente : différence lambda(HCO2-) moins lambda(OH-), négative."
+            note: "Pente : différence λ(HCO2-) moins λ(OH-), négative."
           - math: '\boxed{G = -0{,}72\,x + 2{,}5\cdot10^{-3}\ \ (\text{S})}'
-            note: "Relation démontrée. Sans arrondi intermédiaire : -0,722x + 2,491e-3."
+            note: "Relation démontrée. Sans arrondi intermédiaire : -0,722x + 2,491 × 10⁻³."
       - id: q4
         stem: |-
           **4.** (0,5 pt) Justifier la décroissance de la conductance $G$ au cours de la réaction.

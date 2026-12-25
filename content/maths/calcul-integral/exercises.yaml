@@ -60,9 +60,9 @@ exercises:
           - math: '\bigl(x\,e^x\bigr)^{\prime} = 1\cdot e^x + x\cdot e^x = (x+1)e^x = h(x)'
             note: "Pour vérifier une primitive, on DÉRIVE la candidate (règle du produit) et on retombe sur h : c'est bien une primitive. On ne cherche pas à intégrer h ici."
           - math: 'I = \int_{-1}^{0} h(x)\,\mathrm{d}x = \bigl[x\,e^x\bigr]_{-1}^{0} = 0\cdot e^{0} - (-1)\cdot e^{-1}'
-            note: "Définition de l'intégrale : F(0) − F(−1), avec F(x) = x·e^x."
+            note: "Définition de l'intégrale : F(0) − F(−1), avec F(x) = x·$e^{x}$."
           - math: 'I = 0 - \bigl(-e^{-1}\bigr) = e^{-1} = \dfrac{1}{e}'
-            note: "En 0, x·e^x = 0 ; en −1, x·e^x = −1/e. Donc I = 0 − (−1/e) = 1/e."
+            note: "En 0, x·$e^{x}$ = 0 ; en −1, x·$e^{x}$ = −1/e. Donc I = 0 − (−1/e) = 1/e."
       - id: q1b
         part: "Partie B — Une intégration par parties : le calcul de $J$"
         stem: |-
@@ -75,13 +75,13 @@ exercises:
           La formule $\int u v' = [uv] - \int u' v$ transforme alors $J$ en un terme de bord moins $\displaystyle\int_{-1}^{0} 2(x+1)e^x\,\mathrm{d}x$. Et cette intégrale restante est exactement $2I$ : l'intégrande $(x+1)e^x$ n'est autre que $h(x)$, dont l'intégrale a déjà été calculée en Partie A. C'est là que les deux parties se relient — on ne recalcule rien.
         steps:
           - math: 'u = (x+1)^2,\quad u^{\prime} = 2(x+1),\qquad v^{\prime} = e^x,\quad v = e^x'
-            note: "On dérive (x+1)² (ça se simplifie en 2(x+1)) et on primitive e^x (immédiat). Poser u = e^x ne simplifierait rien."
+            note: "On dérive (x+1)² (ça se simplifie en 2(x+1)) et on primitive $e^{x}$ (immédiat). Poser u = $e^{x}$ ne simplifierait rien."
           - math: 'J = \bigl[(x+1)^2 e^x\bigr]_{-1}^{0} - \int_{-1}^{0} 2(x+1)e^x\,\mathrm{d}x'
             note: "Formule de l'IPP : terme de bord moins l'intégrale du produit dérivé-primitivé."
           - math: '\bigl[(x+1)^2 e^x\bigr]_{-1}^{0} = (0+1)^2 e^{0} - (-1+1)^2 e^{-1} = 1 - 0 = 1'
             note: "En 0 : 1²·1 = 1. En −1 : 0²·(1/e) = 0. Le terme de bord vaut 1."
           - math: '\int_{-1}^{0} 2(x+1)e^x\,\mathrm{d}x = 2\int_{-1}^{0} (x+1)e^x\,\mathrm{d}x = 2\int_{-1}^{0} h(x)\,\mathrm{d}x = 2I'
-            note: "L'intégrale restante est 2·I : l'intégrande (x+1)e^x est exactement h(x), déjà intégré en Partie A."
+            note: "L'intégrale restante est 2·I : l'intégrande (x+1)$e^{x}$ est exactement h(x), déjà intégré en Partie A."
           - math: 'J = 1 - 2I = 1 - \dfrac{2}{e} = \dfrac{e-2}{e}'
             note: "Terme de bord (1) moins 2I (= 2/e). Résultat positif car e > 2."
 
@@ -129,13 +129,13 @@ exercises:
           L'IPP fait apparaître un terme de bord moins $\displaystyle\int_{0}^{1} 2(x+2)e^x\,\mathrm{d}x$, c'est-à-dire moins $2K$ : l'intégrande $(x+2)e^x$ est exactement $g(x)$, déjà intégré en Partie A. On réutilise $K = 2e-1$ sans le recalculer.
         steps:
           - math: 'u = (x+2)^2,\quad u^{\prime} = 2(x+2),\qquad v^{\prime} = e^x,\quad v = e^x'
-            note: "On dérive (x+2)² → 2(x+2) et on primitive e^x → e^x."
+            note: "On dérive (x+2)² → 2(x+2) et on primitive $e^{x}$ → $e^{x}$."
           - math: 'L = \bigl[(x+2)^2 e^x\bigr]_{0}^{1} - \int_{0}^{1} 2(x+2)e^x\,\mathrm{d}x'
             note: "Terme de bord moins l'intégrale du produit dérivé-primitivé."
           - math: '\bigl[(x+2)^2 e^x\bigr]_{0}^{1} = 3^2 e^{1} - 2^2 e^{0} = 9e - 4'
             note: "En 1 : 3²·e = 9e. En 0 : 2²·1 = 4."
           - math: '\int_{0}^{1} 2(x+2)e^x\,\mathrm{d}x = 2\int_{0}^{1} (x+2)e^x\,\mathrm{d}x = 2K = 2(2e-1) = 4e - 2'
-            note: "L'intégrale restante est 2K : (x+2)e^x est exactement g(x), déjà intégré en Partie A."
+            note: "L'intégrale restante est 2K : (x+2)$e^{x}$ est exactement g(x), déjà intégré en Partie A."
           - math: 'L = (9e - 4) - (4e - 2) = 5e - 2'
             note: "Terme de bord (9e − 4) moins 2K (4e − 2) = 5e − 2."
 

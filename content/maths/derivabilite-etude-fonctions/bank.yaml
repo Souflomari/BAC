@@ -291,7 +291,7 @@ entries:
           - math: '\dfrac{x}{e^{x}} = \dfrac{1}{e^{x}/x} \longrightarrow 0 \quad \left(\text{inverse de } \dfrac{e^{x}}{x}\to+\infty,\ \text{chapitre 5}\right)'
             note: "x sur e puissance x est l'inverse direct de la croissance comparée de référence du chapitre 5 de « Fonction exponentielle »."
           - math: 't=\dfrac{x}{2}\ (\to+\infty \text{ quand } x\to+\infty), \qquad \dfrac{x^{2}}{e^{x}} = \dfrac{(2t)^{2}}{e^{2t}} = 4\left(\dfrac{t}{e^{t}}\right)^{2} \longrightarrow 0'
-            note: "Même changement de variable que celui du cours pour établir e^x/x -> plus l'infini : on ramène x carré sur e puissance x à la forme exacte du chapitre 5, élevée au carré."
+            note: "Même changement de variable que celui du cours pour établir $e^{x}$/x → plus l'infini : on ramène x carré sur e puissance x à la forme exacte du chapitre 5, élevée au carré."
           - math: '\lim_{x\to+\infty} f(x) = 0 - 0 + \lim_{x\to+\infty} x = +\infty'
             note: "Les deux fractions s'effacent ; il ne reste que le terme plus x, qui part vers plus l'infini : pas d'indétermination."
       - id: qII1b
@@ -523,13 +523,13 @@ entries:
           - math: 'u_{0} = \dfrac12 \ \Longrightarrow\ 0 \le u_{0} \le 1'
             note: "Initialisation : le premier terme est bien dans l'intervalle."
           - math: '\text{Hérédité\,: on suppose } 0 \le u_{n} \le 1. \ f \text{ croissante sur } [0,+\infty[ \supseteq [0,1] \quad (\text{question II-3b})'
-            note: "On réutilise la monotonie de f, déjà établie, sur l'intervalle qui contient u_n : c'est le renvoi imprimé par le sujet."
+            note: "On réutilise la monotonie de f, déjà établie, sur l'intervalle qui contient $u_{n}$ : c'est le renvoi imprimé par le sujet."
           - math: 'f \text{ croissante} \ \Longrightarrow\ f(0) \le f(u_{n}) \le f(1)'
-            note: "Une fonction croissante conserve l'ordre : encadrer u_n encadre f(u_n) de la même façon."
+            note: "Une fonction croissante conserve l'ordre : encadrer $u_{n}$ encadre f($u_{n}$) de la même façon."
           - math: 'f(0) = 0 \quad (\text{déjà calcule en 3c}) \qquad f(1) = (1-1)e^{-1}+1 = 1'
             note: "Valeurs de f aux deux bords 0 et 1 de l'intervalle."
           - math: '0 \le f(u_{n}) \le 1 \Longleftrightarrow 0 \le u_{n+1} \le 1 \ \Longrightarrow\ \text{la propriété est vraie pour tout } n \in \mathbb{N}'
-            note: "u_n+1 est par définition f(u_n) : l'hérédité est établie, la récurrence conclut pour tout n."
+            note: "$u_{n+1}$ est par définition f($u_{n}$) : l'hérédité est établie, la récurrence conclut pour tout n."
       - id: qIII2
         numero: "2 (partie III)"
         stem: |-
@@ -540,9 +540,9 @@ entries:
           Or la question précédente vient d'enfermer $u_n$ dans $[0,1]$ pour tout $n$. Sur cet intervalle, $u_n(u_n-1)\le0$ : $u_n$ y est positif ou nul, $u_n-1$ y est négatif ou nul, leur produit est donc négatif ou nul. D'où $f(u_n)-u_n\le0$, c'est-à-dire $u_{n+1}\le u_n$, pour tout $n$.
         steps:
           - math: 'u_{n+1}-u_{n} = f(u_{n})-u_{n}'
-            note: "Par définition de la suite, u_n+1 vaut f(u_n)."
+            note: "Par définition de la suite, $u_{n+1}$ vaut f($u_{n}$)."
           - math: 'f(u_{n})-u_{n} \text{ a le même signe que } u_{n}^{2}-u_{n} = u_{n}(u_{n}-1) \quad (\text{question II-2a, appliquée en } x=u_n)'
-            note: "Résultat général de la question 2a, réutilisé ici en remplaçant x par u_n."
+            note: "Résultat général de la question 2a, réutilisé ici en remplaçant x par $u_{n}$."
           - math: '0 \le u_{n} \le 1 \quad (\text{question III-1}) \ \Longrightarrow\ u_{n} \ge 0 \text{ et } u_{n}-1 \le 0 \ \Longrightarrow\ u_{n}(u_{n}-1) \le 0'
             note: "Sur [0,1], un facteur positif ou nul fois un facteur négatif ou nul donne un produit négatif ou nul."
           - math: 'u_{n+1}-u_{n} \le 0 \ \Longrightarrow\ (u_{n}) \text{ est décroissante}'

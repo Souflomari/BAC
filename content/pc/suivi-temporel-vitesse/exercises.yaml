@@ -137,7 +137,7 @@ exercises:
           - math: 'n(\text{S}_2\text{O}_8^{2-}) = 2{,}0 - x, \qquad n(\text{I}^-) = n_0(\text{I}^-) - 2x \quad (\text{mmol})'
             note: "Peroxodisulfate consommé (coeff. 1), iodure consommé deux fois plus vite (coeff. 2)."
           - math: 'n(\text{S}_2\text{O}_8^{2-}) = 0 \implies \boxed{x_{max} = 2{,}0\ \text{mmol}}'
-            note: "S₂O₈²⁻ est limitant (I⁻ en excès) : c'est lui qui fixe x_max."
+            note: "S₂O₈²⁻ est limitant (I⁻ en excès) : c'est lui qui fixe $x_{\\mathrm{max}}$."
       - id: q2
         part: "Partie 1 — Vitesse volumique, demi-réaction, ralentissement"
         stem: |-

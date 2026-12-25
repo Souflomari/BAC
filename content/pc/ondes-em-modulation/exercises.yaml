@@ -58,7 +58,7 @@ exercises:
           - math: 'u_s(t) = k\,u_1(t)\,u_2(t) = k\,P_m\cos(2\pi F_p\,t)\left(U_0 + S_m\cos(2\pi f_s\,t)\right)'
             note: "Définition du multiplieur : on remplace u1 et u2 par leurs expressions."
           - math: 'u_2(t) = U_0 + S_m\cos(2\pi f_s\,t) = U_0\left[1 + \frac{S_m}{U_0}\cos(2\pi f_s\,t)\right]'
-            note: "Le geste-clé : on met la composante continue U0 en facteur dans la tension d'entrée E2."
+            note: "Le geste-clé : on met la composante continue U₀ en facteur dans la tension d'entrée E2."
           - math: 'u_s(t) = k\,P_m\,U_0\left[1 + \frac{S_m}{U_0}\cos(2\pi f_s\,t)\right]\cos(2\pi F_p\,t)'
             note: "On reporte ; l'oscillation rapide cos(2π Fp t) reste en facteur."
           - math: '\boxed{A = k\,P_m\,U_0 \qquad \text{et} \qquad m = \frac{S_m}{U_0}}'
@@ -117,7 +117,7 @@ exercises:
           L'enveloppe oscille entre $U_0 - S_m$ (son minimum) et $U_0 + S_m$ (son maximum) : sa valeur moyenne redonne donc $U_0$, et l'écart entre le maximum et cette moyenne donne $S_m$. La fréquence, elle, se lit sur la période de répétition de l'enveloppe — c'est la période de la tension modulante, à ne pas confondre avec celle, bien plus courte, de l'oscillation rapide.
         steps:
           - math: 'U_0 = \frac{U_\text{max} + U_\text{min}}{2} = \frac{7 + 3}{2} = 5\ \text{V}'
-            note: "Valeur moyenne de l'enveloppe = composante continue U0 (cohérent avec l'énoncé)."
+            note: "Valeur moyenne de l'enveloppe = composante continue U₀ (cohérent avec l'énoncé)."
           - math: 'S_m = U_\text{max} - U_0 = 7 - 5 = 2\ \text{V}'
             note: "Écart entre le maximum de l'enveloppe et sa valeur moyenne."
           - math: 'f_\text{signal} = \frac{1}{T_\text{signal}} = \frac{1}{0{,}2\times10^{-3}} = 5000\ \text{Hz} = 5\ \text{kHz}'
@@ -139,7 +139,7 @@ exercises:
           Accorder le récepteur, c'est régler sa fréquence propre $f_0 = 1/(2\pi\sqrt{LC})$ sur la porteuse de la station voulue : on impose $f_0 = F_p$, puis on isole $C$ dans cette relation — exactement comme au chapitre 6, mais avec cette bobine et cette porteuse-ci. C'est le condensateur variable qu'on règle, la bobine $L$ étant fixée.
         steps:
           - math: 'f_0 = \frac{1}{2\pi\sqrt{LC}} = F_p \implies C = \frac{1}{(2\pi F_p)^2\,L}'
-            note: "On isole C dans la condition d'accord f0 = Fp."
+            note: "On isole C dans la condition d'accord f₀ = Fp."
           - math: '2\pi F_p = 2\pi \times 1{,}20\times10^{6} \approx 7{,}540\times10^{6}\ \text{rad/s}'
             note: "Pulsation de la porteuse."
           - math: 'C = \frac{1}{(7{,}540\times10^{6})^2 \times 1{,}50\times10^{-4}} \approx 1{,}17\times10^{-10}\ \text{F} \approx 117\ \text{pF}'

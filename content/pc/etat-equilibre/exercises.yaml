@@ -74,7 +74,7 @@ exercises:
           - math: 'Q_{r,eq} = \dfrac{[C_6H_5COO^-]_{eq}\,[H_3O^+]_{eq}}{[C_6H_5COOH]_{eq}}'
             note: "Produits sur réactifs ; l'eau (solvant) est exclue de Qr (chapitre 4)."
           - math: '[C_6H_5COO^-]_{eq} = [H_3O^+]_{eq} = \tau C \qquad [C_6H_5COOH]_{eq} = C(1-\tau)'
-            note: "On réinjecte x_f = τC (car x_max = C) et le bilan de matière."
+            note: "On réinjecte $x_{f}$ = τC (car $x_{\\mathrm{max}}$ = C) et le bilan de matière."
           - math: 'Q_{r,eq} = \dfrac{(\tau C)(\tau C)}{C(1-\tau)} = \dfrac{C\,\tau^2}{1-\tau}'
             note: "Les concentrations sont rapportées à c° = 1 mol/L, donc Qr est sans unité."
       - id: q3
@@ -128,7 +128,7 @@ exercises:
           - math: '[H_3O^+]_{eq} = 10^{-pH} = 10^{-3{,}4} \approx 4{,}0\times10^{-4}\ \text{mol}\cdot\text{L}^{-1}'
             note: "Le pH donne directement la concentration en ions H3O⁺ à l'équilibre."
           - math: '\tau = \dfrac{x_f}{x_{max}} = \dfrac{[H_3O^+]_{eq}}{C} = \dfrac{4{,}0\times10^{-4}}{1{,}0\times10^{-2}} \approx 0{,}040'
-            note: "x_f = [H3O⁺]éq et x_max = C (stoechiométrie 1:1, eau en excès)."
+            note: "$x_{f}$ = [H3O⁺]éq et $x_{\\mathrm{max}}$ = C (stoechiométrie 1:1, eau en excès)."
           - math: '\tau \approx 0{,}040 \ll 1'
             note: "τ très inférieur à 1 : transformation limitée, réactifs et produits coexistent à l'équilibre."
       - id: q3

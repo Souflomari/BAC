@@ -231,13 +231,13 @@ entries:
           - math: '\boxed{n(Pb) = 0{,}100\ \text{mol}}'
             note: "Valeur ronde, signe d'un jeu de données cohérent."
           - math: 'n(e^-) = 2\,n(Pb) = 0{,}200\ \text{mol}'
-            note: "Chaque atome de plomb déposé a consommé 2 électrons (Pb2+ + 2e- -> Pb, question 2)."
+            note: "Chaque atome de plomb déposé a consommé 2 électrons (Pb2+ + 2e- → Pb, question 2)."
           - math: 'Q = n(e^-)\,F = 0{,}200\times 9{,}65\times10^{4}'
             note: "Quantité d'électricité, par la constante de Faraday."
           - math: '\boxed{Q = 1{,}93\times10^{4}\ \text{C}}'
             note: "Application numérique."
           - math: 'I = \frac{Q}{\Delta t} = \frac{1{,}93\times10^{4}}{3600}'
-            note: "On isole I dans Q = I.Delta t (intensité constante), avec Delta t donne dans l'énoncé."
+            note: "On isole I dans Q = I.Δ t (intensité constante), avec Δ t donne dans l'énoncé."
           - math: '\boxed{I \approx 5{,}4\ \text{A}}'
             note: "Intensité du courant impose par le générateur."
       - id: q4
@@ -250,9 +250,9 @@ entries:
           - math: 'n(Br_2) = n(Pb) = 0{,}100\ \text{mol}'
             note: "Bilan de la question 2 : un Br2 formé pour un Pb déposé (même nombre d'électrons échangés)."
           - math: 'V = n(Br_2)\times V_m = 0{,}100\times 70{,}5'
-            note: "Conversion mole -> volume par le volume molaire des gaz, donne dans l'énoncé (chapitre 6)."
+            note: "Conversion mole → volume par le volume molaire des gaz, donne dans l'énoncé (chapitre 6)."
           - math: '\boxed{V = 7{,}05\ \text{L}}'
-            note: "Volume de dibrome dégagé pendant Delta t."
+            note: "Volume de dibrome dégagé pendant Δ t."
 
   # ── bk-2019-n-x1 — 2019 N, Exercice I (Partie 1) : électrolyse d'iodure de zinc ──
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir la NOTE
@@ -329,13 +329,13 @@ entries:
           - math: '\boxed{n(Zn) \approx 2{,}45\times10^{-2}\ \text{mol}}'
             note: "Application numérique."
           - math: 'n(e^-) = 2\,n(Zn) \approx 4{,}89\times10^{-2}\ \text{mol}'
-            note: "Chaque atome de zinc déposé a consommé 2 électrons (Zn2+ + 2e- -> Zn, question 2)."
+            note: "Chaque atome de zinc déposé a consommé 2 électrons (Zn2+ + 2e- → Zn, question 2)."
           - math: 'Q = n(e^-)\,F \approx 4{,}89\times10^{-2}\times 9{,}65\times10^{4}'
             note: "Quantité d'électricité, par la constante de Faraday."
           - math: '\boxed{Q \approx 4{,}72\times10^{3}\ \text{C}}'
             note: "Application numérique."
           - math: '\Delta t = \frac{Q}{I} = \frac{4{,}72\times10^{3}}{0{,}5}'
-            note: "On isole Delta t dans Q = I.Delta t, intensité constante donnée dans l'énoncé."
+            note: "On isole Δ t dans Q = I.Δ t, intensité constante donnée dans l'énoncé."
           - math: '\boxed{\Delta t \approx 9{,}44\times10^{3}\ \text{s}}'
             note: "Durée en secondes."
           - math: '\Delta t \approx \frac{9{,}44\times10^{3}}{60}'
@@ -452,13 +452,13 @@ entries:
           - math: '\boxed{n(e^-) \approx 0{,}1492\ \text{mol}}'
             note: "Application numérique."
           - math: 'n(Cr) = \frac{n(e^-)}{3} \approx \frac{0{,}1492}{3}'
-            note: "Cr3+ + 3 e- -> Cr (question 2.2) : trois électrons par atome de chrome déposé, pas deux comme dans les exemples de la leçon."
+            note: "Cr3+ + 3 e- → Cr (question 2.2) : trois électrons par atome de chrome déposé, pas deux comme dans les exemples de la leçon."
           - math: '\boxed{n(Cr) \approx 4{,}97\times10^{-2}\ \text{mol}}'
             note: "Application numérique."
           - math: 'm(Cr) = n(Cr)\times M(Cr) \approx 4{,}97\times10^{-2}\times 52'
-            note: "Conversion mole -> masse par la masse molaire du chrome."
+            note: "Conversion mole → masse par la masse molaire du chrome."
           - math: '\boxed{m(Cr) \approx 2{,}59\ \text{g}}'
-            note: "Masse de chrome déposée sur la plaque d'acier pendant Delta t."
+            note: "Masse de chrome déposée sur la plaque d'acier pendant Δ t."
 
   # ── bk-2023-r-x1 — 2023 R, Exercice 1 (Partie I) : électrolyse du bromure de zinc ──
   - id: bk-2023-r-x1
@@ -601,7 +601,7 @@ entries:
           - math: 'Q = n(e^-)\,F \implies n(e^-) = \frac{I\,\Delta t}{F}'
             note: "Maillon 2 : loi de Faraday, la même charge comptée en moles d'électrons."
           - math: 'n(Zn) = \frac{n(e^-)}{2} = \frac{I\,\Delta t}{2\,F}'
-            note: "Maillon 3 : Zn2+ + 2 e- -> Zn (question 2), deux électrons par atome déposé."
+            note: "Maillon 3 : Zn2+ + 2 e- → Zn (question 2), deux électrons par atome déposé."
           - math: '\boxed{m(Zn) = n(Zn)\,M(Zn) = \frac{I\,\Delta t\,M(Zn)}{2\,F}}'
             note: "Maillon 4 : masse molaire. La relation demandée est établie."
           - math: 'I = 82\ \text{mA} = 0{,}082\ \text{A} \qquad \Delta t = 1\ \text{h} = 3600\ \text{s}'
@@ -729,7 +729,7 @@ entries:
           - math: '\boxed{n(Au) \approx 1{,}57\times10^{-4}\ \text{mol}}'
             note: "Application numérique."
           - math: 'n(e^-) = 3\,n(Au) \approx 3\times1{,}57\times10^{-4}'
-            note: "Chaque atome d'or déposé a consommé 3 électrons (Au3+ + 3e- -> Au, question précédente) : le facteur est 3, pas 2 comme pour les dépôts de zinc ou de plomb."
+            note: "Chaque atome d'or déposé a consommé 3 électrons (Au3+ + 3e- → Au, question précédente) : le facteur est 3, pas 2 comme pour les dépôts de zinc ou de plomb."
           - math: '\boxed{n(e^-) \approx 4{,}72\times10^{-4}\ \text{mol}}'
             note: "Application numérique."
           - math: 'Q = n(e^-)\,F \approx 4{,}72\times10^{-4}\times 9{,}65\times10^{4}'
@@ -737,7 +737,7 @@ entries:
           - math: '\boxed{Q \approx 45{,}6\ \text{C}}'
             note: "Application numérique."
           - math: '\Delta t = \frac{Q}{I} = \frac{45{,}6}{0{,}050}'
-            note: "On isole Delta t dans Q = I.Delta t (intensité constante I = 50 mA = 0,050 A, donnée dans l'énoncé)."
+            note: "On isole Δ t dans Q = I.Δ t (intensité constante I = 50 mA = 0,050 A, donnée dans l'énoncé)."
           - math: '\boxed{\Delta t \approx 911\ \text{s}}'
             note: "Durée en secondes."
           - math: '\Delta t \approx \frac{911}{60}'
@@ -866,13 +866,13 @@ entries:
           - math: '\boxed{n(e^-) \approx 4{,}66\times10^{-2}\ \text{mol}}'
             note: "Application numérique."
           - math: 'n(Cl_2) = \frac{n(e^-)}{2} \approx \frac{4{,}66\times10^{-2}}{2}'
-            note: "2 Cl- -> Cl2 + 2 e- (question 2, demi-équation de l'anode) : deux électrons par molécule de dichlore formée."
+            note: "2 Cl- → Cl2 + 2 e- (question 2, demi-équation de l'anode) : deux électrons par molécule de dichlore formée."
           - math: '\boxed{n(Cl_2) \approx 2{,}33\times10^{-2}\ \text{mol}}'
             note: "Application numérique."
           - math: 'V(Cl_2) = n(Cl_2)\times V_m \approx 2{,}33\times10^{-2}\times25{,}0'
-            note: "Conversion mole -> volume par le volume molaire des gaz, donne dans l'énoncé (chapitre 6, même pont que le sujet 2018)."
+            note: "Conversion mole → volume par le volume molaire des gaz, donne dans l'énoncé (chapitre 6, même pont que le sujet 2018)."
           - math: '\boxed{V(Cl_2) \approx 0{,}583\ \text{L}}'
-            note: "Volume de dichlore dégagé pendant Delta t."
+            note: "Volume de dichlore dégagé pendant Δ t."
 
   # ── bk-2011-n-x1b — 2011 N, Chimie seconde partie [imprimée « Partie I »,
   #    S2] : argenture d'une pièce de cuivre par électrolyse ──
@@ -975,7 +975,7 @@ entries:
           - math: 'n(e^-) = \frac{0{,}5\times2700}{96500} \approx 1{,}40\times10^{-2}\ \text{mol}'
             note: "Application numérique de la loi de Faraday."
           - math: '\boxed{m(Ag) = 1{,}40\times10^{-2}\times108 \approx 1{,}51\ \text{g}}'
-            note: "Masse d'argent déposée pendant Delta t."
+            note: "Masse d'argent déposée pendant Δ t."
       - id: q3
         numero: "3"
         stem: |-

@@ -73,7 +73,7 @@ exercises:
           - math: 'V = \lambda\,N'
             note: "On isole V dans la relation λ = V/N = VT (chapitre 3), avec N la fréquence donnée."
           - math: 'V = 1{,}5\times10^{-2} \times 20 = 0{,}30\ \text{m/s}'
-            note: "Application numérique : λ = 1,5 cm = 1,5e-2 m, N = 20 Hz."
+            note: "Application numérique : λ = 1,5 cm = 1,5 × 10⁻² m, N = 20 Hz."
       - id: q4
         stem: |-
           **(0,5 pt)** Le point $M$, situé à la distance $d = SM$ de $S$, est le front de l'onde à la date $t_1$. Exprimer le retard temporel $\tau$ du mouvement de $M$ par rapport à celui de $S$ en fonction de la période $T$ de l'onde, puis calculer $\tau$.
@@ -126,7 +126,7 @@ exercises:
           Même relation qu'au sujet précédent, $\lambda = V/f$, donc $V = \lambda\,f$ : la fréquence est imposée par la source, la longueur d'onde vient d'être lue, on multiplie. Attention aux unités : $\lambda$ en mètres pour obtenir $V$ en m/s.
         steps:
           - math: 'V = \lambda\,f = 8\times10^{-2} \times 25 = 2{,}0\ \text{m/s}'
-            note: "Application numérique : λ = 8e-2 m, f = 25 Hz."
+            note: "Application numérique : λ = 8 × 10⁻² m, f = 25 Hz."
       - id: q4
         stem: |-
           Exprimer le retard $\tau$ du point $M$ par rapport à $S$ en fonction de la période $T$, calculer $\tau$, puis préciser la relation de phase entre $M$ et $S$.

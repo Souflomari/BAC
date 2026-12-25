@@ -63,7 +63,7 @@ exercises:
           Le mouvement est rectiligne uniformément accéléré : $V_G(t)$ est une droite passant par l'origine, donc de la forme $V_G = a_G\,t$. L'accélération est alors exactement la **pente** de cette droite — pas besoin de calcul de forces ici, c'est une lecture graphique. On prend deux points bien lisibles de la droite : l'origine $(0 ; 0)$ et le point $(2\ \text{s} ; 9\ \text{m}\cdot\text{s}^{-1})$ marqué sur les graduations, et on calcule le coefficient directeur.
         steps:
           - math: 'a_G = \frac{\Delta V_G}{\Delta t} = \frac{9 - 0}{2 - 0}'
-            note: "Pente de la droite V_G(t), entre l'origine et le point (2 s ; 9 m/s)."
+            note: "Pente de la droite $V_{G}$(t), entre l'origine et le point (2 s ; 9 m/s)."
           - math: '\boxed{a_G = 4{,}5\ \text{m}\cdot\text{s}^{-2}}'
             note: "Valeur de l'accélération, constante (mouvement uniformément accéléré)."
       - id: q3
@@ -75,7 +75,7 @@ exercises:
           - math: 'a_G = \frac{F}{m} + g\sin\beta \implies F = m\left(a_G - g\sin\beta\right)'
             note: "On isole F à partir de l'expression établie en question 1."
           - math: 'F = 190 \times \left(4{,}5 - 10 \times 0{,}17\right) = 190 \times \left(4{,}5 - 1{,}7\right)'
-            note: "Application numérique : m = 190 kg, a_G = 4,5 m/s², g·sinβ = 10 × 0,17 = 1,7 m/s²."
+            note: "Application numérique : m = 190 kg, $a_{G}$ = 4,5 m/s², g·sinβ = 10 × 0,17 = 1,7 m/s²."
           - math: '\boxed{F = 190 \times 2{,}8 \approx 532\ \text{N}}'
             note: "Intensité de la force motrice."
       - id: q4
@@ -90,7 +90,7 @@ exercises:
           - math: 'x(t) = \frac{1}{2}a_G\,t^2 \qquad (x(0) = 0,\ \text{origine en A})'
             note: "Position : primitive de la vitesse, origine des abscisses au point A."
           - math: '\boxed{x(t) = \frac{1}{2}\times 4{,}5\times t^2 = 2{,}25\,t^2} \quad (x \text{ en m},\ t \text{ en s})'
-            note: "Application numérique avec a_G = 4,5 m/s²."
+            note: "Application numérique avec $a_{G}$ = 4,5 m/s²."
       - id: q5
         stem: |-
           **(0,5 pt)** Sachant que $AB = 36\ \text{m}$, déterminer l'instant $t_B$ de passage de $G$ par le point B.
@@ -100,7 +100,7 @@ exercises:
           - math: 'x(t_B) = AB \implies 2{,}25\,t_B^2 = 36'
             note: "Condition de passage en B, reportée dans l'équation horaire."
           - math: 't_B^2 = \frac{36}{2{,}25} = 16 \implies t_B = \sqrt{16}'
-            note: "On isole t_B² puis on prend la racine carrée (solution positive)."
+            note: "On isole $t_{B}$² puis on prend la racine carrée (solution positive)."
           - math: '\boxed{t_B = 4{,}0\ \text{s}}'
             note: "Instant de passage de G par le point B."
       - id: q6
@@ -110,7 +110,7 @@ exercises:
           La vitesse suit la loi $V_G(t) = a_G\,t$ (question 4). Il suffit d'y reporter l'instant de passage $t_B = 4{,}0\ \text{s}$ trouvé à la question 5. On pourrait aussi utiliser la relation $V_B^2 = 2\,a_G\,AB$ (indépendante du temps) : les deux donnent la même valeur, ce qui offre une vérification.
         steps:
           - math: 'V_B = a_G\,t_B = 4{,}5 \times 4{,}0'
-            note: "On reporte t_B = 4,0 s dans V_G(t) = a_G·t."
+            note: "On reporte $t_{B}$ = 4,0 s dans $V_{G}$(t) = $a_{G}$·t."
           - math: '\boxed{V_B = 18\ \text{m}\cdot\text{s}^{-1}}'
             note: "Vitesse de passage en B. Vérification : √(2 × 4,5 × 36) = √324 = 18 m/s."
 
@@ -144,7 +144,7 @@ exercises:
           - math: 'mg\sin\alpha - f = m\,a_G'
             note: "Projection sur Ox (sens de la descente) : le poids donne +mg·sinα, le frottement −f, la réaction normale 0."
           - math: '\boxed{a_G = g\sin\alpha - \frac{f}{m}}'
-            note: "On divise par m pour isoler a_G. Le frottement se retranche, il ne s'ajoute pas."
+            note: "On divise par m pour isoler $a_{G}$. Le frottement se retranche, il ne s'ajoute pas."
       - id: q2
         stem: |-
           Calculer la valeur de l'accélération $a_G$.
@@ -154,7 +154,7 @@ exercises:
           - math: 'a_G = g\sin\alpha - \frac{f}{m} = 10 \times 0{,}5 - \frac{4{,}0}{2{,}0}'
             note: "On reporte les valeurs : g = 10, sinα = 0,5, f = 4,0 N, m = 2,0 kg."
           - math: '\boxed{a_G = 5{,}0 - 2{,}0 = 3{,}0\ \text{m}\cdot\text{s}^{-2}}'
-            note: "Accélération de la descente, dans le sens du mouvement (a_G > 0)."
+            note: "Accélération de la descente, dans le sens du mouvement ($a_{G}$ > 0)."
       - id: q3
         stem: |-
           Déterminer la valeur de la réaction normale $N$ du plan sur le solide.

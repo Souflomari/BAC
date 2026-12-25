@@ -67,11 +67,11 @@ exercises:
           **Hérédité.** Le point clé est de faire apparaître la relation de récurrence sous la forme $u_{n+1} = u_n + f(u_n)$, puis d'utiliser le signe de $f$ fourni par la Partie I : comme $u_n < \alpha$, on a $u_n \le \alpha$, donc $f(u_n) \le 0$. Ajouter une quantité négative (ou nulle) à $u_n$ ne peut que le faire rester en dessous de $\alpha$. La quantité $f(u_n)$ joue ici le rôle du « pas » de la suite, et ce pas est toujours orienté vers le bas tant qu'on est sous $\alpha$.
         steps:
           - math: 'u_{n+1} = f(u_n) + u_n'
-            note: "On réécrit la récurrence en isolant le pas f(u_n) ajouté à u_n."
+            note: "On réécrit la récurrence en isolant le pas f($u_{n}$) ajouté à $u_{n}$."
           - math: 'u_n < \alpha \ \Longrightarrow\ f(u_n) \le 0 \quad \text{(signe de } f \text{ sur } ]-\infty,\alpha], \text{ Partie I)}'
             note: "D'après la question 5-a de la Partie I : f(x) ≤ 0 pour tout x ≤ α."
           - math: 'u_{n+1} = u_n + f(u_n) \le u_n < \alpha'
-            note: "Ajouter f(u_n) ≤ 0 ne fait pas franchir α. L'hérédité est établie ; par récurrence, u_n < α pour tout n."
+            note: "Ajouter f($u_{n}$) ≤ 0 ne fait pas franchir α. L'hérédité est établie ; par récurrence, $u_{n}$ < α pour tout n."
       - id: q1b
         stem: |-
           **(0,25 pt)** En déduire que la suite $(u_n)_{n \in \mathbb{N}}$ est décroissante.
@@ -79,9 +79,9 @@ exercises:
           Le sens de variation se lit toujours sur le signe de la différence $u_{n+1} - u_n$. Or cette différence est exactement le pas $f(u_n)$ de la suite. La question précédente a montré que $u_n < \alpha$ pour tout $n$ ; le signe de $f$ (Partie I) donne alors immédiatement $f(u_n) \le 0$. Une suite dont chaque pas est négatif ou nul ne peut que décroître.
         steps:
           - math: 'u_{n+1} - u_n = \big(f(u_n) + u_n\big) - u_n = f(u_n)'
-            note: "La différence de deux termes consécutifs est le pas f(u_n)."
+            note: "La différence de deux termes consécutifs est le pas f($u_{n}$)."
           - math: 'u_n < \alpha \ \Longrightarrow\ f(u_n) \le 0 \ \Longrightarrow\ u_{n+1} - u_n \le 0'
-            note: "Chaque pas est ≤ 0 : la suite (u_n) est décroissante."
+            note: "Chaque pas est ≤ 0 : la suite ($u_{n}$) est décroissante."
       - id: q2a
         part: "Partie B — Le cas $0 \\le u_0$"
         stem: |-
@@ -110,9 +110,9 @@ exercises:
           **Initialisation.** $u_0 \ge 0$ par hypothèse. **Hérédité.** Si $u_n \ge 0$, alors $u_{n+1} = 4\,u_n\,g(u_n) \ge 0$.
         steps:
           - math: 'u_{n+1} = f(u_n) + u_n = 4\,u_n\,g(u_n)'
-            note: "On applique l'identité f(x)+x = 4x·g(x) avec x = u_n."
+            note: "On applique l'identité f(x)+x = 4x·g(x) avec x = $u_{n}$."
           - math: 'u_n \ge 0, \quad g(u_n) > 0, \quad 4 > 0 \ \Longrightarrow\ u_{n+1} = 4\,u_n\,g(u_n) \ge 0'
-            note: "Produit de facteurs ≥ 0 : $u_{n+1}$ ≥ 0. Par récurrence, 0 ≤ u_n pour tout n."
+            note: "Produit de facteurs ≥ 0 : $u_{n+1}$ ≥ 0. Par récurrence, 0 ≤ $u_{n}$ pour tout n."
       - id: q2c
         stem: |-
           **(0,25 pt)** Montrer que la suite $(u_n)_{n \in \mathbb{N}}$ est convergente.
@@ -138,7 +138,7 @@ exercises:
           - math: '0 \le L \le u_0 < \alpha \ \Longrightarrow\ L \ne \alpha \ \Longrightarrow\ L = 0'
             note: "L est dans [0 ; α[, donc L = 0."
           - math: '\lim_{n \to +\infty} u_n = 0'
-            note: "Dans le cas 0 ≤ u_0 < α, la suite converge vers 0."
+            note: "Dans le cas 0 ≤ $u_{0}$ < α, la suite converge vers 0."
       - id: q3a
         part: "Partie C — Le cas $u_0 < 0$"
         stem: |-
@@ -151,11 +151,11 @@ exercises:
           Ensuite, on compare les pas. Le pas au rang $n$ est $u_{n+1} - u_n = f(u_n)$. La Partie I nous dit que $f$ est **croissante** sur $]-\infty\,;\,0]$. Comme $u_n \le u_0$ (et les deux sont $\le 0$), la croissance de $f$ donne $f(u_n) \le f(u_0)$. Autrement dit, chaque pas est majoré par le tout premier pas $f(u_0)$.
         steps:
           - math: 'u_n < 0 \ \Longrightarrow\ f(u_n) < 0 \ \Longrightarrow\ u_{n+1} = u_n + f(u_n) < u_n'
-            note: "La suite reste < 0 et décroît : par récurrence, u_n ≤ u_0 < 0 pour tout n."
+            note: "La suite reste < 0 et décroît : par récurrence, $u_{n}$ ≤ $u_{0}$ < 0 pour tout n."
           - math: 'u_n \le u_0 \le 0, \quad f \text{ croissante sur } ]-\infty,0] \ \Longrightarrow\ f(u_n) \le f(u_0)'
-            note: "Croissance de f (Partie I) appliquée à u_n ≤ u_0."
+            note: "Croissance de f (Partie I) appliquée à $u_{n}$ ≤ $u_{0}$."
           - math: 'u_{n+1} - u_n = f(u_n) \le f(u_0)'
-            note: "Chaque pas est majoré par le premier pas f(u_0)."
+            note: "Chaque pas est majoré par le premier pas f($u_{0}$)."
       - id: q3b
         stem: |-
           **(0,5 pt)** Montrer que $(\forall n \in \mathbb{N})\ u_n \le u_0 + n\,f(u_0)$.
@@ -167,9 +167,9 @@ exercises:
           - math: 'u_{n+1} = u_n + (u_{n+1} - u_n) \le u_n + f(u_0)'
             note: "On réinjecte l'inégalité de la question 3a."
           - math: 'u_{n+1} \le \big(u_0 + n\,f(u_0)\big) + f(u_0) = u_0 + (n+1)\,f(u_0)'
-            note: "Hérédité : on ajoute f(u_0) à l'hypothèse de récurrence. Initialisation u_0 ≤ u_0 triviale."
+            note: "Hérédité : on ajoute f($u_{0}$) à l'hypothèse de récurrence. Initialisation $u_{0}$ ≤ $u_{0}$ triviale."
           - math: '(\forall n \in \mathbb{N})\quad u_n \le u_0 + n\,f(u_0)'
-            note: "Par récurrence, l'écart total est borné par n·f(u_0)."
+            note: "Par récurrence, l'écart total est borné par n·f($u_{0}$)."
       - id: q3c
         stem: |-
           **(0,25 pt)** En déduire $\displaystyle\lim_{n \to +\infty} u_n$.
@@ -177,7 +177,7 @@ exercises:
           Le majorant trouvé, $u_0 + n\,f(u_0)$, est une expression **affine en $n$** dont le coefficient directeur est $f(u_0)$. Comme $u_0 < 0$, on a $f(u_0) < 0$ (signe de $f$), donc cette expression tend vers $-\infty$ quand $n \to +\infty$. La suite $(u_n)$, coincée en dessous d'une quantité qui plonge vers $-\infty$, est forcée d'y plonger aussi : c'est le théorème de comparaison.
         steps:
           - math: 'f(u_0) < 0 \ \Longrightarrow\ \lim_{n \to +\infty} \big(u_0 + n\,f(u_0)\big) = -\infty'
-            note: "Expression affine en n de coefficient f(u_0) < 0."
+            note: "Expression affine en n de coefficient f($u_{0}$) < 0."
           - math: 'u_n \le u_0 + n\,f(u_0) \ \text{ et } \ u_0 + n\,f(u_0) \to -\infty \ \Longrightarrow\ \lim_{n \to +\infty} u_n = -\infty'
             note: "Théorème de comparaison : une suite majorée par une suite qui tend vers −∞ tend vers −∞."
 
@@ -222,7 +222,7 @@ exercises:
           - math: '\sqrt{3} \le \sqrt{2u_n + 3} \le \sqrt{9} = 3'
             note: "La racine carrée est croissante : elle conserve l'encadrement."
           - math: '0 \le \sqrt{3} \le u_{n+1} \le 3'
-            note: "Comme √3 ≥ 0, on a 0 ≤ $u_{n+1}$ ≤ 3. Par récurrence, 0 ≤ u_n ≤ 3 pour tout n."
+            note: "Comme √3 ≥ 0, on a 0 ≤ $u_{n+1}$ ≤ 3. Par récurrence, 0 ≤ $u_{n}$ ≤ 3 pour tout n."
       - id: q2
         part: "Partie B — Monotonie"
         stem: |-

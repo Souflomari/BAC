@@ -74,11 +74,11 @@ exercises:
           Il reste à monter en exposant. Comme $2968 = 8 \times 371$, on écrit $(u\,m)^{2968} = \big((u\,m)^8\big)^{371}$, donc $(u\,m)^{2968} \equiv (-1)^{371}$. L'exposant $371$ est **impair**, donc $(-1)^{371} = -1$ : c'est là que le « $371$ impair » fait tout le travail.
         steps:
           - math: 'm^8 \equiv -\,n^8 \pmod{2969}'
-            note: "Réécriture directe de n^8 + m^8 ≡ 0."
+            note: "Réécriture directe de n⁸ + m⁸ ≡ 0."
           - math: '(u\,m)^8 = u^8\,m^8 \equiv u^8\,(-\,n^8) = -\,(u\,n)^8 \equiv -1 \pmod{2969}'
-            note: "On multiplie par u^8 ; (u·n)^8 ≡ 1 car u·n ≡ 1 (chapitre 3)."
+            note: "On multiplie par u⁸ ; (u·n)⁸ ≡ 1 car u·n ≡ 1 (chapitre 3)."
           - math: '(u\,m)^{2968} = \big((u\,m)^8\big)^{371} \equiv (-1)^{371} = -1 \pmod{2969}'
-            note: "2968 = 8×371 ; 371 est impair, donc (−1)^371 = −1."
+            note: "2968 = 8×371 ; 371 est impair, donc (−1)³⁷¹ = −1."
       - id: q1c
         stem: |-
           **(0,5 pt)** Montrer que $2969$ ne divise pas $u\,m$.
@@ -90,7 +90,7 @@ exercises:
           - math: '(u\,m)^8 \equiv 0 \pmod{2969}'
             note: "Supposons par l'absurde 2969 | u·m : sa puissance 8-ième est alors ≡ 0."
           - math: '0 \equiv -1 \pmod{2969} \implies 2969 \mid 1'
-            note: "Mais (u·m)^8 ≡ −1 (question b) : d'où 0 ≡ −1, soit 2969 divise 1."
+            note: "Mais (u·m)⁸ ≡ −1 (question b) : d'où 0 ≡ −1, soit 2969 divise 1."
           - math: '2969 \nmid 1 \implies 2969 \nmid u\,m'
             note: "2969 > 1 ne divise pas 1 : la supposition tombe."
       - id: q1d
@@ -102,7 +102,7 @@ exercises:
           On applique ce théorème avec $p = 2969$ (premier, admis) et $a = u\,m$. La condition $p \nmid a$ est exactement le résultat de la question précédente : $2969 \nmid u\,m$. Comme $p - 1 = 2968$, il vient directement $(u\,m)^{2968} \equiv 1 \pmod{2969}$.
         steps:
           - math: '(u\,m)^{2968} \equiv 1 \pmod{2969}'
-            note: "Petit théorème de Fermat : p premier et p ∤ a ⟹ a^(p−1) ≡ 1 [p]. Ici p = 2969, p − 1 = 2968, et 2969 ∤ u·m (question c)."
+            note: "Petit théorème de Fermat : p premier et p ∤ a ⟹ $a^{p-1}$ ≡ 1 [p]. Ici p = 2969, p − 1 = 2968, et 2969 ∤ u·m (question c)."
       - id: q2a
         part: "Partie B — $2969$ divise $n$, puis l'équivalence"
         stem: |-
@@ -133,7 +133,7 @@ exercises:
           - math: 'n^8 + m^8 \equiv 0 \pmod{2969} \implies 2969 \mid n \implies n \equiv 0 \pmod{2969}'
             note: "Sens ⟹ : la question (2a) donne 2969 | n."
           - math: 'm^8 \equiv 0 \pmod{2969} \implies 2969 \mid m^8 \implies 2969 \mid m'
-            note: "Puis m^8 ≡ 0 ; 2969 premier, le lemme d'Euclide (chapitre 7) donne 2969 | m, soit m ≡ 0."
+            note: "Puis m⁸ ≡ 0 ; 2969 premier, le lemme d'Euclide (chapitre 7) donne 2969 | m, soit m ≡ 0."
 
   # ── r-variation — jumeau frais anti-mémorisation (PAS un vrai sujet) ──────
   # Même chaîne profonde que r-bac (Bézout → inverse → (u·m)^4 ≡ −1 → Fermat →
@@ -176,11 +176,11 @@ exercises:
           Puis $100 = 4 \times 25$ donne $(u\,m)^{100} = \big((u\,m)^4\big)^{25} \equiv (-1)^{25}$. L'exposant $25$ est **impair**, donc $(-1)^{25} = -1$.
         steps:
           - math: 'm^4 \equiv -\,n^4 \pmod{101}'
-            note: "Réécriture de n^4 + m^4 ≡ 0."
+            note: "Réécriture de n⁴ + m⁴ ≡ 0."
           - math: '(u\,m)^4 = u^4\,m^4 \equiv -\,(u\,n)^4 \equiv -1 \pmod{101}'
-            note: "On multiplie par u^4 ; (u·n)^4 ≡ 1 (chapitre 3)."
+            note: "On multiplie par u⁴ ; (u·n)⁴ ≡ 1 (chapitre 3)."
           - math: '(u\,m)^{100} = \big((u\,m)^4\big)^{25} \equiv (-1)^{25} = -1 \pmod{101}'
-            note: "100 = 4×25 ; 25 impair, donc (−1)^25 = −1."
+            note: "100 = 4×25 ; 25 impair, donc (−1)²⁵ = −1."
       - id: q1c
         stem: |-
           Montrer que $101$ ne divise pas $u\,m$.
@@ -190,7 +190,7 @@ exercises:
           - math: '(u\,m)^4 \equiv 0 \pmod{101}'
             note: "Supposons par l'absurde 101 | u·m."
           - math: '0 \equiv -1 \pmod{101} \implies 101 \mid 1'
-            note: "Mais (u·m)^4 ≡ −1 (question b) : contradiction."
+            note: "Mais (u·m)⁴ ≡ −1 (question b) : contradiction."
           - math: '101 \nmid 1 \implies 101 \nmid u\,m'
             note: "101 > 1 ne divise pas 1."
       - id: q1d

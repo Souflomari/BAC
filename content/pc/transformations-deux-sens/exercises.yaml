@@ -79,9 +79,9 @@ exercises:
           - math: 'Q_{r,eq} = \dfrac{[CH_3COO^-]_{eq}\,[NH_4^+]_{eq}}{[CH_3COOH]_{eq}\,[NH_3]_{eq}}'
             note: "Produits au numérateur, réactifs au dénominateur (coefficients tous égaux à 1)."
           - math: '= \dfrac{K_{A1}}{K_{A2}} = 10^{\,pK_{A2}-pK_{A1}}'
-            note: "En introduisant [H_3O^+] dans chaque rapport, les deux constantes d'acidité apparaissent et [H_3O^+] se simplifie."
+            note: "En introduisant [H₃O⁺] dans chaque rapport, les deux constantes d'acidité apparaissent et [H₃O⁺] se simplifie."
           - math: '= 10^{\,9{,}2-4{,}8} = 10^{4{,}4} \approx 2{,}5\times10^{4}'
-            note: "Application numérique : Q_r,eq est très grand devant 1 — la réaction penche fortement vers les produits."
+            note: "Application numérique : $Q_{r}$,eq est très grand devant 1 — la réaction penche fortement vers les produits."
       - id: q3
         stem: |-
           **(1 pt)** Trouver le taux d'avancement final $\tau$ de cette réaction, et vérifier que la transformation peut être considérée comme totale.
@@ -125,7 +125,7 @@ exercises:
           - math: 'n_0 = \dfrac{m_A}{M(ROH)} = \dfrac{38{,}5}{154} = 0{,}25\ \text{mol}'
             note: "Quantité initiale d'alcool ; mélange équimolaire, donc autant d'acide."
           - math: 'n_{E,max} = x_{max} = n_0 = 0{,}25\ \text{mol}'
-            note: "Si la réaction était totale (équimolaire, coefficients 1), l'ester maximal vaudrait n_0."
+            note: "Si la réaction était totale (équimolaire, coefficients 1), l'ester maximal vaudrait $n_{0}$."
           - math: 'n_E = \dfrac{m_E}{M(E)} = \dfrac{2}{196} \approx 1{,}0\times10^{-2}\ \text{mol}'
             note: "Ester réellement obtenu, déduit de sa masse."
           - math: 'r = \dfrac{n_E}{n_{E,max}} = \dfrac{1{,}0\times10^{-2}}{0{,}25} \approx 0{,}041 = 4{,}1\ \%'

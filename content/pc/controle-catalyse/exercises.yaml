@@ -76,7 +76,7 @@ exercises:
           Le temps de demi-réaction $t_{1/2}$ est la durée au bout de laquelle l'avancement atteint la **moitié** de sa valeur finale, $x_f/2$. On procède en deux temps : on calcule d'abord $x_f/2$, puis on lit sur la **courbe de l'expérience (2)**, c'est-à-dire la courbe (b), l'abscisse du point dont l'ordonnée vaut $x_f/2$. La courbe (b) n'a pas fini de monter : son $x_f$ se lit sur le palier de la courbe (a), puisqu'il est le même pour les trois expériences (question 3).
         steps:
           - math: 'x_f \approx 133\ \text{mmol} \quad\Rightarrow\quad \frac{x_f}{2} \approx 66{,}5\ \text{mmol}'
-            note: "t_1/2 est l'instant où l'avancement atteint la moitié de sa valeur finale x_f."
+            note: "$t_{1}$/2 est l'instant où l'avancement atteint la moitié de sa valeur finale $x_{f}$."
           - math: 't_{1/2} \approx 90\ \text{min}'
             note: "Abscisse, lue sur la courbe (2) [courbe (b)], du point d'ordonnée 66,5 mmol."
       - id: q5
@@ -92,7 +92,7 @@ exercises:
           - math: 'x_{max} = n_0 = 0{,}200\ \text{mol} = 200\ \text{mmol}'
             note: "Mélange équimolaire : une réaction totale consommerait les 0,200 mol de chaque réactif."
           - math: '\eta = \frac{133}{200} \approx 0{,}67 = 67\ \%'
-            note: "x_f ≈ 133 mmol lu sur le palier de l'expérience (3) ; le catalyseur n'a pas déplacé l'état final."
+            note: "$x_{f}$ ≈ 133 mmol lu sur le palier de l'expérience (3) ; le catalyseur n'a pas déplacé l'état final."
 
   # ── r-variation — fresh anti-memorisation twin (NOT a real sujet) ─────────
   # Same deep skills as r-bac (écrire l'équation d'estérification, lire l'effet
@@ -154,6 +154,6 @@ exercises:
           Le rendement est $\eta = x_f / x_{max}$, où $x_{max}$ est l'avancement d'une réaction totale. Le mélange étant équimolaire ($0{,}40\ \text{mol}$ de chaque), une réaction totale donnerait $x_{max} = 0{,}40\ \text{mol}$. Avec le palier commun $x_f = 0{,}267\ \text{mol}$ :
         steps:
           - math: '\eta = \frac{x_f}{x_{max}} = \frac{0{,}267}{0{,}40}'
-            note: "x_max = 0,40 mol (mélange équimolaire, réaction totale) ; x_f = 0,267 mol lu au palier."
+            note: "$x_{\\mathrm{max}}$ = 0,40 mol (mélange équimolaire, réaction totale) ; $x_{f}$ = 0,267 mol lu au palier."
           - math: '\eta \approx 0{,}67 = 67\ \%'
             note: "Même rendement pour (A) et (B) : le catalyseur n'a pas changé l'état final."

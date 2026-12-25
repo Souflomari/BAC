@@ -642,7 +642,7 @@ entries:
           - math: 'f(2) = 8e^{-2} > 0 \quad (e^{-2}>0 \text{ toujours, chapitre 2})'
             note: "f(2) est strictement positif, car e puissance moins 2 est toujours strictement positif."
           - math: 'f\!\left(\tfrac32\right)<0<f(2) \ \Rightarrow\ \exists!\,\alpha\in\left]\tfrac32,2\right[,\ f(\alpha)=0'
-            note: "Changement de signe entre 3/2 et 2, sur un intervalle où f est continue et strictement croissante : existence et unicité de alpha."
+            note: "Changement de signe entre 3/2 et 2, sur un intervalle où f est continue et strictement croissante : existence et unicité de α."
       - id: q2d
         numero: "2-d (partie I)"
         stem: |-
@@ -651,9 +651,9 @@ entries:
           $f(\alpha)=0$ se traduit par $4\alpha\left(e^{-\alpha}+\tfrac{\alpha}{2}-1\right)=0$. Comme $\alpha\in\left]\tfrac32,2\right[$, $\alpha\neq0$, donc on divise par le facteur non nul $4\alpha$ : il reste $e^{-\alpha}+\tfrac{\alpha}{2}-1=0$, c'est-à-dire $e^{-\alpha}=1-\tfrac{\alpha}{2}$.
         steps:
           - math: '4\alpha\left(e^{-\alpha}+\tfrac{\alpha}{2}-1\right)=0,\ \alpha\neq 0 \ \Rightarrow\ e^{-\alpha}+\tfrac{\alpha}{2}-1=0'
-            note: "f(alpha)=0 et alpha différent de 0 : on divise par 4 alpha."
+            note: "f(α)=0 et α différent de 0 : on divise par 4 α."
           - math: 'e^{-\alpha} = 1 - \dfrac{\alpha}{2}'
-            note: "On isole e puissance moins alpha."
+            note: "On isole e puissance moins α."
       - id: q3a
         numero: "3-a (partie I)"
         stem: |-
@@ -687,9 +687,9 @@ entries:
           - math: 'x\in[0,1] \ \Rightarrow\ 3-x \in [2,3] \ \Rightarrow\ f^{(3)}(x) > 0 \text{ sur } [0,1]'
             note: "Sur [0,1], 3 moins x est toujours strictement positif : f troisième est strictement positive sur tout l'intervalle."
           - math: '\exists\,c \text{ entre } x \text{ et } x_0,\quad f^{(2)}(x)-f^{(2)}(x_0) = f^{(3)}(c)(x-x_0) \quad (\text{TAF appliqué à } f^{(2)})'
-            note: "Théorème des accroissements finis appliqué à f seconde entre x et x0."
+            note: "Théorème des accroissements finis appliqué à f seconde entre x et x₀."
           - math: 'f^{(2)}(x_0)=0 \ \Rightarrow\ \dfrac{f^{(2)}(x)}{x-x_0} = f^{(3)}(c) > 0 \quad (c\in[0,1])'
-            note: "f seconde de x0 est nulle (question 3a) ; c est aussi dans [0,1], donc f troisième de c est positive : le quotient est positif."
+            note: "f seconde de x₀ est nulle (question 3a) ; c est aussi dans [0,1], donc f troisième de c est positive : le quotient est positif."
       - id: q3c
         numero: "3-c (partie I)"
         stem: |-
@@ -698,9 +698,9 @@ entries:
           Le quotient $\dfrac{f''(x)}{x-x_0}>0$ pour $x\neq x_0$ dans $[0,1]$ (question précédente) dit exactement que $f''(x)$ a le même signe que $(x-x_0)$ : négatif pour $x<x_0$, positif pour $x>x_0$. Combiné à $f''(x_0)=0$ (question 3a), c'est un changement de signe complet de $f''$ autour de $x_0$ — la définition même d'un point d'inflexion : la concavité de $(C)$ passe de concave ($f''<0$) à convexe ($f''>0$) en $x_0$. Donc $I(x_0,f(x_0))$ est un point d'inflexion de $(C)$.
         steps:
           - math: 'x<x_0 \ \Rightarrow\ f^{(2)}(x)<0 \quad (\text{concave})\, ;\qquad x>x_0 \ \Rightarrow\ f^{(2)}(x)>0 \quad (\text{convexe})'
-            note: "Le quotient positif de la question précédente dit que f seconde change de signe exactement en x0."
+            note: "Le quotient positif de la question précédente dit que f seconde change de signe exactement en x₀."
           - math: '\Rightarrow\ I\big(x_0,\,f(x_0)\big) \text{ est un point d''inflexion de } (C)'
-            note: "Changement de concavité en x0 : c'est la définition d'un point d'inflexion."
+            note: "Changement de concavité en x₀ : c'est la définition d'un point d'inflexion."
       - id: q4a
         numero: "4-a (partie I)"
         stem: |-
@@ -753,7 +753,7 @@ entries:
           - math: '0\le x\le 1 \ \Rightarrow\ f(x)\le f(0) = 0 \quad (f \text{ décroissante sur } [0,1])'
             note: "Deuxième morceau : f décroissante à partir de 0."
           - math: '1\le x\le \alpha \ \Rightarrow\ f(x)\le f(\alpha) = 0 \quad (f \text{ croissante sur } [1,+\infty[)'
-            note: "Troisième morceau : f croissante jusqu'à sa valeur nulle en alpha."
+            note: "Troisième morceau : f croissante jusqu'à sa valeur nulle en α."
           - math: '\Rightarrow\ (\forall x\in\,]-\infty,\alpha])\ f(x)\le 0'
             note: "Les trois morceaux recouvrent tout l'intervalle : f est négative ou nulle partout dessus."
       - id: q5b
@@ -774,19 +774,19 @@ entries:
           - math: 'F(0) = -4'
             note: "On évalue la primitive en 0."
           - math: 'F(\alpha) = -4(\alpha+1)e^{-\alpha} + \dfrac{2}{3}\alpha^3 - 2\alpha^2'
-            note: "On évalue la primitive en alpha."
+            note: "On évalue la primitive en α."
           - math: 'e^{-\alpha} = 1-\dfrac{\alpha}{2} \ \Rightarrow\ -4(\alpha+1)e^{-\alpha} = 2\alpha^2-2\alpha-4'
-            note: "On remplace e puissance moins alpha par l'identité de la question 2d, puis on développe."
+            note: "On remplace e puissance moins α par l'identité de la question 2d, puis on développe."
           - math: 'F(\alpha) = \dfrac{2}{3}\alpha^3 - 2\alpha - 4 \quad (\text{les deux termes en } \alpha^2 \text{ se compensent})'
-            note: "Après substitution, les deux termes en alpha carré se compensent exactement."
+            note: "Après substitution, les deux termes en α carré se compensent exactement."
           - math: '\int_0^\alpha f(x)\,dx = F(\alpha)-F(0) = \dfrac{2}{3}\alpha^3-2\alpha = \dfrac{2}{3}\alpha(\alpha^2-3)'
             note: "On soustrait F(0) = -4 et on factorise : c'est la formule demandée."
           - math: '\int_0^\alpha f(x)\,dx \le 0 \quad (f\le 0 \text{ sur } [0,\alpha],\ \text{question 5-a})'
-            note: "f est négative ou nulle sur [0, alpha] : son intégrale sur cet intervalle est négative ou nulle."
+            note: "f est négative ou nulle sur [0, α] : son intégrale sur cet intervalle est négative ou nulle."
           - math: '\dfrac{2}{3}\alpha(\alpha^2-3)\le 0,\ \alpha>0 \ \Rightarrow\ \alpha^2\le 3 \ \Rightarrow\ \alpha\le\sqrt3'
-            note: "Comme deux tiers alpha est positif, le signe de l'intégrale est celui de alpha carré moins 3."
+            note: "Comme deux tiers α est positif, le signe de l'intégrale est celui de α carré moins 3."
           - math: '\Rightarrow\ \dfrac32<\alpha\le\sqrt3 \quad (\text{borne basse\,: question 2-c})'
-            note: "On combine avec l'encadrement déjà connu, trois demis inférieur à alpha."
+            note: "On combine avec l'encadrement déjà connu, trois demis inférieur à α."
       - id: q5c
         numero: "5-c (partie I)"
         stem: |-
@@ -814,9 +814,9 @@ entries:
           - math: 'u_0 < \alpha \quad (\text{hypothèse initiale sur la suite})'
             note: "Rang 0 : c'est la définition même de la suite."
           - math: 'u_n<\alpha \ \Rightarrow\ u_n\le\alpha \ \Rightarrow\ f(u_n)\le 0 \quad (\text{Partie I, question 5-a})'
-            note: "On applique le résultat de la question 5-a de la partie I, valable pour tout x inférieur ou égal à alpha."
+            note: "On applique le résultat de la question 5-a de la partie I, valable pour tout x inférieur ou égal à α."
           - math: 'u_{n+1} = f(u_n)+u_n \le u_n < \alpha'
-            note: "On ajoute une quantité négative ou nulle à u_n : $u_{n+1}$ reste inférieur à alpha."
+            note: "On ajoute une quantité négative ou nulle à $u_{n}$ : $u_{n+1}$ reste inférieur à α."
       - id: q6b
         numero: "1-b (partie II)"
         stem: |-
@@ -825,7 +825,7 @@ entries:
           $u_{n+1}-u_n = f(u_n)$, directement par définition de la récurrence. Comme $u_n<\alpha$ pour tout $n$ (question précédente), le résultat 5a de la Partie I donne $f(u_n)\le0$, donc $u_{n+1}-u_n\le0$ : la suite $(u_n)$ est décroissante.
         steps:
           - math: 'u_{n+1}-u_n = f(u_n) \le 0 \quad (u_n<\alpha,\ \text{Partie I question 5-a}) \ \Rightarrow\ (u_n) \text{ décroissante}'
-            note: "$u_{n+1}$ moins u_n vaut f(u_n), négatif ou nul : la suite décroît."
+            note: "$u_{n+1}$ moins $u_{n}$ vaut f($u_{n}$), négatif ou nul : la suite décroît."
       - id: q7a
         numero: "2-a (partie II)"
         stem: |-
@@ -863,9 +863,9 @@ entries:
           - math: '4x\,g(x) = 4x\left(e^{-x}+\tfrac12x-\tfrac34\right) = 4xe^{-x}+2x^2-3x \ \Rightarrow\ f(x)+x=4x\,g(x)'
             note: "On développe 4x g(x) : les deux expressions coïncident, ce qui vérifie la remarque de l'énoncé."
           - math: 'u_{n+1} = f(u_n)+u_n = 4u_n\,g(u_n)'
-            note: "On applique la remarque à x = u_n."
+            note: "On applique la remarque à x = $u_{n}$."
           - math: 'u_0\ge0,\ g(u_0)>0 \ \Rightarrow\ u_1 = 4u_0\,g(u_0)\ge0 \quad (\text{initialisation})'
-            note: "Rang 0 : u_0 positif ou nul, g(u_0) strictement positif, le produit est positif ou nul."
+            note: "Rang 0 : $u_{0}$ positif ou nul, g($u_{0}$) strictement positif, le produit est positif ou nul."
           - math: 'u_n\ge0,\ g(u_n)>0 \ \Rightarrow\ u_{n+1}=4u_n\,g(u_n)\ge0 \quad (\text{hérédité})'
             note: "Même argument au rang n : la propriété se transmet."
       - id: q7c
@@ -889,13 +889,13 @@ entries:
           Or $(u_n)$ est décroissante (question 6b) et $u_0<\alpha$ (hypothèse de départ de la suite) : tous les termes, et donc la limite, vérifient $\ell\le u_0<\alpha$. On écarte $\ell=\alpha$. Il reste $\ell=0$.
         steps:
           - math: '0\le u_n<\alpha \ \Rightarrow\ 0\le\ell\le\alpha \quad (\text{passage à la limite})'
-            note: "L'encadrement de u_n passe à la limite."
+            note: "L'encadrement de $u_{n}$ passe à la limite."
           - math: 'u_{n+1}=f(u_n)+u_n,\ f \text{ continue} \ \Rightarrow\ \ell=f(\ell)+\ell \ \Rightarrow\ f(\ell)=0'
             note: "La limite est un point fixe de la relation de récurrence."
           - math: 'f(x)=0 \iff x=0 \text{ ou } x=\alpha \quad (\text{seuls zéros de } f,\ \text{tableau de variations, question 2-b})'
-            note: "D'après les variations de f, ses seuls zéros sur R sont 0 et alpha."
+            note: "D'après les variations de f, ses seuls zéros sur R sont 0 et α."
           - math: '(u_n) \text{ décroissante},\ u_0<\alpha \ \Rightarrow\ \ell\le u_0<\alpha \ \Rightarrow\ \ell\neq\alpha \ \Rightarrow\ \ell=0'
-            note: "La suite décroît depuis u_0, strictement inférieur à alpha : la limite ne peut pas être alpha."
+            note: "La suite décroît depuis $u_{0}$, strictement inférieur à α : la limite ne peut pas être α."
       - id: q8a
         numero: "3-a (partie II)"
         stem: |-
@@ -908,7 +908,7 @@ entries:
           - math: 'u_{n+1}-u_n = f(u_n)'
             note: "Différence de deux termes consécutifs, par définition de la récurrence."
           - math: '(u_n) \text{ décroissante} \ \Rightarrow\ u_n\le u_0<0 \quad (\text{tous les termes dans } ]-\infty,0])'
-            note: "La décroissance (question 6-b) place tous les termes sous u_0, lui-même négatif."
+            note: "La décroissance (question 6-b) place tous les termes sous $u_{0}$, lui-même négatif."
           - math: 'f \text{ croissante sur } ]-\infty,0] \quad (\text{Partie I, question 2-b})\ \Rightarrow\ u_n\le u_0 \ \Rightarrow\ f(u_n)\le f(u_0)'
             note: "f est croissante sur cette zone : elle conserve l'ordre."
           - math: '\Rightarrow\ u_{n+1}-u_n\le f(u_0)'
@@ -923,9 +923,9 @@ entries:
           - math: '\text{Pour } k=0,\dots,n-1:\quad u_{k+1}-u_k\le f(u_0) \quad (\text{question précédente})'
             note: "L'inégalité de la question précédente, valable à chaque rang k."
           - math: '\sum_{k=0}^{n-1}(u_{k+1}-u_k) \le n\,f(u_0) \ \Rightarrow\ u_n-u_0\le n\,f(u_0)'
-            note: "On additionne les n inégalités : la somme télescope à gauche en u_n moins u_0."
+            note: "On additionne les n inégalités : la somme télescope à gauche en $u_{n}$ moins $u_{0}$."
           - math: '\Rightarrow\ u_n\le u_0+n\,f(u_0)'
-            note: "On isole u_n."
+            note: "On isole $u_{n}$."
       - id: q8c
         numero: "3-c (partie II)"
         stem: |-
@@ -936,11 +936,11 @@ entries:
           Dans l'inégalité de la question précédente, $u_0+n\,f(u_0)$ est une expression linéaire en $n$ de coefficient directeur $f(u_0)<0$ : elle tend vers $-\infty$ quand $n\to+\infty$. Comme $u_n$ reste toujours en dessous de cette quantité qui part vers $-\infty$, $u_n$ est forcé de suivre : $\displaystyle\lim_{n\to+\infty}u_n=-\infty$.
         steps:
           - math: 'u_0<0 \ \Rightarrow\ f(u_0)<f(0)=0 \quad (f \text{ croissante sur } ]-\infty,0],\ \text{Partie I question 2-b})'
-            note: "u_0 négatif et f croissante avec f(0)=0 : f(u_0) est strictement négatif."
+            note: "$u_{0}$ négatif et f croissante avec f(0)=0 : f($u_{0}$) est strictement négatif."
           - math: '\lim_{n\to+\infty}\big(u_0+n\,f(u_0)\big) = -\infty \quad (f(u_0)<0)'
             note: "Expression linéaire en n de coefficient négatif : elle tend vers moins l'infini."
           - math: 'u_n\le u_0+n\,f(u_0) \ \Rightarrow\ \lim_{n\to+\infty} u_n = -\infty'
-            note: "u_n reste toujours sous une quantité qui tend vers moins l'infini : il est forcé de suivre."
+            note: "$u_{n}$ reste toujours sous une quantité qui tend vers moins l'infini : il est forcé de suivre."
 
   # ── bk-2022-n-x3 — 2022 N, Problème (SExp) : concavité, réciproque, suite ──
   # Même sujet que r-bac (exercises.yaml) — voir NOTE ÉDITORIALE en tête de
@@ -1025,9 +1025,9 @@ entries:
           - math: 'f(x) - x = x\left[\left(e^{\frac{x}{2}}-1\right)^2 - 1\right] = x\,e^{\frac{x}{2}}\left(e^{\frac{x}{2}}-2\right)'
             note: "On factorise l'écart entre f(x) et x."
           - math: '\lim_{x \to -\infty} x\,e^{\frac{x}{2}} = 0 \qquad (X=\tfrac{x}{2},\ \text{croissances comparées})'
-            note: "x fois e puissance x sur 2 vaut 2X e puissance X avec X = x/2 tendant vers moins l'infini ; croissances comparées : X e^X tend vers 0."
+            note: "x fois e puissance x sur 2 vaut 2X e puissance X avec X = x/2 tendant vers moins l'infini ; croissances comparées : X $e^{X}$ tend vers 0."
           - math: 'f(x) - x = \underbrace{x\,e^{\frac{x}{2}}}_{\to\, 0}\left(e^{\frac{x}{2}}-2\right) \xrightarrow[x \to -\infty]{} 0 \times (-2) = 0'
-            note: "L'écart f(x)-x tend vers 0 : la droite (Delta) d'équation y=x est asymptote à (C) en moins l'infini."
+            note: "L'écart f(x)-x tend vers 0 : la droite (Δ) d'équation y=x est asymptote à (C) en moins l'infini."
       - id: q3b
         numero: "3-b"
         stem: |-
@@ -1048,7 +1048,7 @@ entries:
           - math: 'e^{\frac{x}{2}} - 2 = 0 \iff \tfrac{x}{2} = \ln 2 \iff x = 2\ln 2 = \ln 4'
             note: "$e^{x/2}-2$ est positif si et seulement si x est supérieur à ln4 (passage au ln, exp strictement croissante)."
           - math: 'f(x)-x > 0 \text{ sur } ]-\infty,0[\,\cup\,]\ln 4,+\infty[\ ;\quad f(x)-x < 0 \text{ sur } ]0,\ln 4[\ ;\quad f(0)=0,\ f(\ln 4)=\ln 4'
-            note: "(C) au-dessus de (Delta) sur les deux extrémités, en dessous sur l'intervalle intermédiaire ; contact en (0,0) et (ln4, ln4)."
+            note: "(C) au-dessus de (Δ) sur les deux extrémités, en dessous sur l'intervalle intermédiaire ; contact en (0,0) et (ln4, ln4)."
       - id: q4a
         numero: "4-a"
         stem: |-
@@ -1122,7 +1122,7 @@ entries:
           - math: 'f^{(2)} > 0 \text{ sur } ]-\infty,\alpha[\,\cup\,]0,+\infty[ \ (\text{convexe})\ ;\quad f^{(2)} < 0 \text{ sur } ]\alpha,0[ \ (\text{concave})'
             note: "(C) est convexe là où f seconde est positive, concave là où elle est négative."
           - math: 'f^{(2)} \text{ change de signe en } x=\alpha \text{ et en } x=0'
-            note: "f seconde change de signe en alpha et en 0 : ce sont les deux points d'inflexion, d'abscisses alpha et 0."
+            note: "f seconde change de signe en α et en 0 : ce sont les deux points d'inflexion, d'abscisses α et 0."
       - id: q6
         numero: "6"
         stem: |-
@@ -1181,7 +1181,7 @@ entries:
           On étudie le signe de $u_{n+1} - u_n = f(u_n) - u_n$. La question 3b a montré que $f(x)-x < 0$ sur $]0,\ln 4[$. Comme $0 < u_n < \ln 4$ (question 8a), on a $f(u_n) - u_n < 0$, c'est-à-dire $u_{n+1} - u_n < 0$ : la suite $(u_n)$ est décroissante.
         steps:
           - math: 'u_{n+1} - u_n = f(u_n) - u_n < 0 \qquad (\text{car } 0 < u_n < \ln 4)'
-            note: "On réutilise f(x)-x < 0 sur ]0,ln4[ (question 3-b) avec x = u_n."
+            note: "On réutilise f(x)-x < 0 sur ]0,ln4[ (question 3-b) avec x = $u_{n}$."
       - id: q8c
         numero: "8-c"
         stem: |-
@@ -1202,7 +1202,7 @@ entries:
           - math: 'f(\ell) = \ell \iff \ell\,e^{\frac{\ell}{2}}\left(e^{\frac{\ell}{2}}-2\right) = 0 \iff \ell = 0 \ \text{ ou }\ \ell = \ln 4'
             note: "$f(x)-x = x e^{x/2}(e^{x/2}-2)$ ; ses zéros sont 0 et ln4."
           - math: '(u_n) \text{ décroissante},\ u_0 = 1 < \ln 4 \ \Rightarrow\ \ell < \ln 4 \ \Rightarrow\ \ell = 0'
-            note: "La suite décroît en partant de 1, inférieur à ln4 : la limite ne peut pas être ln4, donc lim u_n = 0."
+            note: "La suite décroît en partant de 1, inférieur à ln4 : la limite ne peut pas être ln4, donc lim $u_{n}$ = 0."
 
   # ── bk-2020-n-x4 — 2020 N, Problème (SExp) : asymptote oblique, position relative, inflexion, réciproque ──
   - id: bk-2020-n-x4
@@ -1291,11 +1291,11 @@ entries:
           En $-\infty$, $e^{x-2}\to0$ (chapitre 5), donc ce produit tend vers $-\frac12\times0\times(-4)=0$. L'écart s'annule à la limite : $(\Delta)$ est bien asymptote à $(C)$ au voisinage de $-\infty$.
         steps:
           - math: 'f(x) - \left(-x+\tfrac52\right) = -\tfrac12 e^{x-2}\left(e^{x-2}-4\right)'
-            note: "L'écart entre f et la droite (Delta) se réduit au troisième terme de f : les deux premiers coïncident exactement avec (Delta)."
+            note: "L'écart entre f et la droite (Δ) se réduit au troisième terme de f : les deux premiers coïncident exactement avec (Δ)."
           - math: '\lim_{x\to-\infty} e^{x-2} = 0 \quad (\text{chapitre 5})'
             note: "En moins l'infini, e puissance x moins 2 tend vers 0."
           - math: '\lim_{x\to-\infty}\left[-\tfrac12 e^{x-2}\left(e^{x-2}-4\right)\right] = -\tfrac12\times0\times(-4) = 0'
-            note: "L'écart tend vers 0 : (Delta) est bien asymptote à (C) en moins l'infini."
+            note: "L'écart tend vers 0 : (Δ) est bien asymptote à (C) en moins l'infini."
       - id: q2b
         numero: "2-b"
         stem: |-
@@ -1314,9 +1314,9 @@ entries:
           - math: 'f(x)-\left(-x+\tfrac52\right) \text{ a le signe de } \left(4-e^{x-2}\right)'
             note: "On isole le seul facteur qui varie en signe."
           - math: 'x\le2+\ln4 \iff e^{x-2}\le4 \ \Rightarrow\ f(x)-\left(-x+\tfrac52\right)\ge0'
-            note: "Sur cette moitié, la courbe est au-dessus de la droite (Delta)."
+            note: "Sur cette moitié, la courbe est au-dessus de la droite (Δ)."
           - math: 'x\ge2+\ln4 \iff e^{x-2}\ge4 \ \Rightarrow\ f(x)-\left(-x+\tfrac52\right)\le0'
-            note: "Sur l'autre moitié, la courbe passe en dessous de (Delta)."
+            note: "Sur l'autre moitié, la courbe passe en dessous de (Δ)."
       - id: q3
         numero: "3"
         stem: |-
@@ -1391,7 +1391,7 @@ entries:
         stem: |-
           **(0,75 pt)** Calculer $f''(x)$ pour tout $x$ de $\mathbb{R}$ puis montrer que $A(2,2)$ est un point d'inflexion de $(C)$
         reasoning: |-
-          La notion de point d'inflexion par changement de signe de $f''$ est un outil de la notion « Dérivabilité et étude des fonctions » — on l'applique ici tel quel, comme au problème 2022 de cette même banque (question 5c).
+          La notion de point d'inflexion par changement de signe de $f''$ est un outil de la notion « Dérivabilité et étude des fonctions » — on l'applique ici tel quel, comme au problème 2022 (question 5c).
 
           On repart de $f'(x) = -(e^{x-2}-1)^2$ (question précédente), une composée du carré appliqué à $v(x)=e^{x-2}-1$. La dérivée de $v$ est $v'(x)=e^{x-2}$ (dérivée de $e^{x-2}$, chapitre 4 ; la constante $-1$ disparaît). La règle de dérivation d'une composée $(-v^2)' = -2v\,v'$ donne directement :
 
@@ -1433,7 +1433,7 @@ entries:
           - math: 'f(2+\ln4) = -(2+\ln4)+\tfrac52-\tfrac12\times4\times0 = \tfrac12-\ln4 < 0 \quad (\ln4\approx1{,}4)'
             note: "On évalue f en 2 plus ln4, où le second terme s'annule entièrement : le résultat est négatif."
           - math: 'f(2+\ln3)>0>f(2+\ln4) \ \Rightarrow\ \exists!\,\alpha\in\,]2+\ln3,\,2+\ln4[,\ f(\alpha)=0'
-            note: "Changement de signe entre les deux bornes, sur un intervalle où f est continue et strictement décroissante : existence et unicité de alpha."
+            note: "Changement de signe entre les deux bornes, sur un intervalle où f est continue et strictement décroissante : existence et unicité de α."
       - id: q7
         numero: "7"
         stem: |-
@@ -1453,7 +1453,7 @@ entries:
         stem: |-
           **(0,5 pt)** Montrer que la fonction $f$ admet une fonction réciproque $f^{-1}$ définie sur $\mathbb{R}$
         reasoning: |-
-          La construction d'une fonction réciproque à partir d'une bijection est un outil de la notion « Dérivabilité et étude des fonctions » — on l'applique ici tel quel, même démarche qu'au problème 2022 de cette même banque (question 7a).
+          La construction d'une fonction réciproque à partir d'une bijection est un outil de la notion « Dérivabilité et étude des fonctions » — on l'applique ici tel quel, même démarche qu'au problème 2022 (question 7a).
 
           $f$ est continue (car dérivable, question 4-a) et strictement décroissante sur $\mathbb{R}$ tout entier (question 4-b). Une fonction continue et strictement monotone sur un intervalle réalise une bijection de cet intervalle sur son image. Ici l'image est $f(\mathbb{R}) = \left]\displaystyle\lim_{x\to+\infty}f,\ \displaystyle\lim_{x\to-\infty}f\right[$ (les bornes s'inversent, $f$ étant décroissante) $=\,]-\infty,+\infty[=\mathbb{R}$ (question 1). Donc $f$ réalise une bijection de $\mathbb{R}$ sur $\mathbb{R}$, et admet une fonction réciproque $f^{-1}$ définie sur $\mathbb{R}$.
       - id: q8b
@@ -1473,7 +1473,7 @@ entries:
         reasoning: |-
           La remarque de l'énoncé est exactement le résultat de la question 6 : on y a calculé $f(2+\ln3)=2-\ln3$ (dans le sens direct) ; par définition de la réciproque, cela se relit $f^{-1}(2-\ln3)=2+\ln3$.
 
-          La dérivée d'une fonction réciproque s'obtient par $\left(f^{-1}\right)'(y) = \dfrac{1}{f'\left(f^{-1}(y)\right)}$ (outil de « Dérivabilité et étude des fonctions », déjà mobilisé au problème 2022 de cette même banque, question 7b). Ici $y=2-\ln3$, et $f^{-1}(y)=2+\ln3$ : il reste à calculer $f'(2+\ln3)$.
+          La dérivée d'une fonction réciproque s'obtient par $\left(f^{-1}\right)'(y) = \dfrac{1}{f'\left(f^{-1}(y)\right)}$ (outil de « Dérivabilité et étude des fonctions », déjà mobilisé au problème 2022, question 7b). Ici $y=2-\ln3$, et $f^{-1}(y)=2+\ln3$ : il reste à calculer $f'(2+\ln3)$.
 
           $f'(x)=-(e^{x-2}-1)^2$ (question 4-a). En $x=2+\ln3$ : $e^{x-2}=e^{\ln3}=3$ (chapitre 2), donc $f'(2+\ln3) = -(3-1)^2 = -4$.
 
@@ -1738,7 +1738,7 @@ entries:
         stem: |-
           **(0,5 pt)** Montrer que : $\displaystyle\int_0^{\frac{1}{2}} f(x)\,dx = \dfrac{1}{\sqrt{e}}\left(\arctan\left(\sqrt{e}\right) - \dfrac{\pi}{4}\right)$
         reasoning: |-
-          Il reste à calculer $\displaystyle\int_1^{\sqrt e}\dfrac{dt}{t^2+e}$ (I-5a) : c'est une primitive de $\dfrac{1}{t^2+e}$ qu'il faut reconnaître. Cette famille de primitives est bâtie sur la fonction ARCTANGENTE, déjà pontée pour un exercice SM voisin — au banc de la leçon « Calcul intégral », sujet de rattrapage 2024, où l'on cherche une primitive de $\frac{1}{1+x^2}$ sur $[0,1]$ — et on réutilise ICI exactement le même fait de référence, pas un second.
+          Il reste à calculer $\displaystyle\int_1^{\sqrt e}\dfrac{dt}{t^2+e}$ (I-5a) : c'est une primitive de $\dfrac{1}{t^2+e}$ qu'il faut reconnaître. Cette famille de primitives est bâtie sur la fonction ARCTANGENTE, déjà pontée pour un exercice SM voisin — dans la leçon « Calcul intégral », sujet de rattrapage 2024, où l'on cherche une primitive de $\frac{1}{1+x^2}$ sur $[0,1]$ — et on réutilise ICI exactement le même fait de référence, pas un second.
 
           $\arctan$ est la fonction réciproque de la restriction de $\tan$ à $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ ; par construction elle est dérivable sur $\mathbb{R}$ et
 
@@ -1771,7 +1771,7 @@ entries:
           - math: '\dfrac{d}{dt}\left[\dfrac1{\sqrt e}\arctan\left(\dfrac{t}{\sqrt e}\right)\right] = \dfrac{1}{t^{2}+e}'
             note: "Généralisation par changement d'échelle : on vérifie la dérivée directement (règle de la fonction composée)."
           - math: '\int_1^{\sqrt e}\dfrac{dt}{t^{2}+e} = \dfrac{1}{\sqrt e}\left[\arctan\left(\dfrac{t}{\sqrt e}\right)\right]_1^{\sqrt e} = \dfrac{1}{\sqrt e}\left(\dfrac{\pi}{4}-\arctan\left(\dfrac{1}{\sqrt e}\right)\right)'
-            note: "On évalue la primitive entre 1 et racine de e, avec arctan(1) = pi/4."
+            note: "On évalue la primitive entre 1 et racine de e, avec arctan(1) = π/4."
           - math: '\arctan\left(\dfrac1u\right) = \dfrac{\pi}{2}-\arctan(u) \quad (u>0) \ \Rightarrow\ \arctan\left(\dfrac{1}{\sqrt e}\right) = \dfrac{\pi}{2}-\arctan(\sqrt e)'
             note: "Identité de complémentarité de arctan, appliquée avec u = racine de e."
           - math: '\int_1^{\sqrt e}\dfrac{dt}{t^{2}+e} = \dfrac{1}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac{\pi}{4}\right) \ \Rightarrow\ \int_0^{1/2} f(x)\,dx = \dfrac{1}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac{\pi}{4}\right)'
@@ -1895,7 +1895,7 @@ entries:
           - math: 'u_0 \in\, \left]0,\tfrac12\right[ \quad (\text{hypothèse initiale})'
             note: "Rang 0 : c'est la définition de la suite donnée dans l'énoncé."
           - math: 'u_{n+1} = f(u_n),\qquad 0<f(x)<\dfrac12 \quad (\forall x\in\mathbb{R},\ \text{I-2b})'
-            note: "Le résultat de I-2b vaut pour tout réel x, sans condition sur x : il s'applique donc à u_n quel qu'il soit."
+            note: "Le résultat de I-2b vaut pour tout réel x, sans condition sur x : il s'applique donc à $u_{n}$ quel qu'il soit."
           - math: '\Rightarrow\ 0 < u_{n+1} < \dfrac12 \ \Rightarrow\ (\forall n\in\mathbb{N})\ ;\ 0<u_n<\dfrac12'
             note: "La propriété se transmet à tous les rangs par récurrence."
       - id: qII-3b
@@ -1903,7 +1903,7 @@ entries:
         stem: |-
           **(0,5 pt)** Montrer que : $(\forall n \in \mathbb{N})\ ;\quad |u_{n+1} - \alpha| \le \dfrac{1}{2}|u_n - \alpha|$
         reasoning: |-
-          On veut majorer $|u_{n+1}-\alpha|=|f(u_n)-f(\alpha)|$ (en utilisant $f(\alpha)=\alpha$, II-2c) par une quantité proportionnelle à $|u_n-\alpha|$. C'est exactement le rôle de l'INÉGALITÉ DES ACCROISSEMENTS FINIS — un corollaire du théorème des accroissements finis (TAF), un outil hors du corps de cette leçon, déjà mobilisé pour un autre sujet de cette même banque (le sujet 2019, questions 3a/3b, où il est introduit de la même façon) : si $f$ est dérivable sur un intervalle $I$ et $|f'|\le k$ sur $I$, alors pour tous $a,b\in I$, $|f(b)-f(a)|\le k|b-a|$.
+          On veut majorer $|u_{n+1}-\alpha|=|f(u_n)-f(\alpha)|$ (en utilisant $f(\alpha)=\alpha$, II-2c) par une quantité proportionnelle à $|u_n-\alpha|$. C'est exactement le rôle de l'INÉGALITÉ DES ACCROISSEMENTS FINIS — un corollaire du théorème des accroissements finis (TAF), un outil d'une autre leçon (sujet 2019, questions 3a/3b, où il est introduit de la même façon) : si $f$ est dérivable sur un intervalle $I$ et $|f'|\le k$ sur $I$, alors pour tous $a,b\in I$, $|f(b)-f(a)|\le k|b-a|$.
 
           $u_n\in\left]0,\frac12\right[$ (question précédente) et $\alpha\in\left]0,\frac12\right[$ (II-2c) : les deux points, et donc tout le segment entre eux, vivent dans $\left[0,\frac12\right]$. Sur cet intervalle, $|f'|<\frac12$ (II-2a) — en particulier $|f'|\le\frac12$. L'inégalité des accroissements finis, appliquée à $f$ entre $u_n$ et $\alpha$ avec $k=\frac12$, donne :
 
@@ -1914,11 +1914,11 @@ entries:
           - math: 'u_n,\alpha \in\, \left]0,\tfrac12\right[ \ \Rightarrow\ [u_n,\alpha] \subset \left[0,\tfrac12\right] \quad (\text{ou } [\alpha,u_n])'
             note: "Les deux points vivent dans [0, un demi] : tout le segment entre eux aussi."
           - math: '|f^{\prime}| < \dfrac12 \text{ sur } \left[0,\tfrac12\right] \quad (\text{II-2a})'
-            note: "Majoration de la dérivée sur l'intervalle qui contient u_n et alpha."
+            note: "Majoration de la dérivée sur l'intervalle qui contient $u_{n}$ et α."
           - math: '|f(u_n)-f(\alpha)| \le \dfrac12|u_n-\alpha| \quad (\text{inégalité des accroissements finis})'
             note: "Corollaire du théorème des accroissements finis (TAF) : la dérivée majorée par un demi majore l'écart des images."
           - math: 'f(u_n)=u_{n+1},\ f(\alpha)=\alpha \ \Rightarrow\ |u_{n+1}-\alpha| \le \dfrac12|u_n-\alpha|'
-            note: "$u_{n+1}$ est f(u_n) par définition, et f(alpha) vaut alpha (II-2c)."
+            note: "$u_{n+1}$ est f($u_{n}$) par définition, et f(α) vaut α (II-2c)."
       - id: qII-3c
         numero: "3-c (partie II)"
         stem: |-
@@ -1950,7 +1950,7 @@ entries:
           - math: '\left(\dfrac12\right)^{n+1} \xrightarrow[n\to+\infty]{} 0 \quad (\text{suite géométrique de raison } \tfrac12\in\,]0,1[)'
             note: "Raison entre 0 et 1 : la suite géométrique tend vers 0."
           - math: '0\le|u_n-\alpha|\le\left(\dfrac12\right)^{n+1} \ \Rightarrow\ |u_n-\alpha|\to0 \quad (\text{gendarmes}) \ \Rightarrow\ u_n\to\alpha'
-            note: "Théorème des gendarmes : encadré par deux suites qui tendent vers 0, u_n moins alpha tend vers 0."
+            note: "Théorème des gendarmes : encadré par deux suites qui tendent vers 0, $u_{n}$ moins α tend vers 0."
       - id: qIII-1a
         numero: "1-a (partie III)"
         stem: |-
@@ -2022,7 +2022,7 @@ entries:
 
           $$S_n = \dfrac{n}{n+1}\times\dfrac1n\sum_{k=1}^n g\!\left(\dfrac kn\right)$$
 
-          (on a multiplié et divisé par $n$). Le facteur $\dfrac1n\sum_{k=1}^n g\!\left(\dfrac kn\right)$ est EXACTEMENT la forme d'une somme de Riemann — le même théorème, sous la même forme exacte, que celui déjà mobilisé pour un sujet SM voisin, au banc de la leçon « Calcul intégral » (rattrapage 2024) :
+          (on a multiplié et divisé par $n$). Le facteur $\dfrac1n\sum_{k=1}^n g\!\left(\dfrac kn\right)$ est EXACTEMENT la forme d'une somme de Riemann — le même théorème, sous la même forme exacte, que celui déjà mobilisé pour un sujet SM voisin, dans la leçon « Calcul intégral » (rattrapage 2024) :
 
           $$\dfrac1n\sum_{k=1}^n h\!\left(\dfrac kn\right) \xrightarrow[n\to+\infty]{} \int_0^1 h(x)\,dx \qquad (h \text{ continue sur } [0,1])$$
 
@@ -2362,7 +2362,7 @@ entries:
 
           $$u_n = 2\left(1 + \frac{1}{v_n}\right)e^{-\frac{1}{v_n}}$$
         reasoning: |-
-          Le théorème des accroissements finis (TAF) ne fait pas partie du corps de cette leçon — c'est un outil de la notion « Dérivabilité et étude des fonctions », mobilisé ici tel quel, en admettant son énoncé (même discipline que pour le sujet 2019 dans cette même banque).
+          Le théorème des accroissements finis (TAF) ne fait pas partie du corps de cette leçon — c'est un outil de la notion « Dérivabilité et étude des fonctions », mobilisé ici tel quel, en admettant son énoncé.
 
           $F$ est dérivable sur $[0,+\infty[$ tout entier (question 1 : $F=G(1)-G(x)$ avec $G$ primitive de $f$, donc $F'(x)=-f(x)$), donc a fortiori continue sur $[n,n+2]$ et dérivable sur $]n,n+2[$, pour tout entier naturel $n$. Le TAF garantit alors l'existence d'un réel $v_n\in\,]n,n+2[$ tel que :
 
@@ -2377,7 +2377,7 @@ entries:
           - math: '\exists\,v_n\in\,]n,n+2[,\quad F(n+2)-F(n) = F''(v_n)\times2 = -2f(v_n) \quad (\text{TAF applique a } F \text{ sur } [n,n+2])'
             note: "Théorème des accroissements finis appliqué à F entre n et n+2."
           - math: 'u_n = F(n)-F(n+2) = -\big(F(n+2)-F(n)\big) = 2f(v_n) = 2\left(1+\dfrac1{v_n}\right)e^{-1/v_n}'
-            note: "u_n est l'opposé de l'accroissement de F : on obtient exactement la formule demandée."
+            note: "$u_{n}$ est l'opposé de l'accroissement de F : on obtient exactement la formule demandée."
       - id: q2-4b
         numero: "4-b (partie 2)"
         stem: |-
@@ -2396,7 +2396,7 @@ entries:
           $$2\left(1+\frac1n\right)e^{-1/n} \le u_n \le 2\left(1+\frac1{n+2}\right)e^{-1/(n+2)}$$
         steps:
           - math: 'n<v_n<n+2 \ \Rightarrow\ f(n)<f(v_n)<f(n+2) \quad (f \text{ strictement croissante sur } [0,+\infty[)'
-            note: "La monotonie stricte de f transporte l'encadrement de v_n à f(v_n)."
+            note: "La monotonie stricte de f transporte l'encadrement de $v_{n}$ à f($v_{n}$)."
           - math: 'u_n = 2f(v_n) \ \Rightarrow\ 2f(n) < u_n < 2f(n+2)'
             note: "On multiplie l'encadrement par 2, qui est positif : le sens des inégalités est conservé."
           - math: '\Rightarrow\ 2\left(1+\dfrac1n\right)e^{-1/n} \le u_n \le 2\left(1+\dfrac1{n+2}\right)e^{-1/(n+2)}'
@@ -2415,9 +2415,9 @@ entries:
           - math: '\lim_{n\to+\infty} f(n) = 1 = \lim_{n\to+\infty} f(n+2) \quad (\text{Partie 1, question 2-a})'
             note: "Les deux bornes de l'encadrement tendent vers la même valeur f = 1."
           - math: '\Rightarrow\ \lim_{n\to+\infty} 2f(n) = \lim_{n\to+\infty} 2f(n+2) = 2'
-            note: "Les deux bornes de l'encadrement de u_n tendent vers 2."
+            note: "Les deux bornes de l'encadrement de $u_{n}$ tendent vers 2."
           - math: '2\left(1+\dfrac1n\right)e^{-1/n} \le u_n \le 2\left(1+\dfrac1{n+2}\right)e^{-1/(n+2)} \ \Rightarrow\ \lim_{n\to+\infty} u_n = 2 \quad (\text{gendarmes})'
-            note: "Théorème des gendarmes : les deux bornes convergent vers 2, donc u_n aussi."
+            note: "Théorème des gendarmes : les deux bornes convergent vers 2, donc $u_{n}$ aussi."
       - id: q3-1a
         numero: "1-a (partie 3)"
         stem: |-
@@ -2436,7 +2436,7 @@ entries:
           - math: 'n\in\mathbb{N}^{*} \ \Rightarrow\ e^{-1/n}\in\,]0,1[\,\subset[0,1['
             note: "e puissance moins 1 sur n est bien dans l'image de f, entre 0 exclu et 1 exclu."
           - math: '\Rightarrow\ \exists!\,a_n\in[0,+\infty[,\ f(a_n)=e^{-1/n}\, ;\quad e^{-1/n}>0=f(0) \ \Rightarrow\ a_n\neq0'
-            note: "Existence et unicité par la bijection ; a_n est différent de 0, donc strictement positif."
+            note: "Existence et unicité par la bijection ; $a_{n}$ est différent de 0, donc strictement positif."
       - id: q3-1b
         numero: "1-b (partie 3)"
         stem: |-
@@ -2455,7 +2455,7 @@ entries:
           - math: 'n\ge1 \ \Rightarrow\ -\dfrac1{n+1}>-\dfrac1n \ \Rightarrow\ e^{-1/(n+1)}>e^{-1/n} \quad (\exp \text{ strictement croissante})'
             note: "L'exposant croît strictement avec n ; exp conserve l'ordre."
           - math: 'f(a_{n+1}) = e^{-1/(n+1)} > e^{-1/n} = f(a_n)'
-            note: "Traduction directe via la définition de a_n et a_(n+1)."
+            note: "Traduction directe via la définition de $a_{n}$ et $a_{n+1}$."
           - math: 'f \text{ strictement croissante} \ \Rightarrow\ a_{n+1} > a_n'
             note: "f strictement croissante : une plus grande image vient d'un plus grand argument."
       - id: q3-1c
@@ -2480,7 +2480,7 @@ entries:
           $$-\frac1{a_n} + \ln\left(1+\frac1{a_n}\right) = -\frac1n$$
         steps:
           - math: '\left(1+\dfrac1{a_n}\right)e^{-1/a_n} = e^{-1/n} \quad (\text{définition de } a_n,\ \text{les deux membres} > 0)'
-            note: "Définition de a_n, réécrite ; les deux membres sont strictement positifs."
+            note: "Définition de $a_{n}$, réécrite ; les deux membres sont strictement positifs."
           - math: '\ln\left[\left(1+\dfrac1{a_n}\right)e^{-1/a_n}\right] = \ln\left(e^{-1/n}\right)'
             note: "On applique ln aux deux membres, valide car tous deux positifs."
           - math: '\ln\left(1+\dfrac1{a_n}\right) + \ln\left(e^{-1/a_n}\right) = \ln\left(e^{-1/n}\right) \quad (\ln(uv)=\ln u+\ln v)'
@@ -2586,11 +2586,11 @@ entries:
           $$1-\frac2{3a_n} \ \le\ \frac{2a_n^2}n \ \le\ 1$$
         steps:
           - math: 'a_n\ge1>0 \ \Rightarrow\ x=\dfrac1{a_n}\in\,]0,1] \ \Rightarrow\ -\dfrac1{2a_n^2} \le -\dfrac1{a_n}+\ln\left(1+\dfrac1{a_n}\right) \le -\dfrac1{2a_n^2}+\dfrac1{3a_n^3} \quad (\text{question 2-b})'
-            note: "On applique l'encadrement de la question 2-b avec x = 1 sur a_n."
+            note: "On applique l'encadrement de la question 2-b avec x = 1 sur $a_{n}$."
           - math: '-\dfrac1{a_n}+\ln\left(1+\dfrac1{a_n}\right) = -\dfrac1n \quad (\text{question 1-c}) \ \Rightarrow\ -\dfrac1{2a_n^2} \le -\dfrac1n \le -\dfrac1{2a_n^2}+\dfrac1{3a_n^3}'
             note: "Le terme du milieu se remplace par moins 1 sur n grâce à l'identité de la question 1-c."
           - math: '\times(-2a_n^2) \ (\text{négatif, les inégalités se retournent}) \ \Rightarrow\ 1 \ge \dfrac{2a_n^2}n \ge 1-\dfrac2{3a_n}'
-            note: "On multiplie par moins 2 a_n carré, un nombre négatif : les deux inégalités changent de sens."
+            note: "On multiplie par moins 2 $a_{n}$ carré, un nombre négatif : les deux inégalités changent de sens."
           - math: '\Rightarrow\ 1-\dfrac2{3a_n} \le \dfrac{2a_n^2}n \le 1'
             note: "Même encadrement, réécrit dans l'ordre croissant : c'est exactement le résultat demandé."
       - id: q3-3c
@@ -2611,11 +2611,11 @@ entries:
           $$\lim_{n\to+\infty} a_n = +\infty$$
         steps:
           - math: 'a_n\ge1 \ \Rightarrow\ \dfrac1{a_n}\le1 \ \Rightarrow\ \dfrac2{3a_n}\le\dfrac23 \ \Rightarrow\ 1-\dfrac2{3a_n}\ge\dfrac13'
-            note: "On minore le membre de gauche de l'encadrement précédent, grâce à a_n supérieur ou égal à 1."
+            note: "On minore le membre de gauche de l'encadrement précédent, grâce à $a_{n}$ supérieur ou égal à 1."
           - math: '\dfrac{2a_n^2}n \ge 1-\dfrac2{3a_n} \ge \dfrac13 \ \Rightarrow\ a_n^2\ge\dfrac n6 \ \Rightarrow\ a_n\ge\sqrt{\dfrac n6} \quad (a_n>0)'
-            note: "On combine avec la question 3-b, puis on isole a_n par racine carrée."
+            note: "On combine avec la question 3-b, puis on isole $a_{n}$ par racine carrée."
           - math: '\sqrt{\dfrac n6}\xrightarrow[n\to+\infty]{}+\infty \ \Rightarrow\ \lim_{n\to+\infty} a_n = +\infty \quad (\text{théorème de comparaison})'
-            note: "a_n est minorée par une suite qui diverge vers plus l'infini : a_n diverge aussi."
+            note: "$a_{n}$ est minorée par une suite qui diverge vers plus l'infini : $a_{n}$ diverge aussi."
       - id: q3-3d
         numero: "3-d (partie 3)"
         stem: |-
@@ -2636,7 +2636,7 @@ entries:
           - math: '\left(a_n\sqrt{\dfrac2n}\right)^2 = a_n^2\times\dfrac2n = \dfrac{2a_n^2}n'
             note: "Le carré de la quantité cherchée est exactement celle déjà encadrée à la question 3-b."
           - math: '1-\dfrac2{3a_n} \le \left(a_n\sqrt{\dfrac2n}\right)^2 \le 1 \, ;\quad a_n\to+\infty \ \Rightarrow\ \dfrac2{3a_n}\to0'
-            note: "On réutilise l'encadrement de la question 3-b ; a_n diverge, donc le terme en 1 sur a_n tend vers 0."
+            note: "On réutilise l'encadrement de la question 3-b ; $a_{n}$ diverge, donc le terme en 1 sur $a_{n}$ tend vers 0."
           - math: '\Rightarrow\ \left(a_n\sqrt{\dfrac2n}\right)^2 \xrightarrow[n\to+\infty]{} 1 \quad (\text{gendarmes})'
             note: "Les deux bornes de l'encadrement tendent vers 1 : le carré tend vers 1 par le théorème des gendarmes."
           - math: 'a_n\sqrt{\dfrac2n} > 0 \ \Rightarrow\ \lim_{n\to+\infty} a_n\sqrt{\dfrac2n} = \sqrt1 = 1'
@@ -2717,7 +2717,7 @@ entries:
           L'écart entre $(C_n)$ et la droite $y=nx$ tend vers $0$ en $-\infty$ : $(C_n)$ admet la droite $(\Delta_n): y=nx$ comme asymptote en $-\infty$.
         steps:
           - math: 'f_n(x)-nx = \dfrac{-2e^x}{1+e^x}'
-            note: "On isole l'écart entre f_n et la droite y = nx : le terme nx se simplifie directement."
+            note: "On isole l'écart entre $f_{n}$ et la droite y = nx : le terme nx se simplifie directement."
           - math: '\lim_{x\to-\infty} e^x = 0 \ \Rightarrow\ \lim_{x\to-\infty}\dfrac{-2e^x}{1+e^x} = \dfrac{0}{1} = 0'
             note: "e puissance x tend vers 0 en moins l'infini ; le quotient tend donc vers 0 aussi."
           - math: '\Rightarrow\ (\Delta_n) : y = nx \text{ est asymptote a } (C_n) \text{ en } -\infty'
@@ -2740,9 +2740,9 @@ entries:
           - math: '\left(\dfrac{u}{v}\right)''(x) = \dfrac{u''v-uv''}{v^2} = \dfrac{-2e^x(1+e^x)-(-2e^x)(e^x)}{(1+e^x)^2}'
             note: "Formule de la dérivée d'un quotient."
           - math: '-2e^x(1+e^x)-(-2e^x)(e^x) = -2e^x-2e^{2x}+2e^{2x} = -2e^x'
-            note: "Les deux termes en e puissance 2x s'annulent : il reste seulement -2e^x."
+            note: "Les deux termes en e puissance 2x s'annulent : il reste seulement -$2e^{x}$."
           - math: 'f_n''(x) = \dfrac{-2e^x}{(1+e^x)^2}+n'
-            note: "On ajoute la dérivée de nx, qui vaut n : expression finale de f_n prime."
+            note: "On ajoute la dérivée de nx, qui vaut n : expression finale de $f_{n}$ prime."
       - id: q2b
         numero: "2-b"
         stem: |-
@@ -2763,7 +2763,7 @@ entries:
           avec égalité exactement quand $e^x=1$, c'est-à-dire en $x=0$ — un point à retenir, il resservira.
         steps:
           - math: '(1+e^x)^2-4e^x = 1+2e^x+e^{2x}-4e^x = 1-2e^x+e^{2x}'
-            note: "On développe le carré et on regroupe avec le terme -4e^x."
+            note: "On développe le carré et on regroupe avec le terme -$4e^{x}$."
           - math: '1-2e^x+e^{2x} = (1-e^x)^2 \ge 0 \quad (\forall x\in\mathbb{R})'
             note: "Identité remarquable : c'est un carré, donc toujours positif ou nul."
           - math: '(1+e^x)^2 \ge 4e^x \ \Rightarrow\ \dfrac{4e^x}{(1+e^x)^2}\le1 \quad (\text{car } (1+e^x)^2>0)'
@@ -2782,11 +2782,11 @@ entries:
           **Cas $n\ge1$.** $f_n'(x) = n-\dfrac{2e^x}{(1+e^x)^2} \ge n-\dfrac12 \ge 1-\dfrac12 = \dfrac12 > 0$ : le morceau qu'on soustrait ne dépasse jamais $\dfrac12$, et $n$ vaut au moins $1$, donc $f_n'$ reste strictement positive — $f_n$ est **strictement croissante** sur $\mathbb{R}$.
         steps:
           - math: '\dfrac{4e^x}{(1+e^x)^2}\le1 \ \Rightarrow\ \dfrac{2e^x}{(1+e^x)^2}\le\dfrac12 \quad (\text{question 2-b, divisée par } 2)'
-            note: "On divise l'inégalité précédente par 2 pour faire apparaître le morceau exact de f_n prime."
+            note: "On divise l'inégalité précédente par 2 pour faire apparaître le morceau exact de $f_{n}$ prime."
           - math: 'n=0\ :\ f_0''(x) = -\dfrac{2e^x}{(1+e^x)^2} < 0 \quad (\forall x\in\mathbb{R})'
-            note: "Pour n=0, f_n prime est l'opposé d'une quantité strictement positive : toujours négative."
+            note: "Pour n=0, $f_{n}$ prime est l'opposé d'une quantité strictement positive : toujours négative."
           - math: 'n\ge1\ :\ f_n''(x) = n-\dfrac{2e^x}{(1+e^x)^2} \ge n-\dfrac12 \ge \dfrac12 > 0 \quad (\forall x\in\mathbb{R})'
-            note: "Pour n supérieur ou égal à 1, le terme soustrait ne dépasse jamais 1/2 : f_n prime reste strictement positive."
+            note: "Pour n supérieur ou égal à 1, le terme soustrait ne dépasse jamais 1/2 : $f_{n}$ prime reste strictement positive."
       - id: q3a
         numero: "3-a"
         stem: |-
@@ -2803,17 +2803,17 @@ entries:
           $$y = \left(n-\frac12\right)x-1$$
         steps:
           - math: 'f_n(0) = \dfrac{-2e^0}{1+e^0}+0 = \dfrac{-2}{2} = -1'
-            note: "On évalue f_n en 0 : e^0 vaut 1."
+            note: "On évalue $f_{n}$ en 0 : e⁰ vaut 1."
           - math: 'f_n''(0) = \dfrac{-2e^0}{(1+e^0)^2}+n = \dfrac{-2}{4}+n = n-\dfrac12'
-            note: "On évalue f_n prime en 0, avec l'expression de la question 2-a."
+            note: "On évalue $f_{n}$ prime en 0, avec l'expression de la question 2-a."
           - math: 'y = f_n''(0)(x-0)+f_n(0) = \left(n-\dfrac12\right)x-1'
-            note: "Équation de la tangente : coefficient directeur f_n prime de 0, point de passage (0, f_n(0))."
+            note: "Équation de la tangente : coefficient directeur $f_{n}$ prime de 0, point de passage (0, $f_{n}$(0))."
       - id: q3b
         numero: "3-b"
         stem: |-
           **(0,5 pt)** Montrer que le point $I$ est le seul point d'inflexion de la courbe $(C_n)$
         reasoning: |-
-          Un point d'inflexion, c'est l'endroit où la courbe change de concavité — le signal algébrique est un **changement de signe** de la dérivée seconde $f_n''$ (dérivée seconde et convexité : outil de la notion « Dérivabilité et étude des fonctions », hors du corps des chapitres 1 à 8 de cette leçon). Calcule $f_n''$ à partir de $f_n'(x)=\dfrac{-2e^x}{(1+e^x)^2}+n$ (question 2-a) — seul le premier morceau contribue, la dérivée d'une constante $n$ étant nulle.
+          Un point d'inflexion, c'est l'endroit où la courbe change de concavité — le signal algébrique est un **changement de signe** de la dérivée seconde $f_n''$ (dérivée seconde et convexité : outil de la notion « Dérivabilité et étude des fonctions », dans une autre leçon). Calcule $f_n''$ à partir de $f_n'(x)=\dfrac{-2e^x}{(1+e^x)^2}+n$ (question 2-a) — seul le premier morceau contribue, la dérivée d'une constante $n$ étant nulle.
 
           Redérive comme un quotient : $u(x)=-2e^x$ ($u'=-2e^x$), $v(x)=(1+e^x)^2$ ($v'(x)=2e^x(1+e^x)$, dérivée d'un carré composé) :
 
@@ -2826,13 +2826,13 @@ entries:
           Le facteur $\dfrac{2e^x}{(1+e^x)^3}$ est toujours strictement positif : le signe de $f_n^{(2)}(x)$ est donc exactement celui de $(e^x-1)$, négatif pour $x<0$, nul en $x=0$, positif pour $x>0$ (car $\exp$ est strictement croissante, chapitre 2). $f_n''$ s'annule **et change de signe** en $x=0$, et nulle part ailleurs. C'est exactement — et uniquement — l'endroit où la concavité bascule : $I$, d'abscisse $0$, est le seul point d'inflexion de $(C_n)$, quel que soit $n$ (le paramètre $n$ ne pèse pas dans $f_n''$, puisque sa dérivée est nulle — c'est pour ça que c'est le même point $I$ pour toute la famille de courbes).
         steps:
           - math: 'f_n^{(2)}(x) = \dfrac{-2e^x(1+e^x)^2-(-2e^x)\times2e^x(1+e^x)}{(1+e^x)^4}'
-            note: "Dérivée du quotient donnant f_n prime, seconde fois ; f seconde notée f exposant 2 pour éviter d'empiler les apostrophes."
+            note: "Dérivée du quotient donnant $f_{n}$ prime, seconde fois ; f seconde notée f exposant 2 pour éviter d'empiler les apostrophes."
           - math: 'f_n^{(2)}(x) = \dfrac{-2e^x(1+e^x)\left[(1+e^x)-2e^x\right]}{(1+e^x)^4} = \dfrac{-2e^x(1-e^x)}{(1+e^x)^3}'
-            note: "On factorise et on simplifie par (1+e^x), qui n'est jamais nul."
+            note: "On factorise et on simplifie par (1+$e^{x}$), qui n'est jamais nul."
           - math: 'f_n^{(2)}(x) = \dfrac{2e^x(e^x-1)}{(1+e^x)^3}'
-            note: "Forme finale : on distribue le signe moins dans le facteur (1-e^x)."
+            note: "Forme finale : on distribue le signe moins dans le facteur (1-$e^{x}$)."
           - math: '\dfrac{2e^x}{(1+e^x)^3}>0 \ \Rightarrow\ \text{signe de } f_n^{(2)}(x) = \text{signe de } (e^x-1),\ \text{nul en } x=0 \text{ seulement}'
-            note: "Le signe de f seconde suit exactement le signe de e^x moins 1, qui change de signe une seule fois, en x=0."
+            note: "Le signe de f seconde suit exactement le signe de $e^{x}$ moins 1, qui change de signe une seule fois, en x=0."
       - id: q4
         numero: "4"
         stem: |-
@@ -2869,11 +2869,11 @@ entries:
           - math: 'f_n(x)-(nx-2) = \dfrac{2}{1+e^x} > 0 \quad (\text{question 1-a}) \ \Rightarrow\ A(t) = \int_0^t \dfrac{2}{1+e^x}\,dx'
             note: "L'écart est toujours strictement positif : l'aire s'écrit comme une intégrale sans valeur absolue."
           - math: '\dfrac{2}{1+e^x} = \dfrac{2(1+e^x)-2e^x}{1+e^x} = 2-\dfrac{2e^x}{1+e^x}'
-            note: "On fait apparaître e^x au numérateur pour reconnaître la forme u prime sur u."
+            note: "On fait apparaître $e^{x}$ au numérateur pour reconnaître la forme u prime sur u."
           - math: '\text{primitive de } 2-\dfrac{2e^x}{1+e^x} \text{ sur } \mathbb{R}\ :\ x\mapsto 2x-2\ln(1+e^x)'
             note: "Primitive d'une constante (2x) moins primitive de u prime sur u (2 fois ln de u)."
           - math: 'A(t) = \Big[2x-2\ln(1+e^x)\Big]_0^t = 2t-2\ln(1+e^t)+2\ln2 \quad (cm^2)'
-            note: "On évalue la primitive entre 0 et t ; ln(1+e^0) vaut ln(2)."
+            note: "On évalue la primitive entre 0 et t ; ln(1+e⁰) vaut ln(2)."
       - id: q5b
         numero: "5-b"
         stem: |-
@@ -2894,7 +2894,7 @@ entries:
           Une limite **finie** : l'aire entre $(C_n)$ et son asymptote, prolongée à l'infini, reste bornée — cohérent avec le fait que l'écart $\dfrac{2}{1+e^x}$ s'écrase très vite vers $0$.
         steps:
           - math: '\ln(1+e^t) = \ln\big(e^t(e^{-t}+1)\big) = t+\ln(1+e^{-t})'
-            note: "On factorise e^t à l'intérieur du log pour faire apparaître le terme en t explicitement."
+            note: "On factorise $e^{t}$ à l'intérieur du log pour faire apparaître le terme en t explicitement."
           - math: 'A(t) = 2t-2\big[t+\ln(1+e^{-t})\big]+2\ln2 = -2\ln(1+e^{-t})+2\ln2'
             note: "Les termes en 2t s'annulent : l'indétermination infini moins infini a disparu."
           - math: '\lim_{t\to+\infty} e^{-t} = 0 \ \Rightarrow\ \lim_{t\to+\infty}\ln(1+e^{-t}) = \ln1 = 0'

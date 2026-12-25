@@ -122,9 +122,9 @@ exercises:
           - math: 'Q_{\max} = I\,\Delta t_{\max}'
             note: "Le courant constant I débite une quantité d'électricité proportionnelle à la durée."
           - math: '\boxed{\Delta t_{\max} = \frac{2\,[\text{Cu}^{2+}]_i\,V\,\mathcal{F}}{I}}'
-            note: "On isole Δt_max en égalant les deux expressions de Q."
+            note: "On isole Δ$t_{\\mathrm{max}}$ en égalant les deux expressions de Q."
           - math: '\Delta t_{\max} = \frac{2\times 1{,}0\times10^{-2}\times 0{,}200\times 9{,}65\times10^{4}}{75\times10^{-3}} \approx 5{,}1\times10^{3}\ \text{s}'
-            note: "Application numérique : [Cu2+]i = 1,0e-2 mol/L, V = 200 mL = 0,200 L, F = 9,65e4 C/mol, I = 75 mA = 75e-3 A. Soit environ 1 h 26 min."
+            note: "Application numérique : [Cu2+]i = 1,0 × 10⁻² mol/L, V = 200 mL = 0,200 L, F = 9,65 × 10⁴ C/mol, I = 75 mA = 75 × 10⁻³ A. Soit environ 1 h 26 min."
 
   # ── r-variation — fresh anti-memorisation twin (NOT a real sujet) ────────
   # Same deep skills as r-bac (critère Qr,i face à K, schéma conventionnel,
@@ -178,7 +178,7 @@ exercises:
           - math: 'Q_{r,i} = \frac{[\text{Cu}^{2+}]_i}{[\text{Ag}^+]_i^{\,2}}'
             note: "Exposant 2 sur [Ag+], hérité du coefficient stoechiométrique de l'équation-bilan."
           - math: 'Q_{r,i} = \frac{5{,}0\times10^{-2}}{(1{,}0\times10^{-1})^2} = 5{,}0'
-            note: "Application numérique : [Cu2+]i = 5,0e-2 mol/L, [Ag+]i = 1,0e-1 mol/L."
+            note: "Application numérique : [Cu2+]i = 5,0 × 10⁻² mol/L, [Ag+]i = 1,0 × 10⁻¹ mol/L."
           - math: 'Q_{r,i} = 5{,}0 \ll K \approx 4{,}0\times10^{15}'
             note: "Comparaison au critère du chapitre 3."
           - math: '\boxed{Q_{r,i} < K}'
@@ -219,9 +219,9 @@ exercises:
           - math: 'Q_{\max} = I\,\Delta t_{\max}'
             note: "Même relation charge-courant-durée que précédemment."
           - math: '\boxed{\Delta t_{\max} = \frac{[\text{Ag}^+]_i\,V\,\mathcal{F}}{I}}'
-            note: "On isole Δt_max, sans le facteur 2 de la question précédente."
+            note: "On isole Δ$t_{\\mathrm{max}}$, sans le facteur 2 de la question précédente."
           - math: '\Delta t_{\max} = \frac{1{,}0\times10^{-1}\times 0{,}100\times 9{,}65\times10^{4}}{50\times10^{-3}} \approx 1{,}93\times10^{4}\ \text{s}'
-            note: "Application numérique : [Ag+]i = 1,0e-1 mol/L, V = 100 mL = 0,100 L, F = 9,65e4 C/mol, I = 50 mA. Soit environ 5 h 22 min."
+            note: "Application numérique : [Ag+]i = 1,0 × 10⁻¹ mol/L, V = 100 mL = 0,100 L, F = 9,65 × 10⁴ C/mol, I = 50 mA. Soit environ 5 h 22 min."
       - id: q4
         stem: |-
           Une fois la pile totalement usée (elle ne débite plus aucun

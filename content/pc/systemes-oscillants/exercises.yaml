@@ -82,7 +82,7 @@ exercises:
           La condition sur la position suffit : $\cos\varphi = 1$ n'a qu'une solution dans $[0, 2\pi[$, à savoir $\varphi = 0$. La condition sur la vitesse sert alors de vérification, et elle passe, car $\sin 0 = 0$ donne bien $v(0) = 0$.
         steps:
           - math: 'x(0) = X_m\cos\varphi = X_m \implies \cos\varphi = 1 \implies \varphi = 0'
-            note: "Position initiale : la courbe part de son maximum, donc x(0) = X_m."
+            note: "Position initiale : la courbe part de son maximum, donc x(0) = $X_{m}$."
           - math: 'v(0) = -X_m\,\omega_0\sin\varphi = 0'
             note: "Contrôle : la vitesse initiale est bien nulle (sin 0 = 0), comme le veut un lâcher sans vitesse."
       - id: q4
@@ -92,7 +92,7 @@ exercises:
           Les trois déterminations précédentes ne sont pas des résultats isolés : ce sont exactement les trois constantes de la forme donnée $x(t) = X_m\cos(2\pi t/T_0 + \varphi)$. Écrire l'équation horaire, c'est simplement les y reporter — l'amplitude $X_m$, la pulsation $\omega_0 = 2\pi/T_0$, et la phase $\varphi$. Un dernier contrôle en $t = 0$ vérifie qu'on retombe sur le point de départ lu au graphe.
         steps:
           - math: 'x(t) = X_m\cos\left(\frac{2\pi}{T_0}t + \varphi\right) = 6{,}0\times10^{-2}\cos\left(4\pi t\right)\ \text{(m)}'
-            note: "On reporte X_m = 6,0×10⁻² m, T_0 = 0,5 s (soit une pulsation 4π rad/s) et φ = 0."
+            note: "On reporte $X_{m}$ = 6,0×10⁻² m, $T_{0}$ = 0,5 s (soit une pulsation 4π rad/s) et φ = 0."
           - math: 'x(0) = 6{,}0\times10^{-2}\cos 0 = 6{,}0\times10^{-2}\ \text{m}'
             note: "Contrôle final : à t = 0 on retrouve bien x = +6 cm, le maximum lu sur la courbe."
 
@@ -142,9 +142,9 @@ exercises:
           On identifie $X_m$ et $\varphi$ à partir des conditions initiales, comme au sujet — mais le lâcher est différent. Ici le solide part de l'écart maximal du côté **négatif**, $x(0) = -X_m$, sans vitesse. Donc $\varphi = \pi$, et non $\varphi = 0$ comme au sujet 2018, où le départ était du côté positif. L'amplitude $X_m$, elle, reste positive : c'est la phase qui porte le signe du départ.
         steps:
           - math: 'x(0) = X_m\cos\varphi = -X_m \implies \cos\varphi = -1 \implies \varphi = \pi\ \text{rad}'
-            note: "Départ du côté négatif : x(0) = -X_m, d'où φ = π (au sujet, le départ était positif et φ = 0)."
+            note: "Départ du côté négatif : x(0) = -$X_{m}$, d'où φ = π (au sujet, le départ était positif et φ = 0)."
           - math: 'x(t) = X_m\cos(\omega_0 t + \varphi) = 5{,}0\times10^{-2}\cos(5\pi t + \pi)\ \text{(m)}'
-            note: "On reporte X_m = 5,0×10⁻² m, ω₀ = 5π rad/s et φ = π."
+            note: "On reporte $X_{m}$ = 5,0×10⁻² m, ω₀ = 5π rad/s et φ = π."
       - id: q4
         stem: |-
           On refait l'expérience en ajoutant un léger frottement fluide. Le dispositif indique que l'intervalle entre deux passages successifs par l'écart maximal du même côté reste voisin de $0{,}40\ \text{s}$, mais que cet écart maximal diminue à chaque aller-retour. Quel régime observe-t-on ? Justifier.

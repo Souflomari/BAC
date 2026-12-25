@@ -66,7 +66,7 @@ exercises:
           - math: '\lambda_{0j} = \dfrac{c}{\nu_j} \implies \nu_j = \dfrac{c}{\lambda_{0j}}'
             note: "On part de λ = c/ν dans le vide, puis on isole la fréquence."
           - math: '\nu_j = \dfrac{3\times10^{8}}{589\times10^{-9}} \approx 5{,}09\times10^{14}\ \text{Hz}'
-            note: "Application numérique : λ_0j = 589 nm convertie en mètres."
+            note: "Application numérique : $λ_{0j}$ = 589 nm convertie en mètres."
       - id: q3
         stem: |-
           **(0,5 pt)** Calculer les célérités $v_j$ et $v_r$ des radiations jaune et rouge **dans le prisme**.
@@ -74,9 +74,9 @@ exercises:
           À l'intérieur du prisme, chaque radiation garde sa fréquence (invariante) mais possède une longueur d'onde propre au milieu ($\lambda_j$ et $\lambda_r$, toutes deux données). La célérité dans le prisme se retrouve alors directement par $v = \lambda\,\nu$, en prenant pour chaque couleur la longueur d'onde **dans le prisme** et la fréquence correspondante. Pour le rouge, $\nu_r$ est donnée ; pour le jaune, on réutilise $\nu_j$ calculée à la question précédente.
         steps:
           - math: 'v_j = \lambda_j\,\nu_j = 355\times10^{-9}\times 5{,}09\times10^{14} \approx 1{,}81\times10^{8}\ \text{m.s}^{-1}'
-            note: "On prend λ_j (dans le prisme) et ν_j (question 2)."
+            note: "On prend $λ_{j}$ (dans le prisme) et $ν_{j}$ (question 2)."
           - math: 'v_r = \lambda_r\,\nu_r = 474\times10^{-9}\times 3{,}91\times10^{14} \approx 1{,}85\times10^{8}\ \text{m.s}^{-1}'
-            note: "On prend λ_r (dans le prisme) et ν_r (donnée)."
+            note: "On prend $λ_{r}$ (dans le prisme) et $ν_{r}$ (donnée)."
       - id: q4
         stem: |-
           **(0,25 pt)** Quelle propriété du prisme est mise en évidence par les résultats de la question précédente ?
@@ -112,7 +112,7 @@ exercises:
           - math: 'L_i = \dfrac{2\lambda D_i}{d} \implies d = \dfrac{2\lambda D_i}{L_i}'
             note: "Même loi que pour la fente, avec le diamètre d à la place de a ; on isole d."
           - math: 'd = \dfrac{2\times 600\times10^{-9}\times 2}{3\times10^{-2}} = 8\times10^{-5}\ \text{m} = 80\ \mu\text{m} = 0{,}08\ \text{mm}'
-            note: "Application numérique : λ = 600 nm, D_i = 2 m, L_i = 3 cm = 0,03 m."
+            note: "Application numérique : λ = 600 nm, $D_{i}$ = 2 m, $L_{i}$ = 3 cm = 0,03 m."
 
   # ── r-variation — fresh anti-memorisation twin (NOT a real sujet) ────────
   # Same deep skills as r-bac (fréquence invariante, v = c/n, λ = λ0/n,
@@ -141,7 +141,7 @@ exercises:
           C'est la démarche de la partie 3 du sujet, mais menée à l'endroit : au lieu de lire une pente sur un graphe, on applique directement $\theta = \lambda_0/a$ puis $L = 2\lambda_0 D/a$. Reconnaître que la longueur d'onde à utiliser est $\lambda_0$ (celle dans l'air/le vide, là où se fait la diffraction), et convertir $\lambda_0$ et $a$ en mètres avant de diviser, est tout l'enjeu.
         steps:
           - math: '\theta = \dfrac{\lambda_0}{a} = \dfrac{532\times10^{-9}}{0{,}10\times10^{-3}} \approx 5{,}3\times10^{-3}\ \text{rad}'
-            note: "λ_0 = 532 nm et a = 0,10 mm, tous deux convertis en mètres."
+            note: "$λ_{0}$ = 532 nm et a = 0,10 mm, tous deux convertis en mètres."
           - math: 'L = \dfrac{2\lambda_0 D}{a} = 2\times 5{,}3\times10^{-3}\times 2{,}0 \approx 2{,}1\times10^{-2}\ \text{m} = 2{,}1\ \text{cm}'
             note: "L = 2Dθ : la tache centrale mesure environ 2,1 cm de large."
       - id: q2
@@ -169,7 +169,7 @@ exercises:
           Un cheveu diffracte comme une fente de même largeur : on réutilise $L = \dfrac{2\lambda_0 D}{a}$ en remplaçant $a$ par le diamètre $d$, puis on isole $d = \dfrac{2\lambda_0 D_i}{L_i}$. Même geste que la question 7 du sujet, avec d'autres nombres.
         steps:
           - math: 'd = \dfrac{2\lambda_0 D_i}{L_i} = \dfrac{2\times 532\times10^{-9}\times 2{,}0}{2{,}7\times10^{-2}} \approx 7{,}9\times10^{-5}\ \text{m}'
-            note: "λ_0 = 532 nm, D_i = 2,0 m, L_i = 2,7 cm = 0,027 m."
+            note: "$λ_{0}$ = 532 nm, $D_{i}$ = 2,0 m, $L_{i}$ = 2,7 cm = 0,027 m."
           - math: 'd \approx 79\ \mu\text{m} \approx 0{,}08\ \text{mm}'
             note: "Ordre de grandeur réaliste pour un cheveu humain."
       - id: q5

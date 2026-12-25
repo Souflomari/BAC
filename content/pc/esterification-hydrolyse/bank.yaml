@@ -157,9 +157,9 @@ entries:
           Le rendement rapporte l'ester réellement obtenu à celui qu'aurait donné une réaction **totale** : $r = \dfrac{n_E}{n_{max}}$ — le même geste qu'au chapitre 4, où $\tau$ rapporte l'avancement réel à l'avancement maximal. Il faut donc d'abord $n_{max}$. Le mélange est équimolaire et tous les coefficients stoechiométriques valent $1$ : si la réaction était totale, acide et alcool s'épuiseraient exactement ensemble, donc $x_{max} = n_0$ et l'ester maximal $n_{max} = x_{max} = n_0$. Il ne reste qu'à rapporter l'ester réellement formé à ce maximum.
         steps:
           - math: 'x_{max} = n_0 = 10^{-3}\ \text{mol} \implies n_{max} = x_{max} = 10^{-3}\ \text{mol}'
-            note: "Mélange équimolaire, coefficients tous égaux à 1 : les deux réactifs s'épuiseraient en même temps si la réaction était totale, donc l'ester maximal vaut n0."
+            note: "Mélange équimolaire, coefficients tous égaux à 1 : les deux réactifs s'épuiseraient en même temps si la réaction était totale, donc l'ester maximal vaut n₀."
           - math: 'r = \frac{n_E}{n_{max}} = \frac{6\times10^{-4}}{10^{-3}}'
-            note: "On rapporte l'ester réellement formé (6e-4 mol) à l'ester maximal possible (1e-3 mol)."
+            note: "On rapporte l'ester réellement formé (6 × 10⁻⁴ mol) à l'ester maximal possible (1 × 10⁻³ mol)."
           - math: '\boxed{r = 0{,}60 = 60\ \%}'
             note: "r < 1 confirme le trait 'limitée' de la question 1 : la réaction n'a pas épuisé les réactifs, l'hydrolyse inverse a toujours été présente."
 
@@ -242,7 +242,7 @@ entries:
           - math: 'x_{eq} = n_0 - n_{a,eq} = 0{,}90-0{,}30'
             note: "Avancement à l'équilibre, par différence avec la quantité initiale."
           - math: '\boxed{x_{eq} = 0{,}60\ \text{mol}}'
-            note: "Donc n(ester)_eq = n(eau)_eq = 0,60 mol : c'est la composition complète du mélange à l'équilibre."
+            note: "Donc n(ester) = n(eau) = 0,60 mol : c'est la composition complète du mélange à l'équilibre."
       - id: q4
         numero: "3-4"
         stem: |-
@@ -251,11 +251,11 @@ entries:
           Le temps de demi-réaction $t_{1/2}$ est défini au chapitre 5 de la notion « Suivi temporel d'une transformation — vitesse de réaction » : c'est l'instant où l'avancement atteint la moitié de sa valeur à l'équilibre. Ici $x_{eq}=0{,}60$ mol (question précédente), donc $t_{1/2}$ est l'instant où $x=0{,}30$ mol, c'est-à-dire où $n_a = n_0 - 0{,}30 = 0{,}60$ mol. Il reste à repérer, sur la courbe $C_2$, l'instant où elle croise cette valeur — une lecture graphique.
         steps:
           - math: 'n_a(t_{1/2}) = n_0 - \frac{x_{eq}}{2} = 0{,}90 - 0{,}30'
-            note: "Définition du temps de demi-réaction : l'instant où l'avancement vaut la moitié de x_eq."
+            note: "Définition du temps de demi-réaction : l'instant où l'avancement vaut la moitié de $x_{\\mathrm{eq}}$."
           - math: '\boxed{n_a(t_{1/2}) = 0{,}60\ \text{mol}}'
             note: "Valeur à repérer sur l'axe des ordonnées."
           - math: '\boxed{t_{1/2} \approx 3{,}5\ \text{h}}'
-            note: "Lecture graphique : instant où la courbe C2 croise n_a = 0,60 mol."
+            note: "Lecture graphique : instant où la courbe C2 croise $n_{a}$ = 0,60 mol."
       - id: q5
         numero: "3-5"
         stem: |-
@@ -268,7 +268,7 @@ entries:
           - math: 'r = \frac{x_{eq}}{x_{max}} = \frac{0{,}60}{0{,}90}'
             note: "On rapporte l'avancement à l'équilibre (lu au graphe, question 3) à l'avancement maximal."
           - math: '\boxed{r \approx 0{,}667 = 66{,}7\ \%}'
-            note: "Exactement le cas particulier K=4 du chapitre 4 (tau = 2/3) : cohérence confirmée par la question suivante, qui donne K=4."
+            note: "Exactement le cas particulier K=4 du chapitre 4 (τ = 2/3) : cohérence confirmée par la question suivante, qui donne K=4."
       - id: q6
         numero: "3-6"
         stem: |-
@@ -293,7 +293,7 @@ entries:
           - math: '\boxed{x_{total} \approx 0{,}631\ \text{mol}}'
             note: "Application numérique."
           - math: 'r_{nouveau} = \frac{x_{total}}{x_{max}} = \frac{0{,}631}{0{,}90}'
-            note: "Nouveau rendement, rapporté à x_max = 0,90 mol : l'alcool n'a jamais reçu d'ajout et reste le réactif limitant de tout le système — l'acide total disponible (0,9+0,1=1,0 mol) le dépasse désormais."
+            note: "Nouveau rendement, rapporté à $x_{\\mathrm{max}}$ = 0,90 mol : l'alcool n'a jamais reçu d'ajout et reste le réactif limitant de tout le système — l'acide total disponible (0,9+0,1=1,0 mol) le dépasse désormais."
           - math: '\boxed{r_{nouveau} \approx 0{,}701 = 70{,}1\ \%}'
             note: "Rendement amélioré par rapport aux 66,7 % de la question 5 : ajouter de l'acide en cours de route a bien déplacé l'équilibre, exactement le premier geste du chapitre 6."
 
@@ -606,7 +606,7 @@ entries:
           - math: 'n(\text{acide}) = \frac{2{,}44}{122} = 2{,}00\times10^{-2}\ \text{mol}'
             note: "Quantité de matière d'acide benzoïque, depuis la masse donnée."
           - math: 'm(\text{éthanol}) = \rho\times V_{a\ell} = 0{,}78\times10 = 7{,}8\ \text{g}'
-            note: "Masse d'éthanol, avec la valeur utilisable de rho (0,78 g/mL, et non g/L comme imprimé)."
+            note: "Masse d'éthanol, avec la valeur utilisable de ρ (0,78 g/mL, et non g/L comme imprimé)."
           - math: 'n(\text{éthanol}) = \frac{7{,}8}{46} \approx 0{,}1696\ \text{mol}'
             note: "Quantité de matière d'éthanol : très supérieure à celle de l'acide, donc éthanol en excès."
           - math: 'n(\text{éthanol}) \gg n(\text{acide}) \implies \text{acide benzoïque = réactif limitant}'
@@ -738,9 +738,9 @@ entries:
           **Le piège de cette question.** Chercher la moitié de $n_0 = 0{,}3\ \text{mol}$ sur les DEUX courbes : ça marche pour la courbe (2), qui plafonne bien à $0{,}3$, mais donnerait une lecture fausse sur la courbe (1), dont le plateau réel ($0{,}20\ \text{mol}$) est inférieur à $n_0$ — exactement la trace visible d'une réaction limitée, objet de la question suivante.
         steps:
           - math: 't_{1/2}(1) : x(t_{1/2}) = 0{,}20/2 = 0{,}10\ \text{mol} \implies t_{1/2} \approx 8\ \text{min}'
-            note: "Plateau réellement atteint par la courbe (1), pas n0 = 0,3 mol."
+            note: "Plateau réellement atteint par la courbe (1), pas n₀ = 0,3 mol."
           - math: 't_{1/2}(2) : x(t_{1/2}) = 0{,}30/2 = 0{,}15\ \text{mol} \implies t_{1/2} \approx 2\ \text{min}'
-            note: "La courbe (2) plafonne bien près de n0 = 0,3 mol."
+            note: "La courbe (2) plafonne bien près de n₀ = 0,3 mol."
           - math: '\boxed{t_{1/2}(2) < t_{1/2}(1) : \text{la deuxième expérience (anhydride) est la plus rapide}}'
             note: "Un temps de demi-réaction plus petit signifie un état final atteint plus vite (chapitre 5, Suivi temporel)."
       - id: q3
@@ -759,9 +759,9 @@ entries:
           **Le piège de cette question.** Diviser par $n_0$ commun, ce qui est correct ici, MAIS sans revérifier que les deux plateaux $x_f$ ont bien été relus sur CHAQUE courbe séparément (question 2.2) : une erreur de lecture de plateau se propage directement dans $\tau_f$, et c'est exactement ce qu'une réaction totale ($\tau_f \to 1$) contre une réaction limitée ($\tau_f < 1$) permet de trancher sans ambiguïté sur ce sujet.
         steps:
           - math: '\tau_f(1) = \frac{x_f(1)}{n_0} = \frac{0{,}20}{0{,}30} \approx 0{,}67'
-            note: "Estérification (première expérience) : proche de 2/3, le cas canonique du chapitre 4 (K=4, même n0)."
+            note: "Estérification (première expérience) : proche de 2/3, le cas canonique du chapitre 4 (K=4, même n₀)."
           - math: '\tau_f(2) = \frac{x_f(2)}{n_0} = \frac{0{,}30}{0{,}30} \approx 1{,}0'
-            note: "Anhydride (deuxième expérience) : plateau confondu avec n0 = 0,3 mol."
+            note: "Anhydride (deuxième expérience) : plateau confondu avec n₀ = 0,3 mol."
           - math: '\boxed{\tau_f(2) \approx 1 \implies \text{réaction de l’anhydride TOTALE} \qquad \tau_f(1) \approx 0{,}67 \implies \text{estérification LIMITÉE}}'
             note: "Conclusion demandée par l'énoncé."
       - id: q4
@@ -782,7 +782,7 @@ entries:
           **Le piège de cette question.** Écrire une double flèche $\rightleftharpoons$ par réflexe, comme pour l'estérification classique des chapitres 2 à 3 : la réaction d'un anhydride d'acide est TOTALE, une seule flèche $\longrightarrow$ — c'est précisément ce que la question 2.3 vient d'établir par le calcul ($\tau_f(2) \approx 1$), et l'équation doit le refléter.
         steps:
           - math: '(\text{C}_3\text{H}_7\text{CO})_2\text{O} + \text{C}_2\text{H}_5-\text{OH} \longrightarrow \text{C}_3\text{H}_7-\text{COO}-\text{C}_2\text{H}_5 + \text{C}_3\text{H}_7\text{COOH}'
-            note: "Réaction TOTALE (une seule flèche) : anhydride + alcool -> ester + acide carboxylique (chapitre 2, notion Contrôle par un réactif ou par catalyse)."
+            note: "Réaction TOTALE (une seule flèche) : anhydride + alcool → ester + acide carboxylique (chapitre 2, notion Contrôle par un réactif ou par catalyse)."
 
   # ── bk-2015-r-x1b — 2015 R, Exercice 1 (Deuxième partie) : synthèse de la phéromone (P) ──
   #
@@ -1248,7 +1248,7 @@ entries:
           - math: 'v = \frac{0{,}645\times10^{-3}}{25\times10^{-3}}'
             note: "Division de la pente par le volume."
           - math: '\boxed{v \approx 2{,}6\times10^{-2}\ \text{mol.L}^{-1}.\text{min}^{-1}}'
-            note: "Tolérance : toute valeur entre 2,6 et 2,8 x 10^-2 est juste (voir le raisonnement : la droite (T) n'est pas exactement la tangente de la courbe)."
+            note: "Tolérance : toute valeur entre 2,6 et 2,8 x 10⁻² est juste (voir le raisonnement : la droite (T) n'est pas exactement la tangente de la courbe)."
       - id: q5
         stem: |-
           **2-5-** (0,5 pt) Déterminer la constante d'équilibre $K$ associée à cette réaction.
@@ -1283,7 +1283,7 @@ entries:
           - math: 'K = \frac{x_{eq}^2}{(n_0 - x_{eq})^2}'
             note: "Deux espèces au numérateur, deux au dénominateur, même volume : les V se simplifient, on calcule en quantités de matière."
           - math: 'K = \left(\frac{67}{33}\right)^2 = (2{,}0303)^2'
-            note: "x_eq = 67 mmol lu au plateau (question 2-3), n0 - x_eq = 33 mmol."
+            note: "$x_{\\mathrm{eq}}$ = 67 mmol lu au plateau (question 2-3), n₀ - $x_{\\mathrm{eq}}$ = 33 mmol."
           - math: '\boxed{K \approx 4{,}1}'
             note: "Le K canonique de l'estérification équimolaire (chapitre 4). Le plateau dessine a 67,0 mmol donne 4,12 ; un plateau a 66,67 donnerait exactement 4,00."
       - id: q6

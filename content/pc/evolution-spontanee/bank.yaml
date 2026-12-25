@@ -119,6 +119,6 @@ entries:
           - math: 'Q_{\max} = I\,\Delta t_{\max}'
             note: "Le courant constant I débite une quantité d'électricité proportionnelle à la durée."
           - math: '\boxed{\Delta t_{\max} = \frac{2\,[\text{Cu}^{2+}]_i\,V\,\mathcal{F}}{I}}'
-            note: "On isole Δt_max en égalant les deux expressions de Q."
+            note: "On isole Δ$t_{\\mathrm{max}}$ en égalant les deux expressions de Q."
           - math: '\Delta t_{\max} = \frac{2\times 1{,}0\times10^{-2}\times 0{,}200\times 9{,}65\times10^{4}}{75\times10^{-3}} \approx 5{,}1\times10^{3}\ \text{s}'
-            note: "Application numérique : [Cu2+]i = 1,0e-2 mol/L, V = 200 mL = 0,200 L, F = 9,65e4 C/mol, I = 75 mA = 75e-3 A. Soit environ 1 h 26 min."
+            note: "Application numérique : [Cu2+]i = 1,0 × 10⁻² mol/L, V = 200 mL = 0,200 L, F = 9,65 × 10⁴ C/mol, I = 75 mA = 75 × 10⁻³ A. Soit environ 1 h 26 min."

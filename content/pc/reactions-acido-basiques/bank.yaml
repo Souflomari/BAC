@@ -201,11 +201,11 @@ entries:
           Le taux d'avancement final compare l'avancement réellement atteint à celui d'une réaction supposée totale : $\tau = y_f / y_{max}$. Comme le volume est constant, cela revient à comparer les concentrations : l'avancement final se lit sur $[\text{H}_3\text{O}^+]_{eq}$, tandis qu'une conversion **totale** de l'acide donnerait $[\text{H}_3\text{O}^+]_{max} = C$. On tire $[\text{H}_3\text{O}^+]$ de la question précédente, puis on divise par $C$. Pour l'application numérique, $C = 10^{-3}\ \text{mol/L} = 1\ \text{mol·m}^{-3}$ (cohérence avec des $\lambda$ en $\text{S·m}^2\text{·mol}^{-1}$ et $\sigma$ en $\text{S/m}$).
         steps:
           - math: '[\text{H}_3\text{O}^+]_{eq} = \dfrac{\sigma}{\lambda_1 + \lambda_2}'
-            note: "On isole [H3O+] dans l'expression de sigma."
+            note: "On isole [H₃O⁺] dans l'expression de σ."
           - math: '\tau = \dfrac{[\text{H}_3\text{O}^+]_{eq}}{C} = \dfrac{\sigma}{C(\lambda_1 + \lambda_2)}'
-            note: "tau = avancement final / avancement maximal ; le maximal correspond à [H3O+] = C."
+            note: "τ = avancement final / avancement maximal ; le maximal correspond à [H₃O⁺] = C."
           - math: '\tau = \dfrac{8{,}6 \times 10^{-3}}{1 \times \left(35 \times 10^{-3} + 3{,}23 \times 10^{-3}\right)} \approx 0{,}22'
-            note: "Application numérique avec C = 1 mol/m^3 : tau vaut environ 0,22, soit 22 %."
+            note: "Application numérique avec C = 1 mol/m³ : τ vaut environ 0,22, soit 22 %."
       - id: q5
         numero: "4"
         stem: |-
@@ -214,7 +214,7 @@ entries:
           On exprime chaque concentration d'équilibre avec $\tau$. Chaque acide ayant réagi donne un $\text{C}_6\text{H}_5\text{COO}^-$ et un $\text{H}_3\text{O}^+$, donc $[\text{C}_6\text{H}_5\text{COO}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq} = \tau C$ ; il reste $[\text{C}_6\text{H}_5\text{COOH}]_{eq} = C(1-\tau)$ d'acide non dissocié. On reporte dans le quotient de réaction associé à l'équation de la question 1, qui à l'équilibre vaut $K$.
         steps:
           - math: 'K = \dfrac{[\text{C}_6\text{H}_5\text{COO}^-]_{eq}\,[\text{H}_3\text{O}^+]_{eq}}{[\text{C}_6\text{H}_5\text{COOH}]_{eq}} = \dfrac{(\tau C)(\tau C)}{C(1-\tau)}'
-            note: "Concentrations d'équilibre écrites avec tau : produits = tau*C, acide restant = C(1 - tau)."
+            note: "Concentrations d'équilibre écrites avec τ : produits = τ × C, acide restant = C(1 - τ)."
           - math: 'K = \dfrac{C\,\tau^{2}}{1-\tau}'
             note: "Le C au numérateur se simplifie une fois."
       - id: q6
@@ -231,7 +231,7 @@ entries:
           Puisque $K = K_A$, on calcule d'abord $K$ avec l'expression de la question 5 et la valeur de $\tau$, puis on passe au $pK_A = -\log K_A$. La valeur obtenue, proche de $4{,}2$, est la signature de l'acide benzoïque.
         steps:
           - math: 'K_A = K = \dfrac{C\,\tau^{2}}{1-\tau} = \dfrac{10^{-3} \times (0{,}225)^{2}}{1 - 0{,}225} \approx 6{,}5 \times 10^{-5}'
-            note: "Application numérique avec C = 10^-3 mol/L et la valeur non arrondie tau = 0,225 ; avec l'arrondi 0,22 on trouverait 6,2.10^-5, et le même pKA de 4,2."
+            note: "Application numérique avec C = 10⁻³ mol/L et la valeur non arrondie τ = 0,225 ; avec l'arrondi 0,22 on trouverait 6,2.10⁻⁵, et le même pKA de 4,2."
           - math: 'pK_A = -\log K_A = -\log\left(6{,}5 \times 10^{-5}\right) \approx 4{,}2'
             note: "Valeur attendue pour le couple de l'acide benzoïque."
       - id: q8
@@ -307,9 +307,9 @@ entries:
           On isole $C_b$ dans la relation d'équivalence, en lisant $V_{aE} \approx 15\ \text{mL}$ au milieu du saut. Puis on remonte à la solution commerciale : $S_b$ a été obtenue en diluant $S_0$ **100 fois**, donc la concentration a été divisée par $100$ — pour retrouver $C_0$, on multiplie par $100$.
         steps:
           - math: 'C_b = \dfrac{C_a\,V_{aE}}{V_b} = \dfrac{10^{-2} \times 15}{15} = 10^{-2}\ \text{mol/L}'
-            note: "VaE = 15 mL lu au saut, Vb = 15 mL, Ca = 10^-2 mol/L."
+            note: "VaE = 15 mL lu au saut, Vb = 15 mL, Ca = 10⁻² mol/L."
           - math: 'C_0 = 100 \times C_b = 100 \times 10^{-2} = 1\ \text{mol/L}'
-            note: "Sb est S0 diluée 100 fois : on multiplie par 100 pour remonter à C0."
+            note: "Sb est S₀ diluée 100 fois : on multiplie par 100 pour remonter à C₀."
       - id: q4
         stem: |-
           **(0,5 pt)** Choisir, parmi les indicateurs colorés suivants, l'indicateur adéquat pour réaliser ce dosage. Justifier votre réponse.
@@ -339,7 +339,7 @@ entries:
           - math: '[\text{H}_3\text{O}^+] = 10^{-\text{pH}} = 10^{-10{,}6}\ \text{mol/L}'
             note: "Définition du pH."
           - math: '[\text{HO}^-] = \dfrac{K_e}{[\text{H}_3\text{O}^+]} = 10^{\,\text{pH} - 14} = 10^{-3{,}4} \approx 4{,}0 \times 10^{-4}\ \text{mol/L}'
-            note: "Produit ionique de l'eau : Ke = [H3O+][HO-] = 10^-14."
+            note: "Produit ionique de l'eau : Ke = [H₃O⁺][HO-] = 10⁻¹⁴."
       - id: q7
         stem: |-
           **(0,5 pt)** Calculer le taux d'avancement final $\tau$ de cette réaction.
@@ -347,7 +347,7 @@ entries:
           Le taux d'avancement final compare l'avancement atteint à celui d'une réaction totale : $\tau = y_f / y_{max}$. Chaque $\text{NH}_3$ ayant réagi produit un $\text{HO}^-$, donc l'avancement final se lit sur $[\text{HO}^-]$ ; une conversion totale donnerait $[\text{HO}^-]_{max} = C_b$. On divise donc $[\text{HO}^-]$ par $C_b$.
         steps:
           - math: '\tau = \dfrac{[\text{HO}^-]}{C_b} = \dfrac{4{,}0 \times 10^{-4}}{10^{-2}} = 4{,}0 \times 10^{-2}'
-            note: "tau vaut environ 0,04, soit 4 % : la base est faiblement dissociée."
+            note: "τ vaut environ 0,04, soit 4 % : la base est faiblement dissociée."
       - id: q8
         stem: |-
           **(0,5 pt)** Vérifier que le quotient de la réaction à l'équilibre est : $Q_{r,\text{éq}} = 1{,}65 \cdot 10^{-5}$.
@@ -355,9 +355,9 @@ entries:
           On dresse les concentrations d'équilibre avec $\tau$ : chaque $\text{NH}_3$ transformé donne un $\text{NH}_4^+$ et un $\text{HO}^-$, donc $[\text{NH}_4^+]_{eq} = [\text{HO}^-]_{eq} = \tau C_b$, et il reste $[\text{NH}_3]_{eq} = C_b(1-\tau)$. On reporte dans le quotient associé à l'équation de la question 5 (l'eau, solvant, n'y figure pas).
         steps:
           - math: 'Q_{r,\text{éq}} = \dfrac{[\text{NH}_4^+]_{eq}\,[\text{HO}^-]_{eq}}{[\text{NH}_3]_{eq}} = \dfrac{(\tau C_b)(\tau C_b)}{C_b(1-\tau)} = \dfrac{C_b\,\tau^{2}}{1-\tau}'
-            note: "Concentrations d'équilibre écrites avec tau."
+            note: "Concentrations d'équilibre écrites avec τ."
           - math: 'Q_{r,\text{éq}} = \dfrac{10^{-2} \times \left(3{,}98 \times 10^{-2}\right)^{2}}{1 - 3{,}98 \times 10^{-2}} \approx 1{,}65 \times 10^{-5}'
-            note: "Application numérique : Cb = 10^-2 mol/L et la valeur non arrondie tau = 0,0398 ; l'arrondi 0,040 donnerait 1,67.10^-5."
+            note: "Application numérique : Cb = 10⁻² mol/L et la valeur non arrondie τ = 0,0398 ; l'arrondi 0,040 donnerait 1,67.10⁻⁵."
       - id: q9
         stem: |-
           **(0,5 pt)** En déduire la valeur du $pK_A$ du couple $\text{NH}_4^+/\text{NH}_3$.
@@ -456,7 +456,7 @@ entries:
           - math: '[\text{H}_3\text{O}^+]_{eq} = 10^{-\text{pH}} = 10^{-2{,}88} \approx 1{,}32 \times 10^{-3}\ \text{mol/L}'
             note: "Concentration effective en ions oxonium, tirée du pH."
           - math: '\tau = \dfrac{[\text{H}_3\text{O}^+]_{eq}}{C_a} = \dfrac{1{,}32 \times 10^{-3}}{0{,}1} \approx 1{,}32 \times 10^{-2} = 1{,}32\ \%'
-            note: "tau = avancement final / avancement maximal ; le maximal correspond à [H3O+] = Ca."
+            note: "τ = avancement final / avancement maximal ; le maximal correspond à [H₃O⁺] = Ca."
       - id: q6
         stem: |-
           **(0,75 pt)** Déterminer l'expression du quotient de la réaction $Q_{r,\text{éq}}$ à l'équilibre en fonction de $C_a$ et $\tau$. Vérifier que sa valeur est : $Q_{r,\text{éq}} \approx 1{,}77 \cdot 10^{-5}$.
@@ -464,9 +464,9 @@ entries:
           On écrit les concentrations d'équilibre avec $\tau$ : chaque acide dissocié donne un $\text{A}^-$ et un $\text{H}_3\text{O}^+$, donc $[\text{A}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq} = \tau C_a$, et il reste $[\text{AH}]_{eq} = C_a(1-\tau)$. On reporte dans le quotient associé à l'équation de la question 4.
         steps:
           - math: 'Q_{r,\text{éq}} = \dfrac{[\text{A}^-]_{eq}\,[\text{H}_3\text{O}^+]_{eq}}{[\text{AH}]_{eq}} = \dfrac{(\tau C_a)(\tau C_a)}{C_a(1-\tau)} = \dfrac{C_a\,\tau^{2}}{1-\tau}'
-            note: "Concentrations d'équilibre écrites avec tau."
+            note: "Concentrations d'équilibre écrites avec τ."
           - math: 'Q_{r,\text{éq}} = \dfrac{0{,}1 \times \left(1{,}32 \times 10^{-2}\right)^{2}}{1 - 1{,}32 \times 10^{-2}} \approx 1{,}77 \times 10^{-5}'
-            note: "Application numérique : Ca = 0,1 mol/L et tau = 1,32 %."
+            note: "Application numérique : Ca = 0,1 mol/L et τ = 1,32 %."
       - id: q7
         stem: |-
           **(0,5 pt)** Identifier l'acide carboxylique $\text{AH}$ étudié en vous aidant du tableau des valeurs de $pK_A$ des couples acide/base ci-dessous. Justifier votre réponse.
@@ -944,7 +944,7 @@ entries:
           - math: 'C_A\,V_A = C_B\,V_{BE}'
             note: "Relation d'équivalence : égalité des quantités de matière (chapitre 10)."
           - math: 'C_A = \dfrac{C_B\,V_{BE}}{V_A} = \dfrac{3\times10^{-2} \times 10{,}0}{15} = 2{,}0\times10^{-2}\ \text{mol/L}'
-            note: "VBE = 10,0 mL lu au saut (question précédente), VA = 15 mL, CB = 3.10^-2 mol/L."
+            note: "VBE = 10,0 mL lu au saut (question précédente), VA = 15 mL, CB = 3.10⁻² mol/L."
       - id: q4
         stem: |-
           **(0,5 pt)** Choisir, en justifiant la réponse, l'indicateur coloré adéquat pour repérer l'équivalence.
@@ -957,7 +957,7 @@ entries:
           Repère d'abord où tombe ce volume : $V_B = 10\ \text{mL}$ est exactement le $V_{BE}$ trouvé à la question 2 — ce n'est donc pas un volume quelconque avant l'équivalence, c'est l'équivalence elle-même. On ne peut pas ici compter les quantités de matière comme si l'acide était encore massivement en excès : à ce volume précis, le pH connu est celui de l'équivalence, $\text{pH}_E = 8{,}0$. Le bon outil est la relation pH/$pK_A$ du chapitre 6, valable en tout point de la courbe : $\dfrac{[A^-]}{[AH]} = 10^{\text{pH}-pK_A}$. Le $K_A$ étant donné, $K_A = 10^{-3{,}9}$, donc $pK_A = 3{,}9$.
         steps:
           - math: '\dfrac{[A^-]}{[AH]} = 10^{\text{pH}-pK_A} = 10^{8{,}0-3{,}9} = 10^{4{,}1} \approx 1{,}3\times10^{4}'
-            note: "On évalue la formule du chapitre 6 au pH de l'équivalence, pHE = 8,0, avec pKA = 3,9 (KA = 10^-3,9 donne directement pKA)."
+            note: "On évalue la formule du chapitre 6 au pH de l'équivalence, pHE = 8,0, avec pKA = 3,9 (KA = 10⁻³,9 donne directement pKA)."
           - math: '\dfrac{[A^-]}{[AH]} \approx 1{,}3\times10^{4} \gg 1 \implies A^- \text{ prédomine très largement}'
             note: "Rapport très supérieur à 1 (chapitre 6) : la base conjuguée A- écrase l'acide AH, ce qui est attendu puisqu'on est à l'équivalence, où tout AH a été quasiment converti."
 
@@ -1020,7 +1020,7 @@ entries:
           - math: '[\text{H}_3\text{O}^+]_{eq} = 10^{-\text{pH}} = 10^{-3{,}1} \approx 7{,}9\times10^{-4}\ \text{mol/L}'
             note: "Concentration effective en ions oxonium, tirée du pH."
           - math: '\tau = \dfrac{[\text{H}_3\text{O}^+]_{eq}}{C_a} = \dfrac{7{,}9\times10^{-4}}{5\times10^{-2}} \approx 1{,}6\times10^{-2} = 1{,}6\ \%'
-            note: "tau = avancement final / avancement maximal (chapitre 7) ; le maximal correspond a [H3O+] = Ca. Tau très petit (1,6 %) : conclusion, l'acide propanoïque est un acide faible, très peu dissocie."
+            note: "τ = avancement final / avancement maximal (chapitre 7) ; le maximal correspond a [H₃O⁺] = Ca. Tau très petit (1,6 %) : conclusion, l'acide propanoïque est un acide faible, très peu dissocie."
       - id: q3
         numero: "1-3"
         stem: |-
@@ -1029,9 +1029,9 @@ entries:
           On reconstitue les concentrations à l'équilibre depuis le pH et $C_a$ (chapitre 5) : chaque acide dissocié forme un $\text{C}_2\text{H}_5\text{COO}^-$ et un $\text{H}_3\text{O}^+$ en quantités égales, donc $[\text{C}_2\text{H}_5\text{COO}^-]_{eq} \approx [\text{H}_3\text{O}^+]_{eq}$ ; il reste $[\text{C}_2\text{H}_5\text{COOH}]_{eq} \approx C_a - [\text{H}_3\text{O}^+]_{eq}$ de l'acide non dissocié. On reporte dans le quotient associé à l'équation de la question 1.
         steps:
           - math: 'Q_{r,\text{éq}} = \dfrac{[\text{C}_2\text{H}_5\text{COO}^-]_{eq}\,[\text{H}_3\text{O}^+_{(aq)}]_{\text{éq}}}{[\text{C}_2\text{H}_5\text{COOH}]_{eq}} = \dfrac{[\text{H}_3\text{O}^+_{(aq)}]_{\text{éq}}^{2}}{C_a - [\text{H}_3\text{O}^+_{(aq)}]_{\text{éq}}}'
-            note: "On remplace [C2H5COO-]eq par [H3O+]eq (produits formes a parts égales) et [C2H5COOH]eq par Ca - [H3O+]eq."
+            note: "On remplace [C2H5COO-]eq par [H₃O⁺]eq (produits formes a parts égales) et [C2H5COOH]eq par Ca - [H₃O⁺]eq."
           - math: 'Q_{r,\text{éq}} = \dfrac{\left(7{,}9\times10^{-4}\right)^{2}}{5\times10^{-2} - 7{,}9\times10^{-4}} \approx 1{,}28\times10^{-5}'
-            note: "Application numérique avec Ca = 5.10^-2 mol/L."
+            note: "Application numérique avec Ca = 5.10⁻² mol/L."
       - id: q4
         numero: "1-4"
         stem: |-
@@ -1075,7 +1075,7 @@ entries:
           À l'équivalence, la quantité d'acide initialement présente égale la quantité de base versée : $C_a V_a = C_b V_{bE}$ (chapitre 10).
         steps:
           - math: 'C_a = \dfrac{C_b\,V_{bE}}{V_a} = \dfrac{5\times10^{-2} \times 20{,}0}{20} = 5\times10^{-2}\ \text{mol/L}'
-            note: "VbE = 20,0 mL (question précédente), Va = 20 mL, Cb = 5.10^-2 mol/L : on retrouve exactement la valeur de Ca utilisée dans la sous-partie 1."
+            note: "VbE = 20,0 mL (question précédente), Va = 20 mL, Cb = 5.10⁻² mol/L : on retrouve exactement la valeur de Ca utilisée dans la sous-partie 1."
       - id: q8
         numero: "2-4"
         stem: |-
@@ -1086,9 +1086,9 @@ entries:
           $S_a$ est $S_0$ diluée $10$ fois (chapitre 7) : sa concentration a été divisée par $10$, donc on multiplie par $10$ pour retrouver $C_0$. On convertit ensuite cette concentration molaire en masse dissoute dans $1\ \text{L}$ via la masse molaire $M$.
         steps:
           - math: 'C_0 = 10 \times C_a = 10 \times 5\times10^{-2} = 0{,}5\ \text{mol/L}'
-            note: "Sa est S0 diluée 10 fois : on multiplie par 10 pour remonter a C0."
+            note: "Sa est S₀ diluée 10 fois : on multiplie par 10 pour remonter a C₀."
           - math: 'm = C_0 \times M = 0{,}5 \times 74 = 37\ \text{g}'
-            note: "Masse dissoute dans 1 L de S0 (concentration molaire fois masse molaire)."
+            note: "Masse dissoute dans 1 L de S₀ (concentration molaire fois masse molaire)."
       - id: q9
         numero: "2-5"
         stem: |-
@@ -1239,7 +1239,7 @@ entries:
           - math: '[\text{HO}^-]_{eq} = 10^{\,\text{pH}-14} = 10^{11{,}3-14} = 10^{-2{,}7} \approx 2{,}0\times10^{-3}\ \text{mol.L}^{-1}'
             note: "Produit ionique de l'eau (chapitre 4), appliqué à la mesure pH = 11,3."
           - math: '\tau = \dfrac{[\text{HO}^-]_{eq}}{C_b} = \dfrac{2{,}0\times10^{-3}}{1{,}0\times10^{-2}}'
-            note: "tau = avancement final / avancement maximal (état d'équilibre d'un système chimique, chapitre 3) ; le maximal correspond a [HO-] = Cb."
+            note: "τ = avancement final / avancement maximal (état d'équilibre d'un système chimique, chapitre 3) ; le maximal correspond a [HO-] = Cb."
           - math: '\boxed{\tau \approx 0{,}20 = 20\ \%}'
             note: "Loin de 1 : réaction limitée, la méthylamine est une base faible (chapitre 7) - à peu près un cinquième seulement de la base introduite a réagi."
       - id: q4
@@ -1251,11 +1251,11 @@ entries:
           Chaque méthylamine transformée donne un $\text{CH}_3\text{-NH}_3^+$ et un $\text{HO}^-$ en quantités égales (question 1-2), donc $[\text{CH}_3\text{-NH}_3^+]_{eq} = [\text{HO}^-]_{eq} = \tau C_b$ ; il reste $[\text{CH}_3\text{-NH}_2]_{eq} = C_b(1-\tau)$ de base non transformée. On reporte dans le quotient associé à l'équation de la question 1-2.
         steps:
           - math: 'Q_{r,\text{éq}} = \dfrac{[\text{CH}_3\text{-NH}_3^+]_{eq}\,[\text{HO}^-]_{eq}}{[\text{CH}_3\text{-NH}_2]_{eq}} = \dfrac{(\tau C_b)(\tau C_b)}{C_b(1-\tau)}'
-            note: "Concentrations d'équilibre écrites avec tau (état d'équilibre d'un système chimique, chapitre 3)."
+            note: "Concentrations d'équilibre écrites avec τ (état d'équilibre d'un système chimique, chapitre 3)."
           - math: '\boxed{Q_{r,\text{éq}} = \dfrac{C_b\,\tau^{2}}{1-\tau}}'
             note: "Le Cb au numérateur se simplifie une fois : c'est l'expression demandée."
           - math: 'Q_{r,\text{éq}} = \dfrac{1{,}0\times10^{-2}\times(0{,}20)^{2}}{1-0{,}20} = \dfrac{1{,}0\times10^{-2}\times0{,}04}{0{,}80}'
-            note: "Application numérique avec Cb = 1,0.10^-2 mol/L et tau = 0,20 (question 1-3)."
+            note: "Application numérique avec Cb = 1,0.10⁻² mol/L et τ = 0,20 (question 1-3)."
           - math: '\boxed{Q_{r,\text{éq}} \approx 5{,}0\times10^{-4}}'
             note: "Résultat du calcul ; un quotient de réaction s'écrit sans unité."
       - id: q5
@@ -1275,7 +1275,7 @@ entries:
           - math: '\boxed{K_A = \dfrac{K_e}{Q_{r,\text{éq}}}}'
             note: "Combinaison des deux réactions : leur somme est l'autoprotolyse de l'eau, de constante Ke (chapitre 4)."
           - math: 'K_A = \dfrac{10^{-14}}{5{,}0\times10^{-4}} \approx 2{,}0\times10^{-11}'
-            note: "Application numérique avec Qr,eq = 5,0.10^-4 (question 1-4)."
+            note: "Application numérique avec Qr,eq = 5,0.10⁻⁴ (question 1-4)."
           - math: 'pK_A = -\log K_A = -\log\left(2{,}0\times10^{-11}\right)'
             note: "Définition du pKA (chapitre 5)."
           - math: '\boxed{pK_A \approx 10{,}7}'
@@ -1317,7 +1317,7 @@ entries:
           - math: 'C_b\,V_b = C_a\,V_{aE}'
             note: "Relation d'équivalence (chapitre 10) : la quantité de base initiale égale la quantité d'acide versée."
           - math: 'C_b = \dfrac{C_a\,V_{aE}}{V_b} = \dfrac{1{,}0\times10^{-2}\times15{,}0}{15}'
-            note: "VaE = 15,0 mL (question 2-2), Vb = 15 mL, Ca = 1,0.10^-2 mol/L."
+            note: "VaE = 15,0 mL (question 2-2), Vb = 15 mL, Ca = 1,0.10⁻² mol/L."
           - math: '\boxed{C_b = 1{,}0\times10^{-2}\ \text{mol.L}^{-1}}'
             note: "Exactement la concentration préparée en section 1 : le dosage vient de la vérifier, comme l'énoncé l'annonçait."
       - id: q9
@@ -1456,7 +1456,7 @@ entries:
           Exactement la construction du chapitre 8 : on réarrange le quotient en un rapport par couple, chacun s'exprimant avec $K_{A1}$ ou $K_{A2}$ et $[\text{H}_3\text{O}^+]$, qui se simplifie dans le produit.
         steps:
           - math: 'Q_{r,\text{éq}} = \dfrac{[\text{CH}_3\text{COO}^-]_{eq}\,[\text{HCOOH}]_{eq}}{[\text{CH}_3\text{COOH}]_{eq}\,[\text{HCOO}^-]_{eq}} = \dfrac{K_{A1}}{[\text{H}_3\text{O}^+]} \times \dfrac{[\text{H}_3\text{O}^+]}{K_{A2}} = \dfrac{K_{A1}}{K_{A2}}'
-            note: "Même construction qu'au chapitre 8 : le rapport du couple 1 vaut KA1/[H3O+], celui du couple 2 vaut [H3O+]/KA2 ; [H3O+] se simplifie."
+            note: "Même construction qu'au chapitre 8 : le rapport du couple 1 vaut KA1/[H₃O⁺], celui du couple 2 vaut [H₃O⁺]/KA2 ; [H₃O⁺] se simplifie."
           - math: 'Q_{r,\text{éq}} = 10^{\,pK_{A2}-pK_{A1}} = 10^{\,3{,}75-4{,}79} = 10^{-1{,}04} \approx 9{,}1\times10^{-2}'
             note: "Application numérique avec pKA1 = 4,79 (donnée du S1) et pKA2 = 3,75."
       - id: q3
@@ -1467,7 +1467,7 @@ entries:
           Ce résultat dépasse ce qu'établit nommément le chapitre 8 — on le re-dérive ici depuis les seules définitions de $K_{A1}$ et $K_{A2}$ (chapitre 5), en s'appuyant sur la symétrie du tableau d'avancement du chapitre 8 (exemple travaillé 2) : comme $V_2 = V_1$ et $C_B = C_A$, les deux réactifs sont apportés en quantités égales, donc à l'équilibre autant de $\text{CH}_3\text{COOH}$ a disparu que de $\text{HCOO}^-$ (même avancement). Il en résulte $[\text{CH}_3\text{COOH}]_{eq} = [\text{HCOO}^-]_{eq}$ et $[\text{CH}_3\text{COO}^-]_{eq} = [\text{HCOOH}]_{eq}$ — deux égalités croisées entre les deux couples. On exprime alors $[\text{H}_3\text{O}^+]_{eq}$ de deux façons, une par couple, et on multiplie.
         steps:
           - math: '[\text{H}_3\text{O}^+]_{eq} = K_{A1}\dfrac{[\text{CH}_3\text{COOH}]_{eq}}{[\text{CH}_3\text{COO}^-]_{eq}} \qquad [\text{H}_3\text{O}^+]_{eq} = K_{A2}\dfrac{[\text{HCOOH}]_{eq}}{[\text{HCOO}^-]_{eq}}'
-            note: "Chaque KA (chapitre 5) isole une expression de [H3O+]eq, une par couple."
+            note: "Chaque KA (chapitre 5) isole une expression de [H₃O⁺]eq, une par couple."
           - math: '[\text{H}_3\text{O}^+]_{eq}^{2} = K_{A1}K_{A2}\dfrac{[\text{CH}_3\text{COOH}]_{eq}\,[\text{HCOOH}]_{eq}}{[\text{CH}_3\text{COO}^-]_{eq}\,[\text{HCOO}^-]_{eq}} = K_{A1}K_{A2}'
             note: "Le produit des deux égalités croisées simplifie exactement le rapport de concentrations à 1 (quantités initiales égales)."
           - math: '\text{pH} = \dfrac{pK_{A1}+pK_{A2}}{2} = \dfrac{4{,}79+3{,}75}{2} \approx 4{,}27'
@@ -1814,7 +1814,7 @@ entries:
           À l'équivalence, la quantité d'acide dans la prise d'essai égale la quantité de base versée : $C_A V_A = C_B V_{BE}$ (chapitre 10).
         steps:
           - math: 'C_A = \dfrac{C_B\,V_{BE}}{V_A} = \dfrac{1{,}50\times10^{-2} \times 25{,}0}{15{,}0} = 2{,}5\times10^{-2}\ \text{mol/L}'
-            note: "VBE = 25,0 mL (question précédente), VA = 15,0 mL, CB = 1,50.10^-2 mol/L."
+            note: "VBE = 25,0 mL (question précédente), VA = 15,0 mL, CB = 1,50.10⁻² mol/L."
       - id: q4
         numero: "4"
         stem: |-
@@ -2276,7 +2276,7 @@ entries:
           $S_A$ est $S_0$ diluée $100$ fois (chapitre 7) : sa concentration a été divisée par $100$, donc on multiplie par $100$ pour retrouver $C_0$.
         steps:
           - math: 'C_0 = 100 \times C_A = 100 \times 4{,}8\times10^{-2} = 4{,}80\ \text{mol/L}'
-            note: "S0 diluée 100 fois donne SA : on remonte en multipliant par 100."
+            note: "S₀ diluée 100 fois donne SA : on remonte en multipliant par 100."
       - id: q4
         numero: "1-4"
         stem: |-
@@ -2641,9 +2641,9 @@ entries:
           - math: '[\text{H}_3\text{O}^+]_{eq} = 10^{-\text{pH}} = 10^{-3{,}41} \approx 3{,}89\times10^{-4}\ \text{mol.L}^{-1}'
             note: "Définition du pH (chapitre 3), inversée."
           - math: '\tau = \frac{[\text{H}_3\text{O}^+]_{eq}}{C} = \frac{3{,}89\times10^{-4}}{1{,}0\times10^{-2}}'
-            note: "Chapitre 7 : x_f/x_max, volume simplifie."
+            note: "Chapitre 7 : $x_{f}$/$x_{\\mathrm{max}}$, volume simplifie."
           - math: '\boxed{\tau \approx 0{,}0389 = 3{,}89\ \%}'
-            note: "Réaction limitée (tau << 1) : c'est ce que le contexte permet de déduire, voir le raisonnement."
+            note: "Réaction limitée (τ << 1) : c'est ce que le contexte permet de déduire, voir le raisonnement."
       - id: q2
         numero: "1-2"
         stem: |-
@@ -2687,11 +2687,11 @@ entries:
           Le piège nommé de cette question. « En déduire » signale qu'aucun calcul neuf n'est attendu : c'est une simple lecture de la question précédente à travers la définition $K_A = Q_{r,eq}$, puis $pK_A = -\log K_A$ (chapitre 5). Reprendre depuis les concentrations, en refaisant tout le calcul de la question 2, n'est pas faux mais fait perdre du temps que le mot « déduire » indique précisément d'économiser.
         steps:
           - math: 'K_A = Q_{r,eq} \approx 1{,}57\times10^{-5}'
-            note: "L'équation donnée EST la réaction de définition de K_A (chapitre 5) : K_A = Q_r,eq directement."
+            note: "L'équation donnée EST la réaction de définition de $K_{A}$ (chapitre 5) : $K_{A}$ = $Q_{r}$,eq directement."
           - math: 'pK_A = -\log K_A = -\log(1{,}57\times10^{-5})'
-            note: "Définition du pK_A (chapitre 5)."
+            note: "Définition du $pK_{A}$ (chapitre 5)."
           - math: '\boxed{pK_A \approx 4{,}80}'
-            note: "Cohérent avec un acide faible, tau petit (question 1)."
+            note: "Cohérent avec un acide faible, τ petit (question 1)."
 
   # ── bk-2011-r-x1 — 2011 R, Exercice de Chimie (Partie I) : acide méthanoïque, eau puis dosage par la soude ──
   # PREMIER exercice VRAI du sujet 2011 R (voir le bloc HOMONYME D'IDENTIFIANT
@@ -2793,7 +2793,7 @@ entries:
           - math: '\tau = \frac{y_f}{y_{max}} = \frac{[\text{H}_3\text{O}^+]_{eq}}{C_a} = \frac{10^{-pH}}{C_a}'
             note: "Avancement final lu sur H3O+ (produit a parts égales avec HCOO-), avancement maximal = Ca."
           - math: '\tau = \frac{10^{-2{,}9}}{10^{-2}} = 10^{-0{,}9}'
-            note: "Application numérique, pH=2,9 et Ca=1e-2 mol/L."
+            note: "Application numérique, pH=2,9 et Ca=1 × 10⁻² mol/L."
           - math: '\boxed{\tau \approx 0{,}126 = 12{,}6\ \%}'
             note: "Tau très inférieur a 1 : réaction limitée, acide faible."
       - id: q1-3
@@ -2803,7 +2803,7 @@ entries:
           Cette écriture générale — un quotient de réaction à l'équilibre exprimé avec $\tau$ plutôt qu'avec des concentrations chiffrées — appartient, dans sa DÉFINITION GÉNÉRALE, à la notion « État d'équilibre d'un système chimique » (chapitres 3 et 4 : le taux d'avancement final, puis le quotient de réaction). On l'applique ici au cas particulier de cette réaction. Le tableau de la question 1-1, relu avec $\tau$ : chaque produit vaut $[\text{HCOO}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq} = \tau\,C_a$, et il reste $[\text{HCOOH}]_{eq} = C_a(1-\tau)$ d'acide non dissocié. On reporte dans le quotient associé à l'équation de la question 1.
         steps:
           - math: 'Q_{r,\text{éq}} = \frac{[\text{HCOO}^-]_{eq}\,[\text{H}_3\text{O}^+]_{eq}}{[\text{HCOOH}]_{eq}} = \frac{(\tau C_a)(\tau C_a)}{C_a(1-\tau)}'
-            note: "Concentrations d'équilibre écrites avec tau (produits = tau.Ca, acide restant = Ca(1-tau))."
+            note: "Concentrations d'équilibre écrites avec τ (produits = τ.Ca, acide restant = Ca(1-τ))."
           - math: '\boxed{Q_{r,\text{éq}} = \frac{C_a\,\tau^2}{1-\tau}}'
             note: "Le Ca au numérateur se simplifie une fois."
       - id: q1-4
@@ -2819,7 +2819,7 @@ entries:
           **Un contrôle qui referme la boucle, plus loin dans cet exercice.** À la question 2-2, le sujet donne $\text{pH} = 3{,}74$ à $V_b = 10\ \text{mL}$, exactement $V_{bE}/2$ (demi-équivalence, question 2-3) : or à la demi-équivalence, $\text{pH} = pK_A$ (chapitre 11). Les deux voies — celle-ci, purement calculée à partir de la Partie 1, et celle-là, lue sur le dosage de la Partie 2 — retombent sur la même valeur, $3{,}74$. Ce n'est pas un hasard : c'est la signature d'un sujet auto-cohérent, et c'est la valeur à retenir (pas un arrondi du type « $pK_A \approx 3{,}8$ », qui masquerait cette coïncidence).
         steps:
           - math: 'K_A = Q_{r,\text{éq}} = \frac{C_a\,\tau^2}{1-\tau} = \frac{10^{-2}\times(0{,}126)^2}{1-0{,}126}'
-            note: "L'équation de la question 1 EST la réaction de définition de K_A : K_A = Qr,eq directement."
+            note: "L'équation de la question 1 EST la réaction de définition de $K_{A}$ : $K_{A}$ = Qr,eq directement."
           - math: '\boxed{K_A \approx 1{,}81\times10^{-4}}'
             note: "Constante d'acidité du couple."
           - math: '\boxed{pK_A = -\log K_A \approx 3{,}74}'
@@ -2877,7 +2877,7 @@ entries:
           - math: 'C_a\,V_a = C_b\,V_{bE}'
             note: "Relation d'équivalence : égalité des quantités de matière."
           - math: 'V_{bE} = \frac{C_a\,V_a}{C_b} = \frac{10^{-2}\times20}{10^{-2}}'
-            note: "Application numérique : Ca=Cb=1e-2 mol/L, Va=20 mL."
+            note: "Application numérique : Ca=Cb=1 × 10⁻² mol/L, Va=20 mL."
           - math: '\boxed{V_{bE} = 20\ \text{mL}}'
             note: "Volume à l'équivalence."
       - id: q2-4
@@ -3021,11 +3021,11 @@ entries:
           Le piège nommé de cette question. Chercher l'équivalence « là où pH = 7 » : la neutralité n'a rien à voir avec l'équivalence (chapitre 10) — ici, à l'équivalence, le pH vaut environ $8{,}5$, pas $7$, parce qu'il ne reste en solution que la base conjuguée $\text{CH}_3\text{COO}^-$. Le repère fiable est le pic de la dérivée, pas une valeur de pH décrétée d'avance.
         steps:
           - math: 'v_{bE} = 10{,}0\ \text{mL}'
-            note: "Pic de la dérivée dpH/dv_b, centre sur la 10e ligne majeure (1 carreau = 1 mL)."
+            note: "Pic de la dérivée d(pH)/dV, centre sur la 10e ligne majeure (1 carreau = 1 mL)."
           - math: 'C_a\,v_a = C_b\,v_{bE}'
             note: "Relation d'équivalence (chapitre 10) : égalité des quantités de matière, jamais une condition sur le pH."
           - math: 'C_a = \frac{C_b\,v_{bE}}{v_a} = \frac{1{,}5.10^{-2}\times10}{10}'
-            note: "Application numérique : Cb = 1,5e-2 mol/L, va = 10 mL."
+            note: "Application numérique : Cb = 1,5 × 10⁻² mol/L, va = 10 mL."
           - math: '\boxed{C_a = 1{,}5.10^{-2}\ \text{mol.L}^{-1}}'
             note: "Ici va = vbE, donc Ca = Cb : une coïncidence du sujet, pas une règle."
       - id: q1-4

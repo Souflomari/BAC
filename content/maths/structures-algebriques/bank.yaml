@@ -1220,7 +1220,7 @@ entries:
           - math: '1 = 1 + 0i \ \Longrightarrow\ x = 1,\ y = 0 \qquad ; \qquad 1+2i \ \Longrightarrow\ x'' = 1,\ y'' = 2'
             note: "Identification des quatre réels."
           - math: '1 \ast (1+2i) = \left(1 \times 2 + 0^5 \times 1\right) + i\left(0 \times 2\right) = 2'
-            note: "Le terme en x2 est effacé par le facteur 0^5."
+            note: "Le terme en x2 est effacé par le facteur 0⁵."
           - math: '1 \ast (x'' + iy'') = xy'' + y^5 x'' + i\,yy'' = y'' \quad \text{lorsque} \ y = 0'
             note: "Le mécanisme général : un facteur de gauche de partie imaginaire nulle efface le x2 de droite."
           - math: '1 \ast 2i = 1 \ast (1+2i) = 2 \quad \text{alors que} \quad 2i \neq 1+2i'
@@ -1413,7 +1413,7 @@ entries:
           - math: '\varphi(\mathbb{R}) = G'
             note: "Double inclusion."
           - math: '\varphi(x) = \varphi(x'') \Rightarrow x = x'' \quad ; \quad G \subset E \ \ (\operatorname{Im}(x+i) = 1 \neq 0)'
-            note: "Deux remarques gratuites, indispensables en q6-c : phi est injective, et G est inclus dans E."
+            note: "Deux remarques gratuites, indispensables en q6-c : φ est injective, et G est inclus dans E."
       - id: q6-b
         numero: "2-b"
         stem: |-
@@ -1438,13 +1438,13 @@ entries:
           **Le piège à éviter.** Écrire $\varphi(x+x') = \varphi(x) + \varphi(x')$, par réflexe additif. Un morphisme ne « conserve pas l'addition » : il envoie la loi de **départ** sur la loi d'**arrivée**, qui ne portent presque jamais le même nom. Ici $\varphi(x) + \varphi(x') = (x+x') + 2i$, qui n'est même pas dans $G$ — la formule fausse donne un résultat visiblement faux, ce qui est une chance.
         steps:
           - math: '\varphi(x+x'') = (x+x'') + i'
-            note: "Membre de gauche : on compose d'abord dans R, on applique phi ensuite."
+            note: "Membre de gauche : on compose d'abord dans R, on applique φ ensuite."
           - math: '\varphi(x) \ast \varphi(x'') = (x+i)\ast(x''+i), \qquad y = y'' = 1'
-            note: "Membre de droite : on applique phi d'abord, on compose ensuite avec ∗."
+            note: "Membre de droite : on applique φ d'abord, on compose ensuite avec ∗."
           - math: '(x+i)\ast(x''+i) = \left(x \times 1 + 1^5 \times x''\right) + i\left(1 \times 1\right) = (x+x'') + i'
             note: "L'exposant 5 est neutralisé par y = 1 : c'est pourquoi ∗ dégénère en addition sur G."
           - math: '\varphi(x+x'') = \varphi(x) \ast \varphi(x''), \qquad \forall (x,x'') \in \mathbb{R}^2'
-            note: "Les deux membres coïncident : phi est un homomorphisme (le morphisme du chapitre 10)."
+            note: "Les deux membres coïncident : φ est un homomorphisme (le morphisme du chapitre 10)."
       - id: q6-c
         numero: "2-c"
         stem: |-
@@ -1471,7 +1471,7 @@ entries:
           - math: 'G \subset E \ (\operatorname{Im}(x+i) = 1 \neq 0) \quad \text{et} \quad (E,\ast) \ \text{groupe} \ (\text{q4-b})'
             note: "L'ambiant qui convient est E, pas C."
           - math: '\varphi \ \text{morphisme} \ (\text{q6-b}), \quad \varphi \ \text{bijective de} \ \mathbb{R} \ \text{sur} \ G \ (\text{q6-a})'
-            note: "Morphisme + bijectivité sur G : phi est un isomorphisme (chapitre 10)."
+            note: "Morphisme + bijectivité sur G : φ est un isomorphisme (chapitre 10)."
           - math: '(\mathbb{R},+) \ \text{groupe commutatif} \ \xrightarrow{\ \varphi\ } \ (G,\ast) \ \text{groupe commutatif}'
             note: "La structure se transporte intégralement, sans revérifier un seul axiome."
           - math: '\text{neutre} = \varphi(0) = i, \qquad \text{symétrique de} \ x+i \ \text{est} \ \varphi(-x) = -x+i'
@@ -2388,11 +2388,11 @@ entries:
           - math: 'z_1=a+ib,\ z_2=c+id \implies z_1z_2 = (ac-bd)+i(ad+bc)'
             note: "Produit complexe usuel."
           - math: '\varphi(z_1z_2) = M(ac-bd,\ ad+bc) = M(a,b)\,T\,M(c,d) = \varphi(z_1)\,T\,\varphi(z_2)'
-            note: "Exactement le résultat de la question 2 : phi est un homomorphisme de (C*,x) vers (E,T)."
+            note: "Exactement le résultat de la question 2 : φ est un homomorphisme de (C*,x) vers (E,T)."
           - math: '(a,b)\mapsto M(a,b)\ \text{injective} \implies \varphi\ \text{injective sur}\ \mathbb{C}^*'
             note: "Les coefficients de M(a,b) redonnent a et b : deux complexes distincts ont des images distinctes."
           - math: 'a+ib\neq0 \iff (a,b)\neq(0,0) \iff M(a,b)\neq M(0,0) \implies \varphi(\mathbb{C}^*) = E\setminus\{M(0,0)\} = E^*'
-            note: "L'image de phi tombe exactement dans E privé de M(0,0), et tout élément de E* a un antécédent."
+            note: "L'image de φ tombe exactement dans E privé de M(0,0), et tout élément de E* a un antécédent."
       - id: q4
         numero: "3-b"
         stem: |-
@@ -2407,7 +2407,7 @@ entries:
           - math: '\varphi(z_1)\,T\,\varphi(z_2) = \varphi(z_1z_2) = \varphi(z_2z_1) = \varphi(z_2)\,T\,\varphi(z_1)'
             note: "Commutativité de T sur E*, héritée de la commutativité du produit complexe."
           - math: '(E^*,T)\ \text{est un groupe commutatif}, \qquad J = \varphi(1) = M(1,0)'
-            note: "Le neutre J est l'image du neutre 1 de C* par phi."
+            note: "Le neutre J est l'image du neutre 1 de C* par φ."
       - id: q5
         numero: "4-a"
         stem: |-

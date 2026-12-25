@@ -130,7 +130,7 @@ exercises:
           - math: 'E = u_R + u_C'
             note: "Loi des mailles, convention récepteur pour $R$ et $C$."
           - math: 'u_R = R\,i = R\,C\frac{du_C}{dt}'
-            note: "Loi d'Ohm, avec $i$ = C du_C/dt (de i = dq/dt et q = C u_C)."
+            note: "Loi d'Ohm, avec $i$ = C d($u_{C}$)/dt (de i = dq/dt et q = C $u_{C}$)."
           - math: '\boxed{RC\frac{du_C}{dt} + u_C = E}'
             note: "Forme standard en $u_C$ : c'est l'équation de charge du dipôle RC."
       - id: q2
@@ -142,7 +142,7 @@ exercises:
           - math: 'u_C(t) = E\left(1 - e^{-t/\tau}\right) \implies \frac{du_C}{dt} = \frac{E}{\tau}\,e^{-t/\tau}'
             note: "On calcule la dérivée à injecter."
           - math: 'RC\cdot\frac{E}{\tau}\,e^{-t/\tau} + E\left(1 - e^{-t/\tau}\right) = E'
-            note: "Substitution dans RC du_C/dt + u_C = E."
+            note: "Substitution dans RC d($u_{C}$)/dt + $u_{C}$ = E."
           - math: '\frac{RC}{\tau} = 1 \implies \boxed{\tau = RC}'
             note: "Pour que les termes en exponentielle s'annulent à chaque instant : le résidu ne disparaît que si τ = RC."
       - id: q3
@@ -154,7 +154,7 @@ exercises:
           - math: 'u_C(\tau) = E\left(1 - e^{-1}\right) \approx 0{,}63\,E = 0{,}63 \times 12 \approx 7{,}6\ \text{V}'
             note: "La tension à $t$ = τ vaut 63 % de l'asymptote — c'est la signature de τ."
           - math: '\tau = 4{,}0\ \text{ms} = 4{,}0\times10^{-3}\ \text{s}'
-            note: "Instant où u_C = 7,6 V, lu sur la courbe."
+            note: "Instant où $u_{C}$ = 7,6 V, lu sur la courbe."
           - math: 'C = \frac{\tau}{R} = \frac{4{,}0\times10^{-3}}{2{,}0\times10^{3}} = 2{,}0\times10^{-6}\ \text{F} = 2{,}0\ \mu\text{F}'
             note: "On inverse τ = RC ; ici c'est $C$ l'inconnue, pas $R$."
       - id: q4
@@ -164,7 +164,7 @@ exercises:
           À $t = 0^+$, la tension $u_C$ est encore nulle (elle est continue, et le condensateur était déchargé) : toute la f.é.m. $E$ tombe donc sur $R$, et le courant est à son maximum $E/R$. Le courant, lui, saute de $i(0^-) = 0$ à $E/R$ : il est discontinu. La dissymétrie vient de $u_C = q/C$ — la charge $q$ ne peut pas se téléporter avec un courant fini, donc $u_C$ varie continûment ; le courant n'a, lui, aucune contrainte de continuité dans ce circuit.
         steps:
           - math: 'i(0^+) = \frac{E}{R} = \frac{12}{2{,}0\times10^{3}} = 6{,}0\times10^{-3}\ \text{A} = 6{,}0\ \text{mA}'
-            note: "À $t$ = 0+, u_C = 0 donc u_R = $E$, d'où i = E/R (courant maximal)."
+            note: "À $t$ = 0+, $u_{C}$ = 0 donc $u_{R}$ = $E$, d'où i = E/R (courant maximal)."
       - id: q5
         stem: |-
           Calculer l'énergie emmagasinée dans le condensateur une fois le régime permanent atteint.
@@ -172,6 +172,6 @@ exercises:
           « Régime permanent atteint » signifie condensateur chargé, $u_C = E$ : on applique $E_C = \frac{1}{2}Cu_C^2$ avec la valeur finale $u_C = E$, pas une valeur transitoire. L'énergie est stockée sous forme électrique dans le champ entre les armatures.
         steps:
           - math: 'E_C = \frac{1}{2}C\,E^2 = \frac{1}{2}\times 2{,}0\times10^{-6}\times 12^2'
-            note: "On prend $C$ = 2,0 µF (question 3) et u_C = $E$ = 12 V (valeur finale)."
+            note: "On prend $C$ = 2,0 µF (question 3) et $u_{C}$ = $E$ = 12 V (valeur finale)."
           - math: '= \frac{1}{2}\times 2{,}0\times10^{-6}\times 144 = 1{,}44\times10^{-4}\ \text{J} = 144\ \mu\text{J}'
             note: "Application numérique."

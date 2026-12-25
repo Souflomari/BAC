@@ -93,7 +93,7 @@ exercises:
           - math: '[\text{H}_3\text{O}^+]_{eq} = 10^{-\text{pH}} = 10^{-2{,}88} \approx 1{,}32 \times 10^{-3}\ \text{mol/L}'
             note: "On retrouve la concentration effective en ions oxonium depuis le pH."
           - math: '\tau = \dfrac{[\text{H}_3\text{O}^+]_{eq}}{C_a} = \dfrac{1{,}32 \times 10^{-3}}{0{,}1} \approx 1{,}32 \times 10^{-2} = 1{,}32\ \%'
-            note: "τ = avancement final / avancement maximal ; ici x_max correspond à la conversion de tout AH, soit Ca."
+            note: "τ = avancement final / avancement maximal ; ici $x_{\\mathrm{max}}$ correspond à la conversion de tout AH, soit Ca."
       - id: q6
         stem: |-
           **(0,75 pt)** Déterminer l'expression du quotient de réaction $Q_{r,\text{éq}}$ à l'équilibre en fonction de $C_a$ et $\tau$, puis vérifier que sa valeur est $Q_{r,\text{éq}} \approx 1{,}77 \times 10^{-5}$.
@@ -101,7 +101,7 @@ exercises:
           On dresse les concentrations à l'équilibre à l'aide de $\tau$. Chaque acide ayant réagi donne un $\text{A}^-$ et un $\text{H}_3\text{O}^+$, donc $[\text{A}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq} = \tau C_a$, tandis qu'il reste $[\text{AH}]_{eq} = C_a(1 - \tau)$ d'acide non dissocié. On reporte ces trois concentrations dans le quotient de réaction associé à l'équation de la question 4.
         steps:
           - math: 'Q_{r,\text{éq}} = \dfrac{[\text{A}^-]_{eq}\,[\text{H}_3\text{O}^+]_{eq}}{[\text{AH}]_{eq}} = \dfrac{(\tau C_a)(\tau C_a)}{C_a(1-\tau)} = \dfrac{C_a\,\tau^2}{1-\tau}'
-            note: "Concentrations à l'équilibre exprimées avec τ : [A-] = [H3O+] = τ Ca, [AH] = Ca(1 − τ)."
+            note: "Concentrations à l'équilibre exprimées avec τ : [A-] = [H₃O⁺] = τ Ca, [AH] = Ca(1 − τ)."
           - math: 'Q_{r,\text{éq}} = \dfrac{0{,}1 \times \left(1{,}32 \times 10^{-2}\right)^2}{1 - 1{,}32 \times 10^{-2}} \approx 1{,}77 \times 10^{-5}'
             note: "Application numérique : Ca = 0,1 mol/L et τ = 1,32 %."
       - id: q7
@@ -113,7 +113,7 @@ exercises:
           La valeur $pK_A \approx 4{,}75$ coïncide avec le couple $\text{CH}_3\text{COOH}/\text{CH}_3\text{COO}^-$ : l'acide $\text{AH}$ est l'**acide éthanoïque** (acide acétique), $\text{CH}_3\text{COOH}$.
         steps:
           - math: 'K_A = Q_{r,\text{éq}} \approx 1{,}77 \times 10^{-5}'
-            note: "À l'équilibre, le quotient de réaction atteint la constante d'équilibre : ici K_A du couple."
+            note: "À l'équilibre, le quotient de réaction atteint la constante d'équilibre : ici $K_{A}$ du couple."
           - math: 'pK_A = -\log K_A = -\log\left(1{,}77 \times 10^{-5}\right) \approx 4{,}75'
             note: "Valeur à comparer au tableau des pKA."
       - id: q8
