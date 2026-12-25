@@ -11,7 +11,8 @@
 
 1. **L'énigme est une vraie question du bac.** SVT 2020 N, filière SVT (NS 32F), exercice 1, document 2 : une fibre garde sa tension quand on lui retire
    l'ATP, et la question 4 demande pourquoi. `rigidite` part donc de cette courbe, au laboratoire : « on lui retire tout son ATP ». Plus aucune phrase
-   « après la mort » : « rigidité cadavérique » n'est plus que le terme du bac, posé une fois l'énigme résolue. La donnée 3 du sujet n'est pas citée.
+   « après la mort », et le terme du bac pour cette raideur n'est pas écrit non plus : il évoque un corps. La leçon renvoie à la question 4 du sujet sans la
+   citer. À décider par le propriétaire : l'élève rencontrera ce terme dans le sujet.
 2. **La question du poing a trois options** (*pour serrer*, *pour relâcher*, *pour les deux*). « Aucun des deux » se lisait comme une option de remplissage.
    Elle est reposée en partie 5, notée cette fois, à côté de ce que l'élève avait parié. Le texte parle « du muscle qui serrait ».
 3. **Le tracé prédit vient entre deux gestes** : l'élève fait d'abord une bosse, puis dessine ce que donneront deux appuis serrés, puis le fait. Son dessin
@@ -34,8 +35,9 @@
 10. **« À vérifier » (§ 6), réglé.** *Cadence* : deux bosses qui se touchent demandent deux appuis à 0,3 à 1,1 s l'un de l'autre, sans ralentir le papier ; en
     dessous, une seule bosse, et la leçon le dit. *Carte métier* : thèse de médecine n° 008/22, Fès, 2022 (toubkal.imist.ma, ouverte et lue) :
     l'électromyogramme au CHU Hassan II ; rien de plus que ce qu'elle dit. *Modèle de tension* : « allure », aucune fréquence chiffrée.
-11. **L'ordre : 48 étapes.** *Énigme* : `poing`, `rigidite`. *Le nerf, c'est toi* : `nerf`, `secousse`, `predit`, `fusion`, `tenir-poids`, `tetanos`, `v-savoir`.
-    *Descendre* : `descente`, `fibre`, `bande-sombre`, `legendes`. *Glisser* : `bande-constante`, `glisser`, `mesure-h`, `degre`. *La machine* : `machine`,
+11. **L'ordre : 48 étapes.** *Énigme* : `poing`, `rigidite`. *Le nerf, c'est toi* : `nerf`, `secousse`, `predit`, `fusion`, `tenir-poids`, `tetanos`.
+    *Descendre* : `descente`, `fibre`, `bande-sombre`, `legendes`. *Glisser* : `bande-constante`, `glisser`, `mesure-h`, `degre`. *La machine* : `v-savoir` (le rappel, juste avant
+    le moment où il sert), `machine`,
     `myofilaments`, `calcium`, `pivot`, `cycle-ordre`, `sans-hydrolyse`. *Retour* : `retour-rigidite`, `relachement`, `poing-retour`, `rappel`. *La facture* :
     `chaleur`, `consommation`, `stock-atp`, `protocole`, `lundsgaard`, `phosphocreatine`, `rappel-e1`, `trente-secondes`, `type-effort`, `recuperation`,
     `schema-bilan`. *Deux fibres* : `rouge-pale`, `fibres-tableau`, `type-ii`. *Au bac* : `bac-q1`, `bac-redige`, `bac-p1`, `bac2-q1`, `bac2-q2`. *Bilan* :

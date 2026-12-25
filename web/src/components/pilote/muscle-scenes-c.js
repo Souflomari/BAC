@@ -141,15 +141,17 @@ export function scenesC(ctx, O, FIN) {
     render() {
       const p = this.p, T = TABLES[p.mode] || TABLES.chaleur, nv = T.cols.length;
       this.ti.set(p.tit, p.sub);
-      const x0 = nv === 1 ? [830] : p.mode === "fibres" || p.mode === "bac26" ? [560, 800] : [620, 830];
+      const x0 = nv === 1 ? [800] : p.mode === "fibres" || p.mode === "bac26" ? [560, 800] : [620, 830];
       this.cols.forEach((c, j) => { setFx(c, T.cols[j] || ""); c.setAttribute("x", x0[j] ?? 0); show(c, j < nv ? 1 : 0); });
-      const rows = T.rows.filter((r) => r[2] !== "vf" || p.vf > 0.001), pas = Math.min(74, 330 / T.rows.length);
+      const rows = T.rows.filter((r) => r[2] !== "vf" || p.vf > 0.001), bac = p.mode.startsWith("bac"), y0 = bac ? 128 : 190, pas = bac ? 50 : Math.min(74, 330 / T.rows.length);
+      // un document du bac se serre sous son titre : au téléphone, il reste lisible à côté de la question
+      [...this.cols, this.tete].forEach((c) => c.setAttribute("y", y0)); this.key.setAttribute("y", bac ? 480 : 610);
       this.rows.forEach((r, i) => {
         const ligne = T.rows[i];
         const vf = ligne && ligne[2] === "vf";
         show(r.g, ligne ? (vf ? clamp(p.vf, 0, 1) : 1) : 0);
         if (!ligne) return;
-        const idx = rows.indexOf(ligne), y = 262 + (idx < 0 ? T.rows.filter((q) => q[2] !== "vf").length : idx) * pas;
+        const idx = rows.indexOf(ligne), y = y0 + (bac ? 54 : 72) + (idx < 0 ? T.rows.filter((q) => q[2] !== "vf").length : idx) * pas;
         r.g.setAttribute("transform", `translate(0 ${f1(y)})`);
         setFx(r.lab, ligne[0]); r.l.setAttribute("y1", 16); r.l.setAttribute("y2", 16);
         r.v.forEach((t, j) => { { const mot = typeof ligne[1][j] === "string" && !/^\++$/.test(ligne[1][j]); t.setAttribute("class", mot ? "t-lab2 s-ink" : "t-big2 s-ink"); } setFx(t, j < nv ? (typeof ligne[1][j] === "string" ? ligne[1][j] : plus(ligne[1][j])) : ""); t.setAttribute("x", x0[j] ?? 0); show(t, j < nv ? clamp(p.v - j, 0, 1) : 0); });

@@ -135,14 +135,14 @@ const STEPS = [
 { cle: "bande-constante", beat: 3, scene: "sarcomere", tag: "1954 · deux équipes", sujet: "ce que deviennent les bandes à la contraction",
   set: SA({ c: 0, lab: 1, la: 1, labf: 0, rep: 0, cmp: 0, mes: 0, mH: 0, hl: "", dl: 0, rg: 1, tit: "Un sarcomère au repos", sub: "bande claire (I) · bande sombre (A) · zone H" }),
   text: ["Voici un sarcomère au repos, ses bandes nommées, une règle dessous.", "On le photographie de nouveau, une fois le muscle contracté.", { t: "Que deviennent la bande sombre et la bande claire ?", fort: true }],
-  pari: { label: "Parie", reveal: [{ p: { cmp: 1, tit: "Le sarcomère relâché et contracté", sub: "mesuré sur la règle, en graduations" }, d: 1600 }, { p: { mes: 1 }, d: 900 }, { p: { hl: "A" }, d: 600 }],
+  pari: { label: "Parie", reveal: [{ p: { cmp: 1, tit: "Le sarcomère relâché et contracté", sub: "" }, d: 1600 }, { p: { mes: 1 }, d: 900 }, { p: { hl: "A" }, d: 600 }],
     apres: { html: "La bande sombre garde sa longueur ; la bande claire et la zone H raccourcissent. En 1954, deux équipes font cette même mesure." },
     ...BET([
     ["la sombre garde sa longueur, la claire raccourcit", `Tu avais vu juste : la bande sombre mesure ${fr(G.A)} graduations dans les deux états ; la claire passe de ${fr(G.I0)} à ${fr(G.I1)}. La zone H, elle aussi, raccourcit.`, 1],
     ["la claire garde sa longueur, la sombre raccourcit", `Tu as pensé que la bande où il n’y a que de l’actine restait fixe. Elle passe de ${fr(G.I0)} à ${fr(G.I1)} graduations ; c’est la bande sombre qui garde ses ${fr(G.A)} graduations.`],
     ["toutes deux raccourcissent", `Tu as supposé que tout raccourcit, comme un ressort. La bande sombre garde ${fr(G.A)} graduations ; seules la bande claire et la zone H raccourcissent.`]]) } },
 { cle: "glisser", beat: 3, scene: "sarcomere", sujet: "la mesure qui dit si l’actine raccourcit",
-  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 1, mH: 1, hl: "", tit: "Le sarcomère relâché et contracté", sub: "mesuré sur la règle, en graduations" }),
+  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 1, mH: 1, hl: "", tit: "Le sarcomère relâché et contracté", sub: "" }),
   text: ["Une copie dit : « Le muscle raccourcit parce que ses filaments d’actine raccourcissent. »", { t: "Quelle mesure lui donne tort ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hl: "actine" }, d: 1000, w: 200 }, { p: { hl: "myosine" }, d: 1000, w: 800 }],
     apres: { html: "Aucun filament ne raccourcit : l’actine glisse le long de la myosine. C’est le [[glissement]] des filaments, proposé en 1954 par les deux équipes." }, ...VF([
@@ -202,7 +202,7 @@ const STEPS = [
   set: CY({ k: 1, ca: 1, atp: 0, hyd: 1, arr: 0, lab: 0, ord: 0, pos: 0, tit: "La fibre du début", sub: "on lui a retiré tout son ATP" }),
   text: () => [`Revoici la fibre du début, sans ATP.${tuDisais("rigidite", PARI_RAIDE)} Sa tension reste en haut.`, { t: "Tu peux maintenant dire pourquoi.", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { k: arretCycle({ ca: 1, atp: 0, hyd: 1 }, 1) }, d: 1800 }],
-    apres: { html: `Pour lâcher l’actine, chaque tête attend un ATP qui ne vient pas. Le bac appelle cet état la [[rigidite|rigidité cadavérique]] : c’est la question 4 du sujet ${S20.replace("SVT ", "de ").replace(", exercice 1", "")}, et tu viens d’y répondre.` }, ...VF([
+    apres: { html: `Pour lâcher l’actine, chaque tête attend un ATP qui ne vient pas. C’est la question 4 du sujet ${S20.replace("SVT ", "de ").replace(", exercice 1", "")}, et tu viens d’y répondre.` }, ...VF([
     ["sans ATP, les têtes restent accrochées, rien ne les décroche", true, "Oui : sans ATP, rien ne décroche la tête de l’actine, et la fibre reste bloquée."],
     ["sans ATP, les têtes se décrochent, la raideur vient des filaments", false, "Tu as cru l’ATP nécessaire à l’accrochage. Il est nécessaire au décrochage : sans ATP, les têtes restent accrochées.", "Qu’est-ce qui décroche la tête de l’actine ?"],
     ["sans ATP, les filaments d’actine raccourcissent et durcissent", false, "Tu as repris l’idée du ressort. Les filaments gardent leur longueur ; c’est le blocage des têtes accrochées qui raidit la fibre.", "Les filaments changent-ils de longueur pendant la contraction ?"]]) } },
@@ -222,7 +222,7 @@ const STEPS = [
 { cle: "rappel", beat: 5, scene: "sarcomere", sujet: "ce que deviennent les bandes quand on étire un sarcomère",
   set: SA({ c: 0, cm: -C_CONTRACTE, tg: "étiré", lab: 1, la: 1, cmp: 0, mes: 0, hl: "", dl: 0, rg: 1, tit: "Un sarcomère au repos", sub: "bande claire (I) · bande sombre (A) · zone H" }),
   text: ["Mi-parcours, le bon moment pour une pause.", "On tire sur un muscle au repos : chaque sarcomère s’étire un peu.", { t: "Que deviennent ses bandes ?", fort: true }],
-  verifie: { reveal: [{ p: { cmp: 1, tit: "Le sarcomère au repos et étiré", sub: "mesuré sur la règle, en graduations" }, d: 1600 }, { p: { mes: 1 }, d: 900 }], apres: { html: "Le glissement marche dans les deux sens : en se contractant, les filaments s’enfoncent ; étirés, ils ressortent. Leur longueur ne change jamais." }, ...VF([
+  verifie: { reveal: [{ p: { cmp: 1, tit: "Le sarcomère au repos et étiré", sub: "" }, d: 1600 }, { p: { mes: 1 }, d: 900 }], apres: { html: "Le glissement marche dans les deux sens : en se contractant, les filaments s’enfoncent ; étirés, ils ressortent. Leur longueur ne change jamais." }, ...VF([
     ["la sombre ne change pas, la claire et H s’allongent", true, "Oui : les filaments gardent leur longueur, donc la bande sombre aussi. Ils se recouvrent moins : la bande claire et la zone H s’allongent."],
     ["la sombre s’allonge, la claire et H s’allongent aussi", false, "Tu as repris l’idée du ressort. La bande sombre a la longueur de la myosine, et la myosine ne s’étire pas.", "Quelle bande a la longueur des filaments de myosine ?"],
     ["la sombre s’allonge, la claire et H ne changent pas", false, "Tu as inversé les bandes. C’est la bande sombre qui garde sa longueur ; la claire et la zone H s’allongent.", "Quelle bande contient la myosine, dont la longueur ne change pas ?"]]) } },
@@ -330,9 +330,9 @@ const STEPS = [
     ["il est bien adapté, car ses fibres se contractent vite", false, "Tu as pris la vitesse de contraction pour de l’endurance. Ces fibres se contractent vite, mais la fermentation y domine : elles s’épuisent vite.", "Se contracter vite, est-ce pouvoir tenir longtemps ?"]]) } },
 
 /* ===== 8. au bac : trois sujets cités mot pour mot ===== */
-{ cle: "bac-q1", beat: 8, scene: "table", sujet: "dégager des conditions, et les justifier par un document",
-  set: TA({ mode: "bac20", v: 1, vf: 1, tit: "Document 1", sub: "état initial des myofibrilles : relâché" }),
-  text: ["Un vrai sujet, mot pour mot. Lis le tableau, puis la question.", { t: "Quelle copie a tous les points ?", fort: true }],
+{ cle: "bac-q1", beat: 8, scene: "table", cadreToile: [30, 30, 940, 300], sujet: "dégager des conditions, et les justifier par un document",
+  set: TA({ mode: "bac20", v: 1, vf: 1, tit: "Document 1", sub: "" }),
+  text: ["Un vrai sujet, mot pour mot. Dans les trois milieux, les myofibrilles sont d’abord relâchées.", { t: "Quelle copie a tous les points ?", fort: true }],
   html: () => CITE(`${S20}, question 1.`, "NB : - Salyrgan : une substance qui bloque l’hydrolyse de l’ATP.", "- EGTA : un chélateur qui fixe les ions Ca⁺⁺ et inhibe leur action.", "1. En se basant sur le document 1, <b>dégager</b> les conditions nécessaires à la contraction musculaire. <b>Justifier</b> votre réponse. (1.5 pt)"),
   pari: { label: "Réponds", apres: { html: "Le corrigé officiel : 0,25 point pour chaque condition, 0,5 point pour chaque justification. Une condition sans son milieu perd les deux tiers des points." }, ...VF([
     ["le Ca⁺⁺ : sans son action (3), rien. L’hydrolyse de l’ATP : bloquée (2), rien", true, "Oui : deux conditions, et pour chacune le milieu où elle manque."],
@@ -362,8 +362,8 @@ const STEPS = [
     ["(1, d) ; (2, a) ; (3, e) ; (4, b)", true, "Oui : le Ca²⁺ libère les sites, l’hydrolyse de l’ATP donne l’énergie, sa fixation sépare les filaments, la phosphocréatine refait l’ATP."],
     ["(1, a) ; (2, d) ; (3, e) ; (4, b)", false, "Tu as échangé le Ca²⁺ et l’ATP. Le Ca²⁺ n’apporte pas d’énergie : il libère les sites. L’énergie vient de l’hydrolyse de l’ATP.", "Lequel apporte de l’énergie : le Ca²⁺, ou l’hydrolyse de l’ATP ?"],
     ["(1, d) ; (2, e) ; (3, b) ; (4, a)", false, "Tu as pris la phosphocréatine pour ce qui fait tourner les têtes. Elle refait l’ATP ; c’est l’hydrolyse de l’ATP qui donne l’énergie, et sa fixation qui sépare les filaments.", "Que refait la phosphocréatine ? Et quel temps du cycle sépare la tête de l’actine ?"]]) } },
-{ cle: "bac2-q1", beat: 8, scene: "table", sujet: "comparer, puis déduire une voie à partir d’un tableau",
-  set: TA({ mode: "bac26", v: 2, vf: 1, tit: "Document 1", sub: "les deux types de fibres" }),
+{ cle: "bac2-q1", beat: 8, scene: "table", cadreToile: [30, 30, 940, 466], sujet: "comparer, puis déduire une voie à partir d’un tableau",
+  set: TA({ mode: "bac26", v: 2, vf: 1, tit: "Document 1", sub: "" }),
   text: ["Le sujet de 2026. Dans ta copie, compare d’abord ligne à ligne, puis déduis.", { t: "Quelle est la ligne de déduction ?", fort: true }],
   html: () => CITE(`${S26}, question 1.`, "*<b>SDH</b> et <b>MDH</b> : Enzymes du cycle de Krebs. *<b>LDH</b> : Enzyme catalysant la transformation du pyruvate en lactate.", "1. En vous basant sur les données du document 1, <b>comparez</b> les caractéristiques des deux types de fibres, et <b>déduisez</b> la voie métabolique dominante pour chaque type de fibre. (1 pt)"),
   pari: { label: "Réponds", apres: { html: "Une bonne copie compare d’abord, ligne à ligne, puis déduit une voie par type : 0,5 point pour chaque partie, dit le corrigé officiel." }, ...VF([
@@ -410,7 +410,6 @@ const BEATS = [
 const mots = {
   myogramme: { t: "myogramme", d: "L’enregistrement de la tension d’un muscle au cours du temps, quand on le stimule." },
   atp: { t: "ATP", d: "Une petite molécule présente dans toutes les cellules vivantes. Tu l’as rencontrée dans la leçon sur la respiration." },
-  rigidite: { t: "rigidité cadavérique", d: "Le nom donné au bac à la raideur d’un muscle qui n’a plus d’ATP : les têtes de myosine restent accrochées à l’actine." },
   secousse: { t: "secousse musculaire", d: "La réponse d’un muscle à une seule stimulation : une latence, une contraction, un relâchement." },
   myographe: { t: "myographe", d: "L’appareil qui stimule un muscle et enregistre sa tension. La courbe qu’il trace est un myogramme." },
   reticulum: { t: "réticulum sarcoplasmique", d: "Un réseau de la cellule musculaire qui stocke les ions Ca²⁺ et les libère quand le muscle est excité." },
@@ -525,7 +524,7 @@ const CTL = {
       const FORME = { juste: "Ton dessin l’avait vu : la seconde bosse part de plus haut, et monte plus haut.", "haute-zero": "Tu avais vu la seconde bosse plus haute. Mais elle ne repart pas de zéro.", egales: "Tu avais dessiné deux bosses égales. La seconde monte plus haut.", "egales-zero": "Tu avais dessiné deux bosses égales. La seconde part de plus haut, et monte plus haut.", basse: "Tu avais dessiné une seconde bosse plus basse. Elle monte plus haut.", une: "Tu avais dessiné une seule bosse. Il y en a deux, et la seconde monte plus haut." };
       const gagne = () => (D === "nerf" ? "Deux bosses, deux [[secousse|secousses musculaires]]. L’appareil est un [[myographe]], et sa courbe, un [[myogramme]]."
         : D === "fusion" ? `${S.trace ? FORME[formeDeux(S.trace)] || "Compare avec ton dessin : la seconde bosse monte plus haut." : "La seconde bosse part de plus haut, et monte plus haut."} Les secousses s’additionnent.`
-        : "Plus rien ne tremble : le poids tient. Le muscle n’a plus le temps de se relâcher.");
+        : "Plus rien ne tremble : le poids tient, et la courbe est lisse.");
       const libelle = () => { b.firstElementChild.textContent = !poids ? "Appuie" : S.mach ? (bas ? "Relâche" : "Appuie encore") : S.tr ? "Garde le doigt posé" : "Appuie, vite"; };
       const attendu = () => (poids ? (S.tr ? "Il tremble : ton pouce ne va pas plus vite. Garde maintenant le doigt posé : une machine appuie pour toi, de plus en plus vite." : "") : "");
       const appui = () => { if (!raf) { ts = []; T = T0; sc.p.pred = 0; } ts.push(T); if (!raf) { t = performance.now(); raf = requestAnimationFrame(pas); } };

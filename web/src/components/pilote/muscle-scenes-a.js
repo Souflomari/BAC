@@ -25,7 +25,7 @@ export function scenesA(ctx, O) {
   /* ---------- le myogramme ---------- */
   const X0 = 100, XW = 820;
   const JEU = {
-    secousse: { T: 2.0, vmax: 1.35 }, deux: { T: DEUX.T, vmax: DEUX.v }, tri: { T: DUREE_TRI, vmax: 3.7 }, fatigue: { T: (N_FATIGUE + 0.4) / F_FATIGUE, vmax: 1.1 },
+    secousse: { T: 2.0, vmax: 1.35 }, deux: { T: DEUX.T, vmax: DEUX.v }, tri: { T: DUREE_TRI, vmax: 4.1 }, fatigue: { T: (N_FATIGUE + 0.4) / F_FATIGUE, vmax: 1.1 },
   };
   scene("myo", {
     p: { jeu: "secousse", ph: 0, noms: 0, fat: 1, tit: "", sub: "" },
@@ -61,14 +61,14 @@ export function scenesA(ctx, O) {
       this.ti.set(p.tit, p.sub);
       // la disposition des cadres
       let lay;
-      if (tri) lay = [[118, 100], [268, 100], [418, 100]];
+      if (tri) lay = [[122, 132], [298, 132], [474, 132]];
       else if (p.jeu === "fatigue") lay = [[125, 150], [325, 150]];
       else lay = [[130, 330]];
       const marge = p.jeu === "secousse" ? 92 : 12;
       const noms = p.jeu === "fatigue" ? ["muscle rouge", "muscle pâle"] : ["a", "b", "c"].map((x) => `(${x})`);
       this.cad.forEach((c, i) => {
         const L = lay[i]; show(c.g, L ? 1 : 0); if (!L) return;
-        const [fy, fh] = L, yb = fy + fh - marge, k = (deux ? Z2.yb - Z2.y0 : fh - marge - 22) / J.vmax, X = (t) => X0 + (t / T) * XW, Y = (v) => yb - v * k;
+        const [fy, fh] = L, yb = fy + fh - marge, k = (deux ? Z2.yb - Z2.y0 : fh - marge - (tri ? 4 : 22)) / J.vmax, X = (t) => X0 + (t / T) * XW, Y = (v) => yb - v * k;
         c.bg.setAttribute("x", X0); c.bg.setAttribute("y", fy); c.bg.setAttribute("width", XW); c.bg.setAttribute("height", fh);
         const pas = tri ? 0.5 : T > 4 ? 1 : 0.5;
         c.v.forEach((l, j) => { const t = (j + 1) * pas, ok = t < T - 1e-6; show(l, ok ? 1 : 0); if (ok) { l.setAttribute("x1", f1(X(t))); l.setAttribute("x2", f1(X(t))); l.setAttribute("y1", fy); l.setAttribute("y2", fy + fh); } });
@@ -97,17 +97,17 @@ export function scenesA(ctx, O) {
         c.phT.forEach((e, j) => { show(e, ok ? p.ph : 0); if (ok) { const [a, b] = segs[j], y = yb + 42 + (j === 1 ? 34 : 0); e.setAttribute("x", f1(j === 0 ? X(a) + 22 : (X(a) + X(b)) / 2)); e.setAttribute("y", f1(y)); } });
         // le nom du régime (tri) ou du muscle (fatigue) ; (a) (b) (c)
         const rg = { isolées: "secousses isolées", imparfait: "tétanos imparfait", parfait: "tétanos parfait" };
-        show(c.nom, tri ? p.noms : 0); if (tri) { c.nom.setAttribute("x", X0 + XW - 12); c.nom.setAttribute("y", fy + 26); setFx(c.nom, rg[regimeEntre(ts, i ? 0.6 : T0, i ? 2.2 : ts[1] ?? T)]); }
+        show(c.nom, tri ? p.noms : 0); if (tri) { c.nom.setAttribute("x", X0 + XW - 12); c.nom.setAttribute("y", fy + 25); setFx(c.nom, rg[regimeEntre(ts, i ? 0.6 : T0, i ? 2.2 : ts[1] ?? T)]); }
         const lab = tri ? noms[i] : p.jeu === "fatigue" ? noms[i] : "";
         show(c.lab, lab ? 1 : 0); if (lab) { setFx(c.lab, lab); c.lab.setAttribute("x", p.jeu === "fatigue" ? X0 + XW - 12 : X0 - 12); c.lab.setAttribute("y", p.jeu === "fatigue" ? fy + 28 : fy + 34); if (p.jeu === "fatigue") c.lab.setAttribute("class", "t-lab2 s-ink"); }
-        const cap = i === lay.length - 1 ? (deux ? "deux appuis" : "stimulations") : "";
-        show(c.cap, cap ? 1 : 0); if (cap) { setFx(c.cap, cap); c.cap.setAttribute("x", X0); c.cap.setAttribute("y", fy + fh + 44); }
+        const cap = i === lay.length - 1 ? (deux ? "deux appuis" : p.jeu === "secousse" ? "stimulation" : "stimulations") : "";
+        show(c.cap, cap ? 1 : 0); if (cap) { setFx(c.cap, cap); c.cap.setAttribute("x", X0); c.cap.setAttribute("y", fy + fh + 54); }
       });
       const last = lay[lay.length - 1];
-      this.axe.setAttribute("y", last[0] + last[1] + 44);
+      this.axe.setAttribute("y", last[0] + last[1] + 54);
       const V = this.vals, pris = V ? V.map((y, i) => (y == null ? null : [Z2.x0 + (i / (V.length - 1)) * (Z2.x1 - Z2.x0), Z2.yb - y * (Z2.yb - Z2.y0)])) : [];
       let d = "", trou = true; pris.forEach((q) => { if (!q) { trou = true; return; } d += `${trou ? "M" : "L"}${f1(q[0])} ${f1(q[1])}`; trou = false; });
-      show(this.main, deux ? 1 : 0); this.main.setAttribute("d", d); show(this.halo, deux && pris.filter(Boolean).length < 2 ? 1 : 0); show(this.ref, deux ? 1 : 0); show(this.zone, deux ? 1 : 0);
+      show(this.main, deux ? 1 : 0); this.main.setAttribute("d", d); this.halo.setAttribute("display", deux && pris.filter(Boolean).length < 2 ? "inline" : "none"); show(this.ref, deux ? 1 : 0); show(this.zone, deux ? 1 : 0);
       show(this.ten, lay.length === 1 ? 1 : 0); this.ten.setAttribute("y", lay[0][0] + 22);
     },
   });

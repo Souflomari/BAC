@@ -168,26 +168,26 @@ export function scenesD(ctx, O) {
   });
 
   /* ---------- la fibre au laboratoire ---------- */
-  const LB = { x0: 120, x1: 940, y0: 250, yb: 520 };
+  const LB = { x0: 120, x1: 940, y0: 272, yb: 536 };
   scene("labo", {
     p: { pos: 1, xm: 1, ph: 0, ca: 0, sans: 0, tit: "", sub: "" },
     build(g) {
       this.ti = titre(g, "", "");
       this.t = [E("line", { class: "k-dim", "stroke-width": 1.8, "stroke-dasharray": "6 6" }, g), E("line", { class: "k-dim", "stroke-width": 1.8, "stroke-dasharray": "6 6" }, g), E("line", { class: "k-dim", "stroke-width": 1.8, "stroke-dasharray": "6 6" }, g), E("line", { class: "k-dim", "stroke-width": 1.8, "stroke-dasharray": "6 6" }, g)];
       E("path", { d: `M${LB.x0} ${LB.y0 - 26}V${LB.yb}H${LB.x1 + 14}`, class: "k-ink nofill", "stroke-width": 2.6 }, g);
-      this.ay = fx(g, 24, 126, "Tension de la fibre musculaire (UA)", "t-tick s-dim", "start"); this.ax = fx(g, LB.x1 + 14, 592, "Temps (min)", "t-tick s-dim", "end");
+      this.ay = fx(g, 24, 158, "Tension de la fibre musculaire (UA)", "t-tick s-dim", "start"); this.ax = fx(g, LB.x1 + 14, 610, "Temps (min)", "t-tick s-dim", "end");
       const barre = (y, nom) => ({ y, r: [0, 1].map(() => E("line", { class: "k-ink", "stroke-width": 9, "stroke-linecap": "butt" }, g)), n: fx(g, LB.x0 - 14, y + 7, nom, "t-lab2 s-ink", "end") });
-      this.ca = barre(168, "Ca⁺⁺"); this.atp = barre(208, "ATP");
-      this.sT = fx(g, 0, 214, "plus d’ATP", "t-lab2 s-a", "middle");
+      this.ca = barre(186, "Ca⁺⁺"); this.atp = barre(226, "ATP");
+      this.sT = fx(g, 0, 232, "plus d’ATP", "t-lab2 s-a", "middle");
       this.c = E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g); this.pt = E("circle", { r: 9, class: "s-a" }, g);
-      this.ph = ["A", "B", "C"].map((l) => fx(g, 0, 556, l, "t-cle s-ink", "middle"));
+      this.ph = ["A", "B", "C"].map((l) => fx(g, 0, 574, l, "t-cle s-ink", "middle"));
     },
     render() {
       const p = this.p, xm = p.xm, X = (u) => LB.x0 + (u / xm) * (LB.x1 - LB.x0), Y = (v) => LB.yb - v * (LB.yb - LB.y0) * 0.94, { a0, a, b, c } = DOC2_PH, fin = 1;
       this.ti.set(p.tit, p.sub);
       const pos = clamp(p.pos, 0, xm); let d = ""; for (let i = 0; i <= 160; i++) { const u = (pos * i) / 160; d += `${i ? "L" : "M"}${f1(X(u))} ${f1(Y(tensionDoc2(u)))}`; }
       this.c.setAttribute("d", d); pose(this.pt, { cx: X(pos), cy: Y(tensionDoc2(pos)) }); show(this.pt, pos < xm - 0.001 ? 1 : 0);
-      [a0, a, b, c].forEach((u, i) => { const ok = u < xm - 0.001 && (p.ph > 0.5 || i === 1); show(this.t[i], ok ? 1 : 0); if (ok) pose(this.t[i], { x1: X(u), x2: X(u), y1: p.ph > 0.5 ? 150 : 190, y2: LB.yb }); });
+      [a0, a, b, c].forEach((u, i) => { const ok = u < xm - 0.001 && (p.ph > 0.5 || i === 1); show(this.t[i], ok ? 1 : 0); if (ok) pose(this.t[i], { x1: X(u), x2: X(u), y1: p.ph > 0.5 ? 168 : 208, y2: LB.yb }); });
       const seg = (B, L, vis) => { B.r.forEach((e, i) => { const s = L[i], ok = vis && s && s[0] < xm; show(e, ok ? 1 : 0); if (ok) pose(e, { x1: X(s[0]) + 3, x2: X(Math.min(xm, s[1])) - 3, y1: B.y, y2: B.y }); }); show(B.n, vis ? 1 : 0); };
       seg(this.ca, [[a0, b], [c, fin]], p.ca > 0.5); seg(this.atp, [[a0, a], [b, fin]], true);
       this.sT.setAttribute("x", f1(X((a + Math.min(b, xm)) / 2))); show(this.sT, p.sans);
@@ -203,10 +203,10 @@ export function scenesD(ctx, O) {
       const k = 1.55, pts = (q, ox) => { const o = []; for (let i = 0; i < q.length; i += 2) o.push(`${f1(ox + q[i] * k)},${f1(180 + q[i + 1] * k)}`); return o.join(" "); };
       [["athlete", 30, "le jeune athlète"], ["marathonien", 518, "le marathonien"]].forEach(([id, ox, nom]) => {
         const C = COUPES26[id], cl = (t) => (t === "I" ? "s-ink" : "f-b");
-        fx(g, ox + (C.l * k) / 2, 160, nom, "t-lab2 s-ink", "middle");
-        E("rect", { x: ox, y: 180, width: C.l * k, height: C.h * k, class: `${cl(C.fond)} k-ink`, "stroke-width": 2.5 }, g);
+        fx(g, ox + (COUPES26.l * k) / 2, 160, nom, "t-lab2 s-ink", "middle");
+        E("rect", { x: ox, y: 180, width: COUPES26.l * k, height: COUPES26.h * k, class: `${cl(C.fond)} k-ink`, "stroke-width": 2.5 }, g);
         C.traits.forEach((q) => E("polyline", { points: pts(q, ox), class: "k-ink nofill", "stroke-width": 1.8 }, g));
-        C.plus.forEach((q) => E("polygon", { points: pts(q, ox), class: `${cl(C.fond === "I" ? "II" : "I")} k-ink`, "stroke-width": 1.8 }, g));
+        C.plus.forEach((q) => { E("polygon", { points: pts(q, ox), class: "mu-fond" }, g); E("polygon", { points: pts(q, ox), class: `${cl(C.fond === "I" ? "II" : "I")} k-ink`, "stroke-width": 1.8 }, g); });
       });
       E("path", { d: `M30 ${496 - 8}V496H${f1(30 + 40.5 * k)}V${496 - 8}`, class: "k-ink nofill", "stroke-width": 2.5 }, g); fx(g, 30 + 40.5 * k + 14, 502, "100 µm", "t-tick s-dim", "start");
       [["s-ink", "Fibres de type I", 110], ["f-b", "Fibres de type II", 560]].forEach(([c, t, x]) => { E("rect", { x, y: 540, width: 34, height: 24, class: `${c} k-ink`, "stroke-width": 2 }, g); fx(g, x + 48, 560, t, "t-lab2 s-ink", "start"); });

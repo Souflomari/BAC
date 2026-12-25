@@ -70,7 +70,3 @@
 /* dix parties dans la barre du haut */
 .pilote[data-pilote="muscle"] .beats { gap: 4px; }
 .pilote[data-pilote="muscle"] .nw { white-space: nowrap; }
-
-@media (max-width: 639px) {
-  .pilote[data-pilote="muscle"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
-}
