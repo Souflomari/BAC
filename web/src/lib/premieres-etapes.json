@@ -298,5 +298,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 60&nbsp;cm pend par son bout. À côté, trois billes pendent à trois fils.</p><p class=\"say\" data-a=\"-1\">On écarte tout du même petit angle, puis on lâche au même instant.</p></div>"
+ },
+ "structures-groupes": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Pour user un matelas également, on change sa position. Il y en a quatre : deux faces, deux bouts.</p><p class=\"say fort\" data-a=\"-1\">Répète un même geste, deux fois ou plus. <span class=\"nw\">Fais-le</span> avec deux gestes.</p></div>"
  }
 }

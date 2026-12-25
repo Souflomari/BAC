@@ -79,6 +79,7 @@ export const MATIERES: Record<string, Matiere> = {
   "complexes-2": "maths",
   "complexes-3": "maths",
   "complexes-4": "maths",
+  "structures-groupes": "maths",
   "evolution-spontanee": "physique",
   "expression-genetique": "svt",
   meiose: "svt",
@@ -122,6 +123,14 @@ const CX3_EUL = ["maths-sexp 2.4.1", "maths-sexp 2.4.3", "maths-sm 2.2.1", "math
 const CX3_LIN = ["maths-sexp 2.4.3", "maths-sm 2.2.4"];
 const CX3_GEO = ["maths-sexp 2.4.4", "maths-sexp 2.4.7", "maths-sm 2.2.2", "maths-sm 2.2.3", "maths-sm 2.2.10"];
 const CX3_ARG = ["maths-sexp 2.4.1", "maths-sexp 2.4.2", "maths-sm 2.2.1", "maths-sm 2.2.4"];
+// Lois et groupes : 2.4.1 à 2.4.6 du cadre SM.
+const SRC_SG = "docs/refonte/specs/structures-groupes.md §5";
+const SG_LOI = ["maths-sm 2.4.1"];
+const SG_NEU = ["maths-sm 2.4.1", "maths-sm 2.4.3"];
+const SG_GRP = ["maths-sm 2.4.2", "maths-sm 2.4.3"];
+const SG_SSG = ["maths-sm 2.4.6", "maths-sm 2.4.4"];
+const SG_HOM = ["maths-sm 2.4.5"];
+const SG_TRA = ["maths-sm 2.4.5", "maths-sm 2.4.4"];
 const CX4_RAC = ["maths-sm 2.2.7", "maths-sm 2.2.1", "maths-sm 2.2.3"];
 const CX4_TRI = ["maths-sm 2.2.4", "maths-sm 2.2.1", "maths-sm 2.2.3"];
 const CX4_CMP = ["maths-sm 2.2.8", "maths-sm 2.2.9"];
@@ -762,6 +771,25 @@ export const CONCEPTIONS: Conception[] = [
   { id: "cx4.cas-particulier-preuve", lecon: "complexes-4", libelle: "un cas particulier pris pour une preuve : les valeurs d’une question précédente remplacées dans une question générale", capacites: CX4_BAC, etapes: ["bac"], source: `${SRC_CX4} (+e15)` },
   { id: "cx4.quotient-conjugue-module", lecon: "complexes-4", libelle: "un quotient multiplié par le conjugué sans diviser par le module au carré", capacites: CX4_BAC, etapes: ["bac-2-b"], source: `${SRC_CX4} (+n2)` },
   { id: "cx4.fraction-renversee", lecon: "complexes-4", libelle: "une fraction renversée : le numérateur et le dénominateur échangés", capacites: CX4_BAC, etapes: ["bac-2-b"], source: `${SRC_CX4} (+f)` },
+  // ── lois et groupes (catalogue : apprentissage-catalogue/structures-groupes.ts) ──
+  { id: "sg.sortie-ignoree", lecon: "structures-groupes", libelle: "on suppose que le résultat reste forcément dans l’ensemble", capacites: SG_LOI, etapes: ["interne"], exercices: [["structures-groupes", "interne", "ensemble qui n’est pas stable"]], source: SRC_SG },
+  { id: "sg.hors-ensemble", lecon: "structures-groupes", libelle: "un couple pris hors de l’ensemble où l’on raisonne", capacites: SG_LOI, etapes: ["bac-contre-exemple"], exercices: [["structures-groupes", "interne", "couple pris hors de l’ensemble"], ["structures-groupes", "type-bac", "contre-exemple hors de l’ensemble"]], source: SRC_SG },
+  { id: "sg.condition-appartenance", lecon: "structures-groupes", libelle: "la condition qui définit la partie, mal lue ou remplacée par une autre", capacites: SG_SSG, etapes: ["stable", "critere", "bac-sous-groupe", "seul-stable"], exercices: [["structures-groupes", "sous-groupe", "condition d’appartenance fausse"]], source: SRC_SG },
+  { id: "sg.assoc-commut", lecon: "structures-groupes", libelle: "la commutativité et l’associativité confondues, ou l’une déduite de l’autre", capacites: SG_LOI, etapes: ["moyenne", "heritage", "bac-autre-cote"], exercices: [["structures-groupes", "proprietes", "commutative et associative confondues"]], source: SRC_SG },
+  { id: "sg.exemple-preuve", lecon: "structures-groupes", libelle: "un exemple, ou plusieurs, pris pour une preuve ; des lettres attendues là où un exemple suffit", capacites: SG_LOI, etapes: ["sav-test", "quelconque"], source: SRC_SG },
+  { id: "sg.neutre-usuel", lecon: "structures-groupes", libelle: "le neutre supposé être 0 ou 1, comme pour + et ×", capacites: SG_NEU, etapes: ["rappel", "bac-pas-groupe", "bac-neutre"], exercices: [["structures-groupes", "neutre-symetrique", "neutre de × ou de + pris d’office"], ["structures-groupes", "neutre-symetrique", "second membre 1 ou 0 au lieu du neutre"], ["structures-groupes", "type-bac", "neutre de × pris d’office"]], source: SRC_SG },
+  { id: "sg.symetrique-usuel", lecon: "structures-groupes", libelle: "le symétrique supposé être l’opposé ou l’inverse, quelle que soit la loi", capacites: SG_NEU, etapes: [], exercices: [["structures-groupes", "neutre-symetrique", "inverse ou opposé pris pour le symétrique"]], source: SRC_SG },
+  { id: "sg.symetrique-neutre", lecon: "structures-groupes", libelle: "le symétrique d’un élément confondu avec le neutre", capacites: SG_NEU, etapes: [], exercices: [["structures-groupes", "neutre-symetrique", "symétrique confondu avec le neutre"]], source: SRC_SG },
+  { id: "sg.un-seul-cote", lecon: "structures-groupes", libelle: "le neutre ou le symétrique vérifié d’un seul côté", capacites: SG_NEU, etapes: ["deux-cotes"], source: SRC_SG },
+  { id: "sg.groupe-commutatif", lecon: "structures-groupes", libelle: "un groupe supposé commutatif : l’ordre échangé sans le droit de le faire", capacites: SG_GRP, etapes: ["simplifier", "symetrique-produit", "bac-pas-groupe", "bac-autre-cote"], source: SRC_SG },
+  { id: "sg.exigence-oubliee", lecon: "structures-groupes", libelle: "un groupe ou un sous-groupe déclaré sans vérifier toutes les exigences", capacites: SG_GRP, etapes: [], exercices: [["structures-groupes", "groupe-ou-non", "groupe déclaré sans vérifier les quatre exigences"], ["structures-groupes", "sous-groupe", "partie sans neutre prise pour un sous-groupe"]], source: SRC_SG },
+  { id: "sg.stable-suffit", lecon: "structures-groupes", libelle: "la stabilité prise pour toute la preuve d’un sous-groupe : les symétriques oubliés", capacites: SG_SSG, etapes: ["critere", "bac-transport"], exercices: [["structures-groupes", "sous-groupe", "stabilité prise pour le critère"], ["structures-groupes", "sous-groupe", "partie sans symétriques prise pour un sous-groupe"]], source: SRC_SG },
+  { id: "sg.meme-nombre", lecon: "structures-groupes", libelle: "deux groupes de même taille supposés identiques à un changement de noms près", capacites: SG_HOM, etapes: ["deux-tables"], source: SRC_SG },
+  { id: "sg.loi-arrivee", lecon: "structures-groupes", libelle: "la loi d’arrivée remplacée par la loi de départ, ou par une loi plus simple", capacites: SG_HOM, etapes: ["bonne-table", "homomorphisme", "isomorphisme", "seul-phi"], exercices: [["structures-groupes", "homomorphisme", "loi de départ gardée à l’arrivée"]], source: SRC_SG },
+  { id: "sg.antecedent", lecon: "structures-groupes", libelle: "l’image et l’antécédent par φ confondus", capacites: SG_HOM, etapes: ["image"], exercices: [["structures-groupes", "homomorphisme", "image prise pour l’antécédent"], ["structures-groupes", "homomorphisme", "antécédent cherché dans le mauvais sens"]], source: SRC_SG },
+  { id: "sg.image-incluse", lecon: "structures-groupes", libelle: "φ(A) incluse dans B prise pour φ(A) égale à B", capacites: SG_TRA, etapes: ["image", "transport", "bac-transport"], exercices: [["structures-groupes", "transport", "image seulement incluse"]], source: SRC_SG },
+  { id: "sg.depart-oublie", lecon: "structures-groupes", libelle: "la structure du groupe de départ oubliée dans la phrase de conclusion", capacites: SG_TRA, etapes: ["conclure"], exercices: [["structures-groupes", "transport", "groupe de départ oublié"]], source: SRC_SG },
+  { id: "sg.sans-phi", lecon: "structures-groupes", libelle: "le neutre ou le symétrique repris du groupe de départ sans passer par φ", capacites: SG_TRA, etapes: [], exercices: [["structures-groupes", "homomorphisme", "neutre repris sans passer par φ"], ["structures-groupes", "transport", "neutre repris sans passer par φ"], ["structures-groupes", "transport", "symétrique repris sans passer par φ"], ["structures-groupes", "transport", "élément non ramené au départ"]], source: SRC_SG },
   // ── évolution spontanée (catalogue : apprentissage-catalogue/evolution-spontanee.ts) ──
   { id: "es.seuil-un", lecon: "evolution-spontanee", libelle: "le seuil du critère pris égal à 1 : Q_r,i comparé à 1 au lieu de K", capacites: ES_CRIT, etapes: ["critere", "rappel"], exercices: [["evolution-spontanee", "es-sens", "le seuil pris égal à 1"]], source: `${SRC_ES} §6` },
   { id: "es.critere-envers", lecon: "evolution-spontanee", libelle: "le critère lu à l’envers : Q_r,i < K lu comme sens inverse", capacites: ES_CRIT, etapes: ["rappel"], exercices: [["evolution-spontanee", "es-sens", "critère lu à l’envers"]], source: `${SRC_ES} §6` },
