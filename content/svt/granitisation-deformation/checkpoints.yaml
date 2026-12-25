@@ -173,8 +173,8 @@ checkpoints:
         text: "La profondeur croissante à laquelle chacune de ces roches a été enfouie, et donc la température et la pression croissantes qu'elle y a subies."
         correct: true
         feedback: |
-          Oui — cette série est un thermomètre et un baromètre déguisés. Lire un
-          faciès, c'est lire des conditions passées. Et comme toutes ces roches
+          Oui — cette série est un thermomètre et un baromètre déguisés. Lire les
+          minéraux d'une roche, c'est lire des conditions passées. Et comme toutes ces roches
           affleurent aujourd'hui côte à côte, la série dit aussi que l'érosion a
           entamé la chaîne d'autant plus profondément qu'on va vers son cœur.
 

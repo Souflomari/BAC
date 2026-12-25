@@ -785,7 +785,7 @@ La question tombe presque toujours sous la même forme : « Montrer que $(v_n)$ 
 3. **Fais le quotient** : le dénominateur commun se simplifie entre le haut et le bas.
 4. **Fais réapparaître $v_n$** et lis la raison.
 
-Une précaution que le correcteur attend : $v_n$ est un quotient, donc son dénominateur ne doit jamais s’annuler — il faut que $u_n \neq \beta$ pour tout $n$. C’est presque toujours déjà acquis, et pas par hasard : la question précédente de l’exercice t’a fait démontrer un encadrement (du type « montrer que $2 \le u_n \le 4$ ») ou une positivité stricte, et c’est exactement ce qui garantit que $u_n$ ne tombe jamais sur $\beta$. Ces questions d’encadrement ne sont pas des questions de chauffe : elles préparent le terrain de celle-ci.
+Une précaution à écrire : $v_n$ est un quotient, donc son dénominateur ne doit jamais s’annuler — il faut que $u_n \neq \beta$ pour tout $n$. C’est presque toujours déjà acquis, et pas par hasard : la question précédente de l’exercice t’a fait démontrer un encadrement (du type « montrer que $2 \le u_n \le 4$ ») ou une positivité stricte, et c’est exactement ce qui garantit que $u_n$ ne tombe jamais sur $\beta$. Ces questions d’encadrement ne sont pas des questions de chauffe : elles préparent le terrain de celle-ci.
 
 ### Revenir à $u_n$ — l’étape qu’on oublie
 

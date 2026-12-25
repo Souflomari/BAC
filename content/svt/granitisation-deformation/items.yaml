@@ -161,9 +161,9 @@ items:
     choices:
       - id: A
         text: >
-          Cette succession de faciès métamorphiques traduit une
+          Cette succession de roches métamorphiques traduit une
           augmentation continue de la pression et de la température avec la
-          profondeur : chaque faciès correspond à un intervalle de pression
+          profondeur : chaque roche correspond à un intervalle de pression
           et de température précis, et leur ordre reflète directement
           l'ordre des profondeurs d'enfouissement.
         correct: true
@@ -209,12 +209,12 @@ items:
           roche a commencé à fondre partiellement : c'est l'opposé d'un
           effet de surface.
     correct_feedback: >
-      Chaque faciès (schiste, gneiss, migmatite) est la signature minérale
-      d'un intervalle de pression et de température précis. Identifier le
-      faciès d'une roche, c'est donc lire, indirectement, la profondeur
+      Les minéraux de chaque roche (schiste, gneiss, migmatite) signent un
+      intervalle de pression et de température précis. Les identifier,
+      c'est donc lire, indirectement, la profondeur
       approximative à laquelle elle a été enfouie.
     solution: |
-      **Ce que dit chaque faciès :** un assemblage minéral donné n'est
+      **Ce que dit chaque roche :** un assemblage minéral donné n'est
       stable que dans une fenêtre précise de pression et de température ;
       hors de cette fenêtre, les minéraux se réorganisent en un autre
       assemblage.

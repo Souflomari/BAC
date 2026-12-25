@@ -785,7 +785,7 @@ entries:
         stem: |-
           **1-1-** (0,5 pt) En appliquant la deuxième loi de Newton, montrer que l'expression de l'accélération $a_{x1}$ du mouvement de $G$ s'écrit : $a_{x1} = g.\sin\alpha - \dfrac{f}{m}$.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Une question « montrer que » : le résultat est donné, donc aucun point ne vient du résultat — ils viennent tous du **chemin**. Le correcteur attend quatre gestes dans l'ordre, et c'est exactement la méthode du chapitre 6 de la leçon : système, bilan des forces, repère, projection.
+          **Ce qu'on cherche et pourquoi ce geste.** Une question « montrer que » : le résultat est donné, donc aucun point ne vient du résultat — ils viennent tous du **chemin**. Il se fait en quatre gestes, dans l'ordre, et c'est exactement la méthode du chapitre 6 de la leçon : système, bilan des forces, repère, projection.
 
           **Le système et le référentiel.** Système : le solide $(S)$, de masse $m$, réduit à son centre d'inertie $G$. Référentiel : terrestre, **supposé galiléen** — l'énoncé le dit, et il faut le réécrire, parce que la deuxième loi n'a de sens que dans un référentiel galiléen (chapitre 2).
 
@@ -1393,7 +1393,7 @@ entries:
 
           $$\boxed{\text{mouvement rectiligne uniformément accelere (MRUV)}}$$
 
-          La trajectoire est rectiligne (le segment $AB$), l'accélération est constante et de même sens que la vitesse : les deux mots de la réponse — « rectiligne » et « uniformément accéléré » — se justifient séparément, et le correcteur attend les deux.
+          La trajectoire est rectiligne (le segment $AB$), l'accélération est constante et de même sens que la vitesse : les deux mots de la réponse — « rectiligne » et « uniformément accéléré » — se justifient séparément.
       - id: q3
         stem: |-
           **1-3-** (0,75 pt) À l'aide des équations horaires du mouvement, trouver la valeur $v_B$ de la vitesse de $G$ lors du passage par la position $B$.

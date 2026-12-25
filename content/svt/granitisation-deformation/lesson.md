@@ -65,7 +65,7 @@ Retiens ce principe : ce n'est jamais la roche, seule, qui « est » ductile ou 
 
 ---
 
-## R2 — Le métamorphisme régional : une série de faciès qui mesure la profondeur
+## R2 — Le métamorphisme régional : une série de roches qui mesure la profondeur
 
 Tu sais déjà, depuis la leçon précédente, qu'une roche enfouie profondément recristallise à l'état solide, sans fondre : c'est le métamorphisme. Mais on peut aller plus loin, et c'est l'objet de ce chapitre : la nature précise de cette recristallisation dépend, de façon continue et prévisible, de la profondeur atteinte.
 
@@ -80,7 +80,7 @@ Imagine une pélite — une roche sédimentaire argileuse, déposée à l'origin
 
 ### Pourquoi cette succession n'est pas un hasard
 
-Chaque assemblage minéral n'est stable que dans une fenêtre précise de pression et de température. Un mica donné, une association précise de minéraux, ne peuvent exister que dans certaines conditions physiques — en dehors de cette fenêtre, ils se réorganisent en un autre assemblage, stable dans les nouvelles conditions. C'est pour ça qu'on parle de **faciès métamorphique** : chaque faciès (schiste, gneiss, migmatite) est la signature minérale d'un intervalle de pression et de température précis, et donc, indirectement, d'un intervalle de profondeur précis.
+Chaque assemblage minéral n'est stable que dans une fenêtre précise de pression et de température. Un mica donné, une association précise de minéraux, ne peuvent exister que dans certaines conditions physiques — en dehors de cette fenêtre, ils se réorganisent en un autre assemblage, stable dans les nouvelles conditions. On appelle **faciès métamorphique** l'ensemble des roches formées dans un même intervalle de pression et de température ; il se reconnaît à ses minéraux. Les roches de notre série (schiste, gneiss, migmatite) se succèdent donc parce que les conditions changent avec la profondeur.
 
 Le raisonnement se retourne alors naturellement : face à un échantillon de roche métamorphique inconnu, il suffit d'identifier son assemblage minéral pour remonter, avec une bonne précision, à la profondeur approximative à laquelle cette roche a été enfouie. Un géologue qui trouve un gneiss lit, dans les minéraux eux-mêmes, une information sur une profondeur passée — exactement comme on a lu, dans la leçon précédente, l'histoire d'une collision dans la position des ophiolites et des chevauchements.
 
@@ -99,7 +99,7 @@ Teste cette idée sur le mécanisme lui-même : si la différence entre ces troi
 | Environ 20 km | Gneiss | Rubané, grains plus grossiers, bandes claires et sombres |
 | Au-delà de 25 km, environ | Migmatite | Mélange de zones solides et de zones autrefois fondues |
 
-Cette table est un thermomètre et un baromètre déguisés : lire le faciès, c'est lire la profondeur.
+Cette table est un thermomètre et un baromètre déguisés : lire les minéraux de la roche, c'est lire la profondeur.
 
 [[checkpoint:cp-r2-facies]]
 

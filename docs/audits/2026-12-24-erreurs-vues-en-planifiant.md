@@ -2,6 +2,10 @@
 
 Signalées par les auteurs des plans, **ni vérifiées ni corrigées**. À vérifier une par une avant de toucher au contenu.
 
+**Vérifiées et corrigées le 25 décembre** : l'âge du calcaire de l'Everest, « dynamo-thermique », les roches appelées « faciès », le
+délai de la toxine du tétanos, les cinq conditions de Hardy-Weinberg, et les phrases sur « le correcteur » sans source (maths,
+physique-chimie, SVT). Le reste de la liste est toujours à vérifier.
+
 - `docs/bible/04-svt.md` : fréquences de l'immunologie (l. 152, 1188 ; I1, I2, I3, I5), de Geo4 (l. 1746) et des
   populations (P1, P2) incomplètes ; l. 1519 « thermodynamique = collision » est confirmé par SVT 2018 N ; l. 1527, 2025 R
   porte sur les chaînes Indo-Myanmar ; Geo3 donne les valeurs du corrigé 2026 comme celles du document.

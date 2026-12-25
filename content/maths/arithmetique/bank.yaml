@@ -989,7 +989,7 @@ entries:
 
           **Troisième temps — la coprimalité.** Pose $d = \mathrm{PGCD}(p,q)$. $d$ divise $p$, qui est premier : donc $d = 1$ ou $d = p$. Si $d = p$, alors $p \mid q$ ; or $q$ est premier et $p > 1$, donc $p = q$ — exclu au temps précédent. Il reste $d = 1$ : $p$ et $q$ sont premiers entre eux (chapitre 5).
 
-          **Le piège à éviter.** Écrire « $p$ et $q$ sont premiers, donc premiers entre eux » est **faux** tel quel : deux nombres premiers **égaux** ont pour PGCD ce nombre premier, pas $1$. La distinction $q \neq p$ n'est pas une formalité de rédaction, c'est exactement le travail de la question — et elle se paie par le calcul de $S$ modulo $p$. Un correcteur qui ne voit pas ce calcul ne voit pas la question.
+          **Le piège à éviter.** Écrire « $p$ et $q$ sont premiers, donc premiers entre eux » est **faux** tel quel : deux nombres premiers **égaux** ont pour PGCD ce nombre premier, pas $1$. La distinction $q \neq p$ n'est pas une formalité de rédaction, c'est exactement le travail de la question — et elle se paie par le calcul de $S$ modulo $p$. Sans ce calcul, la question n'est pas traitée.
         steps:
           - math: 'S = 1 + p\big(1 + p + \ldots + p^{p-2}\big) \implies S \equiv 1 \pmod p'
             note: "On met p en facteur dans tous les termes sauf le 1 initial : il ne reste que 1 modulo p."
@@ -1667,7 +1667,7 @@ entries:
 
           **Pourquoi la période vaut $230$, et pas autre chose.** Deux congruences de modules $23$ et $10$ ont un ensemble de solutions périodique de période $\text{PPCM}(23, 10)$. Les deux modules étant premiers entre eux, ce PPCM vaut leur produit, $230$. C'est le contenu du théorème des restes chinois — non nommé par l'énoncé, qui a choisi la voie par substitution, mais c'est bien lui qui garantit qu'il existe une solution et qu'elle est unique modulo $230$.
 
-          **Le piège nommé de cette question.** Oublier la contrainte $k \geq 1$ et annoncer $x = 230k - 68$ pour tout $k \in \mathbb{Z}$, ce qui produirait $x = -68$ — un entier négatif, exclu par l'énoncé qui résout **dans $\mathbb{N}$**. Le second piège : ne pas vérifier. Une chaîne d'implications non réversible peut introduire des solutions parasites ; deux lignes de contrôle les débusquent, et un correcteur les cherche.
+          **Le piège nommé de cette question.** Oublier la contrainte $k \geq 1$ et annoncer $x = 230k - 68$ pour tout $k \in \mathbb{Z}$, ce qui produirait $x = -68$ — un entier négatif, exclu par l'énoncé qui résout **dans $\mathbb{N}$**. Le second piège : ne pas vérifier. Une chaîne d'implications non réversible peut introduire des solutions parasites ; deux lignes de contrôle les débusquent.
         steps:
           - math: '23 \mid (q+7) \iff \exists k \in \mathbb{Z},\ q = 23k - 7'
             note: "Traduction directe de la divisibilité établie à la question 3-a."

@@ -599,7 +599,7 @@ entries:
         stem: |-
           **(0,25 pt)** Définir une onde mécanique longitudinale.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Une définition à $0{,}25$ pt, mais deux mots à définir : « mécanique » et « longitudinale ». Le correcteur attend les deux morceaux ; n'en donner qu'un, c'est perdre la moitié du point. Alors on construit la phrase en deux temps, chacun tiré d'un chapitre différent de la leçon.
+          **Ce qu'on cherche et pourquoi ce geste.** Une définition à $0{,}25$ pt, mais deux mots à définir : « mécanique » et « longitudinale ». Il faut les deux morceaux ; n'en donner qu'un, c'est répondre à moitié. Alors on construit la phrase en deux temps, chacun tiré d'un chapitre différent de la leçon.
 
           **Premier morceau — « onde mécanique » (chapitre 2).** C'est la propagation, de proche en proche, d'une perturbation dans un milieu matériel élastique, **sans transport de matière**. Deux exigences dans cette phrase : il faut un milieu matériel (donc jamais dans le vide), et la matière ne voyage pas — chaque point du milieu se contente d'osciller autour de sa position d'équilibre puis de passer la perturbation à son voisin. Ce qui voyage, c'est la perturbation et l'énergie qu'elle porte.
 
@@ -820,7 +820,7 @@ entries:
 
           $$\boxed{L = 780\ \text{m}}$$
 
-          **Une remarque d'honnêteté sur l'ordre de grandeur, sans toucher au résultat.** $780\ \text{m}$ est une épaisseur considérable pour une « nappe souterraine » — l'échographie industrielle de ce type mesure d'ordinaire des couches de quelques mètres à quelques dizaines de mètres, avec des écarts temporels en microsecondes ou en millisecondes, pas en secondes. Le calcul, lui, est irréprochable : il applique fidèlement les deux données imprimées ($v = 1{,}3\ \text{km.s}^{-1}$ et l'axe `t(s)`). On garde donc l'unité de la figure : c'est elle que le correcteur attend.
+          **Une remarque d'honnêteté sur l'ordre de grandeur, sans toucher au résultat.** $780\ \text{m}$ est une épaisseur considérable pour une « nappe souterraine » — l'échographie industrielle de ce type mesure d'ordinaire des couches de quelques mètres à quelques dizaines de mètres, avec des écarts temporels en microsecondes ou en millisecondes, pas en secondes. Le calcul, lui, est irréprochable : il applique fidèlement les deux données imprimées ($v = 1{,}3\ \text{km.s}^{-1}$ et l'axe `t(s)`). On garde donc l'unité de la figure.
         steps:
           - math: 't_2 - t_1 = \frac{2L}{v}'
             note: "P1 et P2 partagent le même trajet aller jusqu'à la surface : l'écart t2-t1 est le temps d'un aller-retour supplémentaire sur 2L, dans la couche de pétrole."

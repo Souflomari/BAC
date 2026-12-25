@@ -169,7 +169,7 @@ entries:
         stem: |-
           **3) b)** (0,5 pt) En déduire que le plan $(ABC)$ coupe la sphère $(S)$ selon un cercle $(\Gamma)$ (la détermination du centre et du rayon de $(\Gamma)$ n'est pas demandée)
         reasoning: |-
-          Le critère de position d'un plan par rapport à une sphère (chapitre 10) compare la distance $d(\Omega,(ABC))$ au rayon $R$ : trois cas selon que $d>R$ (aucun point commun), $d=R$ (tangence, un seul point) ou $d<R$ (un cercle). Le réflexe attendu par un correcteur : on calcule $d$, on la compare à $R$, et c'est cette comparaison — jamais l'inverse — qui décide de la conclusion.
+          Le critère de position d'un plan par rapport à une sphère (chapitre 10) compare la distance $d(\Omega,(ABC))$ au rayon $R$ : trois cas selon que $d>R$ (aucun point commun), $d=R$ (tangence, un seul point) ou $d<R$ (un cercle). Le bon réflexe : on calcule $d$, on la compare à $R$, et c'est cette comparaison — jamais l'inverse — qui décide de la conclusion.
 
           Ici $d=\sqrt3$ et $R=\sqrt5$ : comme $3<5$, on a $\sqrt3<\sqrt5$, donc $d<R$.
         steps:

@@ -1840,7 +1840,7 @@ entries:
 
           Or $\sqrt{e} \approx 1{,}65 > 1$, donc $1 \in\, ]0, \sqrt{e}[$. **L'équation $f_n(x) = 1$ admet donc une solution et une seule dans $]1, e[$** — c'est $x_n$.
 
-          **Le détail qui décide, et qu'il faut écrire.** Toute la démonstration repose sur $\sqrt{e} > 1$. C'est vrai parce que $e > 1$ et que la racine carrée conserve cette inégalité. Sans cette remarque, rien ne garantit que la valeur $1$ soit atteinte : si l'on avait $f_n(e) < 1$, la suite $(x_n)$ n'existerait tout simplement pas. Un correcteur cherche cette ligne.
+          **Le détail qui décide, et qu'il faut écrire.** Toute la démonstration repose sur $\sqrt{e} > 1$. C'est vrai parce que $e > 1$ et que la racine carrée conserve cette inégalité. Sans cette remarque, rien ne garantit que la valeur $1$ soit atteinte : si l'on avait $f_n(e) < 1$, la suite $(x_n)$ n'existerait tout simplement pas. Écris cette ligne.
 
           **Le piège nommé de cette question.** Invoquer le TVI et s'arrêter là. Le TVI donne l'**existence**, jamais l'unicité — une fonction continue peut valoir $1$ en dix points. C'est la stricte croissance qui interdit un second passage par la valeur $1$. Les deux arguments sont complémentaires, et aucun ne remplace l'autre.
       - id: q4b
@@ -1898,7 +1898,7 @@ entries:
 
           **Ce qui est réellement acquis, et pourquoi cela compte.** $\ell > 1$ **strictement** garantit que $\ln \ell > 0$, donc que $\ln\ell$ n'est pas nul — condition sans laquelle $\ln(\ln x_n)$ n'aurait aucun sens à la limite, et sans laquelle la question 3-c s'effondrerait. Cette question n'est pas un préliminaire de confort : elle installe la condition de validité de toute la fin du problème.
 
-          **Le piège nommé de cette question.** Passer à la limite dans $x_n > 1$ et écrire $\ell > 1$. C'est une faute classique et le correcteur la cherche : le passage à la limite ne conserve **jamais** la stricte inégalité. Le contre-exemple qui la tue : $\frac{1}{n} > 0$ pour tout $n$, et pourtant la limite vaut $0$.
+          **Le piège nommé de cette question.** Passer à la limite dans $x_n > 1$ et écrire $\ell > 1$. C'est une faute classique : le passage à la limite ne conserve **jamais** la stricte inégalité. Le contre-exemple qui la tue : $\frac{1}{n} > 0$ pour tout $n$, et pourtant la limite vaut $0$.
       - id: q5b
         stem: |-
           **3- b)** (0,25 pt) Montrer que : $\displaystyle\lim_{n \to +\infty} (\ln x_n)^n = \dfrac{1}{\sqrt{\ell}}$
@@ -1948,7 +1948,7 @@ entries:
 
           C'est le résultat annoncé. Aucune indétermination : la limite est un produit d'un facteur qui explose vers $+\infty$ par un facteur qui se stabilise sur une valeur strictement négative.
 
-          **Là où la démonstration serait fausse.** Si l'on avait seulement $\ln\ell \leq 1$, avec égalité possible, alors $\ln(\ln\ell)$ pourrait valoir $0$ et le produit $n \times 0$ deviendrait une indétermination $\infty \times 0$. La stricte inégalité $\ell < e$ est donc **indispensable**, et c'est exactement l'hypothèse que l'énoncé pose. C'est le genre de détail qu'un correcteur vérifie.
+          **Là où la démonstration serait fausse.** Si l'on avait seulement $\ln\ell \leq 1$, avec égalité possible, alors $\ln(\ln\ell)$ pourrait valoir $0$ et le produit $n \times 0$ deviendrait une indétermination $\infty \times 0$. La stricte inégalité $\ell < e$ est donc **indispensable**, et c'est exactement l'hypothèse que l'énoncé pose. Dis-le en une ligne.
       - id: q5d
         stem: |-
           **3- d)** (0,25 pt) En déduire la valeur de $\ell$

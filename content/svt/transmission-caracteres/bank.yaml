@@ -2709,7 +2709,7 @@ entries:
           - **leur formule** : elles sont **haploïdes** (n chromosomes) ;
           - **à quoi elles servent** : elles fusionnent et donnent un zygote **diploïde** (2n).
 
-          **L'oubli fréquent :** « haploïdes ». C'est le mot que le correcteur cherche.
+          **L'oubli fréquent :** « haploïdes ». Sans ce mot, la réponse reste incomplète.
       - id: I-2-a
         points: 0.5
         revoir: pilote/meiose

@@ -940,7 +940,7 @@ $$\begin{pmatrix} s & s+t \\ s-t & t \end{pmatrix} = Y(s,t)$$
 
 et $Y(s,t) \in V$. ✓ Sur la diagonale, on lit $s$ et $t$ ; en haut à droite, $\lambda(a+b) + \mu(a'+b')$ se regroupe en $(\lambda a + \mu a') + (\lambda b + \mu b')$, c'est-à-dire $s + t$ ; en bas à gauche, de la même façon, $\lambda(a-b) + \mu(a'-b')$ se regroupe en $s - t$.
 
-**Attention, le piège.** La forme en une ligne est juste, et elle est plus risquée à l'examen : elle oblige à écrire d'un bloc ce que le correcteur attend en trois temps, et une erreur de regroupement y coûte tout. À l'examen, rédige les trois conditions, dans l'ordre. La forme compacte sert à **comprendre** que les conditions 2 et 3 sont deux stabilités qui travaillent ensemble.
+**Attention, le piège.** La forme en une ligne est juste, et elle est plus risquée à l'examen : elle oblige à écrire d'un bloc ce qui se vérifie bien mieux en trois temps, et une erreur de regroupement y coûte tout. À l'examen, rédige les trois conditions, dans l'ordre. La forme compacte sert à **comprendre** que les conditions 2 et 3 sont deux stabilités qui travaillent ensemble.
 
 **Le sous-espace engendré.** L'ensemble de **toutes** les combinaisons linéaires de $u_1, \dots, u_p$ s'appelle le **sous-espace engendré** par la famille $(u_1, \dots, u_p)$. On le note $\mathrm{Vect}(u_1, \dots, u_p)$ — lis ce symbole comme une abréviation : « l'ensemble de toutes les combinaisons de ces vecteurs ». Et c'est bien un sous-espace ; les trois conditions se vérifient sur place :
 

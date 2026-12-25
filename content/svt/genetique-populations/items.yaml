@@ -230,7 +230,7 @@ items:
         misconception: mc.svt.svt_genetique_pop.conditions-hw-mal-maniees
         feedback: >
           L'énoncé précise déjà que la population est de grand effectif et
-          que les trois autres conditions de Hardy-Weinberg sont vérifiées —
+          que les autres conditions de Hardy-Weinberg sont vérifiées —
           c'est exactement ce qui permet de conclure avec certitude que la
           fréquence allélique reste constante, sans avoir besoin d'un
           effectif précis au-delà de « suffisamment grand ».
@@ -246,7 +246,7 @@ items:
       $$q' = q^2 + \frac{1}{2}(2pq) = q^2 + pq = q(q+p) = q$$
 
       **Conclusion :** $q$ reste égal à $0{,}1$, indéfiniment, tant que les
-      quatre conditions restent vérifiées. La rareté du génotype homozygote
+      cinq conditions restent vérifiées. La rareté du génotype homozygote
       $a//a$ ne traduit aucune tendance à la disparition de l'allèle : la
       quasi-totalité de ses exemplaires est simplement invisible, protégée
       dans des hétérozygotes sains.
@@ -571,7 +571,7 @@ items:
       un coût (croissance plus lente, par exemple), le phénotype sensible
       redevient favorisé et la fréquence redescend.
 
-      **Ce que la séquence établit.** Que l'une des quatre conditions de
+      **Ce que la séquence établit.** Que l'une des cinq conditions de
       Hardy-Weinberg — l'absence de sélection — n'était pas remplie. C'est
       précisément l'ÉCART au modèle qui sert de diagnostic.
 

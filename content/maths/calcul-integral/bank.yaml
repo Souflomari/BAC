@@ -595,7 +595,7 @@ entries:
 
           $$\boxed{0 \leq w_n - u_n \leq \frac{e}{2}\sum_{k=1}^{n}\left(\frac{n}{n^2+k^2}\right)^{2}}$$
 
-          **Le piège à éviter.** Appliquer 3-b sans vérifier que $x_k$ est dans $[0,1]$. C'est la faute la plus coûteuse de l'exercice, et la plus facile à commettre : l'encadrement « a l'air » universel, il ne l'est pas. Le correcteur cherche cette ligne. Note d'ailleurs que la majoration $x_k < \frac1n$ est bien plus forte que ce qu'on demande ici — c'est la même idée, en plus fin, qui reviendra en 5-a.
+          **Le piège à éviter.** Appliquer 3-b sans vérifier que $x_k$ est dans $[0,1]$. La faute est facile à commettre : l'encadrement « a l'air » universel, il ne l'est pas. Écris cette ligne. Note d'ailleurs que la majoration $x_k < \frac1n$ est bien plus forte que ce qu'on demande ici — c'est la même idée, en plus fin, qui reviendra en 5-a.
         steps:
           - math: 'x_k = \dfrac{n}{n^2+k^2},\qquad u_n = \sum_{k=1}^{n} x_k,\qquad w_n = \sum_{k=1}^{n}\left(e^{x_k}-1\right)'
             note: "Même indexation, même nombre de termes : les deux sommes se soustraient terme à terme."

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 560"
      font-family="'IBM Plex Sans', system-ui, sans-serif"
-     aria-label="Une même pélite, suivie en profondeur croissante : à quelques kilomètres, à peine transformée ; vers 10 kilomètres, un schiste feuilleté ; vers 20 kilomètres, un gneiss rubané ; au-delà de 25 kilomètres, une migmatite mêlant zones solides et zones fondues — chaque faciès lit une profondeur.">
+     aria-label="Une même pélite, suivie en profondeur croissante : à quelques kilomètres, à peine transformée ; vers 10 kilomètres, un schiste feuilleté ; vers 20 kilomètres, un gneiss rubané ; au-delà de 25 kilomètres, une migmatite mêlant zones solides et zones fondues — les minéraux de chaque roche disent sa profondeur.">
   <title>Le métamorphisme régional comme jauge de profondeur</title>
 
   <!--
@@ -129,7 +129,7 @@
     <path d="M460,130 C445,130 445,130 445,155 C445,285 445,285 430,290
              C445,295 445,295 445,425 C445,450 445,450 460,450"
           fill="none" stroke="var(--figure-accent)" stroke-width="1.6"/>
-    <text x="475" y="278" font-size="11" font-weight="700" fill="var(--figure-accent)">lire le faciès</text>
+    <text x="475" y="278" font-size="11" font-weight="700" fill="var(--figure-accent)">lire les minéraux</text>
     <text x="475" y="293" font-size="11" font-weight="700" fill="var(--figure-accent)">→ lire la profondeur</text>
   </g><!-- /step-4 -->
 

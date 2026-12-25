@@ -213,7 +213,7 @@ Assemblés, ces quatre indices racontent une seule histoire cohérente, dans l'o
 
 ### Fermeture de l'arc
 
-Reviens à l'Everest du chapitre 1. Le calcaire à fossiles marins qui forme son sommet ne s'explique ni par une mer autrefois plus haute, ni par un miracle isolé : c'est un fragment de l'ancienne marge continentale indienne, formé près du niveau de la mer il y a des dizaines de millions d'années, qui s'est retrouvé pris dans la collision entre l'Inde et l'Asie, épaissi, empilé, parfois enfoui, puis progressivement soulevé et mis à nu par l'érosion — porté, centimètre par centimètre, jusqu'à 8 849 mètres d'altitude, par le même mécanisme de collision qui a fabriqué toute la chaîne himalayenne. Ce n'est pas la mer qui est montée jusqu'au sommet du monde. C'est un morceau de marge continentale, ancien fond marin compris, qui a été soulevé jusque-là par la tectonique.
+Reviens à l'Everest du chapitre 1. Le calcaire à fossiles marins qui forme son sommet ne s'explique ni par une mer autrefois plus haute, ni par un miracle isolé : c'est un fragment de l'ancienne marge continentale indienne, formé au fond d'une mer peu profonde il y a plusieurs centaines de millions d'années, qui s'est retrouvé pris dans la collision entre l'Inde et l'Asie, épaissi, empilé, parfois enfoui, puis progressivement soulevé et mis à nu par l'érosion — porté, centimètre par centimètre, jusqu'à 8 849 mètres d'altitude, par le même mécanisme de collision qui a fabriqué toute la chaîne himalayenne. Ce n'est pas la mer qui est montée jusqu'au sommet du monde. C'est un morceau de marge continentale, ancien fond marin compris, qui a été soulevé jusque-là par la tectonique.
 
 ---
 
