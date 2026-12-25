@@ -67,7 +67,7 @@ function svgAxe(a, ou) {
 function svgFaille(d, monte, p1, p2) {
   const m = (x) => (d > 0 ? x : 340 - x), F = (y) => 130 + (y - 30) * 0.5, k = monte > 0 ? -26 : 26, B = 170;
   const bloc = (dessus) => { const y0 = 62 + (dessus ? k : 0); return [[40, y0 + 30, 0.05], [y0 + 30, y0 + 50, 0.38], [y0 + 50, y0 + 74, 0.12], [y0 + 74, B, 0.22]].map(([a, b, o]) => { const c = dessus ? 330 : 10; return ch(`M${m(c)} ${a} L${r1(m(F(a)))} ${a} L${r1(m(F(b)))} ${b} L${m(c)} ${b} Z`, o); }).join(""); };
-  return svg(196, "Une faille inclinée coupe des couches ; la couche C est décalée", `${bloc(false)}${bloc(true)}<path d="M${r1(m(F(34)))} 34 L${r1(m(F(B + 8)))} ${B + 8}" stroke="${C.a}" stroke-width="3"/>${txt(m(60), 107, `C : haut à ${mille(p1)} m`, { w: 700 })}${txt(m(276), 107 + k, `C : haut à ${mille(p2)} m`, { w: 700 })}${txt(m(60), 190, "bloc 1")}${txt(170, 24, "le sol, aplani\u202f; décalage hors échelle", { c: C.dim })}${txt(m(280), 190, "bloc 2")}`);
+  return svg(196, "Une faille inclinée coupe des couches ; la couche C est décalée", `${bloc(false)}${bloc(true)}<path d="M${r1(m(F(34)))} 34 L${r1(m(F(B + 8)))} ${B + 8}" stroke="${C.a}" stroke-width="3"/>${txt(m(60), 107, `C : ${mille(p1)} m`, { w: 700 })}${txt(m(276), 107 + k, `C : ${mille(p2)} m`, { w: 700 })}${txt(m(60), 190, "bloc 1")}${txt(170, 24, "le sol, aplani\u202f; décalage hors échelle", { c: C.dim })}${txt(m(280), 190, "bloc 2")}`);
 }
 /** une carte : à l'est le paquet du dessus, ses klippes à l'ouest, une fenêtre parfois ; les zones portent une lettre */
 function svgCarte(miroir, kl, fen, lettres, pts, noms) {
