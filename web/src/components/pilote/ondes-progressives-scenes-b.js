@@ -85,11 +85,12 @@ scene("courbe", {
     const B1 = (this.gB1 = E("g", {}, g));
     this.b1S = ecran(B1, 200, 130, 60, 40);
     /* la figure du sujet : deux petits rectangles pleins d'une division de large, (a) sur le 2ᵉ trait vertical et le 2ᵉ trait
-       horizontal, (b) sur le 7ᵉ trait vertical et le 3ᵉ trait horizontal, leur nom dessous */
+       horizontal, (b) sur le 7ᵉ trait vertical et le 3ᵉ trait horizontal, leur nom à côté
+       (dessous, au téléphone, il couvrait le rectangle) */
     const rA = [this.b1S.X(S22.a), this.b1S.Y(1)], rB = [this.b1S.X(S22.b), this.b1S.Y(2)];
     for (const [r, nom] of [[rA, "(a)"], [rB, "(b)"]]) {
       E("rect", { x: r[0], y: r[1], width: 60, height: 22, class: "s-ink" }, B1);
-      lab(B1, r[0] + 30, r[1] + 52, nom, "op-g s-ink", "middle", 30);
+      lab(B1, r[0] + 70, r[1] + 22, nom, "op-g s-ink", "start", 30);
     }
     this.b1E = dbl(B1, `${fr(S22.div * 1000, 1)} ms`, "k-ink", "haut");
     this.b1E.set(this.b1S.X(8), this.b1S.X(9), this.b1S.Y(6.3), null);   // l'étalonnage : en bas à droite, une division

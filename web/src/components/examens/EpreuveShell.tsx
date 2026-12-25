@@ -46,6 +46,7 @@ import { CorrigeOfficiel } from "@/components/notion/CorrigeOfficiel";
 import { PointsCochables } from "@/components/notion/PointCochable";
 import { NoteMaison } from "@/components/notion/NoteMaison";
 import type { FigureEnonce } from "@/lib/figuresEnonceServeur";
+import type { DerivationStep } from "@/lib/content";
 // Le pipeline markdown/KaTeX (MdBlock, ~126 ko gzip avec KaTeX) n'est PAS
 // importé statiquement (2026-09-06, HANDOFF §11.27). Sur 3G lente (400 kb/s)
 // et processeur ×4, le bouton « Commencer » était visible à 4–7 s et ignorait
@@ -56,6 +57,7 @@ import type { FigureEnonce } from "@/lib/figuresEnonceServeur";
 // `data-sujet-complet` / `data-corrige-complet` restent vrais.
 type ModuleMd = typeof import("@/components/notion/AttemptFirstExercise");
 type MdComponent = ModuleMd["MdBlock"];
+type EtapesComponent = ModuleMd["Derivation"];
 const chargerMd = () => import("@/components/notion/AttemptFirstExercise");
 
 export interface ExamQuestionData {
@@ -65,6 +67,8 @@ export interface ExamQuestionData {
   partOfficiel?: boolean;
   stem: string;
   reasoning: string;
+  /** Les étapes du calcul et le résultat : sans elles, l'élève ne peut pas vérifier sa copie. */
+  steps?: DerivationStep[];
   /** Les éléments de réponse du ministère, quand la banque les porte à part. */
   corrigeOfficiel?: string;
   points?: number;
@@ -88,6 +92,8 @@ export interface ExamExoData {
   intro?: string;
   /** Hors du sujet officiel : montée avec la correction seulement. */
   noteMaison?: string;
+  /** Les chapitres du cours écrit que le corrigé cite par leur numéro. */
+  chapitresCites?: { n: number; titre: string }[];
   /** Les figures que l'énoncé nomme (`[[figure:slug]]`). */
   figures?: Record<string, FigureEnonce>;
   questions: ExamQuestionData[];
@@ -274,6 +280,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
   noter,
   bareme,
   Md,
+  Etapes,
 }: {
   exo: ExoData;
   i: number;
@@ -282,6 +289,8 @@ const ExerciceArticle = memo(function ExerciceArticle({
   enCorrection: boolean;
   /** Le rendu markdown/KaTeX, chargé à la demande (voir l'en-tête du module). */
   Md: MdComponent;
+  /** Le rendu des étapes de calcul, dans le même module. */
+  Etapes: EtapesComponent;
   verdicts: Record<string, Verdict>;
   coches: Record<string, number[]>;
   /** Les corrigés officiels dont les points se cochent. */
@@ -409,6 +418,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
                         {q.corrigeOfficiel ? "L’explication, écrite par nous" : "Raisonnement expert"}
                       </p>
                       <EnonceAvecFigures md={q.reasoning} figures={figures} Md={Md} />
+                      {q.steps && <Etapes id={`${cle}-etapes`} steps={q.steps} bare tout />}
                       <div
                         role="radiogroup"
                         aria-label={frenchTypography(`Auto-évaluation de la question (${formatPoints(qPts)} pt)`)}
@@ -474,6 +484,22 @@ const ExerciceArticle = memo(function ExerciceArticle({
           )}
           {enCorrection && (
             <div className="border-t border-subtle pt-3 text-body-sm bp-medium:pl-[5.75rem]">
+              {!!exo.chapitresCites?.length && (
+                <div data-chapitres-cites="" className="mb-3">
+                  <p className="text-secondary">
+                    {frenchTypography(exo.chapitresCites.length > 1 ? "Les chapitres cités dans ce corrigé, dans le cours écrit :" : "Le chapitre cité dans ce corrigé, dans le cours écrit :")}
+                  </p>
+                  <ul role="list">
+                    {exo.chapitresCites.map((c) => (
+                      <li key={c.n}>
+                        <Link href={`${notionHref(exo.subject, exo.notionSlug)}?chapitre=${c.n}`} className={LIEN_REVOIR.replace("font-semibold text-primary", "text-secondary")}>
+                          {`Chapitre ${c.n} · ${c.titre}`}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {chapitresDuMorceau(exo).map((c) => (
                 <LiensChapitre key={cleChapitre(c)} exo={c} />
               ))}
@@ -535,6 +561,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
   const [chargement, setChargement] = useState(false);
   const [erreurChargement, setErreurChargement] = useState(false);
   const [Md, setMd] = useState<MdComponent | null>(null);
+  const [Etapes, setEtapes] = useState<EtapesComponent | null>(null);
   const promesseMd = useRef<Promise<ModuleMd> | null>(null);
   useEffect(() => {
     setPret(true);
@@ -542,7 +569,12 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
     // Préchargement du pipeline dès l'hydratation — le temps de lire les
     // conditions. Si l'élève appuie avant, `commencer` attend la même promesse.
     promesseMd.current ??= chargerMd();
-    promesseMd.current.then((m) => setMd(() => m.MdBlock)).catch(() => {});
+    promesseMd.current
+      .then((m) => {
+        setEtapes(() => m.Derivation);
+        setMd(() => m.MdBlock);
+      })
+      .catch(() => {});
   }, [cleSauvegarde]);
   const [secondes, setSecondes] = useState(0);
   const [enPause, setEnPause] = useState(false);
@@ -582,7 +614,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
       d.push(n);
       e.questions.forEach((q, k) => {
         ps.push(formules(q.stem) + (k === 0 ? formules(e.intro) : 0));
-        pc.push(formules(q.reasoning));
+        pc.push(formules(q.reasoning) + (q.steps ?? []).reduce((s, e) => s + 1 + formules(e.note ?? undefined), 0));
       });
       n += e.questions.length;
     }
@@ -708,6 +740,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
       setErreurChargement(false);
       try {
         const m = await (promesseMd.current ??= chargerMd());
+        setEtapes(() => m.Derivation);
         setMd(() => m.MdBlock);
       } catch {
         // Réseau tombé entre la page et le module : on le dit, le bouton
@@ -948,7 +981,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
 
   // Impossible une fois `commencer` passé (il attend le module) ; TypeScript
   // ne le sait pas.
-  if (!Md) return null;
+  if (!Md || !Etapes) return null;
 
   const enCorrection = phase === "correction";
   const sujetComplet = reveleSujet >= nbUnites;
@@ -1028,8 +1061,30 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
                 Terminer l’épreuve
               </button>
             )}
+            {/* Au téléphone, le plan du sujet n'a pas la place : un corrigé de cinquante écrans se parcourait au doigt
+                (audit du 25 décembre). La liste native mène d'un exercice à l'autre. */}
+            {groupes.length > 1 && enCorrection && (
+              <select
+                aria-label="Aller à un exercice"
+                data-aller-exo=""
+                value=""
+                onChange={(e) => {
+                  const cible = document.getElementById(e.target.value);
+                  cible?.scrollIntoView({ block: "start" });
+                  cible?.focus({ preventScroll: true });
+                }}
+                className="min-h-touch max-w-[9.5rem] border border-field bg-surface-base px-2 text-body-sm font-semibold text-primary focus-ring bp-large:hidden print:hidden"
+              >
+                <option value="">Aller à…</option>
+                {groupes.map((g, k) => (
+                  <option key={k} value={`exo-${g.premier + 1}`}>
+                    {nomExo(g.numero)}
+                  </option>
+                ))}
+              </select>
+            )}
             {enCorrection && (
-              <p className="text-body-sm text-tertiary">
+              <p className="hidden text-body-sm text-tertiary bp-large:block">
                 {frenchTypography("Temps mis :")}{" "}
                 <span className="font-semibold text-primary tnum">
                   {formatDuree(chronoFinal.current)}
@@ -1080,6 +1135,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
               noter={noter}
               bareme={bareme}
               Md={Md}
+              Etapes={Etapes}
             />
           ))}
         </ol>

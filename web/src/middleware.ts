@@ -20,6 +20,7 @@
 
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { modeCompte } from "@/lib/auth/mode";
 
 /**
  * Budget accordé au rafraîchissement de session. Deux secondes : au-delà,
@@ -30,7 +31,7 @@ import { NextResponse, type NextRequest } from "next/server";
 const AUTH_DELAI_MS = 2000;
 
 export async function middleware(request: NextRequest) {
-  if (process.env.NEXT_PUBLIC_AUTH_MODE !== "live") {
+  if (modeCompte() !== "live") {
     return NextResponse.next();
   }
 

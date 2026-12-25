@@ -50,6 +50,10 @@ function Continuer({ reprise }: { reprise: RepriseLecon }) {
   const { filiere, mounted } = useFiliere();
   const finie = /exercices$/.test(reprise.href);
   const suivante = finie && mounted ? leconSuivante(reprise.cle, filiere) : null;
+  // une leçon laissée en route passe avant une leçon nouvelle
+  const second = reprise.autre
+    ? { cle: reprise.autre.cle, texte: `À finir aussi : ${TITRES_LECONS[reprise.autre.cle]}, étape ${reprise.autre.index} sur ${reprise.autre.total}` }
+    : suivante && { cle: suivante.cle, texte: `Leçon suivante : ${suivante.titre}` };
   // `suppressHydrationWarning` : le script d'avant la peinture a déjà écrit ces textes (accueil-avant-peinture.ts)
   return (
     <section aria-label="Continuer" data-reprise="" className="pt-8 bp-expanded:pt-0">
@@ -63,13 +67,13 @@ function Continuer({ reprise }: { reprise: RepriseLecon }) {
       <Link href={reprise.href} data-primary-action="" data-retour-action="" suppressHydrationWarning className="btn-primary mt-5 w-full focus-ring bp-medium:w-auto">
         {reprise.action}
       </Link>
-      <p data-retour-suivante="" suppressHydrationWarning hidden={!finie} className="mt-1 min-h-touch">
-        {suivante && (
+      <p data-retour-suivante="" suppressHydrationWarning hidden={!finie && !reprise.autre} className="mt-1 min-h-touch">
+        {second && (
           <Link
-            href={`/pilote/${suivante.cle}`}
+            href={`/pilote/${second.cle}`}
             className="inline-flex min-h-touch items-center text-body-sm text-secondary underline decoration-border-soft underline-offset-4 hover:text-primary focus-ring"
           >
-            {fr(`Leçon suivante : ${suivante.titre}`)}
+            {fr(second.texte)}
           </Link>
         )}
       </p>

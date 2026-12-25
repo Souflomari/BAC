@@ -399,7 +399,7 @@ const STEPS=[
   text:['À l’échelle de l’organisme : les globules en faucille bouchent les petits vaisseaux (douleurs) et sont détruits trop vite (anémie).',
     {t:'Un nucléotide, un acide aminé, un [[caractere|caractère]] : c’est la relation gène → protéine → caractère que le bac attend.',a:1,fort:true}]},
 {cle:'maroc',beat:7,scene:'levels',set:{lv:0},seq:[{p:{map:1},d:1500,w:300}],
-  text:['Ce que ça a changé : depuis Ingram, on lit les maladies héréditaires nucléotide par nucléotide.',
+  text:['Ce que ça a changé : une maladie héréditaire s’explique par une molécule. Vingt ans après Ingram, on a su lire l’ADN lui-même, nucléotide par nucléotide.',
     {t:'Au Maroc, la [[thalassemie|β-thalassémie]] est un problème de santé majeur ; les généticiens y ont identifié les allèles les plus fréquents.',a:0},
     {t:'Parmi eux : la délétion vue au codon 6, et une substitution au codon 39. Les connaître permet de dépister les porteurs.',a:0}]},
 {cle:'v-chaine',beat:7,scene:'levels',set:{lv:1,map:0,m1:1,c1:1,o1:1,flow:1},

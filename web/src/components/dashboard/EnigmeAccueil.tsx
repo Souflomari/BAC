@@ -141,7 +141,10 @@ export function EnigmeAccueil() {
     <section aria-labelledby="enigme-question" data-enigme="" data-temps={t > 0 ? "" : undefined} className="enigme-cadre">
       <div className="enigme">
         <div className="enigme-texte px-gutter pb-4 pt-5 bp-expanded:px-0 bp-expanded:pb-6 bp-expanded:pt-0">
-          <p className="mb-1 text-body-sm font-semibold text-signal">Bac sciences{"\u202f"}: une question du programme</p>
+          <p data-promesse="" className="max-w-lead text-body font-semibold text-primary">
+            {fr("Réussis ton bac sciences : des leçons, des exercices, les vrais sujets. Gratuit, sans compte.")}
+          </p>
+          <p className="mb-1 mt-3 text-body-sm font-semibold text-signal">Commence par une question du programme</p>
           <p id="enigme-recit" className="max-w-lead text-body-lg text-secondary">
             Un crâne sort d’une mine, à Jebel Irhoud, entre Safi et Marrakech. Aucune date dessus.
           </p>

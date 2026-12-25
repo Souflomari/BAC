@@ -29,7 +29,7 @@ export default function NotFound() {
         <span
           className={cn(
             "font-display text-display font-bold",
-            "text-border-soft",
+            "text-secondary",
             "select-none"
           )}
           aria-hidden="true"

@@ -49,7 +49,7 @@ const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 const PARI_NOTE='Pari noté. Fais l’expérience.';
 // l'état complet d'une figure : tout est redit, rien n'est hérité de la figure d'avant
-const Z=(f,o={})=>({f,dz:T.DZ0(f),yz:T.YZ0(f)||60,cb:0,bd:0,rp:0,multi:0,a:0,gry:1,np:0,x1:1,x2:3,x3:5,lect:0,cur:0,tt:10,trou:0,pt:0,asy:0,asyL:0,ecart:0,eq:0,ll:0,...o});
+const Z=(f,o={})=>({f,dz:T.DZ0(f),yz:T.YZ0(f)||60,cb:0,bd:0,rp:0,multi:0,a:0,gry:1,np:0,x1:1,x2:3,x3:5,lect:0,cur:0,tt:10,trou:0,pt:0,asy:0,asyL:0,ecart:0,eq:0,ll:0,vers:0,...o});
 // une limite en ligne : \lim_{x→a} g(x), avec son texte de repli
 const L=(a,aAlt,g,gAlt)=>M(`\\lim_{x\\to ${a}} ${g}`,`lim_{x→${aAlt}} ${gAlt}`);
 const LT=(a,aAlt,g,gAlt)=>[`\\lim_{x\\to ${a}} ${g}`,`lim_{x→${aAlt}} ${gAlt}`];
@@ -264,7 +264,7 @@ const STEPS=[
       html:`L’écart tend vers 0 : C(t) s’approche de ${CU.conc} sans jamais l’atteindre. Et ${CU.conc} vient de ${T.SEL}t/${T.RETOUR.a}t : à la longue, la cuve ne contient presque que l’eau versée, à ${CU.conc} g/L. <b>Une limite se démontre : sans tableau, sans calculatrice.</b>`}}},
 
 /* ===== 9. au bac ===== */
-{cle:'bac',beat:9,scene:'lim',set:Z('bac21c'),d:1,sujet:'le premier geste devant une limite',
+{cle:'bac',beat:9,scene:'lim',set:Z('bac21c',{vers:1}),d:1,sujet:'le premier geste devant une limite',
   text:['Sciences expérimentales, session normale 2021, exercice 1 (2 points).',{t:'Quel est le premier geste ?',fort:true}],
   html:()=>ENONCE([`1. a) (0,5) Résoudre dans ℝ l’équation : ${M('e^{2x}-4e^x+3=0','e^{2x} − 4e^x + 3 = 0')}`,BAC_C()])+ADMIS(`Tu verras la fonction exponentielle plus tard. Ici, il suffit de : e⁰ = 1 ; e<sup><i>x</i></sup> tend vers 1 quand ${x_} tend vers 0 ; e<sup><i>x</i></sup> ≠ 1 si ${x_} ≠ 0 ; e<sup>2<i>x</i></sup> = (e<sup><i>x</i></sup>)². La question 1 a) se traite en posant <i>t</i> = e<sup><i>x</i></sup>.`),
   pari:{...VF([
@@ -276,7 +276,7 @@ const STEPS=[
   html:()=>ENONCE([`1. ${BAC_C()}`]),
   text:['La question 1 a) a donné les racines de <i>t</i>² − 4<i>t</i> + 3, avec <i>t</i> = e<sup><i>x</i></sup>.'],
   deriv:[{tex:'e^0=1:\\ 1-4+3=0\\ \\text{et}\\ 1-1=0',alt:'en 0 : 1 − 4 + 3 = 0 et 1 − 1 = 0',r:'e⁰ = 1 : forme 0/0.'}],
-  pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{cb:1},d:1400},{p:{trou:1},d:800}],opts:[
+  pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{cb:1,vers:0},d:1400},{p:{trou:1},d:800}],opts:[
     {t:M(`e^{2x}-4e^x+3=${T.facTex(T.BAC_T.r1).replace(/x/g,'e^x')}${T.facTex(T.BAC_T.r2).replace(/x/g,'e^x')}`,`e^{2x} − 4e^x + 3 = ${T.bacFac(-T.BAC_T.r1,-T.BAC_T.r2)}`),ok:true,fb:`Oui : les racines de <i>t</i>² − 4<i>t</i> + 3 sont ${T.BAC_T.r1} et ${T.BAC_T.r2}, donc <i>t</i>² − 4<i>t</i> + 3 = (<i>t</i> − ${T.BAC_T.r1})(<i>t</i> − ${T.BAC_T.r2}).`},
     {t:M(`e^{2x}-4e^x+3=(e^x+${T.BAC_T.r1})(e^x-${T.BAC_T.r2})`,`e^{2x} − 4e^x + 3 = ${T.bacFac(T.BAC_T.r1,-T.BAC_T.r2)}`),indice:`Pose <i>t</i> = e<sup><i>x</i></sup>, comme en 1 a) : quelles sont les racines de <i>t</i>² − 4<i>t</i> + 3 ?`,fb:`Tu as changé le signe d’une racine : (e<sup><i>x</i></sup> + ${T.BAC_T.r1}) s’annule pour e<sup><i>x</i></sup> = −${T.BAC_T.r1}, qui n’est pas une racine.`},
     {t:M(`e^{2x}-4e^x+3=(e^x-${T.BAC_T.r1})(e^x+${T.BAC_T.r2})`,`e^{2x} − 4e^x + 3 = ${T.bacFac(-T.BAC_T.r1,T.BAC_T.r2)}`),indice:`Pose <i>t</i> = e<sup><i>x</i></sup>, comme en 1 a) : quelles sont les racines de <i>t</i>² − 4<i>t</i> + 3 ?`,fb:`Tu as changé le signe d’une racine : (e<sup><i>x</i></sup> + ${T.BAC_T.r2}) s’annule pour e<sup><i>x</i></sup> = −${T.BAC_T.r2}, qui n’est pas une racine.`}],

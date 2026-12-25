@@ -17,7 +17,7 @@ import { frenchTypography as fr } from "@/lib/frenchTypography";
 import { journal, lireJournal } from "@/lib/journal";
 import { repriseLecon } from "@/lib/reprise-lecon";
 import { FILIERE_KEY } from "@/lib/useFiliere";
-import { aDejaRepondu, chargerRevision, quand } from "@/lib/revision-legere";
+import { aDejaRepondu, chargerRevision, manqueAujourdhui, quand } from "@/lib/revision-legere";
 import type { QuestionARevoir } from "@/lib/revision";
 import { ajusterFormules } from "./ajuster-formules";
 import { juger, type Question } from "./juger";
@@ -304,7 +304,9 @@ function Fin({ jouees, manquees, faites }: { jouees: number; manquees: number; f
         : "Tout est encore là. Ces points reviendront plus tard, avec d’autres nombres."
       : faites > 0
         ? "Tu as déjà fait ta révision du jour."
-        : "Rien à revoir aujourd’hui. Les questions viennent de ce que tu as fait dans les leçons et les exercices.";
+        : manqueAujourdhui(lireJournal(), Date.now())
+          ? "Rien pour aujourd’hui. Demain, on reprend ce que tu as manqué."
+          : "Rien à revoir aujourd’hui. Les questions viennent de ce que tu as fait dans les leçons et les exercices.";
   return (
     <>
       <p className="mt-4 max-w-lead text-body-lg text-secondary">{phrase}</p>

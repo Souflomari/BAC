@@ -518,7 +518,7 @@ export function SiteHeader({ className, container, notions = [], epreuves = [] }
             "state-layer -mx-2 px-2",
             "focus-ring"
           )}
-          aria-label={frenchTypography("Retour à l'accueil")}
+          aria-label={frenchTypography("bac. Retour à l’accueil")}
         >
           <span className="font-display text-h2 font-bold leading-none tracking-tight">
             bac<span className="text-signal">.</span>

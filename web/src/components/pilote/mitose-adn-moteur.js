@@ -250,7 +250,7 @@ const STEPS = [
       ["à la fin du palier haut, jusqu’à la chute", "Oui : la mitose est sur le palier haut, jusqu’à la chute. L’ADN y est déjà doublé : elle ne copie pas, elle partage.", 1],
       ["sur le palier bas, après la chute", "Après la chute, les deux cellules sont déjà formées : c’est la phase G₁ de chaque fille, pas la mitose."]]) } },
 { cle: "condensation", beat: 6, scene: "cycle", set: CY({ u: 2, chr: 1, vis: 1, lab: 3, hl: 1 }), seq: [{ p: { u: 3 }, d: 1800, w: 300 }], sujet: "ce que change la condensation",
-  text: ["En mitose, le chromosome se condense : il se replie jusqu’à former un X.", { t: "Qu’est-ce que la condensation change dans le chromosome ?", fort: true }],
+  text: ["En mitose, le chromosome se condense : il se replie, et sa forme de X devient visible.", { t: "Qu’est-ce que la condensation change dans le chromosome ?", fort: true }],
   pari: { label: "Réponds",
     apres: { html: "Même ADN, même quantité : seul l’emballage change. L’ADN déroulé de l’interphase s’appelle la [[chromatine]] ; le mot [[mitose]] vient du grec « fil »." },
     ...VF([

@@ -61,7 +61,6 @@ return monterLecon(root, (ctx) => {
   const dsNR = fr(DISP.nR, 2), dsNV = fr(DISP.nV, 2), dsVR = fr(DISP.vR / 1e8, 2), dsVV = fr(DISP.vV / 1e8, 2), dsNM = fr(DISP.nM, 2);
   const inuNu = sci(INDICE_NU.nu), inuL = nmS(INDICE_NU.lam), inuV = e8(INDICE_NU.v, 1), inuN = fr(INDICE_NU.n, 1), inuF1 = fr(INDICE_NU.fauxInv, 2);
   const b21 = S21.bareme.map((b) => fr(b, b === 0.5 ? 1 : 2)), b25 = S25.bareme.map((b) => fr(b, 1));
-  const s21nuJ = sci(S21.nuJ, 2), s21vJ = sci(S21.vJ, 2), s21vR = sci(S21.vR, 2), s21d = sci(S21.d, 1);
   const s25L = cmS(S25.L), s25Lp = cmS(S25.Lp), s25n = fr(S25.n, 2), s25v = e8(S25.v, 2), s25F1 = e8(S25.fauxNC, 2), s25F2 = e8(S25.fauxC, 2);
   const cq = COPIE_Q1, cqF = sci(cq.faux), cqJ = sci(cq.juste), cqI = sci(cq.inv);
   const hD = (x) => fr(x, 0);
@@ -449,15 +448,14 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p><i>L</i> = (2<i>λ</i>/<i>a</i>)·<i>D</i> : la droite passe par l’origine, sa pente vaut 2<i>λ</i>/<i>a</i>.</p>" },
       } },
     { cle: "bac-ed", beat: 10, scene: "droite", set: { jeu: "bac21n", tit: "Sujet 2021 N, Ex. II", sub: `a = ${mmS(S21.a)} mm`, pente: 0 },
-      text: ["Voici la rédaction attendue, ligne à ligne.", `Barème imprimé du sujet 2021 N, exercice II : ${b21.join(" + ")} = 3 points.`],
+      text: ["Voici la rédaction des questions 3.1 et 3.2, ligne à ligne.", `Barème imprimé du sujet : ${b21[4]} + ${b21[5]} point. Sur la droite du sujet, on lit <i>L</i> = 2,4 cm pour <i>D</i> = 120 cm.`],
       deriv: [
-        { tex: tx`\text{1)}\ \text{C : la lumière blanche est polychromatique}`, alt: "1) C : la lumière blanche est polychromatique", r: "le prisme la sépare en plusieurs radiations : la lettre de Newton" },
-        { tex: tx`\text{2.1)}\ \nu_j=\dfrac{c}{\lambda_{0j}}=\dfrac{${TS(C, 0)}}{${TN(nm(S21.lam0J), 0)}\times10^{-9}}=${TS(S21.nuJ, 2)}\ \mathrm{Hz}`, alt: `2.1) ν_j = c/λ_0j = ${s21nuJ} Hz`, r: "l’expression littérale d’abord ; *λ*_{0j} dans le vide, en mètres" },
-        { tex: tx`\text{2.2)}\ \begin{aligned}v_j&=\lambda_j\,\nu_j\\&=${TN(nm(S21.lamJ), 0)}\times10^{-9}\times${TS(S21.nuJ, 2)}\\&=${TS(S21.vJ, 2)}\ \mathrm{m\cdot s^{-1}}\\ v_r&=\lambda_r\,\nu_r\\&=${TN(nm(S21.lamR), 0)}\times10^{-9}\times${TS(S21.nuR, 2)}\\&=${TS(S21.vR, 2)}\ \mathrm{m\cdot s^{-1}}\end{aligned}`, alt: `2.2) v_j = ${s21vJ} m·s⁻¹ ; v_r = ${s21vR} m·s⁻¹`, r: "dans le prisme, *v* = *λ*·*ν*" },
-        { tex: tx`\text{2.3)}\ v\ \text{dépend de}\ \nu\ :\ \text{prisme dispersif}`, alt: "2.3) v dépend de ν : le prisme est dispersif", r: "deux radiations, deux célérités : le prisme est dispersif" },
-        { tex: tx`\text{3.1)}\ L=\dfrac{2\lambda D}{a}`, alt: "3.1) L = 2λD/a", r: "*θ* de l’axe au bord ; tan *θ* ≈ *θ*" },
-        { tex: tx`\text{3.2)}\ p=\dfrac{2\lambda}{a}\ \Rightarrow\ \lambda=\dfrac{p\,a}{2}`, alt: "3.2) p = 2λ/a, donc λ = p·a/2", r: "on lit la pente *p* de la droite passant par l’origine" },
-        { tex: tx`\text{3.3)}\ \begin{aligned}d&=\dfrac{2\lambda D_i}{L_i}=\dfrac{2\times${TS(S21.lam, 0)}\times${TN(S21.Di, 0)}}{${TS(S21.Li, 0)}}\\&=${TS(S21.d, 1)}\ \mathrm{m}\end{aligned}`, alt: `3.3) d = 2λD_i/L_i = ${s21d} m`, r: "le cheveu diffracte comme une fente de largeur *d*" },
+        { tex: tx`\text{3.1)}\ \tan\theta=\dfrac{L/2}{D}\approx\theta`, alt: "3.1) tan θ = (L/2)/D ≈ θ", r: "*θ* va de l’axe au bord de la tache : la demi-largeur" },
+        { tex: tx`\theta=\dfrac{\lambda}{a}`, alt: "θ = λ/a", r: "la diffraction par une fente de largeur *a*" },
+        { tex: tx`\dfrac{L}{2D}=\dfrac{\lambda}{a}\ \Rightarrow\ L=\dfrac{2\lambda D}{a}`, alt: "L/(2D) = λ/a, donc L = 2λD/a", r: "les deux expressions de *θ* sont égales" },
+        { tex: tx`\text{3.2)}\ p=\dfrac{2\lambda}{a}\ \Rightarrow\ \lambda=\dfrac{p\,a}{2}`, alt: "3.2) p = 2λ/a, donc λ = p·a/2", r: "*L* = *p*·*D* : une droite qui passe par l’origine, de pente *p*" },
+        { tex: tx`p=\dfrac{2{,}4\ \mathrm{cm}}{120\ \mathrm{cm}}=2{,}0\times10^{-2}`, alt: "p = 2,4 cm / 120 cm = 2,0·10⁻²", r: "un point de la droite suffit ; cm sur cm : pas d’unité" },
+        { tex: tx`\begin{aligned}\lambda&=\dfrac{2{,}0\times10^{-2}\times${TS(S21.a, 1)}}{2}\\&=6{,}0\times10^{-7}\ \mathrm{m}=600\ \mathrm{nm}\end{aligned}`, alt: `λ = 2,0·10⁻² × ${sci(S21.a, 1)} / 2 = 6,0·10⁻⁷ m = 600 nm`, r: `*a* = ${mmS(S21.a)} mm = ${sci(S21.a, 1)} m` },
       ] },
     { cle: "bac2-L", beat: 10, scene: "corde", set: B({ sym: 1, a: ENIGME.a2, lam: LAM, D: ENIGME.D, ray: 1, Lc: 1, th: 1, note: 0, tit: "Sujet 2025 R, Ex. 2", sub: `L = ${s25L} cm` }), sujet: "tan θ = L/(2D) : la demi-largeur de la tache",
       text: ["Sujet de la session de rattrapage 2025. Voici l’énoncé, avec les premières réponses."],

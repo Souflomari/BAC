@@ -17,6 +17,8 @@ import { EpreuveShell, type EpreuveData } from "@/components/examens/EpreuveShel
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
 import { loadNotion } from "@/lib/content";
+import { extractChapterHeadings } from "@/lib/chapters";
+import { numerosDesChapitres } from "@/lib/chapitres-cites";
 import { pilotesDuChapitre, PILOTES_PROPOSES } from "@/lib/pilotes";
 import { NUMERO_PROBLEME, type RefChapitre } from "@/lib/bilan-epreuve";
 import type { FiliereId, SubjectId } from "@/lib/curriculum";
@@ -111,6 +113,15 @@ function figuresDe(x: ExamExercice) {
   );
 }
 
+/** Les chapitres du cours écrit que le corrigé d'un morceau cite par leur numéro, avec leur titre. */
+function chapitresCites(x: ExamExercice) {
+  const titres = extractChapterHeadings(loadNotion(`${x.subject}/${x.notionSlug}`)?.lessonMd ?? "");
+  const textes = x.entry.questions.flatMap((q) => [q.reasoning, ...(q.steps ?? []).map((e) => e.note ?? "")]);
+  return numerosDesChapitres(textes)
+    .filter((n) => n >= 1 && n <= titres.length)
+    .map((n) => ({ n, titre: titres[n - 1].shortTitle }));
+}
+
 export default function EpreuvePage({ params }: { params: { id: string } }) {
   const ep = getEpreuve(params.id);
   if (!ep) notFound();
@@ -145,6 +156,7 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
       intro: x.entry.intro,
       noteMaison: x.entry.noteMaison,
       figures: figuresDe(x),
+      chapitresCites: chapitresCites(x),
       questions: x.entry.questions.map((q) => ({
         id: q.id,
         part: (q as { part?: string }).part
@@ -153,6 +165,7 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
         partOfficiel: q.partOfficiel,
         stem: q.stem,
         reasoning: q.reasoning,
+        steps: q.steps,
         corrigeOfficiel: q.corrigeOfficiel,
         points: q.points,
         numero: q.numero,

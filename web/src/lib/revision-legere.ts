@@ -17,6 +17,11 @@ export function aDejaRepondu(journal: Brut[], maintenant: number): boolean {
   return journal.some((e) => /^(lecon|exo|revision)_reponse$/.test(String(e && e.type)) && jour(Date.parse(String(e.t))) < jour(maintenant));
 }
 
+/** Une question manquée aujourd'hui revient demain (`revision.ts`) : « rien à revoir » serait faux pour qui vient d'en manquer. */
+export function manqueAujourdhui(journal: Brut[], maintenant: number): boolean {
+  return journal.some((e) => REPONSES.has(String(e?.type)) && e.juste === false && jourMaroc(Date.parse(String(e.t))) === jourMaroc(maintenant));
+}
+
 /** La révision du jour, avec les catalogues des seules leçons où l'élève a répondu. */
 export async function chargerRevision(journal: Brut[], maintenant: Date, filiere: string | null): Promise<RevisionDuJour> {
   const [{ revisionDuJour }, { CHARGEURS_CATALOGUE }] = await Promise.all([import("./revision"), import("./apprentissage-catalogue/chargeurs")]);

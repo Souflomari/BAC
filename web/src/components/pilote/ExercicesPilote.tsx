@@ -207,14 +207,19 @@ export function ExercicesPilote({
   useEffect(() => {
     if (pret && !etats.length) setEtats(exercices.map(() => etatNeuf(nouvelleGraine(), 0)));
   }, [pret, etats.length, exercices]);
-  // à l'ouverture : l'exercice demandé par l'adresse (`?exercice=<id>`), sinon le premier pas encore fait
+  // à l'ouverture : l'exercice demandé par l'adresse (`?exercice=<id>`), sinon là où il s'était arrêté
   useEffect(() => {
     if (!pret || !exercices.length) return;
     const passe = dejaFait(nom, exercices);
     setDeja(passe);
     const demande = new URLSearchParams(window.location.search).get("exercice");
     const vise = demande ? exercices.findIndex((x) => x.id === demande) : -1;
-    const suivant = exercices.findIndex((x) => (passe[x.id] ?? "nonfait") === "nonfait" || passe[x.id] === "encours");
+    // là où l'élève s'est arrêté : son dernier exercice s'il n'est pas fini, sinon le premier à faire après lui
+    const aFaire = (x: Gabarit) => (passe[x.id] ?? "nonfait") === "nonfait" || passe[x.id] === "encours";
+    const vus = lireJournal().filter((v) => v.notion === nom && typeof v.gabarit === "string" && String(v.type).startsWith("exo_"));
+    const dernier = vus.length ? exercices.findIndex((x) => x.id === vus[vus.length - 1].gabarit) : 0;
+    const apres = exercices.findIndex((x, i) => i >= dernier && aFaire(x));
+    const suivant = apres >= 0 ? apres : exercices.findIndex(aFaire);
     setK(vise >= 0 ? vise : Math.max(0, suivant));
   }, [pret, exercices, nom]);
   // le résultat d'un exercice : celui de cette visite s'il est commencé, sinon celui d'avant

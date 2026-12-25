@@ -166,7 +166,7 @@ const STEPS=[
     {t:`> 0, car <i>f</i> est croissante`,indice:`Le sens de <i>f</i> est-il celui de la suite ? Regarde le signe de ${un1} − ${un}.`,fb:`Tu as lu le sens de la suite sur celui de <i>f</i>. Le sens de <i>f</i> ne dit pas celui de la suite : on étudie le signe de ${un1} − ${un}.`},
     {t:M('u_n-u_{n+1}=\\tfrac12(2-u_n)>0,\\ \\text{donc décroissante}',`${un} − ${un1} = ½(2 − ${un}) > 0, donc décroissante`),indice:`Quelle différence étudie-t-on : ${un1} − ${un} ou ${un} − ${un1} ?`,fb:`Tu as inversé la différence et perdu un signe : ${un} − ${un1} = −½(2 − ${un}). On étudie ${un1} − ${un}, positive ici : la suite croît.`}]}},
 {cle:'depart-mono',beat:4,scene:'toile',set:{u0:5,k:0,cad:0,zone:0,ecart:0,axeU:1},sujet:'f croissante, mais la suite ?',
-  text:[`Avec ${U(0)} = 5, ${F('<i>x</i>')} est toujours croissante.`,{t:'La suite est…',fort:true}],
+  text:[`Avec ${U(0)} = 5, la fonction <i>f</i> n’a pas changé : elle est croissante.`,{t:'La suite est…',fort:true}],
   pari:{...VF([
     ['décroissante',true,`Oui : ${un} > 2, donc ${F(un)} − ${un} = ½(2 − ${un}) &lt; 0. La courbe est sous la droite, les marches descendent.`],
     ['croissante, car <i>f</i> l’est',false,`Tu as confondu « <i>f</i> croissante » et « (${un}) croissante ». Regarde le signe de ${F(un)} − ${un} : ${U(1)} = ${fr(T.U_DEPART5_1,1)} est plus petit que ${U(0)} = 5.`,`${U(1)} = ${fr(T.U_DEPART5_1,1)} et ${U(0)} = 5 : qui est le plus grand ?`],

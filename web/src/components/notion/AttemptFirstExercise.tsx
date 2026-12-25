@@ -40,6 +40,8 @@ import { echappeBloc } from "@/lib/markdownEnLigne";
 import { Icon } from "@/components/ui/Icon";
 import { FortCochable } from "./PointCochable";
 import { Derivation } from "./Derivation";
+// Le corrigé des épreuves charge ce module à la demande : il y prend aussi les étapes de calcul (EpreuveShell).
+export { Derivation };
 import { useAttemptRecorder } from "./AttemptEvents";
 import { useHydrated } from "@/lib/useHydrated";
 import { EnonceAvecFigures } from "./EnonceAvecFigures";

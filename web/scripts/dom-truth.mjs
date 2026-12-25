@@ -4499,6 +4499,7 @@ try {
     const encours = await epage.evaluate(() => ({
       exos: document.querySelectorAll("[data-exam-exo]").length,
       fuite: document.body.innerText.toLowerCase().includes("raisonnement expert"),
+      etapes: document.querySelectorAll("[data-derivation]").length,
     }));
     await epage.click("[data-barre-epreuve] button.btn-primary");
     // Le corrigé se révèle exercice par exercice (transitions découpées) :
@@ -4512,6 +4513,18 @@ try {
       radios: document.querySelectorAll("[role='radiogroup']").length,
       note: !!document.querySelector("[data-note-indicative]"),
     }));
+    // Les étapes du calcul et le résultat (audit du 25 décembre : ils existaient et ne s'affichaient jamais), toutes
+    // d'un coup, et seulement après « Terminer ».
+    checks++;
+    const etapes = await epage.evaluate(() => {
+      const blocs = [...document.querySelectorAll("[data-exam-corrige] [data-derivation]")];
+      return { blocs: blocs.length, lignes: blocs.reduce((s, b) => s + b.querySelectorAll("[data-step] .katex").length, 0), boutons: blocs.reduce((s, b) => s + b.querySelectorAll("button").length, 0) };
+    });
+    if (encours.etapes > 0 || etapes.blocs < 10 || etapes.lignes < etapes.blocs * 2 || etapes.boutons > 0) {
+      failures += fail(`étapes du corrigé : ${etapes.blocs} questions, ${etapes.lignes} lignes, ${etapes.boutons} boutons ; ${encours.etapes} avant la fin`);
+    } else {
+      console.log(`  ✓ ${etapes.blocs} questions corrigées avec leurs étapes de calcul (${etapes.lignes} lignes), aucune avant la fin`);
+    }
     if (encours.fuite || encours.exos === 0) {
       failures += fail(`épreuve en cours : exos=${encours.exos} fuite=${encours.fuite}`);
     } else if (correction.couverts !== correction.exos || correction.radios === 0 || !correction.note) {

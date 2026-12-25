@@ -331,7 +331,7 @@ function go(i){
   enScene=null;
   let fresh=false;
   if(curScene!==sc){if(curScene){curScene.g.style.opacity=0;curScene.g.setAttribute('class','scene sort');}cadrer(st,sc,true);sc.p={...st.base};sc.render();sc.g.style.opacity=1;sc.g.setAttribute('class','scene on');curScene=sc;fresh=true;}else cadrer(st,sc,false);
-  if(i!==cur)journal({type:'lecon_etape',notion:NOM,cle:st.k,index:i+1,total:STEPS.length});
+  if(i!==cur)journal({type:'lecon_etape',notion:NOM,cle:st.k,index:i+1,total:STEPS.length,...(i===STEPS.length-1?{a_reprendre:aReprendre()}:{})});
   cur=i;loin=Math.max(loin,i);tVue=performance.now();renderPanel(st);updateChrome(st);
   animate(sc,st,my,fresh);speak(st);
 }
@@ -353,7 +353,7 @@ function renderPanel(st){
   if(st.tex)h+=texHTML(st.tex);
   if(st.deriv){if(S.lignes[st.k]==null)S.lignes[st.k]=st.pari&&S.ans[st.k]!=null?st.deriv.length:1;h+=derivHTML(st);}
   if(st.html)h+=st.html();
-  if(st.id===STEPS.length-1){file=null;h+=refaireHTML();}
+  if(st.id===STEPS.length-1){file=null;h=aReprendre()?refaireHTML()+h:h+refaireHTML();}
   if(st.pari)h+=pariHTML(st)+`<div class="fb" id="fb"></div><div class="apres" id="apres">${S.ans[st.k]!=null&&resolu(st)?apresHTML(st.pari):''}</div><div id="jumz">${S.jum[st.k]&&!aRefaire(st)?jumelleHTML(st):''}</div>`;
   if(st.redige)h+=`<section class="redige" aria-label="Ta réponse écrite">${redigeHTML(st)}</section>`;
   if(st.ctl)h+=CTL[st.ctl].html(st);
@@ -497,12 +497,22 @@ function noterRedige(st){const e=S.red[st.k];if(!e||!e.vu||e.note)return;e.note=
 function indices(t){return String(t).split(/(<[^>]+>)/).map((m,i)=>i%2?m:m
   .replace(/_\{([^}]*)\}|_((?:[\p{L}\p{N}∞₀-₉]|,(?=\p{L}))+)/gu,(_,a,b)=>`<sub>${a||b}</sub>`)
   .replace(/\^\{([^}]*)\}|\^\(([^()]*(?:\([^()]*\)[^()]*)*)\)|\^([\p{L}\p{N}])/gu,(_,a,b,c)=>`<sup>${a||b||c}</sup>`)).join('');}
-function refaireHTML(){const R=ratees();if(!R.length)return '';
+/* Une leçon parcourue n'est pas une leçon comprise (audit du 25 décembre : 3 questions sur 18 donnaient « Leçon finie »).
+   Quand plus d'un tiers des questions faites restent manquées, ni refaites ni rattrapées par leur jumelle, le bilan met
+   ces questions avant les exercices, et l'accueil le dit aussi (`a_reprendre` dans le journal, lu par lib/reprise-lecon). */
+function aReprendre(){const F=STEPS.filter(x=>x.pari&&isQuiz(x.pari)&&S.first[x.k]!=null).length,
+  m=ratees().filter(x=>!S.refait[x.k]&&!(S.jum[x.k]&&S.jum[x.k].a!=null&&x.pari.jumelle.opts[S.jum[x.k].a].ok)).length;
+  return m*3>F?m:0;}
+function refaireHTML(){const R=ratees();if(!R.length)return '';const avant=aReprendre()>0;
   const reste=R.filter(x=>!S.refait[x.k]),n=reste.length,pl=R.length>1;
   const dit=!n?(pl?'Tu les as toutes retrouvées sans aide.':'Tu l’as retrouvée sans aide.')
     :n<R.length?`Encore ${n} à retrouver sans aide.`
-    :`${pl?`${R.length} questions t’ont échappé`:'Une question t’a échappé'} au premier essai. ${pl?'Refais-les':'Refais-la'} maintenant, sans relire la réponse.`;
-  return `<section class="refaire" aria-label="Refaire tes erreurs"><div class="pari-k"><span>Tes erreurs</span></div><p>${dit}</p><ul>${R.map(x=>`<li class="${S.refait[x.k]?'ok':''}">${S.refait[x.k]?'✓':'·'} ${tyP(x.sujet?indices(x.sujet):BEATS[x.beat].name)}</li>`).join('')}</ul>${n?`<button type="button" class="refaire-go">${n>LOT?`Refaire ${LOT} de ces questions`:n>1?`Refaire ces ${n} questions`:'Refaire cette question'}</button>`:''}</section>`;}
+    :`${pl?`${R.length} questions t’ont échappé`:'Une question t’a échappé'} au premier essai. ${pl?'Refais-les':'Refais-la'} maintenant, sans relire la réponse.${avant?' Les exercices viendront mieux ensuite.':''}`;
+  const liste=L=>`<ul>${L.map(x=>`<li class="${S.refait[x.k]?'ok':''}">${S.refait[x.k]?'✓':'·'} ${tyP(x.sujet?indices(x.sujet):BEATS[x.beat].name)}</li>`).join('')}</ul>`;
+  const bouton=n?`<button type="button" class="refaire-go">${n>LOT?`Refaire ${LOT} de ces questions`:n>1?`Refaire ces ${n} questions`:'Refaire cette question'}</button>`:'';
+  // d'abord : le bouton avant la liste, qui se replie quand elle est longue
+  if(avant)return `<section class="refaire d-abord" aria-label="Refaire tes erreurs"><div class="pari-k"><span>À reprendre d’abord</span></div><p>${dit}</p>${bouton}${R.length>LOT?`<details class="detail"><summary>Voir les ${R.length} questions</summary>${liste(R)}</details>`:liste(R)}</section>`;
+  return `<section class="refaire" aria-label="Refaire tes erreurs"><div class="pari-k"><span>Tes erreurs</span></div><p>${dit}</p>${liste(R)}${bouton}</section>`;}
 // l'option vraie d'un pari se montre après le choix ; si la leçon garde sa réponse pour plus loin (`tranche`),
 // seulement quand l'élève a atteint cette étape
 function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&enScene!==st.k&&(!P.tranche||loin>=parCle[P.tranche].id);}

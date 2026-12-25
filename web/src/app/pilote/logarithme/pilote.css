@@ -220,6 +220,10 @@
 .pilote .next ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 1rem; line-height: 1.45; list-style: decimal; }
 /* la fin d'une leçon (V3) : une ligne de résultat, une action — le détail se déplie */
 .pilote .lien-exos { display: inline-block; margin: 8px 0 4px; font: 700 1rem var(--font-ui); padding: 12px 16px; border: 2px solid var(--color-text-primary); background: var(--color-text-primary); color: var(--color-surface-base); text-decoration: none; }
+.pilote .refaire.d-abord { margin: 0 0 22px; padding: 0 0 18px; border-top: 0; border-bottom: 1px solid var(--color-border-soft); }
+.pilote .d-abord .refaire-go { color: var(--color-surface-base); background: var(--color-text-primary); }
+.pilote .d-abord .detail { margin-top: 12px; }
+.pilote .d-abord ~ * .lien-exos, .pilote .d-abord ~ .lien-exos { color: var(--color-text-primary); background: none; }
 .pilote .lien-exos:hover { background: var(--color-text-secondary); }
 /* au bilan, « Recommencer » passe en contour : l'action utile (les exercices) est la plus visible */
 .pilote:has(.lien-exos) .nav .primary { background: transparent; color: var(--color-text-secondary); border: 1px solid var(--color-border-soft); font-weight: 500; }
@@ -349,7 +353,7 @@
   .pilote .pilote-matiere, .pilote .pilote-filieres { display: none; }
   /* les parties : un fil sous la barre ; il ne fait que 3 px, la zone à toucher en fait 24 */
   .pilote .beats { position: absolute; left: 12px; right: 12px; bottom: -12px; z-index: 1; gap: 4px; }
-  .pilote .beat { min-width: 0; flex: var(--n) 1 0; padding: 10px 0 11px; }
+  .pilote .beat { min-width: 24px; flex: var(--n) 1 0; padding: 10px 0 11px; }
   .pilote .beat span { display: none; }
   .pilote .pilote-menu { display: block; }
   .pilote .pilote-menu-bouton { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; color: var(--color-text-primary); }

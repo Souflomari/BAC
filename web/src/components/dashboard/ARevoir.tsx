@@ -9,14 +9,17 @@ import { Link } from "@/components/ui/Lien";
 import { titreLecon } from "@/app/ou-j-en-suis/titres";
 import { frenchTypography as fr } from "@/lib/frenchTypography";
 import { useFiliere } from "@/lib/useFiliere";
-import { aDejaRepondu, chargerRevision, quand } from "@/lib/revision-legere";
+import { aDejaRepondu, chargerRevision, manqueAujourdhui, quand } from "@/lib/revision-legere";
 import type { RevisionDuJour } from "@/lib/revision";
+
+const DEMAIN = "Rien pour aujourd’hui. Demain, on reprend ce que tu as manqué.";
 
 /** `journal` est nul au rendu serveur et pendant l'hydratation. */
 export function ARevoir({ journal }: { journal: Record<string, unknown>[] | null }) {
   const { filiere, mounted } = useFiliere();
   const [revision, setRevision] = useState<RevisionDuJour | "panne" | null>(null);
   const rien = !!journal && !aDejaRepondu(journal, Date.now());
+  const demain = !!journal && manqueAujourdhui(journal, Date.now());
   useEffect(() => {
     if (!journal || rien || !mounted) return;
     let vivant = true;
@@ -38,10 +41,10 @@ export function ARevoir({ journal }: { journal: Record<string, unknown>[] | null
         À revoir aujourd’hui
       </h2>
       <div aria-live="polite">
-        {(rien || !journal) && <p className="rien-a-revoir mt-2 text-body text-secondary">Rien à revoir aujourd’hui.</p>}
+        {(rien || !journal) && <p className="rien-a-revoir mt-2 text-body text-secondary">{demain ? DEMAIN : "Rien à revoir aujourd’hui."}</p>}
         {!rien && !revision && <p className="en-attente mt-2 text-body text-secondary">Je relis ce que tu as fait…</p>}
         {revision === "panne" && <p className="mt-2 text-body text-secondary">La révision n’a pas pu se charger. Vérifie ta connexion.</p>}
-        {r && n === 0 && <p className="mt-2 text-body text-secondary">{r.faites > 0 ? "C’est fait pour aujourd’hui." : "Rien à revoir aujourd’hui."}</p>}
+        {r && n === 0 && <p className="mt-2 text-body text-secondary">{r.faites > 0 ? "C’est fait pour aujourd’hui." : demain ? DEMAIN : "Rien à revoir aujourd’hui."}</p>}
         {n > 0 && (
           <ul role="list" className="mt-3 max-w-lead">
             {questions.map((q) => (

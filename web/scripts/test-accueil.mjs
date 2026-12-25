@@ -9,7 +9,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
@@ -55,6 +55,8 @@ test("jamais venu, journal abîmé, leçon inconnue ou stockage refusé : premi�
 test("élève de retour : le script écrit ce que disent les fonctions du site", () => {
   const journaux = {
     enCours: [etape("suites", 3, 30)],
+    aReprendre: [{ ...etape("suites", 30, 30), a_reprendre: 9 }],
+    deuxLecons: [etape("radioactivite", 12, 45), etape("suites", 3, 30)],
     finie: [etape("suites", 30, 30)],
     exercices: [etape("suites", 30, 30), { type: "exo_reponse", notion: "suites", t: T(1), juste: false }],
     aujourdhui: [{ type: "lecon_reponse", notion: "suites", t: T(0) }, etape("suites", 4, 30, 0)],
@@ -68,7 +70,7 @@ test("élève de retour : le script écrit ce que disent les fonctions du site",
     assert.equal(r.de("phrase").textContent, attendu.phrase, nom);
     assert.equal(r.de("action").textContent, attendu.action, nom);
     assert.equal(r.de("action").attrs.href, attendu.href, nom);
-    assert.equal(r.noeuds["[data-retour-suivante]"]?.hidden === false, attendu.href.endsWith("/exercices"), nom);
+    assert.equal(r.noeuds["[data-retour-suivante]"]?.hidden === false, attendu.href.endsWith("/exercices") || !!attendu.autre, nom);
     assert.equal(r.noeuds["[data-retour-revoir]"]?.attrs["data-attente"] === "non", !aDejaRepondu(j, Date.now()), nom);
   }
 });
@@ -82,4 +84,22 @@ test("un titre ne peut pas fermer la balise <script>, et la syntaxe reste celle 
 test("« Relire le cours », dans une leçon, mène toujours à un cours écrit", () => {
   const sans = PILOTES_PROPOSES.filter((p) => p.chapitre && !existsSync(path.join(WEB, "../content", p.matiere, p.chapitre, "lesson.md")));
   assert.deepEqual(sans.map((p) => `${p.cle} → ${p.matiere}/${p.chapitre}`), []);
+});
+
+/* Audit du 25 décembre : l'aperçu tournait en `NEXT_PUBLIC_AUTH_MODE=live` et « Se connecter » créait de vrais comptes,
+ * alors que la page Confidentialité dit qu'il n'y en a pas. Le réglage d'hébergement ne doit plus suffire. */
+test("sans comptes ouverts, le mode « live » de l'hébergeur reste fermé, et la page Confidentialité dit vrai", () => {
+  const { COMPTES_OUVERTS, modeCompte } = jiti(path.join(WEB, "src/lib/auth/mode.ts"));
+  const avant = process.env.NEXT_PUBLIC_AUTH_MODE;
+  try {
+    process.env.NEXT_PUBLIC_AUTH_MODE = "live";
+    assert.equal(modeCompte(), COMPTES_OUVERTS ? "live" : "off");
+    delete process.env.NEXT_PUBLIC_AUTH_MODE;
+    assert.equal(modeCompte(), "off");
+  } finally {
+    if (avant === undefined) delete process.env.NEXT_PUBLIC_AUTH_MODE;
+    else process.env.NEXT_PUBLIC_AUTH_MODE = avant;
+  }
+  const conf = readFileSync(path.join(WEB, "src/app/confidentialite/page.tsx"), "utf8");
+  assert.equal(/pas de compte|aucun compte|sans compte/i.test(conf), !COMPTES_OUVERTS);
 });

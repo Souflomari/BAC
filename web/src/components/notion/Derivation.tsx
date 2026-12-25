@@ -64,14 +64,18 @@ export function Derivation({
   steps,
   /** Nested mode (inside an attempt-first reveal): quieter frame, no own card. */
   bare = false,
+  tout = false,
 }: {
   id: string;
   title?: string;
   steps: DerivationStep[];
   bare?: boolean;
+  /** Corrigé d'une épreuve : toutes les étapes d'un coup, sans bouton. L'élève compare sa copie, il ne déroule plus. */
+  tout?: boolean;
 }) {
   const [visible, setVisible] = useState(1);
-  const [reduced, setReduced] = useState(false);
+  const [mouvementReduit, setReduced] = useState(false);
+  const reduced = tout || mouvementReduit;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -124,13 +128,13 @@ export function Derivation({
                 isCurrent || reduced ? "opacity-100" : "opacity-60"
               )}
             >
-              <div className="[&_.katex-display]:my-2 overflow-x-auto pb-2 -mb-2 pr-2 -mr-2">
+              <div className="[&_.katex-display]:my-2 overflow-x-auto py-2 -my-2 pr-2 -mr-2">
                 <StepMath math={step.math} />
               </div>
               {step.note && (
                 <p
                   className={cn(
-                    "mb-3 pl-3 border-l-2 text-body-sm",
+                    "mb-3 mt-2 pl-3 border-l-2 text-body-sm",
                     isCurrent
                       ? "border-accent text-primary"
                       : "border-subtle text-secondary"

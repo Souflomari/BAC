@@ -43,11 +43,12 @@ import {
 } from "react";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { configureEmitter } from "@/lib/events";
+import { modeCompte, type AuthMode } from "@/lib/auth/mode";
 
 /** The one shape of an authenticated (mock or live) user. */
 export type AuthUser = { id: string; displayName: string; email: string } | null;
 
-export type AuthMode = "off" | "mock" | "live";
+export type { AuthMode };
 
 interface AuthContextValue {
   user: AuthUser;
@@ -72,17 +73,6 @@ interface AuthContextValue {
    * "live" it resolves `null` whenever no session/mis-configuration exists.
    */
   getAccessToken: () => Promise<string | null>;
-}
-
-/**
- * `process.env.NEXT_PUBLIC_AUTH_MODE` is a Next.js public env var: it is
- * inlined as a literal string at build time on BOTH the server and client
- * bundles, so reading it directly here is a build-time constant, not a
- * runtime/request value — no hydration mismatch risk.
- */
-function resolveMode(): AuthMode {
-  const raw = process.env.NEXT_PUBLIC_AUTH_MODE;
-  return raw === "mock" || raw === "live" ? raw : "off";
 }
 
 const MOCK_USER: AuthUser = {
@@ -115,7 +105,7 @@ function toAuthUser(user: User | null | undefined): AuthUser {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const mode = resolveMode();
+  const mode = modeCompte(); // constante de construction : aucun désaccord d'hydratation
 
   // In-memory only. NO localStorage/sessionStorage/cookies as a state
   // crutch in THIS module — the mock session is honestly ephemeral, and the

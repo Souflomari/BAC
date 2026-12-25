@@ -38,6 +38,38 @@ test("« Recommencer » repart de l'étape 1, et l'accueil le dit", () => {
   assert.equal(r.href, "/pilote/limites");
 });
 
+test("une leçon parcourue avec trop d'erreurs n'est pas finie : on les reprend d'abord", () => {
+  const bilan = (n) => ({ ...etape("eaux", 37, 37), a_reprendre: n });
+  const r = repriseLecon([bilan(14)], oui);
+  assert.equal(r.href, "/pilote/eaux");
+  assert.match(r.phrase, /14 questions/);
+  assert.doesNotMatch(r.phrase, /finie/);
+  // les erreurs refaites, le bilan le redit : la suite est les exercices
+  assert.equal(repriseLecon([bilan(14), etape("eaux", 5, 37), bilan(0)], oui).href, "/pilote/eaux/exercices");
+  // l'élève qui a quand même choisi les exercices y retourne
+  assert.equal(repriseLecon([bilan(14), { type: "exo_reponse", notion: "eaux" }], oui).href, "/pilote/eaux/exercices");
+});
+
+test("ouvrir les exercices n'efface pas une leçon commencée", () => {
+  const r = repriseLecon([etape("eaux", 12, 37), { type: "exo_indice", notion: "eaux" }], oui);
+  assert.equal(r.href, "/pilote/eaux");
+  assert.match(r.phrase, /étape 12 sur 37/);
+  // un coup d'œil à la leçon ne compte pas
+  assert.equal(repriseLecon([etape("eaux", 2, 37), { type: "exo_reponse", notion: "eaux" }], oui).href, "/pilote/eaux/exercices");
+});
+
+test("une autre leçon laissée en route est rappelée, la plus récente", () => {
+  const j = [etape("muscle", 9, 45), etape("suites", 20, 40), etape("tvi", 30, 30), etape("limites", 33, 33)];
+  assert.deepEqual(repriseLecon(j, oui).autre, { cle: "suites", index: 20, total: 40 });
+  assert.equal(repriseLecon([etape("tvi", 30, 30), etape("limites", 4, 33)], oui).autre, undefined);
+});
+
+test("le bilan compte ce qui reste manqué, et le met avant les exercices", () => {
+  const src = fs.readFileSync(path.join(WEB, "src/components/pilote/noyau.js"), "utf8");
+  assert.match(src, /a_reprendre:aReprendre\(\)/);
+  assert.match(src, /aReprendre\(\)\?refaireHTML\(\)\+h/);
+});
+
 test("un journal vide, abîmé ou d'une leçon disparue ne propose rien", () => {
   assert.equal(repriseLecon([], oui), null);
   assert.equal(repriseLecon([{}, { type: "lecon_etape" }, etape("x", 1, 2)], () => false), null);

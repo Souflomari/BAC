@@ -132,7 +132,7 @@ Object.keys(LIST).forEach((k) => { if (!FIG[k]) throw new Error("lim : pas de fe
 const EB = { x0: 236, x1: 490, y0: 196, y1: 300, xmax: 1000, ymax: 2.6 };
 
 scene("lim", {
-  p: { f: "cuve", dz: 45, yz: 60, cb: 0, bd: 0, rp: 0, multi: 0, a: 0, gry: 1, np: 0, x1: 1, x2: 3, x3: 5, lect: 0, cur: 0, tt: 10, trou: 0, pt: 0, asy: 0, asyL: 0, ecart: 0, eq: 0, ll: 0 },
+  p: { f: "cuve", dz: 45, yz: 60, cb: 0, bd: 0, rp: 0, multi: 0, a: 0, gry: 1, np: 0, x1: 1, x2: 3, x3: 5, lect: 0, cur: 0, tt: 10, trou: 0, pt: 0, asy: 0, asyL: 0, ecart: 0, eq: 0, ll: 0, vers: 0 },
   build(g) {
     this.ti = titre(g, "", "");
     this.ti2 = fx(g, 500, 118, "", "t-sous", "middle");
@@ -162,6 +162,10 @@ scene("lim", {
     });
     this.hole = E("circle", { r: 9, class: "s-bg k-a", "stroke-width": 4 }, this.cg);
     this.isol = E("circle", { r: 8, class: "s-a" }, this.cg);
+    // « x tend vers 0 » avant toute courbe : un repère vide ne disait rien (bac 2021 N, 1-c)
+    this.vers = E("g", {}, this.cg);
+    this.versF = [0, 1].map(() => E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, this.vers));
+    this.versT = fx(this.vers, 0, 0, "*x* tend vers 0 : et la fraction ?", "t-lab2 s-ink lim-halo", "middle");
     // les textes
     this.tAsy = fx(g, 0, 0, "", "t-lab2 s-ink lim-halo", "end");
     this.tEc = fx(g, 0, 0, "", "t-lab2 s-ink lim-halo", "start");
@@ -286,6 +290,9 @@ scene("lim", {
       q.v.setAttribute("x1", fi(cx)); q.v.setAttribute("x2", fi(cx)); q.v.setAttribute("y1", fi(cy)); q.v.setAttribute("y2", PL.y1);
       show(q.gg, v);
     });
+    [-1, 1].forEach((s, i) => this.versF[i].setAttribute("d", `M${fi(X(s * 1.5))} ${fi(Y(0))}H${fi(X(s * 0.18))}m${s * 16} -13l${-s * 16} 13l${s * 16} 13`));
+    this.versT.setAttribute("x", fi(X(0))); this.versT.setAttribute("y", fi(Y(-2)));
+    show(this.vers, p.vers);
     // le trou, le point isolé
     const H = f.hole;
     if (H) {

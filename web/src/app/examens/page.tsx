@@ -52,6 +52,8 @@ export default function ExamensPage() {
   // Comptés : la phrase du haut reste vraie quand une épreuve de SVT s'ajoute.
   const nbSvt = (f: string) => epreuves.filter((e) => e.filiere === f).length;
 
+  const recent = (f: string) => Math.max(...epreuves.filter((e) => e.filiere === f).map((e) => e.year));
+
   const groupes: GroupeExamens[] = ["SPC", "SExp", "SM", "SVT", "SVT-PC", "SVT-SM-A"]
     .map((id) => {
       const liste = epreuves.filter((e) => e.filiere === id).map(resumer);
@@ -85,7 +87,8 @@ export default function ExamensPage() {
           <p className="mt-3 max-w-[60ch] text-body-sm text-secondary">
             En SVT, pour l’instant&#8239;: {nbSvt("SVT")} sujets de la filière SVT, {nbSvt("SVT-PC")} de la
             filière PC et {nbSvt("SVT-SM-A")} de la filière SM-A. Pas encore ici&#8239;: les autres sujets de SVT, et ceux de
-            physique-chimie des filières SM et SVT.
+            physique-chimie des filières SM et SVT. Les plus récents&#8239;: SVT {recent("SVT")},
+            physique-chimie {recent("SPC")}, maths SM {recent("SM")}, maths PC et SVT {recent("SExp")}.
           </p>
         </div>
         <p className="border-t-2 border-accent pt-3 text-body-sm text-secondary bp-large:col-span-5">

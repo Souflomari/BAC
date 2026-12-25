@@ -219,6 +219,10 @@ body {
   85% { --fondu-droite: 48px; }
   100% { --fondu-gauche: 48px; --fondu-droite: 0px; }
 }
+@keyframes mot-figure {
+  0%, 10% { max-height: 1.5rem; opacity: 1; }
+  40%, 100% { max-height: 1.5rem; opacity: 0; }
+}
 @media (max-width: 599.98px) {
   .figure-cadre.figure-cadre {
     overflow-x: auto;
@@ -242,6 +246,23 @@ body {
       animation: fondu-figure linear both;
       animation-timeline: scroll(self inline);
     }
+    /* Le fondu seul ne se remarquait pas : la bobine d'un sujet restait hors écran (audit du 25 décembre). Un mot sous la
+       figure, tant qu'on n'a pas glissé. Un cadre qui ne défile pas n'a pas de défilement à suivre : hauteur nulle.
+       Rien ne bouge seul : la durée « auto » vaut aussi quand l'élève demande moins de mouvement. */
+    .figure-cadre.figure-cadre::after {
+      content: "Glisse la figure pour voir la suite →";
+      position: sticky;
+      left: 0;
+      display: block;
+      max-height: 0;
+      overflow: hidden;
+      font: 600 0.875rem/1.5rem var(--font-ui);
+      text-align: left;
+      color: var(--color-text-primary);
+      animation: mot-figure linear both;
+      animation-duration: auto !important;
+      animation-timeline: scroll(nearest inline);
+    }
   }
 }
 
@@ -251,6 +272,9 @@ body {
   .figure-cadre.figure-cadre {
     overflow: visible;
     mask-image: none;
+  }
+  .figure-cadre.figure-cadre::after {
+    content: none;
   }
   .figure-cadre.figure-cadre > * {
     min-width: 0;

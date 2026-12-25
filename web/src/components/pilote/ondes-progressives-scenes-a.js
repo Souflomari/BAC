@@ -207,14 +207,14 @@ scene("corde", {
     [this.lX1, this.lX2].forEach((x) => E("path", { d: `M${x - 70} ${this.lWY - 10} L${x + 70} ${this.lWY - 10} L${x + 48} ${this.lWY + 16} L${x - 48} ${this.lWY + 16} Z`, class: "s-bg k-ink", "stroke-width": 4 }, L));
     line(L, this.lX1, this.lWY + 16, this.lX1, 480, "k-ink", 3);
     E("path", { d: `M${this.lX1 - 20} 500 L${this.lX1 + 20} 500 L${this.lX1 + 14} 470 L${this.lX1 - 14} 470 Z`, class: "s-ink" }, L);
-    lab(L, this.lX1, 592, "cloche sous l’eau", "op-s s-c", "middle", 22);
+    lab(L, 60, 592, "cloche sous l’eau", "op-s s-c", "start", 22);
     E("rect", { x: this.lX1 - 18, y: this.lWY - 38, width: 36, height: 24, class: "s-dim" }, L);
     const star = []; for (let k = 0; k < 16; k++) { const a = (k * Math.PI) / 8, rr = k % 2 ? 16 : 36; star.push([this.lX1 + Math.cos(a) * rr, this.lWY - 100 + Math.sin(a) * rr]); }
     this.lFl = E("path", { d: pathD(star) + "Z", class: "s-a" }, L);
     E("circle", { cx: this.lX2, cy: this.lWY - 54, r: 12, class: "s-ink" }, L); line(L, this.lX2, this.lWY - 42, this.lX2, this.lWY - 12, "k-ink", 5);
     line(L, this.lX2 + 6, this.lWY + 16, this.lX2 + 6, 470, "k-ink", 3);
     E("path", { d: `M${this.lX2 - 14} 500 L${this.lX2 + 26} 500 L${this.lX2 + 14} 470 L${this.lX2 - 2} 470 Z`, class: "s-ink" }, L);
-    lab(L, this.lX2, 592, "cornet plongé dans l’eau", "op-s s-c", "middle", 22);
+    lab(L, 940, 592, "cornet plongé dans l’eau", "op-s s-c", "end", 22);
     this.lEau = line(L, 0, 0, 0, 0, "k-a", 6);
     this.lEauT = lab(L, 0, 0, "son dans l’eau", "op-l s-a", "middle", 26);
     this.lAir = line(L, 0, 0, 0, 0, "k-ink", 4, { "stroke-dasharray": "12 9" });
