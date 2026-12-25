@@ -140,8 +140,15 @@ Rejets : une valeur de contrôle où un leurre tombe juste ; deux marches égale
 ## 9. Critiques traitées (25 décembre 2026)
 
 Deux critiques neuves, pédagogie et fidélité au bac ; chaque constat vérifié sur les fichiers, les scans ou par calcul.
-- **Suivi** : l'énigme et son retour ; une question rédigée ; 2010 R ne refait plus la leçon 3 ; « 1/6 » ne se lit plus à l'étape qui précède `seul-ordre` ; six boules au lieu de cinq (avec cinq, 3! = 6 était juste pour une mauvaise raison) ; la ligne qui suivait le trou de l'ancienne copie donnait la réponse ; `au-plus` devient un vrai pari ; neuf nombres tapés ; `rappel` ne refait plus `savoir` ; E(X) retirée de G2 ; la question 3 de 2019 R a son gabarit ; capacités réattribuées ; 2017 R cité pour le paramètre n.
+- **Suivi** : l'énigme et son retour ; une question rédigée ; 2010 R ne refait plus la leçon 3 ; « 1/6 » ne se lit plus à l'étape qui précède `seul-ordre` ; six boules au lieu de cinq (avec cinq, 3! = 6 était juste pour une mauvaise raison) ; la ligne qui suivait le trou de l'ancienne copie donnait la réponse ; `au-plus` devient un vrai pari ; onze nombres tapés ; `rappel` ne refait plus `savoir` ; E(X) retirée de G2 ; la question 3 de 2019 R a son gabarit ; capacités réattribuées ; 2017 R cité pour le paramètre n.
 - **Autrement que proposé** : la critique suggérait 2013 R (I) pour la question rédigée ; il est déjà tiré dans la leçon 3. On prend 2017 R, neuf partout, et qui a aussi un paramètre n.
 - **Laissé** : `bac-f` prolonge le sujet, car aucun sujet lu ne demande F ; l'écran le dit.
 
 **Fiches** : `fonction-de-repartition`, `continue-a-droite` (« pour aller plus loin »), `factorielle` (reprise).
+
+## 10. Relectures après l'écriture (25 décembre 2026)
+
+Science et exercices, relus à neuf ; chaque constat vérifié dans le code avant de corriger.
+- **Corrigé, leçon** : « nulle part ailleurs » dans `glisser` ne valait que jusqu'à 1,9 ; deux dessins de la réponse passaient à l'écran à l'entrée de `rang` et de `representer` (posés sans glissement) ; un cercle vide répondait à une question de `representer` ; l'urne de `n-boules` n'est pas celle de la leçon 3 ; un piège de `bac-carres` avait la valeur d'une autre erreur ; une fraction fausse n'est plus appelée « un arrondi » ; les options de `seul-traduire` ont la même forme.
+- **Corrigé, exercices** : dans G3, une question donnait la réponse de la précédente, et quatre boules sur cinq faisaient tomber juste une méthode fausse ; dans G2, un retour ne visait pas la bonne erreur et des hauteurs touchaient un point ; G1 reconnaît la réponse 0, et sa correction dessine F.
+- **Laissé** : les escaliers de `bac-f` et `enigme-fin` n'ont ni points pleins ni cercles vides, car leurs plus petites marches font 3 px ; dans `savoir`, 4/10 est aussi la colonne de 2 buts, car la loi est celle de la leçon 3.
