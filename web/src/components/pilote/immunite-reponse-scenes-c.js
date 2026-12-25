@@ -18,7 +18,7 @@ export function scenesC(ctx, O, { FIN }) {
   const { disque } = dessins(E);
 
   /* ============================== schema ============================== */
-  const bloc = (g, x, y, w, h, t, cls = "im-p s-ink", bord = "k-ink") => { E("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10, class: `s-bg ${bord}`, "stroke-width": 4 }, g); const L = coupe(t.replace(/ :/g, "\u00a0:"), Math.floor((w - 20) / 17.5)); L.forEach((l, i) => fx(g, x, y + 10 + (i - (L.length - 1) / 2) * 34, l, cls, "middle")); };
+  const bloc = (g, x, y, w, h, t, cls = "im-p s-ink", bord = "k-ink") => { E("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10, class: `s-bg ${bord}`, "stroke-width": 4 }, g); const L = coupe(t.replace(/ :/g, "\u00a0:"), Math.floor((w - 20) / 16.5)); L.forEach((l, i) => fx(g, x, y + 10 + (i - (L.length - 1) / 2) * 34, l, cls, "middle")); };
   const vide = (g, x, y, w, h) => E("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, g);
   scene("schema", {
     p: { jeu: "mitose", k: "bac22-chaine", n: 0, r: 0, ti: "", su: "" },
@@ -60,12 +60,12 @@ export function scenesC(ctx, O, { FIN }) {
       const P = INTERLEUKINES.map(([, v], i) => [i, v]); trait(G, P, X, Y, "k-a"); P.forEach(([a, v]) => E("circle", { cx: X(a), cy: f1(Y(v)), r: 11, class: "s-a" }, G));
       /* deux infections : deux cadres, l'un au-dessus de l'autre */
       G = J("deux"); this.p2 = E("g", {}, G);
-      [["primaire", "première infection", 130, 350, G], ["secondaire", "seconde infection, même virus", 454, 674, this.p2]].forEach(([k, n, y1, y0, H]) => {
+      [["primaire", "première infection", 146, 330, G], ["secondaire", "seconde infection, même virus", 424, 608, this.p2]].forEach(([k, n, y1, y0, H]) => {
         const x = (j) => 100 + (j * 750) / 20, a = (v) => y0 - ((y0 - y1) * v) / 10, b = (v) => y0 - ((y0 - y1) * v) / 5000; [0, 2500, 5000].forEach((v) => { lig(H, 100, b(v), 850, b(v), v ? "k-line" : "k-ink", v ? 3 : 4); if (v) fx(H, 862, b(v) + 10, String(v), "im-p s-ink", "start"); }); [0, 5, 10].forEach((v) => fx(H, 88, a(v) + 10, String(v), "im-p s-ink", "end"));
         [2, 4, 6, 8, 12, 14, 16, 18].forEach((j) => lig(H, x(j), y0, x(j), y0 + 8)); [0, 5, 10, 15, 20].forEach((j) => { lig(H, x(j), y0, x(j), y1, "k-line", 2); fx(H, x(j), y0 + 38, j === 20 ? "20 jours" : String(j), "im-p s-ink", "middle"); }); fx(H, 475, y1 - 14, n, "im-n s-ink", "middle");
         const D = DEUXFOIS[k]; trait(H, D.virus, x, a, "k-a"); trait(H, D.ltc, x, b, "k-ink", "3 10", 8); trait(H, D.ac, x, b, "k-ink", "20 10", 5); });
-      this.q2 = E("g", {}, G); vide(this.q2, 475, 550, 750, 220); fx(this.q2, 475, 510, "seconde infection", "im-n s-ink", "middle"); fx(this.q2, 475, 590, "?", "im-g s-dim", "middle");
-      cle(G, 60, 60, "virus (0 à 10)", "k-a"); cle(G, 400, 60, "LTc", "k-ink", "3 10"); cle(G, 640, 60, "anticorps", "k-ink", "20 10");
+      this.q2 = E("g", {}, G); vide(this.q2, 475, 516, 750, 184); fx(this.q2, 475, 490, "seconde infection", "im-n s-ink", "middle"); fx(this.q2, 475, 566, "?", "im-g s-dim", "middle");
+      cle(G, 60, 92, "virus (0 à 10)", "k-a"); cle(G, 400, 92, "LTc", "k-ink", "3 10"); cle(G, 640, 92, "anticorps", "k-ink", "20 10");
       /* les streptocoques : cellules à gauche, anticorps à droite */
       G = J("aslo"); X0 = 120; X1 = 880; Y0 = 400; Y1 = 150; X = (j) => X0 + ((X1 - X0) * j) / 25; Y = (v) => Y0 - ((Y0 - Y1) * v) / 16000; const Z = (v) => Y0 - ((Y0 - Y1) * v) / 3200;
       [0, 5000, 10000, 15000].forEach((v) => { lig(G, X0, Y(v), X1, Y(v), v ? "k-line" : "k-ink", v ? 3 : 4); fx(G, X0 - 10, Y(v) + 10, v ? `${v / 1000}` : "0", "im-p s-ink", "end"); }); [0, 1000, 2000, 3000].forEach((v) => { lig(G, X1, Z(v), X1 + 10, Z(v)); fx(G, X1 + 16, Z(v) + 10, String(v), "im-p s-ink", "start"); }); lig(G, X0, Y0, X0, Y1 - 10); lig(G, X1, Y0, X1, Y1 - 10);

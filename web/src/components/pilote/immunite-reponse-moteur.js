@@ -274,13 +274,13 @@ const STEPS = [
   text: ["Question 3. b, la plus payée : 1 point. Les trois documents servent, avec ce que tu sais du thymus.", { t: "Explique les infections, maillon par maillon.", fort: true }] },
 
 /* ===== 6. le même virus, deux fois ===== */
-{ cle: "deuxieme-pari", beat: 6, scene: "courbe", tag: "2017 rattrapage", set: { jeu: "deux", r: 0, ti: "", su: "" }, sujet: "la seconde rencontre",
+{ cle: "deuxieme-pari", beat: 6, scene: "courbe", cadreToile: [20, 10, 960, 700], tag: "2017 rattrapage", set: { jeu: "deux", r: 0, ti: "La grippe, chez des souris", su: "" }, sujet: "la seconde rencontre",
   text: ["Une première grippe, chez des souris. Elles guérissent. Plus tard, le même virus revient.", { t: "Comment sera la seconde réponse ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 900 }], ...BET([
     ["Pareille : tout recommence à zéro", "Compare les deux figures : la seconde n’est pas une copie de la première."],
     ["Plus forte : le corps garde une trace", "Oui : les LTc et les anticorps montent bien plus haut.", 1],
     ["Plus faible : les défenses ont déjà servi", "Les défenses ne s’usent pas : elles montent plus haut que la première fois."]]) } },
-{ cle: "deux-courbes", beat: 6, scene: "courbe", tag: "2017 rattrapage", set: { jeu: "deux", r: 1, ti: "", su: "" }, sujet: "plus rapide, ou plus fort", html: () => enonce("grippe"),
+{ cle: "deux-courbes", beat: 6, scene: "courbe", cadreToile: [20, 10, 960, 700], tag: "2017 rattrapage", set: { jeu: "deux", r: 1, ti: "La grippe, chez des souris", su: "" }, sujet: "plus rapide, ou plus fort", html: () => enonce("grippe"),
   text: ["Le corrigé dit que la seconde réponse est « puissante (forte) » et « instantanée (rapide) ». Ce sont deux idées. À chacune sa preuve.", { t: "Quelle lecture montre qu’elle est plus rapide ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé lit 5 et 11 jours : sur la courbe, on lit plutôt ${LU.virus[1]} et ${LU.virus[0]}. Les deux passent. Il conclut : « présence d’une mémoire immunitaire ». Au bac 2026 (0,5 pt), la réponse secondaire est :${cite("« Plus rapide et plus forte. »")}Au jour 0 de la seconde infection, il reste des anticorps, environ 270 UA. Est-ce cela, la mémoire ?` }, ...VF([
     [`Le virus disparaît vers le jour ${LU.virus[1]}, au lieu de ${LU.virus[0]}`, true, "Oui : un temps plus court, c’est une réponse plus rapide."],
