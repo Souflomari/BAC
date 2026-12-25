@@ -513,7 +513,7 @@ export function monterPilote(root) {
         html: () => copie("« 2) Ecrire l’équation bilan de la réaction lors du fonctionnement de la pile. »"),
         pari: {
           label: "Tu écris…", reveal: [{ p: { n: 1 }, d: 700 }],
-          apres: { html: "<p class=\"small\">La question 1 demandait l’électrode de l’oxydation. Une copie possible :</p>" + copie("« 1) Préciser parmi les deux électrodes de nickel et d’argent, celle au niveau de laquelle se produit la réaction d’oxydation. Justifier votre réponse. »", "<b>1)</b> Dans le schéma, le nickel est à la borne −. L’oxydation a lieu à la borne −, donc sur l’électrode de nickel.") },
+          apres: { get html() { return "<p class=\"small\">La question 1 demandait l’électrode de l’oxydation. Une copie possible :</p>" + copie("« 1) Préciser parmi les deux électrodes de nickel et d’argent, celle au niveau de laquelle se produit la réaction d’oxydation. Justifier votre réponse. »", "<b>1)</b> Dans le schéma, le nickel est à la borne −. L’oxydation a lieu à la borne −, donc sur l’électrode de nickel."); } },
           ...VF([
             ["Ni + 2 Ag⁺ → Ni²⁺ + 2 Ag", true, "Oui : le nickel cède 2 électrons, et il faut deux ions Ag⁺ pour les capter."],
             ["Ni²⁺ + 2 Ag → Ni + 2 Ag⁺", false, "Ce bilan est écrit à l’envers : il ferait maigrir l’argent, alors que le nickel est la borne −.", "Quel métal s’oxyde ? Il doit être consommé, donc écrit avant la flèche."],
