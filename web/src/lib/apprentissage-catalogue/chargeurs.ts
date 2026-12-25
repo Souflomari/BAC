@@ -64,4 +64,5 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   "variable-aleatoire": () => import("./variable-aleatoire").then((m) => m.VARIABLE_ALEATOIRE),
   rotation: () => import("./rotation").then((m) => m.ROTATION),
   pendules: () => import("./pendules").then((m) => m.PENDULES),
+  atome: () => import("./atome").then((m) => m.ATOME),
 };

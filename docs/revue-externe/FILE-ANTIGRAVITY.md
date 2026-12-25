@@ -36,6 +36,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 13 | Un nombre au hasard | `variable-aleatoire` | `antigravity/relecture-variable-aleatoire` | à faire | | |
 | 14 | La rotation autour d’un axe fixe | `rotation` | `antigravity/relecture-rotation` | à faire | | |
 | 15 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
+| 16 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 

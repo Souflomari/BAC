@@ -1002,6 +1002,7 @@ entries:
           - math: '\boxed{n \approx 1{,}6}'
             note: "Indice de réfraction du cœur de la fibre - réponse C."
       - id: q3
+        revoir: pilote/atome
         stem: |-
           **3-** (0,5 pt) Sachant que la longueur d'onde de l'onde lumineuse issue du laser est $\lambda = 530\ \text{nm}$, l'énergie d'un photon dans cette radiation (en J) est :
 
