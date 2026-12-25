@@ -259,3 +259,28 @@ Non vérifié :
 - la notation comparée étape par étape avec la leçon : seulement quelques lignes du moteur, trouvées par recherche ;
 - les exercices « sur document » que le lecteur peut ajouter après ces huit gabarits ;
 - l'adéquation du choix d'exercices par filière dans l'interface, en particulier ce qu'un élève de SVT voit de l'exercice 4 (cas avec frottement) et de l'exercice 8 (vitesse limite, Euler).
+
+## Vérification, tour 1
+
+Décompte : 1 bloquant, 4 à corriger, 2 à discuter.
+
+### Bloquant
+
+1. **vlim-pari** (défaut créé par la correction des flèches ; aussi `vlim` et `ed`) : f⃗ partait du bord de la bille, P⃗ du
+   centre ; à f = P, on voyait f⃗ environ 22 % plus longue. Corrigé : dans le fluide, P⃗ part du bord bas, comme f⃗ et
+   F⃗_A partent du bord haut.
+
+### À corriger
+
+1. **trop-vite** : la bille restait figée dans l'état d'entrée à côté d'une courbe devenue plate. Corrigé : elle paraît
+   avant le tracé avec « à l'entrée », puis f⃗ et a⃗ suivent la courbe jusqu'à f = P et a = 0 ; P⃗ part du bord.
+2. **vlim-pari, vlim** : la bille s'arrêtait à mi-liquide sous « vitesse constante ». Corrigé : à l'arrêt, la figure écrit
+   « image arrêtée : la bille, elle, continue ».
+3. **tau-g** : « v_ℓ = | 3,0 m·s⁻¹ » coupé en fin de ligne. Corrigé : égalités en blocs insécables.
+4. **fin (SVT)** : le compteur portait sur toute la leçon. Corrigé : en SVT, la phrase ne compte plus les questions « pas
+   encore faites ».
+
+### À discuter (non repris : aucune réponse lisible avant sa question)
+
+- **euler-v** : a₂ = 5,63 est calculé avec v₂ = 0,875, affiché 0,88.
+- **fin** : f, m, k, v, a en lettres droites dans les sept idées.
