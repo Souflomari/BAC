@@ -3,6 +3,46 @@
 > Refonte de l'entrée, des gestes et de l'ordre de `/pilote/muscle` (ADR 0054). Le périmètre, les capacités, les conceptions, les citations
 > du bac et les gabarits d'exercices restent ceux de [`muscle.md`](muscle.md), y compris son verrou sur les sujets non transcrits. À
 > écrire par une séance neuve, après la vitrine de la dérivation, et seulement si les deux premières sont jugées bonnes.
+>
+> **Corrigé avant l'écriture (25 décembre 2026)** : le § 0 dit ce qui a changé et pourquoi ; en cas de désaccord avec un paragraphe
+> plus bas, c'est lui qui vaut.
+
+## 0. Ce que la relecture critique a changé
+
+1. **L'énigme est une vraie question du bac.** SVT 2020 N, filière SVT (NS 32F), exercice 1, document 2 : une fibre garde sa tension quand on lui retire
+   l'ATP, et la question 4 demande pourquoi. `rigidite` part donc de cette courbe, au laboratoire : « on lui retire tout son ATP ». L'énigme ne
+   parle pas de la mort. Le terme du bac, « rigidité cadavérique », vient une seule fois, une fois la raison comprise (`retour-rigidite`) : l'élève le
+   rencontrera dans le sujet. Aucune image ni description d'un corps.
+2. **La question du poing a trois options** (*pour serrer*, *pour relâcher*, *pour les deux*). « Aucun des deux » se lisait comme une option de remplissage.
+   Elle est reposée en partie 5, notée cette fois, à côté de ce que l'élève avait parié. Le texte parle « du muscle qui serrait ».
+3. **Le tracé prédit vient entre deux gestes** : l'élève fait d'abord une bosse, puis dessine ce que donneront deux appuis serrés, puis le fait. Son dessin
+   reparaît alors en pointillé sous la courbe de son pouce. Dessiner avant d'avoir vu une bosse n'aurait rien voulu dire.
+4. **Les trois tracés de `tetanos` sont ceux de l'élève** : ses deux bosses, ses appuis les plus rapides, puis la machine. La question garde sa forme.
+5. **La descente est un seul zoom continu**, chaque cylindre sortant du précédent. Aucune taille n'est écrite : aucune n'est sourcée. Le mot « cellule » n'y
+   paraît pas : c'est la réponse de `fibre`.
+6. **Après la machine, les questions changent de cas.** `calcium`, `pivot`, `atp-decroche`, `rearmer` demandaient ce que l'élève vient de voir. Elles deviennent :
+   une troponine qui ne fixe plus le Ca²⁺ ; l'autre moitié du sarcomère ; et le poison de l'hydrolyse (`sans-hydrolyse`), qui sépare la fixation de l'hydrolyse.
+   `atp-decroche` et `rearmer` disparaissent ; `cycle-ordre` pose les mots.
+7. **`glisser` devient la copie à corriger**, avec un piège vrai : la bande sombre constante dit que la *myosine* ne raccourcit pas ; pour l'*actine*, il faut la
+   distance de la strie Z au bord de la zone H. `mesure-h` porte sur un autre raccourcissement (la figure d'avant donnait la réponse). `rappel` demande ce que
+   deviennent les bandes d'un sarcomère qu'on *étire*.
+8. **Le verrou des sujets est levé pour ce qui a été relu.** Trois scans ouverts, comparés mot pour mot aux transcriptions : 2020 N filière SVT, exercice 1 (sujet
+   p. 2 et 3, corrigé p. 1) ; 2024 R filière PC, partie I, IV (sujet p. 2) ; 2026 N filière SVT, exercice 1 (sujet p. 14/4 et 14/5, corrigé p. 1). La
+   partie « Au bac » cite ces sujets à la place de documents écrits pour la leçon. Le corrigé RR 34F de 2024 n'a pas été rouvert : ses couples sont ceux de la
+   transcription relue.
+9. **La réponse rédigée** est la question 3 de 2020 N (2 points, partage du corrigé officiel : 6 × 0,25 et 2 × 0,25). Elle fait écrire la chaîne entière, et la
+   phase C (ATP sans Ca²⁺) est un cas qu'aucune étape ne montre. La question 4 du même sujet est l'énigme : la leçon le dit quand l'élève l'a résolue.
+10. **« À vérifier » (§ 6), réglé.** *Cadence* : deux bosses qui se touchent demandent deux appuis à 0,3 à 1,1 s l'un de l'autre, sans ralentir le papier ; en
+    dessous, une seule bosse, et la leçon le dit. *Carte métier* : thèse de médecine n° 008/22, Fès, 2022 (toubkal.imist.ma, ouverte et lue) :
+    l'électromyogramme au CHU Hassan II ; rien de plus que ce qu'elle dit. *Modèle de tension* : « allure », aucune fréquence chiffrée.
+11. **L'ordre : 48 étapes.** *Énigme* : `poing`, `rigidite`. *Le nerf, c'est toi* : `nerf`, `secousse`, `predit`, `fusion`, `tenir-poids`, `tetanos`.
+    *Descendre* : `descente`, `fibre`, `bande-sombre`, `legendes`. *Glisser* : `bande-constante`, `glisser`, `mesure-h`, `degre`. *La machine* : `v-savoir` (le rappel, juste avant
+    le moment où il sert), `machine`,
+    `myofilaments`, `calcium`, `pivot`, `cycle-ordre`, `sans-hydrolyse`. *Retour* : `retour-rigidite`, `relachement`, `poing-retour`, `rappel`. *La facture* :
+    `chaleur`, `consommation`, `stock-atp`, `protocole`, `lundsgaard`, `phosphocreatine`, `rappel-e1`, `trente-secondes`, `type-effort`, `recuperation`,
+    `schema-bilan`. *Deux fibres* : `rouge-pale`, `fibres-tableau`, `type-ii`. *Au bac* : `bac-q1`, `bac-redige`, `bac-p1`, `bac2-q1`, `bac2-q2`. *Bilan* :
+    `metier`, `fin`. C'est trois de plus qu'avant : sept gestes sont ajoutés, et rien du programme ne pouvait sortir. Aucune banque ne cite une clé d'étape
+    (`revoir: pilote/muscle` seul).
 
 ## 1. L'idée en une phrase
 

@@ -11,7 +11,7 @@
  *   lab    noms des bandes et des stries   la     seulement le nom de la bande sombre
  *   labf   noms des deux filaments         rep    repères numérotés à légender, `pl` : le nombre posé
  *   cmp    le second sarcomère, dessous    mes    accolades et longueurs (en graduations) ; mH : la longueur de H y figure
- *   dv     la valeur de ΔL est écrite
+ *   dv     la valeur de ΔL est écrite      tg     le nom du second sarcomère
  *   hl     « A », « I », « H », « actine », « myosine » : surlignage    dl   l'accolade ΔL
  *   rg     la règle graduée                tit, sub : titre et sous-titre
  * `cycle` : l'actine (molécules, sites, tropomyosine, troponine), une tête de myosine sur son filament.
@@ -21,10 +21,11 @@
  *   arr    l'ATP dessiné qui arrive vers la tête      tete : la tête est dessinée    mol : les autres molécules
  *   lab    noms (troponine, tropomyosine, sites, tête)   rep, pl : repères numérotés de `myofilaments`
  *   eq     « ATP → ADP + Pi + énergie »                  pos : « strie Z » et « centre du sarcomère »
+ *   n      les cycles déjà finis : l'actine garde ses crans       cpt : le compte des crans est écrit
  *   ord, pl : les quatre cases numérotées de `cycle-ordre`
  * Couleurs : des classes seulement. Mouvement : des déplacements lents et des fondus.
  */
-import { MODELE, sarcomere, C_CONTRACTE, LEG_SARC, LEG_MYOF, ORDRE, fr } from "./muscle-outils.js";
+import { MODELE, sarcomere, C_CONTRACTE, DLMAX, LEG_SARC, LEG_MYOF, ORDRE, fr } from "./muscle-outils.js";
 
 export function scenesB(ctx, O) {
   const { E, scene, show, lerp, clamp } = ctx;
@@ -59,7 +60,7 @@ export function scenesB(ctx, O) {
     return o;
   }
   scene("sarcomere", {
-    p: { c: 0, cm: C_CONTRACTE, lab: 0, la: 0, labf: 0, rep: 0, pl: 0, cmp: 0, mes: 0, mH: 1, dv: 1, hl: "", dl: 0, rg: 1, tit: "", sub: "" },
+    p: { c: 0, cm: C_CONTRACTE, lab: 0, la: 0, labf: 0, rep: 0, pl: 0, cmp: 0, mes: 0, mH: 1, dv: 1, hl: "", dl: 0, rg: 1, tg: "contracté", tit: "", sub: "" },
     build(g) {
       this.ti = titre(g, "", "");
       this.D = [dessin(g), dessin(g)];
@@ -73,8 +74,9 @@ export function scenesB(ctx, O) {
       // la règle
       this.rg = E("g", {}, g);
       this.rgBase = E("line", { class: "k-ink", "stroke-width": 2.4 }, this.rg);
-      this.rgT = Array.from({ length: MODELE.L0 + 1 }, () => E("line", { class: "k-ink", "stroke-width": 1.6 }, this.rg));
-      this.rgN = Array.from({ length: Math.floor(MODELE.L0 / 4) + 1 }, () => fx(this.rg, 0, 0, "", "t-tick s-dim", "middle"));
+      const RG = Math.ceil(MODELE.L0 + C_CONTRACTE * DLMAX);                       // la règle va jusqu’au sarcomère étiré de `rappel`
+      this.rgT = Array.from({ length: RG + 1 }, () => E("line", { class: "k-ink", "stroke-width": 1.6 }, this.rg));
+      this.rgN = Array.from({ length: Math.floor(RG / 4) + 1 }, () => fx(this.rg, 0, 0, "", "t-tick s-dim", "middle"));
       this.rgU = fx(this.rg, 0, 0, "graduations", "t-tick s-dim", "end");
       // les repères à légender
       this.rp = LEG_SARC.map((_, i) => {
@@ -133,14 +135,14 @@ export function scenesB(ctx, O) {
         return { s, X, Y, yb };
       };
       const r0 = dessiner(this.D[0], p.c, cy0, "relâché", true);
-      const r1 = dessiner(this.D[1], p.cm, cy1, "contracté", false);
+      const r1 = dessiner(this.D[1], p.cm, cy1, p.tg, false);
       // la règle : sous le sarcomère seul, sous le second de la paire
       const rs = cmp > 0.5 ? r1 : r0, ryb = cmp > 0.5 ? cy1 + 126 : r0.yb + 156, rv = clamp(p.rg, 0, 1) * (rep ? 0 : 1) * Math.abs(1 - 2 * cmp);
       show(this.rg, rv);
       this.rgBase.setAttribute("x1", f1(rs.X(rs.s.zg))); this.rgBase.setAttribute("x2", f1(rs.X(rs.s.zd))); this.rgBase.setAttribute("y1", f1(ryb)); this.rgBase.setAttribute("y2", f1(ryb));
       this.rgT.forEach((e, j) => { const ok = j <= rs.s.L + 1e-6; show(e, ok ? 1 : 0); if (ok) { const x = rs.X(rs.s.zg + j), h = j % 4 === 0 ? 14 : 7; e.setAttribute("x1", f1(x)); e.setAttribute("x2", f1(x)); e.setAttribute("y1", f1(ryb)); e.setAttribute("y2", f1(ryb + h)); } });
       this.rgN.forEach((t, j) => { const ok = j * 4 <= rs.s.L + 1e-6; show(t, ok ? 1 : 0); if (ok) { setFx(t, String(j * 4)); t.setAttribute("x", f1(rs.X(rs.s.zg + j * 4))); t.setAttribute("y", f1(ryb + 34)); } });
-      this.rgU.setAttribute("x", f1(rs.X(rs.s.zd))); this.rgU.setAttribute("y", f1(ryb - 12));
+      this.rgU.setAttribute("x", f1(rs.X(rs.s.zd))); this.rgU.setAttribute("y", f1(ryb + 60)); show(this.rgU, cmp < 0.5 ? 1 : 0);
       // les bords de la bande sombre, à travers les deux sarcomères
       const g0 = r0.s, mes2 = clamp(p.mes, 0, 1) * cmp;
       this.guides.forEach((e, j) => { const x = r0.X(j ? g0.md : g0.mg); e.setAttribute("x1", f1(x)); e.setAttribute("x2", f1(x)); e.setAttribute("y1", f1(r0.Y(-ZH) - 6)); e.setAttribute("y2", f1(r1.Y(ZH) + 6)); show(e, mes2); });
@@ -181,7 +183,7 @@ export function scenesB(ctx, O) {
   const Y_CH = 290, Y_BARRE = 520;
   const NB_BILLES = 28, NB_SITES = 14;
   scene("cycle", {
-    p: { k: 0, ca: 1, atp: 1, hyd: 1, arr: 0, tete: 1, mol: 0, lab: 0, rep: 0, pl: 0, eq: 0, pos: 0, ord: 0, tit: "", sub: "" },
+    p: { k: 0, ca: 1, atp: 1, hyd: 1, arr: 0, tete: 1, mol: 0, lab: 0, rep: 0, pl: 0, eq: 0, pos: 0, ord: 0, n: 0, cpt: 0, tit: "", sub: "" },
     build(g) {
       this.ti = titre(g, "", "");
       const defs = E("defs", {}, g), cp = E("clipPath", { id: "mu-cycle-clip" }, defs);
@@ -218,6 +220,7 @@ export function scenesB(ctx, O) {
       // les repères de `myofilaments`
       this.rp = LEG_MYOF.map((_, i) => { const r = E("g", {}, g), ld = E("line", { class: "k-dim", "stroke-width": 1.6, "stroke-dasharray": "3 3" }, r), ring = E("circle", { r: 17, class: "mu-rep" }, r), n = E("text", { class: "t-lab2 s-ink", "text-anchor": "middle", text: String(i + 1) }, r); return { g: r, ld, ring, n }; });
       this.key = LEG_MYOF.map((l, i) => fx(g, i < 3 ? 70 : 520, 582 + (i < 3 ? i : i - 3) * 31, `${i + 1} · ${l.t}`, "t-lab s-ink", "start"));
+      this.cpt = fx(g, 500, 160, "", "t-cle s-ink", "middle");
       // les quatre cases de `cycle-ordre`
       this.cases = ORDRE.map((o, i) => { const c = E("g", {}, g); const bx = 60 + (i % 2) * 450, by = 116 + Math.floor(i / 2) * 50; E("rect", { x: bx, y: by, width: 430, height: 42, rx: 6, class: "cell" }, c); const n = fx(c, bx + 14, by + 29, `${i + 1}`, "t-lab2 s-dim", "start"); const t = fx(c, bx + 44, by + 29, "", "t-lab s-ink", "start"); return { g: c, t, n }; });
     },
@@ -225,7 +228,7 @@ export function scenesB(ctx, O) {
       const p = this.p, k = clamp(p.k, 0, 4), ca = clamp(p.ca, 0, 1), tel = p.tete > 0.5;
       this.ti.set(p.tit, p.sub);
       // le déplacement de l'actine : un cran au pivot, qui reste ensuite
-      const decal = PAS * clamp(k - 1, 0, 1);
+      const decal = PAS * (p.n + clamp(k - 1, 0, 1));
       this.chaine.setAttribute("transform", `translate(${f1(ZX0 + decal)} 0)`);
       this.caI.forEach((c) => show(c, ca));
       // la tropomyosine : sur les sites (ca = 0), rangée dans le sillon (ca = 1)
@@ -233,7 +236,7 @@ export function scenesB(ctx, O) {
       for (let x = 0; x <= 28 * 34 + 20; x += 8) d += `${x > 0 ? "L" : "M"}${x} ${f1(yt + 3 * Math.sin(x / 17))}`;
       this.tropo.setAttribute("d", d); this.tropo.setAttribute("stroke-width", f1(lerp(7, 4, ca)));
       this.sites.forEach((s) => show(s, lerp(0.35, 1, ca)));
-      this.caT.setAttribute("x", 17 + 34 * (3 + 7 * 2) + 24); this.caT.setAttribute("y", Y_CH - 58); show(this.caT, ca > 0.5 ? 1 : 0);
+      this.caT.setAttribute("x", 17 + 34 * (3 + 7 * 2) + 24); this.caT.setAttribute("y", Y_CH - 58); show(this.caT, ca > 0.5 && p.ord < 0.5 ? 1 : 0);
       // la tête : inclinaison, hauteur du bout, selon k
       const tilt = k <= 1 ? -1 : k <= 2 ? lerp(-1, 1, k - 1) : k <= 3 ? 1 : lerp(1, -1, k - 3);
       const ecart = k <= 0 ? 1 : k <= 1 ? 1 - k : k <= 2 ? 0 : k <= 3 ? k - 2 : 1;
@@ -261,6 +264,7 @@ export function scenesB(ctx, O) {
       show(this.noms[3].t, tel ? p.lab : 0); show(this.noms[3].l, tel ? p.lab : 0);
       this.fN[0].setAttribute("x", 70); this.fN[0].setAttribute("y", 196); show(this.fN[0], p.lab * 0);
       show(this.fN[1], 0);
+      const nc = Math.floor(p.n + clamp(k - 1, 0, 1) + 1e-6); show(this.cpt, p.cpt); setFx(this.cpt, nc ? `${nc} cran${nc > 1 ? "s" : ""}` : "0 cran");
       // l'équation, la strie Z et le centre
       show(this.eq, clamp(p.eq, 0, 1)); this.eq.setAttribute("y", 190);
       this.zT.setAttribute("x", -22); this.zT.setAttribute("y", Y_CH - 56); show(this.zT, clamp(p.pos, 0, 1)); show(this.cT, clamp(p.pos, 0, 1));

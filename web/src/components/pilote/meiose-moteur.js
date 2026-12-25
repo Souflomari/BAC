@@ -115,7 +115,7 @@ const STEPS = [
 { cle: "sav-chromatides", beat: 1, scene: "division", set: DV({ u: 0, rep: 0 }), seq: [{ p: { rep: 1 }, d: 2400, w: 700 }],
   text: [`Voici une cellule à ${N2} chromosomes. Avant de se diviser, elle copie son ADN : c’est la phase S.`,
     { t: "Un chromosome non copié n’a qu’une [[chromatide]], une seule molécule d’ADN.", a: 0 },
-    { t: "Après la copie, il en a deux : des chromatides sœurs, identiques tant qu’il n’y a pas eu de crossing-over, reliées par le [[centromere|centromère]].", a: 0, fort: true }] },
+    { t: "Après la copie, il en a deux : des chromatides sœurs, identiques tant qu’il n’y a pas eu de [[crossing-over]], reliées par le [[centromere|centromère]].", a: 0, fort: true }] },
 
 /* ===== 2. les paires ===== */
 { cle: "caryotype", beat: 2, scene: "meiose", set: { ...MEIOSE_0, kar: 1, esp: "droso8", nlab: 0 }, sujet: "2n et n",

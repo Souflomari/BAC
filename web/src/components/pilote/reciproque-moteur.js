@@ -116,7 +116,7 @@ export function monterPilote(root) {
       {
         cle: "cube-curseur", beat: 0, scene: "reflet", set: Z("cube0", { pa: 1, cb: 1, hl: 1, lect: 1, v: T.CRANS_V[T.CRANS_V.length - 1] }), d: 1, ctl: "V",
         need: () => !!(S.vOk || S.vMontre), needLabel: "Essaie trois volumes", sujet: "un seul côté pour chaque volume",
-        text: ["Fais glisser le volume : la droite horizontale descend jusqu’à la courbe, et la scène lit le côté.", "Deux questions restent ouvertes : le côté est-il une fonction du volume, et comment la tracer ? Pourquoi un litre de plus ne donne-t-il que quelques millimètres ?"],
+        text: ["Fais glisser le volume : là où la droite horizontale coupe la courbe, on descend lire le côté.", "Deux questions restent ouvertes : le côté est-il une fonction du volume, et comment la tracer ? Pourquoi un litre de plus ne donne-t-il que quelques millimètres ?"],
       },
       /* ===== 1. ce qu'il faut savoir ===== */
       {

@@ -7,8 +7,8 @@
  * `tension()`, `regime()` et `secouseP()`, les courbes d'énergie par `reserves()` et `recuperation()`, les
  * pourcentages de fibres par `coupe()`. Chaque leurre est une erreur classique nommée.
  *
- * VERROU DES SUJETS (plan muscle §10 q. 1) : aucun sujet ni corrigé n'est transcrit ; les gabarits 3 et 7 ne
- * tirent donc que les règles établies par la leçon, et tous les barèmes sont « indicatifs ». Les durées de 15 s et de
+ * VERROU DES SUJETS (plan muscle §10 q. 1) : les gabarits 3 et 7 ne citent aucun sujet et ne
+ * tirent que les règles établies par la leçon, et tous les barèmes sont « indicatifs ». Les durées de 15 s et de
  * 75 s ne sont jamais tirées (hors cadre) ; aucune valeur physiologique absolue n'est affichée sans la mention
  * « valeurs d'exercice » ; le gabarit 7 ne nomme aucune molécule réelle. Le gabarit 1 est marqué « entraînement » :
  * aucun sujet lu ne contient de myogramme.
@@ -43,7 +43,7 @@ const ex1 = {
     const tl = h.int(2, 4), tp = h.int(2, 3), reg = h.pick(REGIMES), f = h.pick(FREQS.filter((x) => regime(x) === reg && x !== 6 && x !== 8));
     // les trois explications physiologiques, les mêmes quel que soit le tracé : les options de cette question ne donnent pas la réponse de la précédente
     const EXPL = { isolées: "chaque secousse se termine avant la stimulation suivante", imparfait: "le muscle commence à se relâcher entre deux stimulations", parfait: "le muscle n’a plus le temps de se relâcher entre deux stimulations" };
-    const pourquoi = REGIMES.map((r) => (r === reg ? opt(EXPL[r], true) : opt(EXPL[r], false, `Tu as expliqué un autre tracé : cette explication est celle de ${NOM_REG[r]}. Ici, (b) est ${NOM_REG[reg]} : ${EXPL[reg]}.`, r === "isolées" || reg === "isolées" ? "secousse et tétanos confondus" : "tétanos imparfait et parfait confondus")));
+    const pourquoi = REGIMES.map((r) => (r === reg ? opt(EXPL[r], true) : opt(EXPL[r], false, `Tu as expliqué un autre tracé : cette explication est celle de ${NOM_REG[r]}. Ici, (b) montre ${NOM_REG[reg]} : ${EXPL[reg]}.`, r === "isolées" || reg === "isolées" ? "secousse et tétanos confondus" : "tétanos imparfait et parfait confondus")));
     return {
       enonce: `<p>On enregistre la tension d’un muscle (myogramme). (a) : une seule stimulation. (b) : des stimulations répétées, de même intensité. Sur (a), un carreau horizontal représente une durée fixe ; le trait sous le cadre marque la stimulation.</p>`,
       figure: rang(figSecousse("a", tl, tp), figRepete("b", f)),
@@ -54,7 +54,7 @@ const ex1 = {
       ],
       correction: [
         { t: `Latence : elle va du trait de stimulation au début de la montée, soit ${tl} carreaux sur (a).` },
-        { t: `Le tracé (b) est ${NOM_REG[reg]} : ${reg === "isolées" ? "la tension revient à zéro entre deux stimulations" : reg === "imparfait" ? "la tension ondule sans revenir à zéro" : "la tension forme un plateau lisse"}.` },
+        { t: `Le tracé (b) montre ${NOM_REG[reg]} : ${reg === "isolées" ? "la tension revient à zéro entre deux stimulations" : reg === "imparfait" ? "la tension ondule sans revenir à zéro" : "la tension forme un plateau lisse"}.` },
         { t: reg === "isolées" ? "Les stimulations sont assez espacées pour que chaque secousse se termine." : reg === "imparfait" ? "À cette fréquence, le muscle commence à se relâcher entre deux stimulations." : "À cette fréquence, le muscle n’a plus le temps de se relâcher : les secousses fusionnent." },
       ],
     };
@@ -171,7 +171,7 @@ const ex4 = {
         const pick = h.melange(FONCTIONS).slice(0, 4), lettres = h.melange(pick.map((_, i) => i)), vrai = pick.map((_, i) => lettres[i]);               // la lettre sous laquelle la liste 2 place la fonction de l’élément i
         const L = (a) => a.map((v, i) => `(${i + 1}, ${"abcd"[v]})`).join(" ; ");
         const sw = (p) => { const a = vrai.slice(); p.forEach(([i, j]) => { [a[i], a[j]] = [a[j], a[i]]; }); return a; };
-        const err = (i, j) => { const k = [pick[i][0], pick[j][0]].join("|"); return /Ca²⁺/.test(k) ? "Ca²⁺ pris pour une source d’énergie" : /fixation.*hydrolyse|hydrolyse.*fixation/.test(k) ? "fixation et hydrolyse de l’ATP confondues" : /troponine.*tropomyosine|tropomyosine.*troponine/.test(k) ? "troponine et tropomyosine inversées" : "étapes dans le désordre"; };
+        const err = (i, j) => { const k = [pick[i][0], pick[j][0]].join("|"); return /Ca²⁺/.test(k) && /ATP|pivot/i.test(k) ? "Ca²⁺ pris pour une source d’énergie" : /fixation.*hydrolyse|hydrolyse.*fixation/.test(k) ? "fixation et hydrolyse de l’ATP confondues" : /troponine.*tropomyosine|tropomyosine.*troponine/.test(k) ? "troponine et tropomyosine inversées" : "étapes dans le désordre"; };
         // deux échanges doubles : chaque élément change dans chaque leurre, aucun couple n’est commun aux trois options
         const paires = h.melange([[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]]).slice(0, 2);
         const err2 = (p) => p.map(([i, j]) => err(i, j)).find((e) => e !== "étapes dans le désordre") || "étapes dans le désordre";
@@ -294,21 +294,21 @@ const ex7 = {
     // la question b porte sur un type tiré au sort, et les options de c ne nomment aucun type : ni l’une ni l’autre ne dit lequel domine dans la coupe
     const tp = h.pick(["I", "II"]), marathon = "au marathon, car la respiration domine dans ses fibres", sprint = "au sprint, car la fermentation domine dans ses fibres";
     const mixte = h.pick(["au marathon, car la fermentation domine dans ses fibres", "au sprint, car la respiration domine dans ses fibres"]);
-    const constat = maj === "I" ? "Ici le type I est majoritaire : riche en enzymes du cycle de Krebs, il respire et tient un effort prolongé." : "Ici le type II est majoritaire : riche en LDH, il fermente et convient à un effort bref.";
+    const constat = maj === "I" ? "Avant le traitement, le type I est majoritaire : riche en enzymes du cycle de Krebs, il respire et tient un effort prolongé." : "Avant le traitement, le type II est majoritaire : riche en LDH, il fermente et convient à un effort bref.";
     const memeVoie = /respiration/.test(mixte) === (maj === "I");
     const ADAPTE = [opt(maj === "I" ? marathon : sprint, true), opt(maj === "I" ? sprint : marathon, false, `Tu as inversé les types I et II. ${constat}`, "types I et II inversés"),
       opt(mixte, false, memeVoie ? `Tu as trouvé la voie, mais pas l’effort qui lui convient. ${constat}` : `Tu as pris les enzymes d’une voie pour celles de l’autre. ${constat}`, memeVoie ? "vitesse prise pour la voie" : "LDH lue comme la marque de la respiration")];
     const q = [
       { type: "nombre", q: "Quel est le pourcentage de fibres de type I sur la première coupe (avant le traitement) ?", reponse: pct(I, N), tol: { abs: 0.6 }, unite: "%", indice: "Divisez le nombre de fibres de type I par le nombre total de fibres.", pieges: [{ v: pct(II, N), fb: "Tu as lu le pourcentage de fibres de type II. Le type I est l’autre catégorie de la légende.", erreur: "pourcentage de I lu pour celui de II" }] },
       { type: "qcm", q: `Quelle voie domine dans les fibres de type ${tp} ?`, options: h.melange([opt(voie(tp), true), opt(voie(autre(tp)), false, `Tu as inversé les types I et II. Dans le tableau, le type ${tp} est ${tp === "I" ? "riche en enzymes du cycle de Krebs : la respiration y domine" : "riche en LDH : la fermentation y domine"}.`, "types I et II inversés"), opt("la respiration ou la fermentation, selon la vitesse", false, "Tu as lu la vitesse comme une voie. La voie se lit sur les enzymes : cycle de Krebs pour la respiration, LDH pour la fermentation.", "vitesse prise pour la voie")]) },
-      { type: "qcm", q: "Ce muscle est-il mieux adapté à un marathon ou à un sprint ?", options: h.melange(ADAPTE) },
+      { type: "qcm", q: "Avant le traitement, ce muscle est-il mieux adapté à un marathon ou à un sprint ?", options: h.melange(ADAPTE) },
       { type: "qcm", q: "D’après les deux coupes, comment a évolué la proportion de fibres de type I après le traitement ?", options: h.melange([opt(`elle a ${plusI ? "augmenté" : "diminué"} après le traitement`, true), opt(`elle a ${plusI ? "diminué" : "augmenté"} après le traitement`, false, "Tu as lu les coupes à l’envers. Compare le pourcentage avant et après dans l’ordre des coupes.", "pourcentage de I lu pour celui de II"), opt("elle est restée la même après le traitement", false, "Tu as conclu sans t’appuyer sur les données. Compte les fibres de type I des deux coupes : leur nombre n’est pas le même.", "conclusion sans « d’après ces données »")]) },
     ];
     return {
       enonce: `<p>Un tableau compare les deux types de fibres d’un muscle (plus il y a de « + », plus la valeur est élevée). La première coupe compte ${I} fibres de type I et ${II} fibres de type II, soit ${N} fibres. La seconde coupe est celle du même muscle après un traitement (valeurs d’exercice).</p>${tab}`,
       figure: rang(svgCoupe(K, "avant"), svgCoupe(K2, "après")),
       questions: q,
-      correction: [{ t: `${I} fibres de type I sur ${N} : ${fmt((100 * I) / N, 1)} %, soit ${pct(I, N)} %.` }, { t: `Dans les fibres de type ${tp}, la voie qui domine est ${voie(tp)}, d’après les enzymes du tableau.` }, { t: `Le type ${maj} est majoritaire : ce muscle convient ${maj === "I" ? "à un marathon : ses fibres, où la respiration domine, tiennent un effort prolongé" : "à un sprint : ses fibres, où la fermentation domine, sont rapides mais vite fatiguées"}.` }, { t: `D’après ces données, la proportion de fibres de type I a ${plusI ? "augmenté" : "diminué"} : de ${pct(I, N)} % à ${pct(K2.nI, N)} %. Barème indicatif.` }],
+      correction: [{ t: `${I} fibres de type I sur ${N} : ${fmt((100 * I) / N, 1)} %, soit ${pct(I, N)} %.` }, { t: `Dans les fibres de type ${tp}, la voie qui domine est ${voie(tp)}, d’après les enzymes du tableau.` }, { t: `Avant le traitement, le type ${maj} est majoritaire : ce muscle convient ${maj === "I" ? "à un marathon : ses fibres, où la respiration domine, tiennent un effort prolongé" : "à un sprint : ses fibres, où la fermentation domine, sont rapides mais vite fatiguées"}.` }, { t: `D’après ces données, la proportion de fibres de type I a ${plusI ? "augmenté" : "diminué"} : de ${pct(I, N)} % à ${pct(K2.nI, N)} %. Barème indicatif.` }],
     };
   },
 };
