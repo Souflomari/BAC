@@ -3,7 +3,7 @@
 /**
  * Leçon « L'énergie de l'oscillateur solide-ressort », V3 (plan : docs/refonte/specs/energie-ressort.md).
  *
- * Dix parties, 37 étapes : l'énigme (la vitesse à mi-chemin), ce qu'il faut savoir, le travail du ressort, l'énergie rangée
+ * Dix parties, 38 étapes : l'énigme (la vitesse à mi-chemin), ce qu'il faut savoir, le travail du ressort, l'énergie rangée
  * dans le ressort, l'énergie mécanique et la cuvette, la lecture des diagrammes, l'équation par l'énergie (à passer), le
  * frottement, quatre sujets du bac (SVT 2025 N, PC 2017 R, PC 2015 N, SM 2023 N), le bilan. Toutes les filières.
  *
@@ -17,7 +17,7 @@ import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./energie-ressort-autrement";
 import {
   fr, outilsMvt, epe, SAV, SAV_E, SAV_2, SAV_V, M, K, X, EM, VM, T0, AC, VP, RAC34, RAC12, CIB, REG, reussi, DX, DX_P, DX_K,
-  RAP, RAP_W, RAP_F, FRO, X2, DEM, S25, P17, P15, S23,
+  RAP, RAP_W, RAP_F, FRO, X2, DEM, S25, P17, P15, P11, S23,
 } from "./energie-ressort-outils";
 import { scenesA } from "./energie-ressort-scenes-a";
 import { scenesB } from "./energie-ressort-scenes-b";
@@ -509,7 +509,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>L’explication vaut des points. Écris-la d’abord sur ta feuille.</p><details class=\"detail\"><summary>Comparer ma phrase</summary><p>L’énergie mécanique diminue, car les frottements en dissipent une partie sous forme de chaleur.</p></details>" },
       } },
     { cle: "sm23-a", beat: 8, scene: "courbe", tag: sms, set: C("cube", { tit: "SM 2023 N, partie 2", sub: "un cube d’arête *a*, posé sur le plan (P)" }), sujet: "l’énergie potentielle totale quand la référence est ailleurs",
-      html: () => passer("retour"),
+      html: () => passer("bac-redige"),
       text: ["Le solide est un cube homogène. L’énergie de pesanteur vaut *m*·*g*·*z*, avec *z* la hauteur de G. Elle est comptée depuis le plan (P).", `Question 1 (${pts(S23.bareme[0])} pt) : « Etablir l'expression de l'énergie potentielle *E*_{P}(*t*) du système en fonction de K , m , g , a et *x*(*t*) . »`],
       pari: {
         label: ix("En plus de ½·K·*x*², *E*_{P} contient…"),
@@ -522,7 +522,7 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[tx`E_P(t)=\tfrac12 K\,x^2(t)+\dfrac{m\,g\,a}{2}`, "E_P(t) = ½·K·x²(t) + m·g·a/2"]], html: "<p>Une constante soulève toute la cuvette. Elle ne change rien au mouvement.</p>" },
       } },
     { cle: "sm23-b", beat: 8, scene: "courbe", tag: sms, set: C("sm23", { tit: "SM 2023 N, figure 2", sub: "a = 2 cm · g = 10 m.s^{−2}" }), sujet: "lire la constante m·g·a/2 sur une courbe d’énergie",
-      html: () => passer("retour"),
+      html: () => passer("bac-redige"),
       text: ["La figure donne *E*_{P} au cours du temps : c’est ½·K·*x*² + m·g·a/2.", `Question 3 (${pts(S23.bareme[2])} pt) : « Déterminer la valeur de m , de K et celle de φ . »`],
       pari: {
         label: "m = ?",
@@ -535,7 +535,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: `<p>Deux crêtes d’énergie sont séparées de ${fr(S23.T / 2, 2)} s, la moitié d’une oscillation : *T*_{0} = ${fr(S23.T, 1)} s. On en tire K = 4π²·m/*T*_{0}² ≈ ${fr(S23.K, 1)} ${uk}.</p><p>À *t* = 0, le ressort a la moitié de son maximum : cos²φ = ½. L’énoncé dit *x* > 0, et *E*_{P} baisse : le solide va vers O. Donc φ = +π/4.</p>` },
       } },
     { cle: "sm23-v", beat: 8, scene: "courbe", tag: sms, set: C("sm23", { tit: "SM 2023 N, figure 2", sub: `m = ${g(S23.m)} g` }), sujet: "la vitesse à un instant, lue sur une courbe d’énergie",
-      html: () => passer("retour"),
+      html: () => passer("bac-redige"),
       text: [`Question 4 (${pts(S23.bareme[3])} pt) : « En utilisant la courbe de la figure 2, calculer la norme *v* du vecteur vitesse de G à l'instant *t*=0,25s . »`],
       deriv: [
         { tex: tx`E_m=${fr(S23.haut, 0)}\ \mathrm{mJ}`, alt: `E_m = ${mJ(S23.haut)}`, r: "au maximum de *E*_{P}, le solide est arrêté" },
@@ -549,6 +549,20 @@ return monterLecon(root, (ctx) => {
           [`${fr(S23.fM, 2)} ${uv}`, false, "Tu as donné toute l’énergie à la vitesse. Une partie reste en énergie potentielle.", "Que faut-il retirer de *E*_{m} ?"],
           [`${fr(S23.fP, 2)} ${uv}`, false, "Tu as mis *E*_{P} à la place de *E*_{c}.", "Quelle énergie dépend de la vitesse ? Combien en reste-t-il ?"],
         ]),
+      } },
+    { cle: "bac-redige", beat: 8, scene: "mobile", tag: pcs, set: R({ X: P11.Xm, T: P11.T, tps: dates(0, P11.T * 0.75), tit: "PC 2011 R, 2ᵉ situation", sub: sv(`*m*_{2} = ${g(P11.m)} g · *K* = ${fr(P11.K, 0)} ${uk}`) }), sujet: "rédiger la question 2-3 b (sujet 2011)",
+      text: [`Sans aide. On écarte le solide (S₂) de *X*_{m} = ${fr(P11.Xm, 1)} cm et on le lâche sans vitesse initiale. Aucun frottement. L’énergie de pesanteur est nulle dans le plan de G₂, celle du ressort quand il n’est pas déformé.`, `Question 2-3 b (${pts(P11.bareme)} pt) : « Trouver l’expression de l’énergie mécanique *E*_{m} du système {solide (S₂) – ressort} en fonction de *X*_{m} et *K*, et déduire la valeur de la vitesse *V*_{G2} au passage de G₂ à la position d’équilibre dans le sens positif. »`],
+      etats: [{ p: { av: 1, v: 1 } }],   // ce que « comparer » révèle, pour le cadrage
+      redige: {
+        sur: P11.bareme, p: { av: 1, v: 1 }, consigne: "Prends une feuille. Écris l’expression de *E*_{m}, puis la vitesse, avec son unité. Ensuite, on compare.",
+        indices: ["*E*_{m} garde la même valeur partout. Choisis la position où tu connais déjà la vitesse.", "Écris *E*_{m} une seconde fois, en O. Que vaut l’énergie du ressort à cet endroit ?"],
+        lignes: [
+          { t: "J’ai écrit que *E*_{m} = *E*_{c} + *E*_{pe} est constante, car il n’y a pas de frottement.", p: 0.25 },
+          { t: "J’ai écrit qu’en *X*_{m} la vitesse est nulle, donc <span class=\"nw\">*E*_{m} = ½·*K*·*X*_{m}²</span>.", p: 0.25 },
+          { t: "J’ai écrit qu’en O, *E*_{pe} = 0, donc <span class=\"nw\">½·*m*₂·*V*_{G2}² = ½·*K*·*X*_{m}²</span>.", p: 0.25 },
+          { t: `J’ai la valeur : <span class="nw">*V*_{G2} = *X*_{m}·√(*K*/*m*₂)</span> <span class="nw">≈ ${fr(P11.v, 2)} ${uv}</span>, positive.`, p: 0.25 },
+        ],
+        note: `Le sujet compte ${pts(P11.bareme)} point pour cette question. Le partage ligne par ligne est le nôtre.`,
       } },
 
     /* ===== 9. Retour et bilan ===== */
@@ -592,6 +606,7 @@ return monterLecon(root, (ctx) => {
       st.text = () => { const v = f(); return (Array.isArray(v) ? v : [v]).filter((x) => x != null && x !== "").map(pctP); };
     } else st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
     if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); });
+    if (st.redige) { const R = st.redige; R.consigne = pct(ix(R.consigne)); R.note = pct(ix(R.note)); R.indices = R.indices.map((x) => pct(ix(x))); R.lignes.forEach((l) => { l.t = pct(ix(l.t)); }); }
     pctOpts(st.pari); pctOpts(st.verifie);
   });
 
