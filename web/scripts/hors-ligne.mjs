@@ -34,6 +34,7 @@ const PORT = Number(opt("--port", 4700 + (process.pid % 200)));
 const LECON = "/pilote/radioactivite";
 const EXERCICES = `${LECON}/exercices`;
 const EPREUVE = "/examens/svt-2025-normale";
+const COURS = "/notions/maths/suites-numeriques";
 const JAMAIS_OUVERTE = "/pilote/logarithme";
 
 // ── La seconde construction ───────────────────────────────────────────────────
@@ -84,12 +85,12 @@ async function servir(racine, port) {
 // ── Le relais : une origine stable, un réseau qu'on coupe ─────────────────────
 
 async function relais(ports) {
-  const etat = { vers: "A", reseau: "ok", refuse: null, sw: null, sansCache: false, lenteur: 0, coupeCorps: null, journal: [] };
+  const etat = { vers: "A", reseau: "ok", refuse: null, sw: null, sansCache: false, lenteur: 0, coupeCorps: null, goutte: null, journal: [] };
   const serveur = http.createServer(async (q, r) => {
     const entree = { url: q.url, octets: 0, reseau: etat.reseau };
     etat.journal.push(entree);
     if (etat.reseau === "muet") return; // la connexion s'ouvre, rien ne vient : le train dans le tunnel
-    if (etat.refuse?.test(q.url)) { r.writeHead(404); return r.end("absent"); }
+    if (etat.refuse?.test(q.url)) { r.writeHead(etat.codeRefus ?? 404, { "content-type": "text/plain" }); return r.end("absent"); }
     if (etat.lenteur && q.headers["sec-fetch-mode"] !== "cors" && q.url.startsWith(LECON)) await new Promise((ok) => setTimeout(ok, etat.lenteur));
     const amont = http.request({ host: "127.0.0.1", port: ports[etat.vers], path: q.url, method: q.method, headers: q.url === "/sw.js" ? { ...q.headers, "accept-encoding": "identity" } : q.headers }, (a) => {
       if (q.url === "/sw.js" && etat.sw) {
@@ -104,6 +105,10 @@ async function relais(ports) {
       // Sans cache HTTP, ce qui s'ouvre réseau coupé vient du service et de lui seul.
       r.writeHead(a.statusCode, etat.sansCache ? { ...a.headers, "cache-control": "no-store" } : a.headers);
       if (etat.coupeCorps?.test(q.url)) { a.once("data", (b) => r.write(b.subarray(0, 2000))); return; } // puis plus rien
+      if (etat.goutte?.test(q.url)) { // un petit morceau toutes les deux secondes, sans jamais se taire
+        a.on("data", (b) => { r.write(b.subarray(0, 200)); a.pause(); const t = setInterval(() => (r.destroyed ? clearInterval(t) : r.write(" ")), 2000); });
+        return;
+      }
       a.on("data", (b) => { entree.octets += b.length; });
       a.pipe(r);
     });
@@ -150,7 +155,7 @@ async function construction(page) {
   const vive = await page.waitForFunction(() => window.__bacVivant === true, null, { timeout: 15000 }).then(() => true, () => false);
   if (!vive) return "morte (la page ne prend pas vie)";
   const { id, fichiers } = await page.evaluate(() => ({
-    id: self.__next_f.map((x) => (typeof x[1] === "string" ? x[1] : "")).join("").match(/"buildId":"([^"]+)"/)?.[1],
+    id: [...document.scripts].map((s) => /^self\.__next_f\.push\(\[1,"([\s\S]*)"\]\)$/.exec(s.text)?.[1] ?? "").join("").match(/\\"buildId\\":\\"([^"\\]+)/)?.[1],
     fichiers: performance.getEntriesByType("resource").map((e) => e.name).filter((u) => /\/_next\/static\/(chunks|css)\//.test(u)).map((u) => decodeURIComponent(new URL(u).pathname.replace("/_next/", ""))),
   }));
   const nom = Object.keys(racines).find((n) => fs.readFileSync(path.join(racines[n], ".next/BUILD_ID"), "utf8").trim() === id);
@@ -385,6 +390,30 @@ const SCENARIOS = {
     await net.regler("coupe", contexte);
     await page.goto(net.base + LECON, { waitUntil: "load" });
     verifier((await construction(page)) === "B", "la réponse arrivée trop tard n'a pas mis la copie à jour");
+
+    // La même construction qui répond trop tard : la copie garde les fichiers demandés en cours de route.
+    await net.regler("ok", contexte);
+    net.lenteur = 0;
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    await page.waitForTimeout(3000);
+    const fiche = async () => (await gardees(page)).fiches.find((f) => f.chemin === LECON);
+    const avant = await fiche();
+    net.lenteur = 9000;
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    await page.waitForTimeout(5000);
+    const apres = await fiche();
+    const perdus = avant.fichiers.filter(([u]) => !apres.fichiers.some(([v]) => v === u));
+    verifier(avant.fichiers.length > avant.requis && !perdus.length && !!apres.precedents, `une réponse tardive de la même construction a appauvri la copie (${perdus.length} fichiers perdus)`);
+
+    // « Effacer mes données » pendant qu'une réponse se fait attendre : la page ne revient pas.
+    net.lenteur = 8500;
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    const reste = await page.evaluate(async () => {
+      await new Promise((ok) => { const c = new MessageChannel(); c.port1.onmessage = ok; navigator.serviceWorker.controller.postMessage({ type: "effacer" }, [c.port2]); });
+      await new Promise((ok) => setTimeout(ok, 1000)); // avant le signal de la page affichée, qui, lui, garderait à bon droit
+      return (await caches.keys()).filter((n) => n.startsWith("bac-hl-")).length;
+    });
+    verifier(reste === 0, "une réponse tardive fait revenir une page effacée");
   },
 
   /** Le réseau coupe au milieu du HTML : la copie entière, pas une page tronquée. */
@@ -394,6 +423,43 @@ const SCENARIOS = {
     net.coupeCorps = /^\/pilote\/radioactivite$/;
     await page.goto(net.base + LECON, { waitUntil: "load", timeout: 20000 });
     verifier((await construction(page)) === "A", "HTML coupé au milieu : la page ne s'ouvre pas");
+    net.coupeCorps = null;
+    net.goutte = /^\/pilote\/radioactivite$/;
+    const t = Date.now();
+    await page.goto(net.base + LECON, { waitUntil: "load", timeout: 20000 });
+    verifier((await construction(page)) === "A" && Date.now() - t < 14000, "HTML au goutte-à-goutte : la copie ne vient pas à temps");
+  },
+
+  /** Un cours écrit, la plus longue des pages : sa construction est lue, et le garder une fois suffit. */
+  async cours({ page, net, contexte, verifier, dire }) {
+    await page.goto(net.base + COURS, { waitUntil: "load" });
+    const f = await attendreGardee(page, COURS);
+    await page.waitForTimeout(3000);
+    verifier((await construction(page)) === "A", "cours écrit : construction illisible dans la page");
+    const n = net.journal.length;
+    for (let i = 0; i < 2; i++) { await page.evaluate(() => window.dispatchEvent(new Event("online"))); await page.waitForTimeout(2500); }
+    const redemandes = net.journal.slice(n).filter((e) => e.url.startsWith(COURS)).length;
+    const g = (await gardees(page)).fiches.find((x) => x.chemin === COURS);
+    verifier(g.copie === f.copie && !redemandes, `cours écrit recopié pour rien à chaque signal (${redemandes} demande(s))`);
+    await net.regler("coupe", contexte);
+    await page.goto(net.base + COURS, { waitUntil: "load" });
+    verifier((await construction(page)) === "A", "le cours écrit ne se rouvre pas sans réseau");
+    dire(`${Math.round((g.octets + g.fichiers.reduce((t, [, x]) => t + x, 0)) / 1024)} ko, écrit une seule fois`);
+  },
+
+  /** Un refus passager de l'hébergeur ne chasse ni n'efface la copie. */
+  async refus({ page, net, verifier }) {
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    await attendreGardee(page, LECON);
+    net.refuse = /^\/pilote\/radioactivite$/;
+    for (const code of [429, 403, 404]) {
+      net.codeRefus = code;
+      await page.goto(net.base + LECON, { waitUntil: "load" }).catch(() => {});
+      if (code !== 404) verifier((await construction(page)) === "A", `refus ${code} : la copie ne sert pas`);
+    }
+    net.refuse = null;
+    await page.goto(net.base + EXERCICES, { waitUntil: "load" });
+    verifier((await gardees(page)).fiches.some((f) => f.chemin === LECON), "un 404 qui ne vient pas du site a effacé la copie");
   },
 
   /** « Effacer mes données » pendant qu'une page se garde : rien ne réapparaît ; et un lot abîmé se répare à la visite. */

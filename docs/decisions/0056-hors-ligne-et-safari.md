@@ -9,8 +9,8 @@ de la séance.
    Une page gardée est un lot : son HTML et tous les fichiers qu'il réclame, de la même construction. Next nomme ces
    fichiers par leur contenu ; un vieux HTML ne peut donc recevoir que ses vieux fichiers. La fiche du lot s'écrit en
    dernier : une copie est entière ou n'existe pas.
-2. **Avec du réseau, la page vient du réseau.** La copie sert quand il manque, rend une erreur 5xx, ou se tait huit
-   secondes. Dans ce dernier cas l'élève voit la version d'avant, entière, et la réponse arrivée trop tard devient la
+2. **Avec du réseau, la page vient du réseau.** La copie sert quand il manque, rend une erreur passagère (5xx, quota,
+   pare-feu), ou n'a pas rendu la page en huit secondes. Dans ce dernier cas l'élève voit la version d'avant, entière, et la réponse arrivée trop tard devient la
    copie de la visite suivante. Un « cours écrit » dont le réseau coupe au milieu du HTML reste tronqué, comme avant :
    l'attendre en entier laisserait l'écran vide trop longtemps.
 3. **Les données de navigation interne (RSC) ne sont jamais gardées.** Sans réseau, Next recharge la page entière, qui
@@ -38,7 +38,7 @@ devient alors un script qui efface les copies et se retire, à la visite suivant
 `web/scripts/hors-ligne.mjs`, sur le vrai build, à travers un relais qui coupe le réseau : une leçon, ses exercices et une
 épreuve rejoués sans réseau ; toutes les pages construites relues fichier par fichier ; deux constructions de suite sans
 mélange, à chaque fois dérivées l'une de l'autre, et une fois avec deux vrais builds ; une mise en ligne reçue à moitié ; un réseau
-muet, lent ou coupé au milieu ; les bornes de place et l'appareil plein ; l'effacement ; le coût en données ; l'arrêt. `web/scripts/safari.mjs` pour Safari.
+muet, lent, goutte à goutte ou coupé au milieu ; un refus passager de l'hébergeur ; les bornes de place et l'appareil plein ; l'effacement ; le coût en données ; l'arrêt. `web/scripts/safari.mjs` pour Safari.
 
 ## Ce qu'on accepte
 

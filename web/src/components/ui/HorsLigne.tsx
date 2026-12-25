@@ -14,20 +14,22 @@ import { usePathname } from "next/navigation";
 import { HORS_LIGNE } from "@/lib/site";
 import { effacerCopies } from "@/lib/hors-ligne/copies";
 
-type Fenetre = Window & { __bacHorsLigne?: boolean; __next_f?: unknown[] };
+type Fenetre = Window & { __bacHorsLigne?: boolean };
 
 function permis(): boolean {
   if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return false;
   return (window as Fenetre).__bacHorsLigne === true || !/^(localhost|127\.|\[::1\])/.test(location.hostname);
 }
 
-/** L'identifiant de la construction affichée, écrit par Next dans la page. */
-let construction: string | undefined;
+/**
+ * L'identifiant de la construction affichée, lu dans les scripts de la page : le tableau `__next_f` ne reçoit plus rien
+ * dès que Next démarre, avant la fin d'une longue page. Next coupe ses données n'importe où : on recolle avant de lire.
+ */
+let construction = "";
 function lireConstruction(): string {
-  if (construction === undefined) {
-    const f = (window as Fenetre).__next_f;
-    const texte = Array.isArray(f) ? f.map((x) => (Array.isArray(x) && typeof x[1] === "string" ? x[1] : "")).join("") : "";
-    construction = texte.match(/"buildId":"([^"]+)"/)?.[1] ?? "";
+  if (!construction) {
+    const morceaux = Array.from(document.scripts, (s) => /^self\.__next_f\.push\(\[1,"([\s\S]*)"\]\)$/.exec(s.text)?.[1] ?? "");
+    construction = morceaux.join("").match(/\\"buildId\\":\\"([^"\\]+)/)?.[1] ?? "";
   }
   return construction;
 }
