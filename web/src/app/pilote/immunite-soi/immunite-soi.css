@@ -1,0 +1,62 @@
+/* Leçon « Le rein du jumeau » : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="immunite-soi"] ; couleurs : jetons seulement. */
+
+/* texte de scène, grand : la scène se lit à 360 px (échelle 0,36 environ) */
+.pilote[data-pilote="immunite-soi"] [data-pilote-scene] .im-ti { font-size: 32px; font-weight: 700; }
+.pilote[data-pilote="immunite-soi"] [data-pilote-scene] .im-su { font-size: 28px; font-weight: 400; }
+.pilote[data-pilote="immunite-soi"] [data-pilote-scene] .im-p { font-size: 30px; font-weight: 400; }
+.pilote[data-pilote="immunite-soi"] [data-pilote-scene] .im-n { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="immunite-soi"] [data-pilote-scene] .im-g { font-size: 44px; font-weight: 700; }
+.pilote[data-pilote="immunite-soi"] .im-glob { fill: var(--st-fa); }
+.pilote[data-pilote="immunite-soi"] .im-vais { fill: var(--st-fc); }
+.pilote[data-pilote="immunite-soi"] .im-hl { fill: var(--st-fa); stroke: var(--st-a); stroke-width: 4; }
+
+/* un exposant dans le panneau ne décale pas la ligne */
+.pilote[data-pilote="immunite-soi"] sup { line-height: 0; font-size: 0.72em; }
+.pilote[data-pilote="immunite-soi"] [hidden] { display: none !important; }
+
+/* les boutons du panneau : en contour, le noir plein est réservé à « Suivant » */
+.pilote[data-pilote="immunite-soi"] .ctl-btn { font: 600 1rem var(--font-ui); min-height: 48px; padding: 10px 16px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+.pilote[data-pilote="immunite-soi"] .ctl-btn:hover:not(:disabled) { background: var(--color-surface-container-low); }
+.pilote[data-pilote="immunite-soi"] .ctl-btn.alt { border-color: transparent; text-decoration: underline; font-weight: 400; }
+.pilote[data-pilote="immunite-soi"] .ctl-btn:disabled { opacity: .35; cursor: default; }
+.pilote[data-pilote="immunite-soi"] :is(.ctl-btn, .im-nb):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* les maillons à choisir, l'un sous l'autre, puis la chaîne posée */
+.pilote[data-pilote="immunite-soi"] .im-pile { display: grid; gap: 8px; margin-top: 4px; }
+/* au téléphone, le premier choix se voit au-dessus de la barre du bas ; au clavier, elle ne cache pas le choix atteint */
+.pilote[data-pilote="immunite-soi"] #imdit { margin: 4px 0; }
+.pilote[data-pilote="immunite-soi"] .im-choix { scroll-margin-block: 72px 88px; }
+.pilote[data-pilote="immunite-soi"] .im-pile:empty { display: none; }
+.pilote[data-pilote="immunite-soi"] .im-choix.ctl-btn { margin: 0; padding: 8px 12px; border-width: 1px; font-weight: 400; text-align: left; line-height: 1.35; }
+.pilote[data-pilote="immunite-soi"] .im-chaine { margin: 12px 0 4px; padding-left: 26px; list-style: decimal; display: grid; gap: 6px; font-size: 1rem; line-height: 1.4; }
+.pilote[data-pilote="immunite-soi"] .im-phrase { margin: 12px 0 4px; padding-left: 14px; border-left: 3px solid var(--color-text-primary); font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="immunite-soi"] .im-suite:not(:empty) { margin: 12px 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="immunite-soi"] .im-suite p { margin: 8px 0; }
+
+/* le nombre à écrire */
+.pilote[data-pilote="immunite-soi"] .im-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.pilote[data-pilote="immunite-soi"] .im-form #immontre { order: 5; }
+.pilote[data-pilote="immunite-soi"] .im-nb { width: 7rem; min-height: 48px; font: 700 1.0625rem var(--font-ui); padding: 4px 10px; background: var(--color-surface-base); color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+
+/* l'énoncé, les lignes d'un corrigé */
+.pilote[data-pilote="immunite-soi"] .im-enonce { margin-top: 12px; }
+.pilote[data-pilote="immunite-soi"] .im-enonce p, .pilote[data-pilote="immunite-soi"] .im-enonce ul { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="immunite-soi"] .im-enonce ul { padding-left: 20px; list-style: disc; }
+.pilote[data-pilote="immunite-soi"] .im-note, .pilote[data-pilote="immunite-soi"] .im-enonce .im-note { font-size: 0.9375rem; color: var(--color-text-secondary); }
+.pilote[data-pilote="immunite-soi"] .im-cite { margin: 10px 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="immunite-soi"] .im-cite p { margin: 4px 0; }
+
+/* la liste à cocher, devant la feuille de l'élève */
+.pilote[data-pilote="immunite-soi"] .im-liste { margin: 6px 0 12px; padding: 0; list-style: none; }
+.pilote[data-pilote="immunite-soi"] .im-liste label { display: flex; gap: 10px; align-items: center; min-height: 40px; font-size: 1rem; line-height: 1.4; cursor: pointer; }
+.pilote[data-pilote="immunite-soi"] .im-liste input { flex: none; width: 20px; height: 20px; accent-color: var(--color-text-primary); }
+
+.pilote[data-pilote="immunite-soi"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="immunite-soi"] .im-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="immunite-soi"] .im-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }
+
+/* les paires reliées, les trois tas */
+.pilote[data-pilote="immunite-soi"] .im-paires { margin: 10px 0; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }
+.pilote[data-pilote="immunite-soi"] .im-tas { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+.pilote[data-pilote="immunite-soi"] .im-tas .im-choix.ctl-btn { text-align: center; }
