@@ -38,6 +38,10 @@ else
     timeout 120 node scripts/syntaxe-vieux-moteurs.mjs --porte >> "$JOURNAL" 2>&1
     cs=$?
     [ "$cs" -eq 0 ] || echo "✗ syntaxe des vieux navigateurs (iOS 15) — code $cs" >> "$JOURNAL"
+    # Le compresseur de Next 15.5 a cassé du code juste (rlc-libre, 25 décembre) : la batterie était verte.
+    timeout 120 node scripts/noms-non-declares.mjs --porte >> "$JOURNAL" 2>&1
+    cn=$?
+    [ "$cn" -eq 0 ] || { echo "✗ noms non déclarés dans les fichiers livrés — code $cn" >> "$JOURNAL"; cs=$cn; }
     timeout 2400 node scripts/pilotes-fuites-ecran.mjs --porte --port 3961 ${seules[@]+"${seules[@]}"} >> "$JOURNAL" 2>&1
     ce=$?
     [ "$cs" -eq 0 ] || ce=$cs

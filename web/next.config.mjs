@@ -1,4 +1,5 @@
 import { execSync } from "node:child_process";
+import TerserPlugin from "terser-webpack-plugin";
 
 // ── Build stamp (Day-8.5 — deployment truth, the permanent fix) ──────────────
 // Twice in one week the owner could not tell WHICH version he was looking at
@@ -51,6 +52,23 @@ const EN_TETES_SECURITE = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Le compresseur de Next 15.5 casse du code juste : une petite fonction fléchée appelée une seule fois, dont une fonction
+  // intérieure lit un paramètre, laisse ce paramètre sans déclaration (« ox is not defined » : un exercice de rlc-libre ne
+  // s'affichait plus). Terser le remplace, navigateur et serveur ; `scripts/noms-non-declares.mjs` relit le résultat en CI.
+  webpack(config, { dev }) {
+    if (!dev) {
+      // le premier de la liste est celui du JavaScript, le second celui du CSS : on ne touche pas au second
+      config.optimization.minimizer[0] = new TerserPlugin({
+        extractComments: false,
+        terserOptions: {
+          compress: { comparisons: false, inline: 2, global_defs: { "process.env.__NEXT_PRIVATE_MINIMIZE_MACRO_FALSE": false } },
+          mangle: { safari10: true, reserved: ["AbortSignal"] },
+          format: { safari10: true, comments: false, ascii_only: true },
+        },
+      });
+    }
+    return config;
+  },
   // Le site n'utilise pas `next/image` : l'optimiseur d'images, surface d'attaque de plusieurs failles de Next, est éteint.
   images: { unoptimized: true },
   // Certains navigateurs demandent /favicon.ico sans lire la balise : ils recevaient une page introuvable.

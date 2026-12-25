@@ -101,6 +101,8 @@ jobs:
         with: { chromium: "true", build: "true" }
       - name: Syntaxe livrée lisible par les vieux navigateurs (iOS 15)
         run: node scripts/syntaxe-vieux-moteurs.mjs --porte
+      - name: Aucun nom inventé par le compresseur dans les fichiers livrés
+        run: node scripts/noms-non-declares.mjs --porte
       - name: dom-truth (la vérité rendue)
         run: npm run dom-truth || { echo "::warning::dom-truth relancé (démarrage à froid)"; npm run dom-truth; }
       - name: Source de leçon servie une seule fois
