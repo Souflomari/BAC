@@ -28,10 +28,10 @@ export const GENETIQUE_POPULATIONS: CatalogueLecon = {
   lecon: "genetique-populations",
   matiere: "svt",
   signature:
-    "v-savoir,enigme,population,freq-genotypes,compter-alleles,p-par-genotypes,gametes-pool,q-carre,deux-pq,somme,yule,p-prime,phenotypes,une-generation,panmixie,conditions,rappel,tester-geste,theoriques,comparer,equilibre-def,on-ne-voit-pas,racine,porteurs,retour,cachette,bac-geste,bac-q,bac-2pq,bac2-p,bac2-theo,bac2-conclure,fin",
+    "enigme,v-savoir,population,freq-genotypes,compter-alleles,p-par-genotypes,gametes-pool,q-carre,deux-pq,somme,yule,p-prime,phenotypes,une-generation,panmixie,conditions,rappel,tester-geste,theoriques,comparer,equilibre-def,on-ne-voit-pas,racine,porteurs,retour,cachette,bac-geste,bac-q,bac-2pq,bac2-p,bac2-theo,bac2-conclure,fin",
   questions: {
-    "v-savoir": { capacites: [], juste: 0, options: [{ t: "¼ : b doit venir des deux parent", e: "aucune" }, { t: "½ : le père donne b une fois sur", e: "gh.alleles-un-seul-parent" }, { t: "¾ : trois cases sur quatre porte", e: "gh.sain-pris-pour-malade" }] },
     enigme: { capacites: [], juste: null, options: [{ t: "à peu près 1 : porteurs et malad", e: "aucune" }, { t: "à peu près 2 : chaque malade a d", e: "aucune" }, { t: "environ 200 : un porteur, c’est", e: "aucune" }] },
+    "v-savoir": { capacites: [], juste: 0, options: [{ t: "¼ : b doit venir des deux parent", e: "aucune" }, { t: "½ : le père donne b une fois sur", e: "gh.alleles-un-seul-parent" }, { t: "¾ : trois cases sur quatre porte", e: "gh.sain-pris-pour-malade" }] },
     population: { capacites: POP, juste: 0, options: [{ t: "Les escargots d’une espèce, dans", e: "aucune" }, { t: "Les escargots d’une espèce, dans", e: "gp.population-criteres" }, { t: "Les escargots de deux espèces vo", e: "gp.population-criteres" }] },
     "freq-genotypes": { capacites: POP, juste: 0, options: [{ t: "0,24", e: "aucune" }, { t: "0,33", e: "gp.un-tiers-genotype" }, { t: "240", e: "gp.effectif-frequence" }] },
     "compter-alleles": { capacites: POP, juste: 0, options: [{ t: "0,3", e: "aucune" }, { t: "0,18", e: "gp.allele-genotype" }, { t: "0,6", e: "gp.diviser-par-n" }] },

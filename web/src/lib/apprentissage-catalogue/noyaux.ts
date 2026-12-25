@@ -37,12 +37,12 @@ export const NOYAUX: CatalogueLecon = {
   lecon: "noyaux",
   matiere: "physique",
   signature:
-    "sav-test,sav-rappel,soleil,charbon,gravite,aston,eddington,einstein,pile,un-gramme,mev-ev,u-mev,peser,dm-def,calc-dm,v-dm,axe-energie,sens,formation,dm-inverse,par-nucleon,rn-po,u-par-nucleon,aston-courbe,aston-lire,rappel,trois-niveaux,bilan-masse,signe,deux-routes,deux-voies,fer-fer,fission-eq,fission-bilan,gramme,type,retour-eq,retour-de,retour-duree,usages,dangers,bac,bac-elib,bac-dm-ecart,bac-dm,bac-copie,bac-2022-lit,bac-2022-num,bac-2b,bac-erreur,q1,q2,q3,fin",
+    "soleil,charbon,gravite,aston,eddington,sav-test,sav-rappel,einstein,pile,un-gramme,mev-ev,u-mev,peser,dm-def,calc-dm,v-dm,axe-energie,sens,formation,dm-inverse,par-nucleon,rn-po,u-par-nucleon,aston-courbe,aston-lire,rappel,trois-niveaux,bilan-masse,signe,deux-routes,deux-voies,fer-fer,fission-eq,fission-bilan,gramme,type,retour-eq,retour-de,retour-duree,usages,dangers,bac,bac-elib,bac-dm-ecart,bac-dm,bac-copie,bac-2022-lit,bac-2022-num,bac-2b,bac-erreur,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: DESINT, juste: 0, options: [{ t: "A = 206 et Z = 82", e: "aucune" }, { t: "A = 206 et Z = 84", e: "inattention" }, { t: "A = 208 et Z = 82", e: "aucune" }, { t: "A = 214 et Z = 86", e: "aucune" }] },
     charbon: { capacites: [], juste: null, options: [{ t: "Quelques milliers d’années", e: "aucune" }, { t: "Quelques millions d’années", e: "aucune" }, { t: "Quelques milliards d’années", e: "aucune" }] },
     aston: { capacites: [], juste: null, options: [{ t: "Les 4 hydrogènes pèsent plus", e: "aucune" }, { t: "Exactement pareil : 4 nucléons d", e: "aucune" }, { t: "L’hélium pèse plus : ses neutron", e: "aucune" }] },
     eddington: { capacites: [], juste: null, options: [{ t: "Elle est sortie du noyau sous fo", e: "aucune" }, { t: "Ce n’est qu’une erreur de mesure", e: "aucune" }, { t: "Elle est restée cachée dans le n", e: "aucune" }] },
+    "sav-test": { capacites: DESINT, juste: 0, options: [{ t: "A = 206 et Z = 82", e: "aucune" }, { t: "A = 206 et Z = 84", e: "inattention" }, { t: "A = 208 et Z = 82", e: "aucune" }, { t: "A = 214 et Z = 86", e: "aucune" }] },
     pile: { capacites: [], juste: null, options: [{ t: "diminue, d’une quantité bien tro", e: "aucune" }, { t: "ne change pas : E = mc² ne conce", e: "aucune" }, { t: "diminue de la masse des électron", e: "aucune" }] },
     "un-gramme": { capacites: EMASSE, juste: 0, options: [{ t: "≈ 9 × 1013 J", e: "aucune" }, { t: "≈ 9 × 1016 J", e: "inattention" }, { t: "≈ 3 × 105 J", e: "inattention" }] },
     "mev-ev": { capacites: UNIT, juste: 0, options: [{ t: "1,602 × 10−13 J", e: "aucune" }, { t: "1,602 × 10−19 J", e: "inattention" }, { t: "1,602 × 10−25 J", e: "inattention" }] },

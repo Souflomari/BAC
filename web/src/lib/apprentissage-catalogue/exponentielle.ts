@@ -30,7 +30,7 @@ export const EXPONENTIELLE: CatalogueLecon = {
   lecon: "exponentielle",
   matiere: "maths",
   signature:
-    "savoir,sav-rappel,bernoulli,semestre,fortune,curseur,plafond,defaire,k-curseur,cent,exp-nom,aller-retour,diag,domaine-exp,asymptotes,pliage,passage,somme-produit,preuve-produit,notation,e2x,ek,k-negatif,ek-ineq,inequation,systeme,v-equations,rappel,reflet-pente,pente-hauteur,derivee,eu,h0,v-derivee,tangente0,preuve-tangente,retour-plafond,retour-limite,croissance,course,x-sur-ex,x-ex-moins,bac,bac-sol,bac-copie,bac-ineq,bac-2,bac-2-suite,bac-2-ineq,q1,q2,q3,fin",
+    "bernoulli,semestre,fortune,curseur,plafond,savoir,sav-rappel,defaire,k-curseur,cent,exp-nom,aller-retour,diag,domaine-exp,asymptotes,pliage,passage,somme-produit,preuve-produit,notation,e2x,ek,k-negatif,ek-ineq,inequation,systeme,v-equations,rappel,reflet-pente,pente-hauteur,derivee,eu,h0,v-derivee,tangente0,preuve-tangente,retour-plafond,retour-limite,croissance,course,x-sur-ex,x-ex-moins,bac,bac-sol,bac-copie,bac-ineq,bac-2,bac-2-suite,bac-2-ineq,q1,q2,q3,fin",
   questions: {
     savoir: { capacites: REGLES, juste: 0, options: [{ t: "2", e: "aucune" }, { t: "1", e: "ln.exposant-reste-puissance" }, { t: "e2", e: "ln.nombre-et-logarithme" }] },
     semestre: { capacites: [], juste: 0, options: [{ t: "2,25", e: "aucune" }, { t: "2", e: "aucune" }, { t: "4", e: "aucune" }] },

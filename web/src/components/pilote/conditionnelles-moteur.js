@@ -6,7 +6,7 @@
  * Les sujets cités, mot pour mot : docs/sujets/maths/probabilites-conditionnelles.md (2023 normale) et
  * docs/sujets/_incoming/maths-probabilites-espace-2010-2025.md (2018 et 2022 rattrapages, 2025 normale, relus sur le scan).
  *
- * Sept parties : ce qu'il faut savoir ; un test positif (l'énigme) ; une boule cachée (la figure-clé : ceux qui sortent du jeu) ;
+ * Sept parties : un test positif (l'énigme) ; ce qu'il faut savoir ; une boule cachée (la figure-clé : ceux qui sortent du jeu) ;
  * deux temps, un arbre ; une autre urne (l'indépendance) ; le bac ; le bilan.
  * Les scènes : conditionnelles-scenes-{a,b}.js ; les valeurs (fractions et compte des cas) : conditionnelles-outils.js.
  */
@@ -53,7 +53,7 @@ neuf();
 
 /* ---------- le script ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Le test est positif", court: "Test" }, { name: "Une boule cachée", court: "Cachée" }, { name: "Deux temps, un arbre", court: "Arbre" },
+  { name: "Le test est positif", court: "Test" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Une boule cachée", court: "Cachée" }, { name: "Deux temps, un arbre", court: "Arbre" },
   { name: "Une autre urne", court: "Urne" }, { name: "Au bac : à toi", court: "Bac" }, { name: "Bilan", court: "Bilan" },
 ];
 const BET = (t) => ({ opts: t.map(([x, fb, v]) => (v ? { t: x, fb, vrai: true } : { t: x, fb })) });
@@ -78,21 +78,21 @@ const J18 = { ...J0, pop: "r18", ti: "L’urne du sujet", su: "Six rouges, six v
 const N23 = { ...A0, a: "n23", ti: "D’abord la boule de U_{1}, puis celle de U_{2}", su: "Dans chaque rond, le nombre tiré" };
 
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "savoir", beat: 0, scene: "jeu", sujet: "deux conditions à la fois", set: { ...D0 },
-  text: ["Dix boules, [[indiscernables]] au toucher. On en tire une.", "Certaines sont rouges, certaines portent le 1.", { t: "Quelle est la probabilité de tirer une boule rouge <b>qui porte le 1</b> ?", fort: true }],
-  pari: { reveal: [{ p: { s: RUN, so: 1 }, d: 700 }], apres: { tex: [[`p(R\\cap N)=${dt(V.rn)}`, `p(R ∩ N) = ${ecr(V.rn)}`]], html: "R : la boule est rouge. N : elle porte le 1. Les deux à la fois : c’est l’intersection." }, ...VF([
-    [F(V.rn), true, "Oui : quatre boules sont rouges et portent le 1, sur dix."],
-    [F(V.prod10), false, "6/10 × 5/10 donne 3/10, mais quatre boules conviennent. Ce produit ne marche pas toujours.", "Montre du doigt les boules qui conviennent."],
-    [F(V.rouN), false, "Tu as pris les rouges <b>ou</b> les 1. Ici, il faut les deux à la fois.", "Une rouge qui porte le 2 convient-elle ?"]]) } },
 
-/* ===== 1. le test ===== */
-{ cle: "test", beat: 1, scene: "jeu", set: { ...J0, pop: "cent", ti: "Cent personnes", su: "Une situation inventée, avec des nombres simples" },
+/* ===== 0. le test ===== */
+{ cle: "test", beat: 0, scene: "jeu", set: { ...J0, pop: "cent", ti: "Cent personnes", su: "Une situation inventée, avec des nombres simples" },
   text: ["Sur ces 100 personnes, une seule est malade, et le test la trouve.", "Il se trompe 9 fois : 9 personnes saines ont aussi un test positif.", "Tu es l’une des 100, prise au hasard. Ton test est positif.", { t: "Quelle est la probabilité que tu sois malade ?", fort: true }],
   pari: { tranche: "retour", apres: { html: "D’abord, une question plus simple." }, ...BET([
     ["Plus de 90 %", "Garde ton idée : on va apprendre à compter."],
     ["Environ 50 %", "Garde ton idée : on va apprendre à compter."],
     ["Environ 10 %", "Garde ton idée : on va apprendre à compter.", 1]]) } },
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "savoir", beat: 1, scene: "jeu", sujet: "deux conditions à la fois", set: { ...D0 },
+  text: ["Dix boules, [[indiscernables]] au toucher. On en tire une.", "Certaines sont rouges, certaines portent le 1.", { t: "Quelle est la probabilité de tirer une boule rouge <b>qui porte le 1</b> ?", fort: true }],
+  pari: { reveal: [{ p: { s: RUN, so: 1 }, d: 700 }], apres: { tex: [[`p(R\\cap N)=${dt(V.rn)}`, `p(R ∩ N) = ${ecr(V.rn)}`]], html: "R : la boule est rouge. N : elle porte le 1. Les deux à la fois : c’est l’intersection." }, ...VF([
+    [F(V.rn), true, "Oui : quatre boules sont rouges et portent le 1, sur dix."],
+    [F(V.prod10), false, "6/10 × 5/10 donne 3/10, mais quatre boules conviennent. Ce produit ne marche pas toujours.", "Montre du doigt les boules qui conviennent."],
+    [F(V.rouN), false, "Tu as pris les rouges <b>ou</b> les 1. Ici, il faut les deux à la fois.", "Une rouge qui porte le 2 convient-elle ?"]]) } },
 
 /* ===== 2. une boule cachée ===== */
 { cle: "sachant", beat: 2, scene: "jeu", set: { ...D0 },

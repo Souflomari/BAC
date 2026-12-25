@@ -5,8 +5,8 @@
  * « Moitié et hasard » (format v3). Plan d'auteur : docs/refonte/specs/meiose-fecondation-brassages.md
  * (le §9, décisions du relecteur, prime sur le reste) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties : ce qu'il faut savoir (un test sur le chromosome, qui permet de passer le rappel),
- * l'énigme de Van Beneden (combien de chromosomes apporte chaque noyau de l'œuf ?), les paires
+ * Onze parties : l'énigme de Van Beneden (combien de chromosomes apporte chaque noyau de l'œuf ?),
+ * ce qu'il faut savoir (un test sur le chromosome, qui permet de passer le rappel), les paires
  * (caryotype, homologues, n et 2n), la première division (la réductionnelle), la seconde (l'équationnelle),
  * le hasard des paires (2ⁿ), le crossing-over, la fécondation, le retour à l'énigme, deux exercices
  * types « au bac », puis le bilan. La suite est annoncée à la fin : la transmission des caractères.
@@ -72,7 +72,7 @@ scenesE(ctx, O);
 
 /* ---------- le script ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Les paires", court: "Paires" },
+  { name: "L’énigme", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Les paires", court: "Paires" },
   { name: "La première division", court: "Div. I" }, { name: "La seconde division", court: "Div. II" },
   { name: "Le hasard des paires", court: "Hasard" }, { name: "Le crossing-over", court: "Crossing" }, { name: "La fécondation", court: "Rencontre" },
   { name: "Retour à l’énigme", court: "Retour" }, { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },
@@ -88,20 +88,9 @@ const DV = (o) => ({ u: 0, o: 0, al: 0, tet: 0, cnt: 0, gam: 0, cmp: 0, frz: 0, 
 const MEIOSE_0 = { kar: 0, fec: 0, ph: 0, plq: 0, tet: 0, al: 0, or2: 0, gam: 0, co: 0, chi: 0, cnt: 0, mit: 0, zyg: 0, fcnt: 0, rg: 0, idm: 1, pt: 1, nlab: 1, hap: 0, ori: 1, frz: 0, rc: 0, dbl: 0 };
 
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "v-savoir", beat: 0, scene: "zoom", set: { z: 0 }, seq: [{ p: { z: 3 }, d: 2600, w: 300 }], ctl: "saut", sujet: "chromosome et chromatides",
-  text: ["Avant l’énigme, un test sur le chromosome. Réussi du premier coup, il te permet de passer le rappel.", { t: "Un chromosome en forme de X, c’est…", fort: true }],
-  verifie: VF([
-    ["un chromosome dupliqué", true, "Oui : les deux bâtonnets du X sont deux chromatides identiques, les copies l’une de l’autre."],
-    ["deux chromosomes collés", false, "Tu as pris les deux bâtonnets du X pour deux chromosomes. Ce sont les deux chromatides d’un seul chromosome dupliqué.", "Les deux bâtonnets du X sont-ils des copies l’un de l’autre ?"],
-    ["la forme de tout chromosome", false, "Tu as cru que tout chromosome a la forme d’un X. Avant la copie de l’ADN, il n’a qu’une chromatide.", "Un chromosome qui n’a pas encore été copié a-t-il deux chromatides ?"]]) },
-{ cle: "sav-chromatides", beat: 0, scene: "division", set: DV({ u: 0, rep: 0 }), seq: [{ p: { rep: 1 }, d: 2400, w: 700 }],
-  text: [`Voici une cellule à ${N2} chromosomes. Avant de se diviser, elle copie son ADN : c’est la phase S.`,
-    { t: "Un chromosome non copié n’a qu’une [[chromatide]], une seule molécule d’ADN.", a: 0 },
-    { t: "Après la copie, il en a deux : des chromatides sœurs, identiques tant qu’il n’y a pas eu de crossing-over, reliées par le [[centromere|centromère]].", a: 0, fort: true }] },
 
-/* ===== 1. l'énigme ===== */
-{ cle: "ascaris", beat: 1, scene: "meiose", tag: "1883 · Van Beneden", set: { ...MEIOSE_0, fec: 1, esp: "ascaris4" },
+/* ===== 0. l'énigme ===== */
+{ cle: "ascaris", beat: 0, scene: "meiose", tag: "1883 · Van Beneden", set: { ...MEIOSE_0, fec: 1, esp: "ascaris4" },
   text: ["1883, à Liège. Édouard Van Beneden observe la fécondation chez l’Ascaris, un ver parasite du cheval.",
     `L’œuf fécondé porte ${A4.n2} chromosomes. Les noyaux du spermatozoïde et de l’ovule sont encore séparés : on peut les compter.`,
     { t: "Combien de chromosomes apporte le noyau du spermatozoïde ?", fort: true }],
@@ -109,13 +98,24 @@ const STEPS = [
     { t: `${A4.n2}, comme l’œuf entier`, fb: `Van Beneden en compte ${A4.n} dans chaque noyau : ${A4.n} et ${A4.n} font les ${A4.n2} de l’œuf. Avec ${A4.n2} chacun, l’œuf en aurait ${2 * A4.n2}.` },
     { t: `${A4.n}`, fb: `Van Beneden en compte ${A4.n} dans chaque noyau : ${A4.n} et ${A4.n} font les ${A4.n2} de l’œuf.`, vrai: true },
     { t: "1", fb: `Van Beneden en compte ${A4.n} dans chaque noyau, pas 1 : ${A4.n} et ${A4.n} font les ${A4.n2} de l’œuf.` }] } },
-{ cle: "doublement", beat: 1, scene: "meiose", set: { fcnt: 1, zyg: 0, dbl: 1 }, sujet: "la fécondation additionne",
-  text: [`Imagine que chaque gamète apporte ${A4.n2} chromosomes, et que la fécondation réunisse les deux lots.`, { t: `Combien l’œuf aurait-il de chromosomes ?`, fort: true }],
+{ cle: "doublement", beat: 0, scene: "meiose", set: { fcnt: 1, zyg: 0, dbl: 1 }, sujet: "la fécondation additionne",
+  text: [`Imagine que chaque gamète (spermatozoïde ou ovule) apporte ${A4.n2} chromosomes, et que la fécondation réunisse les deux lots.`, { t: `Combien l’œuf aurait-il de chromosomes ?`, fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { zyg: 1 }, d: 1800 }], apres: { html: `Dans la réalité, ${A4.n} et ${A4.n} : l’œuf garde ${A4.n2} chromosomes, et le nombre ne grandit pas. Chaque gamète a donc la moitié des chromosomes : comment une cellule fait-elle exactement cette moitié ?` },
     ...VF([
       [`${2 * A4.n2}`, true, `Oui : ${A4.n2} et ${A4.n2} font ${2 * A4.n2}. À la génération suivante, ${4 * A4.n2}, puis ${8 * A4.n2} : or le nombre de chromosomes d’une espèce ne change pas.`],
       [`${A4.n2}`, false, `Tu as cru que la fécondation réunit sans additionner. Deux lots de chromosomes se retrouvent dans l’œuf : ils s’ajoutent.`, "L’œuf reçoit un lot du spermatozoïde et un lot de l’ovule. Que fait-on de deux lots réunis ?"],
       [`${A4.n2 * A4.n2}`, false, `Tu as multiplié les deux lots. On réunit ${A4.n2} et ${A4.n2} chromosomes : on les ajoute, on ne les multiplie pas.`, "Réunir deux lots, est-ce les multiplier ou les ajouter ?"]]) } },
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "v-savoir", beat: 1, scene: "zoom", set: { z: 0 }, seq: [{ p: { z: 3 }, d: 2600, w: 300 }], ctl: "saut", sujet: "chromosome et chromatides",
+  text: ["Avant de répondre, un test sur le chromosome. Réussi du premier coup, il te permet de passer le rappel.", { t: "Un chromosome en forme de X, c’est…", fort: true }],
+  verifie: VF([
+    ["un chromosome dupliqué", true, "Oui : les deux bâtonnets du X sont deux chromatides identiques, les copies l’une de l’autre."],
+    ["deux chromosomes collés", false, "Tu as pris les deux bâtonnets du X pour deux chromosomes. Ce sont les deux chromatides d’un seul chromosome dupliqué.", "Les deux bâtonnets du X sont-ils des copies l’un de l’autre ?"],
+    ["la forme de tout chromosome", false, "Tu as cru que tout chromosome a la forme d’un X. Avant la copie de l’ADN, il n’a qu’une chromatide.", "Un chromosome qui n’a pas encore été copié a-t-il deux chromatides ?"]]) },
+{ cle: "sav-chromatides", beat: 1, scene: "division", set: DV({ u: 0, rep: 0 }), seq: [{ p: { rep: 1 }, d: 2400, w: 700 }],
+  text: [`Voici une cellule à ${N2} chromosomes. Avant de se diviser, elle copie son ADN : c’est la phase S.`,
+    { t: "Un chromosome non copié n’a qu’une [[chromatide]], une seule molécule d’ADN.", a: 0 },
+    { t: "Après la copie, il en a deux : des chromatides sœurs, identiques tant qu’il n’y a pas eu de crossing-over, reliées par le [[centromere|centromère]].", a: 0, fort: true }] },
 
 /* ===== 2. les paires ===== */
 { cle: "caryotype", beat: 2, scene: "meiose", set: { ...MEIOSE_0, kar: 1, esp: "droso8", nlab: 0 }, sujet: "2n et n",
@@ -473,7 +473,7 @@ const resetS = () => { S.mTypes = new Set(typesDe(0, 0, 1)); S.mOr = 0; S.mBusy 
 function majSaut() {
   const z = root.querySelector("#saut"), st = ctx.etape();
   if (!z || !st || st.cle !== "v-savoir") return;
-  if (ctx.juste("v-savoir") === true && !z.innerHTML) z.innerHTML = `<p class="ctl-note">${ty("Tu connais l’idée : tu peux passer le rappel.")}</p><button type="button" class="me-saut" data-aller="ascaris">Passer à l’énigme →</button>`;
+  if (ctx.juste("v-savoir") === true && !z.innerHTML) z.innerHTML = `<p class="ctl-note">${ty("Tu connais l’idée : tu peux passer le rappel.")}</p><button type="button" class="me-saut" data-aller="caryotype">Passer à la suite →</button>`;
 }
 let minuteur = null, jeton = 0;
 const CTL = {

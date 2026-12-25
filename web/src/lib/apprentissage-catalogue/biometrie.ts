@@ -32,10 +32,10 @@ export const BIOMETRIE: CatalogueLecon = {
   lecon: "biometrie",
   matiere: "svt",
   signature:
-    "v-savoir,johannsen,deux-variables,quetelet,effectif-total,batons,echelle,moyenne-D,mode-D,meme-moyenne,variance-D,rappel,intervalle,histo-M,polygone-M,sommets,deux-lignees,semences,descendance,pari-lignee,legeres,fluctuation,efficace,rendement,bac-geste,bac-tableau,bac-conclure,bac-2-moyenne,bac-2-sigma,bac-2-polygone,bac-2-selection,bac-p1,fin",
+    "johannsen,v-savoir,deux-variables,quetelet,effectif-total,batons,echelle,moyenne-D,mode-D,meme-moyenne,variance-D,rappel,intervalle,histo-M,polygone-M,sommets,deux-lignees,semences,descendance,pari-lignee,legeres,fluctuation,efficace,rendement,bac-geste,bac-tableau,bac-conclure,bac-2-moyenne,bac-2-sigma,bac-2-polygone,bac-2-selection,bac-p1,fin",
   questions: {
-    "v-savoir": { capacites: POS, juste: 0, options: [{ t: "3 : (3 × 2 + 1 × 6) / 4", e: "aucune" }, { t: "4 : (2 + 6) / 2", e: "bio.effectifs-oublies" }, { t: "2 : la valeur la plus fréquente", e: "bio.mode-moyenne" }] },
     johannsen: { capacites: [], juste: null, options: [{ t: "plus lourdes que le lot, aussi l", e: "aucune" }, { t: "plus lourdes que le lot, moins l", e: "aucune" }, { t: "comme le lot : choisir ne change", e: "aucune" }] },
+    "v-savoir": { capacites: POS, juste: 0, options: [{ t: "3 : (3 × 2 + 1 × 6) / 4", e: "aucune" }, { t: "4 : (2 + 6) / 2", e: "bio.effectifs-oublies" }, { t: "2 : la valeur la plus fréquente", e: "bio.mode-moyenne" }] },
     "deux-variables": { capacites: NAT, juste: 0, options: [{ t: "sans sauts : entre 52 et 53 cg,", e: "aucune" }, { t: "sans sauts : elle prend 12 valeu", e: "bio.nombre-valeurs" }, { t: "par sauts : elle n’est notée qu’", e: "bio.arrondi-nature" }] },
     quetelet: { capacites: [], juste: null, options: [{ t: "la plupart près du centre, de mo", e: "aucune" }, { t: "à peu près autant à chaque taill", e: "aucune" }, { t: "deux groupes : les petits et les", e: "aucune" }] },
     "effectif-total": { capacites: POS, juste: 0, options: [{ t: "20 = 1 + 3 + 6 + 4 + 3 + 2 + 1", e: "aucune" }, { t: "7 = 1 + 1 + 1 + 1 + 1 + 1 + 1", e: "bio.diviser-nb-valeurs" }, { t: "42 = 3 + 4 + 5 + 6 + 7 + 8 + 9", e: "bio.effectif-somme-valeurs" }] },
@@ -69,8 +69,8 @@ export const BIOMETRIE: CatalogueLecon = {
     "nature-variation": {
       capacites: ["svt-sma 2.1.1"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "nombre de valeurs pris pour la nature": "bio.nombre-valeurs",
         "mesuré pris pour compté": "bio.mesure-compte",
+        "nombre de valeurs pris pour la nature": "bio.nombre-valeurs",
         "arrondi pris pour la nature": "bio.arrondi-nature",
         "dénombrable pris pour continue": "bio.denombrable-continue",
       },

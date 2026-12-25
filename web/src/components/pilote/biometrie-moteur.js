@@ -5,8 +5,8 @@
  * Plan d'auteur : docs/refonte/specs/biometrie.md (il fait foi pour l'ordre, les paris, les leurres et les
  * conceptions erronées) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties, 33 étapes : ce qu'il faut savoir (la moyenne pondérée), l'énigme de Johannsen (les graines
- * les plus lourdes d'un lot), deux sortes de variation (par sauts, sans sauts ; Quetelet), représenter un lot
+ * Onze parties, 33 étapes : l'énigme de Johannsen (les graines
+ * les plus lourdes d'un lot), ce qu'il faut savoir (la moyenne pondérée), deux sortes de variation (par sauts, sans sauts ; Quetelet), représenter un lot
  * (effectif total, bâtons, échelle), le centre (moyenne, mode), l'étalement (écart-type, rappel, intervalle),
  * un lot, deux sommets (la figure-clé : « deux polygones superposés »), sélectionner (le retour de l'énigme,
  * la lignée pure, la sélection efficace), le rendement, deux exemples « de la forme du bac », le bilan.
@@ -64,16 +64,9 @@ const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true
 
 /* ---------- les étapes ---------- */
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "v-savoir", beat: 0, scene: "poly", set: P({ vide: 1, tit: "Une moyenne pour commencer", sub: "un petit calcul avant la leçon" }), sujet: "la moyenne pondérée",
-  text: [`${SAV.L[0][1]} plants portent ${SAV.L[0][0]} gousses ; ${SAV.L[1][1]} plant en porte ${SAV.L[1][0]}.`, { t: "Quel est le nombre moyen de gousses par plant ?", fort: true }],
-  verifie: { apres: { html: "Chaque valeur compte autant de fois que son effectif : c’est une moyenne pondérée." }, ...VF([
-    [`${fr(SAV.moy, 0)} : ${SAV.calc}`, true, `Oui : ${SAV.L.map(([x, e]) => `${e} plant${e > 1 ? "s" : ""} à ${x}`).join(" et ")}, soit ${SAV.S} gousses pour ${SAV.N} plants.`],
-    [`${fr(SAV.sans, 0)} : ${SAV.ecartes}`, false, "Tu as fait la moyenne des deux valeurs, comme si chacune ne comptait qu’une fois. Trois plants portent 2 gousses : cette valeur compte trois fois.", "Combien de plants portent chaque valeur ?"],
-    [`${SAV_MODE} : la valeur la plus fréquente`, false, "Tu as pris la valeur la plus fréquente pour la moyenne. Elle donne le plus grand effectif ; la moyenne, elle, tient compte de toutes les valeurs.", "La moyenne tient-elle compte de la valeur isolée ?"]]) } },
 
-/* ===== 1. l'énigme ===== */
-{ cle: "johannsen", beat: 1, scene: "poly", tag: "1903 · Johannsen", set: P({ axe: 1, tit: "Le lot d’étude", sub: `${NM} graines, pesées en cg` }), sujet: "ce que donnent les graines les plus lourdes",
+/* ===== 0. l'énigme ===== */
+{ cle: "johannsen", beat: 0, scene: "poly", tag: "1903 · Johannsen", set: P({ axe: 1, tit: "Le lot d’étude", sub: `${NM} graines, pesées en cg` }), sujet: "ce que donnent les graines les plus lourdes",
   text: ["En 1903, Johannsen sème les graines les plus lourdes d’un lot de haricots.", `Refais son geste sur un lot d’étude : le lot pèse en moyenne ${fr(T.ENIGME.lot, 1)}${NNB}cg, les graines semées ${fr(T.ENIGME.semees, 1)}${NNB}cg.`, { t: "Que pèseront, en moyenne, les graines de leurs descendants ?", fort: true }],
   pari: { label: "Je parie", reveal: [{ p: { ax3: 1 }, d: 900 }],
     apres: { html: `Trois questions restent ouvertes : <b>comment résumer un lot de ${NM} graines en deux nombres ? pourquoi les descendants ne sont-ils pas aussi lourds que leurs parents ? en recommençant, gagnerait-on encore ?</b>` },
@@ -81,6 +74,13 @@ const STEPS = [
     ["plus lourdes que le lot, aussi lourdes que les graines semées", `Tu as supposé que toute la masse des parents se transmet. Les descendants pèsent ${cg(T.ENIGME.desc)} : moins que les graines semées (${cg(T.ENIGME.semees)}).`],
     ["plus lourdes que le lot, moins lourdes que les graines semées", `Tu avais vu juste : les descendants pèsent ${cg(T.ENIGME.desc)}, plus que le lot (${cg(T.ENIGME.lot)}) et moins que les graines semées (${cg(T.ENIGME.semees)}).`, 1],
     ["comme le lot : choisir ne change rien", `Tu as supposé que choisir ne change rien. Les descendants pèsent ${cg(T.ENIGME.desc)}, plus que le lot (${cg(T.ENIGME.lot)}) : choisir les plus lourdes a déplacé la moyenne.`]]) } },
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "v-savoir", beat: 1, scene: "poly", set: P({ vide: 1, tit: "Une moyenne, à la main", sub: "un petit calcul avant de continuer" }), sujet: "la moyenne pondérée",
+  text: [`Pour résumer un lot, on part de sa moyenne. Voici un tout petit lot : ${SAV.L[0][1]} plants portent ${SAV.L[0][0]} gousses ; ${SAV.L[1][1]} plant en porte ${SAV.L[1][0]}.`, { t: "Quel est le nombre moyen de gousses par plant ?", fort: true }],
+  verifie: { apres: { html: "Chaque valeur compte autant de fois que son effectif : c’est une moyenne pondérée." }, ...VF([
+    [`${fr(SAV.moy, 0)} : ${SAV.calc}`, true, `Oui : ${SAV.L.map(([x, e]) => `${e} plant${e > 1 ? "s" : ""} à ${x}`).join(" et ")}, soit ${SAV.S} gousses pour ${SAV.N} plants.`],
+    [`${fr(SAV.sans, 0)} : ${SAV.ecartes}`, false, "Tu as fait la moyenne des deux valeurs, comme si chacune ne comptait qu’une fois. Trois plants portent 2 gousses : cette valeur compte trois fois.", "Combien de plants portent chaque valeur ?"],
+    [`${SAV_MODE} : la valeur la plus fréquente`, false, "Tu as pris la valeur la plus fréquente pour la moyenne. Elle donne le plus grand effectif ; la moyenne, elle, tient compte de toutes les valeurs.", "La moyenne tient-elle compte de la valeur isolée ?"]]) } },
 
 /* ===== 2. deux sortes de variation ===== */
 { cle: "deux-variables", beat: 2, scene: "poly", set: P({ vide: 1, tit: "Deux façons de varier", sub: "le nombre de graines, la masse d’une graine" }), sujet: "variation par sauts ou sans sauts",
@@ -324,7 +324,7 @@ const STEPS = [
 
 /* ---------- les parties ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Deux sortes de variation", court: "Variation" },
+  { name: "L’énigme", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Deux sortes de variation", court: "Variation" },
   { name: "Représenter un lot", court: "Graphe" }, { name: "Le centre", court: "Moyenne" }, { name: "L’étalement", court: "Étalement" },
   { name: "Un lot, deux sommets", court: "Sommets" }, { name: "Sélectionner", court: "Sélection" }, { name: "Le rendement", court: "Rendement" },
   { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },

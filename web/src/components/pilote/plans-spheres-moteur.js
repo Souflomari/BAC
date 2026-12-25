@@ -3,7 +3,7 @@
 /**
  * Leçon « Plans et sphères » (géométrie dans l'espace, 1 sur 2), V3. Plan : docs/refonte/specs/geometrie-plans-spheres.md.
  *
- * Huit parties, 40 étapes : ce qu'il faut savoir, l'orange (l'énigme), l'angle droit et le plan, du point au plan (droite,
+ * Huit parties, 40 étapes : l'orange (l'énigme), ce qu'il faut savoir, l'angle droit et le plan, du point au plan (droite,
  * pied, distance), la sphère, un plan et une sphère (retour à l'énigme), le bac (2024 normale commentée, 2018 rattrapage
  * mené par l'élève, trois questions seules), le bilan. Le produit vectoriel est la leçon suivante : ici, le vecteur normal
  * est toujours donné ou lu.
@@ -100,8 +100,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 8 parties (40 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’orange", court: "Orange" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’angle droit et le plan", court: "Plan" },
     { name: "Du point au plan", court: "Distance" },
     { name: "La sphère", court: "Sphère" },
@@ -111,8 +111,17 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir ===== */
-    { cle: "savoir", beat: 0, scene: "table", set: TAB("savoir"), sujet: "la distance entre deux points de l’espace",
+
+    /* ===== 0. L'orange ===== */
+    { cle: "orange", beat: 0, scene: "tranche", set: T({ tit: "Une orange de 5 cm de rayon" }), seq: [{ p: { cout: 1 }, d: 900, w: 400 }],
+      text: ["Une orange bien ronde a 5 cm de rayon.", "Tu la coupes à 3 cm de son centre."],
+      pari: { label: "Quel est le rayon de la tranche ?", tranche: "coupe", ...BET([
+        ["2 cm", "Garde ton idée : un triangle la vérifiera."],
+        ["4 cm", "Garde ton idée : un triangle la vérifiera.", 1],
+        ["5 cm", "Garde ton idée : un triangle la vérifiera."],
+      ]), apres: { html: "<p>Au bac, l’orange est une sphère et le couteau est un plan. Pour les décrire, on part des coordonnées des points.</p>" } } },
+    /* ===== 1. Ce qu'il faut savoir ===== */
+    { cle: "savoir", beat: 1, scene: "table", set: TAB("savoir"), sujet: "la distance entre deux points de l’espace",
       text: ["Voici deux points, dans un [[coordonnees|repère orthonormé]] de l’espace.", `Leurs coordonnées diffèrent de ${ecart.join(", ").replace(/, (\d)$/, " et $1")}.`],
       verifie: { label: "Quelle est la distance AB ?", ...VF([
         ["3", true, "Oui : √(2² + 1² + 2²) = √9."],
@@ -120,18 +129,9 @@ return monterLecon(root, (ctx) => {
         ["9", false, "C’est AB². Il reste la racine.", "Quelle est la dernière opération ?"],
       ]) } },
 
-    /* ===== 1. L'orange ===== */
-    { cle: "orange", beat: 1, scene: "tranche", set: T({ tit: "Une orange de 5 cm de rayon" }), seq: [{ p: { cout: 1 }, d: 900, w: 400 }],
-      text: ["Une orange bien ronde a 5 cm de rayon.", "Tu la coupes à 3 cm de son centre."],
-      pari: { label: "Quel est le rayon de la tranche ?", tranche: "coupe", ...BET([
-        ["2 cm", "Garde ton idée : un triangle la vérifiera."],
-        ["4 cm", "Garde ton idée : un triangle la vérifiera.", 1],
-        ["5 cm", "Garde ton idée : un triangle la vérifiera."],
-      ]), apres: { html: "<p>Au bac, l’orange est une sphère et le couteau est un plan. Il faut d’abord savoir écrire un plan.</p>" } } },
-
     /* ===== 2. L'angle droit et le plan ===== */
     { cle: "scalaire", beat: 2, scene: "table", set: TAB("scalaire"), sujet: "calculer un produit scalaire",
-      text: ["Voici un calcul sur deux vecteurs : le [[produit-scalaire|produit scalaire]].", "On multiplie colonne par colonne, puis on ajoute."],
+      text: ["Pour écrire un plan, il faut un calcul sur deux vecteurs : le [[produit-scalaire|produit scalaire]].", "On multiplie colonne par colonne, puis on ajoute."],
       verifie: { label: "Que vaut *u⃗* · *v⃗* ?", reveal: rv(), ...VF([
         ["0", true, "Oui : 2 × 1 + (−1) × 4 + 2 × 1 = 2 − 4 + 2."],
         ["8", false, "Le deuxième produit est négatif : (−1) × 4.", "Vérifie le signe du deuxième produit."],

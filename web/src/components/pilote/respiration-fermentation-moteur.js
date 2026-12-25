@@ -5,7 +5,7 @@
  * Plan d'auteur : docs/refonte/specs/respiration-fermentation.md (il fait foi pour l'ordre, les paris et les
  * leurres) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Quinze parties, 38 étapes : ce qu'il faut savoir, l'énigme de Pasteur, mesurer les échanges (ExAO), le glucose
+ * Quinze parties, 38 étapes : l'énigme de Pasteur, ce qu'il faut savoir, mesurer les échanges (ExAO), le glucose
  * coupé en deux, la mitochondrie, où vont les électrons (la figure-clé « le barrage à protons », huit étapes de
  * `pompes` à `pari-sans-o2`, avec le rappel au milieu), le compte des ATP, sans dioxygène, retour à Pasteur, le
  * rendement, le schéma de synthèse, deux exercices du bac et une restitution, le pont vers le muscle, le bilan.
@@ -72,28 +72,28 @@ const QCOPIE = {
 
 /* ---------- les étapes ---------- */
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "v-savoir", beat: 0, scene: "zoom", set: ZM({ z: 0, o2: 0, ti: "Le dioxygène que tu inspires", su: "le corps, vu de loin" }), sujet: "où le dioxygène est consommé",
-  text: ["Tu inspires du dioxygène (O₂).", { t: "Où est-il consommé ?", fort: true }],
+
+/* ===== 0. l'énigme ===== */
+{ cle: "pasteur", beat: 0, scene: "ballons", tag: "1857 · Pasteur", set: BL({ n: 0, air: 1, cp: 0, leg: "", ti: "Des levures dans un bouillon sucré", su: "avec ou sans air" }), sujet: "l’effet de l’air sur la culture de levures",
+  text: ["1857 : Pasteur cultive des levures dans un bouillon sucré.", "Un flacon reçoit de l’air, l’autre n’en reçoit pas. Même sucre, même nombre de levures au départ.", { t: "Après quelques jours, où y a-t-il le plus de levures ?", fort: true }],
+  pari: { label: "Je parie", reveal: [{ p: { n: 1 }, d: 2600 }, { p: { leg: "avec air : plus de levures, moins d’alcool" }, d: 300 }],
+    apres: { html: "<b>Trois questions restent ouvertes : avec le même sucre, pourquoi plus de levures quand il y a de l’air ? À quoi l’air sert-il ? Sans air, de quoi vit la levure ?</b>" },
+    ...BET([
+    ["plus de levures avec de l’air", "Tu avais vu juste : avec de l’air, les levures se multiplient davantage.", 1],
+    ["autant dans les deux flacons", "Tu as cru que l’air ne change rien à la croissance. Avec de l’air, les levures se multiplient davantage."],
+    ["plus de levures sans air", "Tu as cru que les levures prospèrent mieux sans air. C’est l’inverse : avec de l’air, elles se multiplient davantage."]]) } },
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "v-savoir", beat: 1, scene: "zoom", set: ZM({ z: 0, o2: 0, ti: "Le dioxygène que tu inspires", su: "le corps, vu de loin" }), sujet: "où le dioxygène est consommé",
+  text: ["Commence par toi : tu inspires du dioxygène (O₂), un gaz de l’air.", { t: "Où est-il consommé ?", fort: true }],
   verifie: { reveal: [{ p: { o2: 1 }, d: 1300 }, { p: { o2: 2, z: 1 }, d: 1300 }, { p: { su: "dans une cellule" }, d: 1 }, { p: { o2: 3, z: 2 }, d: 1300 }, { p: { su: "dans une mitochondrie" }, d: 1 }],
     apres: { html: "Les poumons apportent l’O₂, le sang le transporte, chaque cellule le consomme : c’est la [[respiration-cellulaire|respiration cellulaire]]." }, ...VF([
     ["dans chaque cellule, qui le consomme", true, "Oui : chaque cellule consomme l’O₂ pour libérer l’énergie de ses nutriments. Les poumons l’apportent, le sang le transporte."],
     ["dans les poumons, qui le consomment", false, "Tu as pris « respirer » pour « consommer ». Les poumons font passer l’O₂ de l’air au sang : ils ne sont pas le lieu où il est utilisé.", "Les poumons reçoivent l’air : qui utilise ensuite le dioxygène qu’ils passent au sang ?"],
     ["dans le sang, qui le consomme", false, "Tu as pris un organe de transport pour un lieu de consommation. Le sang transporte l’O₂ jusqu’aux cellules : c’est là qu’il est consommé.", "Le sang est-il un lieu où l’on consomme, ou un lieu où l’on transporte ?"]]) } },
 
-/* ===== 1. l'énigme ===== */
-{ cle: "pasteur", beat: 1, scene: "ballons", tag: "1857 · Pasteur", set: BL({ n: 0, air: 1, cp: 0, leg: "", ti: "Des levures dans un bouillon sucré", su: "avec ou sans air" }), sujet: "l’effet de l’air sur la culture de levures",
-  text: ["1857 : Pasteur cultive des levures dans un bouillon sucré.", "Un flacon reçoit de l’air, l’autre n’en reçoit pas. Même sucre, même nombre de levures au départ.", { t: "Après quelques jours, où y a-t-il le plus de levures ?", fort: true }],
-  pari: { label: "Je parie", reveal: [{ p: { n: 1 }, d: 2600 }, { p: { leg: "avec air : plus de levures, moins d’alcool" }, d: 300 }],
-    apres: { html: "<b>Trois questions restent ouvertes : avec le même sucre, pourquoi plus de levures quand il y a de l’air ? Que fait l’air dans une cellule ? Sans air, de quoi vit la levure ?</b>" },
-    ...BET([
-    ["plus de levures avec de l’air", "Tu avais vu juste : avec de l’air, les levures se multiplient davantage.", 1],
-    ["autant dans les deux flacons", "Tu as cru que l’air ne change rien à la croissance. Avec de l’air, les levures se multiplient davantage."],
-    ["plus de levures sans air", "Tu as cru que les levures prospèrent mieux sans air. C’est l’inverse : avec de l’air, elles se multiplient davantage."]]) } },
-
 /* ===== 2. mesurer les échanges ===== */
 { cle: "exao-glucose", beat: 2, scene: "courbe", set: CB({ jeu: "exao", c: 0, gh: 0, mk: 1, ti: "Un bioréacteur d’ExAO", su: "courbes modèles" }), seq: [{ p: { c: 1 }, d: 2400 }], sujet: "le témoin d’une expérience",
-  text: ["Un ExAO mesure en continu l’O₂ et le CO₂ d’une culture de levures. On injecte du glucose à l’instant marqué.", { t: "Pour attribuer cette consommation d’O₂ aux cellules, et non au milieu, quel témoin faut-il ?", fort: true }],
+  text: ["Un montage d’ExAO (expérimentation assistée par ordinateur) mesure en continu l’O₂ et le CO₂ d’une culture de levures. On injecte du glucose à l’instant marqué.", { t: "Pour attribuer cette consommation d’O₂ aux cellules, et non au milieu, quel témoin faut-il ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { gh: 1 }, d: 900 }],
     apres: { html: "Avec du glucose, les levures absorbent l’O₂ et rejettent du CO₂ : elles respirent. Un témoin ne change qu’une chose : la présence des cellules." }, ...VF([
     ["un flacon de glucose sans levures, à 20 °C", true, "Oui. Si l’O₂ du milieu ne bouge pas sans levures, c’est bien elles qui le consomment : le témoin ne change que la présence des cellules."],
@@ -387,7 +387,7 @@ const STEPS = [
 
 /* ---------- les parties ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Mesurer les échanges", court: "ExAO" },
+  { name: "L’énigme", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Mesurer les échanges", court: "ExAO" },
   { name: "Le glucose coupé en deux", court: "Glucose" }, { name: "Dans la mitochondrie", court: "Mito" }, { name: "Où vont les électrons", court: "Barrage" },
   { name: "Percer, bloquer, priver", court: "Paris" }, { name: "Le compte des ATP", court: "Compte" }, { name: "Sans dioxygène", court: "Sans O₂" },
   { name: "Retour à Pasteur", court: "Retour" }, { name: "Le rendement", court: "Rendement" }, { name: "Le schéma de synthèse", court: "Synthèse" },

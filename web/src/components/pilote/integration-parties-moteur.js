@@ -4,8 +4,8 @@
  * Leçon « Intégration par parties et applications » (format v3), seconde leçon du chapitre « calcul intégral ».
  * Plan d'auteur : docs/refonte/specs/integration-parties.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties : ce qu'il faut savoir (dériver un produit, intégrer une dérivée), l'énigme (l'aire sous ln de 1
- * à e, par une autre région), défaire un produit (deux étages sous une dérivée), la formule (le nom, le choix),
+ * Onze parties : l'énigme (l'aire sous ln de 1
+ * à e, par une autre région), ce qu'il faut savoir (dériver un produit, intégrer une dérivée), défaire un produit (deux étages sous une dérivée), la formule (le nom, le choix),
  * enchaîner, le retour à l'énigme, sans primitive (encadrer, la pause et le rappel), faire tourner (la tranche,
  * le volume, Ibn al-Haytham, les cm³), deux extraits du bac (2021 et 2022), puis, pour la filière SM, la double
  * intégration par parties et une inégalité par la positivité (bac SM 2019), et le bilan.
@@ -80,8 +80,8 @@ export function monterPilote(root) {
     const A0 = (f, o = {}) => ({ ...ZA, f, ...o });
 
     const BEATS = [
-      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "L’énigme", court: "Énigme" },
+      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "Défaire un produit", court: "Produit" },
       { name: "La formule", court: "Formule" },
       { name: "Enchaîner", court: "Enchaîner" },
@@ -104,24 +104,10 @@ export function monterPilote(root) {
     const PAS = (e) => (e == null ? 0 : e);
 
     const STEPS = [
-      /* ===== 0. ce qu'il faut savoir ===== */
-      {
-        cle: "sav-test", beat: 0, scene: "savoir", set: { q: 1, qr: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0 }, sujet: "dériver un produit",
-        text: ["Avant l’énigme, un test sur ce que tu as déjà vu : dériver un produit, intégrer une dérivée.", { t: `Que vaut (${x_} ${EX})′ ?`, fort: true }],
-        verifie: {
-          ...VF([
-            [`${x_} ${EX} + ${EX}`, true, `Oui : (<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′ avec <i>u</i>(${x_}) = ${x_} et <i>v</i>(${x_}) = ${EX}, soit ${EX} + ${x_} ${EX} = (${x_} + 1)${EX}.`],
-            [`${EX}`, false, `Tu as multiplié les deux dérivées : (<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′ ajoute deux termes, elle ne multiplie pas <i>u</i>′ par <i>v</i>′.`, "La règle multiplie-t-elle les deux dérivées, ou ajoute-t-elle deux termes ?"],
-            [`${x_} ${EX}`, false, `Tu as traité ${x_} comme une constante : ${x_} a une dérivée, 1, et c’est elle qui donne le terme ${EX}.`, `${x_} n’est pas une constante : où est sa dérivée ?`],
-          ]),
-          reveal: [{ p: { qr: 1 }, d: 600 }, ...[1, 2, 3, 4, 5, 6, 7].map((i) => ({ p: { ["r" + i]: 1 }, d: 500, w: i === 1 ? 200 : 150 }))],
-          apres: { html: `La règle du produit et celle de l’intégrale d’une dérivée : la leçon les fait travailler ensemble.` },
-        },
-      },
 
-      /* ===== 1. l'énigme : l'aire sous ln ===== */
+      /* ===== 0. l'énigme : l'aire sous ln ===== */
       {
-        cle: "ln-pari", beat: 1, scene: "miroir", set: L0("ln", { lnc: 1, reg: 1, pt: 1, tt: 0, b: T.B0 }), d: 1, sujet: "calculer l’aire sous ln sans primitive",
+        cle: "ln-pari", beat: 0, scene: "miroir", set: L0("ln", { lnc: 1, reg: 1, pt: 1, tt: 0, b: T.B0 }), d: 1, sujet: "calculer l’aire sous ln sans primitive",
         text: ["Tu sais calculer une aire quand tu as une primitive. Ta table n’en donne aucune pour ln.", { t: "Sans primitive de ln, son aire…", fort: true }],
         pari: {
           apresScene: true,
@@ -147,15 +133,29 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "ln-curseur", beat: 1, scene: "miroir", set: L0("ln", { lnc: 1, reg: 1, pt: 1, mir: 1, rect: 1, lm: 1, lr: 1, ls: 1, lg: 1, tt: 1, b: T.B0 }), d: 1, ctl: "b",
+        cle: "ln-curseur", beat: 0, scene: "miroir", set: L0("ln", { lnc: 1, reg: 1, pt: 1, mir: 1, rect: 1, lm: 1, lr: 1, ls: 1, lg: 1, tt: 1, b: T.B0 }), d: 1, ctl: "b",
         need: () => !!(S.bOk || S.bMontre), needLabel: "Essaie les quatre bornes", sujet: "le rectangle moins la région miroir",
         text: ["Change la borne.", `Deux questions restent ouvertes : pourquoi ce partage marche-t-il ? Et quand on ne sait pas retourner la courbe (${x_} ${EX}, ${x_} ln ${x_}), que retrancher ?`, { t: "Sous ln : le rectangle moins la région miroir, quelle que soit la borne.", fort: true }],
+      },
+      /* ===== 1. ce qu'il faut savoir ===== */
+      {
+        cle: "sav-test", beat: 1, scene: "savoir", set: { q: 1, qr: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0 }, sujet: "dériver un produit",
+        text: ["Avant de répondre, un test sur ce que tu as déjà vu : dériver un produit, intégrer une dérivée.", { t: `Que vaut (${x_} ${EX})′ ?`, fort: true }],
+        verifie: {
+          ...VF([
+            [`${x_} ${EX} + ${EX}`, true, `Oui : (<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′ avec <i>u</i>(${x_}) = ${x_} et <i>v</i>(${x_}) = ${EX}, soit ${EX} + ${x_} ${EX} = (${x_} + 1)${EX}.`],
+            [`${EX}`, false, `Tu as multiplié les deux dérivées : (<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′ ajoute deux termes, elle ne multiplie pas <i>u</i>′ par <i>v</i>′.`, "La règle multiplie-t-elle les deux dérivées, ou ajoute-t-elle deux termes ?"],
+            [`${x_} ${EX}`, false, `Tu as traité ${x_} comme une constante : ${x_} a une dérivée, 1, et c’est elle qui donne le terme ${EX}.`, `${x_} n’est pas une constante : où est sa dérivée ?`],
+          ]),
+          reveal: [{ p: { qr: 1 }, d: 600 }, ...[1, 2, 3, 4, 5, 6, 7].map((i) => ({ p: { ["r" + i]: 1 }, d: 500, w: i === 1 ? 200 : 150 }))],
+          apres: { html: `La règle du produit et celle de l’intégrale d’une dérivée : la leçon les fait travailler ensemble.` },
+        },
       },
 
       /* ===== 2. défaire un produit ===== */
       {
         cle: "dessus", beat: 2, scene: "aire", set: A0("xex", { tt: 0, top: 1, xe: 1, tot: 1 }), d: 1, sujet: "l’aire sous une dérivée : F(b) − F(a)",
-        text: [`Pour ${x_} ${EX} non plus, ta table ne donne pas de primitive. Pars de ce que tu sais : (${x_} ${EX})′ = (${x_} + 1)${EX}.`, { t: `L’aire sous la courbe de (${x_} ${EX})′, de 0 à 1 ?`, fort: true }],
+        text: [`Comme pour ln, ta table ne donne pas de primitive de ${x_} ${EX}. Pars de ce que tu sais : (${x_} ${EX})′ = (${x_} + 1)${EX}.`, { t: `L’aire sous la courbe de (${x_} ${EX})′, de 0 à 1 ?`, fort: true }],
         pari: {
           ...VF([
             [`e = 1 × ${e1} − 0 × ${e0}`, true, `Oui : ${x_} ${EX} est une primitive de (${x_} + 1)${EX}, donc l’aire est F(1) − F(0) = 1 × ${e1} − 0 × ${e0} = e.`],

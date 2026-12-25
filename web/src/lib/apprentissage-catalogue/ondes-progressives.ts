@@ -34,10 +34,10 @@ export const ONDES_PROGRESSIVES: CatalogueLecon = {
   lecon: "ondes-progressives",
   matiere: "physique",
   signature:
-    "sav-test,ruban-pari,ce-qui-voyage,vide-pari,ressort-pari,son,ou-pari,celerite,ample-pari,deux-vitesses,colladon-pari,premier-pari,tau,film-pari,relation,glisse-M,rappel,photo-pari,sens,montage,oscillo,echo-pari,retour,bac,bac-ed,bac2-tau,bac2-l,bac2-num,q1,q2,q3,fin",
+    "ruban-pari,sav-test,ce-qui-voyage,vide-pari,ressort-pari,son,ou-pari,celerite,ample-pari,deux-vitesses,colladon-pari,premier-pari,tau,film-pari,relation,glisse-M,rappel,photo-pari,sens,montage,oscillo,echo-pari,retour,bac,bac-ed,bac2-tau,bac2-l,bac2-num,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "vers la droite", e: "aucune" }, { t: "vers la gauche", e: "ondes.translation-mal-lue" }, { t: "vers le bas", e: "ondes.translation-mal-lue" }] },
     "ruban-pari": { capacites: [], juste: null, options: [{ t: "est revenu à sa place de départ", e: "aucune" }, { t: "est parti vers le bout de la cor", e: "aucune" }, { t: "a avancé un peu avec la bosse", e: "aucune" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "vers la droite", e: "aucune" }, { t: "vers la gauche", e: "ondes.translation-mal-lue" }, { t: "vers le bas", e: "ondes.translation-mal-lue" }] },
     "ce-qui-voyage": { capacites: C_MILIEU, juste: 0, options: [{ t: "une perturbation, et de l’énergi", e: "aucune" }, { t: "de la matière, sans énergie", e: "ondes.onde-transporte-matiere" }, { t: "une perturbation, sans énergie", e: "ondes.onde-sans-energie" }] },
     "vide-pari": { capacites: [], juste: null, options: [{ t: "aussi fort", e: "aucune" }, { t: "de plus en plus fort", e: "aucune" }, { t: "de moins en moins fort", e: "aucune" }] },
     "ressort-pari": { capacites: [], juste: null, options: [{ t: "de haut en bas", e: "aucune" }, { t: "d’avant en arrière", e: "aucune" }, { t: "vers le bout, sans revenir", e: "aucune" }] },

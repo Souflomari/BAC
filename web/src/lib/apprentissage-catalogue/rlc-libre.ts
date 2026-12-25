@@ -38,11 +38,11 @@ export const RLC_LIBRE: CatalogueLecon = {
   lecon: "rlc-libre",
   matiere: "physique",
   signature:
-    "sav-test,decharge-pari,savary,quart,energie-quart,demi,isochrone,ed-maille,verif,t0-calc,phase,i-t,rappel,periode-energie,amorti-pari,pseudo-pari,regimes,ed-amortie,escalier-pari,dEdt,joule-calc,entretien-pari,entretien-ed,oscillo,retour-savary,bac,bac-ed,bac-C,bac-Em,bac-2a,bac-2b,bac-2c,q1,q2,fin",
+    "decharge-pari,savary,sav-test,quart,energie-quart,demi,isochrone,ed-maille,verif,t0-calc,phase,i-t,rappel,periode-energie,amorti-pari,pseudo-pari,regimes,ed-amortie,escalier-pari,dEdt,joule-calc,entretien-pari,entretien-ed,oscillo,retour-savary,bac,bac-ed,bac-C,bac-Em,bac-2a,bac-2b,bac-2c,q1,q2,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "égale à zéro", e: "aucune" }, { t: "égale à L·Imax", e: "rl.li-ldidt" }, { t: "égale à −L·Imax", e: "rl.li-ldidt" }] },
     "decharge-pari": { capacites: [], juste: null, options: [{ t: "uC descend vers 0 et s’y arrête", e: "aucune" }, { t: "uC passe par 0 et devient négati", e: "aucune" }, { t: "uC reste à 6,0 V sans bouger", e: "aucune" }] },
     savary: { capacites: [], juste: null, options: [{ t: "deux décharges distinctes, une d", e: "aucune" }, { t: "le courant de la décharge a chan", e: "aucune" }, { t: "les aiguilles étaient aimantées", e: "aucune" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "égale à zéro", e: "aucune" }, { t: "égale à L·Imax", e: "rl.li-ldidt" }, { t: "égale à −L·Imax", e: "rl.li-ldidt" }] },
     quart: { capacites: [], juste: null, options: [{ t: "est nul : plus rien ne pousse le", e: "aucune" }, { t: "est le plus fort depuis le dépar", e: "aucune" }, { t: "change de sens, en même temps qu", e: "aucune" }] },
     "energie-quart": { capacites: ETOT, juste: 0, options: [{ t: "180 µJ", e: "aucune" }, { t: "90 µJ", e: "rlc.energie-perdue" }, { t: "0 µJ", e: "rlc.energie-perdue" }] },
     demi: { capacites: COURBES, juste: 0, options: [{ t: "−6,0 V", e: "aucune" }, { t: "+6,0 V", e: "rlc.courant-u-confondus" }, { t: "0,0 V", e: "rlc.courant-u-confondus" }] },

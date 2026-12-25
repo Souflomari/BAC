@@ -4,8 +4,8 @@
  * Leçon « Transformations non totales », V3 (plan : docs/refonte/specs/transformations-non-totales.md ; la
  * section 0 du plan dit ce qui a été livré). Première leçon de chimie au format v3.
  *
- * Dix parties, 52 étapes : ce qu'il faut savoir (sautable), l'énigme (deux flacons de même concentration, deux
- * pH), Brønsted et l'équation de l'acide avec l'eau, le tableau et τ par le pH, la solution à la loupe, sur cent
+ * Dix parties, 52 étapes : l'énigme (deux flacons de même concentration, deux
+ * pH), ce qu'il faut savoir (sautable), Brønsted et l'équation de l'acide avec l'eau, le tableau et τ par le pH, la solution à la loupe, sur cent
  * molécules (les deux réactions, l'équilibre dynamique, la double flèche), les pièges de l'équilibre, la
  * dilution, le retour à l'énigme, deux sujets du bac (2022 et 2023), le bilan.
  *
@@ -90,49 +90,49 @@ function rappelAttendre(){const j=S.first.attendre;if(j==null)return '';
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Acide et base',court:'Brønsted'},
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Acide et base',court:'Brønsted'},
   {name:'Jusqu’où l’acide a réagi',court:'τ'},{name:'La solution à la loupe',court:'Loupe'},{name:'L’équilibre et ses pièges',court:'Équilibre'},
   {name:'La dilution',court:'Dilution'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'avancement',set:AV({sub:'Ce qu’il faut savoir',squelette:1,tete:'aucune'}),sujet:'la quantité de matière, n = C V',
-  text:['Ce qu’il faut savoir : juste du premier coup, tu passes à l’énigme.',`Une solution a pour concentration C = ${Cv} mol·L⁻¹ et pour volume V = ${Vml} mL. La quantité de matière n vaut…`],
+
+/* ===== 0. l'énigme ===== */
+{cle:'deux-flacons',beat:0,scene:'solution',set:BE({flacons:2,ph:1,ph2:0}),
+  text:[`Deux flacons de même concentration, C = ${Cv} mol·L⁻¹ : de l’acide chlorhydrique, et de l’acide éthanoïque, celui du vinaigre.`,'Chaque molécule de l’un comme de l’autre porte un proton qu’elle peut céder.',`Le premier pH-mètre affiche ${phC} (les pH de la leçon sont [[phcalc|calculés]]). Dans l’acide éthanoïque, il affichera…`],
+  pari:{reveal:[{p:{ph2:1},d:1400}],...BET([
+    [`${phC} aussi`,'Tu as supposé que chaque molécule cède son proton : le pH serait alors le même. Le pH-mètre dit autre chose.'],
+    [`plus de ${phC}`,'Oui : un pH plus grand, c’est moins d’ions H₃O⁺ que dans l’acide chlorhydrique. La suite compte de combien.',1],
+    [`moins de ${phC}`,'Tu as pris « acide » pour « beaucoup d’ions H₃O⁺ ». Le pH-mètre dit le contraire : un pH plus grand, c’est moins d’ions.']])}},
+{cle:'ecart',beat:0,scene:'solution',set:BE({flacons:2,ph:1,ph2:1}),sujet:'comparer deux pH : un facteur 10 par unité',
+  text:[`${phE} au lieu de ${phC}. Une unité de pH de plus, c’est dix fois moins d’ions H₃O⁺.`,'Combien de fois moins d’ions H₃O⁺ y a-t-il dans l’acide éthanoïque ?'],
+  verifie:{...VF([
+    [`${fois} fois moins`,true,`Oui : 10<sup>${phE} − ${phC}</sup> = 10<sup>${dph}</sup> ≈ ${fois}, environ ${fois} fois moins d’ions.`],
+    [`${dph} fois moins`,false,'Tu as lu la différence des pH comme un rapport. Une unité de pH, c’est un facteur 10 sur [H₃O⁺].','Une seule unité de pH en plus donne déjà dix fois moins d’ions. Ta réponse va-t-elle avec ?'],
+    [`${rph} fois moins`,false,`Tu as divisé ${phE} par ${phC} : le pH n’est pas proportionnel à [H₃O⁺]. Chaque unité en plus divise [H₃O⁺] par 10.`,'Le pH est-il proportionnel à [H₃O⁺], ou lié par une puissance de 10 ?']]),
+    apres:{tex:[[tx`10^{${TN(PH_ETH,1)}-${TN(PH_HCL,1)}}=10^{${TN(DIFF_PH,1)}}\approx ${TN(FOIS_H,0)}`,`10^(${phE} − ${phC}) = 10^${dph} ≈ ${fois}`]]}}},
+{cle:'question',beat:0,scene:'solution',set:BE({flacons:2,ph:1,ph2:1}),
+  text:['Même concentration, même proton à céder.',{t:'Où sont passés les protons qui manquent ?',fort:true}]},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'avancement',set:AV({sub:'Ce qu’il faut savoir',squelette:1,tete:'aucune'}),sujet:'la quantité de matière, n = C V',
+  text:['Pour les retrouver, il faudra compter en moles. Juste du premier coup, tu passes à la suite.',`Une solution a pour concentration C = ${Cv} mol·L⁻¹ et pour volume V = ${Vml} mL. La quantité de matière n vaut…`],
   verifie:{...VF([
     [`${n0sav} mol`,true,`Oui : ${Vml} mL = ${Vl} L, donc n = C × V = ${n0sav} mol.`],
     [`${fr(SAV_N.fauxMl,1)} mol`,false,`Tu as laissé V en mL. Convertis d’abord : ${Vml} mL = ${Vl} L, puis n = C × V.`,'Dans n = C × V, en quelle unité faut-il exprimer V ?'],
     [`${fr(SAV_N.fauxDiv,2)} mol`,false,'Tu as divisé C par V. Une quantité de matière est un produit : n = C × V.','Une quantité de matière est-elle C divisée par V, ou C multipliée par V ?']]),
-    apres:saut('sav-test','deux-flacons','Je le sais : passer à l’énigme','La suite te le rappelle.')}},
-{cle:'sav-ph',beat:0,scene:'solution',set:BE({ph:1,pv:SAV_PH.pH,nomx:'une solution'}),sujet:'[H₃O⁺] = 10^(−pH)',
+    apres:saut('sav-test','bronsted','Je le sais : passer à la suite','À retenir : n = C × V, avec V en litres.')}},
+{cle:'sav-ph',beat:1,scene:'solution',set:BE({ph:1,pv:SAV_PH.pH,nomx:'une solution'}),sujet:'[H₃O⁺] = 10^(−pH)',
   text:[`Le pH d’une solution vaut ${phS}.`,'La concentration en ions H₃O⁺ vaut…'],
   verifie:{...VF([
     [`${hS} mol·L⁻¹`,true,`Oui : [H₃O⁺] = 10<sup>−pH</sup> = 10<sup>−${phS}</sup> = ${hS} mol·L⁻¹.`],
     [`${phS} mol·L⁻¹`,false,'Tu as pris le pH pour une concentration. Le pH n’a pas d’unité : [H₃O⁺] = 10<sup>−pH</sup>.','Le pH est-il une concentration, avec une unité ?'],
     [`${hSx} mol·L⁻¹`,false,'Tu as perdu le signe de l’exposant. Plus le pH est grand, moins il y a d’ions H₃O⁺.','Quand le pH augmente, y a-t-il plus ou moins d’ions H₃O⁺ ?']]),
     apres:{tex:[[tx`[\mathrm{H_3O^+}]=10^{-\mathrm{pH}}`,'[H₃O⁺] = 10^(−pH)']],html:`<p>À la calculatrice, 10<sup>−${phE}</sup> ≈ ${hEth}. Le [[ph|pH]] se lit au pH-mètre ; ses valeurs, ici, sont [[phcalc|calculées]].</p>`}}},
-{cle:'sav-rappel',beat:0,scene:'avancement',set:AV({sub:'trois lignes : l’état initial, en cours, final',squelette:1,tete:'aucune'}),
+{cle:'sav-rappel',beat:1,scene:'avancement',set:AV({sub:'trois lignes : l’état initial, en cours, final',squelette:1,tete:'aucune'}),
   text:['Deux rappels avant d’avancer. Un tableau d’avancement a trois lignes : l’état initial, un état en cours, l’état final.','L’avancement maximal x_max est celui qui épuise le réactif limitant.']},
 
-/* ===== 1. l'énigme ===== */
-{cle:'deux-flacons',beat:1,scene:'solution',set:BE({flacons:2,ph:1,ph2:0}),
-  text:[`Deux flacons de même concentration, C = ${Cv} mol·L⁻¹ : de l’acide chlorhydrique, et de l’acide éthanoïque, celui du vinaigre.`,'Chaque molécule de l’un comme de l’autre porte un proton qu’elle peut céder.',`Le premier pH-mètre affiche ${phC} (les pH de la leçon sont [[phcalc|calculés]]). Dans l’acide éthanoïque, il affichera…`],
-  pari:{reveal:[{p:{ph2:1},d:1400}],...BET([
-    [`${phC} aussi`,'Tu as supposé que chaque molécule cède son proton : le pH serait alors le même. Le pH-mètre dit autre chose.'],
-    [`plus de ${phC}`,'Oui : un pH plus grand, c’est moins d’ions H₃O⁺ que dans l’acide chlorhydrique. La suite compte de combien.',1],
-    [`moins de ${phC}`,'Tu as pris « acide » pour « beaucoup d’ions H₃O⁺ ». Le pH-mètre dit le contraire : un pH plus grand, c’est moins d’ions.']])}},
-{cle:'ecart',beat:1,scene:'solution',set:BE({flacons:2,ph:1,ph2:1}),sujet:'comparer deux pH : un facteur 10 par unité',
-  text:[`${phE} au lieu de ${phC}.`,'Combien de fois moins d’ions H₃O⁺ y a-t-il dans l’acide éthanoïque ?'],
-  verifie:{...VF([
-    [`${fois} fois moins`,true,`Oui : 10<sup>${phE} − ${phC}</sup> = 10<sup>${dph}</sup> ≈ ${fois}, environ ${fois} fois moins d’ions.`],
-    [`${dph} fois moins`,false,'Tu as lu la différence des pH comme un rapport. Une unité de pH, c’est un facteur 10 sur [H₃O⁺].','Une unité de pH de plus change [H₃O⁺] de quel facteur ?'],
-    [`${rph} fois moins`,false,`Tu as divisé ${phE} par ${phC} : le pH n’est pas proportionnel à [H₃O⁺]. Compare 10<sup>−${phC}</sup> et 10<sup>−${phE}</sup>.`,'Le pH est-il proportionnel à [H₃O⁺], ou lié par une puissance de 10 ?']]),
-    apres:{tex:[[tx`\dfrac{10^{-${TN(PH_HCL,1)}}}{10^{-${TN(PH_ETH,1)}}}=10^{${TN(DIFF_PH,1)}}\approx ${TN(FOIS_H,0)}`,`10^(−${phC}) / 10^(−${phE}) = 10^${dph} ≈ ${fois}`]]}}},
-{cle:'question',beat:1,scene:'solution',set:BE({flacons:2,ph:1,ph2:1}),
-  text:['Même concentration, même proton à céder.',{t:'Où sont passés les protons qui manquent ?',fort:true}]},
-
 /* ===== 2. acide et base ===== */
-{cle:'bronsted',beat:2,scene:'solution',tag:'1923',set:GROS({acide:'nh3',tr:0}),
-  text:['L’ammoniac NH₃, dissous dans l’eau, donne une solution basique : c’est le chapeau du sujet 2020.','D’où viennent les ions HO⁻ de la solution ?'],
+{cle:'bronsted',beat:2,scene:'solution',tag:'1923',set:{...GROS({acide:'nh3',tr:0}),flacons:2,ph2:1,pv:0,nomx:''},
+  text:['L’ammoniac NH₃, dissous dans l’eau, donne une solution basique : un exercice du bac 2020 commence ainsi.','D’où viennent les ions HO⁻ de la solution ?'],
   pari:{reveal:[{p:{tr:1},d:1800}],
     apres:{html:'<p>En 1923, Brønsted et Lowry, chacun de son côté, définissent un [[acide]] comme une espèce qui peut céder un proton H⁺, et une [[base]] comme une espèce qui peut en capter un.</p>'},
     ...BET([

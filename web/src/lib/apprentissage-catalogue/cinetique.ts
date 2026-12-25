@@ -45,10 +45,10 @@ export const CINETIQUE: CatalogueLecon = {
   lecon: "cinetique",
   matiere: "physique",
   signature:
-    "sav-test,horloge,demi-h2o2,bilan,deux-vitesses,facteurs,exces-pari,chocs,chocs-chaud,trempe,tableau,equivalence,points,rappel,v-def,tangente-0,tangente-t1,ralentit,demi,demi-n,chaud-pari,chaud-demi,methode,sigma,retour-horloge,bac,bac-vf,bac-demi,bac-v,bac-2a,bac-2b,bac-2c,q1,q2,fin",
+    "horloge,sav-test,demi-h2o2,bilan,deux-vitesses,facteurs,exces-pari,chocs,chocs-chaud,trempe,tableau,equivalence,points,rappel,v-def,tangente-0,tangente-t1,ralentit,demi,demi-n,chaud-pari,chaud-demi,methode,sigma,retour-horloge,bac,bac-vf,bac-demi,bac-v,bac-2a,bac-2b,bac-2c,q1,q2,fin",
   questions: {
-    "sav-test": { capacites: C_REDOX, juste: 0, options: [{ t: "I₂ + 2e⁻ ⇄ 2I⁻", e: "aucune" }, { t: "I₂ + e⁻ ⇄ 2I⁻", e: "cin.electrons-non-egalises" }, { t: "I₂ ⇄ 2I⁻ + 2e⁻", e: "cin.electrons-cote" }] },
     horloge: { capacites: [], juste: null, options: [{ t: "la même", e: "aucune" }, { t: "plus longue", e: "aucune" }, { t: "plus courte", e: "aucune" }] },
+    "sav-test": { capacites: C_REDOX, juste: 0, options: [{ t: "I₂ + 2e⁻ ⇄ 2I⁻", e: "aucune" }, { t: "I₂ + e⁻ ⇄ 2I⁻", e: "cin.electrons-non-egalises" }, { t: "I₂ ⇄ 2I⁻ + 2e⁻", e: "cin.electrons-cote" }] },
     "demi-h2o2": { capacites: C_REDOX, juste: 0, options: [{ t: "H₂O₂ + 2H₃O⁺ + 2e⁻ ⇄ 4H₂O", e: "aucune" }, { t: "H₂O₂ + 2H₃O⁺ + 2e⁻ ⇄ 2H₂O", e: "cin.h3o-oublie" }, { t: "H₂O₂ + 2H₃O⁺ ⇄ 4H₂O + 2e⁻", e: "cin.electrons-cote" }] },
     bilan: { capacites: C_REDOX, juste: 0, options: [{ t: "2I⁻ → I₂ + 2e⁻", e: "aucune" }, { t: "I₂ + 2e⁻ → 2I⁻", e: "cin.roles-inverses" }, { t: "2I⁻ + 2e⁻ → I₂", e: "cin.electrons-cote" }] },
     "deux-vitesses": { capacites: C_DEUXV, juste: 0, options: [{ t: "elle paraît achevée dès le mélan", e: "aucune" }, { t: "on peut suivre son évolution pen", e: "cin.critere-temps-inverse" }, { t: "ce n’est pas une oxydoréduction", e: "cin.famille-fixe-vitesse" }] },

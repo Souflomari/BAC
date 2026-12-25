@@ -3,7 +3,7 @@
 /**
  * Leçon « Noyaux, masse et énergie », V3 (plan : docs/refonte/specs/noyaux-masse-energie.md, §9 prime).
  *
- * Douze parties : ce qu'il faut savoir (sautable), l'énigme (Kelvin 1862, Aston 1920), masse et énergie
+ * Douze parties : l'énigme (Kelvin 1862, Aston 1920), ce qu'il faut savoir (sautable), masse et énergie
  * (E = mc², u, MeV), le défaut de masse, l'énergie de liaison (la figure-clé : le diagramme d'énergie,
  * scène `niveaux`), comparer les noyaux (E_ℓ/A, la courbe d'Aston), le bilan d'une réaction (les trois
  * routes du cadre : énergies de masse, énergies de liaison, diagramme), fission et fusion (sautable en
@@ -90,50 +90,50 @@ function rappelCharbon(){const j=S.first.charbon;if(j==null)return '';
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Masse et énergie',court:'Masse'},
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Masse et énergie',court:'Masse'},
   {name:'Le défaut de masse',court:'Défaut'},{name:'L’énergie de liaison',court:'Liaison'},{name:'Comparer les noyaux',court:'Aston'},
   {name:'Le bilan d’une réaction',court:'Bilan'},{name:'Fission et fusion',court:'Fission'},{name:'Retour à l’énigme',court:'Retour'},
   {name:'Usages et dangers',court:'Usages'},{name:'Au bac',court:'Au bac'},{name:'Pour finir',court:'Fin'}];
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'desint',set:{ty:0,rv:0},sujet:'les deux lois de conservation',
-  text:[`Ce qu’il faut savoir : juste du premier coup, tu passes. Sujet 2020, session normale, exercice III, question 1 (0,5 pt) : ${nh('210Po')} → ${nuc('<i>A</i>','<i>Z</i>','Pb')} + ${nh('4He')}. Que valent <i>A</i> et <i>Z</i> ?`],
-  verifie:{...VF([
-    ['<i>A</i> = 206 et <i>Z</i> = 82',true,'Oui : 210 − 4 = 206 nucléons et 84 − 2 = 82 protons.'],
-    ['<i>A</i> = 206 et <i>Z</i> = 84',false,'Tu as gardé <i>Z</i> du père : α emporte aussi 2 protons. <i>Z</i> = 84 − 2 = 82.','Une particule α contient-elle des protons ?'],
-    ['<i>A</i> = 208 et <i>Z</i> = 82',false,'Tu as retranché 2 nucléons : α en compte 4. <i>A</i> = 210 − 4 = 206.','Combien de nucléons dans une particule α ?'],
-    ['<i>A</i> = 214 et <i>Z</i> = 86',false,'Tu as ajouté au lieu de retrancher : les nucléons du père se partagent entre le fils et α. <i>A</i> = 210 − 4.','Le noyau fils a-t-il plus de nucléons que le père ?']]),
-    reveal:[{p:{rv:1},d:900}],
-    apres:saut('sav-test','soleil','Je le sais : passer à l’énigme','La suite te le rappelle.')}},
-{cle:'sav-rappel',beat:0,scene:'desint',set:{ty:0,rv:1},
-  text:['Deux rappels avant d’avancer. Dans toute réaction nucléaire, le nombre de nucléons <i>A</i> et la charge <i>Z</i> se conservent : ce sont les [[soddy|lois de conservation]].',
-    'Et une énergie se mesure en joules, de symbole J.']},
 
-/* ===== 1. l'énigme ===== */
-{cle:'soleil',beat:1,scene:'soleil',set:{age:0,chim:0,grav:0,fus:0},seq:[{p:{age:1},d:1200}],
+/* ===== 0. l'énigme ===== */
+{cle:'soleil',beat:0,scene:'soleil',set:{age:0,chim:0,grav:0,fus:0},seq:[{p:{age:1},d:1200}],
   text:[`Le Soleil rayonne ${sciH(L_SOL,3)} joules chaque seconde.`,{t:`Il brille depuis ${fr(AGE_SOLEIL/1e9,1)} milliards d’années : c’est l’âge que donne la datation radioactive des météorites.`,a:0}]},
-{cle:'charbon',beat:1,scene:'soleil',tag:'1862',set:{age:1},
+{cle:'charbon',beat:0,scene:'soleil',tag:'1862',set:{age:1},
   text:['1862 : Kelvin cherche d’où vient cette chaleur.','Imagine le Soleil en feu chimique, avec le meilleur combustible et tout l’oxygène nécessaire.','Pendant combien de temps brillerait-il ?'],
   pari:{reveal:[{p:{chim:1},d:1300}],...BET([
     ['Quelques milliers d’années',`Ton ordre de grandeur est le bon : Kelvin trouve environ ${ent(KELVIN_CHIMIE)} ans, plus d’un million de fois moins que l’âge du Soleil.`,1],
     ['Quelques millions d’années',`C’est de l’ordre de mille fois trop : Kelvin trouve environ ${ent(KELVIN_CHIMIE)} ans pour un feu chimique, des milliers d’années, pas des millions.`],
     ['Quelques milliards d’années',`C’est ce qu’il faudrait, et c’est très loin du compte : un feu chimique donne environ ${ent(KELVIN_CHIMIE)} ans, plus de ${ent(fl(1e9/KELVIN_CHIMIE))} fois moins que ta plus petite estimation.`]])}},
-{cle:'gravite',beat:1,scene:'soleil',set:{chim:1},seq:[{p:{grav:1},d:1200}],
+{cle:'gravite',beat:0,scene:'soleil',set:{chim:1},seq:[{p:{grav:1},d:1200}],
   text:['Kelvin cherche ailleurs : un Soleil qui se tasse sous son propre poids libérerait de l’énergie.',{t:`Cela donne environ ${ent(KELVIN_GRAVITE/1e6)} millions d’années, encore ${ent(Math.round(AGE_SOLEIL/KELVIN_GRAVITE/10)*10)} fois trop court.`,a:0},{t:`Aucune énergie connue en 1862 ne donne ${fr(AGE_SOLEIL/1e9,1)} milliards d’années.`,a:0,fort:true}]},
-{cle:'aston',beat:1,scene:'niveaux',tag:'1920',set:NIV({jeu:'H4',lvA:1}),
+{cle:'aston',beat:0,scene:'niveaux',tag:'1920',set:NIV({jeu:'H4',lvA:1}),
   text:['1920 : Francis Aston, avec son spectrographe de masse, mesure la masse de nombreux atomes, dont l’hydrogène et l’hélium.','Il compare 4 noyaux d’hydrogène, soit 4 protons, et 1 noyau d’hélium, qui a 4 nucléons dont 2 neutrons.','Lequel pèse le plus ?'],
   pari:{reveal:[{p:{lvB:1},d:900},{p:{dm:1},d:700}],...BET([
     ['Les 4 hydrogènes pèsent plus',`Oui : l’hélium pèse un peu moins, il manque ${aPart} % de la masse. Aston l’a mesuré.`,1],
     ['Exactement pareil : 4 nucléons de chaque côté',`Tu as supposé que la masse se conserve, comme en chimie. Pourtant il manque ${aPart} % de la masse à l’hélium.`],
     ['L’hélium pèse plus : ses neutrons sont plus lourds que des protons',`Un neutron est un peu plus lourd qu’un proton, c’est vrai ; mais l’écart va dans l’autre sens : l’hélium pèse ${aPart} % de moins.`]])}},
-{cle:'eddington',beat:1,scene:'niveaux',tag:'1920',set:NIV({jeu:'H4',lvA:1,lvB:1,dm:1}),
+{cle:'eddington',beat:0,scene:'niveaux',tag:'1920',set:NIV({jeu:'H4',lvA:1,lvB:1,dm:1}),
   text:['Arthur Eddington, astrophysicien, lit la mesure d’Aston.','Que propose-t-il pour la masse qui manque quand 4 hydrogènes deviennent 1 hélium ?'],
   pari:{apres:{html:`<p class="small">Deux questions restent ouvertes : combien d’énergie vaut une masse qui manque ? Et est-ce assez pour ${fr(AGE_SOLEIL/1e9,1)} milliards d’années ? La leçon va le calculer.</p>`},
     ...BET([
     ['Elle est sortie du noyau sous forme d’énergie : la lumière du Soleil','Oui : Eddington propose que la masse qui manque soit devenue de l’énergie. Le Soleil change de l’hydrogène en hélium et rayonne la différence.',1],
     ['Ce n’est qu’une erreur de mesure',`Eddington prend l’écart au sérieux : ${aPart} % de masse en moins n’est pas un détail de balance. Il propose que cette masse soit sortie sous forme d’énergie.`],
     ['Elle est restée cachée dans le noyau d’hélium','Le niveau pesé est celui du noyau entier : rien n’y est caché. La masse qui manque est sortie sous forme d’énergie.']])}},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'desint',set:{ty:0,rv:0},sujet:'les deux lois de conservation',
+  text:[`Avant ce calcul, un rappel : juste du premier coup, tu passes à la suite. Sujet 2020, session normale, exercice III, question 1 (0,5 pt) : ${nh('210Po')} → ${nuc('<i>A</i>','<i>Z</i>','Pb')} + ${nh('4He')}. Que valent <i>A</i> et <i>Z</i> ?`],
+  verifie:{...VF([
+    ['<i>A</i> = 206 et <i>Z</i> = 82',true,'Oui : 210 − 4 = 206 nucléons et 84 − 2 = 82 protons.'],
+    ['<i>A</i> = 206 et <i>Z</i> = 84',false,'Tu as gardé <i>Z</i> du père : α emporte aussi 2 protons. <i>Z</i> = 84 − 2 = 82.','Une particule α contient-elle des protons ?'],
+    ['<i>A</i> = 208 et <i>Z</i> = 82',false,'Tu as retranché 2 nucléons : α en compte 4. <i>A</i> = 210 − 4 = 206.','Combien de nucléons dans une particule α ?'],
+    ['<i>A</i> = 214 et <i>Z</i> = 86',false,'Tu as ajouté au lieu de retrancher : les nucléons du père se partagent entre le fils et α. <i>A</i> = 210 − 4.','Le noyau fils a-t-il plus de nucléons que le père ?']]),
+    reveal:[{p:{rv:1},d:900}],
+    apres:saut('sav-test','einstein','Je le sais : passer à la suite','La suite te le rappelle.')}},
+{cle:'sav-rappel',beat:1,scene:'desint',set:{ty:0,rv:1},
+  text:['Deux rappels avant d’avancer. Dans toute réaction nucléaire, le nombre de nucléons <i>A</i> et la charge <i>Z</i> se conservent : ce sont les [[soddy|lois de conservation]].',
+    'Et une énergie se mesure en joules, de symbole J.']},
 
 /* ===== 2. masse et énergie ===== */
 {cle:'einstein',beat:2,scene:'calcul',set:{ci:CI.einstein,ok:0,ok2:0},

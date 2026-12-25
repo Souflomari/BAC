@@ -3,8 +3,8 @@
 /**
  * Leçon « Les ondes mécaniques progressives », V3 (plan : docs/refonte/specs/ondes-progressives.md).
  *
- * Douze parties, 32 étapes : ce qu'il faut savoir (la translation d'une courbe, sautable), l'énigme du ruban noué sur une
- * corde, ce qui voyage (perturbation, énergie, milieu matériel), corde et ressort (transversale, longitudinale), la bosse
+ * Douze parties, 32 étapes : l'énigme du ruban noué sur une
+ * corde, ce qu'il faut savoir (la translation d'une courbe, sautable), ce qui voyage (perturbation, énergie, milieu matériel), corde et ressort (transversale, longitudinale), la bosse
  * qui avance (front, célérité, indépendance de la source, deux vitesses, le milieu), le retard (τ = d/v, onde
  * progressive), le film d'un point (y_M(t) = y_S(t − τ), une manipulation, le rappel), la photo de la corde, mesurer (le
  * montage, l'oscillogramme, l'écho), le retour à l'énigme, le bac (2022 N commenté, 2024 R à compléter), le bilan.
@@ -116,8 +116,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 12 parties (32 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Ce qui voyage", court: "Onde" },
     { name: "Corde et ressort", court: "Ressort" },
     { name: "La bosse avance", court: "Avance" },
@@ -131,9 +131,23 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
-    { cle: "sav-test", beat: 0, scene: "courbe", set: CB({ jeu: "transl", tit: "Une courbe et sa translatée", sub: "", tr: 0 }), sujet: "le graphe de f(t − 2) est celui de f décalé vers la droite",
-      text: ["Réponds juste du premier coup : tu passes directement à l’énigme.", `La bosse dessinée est la courbe de *f*. On trace <span class="nw">*g*(*t*) = *f*(*t* − ${svA})</span>.`],
+
+    /* ===== 0. L'énigme (1 étape) ===== */
+    { cle: "ruban-pari", beat: 0, scene: "corde", set: CO({ tit: "Une secousse", sub: `corde de ${fr(LONG, 1)} m · ruban à ${fr(X_RUBAN, 2)} m`, rub: [{ x: X_RUBAN, l: "" }] }),
+      text: ["La main donne une seule secousse : elle monte, puis redescend.", "La bosse part le long de la corde."],
+      pari: {
+        label: "Après le passage de la bosse, le ruban…",
+        reveal: [{ p: { trace: 1, t: 1.0 }, d: 5000 }],
+        ...BET([
+          ["est revenu à sa place de départ", "Oui : le ruban monte puis redescend sur place. Sa trace est verticale.", 1],
+          ["est parti vers le bout de la corde", "Tu penses que la bosse emporte la corde devant elle. Regarde la trace du ruban : elle est verticale."],
+          ["a avancé un peu avec la bosse", "Tu penses que la bosse pousse la corde un peu plus loin. Regarde la trace du ruban : elle est verticale."],
+        ]),
+        apres: { html: `<p>Le ruban a bougé de haut en bas, puis il est revenu à sa place. Il n’a pas suivi la bosse.</p><p><b>Si le ruban ne voyage pas, qu’est-ce qui voyage, et à quelle vitesse ?</b></p>` },
+      } },
+    /* ===== 1. Ce qu'il faut savoir (1 étape) ===== */
+    { cle: "sav-test", beat: 1, scene: "courbe", set: CB({ jeu: "transl", tit: "Une courbe et sa translatée", sub: "", tr: 0 }), sujet: "le graphe de f(t − 2) est celui de f décalé vers la droite",
+      text: ["Avant de répondre, un rappel sur les courbes.", `La bosse dessinée est la courbe de *f*. On trace <span class="nw">*g*(*t*) = *f*(*t* − ${svA})</span>.`],
       verifie: {
         label: ix(`Le graphe de *g* est celui de *f* décalé de ${svA}…`),
         ...VF([
@@ -145,23 +159,9 @@ return monterLecon(root, (ctx) => {
         apres: {
           get html() {
             return `<p><b>Le graphe de *g* est celui de *f*, décalé de ${svA} vers la droite.</b></p>`
-              + (ctx.juste("sav-test") ? `<button type="button" class="ctl-btn alt saut" data-aller="ruban-pari">Je le sais : passer à l’énigme →</button>` : `<p class="small">La suite te le rappelle.</p>`);
+              + (ctx.juste("sav-test") ? `<button type="button" class="ctl-btn alt saut" data-aller="ce-qui-voyage">Je le sais : passer à la suite →</button>` : `<p class="small">À retenir : <i>f</i>(<i>t</i> − ${svA}) décale la courbe vers la droite.</p>`);
           },
         },
-      } },
-
-    /* ===== 1. L'énigme (1 étape) ===== */
-    { cle: "ruban-pari", beat: 1, scene: "corde", set: CO({ tit: "Une secousse", sub: `corde de ${fr(LONG, 1)} m · ruban à ${fr(X_RUBAN, 2)} m`, rub: [{ x: X_RUBAN, l: "" }] }),
-      text: ["La main donne une seule secousse : elle monte, puis redescend.", "La bosse part le long de la corde."],
-      pari: {
-        label: "Après le passage de la bosse, le ruban…",
-        reveal: [{ p: { trace: 1, t: 1.0 }, d: 5000 }],
-        ...BET([
-          ["est revenu à sa place de départ", "Oui : le ruban monte puis redescend sur place. Sa trace est verticale.", 1],
-          ["est parti vers le bout de la corde", "Tu penses que la bosse emporte la corde devant elle. Regarde la trace du ruban : elle est verticale."],
-          ["a avancé un peu avec la bosse", "Tu penses que la bosse pousse la corde un peu plus loin. Regarde la trace du ruban : elle est verticale."],
-        ]),
-        apres: { html: `<p>Le ruban a bougé de haut en bas, puis il est revenu à sa place. Il n’a pas suivi la bosse.</p><p><b>Si le ruban ne voyage pas, qu’est-ce qui voyage, et à quelle vitesse ?</b></p>` },
       } },
 
     /* ===== 2. Ce qui voyage (2 étapes) ===== */

@@ -29,7 +29,7 @@ export function scenesA(ctx, O) {
 const { E, clamp, show, scene, defs } = ctx;
 const { fx, setFx, titre } = O;
 
-/* ---------- 0. ce qu'il faut savoir : sept dérivées, à l'endroit ---------- */
+/* ---------- 1. ce qu'il faut savoir : sept dérivées, à l'endroit ---------- */
 const REGLES = [
   "(*x*^{*n*})′ = *n* *x*^{*n*−1}",
   "(1/*x*)′ = −1/*x*^{2}",

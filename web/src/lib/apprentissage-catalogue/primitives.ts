@@ -33,10 +33,10 @@ export const PRIMITIVES: CatalogueLecon = {
   lecon: "primitives",
   matiere: "maths",
   signature:
-    "sav-test,archimede-pari,archimede-curseur,aire-borne,bande,primitive-nom,verifier,constante,famille-nom,condition,usuelles,inverse-carre,table-nom,uprime-un,formules-nom,uprime-u,uprime-eu,rappel,integrale-nom,constante-bornes,calcul,signe-integrale,linearite,produit,chasles,positivite,ordre,aire-ua,aire-signe,entre-courbes,moyenne,retour-segment,retour-large,bac,bac-calc,bac-2,bac-2-calc,bac-2-fin,sm-puissance,sm-arctan,q1,q2,q3,fin",
+    "archimede-pari,archimede-curseur,sav-test,aire-borne,bande,primitive-nom,verifier,constante,famille-nom,condition,usuelles,inverse-carre,table-nom,uprime-un,formules-nom,uprime-u,uprime-eu,rappel,integrale-nom,constante-bornes,calcul,signe-integrale,linearite,produit,chasles,positivite,ordre,aire-ua,aire-signe,entre-courbes,moyenne,retour-segment,retour-large,bac,bac-calc,bac-2,bac-2-calc,bac-2-fin,sm-puissance,sm-arctan,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: DER, juste: 0, options: [{ t: "6x(x² + 1)²", e: "aucune" }, { t: "3(x² + 1)²", e: "inattention" }, { t: "6x(x² + 1)³", e: "inattention" }] },
     "archimede-pari": { capacites: [], juste: null, options: [{ t: "un tiers de plus que le triangle", e: "aucune" }, { t: "la moitié de plus que le triangl", e: "aucune" }, { t: "le double du triangle", e: "aucune" }] },
+    "sav-test": { capacites: DER, juste: 0, options: [{ t: "6x(x² + 1)²", e: "aucune" }, { t: "3(x² + 1)²", e: "inattention" }, { t: "6x(x² + 1)³", e: "inattention" }] },
     "aire-borne": { capacites: [], juste: null, options: [{ t: "est multipliée par 2", e: "aucune" }, { t: "est multipliée par 4", e: "aucune" }, { t: "est multipliée par 8", e: "aucune" }] },
     bande: { capacites: [], juste: 0, options: [{ t: "h × x²", e: "aucune" }, { t: "h × 2x", e: "prim.primitive-derivee" }, { t: "x²", e: "prim.bande-largeur" }] },
     verifier: { capacites: COMP, juste: 0, options: [{ t: "dériver H et retrouver h", e: "aucune" }, { t: "dériver h et retrouver H", e: "prim.primitive-derivee" }, { t: "comparer H et h en un point", e: "prim.verifier-point" }] },

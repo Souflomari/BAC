@@ -28,12 +28,12 @@ export const EQUATIONS_DIFFERENTIELLES: CatalogueLecon = {
   lecon: "equations-differentielles",
   matiere: "maths",
   signature:
-    "sav-test,cafe,cafe-pari,champ-curseur,newton,eq-def,famille-ay,unicite,signe-a,palier-pari,forme-ayb,ci-zero,ci-x0,physique-rc,rappel,osc-pari,osc-omega,osc-ci,carac-eq,delta-pos,delta-nul-pari,delta-nul-ci,delta-neg,delta-neg-ci,sm-ramener,sm-changement,retour-cafe,bac,bac-calc,bac-2,bac-2-ci,q1,q2,q3,fin",
+    "cafe,cafe-pari,champ-curseur,newton,sav-test,eq-def,famille-ay,unicite,signe-a,palier-pari,forme-ayb,ci-zero,ci-x0,physique-rc,rappel,osc-pari,osc-omega,osc-ci,carac-eq,delta-pos,delta-nul-pari,delta-nul-ci,delta-neg,delta-neg-ci,sm-ramener,sm-changement,retour-cafe,bac,bac-calc,bac-2,bac-2-ci,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: O1, juste: 0, options: [{ t: "3e3x", e: "aucune" }, { t: "e3x", e: "aucune" }, { t: "3xe3x", e: "aucune" }] },
     cafe: { capacites: O1, juste: 0, options: [{ t: "5,5 °C/min", e: "aucune" }, { t: "12,5 °C/min", e: "aucune" }, { t: "27,5 °C/min", e: "aucune" }] },
     "cafe-pari": { capacites: [], juste: null, options: [{ t: "ralentit de plus en plus, vers 2", e: "aucune" }, { t: "baisse à rythme constant jusqu’à", e: "aucune" }, { t: "continue de refroidir sans arrêt", e: "aucune" }] },
     newton: { capacites: [], juste: null, options: [{ t: "proportionnelle à l’écart T − Ta", e: "aucune" }, { t: "proportionnelle à la température", e: "aucune" }, { t: "constante, indépendante de T", e: "aucune" }] },
+    "sav-test": { capacites: O1, juste: 0, options: [{ t: "3e3x", e: "aucune" }, { t: "e3x", e: "aucune" }, { t: "3xe3x", e: "aucune" }] },
     "eq-def": { capacites: O1, juste: 0, options: [{ t: "une famille infinie de fonctions", e: "aucune" }, { t: "un seul nombre réel qui annule l", e: "ed.inconnue-nombre" }, { t: "une seule fonction, la fonction", e: "ed.solution-unique" }] },
     "famille-ay": { capacites: O1, juste: 0, options: [{ t: "y(x) = 5e3x", e: "aucune" }, { t: "y(x) = 3e5x", e: "inattention" }, { t: "y(x) = 5e3x + 3", e: "ed.comme-primitive" }] },
     unicite: { capacites: O1, juste: 0, options: [{ t: "z est constante sur ℝ", e: "aucune" }, { t: "z est nulle sur ℝ", e: "ed.solution-unique" }, { t: "y′ est nulle sur ℝ", e: "ed.comme-primitive" }] },

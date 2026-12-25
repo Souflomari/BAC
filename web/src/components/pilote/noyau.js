@@ -365,6 +365,7 @@ function renderPanel(st){
   // téléphone : la page défile sous la scène collée en haut ; une nouvelle étape remonte son texte
   // juste sous la scène s'il était passé dessous
   if(st.pari){wireOpts(st);if(S.ans[st.k]!=null){const fb=$('#fb');fb.innerHTML=messagePari(st,S.ans[st.k]);fb.classList.toggle('du-premier-coup',!!(st.pari.opts[S.ans[st.k]].ok&&S.first[st.k]===S.ans[st.k]));}}
+  if(st.pari)sansSautVide(st);
   if(st.redige)brancherRedige(st);
   if(S.jum[st.k]&&!aRefaire(st))brancherJumelle(st);
   if(st.ctl)CTL[st.ctl].init(st);
@@ -492,8 +493,10 @@ function refaireHTML(){const R=ratees();if(!R.length)return '';
 // l'option vraie d'un pari se montre après le choix ; si la leçon garde sa réponse pour plus loin (`tranche`),
 // seulement quand l'élève a atteint cette étape
 function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&enScene!==st.k&&(!P.tranche||loin>=parCle[P.tranche].id);}
+// « Je le sais : passer à la suite » ne paraît que s'il saute quelque chose : quand il mène à l'étape suivante, il double « Suivant »
+function sansSautVide(st){const suite=STEPS[st.id+1];if(suite)root.querySelectorAll('#apres [data-aller]').forEach(b=>{if(b.dataset.aller===suite.cle)b.remove();});}
 // le texte de conclusion d'une question ou d'un pari (`apres`), sous le retour
-function montrerApres(st){if(!apresHTML(st.pari))return voir($('#fb'));const ap=$('#apres');ap.innerHTML=apresHTML(st.pari);renderMath(ap);voirFormule($('#fb'),ap);}
+function montrerApres(st){if(!apresHTML(st.pari))return voir($('#fb'));const ap=$('#apres');ap.innerHTML=apresHTML(st.pari);sansSautVide(st);renderMath(ap);voirFormule($('#fb'),ap);}
 // si tout ne tient pas, la formule qui conclut passe avant le commentaire qui la suit, et avant le début du retour
 function voirFormule(fb,ap){const F=[...ap.querySelectorAll('.formula')].pop();if(!F)return voir(fb,ap);
   const [haut,bas]=fenetre(),tient=(a,z)=>z.getBoundingClientRect().bottom-a.getBoundingClientRect().top<=bas-haut;

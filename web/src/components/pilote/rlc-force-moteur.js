@@ -5,8 +5,8 @@
  * chapitre du sous-domaine Électricité, suite directe de « Le circuit RLC série : oscillations libres ».
  * Filières SM-A et SM-B seulement : le régime forcé n'est ni au cadre PC ni au cadre SVT.
  *
- * Treize parties, 36 étapes : ce qu'il faut savoir (sautable), l'énigme (le courant oscille au rythme du GBF, pas au
- * sien ; les deux bouteilles de Lodge), libres, entretenues, forcées, deux courbes (le décalage horaire, l'impédance),
+ * Treize parties, 36 étapes : l'énigme (le courant oscille au rythme du GBF, pas au
+ * sien ; les deux bouteilles de Lodge), ce qu'il faut savoir (sautable), libres, entretenues, forcées, deux courbes (le décalage horaire, l'impédance),
  * au rythme propre, balayer (la figure-clé : I(N) et la résonance), la résistance (N₀ ne bouge pas, le pic s'élargit,
  * la bande passante, Q), le condensateur (la surtension), la puissance (p(t), P = U·I·cos φ, pourquoi Z₀ = R + r),
  * mesurer, le retour à l'énigme, un exercice sur les valeurs de SM 2026 N, le bilan.
@@ -101,7 +101,7 @@ const RETIRE=n=>({lec:0,...n});
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Libres, entretenues, forcées',court:'Régimes'},
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Libres, entretenues, forcées',court:'Régimes'},
   {name:'Deux courbes',court:'Courbes'},{name:'Au rythme propre',court:'Propre'},{name:'Balayer',court:'Balayer'},
   {name:'La résistance',court:'Rôle de R'},{name:'Aux bornes du condensateur',court:'Tension C'},{name:'La puissance',court:'Puissance'},
   {name:'Mesurer',court:'Mesurer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
@@ -111,25 +111,17 @@ function rappelGBF(){const j=S.first['gbf-pari'];if(j==null)return '';
   return ['Tu avais prévu que le courant garde la fréquence propre : seul, oui ; branché sur un GBF, il prend celle du GBF.','Tu avais prévu que le courant prend la fréquence du GBF : c’est ce que fait tout circuit en régime forcé.','Tu avais pensé à un mélange des deux fréquences : en régime permanent, il ne reste que celle du GBF.'][j];}
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'circuit',set:CI({jeu:'seul',tit:'Un circuit RLC série',sub:SUBLC}),sujet:'la période propre T₀ = 2π√(LC)',
-  text:['Ce qu’il faut savoir : juste du premier coup, tu passes à l’énigme.','Dans la leçon précédente, ce circuit, laissé seul, oscillait avec sa période propre.','La période propre T₀ est…'],
-  verifie:{...VF([
-    [`${T0v} ms`,true,`Oui : T₀ = 2π√(LC) = 2π√(${Lv} × ${Cv} × 10<sup>−6</sup>), avec C en farads.`],
-    [`${d0(T0_FAUX_LC)} s`,false,'Tu as pris 2π√(L/C) : √(L/C) est en ohms, pas en secondes. C’est le produit L·C qui fixe la période.','La période propre contient-elle un produit L·C, ou un rapport L/C ?'],
-    [`${d1(T0_FAUX_UNITE)} s`,false,`Tu as lu ${Cv} µF comme ${Cv} F. Convertis le préfixe : µ vaut 10<sup>−6</sup>.`,`Une capacité de ${Cv} µF vaut-elle ${Cv} F ?`]]),
-    apres:{tex:[[tx`T_0=2\pi\sqrt{LC}=${TN(T0*1e3,1)}\ \mathrm{ms}`,`T₀ = 2π√(LC) = ${T0v} ms`]],get html(){return `<p>Sa [[frequencepropre|fréquence propre]] N₀ = 1/T₀ = 1/(2π√(LC)) ≈ ${N0v} Hz : ${N0v} oscillations par seconde.</p>${boutonSaut('sav-test','gbf-pari','Je le sais : passer à l’énigme','La suite te le rappelle.')}`;}}}},
 
-/* ===== 1. l'énigme ===== */
-{cle:'gbf-pari',beat:1,scene:'couple',set:CF({N:N_ENIGME,Nt:NT(N_ENIGME),tmax:60,uo:1,ii:0,tit:'Un GBF dans le circuit',sub:`*N*_{0} ≈ ${N0v} Hz · GBF à ${Nv} Hz`}),
-  text:[`On branche un [[gbf|GBF]] dans le circuit : il délivre une tension sinusoïdale de fréquence ${Nv} Hz.`,'En régime permanent, le courant oscille…'],
+/* ===== 0. l'énigme ===== */
+{cle:'gbf-pari',beat:0,scene:'couple',set:CF({N:N_ENIGME,Nt:NT(N_ENIGME),tmax:60,uo:1,ii:0,tit:'Un GBF dans le circuit',sub:`GBF à ${Nv} Hz`}),
+  text:['Seul, le circuit de la leçon précédente oscille à son propre rythme.',`On y branche un [[gbf|GBF]] : il délivre une tension sinusoïdale de fréquence ${Nv} Hz, une autre que la sienne.`,'En régime permanent, le courant oscille…'],
   pari:{reveal:[{p:{uo:0},d:700},{p:{ii:1},d:2200},{p:{per:1},d:600}],
     apres:{html:'<p>Le circuit oscille au rythme du GBF : ce sont des [[forcees|oscillations forcées]]. Le GBF est l’[[excitateur|excitateur]], le circuit le [[resonateur|résonateur]].</p>'},
     ...BET([
-    [`à ${N0v} Hz`,'Tu penses que le circuit garde son rythme. Seul, oui ; ici le GBF impose le sien.'],
-    [`à ${Nv} Hz`,'Oui : en régime permanent, le courant a la fréquence du GBF.',1],
-    [`à ${Nv} Hz et à ${N0v} Hz mêlés`,'Tu as supposé que les deux rythmes se superposent. En régime permanent, il ne reste que celui du GBF.']])}},
-{cle:'lodge-pari',beat:1,scene:'circuit',tag:'années 1890 · hors examen',set:CI({jeu:'lodge',cur:0,tit:'Deux bouteilles',sub:'dessin illustratif'}),
+    ['à la fréquence du circuit seul','Tu penses que le circuit garde son rythme. Seul, oui ; ici le GBF impose le sien.'],
+    [`à la fréquence du GBF, ${Nv} Hz`,'Oui : en régime permanent, le courant a la fréquence du GBF.',1],
+    ['aux deux fréquences, mêlées','Tu as supposé que les deux rythmes se superposent. En régime permanent, il ne reste que celui du GBF.']])}},
+{cle:'lodge-pari',beat:0,scene:'circuit',tag:'années 1890 · hors examen',set:CI({jeu:'lodge',cur:0,tit:'Deux bouteilles',sub:'dessin illustratif'}),
   text:['Oliver Lodge décharge une bouteille de Leyde dans son circuit : c’est l’excitateur.','Plus loin, une seconde bouteille a son propre circuit, qu’un curseur modifie : c’est le résonateur.','On fait glisser le curseur de bout en bout. La seconde bouteille déborde d’une étincelle…'],
   pari:{reveal:[{p:{cur:1},d:2800},{p:{cur:0.62},d:1100}],   // le curseur finit sur la position accordée (CUR_ACCORD de la scène), étincelle allumée
     apres:{html:'<p>Lodge écrit qu’un récepteur mal accordé « ne résonne pas, ou mal ».</p><p>Pour le circuit RLC, la question reste ouverte : répond-il aussi fort à tous les rythmes imposés, ou fait-il comme la seconde bouteille ?</p><p class="small">Enrichissement, non demandé au bac. Source : Oliver Lodge, conférence de 1894 (Project Gutenberg).</p>'},
@@ -137,6 +129,14 @@ const STEPS=[
     ['pour toutes les positions du curseur','Tu as pensé qu’une excitation assez forte fait toujours répondre le résonateur. Ici le curseur décide : une seule position convient.'],
     ['pour une seule position du curseur','Oui : une seule position accorde les deux circuits.',1],
     ['d’autant plus que le curseur va loin','Tu as pensé que plus le curseur va loin, plus la bouteille déborde. L’étincelle ne paraît qu’à une position.']])}},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'circuit',set:CI({jeu:'seul',tit:'Un circuit RLC série',sub:SUBLC}),sujet:'la période propre T₀ = 2π√(LC)',
+  text:['Avant de répondre, un rappel.','Dans la leçon précédente, ce circuit, laissé seul, oscillait avec sa période propre.','La période propre T₀ est…'],
+  verifie:{...VF([
+    [`${T0v} ms`,true,`Oui : T₀ = 2π√(LC) = 2π√(${Lv} × ${Cv} × 10<sup>−6</sup>), avec C en farads.`],
+    [`${d0(T0_FAUX_LC)} s`,false,'Tu as pris 2π√(L/C) : √(L/C) est en ohms, pas en secondes. C’est le produit L·C qui fixe la période.','La période propre contient-elle un produit L·C, ou un rapport L/C ?'],
+    [`${d1(T0_FAUX_UNITE)} s`,false,`Tu as lu ${Cv} µF comme ${Cv} F. Convertis le préfixe : µ vaut 10<sup>−6</sup>.`,`Une capacité de ${Cv} µF vaut-elle ${Cv} F ?`]]),
+    apres:{tex:[[tx`T_0=2\pi\sqrt{LC}=${TN(T0*1e3,1)}\ \mathrm{ms}`,`T₀ = 2π√(LC) = ${T0v} ms`]],get html(){return `<p>Sa [[frequencepropre|fréquence propre]] N₀ = 1/T₀ = 1/(2π√(LC)) ≈ ${N0v} Hz : ${N0v} oscillations par seconde.</p>${boutonSaut('sav-test','libre-force','Je le sais : passer à la suite','À retenir : T₀ = 2π√(LC), avec L en henrys et C en farads.')}`;}}}},
 
 /* ===== 2. libres, entretenues, forcées ===== */
 {cle:'libre-force',beat:2,scene:'circuit',set:CI({jeu:'entretien',tit:'Entretenues',sub:'*u*_{G} = *k*·*i*'}),sujet:'l’entretien n’impose pas de fréquence',

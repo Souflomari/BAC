@@ -5,8 +5,8 @@
  * docs/refonte/specs/suites-numeriques.md (§9 : décisions du relecteur) ; règles :
  * docs/refonte/07-regles-du-format.md.
  *
- * Onze parties : ce qu'il faut savoir (un test sur les suites arithmétiques et géométriques, qui permet
- * de passer le rappel), l'énigme (un comprimé chaque matin), la machine et son escalier (la figure-clé,
+ * Onze parties : l'énigme (un comprimé chaque matin), ce qu'il faut savoir (un test sur les suites arithmétiques et géométriques, qui permet
+ * de passer le rappel), la machine et son escalier (la figure-clé,
  * la scène `toile`), la récurrence, le sens de variation, converger, la limite, les suites de
  * référence, le retour à l'énigme, la fin de deux problèmes du bac (2022 commenté, 2019 à compléter),
  * puis le bilan. La séance 2 « Encadrer, comparer » (suites homographiques, majoration par une
@@ -48,7 +48,7 @@ scenesC(ctx,O,PIEGES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'La machine et son escalier',court:'Machine'},{name:'La récurrence',court:'Preuve'},{name:'Le sens de variation',court:'Variation'},{name:'Converger',court:'Converger'},{name:'La limite',court:'Limite'},{name:'Les suites de référence',court:'Référence'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'La machine et son escalier',court:'Machine'},{name:'La récurrence',court:'Preuve'},{name:'Le sens de variation',court:'Variation'},{name:'Converger',court:'Converger'},{name:'La limite',court:'Limite'},{name:'Les suites de référence',court:'Référence'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Bilan',court:'Bilan'}
 ];
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
@@ -67,38 +67,38 @@ const un=U('n'), un1=U('n+1'), vn=V('n'), vn1=V('n+1'), wn=Wn('n'), sn=Sg('n'), 
 const D=T.U_DOSE;
 const eU=M('e^{u_n/2}',`e<sup>${un}/2</sup>`);
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'savoir',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'les suites arithmétiques et géométriques',
-  text:['Avant l’énigme, un seul rappel sur les suites. Un test : réussi du premier coup, il te permet de passer le rappel.',{t:`${U(0)} = ${T.SAV.u0} et ${U('n+1')} = ${T.SAV.q}${un}. Combien vaut ${U(5)} ?`,fort:true}],
-  verifie:{...VF([
-    [ent(T.SAV_U5),true,`Oui : on multiplie par ${T.SAV.q} à chaque pas, et de ${U(0)} à ${U(5)} il y a ${T.SAV.n} pas. ${U(5)} = ${T.SAV.u0} × ${T.SAV.q}<sup>${T.SAV.n}</sup> = ${ent(T.SAV_U5)}.`],
-    [ent(T.SAV_ARITH),false,`Tu as traité une géométrique comme une arithmétique : ${T.SAV.u0} + ${T.SAV.n} × ${T.SAV.q}. On multiplie par ${T.SAV.q} à chaque pas, on n’ajoute pas ${T.SAV.q}.`,`Dans « ${U('n+1')} = ${T.SAV.q}${un} », ajoute-t-on ${T.SAV.q} ou multiplie-t-on par ${T.SAV.q} ?`],
-    [ent(T.SAV_TROP),false,`Tu as compté un pas de trop : ${T.SAV.u0} × ${T.SAV.q}<sup>${T.SAV.n+1}</sup>. De ${U(0)} à ${U(5)}, il y a ${T.SAV.n} pas, donc ${T.SAV.q}<sup>${T.SAV.n}</sup>.`,`Combien de pas séparent ${U(0)} de ${U(5)} ?`]]),reveal:[{p:{qr:1},d:700}]}},
-{cle:'sav-rappel',beat:0,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
-  text:['Trois faits serviront dans toute la séance.',{t:'Une suite arithmétique ajoute <i>r</i> à chaque pas.',a:0},{t:'Une suite géométrique multiplie par <i>q</i> à chaque pas.',a:1},{t:'Une fonction croissante sur <i>I</i> garde l’ordre.',a:2}]},
 
-/* ===== 1. l'énigme ===== */
-{cle:'comprime',beat:1,scene:'doses',set:{n:1,saw:1,pts:1,fin:1,plaf:0,bas:0,tab:0,dose2:0},sujet:'le modèle du médicament',
+/* ===== 0. l'énigme ===== */
+{cle:'comprime',beat:0,scene:'doses',set:{n:1,saw:1,pts:1,fin:1,plaf:0,bas:0,tab:0,dose2:0},sujet:'le modèle du médicament',
   text:['Un comprimé chaque matin. En 24 heures, le corps en élimine la moitié de ce qu’il contient.','C’est un modèle simplifié, pas un vrai médicament.',`On note ${un} la quantité juste après la ${'<i>n</i>'}-ième prise : ${U(0)} = 0 avant la première, ${U(1)} = ${fr(D[1],0)} juste après.`]},
-{cle:'deuxieme-jour',beat:1,scene:'doses',set:{n:1,saw:1,pts:1,fin:1},sujet:'la relation entre deux jours',
+{cle:'deuxieme-jour',beat:0,scene:'doses',set:{n:1,saw:1,pts:1,fin:1},sujet:'la relation entre deux jours',
   text:['Le deuxième matin, la nuit a déjà enlevé la moitié de la veille.',{t:`Juste après la prise, combien de comprimés : ${U(2)} = ?`,fort:true}],
   pari:{...VF([
     [fr(D[2],1),true,`Oui : la nuit enlève la moitié de ${fr(D[1],0)}, il reste ${fr(D[1]/2,1)}, puis la prise ajoute 1 : ${U(2)} = ${fr(D[2],1)}.`],
     [fr(T.DOSE_U2_OUBLI,0),false,'Tu as oublié l’élimination, comme si chaque jour ajoutait 1. La nuit divise par 2 avant la prise du matin.','Que devient le comprimé de la veille pendant la nuit ?'],
     [fr(T.DOSE_U2_ORDRE,0),false,'Tu as ajouté puis divisé : ½(1 + 1). On divise d’abord, la nuit, et on ajoute ensuite, le matin.','Qui vient en premier, la nuit ou la prise du matin ?']]),reveal:[{p:{n:2},d:900},{p:{n:3},d:900,w:500}],
-    apres:{tex:[['u_{n+1}=\\dfrac{1}{2}\\,u_n+1,\\quad u_0=0','u(n+1) = ½u(n) + 1, u(0) = 0']],html:`Chaque matin, la quantité est la moitié de celle de la veille, plus 1 : ${U(3)} = ${fr(D[3],2)}. Ni arithmétique, ni géométrique : chaque terme se calcule à partir du précédent.`}}},
-{cle:'plateau',beat:1,scene:'doses',set:{n:3,saw:1,pts:1,fin:1,tab:0},sujet:'prévoir la suite d’une suite',
+    apres:{tex:[['u_{n+1}=\\dfrac{1}{2}\\,u_n+1,\\quad u_0=0','u(n+1) = ½u(n) + 1, u(0) = 0']],html:`Chaque matin, la quantité est la moitié de celle de la veille, plus 1 : ${U(3)} = ${fr(D[3],2)}. On n’ajoute pas toujours le même nombre, et on ne multiplie pas toujours par le même nombre : elle n’est ni arithmétique, ni géométrique.`}}},
+{cle:'plateau',beat:0,scene:'doses',set:{n:3,saw:1,pts:1,fin:1,tab:0},sujet:'prévoir la suite d’une suite',
   text:['Chaque matin en ajoute un.',{t:'Pendant des mois, la quantité…',fort:true}],
   pari:{tranche: "questions", ...BET([['grandit sans limite',PARI_NOTE],['s’approche d’un plafond',PARI_NOTE,1],['grandit, puis finit par redescendre',PARI_NOTE]])}},
-{cle:'jours',beat:1,scene:'doses',set:{n:3,saw:1,pts:1,fin:1,tab:0},ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:'Fais glisser le nombre de jours d’abord',
+{cle:'jours',beat:0,scene:'doses',set:{n:3,saw:1,pts:1,fin:1,tab:0},ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:'Fais glisser le nombre de jours d’abord',
   text:['Fais glisser le nombre de jours.','Regarde le sommet de chaque dent, puis le creux.']},
-{cle:'questions',beat:1,scene:'doses',set:{n:30,saw:1,pts:1,fin:1,plaf:1,bas:1,tab:0},
+{cle:'questions',beat:0,scene:'doses',set:{n:30,saw:1,pts:1,fin:1,plaf:1,bas:1,tab:0},
   text:()=>[(r=>r===1?'Tu avais parié sur un plafond : la quantité s’approche de 2 sans le dépasser.':r===0?'Tu avais parié sur une croissance sans limite : la quantité s’arrête pourtant près de 2.':r===2?'Tu avais parié qu’elle redescend : elle ne redescend pas, elle s’arrête près de 2.':'La quantité s’approche de 2 sans le dépasser.')(ctx.rep('plateau')),
     'Quand la nuit enlève-t-elle exactement 1 ?',{t:'Pourquoi jamais au-dessus de 2 ? Pourquoi 2 ? En combien de jours à 1 % près ?',fort:true}]},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'savoir',beat:1,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'les suites arithmétiques et géométriques',
+  text:['Pour répondre, il faut d’abord deux familles de suites que tu connais. Un test : réussi du premier coup, il te permet de passer le rappel.',{t:`${U(0)} = ${T.SAV.u0} et ${U('n+1')} = ${T.SAV.q}${un}. Combien vaut ${U(5)} ?`,fort:true}],
+  verifie:{...VF([
+    [ent(T.SAV_U5),true,`Oui : on multiplie par ${T.SAV.q} à chaque pas, et de ${U(0)} à ${U(5)} il y a ${T.SAV.n} pas. ${U(5)} = ${T.SAV.u0} × ${T.SAV.q}<sup>${T.SAV.n}</sup> = ${ent(T.SAV_U5)}.`],
+    [ent(T.SAV_ARITH),false,`Tu as traité une géométrique comme une arithmétique : ${T.SAV.u0} + ${T.SAV.n} × ${T.SAV.q}. On multiplie par ${T.SAV.q} à chaque pas, on n’ajoute pas ${T.SAV.q}.`,`Dans « ${U('n+1')} = ${T.SAV.q}${un} », ajoute-t-on ${T.SAV.q} ou multiplie-t-on par ${T.SAV.q} ?`],
+    [ent(T.SAV_TROP),false,`Tu as compté un pas de trop : ${T.SAV.u0} × ${T.SAV.q}<sup>${T.SAV.n+1}</sup>. De ${U(0)} à ${U(5)}, il y a ${T.SAV.n} pas, donc ${T.SAV.q}<sup>${T.SAV.n}</sup>.`,`Combien de pas séparent ${U(0)} de ${U(5)} ?`]]),reveal:[{p:{qr:1},d:700}]}},
+{cle:'sav-rappel',beat:1,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
+  text:['Trois faits serviront dans toute la séance.',{t:'Une suite arithmétique ajoute <i>r</i> à chaque pas.',a:0},{t:'Une suite géométrique multiplie par <i>q</i> à chaque pas.',a:1},{t:'Une fonction croissante sur <i>I</i> garde l’ordre.',a:2}]},
 
 /* ===== 2. la machine et son escalier (la figure-clé) ===== */
 {cle:'machine',beat:2,scene:'toile',set:{f:'dose',cb:0,diag:0,u0:0,k:0,zoom:0,cad:0,fixe:0,zone:0,ecart:0,en:2,axeU:0,pt1:0,bornes:0,lecU:0,wr:0},seq:[{p:{cb:1},d:1500,w:200}],sujet:'la machine u(n+1) = f(u(n))',
-  text:['Une suite récurrente est une machine : on entre un terme, elle rend le suivant.',{t:`Ici, la machine est ${F('<i>x</i>')} = ½<i>x</i> + 1, et sa courbe est une droite.`,a:0}],
+  text:['Une suite récurrente est une machine : on entre un terme, elle rend le suivant.',{t:`Pour le comprimé, la machine est ${F('<i>x</i>')} = ½<i>x</i> + 1, et sa courbe est une droite.`,a:0}],
   tex:[['u_{n+1}=f(u_n)','u(n+1) = f(u(n))']]},
 {cle:'premiere-marche',beat:2,scene:'toile',set:{cb:1,diag:1,u0:0,k:0,axeU:0,pt1:0,ges:1,gj:0},seq:[{p:{k:0.5},d:900,w:300}],sujet:'reporter un terme sur l’axe',
   text:[`On part de ${U(0)} = 0 sur l’axe horizontal, puis on monte jusqu’à la courbe. La droite <i>y</i> = <i>x</i> est tracée.`,`La hauteur atteinte est ${U(1)} = ${F('0')} = ${fr(D[1],0)}.`,{t:`Pour calculer ${U(2)} = ${F(U(1))}, il faut placer ${U(1)} sur l’axe horizontal. Quel chemin suivre, sans calcul ?`,fort:true}],
@@ -405,7 +405,7 @@ S.uOk=false;S.uMontre=false;S.uEssais=0;S.uPos=[];S.uDispo=false;
 const resetS=()=>{S.nOk=false;S.nMontre=false;S.nEssais=0;S.nDispo=false;S.uOk=false;S.uMontre=false;S.uEssais=0;S.uPos=[];S.uDispo=false;};
 // le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer le rappel
 function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='savoir')return;
-  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="comprime">Passer à l’énigme →</button>`;}
+  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="machine">Passer à la suite →</button>`;}
 let minuteur=null;
 const CTL={
   saut:{html:()=>'<div id="saut"></div>',init(){majSaut();}},

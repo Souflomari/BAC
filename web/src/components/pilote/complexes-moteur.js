@@ -4,7 +4,7 @@
  * Leçon « Nombres complexes, première partie » : forme algébrique et équations (format v3). Plan d'auteur :
  * docs/refonte/specs/nombres-complexes-1.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties : ce qu'il faut savoir (le second degré dans ℝ), l'énigme de Cardan (x³ = 15x + 4), où
+ * Onze parties : l'énigme de Cardan (x³ = 15x + 4), ce qu'il faut savoir (le second degré dans ℝ), où
  * vivent ces nombres (le plan et le quart de tour : la figure-clé, la scène `plan`), calculer, le
  * conjugué, le module et la distance, le second degré dans ℂ, la partie SM (coefficients complexes,
  * sautée en PC et SVT), le retour à l'énigme, la fin de deux exercices du bac (2022 commenté, 2018 à
@@ -55,7 +55,7 @@ scenesC(ctx,O,PIEGES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Où vivent ces nombres',court:'Lieu'},{name:'Calculer',court:'Calcul'},{name:'Le conjugué',court:'Miroir'},{name:'Le module et la distance',court:'Module'},{name:'Le second degré',court:'Racines'},{name:'Filière SM : coefficients complexes',court:'SM'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Où vivent ces nombres',court:'Lieu'},{name:'Calculer',court:'Calcul'},{name:'Le conjugué',court:'Miroir'},{name:'Le module et la distance',court:'Module'},{name:'Le second degré',court:'Racines'},{name:'Filière SM : coefficients complexes',court:'SM'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Bilan',court:'Bilan'}
 ];
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
@@ -72,25 +72,15 @@ const PT=z=>`(${fr(cre(z),0)} ; ${fr(cim(z),0)})`;                    // les coo
 const Z0=T.Z0, CD=T.CANON_ROUTE, SAV=T.SAV, CARD=T.CARDAN, VC=T.VIETE_CTRL;
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'savoir',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'le discriminant et ses trois cas',
-  text:['Avant l’énigme, un seul rappel : le second degré. Un test, réussi du premier coup, te permet de passer le rappel.',{t:`Pour ${D2(SAV.a,SAV.b,SAV.c)} = 0, que vaut Δ, et combien y a-t-il de solutions réelles ?`,fort:true}],
-  verifie:{...VF([
-    [`aucune : Δ = ${SAV.b**2} − ${4*SAV.a*SAV.c} = ${fr(T.SAV_DELTA,0)} &lt; 0`,true,`Oui : Δ = ${fr(T.SAV_DELTA,0)} est négatif, donc l’équation n’a aucune solution réelle.`],
-    [`aucune : Δ = ${fr(-(SAV.b**2),0)} − ${4*SAV.a*SAV.c} = ${fr(T.SAV_DELTA_CARRE,0)} &lt; 0`,false,`Tu as pris (${fr(SAV.b,0)})² = ${fr(-(SAV.b**2),0)}. Le carré d’un réel est positif : (${fr(SAV.b,0)})² = ${SAV.b**2}, donc Δ = ${fr(T.SAV_DELTA,0)}.`,`Quel est le signe de (${fr(SAV.b,0)})² ?`],
-    [`deux : Δ = ${SAV.b**2} + ${4*SAV.a*SAV.c} = ${T.SAV_DELTA_SIGNE} &gt; 0`,false,`Tu as perdu le signe de −4<i>ac</i> : Δ = <i>b</i>² − 4<i>ac</i>, et 4<i>ac</i> = ${4*SAV.a*SAV.c} se soustrait.`,'Dans <i>b</i>² − 4<i>ac</i>, que fait-on de 4<i>ac</i> : on l’ajoute ou on le soustrait ?'],
-    [`deux, ${ent(T.SAV_X_FAUX[0])} et ${fr(T.SAV_X_FAUX[1],0)} : Δ = ${T.SAV_ABS} &gt; 0`,false,`Tu as traité un Δ négatif comme un Δ positif. Pour <i>x</i> = ${ent(T.SAV_X_FAUX[0])}, ${D2(SAV.a,SAV.b,SAV.c)} vaut ${T.SAV_X_FAUX[0]**2} − ${Math.abs(SAV.b*T.SAV_X_FAUX[0])} + ${SAV.c} = ${T.SAV_TEST}, pas 0.`,`Teste <i>x</i> = ${ent(T.SAV_X_FAUX[0])} dans l’équation : obtiens-tu 0 ?`]]),reveal:[{p:{qr:1},d:700}]}},
-{cle:'sav-rappel',beat:0,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
-  text:['Trois faits serviront dans toute la leçon.',{t:'Le discriminant décide du nombre de solutions réelles.',a:0},{t:'Une somme par une différence se développe en différence de carrés.',a:1},{t:'La distance se calcule avec les coordonnées.',a:2}]},
 
-/* ===== 1. l'énigme ===== */
-{cle:'cubique',beat:1,scene:'cardan',set:{cb:0,x4:0,form:0,trois:0,quatre:0},seq:[{p:{x4:1},d:600,w:200}],sujet:'l’équation de l’énigme',
+/* ===== 0. l'énigme ===== */
+{cle:'cubique',beat:0,scene:'cardan',set:{cb:0,x4:0,form:0,trois:0,quatre:0},seq:[{p:{x4:1},d:600,w:200}],sujet:'l’équation de l’énigme',
   text:[`On cherche les solutions réelles de l’équation <i>x</i>³ = ${CARD.p}<i>x</i> + ${CARD.q}.`,{t:`Tu peux vérifier que <i>x</i> = ${T.X4} en est une : ${T.X4}³ = ${T.CARDAN_GAUCHE} et ${CARD.p} × ${T.X4} + ${CARD.q} = ${T.CARDAN_DROITE}.`,a:0}]},
-{cle:'formule',beat:1,scene:'cardan',tag:'1545',set:{cb:0,x4:1,form:0,trois:0,quatre:0},seq:[{p:{form:1},d:700,w:200}],sujet:'la formule de Cardan',
+{cle:'formule',beat:0,scene:'cardan',tag:'1545',set:{cb:0,x4:1,form:0,trois:0,quatre:0},seq:[{p:{form:1},d:700,w:200}],sujet:'la formule de Cardan',
   text:['En 1545, Cardan publie une formule pour les équations de ce type.',{t:`Appliquée à <i>x</i>³ = ${CARD.p}<i>x</i> + ${CARD.q}, elle donne ceci, et fait apparaître √−${T.CARDAN_MOINS}.`,a:0}],
   tex:[[`x=\\sqrt[3]{${T.CARDAN_DEMI}+\\sqrt{-${T.CARDAN_MOINS}}}`,`x = ∛(${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS})`],[`\\qquad+\\sqrt[3]{${T.CARDAN_DEMI}-\\sqrt{-${T.CARDAN_MOINS}}}`,`+ ∛(${T.CARDAN_DEMI} − √−${T.CARDAN_MOINS})`]],
   html:()=>`<div class="dit"><p class="say" data-a="-1">${ty(`Dans ℝ, −${T.CARDAN_MOINS} n’a pas de racine carrée : cette expression n’a pas de sens. Tu n’as pas à connaître cette formule.`)}</p></div>`},
-{cle:'fausse',beat:1,scene:'cardan',set:{cb:0,x4:1,form:1,trois:0,quatre:0},sujet:'une formule qui passe par √−121',
+{cle:'fausse',beat:0,scene:'cardan',set:{cb:0,x4:1,form:1,trois:0,quatre:0},sujet:'une formule qui passe par √−121',
   text:[`La formule fait apparaître √−${T.CARDAN_MOINS}, qui n’est pas un réel. Pourtant ${T.X4} est solution.`,{t:'Alors, cette formule…',fort:true}],
   pari:{tranche: "retour-pourquoi", ...BET([
     [`donne ${T.X4}, si l’on accepte de calculer avec √−${T.CARDAN_MOINS}`,PARI_CX,1],
@@ -98,13 +88,23 @@ const STEPS=[
     ['désigne une autre solution, qui n’est pas réelle',PARI_CX]]),
     reveal:[{p:{cb:1},d:1700},{p:{trois:1},d:900}],
     apres:{html:`La courbe coupe l’axe en trois points, d’abscisses environ ${fr(T.CUB_RAC[0],2)} et ${fr(T.CUB_RAC[1],2)}, et exactement ${ent(T.CUB_RAC[2])}. <b>Les trois solutions sont réelles</b>, et la formule passe pourtant par √−${T.CARDAN_MOINS}.`}}},
-{cle:'bombelli',beat:1,scene:'cardan',set:{cb:1,x4:1,form:1,trois:1,quatre:0},sujet:'deux règles qui se contredisent',
+{cle:'bombelli',beat:0,scene:'cardan',set:{cb:1,x4:1,form:1,trois:1,quatre:0},sujet:'deux règles qui se contredisent',
   text:[`Pour calculer avec la formule, on voudrait un nombre ${I} tel que ${sup(I,2)} = −1.`,`Mais la règle √<i>a</i> × √<i>b</i> = √(<i>ab</i>), appliquée à <i>a</i> = <i>b</i> = −1, donnerait √((−1) × (−1)) = √1 = 1, alors que ${I} × ${I} = −1.`,{t:'Les deux ne tiennent pas ensemble. Que fait-on ?',fort:true}],
   pari:{...VF([
     [`on garde ${sup(I,2)} = −1 et on abandonne la règle des racines`,true,`Oui : la règle √<i>a</i> × √<i>b</i> = √(<i>ab</i>) ne vaut que pour des nombres positifs. Pour les négatifs, on la quitte : ${I} est un nombre tel que ${sup(I,2)} = −1, et on ne l’écrit pas √−1.`],
     [`on garde la règle des racines et on abandonne ${sup(I,2)} = −1`,false,`Garder la règle donne ${sup(I,2)} = 1 : tu perds le nombre de carré −1 que tu voulais. Or cette règle n’est démontrée que pour des nombres positifs.`,'Pour quels nombres <i>a</i> et <i>b</i> la règle √<i>a</i> × √<i>b</i> = √(<i>ab</i>) a-t-elle été démontrée ?'],
     [`on abandonne ${I} : aucun nombre n’a un carré négatif, on s’arrête`,false,`Tu as conclu qu’un tel nombre n’existe pas. Mais ${T.X4} est bien une solution, et la formule passe par √−${T.CARDAN_MOINS} : on garde le nombre, et c’est la règle qu’on abandonne.`,'La courbe a montré trois solutions réelles : arrêter le calcul explique-t-il que la formule donne une solution ?']]),
     apres:{html:`<b>Trois questions restent ouvertes</b> : peut-on calculer ainsi sans contradiction ? Où vivent ces nombres ? L’expression vaut-elle vraiment ${T.X4} ?`}}},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'savoir',beat:1,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'le discriminant et ses trois cas',
+  text:['Avant de répondre, un test sur le second degré. Réussi du premier coup, il te permet de passer le rappel.',{t:`Pour ${D2(SAV.a,SAV.b,SAV.c)} = 0, que vaut Δ, et combien y a-t-il de solutions réelles ?`,fort:true}],
+  verifie:{...VF([
+    [`aucune : Δ = ${SAV.b**2} − ${4*SAV.a*SAV.c} = ${fr(T.SAV_DELTA,0)} &lt; 0`,true,`Oui : Δ = ${fr(T.SAV_DELTA,0)} est négatif, donc l’équation n’a aucune solution réelle.`],
+    [`aucune : Δ = ${fr(-(SAV.b**2),0)} − ${4*SAV.a*SAV.c} = ${fr(T.SAV_DELTA_CARRE,0)} &lt; 0`,false,`Tu as pris (${fr(SAV.b,0)})² = ${fr(-(SAV.b**2),0)}. Le carré d’un réel est positif : (${fr(SAV.b,0)})² = ${SAV.b**2}, donc Δ = ${fr(T.SAV_DELTA,0)}.`,`Quel est le signe de (${fr(SAV.b,0)})² ?`],
+    [`deux : Δ = ${SAV.b**2} + ${4*SAV.a*SAV.c} = ${T.SAV_DELTA_SIGNE} &gt; 0`,false,`Tu as perdu le signe de −4<i>ac</i> : Δ = <i>b</i>² − 4<i>ac</i>, et 4<i>ac</i> = ${4*SAV.a*SAV.c} se soustrait.`,'Dans <i>b</i>² − 4<i>ac</i>, que fait-on de 4<i>ac</i> : on l’ajoute ou on le soustrait ?'],
+    [`deux, ${ent(T.SAV_X_FAUX[0])} et ${fr(T.SAV_X_FAUX[1],0)} : Δ = ${T.SAV_ABS} &gt; 0`,false,`Tu as traité un Δ négatif comme un Δ positif. Pour <i>x</i> = ${ent(T.SAV_X_FAUX[0])}, ${D2(SAV.a,SAV.b,SAV.c)} vaut ${T.SAV_X_FAUX[0]**2} − ${Math.abs(SAV.b*T.SAV_X_FAUX[0])} + ${SAV.c} = ${T.SAV_TEST}, pas 0.`,`Teste <i>x</i> = ${ent(T.SAV_X_FAUX[0])} dans l’équation : obtiens-tu 0 ?`]]),reveal:[{p:{qr:1},d:700}]}},
+{cle:'sav-rappel',beat:1,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
+  text:['Trois faits serviront dans toute la leçon.',{t:'Le discriminant décide du nombre de solutions réelles.',a:0},{t:'Une somme par une différence se développe en différence de carrés.',a:1},{t:'La distance se calcule avec les coordonnées.',a:2}]},
 
 /* ===== 2. où vivent ces nombres (la figure-clé, la scène `plan`) ===== */
 {cle:'droite',beat:2,scene:'plan',d:1,set:PL({axeI:0,lab:0,zv:1,...PZ(T.Z_DROITE),geste:'demi',u:0}),seq:[{p:{u:1},d:1900,w:300}],sujet:'−1 comme demi-tour',
@@ -491,7 +491,7 @@ S.zOk=false;S.zMontre=false;S.zEssais=0;S.zPos=[];S.zDispo=false;
 const resetS=()=>{S.zOk=false;S.zMontre=false;S.zEssais=0;S.zPos=[];S.zDispo=false;};
 // le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer le rappel
 function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='savoir')return;
-  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="cubique">Passer à l’énigme →</button>`;}
+  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="droite">Passer à la suite →</button>`;}
 let minuteur=null;
 const CTL={
   saut:{html:()=>'<div id="saut"></div>',init(){majSaut();}},

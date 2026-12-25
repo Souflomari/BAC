@@ -31,10 +31,10 @@ export const RECIPROQUE: CatalogueLecon = {
   lecon: "reciproque",
   matiere: "maths",
   signature:
-    "sav-test,cube-pari,cube-curseur,restreindre,reciproque-nom,expression,image-j,point-reflet,pliage,sens-pari,asymptote,pente-pari,rappel,formule,verticale-pari,retour-cube,bac,bac-calc,bac-2,bac-2-trace,rolle-1691,rolle-nom,rolle-abs,rolle-fprime,corde-pari,taf-nom,taf-encadre,iaf-borne,valeur-abs,iaf-ecart,contraction-pari,bac-sm-suite,bac-sm,bac-sm-taf,bac-sm-signe,bac-sm-fin,q1,q2,q3,fin",
+    "cube-pari,cube-curseur,sav-test,restreindre,reciproque-nom,expression,image-j,point-reflet,pliage,sens-pari,asymptote,pente-pari,rappel,formule,verticale-pari,retour-cube,bac,bac-calc,bac-2,bac-2-trace,rolle-1691,rolle-nom,rolle-abs,rolle-fprime,corde-pari,taf-nom,taf-encadre,iaf-borne,valeur-abs,iaf-ecart,contraction-pari,bac-sm-suite,bac-sm,bac-sm-taf,bac-sm-signe,bac-sm-fin,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "x = (y − 3)/2", e: "aucune" }, { t: "x = (y + 3)/2", e: "rec.signe-perdu" }, { t: "x = 2y + 3", e: "rec.echange-sans-resoudre" }] },
     "cube-pari": { capacites: [], juste: null, options: [{ t: "environ 8 mm", e: "aucune" }, { t: "environ 2,5 cm", e: "aucune" }, { t: "environ 1 dm", e: "aucune" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "x = (y − 3)/2", e: "aucune" }, { t: "x = (y + 3)/2", e: "rec.signe-perdu" }, { t: "x = 2y + 3", e: "rec.echange-sans-resoudre" }] },
     restreindre: { capacites: EX, juste: 0, options: [{ t: "[0 ; 3]", e: "aucune" }, { t: "[−1 ; 3]", e: "rec.restriction-oubliee" }, { t: "[−2 ; 2]", e: "rec.antecedent-restriction" }] },
     expression: { capacites: IN, juste: 0, options: [{ t: "√(x − 1)", e: "aucune" }, { t: "−√(x − 1)", e: "rec.restriction-oubliee" }, { t: "1/(x² + 1)", e: "rec.inverse-prise-pour-reciproque" }] },
     "image-j": { capacites: EX, juste: 0, options: [{ t: "[2 ; +∞[", e: "aucune" }, { t: "]1 ; 3]", e: "rec.j-recopie" }, { t: "]2 ; +∞[", e: "rec.borne-prise-ouverte" }] },

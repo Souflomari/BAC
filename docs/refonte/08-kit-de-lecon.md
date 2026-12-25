@@ -15,7 +15,7 @@ Pour une leçon de nom `nom` (minuscules, tirets), dans `web/src/` :
 | `app/pilote/nom/nom.css` | les styles propres à la leçon, s'il en faut (les styles communs sont dans `app/pilote/logarithme/pilote.css`) |
 | `app/pilote/nom/exercices/page.tsx` | la page d'exercices |
 | `components/pilote/NomPilote.tsx` | le composant : `PiloteCoquille` + titre, filières, « pourquoi cette leçon », la fonction `monter` |
-| `components/pilote/nom-moteur.js` | le script : `BEATS` (les parties), `STEPS` (les étapes), les fiches de mots, la fin |
+| `components/pilote/nom-moteur.js` | le script : `BEATS` (les parties : l'énigme en 0, « Ce qu'il faut savoir » en 1, règle B11), `STEPS` (les étapes), les fiches de mots, la fin |
 | `components/pilote/nom-outils.js` | les données sourcées et les fonctions de calcul (aucun nombre écrit à la main ailleurs) |
 | `components/pilote/nom-scenes-a.js`, `-b`, `-c` | les scènes SVG, par parties |
 | `components/pilote/exercices/nom.js` | les gabarits d'exercices (`exercices/modele.js` décrit le format) |

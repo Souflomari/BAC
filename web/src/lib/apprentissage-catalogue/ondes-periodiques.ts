@@ -43,10 +43,10 @@ export const ONDES_PERIODIQUES: CatalogueLecon = {
   lecon: "ondes-periodiques",
   matiere: "physique",
   signature:
-    "sav-test,serre-pari,motif,sinus,frequence,heritage-pari,photo-periodique,crete-pari,lambda-vt,glisse-N,rappel,retard-T,phase-pari,phase-q,strobo-pari,cuve,fente-large-pari,glisse-a,meme-fente-pari,diffractee-pari,montage-us,doc-diffraction,retour,dispersif,bac,bac-ed,bac2-n,bac2-v,bac2-l,q1,q2,q3,fin",
+    "serre-pari,sav-test,motif,sinus,frequence,heritage-pari,photo-periodique,crete-pari,lambda-vt,glisse-N,rappel,retard-T,phase-pari,phase-q,strobo-pari,cuve,fente-large-pari,glisse-a,meme-fente-pari,diffractee-pari,montage-us,doc-diffraction,retour,dispersif,bac,bac-ed,bac2-n,bac2-v,bac2-l,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: C_RETARD_PREC, juste: 0, options: [{ t: "0,30 s", e: "aucune" }, { t: "3,3 s", e: "ondes.retard-relation-fausse" }, { t: "1,2 s", e: "ondes.retard-relation-fausse" }] },
     "serre-pari": { capacites: [], juste: null, options: [{ t: "2,0 m", e: "aucune" }, { t: "1,0 m", e: "aucune" }, { t: "4,0 m", e: "aucune" }] },
+    "sav-test": { capacites: C_RETARD_PREC, juste: 0, options: [{ t: "0,30 s", e: "aucune" }, { t: "3,3 s", e: "ondes.retard-relation-fausse" }, { t: "1,2 s", e: "ondes.retard-relation-fausse" }] },
     motif: { capacites: C_PERIODE, juste: 0, options: [{ t: "0,50 s", e: "aucune" }, { t: "0,20 s", e: "ondes.periode-duree-geste" }, { t: "0,30 s", e: "ondes.periode-duree-geste" }] },
     sinus: { capacites: C_PERIODE, juste: 0, options: [{ t: "(a) et (b)", e: "aucune" }, { t: "(b) seulement", e: "ondes.sinus-periodique" }, { t: "(a), (b) et (c)", e: "ondes.sinus-periodique" }] },
     frequence: { capacites: C_FREQUENCE, juste: 0, options: [{ t: "2,0 Hz", e: "aucune" }, { t: "0,0020 Hz", e: "ondes.mauvaise-conversion" }, { t: "0,50 Hz", e: "ondes.calcul-relations" }] },

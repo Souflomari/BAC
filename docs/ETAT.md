@@ -59,8 +59,10 @@ dit quand une leçon est finie.
 vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le pouce, la courbe tracée au doigt). Faits
 aussi : l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055). La vitrine a été relue par deux relecteurs
 (science, pédagogie) et réorganisée : l'élève y calcule N₀ et l'âge lui-même, la partie « Au bac » suit le sujet 2022 question par
-question, puis pose une question neuve de 2021 sur papier. En cours, une séance par sujet : les leçons hors ligne et les essais sur le
-moteur de Safari (ADR 0056, PR 159) ; l'énigme avant le contrôle des acquis dans les autres leçons ; la vitrine de maths,
+question, puis pose une question neuve de 2021 sur papier. L'énigme passe avant le contrôle des acquis dans toutes les leçons
+(règle B11 du format), sauf `expression-genetique` et `transmission`, dont l'ouverture est à repenser à part, et `derivation`,
+que sa refonte traite. En cours, une séance par sujet : les leçons hors ligne et les essais sur le moteur de Safari (ADR 0056,
+PR 159) ; la vitrine de maths,
 la dérivation ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer) ; puis celle de
 SVT, sans doute le muscle ([idées et sources](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse
 puis le tétanos). Une à la fois. Pour l'ouverture : [le message et ce qu'il faut observer chez les premiers

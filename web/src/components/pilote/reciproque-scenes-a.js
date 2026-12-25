@@ -27,7 +27,7 @@ export function scenesA(ctx, O) {
 const { E, clamp, show, scene, defs } = ctx;
 const { fx, setFx, titre } = O;
 
-/* ---------- 0. ce qu'il faut savoir : résoudre y = ax + b en x ---------- */
+/* ---------- 1. ce qu'il faut savoir : résoudre y = ax + b en x ---------- */
 scene("savoir", {
   p: { q: 0, qr: 0, r1: 0, r2: 0, r3: 0 },
   build(g) {
