@@ -126,7 +126,7 @@ export const CHUTE_VERTICALE: CatalogueLecon = {
       },
     },
     "cv-v2": {
-      capacites: ["pc-pc 1.4.2.1", "pc-sm 1.4.2.1", "pc-pc 1.4.2.3", "pc-sm 1.4.2.3"], niveau: 2, optionsQcm: 3,
+      capacites: ["pc-pc 1.4.2.3", "pc-sm 1.4.2.3", "pc-pc 1.4.2.1", "pc-sm 1.4.2.1"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "v² traité comme v": "cv.v-carre",
         "racine oubliée": "cv.v-carre",
@@ -134,7 +134,7 @@ export const CHUTE_VERTICALE: CatalogueLecon = {
       },
     },
     "cv-idees": {
-      capacites: ["pc-pc 1.4.2.1", "pc-sm 1.4.2.1", "pc-pc 1.4.2.2", "pc-sm 1.4.2.2", "pc-pc 1.4.2.4", "pc-sm 1.4.2.4", "pc-pc 1.4.2.5", "pc-sm 1.4.2.5", "pc-svt 1.4.2.1"], niveau: 1, optionsQcm: 3,
+      capacites: ["pc-pc 1.4.2.5", "pc-sm 1.4.2.5", "pc-pc 1.4.2.1", "pc-sm 1.4.2.1", "pc-pc 1.4.2.2", "pc-sm 1.4.2.2", "pc-pc 1.4.2.4", "pc-sm 1.4.2.4", "pc-svt 1.4.2.1"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "Euler donne la valeur exacte": "cv.euler-exact",
         "la masse change la chute libre": "cv.masse-chute",

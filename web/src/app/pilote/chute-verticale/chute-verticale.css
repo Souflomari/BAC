@@ -10,7 +10,7 @@
 .pilote[data-pilote="chute-verticale"] .apres:empty { display: none; }
 .pilote[data-pilote="chute-verticale"] .apres .small { margin: 0 0 6px; }
 .pilote[data-pilote="chute-verticale"] .cv-cur { display: grid; gap: 8px; }
-.pilote[data-pilote="chute-verticale"] .cv-cur label { display: grid; grid-template-columns: minmax(7.5rem, auto) 1fr minmax(6.5rem, auto); align-items: center; gap: 10px; }
-.pilote[data-pilote="chute-verticale"] .cv-cur input { width: 100%; min-width: 0; height: 44px; accent-color: var(--color-signal); }
-.pilote[data-pilote="chute-verticale"] .cv-cur output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pilote[data-pilote="chute-verticale"] .cv-cur label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; }
+.pilote[data-pilote="chute-verticale"] .cv-cur input { grid-column: 1 / -1; grid-row: 2; width: 100%; min-width: 0; height: 44px; accent-color: var(--color-signal); }
+.pilote[data-pilote="chute-verticale"] .cv-cur output { grid-column: 2; grid-row: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pilote[data-pilote="chute-verticale"] .cv-zone { fill: transparent; touch-action: none; }

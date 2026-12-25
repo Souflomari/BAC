@@ -12,7 +12,7 @@
  */
 import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./chute-verticale-autrement";
-import { outilsScene } from "./radioactivite-outils";
+import { outilsMvt } from "./mouvement-plan-outils";
 import { tenir, traceur } from "./gestes";
 import { scenesA, dessin } from "./chute-verticale-scenes-a";
 import { scenesB } from "./chute-verticale-scenes-b";
@@ -26,7 +26,11 @@ return monterLecon(root, ctx => {
 const {E,scenes,S,RM}=ctx;
 const $=ctx.$;
 const tx=String.raw;
-const O=outilsScene(ctx);
+// la flèche des vecteurs est dessinée (le caractère combinant manque à beaucoup de polices)
+const B=outilsMvt(ctx);
+const O={...B,
+  fx:(p,x,y,s,c,a)=>{const t=B.fx(p,x,y,'',c,a);B.setFx(t,s);return t;},
+  titre:(g,t,s)=>{const T=O.fx(g,500,64,t||'','t-titre s-ink','middle'),S=O.fx(g,500,92,s||'','t-sous','middle');return {set(a,b){B.setFx(T,a||'');B.setFx(S,b||'');}};}};
 const D=dessin(ctx,O);
 
 /* ---------- les nombres écrits ---------- */
@@ -86,14 +90,14 @@ const STEPS=[
     ['seulement à partir du sommet',false,'La force du lancer ne dure pas : la main n’est plus là. En montant, seul le poids agit.','La main touche-t-elle encore la balle pendant la montée ?']]),
     jumelle:J('Un caillou est lancé vers le bas ; on néglige l’air. Il est en chute libre…',[['dès qu’il quitte la main',true,'Seul le poids agit dès que la main l’a lâché.'],['jamais : on l’a poussé',false,'La poussée a cessé quand la main l’a lâché.'],['quand il va assez vite',false,'La vitesse ne compte pas : seul le bilan des forces compte.']])}},
 {cle:'ed-libre',beat:2,scene:'chute',set:C({tit:'Projeter sur (O*z*)',sub:'système {balle}, axe vers le haut',t:.3,fP:1,ax:1}),sujet:'projeter la deuxième loi de Newton',
-  text:['Système {balle}, référentiel terrestre supposé galiléen. La deuxième loi de Newton : <i>P⃗</i> = <i>m a⃗</i>.',{t:'En projection sur (O<i>z</i>), dirigé vers le haut…',fort:true}],
+  text:['Système {balle}, référentiel terrestre supposé galiléen. La deuxième loi de Newton : <i>P⃗</i> = <i>m</i> <i>a⃗</i>.',{t:'En projection sur (O<i>z</i>), dirigé vers le haut…',fort:true}],
   verifie:{...VF([
     ['d<i>v<sub>z</sub></i>/d<i>t</i> = −<i>g</i>',true,'Oui : le poids est dirigé vers le bas, donc sa composante est −<i>m g</i>, et <i>m</i> se simplifie.'],
     ['d<i>v<sub>z</sub></i>/d<i>t</i> = <i>g</i>',false,'Le signe suit l’axe : le poids pointe vers le bas, l’axe vers le haut.','Dans quel sens pointe le poids, et dans quel sens va l’axe ?'],
     ['d<i>v<sub>z</sub></i>/d<i>t</i> = −<i>m g</i>',false,'<i>m g</i> est une force, pas une accélération : la masse de gauche la simplifie.','Vérifie les unités : <i>m g</i> est en newtons. Qu’y a-t-il de l’autre côté de l’égalité ?']]),
     jumelle:J('Même balle, mais l’axe (Oz) est dirigé vers le bas. En projection…',[['d<i>v<sub>z</sub></i>/d<i>t</i> = <i>g</i>',true,'Le poids et l’axe ont le même sens.'],['d<i>v<sub>z</sub></i>/d<i>t</i> = −<i>g</i>',false,'Ici l’axe et le poids ont le même sens.'],['d<i>v<sub>z</sub></i>/d<i>t</i> = <i>m g</i>',false,'La masse se simplifie.']]),
     apres:{html:'<p class="small">La masse s’est simplifiée : c’est le marteau et la plume.</p>'}}},
-{cle:'horaires',beat:2,scene:'chute',set:C({tit:'Les équations horaires',sub:'*v_{z}* = −*g t* + *v*_{0}',t:.3,ax:1,gr:1}),sujet:'la primitive de −g t + v₀',
+{cle:'horaires',beat:2,scene:'chute',set:C({tit:'Les équations horaires',sub:'*v*_{z} = −*g t* + *v*_{0}',t:.3,ax:1,gr:1}),sujet:'la primitive de −g t + v₀',
   text:[`On a ${vz} = −<i>g t</i> + <i>v</i><sub>0</sub>, et <i>z</i>(0) = <i>z</i><sub>0</sub>. On cherche la fonction dont la dérivée est ${vz}.`,{t:'<i>z</i>(<i>t</i>) = ?',fort:true}],
   verifie:{...VF([
     ['−½ <i>g t</i><sup>2</sup> + <i>v</i><sub>0</sub> <i>t</i> + <i>z</i><sub>0</sub>',true,'Oui : en dérivant, on retrouve −<i>g t</i> + <i>v</i><sub>0</sub>.'],
@@ -109,7 +113,7 @@ const STEPS=[
     ['dirigée vers le bas','Oui : seul le poids agit, au sommet comme ailleurs.',1]]),
     apres:{html:'<p class="small">Si l’accélération était nulle au sommet, avec une vitesse nulle, la balle resterait en l’air.</p>'}}},
 {cle:'hauteur',beat:2,scene:'chute',set:C({tit:'La hauteur du sommet',sub:'lancée de *z*_{0} = 0',T:T_SOMMET}),sujet:'la hauteur maximale',
-  text:['Sans regarder les étapes d’avant : la balle est lancée vers le haut depuis <i>z</i><sub>0</sub> = 0.',`Sa vitesse de départ est ${n(V0,1)} ${u1}. <i>g</i> = ${G} ${u2}.`,{t:'Hauteur du sommet :',fort:true}],
+  text:['Sans regarder les étapes d’avant : la balle est lancée vers le haut depuis <i>z</i><sub>0</sub> = 0.',`Sa vitesse de départ est ${n(V0,0)},0 ${u1}. <i>g</i> = ${G} ${u2}.`,{t:'Hauteur du sommet :',fort:true}],
   verifie:{reveal:[{p:{u:1},d:1400}],...VF([
     [`${n(H_SOMMET,1)} m`,true,'Oui : <i>v<sub>z</sub></i> = 0 à la date 0,80 s, puis on calcule <i>z</i>.'],
     [`${n(2*H_SOMMET,1)} m`,false,'Il manque le ½ devant <i>g t</i><sup>2</sup>.','Réécris <i>z</i>(<i>t</i>) : quel facteur est devant <i>g t</i><sup>2</sup> ?'],
@@ -149,7 +153,7 @@ const STEPS=[
 {cle:'trace',beat:3,scene:'courbe',set:{jeu:'trace',tit:'Une bille dans l’huile',sub:'on la lâche sans vitesse',real:0},ctl:'trace',needLabel:'Trace d’abord',
   text:['Changeons de monde : la bille tombe dans un [[fluide]]. Voici sa vitesse à la date 0 : nulle.','Trace au doigt comment elle évolue ensuite, à ton avis.'],
   html:()=>'<p class="small">Programme PC et SM seulement, hors examen SVT (pour aller plus loin). <button type="button" class="cv-saut" data-aller="fin">Série SVT : passer à la fin →</button></p>'},
-{cle:'fleches-pari',beat:3,scene:'chute',set:F({tit:'La bille et ses flèches',sub:'*f⃗* s’oppose à *v⃗*',gr:0,fP:1,ff:1,fv:0,t:0}),sujet:'le frottement grandit, l’accélération diminue',
+{cle:'fleches-pari',beat:3,scene:'chute',set:F({tit:'La bille et ses flèches',sub:'*f⃗* s’oppose à *v⃗*',gr:0,fP:1,ff:1,fv:0,t:.03}),sujet:'le frottement grandit, l’accélération diminue',
   text:['Une bille lâchée dans un fluide. La force de [[frottement|frottement]] <i>f⃗</i> s’oppose à la vitesse et grandit avec elle.',{t:'Pendant qu’elle prend de la vitesse, son accélération…',fort:true}],
   pari:{reveal:[{p:{t:.18,fv:1,fa:1},d:2200}],...BET([
     ['augmente aussi','La vitesse augmente, mais <i>f⃗</i> aussi : la somme des forces diminue, donc l’accélération diminue.'],
@@ -270,9 +274,9 @@ const STEPS=[
     ['<i>v</i> + <i>a</i>',false,'<i>a</i> est en m·s<sup>−2</sup> : ce n’est pas une vitesse. Il faut la multiplier par Δ<i>t</i>.','Vérifie les unités : <i>a</i> peut-elle s’ajouter à <i>v</i> ?'],
     ['<i>a</i> Δ<i>t</i>',false,'C’est la vitesse gagnée ; on l’ajoute à celle qu’on avait.','La vitesse repart-elle de zéro à chaque pas ?']]),
     apres:{html:'<p class="small">La méthode porte le nom d’Euler. Dans la leçon sur le condensateur, tu avançais déjà ainsi.</p>'}}},
-{cle:'euler-a',beat:5,scene:'note',set:{c:'euler1'},sujet:'recalculer a à chaque ligne',
+{cle:'euler-a',beat:5,scene:'note',set:{c:'euler1',n:0},sujet:'recalculer a à chaque ligne',
   text:['Notre bille : d<i>v</i>/d<i>t</i> = 10 − 5<i>v</i>, pas de 0,05 s.',`Ligne 1 : <i>v</i> = ${n(EULER[1].v,2)}0 ${u1}.`,{t:`<i>a</i><sub>1</sub> = ?`,fort:true}],
-  verifie:{...VF([
+  verifie:{reveal:[{p:{n:1},d:700}],...VF([
     [`${n(EULER[1].a,1)} ${u2}`,true,'Oui : 10 − 5 × 0,50.'],
     [`${n(EULER[0].a,0)} ${u2}`,false,'Tu as gardé <i>a</i><sub>0</sub> : <i>a</i> se recalcule avec la nouvelle vitesse.','De quoi dépend <i>a</i> dans l’équation ?'],
     [`2,5 ${u2}`,false,'Il manque le terme constant, 10.','Écris l’équation en entier, avec les deux termes.']]),
@@ -309,7 +313,7 @@ const STEPS=[
     [`${G},0 ${u2}`,false,'<i>g</i> serait l’accélération sans poussée d’Archimède : ici la pente de (T) est plus petite.','Calcule la pente de (T) : de combien la vitesse monte-t-elle par seconde ?'],
     [`0,070 ${u2}`,false,'Tu as multiplié : une pente est un quotient, variation de <i>v</i> sur durée.','Quelle unité a <i>v</i> × <i>t</i> ? Est-ce une accélération ?']]),
     apres:{html:`<p class="small">On lit aussi <i>v</i><sub>ℓ</sub> = ${n(BAC24.vl,2)}0 ${u1} et τ = ${n(BAC24.tau,2)}0 s. <i>a</i><sub>0</sub> = <i>v</i><sub>ℓ</sub>/τ.</p>`}}},
-{cle:'bac24-mu',beat:6,scene:'courbe',tag:'PC 2024 · session normale',set:{jeu:'bac24',tit:'Sujet PC 2024, question 3',sub:`τ = ${n(BAC24.tau,2)}0 s ; *m_{B}* = 5,0 g`},sujet:'μ = m_B/τ',
+{cle:'bac24-mu',beat:6,scene:'courbe',tag:'PC 2024 · session normale',set:{jeu:'bac24',tit:'Sujet PC 2024, question 3',sub:`τ = ${n(BAC24.tau,2)}0 s ; *m*_{B} = 5,0 g`},sujet:'μ = m_B/τ',
   text:['« 3. Déduire la valeur de μ et celle de ρ<sub>L</sub>. » D’abord μ.',{t:'μ = ?',fort:true}],
   verifie:{...VF([
     [`${sc(BAC24.mu,1)} kg·s<sup>−1</sup>`,true,'Oui : μ = <i>m</i><sub>B</sub>/τ, la masse en kilogrammes.'],
@@ -321,22 +325,21 @@ const STEPS=[
     [`${sc(BAC24.rhoL,2)} kg·m<sup>−3</sup>`,true,'Oui : ρ<sub>L</sub> = ρ<sub>B</sub> (1 − <i>a</i><sub>0</sub>/<i>g</i>).'],
     [`${sc(BAC24.rhoB*BAC24.a0/G,2)} kg·m<sup>−3</sup>`,false,'Le « 1 − » a disparu : c’est <i>a</i><sub>0</sub>/<i>g</i> = 1 − ρ<sub>L</sub>/ρ<sub>B</sub>.','Isole ρ<sub>L</sub> sans oublier le 1.'],
     [`${sc(BAC24.rhoB*G/BAC24.a0,2)} kg·m<sup>−3</sup>`,false,'Le rapport est inversé : un liquide moins dense que la bille.','Une bille qui coule a-t-elle un liquide plus dense ?']])}},
-{cle:'bac18-a',beat:6,scene:'note',tag:'PC 2018 · session normale',set:{c:'pc18'},sujet:'calculer a₃ dans le tableau',
+{cle:'bac18-a',beat:6,scene:'note',tag:'PC 2018 · session normale',set:{c:'pc18',n:0},sujet:'calculer a₃ dans le tableau',
   text:['« En utilisant la méthode d’Euler et les données du tableau suivant, calculer la valeur approchée de a<sub>3</sub> et celle de v<sub>4</sub>. »',{t:'D’abord : <i>a</i><sub>3</sub> = ?',fort:true}],
-  verifie:{...VF([
+  verifie:{reveal:[{p:{n:1},d:700}],...VF([
     [`${n(BAC18.a3,2)} ${u2}`,true,'Oui : 9,26 − 18,52 × 0,126.'],
     [`${n(BAC18.A,2)} ${u2}`,false,'C’est la valeur de <i>a</i> à <i>v</i> = 0 : ici la vitesse vaut 0,126.','De quelle vitesse dépend <i>a</i><sub>3</sub> ?'],
     [`${n(BAC18.B*BAC18.v3,2)} ${u2}`,false,'Il manque le terme constant : <i>a</i> = 9,26 − 18,52 <i>v</i>.','Écris l’équation numérique en entier.']])}},
-{cle:'bac18-v',beat:6,scene:'note',tag:'PC 2018 · session normale',set:{c:'pc18b'},sujet:'calculer v₄ avec le pas du tableau',
+{cle:'bac18-v',beat:6,scene:'note',tag:'PC 2018 · session normale',set:{c:'pc18b',n:0},sujet:'calculer v₄ avec le pas du tableau',
   text:['Le pas de calcul se lit dans le tableau.',{t:'<i>v</i><sub>4</sub> = ?',fort:true}],
-  verifie:{...VF([
+  verifie:{reveal:[{p:{n:1},d:700}],...VF([
     [`${n(BAC18.v4,3)} ${u1}`,true,'Oui : 0,126 + 6,93 × 0,005.'],
     [`${n(BAC18.v3+BAC18.a3,2)} ${u1}`,false,'Il manque Δ<i>t</i>, ici 0,005 s.','Que multiplie-t-on par <i>a</i><sub>3</sub> ?'],
     [`${n(BAC18.a3*BAC18.dt,3)} ${u1}`,false,'C’est la vitesse gagnée : ajoute-la à 0,126.','La vitesse repart-elle de zéro ?']]),
     apres:{html:`<p class="small">Le pas : ${n(BAC18.dt,3)} s. La ligne suivante, ${n(BAC18.v5,3)}, confirme.</p>`}}},
 {cle:'bac23-euler',beat:6,scene:'note',tag:'PC 2023 · session normale',set:{c:'pc23e'},sujet:'Euler à l’envers',
-  text:['Balle de 80 g, axe vers le haut, <i>f⃗</i> = −λ<i>v⃗</i>. L’équation : d<i>v<sub>z</sub></i>/d<i>t</i> = −<i>g</i> − <i>v<sub>z</sub></i>/τ, avec τ = <i>m</i>/λ.',`« l’accélération à l’instant t<sub>i−1</sub> est a<sub>i−1</sub> = 5 m.s⁻² »`,{t:'<i>v<sub>z</sub></i>(t<sub>i−1</sub>) = ?',fort:true}],
-  deriv:[{tex:tx`\tau=\dfrac{m}{\lambda}=\dfrac{0{,}080}{0{,}12}=0{,}667\ \mathrm{s}`,alt:'τ = m/λ = 0,080/0,12 = 0,667 s',r:'La masse en kilogrammes.'}],
+  text:[`Balle de 80 g, axe vers le haut, <i>f⃗</i> = −λ<i>v⃗</i>. L’équation : d<i>v<sub>z</sub></i>/d<i>t</i> = −<i>g</i> − <i>v<sub>z</sub></i>/τ, avec τ = <i>m</i>/λ = ${n(BAC23.tau,3)} s.`,`« l’accélération à l’instant t<sub>i−1</sub> est a<sub>i−1</sub> = 5 m.s⁻² »`,{t:'<i>v<sub>z</sub></i>(t<sub>i−1</sub>) = ?',fort:true}],
   verifie:{...VF([
     [`−${n(-BAC23.vavant,0)} ${u1}`,true,'Oui : <i>v<sub>z</sub></i> = −(<i>a</i> + <i>g</i>) τ.'],
     [`−${n(BAC23.a*BAC23.tau,1)} ${u1}`,false,'<i>g</i> est resté de côté : <i>a</i> = −<i>g</i> − <i>v<sub>z</sub></i>/τ.','Reporte les deux termes de droite de l’équation.'],
@@ -363,6 +366,16 @@ const STEPS=[
 {cle:'fin',beat:7,scene:'end',set:{n:0},seq:[{p:{n:7},d:2400,w:200}],
   text:['Fin de la leçon. Sept idées à garder, et tes résultats.'],html:()=>profileHTML()},
 ];
+
+/* ---------- les vecteurs du panneau, composés par KaTeX ---------- */
+const vec=s=>typeof s==='string'?s.replace(/<i>([A-Za-z])⃗<\/i>(?:<sub>([^<]*)<\/sub>)?/g,(m,l,ind)=>`<span class="m" data-tex="\\vec{${l}}${ind?`_{${ind}}`:''}">${l}⃗${ind?`<sub>${ind}</sub>`:''}</span>`):s;
+const vecP=P=>{if(!P)return;P.opts.forEach(o=>{o.t=vec(o.t);o.fb=vec(o.fb);o.indice=vec(o.indice);});if(P.apres&&P.apres.html)P.apres.html=vec(P.apres.html);};
+STEPS.forEach(st=>{
+  const T=st.text;
+  if(typeof T==='function')st.text=()=>[].concat(T()).map(x=>typeof x==='string'?vec(x):{...x,t:vec(x.t)});
+  else st.text=[].concat(T).map(x=>typeof x==='string'?vec(x):{...x,t:vec(x.t)});
+  vecP(st.pari);vecP(st.verifie);
+});
 
 /* ---------- les gestes ---------- */
 let geste=null;

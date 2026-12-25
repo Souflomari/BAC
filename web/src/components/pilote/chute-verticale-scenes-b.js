@@ -17,9 +17,9 @@ export function scenesB(ctx, O, D) {
     entree: { x: [0, T_COURBE, 0.2], y: [0, 5, 1], xl: "*t* (s)", yl: "*v* (m·s^{−1})" },
     reglage: { x: [0, 2, 0.2], y: [0, 10, 1], xl: "*t* (s)", yl: "*v* (m·s^{−1})", dx: 5, dy: 2 },
     euler: { x: [0, 0.4, 0.05], y: [0, 2, 0.5], xl: "*t* (s)", yl: "*v* (m·s^{−1})", dx: 2 },
-    vz: { x: [0, 1.6, 0.4], y: [-8, 8, 4], xl: "*t* (s)", yl: "*v_{z}* (m·s^{−1})", dx: 1 },
+    vz: { x: [0, 1.6, 0.4], y: [-8, 8, 4], xl: "*t* (s)", yl: "*v*_{z} (m·s^{−1})", dx: 1 },
     bac21: { x: [0, 3.5, 0.5], y: [0, 35, 5], xl: "*t* (s)", yl: "*v* (m·s^{−1})" },
-    bac24: { x: [0, 0.6, 0.05], y: [0, 0.8, 0.1], xl: "*t* (s)", yl: "*v_{z}* (m·s^{−1})", dx: 2 },
+    bac24: { x: [0, 0.6, 0.05], y: [0, 0.8, 0.1], xl: "*t* (s)", yl: "*v*_{z} (m·s^{−1})", dx: 2 },
   };
 
   scene("courbe", {
@@ -79,7 +79,7 @@ export function scenesB(ctx, O, D) {
         if (vl <= J.y[1]) pal = trace(() => vl, 0, xmax, X, Y, 2);
         lab(this.l1, X(xmax), 624 + 62, "", "end");
         const f = (v) => v.toFixed(v < 1 ? 2 : 1).replace(".", ",");
-        setFx(this.lect, `*v*_{ℓ} = ${f(vl)} m·s^{−1}   τ = ${ta.toFixed(2).replace(".", ",")} s`);
+        setFx(this.lect, `*v*_{ℓ} = ${f(vl)} m·s^{−1} ; τ = ${ta.toFixed(2).replace(".", ",")} s`);
       }
       this.lect.style.opacity = j === "reglage" ? 1 : 0;
       if (j === "euler") {
@@ -89,7 +89,7 @@ export function scenesB(ctx, O, D) {
         for (let i = 1; i <= N; i++) d += `L${X(L[i].t).toFixed(1)} ${Y(L[i].v).toFixed(1)}`;
         c2 = N > 0 ? d : "";
         for (let i = 0; i <= N; i++) E("circle", { cx: X(L[i].t), cy: Y(L[i].v), r: 8, class: "s-ink" }, this.pts);
-        if (ex) { lab(this.l1, X(xmax), Y(vF(xmax, BILLE)) + 42, "valeur exacte", "end"); lab(this.l2, 190, 190, "points : Euler", "start"); }
+        if (ex) { lab(this.l1, X(xmax), Y(vF(xmax, BILLE)) + 74, "valeur exacte", "end"); lab(this.l2, 190, 190, "points : Euler", "start"); }
       }
       if (j === "vz") {
         c1 = `M${X(0)} ${Y(V0)}L${X(1.6)} ${Y(V0 - G * 1.6)}`;

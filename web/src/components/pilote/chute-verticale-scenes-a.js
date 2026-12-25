@@ -125,8 +125,10 @@ export function scenesA(ctx, O, D, FIN) {
       /* la seconde bille */
       this.b2 = E("g", {}, C);
       this.tube2 = E("rect", { x: 270, y: 140, width: 130, height: 520, rx: 8, class: "nofill k-dim", "stroke-width": 3 }, this.b2);
+      const liq2 = E("rect", { x: 205, y: 170, width: 130, height: 490, rx: 6, class: "s-dim" }, this.b2);
+      liq2.style.opacity = 0.13;
       this.balle2 = E("g", {}, this.b2); cercle(this.balle2, 22, "s-a", 0);
-      fx(this.b2, 175, 690, "masse *m*", "t-lab s-ink", "middle"); fx(this.b2, 335, 690, "masse 2*m*", "t-lab s-ink", "middle");
+      fx(this.b2, 120, 690, "masse *m*", "t-lab s-ink", "middle"); fx(this.b2, 270, 690, "masse 2*m*", "t-lab s-ink", "middle");
       /* la courbe liée */
       this.gr = E("g", {}, g); this.rep = E("g", {}, this.gr);
       this.mine = E("path", { class: "nofill k-a", "stroke-width": 3.5, "stroke-linejoin": "round" }, this.gr);
@@ -147,7 +149,7 @@ export function scenesA(ctx, O, D, FIN) {
         return;
       }
       const fluide = jeu === "fluide", balle = jeu === "balle";
-      const cx = gr ? (p.deux > 0.5 ? 120 : 190) : 500;
+      const cx = p.deux > 0.5 ? 120 : gr ? 190 : 500;
       const t = Math.max(0, p.t + lin(p.u) * p.T);
       const o = { m: p.m, k: p.k, q: p.q, v0: p.v0 };
       const tmax = balle ? T_VOL : T_COURBE;
@@ -162,7 +164,6 @@ export function scenesA(ctx, O, D, FIN) {
       const bx = p.deux > 0.5 ? 120 : cx;
       if (p.deux > 0.5) { place(this.balle, 120, y); this.tube2.setAttribute("x", 205); place(this.balle2, 270, Math.min(600, 215 + zF(t, { ...BILLE, m: 2 * BILLE.m }) * s)); }
       show(this.b2, p.deux);
-      this.b2.children[2].setAttribute("x", 120); this.b2.children[3].setAttribute("x", 270);
       /* l'axe */
       show(this.axeG, p.ax);
       const axx = cx - (gr ? 135 : 170);
@@ -170,7 +171,7 @@ export function scenesA(ctx, O, D, FIN) {
       else { this.axe.set(axx, 190, axx, 620); this.axeL.setAttribute("y", 654); this.axeO.setAttribute("y", 176); }
       this.axeL.setAttribute("x", axx); this.axeO.setAttribute("x", axx);
       /* les flèches : une échelle par grandeur */
-      const F = 200; // px par newton
+      const F = 240; // px par newton
       const v = balle ? vLibre(Math.min(t, tmax)) : vF(t, o); // vers le haut pour la balle, vers le bas dans le fluide
       const P = p.m * G * F, f = p.k * v * F, A = p.q * P;
       const up = (fl, lab, L, dx, on, sens = -1, lx = 14) => {
@@ -180,7 +181,7 @@ export function scenesA(ctx, O, D, FIN) {
       };
       up(this.fP, this.lP, P, 0, p.fP, 1);
       up(this.ff, this.lf, Math.abs(f), p.q > 0 && p.fA > 0 ? -12 : 0, p.ff, v >= 0 ? -1 : 1, p.q > 0 && p.fA > 0 ? -40 : 14);
-      up(this.fA, this.lA, A, 12, p.fA, -1);
+      up(this.fA, this.lA, A, 12, p.fA, -1, 30);
       /* la vitesse, à gauche de l'objet ; l'accélération, à droite */
       const down = balle ? (v > 0 ? -1 : 1) : (v >= 0 ? 1 : -1), Lv = Math.abs(v) * (balle ? 16 : 36);
       this.fv.set(bx - 44, y, bx - 44, y + down * Lv, p.fv);
@@ -196,7 +197,7 @@ export function scenesA(ctx, O, D, FIN) {
       if (key !== this.key) {
         this.key = key;
         this.R = vz
-          ? repere(this.rep, { boite: [470, 180, 930, 590], x: [0, 1.6, 0.4], y: [-8, 8, 4], xl: "*t* (s)", yl: "*v_{z}* (m·s^{−1})", dx: 1 })
+          ? repere(this.rep, { boite: [470, 180, 930, 590], x: [0, 1.6, 0.4], y: [-8, 8, 4], xl: "*t* (s)", yl: "*v*_{z} (m·s^{−1})", dx: 1 })
           : repere(this.rep, { boite: [450, 180, 930, 590], x: [0, T_COURBE, 0.2], y: [0, p.ymax, p.ymax > 3 ? 1 : 0.5], xl: "*t* (s)", yl: "*v* (m·s^{−1})" });
       }
       const { X, Y } = this.R;
@@ -215,20 +216,21 @@ export function scenesA(ctx, O, D, FIN) {
   /* ---------- les cartes : ce qu'on écrit ---------- */
   const carte = (t, s, L) => ({ t, s, L });
   const nb = (v, d = 2) => String(Number(v.toFixed(d))).replace(".", ",").replace("-", "−");
+  const T_T = ["*t* (s)", "*v* (m·s^{−1})", "*a* (m·s^{−2})"];
   const CARTES = {
     chariot: carte("Ce qu’il faut savoir", "le mouvement à accélération constante", [["*v* = *a t* + *v*_{0}"], ["*x* = ½ *a t*^{2} + *v*_{0} *t* + *x*_{0}"], ["Ici : *v*_{0} = 3,0 m·s^{−1}"], ["*a* = 2,0 m·s^{−2}"]]),
-    copie: carte("La copie d’un élève", "même lancer, axe (O*z*) vers le bas", [["1.  J’oriente (O*z*) vers le bas."], ["2.  *P⃗* = *m a⃗*, donc *a_{z}* = *g*."], ["3.  La balle part vers le haut : *v*_{0*z*} = +8."], ["4.  Donc *v_{z}*(*t*) = 10 *t* + 8."]]),
+    copie: carte("La copie d’un élève", "même lancer, axe (O*z*) vers le bas", [["1.  J’oriente (O*z*) vers le bas."], ["2.  *P⃗* = *m a⃗*, donc *a*_{z} = *g*."], ["3.  La balle part vers le haut : *v*_{0z} = +8."], ["4.  Donc *v*_{z}(*t*) = 10 *t* + 8."]]),
     pc21: carte("Sujet PC 2021", "parachutiste, phase 1 (figure 2)", [["*v* en fonction de *t* : une droite"], ["points (1 s ; 10 m·s^{−1}), (2 s ; 20)"], ["et (3 s ; 30 m·s^{−1})"]]),
-    pc23: carte("Sujet PC 2023", "balle lancée de O, vers le haut", [["*V*_{0} = 12 m·s^{−1}, chute libre"], ["axe (O*z*) vers le haut"], ["*v_{z}* = −10 *t* + 12"], ["*z* = −5 *t*^{2} + 12 *t*"], [`hauteur maximale : *h* = ${nb(BAC23.h, 1)} m`]]),
+    pc23: carte("Sujet PC 2023", "balle lancée de O, vers le haut", [["*V*_{0} = 12 m·s^{−1}, chute libre"], ["axe (O*z*) vers le haut"], ["*v*_{z} = −10 *t* + 12"], ["*z* = −5 *t*^{2} + 12 *t*"], [`hauteur maximale : *h* = ${nb(BAC23.h, 1)} m`]]),
     modele: carte("Deux modèles de frottement", "*f⃗* est opposée à *v⃗*", [["faible vitesse :   *f* = *k v*"], ["vitesse plus grande :   *f* = *k v*^{2}"]]),
-    experience: carte("Ton ami et toi", "quel modèle : *f* = *k v* ou *f* = *k v*^{2} ?", [["Une bille de la taille choisie,"], ["un fluide, un chronomètre,"], ["et d’autres billes de même taille,"], ["plus lourdes."]]),
-    euler1: carte("dv/dt = 10 − 5 *v*", "pas de calcul Δ*t* = 0,05 s", [["*t* (s)        *v*         *a*"], ["0              0         10"], [`0,05       ${nb(EULER[1].v)}       *a*_{1} = ?`]]),
-    euler2: carte("dv/dt = 10 − 5 *v*", "pas de calcul Δ*t* = 0,05 s", [["*t* (s)        *v*         *a*"], ["0              0         10"], [`0,05       ${nb(EULER[1].v)}       ${nb(EULER[1].a)}`], ["0,10       *v*_{2} = ?"], [`0,15       ${nb(EULER[3].v, 2)}       ${nb(EULER[3].a, 2)}`, 1], [`0,20       ${nb(EULER[4].v, 2)}       ${nb(EULER[4].a, 2)}`, 1]]),
-    pc24: carte("Sujet PC 2024", "bille dans un liquide (L)", [["poids, frottement *f⃗* = −μ *v⃗*,"], ["poussée d’Archimède"], ["on la lâche sans vitesse, axe vers le bas"], ["*g* = 10 m·s^{−2} ; *m_{B}* = 5,0 g"], ["ρ_{B} = 5,526 × 10^{3} kg·m^{−3}"]]),
-    pc18: carte("Sujet PC 2018", "dv_{G}/dt = 9,26 − 18,52 *v*_{G}", [["*t* (s)        *v*          *a*"], [`0,015      ${nb(BAC18.v3, 3)}       *a*_{3}`], ["0,020      *v*_{4}          6,28"], [`0,025      ${nb(BAC18.v5, 3)}       5,70`]]),
-    pc18b: carte("Sujet PC 2018", "dv_{G}/dt = 9,26 − 18,52 *v*_{G}", [["*t* (s)        *v*          *a*"], [`0,015      ${nb(BAC18.v3, 3)}       ${nb(BAC18.a3)}`], ["0,020      *v*_{4} = ?      6,28"], [`0,025      ${nb(BAC18.v5, 3)}       5,70`]]),
+    experience: carte("Ton ami et toi", "quel modèle : *f* = *k v* ou *f* = *k v*^{2} ?", [["Au laboratoire :"], ["un long tube d’huile, un chronomètre,"], ["des billes d’acier, une balance."]]),
+    euler1: carte("d*v*/d*t* = 10 − 5 *v*", "pas de calcul Δ*t* = 0,05 s", [[T_T], [["0", "0", "10"]], [["0,05", nb(EULER[1].v), ["*a*_{1} = ?", nb(EULER[1].a)]]]]),
+    euler2: carte("d*v*/d*t* = 10 − 5 *v*", "pas de calcul Δ*t* = 0,05 s", [[T_T], [["0", "0", "10"]], [["0,05", nb(EULER[1].v), nb(EULER[1].a)]], [["0,10", ["*v*_{2} = ?", nb(EULER[2].v)], ""]], [["0,15", nb(EULER[3].v), nb(EULER[3].a)], 1], [["0,20", nb(EULER[4].v), nb(EULER[4].a)], 1]]),
+    pc24: carte("Sujet PC 2024", "bille dans un liquide (L)", [["poids, frottement *f⃗* = −μ *v⃗*,"], ["poussée d’Archimède"], ["on la lâche sans vitesse, axe vers le bas"], ["*g* = 10 m·s^{−2} ; *m*_{B} = 5,0 g"], ["ρ_{B} = 5,526 × 10^{3} kg·m^{−3}"]]),
+    pc18: carte("Sujet PC 2018", "d*v*_{G}/d*t* = 9,26 − 18,52 *v*_{G}", [[T_T], [["0,015", nb(BAC18.v3, 3), ["*a*_{3}", nb(BAC18.a3)]]], [["0,020", "*v*_{4}", "6,28"]], [["0,025", nb(BAC18.v5, 3), "5,70"]]]),
+    pc18b: carte("Sujet PC 2018", "d*v*_{G}/d*t* = 9,26 − 18,52 *v*_{G}", [[T_T], [["0,015", nb(BAC18.v3, 3), nb(BAC18.a3)]], [["0,020", ["*v*_{4} = ?", nb(BAC18.v4, 3)], "6,28"]], [["0,025", nb(BAC18.v5, 3), "5,70"]]]),
     pc23e: carte("Sujet PC 2023, partie 2", "axe (O*z*) vers le haut", [["*f⃗* = −λ *v⃗* ; λ = 0,12 S.I."], ["*m* = 80 g ; *g* = 10 m·s^{−2}"], ["*a*_{i−1} = 5 m·s^{−2}"], ["pas de calcul Δ*t* = 66 ms"]]),
-    pc22: carte("Sujet PC 2022", "bille d’acier dans l’huile de ricin", [["dv/dt + *v*/τ = *g*(1 − ρ_{r}/ρ_{a})"], ["lu à la question 3 :"], [`τ = ${nb(BAC22.tau, 3)} s ; *V*_{ℓ} = ${nb(BAC22.vl, 3)} m·s^{−1}`], ["ρ_{a} = 7,8 g·cm^{−3} ; *g* = 10 m·s^{−2}"]]),
+    pc22: carte("Sujet PC 2022", "bille d’acier dans l’huile de ricin", [["dv/dt + *v*/τ = *g*(1 − ρ_{r}/ρ_{a})"], ["lu à la question 3 :"], [`τ = ${BAC22.tau.toFixed(2).replace(".", ",")} s ; *V*_{ℓ} = ${BAC22.vl.toFixed(2).replace(".", ",")} m·s^{−1}`], ["ρ_{a} = 7,8 g·cm^{−3} ; *g* = 10 m·s^{−2}"]]),
   };
   scene("note", {
     p: { c: "chariot", n: 0, hl: 0 },
@@ -241,11 +243,21 @@ export function scenesA(ctx, O, D, FIN) {
       const c = CARTES[this.p.c];
       this.ti.set(c.t, c.s);
       if (this.cle !== this.p.c) {
-        this.cle = this.p.c; this.z.textContent = "";
-        const h = Math.min(90, 440 / c.L.length), y0 = 390 - (h * (c.L.length - 1)) / 2;
-        this.lig = c.L.map(([s, r], i) => { const gg = E("g", {}, this.z); fx(gg, 500, y0 + i * h, s, "t-cle s-ink", "middle"); return [gg, r || 0]; });
+        this.cle = this.p.c; this.z.textContent = ""; this.echange = [];
+        const h = Math.min(62, 440 / c.L.length), y0 = 320 - (h * (c.L.length - 1)) / 2;
+        this.lig = c.L.map(([s, r], i) => {
+          const gg = E("g", {}, this.z), y = y0 + i * h;
+          /* une case [avant, après] : la réponse prend la place du « ? » à la révélation */
+          if (Array.isArray(s)) s.forEach((v, j) => (Array.isArray(v) ? v : [v]).forEach((w, k) => {
+            const el = fx(gg, 260 + 240 * j, y, w, "t-cle s-ink", "middle");
+            if (Array.isArray(v)) this.echange.push([el, k]);
+          }));
+          else fx(gg, 500, y, s, "t-cle s-ink", "middle");
+          return [gg, r || 0];
+        });
       }
       this.lig.forEach(([gg, r]) => show(gg, r === 0 ? 1 : clamp(this.p.n - r + 1, 0, 1)));
+      this.echange.forEach(([el, k]) => show(el, (this.p.n > 0.5) === (k === 1) ? 1 : 0));
     },
   });
 
@@ -254,7 +266,7 @@ export function scenesA(ctx, O, D, FIN) {
     p: { n: 0 },
     build(g) {
       titre(g, "Ce que tu as compris", "");
-      this.items = FIN.map((l, i) => { const gg = E("g", {}, g); fx(gg, 90, 175 + i * 74, `${i + 1}.  ${l}`, "t-cle s-ink"); return gg; });
+      this.items = FIN.map((l, i) => { const gg = E("g", {}, g); fx(gg, 500, 175 + i * 74, `${i + 1}.  ${l}`, "t-cle s-ink", "middle"); return gg; });
     },
     render() { const n = this.p.n; this.items.forEach((x, i) => show(x, clamp(n - i, 0, 1))); },
   });
