@@ -120,7 +120,7 @@ d'une animation : chaque `reveal` a sa version « la flèche paraît » ou « le
 | 20 | `lire-schema` Q | ⊖ Fe / Fe²⁺ // Cu²⁺ / Cu ⊕. « Quand la pile débite, la lame qui maigrit est… » | ✓ « celle de fer » · ✗ « celle de cuivre » (POL) · ✗ « l'une et l'autre » (+4) |
 | 21 | `rappel` V, pause | Dans une pile nickel-cuivre, la lame de nickel perd de la masse. « La borne + est… » | ✓ la lame de cuivre · ✗ la lame de nickel (POL) · ✗ « impossible à dire sans K » (+5). **Position : 21/38, 55 %** |
 | | **6. Compter les électrons** | | |
-| 22 | `charge` D, **nombre** | Une mole d'électrons porte F = 9,65·10⁴ C, donc Q = I·Δt = n(e⁻)·F. La pile débite 50 mA pendant 1 h. | n(e⁻) = 1,9·10⁻³ mol. Erreurs nommées : minutes, heures, mA, F oublié |
+| 22 | `charge` D, **nombre** | Une mole d'électrons porte F = 9,65·10⁴ C, donc Q = I·Δt = n(e⁻)·F. La pile débite 50 mA pendant 1 h. | n(e⁻) = 1,865·10⁻³ mol. Erreurs nommées : minutes, heures, mA, F oublié |
 | 23 | `matiere` Q | Zn ⇄ Zn²⁺ + 2 e⁻. « n(Zn) consommé = ? » | ✓ n(e⁻)/2 · ✗ n(e⁻) (NB-E) · ✗ 2·n(e⁻) (NB-E) |
 | 24 | `masse` **nombre** | M(Zn) = 65,4 g·mol⁻¹. « Δm de la lame de zinc, en mg, avec son signe » | −61 mg. Erreurs nommées : signe (+4), facteur 2 (NB-E), grammes |
 | 25 | `avancement` Q | 2 Cr + 3 Cu²⁺ → 2 Cr³⁺ + 3 Cu. « Pour un avancement x, la pile a débité… » | ✓ Q = 6·x·F · ✗ Q = 3·x·F (NB-E) · ✗ Q = 2·x·F (NB-E) |
@@ -206,7 +206,7 @@ PC 2020 N : sur la figure l'argent est à gauche ; la position ne dit pas la bor
 
 ## 7. Exercices générés
 
-Tolérance 2 % sur un calcul, 12 % sur une lecture. Rejet : un leurre à moins de 2 % de la réponse ; une durée sous 1 min ou au-dessus de 100 h. Capacités : `.n` vaut `2.3.2.n` en PC et SM, `2.3.7.n` en SVT.
+Tolérance 3 % sur un calcul, 12 % sur une lecture. Rejet : un leurre à moins de 10 % de la réponse ; une durée sous 1 min ou au-dessus de 100 h. Capacités : `.n` vaut `2.3.2.n` en PC et SM, `2.3.7.n` en SVT.
 
 | # | id | Niveau | Tirage et réponse | Capacités | Leurres |
 |---|---|---|---|---|---|
@@ -219,7 +219,7 @@ Tolérance 2 % sur un calcul, 12 % sur une lecture. Rejet : un leurre à moins d
 | 7 | `pil-concentration` | P, 2 | concentration finale à partir de Q, ou l'inverse (formes 2017 N, 2021 R) | .5 | NB-E, +4, +6 |
 | 8 | `pil-idees` | R, 1 | qualitatif : pont, fil, usure, f.é.m. à vide, autre couple, énergie | .2, .3 | CONST, ILL, USE, FEM, NATURE |
 
-**Tirages** : en `pil-sens`, K vient d'un sujet cité (5·10³⁶ zinc-cuivre, 10¹⁸ zinc-nickel, 10²⁰⁰ aluminium-cuivre). Ailleurs, la réaction est donnée par une observation : aucun autre K n'est inventé. Paires permises : l'oxydé
+**Tirages** : en `pil-sens`, K vient d'un sujet cité (5·10³⁶ zinc-cuivre, 10¹⁸ zinc-nickel, 10²⁰⁰ aluminium-cuivre). Écrite à l'envers, la réaction prend 1/K, et l'énoncé dit « calculée à partir d'un sujet ». Ailleurs, la réaction est donnée par une observation : aucun autre K n'est inventé. Paires permises : l'oxydé
 avant le réduit dans l'ordre Al, Zn, Cr, Fe, Ni, Cu, Ag (potentiels standard usuels : −1,66 ; −0,76 ; −0,74 ; −0,44 ; −0,26 ; 0,34 ; 0,80 V), sauf la paire zinc-chrome, trop proche. Poids forts : `pil-masse`, `pil-information`, `pil-duree-max`.
 
 ## 8. Contrôles, histoire, incertitudes

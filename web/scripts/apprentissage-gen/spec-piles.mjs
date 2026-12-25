@@ -35,12 +35,12 @@ export default {
   },
   g: {
     "pil-sens": { "critère d’évolution lu à l’envers": "es.critere-envers", [POL]: C("polarite"), "courant dans le sens des électrons": C("courant-electrons") },
-    "pil-schema": { [POL]: C("polarite"), "métal et ions échangés dans le schéma": C("metal-ion") },
-    "pil-information": { [POL]: C("polarite"), "courant dans le sens des électrons": C("courant-electrons"), "anode et cathode échangées": C("anode-cathode") },
+    "pil-schema": { [POL]: C("polarite"), "métal et ions échangés dans le schéma": C("metal-ion"), "les deux lames supposées évoluer pareil": C("lames-pareilles") },
+    "pil-information": { [POL]: C("polarite"), "courant dans le sens des électrons": C("courant-electrons"), "anode et cathode échangées": C("anode-cathode"), "signe de l’ampèremètre mal lu": C("affichage"), "signe du voltmètre mal lu": C("fem") },
     "pil-equations": { [POL]: C("polarite"), "charges non équilibrées": C("charges-bilan"), "coefficients échangés": C("charges-bilan"), [NBE]: C("electrons-par-ion") },
     "pil-masse": { [UNI]: C("unites-charge"), "signe de la variation de masse oublié": C("lames-pareilles"), [NBE]: C("electrons-par-ion") },
     "pil-duree-max": { "réactif limitant mal choisi": C("limitant"), [NBE]: C("electrons-par-ion"), [UNI]: C("unites-charge") },
-    "pil-concentration": { [NBE]: C("electrons-par-ion"), "concentration de départ oubliée": C("formee-totale"), "ions ajoutés au lieu d’être consommés": C("formee-totale") },
-    "pil-idees": { "électrons dans le pont salin": C("role-pont"), "pile usée confondue avec réactifs épuisés": C("usee"), "f.é.m. confondue avec une tension quelconque": C("fem"), "pile vue comme une réserve d’électricité": C("nature"), [POL]: C("polarite") },
+    "pil-concentration": { [NBE]: C("electrons-par-ion"), "concentration et variation confondues": C("formee-totale"), "variation de concentration comptée à l’envers": C("formee-totale"), [UNI]: C("unites-charge") },
+    "pil-idees": { "rôle du pont salin mal compris": C("role-pont"), "état d’équilibre de la pile mal compris": C("usee"), "f.é.m. confondue avec une tension quelconque": C("fem"), "pile vue comme une réserve d’électricité": C("nature"), [POL]: C("polarite") },
   },
 };

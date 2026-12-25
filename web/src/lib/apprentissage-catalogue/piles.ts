@@ -66,7 +66,7 @@ export const PILES: CatalogueLecon = {
   },
   gabarits: {
     "pil-sens": {
-      capacites: ["pc-pc 2.3.2.2", "pc-sm 2.3.2.2", "pc-svt 2.3.7.2", "pc-pc 2.3.2.3", "pc-sm 2.3.2.3", "pc-svt 2.3.7.3"], niveau: 1, optionsQcm: 3,
+      capacites: ["pc-pc 2.3.2.2", "pc-sm 2.3.2.2", "pc-svt 2.3.7.2", "pc-pc 2.3.2.3", "pc-sm 2.3.2.3", "pc-svt 2.3.7.3"], niveau: 1, optionsQcm: 4,
       erreurs: {
         "critère d’évolution lu à l’envers": "es.critere-envers",
         "borne + et borne − échangées": "pil.polarite",
@@ -76,25 +76,28 @@ export const PILES: CatalogueLecon = {
     "pil-schema": {
       capacites: ["pc-pc 2.3.2.1", "pc-sm 2.3.2.1", "pc-svt 2.3.7.1"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "métal et ions échangés dans le schéma": "pil.metal-ion",
         "borne + et borne − échangées": "pil.polarite",
+        "métal et ions échangés dans le schéma": "pil.metal-ion",
+        "les deux lames supposées évoluer pareil": "pil.lames-pareilles",
       },
     },
     "pil-information": {
       capacites: ["pc-pc 2.3.2.3", "pc-sm 2.3.2.3", "pc-svt 2.3.7.3"], niveau: 2, optionsQcm: 4,
       erreurs: {
+        "signe du voltmètre mal lu": "pil.fem",
         "borne + et borne − échangées": "pil.polarite",
         "anode et cathode échangées": "pil.anode-cathode",
         "courant dans le sens des électrons": "pil.courant-electrons",
+        "signe de l’ampèremètre mal lu": "pil.affichage",
       },
     },
     "pil-equations": {
-      capacites: ["pc-pc 2.3.2.4", "pc-sm 2.3.2.4", "pc-svt 2.3.7.4"], niveau: 1, optionsQcm: 3,
+      capacites: ["pc-pc 2.3.2.4", "pc-sm 2.3.2.4", "pc-svt 2.3.7.4"], niveau: 1, optionsQcm: 4,
       erreurs: {
         "borne + et borne − échangées": "pil.polarite",
         "coefficients échangés": "pil.charges-bilan",
-        "charges non équilibrées": "pil.charges-bilan",
         "nombre d’électrons oublié": "pil.electrons-par-ion",
+        "charges non équilibrées": "pil.charges-bilan",
       },
     },
     "pil-masse": {
@@ -109,25 +112,26 @@ export const PILES: CatalogueLecon = {
       capacites: ["pc-pc 2.3.2.5", "pc-sm 2.3.2.5", "pc-svt 2.3.7.5"], niveau: 3, optionsQcm: 2,
       erreurs: {
         "réactif limitant mal choisi": "pil.limitant",
-        "nombre d’électrons oublié": "pil.electrons-par-ion",
         "durée laissée en minutes ou en heures": "pil.unites-charge",
+        "nombre d’électrons oublié": "pil.electrons-par-ion",
       },
     },
     "pil-concentration": {
       capacites: ["pc-pc 2.3.2.5", "pc-sm 2.3.2.5", "pc-svt 2.3.7.5"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "nombre d’électrons oublié": "pil.electrons-par-ion",
-        "concentration de départ oubliée": "pil.formee-totale",
-        "ions ajoutés au lieu d’être consommés": "pil.formee-totale",
+        "concentration et variation confondues": "pil.formee-totale",
+        "variation de concentration comptée à l’envers": "pil.formee-totale",
+        "durée laissée en minutes ou en heures": "pil.unites-charge",
       },
     },
     "pil-idees": {
       capacites: ["pc-pc 2.3.2.2", "pc-sm 2.3.2.2", "pc-svt 2.3.7.2", "pc-pc 2.3.2.3", "pc-sm 2.3.2.3", "pc-svt 2.3.7.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "électrons dans le pont salin": "pil.role-pont",
-        "pile usée confondue avec réactifs épuisés": "pil.usee",
-        "f.é.m. confondue avec une tension quelconque": "pil.fem",
+        "rôle du pont salin mal compris": "pil.role-pont",
+        "état d’équilibre de la pile mal compris": "pil.usee",
         "borne + et borne − échangées": "pil.polarite",
+        "f.é.m. confondue avec une tension quelconque": "pil.fem",
         "pile vue comme une réserve d’électricité": "pil.nature",
       },
     },
