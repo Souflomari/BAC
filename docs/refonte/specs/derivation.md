@@ -2,6 +2,10 @@
 
 ## 0. La leçon livrée
 
+> **Refaite en leçon vitrine le 25 décembre 2026** : l'entrée, le fil, les gestes et l'ordre des étapes (53) sont dans
+> [`derivation-vitrine.md`](derivation-vitrine.md) § 0. Le périmètre, les conceptions, les citations et les exercices d'ici valent toujours ;
+> les numéros d'étapes, l'énigme de la bille (§ 2, § 5.3) et le tableau du § 4 décrivent la version précédente.
+
 - **Route et fichiers** : `/pilote/derivation`, `/pilote/derivation/exercices`, `derivation-{outils,scenes-a,scenes-c,moteur}.js`, `DerivationPilote.tsx`, `exercices/derivation.js`, `apprentissage-catalogue/derivation.ts` (via `spec-derivation.mjs`).
 - **Ordre réel des 35 étapes** : `sav-test` · `bille`, `bille-pari`, `bille-curseur` · `taux-def`, `tangente-eq`, `anguleux`, `verticale` · `produit`, `quotient`, `composee-puiss`, `composee-racine`, `domaine-deriv` · `signe-monotonie`, `extremum-pari`, `rappel` (16/35 = 46 %), `reunion`, `signe-tableau`, `graphique-ineq` · `concavite`, `inflexion-piege`, `optimisation` · `branche-axes`, `oblique-pari`, `oblique-calc`, `fermat` · `retour-bille` · `bac`, `bac-calc`, `bac-2`, `bac-2-inflexion` · `q1`, `q2`, `q3`, `fin`.
 - **Écarts au plan** : aucun écart de périmètre ni d'ordre. Le jeu `cub2` a été séparé de `cub` dans `derivation-scenes-a.js` pour afficher la tangente traversée en `(0 ; 0)` à `concavite` sans interférer avec les tangentes horizontales de `signe-monotonie`. Dans le gabarit 1 (`der-point-tangente`), les questions « nombre dérivé » et « équation de la tangente » sont tirées séparément (`deriv` vs `tang`) afin qu'aucune pente proposée au QCM ne souffle la réponse numérique affichée au-dessus.
@@ -66,17 +70,17 @@ mot pour mot :
 
 | Id | Libellé (cadre 2025) | Étapes |
 |---|---|---|
-| `sexp 1.2.5` | « Etudier la dérivabilité d'une fonction numérique en un point et sur un intervalle. » | `bille` à `verticale`, `domaine-deriv`, `retour-bille`, `bac`, `bac-calc` ; gabarit 1 |
-| `sm 1.3.1` | « Etudier la dérivabilité d'une fonction numérique en un point. » | `bille` à `verticale`, `retour-bille`, `bac`, `bac-calc` ; gabarit 1 |
+| `sexp 1.2.5` | « Etudier la dérivabilité d'une fonction numérique en un point et sur un intervalle. » | `zoom-pari` à `verticale`, `domaine-deriv`, `bac`, `bac-calc` ; gabarit 1 |
+| `sm 1.3.1` | « Etudier la dérivabilité d'une fonction numérique en un point. » | `zoom-pari` à `verticale`, `bac`, `bac-calc` ; gabarit 1 |
 | `sm 1.3.2` | « Etudier la dérivabilité d'une fonction numérique sur un intervalle en utilisant la dérivabilité des fonctions usuelles, les propriétés des opérations sur les fonctions dérivées et la composée de deux fonctions dérivables. » | `produit`, `quotient`, `composee-puiss`, `composee-racine`, `domaine-deriv`, `rappel`, `q1` ; gabarits 2, 3 |
 | `sexp 1.2.6` | « Déterminer la fonction dérivée d'une fonction numérique. » | mêmes étapes et gabarits 2, 3 |
-| `sexp 1.2.7` / `sm 1.3.3` | « Déterminer la monotonie d'une fonction. » | `signe-monotonie`, `extremum-pari`, `reunion`, `bac-2`, `q2` ; gabarit 4 |
+| `sexp 1.2.7` / `sm 1.3.3` | « Déterminer la monotonie d'une fonction. » | `tableau`, `signe-monotonie`, `extremum-pari`, `reunion`, `bac-2`, `q2` ; gabarit 4 |
 | `sexp 1.2.8` / `sm 1.3.4` | « Déterminer le signe d'une fonction à partir de son tableau de variations. » | `signe-tableau` ; gabarit 4 |
 | `sexp 1.2.9` / `sm 1.3.5` | « Déterminer le signe d'une fonction à partir de sa représentation graphique. » | `graphique-ineq` ; gabarit 5 |
 | `sexp 1.2.10` | « Résoudre graphiquement des équations de la forme f(x) = g(x) et des inéquations de la forme f(x) ≤ g(x) » | `graphique-ineq` ; gabarit 5 |
-| `sexp 1.2.12` | « Résoudre des problèmes d'application concernant les valeurs minimales et les valeurs maximales. » | `optimisation`, `fermat` ; gabarit 7 |
-| `sexp 1.2.13` / `sm 1.3.6` | « Utiliser la dérivée première et la dérivée seconde pour l'étude d'une fonction numérique et pour prouver certaines inégalités... » | `signe-tableau`, `concavite`, `inflexion-piege`, `bac-2-inflexion`, `q2` ; gabarits 4, 6 |
-| `sexp 1.2.22` / `sm 1.3.16` (partiel) | « Etudier des fonctions ou des composées de fonctions figurant au programme et les représenter graphiquement (ensemble de définition, éléments de symétrie, périodicité, monotonie, branches infinies, tangentes, concavité, points d'inflexion…). » (**branches infinies, tangentes, concavité, points d'inflexion**) | `tangente-eq`, `branche-axes`, `oblique-pari`, `oblique-calc`, `q3` ; gabarits 1, 6, 7 |
+| `sexp 1.2.12` | « Résoudre des problèmes d'application concernant les valeurs minimales et les valeurs maximales. » | `boite`, `optimisation`, `berlin-calc` ; gabarit 7 |
+| `sexp 1.2.13` / `sm 1.3.6` | « Utiliser la dérivée première et la dérivée seconde pour l'étude d'une fonction numérique et pour prouver certaines inégalités... » | `signe-tableau`, `concavite`, `inflexion-piege`, `berlin-inflexion`, `bac-2-inflexion`, `bac-redige`, `q2` ; gabarits 4, 6 |
+| `sexp 1.2.22` / `sm 1.3.16` (partiel) | « Etudier des fonctions ou des composées de fonctions figurant au programme et les représenter graphiquement (ensemble de définition, éléments de symétrie, périodicité, monotonie, branches infinies, tangentes, concavité, points d'inflexion…). » (**branches infinies, tangentes, concavité, points d'inflexion**) | `tangente-eq`, `loin`, `branche-axes`, `oblique-pari`, `oblique-calc`, `q3` ; gabarits 1, 6, 7 |
 
 ### 1.3 Hors de cette leçon, et pourquoi
 

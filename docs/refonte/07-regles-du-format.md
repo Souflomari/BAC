@@ -94,6 +94,10 @@ d'apprendre, puis vérifie ses acquis. Quatre conséquences :
 Quand l'énigme a besoin de ce que la partie 1 enseigne, on la coupe : la question ouverte d'abord, la suite de
 l'enquête après le contrôle des acquis (`expression-genetique` : Pauling avant, Ingram après).
 
+Dans une leçon vitrine (ADR 0054), le rappel peut aussi quitter la partie 1 et venir juste avant le moment où il sert, s'il
+tient en une étape : l'élève n'est pas arrêté entre l'énigme et le premier geste (`derivation` : les dérivées usuelles juste
+avant les règles de calcul).
+
 ## 3. La marche à suivre pour une nouvelle leçon
 
 1. **Lire** : la fiche bible de la notion, ses capacités dans le référentiel, les sujets réels

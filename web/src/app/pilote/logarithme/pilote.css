@@ -208,7 +208,8 @@
 .pilote .ghost:hover:not(:disabled) { border-color: var(--color-text-primary); color: var(--color-text-primary); }
 .pilote .primary { background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); min-width: 170px; }
 .pilote .nav button:disabled { opacity: .3; cursor: default; }
-.pilote #body:focus { outline: none; }
+.pilote #body:focus, .pilote #body:focus-visible { outline: none; box-shadow: none; }
+.pilote[data-entree="doigt"] button:focus-visible { outline: none; box-shadow: none; }
 /* inactif, « Suivant » dit quoi faire (« Choisis d’abord ») : il se lit comme du texte, sans avoir l'air d'un bouton prêt */
 .pilote .nav #next:disabled { opacity: 1; background: var(--color-surface-container-low); color: var(--color-text-secondary); border-color: var(--color-border-soft); }
 .pilote .prof { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; font-size: 1.0625rem; }

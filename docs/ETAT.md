@@ -60,11 +60,11 @@ vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le po
 aussi : l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055). La vitrine a été relue par deux relecteurs
 (science, pédagogie) et réorganisée : l'élève y calcule N₀ et l'âge lui-même, la partie « Au bac » suit le sujet 2022 question par
 question, puis pose une question neuve de 2021 sur papier. L'énigme passe avant le contrôle des acquis dans toutes les leçons
-(règle B11 du format), sauf `derivation`, que sa refonte traite. Une page déjà
+(règle B11 du format). Une page déjà
 ouverte se relit sans réseau, et le site se joue à chaque pousse sur le moteur de Safari (ADR 0056 ; aucun vrai iPhone essayé).
-En cours : la vitrine de maths,
-la dérivation ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer) ; puis celle de
-SVT, sans doute le muscle ([idées et sources](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse
+La deuxième vitrine, `derivation`, est en place ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt à Berlin, tenir le
+pouce pour zoomer, dessiner sa vitesse puis la voir, 53 étapes), relue par trois relecteurs et rejouée à la fusion. Ensuite, celle de
+SVT : le muscle ([plan](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse
 puis le tétanos). Une à la fois. Pour l'ouverture : [le message et ce qu'il faut observer chez les premiers
 élèves](lancement/premiers-eleves.md).
 

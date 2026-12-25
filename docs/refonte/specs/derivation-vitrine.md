@@ -2,7 +2,52 @@
 
 > Refonte de `/pilote/derivation` (ADR 0054), sur le modèle de la vitrine `/pilote/radioactivite`. Le périmètre, les citations du
 > bac, les conceptions et les gabarits d'exercices restent ceux de [`derivation.md`](derivation.md) ; ce plan change l'entrée,
-> le fil, les gestes et l'ordre. À écrire par une séance neuve, seulement quand la vitrine de radioactivité est jugée bonne.
+> le fil, les gestes et l'ordre.
+>
+> **Corrigé avant l'écriture (25 décembre 2026)** : le § 0 dit ce qui a changé et pourquoi ; en cas de désaccord avec un paragraphe
+> plus bas, c'est lui qui vaut.
+
+## 0. Ce que la relecture critique a changé
+
+1. **La loupe se pose à 2 s, pas à 6,74 s.** À 6,74 s, la courbe des positions a son point d'inflexion : elle y est déjà droite, et le quotient
+   passe de 12,20 à 12,21. Rien ne se redresse, rien ne se resserre. À 2 s, il passe de 10,71 (2 s) à 9,52 (0,2 s) puis 9,34 (0,02 s). Et nommer 6,74 s dès
+   le premier écran donnait la réponse de l'énigme.
+2. **L'énigme se résout en deux temps.** Au milieu, la courbe de la vitesse se dessine sur le tracé de l'élève : on voit la forme, mais
+   le haut est si plat que l'œil ne sait pas dire où est le maximum. C'est ce qui rend la dérivée seconde nécessaire. Au retour à Berlin, l'élève pose
+   la tangente à l'horizontale sur la courbe de la vitesse, lit l'instant, puis le calcule.
+3. **Une seule courbe, et un calcul que l'élève peut faire.** L'exponentielle du § 2 n'est pas au programme de cette leçon, et une approximation à côté aurait
+   fait deux courbes différentes. La leçon prend pour toute la course v(t) = 19,1 − 0,46t − 31/(t + 1,5), ajustée sur les dix chronos (5,4 cm d'écart
+   quadratique, 10 cm au plus). v′(t) = 31/(t + 1,5)² − 0,46 s'annule en changeant de signe à t ≈ 6,7 s, x ≈ 65 m, v ≈ 12,24 m/s ; le laser : 12,27 m/s,
+   5 m après les 60 m. L'étude de signe du chapitre donne donc la réponse de l'énigme.
+   *Un piège évité* : les chronos bruts donnent 12,4 m/s de moyenne entre 60 et 80 m, plus que la vitesse maximale, à cause de l'erreur de 0,02 s. La
+   leçon ne fait calculer que 30 m → 50 m, et dit cette erreur.
+4. **Trois options à la première question, sans jugement** : l'élève ne sait la réponse qu'à la fin, de sa main. « Puis il ralentit » dans une seule option
+   la désignait.
+5. **Trois gestes de plus.** *Faire courir* : la course de 9,58 s à sa vraie vitesse, premier écran. *Dézoomer* : le même bouton, dans l'autre sens, montre les branches infinies (de près, la tangente ; de loin,
+   l'asymptote). *Plier la boîte* : l'élève trouve le plus grand volume à la main, puis le calcul le confirme, et la question porte sur un autre carton.
+6. **Le produit se voit avant de se calculer** : un rectangle dont les deux côtés grandissent (`aire`).
+7. **Chaque question change de cas.** Les fonctions de `signe-monotonie`, `concavite`, `anguleux`, `optimisation`, `q2` étaient déjà sur une figure
+   ou dans une phrase d'avant : elles changent.
+8. `bille`, `bille-pari`, `bille-curseur`, `retour-bille` et `fermat` disparaissent ; Fermat devient une ligne. Les renvois du catalogue suivent.
+9. **« À vérifier » (§ 6), réglé.** *Carte métier* : l'essai du train à grande vitesse entre Tanger et Kénitra (Le360, 10 juillet 2018, d'après l'ONCF, page ouverte et lue) :
+   320 km/h le 20 octobre 2017, 357 km/h le 4 mai 2018, train d'essai conduit par un cheminot marocain. *Barème* : 0,75 point pour la question 5 de
+   2020, partage dit nôtre. *Inflexion* : invisible sur la position (l'écart à la tangente est de 10 cm après 2 s) ; elle se montre sur x′, à l'échelle
+   étirée. *Coureur* : un point sur une piste.
+10. **Les scans** (2020 N, p. 3 ; 2021 N, p. 4), ouverts et comparés mot pour mot : la question 8 de 2021 commence par « on considère », sans majuscule, et chaque
+    ligne de l'accolade porte « h(x) = ». La leçon et la transcription l'écrivaient autrement ; les deux sont corrigées. Le reste est conforme.
+
+11. **L'ordre livré : 53 étapes**, dont 9 gestes. *Énigme* : `course`, `vite-pari`, `trace`, `moyenne`. *Zoomer* : `zoom-pari`, `zoom`, `taux-def`,
+    `experience`, `taux-calc`, `tangente-eq`, `coin-pari`, `coin`, `anguleux`, `verticale`. *Dérivée* : `glisse`, `trace-lue`, `pente-lue`. *Calculer* : `sav-test`,
+    `aire`, `produit`, `quotient`, `composee-puiss`, `composee-racine`, `domaine-deriv`. *Signe* : `tableau`, `signe-monotonie`, `extremum-pari`, `rappel`, `reunion`,
+    `signe-tableau`, `graphique-ineq`. *Courbure* : `concavite`, `inflexion-piege`, `boite`, `optimisation`. *Au loin* : `loin`, `branche-axes`, `oblique-pari`,
+    `oblique-calc`. *Berlin* : `berlin`, `berlin-calc`, `berlin-inflexion`, `berlin-reponse`. *Au bac* : `bac`, `bac-calc`, `bac-2`, `bac-2-inflexion`, `bac-redige`.
+    *Bilan* : `q1`, `q2`, `q3`, `metier`, `fin`.
+12. **Après les relectures.** `berlin-calc` prouve le maximum de la course, puis demande celui d'un autre coureur (v = 14 − 0,5t − 18/(t + 1), maximum
+    à 5 s) : la note du geste disait déjà « il monte, puis il descend ». L'instant de Berlin est donné à une seconde près environ : deux mille tirages
+    des chronos à ± 0,02 s le placent entre 6,4 et 7,6 s neuf fois sur dix. Dans `bac`, le leurre « dériver x³ + 3x, puis évaluer en 0 » menait au bon
+    résultat ; il laisse la place à « continue, donc dérivable ».
+    `bac-redige` ne redemande plus la question 5 de 2020, corrigée à l'étape d'avant : l'élève rédige la question 4 b) de 2019 N (NS 22F, p. 3, scan
+    comparé mot pour mot), dont ni la figure ni les étapes ne donnent le point (e² ; e² + 1/2).
 
 ## 1. L'idée en une phrase
 
@@ -32,7 +77,7 @@ Usain Bolt court 100 m en 9,58 s. Sa vitesse moyenne : 10,44 m/s.
 - Une étude de 2023 (*Bioengineering* 10:1254) donne 12,32 m/s vers 52 m : les sources ne s'accordent pas sur l'endroit. La leçon s'en
   tient à « entre 50 et 70 m » dans ses questions, et l'option juste s'écrit en conséquence.
 
-### La courbe
+### La courbe (premier jet, remplacé : § 0, point 3)
 
 x(t) = A(u − τ(1 − e^(−u/τ))) − B u²/2, avec u = t − t₀, A = 13,181, τ = 1,5741, B = 0,117, t₀ = 0,0147. Elle passe à 10 cm au plus des dix
 mesures (écart quadratique 6 cm). Maximum de x′ : 12,21 m/s à t = 6,74 s, x = 65,5 m ; à l'arrivée, 12,03 m/s. Les dix mesures restent

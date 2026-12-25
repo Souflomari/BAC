@@ -1,6 +1,6 @@
 /**
  * /pilote/derivation — la leçon pilote « Dérivation et étude de fonctions », partie A du chapitre
- * « dérivation et étude de fonctions » (format v3) : dérivabilité en un point et tangente, règles et
+ * « dérivation et étude de fonctions » (leçon vitrine) : dérivabilité en un point et tangente, règles et
  * composée, variations et extremums, concavité et inflexion, optimisation, branches infinies.
  */
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pilote/derivation" },
   title: "Dérivation et étude de fonctions — la leçon",
   description:
-    "Du taux d’accroissement à l’étude complète : tangente, règles de dérivation et composée, signe de f′, concavité, point d’inflexion, branches infinies, et deux extraits du bac.",
+    "À quel instant un sprinteur court-il le plus vite ? Du zoom sur une courbe à l’étude complète : tangente, règles de dérivation et composée, signe de f′, concavité, point d’inflexion, branches infinies, et deux extraits du bac.",
 };
 
 export default function PiloteDerivationPage() {

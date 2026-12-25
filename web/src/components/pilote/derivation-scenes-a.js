@@ -10,8 +10,8 @@
  * derivation-outils.js.
  */
 import {
-  fr, ent, fracTxt, COMP1, FN, FIG, NICE, BILLE, D, D0, D1, V_INST, TAUX_BILLE, H_PARI, lecBille, lecCur,
-  TANG, eqDroite, ABS, PROD, COMP2, DOMD, CUB, INV, MIN0, INEQ, BOITE, BR2, RAT, BAC21, BAC20,
+  ent, fracTxt, graduations, etiq, COMP1, FN, FIG, CAR, H_CAR, lecCarre, LUE,
+  TANG, eqDroite, ABS, PROD, COMP2, DOMD, CUN, CON, INV, MIN0, INEQ, BOITE2, BR2, RAT, BAC21, BAC20,
 } from "./derivation-outils";
 
 export function scenesA(ctx, O) {
@@ -28,7 +28,7 @@ export function scenesA(ctx, O) {
       this.qm = fx(this.qg, 520, 330, "?", "t-big2 s-ink");
       this.qa = fx(this.qg, 520, 330, "3*x*^{2}", "t-big2 s-a");
       const L = [
-        ["(*c*)′ = 0 ; (*x*)′ = 1 ; (*x*^{*n*})′ = *n**x*^{*n*−1}", "pour un entier *n* ≥ 1"],
+        ["(*c*)′ = 0 ; (*x*)′ = 1 ; (*x*^{n})′ = *n* *x*^{n−1}", "pour un entier *n* ≥ 1"],
         ["(1/*x*)′ = −1/*x*^{2} ; (√*x*)′ = 1/(2√*x*)", "pour *x* ≠ 0, et pour *x* > 0"],
         ["pente entre (*x*_{1} ; *y*_{1}) et (*x*_{2} ; *y*_{2}) : (*y*_{2} − *y*_{1})/(*x*_{2} − *x*_{1})", "coefficient directeur d’une droite"],
       ];
@@ -52,56 +52,41 @@ export function scenesA(ctx, O) {
   const PL = { x0: 185, x1: 930, y0: 150, y1: 570 };
   E("rect", { x: PL.x0, y: PL.y0, width: PL.x1 - PL.x0, height: PL.y1 - PL.y0 }, E("clipPath", { id: "der-clip" }, defs));
 
-  const PAS = [];
-  for (let e = -3; e <= 4; e++) NICE.forEach((m) => PAS.push(+(m * 10 ** e).toPrecision(6)));
-  function graduations(lo, hi) {
-    const span = hi - lo;
-    let best = null, bestA = -1;
-    for (const s of PAS) {
-      const n = span / s, a = clamp((n - 3) / 0.6, 0, 1) * clamp((9 - n) / 1.5, 0, 1);
-      if (a > bestA) { bestA = a; best = s; }
-    }
-    if (!best) return [];
-    const out = [];
-    for (let k = Math.ceil(lo / best - 1e-9), k1 = Math.floor(hi / best + 1e-9); k <= k1; k++) {
-      out.push({ v: +(k * best).toPrecision(10), a: 1, s: best });
-    }
-    return out;
-  }
-  const etiq = (v, s) => (v === 0 ? "0" : fr(v, Math.max(0, -Math.floor(Math.log10(s) + 1e-9))));
-
   const POS = { tl: [PL.x0 + 18, PL.y0 + 30, "start"], tr: [PL.x1 - 18, PL.y0 + 30, "end"], bl: [PL.x0 + 18, PL.y1 - 16, "start"], br: [PL.x1 - 18, PL.y1 - 16, "end"] };
   const COURBE = (fn, o = {}) => ({ fn, dom: [-Infinity, Infinity], vis: "cb", cls: "k-ink", w: 3, ...o });
 
   const LIST = {
-    bille: {
-      titre: "La bille sur la rampe", sous: "situation modèle", xl: "*t* (s)", yl: "*d* (m)",
-      courbes: [COURBE(FN.bille, { dom: [0, Infinity] })],
-      sec: { a: BILLE.t0, fn: D },
-      tans: [{ x0: BILLE.t0, y0: D0, m: V_INST, dom: [0.5, 3.5], lab: "tangente en A", lx: 2.6, dy: 32, ancre: "start" }],
-      pts: [{ x: BILLE.t0, y: D0, lab: `A(${BILLE.t0} ; ${ent(D0)})` }],
+    carre: {
+      titre: "La pente en 3", sous: "*f*(*x*) = *x*^{2}", xl: "*x*", yl: "*y*",
+      courbes: [COURBE(FN.carre)],
+      sec: { a: CAR.a, fn: FN.carre },
+      pts: [{ x: CAR.a, y: CAR.fa, lab: `(${CAR.a} ; ${ent(CAR.fa)})` }],
       lecPos: "tl",
-      lec: () => H_PARI.map(lecBille),
-      cur: lecCur,
+      lec: () => H_CAR.map(lecCarre),
+    },
+    lue: {
+      titre: "Une courbe et une tangente", sous: `la droite touche la courbe en *x* = ${LUE.a}`, xl: "*x*", yl: "*y*",
+      courbes: [COURBE(FN.lue)],
+      pts: [{ x: LUE.a, y: LUE.fa, lab: `(${LUE.a} ; ${ent(LUE.fa)})` }, { x: LUE.x1, y: LUE.y1, lab: `(${LUE.x1} ; ${ent(LUE.y1)})` }],
+      tans: [{ x0: LUE.a, y0: LUE.fa, m: LUE.m, dom: [2.7, 6.4], lab: "" }],
     },
     tang: {
-      titre: "Équation de la tangente", sous: "f(3) = 6 et f′(3) = 4", xl: "*x*", yl: "*y*",
+      titre: "Équation de la tangente", sous: `*f*(${TANG.a}) = ${ent(TANG.fa)} et *f*′(${TANG.a}) = ${ent(TANG.fpa)}`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.tang)],
-      pts: [{ x: TANG.a, y: TANG.fa, lab: `A(${TANG.a} ; ${ent(TANG.fa)})` }],
-      tans: [{ x0: TANG.a, y0: TANG.fa, m: TANG.fpa, dom: [1.2, 4.8], lab: `T_{3} : ${eqDroite(TANG.fpa, TANG.b)}` }],
+      pts: [{ x: TANG.a, y: TANG.fa, lab: `A(${TANG.a} ; ${ent(TANG.fa)})`, cote: "g" }],
+      tans: [{ x0: TANG.a, y0: TANG.fa, m: TANG.fpa, dom: [1.2, 4.8], lab: `T_{3} : ${eqDroite(TANG.fpa, TANG.b)}`, lx: 3.75, dy: 60, ancre: "start" }],
     },
     abs: {
-      titre: "Une fonction continue", sous: "*f*(*x*) = |*x* − 2| au point 2", xl: "*x*", yl: "*y*",
+      titre: "Autour du point 1", sous: "*f*(*x*) = |*x*^{2} − 1|", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.abs)],
-      pts: [{ x: ABS.a, y: 0, lab: "(2 ; 0)" }],
+      pts: [{ x: ABS.a, y: 0, lab: "" }],
       tans: [
-        { x0: ABS.a, y0: 0, m: ABS.fg, dom: [0.2, ABS.a], lab: "pente −1" },
-        { x0: ABS.a, y0: 0, m: ABS.fd, dom: [ABS.a, 3.8], lab: "pente +1" },
+        { x0: ABS.a, y0: 0, m: ABS.fg, dom: [0.3, ABS.a], lab: `pente ${ent(ABS.fg)}`, lx: 0.45, dy: -26, ancre: "start" },
+        { x0: ABS.a, y0: 0, m: ABS.fd, dom: [ABS.a, 1.7], lab: `pente ${ent(ABS.fd)}`, lx: 1.6, dy: 34, ancre: "start" },
       ],
-      note: "point anguleux en 2",
     },
     rac: {
-      titre: "Taux qui explose", sous: "*f*(*x*) = √*x* à droite en 0", xl: "*x*", yl: "*y*",
+      titre: "Au départ de la courbe", sous: "*f*(*x*) = √*x* à droite en 0", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.rac, { dom: [0, Infinity] })],
       pts: [{ x: 0, y: 0, lab: "" }],
       tans: [{ vert: true, x0: 0, y0: 0, y1: 1.8, lab: "demi-tangente verticale" }],
@@ -110,7 +95,7 @@ export function scenesA(ctx, O) {
       titre: "Dériver un produit", sous: "*f*(*x*) = (2*x* + 1)(*x*^{2} − 3)", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.prod)],
       pts: [{ x: PROD.a, y: FN.prod(PROD.a), lab: `(${PROD.a} ; ${ent(FN.prod(PROD.a))})` }],
-      tans: [{ x0: PROD.a, y0: FN.prod(PROD.a), m: PROD.rep, dom: [1.3, 2.7], lab: `pente ${ent(PROD.rep)}` }],
+      tans: [{ x0: PROD.a, y0: FN.prod(PROD.a), m: PROD.rep, dom: [1.3, 2.7], lab: `pente ${ent(PROD.rep)}`, lx: 2.3, dy: 60, ancre: "start" }],
     },
     quot: {
       titre: "Dériver un quotient", sous: "*f*(*x*) = (*x* + 1) / (*x* − 2), *x* ≠ 2", xl: "*x*", yl: "*y*",
@@ -130,31 +115,31 @@ export function scenesA(ctx, O) {
       tans: [{ x0: COMP2.a, y0: COMP2.sq, m: COMP2.rep, dom: [-1.5, 3.2], lab: `pente ${fracTxt(COMP2.rep)}`, lx: 2.0, dy: 32, ancre: "start" }],
     },
     domd: {
-      titre: "Justifier avant de dériver", sous: "*f*(*x*) = √(*x* − 1) sur [1, +∞[", xl: "*x*", yl: "*y*",
-      courbes: [COURBE(FN.domd, { dom: [DOMD.a, Infinity] })],
-      pts: [{ x: DOMD.a, y: 0, lab: "(1 ; 0)" }],
-      tans: [{ vert: true, x0: DOMD.a, y0: 0, y1: 1.9, lab: "demi-tangente verticale" }],
+      titre: "Justifier avant de dériver", sous: `*f*(*x*) = √(${DOMD.a} − *x*)`, xl: "*x*", yl: "*y*",
+      courbes: [COURBE(FN.domd, { dom: [-Infinity, DOMD.a] })],
+      pts: [{ x: DOMD.a, y: 0, lab: `(${DOMD.a} ; 0)` }],
+      tans: [{ vert: true, x0: DOMD.a, y0: 0, y1: 1.9, lab: "demi-tangente verticale", cote: "g" }],
     },
-    cub: {
-      titre: "Signe de *f*′ et variations", sous: "*f*(*x*) = *x*^{3} − 3*x*", xl: "*x*", yl: "*y*",
-      courbes: [COURBE(FN.cub)],
-      pts: [{ x: CUB.r1, y: CUB.max, lab: `(${ent(CUB.r1)} ; ${ent(CUB.max)})` }, { x: CUB.r2, y: CUB.min, lab: `(${ent(CUB.r2)} ; ${ent(CUB.min)})`, bas: true }],
+    cun: {
+      titre: "Signe de *f*′ et variations", sous: "*f*(*x*) = −*x*^{3} + 3*x*^{2}", xl: "*x*", yl: "*y*",
+      courbes: [COURBE(FN.cun)],
+      pts: [{ x: CUN.r1, y: CUN.min, lab: `(${ent(CUN.r1)} ; ${ent(CUN.min)})`, bas: true }, { x: CUN.r2, y: CUN.max, lab: `(${ent(CUN.r2)} ; ${ent(CUN.max)})`, haut: true }],
       tans: [
-        { x0: CUB.r1, y0: CUB.max, m: 0, dom: [-1.7, -0.3], lab: "" },
-        { x0: CUB.r2, y0: CUB.min, m: 0, dom: [0.3, 1.7], lab: "" },
+        { x0: CUN.r1, y0: CUN.min, m: 0, dom: [-0.7, 0.7], lab: "" },
+        { x0: CUN.r2, y0: CUN.max, m: 0, dom: [1.3, 2.7], lab: "" },
       ],
     },
     rap: {
       titre: "Pause de mi-parcours", sous: "un rappel avant de continuer", xl: "*x*", yl: "*y*",
       courbes: [],
     },
-    cub2: {
-      titre: "Comment la pente évolue", sous: "*f*(*x*) = *x*^{3} − 3*x*", xl: "*x*", yl: "*y*",
-      courbes: [COURBE(FN.cub)],
-      pts: [{ x: 0, y: 0, lab: "inflexion (0 ; 0)" }],
+    con: {
+      titre: "Comment la pente évolue", sous: "*f*(*x*) = *x*^{3} − 6*x*^{2}", xl: "*x*", yl: "*y*",
+      courbes: [COURBE(FN.con)],
+      pts: [{ x: CON.x0, y: CON.y0, lab: `inflexion (${CON.x0} ; ${ent(CON.y0)})` }],
       tans: [
-        { x0: 0, y0: 0, m: -3, dom: [-1, 1], lab: "tangente traversée" },
-        { x0: 1.3, y0: FN.cub(1.3), m: 3 * 1.3 * 1.3 - 3, dom: [0.6, 2.0], lab: "" },
+        { x0: CON.x0, y0: CON.y0, m: 3 * CON.x0 ** 2 - 12 * CON.x0, dom: [0.6, 3.4], lab: "" },
+        { x0: 5, y0: FN.con(5), m: 15, dom: [3.9, 6.1], lab: "" },
       ],
     },
     x3: {
@@ -188,13 +173,13 @@ export function scenesA(ctx, O) {
       titre: "Quand *f*″ s’annule", sous: "*k*(*x*) = *x*^{4} au point 0", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.x4)],
       pts: [{ x: 0, y: 0, lab: "(0 ; 0)" }],
-      tans: [{ x0: 0, y0: 0, m: 0, dom: [-1.1, 1.1], lab: "au-dessus des deux côtés", dy: 34 }],
+      tans: [{ x0: 0, y0: 0, m: 0, dom: [-1.1, 1.1], lab: "au-dessus des deux côtés", dy: 46 }],
     },
     boite: {
-      titre: "Volume maximal", sous: "carton de 12 cm, découpe *x* ∈ [0, 6]", xl: "*x* (cm)", yl: "*V* (cm³)",
-      courbes: [COURBE(FN.boite, { dom: [0, BOITE.bordX] })],
-      pts: [{ x: BOITE.maxX, y: BOITE.maxV, lab: `(${ent(BOITE.maxX)} ; ${ent(BOITE.maxV)})` }],
-      tans: [{ x0: BOITE.maxX, y0: BOITE.maxV, m: 0, dom: [0.8, 3.2], lab: "" }],
+      titre: "Un carton plus grand", sous: `un carton de ${BOITE2.L} cm`, xl: "*x* (cm)", yl: "*V* (cm³)",
+      courbes: [COURBE(FN.boite, { dom: [0, BOITE2.bordX] })],
+      pts: [{ x: BOITE2.maxX, y: BOITE2.maxV, lab: `(${ent(BOITE2.maxX)} ; ${ent(BOITE2.maxV)})` }],
+      tans: [{ x0: BOITE2.maxX, y0: BOITE2.maxV, m: 0, dom: [1.4, 4.6], lab: "" }],
     },
     br1: {
       titre: "Branches infinies", sous: "*f*(*x*) = √*x* en +∞", xl: "*x*", yl: "*y*",
@@ -221,7 +206,7 @@ export function scenesA(ctx, O) {
       courbes: [COURBE(FN.bac21g, { dom: [-Infinity, 0] }), COURBE(FN.bac21d, { dom: [0, Infinity] })],
       pts: [{ x: 0, y: 0, lab: "(0 ; 0)" }],
       tans: [
-        { x0: 0, y0: 0, m: BAC21.fg, dom: [-0.8, 0], lab: "pente 3" },
+        { x0: 0, y0: 0, m: BAC21.fg, dom: [-0.8, 0], lab: "pente 3", lx: -0.55, dy: -14, ancre: "end" },
         { vert: true, x0: 0, y0: 0, y1: -2.2, lab: "" },
       ],
     },
@@ -231,12 +216,17 @@ export function scenesA(ctx, O) {
       pts: [{ x: BAC20.x0, y: BAC20.y0, lab: `A(${BAC20.x0} ; ${ent(BAC20.y0)})` }],
       tans: [{ x0: BAC20.x0, y0: BAC20.y0, m: 0, dom: [0.8, 3.2], lab: "point d’inflexion", lx: 0.85, dy: 34, ancre: "start" }],
     },
+    // le point ne paraît que lorsque l'élève compare sa copie : c'est la réponse à écrire
+    bac19f: {
+      titre: "Bac 2019, session normale", sous: "Problème, question 4", xl: "*x*", yl: "*y*",
+      courbes: [COURBE(FN.bac19f, { dom: [0, Infinity] })],
+      pts: [{ x: Math.E ** 2, y: Math.E ** 2 + 0.5, lab: "(e² ; e² + 1/2)", cote: "g" }],
+    },
   };
-  FIG.cub2 = FIG.cub;
   Object.keys(LIST).forEach((k) => { if (!FIG[k]) throw new Error("der : pas de fenêtre pour " + k); });
 
   scene("der", {
-    p: { f: "bille", cb: 0, gry: 1, sec: 0, h: 1, tan: 0, pt: 0, asy: 0, bd: 0, ecart: 0, lect: 0, cur: 0, note: 0 },
+    p: { f: "carre", cb: 0, gry: 1, sec: 0, h: 1, tan: 0, pt: 0, asy: 0, bd: 0, ecart: 0, lect: 0, note: 0 },
     build(g) {
       this.ti = titre(g, "", "");
       this.ax = E("g", {}, g);
@@ -285,7 +275,7 @@ export function scenesA(ctx, O) {
       return d;
     },
     render() {
-      const p = this.p, f = LIST[p.f] || LIST.bille, W = FIG[p.f].fen(p), fi = (v) => v.toFixed(1);
+      const p = this.p, f = LIST[p.f] || LIST.carre, W = FIG[p.f].fen(p), fi = (v) => v.toFixed(1);
       const X = (x) => PL.x0 + ((PL.x1 - PL.x0) * (x - W.x0)) / (W.x1 - W.x0);
       const Y = (y) => PL.y1 - ((PL.y1 - PL.y0) * (y - W.y0)) / (W.y1 - W.y0);
       this.ti.set(f.titre, f.sous);
@@ -363,8 +353,8 @@ export function scenesA(ctx, O) {
         if (T.vert) {
           el.setAttribute("x1", fi(X(T.x0))); el.setAttribute("x2", fi(X(T.x0)));
           el.setAttribute("y1", fi(Y(T.y0))); el.setAttribute("y2", fi(Y(T.y1)));
-          t.setAttribute("x", fi(X(T.x0) + 16)); t.setAttribute("y", fi(Y((T.y0 + T.y1) * 0.55)));
-          t.setAttribute("text-anchor", "start");
+          t.setAttribute("x", fi(X(T.x0) + (T.cote === "g" ? -16 : 16))); t.setAttribute("y", fi(Y(T.y1) - 6));
+          t.setAttribute("text-anchor", T.cote === "g" ? "end" : "start");
         } else {
           const [d0, d1] = T.dom;
           el.setAttribute("x1", fi(X(d0))); el.setAttribute("y1", fi(Y(T.y0 + T.m * (d0 - T.x0))));
@@ -401,11 +391,11 @@ export function scenesA(ctx, O) {
         setFx(t, P.lab || ""); show(el, p.pt); show(t, P.lab ? p.pt : 0);
       });
       // lectures (énigme)
-      const lignes = p.cur > 0.5 && f.cur ? f.cur(p.h) : p.lect > 0.5 && f.lec ? f.lec() : [];
+      const lignes = p.lect > 0.5 && f.lec ? f.lec() : [];
       const [lx, ly, la] = POS[f.lecPos || "tl"];
       this.tLect.forEach((t, i) => {
         setFx(t, lignes[i] || ""); t.setAttribute("x", lx); t.setAttribute("y", ly + i * 32); t.setAttribute("text-anchor", la);
-        show(t, lignes[i] ? (p.cur > 0.5 ? p.cur : p.lect) : 0);
+        show(t, lignes[i] ? p.lect : 0);
       });
       setFx(this.tNote, f.note || ""); show(this.tNote, f.note ? p.note : 0);
     },
