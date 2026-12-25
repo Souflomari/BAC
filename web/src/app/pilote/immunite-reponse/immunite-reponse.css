@@ -8,6 +8,7 @@
 .pilote[data-pilote="immunite-reponse"] [data-pilote-scene] .im-n { font-size: 30px; font-weight: 700; }
 .pilote[data-pilote="immunite-reponse"] [data-pilote-scene] .im-g { font-size: 44px; font-weight: 700; }
 .pilote[data-pilote="immunite-reponse"] .im-glob { fill: var(--st-fa); }
+.pilote[data-pilote="immunite-reponse"] .im-barre { fill: var(--st-fc); stroke: var(--st-ink); }
 .pilote[data-pilote="immunite-reponse"] .im-vais { fill: var(--st-fc); }
 .pilote[data-pilote="immunite-reponse"] .im-hl { fill: var(--st-fa); stroke: var(--st-a); stroke-width: 4; }
 

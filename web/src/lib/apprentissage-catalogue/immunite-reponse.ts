@@ -87,8 +87,8 @@ export const IMMUNITE_REPONSE: CatalogueLecon = {
       capacites: ["svt-svt 5.2.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "deux choses changées dans une comparaison": "imr.comparaison",
-        "résultat mal lu": "inattention",
         "le CMH ou le peptide oublié": "imr.cmh-oublie",
+        "résultat mal lu": "inattention",
         "une idée sans rapport avec la question": "aucune",
         "un anticorps ou un lymphocyte cru bon pour tout": "imr.vise-tout",
       },

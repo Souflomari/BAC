@@ -28,15 +28,16 @@ export function scenesC(ctx, O, { FIN }) {
       disque(G, 540, Y[0], 42, { w: 4 }); [365, 715].forEach((x) => { disque(G, x, Y[1], 42, { w: 4 }); fleche(G, 540, Y[0] + 46, x, Y[1] - 46, "dim", 4); });
       this.mt = E("g", {}, G); [[277, 365], [453, 365], [627, 715], [803, 715]].forEach(([x, p]) => { fleche(this.mt, p, Y[1] + 46, x, Y[2] - 46, "dim", 4); disque(this.mt, x, Y[2], 42, { w: 4 }); [-44, 44].forEach((d) => { fleche(this.mt, x, Y[2] + 46, x + d, Y[3] - 44, "dim", 4); disque(this.mt, x + d, Y[3], 38, { w: 4 }); }); });
       this.mq = E("g", {}, G); [2, 3].forEach((i) => fx(this.mq, 540, Y[i] + 14, "?", "im-g s-dim", "middle")); ["départ", "1ʳᵉ division", "2ᵉ division", "3ᵉ division"].forEach((t, i) => fx(G, 20, Y[i] + 10, t, "im-p s-ink", "start"));
-      /* la coopération : un tronc, puis deux branches */
+      /* la coopération : un tronc, puis deux branches. Large et basse : la figure est petite au téléphone à cette étape. `f` : d'où part la flèche, où elle arrive */
       G = J("coop"); this.cp = [
-        [[500, 150, 860, 84, "un macrophage montre un peptide sur son CMH II"]], [[500, 275, 860, 84, "un LT4 le reconnaît, et s’active"]], [[500, 400, 860, 84, "le LT4 libère des interleukines"]],
-        [[260, 535, 430, 96, "les LB activés se multiplient"], [740, 535, 430, 96, "les LT8 activés se multiplient"]], [[260, 670, 430, 84, "plasmocytes"], [740, 670, 430, 84, "LTc"]],
-      ].map((L, i, T) => { const gg = E("g", {}, G); L.forEach(([x, y, w, h, t]) => { vide(G, x, y, w, h); bloc(gg, x, y, w, h, t); if (i) { const P = T[i - 1], [, py, , ph] = P[0]; fleche(gg, x, py + ph / 2 + 2, x, y - h / 2 - 4, "ink", 5); } }); G.appendChild(gg); return gg; });
-      /* les chaînes à construire ; la dernière flèche de 2024 remonte */
+        [[250, 112, 440, 84, "un macrophage montre un peptide sur son CMH II"]], [[750, 112, 440, 84, "un LT4 le reconnaît, et s’active", [472, 112, 526, 112]]], [[500, 220, 940, 64, "le LT4 libère des interleukines", [750, 156, 750, 184]]],
+        [[250, 330, 440, 84, "les LB activés se multiplient", [250, 254, 250, 284]], [750, 330, 440, 84, "les LT8 activés se multiplient", [750, 254, 750, 284]]], [[250, 438, 440, 60, "plasmocytes", [250, 374, 250, 404]], [750, 438, 440, 60, "LTc", [750, 374, 750, 404]]],
+      ].map((L) => { const gg = E("g", {}, G); L.forEach(([x, y, w, h, t, f]) => { vide(G, x, y, w, h); bloc(gg, x, y, w, h, t); if (f) fleche(gg, ...f, "ink", 5); }); G.appendChild(gg); return gg; });
+      /* les chaînes à construire, sur trois rangées : 1 → 2, puis 3 dessous, 4 à sa gauche, 5 dessous, 6 à droite ; la dernière flèche de 2024 remonte */
       G = J("chaine"); this.ch = {};
-      for (const k in CHAINE) { const K = E("g", {}, G), N = CHAINE[k].length, larg = k === "seul24-schema" ? 800 : 880, cx = 60 + larg / 2; this.ch[k] = { K, L: CHAINE[k].map((t, i) => { const y = 135 + i * 109, gg = E("g", {}, K); vide(K, cx, y, larg, 80); bloc(gg, cx, y, larg, 80, t); if (i) fleche(gg, cx, y - 68, cx, y - 43, "ink", 5); K.appendChild(gg); return gg; }) };
-        if (k === "seul24-schema") { const gg = E("g", {}, K), a = 135 + (N - 1) * 109, b = 135 + 109; E("path", { d: `M864 ${a} L905 ${a} L905 ${b}`, class: "k-a nofill", "stroke-width": 6 }, gg); fleche(gg, 906, b, 866, b, "a", 5); const t = fx(gg, 0, 0, "neutralisation", "im-n s-a", "middle"); t.setAttribute("transform", `translate(950 ${(a + b) / 2}) rotate(-90)`); this.ch[k].L.push(gg); } }
+      for (const k in CHAINE) { const K = E("g", {}, G), sy = k === "seul24-schema", w = sy ? 400 : 440, xa = 30 + w / 2, xb = xa + w + 60, P = [[xa, 0], [xb, 0], [xb, 1], [xa, 1], [xa, 2], [xb, 2]].map(([x, i]) => [x, 118 + i * 140]);
+        this.ch[k] = { K, L: CHAINE[k].map((t, i) => { const [x, y] = P[i], gg = E("g", {}, K); vide(K, x, y, w, 90); bloc(gg, x, y, w, 90, t); if (i) { const [a, b] = P[i - 1], s = Math.sign(x - a); if (s) fleche(gg, a + (s * w) / 2 + s * 4, b, x - (s * w) / 2 - s * 4, y, "ink", 5); else fleche(gg, a, b + 48, x, y - 49, "ink", 5); } K.appendChild(gg); return gg; }) };
+        if (sy) { const gg = E("g", {}, K), a = P[5][1], b = P[1][1], x = xb + w / 2; E("path", { d: `M${x + 4} ${a} L${x + 32} ${a} L${x + 32} ${b}`, class: "k-a nofill", "stroke-width": 6 }, gg); fleche(gg, x + 32, b, x + 5, b, "a", 5); const t = fx(gg, 0, 0, "neutralisation", "im-n s-a", "middle"); t.setAttribute("transform", `translate(${x + 68} ${(a + b) / 2}) rotate(-90)`); this.ch[k].L.push(gg); } }
     },
     render() {
       const p = this.p; this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0); show(this.mt, p.r * 2 - 1); show(this.mq, 1 - p.r * 2);
@@ -66,14 +67,14 @@ export function scenesC(ctx, O, { FIN }) {
       this.q2 = E("g", {}, G); vide(this.q2, 475, 550, 750, 220); fx(this.q2, 475, 510, "seconde infection", "im-n s-ink", "middle"); fx(this.q2, 475, 590, "?", "im-g s-dim", "middle");
       cle(G, 60, 60, "virus (0 à 10)", "k-a"); cle(G, 400, 60, "LTc", "k-ink", "3 10"); cle(G, 640, 60, "anticorps", "k-ink", "20 10");
       /* les streptocoques : cellules à gauche, anticorps à droite */
-      G = J("aslo"); X0 = 120; X1 = 880; Y0 = 540; Y1 = 170; X = (j) => X0 + ((X1 - X0) * j) / 25; Y = (v) => Y0 - ((Y0 - Y1) * v) / 16000; const Z = (v) => Y0 - ((Y0 - Y1) * v) / 3200;
+      G = J("aslo"); X0 = 120; X1 = 880; Y0 = 400; Y1 = 150; X = (j) => X0 + ((X1 - X0) * j) / 25; Y = (v) => Y0 - ((Y0 - Y1) * v) / 16000; const Z = (v) => Y0 - ((Y0 - Y1) * v) / 3200;
       [0, 5000, 10000, 15000].forEach((v) => { lig(G, X0, Y(v), X1, Y(v), v ? "k-line" : "k-ink", v ? 3 : 4); fx(G, X0 - 10, Y(v) + 10, v ? `${v / 1000}` : "0", "im-p s-ink", "end"); }); [0, 1000, 2000, 3000].forEach((v) => { lig(G, X1, Z(v), X1 + 10, Z(v)); fx(G, X1 + 16, Z(v) + 10, String(v), "im-p s-ink", "start"); }); lig(G, X0, Y0, X0, Y1 - 10); lig(G, X1, Y0, X1, Y1 - 10);
-      [7, 14, 21].forEach((j) => { lig(G, X(j), Y0, X(j), Y1, "k-line", 2); fx(G, X(j), Y0 + 44, j === 21 ? "21 jours" : String(j), "im-p s-ink", "middle"); }); fx(G, 40, 132, "milliers de cellules/ml", "im-p s-ink", "start"); fx(G, 980, 132, "anticorps (UA)", "im-p s-ink", "end");
-      trait(G, ASLO.lb, X, Y, "k-ink"); trait(G, ASLO.pl, X, Y, "k-ink", "18 10"); trait(G, ASLO.ac, X, Z, "k-a", null, 8); cle(G, 90, 650, "lymphocytes B", "k-ink"); cle(G, 510, 650, "plasmocytes", "k-ink", "18 10"); cle(G, 90, 700, "anticorps ASLO", "k-a");
+      [7, 14, 21].forEach((j) => { lig(G, X(j), Y0, X(j), Y1, "k-line", 2); fx(G, X(j), Y0 + 44, j === 21 ? "21 jours" : String(j), "im-p s-ink", "middle"); }); fx(G, 40, 112, "milliers de cellules/ml", "im-p s-ink", "start"); fx(G, 980, 112, "anticorps (UA)", "im-p s-ink", "end");
+      trait(G, ASLO.lb, X, Y, "k-ink"); trait(G, ASLO.pl, X, Y, "k-ink", "18 10"); trait(G, ASLO.ac, X, Z, "k-a", null, 8); cle(G, 30, 500, "lymphocytes B", "k-ink"); cle(G, 365, 500, "plasmocytes", "k-ink", "18 10"); cle(G, 670, 500, "anticorps ASLO", "k-a");
       /* le virus et les LTc des poumons */
-      G = J("poumons"); X0 = 120; X1 = 890; Y0 = 560; Y1 = 170; X = (j) => X0 + 60 + ((j - 1) * 650) / 6; Y = (e) => Y0 - ((Y0 - Y1) * e) / 7.5; const W = (v) => Y0 - ((Y0 - Y1) * v) / 500;
+      G = J("poumons"); X0 = 120; X1 = 890; Y0 = 390; Y1 = 150; X = (j) => X0 + 60 + ((j - 1) * 650) / 6; Y = (e) => Y0 - ((Y0 - Y1) * e) / 7.5; const W = (v) => Y0 - ((Y0 - Y1) * v) / 500;
       lig(G, X0, Y0, X1, Y0); lig(G, X0, Y0, X0, Y1 - 10); lig(G, X1, Y0, X1, Y1 - 10); POUMONS.ltc.forEach((v, i) => { E("rect", { x: f1(X(i + 1) - 34), y: f1(W(v)), width: 68, height: f1(Y0 - W(v)), class: "im-barre", "stroke-width": 4 }, G); fx(G, X(i + 1), Y0 + 44, String(i + 1), "im-p s-ink", "middle"); });
-      ["0", "10²", "10⁴", "10⁶"].forEach((t, i) => { lig(G, X0 - 10, Y(2 * i), X0, Y(2 * i)); fx(G, X0 - 16, Y(2 * i) + 10, t, "im-p s-ink", "end"); }); [100, 200, 300, 400, 500].forEach((v) => { lig(G, X1, W(v), X1 + 10, W(v)); fx(G, X1 + 16, W(v) + 10, String(v), "im-p s-ink", "start"); }); trait(G, POUMONS.virus, X, Y, "k-a"); fx(G, 40, 132, "virus dans le sang (UA)", "im-p s-a", "start"); fx(G, 980, 132, "LTc (×10³)", "im-p s-ink", "end"); fx(G, 500, 652, "jours après l’infection", "im-p s-ink", "middle");
+      ["0", "10²", "10⁴", "10⁶"].forEach((t, i) => { lig(G, X0 - 10, Y(2 * i), X0, Y(2 * i)); fx(G, X0 - 16, Y(2 * i) + 10, t, "im-p s-ink", "end"); }); [100, 200, 300, 400, 500].forEach((v) => { lig(G, X1, W(v), X1 + 10, W(v)); fx(G, X1 + 16, W(v) + 10, String(v), "im-p s-ink", "start"); }); trait(G, POUMONS.virus, X, Y, "k-a"); fx(G, 40, 112, "virus dans le sang (UA)", "im-p s-a", "start"); fx(G, 980, 112, "LTc (×10³)", "im-p s-ink", "end"); fx(G, 500, 474, "jours après l’infection", "im-p s-ink", "middle");
     },
     render() { const p = this.p; this.T.set(p.nu ? "" : p.ti, p.nu ? "" : p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0); show(this.p2, p.r * 2 - 1); show(this.q2, 1 - p.r * 2); },
   });
@@ -81,7 +82,7 @@ export function scenesC(ctx, O, { FIN }) {
   /* ============================== end ============================== */
   scene("end", {
     p: { n: 0 },
-    build(g) { this.tt = fx(g, 80, 90, "Ce que tu as compris", "im-ti s-ink", "start"); this.items = FIN.map(([a, b], i) => { const gg = E("g", {}, g), y = 185 + i * 112; fx(gg, 70, y, String(i + 1), "im-g s-ink"); fx(gg, 130, y - 4, a, "im-n s-ink"); fx(gg, 130, y + 36, b, i === FIN.length - 1 ? "im-p s-a" : "im-p s-dim"); return gg; }); },
+    build(g) { this.tt = fx(g, 70, 50, "Ce que tu as compris", "im-ti s-ink", "start"); this.items = FIN.map(([a, b], i) => { const gg = E("g", {}, g), y = 116 + i * 84; fx(gg, 70, y, String(i + 1), "im-g s-ink"); fx(gg, 130, y - 4, a, "im-n s-ink"); fx(gg, 130, y + 30, b, i === FIN.length - 1 ? "im-p s-a" : "im-p s-dim"); return gg; }); },
     render() { show(this.tt, this.p.n * 2); this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); show(g, o); g.setAttribute("transform", `translate(${f1((1 - o) * -16)} 0)`); }); },
   });
 }

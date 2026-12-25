@@ -39,6 +39,7 @@ entries:
       Au laboratoire, des anticorps ASLO dans le sang disent que le corps **a rencontré** des streptocoques. Ils restent un certain temps après la guérison : l'infection peut être récente, pas forcément en cours. Au bac, réponds comme le corrigé : le sujet B est infecté.
     questions:
       - id: "1"
+        revoir: pilote/immunite-reponse
         stem: |-
           **1.** En vous basant sur les documents 1 et 2, **expliquez** les résultats du test chez le sujet A et chez le sujet B, puis **déduisez** lequel des sujets (A ou B) est infecté par les streptocoques. **(1pt)**
         corrige_officiel: |-
@@ -61,6 +62,7 @@ entries:
 
           **Le piège :** choisir A parce que son tube est rouge et paraît « malade ». Dans ce test, on **ajoute** la toxine dans les deux tubes. Le rouge dit seulement que A n'est pas protégé.
       - id: "2"
+        revoir: pilote/immunite-reponse
         stem: |-
           **Donnée 2 :** Afin de comprendre le mécanisme de la production des antistreptolysines O (ASLO), une série d'expériences a été réalisée. Des lymphocytes B et des lymphocytes T issus de souris normales ont été cultivés dans un milieu convenable, puis injectés à trois lots de souris irradiées (2, 3 et 4) de même lignée. Le document 3 présente les conditions expérimentales et les résultats obtenus. Le lot 1 est un lot témoin.
 
@@ -102,6 +104,7 @@ entries:
 
           **L'oubli fréquent :** la première condition, le contact avec l'antigène. Toutes les souris ont reçu des streptocoques. Sans eux, il n'y aurait pas eu de réponse.
       - id: 3-a
+        revoir: pilote/immunite-reponse
         stem: |-
           A la fin de cette expérience, on réalise des prélèvements réguliers du sang de la rate des souris du lot 4, et on procède à l'énumération (comptage) des lymphocytes B, des plasmocytes, et au dosage des anticorps ASLO. Le document 4 présente les résultats obtenus.
 
@@ -125,6 +128,7 @@ entries:
 
           **Le piège :** décrire trois courbes séparément. La question demande la **relation** : relie-les par « donc » ou « puis ».
       - id: 3-b
+        revoir: pilote/immunite-reponse
         stem: |-
           **b. Réalisez** un schéma de synthèse montrant comment les lymphocytes T et B interviennent dans la réaction immunitaire contre les bactéries streptocoques. **(1,25 pts)**.
         corrige_officiel: |-
@@ -179,6 +183,7 @@ entries:
       Sur le document 4, « INF-γ » et « IFN-γ » désignent la même molécule : l'interféron gamma. L'écriture habituelle est IFN-γ.
     questions:
       - id: "1"
+        revoir: pilote/immunite-reponse
         stem: |-
           **1.** A partir du document 1, **décrivez** les résultats obtenus, et **proposez une hypothèse** déterminant l'effet du THC sur la réponse immunitaire. **(1pt)**
         corrige_officiel: |-
@@ -202,6 +207,7 @@ entries:
 
           **Le piège :** écrire « le THC fait grossir la tumeur ». La question porte sur la **réponse immunitaire** : c'est d'elle qu'il faut parler.
       - id: "2"
+        revoir: pilote/immunite-reponse
         stem: |-
           **Donnée 2 :** Le développement d'une tumeur déclenche une réaction immunitaire par l'activation et la multiplication des lymphocytes T. On suit pour chaque lot de souris (lots 1 et 2), la prolifération de lymphocytes T (exprimée par le nombre) en fonction du nombre de cellules tumorales implantées. Les résultats sont présentés dans le document 2.
 
@@ -257,6 +263,7 @@ entries:
 
           **Le piège :** comparer la tumeur à la rate. Les unités ne sont pas les mêmes. On compare le lot 1 au lot 2, **dans la même colonne**.
       - id: "4"
+        revoir: pilote/immunite-reponse
         stem: |-
           **Donnée 4 :** Le document 4 présente un modèle explicatif de la coopération cellulaire lors d'une réponse immunitaire anti- tumorale précisant l'intervention de IFN γ.
 
@@ -317,6 +324,7 @@ entries:
       [[figure:2022-n-x3-document-1]]
     questions:
       - id: "1"
+        revoir: pilote/immunite-reponse
         stem: |-
           **1.** En vous basant sur le document 1, **décrivez** les variations observées suite à la contamination par le virus de la grippe puis **déduisez** la nature de la réponse immunitaire mise en évidence contre ce virus. **(1 pt)**
         corrige_officiel: |-
@@ -349,6 +357,7 @@ entries:
 
           **L'oubli fréquent :** ne citer qu'une des deux voies, ou oublier le mot « spécifique ».
       - id: "2"
+        revoir: pilote/immunite-reponse
         points: 0.5
         stem: |-
           **Donnée 2 :** l'hémagglutinine est une protéine présente à la surface du virus de la grippe. Cette protéine lui permet de se fixer à un récepteur situé sur la cellule cible et ainsi de l'infecter.
@@ -373,6 +382,7 @@ entries:
 
           **Le piège :** écrire que l'anticorps « tue » le virus. Il le **bloque**. Et il se fixe sur le virus, pas sur la cellule : sur le document 2, les récepteurs de la cellule sont vides.
       - id: 3-a
+        revoir: pilote/immunite-reponse
         stem: |-
           **Donnée 3 :** les lymphocytes T cytotoxiques (Tc) jouent un rôle primordial dans la lutte contre les virus. Afin de comprendre ce rôle, on réalise l'expérience suivante : on cultive des cellules dermiques (de la peau) de souris saines ainsi que d'autres infectées par un virus (virus A ou virus B) dans des milieux de culture convenables, puis on les soumet à différentes conditions expérimentales.
 
@@ -402,6 +412,7 @@ entries:
 
           **L'oubli fréquent :** fondre les deux dernières conditions en une seule. Écris-les séparément.
       - id: 3-b
+        revoir: pilote/immunite-reponse
         stem: |-
           **b.** À partir des données du document 4, **expliquez** comment les lymphocytes T cytotoxiques (Tc) interviennent dans l'élimination des cellules infectées par le virus. **(0,75 pt)**
         corrige_officiel: |-
@@ -459,6 +470,7 @@ entries:
       [[figure:2023-r-x4-document-2]]
     questions:
       - id: 1-a
+        revoir: pilote/immunite-reponse
         stem: |-
           **1.** En vous basant sur la figure a du document 2 :
 
@@ -483,6 +495,7 @@ entries:
 
           **L'oubli fréquent :** la justification. « Sans contact » est l'argument clé : une réponse à médiation cellulaire demande un contact entre les cellules.
       - id: 1-b
+        revoir: pilote/immunite-reponse
         points: 0.5
         stem: |-
           **b. Expliquer** les différences observées. **(0.5pt)**
@@ -500,6 +513,7 @@ entries:
 
           **Le piège :** écrire que ces plasmocytes « ne marchent pas ». L'expérience montre seulement qu'ils ne visent pas la souche **A**.
       - id: "2"
+        revoir: pilote/immunite-reponse
         stem: |-
           **2. Décrivez** les résultats de la figure b du document 2 et **dégagez** la caractéristique de la réponse immunitaire mise en évidence. **Justifiez** votre réponse. **(1pt)**
         corrige_officiel: |-
@@ -524,6 +538,7 @@ entries:
 
           **L'oubli fréquent :** la description. Le mot « spécificité » ne suffit pas : décrire les résultats vaut la moitié des points.
       - id: "3"
+        revoir: pilote/immunite-reponse
         stem: |-
           **II. Expérience historique de Morgan et Ruscetti (1975) :**
 
@@ -592,6 +607,7 @@ entries:
       **NB :** Dans cette expérience, les GRM (globules rouges de mouton) jouent le rôle d'un antigène. L'agglutination indique le déroulement d'une réponse immunitaire.
     questions:
       - id: 1-a
+        revoir: pilote/immunite-reponse
         stem: |-
           **1- a.** A partir des données du document 1, **montrez** que la réponse immunitaire nécessite une coopération cellulaire. **(0,5 pt)**
         corrige_officiel: |-
@@ -612,6 +628,7 @@ entries:
 
           **L'oubli fréquent :** citer seulement le lot 3. Seul, il ne prouve pas que les deux sont nécessaires. Ce sont les lots 1 et 2 qui le montrent.
       - id: 1-b
+        revoir: pilote/immunite-reponse
         stem: |-
           **b. Déduisez** la nature de la réponse immunitaire mise en évidence. **Justifiez** votre réponse. **(0,5 pt)**
         corrige_officiel: |-
@@ -629,6 +646,7 @@ entries:
 
           **Le piège :** répondre « à médiation cellulaire » parce qu'il y a des lymphocytes T. Ici, les T **aident** les B. Ce qui agit à la fin, ce sont les anticorps.
       - id: "2"
+        revoir: pilote/immunite-reponse
         points: 0.5
         stem: |-
           **Donnée 2 :** à partir d'un prélèvement sanguin réalisé chez un individu sain, on prépare par centrifugation un mélange enrichi en lymphocytes T. Ces cellules sont mises en culture en présence d'une substance, la PHA, qui joue le rôle d'antigène. Le sérum surnageant (sérum S) de cette culture est prélevé puis introduit dans des milieux de cultures de lymphocytes T ou B préalablement activées et qui ne se divisaient pas avant l'introduction du sérum S. Le document 2 présente les conditions expérimentales et les résultats obtenus.
@@ -663,6 +681,7 @@ entries:
 
           **L'oubli fréquent :** dire **qui** fabrique les interleukines. Sans « lymphocytes T » dans ta phrase, il n'y a pas de coopération : on ne sait pas qui aide qui.
       - id: 3-a
+        revoir: pilote/immunite-reponse
         stem: |-
           **Donnée 3 :** Pour étudier le rôle des interleukines (substances secrétées par les lymphocytes T matures) dans la différenciation des lymphocytes B en plasmocytes, on met dans des milieux de culture des lymphocytes B avec des concentrations croissantes d'interleukines. Les lymphocytes B sont préalablement activés par contact avec un antigène. Le graphique du document 3 présente les résultats obtenus.
 
@@ -686,7 +705,7 @@ entries:
 
           **Le piège :** l'axe du bas. Chaque trait multiplie par **10** : 10, 100, 1000, 10 000. Ce n'est pas une règle ordinaire.
       - id: 3-b
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-reponse
         stem: |-
           **b.** Sachant que les plasmocytes sont les cellules responsables de la production des anticorps, **expliquez** la survenue des infections virales et bactériennes, chez les personnes atteintes par le syndrome de Di George. **(1 pt)**
         corrige_officiel: |-
@@ -905,6 +924,7 @@ entries:
       [[figure:2017-r-x3-document-1b]]
     questions:
       - id: "1"
+        revoir: pilote/immunite-reponse
         stem: |-
           1\. **Décrivez** puis **expliquez** l'évolution de la concentration du virus présentée dans la figure (a) du document1. (0,75 pts)
         corrige_officiel: |-
@@ -935,6 +955,7 @@ entries:
 
           **L'oubli fréquent :** les deux armes. Il faut citer les LTc (réponse cellulaire) **et** les anticorps (réponse humorale).
       - id: "2"
+        revoir: pilote/immunite-reponse
         stem: |-
           2\. **Comparez** la réaction du système immunitaire lors d'une réponse immunitaire primaire et d'une réponse secondaire, et **déduisez**, en **justifiant** votre réponse, l'existence d'une mémoire immunitaire. (0,75 pts)
         corrige_officiel: |-
@@ -968,6 +989,7 @@ entries:
 
           **L'oubli fréquent :** justifier. « Il y a une mémoire » ne suffit pas. Écris « **car** la deuxième réponse est plus rapide et plus forte ».
       - id: "3"
+        revoir: pilote/immunite-reponse
         stem: |-
           - Afin de déterminer les éléments responsables de la mémoire immunitaire, on présente Le document 2 qui montre les résultats d'une expérience de transfert de lymphocytes chez les souris. (Les souris numéro 2,3 et 4 n'ont jamais été en contact avec la bactérie responsable du choléra ou avec la toxine qu'elle produit).
 
@@ -1005,6 +1027,7 @@ entries:
 
           **À quoi sert la souris n°4 ?** C'est le **témoin**. Elle montre que recevoir n'importe quels lymphocytes ne suffit pas : il faut qu'ils aient déjà rencontré la toxine.
       - id: "4"
+        revoir: pilote/immunite-reponse
         stem: |-
           - Des cellules dermiques de souris sont cultivées in vitro. certaines sont saines, d'autres ont été infectées soit par un virus A soit par un virus B. Des lymphocytes cytotoxiques prélevées d'autres souris, soit saines, soit infectées par l'un ou l'autre virus, sont rajoutées dans le milieu. le document 3 présente les conditions de l'expérience et le devenir des cellules dermiques.
 
@@ -1116,6 +1139,7 @@ entries:
 
           **Autre piège :** dire que les interleukines tuent la bactérie. Ce sont les macrophages qui la détruisent.
       - id: 2-a
+        revoir: pilote/immunite-reponse
         points: 0.5
         stem: |-
           - **Donnée 2:** Parfois *Listeria monocytogenes* échappe à la phagocytose et se retrouve dans le cytoplasme des cellules hôtes (document 1), dans ce cas le système immunitaire met en œuvre un autre mécanisme pour lutter contre les cellules infectées par *Listeria.*
@@ -1160,6 +1184,7 @@ entries:
 
           **Le piège :** écrire « il faut des T4 et des T8 ». Le milieu 2 en contient aussi, et rien n'est détruit.
       - id: 2-b
+        revoir: pilote/immunite-reponse
         points: 0.5
         stem: |-
           **b. Déduisez** la nature de la réponse immunitaire dirigée contre *Listeria.*
@@ -1179,6 +1204,7 @@ entries:
 
           **L'oubli fréquent :** la justification (« car… »).
       - id: "3"
+        revoir: pilote/immunite-reponse
         stem: |-
           Le document 4 présente un schéma montrant le mécanisme de la destruction des cellules cibles inféctées par la bactérie.
 
@@ -1260,6 +1286,7 @@ entries:
 
           **L'oubli fréquent :** les jours. Une description sans dates est incomplète.
       - id: "2"
+        revoir: pilote/immunite-reponse
         stem: |-
           - **Donnée 2 :** Chez des souris infectées par le virus de la grippe, on mesure l'évolution, en fonction du temps, du nombre de lymphocytes T cytotoxiques dans les poumons et l'évolution de la concentration sanguine en virus de la grippe. Le document 2 présente les résultats obtenus.
 
@@ -1295,6 +1322,7 @@ entries:
 
           **L'oubli fréquent :** la troisième étape, quand les LTc diminuent. Elle vaut autant que les deux autres.
       - id: "3"
+        revoir: pilote/immunite-reponse
         stem: |-
           - **Donnée 3 :** Les schémas du document 3 résument le mode d'action des lymphocytes T cytotoxiques et des anticorps contre le virus de la grippe.
 
@@ -1386,7 +1414,7 @@ entries:
           **Le piège :** écrire « il aide à la défense ». C'est trop vague. Dis ce qu'il **fait** au microbe ou au phagocyte.
       - id: II-1
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule proposition correcte. **Recopiez,** sur votre feuille de réponses, les couples : (1,…) ; (2,…) ; (3,…) ; (4,…) et **adressez** à chaque numéro la lettre qui correspond à la proposition correcte. **(2 pts)**
 
@@ -1414,7 +1442,7 @@ entries:
           **Le piège :** voir « thymus » et cocher a ou b. Il faut que les **deux** organes soient centraux.
       - id: II-2
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **2. Par rapport à la réponse immunitaire primaire, la réponse secondaire est :**
 
@@ -1438,7 +1466,7 @@ entries:
           Réponse **c**. C'est le principe du vaccin.
       - id: II-3
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **3. Le complexe immun se forme par liaison entre :**
 
@@ -1496,7 +1524,7 @@ entries:
           L'**histamine** et les **prostaglandines** la déclenchent. Elles dilatent les vaisseaux, et les prostaglandines participent à la douleur.
       - id: III-2
         points: 0.25
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **2** Au cours de la réaction immunitaire spécifique, les lymphocytes T₄ reconnaissent directement l'antigène.
         corrige_officiel: |-
@@ -1509,7 +1537,7 @@ entries:
           **Pour ne plus confondre :** le lymphocyte **B** reconnaît l'antigène directement ; le lymphocyte **T** a besoin d'une présentation.
       - id: III-3
         points: 0.25
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **3** Les lymphocytes B interviennent dans la réaction immunitaire spécifique humorale.
         corrige_officiel: |-
@@ -1532,7 +1560,7 @@ entries:
 
           **Le piège :** le début de la phrase est juste. L'erreur est le tout dernier mot : lis jusqu'au bout.
       - id: IV
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **IV. Recopiez,** sur votre feuille de réponses, les couples : (1,…) ; (2,…) ; (3,…) ; (4,…) et **adressez** à chacune des cellules effectrices de la réponse immunitaire de l'ensemble **1** la lettre qui lui correspond parmi leurs fonctions indiquées dans l'ensemble **2.** **(1 pt)**
 
@@ -1576,7 +1604,7 @@ entries:
     questions:
       - id: I-1
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **I.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** les couples (1,…) ; (2,…) ; (3,…) ; (4,…), et **donnez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
 
@@ -1621,7 +1649,7 @@ entries:
           **Le piège :** confondre avec le **vaccin**. C'est lui qui donne une immunité active et une mémoire, mais il lui faut du temps.
       - id: I-3
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **3- La mémoire immunitaire se manifeste par :**
 
@@ -1640,7 +1668,7 @@ entries:
           **Pourquoi pas a ni b ?** Après la réponse, la plupart des plasmocytes meurent et le taux d'anticorps baisse. Les cellules mémoire, elles, restent.
       - id: I-4
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **4- Les lymphocytes Tc reconnaissent les cellules infectées suite à la liaison :**
 
@@ -1697,7 +1725,7 @@ entries:
           Le mot qui rend la phrase fausse est « **spécifiquement** ». Un macrophage mange beaucoup d'intrus différents : il est **non spécifique**. Ce sont les lymphocytes B et T qui reconnaissent un seul antigène.
       - id: III-b
         points: 0.25
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **b.** Les immunoglobulines sont des protéines sériques qui se lient spécifiquement aux antigènes.
         corrige_officiel: |-

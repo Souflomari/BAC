@@ -141,18 +141,18 @@ const ex4 = {
   id: "rep-lyse", titre: "Prévoir une lyse", niveau: 2, capacites: cap("2.3"), erreurs: [X.mono, X.uni, X.deux, X.lu, X.hs],
   gen(h) {
     const [p, q] = h.pick([["X", "Y"], ["V", "W"], ["J", "K"]]), s = h.pick([p, q]), a = s === p ? q : p, cas = h.int(0, 2), oui = (b) => (b ? "oui" : "non");
-    const cel = [["saine", null], [`infectée par ${p}`, p], [`infectée par ${q}`, q]], CAS = [
+    const cel = h.melange([["saine", null], [`infectée par ${p}`, p], [`infectée par ${q}`, q]]), li = (v) => cel.findIndex((x) => x[1] === v) + 1, paire = (x, y) => `Les lignes ${Math.min(li(x), li(y))} et ${Math.max(li(x), li(y))}`, CAS = [
       { q: `Des LTc de la souris infectée par ${a} rencontrent une cellule infectée par ${a}, de la même souche. Que devient-elle ?`, r: lyse(a, a), O: [["Détruite : ces LTc visent ce virus", 1, `Oui : même virus, et même CMH.`], [`Intacte : seul ${s} fait agir des LTc`, 0, `Chaque souris a des LTc contre le virus qu’elle a rencontré. Ici, c’est ${a}.`, X.uni], ["Détruite : tout LTc tue une cellule infectée", 0, `Le verdict est juste, pas la raison. Dans le tableau, la cellule infectée par ${a} est restée intacte.`, X.uni]] },
       { q: `On remplace la cellule infectée par ${s} par une cellule d’une autre souche, infectée par ${s} aussi. En quelques heures, que devient-elle ?`, r: lyse(s, s, false), O: [["Intacte : son CMH n’est pas le bon", 1, "Oui : un LTc lit le peptide et le CMH ensemble."], ["Détruite : elle montre le bon peptide", 0, "Le peptide y est, mais sur un autre CMH. Le LTc ne le lit pas.", X.mono], ["Intacte : ce virus n’entre pas chez elle", 0, "L’énoncé dit qu’elle est infectée. Cherche ce qui change dans ce qu’elle montre.", X.lu]] },
       { q: `Une autre souris a rencontré ${p} et ${q}. On met ses LT avec une cellule infectée par ${a}, de même souche. Que devient-elle ?`, r: true, O: [[`Détruite : certains de ses LTc visent ${a}`, 1, "Oui : cette souris a deux groupes de LTc, un par virus."], [`Détruite : chacun de ses LTc vise ${p} et ${q}`, 0, "Le verdict est juste, pas la raison. Un LTc n’a qu’un type de récepteur.", X.uni], [`Intacte : ses LTc hésitent entre ${p} et ${q}`, 0, "Chaque LTc a sa cible. Ceux qui visent l’autre virus ne gênent pas.", X.hs]] },
     ], K = CAS[cas];
     return {
-      enonce: `On prélève des LT chez une souris infectée par le virus ${s}, il y a une semaine. On les met avec des cellules de peau de la même souche (expérience inventée).${tableau(["Cellule de peau", "Détruite ?"], cel.map(([n, v]) => [n, oui(lyse(s, v))]))}`,
+      enonce: `On prélève des LT chez une souris infectée par le virus ${s}, il y a une semaine. On les met avec des cellules de peau de la même souche (expérience inventée).${tableau(["Ligne", "Cellule de peau", "Détruite ?"], cel.map(([n, v], k) => [String(k + 1), n, oui(lyse(s, v))]))}`,
       questions: [
-        qcm(h, "Quelles lignes montrent qu’il faut le bon virus, et pas seulement une infection ?", [
-          [`« infectée par ${p} » et « infectée par ${q} »`, 1, "Oui : les deux sont infectées, et une seule est détruite."],
-          [`« saine » et « infectée par ${s} »`, 0, "Ces deux lignes montrent qu’il faut une infection. Pas laquelle.", X.deux],
-          [`« saine » et « infectée par ${a} »`, 0, "Les deux restent intactes : cette paire ne montre aucune différence.", X.deux]], "Cherche deux cellules infectées, avec deux résultats différents."),
+        qcm(h, "Quelles lignes du tableau montrent qu’il faut le bon virus, et pas seulement une infection ?", [
+          [paire(p, q), 1, "Oui : les deux sont infectées, et une seule est détruite."],
+          [paire(null, s), 0, "Ces deux lignes montrent qu’il faut une infection. Pas laquelle.", X.deux],
+          [paire(null, a), 0, "Les deux restent intactes : cette paire ne montre aucune différence.", X.deux]], "Cherche deux cellules infectées, avec deux résultats différents."),
         qcm(h, K.q, K.O, "Vérifie deux choses : le peptide, et le CMH qui le porte."),
         qcm(h, "Quelle caractéristique de la réponse immunitaire ce tableau montre-t-il ?", [
           ["La spécificité", 1, "Oui : ces LTc ne visent qu’un virus."],
@@ -248,10 +248,12 @@ const ex7 = {
         qcm(h, "Que devient l’hypothèse d’un affaiblissement ?", baisse ? [
           ["Elle est vérifiée : la mesure baisse dans le lot 2", 1, `Oui : ${e} au lieu de ${t}.`],
           ["Elle est vérifiée : la mesure monte dans le lot 2", 0, "Le verdict est juste, pas la lecture. Compare encore les deux nombres.", X.lu],
-          ["Elle est rejetée : la mesure baisse dans le lot 2", 0, "Une baisse, c’est justement ce que l’hypothèse prévoyait.", X.inv]] : [
+          ["Elle est rejetée : la mesure baisse dans le lot 2", 0, "Une baisse, c’est justement ce que l’hypothèse prévoyait.", X.inv],
+          ["Elle est rejetée : la mesure monte dans le lot 2", 0, "Relis les deux nombres, puis demande-toi ce que l’hypothèse prévoyait.", X.lu]] : [
           ["Elle est rejetée : la mesure monte dans le lot 2", 1, `Oui : ${e} au lieu de ${t}. Il faut chercher une autre cause.`],
           ["Elle est rejetée : la mesure baisse dans le lot 2", 0, "Le verdict est juste, pas la lecture. Compare encore les deux nombres.", X.lu],
-          ["Elle est vérifiée : la mesure monte dans le lot 2", 0, "Un affaiblissement donnerait une baisse. On garde les données, pas l’idée.", X.inv]], "Que prévoit l’hypothèse : une hausse, ou une baisse ?"),
+          ["Elle est vérifiée : la mesure monte dans le lot 2", 0, "Un affaiblissement donnerait une baisse. On garde les données, pas l’idée.", X.inv],
+          ["Elle est vérifiée : la mesure baisse dans le lot 2", 0, "C’est ce qu’elle prévoyait. Mais relis les deux nombres.", X.lu]], "Que prévoit l’hypothèse : une hausse, ou une baisse ?"),
       ],
       correction: [{ t: `Hypothèse : ${K.f} affaiblit ${K.d}. Elle prévoit une baisse dans le lot 2.` }, { t: `Mesures : ${e} dans le lot 2, contre ${t} dans le lot témoin.` }, { t: baisse ? "La mesure baisse, comme prévu : l’hypothèse est vérifiée." : "La mesure monte, au lieu de baisser : l’hypothèse est rejetée. Un résultat inattendu est un résultat." }],
     };

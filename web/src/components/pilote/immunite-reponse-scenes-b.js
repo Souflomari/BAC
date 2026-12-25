@@ -35,11 +35,10 @@ export function scenesB(ctx, O) {
       this.an = V.flatMap(([x, y], i) => [30, 150, 270].map((d, j) => { const a = (d * Math.PI) / 180; return { a: [350 + ((i * 3 + j) * 97) % 300, 205 + (j % 2) * 34, (i * 70 + j * 40) % 360], b: [x + 54 * Math.sin(a), y - 54 * Math.cos(a), d + 180], e: anti(G, 0, 0, 0, 0.7) }; }));
       fx(G, 200, 390, "virus", "im-p s-a", "middle"); virus(G, 200, 320, 0.95); fx(G, 815, 390, "anticorps", "im-p s-ink", "middle"); anti(G, 815, 318, 0, 0.9);
       /* deux sérums (2024 normale, document 1) */
-      G = J("aslo"); [["sujet A", 270, 1], ["sujet B", 730, 0]].forEach(([n, x, lys]) => {
-        E("path", { d: `M${x - 97} 210 L${x - 97} 460 Q${x - 97} 557 ${x} 557 Q${x + 97} 557 ${x + 97} 460 L${x + 97} 210 Z`, class: lys ? "s-a" : "reg f-c", ...(lys ? { opacity: 0.45 } : {}) }, G); E("path", { d: `M${x - 100} 150 L${x - 100} 460 Q${x - 100} 560 ${x} 560 Q${x + 100} 560 ${x + 100} 460 L${x + 100} 150`, class: "k-ink nofill", "stroke-width": 6 }, G); fx(G, x, 128, n, "im-n s-ink", "middle");
-        const R = graine(4); for (let i = 0; i < 16; i++) { const a = x - 58 + (i % 6) * 23 + (i > 11 ? 23 : 0), b = 500 - Math.floor(i / 6) * 24 + (i % 2) * 6; if (lys) E("path", { d: `M${f1(a - 10)} ${f1(b)} q10 ${f1(-14 + R() * 6)} 20 0`, class: "k-ink nofill", "stroke-width": 4 }, G); else E("circle", { cx: f1(a), cy: f1(b), r: 12, class: "im-glob k-ink", "stroke-width": 3 }, G); }
-        fx(G, x, 605, lys ? "liquide rougi" : "liquide incolore", "im-p s-ink", "middle"); fx(G, x, 645, lys ? "globules lysés" : "globules intacts", "im-p s-ink", "middle"); });
-      fx(G, 500, 706, "sérum + globules rouges + toxine", "im-p s-dim", "middle");
+      G = J("aslo"); [["sujet A", 130, 1], ["sujet B", 610, 0]].forEach(([n, x, lys]) => {
+        E("path", { d: `M${x - 87} 205 L${x - 87} 330 Q${x - 87} 417 ${x} 417 Q${x + 87} 417 ${x + 87} 330 L${x + 87} 205 Z`, class: lys ? "s-a" : "reg f-c", ...(lys ? { opacity: 0.45 } : {}) }, G); E("path", { d: `M${x - 90} 160 L${x - 90} 330 Q${x - 90} 420 ${x} 420 Q${x + 90} 420 ${x + 90} 330 L${x + 90} 160`, class: "k-ink nofill", "stroke-width": 6 }, G); fx(G, x, 138, n, "im-n s-ink", "middle");
+        const R = graine(4); for (let i = 0; i < 16; i++) { const a = x - 58 + (i % 6) * 23 + (i > 11 ? 23 : 0), b = 372 - Math.floor(i / 6) * 24 + (i % 2) * 6; if (lys) E("path", { d: `M${f1(a - 10)} ${f1(b)} q10 ${f1(-14 + R() * 6)} 20 0`, class: "k-ink nofill", "stroke-width": 4 }, G); else E("circle", { cx: f1(a), cy: f1(b), r: 12, class: "im-glob k-ink", "stroke-width": 3 }, G); }
+        fx(G, x + 112, 270, lys ? "liquide rougi" : "liquide incolore", "im-p s-ink", "start"); fx(G, x + 112, 350, lys ? "globules lysés" : "globules intacts", "im-p s-ink", "start"); });
     },
     render() {
       const p = this.p, t = clamp(p.t, 0, 1), s = t * t * (3 - 2 * t); this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0); show(this.B, p.b);
@@ -77,10 +76,10 @@ export function scenesB(ctx, O) {
   scene("barres", {
     p: { jeu: "transfert", r: 0, ti: "", su: "" },
     build(g) {
-      this.T = titre(g); const X0 = 130, X1 = 950, Y0 = 480, Y1 = 170, Y = (v) => Y0 - ((Y0 - Y1) * v) / 25;
-      [0, 10, 20].forEach((v) => { E("line", { x1: X0, y1: Y(v), x2: X1, y2: Y(v), class: v ? "k-line" : "k-ink", "stroke-width": v ? 3 : 5 }, g); fx(g, X0 - 14, Y(v) + 10, String(v), "im-p s-ink", "end"); }); fx(g, 40, 134, "anticorps contre la toxine (UA)", "im-p s-ink", "start");
+      this.T = titre(g); const X0 = 130, X1 = 950, Y0 = 295, Y1 = 145, Y = (v) => Y0 - ((Y0 - Y1) * v) / 25;
+      [0, 10, 20].forEach((v) => { E("line", { x1: X0, y1: Y(v), x2: X1, y2: Y(v), class: v ? "k-line" : "k-ink", "stroke-width": v ? 3 : 5 }, g); fx(g, X0 - 14, Y(v) + 10, String(v), "im-p s-ink", "end"); }); fx(g, 40, 100, "anticorps contre la toxine (UA)", "im-p s-ink", "start");
       this.q = E("g", {}, g); this.b = E("g", {}, g);
-      TRANSFERT.forEach(([n, v], i) => { const x = 330 + i * 400; E("rect", { x: x - 75, y: Y(v), width: 150, height: Y0 - Y(v), class: "im-barre", "stroke-width": 5 }, this.b); fx(this.b, x, Y(v) - 14, `≈ ${fr(v)}`, "im-n s-ink", "middle"); fx(this.q, x, Y0 - 40, "?", "im-g s-dim", "middle"); fx(g, x, Y0 + 50, n, "im-n s-ink", "middle"); [["a reçu les lymphocytes", "d’une souris qui a vu", "la toxine il y a un an"], ["a reçu les lymphocytes", "d’une souris qui n’a", "jamais vu la toxine"]][i].forEach((l, j) => fx(g, x, Y0 + 98 + j * 40, l, "im-p s-ink", "middle")); });
+      TRANSFERT.forEach(([n, v], i) => { const x = 330 + i * 400; E("rect", { x: x - 75, y: Y(v), width: 150, height: Y0 - Y(v), class: "im-barre", "stroke-width": 5 }, this.b); fx(this.b, x, Y(v) - 14, `≈ ${fr(v)}`, "im-n s-ink", "middle"); fx(this.q, x, Y0 - 40, "?", "im-g s-dim", "middle"); fx(g, x, Y0 + 42, n, "im-n s-ink", "middle"); [["a reçu les lymphocytes", "d’une souris qui a vu", "la toxine il y a un an"], ["a reçu les lymphocytes", "d’une souris qui n’a", "jamais vu la toxine"]][i].forEach((l, j) => fx(g, x, Y0 + 84 + j * 38, l, "im-p s-ink", "middle")); });
     },
     render() { this.T.set(this.p.ti, this.p.su); show(this.q, 1 - this.p.r * 2); show(this.b, this.p.r * 2 - 1); },
   });
@@ -98,7 +97,7 @@ export function scenesB(ctx, O) {
     render() {
       const p = this.p, T = TABLES[p.T]; if (!T) return;
       this.Tt.set(T.ti, T.su); this.C.forEach((c, i) => show(c, p.hc[i] ? 1 : 0));
-      const nc = T.cols.length, n = T.rows.length + 1, H = Math.min(96, 590 / n), y0 = 108 + Math.max(0, (590 - H * n) / 2 - 30);
+      const nc = T.cols.length, n = T.rows.length + 1, H = Math.min(96, 590 / n), y0 = 108;
       const tete2 = T.cols.some((c) => c.includes("(")), dt = tete2 ? 22 : 0;   // une unité sous le nom : la ligne d’en-tête est plus haute
       const long = Math.max(...T.rows.map((r) => r.l.length)), wl = clamp(long * 16.5 + 36, 120, nc === 2 ? 400 : 370), w = (940 - wl) / (nc - 1);
       this.L.forEach((R, i) => {
