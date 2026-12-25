@@ -217,7 +217,7 @@ const STEPS=[
     ['(2, 1)',false,`La seconde coordonnée de ${NW(`α${U} + β${V}`)} est toujours le double de la première. Ici, 1 n’est pas le double de 2.`,`Dans ${U} et dans ${V}, quel lien vois-tu entre les deux coordonnées ?`],
     ['(3, 5)',false,`La seconde coordonnée de ${NW(`α${U} + β${V}`)} est toujours le double de la première. Ici, 5 n’est pas le double de 3.`,`Dans ${U} et dans ${V}, quel lien vois-tu entre les deux coordonnées ?`],
     ['(3, 6)',true,`Oui : c’est ${NW(`${U} + ${V}`)}. Tout ce qu’on fabrique reste sur la même droite.`]]),
-    reveal:[{p:{gr:1,lg:'tout reste sur une droite',lo:1},d:900},{p:{},d:1200},{p:{vx:3,vy:5,su:'*v* va de (2, 4) à (3, 5)',lg:'on écarte *v* de la droite'},d:1800},{p:{su:'*u* = (1, 2) et *v* = (3, 5)',lg:'le plan entier se couvre'},d:300}],
+    reveal:[{p:{pv:1,gr:1,lg:'tout reste sur une droite',lo:1},d:900},{p:{},d:1200},{p:{vx:3,vy:5,su:'*v* va de (2, 4) à (3, 5)',lg:'on écarte *v* de la droite'},d:1800},{p:{su:'*u* = (1, 2) et *v* = (3, 5)',lg:'le plan entier se couvre'},d:300}],
     apres:{html:`Avec ${NW(`${V} = (3, 5)`)}, on atteint tout le plan. Une famille qui fabrique tous les vecteurs de ${E} est [[generatrice|génératrice]] de ${E}.`}}},
 {cle:'generatrice',beat:4,scene:'copie',d:1,set:CO('generatrice'),sujet:'prouver qu’une famille est génératrice',
   text:[`Un dessin ne prouve rien. Prouvons que ${NW(`${U} = (1, 2)`)} et ${NW(`${V} = (3, 5)`)} fabriquent tous les vecteurs de ${R2}.`,{t:'Par quoi commences-tu ?',fort:true}],

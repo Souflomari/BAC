@@ -23,11 +23,11 @@ export function StructuresCorpsPilote({ premiere }: { premiere?: PremiereEtape }
       pourquoi={
         <>
           <li>
-            <b>Une énigme d’abord.</b> Combien de nombres sont égaux à leur carré ? Dans ℝ, deux. Modulo 6, la réponse change, et
+            <b>Une énigme d’abord.</b> Combien de nombres sont égaux à leur carré ? Dans ℝ, deux. Modulo 6, la réponse change, et
             une preuve que tu connais par cœur devient fausse. La leçon trouve pourquoi.
           </li>
           <li>
-            <b>L’idée avant le mot.</b> Anneau, diviseur de zéro, corps, famille libre, base : tu calcules sur un exemple, tu vois ce
+            <b>L’idée avant le mot.</b> Anneau, diviseur de zéro, corps, famille libre, base : tu calcules sur un exemple, tu vois ce
             qui marche ou ce qui casse, puis le mot arrive.
           </li>
           <li>
