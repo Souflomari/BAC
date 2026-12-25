@@ -61,6 +61,7 @@ export const MATIERES: Record<string, Matiere> = {
   "plans-spheres": "maths",
   "produit-vectoriel": "maths",
   climat: "svt",
+  "immunite-soi": "svt",
   "mouvement-plan": "physique",
   "particule-chargee": "physique",
   "oscillateur-elastique": "physique",
@@ -189,6 +190,9 @@ const SRC_ROT = "docs/refonte/specs/rotation.md §5";
 // L’atome et la mécanique de Newton : 1.4.6.x en SM et PC, rien en SVT.
 const ATO = (...n: number[]) => n.flatMap((k) => [`pc-sm 1.4.6.${k}`, `pc-pc 1.4.6.${k}`]);
 const SRC_ATO = "docs/refonte/specs/atome.md §5";
+// Le soi, le non-soi et la première défense : 5.1 et une partie de 5.2, filière SVT.
+const IMS = (...n: string[]) => n.map((k) => `svt-svt 5.${k}`);
+const SRC_IMS = "docs/refonte/specs/immunite-soi.md §5";
 const SRC_HS = "docs/refonte/specs/codominance-letal-sexe.md §7 et §11";
 
 export const CONCEPTIONS: Conception[] = [
@@ -1676,6 +1680,23 @@ export const CONCEPTIONS: Conception[] = [
   { id: "ato.un-niveau", lecon: "atome", libelle: "une transition jugée à un seul de ses deux niveaux", capacites: ATO(4, 5), etapes: ["sm13-e"], exercices: [["atome", "at-identifier", "écart voisin"], ["atome", "at-spectre", "raie attribuée sans comparer les écarts"]], source: SRC_ATO },
   { id: "ato.raies-sombres", lecon: "atome", libelle: "les raies d’absorption supposées sans rapport avec les raies d’émission", capacites: ATO(5), etapes: ["absorption"], exercices: [], source: SRC_ATO },
   { id: "ato.couleur-nombre", lecon: "atome", libelle: "la couleur supposée dépendre du nombre de photons", capacites: ATO(4, 5), etapes: ["lampadaire"], exercices: [], source: SRC_ATO },
+  { id: "ims.abo-cmh", lecon: "immunite-soi", libelle: "ABO, CMH et anticorps pris les uns pour les autres", capacites: IMS("1.1", "1.2"), etapes: ["cmh-ou"], exercices: [["immunite-soi", "soi-membrane", "ABO, CMH et anticorps confondus"], ["immunite-soi", "soi-partie-un", "ABO, CMH et anticorps confondus"]], source: `${SRC_IMS} (SYS)` },
+  { id: "ims.marqueur-anticorps", lecon: "immunite-soi", libelle: "le marqueur porté par les globules et l’anticorps du sérum échangés", capacites: IMS("1.1"), etapes: ["abo-lire"], exercices: [["immunite-soi", "soi-abo", "marqueur et anticorps échangés"]], source: `${SRC_IMS} (AGAC)` },
+  { id: "ims.donneur-vise", lecon: "immunite-soi", libelle: "le marqueur du receveur surveillé au lieu de celui du donneur", capacites: IMS("1.1"), etapes: ["abo-don"], exercices: [["immunite-soi", "soi-abo", "le marqueur du receveur visé au lieu de celui du donneur"]], source: `${SRC_IMS} (VISE)` },
+  { id: "ims.support-peptide", lecon: "immunite-soi", libelle: "le CMH et le peptide qu’il porte confondus, ou le CMH cru changé par l’infection", capacites: IMS("1.2"), etapes: ["montre-pari", "inconnus", "rappel", "pont"], exercices: [["immunite-soi", "soi-membrane", "le support et le peptide confondus"], ["immunite-soi", "soi-partie-un", "le support et le peptide confondus"]], source: `${SRC_IMS} (SMOD)` },
+  { id: "ims.virus-cache", lecon: "immunite-soi", libelle: "un microbe entré dans la cellule cru invisible du dehors", capacites: IMS("1.2"), etapes: ["montre-pari"], exercices: [["immunite-soi", "soi-membrane", "un microbe entré cru invisible"]], source: `${SRC_IMS} (CACHE)` },
+  { id: "ims.dose", lecon: "immunite-soi", libelle: "le rejet jugé sur la part de gènes en commun", capacites: IMS("1.1"), etapes: ["region-pari"], exercices: [["immunite-soi", "soi-greffes", "le rejet jugé sur la ressemblance"]], source: `${SRC_IMS} (DOSE)` },
+  { id: "ims.operation", lecon: "immunite-soi", libelle: "le rejet attribué à l’opération, ou au passage d’un animal à un autre", capacites: IMS("1.1"), etapes: ["greffes-lire", "greffes-cause"], exercices: [["immunite-soi", "soi-greffes", "le rejet attribué à l’opération ou à l’animal"]], source: `${SRC_IMS} (LES)` },
+  { id: "ims.manque", lecon: "immunite-soi", libelle: "ce qui manque au greffon pris pour la cause du rejet", capacites: IMS("1.1"), etapes: ["hybrides", "retour"], exercices: [["immunite-soi", "soi-greffes", "ce qui manque au greffon pris pour la cause"]], source: `${SRC_IMS} (sens inversé)` },
+  { id: "ims.fratrie", lecon: "immunite-soi", libelle: "deux membres d’une famille crus porteurs du même CMH", capacites: IMS("1.3"), etapes: [], exercices: [["immunite-soi", "soi-haplotypes", "la même famille crue identique"], ["immunite-soi", "soi-partie-un", "la même famille crue identique"]], source: `${SRC_IMS} (FRAT)` },
+  { id: "ims.dominance", lecon: "immunite-soi", libelle: "un allèle du CMH cru dominant", capacites: IMS("1.3"), etapes: ["cmh-genes"], exercices: [["immunite-soi", "soi-haplotypes", "un allèle du CMH cru dominant"], ["immunite-soi", "soi-partie-un", "un allèle du CMH cru dominant"]], source: `${SRC_IMS} (+2)` },
+  { id: "ims.sans-microbe", lecon: "immunite-soi", libelle: "pas de microbe, donc pas de réaction", capacites: IMS("2.1"), etapes: ["epine-pari"], exercices: [["immunite-soi", "inn-signes", "pas de microbe, donc pas de réaction"]], source: `${SRC_IMS} (INF0)` },
+  { id: "ims.sans-cellules", lecon: "immunite-soi", libelle: "l’inflammation réduite à du liquide et à des vaisseaux, sans cellules", capacites: IMS("2.1", "2.2"), etapes: [], exercices: [["immunite-soi", "inn-signes", "les cellules oubliées dans l’inflammation"]], source: `${SRC_IMS} (INFV)` },
+  { id: "ims.inflammation-nuit", lecon: "immunite-soi", libelle: "l’inflammation prise pour une maladie, ou pour un simple signe", capacites: IMS("2.2"), etapes: ["bloque-pari"], exercices: [], source: `${SRC_IMS} (INFM)` },
+  { id: "ims.premiere-specifique", lecon: "immunite-soi", libelle: "la première défense crue spécifique, ou en attente d’un apprentissage", capacites: IMS("2.1", "2.2"), etapes: ["avale-pari"], exercices: [["immunite-soi", "inn-phagocytose", "la première défense crue spécifique"], ["immunite-soi", "soi-partie-un", "la première défense crue spécifique"]], source: `${SRC_IMS} (SPE)` },
+  { id: "ims.complement-anticorps", lecon: "immunite-soi", libelle: "le complément pris pour un anticorps, ou pour un effet de l’infection", capacites: IMS("2.2"), etapes: ["serum-pari"], exercices: [["immunite-soi", "inn-tubes", "le complément pris pour un anticorps"], ["immunite-soi", "soi-partie-un", "le complément pris pour un anticorps"]], source: `${SRC_IMS} (COMP)` },
+  { id: "ims.temoin", lecon: "immunite-soi", libelle: "une expérience sans le bon témoin", capacites: IMS("2.4"), etapes: ["serum-temoin", "protocole"], exercices: [["immunite-soi", "inn-tubes", "témoin mal choisi"]], source: `${SRC_IMS} (+3)` },
+  { id: "ims.expliquer-comparer", lecon: "immunite-soi", libelle: "expliquer ou recopier des valeurs au lieu de comparer et de déduire", capacites: IMS("2.4"), etapes: ["bac24-geste"], exercices: [["immunite-soi", "inn-tubes", "valeurs lues sans comparer"], ["immunite-soi", "inn-tubes", "expliquer au lieu de déduire"]], source: `${SRC_IMS} (+4)` },
 ];
 
 const P = "proposition à relire" as const;

@@ -53,6 +53,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "energie-ressort": "L’énergie du ressort",
   rotation: "La rotation",
   atome: "L’atome et Newton",
+  "immunite-soi": "Le soi, le non-soi et la première défense",
   dechets: "Les ordures ménagères",
   denombrement: "Compter un tirage",
   conditionnelles: "Sachant que…",

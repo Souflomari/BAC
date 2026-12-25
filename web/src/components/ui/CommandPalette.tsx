@@ -101,6 +101,7 @@ const MOTS_LECON: Record<string, string> = {
   eaux: "pollution DBO5 DCO eutrophisation nitrates bioaccumulation pesticides",
   "plans-spheres": "géométrie espace produit scalaire orthogonal vecteur normal équation cartésienne plan distance sphère tangent cercle représentation paramétrique",
   "produit-vectoriel": "géométrie espace trois points plan (ABC) vecteur normal alignés colinéaires aire triangle parallélogramme distance point droite repère orthonormé direct",
+  "immunite-soi": "immunologie immunité CMH HLA histocompatibilité greffe rejet soi modifié peptide groupe sanguin ABO inflammation histamine phagocytose macrophage diapédèse complément opsonisation",
   climat: "effet de serre CO2 méthane réchauffement pergélisol ozone CFC pluies acides nucléaire radioactivité déchets énergies renouvelables",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
