@@ -1,188 +1,173 @@
 # Spec v3 : l'atome et la mécanique de Newton (`pc/atome`)
 
 > Plan d'auteur pour `/pilote/atome` (fichiers `atome-*.js`), chapitre `atome-mecanique-newton`, filières **SM et PC** (`filieres: ["sm-a", "sm-b", "pc"]`), dernière
-> leçon de la mécanique. Règles : [`07`](../07-regles-du-format.md), [`08`](../08-kit-de-lecon.md), [`09`](../09-regles-du-mouvement.md). Fiche : bible M9
-> (`docs/bible/02-physique.md` l. 1666-1730). Relevé : [`fin-mecanique-releve.md`](../../sujets/pc/fin-mecanique-releve.md). Leçon minée, non portée :
-> `content/pc/atome-mecanique-newton/`.
+> leçon de la mécanique. Règles : [`07`](../07-regles-du-format.md), [`08`](../08-kit-de-lecon.md), [`09`](../09-regles-du-mouvement.md),
+> [`reponse-ecrite`](reponse-ecrite.md). Fiche : bible M9 (`docs/bible/02-physique.md`). Relevé : [`fin-mecanique-releve.md`](../../sujets/pc/fin-mecanique-releve.md).
+> Leçon minée, non portée : `content/pc/atome-mecanique-newton/`.
 >
-> **Leçon courte : 25 étapes** (23 en parcours PC), 6 gabarits. Pas de manipulation : aucun réglage n'apprend plus que les flèches de l'échelle.
+> **Leçon courte : 30 écrans** (29 étapes et la fin), 6 gabarits, le même parcours en SM et en PC. Révisé avant l'écriture : voir le § 9.
 
 ## 1. Portée
 
 ### 1.1 Le cadre, mot pour mot
-Mêmes identifiants et libellés en PC (p. 13, `pc-pc.yaml` l. 368-372) et en SM (p. 14, `pc-sm.yaml` l. 383-387). **Rien en SVT.**
+Mêmes identifiants et libellés en PC (p. 13, `pc-pc.yaml`) et en SM (p. 14, `pc-sm.yaml`). **Rien en SVT.**
 
 | Id | Libellé | Étapes |
 |---|---|---|
-| `1.4.6.1` | « Connaître les expressions de la force d'interaction gravitationnelle et de la force d'interaction électrostatique. » | 1, 3 à 5 |
-| `1.4.6.2` | « Connaître que l'énergie de l'atome est quantifiée. » | 9 à 11, 16, 19, 20, 25 |
-| `1.4.6.3` | « Savoir que la mécanique de Newton ne permet pas d'expliquer la quantification de l'énergie de l'atome. » | 6 à 8 |
-| `1.4.6.4` | « Connaître et exploiter la relation ΔE = h.ν . » | 12 à 15, 18, 21 à 24 |
-| `1.4.6.5` | « Expliquer le spectre de raies. » | 2, 9, 17, 22, 24, 25 |
+| `1.4.6.1` | « Connaître les expressions de la force d'interaction gravitationnelle et de la force d'interaction électrostatique. » | `sav-gravite`, `coulomb`, `rapport-forces`, `rapport-r` |
+| `1.4.6.2` | « Connaître que l'énergie de l'atome est quantifiée. » | `raies-energies`, `escalier`, `fondamental`, `montee`, `sm13-a`, `sm13-d` |
+| `1.4.6.3` | « Savoir que la mécanique de Newton ne permet pas d'expliquer la quantification de l'énergie de l'atome. » | `satellite`, `rampe`, `couleur`, `contradiction` |
+| `1.4.6.4` | « Connaître et exploiter la relation ΔE = h.ν . » | `descente` à `rappel`, `pc15`, `sm13-b`, `sm13-c`, `bac-redige` |
+| `1.4.6.5` | « Expliquer le spectre de raies. » | `raies-pari`, `raies-energies`, `absorption`, `lampadaire`, `sm13-e`, `retour` |
 
-**Au bac** : jamais tombé en PC (36 sujets lus) ; deux fois en SM (2013 R, 2,25 points ; 2017 N, 1 point, dans l'optique). L'annexe 1 (PC p. 22, SM p. 24) nomme aussi les niveaux d'énergie « d'une molécule et d'un noyau » : une phrase dans l'`apres` de 11, le noyau étant déjà vu dans `noyaux`. Les documents du dépôt qui disent « jamais » sont à corriger pour
-la SM.
+**Au bac.** Cinq sujets au moins, et non deux :
+
+| Sujet | Où | Ce qui est demandé | Vu |
+|---|---|---|---|
+| SM 2013 R (RS31) | exercice 3, deuxième partie, 2,25 pts | absorption, λ d'une transition, transition d'une λ | image |
+| SM 2017 N (NS30F) | dans l'optique, 1 pt | énergie d'un photon en eV, les deux niveaux du néon | image |
+| SM 2015 R (RS31) | dans l'optique, 0,5 pt | ΔE entre deux niveaux du néon, en MeV | image |
+| PC 2013 N | dans les ondes, 0,5 pt | énergie d'un photon en eV | image |
+| PC 2015 N | QCM des ondes, 0,5 pt | énergie d'un photon en J | image |
+
+La formule E = h·ν sert aussi dans le nucléaire (PC 2016 N et R, vus dans le texte du PDF seulement) : hors de cette leçon.
+Recherche faite sur le texte de 62 PDF ; treize scans sans couche de texte (dont PC 2021 N et 2022 N) n'ont pas été cherchés : « au moins ».
 
 ### 1.2 Hors cadre, et pourquoi
-La formule E_n = −13,6/n² n'est pas exigée : l'énoncé la donne (SM 2013 R, vu sur image). Le calcul de l'orbite, le rayonnement d'une charge accélérée et la chute de l'électron [DÉDUIT] : l'ancienne leçon y
-passait la moitié de son temps ; le cadre demande seulement de **savoir** que Newton n'explique pas la quantification. Une phrase et une fiche, pas de calcul noté. Le modèle de Bohr, les
-orbitales : non.
+E_n = −13,6/n² n'est pas exigée : l'énoncé la donne (SM 2013 R). Le calcul de l'orbite de l'électron, le rayonnement d'une charge accélérée et la chute de l'électron [DÉDUIT] : le cadre
+demande seulement de **savoir** que Newton n'explique pas la quantification. Une phrase, rien de noté. Modèle de Bohr, orbitales : non. Sodium et mercure : leurs niveaux ne sont pas sourcés, ils
+n'apparaissent pas (le sodium n'est cité que pour sa couleur). L'année de la loi de Coulomb n'est pas donnée.
 
 ### 1.3 Ce que l'élève sait déjà
-`lumiere` : c = λ·ν, le spectre visible, le prisme. `noyaux` : l'électronvolt, 1 eV = 1,602·10⁻¹⁹ J, un diagramme d'énergie à lire. [`satellites`](satellites.md) (à écrire avant celle-ci) : la force centrale d'un satellite, v = √(G·M/r), toute
-altitude possible. Loi de Coulomb : tronc commun ou 1ère Bac selon la filière [À VÉRIFIER], donc construite à l'étape 3.
+`lumiere` : c = λ·ν, le spectre visible, le prisme. `noyaux` : l'électronvolt, un diagramme d'énergie à lire. `rotation`, `lois-de-newton` : la deuxième loi. Le satellite est dans `satellites`, qui
+n'est pas encore en ligne : l'étape `satellite` rappelle elle-même v = √(G·M/r), sans lien. (La première version disait que `lois-de-newton` l'enseigne : c'est faux.) La loi de Coulomb est
+construite à l'étape `coulomb`, par analogie : on ne suppose pas qu'elle est connue.
 
 ## 2. L'énigme et la chaîne des idées
 
-**L'énigme (`raies-pari`).** Une lampe à filament, regardée à travers un prisme, donne un arc-en-ciel sans trou. Une lampe remplie d'hydrogène ne donne que quatre raies visibles, toujours aux mêmes
-places. **Pourquoi l'atome choisit-il ses couleurs ?** Un satellite, lui, peut tourner à n'importe quelle altitude.
+**L'énigme (`raies-pari`).** Une lampe à filament, à travers un prisme, donne une bande sans trou. Une lampe à hydrogène, que donne-t-elle ? **Pourquoi l'atome choisit-il ses couleurs ?**
 
-**Le fil : « un escalier, pas une rampe. »**
+**Le fil : « un escalier, pas une rampe. »** 1. Deux forces de même forme, en 1/r². 2. Entre le proton et l'électron, l'électrique est 10³⁹ fois plus grande. 3. Un satellite tourne à toute distance ;
+l'électron, selon Newton, aussi. 4. Toute énergie serait permise, donc toute couleur ; on n'en voit que quatre. 5. L'énergie de l'atome est donc quantifiée. 6. Descendre, c'est émettre un photon : ΔE = h·ν.
+7. Grande marche, grande fréquence, petite longueur d'onde. **Pause, rappel.** 8. Monter demande exactement la bonne énergie. 9. Raies sombres et raies brillantes, mêmes places. 10. Le bac.
 
-1. Deux forces de même forme, en 1/r² → 2. entre l'électron et le proton, l'électrique est 10³⁹ fois plus grande → 3. un atome serait donc un petit système planétaire : tout rayon permis, toute
-énergie permise → 4. l'énergie perdue part en lumière et fixe la couleur : il devrait les émettre toutes ; il n'émet que des raies → 5. son énergie ne prend que certaines valeurs : elle est quantifiée → 6. descendre d'une marche, c'est émettre
-un photon : ΔE = h·ν → 7. grande marche, grande fréquence, petite longueur d'onde → 8. monter demande exactement la bonne énergie → **pause, rappel** → 9. les raies sombres et les raies brillantes sont aux
-mêmes places → 10. le bac.
+## 3. Les scènes (types existants, jeux ajoutés)
 
-## 3. La figure-clé : l'échelle des niveaux
-
-Scène `niveaux` copiée de `noyaux-scenes-a.js` (niveaux horizontaux à la hauteur des énergies, flèches cotées), reliée à une bande de spectre copiée de `prisme` (`lumiere-scenes-b.js`). Aucune scène d'un type nouveau, mais **des
-jeux à ajouter, à confirmer par le propriétaire** : cinq niveaux dans `niveaux` (son code en prévoit deux ou trois par jeu), et une bande de raies, brillantes ou sombres, pour `prisme`, qui ne trace
-aujourd'hui qu'une bande graduée. **Version sans ces jeux** : l'échelle et les bandes en images fixes, une par étape. Hauteurs calculées ; les niveaux serrés près de zéro sont dilatés, et la scène le dit.
-
-| # | Étape | Le changement (un seul) |
-|---|---|---|
-| 1 | `raies-pari` | la bande continue ; `reveal` : la bande de l'hydrogène, quatre raies |
-| 2 | `rampe` | un satellite et un atome ; `reveal` : une pente continue d'énergies |
-| 3 | `raies-energies` | la bande de raies ; `reveal` : la pente devient cinq niveaux |
-| 4 | `descente` | une flèche de 3 vers 2 ; `reveal` : sa raie rouge |
-| 5 | `grande-marche` | une flèche de 4 vers 2 ; `reveal` : sa raie bleue |
-| 6 | `montee` | trois photons arrivent ; `reveal` : un seul est absorbé |
-| 7 | `absorption` | la bande brillante ; `reveal` : la bande sombre, alignée dessous |
-
-**Ses paris** : `raies-pari`, `rapport-forces`, `grande-marche`, `montee`.
+- `mobile` : `paire` (deux corps, leurs forces), `orbite` (un corps autour d'un centre).
+- `prisme` : le montage (lampe, prisme) et une ou deux bandes. **Plein : de la lumière ; vide : pas de lumière** ; aucune couleur peinte, « violet » et « rouge » nomment les bouts.
+- `niveaux` : `hydro` (six niveaux, 0 eV, la bande dessous), `continu`, `photons`, `sm13`, `neon`. Hauteurs non à l'échelle pour l'hydrogène, et la scène le dit ; à l'échelle pour le néon.
+- `end`.
 
 ## 4. Les étapes
 
-**P** pari ; **Q** question ; **V** « Vérifie » ; **D** dérivation. ✓ juste ; ✗ leurre (→ conception du §5).
+**P** pari ; **Q** question ; **V** « Vérifie » ; **N** nombre à saisir ; **D** dérivation. ✓ juste.
 
-| # | Clé, forme | À l'écran avant ; question | Options ; ce qui suit |
+| # | Clé, forme | Question | Options (✓) ou valeur ; erreurs reconnues |
 |---|---|---|---|
-| | **0. Ce qu'il faut savoir** | | |
-| 1 | `sav-gravite` V | Deux corps de masses m et m′, à la distance r. « La force de gravitation vaut… » | ✓ G·m·m′/r² · ✗ G·m·m′/r (+1) · ✗ G·(m + m′)/r² (+14). `apres` : on double r, elle est quatre fois plus petite |
-| | **1. L'énigme** | | |
-| 2 | `raies-pari` P | Une lampe à filament et sa bande de couleurs. On la remplace par une lampe à hydrogène. « Le prisme montre… » | ✗ « la même bande, moins vive » (CONT) · ✗ « une seule couleur » (+2) · « quelques raies fines, séparées ». `apres` : quatre raies visibles : un spectre de raies |
-| | **2. L'atome comme un petit système solaire** | | |
-| 3 | `coulomb` Q | Entre deux charges, même forme : les charges remplacent les masses, k remplace G. « Entre deux électrons, la force vaut… » | ✓ k·e²/r², répulsive · ✗ k·e²/r², attractive (ATTR) · ✗ k·e²/r, répulsive (+1). `apres` : la gravitation attire toujours ; entre le proton et l'électron, les deux forces attirent |
-| 4 | `rapport-forces` P | Un proton, un électron, les deux forces. « La force électrostatique est plus grande environ… » | ✗ « 10 fois » (GRAV) · ✗ « 10⁶ fois » (GRAV) · « 10³⁹ fois ». `apres` : dans l'hydrogène, 8,2·10⁻⁸ N contre 3,6·10⁻⁴⁷ N. On néglige la gravitation dans l'atome |
-| 5 | `rapport-r` Q | On double la distance entre l'électron et le proton. « Le rapport des deux forces est… » | ✓ « le même » · ✗ « quatre fois plus petit » (GRAV) · ✗ « deux fois plus petit » (GRAV). `apres` : les deux forces sont divisées par quatre ; r se simplifie |
-| 6 | `rampe` Q | Un satellite autour de la Terre, un électron autour du proton : même forme de force. « Selon Newton, l'électron peut tourner… » | ✓ « à toute distance du noyau » · ✗ « à quelques distances précises » (+4) · ✗ « à une seule distance » (+4). `apres` : autre rayon, autre énergie : toutes les énergies seraient donc permises |
-| 7 | `couleur` Q | Quand l'atome perd de l'énergie, elle part en lumière, et la quantité perdue fixe la couleur. Selon Newton, toute perte est possible. « La lampe à hydrogène devrait montrer… » | ✓ « une bande continue » · ✗ « quelques raies fines » (+4) · ✗ « une seule raie » (+2) |
-| 8 | `contradiction` Q | La bande prévue, la bande observée. « Ce qui est en défaut, c'est… » | ✓ « la mécanique de Newton, dans l'atome » · ✗ « la mécanique de Newton, partout » (FAUX) · ✗ « l'expérience, mal réglée » (FAUX). `apres` : elle reste juste pour un satellite. Fiche : un second défaut, l'électron qui tourne devrait rayonner et tomber sur le noyau ; rien à calculer |
+| | **0. L'énigme** | | |
+| 1 | `raies-pari` P | La lampe à hydrogène, à travers le prisme | la même bande, moins vive · une seule couleur, large · ✓ quelques traits fins, espacés |
+| | **1. Ce qu'il faut savoir** (se passe) | | |
+| 2 | `sav-gravite` V | Force de gravitation entre m et m′ | ✓ G·m·m′/r² · G·m·m′/r · G·(m + m′)/r² |
+| 3 | `sav-lumiere` V | La lumière bleue, comparée à la rouge | ✓ λ plus petite, ν plus grande · λ plus grande, ν plus petite · λ plus petite, ν plus petite |
+| | **2. L'atome comme un système solaire** | | |
+| 4 | `coulomb` Q | Entre deux électrons | ✓ k·e²/r², ils se repoussent · k·e²/r², ils s'attirent · k·e²/r, ils se repoussent |
+| 5 | `rapport-forces` P | La force électrique est plus grande… | 10⁹ fois · 10¹⁹ fois · ✓ 10³⁹ fois |
+| 6 | `rapport-r` Q | On double r ; le rapport des deux forces est… | divisé par quatre · ✓ inchangé · divisé par deux |
+| 7 | `satellite` D, Q | Plus haut, un satellite tourne… | ✓ moins vite · plus vite · à la même vitesse |
+| 8 | `rampe` Q | L'électron, selon Newton, peut tourner… | ✓ à toute distance · à certaines distances · à une seule distance |
+| 9 | `couleur` Q | La lampe devrait donc donner… | ✓ toutes les couleurs · quelques couleurs · une seule couleur |
+| 10 | `contradiction` Q | Ce qui est en défaut | la mécanique de Newton, partout · ✓ la mécanique de Newton, dans l'atome · la mesure, mal faite |
 | | **3. Ce que disent les raies** | | |
-| 9 | `raies-energies` Q | Chaque raie est une perte d'énergie. Les raies sont séparées, toujours aux mêmes places. « Les énergies possibles de l'atome sont… » | ✓ « séparées les unes des autres » · ✗ « continues, sans trou » (CONT) · ✗ « toutes égales » (+2). `apres` : l'énergie de l'atome est **quantifiée**. L'échelle se dessine : 0 eV, l'électron est libre ; en dessous, il est lié, il faut lui fournir de l'énergie pour l'arracher : d'où le signe négatif |
-| 10 | `escalier` Q | Cinq niveaux de l'hydrogène : −13,6 ; −3,40 ; −1,51 ; −0,85 ; −0,54 eV. « L'énergie de l'atome peut-elle valoir −2,0 eV ? » | ✓ Non · ✗ « Oui, entre deux niveaux » (CONT) · ✗ « Oui, pendant une descente » (CONT). `apres` : il passe d'un niveau à l'autre, sans s'arrêter entre les deux |
-| 11 | `fondamental` Q | Même échelle. « L'état fondamental est le niveau… » | ✓ −13,6 eV · ✗ −0,54 eV (+5) · ✗ 0 eV (+5). `apres` : le plus bas. Au-dessus, des états excités ; à 0 eV, l'électron est arraché |
-| 12 | `descente` D, Q | L'atome descend de E₃ à E₂. Il émet un photon d'énergie E₃ − E₂. « \|ΔE\| = ? » | ✓ 1,89 eV · ✗ 4,91 eV (+15) · ✗ 1,51 eV (+6). `apres` : un atome, une descente, un photon |
-| 13 | `grande-marche` P | La descente 3 → 2 donne une raie rouge ; la descente 4 → 2 part de plus haut. « Sa raie sera… » | ✗ « plus sombre, mais rouge » (+13) · « plus vers le bleu » · ✗ « plus vers l'infrarouge » (PLANCK). `apres` : l'énergie du photon est proportionnelle à sa fréquence : ΔE = h·ν ; h = 6,63·10⁻³⁴ J·s, constante de Planck |
-| 14 | `planck` D, Q | ΔE = h·ν et ν = c/λ. « λ = ? » | ✓ h·c/ΔE · ✗ ΔE/(h·c) (PLANCK) · ✗ h·ΔE/c (PLANCK). `apres` : en joules, 1 eV = 1,602·10⁻¹⁹ J. 6,63·10⁻³⁴ × 3,00·10⁸/1,602·10⁻¹⁹ = 1,24·10⁻⁶ : **h·c = 1240 eV·nm**. 3 → 2 : 656 nm ; 4 → 2 : 486 nm |
-| 15 | `rappel` V, pause | Sans la leçon sous les yeux : un photon de 2,0 eV ; h·c = 1240 eV·nm. « λ = ? » | ✓ 620 nm · ✗ 2480 nm (PLANCK) · ✗ 1,6·10⁻³ nm (PLANCK). **Position : 15/25, 60 %** |
-| 16 | `montee` P | Un atome à −13,6 eV ; trois photons : 5,0 ; 10,2 ; 11,0 eV. « Il absorbe… » | « celui de 10,2 eV seulement » · ✗ « ceux de 10,2 et 11,0 eV » (+8) · ✗ « les trois » (CONT). `apres` : il faut tomber juste sur un niveau |
-| 17 | `absorption` Q | De la lumière blanche traverse de l'hydrogène chaud, dont des atomes sont déjà en n = 2 ; des raies sombres apparaissent. « Elles sont… » | ✓ « aux mêmes places que des raies brillantes de la lampe » · ✗ « entre les raies brillantes » (+9) · ✗ « réparties au hasard » (CONT). `apres` : les deux bandes se posent l'une sous l'autre ; mêmes niveaux, donc mêmes écarts. C'est ainsi qu'on reconnaît un gaz de loin |
-| 18 | `lampadaire` Q | Une lampe au sodium est orange. « Pour émettre une lumière plus violette, il faut une transition… » | ✓ « plus grande en énergie » · ✗ « plus petite en énergie » (PLANCK) · ✗ « de même énergie, mais plus de photons » (+13). `apres` : plus de photons : plus de lumière, même couleur |
-| | **4. Au bac [bandeau]** | | |
-| 19 | `sm13-a` modèle rédigé, Q | SM 2013 R, question 1 : atomes à −13,6 eV, photons de 1,51 eV et 12,09 eV, le diagramme. « Premier geste : calculer… » | ✓ « −13,6 eV plus l'énergie du photon » · ✗ « la longueur d'onde du photon » (+16) · ✗ « l'écart entre l'énergie du photon et 0 eV » (+15). `apres` : 12,09 eV rédigé : −1,51 eV, c'est n = 3, photon absorbé |
-| 20 | `sm13-d` Q | La suite, à l'élève. « Le photon de 1,51 eV est… » | ✓ « transmis, l'atome reste à n = 1 » · ✗ « absorbé, l'atome passe à n = 3 » (+10) · ✗ « absorbé, l'atome reste à n = 1 » (+8). `apres` : −13,6 + 1,51 = −12,09 eV : aucun niveau |
-| 21 | `sm13-b` D, Q | Question 2 : de n = 2 à n = 1, sur le diagramme du sujet (−3,39 et −13,6 eV). « λ = ? » | ✓ 122 nm · ✗ 91 nm (+6, 13,6 eV) · ✗ 73 nm (+15, somme des deux). `apres` : ΔE = 10,21 eV ; dans l'ultraviolet |
-| 22 | `sm13-c` D, Q | Question 3 : λ = 489 nm. « La transition est… » | ✓ 4 → 2 · ✗ 3 → 2 (+7) · ✗ 4 → 1 (+17). `apres` : ΔE = 1240/489 = 2,54 eV = 3,39 − 0,85 |
-| 23 | `sm17-a` Q | SM 2017 N : laser hélium-néon, λ = 633 nm. « L'énergie du photon, en électronvolts : » | ✓ 1,96 eV · ✗ 0,51 eV (PLANCK) · ✗ 3,14·10⁻¹⁹ eV (+18) |
-| 24 | `sm17` Q | La suite : niveaux du néon 20,66 ; 20,29 ; 19,45 ; 18,70 ; 18,37 eV. « La transition va de… » | ✓ 20,66 à 18,70 eV · ✗ 20,29 à 18,37 eV (+11) · ✗ 18,70 à 20,66 eV (+12). `apres` : 1,96 et non 1,92 ; une émission descend |
-| 25 | `retour` Q, puis `end` | « L'hydrogène n'émet que certaines couleurs parce que… » | ✓ « seuls certains écarts d'énergie existent » · ✗ « le prisme arrête les autres » (+2) · ✗ « l'électron tourne à une seule vitesse » (+4). `apres` : phrase forte : « L'énergie de l'atome est un escalier, pas une rampe. » |
+| 11 | `raies-energies` Q | L'énergie de l'atome… | prend toutes les valeurs · ✓ prend certaines valeurs seulement · garde toujours la même valeur |
+| 12 | `escalier` Q | De −1,51 à −3,40 eV, l'atome… | ✓ saute d'un niveau à l'autre · glisse d'un niveau à l'autre · s'arrête entre les deux |
+| 13 | `fondamental` Q | L'état fondamental | ✓ −13,6 eV · −0,38 eV · 0 eV |
+| 14 | `descente` N | Énergie du photon, 3 → 2 | 1,89 eV ; 4,91 (somme) ; 1,51 et 3,40 (un niveau) ; −1,89 (signe) |
+| 15 | `grande-marche` P | La raie de 4 → 2, à côté de celle de 3 → 2 | à la même place, plus vive · ✓ plus près du violet · plus loin du violet |
+| 16 | `planck` D, Q | λ = ? | ✓ h·c/ΔE · ΔE/(h·c) · h·ΔE/c |
+| 17 | `lambda-calc` N | λ de 3 → 2 | 657 nm ; eV non convertis ; mètres |
+| 18 | `rappel` V, pause | Photon deux fois plus énergique : λ… | ✓ deux fois plus petite · deux fois plus grande · la même |
+| 19 | `montee` P | Photons de 5,0 ; 10,2 ; 11,0 eV | ✓ celui de 10,2 eV seul · ceux de 10,2 et 11,0 eV · les trois |
+| 20 | `absorption` Q | Les traits qui manquent sont… | ✓ aux places des raies de la lampe · entre les raies de la lampe · à des places au hasard |
+| 21 | `lampadaire` Q | Pour une lumière plus violette | ✓ d'une transition plus grande · d'une transition plus petite · de plus d'atomes à la fois |
+| | **4. Au bac** | | |
+| 22 | `pc15` Q | PC 2015 N, question 3 : les quatre choix du sujet, dans son ordre | 1,17.10⁻⁴⁸ · ✓ 3,75.10⁻¹⁹ · 35,7.10⁻¹⁹ · 3,75.10⁻²⁸ |
+| 23 | `sm13-a` Q, puis rédigé | SM 2013 R, question 1 : le premier geste | ✓ l'énergie de l'atome après absorption · la longueur d'onde du photon · la fréquence du photon |
+| 24 | `sm13-d` Q | Le photon de 1,51 eV | ✓ non absorbé, l'atome reste à n = 1 · absorbé, l'atome passe à n = 3 · absorbé, l'atome reste à n = 1 |
+| 25 | `sm13-b` N | Question 2, λ de 2 → 1 | 122 nm ; 91 (13,6 seul) ; 73 (somme) ; 366 (3,39 seul) ; mètres |
+| 26 | `sm13-c` N | Question 3 : ΔE pour 489 nm | 2,54 eV ; joules |
+| 27 | `sm13-e` Q | m et n | ✓ 4 et 2 · 3 et 2 · 4 et 1 · 2 et 4 |
+| 28 | `bac-redige` | SM 2017 N, 2-1 et 2-2, sur 1 point | 4 lignes de 0,25 |
+| | **5. Retour et bilan** | | |
+| 29 | `retour` Q | L'hydrogène n'émet que certaines couleurs parce que… | ✓ ses écarts d'énergie sont fixés · le prisme arrête les autres · l'électron tourne toujours pareil |
+| 30 | `fin` | | phrase forte : « L'énergie de l'atome est un escalier, pas une rampe. » (dite en 29) |
 
-Étape modèle rédigé : 19, complétée par l'élève en 20. Bandeau : en PC, « Sujet tombé en SM ; même capacité au cadre PC » ; en SM, « Tombé en SM », avec l'année. Parcours PC : 23 et 24
-se passent (optique et néon) ; il reste 23 étapes, rappel à 65 %.
+`rappel` : 18/30, 60 %. Bandeaux : « Sujet PC » (22), « Tombé en SM » (23 à 28).
 
 ## 5. Conceptions → étapes (B5)
 
 Identifiants `mc.physics.pc_atome_mecanique_newton.*` ; « + » : ajoutées, **à valider par un enseignant**.
 
-| Id | Conception | Étape qui la réfute (autres) |
+| Id | Conception | Étapes |
 |---|---|---|
 | GRAV (`gravitation-consideree-significative`, `rapport-forces-dependrait-de-r`) | la gravitation compte dans l'atome ; le rapport dépend de r | **`rapport-forces`**, **`rapport-r`** |
 | ATTR (`coulomb-toujours-attractive-comme-gravitation`) | la force électrostatique attire toujours | **`coulomb`** |
-| CONT (`energie-atome-continue-non-quantifiee`) | l'énergie varie sans saut | **`raies-energies`**, **`escalier`** (2, 16, 17) |
-| FAUX (`calcul-incomplet-confondu-avec-calcul-faux`) | la mécanique de Newton serait fausse | **`contradiction`** |
-| PLANCK (`relation-planck-mal-manipulee`) | relation inversée ou mal isolée | **`planck`**, **`grande-marche`** (15, 18, 23) |
-| +1, +3 | 1/r pris pour 1/r² ; pas de force entre charges de même signe | `sav-gravite`, `coulomb` ; gabarit 1 |
-| +2 | le prisme choisit les couleurs ; un gaz, une couleur | **`raies-pari`** (7, 9, 25) |
-| +4 | Newton prévoit déjà des niveaux | **`rampe`** (7, 25) |
-| +5 | le niveau fondamental est le plus proche de zéro | `fondamental` |
-| +6 | l'énergie d'un niveau prise pour un écart | **`descente`**, `sm13-b` |
-| +7 | la transition jugée à son seul niveau d'arrivée | `sm13-c` |
-| +8, +10 | un photon trop riche absorbé, le reste gardé ; valeur du photon prise pour celle d'un niveau | **`montee`**, `sm13-d` ; **`sm13-d`** |
-| +9 | raies sombres et brillantes sans rapport | `absorption` |
-| +11, +12 | écart voisin jugé suffisant ; une émission qui monte | `sm17` |
-| +14, +15 | masses ou charges ajoutées ; énergies ajoutées au lieu d'être soustraites | `sav-gravite` ; `descente`, `sm13-a`, `sm13-b` |
-| +16 à +18 | λ calculée avant de regarder les niveaux ; bon départ, mauvaise arrivée ; joules écrits en eV | `sm13-a` ; `sm13-c` ; `sm17-a` |
-| +13 | la couleur dépend du nombre de photons | **`lampadaire`** (13) |
+| CONT (`energie-atome-continue-non-quantifiee`) | l'énergie varie sans saut | **`raies-energies`**, **`escalier`**, `montee` |
+| FAUX (`calcul-incomplet-confondu-avec-calcul-faux`) | la mécanique de Newton serait fausse partout | **`contradiction`** |
+| PLANCK (`relation-planck-mal-manipulee`) | relation inversée ou mal isolée | **`planck`**, `grande-marche`, `rappel` |
+| + | 1/r pris pour 1/r² ; masses ajoutées | `sav-gravite`, `coulomb` |
+| + | le prisme choisit les couleurs ; un gaz, une couleur | `raies-pari`, `couleur`, `retour` |
+| + | Newton prévoit déjà des niveaux | `rampe`, `couleur` |
+| + | le niveau fondamental est le plus proche de zéro | `fondamental` |
+| + | l'énergie d'un niveau prise pour un écart ; énergies ajoutées | `descente`, `sm13-b` |
+| + | la transition jugée à un seul de ses niveaux ; émission qui monte | `sm13-e` |
+| + | un photon trop riche absorbé, le reste gardé ; valeur du photon prise pour celle d'un niveau | `montee`, `sm13-d` |
+| + | raies sombres et brillantes sans rapport | `absorption` |
+| + | électronvolts non convertis | `lambda-calc`, `sm13-b`, `sm13-c` |
+| + | la couleur dépend du nombre de photons | `lampadaire`, `grande-marche` |
 
-Conceptions laissées de côté, avec la raison : celles qui portent sur le calcul de l'orbite, l'accélération du mouvement circulaire et la chute de l'électron (`mcu-implique-…`, `vitesse-orbitale-…`,
-`mecanisme-arret-…`, `trajectoire-elliptique-…`, `formule-orbite-…`). Le cadre ne demande pas ce calcul ; le mouvement circulaire est dans `lois-de-newton`.
+Laissées de côté : les conceptions sur le calcul de l'orbite, l'accélération circulaire et la chute de l'électron, hors cadre ici.
 
-## 6. Au bac (B6)
+## 6. Les sujets, mot pour mot (B6)
 
-| Sujet | Rôle | Vérifié |
-|---|---|---|
-| [SM 2013 R](https://www.alloschool.com/element/57639), exercice 3, deuxième partie (2,25 pts) | exemple commenté, puis complété : 19, 21, 22 | lu sur image |
-| [SM 2017 N](https://www.alloschool.com/element/57672), dans l'exercice d'optique (1 pt) | complété : 24 | lu dans le texte du PDF et sur image |
-
-**SM 2013 R.** « Le savant Planck a supposé que les échanges énergétiques entre la matière et un rayonnement monochromatique de fréquence ν ne peux se faire qu'en quantité déterminé . » « En 1905
-Einstein à introduit la notion de photon en tant que particule de masse nulle et d'énergie E = hν . » « On expose les atomes d'hydrogène dans leurs états fondamentales à des photons d'énergie successives
+**[SM 2013 R](https://www.alloschool.com/element/57639)** (p. 8). « On expose les atomes d'hydrogène dans leurs états fondamentales à des photons d'énergie successives
 1,51 eV et 12,09 eV . » « 1- Décrire à partir de ce diagramme ce qui se produit ? » (1) « 2- Calculer la longueur d'onde λ du rayonnement émis lors de la transition de l'électron du niveau d'énergie n = 2 au
-niveau d'énergie n = 1 » (0,5) « 3- La longueur d'onde λ du rayonnement émis lors de la transition du niveau énergétique m au niveau énergétique n est λ = 489 nm . Déterminer m et n » (0,75) (Les fautes, et
-« Série Palmer », « Série Pachen », sont dans l'original : Balmer, Paschen.)
+niveau d'énergie n = 1 » (0,5) « 3- La longueur d'onde λ du rayonnement émis lors de la transition du niveau énergétique m au niveau énergétique n est λ = 489 nm . Déterminer m et n » (0,75) (Fautes, « Série
+Palmer » et « Série Pachen » : dans l'original.) Données : h = 6,63.10⁻³⁴ J.s ; c = 3,00.10⁸ m.s⁻¹ ; 1 eV = 1,602.10⁻¹⁹ J. Le diagramme porte −3,39 eV ; −13,6/4 donne −3,40 : la leçon garde −3,40, le sujet garde sa valeur.
 
-**SM 2017 N.** « 2-1- Calculer, en électron-volt ( eV), l'énergie du photon associée à la lumière rouge émise. » (0,5) « 2-2- La figure 2 représente un diagramme simplifié des niveaux d'énergie de
-l'atome de néon. La radiation de longueur d'onde λ = 633nm émise par le laser He-Ne est due au passage de l'atome du néon Ne du niveau d'énergie E_n au niveau d'énergie E_p . Déterminer E_n et E_p . » (0,5)
+**[SM 2017 N](https://www.alloschool.com/element/57672)** (p. 4). « 2-1- Calculer, en électron-volt ( eV), l'énergie du photon associée à la lumière rouge émise. » (0,5) « 2-2- La figure 2 représente un diagramme simplifié des niveaux d'énergie de
+l'atome de néon. La radiation de longueur d'onde λ = 633nm émise par le laser He-Ne est due au passage de l'atome du néon Ne du niveau d'énergie E_n au niveau d'énergie E_p . Déterminer E_n et E_p . » (0,5) Données : h = 6,63.10⁻³⁴ ; c = 3.10⁸ ; 1 eV = 1,6022.10⁻¹⁹ J.
 
-Le diagramme du sujet porte −3,39 eV ; −13,6/4 donne −3,40. La leçon écrit −3,40 et le sujet garde sa valeur : le dire à l'étape 21.
+**PC 2015 N** (element/94472, p. 4). « 3- Sachant que la longueur d'onde de l'onde lumineuse issue du laser est λ = 530 nm, l'énergie d'un photon dans cette radiation (en J) est : » (0,5) E ≈ 1,17.10⁻⁴⁸ ; 3,75.10⁻¹⁹ ; 35,7.10⁻¹⁹ ; 3,75.10⁻²⁸.
 
-En PC, aucun sujet : SM 2013 R et les gabarits tiennent ce rôle.
+**PC 2013 N** (element/94458, p. 4). « b- Calculer, en eV, l'énergie E du photon correspondant à cette onde lumineuse. » (0,5) **SM 2015 R** (element/57657, p. 4). « Calculer en MeV la variation d'énergie ΔE = E₂ − E₁. » (0,5) Cités ici, formes des gabarits 2 et 5.
 
 ## 7. Exercices générés
 
-Tolérance 2 %. Rejet : leurre à moins de 2 %. Poids R / E / P : PC 50/15/35, SM 45/15/40. h, c, e et les niveaux toujours donnés.
+Tolérance 2 %. Rejet : leurre à moins de 4 %. Données toujours fournies.
 
-| # | id | Niveau | Tirage et réponse | Capacités | Leurres |
-|---|---|---|---|---|---|
-| 1 | `at-cours` | R, 1 | vrai ou faux, par affirmation : forces, quantification, limite de la mécanique de Newton ; une réponse courte à compléter : « pourquoi des raies ? » | 1.4.6.1, 2, 3, 5 | GRAV, ATTR, CONT, FAUX |
-| 2 | `at-planck` | R, 1 | ΔE, ν ou λ donnée, les deux autres ; eV et J | 1.4.6.4 | PLANCK, eV non convertis |
-| 3 | `at-transition` | R, 2 | diagramme (hydrogène, sodium, mercure simplifiés, valeurs données) : λ d'une transition ; visible ou non ? | 1.4.6.4, 5 | +6, +7 |
-| 4 | `at-photon` | P, 2 | un photon, un atome dans son état fondamental : absorbé ? vers quel niveau ? justifier | 1.4.6.2, 4 | +8, +10, CONT |
-| 5 | `at-identifier` | P, 3 | λ mesurée : trouver les deux niveaux parmi cinq (formes SM 2013 R, 2017 N) ; écarts voisins séparés de plus de 2 % | 1.4.6.4, 5 | +7, +11, +12 |
-| 6 | `at-spectre` | E, 2 | un spectre gradué, brillant ou sombre : lire trois λ, calculer les ΔE, dire si le gaz est de l'hydrogène ; valeurs calculées, présentées comme telles | 1.4.6.4, 5 | PLANCK, +9, +11 |
-
-Les niveaux du sodium et du mercure sont à sourcer avant l'écriture [À VÉRIFIER].
+| # | id | Niveau | Tirage et réponse | Capacités |
+|---|---|---|---|---|
+| 1 | `at-cours` | R, 1 | forces : expression, sens, effet d'une distance multipliée ; ce que Newton prévoit et ce qu'on observe | 1.4.6.1, 3 |
+| 2 | `at-planck` | R, 1 | λ donnée : ν, E en joules, E en électronvolts | 1.4.6.4 |
+| 3 | `at-transition` | R, 2 | diagramme de l'hydrogène : ΔE, λ, domaine | 1.4.6.4, 5 |
+| 4 | `at-photon` | P, 2 | un photon, un atome dans l'état fondamental : énergie atteinte, absorbé ou non, vers quel niveau | 1.4.6.2 |
+| 5 | `at-identifier` | P, 3 | λ mesurée, hydrogène ou néon : ΔE en eV, puis les deux niveaux | 1.4.6.4, 5 |
+| 6 | `at-spectre` | E, 2 | un spectre gradué, brillant ou sombre : lire λ, calculer ΔE, dire si le gaz peut être de l'hydrogène | 1.4.6.4, 5 |
 
 ## 8. Contrôles, histoire, incertitudes
 
-- **Rapport des forces** : k·e²/(G·m_e·m_p) = 2,3·10³⁹ ; à 5,3·10⁻¹¹ m, 8,2·10⁻⁸ N et 3,6·10⁻⁴⁷ N.
-- **Transitions** (h·c = 1241,6 eV·nm avec les constantes du sujet, 1240 à trois chiffres) : 3 → 2, 1,89 eV, 656 nm ; 4 → 2, 2,55 eV, 486 à 487 nm ; 2 → 1, 10,21 eV, 121,6 à 121,7 nm avec les constantes du sujet ; 489 nm, 2,54 eV, 4 → 2 (3,39 − 0,85) ;
-  633 nm, 1,96 eV, 20,66 − 18,70 = 1,96 ; 20,29 − 18,37 = 1,92.
-- **`montee`** : −13,6 + 10,2 = −3,4 (n = 2) ; −13,6 + 11,0 = −2,6, aucun niveau ; 5,0 eV : −8,6, aucun niveau.
-- **`sm13-d`** : −13,6 + 1,51 = −12,09 eV : aucun niveau. Le nombre 1,51 est aussi, en valeur absolue, l'énergie du niveau 3 : c'est le piège du sujet.
-- **`absorption`** : à température ordinaire, l'hydrogène atomique froid absorbe surtout depuis n = 1, donc dans l'ultraviolet. Les raies sombres visibles (Balmer) demandent des atomes déjà en n = 2, comme à la surface
-  du Soleil. L'énoncé de l'étape le dit.
-- **Histoire** (bible M9, [V]) : Balmer, 1885, trouve une formule pour les raies de l'hydrogène sans savoir pourquoi elle marche ; Bohr, 1913, l'explique par des niveaux. Fiche à l'étape 14.
-- **Points ouverts** : valeurs du sodium et du mercure ; conceptions « + ».
+- **Forces** : k·e²/(G·m_e·m_p) = 2,3·10³⁹ ; à 5,3·10⁻¹¹ m, 8,2·10⁻⁸ N et 3,6·10⁻⁴⁷ N.
+- **Transitions** : 3 → 2, 1,89 eV, 657 nm ; 4 → 2, 2,55 eV, 487 nm ; 2 → 1 (sujet), 10,21 eV, 122 nm ; 489 nm, 2,54 eV = 3,39 − 0,85 ; 633 nm, 1,96 eV = 20,66 − 18,70 (voisin : 20,29 − 18,37 = 1,92).
+- **`montee`** : −13,6 + 5,0 = −8,6 ; + 10,2 = −3,4 (n = 2) ; + 11,0 = −2,6. **`sm13-d`** : −13,6 + 1,51 = −12,09 eV : aucun niveau. 1,51 est aussi, en valeur absolue, l'énergie du niveau 3 : le piège du sujet.
+- **`absorption`** : les raies sombres visibles demandent des atomes déjà en n = 2 : l'étape le dit.
+- **Histoire** (bible M9, [V]) : Balmer, 1885 ; Bohr, 1913. Fiche de mot.
+- **Points ouverts** : conceptions « + » ; treize scans sans couche de texte.
 
-## 9. Changements après relecture
+## 9. Changements avant l'écriture (décembre 2026)
 
-Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat a été revérifié avant d'être suivi.
-
-- **Un maillon manquait** : pourquoi une énergie donne une couleur (`couleur`), puis ce que des raies séparées disent des énergies (`raies-energies`). Les niveaux n'apparaissent qu'après.
-- **Forces** : l'élève donne les expressions, que le cadre demande de connaître.
-- **Réponses qui se lisaient** : `rampe`, `grande-marche` (pari avant la formule), `sm13-b`, `sm13-c`, `sm17` (ΔE se calcule).
-- **PC** : SM 2013 R reste dans le parcours, la capacité est la même ; seul SM 2017 N se passe.
-- **Scènes** : la première version disait « aucun jeu nouveau » ; c'était faux, deux jeux sont à ajouter.
-- **Gabarits** : le niveau E porte sur la lecture d'un spectre.
+- **Ordre (B11)** : l'énigme ouvre, « Ce qu'il faut savoir » suit et se passe.
+- **Faits corrigés** : la capacité est tombée en PC (2013 N, 2015 N) et une troisième fois en SM (2015 R) ; un sujet PC entre dans la leçon (`pc15`).
+- **Fuites ôtées** : l'énigme disait qu'un satellite tourne « à n'importe quelle altitude » (réponse de `rampe`) ; les raies étaient dites « séparées » avant `raies-energies` ; oui/non de `escalier` remplacé.
+- **Ajouté** : `satellite` (rappel propre), `sav-lumiere`, `lambda-calc`, `bac-redige`.
+- **« Calculer » se tape** : `descente`, `lambda-calc`, `sm13-b`, `sm13-c`.
+- **Ôté** : h·c = 1240 eV·nm (ni programme, ni sujets) ; « ce qui se passe en PC » (la capacité est la même) ; niveaux du sodium et du mercure.
