@@ -866,11 +866,11 @@ export function monterPilote(root) {
           };
           const poser = (t, dit) => { S.tb = Math.round(ctx.clamp(t, PRES.t0, PRES.t1) * 10) / 10; prendre(sc, []); sc.p.tt = st.base.tt = st.pre.tt = S.tb; sc.render(); r.value = S.tb; $("#ob").textContent = fr(S.tb, 1); if (dit) dire(); };
           // tout près du sommet, le doigt n'a pas à viser au dixième
-          const lacher = () => { if (Math.abs((S.tb ?? 5) - BUT) <= 0.25) { S.tbOk = true; poser(BUT); } dire(); bt.hidden = bt.disabled = S.tbOk; ctx.memoriser(); ctx.majNav(); };
+          const lacher = () => { if (Math.abs((S.tb ?? 5) - BUT) <= 0.25) { S.tbOk = true; poser(BUT); } dire(); ctx.memoriser(); ctx.majNav(); };
           st.base.tt = st.pre.tt = S.tb ?? 5; r.value = S.tb ?? 5; $("#ob").textContent = fr(S.tb ?? 5, 1); bt.hidden = bt.disabled = S.tbOk; if (S.tb != null) dire();
           if (S.tb != null) { sc.p.tt = S.tb; sc.render(); }
           r.addEventListener("input", () => poser(+r.value, true)); r.addEventListener("change", lacher);
-          let montre = false; // le bouton reste actif pendant qu'il montre : le foyer du clavier ne se perd pas
+          let montre = false; // le bouton reste là et actif, pendant et après : ni foyer perdu, ni bouton qui s'efface sous un second appui
           bt.addEventListener("click", async () => {
             if (montre) return;
             montre = true; r.disabled = true;
