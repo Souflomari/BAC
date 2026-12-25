@@ -82,10 +82,11 @@ export const STRUCTURES_GROUPES: CatalogueLecon = {
     "proprietes": {
       capacites: ["maths-sm 2.4.1"], niveau: 1, optionsQcm: 4,
       erreurs: {
-        "ordre des deux nombres échangé": "inattention",
         "constante ou coefficient oublié": "inattention",
-        "parenthèses déplacées": "inattention",
+        "propriété affirmée sans vérification": "aucune",
+        "ordre des deux nombres échangé": "inattention",
         "commutative et associative confondues": "sg.assoc-commut",
+        "parenthèses déplacées": "inattention",
       },
     },
     "neutre-symetrique": {
@@ -96,6 +97,7 @@ export const STRUCTURES_GROUPES: CatalogueLecon = {
         "inverse ou opposé pris pour le symétrique": "sg.symetrique-usuel",
         "symétrique confondu avec le neutre": "sg.symetrique-neutre",
         "second membre 1 ou 0 au lieu du neutre": "sg.neutre-usuel",
+        "signe inversé": "inattention",
       },
     },
     "groupe-ou-non": {
@@ -106,28 +108,31 @@ export const STRUCTURES_GROUPES: CatalogueLecon = {
       },
     },
     "sous-groupe": {
-      capacites: ["maths-sm 2.4.6", "maths-sm 2.4.4"], niveau: 2, optionsQcm: 3,
+      capacites: ["maths-sm 2.4.6", "maths-sm 2.4.4"], niveau: 2, optionsQcm: 4,
       erreurs: {
-        "stabilité prise pour le critère": "sg.stable-suffit",
         "condition d’appartenance fausse": "sg.condition-appartenance",
-        "partie sans neutre prise pour un sous-groupe": "sg.exigence-oubliee",
+        "stabilité prise pour le critère": "sg.stable-suffit",
         "partie sans symétriques prise pour un sous-groupe": "sg.stable-suffit",
+        "partie sans neutre prise pour un sous-groupe": "sg.exigence-oubliee",
       },
     },
     "homomorphisme": {
-      capacites: ["maths-sm 2.4.5"], niveau: 2, optionsQcm: 3,
+      capacites: ["maths-sm 2.4.5"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "loi de départ gardée à l’arrivée": "sg.loi-arrivee",
         "constante de la loi oubliée": "aucune",
+        "signe de la constante inversé": "inattention",
         "image prise pour l’antécédent": "sg.antecedent",
         "antécédent cherché dans le mauvais sens": "sg.antecedent",
         "neutre repris sans passer par φ": "sg.sans-phi",
+        "image d’un autre élément que le neutre": "aucune",
       },
     },
     "transport": {
       capacites: ["maths-sm 2.4.5", "maths-sm 2.4.4"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "neutre repris sans passer par φ": "sg.sans-phi",
+        "image d’un autre élément que le neutre": "aucune",
         "symétrique repris sans passer par φ": "sg.sans-phi",
         "image seulement incluse": "sg.image-incluse",
         "groupe de départ oublié": "sg.depart-oublie",
@@ -141,6 +146,7 @@ export const STRUCTURES_GROUPES: CatalogueLecon = {
         "puissance prise pour un produit": "inattention",
         "neutre de × pris d’office": "sg.neutre-usuel",
         "neutre non vérifié": "aucune",
+        "signe oublié": "inattention",
         "exposant mal compté": "inattention",
         "contre-exemple hors de l’ensemble": "sg.hors-ensemble",
         "contre-exemple avec le neutre": "aucune",

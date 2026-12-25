@@ -176,11 +176,11 @@ La note accepte la voie du critère, ((a − c)/d, b/d). Le partage est le nôtr
 | Gabarit | Niv. | Capacité | Tirage et questions |
 |---|---|---|---|
 | G1 `interne` | 1 | sm 2.4.1 | un ensemble et une loi : le couple qui prouve que la loi n'est pas interne |
-| G2 `proprietes` | 1 | sm 2.4.1 | une loi du plan des formules : deux valeurs à calculer, puis commutative ? associative ? |
+| G2 `proprietes` | 1 | sm 2.4.1 | kx + ky, x + ky, x + y + k ou x : trois valeurs à calculer, puis commutative ? associative ? |
 | G3 `neutre-symetrique` | 1 | sm 2.4.1, 2.4.3 | x * y = k(x − a)(y − a) + a sur ℝ − {a}, ou x + y + c : neutre et symétrique, saisis |
 | G4 `groupe-ou-non` | 2 | sm 2.4.2 | un ensemble usuel et une loi : l'exigence qui tombe |
 | G5 `sous-groupe` | 2 | sm 2.4.6, 2.4.4 | une partie de (ℤ, +), de (ℝ*, ×) ou de matrices avec + : la ligne du critère |
-| G6 `homomorphisme` | 2 | sm 2.4.5 | φ(x) = x + a et la loi * : φ(x) * φ(y), puis φ(A) = B |
+| G6 `homomorphisme` | 2 | sm 2.4.5 | φ(x) = x + a et la loi * : φ(x) * φ(y), puis un antécédent et le neutre ; φ(A) = B se montre dans la correction |
 | G7 `transport` | 3 | sm 2.4.5, 2.4.4 | sans route : neutre et symétrique obtenus par φ, saisis, puis la phrase de déduction |
 | G8 `type-bac` | 3 | sm 2.4.1, 2.4.3 | forme de 2024 rattrapage, exposant n : valeurs, neutre, symétrique, contre-exemple dans E |
 

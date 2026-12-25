@@ -298,7 +298,7 @@ export const dispo = (c) => {
   const K = COPIES[c], n = K.l.length;
   const H = K.l.map((l) => (l.m ? 112 : 34) + (l.r ? (l.m ? 42 : 38) : 0)), S = H.reduce((a, b) => a + b, 0);
   const large = Math.max(...K.l.map((l) => Math.max(l.m ? 620 : nu(l.t) * 17.5, nu(l.r || "") * 14.6)));
-  const k = K.serre ? 1 : Math.max(0.94, Math.min(1.3, 895 / large, (590 - 18 * n) / S));
+  const k = K.serre ? Math.max(1, Math.min(1.3, 895 / large)) : Math.max(0.94, Math.min(1.3, 895 / large, (590 - 18 * n) / S));
   const pas = K.serre ? 18 : Math.max(14, Math.min(44, (590 - S * k) / n));
   let y = 122; const Y = H.map((h) => { const v = y; y += h * k + pas; return v; });
   return { k, y: Y, bas: y - pas };
