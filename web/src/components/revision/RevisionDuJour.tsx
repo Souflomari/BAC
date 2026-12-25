@@ -156,7 +156,8 @@ function Jeu({ carte, derniere, suite }: { carte: Carte; derniere: boolean; suit
     });
     setEssais(essais + 1);
     setJuste(j.juste);
-    setRetour({ juste: j.juste, message: j.message });
+    // au second échec la question est close : on n'invite plus à reprendre, la correction arrive
+    setRetour({ juste: j.juste, message: essais + 1 >= 2 ? j.message.replace(" Reprends, une étape à la fois.", "") : j.message });
     if (!j.juste && essais + 1 >= 2) {
       ecrit({ type: "revision_correction", tout_juste: false });
       setCorrection(true);
