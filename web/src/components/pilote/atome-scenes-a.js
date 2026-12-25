@@ -22,7 +22,7 @@ export function scenesA(ctx, O) {
   scene("prisme", {
     p: { tit: "", sub: "", app: 0, Ag: "vide", Ak: 0, At: "", Bo: 0, Bg: "vide", Bk: 0, Bt: "", lam: "H", fl: 0 },
     build(g) {
-      this.ti = titre(g, "", "");
+      this.ti = titre(g, "", ""); this.ti.S.classList.add("sous-titre");
       const a = (this.app = E("g", {}, g));
       E("circle", { cx: 150, cy: 215, r: 38, class: "cell k-ink", "stroke-width": 4 }, a);
       E("path", { d: "M128 215q11 -26 22 0t22 0", class: "k-ink nofill", "stroke-width": 3 }, a);
@@ -58,7 +58,7 @@ export function scenesA(ctx, O) {
   scene("mobile", {
     p: { dec: "paire", tit: "", sub: "", n1: "", n2: "", kr: 1, dbl: 0, fo: 0, sens: 1, l1: "", l2: "", kt: 0, av: 0, rr: 0 },
     build(g) {
-      this.ti = titre(g, "", "");
+      this.ti = titre(g, "", ""); this.ti.S.classList.add("sous-titre");
       /* deux corps */
       const a = (this.gp = E("g", {}, g));
       this.f1 = fleche(a, "a", 7); this.f2 = fleche(a, "a", 7);

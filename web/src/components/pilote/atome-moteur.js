@@ -136,9 +136,9 @@ return monterLecon(root, (ctx) => {
         label: "La force électrique est plus grande que la gravitation, environ…",
         reveal: [{ p: { fo: 1 }, d: 700 }, { p: { kt: 1 }, d: 700 }],
         ...BET([
-          ["10⁹ fois", "Un milliard de fois : c’est encore très loin du compte."],
-          ["10³⁹ fois", "Oui : un 1 suivi de 39 zéros.", 1],
-          ["10¹⁹ fois", "C’est énorme, et pourtant bien trop peu."],
+          ["10^{9} fois", "Un milliard de fois : c’est encore très loin du compte."],
+          ["10^{39} fois", "Oui : un 1 suivi de 39 zéros.", 1],
+          ["10^{19} fois", "C’est énorme, et pourtant bien trop peu."],
         ]),
         apres: { html: "<p>À l’échelle de la figure, la flèche de la gravitation serait invisible.</p><p>Dans l’atome, on néglige donc la gravitation.</p>" },
       } },
@@ -244,7 +244,7 @@ return monterLecon(root, (ctx) => {
       } },
     { cle: "descente", beat: 3, scene: "niveaux", set: N("hydro", { fl: "3-2", kf: 1, bd: 1, bg: "raies", ac: 0, ba: 0, tit: "Une descente", sub: ECH }), ctl: "calc", etats: [{ p: { bk: 1 } }], needLabel: "Calcule d’abord", sujet: "l’énergie du photon émis",
       text: ["L’atome descend du niveau *n* = 3 au niveau *n* = 2. Il rend l’énergie perdue en un seul grain de lumière : un [[photon]].", "Quelle est l’énergie de ce photon ?"] },
-    { cle: "grande-marche", beat: 3, scene: "niveaux", set: N("hydro", { fl: "3-2;4-2", kf: 2, bd: 1, bg: "raies", bk: 1, ac: 1, ba: 1, tit: "Deux descentes", sub: ECH }),
+    { cle: "grande-marche", beat: 3, scene: "niveaux", set: N("hydro", { fl: "3-2;4-2", kf: 2, bd: 1, bg: "raies", bk: 1, ac: 0, ba: 0, tit: "Deux descentes", sub: ECH }),
       text: ["La descente de 3 à 2 donne la raie dessinée. Elle est rouge.", "Une autre descente, de 4 à 2, donne une autre raie."],
       pari: {
         label: "Cette autre raie est…",
@@ -256,7 +256,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`\Delta E=h\,\nu`, "ΔE = h·ν"]], html: "<p>L’énergie Δ*E* du photon est proportionnelle à sa fréquence ν. *h* est la constante de Planck : *h* = 6,63·10^{−34} J·s.</p>" },
       } },
-    { cle: "planck", beat: 3, scene: "niveaux", set: N("hydro", { fl: "3-2", kf: 1, bd: 1, bg: "raies", bk: 1, ac: 0, ba: 0, tit: "Une descente, une raie", sub: ECH }), sujet: "isoler λ dans ΔE = h·ν",
+    { cle: "planck", beat: 3, scene: "niveaux", set: N("hydro", { lv: 3, ze: 0, fl: "3-2", kf: 1, bd: 1, bg: "raies", bk: 1, ac: 0, ba: 0, tit: "Une descente, une raie", sub: ECH }), sujet: "isoler λ dans ΔE = h·ν",
       text: ["Au bac, on te demande souvent la longueur d’onde *λ*, pas la fréquence. On remplace donc ν."],
       deriv: [
         { tex: tx`\Delta E=h\,\nu`, alt: "ΔE = h·ν", r: "l’énergie du photon" },
@@ -373,13 +373,13 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>Deux nombres à comparer : l’énergie du photon, et l’écart entre deux niveaux. La question vaut ${pts(S13.bareme[2])} point.</p>` },
       } },
-    { cle: "bac-redige", beat: 4, scene: "niveaux", tag: sms, set: N("neon", { ze: 0, tit: "SM 2017 N, figure 2", sub: "niveaux du néon, à l’échelle" }), sujet: "rédiger : énergie d’un photon, puis niveaux",
-      text: ["Un laser hélium-néon émet une lumière rouge : λ = 633 nm. « 2-1- Calculer, en électron-volt ( eV), l’énergie du photon associée à la lumière rouge émise. »",
+    { cle: "bac-redige", beat: 4, scene: "niveaux", tag: sms, set: N("neon", { ze: 0, fl: "5-2", ac: 0, tit: "SM 2017 N, figure 2", sub: "niveaux du néon, à l’échelle" }), sujet: "rédiger : énergie d’un photon, puis niveaux",
+      text: ["Un laser hélium-néon émet une lumière rouge : λ = 633 nm. « 2-1- Calculer, en électron-volt ( eV), l’énergie du photon associée à la lumière rouge émise. »",
         "« 2-2- […] La radiation de longueur d’onde λ = 633nm émise par le laser He-Ne est due au passage de l’atome du néon Ne du niveau d’énergie E_{n} au niveau d’énergie E_{p} . Déterminer E_{n} et E_{p} . »",
         "h = 6,63.10^{−34} J.s ; c = 3.10^{8} m.s^{−1} ; 1 eV = 1,6022.10^{−19} J."],
       redige: { sur: 1, consigne: "Prends une feuille. Écris tes deux réponses comme au bac : l’expression littérale d’abord, puis la valeur avec son unité. Ensuite, on compare.",
         indices: ["Un photon, une fréquence : écris l’énergie avec λ, puis change d’unité.", "Compare ensuite cette énergie aux écarts entre les niveaux. L’atome émet : il part du plus haut des deux."],
-        p: { fl: "5-2", ac: 0, kf: 1 },
+        p: { kf: 1 },
         lignes: [
           { t: "J’ai écrit l’expression littérale : E = h·c/λ.", p: 0.25 },
           { t: `J’ai la valeur en électronvolts : E = ${sciF(S17.J, 2)} J, soit ${ev(S17.dE)}.`, p: 0.25 },
@@ -419,7 +419,7 @@ return monterLecon(root, (ctx) => {
   }).join(" ");
   // espace insécable entre nombre et unité
   const pct = (s) => (typeof s === "string"
-    ? souder(s.replace(/(\d|<\/sup>) (m·s<sup>|m\.s<sup>|J·s|J\.s|eV|nm|m|J|N|points?)(?=[\s.,;:)<]|$|<)/g, "$1\u00a0$2").replace(/m·s<sup>/g, "m·s<sup>"))
+    ? souder(s.replace(/(\d|<\/sup>) (m·s<sup>|m\.s<sup>|J·s|J\.s|eV|nm|m|J|N|points?)(?=[\s.,;:)<]|$|<)/g, "$1\u00a0$2").replace(/<\/sup> (m[·.]s<sup>)/g, "</sup>\u00a0$1"))
     : s);
   const pctP = (p) => (typeof p === "string" ? pct(ix(p)) : p && typeof p === "object" ? { ...p, t: pct(ix(p.t)) } : p);
   const pctOpts = (Q) => {
