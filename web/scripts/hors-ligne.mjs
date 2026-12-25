@@ -367,8 +367,14 @@ const SCENARIOS = {
     const temoin = await (await navigateur.newContext()).newPage();
     await temoin.goto(net.base + LECON, { waitUntil: "networkidle" });
     const n0 = net.journal.length;
-    await temoin.evaluate(async () => { for (const s of [...document.querySelectorAll("script[src*='/_next/static/chunks/']")].slice(0, 5)) await (await fetch(s.src)).blob(); });
-    const redemandes = net.journal.length - n0;
+    const cinq = await temoin.evaluate(async () => {
+      const u = [...new Set([...document.querySelectorAll("script[src*='/_next/static/chunks/']")].map((s) => s.src))].slice(0, 5);
+      for (const x of u) await (await fetch(x)).blob();
+      return u.map((x) => new URL(x).pathname);
+    });
+    // seuls ces cinq fichiers comptent : une autre demande de la page tombée au même moment donnait « 6 sur 5 » (CI du 25 décembre)
+    const vus = new Set(net.journal.slice(n0).map((e) => e.url.split("?")[0])), redemandes = cinq.filter((u) => vus.has(u)).length;
+    verifier(cinq.length === 5, `témoin : ${cinq.length} fichier(s) à redemander, 5 attendus`);
     await temoin.context().close();
     dire(`témoin sans service : ${redemandes} fichier(s) sur 5 redemandé(s) au serveur`);
     await page.goto(net.base + LECON, { waitUntil: "networkidle" });
