@@ -60,7 +60,7 @@ scene("expo", {
     this.tg = E("g", {}, g);
     E("line", { x1: X(0.4), y1: Y(Math.E * 0.4), x2: X(1.62), y2: Y(Math.E * 1.62), class: "k-dim", "stroke-width": 2, "stroke-dasharray": "7 6" }, this.tg);
     E("circle", { cx: X(1), cy: Y(Math.E), r: 6, class: "s-ink" }, this.tg);
-    fx(this.tg, X(1) + 16, Y(Math.E) + 30, `en 1 : hauteur e ≈ ${fr(Math.E, 2)}, pente e ≈ ${fr(Math.E, 2)}`, "t-lab s-ink");
+    fx(this.tg, X(1) + 16, Y(Math.E) + 30, "hauteur e, pente e", "t-lab s-ink");
     // ln 2 : là où e^x vaut 2
     this.lg = E("g", {}, g);
     E("line", { x1: X(-2.6), x2: X(Math.LN2), y1: Y(2), y2: Y(2), class: "k-dim", "stroke-dasharray": "5 6", "stroke-width": 1.8 }, this.lg);

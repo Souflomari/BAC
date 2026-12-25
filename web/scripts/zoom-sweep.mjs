@@ -67,7 +67,7 @@ if (lecons.length < 30) {
   process.exit(1);
 }
 const epreuves = execSync("node scripts/routes-examens.mjs", { encoding: "utf8" }).trim().split(" ");
-const routes = [...lecons, ...epreuves, "/", "/examens", "/matieres/pc", "/commencer"];
+const routes = [...lecons, ...epreuves, "/", "/examens", "/matieres", "/revision", "/matieres/pc", "/commencer"];
 
 let serveur = null;
 if (AUTONOME) {

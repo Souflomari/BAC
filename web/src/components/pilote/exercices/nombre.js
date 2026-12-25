@@ -5,13 +5,17 @@
  */
 
 /**
- * Lit « 0,69 », « -1,5 », « 3/4 », « 8,0 × 10^6 », « 10^15 », « 8e6 », « 8.10^-3 ».
+ * Lit « 0,69 », « -1,5 », « 3/4 », « 8,0 × 10^6 », « 8,0 × 10⁶ », « 8,0 10^6 », « 10^15 », « 8e6 », « 8.10^-3 ».
  * Rend NaN si ce n'est pas un nombre.
  */
+const EXPOSANTS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 export function lireNombre(s) {
   if (s == null) return NaN;
   const t = String(s)
     .trim()
+    .replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (x) => "^" + [...x].map((c) => (c === "⁻" ? "-" : c === "⁺" ? "+" : EXPOSANTS.indexOf(c))).join(""))
+    // « 4,6 10^15 » : l'espace vaut le signe de multiplication
+    .replace(/(\d)\s+10\s*\^/g, "$1x10^")
     .replace(/[\s  ]/g, "")
     .replace(/[−–]/g, "-")
     .replace(/,/g, ".");

@@ -10,11 +10,18 @@
  */
 
 /**
- * Tenir un bouton : `image(ms)` reçoit, à chaque image, le temps écoulé depuis la précédente ; `fin()` au relâchement.
- * Un appui de moins de 220 ms continue seul pendant `bref` ms. En mouvement réduit, `image(bref)` est rendu d'un coup.
+ * Tenir un bouton : `image(ms)` reçoit, à chaque image, le temps écoulé depuis la précédente ; `fin()` quand le temps
+ * s'arrête (relâchement, ou `image` qui rend false). Un appui de moins de 220 ms continue seul pendant `bref` ms. En
+ * mouvement réduit, `image(bref)` est rendu d'un coup.
+ *
+ * `lache()` vient après `fin()`, quand plus aucun doigt ni aucune touche n'est posé. C'est là, et pas dans `fin()`, que le
+ * bouton peut s'éteindre et le focus partir : sinon le relâchement clique ce qui a pris sa place, ou la touche encore
+ * enfoncée passe à l'étape suivante.
  */
-export function tenir(btn, { debut, image, fin, bref = 1200, RM }) {
+export function tenir(btn, { debut, image, fin, lache, bref = 1200, RM }) {
   let raf = 0, t = 0, t0 = 0, actif = false, arret = Infinity;
+  let pose = false, reste = false; // un doigt ou une touche est posé ; `lache` est encore dû
+  const rendre = () => { if (reste && !pose) { reste = false; lache && lache(); } };
   const pas = (now) => {
     if (!actif) return;
     const dt = Math.min(64, Math.max(0, now - t));
@@ -24,8 +31,10 @@ export function tenir(btn, { debut, image, fin, bref = 1200, RM }) {
   };
   function start() {
     if (btn.disabled) return;
+    pose = true;
     if (actif) { arret = Infinity; return; }
-    if (RM && RM.matches) { debut && debut(); image(bref); fin && fin(); return; }
+    if (reste) return;
+    if (RM && RM.matches) { debut && debut(); image(bref); reste = true; fin && fin(); return; }
     actif = true; arret = Infinity; t = t0 = performance.now();
     btn.classList.add("tenu");
     debut && debut();
@@ -33,28 +42,31 @@ export function tenir(btn, { debut, image, fin, bref = 1200, RM }) {
   }
   function stop() {
     if (!actif) return;
-    actif = false; cancelAnimationFrame(raf); btn.classList.remove("tenu"); fin && fin();
+    actif = false; cancelAnimationFrame(raf); btn.classList.remove("tenu"); reste = true; fin && fin(); rendre();
   }
   const lacher = () => {
-    if (!actif) return;
+    pose = false;
+    if (!actif) return rendre();
     const now = performance.now();
     if (now - t0 < 220) arret = now + bref; else stop();
   };
   const bas = (e) => { if (e.button) return; e.preventDefault(); btn.focus({ preventScroll: true }); try { btn.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ } start(); };
   const touche = (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); e.stopPropagation(); if (!e.repeat) start(); };
   const relache = (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); e.stopPropagation(); lacher(); };
+  const perdu = () => { pose = false; stop(); rendre(); };
   const menu = (e) => e.preventDefault();
   // un « clic » sans pointeur ni touche : un lecteur d'écran, une commande vocale
   const clic = (e) => { if (e.detail === 0 && !actif) { start(); lacher(); } };
   btn.addEventListener("pointerdown", bas);
   btn.addEventListener("pointerup", lacher);
-  btn.addEventListener("pointercancel", stop);
+  btn.addEventListener("pointercancel", perdu);
   btn.addEventListener("keydown", touche);
   btn.addEventListener("keyup", relache);
   btn.addEventListener("contextmenu", menu);
   btn.addEventListener("click", clic);
-  btn.addEventListener("blur", stop);
-  return { stop, get actif() { return actif; } };
+  btn.addEventListener("blur", perdu);
+  // démonté au changement d'étape : le temps s'arrête, mais rien ne prend plus le focus
+  return { stop() { lache = null; stop(); }, get actif() { return actif; } };
 }
 
 /**
@@ -77,7 +89,10 @@ export function traceur({ zone, vers, n = 48, depart = null, surTrace, surFin })
     surTrace(vals, couvert());
   };
   const couvert = () => vals.filter((v) => v != null).length / (n + 1);
-  const b = (e) => { if (e.button) return; e.preventDefault(); bas = true; der = null; try { zone.setPointerCapture(e.pointerId); } catch { /* idem */ } const p = vers(e); mettre(p.u, p.v); };
+  const b = (e) => { if (e.button) return; e.preventDefault(); bas = true; der = null; try { zone.setPointerCapture(e.pointerId); } catch { /* idem */ } const p = vers(e);
+    // une courbe entière est là et l'on repart du début : c'est une nouvelle courbe, pas une retouche
+    if (p.u < 0.1 && couvert() > 0.9) { vals.fill(null); if (depart != null) vals[0] = depart; }
+    mettre(p.u, p.v); };
   const m = (e) => { if (!bas) return; e.preventDefault(); for (const x of e.getCoalescedEvents ? e.getCoalescedEvents() : [e]) { const p = vers(x); mettre(p.u, p.v); } };
   const f = () => { if (!bas) return; bas = false; der = null; surFin && surFin(vals, couvert()); };
   zone.addEventListener("pointerdown", b);

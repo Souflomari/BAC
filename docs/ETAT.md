@@ -28,6 +28,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
+- **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
+  « À revoir aujourd'hui » (`/revision`, trois questions au plus). Les chapitres sont sur `/matieres`, un seul bouton par
+  chapitre. L'intérieur de l'énigme (`EnigmeAccueil.tsx`) est une version simple, à remplacer par une scène jouée au pouce.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
@@ -59,7 +62,9 @@ moteur de Safari (ADR 0056). L'énigme passe avant le contrôle des acquis dans 
 (règle B11 du format), sauf `expression-genetique` et `transmission`, dont l'ouverture est à repenser à part, et
 `derivation`, que sa refonte traitera. Ensuite : la vitrine de maths,
 la dérivation ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer) ; puis celle de
-SVT, sans doute le muscle (le pouce donne les stimulations : une secousse, puis le tétanos). Une à la fois.
+SVT, sans doute le muscle ([idées et sources](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse
+puis le tétanos). Une à la fois. Pour l'ouverture : [le message et ce qu'il faut observer chez les premiers
+élèves](lancement/premiers-eleves.md).
 
 0. **Le site autour des leçons** ([évaluation du 22 décembre](audits/2026-12-22-evaluation-du-site.md)) : les sujets
    d'examen ne bloquent plus. Chaque énoncé de maths et de physique-chimie se lit comme il est imprimé, avec ses figures

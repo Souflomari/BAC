@@ -46,6 +46,15 @@ ponctuation.
 **Le fond.** Notations du bac marocain. Un geste enseigné à une étape n'est pas compté faux au bilan.
 Aucun fait « à vérifier » n'est affiché.
 
+**Un geste au doigt** (vitrine, `gestes.js`). Le bouton tenu ne bouge pas et rien ne paraît sous le doigt : un bouton
+qui prend sa place reçoit le clic du relâchement. Le foyer ne passe à « Suivant » qu'après le relâchement (`lache`),
+sinon une touche encore enfoncée saute l'étape. Chaque geste a un `.ctl-btn` de secours. Ce que l'élève a fait de ses
+mains se garde : la leçon rend `etat()` et `retablir(o)`, et l'on recharge la page au milieu pour le vérifier. Un état
+atteint par un geste se déclare dans `etats:[{p:{…}}]`, sinon le cadrage ne le mesure pas.
+
+**La question qui suit une figure.** Ce que la figure de l'étape d'avant écrivait en symboles (« N₀/8 ») répond à la
+question suivante : demander un cas qu'aucune étape n'a montré.
+
 ## 3. Travailler dans sa copie
 
 Si tu es dans une copie de travail (worktree) : remets-la d'abord sur le commit qu'on t'a donné

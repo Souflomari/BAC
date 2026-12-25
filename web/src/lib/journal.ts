@@ -21,7 +21,9 @@ export const CLE_EXAMEN = "bac-examen:";
 export const PLAFOND = 4000;
 
 export type EvenementJournal = {
-  /** `lecon_etape`, `lecon_reponse`, `lecon_jumelle`, `lecon_redaction` (les lignes cochées, jamais un texte), `lecon_fin`, `exo_reponse`, `exo_indice`, `exo_correction`. */
+  /** `lecon_etape`, `lecon_reponse`, `lecon_jumelle`, `lecon_redaction` (les lignes cochées, jamais un texte), `lecon_fin`,
+   *  `exo_reponse`, `exo_indice`, `exo_correction`, `revision_reponse`, `revision_correction` (la révision du jour : le modèle
+   *  les lit, la page d'exercices et la reprise de leçon non). */
   type: string;
   /** La leçon ou la série d'exercices, par son nom de pilote (`logarithme`…). */
   notion: string;

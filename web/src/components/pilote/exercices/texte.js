@@ -49,7 +49,8 @@ export function rendre(s, strict = false) {
     if (!(x.length > 2)) { h += typo(x); continue; }
     const k = katex.renderToString(x.slice(1, -1), { throwOnError: strict });
     const apres = (t[i + 1] || "").match(APRES)?.[0] || "";
-    const avant = h.match(AVANT)?.[0] || "";
+    // un exposant écrit seul (« s$^{-1}$ ») ne se sépare pas de son unité
+    const avant = h.match(x.startsWith("$^") ? /[^\s<>&;]+$/ : AVANT)?.[0] || "";
     if (!apres && !avant) { h += k; continue; }
     const r = coller(k, avant, apres);
     if (r === avant + k + apres) { h += k; continue; }

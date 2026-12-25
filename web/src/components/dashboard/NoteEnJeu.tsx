@@ -17,9 +17,8 @@
  */
 
 import { Link } from "@/components/ui/Lien";
-import { FILIERES, getFiliere, type FiliereId } from "@/lib/curriculum";
+import { getFiliere, type FiliereId } from "@/lib/curriculum";
 import { useFiliere } from "@/lib/useFiliere";
-import { useHydrated } from "@/lib/useHydrated";
 import { subjectLabel } from "@/lib/subjects";
 import { cn } from "@/lib/utils";
 
@@ -42,8 +41,7 @@ function lignes(filiereId: FiliereId): Ligne[] {
 }
 
 export function NoteEnJeu({ className }: { className?: string }) {
-  const { filiere, setFiliere, mounted } = useFiliere();
-  const hydrated = useHydrated();
+  const { filiere, mounted } = useFiliere();
   const active = mounted ? getFiliere(filiere) : null;
 
   return (
@@ -56,28 +54,11 @@ export function NoteEnJeu({ className }: { className?: string }) {
       </div>
 
       {!active ? (
-        <div className="pt-6">
-          <p className="max-w-[52ch] text-body text-secondary">
-            Choisis ta filière&#8239;: les coefficients de ton examen national s’affichent ici, matière
-            par matière.
-          </p>
-          <ul role="list" className="mt-5 grid grid-cols-2 gap-px border border-subtle bg-border-subtle bp-medium:grid-cols-4">
-            {FILIERES.map((f) => (
-              <li key={f.id} className="min-w-0 bg-surface-base">
-                <button
-                  type="button"
-                  onClick={() => setFiliere(f.id)}
-                  disabled={!hydrated}
-                  aria-busy={!hydrated || undefined}
-                  className="flex min-h-touch w-full flex-col items-start gap-1 px-4 py-4 text-left state-layer focus-ring hover:bg-surface-container-low"
-                >
-                  <span className="max-w-full font-display text-h3 font-bold text-primary">{f.short}</span>
-                  <span className="max-w-full text-caption text-secondary">{f.name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        // élève qui a sa filière : cette phrase ne le concerne pas, elle attend cachée que le tableau arrive
+        <p className="compte-a-verifier max-w-[52ch] pt-6 text-body text-secondary">
+          Choisis ta filière en haut de la page&#8239;: les coefficients de ton examen national s’affichent ici, matière
+          par matière.
+        </p>
       ) : (
         <>
           <table className="mt-1 w-full border-collapse">
