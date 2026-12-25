@@ -59,7 +59,7 @@ function escalier(L) {
   const a = L.x[0] - 1, b = L.x[L.x.length - 1] + 1, W = 340, X = (x) => 26 + ((x - a) * (W - 40)) / (b - a), Y = (y) => 196 - 160 * y, T = 'font-size="15" font-weight="600" fill="currentColor"';
   let s = `<line x1="26" y1="196" x2="${W - 6}" y2="196" stroke="currentColor" stroke-width="1.5"/><line x1="26" y1="196" x2="26" y2="26" stroke="currentColor" stroke-width="1.5"/><line x1="26" y1="36" x2="${W - 6}" y2="36" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".6"/><text x="18" y="201" text-anchor="end" ${T}>0</text><text x="18" y="41" text-anchor="end" ${T}>1</text>`;
   const H = [0, ...L.x.map((x) => v(rep(L, x)))], B = [a, ...L.x, b];
-  H.forEach((y, i) => { s += `<line x1="${X(B[i]).toFixed(1)}" y1="${Y(y).toFixed(1)}" x2="${X(B[i + 1]).toFixed(1)}" y2="${Y(y).toFixed(1)}" stroke="currentColor" stroke-width="4"/>`; if (i) s += `<text x="${((X(B[i]) + X(B[i + 1])) / 2).toFixed(1)}" y="${(Y(y) - 9).toFixed(1)}" text-anchor="middle" ${T}>${String(Math.round(y * 100) / 100).replace(".", ",")}</text>`; });
+  H.forEach((y, i) => { const bas = i && i < L.x.length && Y(y) - Y(H[i + 1]) < 26 && X(B[i + 1]) - X(B[i]) < 62; s += /* une hauteur se pose sous son palier quand la marche suivante est trop près */  `<line x1="${X(B[i]).toFixed(1)}" y1="${Y(y).toFixed(1)}" x2="${X(B[i + 1]).toFixed(1)}" y2="${Y(y).toFixed(1)}" stroke="currentColor" stroke-width="4"/>`; if (i) s += `<text x="${((X(B[i]) + X(B[i + 1])) / 2).toFixed(1)}" y="${(Y(y) + (bas ? 20 : -9)).toFixed(1)}" text-anchor="middle" ${T}>${String(Math.round(y * 100) / 100).replace(".", ",")}</text>`; });
   L.x.forEach((x, i) => { const cx = X(x).toFixed(1); s += `<line x1="${cx}" y1="${Y(H[i]).toFixed(1)}" x2="${cx}" y2="${Y(H[i + 1]).toFixed(1)}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" opacity=".7"/><circle cx="${cx}" cy="${Y(H[i]).toFixed(1)}" r="5" fill="var(--color-surface-base)" stroke="currentColor" stroke-width="2.5"/><circle cx="${cx}" cy="${Y(H[i + 1]).toFixed(1)}" r="6" fill="currentColor"/><text x="${cx}" y="218" text-anchor="middle" ${T}>${x < 0 ? `−${-x}` : x}</text>`; });
   return `<svg viewBox="0 0 ${W} 226" width="100%" style="max-width:460px;display:block" role="img" aria-label="Un escalier. ${L.x.map((x, i) => `À partir de ${x}, hauteur ${String(H[i + 1]).replace(".", ",")}`).join(". ")}.">${s}</svg>`;
 }
@@ -88,7 +88,7 @@ export const EXERCICES = [
         correction: [
           { tex: `F(${nom(x[1])})=${fr([n[0], d])}+${fr([n[1], d])}=${frS(rep(L, x[1]))}`, r: `Les valeurs au plus égales à $${nom(x[1])}$.` },
           { tex: `F(${nom(m)})=${n.slice(0, 3).map((k) => fr([k, d])).join("+")}=${frS(rep(L, m))}`, r: `Les valeurs $${x.slice(0, 3).map(nom).join("$, $")}$ sont dépassées, pas $${nom(x[3])}$.` },
-          { tex: morceaux(L, ([a, b]) => (a === b ? "1" : fr([a, b]))), r: "Une ligne par palier. Chaque palier contient son bout gauche, pas son bout droit." },
+          { tex: morceaux(L, ([a, b]) => (a === b ? "1" : `\\tfrac{${a}}{${b}}`)), r: "Une ligne par palier. Chaque palier contient son bout gauche, pas son bout droit." },
         ],
       };
     },
@@ -99,10 +99,10 @@ export const EXERCICES = [
     id: "escalier-loi", titre: "De l’escalier à la loi", niveau: 2, filieres: ["SM"], capacites: ["maths-sm 2.3.6", "maths-sm 2.3.5"],
     erreurs: [E.marche, E.bornes],
     gen(h) {
-      const { x, n, d } = tirer(() => loiAuHasard(h, 20, 2), ({ n, d }) => { const H = [n[0], n[0] + n[1], d - n[3], d]; return loin(n[1], H[1], n[0], n[2]) && loin(n[1] + n[2], n[2], H[2], n[1]) && loin(n[2] + n[3], n[3], H[1], H[2]); });
+      const { x, n, d } = tirer(() => loiAuHasard(h, 20, 2), ({ n, d }) => { if (n[0] < 3) return false; const H = [n[0], n[0] + n[1], d - n[3], d]; return loin(n[1], H[1], n[0], n[2]) && loin(n[1] + n[2], n[2], H[2], n[1]) && loin(n[2] + n[3], n[3], H[1], H[2]); });
       const L = loi(x, n, d), H = x.map((k) => rep(L, k)[0]), q = (k) => k / d, D = (k) => virg(k / d);
       return {
-        enonce: `<p>On ne connaît pas la loi de $X$. Voici sa fonction de répartition.</p>${DEF}`,
+        enonce: `<p>On ne connaît pas la loi de $X$. Voici sa fonction de répartition $F$ : $F(x)=p(X\\leq x)$.</p>`,
         figure: escalier(L),
         questions: [
           proba(`Que vaut $p(X=${nom(x[1])})$ ?`, q(n[1]), [[q(H[1]), `C’est la hauteur $F(${nom(x[1])})$. Mesure la marche.`, E.marche], [q(H[0]), "C’est la hauteur du palier d’avant. Mesure la marche.", E.marche], [q(n[2]), "C’est la marche suivante.", E.marche]], "De quelle hauteur à quelle hauteur monte-t-on ?", ""),
@@ -210,7 +210,8 @@ export const EXERCICES = [
       const [N, q, k, haut] = tirer(() => { const q = h.pick([[1, 2], [1, 2], [1, 3], [2, 3]]), N = h.pick(q[1] === 2 ? [4, 5, 6, 8] : [4, 5, 6]); return [N, q, h.int(2, N - 2), h.pick([true, false])]; }, ([N, q, k, haut]) => { const B = binom(N, q), u = B.n[k] / B.d, i = haut ? N : 0, z = haut ? N - 1 : 1; return loin(u, u / comb(N, k), 1 / (N + 1), k / N) && (B.n[i] + B.n[z]) / B.d > 0.012 && loin((B.n[i] + B.n[z]) / B.d, B.n[z] / B.d, B.n[i] / B.d); });
       const B = binom(N, q), piece = q[1] === 2, bord = haut ? N - 1 : 1, ext = haut ? N : 0, s = [B.n[bord] + B.n[ext], B.d], vx = (i) => fr(rd([i, N]));
       const dit = piece ? `On lance ${mot(N)} fois une pièce équilibrée.` : `On lance ${mot(N)} fois un dé équilibré. On appelle succès : « le dé donne ${q[0] === 1 ? "5 ou 6" : "4 ou moins"} ».`, su = piece ? "« pile »" : "succès", F1 = fr(q), F2 = fr([q[1] - q[0], q[1]]);
-      const ligne = (i) => `${C(N, i)}${i ? `\\left(${F1}\\right)^{${i}}` : ""}${N - i ? `\\left(${F2}\\right)^{${N - i}}` : ""}`;
+      const exp = (k) => (k > 1 ? `^{${k}}` : "");
+      const ligne = (i) => `${C(N, i)}${i ? `\\left(${F1}\\right)${exp(i)}` : ""}${N - i ? `\\left(${F2}\\right)${exp(N - i)}` : ""}`;
       return {
         enonce: `<p>${dit}</p><p>$X$ est la fréquence ${piece ? "de « pile »" : "des succès"} : le nombre de ${su}, divisé par ${N}.</p>`,
         questions: [
@@ -221,7 +222,7 @@ export const EXERCICES = [
         correction: [
           { t: `Le nombre de ${su} suit la loi binomiale de paramètres $${N}$ et $${F1}$. $X$ est ce nombre divisé par ${N} : elle va de $0$ à $1$, de $${fr([1, N])}$ en $${fr([1, N])}$.` },
           { tex: `p\\left(X=${vx(k)}\\right)=${ligne(k)}=${frS([B.n[k], B.d])}`, r: `$X=${vx(k)}$, c’est ${k} ${su} sur ${N}.` },
-          { tex: `${haut ? `${ligne(N - 1)}+${ligne(N)}` : `${ligne(0)}+${ligne(1)}`}=${frS(s)}`, r: `${haut ? `${N - 1} ou ${N}` : "0 ou 1"} ${su}.` },
+          { tex: `${haut ? `${ligne(N - 1)}+${ligne(N)}` : `${ligne(0)}+${ligne(1)}`}=${frS(s)}`, r: `$X${haut ? "\\geq" : "\\leq"} ${vx(bord)}$, c’est ${haut ? `${N - 1} ou ${N}` : "0 ou 1"} ${su}.` },
         ],
       };
     },

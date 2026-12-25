@@ -35,13 +35,13 @@ export function scenesB(ctx, O) {
       this.D = E("g", {}, g);
       for (let i = 0; i < 10; i++) boule(this.D, String(i + 1), i < 3).G.setAttribute("transform", `translate(${200 + (i % 5) * 150} ${220 + Math.floor(i / 5) * 130})`);
       this.C = E("g", {}, g);
-      this.c = [0, 1, 2, 3, 4, 5].map((i) => { const r = E("rect", { x: PX(i) - 64, y: PY - 58, width: 128, height: 116, rx: 8, class: "cell" }, this.C); fx(this.C, PX(i), PY + 96, i ? `${i + 1}e` : "1er", "s-dim ps-f", "middle", 34); return r; });
+      this.c = [0, 1, 2, 3, 4, 5].map((i) => { const r = E("rect", { x: PX(i) - 64, y: PY - 58, width: 128, height: 116, rx: 8, class: "cell" }, this.C); fx(this.C, PX(i), PY + 108, i ? `${i + 1}e` : "1er", "s-dim ps-f", "middle", 34); return r; });
       this.bl = E("rect", { y: PY - 70, width: 3 * 144 - 2, height: 140, rx: 12, class: "k-a nofill", "stroke-width": 6 }, this.C);
       this.b = [0, 1, 2, 3, 4, 5].map((i) => boule(this.C, String(i + 1), i < 3));
       this.V = E("rect", { x: PX(4) - 68, y: PY - 62, width: 136, height: 124, rx: 10, class: "k-a nofill", "stroke-width": 7 }, this.C);
       this.N = E("g", {}, g);
       this.nn = Array.from({ length: 7 }, (_, i) => ({ r: E("rect", { x: NX(i) - 62, y: PY - 58, width: 124, height: 116, rx: 8, class: "cell ps-cadre" }, this.N), h: fx(this.N, NX(i), PY + 96, "", "s-dim ps-f", "middle", 36), t: fx(this.N, NX(i), PY + 15, "", "s-a ps-f", "middle", 44) }));
-      this.g = [0, 1, 2, 3, 4, 5].map((k) => {
+      this.pr = [0, 1, 2, 3, 4, 5].map((k) => {
         const G = E("g", {}, g), x = 45 + (k % 3) * 312, y = 430 + Math.floor(k / 3) * 108; E("rect", { x, y: y - 40, width: 286, height: 82, rx: 8, class: "cell ps-cadre" }, G);
         return { G, t: Array.from({ length: 6 }, (_, i) => fx(G, x + 30 + i * 45, y + 14, "", "s-ink ps-f", "middle", 38)) };
       });
@@ -56,10 +56,10 @@ export function scenesB(ctx, O) {
         b.G.setAttribute("transform", `translate(${f1(lerp(PX(a), PX(z), m))} ${f1(PY + saute)})`);
       });
       this.bl.setAttribute("x", f1(lerp(PX(p.de[0]), PX(p.vers[0]), m) - 71));
-      this.nn.forEach((e, i) => { const on = i < p.cases.length; [e.r, e.h].forEach((q) => show(q, on ? 1 : 0)); show(e.t, on ? u01(p.co) : 0); if (!on) return; setFx(e.h, p.cases[i]); setFx(e.t, p.dans[i] || ""); e.r.setAttribute("class", `cell ps-cadre${i === p.hk && p.kk > 0.02 ? " hl-a" : ""}`); });
+      this.nn.forEach((e, i) => { const on = i < p.cases.length; [e.r, e.h].forEach((q) => show(q, on ? 1 : 0)); show(e.t, on ? u01(p.co) : 0); if (!on) return; setFx(e.h, p.cases[i]); setFx(e.t, p.dans[i] || ""); e.r.setAttribute("class", `cell ps-cadre${i === Math.round(p.hk) && p.kk > 0.02 ? " hl-a" : ""}`); });
       const G = LIGNES[p.gr];
-      this.g.forEach((e, k) => { show(e.G, u01(p.six - k)); e.t.forEach((t, i) => { const s = G[k][i]; setFx(t, s); t.setAttribute("class", `${TROIS.includes(s) ? "s-a" : "s-dim"} ps-f`); }); });
-      this.L.forEach((t, i) => { setFx(t, p.l[i] || ""); t.setAttribute("y", (p.six ? 610 : 410) + i * 56); show(t, p.l[i] ? u01(p.n - i) : 0); });
+      this.pr.forEach((e, k) => { show(e.G, u01(p.six - k)); e.t.forEach((t, i) => { const s = G[k][i]; setFx(t, s); t.setAttribute("class", `${TROIS.includes(s) ? "s-a" : "s-dim"} ps-f`); }); });
+      this.L.forEach((t, i) => { setFx(t, p.l[i] || ""); t.setAttribute("y", (p.six ? 632 : 410) + i * 56); show(t, p.l[i] ? u01(p.n - i) : 0); });
     },
   });
 

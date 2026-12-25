@@ -5,7 +5,7 @@
 > Le texte d'écran qui fait foi est celui du code ; ce plan arrête l'ordre, les questions, les réponses, les pièges et les raisons.
 > Étiquettes : [V] vérifié ; [S] source secondaire ; [À VÉRIFIER] non sourcé ; [DÉDUIT] notre lecture.
 
-**30 étapes**, « Vérifie » en 12ᵉ (40 %). Cinq gabarits. Neuf réponses se tapent au clavier.
+**30 étapes**, « Vérifie » en 12ᵉ (40 %). Cinq gabarits. Onze réponses se tapent au clavier.
 
 ## 1. Portée
 

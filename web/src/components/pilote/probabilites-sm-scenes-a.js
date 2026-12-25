@@ -15,7 +15,7 @@
 import { ecr, LOIS, paliers, red } from "./probabilites-sm-outils";
 
 const X0 = 120, X1 = 930;
-const DECIMALE = ["Li", "W"], SOUS = ["T10"]; // hauteurs en décimales ; hauteurs écrites sous leur palier
+const DECIMALE = ["Li", "W"], SOUS = ["T10", "B10"]; // hauteurs en décimales ; hauteurs écrites sous leur palier
 /** la hauteur d'un palier, comme on l'écrit */
 export const haut = (k, f) => (f[0] === f[1] ? "1" : f[0] === 0 ? "0" : DECIMALE.includes(k) ? String(f[0] / f[1]).replace(".", ",") : ecr(k === "T10" || k === "R" ? red(f) : f));
 
@@ -47,7 +47,7 @@ export function scenesA(ctx, O) {
     },
     render() {
       const p = this.p, L = LOIS[p.L], nv = L.x.length, a = L.x[0] - 1, b = L.x[nv - 1] + 1, U = (X1 - X0) / (b - a), X = (v) => X0 + (v - a) * U;
-      const deux = p.vue === "deux", bar = p.vue !== "esc", esc = p.vue !== "loi", B0 = deux ? 282 : 560, BH = deux ? 124 : 350, Y0 = deux ? 584 : 566, YH = deux ? 196 : 380, Y = (h) => Y0 - h * YH;
+      const deux = p.vue === "deux", bar = p.vue !== "esc", esc = p.vue !== "loi", B0 = deux ? 282 : 560, BH = deux ? 108 : 350, Y0 = deux ? 584 : 566, YH = deux ? 196 : 380, Y = (h) => Y0 - h * YH;
       this.T.set(p.ti, p.su); show(this.B, bar ? 1 : 0); show(this.S, esc ? 1 : 0);
       const pos = (l, x1, y1, x2, y2) => { l.setAttribute("x1", f1(x1)); l.setAttribute("y1", f1(y1)); l.setAttribute("x2", f1(x2)); l.setAttribute("y2", f1(y2)); };
       const mets = (t, x, y) => { t.setAttribute("x", f1(x)); t.setAttribute("y", f1(y)); };
@@ -61,6 +61,7 @@ export function scenesA(ctx, O) {
         setFx(e.t, ecr([L.n[i], L.d])); mets(e.t, x, B0 - h - 12); setFx(e.v, nom(L.x[i])); mets(e.v, x, B0 + 40);
       });
       if (!esc) return;
+      const mj = Math.round(p.mj), j = Math.min(Math.round(p.j), nv - 1); // un indice ne se mélange pas d’une étape à l’autre
       const H = paliers(L).map(([n, d]) => n / d), F = paliers(L), t = Math.min(p.t, b), trace = t > a;
       pos(this.sx, X0, Y0, X1, Y0); pos(this.sy, X0, Y0, X0, Y(1) - 14); pos(this.un, X0, Y(1), X1, Y(1)); mets(this.y0, X0 - 26, Y0 + 12); mets(this.y1, X0 - 26, Y(1) + 12);
       pos(this.de, X0, Y(0.5), X1, Y(0.5)); mets(this.det, X0 - 14, Y(0.5) + 12); show(this.de, u01(p.demi)); show(this.det, u01(p.demi));
@@ -68,7 +69,9 @@ export function scenesA(ctx, O) {
       this.h.forEach((e, i) => {
         const g0 = i ? L.x[i - 1] : a, d0 = i < nv ? L.x[i] : b, on = i <= nv && trace && t > g0 + 1e-6, fin = Math.min(t, d0); show(e.l, on ? 1 : 0);
         if (on) pos(e.l, X(g0), Y(H[i]), X(fin), Y(H[i]));
-        const lu = i <= nv && p.lq.includes(i) && t >= (g0 + d0) / 2; // jamais en avance sur le tracé show(e.t, lu ? u01(p.lab) : 0);
+        // jamais en avance sur le tracé
+        const lu = i <= nv && p.lq.includes(i) && t >= (g0 + d0) / 2;
+        show(e.t, lu ? u01(p.lab) : 0);
         if (lu) { setFx(e.t, haut(p.L, F[i])); mets(e.t, (X(g0) + X(d0)) / 2, Y(H[i]) + (SOUS.includes(p.L) ? 42 : -16)); }
       });
       this.r.forEach((e, i) => { const on = i < nv && t >= L.x[i] - 1e-6; show(e, on ? 1 : 0); if (on) pos(e, X(L.x[i]), Y(H[i]), X(L.x[i]), Y(H[i + 1])); });
@@ -76,9 +79,9 @@ export function scenesA(ctx, O) {
         const on = i < nv; show(e.v, on && t >= L.x[i] - 0.03 ? u01(p.pts) : 0); show(e.p, on && t >= L.x[i] - 1e-6 ? u01(p.pts) : 0); if (!on) return;
         e.v.setAttribute("cx", f1(X(L.x[i]))); e.v.setAttribute("cy", f1(Y(H[i]))); e.p.setAttribute("cx", f1(X(L.x[i]))); e.p.setAttribute("cy", f1(Y(H[i + 1])));
       });
-      this.n.forEach((e, k) => { show(e, u01(p.nu)); e.setAttribute("cx", f1(X(L.x[p.j]))); e.setAttribute("cy", f1(Y(H[p.j + k]))); });
-      const xm = X(L.x[p.mj] ?? a) + 26; pos(this.m, xm, Y(H[p.mj]), xm, Y(H[p.mj + 1] ?? 0)); show(this.m, u01(p.mo));
-      setFx(this.mt, p.mt); mets(this.mt, xm + 16, (Y(H[p.mj]) + Y(H[p.mj + 1] ?? 0)) / 2 + 13); show(this.mt, u01(p.mo));
+      this.n.forEach((e, k) => { show(e, u01(p.nu)); e.setAttribute("cx", f1(X(L.x[j]))); e.setAttribute("cy", f1(Y(H[j + k]))); });
+      const xm = X(L.x[mj] ?? a) + 26; pos(this.m, xm, Y(H[mj]), xm, Y(H[mj + 1] ?? 0)); show(this.m, u01(p.mo));
+      setFx(this.mt, p.mt); mets(this.mt, xm + 16, (Y(H[mj]) + Y(H[mj + 1] ?? 0)) / 2 + 13); show(this.mt, u01(p.mo));
       const cx = X(clamp(p.x, a, b)), hy = deux ? 372 : Y(1) - 20; pos(this.c, cx, hy, cx, Y0); show(this.c, u01(p.cur)); show(this.cp, u01(p.cur)); this.cp.setAttribute("transform", `translate(${f1(cx)} ${hy})`);
       let q = 0; L.x.forEach((v, i) => { if (p.x >= v - 1e-6) q = H[i + 1]; }); show(this.cd, u01(p.cur) * (1 - u01(p.nu * 9))); this.cd.setAttribute("cx", f1(cx)); this.cd.setAttribute("cy", f1(Y(q)));
     },
