@@ -33,7 +33,7 @@ export const PRODUIT_VECTORIEL: CatalogueLecon = {
   lecon: "produit-vectoriel",
   matiere: "maths",
   signature:
-    "tabouret,deux-conditions,savoir,dresse,ordre,premiere,milieu,colineaires,alignes,longueur,rectangle,moitie,hauteur,rappel,trois-points,controle,quel-point,distance-droite,droite-sphere,bac-geste,bac-copie,bac-tangent,bac-tangente,bac-distance,seul-milieu,seul-aire,seul-pied,seul-rayon,seul-contact,seul-distance,seul-paralleles,fin",
+    "tabouret,deux-conditions,savoir,dresse,ordre,premiere,milieu,colineaires,alignes,longueur,rectangle,moitie,hauteur,rappel,trois-points,controle,quel-point,distance-droite,droite-sphere,bac-geste,bac-copie,bac-tangent,bac-tangente,bac-distance,seul-milieu,seul-aire,seul-pied,seul-rayon,seul-contact,seul-distance,seul-paralleles,bac-redige,fin",
   questions: {
     tabouret: { capacites: [], juste: null, options: [{ t: "Il boitera, à certains endroits", e: "aucune" }, { t: "Il ne boitera à aucun endroit", e: "aucune" }, { t: "Il boitera si ses pieds sont iné", e: "aucune" }] },
     "deux-conditions": { capacites: PLAN, juste: 0, options: [{ t: "À AB⃗ et à AC⃗", e: "aucune" }, { t: "À AB⃗ seulement", e: "aucune" }, { t: "À OA⃗ et à OB⃗", e: "esp.vect-normal" }] },

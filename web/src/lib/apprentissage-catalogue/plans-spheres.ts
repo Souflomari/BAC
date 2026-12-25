@@ -32,7 +32,7 @@ export const PLANS_SPHERES: CatalogueLecon = {
   lecon: "plans-spheres",
   matiere: "maths",
   signature:
-    "orange,savoir,scalaire,droit,mat,dedans,equation,lire-normal,deux-plans,avancer,droite,un-seul-t,pied,plus-court,distance,signe,sphere,rappel,carre,developpee,rayon,vide,angle-droit,tranche,coupe,trois-cas,centre,perce,bac-geste,bac-copie,bac-droite,bac-h,bac-mediatrice,seul-h,seul-tangent,seul-contact,seul-deux,seul-centre,seul-deux-plans,fin",
+    "orange,savoir,scalaire,droit,mat,dedans,equation,lire-normal,deux-plans,avancer,droite,un-seul-t,pied,plus-court,distance,signe,sphere,rappel,carre,developpee,rayon,vide,angle-droit,tranche,coupe,trois-cas,centre,perce,bac-geste,bac-copie,bac-droite,bac-h,bac-mediatrice,seul-h,seul-tangent,seul-contact,seul-deux,seul-centre,seul-deux-plans,bac-redige,fin",
   questions: {
     orange: { capacites: [], juste: null, options: [{ t: "2 cm", e: "aucune" }, { t: "4 cm", e: "aucune" }, { t: "5 cm", e: "aucune" }] },
     savoir: { capacites: [], juste: 0, options: [{ t: "3", e: "aucune" }, { t: "5", e: "inattention" }, { t: "9", e: "inattention" }] },

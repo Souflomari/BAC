@@ -92,6 +92,9 @@ export const VIDE = { k: [-2, 0, 0, 4], ...sphereDe(-2, 0, 0, 4) };
 /* SExp 2024 N, exercice 2 (docs/sujets/maths/geometrie-espace.md) */
 export const N24 = { A: [-1, 0, -1], B: [1, 2, -1], n: [2, -2, 1], O: [2, -1, 0], R: 5, P: planPar([-1, 0, -1], [2, -2, 1]) };
 export const N24C = coupe(N24.P, N24), N24H = pied(N24.O, N24.P);
+/* SExp 2018 N, exercice 1 : (Δ) passe par Ω et elle est orthogonale à (ABC) */
+export const N18 = { P: [2, 2, 1, 6], O: [1, 0, 1], R: 5 };
+export const N18C = coupe(N18.P, N18), N18H = pied(N18.O, N18.P);
 /* SExp 2018 R, exercice 1 */
 export const R18 = { A: [-1, 0, 3], n: [4, 0, -3], O: [2, 1, 2], R: 3, P: planPar([-1, 0, 3], [4, 0, -3]) };
 export const R18H = pied(R18.O, R18.P), R18D = distPlan(R18.O, R18.P);
