@@ -77,7 +77,7 @@ return monterLecon(root, (ctx) => {
   /* l'état complet du jeu : la scène garde ses paramètres d'une étape à l'autre, on les pose donc tous */
   const R = (dec, o) => ({ dec, tit: "", sub: "", cfg: "enigme", av: 0, tps: "0", X: 0.5, T: 2, phi: 0, tau: 0, ac: 0, rv: 0, cp: 0, ml: 0, f2: 0, gx: 0, tmax: 4, chrono: 0, forme: "barre", P: 0, R: 0, br: 0, dd: 0, ab: 0, pl: 0, lL: "", lourd: 0, T1: 0, T2: 0, L: 1, m: 0.1, ...o });
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", rv: 0, ...o });
-  const pcs = "Sujet PC", smp = "Tombé en SM · pour aller plus loin en PC", sms = "Tombé en SM · au programme en PC aussi";
+  const pcs = "Sujet PC", sms = "Tombé en SM";
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
   const calcul = (o) => ({ ctl: "calc", need: () => !!(S.calc[o.cle] && S.calc[o.cle].ok), needLabel: "Calcule d’abord", ...o });
   const T3 = (3 * BAR_T).toFixed(4);                                  // trois aller-retours de la barre
@@ -498,9 +498,9 @@ return monterLecon(root, (ctx) => {
       } },
     calcul({ cle: "pc25-c", beat: 7, scene: "courbe", tag: pcs, set: C("pc25", { rv: 1, tit: "PC 2025 R, la figure 3", sub: `*J*_{Δ} = 6,67.10^{−3} kg.m²` }), sujet: "calculer une constante de torsion",
       text: [`Question 2-3 (${pts(P25.bareme[3])} pt) : « Calculer C (on prend π² = 10 ). »`, `Le sujet donne J_{Δ} = 6,67.10⁻³ kg.m². Tu as T_{0} = ${fr(P25.T, 1)} s.`] }),
-    { cle: "sm12-a", beat: 7, scene: "mobile", tag: smp, set: R("torsion", { X: 0.6, f2: 1, tit: "SM 2012 R, une tige entre deux fils", sub: "les deux parties du même fil" }), sujet: "ajouter les couples de deux fils",
+    { cle: "sm12-a", beat: 7, scene: "mobile", tag: sms, set: R("torsion", { X: 0.6, f2: 1, tit: "SM 2012 R, une tige entre deux fils", sub: "les deux parties du même fil" }), sujet: "ajouter les couples de deux fils",
       html: () => passer("bac-redige"),
-      text: ["Une tige est fixée à un fil vertical, tendu en haut et en bas. La partie du haut a pour constante C_{1}, celle du bas C_{2}.", "On tourne la tige d’un angle *θ* : les deux parties se tordent."],
+      text: ["Une tige est fixée à un fil vertical, tendu en haut et en bas. La partie du haut a pour constante C_{1}, celle du bas C_{2}.", "On tourne la tige d’un angle *θ* : les deux parties se tordent.", "En PC, ces deux étapes vont plus loin que ton programme : tu peux les passer."],
       pari: {
         label: "Le moment total des deux parties est…",
         reveal: [{ p: { cp: 1 }, d: 900 }],
@@ -511,7 +511,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>Le sujet écrit C = k/L : une partie plus courte est plus dure à tordre. Le fil entier a une longueur ℓ et une constante C_{0}. La partie du haut mesure z, celle du bas ℓ − z. Donc C_{1} = C_{0}·ℓ/z et C_{2} = C_{0}·ℓ/(ℓ − z).</p><p>Leur somme, C_{0}·ℓ²/(z·(ℓ − z)), donne l’équation à montrer à la question 1 (${pts(S12.bareme[0])} pt).</p>` },
       } },
-    calcul({ cle: "sm12-b", beat: 7, scene: "courbe", tag: smp, set: C("sm12", { tit: "SM 2012 R, la figure 2", sub: "l’accélération angulaire en fonction de l’angle" }), sujet: "tirer une période de l’accélération",
+    calcul({ cle: "sm12-b", beat: 7, scene: "courbe", tag: sms, set: C("sm12", { tit: "SM 2012 R, la figure 2", sub: "l’accélération angulaire en fonction de l’angle" }), sujet: "tirer une période de l’accélération",
       text: ["« La courbe de la figure 2 représente la variation de l’accélération angulaire de la tige en fonction de l’abscisse angulaire θ dans le cas où z = ℓ/2. »", `Question 3.1 (${pts(S12.bareme[2])} pt) : « Déterminer la valeur de T_{0} dans ce cas. »`] }),
     { cle: "bac-redige", beat: 7, scene: "mobile", tag: sms, set: R("pesant", { forme: "disque", X: 0.35, dd: 1, pl: 1, tit: "SM 2012 N, un pendule pesant", sub: "une tige, un disque à son bout" }), sujet: "rédiger l’équation et la période d’un pendule pesant",
       text: [`SM 2012, session normale. Une tige (masse m_{2}) porte un disque (masse m_{1}) : m_{1} + m_{2} = ${fr(1000 * N12.m, 0)} g. d = ${fr(100 * N12.d, 0)} cm ; J_{Δ} = 9,8.10⁻² kg.m² ; g_{0} = ${fr(N12.g, 1)} m.s⁻² ; π² = 10.`,

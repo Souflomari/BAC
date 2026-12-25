@@ -94,7 +94,7 @@ export function jeuPendule(ctx, O, D) {
   const cm = (l) => `${fr(100 * l, 0)} cm`;
   const RANG = {
     enigme: { e: 660, y: 150, k: [{ x: 150, l: BAR.l, X: 0.3, T: BAR_T, n: "la barre", b: 1 }, ...FILS.map((l, i) => ({ x: [400, 620, 850][i], l, X: 0.3, T: simple(l), n: cm(l), ac: i === 1 }))] },
-    masses: { e: 900, y: 150, k: [{ x: 300, l: 0.4, X: 0.3, T: simple(0.4), n: "100 g", r: 17 }, { x: 700, l: 0.4, X: 0.3, T: simple(0.4), n: "400 g", r: 27 }] },   // rayons dans le rapport ∛4
+    masses: { e: 760, y: 150, k: [{ x: 300, l: 0.4, X: 0.3, T: simple(0.4), n: "100 g", r: 17 }, { x: 700, l: 0.4, X: 0.3, T: simple(0.4), n: "400 g", r: 27 }] },   // rayons dans le rapport ∛4
     angles: { e: 620, y: 150, k: [{ x: 220, l: BAR.l, X: PETIT, T: BAR_T, n: `lâchée de ${fr(PETIT, 2)} rad`, b: 1 }, { x: 640, l: BAR.l, X: GRAND, T: BAR_T, n: `lâchée de ${fr(GRAND, 0)} rad`, b: 1, ex: 1 }] },
     retour: { e: 660, y: 150, k: [{ x: 300, l: BAR.l, X: 0.3, T: RET.T, n: "la barre et sa bille", b: 1, bo: 1 }, { x: 700, l: RET.L, X: 0.3, T: RET.T, n: "un fil", rv: 1, ac: 1 }] },
   };
@@ -170,7 +170,7 @@ export function jeuPendule(ctx, O, D) {
         t.v = L(g, "k-dim", 2.5, 430, 190, 430, 672, { "stroke-dasharray": "8 8" });
         t.lig = L(g, "k-dim", 2.5, 0, 0, 0, 0, { "stroke-dasharray": "5 8" });
         t.barre = barre(g, 430); t.disque = E("g", {}, g); L(t.disque, "k-ink", 8, 0, 0, 0, 330); E("circle", { cy: 372, r: 44, class: "cell k-ink", "stroke-width": 4 }, t.disque);
-        t.fil = E("g", {}, g); L(t.fil, "k-ink", 3.5, 0, 0, 0, 380); E("circle", { cy: 380, r: 20, class: "s-ink" }, t.fil);
+        t.fil = E("g", {}, g); L(t.fil, "k-ink", 3.5, 0, 0, 0, 330); E("circle", { cy: 330, r: 20, class: "s-ink" }, t.fil);
         t.arc = E("path", { class: "k-ink nofill", "stroke-width": 3.5 }, g); t.lth = lab(g, 0, 0, "*θ*", "nw-g s-ink", "middle");
         t.G = E("circle", { r: 8, class: "s-ink" }, g); t.lG = lab(g, 0, 0, "G", "nw-g s-ink", "middle"); t.ld = lab(g, 0, 0, "*d*", "nw-g s-ink", "middle"); t.lL = lab(g, 0, 0, "", "nw-g s-ink", "middle");
         E("circle", { cx: 430, cy: 190, r: 9, class: "s-ink" }, g); t.lO = lab(g, 404, 200, "", "nw-g s-ink", "end"); t.lB = lab(g, 0, 0, "B", "nw-g s-ink", "start");
@@ -179,7 +179,7 @@ export function jeuPendule(ctx, O, D) {
         t.pl = courbee(g, "ink", 3); t.lp = lab(g, 0, 0, "+", "nw-g s-ink", "middle"); t.pl.set(430, 190, 470, -PI / 2 + 0.62, -PI / 2 + 0.92); setT(t.lp, 430 + 470 * Math.sin(1.0) + 22, 190 + 470 * Math.cos(1.0) + 14);
       },
       render(p, t) {
-        const th = pos(p, duree(p)), ox = 430, oy = 190, s = Math.sin(th), c = Math.cos(th), f = p.forme, dG = f === "barre" ? 215 : f === "disque" ? 305 : 380, Q = (r) => [ox + r * s, oy + r * c], g = Q(dG);
+        const th = pos(p, duree(p)), ox = 430, oy = 190, s = Math.sin(th), c = Math.cos(th), f = p.forme, dG = f === "barre" ? 215 : f === "disque" ? 305 : 330, Q = (r) => [ox + r * s, oy + r * c], g = Q(dG);
         t.racine.setAttribute("transform", `translate(0 ${f === "fil" ? 0 : 46})`); // la barre descend un peu : R⃗ tient sous le titre
         for (const [n, e] of [["barre", t.barre], ["disque", t.disque], ["fil", t.fil]]) { e.style.display = n === f ? "" : "none"; if (n === f) tourner(e, ox, oy, th); }
         const vis = Math.abs(th) > 0.1; t.arc.setAttribute("d", vis ? arcD(ox, oy, 118, -PI / 2, -PI / 2 + th) : ""); setT(t.lth, ox + 148 * Math.sin(th / 2), oy + 148 * Math.cos(th / 2) + 8); op(t.lth, Math.abs(th) > 0.25 ? 1 : 0);
