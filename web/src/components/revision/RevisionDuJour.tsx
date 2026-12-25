@@ -141,7 +141,7 @@ function Jeu({ carte, derniere, suite }: { carte: Carte; derniere: boolean; suit
   const verifier = () => {
     const j = juger(q, { choix, saisie });
     if (!j) {
-      setRetour({ juste: false, message: q.type === "nombre" ? "Écris un nombre (par exemple 0,69 ou 8,0 × 10^6)." : "Écris d’abord ta réponse." });
+      setRetour({ juste: false, message: q.type === "nombre" ? (q.unite ? "Écris un nombre, dans l’unité écrite à droite de la case." : "Écris un nombre (par exemple 0,69 ou 8,0 × 10^6).") : "Écris d’abord ta réponse." });
       return;
     }
     ecrit({

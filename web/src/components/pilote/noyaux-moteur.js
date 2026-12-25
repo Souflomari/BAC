@@ -19,7 +19,7 @@
  */
 import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./noyaux-autrement";
-import { lireNombre, proche } from "./exercices/nombre";
+import { lireAvecUnite, proche } from "./exercices/nombre";
 import {
   fr, ent, fg, TG, sg, sciH, sciF, TN, TS, nucT, outilsNoyaux, UMEV, F931, U_SUJETS, C, U_KG, MEV_J, EV_J,
   MP, MN, ME, MHE, MD, MT, MP_X, MN_X, M_SEP_HE, DM_HE, EL_HE, PART_HE, ASTON, DT, SOLEIL, DE_DT_X, DE_SOLEIL_X, PART_SOLEIL, PART_POSITONS, PART_TOTALE,
@@ -575,8 +575,8 @@ const CTL={
       const fini=()=>{inp.disabled=true;ok.disabled=true;voir.disabled=true;ok.hidden=true;voir.hidden=true;ctx.stop();sc.p.dmv=1;sc.render();ctx.tween(scenes.assemblage,{val:1},700);ctx.majNav();};
       if(S.dmok){inp.value=S.dmval||'';fb.innerHTML=DM_BON;fini();}
       inp.addEventListener('input',()=>{ok.disabled=!inp.value.trim();});
-      const tester=()=>{const v=lireNombre(inp.value);
-        if(!Number.isFinite(v)){fb.innerHTML='Écris un nombre, par exemple 0,0123.';return;}
+      const tester=()=>{const {v}=lireAvecUnite(inp.value,'u');
+        if(!Number.isFinite(v)){fb.innerHTML='Écris un nombre en u, par exemple 0,0123.';return;}
         if(proche(v,DM_HE,{rel:0.03})){S.dmok=true;S.dmval=inp.value;fb.innerHTML=`Oui. ${DM_BON}`;fini();$('#next').focus();}
         else{S.dmessais=(S.dmessais||0)+1;fb.innerHTML=`<b>Pas tout à fait.</b> ${noteDm(v)}`;}
         ctx.voir(fb);};

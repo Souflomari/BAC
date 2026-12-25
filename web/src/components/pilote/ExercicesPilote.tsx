@@ -31,7 +31,7 @@ import { NIVEAUX, normaliser } from "./exercices/modele";
 import { SEANCES } from "./exercices/seances";
 import { chargerDocuments } from "./exercices-document/chargeurs";
 import type { ExerciceDocument } from "./exercices-document/registre";
-import { lireNombre, proche } from "./exercices/nombre";
+import { lireAvecUnite, proche } from "./exercices/nombre";
 import { formule, rendre, typo } from "./exercices/texte";
 import { htmlStable } from "@/lib/html-stable";
 
@@ -336,9 +336,15 @@ export function ExercicesPilote({
         if (p?.erreur) erreur = p.erreur;
       }
     } else {
-      const v = lireNombre(s.saisie);
+      const { v, autre } = lireAvecUnite(s.saisie, q.unite);
       if (!Number.isFinite(v)) {
-        maj((x) => ({ ...x, q: x.q.map((y, i) => (i === j ? { ...y, message: "Écris un nombre (par exemple 0,69 ou 8,0 × 10^6)." } : y)) }));
+        // une autre unité, ou pas un nombre : ce n'est pas encore un essai
+        const dit = autre
+          ? q.unite
+            ? "Donne ta réponse dans l’unité écrite à droite de la case."
+            : "Écris le nombre seul, sans rien derrière."
+          : "Écris un nombre (par exemple 0,69 ou 8,0 × 10^6).";
+        maj((x) => ({ ...x, q: x.q.map((y, i) => (i === j ? { ...y, message: dit } : y)) }));
         return;
       }
       juste = proche(v, q.reponse, q.tol);
