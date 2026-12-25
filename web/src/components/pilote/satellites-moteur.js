@@ -149,9 +149,9 @@ return monterLecon(root, (ctx) => {
     { cle: "seconde", beat: 2, scene: "mobile", set: C("seconde", { tit: "La première seconde", sub: pasEchelle }), ctl: "calc", sujet: "la chute en une seconde, ½·g·t²",
       text: [`Un boulet part à l’horizontale, au ras du sol, à ${fr(V_RAS / 1e3, 1)} km·s⁻¹. On néglige l’air.`, `Une vitesse horizontale ne change rien à la chute : il tombe de ½·*g*·*t*², avec *g* = ${fr(G0, 1)} ${ua}.`, "De combien tombe-t-il pendant la première seconde ?"] },
     { cle: "referentiel", beat: 2, scene: "mobile", set: C("reperes", { tit: "D’où regarder ?", sub: pasEchelle }), sujet: "choisir le référentiel",
-      text: ["Un mouvement se décrit dans un référentiel. La figure en montre trois, chacun avec ses axes."],
+      text: ["Un mouvement se décrit dans un référentiel. La figure en montre trois, chacun avec ses axes. On en choisit un pour étudier la station."],
       pari: {
-        label: "Pour étudier la station, on place l’origine du repère…",
+        label: "L’origine du repère se place…",
         reveal: [{ p: { rv: 1 }, d: 700 }],
         ...VF([
           ["au centre de la Terre", true, "Oui : c’est le point autour duquel la station tourne."],
@@ -163,7 +163,7 @@ return monterLecon(root, (ctx) => {
     { cle: "gravitation", beat: 2, scene: "mobile", set: C("orbite", { ev: 1, tit: "La Terre attire le satellite", sub: "*e⃗* : vecteur unitaire" }), sujet: "la loi de gravitation sous sa forme vectorielle",
       text: ["Deux corps s’attirent. Entre la Terre (masse *M*_{T}) et un satellite (masse *m*), la force a pour valeur *F* = *G*·*M*_{T}·*m*/*r*². La distance *r* sépare leurs centres.", "Le vecteur unitaire *e⃗* va de la Terre vers le satellite."],
       pari: {
-        label: ix("La force de la Terre sur le satellite s’écrit *F⃗* = …"),
+        label: ix("Sur le satellite, *F⃗* = …"),
         reveal: [{ p: { f: 1 }, d: 1000 }],
         ...VF([
           ["−*G*·*M*_{T}·*m*/*r*²·*e⃗*", true, "Oui : *F⃗* va vers la Terre, donc à l’opposé de *e⃗*."],
@@ -172,7 +172,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>*G* = 6,67 × 10^{−11} N·m²·kg^{−2} : la constante de gravitation universelle, la même partout.</p>".replace("6,67", fr(GU * 1e11, 2)) },
       } },
-    { cle: "rayon", beat: 2, scene: "mobile", set: C("orbite", { nS: "station", co: 1, nh: `${HSk} km`, nR: `${RTk} km`, A: 125, tit: "La distance *r*", sub: pasEchelle }), sujet: "r = R + h, depuis le centre",
+    { cle: "rayon", beat: 2, scene: "mobile", set: C("orbite", { nS: "station", co: 1, nh: `${HSk} km`, nR: `${RTk} km`, A: 136, tit: "La distance *r*", sub: pasEchelle }), sujet: "r = R + h, depuis le centre",
       text: [`La station est à ${HSk} km du sol. Le rayon de la Terre est *R*_{T} = ${RTk} km.`],
       pari: {
         label: ix("Dans *F* = *G*·*M*_{T}·*m*/*r*², *r* vaut…"),
@@ -185,8 +185,7 @@ return monterLecon(root, (ctx) => {
       } },
     { cle: "inverse-carre", beat: 2, scene: "mobile", set: C("orbite", { nS: "station", A: 125, tit: "La pesanteur là-haut", sub: "" }), ctl: "calc", etats: [{ p: { f: 1 } }], sujet: "g = G·M/r² à l’altitude h",
       deriv: [
-        { tex: tx`m\,g=\dfrac{G\,M_T\,m}{r^2}`, alt: "m·g = G·M_T·m/r²", r: "le poids est la force de gravitation" },
-        { tex: tx`g=\dfrac{G\,M_T}{r^2}`, alt: "g = G·M_T/r²", r: "la masse *m* se simplifie" },
+        { tex: tx`m\,g=\dfrac{G\,M_T\,m}{r^2}\ \Rightarrow\ g=\dfrac{G\,M_T}{r^2}`, alt: "m·g = G·M_T·m/r², donc g = G·M_T/r²", r: "le poids est la force de gravitation ; *m* se simplifie" },
       ],
       text: ["Tu as parié sur l’attraction dans la station. Calcule-la.", `*G*·*M*_{T} = ${GMs} (SI) et *r* = ${rS} m.`] },
     { cle: "flotte-pari", beat: 2, scene: "mobile", set: C("station", { tit: "Pourquoi le stylo flotte", sub: sv(`dans la station, *g* = ${fr(ST.g, 1)} ${ua}`) }),
@@ -225,7 +224,6 @@ return monterLecon(root, (ctx) => {
           ["quitte le cercle, tout droit", "Tu penses que le moteur le fait tourner. C’est la Terre qui courbe sa trajectoire, et elle l’attire toujours."],
           ["garde la même vitesse", "Aucune force n’agit le long du mouvement : ni pour l’accélérer, ni pour le freiner.", 1],
         ]),
-        apres: { html: "<p>*F⃗* est perpendiculaire à *v⃗*. Elle change la direction de *v⃗*, pas sa valeur.</p>" },
       } },
     { cle: "uniforme", beat: 3, scene: "mobile", set: C("orbite", { fr: 1, f: 1, tit: "La deuxième loi, sur *u⃗*", sub: "référentiel géocentrique supposé galiléen" }), sujet: "montrer que le mouvement est uniforme",
       text: ["Il faut maintenant le démontrer. Le système est le satellite. Une seule force : *F⃗*."],
@@ -240,7 +238,7 @@ return monterLecon(root, (ctx) => {
           ["le vecteur *v⃗* est constant", false, "La valeur de *v⃗* ne change pas, mais sa direction tourne sans cesse.", "Entre deux points du cercle, *v⃗* a-t-il la même direction ?"],
           ["l’accélération est nulle", false, "Seule l’accélération sur *u⃗* est nulle. Il reste celle sur *n⃗*.", "Une voiture dans un virage a-t-elle une accélération ?"],
         ]),
-        apres: { html: "<p>Le mouvement est circulaire <b>uniforme</b>.</p>" },
+        apres: { html: "<p>Le mouvement est circulaire <b>uniforme</b> : *F⃗* change la direction de *v⃗*, pas sa valeur.</p>" },
       } },
     { cle: "masse-pari", beat: 3, scene: "mobile", set: C("orbite", { nS: "100 kg", s2: "lourd", th: 30, tit: "Deux satellites", sub: "sur la même orbite" }),
       text: ["Deux satellites sont sur la même orbite. L’un a une masse de 100 kg, l’autre de 1000 kg.", "La Terre attire le second dix fois plus fort."],
@@ -294,7 +292,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 4. Les lois de Kepler (7 étapes) ===== */
-    { cle: "kepler3", beat: 4, scene: "mobile", set: C("orbite", { va: 1, th: -40, tit: "De *v* à *T*", sub: "" }), sujet: "établir T²/r³ = 4π²/(G·M)",
+    { cle: "kepler3", beat: 4, scene: "mobile", set: C("orbite", { nA: "astre", va: 1, th: -40, tit: "De *v* à *T*", sub: "" }), sujet: "établir T²/r³ = 4π²/(G·M)",
       text: ["On relie la période *T* et le rayon *r*. *M* est la masse de l’astre au centre."],
       deriv: [
         { tex: tx`v=\dfrac{2\pi r}{T}\quad\text{et}\quad v^2=\dfrac{G\,M}{r}`, alt: "v = 2π·r/T et v² = G·M/r", r: "la même vitesse, écrite de deux façons" },
@@ -424,10 +422,10 @@ return monterLecon(root, (ctx) => {
         label: ix("*F⃗* = ?"),
         reveal: [{ p: { f: 1 }, d: 1000 }],
         ...VF([
-          ["*G*·*m*_{T}·*m*_{S}/(*R*_{T} + *h*)²·*n⃗*", true, "Oui : *n⃗* pointe vers O, et la distance part de O."],
+          ["*G*·*m*_{T}·*m*_{S}/(*R*_{T} + *h*)²·*n⃗*", true, "Oui : *n⃗* pointe vers le centre de la Terre, et la distance part de ce centre."],
           ["−*G*·*m*_{T}·*m*_{S}/(*R*_{T} + *h*)²·*n⃗*", false, "Sur la figure, *n⃗* pointe vers la Terre, comme la force. Pas de signe moins.", "Sur la figure, vers où pointe *n⃗* ?"],
-          ["*G*·*m*_{T}·*m*_{S}/*h*²·*n⃗*", false, "La distance se compte depuis O, le centre de la Terre : *R*_{T} + *h*.", "Quelle distance sépare O de G_{S} ?"],
-          ["−*G*·*m*_{T}·*m*_{S}/*h*²·*n⃗*", false, "Deux points à revoir : *n⃗* pointe déjà vers la Terre, et la distance se compte depuis O.", "Vers où pointe *n⃗* ? Quelle distance sépare O de G_{S} ?"],
+          ["*G*·*m*_{T}·*m*_{S}/*h*²·*n⃗*", false, "La distance se compte depuis le centre de la Terre : *R*_{T} + *h*.", "Quelle distance sépare G_{S} du centre de la Terre ?"],
+          ["−*G*·*m*_{T}·*m*_{S}/*h*²·*n⃗*", false, "Deux points à revoir : *n⃗* pointe déjà vers la Terre, et la distance se compte depuis son centre.", "Vers où pointe *n⃗* ? Quelle distance sépare G_{S} du centre de la Terre ?"],
         ]),
       } },
     { cle: "bac25-copie", beat: 7, scene: "mobile", set: C("orbite", { A: 72, r1: 225, th: -45, fr: 1, f: 1, co: 1, nS: "G_{S}", tit: "PC 2025 N, questions 2-1 à 2-3", sub: `${b25[1]} pt, ${b25[2]} pt et ${b25[3]} pt` }), sujet: "rédiger de la deuxième loi à T²/(R_T + h)³",
@@ -450,7 +448,7 @@ return monterLecon(root, (ctx) => {
     { cle: "bac25-masse", beat: 7, scene: "mobile", set: C("orbite", { A: 72, r1: 225, th: -45, co: 1, nS: "G_{S}", tit: "PC 2025 N, question 3", sub: `${b25[4]} pt` }), ctl: "calc", etats: [{ p: { cr: 1 } }], sujet: "la masse de la Terre, depuis T et h",
       text: [`« Calculer alors la valeur de la masse m_{T}. » (${b25[4]} pt)`, `Données : G = ${sciF(GU, 2)} (SI) ; R_{T} = ${RTk} km ; T = 1 h 52 min ; h = ${km(N25.h)} km.`] },
     { cle: "bac12-r", beat: 7, scene: "mobile", set: C("orbite", { A: 46, r1: 210, ast: 1, nA: "Soleil", nS: "Jupiter", th: 50, tit: "Sujet PC 2012 R, Mécanique", sub: "Jupiter autour du Soleil" }), sujet: "isoler r dans la troisième loi",
-      text: ["Jupiter tourne autour du Soleil, sur un cercle de rayon *r*. On a montré que *T*_{J}²/*r*³ = 4π²/(*G*·*M*_{S}).", "Question 1-3 (0,75 pt) : « S’assurer que r ≈ 7,8.10^{11} m. »"],
+      text: ["Jupiter tourne autour du Soleil, sur un cercle de rayon *r*. *T*_{J} est sa période, *M*_{S} la masse du Soleil. On a montré que *T*_{J}²/*r*³ = 4π²/(*G*·*M*_{S}).", "Question 1-3 (0,75 pt) : « S’assurer que r ≈ 7,8.10^{11} m. »"],
       pari: {
         label: ix("On isole *r* :"),
         ...VF([

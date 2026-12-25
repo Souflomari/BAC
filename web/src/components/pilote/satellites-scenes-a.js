@@ -90,7 +90,7 @@ export function scenesA(ctx, O) {
         const a = astre(g); a.set(cx, cy, RA); lab(g, cx, cy + 60, "Terre", "nw-l s-ink", "middle");
         const [x1, y1] = pol(cx, cy, RA, -0.2), [x2, y2] = pol(cx, cy, RA, 0.2);
         E("path", { d: `M${x1} ${y1}L${cx - 9} ${cy - r0 + 10}L${cx + 9} ${cy - r0 + 10}L${x2} ${y2}Z`, class: "s-dim" }, g);
-        E("rect", { x: cx - 30, y: cy - r0 - 9, width: 40, height: 18, rx: 4, class: "s-ink" }, g); lab(g, cx - 44, cy - r0 + 4, "canon", "nw-l s-ink", "end");
+        E("rect", { x: cx - 30, y: cy - r0 - 9, width: 40, height: 18, rx: 4, class: "s-ink" }, g); lab(g, cx - 44, cy - r0 - 12, "canon", "nw-l s-ink", "end");
         t.tirs = [[0.6, "k-dim"], [0.8, "k-dim"], [0.9, "k-dim"], [1, "k-ink"]].map(([f, cls]) => {
           let fin = 2 * Math.PI; if (f < 1) fin = Math.acos((1 - f * f / (RA / r0)) / (1 - f * f));
           return { f, fin, tr: chemin(g, cls, f < 1 ? 4 : 5), b: E("circle", { r: 11, class: "s-ink" }, g) };
@@ -145,7 +145,7 @@ export function scenesA(ctx, O) {
         rondVide(g, S[0], S[1], T[0] - S[0], "k-dim", 2.5, "4 10").setAttribute("clip-path", "url(#sat-clip)");
         const cl = E("clipPath", { id: "sat-clip" }, g); E("rect", { x: 40, y: 168, width: 920, height: 482 }, cl);
         E("circle", { cx: S[0], cy: S[1], r: 40, class: "s-ink" }, g); lab(g, S[0], S[1] + 84, "Soleil", "nw-l s-ink", "middle");
-        rondVide(g, T[0], T[1], 150, "k-dim", 3, TIR); astre(g).set(T[0], T[1], 72); lab(g, T[0] + 4, T[1] + 112, "Terre", "nw-l s-ink", "middle");
+        rondVide(g, T[0], T[1], 150, "k-dim", 3, TIR); astre(g).set(T[0], T[1], 72); lab(g, T[0], T[1] + 48, "Terre", "nw-l s-ink", "middle");
         const s = satellite(g), [x, y] = pol(T[0], T[1], 150, 2.1); s.set(x, y, 2.1, 0.8); lab(g, x + 30, y + 30, "station", "nw-l s-ink", "start");
         const etoile = (a, b) => { for (let k = 0; k < 3; k++) { const h = (k * Math.PI) / 3; L(g, "k-ink", 3, a - 10 * Math.cos(h), b - 10 * Math.sin(h), a + 10 * Math.cos(h), b + 10 * Math.sin(h)); } };
         const ST3 = [[470, 160], [790, 150], [930, 330]]; ST3.forEach(([a, b]) => etoile(a, b)); lab(g, 640, 142, "étoiles lointaines", "nw-l s-ink", "middle");
@@ -174,12 +174,12 @@ export function scenesA(ctx, O) {
         setC(t.c1, cx, cy); t.c1.setAttribute("r", p.r1.toFixed(1)); const ech = p.r1 < 100 ? 0.6 : 1; t.s1.set(x, y, a, ech); t.s1.g.style.opacity = p.ast ? 0 : 1; setC(t.as1, x, y); t.as1.style.opacity = p.ast ? 1 : 0;
         /* un nom à côté d'un satellite : dehors, du côté où l'on lit ; sous le satellite quand e⃗ occupe la place */
         const nom = (l, X0, Y0, b, d) => { const c = Math.sin(b); l.setAttribute("text-anchor", c > 0.3 ? "start" : c < -0.3 ? "end" : "middle"); setT(l, X0 + c * d, Y0 - Math.cos(b) * d + 6); };
-        setFx(t.l1, p.nS); if (p.ev) { t.l1.setAttribute("text-anchor", "start"); setT(t.l1, x + 52, y + 36); } else nom(t.l1, x, y, a, 44); show(t.l1, p.tr > 0 ? 0 : 1);
+        setFx(t.l1, p.nS); if (p.ev) { t.l1.setAttribute("text-anchor", "start"); setT(t.l1, x + 52, y + 36); } else nom(t.l1, x, y, a, 44); const repos = p.tr > 0 && lin(p.tr) < 0.98 ? 0 : 1; show(t.l1, repos);
         const haut = p.s2 === "haut" || p.s2 === "orbite", r2 = haut ? p.r2 : p.r1;
         const a2 = haut ? p.th * D2R - 2 * Math.PI * p.nt * lin(p.tr) * (p.r1 / r2) ** 1.5 : a + (p.s2 === "outil" ? 0.26 : 0.62), [X, Y] = pol(cx, cy, r2, a2);
         setC(t.c2, cx, cy); t.c2.setAttribute("r", r2.toFixed(1)); t.c2.style.opacity = haut ? 1 : 0;
         t.s2.set(X, Y, a2, p.s2 === "lourd" ? 1.5 : ech); t.s2.g.style.opacity = p.s2 === "lourd" || haut ? 1 : 0; setC(t.ou, X, Y); t.ou.style.opacity = p.s2 === "outil" ? 1 : 0;
-        const n2 = { lourd: "1000 kg", outil: "outil", haut: "", orbite: "" }[p.s2] || ""; setFx(t.l2, n2); nom(t.l2, X, Y, a2, p.s2 === "outil" ? 24 : 50); show(t.l2, p.tr > 0 ? 0 : 1);
+        const n2 = { lourd: "1000 kg", outil: "outil", haut: "", orbite: "" }[p.s2] || ""; setFx(t.l2, n2); nom(t.l2, X, Y, a2, p.s2 === "outil" ? 24 : 50); show(t.l2, repos);
         /* les vecteurs au satellite */
         const lF = Math.min(120, p.r1 - p.A - 18); t.F.set(x, y, x + nx * lF * ou(p.f), y + ny * lF * ou(p.f), 18); const kF = p.co ? 0.36 : 0.8; setT(t.lF, x + nx * lF * kF - ux * 34, y + ny * lF * kF - uy * 34 + 10); show(t.lF, ou(p.f * 2 - 1));
         const lv = 110; t.v.set(x, y, x + ux * lv * p.va, y + uy * lv * p.va, 16); setT(t.lv, ...((q) => [q[0], q[1]])([x + ux * lv - nx * 30, y + uy * lv - ny * 30 + 10])); show(t.lv, p.va);
@@ -187,7 +187,7 @@ export function scenesA(ctx, O) {
         t.e.set(x, y, x - nx * 78 * p.ev, y - ny * 78 * p.ev, 15); setT(t.le, x - nx * 78 + ux * 30, y - ny * 78 + uy * 30 + 10); show(t.le, p.ev);
         t.u.set(x, y, x + ux * 84 * p.fr, y + uy * 84 * p.fr, 15); setT(t.lu, x + ux * 84 - nx * 30, y + uy * 84 - ny * 30 + 10); show(t.lu, p.fr);
         t.n.set(x, y, x + nx * 62 * p.fr, y + ny * 62 * p.fr, 15); setT(t.ln, x + nx * 58 + ux * 32, y + ny * 58 + uy * 32 + 10); show(t.ln, p.fr);
-        const B = [x - ux * 20, y - uy * 20]; t.fm.setAttribute("d", `M${(B[0] - nx * 11).toFixed(1)} ${(B[1] - ny * 11).toFixed(1)}L${(B[0] - ux * 50).toFixed(1)} ${(B[1] - uy * 50).toFixed(1)}L${(B[0] + nx * 11).toFixed(1)} ${(B[1] + ny * 11).toFixed(1)}Z`); setT(t.lm, B[0] - ux * 92 - nx * 54, B[1] - uy * 92 - ny * 54 + 10); show(t.mo, p.mo);
+        const B = [x - ux * 20, y - uy * 20]; t.fm.setAttribute("d", `M${(B[0] - nx * 15).toFixed(1)} ${(B[1] - ny * 15).toFixed(1)}L${(B[0] - ux * 74).toFixed(1)} ${(B[1] - uy * 74).toFixed(1)}L${(B[0] + nx * 15).toFixed(1)} ${(B[1] + ny * 15).toFixed(1)}Z`); setT(t.lm, B[0] - ux * 92 - nx * 54, B[1] - uy * 92 - ny * 54 + 10); show(t.mo, p.mo);
         /* les cotes, sur le rayon du satellite */
         /* les noms R et h d'un côté du rayon, la cote r de l'autre ; à gauche de la Terre (bac 2025), n⃗ occupe un côté */
         const [sx, sy] = pol(cx, cy, p.A, a), q = p.th < 0 ? -1 : 1, anc = q > 0 ? "end" : "start", me = (k) => [cx + (sx - cx) * k + ux * 20 * q, cy + (sy - cy) * k + uy * 20 * q + 10, anc];
@@ -248,14 +248,14 @@ export function scenesA(ctx, O) {
     geo: {
       build(g, t) {
         const cx = 500, cy = 380, R = 105, r = 240; Object.assign(t, { cx, cy, R, r });
-        rondVide(g, cx, cy, r, "k-dim", 3.5, TIR); astre(g).set(cx, cy, R); lab(g, cx, cy + R + 36, "Terre", "nw-l s-ink", "middle");
+        rondVide(g, cx, cy, r, "k-dim", 3.5, TIR); astre(g).set(cx, cy, R); lab(g, cx, cy + 40, "Terre", "nw-l s-ink", "middle");
         t.me = Array.from({ length: 6 }, () => L(g, "k-dim", 2.5, 0, 0, 0, 0)); t.vis = L(g, "k-ink", 2.5, 0, 0, 0, 0, { "stroke-dasharray": "6 8" });
         t.an = L(g, "k-ink", 8, 0, 0, 0, 0); t.di = chemin(g, "k-ink", 5); t.s = satellite(g); t.s2 = satellite(g);
         t.la = lab(g, 0, 0, "antenne", "nw-l s-ink", "start"); t.ls = lab(g, 0, 0, "satellite", "nw-l s-ink", "start"); t.l5 = lab(g, 0, 0, "500 kg", "nw-l s-ink", "middle"); t.l50 = lab(g, 0, 0, "5000 kg", "nw-l s-ink", "middle");
       },
       draw(p, t) {
-        const { cx, cy, R, r } = t, a = p.th * D2R - 2 * Math.PI * p.nt * lin(p.tr), P = (q, h) => pol(cx, cy, q, h), repos = p.tr > 0 ? 0 : 1;
-        t.me.forEach((l, i) => { const h = a + (i * Math.PI) / 3; setL(l, ...P(16, h), ...P(R - 4, h)); });
+        const { cx, cy, R, r } = t, a = p.th * D2R - 2 * Math.PI * p.nt * lin(p.tr), P = (q, h) => pol(cx, cy, q, h), repos = p.tr > 0 && lin(p.tr) < 0.98 ? 0 : 1;
+        t.me.forEach((l, i) => { const h = a + (i * Math.PI) / 3; setL(l, ...P(62, h), ...P(R - 4, h)); });
         const [x, y] = P(r, a); t.s.set(x, y, a); setL(t.an, ...P(R, a), ...P(R + 26, a)); setL(t.vis, ...P(R + 34, a), ...P(r - 18, a));
         t.di.setAttribute("d", ptsPath([[-16, R + 38], [-10, R + 30], [0, R + 27], [10, R + 30], [16, R + 38]].map(([q, h]) => [cx + h * Math.sin(a) + q * Math.cos(a), cy - h * Math.cos(a) + q * Math.sin(a)])));
         const [ax, ay] = P(R + 24, a); setT(t.la, ax + 16, ay + 30); show(t.la, repos * (1 - p.ge)); setT(t.ls, x + 48, y + 12); show(t.ls, repos * (1 - p.ge));
