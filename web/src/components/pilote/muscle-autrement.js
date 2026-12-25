@@ -2,7 +2,7 @@
 export const AUTREMENT = {
   "v-savoir": "L’ATP est comme une batterie chargée. Quand tu te sers du téléphone, la batterie se vide ; le soir, tu la recharges. La cellule prend l’énergie au moment où la batterie se vide, ou au moment où elle se charge ? Et le glucose : est-il la batterie, ou la prise qui la recharge ?",
   "secousse": "Tu sonnes à une porte. Pendant deux secondes, rien ne bouge ; puis la porte commence à s’ouvrir. De quel moment à quel moment as-tu attendu sans rien voir ? Sur le tracé, cherche le coup de sonnette. Puis suis la courbe avec ton doigt : jusqu’où ne se passe-t-il rien ?",
-  "tetanos": "Tu gonfles un ballon percé. Entre deux coups de pompe, un peu d’air sort. Le ballon a-t-il le temps de se vider en entier ? Sur (b), que fait la courbe juste avant chaque nouvelle stimulation ? Ses sommets sont-ils de plus en plus bas, et les traits de stimulation sont-ils plus petits qu’en (c) ?",
+  "tetanos": "Tu gonfles un ballon percé. Entre deux coups de pompe, un peu d’air sort. Le ballon a-t-il le temps de se vider en entier ? Sur (b), que fait la courbe entre deux sommets ? Ses sommets sont-ils de plus en plus bas, et les traits de stimulation sont-ils plus petits qu’en (c) ?",
   "fibre": "Regarde ce fil de près : suis son bord avec ton doigt. Combien de membranes comptes-tu autour de lui ? Les petits ovales sont des noyaux. Un filament de protéine a-t-il des noyaux ?",
   "bande-sombre": "Pose une feuille fine sur la vitre : la lumière passe. Pose un carton : c’est sombre. Les filaments épais sont le carton, les fins sont la feuille. Quel filament y a-t-il tout le long de la bande sombre ? Regarde ensuite ses deux bords : y vois-tu aussi des filaments fins ?",
   "glisser": "Tu veux savoir si un crayon a raccourci. Mesures-tu la boîte, le bout qui dépasse de la boîte, ou le crayon entier ? Sur la figure, le filament d’actine part de la strie Z. Où s’arrête-t-il ?",
@@ -26,5 +26,5 @@ export const AUTREMENT = {
   "bac2-q1": "Les enzymes sont comme des ouvrières. Celles du cycle de Krebs travaillent pour la respiration, qui a besoin de O₂ ; la LDH fabrique du lactate, sans O₂. Dans chaque colonne du tableau, cherche les ouvrières les plus nombreuses. Une voie qui a très peu d’ouvrières peut-elle dominer ?",
   "bac2-q2": "Il y a deux gestes. D’abord regarder les deux coupes : quelle teinte couvre le plus de place sur chacune, et quel type est-ce, dans la légende ? Puis relier ce type à sa voie, et à l’effort qu’il supporte.",
   "bac-p1": "Rejoue la machine dans ta tête. Le Ca²⁺ arrive : que devient le long fil ? Un ATP se fixe : que fait la tête ? L’ATP est hydrolysé : que gagne la tête ? Il reste la phosphocréatine, et sa réserve de phosphate.",
-  "poing-retour": "Reprends la machine. Compte les moments où l’ATP agit : une fois quand il arrive sur la tête, une fois quand il est hydrolysé. Lequel sert quand tu serres ? Lequel sert quand tu ouvres la main ?",
+  "poing-retour": "Reprends la machine. Compte les moments où l’ATP agit : une fois quand il arrive sur la tête, une fois quand il est hydrolysé. Pour tirer encore et encore, de quoi la tête a-t-elle besoin ? Et pour lâcher l’actine ?",
 };

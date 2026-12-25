@@ -97,7 +97,7 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { ph: 1 }, d: 1300 }], apres: { html: "Une secousse a trois phases : la latence, la contraction (la tension monte), le relâchement (elle redescend)." }, ...VF([
     ["du trait de stimulation au début de la montée", true, "Oui : la latence est le délai entre la stimulation et le début de la réponse du muscle."],
     ["du trait de stimulation au sommet de la courbe", false, "Tu as confondu la latence et la phase de contraction. La latence s’arrête quand la tension commence à monter ; la montée jusqu’au sommet est la contraction.", "La latence se termine-t-elle au sommet de la courbe, ou quand la tension commence à monter ?"],
-    ["du début de la montée au retour à zéro", false, "Tu as lu la secousse entière. La latence n’en est que le début : du trait de stimulation au début de la montée.", "Le muscle réagit-il déjà pendant la latence, ou seulement après ?"]]) } },
+    ["du début de la montée au retour à zéro", false, "Tu as pris la contraction et le relâchement. La latence vient avant : du trait de stimulation au début de la montée.", "Le muscle réagit-il déjà pendant la latence, ou seulement après ?"]]) } },
 { cle: "predit", beat: 1, scene: "myo", set: MY({ jeu: "deux", tit: "Deux appuis rapprochés", sub: "à toi de tracer la courbe" }), ctl: "trace", needLabel: "Trace d’abord", sujet: "ce que donnent deux stimulations rapprochées",
   text: ["Cette fois, le second appui vient avant que le muscle ait fini de se relâcher.", { t: "Dessine la courbe que tu attends, du cercle rouge jusqu’au bout.", fort: true }, "Personne ne te note : tu vas vérifier avec ton pouce."] },
 { cle: "fusion", beat: 1, scene: "nerf", set: NE({ tit: "À toi de vérifier", sub: "deux appuis, plus rapprochés" }), ctl: "pouce", defi: "fusion", needLabel: "Fais deux bosses", sujet: "deux secousses qui se rejoignent",
@@ -178,7 +178,7 @@ const STEPS = [
   pari: { label: "Réponds", apres: { html: "Dans un muscle normal, l’excitation fait sortir le Ca²⁺ du [[reticulum|réticulum sarcoplasmique]]. Il se fixe sur la troponine, la tropomyosine s’écarte, et les sites de l’actine sont libres." }, ...VF([
     ["il ne se contracte pas : les sites restent couverts", true, "Oui : c’est la troponine qui reçoit le Ca²⁺. Sans elle, la tropomyosine reste devant les sites, et aucune tête ne s’accroche."],
     ["il se contracte : le Ca²⁺ relie la tête à l’actine", false, "Tu as pris le Ca²⁺ pour un lien. Il ne touche ni la tête ni l’actine : il se fixe sur la troponine, ce qui écarte la tropomyosine.", "Où le Ca²⁺ se fixe-t-il, dans la machine que tu as fait marcher ?"],
-    ["il se contracte : l’ATP suffit à libérer les sites", false, "Tu as donné à l’ATP le travail du Ca²⁺. Rappelle-toi : quand tu as apporté l’ATP seul, rien ne bougeait. C’est le Ca²⁺, sur la troponine, qui libère les sites.", "Dans la machine, que faisait l’ATP quand il arrivait avant le Ca²⁺ ?"]]) } },
+    ["il se contracte : l’ATP suffit à libérer les sites", false, "Tu as donné à l’ATP le travail du Ca²⁺. Dans la machine, un ATP apporté avant le Ca²⁺ ne fait rien bouger. C’est le Ca²⁺, sur la troponine, qui libère les sites.", "Avant l’arrivée du Ca²⁺, qu’est-ce qui couvre les sites ? L’ATP peut-il l’écarter ?"]]) } },
 { cle: "pivot", beat: 4, scene: "sarcomere", sujet: "le sens dans lequel tirent les têtes de l’autre moitié du sarcomère",
   set: SA({ c: 0, lab: 0, la: 1, rg: 0, tit: "Un sarcomère entier", sub: "ta tête de myosine est dans la moitié gauche" }),
   text: ["La tête que tu as fait marcher tirait son actine vers la droite. Elle est dans la moitié gauche du sarcomère.", { t: "Et une tête de la moitié droite, vers où tire-t-elle la sienne ?", fort: true }],
@@ -192,23 +192,23 @@ const STEPS = [
 { cle: "sans-hydrolyse", beat: 4, scene: "cycle", sujet: "ce que devient la tête quand l’hydrolyse de l’ATP est bloquée",
   set: CY({ k: 2, ca: 1, atp: 1, hyd: 0, arr: 0, lab: 0, ord: 0, pl: 0, tit: "Un poison", sub: "l’hydrolyse de l’ATP est bloquée" }),
   text: ["Un poison bloque l’hydrolyse de l’ATP ; l’ATP reste présent.", { t: "Que deviennent les têtes de myosine ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { arr: 1 }, d: 1300 }, { p: { k: arretCycle({ ca: 1, atp: 1, hyd: 0 }, 2) }, d: 2500 }], apres: { html: "Sans hydrolyse : têtes décrochées, plus de tension." }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { arr: 1 }, d: 1300 }, { p: { k: arretCycle({ ca: 1, atp: 1, hyd: 0 }, 2) }, d: 2500 }], apres: { html: "Retiens deux temps à part : la <b>fixation</b> de l’ATP décroche la tête, son <b>hydrolyse</b> la redresse." }, ...VF([
     ["elles se décrochent puis ne se réarment plus, la tension tombe", true, "Oui : l’ATP fixé décroche la tête, mais sans hydrolyse elle ne se redresse pas et ne pivote plus."],
     ["elles restent accrochées à l’actine, le muscle se raidit", false, "Tu as confondu fixation et hydrolyse de l’ATP. Les têtes se décrochent dès la fixation de l’ATP, que l’hydrolyse soit possible ou non.", "Qu’est-ce qui décroche la tête : la fixation de l’ATP ou son hydrolyse ?"],
     ["rien ne change, l’ATP fixé suffit pour continuer à tirer", false, "Tu as cru l’hydrolyse inutile. Sans elle la tête reste décrochée et non redressée : elle ne peut plus pivoter.", "Que fait l’hydrolyse pour une tête qui vient de lâcher l’actine ?"]]) } },
 
 /* ===== 5. retour à l'énigme ===== */
 { cle: "retour-rigidite", beat: 5, scene: "cycle", sujet: "pourquoi une fibre sans ATP est raide",
-  set: CY({ k: 1, ca: 1, atp: 0, hyd: 1, arr: 0, lab: 0, ord: 0, pos: 0, tit: "La fibre du début", sub: "on lui a retiré tout son ATP" }),
+  set: CY({ k: 2, ca: 1, atp: 0, hyd: 1, arr: 0, lab: 0, ord: 0, pos: 0, tit: "La fibre du début", sub: "on lui a retiré tout son ATP" }),
   text: () => [`Revoici la fibre du début, sans ATP.${tuDisais("rigidite", PARI_RAIDE)} Sa tension reste en haut.`, { t: "Tu peux maintenant dire pourquoi.", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { k: arretCycle({ ca: 1, atp: 0, hyd: 1 }, 1) }, d: 1800 }],
-    apres: { html: `Pour lâcher l’actine, chaque tête attend un ATP qui ne vient pas. C’est la question 4 du sujet ${S20.replace("SVT ", "de ").replace(", exercice 1", "")}, et tu viens d’y répondre.` }, ...VF([
+  pari: { label: "Réponds", 
+    apres: { html: `Pour lâcher l’actine, chaque tête attend un ATP qui ne vient pas. C’est l’idée centrale de la question 4 du même exercice au bac : ${S20}.` }, ...VF([
     ["sans ATP, les têtes restent accrochées, rien ne les décroche", true, "Oui : sans ATP, rien ne décroche la tête de l’actine, et la fibre reste bloquée."],
     ["sans ATP, les têtes se décrochent, la raideur vient des filaments", false, "Tu as cru l’ATP nécessaire à l’accrochage. Il est nécessaire au décrochage : sans ATP, les têtes restent accrochées.", "Qu’est-ce qui décroche la tête de l’actine ?"],
     ["sans ATP, les filaments d’actine raccourcissent et durcissent", false, "Tu as repris l’idée du ressort. Les filaments gardent leur longueur ; c’est le blocage des têtes accrochées qui raidit la fibre.", "Les filaments changent-ils de longueur pendant la contraction ?"]]) } },
 { cle: "relachement", beat: 5, scene: "cycle", sujet: "pourquoi un muscle se relâche quand les stimulations cessent",
   set: CY({ k: 0, ca: 1, atp: 1, hyd: 1, arr: 0, lab: 0, tit: "Les stimulations cessent", sub: "" }),
-  text: ["Tu lèves le doigt : le muscle se relâche, et le poids redescend. L’ATP, lui, est toujours là.", { t: "Pourquoi ?", fort: true }],
+  text: ["Tu lèves le doigt : le muscle se relâche, et le poids redescend. L’ATP, lui, est toujours là.", { t: "Pourquoi le muscle se relâche-t-il ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ca: 0 }, d: 1900 }], apres: { html: "Les ions Ca²⁺ retournent dans le réticulum sarcoplasmique : la tropomyosine recouvre les sites." }, ...VF([
     ["le Ca²⁺ retourne dans le réticulum, les sites se recouvrent", true, "Oui : sans Ca²⁺ sur la troponine, la tropomyosine recouvre les sites, et les têtes ne peuvent plus s’accrocher."],
     ["l’ATP est consommé, les têtes lâchent", false, "Tu as cru le relâchement dû à un manque d’ATP. L’ATP est encore là, et sans lui les têtes ne lâcheraient pas ; c’est le retour du Ca²⁺ dans le réticulum qui recouvre les sites.", "Qu’est-ce qui décroche une tête : la présence ou l’absence d’ATP ?"],
@@ -234,7 +234,7 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { v: 2 }, d: 1400 }], apres: { html: "La chaleur accompagne la contraction, qui consomme de l’énergie chimique." }, ...VF([
     ["des réactions chimiques qui fournissent l’énergie", true, "Oui : la contraction consomme de l’énergie chimique, et une partie de cette énergie est libérée sous forme de chaleur."],
     ["du frottement des filaments qui glissent", false, "Tu as attribué la chaleur au mouvement des filaments. Elle vient de l’énergie chimique que la contraction consomme : une part n’est pas convertie en travail.", "Qu’est-ce que la contraction consomme, et que devient cette énergie ?"],
-    ["du sang chaud qui arrive dans le muscle", false, "Tu as pensé que la chaleur est apportée. Le muscle la produit lui-même : la contraction consomme de l’énergie chimique.", "Le sang apporte-t-il de la chaleur au muscle, ou de quoi fabriquer de l’énergie ?"]]) } },
+    ["du sang chaud qui arrive dans le muscle", false, "Tu as pensé que la chaleur est apportée. Le muscle la produit lui-même : la contraction consomme de l’énergie chimique.", "Le sang apporte-t-il de la chaleur au muscle, ou de quoi refaire l’ATP ?"]]) } },
 { cle: "consommation", beat: 6, scene: "table", sujet: "pourquoi un muscle au travail consomme plus de O₂ et de glucose",
   set: TA({ mode: "consommation", v: 1, vf: 1, tit: "Un muscle au repos et au travail", sub: "dioxygène et glucose" }),
   text: ["Au travail, le muscle consomme bien plus de dioxygène et de glucose qu’au repos.", { t: "Pourquoi ?", fort: true }],
@@ -263,7 +263,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { c: 1 }, d: 2600 }], apres: { html: "L’énergie venait de liaisons phosphate. <b>Quelle molécule ?</b>" },
     ...BET([
     ["il ne se contracte plus : sans fermentation, pas d’énergie", "Tu as pensé que la fermentation est la seule source d’énergie du muscle. Le muscle empoisonné se contracte encore."],
-    ["il se contracte encore : une autre source d’énergie prend le relais", "Tu avais vu juste : le muscle se contracte encore, donc l’énergie ne venait pas seulement de la fermentation.", 1],
+    ["il se contracte encore : il a une autre source d’énergie", "Tu avais vu juste : le muscle se contracte encore, donc l’énergie ne venait pas seulement de la fermentation.", 1],
     ["il se contracte encore, mais seulement avec plus de glucose", "Tu as pensé que plus de glucose compenserait. La fermentation étant bloquée, le glucose n’y change rien : le muscle se contracte grâce à une autre source."]]) } },
 { cle: "phosphocreatine", beat: 6, scene: "reserves", sujet: "ce que fait la phosphocréatine",
   set: RE({ jeu: "sprint", a: 1, b: 1, tit: "Un effort maximal", sub: "ATP et phosphocréatine, en % de la valeur de repos" }),
@@ -292,7 +292,7 @@ const STEPS = [
   set: VO({ zones: 1, voie: 0, cur: 0, m15: 0, m75: 0, zone: "", ic: "", tit: "Trois types d’effort", sub: "la durée de l’effort, en échelle logarithmique" }),
   text: ["Un saut en hauteur : l’effort dure un instant.", { t: "Quelle voie régénère surtout l’ATP ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ic: "bref" }, d: 800 }, { p: { voie: 1 }, d: 900 }], apres: { html: "Le type d’effort (bref et intense, ou modéré et prolongé) choisit la voie qui domine." }, ...VF([
-    ["la phosphocréatine, car elle refait l’ATP en quelques secondes", true, "Oui : sur un effort bref et intense, la phosphocréatine refait l’ATP la première, sans dioxygène."],
+    ["la phosphocréatine, car aucune autre voie n’est aussi rapide", true, "Oui : sur un effort bref et intense, la phosphocréatine refait l’ATP la première, sans dioxygène."],
     ["la fermentation lactique, car elle se passe de dioxygène", false, "Tu as oublié la phosphocréatine. La fermentation se passe de dioxygène, mais elle refait l’ATP moins vite : sur un effort bref c’est la phosphocréatine qui domine.", "Quelle voie refait l’ATP le plus vite, et domine donc quand l’effort ne dure qu’un instant ?"],
     ["la respiration, car elle rapporte le plus d’ATP par glucose", false, "Tu as retenu le rendement et non la vitesse. La respiration rapporte le plus d’ATP, mais elle refait l’ATP plus lentement : sur un effort bref, la phosphocréatine domine.", "Sur un effort de quelques secondes, compte-t-il l’ATP rapporté en tout, ou la vitesse à laquelle l’ATP est refait ?"]]) } },
 { cle: "recuperation", beat: 6, scene: "reserves", sujet: "à quoi sert le dioxygène consommé après un effort",
@@ -364,19 +364,19 @@ const STEPS = [
     ["(1, d) ; (2, e) ; (3, b) ; (4, a)", false, "Tu as pris la phosphocréatine pour ce qui fait tourner les têtes. Elle refait l’ATP ; c’est l’hydrolyse de l’ATP qui donne l’énergie, et sa fixation qui sépare les filaments.", "Que refait la phosphocréatine ? Et quel temps du cycle sépare la tête de l’actine ?"]]) } },
 { cle: "bac2-q1", beat: 8, scene: "table", cadreToile: [30, 30, 940, 466], sujet: "comparer, puis déduire une voie à partir d’un tableau",
   set: TA({ mode: "bac26", v: 2, vf: 1, tit: "Document 1", sub: "" }),
-  text: ["Le sujet de 2026. Dans ta copie, compare d’abord ligne à ligne, puis déduis.", { t: "Quelle est la ligne de déduction ?", fort: true }],
+  text: ["Le sujet de 2026. Trois élèves ont comparé, puis déduit.", { t: "Quelle déduction s’appuie sur la bonne ligne du tableau ?", fort: true }],
   html: () => CITE(`${S26}, question 1.`, "*<b>SDH</b> et <b>MDH</b> : Enzymes du cycle de Krebs. *<b>LDH</b> : Enzyme catalysant la transformation du pyruvate en lactate.", "1. En vous basant sur les données du document 1, <b>comparez</b> les caractéristiques des deux types de fibres, et <b>déduisez</b> la voie métabolique dominante pour chaque type de fibre. (1 pt)"),
   pari: { label: "Réponds", apres: { html: "Une bonne copie compare d’abord, ligne à ligne, puis déduit une voie par type : 0,5 point pour chaque partie, dit le corrigé officiel." }, ...VF([
     ["type I : aérobie, car riche en enzymes de Krebs ; type II : anaérobie, car riche en LDH", true, "Oui : la ligne déduit une voie par type et la justifie par une donnée du tableau."],
-    ["type I : anaérobie, car pauvre en LDH ; type II : aérobie, car très riche en LDH", false, "Tu as lu la LDH comme la marque de la respiration. La LDH est une enzyme de la fermentation lactique : forte dans le type II, qui fermente.", "La LDH intervient dans quelle voie ?"],
-    ["type I : aérobie, car pauvre en LDH ; type II : aérobie aussi, mais moins vite", false, "Tu as lu « + » comme une lenteur. Dans le type II, les enzymes du cycle de Krebs n’ont qu’un « + » : la respiration n’y domine pas.", "Que dit la ligne des enzymes du cycle de Krebs pour le type II ?"]]) } },
+    ["type I : aérobie, car riche en mitochondries ; type II : aérobie, car il produit de l’énergie", false, "Le type I est juste. Mais les deux voies produisent de l’énergie : cette ligne ne dit pas laquelle domine dans le type II. Sa richesse en LDH, si.", "Quelle enzyme est élevée dans le type II, et de quelle voie est-elle ?"],
+    ["type I : aérobie, car il se contracte lentement ; type II : anaérobie, car il est rapide", false, "Les voies sont justes, mais pas la preuve. La vitesse de contraction ne montre pas une voie ; les enzymes, si.", "Quelle ligne du tableau parle d’une voie : la vitesse, ou les enzymes ?"]]) } },
 { cle: "bac2-q2", beat: 8, scene: "coupes", sujet: "montrer qu’un muscle n’est pas adapté à un effort",
   set: { v: 1, tit: "Document 2", sub: "coupes transversales au niveau du muscle" },
   text: ["Deux gestes dans la même question : comparer, puis montrer.", { t: "Quelle copie fait les deux ?", fort: true }],
   html: () => CITE(`${S26}, question 2.`, "2. En vous basant sur le document 2 et les données précédentes, <b>comparez</b> l’abondance des deux types de fibres musculaires chez le jeune athlète par rapport au marathonien, puis <b>montrez</b> que les muscles du jeune athlète ne sont pas adaptés à la pratique des sports de longue durée. (0.5 pt)"),
   pari: { label: "Réponds", apres: { html: "0,25 point pour la comparaison, 0,25 pour le lien avec la voie dominante et l’effort, dit le corrigé officiel." }, ...VF([
     ["chez l’athlète, le type II domine : voie anaérobie, vite fatiguée ; chez le marathonien, c’est le type I", true, "Oui : la comparaison d’abord, puis le lien entre le type de fibre, sa voie et l’effort."],
-    ["chez l’athlète, le type I domine : voie aérobie, lente à démarrer ; chez le marathonien, c’est le type II", false, "Tu as inversé les deux types en lisant la légende. Chez le jeune athlète, c’est le type II qui couvre presque toute la coupe.", "Dans la légende, quelle teinte est le type II ? Sur quelle coupe domine-t-elle ?"],
+    ["chez l’athlète, le type I domine : voie aérobie, lente à démarrer ; chez le marathonien, c’est le type II", false, "Tu as inversé les deux types en lisant la légende. Chez le jeune athlète, c’est le type II qui couvre la plus grande part de la coupe.", "Dans la légende, quelle teinte est le type II ? Sur quelle coupe domine-t-elle ?"],
     ["chez l’athlète, le type II domine : des fibres trop faibles ; chez le marathonien, c’est le type I", false, "Tu as pris « type II » pour « faible ». Ces fibres sont rapides ; c’est leur fatigue rapide qui les rend mal adaptées à un effort long.", "Que dit le document 1 du type II : peu de force, ou peu de résistance à la fatigue ?"]]) } },
 
 /* ===== 9. bilan ===== */
@@ -418,7 +418,7 @@ const mots = {
   glissement: { t: "glissement des filaments", d: "Les filaments d’actine glissent le long des filaments de myosine, sans changer de longueur : le sarcomère raccourcit. L’idée a été proposée en 1954 par deux équipes, A. Huxley et Niedergerke d’une part, H. Huxley et Hanson d’autre part." },
   phosphocreatine: { t: "phosphocréatine", d: "Une réserve du muscle : elle donne un phosphate à l’ADP et refait ainsi de l’ATP, sans dioxygène." },
   glycogene: { t: "glycogène", d: "La réserve de glucose du muscle et du foie : une très longue molécule faite de glucoses attachés. Au repos, la cellule en fabrique ; pendant l’effort, elle le découpe pour récupérer du glucose. Chaque sens a son enzyme : si l’une manque, la réserve ne se fait pas, ou ne sert plus." },
-  myoglobine: { t: "myoglobine", d: "Une protéine du muscle qui fixe le dioxygène et lui donne sa couleur rouge. Pour aller plus loin : les fibres de type I en sont riches." },
+  myoglobine: { t: "myoglobine", d: "Une protéine du muscle qui fixe le dioxygène, et qui donne au muscle sa couleur rouge. Pour aller plus loin : les fibres de type I en sont riches." },
 };
 
 /* ---------- la fin : une ligne de résultat, les paris, les exercices, le détail replié ---------- */
@@ -433,8 +433,8 @@ function finHTML() {
   const P = [
     ["bande-constante", "les filaments pris pour des ressorts", "l’exercice « Mesurer un sarcomère »"],
     ["sans-hydrolyse", "la fixation et l’hydrolyse de l’ATP confondues", "l’exercice « Les conditions de la contraction »"],
-    ["calcium", "le Ca²⁺ pris pour une source d’énergie", "l’exercice « Le mécanisme de la contraction »"],
-    ["tetanos", "la fusion prise pour de la fatigue", "l’exercice « Lire un myogramme »"],
+    ["calcium", "le rôle du Ca²⁺ et celui de l’ATP confondus", "l’exercice « Le mécanisme de la contraction »"],
+    ["tetanos", "l’ondulation prise pour de la fatigue", "l’exercice « Lire un myogramme »"],
     ["chaleur", "la chaleur prise pour un frottement", "l’exercice « Chaleur et consommation d’un muscle »"],
     ["trente-secondes", "les voies prises pour un relais", "l’exercice « Les voies de régénération de l’ATP »"],
     ["type-ii", "les fibres de type II prises pour des fibres faibles", "l’exercice « Les deux types de fibres »"],
@@ -452,7 +452,7 @@ function finHTML() {
   const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = P.map(([, piege, ex]) => `${piege} : ${ex}`);
-  const suite = ["la phase de la respiration et de la fermentation, dans la leçon qui précède celle-ci", "ce que tu as fait ici couvre les capacités du programme sur le muscle strié squelettique"];
+  const suite = ["ce que tu as fait ici couvre les capacités du programme sur le muscle strié squelettique"];
   return ty(`<p class="mu-res">${ligne}</p><a class="lien-exos" href="/pilote/muscle/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>`
     + `${plan ? `<div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${plan}</ol></div>` : ""}`
@@ -511,7 +511,7 @@ const CTL = {
   sarc: repere("sarc", "sarcomere", LEG_SARC, { fini: "Les six repères sont légendés : c’est le schéma demandé au bac." }),
   myof: repere("myof", "cycle", LEG_MYOF, { fini: "Le filament fin : actine, tropomyosine, troponine. Le filament épais : des molécules de myosine, dont les têtes dépassent." }),
   bilan: repere("bilan", "bilan", LEG_BILAN, { prop: "nm", fini: "La partie muscle du schéma de synthèse est légendée." }),
-  ordre: repere("ordre", "cycle", ORDRE, { ordre: true, fini: "C’est le schéma du mécanisme demandé au bac. Retiens deux temps à part : la <b>fixation</b> de l’ATP décroche la tête, son <b>hydrolyse</b> la redresse." }),
+  ordre: repere("ordre", "cycle", ORDRE, { ordre: true, fini: "C’est le schéma du mécanisme demandé au bac : un tour, un cran." }),
   // pouce : chaque appui est une stimulation ; le tracé défile tant que le muscle n'est pas revenu au repos
   pouce: {
     html: (st) => `<div class="ctl-btns tenir"><button type="button" class="ctl-btn" id="tenir"><span>Appuie</span></button><button type="button" class="ctl-btn alt" id="montre">Montre-moi</button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
@@ -551,7 +551,7 @@ const CTL = {
         else if (n < 2) dit("Une bosse. Il en faut deux : appuie une seconde fois.");
         else if (n > 2 && D === "fusion" && !seul(n - 3)) dit("Trop d’appuis : deux suffisent.");
         else if (D === "nerf") dit("Tes bosses se mêlent. Attends que le poids soit redescendu avant le second appui.");
-        else dit(lirePaire(g) === "une" ? "Trop serré : les deux bosses n’en font qu’une. Attends un peu plus." : "La courbe est retombée à zéro. Appuie un peu plus tôt.");
+        else dit(lirePaire(g) === "une" ? "Trop serré : les deux bosses n’en font qu’une. Attends un peu plus." : lirePaire(g) === "loin" ? "Les deux bosses se touchent à peine. Appuie un peu plus tôt." : "La courbe est retombée à zéro. Appuie un peu plus tôt.");
       };
       const pas = (now) => {
         const dt = Math.min(64, Math.max(0, now - t)) / 1000; t = now; T += dt;

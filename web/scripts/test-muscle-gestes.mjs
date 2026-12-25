@@ -7,13 +7,14 @@ import {
 
 test("deux appuis : séparés, qui se touchent, ou confondus", () => {
   for (const g of [1.3, 1.6, 2, 3]) assert.equal(lirePaire(g), "isolées", `${g} s`);
-  for (const g of [0.35, 0.5, 0.6, 0.8, 1]) assert.equal(lirePaire(g), "touche", `${g} s`);
+  for (const g of [0.35, 0.5, 0.6, 0.75]) assert.equal(lirePaire(g), "touche", `${g} s`);
+  for (const g of [0.95, 1.05]) assert.equal(lirePaire(g), "loin", `${g} s`);
   for (const g of [0.05, 0.12, 0.2]) assert.equal(lirePaire(g), "une", `${g} s`);
 });
 
 test("le deuxième défi laisse au pouce plus d'une demi-seconde de marge", () => {
   const L = []; for (let g = 0.05; g < 2; g += 0.01) if (lirePaire(g) === "touche") L.push(g);
-  assert.ok(L[L.length - 1] - L[0] > 0.6, `${L[0]} à ${L[L.length - 1]}`);
+  assert.ok(L[L.length - 1] - L[0] > 0.5, `${L[0]} à ${L[L.length - 1]}`);
 });
 
 test("des appuis rapides tremblent, la machine finit lisse", () => {

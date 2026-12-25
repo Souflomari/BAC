@@ -106,13 +106,13 @@ export const N_FATIGUE = 10, F_FATIGUE = 0.9;
 
 /* ---------- le pouce est le nerf : ce que l'élève obtient avec ses appuis ---------- */
 export const REPOS_MYO = 1.9;                                              // après ce délai sans appui, la courbe est revenue à zéro : le papier s'arrête
-/** deux appuis : « isolées » (retour à zéro entre les deux), « touche » (deux bosses, sans retour à zéro), « une » (trop serrés : une seule bosse) */
+/** deux appuis : « isolées » (retour à zéro entre les deux), « touche » (deux bosses, sans retour à zéro), « loin » (elles se touchent, mais la seconde ne monte pas visiblement plus haut), « une » (trop serrés : une seule bosse) */
 export function lirePaire(gap) {
   const ts = [0, gap], pas = 0.01; let p1 = 0, creux = Infinity, p2 = 0;
   for (let t = 0; t <= gap + TL; t += pas) { const v = tension(t, ts); if (v > p1) { p1 = v; creux = v; } else creux = Math.min(creux, v); }
   for (let t = gap + TL; t <= gap + TL + 1; t += pas) p2 = Math.max(p2, tension(t, ts));
   const hi = Math.max(p1, p2);
-  return creux < 0.05 * hi ? "isolées" : (p1 - creux) / hi < 0.06 ? "une" : "touche";
+  return creux < 0.05 * hi ? "isolées" : (p1 - creux) / hi < 0.06 ? "une" : p2 < 1.05 * p1 ? "loin" : "touche";
 }
 /** le dernier paquet d'appuis : ceux qui se suivent à moins de 1,3 s (au-delà, la courbe est revenue à zéro) */
 export function paquet(ts) { let i = ts.length - 1; while (i > 0 && ts[i] - ts[i - 1] < 1.3) i--; return ts.slice(Math.max(0, i)); }

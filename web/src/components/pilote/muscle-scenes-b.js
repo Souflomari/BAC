@@ -74,8 +74,9 @@ export function scenesB(ctx, O) {
       // la règle
       this.rg = E("g", {}, g);
       this.rgBase = E("line", { class: "k-ink", "stroke-width": 2.4 }, this.rg);
-      this.rgT = Array.from({ length: MODELE.L0 + 1 }, () => E("line", { class: "k-ink", "stroke-width": 1.6 }, this.rg));
-      this.rgN = Array.from({ length: Math.floor(MODELE.L0 / 4) + 1 }, () => fx(this.rg, 0, 0, "", "t-tick s-dim", "middle"));
+      const RG = Math.ceil(MODELE.L0 + C_CONTRACTE * DLMAX);                       // la règle va jusqu’au sarcomère étiré de `rappel`
+      this.rgT = Array.from({ length: RG + 1 }, () => E("line", { class: "k-ink", "stroke-width": 1.6 }, this.rg));
+      this.rgN = Array.from({ length: Math.floor(RG / 4) + 1 }, () => fx(this.rg, 0, 0, "", "t-tick s-dim", "middle"));
       this.rgU = fx(this.rg, 0, 0, "graduations", "t-tick s-dim", "end");
       // les repères à légender
       this.rp = LEG_SARC.map((_, i) => {
