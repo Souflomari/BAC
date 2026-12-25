@@ -25,7 +25,7 @@ import {
   MP, MN, ME, MHE, MD, MT, MP_X, MN_X, M_SEP_HE, DM_HE, EL_HE, PART_HE, ASTON, DT, SOLEIL, DE_DT_X, DE_SOLEIL_X, PART_SOLEIL, PART_POSITONS, PART_TOTALE,
   L_SOL, M_SOL, AGE_SOLEIL, KELVIN_CHIMIE, KELVIN_GRAVITE, DUREE_100, FOIS_KELVIN, E_1G, FISSION, N_GRAMME, E_GRAMME_J, E_CARBONE_EV, FOIS_CHIMIE,
   FL_AFF, E_CARBONE_G, FOIS_GRAMME, MEITNER_MEV, KG_PAR_S, E_MASSE_PROTON, E_SOLEIL_J, S22,
-  CINQUIEME, S19, S20, S23, NUCL, ELA, ELT, EL, ASTON_NOYAUX, POINT_FANTOME,
+  CINQUIEME, S12, S19, S20, S23, NUCL, ELA, ELT, EL, ASTON_NOYAUX, POINT_FANTOME,
 } from "./noyaux-outils";
 import { scenesA } from "./noyaux-scenes-a";
 import { scenesB, CI, NOM_N } from "./noyaux-scenes-b";
@@ -465,6 +465,17 @@ const STEPS=[
     [`elle a calculé 218 × ${fg(S19.po,2)} − 222 × ${fg(S19.rn,2)}, et oublié α`,false,`Ce calcul donne ${fr(Math.abs(S19.elPo-S19.elRn),2)} MeV, pas ${fg(S19.faux1,2)}. Cherche le calcul qui donne ${fg(S19.faux1,2)}.`,`Que donne ${fg(S19.po,2)} + ${fg(S19.he,2)} − ${fg(S19.rn,2)} ?`],
     [`elle a calculé ${fg(S19.elPo,2)} + ${fg(S19.elHe,2)} + ${fg(S19.elRn,2)}, la somme des ${El}`,false,`Ce calcul donne ${fg(S19.faux2,1)} MeV, une autre case du QCM, pas ${fg(S19.faux1,2)}. Cherche avec quels nombres la copie a calculé ${fg(S19.faux1,2)}.`,`Que donne ${fg(S19.po,2)} + ${fg(S19.he,2)} − ${fg(S19.rn,2)} ?`]]),
     reveal:[{p:{rv:1},d:1200}]}},
+{cle:'bac-redige',beat:10,scene:'calcul',set:{ci:CI.u238,ok:0,ok2:0},sujet:'rédiger : de la masse à la stabilité',
+  text:['Bac PC 2012, session normale, physique nucléaire, question 1-3 (1 pt). À rédiger sur ta feuille, avec les données de la figure.',
+    `« Calculer l’énergie de liaison par nucléon de l’Uranium 238, et vérifier que le noyau ${nuc(206,82,'Pb')} est plus stable que le noyau ${nuc(238,92,'U')}. »`],
+  redige:{sur:S12.bareme,p:{ok:1},consigne:'Prends une feuille. Écris chaque expression littérale avant son calcul, puis ta phrase de conclusion. Ensuite, on compare.',
+    indices:['Compte les protons et les neutrons, puis compare leur masse totale à celle du noyau.',`Le défaut de masse, en u, donne ${El} en MeV. Pour comparer deux noyaux, il faut l’énergie par nucléon.`],
+    lignes:[
+      {t:`J’ai écrit le défaut de masse : <span class="nw">Δ<i>m</i> = ${S12.Z}<i>m</i><sub>p</sub> + ${S12.A-S12.Z}<i>m</i><sub>n</sub> − <i>m</i>(U)</span> <span class="nw">= ${fr(S12.dm,5)} u.</span>`,p:0.25},
+      {t:`J’ai l’énergie de liaison : <span class="nw">${El} = Δ<i>m</i>·<i>c</i>²</span> ≈ ${ent(Math.round(S12.el))} MeV.`,p:0.25},
+      {t:`J’ai la valeur demandée, avec son unité : <span class="nw">${ElA} ≈ ${fr(S12.ela,2)} MeV/nucléon</span>.`,p:0.25},
+      {t:`J’ai conclu par une comparaison : <span class="nw">${fr(S12.pb,2)} &gt; ${fr(S12.ela,2)}</span>, donc le plomb 206 est plus stable que l’uranium 238.`,p:0.25}],
+    note:`Un seul calcul qui enchaîne les trois étapes est juste aussi. Tu retrouves la valeur de la courbe d’Aston. Le sujet compte 1 point ; le partage ligne par ligne est le nôtre.`}},
 
 /* ===== 11. pour finir ===== */
 {cle:'q1',beat:11,scene:'quiz',set:{qi:3,rv:0},sujet:'la masse ne se conserve pas',

@@ -198,6 +198,10 @@ S20.N = S20.v / S20.lam;                                    // 50 Hz
 S20.tau = S20.d / S20.v;                                    // 0,2 s
 S20.T = 1 / S20.N;                                          // 0,020 s
 S20.enT = S20.tau / S20.T;                                  // 10 : τ = 10 T
+export const S19 = { N: 20, cote: 1.5e-2, n: 2, bareme: [0.25, 0.5] };   // 2019 N, exercice II, partie 1, questions 2 et 3 ; SM compte n longueurs d'onde (figure du sujet)
+S19.lam = S19.cote;                                         // 1,5 cm : la cote joint deux crêtes voisines
+S19.v = S19.lam * S19.N;                                    // 0,30 m·s⁻¹
+S19.sur = S19.bareme[0] + S19.bareme[1];                    // 0,75
 export const S22 = { L: 2.5e-2, T0: 10, max1: 15, max2: 35, amp: 6, tmax: 50, bareme: [0.5, 0.5, 0.5, 0.5] };   // ms, mm
 S22.T = S22.max2 - S22.max1;                                // 20 ms
 S22.N = 1000 / S22.T;                                       // 50 Hz
