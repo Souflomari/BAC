@@ -420,6 +420,21 @@ const STEPS=[
     [lst(T.BAC2_MOINSB.map(h)),false,`Tu as perdu le signe de −<i>b</i> : <i>b</i> = ${T.BAC2.b}, donc −<i>b</i> = −${T.BAC2.b}.`,`Quel est le signe de −<i>b</i> quand <i>b</i> = ${T.BAC2.b} ?`]]),
     reveal:[{p:{pv:1},d:900}],
     apres:{html:'Barème du sujet : 0,75 point. La question 2 b) du sujet réutilise la solution '+h(T.BAC2_ROUTE[0])+'.'}}},
+{cle:'bac-redige',beat:9,scene:'plan',d:1,set:PL({pts:'bac20',pv:0}),sujet:'rédiger la résolution d’une équation à discriminant négatif',
+  text:['Un autre sujet, sans aide : Sciences expérimentales 2020, session normale, exercice 2.','À toi d’écrire les questions 1 a) et 1 b) en entier.'],
+  html:()=>`<div class="lg-copie lg-enonce">${[
+    `<b>1)</b> Dans l’ensemble ℂ des nombres complexes, on considère l’équation : ${M('(E)\\;:\\;{z^2-2\\left(\\sqrt{2}+\\sqrt{6}\\right)z}','(E) : z² − 2(√2 + √6)z')} ${M('{+\\,16=0}','+ 16 = 0')}`,
+    `<b>a)</b> (0,5) Vérifier que le discriminant de l’équation (E) est ${M('\\Delta=-4\\left(\\sqrt{6}-\\sqrt{2}\\right)^2','Δ = −4(√6 − √2)²')}`,
+    `<b>b)</b> (1) En déduire les solutions de l’équation (E).`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`,
+  redige:{sur:1.5,p:{pv:1},consigne:'Prends une feuille et rédige les deux questions. Ensuite, on compare.',
+    indices:[`Calcule <i>b</i>² − 4<i>ac</i> d’un côté, développe l’expression du sujet de l’autre, et compare. Tu auras besoin de ${NW('√2 × √6 = 2√3')}.`,`Le discriminant est négatif : cherche √(−Δ), puis ${M('z=\\dfrac{-b\\pm i\\sqrt{-\\Delta}}{2a}','z = (−b ± i√(−Δ)) / (2a)')}.`],
+    lignes:[
+      {t:`J’ai écrit ${M('{\\Delta=4\\left(\\sqrt{2}+\\sqrt{6}\\right)^2-64}','Δ = 4(√2 + √6)² − 64')} ${M('=16\\sqrt{3}-32','= 16√3 − 32')}.`,p:0.25},
+      {t:`J’ai développé l’expression du sujet : ${M('{-4\\left(8-4\\sqrt{3}\\right)=16\\sqrt{3}-32}','−4(8 − 4√3) = 16√3 − 32')}. C’est bien Δ.`,p:0.25},
+      {t:`J’ai dit que Δ est négatif, avec ${M('\\sqrt{-\\Delta}=2\\left(\\sqrt{6}-\\sqrt{2}\\right)','√(−Δ) = 2(√6 − √2)')}.`,p:0.25},
+      {t:`J’ai appliqué la formule, <i>z</i> = ${M('{\\dfrac{2\\left(\\sqrt{2}+\\sqrt{6}\\right)\\pm 2i\\left(\\sqrt{6}-\\sqrt{2}\\right)}{2}.}','(2(√2 + √6) ± 2i(√6 − √2)) / 2.')}`,p:0.25},
+      {t:`J’ai les deux solutions : ${M('\\left(\\sqrt{6}+\\sqrt{2}\\right)+i\\left(\\sqrt{6}-\\sqrt{2}\\right)','(√6 + √2) + i(√6 − √2)')} et ${M('\\left(\\sqrt{6}+\\sqrt{2}\\right)-i\\left(\\sqrt{6}-\\sqrt{2}\\right)','(√6 + √2) − i(√6 − √2)')}.`,p:0.5}],
+    note:'Partir de l’expression du sujet, ou passer par le discriminant réduit, est juste aussi. Le sujet compte 0,5 point pour a) et 1 point pour b) ; le partage ligne par ligne est le nôtre.'}},
 
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},sujet:'la racine d’un négatif',
