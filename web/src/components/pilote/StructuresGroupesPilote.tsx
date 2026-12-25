@@ -15,7 +15,7 @@ export function StructuresGroupesPilote({ premiere }: { premiere?: PremiereEtape
     <PiloteCoquille
       nom="structures-groupes"
       matiere="Maths · 2ᵉ Bac"
-      titre="Nombres complexes : compléments SM"
+      titre="Lois et groupes"
       filieres="SM-A · SM-B"
       exercices="/pilote/structures-groupes/exercices"
       monter={monterPilote}

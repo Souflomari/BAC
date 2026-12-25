@@ -8,48 +8,51 @@
  * « ? » ; 1, la ligne). L'image est une fonction pure des paramètres. Garde (M9) : avant la réponse, `rv` vaut 0 et `n` s'arrête à
  * la ligne attendue.
  */
-import { COPIES } from "./structures-groupes-outils";
+import { COPIES, dispo } from "./structures-groupes-outils";
 
 export function scenesB(ctx, O, QUIZ, FIN) {
 const { E, clamp, show, scene } = ctx;
-const { titre, tx, setFx } = O;
+const { tx } = O;
 const nu = (s) => String(s).replace(/[*_^{}~]/g, "").length;
 
-/** une rangée de matrices 2 × 2 et de signes, à partir de x ; rend l'abscisse de fin */
-function rangee(g, x, y, M) {
+/** une rangée de matrices 2 × 2 et de signes, à partir de x, à l'échelle k ; « ?|5 » : un « ? », puis la valeur. Rend ces paires. */
+function rangee(g, x, y, M, k) {
+  const P = [];
   M.forEach((m) => {
-    if (!Array.isArray(m)) { tx(g, x + 6, y + 11, m, 32, "s-ink sg-f"); x += nu(m) * 17 + 26; return; }
-    const w = [0, 1].map((c) => Math.max(nu(m[c]), nu(m[c + 2])) * 16 + 26), L = w[0] + w[1], x1 = x + 12 + L;
-    E("path", { d: `M${x + 12} ${y - 50} Q${x - 6} ${y} ${x + 12} ${y + 50}`, class: "k-ink nofill", "stroke-width": 3 }, g);
-    E("path", { d: `M${x1} ${y - 50} Q${x1 + 18} ${y} ${x1} ${y + 50}`, class: "k-ink nofill", "stroke-width": 3 }, g);
-    m.forEach((t, i) => tx(g, x + 12 + (i % 2 ? w[0] + w[1] / 2 : w[0] / 2), y - 15 + (i > 1 ? 52 : 0), t, 32, t === "?" ? "s-a sg-f" : "s-ink", "middle"));
+    if (!Array.isArray(m)) { tx(g, x + 6, y + 11 * k, m, 32 * k, "s-ink sg-f"); x += (nu(m) * 17 + 26) * k; return; }
+    const V = m.map((t) => t.split("|")), l = V.map((v) => nu(v[v.length - 1]));
+    const w = [0, 1].map((c) => (Math.max(l[c], l[c + 2]) * 16 + 26) * k), L = w[0] + w[1], x1 = x + 12 + L, h = 50 * k;
+    E("path", { d: `M${x + 12} ${y - h} Q${x - 6} ${y} ${x + 12} ${y + h}`, class: "k-ink nofill", "stroke-width": 3 }, g);
+    E("path", { d: `M${x1} ${y - h} Q${x1 + 18} ${y} ${x1} ${y + h}`, class: "k-ink nofill", "stroke-width": 3 }, g);
+    V.forEach((v, i) => {
+      const t = v.map((s) => tx(g, x + 12 + (i % 2 ? w[0] + w[1] / 2 : w[0] / 2), y + (-15 + (i > 1 ? 52 : 0)) * k, s, 32 * k, s === "?" ? "s-a sg-f" : "s-ink", "middle"));
+      if (v.length > 1) P.push(t);
+    });
     x = x1 + 24;
   });
-  return x;
+  return P;
 }
 scene("copie", {
   p: { c: "test", n: 0, rv: 0 },
   build(g) {
     this.C = {};
-    Object.entries(COPIES).forEach(([k, K]) => {
-      const G = E("g", {}, g); titre(G, K.ti, K.su || "");
-      const H = K.l.map((l) => (l.m ? 104 : 34) + (l.r ? 38 : 0)), pas = clamp((560 - H.reduce((a, b) => a + b, 0)) / Math.max(1, K.l.length), 18, 44);
-      let y = 142;
-      E("line", { x1: 46, x2: 46, y1: 116, y2: y + H.reduce((a, b) => a + b + pas, 0) - pas + 6, class: "k-dim", "stroke-width": 2 }, G);
+    Object.entries(COPIES).forEach(([c, K]) => {
+      const G = E("g", {}, g), { k, y: Y, bas } = dispo(c), P = []; tx(G, 46, 64, K.ti, 30, "s-dim sg-f");
+      E("line", { x1: 46, x2: 46, y1: Y[0] - 28 * k, y2: bas, class: "k-dim", "stroke-width": 2 }, G);
       const L = K.l.map((l, i) => {
-        const q = E("g", {}, G), t = E("g", {}, q); let b = y;
-        if (l.m) { rangee(t, 74, y + 40, l.m); b = y + 104 - 34; } else tx(t, 74, y + 8, l.t, 32, "s-ink sg-f");
-        if (l.r) tx(t, 74, b + 46, l.r, 28.4, "s-dim");
-        const qm = l.q ? tx(q, 74, y + 8, "?", 36, "s-a sg-f") : null;
-        y += H[i] + pas; return { q, t, qm };
+        const q = E("g", {}, G), t = E("g", {}, q), y = Y[i];
+        if (l.m) P.push(...rangee(t, 74, y + 30 * k, l.m, k)); else tx(t, 74, y, l.t, 32 * k, "s-ink sg-f");
+        if (l.r) tx(t, 74, y + (l.m ? 118 : 38) * k, l.r, 28.4 * k, "s-dim");
+        return { q, t, qm: l.q ? tx(q, 74, y, "?", 36 * k, "s-a sg-f") : null };
       });
-      this.C[k] = { G, L };
+      this.C[c] = { G, L, P, q: K.l.some((l) => l.q) };
     });
   },
   render() {
     const p = this.p;
-    Object.entries(this.C).forEach(([k, { G, L }]) => {
+    Object.entries(this.C).forEach(([k, { G, L, P, q: ouvre }]) => {
       const ici = k === p.c; G.style.display = ici ? "" : "none"; if (!ici) return;
+      const su = clamp(ouvre ? p.rv : p.n - 1, 0, 1); P.forEach(([a, b]) => { show(a, 1 - clamp(su * 2, 0, 1)); show(b, clamp(su * 2 - 1, 0, 1)); });
       L.forEach(({ q, t, qm }, i) => { const o = clamp(p.n - i, 0, 1); q.style.opacity = o; q.setAttribute("transform", `translate(${((1 - o) * -14).toFixed(1)} 0)`); if (qm) { show(qm, 1 - clamp(p.rv * 2, 0, 1)); show(t, clamp(p.rv * 2 - 1, 0, 1)); } });
     });
   },

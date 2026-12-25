@@ -33,6 +33,7 @@
    le noyau remonte déjà chaque texte à 11 px, mais il en rabat un dès que deux se touchent, et il ne s'en souvient plus d'une
    étape à l'autre. Avec une taille d'origine à 28, aucun ne redescend sous 11 px. */
 @media (max-width: 639px) {
+  .pilote[data-pilote="structures-groupes"] [data-pilote-scene] .t-titre { font-size: 29px; }
   .pilote[data-pilote="structures-groupes"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
 }
 
@@ -84,6 +85,8 @@
 .pilote[data-pilote="structures-groupes"] .saisie span { white-space: nowrap; }
 .pilote[data-pilote="structures-groupes"] :is(.saisie, .sg-mat) input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
 .pilote[data-pilote="structures-groupes"] :is(.saisie, .sg-mat) input:disabled { color: var(--color-text-secondary); }
+
+.pilote[data-pilote="structures-groupes"] :is(.saisie, .sg-mat)[hidden] { display: none; }
 
 /* une matrice 2 × 2 à remplir : quatre cases entre deux grandes parenthèses droites */
 .pilote[data-pilote="structures-groupes"] .sg-mat { display: grid; grid-template-columns: repeat(2, minmax(0, 5.5rem)); gap: 8px; width: fit-content; padding: 6px 12px; border: 2px solid var(--color-text-primary); border-block: 0; border-radius: 14px; }

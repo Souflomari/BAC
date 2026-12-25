@@ -86,11 +86,11 @@ scene("tables", {
     this.L = tx(g, 500, 680, "", 32, "s-ink sg-f", "middle");
   },
   render() {
-    const p = this.p, deux = !!p.b, w = deux ? 90 : 98, h = deux ? 84 : 92;
+    const p = this.p, deux = !!p.b, w = deux ? 86 : 98, h = deux ? 84 : 92;
     this.ti.set(p.ti, p.su);
     [p.a, p.b].forEach((k, z) => {
       const B = this.T[z], D = TT[k]; show(B.G, D ? (z ? p.bo : 1) : 0); if (!D) return;
-      const x0 = deux ? 24 + z * 502 : 255, y0 = deux ? 164 : 126;
+      const x0 = deux ? 14 + z * 500 : 255, y0 = deux ? 164 : 126;
       const cx = (c) => x0 + (c + 1.5) * w, cy = (r) => y0 + (r + 1.5) * h;
       B.nom.setAttribute("x", x0 + 3 * w); B.nom.setAttribute("y", y0 + 4); setFx(B.nom, deux ? D.nom : "");
       D.tete.forEach((t, i) => { B.hc[i].setAttribute("x", cx(i)); B.hc[i].setAttribute("y", y0 + h * 0.72); setFx(B.hc[i], ital(t)); B.hr[i].setAttribute("x", x0 + w / 2); B.hr[i].setAttribute("y", cy(i) + 11); setFx(B.hr[i], ital(t)); });
@@ -126,29 +126,30 @@ scene("cadran", {
 });
 
 /* ---------- deux droites : la même position, deux noms ---------- */
-const U = 66, X0 = 190, YB = 480, YH = 250;                    // X = 0 en X0 ; en bas, le même point s'appelle X + 3
-const px = (x) => X0 + x * U;
-const FR = { 0.25: "1/4", 3.25: "13/4" }, nom = (v) => FR[v] || String(v).replace("-", "−");
+const YB = 480, YH = 250;                    // en bas, le même point s'appelle X + 3
+const ECH = [{ U: 66, X0: 190 }, { U: 190, X0: 540 }];         // ec : deux échelles (l'abscisse X = 0 est en X0)
+const FR = { "-0.5": "−1/2", 2.5: "5/2" }, nom = (v) => FR[v] || String(v).replace("-", "−");
 scene("axes", {
-  p: { pt: "2,4,8", ht: 0, lg: "", l1: 1, lh: "", l2: 0, ti: "", su: "" },
+  p: { pt: "2,4,8", ec: 0, ht: 0, lg: "", l1: 1, lh: "", l2: 0, ti: "", su: "" },
   build(g) {
     this.ti = titre(g, "", "");
+    this.z = [];
     const droite = (G, y, trou, t) => {
       E("line", { x1: 60, x2: 940, y1: y, y2: y, class: "k-ink", "stroke-width": 3 }, G);
-      E("circle", { cx: px(0), cy: y, r: 10, class: "s-bg k-ink", "stroke-width": 3 }, G);
-      tx(G, px(0), y + (t ? 50 : -26), trou, 30, "s-dim", "middle");
+      this.z.push(E("circle", { cx: 0, cy: y, r: 10, class: "s-bg k-ink", "stroke-width": 3 }, G), tx(G, 0, y + (t ? 50 : -26), trou, 30, "s-dim", "middle"));
     };
     this.h = E("g", {}, g);
     droite(this.h, YH, "0", 0); tx(this.h, 940, YH + 44, "ℝ~, avec ×", 28.4, "s-dim", "end");
     droite(g, YB, "3", 1); tx(g, 940, YB - 24, "ℝ − {3}, avec *", 28.4, "s-dim", "end");
-    this.fl = E("line", { x1: px(0), x2: px(0), y1: YH + 12, y2: YB - 12, class: "k-dim", "stroke-width": 2, "stroke-dasharray": "5 8" }, this.h);
+    this.fl = E("line", { x1: 0, x2: 0, y1: YH + 12, y2: YB - 12, class: "k-dim", "stroke-width": 2, "stroke-dasharray": "5 8" }, this.h);
     this.P = [0, 1, 2].map(() => ({
       l: E("line", { class: "k-a", "stroke-width": 3 }, this.h), b: E("circle", { cy: YB, r: 11, class: "s-ink" }, g), h: E("circle", { cy: YH, r: 11, class: "s-ink" }, this.h),
       tb: tx(g, 0, YB + 50, "", 34, "s-ink sg-f", "middle"), th: tx(this.h, 0, YH - 26, "", 34, "s-ink sg-f", "middle") }));
     this.L = tx(g, 500, 610, "", 34, "s-ink sg-f", "middle"); this.H = tx(g, 500, 156, "", 34, "s-ink sg-f", "middle");
   },
   render() {
-    const p = this.p, V = p.pt ? p.pt.split(",").map(Number) : [];
+    const p = this.p, V = p.pt ? p.pt.split(",").map(Number) : [], { U, X0 } = ECH[p.ec > 0.5 ? 1 : 0], px = (x) => X0 + x * U;
+    this.z.forEach((e) => e.setAttribute(e.tagName === "circle" ? "cx" : "x", X0)); this.fl.setAttribute("x1", X0); this.fl.setAttribute("x2", X0);
     this.ti.set(p.ti, p.su); show(this.h, u01(p.ht));
     this.P.forEach((q, i) => {
       const on = i < V.length, x = on ? px(V[i]) : 0;

@@ -76,8 +76,8 @@ export const moy = (x, y) => mul(Q(1, 2), add(x, y));
 export const MOY = { g: moy(moy(0, 0), 4), d: moy(0, moy(0, 4)) };
 check(eg(MOY.g, 2) && eg(MOY.d, 1), "la moyenne : 2 et 1");
 check(partout((x) => eg(add(add(x, -5), 5), x), 1), "le rappel : neutre −5");
-check(eg(loi(5, 7), 11) && eg(mul(2, 4), 8) && eg(loi(7, Q(13, 4)), 4) && eg(loi(1, 5), -1), "le nouveau nom : 5 * 7 = 11 et 2 × 4 = 8 ; le symétrique de 7");
-export const SYM7 = Q(13, 4);
+check(eg(loi(5, 7), 11) && eg(mul(2, 4), 8) && eg(loi(1, Q(5, 2)), 4) && eg(mul(-2, Q(-1, 2)), 1) && eg(loi(1, 5), -1), "le nouveau nom : 5 * 7 = 11 et 2 × 4 = 8 ; le symétrique de 1");
+export const SYM1 = Q(5, 2);
 // x ⊥ y = x + 2y : 0 convient à droite, pas à gauche
 check(partout((x) => eg(add(x, mul(2, 0)), x), 1) && !eg(add(0, mul(2, 3)), 3), "0 n'est neutre que d'un côté pour x + 2y");
 
@@ -129,7 +129,7 @@ export const COPIES = {
     { t: "2^{*n*} × 2^{*m*} = 2^{*n* + *m*}  et  1/2^{*m*} = 2^{−*m*}", r: "les puissances de 2, pour *n* et *m* entiers relatifs" },
     { t: "Une bijection de *A* vers *B*", r: "chaque élément de *B* a un seul antécédent dans *A*" }] },
   interne: { ti: "L’addition reste-t-elle dans l’ensemble ?", l: [
-    { t: `${mx} et ${my} sont dans l’ensemble.`, r: `leur somme ${mx} + ${my} y est-elle toujours ?` },
+    { t: `${mx} et ${my} sont dans l’ensemble.`, r: `leur somme est-elle toujours dans l’ensemble ?` },
     { t: "pairs : 2*k* + 2*m* = 2(*k* + *m*)", r: "toujours pair : on reste dans l’ensemble" },
     { t: "impairs : 1 + 3 = 4", r: "4 est pair : on est sorti" },
     { t: "premiers : 2 + 7 = 9", r: "9 = 3 × 3 : on est sorti" }] },
@@ -221,7 +221,7 @@ export const COPIES = {
     { t: "un homomorphisme", r: "φ respecte les deux lois" },
     { t: "et une bijection", r: "chaque élément d’arrivée a un seul antécédent" },
     { t: `ln(${mx} × ${my}) = ln ${mx} + ln ${my}`, r: "et ln est une bijection de ]0 ; +∞[ sur ℝ" }] },
-  b1: { ti: "2024, rattrapage : partie I, 1", l: [
+  b1: { serre: 1, ti: "2024, rattrapage : partie I, 1", l: [
     { t: "1 * 2*i* = 1 × 2 + 0^{5} × 0 = 2", r: `1-a) : ${mx} = 1, ${my} = 0, ${mx}′ = 0, ${my}′ = 2` },
     { q: 1, t: "2*i* * 1 = 0 × 0 + 2^{5} × 1 = 32", r: `${mx} = 0, ${my} = 2, ${mx}′ = 1, ${my}′ = 0` },
     { t: "2 ≠ 32 : la loi * n’est pas commutative.", r: "un seul couple suffit" }] },
@@ -265,29 +265,41 @@ export const COPIES = {
     { t: "Donc (*G*, *) est un groupe commutatif.", r: "son neutre est φ(0) = *i*" },
     { t: "(*x* + *i*) * (*t* + *i*) = (*x* + *t*) + *i*", r: "la preuve de b) : φ(*x*) * φ(*t*) = φ(*x* + *t*)" }] },
   mat: { ti: "Le produit de deux matrices", l: [
-    { m: [["1", "2", "0", "1"], "×", ["1", "3", "0", "1"], "=", ["1", "?", "0", "1"]], r: "la case du haut, à droite" },
+    { m: [["1", "2", "0", "1"], "×", ["1", "3", "0", "1"], "=", ["1", "?|5", "0", "1"]], r: "la case du haut, à droite" },
     { t: "1 × 3 + 2 × 1 = 5", r: "la première ligne, puis la seconde colonne" }] },
   s1: { ti: "2020 : *E* est stable", l: [
     { m: [["1", mx, "0", my], "×", ["1", `${mx}′`, "0", `${my}′`], "=", ["1", `${mx}′ + ${mx}${my}′`, "0", `${my}${my}′`]], r: `avec ${my} ≠ 0 et ${my}′ ≠ 0` },
     { q: 1, t: `${my}${my}′ ≠ 0, car ${my} ≠ 0 et ${my}′ ≠ 0`, r: "la condition qui définit *E*" },
     { t: "Donc *E* est stable pour ×." }] },
   s2: { ti: "2020 : φ est un homomorphisme", l: [
-    { m: [["1", `${mx} − 1`, "0", mx], "×", ["1", `${my} − 1`, "0", my], "=", ["1", "?", "0", `${mx}${my}`]], r: `M(${mx}) × M(${my})` },
+    { m: [["1", `${mx} − 1`, "0", mx], "×", ["1", `${my} − 1`, "0", my], "=", ["1", `?|${mx}${my} − 1`, "0", `${mx}${my}`]], r: `M(${mx}) × M(${my})` },
     { q: 1, t: `1 × (${my} − 1) + (${mx} − 1) × ${my}`, r: "première ligne, seconde colonne" },
     { t: `= ${my} − 1 + ${mx}${my} − ${my} = ${mx}${my} − 1`, r: `c’est la case de M(${mx}${my})` },
     { t: `Donc φ(${mx}) × φ(${my}) = φ(${mx}${my}).` }] },
-  s3: { ti: "2020 : la déduction", l: [
-    { t: "(ℝ~, ×) est un groupe commutatif.", r: "l’énoncé le rappelle" },
-    { t: "φ est un homomorphisme, et φ(ℝ~) = *F*.", r: "question 3-a), et la définition de *F*" },
+  s3: { serre: 1, ti: "2020 : la déduction", l: [
+    { t: "(ℝ~, ×) est un groupe commutatif." },
+    { t: "φ est un homomorphisme, et φ(ℝ~) = *F*." },
     { t: "Donc (*F*, ×) est un groupe commutatif." },
-    { m: ["φ(1) = M(1) =", ["1", "0", "0", "1"]], r: "son élément neutre : la matrice *I*" }] },
-  red: { ti: "À rédiger sur ta feuille", l: [
-    { t: "(ℂ × ℂ~, T) est un groupe.", r: "tu peux t’en servir" },
-    { t: "(*a*, *b*) T (*c*, *d*) = (*ad* + *c*, *bd*)", r: "pour des réels : le conjugué de *d* est *d*" },
+    { t: "Son neutre est φ(1) = M(1) : la matrice *I*." }] },
+  red: { serre: 1, ti: "À rédiger sur ta feuille", l: [
+    { t: "(ℂ × ℂ~, T) est un groupe." },
+    { t: "(*a*, *b*) T (*c*, *d*) = (*ad* + *c*, *bd*)" },
     { t: "*bd* ≠ 0, et (0, 1) est dans ℝ × ℝ~" },
-    { t: "(−*a*/*b*, 1/*b*) est dans ℝ × ℝ~", r: "le symétrique de (*a*, *b*), et 1/*b* ≠ 0" }] },
+    { t: "(−*a*/*b*, 1/*b*) est dans ℝ × ℝ~" }] },
 };
 check(Object.values(COPIES).every((k) => k.l.filter((x) => x.q).length <= 1), "une seule ligne attendue par copie");
 /** la place de la ligne attendue : c'est elle, et ce qui la précède, que l'élève voit avant de répondre */
 export const avant = (k) => { const i = COPIES[k].l.findIndex((x) => x.q); return i < 0 ? 1 : i + 1; };
 export const tout = (k) => COPIES[k].l.length;
+
+const nu = (s) => String(s).replace(/[*_^{}~]/g, "").length;
+/** la mise en page d'une copie : k (la taille, au plus 1,3 fois la taille de base), y (la ligne de base de chaque ligne), bas */
+export const dispo = (c) => {
+  const K = COPIES[c], n = K.l.length;
+  const H = K.l.map((l) => (l.m ? 112 : 34) + (l.r ? (l.m ? 42 : 38) : 0)), S = H.reduce((a, b) => a + b, 0);
+  const large = Math.max(...K.l.map((l) => Math.max(l.m ? 620 : nu(l.t) * 17.5, nu(l.r || "") * 14.6)));
+  const k = K.serre ? 1 : Math.max(0.94, Math.min(1.3, 895 / large, (590 - 18 * n) / S));
+  const pas = K.serre ? 18 : Math.max(14, Math.min(44, (590 - S * k) / n));
+  let y = 122; const Y = H.map((h) => { const v = y; y += h * k + pas; return v; });
+  return { k, y: Y, bas: y - pas };
+};

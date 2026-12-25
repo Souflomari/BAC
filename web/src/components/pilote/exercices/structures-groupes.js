@@ -80,7 +80,7 @@ export const EXERCICES = [
   },
   {
     id: "proprietes", titre: "Commutative ? Associative ?", niveau: 1, filieres: ["SM"], capacites: ["maths-sm 2.4.1"],
-    erreurs: ["commutative et associative confondues", "ordre des deux nombres échangé", "parenthèses déplacées", "constante ou coefficient oublié", "un exemple pris pour une preuve"],
+    erreurs: ["commutative et associative confondues", "ordre des deux nombres échangé", "parenthèses déplacées", "constante ou coefficient oublié"],
     gen(h) {
       const genre = h.pick(["k", "x", "c"]), k = h.int(2, 4), a = h.int(1, 4), b = a + h.int(1, 3), c = b + h.int(1, 3);
       const f = { k: (x, y) => k * x + k * y, x: (x, y) => x + k * y, c: (x, y) => x + y + k }[genre];
