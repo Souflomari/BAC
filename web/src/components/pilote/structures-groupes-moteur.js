@@ -513,7 +513,7 @@ const CTL={
   // répéter un geste : changer de geste repart de la position de départ ; un geste fait deux fois compte
   gestes:{html:()=>`<div class="ctl sg-gestes">${[['P',P1],['C',P2],['T',P3]].map(([k,t])=>`<button type="button" class="ctl-btn alt" data-g="${k}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div><p class="ctl-note" id="gfb" aria-live="polite"></p>`,
     init(){const sc=scenes.matelas,L=[...root.querySelectorAll('[data-g]')],fb=$('#gfb');let joue=false;
-      const dire=()=>{const s=ST.serie,n=s.length;fb.innerHTML=ty(ST.gestes.length>=2?'Répété deux fois, un geste revient au départ.':!n?'Le matelas est au départ. Choisis un geste.':n%2?'Refais le même geste. Où arrives-tu ?':'Tu es revenu au départ. Essaie un autre geste.');};
+      const dire=()=>{const s=ST.serie,n=s.length;fb.innerHTML=ty(ST.gestes.length>=2?'Deux fois le même geste : retour au départ.':!n?'Le matelas est au départ. Choisis un geste.':n%2?'Refais le même geste. Où arrives-tu ?':'Tu es revenu au départ. Essaie un autre geste.');};
       const maj=()=>{L.forEach(b=>{b.disabled=joue||(ST.gestes.length<2&&ST.gestes.includes(b.dataset.g));});};
       sc.p.suite=ST.serie;sc.p.u=ST.serie.length;sc.render();dire();maj();
       L.forEach(b=>b.addEventListener('click',()=>{if(joue)return;const g=b.dataset.g;
