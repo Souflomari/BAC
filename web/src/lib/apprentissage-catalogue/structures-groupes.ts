@@ -53,7 +53,7 @@ export const STRUCTURES_GROUPES: CatalogueLecon = {
     "deux-tables": { capacites: HOM, juste: 2, options: [{ t: "P, tourner à plat", e: "sg.meme-nombre" }, { t: "C ou T, basculer", e: "sg.meme-nombre" }, { t: "aucun des trois gestes", e: "aucune" }] },
     "bonne-table": { capacites: HOM, juste: 0, options: [{ t: "−1", e: "aucune" }, { t: "2i", e: "sg.loi-arrivee" }, { t: "−i", e: "aucune" }] },
     renommer: { capacites: HOM, juste: 0, options: [{ t: "X = x − 3", e: "aucune" }, { t: "X = x + 3", e: "aucune" }, { t: "X = 3x", e: "aucune" }] },
-    homomorphisme: { capacites: HOM, juste: 0, options: [{ t: "(X + 3 − 3)(Y + 3 − 3) + 3", e: "aucune" }, { t: "(X + 3)(Y + 3)", e: "sg.loi-arrivee" }, { t: "(X + 3)(Y + 3) + 3", e: "aucune" }] },
+    homomorphisme: { capacites: HOM, juste: 0, options: [{ t: "(X + 3 − 3)(Y + 3 − 3) + 3", e: "aucune" }, { t: "(X + 3)(Y + 3)", e: "sg.loi-arrivee" }, { t: "(X + 3 + 3)(Y + 3 + 3) + 3", e: "inattention" }, { t: "(X + 3)(Y + 3) + 3", e: "aucune" }] },
     image: { capacites: HOM, juste: 0, options: [{ t: "si y ≠ 3, alors y = φ(y − 3), et", e: "aucune" }, { t: "si y ≠ 3, alors y = φ(y + 3), et", e: "sg.antecedent" }, { t: "si φ(X) = 3, alors X = 0, et 0 ∉", e: "sg.image-incluse" }] },
     transport: { capacites: TRA, juste: 0, options: [{ t: "φ(A), avec T, est un groupe", e: "aucune" }, { t: "B, avec T, est un groupe", e: "sg.image-incluse" }, { t: "φ, de A vers B, est une bijectio", e: "aucune" }] },
     conclure: { capacites: TRA, juste: 0, options: [{ t: "(ℝ*, ×) est un groupe commutatif", e: "aucune" }, { t: "φ est une bijection sur son imag", e: "sg.depart-oublie" }, { t: "la loi * est interne à l’arrivée", e: "sg.depart-oublie" }] },
@@ -68,7 +68,7 @@ export const STRUCTURES_GROUPES: CatalogueLecon = {
     "bac-transport": { capacites: TRA, juste: 0, options: [{ t: "φ est un homomorphisme, et φ(ℝ)", e: "aucune" }, { t: "φ est un homomorphisme, et φ(ℝ)", e: "sg.image-incluse" }, { t: "G est stable pour *, et i est da", e: "sg.stable-suffit" }] },
     "seul-stable": { capacites: LOI, juste: 0, options: [{ t: "yy′ ≠ 0", e: "aucune" }, { t: "x′ + xy′ ≠ 0", e: "sg.condition-appartenance" }, { t: "yy′ ≠ 1", e: "sg.condition-appartenance" }] },
     "seul-phi": { capacites: HOM, juste: 0, options: [{ t: "(y − 1) + (x − 1)y", e: "aucune" }, { t: "(x − 1) + (y − 1)", e: "sg.loi-arrivee" }, { t: "(x − 1)(y − 1)", e: "aucune" }] },
-    q1: { capacites: SSG, juste: 0, options: [{ t: "des symétriques ne sont pas dans", e: "aucune" }, { t: "l’addition n’est pas associative", e: "aucune" }, { t: "le neutre de + n’est pas dans ℕ", e: "aucune" }] },
+    q1: { capacites: SSG, juste: 0, options: [{ t: "il manque des symétriques dans ℕ", e: "aucune" }, { t: "l’addition n’est pas associative", e: "aucune" }, { t: "le neutre de + n’est pas dans ℕ", e: "aucune" }] },
   },
   gabarits: {
     "interne": {

@@ -101,7 +101,7 @@ const STEPS=[
     ['P',false,'P change le bout, mais pas la face. C avait déjà changé la face.','Après C puis P, la face a-t-elle changé ? Et le bout ?']]),
     reveal:[{p:{lo:0},d:200},{p:{u:1},d:1300},{p:{u:2},d:1300},{p:{lg:'C puis P = T',lo:1},d:500}],
     apres:{html:'Deux gestes à la suite font encore un geste : on dit qu’on les <b>compose</b>. On note le premier à gauche.'}}},
-{cle:'remplir',beat:2,scene:'tables',d:1,set:{a:'M',b:'',bo:0,vide:'13,23,31,32,33',sel:'13',dg:0,cl:0,lg:'P puis T',lo:1,ti:'La table des gestes',su:'le premier geste à gauche, le second en haut'},ctl:'cases',need:()=>ST.cases>=3,needLabel:'Remplis les trois cases',etats:[{p:{vide:'',sel:'',lg:'chaque case est un geste'}}],sujet:'remplir une table',
+{cle:'remplir',beat:2,scene:'tables',d:1,set:{a:'M',b:'',bo:0,vide:'13,23,31,32,33',sel:'13',dg:0,cl:0,lg:'P puis T',lo:1,ti:'La table des gestes',su:'le premier geste à gauche, le second en haut'},ctl:'cases',need:()=>ST.cases>=3,needLabel:'Remplis les trois cases',etats:[{p:{vide:'',sel:'',lg:'la table est complète'}}],sujet:'remplir une table',
   text:['Voici tous les enchaînements de deux gestes. Le premier geste se lit à gauche, le second en haut.',{t:'Remplis les cases demandées.',fort:true}]},
 {cle:'enigme',beat:2,scene:'tables',d:1,set:{a:'M',b:'',bo:0,vide:'',sel:'',dg:0,cl:0,lg:'',lo:0,ti:'La table des gestes',su:'le premier geste à gauche, le second en haut'},sujet:'un enchaînement de gestes',
   text:['Retour à l’énigme. Prends un enchaînement aussi long que tu veux, par exemple C, P, P, T, C.',{t:'Avec quoi est-il toujours égal ?',fort:true}],
@@ -240,7 +240,7 @@ const STEPS=[
     reveal:[{p:{cl:1},d:900},{p:{lg:'les teintes ne tombent pas aux mêmes places',lo:1},d:600}],
     apres:{html:'Même nombre d’éléments, mais <b>deux groupes différents</b>. Et l’énigme a sa suite : sur le cadran, un seul geste répété montre tout.'}}},
 {cle:'bonne-table',beat:6,scene:'tables',d:1,set:{a:'H',b:'I',bo:0,vide:'',sel:'',dg:0,cl:0,lg:'0 h → 1 ;  1 h → *i* ;  2 h → ? ;  3 h → ?',lo:1,ti:'Renommer les heures',su:'avec les nombres 1, *i*, −1, −*i* et la multiplication'},sujet:'renommer sans changer la table',
-  text:[`Les nombres 1, ${I}, −1, −${I}, avec ×, forment un groupe. On veut renommer les heures sans abîmer la table : 0 h devient 1, et 1 h devient ${I}.`,{t:'Alors 2 h devient…',fort:true}],
+  text:[`Les nombres 1, ${I}, −1, −${I}, avec ×, forment un groupe. On veut renommer les heures sans abîmer la table : 0 h devient 1, et 1 h devient ${I}.`,{t:'Alors 2 h devient…',fort:true}],
   pari:{...VF([
     ['−1',true,`Oui : 2 h = 1 h + 1 h, donc son nouveau nom est ${NW(`${I} × ${I} = −1`)}.`],
     [`2${I}`,false,`Tu as gardé l’addition. À l’arrivée, la loi est × : ${NW(`${I} × ${I}`)}, pas ${NW(`${I} + ${I}`)}.`,'2 h = 1 h + 1 h. À l’arrivée, on ne fait plus + : quelle est la loi ?'],
@@ -260,6 +260,7 @@ const STEPS=[
   pari:{...VF([
     [NW(`(${GX} + 3 − 3)(${GY} + 3 − 3) + 3`),true,`Oui : on applique la loi * à ${NW(`${GX} + 3`)} et ${NW(`${GY} + 3`)}. Il reste ${NW(`${GX}${GY} + 3`)}.`],
     [NW(`(${GX} + 3)(${GY} + 3)`),false,`Tu as multiplié. La loi d’arrivée est *, avec sa propre formule.`,`Écris ${NW(`${X} * ${Y} = (${X} − 3)(${Y} − 3) + 3`)}, puis remplace ${X} et ${Y}.`],
+    [NW(`(${GX} + 3 + 3)(${GY} + 3 + 3) + 3`),false,`La loi * retranche 3 dans chaque facteur : ${NW(`${X} * ${Y} = (${X} − 3)(${Y} − 3) + 3`)}.`,`Écris ${NW(`${X} * ${Y} = (${X} − 3)(${Y} − 3) + 3`)}, puis remplace ${X} et ${Y}.`],
     [NW(`(${GX} + 3)(${GY} + 3) + 3`),false,`Tu as oublié de retrancher 3 dans chaque facteur de la loi *.`,`Écris ${NW(`${X} * ${Y} = (${X} − 3)(${Y} − 3) + 3`)}, puis remplace ${X} et ${Y}.`]]),
     reveal:FINI('homo'),
     apres:{html:`Le modèle, au bac : pars de ${NW(`φ(${GX}) * φ(${GY})`)}, applique <b>la loi d’arrivée</b>, et retrouve ${NW(`φ(${GX} × ${GY})`)}.`}}},
@@ -300,7 +301,7 @@ const STEPS=[
 
 /* ===== 7. au bac : 2024, rattrapage ===== */
 {cle:'bac-commut',beat:7,scene:'copie',d:1,cadreToile:CADRE('b1'),set:CO('b1'),ctl:'calc',etats:[{p:{n:3,rv:1}}],sujet:'réfuter la commutativité',
-  text:['Sciences mathématiques, 2024, session de rattrapage, exercice 4 (3,5 points). Le premier geste : remplacer dans la loi, lettre par lettre.',{t:`Ici, ${X}′ et ${Y}′ sont les coordonnées du second nombre. Calcule ${NW(`2${I} * 1`)}.`,fort:true}],html:()=>e24('1')},
+  text:['Sciences mathématiques, 2024, session de rattrapage, exercice 4 (3,5 points).',{t:`Ici, ${X}′ et ${Y}′ sont les coordonnées du second nombre. Remplace dans la loi et calcule ${NW(`2${I} * 1`)}.`,fort:true}],html:()=>e24('1')},
 {cle:'bac-assoc',beat:7,scene:'copie',d:1,set:CO('b2'),sujet:'une associativité, ligne à ligne',
   text:[`On prend trois nombres quelconques, avec des lettres. Le premier membre est écrit : la partie réelle de ${NW(`(${Z} * ${Z}′) * ${Z}″`)}.`],html:()=>e24('2'),
   pari:{label:`La partie réelle de ${NW(`${Z} * (${Z}′ * ${Z}″)`)} ?`,...VF([
@@ -319,7 +320,7 @@ const STEPS=[
     apres:{html:'Un raisonnement par l’absurde, en trois lignes. L’outil est la simplification.'}}},
 {cle:'bac-neutre',beat:7,scene:'copie',d:1,set:CO('b4'),sujet:'le neutre d’une loi du bac',
   text:[`On enlève les réels : dans ${NW('<i>E</i>')}, ${Y} n’est jamais nul. La stabilité et l’associativité sont écrites.`],html:()=>e24('4'),
-  pari:{label:`Quel est le neutre de (<i>E</i>, *) ?`,...VF([
+  pari:{label:`Quel est le neutre de (<i>E</i>, *) ?`,...VF([
     ['1',false,`1 n’est pas dans <i>E</i>, et ${NW(`${Z} * 1`)} n’est pas ${Z}. C’est le neutre de ×.`,`La partie imaginaire du résultat est ${NW(`${Y}${Y}′`)}. Que faut-il pour ${Y}′ ?`],
     [I,true,`Oui : avec ${NW(`${X}′ = 0`)} et ${NW(`${Y}′ = 1`)}, on trouve ${NW(`${Z} * ${I} = ${Z}`)}, et de même ${NW(`${I} * ${Z} = ${Z}`)}.`],
     [`−${I}`,false,`Avec ${NW(`${X}′ = 0`)} et ${NW(`${Y}′ = −1`)}, on trouve ${NW(`${Z} * (−${I}) = −${Z}`)} : les deux parties ont changé de signe.`,`La partie imaginaire du résultat est ${NW(`${Y}${Y}′`)}. Elle doit rester égale à ${Y} : que vaut ${Y}′ ?`]]),
@@ -340,7 +341,7 @@ const STEPS=[
     [`${NW(`${Z}′ * ${Z} = ${I}`)}, car * est commutative`,false,`Elle ne l’est pas : 1 * 2${I} et 2${I} * 1 sont différents. Il faut refaire le calcul.`,'Que dit la question 1-b) sur cette loi ?'],
     [`${NW(`${Z}′ * ${Z} = ${I}`)}, car les parenthèses se déplacent`,false,`Déplacer des parenthèses n’échange pas ${Z} et ${Z}′.`,`Quelle propriété échange ${Z} et ${Z}′ ? L’a-t-on ici ?`]]),
     reveal:FINI('b6'),
-    apres:{html:'Loi interne, associative, neutre, symétriques : (<i>E</i>, *) est un groupe.'}}},
+    apres:{html:'Loi interne, associative, neutre, symétriques : <span class="nw">(<i>E</i>, *)</span> est un groupe.'}}},
 {cle:'bac-contre-exemple',beat:7,scene:'copie',d:1,set:CO('b7'),sujet:'un contre-exemple dans l’ensemble',
   text:['« …un groupe <b>non commutatif</b> » : il reste ces deux mots, et ils se prouvent.',{t:'Quel couple choisis-tu ?',fort:true}],
   pari:{...VF([
@@ -351,7 +352,7 @@ const STEPS=[
     apres:{html:'Un contre-exemple se prend <b>dans l’ensemble de la question</b>. Celui de la question 1 ne sert plus ici.'}}},
 {cle:'bac-sous-groupe',beat:7,scene:'copie',d:1,set:CO('b8'),sujet:'un sous-groupe au bac',
   text:[`Le critère du sous-groupe. On écrit <i>ti</i> pour le second élément : ${Y}′ désignait déjà autre chose.`],html:()=>e24('5'),
-  pari:{label:`${NW(`${Y}${I} * (1/<i>t</i>)${I} = (${Y}/<i>t</i>)${I}`)}. Que faut-il encore dire ?`,...VF([
+  pari:{label:`${NW(`${Y}${I} * (1/<i>t</i>)${I} = (${Y}/<i>t</i>)${I}`)}. Que faut-il encore dire ?`,...VF([
     [NW(`${Y}/<i>t</i> ≠ 0`),true,`Oui : c’est la condition qui définit <i>F</i>. Elle vient de ${NW(`${Y} ≠ 0`)}.`],
     [NW(`${Y}/<i>t</i> > 0`),false,`<i>F</i> demande un réel non nul, pas un réel positif : −2${I} est dans <i>F</i>.`,'Relis la définition de <i>F</i> dans l’énoncé.'],
     [NW(`${Y}/<i>t</i> ≠ 1`),false,`Le quotient peut valoir 1 : on trouve alors ${I}, le neutre, qui est dans <i>F</i>.`,'Relis la définition de <i>F</i> dans l’énoncé.']]),
@@ -359,7 +360,7 @@ const STEPS=[
     apres:{html:'Le calcul seul ne suffit pas : <b>la condition d’appartenance</b> est la fin de la ligne.'}}},
 {cle:'bac-transport',beat:7,scene:'copie',d:1,set:CO('b9'),sujet:'transporter au bac',
   text:['« En déduire », encore : on transporte la structure de (ℝ, +).'],html:()=>e24('6'),
-  pari:{label:`Que doit-on avoir prouvé avant le « donc » ?`,...VF([
+  pari:{label:`Que doit-on avoir prouvé avant le « donc » ?`,...VF([
     ['φ est un homomorphisme, et φ(ℝ) = <i>G</i>',true,'Oui : ce sont les questions a) et b) du sujet. Avec le groupe (ℝ, +), cela fait trois faits.'],
     ['φ est un homomorphisme, et φ(ℝ) ⊂ <i>G</i>',false,`L’inclusion ne suffit pas : <i>G</i> pourrait contenir des éléments que φ n’atteint pas.`,'C’est φ(ℝ) qui est un groupe. Quel lien faut-il avec <i>G</i> ?'],
     [`<i>G</i> est stable pour *, et ${I} est dans <i>G</i>`,false,`Il manquerait les symétriques. Et la phrase « en déduire » demande de passer par φ.`,'« En déduire » : quelle application l’énoncé vient-il de donner ?']]),
@@ -400,12 +401,12 @@ const STEPS=[
 {cle:'q1',beat:9,scene:'quiz',set:{rv:0},sujet:'une partie stable prise pour un sous-groupe',
   text:['Une copie : « ℕ est stable pour + et contient 0, donc ℕ est un sous-groupe de (ℤ, +). »',{t:'Son erreur ?',fort:true}],
   verifie:{...VF([
-    ['des symétriques ne sont pas dans ℕ',true,'Oui : le symétrique de 1 est −1, et il n’est pas dans ℕ. Stable et avec un neutre, cela ne fait pas un sous-groupe.'],
+    ['il manque des symétriques dans ℕ',true,'Oui : le symétrique de 1 est −1, et il n’est pas dans ℕ. Stable et avec un neutre, cela ne fait pas un sous-groupe.'],
     ['l’addition n’est pas associative dans ℕ',false,'Elle l’est : ℕ hérite de l’associativité de ℤ.','Neutre, stabilité, symétriques : lequel la copie n’a-t-elle pas vérifié ?'],
     ['le neutre de + n’est pas dans ℕ',false,'0 est dans ℕ, et la copie le dit.','Neutre, stabilité, symétriques : lequel la copie n’a-t-elle pas vérifié ?']]),
     reveal:[{p:{rv:1},d:1100}]}},
 {cle:'fin',beat:9,scene:'end',set:{n:0},seq:[1,2,3,4,5].map(n=>({p:{n},d:500,w:150})),
-  text:['Devant une loi au bac, commence toujours pareil : quelle est la formule, et reste-t-on dans l’ensemble ? Écris-le avec des lettres.','La suite : les exercices.'],html:()=>profileHTML()}
+  text:['Devant une loi au bac, commence toujours de la même façon : quelle est la formule, et reste-t-on dans l’ensemble ? Écris-le avec des lettres.','La suite : les exercices.'],html:()=>profileHTML()}
 ];
 
 /* ---------- les énoncés cités, mot pour mot ---------- */
@@ -421,7 +422,7 @@ function e24(q){
     2:[...loi,'<b>2-</b> (0,5) Montrer que la loi * est associative.'],
     3:[`<b>3-a)</b> (0,25) Vérifier que : ${Mn('1*(1+2i)=2','1 * (1 + 2<i>i</i>) = 2')}`,'<b>b)</b> (0,25) En déduire que (ℂ, *) n’est pas un groupe.'],
     4:[`<b>4-</b> Soit <i>E</i> le sous-ensemble de ℂ défini par ${Mn(String.raw`E=\{x+yi\ /\ x\in\mathbb{R}\ \text{et}\ y\in\mathbb{R}^*\}`,'<i>E</i> = {<i>x</i> + <i>yi</i> / <i>x</i> ∈ ℝ et <i>y</i> ∈ ℝ*}')}`,'<b>a)</b> (0,25) Montrer que <i>E</i> est stable dans (ℂ, *)','<b>b)</b> (0,5) Montrer que (<i>E</i>, *) est un groupe non commutatif.'],
-    5:[...E,'<b>1-</b> (0,5) Montrer que <i>F</i> est un sous-groupe de (<i>E</i>, *)'],
+    5:[...E,`<b>1-</b> (0,5) Montrer que <i>F</i> est un sous-groupe de ${NW(`(<i>E</i>, *)`)}`],
     6:[`<b>2-</b> On considère l’application φ définie de ℝ vers ℂ par : ${Mn(String.raw`(\forall x\in\mathbb{R})\enspace;\ \varphi(x)=x+i`,'(∀<i>x</i> ∈ ℝ) ; φ(<i>x</i>) = <i>x</i> + <i>i</i>')}`,'[…]','<b>c)</b> (0,25) En déduire que (<i>G</i>, *) est un groupe commutatif.']};
   return bloc(L[q]);
 }
@@ -498,7 +499,7 @@ const CALC={
   matrices:{nom:'la case',ex:'7',val:[11],p:{n:2},bon:`Première ligne (1 ; 2), seconde colonne (3 ; 4) : ${NW('1 × 3 + 2 × 4')} = <b>11</b>.`,
     pieges:[[5,'Tu as ajouté les deux cases du haut à droite. Ici, on multiplie : une ligne avec une colonne.'],[6,'Tu as multiplié les deux cases du haut à droite. On prend la ligne et la colonne entières.'],[3,`Il manque un terme : ${NW('1 × 3')}, puis ${NW('2 × 4')}.`],[8,`Il manque un terme : ${NW('1 × 3')}, puis ${NW('2 × 4')}.`]],
     sinon:'Première ligne : 1 et 2. Seconde colonne : 3 et 4. Multiplie deux à deux, puis ajoute.'},
-  'seul-neutre':{cases:1,ex:'2',val:[1,0,0,1],p:{n:4},bon:`${NW('φ(1) = M(1)')} : c’est <b>la matrice <i>I</i></b>. Le neutre de départ est 1, celui de ×.`,
+  'seul-neutre':{cases:1,ex:'2',val:[1,0,0,1],p:{n:4},bon:`${NW('φ(1) = M(1)')} : la première ligne est <b>1 ; 0</b>, la seconde est <b>0 ; 1</b>. Le neutre de départ est 1, celui de ×.`,
     pieges:[[[1,-1,0,0],'C’est M(0). Mais 0 n’est pas dans ℝ*, et le neutre de × est 1.'],[[0,0,0,0],'La matrice nulle est le neutre de +. Ici, la loi est ×.'],[[1,1,1,1],`Prends l’image du neutre : remplace ${X} par 1 dans ${NW(`M(${X})`)}.`]],
     sinon:`Le neutre est φ(1). Remplace ${X} par 1 dans les quatre cases de ${NW(`M(${X})`)}.`}
 };
@@ -512,7 +513,7 @@ const CTL={
   // répéter un geste : changer de geste repart de la position de départ ; un geste fait deux fois compte
   gestes:{html:()=>`<div class="ctl sg-gestes">${[['P',P1],['C',P2],['T',P3]].map(([k,t])=>`<button type="button" class="ctl-btn alt" data-g="${k}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div><p class="ctl-note" id="gfb" aria-live="polite"></p>`,
     init(){const sc=scenes.matelas,L=[...root.querySelectorAll('[data-g]')],fb=$('#gfb');let joue=false;
-      const dire=()=>{const s=ST.serie,n=s.length;fb.innerHTML=ty(ST.gestes.length>=2?'Deux gestes, répétés : chacun revient au départ après deux fois. Continue, ou passe à la suite.':!n?'Le matelas est au départ. Choisis un geste.':n%2?'Refais le même geste. Où arrives-tu ?':'Tu es revenu au départ. Essaie un autre geste.');};
+      const dire=()=>{const s=ST.serie,n=s.length;fb.innerHTML=ty(ST.gestes.length>=2?'Répété deux fois, un geste revient au départ.':!n?'Le matelas est au départ. Choisis un geste.':n%2?'Refais le même geste. Où arrives-tu ?':'Tu es revenu au départ. Essaie un autre geste.');};
       const maj=()=>{L.forEach(b=>{b.disabled=joue||(ST.gestes.length<2&&ST.gestes.includes(b.dataset.g));});};
       sc.p.suite=ST.serie;sc.p.u=ST.serie.length;sc.render();dire();maj();
       L.forEach(b=>b.addEventListener('click',()=>{if(joue)return;const g=b.dataset.g;
@@ -524,7 +525,7 @@ const CTL={
   // remplir trois cases : un mauvais choix s'éteint jusqu'à la bonne réponse
   cases:{html:()=>`<div class="ctl sg-cases">${T.GESTES.map(k=>`<button type="button" class="ctl-btn alt" data-c="${k}" aria-label="Le geste ${k}">${k}</button>`).join('')}</div><p class="ctl-note" id="rfb" aria-live="polite"></p>`,
     init(){const sc=scenes.tables,L=[...root.querySelectorAll('[data-c]')],fb=$('#rfb');
-      const pose=()=>{const n=ST.cases,c=CASES[n],lg=c?c[2]:'chaque case est un geste';Object.assign(sc.p,{vide:vide(n),sel:c?c[0]:'',lg,lo:1});sc.render();L.forEach(b=>{b.disabled=!c;});};
+      const pose=()=>{const n=ST.cases,c=CASES[n],lg=c?c[2]:'la table est complète';Object.assign(sc.p,{vide:vide(n),sel:c?c[0]:'',lg,lo:1});sc.render();L.forEach(b=>{b.disabled=!c;});};
       const dit=n=>{const c=CASES[n-1];return c?`${c[2]} = <b>${c[1]}</b> : ${c[3]}.`:'';};
       pose();fb.innerHTML=ty(ST.cases?dit(ST.cases):'Première case : P, puis T. Suis la face et le bout.');
       L.forEach(b=>b.addEventListener('click',()=>{const c=CASES[ST.cases];if(!c)return;
@@ -542,7 +543,7 @@ const CTL={
       const plein=()=>L.every(x=>x.value.trim());
       L.forEach(x=>x.addEventListener('input',()=>{ok.disabled=!plein();}));
       const tester=()=>{const v=L.map(x=>lireNombre(x.value.replace(/\s*h(eures?)?\s*$/i,'')));
-        if(!v.every(Number.isFinite)){fb.innerHTML=ty(`Écris un nombre, par exemple ${C.ex}.`);ctx.voir(fb);return;}
+        if(!v.every(Number.isFinite)){fb.innerHTML=ty(`Écris un nombre réel, par exemple ${C.ex}.`);ctx.voir(fb);return;}
         if(juste(v,C.val)){c.ok=true;c.val=L.map(x=>x.value);ctx.memoriser();fb.innerHTML=`Oui. ${bon()}`;fini(true);$('#next').focus();}
         else{c.essais++;ctx.memoriser();const p=C.pieges.find(([x])=>juste(v,[].concat(x)));fb.innerHTML=ctx.html(`<b>Pas tout à fait.</b> ${p?p[1]:C.sinon}`);}
         ctx.voir(fb);};

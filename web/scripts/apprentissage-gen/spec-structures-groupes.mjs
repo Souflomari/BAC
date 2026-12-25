@@ -31,7 +31,7 @@ export default {
     "deux-tables": ["HOM", "sg.meme-nombre", "sg.meme-nombre", "-"],
     "bonne-table": ["HOM", "-", "sg.loi-arrivee", "aucune"],
     renommer: ["HOM", "-", "aucune", "aucune"],
-    homomorphisme: ["HOM", "-", "sg.loi-arrivee", "aucune"],
+    homomorphisme: ["HOM", "-", "sg.loi-arrivee", "inattention", "aucune"],
     image: ["HOM", "-", "sg.antecedent", "sg.image-incluse"],
     transport: ["TRA", "-", "sg.image-incluse", "aucune"],
     conclure: ["TRA", "-", "sg.depart-oublie", "sg.depart-oublie"],

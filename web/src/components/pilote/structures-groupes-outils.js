@@ -249,7 +249,7 @@ export const COPIES = {
     { q: 1, t: "*z*′ * *z* = *i*", r: `partie réelle : −${mx}/${my}^{6} × ${my} + (1/${my})^{5} × ${mx} = 0` },
     { t: `Partie imaginaire : (1/${my}) × ${my} = 1`, r: "(*E*, *) est un groupe" }] },
   b7: { ti: "Non commutatif", l: [
-    { t: "(*E*, *) est un groupe.", r: "reste à trouver deux éléments de *E*" },
+    { t: "(*E*, *) est un groupe.", r: "reste à prouver : non commutatif" },
     { t: "(1 + *i*) * 2*i* = 2 + 2*i*" },
     { t: "2*i* * (1 + *i*) = 32 + 2*i*", r: "les deux nombres sont dans *E*" },
     { t: "Donc (*E*, *) est un groupe non commutatif." }] },
@@ -262,8 +262,8 @@ export const COPIES = {
   b9: { ti: "2024, rattrapage : partie II, 2", l: [
     { t: "(ℝ, +) est un groupe commutatif." },
     { q: 1, t: "φ est un homomorphisme, et φ(ℝ) = *G*.", r: "φ(ℝ) = {*x* + *i* / *x* ∈ ℝ} = *G*, par définition" },
-    { t: "Donc (*G*, *) est un groupe commutatif.", r: "son neutre est φ(0) = *i*" },
-    { t: "(*x* + *i*) * (*t* + *i*) = (*x* + *t*) + *i*", r: "la preuve de b) : φ(*x*) * φ(*t*) = φ(*x* + *t*)" }] },
+    { t: "(*x* + *i*) * (*t* + *i*) = (*x* + *t*) + *i*", r: "la preuve de b) : φ(*x*) * φ(*t*) = φ(*x* + *t*)" },
+    { t: "Donc (*G*, *) est un groupe commutatif.", r: "son neutre est φ(0) = *i*" }] },
   mat: { ti: "Le produit de deux matrices", l: [
     { m: [["1", "2", "0", "1"], "×", ["1", "3", "0", "4"], "=", ["1", "?|11", "0", "4"]], r: "la case du haut, à droite" },
     { t: "1 × 3 + 2 × 4 = 11", r: "la première ligne, puis la seconde colonne" }] },
@@ -280,7 +280,7 @@ export const COPIES = {
     { t: "(ℝ~, ×) est un groupe commutatif." },
     { t: "φ est un homomorphisme, et φ(ℝ~) = *F*." },
     { t: "Donc (*F*, ×) est un groupe commutatif." },
-    { t: "Son neutre est φ(1) = M(1) : la matrice *I*." }] },
+    { t: "Son neutre est φ(1) = M(1) : (1 ; 0) puis (0 ; 1)." }] },
   red: { serre: 1, ti: "À rédiger sur ta feuille", l: [
     { t: "(ℂ × ℂ~, T) est un groupe." },
     { t: "(*a*, *b*) T (*c*, *d*) = (*ad* + *c*, *bd*)" },

@@ -105,7 +105,7 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 24 | `deux-tables` | Q | 1 h, répétée, montre les quatre heures. Quel geste du matelas peut s'appeler 1 h ? | aucun des trois | P, tourner à plat (C7) ; C ou T, basculer (C7) |
 | 25 | `bonne-table` | Q | {1, i, −1, −i} : 1 h devient i. Que devient 2 h ? | −1 | 2i (C8) ; −i |
 | 26 | `renommer` | Q | Quel nom X donner à x pour que * devienne × ? | X = x − 3 | x + 3 ; 3x |
-| 27 | `homomorphisme` | Q | φ(X) = X + 3 : que vaut φ(X) * φ(Y) ? | (X + 3 − 3)(Y + 3 − 3) + 3 | (X + 3)(Y + 3) (C8) ; (X + 3)(Y + 3) + 3 |
+| 27 | `homomorphisme` | Q | φ(X) = X + 3 : que vaut φ(X) * φ(Y) ? | (X + 3 − 3)(Y + 3 − 3) + 3 | (X + 3)(Y + 3) (C8) ; (X + 3)(Y + 3) + 3 ; (X + 3 + 3)(Y + 3 + 3) + 3 |
 | 28 | `image` | Q | φ(ℝ*) = ℝ − {3} : un sens est fait. L'autre ? | y ≠ 3 : y = φ(y − 3), et y − 3 ≠ 0 | y = φ(y + 3) ; « si φ(X) = 3, alors X = 0 » (le même sens) |
 | 29 | `image-symetrique` | S | 1 = φ(−2) : le symétrique de 1 pour * ? | 5/2 | 1 (C9) ; −1/2 (C9) |
 | 30 | `transport` | Q | φ : homomorphisme du groupe (A, ⊥) vers (B, T). Que peut-on affirmer ? | φ(A) est un groupe pour T | B est un groupe (C7) ; φ est bijective (C7) |
@@ -128,7 +128,7 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 45 | `seul-neutre` | S | Les quatre cases du neutre de F | 1, 0, 0, 1 | M(0) (C4) ; quatre fois 1 |
 | 46 | `bac-redige` | R | 2024 normale, ex. 4, 5-a) et 5-b), 1 point | | |
 | | **9. Bilan** | | | | |
-| 47 | `q1` | Q | Une copie : « ℕ est stable pour + et contient 0, donc ℕ est un sous-groupe de (ℤ, +). » | des symétriques ne sont pas dans ℕ | + n'y est pas associative ; le neutre n'y est pas |
+| 47 | `q1` | Q | Une copie : « ℕ est stable pour + et contient 0, donc ℕ est un sous-groupe de (ℤ, +). » | il manque des symétriques dans ℕ | + n'y est pas associative ; le neutre n'y est pas |
 | 48 | `fin` | | | | |
 
 **Saisies** : 12, 14, 23, 29, 33, 42, 45. Une erreur connue est nommée, une autre renvoie au premier geste ; « Voir le calcul » reste offert.

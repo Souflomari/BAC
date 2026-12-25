@@ -39,7 +39,7 @@ scene("matelas", {
     this.m = dessin(g, 480, 230, 3);
     this.L = tx(g, 500, 492, "", 34, "s-ink sg-f", "middle");
     this.mg = E("g", {}, g);
-    tx(this.mg, 500, 540, "les positions déjà vues", 28.4, "s-dim", "middle");
+    tx(this.mg, 500, 540, "les positions vues avec ce geste", 28.4, "s-dim", "middle");
     this.pos = [[0, 0], [0, 1], [1, 0], [1, 1]].map(([f, t], i) => {
       const G = E("g", { transform: `translate(${185 + i * 210} 620)` }, this.mg), k = dessin(G, 170, 84, 2);
       k.face(f); if (t) k.G.setAttribute("transform", "rotate(180)");
@@ -55,7 +55,9 @@ scene("matelas", {
     const [f, t] = this.apres(i), a = Math.PI * u01(v), k = Math.cos(a), moitie = v > 0.5;
     const tour = gs === "P" ? 180 * v : 0, sx = gs === "T" ? k : 1, sy = gs === "C" ? Math.max(0.02, Math.abs(k)) : 1;
     const sxx = Math.abs(sx) < 0.02 ? 0.02 : sx;
-    this.m.G.setAttribute("transform", `translate(500 295) rotate(${f1((t ? 180 : 0) + tour)}) scale(${sxx.toFixed(3)} ${sy.toFixed(3)})`);
+    // en tournant à plat, le matelas (480 × 230) se dresse : on le réduit pour qu’il reste entre le titre et la rangée du bas
+    const r = (tour * Math.PI) / 180, z = Math.min(1, 330 / (480 * Math.abs(Math.sin(r)) + 230 * Math.abs(Math.cos(r))));
+    this.m.G.setAttribute("transform", `translate(500 295) rotate(${f1((t ? 180 : 0) + tour)}) scale(${(sxx * z).toFixed(3)} ${(sy * z).toFixed(3)})`);
     this.m.face(moitie && (gs === "C" || gs === "T") ? 1 - f : f);
     setFx(this.L, p.lg); show(this.L, p.lo);
     show(this.mg, p.mini);
