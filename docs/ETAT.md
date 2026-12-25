@@ -33,6 +33,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   chapitre. L'énigme (`EnigmeAccueil.tsx`) se joue au pouce : prédire, puis tenir le bouton et voir partir les atomes.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
+  **Mise en production fixée au 30 décembre par le propriétaire** (25 décembre) : [la séance, pas à pas](ouverture-30-decembre.md).
 - **L'audit du 25 décembre** ([neuf domaines, seuils fixés avant de mesurer](audits/2026-12-25-audit-complet.md)) : réponses justes
   (0 clé fausse sur 153 tirées au sort). Corrigé le jour même : les étapes et les résultats des corrigés d'épreuves (1 132 questions)
   s'affichent, avec un lien vers les chapitres cités ; les comptes sont fermés dans le code (`COMPTES_OUVERTS`, `lib/auth/mode.ts`), quel
@@ -51,6 +52,11 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   [immunite-reponse](refonte/specs/immunite-reponse.md), [immunite-aides](refonte/specs/immunite-aides.md), [geologie-chaines](refonte/specs/geologie-chaines.md),
   [geologie-subduction](refonte/specs/geologie-subduction.md) et [geologie-granites](refonte/specs/geologie-granites.md) (géologie : SVT et PC). Avant `geologie-granites`,
   transcrire PC 2025 R, seul exercice lu sur le granite intrusif ; avant `immunite-aides`, SVT 2023 N et 2025 R.
+- **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
+  ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). En cours : chute-verticale, esterification ; ensuite
+  satellites et electrolyse si les deux premières sont bonnes. Une leçon jugée : sa PR relue, comme celle d'une séance fille.
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : 15 leçons l'ont ; les 41 autres sont
+  réparties entre six séances filles, branches `claude/reponses-ecrites-*`.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 
 ## En cours
@@ -124,7 +130,8 @@ Restes connus :
 
 La fusion de la PR 2 serait un déploiement **et** apporterait les migrations 048 à 051, que la production n'a jamais
 reçues. Avant : séance supervisée de synchronisation (règle 7, `docs/pipeline/production-sync-session.md`),
-`scripts/branch-test.ps1` vert contre staging, décision du propriétaire.
+`scripts/branch-test.ps1` vert contre staging, décision du propriétaire. L'ouverture sans compte n'a pas besoin de cette fusion :
+[deux façons d'ouvrir](ouverture-30-decembre.md).
 
 ## Décisions attendues du propriétaire
 
