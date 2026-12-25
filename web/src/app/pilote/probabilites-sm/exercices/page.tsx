@@ -37,7 +37,7 @@ export default function ExercicesProbabilitesSmPage() {
         <ExercicesPilote
           nom="probabilites-sm"
           matiere="Maths · 2ᵉ Bac"
-          titre="Probabilités : compléments SM"
+          titre="Probabilités : compléments SM"
           libelles={libellesLisibles(ids)}
           lecon="/pilote/probabilites-sm"
         />
