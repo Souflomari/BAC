@@ -6,7 +6,8 @@
  * les fichiers communs ne sont gardés qu'une fois. Un lot ne compte que lorsque sa FICHE est écrite, en dernier :
  * une copie est entière ou n'existe pas.
  *
- *   - Avec du réseau, la page vient TOUJOURS du réseau ; la copie ne sert que s'il manque, se tait DELAI ms, ou rend 5xx.
+ *   - Avec du réseau, la page vient du réseau ; la copie ne sert que s'il manque, se tait DELAI ms, ou rend 5xx. Une
+ *     réponse arrivée trop tard met la copie à jour pour la fois suivante.
  *   - Une page n'est gardée que quand l'élève l'ouvre (message « garder » de components/ui/HorsLigne.tsx).
  *   - La navigation interne de Next (RSC) n'est jamais gardée : sans réseau elle échoue, Next recharge alors la page
  *     entière, qui vient de sa copie. C'est ce qui empêche une page d'une construction de recevoir les données d'une autre.
@@ -19,6 +20,9 @@ const PAGES_MAX = 30;
 const OCTETS_MAX = 40 * 1024 * 1024;
 const PAGE_OCTETS_MAX = 12 * 1024 * 1024;
 const DELAI = 8000;
+const DELAI_FICHIER = 60000;
+/** Une page déjà affichée peut encore demander un fichier de sa construction : on les garde une heure après son remplacement. */
+const SURSIS = 60 * 60 * 1000;
 /** Rempli par la route : les couleurs des deux thèmes, prises dans lib/tokens.ts. */
 const COULEURS = "__COULEURS__";
 
@@ -62,69 +66,115 @@ async function oublier(fiche) {
   await c.delete(fiche.copie);
 }
 
+/** Un lot est entier si sa copie et tous les fichiers réclamés par le HTML sont là (les annexes ne comptent pas). */
+async function estEntier(fiche) {
+  const [copies, cache] = [await caches.open(COPIES), await caches.open(FICHIERS)];
+  if (!(await copies.match(fiche.copie))) return false;
+  const la = await Promise.all(fiche.fichiers.slice(0, fiche.requis).map(([u]) => cache.match(u)));
+  return la.every(Boolean);
+}
+
+// « Effacer mes données » change de génération : le travail en cours s'arrête et n'écrit plus rien.
+let generation = 0;
+let coupeur = new AbortController();
+const estPlein = (e) => !!e && e.name === "QuotaExceededError";
+
+/** Demande au réseau, corps compris, en un temps borné : une file bloquée ne garderait plus rien. */
+async function demander(url, options, lire) {
+  const minuteur = new AbortController();
+  const arreter = () => minuteur.abort();
+  const t = setTimeout(arreter, DELAI_FICHIER);
+  const global = coupeur.signal;
+  global.addEventListener("abort", arreter);
+  try {
+    const r = await fetch(url, { ...options, signal: minuteur.signal });
+    return { r, corps: await r[lire]() };
+  } finally {
+    clearTimeout(t);
+    global.removeEventListener("abort", arreter);
+  }
+}
+
 /** Met un fichier nommé par son contenu dans le cache s'il n'y est pas ; rend sa taille. Lève si on ne peut pas l'avoir. */
 async function prendreFichier(cache, url) {
   const deja = await cache.match(url);
   if (deja) return Number(deja.headers.get("x-octets")) || 0;
   // La page vient de le charger : il sort en général du cache HTTP du navigateur, sans rien coûter au forfait.
-  const r = await fetch(url);
+  const { r, corps } = await demander(url, {}, "blob");
   const type = r.headers.get("content-type") || "";
   if (r.status !== 200 || r.redirected || /text\/html/.test(type)) throw new Error(`fichier refusé : ${url}`);
-  const corps = await r.blob();
   await cache.put(url, new Response(corps, { headers: { "content-type": type, "x-octets": String(corps.size) } }));
   return corps.size;
 }
+/** Les annexes (polices, fichiers d'une étape) : on fait au mieux, la page s'ouvre sans elles. */
+async function prendreAnnexes(cache, urls, tailles) {
+  for (const u of urls) {
+    if (tailles.has(u)) continue;
+    try { tailles.set(u, await prendreFichier(cache, u)); } catch (e) { if (estPlein(e)) throw e; }
+  }
+}
 
+/** Next coupe ses données en plusieurs scripts, parfois AU MILIEU d'un nom de fichier : on recolle avant de chercher. */
+const recoller = (html) => html.replace(/"\]\)<\/script><script>self\.__next_f\.push\(\[1,"/g, "");
 /** Les fichiers que le HTML réclame. Le polyfill « nomodule » n'est jamais chargé par un navigateur qui a un service worker. */
 function fichiersDuHtml(html) {
   const vus = new Set();
-  for (const m of html.matchAll(/static\/(?:chunks|css|media)\/[^"'\\\s<>)]+/g)) {
+  for (const m of recoller(html).matchAll(/static\/(?:chunks|css|media)\/[^"'\\\s<>)]+/g)) {
     if (!m[0].includes("/polyfills-")) vus.add(new URL("/_next/" + m[0], self.location.origin).href);
   }
   return [...vus];
 }
-const constructionDuHtml = (html) => (html.match(/\\?"buildId\\?":\\?"([^"\\]+)/) || [])[1] || "";
+const constructionDuHtml = (html) => (recoller(html).match(/\\?"buildId\\?":\\?"([^"\\]+)/) || [])[1] || "";
 
 /** Une seule écriture à la fois : deux pages ouvertes ensemble ne se marchent pas dessus. */
 let file = Promise.resolve();
 const aLaSuite = (travail) => (file = file.then(travail).catch(() => {}));
 
-async function garder({ chemin, construction, fichiers }) {
+/**
+ * `adresse` : celle que la page a vraiment demandée (avec `?…`), pour la retrouver dans le cache HTTP.
+ * `html` : une réponse arrivée trop tard pour être affichée (voir ouvrirPage), déjà en main.
+ */
+async function garder({ chemin, adresse, construction, fichiers, economie, html }) {
+  const mienne = generation;
+  const verifier = () => { if (mienne !== generation) throw new Error("effacé entre-temps"); };
   const avant = await lireFiche(chemin);
   const cache = await caches.open(FICHIERS);
   const annexes = (fichiers || []).filter((u) => typeof u === "string" && u.startsWith(self.location.origin + STATIQUE));
+  const noter = async (changement) => { verifier(); await ecrireFiche({ ...avant, ...changement, vue: Date.now() }); return ranger(chemin); };
 
-  if (avant && construction && avant.construction === construction) {
-    // Même construction : la copie est bonne. On note la visite, et les fichiers demandés depuis (exercices, polices).
-    const connus = new Map(avant.fichiers);
-    for (const u of annexes) if (!connus.has(u)) await prendreFichier(cache, u).then((n) => connus.set(u, n), () => {});
-    await ecrireFiche({ ...avant, vue: Date.now(), fichiers: [...connus] });
-    return ranger(chemin);
+  if (!html && avant && construction) {
+    if (avant.construction === construction && (await estEntier(avant))) {
+      // Même construction : la copie est bonne. On note la visite, et les fichiers demandés depuis (exercices, polices).
+      const connus = new Map(avant.fichiers);
+      await prendreAnnexes(cache, annexes, connus);
+      return noter({ fichiers: [...connus] });
+    }
+    // La page affichée est l'ancienne copie, que sa remplaçante attend déjà : rien à redemander.
+    const p = avant.precedents;
+    if (p && p.construction === construction && p.jusque > Date.now()) return noter({});
   }
 
-  // Le HTML que la page vient de recevoir est encore dans le cache HTTP : on le reprend là. S'il est d'une autre
-  // construction que la page affichée, on redemande au serveur.
-  let r = await fetch(chemin, { cache: "force-cache" });
-  let html = await r.text();
-  if (!construction || constructionDuHtml(html) !== construction) {
-    r = await fetch(chemin, { cache: "no-cache" });
-    html = await r.text();
+  if (!html) {
+    // Le HTML que la page vient de recevoir est encore dans le cache HTTP : on le reprend là. S'il est d'une autre
+    // construction que la page affichée, on redemande au serveur.
+    let x = await demander(adresse || chemin, { cache: "force-cache" }, "text");
+    if (!construction || constructionDuHtml(x.corps) !== construction) x = await demander(adresse || chemin, { cache: "no-cache" }, "text");
+    if (!estPage(x.r)) return;
+    html = x.corps;
   }
-  if (r.status !== 200 || r.redirected || !/text\/html/.test(r.headers.get("content-type") || "")) return;
   const requis = fichiersDuHtml(html);
   if (!requis.length) return;
 
   const tailles = new Map();
   for (const u of requis) tailles.set(u, await prendreFichier(cache, u)); // un seul manque, et le lot n'est pas gardé
-  // Les annexes ne bloquent pas : la page s'ouvre sans elles.
-  for (const u of requis.filter((x) => x.endsWith(".css"))) {
-    const css = await (await cache.match(u)).text();
-    annexes.push(...policesDuCss(css));
+  if (!economie) for (const u of requis.filter((x) => x.endsWith(".css"))) {
+    const css = await cache.match(u);
+    if (css) annexes.push(...policesDuCss(await css.text()));
   }
-  for (const u of annexes) if (!tailles.has(u)) await prendreFichier(cache, u).then((n) => tailles.set(u, n), () => {});
+  await prendreAnnexes(cache, annexes, tailles);
 
   const corps = new Blob([html], { type: "text/html; charset=utf-8" });
-  if (corps.size + somme(tailles.values()) > PAGE_OCTETS_MAX) return;
+  if (corps.size + somme(tailles.values()) > PAGE_OCTETS_MAX) return ranger(chemin);
   const maintenant = Date.now();
   const fiche = {
     chemin,
@@ -133,19 +183,46 @@ async function garder({ chemin, construction, fichiers }) {
     titre: ((html.match(/<title>([^<]*)/) || [])[1] || chemin).replace(/ · BAC$/, ""), // déjà échappé pour du HTML
     octets: corps.size,
     vue: maintenant,
+    requis: requis.length, // les premiers de la liste : sans eux, la page ne s'ouvre pas
     fichiers: [...tailles],
   };
+  if (avant && avant.construction !== fiche.construction) fiche.precedents = { construction: avant.construction, fichiers: avant.fichiers, jusque: maintenant + SURSIS };
   const copies = await caches.open(COPIES);
+  verifier();
   await copies.put(fiche.copie, new Response(corps, { headers: { "content-type": "text/html; charset=utf-8", "x-content-type-options": "nosniff" } }));
+  verifier();
   await ecrireFiche(fiche); // à partir d'ici, et pas avant, la nouvelle copie remplace l'ancienne
-  if (avant && avant.copie !== fiche.copie) await copies.delete(avant.copie);
-  await ranger(chemin);
+  await ranger(chemin); // efface aussi l'ancienne copie
+}
+const estPage = (r) => r.status === 200 && !r.redirected && /text\/html/.test(r.headers.get("content-type") || "");
+
+/** Garde la page ; appareil plein : la plus ancienne cède sa place, et on recommence, jusqu'à ce que ça tienne. */
+async function garderOuCeder(demande) {
+  for (;;) {
+    try {
+      return await garder(demande);
+    } catch (e) {
+      if (estPlein(e) && (await cederUnePage(demande.chemin))) continue;
+      return ranger(demande.chemin);
+    }
+  }
+}
+async function cederUnePage(courante) {
+  const fiches = (await toutesLesFiches()).sort((a, b) => a.vue - b.vue);
+  const partante = fiches.find((f) => f.chemin !== courante);
+  if (!partante) return false;
+  await oublier(partante);
+  const encore = new Set(fiches.filter((f) => f !== partante).flatMap((f) => f.fichiers.map(([u]) => u)));
+  const cache = await caches.open(FICHIERS);
+  for (const [u] of [...partante.fichiers, ...((partante.precedents || {}).fichiers || [])]) if (!encore.has(u)) await cache.delete(u);
+  return true;
 }
 
 const somme = (nombres) => { let t = 0; for (const n of nombres) t += n; return t; };
 
 /** Tient la place : au plus PAGES_MAX pages et OCTETS_MAX octets, les plus récentes d'abord ; puis les fichiers orphelins. */
-async function ranger(courante, plafond = OCTETS_MAX) {
+async function ranger(courante) {
+  const plafond = OCTETS_MAX;
   const fiches = (await toutesLesFiches()).sort((a, b) => (b.chemin === courante) - (a.chemin === courante) || b.vue - a.vue);
   const gardes = new Map();
   let total = 0;
@@ -162,11 +239,18 @@ async function ranger(courante, plafond = OCTETS_MAX) {
   const copies = await caches.open(COPIES);
   const vivantes = new Set((await toutesLesFiches()).map((f) => new URL(f.copie, self.location.origin).href));
   for (const r of await copies.keys()) if (new URL(r.url).pathname === "/__hors-ligne/copie" && !vivantes.has(r.url)) await copies.delete(r);
-  // Un autre onglet peut encore vivre sur l'ancienne construction : ses fichiers partent quand il ne reste qu'une page ouverte.
-  const ouvertes = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  // Les fichiers d'une construction remplacée depuis moins d'une heure servent encore à un onglet ouvert, si la place le permet.
+  for (const f of await toutesLesFiches()) {
+    const p = f.precedents;
+    if (!p || p.jusque < Date.now()) continue;
+    const neufs = p.fichiers.filter(([u]) => !gardes.has(u));
+    const poids = somme(neufs.map(([, n]) => n));
+    if (total + poids > plafond) continue;
+    total += poids;
+    for (const [u, n] of neufs) gardes.set(u, n);
+  }
   const cache = await caches.open(FICHIERS);
-  const orphelins = (await cache.keys()).filter((r) => !gardes.has(r.url));
-  if (ouvertes.length <= 1 || orphelins.length > 60) for (const r of orphelins) await cache.delete(r);
+  for (const r of await cache.keys()) if (!gardes.has(r.url)) await cache.delete(r);
 }
 
 // ── Répondre ──────────────────────────────────────────────────────────────────
@@ -179,10 +263,31 @@ async function copieDe(chemin) {
   for (let essai = 0; essai < 2; essai++) { // la fiche a pu être remplacée entre les deux lectures
     const fiche = await lireFiche(chemin);
     if (!fiche) return null;
+    if (!(await estEntier(fiche))) continue;
     const r = await (await caches.open(COPIES)).match(fiche.copie);
     if (r) return r;
   }
   return null;
+}
+
+/**
+ * Le corps en entier, ou null s'il se tait DELAI ms en route : une page coupée au milieu est pire que sa copie. Les
+ * chapitres (300 ko) passent au fil de l'eau : attendre leur fin laisserait l'écran vide trop longtemps.
+ */
+async function corpsEntier(r, chemin) {
+  if (!estPage(r) || !r.body || chemin.startsWith("/notions/")) return r;
+  const lecteur = r.body.getReader();
+  const bouts = [];
+  for (;;) {
+    const x = await Promise.race([lecteur.read(), attendre(DELAI)]);
+    if (!x) { lecteur.cancel().catch(() => {}); return null; }
+    if (x.done) break;
+    bouts.push(x.value);
+  }
+  const tetes = new Headers(r.headers);
+  tetes.delete("content-encoding");
+  tetes.delete("content-length");
+  return new Response(new Blob(bouts), { status: r.status, headers: tetes });
 }
 
 async function ouvrirPage(evenement) {
@@ -192,12 +297,20 @@ async function ouvrirPage(evenement) {
   const copie = await copieDe(chemin).catch(() => null);
   try {
     if (!copie) return await reseau;
-    const delai = Date.now() - (muettes.get(chemin) || 0) < 15000 ? 500 : DELAI;
+    const delai = Date.now() - (muettes.get(chemin) || 0) < 15000 ? 2500 : DELAI;
     const r = await Promise.race([reseau, attendre(delai)]);
-    if (!r) return copie; // réseau muet
+    if (!r) {
+      // Trop lent pour cette fois : si la réponse finit par venir, elle devient la copie de la prochaine visite.
+      evenement.waitUntil(reseau.then(async (tard) => {
+        if (!estPage(tard)) return;
+        const html = await tard.text();
+        await aLaSuite(() => garderOuCeder({ chemin, html }));
+      }).catch(() => {}));
+      return copie;
+    }
     if (r.status >= 500) return copie;
     if (r.status === 404 || r.status === 410) evenement.waitUntil(aLaSuite(async () => { const f = await lireFiche(chemin); if (f) await oublier(f); }));
-    return r;
+    return (await corpsEntier(r, chemin)) || copie;
   } catch {
     return copie || pageHorsLigne();
   }
@@ -232,13 +345,22 @@ self.addEventListener("fetch", (evenement) => {
 
 self.addEventListener("message", (evenement) => {
   const m = evenement.data || {};
+  if (m.type === "effacer") {
+    generation += 1;
+    coupeur.abort();
+    coupeur = new AbortController();
+    evenement.waitUntil(aLaSuite(async () => {
+      await caches.delete(COPIES);
+      await caches.delete(FICHIERS);
+    }).then(() => evenement.ports[0] && evenement.ports[0].postMessage("fait")));
+    return;
+  }
   if (m.type !== "garder" || typeof m.chemin !== "string") return;
-  const demande = { ...m, chemin: cheminDe(m.chemin) };
-  evenement.waitUntil(aLaSuite(() => garder(demande).catch(async (e) => {
-    // Appareil plein : on rend la moitié de la place, et la page se gardera à la prochaine visite.
-    if (e && e.name === "QuotaExceededError") await ranger(demande.chemin, OCTETS_MAX / 2);
-    else await ranger(demande.chemin);
-  })));
+  const chemin = cheminDe(m.chemin);
+  const memePage = typeof m.adresse === "string" && m.adresse.startsWith(self.location.origin + "/") && cheminDe(m.adresse) === chemin;
+  const demande = { chemin, adresse: memePage ? m.adresse : undefined, construction: m.construction, fichiers: m.fichiers, economie: m.economie === true };
+  const envoyee = generation;
+  evenement.waitUntil(aLaSuite(() => (envoyee === generation ? garderOuCeder(demande) : undefined)));
 });
 
 self.addEventListener("install", () => self.skipWaiting()); // sans risque : les lots ne dépendent pas de la version du service
@@ -261,13 +383,9 @@ const GROUPES = [
 
 async function pageHorsLigne() {
   // Seulement ce qui s'ouvrira vraiment : la copie est là, et tous ses fichiers aussi.
-  let fiches = [];
+  const fiches = [];
   try {
-    const presents = new Set((await (await caches.open(FICHIERS)).keys()).map((r) => r.url));
-    const copies = new Set((await (await caches.open(COPIES)).keys()).map((r) => r.url));
-    fiches = (await toutesLesFiches())
-      .filter((f) => copies.has(new URL(f.copie, self.location.origin).href) && f.fichiers.every(([u]) => presents.has(u)))
-      .sort((a, b) => b.vue - a.vue);
+    for (const f of (await toutesLesFiches()).sort((a, b) => b.vue - a.vue)) if (await estEntier(f)) fiches.push(f);
   } catch { /* stockage refusé : la liste reste vide */ }
   const reste = new Set(fiches);
   const listes = GROUPES.map(([nom, est]) => {
@@ -284,6 +402,6 @@ main{max-width:40rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}h1{font-size:2rem
 ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--color-border-subtle)}li a{display:flex;align-items:center;min-height:48px;padding:.5rem 0;color:inherit;text-underline-offset:4px}
 .b{display:inline-flex;align-items:center;min-height:48px;margin-top:.5rem;padding:0 1.25rem;background:var(--color-accent);color:var(--color-text-on-accent);font-weight:600;text-decoration:none}a:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}</style>
 <script>try{var t=localStorage.getItem("bac-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}addEventListener("online",function(){location.reload()})</script></head>
-<body><main data-hors-ligne><h1>Pas de réseau</h1><p>Cette page n’est pas gardée sur cet appareil. Une page que tu ouvres avec du réseau se garde ensuite toute seule, tant qu’il reste de la place.</p><a class="b" href="">Réessayer</a>${corps}</main></body></html>`;
+<body><main data-hors-ligne><h1>Pas de réseau</h1><p>Cette page n’est pas gardée sur cet appareil. Avec du réseau, les pages que tu ouvres se gardent en général toutes seules, les plus récentes d’abord.</p><a class="b" href="">Réessayer</a>${corps}</main></body></html>`;
   return new Response(html, { status: 503, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }

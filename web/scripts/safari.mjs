@@ -175,6 +175,7 @@ async function passer(passe, chemin, jouer) {
   const contexte = await navigateur.newContext({ ...iphone, reducedMotion: "reduce" });
   if (passe === "vieux") {
     await contexte.addInitScript(RETIRER_API);
+    await contexte.addInitScript(() => { window.__bacHorsLigne = true; }); // le service s'installe, sans les fonctions récentes côté page
     await contexte.route(/\/_next\/static\/css\//, async (route) => {
       const r = await route.fetch();
       await route.fulfill({ response: r, body: vieillirCss(await r.text()) });

@@ -32,6 +32,11 @@ function lireConstruction(): string {
   return construction;
 }
 
+/** L'adresse de la page au moment où le navigateur l'a demandée : le site change ensuite la partie « ?chapitre=… ». */
+function adresseDemandee(): string | undefined {
+  return performance.getEntriesByType?.("navigation")[0]?.name.split("#")[0];
+}
+
 /** Tout ce que l'onglet a chargé depuis son ouverture : une police déjà en mémoire ne se redemande pas à la page suivante. */
 const charges = new Set<string>();
 
@@ -57,7 +62,7 @@ export function HorsLigne() {
       try {
         await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" });
         const actif = (await navigator.serviceWorker.ready).active;
-        if (!fini) actif?.postMessage({ type: "garder", chemin, construction: lireConstruction(), fichiers: [...charges] });
+        if (!fini) actif?.postMessage({ type: "garder", chemin, construction: lireConstruction(), fichiers: [...charges], economie, adresse: interne ? undefined : adresseDemandee() });
       } catch {
         /* navigation privée, stockage refusé : le site marche comme avant, avec du réseau */
       }

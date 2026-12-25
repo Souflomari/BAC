@@ -2,7 +2,7 @@
  * Le manifeste web : le site s'ajoute à l'écran d'accueil (ADR 0056).
  *
  * `minimal-ui` et non `standalone` : sur Android l'élève garde un bouton retour ; sur iPhone, `standalone` ouvrirait un
- * stockage À PART, où ses reprises et ses réponses auraient l'air perdues.
+ * stockage À PART, où ses reprises et ses réponses auraient l'air perdues (iOS 26 le fait peut-être malgré tout).
  */
 import type { MetadataRoute } from "next";
 import { themes } from "@/lib/tokens";

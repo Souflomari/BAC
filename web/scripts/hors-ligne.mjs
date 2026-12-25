@@ -6,9 +6,9 @@
  *   node scripts/hors-ligne.mjs --porte [--moteur chromium|webkit] [--scenario versions[,…]] [--b dossier]
  *
  * Il faut un build (npm run build). La seconde construction est DÉRIVÉE de la première : tous les fichiers de
- * _next/static changent de nom, l'identifiant de construction aussi, et chaque script se signe « B ». C'est plus dur
- * qu'une vraie mise en ligne, où beaucoup de fichiers restent communs. `--b <racine>` : une vraie seconde
- * construction à la place (un autre dossier web/ construit).
+ * _next/static changent de nom, l'identifiant de construction aussi. C'est plus dur qu'une vraie
+ * mise en ligne, où beaucoup de fichiers restent communs. `--b <racine>` : une vraie seconde construction à la place (un autre dossier web/ construit). `--arret <racine>` : un dossier construit avec
+ * NEXT_PUBLIC_HORS_LIGNE=0, pour jouer l'arrêt tel qu'il serait mis en ligne ; sans lui, seul /sw.js est remplacé.
  *
  * Chaque scénario a son relais, donc son origine et son stockage : ils tournent ensemble.
  */
@@ -18,6 +18,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import playwright from "playwright-core";
 import { avecBanc } from "./lib/banc-navigateur.mjs";
 import { jouerEpreuve, jouerExercice, jouerLecon } from "./lib/jouer.mjs";
@@ -47,16 +48,14 @@ function deriver(destination) {
   const statiques = lister(path.join(source, "static"));
   for (const f of statiques) if (/\.(js|css)$/.test(f)) for (const m of path.basename(f).matchAll(/[0-9a-f]{16}/g)) empreintes.add(m[0]);
   const change = (t) => t.split(id).join(nouvelId).replace(/(?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])/g, (h) => (empreintes.has(h) ? h.slice(8) + h.slice(0, 8) : h));
-  const garder = /server\/app\/(index|examens|pilote\/(radioactivite|logarithme)(\/exercices)?|examens\/svt-2025-normale|sw\.js|_not-found)\.(html|rsc|meta|body)$/;
+  const garder = /server\/app\/(index|examens|pilote\/(radioactivite|logarithme|suites|muscle)(\/exercices)?|examens\/svt-2025-normale|sw\.js|_not-found)\.(html|rsc|meta|body)$/;
   for (const f of lister(source)) {
     const rel = path.relative(source, f);
     if (rel.startsWith("cache/") || rel === "trace" || (/^server\/app\/.*\.(html|rsc|meta|body)$/.test(rel) && !garder.test(rel))) continue;
     const vers = path.join(destination, ".next", change(rel));
     fs.mkdirSync(path.dirname(vers), { recursive: true });
     if (/\.(js|css|json|html|rsc|meta|body|map|mjs)$/.test(rel) || !path.extname(rel)) {
-      let t = change(fs.readFileSync(f, "utf8"));
-      if (/^static\/chunks\/.*\.js$/.test(rel)) t = `(self.__signes=self.__signes||[]).push("B");${t}`;
-      fs.writeFileSync(vers, t);
+      fs.writeFileSync(vers, change(fs.readFileSync(f, "utf8")));
     } else fs.copyFileSync(f, vers);
   }
   for (const n of ["package.json", "next.config.mjs"]) fs.copyFileSync(path.join(WEB, n), path.join(destination, n));
@@ -85,12 +84,13 @@ async function servir(racine, port) {
 // ── Le relais : une origine stable, un réseau qu'on coupe ─────────────────────
 
 async function relais(ports) {
-  const etat = { vers: "A", reseau: "ok", refuse: null, sw: null, journal: [] };
-  const serveur = http.createServer((q, r) => {
+  const etat = { vers: "A", reseau: "ok", refuse: null, sw: null, sansCache: false, lenteur: 0, coupeCorps: null, journal: [] };
+  const serveur = http.createServer(async (q, r) => {
     const entree = { url: q.url, octets: 0, reseau: etat.reseau };
     etat.journal.push(entree);
     if (etat.reseau === "muet") return; // la connexion s'ouvre, rien ne vient : le train dans le tunnel
     if (etat.refuse?.test(q.url)) { r.writeHead(404); return r.end("absent"); }
+    if (etat.lenteur && q.headers["sec-fetch-mode"] !== "cors" && q.url.startsWith(LECON)) await new Promise((ok) => setTimeout(ok, etat.lenteur));
     const amont = http.request({ host: "127.0.0.1", port: ports[etat.vers], path: q.url, method: q.method, headers: q.url === "/sw.js" ? { ...q.headers, "accept-encoding": "identity" } : q.headers }, (a) => {
       if (q.url === "/sw.js" && etat.sw) {
         const bouts = [];
@@ -101,7 +101,9 @@ async function relais(ports) {
         });
         return;
       }
-      r.writeHead(a.statusCode, a.headers);
+      // Sans cache HTTP, ce qui s'ouvre réseau coupé vient du service et de lui seul.
+      r.writeHead(a.statusCode, etat.sansCache ? { ...a.headers, "cache-control": "no-store" } : a.headers);
+      if (etat.coupeCorps?.test(q.url)) { a.once("data", (b) => r.write(b.subarray(0, 2000))); return; } // puis plus rien
       a.on("data", (b) => { entree.octets += b.length; });
       a.pipe(r);
     });
@@ -143,19 +145,47 @@ async function attendreGardee(page, chemin, ok = () => true) {
   }
   throw new Error(`${chemin} n'est pas gardée après 20 s`);
 }
-/** Les scripts de la page affichée : « A », « B », ou « mélange ». */
-const construction = (page) => page.evaluate(() => {
-  const n = [...document.scripts].filter((s) => s.src.includes("/_next/static/chunks/") && !s.noModule).length;
-  const b = (window.__signes || []).length;
-  return b === 0 ? "A" : b >= n ? "B" : `mélange (${b} scripts B sur ${n})`;
-});
+/** La construction de la page affichée : « A » ou « B » si le HTML et TOUS ses scripts et styles en sont ; sinon « mélange ». */
+async function construction(page) {
+  const vive = await page.waitForFunction(() => window.__bacVivant === true, null, { timeout: 15000 }).then(() => true, () => false);
+  if (!vive) return "morte (la page ne prend pas vie)";
+  const { id, fichiers } = await page.evaluate(() => ({
+    id: self.__next_f.map((x) => (typeof x[1] === "string" ? x[1] : "")).join("").match(/"buildId":"([^"]+)"/)?.[1],
+    fichiers: performance.getEntriesByType("resource").map((e) => e.name).filter((u) => /\/_next\/static\/(chunks|css)\//.test(u)).map((u) => decodeURIComponent(new URL(u).pathname.replace("/_next/", ""))),
+  }));
+  const nom = Object.keys(racines).find((n) => fs.readFileSync(path.join(racines[n], ".next/BUILD_ID"), "utf8").trim() === id);
+  if (!nom || fichiers.length < 8) return `inconnue (${id}, ${fichiers.length} fichiers)`;
+  const etrangers = fichiers.filter((f) => !fs.existsSync(path.join(racines[nom], ".next", f)));
+  return etrangers.length ? `mélange (page ${nom}, ${etrangers.length} fichiers d'ailleurs : ${etrangers[0]})` : nom;
+}
+/** Les fichiers qu'une fiche réclame, avec ceux de la construction qu'elle vient de remplacer (gardés une heure). */
+const cite = (g) => new Set(g.fiches.flatMap((f) => [...f.fichiers, ...(f.precedents?.fichiers ?? [])].map(([u]) => u)));
 const HORS_LIGNE = "[data-hors-ligne]";
 
 // ── Les scénarios ─────────────────────────────────────────────────────────────
 
 const SCENARIOS = {
+  /** Sur TOUTES les pages construites : chaque fichier que le service lit dans le HTML existe, et la construction est la bonne. */
+  async lots({ verifier, dire }) {
+    const racine = path.join(WEB, ".next/server/app");
+    const code = fs.readFileSync(path.join(WEB, "src/lib/hors-ligne/service.js"), "utf8");
+    const bac = vm.createContext({ self: { addEventListener() {}, location: { origin: "http://x" } }, URL, AbortController, Map, Set, Promise });
+    vm.runInContext(`${code};this.lire = (h) => ({ f: fichiersDuHtml(h), c: constructionDuHtml(h), p: policesDuCss })`, bac);
+    const id = fs.readFileSync(path.join(WEB, ".next/BUILD_ID"), "utf8").trim();
+    const pages = fs.readdirSync(racine, { recursive: true }).filter((f) => String(f).endsWith(".html"));
+    const faux = [];
+    for (const p of pages) {
+      const { f, c } = bac.lire(fs.readFileSync(path.join(racine, p), "utf8"));
+      const absents = [...f].filter((u) => !fs.existsSync(path.join(WEB, ".next", decodeURIComponent(new URL(u).pathname.replace("/_next/", "")))));
+      if (absents.length || c !== id || f.length < 8) faux.push(`${p} (${absents[0] ?? `construction « ${c} », ${f.length} fichiers`})`);
+    }
+    dire(`${pages.length} pages construites, ${faux.length} dont le lot serait refusé`);
+    verifier(pages.length > 200 && !faux.length, `${faux.length} page(s) ne se garderaient pas : ${faux.slice(0, 3).join(", ")}`);
+  },
+
   /** Ouvertes directement ou par un lien du site : les trois sortes de page se rouvrent et se jouent, réseau coupé. */
   async jouer({ page, net, contexte, dire, verifier, erreurs }) {
+    net.sansCache = true;
     await page.goto(net.base + LECON, { waitUntil: "load" });
     const fiche = await attendreGardee(page, LECON);
     dire(`leçon gardée : ${fiche.fichiers.length} fichiers, ${Math.round((fiche.octets + fiche.fichiers.reduce((t, [, n]) => t + n, 0)) / 1024)} ko sur l'appareil`);
@@ -172,6 +202,8 @@ const SCENARIOS = {
 
     await net.regler("coupe", contexte);
     erreurs.length = 0;
+    const absents = new Set();
+    page.on("requestfailed", (q) => { if (q.url().includes("/_next/static/")) absents.add(q.url().split("/_next/static/")[1]); });
     const jouer = async (chemin, fn) => {
       await page.goto(net.base + chemin, { waitUntil: "load" });
       const { defauts, etapes } = await fn(page).catch((e) => ({ defauts: [e.message.split("\n")[0]], etapes: 0 }));
@@ -190,6 +222,7 @@ const SCENARIOS = {
     await page.waitForSelector(".exos-q");
     await page.click(`.exos-barre a[href="${LECON}"]`);
     await page.waitForSelector("[data-pilote] #next", { timeout: 20000 }).catch(() => verifier(false, "sans réseau, le lien des exercices vers la leçon ne mène nulle part"));
+    verifier(!absents.size, `fichiers réclamés sans réseau et absents du lot : ${[...absents].slice(0, 4).join(", ")}`);
     // Next écrit lui-même « Failed to fetch RSC payload… » avant de recharger la page ; le reste est un défaut.
     const vraies = erreurs.filter((e) => !/RSC payload|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION|ERR_EMPTY_RESPONSE|Failed to load resource|Could not connect|network connection was lost|due to access control/.test(e));
     verifier(!vraies.length, `erreurs sans réseau : ${[...new Set(vraies)].slice(0, 3).join(" | ")}`);
@@ -217,6 +250,7 @@ const SCENARIOS = {
 
   /** Deux constructions qui se suivent : chaque page affichée est toute A ou toute B, avec ou sans réseau. */
   async versions({ page, net, contexte, verifier, dire }) {
+    net.sansCache = true;
     const est = async (attendu, ou) => { const c = await construction(page); verifier(c === attendu, `${ou} : ${c}, attendu ${attendu}`); };
     await page.goto(net.base + EXERCICES, { waitUntil: "load" });
     await attendreGardee(page, EXERCICES);
@@ -229,7 +263,7 @@ const SCENARIOS = {
     await est("B", "avec du réseau, juste après la mise en ligne");
     const b = await attendreGardee(page, LECON, (f) => f.construction !== a.construction);
     const noms = (f) => new Set(f.fichiers.map(([u]) => u).filter((u) => /\/chunks\/|\/css\//.test(u)));
-    if (!opt("--b", null)) verifier(![...noms(b)].some((u) => noms(a).has(u)), "la copie neuve garde des fichiers de l'ancienne construction");
+    if (!opt("--b", null)) verifier([...noms(b)].every((u) => !noms(a).has(u)), "la copie neuve garde des fichiers de l'ancienne construction");
 
     await net.regler("coupe", contexte);
     await page.goto(net.base + LECON, { waitUntil: "load" });
@@ -257,7 +291,7 @@ const SCENARIOS = {
     await attendreGardee(page, EXERCICES, (f) => f.construction === b.construction);
     await page.waitForTimeout(500);
     const g = await gardees(page);
-    const cites = new Set(g.fiches.flatMap((f) => f.fichiers.map(([u]) => u)));
+    const cites = cite(g);
     verifier(g.fichiers.every((u) => cites.has(u)), `${g.fichiers.filter((u) => !cites.has(u)).length} fichier(s) de l'ancienne construction jamais effacés`);
     verifier(g.copies === g.fiches.length, `${g.copies} copies pour ${g.fiches.length} fiches`);
     dire(`deux constructions : ${noms(a).size} fichiers remplacés, aucun mélange cherché en sept endroits`);
@@ -305,10 +339,10 @@ const SCENARIOS = {
     await page.waitForTimeout(2500);
     let g = await gardees(page);
     verifier(g.fiches.map((f) => f.chemin).sort().join() === [EPREUVE, EXERCICES].sort().join(), `avec deux pages au plus, restent : ${g.fiches.map((f) => f.chemin)}`);
-    const cites = new Set(g.fiches.flatMap((f) => f.fichiers.map(([u]) => u)));
+    const cites = cite(g);
     verifier(g.fichiers.every((u) => cites.has(u)) && g.copies === g.fiches.length, "des fichiers ou des copies que plus aucune page ne réclame restent sur l'appareil");
-    // La borne en octets, avec le même service : 2,6 Mo, moins que toutes les pages ensemble.
-    net.sw = (code) => code.replace("const OCTETS_MAX = 40 *", "const OCTETS_MAX = 2.6 *");
+    // La borne en octets, avec le même service : 2 Mo, moins que toutes les pages ensemble.
+    net.sw = (code) => code.replace("const OCTETS_MAX = 40 *", "const OCTETS_MAX = 2 *");
     await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); });
     await page.waitForTimeout(1500);
     await page.goto(net.base + LECON, { waitUntil: "load" });
@@ -316,7 +350,8 @@ const SCENARIOS = {
     await page.waitForTimeout(2500);
     const poids = await page.evaluate(async () => { let t = 0; for (const n of ["bac-hl-copies-1", "bac-hl-fichiers-1"]) { const c = await caches.open(n); for (const r of await c.keys()) t += (await (await c.match(r)).blob()).size; } return t; });
     g = await gardees(page);
-    verifier(poids <= 2.6 * 1024 * 1024, `borne de 2,6 Mo : ${Math.round(poids / 1024)} ko occupés`);
+    verifier(poids <= 2 * 1024 * 1024, `borne de 2 Mo : ${Math.round(poids / 1024)} ko occupés`);
+    verifier(g.fiches.length < 3 && g.fiches.some((f) => f.chemin === LECON), "la borne en octets n'a fait partir aucune page, ou pas la bonne");
     dire(`borne tenue : ${g.fiches.length} page(s), ${Math.round(poids / 1024)} ko pesés dans le stockage`);
   },
 
@@ -338,13 +373,76 @@ const SCENARIOS = {
     dire(`deuxième visite : ${retour.length} demandes, ${Math.round(retour.reduce((t, e) => t + e.octets, 0) / 1024)} ko`);
   },
 
+  /** En ligne mais lent : la copie d'abord, puis, à la visite suivante, la version en ligne même si le réseau reste lent. */
+  async lent({ page, net, contexte, verifier }) {
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    await attendreGardee(page, LECON);
+    net.vers = "B";
+    net.lenteur = 9000;
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    verifier((await construction(page)) === "A", "réseau lent : la première visite devait montrer la copie");
+    await page.waitForTimeout(5000);
+    await net.regler("coupe", contexte);
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    verifier((await construction(page)) === "B", "la réponse arrivée trop tard n'a pas mis la copie à jour");
+  },
+
+  /** Le réseau coupe au milieu du HTML : la copie entière, pas une page tronquée. */
+  async coupeAuMilieu({ page, net, verifier }) {
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    await attendreGardee(page, LECON);
+    net.coupeCorps = /^\/pilote\/radioactivite$/;
+    await page.goto(net.base + LECON, { waitUntil: "load", timeout: 20000 });
+    verifier((await construction(page)) === "A", "HTML coupé au milieu : la page ne s'ouvre pas");
+  },
+
+  /** « Effacer mes données » pendant qu'une page se garde : rien ne réapparaît ; et un lot abîmé se répare à la visite. */
+  async effacer({ page, net, verifier }) {
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    await attendreGardee(page, LECON);
+    await page.evaluate(async () => { const c = await caches.open("bac-hl-fichiers-1"); await c.delete((await c.keys()).find((r) => /page-/.test(r.url))); });
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    await page.waitForTimeout(3500);
+    const g = await gardees(page);
+    verifier(g.fiches.every((f) => f.fichiers.every(([u]) => g.fichiers.includes(u))), "une copie à qui il manque un fichier n'est pas réparée par une visite en ligne");
+    const reste = await page.evaluate(async (chemin) => {
+      const s = navigator.serviceWorker.controller;
+      s.postMessage({ type: "garder", chemin, fichiers: [] });
+      s.postMessage({ type: "garder", chemin: "/pilote/logarithme", fichiers: [] });
+      await new Promise((ok) => setTimeout(ok, 30)); // la mise en garde est lancée, pas finie
+      await new Promise((ok) => { const c = new MessageChannel(); c.port1.onmessage = ok; s.postMessage({ type: "effacer" }, [c.port2]); });
+      await new Promise((ok) => setTimeout(ok, 3000));
+      let n = 0;
+      for (const nom of await caches.keys()) if (nom.startsWith("bac-hl-")) n += (await (await caches.open(nom)).keys()).length;
+      return n;
+    }, EXERCICES);
+    verifier(reste === 0, `${reste} entrée(s) réapparaissent après « Effacer mes données »`);
+  },
+
+  /** Appareil plein : les vieilles pages cèdent la place à celle d'aujourd'hui. */
+  async plein({ page, net, contexte, verifier, dire }) {
+    if (MOTEUR !== "chromium") return dire("non joué : seul Chromium permet d'imposer un quota");
+    const cdp = await contexte.newCDPSession(page);
+    await cdp.send("Storage.overrideQuotaForOrigin", { origin: net.base, quotaSize: 3.2 * 1024 * 1024 });
+    for (const c of [LECON, "/pilote/suites", "/pilote/muscle", "/pilote/logarithme"]) {
+      await page.goto(net.base + c, { waitUntil: "load" });
+      await attendreGardee(page, c).catch(() => verifier(false, `appareil plein : ${c}, la page d'aujourd'hui, n'est pas gardée`));
+    }
+    const { fiches } = await gardees(page);
+    verifier(fiches.length < 4, "le quota n'a pas été atteint : l'essai ne prouve rien");
+    dire(`quota de 3,2 Mo : restent ${fiches.map((f) => f.chemin).join(", ")}`);
+  },
+
   /** L'arrêt (HORS_LIGNE éteint) : à la visite suivante, plus de service, plus de copies, et la page marche. */
   async arret({ page, net, verifier }) {
     await page.goto(net.base + LECON, { waitUntil: "load" });
     await attendreGardee(page, LECON);
     await page.evaluate(() => localStorage.setItem("temoin", "1"));
-    net.sw = () => fs.readFileSync(path.join(WEB, "src/lib/hors-ligne/arret.js"), "utf8");
-    await page.addInitScript(() => { window.__bacHorsLigne = false; Object.defineProperty(window, "__bacHorsLigne", { value: false, writable: false }); });
+    if (ports.arret) net.vers = "arret"; // le vrai build éteint : son client retire aussi le service
+    else {
+      net.sw = () => fs.readFileSync(path.join(WEB, "src/lib/hors-ligne/arret.js"), "utf8");
+      await page.addInitScript(() => Object.defineProperty(window, "__bacHorsLigne", { value: false }));
+    }
     await page.goto(net.base + EXERCICES, { waitUntil: "load" }); // la navigation seule fait relire /sw.js
     await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())?.update().catch(() => {}); });
     await page.waitForTimeout(3000);
@@ -371,8 +469,10 @@ const SCENARIOS = {
 
 const t0 = Date.now();
 const racineB = opt("--b", null) ?? deriver(temporaire);
+const racines = { A: WEB, B: racineB };
 const ports = {};
-await Promise.all([servir(WEB, PORT).then((p) => { ports.A = p; }), servir(racineB, PORT + 1).then((p) => { ports.B = p; })]);
+await Promise.all([servir(WEB, PORT).then((p) => { ports.A = p; }), servir(racineB, PORT + 1).then((p) => { ports.B = p; }),
+  ...(opt("--arret", null) ? [servir(opt("--arret"), PORT + 2).then((p) => { ports.arret = p; })] : [])]);
 console.log(`deux constructions servies en ${Math.round((Date.now() - t0) / 1000)} s (${MOTEUR})`);
 
 const navigateur = await playwright[MOTEUR].launch(MOTEUR === "chromium" ? { executablePath: process.env.PW_CHROMIUM_PATH || "/opt/pw-browsers/chromium", args: avecBanc() } : {});
@@ -399,7 +499,7 @@ async function lancer([nom, scenario]) {
 }
 const aFaire = Object.entries(SCENARIOS).filter(([n]) => !SEULS || SEULS.includes(n));
 if (!aFaire.length) { console.error("hors-ligne : aucun scénario de ce nom"); process.exit(2); }
-await Promise.all([0, 1, 2].map(async () => { while (aFaire.length) await lancer(aFaire.shift()); }));
+await Promise.all([0, 1, 2, 3].map(async () => { while (aFaire.length) await lancer(aFaire.shift()); }));
 await navigateur.close();
 
 for (const d of defauts) console.log(`  ✗ ${d}`);
