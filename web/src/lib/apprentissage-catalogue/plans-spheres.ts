@@ -32,10 +32,10 @@ export const PLANS_SPHERES: CatalogueLecon = {
   lecon: "plans-spheres",
   matiere: "maths",
   signature:
-    "savoir,orange,scalaire,droit,mat,dedans,equation,lire-normal,deux-plans,avancer,droite,un-seul-t,pied,plus-court,distance,signe,sphere,rappel,carre,developpee,rayon,vide,angle-droit,tranche,coupe,trois-cas,centre,perce,bac-geste,bac-copie,bac-droite,bac-h,bac-mediatrice,seul-h,seul-tangent,seul-contact,seul-deux,seul-centre,seul-deux-plans,fin",
+    "orange,savoir,scalaire,droit,mat,dedans,equation,lire-normal,deux-plans,avancer,droite,un-seul-t,pied,plus-court,distance,signe,sphere,rappel,carre,developpee,rayon,vide,angle-droit,tranche,coupe,trois-cas,centre,perce,bac-geste,bac-copie,bac-droite,bac-h,bac-mediatrice,seul-h,seul-tangent,seul-contact,seul-deux,seul-centre,seul-deux-plans,fin",
   questions: {
-    savoir: { capacites: [], juste: 0, options: [{ t: "3", e: "aucune" }, { t: "5", e: "inattention" }, { t: "9", e: "inattention" }] },
     orange: { capacites: [], juste: null, options: [{ t: "2 cm", e: "aucune" }, { t: "4 cm", e: "aucune" }, { t: "5 cm", e: "aucune" }] },
+    savoir: { capacites: [], juste: 0, options: [{ t: "3", e: "aucune" }, { t: "5", e: "inattention" }, { t: "9", e: "inattention" }] },
     scalaire: { capacites: SCAL, juste: 0, options: [{ t: "0", e: "aucune" }, { t: "8", e: "esp.signe-perdu" }, { t: "(2 ; −4 ; 2)", e: "esp.scalaire-vecteur" }] },
     droit: { capacites: [], juste: null, options: [{ t: "À 90°", e: "aucune" }, { t: "À 180°", e: "aucune" }, { t: "À 0°", e: "aucune" }] },
     mat: { capacites: [], juste: null, options: [{ t: "Avec une seule", e: "aucune" }, { t: "Avec deux, comme les axes", e: "aucune" }, { t: "Avec toutes", e: "aucune" }] },

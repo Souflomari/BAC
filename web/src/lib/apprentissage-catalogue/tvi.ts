@@ -33,10 +33,10 @@ export const TVI: CatalogueLecon = {
   lecon: "tvi",
   matiere: "maths",
   signature:
-    "sav-test,sentier-pari,sentier-curseur,saut,continue-nom,boite,entre,bolzano,tvi-nom,strict,unique-tab,image-dec,image-bosse,image-ouvert,image-sol,rappel,auxiliaire,signe,encadrer,retour-sentier,retour-combien,bac,bac-calc,bac-2,bac-2-mono,bac-2-fin,dicho-moitie,dicho-curseur,dicho-etapes,q1,q2,q3,fin",
+    "sentier-pari,sentier-curseur,sav-test,saut,continue-nom,boite,entre,bolzano,tvi-nom,strict,unique-tab,image-dec,image-bosse,image-ouvert,image-sol,rappel,auxiliaire,signe,encadrer,retour-sentier,retour-combien,bac,bac-calc,bac-2,bac-2-mono,bac-2-fin,dicho-moitie,dicho-curseur,dicho-etapes,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: LIM, juste: 0, options: [{ t: "continue au point 1 : à gauche,", e: "aucune" }, { t: "pas continue au point 1 : la for", e: "limites.continuite-refusee" }, { t: "continue à droite seulement : 3x", e: "limites.laterales-oubliees" }] },
     "sentier-pari": { capacites: [], juste: null, options: [{ t: "existe, quel que soit son rythme", e: "aucune" }, { t: "existe seulement s’il marche au", e: "aucune" }, { t: "n’existe que par chance", e: "aucune" }] },
+    "sav-test": { capacites: LIM, juste: 0, options: [{ t: "continue au point 1 : à gauche,", e: "aucune" }, { t: "pas continue au point 1 : la for", e: "limites.continuite-refusee" }, { t: "continue à droite seulement : 3x", e: "limites.laterales-oubliees" }] },
     saut: { capacites: [], juste: null, options: [{ t: "au moins une fois, quelle que so", e: "aucune" }, { t: "une seule fois, quelle que soit", e: "aucune" }, { t: "peut-être jamais, pour certaines", e: "aucune" }] },
     boite: { capacites: TVI_CO, juste: 1, options: [{ t: "u(x) = (x + 1)/(x − 1)", e: "tvi.quotient-continu-sans-domaine" }, { t: "v(x) = (x + 1)/(x − 3)", e: "aucune" }, { t: "w(x) = 2 si x < 1 ; w(x) = x si", e: "aucune" }] },
     entre: { capacites: TVI_EX, juste: 0, options: [{ t: "−1", e: "aucune" }, { t: "3,5", e: "tvi.images-antecedents-confondus" }, { t: "−3", e: "tvi.valeur-hors-intervalle" }] },

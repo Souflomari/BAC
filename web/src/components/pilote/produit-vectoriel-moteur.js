@@ -3,7 +3,7 @@
 /**
  * Leçon « Le produit vectoriel » (géométrie dans l'espace, 2 sur 2), V3. Plan : docs/refonte/specs/geometrie-produit-vectoriel.md.
  *
- * Sept parties, 32 étapes : ce qu'il faut savoir, trois points (l'énigme du tabouret), deux vecteurs et un troisième, sa longueur
+ * Sept parties, 32 étapes : trois points (l'énigme du tabouret), ce qu'il faut savoir, deux vecteurs et un troisième, sa longueur
  * (l'aire, puis la hauteur), s'en servir, le bac (2022 normale commentée, 2023 normale menée par l'élève), le bilan. Elle
  * suit « Plans et sphères » : mêmes mots (le mât, le sol, le pied de la perpendiculaire), mêmes notations.
  *
@@ -100,8 +100,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 7 parties (32 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Trois points", court: "Points" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Deux vecteurs, un troisième", court: "Calculer" },
     { name: "Sa longueur", court: "Longueur" },
     { name: "S’en servir", court: "Servir" },
@@ -110,17 +110,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir ===== */
-    { cle: "savoir", beat: 0, scene: "dresse", set: SOL({ u: 0, v: 0, eq: 0, w: 1, th: 90, a: 1, nw: "*n⃗*", tit: `A${co(SAV.A)}`, sub: `*n⃗*${co(SAV.n)}` }), sujet: "écrire l’équation d’un plan avec un point et une normale",
-      text: [`Un plan passe par A${co(SAV.A)}.`, `*n⃗*${co(SAV.n)} est un [[vecteur-normal|vecteur normal]] à ce plan.`],
-      verifie: { label: "Quelle est son équation ?", ...VF([
-        [eqPlan(SAV.P), true, "Oui : 1(*x* − 3) + 2*y* + 1(*z* − 1) = 0, développé."],
-        ["3*x* + *z* − 4 = 0", false, "Tu as mis le point à la place de la normale.", "Quels nombres se placent devant *x*, *y*, *z* ?"],
-        [eqPlan([...SAV.n, 4]), false, "Remplace par A : 3 + 0 + 1 + 4 ne fait pas 0.", "Remplace *x*, *y*, *z* par ceux de A."],
-      ]) } },
 
-    /* ===== 1. Trois points ===== */
-    { cle: "tabouret", beat: 1, scene: "dresse", set: SOL({ dc: "tab", tit: "Un sol bosselé" }),
+    /* ===== 0. Trois points ===== */
+    { cle: "tabouret", beat: 0, scene: "dresse", set: SOL({ dc: "tab", tit: "Un sol bosselé" }),
       text: ["Boiter, c’est avoir un pied en l’air.", "Sur ce sol bosselé, la chaise à quatre pieds boite. On va poser un tabouret à trois pieds."],
       pari: { label: "Que fera le tabouret ?", ...BET([
         ["Il boitera, à certains endroits", "Trois bouts de pied sont toujours dans un même plan. On trouve une position où aucun ne reste en l’air."],
@@ -128,17 +120,25 @@ return monterLecon(root, (ctx) => {
         ["Il boitera si ses pieds sont inégaux", "Des pieds inégaux le font pencher, pas boiter."],
       ]), reveal: [{ p: { tb: 1 }, d: 1300, w: 300 }, { p: { tp: 1 }, d: 700 }],
       apres: { html: "<p>Au bac, on te donne trois points. Le plus souvent, on te donne aussi l’équation du plan (ABC) : à toi de la démontrer.</p>" } } },
-    { cle: "deux-conditions", beat: 1, scene: "dresse", set: SOL({ pts: 1, nu: AB, nv: AC, tit: "Le plan (ABC)" }), sujet: "ce que doit vérifier un vecteur normal",
-      text: ["Un point du plan, tu en as trois.", "Il manque un vecteur normal *n⃗*."],
+    { cle: "deux-conditions", beat: 0, scene: "dresse", set: SOL({ pts: 1, nu: AB, nv: AC, tit: "Le plan (ABC)" }), sujet: "ce que doit vérifier un vecteur normal",
+      text: ["Un point du plan, tu en as trois.", "Il manque un [[vecteur-normal|vecteur normal]] *n⃗*."],
       verifie: { label: "À quoi doit-il être orthogonal ?", reveal: [{ p: { nw: "*n⃗*", w: 1 }, d: 1300 }], ...VF([
         ["À *AB⃗* et à *AC⃗*", true, "Oui : deux directions du sol suffisent pour planter le mât droit."],
         ["À *AB⃗* seulement", false, "Un mât orthogonal à (AB) peut encore pencher.", "Si le mât penche d’avant en arrière, reste-t-il orthogonal à *AB⃗* ?"],
         ["À *OA⃗* et à *OB⃗*", false, "L’origine O n’est pas forcément dans le plan.", "Quels vecteurs sont couchés dans le plan ?"],
       ]) } },
+    /* ===== 1. Ce qu'il faut savoir ===== */
+    { cle: "savoir", beat: 1, scene: "dresse", set: SOL({ u: 0, v: 0, eq: 0, w: 1, th: 90, a: 1, nw: "*n⃗*", tit: `A${co(SAV.A)}`, sub: `*n⃗*${co(SAV.n)}` }), sujet: "écrire l’équation d’un plan avec un point et une normale",
+      text: [`Une fois ce vecteur trouvé, le reste est un rappel. Un autre plan passe par A${co(SAV.A)}.`, `*n⃗*${co(SAV.n)} est un [[vecteur-normal|vecteur normal]] à ce plan.`],
+      verifie: { label: "Quelle est son équation ?", ...VF([
+        [eqPlan(SAV.P), true, "Oui : 1(*x* − 3) + 2*y* + 1(*z* − 1) = 0, développé."],
+        ["3*x* + *z* − 4 = 0", false, "Tu as mis le point à la place de la normale.", "Quels nombres se placent devant *x*, *y*, *z* ?"],
+        [eqPlan([...SAV.n, 4]), false, "Remplace par A : 3 + 0 + 1 + 4 ne fait pas 0.", "Remplace *x*, *y*, *z* par ceux de A."],
+      ]) } },
 
     /* ===== 2. Deux vecteurs, un troisième ===== */
     { cle: "dresse", beat: 2, scene: "dresse", set: SOL({ nw: VUV, tit: "Deux vecteurs dans un plan" }),
-      text: ["Deux vecteurs *u⃗* et *v⃗* sont couchés dans un plan.", "On cherche des vecteurs non nuls, orthogonaux aux deux à la fois."],
+      text: ["Reste à trouver le vecteur normal. Deux vecteurs *u⃗* et *v⃗* sont couchés dans un plan.", "On cherche des vecteurs non nuls, orthogonaux aux deux à la fois."],
       pari: { label: "Combien y en a-t-il ?", ...BET([
         ["Un seul", "Le mât en est un. Un mât deux fois plus haut en est un autre."],
         ["Deux, de sens opposés", "Vers le haut et vers le bas, oui. Mais chaque sens en contient beaucoup : des courts et des longs."],

@@ -4,8 +4,8 @@
  * Leçon « Le théorème des valeurs intermédiaires », seconde partie du chapitre « limites et continuité »
  * (format v3). Plan d'auteur : docs/refonte/specs/tvi.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties : ce qu'il faut savoir (un test sur la continuité en un point), l'énigme (le randonneur qui
- * monte, puis redescend par le même sentier), des signes contraires (une fonction qui saute), le théorème
+ * Onze parties : l'énigme (le randonneur qui
+ * monte, puis redescend par le même sentier), ce qu'il faut savoir (un test sur la continuité en un point), des signes contraires (une fonction qui saute), le théorème
  * (Bolzano, 1817), combien de solutions (la stricte monotonie), l'image d'un intervalle (et le rappel du
  * milieu), situer la solution (f(x) = x, le signe, l'encadrement), le retour à l'énigme, deux extraits du
  * bac (2021 et 2024), la dichotomie (SM seulement), le bilan.
@@ -42,7 +42,7 @@ scenesC(ctx,O,COPIES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Des signes contraires',court:'Signes'},{name:'Le théorème',court:'Théorème'},{name:'Combien de solutions ?',court:'Combien'},{name:'L’image d’un intervalle',court:'Image'},{name:'Situer la solution',court:'Situer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'SM : la dichotomie',court:'SM'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Des signes contraires',court:'Signes'},{name:'Le théorème',court:'Théorème'},{name:'Combien de solutions ?',court:'Combien'},{name:'L’image d’un intervalle',court:'Image'},{name:'Situer la solution',court:'Situer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'SM : la dichotomie',court:'SM'},{name:'Bilan',court:'Bilan'}
 ];
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
@@ -73,24 +73,24 @@ const ENO21=()=>ENONCE([`2. (0,5) Montrer que l’équation ${M('e^{2x}+e^x+4x=0
 const ENO24=()=>ENONCE([`On considère la fonction numérique ${M('f','f')} définie par ${M('f(x)=x+1-\\ln\\left(e^x-x\\right)','f(x) = x + 1 − ln(e^x − x)')}.`,`[…]`,`c) (0,75) Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique dans l’intervalle ${M(']{-1},0[',']−1, 0[')}`])+ADMIS(`ln 1 = 0 ; ln ${I('u')} &gt; 0 si ${I('u')} &gt; 1 (leçon logarithme). ${f_} est continue sur ℝ (somme et composée de fonctions continues, admis). Les questions 1-a, 3-a et 3-b sont supposées traitées ; le tableau de 3-b, qui paraît aux étapes suivantes, est calculé par la leçon : il n’est pas cité.`,`ln 1, signe de ln, continuité de ${f_}`);
 const ENO24c=()=>ENONCE([`c) (0,75) Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique dans l’intervalle ${M(']{-1},0[',']−1, 0[')}`])+MD(TAB24[0],TAB24[1])+`<p class="tv-note">Tableau de 3-b, calculé par la leçon : il n’est pas cité.</p>`;
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},sujet:'la continuité en un point',
-  text:['Avant l’énigme, un seul test sur la continuité en un point.',{t:`La fonction ${f_} est-elle continue au point ${T.SAV.a} ?`,fort:true}],
+
+/* ===== 0. l'énigme : le sentier ===== */
+{cle:'sentier-pari',beat:0,scene:'courbe',set:Z('sentier',{c1:1}),d:1,sujet:'deux trajets sur un même sentier',
+  text:[`Un randonneur monte du village au refuge, ${T.SENT.km} km de sentier : il part à ${T.SENT.t0} h, arrive à ${T.SENT.t1} h, à son rythme.`,`Le lendemain, il redescend par le même sentier, de ${T.SENT.t0} h à ${T.SENT.t1} h, à un autre rythme.`,{t:'Un endroit où il passe à la même heure les deux jours…',fort:true}],
+  pari:{tranche:'sentier-curseur',...BET([['existe, quel que soit son rythme',PARI_NOTE,1],['existe seulement s’il marche au même rythme les deux jours',PARI_NOTE],['n’existe que par chance',PARI_NOTE]]),
+    reveal:[{p:{c2:1},d:1600},{p:{cx:1},d:600},{p:{lect:1},d:400}],
+    apres:{html:'Pose les deux jours sur un même graphique : un marcheur monte, un autre descend, le même jour.'}}},
+{cle:'sentier-curseur',beat:0,scene:'courbe',set:Z('sentier',{c1:1,c2:1,cx:1,lect:1,cur:1}),d:1,ctl:'r',need:()=>!!(S.rOk||S.rMontre),needLabel:'Essaie les trois rythmes',sujet:'le croisement quand le rythme change',
+  text:['Change le rythme du second jour avec le curseur : la courbe change, le croisement suit.','Deux questions restent ouvertes : pourquoi forcément ? Et combien de fois ?']},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},sujet:'la continuité en un point',
+  text:['Avant de répondre, un seul test sur la continuité en un point.',{t:`La fonction ${f_} est-elle continue au point ${T.SAV.a} ?`,fort:true}],
   verifie:{...VF([
     [`continue au point ${T.SAV.a} : à gauche, à droite et en ${T.SAV.a}, la valeur est la même`,true,`Oui : ${x_}² + 1 s’approche de ${ent(T.SAV.limG)} à gauche, et 3${x_} − 1 vaut ${ent(T.SAV.val)} en ${T.SAV.a}, comme à droite.`],
     [`pas continue au point ${T.SAV.a} : la formule change en ${T.SAV.a}, il y a donc une rupture`,false,`Tu as lu le changement de formule comme une rupture. Ce qui compte : la limite à gauche, la limite à droite et ${f_}(${T.SAV.a}).`,`Calcule ${x_}² + 1 puis 3${x_} − 1 en ${T.SAV.a} : retrouves-tu le même nombre ?`],
     [`continue à droite seulement : 3${x_} − 1 commence en ${T.SAV.a}, ${x_}² + 1 s’arrête`,false,`Tu as oublié la gauche. ${x_}² + 1 s’approche de ${ent(T.SAV.limG)} quand ${x_} s’approche de ${T.SAV.a}, comme ${f_}(${T.SAV.a}) : les deux côtés coïncident.`,`Où va ${x_}² + 1 quand ${x_} s’approche de ${T.SAV.a} par la gauche ?`]]),
     reveal:[{p:{qr:1},d:600},{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:300},{p:{r3:1},d:700,w:300}],
     apres:{tex:[[`\\lim_{x\\to${T.SAV.a}^{-}}f(x)=${T.SAV.limG}`,`lim_{x→${T.SAV.a}⁻} f(x) = ${T.SAV.limG}`],[`f(${T.SAV.a})=\\lim_{x\\to${T.SAV.a}^{+}}f(x)=${T.SAV.val}`,`f(${T.SAV.a}) = lim_{x→${T.SAV.a}⁺} f(x) = ${T.SAV.val}`]]}}},
-
-/* ===== 1. l'énigme : le sentier ===== */
-{cle:'sentier-pari',beat:1,scene:'courbe',set:Z('sentier',{c1:1}),d:1,sujet:'deux trajets sur un même sentier',
-  text:[`Un randonneur monte du village au refuge, ${T.SENT.km} km de sentier : il part à ${T.SENT.t0} h, arrive à ${T.SENT.t1} h, à son rythme.`,`Le lendemain, il redescend par le même sentier, de ${T.SENT.t0} h à ${T.SENT.t1} h, à un autre rythme.`,{t:'Un endroit où il passe à la même heure les deux jours…',fort:true}],
-  pari:{tranche:'sentier-curseur',...BET([['existe, quel que soit son rythme',PARI_NOTE,1],['existe seulement s’il marche au même rythme les deux jours',PARI_NOTE],['n’existe que par chance',PARI_NOTE]]),
-    reveal:[{p:{c2:1},d:1600},{p:{cx:1},d:600},{p:{lect:1},d:400}],
-    apres:{html:'Pose les deux jours sur un même graphique : un marcheur monte, un autre descend, le même jour.'}}},
-{cle:'sentier-curseur',beat:1,scene:'courbe',set:Z('sentier',{c1:1,c2:1,cx:1,lect:1,cur:1}),d:1,ctl:'r',need:()=>!!(S.rOk||S.rMontre),needLabel:'Essaie les trois rythmes',sujet:'le croisement quand le rythme change',
-  text:['Change le rythme du second jour avec le curseur : la courbe change, le croisement suit.','Deux questions restent ouvertes : pourquoi forcément ? Et combien de fois ?']},
 
 /* ===== 2. des signes contraires ===== */
 {cle:'saut',beat:2,scene:'courbe',set:Z('saut',{p1:1,p2:1}),d:1,sujet:'des signes contraires aux bornes',

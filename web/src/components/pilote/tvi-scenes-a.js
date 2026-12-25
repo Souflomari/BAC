@@ -21,7 +21,7 @@ export function scenesA(ctx, O) {
 const { E, clamp, show, scene, defs } = ctx;
 const { fx, setFx, titre } = O;
 
-/* ---------- 0. ce qu'il faut savoir : un test sur la continuité en un point ---------- */
+/* ---------- 1. ce qu'il faut savoir : un test sur la continuité en un point ---------- */
 scene("savoir", {
   p: { q: 0, qr: 0, r1: 0, r2: 0, r3: 0 },
   build(g) {
