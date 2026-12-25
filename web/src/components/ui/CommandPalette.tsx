@@ -101,6 +101,7 @@ const MOTS_LECON: Record<string, string> = {
   "plans-spheres": "géométrie espace produit scalaire orthogonal vecteur normal équation cartésienne plan distance sphère tangent cercle représentation paramétrique",
   "produit-vectoriel": "géométrie espace trois points plan (ABC) vecteur normal alignés colinéaires aire triangle parallélogramme distance point droite repère orthonormé direct",
   climat: "effet de serre CO2 méthane réchauffement pergélisol ozone CFC pluies acides nucléaire radioactivité déchets énergies renouvelables",
+  "geologie-chaines": "géologie montagnes tectonique plaques pli anticlinal synclinal faille inverse normale chevauchement nappe de charriage klippe fenêtre ophiolite obduction subduction collision suture Rif Himalaya Alpes",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
   dechets: "ordures compostage compost méthanisation biogaz méthane incinération recyclage lixiviat décharge tri DBO5",

@@ -53,6 +53,7 @@ import { EXERCICES as eaux } from "./eaux.js";
 import { EXERCICES as plansSpheres } from "./plans-spheres.js";
 import { EXERCICES as produitVectoriel } from "./produit-vectoriel.js";
 import { EXERCICES as climat } from "./climat.js";
+import { EXERCICES as geologieChaines } from "./geologie-chaines.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 import { EXERCICES as particuleChargee } from "./particule-chargee.js";
 import { EXERCICES as oscillateurElastique } from "./oscillateur-elastique.js";
@@ -111,6 +112,7 @@ export const CATALOGUE = {
   "plans-spheres": plansSpheres,
   "produit-vectoriel": produitVectoriel,
   climat,
+  "geologie-chaines": geologieChaines,
   "mouvement-plan": mouvementPlan,
   "particule-chargee": particuleChargee,
   "oscillateur-elastique": oscillateurElastique,

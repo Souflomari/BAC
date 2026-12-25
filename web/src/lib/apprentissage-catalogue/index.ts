@@ -54,6 +54,7 @@ import { EAUX } from "./eaux";
 import { PLANS_SPHERES } from "./plans-spheres";
 import { PRODUIT_VECTORIEL } from "./produit-vectoriel";
 import { CLIMAT } from "./climat";
+import { GEOLOGIE_CHAINES } from "./geologie-chaines";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
 import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
@@ -112,6 +113,7 @@ export const LECONS: CatalogueLecon[] = [
   PLANS_SPHERES,
   PRODUIT_VECTORIEL,
   CLIMAT,
+  GEOLOGIE_CHAINES,
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
   DECHETS,

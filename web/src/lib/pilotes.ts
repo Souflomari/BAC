@@ -81,6 +81,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "dechets", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les ordures ménagères", filieres: ["pc"] },
   { cle: "eaux", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les eaux polluées et ce qui s’y accumule", filieres: ["pc"] },
   { cle: "climat", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "L’air, le climat et l’énergie nucléaire", filieres: ["pc"] },
+  { cle: "geologie-chaines", matiere: "svt", chapitre: "chaines-de-montagnes", titre: "Chaînes de montagnes et déformations", filieres: ["svt", "pc"] },
 ];
 
 export function pilotesDuChapitre(matiere: SubjectId, chapitre: string): LeconPilote[] {
