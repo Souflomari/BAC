@@ -3,7 +3,7 @@
 /**
  * Leçon « Le dipôle RC », V3 (plan : docs/refonte/specs/dipole-rc.md, §9 prime sur le reste du plan).
  *
- * Treize parties, 56 étapes : l'énigme (une lampe qui s'allume puis
+ * Treize parties, 57 étapes : l'énigme (une lampe qui s'allume puis
  * s'éteint dans un circuit coupé, puis se rallume sans générateur), ce qu'il faut savoir (sautable), le condensateur (Leyde,
  * armatures, convention récepteur, i = dq/dt, q = Cu, farad, courant constant, association), la charge
  * pas à pas, l'équation différentielle, sa solution (la vérification, les dimensions, i(t), q(t)), la
@@ -513,6 +513,17 @@ const STEPS=[
     [`${RCh} = 1/${pente21} = ${RC21} s, donc ${Ch} = ${C21} µF`,true,`Oui : ${RCh} = 1/${pente21} = ${RC21} s, puis ${Ch} = ${RCh}/${Rh}. L’ordonnée à l’origine donne le même résultat : ${Eh}/(${RCh}) = ${fr(S21.ordo,0)} avec ${Eh} = ${fr(S21.abs,0)} V.`],
     [`${RCh} = ${pente21} s, donc ${Ch} = ${sci(S21.CFauxPente,1)} F`,false,`Tu as pris ${pente21} pour ${RCh} : c’est 1/(${RCh}). ${RCh} = 1/${pente21} = ${RC21} s.`,'La pente vaut-elle RC ou 1/RC ?'],
     [`${RCh} = ${RC21} s, donc ${Ch} = ${RC21} F`,false,`Tu as oublié de diviser par ${Rh}. ${Ch} = ${RCh}/${Rh} = ${RC21} / 10<sup>${Math.round(Math.log10(S21.R))}</sup> = ${sci(S21.C,1)} F.`,'Que faut-il diviser par R pour obtenir C ?']])}},
+{cle:'bac-redige',beat:11,scene:'circuit',set:CI({jeu:'rc',K:1,t:0.3,...ALL,sub:'le montage RC de la leçon'}),sujet:'rédiger : l’équation différentielle de la tension aux bornes de R',
+  text:['Bac PC 2024, session de rattrapage, exercice 4, question 1-1 (0,5 pt). Générateur idéal, K en position 1. À rédiger sur ta feuille.'],
+  html:()=>`<div class="rc-copie"><p>En utilisant la loi d’additivité des tensions, montrer que l’équation différentielle vérifiée par la tension <span class="m" data-tex="u_R(t)">u_R(t)</span> s’écrit sous la forme : <span class="m" data-tex="\\dfrac{du_R(t)}{dt} + \\dfrac{1}{RC}u_R(t) = 0">du_R(t)/dt + (1/RC) u_R(t) = 0</span>.</p></div>`,
+  redige:{sur:0.5,consigne:'Prends une feuille. Écris ta démonstration comme au bac : une ligne par idée. Ensuite, on compare.',
+    indices:[`L’équation demandée contient la dérivée de ${uRh}. Que devient la loi d’additivité quand tu la dérives ?`,`${Eh} est constante. Relie ensuite ${dudt} à ${ih}, puis ${ih} à ${uRh}.`],
+    lignes:[
+      {t:`J’ai écrit la loi d’additivité : <span class="nw">${uRh} + ${uCh} = ${Eh}</span>.`,p:0.125},
+      {t:`J’ai dérivé, avec ${Eh} constante : <span class="nw">d${uRh}/d<i>t</i> + ${dudt} = 0</span>.`,p:0.125},
+      {t:`J’ai utilisé <span class="nw">${ih} = ${Ch} ${dudt}</span> et <span class="nw">${uRh} = ${Rh} ${ih}</span>, d’où <span class="nw">${dudt} = ${uRh}/(${RCh})</span>.`,p:0.125},
+      {t:'J’ai remplacé et conclu par l’équation du sujet.',p:0.125}],
+    note:`Partir de <span class="nw">${uRh} = ${RCh} ${dudt}</span>, avec <span class="nw">${uCh} = ${Eh} − ${uRh}</span>, est juste aussi. Le sujet compte 0,5 point ; le partage ligne par ligne est le nôtre.`}},
 
 /* ===== 12. bilan ===== */
 {cle:'q1',beat:12,scene:'courbe',set:CV({jeu:'bac22',curve:1,rep:3}),sujet:'63 % sur une courbe qui descend',

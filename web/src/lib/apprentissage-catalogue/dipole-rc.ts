@@ -40,7 +40,7 @@ export const DIPOLE_RC: CatalogueLecon = {
   lecon: "dipole-rc",
   matiere: "physique",
   signature:
-    "allumage,flash,sav-test,sav-rappel,leyde,armatures,q-u,parallele,allure,i0,pas-pari,pas-reste,pas,permanent,courant-constant,convention,dqdt,ed-maille,ed-i,ed-q,x-test,expo-rappel,verif,verif-ident,dim,i-t,rappel,tangente,val-tau,lecture-63,reste,cinq-tau,double,influence-E,curseurs,ed-decharge,sol-decharge,i-decharge,v-37,energie-pari,energie-etablir,energie-calc,oscillo,oscillo-lire,retour-lampe,bac,bac-ed,bac-R,bac-C,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
+    "allumage,flash,sav-test,sav-rappel,leyde,armatures,q-u,parallele,allure,i0,pas-pari,pas-reste,pas,permanent,courant-constant,convention,dqdt,ed-maille,ed-i,ed-q,x-test,expo-rappel,verif,verif-ident,dim,i-t,rappel,tangente,val-tau,lecture-63,reste,cinq-tau,double,influence-E,curseurs,ed-decharge,sol-decharge,i-decharge,v-37,energie-pari,energie-etablir,energie-calc,oscillo,oscillo-lire,retour-lampe,bac,bac-ed,bac-R,bac-C,bac-2a,bac-2b,bac-2c,bac-redige,q1,q2,q3,fin",
   questions: {
     allumage: { capacites: [], juste: null, options: [{ t: "reste éteinte : l’isolant coupe", e: "aucune" }, { t: "s’allume et reste allumée", e: "aucune" }, { t: "s’allume, puis s’éteint peu à pe", e: "aucune" }] },
     flash: { capacites: [], juste: null, options: [{ t: "rien : sans générateur, pas de c", e: "aucune" }, { t: "la lampe se rallume, puis s’étei", e: "aucune" }, { t: "la lampe se rallume et reste all", e: "aucune" }] },
