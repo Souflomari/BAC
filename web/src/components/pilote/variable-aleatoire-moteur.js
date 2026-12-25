@@ -6,7 +6,7 @@
  * Les sujets cités, mot pour mot : docs/sujets/maths/{denombrement,probabilites-conditionnelles}.md (2018 et 2023 normales) et
  * docs/sujets/_incoming/maths-probabilites-espace-2010-2025.md (2017 et 2023 rattrapages, 2025 normale), relus sur le scan.
  *
- * Huit parties : ce qu'il faut savoir ; un jeu (l'énigme) ; un nombre par tirage (la figure-clé : les tirages se rangent en
+ * Huit parties : un jeu (l'énigme) ; ce qu'il faut savoir ; un nombre par tirage (la figure-clé : les tirages se rangent en
  * colonnes) ; la moyenne à la longue ; l'écart ; répéter (la loi binomiale) ; le bac ; le bilan.
  * Les scènes : variable-aleatoire-scenes-{a,b}.js ; les lois, en fractions exactes : variable-aleatoire-outils.js.
  */
@@ -47,7 +47,7 @@ neuf();
 
 /* ---------- le script ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Un jeu", court: "Jeu" }, { name: "Un nombre pour chaque tirage", court: "Loi" }, { name: "Sur un grand nombre de parties", court: "Moyenne" },
+  { name: "Un jeu", court: "Jeu" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Un nombre pour chaque tirage", court: "Loi" }, { name: "Sur un grand nombre de parties", court: "Moyenne" },
   { name: "Autour de la moyenne", court: "Écart" }, { name: "Répéter la même expérience", court: "Répéter" }, { name: "Au bac : à toi", court: "Bac" }, { name: "Bilan", court: "Bilan" },
 ];
 const BET = (t) => ({ opts: t.map(([x, fb, v]) => (v ? { t: x, fb, vrai: true } : { t: x, fb })) });
@@ -80,21 +80,21 @@ const U17 = { ...U0, u: "r17", ti: "L’urne du sujet", su: "On en tire quatre, 
 const V17 = [0, 1, 2, 3, 4, 5, 6, 7]; // les huit boules qui ne sont pas vertes
 
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "savoir", beat: 0, scene: "loi", sujet: "compter un tirage", set: { ...D0 },
-  text: ["Une urne : trois boules rouges, deux blanches.", "On en tire deux simultanément. Voici les dix tirages possibles.", { t: "Quelle est la probabilité d’avoir deux rouges ?", fort: true }],
-  pari: { reveal: [{ p: { s: RR, so: 1 }, d: 700 }], apres: { html: 'Ces dix tirages ont la même chance. C’est la méthode de <a href="/pilote/denombrement">Compter un tirage</a>.' }, ...VF([
-    [F([3, 10]), true, "Oui : R₁R₂, R₁R₃ et R₂R₃, sur dix tirages."],
-    [F([6, 10]), false, "3 sur 5, donc 6/10, c’est la part des rouges dans l’urne : la chance pour une seule boule.", "Montre du doigt les cases qui n’ont que des R."],
-    [F([3, 20]), false, "20, c’est le nombre de tirages avec un ordre. Ici, chaque paire a une seule case.", "Combien de tirages vois-tu en tout ?"]]) } },
 
-/* ===== 1. un jeu ===== */
-{ cle: "jeu", beat: 1, scene: "des", set: { ...JEU },
+/* ===== 0. un jeu ===== */
+{ cle: "jeu", beat: 0, scene: "des", set: { ...JEU },
   text: ["On lance un dé. Un 6 te donne 20 points.", "Avec une autre face, tu perds 5 points.", { t: "Tu joues 600 fois. Comment finis-tu ?", fort: true }],
   pari: { tranche: "longue", apres: { html: "Pour répondre, il faut un nombre pour chaque résultat, et la chance de chacun." }, ...BET([
     ["Avec bien plus de points", "Garde ton idée : on va la calculer."],
     ["Avec bien moins de points", "Garde ton idée : on va la calculer.", 1],
     ["À peu près comme au début", "Garde ton idée : on va la calculer."]]) } },
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "savoir", beat: 1, scene: "loi", sujet: "compter un tirage", set: { ...D0 },
+  text: ["Commence par la chance, avec une urne : trois boules rouges, deux blanches.", "On en tire deux simultanément. Voici les dix tirages possibles.", { t: "Quelle est la probabilité d’avoir deux rouges ?", fort: true }],
+  pari: { reveal: [{ p: { s: RR, so: 1 }, d: 700 }], apres: { html: 'Ces dix tirages ont la même chance. C’est la méthode de <a href="/pilote/denombrement">Compter un tirage</a>.' }, ...VF([
+    [F([3, 10]), true, "Oui : R₁R₂, R₁R₃ et R₂R₃, sur dix tirages."],
+    [F([6, 10]), false, "3 sur 5, donc 6/10, c’est la part des rouges dans l’urne : la chance pour une seule boule.", "Montre du doigt les cases qui n’ont que des R."],
+    [F([3, 20]), false, "20, c’est le nombre de tirages avec un ordre. Ici, chaque paire a une seule case.", "Combien de tirages vois-tu en tout ?"]]) } },
 
 /* ===== 2. un nombre pour chaque tirage ===== */
 { cle: "nombre", beat: 2, scene: "loi", sujet: "ce que vaut X", set: { ...D0, cadre: 0 },

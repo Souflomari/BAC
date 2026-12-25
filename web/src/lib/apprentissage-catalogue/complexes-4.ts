@@ -31,10 +31,10 @@ export const COMPLEXES_4: CatalogueLecon = {
   lecon: "complexes-4",
   matiere: "maths",
   signature:
-    "sav-test,sav-rappel,polygone-pari,polygone-curseur,racines-unite,racines-j,racines-a,developper,moitie,moitie-signe,transformation,difference,rappel,retour,composee-regle,composee-rot,composee-trans,composee-homo,centre-deux-points,angle-droit,cocyclique,barycentre,bac,bac-a,bac-a-2,bac-copie,bac-2,bac-2-b,bac-2-c,q1,q2,q3,q4,fin",
+    "polygone-pari,polygone-curseur,sav-test,sav-rappel,racines-unite,racines-j,racines-a,developper,moitie,moitie-signe,transformation,difference,rappel,retour,composee-regle,composee-rot,composee-trans,composee-homo,centre-deux-points,angle-droit,cocyclique,barycentre,bac,bac-a,bac-a-2,bac-copie,bac-2,bac-2-b,bac-2-c,q1,q2,q3,q4,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "ei2π/3", e: "aucune" }, { t: "4eiπ/6", e: "cx4.moivre-faux" }, { t: "eiπ/24", e: "cx4.moivre-faux" }] },
     "polygone-pari": { capacites: [], juste: null, options: [{ t: "une seule", e: "aucune" }, { t: "deux", e: "aucune" }, { t: "trois", e: "aucune" }, { t: "une infinité", e: "aucune" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "ei2π/3", e: "aucune" }, { t: "4eiπ/6", e: "cx4.moivre-faux" }, { t: "eiπ/24", e: "cx4.moivre-faux" }] },
     "racines-unite": { capacites: RAC, juste: 0, options: [{ t: "ei2kπ/n, k ∈ {0, …, n − 1}", e: "aucune" }, { t: "eikπ/n, k ∈ {0, …, n − 1}", e: "cx4.racines-pas" }, { t: "eikπ/n, k ∈ {0, …, n}", e: "cx4.racines-pas" }] },
     "racines-j": { capacites: RAC, juste: 0, options: [{ t: "0", e: "aucune" }, { t: "2", e: "cx4.cos-signe" }, { t: "1 + √3 i", e: "cx4.somme-diff-conj" }] },
     "racines-a": { capacites: RAC, juste: 0, options: [{ t: "2ei(π/6 + 2kπ/3), k ∈ {0, 1, 2}", e: "aucune" }, { t: "2ei(π/2 + 2kπ/3), k ∈ {0, 1, 2}", e: "cx4.racines-argument" }, { t: "8ei(π/2 + 2kπ/3), k ∈ {0, 1, 2}", e: "cx4.racines-module" }] },

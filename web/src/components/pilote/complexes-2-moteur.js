@@ -4,7 +4,7 @@
  * Leçon « Nombres complexes, deuxième partie » : tourner et agrandir (format v3). Plan d'auteur :
  * docs/refonte/specs/nombres-complexes-2.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Dix parties : ce qu'il faut savoir (les angles orientés), l'énigme (multiplier par 1 + i tourne ET agrandit),
+ * Dix parties : l'énigme (multiplier par 1 + i tourne ET agrandit), ce qu'il faut savoir (les angles orientés),
  * l'argument et les formes trigonométrique et exponentielle, multiplier (la règle du produit, le quotient, la somme,
  * le conjugué), les puissances (Moivre, avec la pause et le rappel), le retour à l'énigme, les transformations
  * (rotation, homothétie, translation, centre), la géométrie par un quotient (angle, nature, alignement), la fin de deux
@@ -57,7 +57,7 @@ scenesC(ctx,O,PIEGES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'L’argument',court:'Argument'},{name:'Multiplier',court:'Produit'},{name:'Les puissances',court:'Moivre'},{name:'Retour à l’énigme',court:'Retour'},{name:'Les transformations',court:'Transfos'},{name:'La géométrie par les complexes',court:'Géométrie'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’argument',court:'Argument'},{name:'Multiplier',court:'Produit'},{name:'Les puissances',court:'Moivre'},{name:'Retour à l’énigme',court:'Retour'},{name:'Les transformations',court:'Transfos'},{name:'La géométrie par les complexes',court:'Géométrie'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
 ];
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
@@ -73,26 +73,17 @@ const FA_SUB=`*a* : module ${T.modStr(Q(FA.r2,1),'svg')}, argument ${T.AS(FA.k)}
 const FA_PL=PL({z:'fa',zv:1,geste:'rot',rc:'O',rth:`a${FA.k}`,rk:'2',u:1,mlab:'M′',seg:1,lv:1,sub:FA_SUB,...lect(T.MODS(W1),T.MODS(FA.az))});
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'la mesure principale d’un angle',
-  text:['Avant l’énigme, un test sur les angles orientés. Réussi du premier coup, il te permet de passer le rappel.',{t:`Quelle est la mesure principale de ${AH(T.SAV.k)}, dans ${M('\\left]-\\pi\\,;\\,\\pi\\right]',']−π ; π]')} ?`,fort:true}],
-  verifie:{...VF([
-    [M(T.angStr(T.SAV.ok,'tex'),AH(T.SAV.ok)),true,`Oui : ${AH(T.SAV.k)} − 2π = ${AH(T.SAV.ok)}. Un tour complet vaut 2π, on le retranche.`],
-    [MA(T.SAV.moinsPi),false,`Tu as retranché π. Pour tomber dans ]−π ; π], on retranche un tour complet, c’est-à-dire 2π.`,'Quelle est la valeur d’un tour complet ? Retranche-la à l’angle de départ.'],
-    [MA(T.SAV.inverse),false,`Tu as calculé 2π − ${AH(T.SAV.k)} : la soustraction est à l’envers. On retranche le tour à l’angle : ${AH(T.SAV.k)} − 2π.`,`Quel est le plus grand, ${AH(T.SAV.k)} ou 2π ? Quel est donc le signe de ${AH(T.SAV.k)} − 2π ?`]]),reveal:[{p:{qr:1},d:700}]}},
-{cle:'sav-rappel',beat:0,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
-  text:['Trois faits serviront dans toute la leçon.',{t:'Les valeurs remarquables du cosinus et du sinus.',a:0},{t:'Le module est la distance de O au point.',a:1},{t:`Multiplier par ${I}, c’est tourner d’un quart de tour.`,a:2}]},
 
-/* ===== 1. l'énigme ===== */
-{cle:'ou-va',beat:1,scene:'plan',d:1,set:PL({z:'z0',zv:1,geste:'rot',rc:'O',rth:`a${T.K_W1}`,rk:'r2',u:0,opts:'ouva',ov:1,mlab:'M′',sub:`Multiplier par ${T.S(W1)}`,zp:'b',...L_ENIGME}),sujet:'multiplier par 1 + i',
-  text:['Dans la première partie, multiplier par i faisait tourner le point d’un quart de tour autour de O.',`Multiplie maintenant ${Z} = ${h(Z0)} par ${h(W1)}.`,{t:`Où arrive le point M′ d’affixe (${h(W1)})${Z} ?`,fort:true}],
+/* ===== 0. l'énigme ===== */
+{cle:'ou-va',beat:0,scene:'plan',d:1,set:PL({z:'z0',zv:1,geste:'rot',rc:'O',rth:`a${T.K_W1}`,rk:'r2',u:0,opts:'ouva',ov:1,mlab:'M′',sub:`Multiplier par ${T.S(W1)}`,zp:'b',...L_ENIGME}),sujet:'multiplier par 1 + i',
+  text:['Dans la leçon précédente, multiplier par i faisait tourner le point d’un quart de tour autour de O.',`Multiplie maintenant ${Z} = ${h(Z0)} par ${h(W1)}.`,{t:`Où arrive le point M′ d’affixe (${h(W1)})${Z} ?`,fort:true}],
   pari:{...VF([
     [`en A, au point d’affixe ${h(T.IZ0)}`,false,`Tu as fait un quart de tour, comme pour ${I}. Mais le facteur est ${h(W1)}, pas ${I} : le produit se développe.`,`Développe (${h(W1)})(${h(Z0)}) avec ${sup(I,2)} = −1 : quelle partie réelle trouves-tu ?`],
     [`en B, au point d’affixe ${h(T.P0)}`,true,`Oui : (${h(W1)})(${h(Z0)}) = ${cre(Z0)} + ${cim(Z0)}${I} + ${cre(Z0)}${I} + ${cim(Z0)}${sup(I,2)} = ${h(T.P0)}.`],
-    [`en C, au point d’affixe ${h(T.T0)}`,false,`Tu as ajouté ${h(W1)} : c’est la translation de la première partie. Ici, on multiplie.`,`${Z} + (${h(W1)}) ou (${h(W1)}) × ${Z} : lequel cherche-t-on ?`]]),
+    [`en C, au point d’affixe ${h(T.T0)}`,false,`Tu as ajouté ${h(W1)} : c’est la translation de la leçon précédente. Ici, on multiplie.`,`${Z} + (${h(W1)}) ou (${h(W1)}) × ${Z} : lequel cherche-t-on ?`]]),
     reveal:[{p:{u:1,seg:1,lv:1},d:1800}],
     apres:{html:`Le point a tourné autour de O, et il s’est éloigné : OM′ = ${T.modStr(T.RET.mod,'html')} × OM. Ni quart de tour, ni translation. La spirale montre le résultat du calcul, rien de plus.`}}},
-{cle:'wessel',beat:1,scene:'plan',d:1,tag:'1797',set:PL({z:'z0',zv:1,zl:MZ0,geste:'rot',rc:'O',rth:`a${T.K_W1}`,rk:'r2',u:1,mlab:'M′',seg:1,lv:1,pts:'w1',pv:1,arcs:'wessel',ar:0,sub:'Une règle sur les directions',...L_ENIGME}),sujet:'la règle de Wessel sur les angles',
+{cle:'wessel',beat:0,scene:'plan',d:1,tag:'1797',set:PL({z:'z0',zv:1,zl:MZ0,geste:'rot',rc:'O',rth:`a${T.K_W1}`,rk:'r2',u:1,mlab:'M′',seg:1,lv:1,pts:'w1',pv:1,arcs:'wessel',ar:0,sub:'Une règle sur les directions',...L_ENIGME}),sujet:'la règle de Wessel sur les angles',
   text:['En 1797, l’arpenteur norvégien Caspar Wessel, au service du Danemark, manie des segments qui ont une longueur et une direction.','Pour leur produit, il pose une règle de directions.',`Le cas que tu connais : ${I} fait l’angle ${AH(KI)} avec l’axe des réels, et ${I}${Z} est ${Z} tourné de ${AH(KI)}.`,{t:`D’après la figure, la direction de ${NW(`(${h(W1)})${Z}`)} s’obtient…`,fort:true}],
   pari:{...VF([
     [`en multipliant l’angle de ${Z} par celui de ${NW(h(W1))}`,false,`Le cas de ${I} le réfute : multiplier l’angle de ${Z} par ${AH(KI)} ne donne pas ${Z} tourné de ${AH(KI)}. Sur la figure, l’écart entre les deux arcs est celui de ${h(W1)}.`,`Pour ${I}, l’angle de ${I}${Z} est celui de ${Z} plus ${AH(KI)} : multiplier les angles redonne-t-il ce résultat ?`],
@@ -100,6 +91,15 @@ const STEPS=[
     [`en retranchant à l’angle de ${Z} celui de ${NW(h(W1))}`,false,`Tu as retranché l’angle de ${h(W1)} : sur la figure, OM′ est plus écarté de l’axe des réels que OM, de l’arc de ${h(W1)}. Cet arc s’ajoute à l’angle de ${Z}.`,`Sur la figure, OM′ est-il plus ou moins écarté de l’axe des réels que OM ?`]]),
     reveal:[{p:{ar:1},d:1500}],
     apres:{html:`Wessel pose que la direction du produit s’écarte de celle d’un facteur autant que l’autre facteur s’écarte de l’axe : les angles depuis l’axe s’ajoutent. Et les longueurs se multiplient : ${T.OM0H} × ${modStr(T.RET.mod,'html')} = ${T.OMP0H}. <b>Multiplier, c’est tourner et agrandir.</b> Deux questions restent ouvertes : cette règle vaut-elle pour tous les nombres, et pourquoi ? Comment lire, sur un nombre, l’angle dont il fait tourner et le facteur dont il agrandit ?`}}},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'la mesure principale d’un angle',
+  text:['Avant de répondre, un test sur les angles orientés. Réussi du premier coup, il te permet de passer le rappel.',{t:`Quelle est la mesure principale de ${AH(T.SAV.k)}, dans ${M('\\left]-\\pi\\,;\\,\\pi\\right]',']−π ; π]')} ?`,fort:true}],
+  verifie:{...VF([
+    [M(T.angStr(T.SAV.ok,'tex'),AH(T.SAV.ok)),true,`Oui : ${AH(T.SAV.k)} − 2π = ${AH(T.SAV.ok)}. Un tour complet vaut 2π, on le retranche.`],
+    [MA(T.SAV.moinsPi),false,`Tu as retranché π. Pour tomber dans ]−π ; π], on retranche un tour complet, c’est-à-dire 2π.`,'Quelle est la valeur d’un tour complet ? Retranche-la à l’angle de départ.'],
+    [MA(T.SAV.inverse),false,`Tu as calculé 2π − ${AH(T.SAV.k)} : la soustraction est à l’envers. On retranche le tour à l’angle : ${AH(T.SAV.k)} − 2π.`,`Quel est le plus grand, ${AH(T.SAV.k)} ou 2π ? Quel est donc le signe de ${AH(T.SAV.k)} − 2π ?`]]),reveal:[{p:{qr:1},d:700}]}},
+{cle:'sav-rappel',beat:1,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
+  text:['Trois faits serviront dans toute la leçon.',{t:'Les valeurs remarquables du cosinus et du sinus.',a:0},{t:'Le module est la distance de O au point.',a:1},{t:`Multiplier par ${I}, c’est tourner d’un quart de tour.`,a:2}]},
 
 /* ===== 2. l'argument ===== */
 {cle:'argument',beat:2,scene:'plan',d:1,set:PL({z:'z0',zv:1,zl:MZ0,arcs:'argz',ar:1,rv:1,sub:'L’argument d’un complexe'}),sujet:'l’argument',
@@ -416,7 +416,7 @@ S.aOk=false;S.aMontre=false;S.aEssais=0;S.aMod=[DEP_M];S.aArg=[DEP_A];S.aDispo=f
 const resetS=()=>{S.aOk=false;S.aMontre=false;S.aEssais=0;S.aMod=[DEP_M];S.aArg=[DEP_A];S.aDispo=false;};
 // le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer le rappel
 function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='sav-test')return;
-  if(ctx.juste('sav-test')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="ou-va">Passer à l’énigme →</button>`;}
+  if(ctx.juste('sav-test')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="argument">Passer à la suite →</button>`;}
 let minuteur=null;
 const CTL={
   saut:{html:()=>'<div id="saut"></div>',init(){majSaut();}},

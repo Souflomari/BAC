@@ -45,7 +45,7 @@ const check = (cond, quoi) => { if (!cond) throw new Error(`complexes-3 : contr�
 const PI = Math.PI, PI12 = PI / 12;
 const presque = (a, b, e = 1e-9) => Math.abs(a - b) < e;
 
-/* ---------- partie 0 : le test et les rappels ---------- */
+/* ---------- partie 1 : le test et les rappels ---------- */
 export const SAV = { k: 4 };                                                  // e^{iπ/3}
 SAV.z = fromPolar(1, SAV.k);
 SAV.ok = -SAV.k;                                                              // e^{−iπ/3} : le conjugué

@@ -23,7 +23,7 @@ const { fx, setFx } = O;
 
 E("rect", { x: PL.x0, y: PL.y0 - 4, width: PL.x1 - PL.x0, height: PL.y1 - PL.y0 + 8 }, E("clipPath", { id: "cx-clip-card" }, defs));
 
-/* ---------- 0. ce qu'il faut savoir : un test, puis trois rappels ---------- */
+/* ---------- 1. ce qu'il faut savoir : un test, puis trois rappels ---------- */
 scene("savoir", {
   p: { q: 0, qr: 0, r1: 0, r2: 0, r3: 0 },
   build(g) {
@@ -45,7 +45,7 @@ scene("savoir", {
   },
 });
 
-/* ---------- 1. l'énigme : la courbe de y = x³ − 15x − 4 ---------- */
+/* ---------- 0. l'énigme : la courbe de y = x³ − 15x − 4 ---------- */
 const XM = 5, YM = 32;
 const X = (x) => PL.x0 + ((x + XM) / (2 * XM)) * (PL.x1 - PL.x0);
 const Y = (y) => (PL.y0 + PL.y1) / 2 - (y / YM) * ((PL.y1 - PL.y0) / 2);

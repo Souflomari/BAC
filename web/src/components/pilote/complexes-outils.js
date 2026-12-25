@@ -176,7 +176,7 @@ export function resoudre(a, b, c) {
    LES DONNÉES, PARTIE PAR PARTIE
    ====================================================================================== */
 
-/* ---------- partie 0 : ce qu'il faut savoir, l'équation x² − 2x + 5 = 0 ---------- */
+/* ---------- partie 1 : ce qu'il faut savoir, l'équation x² − 2x + 5 = 0 ---------- */
 export const SAV = { a: 1, b: -2, c: 5 };
 export const SAV_DELTA = SAV.b * SAV.b - 4 * SAV.a * SAV.c;                    // −16
 export const SAV_DELTA_SIGNE = SAV.b * SAV.b + 4 * SAV.a * SAV.c;              // 24 : le signe de −4ac perdu
@@ -195,7 +195,7 @@ export const polyTex = (a, b, c, v = "x") => polyScene(a, b, c).replace(/\*x\*\^
 export const polyPlain = (a, b, c, v = "x") => polyScene(a, b, c).replace(/\*x\*\^\{2\}/g, `${v}²`).replace(/\*x\*/g, v);
 export const polyHtml = (a, b, c, v = "x") => polyScene(a, b, c).replace(/\*x\*\^\{2\}/g, `<i>${v}</i><sup>2</sup>`).replace(/\*x\*/g, `<i>${v}</i>`);
 
-/* ---------- partie 1 : l'énigme de Cardan, x³ = 15x + 4 ---------- */
+/* ---------- partie 0 : l'énigme de Cardan, x³ = 15x + 4 ---------- */
 export const CARDAN = { p: 15, q: 4 };
 export const X4 = 4;
 export const CARDAN_GAUCHE = X4 ** 3, CARDAN_DROITE = CARDAN.p * X4 + CARDAN.q;            // 64 et 64

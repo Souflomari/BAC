@@ -29,10 +29,10 @@ export const CONDITIONNELLES: CatalogueLecon = {
   lecon: "conditionnelles",
   matiere: "maths",
   signature:
-    "savoir,test,sachant,formule,sens,lire,retour,deux-temps,multiplier,arbre,bouts,totales,rebours,portes,rappel,rien-change,regle,produit,incompatibles,remise,bac-geste,bac-inter,bac-copie,bac-sachant,seul-branche,seul-b,seul-sachant,seul-inter,seul-court,seul-indep,copie,fin",
+    "test,savoir,sachant,formule,sens,lire,retour,deux-temps,multiplier,arbre,bouts,totales,rebours,portes,rappel,rien-change,regle,produit,incompatibles,remise,bac-geste,bac-inter,bac-copie,bac-sachant,seul-branche,seul-b,seul-sachant,seul-inter,seul-court,seul-indep,copie,fin",
   questions: {
-    savoir: { capacites: PRO, juste: 0, options: [{ t: "4/10", e: "aucune" }, { t: "3/10", e: "cond.produit-suppose" }, { t: "7/10", e: "den.communs-mal-comptes" }] },
     test: { capacites: [], juste: null, options: [{ t: "Plus de 90 %", e: "aucune" }, { t: "Environ 50 %", e: "aucune" }, { t: "Environ 10 %", e: "aucune" }] },
+    savoir: { capacites: PRO, juste: 0, options: [{ t: "4/10", e: "aucune" }, { t: "3/10", e: "cond.produit-suppose" }, { t: "7/10", e: "den.communs-mal-comptes" }] },
     sachant: { capacites: [], juste: null, options: [{ t: "5/10", e: "aucune" }, { t: "4/6", e: "aucune" }, { t: "4/10", e: "aucune" }] },
     formule: { capacites: CON, juste: 0, options: [{ t: "(4/10) / (6/10)", e: "aucune" }, { t: "(5/10) / (6/10)", e: "cond.barre-division" }, { t: "(4/10) / (5/10)", e: "cond.sens-echange" }] },
     sens: { capacites: CON, juste: 0, options: [{ t: "4/5", e: "aucune" }, { t: "4/6", e: "cond.sens-echange" }, { t: "6/10", e: "cond.univers-garde" }] },

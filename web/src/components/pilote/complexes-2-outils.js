@@ -57,7 +57,7 @@ export const angNumQ = (q) => Math.PI * qnum(q);
 const check = (cond, quoi) => { if (!cond) throw new Error(`complexes-2 : contrôle raté (${quoi})`); };
 const PI = Math.PI, PI12 = PI / 12;
 
-/* ---------- partie 0 : le test et les rappels ---------- */
+/* ---------- partie 1 : le test et les rappels ---------- */
 export const SAV = { k: 21 };                                            // 7π/4
 SAV.ok = angRed(SAV.k);                                                  // −π/4 : 7π/4 − 2π
 SAV.moinsPi = SAV.k - 12;                                                // 3π/4 : on a retranché π
@@ -65,7 +65,7 @@ SAV.inverse = 24 - SAV.k;                                                // π/4
 check(SAV.ok === -3 && SAV.moinsPi === 9 && SAV.inverse === 3, "sav-test");
 export const REMARQ = [2, 3, 4].map((k) => ({ k, c: rStr(fromPolar(1, k).re, "html"), s: rStr(fromPolar(1, k).im, "html") }));   // π/6, π/4, π/3
 
-/* ---------- partie 1 : l'énigme, z = 3 + 2i multiplié par 1 + i ---------- */
+/* ---------- partie 0 : l'énigme, z = 3 + 2i multiplié par 1 + i ---------- */
 export const Z0 = C(3, 2);
 export const W1 = C(1, 1);
 export const K_W1 = argK(W1);                                            // π/4

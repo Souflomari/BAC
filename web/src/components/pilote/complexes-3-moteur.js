@@ -4,8 +4,8 @@
  * Leçon « Nombres complexes, troisième partie » : Euler, linéarisation, ensembles de points (format v3). Plan d'auteur :
  * docs/refonte/specs/complexes-3.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Huit parties, 26 étapes, les trois filières : ce qu'il faut savoir (le conjugué de e^{iπ/3}), l'énigme (cos²x a l'allure
- * d'une onde : laquelle ?), un nombre et son miroir (e^{ix} + e^{−ix}, Euler, 1748), linéariser (cos²x, sin²x), le retour à
+ * Huit parties, 26 étapes, les trois filières : l'énigme (cos²x a l'allure
+ * d'une onde : laquelle ?), ce qu'il faut savoir (le conjugué de e^{iπ/3}), un nombre et son miroir (e^{ix} + e^{−ix}, Euler, 1748), linéariser (cos²x, sin²x), le retour à
  * l'énigme (cos³x, avec la pause et le rappel), le module et les ensembles de points (médiatrice, cercle), au bac (SExp 2020
  * commenté, SM 2023 à compléter), puis le bilan. La partie SM (zⁿ = a, développement, composées, cocyclicité) est une autre
  * leçon (`complexes-4`) : aucune étape ici n'est réservée à une filière.
@@ -52,7 +52,7 @@ scenesC(ctx,O,COPIES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Un nombre et son miroir',court:'Euler'},{name:'Linéariser',court:'Calcul'},{name:'Retour à l’énigme',court:'Retour'},{name:'Le module et les ensembles de points',court:'Ensembles'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Un nombre et son miroir',court:'Euler'},{name:'Linéariser',court:'Calcul'},{name:'Retour à l’énigme',court:'Retour'},{name:'Le module et les ensembles de points',court:'Ensembles'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
 ];
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
@@ -70,20 +70,9 @@ const CS=k=>{const [c,s]=T.cosSin(k);return {c:rStr(c),s:rStr(s)};};
 const LAB_LIGNE=`La ligne suivante${NNB}?`;
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'le conjugué d’une exponentielle',
-  text:['Avant l’énigme, un test sur le conjugué. Réussi du premier coup, il te permet de passer le rappel.',{t:`Quel est le conjugué de ${EK(SAV.k)} ?`,fort:true}],
-  verifie:{...VF([
-    [EK(SAV.ok),true,`Oui : ${EK(SAV.k)} = cos ${AH(SAV.k)} + ${I} sin ${AH(SAV.k)}, et le miroir par l’axe des réels change le signe de la partie imaginaire : ${EK(SAV.ok)}.`],
-    [`−${EK(SAV.k)}`,false,`Tu as pris l’opposé : −<i>z</i> est le demi-tour autour de O, pas le miroir par l’axe des réels. Le conjugué garde la partie réelle.`,'Le miroir par l’axe des réels change-t-il le signe de la partie réelle ?'],
-    [EK(SAV.pimoins),false,`Tu as pris π − θ : c’est l’argument de l’opposé du conjugué. Le conjugué de ${EI('θ')} a pour argument −θ.`,`Le conjugué garde la partie réelle ${SAV.cos}. Que vaut cos ${AH(SAV.pimoins)} ?`]]),
-    reveal:[{p:{qr:1},d:700}],
-    apres:{tex:[[String.raw`\overline{e^{i\theta}}=\cos\theta-i\sin\theta=e^{-i\theta}`,`le conjugué de ${EI('θ')} = cos θ − ${I} sin θ = ${EI('−θ')}`]]}}},
-{cle:'sav-rappel',beat:0,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
-  text:['Trois faits serviront dans toute la leçon.',{t:'Le produit de deux exponentielles : les exposants s’ajoutent.',a:0},{t:'La formule de Moivre.',a:1},{t:'Le carré et le cube d’une somme.',a:2}]},
 
-/* ===== 1. l'énigme ===== */
-{cle:'onde-pari',beat:1,scene:'onde',d:1,set:OD({f:'cos',dim:'A',cb:1,f2:'cos2',cb2:0,lk:'cos2',ti:'Une onde',sub:'la courbe de cos *x*'}),sujet:'la période et les bornes de cos²x',
+/* ===== 0. l'énigme ===== */
+{cle:'onde-pari',beat:0,scene:'onde',d:1,set:OD({f:'cos',dim:'A',cb:1,f2:'cos2',cb2:0,lk:'cos2',ti:'Une onde',sub:'la courbe de cos *x*'}),sujet:'la période et les bornes de cos²x',
   text:[`Voici la courbe de cos ${X} : une onde de période ${PER.cos.per}, entre ${fr(PER.cos.lo,0)} et ${fr(PER.cos.hi,0)}.`,'Élève chaque valeur au carré.',{t:`À quoi ressemble la courbe de ${C2} : sa plus petite période, ses bornes ?`,fort:true}],
   pari:{...BET([
     [PARI[0].t,`Les bornes, oui. Mais cos(${X} + π) = −cos ${X}, et le carré efface le signe : la courbe se répète dès π. Regarde.`],
@@ -92,8 +81,19 @@ const STEPS=[
     [PARI[3].t,`Comme cos ${X} : le carré ne changerait donc rien ? ${C2} n’est jamais négatif, et la courbe se répète dès π. Regarde.`]]),
     reveal:[{p:{cb2:1},d:1400},{p:{lect:1},d:500}],
     apres:{html:`Le carré efface le signe de cos ${X} : la courbe se répète tous les π, entre ${fr(PER.cos2.lo,0)} et ${fr(PER.cos2.hi,0)}. Elle a l’allure d’une [[onde|onde]] : laquelle, exactement ?`}}},
-{cle:'onde-curseur',beat:1,scene:'onde',d:1,set:OD({n:2,cb:1,f2:'cos',cb2:1,dim:'B',lect:1,ti:'Une onde',sub:'cos^{*n*}*x*, pour *n* de 1 à 4'}),ctl:'n',need:()=>!!(ST.nOk||ST.nMontre),needLabel:'Fais glisser la puissance d’abord',sujet:'la période et les bornes de cosⁿx',
+{cle:'onde-curseur',beat:0,scene:'onde',d:1,set:OD({n:2,cb:1,f2:'cos',cb2:1,dim:'B',lect:1,ti:'Une onde',sub:'cos^{*n*}*x*, pour *n* de 1 à 4'}),ctl:'n',need:()=>!!(ST.nOk||ST.nMontre),needLabel:'Fais glisser la puissance d’abord',sujet:'la période et les bornes de cosⁿx',
   text:['Fais glisser la puissance <i>n</i> de 1 à 4.',{t:'Regarde la période et les valeurs de chaque courbe.',fort:true}]},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'le conjugué d’une exponentielle',
+  text:['Avant de chercher quelle onde est cos²<i>x</i>, un test sur le conjugué. Réussi du premier coup, il te permet de passer le rappel.',{t:`Quel est le conjugué de ${EK(SAV.k)} ?`,fort:true}],
+  verifie:{...VF([
+    [EK(SAV.ok),true,`Oui : ${EK(SAV.k)} = cos ${AH(SAV.k)} + ${I} sin ${AH(SAV.k)}, et le miroir par l’axe des réels change le signe de la partie imaginaire : ${EK(SAV.ok)}.`],
+    [`−${EK(SAV.k)}`,false,`Tu as pris l’opposé : −<i>z</i> est le demi-tour autour de O, pas le miroir par l’axe des réels. Le conjugué garde la partie réelle.`,'Le miroir par l’axe des réels change-t-il le signe de la partie réelle ?'],
+    [EK(SAV.pimoins),false,`Tu as pris π − θ : c’est l’argument de l’opposé du conjugué. Le conjugué de ${EI('θ')} a pour argument −θ.`,`Le conjugué garde la partie réelle ${SAV.cos}. Que vaut cos ${AH(SAV.pimoins)} ?`]]),
+    reveal:[{p:{qr:1},d:700}],
+    apres:{tex:[[String.raw`\overline{e^{i\theta}}=\cos\theta-i\sin\theta=e^{-i\theta}`,`le conjugué de ${EI('θ')} = cos θ − ${I} sin θ = ${EI('−θ')}`]]}}},
+{cle:'sav-rappel',beat:1,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
+  text:['Trois faits serviront dans toute la leçon.',{t:'Le produit de deux exponentielles : les exposants s’ajoutent.',a:0},{t:'La formule de Moivre.',a:1},{t:'Le carré et le cube d’une somme.',a:2}]},
 
 /* ===== 2. un nombre et son miroir ===== */
 {cle:'euler-somme',beat:2,scene:'plan',d:1,tag:'1748',set:PL({vue:'u',circ:'u1',pts:'eul',pv:1,segs:'eul',sub:`le point d’argument ${AS(EUL.k)} et son conjugué`}),sujet:'la somme d’un nombre et de son conjugué',
@@ -331,7 +331,7 @@ ST.nOk=false;ST.nMontre=false;ST.nEssais=0;ST.nVus=[];ST.nDispo=false;
 const resetS=()=>{ST.nOk=false;ST.nMontre=false;ST.nEssais=0;ST.nVus=[];ST.nDispo=false;};
 // le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer le rappel
 function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='sav-test')return;
-  if(ctx.juste('sav-test')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="onde-pari">Passer à l’énigme →</button>`;}
+  if(ctx.juste('sav-test')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="euler-somme">Passer à la suite →</button>`;}
 let minuteur=null;
 const CTL={
   saut:{html:()=>'<div id="saut"></div>',init(){majSaut();}},

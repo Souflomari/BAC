@@ -30,11 +30,11 @@ export const COMPLEXES_2: CatalogueLecon = {
   lecon: "complexes-2",
   matiere: "maths",
   signature:
-    "sav-test,sav-rappel,ou-va,wessel,argument,trigo,arg-calc,expo,vers-alg,fois-a,fois-a-curseur,produit,quotient,somme-arg,conj-arg,moivre,rappel,retour,rotation,transfos,reconnaitre,centre,homothetie,angle,angle-calc,nature,aligne,bac,bac-a,bac-b,bac-c,bac-copie,bac-2,bac-2-b,q1,q2,q3,fin",
+    "ou-va,wessel,sav-test,sav-rappel,argument,trigo,arg-calc,expo,vers-alg,fois-a,fois-a-curseur,produit,quotient,somme-arg,conj-arg,moivre,rappel,retour,rotation,transfos,reconnaitre,centre,homothetie,angle,angle-calc,nature,aligne,bac,bac-a,bac-b,bac-c,bac-copie,bac-2,bac-2-b,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "−π/4", e: "aucune" }, { t: "3π/4", e: "cx2.mesure-principale" }, { t: "π/4", e: "inattention" }] },
     "ou-va": { capacites: GEO, juste: 1, options: [{ t: "en A, au point d’affixe −2 + 3i", e: "cx2.mult-quart-de-tour" }, { t: "en B, au point d’affixe 1 + 5i", e: "aucune" }, { t: "en C, au point d’affixe 4 + 3i", e: "cx2.mult-translation" }] },
     wessel: { capacites: GEO, juste: 1, options: [{ t: "en multipliant l’angle de z par", e: "cx2.arg-operation-fausse" }, { t: "en ajoutant à l’angle de z celui", e: "aucune" }, { t: "en retranchant à l’angle de z ce", e: "cx2.arg-operation-fausse" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "−π/4", e: "aucune" }, { t: "3π/4", e: "cx2.mesure-principale" }, { t: "π/4", e: "inattention" }] },
     "arg-calc": { capacites: ARG, juste: 0, options: [{ t: "−5π/6", e: "aucune" }, { t: "5π/6", e: "cx2.arg-un-seul-nombre" }, { t: "π/6", e: "cx2.arg-un-seul-nombre" }] },
     "vers-alg": { capacites: ARG, juste: 0, options: [{ t: "−√2 + i√2", e: "aucune" }, { t: "√2 − i√2", e: "cx2.cos-sin-inverses" }, { t: "√2 + i√2", e: "cx2.quadrant-signe-perdu" }] },
     "fois-a": { capacites: GEO, juste: 0, options: [{ t: "en C", e: "aucune" }, { t: "en A", e: "cx2.mult-que-tourne" }, { t: "en B", e: "cx2.mult-que-agrandit" }] },
