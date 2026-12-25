@@ -208,7 +208,7 @@ return monterLecon(root, (ctx) => {
       pari: { ...VF([
         [I(0, 1, "(1-t)t^5dt", "∫₀¹ (1 − t)t⁵ dt"), true, "Oui : d*x* = −d*t* et les bornes s’inversent. Les deux signes moins se compensent."],
         [I(1, 0, "(1-t)t^5dt", "∫₁⁰ (1 − t)t⁵ dt"), false, "Tu as bien changé les bornes, mais oublié le signe : d*x* = −d*t*.", "Dérive *t* = 1 − *x* : que vaut d*t* ?"],
-        [`−${I(0, 1, "(1-t)t^5dt", "∫₀¹ (1 − t)t⁵ dt")}`, false, "Tu as le bon signe pour d*x*, mais les bornes sont restées dans le mauvais ordre : *x* = 0 donne *t* = 1.", "La fonction de départ est positive. Ton résultat peut-il être négatif ?"]]),
+        [I(0, 1, "t\\times t^5dt", "∫₀¹ t × t⁵ dt"), false, "Tu as remplacé *x* par *t* tel quel. Mais *t* = 1 − *x*, donc *x* = 1 − *t*.", "Si *t* = 1 − *x*, combien vaut *x* ?"]]),
         reveal: [{ p: { c2: 1, r2: 1, x3: 1, x4: 1 }, d: 1200 }],
         apres: { tex: [[D`J=\int_0^1(t^5-t^6)\,dt=\frac16-\frac17=\frac1{42}`, "J = ∫₀¹ (t⁵ − t⁶) dt = 1/6 − 1/7 = 1/42"]], html: "La figure se retourne, l’aire reste la même." } } },
 
