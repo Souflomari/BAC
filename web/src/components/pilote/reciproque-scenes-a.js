@@ -19,7 +19,7 @@ import {
   F20, B20, LN3, G21, B21, fP, fPp, ROLLE, fD, ROLD, fS, fSp, CORDE, TAFE, IAF, fV, VABS, B19, F19, F19s, F24, SAV,
 } from "./reciproque-outils";
 
-export const PL = { x0: 150, x1: 950, y0: 130, y1: 606 };
+export const PL = { x0: 150, x1: 950, y0: 150, y1: 606 };
 const INF = Infinity;
 const POS = { tl: [PL.x0 + 18, PL.y0 + 30, "start"], tr: [PL.x1 - 18, PL.y0 + 30, "end"], bl: [PL.x0 + 18, PL.y1 - 16, "start"] };
 

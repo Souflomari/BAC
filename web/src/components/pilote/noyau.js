@@ -71,7 +71,9 @@ const ty=s=>String(s).replace(/ ([?!;:»])/g,' $1').replace(/« /g,'« ');
 const typo=h=>String(h).split(/(<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:p
   .replace(/([A-Za-zÀ-ÖØ-öø-ÿ\u0370-\u03FF’']+(?:-[A-Za-zÀ-ÖØ-öø-ÿ\u0370-\u03FF]+)+)/g,'<span class="nw">$1</span>')
   .replace(/ ([×÷=+−→≈≤≥]|&lt;|&gt;)/g,'\u00A0$1')
-  .replace(/\b(ln|log|exp) (?=\S)/g,'$1\u00A0')).join('');
+  .replace(/\b(ln|log|exp) (?=\S)/g,'$1\u00A0')
+  // un point (1 ; 2 ; 3) ou un intervalle [0 ; 3] ne se coupe pas après le point-virgule
+  .replace(/(\u202F;) (?=[−-]?\d[\d,/]*(?:\u202F;|[)\]\[]))/g,'$1\u00A0')).join('');
 const tyP=s=>typo(ty(s));
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
