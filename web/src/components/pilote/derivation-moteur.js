@@ -869,10 +869,12 @@ export function monterPilote(root) {
           st.base.tt = st.pre.tt = S.tb ?? 5; r.value = S.tb ?? 5; $("#ob").textContent = fr(S.tb ?? 5, 1); bt.hidden = bt.disabled = S.tbOk; dire();
           if (S.tb != null) { sc.p.tt = S.tb; sc.render(); }
           r.addEventListener("input", () => poser(+r.value, true)); r.addEventListener("change", lacher);
+          let montre = false; // le bouton reste actif pendant qu'il montre : le foyer du clavier ne se perd pas
           bt.addEventListener("click", async () => {
-            bt.disabled = true; r.disabled = true;
+            if (montre) return;
+            montre = true; r.disabled = true;
             for (let t = S.tb ?? 5; !arret && Math.abs(t - BUT) > 0.05; t += t < BUT ? 0.1 : -0.1) { poser(t); await ctx.wait(70); }
-            if (arret) return; r.disabled = false; poser(BUT); lacher(); suivant();
+            if (arret) return; montre = r.disabled = false; poser(BUT); lacher(); suivant();
           });
           z.style.pointerEvents = "all";
           const vers = (e) => PRES.t0 + versTrace(ctx.svgPt(e)).u * (PRES.t1 - PRES.t0);
