@@ -124,6 +124,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\"><i>Agrobacterium tumefaciens</i>, une bactérie du sol, entre dans une tige par une blessure : une galle pousse.</p><p class=\"say\" data-a=\"-1\">Dans les cellules de la galle, on ne trouve aucune bactérie.</p><p class=\"say fort\" data-a=\"-1\"><span class=\"nw\">Qu’est-ce</span> qui les fait se diviser sans arrêt ?</p></div>"
  },
+ "geologie-chaines": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au sommet de cette montagne, tu marches sur du basalte en coussins.</p><p class=\"say\" data-a=\"-1\">Une lave ne prend cette forme ronde que si elle coule sous l’eau.</p><p class=\"say fort\" data-a=\"-1\">Comment <span class=\"nw\">est-elle</span> arrivée à 2 634&nbsp;m ?</p></div>"
+ },
  "heredite-sexe": {
   "partie": "01 — Les mouches de Morgan",
   "tag": "1910 · Morgan",

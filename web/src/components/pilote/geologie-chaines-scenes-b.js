@@ -19,7 +19,7 @@ export function scenesCoupe(ctx, O) {
     for (let i = 0; i + 1 < P.length; i++) { const [x1, y1] = P[i], [x2, y2] = P[i + 1], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, l = Math.hypot(x2 - x1, y2 - y1), c = (x2 - x1) / l, s = (y2 - y1) / l, h = 24 * sens; E("path", { d: `M${f1(mx - c * 13)} ${f1(my - s * 13)} L${f1(mx + c * 13)} ${f1(my + s * 13)} L${f1(mx - s * h)} ${f1(my + c * h)} Z`, class: cls }, g); } };
   /** ce qui reste du paquet du dessus, là où le sol est au-dessus du contact */
   const restes = (g, sol, con, a, b, m) => { let P = null; const fin = () => { if (P && P.length > 1) zone(g, `M${P.map(([x]) => `${f1(x)} ${f1(sol(x))}`).join(" L")} L${P.slice().reverse().map(([x]) => `${f1(x)} ${f1(con(x))}`).join(" L")} Z`, m, 4); P = null; }; for (let x = a; x <= b; x += 4) { if (sol(x) < con(x)) (P = P || []).push([x]); else fin(); } fin(); };
-  const CON = (x) => 392 + 10 * cos(x / 90), SOL = (x) => 430 - bosse(x, 235, 52, 120) - (x > 470 ? 1 : 0) * 150 * clamp((x - 470) / 110, 0, 1) + bosse(x, 780, 44, 190);
+  const CON = (x) => 392 + 10 * cos(x / 90), SOL = (x) => 430 - bosse(x, 235, 66, 120) - (x > 470 ? 1 : 0) * 150 * clamp((x - 470) / 110, 0, 1) + bosse(x, 780, 62, 190);
 
   const LIEUX = {
     ...lieuxA(ctx, O),
@@ -48,16 +48,16 @@ export function scenesCoupe(ctx, O) {
     /* le Rif, avant et aujourd'hui */
     rif(g) {
       fx(g, 60, 146, "Avant", "ge-n s-ink"); zone(g, "M40 250 H300 L360 300 H640 L700 250 H960 V350 H40 Z", "calc", 5); E("path", { d: "M300 214 H700 V250 L640 286 H360 L300 250 Z", style: "fill:url(#ge-m-eau)" }, g); E("line", { x1: 300, y1: 214, x2: 700, y2: 214, class: "k-dim", "stroke-width": 4 }, g); zone(g, "M352 292 Q500 272 648 292 L640 312 H360 Z", "sedp", 4);
-      fx(g, 500, 342, "flyschs", "ge-n s-ink", "middle"); fx(g, 500, 196, "mer profonde", "ge-n s-ink", "middle"); fx(g, 824, 226, "marge de l’Afrique", "ge-n s-ink", "middle");
-      fx(g, 60, 442, "Aujourd’hui", "ge-n s-ink"); zone(g, "M40 540 H960 V640 H40 Z", "calc", 5); zone(g, "M430 540 Q520 474 650 488 Q780 484 866 540 Z", "sedp", 4); trait(g, "M418 541 H880", "k-ink", 9); fx(g, 650, 464, "les flyschs", "ge-n s-ink", "middle"); fx(g, 660, 606, "couches de la marge de l’Afrique", "ge-n s-ink", "middle");
+      fx(g, 500, 342, "flyschs", "ge-n s-ink", "middle"); fx(g, 500, 196, "mer profonde", "ge-n s-ink", "middle"); fx(g, 824, 226, "bord de l’Afrique", "ge-n s-ink", "middle");
+      fx(g, 60, 442, "Aujourd’hui", "ge-n s-ink"); zone(g, "M40 540 H960 V640 H40 Z", "calc", 5); zone(g, "M430 540 Q520 474 650 488 Q780 484 866 540 Z", "sedp", 4); trait(g, "M418 541 H880", "k-ink", 9); fx(g, 650, 464, "les flyschs", "ge-n s-ink", "middle"); fx(g, 660, 606, "couches du bord de l’Afrique", "ge-n s-ink", "middle");
       [[60, "Nord", "start"], [940, "Sud", "end"]].forEach(([x, t, a]) => { fx(g, x, 392, t, "ge-ti s-ink", a); fx(g, x, 690, t, "ge-ti s-ink", a); }); const V = E("g", {}, g); fleche(V, 440, 424, 720, 424, "a", 10); return (p) => show(V, p.r);
     },
     /* une coupe muette */
     muette(g) {
       const Y = (m) => (x) => m - 74 * cos((2 * Math.PI * (x - 500)) / 1000), con = () => 330, id = "ge-c-mu"; E("rect", { x: 40, y: 330, width: 920, height: 310 }, E("clipPath", { id }, g)); const C = E("g", { "clip-path": `url(#${id})` }, g);
-      [[300, 396, "sed", 5], [396, 470, "sable", 4], [470, 544, "argile", 3], [544, 900, "calc", 2]].forEach(([a, b, m]) => zone(C, bande(Y(a), Y(b), 40, 960, 80), m, 4)); E("rect", { x: 40, y: 330, width: 920, height: 310, class: "nofill k-ink", "stroke-width": 5 }, g);
+      [[200, 396, "sed", 5], [396, 470, "sable", 4], [470, 544, "argile", 3], [544, 900, "calc", 2]].forEach(([a, b, m]) => zone(C, bande(Y(a), Y(b), 40, 960, 80), m, 4)); E("rect", { x: 40, y: 330, width: 920, height: 310, class: "nofill k-ink", "stroke-width": 5 }, g);
       zone(g, bande((x) => 210 - 16 * cos(x / 60), con, 40, 960), "hach", 5); trait(g, "M40 330 H960", "k-ink", 11); void con; repere(g, 800, 176, 860, 330, "contact faillé");
-      [[500, 274, 1], [120, 412, 5], [500, 372, 4], [500, 436, 3], [500, 556, 2]].forEach(([x, y, n]) => { E("circle", { cx: x, cy: y, r: 25, class: "s-bg k-ink", "stroke-width": 4 }, g); fx(g, x, y + 11, String(n), "ge-n s-ink", "middle"); }); fx(g, 500, 690, "couche 1 : la plus ancienne ; couche 5 : la plus récente", "ge-p s-dim", "middle");
+      [[500, 274, 1], [120, 412, 5], [500, 372, 4], [500, 436, 3], [500, 556, 2]].forEach(([x, y, n]) => { E("circle", { cx: x, cy: y, r: 25, class: "s-bg k-ink", "stroke-width": 4 }, g); fx(g, x, y + 11, String(n), "ge-n s-ink", "middle"); }); fx(g, 500, 690, "couche 1 : déposée en premier ; couche 5 : en dernier", "ge-p s-dim", "middle");
     },
     /* deux continents se touchent, la poussée continue */
     serre(g) { const A = E("g", {}, g), B = E("g", {}, g); plaques(A, "choc", 30, 210, 0.94); plaques(B, "chaine", 30, 210, 0.94, true); fleche(g, 70, 206, 210, 206, "ink", 11); fleche(g, 930, 206, 790, 206, "ink", 11); fx(g, 170, 620, "croûte continentale", "ge-n s-ink", "middle"); fx(g, 830, 620, "croûte continentale", "ge-n s-ink", "middle"); [170, 830].forEach((x) => E("line", { x1: x, y1: 590, x2: x, y2: 376, class: "k-ink", "stroke-width": 3 }, g)); return (p) => { show(A, 1 - p.r); show(B, p.r); }; },
@@ -90,19 +90,20 @@ export function scenesCoupe(ctx, O) {
     /* 2017, rattrapage : la coupe de la Nouvelle-Calédonie */
     poya(g) {
       sujet(g, "poya"); zone(g, "M250 362 H560 V410 H250 Z", "cont", 3); fx(g, 640, 408, "croûte continentale", "ge-p s-ink");
-      fx(g, 30, 226, "Ouest", "ge-n s-ink"); fx(g, 970, 226, "Est", "ge-n s-ink", "end"); fx(g, 250, 188, "Poya", "ge-n s-ink", "middle"); fx(g, 500, 188, "Koumac-Diahot", "ge-n s-ink", "middle"); fx(g, 716, 188, "Puebo", "ge-n s-ink", "middle");
+      fx(g, 30, 226, "Ouest", "ge-n s-ink"); fx(g, 970, 226, "Est", "ge-n s-ink", "end"); fx(g, 250, 188, "Poya", "ge-n s-ink", "middle"); fx(g, 500, 188, "Koumac-Diahot", "ge-n s-ink", "middle"); fx(g, 690, 188, "Puebo", "ge-n s-ink", "middle");
       const y = 450; legende(g, 40, y, "oph", "nappe ophiolitique"); trait(g, `M40 ${y + 68} H94`, "k-ink", 5, "12 8"); fx(g, 108, y + 78, "« Les ophiolites ont recouvert les unités […] ; celles-ci", "ge-p s-ink"); fx(g, 108, y + 114, "n’apparaissent plus à cause de l’érosion. »", "ge-p s-ink"); E("path", { d: `M40 ${y + 154} H94 L74 ${y + 142}`, class: "k-ink nofill", "stroke-width": 6 }, g); fx(g, 108, y + 164, "« […] les failles inverses et les nappes. »", "ge-p s-ink");
-      const V = E("g", {}, g); trait(V, "M320 272 Q380 130 560 128 Q700 130 780 256", "k-a", 6, "14 10"); void V; return (p) => show(V, p.r);
+      fx(g, 40, 362, `2,5${NB}km`, "ge-p s-dim"); fx(g, 40, 428, `5${NB}km`, "ge-p s-dim");
     },
     /* 2026, normale : la coupe du Petit Caucase */
     vedi(g) {
-      sujet(g, "vedi"); fx(g, 40, 206, "A", "ge-g s-ink"); fx(g, 960, 206, "B", "ge-g s-ink", "end"); [[190, 300, 144, 214], [280, 300, 234, 214], [754, 320, 726, 276], [812, 346, 784, 300]].forEach((a) => fleche(g, ...a, "a", 6));
+      sujet(g, "vedi"); zone(g, "M881.5 272.5 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 Z", "mag", 3); fx(g, 40, 206, "A", "ge-g s-ink"); fx(g, 960, 206, "B", "ge-g s-ink", "end"); [[190, 300, 144, 214], [280, 300, 234, 214], [754, 320, 726, 276], [812, 346, 784, 300]].forEach((a) => fleche(g, ...a, "a", 6));
       fx(g, 200, 176, "chevauchements", "ge-n s-ink", "middle"); fx(g, 392, 218, "ophiolites", "ge-n s-ink", "middle"); fx(g, 530, 176, "lac Sevan", "ge-n s-ink", "middle"); fx(g, 770, 176, "suture ophiolitique", "ge-n s-ink", "middle");
-      [["oph", "ophiolite"], ["cont", "socle ancien"], ["faille", "faille inverse"], ["volc", "roches volcaniques"], ["mag", "roche plutonique"], ["sed", "sédiments anciens"]].forEach(([k, t], i) => legende(g, 50 + (i % 2) * 460, 500 + Math.floor(i / 2) * 58, k, t)); fleche(g, 100, 704, 56, 678, "a", 6); fx(g, 118, 702, "mouvement des blocs", "ge-p s-ink");
+      [["oph", "ophiolite"], ["cont", "socle ancien"], ["faille", "faille inverse"], ["hach", "formations volcaniques"], ["volc", "roches volcaniques"], ["mag", "roche plutonique"]].forEach(([k, t], i) => legende(g, 50 + (i % 2) * 460, 500 + Math.floor(i / 2) * 58, k, t)); fleche(g, 100, 704, 56, 678, "a", 6); fx(g, 118, 702, "mouvement des blocs", "ge-p s-ink");
     },
     /* 2026, normale : trois états du Petit Caucase */
     caucase(g) {
-      const D = ["−95 à −75 Ma", "−75 à −65 Ma", "−13 à −6 Ma"], T = ["Un océan sépare deux blocs", "Les deux blocs sont presque au contact", "Une seule masse, une chaîne"], Y = [50, -30, -100], H = [118, 318, 516], N = ["subduction", "blocage, puis collision", "suture, déformations"];
+      const D = ["−95 à −75 Ma", "−75 à −65 Ma", "−13 à −6 Ma"], T = ["Un océan sépare deux blocs", "Le bloc de gauche touche les volcans", "Une seule masse, une chaîne"], Y = [58, -26, -100], H = [118, 318, 516], N = ["subduction", "blocage, puis collision", "suture, déformations"];
+      fx(g, 30, 116, "Sud-Arménien", "ge-p s-ink"); fx(g, 312, 116, "océan", "ge-p s-ink", "middle"); fx(g, 590, 116, "Eurasiatique", "ge-p s-ink", "end");
       const on = D.map((d, i) => { const gg = E("g", { transform: `translate(0 ${Y[i]})` }, g); sujet(gg, `caucase${i + 1}`); fx(g, 610, H[i] + 28, d, "ge-ti s-ink"); bloc(g, 610, H[i] + 82, T[i], 22, "ge-p s-ink", "start"); const t = fx(g, 610, H[i] + 158, N[i], "ge-n s-a"); return { t, c: E("rect", { x: 8, y: H[i] - 10, width: 984, height: 190, rx: 12, class: "nofill k-ink", "stroke-width": 5 }, g) }; });
       return (p) => on.forEach((q, i) => { show(q.t, clamp(p.n - i, 0, 1)); show(q.c, Math.round(p.n) === i ? 1 : 0); });
     },

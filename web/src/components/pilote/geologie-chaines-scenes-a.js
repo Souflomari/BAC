@@ -37,7 +37,7 @@ export function lieuxA(ctx, O) {
     plaques(g) {
       const A = E("g", {}, g), B = E("g", {}, g); plaques(A, "ocean", 30, 210, 0.94); plaques(B, "subduction", 30, 210, 0.94);
       fleche(g, 130, 236, 250, 236, "ink", 9); fleche(g, 872, 236, 752, 236, "ink", 9); fx(g, 500, 240, "océan", "ge-n s-ink", "middle");
-      fx(g, 170, 560, "plaque de gauche", "ge-n s-ink", "middle"); fx(g, 170, 598, "elle porte un océan", "ge-p s-dim", "middle"); fx(g, 790, 620, "plaque de droite", "ge-n s-ink", "middle"); fx(g, 790, 658, "elle porte un continent", "ge-p s-dim", "middle");
+      fx(g, 300, 560, "plaque de gauche", "ge-n s-ink", "middle"); fx(g, 300, 598, "elle porte aussi un océan", "ge-p s-dim", "middle"); fx(g, 790, 620, "plaque de droite", "ge-n s-ink", "middle"); fx(g, 790, 658, "elle porte un continent", "ge-p s-dim", "middle");
       return (p) => { show(A, 1 - p.r); show(B, p.r); };
     },
     /* les étoffes de James Hall */
@@ -62,7 +62,8 @@ export function lieuxA(ctx, O) {
         const l = 7.2 * longueur(p.s), e = 17 * epaisseur(p.s), x0 = 500 - l / 2, x1 = 500 + l / 2, bas = 560, A = 46 * Math.sqrt(clamp(p.s / 0.3, 0, 1)), v = (x) => A * (cos((2 * PI * 3 * (x - x0)) / l) - 0) * 0.5;
         P.forEach((L, i) => { const y = (k) => (x) => bas - (e * k) / 4 - (v(x) * k) / 4; const d = bande(y(i + 1), y(i), x0, x1, 72); L.forEach((q) => q.setAttribute("d", d)); });
         c1.setAttribute("d", `M${f1(x0)} 590 V610 H${f1(x1)} V590`); setFx(t1, `${fr(longueur(p.s), 0)} km de long`);
-        const ym = bas - e / 2; c2.setAttribute("d", `M500 ${f1(bas - e - v(500))} V${bas}`); setFx(t2, `${fr(epaisseur(p.s), 1)} km`); t2.setAttribute("x", 590); t2.setAttribute("y", f1(ym + 11));
+        const ym = bas - e / 2, xm = 500 + l / 12; c2.setAttribute("d", `M${f1(xm)} ${f1(bas - e)} V${bas}`); // là où l'ondulation passe par zéro : l'épaisseur moyenne
+        setFx(t2, `${fr(epaisseur(p.s), 1)} km`); t2.setAttribute("x", f1(xm + 78)); t2.setAttribute("y", f1(ym + 11));
         F[0].setAttribute("transform", `translate(${f1(x0)} ${f1(ym)})`); F[1].setAttribute("transform", `translate(${f1(x1)} ${f1(ym)})`);
       };
     },
@@ -73,17 +74,17 @@ export function lieuxA(ctx, O) {
       for (let i = 0; i < 5; i++) zone(C, bande(Y(ys[i] + 45), Y(ys[i + 1] + 45), 40, 960, 90), MOT[4 - i], 4);
       E("rect", { x: 40, y: sol, width: 920, height: 295, class: "nofill k-ink", "stroke-width": 5 }, g);
       [[270, 420, 1], [66, 382, 2], [474, 382, 2], [730, 355, 5], [730, 415, 4], [730, 475, 3], [730, 535, 2], [730, 592, 1]].forEach(([x, y, n]) => { E("circle", { cx: x, cy: y, r: 23, class: "s-bg k-ink", "stroke-width": 4 }, g); fx(g, x, y + 11, String(n), "ge-n s-ink", "middle"); });
-      fx(g, 270, 306, "anticlinal", "ge-ti s-ink", "middle"); fx(g, 730, 306, "synclinal", "ge-ti s-ink", "middle"); fx(g, 500, 668, "couche 1 : la plus ancienne ; couche 5 : la plus récente", "ge-p s-dim", "middle");
+      fx(g, 270, 306, "anticlinal", "ge-ti s-ink", "middle"); fx(g, 730, 306, "synclinal", "ge-ti s-ink", "middle"); fx(g, 500, 668, "couche 1 : déposée en premier ; couche 5 : en dernier", "ge-p s-dim", "middle");
       const V = E("g", {}, g); E("path", { d: `M${Array.from({ length: 41 }, (_, i) => { const x = lerp(60, 480, i / 40); return `${f1(x)} ${f1(Y(300)(x))}`; }).join(" L")}`, class: "k-a nofill", "stroke-width": 5, "stroke-dasharray": "14 10" }, V); fx(V, 500, 178, "le pli, avant l’érosion", "ge-p s-a");
       return (p) => show(V, p.r);
     },
     /* le schéma de 2023, rattrapage : quatre repères à nommer */
     mots(g) {
       SUJETS.mots.forEach(([k, d]) => (k === "trait" || k === "tiret" ? trait(g, d, "k-ink", k === "tiret" ? 4 : 5, k === "tiret" ? "14 9" : "") : zone(g, d, k, 4)));
-      const T = [[332, 662, "pli anticlinal", "middle"], [40, 336, "charnière", "start"], [40, 104, "plan axial", "start"], [876, 136, "flanc", "middle"]];
+      trait(g, "M200.7 580.7 q1.5 11.6 13 11.6 H323 q8.7 0 10.2 11.6 q1.5 -11.6 10.2 -11.6 H453.5 q11.6 0 13 -11.6", "k-ink", 5);
       [[332, 632], [78, 290], [182, 118], [876, 170]].forEach(([x, y], i) => { E("circle", { cx: x, cy: y, r: 28, class: "s-bg k-ink", "stroke-width": 5 }, g); fx(g, x, y + 11, String(i + 1), "ge-n s-ink", "middle"); });
       this.on = [[332, 632], [78, 290], [182, 118], [876, 170]].map(([x, y]) => E("circle", { cx: x, cy: y, r: 34, class: "nofill k-a", "stroke-width": 6 }, g));
-      const N = [["pli anticlinal", 376, 643, "start"], ["charnière", 40, 246, "start"], ["plan axial", 40, 76, "start"], ["flanc", 876, 122, "middle"]].map(([t, x, y, a]) => fx(g, x, y, t, "ge-ti s-a", a)); void T;
+      const N = [["pli anticlinal", 376, 643, "start"], ["charnière", 40, 246, "start"], ["plan axial", 40, 76, "start"], ["flanc", 876, 122, "middle"]].map(([t, x, y, a]) => fx(g, x, y, t, "ge-ti s-a", a));
       return (p) => { N.forEach((t, i) => show(t, clamp(p.n - i, 0, 1))); this.on.forEach((c, i) => show(c, Math.round(p.n) === i ? 1 : 0)); };
     },
     /* trois plis, leur plan axial */
@@ -126,7 +127,7 @@ export function lieuxA(ctx, O) {
       for (let i = 0; i < 5; i++) { const a = G[i], b = G[i + 1]; zone(C, `M0 ${a} H${f1(F(a))} L${f1(F(b))} ${b} H0 Z`, cou[i], 4); const A = a - 175, B = b - 175 + (i === 4 ? 200 : 0); zone(C, `M1000 ${A} H${f1(F(A))} L${f1(F(B))} ${B} H1000 Z`, cou[i], 4); }
       void y0; void M; E("rect", { x: 40, y: top, width: 920, height: bas - top, class: "nofill k-ink", "stroke-width": 5 }, g); trait(g, `M${f1(F(top))} ${top} L${f1(F(bas))} ${bas}`, "k-ink", 9);
       E("path", { d: "M456 230 L480 150 L504 230 M466 196 H494", class: "k-ink nofill", "stroke-width": 6, "stroke-linejoin": "round" }, g); E("line", { x1: 480, y1: 230, x2: 480, y2: 600, class: "ge-halo", "stroke-width": 18 }, g); E("line", { x1: 480, y1: 230, x2: 480, y2: 600, class: "k-a", "stroke-width": 9 }, g);
-      fx(g, 520, 176, "le forage", "ge-n s-a"); repere(g, 850, 668, 742, 596, "faille"); fx(g, 170, 452, "couche C", "ge-n s-ink", "middle"); fx(g, 800, 276, "couche C", "ge-n s-ink", "middle");
+      fx(g, 520, 176, "le forage", "ge-n s-a"); repere(g, 850, 668, 705, 596, "faille"); fx(g, 170, 452, "couche C", "ge-n s-ink", "middle"); fx(g, 800, 276, "couche C", "ge-n s-ink", "middle");
       const V = E("g", {}, g); demi(V, 650, 470, 41, -1, "a", 120); fx(V, 690, 430, "ce bloc est monté", "ge-p s-a");
       return (p) => show(V, p.r);
     },

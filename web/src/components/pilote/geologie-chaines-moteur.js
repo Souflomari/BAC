@@ -17,14 +17,14 @@ import { scenesC } from "./geologie-chaines-scenes-c";
 
 const FIN = [
   ["Pousser raccourcit et épaissit.", "La roche plie, ou elle casse."],
-  ["Du vieux sur du jeune : une nappe.", "L’érosion y laisse des klippes et des fenêtres."],
+  ["Du vieux, venu de loin, sur du jeune : une nappe.", "L’érosion y laisse des klippes et des fenêtres."],
   ["Une ophiolite : un morceau d’océan.", "Entre deux continents, un océan s’est fermé."],
   ["Un indice, puis ce qu’il montre.", "« Je lis…, donc… »"],
 ];
 /** indices : trois groupes d'indices, trois sens */
 const INDICES = [
   { cause: "des plis, des failles inverses, des chevauchements", mesure: "une compression" },
-  { cause: "des ophiolites entre deux continents", mesure: "un océan disparu" },
+  { cause: "des ophiolites, en pleine montagne", mesure: "un océan disparu" },
   { cause: "une croûte très épaisse, deux continents l’un contre l’autre", mesure: "une collision" },
 ];
 const MOTS_PLI = [{ cause: "1", mesure: "pli anticlinal" }, { cause: "2", mesure: "charnière" }, { cause: "3", mesure: "plan axial" }, { cause: "4", mesure: "flanc" }];
@@ -63,7 +63,7 @@ const liste = (L, t = "Compare avec ta feuille") => `<div class="pari-k">${t}</d
    M : les maillons, dans l'ordre ; X : [maillon en trop, retour] ; ordre : l'ordre des boutons ; I : l'indice si le maillon choisi n'est pas le suivant ;
    phrase : les maillons forment une phrase ; P : ce que la scène montre après chaque maillon. */
 const CHAINES = {
-  doublee: { phrase: 1, M: ["Je lis : le forage traverse deux fois la couche C,", "donc la région s’est raccourcie."], X: [["Je lis : le forage traverse deux couches différentes,", "Compare les deux aplats sombres : ils portent le même nom."], ["donc la région s’est étirée.", "Étire une pile de cartes : les couches s’écartent. Aucune ne passe au-dessus d’elle-même."], ["donc la région s’est décalée sur le côté.", "Un décalage sur le côté ne superpose rien."]], ordre: [3, 2, 1, 4, 0], P: [{}, { r: 1 }],
+  doublee: { phrase: 1, M: ["Je lis : le forage traverse deux fois la couche C,", "donc la région s’est raccourcie."], X: [["Je lis : le forage traverse une seule fois la couche C,", "Compte les aplats sombres sur le trajet du forage."], ["donc la région s’est étirée.", "Étire une pile de cartes : les couches s’écartent. Aucune ne passe au-dessus d’elle-même."], ["donc la région s’est décalée sur le côté.", "Un décalage sur le côté ne superpose rien."]], ordre: [3, 2, 1, 4, 0], P: [{}, { r: 1 }],
     I: ["Commence par ce que tu vois. La déduction vient après.", "Une couche posée au-dessus d’elle-même : la région a-t-elle gagné ou perdu de la longueur ?"],
     suite: `<p>C’est l’œuvre d’une [[faille-inverse|faille inverse]]. Garde ces deux temps : <i>je lis…</i>, puis <i>donc…</i> Ils servent à chaque document.</p>` },
   "pli-faille": { M: ["les couches sont à plat", "la poussée les courbe : un pli se forme", "un flanc du pli s’étire, puis il casse", "le dessus avance sur le dessous"], X: [["la faille déjà faite se courbe, et donne le pli", "Une couche déjà coupée peut-elle encore faire ce pli d’un seul tenant ?"]], ordre: [2, 4, 0, 3, 1], P: [{ n: 1 }, { n: 2 }, { n: 3 }, { n: 4 }],
@@ -72,7 +72,7 @@ const CHAINES = {
   nappe: { phrase: 1, M: ["Des masses énormes de couches géologiques,", "déplacées sur plusieurs dizaines de kilomètres,", "le long d’un plan de chevauchement,", "à cause d’une compression."], X: [["entraînées par l’eau,", "Une nappe de charriage n’a rien d’une nappe d’eau. Ce qui se déplace, ce sont des couches."], ["à cause d’un étirement.", "Pour qu’un paquet passe sur l’autre, faut-il pousser ou tirer ?"]], ordre: [4, 1, 3, 0, 5, 2],
     I: ["Commence par ce que c’est.", "Qu’arrive-t-il à ces couches ?", "Sur quoi glissent-elles ?", "Il reste la cause."],
     suite: `<p>C’est une [[nappe|nappe de charriage]]. Le corrigé de 2023, au rattrapage (0,5 pt) :</p>${cite("« Nappe de charriage : masses énormes de couches géologiques qui ont été déplacées (sur plusieurs dizaines de kilomètres) le long du plan de chevauchement suite à un mouvement tectonique compressif »")}` },
-  rif: { phrase: 1, M: ["Je lis : des flyschs nés au nord reposent, au sud, sur des couches d’Afrique,", "donc ils ont été charriés vers le sud."], X: [["Je lis : des flyschs nés au sud reposent, au nord, sur des couches d’Afrique,", "Regarde où est la mer profonde, sur le premier dessin."], ["donc ils se sont déposés sur place.", "Une mer profonde, sur cette marge ? Compare les deux dessins."], ["donc ils ont été charriés vers le nord.", "Pars de la mer profonde, et suis-les jusqu’à aujourd’hui."]], ordre: [2, 4, 0, 3, 1], P: [{}, { r: 1 }],
+  rif: { phrase: 1, M: ["Je lis : des flyschs nés au nord reposent, au sud, sur des couches d’Afrique,", "donc ils ont été charriés vers le sud."], X: [["Je lis : des flyschs nés au sud reposent, au nord, sur des couches d’Afrique,", "Regarde où est la mer profonde, sur le premier dessin."], ["donc ils se sont déposés sur place.", "Une mer profonde, à cet endroit ? Compare les deux dessins."], ["donc ils ont été charriés vers le nord.", "Pars de la mer profonde, et suis-les jusqu’à aujourd’hui."]], ordre: [2, 4, 0, 3, 1], P: [{}, { r: 1 }],
     I: ["Commence par ce que montrent les deux dessins.", "D’où partent-ils, et où sont-ils ?"],
     suite: `<p>Le Rif est une chaîne de nappes. Plus exactement, le déplacement va vers le sud-ouest.</p><p class="ge-note">Deux dessins très simplifiés, hors échelle.</p>` },
   colonne: { M: ["des sédiments : une boue tombée au fond de l’eau", "du basalte en coussins : une lave refroidie dans l’eau", "des filons de dolérite : un magma figé dans des fentes", "du gabbro : un magma refroidi lentement, plus bas", "de la péridotite : la roche du manteau"], X: [["du granite : un magma refroidi dans un continent", "Relis la fin de la carte. Où descends-tu ?"]], ordre: [3, 5, 1, 4, 0, 2], P: [{ n: 1 }, { n: 2 }, { n: 3 }, { n: 4 }, { n: 5 }],
@@ -140,7 +140,7 @@ const STEPS = [
     ["Elle fond au contact de l’autre", false, "Le contact ne la fait pas fondre : c’est de la roche froide et solide.", "Elle reste solide. Par où peut-elle passer ?"]]) } },
 
 /* ===== 2. plier ou casser ===== */
-{ cle: "hall", beat: 2, scene: "coupe", tag: "Écosse, 1815", set: LIEU("etoffes", "L’expérience de James Hall", ""),
+{ cle: "hall", beat: 2, scene: "coupe", tag: "Écosse, publié en 1815", set: LIEU("etoffes", "L’expérience de James Hall", ""),
   text: ["Hall empile des étoffes et pose dessus une porte chargée de poids.", "Puis il rapproche les deux bouts, à coups de maillet.", { t: "Que font les étoffes ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 2600 }], ...BET([
     ["Elles glissent et restent à plat", "Il leur faudrait de la place. Les deux bouts se rapprochent."],
@@ -155,7 +155,7 @@ const STEPS = [
     ["Au cœur, la couche la plus récente", false, "Regarde les numéros sous chaque nom.", "Lis le numéro au centre de chaque pli."],
     ["Au-dessus, une bosse dans le paysage", false, "Le sol est plat ici, au-dessus des deux plis.", "Oublie le relief, regarde les âges."]]) } },
 { cle: "pli-mots", beat: 2, scene: "coupe", tag: "SVT, 2023 rattrapage", set: LIEU("mots", "", ""), ctl: "mots", need: relieFait("pli-mots", 4), needLabel: "Nomme les quatre repères", sujet: "les mots du pli", html: () => enonce("r23iv"),
-  text: ["Un schéma du bac, et quatre repères. (1 pt)", { t: "Donne son nom à chacun.", fort: true }] },
+  text: ["Un schéma du bac, et quatre repères. (1 pt)", "Trois mots servent pour tous les plis : [[charniere|charnière]], [[flanc|flanc]] et [[plan-axial|plan axial]].", { t: "Donne son nom à chacun.", fort: true }] },
 { cle: "plis-types", beat: 2, scene: "coupe", set: LIEU("types", "Trois plis", "en rouge, le plan axial"), ctl: "types", need: relieFait("plis-types", 3), needLabel: "Classe les trois plis", sujet: "classer les plis",
   text: ["On classe un pli d’après la position de son [[plan-axial|plan axial]].", { t: "Quel nom donnes-tu à chaque pli ?", fort: true }] },
 { cle: "failles", beat: 2, scene: "coupe", set: LIEU("failles", "Trois blocs cassés", ""), ctl: "failles", need: relieFait("failles", 3), needLabel: "Lis les trois failles", sujet: "classer les failles",
@@ -166,7 +166,7 @@ const STEPS = [
   text: ["Près de la surface, ce calcaire casse quand on le pousse.", "Le même calcaire se trouve aussi une dizaine de kilomètres plus bas. On le pousse lentement.", { t: "Que fait-il, là-dessous ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 1400 }], ...BET([
     ["Il casse aussi, c’est la même roche", "La même roche, oui. Mais elle est chaude, et serrée de tous côtés."],
-    ["Il plie, sans se casser", "Oui : la chaleur, la pression et la lenteur le rendent souple. Ce n’est pas le nom de la roche qui décide.", 1],
+    ["Il plie, sans se casser", "Oui : la chaleur, la pression et la lenteur le rendent souple. Le nom de la roche ne suffit pas à décider.", 1],
     ["Il fond, à cause de la chaleur", "Il fait chaud, mais pas assez pour le faire fondre. Il reste solide."]]) } },
 { cle: "pli-faille", beat: 2, scene: "coupe", set: LIEU("plifaille", "La naissance d’un pli-faille", "coupes hors échelle"), ctl: "chaine", need: chaineFaite("pli-faille"), needLabel: "Range les quatre moments", sujet: "le pli-faille dans l’ordre",
   text: ["Parfois, on trouve un pli et une faille ensemble : un [[pli-faille|pli-faille]].", { t: "Raconte sa naissance.", fort: true }] },
@@ -213,9 +213,9 @@ const STEPS = [
 { cle: "sav-croute", beat: 4, scene: "coupe", tag: "SVT, 2019 normale", set: LIEU("croutes", "Deux croûtes à comparer", ""), sujet: "comparer deux croûtes",
   text: ["Un item du bac, mot pour mot. (0,5 pt)", "« En comparaison avec la croûte continentale, la croûte océanique est : »", { t: "Choisis la bonne suite.", fort: true }],
   verifie: { reveal: [{ p: { r: 1 }, d: 1000 }], apres: { html: `<p>Une question de 2025, en session normale, demande « deux différences » entre les deux <i>lithosphères</i>. Le corrigé accepte :</p>${cite("« l’épaisseur, la densité, la composition, l’âge et la localisation. »")}` }, ...VF([
-    ["a. plus épaisse et plus dense;", false, "Plus dense, oui. Pour l’épaisseur, pense à la pile que tu viens de percer : quelques kilomètres.", "Une moitié est juste. Laquelle ?"],
+    ["a. plus épaisse et plus dense;", false, "Plus dense, oui. Pour l’épaisseur, demande-toi laquelle porte les hautes montagnes.", "Une moitié est juste. Laquelle ?"],
     ["b. plus épaisse et moins dense ;", false, "Si elle était moins dense, plongerait-elle ?", "Souviens-toi : c’est la plaque de l’océan qui plonge."],
-    ["c. moins épaisse et plus dense ;", true, "Oui : mince et dense, elle plonge. L’autre, épaisse et légère, résiste."],
+    ["c. moins épaisse et plus dense ;", true, "Oui : c’est parce qu’elle est dense qu’elle plonge."],
     ["d. moins épaisse et moins dense.", false, "Moins épaisse, oui. Mais c’est elle qui plonge.", "Une moitié est juste. Laquelle ?"]]) } },
 { cle: "plonge", beat: 4, scene: "coupe", set: LIEU("serre", "L’océan est fermé", "coupe hors échelle"),
   text: ["Tout l’océan a plongé. Un second continent arrive contre le premier.", "La poussée continue.", { t: "Que fait la croûte continentale ?", fort: true }],
@@ -224,8 +224,8 @@ const STEPS = [
     ["Elle résiste, et la chaîne s’épaissit", "Oui : elle se plisse et se casse. C’est une [[collision|collision]].", 1],
     ["Elle s’arrête, et plus rien ne bouge", "Les plaques avancent encore. Il faut que quelque chose cède."]]) } },
 { cle: "obduction", beat: 4, scene: "coupe", tag: "SVT, 2016 normale", set: LIEU("deux", "Deux coupes", "hors échelle"), sujet: "l’obduction", 
-  text: ["Une ophiolite est arrivée <i>sur</i> un continent. Le bac appelle cela l’obduction.", "« La formation des chaînes d’obduction est le résultat: » (0,5 pt)", { t: "Choisis la bonne suite, en regardant les deux coupes.", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 800 }], apres: { html: `<p><b>Retour à l’énigme.</b> Le basalte du Chenaillet vient du fond d’un océan. L’océan s’est fermé, et un morceau de son plancher a été porté sur un continent.</p><p>Par quel chemin exact ? Les coussins seuls ne le disent pas. Un sujet du bac pose cette question, et tu vas le retrouver.</p>` }, ...VF([
+  text: ["Deux coupes : une subduction, une obduction. C’est l’obduction qui laisse les grandes nappes d’ophiolites.", "« La formation des chaînes d’obduction est le résultat: » (0,5 pt)", { t: "Choisis la bonne suite, en regardant les deux coupes.", fort: true }],
+  pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 800 }], apres: { html: `<p><b>Retour à l’énigme.</b> Le basalte du Chenaillet vient du fond d’un océan. L’océan s’est fermé, et un morceau de son plancher a été porté sur un continent.</p><p>Par quel chemin exact ? Les coussins seuls ne le disent pas. Un sujet du bac part de cette question, et tu vas la retrouver.</p>` }, ...VF([
     ["a- Du déplacement d’une lithosphère continentale au dessus d’une lithosphère océanique ;", false, "C’est la coupe A : l’océan est dessous.", "Dans une obduction, laquelle des deux est au-dessus ?"],
     ["b- Du déplacement d’une lithosphère océanique au dessus d’une lithosphère continentale ;", true, "Oui, la coupe B : l’océan passe dessus. C’est l’[[obduction|obduction]]."],
     ["c- De l’enfouissement d’une lithosphère océanique sous une lithosphère océanique ;", false, "Il n’y aurait aucun continent dans l’histoire.", "Sur quoi trouve-t-on une ophiolite ?"],
@@ -233,7 +233,7 @@ const STEPS = [
 { cle: "trois-chaines", beat: 4, scene: "coupe", set: LIEU("trois", "Trois chaînes de montagnes", "coupes très simplifiées"), ctl: "trois", need: relieFait("trois-chaines", 3), needLabel: "Classe les trois chaînes", sujet: "trois types de chaînes",
   text: ["Trois chaînes, et ce qu’on y trouve.", { t: "Quelle histoire raconte chacune ?", fort: true }] },
 { cle: "indices", beat: 4, scene: "bac", cadreToile: [0, 0, 1000, 720], set: { n: 0, ti: "Un indice, ce qu’il montre", su: "" }, ctl: "indices", need: relieFait("indices", 3), needLabel: "Relie les trois indices", sujet: "des indices à leur sens",
-  text: ["Un indice seul ne vaut rien au bac. Il faut dire ce qu’il montre.", { t: "Relie chaque groupe d’indices à son sens.", fort: true }] },
+  text: ["Un indice sert à montrer quelque chose. Au bac, écris les deux.", { t: "Relie chaque groupe d’indices à son sens.", fort: true }] },
 { cle: "etapes", beat: 4, scene: "coupe", set: LIEU("histoire", "Une chaîne de collision", "coupe hors échelle"), ctl: "chaine", need: chaineFaite("etapes"), needLabel: "Raconte l’histoire", sujet: "les étapes d’une collision",
   text: ["Un océan sépare deux continents.", { t: "Raconte l’histoire, jusqu’à la chaîne de montagnes.", fort: true }] },
 
@@ -294,6 +294,8 @@ const mots = {
   obduction: { t: "obduction", d: "Un morceau de lithosphère océanique passe sur un continent. L’inverse d’une subduction." },
   anticlinal: { t: "anticlinal", d: "Un pli qui a les couches les plus anciennes au cœur. Il est bombé vers le haut, mais l’érosion peut avoir effacé la bosse." },
   synclinal: { t: "synclinal", d: "Un pli qui a les couches les plus récentes au cœur. Il est creusé vers le bas." },
+  charniere: { t: "charnière", d: "La ligne où un pli se courbe le plus." },
+  flanc: { t: "flanc", d: "Un côté du pli : la partie qui descend, ou qui monte, à partir de la charnière." },
   "plan-axial": { t: "plan axial", d: "La surface qui partage un pli en deux et passe par sa charnière. Entre un pli droit et un pli déversé, certains cours placent le pli déjeté, un peu penché." },
   faille: { t: "faille", d: "Une cassure des roches, avec deux blocs qui se sont déplacés l’un par rapport à l’autre." },
   "faille-inverse": { t: "faille inverse", d: "Au bac : « déformation tectonique cassante caractérisée par un mouvement relatif de raccourcissement des deux compartiments séparés » (2019, normale). Un compartiment, c’est un bloc." },
@@ -411,8 +413,8 @@ const CTL = {
       $("#gemoins").addEventListener("click", () => poser(+r.value - 5)); $("#geplus").addEventListener("click", () => poser(+r.value + 5));
       const v0 = Math.min(30, Math.round(st.base.s * 100)); r.value = String(v0); dire(v0); voir();
     } },
-  mots: relier({ P: MOTS_PLI, ordre: [2, 0, 3, 1], question: (p) => `<b>Repère ${p.cause}</b> : quel est son nom ?`, faux: "Ce mot désigne un autre repère. Suis la flèche jusqu’au bout.", bien: "<b>Les quatre noms sont posés.</b>",
-    suite: `Le corrigé (0,25 pt par nom) :${cite("« 1 : Pli anticlinal ; 2 : Charnière (on peut accepter axe du pli) ; 3: Plan axial ; 4 : flanc »")}<p>« Pli » seul ne suffit pas pour le 1 : il faut dire lequel.</p>` }),
+  mots: relier({ P: MOTS_PLI, ordre: [2, 0, 3, 1], question: (p) => `<b>Repère ${p.cause}</b> : quel est son nom ?`, faux: "Ce mot désigne un autre repère. Suis la flèche, ou l’accolade, jusqu’au bout.", bien: "<b>Les quatre noms sont posés.</b>",
+    suite: `Le corrigé (0,25 pt par nom) :${cite("« 1 : Pli anticlinal ; 2 : Charnière (on peut accepter axe du pli) ; 3: Plan axial ; 4 : flanc »")}<p>Pour le 1, le corrigé écrit « Pli anticlinal » : dis lequel.</p>` }),
   types: relier({ P: PLIS, ordre: [1, 2, 0], question: (p) => `<b>${p.cause}</b> : quel nom ?`, faux: "Ce nom va à un autre pli. Compare les plans axiaux.", bien: "<b>Droit, déversé, couché.</b>",
     suite: `<p>Plus le plan axial se couche, plus la poussée a emporté le pli d’un côté.</p>` }),
   failles: relier({ P: FAILLES, ordre: [2, 0, 1], question: (p) => `<b>${p.cause}</b> : qu’ont fait les deux blocs ?`, faux: "Suis la même couche de part et d’autre de la cassure, et les demi-flèches.", bien: "<b>Trois mouvements, trois failles.</b>",
@@ -421,7 +423,7 @@ const CTL = {
     suite: `<p>Les trois ont des plis et des failles inverses : la compression ne permet pas de les trier. C’est le reste qui tranche.</p><p>Une même chaîne peut avoir connu une subduction, une obduction, puis une collision.</p>` }),
   indices: relier({ P: INDICES, ordre: [2, 0, 1], question: (p) => `<b>${p.cause[0].toUpperCase()}${p.cause.slice(1)}</b> : cela montre…`, faux: "Ce sens existe, mais il demande un autre indice.", bien: "<b>Trois indices, trois sens.</b>",
     suite: `<p>Une croûte épaisse ne suffit pas à elle seule : on en trouve aussi au-dessus d’une subduction. Cherche les deux continents.</p>` }),
-  caucase: relier({ P: CAUCASE, ordre: [1, 2, 0], question: (p) => `<b>${p.cause}</b> : que se passe-t-il ?`, faux: "Ce phénomène a lieu à une autre date. Où est l’océan, sur ce dessin ?", bien: "<b>Trois étapes nommées.</b>",
+  caucase: relier({ P: CAUCASE, ordre: [1, 2, 0], question: (p) => `<b>${p.cause}</b> : que se passe-t-il ?`, faux: "Ce phénomène a lieu à une autre date. Où est le bloc de gauche, sur ce dessin ?", bien: "<b>Trois étapes nommées.</b>",
     suite: `Le corrigé (0,75 pt, puis 0,25 pt pour les deux phénomènes nommés) :${cite("« Etape 1 : Subduction de la lithosphère océanique du Néotéthys sous le bloc Eurasiatique due aux forces de convergence ; »", "« Etape 2 : Blocage de la subduction et fermeture de l’ancien océan suivi d’une collision entre les blocs continentaux ; »", "« Etape 3 : Formation de suture ophiolitique, déformations tectoniques et formation de la chaine de Petit Caucase. »")}` }),
   // le schéma se dessine sur une feuille, puis se compare
   feuille: { html: () => `<div class="ctl" id="geecrit"><button type="button" class="ctl-btn">J’ai dessiné mes trois vignettes</button></div><div class="ge-suite" id="gefin"></div>`,
