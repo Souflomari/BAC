@@ -258,7 +258,7 @@ export function scenesA(ctx, O) {
         t.me.forEach((l, i) => { const h = a + (i * Math.PI) / 3; setL(l, ...P(16, h), ...P(R - 4, h)); });
         const [x, y] = P(r, a); t.s.set(x, y, a); setL(t.an, ...P(R, a), ...P(R + 26, a)); setL(t.vis, ...P(R + 34, a), ...P(r - 18, a));
         t.di.setAttribute("d", ptsPath([[-16, R + 38], [-10, R + 30], [0, R + 27], [10, R + 30], [16, R + 38]].map(([q, h]) => [cx + h * Math.sin(a) + q * Math.cos(a), cy - h * Math.cos(a) + q * Math.sin(a)])));
-        const [ax, ay] = P(R + 24, a); setT(t.la, ax + 34, ay + 26); show(t.la, repos * (1 - p.ge)); setT(t.ls, x + 48, y + 12); show(t.ls, repos * (1 - p.ge));
+        const [ax, ay] = P(R + 24, a); setT(t.la, ax + 16, ay + 30); show(t.la, repos * (1 - p.ge)); setT(t.ls, x + 48, y + 12); show(t.ls, repos * (1 - p.ge));
         const a2 = a + 2.1, [X, Y] = P(r, a2); t.s2.set(X, Y, a2, 1.5); t.s2.g.style.opacity = p.ge > 0 ? ou(p.rv) : 0;
         t.l5.setAttribute("text-anchor", "start"); setT(t.l5, x + 50, y + 8); show(t.l5, p.ge > 0 ? ou(p.rv) : 0); t.l50.setAttribute("text-anchor", "start"); setT(t.l50, X + 48, Y + 44); show(t.l50, p.ge > 0 ? ou(p.rv) : 0);
       },

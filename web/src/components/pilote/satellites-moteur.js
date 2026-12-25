@@ -149,16 +149,16 @@ return monterLecon(root, (ctx) => {
     { cle: "seconde", beat: 2, scene: "mobile", set: C("seconde", { tit: "La première seconde", sub: pasEchelle }), ctl: "calc", sujet: "la chute en une seconde, ½·g·t²",
       text: [`Un boulet part à l’horizontale, au ras du sol, à ${fr(V_RAS / 1e3, 1)} km·s⁻¹. On néglige l’air.`, `Une vitesse horizontale ne change rien à la chute : il tombe de ½·*g*·*t*², avec *g* = ${fr(G0, 1)} ${ua}.`, "De combien tombe-t-il pendant la première seconde ?"] },
     { cle: "referentiel", beat: 2, scene: "mobile", set: C("reperes", { tit: "D’où regarder ?", sub: pasEchelle }), sujet: "choisir le référentiel",
-      text: ["Trois référentiels possibles. Le [[terrestre|terrestre]] est lié au sol. Le [[geocentrique|géocentrique]] est lié au centre de la Terre, avec des axes vers trois étoiles lointaines.", "L’[[heliocentrique|héliocentrique]] est lié au centre du Soleil, avec les mêmes directions."],
+      text: ["Un mouvement se décrit dans un référentiel. La figure en montre trois, chacun avec ses axes."],
       pari: {
-        label: "Pour étudier la station, on choisit…",
+        label: "Pour étudier la station, on place l’origine du repère…",
         reveal: [{ p: { rv: 1 }, d: 700 }],
         ...VF([
-          ["le référentiel géocentrique", true, "Oui : la station tourne autour du centre de la Terre."],
-          ["le référentiel terrestre", false, "Le sol tourne avec la Terre, en un jour. Vue du sol, la trajectoire de la station n’est plus un simple cercle.", "Le sol est-il immobile par rapport aux étoiles ?"],
-          ["le référentiel héliocentrique", false, "Vue du Soleil, la station fait en plus le tour du Soleil avec la Terre. C’est trop compliqué.", "Autour de quel point la station fait-elle un cercle ?"],
+          ["au centre de la Terre", true, "Oui : c’est le point autour duquel la station tourne."],
+          ["en un point du sol", false, "Le sol tourne avec la Terre, en un jour. Vue du sol, la trajectoire de la station n’est plus un simple cercle.", "Le sol est-il immobile par rapport aux étoiles ?"],
+          ["au centre du Soleil", false, "Vue du Soleil, la station fait en plus le tour du Soleil avec la Terre. C’est trop compliqué.", "Autour de quel point la station fait-elle un cercle ?"],
         ]),
-        apres: { html: "<p>Pour une planète, on prend l’héliocentrique. Dans une copie, on ajoute : « supposé galiléen ».</p>" },
+        apres: { html: ix("<p>C’est le référentiel [[geocentrique|géocentrique]]. Dans une copie, on ajoute : « supposé galiléen ».</p><p>Pour une planète, on prend l’[[heliocentrique|héliocentrique]]. Le référentiel [[terrestre|terrestre]], lié au sol, sert pour une balle ou une voiture.</p>") },
       } },
     { cle: "gravitation", beat: 2, scene: "mobile", set: C("orbite", { ev: 1, tit: "La Terre attire le satellite", sub: "*e⃗* : vecteur unitaire" }), sujet: "la loi de gravitation sous sa forme vectorielle",
       text: ["Deux corps s’attirent. Entre la Terre (masse *M*_{T}) et un satellite (masse *m*), la force a pour valeur *F* = *G*·*M*_{T}·*m*/*r*². La distance *r* sépare leurs centres.", "Le vecteur unitaire *e⃗* va de la Terre vers le satellite."],
@@ -183,7 +183,7 @@ return monterLecon(root, (ctx) => {
           [`${km(RT - H_ST)} km`, false, "Tu as soustrait l’altitude. La station est au-dessus du sol, donc plus loin du centre que le sol.", "La station est-elle plus près du centre que le sol, ou plus loin ?"],
         ]),
       } },
-    { cle: "inverse-carre", beat: 2, scene: "mobile", set: C("orbite", { nS: "station", A: 125, tit: "La pesanteur là-haut", sub: `au sol : *g* = ${sv(`${fr(G_SOL, 1)} ${ua}`)}` }), ctl: "calc", etats: [{ p: { f: 1 } }], sujet: "g = G·M/r² à l’altitude h",
+    { cle: "inverse-carre", beat: 2, scene: "mobile", set: C("orbite", { nS: "station", A: 125, tit: "La pesanteur là-haut", sub: "" }), ctl: "calc", etats: [{ p: { f: 1 } }], sujet: "g = G·M/r² à l’altitude h",
       deriv: [
         { tex: tx`m\,g=\dfrac{G\,M_T\,m}{r^2}`, alt: "m·g = G·M_T·m/r²", r: "le poids est la force de gravitation" },
         { tex: tx`g=\dfrac{G\,M_T}{r^2}`, alt: "g = G·M_T/r²", r: "la masse *m* se simplifie" },
@@ -294,7 +294,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 4. Les lois de Kepler (7 étapes) ===== */
-    { cle: "kepler3", beat: 4, scene: "mobile", set: C("orbite", { va: 1, th: -40, tit: "De *v* à *T*", sub: "un tour : 2π·*r*" }), sujet: "établir T²/r³ = 4π²/(G·M)",
+    { cle: "kepler3", beat: 4, scene: "mobile", set: C("orbite", { va: 1, th: -40, tit: "De *v* à *T*", sub: "" }), sujet: "établir T²/r³ = 4π²/(G·M)",
       text: ["On relie la période *T* et le rayon *r*. *M* est la masse de l’astre au centre."],
       deriv: [
         { tex: tx`v=\dfrac{2\pi r}{T}\quad\text{et}\quad v^2=\dfrac{G\,M}{r}`, alt: "v = 2π·r/T et v² = G·M/r", r: "la même vitesse, écrite de deux façons" },
@@ -494,7 +494,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["la distance : il faut partir du centre", true, "Oui : *r* = *R*_{T} + *h*."],
           ["les exposants : il faut *T*³ et *h*²", false, "Le carré est bien sur *T*, le cube sur la distance. Regarde plutôt la distance choisie.", "La troisième loi s’écrit *T*²/*r*³. Que désigne *r* ?"],
-          ["aucune : les deux astres centraux sont les mêmes", false, "L’astre central est bien le même. Mais *h* n’est pas la distance au centre.", "D’où part *h* ? D’où part *r* ?"],
+          ["aucune : l’astre central est le même", false, "L’astre central est bien le même. Mais *h* n’est pas la distance au centre.", "D’où part *h* ? D’où part *r* ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },

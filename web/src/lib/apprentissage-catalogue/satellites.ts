@@ -42,7 +42,7 @@ export const SATELLITES: CatalogueLecon = {
     "station-pari": { capacites: [], juste: null, options: [{ t: "plus du tout", e: "aucune" }, { t: "dix fois moins qu’au sol", e: "aucune" }, { t: "presque autant qu’au sol", e: "aucune" }] },
     "canon-pari": { capacites: [], juste: null, options: [{ t: "finit toujours par toucher le so", e: "aucune" }, { t: "revient derrière le canon", e: "aucune" }, { t: "s’éloigne tout droit de la Terre", e: "aucune" }] },
     "sav-freinet": { capacites: DEU, juste: 0, options: [{ t: "2,0 m·s⁻²", e: "aucune" }, { t: "0,20 m·s⁻²", e: "sat.acceleration-virage" }, { t: "5,0 m·s⁻²", e: "sat.acceleration-virage" }] },
-    referentiel: { capacites: REF, juste: 0, options: [{ t: "le référentiel géocentrique", e: "aucune" }, { t: "le référentiel terrestre", e: "sat.referentiel" }, { t: "le référentiel héliocentrique", e: "sat.referentiel" }] },
+    referentiel: { capacites: REF, juste: 0, options: [{ t: "au centre de la Terre", e: "aucune" }, { t: "en un point du sol", e: "sat.referentiel" }, { t: "au centre du Soleil", e: "sat.referentiel" }] },
     gravitation: { capacites: GRA, juste: 0, options: [{ t: "−G·MT·m/r²·e⃗", e: "aucune" }, { t: "G·MT·m/r²·e⃗", e: "sat.vers-exterieur" }, { t: "G·MT·m/r²", e: "inattention" }] },
     rayon: { capacites: GRA, juste: 0, options: [{ t: "6 780 km", e: "aucune" }, { t: "400 km", e: "sat.altitude-rayon" }, { t: "5 980 km", e: "sat.altitude-rayon" }] },
     "flotte-pari": { capacites: [], juste: null, options: [{ t: "une force vers l’extérieur l’équ", e: "aucune" }, { t: "la cabine tombe avec lui", e: "aucune" }, { t: "il est trop léger pour tomber", e: "aucune" }] },
@@ -67,7 +67,7 @@ export const SATELLITES: CatalogueLecon = {
     "bac25-copie": { capacites: LOI, juste: 0, options: [{ t: "4π²·(RT + h)³/(G·mT)", e: "aucune" }, { t: "4π²·(RT + h)²/(G·mT)", e: "sat.exposants" }, { t: "2π·(RT + h)²/(G·mT)", e: "sat.racine-2pi" }] },
     "bac12-r": { capacites: CER, juste: 0, options: [{ t: "r = ∛(G·MS·TJ²/(4π²))", e: "aucune" }, { t: "r = √(G·MS·TJ²/(4π²))", e: "sat.exposants" }, { t: "r = √(4π²/(G·MS·TJ²))", e: "sat.exposants" }] },
     q1: { capacites: DEU, juste: 0, options: [{ t: "la projection de la deuxième loi", e: "aucune" }, { t: "la valeur de v, calculée avec le", e: "sat.uniforme-suppose" }, { t: "rien : un cercle est toujours un", e: "sat.uniforme-suppose" }] },
-    q2: { capacites: CER, juste: 0, options: [{ t: "la distance : il faut partir du", e: "aucune" }, { t: "les exposants : il faut T³ et h²", e: "sat.exposants" }, { t: "aucune : les deux astres centrau", e: "sat.altitude-rayon" }] },
+    q2: { capacites: CER, juste: 0, options: [{ t: "la distance : il faut partir du", e: "aucune" }, { t: "les exposants : il faut T³ et h²", e: "sat.exposants" }, { t: "aucune : l’astre central est le", e: "sat.altitude-rayon" }] },
   },
   gabarits: {
     "sat-force": {

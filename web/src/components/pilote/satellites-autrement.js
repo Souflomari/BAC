@@ -3,7 +3,7 @@
 /* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
 export const AUTREMENT = {
   "sav-freinet": "Regarde les unités. Une accélération est en mètres par seconde au carré. La vitesse est en m·s⁻¹, le rayon en mètres. Comment combiner les deux pour que la seconde apparaisse deux fois, et le mètre une seule ?",
-  "referentiel": "Imagine que tu filmes la station. Tu poses la caméra au centre de la Terre, sur le sol, ou sur le Soleil. Elle ne tourne pas sur elle-même, sauf si le sol la fait tourner. Sur quel film la station fait-elle un simple cercle ?",
+  "referentiel": "Imagine trois caméras, une à l’origine de chaque repère de la figure. Chacune filme la station. Sur quel film la station fait-elle un simple cercle, toujours à la même distance de la caméra ?",
   "gravitation": "Pose ton doigt sur le satellite, puis fais-le glisser vers la Terre : c’est le sens de la force. Regarde maintenant la flèche *e⃗*. Va-t-elle dans le même sens que ton doigt ? Et ta réponse doit être une flèche ou un nombre ?",
   "rayon": "Un objet posé sur le sol est à l’altitude zéro. Pourtant, il n’est pas à une distance nulle du centre de la Terre. Quelle est cette distance ? Monte ensuite de 400 km : cette distance grandit-elle ou diminue-t-elle ?",
   "centripete": "Trace une flèche du satellite vers la Terre : c’est la force. Trace *n⃗* à côté. Puis cherche par quel nombre il faut multiplier *n⃗* pour obtenir ta flèche. Ce nombre est-il positif ou négatif ?",
