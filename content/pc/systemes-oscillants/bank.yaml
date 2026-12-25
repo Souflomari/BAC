@@ -547,7 +547,7 @@ entries:
           - math: '\boxed{\ddot\theta + \frac{g}{\ell}\theta = 0}'
             note: "Même équation que pour le pendule simple, cohérent avec la question suivante."
       - id: q3
-        revoir: pc/systemes-oscillants
+        revoir: pilote/pendules
         numero: "3"
         stem: |-
           **(0,5 pt)** Calculer la période propre de ce pendule sachant qu'il est analogue à un pendule simple de longueur $\ell$ et de masse $m$.
@@ -1074,7 +1074,7 @@ entries:
       On étudie le mouvement de ce système dans un repère lié à un référentiel terrestre supposé galiléen, et on repère la position de $AB$ à chaque instant $t$ par son abscisse angulaire $\theta(t)$ par rapport à sa position d'équilibre $\theta = 0$ (Figure 2).
     questions:
       - id: q1
-        revoir: pc/systemes-oscillants
+        revoir: pilote/pendules
         stem: |-
           **1-** (0,5 pt) En appliquant la relation fondamentale de la dynamique dans le cas de la rotation au pendule de torsion étudié, établir l'équation différentielle du mouvement vérifiée par $\theta(t)$.
         reasoning: |-
@@ -1101,7 +1101,7 @@ entries:
           - math: '\boxed{\ddot\theta + \frac{C}{J_\Delta}\theta = 0}'
             note: "Forme canonique de l'oscillateur harmonique en rotation."
       - id: q2a
-        revoir: pc/systemes-oscillants
+        revoir: pilote/pendules
         stem: |-
           **2-** La solution de cette équation différentielle s'écrit sous la forme : $\theta(t) = \theta_m\cos\left(\dfrac{2\pi}{T_0}t\right)$ avec $T_0$ étant la période propre de l'oscillateur.
 
@@ -1136,7 +1136,7 @@ entries:
           - math: '\boxed{T_0 = 2\pi\sqrt{\frac{J_\Delta}{C}}}'
             note: "On isole T₀."
       - id: q2b
-        revoir: pc/systemes-oscillants
+        revoir: pilote/pendules
         stem: |-
           **2-2.** (0,75 pt) La courbe de la figure 3 représente l'évolution temporelle de la vitesse angulaire $\dot{\theta}(t)$.
 
@@ -1171,7 +1171,7 @@ entries:
           - math: '\theta_m = 0{,}25\times\frac{4{,}0}{2\pi} \approx \boxed{0{,}16\ \text{rad}}'
             note: "Application numérique, avec la vitesse angulaire maximale = 0,25 rad/s lu sur la figure 3."
       - id: q2c
-        revoir: pc/systemes-oscillants
+        revoir: pilote/pendules
         stem: |-
           **2-3.** (0,5 pt) Calculer $C$ (on prend $\pi^2 = 10$).
         reasoning: |-
