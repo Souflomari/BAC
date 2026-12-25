@@ -20,6 +20,7 @@ export const AUTREMENT = {
   "pc19-m": "Pense à une balançoire, tout au bout de sa course, juste avant qu’elle reparte. Regarde sa vitesse à cet instant. Demande-toi ce que cela donne dans ½·*J*_{Δ}·θ̇².",
   "pc16-a": "Prends les deux formules de la leçon pour un pendule pesant, avec *J*_{Δ} et *d*. Écris à côté ce que valent *J*_{Δ} et *d* pour une bille au bout d’un fil. Remplace, sans rien changer d’autre.",
   "pc16-l": "Suis la courbe avec ton doigt, en partant du milieu. La hauteur te dit si le pendule avance encore. Arrête-toi quand il n’avance plus, et lis l’angle sous ton doigt.",
+  "pc25-a": "L’énergie est dans deux tiroirs : la barre qui tourne, et le fil tordu. Tu n’as de quoi ouvrir que le premier. Cherche l’instant où le second est vide.",
   "sm10-a": "Une bille roule dans une vallée, entre deux collines. La ligne dit jusqu’à quelle hauteur la bille peut monter. Compare cette hauteur à celle des collines, puis suis la bille des yeux.",
   "sm10-c": "Pose ton doigt sur la ligne *E*_{m2} et suis-la vers la droite. À chaque endroit, mesure l’espace entre ton doigt et la courbe, en dessous. Note l’espace le plus petit, puis le plus grand.",
   "sm19-a": "Écris les deux énergies l’une sous l’autre, puis développe la parenthèse. Mets ensemble les termes qui ont *θ*², avec leur signe. Regarde ce qui reste tout seul.",

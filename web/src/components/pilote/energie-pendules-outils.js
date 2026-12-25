@@ -82,7 +82,7 @@ export const RAP_W = ept(RAP.C, RAP.a) - ept(RAP.C, RAP.b);         // 6,0 mJ
 export const RAP_D = ept(RAP.C, RAP.a - RAP.b);                     // 2,0 mJ : carré de la différence
 
 /* ---------- 5. la manipulation ---------- */
-export const REG = { min: 2, max: 12, pas: 0.1, w0: 5 };
+export const REG = { min: 2, max: 10, pas: 0.1, w0: 5 };
 export const fait = (w) => ec(BAR.J, w) > SOM;                      // la barre fait le tour
 export const REG_OK = Math.ceil(W_LIM * 10) / 10;                   // 8,6 rad·s⁻¹
 

@@ -28,6 +28,7 @@ export default {
     "pc19-m": q("DIAGT", "-", "echangees", "egales"),
     "pc16-a": q("EPP", "-", "translation", "demi"),
     "pc16-l": q("DIAG", "-", "largeur", "i"),
+    "pc25-a": q("CONST", "-", "echangees", "ec-em"),
     "sm10-a": q("DIAG", "-", "ligne", "ligne"),
     "sm10-c": q("DIAG", "-", "ligne", "echangees"),
     "sm19-a": q("EPP", "-", "signe-perdu", "reference"),

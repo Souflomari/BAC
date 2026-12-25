@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-61 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+62 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -20,9 +20,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM), arithmetique-bezout et structures-groupes (SM, première leçon sur deux de chaque chapitre),
     denombrement, conditionnelles et variable-aleatoire (toutes filières, trois des quatre leçons de probabilités),
     plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
-  - physique-chimie, 23 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+  - physique-chimie, 24 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique,
-    energie-ressort, rotation, pendules, atome, cinetique,
+    energie-ressort, rotation, pendules, energie-pendules, atome, cinetique,
     transformations-non-totales, acides-bases, dosage, evolution-spontanee ;
   - SVT, 16 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, immunite-soi (première leçon sur trois d'immunologie), biometrie et cycles (SM-A),
@@ -92,7 +92,7 @@ myosine que l'élève fait marcher, 48 étapes), est en place, relue par trois r
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC),
-   `dechets`, `eaux` et `climat` (SVT, filière PC), `oscillateur-elastique`, `energie-ressort`, `rotation`, `pendules` et `atome` (cinq des sept
+   `dechets`, `eaux` et `climat` (SVT, filière PC), `oscillateur-elastique`, `energie-ressort`, `rotation`, `pendules`, `energie-pendules` et `atome` (six des sept
    leçons sur la fin de la mécanique) sont faites.
    Les trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
    filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
@@ -111,7 +111,7 @@ myosine que l'élève fait marcher, 48 étapes), est en place, relue par trois r
    [relevé de 87 sujets](sujets/pc/fin-mecanique-releve.md). L'ordre d'écriture :
    [`oscillateur-elastique`](refonte/specs/oscillateur-elastique.md) (faite), [`energie-ressort`](refonte/specs/energie-ressort.md) (faite)
    (ces deux-là valent aussi pour la SVT), [`rotation`](refonte/specs/rotation.md) (faite, SM et PC), [`pendules`](refonte/specs/pendules.md) (faite, SM et PC),
-   [`energie-pendules`](refonte/specs/energie-pendules.md), [`ressort-incline`](refonte/specs/ressort-incline.md),
+   [`energie-pendules`](refonte/specs/energie-pendules.md) (faite, SM et PC), [`ressort-incline`](refonte/specs/ressort-incline.md),
    [`atome`](refonte/specs/atome.md) (faite, SM et PC). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
    scène existante n'est pas un type de scène nouveau. Ne pas se servir du pendule de SM 2024 R : ses données sont impossibles.
 3. **Le confort du site** (points de la [répétition générale](audits/2026-12-24-repetition-generale.md)) : repris le

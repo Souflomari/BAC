@@ -57,7 +57,7 @@ export function scenesB(ctx, O, FIN) {
   const OX = 400, YH = 440, YP = 590, LP = 104;                        // l'axe de la courbe, son bas, le pivot, la longueur de la barre
   const arcB = (r, a, b, k) => { let d = ""; for (let i = 0; i <= 24; i++) { const t = a + ((b - a) * i) / 24, q = k ? [OX + r * Math.cos(t), YP - r * Math.sin(t)] : [OX + r * Math.sin(t), YP + r * Math.cos(t)]; d += `${i ? "L" : "M"}${f1(q[0])} ${f1(q[1])}`; } return d; };
   function pendule(g) {
-    const m = { d: E("g", {}, g), v: E("g", {}, g) };
+    g = E("g", {}, g); const m = { g, d: E("g", {}, g), v: E("g", {}, g) };
     // vue de dessus : la barre tourne à plat autour du fil
     L(m.d, "k-dim", 2.5, OX - 160, YP, OX + 160, YP, { "stroke-dasharray": "8 8" }); m.db = E("g", {}, m.d); E("rect", { x: -130, y: -10, width: 260, height: 20, rx: 5, class: "cell k-ink", "stroke-width": 3.5 }, m.db);
     lab(m.d, OX + 190, YP + 72, "vue de dessus", "nw-s s-c", "start");
@@ -118,14 +118,14 @@ export function scenesB(ctx, O, FIN) {
         c.so = E("g", {}, g); c.s1 = L(c.so, "k-a", 6, 0, 0, 0, 0, PLAT); c.s2 = L(c.so, "k-a", 3, 0, 0, 0, 0, TIR); c.ls = lab(c.so, 0, 0, "", "nw-g s-a", "start");
         c.sp = L(g, "k-ink", 9, 0, 0, 0, 0, PLAT); c.sc = L(g, "k-a", 9, 0, 0, 0, 0, PLAT); c.lp = lab(g, 0, 0, "", "nw-g s-ink", "start"); c.lc = lab(g, 0, 0, "*E*_{c}", "nw-g s-a", "start");
         c.p = point(g, 0, 0, "s-ink", 10);
-        c.ba = E("g", {}, g); L(c.ba, "k-ink", 2.5, 800, YH, 990, YH);
-        c.r = [["s-a", "*E*_{c}", "s-a"], ["s-ink", "", "s-ink"], ["s-dim", "*E*_{m}", "s-ink"]].map(([cl, n, t], i) => { const x = 812 + i * 62; const l = lab(c.ba, x + 20, YH + 36, n, `nw-l ${t}`, "middle"); if (i === 1) c.rn = l; return E("rect", { x, width: 40, class: cl }, c.ba); });
+        c.ba = E("g", {}, g); L(c.ba, "k-ink", 2.5, 784, YH, 1000, YH);
+        c.r = [["s-a", "*E*_{c}", "s-a"], ["s-ink", "", "s-ink"], ["s-dim", "*E*_{m}", "s-ink"]].map(([cl, n, t], i) => { const x = 796 + i * 76; const l = lab(c.ba, x + 20, YH + 36, n, `nw-l ${t}`, "middle"); if (i === 1) c.rn = l; return E("rect", { x, width: 40, class: cl }, c.ba); });
         c.m = pendule(g);
       },
       render(s) {
         const p = s.p, c = s.cu, V = VUES[p.vue], q = c.v[p.vue], { X: Xx, Y } = q, t = duree(p), mv = p.mv > 0.5;
         Object.entries(c.v).forEach(([k, v]) => { v.G.style.display = k === p.vue ? "" : "none"; });
-        const n = ou(p.num); q.n.style.opacity = n; setFx(q.u, n > 0.5 ? V.uv : "énergie"); setFx(c.ux, n > 0.5 ? "*θ* (rad)" : "*θ*");
+        const n = ou(p.num); q.n.style.opacity = n; setFx(q.u, n > 0.5 ? V.uv : "énergie"); setFx(c.ux, n > 0.5 && p.barres < 0.5 ? "*θ* (rad)" : "*θ*");
         // l'angle et l'énergie à cet instant
         let th = p.x, e = p.niv;
         if (mv && p.vue === "torsion") { const am = Math.pow(p.q, t / TOR_T); th = p.X * am * Math.cos((2 * PI * t) / TOR_T); e = ept(TOR.C, p.X * am); }
@@ -145,7 +145,7 @@ export function scenesB(ctx, O, FIN) {
         setC(c.p, X0, Y(ep)); c.p.style.opacity = b >= Math.abs(th) - 0.01 && b > 0.01 ? 1 : 0;
         c.ba.style.opacity = ou(p.barres); setFx(c.rn, V.ep);
         [e - ep, ep, e].forEach((v, i) => { const h = Math.max(0, YH - Y(v)); c.r[i].setAttribute("height", f1(h)); c.r[i].setAttribute("y", f1(YH - h)); });
-        c.m.set(th, p.vue === "torsion");
+        c.m.g.setAttribute("transform", n > 0.5 || p.vue !== "petit" ? "" : "translate(0 -96)"); c.m.set(th, p.vue === "torsion");   // sans nombres sous l'axe, le pendule remonte
       },
     },
 
@@ -204,8 +204,8 @@ export function scenesB(ctx, O, FIN) {
 
     pc15: {
       build(g) {
-        const G = graphe(g, { x0: 130, x1: 870, y0: 180, y1: 620, u0: -0.5, u: 0.5, v1: 2, gu: 0.05, gv: 0.1, lu: [[-0.4, "−0,4"], [0, "0"], [0.4, "0,4"]], lv: [[1, "1"]], nv: "*E*_{p} ; *E*_{C} (mJ)", nu: "*θ* (rad)", nux: 890, nuy: 694 });
-        E("path", { d: [-0.25, 0.25].map((v) => `M${f1(G.X(v))} 180V620`).join("") + [0.5, 1, 1.5, 2].map((v) => `M130 ${f1(G.Y(v))}H870`).join(""), class: "k-dim nofill", "stroke-width": 2, opacity: 0.8 }, g);
+        const G = graphe(g, { x0: 130, x1: 850, y0: 160, y1: 620, u0: -0.5, u: 0.5, v1: 2, gu: 0.05, gv: 0.1, lu: [[-0.4, "−0,4"], [0, "0"], [0.4, "0,4"]], lv: [[1, "1"]], nv: "*E*_{p} ; *E*_{C} (mJ)", nu: "*θ* (rad)" });
+        E("path", { d: [-0.25, 0.25].map((v) => `M${f1(G.X(v))} 160V620`).join("") + [0.5, 1, 1.5, 2].map((v) => `M130 ${f1(G.Y(v))}H870`).join(""), class: "k-dim nofill", "stroke-width": 2, opacity: 0.8 }, g);
         const m = 1000 * R15.E; plein(g, (a) => m * (1 - (a / R15.X) ** 2), -R15.X, R15.X, G); plein(g, (a) => m * (a / R15.X) ** 2, -R15.X, R15.X, G);
         lab(g, G.X(-0.2), G.Y(1.42), "(a)", "nw-g s-ink ep-halo", "end"); lab(g, G.X(0.405), G.Y(1.3), "(b)", "nw-g s-ink ep-halo", "start");
       },

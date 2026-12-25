@@ -9,6 +9,8 @@
  *   dec     "tour"    la barre lancée d'en bas, calculée sans approximation. ws : les vitesses de départ « 5;10 » (rad·s⁻¹), une par
  *                     lancer ; tps : la durée de chaque lancer « 0.81;1.7 » (s) ; av : 0 → 1 le premier lancer, 1 → 2 le second ;
  *                     hau : l'angle atteint par le premier lancer, marqué une fois atteint
+ *                     dep : ce qu'on donne au départ, si ce n'est pas la vitesse (« E_c = 3,5 J »)
+ *                     py : décalage de la figure vers le bas (négatif : vers le haut)
  *           "monte"   la barre écartée de X : G, G₀, d ; rv (0 → 1) la hauteur gagnée ; lh son nom
  *           "bille"   la bille au bout de son fil, lâchée de X ; av : de la gauche au point le plus bas ; Tf (0 → 1) la tension
  */
@@ -48,10 +50,11 @@ export function scenesA(ctx, O, D) {
         t.f = E("g", {}, g); E("rect", { x: -11, y: -11, width: 22, height: l + 11, rx: 5, class: "k-dim nofill", "stroke-width": 3, "stroke-dasharray": "9 7" }, t.f);
         t.tr = E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linecap": "round" }, g);
         t.b = barre(g, l); E("circle", { cy: l / 2, r: 7, class: "s-ink" }, t.b); E("circle", { cx: x, cy: y, r: 9, class: "s-ink" }, g);
-        t.la = lab(g, 0, 0, "", "nw-g s-ink", "start"); t.v = lab(g, 760, 600, "", "nw-g s-ink", "start"); t.vl = lab(g, 760, 560, "lancée à", "nw-l s-ink", "start");
+        t.la = lab(g, 0, 0, "", "nw-g s-ink", "start"); t.v = lab(g, 700, 634, "", "nw-g s-ink", "start"); t.vl = lab(g, 700, 594, "lancée à", "nw-l s-ink", "start");
         t.fl = fleche(g, "ink", 6);
       },
       render(p, t) {
+        t.gr.setAttribute("transform", p.py ? `translate(0 ${p.py})` : "");
         const { x, y, l } = t, n = lancer(p), th = p.av > 0 ? lancee(n.w, n.t) : 0, r = l + 34;
         tourner(t.b, x, y, th);
         // la trace : l'angle le plus grand déjà atteint, au plus un tour
@@ -59,7 +62,7 @@ export function scenesA(ctx, O, D) {
         const fini = mx > 2 * PI, premier = n.i === 0; t.tr.setAttribute("d", mx > 0.03 ? arc(x, y, r, 0, Math.min(mx, 2 * PI - 0.001)) : "");
         const vu = p.hau > 0 && (n.i > 0 || (premier && p.av > 0 && mx > p.hau - 0.01)); t.f.style.opacity = vu ? 1 : 0; tourner(t.f, x, y, p.hau);
         const h = p.hau, q = [x + (l + 62) * Math.sin(h), y + (l + 62) * Math.cos(h)]; setT(t.la, q[0], q[1] + 10); setFx(t.la, vu ? `${fr(h * DEG, 0)}°` : "");
-        setFx(t.v, `${fr(n.w, 0)} rad·s⁻¹`);
+        setFx(t.v, p.dep || `${fr(n.w, 0)} rad·s⁻¹`); setFx(t.vl, p.dep ? "lancée avec" : "lancée à");
         const dep = p.av < 0.001 || (p.av > 0.999 && p.av < 1.001 && p.pret > 0.5) ? 1 : 0; t.fl.set(x + 20, y + l - 10, x + 20 + 9 * n.w + 26, y + l - 10, 18); op(t.fl.g, dep);
         t.tr.style.opacity = fini || premier || n.i ? 1 : 0;
       },
@@ -81,7 +84,7 @@ export function scenesA(ctx, O, D) {
         const { x, y, d } = t, th = p.X, s = Math.sin(th), c = Math.cos(th), G = [x + d * s, y + d * c], v = ou(p.rv);
         tourner(t.b, x, y, th); setC(t.G, G[0], G[1]); setT(t.lG, G[0] + 38 * c, G[1] - 38 * s + 8); setT(t.ld, x + 0.5 * d * s + 36 * c, y + 0.5 * d * c - 36 * s + 8);
         t.arc.setAttribute("d", th > 0.08 ? arc(x, y, 92, 0, th) : ""); setT(t.th, x + 122 * Math.sin(th / 2), y + 122 * Math.cos(th / 2) + 8); op(t.th, th > 0.35 ? 1 : 0);
-        const xh = x - 64; setL(t.h1, xh - 14, G[1], G[0], G[1]); setL(t.h2, xh - 14, y + d, x, y + d); op(t.h1, v); op(t.h2, v);
+        const xh = x - 92; setL(t.h1, xh - 14, G[1], G[0], G[1]); setL(t.h2, xh - 14, y + d, x, y + d); op(t.h1, v); op(t.h2, v);
         setL(t.h, xh, y + d, xh, y + d - d * (1 - c) * v); op(t.h, v); setL(t.c, xh, y, xh, G[1]); op(t.c, p.rc);
         setFx(t.lh, p.lh); setT(t.lh, xh - 18, y + d - (d * (1 - c)) / 2 + 10); op(t.lh, p.rv > 0.9 ? 1 : 0); setT(t.lc, xh - 18, y + (d * c) / 2 + 30); op(t.lc, p.rc > 0.9 ? 1 : 0);
       },
@@ -104,7 +107,7 @@ export function scenesA(ctx, O, D) {
   };
 
   scene("mobile", {
-    p: { tit: "", sub: "", ...J.p, ws: "5", hau: 0, pret: 0, rc: 0, lh: "", Tf: 0, kT: 1 },
+    p: { tit: "", sub: "", ...J.p, ws: "5", dep: "", py: 0, hau: 0, pret: 0, rc: 0, lh: "", Tf: 0, kT: 1 },
     build(g) {
       this.ti = O.titre(g, "", ""); this.jp = E("g", {}, g); J.build(this.jp, this); this.ep = {};
       setFx(this.pe.spirale.lL, "*ℓ*");                                  // le sujet SM 2019 N note ℓ la distance de l'axe à G

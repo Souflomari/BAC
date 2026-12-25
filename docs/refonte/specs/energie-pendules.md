@@ -5,7 +5,7 @@
 > [`07`](../07-regles-du-format.md), [`08`](../08-kit-de-lecon.md), [`09`](../09-regles-du-mouvement.md). Fiche : bible M8
 > (`docs/bible/02-physique.md` l. 1602-1662). Relevé : [`fin-mecanique-releve.md`](../../sujets/pc/fin-mecanique-releve.md).
 >
-> **38 étapes** (35 en parcours PC), 1 manipulation, 8 gabarits. Reprise du 25 décembre 2026 : §9.
+> **39 étapes** et la fin (36 en parcours PC), 1 manipulation, 8 gabarits. Reprise du 25 décembre 2026 : §9.
 
 ## 1. Portée
 
@@ -94,10 +94,10 @@ ligne dans `courbe`, l'angle donné en lecture.
 | 14 | `tension` P, D | La bille au bout de son fil passe en bas ; seule la flèche du poids est tracée. « La tension du fil est… » | ✗ « égale au poids » (+10) · « plus grande que le poids » · ✗ « plus petite que le poids » (+10). `apres` : Freinet, axe vers le centre : T − m·g = m·v²/L ; en un angle θ, T = m·g·cos θ + m·v²/L |
 | 15 | `ed-energie` D, Q | E_m = ½·J_Δ·θ̇² + ½·m·g·d·θ² est constante. On dérive et on simplifie par θ̇. « Il reste… » | ✓ J_Δ·θ̈ + m·g·d·θ = 0 · ✗ J_Δ·θ̇ + m·g·d·θ = 0 (+7) · ✗ J_Δ·θ̈ + ½·m·g·d·θ² = 0 (+7). `apres` : la même équation que par la relation de la dynamique |
 | | **4. Osciller ou tourner [bandeau]** | | |
-| 16 | `vallee` Q | La courbe m·g·d·(1 − cos θ), sans approximation. « Son sommet, à θ = π, vaut… » | ✓ 2·m·g·d · ✗ m·g·d (+12) · ✗ ½·m·g·d·π² (+8). `apres` : 3,92 J ; l'approximation des petits angles ne vaut plus |
+| 16 | `vallee` Q | La courbe m·g·d·(1 − cos θ), sans approximation. « Son sommet, à θ = π, vaut… » | ✓ 2·m·g·d · ✗ m·g·d (+12) · ✗ m·g·d·π²/2 (+8). `apres` : 3,92 J ; l'approximation des petits angles ne vaut plus |
 | 17 | `deux-lignes` D, Q | L'énigme, sur la vallée : à 5 rad·s⁻¹, la ligne est à 1,33 J et coupe la courbe en ±71°. À 10 rad·s⁻¹, elle est à 5,33 J. « Au sommet, il reste E_c = ? » | ✓ 1,41 J · ✗ 0 J (+9) · ✗ 5,33 J (EC-EM). `apres` : elle passe le sommet sans s'arrêter : elle tourne. L'énigme est résolue |
-| 18 | `trois-reglages` M | Curseur : vitesse de départ. Défi : la plus petite vitesse, à 0,1 rad·s⁻¹ près, pour laquelle la barre fait le tour | Réussi à 8,6 rad·s⁻¹. `apres` : ½·J_Δ·θ̇₀² = 2·m·g·d |
-| 19 | `rappel` V, pause | Sans la leçon sous les yeux : C = 0,10 N·m·rad⁻¹, de θ₁ = 0,40 rad à θ₂ = 0,20 rad. « W_C = ? » | ✓ 6,0 mJ · ✗ −6,0 mJ (SIGNE) · ✗ 2,0 mJ (+3). **Position : 19/38, 50 %** |
+| 18 | `trois-reglages` M | Curseur : vitesse de départ. Défi : la plus petite vitesse, à 0,1 rad·s⁻¹ près, pour laquelle la barre fait le tour | Réussi à 8,6 rad·s⁻¹ ; après trois lancers, « Montre-moi » lance à 8,5 puis à 8,6. `apres` : ½·J_Δ·θ̇₀² = 2·m·g·d |
+| 19 | `rappel` V, pause | Sans la leçon sous les yeux : C = 0,10 N·m·rad⁻¹, de θ₁ = 0,40 rad à θ₂ = 0,20 rad. « W_C = ? » | ✓ 6,0 mJ · ✗ −6,0 mJ (SIGNE) · ✗ 2,0 mJ (+3). **Position : 19/39, 49 %** |
 | | **5. Au bac** | | |
 | 20 | `pc19-a` Q | PC 2019 R, partie 2 ; figure 4, E_pt(t) ; question 1. « Premier geste : lire… » | ✓ « la valeur la plus haute de la courbe » · ✗ « la valeur de la courbe à t₁ = 0,3 s » (+15) · ✗ « la valeur imprimée sur l'axe » (GRAD). `apres` : la copie rédigée : E_pt,max = 0,05 J, quand θ = ±θ_m |
 | 21 | `pc19-k` **C** | La suite de la question 1 : θ_m = 0,5 rad. « C = ? » | ✓ 0,40 N·m·rad⁻¹ · ✗ 0,20 N·m·rad⁻¹ (DEMI) · ✗ 0,32 N·m·rad⁻¹ (GRAD, 0,04 J lu) |
@@ -109,6 +109,7 @@ ligne dans `courbe`, l'angle donné en lecture.
 | 27 | `pc16-c` D, **C** | 2.3 : m = 350 g. « v_max = ? » | ✓ 0,48 m·s⁻¹ · ✗ 0,34 m·s⁻¹ (DEMI) · ✗ 0,23 m·s⁻¹ (V2) |
 | 28 | `pc16-d` D, **C** | Question 3 : E_p = E_c, donc E_p = E_m/2. « θ₁ et θ₂ valent… » | ✓ ± 0,14 rad · ✗ ± 0,10 rad (+1) · ✗ ± 0,02 rad (V2, racine oubliée). `apres` : θ_max/√2 |
 | 29 | `pc23` D, **C** | PC 2023 N, balançoire lâchée de 9°, ℓ = 2,4 m, g = 10 m·s⁻². Ligne : ½·m·ℓ²·θ̇_max² = ½·m·g·ℓ·θ₀². « θ̇_max = ? » | ✓ 0,32 rad·s⁻¹ · ✗ 18 rad·s⁻¹ (DEG) · ✗ 0,10 rad·s⁻¹ (V2, racine oubliée). `apres` : θ₀ = 9·π/180 = 0,157 rad. La question 2-2 est l'étape 15 |
+| 29 bis | `pc25-a` Q | PC 2025 R, question 3-1 et la figure 3. « On veut E_m = ½·J_Δ·θ̇². À quel instant est-ce vrai ? » | ✓ quand θ̇ est la plus grande · ✗ quand θ̇ est nulle · ✗ à n'importe quel instant (EC-EM) |
 | 30 | `pc25-em` D, **C** | PC 2025 R, pendule de torsion, J_Δ = 6,67·10⁻³ kg·m² ; figure 3, θ̇(t), sommet 0,25 rad·s⁻¹. Question 3-1. « E_m = ? » | ✓ 0,21 mJ · ✗ 0,42 mJ (DEMI) · ✗ 0,83 mJ (V2). `apres` : au sommet de θ̇, le fil n'est pas tordu : E_m = ½·J_Δ·θ̇_max² |
 | 31 | `pc25-w` D, **C** | Question 3-2 : θ̇ = 0 à t₁ = 0 ; 0,20 rad·s⁻¹ à t₂ = 3,4 s. « W_C = ? » | ✓ 0,13 mJ · ✗ −0,13 mJ (SIGNE) · ✗ 0,08 mJ (+5). `apres` : W_C = −ΔE_pt = ΔE_c : le fil rend de l'énergie à la barre |
 | 32 | `sm10-a` Q | SM 2010 R, figure 3 : E_m1 = 0,5 J, E_m2 = 2,5 J, sommets de E_p à 2 J. « Dans l'expérience (2), la tige… » | ✓ « tourne toujours dans le même sens » · ✗ « oscille entre −π et π » (+9) · ✗ « monte et s'arrête en haut » (+9) |
@@ -120,7 +121,7 @@ ligne dans `courbe`, l'angle donné en lecture.
 | | **6. Retour et bilan** | | |
 | 38 | `retour` D, Q, puis `end` | La barre de l'énigme, m·g·d = 1,96 J. « Lancée avec E_c = 3,5 J, elle… » | ✓ « revient sur ses pas » · ✗ « fait le tour » (+12) · ✗ « s'arrête à l'horizontale » (+12). `apres` : 3,5 J < 3,92 J ; elle monte à 142°. Phrase forte : « L'énergie ne se voit pas ; sur un dessin, si. » |
 
-**C** : l'élève tape la valeur (l'unité écrite après le nombre est lue, multiples compris). Parcours PC : 32 à 34 se passent ; il reste 35 étapes, rappel à 54 % (50 % en SM). 35 et 36 restent en PC : 36 est
+**C** : l'élève tape la valeur (l'unité écrite après le nombre est lue, multiples compris). Parcours PC : 32 à 34 se passent ; il reste 36 étapes, rappel à 53 % (49 % en SM). 35 et 36 restent en PC : 36 est
 un sujet PC sur le même montage.
 La partie 4 porte le bandeau « Pour aller plus loin : les grandes amplitudes » ; en SM, il ajoute « Tombé en SM, 2010 R ». La dernière phrase vaut pour les deux filières.
 
@@ -239,4 +240,6 @@ Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat 
 - **Calculs saisis** : dix valeurs du bac se tapent au lieu de se choisir, et `vitesse-torsion` aussi.
 - **Réponse écrite** : `bac-redige`, PC 2015 R, questions 3 et 4.
 - **Options reconnaissables à leur forme** : `hauteur` (une seule parenthèse), `epp`. `hauteur` devient une question notée : on peut la raisonner sur la figure.
+- **Après les contrôles et les captures** : une question de plus, `pc25-a` (six étapes de suite sans question) ; le barème de SM 2010 R 2.3 retiré de
+  `sm10-c` (« 0,5 pt » donnait la réponse, 0,5 J) ; dans `retour`, la scène affiche l'énergie de départ et non la vitesse.
 - **À valider par un enseignant** : les conceptions « + » du §5.
