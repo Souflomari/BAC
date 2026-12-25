@@ -113,8 +113,8 @@ const STEPS = [
     ["les stimulations de (b) sont plus faibles que celles de (c)", false, "Tu as confondu fréquence et intensité. Les traits de stimulation sont de même hauteur : seule leur cadence change.", "Compare la hauteur des traits de stimulation sous (b) et sous (c)."]]) } },
 
 /* ===== 2. descendre ===== */
-{ cle: "descente", beat: 2, scene: "descente", set: DE(), ctl: "descend", geste: { label: "Tiens : tu descends", par: "z", de: 0, vers: 4, vit: 0.62 }, needLabel: "Tiens le bouton", sujet: "du muscle au sarcomère",
-  text: ["Comment ce muscle fait-il pour tirer ? Descends dedans.", "Garde le doigt sur le bouton : chaque fois, tu entres dans un seul des fils."] },
+{ cle: "descente", beat: 2, scene: "descente", etats: [1, 2, 3, 4].map((z) => ({ p: { z } })), set: DE(), ctl: "descend", geste: { label: "Tiens : tu descends", par: "z", de: 0, vers: 4, vit: 0.62 }, needLabel: "Tiens le bouton", sujet: "du muscle au sarcomère",
+  text: ["Comment ce muscle fait-il pour tirer ? Descends dedans.", "Garde le doigt sur le bouton. À chaque étage, tu entres dans un seul des fils."] },
 { cle: "fibre", beat: 2, scene: "descente", set: DE({ z: 2, tit: "Une fibre, de près", sub: "un des fils du faisceau" }), sujet: "ce qu’est une fibre musculaire",
   text: ["Remonte de deux étages, et regarde mieux un de ces fils.", { t: "Qu’est-ce qu’une fibre musculaire ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { lf: 1 }, d: 1000 }], apres: { html: "Chaque fibre contient des [[myofibrille|myofibrilles]], faites d’une suite de [[sarcomere|sarcomères]]." }, ...VF([
@@ -128,7 +128,7 @@ const STEPS = [
     ["elle contient la myosine, en partie chevauchée par l’actine", true, "Oui : la bande sombre est la zone des filaments de myosine ; l’actine s’y superpose sur les côtés, et la zone H n’a que de la myosine."],
     ["elle ne contient que de l’actine, sans aucune myosine", false, "Tu as inversé la bande claire et la bande sombre. La bande claire n’a que de l’actine ; la bande sombre contient la myosine.", "Quel filament est le plus épais, donc le plus dense : la myosine ou l’actine ?"],
     ["elle ne contient que de la myosine, sans aucune actine", false, "Tu as pris la zone H pour toute la bande sombre. Seule la zone H n’a que de la myosine : sur les côtés de la bande sombre, l’actine chevauche la myosine.", "Observe les côtés de la bande sombre : y vois-tu des filaments fins ?"]]) } },
-{ cle: "legendes", beat: 2, scene: "sarcomere", set: SA({ c: 0, lab: 0, la: 0, labf: 0, rep: 1, pl: 0, hl: "", rg: 0, tit: "Un sarcomère à légender", sub: "six repères numérotés" }), ctl: "sarc", need: () => S.sch.sarc >= LEG_SARC.length, needLabel: "Place les légendes", sujet: "les six légendes d’un sarcomère",
+{ cle: "legendes", beat: 2, scene: "sarcomere", cadreToile: [60, 30, 900, 604], etats: [{ p: { pl: 6 } }], set: SA({ c: 0, lab: 0, la: 0, labf: 0, rep: 1, pl: 0, hl: "", rg: 0, tit: "Un sarcomère à légender", sub: "six repères numérotés" }), ctl: "sarc", need: () => S.sch.sarc >= LEG_SARC.length, needLabel: "Place les légendes", sujet: "les six légendes d’un sarcomère",
   text: ["Au bac, on demande de légender un sarcomère.", "Pour chaque repère, du 1 au 6, choisis sa légende."] },
 
 /* ===== 3. glisser (la figure-clé : le sarcomère) ===== */
@@ -144,7 +144,7 @@ const STEPS = [
 { cle: "glisser", beat: 3, scene: "sarcomere", sujet: "la mesure qui dit si l’actine raccourcit",
   set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 1, mH: 1, hl: "", tit: "Le sarcomère relâché et contracté", sub: "" }),
   text: ["Une copie dit : « Le muscle raccourcit parce que ses filaments d’actine raccourcissent. »", { t: "Quelle mesure lui donne tort ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { hl: "actine" }, d: 1000, w: 200 }, { p: { hl: "myosine" }, d: 1000, w: 800 }],
+  pari: { label: "Réponds", reveal: [{ p: { hl: "myosine" }, d: 1000, w: 200 }, { p: { hl: "actine" }, d: 1000, w: 800 }],
     apres: { html: "Aucun filament ne raccourcit : l’actine glisse le long de la myosine. C’est le [[glissement]] des filaments, proposé en 1954 par les deux équipes." }, ...VF([
     [`de la strie Z à la zone H : ${fr(ACT(REPOS))} avant, ${fr(ACT(CONTRACTE))} après`, true, `Oui : c’est la longueur d’un filament d’actine, et elle ne change pas. Avant : (${fr(G.L0)} − ${fr(G.H0)})/2 = ${fr(ACT(REPOS))} ; après : (${fr(G.L1)} − ${fr(G.H1)})/2 = ${fr(ACT(CONTRACTE))}.`],
     [`la bande sombre : ${fr(G.A)} avant, ${fr(G.A)} après`, false, "Tu as mesuré l’autre filament. La bande sombre a la longueur de la myosine : elle dit que la myosine ne raccourcit pas, mais rien sur l’actine.", "Quel filament va d’un bout à l’autre de la bande sombre : l’actine ou la myosine ?"],
@@ -157,7 +157,7 @@ const STEPS = [
     [`${fr(CAS.H)} graduations`, true, `Oui : le sarcomère perd ${fr(DL2)} graduations, la zone H aussi : ${fr(G.H0)} − ${fr(DL2)} = ${fr(CAS.H)}.`],
     [`${fr(G.H0 - DL2 / 2)} graduations`, false, `Tu n’as compté qu’un côté. Chaque actine avance de ${fr(DL2 / 2)}, mais il y en a une de chaque côté : à deux, elles prennent ${fr(DL2)} graduations à la zone H.`, "Combien d’actines s’avancent vers le centre : une, ou une de chaque côté ?"],
     [`${fr(G.H0 - 2 * DL2)} graduations`, false, `Tu as fait avancer chaque actine de ${fr(DL2)}. Le sarcomère perd ${fr(DL2)} graduations en tout : chaque côté n’avance que de ${fr(DL2 / 2)}.`, `Le sarcomère perd ${fr(DL2)} graduations en tout : de combien avance chaque côté ?`]]) } },
-{ cle: "degre", beat: 3, scene: "sarcomere", set: SA({ c: 0, lab: 1, la: 1, cmp: 0, mes: 1, hl: "", dl: 0, rg: 1, tit: "Contracte le sarcomère", sub: "chaque cran : une graduation de moins" }), ctl: "degre", need: () => S.dg.fini, needLabel: "Contracte, puis relâche", sujet: "la limite du modèle de sarcomère",
+{ cle: "degre", beat: 3, scene: "sarcomere", etats: [{ p: { c: 1 } }], set: SA({ c: 0, lab: 1, la: 1, cmp: 0, mes: 1, hl: "", dl: 0, rg: 1, tit: "Contracte le sarcomère", sub: "chaque cran : une graduation de moins" }), ctl: "degre", need: () => S.dg.fini, needLabel: "Contracte, puis relâche", sujet: "la limite du modèle de sarcomère",
   text: ["Contracte toi-même. Regarde la règle."] },
 
 /* ===== 4. la machine ===== */
@@ -167,9 +167,9 @@ const STEPS = [
     ["l’hydrolyse de l’ATP en ADP + Pi", true, "Oui : l’hydrolyse de l’ATP libère l’énergie que la cellule utilise directement ; la respiration, elle, sert à refaire l’ATP."],
     ["l’oxydation du glucose par la respiration", false, "Tu as pris la source lointaine pour la source directe. L’oxydation du glucose sert à refaire l’ATP ; c’est l’hydrolyse de l’ATP qui libère l’énergie utilisée.", "Le glucose fournit-il l’énergie à la cellule directement, ou par une autre molécule ?"],
     ["la synthèse de l’ATP à partir d’ADP + Pi", false, "Tu as inversé le sens de la réaction. La synthèse de l’ATP demande de l’énergie ; c’est son hydrolyse qui en libère.", "Dans quel sens la réaction libère-t-elle de l’énergie : de l’ATP vers ADP + Pi, ou l’inverse ?"]]) } },
-{ cle: "machine", beat: 4, scene: "cycle", set: CY({ k: 0, ca: 0, atp: 1, tete: 1, cpt: 1, tit: "Une tête de myosine", sub: "en haut l’actine, en bas la myosine" }), ctl: "machine", needLabel: "Fais-la avancer", sujet: "faire marcher la tête de myosine",
+{ cle: "machine", beat: 4, scene: "cycle", etats: [{ p: { ca: 1, k: 2 } }, { p: { ca: 1, k: 2, n: 2 } }], set: CY({ k: 0, ca: 0, atp: 1, tete: 1, cpt: 1, tit: "Une tête de myosine", sub: "en haut l’actine, en bas la myosine" }), ctl: "machine", needLabel: "Fais-la avancer", sujet: "faire marcher la tête de myosine",
   text: ["Voici ce qui tire : une tête de myosine. Tu as deux choses à lui apporter, du Ca²⁺ et de l’ATP.", { t: `Fais avancer l’actine de ${["", "un", "deux", "trois"][BUT_CRANS]} crans.`, fort: true }] },
-{ cle: "myofilaments", beat: 4, scene: "cycle", sujet: "la structure moléculaire des deux myofilaments",
+{ cle: "myofilaments", beat: 4, scene: "cycle", cadreToile: [40, 30, 960, 640], etats: [{ p: { pl: 5 } }], sujet: "la structure moléculaire des deux myofilaments",
   set: CY({ k: 0, ca: 1, lab: 0, rep: 1, pl: 0, mol: 1, tit: "Les deux myofilaments", sub: "cinq repères numérotés" }), ctl: "myof", need: () => S.sch.myof >= LEG_MYOF.length, needLabel: "Place les légendes",
   text: ["Tu viens de la faire marcher. Maintenant, les noms.", "Légende les cinq repères, du 1 au 5."] },
 { cle: "calcium", beat: 4, scene: "cycle", sujet: "ce que devient un muscle dont la troponine ne fixe plus le Ca²⁺",
@@ -186,9 +186,9 @@ const STEPS = [
     ["vers la gauche, donc vers le centre", true, "Oui : chaque moitié tire vers le centre. C’est ce qui rapproche les deux stries Z."],
     ["vers la droite, comme la première", false, "Tu as gardé le même sens. À droite, ce sens éloigne la strie Z du centre : le sarcomère ne raccourcirait pas. Les têtes de droite tirent vers la gauche.", "Si les deux actines partaient vers la droite, les stries Z se rapprocheraient-elles ?"],
     ["nulle part : c’est la tête qui avance", false, "Tu as pris la myosine pour la partie qui se déplace. Elle est le point d’appui : c’est l’actine, attachée à la strie Z, qui est tirée.", "Dans la machine, qu’est-ce qui avançait d’un cran : la myosine ou l’actine ?"]]) } },
-{ cle: "cycle-ordre", beat: 4, scene: "cycle", sujet: "l’ordre des quatre temps du cycle de la tête",
+{ cle: "cycle-ordre", beat: 4, scene: "cycle", etats: [{ p: { pl: 4 } }, { p: { k: 2 } }, { p: { k: 4 } }], sujet: "l’ordre des quatre temps du cycle de la tête",
   set: CY({ k: 0, ca: 1, atp: 1, arr: 0, hyd: 1, lab: 0, ord: 1, pl: 0, tit: "Le cycle de la tête de myosine", sub: "quatre temps à ranger" }), ctl: "ordre", need: () => S.sch.ordre >= ORDRE.length, needLabel: "Range les quatre temps",
-  text: ["Un cycle, un cran : tu l’as fait tourner. Range ses quatre temps, du premier au quatrième."] },
+  text: ["Un cycle, un cran : tu l’as fait tourner. Range ses quatre temps, en partant de la tête redressée."] },
 { cle: "sans-hydrolyse", beat: 4, scene: "cycle", sujet: "ce que devient la tête quand l’hydrolyse de l’ATP est bloquée",
   set: CY({ k: 2, ca: 1, atp: 1, hyd: 0, arr: 0, lab: 0, ord: 0, pl: 0, tit: "Un poison", sub: "l’hydrolyse de l’ATP est bloquée" }),
   text: ["Un poison bloque l’hydrolyse de l’ATP ; l’ATP reste présent.", { t: "Que deviennent les têtes de myosine ?", fort: true }],
@@ -200,7 +200,7 @@ const STEPS = [
 /* ===== 5. retour à l'énigme ===== */
 { cle: "retour-rigidite", beat: 5, scene: "cycle", sujet: "pourquoi une fibre sans ATP est raide",
   set: CY({ k: 2, ca: 1, atp: 0, hyd: 1, arr: 0, lab: 0, ord: 0, pos: 0, tit: "La fibre du début", sub: "on lui a retiré tout son ATP" }),
-  text: () => [`Revoici la fibre du début, sans ATP.${tuDisais("rigidite", PARI_RAIDE)} Sa tension reste en haut.`, { t: "Tu peux maintenant dire pourquoi.", fort: true }],
+  text: () => [`Revoici la fibre du début, sans ATP.${tuDisais("rigidite", PARI_RAIDE)} Elle est restée raide.`, { t: "Tu peux maintenant dire pourquoi.", fort: true }],
   pari: { label: "Réponds", 
     apres: { html: `Pour lâcher l’actine, chaque tête attend un ATP qui ne vient pas. C’est l’idée centrale de la question 4 du même exercice au bac : ${S20}.` }, ...VF([
     ["sans ATP, les têtes restent accrochées, rien ne les décroche", true, "Oui : sans ATP, rien ne décroche la tête de l’actine, et la fibre reste bloquée."],
@@ -208,7 +208,7 @@ const STEPS = [
     ["sans ATP, les filaments d’actine raccourcissent et durcissent", false, "Tu as repris l’idée du ressort. Les filaments gardent leur longueur ; c’est le blocage des têtes accrochées qui raidit la fibre.", "Les filaments changent-ils de longueur pendant la contraction ?"]]) } },
 { cle: "relachement", beat: 5, scene: "cycle", sujet: "pourquoi un muscle se relâche quand les stimulations cessent",
   set: CY({ k: 0, ca: 1, atp: 1, hyd: 1, arr: 0, lab: 0, tit: "Les stimulations cessent", sub: "" }),
-  text: ["Tu lèves le doigt : le muscle se relâche, et le poids redescend. L’ATP, lui, est toujours là.", { t: "Pourquoi le muscle se relâche-t-il ?", fort: true }],
+  text: ["Tu lèves le doigt : le muscle se relâche, et le poids redescend.", { t: "Pourquoi le muscle se relâche-t-il ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ca: 0 }, d: 1900 }], apres: { html: "Les ions Ca²⁺ retournent dans le réticulum sarcoplasmique : la tropomyosine recouvre les sites." }, ...VF([
     ["le Ca²⁺ retourne dans le réticulum, les sites se recouvrent", true, "Oui : sans Ca²⁺ sur la troponine, la tropomyosine recouvre les sites, et les têtes ne peuvent plus s’accrocher."],
     ["l’ATP est consommé, les têtes lâchent", false, "Tu as cru le relâchement dû à un manque d’ATP. L’ATP est encore là, et sans lui les têtes ne lâcheraient pas ; c’est le retour du Ca²⁺ dans le réticulum qui recouvre les sites.", "Qu’est-ce qui décroche une tête : la présence ou l’absence d’ATP ?"],
@@ -222,7 +222,7 @@ const STEPS = [
 { cle: "rappel", beat: 5, scene: "sarcomere", sujet: "ce que deviennent les bandes quand on étire un sarcomère",
   set: SA({ c: 0, cm: -C_CONTRACTE, tg: "étiré", lab: 1, la: 1, cmp: 0, mes: 0, hl: "", dl: 0, rg: 1, tit: "Un sarcomère au repos", sub: "bande claire (I) · bande sombre (A) · zone H" }),
   text: ["Mi-parcours, le bon moment pour une pause.", "On tire sur un muscle au repos : chaque sarcomère s’étire un peu.", { t: "Que deviennent ses bandes ?", fort: true }],
-  verifie: { reveal: [{ p: { cmp: 1, tit: "Le sarcomère au repos et étiré", sub: "" }, d: 1600 }, { p: { mes: 1 }, d: 900 }], apres: { html: "Le glissement marche dans les deux sens : en se contractant, les filaments s’enfoncent ; étirés, ils ressortent. Leur longueur ne change jamais." }, ...VF([
+  verifie: { reveal: [{ p: { cmp: 1, tit: "Le sarcomère relâché et étiré", sub: "" }, d: 1600 }, { p: { mes: 1 }, d: 900 }], apres: { html: "Le glissement marche dans les deux sens : en se contractant, les filaments s’enfoncent ; étirés, ils ressortent. Leur longueur ne change jamais." }, ...VF([
     ["la sombre ne change pas, la claire et H s’allongent", true, "Oui : les filaments gardent leur longueur, donc la bande sombre aussi. Ils se recouvrent moins : la bande claire et la zone H s’allongent."],
     ["la sombre s’allonge, la claire et H s’allongent aussi", false, "Tu as repris l’idée du ressort. La bande sombre a la longueur de la myosine, et la myosine ne s’étire pas.", "Quelle bande a la longueur des filaments de myosine ?"],
     ["la sombre s’allonge, la claire et H ne changent pas", false, "Tu as inversé les bandes. C’est la bande sombre qui garde sa longueur ; la claire et la zone H s’allongent.", "Quelle bande contient la myosine, dont la longueur ne change pas ?"]]) } },
@@ -259,15 +259,15 @@ const STEPS = [
     ["bloquer la fermentation, puis laisser le muscle au repos", false, "Tu as bloqué la fermentation sans rien mesurer de ce que l’hypothèse prédit. Il faut stimuler le muscle pour voir s’il se contracte encore.", "Que prédit l’hypothèse pour un muscle dont la fermentation est bloquée, et que faut-il faire pour le vérifier ?"]]) } },
 { cle: "lundsgaard", beat: 6, scene: "reserves", tag: "1930 · Lundsgaard", sujet: "ce que fait un muscle dont la fermentation est bloquée",
   set: RE({ jeu: "iodo", c: 0, tit: "Un muscle empoisonné", sub: "la glycolyse est bloquée par le mono-iodoacétate" }),
-  text: ["Lundsgaard bloque la glycolyse d’un muscle par un poison, le mono-iodoacétate, puis il le stimule.", { t: "Ce muscle peut-il encore se contracter ?", fort: true }],
+  text: ["Lundsgaard bloque la glycolyse, le début de la fermentation, par un poison. Puis il stimule le muscle.", { t: "Ce muscle peut-il encore se contracter ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { c: 1 }, d: 2600 }], apres: { html: "L’énergie venait de liaisons phosphate. <b>Quelle molécule ?</b>" },
     ...BET([
     ["il ne se contracte plus : sans fermentation, pas d’énergie", "Tu as pensé que la fermentation est la seule source d’énergie du muscle. Le muscle empoisonné se contracte encore."],
     ["il se contracte encore : il a une autre source d’énergie", "Tu avais vu juste : le muscle se contracte encore, donc l’énergie ne venait pas seulement de la fermentation.", 1],
     ["il se contracte encore, mais seulement avec plus de glucose", "Tu as pensé que plus de glucose compenserait. La fermentation étant bloquée, le glucose n’y change rien : le muscle se contracte grâce à une autre source."]]) } },
 { cle: "phosphocreatine", beat: 6, scene: "reserves", sujet: "ce que fait la phosphocréatine",
-  set: RE({ jeu: "sprint", a: 1, b: 1, tit: "Un effort maximal", sub: "ATP et phosphocréatine, en % de la valeur de repos" }),
-  text: ["Pendant ce sprint, la phosphocréatine disparaît.", { t: "Que fait-elle ?", fort: true }],
+  set: RE({ jeu: "sprint", a: 1, b: 1, tit: "Un effort maximal", sub: "ATP et phosphocréatine" }),
+  text: ["Le muscle a une autre réserve, la phosphocréatine. Pendant ce sprint, elle disparaît.", { t: "À quoi sert-elle ?", fort: true }],
   pari: { label: "Réponds", apres: { tex: [["\\text{PCr} + \\text{ADP} \\rightarrow \\text{Cr} + \\text{ATP}", "PCr + ADP → Cr + ATP"]], html: `La [[phosphocreatine|phosphocréatine]] refait l’ATP en quelques secondes ; sa réserve s’épuise vite (vers ${T_PCR} s, pour aller plus loin).` }, ...VF([
     ["elle donne son phosphate à l’ADP et refait de l’ATP sans O₂", true, "Oui : la phosphocréatine donne son phosphate à l’ADP et refait de l’ATP, sans dioxygène, en quelques secondes."],
     ["elle est hydrolysée et sert elle-même à la contraction", false, "Tu as pris la phosphocréatine pour un carburant direct. Elle ne fait pas contracter : elle donne son phosphate à l’ADP et refait de l’ATP.", "Quelle molécule la tête de myosine hydrolyse-t-elle : l’ATP ou la phosphocréatine ?"],
@@ -280,7 +280,7 @@ const STEPS = [
     [`${ATP_GLUCOSE.respiration} ATP dans les deux cas, seule la vitesse change`, false, `Tu as confondu rendement et vitesse. Les deux voies ne rapportent pas autant : ${ATP_GLUCOSE.fermentation} ATP pour la fermentation lactique, ${ATP_GLUCOSE.respiration} pour la respiration.`, "Les deux voies dégradent-elles le glucose aussi complètement l’une que l’autre ?"],
     [`${ATP_GLUCOSE.fermentation} ATP en respiration, ${ATP_GLUCOSE.respiration} en fermentation lactique`, false, `Tu as inversé les deux voies. La respiration oxyde complètement le glucose et rapporte le plus : ${ATP_GLUCOSE.respiration} ATP ; la fermentation lactique, ${ATP_GLUCOSE.fermentation}.`, "Quelle voie va jusqu’à l’oxydation complète du glucose ?"]]) } },
 { cle: "trente-secondes", beat: 6, scene: "voies", sujet: "les voies de régénération de l’ATP pendant un effort maximal de 30 s",
-  set: VO({ zones: 0, voie: 0, cur: 0, m15: 0, m75: 0, zone: "", ic: "", tit: "La durée d’un effort", sub: "échelle logarithmique" }),
+  set: VO({ zones: 0, voie: 0, cur: 0, m15: 0, m75: 0, zone: "", ic: "", tit: "La durée d’un effort", sub: "" }),
   text: ["Un effort maximal de 30 s : on donne tout, du début à la fin.", { t: "Sur l’ensemble de cet effort, d’où vient l’ATP refait ?", fort: true }],
   pari: { label: "Parie", reveal: [{ p: { cur: 30 }, d: 900 }, { p: { zones: 1, zone: "moyen" }, d: 900 }, { p: { m75: 1 }, d: 900 }],
     apres: { html: `Les trois voies travaillent ensemble dès le début de l’effort ; leurs parts changent avec le type d’effort. Sur l’ensemble d’un effort maximal de 30 s, les voies anaérobies fournissent la plus grande part de l’ATP. <em>Pour aller plus loin : les deux parts ne s’égalisent que pour un effort maximal d’environ ${T_EGAL} s.</em>` },
@@ -302,7 +302,7 @@ const STEPS = [
     ["à reconstituer les réserves du muscle", true, "Oui : la phosphocréatine consommée pendant l’effort remonte, et elle ne remonte qu’avec du dioxygène."],
     ["à refroidir le muscle échauffé", false, "Tu as pris la respiration pour un moyen de refroidir. Le O₂ consommé après l’effort sert à reconstituer les réserves du muscle.", "À quoi sert le O₂ consommé par une cellule : à la refroidir ou à refaire de l’ATP et ses réserves ?"],
     ["à faire contracter de nouveau le muscle", false, "Tu as lié la consommation de O₂ au mouvement seul. Après l’effort le muscle ne se contracte plus : il consomme encore du O₂ pour reconstituer ses réserves.", "Le muscle se contracte-t-il encore après l’effort ? Qu’a-t-il épuisé pendant l’effort ?"]]) } },
-{ cle: "schema-bilan", beat: 6, scene: "bilan", set: BI({ vis: 6, nm: 0, rep: 1, ng: 0, tit: "Le schéma de synthèse, partie muscle", sub: "six repères à légender" }), ctl: "bilan", need: () => S.sch.bilan >= LEG_BILAN.length, needLabel: "Place les légendes", sujet: "le schéma de synthèse de l’énergie du muscle",
+{ cle: "schema-bilan", beat: 6, scene: "bilan", etats: [{ p: { nm: 6 } }], set: BI({ vis: 6, nm: 0, rep: 1, ng: 0, tit: "Le schéma de synthèse, partie muscle", sub: "six repères à légender" }), ctl: "bilan", need: () => S.sch.bilan >= LEG_BILAN.length, needLabel: "Place les légendes", sujet: "le schéma de synthèse de l’énergie du muscle",
   text: ["Au bac, on demande le schéma de synthèse de l’énergie dans la cellule.", "Pour chaque repère, du 1 au 6, choisis sa légende."] },
 
 /* ===== 7. deux types de fibres ===== */
@@ -338,7 +338,7 @@ const STEPS = [
     ["le Ca⁺⁺ : sans son action (3), rien. Un ATP hydrolysé : s’il ne l’est pas (2), rien", true, "Oui : deux conditions, et pour chacune le milieu où elle manque."],
     ["le Ca⁺⁺ et la présence d’ATP : quand les deux sont là (1), il y a contraction", false, "Tu as retenu la présence de l’ATP. Le milieu 2 en contient aussi, et rien ne se passe : ce qui manque, c’est son hydrolyse.", "Le milieu 2 contient-il de l’ATP ? Que lui manque-t-il alors ?"],
     ["le Ca⁺⁺ seulement : sans son action (3), il n’y a pas de contraction", false, "Tu as lu un seul des deux milieux bloqués. Le milieu 2 donne la seconde condition : l’hydrolyse de l’ATP.", "Combien de milieux restent sans contraction, et que manque-t-il dans chacun ?"]]) } },
-{ cle: "bac-redige", beat: 8, scene: "labo", set: LA({ ph: 1, ca: 1, tit: "Document 2", sub: "" }), sujet: "expliquer la courbe de tension, phase par phase",
+{ cle: "bac-redige", beat: 8, scene: "labo", cadreToile: [0, 30, 1000, 440], set: LA({ ph: 1, ca: 1, bas: 1, tit: "Document 2", sub: "" }), sujet: "expliquer la courbe de tension, phase par phase",
   text: ["Le même sujet montre la courbe de ton énigme, en entier.", { t: "À toi de rédiger. Une phase à la fois : d’abord A, puis C.", fort: true }],
   html: () => CITE(`${S20}, question 3. Le document 3 du sujet est le cycle que tu as rangé.`, "3. En se basant sur les documents 2 et 3, <b>expliquer</b> l’évolution de la tension de la fibre musculaire observée dans le document 2 au cours de la phase de contraction (Phase A) et au cours de la phase de relâchement (Phase C). (2pts)"),
   redige: { sur: 2, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
@@ -483,13 +483,13 @@ function repere(id, scene, LEG, { ordre = false, fini, prop = "pl" }) {
         const n = S.sch[id], f = n >= LEG.length;
         sc.p[prop] = n; sc.render();
         root.querySelectorAll("[data-leg]").forEach((b) => { const t = b.dataset.leg, place = LEG.findIndex((l) => l.t === t) < n; b.disabled = f || place || S.ko[id].has(t); b.classList.toggle("mu-place", place); });
-        $(`#${id}-fb`).innerHTML = ty((msg ? msg + "<br>" : "") + (f ? fini : `${ordre ? "Temps" : "Repère"} ${n + 1} sur ${LEG.length} : ${ordre ? "lequel vient ensuite ?" : "quelle légende ?"}`));
+        $(`#${id}-fb`).innerHTML = ty((msg ? msg + "<br>" : "") + (f ? fini : `${ordre ? "Temps" : "Repère"} ${n + 1} sur ${LEG.length} : ${ordre ? (n ? "lequel vient ensuite ?" : "lequel vient en premier ?") : "quelle légende ?"}`));
       };
       root.querySelectorAll("[data-leg]").forEach((b) => b.addEventListener("click", () => {
         const n = S.sch[id]; if (n >= LEG.length) return;
         const t = b.dataset.leg, R = LEG[n];
-        if (t === R.t) { S.sch[id] = n + 1; S.ko[id] = new Set(); sync(`<b>${n + 1}. ${R.t}</b> : juste.`); if (S.sch[id] >= LEG.length && id === "ordre") rejouer(); ctx.majNav(); ctx.memoriser(); }
-        else { S.ko[id].add(t); sync(`Pas « ${t} » pour ${ordre ? "le temps" : "le repère"} ${n + 1}. Indice : ${R.i}`); }
+        if (t === R.t) { S.sch[id] = n + 1; S.ko[id] = new Set(); sync(`<b>${n + 1}. ${R.t}</b> : juste.`); if (S.sch[id] >= LEG.length && id === "ordre") rejouer(); ctx.majNav(); ctx.memoriser(); ctx.voir($(`#${id}-fb`)); }
+        else { S.ko[id].add(t); sync(`Pas « ${t} » pour ${ordre ? "le temps" : "le repère"} ${n + 1}. Indice : ${R.i}`); ctx.voir($(`#${id}-fb`)); }
       }));
       sync("");
     },
@@ -511,23 +511,24 @@ const CTL = {
   sarc: repere("sarc", "sarcomere", LEG_SARC, { fini: "Les six repères sont légendés : c’est le schéma demandé au bac." }),
   myof: repere("myof", "cycle", LEG_MYOF, { fini: "Le filament fin : actine, tropomyosine, troponine. Le filament épais : des molécules de myosine, dont les têtes dépassent." }),
   bilan: repere("bilan", "bilan", LEG_BILAN, { prop: "nm", fini: "La partie muscle du schéma de synthèse est légendée." }),
-  ordre: repere("ordre", "cycle", ORDRE, { ordre: true, fini: "C’est le schéma du mécanisme demandé au bac : un tour, un cran." }),
+  ordre: repere("ordre", "cycle", ORDRE, { ordre: true, fini: "C’est le schéma du mécanisme demandé au bac : un tour, un cran. Une tête accrochée à l’actine forme le <b>complexe acto-myosine</b>. L’ADP et le Pi la quittent quand elle pivote." }),
   // pouce : chaque appui est une stimulation ; le tracé défile tant que le muscle n'est pas revenu au repos
   pouce: {
     html: (st) => `<div class="ctl-btns tenir"><button type="button" class="ctl-btn alt" id="montre">Montre-moi</button><button type="button" class="ctl-btn" id="tenir"><span>Appuie</span></button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
     init(st) {
       const sc = scenes.nerf, b = $("#tenir"), mo = $("#montre"), fb = $("#tfb"), D = st.defi;
-      let raf = 0, t = 0, T = 0, ts = [], bas = false, tBas = 0, prochain = 0, auto = null, der = "";
+      let raf = 0, t = 0, T = 0, ts = [], bas = false, tBas = 0, prochain = 0, auto = null, der = "", court = false;
       const poids = D === "poids", dit = (h) => { if (h !== der) { der = h; fb.innerHTML = ctx.html(h); } };
       // ce que l'élève a déjà fait : le tracé revient, avec sa phrase
       const montrer = () => { sc.p.ts = ts.slice(); sc.p.T = T; const e = { ts: sc.p.ts, T, pred: sc.p.pred, p0: sc.p.p0 }; Object.assign(st.base, e); Object.assign(st.pre, e); sc.render(); };
-      const FORME = { juste: "Ton dessin l’avait vu : la seconde bosse part de plus haut, et monte plus haut.", "haute-zero": "Tu avais vu la seconde bosse plus haute. Mais elle ne repart pas de zéro.", egales: "Tu avais dessiné deux bosses égales. La seconde monte plus haut.", "egales-zero": "Tu avais dessiné deux bosses égales. La seconde part de plus haut, et monte plus haut.", basse: "Tu avais dessiné une seconde bosse plus basse. Elle monte plus haut.", une: "Tu avais dessiné une seule bosse. Il y en a deux, et la seconde monte plus haut." };
+      const FORME = { juste: "Ton dessin l’avait vu : la seconde bosse part de plus haut, et monte plus haut.", "haute-zero": "Tu avais vu la seconde bosse plus haute. Mais elle ne repart pas de zéro.", egales: "Tu avais dessiné deux bosses égales. La seconde monte plus haut.", "egales-zero": "Tu avais dessiné deux bosses égales. La seconde part de plus haut, et monte plus haut.", basse: "Tu avais dessiné une seconde bosse plus basse. Elle monte plus haut.", une: "Ton dessin ressemble à une seule bosse. Il y en a deux, et la seconde monte plus haut." };
       const gagne = () => (D === "nerf" ? "Deux bosses, deux [[secousse|secousses musculaires]]. L’appareil est un [[myographe]], et sa courbe, un [[myogramme]]."
         : D === "fusion" ? `${S.trace ? FORME[formeDeux(S.trace)] || "Compare avec ton dessin : la seconde bosse monte plus haut." : "La seconde bosse part de plus haut, et monte plus haut."} Les secousses s’additionnent.`
         : "Plus rien ne tremble : le poids tient, et la courbe est lisse.");
       const libelle = () => { b.firstElementChild.textContent = !poids ? "Appuie" : S.mach ? (bas ? "Relâche" : "Appuie encore") : S.tr ? "Garde le doigt posé" : "Appuie, vite"; };
-      const attendu = () => (poids ? (S.tr ? "Il tremble : ton pouce ne va pas plus vite. Garde maintenant le doigt posé : une machine appuie pour toi, de plus en plus vite." : "") : "");
-      const appui = () => { if (!raf) { ts = []; T = T0; sc.p.pred = 0; } ts.push(T); if (!raf) { t = performance.now(); raf = requestAnimationFrame(pas); } };
+      const attendu = () => (poids ? (S.tr ? court ? "Garde le doigt posé plus longtemps : la machine accélère encore." : "Il tremble encore. Garde maintenant le doigt posé : une machine appuie pour toi, de plus en plus vite." : "") : "");
+      const appui = () => { if (!raf) { if (!(D === "nerf" && !st.need() && ts.length)) { ts = []; T = T0; } sc.p.pred = 0; } ts.push(T);   // premier défi : la courbe continue après une pause, pour l’élève qui attend
+      if (!raf) { t = performance.now(); raf = requestAnimationFrame(pas); } };
       const seul = (i) => i < 0 || i + 1 >= ts.length || ts[i + 1] - ts[i] >= 1.3;                 // l'appui i et le suivant ne se mêlent pas
       const juger = () => {
         if (poids) {
@@ -566,7 +567,7 @@ const CTL = {
         raf = requestAnimationFrame(pas);
       };
       const poser = () => { if (auto) return; if (!raf) prendre(sc, ["ts", "T"]); bas = true; appui(); tBas = T; prochain = T + 0.3; b.classList.add("tenu"); if (!st.need() && !raf) dit(attendu()); libelle(); };
-      const lever = () => { if (auto || !bas) return; bas = false; b.classList.remove("tenu"); libelle(); };
+      const lever = () => { if (auto || !bas) return; bas = false; court = !!(poids && S.tr && !S.mach && T - tBas > 0.3); b.classList.remove("tenu"); libelle(); };
       const EV = [["pointerdown", (e) => { if (e.button) return; e.preventDefault(); b.focus({ preventScroll: true }); try { b.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ } poser(); }], ["pointerup", lever], ["pointercancel", lever], ["blur", lever], ["contextmenu", (e) => e.preventDefault()],
         ["keydown", (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); e.stopPropagation(); if (!e.repeat) poser(); }], ["keyup", (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); e.stopPropagation(); lever(); }],
         ["click", (e) => { if (e.detail === 0 && !bas) { poser(); lever(); } }]];      // un clic sans pointeur ni touche : un lecteur d'écran
@@ -629,7 +630,8 @@ const CTL = {
       garder();
       geste = tenir(b, {
         RM, bref: 1500, debut() { fb.textContent = ""; prendre(sc, ["z"]); }, image(dt) { S.z = Math.min(g.vers, S.z + (g.vit * dt) / 1000); garder(); return !fini(); },
-        fin() { sync(true); ctx.memoriser(); }, lache() { sync(); if (b.disabled) { ctx.voir(fb); suivant(); } },
+        fin() { sync(true); ctx.memoriser(); }, lache() { const z0 = S.z; if (z0 > 3.02 && !fini()) { S.z = g.vers; garder(); sc.p.z = z0; sc.render(); ctx.tween(sc, { z: g.vers }, 260 + 1100 * (g.vers - z0)); ctx.memoriser(); } sync();   // entre la myofibrille et le sarcomère, la descente se termine seule
+        if (b.disabled) { ctx.voir(fb); suivant(); } },
       });
       rf.addEventListener("click", () => { prendre(sc, []); S.z = g.de; garder(); sync(); b.focus(); ctx.memoriser(); });
       sync();
@@ -649,7 +651,8 @@ const CTL = {
       const poser = () => { Object.assign(st.base, etat()); Object.assign(st.pre, etat()); };
       const phrase = (d) => { fb.innerHTML = ty(DIT[d] + (d === "cycle" && crans(S.m) >= BUT_CRANS ? " <b>Trois crans.</b> Regarde-la : elle est encore accrochée." : "")); };
       // le Ca²⁺ ne s'apporte qu'une fois ; le foyer passe à l'ATP s'il était là
-      const bca = $('[data-q="ca"]'), sync = () => { if (!S.m.ca || bca.disabled) return; const ici = document.activeElement === bca; bca.disabled = true; if (ici) $('[data-q="atp"]').focus({ preventScroll: true }); };
+      const bca = $('[data-q="ca"]'), batp = $('[data-q="atp"]');
+      const sync = () => { const ici = document.activeElement; bca.disabled = !!S.m.ca; batp.disabled = crans(S.m) >= BUT_CRANS; if (ici === bca && bca.disabled && !batp.disabled) batp.focus({ preventScroll: true }); };
       poser(); Object.assign(sc.p, etat()); sc.render(); sync(); if (S.m.ca) phrase(S.m.n ? "cycle" : "accroche");
       root.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", async () => {
         if (occ) return; const r = apporter(S.m, b.dataset.q);
@@ -657,7 +660,7 @@ const CTL = {
         occ = true; fb.textContent = ""; prendre(sc, []); const n0 = S.m.n; S.m = r.m; poser(); ctx.memoriser();
         const film = r.fait === "accroche" ? [[{ ca: 1 }, 1300], [{ k: 1 }, 700], [{ k: 2 }, 1100]] : [[{ arr: 1 }, 700], [{ k: 3 }, 800], [{ k: 4 }, 800], null, [{ k: 1 }, 600], [{ k: 2 }, 1000]];
         for (const f of film) { if (mort) return; if (!f) { Object.assign(sc.p, { k: 0, arr: 0, n: n0 + 1 }); sc.render(); } else await ctx.tween(sc, f[0], f[1]); }
-        if (mort) return; Object.assign(sc.p, etat()); sc.render(); occ = false; sync(); phrase(r.dit); ctx.majNav(); if (crans(S.m) >= BUT_CRANS) ctx.voir(fb);
+        if (mort) return; Object.assign(sc.p, etat()); sc.render(); occ = false; const ici = document.activeElement === batp; sync(); phrase(r.dit); ctx.majNav(); if (ici && batp.disabled) suivant(); if (crans(S.m) >= BUT_CRANS) ctx.voir(fb);
       }));
       geste = { stop() { mort = true; } };
     },

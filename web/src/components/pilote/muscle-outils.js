@@ -203,7 +203,7 @@ export const TABLES = {
   // SVT 2020 N, filière SVT, exercice 1, document 1 : les substances et les résultats du sujet
   bac20: { key: "", tete: "Milieu : substances ajoutées", cols: ["Résultat"], rows: [["1 : Ca⁺⁺ et ATP", ["Contraction"]], ["2 : Ca⁺⁺ , ATP et Salyrgan", ["Pas de contraction"]], ["3 : Ca⁺⁺ , ATP et EGTA", ["Pas de contraction"]]] },
   // SVT 2026 N, filière SVT, exercice 1, document 1 : les lignes et les valeurs du sujet
-  bac26: { key: "+++ élevé ; + faible", cols: ["Type I", "Type II"], rows: [["MDH, SDH", ["+++", "+"]], ["LDH", ["+", "+++"]], ["Nombre de mitochondries", ["+++", "+"]], ["Vitesse de contraction", ["Lente", "Rapide"]], ["Résistance à la fatigue", ["+++", "+"]], ["Production d’énergie", ["+++", "+"]]] },
+  bac26: { key: "+++ élevé ; + faible", cols: ["Type I", "Type II"], rows: [["MDH, SDH*", ["+++", "+"]], ["LDH*", ["+", "+++"]], ["Nombre de mitochondries", ["+++", "+"]], ["Vitesse de contraction", ["Lente", "Rapide"]], ["Résistance à la fatigue", ["+++", "+"]], ["Production d’énergie", ["+++", "+"]]] },
   fibres: {
     cols: ["fibres de type I", "fibres de type II"],
     rows: [

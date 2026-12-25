@@ -141,7 +141,7 @@ export function scenesC(ctx, O, FIN) {
     render() {
       const p = this.p, T = TABLES[p.mode] || TABLES.chaleur, nv = T.cols.length;
       this.ti.set(p.tit, p.sub);
-      const x0 = nv === 1 ? [800] : p.mode === "fibres" || p.mode === "bac26" ? [560, 800] : [620, 830];
+      const x0 = nv === 1 ? [800] : p.mode === "bac26" ? [665, 865] : p.mode === "fibres" ? [560, 800] : [620, 830];
       this.cols.forEach((c, j) => { setFx(c, T.cols[j] || ""); c.setAttribute("x", x0[j] ?? 0); show(c, j < nv ? 1 : 0); });
       const rows = T.rows.filter((r) => r[2] !== "vf" || p.vf > 0.001), bac = p.mode.startsWith("bac"), y0 = bac ? 128 : 190, pas = bac ? 50 : Math.min(74, 330 / T.rows.length);
       // un document du bac se serre sous son titre : au téléphone, il reste lisible à côté de la question
@@ -166,9 +166,9 @@ export function scenesC(ctx, O, FIN) {
     { x: 56, y: 290, w: 170, h: 78, l: ["glucose"] },
     { x: 300, y: 170, w: 230, h: 84, l: ["fermentation", "lactique"] },
     { x: 300, y: 410, w: 230, h: 84, l: ["respiration", "cellulaire"] },
-    { x: 640, y: 290, w: 130, h: 78, l: ["ATP"] },
-    { x: 590, y: 130, w: 230, h: 78, l: ["phosphocréatine"] },
-    { x: 820, y: 290, w: 170, h: 78, l: ["contraction"] },
+    { x: 610, y: 290, w: 120, h: 78, l: ["ATP"] },
+    { x: 535, y: 130, w: 270, h: 78, l: ["phosphocréatine"] },
+    { x: 778, y: 290, w: 214, h: 78, l: ["contraction"] },
   ];
   const ctr = (b) => [b.x + b.w / 2, b.y + b.h / 2];
   scene("bilan", {
@@ -180,13 +180,13 @@ export function scenesC(ctx, O, FIN) {
       // les flèches : [début, fin, indice de la dernière boîte nécessaire]
       this.fleches = [
         { e: fl("M226 329L300 230"), need: 2 }, { e: fl("M226 329L300 474"), need: 3 },
-        { e: fl("M530 212L640 312"), need: 4 }, { e: fl("M530 452L640 346"), need: 4 },
-        { e: E("path", { d: "M705 208V290", class: "k-ink nofill", "stroke-width": 3, "marker-end": "url(#arw)", "marker-start": "url(#arw)" }, g), need: 5 },
-        { e: fl("M770 329H820"), need: 6 },
+        { e: fl("M530 234L610 312"), need: 4 }, { e: fl("M530 452L610 346"), need: 4 },
+        { e: E("path", { d: "M670 208V290", class: "k-ink nofill", "stroke-width": 3, "marker-end": "url(#arw)", "marker-start": "url(#arw)" }, g), need: 5 },
+        { e: fl("M730 329H778"), need: 6 },
       ];
       this.o2 = { e: fl("M415 530L415 500", "k-dim"), t: fx(g, 415, 554, "O₂", "t-lab2 s-ink", "middle") };
-      this.ch = { e: fl("M905 368V430", "k-dim"), t: fx(g, 905, 462, "chaleur", "t-lab s-ink", "middle") };
-      this.n2 = fx(g, 560, 218, "", "t-lab2 s-ink", "start");
+      this.ch = { e: fl("M885 368V430", "k-dim"), t: fx(g, 885, 462, "chaleur", "t-lab s-ink", "middle") };
+      this.n2 = fx(g, 556, 246, "", "t-lab2 s-ink", "start");
       this.n38 = fx(g, 560, 484, "", "t-lab2 s-ink", "start");
       this.bx = BOX.map((b, i) => {
         const gb = E("g", {}, g);

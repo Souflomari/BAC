@@ -136,7 +136,7 @@ export function scenesD(ctx, O) {
       { const F = niveaux[2].F; corps(F, "f-a"); for (let x = -900; x < CUT - 50; x += 26) E("path", { d: `M${x} ${-R + 3}Q${x - 26} 0 ${x} ${R - 3}`, class: "k-a nofill", "stroke-width": 1.3 }, F);
         this.noy = [[-700, -96], [-420, 84], [-130, -104], [70, 100], [210, -92], [380, 88], [470, -60]].map(([x, y]) => E("ellipse", { cx: x, cy: y, rx: 30, ry: 14, class: "s-ink" }, F)); }
       { const F = niveaux[3].F; corps(F, "mu-peau");
-        for (let x = SX - 7 * SZ; x < CUT - 60; x += SZ) { const a = x + (SZ * 6) / 36; E("path", { d: `M${a} ${-R}h${(SZ * 24) / 36}q-30 ${R} 0 ${2 * R}h${(-SZ * 24) / 36}q-30 ${-R} 0 ${-2 * R}z`, class: "mu-sombre" }, F); E("path", { d: `M${x} ${-R}q-30 ${R} 0 ${2 * R}`, class: "k-ink nofill", "stroke-width": 4 }, F); } }
+        this.str = []; for (let x = SX - 7 * SZ; x < CUT - 60; x += SZ) this.str.push({ x, a: E("path", { class: "mu-sombre" }, F), z: E("path", { class: "k-ink nofill", "stroke-width": 4 }, F) }); }
       this.niv = niveaux;
       // le sarcomère, à la place exacte de celui où l'on entre
       this.sar = E("g", {}, this.cl); const s = 840 / MODELE.L0, r = sarcomere(0), X = (u) => 500 + u * s;
@@ -160,7 +160,9 @@ export function scenesD(ctx, O) {
         const s = Math.pow(Z, zt - i), vis = s > 0.004 && s < 40 && !(i === 0 && zt > 1.6) && !(i === 1 && zt > 2.6) && !(w > 0 && i < 3); [G, F].forEach((e) => { show(e, vis ? 1 : 0);
           if (vis) { const kk = s * (i === 3 && w > 0 ? k3 : 1), tx = i === 3 && w > 0 ? fx3 * (1 - k3) : FIX * (1 - s); e.setAttribute("transform", `translate(${f1(tx)} ${CY}) scale(${kk.toFixed(4)})`); } });
       });
-      show(this.sar, clamp((w - 0.55) / 0.4, 0, 1));
+      const fo = clamp((w - 0.55) / 0.4, 0, 1), q = f1(-30 * (1 - clamp(w / 0.5, 0, 1)));
+      this.str.forEach(({ x, a, z: zl }) => { const xa = x + (SZ * 6) / 36, l = (SZ * 24) / 36; a.setAttribute("d", `M${f1(xa)} ${-R}h${f1(l)}q${q} ${R} 0 ${2 * R}h${f1(-l)}q${q} ${-R} 0 ${-2 * R}z`); zl.setAttribute("d", `M${x} ${-R}q${q} ${R} 0 ${2 * R}`); });
+      const ks = k3 / kf; this.sar.setAttribute("transform", `translate(${f1(fx3 * (1 - k3) - fx3 * (1 - kf) * ks)} ${f1(CY * (1 - ks))}) scale(${ks.toFixed(4)})`); show(this.sar, fo);
       const i = Math.round(z), pres = clamp(1 - (Math.abs(z - i) - 0.1) / 0.2, 0, 1); setFx(this.nom, NOMS[i]); show(this.nom, pres * (1 - p.lf));
       setFx(this.fil, COURTS.slice(0, Math.floor(z + 0.12) + 1).join(" › ")); show(this.fil, z > 0.85 ? 1 - p.lf : 0);
       show(this.lf, p.lf);
@@ -170,24 +172,27 @@ export function scenesD(ctx, O) {
   /* ---------- la fibre au laboratoire ---------- */
   const LB = { x0: 120, x1: 940, y0: 272, yb: 536 };
   scene("labo", {
-    p: { pos: 1, xm: 1, ph: 0, ca: 0, sans: 0, tit: "", sub: "" },
+    p: { pos: 1, xm: 1, ph: 0, ca: 0, sans: 0, bas: 0, tit: "", sub: "" },
     build(g) {
       this.ti = titre(g, "", "");
       this.t = [E("line", { class: "k-dim", "stroke-width": 1.8, "stroke-dasharray": "6 6" }, g), E("line", { class: "k-dim", "stroke-width": 1.8, "stroke-dasharray": "6 6" }, g), E("line", { class: "k-dim", "stroke-width": 1.8, "stroke-dasharray": "6 6" }, g), E("line", { class: "k-dim", "stroke-width": 1.8, "stroke-dasharray": "6 6" }, g)];
-      E("path", { d: `M${LB.x0} ${LB.y0 - 26}V${LB.yb}H${LB.x1 + 14}`, class: "k-ink nofill", "stroke-width": 2.6 }, g);
+      this.cad = E("path", { class: "k-ink nofill", "stroke-width": 2.6 }, g);
       this.ay = fx(g, 24, 158, "Tension de la fibre musculaire (UA)", "t-tick s-dim", "start"); this.ax = fx(g, LB.x1 + 14, 610, "Temps (min)", "t-tick s-dim", "end");
-      const barre = (y, nom) => ({ y, r: [0, 1].map(() => E("line", { class: "k-ink", "stroke-width": 9, "stroke-linecap": "butt" }, g)), n: fx(g, LB.x0 - 14, y + 7, nom, "t-lab2 s-ink", "end") });
-      this.ca = barre(186, "Ca⁺⁺"); this.atp = barre(226, "ATP");
+      const barre = (nom) => ({ r: [0, 1].map(() => E("line", { class: "k-ink", "stroke-width": 9, "stroke-linecap": "butt" }, g)), n: fx(g, LB.x0 - 14, 0, nom, "t-lab2 s-ink", "end") });
+      this.ca = barre("Ca⁺⁺"); this.atp = barre("ATP");
       this.sT = fx(g, 0, 232, "plus d’ATP", "t-lab2 s-a", "middle");
       this.c = E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g); this.pt = E("circle", { r: 9, class: "s-a" }, g);
       this.ph = ["A", "B", "C"].map((l) => fx(g, 0, 574, l, "t-cle s-ink", "middle"));
     },
     render() {
-      const p = this.p, xm = p.xm, X = (u) => LB.x0 + (u / xm) * (LB.x1 - LB.x0), Y = (v) => LB.yb - v * (LB.yb - LB.y0) * 0.94, { a0, a, b, c } = DOC2_PH, fin = 1;
+      const p = this.p, xm = p.xm, X = (u) => LB.x0 + (u / xm) * (LB.x1 - LB.x0), bas = p.bas > 0.5, y0 = bas ? 236 : LB.y0, yb = bas ? 404 : LB.yb, yCa = bas ? 150 : 186, yAtp = bas ? 196 : 226, Y = (v) => yb - v * (yb - y0) * 0.94, { a0, a, b, c } = DOC2_PH, fin = 1;
       this.ti.set(p.tit, p.sub);
+      // à côté d’une longue question, le document se serre en hauteur : ses textes restent lisibles au téléphone
+      this.cad.setAttribute("d", `M${LB.x0} ${y0 - 26}V${yb}H${LB.x1 + 14}`); this.ay.setAttribute("y", bas ? 112 : 158); this.ax.setAttribute("y", bas ? 448 : 610);
+      this.ca.y = yCa; this.atp.y = yAtp; [this.ca, this.atp].forEach((B) => B.n.setAttribute("y", B.y + 10)); this.sT.setAttribute("y", yAtp + 6); this.ph.forEach((t) => t.setAttribute("y", yb + 42));
       const pos = clamp(p.pos, 0, xm); let d = ""; for (let i = 0; i <= 160; i++) { const u = (pos * i) / 160; d += `${i ? "L" : "M"}${f1(X(u))} ${f1(Y(tensionDoc2(u)))}`; }
       this.c.setAttribute("d", d); pose(this.pt, { cx: X(pos), cy: Y(tensionDoc2(pos)) }); show(this.pt, pos < xm - 0.001 ? 1 : 0);
-      [a0, a, b, c].forEach((u, i) => { const ok = u < xm - 0.001 && (p.ph > 0.5 || i === 1); show(this.t[i], ok ? 1 : 0); if (ok) pose(this.t[i], { x1: X(u), x2: X(u), y1: p.ph > 0.5 ? 168 : 208, y2: LB.yb }); });
+      [a0, a, b, c].forEach((u, i) => { const ok = u < xm - 0.001 && (p.ph > 0.5 || i === 1); show(this.t[i], ok ? 1 : 0); if (ok) pose(this.t[i], { x1: X(u), x2: X(u), y1: (p.ph > 0.5 ? yCa : yAtp) - 18, y2: yb }); });
       const seg = (B, L, vis) => { B.r.forEach((e, i) => { const s = L[i], ok = vis && s && s[0] < xm; show(e, ok ? 1 : 0); if (ok) pose(e, { x1: X(s[0]) + 3, x2: X(Math.min(xm, s[1])) - 3, y1: B.y, y2: B.y }); }); show(B.n, vis ? 1 : 0); };
       seg(this.ca, [[a0, b], [c, fin]], p.ca > 0.5); seg(this.atp, [[a0, a], [b, fin]], true);
       this.sT.setAttribute("x", f1(X((a + Math.min(b, xm)) / 2))); show(this.sT, p.sans);

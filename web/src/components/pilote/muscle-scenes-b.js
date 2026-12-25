@@ -142,7 +142,7 @@ export function scenesB(ctx, O) {
       this.rgBase.setAttribute("x1", f1(rs.X(rs.s.zg))); this.rgBase.setAttribute("x2", f1(rs.X(rs.s.zd))); this.rgBase.setAttribute("y1", f1(ryb)); this.rgBase.setAttribute("y2", f1(ryb));
       this.rgT.forEach((e, j) => { const ok = j <= rs.s.L + 1e-6; show(e, ok ? 1 : 0); if (ok) { const x = rs.X(rs.s.zg + j), h = j % 4 === 0 ? 14 : 7; e.setAttribute("x1", f1(x)); e.setAttribute("x2", f1(x)); e.setAttribute("y1", f1(ryb)); e.setAttribute("y2", f1(ryb + h)); } });
       this.rgN.forEach((t, j) => { const ok = j * 4 <= rs.s.L + 1e-6; show(t, ok ? 1 : 0); if (ok) { setFx(t, String(j * 4)); t.setAttribute("x", f1(rs.X(rs.s.zg + j * 4))); t.setAttribute("y", f1(ryb + 34)); } });
-      this.rgU.setAttribute("x", f1(rs.X(rs.s.zd))); this.rgU.setAttribute("y", f1(ryb - 12));
+      this.rgU.setAttribute("x", f1(rs.X(rs.s.zd))); this.rgU.setAttribute("y", f1(ryb + 60)); show(this.rgU, cmp < 0.5 ? 1 : 0);
       // les bords de la bande sombre, à travers les deux sarcomères
       const g0 = r0.s, mes2 = clamp(p.mes, 0, 1) * cmp;
       this.guides.forEach((e, j) => { const x = r0.X(j ? g0.md : g0.mg); e.setAttribute("x1", f1(x)); e.setAttribute("x2", f1(x)); e.setAttribute("y1", f1(r0.Y(-ZH) - 6)); e.setAttribute("y2", f1(r1.Y(ZH) + 6)); show(e, mes2); });
@@ -236,7 +236,7 @@ export function scenesB(ctx, O) {
       for (let x = 0; x <= 28 * 34 + 20; x += 8) d += `${x > 0 ? "L" : "M"}${x} ${f1(yt + 3 * Math.sin(x / 17))}`;
       this.tropo.setAttribute("d", d); this.tropo.setAttribute("stroke-width", f1(lerp(7, 4, ca)));
       this.sites.forEach((s) => show(s, lerp(0.35, 1, ca)));
-      this.caT.setAttribute("x", 17 + 34 * (3 + 7 * 2) + 24); this.caT.setAttribute("y", Y_CH - 58); show(this.caT, ca > 0.5 ? 1 : 0);
+      this.caT.setAttribute("x", 17 + 34 * (3 + 7 * 2) + 24); this.caT.setAttribute("y", Y_CH - 58); show(this.caT, ca > 0.5 && p.ord < 0.5 ? 1 : 0);
       // la tête : inclinaison, hauteur du bout, selon k
       const tilt = k <= 1 ? -1 : k <= 2 ? lerp(-1, 1, k - 1) : k <= 3 ? 1 : lerp(1, -1, k - 3);
       const ecart = k <= 0 ? 1 : k <= 1 ? 1 - k : k <= 2 ? 0 : k <= 3 ? k - 2 : 1;
