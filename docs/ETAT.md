@@ -63,9 +63,10 @@ question, puis pose une question neuve de 2021 sur papier. L'énigme passe avant
 (règle B11 du format). Une page déjà
 ouverte se relit sans réseau, et le site se joue à chaque pousse sur le moteur de Safari (ADR 0056 ; aucun vrai iPhone essayé).
 La deuxième vitrine, `derivation`, est en place ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt à Berlin, tenir le
-pouce pour zoomer, dessiner sa vitesse puis la voir, 53 étapes), relue par trois relecteurs et rejouée à la fusion. Ensuite, celle de
-SVT : le muscle ([plan](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse
-puis le tétanos). Une à la fois. Pour l'ouverture : [le message et ce qu'il faut observer chez les premiers
+pouce pour zoomer, dessiner sa vitesse puis la voir, 53 étapes), relue par trois relecteurs et rejouée à la fusion. La
+troisième, `muscle` ([plan](refonte/specs/muscle-vitrine.md) : le pouce est le nerf, la descente jusqu'au sarcomère, la tête de
+myosine que l'élève fait marcher, 48 étapes), est écrite et relue par trois relecteurs ; elle attend sa fusion. **À décider par le
+propriétaire :** le sujet 2020 N nomme la raideur du muscle après la mort ; la leçon ne donne pas ce terme. Une à la fois. Pour l'ouverture : [le message et ce qu'il faut observer chez les premiers
 élèves](lancement/premiers-eleves.md).
 
 0. **Le site autour des leçons** ([évaluation du 22 décembre](audits/2026-12-22-evaluation-du-site.md)) : les sujets
