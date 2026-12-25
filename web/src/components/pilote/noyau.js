@@ -403,8 +403,10 @@ function rangerOptions(){
 // d'abord, et le fondu du bas dit qu'il reste du texte. Défilement doux, immédiat si mouvement réduit.
 function fenetre(){const sc=$('#script'),nav=sc.querySelector('.nav');
   return [TEL.matches?$('.stage-wrap').getBoundingClientRect().bottom+12:sc.getBoundingClientRect().top+28,(nav?nav.getBoundingClientRect().top:innerHeight)-12];}
+let vise=null; // le dernier texte amené dans la vue
 function voir(el,fin){
   if(!el||!el.getBoundingClientRect)return;
+  vise={el,fin,t:performance.now()};
   const sc=$('#script'),nav=sc&&sc.querySelector('.nav'),tel=TEL.matches;
   const [haut,bas]=fenetre();
   const a=el.getBoundingClientRect(),z=(fin||el).getBoundingClientRect();
@@ -414,6 +416,10 @@ function voir(el,fin){
   if(Math.abs(d)<2)return;
   (tel?window:sc).scrollBy({top:d,behavior:RM.matches?'auto':'smooth'});
 }
+// Au téléphone, la figure reprend sa taille en douceur après la réponse et repousse le texte : on vise de nouveau quand
+// elle a fini, sauf si l'élève a repris la main. Sans cela, le retour restait sous la barre après une erreur.
+const surFigure=e=>{if(e.target===e.currentTarget&&TEL.matches&&vise&&vise.el.isConnected&&performance.now()-vise.t<1200)voir(vise.el,vise.fin);},surMain=()=>{vise=null;};
+$('.stage-wrap').addEventListener('transitionend',surFigure);['touchmove','wheel'].forEach(n=>root.addEventListener(n,surMain,{passive:true}));
 // « il reste du texte sous la barre » : un fondu au bas du panneau, seulement quand c'est vrai
 function majSuite(){
   const sc=$('#script'),nav=sc&&sc.querySelector('.nav'),b=$('#body');if(!nav||!b)return;
@@ -647,6 +653,7 @@ return function demonter(){
   run++;enScene=null;cancelAnimationFrame(rafC);window.removeEventListener('keydown',surTouche);window.removeEventListener('hashchange',surAncre);root.removeEventListener('click',surClic);
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
   window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);window.removeEventListener('resize',surTaille);if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
+  $('.stage-wrap').removeEventListener('transitionend',surFigure);['touchmove','wheel'].forEach(n=>root.removeEventListener(n,surMain));
   $('#next').removeEventListener('click',next);$('#prev').removeEventListener('click',surRetour);
   $('#voice').removeEventListener('click',surVoix);$('#why').removeEventListener('click',surPourquoi);btRejouer.forEach(b=>b.removeEventListener('click',rejouer));
   beatEls.forEach(b=>b.remove());while(svg.firstChild)svg.removeChild(svg.firstChild);
