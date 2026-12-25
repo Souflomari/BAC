@@ -28,7 +28,7 @@ export const VARIABLE_ALEATOIRE: CatalogueLecon = {
   lecon: "variable-aleatoire",
   matiere: "maths",
   signature:
-    "jeu,savoir,nombre,valeurs,ranger,loi,somme,evenement,gain,longue,esperance,centre,juste,deux-jeux,carres,moyenne-carres,variance,rappel,chemin,chemins,combien,formule,galton,reconnaitre,cartes,moyenne-bin,bac-geste,bac-copie,bac-zero,bac-controle,bac-esperance,seul-param,seul-x2,seul-tableau,seul-esperance,seul-trois,seul-arret,seul-loi,seul-noire,seul-produit,fin",
+    "jeu,savoir,nombre,valeurs,ranger,loi,somme,evenement,gain,longue,esperance,centre,juste,deux-jeux,carres,moyenne-carres,variance,rappel,chemin,chemins,combien,formule,galton,reconnaitre,cartes,moyenne-bin,bac-geste,bac-copie,bac-zero,bac-controle,bac-esperance,seul-param,seul-x2,seul-tableau,seul-esperance,seul-trois,seul-arret,seul-loi,seul-noire,seul-produit,bac-redige,fin",
   questions: {
     jeu: { capacites: [], juste: null, options: [{ t: "Avec bien plus de points", e: "aucune" }, { t: "Avec bien moins de points", e: "aucune" }, { t: "À peu près comme au début", e: "aucune" }] },
     savoir: { capacites: PRO, juste: 0, options: [{ t: "3/10", e: "aucune" }, { t: "6/10", e: "aucune" }, { t: "3/20", e: "den.haut-bas-differents" }] },

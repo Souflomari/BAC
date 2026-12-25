@@ -162,6 +162,7 @@ export function scenesB(ctx, O) {
   /* ============================== urne ============================== */
   const URNES = {
     r17: [["blanches", "BBBBB"], ["rouges", "RRR"], ["vertes", "VV"]],
+    r22: [["blanches", "BBB"], ["rouges", "RRRR"], ["vertes", "VVVVV"]],
     r23: [["blanches", "    "], ["noires", "  "]], n25: [["blanches", "0111"], ["noires", "01"]],
   };
   scene("urne", {
