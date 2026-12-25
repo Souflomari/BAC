@@ -38,7 +38,7 @@ scene("avancement", {
     }
   },
   render() {
-    const p = this.p, ca = p.conc === "CA", C = ca ? "*C*_{A}" : "*C*", cv = `${C} *V*`;
+    const p = this.p, C = p.conc === "CA" ? "*C*_{A}" : p.conc === "Ca" ? "*C*_{a}" : "*C*", cv = `${C} *V*`;
     const cols = COLS[p.tete] || COLS.generique;
     this.tete.forEach((h, c) => { setFx(h.t, p.tete === "aucune" ? "" : cols[c]); show(h.r, p.tete === "aucune" ? 0 : 1); });
     const num = (r, c) => {
