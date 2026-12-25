@@ -109,6 +109,7 @@ const MOTS_LECON: Record<string, string> = {
   "genetique-populations": "génétique populations",
   dechets: "ordures compostage compost méthanisation biogaz méthane incinération recyclage lixiviat décharge tri DBO5",
   "arithmetique-bezout": "arithmétique divisibilité division euclidienne reste congruence modulo PGCD premiers entre eux algorithme d’Euclide Bezout inverse modulo n Gauss équation diophantienne ax + by = c base numération",
+  "arithmetique-fermat": "arithmétique nombre premier décomposition facteurs premiers diviseurs PGCD PPCM petit théorème de Fermat puissance modulo congruence système de congruences lemme d’Euclide absurde",
   denombrement: "probabilité probabilités urne boules tirage combinaison arrangement factorielle simultanément remise équiprobabilité événement contraire",
   conditionnelles: "probabilité conditionnelle probabilités sachant que arbre pondéré arbre des possibilités probabilités totales indépendance événements indépendants incompatibles Bayes Monty Hall faux positif",
   "variable-aleatoire": "variable aléatoire loi de probabilité espérance variance écart type moyenne loi binomiale paramètres n et p épreuve répétée Bernoulli jeu équitable gain planche de Galton probabilités",

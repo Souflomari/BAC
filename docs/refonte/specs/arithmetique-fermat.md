@@ -76,7 +76,7 @@ P = pari ; Q = question à choix, second essai après l'indice ; S = l'élève s
 **10. `ppcm`, Q.** ✓ 2³ × 3³ × 5 × 7 ; ✗ 2² × 3² × 5 × 7 ; ✗ 2⁵ × 3⁵ × 5 × 7 (C4). Après : même règle pour trois entiers.
 
 ### Partie 3. Un premier ne se partage pas
-**11. `premiers-entre-eux`, Q.** Les x non premiers avec 13 : ✓ les multiples de 13 ; ✗ les nombres composés (C6) ; ✗ les diviseurs de 13.
+**11. `premiers-entre-eux`, Q.** Les x non premiers avec 13 : ✓ les multiples de 13 ; ✗ les nombres non premiers (C6) ; ✗ les nombres impairs.
 **12. `premier-produit`, Q.** p divise ab et ne divise pas a. La raison qui donne « p divise b » : ✓ p ∧ a = 1, puis Gauss ; ✗ p > a ; ✗ a et b premiers (C5, C6).
 **13. `carre`, Q.** p divise x² : ✓ p divise x ; ✗ p² divise x ; ✗ p est égal à x (C5). Après : toutes les puissances.
 **14. `deux-diviseurs`, Q.** 6 et 10 divisent N : ✓ 30 ; ✗ 60 ; ✗ 16.

@@ -58,6 +58,7 @@ export const TITRES_LECONS: Record<string, string> = {
   pendules: "Les pendules",
   dechets: "Les ordures ménagères",
   "arithmetique-bezout": "Diviser, Bézout, Gauss",
+  "arithmetique-fermat": "Nombres premiers et théorème de Fermat",
   denombrement: "Compter un tirage",
   conditionnelles: "Sachant que…",
   "variable-aleatoire": "Un nombre au hasard",
