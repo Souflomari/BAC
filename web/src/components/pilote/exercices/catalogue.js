@@ -31,6 +31,7 @@ import { EXERCICES as limites } from "./limites.js";
 import { EXERCICES as evolutionSpontanee } from "./evolution-spontanee.js";
 import { EXERCICES as cinetique } from "./cinetique.js";
 import { EXERCICES as loisDeNewton } from "./lois-de-newton.js";
+import { EXERCICES as chuteVerticale } from "./chute-verticale.js";
 import { EXERCICES as derivation } from "./derivation.js";
 import { EXERCICES as tvi } from "./tvi.js";
 import { EXERCICES as equationsDifferentielles } from "./equations-differentielles.js";
@@ -88,6 +89,7 @@ export const CATALOGUE = {
   "evolution-spontanee": evolutionSpontanee,
   cinetique,
   "lois-de-newton": loisDeNewton,
+  "chute-verticale": chuteVerticale,
   derivation,
   tvi,
   "equations-differentielles": equationsDifferentielles,

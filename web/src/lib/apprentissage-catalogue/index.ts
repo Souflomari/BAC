@@ -31,6 +31,7 @@ import { LIMITES } from "./limites";
 import { EVOLUTION_SPONTANEE } from "./evolution-spontanee";
 import { CINETIQUE } from "./cinetique";
 import { LOIS_DE_NEWTON } from "./lois-de-newton";
+import { CHUTE_VERTICALE } from "./chute-verticale";
 import { DERIVATION } from "./derivation";
 import { TVI } from "./tvi";
 import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
@@ -89,6 +90,7 @@ export const LECONS: CatalogueLecon[] = [
   EVOLUTION_SPONTANEE,
   CINETIQUE,
   LOIS_DE_NEWTON,
+  CHUTE_VERTICALE,
   DERIVATION,
   TVI,
   EQUATIONS_DIFFERENTIELLES,

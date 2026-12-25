@@ -9,6 +9,11 @@
   "tag": "1903 · Johannsen",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">En 1903, Johannsen sème les graines les plus lourdes d’un lot de haricots.</p><p class=\"say\" data-a=\"-1\">Refais son geste sur un lot d’étude : le lot pèse en moyenne 64,7 cg, les graines semées 92,3 cg.</p><p class=\"say fort\" data-a=\"-1\">Que pèseront, en moyenne, les graines de leurs descendants ?</p></div>"
  },
+ "chute-verticale": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une goutte de pluie tombe d’un nuage, à 1500 m. Elle tombe depuis longtemps.</p><p class=\"say fort\" data-a=\"-1\">Entre 500 m d’altitude et le sol, sa vitesse…</p></div>"
+ },
  "cinetique": {
   "partie": "01 — L’énigme",
   "tag": "années 1860 · Harcourt et Esson",
