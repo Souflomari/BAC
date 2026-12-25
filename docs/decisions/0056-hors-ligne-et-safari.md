@@ -40,6 +40,10 @@ devient alors un script qui efface les copies et se retire, à la visite suivant
 mélange, à chaque fois dérivées l'une de l'autre, et une fois avec deux vrais builds ; une mise en ligne reçue à moitié ; un réseau
 muet, lent, goutte à goutte ou coupé au milieu ; un refus passager de l'hébergeur ; les bornes de place et l'appareil plein ; l'effacement ; le coût en données ; l'arrêt. `web/scripts/safari.mjs` pour Safari.
 
+L'essai de l'arrêt s'est bloqué par moments sur Chromium : la page ouverte après l'arrêt ne répondait pas. Mesuré processeur
+chargé : 6 fois sur 60 quand l'essai, piloté par Playwright, forçait en plus une relecture de `/sw.js` ; 0 sur 60 sans ce geste, et
+0 sur 60 en le gardant mais sans Playwright. Aucun visiteur ne réunit les deux : l'essai ne force plus rien.
+
 ## Ce qu'on accepte
 
 - Rien n'a été essayé sur un vrai iPhone ni sur un vrai Android. Un iOS simulé n'est pas un vieil iPhone.

@@ -537,8 +537,9 @@ const SCENARIOS = {
       await page.addInitScript(() => Object.defineProperty(window, "__bacHorsLigne", { value: false }));
     }
     await page.goto(net.base + EXERCICES, { waitUntil: "load" }); // la navigation seule fait relire /sw.js
-    await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())?.update().catch(() => {}); });
-    await page.waitForTimeout(3000);
+    // C'est tout : pas de `update()` en plus. Forcé pendant que le navigateur relit déjà /sw.js, et avec Playwright attaché,
+    // il laissait une fois sur dix l'arrêt en suspens et la page suivante sans réponse ; jamais sans l'un ou l'autre (ADR 0056).
+    for (let i = 0; i < 75 && (await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)); i++) await page.waitForTimeout(200);
     await page.goto(net.base + LECON, { waitUntil: "load" });
     const reste = await page.evaluate(async () => ({ services: (await navigator.serviceWorker.getRegistrations()).length, copies: (await caches.keys()).filter((n) => n.startsWith("bac-hl-")), temoin: localStorage.getItem("temoin"), commande: !!navigator.serviceWorker.controller }));
     verifier(reste.services === 0 && !reste.commande && !reste.copies.length, `après l'arrêt, il reste : ${JSON.stringify(reste)}`);
