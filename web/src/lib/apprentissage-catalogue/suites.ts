@@ -30,7 +30,7 @@ export const SUITES: CatalogueLecon = {
   lecon: "suites",
   matiere: "maths",
   signature:
-    "comprime,deuxieme-jour,plateau,jours,questions,savoir,sav-rappel,machine,premiere-marche,escalier,ou-vont,point-fixe,depart,u0-curseur,pas-assez,dominos,heredite-debut,heredite,init-oubliee,v-recurrence,difference,depart-mono,spirale,rappel,theoreme,majorant-3,bornee-oscille,pas-retrecissent,continuite,limite-dose,piege-2u,sans-point-fixe,v-lim-composee,geo-exp,malthus,retour-plafond,retour-vn,retour-formule,retour-jours,retour-dose,bac,bac-heredite,bac-mono,bac-lim,bac-copie,bac-2,bac-2-mono,bac-2-lim,bac-2-cite,q1,q2,q3,fin",
+    "comprime,deuxieme-jour,plateau,jours,questions,savoir,sav-rappel,machine,premiere-marche,escalier,ou-vont,point-fixe,depart,u0-curseur,pas-assez,dominos,heredite-debut,heredite,init-oubliee,v-recurrence,difference,depart-mono,spirale,rappel,theoreme,majorant-3,bornee-oscille,pas-retrecissent,continuite,limite-dose,piege-2u,sans-point-fixe,v-lim-composee,geo-exp,malthus,retour-plafond,retour-vn,retour-formule,retour-jours,retour-dose,bac,bac-heredite,bac-mono,bac-lim,bac-copie,bac-2,bac-2-mono,bac-2-lim,bac-2-cite,bac-redige,q1,q2,q3,fin",
   questions: {
     "deuxieme-jour": { capacites: [], juste: 0, options: [{ t: "1,5", e: "aucune" }, { t: "2", e: "aucune" }, { t: "1", e: "aucune" }] },
     plateau: { capacites: [], juste: null, options: [{ t: "grandit sans limite", e: "aucune" }, { t: "s’approche d’un plafond", e: "aucune" }, { t: "grandit, puis finit par redescen", e: "aucune" }] },

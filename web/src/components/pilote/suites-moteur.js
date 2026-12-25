@@ -338,6 +338,20 @@ const STEPS=[
     [`<i>f</i> continue sur [1 ; e], ${F('[1 ; e]')} ⊂ [1 ; e], (${un}) converge`,true,`Oui : ces trois conditions donnent ${F('ℓ')} = ℓ. La convergence vient avant, par le critère monotone.`],
     ['<i>f</i> est strictement croissante sur [1 ; e], donc elle garde l’ordre',false,`Tu as cité le sens de <i>f</i>, qui sert à l’hérédité et pas à ${F('ℓ')} = ℓ. Il faut la continuité de <i>f</i>, l’intervalle stable, et la convergence de (${un}).`,`Pour passer à la limite dans ${un1} = ${F(un)}, quelle propriété de <i>f</i> sert : le sens ou la continuité ?`],
     ['ℓ = <i>f</i>(ℓ) a au moins une solution dans [1 ; e]',false,'Tu as cité le résultat à la place de sa raison. Qu’une solution existe ne dit pas que la limite en est une : on cite la continuité, l’intervalle stable et la convergence.','Cette solution est-elle une condition, ou ce qu’on veut obtenir ?']])}},
+{cle:'bac-redige',beat:9,scene:'toile',set:{f:'bac24',cb:0,diag:0,u0:4,k:0,zoom:0,fixe:0,axeU:0,bornes:0,ecart:0,en:0},
+  text:['Une question neuve, à rédiger seul : Sciences expérimentales, 2024, session normale, exercice 1.'],
+  html:()=>`<div class="lg-copie">${[
+    `On considère la suite (${un}) définie par : ${NW(`${U(0)} = 4`)} et ${M('u_{n+1}=\\dfrac{4u_n-2}{1+u_n}','u(n+1) = (4u(n) − 2)/(1 + u(n))')}, pour tout entier naturel <i>n</i>`,
+    `1. b) (0,5) Montrer par récurrence que ${NW(`2 ≤ ${un} ≤ 4`)}, pour tout entier naturel <i>n</i>`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>
+    <p>On a trouvé en 1-a : ${M('u_{n+1}=4-\\dfrac{6}{1+u_n}','u(n+1) = 4 − 6/(1 + u(n))')}.</p>`,
+  redige:{sur:0.5,p:{cb:1,diag:1,bornes:1,axeU:1,k:3},consigne:'Prends une feuille. Rédige la récurrence, comme au bac. Ensuite, on compare.',
+    indices:[`Vérifie le rang 0. Puis suppose ${NW(`2 ≤ ${un} ≤ 4`)} et construis ${un1} pas à pas, à partir de la forme trouvée en 1-a.`,`Encadre 1 + ${un}, puis son inverse : l’ordre change. Multiplie ensuite par −6 : l’ordre change encore.`],
+    lignes:[
+      {t:`Initialisation : j’ai écrit ${NW(`${U(0)} = 4`)}, donc ${NW(`2 ≤ ${U(0)} ≤ 4`)}.`,p:0.125},
+      {t:`Hérédité : j’ai supposé ${NW(`2 ≤ ${un} ≤ 4`)} pour un entier <i>n</i>, donc ${NW(`3 ≤ 1 + ${un} ≤ 5`)}.`,p:0.125},
+      {t:`J’ai passé à l’inverse (nombres strictement positifs : l’ordre change) : ${M('\\dfrac65\\le\\dfrac{6}{1+u_n}\\le2','6/5 ≤ 6/(1 + u(n)) ≤ 2')}, puis à l’opposé (il change encore) : ${NW(`2 ≤ ${un1} ≤ 14/5`)}, et ${NW('14/5 ≤ 4')}.`,p:0.125},
+      {t:`J’ai conclu, par récurrence : pour tout entier naturel <i>n</i>, ${NW(`2 ≤ ${un} ≤ 4`)}.`,p:0.125}],
+    note:`Deux autres méthodes sont justes, coche alors les lignes 2 et 3 : <i>f</i>(<i>x</i>) = 4 − 6/(1 + <i>x</i>) est croissante sur [2 ; 4], avec <i>f</i>(2) = 2 et <i>f</i>(4) = 14/5 ; ou bien les signes de ${NW(`${un1} − 2 = 2(${un} − 2)/(1 + ${un})`)} et de ${NW(`4 − ${un1} = 6/(1 + ${un})`)}. Le sujet compte 0,5 point pour cette question. Le partage ligne par ligne est le nôtre.`}},
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},sujet:'un majorant n’est pas la limite',
   text:['Trois pièges des copies, pour finir. Le premier : le majorant.',{t:`(${un}) est croissante et majorée par 5. Alors…`,fort:true}],

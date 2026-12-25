@@ -78,6 +78,7 @@ export const f_pas = (x) => x + Math.exp(-x);                                   
 export const f_double = (x) => 2 * x - 1;                                       // le point fixe qui n'attire pas
 export const f_bac22 = (x) => x * Math.pow(Math.exp(x / 2) - 1, 2);             // sujet 2022, question 8
 export const f_bac19 = (x) => x + 0.5 - Math.log(x) + 0.5 * Math.pow(Math.log(x), 2); // sujet 2019, deuxième partie
+export const f_bac24 = (x) => (4 * x - 2) / (1 + x);                              // sujet 2024, exercice 1
 export const FIX_EXPM = racine((x) => Math.exp(-x) - x, 0, 1);                  // ≈ 0,5671
 export const FONCS = {
   dose: { f: f_dose, lab: "½*x* + 1", win: { x0: -1.5, x1: 6.5, y0: -1.5, y1: 6.5 }, zw: { x0: 1.7, x1: 2.05, y0: 1.7, y1: 2.05 }, zc: { x0: -1.2, x1: 2.6, y0: -0.5, y1: 2.6 }, fix: [2], I: [0, 2], J: [f_dose(0), f_dose(2)] },
@@ -86,6 +87,7 @@ export const FONCS = {
   double: { lettre: "s", f: f_double, lab: "2*x* − 1", win: { x0: -0.6, x1: 10.6, y0: -1.2, y1: 10.6 }, zw: null, fix: [1], I: null },
   bac22: { f: f_bac22, lab: "*x*(e^{*x*/2} − 1)^{2}", win: { x0: -0.2, x1: 1.6, y0: -0.2, y1: 1.6 }, zw: null, fix: [0, LN4], I: [0, LN4] },
   bac19: { f: f_bac19, lab: "*x* + ½ − ln *x* + ½(ln *x*)^{2}", win: { x0: 0.5, x1: 3.1, y0: -0.35, y1: 3.1 }, zw: null, fix: [Math.E], I: [1, Math.E] },
+  bac24: { f: f_bac24, lab: "(4*x* − 2)/(1 + *x*)", win: { x0: -0.3, x1: 4.7, y0: -0.4, y1: 4.6 }, zw: null, fix: [2], I: [2, 4], J: [f_bac24(2), f_bac24(4)] },
 };
 
 /* ---------- la leçon : savoir (partie 1) ---------- */
