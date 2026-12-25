@@ -102,7 +102,7 @@
  "evolution-populations": {
   "partie": "01 — Un atoll sans couleurs",
   "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.</p><p class=\"say\" data-a=\"-1\">En 1775, un typhon n’y a laissé qu’une vingtaine de survivants.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi tant de malades aujourd’hui ?</p></div>"
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.</p><p class=\"say\" data-a=\"-1\">Vers 1775, un typhon n’y a laissé qu’une vingtaine de survivants.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi tant de malades aujourd’hui ?</p></div>"
  },
  "evolution-spontanee": {
   "partie": "01 — L’énigme",
