@@ -308,5 +308,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La station spatiale tourne autour de la Terre, à environ 400&nbsp;km d’altitude. À bord, un astronaute lâche un stylo : il flotte.</p></div>"
+ },
+ "piles": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une lame de zinc plonge dans une solution bleue de sulfate de cuivre. Du cuivre rouge se dépose sur le zinc, et le bleu pâlit. Cette réaction libère de l’énergie.</p></div>"
  }
 }

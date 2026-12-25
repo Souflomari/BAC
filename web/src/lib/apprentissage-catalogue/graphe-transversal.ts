@@ -71,6 +71,7 @@ export const MATIERES: Record<string, Matiere> = {
   satellites: "physique",
   atome: "physique",
   pendules: "physique",
+  piles: "physique",
   "ondes-progressives": "physique",
   "ondes-periodiques": "physique",
   modulation: "physique",
@@ -211,6 +212,9 @@ const SRC_IMS = "docs/refonte/specs/immunite-soi.md §5";
 // Les pendules : 1.4.4.13 à 28 et 31 en SM et PC, rien en SVT. Conceptions « + » du plan : à valider par un enseignant.
 const PEN = (...n: number[]) => n.flatMap((k) => [`pc-sm 1.4.4.${k}`, `pc-pc 1.4.4.${k}`]);
 const SRC_PEN = "docs/refonte/specs/pendules.md §5";
+// Les piles : 2.3.2.x en SM et PC, 2.3.7.x en SVT, mêmes numéros.
+const PIL = (...n: number[]) => n.flatMap((k) => [`pc-pc 2.3.2.${k}`, `pc-sm 2.3.2.${k}`, `pc-svt 2.3.7.${k}`]);
+const SRC_PIL = "docs/refonte/specs/piles.md §5";
 const SRC_HS = "docs/refonte/specs/codominance-letal-sexe.md §7 et §11";
 
 export const CONCEPTIONS: Conception[] = [
@@ -1795,6 +1799,24 @@ export const CONCEPTIONS: Conception[] = [
   { id: "pen.demi-periode", lecon: "pendules", libelle: "une demi-oscillation, ou plusieurs, prises pour la période", capacites: PEN(19, 26, 28), etapes: ["pc14-a"], exercices: [["pendules", "pen-simple", "durée totale prise pour la période"], ["pendules", "pen-mesures", "durée totale prise pour la période"], ["pendules", "pen-lire", "demi-période prise pour la période"]], source: SRC_PEN },
   { id: "pen.poulie", lecon: "pendules", libelle: "la poulie d’un système composé prise pour un simple renvoi, sans inertie", capacites: PEN(31), etapes: ["compose-pari"], exercices: [["pendules", "pen-compose", "inertie de la poulie oubliée"]], source: SRC_PEN },
   { id: "pen.deux-rappels", lecon: "pendules", libelle: "un des deux moments de rappel oublié ou mal combiné", capacites: PEN(14, 21, 31), etapes: ["spirale", "sm12-a"], exercices: [["pendules", "pen-spiral", "rappel du poids oublié"]], source: SRC_PEN },
+  // ── les piles (catalogue : apprentissage-catalogue/piles.ts) ──
+  { id: "pil.polarite", lecon: "piles", libelle: "les deux bornes échangées : la borne + donnée au métal qui s’oxyde, ou un signe attaché au métal", capacites: PIL(2, 3), etapes: ["sens", "pole", "renverser-pari", "conventionnel", "demi-eq", "rappel", "bac21-bilan"], exercices: [["piles", "pil-sens", "borne + et borne − échangées"], ["piles", "pil-schema", "borne + et borne − échangées"], ["piles", "pil-information", "borne + et borne − échangées"], ["piles", "pil-equations", "borne + et borne − échangées"], ["piles", "pil-idees", "borne + et borne − échangées"]], source: SRC_PIL },
+  { id: "pil.anode-cathode", lecon: "piles", libelle: "l’anode et la cathode échangées", capacites: PIL(3), etapes: ["anode-pari"], exercices: [["piles", "pil-information", "anode et cathode échangées"]], source: SRC_PIL },
+  { id: "pil.courant-electrons", lecon: "piles", libelle: "le courant I supposé aller dans le sens des électrons", capacites: PIL(3), etapes: ["courant-pari"], exercices: [["piles", "pil-sens", "courant dans le sens des électrons"], ["piles", "pil-information", "courant dans le sens des électrons"]], source: SRC_PIL },
+  { id: "pil.role-pont", lecon: "piles", libelle: "des électrons prêtés au pont salin, ou le pont jugé inutile", capacites: PIL(1, 2), etapes: ["fil-pari", "pont", "volta-pari", "pont-sens", "sens"], exercices: [["piles", "pil-idees", "rôle du pont salin mal compris"]], source: SRC_PIL },
+  { id: "pil.demi-pile", lecon: "piles", libelle: "une lame plongée dans les ions d’un autre métal", capacites: PIL(1), etapes: ["demi-pile"], exercices: [], source: SRC_PIL },
+  { id: "pil.affichage", lecon: "piles", libelle: "le signe affiché par un ampèremètre supposé indépendant du branchement", capacites: PIL(3), etapes: ["ampere"], exercices: [["piles", "pil-information", "signe de l’ampèremètre mal lu"]], source: SRC_PIL },
+  { id: "pil.fem", lecon: "piles", libelle: "la f.é.m. confondue avec une tension quelconque, ou son signe mal lu", capacites: PIL(3), etapes: ["fem"], exercices: [["piles", "pil-idees", "f.é.m. confondue avec une tension quelconque"], ["piles", "pil-information", "signe du voltmètre mal lu"]], source: SRC_PIL },
+  { id: "pil.metal-ion", lecon: "piles", libelle: "le métal et ses ions échangés dans le schéma conventionnel", capacites: PIL(1), etapes: ["conventionnel"], exercices: [["piles", "pil-schema", "métal et ions échangés dans le schéma"]], source: SRC_PIL },
+  { id: "pil.charges-bilan", lecon: "piles", libelle: "un bilan aux charges non équilibrées, ou aux coefficients échangés", capacites: PIL(4), etapes: ["bilan-electrons", "bac21-bilan"], exercices: [["piles", "pil-equations", "charges non équilibrées"], ["piles", "pil-equations", "coefficients échangés"]], source: SRC_PIL },
+  { id: "pil.electrons-par-ion", lecon: "piles", libelle: "le nombre d’électrons par atome ou par ion oublié, ou mis du mauvais côté", capacites: PIL(5), etapes: ["matiere", "avancement", "bac24-ligne"], exercices: [["piles", "pil-equations", "nombre d’électrons oublié"], ["piles", "pil-masse", "nombre d’électrons oublié"], ["piles", "pil-duree-max", "nombre d’électrons oublié"], ["piles", "pil-concentration", "nombre d’électrons oublié"]], source: SRC_PIL },
+  { id: "pil.unites-charge", lecon: "piles", libelle: "la charge calculée avec des minutes ou des heures", capacites: PIL(5), etapes: ["charge"], exercices: [["piles", "pil-masse", "durée laissée en minutes ou en heures"], ["piles", "pil-duree-max", "durée laissée en minutes ou en heures"], ["piles", "pil-concentration", "durée laissée en minutes ou en heures"]], source: SRC_PIL },
+  { id: "pil.lames-pareilles", lecon: "piles", libelle: "les deux lames supposées évoluer pareil, ou le signe de Δm oublié", capacites: PIL(5), etapes: ["lire-schema", "masse"], exercices: [["piles", "pil-masse", "signe de la variation de masse oublié"], ["piles", "pil-schema", "les deux lames supposées évoluer pareil"]], source: SRC_PIL },
+  { id: "pil.limitant", lecon: "piles", libelle: "le réactif épuisé choisi à l’œil, sans comparer les moles", capacites: PIL(5), etapes: ["limitant-pari", "duree-max"], exercices: [["piles", "pil-duree-max", "réactif limitant mal choisi"]], source: SRC_PIL },
+  { id: "pil.formee-totale", lecon: "piles", libelle: "la concentration de départ oubliée, ou les ions comptés dans le mauvais sens", capacites: PIL(5), etapes: ["bac21-conc"], exercices: [["piles", "pil-concentration", "concentration et variation confondues"], ["piles", "pil-concentration", "variation de concentration comptée à l’envers"]], source: SRC_PIL },
+  { id: "pil.usee", lecon: "piles", libelle: "une pile usée confondue avec des réactifs épuisés ; une pile qui débite crue à l’équilibre", capacites: PIL(2), etapes: ["usee-pari"], exercices: [["piles", "pil-idees", "état d’équilibre de la pile mal compris"]], source: SRC_PIL },
+  { id: "pil.formule-avant-lecture", lecon: "piles", libelle: "une formule cherchée quand une observation suffit", capacites: PIL(3), etapes: ["rappel", "bac24-geste"], exercices: [], source: SRC_PIL },
+  { id: "pil.nature", lecon: "piles", libelle: "la pile vue comme une réserve d’électricité, ou comme une autre réaction que celle du bécher", capacites: PIL(2), etapes: ["melange", "separer-pari", "retour"], exercices: [["piles", "pil-idees", "pile vue comme une réserve d’électricité"]], source: SRC_PIL },
 ];
 
 const P = "proposition à relire" as const;

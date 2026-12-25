@@ -41,6 +41,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 15 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
 | 15 | Satellites et planètes | `satellites` | `antigravity/relecture-satellites` | à faire | | |
 | 16 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
+| 16 | Les piles | `piles` | `antigravity/relecture-piles` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
