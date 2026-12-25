@@ -284,3 +284,51 @@ Décompte : 1 bloquant, 4 à corriger, 2 à discuter.
 
 - **euler-v** : a₂ = 5,63 est calculé avec v₂ = 0,875, affiché 0,88.
 - **fin** : f, m, k, v, a en lettres droites dans les sept idées.
+
+## Vérification, tour 2 (relecteur neuf, commit 25350b87)
+
+Décompte : 0 bloquant, 1 à corriger, 3 à discuter.
+
+- **trop-vite**, à corriger (défaut créé par la correction du tour 1) : l'image finale montrait f = P et « a = 0 » à côté d'une
+  question dont la réponse est « vers le haut » ; en mouvement réduit, l'état d'entrée n'apparaissait jamais.
+- À discuter : égalités coupées dans les rétroactions de `vlim` et de `volume` ; lettres droites à `fin` ; arrondi à `euler-v`.
+
+## Contrôle de la séance, puis dernier tour de correction
+
+Trouvé en plus par la séance, en repassant les contrôles et en regardant les 44 étapes à 360x800 :
+
+- **experience** : `pilotes-fuites-ecran` était rouge ; le matériel (« billes de même diamètre ») soufflait la bonne option.
+- Égalités coupées en fin de ligne à `masse-pari`, `bac23-euler`, `bac24-rho` ; numéro « 1-2-1 » coupé à `bac23-libre`.
+- **bac24-geste** : la citation s'arrêtait avant « avec τ le temps caractéristique du mouvement de (S). » sans le signaler.
+- La leçon manquait dans des listes partagées : titres de « Où j'en suis », mots-clés et index de la recherche, test
+  d'apprentissage, liste de la CI, renvois « à revoir » de la banque (43 questions, énoncés inchangés), `docs/ETAT.md`. Aucun test
+  ne portait sur ses gestes.
+
+Corrigé : tous ces points, et les quatre du tour 2. À `trop-vite`, l'accélération d'entrée reste en pointillés dans l'image finale et la
+question dit « À l'entrée ». Test ajouté : `web/scripts/test-chute-verticale-gestes.mjs`.
+
+## Décisions prises à l'écriture
+
+- 44 étapes au lieu de 40 : quatre ajouts du format vitrine (tracé, lâcher, choix de l'expérience, réponse écrite). `axe-bas` devient
+  « trouve la première ligne fausse ». L'énigme passe avant le rappel.
+- Deux scènes propres à la leçon (`chute`, `courbe`), pour ne pas modifier les fichiers des autres leçons.
+- Réponse écrite : PC 2022 N, question 4 (0,75 point). Pas de carte métier : aucune source ouverte.
+
+## Non corrigé
+
+- **rappel** : la carte des deux modèles reste affichée ; elle n'aide pas la question.
+- **bac23-euler** : l'étape ne dit pas que le frottement n'agit qu'à partir du passage en O ; elle dit seulement, après la réponse, que
+  la balle ralentit vers 6,7 m·s⁻¹.
+- **Exercices** (à discuter 7 à 12) : niveau de l'exercice 6, unités et arrondis des exercices 5 à 7, question de régime à l'exercice 3,
+  piège −H à l'exercice 1. Les masses volumiques de l'exercice 5 ont été ramenées entre 800 et 1800 kg·m⁻³.
+- Flèche des vecteurs serrée contre les capitales : elle vient de l'outil commun.
+- Au téléphone, les graduations de quelques courbes font 9,6 px réels (information de `pilotes-parcours`, pas un défaut bloquant).
+
+## Non vérifié
+
+- La source de l'énigme (goutte de 3 mm, environ 8 m·s⁻¹) : une page Wikipédia qui cite un modèle numérique ; source primaire non lue.
+- Les scans des sujets : les citations sont comparées aux transcriptions de `docs/sujets/`.
+- Un vrai téléphone, le clavier seul, un lecteur d'écran, la voix. Le tracé a été fait à la souris, puis retrouvé après rechargement.
+- L'affichage de toutes les jumelles, de tous les « Explique-moi autrement » et de toutes les rétroactions d'erreur ; un seul tirage par
+  exercice regardé, à 390 px, en clair.
+- Aucun enseignant n'a relu la leçon.
