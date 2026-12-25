@@ -206,7 +206,7 @@ const STEPS=[
     ['on ne sait rien de f sans connaître sa formule',false,'Tu as cru qu’il faut la formule de f. L’encadrement suffit : on n’a besoin que des deux bornes.','Les deux bornes ont-elles une limite ? Que devient alors ce qui est entre elles ?']]),
     reveal:[{p:{dz:1},d:1000},{p:{bd:1},d:1400},{p:{cb:1},d:1400,w:200}],
     apres:{tex:[['g(x)\\le f(x)\\le h(x),\\ \\lim g=\\lim h=\\ell','g(x) ≤ f(x) ≤ h(x), lim g = lim h = ℓ'],['\\Longrightarrow\\ \\lim f=\\ell','donc lim f = ℓ']],
-      html:`C’est le théorème d’[[encadrement|encadrement]]. Une variante : si f(${x_}) ≥ g(${x_}) et si lim g = +∞, alors lim f = +∞.<br>Bac 2020 (sciences expérimentales, session normale), exercice 3, question 1 d) (1 point) : « Montrer que pour tout ${x_} de ${M('[1,+\\infty[','[1,+∞[')}, ${M('0\\le\\dfrac{(\\ln x)^3}{x^2}\\le\\dfrac{8}{\\sqrt{x}}','0 ≤ (ln x)³/x² ≤ 8/√x')} et en déduire ${M('\\lim_{x\\to+\\infty}\\dfrac{(\\ln x)^3}{x^2}','lim_{x→+∞} (ln x)³/x²')} »`}}},
+      html:`C’est le théorème d’[[encadrement|encadrement]]. Une variante : si f(${x_}) ≥ g(${x_}) et si lim g = +∞, alors lim f = +∞.<br>Une question de ce type est tombée au bac : tu la rédigeras à la fin de la leçon.`}}},
 {cle:'composee',beat:6,scene:'lim',set:Z('comp'),d:1,sujet:'la limite d’une composée',
   text:['Pose <i>t</i> = (9<i>x</i> + 1)/(<i>x</i> + 2) : cherche où va <i>t</i>, puis où va √<i>t</i>.',{t:`Que vaut la limite de ${fx_} quand ${x_} tend vers +∞ ?`,fort:true}],
   tex:[LT('+\\infty','+∞','f(x)','f(x)')],
@@ -307,6 +307,19 @@ const STEPS=[
     {t:'h(0) = lim h à gauche = lim h à droite : h est continue au point 0',ok:true,fb:'Oui : la valeur en 0 et les deux limites sont égales. Barème de la question 8 a) : 0,5 point (barème imprimé du sujet).'},
     {t:'h change de formule en 0 : h n’est pas continue au point 0',indice:'Changer de formule n’empêche pas la continuité : compare la valeur en 0 et les deux limites.',fb:'Tu as vu le changement de formule comme une rupture. Ce qui compte, c’est l’égalité de la valeur et des deux limites : ici, 0 des trois côtés.'},
     {t:'h est continue seulement à gauche : x³ + 3x s’arrête en 0',indice:'La limite à droite existe aussi : compare-la à h(0).',fb:'Tu as oublié la limite à droite. Elle vaut 0, comme h(0) : h est continue des deux côtés, donc au point 0.'}]}},
+
+{cle:'bac-redige',beat:9,scene:'lim',set:Z('bac20'),d:1,
+  text:['Une question neuve, à rédiger seul : Sciences expérimentales, 2020, session normale, exercice 3.'],
+  html:()=>ENONCE([`1. d) (1) Montrer que pour tout ${M('x','x')} de ${M('[1,+\\infty[','[1, +∞[')}, ${M('0\\le\\dfrac{(\\ln x)^3}{x^2}\\le\\dfrac{8}{\\sqrt{x}}','0 ≤ (ln x)³/x² ≤ 8/√x')} et en déduire ${M('\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{(\\ln x)^3}{x^2}','lim_{x→+∞} (ln x)³/x²')}`])
+    +ADMIS(`On a trouvé en 1-c : pour tout ${x_} de ${M('[1,+\\infty[','[1, +∞[')}, ${M('0\\le\\ln x\\le2\\sqrt{x}','0 ≤ ln x ≤ 2√x')}. Tu n’as besoin de rien d’autre sur ln.`),
+  redige:{sur:1,p:{bd:1,cb:1,eq:1},consigne:'Prends une feuille. Rédige l’encadrement, puis la limite, comme au bac. Ensuite, on compare.',
+    indices:[`Pars de l’encadrement de ln ${x_}. Quelles opérations mènent de ln ${x_} à (ln ${x_})³/${x_}² ?`,`Pour simplifier, écris (√${x_})³ = ${x_}√${x_} et ${x_} = √${x_} × √${x_}.`],
+    lignes:[
+      {t:`J’ai élevé au cube, ce qui garde l’ordre : ${M('0\\le(\\ln x)^3\\le8x\\sqrt{x}','0 ≤ (ln x)³ ≤ 8x√x')}.`,p:0.25},
+      {t:`J’ai divisé par ${x_}² > 0 : ${M('0\\le\\dfrac{(\\ln x)^3}{x^2}\\le\\dfrac{8x\\sqrt{x}}{x^2}=\\dfrac{8}{\\sqrt{x}}','0 ≤ (ln x)³/x² ≤ 8x√x/x² = 8/√x')}.`,p:0.25},
+      {t:`J’ai calculé la limite de la borne : √${x_} tend vers +∞, donc ${M('\\lim_{x\\to+\\infty}\\dfrac{8}{\\sqrt{x}}=0','lim 8/√x = 0')}.`,p:0.25},
+      {t:`Les deux bornes, 0 et 8/√${x_}, tendent vers 0 : j’ai cité le théorème d’encadrement (les gendarmes) et conclu ${M('\\lim_{x\\to+\\infty}\\dfrac{(\\ln x)^3}{x^2}=0','lim (ln x)³/x² = 0')}.`,p:0.25}],
+    note:'Le sujet compte 1 point pour cette question. Le partage ligne par ligne est le nôtre.'}},
 
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:1,rv:0},sujet:'« ∞ − ∞ » n’est pas 0',

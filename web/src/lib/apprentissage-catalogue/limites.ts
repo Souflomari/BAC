@@ -27,7 +27,7 @@ export const LIMITES: CatalogueLecon = {
   lecon: "limites",
   matiere: "maths",
   signature:
-    "cuve,cuve-pari,cuve-curseur,sav-test,nom-limite,signe-zero,trois-formes,trois,fi-nom,dominant,quotient,berkeley,trou,factoriser,rappel,zero-zero,conjugue,gendarmes,composee,continu-pari,continu-def,recoller,droite,retour-cuve,bac,bac-calc,bac-2,bac-2-droite,bac-2-fin,q1,q2,q3,fin",
+    "cuve,cuve-pari,cuve-curseur,sav-test,nom-limite,signe-zero,trois-formes,trois,fi-nom,dominant,quotient,berkeley,trou,factoriser,rappel,zero-zero,conjugue,gendarmes,composee,continu-pari,continu-def,recoller,droite,retour-cuve,bac,bac-calc,bac-2,bac-2-droite,bac-2-fin,bac-redige,q1,q2,q3,fin",
   questions: {
     cuve: { capacites: [], juste: 0, options: [{ t: "24 g/L", e: "aucune" }, { t: "120 g/L", e: "aucune" }, { t: "30 g/L", e: "aucune" }] },
     "cuve-pari": { capacites: [], juste: null, options: [{ t: "grandit sans fin, jour après jou", e: "aucune" }, { t: "approche une valeur sans l’attei", e: "aucune" }, { t: "atteint une valeur, puis s’y arr", e: "aucune" }] },
