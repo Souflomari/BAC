@@ -34,10 +34,10 @@ export const RESPIRATION_FERMENTATION: CatalogueLecon = {
   lecon: "respiration-fermentation",
   matiere: "svt",
   signature:
-    "v-savoir,pasteur,exao-glucose,exao-pente,exao-sans-o2,mito-levures,radio-c14,mito-isolees,glycolyse-bilan,ultra,krebs-bilan,chute,pompes,ph-espace,mitchell,rappel,pari-fuite,chaleur,pari-cyanure,pari-sans-o2,bilan-34,fermentation-role,alcoolique,lactique,bilan-2,retour-pasteur,rendement-resp,rendement-ferm,ou-energie,synthese,bac-doc,bac-q1,bac-q3,bac-2,bac-2-q3,bac-p1-sens,vers-muscle,fin",
+    "pasteur,v-savoir,exao-glucose,exao-pente,exao-sans-o2,mito-levures,radio-c14,mito-isolees,glycolyse-bilan,ultra,krebs-bilan,chute,pompes,ph-espace,mitchell,rappel,pari-fuite,chaleur,pari-cyanure,pari-sans-o2,bilan-34,fermentation-role,alcoolique,lactique,bilan-2,retour-pasteur,rendement-resp,rendement-ferm,ou-energie,synthese,bac-doc,bac-q1,bac-q3,bac-2,bac-2-q3,bac-p1-sens,vers-muscle,fin",
   questions: {
-    "v-savoir": { capacites: C111, juste: 0, options: [{ t: "dans chaque cellule, qui le cons", e: "aucune" }, { t: "dans les poumons, qui le consomm", e: "rf.respirer-poumons" }, { t: "dans le sang, qui le consomme", e: "rf.transport-consommation" }] },
     pasteur: { capacites: [], juste: null, options: [{ t: "plus de levures avec de l’air", e: "aucune" }, { t: "autant dans les deux flacons", e: "aucune" }, { t: "plus de levures sans air", e: "aucune" }] },
+    "v-savoir": { capacites: C111, juste: 0, options: [{ t: "dans chaque cellule, qui le cons", e: "aucune" }, { t: "dans les poumons, qui le consomm", e: "rf.respirer-poumons" }, { t: "dans le sang, qui le consomme", e: "rf.transport-consommation" }] },
     "exao-glucose": { capacites: C113, juste: 0, options: [{ t: "un flacon de glucose sans levure", e: "aucune" }, { t: "un second flacon identique, à 20", e: "rf.repetition-temoin" }, { t: "un flacon de levures sans glucos", e: "rf.temoin-autre-variable" }] },
     "exao-sans-o2": { capacites: C114, juste: 0, options: [{ t: "elle dégrade le glucose par une", e: "aucune" }, { t: "elle respire encore, sans dioxyg", e: "rf.co2-respiration" }, { t: "elle utilise l’oxygène du glucos", e: "rf.o2-du-glucose" }] },
     "mito-levures": { capacites: C112, juste: 0, options: [{ t: "elles interviennent dans la resp", e: "aucune" }, { t: "elles interviennent dans la ferm", e: "rf.mito-fermentation" }, { t: "elles fabriquent l’O₂ consommé", e: "rf.mito-fabrique-o2" }] },

@@ -29,10 +29,10 @@ export const GENIE_GENETIQUE: CatalogueLecon = {
   lecon: "genie-genetique",
   matiere: "svt",
   signature:
-    "v-savoir,galle,adn-t,modification,insuline,plasmide,defense,site,palindrome,coupure,bouts-collants,sortir-gene,autre-enzyme,meme-enzyme,appariement,ligase,transfert,selection,rappel,code-commun,trois-insulines,pas-humaine,desarme,plante-entiere,bt,cible,manger,v-etapes,schema,bac-doc,bac-enzyme,bac-2,bac-2-prot,bac-2-concl,bac-p1-vf,fin",
+    "galle,v-savoir,adn-t,modification,insuline,plasmide,defense,site,palindrome,coupure,bouts-collants,sortir-gene,autre-enzyme,meme-enzyme,appariement,ligase,transfert,selection,rappel,code-commun,trois-insulines,pas-humaine,desarme,plante-entiere,bt,cible,manger,v-etapes,schema,bac-doc,bac-enzyme,bac-2,bac-2-prot,bac-2-concl,bac-p1-vf,fin",
   questions: {
-    "v-savoir": { capacites: [], juste: 0, options: [{ t: "3′-TACGG-5′", e: "aucune" }, { t: "5′-TACGG-3′", e: "gg.brin-sens" }, { t: "3′-UACGG-5′", e: "gg.u-dans-adn" }] },
     galle: { capacites: [], juste: null, options: [{ t: "un produit de la bactérie, resté", e: "aucune" }, { t: "un segment d’ADN de la bactérie,", e: "aucune" }, { t: "une bactérie cachée entre les ce", e: "aucune" }] },
+    "v-savoir": { capacites: [], juste: 0, options: [{ t: "3′-TACGG-5′", e: "aucune" }, { t: "5′-TACGG-3′", e: "gg.brin-sens" }, { t: "3′-UACGG-5′", e: "gg.u-dans-adn" }] },
     "adn-t": { capacites: C1, juste: 0, options: [{ t: "des gènes, lus par la cellule :", e: "aucune" }, { t: "des gènes de division de bactéri", e: "gg.cellule-devient-bacterie" }, { t: "des hormones de croissance de la", e: "gg.proteine-pour-gene" }] },
     modification: { capacites: C1, juste: 0, options: [{ t: "son ADN porte un gène venu d’un", e: "aucune" }, { t: "son ADN porte un gène de plus, v", e: "gg.gene-non-lu" }, { t: "un de ses gènes a été remplacé p", e: "gg.gene-remplace" }] },
     insuline: { capacites: [], juste: null, options: [{ t: "de cellules humaines cultivées", e: "aucune" }, { t: "d’une fabrication chimique", e: "aucune" }, { t: "du pancréas d’autres animaux", e: "aucune" }] },

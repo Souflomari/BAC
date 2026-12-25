@@ -5,7 +5,7 @@
  * /pilote/expression-genetique. Plan d'auteur : docs/refonte/specs/genie-genetique.md (il fait foi pour
  * l'ordre, les paris, les leurres) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties, 36 étapes : ce qu'il faut savoir, l'énigme de la galle, un transfert naturel (l'ADN-T, la
+ * Onze parties, 36 étapes : l'énigme de la galle, ce qu'il faut savoir, un transfert naturel (l'ADN-T, la
  * modification génétique), un problème et des outils (l'insuline, le plasmide, les enzymes de restriction),
  * couper puis coller (la figure-clé : « le couper-coller »), dans la bactérie (transformation, tri sur
  * antibiotique, code commun, insuline), le retour à la galle (plasmide désarmé, Bt), le schéma, le bac, le bilan.
@@ -71,33 +71,33 @@ export function monterPilote(root) {
 
     /* ---------- le script ---------- */
     const BEATS = [
-      { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Un transfert naturel", court: "Naturel" },
+      { name: "L’énigme", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Un transfert naturel", court: "Naturel" },
       { name: "Un problème, des outils", court: "Outils" }, { name: "Couper", court: "Couper" }, { name: "Coller", court: "Coller" },
       { name: "Dans la bactérie", court: "Bactérie" }, { name: "Retour à la galle", court: "Retour" }, { name: "Le schéma", court: "Schéma" },
       { name: "Au bac", court: "Au bac" }, { name: "Bilan", court: "Bilan" }];
 
     const STEPS = [
-      /* ===== 0. ce qu'il faut savoir ===== */
-      { cle: "v-savoir", beat: 0, scene: "apercu", set: { n: 0, bar: 0 }, seq: [{ p: { n: 4 }, d: 1800, w: 200 }], sujet: "les deux brins complémentaires et leur sens",
-        text: ["Avant l’énigme, quatre idées : l’ADN, le gène, le code, l’enzyme.", `Un brin d’ADN porte ${sq(`5′-${SAV}-3′`)}. Quel est le brin d’en face ?`],
-        verifie: {
-          ...VF([
-            [sq(`3′-${SAV_OK}-5′`), true, `Oui : A avec T, G avec C, et le brin d’en face est de sens opposé.<span class="gg-saut-z"> Tu peux passer à l’énigme, ou revoir les quatre idées (Suivant). <button type="button" class="gg-saut">Passer à l’énigme →</button></span>`],
-            [sq(`5′-${SAV_OK}-3′`), false, `Les bases sont justes, mais le brin d’en face est de sens opposé : s’il est écrit sous le premier, il va de 3′ vers 5′. <a class="gg-lien" href="/pilote/expression-genetique">Revoir la double hélice</a>`, "Les deux brins ont des sens opposés : regarde où sont écrits 5′ et 3′."],
-            [sq(`3′-${SAV_OK.replace(/T/g, "U")}-5′`), false, `U n’existe que dans l’ARN : en face d’un A de l’ADN, on met T. <a class="gg-lien" href="/pilote/expression-genetique">Revoir la double hélice</a>`, "Cherche la lettre qui est propre à l’ARN : l’ADN l’emploie-t-il ?"]]),
-          reveal: [{ p: { bar: 1 }, d: 900 }],
-        } },
 
-      /* ===== 1. l'énigme ===== */
-      { cle: "galle", beat: 1, scene: "levels", set: lv({}), sujet: "l’origine des cellules de la galle",
+      /* ===== 0. l'énigme ===== */
+      { cle: "galle", beat: 0, scene: "levels", set: lv({}), sujet: "l’origine des cellules de la galle",
         text: ["<i>Agrobacterium tumefaciens</i>, une bactérie du sol, entre dans une tige par une blessure : une galle pousse.", "Dans les cellules de la galle, on ne trouve aucune bactérie.", { t: "Qu’est-ce qui les fait se diviser sans arrêt ?", fort: true }],
         pari: {
           label: "Ton pari", reveal: [{ p: { seg: 1 }, d: 1200 }, { p: { chil: 1 }, d: 700, w: 300 }],
           apres: { html: "<b>Trois questions restent ouvertes : comment ce segment entre-t-il dans la cellule, et que porte-t-il ? Peut-on faire de même avec un gène choisi, chez une bactérie ? À quoi cela sert-il ?</b>" },
           ...BET([
             ["un produit de la bactérie, resté dans le cytoplasme", "Un produit passager se dilue à chaque division, alors que la galle continue de pousser. Mary-Dell Chilton trouve autre chose, dans l’ADN des cellules de la galle : un fragment d’ADN de la bactérie."],
-            ["un segment d’ADN de la bactérie, dans le noyau", "Oui : en 1977, Mary-Dell Chilton trouve un fragment de l’ADN d’un plasmide de la bactérie dans l’ADN des cellules de la galle.", 1],
+            ["un segment d’ADN de la bactérie, dans le noyau", "Oui : en 1977, Mary-Dell Chilton trouve un fragment de l’ADN d’un [[plasmide-ti|plasmide]] de la bactérie dans l’ADN des cellules de la galle.", 1],
             ["une bactérie cachée entre les cellules", "On n’en trouve aucune dans ces cellules. Chilton cherche ailleurs : elle trouve un fragment d’ADN de la bactérie, dans l’ADN des cellules de la galle."]]),
+        } },
+      /* ===== 1. ce qu'il faut savoir ===== */
+      { cle: "v-savoir", beat: 1, scene: "apercu", set: { n: 0, bar: 0 }, seq: [{ p: { n: 4 }, d: 1800, w: 200 }], sujet: "les deux brins complémentaires et leur sens",
+        text: ["Avant de répondre, quatre idées que tu connais : l’ADN, le gène, le code, l’enzyme.", `Un brin d’ADN porte ${sq(`5′-${SAV}-3′`)}. Quel est le brin d’en face ?`],
+        verifie: {
+          ...VF([
+            [sq(`3′-${SAV_OK}-5′`), true, `Oui : A avec T, G avec C, et le brin d’en face est de sens opposé.<span class="gg-saut-z"> <button type="button" class="gg-saut">Je le sais : passer à la suite →</button></span>`],
+            [sq(`5′-${SAV_OK}-3′`), false, `Les bases sont justes, mais le brin d’en face est de sens opposé : s’il est écrit sous le premier, il va de 3′ vers 5′. <a class="gg-lien" href="/pilote/expression-genetique">Revoir la double hélice</a>`, "Les deux brins ont des sens opposés : regarde où sont écrits 5′ et 3′."],
+            [sq(`3′-${SAV_OK.replace(/T/g, "U")}-5′`), false, `U n’existe que dans l’ARN : en face d’un A de l’ADN, on met T. <a class="gg-lien" href="/pilote/expression-genetique">Revoir la double hélice</a>`, "Cherche la lettre qui est propre à l’ARN : l’ADN l’emploie-t-il ?"]]),
+          reveal: [{ p: { bar: 1 }, d: 900 }],
         } },
 
       /* ===== 2. un transfert naturel ===== */
@@ -511,7 +511,7 @@ export function monterPilote(root) {
     };
 
     /* le saut de « ce qu'il faut savoir » vers l'énigme, offert à qui a réussi la première question */
-    const surSaut = (e) => { if (e.target.closest && e.target.closest(".gg-saut")) { e.preventDefault(); ctx.aller(STEPS.findIndex((s) => s.cle === "galle")); } };
+    const surSaut = (e) => { if (e.target.closest && e.target.closest(".gg-saut")) { e.preventDefault(); ctx.aller(STEPS.findIndex((s) => s.cle === "adn-t")); } };
     root.addEventListener("click", surSaut);
     /* une fiche de mot qui s'ouvre sous le texte : on la ramène à l'écran */
     const surMot = (e) => { if (e.target.closest && e.target.closest(".mot")) setTimeout(() => { const z = $("#motz"); if (z && z.firstChild) z.scrollIntoView({ block: "nearest", behavior: ctx.RM.matches ? "auto" : "smooth" }); }, 30); };

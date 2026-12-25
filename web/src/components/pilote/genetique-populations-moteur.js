@@ -6,7 +6,7 @@
  * Plan d'auteur : docs/refonte/specs/genetique-populations.md (il fait foi pour l'ordre, les paris et les
  * leurres) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties, 33 étapes : ce qu'il faut savoir, l'énigme (combien de porteurs pour un malade ?), une
+ * Onze parties, 33 étapes : l'énigme (combien de porteurs pour un malade ?), ce qu'il faut savoir, une
  * population, compter les allèles, l'échiquier de la population (la figure-clé), la génération suivante, les
  * conditions, tester l'équilibre, des malades aux porteurs, deux exercices du bac, le bilan.
  * Couvertes : svt-svt 4.1.1 à 4.1.3 ; svt-sma 2.2.1 à 2.2.3. Hors de cette leçon : les facteurs de variation et
@@ -68,28 +68,28 @@ const LB = (s) => s.replace(/ ([?:;!»])/g, " $1");
 
 /* ---------- les étapes ---------- */
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "v-savoir", beat: 0, scene: "rencontre", sujet: "la fraction de b//b entre deux parents B//b",
+
+/* ===== 0. l'énigme ===== */
+{ cle: "enigme", beat: 0, scene: "effectifs", sujet: "les porteurs sains d’une maladie récessive rare",
+  set: EF("enig", ["n"], { rows: 2, ti: "Une maladie récessive", su: `une naissance sur ${ent(ENIG.N)}`, src: SRC }), d: 1,
+  text: [`Dans une population, une naissance sur ${ent(ENIG.N)} est malade : la maladie est récessive.`, "Les porteurs sains, A//a, ne se distinguent pas des A//A.", { t: "Pour un malade, combien de porteurs sains ?", fort: true }],
+  pari: { tranche: "cachette", label: "Ton pari", reveal: [{ p: { rows: 3 }, d: 800 }], apres: { html: "<b>Comment compter ce qu’on ne voit pas ?</b>" }, ...BET([
+    ["à peu près 1 : porteurs et malades sont aussi rares", "Garde ce pari : la partie « Des malades aux porteurs » le tranche."],
+    ["à peu près 2 : chaque malade a deux parents porteurs", "Garde ce pari : la partie « Des malades aux porteurs » le tranche."],
+    ["environ 200 : un porteur, c’est fréquent ; un malade, c’est rare", "Garde ce pari : la partie « Des malades aux porteurs » le tranche.", 1]]) } },
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "v-savoir", beat: 1, scene: "rencontre", sujet: "la fraction de b//b entre deux parents B//b",
   set: RC({ cas: "mendel", h0: 1, h1: 0, ti: "Échiquier de croisement", su: "B//b × B//b" }),
-  text: ["Deux escargots B//b ont des petits. B est dominant sur b, récessif.", { t: "Quelle fraction de leurs petits est b//b ?", fort: true }],
+  text: ["Pour compter des allèles cachés, repars d’un croisement : deux escargots B//b ont des petits. B est dominant sur b, récessif.", { t: "Quelle fraction de leurs petits est b//b ?", fort: true }],
   verifie: { reveal: [{ p: { fill: 4 }, d: 2200 }, { p: { wl: 1 }, d: 500 }], apres: { html: `Chaque gamète vaut ½ : ½ × ½ = ${fLab(1, 4)}. Cette leçon applique le même calcul à toute une population.` }, ...VF([
     [`${fLab(1, 4)} : b doit venir des deux parents`, true, `Oui : il faut b du père et b de la mère, soit ½ × ½ = ${fLab(1, 4)}.`],
     [`${fLab(1, 2)} : le père donne b une fois sur deux`, false, "Tu as raisonné sur un seul parent. Un petit reçoit un gamète de chacun : il faut b des deux.", "Combien de parents doivent donner b pour qu’un petit soit b//b ?"],
     [`${fLab(3, 4)} : trois cases sur quatre portent b`, false, "Tu as compté toutes les cases où b apparaît. Un B//b en porte un seul : la seule case b//b est celle où b rencontre b.", "Quelles cases de l’échiquier contiennent deux allèles b ?"]]) } },
 
-/* ===== 1. l'énigme ===== */
-{ cle: "enigme", beat: 1, scene: "effectifs", sujet: "les porteurs sains d’une maladie récessive rare",
-  set: EF("enig", ["n"], { rows: 2, ti: "Une maladie récessive", su: `une naissance sur ${ent(ENIG.N)}`, src: SRC }), d: 1,
-  text: [`Dans cette population, une naissance sur ${ent(ENIG.N)} est malade : la maladie est récessive.`, "Les porteurs sains, A//a, ne se distinguent pas des A//A.", { t: "Pour un malade, combien de porteurs sains ?", fort: true }],
-  pari: { tranche: "cachette", label: "Ton pari", reveal: [{ p: { rows: 3 }, d: 800 }], apres: { html: "<b>Comment compter ce qu’on ne voit pas ?</b>" }, ...BET([
-    ["à peu près 1 : porteurs et malades sont aussi rares", "Garde ce pari : la partie « Des malades aux porteurs » le tranche."],
-    ["à peu près 2 : chaque malade a deux parents porteurs", "Garde ce pari : la partie « Des malades aux porteurs » le tranche."],
-    ["environ 200 : un porteur, c’est fréquent ; un malade, c’est rare", "Garde ce pari : la partie « Des malades aux porteurs » le tranche.", 1]]) } },
-
 /* ===== 2. une population ===== */
 { cle: "population", beat: 2, scene: "effectifs", sujet: "ce qu’est une population",
   set: EF("vide", [], { ti: "Une population ?" }), d: 1,
-  text: ["Jusqu’ici, tu as suivi un croisement. Maintenant, on suit tout un groupe d’escargots.", { t: "Laquelle de ces trois est une population ?", fort: true }],
+  text: ["Tu viens de suivre un croisement. Maintenant, on suit tout un groupe d’escargots.", { t: "Laquelle de ces trois est une population ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Une [[population]] : des individus d’une même espèce, dans un même lieu, qui se croisent entre eux. L’ensemble de leurs allèles forme leur [[pool-genique|pool génique]]." }, ...VF([
     ["Les escargots d’une espèce, dans une vallée, qui s’y croisent librement", true, "Oui : même espèce, même lieu, et ils se croisent entre eux. C’est ce qui en fait un seul groupe de reproduction."],
     ["Les escargots d’une espèce, dans une vallée coupée par un fleuve infranchissable", false, "Tu as oublié que les individus doivent se croiser entre eux. Séparés par un fleuve infranchissable, les deux groupes ne se rencontrent pas.", "Les escargots des deux rives peuvent-ils se rencontrer ?"],
@@ -325,7 +325,7 @@ const STEPS = [
 
 /* ---------- les parties ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Une population", court: "Groupe" },
+  { name: "L’énigme", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Une population", court: "Groupe" },
   { name: "Compter les allèles", court: "Allèles" }, { name: "L’échiquier de la population", court: "Échiquier" }, { name: "La génération suivante", court: "Suivante" },
   { name: "Les conditions", court: "Critères" }, { name: "Tester l’équilibre", court: "Test" }, { name: "Des malades aux porteurs", court: "Porteurs" },
   { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },

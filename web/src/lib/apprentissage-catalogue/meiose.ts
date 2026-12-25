@@ -29,11 +29,11 @@ export const MEIOSE: CatalogueLecon = {
   lecon: "meiose",
   matiere: "svt",
   signature:
-    "v-savoir,sav-chromatides,ascaris,doublement,caryotype,homologues,homo-soeurs,v-haploide,quelle-moitie,interphase,tetrade,metaphase1,anaphase1,telophase1,metaphase2,anaphase2,quatre-cellules,ou-reduction,gonosomes,courbe,schema-phases,rappel,alleles,orientation,une-cellule,deux-paires,trois-paires,humain-2-23,v-inter,chiasma,echange,quand-co,v-intra,fecondation,hasard-fec,v-cycle,retour-moitie,retour-freres,retour-mendel,bac-qcm,bac-vf,bac-doc,bac-phases,bac-courbe,bac-copie,bac-2,bac-schema,bac-erreur,q1,q2,q3,fin",
+    "ascaris,doublement,v-savoir,sav-chromatides,caryotype,homologues,homo-soeurs,v-haploide,quelle-moitie,interphase,tetrade,metaphase1,anaphase1,telophase1,metaphase2,anaphase2,quatre-cellules,ou-reduction,gonosomes,courbe,schema-phases,rappel,alleles,orientation,une-cellule,deux-paires,trois-paires,humain-2-23,v-inter,chiasma,echange,quand-co,v-intra,fecondation,hasard-fec,v-cycle,retour-moitie,retour-freres,retour-mendel,bac-qcm,bac-vf,bac-doc,bac-phases,bac-courbe,bac-copie,bac-2,bac-schema,bac-erreur,q1,q2,q3,fin",
   questions: {
-    "v-savoir": { capacites: [], juste: 0, options: [{ t: "un chromosome dupliqué", e: "aucune" }, { t: "deux chromosomes collés", e: "aucune" }, { t: "la forme de tout chromosome", e: "aucune" }] },
     ascaris: { capacites: [], juste: null, options: [{ t: "4, comme l’œuf entier", e: "aucune" }, { t: "2", e: "aucune" }, { t: "1", e: "aucune" }] },
     doublement: { capacites: [], juste: 0, options: [{ t: "8", e: "aucune" }, { t: "4", e: "aucune" }, { t: "16", e: "aucune" }] },
+    "v-savoir": { capacites: [], juste: 0, options: [{ t: "un chromosome dupliqué", e: "aucune" }, { t: "deux chromosomes collés", e: "aucune" }, { t: "la forme de tout chromosome", e: "aucune" }] },
     caryotype: { capacites: CARYO, juste: 0, options: [{ t: "2n = 8 et n = 4", e: "aucune" }, { t: "2n = 4 et n = 2", e: "aucune" }, { t: "2n = 16 et n = 8", e: "aucune" }] },
     "homo-soeurs": { capacites: CARYO, juste: 0, options: [{ t: "les deux chromatides sœurs", e: "aucune" }, { t: "les deux chromosomes d’une paire", e: "meiose.soeurs-homologues" }, { t: "les deux, à la fois", e: "aucune" }] },
     "v-haploide": { capacites: CARYO, juste: 0, options: [{ t: "un de chaque paire, soit 4", e: "aucune" }, { t: "4 paires de chromosomes", e: "aucune" }, { t: "2 paires de chromosomes", e: "aucune" }] },

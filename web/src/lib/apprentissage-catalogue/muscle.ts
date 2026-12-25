@@ -32,10 +32,10 @@ export const MUSCLE: CatalogueLecon = {
   lecon: "muscle",
   matiere: "svt",
   signature:
-    "v-savoir,rigidite,secousse,deux-chocs,frequence,tetanos,fibre,bande-sombre,legendes,bande-constante,glisser,mesure-h,degre,calcium,myofilaments,pivot,atp-decroche,rearmer,cycle-ordre,sans-hydrolyse,retour-rigidite,relachement,rappel,chaleur,consommation,stock-atp,protocole,lundsgaard,phosphocreatine,rappel-e1,trente-secondes,type-effort,recuperation,schema-bilan,rouge-pale,fibres-tableau,type-ii,bac-doc,bac-q1,bac-q2,bac-q4,bac2-q1,bac2-q2,bac-p1,fin",
+    "rigidite,v-savoir,secousse,deux-chocs,frequence,tetanos,fibre,bande-sombre,legendes,bande-constante,glisser,mesure-h,degre,calcium,myofilaments,pivot,atp-decroche,rearmer,cycle-ordre,sans-hydrolyse,retour-rigidite,relachement,rappel,chaleur,consommation,stock-atp,protocole,lundsgaard,phosphocreatine,rappel-e1,trente-secondes,type-effort,recuperation,schema-bilan,rouge-pale,fibres-tableau,type-ii,bac-doc,bac-q1,bac-q2,bac-q4,bac2-q1,bac2-q2,bac-p1,fin",
   questions: {
-    "v-savoir": { capacites: [], juste: 0, options: [{ t: "l’hydrolyse de l’ATP en ADP + Pi", e: "aucune" }, { t: "l’oxydation du glucose par la re", e: "aucune" }, { t: "la synthèse de l’ATP à partir d’", e: "aucune" }] },
     rigidite: { capacites: [], juste: null, options: [{ t: "ils deviennent mous", e: "aucune" }, { t: "ils deviennent raides", e: "aucune" }, { t: "ils restent comme avant", e: "aucune" }] },
+    "v-savoir": { capacites: [], juste: 0, options: [{ t: "l’hydrolyse de l’ATP en ADP + Pi", e: "aucune" }, { t: "l’oxydation du glucose par la re", e: "aucune" }, { t: "la synthèse de l’ATP à partir d’", e: "aucune" }] },
     secousse: { capacites: MYO, juste: 0, options: [{ t: "du trait de stimulation au début", e: "aucune" }, { t: "du trait de stimulation au somme", e: "mu.latence-contraction" }, { t: "du début de la montée au retour", e: "aucune" }] },
     "deux-chocs": { capacites: [], juste: null, options: [{ t: "la même secousse, une seconde fo", e: "aucune" }, { t: "une secousse qui part de plus ha", e: "aucune" }, { t: "une secousse plus petite : le mu", e: "aucune" }] },
     tetanos: { capacites: MYO, juste: 0, options: [{ t: "le muscle commence à se relâcher", e: "aucune" }, { t: "le muscle se fatigue à chaque st", e: "mu.fusion-fatigue" }, { t: "les stimulations de (b) sont plu", e: "mu.frequence-intensite" }] },
