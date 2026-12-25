@@ -29,7 +29,8 @@ même chapitre en SVT et ailleurs. L'emploi du cadre « Sciences agronomiques »
 | Points de ces parties, au total | 62,5 | 58,5 | 26 |
 | Points par sujet concerné, en moyenne | 2,7 | 2,9 | 2,4 |
 | Avec une question de rotation seule (poulie, cylindre) | 2 | 2 | 0 (hors cadre) |
-| Avec une question sur les niveaux d'énergie de l'atome | 2 | 0 | 0 (hors cadre) |
+| Avec une question sur les niveaux d'énergie de l'atome | 3 | 0 | 0 (hors cadre) |
+| Avec l'énergie d'un photon (E = h·ν), hors nucléaire | 3 | 2 au moins | non cherché |
 | Avec une question de résonance mécanique | 0 | 0 | 0 |
 
 Dispositif, en nombre de sujets :
@@ -82,8 +83,11 @@ Pour chaque filière : nombre de sujets où la tâche tombe, puis points au tota
 
 ## 4. Ce qui contredit les documents du dépôt
 
-- `atome-mecanique-newton.md`, `CENSUS.md` et la bible (M9) disent que l'atome n'est jamais tombé. C'est vrai en PC ; **c'est faux en
-  SM** : 2013 R (2,25 points) et 2017 N (1 point).
+- `atome-mecanique-newton.md`, `CENSUS.md` et la bible (M9) disent que l'atome n'est jamais tombé. **C'est faux en SM** : 2013 R (2,25 points), 2015 R
+  (0,5 point) et 2017 N (1 point). **C'est faux aussi en PC** pour la capacité « ΔE = h.ν » : 2013 N et 2015 N demandent l'énergie d'un photon (0,5 point
+  chacun, dans les ondes), sans parler de niveaux. La première version de ce relevé disait « vrai en PC » : elle cherchait un exercice sur l'atome, pas la
+  question glissée dans l'optique. Recherche des mots « photon » et « Planck » dans le texte de 62 PDF (25 décembre 2026) ; treize scans sans couche de texte,
+  dont PC 2021 N et 2022 N, restent à lire.
 - SM 2024 R, pendule pesant : les données (m = 400 g, L = 50 cm, T₀ = 0,4 s) donnent J_Δ ≈ 7,9·10⁻³ kg·m², treize fois moins que m·L² = 0,10 kg·m².
   Aucun solide de centre d'inertie à 50 cm de l'axe ne peut avoir un moment d'inertie inférieur à m·L². Sujet à ne pas prendre en exemple.
 
@@ -172,6 +176,9 @@ Codes : **ED** équation différentielle par la dynamique ; **EE** équation dif
 | [SM 2024 N](https://www.alloschool.com/element/145748) | poulie et charge | RC (0,5) · RC (0,5) · RD (0,5) | 1,5 |
 | [SM 2013 R](https://www.alloschool.com/element/57639) | niveaux de l'hydrogène | AT (1) absorption · AT (0,5) λ de 2 → 1 · AT (0,75) niveaux pour λ = 489 nm | 2,25 |
 | [SM 2017 N](https://www.alloschool.com/element/57672) | laser hélium-néon, dans l'exercice d'optique | AT (0,5) énergie du photon en eV · AT (0,5) niveaux du néon | 1 |
+| [SM 2015 R](https://www.alloschool.com/element/57657) | laser et prisme, dans l'exercice d'optique | AT (0,5) ΔE entre deux niveaux du néon, en MeV | 0,5 |
+| [PC 2013 N](https://www.alloschool.com/element/94458) | diffraction, dans l'exercice d'ondes | AT (0,5) énergie du photon en eV | 0,5 |
+| [PC 2015 N](https://www.alloschool.com/element/94472) | QCM, fibre optique | AT (0,5) énergie du photon en J | 0,5 |
 
 Sujets sans oscillateur mécanique. SM : 2011 N, 2013 N, 2020 N, 2020 R, 2021 N, 2021 R, 2022 N, 2023 R. PC : 2008 N, 2008 R, 2009 N, 2010 N, 2010 R, 2011 N, 2012 N, 2012 R, 2019 N, 2020 N, 2020 R, 2021 N, 2021 R, 2022 N, 2024 N, 2024 R. SVT : 2016 R, 2018 R, 2020 N, 2020 R, 2021 N, 2021 R, 2022 N, 2022 R, 2023 R.
 
