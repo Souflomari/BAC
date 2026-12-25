@@ -67,6 +67,10 @@ export const N16 = (() => {
   return { V, B, mLi, dLi, dX, ions, rap, F: QE * V * B, mX: 2 * rap * mLi, bareme: [0.75, 0.25, 1, 0.25, 0.75] };
 })();
 
+/* ---------- PC 2018 R (RS28F), Ex. IV, partie I, question 4 (1 pt) : la réponse écrite ----------
+   Énoncé transcrit dans docs/sujets/_incoming/pc-2018-r.md ; sur la figure 1, AC = 2 grandes divisions et AD = 8 : R_O/R_He = 4. */
+export const R18 = (() => { const mHe = 6.68e-27, dHe = 2, dO = 8, rap = dO / dHe; return { mHe, dHe, dO, rap, mO: rap * mHe }; })();   // 2,67 × 10⁻²⁶ kg
+
 /* ---------- SM 2016 R ---------- */
 export const R16 = (() => {
   const OM = 0.054, D = 0.30, U = 1200, l = 0.02, d = 0.06, B = 1.01e-3;
