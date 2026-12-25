@@ -2,25 +2,22 @@
    `:has()` : iOS 15). Couleurs : les jetons seulement. */
 /* bord à bord au téléphone, dans la bande de page au-delà */
 @media (max-width: 839px) { .enigme-cadre { margin-inline: calc(var(--gutter) * -1); } }
-.enigme { display: grid; grid-template-areas: "scene" "texte" "choix" "retour"; }
+.enigme { display: grid; grid-template-areas: "scene" "texte" "c1" "c2" "c3" "retour"; }
 .enigme-texte { grid-area: texte; }
-.enigme-choix { grid-area: choix; }
 .enigme-retours { grid-area: retour; }
 .enigme-scene { grid-area: scene; }
-.enigme-radio { grid-area: choix; width: 1px; height: 1px; margin: 0; opacity: 0; align-self: center; justify-self: start; }
+.enigme-radio, .enigme-option { margin: 0 var(--gutter) 0.5rem; }
 
+.enigme-radio { z-index: 1; appearance: none; -webkit-appearance: none; display: flex; align-items: center; padding-left: 1rem; background: none; border: 0; border-radius: 0; cursor: pointer; }
+.enigme-radio::before { content: ""; box-sizing: border-box; width: 1rem; height: 1rem; border: 2px solid var(--color-border-field); border-radius: 50%; }
+.enigme-radio:checked::before { border: 5px solid var(--color-signal); }
 .enigme-option { transition: background-color var(--duration-micro) var(--ease-out), border-color var(--duration-micro) var(--ease-out); }
-.enigme-option:hover { border-color: var(--color-text-primary); }
-.enigme-rond { border: 2px solid var(--color-border-field); }
-#enigme-couches:checked ~ .enigme-choix [for="enigme-couches"],
-#enigme-carbone:checked ~ .enigme-choix [for="enigme-carbone"],
-#enigme-pierres:checked ~ .enigme-choix [for="enigme-pierres"] { border-color: var(--color-text-primary); background: var(--color-surface-container-low); }
-#enigme-couches:checked ~ .enigme-choix [for="enigme-couches"] .enigme-rond,
-#enigme-carbone:checked ~ .enigme-choix [for="enigme-carbone"] .enigme-rond,
-#enigme-pierres:checked ~ .enigme-choix [for="enigme-pierres"] .enigme-rond { border: 5px solid var(--color-signal); }
-#enigme-couches:focus-visible ~ .enigme-choix [for="enigme-couches"],
-#enigme-carbone:focus-visible ~ .enigme-choix [for="enigme-carbone"],
-#enigme-pierres:focus-visible ~ .enigme-choix [for="enigme-pierres"] { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+#enigme-couches:hover ~ [for="enigme-couches"],
+#enigme-carbone:hover ~ [for="enigme-carbone"],
+#enigme-pierres:hover ~ [for="enigme-pierres"] { border-color: var(--color-text-primary); }
+#enigme-couches:checked ~ [for="enigme-couches"],
+#enigme-carbone:checked ~ [for="enigme-carbone"],
+#enigme-pierres:checked ~ [for="enigme-pierres"] { border-color: var(--color-text-primary); background: var(--color-surface-container-low); }
 
 .enigme-retour, .enigme-suite { display: none; }
 #enigme-couches:checked ~ .enigme-retours [data-de="couches"],
@@ -46,5 +43,6 @@
 }
 
 @media (min-width: 840px) {
-  .enigme { grid-template: "scene texte" auto "scene choix" auto "scene retour" 1fr / minmax(0, 7fr) minmax(0, 5fr); column-gap: 3rem; }
+  .enigme-radio, .enigme-option { margin-inline: 0; }
+  .enigme { grid-template: "scene texte" auto "scene c1" auto "scene c2" auto "scene c3" auto "scene retour" 1fr / minmax(0, 7fr) minmax(0, 5fr); column-gap: 3rem; }
 }

@@ -3421,7 +3421,7 @@ try {
           primaire: [...main.querySelectorAll("[data-primary-action]")].filter((e) => visible(e) || e.closest("[data-enigme]") && visible(e.closest("[data-enigme]"))).map((e) => e.getAttribute("href")),
           texte: main.innerText,
           h: main.scrollHeight,
-          petites: [...main.querySelectorAll("a, button, label")].filter(visible).filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent.trim().slice(0, 30)),
+          petites: [...main.querySelectorAll("a, button, label, input")].filter(visible).filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent.trim().slice(0, 30)),
         };
       });
       const erreurs = [];

@@ -384,6 +384,14 @@ Inside an active lesson or practice session:
 Everything that serves *return* rather than *understanding-now* lives here:
 the home screen, the dashboard, session open/close, and notifications.
 
+- **The home (ADR 0055, 2026-12-25) is a doorway, not a dashboard.** First visit: one puzzle to play at
+  once, one way on into its lesson. Later visits: *Continuer* (the lesson, the step reached), then
+  *À revoir aujourd'hui*, at most three questions and an end. Then a short path to the subjects, the past
+  papers and « Où j'en suis ». Nothing due is said in one line, never invented. No streak, badge, percentage
+  or overall score: this overrides the percentage examples just below. The list of chapters lives on
+  `/matieres`. The page must show the right state before JavaScript runs.
+- **One button per chapter (ADR 0055).** The interactive lesson when it exists, the written course otherwise.
+  When both exist, the course is a quiet « Relire le cours ».
 - **Progress made vivid — the honest dopamine.** The mastery map filling in,
   the bac-readiness climbing, "you went from 40% to 75% on Analyse." This is
   accurate feedback about genuine progress toward the thing the student
@@ -475,8 +483,8 @@ not existing. Rules; component-level build specs live in
   masthead BAND: full-bleed `surface-container-low` plane, bottom hairline,
   breadcrumb → `display-lg` serif title (measure-capped ~26ch) → metadata
   line (level · reading time · updated), all on the spine. A *periphery*
-  surface (home) opens with a `display` serif h1 + lead on the spine — no
-  band. Utility surfaces (404) use `display` scale, centered allowed. The
+  surface opens with a `display` h1 on the spine — no band. The home opens
+  with its puzzle or with the lesson to continue (§8, ADR 0055). Utility surfaces (404) use `display` scale, centered allowed. The
   band is the page's one display moment — never two bands per page.
   [FABLE-DECIDED / OWNER-REVIEW-PENDING — Set A pick A3.]
 - **Every page ends.** The footer (quiet colophon: identity line, one nav
@@ -498,7 +506,8 @@ not existing. Rules; component-level build specs live in
   authoring flags ("à sourcer"), phase names, agent names: never rendered.
   Machine needs use data attributes (`data-rung`), not visible text.
 - **Full-bleed permissions.** Full-bleed (viewport-edge) treatment is
-  permitted for: the masthead band, and nothing else today. Any new full-bleed
+  permitted for: the masthead band, and, on phones only, the scene of the
+  home puzzle (ADR 0055). Any new full-bleed
   moment is an owner decision — it spends the page's calm budget.
 - **Viewport-tier composition (Day-8 amendment).** Every surface has an
   explicit answer at each tier — 1280 (design base) / 1536 (wide) / 1920

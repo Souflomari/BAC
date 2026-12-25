@@ -105,7 +105,7 @@ for (const cas of ["temoin", "refuse", "plein"]) {
   try { await page.waitForFunction(() => window.__bacVivant === true, { timeout: 25000 }); } catch { hydratee = false; }
   dit(hydratee, "accueil — le JavaScript prend la main");
   // (ADR 0055) sans journal lisible, l'accueil est celui d'une première visite, et l'énigme se joue
-  await page.locator("[for='enigme-carbone']").click({ timeout: 5000 }).catch(() => {});
+  await page.locator("#enigme-carbone").click({ timeout: 5000 }).catch(() => {});
   const suite = await page.locator("[data-enigme] [data-primary-action]").isVisible();
   dit(suite, "accueil — l'énigme répond et ouvre la leçon");
   await page.goto(BASE + "/matieres", { waitUntil: "domcontentloaded", timeout: 40000 });

@@ -101,29 +101,28 @@ export function EnigmeAccueil() {
   return (
     <section aria-labelledby="enigme-question" data-enigme="" className="enigme-cadre">
       <div className="enigme">
-        <div className="enigme-texte px-gutter pt-5 bp-expanded:px-0 bp-expanded:pt-0">
+        <div className="enigme-texte px-gutter pb-4 pt-5 bp-expanded:px-0 bp-expanded:pb-6 bp-expanded:pt-0">
           <p id="enigme-recit" className="max-w-lead text-body-lg text-secondary">
             Un crâne sort d’une mine, à Jebel Irhoud, entre Safi et Marrakech. Aucune date dessus.
           </p>
           <h1 id="enigme-question" className="mt-2 min-w-0 font-display text-h1 font-bold text-primary bp-expanded:text-display">
-            {fr("Comment savoir son âge ?")}
+            {fr("Comment savoir son\u00a0âge ?")}
           </h1>
         </div>
-        {CHOIX.map((c) => (
-          <input key={c.id} type="radio" name="enigme" id={`enigme-${c.id}`} value={c.id} className="enigme-radio" onChange={montrer} />
+        {/* le bouton radio couvre toute sa ligne : la cible, le focus et le rond sont le même élément */}
+        {CHOIX.map((c, i) => (
+          <input key={c.id} type="radio" name="enigme" id={`enigme-${c.id}`} value={c.id} className="enigme-radio focus-ring" style={{ gridArea: `c${i + 1}` }} onChange={montrer} />
         ))}
-        <div className="enigme-choix grid gap-2 px-gutter pt-4 bp-expanded:px-0 bp-expanded:pt-6">
-          {CHOIX.map((c) => (
-            <label
-              key={c.id}
-              htmlFor={`enigme-${c.id}`}
-              className="enigme-option flex min-h-touch cursor-pointer items-center gap-3 border border-soft bg-surface-raised px-4 py-2.5 text-body font-medium text-primary"
-            >
-              <span aria-hidden="true" className="enigme-rond h-4 w-4 shrink-0 rounded-full" />
-              <span className="min-w-0">{c.texte}</span>
-            </label>
-          ))}
-        </div>
+        {CHOIX.map((c, i) => (
+          <label
+            key={c.id}
+            htmlFor={`enigme-${c.id}`}
+            style={{ gridArea: `c${i + 1}` }}
+            className="enigme-option flex min-h-touch items-center border border-soft bg-surface-raised py-2.5 pl-11 pr-4 text-body font-medium text-primary"
+          >
+            {c.texte}
+          </label>
+        ))}
         <div ref={retours} className="enigme-retours scroll-mb-6 px-gutter bp-expanded:px-0">
           <div aria-live="polite">
             {CHOIX.map((c) => (
@@ -138,7 +137,7 @@ export function EnigmeAccueil() {
             </Link>
           </div>
         </div>
-        <div className="enigme-scene h-[244px] border-b border-subtle bg-surface-base bp-expanded:h-[30rem] bp-expanded:border">
+        <div className="enigme-scene h-[244px] border-b border-subtle bg-surface-base bp-expanded:aspect-[36/25] bp-expanded:h-auto bp-expanded:self-start bp-expanded:border">
           <Scene />
         </div>
       </div>

@@ -165,7 +165,7 @@ function Jeu({ carte, derniere, suite }: { carte: Carte; derniere: boolean; suit
   const options = useMemo(() => q.options?.map((o) => rendre(o.t)), [q]);
   return (
     <div ref={racine} className="mt-3">
-      <p className="text-body-sm text-secondary">
+      <p className="pb-4 text-body-sm text-secondary">
         {fr(titreLecon(carte.lecon))} · {quand(carte.motif, carte.jours)}
       </p>
       <div className="exos-enonce mt-4" {...html(rendre(carte.enonce))} />

@@ -397,7 +397,8 @@ console.log("\n=== PASSE E — survol, focus, doigt posé : la charge part-elle 
     const p = await ctx.newPage();
     const c = await compteur(ctx, p);
     await c.cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
-    await p.goto(`${BASE}/`, { waitUntil: "load", timeout: 120000 });
+    await p.goto(`${BASE}/matieres`, { waitUntil: "load", timeout: 120000 }); // les chapitres y sont (ADR 0055)
+    await p.locator("#philo > summary").click({ timeout: 5000 });
     await p.waitForTimeout(3500);
     const avant = c.bilan();
     c.marquer("geste");
