@@ -130,7 +130,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
     render() {
       const p = this.p, x2 = clamp(p.ex2, 0, 1);
       this.ti.set(x2 > 0.5 ? "Bovins : pattes et cornes" : "Drosophile : ailes et corps", x2 > 0.5 ? "les trois croisements de l’énoncé" : "le document 1 et le croisement 1");
-      if (p.ov > 0.5) this.ti.set("Ovins : oreilles et museau", "le croisement 3, un croisement-test");
+      if (p.ov > 0.5) this.ti.set("Ovins : oreilles et museau", "");
       show(this.d, p.doc * (1 - x2)); show(this.x2, x2); show(this.ov, p.ov); show(this.ovr, p.ovr);
       show(this.mark, p.e1); show(this.markD, p.e1);
     },

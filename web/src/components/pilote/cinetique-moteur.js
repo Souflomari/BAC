@@ -118,7 +118,7 @@ return monterLecon(root, (ctx) => {
   const SO = (o) => ({ jeu: "horloge", sub: "", bl: 1, fin: 0, vign: 0, d: 0, tic: 0, cp: 0, ...o });
   const DO = (o) => ({ jeu: "suivi", ch: "trempe", eq: 0, sub: "", ...o });
   const TB = (o) => ({ jeu: "cin", det: 0, cache: 1, lig: 1, rv: 0, sub: "", ...o });
-  const BC = (o) => ({ jeu: "redox", cas: "i2", n: 0, q: 1, sub: "", ...o });
+  const BC = (o) => ({ jeu: "redox", cas: "i2", n: 0, q: 1, seul: 0, sub: "", ...o });
   const CO = (o) => ({ jeu: "xt", tit: "", sub: "", grille: 1, curve: 0, pts: 0, np: 0, prol: 0, v8: 0, xmax: 0, tg0: 0, tg1: 0, ct: 0, cto: 0, nh: 0, ni: 0, demi: 0, gh: 0, demi2: 0, vdef: 0, gf: 0, xf: 0, dm: 0, ...o });
   const CX = { pts: 1, np: 7, curve: 1 };   // ce que les parties suivantes gardent de la figure-clé
   const barres = [];
@@ -582,7 +582,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { n: 3 }, d: 900 }],
         apres: { html: `<p>Puis on lit t_{1/2} sur la courbe, à σ = ${sdS} S.m⁻¹.</p>` },
       } },
-    { cle: "bac-redige", beat: 11, scene: "bac", set: BC({ jeu: "s21", q: 3, n: 3 }), sujet: "rédiger la question 2.3",
+    { cle: "bac-redige", beat: 11, scene: "bac", cadreToile: [30, 34, 956, 214], set: BC({ jeu: "s21", q: 3, n: 0, seul: 1 }), sujet: "rédiger la question 2.3",
       text: ["Filières PC et SM. La question 2.3 du même sujet, sans aide.", `On garde σ = ${s0S} − ${kS} x.`],
       html: () => `<div class="ci-copie"><p>${ctx.html(ix(`2.3 (${bar21[3]} pt) : « Montrer que la vitesse volumique de la réaction à un instant t s’écrit sous la forme : `))}<span class="nw">${mth(tx`v=-\dfrac{1}{${kS}\,V_0}\cdot\dfrac{d\sigma}{dt}`, `v = −1/(${kS} V₀) · dσ/dt`)}. »</span></p></div>`,
       redige: {

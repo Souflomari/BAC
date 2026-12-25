@@ -162,7 +162,7 @@ export function scenesA(ctx, O) {
       asy: { h: RC_E, lab: `palier *E* = ${RC_E} V` },
     },
     bille: {
-      titre: "Bac PC 2012, session normale", sous: "Mécanique, question 2", xl: "*t* / τ", yl: "*A* *v*_{G} / *B*",
+      titre: "Bac PC 2012, session normale", sous: "", xl: "*t* / τ", yl: "*A* *v*_{G} / *B*",
       courbes: [COURBE(FN.bille, { dom: [0, Infinity], cls: "k-a" })],
       asy: { h: 1, lab: "palier : *v*_{G} = *B*/*A*", left: true },
     },

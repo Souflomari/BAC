@@ -32,6 +32,8 @@ if [ "$LECONS" = "aucune" ]; then
   echo "· pilotes-fuites-ecran : aucune leçon pilote touchée, rien à parcourir" >> "$JOURNAL"
 else
   t0=$(date +%s)
+  # Next garde les résultats d'ESLint d'une version à l'autre : une règle neuve de la 15.5 passait ici, rouge en CI et chez Vercel.
+  rm -rf .next/cache/eslint
   if timeout 1200 npx next build > "$JOURNAL.build" 2>&1; then
     [ "$LECONS" = "toutes" ] && seules=() || seules=(--pilote "$LECONS")
     # Une syntaxe qu'iOS 15 refuse rend la page blanche ; rien d'autre ici ne la voit (rouge en CI le 24 décembre).

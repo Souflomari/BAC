@@ -247,9 +247,11 @@ const SCENARIOS = {
     await page.evaluate(async () => { const c = await caches.open("bac-hl-fichiers-1"); const k = (await c.keys()).find((r) => /page-/.test(r.url)); await c.delete(k); });
     await page.reload();
     verifier((await page.$$(`${HORS_LIGNE} li a`)).length === 0, "une page à qui il manque un fichier est encore annoncée");
-    // Le réseau revient : la même adresse donne la vraie page.
+    // Le réseau revient : la page « hors ligne » se recharge seule (`online`) et devient la vraie page. Un `goto` lancé en même
+    // temps se faisait couper (ERR_ABORTED, une fois de temps en temps). WebKit n'a pas l'événement ici : il rouvre l'adresse.
     await net.regler("ok", contexte);
-    await page.goto(net.base + JAMAIS_OUVERTE);
+    if (MOTEUR === "chromium") await page.waitForFunction((s) => document.readyState === "complete" && !document.querySelector(s), HORS_LIGNE, { timeout: 20000 }).catch(() => {});
+    else await page.goto(net.base + JAMAIS_OUVERTE);
     verifier(!(await page.$(HORS_LIGNE)), "réseau revenu, la page « hors ligne » reste affichée");
   },
 

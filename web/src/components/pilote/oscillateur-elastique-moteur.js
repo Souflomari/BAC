@@ -540,7 +540,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>a est fausse aussi : on lit ${fr(S22.T, 1)} s entre deux crêtes. La réponse du sujet est donc 1.</p><p class="small">Question 2-2 : l’amortissement est fluide, car l’enveloppe des crêtes est une courbe, pas une droite.</p>` },
       } },
-    { cle: "bac-redige", beat: 8, scene: "courbe", tag: pcs, set: C("pc25", { tit: "PC 2025 N, figure 3", sub: "la vitesse de G" }), sujet: "rédiger la question 2-1 (sujet 2025)",
+    { cle: "bac-redige", beat: 8, scene: "courbe", tag: pcs, set: C("pc25", { tit: "PC 2025 N, figure 3", sub: "" }), sujet: "rédiger la question 2-1 (sujet 2025)",
       text: ["Un dernier sujet, sans aide. « On écarte (S) de sa position d’équilibre dans le sens positif d’une distance *X*_{m} et on le lâche sans vitesse initiale à un instant choisi comme origine des dates (*t* = 0). »", `La position s’écrit *x*(*t*) = *X*_{m}·cos(2π*t*/*T*_{0} + φ). Question 2-1 (${pts(P25.bareme)} pt) : « Déterminer les valeurs de : *T*_{0}, *X*_{m} et φ. »`],
       etats: [{ p: { rv: 1 } }],   // ce que « comparer » révèle, pour le cadrage
       redige: {

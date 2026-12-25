@@ -55,8 +55,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
   ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). En cours : chute-verticale, esterification ; ensuite
   satellites et electrolyse si les deux premières sont bonnes. Une leçon jugée : sa PR relue, comme celle d'une séance fille.
-- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : 15 leçons l'ont ; les 41 autres sont
-  réparties entre six séances filles, branches `claude/reponses-ecrites-*`.
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 56 leçons l'ont. Énoncés
+  comparés aux banques et aux transcriptions, pas tous aux scans ; aucun essai avec un élève ni sur un vrai téléphone.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 
 ## En cours

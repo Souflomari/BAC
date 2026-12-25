@@ -296,7 +296,7 @@ const STEPS = [
     ["S₂ dépasse 2 toute l’année, et le cadmium nuit à la santé", true, "Oui : la mesure, la norme, et la raison de la norme. Le document 4 porte sur des souris : dis-le."],
     ["S₂ dépasse 2 toute l’année, et la récolte y est interdite", false, "C’est juste, et c’est la moitié. Il manque pourquoi on interdit : l’effet sur la santé.", "La question a deux parties. À laquelle réponds-tu ?"],
     ["S₂ est près d’une usine, et une usine pollue les moules", false, "L’usine est une cause possible. Ce qui interdit, c’est la mesure face à la limite.", "Quelle valeur compares-tu à 2 ?"]]) } },
-{ cle: "bac-redige", beat: 5, scene: "table", cadreToile: [20, 135, 960, 510], tag: "Sciences Physiques, 2018 normale", set: { T: "stations", hr: [], hl: 0 }, sujet: "expliquer les mesures de la station 2", html: () => enonce("n18s2", true),
+{ cle: "bac-redige", beat: 5, scene: "table", cadreToile: [20, 135, 960, 510], tag: "Sciences Physiques, 2018 normale", set: { T: "stations", hr: [], hl: 0, nu: 1 }, sujet: "expliquer les mesures de la station 2", html: () => enonce("n18s2", true),
   text: ["Tu as comparé ces trois stations. Reste à dire d’où vient l’écart, et où va cette eau.", { t: "Rédige l’explication, de la source jusqu’à la Moulouya.", fort: true }],
   redige: { sur: 1.5, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
     indices: ["Commence par la carte : quels oueds arrivent à la station 2, et que porte chacun ?", "Passe ensuite au tableau, mesure par mesure. Puis suis l’eau vers l’aval."],

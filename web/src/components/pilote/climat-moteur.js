@@ -335,7 +335,7 @@ const STEPS = [
     ["Des énergies renouvelables, et des arbres plantés", true, "Oui : moins d’émissions, et plus d’absorption."],
     ["Des arbres plantés, et des filtres à soufre", false, "Les arbres, oui. Le soufre, c’est la pluie acide.", "Quel gaz chaque solution vise-t-elle ?"],
     ["Des énergies renouvelables, et plus aucun CFC", false, "La première, oui. Mais les CFC ne sont pas du CO₂ : on les a surtout interdits pour l’ozone.", "Quel gaz chaque solution vise-t-elle ?"]]) } },
-{ cle: "bac-redige", beat: 6, scene: "table", cadreToile: [20, 120, 960, 540], tag: "Sciences Physiques, 2024 normale", set: { T: "reservoirs", hr: [], hl: 0 }, sujet: "exploiter deux figures pour déduire", html: () => enonce("n24q2", true),
+{ cle: "bac-redige", beat: 6, scene: "table", cadreToile: [20, 120, 960, 540], tag: "Sciences Physiques, 2024 normale", set: { T: "reservoirs", hr: [], hl: 0, nu: 1 }, sujet: "exploiter deux figures pour déduire", html: () => enonce("n24q2", true),
   text: ["Une question que nous avions sautée, dans le sujet sur l’océan.", { t: "Rédige : ce que dit chaque figure, puis ta déduction.", fort: true }],
   redige: { sur: 1, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
     indices: ["Figure (a) : suis le carbone depuis l’air. Il y a deux chemins : raconte les deux jusqu’au bout.", "Figure (b) : compare les quatre lignes. Ta déduction doit s’appuyer sur les deux figures."],
