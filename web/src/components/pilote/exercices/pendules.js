@@ -372,7 +372,7 @@ const GABARITS = [
         ],
         correction: [
           { tex: `K\\,\\Delta\\ell_0=m\\,g\\ \\Rightarrow\\ \\Delta\\ell_0=\\dfrac{${netT(t.m)}\\times10}{${t.K}}${eg(dl)}${M}` },
-          { tex: `T_1=m\\,g+K\\,z\\qquad m\\,g-T_2=m\\,\\ddot z\\qquad (T_2-T_1)\\,R=${JD}\\,\\dfrac{\\ddot z}{R}`, r: "le ressort, la charge, la poulie" },
+          { tex: `{\\begin{aligned} T_1&=m\\,g+K\\,z \\\\ m\\,g-T_2&=m\\,\\ddot z \\\\ (T_2-T_1)\\,R&=${JD}\\,\\dfrac{\\ddot z}{R} \\end{aligned}}`, r: "le ressort, la charge, la poulie" },
           { tex: `\\ddot z+\\dfrac{K}{${tot}}\\,z=0` },
           { tex: `${tot}=${netT(t.m)}+${netT(t.q)}=${netT(t.m + t.q)}${KG}\\ \\Rightarrow\\ ${TZ}=2\\pi\\sqrt{\\dfrac{${netT(t.m + t.q)}}{${t.K}}}${eg(T)}${SEC}` },
           { t: `Une poulie plus ${lourde ? "lourde a plus" : "légère a moins"} d’inertie : la charge oscille ${lourde ? "plus lentement" : "plus vite"}.` },
