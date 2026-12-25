@@ -27,8 +27,10 @@ export async function jouerLecon(page, { aChaque } = {}) {
       };
     });
     if (e.dis) {
-      if (e.choix !== undefined && (!e.repondu || e.lab.startsWith("Essaie"))) await page.click(`#body .opt[data-j="${e.choix}"]`);
-      else if (e.gestes) await page.click("#body .ctl-btn:not([disabled])");
+      // Une animation peut éteindre le bouton entre la lecture et l'appui : on relit et on recommence.
+      const appuyer = (s) => page.click(s, { timeout: 1500 }).catch(() => {});
+      if (e.choix !== undefined && (!e.repondu || e.lab.startsWith("Essaie"))) await appuyer(`#body .opt[data-j="${e.choix}"]`);
+      else if (e.gestes) await appuyer("#body .ctl-btn:not([disabled])");
       else {
         await page.waitForTimeout(400);
         if (await page.evaluate((i) => document.querySelector("#next").disabled && document.querySelector("#count").textContent.includes(`étape ${i} `) && !document.querySelector("#body .ctl-btn:not([disabled]), #body .opt:not([disabled])"), e.i)) {

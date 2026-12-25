@@ -26,7 +26,7 @@ const STATIQUE = "/_next/static/";
 // Les polices qu'une étape plus loin peut demander (relevé sur neuf leçons jouées en entier) : environ 300 ko, une seule
 // fois par appareil. Les familles sont celles de app/layout.tsx ; scripts/hors-ligne.mjs rougit si une police manque.
 const POLICE_KATEX = /KaTeX_(?:Main-(?:Regular|Bold|Italic)|Math-(?:Bold)?Italic|AMS-Regular|Caligraphic-Regular|Size[1-4]-Regular)\./;
-const POLICE_TEXTE = /font-family:__(?:archivoExt|serif(?:Latin|Grec))_/;
+const POLICE_TEXTE = /font-family:["']?__(?:archivoExt|serif(?:Latin|Grec))_/;
 function policesDuCss(css) {
   return (css.match(/@font-face\s*\{[^}]*\}/g) || []).flatMap((bloc) => {
     const u = (bloc.match(/\/_next\/static\/media\/[^"')\s]+\.woff2/) || [])[0];

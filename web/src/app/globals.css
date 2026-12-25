@@ -1193,6 +1193,10 @@ body {
   background: color-mix(in srgb, var(--color-text-primary) 36%, transparent);
   backdrop-filter: blur(2px);
 }
+/* Avant Safari 16.2, color-mix() n'existe pas : sans cette règle, la page derrière ne s'assombrissait plus du tout. */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  [cmdk-overlay] { background: var(--color-text-primary); opacity: 0.36; }
+}
 [cmdk-dialog] {
   position: fixed;
   inset: 0;
