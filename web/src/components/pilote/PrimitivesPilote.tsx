@@ -7,10 +7,10 @@
  * `primitives-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./primitives-moteur";
 
-export function PrimitivesPilote() {
+export function PrimitivesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="primitives"
@@ -19,6 +19,7 @@ export function PrimitivesPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/primitives/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

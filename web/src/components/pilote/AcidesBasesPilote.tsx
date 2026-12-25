@@ -7,10 +7,10 @@
  * sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./acides-bases-moteur";
 
-export function AcidesBasesPilote() {
+export function AcidesBasesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="acides-bases"
@@ -19,6 +19,7 @@ export function AcidesBasesPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/acides-bases/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

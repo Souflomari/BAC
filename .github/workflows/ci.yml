@@ -104,6 +104,8 @@ jobs:
         run: node scripts/source-en-double.mjs --porte
       - name: Hydratation sans désaccord
         run: node scripts/desaccords-hydratation.mjs --porte
+      - name: Première étape des leçons servie avec la page (le texte du moteur, à l'identique)
+        run: node scripts/premieres-etapes.mjs --porte
       - name: Exercices sur le document (3 tirages, 390 et 1280 px ; 20 en local)
         run: node scripts/exercices-document-balayage.mjs --porte --tirages 3
       - name: Règles du format de leçon (pilotes)

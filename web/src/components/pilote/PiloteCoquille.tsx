@@ -17,6 +17,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useHydrated } from "@/lib/useHydrated";
 import { coursDeLaLecon } from "@/lib/pilotes";
 
+/** Ce que le moteur écrira à l'étape 1 : servi avec la page, lisible avant que le JavaScript n'arrive. */
+export type PremiereEtape = { partie: string; tag: string; html: string };
+
 export function PiloteCoquille({
   nom,
   matiere,
@@ -28,6 +31,7 @@ export function PiloteCoquille({
   sceneLabel = "Animation de la leçon : la scène illustre l’étape décrite à droite",
   pourquoi,
   format2 = true,
+  premiere,
 }: {
   nom: string;
   matiere: string;
@@ -43,6 +47,7 @@ export function PiloteCoquille({
   pourquoi?: ReactNode;
   /** Faux tant que la leçon n'est pas passée sur le noyau commun (questions « Vérifie », fiches de mots). */
   format2?: boolean;
+  premiere?: PremiereEtape;
 }) {
   const racine = useRef<HTMLDivElement>(null);
   // ADR 0032 : servies par le serveur, les commandes restent `disabled` +
@@ -159,8 +164,23 @@ export function PiloteCoquille({
               lecteurs d'écran et pour le parcours automatique */}
           <span className="compte" id="compte" aria-hidden="true" />
           <span className="sr-only" id="count" />
-          <div className="kicker" id="kicker" />
-          <div className="body" id="body" aria-live="polite" />
+          {/* L'étape 1 est servie : au téléphone, la page restait vide quatre secondes (audit du 25 décembre). Le moteur
+              réécrit les mêmes textes en prenant la main ; React, lui, ne repasse jamais dessus. Un élève qui reprend plus
+              loin ne doit pas voir l'étape 1 passer : le petit script la cache, le temps que le moteur arrive. */}
+          <div className="kicker" id="kicker" data-tag={premiere?.tag} dangerouslySetInnerHTML={premiere && { __html: premiere.partie }} />
+          <div
+            className="body"
+            id="body"
+            aria-live="polite"
+            dangerouslySetInnerHTML={premiere && { __html: premiere.html }}
+          />
+          {premiere && (
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `try{if(localStorage.getItem("pilote:${nom}:reprise"))document.documentElement.setAttribute("data-lecon-reprise","")}catch(e){}`,
+              }}
+            />
+          )}
           <div className="nav">
             <button type="button" id="prev" className="ghost" {...attente}>
               ← Retour

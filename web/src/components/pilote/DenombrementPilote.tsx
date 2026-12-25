@@ -7,10 +7,10 @@
  * `denombrement-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./denombrement-moteur";
 
-export function DenombrementPilote() {
+export function DenombrementPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="denombrement"
@@ -19,6 +19,7 @@ export function DenombrementPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/denombrement/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

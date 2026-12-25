@@ -5,10 +5,10 @@
  * sur le squelette commun. Moteur : `equations-differentielles-moteur.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./equations-differentielles-moteur";
 
-export function EquationsDifferentiellesPilote() {
+export function EquationsDifferentiellesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="equations-differentielles"
@@ -17,6 +17,7 @@ export function EquationsDifferentiellesPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/equations-differentielles/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

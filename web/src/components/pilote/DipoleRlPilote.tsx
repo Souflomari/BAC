@@ -6,10 +6,10 @@
  * `dipole-rl-scenes-{a,b,c,d}.js`, données sourcées et calculs : `dipole-rl-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./dipole-rl-moteur";
 
-export function DipoleRlPilote() {
+export function DipoleRlPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="dipole-rl"
@@ -18,6 +18,7 @@ export function DipoleRlPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/dipole-rl/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 4 pour répondre"
       pourquoi={
         <>

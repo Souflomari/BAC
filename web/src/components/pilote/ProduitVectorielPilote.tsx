@@ -6,10 +6,10 @@
  * `produit-vectoriel-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./produit-vectoriel-moteur";
 
-export function ProduitVectorielPilote() {
+export function ProduitVectorielPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="produit-vectoriel"
@@ -18,6 +18,7 @@ export function ProduitVectorielPilote() {
       filieres="PC · SVT"
       exercices="/pilote/produit-vectoriel/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

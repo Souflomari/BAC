@@ -7,10 +7,10 @@
  * nombres : `transmission-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./transmission-moteur";
 
-export function TransmissionPilote() {
+export function TransmissionPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="transmission"
@@ -19,6 +19,7 @@ export function TransmissionPilote() {
       filieres="SVT · PC · SM-A"
       exercices="/pilote/transmission/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

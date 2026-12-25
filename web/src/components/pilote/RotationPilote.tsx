@@ -6,10 +6,10 @@
  * `rotation-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./rotation-moteur";
 
-export function RotationPilote() {
+export function RotationPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="rotation"
@@ -18,6 +18,7 @@ export function RotationPilote() {
       filieres="SM · PC"
       exercices="/pilote/rotation/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

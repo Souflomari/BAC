@@ -6,10 +6,10 @@
  * `plans-spheres-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./plans-spheres-moteur";
 
-export function PlansSpheresPilote() {
+export function PlansSpheresPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="plans-spheres"
@@ -18,6 +18,7 @@ export function PlansSpheresPilote() {
       filieres="PC · SVT"
       exercices="/pilote/plans-spheres/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

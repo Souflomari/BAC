@@ -7,10 +7,10 @@
  * `tvi-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./tvi-moteur";
 
-export function TviPilote() {
+export function TviPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="tvi"
@@ -19,6 +19,7 @@ export function TviPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/tvi/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

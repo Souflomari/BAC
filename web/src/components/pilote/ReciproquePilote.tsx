@@ -7,10 +7,10 @@
  * `reciproque-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./reciproque-moteur";
 
-export function ReciproquePilote() {
+export function ReciproquePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="reciproque"
@@ -19,6 +19,7 @@ export function ReciproquePilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/reciproque/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

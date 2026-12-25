@@ -6,10 +6,10 @@
  * Le moteur vit dans `logarithme-moteur.js`, sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./logarithme-moteur";
 
-export function LogarithmePilote() {
+export function LogarithmePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="logarithme"
@@ -18,6 +18,7 @@ export function LogarithmePilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/logarithme/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

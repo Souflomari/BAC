@@ -6,10 +6,10 @@
  * `lumiere-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./lumiere-moteur";
 
-export function LumierePilote() {
+export function LumierePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="lumiere"
@@ -18,6 +18,7 @@ export function LumierePilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/lumiere/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

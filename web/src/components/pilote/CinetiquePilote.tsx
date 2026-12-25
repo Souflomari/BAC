@@ -6,10 +6,10 @@
  * et calculs : `cinetique-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./cinetique-moteur";
 
-export function CinetiquePilote() {
+export function CinetiquePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="cinetique"
@@ -18,6 +18,7 @@ export function CinetiquePilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/cinetique/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

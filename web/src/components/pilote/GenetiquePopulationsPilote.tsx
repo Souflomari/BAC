@@ -7,10 +7,10 @@
  * outils et nombres : `genetique-populations-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./genetique-populations-moteur";
 
-export function GenetiquePopulationsPilote() {
+export function GenetiquePopulationsPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="genetique-populations"
@@ -19,6 +19,7 @@ export function GenetiquePopulationsPilote() {
       filieres="SVT · SM-A"
       exercices="/pilote/genetique-populations/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

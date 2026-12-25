@@ -6,10 +6,10 @@
  * et calculs : `ondes-progressives-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./ondes-progressives-moteur";
 
-export function OndesProgressivesPilote() {
+export function OndesProgressivesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="ondes-progressives"
@@ -18,6 +18,7 @@ export function OndesProgressivesPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/ondes-progressives/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

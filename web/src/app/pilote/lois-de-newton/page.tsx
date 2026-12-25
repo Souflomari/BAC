@@ -10,6 +10,7 @@ import { LienEvitement } from "@/components/ui/LienEvitement";
 import { LoisDeNewtonPilote } from "@/components/pilote/LoisDeNewtonPilote";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
+import { premiereEtape } from "@/lib/premiere-etape";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default function PiloteLoisDeNewtonPage() {
         epreuves={manifesteEpreuves()}
       />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        <LoisDeNewtonPilote />
+        <LoisDeNewtonPilote premiere={premiereEtape("lois-de-newton")} />
       </main>
     </div>
   );

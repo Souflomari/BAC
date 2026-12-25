@@ -6,10 +6,10 @@
  * outils et nombres : `biometrie-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./biometrie-moteur";
 
-export function BiometriePilote() {
+export function BiometriePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="biometrie"
@@ -18,6 +18,7 @@ export function BiometriePilote() {
       filieres="SM-A"
       exercices="/pilote/biometrie/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

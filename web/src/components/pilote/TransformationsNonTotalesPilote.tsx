@@ -7,10 +7,10 @@
  * `transformations-non-totales-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./transformations-non-totales-moteur";
 
-export function TransformationsNonTotalesPilote() {
+export function TransformationsNonTotalesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="transformations-non-totales"
@@ -19,6 +19,7 @@ export function TransformationsNonTotalesPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/transformations-non-totales/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

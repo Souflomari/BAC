@@ -7,10 +7,10 @@
  * `climat-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./climat-moteur";
 
-export function ClimatPilote() {
+export function ClimatPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="climat"
@@ -19,6 +19,7 @@ export function ClimatPilote() {
       filieres="Sciences Physiques"
       exercices="/pilote/climat/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

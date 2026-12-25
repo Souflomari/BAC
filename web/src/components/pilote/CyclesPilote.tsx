@@ -7,10 +7,10 @@
  * `cycles-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./cycles-moteur";
 
-export function CyclesPilote() {
+export function CyclesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="cycles"
@@ -19,6 +19,7 @@ export function CyclesPilote() {
       filieres="SM-A"
       exercices="/pilote/cycles/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

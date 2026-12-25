@@ -17,6 +17,7 @@ import { LienEvitement } from "@/components/ui/LienEvitement";
 import { PrimitivesPilote } from "@/components/pilote/PrimitivesPilote";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
+import { premiereEtape } from "@/lib/premiere-etape";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export default function PilotePrimitivesPage() {
         epreuves={manifesteEpreuves()}
       />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        <PrimitivesPilote />
+        <PrimitivesPilote premiere={premiereEtape("primitives")} />
       </main>
     </div>
   );

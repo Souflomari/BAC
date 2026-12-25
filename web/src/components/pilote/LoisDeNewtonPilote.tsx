@@ -6,10 +6,10 @@
  * et calculs : `lois-de-newton-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./lois-de-newton-moteur";
 
-export function LoisDeNewtonPilote() {
+export function LoisDeNewtonPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="lois-de-newton"
@@ -18,6 +18,7 @@ export function LoisDeNewtonPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/lois-de-newton/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

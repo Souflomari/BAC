@@ -6,10 +6,10 @@
  * `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./radioactivite-moteur";
 
-export function RadioactivitePilote() {
+export function RadioactivitePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="radioactivite"
@@ -18,6 +18,7 @@ export function RadioactivitePilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/radioactivite/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre · Espace, tenu, pour faire passer le temps"
       pourquoi={
         <>

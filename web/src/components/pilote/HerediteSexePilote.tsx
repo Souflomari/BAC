@@ -8,10 +8,10 @@
  * données : `heredite-sexe-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./heredite-sexe-moteur";
 
-export function HerediteSexePilote() {
+export function HerediteSexePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="heredite-sexe"
@@ -20,6 +20,7 @@ export function HerediteSexePilote() {
       filieres="SVT · PC · SM-A"
       exercices="/pilote/heredite-sexe/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

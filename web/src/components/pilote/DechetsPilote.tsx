@@ -7,10 +7,10 @@
  * `dechets-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./dechets-moteur";
 
-export function DechetsPilote() {
+export function DechetsPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="dechets"
@@ -19,6 +19,7 @@ export function DechetsPilote() {
       filieres="Sciences Physiques"
       exercices="/pilote/dechets/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

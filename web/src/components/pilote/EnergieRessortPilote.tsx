@@ -6,10 +6,10 @@
  * et calculs : `energie-ressort-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./energie-ressort-moteur";
 
-export function EnergieRessortPilote() {
+export function EnergieRessortPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="energie-ressort"
@@ -18,6 +18,7 @@ export function EnergieRessortPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/energie-ressort/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

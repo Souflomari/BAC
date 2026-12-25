@@ -7,10 +7,10 @@
  * sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./evolution-spontanee-moteur";
 
-export function EvolutionSpontaneePilote() {
+export function EvolutionSpontaneePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="evolution-spontanee"
@@ -19,6 +19,7 @@ export function EvolutionSpontaneePilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/evolution-spontanee/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

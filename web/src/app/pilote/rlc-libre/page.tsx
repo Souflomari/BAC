@@ -16,6 +16,7 @@ import { LienEvitement } from "@/components/ui/LienEvitement";
 import { RlcLibrePilote } from "@/components/pilote/RlcLibrePilote";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
+import { premiereEtape } from "@/lib/premiere-etape";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ export default function PiloteRlcLibrePage() {
         epreuves={manifesteEpreuves()}
       />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        <RlcLibrePilote />
+        <RlcLibrePilote premiere={premiereEtape("rlc-libre")} />
       </main>
     </div>
   );

@@ -7,10 +7,10 @@
  * `variable-aleatoire-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./variable-aleatoire-moteur";
 
-export function VariableAleatoirePilote() {
+export function VariableAleatoirePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="variable-aleatoire"
@@ -19,6 +19,7 @@ export function VariableAleatoirePilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/variable-aleatoire/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

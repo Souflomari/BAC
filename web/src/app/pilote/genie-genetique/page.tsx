@@ -15,6 +15,7 @@ import { LienEvitement } from "@/components/ui/LienEvitement";
 import { GenieGenetiquePilote } from "@/components/pilote/GenieGenetiquePilote";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
+import { premiereEtape } from "@/lib/premiere-etape";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function PiloteGenieGenetiquePage() {
         epreuves={manifesteEpreuves()}
       />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        <GenieGenetiquePilote />
+        <GenieGenetiquePilote premiere={premiereEtape("genie-genetique")} />
       </main>
     </div>
   );

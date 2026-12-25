@@ -10,6 +10,7 @@ import { LienEvitement } from "@/components/ui/LienEvitement";
 import { CinetiquePilote } from "@/components/pilote/CinetiquePilote";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
+import { premiereEtape } from "@/lib/premiere-etape";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default function PiloteCinetiquePage() {
         epreuves={manifesteEpreuves()}
       />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        <CinetiquePilote />
+        <CinetiquePilote premiere={premiereEtape("cinetique")} />
       </main>
     </div>
   );

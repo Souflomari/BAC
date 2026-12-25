@@ -8,10 +8,10 @@
  * les fiches de mots dans `genie-genetique-mots.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./genie-genetique-moteur";
 
-export function GenieGenetiquePilote() {
+export function GenieGenetiquePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="genie-genetique"
@@ -20,6 +20,7 @@ export function GenieGenetiquePilote() {
       filieres="SVT"
       exercices="/pilote/genie-genetique/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

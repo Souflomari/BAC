@@ -7,10 +7,10 @@
  * `suites-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./suites-moteur";
 
-export function SuitesPilote() {
+export function SuitesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="suites"
@@ -19,6 +19,7 @@ export function SuitesPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/suites/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

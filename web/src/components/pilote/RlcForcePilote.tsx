@@ -7,10 +7,10 @@
  * calculs : `rlc-force-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./rlc-force-moteur";
 
-export function RlcForcePilote() {
+export function RlcForcePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="rlc-force"
@@ -19,6 +19,7 @@ export function RlcForcePilote() {
       filieres="SM"
       exercices="/pilote/rlc-force/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

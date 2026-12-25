@@ -6,10 +6,10 @@
  * et calculs : `oscillateur-elastique-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./oscillateur-elastique-moteur";
 
-export function OscillateurElastiquePilote() {
+export function OscillateurElastiquePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="oscillateur-elastique"
@@ -18,6 +18,7 @@ export function OscillateurElastiquePilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/oscillateur-elastique/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

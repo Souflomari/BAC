@@ -8,10 +8,10 @@
  * les fiches de mots dans `expression-genetique-mots.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./expression-genetique-moteur";
 
-export function ExpressionGenetiquePilote() {
+export function ExpressionGenetiquePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="expression-genetique"
@@ -20,6 +20,7 @@ export function ExpressionGenetiquePilote() {
       filieres="SVT · PC"
       exercices="/pilote/expression-genetique/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

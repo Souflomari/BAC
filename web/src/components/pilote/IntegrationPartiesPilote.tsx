@@ -7,10 +7,10 @@
  * nombres : `integration-parties-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./integration-parties-moteur";
 
-export function IntegrationPartiesPilote() {
+export function IntegrationPartiesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="integration-parties"
@@ -19,6 +19,7 @@ export function IntegrationPartiesPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/integration-parties/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

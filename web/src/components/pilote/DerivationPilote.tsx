@@ -7,10 +7,10 @@
  * nombres : `derivation-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./derivation-moteur";
 
-export function DerivationPilote() {
+export function DerivationPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="derivation"
@@ -19,6 +19,7 @@ export function DerivationPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/derivation/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre · Espace, tenu, pour les gestes"
       pourquoi={
         <>

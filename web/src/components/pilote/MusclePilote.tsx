@@ -7,10 +7,10 @@
  * `muscle-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./muscle-moteur";
 
-export function MusclePilote() {
+export function MusclePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="muscle"
@@ -19,6 +19,7 @@ export function MusclePilote() {
       filieres="SVT · PC"
       exercices="/pilote/muscle/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

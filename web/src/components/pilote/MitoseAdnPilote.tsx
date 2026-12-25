@@ -7,10 +7,10 @@
  * `mitose-adn-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./mitose-adn-moteur";
 
-export function MitoseAdnPilote() {
+export function MitoseAdnPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="mitose-adn"
@@ -19,6 +19,7 @@ export function MitoseAdnPilote() {
       filieres="SVT · PC"
       exercices="/pilote/mitose-adn/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

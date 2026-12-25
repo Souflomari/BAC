@@ -8,10 +8,10 @@
  * `complexes-3-outils.js`, corps de calcul exact : `complexes-2-corps.js` et `complexes-3-corps.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./complexes-3-moteur";
 
-export function Complexes3Pilote() {
+export function Complexes3Pilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="complexes-3"
@@ -20,6 +20,7 @@ export function Complexes3Pilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/complexes-3/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

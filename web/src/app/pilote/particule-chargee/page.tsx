@@ -10,6 +10,7 @@ import { LienEvitement } from "@/components/ui/LienEvitement";
 import { ParticuleChargeePilote } from "@/components/pilote/ParticuleChargeePilote";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
+import { premiereEtape } from "@/lib/premiere-etape";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default function PiloteParticuleChargeePage() {
         epreuves={manifesteEpreuves()}
       />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        <ParticuleChargeePilote />
+        <ParticuleChargeePilote premiere={premiereEtape("particule-chargee")} />
       </main>
     </div>
   );

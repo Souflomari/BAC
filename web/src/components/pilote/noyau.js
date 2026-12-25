@@ -359,7 +359,7 @@ function renderPanel(st){
   if(st.ctl)h+=CTL[st.ctl].html(st);
   if(!st.pari)h+='<div class="fb" id="fb"></div>';
   h+='<div class="mot-zone" id="motz"></div>';
-  const body=$('#body');body.innerHTML=h;body.classList.remove('in');void body.offsetWidth;body.classList.add('in');
+  const body=$('#body');body.classList.toggle('deja-lu',st.id===0&&!body.classList.contains('in')&&!!body.querySelector('.say'));body.innerHTML=h;body.classList.remove('in');void body.offsetWidth;body.classList.add('in');
   // une étape faite seulement de texte se centre dans la hauteur du panneau (pilote.css)
   $('#script').classList.toggle('texte-seul',!(st.pari||st.deriv||st.ctl||st.tex||st.html));
   $('#script').classList.toggle('calcul',!!(st.deriv&&st.deriv.length>=4));

@@ -7,10 +7,10 @@
  * `ln-fonction-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./ln-fonction-moteur";
 
-export function LnFonctionPilote() {
+export function LnFonctionPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="ln-fonction"
@@ -19,6 +19,7 @@ export function LnFonctionPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/ln-fonction/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

@@ -7,10 +7,10 @@
  * `meiose-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./meiose-moteur";
 
-export function MeiosePilote() {
+export function MeiosePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="meiose"
@@ -19,6 +19,7 @@ export function MeiosePilote() {
       filieres="SVT · PC · SM-A"
       exercices="/pilote/meiose/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

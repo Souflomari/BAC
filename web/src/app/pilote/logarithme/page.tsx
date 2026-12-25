@@ -15,6 +15,7 @@ import { LienEvitement } from "@/components/ui/LienEvitement";
 import { LogarithmePilote } from "@/components/pilote/LogarithmePilote";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
+import { premiereEtape } from "@/lib/premiere-etape";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export default function PiloteLogarithmePage() {
         epreuves={manifesteEpreuves()}
       />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        <LogarithmePilote />
+        <LogarithmePilote premiere={premiereEtape("logarithme")} />
       </main>
     </div>
   );

@@ -7,10 +7,10 @@
  * `complexes-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./complexes-moteur";
 
-export function ComplexesPilote() {
+export function ComplexesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="complexes"
@@ -19,6 +19,7 @@ export function ComplexesPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/complexes/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

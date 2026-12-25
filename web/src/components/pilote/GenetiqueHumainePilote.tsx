@@ -7,10 +7,10 @@
  * nombres : `genetique-humaine-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./genetique-humaine-moteur";
 
-export function GenetiqueHumainePilote() {
+export function GenetiqueHumainePilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="genetique-humaine"
@@ -19,6 +19,7 @@ export function GenetiqueHumainePilote() {
       filieres="SVT · SM-A"
       exercices="/pilote/genetique-humaine/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

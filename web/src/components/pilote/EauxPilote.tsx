@@ -7,10 +7,10 @@
  * `eaux-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./eaux-moteur";
 
-export function EauxPilote() {
+export function EauxPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="eaux"
@@ -19,6 +19,7 @@ export function EauxPilote() {
       filieres="Sciences Physiques"
       exercices="/pilote/eaux/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

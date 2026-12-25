@@ -6,10 +6,10 @@
  * et calculs : `mouvement-plan-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./mouvement-plan-moteur";
 
-export function MouvementPlanPilote() {
+export function MouvementPlanPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="mouvement-plan"
@@ -18,6 +18,7 @@ export function MouvementPlanPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/mouvement-plan/exercices"
       monter={monterPilote}
+      premiere={premiere}
       touches="← → pour avancer · 1 2 3 pour répondre"
       pourquoi={
         <>

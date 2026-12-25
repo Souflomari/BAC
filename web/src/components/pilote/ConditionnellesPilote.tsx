@@ -7,10 +7,10 @@
  * `conditionnelles-outils.js`), sur `noyau.js`.
  */
 
-import { PiloteCoquille } from "./PiloteCoquille";
+import { PiloteCoquille, type PremiereEtape } from "./PiloteCoquille";
 import { monterPilote } from "./conditionnelles-moteur";
 
-export function ConditionnellesPilote() {
+export function ConditionnellesPilote({ premiere }: { premiere?: PremiereEtape }) {
   return (
     <PiloteCoquille
       nom="conditionnelles"
@@ -19,6 +19,7 @@ export function ConditionnellesPilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/conditionnelles/exercices"
       monter={monterPilote}
+      premiere={premiere}
       pourquoi={
         <>
           <li>

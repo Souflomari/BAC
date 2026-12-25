@@ -37,7 +37,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   (0 clé fausse sur 153 tirées au sort). Corrigé le jour même : les étapes et les résultats des corrigés d'épreuves (1 132 questions)
   s'affichent, avec un lien vers les chapitres cités ; les comptes sont fermés dans le code (`COMPTES_OUVERTS`, `lib/auth/mode.ts`), quel
   que soit le réglage de l'hébergeur ; la fin d'une leçon et l'accueil dépendent du résultat (trop de questions manquées : on les reprend avant les
-  exercices) ; ouvrir les exercices n'efface plus une leçon commencée. Reste : la mise à jour du cadre Next.js et la vitesse d'affichage des leçons.
+  exercices) ; ouvrir les exercices n'efface plus une leçon commencée. La première étape d’une leçon est servie avec la page ([ADR 0057](decisions/0057-ce-que-l-audit-du-25-decembre-a-change.md)) : premier texte à 1,1 s en simulation locale, contre 4,3 s mesurées en ligne avant. Reste : la mise à jour du cadre Next.js.
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
