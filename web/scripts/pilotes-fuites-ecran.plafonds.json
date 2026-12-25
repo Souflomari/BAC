@@ -51,6 +51,7 @@
   "oscillateur-elastique": 0,
   "energie-ressort": 0,
   "rotation": 0,
+  "atome": 0,
   "piles": 0,
   "dechets": 0,
   "denombrement": 0,
