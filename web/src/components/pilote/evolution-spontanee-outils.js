@@ -38,6 +38,12 @@ export const kDeuxCouples = (pkaAcideGauche, pkaAcideDroite) => 10 ** (pkaAcideD
 export const K_SUJET = { s2012: 5e36, s2011: 1e18, s2017: 1e200 };                     // sources 1, 2, 3
 export const BAC12 = { K: K_SUJET.s2012, cCu: 1e-2, cZn: 1e-2, V: 200, bareme: 0.5 };
 export const BAC17 = { K: K_SUJET.s2017, cCu: 6.5e-1, cAl: 6.5e-1, bareme: [0.5, 0.5], nCu: 3, nAl: 2 };
+/** 2013 R, chimie, 2e partie, question 2-6 : HCOOH + C2H5OH ; la réponse écrite (`bac-redige`). K ≈ 4 : question 2-5 du sujet */
+export const BAC13 = (() => {
+  const K13 = 4, n1 = 150, n2 = 100, x = 78.5, q = (x * x) / ((n1 - x) * (n2 - x));   // 4,01
+  const a = K13 - 1, b = K13 * (n1 + n2), c = K13 * n1 * n2, r = Math.sqrt(b * b - 4 * a * c);   // 3x² − 1000x + 60000 = 0
+  return { K: K13, n1, n2, x, q, racine: (b - r) / (2 * a), rejetee: (b + r) / (2 * a), bareme: 0.75 };
+})();
 export const BAC11 = { K: K_SUJET.s2011, cNi: 1e-2, cZn: 1e-2, V: 150, bareme: 0.5 };
 
 /* ---------- la réaction de la leçon : CH₃COOH + C₆H₅COO⁻ ⇄ CH₃COO⁻ + C₆H₅COOH ---------- */
