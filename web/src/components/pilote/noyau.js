@@ -424,7 +424,12 @@ function majSuite(){
   const sc=$('#script'),nav=sc&&sc.querySelector('.nav'),b=$('#body');if(!nav||!b)return;
   const fin=b.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(b).paddingBottom)||0);
   sc.classList.toggle('suite',fin>nav.getBoundingClientRect().top+2);
+  if(choixDessous()!==($('#next').dataset.voir==='1'))updateNav();
 }
+// un énoncé du bac peut remplir l'écran : tant qu'aucun choix n'est visible, « Suivant » y mène au lieu de dire « Choisis d'abord »
+function choixDessous(){const st=STEPS[cur];if(!st||!st.pari||resolu(st)||attend(st)||S.ans[st.k]!=null)return false;
+  const o=root.querySelector('.pari .opt'),nav=$('.script > .nav');return !!(o&&nav&&o.getBoundingClientRect().top>nav.getBoundingClientRect().top-30);}
+function voirChoix(){const o=[...root.querySelectorAll('.pari .opt')];voir(o[0],o[o.length-1]);o[0].focus({preventScroll:true});}
 let suiteRaf=0;
 const planSuite=()=>{if(suiteRaf)return;suiteRaf=requestAnimationFrame(()=>{suiteRaf=0;majSuite();});};
 window.addEventListener('scroll',planSuite,{passive:true});window.addEventListener('resize',planSuite);window.addEventListener('resize',()=>ajusteMath(root));window.addEventListener('resize',surTaille);
@@ -548,9 +553,9 @@ function choose(st,j){
 function updateNav(){const st=STEPS[cur],n=$('#next'),bet=!!(st.pari&&!resolu(st)&&!attend(st)),jo=!!(S.jum[st.k]&&S.jum[st.k].a==null),ecrit=!!(st.redige&&!(S.red[st.k]&&S.red[st.k].vu)),need=ecrit||!!(st.need&&!st.need());
   const reste=st.deriv&&lignesVues(st)<st.deriv.length,encore=bet&&S.ans[st.k]!=null;
   // « Suivant » qui se désactive sous le foyer le passe au panneau : la tabulation suivante tombe sur la première option
-  const avait=document.activeElement===n;n.disabled=bet||jo||need;
+  const avait=document.activeElement===n,plus=choixDessous();n.dataset.voir=plus?'1':'';n.disabled=!plus&&(bet||jo||need);
   if(avait&&n.disabled){const b=$('#body');b.tabIndex=-1;b.focus({preventScroll:true});}
-  n.textContent=cur===STEPS.length-1?'Recommencer':encore?'Essaie encore':bet||jo?'Choisis d’abord':ecrit?'Écris d’abord':need?((typeof st.needLabel==='function'?st.needLabel():st.needLabel)||'Fais-le d’abord'):reste?'Ligne suivante ↓':jumelleDue(st)?'Réessayer ↓':aRefaire(st)?(file.i<file.q.length-1?'Question suivante →':file.retour!=null?'Continuer →':'Retour au bilan →'):'Suivant →';
+  n.textContent=cur===STEPS.length-1?'Recommencer':plus?'Voir les choix ↓':encore?'Essaie encore':bet||jo?'Choisis d’abord':ecrit?'Écris d’abord':need?((typeof st.needLabel==='function'?st.needLabel():st.needLabel)||'Fais-le d’abord'):reste?'Ligne suivante ↓':jumelleDue(st)?'Réessayer ↓':aRefaire(st)?(file.i<file.q.length-1?'Question suivante →':file.retour!=null?'Continuer →':'Retour au bilan →'):'Suivant →';
   $('#prev').disabled=cur===0;$('#count').textContent=`étape ${cur+1} / ${STEPS.length}`;const cp=$('#compte');if(cp)cp.textContent=`${cur+1} / ${STEPS.length}`;}
 function ligneSuivante(st){
   const j=lignesVues(st);if(j>=st.deriv.length)return false;
@@ -574,7 +579,10 @@ function finir(st){
   if(enScene===st.k){run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};st.pari.reveal.forEach(f=>Object.assign(sc.p,f.p));sc.render();hooks.frame&&hooks.frame();finScene(st);planDegonfle();return true;}
   if(!root.querySelector('#body .say.later'))return false;run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};sc.render();hooks.frame&&hooks.frame();montrerPhrases(Infinity);S.vu[st.k]=true;planDegonfle();return true;}
 function rejouer(){const st=STEPS[cur];if(!st)return;S.vu[st.k]=false;curScene=null;go(cur);}
-function next(){if($('#next').disabled)return;const st=STEPS[cur];if(finir(st))return;if(st.deriv&&ligneSuivante(st))return;if(jumelleDue(st)){ouvrirJumelle(st);return;}if(st.redige)noterRedige(st);if(aRefaire(st)){suiteRefaire();return;}if(aRevenir(st))return;if(cur===STEPS.length-1){journal({type:'lecon_fin',notion:NOM,etapes:STEPS.length});reset();go(0);}else go(cur+1);}
+function next(){if($('#next').disabled)return;
+  // le bouton « Voir les choix » peut être en retard d'une image sur le défilement : il ne quitte jamais la question
+  if($('#next').dataset.voir==='1'){voirChoix();updateNav();return;}
+  const st=STEPS[cur];if(finir(st))return;if(st.deriv&&ligneSuivante(st))return;if(jumelleDue(st)){ouvrirJumelle(st);return;}if(st.redige)noterRedige(st);if(aRefaire(st)){suiteRefaire();return;}if(aRevenir(st))return;if(cur===STEPS.length-1){journal({type:'lecon_fin',notion:NOM,etapes:STEPS.length});reset();go(0);}else go(cur+1);}
 
 /* ---------- fiches de mots ---------- */
 function ouvrirMot(btn){

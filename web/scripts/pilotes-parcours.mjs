@@ -479,6 +479,33 @@ for (const nom of PILOTES) {
   }
   await pageMob.close();
 
+  // énoncé plus long que l'écran : « Voir les choix ↓ » amène les choix, et ne quitte jamais une question sans réponse,
+  // même quand le clic arrive juste après un défilement, avant que le bouton se soit remis à jour (25 décembre)
+  const pageLong = await navigateur.newPage({ viewport: { width: 1366, height: 700 }, reducedMotion: "reduce" });
+  await pageLong.goto(`${BASE}/pilote/${nom}`, { waitUntil: "networkidle" });
+  await pageLong.waitForFunction(() => /étape 1 \//.test(document.querySelector("#count")?.textContent || ""));
+  const questions = await pageLong.evaluate(() => document.querySelector("[data-pilote]").__lecon.STEPS.filter((s) => s.pari).map((s) => s.cle));
+  for (const cle of questions) {
+    const r = await pageLong.evaluate(async (c) => {
+      const image = () => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)));
+      location.hash = c;
+      await new Promise((f) => setTimeout(f, 60));
+      await image();
+      const n = document.querySelector("#next"), etape = () => document.querySelector("#count").textContent;
+      if (!/^Voir les choix/.test(n.textContent)) return null;
+      const avant = etape(), sc = document.querySelector("#script");
+      sc.scrollTop = sc.scrollHeight;
+      n.click();
+      await image();
+      const nav = document.querySelector(".script > .nav").getBoundingClientRect().top;
+      const o = document.querySelector("#body .opt");
+      return { quitte: etape() !== avant, visible: !!o && o.getBoundingClientRect().top < nav - 20, texte: n.textContent };
+    }, cle);
+    if (r?.quitte) defauts.push(`${nom} (${cle}, 1366×700) : « Voir les choix » quitte la question sans réponse`);
+    else if (r && !r.visible) defauts.push(`${nom} (${cle}, 1366×700) : « Voir les choix » n'amène aucun choix à l'écran`);
+  }
+  await pageLong.close();
+
   // mouvement réel (G-01-004) : un clic sur « Suivant » pendant une animation avec phrases cachées
   // doit terminer l'étape au lieu de la quitter, et un bouton « Rejouer » doit exister
   const pageReel = await navigateur.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: "no-preference" });

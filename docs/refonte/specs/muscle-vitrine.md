@@ -14,12 +14,12 @@ mouvement, du muscle jusqu'à la molécule qui tire.
 L'énigme actuelle est bonne et reste : sans ATP, un muscle devient-il mou ou raide ? On la fait d'abord sentir à l'élève.
 
 1. **Dans sa main** : « Serre le poing. Maintenant, ouvre-le. Pour lequel des deux ton muscle a-t-il besoin d'ATP ? » Options : *serrer* ;
-   *ouvrir* ; *les deux* ; *aucun des deux*. Un pari, sans réponse donnée : la leçon y revient (§ 6). Aucun effort long n'est demandé à l'élève, et le
+   *ouvrir* ; *les deux* ; *aucun des deux*. Un pari, sans réponse donnée : la leçon y revient (partie 5). Aucun effort long n'est demandé à l'élève, et le
    geste est facultatif.
 2. **Prédire** : `rigidite`, inchangée (mou, raide, ou comme avant). La révélation dit seulement le fait ; le pourquoi attend.
 
-Attention au piège du texte : « ouvrir » met aussi en jeu d'autres muscles. La réponse, au § 6, parle du relâchement **du muscle qui serrait** : l'ATP
-décroche les têtes de myosine, et le retour du Ca²⁺ dans le réticulum en consomme aussi.
+Attention au piège du texte : « ouvrir » met aussi en jeu d'autres muscles. La réponse, en partie 5, parle du relâchement **du muscle qui serrait** :
+l'ATP décroche les têtes de myosine (voir § 6 pour ce que la leçon ne dit pas).
 
 ## 3. Les trois gestes
 
@@ -68,8 +68,9 @@ Le sommet est la partie 5 : l'élève a déjà fabriqué la rigidité de ses mai
 
 ## 6. À vérifier avant d'écrire
 
-- Le Ca²⁺ retourne dans le réticulum par une pompe qui consomme de l'ATP : le dire seulement si un manuel ou un corrigé marocain le dit ; sinon,
-  s'en tenir au décrochage des têtes, et la question du poing garde *les deux* comme réponse (la tête se réarme pour tirer, se décroche pour lâcher).
+- **Tranché le 25 décembre : la leçon ne parle pas d'une pompe à Ca²⁺ qui consomme de l'ATP.** Aucune source marocaine lue ne le dit. Les sujets
+  disent le retour des ions Ca²⁺ vers le réticulum (SVT 2024 R filière PC, SVT 2020 N, corrigé) et la fixation de l'ATP sur les têtes de myosine
+  (2024 R). La question du poing garde *les deux* comme réponse : la tête se réarme pour tirer, se décroche pour lâcher.
 - Le modèle de `tension` est un choix de dessin, sans unité : la leçon le dit (« allure »), et aucune fréquence en hertz n'est affichée.
 - Un appui au doigt a une cadence maximale : vérifier sur téléphone que le deuxième défi est faisable, sinon ralentir le papier, pas le modèle.
 - La carte métier : une source marocaine ouverte et lue (kinésithérapie, médecine du sport, recherche). À défaut, seulement ce qui est sourcé.

@@ -416,15 +416,31 @@ const SCENARIOS = {
     const perdus = avant.fichiers.filter(([u]) => !apres.fichiers.some(([v]) => v === u));
     verifier(avant.fichiers.length > avant.requis && !perdus.length && !!apres.precedents, `une réponse tardive de la même construction a appauvri la copie (${perdus.length} fichiers perdus)`);
 
-    // « Effacer mes données » pendant qu'une réponse se fait attendre : la page ne revient pas.
-    net.lenteur = 8500;
-    await page.goto(net.base + LECON, { waitUntil: "load" });
-    const reste = await page.evaluate(async () => {
-      await new Promise((ok) => { const c = new MessageChannel(); c.port1.onmessage = ok; navigator.serviceWorker.controller.postMessage({ type: "effacer" }, [c.port2]); });
-      await new Promise((ok) => setTimeout(ok, 1000)); // avant le signal de la page affichée, qui, lui, garderait à bon droit
-      return (await caches.keys()).filter((n) => n.startsWith("bac-hl-")).length;
+    // « Effacer mes données » pendant qu'une réponse se fait attendre : la page ne revient pas, ni par la réponse tardive, ni par
+    // une demande de garder partie juste avant. Le signal que la page envoie d'elle-même 1,5 s après son chargement, lui, garderait
+    // à bon droit : on le retient, au lieu de le prendre de vitesse (une machine chargée perdait la course, CI du 25 décembre).
+    // On compte ce qui est gardé, pas les caches : une demande de fichier rouvre un cache vide.
+    await contexte.addInitScript(() => {
+      const envoyer = ServiceWorker.prototype.postMessage;
+      window.__envoyer = (m, t) => envoyer.call(navigator.serviceWorker.controller, m, t);
+      ServiceWorker.prototype.postMessage = function (m, t) { if (m?.type !== "garder") envoyer.call(this, m, t); };
     });
-    verifier(reste === 0, "une réponse tardive fait revenir une page effacée");
+    net.lenteur = 10000;
+    await page.goto(net.base + LECON, { waitUntil: "load" });
+    const { avantEffacer, reste } = await page.evaluate(async (chemin) => {
+      const compter = async () => {
+        let n = 0;
+        for (const nom of await caches.keys()) if (nom.startsWith("bac-hl-")) n += (await (await caches.open(nom)).keys()).length;
+        return n;
+      };
+      const avantEffacer = await compter();
+      window.__envoyer({ type: "garder", chemin, construction: "", fichiers: [], economie: false }, []);
+      await new Promise((ok) => { const c = new MessageChannel(); c.port1.onmessage = ok; window.__envoyer({ type: "effacer" }, [c.port2]); });
+      await new Promise((ok) => setTimeout(ok, 8000));
+      return { avantEffacer, reste: await compter() };
+    }, LECON);
+    verifier(avantEffacer > 0, "rien n'était gardé avant l'effacement : le contrôle ne mesure plus rien");
+    verifier(reste === 0, `une réponse tardive fait revenir une page effacée (${reste} entrées)`);
   },
 
   /** Le réseau coupe au milieu du HTML : la copie entière, pas une page tronquée. */
