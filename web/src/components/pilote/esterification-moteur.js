@@ -185,7 +185,7 @@ const CTL = {
   },
 };
 
-/* un bouton « passer » : seulement quand les deux questions d'entrée sont réussies du premier coup */
+/* un bouton « passer » : seulement quand les deux questions d'entrée sont justes dès le premier essai */
 const saut = () => ({ premier: true, get html() { return ctx.juste('sav-acide') && ctx.juste('sav-critere') ? '<button type="button" class="ctl-btn alt saut" data-aller="groupes">Je le sais : passer à la suite →</button>' : '<p class="small">La suite reprend tout cela sur la réaction de l’estérification.</p>'; } });
 
 const STEPS = [
@@ -361,9 +361,9 @@ const STEPS = [
     { tex: tx`3x^{2}-12x+8=0`, alt: '3x² − 12x + 8 = 0', r: 'On développe et on rassemble.' },
     { tex: tx`x\approx 0{,}85\quad\text{ou}\quad x\approx 3{,}15`, alt: 'x ≈ 0,85 ou x ≈ 3,15', r: 'Les deux racines.' }],
   verifie: { reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
-    [`${fr(X_EXCES, 2)} mol : x ne dépasse pas 1,00`, true, 'Oui : il n’y a que 1,00 mol d’acide, l’avancement ne peut pas aller au-delà.'],
-    [`${fr(X_EXCES_2, 2)} mol : la plus grande`, false, `Avec ${fr(X_EXCES_2, 2)} mol, l’acide tomberait sous zéro : c’est impossible.`, 'Calcule ce qui resterait d’acide avec chaque valeur.'],
-    ['les deux : elles vérifient l’équation', false, 'Une solution de l’équation n’a de sens que si toutes les quantités restent positives.', 'Toute racine de l’équation donne-t-elle des quantités positives ?']]),
+    [`${fr(X_EXCES, 2)} mol seulement`, true, 'Oui : il n’y a que 1,00 mol d’acide, l’avancement ne peut pas aller au-delà.'],
+    [`${fr(X_EXCES_2, 2)} mol seulement`, false, `Avec ${fr(X_EXCES_2, 2)} mol, l’acide tomberait sous zéro : c’est impossible.`, 'Calcule ce qui resterait d’acide avec chaque valeur.'],
+    [`${fr(X_EXCES, 2)} mol comme ${fr(X_EXCES_2, 2)} mol`, false, 'Une solution de l’équation n’a de sens que si toutes les quantités restent positives.', 'Toute racine de l’équation donne-t-elle des quantités positives ?']]),
     apres: { html: `<p class="small">Le palier passe à ${fr(X_EXCES, 2)} mol : c’est le même état que celui qu’on atteint après avoir ajouté l’alcool à l’équilibre.</p>` } } },
 { cle: 'rendement', beat: 5, scene: 'carte', set: ct('rdt'), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'le rendement sur le réactif limitant',
   text: ['Le [[rendement]] <i>r</i> est la quantité d’ester obtenue, divisée par celle qu’on aurait si la réaction était totale.', `Ici : ${n1} mol d’acide, ${fr(B_EXCES, 2)} mol d’alcool, ${fr(X_EXCES, 2)} mol d’ester. Calcule <i>r</i>.`] },

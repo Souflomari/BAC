@@ -58,7 +58,7 @@ export const ESTERIFICATION: CatalogueLecon = {
     chauffer: { capacites: CATA, juste: 0, options: [{ t: "on arrive plus tôt au même palie", e: "aucune" }, { t: "on arrive plus tôt, et plus haut", e: "eh.chauf" }, { t: "on arrive en même temps, mais pl", e: "eh.chauf" }] },
     "exces-pari": { capacites: [], juste: null, options: [{ t: "toujours 0,67 mol d’ester", e: "aucune" }, { t: "entre 0,67 et 1,00 mol d’ester", e: "aucune" }, { t: "1,33 mol d’ester, soit le double", e: "aucune" }] },
     "exces-qr": { capacites: DEPL, juste: 0, options: [{ t: "Qr = 1,0", e: "aucune" }, { t: "Qr = 4,0", e: "eh.kq" }, { t: "Qr = 1,3", e: "eh.reste" }] },
-    "exces-calcul": { capacites: COMPO, juste: 0, options: [{ t: "0,85 mol : x ne dépasse pas 1,00", e: "aucune" }, { t: "3,15 mol : la plus grande", e: "eh.racine" }, { t: "les deux : elles vérifient l’équ", e: "eh.racine" }] },
+    "exces-calcul": { capacites: COMPO, juste: 0, options: [{ t: "0,85 mol seulement", e: "aucune" }, { t: "3,15 mol seulement", e: "eh.racine" }, { t: "0,85 mol comme 3,15 mol", e: "eh.racine" }] },
     "copie-k": { capacites: K, juste: 2, options: [{ t: "La ligne 1", e: "aucune" }, { t: "La ligne 2", e: "aucune" }, { t: "La ligne 3", e: "aucune" }] },
     "eau-pari": { capacites: [], juste: null, options: [{ t: "s’arrête encore à 0,67 mol", e: "aucune" }, { t: "dépasse 0,67 mol et monte vers 1", e: "aucune" }, { t: "baisse, puisqu’on retire un prod", e: "aucune" }] },
     "plus-vite-plus-loin": { capacites: DEPL, juste: 0, options: [{ t: "chauffer et ajouter de l’acide s", e: "aucune" }, { t: "doubler la quantité d’alcool au", e: "eh.cinth" }, { t: "retirer l’eau à mesure qu’elle s", e: "eh.cinth" }] },
