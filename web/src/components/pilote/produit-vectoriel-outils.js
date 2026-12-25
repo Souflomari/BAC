@@ -44,6 +44,8 @@ export const TROIS = { A: [1, 0, 0], B: [0, 2, 0], C: [0, 0, 2] };
 export const R17 = { O: [1, 1, 1], R: 2, A: [1, -2, 2], u: [0, 1, -1] };
 /* SExp 2022 N, exercice 1 : Ω, A, C et D ont tous y = 1 */
 export const N22 = { A: [0, 1, 1], B: [1, 2, 0], C: [-1, 1, 2], O: [1, 1, 2], R2: 2, D: [0, 1, 3] };
+/* SExp 2019 N, exercice 1 */
+export const N19 = { A: [1, -1, -1], B: [0, -2, 1], C: [1, -2, 0] };
 /* SExp 2023 N, exercice 1 */
 export const N23 = { A: [0, 1, 4], B: [2, 1, 2], C: [2, 5, 0], O: [3, 4, 4], D: [1, 3, 2], k: [-6, -8, -8, 32], S: sphereDe(-6, -8, -8, 32) };
 export const N23P = planTrois(N23.A, N23.B, N23.C);
