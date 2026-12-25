@@ -118,6 +118,9 @@ export const T95 = (T_I * Math.log(20)) / Math.LN2;
 export const M_I = 131, MASSE_I = 1.0e-6;
 export const N0_I = (MASSE_I / M_I) * NA, A0_SAISIE = LAM_I * N0_I;
 
+/** une date de la foule, arrondie comme on la lit : à la dizaine sous 1 000 ans, à la centaine ensuite */
+export const arrondi = (t) => (t < 1000 ? Math.round(t / 10) * 10 : Math.round(t / 100) * 100);
+
 /* ---------- le hasard, tiré une fois par visite ---------- */
 export function mulberry32(a) {
   return function () {
@@ -141,6 +144,12 @@ export function formeTrace(v) {
   let bas = 1, remonte = 0;
   for (const x of v) { remonte = Math.max(remonte, x - bas); bas = Math.min(bas, x); }
   if (remonte > 0.08) return "remonte";
+  // des marches dessinées : au moins trois plats séparés par des chutes (un départ lent et une fin calme n'en font que deux)
+  let plats = 0, long = 0, haut = 2;
+  for (let i = 0; i < n; i++) {
+    if (v[i] - v[i + 1] < 0.006 && v[i] > 0.04) { if (++long === 3 && haut - v[i] > 0.06) { plats++; haut = v[i]; } } else long = 0;
+  }
+  if (plats >= 3) return "escalier";
   if (D.every((t) => Math.abs(ec(t)) < 0.09)) return "juste";
   if (a(TMAX) > 0.85) return "aucun";
   if (a(1500) < 0.25) return "rapide";

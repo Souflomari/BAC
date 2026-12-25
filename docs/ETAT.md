@@ -57,7 +57,9 @@ vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le po
 l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055) ; les leçons hors ligne et les essais sur le
 moteur de Safari (ADR 0056). Ensuite : l'énigme avant le contrôle des acquis dans les autres leçons ; la vitrine de maths,
 la dérivation ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer) ; puis celle de
-SVT, sans doute le muscle (le pouce donne les stimulations : une secousse, puis le tétanos). Une à la fois.
+SVT, sans doute le muscle ([idées et sources](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse
+puis le tétanos). Une à la fois. Pour l'ouverture : [le message et ce qu'il faut observer chez les premiers
+élèves](lancement/premiers-eleves.md).
 
 0. **Le site autour des leçons** ([évaluation du 22 décembre](audits/2026-12-22-evaluation-du-site.md)) : les sujets
    d'examen ne bloquent plus. Chaque énoncé de maths et de physique-chimie se lit comme il est imprimé, avec ses figures

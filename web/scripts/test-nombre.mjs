@@ -25,3 +25,8 @@ test("les puissances de dix restent lues", () => {
     ["10^15", 1e15], ["-10^-2", -0.01], ["8e6", 8e6], ["3/4", 0.75], ["−1,5", -1.5], ["1 200", 1200]]) assert.ok(Math.abs(lireNombre(t) - x) <= 1e-12 * Math.abs(x), `« ${t} » est lu ${lireNombre(t)}`);
   for (const t of ["", "abc", "1,2,3", "3/0", "10^"]) assert.ok(Number.isNaN(lireNombre(t)), t);
 });
+
+test("un exposant tapé en petit, ou sans signe de multiplication, est lu", () => {
+  for (const [t, x] of [["4,6 × 10¹⁵", 4.6e15], ["4,6.10⁻³", 4.6e-3], ["10⁶", 1e6], ["4,6 10^15", 4.6e15], ["4,6 10⁻²", 0.046], ["1 200", 1200], ["1 210", 1210]])
+    assert.ok(Math.abs(lireNombre(t) - x) <= 1e-12 * Math.abs(x), `« ${t} » est lu ${lireNombre(t)}`);
+});

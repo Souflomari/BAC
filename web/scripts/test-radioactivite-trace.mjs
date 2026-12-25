@@ -23,6 +23,8 @@ const CAS = [
   ["chute puis palier à 50 %", (u) => 0.5 + 0.5 * Math.exp(-12 * u), ["palier"]],
   ["aucun départ", () => 1, ["aucun"]],
   ["elle remonte", (u) => 1 - 2 * u + 1.6 * u * u, ["remonte"]],
+  ["un escalier de quatre marches", (u) => 1 - 0.22 * Math.floor(u * 4.4), ["escalier"]],
+  ["un escalier de six marches", (u) => 1 - 0.15 * Math.floor(u * 6), ["escalier"]],
   ["nulle dès le premier point", (u) => (u === 0 ? 1 : 0), ["rapide"]],
 ];
 for (const [nom, f, attendu] of CAS)

@@ -249,6 +249,10 @@ const ctx={root,svg,$,E,defs,lerp,clamp,ease,fr,ty,esc,RM,wait,show,mtext,setMT,
   plain:t=>plain(t),
   // « Suivant » relu après un geste de l'élève (étapes à `need`)
   majNav:()=>updateNav(),
+  // un geste de l'élève est fini : `etat()` de la leçon entre dans la mémoire de l'appareil (`retablir(o)` la relit)
+  memoriser:()=>memoriser(),
+  // un texte de geste passe par les mêmes règles que le panneau (fiches de mots comprises)
+  html:h=>motsHTML(tyP(h)),
   // une animation de scène annulée par le prochain changement d'étape
   tween:(sc,target,d)=>tweenTo(sc,target,d,run),
   voir:el=>voir(el)};
@@ -344,7 +348,7 @@ function renderPanel(st){
   if(st.deriv){if(S.lignes[st.k]==null)S.lignes[st.k]=st.pari&&S.ans[st.k]!=null?st.deriv.length:1;h+=derivHTML(st);}
   if(st.html)h+=st.html();
   if(st.id===STEPS.length-1){file=null;h+=refaireHTML();}
-  if(st.pari)h+=pariHTML(st)+`<div class="fb" id="fb"></div><div class="apres" id="apres">${S.ans[st.k]!=null&&resolu(st)?apresHTML(st.pari):''}</div><div id="jumz">${S.jum[st.k]?jumelleHTML(st):''}</div>`;
+  if(st.pari)h+=pariHTML(st)+`<div class="fb" id="fb"></div><div class="apres" id="apres">${S.ans[st.k]!=null&&resolu(st)?apresHTML(st.pari):''}</div><div id="jumz">${S.jum[st.k]&&!aRefaire(st)?jumelleHTML(st):''}</div>`;
   if(st.redige)h+=`<section class="redige" aria-label="Ta réponse écrite">${redigeHTML(st)}</section>`;
   if(st.ctl)h+=CTL[st.ctl].html(st);
   if(!st.pari)h+='<div class="fb" id="fb"></div>';
@@ -358,7 +362,7 @@ function renderPanel(st){
   // juste sous la scène s'il était passé dessous
   if(st.pari){wireOpts(st);if(S.ans[st.k]!=null){const fb=$('#fb');fb.innerHTML=messagePari(st,S.ans[st.k]);fb.classList.toggle('du-premier-coup',!!(st.pari.opts[S.ans[st.k]].ok&&S.first[st.k]===S.ans[st.k]));}}
   if(st.redige)brancherRedige(st);
-  if(S.jum[st.k])brancherJumelle(st);
+  if(S.jum[st.k]&&!aRefaire(st))brancherJumelle(st);
   if(st.ctl)CTL[st.ctl].init(st);
   const rf=body.querySelector('.refaire-go');if(rf)rf.addEventListener('click',lancerRefaire);
   renderMath(body);rangerOptions();updateNav();placerScene();planSuite();
@@ -397,11 +401,12 @@ function rangerOptions(){
 // Amène du texte nouveau dans la vue : entre le haut visible du panneau (le bas de la scène collée au
 // téléphone) et la barre « Retour / Suivant ». De `el` à la fin de `fin` s'ils tiennent ; sinon le début
 // d'abord, et le fondu du bas dit qu'il reste du texte. Défilement doux, immédiat si mouvement réduit.
+function fenetre(){const sc=$('#script'),nav=sc.querySelector('.nav');
+  return [TEL.matches?$('.stage-wrap').getBoundingClientRect().bottom+12:sc.getBoundingClientRect().top+28,(nav?nav.getBoundingClientRect().top:innerHeight)-12];}
 function voir(el,fin){
   if(!el||!el.getBoundingClientRect)return;
   const sc=$('#script'),nav=sc&&sc.querySelector('.nav'),tel=TEL.matches;
-  const haut=tel?$('.stage-wrap').getBoundingClientRect().bottom+12:sc.getBoundingClientRect().top+28;
-  const bas=(nav?nav.getBoundingClientRect().top:innerHeight)-12;
+  const [haut,bas]=fenetre();
   const a=el.getBoundingClientRect(),z=(fin||el).getBoundingClientRect();
   let d=0;
   if(z.bottom>bas)d=z.bottom-bas;
@@ -460,13 +465,13 @@ const pts=x=>fr(x,x*4%1?3:x*2%1?2:x%1?1:0);
 function redigeHTML(st){const R=st.redige,e=S.red[st.k];
   if(!e||!e.vu)return `<div class="pari-k"><span>Sur ta feuille</span><span class="pari-essai">${pts(R.sur)} point${R.sur>=2?'s':''}</span></div><p>${motsHTML(tyP(R.consigne||'Prends une feuille et rédige ta réponse comme au bac. Ensuite, on compare.'))}</p>${(R.indices||[]).slice(0,(e&&e.ind)||0).map(x=>`<p class="redige-ind">${motsHTML(tyP(x))}</p>`).join('')}<div class="redige-act"><button type="button" class="ctl-btn redige-go">J’ai écrit ma réponse</button>${(R.indices||[]).length>((e&&e.ind)||0)?'<button type="button" class="autrement redige-aide">Un coup de pouce</button>':''}</div>`;
   const tot=R.lignes.reduce((n,l,i)=>n+(e.c[i]?l.p:0),0);
-  return `<div class="pari-k"><span>Coche ce que tu as vraiment écrit</span></div><ul class="redige-l">${R.lignes.map((l,i)=>`<li><label><input type="checkbox" data-i="${i}"${e.c[i]?' checked':''}><span>${motsHTML(tyP(l.t))}</span><b>${pts(l.p)}</b></label></li>`).join('')}</ul><p class="redige-tot" aria-live="polite">${totalRedige(R,tot)}</p>${R.note?`<p class="small">${tyP(R.note)}</p>`:''}`;}
+  return `<div class="pari-k"><span>Coche ce que tu as vraiment écrit</span></div><ul class="redige-l">${R.lignes.map((l,i)=>`<li><label><input type="checkbox" data-i="${i}"${e.c[i]?' checked':''}><span>${motsHTML(tyP(l.t))}</span><b>${pts(l.p)}</b></label></li>`).join('')}</ul><p class="redige-tot" aria-live="polite">${e.touche?totalRedige(R,tot):''}</p>${R.note?`<p class="small">${tyP(R.note)}</p>`:''}`;}
 function totalRedige(R,tot){return `<b>${pts(tot)} sur ${pts(R.sur)}.</b> ${tot>=R.sur-1e-9?'C’est une copie complète.':tot===0?'Regarde ce que le correcteur attend, puis réécris-le sans regarder.':'Les lignes non cochées sont celles à réécrire, sans regarder.'}`;}
 function brancherRedige(st){const z=root.querySelector('.redige'),R=st.redige,e=S.red[st.k]||(S.red[st.k]={vu:false,ind:0,c:R.lignes.map(()=>false)});
   const refaire=()=>{z.innerHTML=redigeHTML(st);renderMath(z);brancherRedige(st);updateNav();placerScene();};
   const go1=z.querySelector('.redige-go');if(go1)go1.addEventListener('click',()=>{e.vu=true;memoriser();refaire();voir(z);const c=z.querySelector('input');c&&c.focus({preventScroll:true});});
   const aide=z.querySelector('.redige-aide');if(aide)aide.addEventListener('click',()=>{e.ind++;refaire();voir(z);});
-  z.querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{e.c[+c.dataset.i]=c.checked;memoriser();z.querySelector('.redige-tot').innerHTML=totalRedige(R,R.lignes.reduce((n,l,i)=>n+(e.c[i]?l.p:0),0));}));}
+  z.querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{e.c[+c.dataset.i]=c.checked;e.touche=true;memoriser();z.querySelector('.redige-tot').innerHTML=totalRedige(R,R.lignes.reduce((n,l,i)=>n+(e.c[i]?l.p:0),0));}));}
 function noterRedige(st){const e=S.red[st.k];if(!e||!e.vu||e.note)return;e.note=true;journal({type:'lecon_redaction',notion:NOM,cle:st.k,sur:st.redige.sur,lignes:e.c.map(Boolean)});}
 // un sujet s'écrit en texte simple dans le moteur (« Q_r,i », « t_{1/2} », « e^{ax} ») : ses indices et ses exposants
 function indices(t){return String(t).split(/(<[^>]+>)/).map((m,i)=>i%2?m:m
@@ -482,7 +487,11 @@ function refaireHTML(){const R=ratees();if(!R.length)return '';
 // seulement quand l'élève a atteint cette étape
 function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&enScene!==st.k&&(!P.tranche||loin>=parCle[P.tranche].id);}
 // le texte de conclusion d'une question ou d'un pari (`apres`), sous le retour
-function montrerApres(st){if(!st.pari.apres)return voir($('#fb'));const ap=$('#apres');ap.innerHTML=apresHTML(st.pari);renderMath(ap);voir($('#fb'),ap);}
+function montrerApres(st){if(!st.pari.apres)return voir($('#fb'));const ap=$('#apres');ap.innerHTML=apresHTML(st.pari);renderMath(ap);voirFormule($('#fb'),ap);}
+// si tout ne tient pas, la formule qui conclut passe avant le commentaire qui la suit, et avant le début du retour
+function voirFormule(fb,ap){const F=[...ap.querySelectorAll('.formula')].pop();if(!F)return voir(fb,ap);
+  const [haut,bas]=fenetre(),tient=(a,z)=>z.getBoundingClientRect().bottom-a.getBoundingClientRect().top<=bas-haut;
+  if(tient(fb,ap))voir(fb,ap);else if(tient(fb,F))voir(fb,F);else voir(F);}
 // l'expérience d'un pari est finie, ou passée : la marque et la conclusion paraissent (les options sont inertes, le focus est ailleurs)
 function finScene(st){if(enScene!==st.k)return;enScene=null;root.querySelector('.pari').outerHTML=pariHTML(st);wireOpts(st);renderMath(root.querySelector('.pari'));rangerOptions();montrerApres(st);}
 function pariHTML(st){const P=st.pari,a=S.ans[st.k],q=isQuiz(P),ess=S.essais[st.k]||[],fini=resolu(st);
@@ -528,7 +537,7 @@ function choose(st,j){
 function updateNav(){const st=STEPS[cur],n=$('#next'),bet=!!(st.pari&&!resolu(st)&&!attend(st)),jo=!!(S.jum[st.k]&&S.jum[st.k].a==null),ecrit=!!(st.redige&&!(S.red[st.k]&&S.red[st.k].vu)),need=ecrit||!!(st.need&&!st.need());
   const reste=st.deriv&&lignesVues(st)<st.deriv.length,encore=bet&&S.ans[st.k]!=null;
   n.disabled=bet||jo||need;
-  n.textContent=cur===STEPS.length-1?'Recommencer':encore?'Essaie encore':bet||jo?'Choisis d’abord':ecrit?'Écris d’abord':need?(st.needLabel||'Fais-le d’abord'):reste?'Ligne suivante ↓':jumelleDue(st)?'Réessayer ↓':aRefaire(st)?(file.i<file.q.length-1?'Question suivante →':file.retour!=null?'Continuer →':'Retour au bilan →'):'Suivant →';
+  n.textContent=cur===STEPS.length-1?'Recommencer':encore?'Essaie encore':bet||jo?'Choisis d’abord':ecrit?'Écris d’abord':need?((typeof st.needLabel==='function'?st.needLabel():st.needLabel)||'Fais-le d’abord'):reste?'Ligne suivante ↓':jumelleDue(st)?'Réessayer ↓':aRefaire(st)?(file.i<file.q.length-1?'Question suivante →':file.retour!=null?'Continuer →':'Retour au bilan →'):'Suivant →';
   $('#prev').disabled=cur===0;$('#count').textContent=`étape ${cur+1} / ${STEPS.length}`;const cp=$('#compte');if(cp)cp.textContent=`${cur+1} / ${STEPS.length}`;}
 function ligneSuivante(st){
   const j=lignesVues(st);if(j>=st.deriv.length)return false;
@@ -537,7 +546,10 @@ function ligneSuivante(st){
   const li=root.querySelector(`.deriv li[data-l="${j}"]`),pq=root.querySelector('.pari.attend');
   if(pq&&!attend(st)){pq.classList.remove('attend');tVue=performance.now();}
   rangerOptions();placerScene();if(li)voir(li,pq&&!attend(st)?pq:null);
-  const x=st.deriv[j];if(x.p){const my=++run;tweenTo(scenes[st.scene],x.p,x.d||700,my).then(()=>{if(my===run)planDegonfle();});}
+  const x=st.deriv[j];if(x.p){const my=++run,sc=scenes[st.scene];
+    // un clic avant la fin du mouvement précédent : la figure va d'abord à l'état des lignes déjà lues
+    sc.p={...sc.p,...st.pre};st.deriv.slice(0,j).forEach(y=>y.p&&Object.assign(sc.p,y.p));sc.render();
+    tweenTo(sc,x.p,x.d||700,my).then(()=>{if(my===run)planDegonfle();});}
   say(plain((x.alt||x.tex)+'. '+(x.r||'')));
   updateNav();return true;
 }
@@ -577,12 +589,12 @@ const CLE_REPRISE=`pilote:${NOM}:reprise`;
 const signature=()=>STEPS.map(st=>st.k).join(',');
 // la même signature en huit caractères (FNV-1a), pour le journal : `condenser()` de lib/apprentissage.ts
 let emp=null;function empreinte(){if(emp)return emp;let h=0x811c9dc5;const s=signature();for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return emp=(h>>>0).toString(16).padStart(8,'0');}
-function memoriser(){try{localStorage.setItem(CLE_REPRISE,JSON.stringify({sig:signature(),cur,ans:S.ans,first:S.first,essais:S.essais,jum:S.jum,red:S.red,repose:S.repose}));}catch{/* stockage refusé : pas de reprise */}}
+function memoriser(){try{localStorage.setItem(CLE_REPRISE,JSON.stringify({sig:signature(),cur,ans:S.ans,first:S.first,essais:S.essais,jum:S.jum,red:S.red,repose:S.repose,lecon:L.etat?L.etat():undefined}));}catch{/* stockage refusé : pas de reprise */}}
 function oublier(){try{localStorage.removeItem(CLE_REPRISE);}catch{/* idem */}}
 function reprise(){try{const m=JSON.parse(localStorage.getItem(CLE_REPRISE)||'null');
   // la dernière étape compte : on retrouve son bilan et ses erreurs à refaire ; « Recommencer » est là pour repartir
   if(!m||m.sig!==signature()||!(m.cur>0)||m.cur>=STEPS.length)return 0;
-  Object.assign(S.ans,m.ans);Object.assign(S.first,m.first);Object.assign(S.essais,m.essais);Object.assign(S.jum,m.jum);Object.assign(S.red,m.red);Object.assign(S.repose,m.repose);loin=STEPS.reduce((n,x)=>S.ans[x.k]!=null?Math.max(n,x.id):n,m.cur);return m.cur;}catch{return 0;}}
+  Object.assign(S.ans,m.ans);Object.assign(S.first,m.first);Object.assign(S.essais,m.essais);Object.assign(S.jum,m.jum);Object.assign(S.red,m.red);Object.assign(S.repose,m.repose);if(m.lecon&&L.retablir)L.retablir(m.lecon);loin=STEPS.reduce((n,x)=>S.ans[x.k]!=null?Math.max(n,x.id):n,m.cur);return m.cur;}catch{return 0;}}
 function updateChrome(st){
   memoriser();
   BEATS.forEach((b,k)=>{const steps=STEPS.filter(s=>s.beat===k),f=steps[0].id,done=clamp((cur-f+1)/steps.length,0,1);beatEls[k].querySelector('b').style.width=(done*100)+'%';beatEls[k].classList.toggle('on',k===st.beat);if(k===st.beat)beatEls[k].setAttribute('aria-current','step');else beatEls[k].removeAttribute('aria-current');});

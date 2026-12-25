@@ -3,7 +3,7 @@
 /**
  * Scènes de « décroissance radioactive » (V4) : l'horloge du
  * carbone 14, le choix du radioélément, la figure du sujet 2022 (iode 131),
- * les trois pièges des copies et ce que l'élève a compris.
+ * les trois pièges des copies.
  */
 import { T14, LIM14, milliards, IRHOUD, T_TRITIUM, T_K40, T_I, A0_I, T95, N0_I, ageC14, fr, ent, sig3, sciF } from "./radioactivite-outils";
 
@@ -22,7 +22,7 @@ scene("horloge", {
     this.cv = E("path", { class: "k-ink nofill", "stroke-width": 3, pathLength: 1000, "stroke-dasharray": "1000 1000" }, g);
     this.st = [1, 2, 3, 4].map((n) => {
       const sg = E("g", {}, g);
-      return { g: sg, h: E("line", { class: "k-dim", "stroke-dasharray": "5 6", "stroke-width": 1.6 }, sg), v: E("line", { class: "k-dim", "stroke-dasharray": "5 6", "stroke-width": 1.6 }, sg), dot: E("circle", { r: 5, class: "s-ink" }, sg), lab: fx(sg, 0, 0, `${n} *t*_{1/2} = ${ent(n * T14)} ans`, "t-lab s-ink") };
+      return { g: sg, h: E("line", { class: "k-dim", "stroke-dasharray": "5 6", "stroke-width": 1.6 }, sg), v: E("line", { class: "k-dim", "stroke-dasharray": "5 6", "stroke-width": 1.6 }, sg), dot: E("circle", { r: 5, class: "s-ink" }, sg), lab: fx(sg, 0, 0, n === 1 ? `*t*_{1/2} = ${ent(T14)} ans` : `${n} *t*_{1/2}`, "t-lab s-ink") };
     });
     // la mesure de l'élève : une ligne rouge (le seul objet rouge avec la bande)
     this.lnG = E("g", {}, g);
@@ -106,7 +106,7 @@ scene("choix", {
 
 /* ---------- au bac : la figure 3 du sujet 2022 (iode 131) ---------- */
 scene("bac", {
-  p: { curve: 1, th: 0, t95: 0 },
+  p: { curve: 1, th: 0, r5: 0, t95: 0 },
   build(g) {
     const X = (t) => 150 + 17.5 * t, Y = (a) => 560 - 80 * a;
     this.ti = titre(g, "Sujet du bac 2022 : l’iode 131", "figure 3 : l’activité *a*(*t*) de la dose injectée");
@@ -118,6 +118,10 @@ scene("bac", {
     E("polyline", { points: `${X(0)},${Y(2)} ${X(T_I)},${Y(2)} ${X(T_I)},${Y(0)}`, class: "k-a nofill", "stroke-width": 2.2, "stroke-dasharray": "7 5" }, this.thG);
     E("circle", { cx: X(T_I), cy: Y(2), r: 6, class: "s-a" }, this.thG);
     fx(this.thG, X(T_I) + 14, Y(2) - 14, "*a* = *a*_{0}/2 à *t* = 8 jours", "rd-fort s-ink");
+    // ce qui reste, sans la date : elle est à calculer
+    this.r5 = E("g", {}, g);
+    E("line", { x1: X(0), x2: X(40), y1: Y(0.2), y2: Y(0.2), class: "k-a", "stroke-width": 2.4, "stroke-dasharray": "7 5" }, this.r5);
+    fx(this.r5, X(40), Y(0.2) - 40, "il reste 5 %", "rd-fort s-a", "end");
     this.t9 = E("g", {}, g);
     const a95 = (A0_I / 1e6) * 0.05;
     E("line", { x1: X(T95), x2: X(T95), y1: Y(a95), y2: Y(0), class: "k-ink", "stroke-width": 2, "stroke-dasharray": "5 5" }, this.t9);
@@ -125,7 +129,7 @@ scene("bac", {
     fx(this.t9, X(T95), Y(a95) - 70, `*t*_{1} ≈ ${fr(T95, 1)} jours`, "rd-fort s-ink", "middle");
     fx(this.t9, X(T95), Y(a95) - 44, "il reste 5 %", "t-lab s-ink", "middle");
   },
-  render() { const p = this.p; show(this.thG, p.th); show(this.t9, p.t95); },
+  render() { const p = this.p; show(this.thG, p.th); show(this.r5, p.r5); show(this.t9, p.t95); },
 });
 
 /* ---------- combien de noyaux dans une masse ? ---------- */
@@ -140,7 +144,7 @@ scene("masse", {
     fx(g, 470, 270, "*m* = 1,0 µg = 1,0 × 10^{−6} g", "t-lab s-ink");
     fx(g, 470, 320, "*M* = 131 g·mol^{−1}", "t-lab s-ink");
     fx(g, 470, 370, "*N*_{A} = 6,02 × 10^{23} mol^{−1}", "t-lab s-ink");
-    this.res = fx(g, 500, 590, `*N*_{0} ≈ ${sciF(N0_I)} noyaux`, "t-cle s-a", "middle");
+    this.res = fx(g, 470, 446, `*N*_{0} ≈ ${sciF(N0_I)} noyaux`, "t-cle s-a");
   },
   render() { show(this.res, this.p.ok); },
 });
@@ -163,27 +167,6 @@ scene("quiz", {
   },
 });
 
-/* ---------- ce que tu as compris ---------- */
-scene("end", {
-  p: { n: 0 },
-  build(g) {
-    titre(g, "Ce que tu as compris", "");
-    const I = [
-      ["Un noyau se désintègre au hasard, sans mémoire.", "Il ne vieillit pas."],
-      ["Beaucoup de noyaux suivent une loi exacte.", "La moitié de ce qui reste part à chaque demi-vie."],
-      ["Chaque sorte de noyau a sa demi-vie.", "8 jours pour l’iode 131, 5 730 ans pour le carbone 14."],
-      ["L’activité restante donne un âge.", "À condition de choisir la bonne horloge."],
-    ];
-    this.items = I.map((l, i) => {
-      const gg = E("g", {}, g), y = 170 + i * 120;
-      fx(gg, 120, y + 14, String(i + 1), "t-cle s-ink");
-      fx(gg, 170, y, l[0], "rd-fort s-ink");
-      fx(gg, 170, y + 30, l[1], "t-lab s-c");
-      return gg;
-    });
-  },
-  render() { this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); g.style.opacity = o; g.setAttribute("transform", `translate(${((1 - o) * -16).toFixed(1)} 0)`); }); },
-});
 /* ---------- le diagramme (N, Z) ----------
    N en abscisse, Z en ordonnée (la convention des cours marocains). La vallée passe par des
    noyaux stables réels ; le point est l'étain 132 (Z = 50, N = 82), très à droite de l'étain

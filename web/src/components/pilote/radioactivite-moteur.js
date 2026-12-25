@@ -12,14 +12,15 @@
  * les données sourcées : radioactivite-outils.js ; le déroulé : noyau.js.
  *
  * LE HASARD. Un générateur à graine (mulberry32) tire la durée de vie de chaque atome au montage : « Retour » rejoue la
- * même foule. `?graine=123` fixe la graine (captures). « Recommencer » tire une autre foule. Aucun nombre affiché n'est
+ * même foule, un rechargement aussi (la graine est gardée avec la reprise). `?graine=123` fixe la graine (captures).
+ * « Recommencer » tire une autre foule. Aucun nombre affiché n'est
  * écrit à la main : il vient du tirage, d'un calcul, ou d'une donnée sourcée.
  */
 import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./radioactivite-autrement";
 import { lireNombre, proche } from "./exercices/nombre";
 import {
-  fr, ent, sig3, sciH, sciF, TN, TS, nucT, outilsScene, mulberry32, foule, compte, moyenne, formeTrace,
+  fr, ent, sig3, sciH, sciF, TN, TS, nucT, outilsScene, mulberry32, foule, compte, moyenne, arrondi, formeTrace,
   NF, TMAX, NA, T14, IRHOUD, IRH_DV, IRH_FRAC, N_C14_1G, AGE30, T_TRITIUM, T_K40, PERTE_C14_10, milliards, RUTH, T_I, LAM_I, T95, M_I, N0_I, A0_SAISIE,
 } from "./radioactivite-outils";
 import { scenesA } from "./radioactivite-scenes-a";
@@ -43,9 +44,11 @@ E('rect',{x:100,y:130,width:800,height:452},E('clipPath',{id:'rclip-expo'},defs)
 let qg=null;try{qg=new URLSearchParams(location.search).get('graine');}catch(e){}
 const GRAINE=/^\d{1,9}$/.test(qg||'')?+qg:(Math.random()*2147483647)>>>0;
 root.dataset.graine=String(GRAINE);
-const rng=mulberry32(GRAINE);
-const D={vie:foule(rng)};
-const AUTRES=Array.from({length:9},()=>foule(rng));
+const D={g:0,vie:null};
+const nouvelleFoule=g=>{D.g=g>>>0;D.vie=foule(mulberry32(D.g));};
+const auHasard=()=>nouvelleFoule(Math.random()*2147483647);
+nouvelleFoule(GRAINE);
+const AUTRES=(rng=>Array.from({length:9},()=>foule(rng)))(mulberry32(GRAINE+7));
 
 /* ---------- les trois pièges des copies (scène du bilan) ---------- */
 const QUIZ=[
@@ -80,9 +83,14 @@ const nuc=(A,Z,X)=>`<span class="nw">${IM}<span class="nuc"><span>${A}${IM}</spa
 const bm='β<sup>−</sup>',bp='β<sup>+</sup>';
 const NI='<i>N</i>',N0='<i>N</i><sub>0</sub>',Th='<i>t</i><sub>1/2</sub>',Nt='<i>N</i>(<i>t</i>)',a0='<i>a</i><sub>0</sub>',ai='<i>a</i>';
 const N=t=>compte(D.vie,t);
+// la date où il ne reste plus que n atomes de sa foule
+const dateReste=n=>[...D.vie].sort((a,b)=>a-b)[NF-n-1];
+const quand=t=>ent(arrondi(t));
 // la courbe de l'élève, comparée à la loi : où s'en écarte-t-elle, et quelle idée cela trahit
 function lireTrace(){
   const v=S.trace;if(!v)return `Il en reste <b>${N(TMAX)}</b>. La chute est rapide au début, puis de plus en plus lente.`;
+  // le même instant, chez lui et dans la loi : l'écart se dit en atomes
+  const ici=Math.round(NF*v[Math.round((v.length-1)/3)]),la=Math.round(moyenne(TMAX/3)),chiffre=`À ${ent(TMAX/3)} ans, tu en avais laissé ${ici} ; il en reste environ ${la}.`;
   const fin='En vrai, ils partent vite au début, quand ils sont nombreux, puis de plus en plus lentement.';
   return {
     juste:'Ta courbe suit presque la vraie : bien vu. Vite au début, puis de plus en plus lentement.',
@@ -90,15 +98,16 @@ function lireTrace(){
     'droite-rapide':`Tu as tracé une droite : autant de départs chaque siècle, puis plus rien. ${fin}`,
     plateau:`Tu les as fait tenir au début, comme des ampoules qui s’usent plus tard. ${fin}`,
     palier:'Bon début : vite d’abord. Mais ta courbe s’arrête à un palier. En vrai, la chute continue, de plus en plus lente.',
-    lente:'La forme est la bonne : vite au début, puis plus lentement. En vrai, tout va un peu plus vite.',
-    rapide:'Tu les as fait partir encore plus vite qu’en vrai. Il en reste plus longtemps que tu ne l’as tracé.',
+    lente:`La forme est la bonne : vite au début, puis plus lentement. Mais la vraie va plus vite. ${chiffre}`,
+    rapide:`Tu les as fait partir plus vite qu’en vrai. ${chiffre}`,
+    escalier:'Tu as dessiné des marches : des départs par à-coups. En vrai, il en part à tout moment, et de moins en moins à la fois.',
     aucun:`Tu les as presque tous gardés. ${fin}`,
     remonte:'Ta courbe remonte : un atome parti ne revient pas, le nombre ne peut que baisser.'}[formeTrace(v)];}
 // un bouton « passer » : seulement si la question d'entrée est réussie du premier coup
 const saut=(cle,vers,oui,non)=>({get html(){return ctx.juste(cle)?`<button type="button" class="ctl-btn alt saut" data-aller="${vers}">${oui} →</button>`:`<p class="small">${non}</p>`;}});
 const STEPS=[
 /* ===== 0. l’énigme ===== */
-{cle:'crane',beat:0,scene:'grotte',tag:'1961 · Jebel Irhoud',set:{crane:1,q:1,a40:0,a300:0,feu:0},
+{cle:'crane',beat:0,scene:'grotte',tag:'1961 · Jebel Irhoud',set:{q:1,a40:0,a300:0,silex:0,flam:0,ch:0,glow:0},
   text:['Au sud-est de Safi, des mineurs ont ouvert une grotte. En 1961, on y tombe par hasard sur un crâne humain, presque entier.','Quel âge lui donnes-tu ?'],
   pari:{sansMarque:'personne ne peut le deviner : la réponse arrive à l’étape suivante, et la leçon entière explique comment on l’a su',reveal:[{p:{a40:1},d:1100}],...BET([
     ['Quelques milliers d’années','Bien plus. On a d’abord pensé : environ 40 000 ans.'],
@@ -108,19 +117,19 @@ const STEPS=[
   text:['C’était beaucoup trop peu. En 2017, une nouvelle mesure tombe :',{t:'environ 300 000 ans. Ce sont parmi les plus anciens restes connus de notre espèce.',a:0,fort:true},{t:'Personne n’était là pour compter. Un os ne porte pas de date.',a:0},{t:'Pour connaître son âge, il faut une horloge qui a tourné dans le sol, toute seule, pendant tout ce temps. Tu vas en faire marcher une.',a:0}]},
 {cle:'temps',beat:0,scene:'foule',set:{t:0,choisi:-1},ctl:'temps',vers:12000,vit:3600,needLabel:'Tiens le bouton',
   text:['Tout être vivant contient un peu de carbone 14. Ces atomes-là disparaissent, tout seuls. En voici 400.','Garde le doigt sur le bouton : tant que tu le tiens, les années passent.'],
-  note:t=>t>=12000?`12 000 ans ont passé : il en reste <b>${N(12000)}</b> sur 400. Voilà une horloge : elle ne compte pas les heures, elle perd des atomes.`:t>0?`${ent(Math.round(t/100)*100)} ans : il en reste <b>${N(t)}</b>. Continue.`:''},
+  note:t=>t>=12000?`12 000 ans ont passé : il en reste <b>${N(12000)}</b> sur 400. Voilà une horloge : elle ne compte pas les heures, elle perd des atomes.`:t>0?`${quand(t)} ans : il en reste <b>${N(t)}</b>. Continue.`:''},
 
 /* ===== 1. le hasard ===== */
-{cle:'ton-atome',beat:1,scene:'foule',set:{t:0,choisi:-1},ctl:'mon',vers:20000,vit:3600,needLabel:'Choisis un atome',
+{cle:'ton-atome',beat:1,scene:'foule',set:{t:0,choisi:-1},ctl:'mon',vers:20000,vit:3600,needLabel:()=>S.mon==null?'Choisis un atome':'Tiens le bouton',
   text:['Peut-on savoir lequel partira le premier ? Essaie : touche un atome de la figure, celui qui partira le plus tôt, à ton avis.'],
   note:t=>{const i=S.mon;if(i==null)return '';const v=D.vie[i],r=1+D.vie.filter(x=>x<v).length;
-    if(v<=t)return `Ton atome a tenu <b>${ent(Math.max(10,Math.round(v/10)*10))} ans</b> : ${r===1?'le tout premier des 400 ! Un coup de chance : recommence, et vois si tu peux le refaire.':`${ent(r-1)} autre${r>2?'s sont partis':' est parti'} avant lui.`} Rien, dans un atome, n’annonce son départ.`;
-    return t>=20000?`Après 20 000 ans, le tien est <b>toujours là</b>. Rien, dans un atome, n’annonce son départ.`:'L’anneau rouge entoure le tien. Fais passer le temps.';}},
+    if(v<=t)return `Ton atome a tenu <b>${quand(Math.max(10,v))} ans</b> : ${r===1?'le tout premier des 400 ! Un coup de chance : recommence, et vois si tu peux le refaire.':`${ent(r-1)} autre${r>2?'s sont partis':' est parti'} avant lui.`} Rien, dans un atome, n’annonce son départ.`;
+    return t>=20000?`Après 20 000 ans, le tien est <b>toujours là</b>. Rien, dans un atome, n’annonce son départ.`:'L’anneau rouge entoure le tien. Tiens le bouton : le temps passe.';}},
 {cle:'dessine',beat:1,scene:'trace',set:{t:0,main:1,mini:0,autres:0,loi:0,guide:1},ctl:'trace',needLabel:'Trace d’abord',
   text:['Un atome seul est imprévisible. Et la foule ?','Au départ, 400. Trace avec le doigt combien il en restera, au fil des 30 000 ans.']},
 {cle:'compare',beat:1,scene:'trace',set:{guide:0,main:1,mini:1,t:0},ctl:'course',vers:30000,vit:4200,needLabel:'Tiens le bouton',
   text:['Voici ta courbe. Fais passer le temps, et regarde où vont tes atomes.'],
-  note:t=>t>=30000?lireTrace():t>0?`${ent(Math.round(t/100)*100)} ans : il en reste <b>${N(t)}</b>.`:''},
+  note:t=>t>=30000?lireTrace():t>0?`${quand(t)} ans : il en reste <b>${N(t)}</b>.`:''},
 {cle:'foules',beat:1,scene:'trace',set:{t:30000,mini:0,main:0,autres:0,loi:0},seq:[{p:{autres:1},d:1600}],
   text:[{t:'Neuf autres foules de 400 atomes, en gris. Le hasard est différent à chaque fois ; l’allure est la même.',a:0},'Avec des milliards d’atomes par foule, les dix courbes seraient…'],
   pari:{reveal:[{p:{loi:1},d:1600}],...BET([
@@ -134,9 +143,9 @@ const STEPS=[
     ['Il a raison : son tour va venir','C’est vrai d’une ampoule, pas d’un atome : il ne s’use pas. Les deux ont la même chance de partir, à chaque instant.'],
     ['C’est l’inverse : le vieux est plus solide','Le vieux a eu de la chance, il n’est pas plus solide. Les deux ont la même chance de partir, à chaque instant.'],
     ['Les deux ont la même chance de partir','Oui : un atome n’a pas de mémoire et ne s’use pas. Son âge ne change rien.',1]])}},
-{cle:'v-part',beat:1,scene:'loi',set:{curve:1,st1:0,st2:0,st3:0,st4:0,stSym:0,n0:0,pente:0,th:0,tan:0,ans:0},sujet:'une part de ce qui reste',
+{cle:'v-part',beat:1,scene:'tranches',set:{rv:0},sujet:'une part de ce qui reste',
   text:['Un autre élément, plus rapide. Sur 1 000 atomes, 100 partent pendant la première minute.','Plus tard, il n’en reste que 500. Combien partent pendant la minute qui suit ?'],
-  verifie:{...VF([
+  verifie:{reveal:[{p:{rv:1},d:900}],...VF([
     ['Environ 50',true,'Oui : chaque atome a 1 chance sur 10 de partir dans la minute. Sur 500, cela fait environ 50.'],
     ['Environ 100',false,'Ce serait vrai s’il en partait toujours autant. Mais chaque atome a 1 chance sur 10 : sur 500, il en part environ 50.','Combien de chances a UN atome de partir dans la minute ? Applique-le à ceux qui restent.'],
     ['Environ 200',false,'Les atomes ne se pressent pas quand ils sont moins nombreux. Chacun garde 1 chance sur 10 : environ 50 départs.','Un atome sait-il combien il en reste autour de lui ?']]),
@@ -144,18 +153,18 @@ const STEPS=[
       ['Environ 100',true,'Un quart de ce qui reste : 400 ÷ 4 = 100.'],['Environ 200',false,'200, c’était un quart de 800. Il n’en reste que 400.'],['Environ 400',false,'Ils ne partent pas tous : chacun a 1 chance sur 4.']]).opts}}},
 
 /* ===== 2. la demi-vie ===== */
-{cle:'marche2',beat:2,scene:'loi',set:{curve:1,ans:1,st1:0,st2:0,st3:0,st4:0,stSym:0},seq:[{p:{st1:1},d:1200,w:300}],
+{cle:'marche2',beat:2,scene:'loi',set:{curve:1,ans:1,st1:0,st2:0,st3:0,st4:0,stSym:0,stN:0,nom:0,n0:0,pente:0,chif:0,th:0,tan:0},seq:[{p:{st1:1},d:1200,w:300}],
   text:[{t:`De 400 à 200 atomes, il a fallu ${ent(T14)} ans.`,a:0},'Et pour passer de 200 à 100, il faudra…'],
   pari:{reveal:[{p:{st2:1},d:1400}],...BET([
     ['moins longtemps : il y en a moins à perdre','Il y en a moins à perdre, mais il en part aussi moins à la fois. Regarde la deuxième marche : même largeur.'],
     ['exactement autant','Oui : la deuxième marche a la même largeur. Peu importe combien il en reste, la moitié part dans le même temps.',1],
     ['plus longtemps : les derniers résistent','Les survivants ont eu de la chance, ils ne résistent pas mieux. Regarde la deuxième marche : même largeur.']])}},
-{cle:'demivie',beat:2,scene:'loi',seq:[{p:{st3:1},d:1100},{p:{st4:1},d:1100,w:300}],
+{cle:'demivie',beat:2,scene:'loi',seq:[{p:{st3:1},d:1100},{p:{st4:1,nom:1},d:1100,w:300}],
   text:[{t:'Encore la moitié : 50, puis 25. Toutes les marches ont la même largeur.',a:1},
     {t:'Ce qui change dans un atome qui part, c’est son centre, le noyau : on dit qu’il se [[desintegration|désintègre]].',a:1},
     {t:`Cette durée est la [[demivie|demi-vie]] ${Th} : la durée au bout de laquelle la moitié des noyaux initialement présents se sont désintégrés.`,a:1,fort:true},
     {t:'C’est la définition demandée au bac. La courbe, elle, ne touche jamais zéro.',a:1}]},
-{cle:'demi-n',beat:2,scene:'loi',set:{st1:0,st2:0,st3:0,st4:0,stSym:1},
+{cle:'demi-n',beat:2,scene:'loi',set:{st1:0,st2:0,st3:0,st4:0,stSym:1,stN:1},
   text:[`Combien reste-t-il après plusieurs demi-vies ? On note ${N0} le nombre de noyaux au départ, ${Nt} le nombre restant à l’instant <i>t</i>.`],
   deriv:[
     {tex:tx`N(t_{1/2})=\dfrac{N_0}{2}`,alt:'N(t½) = N₀/2',r:'Après une demi-vie, il reste la moitié.',p:{st1:1}},
@@ -168,15 +177,15 @@ const STEPS=[
     ['Vers 1 min 30 s',`Un quart, c’est la moitié de la moitié : deux demi-vies, donc vers 2 min. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}, presque un quart.`],
     ['Vers 2 min',`Oui : la moitié de la moitié, deux demi-vies. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}, presque un quart.`,1],
     ['Vers 4 min',`Quatre minutes, ce serait quatre demi-vies : un seizième. Le quart, c’est deux demi-vies, vers 2 min. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}.`]])}},
-{cle:'v-demivie',beat:2,scene:'loi',set:{st1:0,st2:0,st3:0,st4:0,stSym:1,ans:0},sujet:'N₀/2ⁿ après n demi-vies',
-  text:['L’iode 131 a une demi-vie de 8 jours.',`Au bout de 24 jours, quelle part des noyaux initiaux ${N0} reste-t-il ?`],
-  verifie:{reveal:[{p:{st1:1},d:700},{p:{st2:1},d:700},{p:{st3:1},d:700}],...VF([
-    [`${N0}/8`,true,`Oui : 24 jours = 3 demi-vies, et 2 × 2 × 2 = 8. Il reste 12,5 % des noyaux.`],
-    [`${N0}/3`,false,'On divise par 2 à chaque demi-vie, pas par le nombre de demi-vies.','Divise-t-on par le nombre de demi-vies ?'],
-    [`7${N0}/8`,false,'Ce sont les noyaux désintégrés, pas ceux qui restent.','Est-ce ce qui reste, ou ce qui est parti ?'],
+{cle:'v-demivie',beat:2,scene:'loi',set:{st1:0,st2:0,st3:0,st4:0,stSym:1,stN:0,ans:0},sujet:'N₀/2ⁿ après n demi-vies',
+  text:['L’iode 131 a une demi-vie de 8 jours.',`Au bout de 32 jours, quelle part des noyaux initiaux ${N0} reste-t-il ?`],
+  verifie:{reveal:[{p:{st1:1},d:700},{p:{st2:1},d:700},{p:{st3:1},d:700},{p:{st4:1},d:700}],...VF([
+    [`${N0}/16`,true,`Oui : 32 jours = 4 demi-vies, et 2 × 2 × 2 × 2 = 16. Il reste 6,25 % des noyaux.`],
+    [`${N0}/4`,false,'On divise par 2 à chaque demi-vie, pas par le nombre de demi-vies.','Divise-t-on par le nombre de demi-vies ?'],
+    [`15${N0}/16`,false,'Ce sont les noyaux désintégrés, pas ceux qui restent.','Est-ce ce qui reste, ou ce qui est parti ?'],
     ['0',false,'La courbe ne touche jamais zéro : à chaque demi-vie, il reste la moitié.','La courbe touche-t-elle zéro ?']]),
-    jumelle:{text:`Le thoron a une demi-vie d’environ 1 minute. Quelle part de ${N0} reste-t-il au bout de 4 minutes ?`,opts:VF([
-      [`${N0}/16`,true,'4 demi-vies : on divise quatre fois par 2, et 2 × 2 × 2 × 2 = 16.'],[`${N0}/4`,false,'On divise par 2 à chaque demi-vie : quatre fois, pas une fois par 4.'],[`${N0}/8`,false,'Cela, c’est après 3 demi-vies.']]).opts}}},
+    jumelle:{text:`Le thoron a une demi-vie d’environ 1 minute. Quelle part de ${N0} reste-t-il au bout de 5 minutes ?`,opts:VF([
+      [`${N0}/32`,true,'5 demi-vies : on divise cinq fois par 2, et 2 × 2 × 2 × 2 × 2 = 32.'],[`${N0}/5`,false,'On divise par 2 à chaque demi-vie : cinq fois par 2, pas une fois par 5.'],[`${N0}/10`,false,'On ne multiplie pas 2 par 5 : on divise cinq fois par 2, donc par 32.']]).opts}}},
 
 /* ===== 3. écrire la désintégration ===== */
 {cle:'sav-test',beat:3,scene:'atome',set:{atom:1,zoom:0,q:1,nota:0,iso:0,emit:0},sujet:'la composition d’un noyau',
@@ -205,9 +214,9 @@ const STEPS=[
     ['De l’azote 14 : 7 protons, 7 neutrons','Oui : un proton de plus, c’est un autre élément ; le nombre de nucléons, 14, ne change pas.',1],
     ['Du carbone 13 : il a perdu un nucléon','Aucun nucléon ne part : un neutron devient un proton. 14 nucléons, dont 7 protons : de l’azote 14.']]),
     apres:{html:'<p class="small">Sur le diagramme (<i>N</i> neutrons en abscisse, <i>Z</i> protons en ordonnée), le point du noyau saute d’une case. Noyau père → noyau fils + particule : c’est une [[desintegration|désintégration]], spontanée et [[aleatoire|aléatoire]]. On l’appelle la [[radioactivite|radioactivité]].</p>'}}},
-{cle:'spontanee',beat:3,scene:'atome',set:{atom:1,zoom:1,q:0,nota:0,iso:0,emit:1,c14:1},sujet:'une désintégration spontanée',
+{cle:'spontanee',beat:3,scene:'four',set:{rv:0},sujet:'une désintégration spontanée',
   text:['Ton ami insiste : « En chauffant, on accélère la désintégration. » Tu as des échantillons et un four.','Quelle expérience tranche ?'],
-  pari:{...VF([
+  pari:{reveal:[{p:{rv:1},d:2600}],...VF([
     ['Deux échantillons identiques : j’en chauffe un, je compare',true,'Oui : une seule chose change, la température. Résultat connu : les deux gardent le même rythme. Rien ne presse un noyau.'],
     ['Un seul échantillon : je le chauffe et je regarde s’il décroît',false,'Il décroît aussi sans être chauffé : on ne saurait pas si la chaleur y est pour quelque chose. Il faut un témoin, identique et non chauffé.','Décroît-il aussi quand on ne le chauffe pas ? Comment ferais-tu la différence ?'],
     ['Deux éléments différents : je chauffe les deux, je compare',false,'S’ils n’ont pas le même rythme, est-ce la chaleur ou l’élément ? On ne change qu’une chose à la fois : deux échantillons identiques, un seul chauffé.','Si les deux rythmes diffèrent, qu’est-ce qui en est la cause ?']]),
@@ -259,10 +268,10 @@ const STEPS=[
 /* ===== 4. la formule ===== */
 {cle:'rappel',beat:4,scene:'loi',set:{curve:1,ans:1,st1:0,st2:0,st3:0,st4:0,stSym:0,n0:0},sujet:'la demi-vie',
   text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',
-    {t:'Au bout de 3 demi-vies, quelle part des noyaux du départ reste-t-il ?',fort:true}],
-  verifie:VF([['Un huitième',true,'Oui : la moitié, puis la moitié de la moitié, puis encore la moitié : 1/2 × 1/2 × 1/2 = 1/8.'],
-    ['Un sixième',false,'On ne divise pas par 2 × 3 : à chaque demi-vie, il reste la moitié de ce qui restait. 1/2 × 1/2 × 1/2 = 1/8.','À chaque demi-vie, il reste la moitié de ce qui restait. Fais-le trois fois.'],
-    ['Aucun : tout a disparu',false,'À chaque demi-vie, il reste la moitié de ce qui restait : il en reste toujours. Après trois : 1/8.','Après une demi-vie, il reste la moitié. Et après la suivante ?']])},
+    {t:'Au bout de 5 demi-vies, quelle part des noyaux du départ reste-t-il ?',fort:true}],
+  verifie:VF([['Un trente-deuxième',true,'Oui : la moitié, cinq fois de suite. 2 × 2 × 2 × 2 × 2 = 32, il reste 1/32.'],
+    ['Un dixième',false,'On ne divise pas par 2 × 5 : on divise par 2, cinq fois de suite.','À chaque demi-vie, il reste la moitié de ce qui restait. Fais-le cinq fois.'],
+    ['Aucun : tout a disparu',false,'À chaque demi-vie, il reste la moitié de ce qui restait : il en reste toujours.','Après une demi-vie, il reste la moitié. Et après la suivante ?']])},
 {cle:'deltaN',beat:4,scene:'loi',set:{curve:1,n0:1},sujet:'ΔN = −λNΔt',
   text:[`Écris ce que fait ta foule. Pendant une courte durée Δ<i>t</i>, chaque noyau a la même petite chance de se désintégrer : λΔ<i>t</i> (λ : la [[constanteradio|constante radioactive]]).`,
     `Sur ${NI} noyaux, combien partent pendant Δ<i>t</i> ?`],
@@ -291,9 +300,9 @@ const STEPS=[
   text:['Le [[ln|logarithme népérien]], ln, fait le chemin inverse : pour <i>a</i> &gt; 0, e<sup><i>x</i></sup> = <i>a</i> ⇔ <i>x</i> = ln <i>a</i>.',
     {t:'Par exemple, e<sup><i>x</i></sup> = 2 ⇔ <i>x</i> = ln 2 ≈ 0,693.',a:0,fort:true},
     'C’est la touche ln de ta calculatrice. Ces deux outils suffisent pour toute la suite.']},
-{cle:'verif',beat:4,scene:'loi',set:{curve:1,pente:0,n0:1},
-  text:[`Essaie la fonction ${Nt} = ${N0}e<sup>−λ<i>t</i></sup> : vérifie-t-elle d${NI}/d<i>t</i> = −λ${NI}, en partant de ${N0} ?`],
-  pari:{label:'D’abord, la dérivée : N′(t) = ?',
+{cle:'verif',beat:4,scene:'trace',set:{t:TMAX,main:1,mini:0,autres:0,loi:0,guide:0,formule:0},
+  text:[`Voici tes 400 atomes. Quelle formule les suit ? Essaie la fonction ${Nt} = ${N0}e<sup>−λ<i>t</i></sup> : vérifie-t-elle d${NI}/d<i>t</i> = −λ${NI}, en partant de ${N0} ?`],
+  pari:{label:'D’abord, la dérivée : N′(t) = ?',reveal:[{p:{loi:1},d:2200,w:200},{p:{formule:1},d:800}],
     apres:{tex:[[tx`N'(t)=-\lambda\,N_0\,e^{-\lambda t}=-\lambda\,N(t)`,'N′(t) = −λ N₀ e^(−λt) = −λ N(t)'],[tx`N(0)=N_0\,e^{0}=N_0`,'N(0) = N₀ e⁰ = N₀'],[tx`N(t)=N_0\,e^{-\lambda t}`,'N(t) = N₀ e^(−λt)']],
       html:`<p class="small">L’équation est vérifiée, et la fonction part bien de ${N0}. C’est la <b>loi de décroissance radioactive</b> (on admet que c’est la seule solution). ${N0} : le nombre de noyaux à <i>t</i> = 0.</p>`},opts:[
     {t:`−λ ${N0} e<sup>−λ<i>t</i></sup>`,ok:true,fb:'Oui : (e<sup><i>kt</i></sup>)′ = <i>k</i>e<sup><i>kt</i></sup>, avec <i>k</i> = −λ.'},
@@ -301,7 +310,7 @@ const STEPS=[
     {t:`−λ<i>t</i> ${N0} e<sup>−λ<i>t</i></sup>`,indice:'Le facteur qui descend est le coefficient de <i>t</i>. Lequel est-ce ?',fb:'Seul le coefficient de <i>t</i> descend devant : −λ, pas −λ<i>t</i>.'}]}},
 
 /* ===== 5. les grandeurs ===== */
-{cle:'ln2',beat:5,scene:'loi',set:{th:0,st1:0,n0:1},
+{cle:'ln2',beat:5,scene:'loi',set:{th:0,st1:0,n0:1,pente:0},
   text:[`D’où vient le ln 2 de la demi-vie ? Écris qu’au bout de ${Th}, il reste la moitié.`],
   deriv:[
     {tex:tx`N_0\,e^{-\lambda t_{1/2}}=\dfrac{N_0}{2}`,alt:'N₀ e^(−λ t½) = N₀/2',r:'La définition de la demi-vie, avec la loi de décroissance.'},
@@ -314,18 +323,18 @@ const STEPS=[
     {t:`λ ${Th} = 1`,indice:'Si λ<i>t</i> valait 1, que vaudrait e<sup>λ<i>t</i></sup> ? Est-ce 2 ?',fb:`Ce serait écrire ${Th} = 1/λ : l’erreur classique. e<sup>1</sup> ≈ 2,72, pas 2. Il faut λ ${Th} = ln 2 ≈ 0,69.`}]}},
 {cle:'activite',beat:5,scene:'loi',set:{th:0,st1:0,n0:0,pente:0},
   text:['Un détecteur compte des désintégrations, pas des noyaux.','Au début, avec 400 atomes de carbone 14, ils partent au rythme de 48 par millénaire. Quand il n’en reste que 200, le rythme est de…'],
-  pari:{reveal:[{p:{pente:1},d:1400}],...BET([
+  pari:{reveal:[{p:{pente:1,chif:1},d:1400}],...BET([
     ['48 par millénaire, toujours','Chaque atome garde la même chance de partir : moitié moins d’atomes, moitié moins de départs, 24.'],
     ['24 par millénaire','Oui : moitié moins d’atomes, moitié moins de départs. La pente de la courbe suit.',1],
     ['96 par millénaire','Ce serait le double, avec moitié moins d’atomes. Le rythme baisse avec eux : 24.']]),
     apres:{html:'<p class="small">Compté par seconde, ce rythme est l’[[activite|activité]] <i>a</i>, en [[becquerel|becquerels]] : 1 Bq = 1 désintégration par seconde.</p>'}}},
-{cle:'a-lambda',beat:5,scene:'loi',set:{pente:1},
+{cle:'a-lambda',beat:5,scene:'loi',set:{pente:1,chif:1},
   text:['Relie l’activité au nombre de noyaux restants.'],
   deriv:[
     {tex:tx`a(t)=-\dfrac{dN}{dt}`,alt:'a(t) = −dN/dt',r:`Les désintégrations par seconde. ${NI} diminue : d${NI}/d<i>t</i> &lt; 0, d’où le signe −.`},
     {tex:tx`a(t)=\lambda\,N(t)`,alt:'a(t) = λ N(t)',r:`Car d${NI}/d<i>t</i> = −λ${NI}. Plus il reste de noyaux, plus l’activité est grande.`},
     {tex:tx`a(t)=a_0\,e^{-\lambda t}\qquad a_0=\lambda\,N_0`,alt:'a(t) = a₀ e^(−λt), avec a₀ = λ N₀',r:`L’activité suit la même loi que ${NI}, avec la même demi-vie : ${Th} se lit sur une courbe <i>a</i>(<i>t</i>) comme sur ${Nt}.`}]},
-{cle:'masse',beat:5,scene:'masse',set:{ok:0},ctl:'n0',needLabel:'Calcule d’abord',sujet:'N₀ = (m/M)·N_A',
+{cle:'masse',beat:5,scene:'masse',set:{ok:0},ctl:'n0',etats:[{p:{ok:1}}],needLabel:'Calcule d’abord',sujet:'N₀ = (m/M)·N_A',
   text:[`Au bac, on part souvent d’une masse : ici <i>m</i> = 1,0 µg d’iode 131, de [[massemolaire|masse molaire]] <i>M</i> = ${M_I} g·mol<sup>−1</sup>.`,
     `Le nombre de moles <i>m</i>/<i>M</i>, multiplié par le [[avogadro|nombre d’Avogadro]] <i>N</i><sub>A</sub> = 6,02 × 10<sup>23</sup> mol<sup>−1</sup>, donne ${N0}. Calcule-le.`],
   tex:[[tx`N_0=\dfrac{m}{M}\times N_{\mathrm{A}}`,'N₀ = (m / M) × N_A']]},
@@ -353,13 +362,16 @@ const STEPS=[
     [`Entre ${ent(T14)} et ${ent(2*T14)} ans`,'Oui : 30 % est entre 50 % et 25 %, donc entre une et deux demi-vies.',1],
     [`Plus de ${ent(3*T14)} ans`,'Après trois demi-vies, il ne resterait que 12,5 %. 30 % est entre 50 % et 25 % : entre une et deux demi-vies.']])}},
 {cle:'erreur',beat:6,scene:'horloge',set:{curve:1,st:1,line:0,age:0,r:25,xmax:40000,irh:0},sujet:'la moitié de ce qui reste',
-  text:['Un élève date un charbon. Son activité vaut 25 % de celle d’un bois vivant. Il écrit :',{t:`« En ${ent(T14)} ans, il perd 50 %. Il a perdu 75 %, soit une fois et demie plus : il a donc ${ent(1.5*T14)} ans. »`,fort:true},'Où est son erreur ?'],
+  text:['Un élève date un charbon. Son activité vaut 25 % de celle d’un bois vivant. Il écrit :',{t:`« En ${ent(T14)} ans, il perd 50 %. Il a perdu 75 %, soit une fois et demie plus : il a donc ${ent(1.5*T14)} ans. »`,fort:true},'Que lui réponds-tu ?'],
   pari:{reveal:[{p:{line:1,age:1},d:1300}],...VF([
-    ['Il enlève la même quantité à chaque demi-vie',true,`Oui : la deuxième demi-vie emporte la moitié de ce qui <b>reste</b>, soit 25 %. De 100 à 50, puis de 50 à 25 : deux demi-vies, ${ent(2*T14)} ans.`],
-    ['Il se trompe sur ce qui est parti : 25 %, pas 75 %',false,`S’il reste 25 %, alors 75 % sont bien partis. L’erreur vient après : chaque demi-vie emporte la moitié de ce qui <b>reste</b>. 100, 50, 25 : deux demi-vies, ${ent(2*T14)} ans.`,'75 % partis, 25 % restants : est-ce que ces deux phrases se contredisent ?'],
-    ['Il n’a pas fait d’erreur',false,`Suis les marches : 100 %, puis 50 %, puis 25 %. Cela fait deux demi-vies, ${ent(2*T14)} ans, et non une et demie.`,'Suis les marches sur la courbe : combien en faut-il pour arriver à 25 % ?']])}},
+    ['« Tu enlèves toujours la même quantité. »',true,`Oui : la deuxième demi-vie emporte la moitié de ce qui <b>reste</b>, soit 25 %. De 100 à 50, puis de 50 à 25 : deux demi-vies, ${ent(2*T14)} ans.`],
+    ['« Le charbon a perdu 25 %, pas 75 %. »',false,'S’il reste 25 %, alors 75 % sont bien partis : cette phrase est juste.','75 % partis, 25 % restants : est-ce que ces deux phrases se contredisent ?'],
+    ['« Ton calcul est juste, et ton âge aussi. »',false,'Sur la courbe, il faut deux marches pour arriver à 25 %, pas une et demie.','Suis les marches sur la courbe : combien en faut-il pour arriver à 25 % ?']])}},
+{cle:'lecture',beat:6,scene:'foule',set:{t:0,choisi:-1},ctl:'temps',vers:()=>dateReste(120),vit:2600,needLabel:'Tiens le bouton',
+  text:['Reviens au charbon qui a gardé 30 % de son carbone 14. Ta foule peut déjà le dater.','30 % de 400, cela fait 120 atomes. Fais passer le temps jusqu’à ce qu’il en reste 120.'],
+  note:t=>t>=dateReste(120)?`Il en reste 120 : <b>${quand(t)} ans</b> ont passé. Tu viens de dater un charbon, sans formule. Avec si peu d’atomes, le hasard peut t’éloigner de mille ans : le calcul fera mieux.`:t>0?`Il en reste <b>${N(t)}</b>. Continue.`:''},
 {cle:'litteral',beat:6,scene:'horloge',set:{line:0,age:0},
-  text:['Le calcul exact, comme le correcteur l’attend : l’expression littérale d’abord.',{t:'« On donnera les expressions littérales avant de passer aux applications numériques. » (consigne des sujets)',fort:true}],
+  text:['Maintenant le calcul, comme le correcteur l’attend : l’expression littérale d’abord.',{t:'« On donnera les expressions littérales avant de passer aux applications numériques. » (consigne des sujets)',fort:true}],
   deriv:[
     {tex:tx`a_1=a_0\,e^{-\lambda t_1}`,alt:'a₁ = a₀ e^(−λ t₁)',r:`La loi, écrite pour l’activité. ${a0} : celle d’un bois vivant ; <i>a</i><sub>1</sub> : celle du charbon.`},
     {tex:tx`\dfrac{a_0}{a_1}=e^{\lambda t_1}`,alt:'a₀/a₁ = e^(λ t₁)',r:'On isole l’exponentielle, en prenant l’inverse des deux côtés.'},
@@ -370,9 +382,9 @@ const STEPS=[
   deriv:[
     {tex:tx`t_1=\dfrac{${TN(T14)}}{\ln 2}\times\ln\dfrac{1}{0{,}30}`,alt:`t₁ = (${ent(T14)} / ln 2) × ln(1 / 0,30)`,r:`On remplace ${Th} = ${ent(T14)} ans et <i>a</i><sub>0</sub>/<i>a</i><sub>1</sub> = 1/0,30.`},
     {tex:tx`t_1\approx ${TN(T14/Math.LN2)}\ \text{ans}\times ${TN(Math.log(1/0.3),3)}`,alt:`t₁ ≈ ${ent(T14/Math.LN2)} ans × ${fr(Math.log(1/0.3),3)}`,r:`${ent(T14)} / ln 2 ≈ ${ent(T14/Math.LN2)} ans, et ln(1/0,30) ≈ ${fr(Math.log(1/0.3),3)}.`},
-    {tex:tx`t_1\approx ${TN(sig3(AGE30))}\ \text{ans}`,alt:`t₁ ≈ ${ent(sig3(AGE30))} ans`,r:`Entre une et deux demi-vies, comme ton estimation : l’escalier vérifie le calcul.`,p:{age:1}}]},
+    {tex:tx`t_1\approx ${TN(sig3(AGE30))}\ \text{ans}`,alt:`t₁ ≈ ${ent(sig3(AGE30))} ans`,r:()=>`Entre une et deux demi-vies, comme ton estimation.${S.t.lecture?` Tes 400 atomes disaient ${quand(S.t.lecture)} ans.`:''}`,p:{age:1}}]},
 {cle:'irhoud',beat:6,scene:'foule',tag:'Retour à Jebel Irhoud',set:{t:0,choisi:-1},
-  text:[`Reprends tes 400 atomes, et l’âge du crâne : environ ${ent(IRHOUD)} ans, soit ${fr(IRH_DV,0)} demi-vies du carbone 14.`,'Combien d’atomes reste-t-il pour lire l’heure ?'],
+  text:[`Reprends tes 400 atomes, et l’âge du crâne. La mesure dit ${ent(IRHOUD)} ans (300 000, c’était l’arrondi) : ${fr(IRH_DV,0)} demi-vies du carbone 14.`,'Combien d’atomes reste-t-il pour lire l’heure ?'],
   pari:{reveal:[{p:{t:IRHOUD},d:3200}],...BET([
     ['Une dizaine : c’est peu, mais mesurable',`Il n’en reste aucun, et bien avant cela. Même dans un gramme de carbone, qui en contient ${sciH(N_C14_1G)} au départ, il n’en resterait presque sûrement pas un seul.`],
     ['Aucun',`Oui. Même dans un gramme de carbone, qui en contient ${sciH(N_C14_1G)} au départ, il n’en resterait presque sûrement pas un seul.`,1],
@@ -387,17 +399,18 @@ const STEPS=[
     [`le tritium (${fr(T_TRITIUM,1)} ans)`,true,'Oui : sa demi-vie est à l’échelle de 10 ans. En 10 ans, il en disparaît près de la moitié : la différence se mesure bien.'],
     [`le carbone 14 (${ent(T14)} ans)`,false,`En 10 ans, le carbone 14 ne perd que ${fr(PERTE_C14_10,2)} % : la différence serait trop petite pour être mesurée.`,'En 10 ans, quelle part du carbone 14 a disparu ?'],
     [`le potassium 40 (${milliards(T_K40,2)})`,false,'En 10 ans, il ne perd que quelques milliardièmes : rien de mesurable.','Sa demi-vie est-elle à l’échelle de 10 ans ?']]),reveal:[{p:{vin:1},d:900}]}},
-{cle:'silex',beat:6,scene:'grotte',tag:'2017 · Jebel Irhoud',set:{crane:1,q:0,a40:0,a300:0,feu:0},seq:[{p:{feu:1},d:1200,w:300},{p:{a300:1},d:1000,w:1200}],
-  text:['Alors, comment a-t-on su ? Dans la même couche que d’autres restes de ces humains, il y avait des silex tombés dans un feu.',{t:'Le feu les a remis à zéro. Ensuite, la radioactivité du sol y a déposé un peu d’énergie chaque année.',a:0},{t:`Au laboratoire, on les chauffe : ils rendent cette énergie en lumière. Plus ils brillent, plus ils ont attendu. C’est la [[thermoluminescence]] : ${ent(IRHOUD)} ans, à 34 000 ans près.`,a:1},{t:'Voilà l’horloge d’Irhoud : la radioactivité du sol.',a:1,fort:true}]},
+{cle:'silex',beat:6,scene:'grotte',tag:'2017 · Jebel Irhoud',set:{q:0,a40:0,a300:0,silex:1,flam:0,ch:0,glow:0},seq:[{p:{flam:1},d:900,w:300},{p:{flam:0},d:900,w:500}],ctl:'silex',etats:[{p:{flam:0,ch:1}},{p:{glow:1,a300:1}}],
+  needLabel:()=>S.sil.ch>=1?'Chauffe le silex':'Tiens le bouton',
+  text:['Alors, comment a-t-on su ? Près d’autres restes de ces humains, dans la même couche, il y avait des silex.',{t:'Un feu les a vidés de leur énergie. Puis, chaque année, la radioactivité du sol en remet un peu. Fais passer le temps.',a:0}]},
 
 /* ===== 7. au bac ===== */
-{cle:'bac-geste',beat:7,scene:'bac',set:{curve:1,th:0,t95:0},
-  text:[`Sujet 2022 : de l’iode 131 (émetteur ${bm}, ${Th} = 8 jours) est injecté à un patient.`,'Question 3.3 : « en utilisant la loi de décroissance radioactive, déterminer, en jours, l’instant <i>t</i><sub>1</sub> où 95 % des noyaux d’iode 131 se sont désintégrés ».','Quel est ton premier geste ?'],
-  pari:{reveal:[{p:{th:1},d:1000}],...BET([
-    [`Écrire ce qui reste : <i>N</i>(<i>t</i><sub>1</sub>) = 0,05 ${N0}`,'Le bon réflexe : 95 % désintégrés, donc 5 % restent. La loi de décroissance parle de ce qui reste.',1],
-    [`Écrire <i>N</i>(<i>t</i><sub>1</sub>) = 0,95 ${N0}`,`Le piège du sujet : 0,95 ${N0}, ce sont les noyaux désintégrés. La loi ${N0}e<sup>−λ<i>t</i></sup> donne ceux qui restent : 5 %, soit 0,05 ${N0}.`],
-    ['Lire <i>t</i><sub>1</sub> sur la courbe','À 5 %, la courbe est presque à plat : la lecture serait imprécise. Et le sujet dit « en utilisant la loi » : on calcule. La courbe sert à lire la demi-vie (question 3.1).']])}},
-{cle:'bac-redige',beat:7,scene:'bac',set:{th:1,t95:0},
+{cle:'bac-geste',beat:7,scene:'bac',set:{curve:1,th:0,r5:0,t95:0},
+  text:[`Sujet 2022 : de l’iode 131 (émetteur ${bm}, ${Th} = 8 jours) est injecté à un patient.`,'Question 3.3 : « en utilisant la loi de décroissance radioactive, déterminer, en jours, l’instant <i>t</i><sub>1</sub> où 95 % des noyaux d’iode 131 se sont désintégrés ».','Par quoi commences-tu ?'],
+  pari:{reveal:[{p:{r5:1},d:1000}],...BET([
+    [`J’écris <i>N</i>(<i>t</i><sub>1</sub>) = 0,05 ${N0}`,'Le bon réflexe : 95 % désintégrés, donc 5 % restent. La loi de décroissance parle de ce qui reste.',1],
+    [`J’écris <i>N</i>(<i>t</i><sub>1</sub>) = 0,95 ${N0}`,`Le piège du sujet : 0,95 ${N0}, ce sont les noyaux désintégrés. La loi ${N0}e<sup>−λ<i>t</i></sup> donne ceux qui restent : 5 %, soit 0,05 ${N0}.`],
+    ['Je lis <i>t</i><sub>1</sub> sur la courbe','À 5 %, la courbe est presque à plat : la lecture serait imprécise. Et le sujet dit « en utilisant la loi » : on calcule. La courbe sert à lire la demi-vie (question 3.1).']])}},
+{cle:'bac-redige',beat:7,scene:'bac',set:{th:0,r5:1,t95:0},
   text:['À toi d’écrire. « En utilisant la loi de décroissance radioactive, déterminer, en jours, l’instant <i>t</i><sub>1</sub> où 95 % des noyaux d’iode 131 se sont désintégrés. »',`On donne ${Th} = 8 jours.`],
   redige:{sur:0.5,consigne:'Prends une feuille. Écris ta réponse comme au bac : l’expression littérale d’abord, puis la valeur. Ensuite, on compare.',
     indices:[`95 % sont partis. Écris d’abord ce qui reste, en fonction de ${N0}.`,`Remplace <i>N</i>(<i>t</i><sub>1</sub>) dans ${Nt} = ${N0}e<sup>−λ<i>t</i></sup>, simplifie par ${N0}, puis prends le logarithme.`],
@@ -407,9 +420,9 @@ const STEPS=[
       {t:`J’ai l’expression littérale : <i>t</i><sub>1</sub> = (${Th} / ln 2) × ln 20.`,p:0.125},
       {t:`J’ai la valeur avec son unité : <i>t</i><sub>1</sub> ≈ ${fr(T95,1)} jours.`,p:0.125}],
     note:'Le sujet de 2022 compte 0,5 point pour cette question. Le partage ligne par ligne est le nôtre.'}},
-{cle:'bac-copie',beat:7,scene:'bac',set:{th:1,t95:1},
+{cle:'bac-copie',beat:7,scene:'bac',set:{th:1,r5:0,t95:1},
   text:['Voici une rédaction complète : la loi écrite pour ce qui reste, l’expression littérale de <i>t</i><sub>1</sub>, puis la valeur avec son unité.','C’est la consigne des sujets : les expressions littérales avant les applications numériques.'],
-  tex:[[tx`N(t_1)=0{,}05\,N_0`,'N(t₁) = 0,05 N₀'],[tx`\iff e^{-\lambda t_1}=0{,}05`,'équivaut à e^(−λ t₁) = 0,05'],[tx`t_1=\dfrac{t_{1/2}}{\ln 2}\,\ln 20`,'t₁ = (t½ / ln 2) ln 20'],[tx`t_1=\dfrac{8}{\ln 2}\times\ln 20\approx ${TN(T95,1)}\ \text{jours}`,`t₁ ≈ ${fr(T95,1)} jours`]]},
+  tex:[[tx`N(t_1)=0{,}05\,N_0`,'N(t₁) = 0,05 N₀'],[tx`N_0\,e^{-\lambda t_1}=0{,}05\,N_0\iff e^{-\lambda t_1}=0{,}05`,'N₀ e^(−λ t₁) = 0,05 N₀ équivaut à e^(−λ t₁) = 0,05'],[tx`\lambda\,t_1=\ln\dfrac{1}{0{,}05}=\ln 20`,'λ t₁ = ln(1/0,05) = ln 20'],[tx`t_1=\dfrac{t_{1/2}}{\ln 2}\,\ln 20`,'t₁ = (t½ / ln 2) ln 20'],[tx`t_1=\dfrac{8}{\ln 2}\times\ln 20\approx ${TN(T95,1)}\ \text{jours}`,`t₁ ≈ ${fr(T95,1)} jours`]]},
 
 /* ===== 8. bilan ===== */
 {cle:'q1',beat:8,scene:'quiz',set:{qi:0,rv:0},
@@ -430,18 +443,19 @@ const STEPS=[
     {t:'8,0 × 10<sup>6</sup> noyaux',fb:`L’activité compte des désintégrations par seconde, pas des noyaux : <i>a</i> = λ${NI}, donc ${NI} = <i>a</i>/λ, bien plus grand que <i>a</i>.`,indice:'L’activité compte-t-elle des noyaux, ou des désintégrations par seconde ?'},
     {t:'<i>a</i> / λ',ok:true,fb:`Oui : <i>a</i> = λ${NI}, donc ${NI} = <i>a</i>/λ, avec λ en s<sup>−1</sup>.`},
     {t:'λ × <i>a</i>',fb:`Vérifie les unités : λ<i>a</i> est en s<sup>−2</sup>, ce n’est pas un nombre de noyaux. <i>a</i> = λ${NI}, donc ${NI} = <i>a</i>/λ.`,indice:'Quelle relation relie <i>a</i>, λ et le nombre de noyaux ?'}]}},
-{cle:'metier',beat:8,scene:'choix',set:{obj:1,vin:1},
+{cle:'metier',beat:8,scene:'metiers',set:{n:0},seq:[{p:{n:3},d:2200,w:200}],
   text:['Et après le bac ?','Des gens vivent de cette courbe. Le physicien médical règle la dose d’iode 131 d’un patient : assez pour soigner, pas plus. L’archéologue et le géologue choisissent l’horloge qui convient à leur os ou à leur roche.',{t:'Au Maroc, le CNESTEN, un centre public de recherche nucléaire, a un réacteur de recherche. Ses équipes y ont mis au point de l’iode 131 pour les hôpitaux.',fort:true}],
   html:()=>'<p class="small">Pour le physicien médical, le chemin commence par des études de physique ; pour le géologue, par la géologie : à la faculté des sciences, par exemple. Sources : Hespress, 15 novembre 2018 ; EcoActu, 9 mai 2019.</p>'},
-{cle:'fin',beat:8,scene:'end',seq:[{p:{n:4},d:2800,w:300}],
-  text:['Fin de la séance.'],html:()=>profileHTML()}
+{cle:'fin',beat:8,scene:'trace',set:{t:0,main:1,mini:0,autres:0,loi:0,guide:0,formule:0},seq:[{p:{loi:1},d:2000,w:700},{p:{formule:1},d:800}],
+  text:()=>[S.trace?'En pointillé, la courbe que tu as dessinée au début. En trait plein, celle que tu sais maintenant écrire, expliquer et utiliser pour lire un âge.':'Cette courbe, tu sais maintenant l’écrire, l’expliquer, et t’en servir pour lire un âge.'],html:()=>profileHTML()}
 ];
 // les étapes à geste : « Suivant » attend que l'élève l'ait fait. S.t[clé] : la date atteinte
-S.t={};
-const cible=st=>st.ctl==='mon'?(S.mon==null?Infinity:Math.min(D.vie[S.mon],st.vers)):st.vers;
+S.t={};S.sil={ch:0,lu:false};
+const cible=st=>st.ctl==='mon'?(S.mon==null?Infinity:Math.min(D.vie[S.mon],st.vers)):typeof st.vers==='function'?st.vers():st.vers;
 STEPS.forEach(st=>{
   if(st.vers)st.need=()=>(S.t[st.cle]||0)>=cible(st);
   if(st.ctl==='trace')st.need=()=>!!S.trace;
+  if(st.ctl==='silex')st.need=()=>S.sil.lu;
   if(st.ctl==='n0')st.need=()=>!!S.n0ok;});
 
 // « 30 % » : une espace fine insécable avant le signe, partout dans le panneau
@@ -502,10 +516,9 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
   const {phrase}=ctx.bilan();
-  const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','désintégrés ou restants'],['q2','λ en s⁻¹ avant N₀ = a₀/λ'],['q3','activité et nombre de noyaux']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
+  const ligne=phrase;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]}</li>`).join('');
   const bets=[];
   const d=bet('duel');if(d!=null)bets.push(d?'tu savais déjà qu’un atome ne vieillit pas':'l’idée du noyau qui « s’use » t’a tenté au départ');
@@ -513,7 +526,7 @@ function profileHTML(){
   const a=bet('alpha');if(a!=null)bets.push(a?'tu savais que α emporte 2 protons':'« α ne change que A » t’a tenté');
   const b=bet('bac-geste');if(b!=null)bets.push(b?'au bac, tu as écrit d’abord ce qui reste':'au bac, le piège « 95 % » t’a tenté');
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/radioactivite/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${S.n0vu?'<p class="small">Le calcul de <i>N</i><sub>0</sub> depuis une masse : refais-le dans les exercices.</p>':''}<div class="next"><div class="pari-k">Dans les exercices</div><ol><li>Écrire une désintégration et nommer son type.</li><li>Demi-vie, λ, τ et leurs unités ; ${N0} depuis une masse, puis l’activité.</li><li>Un instant, un âge, le choix du radioélément ; un exercice complet au format du bac.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><div class="pari-k">À retenir</div><ul class="retenir"><li>Un noyau se désintègre au hasard, sans mémoire : il ne vieillit pas.</li><li>Beaucoup de noyaux suivent une loi exacte : la moitié de ce qui reste part à chaque demi-vie.</li><li>Chaque sorte de noyau a sa demi-vie.</li><li>L’activité restante donne un âge, avec la bonne horloge.</li></ul><div class="pari-k">Les trois pièges</div><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${S.n0vu?'<p class="small">Le calcul de <i>N</i><sub>0</sub> depuis une masse : refais-le dans les exercices.</p>':''}<div class="next"><div class="pari-k">Dans les exercices</div><ol><li>Écrire une désintégration et nommer son type.</li><li>Demi-vie, λ, τ et leurs unités ; ${N0} depuis une masse, puis l’activité.</li><li>Un instant, un âge, le choix du radioélément ; un exercice complet au format du bac.</li></ol></div></details>`;
 }
 
 /* ---------- contrôles par étape ---------- */
@@ -531,50 +544,71 @@ function noteN0(v){
 function MASSE_RAPPORT(){return 1e-6/M_I;}
 const N0_BON=`<i>N</i><sub>0</sub> = (1,0 × 10<sup>−6</sup> g / ${M_I} g·mol<sup>−1</sup>) × 6,02 × 10<sup>23</sup> mol<sup>−1</sup> ≈ <b>${sciH(N0_I)}</b> noyaux. Son activité : ${a0} = λ${N0} ≈ ${sciH(A0_SAISIE)} Bq (λ ≈ ${sciH(LAM_I,2)} s<sup>−1</sup> pour 8 jours).`;
 const FORMES=[['Une droite qui descend',u=>1-.96*u],['Rien, puis une chute',u=>1/(1+Math.exp((u-.6)*16))],['Vite, puis lentement',u=>Math.exp(-3*u)]];
+const TIENS='Tiens : le temps passe';
 const CTL={
   // le temps passe tant que le bouton est tenu ; un son par départ, si l'élève le veut
-  temps:{html:st=>`<div class="ctl-btns tenir"><button type="button" class="ctl-btn" id="tenir"><span>Tiens : le temps passe</span></button><button type="button" class="ctl-btn alt" id="refais" hidden disabled>Recommencer</button><button type="button" class="ctl-btn alt son" id="son" aria-pressed="${geiger.actif}">Son</button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
+  // le bouton tenu ne change jamais de place, et rien ne paraît sous le doigt : au relâchement, il ne clique rien d'autre
+  temps:{html:st=>`<div class="ctl-btns tenir"><button type="button" class="ctl-btn" id="tenir"><span>${TIENS}</span></button><button type="button" class="ctl-btn alt son" id="son" aria-pressed="${geiger.actif}">Son</button><button type="button" class="ctl-btn alt" id="refais" hidden disabled>Recommencer</button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
     init(st){const sc=scenes[st.scene],b=$('#tenir'),rf=$('#refais'),so=$('#son'),fb=$('#tfb');let der='';
       if((S.t[st.cle]||0)>0){sc.p.t=st.base.t=st.pre.t=S.t[st.cle];sc.render();}else st.base.t=st.pre.t=0;
-      const sync=(tout)=>{const t=S.t[st.cle]||0,fini=t>=cible(st);
-        b.hidden=b.disabled=fini||cible(st)===Infinity;rf.hidden=!fini;rf.disabled=!fini;
+      const sync=(tout,tenu)=>{const t=S.t[st.cle]||0,att=cible(st)===Infinity,fini=t>=cible(st);
+        b.hidden=att;b.disabled=att||(fini&&!tenu);b.firstElementChild.textContent=fini?(tenu?'Relâche':'C’est fait'):TIENS;rf.hidden=rf.disabled=!fini||!!tenu;
         const h=ctx.ty(pct(st.note(t)));if(h!==der&&(tout||fini||!(geste&&geste.actif))){fb.innerHTML=h;der=h;}
         ctx.majNav();};
       geste=tenir(b,{RM,bref:1600,
         debut(){prendre(sc,['t','choisi']);},
         image(dt){const a=sc.p.t,c=cible(st);sc.p.t=Math.min(c,a+st.vit*dt/1000);
           if(geiger.actif&&compte(D.vie,a)>compte(D.vie,sc.p.t))geiger.tic();
-          S.t[st.cle]=sc.p.t;sc.render();if(sc.p.t>=c){sync(true);return false;}return true;},
-        fin(){sync(true);const n=$('#next');if(b.disabled&&n&&!n.disabled)n.focus({preventScroll:true});}});
+          S.t[st.cle]=sc.p.t;sc.render();return sc.p.t<c;},
+        fin(){sync(true,true);ctx.memoriser();},
+        lache(){sync(true);const n=$('#next');if(b.disabled&&n&&!n.disabled)n.focus({preventScroll:true});}});
       rf.addEventListener('click',()=>{prendre(sc,['choisi']);
         // une nouvelle foule : d'autres atomes, la même loi
-        D.vie=foule(mulberry32((Math.random()*2147483647)>>>0));
-        S.t={...S.t,[st.cle]:0};if(st.ctl==='mon'){S.mon=null;sc.p.choisi=-1;}sc.p.t=0;sc.render();sync(true);if(st.ctl==='mon')$('#hasard').hidden=$('#hasard').disabled=false;else b.focus();});
+        auHasard();
+        S.t={...S.t,[st.cle]:0};if(st.ctl==='mon'){S.mon=null;sc.p.choisi=-1;}sc.p.t=0;sc.render();sync(true);if(st.ctl==='mon')$('#hasard').hidden=$('#hasard').disabled=false;else b.focus();ctx.memoriser();});
       so.addEventListener('click',()=>{so.setAttribute('aria-pressed',String(geiger.basculer()));});
       sync(true);return sync;}},
   // choisir un atome, puis faire passer le temps
   mon:{html:st=>CTL.temps.html(st).replace('<div class="ctl-btns tenir">','<div class="ctl-btns tenir"><button type="button" class="ctl-btn alt" id="hasard">Choisis pour moi</button>'),
     init(st){const sc=scenes.foule,h=$('#hasard');
       // une autre foule que celle qu'on vient de regarder : sinon on saurait déjà lesquels partent tôt
-      if(!S.neuve){S.neuve=true;D.vie=foule(rng);}st.base.choisi=st.pre.choisi=sc.p.choisi=S.mon==null?-1:S.mon;sc.render();
+      if(!S.neuve){S.neuve=true;nouvelleFoule(qg==null?Math.random()*2147483647:GRAINE+1);}st.base.choisi=st.pre.choisi=sc.p.choisi=S.mon==null?-1:S.mon;sc.render();
       const sync=CTL.temps.init(st);h.hidden=h.disabled=S.mon!=null;
-      const pose=i=>{if(i<0||(S.t[st.cle]||0)>0)return;S.mon=i;prendre(sc,['t']);st.base.choisi=st.pre.choisi=sc.p.choisi=i;sc.render();h.hidden=h.disabled=true;sync(true);};
+      const pose=i=>{if(i<0||(S.t[st.cle]||0)>0)return;S.mon=i;prendre(sc,['t']);st.base.choisi=st.pre.choisi=sc.p.choisi=i;sc.render();h.hidden=h.disabled=true;sync(true);ctx.memoriser();};
       h.addEventListener('click',()=>{pose(Math.floor(Math.random()*NF));$('#tenir').focus();});
       sc.zone.style.pointerEvents='all';sc.zone.onpointerdown=e=>{const q=ctx.svgPt(e);pose(atomeEn(q.x,q.y));};}},
   course:{html:st=>CTL.temps.html(st),init(st){scenes.trace.vals=S.trace;CTL.temps.init(st);}},
+  // le silex : le charger en laissant passer le temps, puis le chauffer pour lire l'heure
+  silex:{html:()=>`<div class="ctl-btns tenir"><button type="button" class="ctl-btn" id="tenir"><span>${TIENS}</span></button><button type="button" class="ctl-btn" id="chauffe" hidden disabled>Chauffe-le au laboratoire</button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
+    init(st){const sc=scenes.grotte,b=$('#tenir'),c=$('#chauffe'),fb=$('#tfb'),L=S.sil;
+      const poser=()=>{const e={ch:L.ch,glow:L.lu?1:0,a300:L.lu?1:0};Object.assign(st.base,e);Object.assign(st.pre,e);Object.assign(sc.p,e);sc.render();};
+      const sync=tenu=>{const plein=L.ch>=1;b.disabled=plein&&!tenu;b.firstElementChild.textContent=plein?(tenu?'Relâche':'Il est chargé'):TIENS;
+        c.hidden=c.disabled=!plein||!!tenu||L.lu;
+        fb.innerHTML=L.lu?ctx.html(pct(`En chauffant, il rend son énergie en lumière : c’est la [[thermoluminescence]]. Plus il brille, plus il a attendu. Ici, <b>${ent(IRHOUD)} ans</b>, à 34 000 ans près. L’horloge de Jebel Irhoud, c’était la radioactivité du sol.`))
+          :plein?ctx.html('Le voilà chargé. Combien de temps a-t-il attendu ? Son énergie le dit : il faut la faire sortir.'):'';
+        ctx.majNav();};
+      poser();sync();
+      geste=tenir(b,{RM,bref:1600,debut(){prendre(sc,['ch']);sc.p.flam=0;},
+        image(dt){L.ch=Math.min(1,L.ch+dt/4200);sc.p.ch=st.base.ch=st.pre.ch=L.ch;sc.render();return L.ch<1;},
+        fin(){sync(true);ctx.memoriser();},lache(){sync();if(!c.disabled){ctx.voir(c);c.focus({preventScroll:true});}}});
+      c.addEventListener('click',()=>{if(L.lu)return;L.lu=true;c.disabled=true;prendre(sc,['ch']);sc.p.flam=0;
+        Object.assign(st.base,{glow:1,a300:1});Object.assign(st.pre,{glow:1,a300:1});
+        ctx.tween(sc,{glow:1},1500).then(()=>{if(ctx.etape()!==st)return;return ctx.tween(sc,{a300:1},800);});
+        ctx.memoriser();sync();ctx.voir(fb);const n=$('#next');if(n&&!n.disabled)n.focus({preventScroll:true});});}},
   // tracer sa courbe au doigt ; des formes toutes prêtes pour qui ne trace pas
-  trace:{html:()=>`<p class="ctl-note" id="trfb" aria-live="polite">Ou choisis une forme :</p><div class="ctl-btns formes">${FORMES.map(([n],i)=>`<button type="button" class="ctl-btn alt" data-f="${i}">${n}</button>`).join('')}</div>`,
-    init(st){const sc=scenes.trace,z=sc.zone,fb=$('#trfb');
+  trace:{html:()=>`<p class="ctl-note" id="trfb" aria-live="polite">Ou choisis une forme :</p><div class="ctl-btns formes">${FORMES.map(([n],i)=>`<button type="button" class="ctl-btn alt" data-f="${i}">${n}</button>`).join('')}<button type="button" class="ctl-btn alt efface" id="efface" hidden disabled>Effacer</button></div>`,
+    init(st){const sc=scenes.trace,z=sc.zone,fb=$('#trfb'),ef=$('#efface');
       z.style.pointerEvents='all';
       const T=traceur({zone:z,depart:1,vers:e=>{const q=ctx.svgPt(e);return {u:(q.x-TR.X(0))/(TR.X(TMAX)-TR.X(0)),v:(TR.Y(0)-q.y)/(TR.Y(0)-TR.Y(NF))};},
-        surTrace(v,c){ctx.stop();Object.assign(sc.p,st.pre);sc.vals=v;if(c<.97)S.trace=null;sc.render();},
+        surTrace(v,c){ctx.stop();Object.assign(sc.p,st.pre);sc.vals=v;ef.hidden=ef.disabled=c<.05;if(c<.97)S.trace=null;sc.render();},
         surFin(v,c){const der=v.reduce((a,x,i)=>x!=null?i:a,0);
           const deb=v.findIndex((x,i)=>i>0&&x!=null);
           if(deb>v.length*.12){fb.textContent='Pars du point de départ, en haut à gauche. Ou choisis une forme :';ctx.majNav();return;}
-          if(c>.55&&der>=v.length*.8){for(let i=1;i<deb;i++)v[i]=1+(v[deb]-1)*i/deb;for(let i=0,d=1;i<v.length;i++){if(v[i]==null)v[i]=d;d=v[i];}S.trace=[...v];sc.render();fb.innerHTML='C’est ta courbe. Tu peux la retracer, ou passer à la suite.';}
+          if(c>.55&&der>=v.length*.8){for(let i=1;i<deb;i++)v[i]=1+(v[deb]-1)*i/deb;for(let i=0,d=1;i<v.length;i++){if(v[i]==null)v[i]=d;d=v[i];}S.trace=[...v];sc.render();fb.textContent='C’est ta courbe. Tu peux la retracer, ou passer à la suite.';ctx.memoriser();}
           else fb.textContent='Va jusqu’au bout, à droite. Ou choisis une forme :';
           ctx.majNav();}});
-      if(S.trace)S.trace.forEach((x,i)=>{T.vals[i]=x;});sc.vals=T.vals;sc.render();
+      if(S.trace){S.trace.forEach((x,i)=>{T.vals[i]=x;});ef.hidden=ef.disabled=false;}sc.vals=T.vals;sc.render();
+      ef.addEventListener('click',()=>{T.effacer();S.trace=null;fb.textContent='Ou choisis une forme :';ctx.memoriser();ctx.majNav();root.querySelector('[data-f]').focus();});
       root.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{T.poser(FORMES[+b.dataset.f][1]);}));
       geste={stop(){T.demonter();z.style.pointerEvents='';}};}},
   n0:{html:()=>`<div class="ctl"><label class="saisie"><span><i>N</i><sub>0</sub> =</span><input id="n0in" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="par exemple 3,2 × 10^12"></label><div class="ctl-btns"><button type="button" class="ctl-btn" id="n0ok" disabled>Vérifier</button><button type="button" class="ctl-btn alt" id="n0voir">Voir le calcul</button></div></div><p class="ctl-note" id="n0fb"></p>`,
@@ -584,12 +618,12 @@ const CTL={
       inp.addEventListener('input',()=>{ok.disabled=!inp.value.trim();});
       const tester=()=>{const v=lireNombre(inp.value);
         if(!Number.isFinite(v)){fb.innerHTML='Écris un nombre, par exemple 3,2 × 10^12 ou 3,2e12.';return;}
-        if(proche(v,N0_I,{rel:0.03})){S.n0ok=true;S.n0val=inp.value;fb.innerHTML=`Oui. ${N0_BON}`;fini();$('#next').focus();}
+        if(proche(v,N0_I,{rel:0.03})){S.n0ok=true;S.n0val=inp.value;ctx.memoriser();fb.innerHTML=`Oui. ${N0_BON}`;fini();$('#next').focus();}
         else{S.n0essais=(S.n0essais||0)+1;fb.innerHTML=`<b>Pas tout à fait.</b> ${noteN0(v)}`;}
         ctx.voir(fb);};
       ok.addEventListener('click',tester);
       inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&inp.value.trim()){e.preventDefault();tester();}});
-      voir.addEventListener('click',()=>{S.n0ok=true;S.n0vu=true;fb.innerHTML=N0_BON;fini();ctx.voir(fb);$('#next').focus();});}}
+      voir.addEventListener('click',()=>{S.n0ok=true;S.n0vu=true;ctx.memoriser();fb.innerHTML=N0_BON;fini();ctx.voir(fb);$('#next').focus();});}}
 };
 
 // « Passer » : un bouton du panneau (les deux questions d'entrée) mène à une autre étape
@@ -597,7 +631,12 @@ const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(
 root.addEventListener('click',surSaut);
 
 return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,
-  reset(){S.neuve=false;S.t={};S.mon=null;S.trace=null;scenes.trace.vals=null;S.n0ok=false;S.n0vu=false;S.n0val='';S.n0essais=0;},
+  // ce que l'élève a fait de ses mains : gardé avec ses réponses, sur son appareil
+  etat:()=>({g:D.g,neuve:S.neuve,mon:S.mon,t:S.t,trace:S.trace&&S.trace.map(x=>Math.round(x*1000)/1000),n0ok:S.n0ok,n0vu:S.n0vu,n0val:S.n0val,sil:S.sil}),
+  retablir(o){if(Number.isFinite(o.g))nouvelleFoule(o.g);
+    S.neuve=!!o.neuve;S.mon=Number.isInteger(o.mon)&&o.mon>=0&&o.mon<NF?o.mon:null;S.t=o.t||{};S.trace=Array.isArray(o.trace)&&o.trace.length>9?o.trace:null;scenes.trace.vals=S.trace;
+    S.n0ok=!!o.n0ok;S.n0vu=!!o.n0vu;S.n0val=o.n0val||'';S.sil=o.sil||{ch:0,lu:false};},
+  reset(){S.neuve=false;S.sil={ch:0,lu:false};S.t={};S.mon=null;S.trace=null;scenes.trace.vals=null;S.n0ok=false;S.n0vu=false;S.n0val='';S.n0essais=0;},
   plain:s=>s.replace(/\u2063(\d+)\u2063[^\u2063]*\u2063([A-Za-z]+)/g,(m,A,X)=>A==='0'?X:`${X} ${A}`).replace(/λ/g,' lambda ').replace(/τ/g,' tau ').replace(/ ?%/g,' pour cent').replace(/\bln\b/g,'l n').replace(/N₀/g,'N zéro').replace(/β/g,'bêta ').replace(/γ/g,'gamma ').replace(/α/g,'alpha '),
   // on quitte une étape : son geste s'arrête
   quitter(){if(geste){geste.stop();geste=null;}scenes.foule.zone.style.pointerEvents='';},
