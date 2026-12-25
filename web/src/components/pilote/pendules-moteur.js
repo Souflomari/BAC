@@ -4,7 +4,7 @@
  * Leçon « Les pendules : torsion, pesant et simple » (plan : docs/refonte/specs/pendules.md).
  *
  * Neuf parties, 37 écrans et le bilan : l'énigme (une barre et trois fils), ce qu'il faut savoir, le fil qui se tord, la barre qui
- * pèse, la masse au bout du fil, régler et reconnaître, deux rappels ensemble, cinq sujets du bac (PC 2013 R, PC 2014 R, PC 2025 R,
+ * pèse, la masse au bout du fil, régler et reconnaître, deux moments ensemble, cinq sujets du bac (PC 2013 R, PC 2014 R, PC 2025 R,
  * SM 2012 R, SM 2012 N), le bilan. Filières SM et PC.
  *
  * Suite de `oscillateur-elastique` (même équation) et de `rotation` (même loi). Les scènes vivent dans pendules-scenes-{a,b}.js, les
@@ -39,10 +39,10 @@ return monterLecon(root, (ctx) => {
     ["Torsion : *θ̈* + (*C*/*J*_{Δ})·*θ* = 0", "le fil ramène ; vrai pour toute amplitude"],
     ["Pesant : *θ̈* + (*m*·*g*·*d*/*J*_{Δ})·*θ* = 0", "le poids ramène ; seulement pour les petits angles"],
     ["Le nombre devant *θ* vaut (2π/*T*_{0})²", "on le lit, puis on en tire la période"],
-    ["Pendule simple : *T*_{0} = 2π·√(*L*/*g*)", "ni la masse, ni l’amplitude"],
+    ["Pendule simple : *T*_{0} = 2π·√(*L*/*g*)", "petits angles : ni la masse, ni l’amplitude"],
     ["Synchrone : *L* = *J*_{Δ}/(*m*·*d*)", "le fil qui bat avec le pendule pesant"],
     ["Deux corps liés : une loi pour chacun", "l’inertie de la poulie s’ajoute à la masse"],
-    ["Deux rappels : on ajoute les moments", "avec leur signe"],
+    ["Deux moments : on les ajoute", "avec leur signe"],
   ];
 
   scenesA(ctx, O, outilsDessin(ctx));
@@ -90,7 +90,7 @@ return monterLecon(root, (ctx) => {
     { name: "La barre qui pèse", court: "Pesant" },
     { name: "La masse au bout du fil", court: "Simple" },
     { name: "Régler, vérifier, reconnaître", court: "Régler" },
-    { name: "Deux rappels ensemble", court: "Ensemble" },
+    { name: "Deux moments ensemble", court: "Ensemble" },
     { name: "Au bac", court: "Au bac" },
     { name: "Retour et bilan", court: "Bilan" },
   ];
@@ -131,11 +131,11 @@ return monterLecon(root, (ctx) => {
         label: "Le fil fait tourner la barre…",
         reveal: [{ p: { cp: 1 }, d: 900 }],
         ...VF([
-          ["dans le sens négatif", true, "Oui : il la ramène vers sa position de départ."],
+          ["dans le sens négatif", true, "Oui : il la ramène là où il n’est plus tordu."],
           ["dans le sens positif", false, "Il se tordrait alors de plus en plus.", "Un fil tordu cherche-t-il à se tordre davantage ?"],
           ["dans aucun sens", false, "Un fil tordu agit : essaie avec un élastique que tu tords entre tes doigts.", "Que fait un élastique tordu quand tu le lâches ?"],
         ]),
-        apres: { tex: [[tx`\mathcal M=-C\,\theta`, "ℳ = −C·θ"]], html: "<p>Deux fois plus tordu, il ramène deux fois plus fort. C’est le [[couple]]. *C* est la constante de torsion du fil : elle est grande si le fil est dur à tordre.</p>" },
+        apres: { tex: [[tx`\mathcal M=-C\,\theta`, "ℳ = −C·θ"]], html: "<p>𝓜 est le moment exercé par le fil, son [[couple]]. Deux fois plus tordu, il ramène deux fois plus fort. *C* est la constante de torsion du fil : elle est grande si le fil est dur à tordre.</p>" },
       } },
     { cle: "unite-c", beat: 2, scene: "mobile", set: R("torsion", { X: 0.6, cp: 1, tit: "Le couple de rappel", sub: "plus le fil est tordu, plus il ramène" }), sujet: "l’unité de la constante de torsion",
       text: ["Un moment se mesure en N·m. Un angle se mesure en radians."],
@@ -207,7 +207,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 3. La barre qui pèse ===== */
     { cle: "bras", beat: 3, scene: "mobile", set: R("pesant", { X: 0.6, P: 1, dd: 1, pl: 1, tit: "Une barre pendue par son bout", sub: "l’axe (Δ) est horizontal, G à la distance *d*" }), sujet: "le bras de levier du poids",
-      text: ["Cette fois, plus de fil à tordre. C’est le poids qui ramène la barre vers la verticale.", "Pour son moment, il faut la distance entre l’axe et la droite du poids."],
+      text: ["Cette fois, plus de fil à tordre. C’est le poids qui ramène la barre vers la verticale : on l’appelle un *pendule pesant*.", "Pour son moment, il faut la distance entre l’axe et la droite du poids."],
       pari: {
         label: "Cette distance vaut…",
         reveal: [{ p: { br: 1 }, d: 900 }],
@@ -236,12 +236,12 @@ return monterLecon(root, (ctx) => {
     { cle: "petit-angle", beat: 3, scene: "mobile", set: R("arc", { X: GRAND, tit: "L’arc et la hauteur", sub: "un cercle de rayon 1" }),
       text: ["Sur ce cercle, l’arc mesure *θ* et la hauteur mesure sin *θ*.", `À ${fr(GRAND, 0)} rad, l’arc dépasse nettement la hauteur. On referme l’angle jusqu’à ${fr(PETIT, 2)} rad, soit environ 11°.`],
       pari: {
-        label: `À ${fr(PETIT, 2)} rad, l’écart est…`,
+        label: `À ${fr(PETIT, 2)} rad, l’arc dépasse la hauteur…`,
         reveal: [{ p: { X: PETIT }, d: 2600, w: 200 }],
         ...BET([
           ["de moins de 1 %", "Oui, et c’est ce qui va nous sauver.", 1],
           ["d’environ 10 %", "L’écart fond bien plus vite que l’angle."],
-          ["de plus de 30 %", "À 1 rad, il n’était déjà que de 19 %. Il diminue avec l’angle."],
+          ["de plus de 30 %", `À ${fr(GRAND, 0)} rad, l’écart n’était déjà que de ${fr(100 * ecart(GRAND), 0)} %. Il diminue avec l’angle.`],
         ]),
         apres: { html: `<p>sin ${fr(PETIT, 2)} = ${fr(Math.sin(PETIT), 3)}. Pour un petit angle, en radians, on écrit sin *θ* ≈ *θ*.</p>` },
       } },
@@ -351,7 +351,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 5. Régler, vérifier, reconnaître ===== */
-    { cle: "trois-reglages", beat: 5, scene: "mobile", set: R("regle", { X: 0.1, L: 1, T: simple(1), tps: "0;4", chrono: 1, tit: "Quatre réglages", sub: "un pendule simple" }), ctl: "reglages",
+    { cle: "trois-reglages", beat: 5, scene: "mobile", set: R("regle", { X: 0.1, L: 1, T: simple(1), tps: "0;4", chrono: 1, tit: "Un pendule simple à régler" }), ctl: "reglages",
       need: () => !!S.peCib, needLabel: `Obtiens T₀ = ${fr(REG.cible, 1)}\u00a0s sur la Lune`, sujet: "ce qui change la période d’un pendule simple",
       text: [`Sur la Lune, *g* ne vaut que ${fr(G_LUNE, 1)} ${um}. Règle le pendule pour qu’il batte ${fr(REG.cible, 1)} s là-haut.`] },
     { cle: "homogene", beat: 5, scene: "mobile", set: R("pesant", { forme: "fil", X: 0.35, lL: "*L*", tit: "Vérifier une formule", sub: "par les unités" }), sujet: "vérifier une formule par ses dimensions",
@@ -379,7 +379,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: `<p>Sur II, chaque crête vaut ${fr(100 * FLU.q, 0)} % de la précédente. L’enveloppe d’un frottement solide est une droite ; celle d’un frottement fluide est une courbe qui s’aplatit.</p>` },
       } },
 
-    /* ===== 6. Deux rappels ensemble ===== */
+    /* ===== 6. Deux moments ensemble ===== */
     { cle: "compose-pari", beat: 6, scene: "mobile", set: R("compose", { X: COM.X, T: COM_T, tps: `0;${(2 * COM_T).toFixed(4)};${(2 * COM_T + 2 * COM_TL).toFixed(4)}`, tit: "Un ressort, une poulie, une charge", sub: "le fil ne glisse pas" }), seq: [{ p: { av: 1 }, d: 1990, w: 300 }],
       text: ["Un fil passe sur une poulie. Il relie un ressort et une charge, qui oscille.", "On remplace la poulie légère par une poulie lourde. Le reste ne change pas."],
       pari: {
@@ -407,7 +407,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`\ddot z+\dfrac{K}{m+\frac{J_\Delta}{R^2}}\,z=0`, "z̈ + (K/(m + J_Δ/R²))·z = 0"]], html: `<p>On élimine *T*_{1} et *T*_{2}. La poulie s’ajoute à la masse. Avec *K* = ${fr(COM.K, 0)} N·m⁻¹, *m* = ${fr(COM.m, 0)} kg et *J*_{Δ}/*R*² = ${fr(COM.jr2, 0)} kg, on retrouve ${fr(COM_TL, 1)} s.</p>` },
       } },
-    { cle: "spirale", beat: 6, scene: "mobile", set: R("spirale", { X: 0.3, P: 1, cp: 1, tit: "Une masse au-dessus de l’axe", sub: "un ressort spiral la redresse" }), sujet: "la condition pour osciller avec deux rappels",
+    { cle: "spirale", beat: 6, scene: "mobile", set: R("spirale", { X: 0.3, P: 1, cp: 1, tit: "Une masse au-dessus de l’axe", sub: "un ressort spiral la redresse" }), sujet: "la condition pour osciller quand le poids écarte",
       text: ["Une tige sans masse, de longueur *L*, porte une masse *m* au-dessus de l’axe. Le poids l’écarte de la verticale. Un ressort spiral la ramène.", "Les angles restent petits."],
       deriv: [
         { tex: tx`\mathcal M(\vec P)=+\,m\,g\,L\,\theta`, alt: "ℳ(P⃗) = +m·g·L·θ", r: "il écarte" },
@@ -472,7 +472,7 @@ return monterLecon(root, (ctx) => {
       text: [`Question 1 (${pts(P25.bareme[0])} pt) : établir l’équation différentielle vérifiée par θ(t). Voici le début de la copie.`],
       deriv: [
         { tex: tx`\sum\mathcal M_\Delta=J_\Delta\,\ddot\theta`, alt: "Σℳ_Δ = J_Δ·θ̈", r: "la loi de la rotation" },
-        { tex: tx`\mathcal M(\vec P)=\mathcal M(\vec R)=0`, alt: "ℳ(P⃗) = ℳ(R⃗) = 0", r: "portés par l’axe" },
+        { tex: tx`\mathcal M(\vec P)=\mathcal M(\vec R)=0`, alt: "ℳ(P⃗) = ℳ(R⃗) = 0", r: "poids et tension du fil : portés par l’axe" },
       ],
       pari: {
         label: "La ligne suivante est…",
@@ -509,14 +509,13 @@ return monterLecon(root, (ctx) => {
           ["−(C_{1} − C_{2})·*θ*", false, "Ce serait vrai si la partie du bas aidait la tige à s’écarter.", "Dans quel sens la partie du bas fait-elle tourner la tige ?"],
           ["−C_{1}·C_{2}·*θ*", false, "Deux moments s’ajoutent, ils ne se multiplient pas.", "La relation fondamentale contient Σ𝓜. Que veut dire Σ ?"],
         ]),
-        apres: { html: `<p>Le sujet écrit C = k/L : une partie plus courte est plus dure à tordre. Donc C_{1} = C_{0}·ℓ/z et C_{2} = C_{0}·ℓ/(ℓ − z).</p><p>Leur somme, C_{0}·ℓ²/(z·(ℓ − z)), donne l’équation à montrer à la question 1 (${pts(S12.bareme[0])} pt).</p>` },
+        apres: { html: `<p>Le sujet écrit C = k/L : une partie plus courte est plus dure à tordre. Le fil entier a une longueur ℓ et une constante C_{0}. La partie du haut mesure z, celle du bas ℓ − z. Donc C_{1} = C_{0}·ℓ/z et C_{2} = C_{0}·ℓ/(ℓ − z).</p><p>Leur somme, C_{0}·ℓ²/(z·(ℓ − z)), donne l’équation à montrer à la question 1 (${pts(S12.bareme[0])} pt).</p>` },
       } },
     calcul({ cle: "sm12-b", beat: 7, scene: "courbe", tag: smp, set: C("sm12", { tit: "SM 2012 R, la figure 2", sub: "l’accélération angulaire en fonction de l’angle" }), sujet: "tirer une période de l’accélération",
-      html: () => passer("bac-redige"),
       text: ["« La courbe de la figure 2 représente la variation de l’accélération angulaire de la tige en fonction de l’abscisse angulaire θ dans le cas où z = ℓ/2. »", `Question 3.1 (${pts(S12.bareme[2])} pt) : « Déterminer la valeur de T_{0} dans ce cas. »`] }),
     { cle: "bac-redige", beat: 7, scene: "mobile", tag: sms, set: R("pesant", { forme: "disque", X: 0.35, dd: 1, pl: 1, tit: "SM 2012 N, un pendule pesant", sub: "une tige, un disque à son bout" }), sujet: "rédiger l’équation et la période d’un pendule pesant",
-      text: [`Une question neuve : SM 2012, session normale. Une tige de masse m_{2} porte à son bout un disque de masse m_{1} : m_{1} + m_{2} = ${fr(1000 * N12.m, 0)} g. G est à d = ${fr(100 * N12.d, 0)} cm de l’axe. J_{Δ} = 9,8.10⁻² kg.m², g_{0} = ${fr(N12.g, 1)} m.s⁻², π² = 10, sin θ ≈ θ. Aucun frottement.`,
-        "« En appliquant la relation fondamentale de la dynamique relative à la rotation du pendule pesant, déterminer l’équation différentielle que vérifie l’angle θ dans le cas de faibles oscillations. »",
+      text: [`SM 2012, session normale. Une tige (masse m_{2}) porte un disque (masse m_{1}) : m_{1} + m_{2} = ${fr(1000 * N12.m, 0)} g. d = ${fr(100 * N12.d, 0)} cm ; J_{Δ} = 9,8.10⁻² kg.m² ; g_{0} = ${fr(N12.g, 1)} m.s⁻² ; π² = 10.`,
+        "« En appliquant la relation fondamentale de la dynamique […], déterminer l’équation différentielle que vérifie l’angle θ dans le cas de faibles oscillations. »",
         "« Trouver, en fonction de J_{Δ}, d, m_{1}, m_{2} et g_{0} l’expression de la période propre T_{0} du pendule […]. Calculer T_{0}. »"],
       redige: { sur: 0.75, consigne: "Prends une feuille. Écris les deux réponses comme au bac. Ensuite, on compare.",
         indices: ["Commence par les forces, puis leurs moments par rapport à l’axe. La masse du pendule est m_{1} + m_{2}.", "Compare ton équation avec θ̈ = −(2π/T_{0})²·θ, puis remplace par les valeurs."],
@@ -530,9 +529,9 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 8. Retour et bilan ===== */
     { cle: "retour", beat: 8, scene: "mobile", set: R("rang", { cfg: "retour", tps: `0;${(3 * RET.T).toFixed(4)}`, tit: "Une bille collée au bout de la barre", sub: `la bille a la masse de la barre ; *ℓ* = ${cm(BAR.l)}` }), sujet: "le fil synchrone de la barre et de sa bille",
-      text: ["On colle au bout de la barre une bille de même masse *m*. Quel fil bat maintenant avec elle ?"],
+      text: ["On colle au bout de la barre une petite bille de même masse *m*. Quel fil bat maintenant avec elle ?"],
       deriv: [
-        { tex: tx`J_\Delta=\tfrac13\,m\,\ell^2+m\,\ell^2=\tfrac43\,m\,\ell^2`, alt: "J_Δ = m·ℓ²/3 + m·ℓ² = (4/3)·m·ℓ²", r: "la barre, plus la bille" },
+        { tex: tx`J_\Delta=\tfrac13\,m\,\ell^2+m\,\ell^2=\tfrac43\,m\,\ell^2`, alt: "J_Δ = m·ℓ²/3 + m·ℓ² = (4/3)·m·ℓ²", r: "la barre, plus la bille, ponctuelle" },
         { tex: tx`M=2m\ ;\quad d=\tfrac34\,\ell`, alt: "M = 2m ; d = 3ℓ/4", r: "G est entre le milieu et le bout" },
         { tex: tx`L=\dfrac{J_\Delta}{M\,d}`, alt: "L = J_Δ/(M·d)", r: "le pendule simple synchrone" },
       ],
@@ -613,7 +612,7 @@ return monterLecon(root, (ctx) => {
       sinon: "Élève *T*_{0} = 2π·√(*J*_{Δ}/C) au carré, isole C, puis remplace." },
     "sm12-b": { nom: "*T*_{0}", unite: "s", ex: "2,4", val: S12.T, p: { rv: 1 },
       bon: `Une division vaut 8 rad.s⁻² en hauteur et π/16 rad en largeur. Au bout de la droite, *θ* = π/4 et θ̈ = −${fr(S12.A, 0)}. Donc (2π/*T*_{0})² = −θ̈/*θ* = ${fr(S12.w2, 0)} s⁻², et *T*_{0} = <b>${fr(S12.T, 2)} s</b>.`,
-      pieges: [[(2 * Math.PI) / S12.w2, "Tu as oublié la racine : −θ̈/*θ* vaut (2π/*T*_{0})²."], [2 * Math.PI * Math.sqrt(S12.w2), "Tu as retourné la fraction : *T*_{0} = 2π/√(−θ̈/*θ*)."], [S12.T * Math.SQRT2, "Relis les deux échelles : chaque flèche couvre deux divisions."], [S12.T / Math.SQRT2, "Relis les deux échelles : chaque flèche couvre deux divisions."], [1 / Math.sqrt(S12.w2), "Il manque 2π."]],
+      pieges: [[(2 * Math.PI) / S12.w2, "Tu as oublié la racine : −θ̈/*θ* vaut (2π/*T*_{0})²."], [2 * Math.PI * Math.sqrt(S12.w2), "Tu as retourné la fraction : *T*_{0} = 2π/√(−θ̈/*θ*)."], [S12.T * Math.SQRT2, "Relis les deux échelles : chaque flèche couvre deux divisions."], [S12.w2, "C’est (2π/*T*_{0})². Il reste à en tirer *T*_{0}."], [S12.T / Math.SQRT2, "Relis les deux échelles : chaque flèche couvre deux divisions."], [1 / Math.sqrt(S12.w2), "Il manque 2π."]],
       sinon: "Prends un bout de la droite : lis *θ* et θ̈ avec les deux échelles. Puis (2π/*T*_{0})² = −θ̈/*θ*." },
   };
 
@@ -641,7 +640,7 @@ return monterLecon(root, (ctx) => {
 <label><span><i>L</i></span><input id="pe-l" type="range" min="0" max="${REG.L.length - 1}" step="1" value="${REG.L.length - 1}" aria-label="Longueur du fil, en mètres"><output id="pe-lo" for="pe-l"></output></label>
 <label><span><i>m</i></span><input id="pe-m" type="range" min="0" max="${REG.m.length - 1}" step="1" value="1" aria-label="Masse de la bille, en grammes"><output id="pe-mo" for="pe-m"></output></label>
 <label><span><i>θ</i><sub>m</sub></span><input id="pe-x" type="range" min="0" max="${REG.X.length - 1}" step="1" value="1" aria-label="Amplitude, en radians"><output id="pe-xo" for="pe-x"></output></label></div>
-<p class="say fort" id="pe-fort" hidden>Ni la masse ni l’amplitude ne changent la période : seulement la longueur et la pesanteur.</p></div>`,
+<p class="say fort" id="pe-fort" hidden>Aux petits angles, ni la masse ni l’amplitude ne changent la période : seulement la longueur et la pesanteur.</p></div>`,
       init() {
         const s = scenes.mobile, il = $("#pe-l"), im = $("#pe-m"), xi = $("#pe-x"), lune = $("#pe-lune"), terre = $("#pe-terre"), et = $("#pe-etat"), fort = $("#pe-fort");
         if (!il || !im || !xi) return;
@@ -650,7 +649,7 @@ return monterLecon(root, (ctx) => {
           const L = REG.L[Number(il.value)], m = REG.m[Number(im.value)], X = REG.X[Number(xi.value)], T = simple(L, g), ok = reussi(L, g);
           $("#pe-lo").textContent = `${fr(L, 2)} m`; $("#pe-mo").textContent = `${fr(1000 * m, 0)} g`; $("#pe-xo").textContent = `${fr(X, 2)} rad`;
           $("#pe-res").innerHTML = `<span class="pe-nc"><i class="pe-t">T</i><sub>0</sub> = ${fr(T, 1)} s</span> <span class="pe-nc">· ${g === G ? "sur Terre" : "sur la Lune"}</span>`;
-          Object.assign(s.p, { L, m, X, T, av: 0, sub: `un pendule simple, *g* = ${fr(g, 1)} m·s^{−2}` }); s.render();
+          Object.assign(s.p, { L, m, X, T, av: 0 }); s.render();
           if (ok) S.peCib = true;
           et.textContent = ok ? "Réussi. Change maintenant la masse, puis l’amplitude." : g === G ? "Tu es encore sur Terre." : T > REG.cible ? "Trop lent." : "Trop rapide.";
           lune.disabled = g === G_LUNE; terre.disabled = g === G; fort.hidden = !S.peCib; ctx.majNav();
@@ -678,7 +677,7 @@ return monterLecon(root, (ctx) => {
           const v = lireNombre(inp.value.replace(/\s*(m|s|N[·.\s]?m.*)\s*$/i, ""));
           if (!Number.isFinite(v)) { fb.textContent = `Écris un nombre, par exemple ${c.ex}.`; return; }
           if (proche(v, c.val, { rel: 0.03 })) { e.ok = true; e.val = inp.value; ctx.memoriser(); dire(`Oui. ${c.bon}`); fini(); $("#next").focus(); }
-          else { e.essais++; ctx.memoriser(); const p = c.pieges.find(([x]) => proche(v, x, { rel: 0.03 })); dire(`<b>Pas tout à fait.</b> ${p ? p[1] : c.sinon}`); }
+          else { e.essais++; ctx.memoriser(); const p = c.pieges.filter(([x]) => proche(v, x, { rel: 0.03 })).sort((a, b) => Math.abs(v - a[0]) - Math.abs(v - b[0]))[0]; dire(`<b>Pas tout à fait.</b> ${p ? p[1] : c.sinon}`); }
           ctx.voir(fb);
         };
         ok.addEventListener("click", tester);

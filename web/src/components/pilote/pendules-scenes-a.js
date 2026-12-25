@@ -165,6 +165,7 @@ export function jeuPendule(ctx, O, D) {
 
     pesant: {
       build(g, t) {
+        g.setAttribute("transform", "translate(0 46)"); // de la place pour R⃗ sous le titre
         t.plaf = E("g", {}, g); plafond(t.plaf, 430, 150, 62); L(t.plaf, "k-ink", 3, 430, 150, 430, 190);
         t.v = L(g, "k-dim", 2.5, 430, 190, 430, 672, { "stroke-dasharray": "8 8" });
         t.lig = L(g, "k-dim", 2.5, 0, 0, 0, 0, { "stroke-dasharray": "5 8" });
@@ -184,8 +185,9 @@ export function jeuPendule(ctx, O, D) {
         const bille = f === "fil"; t.G.style.display = bille ? "none" : ""; setC(t.G, g[0], g[1]); setT(t.lG, g[0] + 34 * c, g[1] - 34 * s + 8); op(t.lG, bille ? 0 : 1);
         const m = Q(f === "barre" ? 170 : 215); setT(t.ld, m[0] + 34 * c, m[1] - 34 * s + 4); op(t.ld, p.dd); setFx(t.lL, p.lL); const m2 = Q(f === "barre" ? 330 : 250); setT(t.lL, m2[0] + 36 * c, m2[1] - 36 * s + 8);
         setFx(t.lO, p.ab ? "A" : "(Δ)"); const b = Q(430); setT(t.lB, b[0] + 20, b[1] + 6); op(t.lB, p.ab);
-        const lP = 150; t.P.set(g[0], g[1], g[0], g[1] + lP * ou(p.P), 18); op(t.P.g, p.P); setT(t.lP, g[0] + 20, g[1] + lP - 2); op(t.lP, p.P > 0.9 ? 1 : 0);
-        t.R.set(ox, oy, ox - 26 * ou(p.R), oy - 96 * ou(p.R), 18); op(t.R.g, p.R); setT(t.lR, ox - 44, oy - 66); op(t.lR, p.R > 0.9 ? 1 : 0); t.plaf.style.opacity = 1 - 0.75 * ou(p.R);
+        const lP = 150; t.P.set(g[0], g[1], g[0], g[1] + lP * ou(p.P), 18); op(t.P.g, p.P); { const k = f === "barre" && Math.abs(th) < 0.3; setT(t.lP, g[0] + (k ? -26 : 20), g[1] + lP - 2); t.lP.setAttribute("text-anchor", k ? "middle" : "start"); } op(t.lP, p.P > 0.9 ? 1 : 0);
+        // la réaction pour une barre lâchée sans vitesse, à l’échelle de P⃗
+        { const s = Math.sin(p.X), rx = -112 * s * Math.cos(p.X), ry = -150 * (1 - 0.75 * s * s); t.R.set(ox, oy, ox + rx * ou(p.R), oy + ry * ou(p.R), 18); setT(t.lR, ox + rx - 26, oy + ry + 40); } op(t.R.g, p.R); op(t.lR, p.R > 0.9 ? 1 : 0); t.plaf.style.opacity = 1 - 0.75 * ou(p.R);
         setL(t.lig, g[0], oy - 20, g[0], g[1]); op(t.lig, p.br); setL(t.br, ox, oy, ox + (g[0] - ox) * ou(p.br), oy); op(t.br, p.br); setT(t.lbr, g[0] + 18, oy + 10); op(t.lbr, p.br > 0.9 ? 1 : 0);
         t.ang.setAttribute("d", p.br > 0.9 ? `M${f1(g[0] - 18)} ${oy}v18h18` : "");
         const pl = p.pl; op(t.pl.g, pl); op(t.lp, pl);
@@ -229,7 +231,7 @@ export function jeuPendule(ctx, O, D) {
         t.fg = L(g, "k-ink", 3.5, 0, 0, 0, 0); t.fd = L(g, "k-ink", 3.5, 0, 0, 0, 0); t.sp = E("path", { class: "k-ink nofill", "stroke-width": 3.5, "stroke-linejoin": "round" }, g);
         t.b = E("g", {}, g); E("rect", { x: -48, y: -34, width: 96, height: 68, rx: 4, class: "cell k-ink", "stroke-width": 3.5 }, t.b); E("circle", { r: 5, class: "s-ink" }, t.b);
         t.eq = L(g, "k-dim", 2.5, cx + r - 80, 470, cx + r + 190, 470, { "stroke-dasharray": "8 8" }); t.leq = lab(g, cx + r + 200, 479, "équilibre", "nw-l s-ink", "start");
-        t.z = fleche(g, "ink", 3); t.z.set(cx + r + 150, 470, cx + r + 150, 610, 16); t.lz = lab(g, cx + r + 170, 612, "*z*", "nw-g s-ink", "start");
+        t.z = fleche(g, "ink", 3); t.lz = lab(g, cx + r + 170, 500, "*z*", "nw-g s-ink", "start");
         t.f = ["T1", "T2", "T2b", "P"].map((k) => ({ k, h: fleche(g, "ink", 7), l: lab(g, 0, 0, k === "P" ? "*P⃗*" : k === "T1" ? "*T*_{1}" : "*T*_{2}", "nw-g s-ink", k === "T1" ? "end" : "start") }));
         lab(g, cx - r - 60, 560, "ressort", "nw-l s-ink", "end"); t.lj = lab(g, cx + r + 26, 200, "", "nw-g s-ink", "start");
       },
@@ -240,8 +242,9 @@ export function jeuPendule(ctx, O, D) {
         const n = 9, y1 = 655, pas = (y1 - ys - 26) / n; let d = `M${xg} ${f1(ys)}v14`;
         for (let i = 0; i < n; i++) { const y = ys + 14 + i * pas; d += `C${xg + 34} ${f1(y - 2)} ${xg + 34} ${f1(y + pas * 0.75)} ${xg} ${f1(y + pas * 0.7)}S${xg - 34} ${f1(y + pas * 0.55)} ${xg} ${f1(y + pas)}`; }
         t.sp.setAttribute("d", `${d}V668`);
-        const vz = p.P > 0.01 || p.T1 > 0.01; op(t.z.g, vz ? 1 : 0); op(t.lz, vz ? 1 : 0);
-        const V = { T1: [xg, cy, 118, p.T1], T2: [xd, cy, 82, p.T2], T2b: [xd, yb - 34, -82, p.T2], P: [xd, yb, 116, p.P] };
+        const vz = p.P > 0.01 || p.T1 > 0.01; op(t.z.g, vz ? 1 : 0); op(t.lz, vz ? 1 : 0); t.z.set(cx + r + 150, 470, cx + r + 150, yb, 14);
+        // la charge est sous l’équilibre : elle remonte, donc T₁ > T₂ > P (écarts agrandis pour l’œil, ordre exact)
+        const V = { T1: [xg, cy, 140, p.T1], T2: [xd, cy, 118, p.T2], T2b: [xd, yb - 34, -118, p.T2], P: [xd, yb, 96, p.P] };
         t.f.forEach(({ k, h, l }) => { const [x, y, lg, o] = V[k]; h.set(x, y, x, y + lg * ou(o), 18); op(h.g, o); setT(l, x + (k === "T1" ? -20 : 20), y + lg * (k === "T2b" ? 0.75 : 0.9) + 6); op(l, o > 0.9 ? 1 : 0); });
       },
     },

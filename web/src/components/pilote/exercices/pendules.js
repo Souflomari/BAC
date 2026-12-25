@@ -16,7 +16,7 @@ const capa = (...n) => n.flatMap((k) => [`pc-sm 1.4.4.${k}`, `pc-pc 1.4.4.${k}`]
 
 const u = (s) => `\\ \\mathrm{${s}}`;
 /** écriture scientifique, avec « = » ou « ≈ » */
-const sci = (x) => { const e = Math.floor(Math.log10(x) + 1e-9), m = x / 10 ** e; return `${eg(m)}\\times10^{${e}}`; };
+const sci = (x) => { const e = Math.floor(Math.log10(Number(x.toPrecision(3))) + 1e-9), m = x / 10 ** e; return `${eg(m)}\\times10^{${e}}`; };
 /** un coefficient devant une lettre : 1 ne s’écrit pas */
 const co = (x) => (x === 1 ? "" : `${netT(x)}\\,`);
 const NMR = u("N\\cdot m\\cdot rad^{-1}"), NPM = u("N\\cdot m^{-1}"), S2 = u("s^{-2}");
@@ -24,7 +24,7 @@ const RS = u("rad\\cdot s^{-1}"), RS2 = u("rad\\cdot s^{-2}"), MS = u("m\\cdot s
 const uRS = "rad·s⁻¹", uRS2 = "rad·s⁻²", uMS2 = "m·s⁻²", uKM2 = "kg·m²", uNM = "N·m";
 const TP = "\\dot\\theta", TPP = "\\ddot\\theta", JD = "J_\\Delta", MD = "\\sum M_\\Delta";
 /** c chiffres significatifs, en écriture ordinaire */
-const nb = (x, c = 3) => frTex(x, Math.max(0, c - 1 - Math.floor(Math.log10(Math.abs(x) || 1))));
+const nb = (x, c = 3) => frTex(x, Math.max(0, c - 1 - Math.floor(Math.log10(Math.abs(Number(x.toPrecision(c))) || 1) + 1e-9)));
 const net = (x) => String(+x.toFixed(4)).replace(".", ",").replace("-", "−");      // 0,25 ; 2 : un nombre rond, pour une figure
 const netT = (x) => net(x).replace(",", "{,}").replace("−", "-");
 const exT = (x) => String(+x.toFixed(6)).replace(".", "{,}");                       // toutes les décimales : 26,25 mJ et 0,02625 J vont ensemble
@@ -107,7 +107,7 @@ const GABARITS = [
     titre: "Une barre pendue à un fil",
     niveau: 1,
     capacites: capa(13, 17, 18),
-    erreurs: ["fraction retournée", "racine oubliée", "2π oublié", "carré oublié", "4π² oublié", "période et fréquence confondues", "période liée à l’amplitude", "effet inversé", "raideur d’un ressort"],
+    erreurs: ["fraction retournée", "racine oubliée", "2π oublié", "carré oublié", "4π² oublié", "période et fréquence confondues", "période liée à l’amplitude", "effet inversé", "signe d’un moment", "moment non proportionnel à l’angle"],
     gen(h) {
       const direct = h.pick([true, false]);
       const t = tire(() => { const j = h.int(4, 60) / 4, c = h.int(4, 90); return { j, c, T: periode(j * 1e-3, c * 1e-3) }; }, (s) => s.T >= 0.5 && s.T <= 6 && Math.abs(s.T - 1) > 0.1 && s.j !== s.c);
@@ -135,13 +135,13 @@ const GABARITS = [
         enonce: `<p>Une barre pend par son centre à un fil vertical. Son moment d’inertie par rapport au fil est $${JD}=${pj(t.j, -3)}${KM2}$. On mesure sa période propre : $${TZ}=${netT(T2)}${SEC}$. On néglige les frottements.</p>`,
         questions: [
           nombre("Calculer la constante de torsion $C$ du fil.", Cc, TOL, "N·m·rad⁻¹", `Élève au carré l’expression de $${TZ}$, puis isole $C$.`, [[(4 * PI * PI * J) / T2, `$${TZ}$ doit être au carré.`, "carré oublié"], [J / (T2 * T2), "Il manque $4\\pi^2$.", "4π² oublié"], [(2 * PI * J) / (T2 * T2), "$2\\pi$ doit être au carré.", "carré oublié"], [(4 * PI * PI * J) * T2 * T2, `On divise par $${TZ}^2$.`, "fraction retournée"], [1 / Cc, "La fraction est retournée.", "fraction retournée"]], "la constante de torsion"),
-          qcm(h, "$C$ s’exprime en…", "$\\mathrm{N\\cdot m\\cdot rad^{-1}}$", [["$\\mathrm{N\\cdot m\\cdot rad}$", "Un moment divisé par un angle, pas multiplié.", "fraction retournée"], ["$\\mathrm{N\\cdot m^{-1}}$", "C’est l’unité de la raideur d’un ressort.", "raideur d’un ressort"]], "l’unité de C"),
+          qcm(h, "Le moment du couple de rappel du fil est…", "$-C\\,\\theta$", [["$+C\\,\\theta$", "Le fil ramène : son moment est de signe opposé à $\\theta$.", "signe d’un moment"], ["$-\\dfrac{C}{\\theta}$", "Plus le fil est tordu, plus il ramène : le moment est proportionnel à l’angle.", "moment non proportionnel à l’angle"]], "le couple de rappel"),
           effet,
         ],
         correction: [
           { tex: `${TZ}=2\\pi\\sqrt{\\dfrac{${JD}}{C}}\\ \\Rightarrow\\ C=\\dfrac{4\\pi^2\\,${JD}}{${TZ}^2}` },
-          { tex: `C=\\dfrac{4\\pi^2\\times${pj(t.j, -3)}}{${netT(T2)}^2}\\approx${sci(Cc).replace("\\approx ", "").replace(/^=/, "")}${NMR}` },
-          { t: "$\\mathcal M=-C\\,\\theta$ : $C$ est un moment divisé par un angle, en $\\mathrm{N\\cdot m\\cdot rad^{-1}}$." },
+          { tex: `C=\\dfrac{4\\pi^2\\times${pj(t.j, -3)}}{${netT(T2)}^2}${sci(Cc)}${NMR}` },
+          { t: "$\\mathcal M=-C\\,\\theta$ : le moment est proportionnel à l’angle, et de signe opposé." },
           quoi === "a" ? { t: `L’amplitude n’est pas dans $${TZ}$ : la période ne change pas.` } : { t: `$${TZ}$ suit $\\sqrt{${quoi === "J" ? JD : "1/C"}}$, et $\\sqrt{${k}}=${rk}$ : la période est ${quoi === "J" ? "multipliée" : "divisée"} par ${rk}.` },
         ],
       };
@@ -205,22 +205,22 @@ const GABARITS = [
       const i = h.int(0, 3), T = Ds[i] / 10, T2 = T * T;
       const pente = xs.reduce((n, x, k) => n + (Ds[k] / 10) ** 2 / x, 0) / 4, val = tor ? (4 * PI * PI * 1e-3) / pente : (4 * PI * PI) / pente;
       const nomX = tor ? `$${JD}$ ($10^{-3}\\ \\mathrm{kg\\cdot m^2}$)` : "$L$ (m)";
-      const Tr = tor ? 1.8 + h.int(0, 8) / 10 : 1.2 + h.int(0, 6) / 10, am = tor ? [0.2, 0.6, 1.0, 1.4] : [0.1, 0.5, 1.0, 1.4], b2 = h.melange([1.002, 0.999, 1.001, 0.998]);
-      const Ta = am.map((a, k) => Tr * (tor ? b2[k] : allonge(a)));
+      const Tr = tor ? 1.8 + h.int(0, 8) / 10 : 1.2 + h.int(0, 6) / 10, am = tor ? [0.2, 0.6, 1.0, 1.4] : [0.1, 0.5, 1.0, 1.4], b2 = h.pick([[0, 1, -1, 0], [1, -1, 0, 1], [-1, 1, 0, -1], [0, -1, 1, 0]]);
+      const Ta = am.map((a, k) => tor ? Tr + b2[k] / 100 : Tr * allonge(a));
       return {
-        enonce: `<p>${tor ? "Une barre pend par son centre à un fil. On change son moment d’inertie en déplaçant des masselottes" : "Une bille pend au bout d’un fil sans masse. On change la longueur du fil"}, et on mesure la durée $\\Delta t$ de 10 petites oscillations.</p>` + tableau([[nomX, ...xs.map((x) => net(x))], ["$\\Delta t$ (s)", ...Ds.map((x) => fx(x, 1))]]) + `<p>Puis on garde le même pendule, et on change l’angle de départ $\\theta_m$.</p>` + tableau([["$\\theta_m$ (rad)", ...am.map((x) => fx(x, 1))], [`Période (s)`, ...Ta.map((x) => fx(x, 2))]]),
+        enonce: `<p>${tor ? "Une barre pend par son centre à un fil. On change son moment d’inertie en déplaçant des masselottes" : "Une bille pend au bout d’un fil sans masse. On change la longueur du fil"}, et on mesure la durée $\\Delta t$ de 10 petites oscillations.</p>` + tableau([[nomX, ...xs.map((x) => net(x))], ["$\\Delta t$ (s)", ...Ds.map((x) => fx(x, 1))]]) + `<p>Puis on prend un autre pendule du même type, et on change l’angle de départ $\\theta_m$.</p>` + tableau([["$\\theta_m$ (rad)", ...am.map((x) => fx(x, 1))], [`Période (s)`, ...Ta.map((x) => fx(x, 2))]]),
         questions: [
           nombre(`Calculer $${TZ}^2$ pour ${tor ? `$${JD}=${pj(xs[i], -3)}${KM2}$` : `$L=${netT(xs[i])}${M}$`}.`, T2, TOL, "s²", `Trouve d’abord la durée d’une seule oscillation.`, [[T, `C’est $${TZ}$. Il reste à l’élever au carré.`, "carré oublié"], [Ds[i] * Ds[i], "Divise d’abord par 10 : tu as pris la durée de toutes les oscillations.", "durée totale prise pour la période"], [T2 * 10, "Tu as élevé $\\Delta t$ au carré, puis divisé par 10. Fais l’inverse.", "durée totale prise pour la période"], [2 * T, "Le carré n’est pas le double.", "carré oublié"]], "tirer T₀² d’une mesure"),
           nombre(tor ? `$${TZ}^2$ est proportionnel à $${JD}$. En déduire la constante de torsion $C$ du fil.` : `$${TZ}^2$ est proportionnel à $L$. En déduire $g$ là où l’on fait la mesure.`, val, { rel: 0.05 }, tor ? "N·m·rad⁻¹" : "m·s⁻²", `Écris $${TZ}^2$ avec la formule. Quel est le nombre devant $${tor ? JD : "L"}$ ?`, [
             [val / (4 * PI * PI), "Il manque $4\\pi^2$.", "4π² oublié"], [val / (2 * PI), "$2\\pi$ doit être au carré.", "carré oublié"], [1 / val, "La fraction est retournée.", "fraction retournée"], ...(tor ? [[val * 1000, `$${JD}$ est en $10^{-3}${KM2}$.`, "puissance de 10 oubliée"]] : []), [val / 100, "Tu as pris la durée de 10 oscillations pour la période.", "durée totale prise pour la période"]], tor ? "la constante de torsion par les mesures" : "g par les mesures"),
           tor
-            ? qcm(h, "Que montre le deuxième tableau ?", "La période ne dépend pas de l’amplitude.", [["La période augmente avec l’amplitude.", "Les écarts sont de quelques millièmes, dans les deux sens : ce sont ceux de la mesure.", "période liée à l’amplitude"], ["La période diminue avec l’amplitude.", "Les écarts sont de quelques millièmes, dans les deux sens : ce sont ceux de la mesure.", "période liée à l’amplitude"]], "conclure d’un tableau de mesures")
+            ? qcm(h, "Que montre le deuxième tableau ?", "La période ne dépend pas de l’amplitude.", [["La période augmente avec l’amplitude.", "Les écarts sont d’un centième de seconde, dans les deux sens : ce sont ceux de la mesure.", "période liée à l’amplitude"], ["La période diminue avec l’amplitude.", "Les écarts sont d’un centième de seconde, dans les deux sens : ce sont ceux de la mesure.", "période liée à l’amplitude"]], "conclure d’un tableau de mesures")
             : qcm(h, "Que montre le deuxième tableau ?", "La période augmente aux grands angles.", [["La période ne dépend jamais de l’angle.", "Compare la première et la dernière colonne : l’écart dépasse 10 %.", "grand angle traité comme un petit"], ["La période diminue aux grands angles.", "Lis les périodes de gauche à droite.", "effet inversé"]], "conclure d’un tableau de mesures"),
         ],
         correction: [
           { tex: `${TZ}=\\dfrac{${fx(Ds[i], 1).replace(",", "{,}")}}{10}=${exT(T)}${SEC}\\ \\Rightarrow\\ ${TZ}^2${eg(T2)}${u("s^2")}` },
           { tex: tor ? `${TZ}^2=\\dfrac{4\\pi^2}{C}\\,${JD}` : `${TZ}^2=\\dfrac{4\\pi^2}{g}\\,L`, r: "le quotient est le même dans chaque colonne, aux erreurs de mesure près" },
-          { tex: tor ? `C=4\\pi^2\\,\\dfrac{${JD}}{${TZ}^2}\\approx${sci(val).replace("\\approx ", "").replace(/^=/, "")}${NMR}` : `g=4\\pi^2\\,\\dfrac{L}{${TZ}^2}\\approx${nb(val, 2)}${MS2}`, r: "en moyenne sur les quatre colonnes" },
+          { tex: tor ? `C=4\\pi^2\\,\\dfrac{${JD}}{${TZ}^2}=4\\pi^2\\times\\dfrac{${pj(xs[i], -3)}}{${nb(T2)}}${sci((4 * PI * PI * xs[i] * 1e-3) / T2)}${NMR}` : `g=4\\pi^2\\,\\dfrac{L}{${TZ}^2}=4\\pi^2\\times\\dfrac{${netT(xs[i])}}{${nb(T2)}}${eg((4 * PI * PI * xs[i]) / T2)}${MS2}`, r: `avec la colonne choisie ; en moyenne sur les quatre colonnes, on trouve $${tor ? sci(val).replace(/^=/, "") : eg(val).replace(/^=/, "")}$` },
           { t: tor ? "Pour un fil élastique, le rappel est $-C\\,\\theta$ à tout angle : la période ne dépend pas de l’amplitude." : "La formule $2\\pi\\sqrt{L/g}$ vaut pour les petits angles. Au-delà, le rappel en $\\sin\\theta$ est plus faible, et la période s’allonge." },
         ],
       };
@@ -233,20 +233,20 @@ const GABARITS = [
     titre: "Lire une courbe",
     niveau: 3,
     capacites: capa(15, 16, 19, 20, 22, 23, 26),
-    erreurs: ["demi-période prise pour la période", "signe de la phase", "vitesse maximale prise pour l’amplitude", "2π oublié", "racine oubliée", "carré oublié", "4π² oublié", "fraction retournée", "type de frottement", "amplitude crête à crête"],
+    erreurs: ["demi-période prise pour la période", "signe de la phase", "vitesse maximale prise pour l’amplitude", "2π oublié", "racine oubliée", "carré oublié", "4π² oublié", "fraction retournée", "type de frottement", "amplitude crête à crête", "facteur oublié"],
     gen(h) {
       const genre = h.pick(["theta", "theta", "vitesse", "vitesse", "accel", "accel", "amorti"]);
-      const du = h.pick([0.1, 0.2, 0.25, 0.5]), q = h.pick([1, 2]), T = 4 * q * du, n1 = q === 1 ? 10 : 18, nu = [q * 4, q * 8];
+      const du = h.pick([0.1, 0.2, 0.25, 0.5]), q = h.pick([1, 2]), T = 4 * q * du, n1 = q === 1 ? 10 : 18, nu = q === 1 ? [5, 10] : [5, 10, 15];
       const J = h.int(2, 40) / 2, C = (4 * PI * PI * J * 1e-3) / (T * T);
       const lireT = nombre(`Lire la ${genre === "amorti" ? "pseudo-période $T$" : `période propre $${TZ}$`}.`, T, LU, "s", "C’est la durée entre deux crêtes qui se suivent.", [[T / 2, "Tu as mesuré d’une crête à un creux.", "demi-période prise pour la période"], [2 * T, "Tu as compté deux oscillations.", "demi-période prise pour la période"], [T / 4, "Tu as mesuré de la crête à l’axe.", "demi-période prise pour la période"]], "lire une période");
-      const qC = nombre(`C’est un pendule de torsion, avec $${JD}=${pj(J, -3)}${KM2}$. Calculer la constante de torsion $C$.`, C, CL, "N·m·rad⁻¹", `Élève au carré l’expression de $${TZ}$, puis isole $C$.`, [[C * T, `$${TZ}$ doit être au carré.`, "carré oublié"], [C / (4 * PI * PI), "Il manque $4\\pi^2$.", "4π² oublié"], [C * T ** 4, `On divise par $${TZ}^2$.`, "fraction retournée"], [C / (2 * PI), "$2\\pi$ doit être au carré.", "carré oublié"]], "la constante de torsion depuis une courbe");
-      const cC = { tex: `C=\\dfrac{4\\pi^2\\,${JD}}{${TZ}^2}=\\dfrac{4\\pi^2\\times${pj(J, -3)}}{${netT(T)}^2}\\approx${sci(C).replace("\\approx ", "").replace(/^=/, "")}${NMR}` };
+      const qC = nombre(`C’est un pendule de torsion, avec $${JD}=${pj(J, -3)}${KM2}$. Calculer la constante de torsion $C$.`, C, { rel: 0.25 }, "N·m·rad⁻¹", `Élève au carré l’expression de $${TZ}$, puis isole $C$.`, [[C * T, `$${TZ}$ doit être au carré.`, "carré oublié"], [C / (4 * PI * PI), "Il manque $4\\pi^2$.", "4π² oublié"], [C * T ** 4, `On divise par $${TZ}^2$.`, "fraction retournée"], [C / (2 * PI), "$2\\pi$ doit être au carré.", "carré oublié"]], "la constante de torsion depuis une courbe");
+      const cC = { tex: `C=\\dfrac{4\\pi^2\\,${JD}}{${TZ}^2}=\\dfrac{4\\pi^2\\times${pj(J, -3)}}{${netT(T)}^2}${sci(C)}${NMR}` };
       if (genre === "theta") {
         const dv = h.pick([0.05, 0.1]), j = h.int(2, 4), X = j * dv, ph = h.pick([[0, "$0$"], [PI, "$\\pi$"], [-PI / 2, "$-\\dfrac{\\pi}{2}$"], [PI / 2, "$+\\dfrac{\\pi}{2}$"]]);
         const nul = Math.abs(Math.cos(ph[0])) < 0.1, f = (x) => X * Math.cos((2 * PI * x) / T + ph[0]);
         const faux = nul ? [[ph[0] < 0 ? "$+\\dfrac{\\pi}{2}$" : "$-\\dfrac{\\pi}{2}$", "$\\cos\\varphi$ est bon, mais la courbe partirait dans l’autre sens.", "signe de la phase"], [h.pick(["$0$", "$\\pi$"]), "La courbe partirait d’une crête ou d’un creux.", "signe de la phase"]] : [[ph[0] ? "$0$" : "$\\pi$", "La courbe partirait de l’autre côté de l’axe.", "signe de la phase"], [h.pick(["$-\\dfrac{\\pi}{2}$", "$+\\dfrac{\\pi}{2}$"]), "La courbe partirait de zéro.", "signe de la phase"]];
         return {
-          enonce: `<p>Voici l’abscisse angulaire d’un pendule sans frottement. On écrit $\\theta(t)=\\theta_m\\cos\\left(\\dfrac{2\\pi}{${TZ}}t+\\varphi\\right)$.</p>` + figure({ i1: n1, du, j0: -j - 1, j1: j + 1, dv, nu, nv: [-j, 0, j], nomU: `${it("t")} (s)`, nomV: `${it("θ")} (rad)`, courbes: [{ fn: f, a: 0, b: n1 * du }], alt: "Une sinusoïde : l’abscisse angulaire en radians, en fonction du temps en secondes." }),
+          enonce: `<p>Voici l’abscisse angulaire d’un pendule sans frottement. On écrit $\\theta(t)=\\theta_m\\cos\\left(\\dfrac{2\\pi}{${TZ}}t+\\varphi\\right)$.</p>` + figure({ i1: n1, du, j0: -j - 1, j1: j + 1, dv, nu, nv: [-j - 1, 0, j + 1], nomU: `${it("t")} (s)`, nomV: `${it("θ")} (rad)`, courbes: [{ fn: f, a: 0, b: n1 * du }], alt: "Une sinusoïde : l’abscisse angulaire en radians, en fonction du temps en secondes." }),
           questions: [lireT, nombre("Lire l’amplitude $\\theta_m$.", X, LU, "rad", "C’est la hauteur d’une crête, comptée depuis l’axe.", [[2 * X, "Tu as mesuré d’une crête à un creux.", "amplitude crête à crête"]], "lire une amplitude"), qcm(h, "La phase à l’origine $\\varphi$ vaut…", ph[1], faux, "la phase à l’origine"), qC],
           correction: [{ t: `De crête à crête : $${TZ}=${netT(T)}${SEC}$. Hauteur d’une crête : $\\theta_m=${netT(X)}${RAD}$.` }, { t: nul ? `$\\theta(0)=0$, donc $\\cos\\varphi=0$. La courbe ${ph[0] < 0 ? "monte" : "descend"} au départ : $\\varphi=$ ${ph[1]}.` : `$\\theta(0)=${ph[0] ? "-" : ""}\\theta_m$, donc $\\cos\\varphi=${ph[0] ? "-1" : "1"}$ et $\\varphi=$ ${ph[1]}.` }, cC],
         };
@@ -254,22 +254,22 @@ const GABARITS = [
       if (genre === "vitesse") {
         const dv = h.pick([0.1, 0.2, 0.25]), j = h.int(2, 4), V = j * dv, X = (V * T) / (2 * PI), sg = h.pick([1, -1]), f = (x) => sg * V * Math.sin((2 * PI * x) / T);
         return {
-          enonce: `<p>Voici la vitesse angulaire $${TP}$ d’un pendule sans frottement, en fonction du temps. Il oscille avec une amplitude $\\theta_m$.</p>` + figure({ i1: n1, du, j0: -j - 1, j1: j + 1, dv, nu, nv: [-j, 0, j], nomU: `${it("t")} (s)`, nomV: `${TPT} (rad·s⁻¹)`, courbes: [{ fn: f, a: 0, b: n1 * du }], alt: "Une sinusoïde partie de zéro : la vitesse angulaire en radians par seconde, en fonction du temps en secondes." }),
+          enonce: `<p>Voici la vitesse angulaire $${TP}$ d’un pendule sans frottement, en fonction du temps. Il oscille avec une amplitude $\\theta_m$.</p>` + figure({ i1: n1, du, j0: -j - 1, j1: j + 1, dv, nu, nv: [-j - 1, 0, j + 1], nomU: `${it("t")} (s)`, nomV: `${TPT} (rad·s⁻¹)`, courbes: [{ fn: f, a: 0, b: n1 * du }], alt: "Une sinusoïde partie de zéro : la vitesse angulaire en radians par seconde, en fonction du temps en secondes." }),
           questions: [lireT, nombre("Calculer l’amplitude $\\theta_m$ des oscillations.", X, CL, "rad", `Dérive $\\theta_m\\cos\\left(\\dfrac{2\\pi}{${TZ}}t+\\varphi\\right)$. Quel facteur sort ?`, [[V, "C’est la hauteur lue sur la courbe : une vitesse angulaire.", "vitesse maximale prise pour l’amplitude"], [(V * 2 * PI) / T, `On divise par $\\dfrac{2\\pi}{${TZ}}$.`, "fraction retournée"], [V * T, "Il manque $2\\pi$.", "2π oublié"]], "l’amplitude depuis la vitesse angulaire"),
-            qcm(h, "À $t=0$, le pendule est…", sg < 0 ? "à droite, du côté positif" : "à gauche, du côté négatif", [[sg < 0 ? "à gauche, du côté négatif" : "à droite, du côté positif", `Regarde le signe de $${TP}$ juste après le départ : le pendule revient vers l’équilibre.`, "signe de la phase"], ["en bas, à l’équilibre", `$${TP}=0$ : le pendule est arrêté. À l’équilibre, il va le plus vite.`, "vitesse maximale prise pour l’amplitude"]], "la position de départ"), qC],
+            qcm(h, "À $t=0$, le pendule est…", sg < 0 ? "à l’extrémité du côté positif" : "à l’extrémité du côté négatif", [[sg < 0 ? "à l’extrémité du côté négatif" : "à l’extrémité du côté positif", `Regarde le signe de $${TP}$ juste après le départ : le pendule revient vers l’équilibre.`, "signe de la phase"], ["à sa position d’équilibre", `$${TP}=0$ : le pendule est arrêté. À l’équilibre, il va le plus vite.`, "vitesse maximale prise pour l’amplitude"]], "la position de départ"), qC],
           correction: [{ t: `De crête à crête : $${TZ}=${netT(T)}${SEC}$. Hauteur d’une crête : $${TP}_{max}=${netT(V)}${RS}$.` }, { tex: `${TP}_{max}=\\dfrac{2\\pi}{${TZ}}\\,\\theta_m\\ \\Rightarrow\\ \\theta_m=\\dfrac{${netT(V)}\\times${netT(T)}}{2\\pi}${eg(X)}${RAD}` }, { t: `Au départ, $${TP}=0$ : le pendule est à une extrémité. Ensuite $${TP}$ est ${sg < 0 ? "négative" : "positive"} : il part vers les $\\theta$ ${sg < 0 ? "négatifs, donc il était du côté positif" : "positifs, donc il était du côté négatif"}.` }, cC],
         };
       }
       if (genre === "accel") {
         const dx = h.pick([0.05, 0.1, 0.2]), dy = h.pick([1, 2, 5]), a = h.int(2, 4), b = h.int(2, 5), X = a * dx, A = b * dy, w2 = A / X, Tz = (2 * PI) / Math.sqrt(w2), Cz = J * 1e-3 * w2;
         return {
-          enonce: `<p>Un pendule de torsion oscille sans frottement. On a tracé son accélération angulaire $${TPP}$ en fonction de $\\theta$, d’une extrémité à l’autre. Son moment d’inertie est $${JD}=${pj(J, -3)}${KM2}$.</p>` + figure({ i0: -5, i1: 5, du: dx, j0: -b - 1, j1: b + 1, dv: dy, nu: [-a, a], nv: [-b, b], nomU: `${it("θ")} (rad)`, nomV: `${TPT.replace("dx=\"-7.5\"", "dx=\"-10\"").replace(">.<", ">..<")} (rad·s⁻²)`, courbes: [{ fn: (x) => -w2 * x, a: -X, b: X }], alt: "Un segment de droite qui descend et passe par l’origine : l’accélération angulaire en fonction de l’angle." }),
+          enonce: `<p>Un pendule de torsion oscille sans frottement. On a tracé son accélération angulaire $${TPP}$ en fonction de $\\theta$, d’une extrémité à l’autre. Son moment d’inertie est $${JD}=${pj(J, -3)}${KM2}$.</p>` + figure({ i0: -5, i1: 5, du: dx, j0: -b - 1, j1: b + 1, dv: dy, nu: [-5, 5], nv: [-b - 1, b + 1], nomU: `${it("θ")} (rad)`, nomV: `${TPT.replace("dx=\"-7.5\"", "dx=\"-10\"").replace(">.<", ">..<")} (rad·s⁻²)`, courbes: [{ fn: (x) => -w2 * x, a: -X, b: X }], alt: "Un segment de droite qui descend et passe par l’origine : l’accélération angulaire en fonction de l’angle." }),
           questions: [
             nombre("Lire l’amplitude $\\theta_m$.", X, LU, "rad", "Jusqu’où va le segment, compté depuis l’origine ?", [[2 * X, "Tu as pris toute la largeur du segment.", "amplitude crête à crête"]], "lire une amplitude"),
             nombre(`Calculer la période propre $${TZ}$.`, Tz, CL, "s", `$${TPP}=-${OM2}\\theta$ : que vaut $-${TPP}/\\theta$ ?`, [[(2 * PI) / w2, "Tu as oublié la racine.", "racine oubliée"], [2 * PI * Math.sqrt(w2), "La fraction est retournée.", "fraction retournée"], [1 / Math.sqrt(w2), "Il manque $2\\pi$.", "2π oublié"]], "la période depuis l’accélération"),
-            nombre("Calculer la constante de torsion $C$.", Cz, CL, "N·m·rad⁻¹", `$${JD}\\,${TPP}=-C\\,\\theta$ : relie $C$ à la droite.`, [[(J * 1e-3) / w2, "La fraction est retournée.", "fraction retournée"], [J * 1e-3 * A, "Il reste à diviser par l’angle.", "fraction retournée"], [w2, `C’est $C/${JD}$.`, "fraction retournée"]], "la constante de torsion depuis une courbe"),
+            nombre("Calculer la constante de torsion $C$.", Cz, CL, "N·m·rad⁻¹", `$${JD}\\,${TPP}=-C\\,\\theta$ : relie $C$ à la droite.`, [[(J * 1e-3) / w2, "La fraction est retournée.", "fraction retournée"], [J * 1e-3 * A, "Il reste à diviser par l’angle.", "facteur oublié"], [w2, `C’est $C/${JD}$.`, "facteur oublié"]], "la constante de torsion depuis une courbe"),
           ],
-          correction: [{ t: `Le segment va jusqu’à $\\theta=${netT(X)}${RAD}$ : c’est $\\theta_m$. Là, $${TPP}=-${netT(A)}${RS2}$.` }, { tex: `${OM2}=-\\dfrac{${TPP}}{\\theta}=\\dfrac{${netT(A)}}{${netT(X)}}${eg(w2)}${S2}\\ \\Rightarrow\\ ${TZ}${eg(Tz)}${SEC}` }, { tex: `C=${JD}\\times\\left(-\\dfrac{${TPP}}{\\theta}\\right)=${pj(J, -3)}\\times${nb(w2)}\\approx${sci(Cz).replace("\\approx ", "").replace(/^=/, "")}${NMR}` }],
+          correction: [{ t: `Le segment va jusqu’à $\\theta=${netT(X)}${RAD}$ : c’est $\\theta_m$. Là, $${TPP}=-${netT(A)}${RS2}$.` }, { tex: `${OM2}=-\\dfrac{${TPP}}{\\theta}=\\dfrac{${netT(A)}}{${netT(X)}}${eg(w2)}${S2}\\ \\Rightarrow\\ ${TZ}${eg(Tz)}${SEC}` }, { tex: `C=${JD}\\times\\left(-\\dfrac{${TPP}}{\\theta}\\right)=${pj(J, -3)}\\times${nb(w2)}${sci(Cz)}${NMR}` }],
         };
       }
       const sol = h.pick([true, false]), cr = sol ? [0.5, 0.4, 0.3] : [0.5, 0.3, 0.18];
@@ -290,29 +290,29 @@ const GABARITS = [
     titre: "Le fil qui bat avec un pendule pesant",
     niveau: 2,
     capacites: capa(25, 27),
-    erreurs: ["toute la masse placée en G", "dimension du corps prise pour L", "fraction retournée", "racine oubliée", "2π oublié", "masse oubliée", "carré oublié", "période liée à la masse", "effet inversé"],
+    erreurs: ["toute la masse placée en G", "dimension du corps prise pour L", "fraction retournée", "racine oubliée", "2π oublié", "masse oubliée", "coefficient de J_Δ oublié", "g gardé en trop", "carré oublié", "période liée à la masse", "effet inversé"],
     gen(h) {
       const corps = h.pick([
-        { nom: "Une barre homogène, de longueur $\\ell=X$, pend par son bout. Son centre G est au milieu.", lit: "\\tfrac13\\,m\\,\\ell^2", J: 1 / 3, d: 1 / 2, x: "\\ell" },
-        { nom: "Un disque homogène, de rayon $r=X$, est percé au bord et pend à un clou. Son centre G est au centre du disque.", lit: "\\tfrac32\\,m\\,r^2", J: 3 / 2, d: 1, x: "r" },
-        { nom: "Un cerceau, de rayon $r=X$, est posé sur un clou qui touche son bord. Son centre G est au centre du cerceau.", lit: "2\\,m\\,r^2", J: 2, d: 1, x: "r" },
+        { nom: "Une barre homogène, de longueur $\\ell=X$, pend par son bout. Son centre G est au milieu.", lit: "\\tfrac13\\,m\\,\\ell^2", num: "\\tfrac13", J: 1 / 3, d: 1 / 2, x: "\\ell" },
+        { nom: "Un disque homogène, de rayon $r=X$, est percé au bord et pend à un clou. Son centre G est au centre du disque.", lit: "\\tfrac32\\,m\\,r^2", num: "\\tfrac32", J: 3 / 2, d: 1, x: "r" },
+        { nom: "Un cerceau, de rayon $r=X$, est posé sur un clou qui touche son bord. Son centre G est au centre du cerceau.", lit: "2\\,m\\,r^2", num: "2", J: 2, d: 1, x: "r" },
       ]);
       const t = tire(() => { const x = 5 * h.int(3, 24) / 100, m = h.int(4, 40) / 20; return { x, m, L: (corps.J / corps.d) * x }; }, (s) => s.L <= 1.4 && Math.abs(s.m - 1) > 0.06);
       const J = corps.J * t.m * t.x * t.x, d = corps.d * t.x, T = simple(t.L), g = 9.8, plus = h.pick([true, false]);
       return {
-        enonce: `<p>${corps.nom.replace("X", `${netT(t.x)}${M}`)} Sa masse est $m=${netT(t.m)}${KG}$, et son moment d’inertie par rapport à l’axe est $${JD}=${corps.lit}$.</p><p>Il fait de petites oscillations, sans frottement. $g=${netT(g)}${MS2}$.</p>`,
+        enonce: `<p>${corps.nom.replace("X", `${netT(t.x)}${M}`)} Sa masse est $m=${netT(t.m)}${KG}$, et son moment d’inertie par rapport à l’axe est $${JD}=${corps.lit}$.</p><p>On note $d$ la distance de l’axe à G. Ce pendule fait de petites oscillations, sans frottement. $g=${netT(g)}${MS2}$.</p>`,
         questions: [
-          nombre(`Calculer $${JD}$.`, J, TOL, "kg·m²", `Remplace dans l’expression donnée. Attention au carré.`, [[corps.J * t.m * t.x, `$${corps.x}$ est au carré.`, "carré oublié"], [t.m * t.x * t.x, `Le nombre devant $m\\,${corps.x}^2$ a disparu.`, "dimension du corps prise pour L"], [corps.J * t.x * t.x, "Il manque la masse.", "masse oubliée"]], "un moment d’inertie"),
+          nombre(`Calculer $${JD}$.`, J, TOL, "kg·m²", `Remplace dans l’expression donnée. Attention au carré.`, [[corps.J * t.m * t.x, `$${corps.x}$ est au carré.`, "carré oublié"], [t.m * t.x * t.x, `Le nombre devant $m\\,${corps.x}^2$ a disparu.`, "coefficient de J_Δ oublié"], [corps.J * t.x * t.x, "Il manque la masse.", "masse oubliée"]], "un moment d’inertie"),
           nombre(`Calculer la période propre $${TZ}$.`, T, TOL, "s", "Il faut aussi la distance $d$ de l’axe à G.", [[simple(d), "Tu as fait comme si toute la masse était en G.", "toute la masse placée en G"], [2 * PI * Math.sqrt((t.m * g * d) / J), "La fraction est retournée.", "fraction retournée"], [T / (2 * PI), "Il manque $2\\pi$.", "2π oublié"], [(2 * PI * J) / (t.m * g * d), "Tu as oublié la racine.", "racine oubliée"], ...(corps.d !== 1 ? [[2 * PI * Math.sqrt(J / (t.m * g * t.x)), `$d$ est la distance de l’axe à G, pas toute la longueur.`, "dimension du corps prise pour L"]] : [])], "la période d’un pendule pesant"),
-          nombre("Calculer la longueur $L$ du pendule simple synchrone.", t.L, TOL, "m", "Écris que les deux périodes sont égales, puis isole $L$.", [[d, "C’est la distance de l’axe à G.", "toute la masse placée en G"], [t.x, "C’est la dimension du corps.", "dimension du corps prise pour L"], [(t.m * d) / J, "La fraction est retournée.", "fraction retournée"], [J / d, "Il manque la masse.", "masse oubliée"], [J / (t.m * g * d), "$g$ se simplifie entre les deux périodes.", "fraction retournée"]], "la longueur synchrone"),
+          nombre("Calculer la longueur $L$ du pendule simple synchrone.", t.L, TOL, "m", "Écris que les deux périodes sont égales, puis isole $L$.", [[d, "C’est la distance de l’axe à G.", "toute la masse placée en G"], [t.x, "C’est la dimension du corps.", "dimension du corps prise pour L"], [(t.m * d) / J, "La fraction est retournée.", "fraction retournée"], [J / d, "Il manque la masse.", "masse oubliée"], [J / (t.m * g * d), "$g$ se simplifie entre les deux périodes.", "g gardé en trop"]], "la longueur synchrone"),
           plus
             ? qcm(h, "On remplace ce pendule par un pendule simple de longueur $d$. Il bat…", "plus vite", [["plus lentement", "Compare $d$ et $L$ : un fil plus court bat-il plus lentement ?", "effet inversé"], ["au même rythme", "Le corps a sa matière répartie autour de G : cela le ralentit.", "toute la masse placée en G"]], "comparer deux pendules")
             : qcm(h, "On garde la même forme et la même taille, avec un matériau deux fois plus lourd. Le pendule bat…", "au même rythme", [["plus lentement", `La masse est dans $${JD}$ et dans $m\\,g\\,d$ : elle se simplifie.`, "période liée à la masse"], ["plus vite", `La masse est dans $${JD}$ et dans $m\\,g\\,d$ : elle se simplifie.`, "période liée à la masse"]], "l’effet de la masse"),
         ],
         correction: [
-          { tex: `${JD}=${corps.lit}${eg(J)}${KM2}` },
-          { tex: `d=${netT(d)}${M}\\ \\Rightarrow\\ ${TZ}=2\\pi\\sqrt{\\dfrac{${JD}}{m\\,g\\,d}}${eg(T)}${SEC}` },
-          { tex: `2\\pi\\sqrt{\\dfrac Lg}=${TZ}\\ \\Rightarrow\\ L=\\dfrac{${JD}}{m\\,d}${eg(t.L)}${M}` },
+          { tex: `${JD}=${corps.lit}=${corps.num}\\times${netT(t.m)}\\times${netT(t.x)}^2${eg(J)}${KM2}` },
+          { tex: `d=${netT(d)}${M}\\ \\Rightarrow\\ ${TZ}=2\\pi\\sqrt{\\dfrac{${JD}}{m\\,g\\,d}}=2\\pi\\sqrt{\\dfrac{${nb(J)}}{${netT(t.m)}\\times${netT(g)}\\times${netT(d)}}}${eg(T)}${SEC}` },
+          { tex: `2\\pi\\sqrt{\\dfrac Lg}=${TZ}\\ \\Rightarrow\\ L=\\dfrac{${JD}}{m\\,d}=\\dfrac{${nb(J)}}{${netT(t.m)}\\times${netT(d)}}${eg(t.L, 3, [J])}${M}` },
           { t: plus ? "$d$ est plus petite que $L$ : ce pendule simple, plus court, bat plus vite." : `$m$ se simplifie dans $${JD}/(m\\,g\\,d)$ : le rythme ne change pas.` },
         ],
       };
@@ -358,7 +358,7 @@ const GABARITS = [
     capacites: capa(31),
     erreurs: ["inertie de la poulie oubliée", "signe en regroupant", "R mal placé", "racine oubliée", "2π oublié", "fraction retournée", "raideur retournée", "effet inversé", "poids oublié", "cm non convertis"],
     gen(h) {
-      const t = tire(() => { const m = h.int(2, 20) / 10, K = 10 * h.int(2, 15), r = 5 * h.int(1, 4), q = h.int(2, 40) / 10; return { m, K, r, q, J: +(q * (r / 100) ** 2).toFixed(6) }; }, (s) => s.q / s.m > 0.4 && s.q / s.m < 3 && Math.abs(s.J * 1e4 - Math.round(s.J * 1e4)) < 1e-6 && periode(s.m + s.q, s.K) > 0.4 && Math.abs(s.m - 1) > 0.05 && (s.m * 1000) / s.K >= 2);
+      const t = tire(() => { const m = h.int(2, 20) / 10, K = 10 * h.int(2, 15), r = 5 * h.int(1, 4), q = h.int(2, 40) / 10; return { m, K, r, q, J: +(q * (r / 100) ** 2).toFixed(6) }; }, (s) => s.q / s.m > 0.4 && s.q / s.m < 3 && Math.abs(s.J * 1e4 - Math.round(s.J * 1e4)) < 1e-6 && periode(s.m + s.q, s.K) > 0.4 && Math.abs(s.m - 1) > 0.05 && (s.m * 1000) / s.K >= 2 && (s.m * 10) / s.K <= 0.4);
       const R = t.r / 100, T = periode(t.m + t.q, t.K), dl = (t.m * 10) / t.K, tot = `m+\\dfrac{${JD}}{R^2}`, eq = h.pick([true, false]), lourde = h.pick([true, false]);
       return {
         enonce: `<p>Un fil passe sur une poulie, sans glisser. À gauche, il est attaché à un ressort vertical fixé au sol, de raideur $K=${t.K}${NPM}$. À droite, il porte une charge de masse $m=${netT(t.m)}${KG}$.</p><p>La poulie a un rayon $R=${t.r}${CM}$ et un moment d’inertie $${JD}=${exT(t.J)}${KM2}$. $z$ est la descente de la charge depuis l’équilibre. $g=10${MS2}$, aucun frottement.</p>`,
@@ -367,7 +367,7 @@ const GABARITS = [
           eq
             ? qcm(h, "Le mouvement de la charge vérifie…", `$\\ddot z+\\dfrac{K}{m+${JD}/R^2}\\,z=0$`, [[`$\\ddot z+\\dfrac{K}{m-${JD}/R^2}\\,z=0$`, "La poulie ajoute son inertie, elle n’en retire pas.", "signe en regroupant"], [`$\\ddot z+\\dfrac{K}{m+${JD}\\,R^2}\\,z=0$`, `$${TPP}=\\ddot z/R$, et la force agit au bord : on divise deux fois par $R$.`, "R mal placé"]], "l’équation du mouvement")
             : qcm(h, "$T_1$ est la tension côté ressort, $T_2$ côté charge. Quand la charge accélère vers le bas…", "$T_2>T_1$", [["$T_2=T_1$", "La poulie a une inertie : il faut un moment pour la faire tourner.", "inertie de la poulie oubliée"], ["$T_2<T_1$", "La poulie tournerait alors dans l’autre sens.", "signe en regroupant"]], "les deux tensions"),
-          nombre(`Calculer la période propre $${TZ}$.`, T, TOL, "s", "Calcule d’abord l’inertie totale, en kilogrammes.", [[periode(t.m, t.K), "Tu as oublié l’inertie de la poulie.", "inertie de la poulie oubliée"], [periode(t.m + t.J, t.K), `$${JD}$ n’est pas une masse. C’est $${JD}/R^2$ qui s’ajoute à $m$.`, "R mal placé"], [t.q > t.m ? NaN : periode(t.m - t.q, t.K), "Les deux inerties s’ajoutent.", "signe en regroupant"], [T / (2 * PI), "Il manque $2\\pi$.", "2π oublié"], [(2 * PI * (t.m + t.q)) / t.K, "Tu as oublié la racine.", "racine oubliée"], [periode(t.K, t.m + t.q), "La fraction est retournée.", "fraction retournée"]], "la période d’un système composé"),
+          nombre(`Calculer la période propre $${TZ}$.`, T, TOL, "s", "Calcule d’abord l’inertie totale, en kilogrammes.", [[periode(t.m, t.K), Math.abs(periode(t.m + t.J, t.K) / periode(t.m, t.K) - 1) < 0.03 ? `L’inertie de la poulie manque presque entièrement : c’est $${JD}/R^2$ qui s’ajoute à $m$, pas $${JD}$.` : "Tu as oublié l’inertie de la poulie.", "inertie de la poulie oubliée"], [periode(t.m + t.J, t.K), `$${JD}$ n’est pas une masse. C’est $${JD}/R^2$ qui s’ajoute à $m$.`, "R mal placé"], [t.q > t.m ? NaN : periode(t.m - t.q, t.K), "Les deux inerties s’ajoutent.", "signe en regroupant"], [T / (2 * PI), "Il manque $2\\pi$.", "2π oublié"], [(2 * PI * (t.m + t.q)) / t.K, "Tu as oublié la racine.", "racine oubliée"], [periode(t.K, t.m + t.q), "La fraction est retournée.", "fraction retournée"]], "la période d’un système composé"),
           qcm(h, `On prend une poulie de même rayon, plus ${lourde ? "lourde" : "légère"} et de même forme. La charge oscille…`, lourde ? "plus lentement" : "plus vite", [[lourde ? "plus vite" : "plus lentement", "Moins il y a d’inertie, plus le mouvement est rapide.", "effet inversé"], ["au même rythme", "La poulie tourne avec le fil : son inertie compte.", "inertie de la poulie oubliée"]], "l’effet de la poulie"),
         ],
         correction: [
@@ -387,19 +387,19 @@ const GABARITS = [
     titre: "Établir l’équation d’un pendule pesant",
     niveau: 2,
     capacites: capa(21, 24),
-    erreurs: ["bras de levier faux", "signe d’un moment", "toute la masse placée en G", "fraction retournée", "racine oubliée", "2π oublié", "grand angle traité comme un petit"],
+    erreurs: ["bras de levier faux", "signe d’un moment", "toute la masse placée en G", "fraction retournée", "racine oubliée", "2π oublié", "grand angle traité comme un petit", "toute la masse placée au bout"],
     gen(h) {
       const c = h.pick([{ n: "elle pend par son bout", lit: "\\tfrac13\\,m\\,\\ell^2", J: 1 / 3, d: 1 / 2, dl: "\\dfrac{\\ell}{2}" }, { n: "elle pend par un point situé au quart de sa longueur", lit: "\\tfrac{7}{48}\\,m\\,\\ell^2", J: 7 / 48, d: 1 / 4, dl: "\\dfrac{\\ell}{4}" }]);
       const t = tire(() => ({ l: h.int(4, 40) / 20 }), (s) => Math.abs(s.l - 1) > 0.05);
       const g = 9.8, k = c.d / c.J, A = (k * g) / t.l, T = (2 * PI) / Math.sqrt(A), signe = h.pick([true, false]), s = "\\sin\\theta";
       return {
-        enonce: `<p>Une barre homogène, de masse $m$ et de longueur $\\ell=${netT(t.l)}${M}$, tourne autour d’un axe horizontal (Δ) : ${c.n}. Son centre G est à la distance $d=${c.dl}$ de l’axe, et $${JD}=${c.lit}$.</p><p>On l’écarte d’un petit angle et on la lâche. Aucun frottement, $g=${netT(g)}${MS2}$.</p>`,
+        enonce: `<p>Une barre homogène, de masse $m$ et de longueur $\\ell=${netT(t.l)}${M}$, tourne autour d’un axe horizontal (Δ) : ${c.n}. Son centre G est à la distance $d=${c.dl}$ de l’axe, et $${JD}=${c.lit}$.</p><p>On l’écarte d’un petit angle et on la lâche. $\\theta$ est son angle avec la verticale, compté dans le sens positif des moments. Aucun frottement, $g=${netT(g)}${MS2}$.</p>`,
         questions: [
           signe
             ? qcm(h, "Le moment du poids par rapport à (Δ) est…", `$-m\\,g\\,d\\,${s}$`, [[`$+m\\,g\\,d\\,${s}$`, "Le poids ramène la barre : son moment est de signe opposé à $\\theta$.", "signe d’un moment"], ["$-m\\,g\\,d\\,\\cos\\theta$", "Quand la barre est verticale, le poids ne la fait pas tourner.", "bras de levier faux"]], "le moment du poids")
             : qcm(h, "La distance de l’axe à la droite du poids est…", `$d\\,${s}$`, [["$d\\,\\cos\\theta$", "Quand la barre est verticale, cette distance est nulle.", "bras de levier faux"], ["$d\\,\\tan\\theta$", "Dessine le triangle : $d$ est son plus grand côté.", "bras de levier faux"]], "le bras de levier du poids"),
           qcm(h, `Pour obtenir une équation en $${TPP}$ et $\\theta$ seuls, on utilise…`, `$${s}\\approx\\theta$`, [["$\\cos\\theta\\approx\\theta$", "Quand $\\theta$ est proche de 0, le cosinus est proche de 1.", "grand angle traité comme un petit"], [`$${s}\\approx1$`, "Aux petits angles, le sinus est proche de 0, pas de 1.", "grand angle traité comme un petit"]], "l’approximation des petits angles"),
-          nombre(`L’équation s’écrit $${TPP}+A\\,\\theta=0$. Calculer $A$.`, A, TOL, "s⁻²", `Divise le nombre devant $\\theta$ par celui devant $${TPP}$ : la masse disparaît.`, [[g / (c.d * t.l), "Tu as fait comme si toute la masse était en G.", "toute la masse placée en G"], [1 / A, "La fraction est retournée.", "fraction retournée"], [g / t.l, "Tu as fait comme si toute la masse était au bout.", "toute la masse placée en G"], [g / (c.J * t.l), "Tu as oublié la fraction dans $d$.", "bras de levier faux"]], "le nombre devant θ"),
+          nombre(`L’équation s’écrit $${TPP}+A\\,\\theta=0$. Calculer $A$.`, A, TOL, "s⁻²", `Divise le nombre devant $\\theta$ par celui devant $${TPP}$ : la masse disparaît.`, [[g / (c.d * t.l), "Tu as fait comme si toute la masse était en G.", "toute la masse placée en G"], [1 / A, "La fraction est retournée.", "fraction retournée"], [g / t.l, "Tu as fait comme si toute la masse était au bout.", "toute la masse placée au bout"], [g / (c.J * t.l), "Tu as oublié la fraction dans $d$.", "bras de levier faux"]], "le nombre devant θ"),
           nombre(`Calculer la période propre $${TZ}$.`, T, TOL, "s", `$A$ vaut $${OM2}$.`, [[(2 * PI) / A, "Tu as oublié la racine.", "racine oubliée"], [2 * PI * Math.sqrt(A), "La fraction est retournée.", "fraction retournée"], [1 / Math.sqrt(A), "Il manque $2\\pi$.", "2π oublié"]], "la période d’un pendule pesant"),
         ],
         correction: [

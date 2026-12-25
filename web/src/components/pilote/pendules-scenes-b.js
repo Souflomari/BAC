@@ -42,7 +42,7 @@ export function scenesB(ctx, O, FIN) {
     eq: {
       build(g) {
         const G = graphe(g, { x0: 110, x1: 890, y0: 210, y1: 610, u: 3, v0: -1.15, v1: 1.15, nv: "*x*", nu: "*t*" });
-        plein(g, (u) => Math.cos(2 * PI * u), 3, G); cote(g, G.X(0) + 3, G.X(1), 190, "*T*_{0} = ?", "ink");
+        plein(g, (u) => Math.cos(2 * PI * u), 3, G); cote(g, G.X(0) + 3, G.X(1), 158, "*T*_{0} = ?", "ink");
       },
       render() {},
     },
@@ -68,7 +68,7 @@ export function scenesB(ctx, O, FIN) {
     },
     pc14: {
       build(g, s) {
-        const a = P14.X, G = graphe(g, { x0: 150, x1: 870, y0: 190, y1: 620, u: 4, v0: -a, v1: a, gu: 0.4, gv: a / 3, lu: [[1, "1", -16]], lv: [[a, "π/15"], [0, "0"]], nv: "*θ* (rad)", nu: "" });
+        const a = P14.X, G = graphe(g, { x0: 150, x1: 870, y0: 190, y1: 620, u: 4, v0: -a, v1: a, gu: 0.5, gv: a / 2, lu: [[1, "1", -16]], lv: [[a, "π/15"], [0, "0"]], nv: "*θ* (rad)", nu: "" });
         lab(g, 940, G.Y(0) - 16, "*t*(s)", "nw-s s-c", "end"); plein(g, (u) => a * Math.cos((2 * PI * u) / P14.T), 4, G);
         s.p14 = E("g", {}, g); cote(s.p14, G.X(0) + 3, G.X(P14.T), 680, "*T*_{0}"); point(s.p14, G.X(0), G.Y(a)); point(s.p14, G.X(P14.T), G.Y(a));
       },
