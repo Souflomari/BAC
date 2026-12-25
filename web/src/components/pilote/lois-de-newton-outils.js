@@ -162,6 +162,9 @@ export const S22 = (() => {
   };
 })();
 
+/* ---------- le sujet 2011 N, Mécanique, 2-2 (réponse écrite) : m, L et v_C imprimées, v_B trouvée en 1-3 (√(2·g·sin 14°·82,7) = 20,0) ---------- */
+export const S11 = (() => { const m = 65, L = 100, vB = 20, vC = 12; return { m, L, vB, vC, f: (m * (vB * vB - vC * vC)) / (2 * L) }; })();   // 83,2 N
+
 /* ---------- le prérequis et les copies du bilan ---------- */
 export const SAV = { a: 2, b: 3 };                                                      // x = 2t² + 3t
 export const COPIE_Q2 = { pente: 0.80, a: 1.6, fauxA: 0.40 };

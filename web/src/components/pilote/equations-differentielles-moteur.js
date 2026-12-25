@@ -538,6 +538,25 @@ export function monterPilote(root) {
           apres: { tex: [[`g(x)=e^{${T.BAC2.alpha}x}(${co(T.BAC2.A)}\\cos ${T.BAC2.beta}x+${co(T.BAC2.B)}\\sin ${T.BAC2.beta}x)`, `g(x) = e^{${T.BAC2.alpha}x}(${co(T.BAC2.A)} cos ${T.BAC2.beta}x + ${co(T.BAC2.B)} sin ${T.BAC2.beta}x)`]] },
         },
       },
+      {
+        cle: "bac-redige", beat: 8, scene: "ed", set: Z("bille", { cb: 1 }), d: 1, sujet: "rédiger « vérifier que cette fonction est solution »",
+        text: ["Une autre épreuve, sans aide : Physique et chimie, Sciences physiques 2012, session normale, exercice de mécanique.", "Une bille tombe, sans vitesse initiale, dans un liquide visqueux ; <i>v</i><sub>G</sub> est sa vitesse. On a trouvé à la question 1 l’équation du mouvement, où <i>A</i> > 0 et <i>B</i> sont des constantes."],
+        tex: [["\\dfrac{dv_G}{dt}+A.v_G=B", "dv_G/dt + A.v_G = B"]],
+        html: () => ENONCE([
+          `2- (0,75) Vérifier que l’expression ${M("v_G(t)=\\dfrac{B}{A}\\,.\\,\\left(1-e^{-\\frac{t}{\\tau}}\\right)", "v_G(t) = (B/A).(1 − e^{−t/τ})")} est solution de l’équation différentielle, où ${M("\\tau=\\dfrac{1}{A}", "τ = 1/A")} est le temps caractéristique du mouvement.`,
+        ]),
+        redige: {
+          sur: 0.75, p: { asy: 1 }, consigne: "Prends une feuille et rédige la vérification. Ensuite, on compare.",
+          indices: ["Vérifier, ce n’est pas résoudre : calcule la dérivée de <i>v</i><sub>G</sub>, puis remplace dans le membre de gauche.", `La dérivée de e<sup>−<i>t</i>/τ</sup> contient un facteur ${M("{-\\frac{1}{\\tau}}", "−1/τ")} : attention aux deux signes −. Remplace ensuite 1/τ par <i>A</i>.`],
+          lignes: [
+            { t: `J’ai dérivé : ${M("\\dfrac{dv_G}{dt}=\\dfrac{B}{A}\\times\\dfrac{1}{\\tau}\\,e^{-\\frac{t}{\\tau}}", "dv_G/dt = (B/A) × (1/τ) e^{−t/τ}")}.`, p: 0.25 },
+            { t: `J’ai remplacé 1/τ par <i>A</i> : ${M("{\\dfrac{dv_G}{dt}=B\\,e^{-\\frac{t}{\\tau}}.}", "dv_G/dt = B e^{−t/τ}.")}`, p: 0.125 },
+            { t: `J’ai calculé l’autre terme : ${M("{A.v_G=B-B\\,e^{-\\frac{t}{\\tau}}.}", "A.v_G = B − B e^{−t/τ}.")}`, p: 0.25 },
+            { t: `J’ai additionné et conclu : ${M("\\dfrac{dv_G}{dt}+A.v_G=B", "dv_G/dt + A.v_G = B")} à tout instant, donc l’expression est solution.`, p: 0.125 },
+          ],
+          note: `Tu as résolu ${I("y")}′ = −${I("A")}${I("y")} + ${I("B")}, puis trouvé la constante avec <i>v</i><sub>G</sub>(0) = 0 ? C’est juste aussi : compte tous les points. Le sujet compte 0,75 point ; le partage ligne par ligne est le nôtre.`,
+        },
+      },
 
       /* ===== 9. bilan ===== */
       {

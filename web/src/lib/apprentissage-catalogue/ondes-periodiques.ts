@@ -43,7 +43,7 @@ export const ONDES_PERIODIQUES: CatalogueLecon = {
   lecon: "ondes-periodiques",
   matiere: "physique",
   signature:
-    "serre-pari,sav-test,motif,sinus,frequence,heritage-pari,photo-periodique,crete-pari,lambda-vt,glisse-N,rappel,retard-T,phase-pari,phase-q,strobo-pari,cuve,fente-large-pari,glisse-a,meme-fente-pari,diffractee-pari,montage-us,doc-diffraction,retour,dispersif,bac,bac-ed,bac2-n,bac2-v,bac2-l,q1,q2,q3,fin",
+    "serre-pari,sav-test,motif,sinus,frequence,heritage-pari,photo-periodique,crete-pari,lambda-vt,glisse-N,rappel,retard-T,phase-pari,phase-q,strobo-pari,cuve,fente-large-pari,glisse-a,meme-fente-pari,diffractee-pari,montage-us,doc-diffraction,retour,dispersif,bac,bac-ed,bac2-n,bac2-v,bac2-l,bac-redige,q1,q2,q3,fin",
   questions: {
     "serre-pari": { capacites: [], juste: null, options: [{ t: "2,0 m", e: "aucune" }, { t: "1,0 m", e: "aucune" }, { t: "4,0 m", e: "aucune" }] },
     "sav-test": { capacites: C_RETARD_PREC, juste: 0, options: [{ t: "0,30 s", e: "aucune" }, { t: "3,3 s", e: "ondes.retard-relation-fausse" }, { t: "1,2 s", e: "ondes.retard-relation-fausse" }] },

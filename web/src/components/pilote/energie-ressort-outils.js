@@ -77,6 +77,8 @@ export const DEM = epe(K, X2) - EM;                                // −15 mJ
 export const S25 = (() => { const E = 40, Xm = 4, x = 2, k = (2 * E) / 1000 / (Xm / 100) ** 2; return { E, Xm, x, K: k, fDemi: k / 2, fLarg: k / 4, p: epe(k, x), c: E - epe(k, x), bareme: [0.5, 0.5, 0.75] }; })();
 /** PC 2017 R, figure 2 */
 export const P17 = (() => { const k = 20, Xm = 6, T = 0.4, t = 0.3, xB = Xm / 2; return { K: k, Xm, T, t, E: epe(k, Xm), f34: 0.75 * epe(k, Xm), xB, W: -epe(k, xB), fR: -2 * epe(k, xB), bareme: [0.75, 0.75] }; })();
+/** PC 2011 R, mécanique, 2e situation, question 2-3 b : la réponse écrite (`bac-redige`) ; X_m et K viennent des questions 2-1 et 2-2 */
+export const P11 = (() => { const m = 0.182, Xm = 4, k = 20; return { m, Xm, K: k, T: 2 * Math.PI * Math.sqrt(m / k), v: (Xm / 100) * Math.sqrt(k / m), bareme: 1 }; })();   // 0,42 m·s⁻¹
 /** PC 2015 N, figure 3 */
 export const P15 = (() => { const k = 20, a = 2.5, b = 1, T = 0.6, t1 = 1.2, d = epe(k, b) - epe(k, a); return { K: k, a, b, T, t1, d, f: epe(k, a - b), q: Math.sqrt(b / a), bareme: [0.5, 1, 1] }; })();
 export const x15 = amorti(P15.a, P15.T, P15.q).x;

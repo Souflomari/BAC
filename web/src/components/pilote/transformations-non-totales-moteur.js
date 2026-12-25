@@ -4,10 +4,10 @@
  * Leçon « Transformations non totales », V3 (plan : docs/refonte/specs/transformations-non-totales.md ; la
  * section 0 du plan dit ce qui a été livré). Première leçon de chimie au format v3.
  *
- * Dix parties, 52 étapes : l'énigme (deux flacons de même concentration, deux
+ * Dix parties, 53 étapes : l'énigme (deux flacons de même concentration, deux
  * pH), ce qu'il faut savoir (sautable), Brønsted et l'équation de l'acide avec l'eau, le tableau et τ par le pH, la solution à la loupe, sur cent
  * molécules (les deux réactions, l'équilibre dynamique, la double flèche), les pièges de l'équilibre, la
- * dilution, le retour à l'énigme, deux sujets du bac (2022 et 2023), le bilan.
+ * dilution, le retour à l'énigme, deux sujets du bac (2022 et 2023), une réponse à rédiger (2011), le bilan.
  *
  * Les scènes vivent dans transformations-non-totales-scenes-{a,b,c,d}.js, les données sourcées et les calculs
  * dans transformations-non-totales-outils.js : AUCUN nombre affiché n'est écrit à la main ici, il vient d'un
@@ -19,7 +19,7 @@ import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./transformations-non-totales-autrement";
 import {
   fr, sciH, sciF, TN, outilsTnt, C0, V_ML, V_L, N0, PH_HCL, PH_ETH, H_ETH, XF, TAU, FOIS_H, DIFF_PH, RAP_PH, C_DIL, PH_DIL, TAU_DIL,
-  NM, SAV_N, SAV_PH, FAUX, TF, TF2, RP, LIM, DC, S22, S23, S21, S12, PALIER, VIT, DILPAL, SERIE, SERIE_DEFAUTS, RING, CRANS_C, PH_MAX, phMin, hDe, tauDePh, TICS, tauEcr, tauPctEcr, TIC_5, TIC_PAL, TIC_QUI, TIC_VIT,
+  NM, SAV_N, SAV_PH, FAUX, TF, TF2, RP, LIM, DC, S22, S23, S21, S11, S12, PALIER, VIT, DILPAL, SERIE, SERIE_DEFAUTS, RING, CRANS_C, PH_MAX, phMin, hDe, tauDePh, TICS, tauEcr, tauPctEcr, TIC_5, TIC_PAL, TIC_QUI, TIC_VIT,
 } from "./transformations-non-totales-outils";
 import { scenesA } from "./transformations-non-totales-scenes-a";
 import { scenesC } from "./transformations-non-totales-scenes-c";
@@ -44,6 +44,7 @@ const rapT=fr(RP.tau,2), rapPh=fr(RP.pH,1);
 const CaS=sciH(S22.Ca,0), hS22=sciH(S22.h,1), tauS22=sciH(S22.tau,1), tauS22p=fr(S22.tau*100,1), pH22=fr(S22.pH,1), tauInv22=fr(S22.inv,0), hS22s=sciH(Number(S22.h.toPrecision(2)),1);
 const CAS=sciH(S23.CA,0), pH23=fr(S23.pH,2), tauS23=sciH(S23.tau,2), alpha23=fr(S23.alpha,3), tauFx23=fr(S23.fauxAlphaTau,3), sansC23=fr(S23.fauxSansC,3);
 const tauS21=fr(S21.tau,4), tauS21p=fr(S21.tau*100,2), pH21=fr(S21.pH,2), tauS12=fr(S12.tau,2);
+const Ca11=`10<sup>−${fr(-Math.log10(S11.Ca),0)}</sup>`, pH11=fr(S11.pH,1), tau11=fr(S11.tau,2), tau11p=fr(S11.tau*100,0), tau11L=fr(S11.tau,3), tau11Lp=fr(S11.tau*100,1);
 const bq=(a,d)=>fr(a,d);
 const nMol=fr(NM,0), nMoitie=fr(NM/2,0), tPlus=fr(TIC_PAL-TIC_5,0), tPal=fr(TIC_PAL,0), tQui=fr(TIC_QUI,0), tFen=fr(VIT.fen,0);
 
@@ -69,6 +70,8 @@ const BET=t=>({opts:t.map(([x,fb,j])=>({t:ix(x),fb:ix(fb),juste:!!j,vrai:!!j}))}
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>({t:ix(x),ok,fb:ix(fb),indice:ix(indice)}))});
 // un bouton « passer » : seulement si la question d'entrée est réussie du premier coup
 const saut=(cle,vers,oui,non)=>({get html(){return ctx.juste(cle)?`<button type="button" class="ctl-btn alt saut" data-aller="${vers}">${oui} →</button>`:`<p class="small">${non}</p>`;}});
+// une formule dans une phrase citée
+const mth=(tex,alt)=>`<span class="m" data-tex="${ctx.esc(tex)}">${alt}</span>`;
 const dyn=f=>({get html(){return f();}});
 
 /* les états de scène : chaque étape les donne en entier, rien ne se hérite à l'aveugle */
@@ -426,6 +429,18 @@ const STEPS=[
     [`${tauFx23}`,false,'Tu as confondu α et τ. α compte l’acide restant, τ l’acide qui a réagi : α = 1 − τ.','α compte-t-il l’acide qui reste, ou l’acide qui a réagi ?'],
     [`${sansC23}`,false,'Tu as oublié C_A dans τ. τ = 10<sup>−pH</sup> / C_A, pas 10<sup>−pH</sup> seul.','Par quoi divise-t-on 10^(−pH) pour obtenir τ ?']]),
     apres:{tex:[[tx`\alpha=1-\tau`,'α = 1 − τ']],html:'<p class="small">La question 1.3 de ce sujet (le pK_A) et les questions 1.3 et 1.4 du sujet 2022 sont la suite du chapitre : elles viennent après.</p>'}}},
+{cle:'bac-redige',beat:8,scene:'avancement',set:AV({cases:0,squelette:1,tete:'metha',conc:'Ca',sub:'sujet 2011, rattrapage : l’acide méthanoïque dans l’eau'}),sujet:'rédiger la question 1-2 (2011)',
+  text:[`Tu as lu cette démonstration sur le sujet 2022. Refais-la seul, sans regarder : Bac PC 2011, session de rattrapage, partie I.`,`Une solution d’acide méthanoïque HCOOH, de volume V, a pour concentration C_a = ${Ca11} mol·L⁻¹. Son pH vaut ${pH11}.`],
+  html:()=>`<div class="tn-copie"><p>${ctx.html(`1-2- (${fr(S11.bareme,0)} pt) « Montrer que le taux d’avancement final de cette transformation s’écrit sous la forme : `)}${mth(tx`\tau=\dfrac{10^{-pH}}{C_a}`,'τ = 10^(−pH) / C_a')}. ${ctx.html(ix('Calculer la valeur de τ, et conclure. »'))}</p></div>`,
+  etats: [{ p: {cases:12} }],   // ce que « comparer » révèle, pour le cadrage
+  redige:{sur:S11.bareme,p:{cases:12},consigne:'Prends une feuille. Écris l’expression littérale, puis la valeur, puis ta conclusion. Ensuite, on compare.',
+    indices:['Écris la définition de τ. Il te faut deux avancements : le maximal et le final.','Chaque avancement est une quantité de matière. L’un se trouve avec C_a et V, l’autre avec le pH et V.'],
+    lignes:[
+      {t:'J’ai écrit <span class="nw">x_max = C_a V</span> : l’eau est en excès, l’acide est limitant.',p:0.25},
+      {t:'J’ai écrit <span class="nw">x_f = [H₃O⁺]_f V = 10<sup>−pH</sup> V</span>, puis <span class="nw">τ = x_f / x_max = 10<sup>−pH</sup> / C_a</span>.',p:0.25},
+      {t:`J’ai calculé la valeur : <span class="nw">τ = 10<sup>−${pH11}</sup> / ${Ca11} ≈ ${tau11}</span>, soit ${tau11p} %.`,p:0.25},
+      {t:'J’ai conclu : τ < 1, donc la transformation est limitée (non totale).',p:0.25}],
+    note:`${tau11L} ou ${tau11Lp} % : c’est la même réponse. Le sujet compte ${fr(S11.bareme,0)} point pour cette question. Le partage ligne par ligne est le nôtre.`}},
 
 /* ===== 9. bilan ===== */
 {cle:'q1',beat:9,scene:'quiz',set:{qi:0,rv:0},sujet:'τ inversé dans une copie',
@@ -465,6 +480,7 @@ STEPS.forEach(st=>{
   if(typeof st.text==='function'){const f=st.text;st.text=()=>{const v=f();return (Array.isArray(v)?v:[v]).filter(x=>x!=null&&x!=='').map(pctP);};}
   else st.text=(Array.isArray(st.text)?st.text:[st.text]).filter(x=>x!=null&&x!=='').map(pctP);
   if(st.deriv)st.deriv.forEach(x=>{x.r=pct(ix(x.r));});
+  if (st.redige) { const R = st.redige; R.consigne = pct(ix(R.consigne)); R.note = pct(ix(R.note)); R.indices = R.indices.map((x) => pct(ix(x))); R.lignes.forEach((l) => { l.t = pct(ix(l.t)); }); }
   pctOpts(st.pari);pctOpts(st.verifie);
 });
 

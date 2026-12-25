@@ -74,6 +74,9 @@ export const BK=37,BN=5,B39=39,BMUT='s:'+(3*B39)+':T',A_B=analyser(BMUT),B_TRIPL
 export const BAC_N=CDS.slice(3*BK,3*(BK+BN)),BAC_M=A_B.seq.slice(3*BK,3*(BK+BN));
 
 // la transcription du tout début du gène (21 bases) : scène, pari, règle
+// SVT, filière PC, 2023 R, exercice 1 (Xeroderma pigmentosum), document 2 : le brin transcrit des deux allèles, tel qu'imprimé
+export const XPC_N='ACGCTCCTTAAGTTTCTG',XPC_M='ACGCTCCTTAAGGTTCTG',XPC_1=2440;
+export const XPC_CODE=[['UUU - UUC','Phe'],['AAA - AAG','Lys'],['GAA - GAG','Glu'],['CAA - CAG','Gln'],['GAU - GAC','Asp'],['UGU - UGC','Cys'],['UGA - UAA','Non-sens']];
 export const TR_COD=CDS.slice(0,21),TR_TPL=compl(TR_COD),TR_ARN=toARN(TR_COD);
 // la lecture du ribosome : l'ARNm du début (8 codons : le site A dépasse le 7ᵉ), et les quatre
 // derniers codons (stop compris)

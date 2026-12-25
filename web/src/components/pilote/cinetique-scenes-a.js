@@ -291,7 +291,7 @@ export function scenesA(ctx, O) {
     bilan: { t: "Dans le bécher", s: "deux demi-équations orientées", big: "", c: "H_{2}O_{2} + 2H_{3}O^{+} + 2e^{−} → 4H_{2}O", l: ["2I^{−} → I_{2} + 2e^{−}", ""] },
   };
   scene("bac", {
-    p: { jeu: "redox", cas: "i2", n: 0, q: 1, sub: "" },
+    p: { jeu: "redox", cas: "i2", n: 0, q: 1, seul: 0, sub: "" },
     build(g) {
       this.ti = titre(g, "", "");
       // redox
@@ -303,16 +303,16 @@ export function scenesA(ctx, O) {
       this.r3 = lab(R, 500, 440, "", "ci-l s-c", "middle", 26);
       // s21
       const S = this.S = E("g", {}, g);
-      E("rect", { x: 40, y: 108, width: 936, height: 252, rx: 4, class: "nofill k-dim", "stroke-width": 2 }, S);
+      this.sB = E("rect", { x: 40, y: 108, width: 936, height: 252, rx: 4, class: "nofill k-dim", "stroke-width": 2 }, S);
       lab(S, 62, 148, "CH_{3}COOC_{2}H_{5} + HO^{−} → CH_{3}COO^{−} + C_{2}H_{5}OH", "ci-l s-ink", "start", 26);
-      lab(S, 62, 186, `*n*_{0}(HO^{−}) = ${sciF(S21.n0, 0)} mol  ·  *V*_{0} = ${fr(S21.V0, 0)} mL  ·  éthanoate d’éthyle en excès`, "ci-l s-ink", "start", 24);
+      lab(S, 62, 186, `*n*_{0}(HO^{−}) = ${sciF(S21.n0, 0)} mol  ·  *V*_{0} = ${fr(S21.V0, 0)} mL  ·  l’ester en excès`, "ci-l s-ink", "start", 24);
       this.sQ = [
-        lab(S, 62, 228, `1. (${fr(S21.bareme[0], 2)}) tableau d’avancement ; *x*_{f}, la réaction étant totale`, "ci-l s-ink", "start", 24),
+        lab(S, 62, 228, `1. (${fr(S21.bareme[0], 2)}) tableau d’avancement, puis *x*_{f}`, "ci-l s-ink", "start", 24),
         lab(S, 62, 270, `2. σ = ${fr(S21.s0, 2)} − ${fr(S21.k, 0)} *x*  (S.m^{−1}, *x* en mol)`, "ci-l s-ink", "start", 24),
         lab(S, 62, 308, `2.1 (${fr(S21.bareme[1], 2)}) définir *t*_{1/2}`, "ci-l s-ink", "start", 24),
         lab(S, 62, 344, `2.2 (${fr(S21.bareme[2], 1)}) valeur de *t*_{1/2}, avec σ(*x*) et la figure 1`, "ci-l s-ink", "start", 24),
       ];
-      lab(S, 40, 396, "copie", "ci-s s-c", "start", 22);
+      this.sC = lab(S, 40, 396, "copie", "ci-s s-c", "start", 22);
       this.cp = [
         [lab(S, 62, 438, `*n*(HO^{−}) : ${sciF(S21.n0, 0)}  →  ${sciF(S21.n0, 0)} − *x*  →  ${sciF(S21.n0, 0)} − *x*_{f} = 0`, "ci-l s-ink", "start", 24),
          lab(S, 62, 472, `HO^{−} limitant : *x*_{f} = *n*_{0}(HO^{−}) = ${sciF(S21.xf, 1)} mol`, "ci-g s-ink", "start", 26)],
@@ -340,7 +340,9 @@ export function scenesA(ctx, O) {
         }
         this.ti.set(D.t, p.sub || D.s);
       } else {
-        this.sQ.forEach((l, i) => show(l, i === 0 ? (p.q >= 1 ? 1 : 0) : i === 1 ? (p.q >= 2 ? 1 : 0) : i === 2 ? (p.q >= 2 ? 1 : 0) : (p.q >= 3 ? 1 : 0)));
+        this.sQ.forEach((l, i) => show(l, p.seul ? (i === 1 ? 1 : 0) : i === 0 ? (p.q >= 1 ? 1 : 0) : i === 1 ? (p.q >= 2 ? 1 : 0) : i === 2 ? (p.q >= 2 ? 1 : 0) : (p.q >= 3 ? 1 : 0)));
+        // `seul` : la réponse à rédiger n’a besoin que de la réaction, des données et de σ(x) ; ni les autres questions, ni la copie
+        this.sB.setAttribute("height", p.seul ? 128 : 252); this.sQ[1].setAttribute("y", p.seul ? 224 : 270); show(this.sC, p.seul ? 0 : 1);
         this.cp.forEach((grp, i) => grp.forEach((l) => { const o = clamp(p.n - i, 0, 1); l.style.opacity = o; l.setAttribute("transform", `translate(${((1 - o) * -14).toFixed(1)} 0)`); }));
         this.ti.set("Bac PC 2021, session normale", p.sub || "exercice I, partie 1 : étude cinétique d’une réaction chimique");
       }

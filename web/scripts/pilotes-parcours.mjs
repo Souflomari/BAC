@@ -46,7 +46,7 @@ const PORTE = args.includes("--porte");
 const SOMBRE = args.includes("--sombre");
 const TEXTE = opt("--texte", null);
 const [LARGEUR, HAUTEUR] = opt("--ecran", "1280x800").split("x").map(Number);
-const PILOTES = ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "heredite-sexe", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "complexes-3", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "chute-verticale", "derivation", "tvi", "equations-differentielles", "ondes-progressives", "ondes-periodiques", "reciproque", "genetique-populations", "modulation", "rlc-force", "ln-fonction", "lumiere", "mitose-adn", "complexes-4", "muscle", "genie-genetique", "primitives", "respiration-fermentation", "integration-parties", "biometrie", "cycles", "mouvement-plan", "particule-chargee", "dechets", "eaux", "plans-spheres", "climat", "denombrement", "oscillateur-elastique", "conditionnelles", "energie-ressort", "produit-vectoriel", "variable-aleatoire", "rotation"].filter((p, i) => (!SEUL || SEUL.split(",").includes(p)) && (!LOT || i % LOT[1] === LOT[0] - 1));
+const PILOTES = ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "heredite-sexe", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "complexes-3", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "chute-verticale", "derivation", "tvi", "equations-differentielles", "ondes-progressives", "ondes-periodiques", "reciproque", "genetique-populations", "modulation", "rlc-force", "ln-fonction", "lumiere", "mitose-adn", "complexes-4", "structures-groupes", "muscle", "genie-genetique", "primitives", "respiration-fermentation", "integration-parties", "biometrie", "cycles", "mouvement-plan", "particule-chargee", "dechets", "eaux", "plans-spheres", "climat", "geologie-chaines", "arithmetique-bezout", "denombrement", "oscillateur-elastique", "conditionnelles", "energie-ressort", "produit-vectoriel", "variable-aleatoire", "rotation", "satellites", "pendules", "immunite-soi", "atome", "piles"].filter((p, i) => (!SEUL || SEUL.split(",").includes(p)) && (!LOT || i % LOT[1] === LOT[0] - 1));
 
 if (!BASE) {
   const PORT = Number(opt("--port", "3947"));
@@ -211,7 +211,7 @@ for (const nom of PILOTES) {
     const boite = document.querySelector("#body").getBoundingClientRect();
     return [...document.querySelectorAll("#body .katex")].flatMap((k) => {
       let droite = -Infinity, gauche = Infinity;
-      k.querySelectorAll(".katex-html .base").forEach((b) => { const r = b.getBoundingClientRect(); if (r.width < 1) return; droite = Math.max(droite, r.right); gauche = Math.min(gauche, r.left); });
+      k.querySelectorAll(".katex-html .katex-base").forEach((b) => { const r = b.getBoundingClientRect(); if (r.width < 1) return; droite = Math.max(droite, r.right); gauche = Math.min(gauche, r.left); });
       return droite > boite.right + 1 || gauche < boite.left - 1 ? [`${(k.querySelector("annotation")?.textContent || k.textContent).slice(0, 60)} — ${Math.round((100 * (droite - gauche)) / boite.width)} % de la largeur`] : [];
     });
   });

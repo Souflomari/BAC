@@ -7,7 +7,7 @@
 # embarquée.
 #
 # `sourcing` est AUTHORING-SIDE UNIQUEMENT (jamais rendu — même contrat que
-# exercises.yaml). TROIS entrées à ce jour, toutes des transcriptions
+# exercises.yaml). SIX entrées à ce jour, toutes des transcriptions
 # FIDÈLES de sujets « vérifié » : bk-2020-n-x1 depuis docs/sujets/pc/piles.md
 # (re-fetch AlloSchool + diff indépendant, agent-vérificateur 2026-07-11) ;
 # bk-2021-r-x1b depuis docs/sujets/_incoming/pc-spc-2021-r.md et
@@ -156,12 +156,14 @@ entries:
       - $1\text{F} = 96500\ \text{C.mol}^{-1}$.
     questions:
       - id: q1
+        revoir: pilote/piles
         numero: "1"
         stem: |-
           **(0,5 pt)** Préciser l'anode de la pile. Justifier.
         reasoning: |-
           Ne pars pas d'une règle apprise « électrode par électrode » — c'est exactement le piège testé au chapitre 4 (« réduction, ça diminue, donc c'est négatif »). Pars de l'observation expérimentale, elle décide tout. La masse de l'électrode de chrome **diminue** : du chrome métallique disparaît donc de la lame, ce qui signifie qu'il est **oxydé**, $Cr \rightarrow Cr^{3+} + 3\,e^-$. Or, par définition (chapitre 4), l'électrode où se produit l'oxydation est l'**anode**. L'électrode de chrome est donc l'anode. Le dépôt observé sur l'argent confirme la cohérence de l'ensemble : c'est la trace d'une réduction $Ag^{+} + e^- \rightarrow Ag$, donc l'argent est la cathode.
       - id: q2
+        revoir: pilote/piles
         numero: "2"
         stem: |-
           **(0,5 pt)** Représenter le schéma conventionnel de la pile.
@@ -171,6 +173,7 @@ entries:
           - math: '(-)\ Cr_{(s)}\ \vert\ Cr^{3+}_{(aq)}\ \Vert\ Ag^{+}_{(aq)}\ \vert\ Ag_{(s)}\ (+)'
             note: "Anode (borne moins, chrome) à gauche ; cathode (borne plus, argent) à droite ; barre simple = interface électrode-solution, double barre = pont salin."
       - id: q3
+        revoir: pilote/piles
         numero: "3"
         stem: |-
           **(0,75 pt)** Écrire les équations aux électrodes ainsi que l'équation bilan lors du fonctionnement de la pile.
@@ -186,6 +189,7 @@ entries:
           - math: 'Cr + 3\,Ag^{+} \rightarrow Cr^{3+} + 3\,Ag'
             note: "Équation bilan : somme des deux demi-équations équilibrées ; les électrons s'annulent."
       - id: q4
+        revoir: pilote/piles
         numero: "4"
         stem: |-
           **(0,5 pt)** Sachant que la quantité d'électricité débitée par la pile pendant la durée $\Delta t$ est $Q = 5{,}79\ \text{C}$, déterminer la variation $\Delta m$ de la masse de l'électrode de chrome.
@@ -243,6 +247,7 @@ entries:
       - $1\text{F} = 96500\ \text{C.mol}^{-1}$.
     questions:
       - id: q1
+        revoir: pilote/piles
         numero: "1"
         stem: |-
           (0,5 pt) Préciser parmi les deux électrodes de nickel et d'argent, celle au niveau de laquelle se produit la réaction d'oxydation. Justifier votre réponse.
@@ -261,6 +266,7 @@ entries:
 
           **Le piège classique.** Ne confonds pas avec l'électrolyse, où l'oxydation a lieu à l'électrode reliée au pôle **positif** du générateur. Dans une PILE, qui fonctionne spontanément, l'oxydation a lieu au pôle négatif. Le mot commun est « anode » (oxydation dans les deux cas), et c'est le signe qui change.
       - id: q2
+        revoir: pilote/piles
         numero: "2"
         stem: |-
           (0,5 pt) Écrire l'équation bilan de la réaction lors du fonctionnement de la pile.
@@ -285,6 +291,7 @@ entries:
 
           **Le contrôle.** Vérifie la conservation des charges : à gauche $2\times(+1) = +2$, à droite $+2$. Et celle des éléments : un nickel et deux argents de chaque côté.
       - id: q3
+        revoir: pilote/piles
         numero: "3"
         stem: |-
           (0,5 pt) Déterminer, en heures, la durée nécessaire pour que la partie immergée de l'électrode de nickel disparaisse totalement.
@@ -313,6 +320,7 @@ entries:
 
           **Les deux conversions à ne pas rater.** Les milliampères en ampères (facteur $10^{3}$), et les secondes en heures (facteur $3600$). Un ordre de grandeur de quelques heures pour une pile de laboratoire est plausible — si tu trouvais quelques secondes ou plusieurs mois, une conversion serait tombée.
       - id: q4
+        revoir: pilote/piles
         numero: "4"
         stem: |-
           (0,5 pt) Calculer, à la fin de la réaction, la concentration effective des ions $\text{Ni}^{2+}$.
@@ -397,6 +405,7 @@ entries:
       On souligne que la réaction modélisant la transformation qui a eu lieu est totale.
     questions:
       - id: q1
+        revoir: pilote/piles
         numero: "1"
         stem: |-
           (0,5 pt) Indiquer, en justifiant, l'électrode positive de la pile.
@@ -421,6 +430,7 @@ entries:
 
           **Et pourquoi le critère $Q_{r,i}$ contre $K$ ne sert pas ici.** Le réflexe du chapitre 3 serait de comparer $Q_{r,i} = \dfrac{[\text{Zn}^{2+}]_i}{[\text{Fe}^{2+}]_i}$ à $K$. Comme l'énoncé impose $C_2 = C_1$, on obtient bien $Q_{r,i} = 1$ — mais $K$ n'est PAS donné. Le critère est donc muet, et c'est délibéré : ce sujet-là te fait entrer par la mesure électrique. Ne va pas inventer une valeur de $K$, et n'invoque pas de potentiels standards $E°$ : ils ne sont pas au programme.
       - id: q2
+        revoir: pilote/piles
         numero: "2"
         stem: |-
           (0,75 pt) Écrire l'équation de la réaction au niveau de chaque électrode, et déduire l'équation bilan lors du fonctionnement de la pile.
@@ -445,6 +455,7 @@ entries:
 
           **Le second piège, plus grave : le sens d'écriture.** Le couple $\text{Zn}^{2+}/\text{Zn}$ se note conventionnellement oxydant sur réducteur, ce qui pousse à écrire $\text{Zn}^{2+} + 2\,e^- \rightarrow \text{Zn}$. C'est la RÉDUCTION du zinc — l'inverse de ce qui se passe dans cette pile. Une demi-équation d'électrode s'écrit toujours dans le sens réellement observé, jamais dans le sens de la notation du couple.
       - id: q3
+        revoir: pilote/piles
         numero: "3"
         stem: |-
           (1 pt) La pile fonctionne pendant la durée $\Delta t = 10\ \text{min}$. Montrer que la variation de la masse de la plaque de fer a pour expression $\Delta m = \dfrac{I.\Delta t.M(\text{Fe})}{2.F}$. Calculer sa valeur.
@@ -616,6 +627,7 @@ entries:
           - math: 'a - b = 0 \implies b = 6'
             note: "Électroneutralité : le membre de gauche est neutre, donc a.(+1) + b.(-1) = 0."
       - id: q2
+        revoir: pilote/piles
         stem: |-
           **2-2-** (0,5 pt) Préciser au voisinage de quelle électrode A ou B, se produit cette réaction ? Justifier.
         reasoning: |-
@@ -641,6 +653,7 @@ entries:
           - math: '\text{O}_2 + 4\,\text{H}^{+} + 4\,e^{-} \longrightarrow 2\,\text{H}_2\text{O}'
             note: "Réduction du dioxygène à l'électrode de droite (celle où O2 entre, Eau sort) : atomes puis charge."
       - id: q4
+        revoir: pilote/piles
         stem: |-
           **2-4-** (1 pt) La pile alimente le circuit extérieur par un courant d'intensité $I = 45\ \text{mA}$ supposée constante durant $\Delta t = 1\ \text{h}\ 30\ \text{min}$. Trouver la valeur du volume $V$ de méthanol consommé au cours de la durée $\Delta t$ de fonctionnement.
         reasoning: |-
@@ -761,6 +774,7 @@ entries:
       - La constante d'équilibre associée à la réaction $3\,\text{Cu}^{2+}_{(aq)} + 2\,\text{Al}_{(s)} \underset{(2)}{\overset{(1)}{\rightleftarrows}} 3\,\text{Cu}_{(s)} + 2\,\text{Al}^{3+}_{(aq)}$ est : $K = 10^{200}$.
     questions:
       - id: q1
+        revoir: pilote/evolution-spontanee
         numero: "1"
         stem: |-
           **(0,5 pt)** Écrire l'expression du quotient de réaction $Q_{r,i}$ à l'état initial puis calculer sa valeur.
@@ -782,6 +796,7 @@ entries:
           - math: '\boxed{Q_{r,i} \approx 1{,}538}'
             note: "Application numérique."
       - id: q2
+        revoir: pilote/evolution-spontanee
         numero: "2"
         stem: |-
           **(0,5 pt)** Préciser le sens d'évolution spontanée du système chimique lors du fonctionnement de la pile. Justifier.
@@ -794,6 +809,7 @@ entries:
 
           Le piège nommé de cette question. Ne pas conclure « $Q_{r,i}$ petit, donc ça recule » : un $Q_{r,i}$ petit signifie au contraire qu'il y a proportionnellement peu de produits et beaucoup de réactifs par rapport à ce que l'équilibre exigerait — la réaction directe a encore tout le chemin à faire pour rejoindre $K$, donc elle avance (chapitre 3 de la notion Évolution spontanée).
       - id: q3
+        revoir: pilote/piles
         numero: "3"
         stem: |-
           **(0,5 pt)** Représenter le schéma conventionnel de la pile étudiée.
@@ -807,6 +823,7 @@ entries:
           - math: '(-)\ \text{Al}_{(s)}\ \vert\ \text{Al}^{3+}_{(aq)}\ \Vert\ \text{Cu}^{2+}_{(aq)}\ \vert\ \text{Cu}_{(s)}\ (+)'
             note: "Anode (borne moins, aluminium) à gauche ; cathode (borne plus, cuivre) à droite ; barre simple = interface électrode-solution, double barre = pont salin."
       - id: q4
+        revoir: pilote/piles
         numero: "4"
         stem: |-
           **(0,75 pt)** Trouver la quantité d'électricité $q$, débitée lorsque la concentration des ions cuivriques devient $\left[\text{Cu}^{2+}_{(aq)}\right] = 1{,}6\times10^{-1}\ \text{mol.L}^{-1}$.
@@ -920,6 +937,7 @@ entries:
       **Deux défauts du sujet.** Le coulomb manque dans l'unité du faraday : lis $1\,\mathcal{F} = 9{,}65\cdot10^4\ \text{C.mol}^{-1}$. Et la question 3 demande $\Delta t_{max}$ en fonction de $\left[\text{Zn}^{2+}_{(aq)}\right]_i$ : regarde dans la correction quelle espèce s'épuise réellement, et pourquoi le nombre reste juste.
     questions:
       - id: q1
+        revoir: pilote/evolution-spontanee
         stem: |-
           **(0,5 pt)** **1-** Préciser, en calculant le quotient de réaction $Q_{r,i}$ à l'état initial, le sens spontané d'évolution du système constituant la pile.
         reasoning: |-
@@ -940,6 +958,7 @@ entries:
           - math: '\boxed{Q_{r,i} = 1 \ll K = 10^{18} \implies \text{sens direct}}'
             note: "Le zinc s'oxyde (anode), Ni2+ se réduit (cathode)."
       - id: q2
+        revoir: pilote/piles
         stem: |-
           **(0,5 pt)** **2-** Donner le schéma conventionnel de la pile étudiée.
         reasoning: |-
@@ -948,6 +967,7 @@ entries:
           - math: '(-)\ \text{Zn}_{(s)}\ \vert\ \text{Zn}^{2+}_{(aq)}\ \Vert\ \text{Ni}^{2+}_{(aq)}\ \vert\ \text{Ni}_{(s)}\ (+)'
             note: "Anode (borne moins, zinc) à gauche ; cathode (borne plus, nickel) à droite ; barre simple = interface électrode-solution, double barre = pont ionique."
       - id: q3
+        revoir: pilote/piles
         stem: |-
           **(1 pt)** **3-** Au cours du fonctionnement de la pile, le circuit extérieur est traversé par un courant d'intensité $I = 0{,}1\ \text{A}$. Trouver la durée maximale $\Delta t_{max}$ de fonctionnement de la pile en fonction de : $[\text{Zn}^{2+}_{(aq)}]_i$, $V$, $\mathcal{F}$ et $I$. Calculer $\Delta t_{max}$.
         reasoning: |-

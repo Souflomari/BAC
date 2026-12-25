@@ -29,7 +29,7 @@ export const CONDITIONNELLES: CatalogueLecon = {
   lecon: "conditionnelles",
   matiere: "maths",
   signature:
-    "test,savoir,sachant,formule,sens,lire,retour,deux-temps,multiplier,arbre,bouts,totales,rebours,portes,rappel,rien-change,regle,produit,incompatibles,remise,bac-geste,bac-inter,bac-copie,bac-sachant,seul-branche,seul-b,seul-sachant,seul-inter,seul-court,seul-indep,copie,fin",
+    "test,savoir,sachant,formule,sens,lire,retour,deux-temps,multiplier,arbre,bouts,totales,rebours,portes,rappel,rien-change,regle,produit,incompatibles,remise,bac-geste,bac-inter,bac-copie,bac-sachant,seul-branche,seul-b,seul-sachant,seul-inter,seul-court,seul-indep,copie,bac-redige,fin",
   questions: {
     test: { capacites: [], juste: null, options: [{ t: "Plus de 90 %", e: "aucune" }, { t: "Environ 50 %", e: "aucune" }, { t: "Environ 10 %", e: "aucune" }] },
     savoir: { capacites: PRO, juste: 0, options: [{ t: "4/10", e: "aucune" }, { t: "3/10", e: "cond.produit-suppose" }, { t: "7/10", e: "den.communs-mal-comptes" }] },

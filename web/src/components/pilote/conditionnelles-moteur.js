@@ -5,6 +5,7 @@
  * Leçon 2 sur 4 des probabilités, après « Compter un tirage ». Plan d'auteur : docs/refonte/specs/probabilites-conditionnelles.md.
  * Les sujets cités, mot pour mot : docs/sujets/maths/probabilites-conditionnelles.md (2023 normale) et
  * docs/sujets/_incoming/maths-probabilites-espace-2010-2025.md (2018 et 2022 rattrapages, 2025 normale, relus sur le scan).
+ * L'étape à rédiger : docs/sujets/maths/denombrement.md (2024 normale).
  *
  * Sept parties : un test positif (l'énigme) ; ce qu'il faut savoir ; une boule cachée (la figure-clé : ceux qui sortent du jeu) ;
  * deux temps, un arbre ; une autre urne (l'indépendance) ; le bac ; le bilan.
@@ -274,6 +275,21 @@ const STEPS = [
     ["Fausse : les deux nombres ne sont pas égaux", true, "Oui : ils sont proches, mais différents. A et B ne sont pas indépendants."],
     ["Juste : l’écart est trop petit pour compter", false, "Un écart, même petit, montre qu’ils ne sont pas indépendants.", "0,19 est-il la valeur exacte du produit ?"],
     ["Fausse : la probabilité de A∩B n’est pas nulle", false, "Cela dit seulement qu’ils ne sont pas incompatibles. L’indépendance se lit sur le produit.", "0,19 est-il la valeur exacte du produit ?"]]) } },
+{ cle: "bac-redige", beat: 5, scene: "table", tag: "Sciences expérimentales, 2024 normale", sujet: "rédiger p(A∩B), puis l’indépendance", set: { ...T0, l: ["*p*(A) = 1/3", "*p*(B) = 5/21", "", ""], n: 4, ti: "Ce que l’on sait", su: "Questions 1 et 2 du sujet" }, d: 1,
+  text: ["Une question neuve, à rédiger seul : c’est l’exercice 4 du sujet."],
+  html: () => enonce("Une urne contient sept boules : quatre boules portant le numéro 1, deux boules portant le numéro 2 et une boule portant le numéro 3. Toutes les boules sont indiscernables au toucher.", "On tire simultanément au hasard deux boules de cette urne.")
+    + ty(`<p>On a trouvé avant : ${M("p(A)=\\dfrac{1}{3}", "p(A) = 1/3")}, où A est l’évènement « les deux boules tirées portent le même numéro », et ${M("p(B)=\\dfrac{5}{21}", "p(B) = 5/21")}, où B est l’évènement « La somme des numéros des boules tirées est 4 ».</p>`)
+    + ty(cite(`3) (0,5) Calculer ${p("A∩B")}`, "4) (0,5) Les événements A et B sont-ils indépendants ? Justifier.")),
+  etats: [{ p: { l: ["*p*(A) = 1/3", "*p*(B) = 5/21", "*p*(A∩B) = 1/21 = 3/63", "*p*(A) × *p*(B) = 5/63"] } }],
+  redige: { sur: 1, p: { l: ["*p*(A) = 1/3", "*p*(B) = 5/21", "*p*(A∩B) = 1/21 = 3/63", "*p*(A) × *p*(B) = 5/63"] },
+    consigne: "Prends une feuille. Rédige les deux questions, comme au bac. Ensuite, on compare.",
+    indices: ["Décris d’abord A∩B en mots : le même numéro, et une somme égale à 4.", `Pour l’indépendance, calcule ${M("p(A)\\times p(B)", "p(A) × p(B)")}, puis compare au même dénominateur.`],
+    lignes: [
+      { t: "J’ai décrit A∩B : même numéro et somme 4, donc les deux boules portent le numéro 2.", p: 0.25 },
+      { t: `J’ai compté, puis calculé :<br>${M("p(A\\cap B)=\\dfrac{C_2^2}{C_7^2}=\\dfrac{1}{21}", "p(A ∩ B) = C(2,2)/C(7,2) = 1/21")}.`, p: 0.25 },
+      { t: `J’ai calculé le produit :<br>${M("p(A)\\times p(B)=\\dfrac{1}{3}\\times\\dfrac{5}{21}=\\dfrac{5}{63}", "p(A) × p(B) = 1/3 × 5/21 = 5/63")}.`, p: 0.25 },
+      { t: `J’ai comparé et conclu :<br>${M("\\dfrac{1}{21}=\\dfrac{3}{63}\\neq\\dfrac{5}{63}", "1/21 = 3/63 ≠ 5/63")}, donc A et B ne sont pas indépendants.`, p: 0.25 }],
+    note: `Comparer ${M("p(A/B)=\\dfrac{1}{5}", "p(A/B) = 1/5")} avec p(A) est juste aussi. Le sujet compte 0,5 point pour chaque question. Le partage ligne par ligne est le nôtre.` } },
 
 /* ===== 6. bilan ===== */
 { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],

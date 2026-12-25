@@ -232,6 +232,11 @@ export const S23 = { h2: 2.366, h3: 8.475, he: 28.296,
   get tout() { return this.h2 + this.h3 + this.he; },
   get parA() { return Math.abs(this.h2 / 2 + this.h3 / 3 - this.he / 4); },
   ela: { h2: 2.366 / 2, h3: 8.475 / 3 } };
+/** sujet 2012 N, Physique nucléaire, question 1-3 (1 pt) : masses imprimées, en u ; pb = l'énergie de liaison par nucléon du plomb 206, donnée du sujet */
+export const S12 = { m: 238.00031, mp: 1.00728, mn: 1.00866, u: 931.5, pb: 7.87, A: 238, Z: 92, bareme: 1,
+  get dm() { return this.Z * this.mp + (this.A - this.Z) * this.mn - this.m; },   // 1,93381 u
+  get el() { return this.dm * this.u; },                          // 1 801,3 MeV
+  get ela() { return this.el / this.A; } };                       // 7,57 MeV/nucléon
 /** sujet 2019 N, Exercice II, partie 2 : E_ℓ/A en MeV/nucléon */
 export const S19 = { he: 7.07, rn: 7.69, po: 7.73,
   get elHe() { return 4 * this.he; }, get elRn() { return 222 * this.rn; }, get elPo() { return 218 * this.po; },

@@ -122,6 +122,17 @@ export const PASTEUR = { depart: 6, avec: 22, sans: 10 };                    // 
  *   hl: indices des colonnes mises en accent quand rv >= hn }. Une cellule « ? » n'est jamais calculée à l'écran avant `q`. */
 const f2 = (x) => String(x);
 export const TABLES = {
+  // SVT, filière PC, 2023 N, exercice 1, document 1 : les hauteurs des barres et le tableau de la figure (c)
+  narp: {
+    ti: "NS 34F 2023 : dans le sang, puis dans les cellules", su: "+++ : valeur élevée · + : valeur faible",
+    cols: ["", "sain", "malade"], lab: 440,
+    rows: [
+      { l: "pyruvate (mmol/L)", c: ["0,08", "0,12"] }, { l: "lactate (mmol/L)", c: ["1", "2,2"] },
+      { l: "mitochondries par cellule", c: ["+++", "+++"] }, { l: "activité de la glycolyse", c: ["+++", "+++"] },
+      { l: "activité mitochondriale", c: ["+++", "+"] },
+    ],
+    hl: { col: 2, rows: [4], n: 1 },
+  },
   c14: {
     ti: "Le glucose marqué au ¹⁴C", su: "G : glucose · P : acide pyruvique · K : acides du cycle · t₀ à t₄ : instants successifs",
     cols: ["", "milieu extracellulaire", "hyaloplasme", "mitochondrie"],

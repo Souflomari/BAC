@@ -5,10 +5,10 @@
  * angles, barycentre et cocyclicité. Plan d'auteur : docs/refonte/specs/complexes-4.md ; règles :
  * docs/refonte/07-regles-du-format.md. Suite de la leçon `complexes-3` ; réservée aux filières SM.
  *
- * Neuf parties, 34 étapes : l'énigme (z³ = 1 : combien de solutions ?), ce qu'il faut savoir (Moivre), résoudre zⁿ = a, le
+ * Neuf parties, 35 étapes : l'énigme (z³ = 1 : combien de solutions ?), ce qu'il faut savoir (Moivre), résoudre zⁿ = a, le
  * calcul trigonométrique (cos 3x, l'angle moitié et son signe, les formules de transformation), le retour à l'énigme (la
  * pause, le rappel, puis le sujet SM 2023, 3)a)), composer des transformations, angles et barycentre, au bac (SM 2021
- * commenté, SM 2024 rattrapage à compléter), puis le bilan.
+ * commenté, SM 2024 rattrapage à compléter, SM 2025 à rédiger), puis le bilan.
  *
  * Les scènes vivent dans complexes-4-scenes-{a,b,c}.js, les outils et les nombres dans complexes-4-outils.js (corps exact :
  * complexes-2-corps.js) ; le déroulé, le panneau, les paris, les fiches et les calculs ligne à ligne dans noyau.js. Aucune
@@ -21,7 +21,7 @@ import { scenesA } from "./complexes-4-scenes-a";
 import { scenesB } from "./complexes-4-scenes-b";
 import { scenesC } from "./complexes-4-scenes-c";
 
-const { fr, ent, M, H, S, TX, EK, AH, AS, piS, expQ, fracC, exStr, SAV, POLY, UNITE, J, RA, DEV, MO, MS, TR, DI, RP, U, CR, RR, CT, CH, CP, AD, CC, BA, B21, B24, Q2, Q4, NS, NCRAN, LECT, SUBS, ZN } = T;
+const { fr, ent, M, H, S, TX, EK, AH, AS, piS, expQ, fracC, exStr, SAV, POLY, UNITE, J, RA, DEV, MO, MS, TR, DI, RP, U, CR, RR, CT, CH, CP, AD, CC, BA, B21, B24, B25, Q2, Q4, NS, NCRAN, LECT, SUBS, ZN } = T;
 const NNB = " ";
 
 export function monterPilote(root) {
@@ -336,6 +336,18 @@ const STEPS=[
     [`|<i>R</i>| = 1`,false,`Tu as lu le module à la place de l’argument : la cocyclicité se joue sur l’argument de <i>R</i>.`,`Le module compare des longueurs. Ici, on compare des angles : qui les porte ?`]]),
     reveal:[{p:{pv:2},d:900},{p:{pv:3},d:1300}],
     apres:{html:`<i>R</i> réel ⇔ <i>k</i> + 2 = 0 ⇔ <i>k</i> = ${fr(B24.k,0)} : c’est la valeur du sujet. Alors ${NW(`<i>R</i> = ${fracC(T.C(Q5(T.Rk(B24.k).x)))}`)}. Barème du sujet : 0,75.`}}},
+{cle:'bac-redige',beat:7,scene:'plan',d:1,set:PL({vue:'b25',pts:'b25',pv:1,segs:'b25',sub:'Sujet SM 2025'}),sujet:'rédiger une perpendicularité avec un quotient',
+  text:['Une question neuve, à rédiger seul : Sciences mathématiques, 2025, session normale, exercice 2, partie II.'],
+  html:()=>enonce25(),
+  etats:[{p:{pv:3}}],
+  redige:{sur:0.5,p:{pv:3},consigne:'Prends une feuille. Rédige le calcul, puis la conclusion, comme au bac. Ensuite, on compare.',
+    indices:[`Écris d’abord <i>h</i> en fonction de <i>a</i> et <i>b</i>, puis remplace <i>b</i> par λ${I}<i>a</i>.`,`Pour les droites : quel est l’argument d’un imaginaire pur non nul ?`],
+    lignes:[
+      {t:`J’ai exprimé <i>h</i> : ${NW(M('\\dfrac{1}{h}=\\dfrac{a+b}{ab}','1/<i>h</i> = (<i>a</i> + <i>b</i>)/<i>ab</i>'))},<span style="display:block;padding-top:10px">donc ${NW(M('h=\\dfrac{ab}{a+b}','<i>h</i> = <i>ab</i>/(<i>a</i> + <i>b</i>)'))}.</span>`,p:0.125},
+      {t:`J’ai formé le quotient : ${NW(M('\\dfrac{h}{b-a}=\\dfrac{ab}{b^2-a^2}','<i>h</i>/(<i>b</i> − <i>a</i>) = <i>ab</i>/(<i>b</i>² − <i>a</i>²)'))}, avec ${NW(`<i>ab</i> = λ${I}<i>a</i>²`)} et ${NW('<i>b</i>² = −λ²<i>a</i>²')}.`,p:0.125},
+      {t:`J’ai simplifié par <i>a</i>² ≠ 0 : ${NW(M('\\dfrac{h}{b-a}=\\dfrac{\\lambda i}{-\\lambda^2-1}','<i>h</i>/(<i>b</i> − <i>a</i>) = λ<i>i</i>/(−λ² − 1)'))}<span style="display:block;padding-top:10px">${NW(M('=-\\left(\\dfrac{\\lambda}{\\lambda^2+1}\\right)i','= −(λ/(λ² + 1))<i>i</i>'))}.</span>`,p:0.125},
+      {t:`J’ai conclu : ce quotient est un imaginaire pur, non nul car λ ≠ 0 (<i>b</i> n’est pas nul). L’angle entre les vecteurs AB et OH est donc droit, et (OH) ⊥ (AB).`,p:0.125}],
+    note:`Calculer d’abord ${NW('(<i>b</i> − <i>a</i>)/<i>h</i> = <i>b</i>/<i>a</i> − <i>a</i>/<i>b</i>')}, puis prendre l’inverse, est juste aussi : coche alors les lignes 1 et 2. Le sujet compte 0,5 point pour cette question. Le partage ligne par ligne est le nôtre.`}},
 
 /* ===== 8. bilan ===== */
 {cle:'q1',beat:8,scene:'quiz',set:{qi:0,rv:0},sujet:'la cocyclicité sans exclure l’alignement',
@@ -390,6 +402,15 @@ function enonce21(){
     `<b>a)</b> (0,5) Montrer que l’affixe de K est ${Mn('k=a+\\dfrac{i}{2}(c-b)','<i>k</i> = <i>a</i> + (<i>i</i>/2)(<i>c</i> − <i>b</i>)')}`,
     `<b>b)</b> (0,5) Montrer que les points K, P, Q et D sont cocycliques.`,
     `<span class="note-fig">Figure : tracée pour ${NW(`<i>a</i> = ${H(B21.a)}`)}, ${NW(`<i>b</i> = ${H(B21.b)}`)}, ${NW(`<i>c</i> = ${H(B21.c)}`)} ; le sujet n’en donne pas.</span>`].map(enBloc).join('')}</div>`;
+}
+/* le sujet SM 2025, exercice 2, partie II, question 1 a) : mot pour mot */
+function enonce25(){
+  return `<div class="lg-copie lg-enonce">${[
+    `Le plan complexe est rapporté à un repère orthonormé direct ${Mn('(O;\\vec{u},\\vec{v})','(O ; <i>u</i>, <i>v</i>)')}. On note par M(<i>z</i>) le point d’affixe le nombre complexe <i>z</i>. On pose ${Mn('\\dfrac{b}{a}=\\lambda i','<i>b</i>/<i>a</i> = λ<i>i</i>')} avec ${Mn('\\lambda=\\mathrm{Im}\\left(\\dfrac{b}{a}\\right)','λ = Im(<i>b</i>/<i>a</i>)')}.`,
+    `<b>1-</b> On considère les points A(<i>a</i>), B(<i>b</i>) et H(<i>h</i>) avec ${Mn('\\dfrac{1}{h}=\\dfrac{1}{a}+\\dfrac{1}{b}','1/<i>h</i> = 1/<i>a</i> + 1/<i>b</i>')}.`,
+    `<b>a)</b> (0,5) Montrer que : ${Mn('\\dfrac{h}{b-a}=-\\left(\\dfrac{\\lambda}{\\lambda^2+1}\\right)i','<i>h</i>/(<i>b</i> − <i>a</i>) = −(λ/(λ² + 1))<i>i</i>')} puis en déduire que les droites (OH) et (AB) sont perpendiculaires.`,
+    `<span class="note-fig">Figure : tracée pour ${NW(`<i>a</i> = ${H(B25.a)}`)} et ${NW(`<i>b</i> = ${H(B25.b)}`)} ; le sujet n’en donne pas.</span>`].map(enBloc).join('')}</div>
+    <p>${ctx.ty(`On a trouvé en partie I : <i>a</i> et <i>b</i> ne sont pas nuls, et <i>b</i>/<i>a</i> est un imaginaire pur.`)}</p>`;
 }
 function enonce24(q){
   const tete=[`<b>Partie II</b> — <i>m</i> ∈ ℂ*. On pose ${Mn('z_1=m','<i>z</i><sub>1</sub> = <i>m</i>')} et ${Mn('z_2=m(1+i)','<i>z</i><sub>2</sub> = <i>m</i>(1 + <i>i</i>)')}. Soit M<sub>1</sub> le point d’affixe <i>z</i><sub>1</sub>, M<sub>2</sub> le point d’affixe <i>z</i><sub>2</sub>, M<sub>3</sub>(<i>z</i><sub>3</sub>) l’image du point O par la rotation de centre M<sub>2</sub> et d’angle ${Mn('\\left(-\\dfrac{\\pi}{2}\\right)','(−π/2)')}, et M<sub>4</sub>(<i>z</i><sub>4</sub>) l’image du point M<sub>1</sub> par l’homothétie de centre O et de rapport <i>k</i> ${Mn('\\left(k\\in\\mathbb{R}^*-\\{1\\}\\right)','(<i>k</i> ∈ ℝ* − {1})')}`];

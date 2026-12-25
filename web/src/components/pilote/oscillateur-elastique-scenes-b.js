@@ -8,10 +8,10 @@
  *   types        deux suites de crêtes ; à la révélation, les deux enveloppes
  *   excitateur   le moteur, le solide laissé seul, puis le mouvement forcé (tr)
  *   resonance    l'amplitude en fonction de la période de l'excitateur : faible amortissement (tr), fort (tF)
- *   lirev        une courbe v_x(t) à lire            svt19, pc23, sm22   les figures des trois sujets, redessinées
+ *   lirev        une courbe v_x(t) à lire            svt19, pc23, sm22, pc25   les figures des quatre sujets, redessinées
  */
 import {
-  fr, S19, P23, S22, x22, LV, SOL, FLU, xSolide, xFluide, CR_SOL, CR_FLU, EXC, RES, ampli,
+  fr, S19, P23, P25, S22, x22, LV, SOL, FLU, xSolide, xFluide, CR_SOL, CR_FLU, EXC, RES, ampli,
 } from "./oscillateur-elastique-outils";
 import { outilsDessin } from "./lois-de-newton-dessin";
 
@@ -127,6 +127,17 @@ export function scenesB(ctx, O, FIN) {
         f.set(G.X(0), G.Y(P23.x0), G.X(dt), G.Y(P23.x0 + pente * dt)); lab(s.p23, G.X(0) + dx + 20, G.Y(P23.x0) - 14, "elle descend", "nw-l s-a", "start");
       },
       render(s) { s.p23.style.opacity = ou(s.p.rv); },
+    },
+    pc25: {
+      build(g, s) {
+        const G = graphe(g, { x0: 170, x1: 870, y0: 180, y1: 640, u: 4, v0: -P25.V, v1: P25.V, gu: 1, gv: P25.V / 2, lv: [[P25.V, "12,5"], [P25.V / 2, "6,25"], [0, "0"], [-P25.V / 2, "−6,25"]], nv: "*v*_{x} (10^{−2} m.s^{−1})", nu: "" });
+        lab(g, 910, G.Y(0) - 16, "*t*", "nw-s s-c", "end");
+        plein(g, (u) => -P25.V * Math.sin((2 * PI * u) / P25.T), 4, G);
+        const y = G.Y(P25.V / 2), c = fleche(g, "ink", 3), d = fleche(g, "ink", 3); c.set(G.X(2.5), y, G.X(2) + 3, y); d.set(G.X(2.5), y, G.X(3) - 3, y); lab(g, G.X(2.5), y - 14, "1 s", "nw-l s-ink", "middle");
+        s.p25 = E("g", {}, g); point(s.p25, G.X(1.5), G.Y(P25.V)); point(s.p25, G.X(3.5), G.Y(P25.V)); point(s.p25, G.X(0), G.Y(0), "s-a", 10);
+        const a = fleche(s.p25, "a", 4), b = fleche(s.p25, "a", 4); a.set(G.X(1), 662, G.X(0), 662); b.set(G.X(1), 662, G.X(2), 662); lab(s.p25, G.X(1), 704, "*T*_{0}", "nw-g s-a", "middle");
+      },
+      render(s) { s.p25.style.opacity = ou(s.p.rv); },
     },
     sm22: {
       build(g, s) {

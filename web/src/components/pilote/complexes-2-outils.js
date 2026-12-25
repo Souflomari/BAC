@@ -239,6 +239,12 @@ Q3.neg = Q(-Q3.al[0], Q3.al[1]);                                           // �
 Q3.reduit = Q(Q3.ok[0] - 2 * Q3.ok[1], Q3.ok[1]);                          // 6π/5 − 2π = −4π/5
 check(Q3.ok[0] === 6 && Q3.reduit[0] === -4, "q3");
 
+/* ---------- le bac 2021 (SExp, session normale, exercice 3, question 4) : rotation de centre A, losange ADIO ---------- */
+export const BAC21 = { a: fromPolar(1, 2), i: C(1) };                      // a = e^{iπ/6} = √3/2 + i/2
+BAC21.c = cconj(BAC21.a);
+BAC21.d = cadd(cmul(ci, csub(BAC21.c, BAC21.a)), BAC21.a);               // d = i(ā − a) + a
+check(ceq(BAC21.d, cadd(BAC21.a, C(1))) && ceq(csub(BAC21.d, BAC21.a), BAC21.i) && Math.abs(cmodNum(BAC21.a) - 1) < 1e-9, "bac 2021 : d = a + 1, ADIO losange");
+
 /* ---------- la scène `plan` : les listes fermées ---------- */
 /** le point principal : une clé → son affixe exacte */
 export const ZS = { z0: Z0, fa: W1, argc: ARGC.z, valg: VALG.z, rap: RAPP.z, sg: SG.z, cm: CENT.m, hm: HOMO.m, a18: BAC18.a, w1: W1, un: C(1), sg1: C(R(0, 0, 1)), i1: ci };
@@ -259,6 +265,7 @@ export const PTS = {
   sg0: [{ z: ZS.sg1 }, { z: ci }],
   ret: [{ z: RET.pt, nom: `(${S(W1)})*z*/${modStr(RET.mod, "svg")}`, g: 1, pos: "a" }],
   bac1: [{ z: BAC18.b, nom: "B", g: 1 }, { z: BAC18.c, nom: "C", g: 2, pos: "g" }],
+  bac21: [{ z: BAC21.a, nom: "A", g: 1 }, { z: BAC21.c, nom: "C", g: 1 }, { z: BAC21.d, nom: "D", g: 2 }, { z: BAC21.i, nom: "I", g: 2 }],
   bac2: [{ z: BAC19.a, nom: "A", g: 1 }, { z: BAC19.b, nom: "B", g: 1 }, { z: BAC19.c, nom: "C", g: 1 }, { z: BAC19.h, nom: "H", g: 2 }, { z: BAC19.p, nom: "P", g: 2 }],
 };
 /** les triangles : sommets, angle droit, côtés égaux, vecteurs, simple droite */
@@ -266,6 +273,7 @@ export const TRI = {
   nat: { P: { A: NAT.A, B: NAT.B, C: NAT.C }, droit: "A", egal: [["A", "B"], ["A", "C"]] },
   ang: { P: { A: ANG.A, B: ANG.B, C: ANG.C }, vec: true, lab: { A: [-24, -16] } },
   alg: { P: { A: ALG.A, B: ALG.B, C: ALG.C }, ligne: true, lab: { A: [-22, -26], B: [-16, -26] } },
+  bac21: { P: { A: BAC21.a, D: BAC21.d, I: BAC21.i, O: C(0) }, egal: [["O", "A"], ["O", "I"]], sans: true },
   bacc: { P: { O: C(0), A: BAC18.a, C: BAC18.c }, egal: [["O", "A"], ["O", "C"]], sans: true },
 };
 const ang = (z) => Math.atan2(cim(z), cre(z));

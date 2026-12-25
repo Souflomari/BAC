@@ -3,7 +3,7 @@
 /**
  * Leçon « Les ondes mécaniques progressives périodiques », V3 (plan : docs/refonte/specs/ondes-periodiques.md).
  *
- * Treize parties, 33 étapes en SVT et 31 en PC et SM (deux étapes réservées à la SVT, `phase-pari` et `phase-q`, que le
+ * Treize parties, 34 étapes en SVT et 32 en PC et SM (deux étapes réservées à la SVT, `phase-pari` et `phase-q`, que le
  * moteur retire quand la filière choisie n'est pas SVT) : l'énigme de
  * la main qui bat plus vite, ce qu'il faut savoir (τ = d/v sur une autre corde), la main qui se répète (période, onde sinusoïdale, fréquence, le rythme d'un point), la photo
  * et le film (longueur d'onde, λ = v·T, le curseur de N, une autre corde), deux points de la corde (le retard en périodes, l'état de
@@ -22,7 +22,7 @@ import { AUTREMENT } from "./ondes-periodiques-autrement";
 import {
   fr, ent, TN, outilsOnde, V, T1, T2, T3, RALENTI, H, NF,
   SAV, SERRE, MOTIF, FREQ, HERITAGE, PHOTO, CRETE, GLISSE_N, RETARD, PHASE, PHASEQ, STROBO, RAPPEL, CUVE, PAROI, GLISSE_A, MEME,
-  DIFF, US, DOC, DISP, S20, S22, COPIE_Q1,
+  DIFF, US, DOC, DISP, S19, S20, S22, COPIE_Q1,
 } from "./ondes-periodiques-outils";
 import { scenesA, DEF } from "./ondes-periodiques-scenes-a";
 import { scenesC, DEFC } from "./ondes-periodiques-scenes-c";
@@ -423,7 +423,7 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[tx`v=\lambda\,N`, "v = λ·N"]], html: `<p>Dans cet exemple construit, ${dsV1} ${um} à ${dsF1} Hz, ${dsV2} ${um} à ${dsF2} Hz. Un milieu où la célérité dépend de la fréquence est [[dispersif|dispersif]]. Au bac : « Un milieu est dispersif si la célérité de l’onde dépend de sa période *T*. » (2024 N, Q1, B)</p>` },
       } },
 
-    /* ===== 11. Au bac (5 étapes) ===== */
+    /* ===== 11. Au bac (6 étapes) ===== */
     { cle: "bac", beat: 11, scene: "corde", set: CU({ cm: "bac", P: 100, tit: "Sujet 2020 N, Ex. II", sub: `v = ${s20v} ${sv(um)}` }), sujet: "la cote couvre deux intervalles : on la divise avant de parler de *λ*",
       text: ["Voici l’énoncé et les questions, cités tels quels."],
       html: () => copieS(
@@ -496,6 +496,23 @@ return monterLecon(root, (ctx) => {
           [`${s22Fm} m`, false, `Tu as écrit ${s22T} ms comme ${fr(S22.T * 1e-2, 1)} s. ${s22T} ms font ${fr(S22.T * 1e-3, 3)} s : *λ* = ${s22v} × ${fr(S22.T * 1e-3, 3)}.`, `Combien de secondes font ${s22T} ms ?`],
         ]),
         apres: { tex: [[tx`\lambda=v\,T=${TN(S22.v, 1)}\times${TN(S22.T * 1e-3, 3)}=${TN(S22.lam, 3)}\ \mathrm{m}`, `λ = v·T = ${s22v} × ${fr(S22.T * 1e-3, 3)} = ${s22lam2} m`]], html: `<p><i>λ</i> = ${s22lam} cm (Q4, A).</p>` },
+      } },
+    { cle: "bac-redige", beat: 11, scene: "courbe", set: CB({ jeu: "bac19n", tit: "Sujet 2019 N, Ex. II", sub: "la surface de l’eau, en coupe, à l’instant *t*_{1}" }), sujet: "rédiger : *λ* lue sur la coupe, puis la célérité",
+      text: ["Bac PC 2019, session normale, exercice II, partie 1, questions 2 et 3. Deux questions neuves, à rédiger sur ta feuille."],
+      html: () => copieS(
+        `[…] on crée en un point ${mat("S", "S")} de la surface libre de l’eau une onde progressive sinusoïdale de fréquence <span class="nw">${mat(`N = ${S19.N}\\ \\text{Hz}`, `N = ${S19.N} Hz`)}.</span> […] La figure ci-contre représente une coupe, dans un plan vertical, d’une partie de la surface de l’eau à l’instant de date <span class="nw">${mat("t_1", "t₁")}.</span>`,
+        `2. (${fr(S19.bareme[0], 2)} pt) Déterminer la longueur d’onde ${mat("\\lambda", "λ")} de l’onde étudiée.`,
+        `3. (${fr(S19.bareme[1], 1)} pt) Déduire la célérité ${mat("V", "V")} de l’onde à la surface de l’eau.`,
+      ),
+      redige: {
+        sur: S19.sur, p: { rep: 1 }, consigne: "Prends une feuille. Justifie ta lecture, puis écris l’expression littérale avant la valeur. Ensuite, on compare.",
+        indices: ["Regarde ce que la cote joint sur la figure, et rappelle-toi ce que mesure une longueur d’onde.", "Relie la célérité, la longueur d’onde et la fréquence. Pense à l’unité de la longueur."],
+        lignes: [
+          { t: ix(`J’ai justifié ma lecture : la cote joint deux crêtes voisines, donc <span class="nw">*λ* = ${fr(S19.lam * 100, 1)} cm</span>.`), p: 0.25 },
+          { t: ix("J’ai l’expression littérale : <span class=\"nw\">*V* = *λ*·*N*</span>, ou <span class=\"nw\">*V* = *λ*/*T*</span> avec <span class=\"nw\">*T* = 1/*N*</span>."), p: 0.25 },
+          { t: ix(`J’ai la valeur avec son unité, *λ* en mètres : <span class="nw">*V* = ${fr(S19.lam * 100, 1)} × 10^{−2} × ${S19.N}</span> <span class="nw">= ${fr(S19.v, 2)} m·s^{−1}</span>.`), p: 0.25 },
+        ],
+        note: `Une valeur juste en cm·s<sup>−1</sup>, avec son unité, compte aussi. Le sujet compte ${fr(S19.bareme[0], 2)} point, puis ${fr(S19.bareme[1], 1)} point ; le partage ligne par ligne est le nôtre.`,
       } },
 
     /* ===== 12. Bilan (4 étapes) ===== */

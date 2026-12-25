@@ -317,6 +317,19 @@ const STEPS = [
     ["Pas d’équilibre : plus d’hétérozygotes que prévu", true, "Oui : les effectifs théoriques et observés diffèrent nettement, surtout pour les hétérozygotes et les HbS//HbS."],
     ["Équilibre : les écarts entre observés et théoriques sont faibles", false, "Tu as lu les écarts comme faibles. Le sujet demande des différences très faibles pour parler d’équilibre : ici, les effectifs observés et théoriques sont très différents.", "Compare l’effectif observé et l’effectif théorique des hétérozygotes : l’écart est-il très faible ?"],
     ["Pas d’équilibre : moins d’hétérozygotes que prévu", false, "La conclusion est juste, mais tu as lu l’écart à l’envers. Compare l’effectif observé des hétérozygotes à l’effectif théorique : lequel est le plus grand ?", "Quel effectif est le plus grand pour les HbA//HbS : l’observé, ou le théorique ?"]]) } },
+{ cle: "bac-redige", beat: 9, scene: "effectifs", cadreToile: [20, 148, 960, 380], tag: "SM-A, 2023 normale", sujet: "calculer trois effectifs théoriques et conclure",
+  set: EF("leo23", ["obs", "theo"], { vis: 1, ti: "", su: "", src: "" }),
+  html: () => ty(`<details class="detail" open><summary>L’énoncé (questions 3.b et 4)</summary><p>Chez des léopards d’Afrique du Sud, un allèle mutant récessif « f » donne un pelage rougeâtre. L’allèle dominant « C » donne la couleur claire : C//C et C//f sont clairs, f//f est rougeâtre.</p><p>Le document 4 est le tableau de la scène. À la question 3.a, on a trouvé <i>p</i> = 0,742 pour C et <i>q</i> = 0,258 pour f.</p><p>« <b>3. En vous basant sur les données du document 4, calculez :</b> […] <b>b.</b> l’effectif théorique des individus pour chaque génotype en considérant que cette population est en équilibre selon la loi de Hardy-Weinberg. <b>(0.75 pt)</b> »</p><p>« <b>4.</b> En admettant qu’une population est dite en équilibre selon la loi de H-W lorsque les effectifs observés sont proches des effectifs théoriques, <b>déduisez</b> l’état d’équilibre de la population étudiée. <b>(0.5 pt)</b> »</p></details>`),
+  text: ["Deux questions qui se suivent, dans un sujet de SM-A.", { t: "Rédige les trois calculs, puis ta conclusion.", fort: true }],
+  redige: { sur: 1.25, consigne: "Prends une feuille : écris les trois calculs, puis une phrase qui conclut. Ensuite, on compare.", p: { vis: 2 },
+    indices: ["Pour chaque génotype : d’abord sa fréquence à l’équilibre, avec p et q. Puis l’effectif total de la population.", "Pour conclure, mets chaque effectif calculé en face de l’effectif observé, et reprends les mots de la question 4."],
+    lignes: [
+      { t: "C//C : j’ai écrit <i>p</i>² × 217 = 0,551 × 217 ≈ 120 individus.", p: 0.25 },
+      { t: "C//f : j’ai écrit 2<i>pq</i> × 217 = 0,383 × 217 ≈ 83 individus.", p: 0.25 },
+      { t: "f//f : j’ai écrit <i>q</i>² × 217 = 0,066 (ou 0,067) × 217 ≈ 14 individus.", p: 0.25 },
+      { t: "J’ai comparé les effectifs observés aux théoriques, et j’ai écrit qu’ils sont très éloignés, ou très différents.", p: 0.25 },
+      { t: "J’ai conclu : la population n’est pas en équilibre selon la loi de Hardy-Weinberg.", p: 0.25 }],
+    note: "Les 0,25 pt par calcul sont ceux du corrigé. Il donne 0,5 pt à la déduction entière : le partage en deux est le nôtre. Selon ton arrondi, 119 ou 120 convient, et 14 ou 15 aussi." } },
 
 /* ===== 10. bilan ===== */
 { cle: "fin", beat: 10, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3600, w: 300 }],

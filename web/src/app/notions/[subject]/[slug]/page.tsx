@@ -45,11 +45,10 @@ function notionDescription(subject: string, minutes?: number): string {
   return parts.join(" · ");
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { subject: string; slug: string };
+export async function generateMetadata(props: {
+  params: Promise<{ subject: string; slug: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   const id = `${params.subject}/${params.slug}`;
   const notion = loadNotion(id);
   if (!notion) return { title: "Notion introuvable" };
@@ -72,11 +71,10 @@ export async function generateMetadata({
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
-export default function NotionPage({
-  params,
-}: {
-  params: { subject: string; slug: string };
+export default async function NotionPage(props: {
+  params: Promise<{ subject: string; slug: string }>;
 }) {
+  const params = await props.params;
   const id = `${params.subject}/${params.slug}`;
   // Per-notion JSON-LD (LearningResource) — computable facts only.
   const notion = loadNotion(id);

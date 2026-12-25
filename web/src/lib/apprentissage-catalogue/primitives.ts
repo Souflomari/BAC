@@ -33,7 +33,7 @@ export const PRIMITIVES: CatalogueLecon = {
   lecon: "primitives",
   matiere: "maths",
   signature:
-    "archimede-pari,archimede-curseur,sav-test,aire-borne,bande,primitive-nom,verifier,constante,famille-nom,condition,usuelles,inverse-carre,table-nom,uprime-un,formules-nom,uprime-u,uprime-eu,rappel,integrale-nom,constante-bornes,calcul,signe-integrale,linearite,produit,chasles,positivite,ordre,aire-ua,aire-signe,entre-courbes,moyenne,retour-segment,retour-large,bac,bac-calc,bac-2,bac-2-calc,bac-2-fin,sm-puissance,sm-arctan,q1,q2,q3,fin",
+    "archimede-pari,archimede-curseur,sav-test,aire-borne,bande,primitive-nom,verifier,constante,famille-nom,condition,usuelles,inverse-carre,table-nom,uprime-un,formules-nom,uprime-u,uprime-eu,rappel,integrale-nom,constante-bornes,calcul,signe-integrale,linearite,produit,chasles,positivite,ordre,aire-ua,aire-signe,entre-courbes,moyenne,retour-segment,retour-large,bac,bac-calc,bac-2,bac-2-calc,bac-2-fin,bac-redige,sm-puissance,sm-arctan,q1,q2,q3,fin",
   questions: {
     "archimede-pari": { capacites: [], juste: null, options: [{ t: "un tiers de plus que le triangle", e: "aucune" }, { t: "la moitié de plus que le triangl", e: "aucune" }, { t: "le double du triangle", e: "aucune" }] },
     "sav-test": { capacites: DER, juste: 0, options: [{ t: "6x(x² + 1)²", e: "aucune" }, { t: "3(x² + 1)²", e: "inattention" }, { t: "6x(x² + 1)³", e: "inattention" }] },

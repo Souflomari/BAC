@@ -23,6 +23,7 @@ import { EXERCICES as complexes } from "./complexes.js";
 import { EXERCICES as complexes2 } from "./complexes-2.js";
 import { EXERCICES as complexes3 } from "./complexes-3.js";
 import { EXERCICES as complexes4 } from "./complexes-4.js";
+import { EXERCICES as structuresGroupes } from "./structures-groupes.js";
 import { EXERCICES as acidesBases } from "./acides-bases.js";
 import { EXERCICES as dosage } from "./dosage.js";
 import { EXERCICES as genetiqueHumaine } from "./genetique-humaine.js";
@@ -54,12 +55,19 @@ import { EXERCICES as eaux } from "./eaux.js";
 import { EXERCICES as plansSpheres } from "./plans-spheres.js";
 import { EXERCICES as produitVectoriel } from "./produit-vectoriel.js";
 import { EXERCICES as climat } from "./climat.js";
+import { EXERCICES as geologieChaines } from "./geologie-chaines.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 import { EXERCICES as particuleChargee } from "./particule-chargee.js";
 import { EXERCICES as oscillateurElastique } from "./oscillateur-elastique.js";
 import { EXERCICES as energieRessort } from "./energie-ressort.js";
 import { EXERCICES as rotation } from "./rotation.js";
+import { EXERCICES as satellites } from "./satellites.js";
+import { EXERCICES as atome } from "./atome.js";
+import { EXERCICES as immuniteSoi } from "./immunite-soi.js";
+import { EXERCICES as pendules } from "./pendules.js";
+import { EXERCICES as piles } from "./piles.js";
 import { EXERCICES as dechets } from "./dechets.js";
+import { EXERCICES as arithmetiqueBezout } from "./arithmetique-bezout.js";
 import { EXERCICES as denombrement } from "./denombrement.js";
 import { EXERCICES as conditionnelles } from "./conditionnelles.js";
 import { EXERCICES as variableAleatoire } from "./variable-aleatoire.js";
@@ -82,6 +90,7 @@ export const CATALOGUE = {
   "complexes-2": complexes2,
   "complexes-3": complexes3,
   "complexes-4": complexes4,
+  "structures-groupes": structuresGroupes,
   "acides-bases": acidesBases,
   dosage,
   "genetique-humaine": genetiqueHumaine,
@@ -113,12 +122,19 @@ export const CATALOGUE = {
   "plans-spheres": plansSpheres,
   "produit-vectoriel": produitVectoriel,
   climat,
+  "geologie-chaines": geologieChaines,
   "mouvement-plan": mouvementPlan,
   "particule-chargee": particuleChargee,
   "oscillateur-elastique": oscillateurElastique,
   "energie-ressort": energieRessort,
   rotation,
+  satellites,
+  atome,
+  "immunite-soi": immuniteSoi,
+  pendules,
+  piles,
   dechets,
+  "arithmetique-bezout": arithmetiqueBezout,
   denombrement,
   conditionnelles,
   "variable-aleatoire": variableAleatoire,

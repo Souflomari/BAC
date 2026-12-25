@@ -119,7 +119,7 @@ entries:
           Donc deux chromatides condensées : réponse **b**.
       - id: III-2
         points: 0.5
-        revoir: svt/soi-non-soi
+        revoir: pilote/immunite-soi
         stem: |-
           **2- Les protéines du complexe majeur d'histocompatibilité de type I:**
 
@@ -397,7 +397,7 @@ entries:
           **L'oubli fréquent :** « sans dioxygène ». C'est ce qui distingue la fermentation de la respiration.
       - id: I-b
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-soi
         stem: |-
           **b-** Les facteurs du complément.
         corrige_officiel: |-
@@ -414,7 +414,7 @@ entries:
           **Le piège :** les confondre avec les anticorps. Le complément « complète » leur action, mais ce sont d'autres protéines.
       - id: II-1
         points: 0.5
-        revoir: svt/soi-non-soi
+        revoir: pilote/immunite-soi
         stem: |-
           **II.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** les couples (**1**,…) ; (**2**,…) ; (**3**,…) ; (**4**,…), et **donnez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
 

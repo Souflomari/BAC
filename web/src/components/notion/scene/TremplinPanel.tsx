@@ -149,7 +149,7 @@ export function TremplinPanel({ scene, className }: { scene: Scene3DDescriptor; 
     tm: useRef<HTMLSpanElement>(null),
     ta: useRef<HTMLSpanElement>(null),
   };
-  const repRefs = useRef(Object.fromEntries(REPERES_PORTE.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES_PORTE)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES_PORTE.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES_PORTE)[number], React.RefObject<HTMLSpanElement | null>>);
 
   // ── Le pari : il attend la course ENTIÈRE (la scène répond en B) ──
   const finie = phase === "finie";

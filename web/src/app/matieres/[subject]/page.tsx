@@ -29,7 +29,8 @@ export function generateStaticParams() {
   return (Object.keys(SUBJECTS) as SubjectId[]).map((subject) => ({ subject }));
 }
 
-export function generateMetadata({ params }: { params: { subject: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ subject: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const s = getSubject(params.subject);
   if (!s) return { title: "Matière introuvable" };
   return {
@@ -39,7 +40,8 @@ export function generateMetadata({ params }: { params: { subject: string } }): M
   };
 }
 
-export default function SubjectPage({ params }: { params: { subject: string } }) {
+export default async function SubjectPage(props: { params: Promise<{ subject: string }> }) {
+  const params = await props.params;
   const subject = getSubject(params.subject);
   if (!subject) notFound();
 

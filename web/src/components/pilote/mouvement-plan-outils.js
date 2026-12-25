@@ -114,6 +114,13 @@ export const S19 = (() => {
   };
 })();
 
+/* ---------- le sujet 2015 N, Ex. 4, première partie, question 4 (réponse écrite) : une balle de golf ---------- */
+export const S15 = (() => {
+  const V0 = 10, th = 45, al = 24, OA = 2.2, AB = 4, BT = 2.1;            // données imprimées
+  const xT = OA + AB * cosD(al) + BT, yT = AB * sinD(al), k = G / (2 * (V0 * cosD(th)) ** 2);
+  return { V0, th, al, OA, AB, BT, xT, yT, k, y: xT * tanD(th) - k * xT * xT, tT: xT / (V0 * cosD(th)) };   // 7,95 m ; 1,63 m ; 0,1 m⁻¹ ; 1,63 m ; 1,12 s
+})();
+
 /* ---------- le sujet 2023 R, Ex. 4 partie I (exemple que l'élève complète) ---------- */
 export const S23 = (() => {
   const V0 = 16, al = 18, h = 3, Hf = 2.4, D = 11, d = 9, ts = 1.41;

@@ -106,7 +106,7 @@ export function DiffractionPanel({ scene, className }: { scene: Scene3DDescripto
   };
   // Des repères SANS texte : l'élève ne voit rien ; la porte y lit, en pixels,
   // la règle, la tache, l'éventail, le graphe.
-  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement | null>>);
 
   // ── Le pari : sans temps, le verdict est immédiat ──
   const pari = usePari(etape.pari, { attend: false, montre: true });

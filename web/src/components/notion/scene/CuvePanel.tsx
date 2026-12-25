@@ -141,7 +141,7 @@ export function CuvePanel({ scene, className }: { scene: Scene3DDescriptor; clas
   };
   // Des repères SANS texte : l'élève ne voit rien ; la porte y lit, en pixels,
   // le crochet de a, la règle de λ, la paroi, les instruments.
-  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement | null>>);
 
   const lambdaCm = K.lambda(etat.f);
   const cle = `${etat.aCm}|${etat.f}`;

@@ -35,7 +35,7 @@ export const DECHETS: CatalogueLecon = {
   lecon: "dechets",
   matiere: "svt",
   signature:
-    "marais,boue,sac,decrire,metaux,risque,comparer,deduire,deux-bacs,produits,nommer,bruler,lequel,rappel,tri,interet,cendres,pluie,probleme,lixiviat,casier,mesures,bac-verbes,bac-copie,bac-valoriser,dbo,bac-comparer,bac-chaine,seul-comparer,seul-expliquer,definir,fin",
+    "marais,boue,sac,decrire,metaux,risque,comparer,deduire,deux-bacs,produits,nommer,bruler,lequel,rappel,tri,interet,cendres,pluie,probleme,lixiviat,casier,mesures,bac-verbes,bac-copie,bac-valoriser,dbo,bac-comparer,bac-chaine,seul-comparer,seul-expliquer,definir,bac-redige,fin",
   questions: {
     marais: { capacites: [], juste: null, options: [{ t: "La flamme s’éteint, comme dans d", e: "aucune" }, { t: "Le gaz prend feu, avec une flamm", e: "aucune" }, { t: "Rien, car c’est de l’air pris da", e: "aucune" }] },
     boue: { capacites: MOY, juste: 0, options: [{ t: "De microbes, qui se nourrissent", e: "aucune" }, { t: "Des feuilles mortes, qui respire", e: "aucune" }, { t: "De la terre, qui laisse monter u", e: "aucune" }] },

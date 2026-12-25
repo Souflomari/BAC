@@ -90,7 +90,7 @@
    de suite en retrait (ExercicesPilote, ajusterFormules) */
 .exos-f.exos-f-plie .katex-display > .katex { white-space: normal; text-align: left; }
 .exos-f.exos-f-plie .katex-display > .katex > .katex-html { padding-left: 1.4em; text-indent: -1.4em; }
-.exos-f.exos-f-plie .katex-display > .katex > .katex-html > .base { text-indent: 0; margin: 0.2em 0; }
+.exos-f.exos-f-plie .katex-display > .katex > .katex-html > .katex-base { text-indent: 0; margin: 0.2em 0; }
 .exos-t { font-size: 1.0625rem; line-height: 1.5; }
 .exos-r { font-size: 0.9375rem; line-height: 1.45; color: var(--color-text-secondary); }
 

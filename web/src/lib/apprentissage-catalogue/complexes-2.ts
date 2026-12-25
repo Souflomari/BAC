@@ -30,7 +30,7 @@ export const COMPLEXES_2: CatalogueLecon = {
   lecon: "complexes-2",
   matiere: "maths",
   signature:
-    "ou-va,wessel,sav-test,sav-rappel,argument,trigo,arg-calc,expo,vers-alg,fois-a,fois-a-curseur,produit,quotient,somme-arg,conj-arg,moivre,rappel,retour,rotation,transfos,reconnaitre,centre,homothetie,angle,angle-calc,nature,aligne,bac,bac-a,bac-b,bac-c,bac-copie,bac-2,bac-2-b,q1,q2,q3,fin",
+    "ou-va,wessel,sav-test,sav-rappel,argument,trigo,arg-calc,expo,vers-alg,fois-a,fois-a-curseur,produit,quotient,somme-arg,conj-arg,moivre,rappel,retour,rotation,transfos,reconnaitre,centre,homothetie,angle,angle-calc,nature,aligne,bac,bac-a,bac-b,bac-c,bac-copie,bac-2,bac-2-b,bac-redige,q1,q2,q3,fin",
   questions: {
     "ou-va": { capacites: GEO, juste: 1, options: [{ t: "en A, au point d’affixe −2 + 3i", e: "cx2.mult-quart-de-tour" }, { t: "en B, au point d’affixe 1 + 5i", e: "aucune" }, { t: "en C, au point d’affixe 4 + 3i", e: "cx2.mult-translation" }] },
     wessel: { capacites: GEO, juste: 1, options: [{ t: "en multipliant l’angle de z par", e: "cx2.arg-operation-fausse" }, { t: "en ajoutant à l’angle de z celui", e: "aucune" }, { t: "en retranchant à l’angle de z ce", e: "cx2.arg-operation-fausse" }] },

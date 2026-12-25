@@ -40,7 +40,7 @@ export const DIPOLE_RL: CatalogueLecon = {
   lecon: "dipole-rl",
   matiere: "physique",
   signature:
-    "deux-lampes,etincelle,sav-test,sav-rappel,bobine,convention,pente-tension,bobine-reelle,triangle,triangle-L,allure,u0,i-saute,pas-pari,permanent,ed-maille,ed-forme,meme-equation,verif,dim,uL-t,rappel,tau-63,double-L,double-R,influence-E,curseurs,r-palier,rupture-pari,ed-rupture,rupture-tau,uL-rupture,surtension,energie-pari,energie-etablir,energie-calc,oscillo,oscillo-voies,retour-lampes,bac,bac-ed,bac-AB,bac-L,bac-uL,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
+    "deux-lampes,etincelle,sav-test,sav-rappel,bobine,convention,pente-tension,bobine-reelle,triangle,triangle-L,allure,u0,i-saute,pas-pari,permanent,ed-maille,ed-forme,meme-equation,verif,dim,uL-t,rappel,tau-63,double-L,double-R,influence-E,curseurs,r-palier,rupture-pari,ed-rupture,rupture-tau,uL-rupture,surtension,energie-pari,energie-etablir,energie-calc,oscillo,oscillo-voies,retour-lampes,bac,bac-ed,bac-AB,bac-L,bac-uL,bac-2a,bac-2b,bac-2c,bac-redige,q1,q2,q3,fin",
   questions: {
     "deux-lampes": { capacites: [], juste: null, options: [{ t: "les deux lampes s’allument ensem", e: "aucune" }, { t: "L2 s’allume en retard, puis bril", e: "aucune" }, { t: "L2 ne s’allume jamais : la bobin", e: "aucune" }] },
     etincelle: { capacites: [], juste: null, options: [{ t: "au contact seulement", e: "aucune" }, { t: "à la rupture seulement", e: "aucune" }, { t: "aux deux, pareilles", e: "aucune" }, { t: "nulle part : une pile est trop f", e: "aucune" }] },

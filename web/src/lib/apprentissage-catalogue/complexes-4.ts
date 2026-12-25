@@ -31,7 +31,7 @@ export const COMPLEXES_4: CatalogueLecon = {
   lecon: "complexes-4",
   matiere: "maths",
   signature:
-    "polygone-pari,polygone-curseur,sav-test,sav-rappel,racines-unite,racines-j,racines-a,developper,moitie,moitie-signe,transformation,difference,rappel,retour,composee-regle,composee-rot,composee-trans,composee-homo,centre-deux-points,angle-droit,cocyclique,barycentre,bac,bac-a,bac-a-2,bac-copie,bac-2,bac-2-b,bac-2-c,q1,q2,q3,q4,fin",
+    "polygone-pari,polygone-curseur,sav-test,sav-rappel,racines-unite,racines-j,racines-a,developper,moitie,moitie-signe,transformation,difference,rappel,retour,composee-regle,composee-rot,composee-trans,composee-homo,centre-deux-points,angle-droit,cocyclique,barycentre,bac,bac-a,bac-a-2,bac-copie,bac-2,bac-2-b,bac-2-c,bac-redige,q1,q2,q3,q4,fin",
   questions: {
     "polygone-pari": { capacites: [], juste: null, options: [{ t: "une seule", e: "aucune" }, { t: "deux", e: "aucune" }, { t: "trois", e: "aucune" }, { t: "une infinité", e: "aucune" }] },
     "sav-test": { capacites: [], juste: 0, options: [{ t: "ei2π/3", e: "aucune" }, { t: "4eiπ/6", e: "cx4.moivre-faux" }, { t: "eiπ/24", e: "cx4.moivre-faux" }] },

@@ -396,6 +396,18 @@ const STEPS = [
     ["elle conclut « diploïde » alors que c n’a aucune paire", true, "Oui : deux chromatides ne font pas une cellule diploïde. c n’a aucune paire, elle est haploïde : métaphase II."],
     ["c’est une mitose, mais il fallait écrire prophase et non métaphase", false, "Les chromosomes sont alignés sur la plaque : c’est bien une métaphase. L’erreur est la conclusion « diploïde ».", "Où sont les chromosomes de la cellule c : dispersés ou sur la plaque ?"],
     ["elle ne devait pas compter les chromatides, seulement les chromosomes", false, "Compter les chromatides est utile : c’est la conclusion « diploïde » qui est fausse, car c n’a aucune paire.", "Compter les chromatides aide-t-il à repérer la phase ?"]]) } },
+{ cle: "bac-redige", beat: 9, scene: "bac", set: { doc: 0, ex2: 0, sch: 0, e1: 0, e2: 0, foc: 0, s24: 1, s24r: 0 }, sujet: "relier trois cellules à la courbe d’ADN",
+  text: ["SVT, filière SM-A, 2024, session de rattrapage, exercice 1 : la méiose chez un animal. Attention, dans ce sujet <i>q</i> est l’ADN de la cellule de départ, avant la copie, pas celui du gamète.",
+    "Question 3 : « Déterminez, en justifiant votre réponse, pour chacune des figures \"a\", \"b\" et \"c\" (document 1) le segment de la courbe (document 2) qui lui correspond. (1.5 pt) »",
+    { t: "À toi de rédiger : une ligne par figure.", fort: true }],
+  redige: { sur: 1.5, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
+    indices: ["Pour chaque cellule, deux questions : a-t-elle encore ses paires ? Ses chromosomes ont-ils une ou deux chromatides ?", "Sur la courbe, la montée est la copie de l’ADN ; chaque chute est une division."],
+    lignes: [
+      { t: "J’ai écrit a : segment CD, car la cellule est diploïde et ses chromosomes ont deux chromatides.", p: 0.5 },
+      { t: "J’ai écrit b : segment EF, car la cellule est haploïde et ses chromosomes ont deux chromatides.", p: 0.5 },
+      { t: "J’ai écrit c : segment GH, car la cellule est haploïde et ses chromosomes ont une chromatide.", p: 0.5 }],
+    note: "Le partage des points est celui du corrigé officiel, qui dit « bichromatidiens » et « monochromatidiens ». Un segment sans justification ne suffit pas ; une autre justification juste compte.",
+    p: { s24r: 1 } } },
 
 /* ===== 10. bilan ===== */
 { cle: "q1", beat: 10, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "haploïde et chromatides",

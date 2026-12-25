@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-57 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+65 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -16,16 +16,16 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
   la branche continuent à mettre cet aperçu à jour. La fusion vers `main` reste sa décision.
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
-  - maths, 20 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
-    integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
+  - maths, 22 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
+    integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM), arithmetique-bezout et structures-groupes (SM, première leçon sur deux de chaque chapitre),
     denombrement, conditionnelles et variable-aleatoire (toutes filières, trois des quatre leçons de probabilités),
     plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
-  - physique-chimie, 22 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+  - physique-chimie, 26 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, chute-verticale, mouvement-plan, particule-chargee, oscillateur-elastique,
-    energie-ressort, rotation, cinetique,
-    transformations-non-totales, acides-bases, dosage, evolution-spontanee ;
-  - SVT, 15 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A),
+    energie-ressort, rotation, pendules, satellites, atome, cinetique,
+    transformations-non-totales, acides-bases, dosage, evolution-spontanee, piles ;
+  - SVT, 17 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+    heredite-sexe, genetique-humaine, genetique-populations, immunite-soi (première leçon sur trois d'immunologie), geologie-chaines (première sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
@@ -33,24 +33,30 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   chapitre. L'énigme (`EnigmeAccueil.tsx`) se joue au pouce : prédire, puis tenir le bouton et voir partir les atomes.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
+  **Mise en production fixée au 30 décembre par le propriétaire** (25 décembre) : [la séance, pas à pas](ouverture-30-decembre.md).
 - **L'audit du 25 décembre** ([neuf domaines, seuils fixés avant de mesurer](audits/2026-12-25-audit-complet.md)) : réponses justes
   (0 clé fausse sur 153 tirées au sort). Corrigé le jour même : les étapes et les résultats des corrigés d'épreuves (1 132 questions)
   s'affichent, avec un lien vers les chapitres cités ; les comptes sont fermés dans le code (`COMPTES_OUVERTS`, `lib/auth/mode.ts`), quel
   que soit le réglage de l'hébergeur ; la fin d'une leçon et l'accueil dépendent du résultat (trop de questions manquées : on les reprend avant les
-  exercices) ; ouvrir les exercices n'efface plus une leçon commencée. La première étape d’une leçon est servie avec la page ([ADR 0057](decisions/0057-ce-que-l-audit-du-25-decembre-a-change.md)) : premier texte à 1,1 s en simulation locale, contre 4,3 s mesurées en ligne avant. Reste : la mise à jour du cadre Next.js.
+  exercices) ; ouvrir les exercices n'efface plus une leçon commencée. La première étape d’une leçon est servie avec la page ([ADR 0057](decisions/0057-ce-que-l-audit-du-25-decembre-a-change.md)) : premier texte à 1,1 s en simulation locale, contre 4,3 s mesurées en ligne avant. Fait aussi : Next 15.5 et React 19 ([ADR 0058](decisions/0058-next-15-pas-16.md)), et la CI refuse une faille haute ou critique des dépendances.
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  23 leçons : 10 avec un plan prêt, et 13 avec un plan écrit mais **pas encore relu**. Dans la liste : **satellites, Kepler**
-  (plan prêt, [satellites](refonte/specs/satellites.md) ; oubliée jusqu'ici, comme la chute verticale, écrite depuis, alors que 10 des 22 sujets de physique-chimie du site les demandent),
-  [piles](refonte/specs/piles.md), [électrolyse](refonte/specs/electrolyse.md), [estérification](refonte/specs/esterification.md) et
-  [contrôle de l'évolution](refonte/specs/controle-evolution.md) (plans prêts), puis, plans écrits le 24 décembre et à relire avant d'écrire :
-  [arithmetique-bezout](refonte/specs/arithmetique-bezout.md), [arithmetique-fermat](refonte/specs/arithmetique-fermat.md), [structures-groupes](refonte/specs/structures-groupes.md),
-  [structures-corps](refonte/specs/structures-corps.md), [integrales-sm](refonte/specs/integrales-sm.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md),
-  [evolution-populations](refonte/specs/evolution-populations.md) (SVT et SM-A), [immunite-soi](refonte/specs/immunite-soi.md),
-  [immunite-reponse](refonte/specs/immunite-reponse.md), [immunite-aides](refonte/specs/immunite-aides.md), [geologie-chaines](refonte/specs/geologie-chaines.md),
+  15 leçons. Cinq ont un plan prêt : [estérification](refonte/specs/esterification.md),
+  [électrolyse](refonte/specs/electrolyse.md), [contrôle de l'évolution](refonte/specs/controle-evolution.md),
+  [énergie des pendules](refonte/specs/energie-pendules.md) et [ressort incliné](refonte/specs/ressort-incline.md). Dix ont un plan du 24 décembre,
+  **à relire avant d'écrire** (la séance qui écrit commence par là) :
+  [arithmetique-fermat](refonte/specs/arithmetique-fermat.md), [structures-corps](refonte/specs/structures-corps.md),
+  [integrales-sm](refonte/specs/integrales-sm.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md), [probabilites-sm](refonte/specs/probabilites-sm.md),
+  [evolution-populations](refonte/specs/evolution-populations.md) (SVT et SM-A),
+  [immunite-reponse](refonte/specs/immunite-reponse.md), [immunite-aides](refonte/specs/immunite-aides.md),
   [geologie-subduction](refonte/specs/geologie-subduction.md) et [geologie-granites](refonte/specs/geologie-granites.md) (géologie : SVT et PC). Avant `geologie-granites`,
   transcrire PC 2025 R, seul exercice lu sur le granite intrusif ; avant `immunite-aides`, SVT 2023 N et 2025 R.
+- **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
+  ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). Écrite : chute-verticale (31,44 $), à juger sur sa PR. En cours : esterification ; ensuite
+  electrolyse si les deux premières sont bonnes. En séances filles le 25 décembre au soir : integrales-sm, probabilites-sm, evolution-populations, energie-pendules, arithmetique-fermat, structures-corps, immunite-reponse. Une leçon jugée : sa PR relue, comme celle d'une séance fille.
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 65 leçons l'ont. Énoncés
+  comparés aux banques et aux transcriptions, pas tous aux scans ; aucun essai avec un élève ni sur un vrai téléphone.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 
 ## En cours
@@ -86,7 +92,7 @@ myosine que l'élève fait marcher, 48 étapes), est en place, relue par trois r
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC),
-   `dechets`, `eaux` et `climat` (SVT, filière PC), `oscillateur-elastique`, `energie-ressort` et `rotation` (les trois premières de sept
+   `dechets`, `eaux` et `climat` (SVT, filière PC), `oscillateur-elastique`, `energie-ressort`, `rotation`, `pendules` et `atome` (cinq des sept
    leçons sur la fin de la mécanique) sont faites.
    Les trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
    filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
@@ -104,9 +110,9 @@ myosine que l'élève fait marcher, 48 étapes), est en place, relue par trois r
    scan avant d'écrire. **Fin de la mécanique** : sept plans prêts, partis du
    [relevé de 87 sujets](sujets/pc/fin-mecanique-releve.md). L'ordre d'écriture :
    [`oscillateur-elastique`](refonte/specs/oscillateur-elastique.md) (faite), [`energie-ressort`](refonte/specs/energie-ressort.md) (faite)
-   (ces deux-là valent aussi pour la SVT), [`rotation`](refonte/specs/rotation.md) (faite, SM et PC), [`pendules`](refonte/specs/pendules.md),
+   (ces deux-là valent aussi pour la SVT), [`rotation`](refonte/specs/rotation.md) (faite, SM et PC), [`pendules`](refonte/specs/pendules.md) (faite, SM et PC),
    [`energie-pendules`](refonte/specs/energie-pendules.md), [`ressort-incline`](refonte/specs/ressort-incline.md),
-   [`atome`](refonte/specs/atome.md). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
+   [`atome`](refonte/specs/atome.md) (faite, SM et PC). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
    scène existante n'est pas un type de scène nouveau. Ne pas se servir du pendule de SM 2024 R : ses données sont impossibles.
 3. **Le confort du site** (points de la [répétition générale](audits/2026-12-24-repetition-generale.md)) : repris le
    24 décembre. Les pages déjà ouvertes marchent sans réseau et le site est joué sur le moteur de Safari dans la CI
@@ -124,7 +130,8 @@ Restes connus :
 
 La fusion de la PR 2 serait un déploiement **et** apporterait les migrations 048 à 051, que la production n'a jamais
 reçues. Avant : séance supervisée de synchronisation (règle 7, `docs/pipeline/production-sync-session.md`),
-`scripts/branch-test.ps1` vert contre staging, décision du propriétaire.
+`scripts/branch-test.ps1` vert contre staging, décision du propriétaire. L'ouverture sans compte n'a pas besoin de cette fusion :
+[deux façons d'ouvrir](ouverture-30-decembre.md).
 
 ## Décisions attendues du propriétaire
 

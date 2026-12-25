@@ -34,7 +34,7 @@ export const ONDES_PROGRESSIVES: CatalogueLecon = {
   lecon: "ondes-progressives",
   matiere: "physique",
   signature:
-    "ruban-pari,sav-test,ce-qui-voyage,vide-pari,ressort-pari,son,ou-pari,celerite,ample-pari,deux-vitesses,colladon-pari,premier-pari,tau,film-pari,relation,glisse-M,rappel,photo-pari,sens,montage,oscillo,echo-pari,retour,bac,bac-ed,bac2-tau,bac2-l,bac2-num,q1,q2,q3,fin",
+    "ruban-pari,sav-test,ce-qui-voyage,vide-pari,ressort-pari,son,ou-pari,celerite,ample-pari,deux-vitesses,colladon-pari,premier-pari,tau,film-pari,relation,glisse-M,rappel,photo-pari,sens,montage,oscillo,echo-pari,retour,bac,bac-ed,bac2-tau,bac2-l,bac2-num,bac-redige,q1,q2,q3,fin",
   questions: {
     "ruban-pari": { capacites: [], juste: null, options: [{ t: "est revenu à sa place de départ", e: "aucune" }, { t: "est parti vers le bout de la cor", e: "aucune" }, { t: "a avancé un peu avec la bosse", e: "aucune" }] },
     "sav-test": { capacites: [], juste: 0, options: [{ t: "vers la droite", e: "aucune" }, { t: "vers la gauche", e: "ondes.translation-mal-lue" }, { t: "vers le bas", e: "ondes.translation-mal-lue" }] },

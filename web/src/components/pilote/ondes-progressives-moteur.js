@@ -3,7 +3,7 @@
 /**
  * Leçon « Les ondes mécaniques progressives », V3 (plan : docs/refonte/specs/ondes-progressives.md).
  *
- * Douze parties, 32 étapes : l'énigme du ruban noué sur une
+ * Douze parties, 33 étapes : l'énigme du ruban noué sur une
  * corde, ce qu'il faut savoir (la translation d'une courbe, sautable), ce qui voyage (perturbation, énergie, milieu matériel), corde et ressort (transversale, longitudinale), la bosse
  * qui avance (front, célérité, indépendance de la source, deux vitesses, le milieu), le retard (τ = d/v, onde
  * progressive), le film d'un point (y_M(t) = y_S(t − τ), une manipulation, le rappel), la photo de la corde, mesurer (le
@@ -20,7 +20,7 @@ import { AUTREMENT } from "./ondes-progressives-autrement";
 import {
   fr, TN, outilsOnde, V, H, T_MONTEE, DUREE_BOSSE, LONGUEUR_BOSSE, RALENTI, EXAG, X_RUBAN, RUBAN_DEB, RUBAN_FIN,
   OU, V_LUE, V_FAUX_BORNES, V_FAUX_INVERSE, V_RUBAN, V_RUBAN_CM, PREM, TAU_C, FILM, GLISSE, RAPPEL, PHOTO, SENS,
-  LONG, V_EAU, V_AIR, FOIS, esp, BANC, SONDE, S22, S24, COPIE_Q1, SAV, debut, CANON,
+  LONG, V_EAU, V_AIR, FOIS, esp, BANC, SONDE, S18, S22, S24, COPIE_Q1, SAV, debut, CANON,
 } from "./ondes-progressives-outils";
 import { scenesA, DEF } from "./ondes-progressives-scenes-a";
 import { scenesB, DEFB } from "./ondes-progressives-scenes-b";
@@ -114,7 +114,7 @@ return monterLecon(root, (ctx) => {
   const CB = (o) => ({ ...DEFB, ...o });
   const subV = `*v* = ${vS} ${sv(um)}`;
 
-  /* ---------- les 12 parties (32 étapes) ---------- */
+  /* ---------- les 12 parties (33 étapes) ---------- */
   const BEATS = [
     { name: "L’énigme", court: "Énigme" },
     { name: "Ce qu’il faut savoir", court: "Savoir" },
@@ -418,7 +418,7 @@ return monterLecon(root, (ctx) => {
       text: ["La même course revient.", `Le film du ruban est celui de la main, décalé de ${tauS} s ; sa trace est restée verticale, à ${fr(X_RUBAN, 2)} m.`,
         { t: "Une onde transporte un geste et de l’énergie, pas de matière : chaque point refait le geste de la source, plus tard de *τ* = *d*/*v*.", fort: true }] },
 
-    /* ===== 10. Au bac (5 étapes) ===== */
+    /* ===== 10. Au bac (6 étapes) ===== */
     { cle: "bac", beat: 10, scene: "courbe", set: CB({ jeu: "bac22n", tit: "Sujet 2022 N, Ex. 2, partie 1", sub: `*L* = ${s22L} cm`, etal: 1 }), sujet: "l’étalonnage de l’axe du temps n’est pas une durée",
       text: ["Voici l’énoncé et les questions, cités tels quels : l’énoncé se déplie et se replie."],
       html: () => enonce(
@@ -493,6 +493,24 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`2\ell=d-v\,\tau`, "2ℓ = d − v·τ"], [tx`\ell=\dfrac{${TN(S24.d, 2)}-${TN(S24.vtau, 2)}}{2}`, `ℓ = (${s24d} − ${s24vt}) / 2`], [tx`\ell\approx${TN(S24.lAff, 2)}\ \mathrm{m}`, `ℓ ≈ ${s24l} m`]],
           html: `<p>ℓ ≈ ${s24l} m. Contrôle : 0 &lt; ℓ &lt; <i>d</i>/2, et M<sub>1</sub>, plus proche, reçoit le son en premier. L’expression littérale avant le nombre.</p>` },
+      } },
+    { cle: "bac-redige", beat: 10, scene: "courbe", set: CB({ jeu: "bac18n", tit: "Sujet 2018 N, Ex. II", sub: "" }), sujet: "rédiger : τ, différence de deux durées sur la même distance",
+      text: ["Bac PC 2018, session normale, exercice II, question 3. Une question neuve, à rédiger sur ta feuille."],
+      html: () => enonce(
+        "Les ondes mécaniques se propagent seulement dans un milieu matériel, et leur célérité (vitesse de propagation) croît avec la densité du milieu où elles se propagent.",
+        `Pour déterminer la valeur approximative de la célérité ${mat("V_p", "V_p")} d’une onde ultrasonore dans le pétrole liquide, on réalise l’expérience suivante : Dans une cuve contenant du pétrole, on fixe à l’une de ses extrémités deux émetteurs ${mat("E_1", "E₁")} et ${mat("E_2", "E₂")} qui sont reliés à un générateur GBF. À l’instant ${mat("t_0 = 0", "t₀ = 0")}, les deux émetteurs émettent chacun une onde ultrasonore, une se propage dans l’air et l’autre dans le pétrole. À l’autre extrémité de la cuve, on place deux récepteurs ${mat("R_1", "R₁")} et ${mat("R_2", "R₂")}, l’un dans l’air et l’autre dans le pétrole. Les récepteurs sont à une distance ${mat("L", "L")} des émetteurs. […]`,
+        `<b>Données :</b> les deux ondes parcourent la même distance <span class="nw">${mat("L = 1{,}84\\ \\text{m}", "L = 1,84 m")} ;</span> la célérité des ultrasons dans l’air : <span class="nw">${mat("V_{air} = 340\\ \\text{m.s}^{-1}", "V_air = 340 m.s⁻¹")} ;</span> […]`,
+        `2. […] déterminer la valeur du retard temporel ${mat("\\tau", "τ")} entre les deux ondes reçues.`,
+      ) + copie(`3. (${fr(S18.bareme, 2)} pt) Montrer que l’expression de ${mat("\\tau", "τ")} s’écrit sous la forme : <span class="nw">${mat("\\tau = L\\left(\\dfrac{1}{V_{air}} - \\dfrac{1}{V_p}\\right)", "τ = L(1/V_air − 1/V_p)")}.</span>`),
+      redige: {
+        sur: S18.bareme, p: { rep: 1 }, consigne: "Prends une feuille. Écris ta démonstration comme au bac : une ligne par idée. Ensuite, on compare.",
+        indices: ["Les deux ondes partent ensemble et parcourent la même distance. Écris la durée de chaque trajet.", ix("La durée d’un trajet est la distance divisée par la célérité. Cherche ensuite quelle onde arrive la dernière : *τ* est positif.")],
+        lignes: [
+          { t: ix("J’ai écrit les deux durées : <span class=\"nw\">*t*_{air} = *L*/*V*_{air}</span> et <span class=\"nw\">*t*_{p} = *L*/*V*_{p}</span>."), p: 0.25 },
+          { t: ix("J’ai dit quelle onde arrive la dernière : celle de l’air. D’après l’énoncé, la célérité y est plus petite que dans le pétrole. Donc <span class=\"nw\">*τ* = *t*_{air} − *t*_{p}</span>."), p: 0.25 },
+          { t: ix("J’ai remplacé, puis mis *L* en facteur, jusqu’à l’expression du sujet."), p: 0.25 },
+        ],
+        note: `Le sujet compte ${fr(S18.bareme, 2)} point pour cette question. Le partage ligne par ligne est le nôtre.`,
       } },
 
     /* ===== 11. Bilan (4 étapes) ===== */

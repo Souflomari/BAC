@@ -3,6 +3,7 @@
 import { useRef, type KeyboardEvent, type ReactNode } from "react";
 import { ty } from "../maquettes/outils";
 import { rendre } from "../exercices/texte";
+import { htmlStable } from "@/lib/html-stable";
 
 /**
  * Une grille de cases à remplir (échiquier de croisement, tableau d'effectifs, tableau de variation…) :
@@ -125,7 +126,7 @@ export function Grille({ id, legende, titre, coin, colonnes, lignes, cases, choi
 
   return (
     <figure className="ex-doc-card" data-document="grille" data-grille={id}>
-      <figcaption className="ex-doc-legende" dangerouslySetInnerHTML={{ __html: rendre(legende) }} />
+      <figcaption className="ex-doc-legende" dangerouslySetInnerHTML={htmlStable(rendre(legende))} />
       <div ref={racine} role="grid" aria-label={titre} aria-rowcount={nl + 1} aria-colcount={nc + 1} className="ex-grille-t" style={{ gridTemplateColumns: `minmax(3.25rem, auto) repeat(${nc}, minmax(0, 1fr))` }}>
         <div role="row" className="ex-grow">
           <div role="presentation" className="ex-gcoin">{coin ? ty(coin) : ""}</div>

@@ -32,7 +32,7 @@ export const MOUVEMENT_PLAN: CatalogueLecon = {
   lecon: "mouvement-plan",
   matiere: "physique",
   signature:
-    "ensemble-pari,galere,sav-test,dv-pari,chute-libre,ombre-x,ombre-y,sommet-pari,symetrie-pari,vitesse-xy,horaires,graphes,eliminer,rappel,fleche,portee,angle-pari,tir,origine,impact,retour,bac,bac-ed,bac-a,bac-b,bac2-ed,bac2-a,bac2-b,q1,q2,q3,q4,fin",
+    "ensemble-pari,galere,sav-test,dv-pari,chute-libre,ombre-x,ombre-y,sommet-pari,symetrie-pari,vitesse-xy,horaires,graphes,eliminer,rappel,fleche,portee,angle-pari,tir,origine,impact,retour,bac,bac-ed,bac-a,bac-b,bac2-ed,bac2-a,bac2-b,bac-redige,q1,q2,q3,q4,fin",
   questions: {
     "ensemble-pari": { capacites: [], juste: null, options: [{ t: "la balle lâchée", e: "aucune" }, { t: "les deux en même temps", e: "aucune" }, { t: "la balle lancée", e: "aucune" }] },
     galere: { capacites: [], juste: null, options: [{ t: "un peu derrière le mât", e: "aucune" }, { t: "au pied du mât", e: "aucune" }, { t: "loin derrière le mât", e: "aucune" }] },

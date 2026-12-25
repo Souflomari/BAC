@@ -4,7 +4,7 @@
  * Scènes de « Le dosage acido-basique » (V3), troisième partie : `table` (tableau d'avancement du dosage :
  * avant E, à E, et sujet 2025), `quiz` (les pièges des copies), `end` (ce que l'élève a compris, cinq lignes).
  */
-import { TAB_AV, TOT, S25, fr, sciF } from "./dosage-outils";
+import { TAB_AV, TOT, S23R, S25, fr, sciF } from "./dosage-outils";
 
 export function scenesC(ctx, O, QUIZ) {
   const { E, clamp, show, scene } = ctx;
@@ -13,7 +13,7 @@ export function scenesC(ctx, O, QUIZ) {
   /* ---------- le tableau d'avancement du dosage ---------- */
   const XC = [285, 475, 665, 855], YR = [265, 360, 455], CW = 186, CH = 76;
   scene("table", {
-    p: { mode: "avant", cases: 12, rv: 0, fx: -1, sub: "" },
+    p: { mode: "avant", cases: 12, rv: 0, fx: -1, vide: 0, sub: "" },
     build(g) {
       this.ti = titre(g, "", "");
       this.tete = XC.map((x) => {
@@ -59,6 +59,16 @@ export function scenesC(ctx, O, QUIZ) {
           ],
           note: p.rv ? `*n*(CH_{3}COOH) = *C*_{A}*V*_{A} − *C*_{B}*V*_{B} = ${sciF(TAB_AV.nAH, 1)} mol` : "",
         },
+        s2023: {
+          tete: ["B", "H_{3}O^{+}", "BH^{+}", "H_{2}O"]   /* les formules entières se mordent au téléphone */,
+          sub: `B : (CH_{3})_{3}N  ·  *V*_{A} = ${fr(S23R.VA, 0)} mL`,
+          cells: [
+            [sciF(S23R.nB, 0), sciF(S23R.nA, 0), "0", "excès"],
+            [`${sciF(S23R.nB, 0)} − *x*`, `${sciF(S23R.nA, 0)} − *x*`, "*x*", "excès"],
+            [sciF(S23R.reste, 0), "≈ 0", sciF(S23R.xmax, 0), "excès"],
+          ],
+          note: "",
+        },
         ceq: {
           tete: ["HSO_{3}^{−}", "HO^{−}", "SO_{3}^{2−}", "H_{2}O"],
           sub: `sujet 2025, à l’équivalence (*V*_{A} = ${fr(S25.VA, 1)} mL, *V*_{BE} = ${fr(S25.VBE, 1)} mL)`,
@@ -73,12 +83,12 @@ export function scenesC(ctx, O, QUIZ) {
       const D = defs[p.mode] || defs.avant;
       this.tete.forEach((t, i) => setFx(t, D.tete[i]));
       this.cel.forEach((cl, i) => {
-        const r = Math.floor(i / 4), c = i % 4, o = clamp(p.cases - i, 0, 1);
-        cl.g.style.opacity = o;
-        setFx(cl.t, D.cells[r][c]);
+        const r = Math.floor(i / 4), c = i % 4, o = clamp(p.cases - i, 0, 1), blanc = p.vide && i >= p.cases;   // `vide` : la case attend l'élève
+        cl.g.style.opacity = blanc ? 1 : o;
+        setFx(cl.t, blanc ? "" : D.cells[r][c]);
         cl.rect.setAttribute("class", i === Math.round(p.fx) ? "cell hl-a" : "cell");
       });
-      this.lig.forEach((l, r) => show(l, clamp((p.cases - 4 * r) / 2, 0, 1)));
+      this.lig.forEach((l, r) => show(l, p.vide ? 1 : clamp((p.cases - 4 * r) / 2, 0, 1)));
       setFx(this.note, D.note);
       this.ti.set("Tableau d’avancement du dosage", p.sub || D.sub);
     },

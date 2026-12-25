@@ -29,7 +29,7 @@ export const COMPLEXES_3: CatalogueLecon = {
   lecon: "complexes-3",
   matiere: "maths",
   signature:
-    "onde-pari,onde-curseur,sav-test,sav-rappel,euler-somme,euler-diff,euler-nom,carre,sin-carre,lin-nom,rappel,retour-cube,mediatrice,mediatrice-calc,cercle-module,bac,bac-a,bac-b,bac-copie,bac-2,bac-2-b,q1,q2,q3,q4,fin",
+    "onde-pari,onde-curseur,sav-test,sav-rappel,euler-somme,euler-diff,euler-nom,carre,sin-carre,lin-nom,rappel,retour-cube,mediatrice,mediatrice-calc,cercle-module,bac,bac-a,bac-b,bac-copie,bac-2,bac-2-b,bac-redige,q1,q2,q3,q4,fin",
   questions: {
     "onde-pari": { capacites: [], juste: null, options: [{ t: "plus petite période 2π, valeurs", e: "aucune" }, { t: "plus petite période π, valeurs e", e: "aucune" }, { t: "plus petite période π, valeurs e", e: "aucune" }, { t: "plus petite période 2π, valeurs", e: "aucune" }] },
     "sav-test": { capacites: [], juste: 0, options: [{ t: "e−iπ/3", e: "aucune" }, { t: "−eiπ/3", e: "cx2.conj-oppose-arg" }, { t: "ei2π/3", e: "cx2.conj-oppose-arg" }] },

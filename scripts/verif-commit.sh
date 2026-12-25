@@ -32,12 +32,18 @@ if [ "$LECONS" = "aucune" ]; then
   echo "· pilotes-fuites-ecran : aucune leçon pilote touchée, rien à parcourir" >> "$JOURNAL"
 else
   t0=$(date +%s)
+  # Next garde les résultats d'ESLint d'une version à l'autre : une règle neuve de la 15.5 passait ici, rouge en CI et chez Vercel.
+  rm -rf .next/cache/eslint
   if timeout 1200 npx next build > "$JOURNAL.build" 2>&1; then
     [ "$LECONS" = "toutes" ] && seules=() || seules=(--pilote "$LECONS")
     # Une syntaxe qu'iOS 15 refuse rend la page blanche ; rien d'autre ici ne la voit (rouge en CI le 24 décembre).
     timeout 120 node scripts/syntaxe-vieux-moteurs.mjs --porte >> "$JOURNAL" 2>&1
     cs=$?
     [ "$cs" -eq 0 ] || echo "✗ syntaxe des vieux navigateurs (iOS 15) — code $cs" >> "$JOURNAL"
+    # Le compresseur de Next 15.5 a cassé du code juste (rlc-libre, 25 décembre) : la batterie était verte.
+    timeout 120 node scripts/noms-non-declares.mjs --porte >> "$JOURNAL" 2>&1
+    cn=$?
+    [ "$cn" -eq 0 ] || { echo "✗ noms non déclarés dans les fichiers livrés — code $cn" >> "$JOURNAL"; cs=$cn; }
     timeout 2400 node scripts/pilotes-fuites-ecran.mjs --porte --port 3961 ${seules[@]+"${seules[@]}"} >> "$JOURNAL" 2>&1
     ce=$?
     [ "$cs" -eq 0 ] || ce=$cs

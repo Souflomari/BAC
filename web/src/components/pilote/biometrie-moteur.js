@@ -53,6 +53,9 @@ const SIG_G1 = SIG.G1, DG1 = T.DEC_G1, DG2 = T.DEC_G2;
 const P = (o) => ({ jeu: "D", jeu2: "D2", duo: "un", mode: "aucun", poly: 0, pts: [], sup: [], sup2: [], comp: 0, sel: [], moy: [], moy2: [], ecarts: 0, sig: 0, som: 0, ech: 0,
   cote: 0, coteV: V5, gris: 0, leg: 0, etq: "", vide: 0, cloche: 0, deux: 0, axe: 0, ax3: 0, lg: 0, lgA: "", lgB: "", tit: "", sub: "", cur: 0, ghost: 0, ...o });
 const TB = (o) => ({ jeu: "D", cols: 2, sum: 0, res: 0, fx: -1, src: "", tit: "", sub: "", ...o });
+// les documents 2 et 3 de SM-A 2026 N, exercice 2 : les quatre distributions, l'une sous l'autre
+const tabFeve = () => { const L = (n, k, xs) => `<tr><th>${n}</th>${xs.map((x) => `<td>${T.JEU[k].f[x] || 0}</td>`).join("")}</tr>`, B = (xs, R) => `<div class="bi-large"><table class="bi-feve"><tbody><tr><th>NGP</th>${xs.map((x) => `<td>${x}</td>`).join("")}</tr>${R}</tbody></table></div>`, suite = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  return `<details class="detail" open><summary>Les effectifs (documents 2 et 3)</summary>${B(suite(21, 29), L("P₁", "V1", suite(21, 29)) + L("P'₁", "V1s", suite(21, 29)) + L("P'₂", "V2s", suite(21, 29)))}${B(suite(12, 19), L("P₂", "V2", suite(12, 19)))}</details>`; };
 const SRC_ETUDE = "lot d’étude, données inventées";
 const SRC_BAC = "dans le style du bac, données inventées";
 const TI_M = "Le lot de l’énigme", SU_M = `${NM} graines, classes de ${JEU.M.larg}${NNB}cg`;
@@ -316,6 +319,18 @@ const STEPS = [
     ["choisir les individus extrêmes ne déplace pas la moyenne de la descendance", true, "Oui : dans une lignée pure, les écarts viennent du milieu, donc la descendance revient à la moyenne de la lignée."],
     ["choisir les individus extrêmes déplace toujours la moyenne de la descendance", false, "Tu as cru que sélectionner améliore toujours. Dans une lignée pure, cela ne déplace pas la moyenne.", "Que montrent les polygones superposés d’une lignée pure ?"],
     ["tous les individus ont le même phénotype : il n’y a pas d’extrêmes", false, "Tu as cru qu’une lignée pure a des individus tous identiques. Ils ont le même génotype, mais des phénotypes différents, dus au milieu.", "Les graines d’une lignée pure ont-elles toutes la même masse ?"]]) } },
+{ cle: "bac-redige", beat: 9, scene: "poly", cadreToile: [20, 195, 960, 445], tag: "SM-A, 2026 normale", sujet: "montrer l’effet d’une sélection dans deux populations",
+  set: P({ jeu: "V1", jeu2: "V2", duo: "deux", poly: 1, sup: ["V1s"], sup2: ["V2s"], lg: 1, lgA: "P₁ et P'₁", lgB: "P₂ et P'₂", tit: "Deux sélections chez la fève", sub: "" }),
+  html: () => ty(`<details class="detail" open><summary>L’énoncé (exercice 2, question 5)</summary><p>Un sujet réel. NGP : nombre de gousses par plant.</p><p>« Afin d’améliorer la productivité des plantes de fève, un agriculteur a effectué une sélection artificielle dans chacune des deux populations (P₁) et (P₂). […] (P'₁) issue des graines de plantes de la population (P₁) dont le NGP dépasse 25. (P'₂) issue des graines de plantes de la population (P₂) dont le NGP dépasse 18. »</p><p>« <b>5. Montrez</b> l’efficacité de la sélection artificielle dans l’amélioration de la productivité de la fève dans chacune des populations (P₁) et (P₂). <b>(1 pt)</b> »</p></details>${tabFeve()}`),
+  text: ["Deux populations de fève, avant et après une sélection.", { t: "Rédige ta réponse, une population à la fois.", fort: true }],
+  redige: { sur: 1, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
+    indices: ["Un seul paramètre suffit, et il se lit sans calcul : la valeur la plus fréquente.", "Compare toujours les descendants à la population dont ils viennent, puis dis ce que devient la productivité."],
+    lignes: [
+      { t: `Pour P₁, j’ai comparé les modes : ${T.ST.V1s.mode} gousses chez P'₁, comme chez P₁.`, p: 0.25 },
+      { t: "J’ai conclu pour P₁ : la productivité n’est pas améliorée, la sélection est inefficace.", p: 0.25 },
+      { t: `Pour P₂, j’ai comparé les modes : ${T.ST.V2s.mode} gousses chez P'₂, contre ${T.ST.V2.mode} chez P₂.`, p: 0.25 },
+      { t: "J’ai conclu pour P₂ : la productivité est améliorée, la sélection est efficace.", p: 0.25 }],
+    note: `Le corrigé donne 0,5 pt par population ; le partage est le nôtre. Il compare les modes. Comparer les moyennes convient aussi : ${T.xb("V1")} puis ${T.xb("V1s")} pour P₁, un écart très petit devant σ ; ${T.xb("V2")} puis ${T.xb("V2s")} pour P₂.` } },
 
 /* ===== 10. bilan ===== */
 { cle: "fin", beat: 10, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3600, w: 300 }],

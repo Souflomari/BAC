@@ -52,8 +52,8 @@ export default {
     q3: ["DERIV", "-", "deriv.u-prime-oublie", "exp.derivee-regle-puissance"],
   },
   g: {
-    // eᵃeᵇ=e^{ab}, e^{a+b}=eᵃ+eᵇ, diviser par eʳ en ajoutant r, (eᵃ)ⁿ=n eᵃ, (eᵃ)ⁿ=e^{a+n}, e^{−a}=eᵃ, e^{−a}=−eᵃ
-    "exp-regles": ["exp.produit-exposants", "exp.somme-en-somme", "-", "exp.exposant-facteur", "-", "i", "exp.exposant-negatif"],
+    // par libellé, jamais par position : l'ordre de tirage des deux derniers a changé
+    "exp-regles": { "eᵃeᵇ = e^{ab}": "exp.produit-exposants", "e^{a+b} = eᵃ + eᵇ": "exp.somme-en-somme", "diviser par eʳ en ajoutant r": "-", "(eᵃ)ⁿ = n eᵃ": "exp.exposant-facteur", "(eᵃ)ⁿ = e^{a+n}": "-", "e^{−a} = eᵃ": "i", "e^{−a} = −eᵃ": "exp.exposant-negatif" },
     // aᵏ/kᵃ, e^{k ln a}=ka, ln(eˣ) pris pour eˣ, e^{−ln a}=−a, e^{−ln a}=a, exp(ln x)=x pour x≤0
     "exp-ln-retour": ["i", "exp.exposant-facteur", "ln.nombre-et-logarithme", "exp.exposant-negatif", "i", "ln.domaine-oublie"],
     // signe de b, x=eᵏ, ln(−k), diviser par a oublié, eᵘ=0

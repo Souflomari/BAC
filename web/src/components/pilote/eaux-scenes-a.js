@@ -119,7 +119,7 @@ export function scenesA(ctx, O) {
   /* ============================== table ============================== */
   const NC = 5, NR = 6;
   scene("table", {
-    p: { T: "stations", hr: [], hl: 0 },
+    p: { T: "stations", hr: [], hl: 0, nu: 0 },
     build(g) {
       this.Tt = titre(g);
       const ligne = () => { const gg = E("g", {}, g); return { gg, r: E("rect", { x: 30, width: 940, class: "cell" }, gg), h: E("rect", { x: 30, width: 940, class: "ea-hl" }, gg), cs: Array.from({ length: NC }, () => [fx(gg, 0, 0, "", "ea-p s-ink", "middle"), fx(gg, 0, 0, "", "ea-p s-ink", "middle")]) }; };
@@ -127,7 +127,7 @@ export function scenesA(ctx, O) {
     },
     render() {
       const p = this.p, T = TABLES[p.T]; if (!T) return;
-      this.Tt.set(T.ti, T.su);
+      this.Tt.set(p.nu ? "" : T.ti, p.nu ? "" : T.su);   // `nu` : le cadre serré de la réponse écrite couperait le titre en deux
       const nc = T.cols.length, n = T.rows.length + 1, H = Math.min(96, 590 / n), y0 = 108 + Math.max(0, (590 - H * n) / 2 - 30);
       const long = Math.max(...T.rows.map((r) => r.l.length)), wl = clamp(long * 16.5 + 36, 120, nc === 2 ? 400 : 370), w = (940 - wl) / (nc - 1);
       this.L.forEach((R, i) => {

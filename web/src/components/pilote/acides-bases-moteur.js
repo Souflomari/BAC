@@ -4,7 +4,7 @@
  * Leçon « État d’équilibre, puis acides et bases en solution » (`acides-bases`, V3).
  * Plan : docs/refonte/specs/acides-bases.md (fiches C4 et C5). Deuxième leçon pilote de chimie.
  *
- * Douze parties, 51 étapes : l’énigme (hélianthine jaune à pH 5,0), ce qu’il faut savoir (sautable),
+ * Douze parties, 52 étapes : l’énigme (hélianthine jaune à pH 5,0), ce qu’il faut savoir (sautable),
  * le quotient de réaction Q_r, trois flacons et la constante d’équilibre K (puis la dilution),
  * l’eau et K_e (frontière 7), K_A et pK_A (comparaison des acides et des bases), la prédominance
  * (et la distribution en PC et SM, sautable pour SVT), deux couples face à face, l’indicateur coloré,
@@ -21,7 +21,7 @@ import {
   PKA, KA_NOM, COMP_ACIDES, S21, COMP_BASES, DEMI_PCT, CENT_PCT, K_GRAND,
   PREDOM, DOM_BORNES, DIST_1, CROIS, PREDOM_DIST,
   C12, K_PROCHES, MELANGE, PH_TRANSFERT,
-  S22, S20, Q1_23, Q2_COMP, rapCouple, teinteInd,
+  S22, S20, S24R, Q1_23, Q2_COMP, rapCouple, teinteInd,
 } from "./acides-bases-outils";
 import { scenesA } from "./acides-bases-scenes-a";
 import { scenesC } from "./acides-bases-scenes-c";
@@ -158,6 +158,8 @@ export function monterPilote(root) {
       },
     });
     const sautPcSm = () => `<button type="button" class="ab-saut" data-aller="deux-couples">Filière SVT : passer à la suite →</button>`;
+
+    const pka24 = fr(S24R.pka, 1);
 
     /* Constructeurs d'états complets par scène */
     const BE = (o) => ({
@@ -1012,6 +1014,27 @@ export function monterPilote(root) {
           },
         },
       },
+      {
+        cle: "bac-redige", beat: 10, scene: "axe",
+        set: AX({ couple: "amine", pk1: S24R.pka, tit: "Bac PC 2024, rattrapage", sub: "couple R-NH₃⁺ / R-NH₂" }),
+        sujet: "rédiger la question 1-2-3 (sujet 2024)",
+        text: [
+          "Un autre sujet, sans aide : Bac PC 2024, session de rattrapage. Une amine R-NH₂ est une base ; son acide conjugué est R-NH₃⁺.",
+          `On a trouvé pK_A = ${pka24} à la question 1-2-1.`,
+        ],
+        html: () => `<div class="ab-copie"><p>${ctx.html(`1-2-3- (${fr(S24R.bareme, 2)} pt) « Déterminer la valeur du pH pour que le pourcentage de l’acide soit égal à quatre (4) fois celui de la base. »`)}</p></div>`,
+        etats: [{ p: { ph: S24R.pH, dist: 1, pct: 1 } }],   // ce que « comparer » révèle, pour le cadrage
+        redige: {
+          sur: S24R.bareme, p: { ph: S24R.pH, dist: 1, pct: 1 }, consigne: "Prends une feuille. Écris ton raisonnement, puis la valeur. Ensuite, on compare.",
+          indices: ["Quelle forme domine ici ? Le pH est-il alors au-dessus ou au-dessous du pK_A ?", "Écris la relation entre le pH, le pK_A et le rapport des concentrations, la base au numérateur."],
+          lignes: [
+            { t: `J’ai traduit la phrase : <span class="nw">[R-NH₃⁺] = ${S24R.fois} [R-NH₂]</span>, ou ${CENT_PCT - CENT_PCT / (S24R.fois + 1)} % d’acide et ${CENT_PCT / (S24R.fois + 1)} % de base.`, p: 0.25 },
+            { t: "J’ai écrit la relation : <span class=\"nw\">pH = pK_A</span> <span class=\"nw\">+ log([R-NH₂] / [R-NH₃⁺]).</span> Ou : <span class=\"nw\">[H₃O⁺] = K_A × [R-NH₃⁺] / [R-NH₂].</span>", p: 0.25 },
+            { t: `J’ai la valeur : <span class="nw">pH = ${pka24} + log(1/${S24R.fois}) ≈ ${fr(S24R.pH, 1)}</span>.`, p: 0.25 },
+          ],
+          note: `Le sujet donne le diagramme de distribution : lire le pH là où l’acide est à ${CENT_PCT - CENT_PCT / (S24R.fois + 1)} % est juste aussi. Coche alors la ligne 2 si tu as expliqué ta lecture. Il compte ${fr(S24R.bareme, 2)} point ; le partage ligne par ligne est le nôtre.`,
+        },
+      },
 
       /* ===== 11. Bilan (4) ===== */
       {
@@ -1100,6 +1123,7 @@ export function monterPilote(root) {
         st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
       }
       if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); x.alt = altP(x.alt); });
+      if (st.redige) { const R = st.redige; R.consigne = pct(ix(R.consigne)); R.note = pct(ix(R.note)); R.indices = R.indices.map((x) => pct(ix(x))); R.lignes.forEach((l) => { l.t = pct(ix(l.t)); }); }
       if (Array.isArray(st.tex)) st.tex.forEach((x) => { x[1] = altP(x[1]); });
       [st.pari, st.verifie].forEach((Q) => { if (Q && Q.apres && Array.isArray(Q.apres.tex)) Q.apres.tex.forEach((x) => { x[1] = altP(x[1]); }); });
       pctOpts(st.pari);

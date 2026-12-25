@@ -18,7 +18,7 @@
  *  2. [V] Quetelet, 1835 : « l'homme moyen », des mesures qui suivent une courbe en cloche (Wikipedia,
  *     « Adolphe Quetelet », relu le 2026-12-12). Aucun nombre n'est affiché.
  *  3. Le cadre : docs/referentiel/svt-sma.yaml (2.1.1 à 2.1.4, p. 6) ; la bible P3 ; verification-svt.md §6.
- *     AUCUN sujet de biométrie n'est transcrit : les deux exemples « du bac » sont de la FORME de SM-A 2026 N,
+ *     les données de l'étape `bac-redige` viennent de SM-A 2026 N (banque genetique-populations) ; les deux autres exemples « du bac » sont de la FORME de SM-A 2026 N,
  *     exercice 2, sur des données inventées (jeux E et F), barème « indicatif ».
  * À VÉRIFIER, jamais affiché comme fait : le graphe attendu pour une discontinue, la notation (Σfᵢ ou n).
  * AFFICHÉS COMME RÈGLES DE LA LEÇON, jamais comme critère du bac (non lus dans un corrigé) : « un décalage petit
@@ -49,6 +49,11 @@ const META = {
   E: { f: { 14: 2, 15: 5, 16: 9, 17: 14, 18: 10, 19: 6, 20: 4 }, fam: "E", disc: true, dec: 2, uni: "gousses", sujet: "plants", nom: "plants de l’exemple" },
   F: { f: { 8: 1, 9: 2, 10: 5, 11: 8, 12: 5, 13: 3, 14: 1 }, fam: "F", disc: true, dec: 2, uni: "gousses", sujet: "plants", nom: "plants de l’élève" },
   F2: { f: { 8: 1, 9: 2, 10: 5, 11: 7, 12: 6, 13: 3, 14: 1 }, fam: "F", disc: true, dec: 2, uni: "gousses", sujet: "plants", nom: "descendants" },
+  // SM-A 2026 N, exercice 2 (la fève), documents 2 et 3 : deux populations et leurs descendants après sélection
+  V1: { f: { 21: 5, 22: 11, 23: 18, 24: 26, 25: 36, 26: 60, 27: 51, 28: 33 }, fam: "V", disc: true, dec: 2, uni: "gousses", sujet: "plants", nom: "population P₁" },
+  V1s: { f: { 22: 11, 23: 17, 24: 22, 25: 32, 26: 43, 27: 39, 28: 21, 29: 15 }, fam: "V", disc: true, dec: 2, uni: "gousses", sujet: "plants", nom: "population P'₁" },
+  V2: { f: { 12: 4, 13: 18, 14: 27, 15: 43, 16: 70, 17: 41, 18: 20, 19: 17 }, fam: "V", disc: true, dec: 2, uni: "gousses", sujet: "plants", nom: "population P₂" },
+  V2s: { f: { 21: 7, 22: 11, 23: 26, 24: 30, 25: 42, 26: 52, 27: 39, 28: 24, 29: 9 }, fam: "V", disc: true, dec: 2, uni: "gousses", sujet: "plants", nom: "population P'₂" },
 };
 // les graines semées à l'énigme : les classes 90 et 100 de M (un repère de moyenne, pas un polygone)
 const SEM_CLASSES = [90, 100];
@@ -86,7 +91,7 @@ export const classe = (jeu, x) => { const l = JEU[jeu].larg; return [x - l / 2, 
 export const classeTxt = (jeu, x) => { const [a, b] = classe(jeu, x); return `[${ent(a)} ; ${ent(b)}[`; };
 
 /* ---------- les nombres affichés (un seul arrondi, partout) ---------- */
-export const xb = (jeu) => fr(MOY[jeu], JEU[jeu].dec);
+export const xb = (jeu) => fr(MOY[jeu] + 1e-9, JEU[jeu].dec);      // l'epsilon : 5155 / 200 = 25,775 s'arrondit à 25,78
 export const sg = (jeu) => fr(SIG[jeu], JEU[jeu].dec);
 export const vr = (jeu) => frT(ST[jeu].V, 4);
 export const sc = (jeu) => frT(ST[jeu].SC, 4);

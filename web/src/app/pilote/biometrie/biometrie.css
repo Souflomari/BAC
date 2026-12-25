@@ -46,3 +46,7 @@
   /* ses indices et exposants suivent (leur taille écrite, 0,7 × 20, ne suit pas la classe) */
   .pilote[data-pilote="biometrie"] [data-pilote-scene] .bi-tab tspan[font-size] { font-size: 0.7em; }
 }
+/* les distributions d'un sujet : dix colonnes qui tiennent à 360 px, sinon le tableau défile dans son cadre */
+.pilote[data-pilote="biometrie"] .bi-large { overflow-x: auto; }
+.pilote[data-pilote="biometrie"] .bi-feve { border-collapse: collapse; margin: 8px 0; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.pilote[data-pilote="biometrie"] .bi-feve th, .pilote[data-pilote="biometrie"] .bi-feve td { border: 1px solid var(--color-border-subtle); padding: 4px 5px; text-align: center; }

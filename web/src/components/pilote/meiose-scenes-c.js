@@ -9,7 +9,7 @@
  * Les cellules sont dessinées par `dessinCellule` (meiose-outils.js), les mêmes primitives que celles
  * des exercices. Aucune couleur écrite en dur.
  */
-import { dessinCellule, poser, decrit, N, N2, N2_BAC2, N2_BILAN, ADN_G1, ADN_S, ADN_DIV1, ADN_DIV2, fr } from "./meiose-outils";
+import { dessinCellule, poser, decrit, N, N2, N2_BAC2, N_BAC2, N2_BILAN, ADN_G1, ADN_S, ADN_DIV1, ADN_DIV2, fr } from "./meiose-outils";
 
 /** Les six repères du schéma, dans l'ordre des numéros (pas dans l'ordre du temps) : la phase, la légende, un indice qui ne la donne pas. */
 export const REPERES = [
@@ -56,7 +56,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
   const CELS = [{ l: "a", phase: "metaphase1", x: 60 }, { l: "b", phase: "anaphase2", x: 360 }, { l: "c", phase: "metaphase2", x: 660 }];
   const MARQ = { a: [390, ADN_S], c: [575, ADN_DIV1], b: [625, ADN_DIV1] };
   scene("bac", {
-    p: { doc: 0, e1: 0, e2: 0, ex2: 0, foc: 0, sch: 0 },
+    p: { doc: 0, e1: 0, e2: 0, ex2: 0, foc: 0, sch: 0, s24: 0, s24r: 0 },
     build(g) {
       this.ti = titre(g, "Exercice type : ce n’est pas un sujet du bac", `animal à 2*n* = ${N2} : la quantité d’ADN par cellule, puis trois cellules`);
       this.d = E("g", {}, g);
@@ -85,6 +85,28 @@ export function scenesC(ctx, O, QUIZ, FIN) {
         E("circle", { cx: x + 22, cy: 176, r: 17, class: "me-cell" }, this.sc);
         E("text", { x: x + 22, y: 183, class: "t-lab s-ink", "text-anchor": "middle", text: String(i + 1) }, this.sc);
       });
+      // le sujet SM-A 2024 R, exercice 1 : trois cellules (document 1) et la courbe lettrée de A à H (document 2) ; ici q = 2n molécules
+      this.s4 = E("g", {}, g);
+      fx(this.s4, 60, 134, "Document 1", "t-lab2 s-ink", "start");
+      const uneChr = (d) => ({ ...d, items: d.items.filter((_, i) => i % 3 !== 2) });   // une seule tige par chromosome : une chromatide
+      [["a", dessinCellule("metaphase1", N_BAC2, { W: 280, H: 176, o: [0, 0, 0] })], ["b", dessinCellule("prophase2", N_BAC2, { W: 280, H: 176, o: [1, 1, 1] })],
+        ["c", uneChr(dessinCellule("prophase2", N_BAC2, { W: 280, H: 176, o: [0, 0, 0] }))]].forEach(([l, d], i) => {
+        poser(E, this.s4, d, 60 + 310 * i, 150, 1); fx(this.s4, 78 + 310 * i, 188, l, "t-cle s-ink", "start");
+      });
+      fx(this.s4, 60, 366, "Document 2", "t-lab2 s-ink", "start");
+      fx(this.s4, 930, 392, "quantité d’ADN (UA)", "t-lab2 s-ink", "end");
+      const Y4 = (v) => 628 - 106 * v, P4 = [["A", 130, 1], ["B", 250, 1], ["C", 320, 2], ["D", 480, 2], ["E", 480, 1], ["F", 650, 1], ["G", 650, 0.5], ["H", 850, 0.5]];
+      E("line", { x1: 110, x2: 110, y1: 392, y2: 628, class: "k-ink", "stroke-width": 2 }, this.s4);
+      E("line", { x1: 110, x2: 910, y1: 628, y2: 628, class: "k-ink", "stroke-width": 2 }, this.s4);
+      [[0.5, "*q*/2"], [1, "*q*"], [2, "2*q*"]].forEach(([v, t]) => { E("line", { x1: 110, x2: 910, y1: Y4(v), y2: Y4(v), class: "k-line", "stroke-width": 1.5, "stroke-dasharray": "3 6" }, this.s4); fx(this.s4, 100, Y4(v) + 7, t, "t-lab2 s-ink", "end"); });
+      fx(this.s4, 910, 656, "temps", "t-sous", "end");
+      this.s4r = E("g", {}, this.s4);
+      E("path", { d: P4.map(([, x, v], i) => (i ? "L" : "M") + x + " " + Y4(v)).join(""), class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, this.s4);
+      P4.forEach(([l, x, v]) => { const bas = l === "E" || l === "G"; fx(this.s4, x + (bas ? -8 : l === "D" || l === "F" ? 8 : 0), Y4(v) + (bas ? 26 : -12), l, "t-lab2 s-ink", bas ? "end" : l === "D" || l === "F" ? "start" : "middle"); });
+      [["a", 320, 480, 2], ["b", 480, 650, 1], ["c", 650, 850, 0.5]].forEach(([l, x1, x2, v]) => {
+        E("line", { x1, x2, y1: Y4(v), y2: Y4(v), class: "k-a", "stroke-width": 14, "stroke-linecap": "round", opacity: 0.45 }, this.s4r);
+        fx(this.s4r, (x1 + x2) / 2, Y4(v) - 16, l, "t-cle s-a", "middle");
+      });
       // les trois marques sur la courbe (révélées avec la réponse)
       this.m = E("g", {}, g);
       this.mk = Object.entries(MARQ).map(([l, [x, v]]) => ({ l, c: E("circle", { cx: x, cy: Yb(v), r: 9, class: "s-dim" }, this.m), t: fx(this.m, x, Yb(v) - 18, l, "t-lab s-dim", "middle") }));
@@ -98,6 +120,9 @@ export function scenesC(ctx, O, QUIZ, FIN) {
     render() {
       const p = this.p, x2 = clamp(p.ex2, 0, 1);
       this.ti.set(x2 > 0.5 ? "Second exercice type : à toi" : "Exercice type : ce n’est pas un sujet du bac", x2 > 0.5 ? `animal à 2*n* = ${N2_BAC2} : une cellule en anaphase` : `animal à 2*n* = ${N2} : la quantité d’ADN par cellule, puis trois cellules`);
+      const s4 = clamp(p.s24, 0, 1);
+      show(this.s4, s4); show(this.s4r, p.s24r);
+      if (s4 > 0.5) this.ti.set("D’après le sujet RS 36F 2024", "seuls les autosomes sont représentés");
       const sch = clamp(p.sch, 0, 1);
       if (sch > 0.5) this.ti.set("Second exercice type : à toi", `animal à 2*n* = ${N2} : trois schémas d’anaphase`);
       show(this.sc, sch);

@@ -93,6 +93,9 @@ export const S19 = (() => {
 })();
 /** PC 2023 R : figure 3 */
 export const P23 = { x0: 1, X: 2, T: 0.4, phi: PI / 3, m: 0.2, p2: 10, K: (4 * 10 * 0.2) / 0.4 ** 2, bareme: [0.5, 0.75, 0.5] };
+/** PC 2025 N, exercice 4, partie 2, question 2-1 : figure 3, v_x(t) = −12,5·10⁻² sin(πt) ; la réponse écrite (`bac-redige`) */
+export const P25 = { V: 0.125, T: 2, m: 0.25, bareme: 0.75 };
+P25.X = (P25.V * P25.T) / (2 * PI);                                // 0,040 m
 /** SM 2022 R : figure 5 ; crêtes à 0, 0,4 et 0,8 s, dans un rapport voisin de 0,67 */
 export const S22 = { T: 0.4, q: 0.67, Tfaux: 0.5, bareme: [0.25, 0.25, 0.5] };
 export const x22 = (t) => Math.pow(S22.q, t / S22.T) * Math.cos((2 * PI * t) / S22.T);

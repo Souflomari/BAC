@@ -4,10 +4,10 @@
  * Leçon « Nombres complexes, troisième partie » : Euler, linéarisation, ensembles de points (format v3). Plan d'auteur :
  * docs/refonte/specs/complexes-3.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Huit parties, 26 étapes, les trois filières : l'énigme (cos²x a l'allure
+ * Huit parties, 27 étapes, les trois filières : l'énigme (cos²x a l'allure
  * d'une onde : laquelle ?), ce qu'il faut savoir (le conjugué de e^{iπ/3}), un nombre et son miroir (e^{ix} + e^{−ix}, Euler, 1748), linéariser (cos²x, sin²x), le retour à
  * l'énigme (cos³x, avec la pause et le rappel), le module et les ensembles de points (médiatrice, cercle), au bac (SExp 2020
- * commenté, SM 2023 à compléter), puis le bilan. La partie SM (zⁿ = a, développement, composées, cocyclicité) est une autre
+ * commenté, SM 2023 à compléter, SExp 2023 à rédiger), puis le bilan. La partie SM (zⁿ = a, développement, composées, cocyclicité) est une autre
  * leçon (`complexes-4`) : aucune étape ici n'est réservée à une filière.
  *
  * Les scènes vivent dans complexes-3-scenes-{a,b,c}.js, les outils et les nombres dans complexes-3-outils.js (corps exact :
@@ -36,6 +36,7 @@ const I='<i>i</i>', Z='<i>z</i>', X='<i>x</i>';
 const sup=(b,e)=>`${b}<sup>${e}</sup>`;
 const EI=a=>{const m=a.match(/^(−?)(\d)<i>x<\/i>$/);if(m)return sup('<i>e</i>',`${m[1]}${m[2]}<i>ix</i>`);return a.startsWith('−')?sup('<i>e</i>',`−<i>i</i>${a.slice(1)}`):sup('<i>e</i>',`<i>i</i>${a}`);};                              // e^{ia} (et e^{2ix} quand l'angle est un entier fois x), l'exposant écrit en html
 const NW=s=>`<span class="nw">${s}</span>`;
+const OV=s=>`<span class="ov">${s}</span>`;                          // le conjugué
 const C2=`cos²${X}`, S2=`sin²${X}`, C3=`cos³${X}`;
 const sv=h=>h.replace(/<i>(.*?)<\/i>/g,'*$1*').replace(/<sup>(.*?)<\/sup>/g,'^{$1}');   // html → balisage de scène
 const L2=lin('cos',2), L2s=lin('sin',2), L3=lin('cos',3);
@@ -234,6 +235,18 @@ const STEPS=[
     [`la partie imaginaire par le module ${B23.den}`,false,`Tu as écrit sin ${AH(B23.kp)}, la partie imaginaire divisée par ${B23.den} : la tangente est le quotient du sinus par le cosinus, le module se simplifie.`,`Diviser la partie imaginaire par ${B23.den} donne le sinus. tan = ?`]]),
     reveal:[{p:{pv:2},d:900}],
     apres:{tex:[[B23.chaine.tex,B23.chaine.alt]],html:'Barème du sujet : 1)b) 0,25 ; 1)c) 0,25.'}}},
+{cle:'bac-redige',beat:6,scene:'plan',d:1,set:PL({vue:'bac23s',pts:'bac23s',pv:1,segs:'bac23s',lab:0,sub:'Sujet SExp 2023'}),sujet:'rédiger un argument à partir d’un produit',
+  text:['Une question neuve, à rédiger seul : Sciences expérimentales, 2023, session normale, exercice 2.'],
+  html:()=>enonce23s(),
+  etats:[{p:{pv:2}}],
+  redige:{sur:0.75,p:{pv:2},consigne:'Prends une feuille. Rédige les deux questions, comme au bac. Ensuite, on compare.',
+    indices:[`Pour a, écris la forme algébrique de <i>c</i>, puis développe <i>ac</i>.`,`Pour b, prends l’argument des deux membres de l’égalité trouvée en a. Quel lien y a-t-il entre l’argument de <i>c</i> et celui de <i>b</i> ?`],
+    lignes:[
+      {t:`a) J’ai développé, avec ${NW(`<i>c</i> = 1 + √2 − ${I}`)} : ${NW(`(√2 + ${I}√2)(1 + √2 − ${I})`)} ${NW(`= √2 + 2 − ${I}√2 + ${I}√2 + 2${I} + √2`)} ${NW(`= 2 + 2√2 + 2${I} = 2<i>b</i>`)}.`,p:0.25},
+      {t:`b) J’ai pris les arguments de ${NW('<i>ac</i> = 2<i>b</i>')} : ${NW('arg(<i>a</i>) + arg(<i>c</i>) ≡ arg(<i>b</i>) [2π]')}, car 2 est un réel positif.`,p:0.25},
+      {t:`J’ai utilisé le conjugué, ${NW(`<i>c</i> = ${OV('<i>b</i>')}`)}, donc ${NW('arg(<i>c</i>) ≡ −arg(<i>b</i>) [2π]')}.`,p:0.125},
+      {t:`J’ai remplacé, avec ${NW(`arg(<i>a</i>) ≡ ${AH(3)} [2π]`)}, et conclu : ${NW(`2arg(<i>b</i>) ≡ ${AH(3)} [2π]`)}.`,p:0.125}],
+    note:`Passer par les exponentielles est juste aussi. Le sujet compte 0,25, puis 0,5 point. Le partage ligne par ligne est le nôtre.`}},
 
 /* ===== 7. bilan ===== */
 {cle:'q1',beat:7,scene:'quiz',set:{qi:0,rv:0},sujet:'un facteur dans un module',
@@ -277,6 +290,14 @@ function enonce20(){
     `<b>a)</b> (0,75) Vérifier que ${ac}, puis en déduire que ${ac2}`,
     `<b>b)</b> (0,5) Ecrire les nombres complexes <i>b</i> et <i>c</i> sous forme trigonométrique.`,
     `<b>c)</b> (0,5) En déduire que ${a2}`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`;
+}
+/* l'énoncé cité du sujet SExp 2023, exercice 2, question 3 : mot pour mot */
+function enonce23s(){
+  return `<div class="lg-copie lg-enonce">${[
+    `Dans le plan complexe rapporté à un repère orthonormé direct ${M(String.raw`(O,\vec{u},\vec{v})`,'(O, <i>u</i>, <i>v</i>)')}, on considère les points <i>A</i>, <i>B</i>, <i>C</i> et <i>D</i> d’affixes respectives ${NW(`<i>a</i> = √2 + ${I}√2`)}, ${NW(`<i>b</i> = 1 + √2 + ${I}`)}, ${NW(`<i>c</i> = ${OV('<i>b</i>')}`)} et ${NW(`<i>d</i> = 2${I}`)}`,
+    `[…] <b>3) a)</b> (0,25) Vérifier que ${NW('<i>ac</i> = 2<i>b</i>')}`,
+    `<b>b)</b> (0,5) En déduire que ${NW(`2arg(<i>b</i>) ≡ ${AH(3)} [2π]`)}`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>
+    <p>${ctx.ty(`On a trouvé en question 1 : ${NW(`<i>a</i> = 2(cos ${AH(3)} + ${I} sin ${AH(3)})`)}.`)}</p>`;
 }
 // une formule de l'énoncé en bloc (display) : KaTeX ne la coupe pas au milieu
 const MB=(tex,alt)=>`<span class="m" data-display="1" data-tex="${String(tex).replace(/"/g,'&quot;')}">${alt}</span>`;

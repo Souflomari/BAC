@@ -40,7 +40,7 @@ export const OSCILLATEUR_ELASTIQUE: CatalogueLecon = {
   lecon: "oscillateur-elastique",
   matiere: "physique",
   signature:
-    "station-pari,sav-ressort,sens-rappel,milieu-pari,raideur-pari,lire-courbe,lire-periode,amplitude-pari,bilan,signe,ed,verif,t0,masse,trois-reglages,rappel,v-t,phase,vitesse-courbe,accel-courbe,lire-v,raideur,amorti-pari,regimes,types,excitateur,resonance-pari,resonance-amorti,svt19-geste,svt19-a,svt19-b,svt19-c,pc23,sm22,retour,fin",
+    "station-pari,sav-ressort,sens-rappel,milieu-pari,raideur-pari,lire-courbe,lire-periode,amplitude-pari,bilan,signe,ed,verif,t0,masse,trois-reglages,rappel,v-t,phase,vitesse-courbe,accel-courbe,lire-v,raideur,amorti-pari,regimes,types,excitateur,resonance-pari,resonance-amorti,svt19-geste,svt19-a,svt19-b,svt19-c,pc23,sm22,bac-redige,retour,fin",
   questions: {
     "station-pari": { capacites: [], juste: null, options: [{ t: "plus grande", e: "aucune" }, { t: "la même", e: "aucune" }, { t: "plus petite", e: "aucune" }] },
     "sav-ressort": { capacites: RAPPEL, juste: 0, options: [{ t: "1,0 N", e: "aucune" }, { t: "100 N", e: "inattention" }, { t: "4,0 N", e: "aucune" }] },

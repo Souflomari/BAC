@@ -26,6 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/preparer
+      # Ce qui part chez l'élève ne doit porter aucune faille haute ou critique connue.
+      - name: Failles connues dans les dépendances du site
+        run: npm audit --omit=dev --audit-level=high
       - name: Tests unitaires
         run: node --test scripts/test-*.mjs
       - name: Jetons du design (source unique, aucun usage arbitraire)
@@ -98,6 +101,8 @@ jobs:
         with: { chromium: "true", build: "true" }
       - name: Syntaxe livrée lisible par les vieux navigateurs (iOS 15)
         run: node scripts/syntaxe-vieux-moteurs.mjs --porte
+      - name: Aucun nom inventé par le compresseur dans les fichiers livrés
+        run: node scripts/noms-non-declares.mjs --porte
       - name: dom-truth (la vérité rendue)
         run: npm run dom-truth || { echo "::warning::dom-truth relancé (démarrage à froid)"; npm run dom-truth; }
       - name: Source de leçon servie une seule fois
@@ -165,7 +170,7 @@ jobs:
           examens=$(node scripts/routes-examens.mjs)
           test -n "$routes" && test -n "$examens"
           pages="/ /matieres /revision /examens /matieres/pc /matieres/maths /matieres/svt /matieres/philo /commencer /connexion"
-          lecons=$(for p in logarithme radioactivite expression-genetique exponentielle meiose transmission heredite-sexe noyaux suites dipole-rc dipole-rl rlc-libre transformations-non-totales complexes complexes-2 complexes-3 acides-bases dosage genetique-humaine limites evolution-spontanee cinetique lois-de-newton derivation tvi equations-differentielles ondes-progressives ondes-periodiques reciproque genetique-populations modulation rlc-force ln-fonction lumiere mitose-adn complexes-4 muscle genie-genetique primitives respiration-fermentation integration-parties biometrie cycles chute-verticale mouvement-plan particule-chargee dechets eaux plans-spheres climat denombrement oscillateur-elastique conditionnelles energie-ressort produit-vectoriel variable-aleatoire rotation; do echo "/pilote/$p /pilote/$p/exercices"; done)
+          lecons=$(for p in logarithme radioactivite expression-genetique exponentielle meiose transmission heredite-sexe noyaux suites dipole-rc dipole-rl rlc-libre transformations-non-totales complexes complexes-2 complexes-3 acides-bases dosage genetique-humaine limites evolution-spontanee cinetique lois-de-newton chute-verticale derivation tvi equations-differentielles ondes-progressives ondes-periodiques reciproque genetique-populations modulation rlc-force ln-fonction lumiere mitose-adn complexes-4 structures-groupes muscle genie-genetique primitives respiration-fermentation integration-parties biometrie cycles mouvement-plan particule-chargee dechets eaux plans-spheres climat geologie-chaines arithmetique-bezout denombrement oscillateur-elastique conditionnelles energie-ressort produit-vectoriel variable-aleatoire rotation satellites pendules immunite-soi atome piles; do echo "/pilote/$p /pilote/$p/exercices"; done)
           node scripts/latex-nu.mjs --porte $routes $examens $pages
           node scripts/typo-francaise.mjs --porte $routes $examens $pages $lecons
 
@@ -185,6 +190,7 @@ jobs:
           npx next start -p 3433 > /tmp/next-etroit.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3433/ && break; sleep 1; done
           node scripts/etroit-sweep.mjs
+          node scripts/pilotes-largeur.mjs --porte --base http://localhost:3433
       - name: Verdict des QCM (six leçons, quatre matières)
         run: |
           node scripts/verdict-qcm.mjs --porte /notions/maths/suites-numeriques /notions/pc/rlc-serie \

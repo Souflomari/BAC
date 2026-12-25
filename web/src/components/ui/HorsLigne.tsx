@@ -29,7 +29,7 @@ let construction = "";
 function lireConstruction(): string {
   if (!construction) {
     const morceaux = Array.from(document.scripts, (s) => /^self\.__next_f\.push\(\[1,"([\s\S]*)"\]\)$/.exec(s.text)?.[1] ?? "");
-    construction = morceaux.join("").match(/\\"buildId\\":\\"([^"\\]+)/)?.[1] ?? "";
+    construction = morceaux.join("").match(/\\"P\\":(?:null|\\"[^"\\]*\\"),\\"b\\":\\"([^"\\]+)/)?.[1] ?? "";
   }
   return construction;
 }

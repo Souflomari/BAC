@@ -6,10 +6,10 @@
  * transmission », avant « La génétique humaine ».
  * Plan d'auteur, critiqué deux fois et arrêté : docs/refonte/specs/codominance-letal-sexe.md.
  *
- * Huit parties, 31 étapes : les mouches de Morgan (une F2 sans femelle aux yeux blancs, le gène sur l'X), le
+ * Huit parties, 32 étapes : les mouches de Morgan (une F2 sans femelle aux yeux blancs, le gène sur l'X), le
  * croisement inverse (la signature d'un gène lié au sexe), une pause et un rappel, les bovins rouans (codominance),
  * un cas construit (allèles codominants sur l'X), un exemple du bac (SVT 2026 N, exercice 3), un second à faire
- * (SM-A 2024 R, exercice 2, questions 2.b et 4), le bilan.
+ * (SM-A 2024 R, exercice 2, questions 2.b et 4), une réponse à rédiger (PC 2024 N, exercice 2, partie II), le bilan.
  * Le gène létal est enseigné dans `transmission` : il ne revient ici que dans la question `q2`.
  *
  * Les scènes vivent dans heredite-sexe-scenes-{a,b,c}.js (copies adaptées, aucun type nouveau) ; les croisements
@@ -82,6 +82,10 @@ const BAC = [
   { titre: "Drosophile : la couleur des yeux et la forme des ailes (extrait)", fs: 31, pas: 46, blocs: [
     { gras: 0, l: ["4. En vous aidant d’un échiquier de croisement, donnez les", "proportions des phénotypes attendus d’un croisement entre une", "femelle hybride, aux yeux rouges et aux ailes normales, et un mâle", "aux yeux framboise et aux ailes vestigiales."] },
     { gras: 0, l: ["Utilisez les symboles :", "- (N) et (n) pour les allèles du gène responsable de la forme", "des ailes ;", "- (R) et (r) pour les allèles du gène responsable de la couleur", "des yeux."] }] },
+  { titre: "Drosophile : le corps et les ailes (résumé de l’énoncé)", fs: 31, pas: 48, blocs: [
+    { gras: 18, l: ["Premier croisement, entre races pures", "♀ gris, avec nervures × ♂ jaune, sans nervures", "F₁ : tous gris, avec nervures"] },
+    { gras: 19, l: ["Deuxième croisement, entre races pures", "♀ jaune, sans nervures × ♂ gris, avec nervures", "F₁ : femelles grises, avec nervures ;", "mâles jaunes, sans nervures"] },
+    { gras: 0, l: ["Symboles : G et g pour le corps, N et n pour les ailes"] }] },
 ];
 const QUIZ = [
   { tag: "Rappel", l: ["♀ X^{R} X^{r}   ×   ♂ X^{R} Y", "R : yeux rouges · r : yeux blancs"], r: ["le père donne X^{R} à toutes ses filles"] },
@@ -108,7 +112,7 @@ const VERS_GRILLE = (n) => [{ p: { crx: 0, grille: 1, fill: 0 }, d: 900 }, { p: 
 const cite = (l, pt) => `<div class="hs-cite">${l.map((x) => `<p>« ${x} »</p>`).join("")}<p class="hs-pt">Corrigé officiel${pt ? ` · ${pt}` : ""}</p></div>`;
 const copie = (l) => `<div class="hs-copie">${l.map((x) => `<p>${H(x)}</p>`).join("")}</div>`;
 const lig = (b, t) => ({ tex: "", alt: `${b} : ${t.replace(/\^\{([^}]*)\}/g, " $1")}`, h: `<b>${b}</b> : ${H(t)}` });
-const TAG26 = "SVT 2026, session normale · Exercice 3", TAG24 = "SM-A 2024, rattrapage · Exercice 2";
+const TAG26 = "SVT 2026, session normale · Exercice 3", TAG24 = "SM-A 2024, rattrapage · Exercice 2", TAGP24 = "PC 2024, session normale · Exercice 2";
 const PARI1 = ["Tu avais parié sur un quart dans les deux sexes.", "Tu avais parié sur des mâles seulement.", "Tu avais parié sur des yeux rouges."];
 
 /* ---------- les étapes ---------- */
@@ -232,7 +236,7 @@ const STEPS = [
 /* ===== 5. au bac : un exemple (SVT 2026 N, exercice 3) ===== */
 { cle: "bac-geste", beat: 5, scene: "bac", tag: TAG26, set: { ex: 0, z: -1 }, sujet: "par où commencer",
   text: ["Lis les deux croisements. La question 1 demande le mode de transmission des deux caractères.", { t: "Quel est ton premier geste ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: "Les deux exemples viennent des filières SVT et SM-A. Nous n’avons trouvé aucun sujet de PC sur ces cas ; la capacité est la même." }, ...VF([
+  pari: { label: "Réponds", apres: { html: "Les deux exemples viennent des filières SVT et SM-A ; la réponse à rédiger, à la fin, vient de la filière PC. La capacité est la même." }, ...VF([
     ["Comparer F₁ et F’₁, sexe par sexe, pour chaque caractère", true, "Oui : la question 1 demande le mode de transmission, et il se lit dans cette comparaison."],
     ["Dresser l’échiquier de chaque croisement, avec les gamètes", false, "Tu as calculé avant de lire. L’échiquier demande de savoir où sont les gènes : c’est la question 2.", "Peux-tu écrire un génotype sans savoir quel chromosome porte le gène ?"],
     ["Chercher un rapport 9:3:3:1 dans la descendance", false, "Tu as récité une F₂. Les parents sont ici de lignée pure et l’énoncé ne donne aucun effectif.", "Quelle génération l’énoncé décrit-il ?"]]) } },
@@ -288,6 +292,19 @@ const STEPS = [
     ["Aucune", false, H("Tu as cru le caractère récessif de l’X réservé aux mâles. Le père donne X^{r} à ses filles, la mère peut le donner aussi."), "Quel X le père donne-t-il à ses filles ?"],
     [part(CR.sma[7].p), true, "Oui : ¼ × ½. Une case sur huit."],
     ["1/4", false, "Tu as compté mâles et femelles ensemble. [r ; n] fait bien ¼ de la descendance, dont la moitié sont des femelles.", "Parmi les individus [r ; n], combien de cases sont des femelles ?"]]) } },
+{ cle: "bac-redige", beat: 6, scene: "bac", tag: TAGP24, set: { ex: 3, z: -1 }, sujet: "déterminer et justifier un mode de transmission",
+  text: ["Deux croisements de drosophiles : la couleur du corps, et des ailes avec ou sans nervures transversales.",
+    "Question 3 : « En vous basant sur les résultats des deux croisements, déterminer, en justifiant votre réponse, le mode de transmission des deux caractères héréditaires étudiés. (1.5pt) »",
+    { t: "À toi de rédiger : chaque conclusion avec sa preuve.", fort: true }],
+  redige: { sur: 1.5, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
+    indices: ["Lis d’abord la F₁ du premier croisement : que dit une génération où tous les individus se ressemblent ?", "Compare ensuite les deux croisements, puis les mâles et les femelles du second. Finis par la place des deux gènes l’un par rapport à l’autre."],
+    lignes: [
+      { t: "J’ai écrit que la F₁ du premier croisement est homogène, donc que la première loi de Mendel est vérifiée.", p: 0.5 },
+      { t: "J’en ai tiré les dominants : corps gris (G) et ailes avec nervures (N).", p: 0.25 },
+      { t: "J’ai donné une preuve de l’hérédité liée au sexe : le second croisement, réciproque, donne une F₁ hétérogène malgré des parents de race pure.", p: 0.25 },
+      { t: "J’ai conclu que les deux gènes sont portés par le chromosome X.", p: 0.25 },
+      { t: "J’en ai déduit que les deux gènes sont liés.", p: 0.25 }],
+    note: "Le partage des points est celui du corrigé officiel. La première ligne en réunit deux : 0,25 pour la F₁ homogène, 0,25 pour la loi. Pour l’X, une seule preuve suffit : la F₁ hétérogène, des croisements réciproques aux résultats différents, ou l’hérédité croisée (les fils ont le phénotype de leur mère, les filles celui de leur père)." } },
 
 /* ===== 7. bilan ===== */
 { cle: "q1", beat: 7, scene: "quiz", tag: "Cas construit", set: { qi: 1, rv: 0 }, sujet: "le génotype d’un père",

@@ -190,7 +190,7 @@ export function PlanComplexeRapportPanel({ scene, className }: { scene: Scene3DD
     cercle: useRef<HTMLSpanElement>(null),
     droite: useRef<HTMLSpanElement>(null),
   };
-  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement | null>>);
 
   // ── Le pari : sans temps, le verdict est immédiat ──
   const pari = usePari(etape.pari, { attend: false, montre: true });

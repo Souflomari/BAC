@@ -276,6 +276,18 @@ const STEPS = [
     [FS(V.t24r - V.b24r, V.t24r), true, `Oui : « au moins deux couleurs » est le contraire de « une seule couleur ». C’est 1\u00a0−\u00a0${fs(V.b24r, V.t24r)}.`],
     [FS(V.b24r, V.t24r), false, "C’est p(B). C est son contraire.", "Quand C échoue-t-il ?"],
     [FS(V.t24r - V.a24r, V.t24r), false, "Tu as fait 1 − p(A). Trois noires ne font pas non plus deux couleurs.", "Quels tirages n’ont qu’une couleur ?"]]) } },
+{ cle: "bac-redige", beat: 6, scene: "urne", tag: "Sciences expérimentales, 2022 normale", sujet: "rédiger un dénombrement, sans ordre", set: { ...U0, res: 1, u: "n22", ti: "L’urne du sujet", su: "B : blanche, V : verte, R : rouge" }, d: 1,
+  text: ["Une question neuve, à rédiger seul : c’est l’exercice 3 du sujet."],
+  html: () => enonce("Une urne contient dix boules : trois boules blanches, trois boules vertes et quatre boules rouges indiscernables au toucher. On tire au hasard simultanément trois boules de l’urne.") + ty(cite(`3) (0,75) Montrer que ${M("p(C)=\\dfrac{1}{2}", "p(C) = 1/2")} ; où C est l’évènement « Obtenir exactement une boule rouge »`)),
+  etats: [{ p: { s: [3, 4, 6], so: 1, l: [`${V.c22} tirages sur ${V.pompons}, comme V, V, R`], n: 1 } }],
+  redige: { sur: 0.75, p: { s: [3, 4, 6], so: 1, l: [`${V.c22} tirages sur ${V.pompons}, comme V, V, R`], n: 1 },
+    consigne: "Prends une feuille. Rédige la démonstration, comme au bac. Ensuite, on compare.",
+    indices: ["Compte d’abord tous les tirages : l’ordre compte-t-il ? Puis compte ceux de C.", "Un tirage de C : une boule parmi les rouges, et les autres parmi les boules qui ne sont pas rouges."],
+    lignes: [
+      { t: `J’ai justifié et compté tous les tirages : simultanés, donc sans ordre, avec des boules indiscernables, donc équiprobables.<br>${M(`\\text{Card}\\,\\Omega=${Ct(10, 3)}=${V.pompons}`, `Card Ω = C(10,3) = ${V.pompons}`)}.`, p: 0.25 },
+      { t: `J’ai compté les tirages de C, une rouge parmi 4 et deux boules parmi les 6 autres :<br>${M(`${Ct(4, 1)}\\times ${Ct(6, 2)}=4\\times 15=${V.c22}`, `C(4,1) × C(6,2) = 4 × 15 = ${V.c22}`)}.`, p: 0.25 },
+      { t: `J’ai conclu avec le quotient : ${M(`p(C)=\\dfrac{${V.c22}}{${V.pompons}}=\\dfrac{1}{2}`, `p(C) = ${V.c22}/${V.pompons} = 1/2`)}.`, p: 0.25 }],
+    note: "Compter avec ordre, en haut comme en bas, est juste aussi : 360/720. Le sujet compte 0,75 point pour cette question. Le partage ligne par ligne est le nôtre." } },
 { cle: "double", beat: 6, scene: "table", tag: "Sciences expérimentales, 2022 normale", sujet: "le même trio compté plusieurs fois", set: { ...T0, T: "copie", ti: "Une copie", su: "" },
   text: ["D : « Obtenir au moins deux boules rouges ».", `Cette copie choisit deux rouges parmi les quatre, puis une boule parmi les huit restantes : ${C(4, 2)} × ${C(8, 1)}.`, { t: "Que vaut-elle ?", fort: true }],
   pari: { reveal: [{ p: { dv: 4 }, d: 2400 }], apres: { tex: [[`p(D)=\\dfrac{${Ct(4, 2)}\\times ${Ct(6, 1)}+${Ct(4, 3)}}{120}`, "p(D) = (C(4,2) × C(6,1) + C(4,3))/120"], [`p(D)=\\dfrac{${V.d22a}+${V.d22b}}{120}=\\dfrac{1}{3}`, `p(D) = (${V.d22a} + ${V.d22b})/120 = 1/3`]], html: "Sépare les cas : exactement deux rouges, puis exactement trois." }, ...VF([

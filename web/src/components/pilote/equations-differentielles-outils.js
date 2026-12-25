@@ -131,6 +131,7 @@ export const FN = {
   cix0: (x) => CIX0.y0 * Math.exp(CIX0.a * (x - CIX0.x0)),
   rap: (c) => (x) => c * Math.exp(RAP.a * x) + RAP.palier,
   rc: (t) => RC_E * (1 - Math.exp(-t)),
+  bille: (t) => 1 - Math.exp(-t),                                      // bac PC 2012 : v_G en unités de B/A, t en unités de τ
   osc: (x) => OSC.A * Math.cos(OSC.om * x),
   osc9: (x) => OSC9.A * Math.cos(OSC9.om * x),
   osc16: (x) => OSC16.A * Math.cos(OSC16.om * x) + OSC16.B * Math.sin(OSC16.om * x),
@@ -161,6 +162,7 @@ export const FIG = {
   ayb2: { fen: () => ({ x0: -1.5, x1: 1.2, y0: -2, y1: 10 }) },
   cix0: { fen: () => ({ x0: 0, x1: 2.5, y0: 0, y1: 12 }) },
   rc: { fen: () => ({ x0: 0, x1: 5, y0: 0, y1: 7.5 }) },
+  bille: { fen: () => ({ x0: 0, x1: 4.9, y0: 0, y1: 1.19 }) },
   osc: { fen: () => ({ x0: 0, x1: 6.5, y0: -3, y1: 3 }) },
   osc9: { fen: () => ({ x0: 0, x1: 4.5, y0: -3, y1: 3 }) },
   osc16: { fen: () => ({ x0: 0, x1: 3.5, y0: -4.5, y1: 4.5 }) },

@@ -4,7 +4,7 @@
  * Leçon « Un nombre au hasard » : la variable aléatoire et la loi binomiale (maths, 2ᵉ Bac, toutes les filières), format v3.
  * Leçon 3 sur 4 des probabilités, après « Compter un tirage » et « Sachant que… ». Plan d'auteur : docs/refonte/specs/variable-aleatoire.md.
  * Les sujets cités, mot pour mot : docs/sujets/maths/{denombrement,probabilites-conditionnelles}.md (2018 et 2023 normales) et
- * docs/sujets/_incoming/maths-probabilites-espace-2010-2025.md (2017 et 2023 rattrapages, 2025 normale), relus sur le scan.
+ * docs/sujets/_incoming/maths-probabilites-espace-2010-2025.md (2017, 2022 et 2023 rattrapages, 2025 normale), relus sur le scan.
  *
  * Huit parties : un jeu (l'énigme) ; ce qu'il faut savoir ; un nombre par tirage (la figure-clé : les tirages se rangent en
  * colonnes) ; la moyenne à la longue ; l'écart ; répéter (la loi binomiale) ; le bac ; le bilan.
@@ -333,6 +333,20 @@ const STEPS = [
     [F([1, 12]), true, `Oui : 2 puis 2, soit 1/6 × 3/6. ${U2} a reçu un 2.`],
     [F([1, 15]), false, `Tu as fait 1/6 × 2/5. ${U2} a une boule de plus, et elle porte un 2.`, `Écris le contenu de ${U2} après avoir reçu un 2.`],
     [F([1, 18]), false, `Tu as fait 1/6 × 2/6. La boule reçue porte un 2 : ${U2} en a maintenant trois.`, `Écris le contenu de ${U2} après avoir reçu un 2.`]]) } },
+{ cle: "bac-redige", beat: 6, scene: "urne", tag: "Sciences expérimentales, 2022 rattrapage", sujet: "rédiger une loi de probabilité", set: { ...U0, u: "r22", ti: "L’urne du sujet", su: "On en tire trois, simultanément" }, d: 1,
+  text: ["Une question neuve, à rédiger seul : c’est l’exercice 4 du sujet."],
+  html: () => enonce("Une urne contient trois boules blanches, quatre boules rouges et cinq boules vertes, indiscernables au toucher.", "On tire au hasard et simultanément trois boules de l’urne.", `[…] 2) Soit la variable aléatoire ${X} qui associe à chaque tirage le nombre de boules vertes tirées`, `a) (1) Déterminer la loi de probabilité de ${X}`, "b) (0,5) Calculer la probabilité d’obtenir au moins deux boules vertes."),
+  etats: [{ p: { l: ["*p*(X=0) = 7/44 et *p*(X=1) = 21/44", "*p*(X=2) = 14/44 et *p*(X=3) = 2/44"], n: 2 } }],
+  redige: { sur: 1.5, p: { l: ["*p*(X=0) = 7/44 et *p*(X=1) = 21/44", "*p*(X=2) = 14/44 et *p*(X=3) = 2/44"], n: 2 },
+    consigne: "Prends une feuille. Rédige les deux questions, comme au bac. Ensuite, on compare.",
+    indices: ["Combien de vertes peut-on tirer ? Écris toutes les valeurs de X, puis compte les tirages possibles.", "Pour chaque valeur <i>k</i> : <i>k</i> boules parmi les vertes, et les autres parmi les boules qui ne sont pas vertes."],
+    lignes: [
+      { t: `J’ai écrit que X prend les valeurs 0, 1, 2 et 3. J’ai compté les tirages, tous équiprobables : ${M(`${C(12, 3)}=220`, "C(12,3) = 220")}.`, p: 0.25 },
+      { t: `J’ai calculé les quatre probabilités :<span style="display:block;padding-top:8px">${M(`p(X=0)=\\dfrac{${C(7, 3)}}{220}=\\dfrac{35}{220}`, "p(X=0) = C(7,3)/220 = 35/220")}</span><span style="display:block;padding-top:8px">${M(`p(X=1)=\\dfrac{5\\times ${C(7, 2)}}{220}=\\dfrac{105}{220}`, "p(X=1) = 5 × C(7,2)/220 = 105/220")}</span><span style="display:block;padding-top:8px">${M(`p(X=2)=\\dfrac{${C(5, 2)}\\times 7}{220}=\\dfrac{70}{220}`, "p(X=2) = C(5,2) × 7/220 = 70/220")}</span><span style="display:block;padding-top:8px">${M(`p(X=3)=\\dfrac{${C(5, 3)}}{220}=\\dfrac{10}{220}`, "p(X=3) = C(5,3)/220 = 10/220")}</span>`, p: 0.5 },
+      { t: "J’ai présenté la loi, dans un tableau ou en quatre égalités. (Contrôle : <span class=\"va-n\">35 + 105 + 70 + 10 = 220</span>.)", p: 0.25 },
+      { t: "J’ai traduit « au moins deux » par <span class='va-n'>X = 2</span> ou <span class='va-n'>X = 3</span>, et j’ai ajouté leurs probabilités.", p: 0.25 },
+      { t: `J’ai calculé :<br>${M("p(X\\geq 2)=\\dfrac{80}{220}=\\dfrac{4}{11}", "p(X≥2) = 80/220 = 4/11")}.`, p: 0.25 }],
+    note: "Les fractions simplifiées, 7/44, 21/44, 7/22 et 1/22, sont justes aussi. La question 1 du sujet donne déjà p(X = 1) : t’en servir est juste. Le sujet compte 1 point pour a et 0,5 point pour b. Le partage ligne par ligne est le nôtre." } },
 
 /* ===== 7. bilan ===== */
 { cle: "fin", beat: 7, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],

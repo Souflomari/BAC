@@ -3,7 +3,7 @@
 /**
  * Leçon « Propagation d'une onde lumineuse », V3 (plan : docs/refonte/specs/lumiere.md).
  *
- * Douze parties, 33 étapes, les mêmes dans les trois filières : l'énigme de la fente
+ * Douze parties, 34 étapes, les mêmes dans les trois filières : l'énigme de la fente
  * qu'on referme, ce qu'il faut savoir (tan θ ≈ θ), la lumière est une onde (diffraction, longueur d'onde plus courte, vide), la longueur d'onde de la
  * lumière (λ = c/ν, le spectre visible), l'éventail derrière la fente (θ = λ/a, l'écran qui recule, L = 2λD/a, la
  * manipulation de a), un obstacle (le fil), mesurer (le montage, la droite L = f(1/a), le rappel), un milieu transparent
@@ -19,7 +19,7 @@ import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./lumiere-autrement";
 import {
   fr, ent, sc, TN, TS, nm, mm, cm, outilsLum, C, SAV, ENIGME, ONDE, BLEU, LAMNU, SPECTRE, THETA, ECRAN, LFORM, GLISSE_A, CHEVEU, DROITE,
-  RAPPEL, INDICE, EAU, MILIEU, DISP, INDICE_NU, S21, S25, COPIE_Q1, LAM, largeur,
+  RAPPEL, INDICE, EAU, MILIEU, DISP, INDICE_NU, S21, S23, S25, COPIE_Q1, LAM, largeur,
 } from "./lumiere-outils";
 import { scenesA, DEF } from "./lumiere-scenes-a";
 import { scenesC } from "./lumiere-scenes-c";
@@ -429,7 +429,7 @@ return monterLecon(root, (ctx) => {
         { t: `*θ* = ${enT1} rad, puis ${enT2} rad.`, a: 0 },
         { t: `La lumière est une onde : derrière une fente de largeur *a*, elle s’ouvre d’un angle *θ* = *λ*/*a*. ${enR[0].toUpperCase()}${enR.slice(1)} fois plus fine, la fente donne un angle ${enR} fois plus grand.`, a: 0, fort: true }] },
 
-    /* ===== 10. Au bac (5 étapes) ===== */
+    /* ===== 10. Au bac (6 étapes) ===== */
     { cle: "bac", beat: 10, scene: "droite", set: { jeu: "bac21n", tit: "Sujet 2021 N, Ex. II", sub: `a = ${mmS(S21.a)} mm`, pente: 0 }, sujet: "L = (2λ/a)·D : la pente de L = f(D) vaut 2λ/a",
       text: ["Voici l’énoncé et les questions, cités tels quels."],
       html: () => copieS(
@@ -498,6 +498,24 @@ return monterLecon(root, (ctx) => {
           [`${s25F2} ${um}`, false, "Tu as gardé la célérité du vide. Dans le liquide, la lumière va moins vite.", "L’indice est *n* = *c*/*v* : isole *v*."],
         ]),
         apres: { html: `<p><i>v</i><sub>L</sub> = <i>c</i>/<i>n</i><sub>L</sub> = ${cS}·10<sup>8</sup>/${s25n} = ${s25v} ${um}.</p>` },
+      } },
+    { cle: "bac-redige", beat: 10, scene: "corde", set: B({ a: S23.a, lam: S23.lamJ, D: S23.D, ray: 1, Lc: 1, th: 0, note: 0, gl: S23.lamJ, ga: S23.a, gD: S23.D, gtxt: `jaune : *L*_{j} = ${cmS(S23.LJ)} cm`, Lnom: "*L*_{j}", tit: "Sujet 2023 R, Ex. 2", sub: `*λ*_{0j} = ${nmS(S23.lamJ)} nm · *D* = ${fr(S23.D, 1)} m` }), sujet: "rédiger : même fente, même distance, L proportionnelle à λ",
+      text: ["Bac PC 2023, session de rattrapage, exercice 2, question 3. Une question neuve, à rédiger sur ta feuille."],
+      html: () => copieS(
+        `Une source lumineuse émet, dans l’air, une radiation jaune, de longueur d’onde <span class="nw">${mat(`\\lambda_{0j} = ${TN(nm(S23.lamJ), 0)}\\ \\text{nm}`, `λ₀ⱼ = ${nmS(S23.lamJ)} nm`)},</span> vers une fente horizontale de largeur <span class="nw">${mat("a", "a")}.</span> On observe, sur un écran situé à la distance ${mat(`D = ${TN(S23.D, 1)}\\ \\text{m}`, `D = ${fr(S23.D, 1)} m`)} de la fente, des taches lumineuses réparties sur une ligne verticale. La tache centrale a la largeur ${mat(`L_j = ${TN(cm(S23.LJ), 1)}\\ \\text{cm}`, `L_j = ${cmS(S23.LJ)} cm`)} […].`,
+        `2. Sachant que l’écart angulaire ${mat("\\theta", "θ")} est petit pour prendre <span class="nw">${mat("\\tan\\theta \\approx \\theta", "tan θ ≈ θ")},</span> […]`,
+        `3. (${fr(S23.bareme, 2)} pt) Dans l’expérience de diffraction décrite précédemment, la source de radiation jaune est remplacée par une source de radiation rouge ayant une longueur d’onde <span class="nw">${mat("\\lambda_{0R}", "λ₀R")}.</span> Montrer que l’expression de ${mat("\\lambda_{0R}", "λ₀R")} s’écrit : ${mat("\\lambda_{0R} = \\dfrac{L_R.\\lambda_{0j}}{L_j}", "λ₀R = L_R.λ₀ⱼ/L_j")} avec ${mat("L_R", "L_R")} la largeur de la tache centrale obtenue dans ce cas. Calculer ${mat("\\lambda_{0R}", "λ₀R")} sachant que <span class="nw">${mat(`L_R = ${TN(cm(S23.LR), 1)}\\ \\text{cm}`, `L_R = ${cmS(S23.LR)} cm`)}.</span>`,
+      ),
+      redige: {
+        sur: S23.bareme, p: { lam: S23.lamR, fant: 1, Lnom: "*L*_{R}", sub: `*λ*_{0R} ≈ ${nmS(S23.lamR)} nm · *D* = ${fr(S23.D, 1)} m` }, consigne: "Prends une feuille. Écris la démonstration d’abord, puis la valeur avec son unité. Ensuite, on compare.",
+        indices: ["Le montage est le même pour les deux radiations. Cherche ce qui change et ce qui ne change pas.", "Écris la largeur de la tache centrale deux fois, pour le jaune et pour le rouge, puis fais le rapport."],
+        lignes: [
+          { t: ix("J’ai écrit la largeur de la tache pour le jaune : <span class=\"nw\">*L*_{j} = 2*λ*_{0j}*D*/*a*</span>."), p: 0.125 },
+          { t: ix("J’ai écrit la même relation pour le rouge, avec les mêmes *a* et *D* : <span class=\"nw\">*L*_{R} = 2*λ*_{0R}*D*/*a*</span>."), p: 0.125 },
+          { t: ix("J’ai fait le rapport : <span class=\"nw\">*L*_{R}/*L*_{j} = *λ*_{0R}/*λ*_{0j}</span>, d’où l’expression du sujet."), p: 0.25 },
+          { t: ix(`J’ai la valeur avec son unité : <span class="nw">*λ*_{0R} = ${cmS(S23.LR)} × ${nmS(S23.lamJ)}/${cmS(S23.LJ)}</span> ≈ <span class="nw">${nmS(S23.lamR)} nm</span>.`), p: 0.25 },
+        ],
+        note: ix(`Isoler <span class="nw">2*D*/*a*</span> dans la première relation, puis remplacer dans la seconde, est juste aussi. Le sujet compte ${fr(S23.bareme, 2)} point ; le partage ligne par ligne est le nôtre.`),
       } },
 
     /* ===== 11. Bilan (4 étapes) ===== */

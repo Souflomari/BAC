@@ -1,7 +1,7 @@
 # `arithmetique` — Arithmétique (congruences, Bézout, petit théorème de Fermat)
 
-> Annales examen national, Mathématiques 2ème Bac. Transcriptions **non
-> vérifiées** — voir `README.md` §3. Provenance sur chaque entrée.
+> Annales examen national, Mathématiques 2ème Bac. Chaque entrée porte son
+> propre statut de vérification (`Statut:`) et sa provenance ; voir `README.md` §3.
 > Chapitre **spécifique à la filière Sciences Mathématiques (SM)** — absent de
 > l'épreuve Sciences Expérimentales (SVT / Sc. Physiques).
 
@@ -255,3 +255,26 @@ Soit $p$ un nombre premier tel que : $p = 3+4k$ $(k\in\mathbb{N}^*)$
 3. (0,5) Résoudre dans $\mathbb{Z}$ l'équation : $x^{62} \equiv 1\ [67]$
 
 ---
+
+---
+
+## 2012 — session normale — Exercice 3
+Source: https://www.alloschool.com/element/57933
+Statut: lu une fois — 2026-12-25, sur l'image de la page 3 du PDF (texte et barème). Seconde lecture indépendante à faire avant une entrée en banque. La question 1 est utilisée par la leçon `arithmetique-bezout` (`bac-redige`).
+
+- Filière / épreuve : Sciences Mathématiques (A) et (B), « الترجمة الفرنسية » (traduction française, en-tête du ministère et du centre national) — Mathématiques, 4 h, coef 9
+- Code sujet : NS25 · Barème de l'exercice : 3 points
+- Page du PDF : 3 (sur 4). Page 1 : « L'USAGE DES CALCULATRICES NON PROGRAMMABLES EST AUTORISE »
+
+> **Note de lecture** : les signes $\mathbb{Z}$ et $\mathbb{N}$ sont des cases vides dans le PDF (police absente) ; restitués d'après le sens. « tel que » sans accord est dans le texte.
+
+**Arithmétique (équation $ax+by=c$ avec un PGCD différent de 1 ; puissances modulo 5 et 10).**
+
+1. On considère dans $\mathbb{Z}^2$ l'équation $(E)$ : $143x - 195y = 52$
+   a) (0,5) Déterminer le plus grand commun diviseur de 143 et 195 , puis en déduire que l'équation $(E)$ admet des solutions dans $\mathbb{Z}^2$
+   b) (0,75) Sachant que $(-1,-1)$ est une solution particulière de l'équation $(E)$ , résoudre dans $\mathbb{Z}^2$ l'équation $(E)$ en précisant les étapes de la résolution.
+2. (0,5) Soit $n$ un entier naturel non nul premier avec 5. Montrer que pour tout $k$ de $\mathbb{N}$ on a : $n^{4k} \equiv 1\ [5]$
+3. Soient $x$ et $y$ deux entiers naturels non nuls tel que $x \equiv y\ [4]$
+   a) (0,5) Montrer que pour tout $n$ de $\mathbb{N}^*$, on a : $n^x \equiv n^y\ [5]$
+   b) (0,5) En déduire que pour tout $n$ de $\mathbb{N}^*$ , on a : $n^x \equiv n^y\ [10]$
+4. (0,25) Soient $x$ et $y$ deux entiers naturels tel que $(x,y)$ est solution de l'équation $(E)$. Montrer que pour tout $n$ de $\mathbb{N}^*$ , les deux nombres $n^x$ et $n^y$ ont le même chiffre des unités dans l'écriture dans le système décimal.

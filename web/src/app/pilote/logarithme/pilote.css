@@ -355,8 +355,10 @@ html[data-lecon-reprise] .pilote[aria-busy] :is(.kicker, .body) { visibility: hi
   .pilote .pilote-titre h1 { font-size: 1.0625rem; line-height: 1.2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pilote .pilote-matiere, .pilote .pilote-filieres { display: none; }
   /* les parties : un fil sous la barre ; il ne fait que 3 px, la zone à toucher en fait 24 */
-  .pilote .beats { position: absolute; left: 12px; right: 12px; bottom: -12px; z-index: 1; gap: 4px; }
-  .pilote .beat { min-width: 24px; flex: var(--n) 1 0; padding: 10px 0 11px; }
+  /* Le fil tient toujours dans l'écran : à partir de douze parties, il élargissait la page, et le téléphone rapetissait tout.
+     L'écart se dessine dans la zone à toucher ; il l'emporte sur l'écart que des leçons règlent pour grand écran. */
+  .pilote .beats { position: absolute; left: 10px; right: 10px; bottom: -12px; z-index: 1; gap: 0 !important; }
+  .pilote .beat { min-width: 0; flex: var(--n) 1 24px; padding: 10px 2px 11px; }
   .pilote .beat span { display: none; }
   .pilote .pilote-menu { display: block; }
   .pilote .pilote-menu-bouton { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; color: var(--color-text-primary); }

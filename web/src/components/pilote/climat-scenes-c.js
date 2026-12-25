@@ -88,14 +88,14 @@ export function scenesC(ctx, O, { FIN, COPIE, PAIRES, CARTES }) {
   /* ============================== table ============================== */
   const NC = 4, NR = 8, NL = 3;
   scene("table", {
-    p: { T: "rizieres", hr: [], hl: 0 },
+    p: { T: "rizieres", hr: [], hl: 0, nu: 0 },
     build(g) {
       this.Tt = titre(g);
       this.L = Array.from({ length: NR + 1 }, () => { const gg = E("g", {}, g); return { gg, r: E("rect", { x: 30, width: 940, class: "cell" }, gg), h: E("rect", { x: 30, width: 940, class: "cl-hl" }, gg), cs: Array.from({ length: NC }, () => Array.from({ length: NL }, () => fx(gg, 0, 0, "", "cl-p s-ink", "middle"))) }; });
     },
     render() {
       const p = this.p, T = TABLES[p.T]; if (!T) return;
-      this.Tt.set(T.ti, T.su);
+      this.Tt.set(p.nu ? "" : T.ti, p.nu ? "" : T.su);   // `nu` : le cadre serré de la réponse écrite couperait le titre en deux
       const nc = T.cols.length, n = T.rows.length + 1, H = Math.min(112, 590 / n), y0 = 108 + Math.max(0, (590 - H * n) / 2 - 30);
       const long = Math.max(...T.rows.map((r) => r.l.length)), wl = clamp(long * 16.5 + 36, 120, 330), w = (940 - wl) / (nc - 1);
       this.L.forEach((R, i) => {

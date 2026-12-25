@@ -67,7 +67,7 @@ La réponse ne se lit nulle part avant sa question. Les titres sont donc neutres
 | Titre au catalogue (`pilotes.ts`), au plan du site, dans les métadonnées | « Hérédité liée au sexe et codominance » |
 | `filieres` | « SVT · PC · SM-A » |
 | `pourquoi` (4 lignes) | « **Un compte de mouches qui surprend.** Tu paries sur le résultat, puis tu cherches la raison. » · « **Une hypothèse à l'épreuve.** Elle doit prédire un croisement que tu n'as pas encore vu. » · « **Des veaux inattendus.** Une deuxième surprise, et une écriture nouvelle. » · « **La rigueur du bac.** Deux exercices réels, des filières SVT et SM-A, avec le barème des corrigés. » |
-| Sous l'exemple du bac | « Les deux exemples viennent des filières SVT et SM-A. Nous n'avons trouvé aucun sujet de PC sur ces cas ; la capacité est la même. » |
+| Sous l'exemple du bac | « Les deux exemples viennent des filières SVT et SM-A ; la réponse à rédiger, à la fin, vient de la filière PC. La capacité est la même. » |
 
 `BEATS` : 0 « Les mouches de Morgan » (1 à 8) · 1 « Le croisement inverse » (9 à 11) · 2 « Pause » (12) · 3 « Les bovins »
 (13 à 16) · 4 « Un cas construit » (17, 18) · 5 « Au bac : un exemple » (19 à 24) · 6 « Au bac : à toi » (25 à 27) ·

@@ -6,7 +6,7 @@
  * Plan d'auteur : docs/refonte/specs/transmission-caracteres.md (le §9, décisions du relecteur, prime
  * sur le reste) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Dix parties, 53 étapes : l'énigme de Mendel, ce qu'il faut savoir, un caractère (dominance, échiquier),
+ * Dix parties, 54 étapes : l'énigme de Mendel, ce qu'il faut savoir, un caractère (dominance, échiquier),
  * le test-cross, un rapport inattendu (gène létal), deux gènes sur deux paires (l'énigme se résout là), deux
  * gènes sur une paire (parentaux et recombinés), la distance et la carte, deux exercices du bac, le bilan.
  * Couverte en partie : la capacité 3.2.1 / 2.4.1 (le gène non lié au sexe) ; l'hérédité liée au sexe et
@@ -420,6 +420,19 @@ const STEPS = [
     [TXT_BV_BON, true, "Oui : douze cases de vivants, donc 6/12, 3/12, 2/12 et 1/12."],
     [TXT_BV_16, false, "Tu as oublié le gène létal. Les quatre cases D//D sont barrées : on compte sur 12 cases.", "Combien de cases restent quand on retire les cases barrées ?"],
     [TXT_BV_SANS, false, "Tu as barré les cases sans recompter. Il reste 12 cases : 6/12, pas 6/16.", "Sur combien de cases compte-t-on les vivants ?"]]) } },
+{ cle: "bac-redige", beat: 8, scene: "bac", set: { doc: 0, e1: 0, ex2: 0, ov: 1, ovr: 0 }, sujet: "montrer que deux gènes sont liés",
+  text: [`${REF.svt20n} : des ovins. On a trouvé (question 1) que « oreilles dressées » (D) et « museau clair » (S) sont dominants ; d et s sont récessifs.`,
+    "Question 2 : « Montrer que les deux gènes étudiés sont liés et déduire les génotypes des parents dans le 3ème croisement. (1pt) »",
+    { t: "À toi de rédiger : la preuve avec des nombres, puis les deux génotypes.", fort: true }],
+  redige: { sur: 1, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
+    indices: ["Range les quatre phénotypes en deux groupes : ceux des parents, et les nouveaux.", "Compare les pourcentages à ce que donneraient deux gènes indépendants : quatre fois 25 %."],
+    lignes: [
+      { t: "J’ai écrit que les phénotypes parentaux sont bien plus nombreux que les recombinés : 83\u00a0% contre 17\u00a0%.", p: 0.25 },
+      { t: "J’en ai conclu que les deux gènes sont liés.", p: 0.25 },
+      { t: `J’ai écrit le génotype des brebis : ${GF(["D", "S"], ["d", "s"])}.`, p: 0.25 },
+      { t: `J’ai écrit le génotype des moutons : ${GF(["d", "s"], ["d", "s"])}.`, p: 0.25 }],
+    note: "Le corrigé donne 0,5 pour la preuve et la conclusion ensemble : ce partage en deux est le nôtre. « La troisième loi de Mendel n’est pas vérifiée » compte aussi comme justification.",
+    p: { ovr: 1 } } },
 
 /* ===== 9. bilan ===== */
 
