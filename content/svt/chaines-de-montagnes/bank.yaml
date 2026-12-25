@@ -134,6 +134,7 @@ entries:
         (4, d) (4x0,5pt) » : chaque couple est servi avec sa question. Schéma du IV redessiné.
     questions:
       - id: I-a
+        revoir: pilote/geologie-chaines
         points: 0.5
         stem: |-
           **I. Définissez :** **(1 pt)**
@@ -172,6 +173,7 @@ entries:
 
           **L'oubli fréquent :** le mot « anatexie », ou « fusion partielle ». Sans lui, ta définition décrit la roche mais ne dit pas d'où elle vient.
       - id: II-1
+        revoir: pilote/geologie-chaines
         points: 0.5
         stem: |-
           **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule proposition correcte. **Recopiez** sur votre feuille de rédaction les couples (1, …) ; (2, …) ; (3, …) ; (4, …), et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
@@ -300,6 +302,7 @@ entries:
 
           **Pour ne pas échanger gabbro et basalte :** le basalte sort, il est microlitique ; le gabbro reste au fond, il est grenu.
       - id: IV
+        revoir: pilote/geologie-chaines
         stem: |-
           **IV.** Le document ci-contre représente un schéma d'une déformation tectonique accompagnant la formation des chaînes de montagnes.
 
@@ -419,6 +422,7 @@ entries:
 
           **Pour aller vite :** dans cette série, le gneiss est en **dernier**. Une seule proposition finit par lui.
       - id: II-3
+        revoir: pilote/geologie-chaines
         points: 0.5
         stem: |-
           **3. La faille inverse est une structure caractérisée par :**
@@ -501,6 +505,7 @@ entries:
 
           **Le piège :** mettre e aux granitoïdes. Le granite n'est pas folié : ses cristaux sont dans tous les sens.
       - id: IV
+        revoir: pilote/geologie-chaines
         stem: |-
           **IV.** Le document ci-contre représente un schéma simplifié d'un complexe ophiolitique. **Recopiez** sur votre feuille de production les numéros des différentes structures et **attribuez** à chacune d'elles le nom qui convient. **(1pt)**
 
@@ -546,6 +551,7 @@ entries:
         résultante ».
     questions:
       - id: I-1
+        revoir: pilote/geologie-chaines
         stem: |-
           **I. Définissez** les notions suivantes :
 
@@ -565,6 +571,7 @@ entries:
 
           **Le piège :** écrire seulement « une cassure des roches ». Une faille normale en est une aussi, mais elle **étire** le terrain. C'est le mot « raccourcissement » qui fait la différence.
       - id: I-2
+        revoir: pilote/geologie-chaines
         stem: |-
           **2.** Chaîne de collision. **(0.5 pt)**
         corrige_officiel: |-
@@ -579,8 +586,8 @@ entries:
 
           **L'oubli fréquent :** la fermeture de l'océan. Sans elle, ta phrase ne dit pas pourquoi les deux continents se touchent.
       - id: II-1
+        revoir: pilote/geologie-chaines
         points: 0.5
-        revoir: svt/theorie-tectonique-plaques
         stem: |-
           **II.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte.
 
@@ -635,6 +642,7 @@ entries:
 
           **Le piège :** la réponse a. C'est bien la plaque plongeante qui apporte l'eau, mais ce n'est pas elle qui fond : elle est trop froide.
       - id: II-3
+        revoir: pilote/geologie-chaines
         points: 0.5
         stem: |-
           **3. L'ophiolite est un complexe rocheux constitué par les roches suivantes :**
@@ -680,6 +688,7 @@ entries:
 
           **Le piège :** penser que tout est chaud dans une zone de subduction, à cause des volcans. La plaque plongeante, elle, reste froide longtemps.
       - id: III-a
+        revoir: pilote/geologie-chaines
         points: 0.25
         stem: |-
           **III. Recopiez,** sur votre feuille de rédaction, la lettre qui correspond à chaque suggestion, et **écrivez** devant chacune d'elles « **vrai** » ou « **faux** » : **(1 pt)**
@@ -700,6 +709,7 @@ entries:
         reasoning: |-
           **Vrai.** Les séismes suivent la plaque qui plonge. Près de la fosse, leurs foyers sont peu profonds. Plus on avance sous la plaque chevauchante, plus ils sont profonds. Reliés, ils dessinent un plan incliné : le **plan de Bénioff**.
       - id: III-c
+        revoir: pilote/geologie-chaines
         points: 0.25
         stem: |-
           **c** — La chaîne d'obduction résulte de l'enfouissement d'une plaque océanique sous une plaque continentale.
@@ -713,8 +723,8 @@ entries:
 
           **Pour t'en souvenir :** « sub » veut dire **sous**, comme dans « submerger ».
       - id: III-d
+        revoir: pilote/geologie-chaines
         points: 0.25
-        revoir: svt/granitisation-deformation
         stem: |-
           **d** — Un pli-faille résulte d'une faille suivie d'un pli.
         corrige_officiel: |-
@@ -727,6 +737,7 @@ entries:
 
           Un pli-faille est donc un pli **suivi** d'une faille. Le nom donne l'ordre : pli, puis faille.
       - id: IV
+        revoir: pilote/geologie-chaines
         stem: |-
           **IV. Recopiez** les couples (1, ….) ; (2, ….) ; (3, ….) ; (4, ….) et **adressez** à chaque numéro du groupe 1, la lettre correspondante du groupe 2. **(1 pt)**
 
@@ -778,6 +789,7 @@ entries:
       [[figure:2017-r-x4-document-1]]
     questions:
       - id: "1"
+        revoir: pilote/geologie-chaines
         stem: |-
           1\. A partir de l'exploitation des données du document 1, **décrivez** la répartition des nappes ophiolitiques de l'Est vers l'Ouest, et **déduisez**, en **justifiant** votre réponse, la nature des contraintes tectoniques qui ont affectées cette région. (0,75 pts)
         corrige_officiel: |-
@@ -807,6 +819,7 @@ entries:
 
           **L'oubli fréquent :** la justification. « Compression » seul ne suffit pas : cite les failles inverses, les plis et les nappes.
       - id: "2"
+        revoir: pilote/geologie-chaines
         points: 1
         stem: |-
           Le document 2 représente une Coupe verticale schématique d'une lithosphère océanique de référence (figure a) et une Coupe verticale schématique de la nappe ophiolitiques de la région de Poya (figure b).
@@ -887,6 +900,7 @@ entries:
 
           **Le piège :** répondre « obduction ». Elle amène la roche **en haut**. Pour fabriquer du grenat et de la jadéite, il a d'abord fallu aller **en bas**.
       - id: "4"
+        revoir: pilote/geologie-chaines
         stem: |-
           4\. **En vous basant** sur les données précédentes, **proposez** une succession des étapes essentielles de la formation de la chaine de montagne de la Nouvelle calédonie. (0,5 pt)
         corrige_officiel: |-
@@ -962,8 +976,8 @@ entries:
 
           **Le piège :** donner deux phrases sur le même critère. Cela ne fait qu'une différence.
       - id: I-b
+        revoir: pilote/geologie-chaines
         points: 0.5
-        revoir: svt/theorie-tectonique-plaques
         stem: |-
           **b-** La lithosphère océanique et la lithosphère continentale.
         corrige_officiel: |-
@@ -1083,6 +1097,7 @@ entries:
 
           **Le piège :** le basalte ou le gabbro. Ils forment la croûte océanique qui plonge. Elle apporte l'eau, mais ce n'est pas elle qui fond.
       - id: III-a
+        revoir: pilote/geologie-chaines
         points: 0.25
         stem: |-
           **III- Recopiez** sur votre feuille de rédaction la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre “ **Vrai** ” ou “**Faux**”**. (1 pt)**
@@ -1133,6 +1148,7 @@ entries:
           - **thermique** : la température domine (autour d'un granite intrusif) ;
           - **thermodynamique** : les deux augmentent (collision).
       - id: IV
+        revoir: pilote/geologie-chaines
         stem: |-
           **IV-** Le document ci-contre représente un schéma simplifié d'une structure tectonique caractérisant certaines chaines de montagnes. Sur votre feuille de rédaction, **donnez** le nom de cette structure et les noms des éléments numérotés 1, 2 et 3. **(1 pt)**
 
@@ -1231,6 +1247,7 @@ entries:
 
           **Le piège :** la réponse a. C'est le métamorphisme de la **collision** : là, les roches ont le temps de chauffer.
       - id: I-3
+        revoir: pilote/geologie-chaines
         points: 0.5
         stem: |-
           **3- La formation des chaînes d'obduction est le résultat:**
@@ -1276,8 +1293,8 @@ entries:
 
           **Le piège :** la réponse d, parce que le début est juste. Lis chaque phrase jusqu'au **dernier mot**.
       - id: II-a
+        revoir: pilote/geologie-chaines
         points: 0.5
-        revoir: svt/granitisation-deformation
         stem: |-
           **II. a. Citez** deux types de déformations tectoniques caractéristiques des zones de convergence entre les plaques. (0, 5pt)
         corrige_officiel: |-
@@ -1327,6 +1344,7 @@ entries:
 
           **Pour t'en souvenir :** une auréole est petite et fait le tour de quelque chose. Elle ne peut pas être régionale.
       - id: III-b
+        revoir: pilote/geologie-chaines
         points: 0.25
         stem: |-
           **b** — Les nappes de charriage résultent d'un déplacement de formations rocheuses sur de longues distances, sous l'effet de forces compressives.
@@ -1335,8 +1353,8 @@ entries:
         reasoning: |-
           **Vrai.** Des forces **compressives**, ce sont des forces qui serrent. Un grand paquet de roches casse, monte sur ses voisines, et glisse sur des kilomètres. On l'appelle une **nappe de charriage** : « charrier » veut dire « transporter ».
       - id: III-c
+        revoir: pilote/geologie-chaines
         points: 0.25
-        revoir: svt/granitisation-deformation
         stem: |-
           **c** — Les plis et les failles inverses sont des déformations tectoniques caractéristiques des zones d'affrontement entre les plaques lithosphériques.
         corrige_officiel: |-
@@ -1404,6 +1422,7 @@ entries:
       **Donnée 1 :** Le Chenaillet est une montagne de 2 634 m d'altitude, il fait partie des Alpes qui est une chaîne de collision. Au niveau de cette montagne affleurent des roches de la lithosphère océanique (basaltes en coussin, gabbros et péridotites) formant un complexe ophiolitique.
     questions:
       - id: "1"
+        revoir: pilote/geologie-chaines
         points: 0.5
         stem: |-
           **1- En se basant** sur la donnée 1, **formuler** un problème scientifique lié à la mise en place de ce complexe rocheux. **(0.5 pt)**
@@ -1422,6 +1441,7 @@ entries:
 
           **Le piège :** donner déjà la réponse (« elles sont là à cause de l'obduction »). C'est une hypothèse, pas un problème.
       - id: "2"
+        revoir: pilote/geologie-chaines
         points: 1.25
         stem: |-
           Pour répondre au problème posé, deux hypothèses ont été formulées :
@@ -1604,7 +1624,7 @@ entries:
       La chaine du Petit Caucase, située principalement en Arménie, se caractérise par la présence d'un complexe ophiolitique réparti sur plus de 1000 km, témoignant de mouvements lithosphériques importants datant d'environ 90 millions d'années. Afin d'étudier la formation de cette chaine de montagne et sa relation avec la tectonique des plaques, on propose les données suivantes :
     questions:
       - id: "1"
-        revoir: svt/chaines-de-montagnes
+        revoir: pilote/geologie-chaines
         stem: |-
           **Donnée 1** : le document 1 présente une carte géologique simplifiée de la région du Petit Caucase (figure a) et une coupe géologique réalisée dans la même région selon le segment AB (figure b).
 
@@ -1706,7 +1726,7 @@ entries:
 
           **Le piège :** lire l'axe de gauche à l'envers. R₃ est **plus bas** que R₂ sur le dessin : sa pression est donc plus **forte**.
       - id: "4"
-        revoir: svt/chaines-de-montagnes
+        revoir: pilote/geologie-chaines
         stem: |-
           Le document 4 présente les différentes étapes de la formation de la chaine de montagnes du Petit Caucase.
 
@@ -1925,6 +1945,7 @@ entries:
       **Document 1**
     questions:
       - id: "1"
+        revoir: pilote/geologie-chaines
         points: 0.5
         stem: |-
           **1.** A partir des données du document 1, **dégager** les indices tectoniques de cette collision et **donner** leur signification. **(0.5 pt)**

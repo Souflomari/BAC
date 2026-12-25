@@ -56,6 +56,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   "plans-spheres": () => import("./plans-spheres.js"),
   "produit-vectoriel": () => import("./produit-vectoriel.js"),
   climat: () => import("./climat.js"),
+  "geologie-chaines": () => import("./geologie-chaines.js"),
   "mouvement-plan": () => import("./mouvement-plan.js"),
   "particule-chargee": () => import("./particule-chargee.js"),
   "oscillateur-elastique": () => import("./oscillateur-elastique.js"),

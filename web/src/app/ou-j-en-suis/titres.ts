@@ -48,6 +48,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "plans-spheres": "Plans et sphères",
   "produit-vectoriel": "Le produit vectoriel",
   climat: "L’air, le climat et l’énergie nucléaire",
+  "geologie-chaines": "Chaînes de montagnes et déformations",
   "mouvement-plan": "Mouvement plan : le projectile",
   "particule-chargee": "La particule chargée dans un champ uniforme",
   "oscillateur-elastique": "L’oscillateur élastique",
