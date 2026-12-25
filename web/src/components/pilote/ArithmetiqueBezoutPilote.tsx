@@ -23,10 +23,10 @@ export function ArithmetiqueBezoutPilote({ premiere }: { premiere?: PremiereEtap
       pourquoi={
         <>
           <li>
-            <b>Une astuce à expliquer.</b> Elle reconnaît les multiples de 19 : tu trouves celle de 23.
+            <b>Une astuce à expliquer.</b> Elle reconnaît les multiples de 19 : tu trouves celle de 23.
           </li>
           <li>
-            <b>Une droite, des sauts.</b> Le reste, le PGCD, les solutions : tout s’y lit.
+            <b>Une droite, des sauts.</b> Le reste, le PGCD, les solutions : tout s’y lit.
           </li>
           <li>
             <b>Tu calcules toi-même.</b> Douze réponses à taper, comme au bac.
