@@ -1,0 +1,48 @@
+/* L'énigme de l'accueil : l'image change avec la réponse choisie, sans attendre JavaScript (sélecteurs « ~ », pas de
+   `:has()` : iOS 15). Couleurs : les jetons seulement. */
+.enigme { display: grid; grid-template-areas: "scene" "texte" "choix" "retour"; }
+.enigme-texte { grid-area: texte; }
+.enigme-choix { grid-area: choix; }
+.enigme-retours { grid-area: retour; }
+.enigme-scene { grid-area: scene; }
+.enigme-radio { grid-area: choix; width: 1px; height: 1px; margin: 0; opacity: 0; align-self: center; justify-self: start; }
+
+.enigme-option { transition: background-color var(--duration-micro) var(--ease-out), border-color var(--duration-micro) var(--ease-out); }
+.enigme-option:hover { border-color: var(--color-text-primary); }
+.enigme-rond { border: 2px solid var(--color-border-field); }
+#enigme-couches:checked ~ .enigme-choix [for="enigme-couches"],
+#enigme-carbone:checked ~ .enigme-choix [for="enigme-carbone"],
+#enigme-pierres:checked ~ .enigme-choix [for="enigme-pierres"] { border-color: var(--color-text-primary); background: var(--color-surface-container-low); }
+#enigme-couches:checked ~ .enigme-choix [for="enigme-couches"] .enigme-rond,
+#enigme-carbone:checked ~ .enigme-choix [for="enigme-carbone"] .enigme-rond,
+#enigme-pierres:checked ~ .enigme-choix [for="enigme-pierres"] .enigme-rond { border: 5px solid var(--color-signal); }
+#enigme-couches:focus-visible ~ .enigme-choix [for="enigme-couches"],
+#enigme-carbone:focus-visible ~ .enigme-choix [for="enigme-carbone"],
+#enigme-pierres:focus-visible ~ .enigme-choix [for="enigme-pierres"] { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+.enigme-retour, .enigme-suite { display: none; }
+#enigme-couches:checked ~ .enigme-retours [data-de="couches"],
+#enigme-carbone:checked ~ .enigme-retours [data-de="carbone"],
+#enigme-pierres:checked ~ .enigme-retours [data-de="pierres"],
+.enigme-radio:checked ~ .enigme-retours .enigme-suite { display: block; }
+
+.enigme-scene svg { display: block; width: 100%; height: 100%; }
+.enigme-scene [data-vue] { opacity: 0; transition: opacity 360ms var(--ease-out); }
+.enigme-scene [data-vue="depart"] { opacity: 1; }
+.enigme-radio:checked ~ .enigme-scene [data-vue="depart"] { opacity: 0; }
+#enigme-couches:checked ~ .enigme-scene [data-vue="couches"],
+#enigme-carbone:checked ~ .enigme-scene [data-vue="carbone"],
+#enigme-pierres:checked ~ .enigme-scene [data-vue="pierres"] { opacity: 1; }
+
+/* le carbone 14 d'un os disparaît : les points s'éteignent un à un, puis l'image s'arrête */
+#enigme-carbone:checked ~ .enigme-scene .enigme-part { animation: enigme-part 500ms var(--ease-out) both; }
+@keyframes enigme-part { from { fill-opacity: 1; } to { fill-opacity: 0; } }
+.enigme-part { fill-opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .enigme-scene [data-vue] { transition: none; }
+  #enigme-carbone:checked ~ .enigme-scene .enigme-part { animation: none; }
+}
+
+@media (min-width: 840px) {
+  .enigme { grid-template: "scene texte" auto "scene choix" auto "scene retour" 1fr / minmax(0, 7fr) minmax(0, 5fr); column-gap: 3rem; }
+}

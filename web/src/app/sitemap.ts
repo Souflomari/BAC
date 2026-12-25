@@ -17,6 +17,7 @@ const PILOTES = ["logarithme", "radioactivite", "expression-genetique", "exponen
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "/",
+    "/matieres",
     "/commencer",
     "/examens",
     "/confidentialite",

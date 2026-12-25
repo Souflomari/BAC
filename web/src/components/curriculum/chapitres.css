@@ -1,0 +1,20 @@
+/* Les chapitres d'une matière : numérotés par un compteur (une ligne cachée ne compte pas), et resserrés à la filière
+   choisie avant même que React prenne la main. `~=` lit la liste « pc svt » mot par mot ; une liste vide ne convient à aucune. */
+.compte-chapitres { counter-reset: chapitre; }
+.compte-chapitres .chapitre { counter-increment: chapitre; }
+.chapitre-numero::before { content: counter(chapitre, decimal-leading-zero); }
+
+html[data-filiere="sm-a"] [data-filieres]:not([data-filieres~="sm-a"]),
+html[data-filiere="sm-b"] [data-filieres]:not([data-filieres~="sm-b"]),
+html[data-filiere="pc"] [data-filieres]:not([data-filieres~="pc"]),
+html[data-filiere="svt"] [data-filieres]:not([data-filieres~="svt"]) { display: none; }
+
+/* Un compte qui dépend de la filière ne s'affiche qu'une fois juste : sa place est tenue, il apparaît avec React. */
+html[data-filiere] .compte-a-verifier { visibility: hidden; }
+
+/* La filière active se lit sur <html> : le bon bouton est marqué dès la première peinture. */
+html:not([data-filiere]) [data-choix-filiere="toutes"],
+html[data-filiere="sm-a"] [data-choix-filiere="sm-a"],
+html[data-filiere="sm-b"] [data-choix-filiere="sm-b"],
+html[data-filiere="pc"] [data-choix-filiere="pc"],
+html[data-filiere="svt"] [data-choix-filiere="svt"] { background: var(--color-accent); color: var(--color-text-on-accent); }

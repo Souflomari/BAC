@@ -10,10 +10,11 @@ export const jourMaroc = (ms: number) => Math.floor((ms + 3_600_000) / 86_400_00
 
 type Brut = Record<string, unknown>;
 
-/** Y a-t-il au moins une réponse donnée avant aujourd'hui ? Sinon il n'y a rien à revoir, et rien à charger. */
+/** Y a-t-il au moins une réponse donnée avant aujourd'hui ? Sinon il n'y a rien à revoir, et rien à charger.
+ *  Écrite sans aucune référence extérieure : l'accueil l'exécute aussi avant la première peinture (`accueil-avant-peinture.ts`). */
 export function aDejaRepondu(journal: Brut[], maintenant: number): boolean {
-  const auj = jourMaroc(maintenant);
-  return journal.some((e) => REPONSES.has(String(e?.type)) && typeof e.t === "string" && jourMaroc(Date.parse(e.t)) < auj);
+  const jour = (ms: number) => Math.floor((ms + 3600000) / 86400000);
+  return journal.some((e) => /^(lecon|exo|revision)_reponse$/.test(String(e && e.type)) && jour(Date.parse(String(e.t))) < jour(maintenant));
 }
 
 /** La révision du jour, avec les catalogues des seules leçons où l'élève a répondu. */
