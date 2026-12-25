@@ -130,7 +130,7 @@ export const B12 = (() => {
 /* ---------- PC 2015 R, chimie, 2-3 ---------- */
 export const B15 = (() => {
   const V = 28.6, rho = 1.05, M = 60, nB = 0.5, mP = 43.4, MP = 130;
-  const nA = (rho * V) / M, x = mP / MP;
+  const nA = Math.round((100 * rho * V) / M) / 100, x = mP / MP; // 0,50 mol, l’arrondi écrit dans le corrigé
   return { V, rho, M, nB, mP, MP, nA, x, acide: nA - x, alcool: nB - x, r: (100 * x) / Math.min(nA, nB) };
 })();
 

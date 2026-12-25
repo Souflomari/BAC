@@ -176,7 +176,7 @@ const CTL = {
       const sc = scenes.courbe, sl = $('#sl-b'), out = $('#so-b'), nt = $('#bfb');
       const maj = (v) => {
         S.bx = +v; const r = R_CURSEUR(S.bx);
-        if (r > 90) S.bxOk = true;
+        if (r >= 90) S.bxOk = true;
         out.textContent = `${fr(S.bx, 1)} mol`;
         sc.p.bx = st.base.bx = st.pre.bx = S.bx; sc.render();
         nt.innerHTML = `Rendement : <b>${r} %</b>.${S.bxOk ? ' Il s’approche de 100 % sans l’atteindre : il reste toujours un peu d’acide.' : ''}`;
@@ -370,8 +370,8 @@ const STEPS = [
     apres: { html: `<p class="small">Le palier passe à ${fr(X_EXCES, 2)} mol : c’est le même état que celui qu’on atteint après avoir ajouté l’alcool à l’équilibre.</p>` } } },
 { cle: 'rendement', beat: 5, scene: 'carte', set: ct('rdt'), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'le rendement sur le réactif limitant',
   text: ['Le [[rendement]] <i>r</i> est la quantité d’ester obtenue, divisée par celle qu’on aurait si la réaction était totale.', `Ici : ${n1} mol d’acide, ${fr(B_EXCES, 2)} mol d’alcool, ${fr(X_EXCES, 2)} mol d’ester. Calcule <i>r</i>.`] },
-{ cle: 'curseur', beat: 5, scene: 'courbe', set: EST({ exc: 1, xv: 1, bx: 1, pal: 0, t: 0, tit: 'De plus en plus d’alcool', sub: `pour ${n1} mol d’acide` }), ctl: 'alcool', needLabel: 'Dépasse 90 %',
-  text: ['Fais varier la quantité d’alcool avec le curseur.', 'Dépasse 90 % de rendement, puis essaie d’atteindre 100 %.'] },
+{ cle: 'curseur', beat: 5, scene: 'courbe', set: EST({ exc: 1, xv: 1, bx: 1, pal: 0, t: 0, tit: 'De plus en plus d’alcool', sub: `pour ${n1} mol d’acide` }), ctl: 'alcool', needLabel: 'Atteins 90 %',
+  text: ['Fais varier la quantité d’alcool avec le curseur.', 'Atteins 90 % de rendement, puis essaie d’atteindre 100 %.'] },
 { cle: 'copie-k', beat: 5, scene: 'carte', set: ct('copie'), sujet: 'ne pas oublier l’eau dans K',
   text: ['Un élève résout un exercice sur une autre fiole. Quelle est la première ligne fausse de sa copie ?'],
   verifie: { fixe: true, reveal: [{ p: { rv: 1 }, d: 800 }], ...VF([
@@ -386,9 +386,9 @@ const STEPS = [
     ['baisse, puisqu’on retire un produit', 'Pari noté. Regarde la nouvelle courbe.']]),
     apres: { html: '<p class="small">Sans eau, <i>Q</i><sub>r</sub> reste sous <i>K</i> : l’estérification continue. L’hydrolyse n’a plus rien pour défaire l’ester.</p>' } } },
 { cle: 'plus-vite-plus-loin', beat: 5, scene: 'leviers', set: { rang: 0 }, sujet: 'vitesse ou quantité finale',
-  text: [`Le parfumeur veut garder la même quantité finale, ${ne} mol, mais l’avoir plus tôt.`, 'Pour raccourcir l’attente sans changer la quantité finale, il va…'],
+  text: [`Le parfumeur veut garder la même quantité finale, ${ne} mol, mais l’avoir plus tôt.`, 'Pour cela, il va…'],
   verifie: { reveal: [{ p: { rang: 1 }, d: 1600 }], ...VF([
-    ['chauffer et ajouter de l’acide sulfurique', true, 'Oui : ces deux gestes raccourcissent l’attente sans toucher au palier.'],
+    ['chauffer et ajouter un catalyseur', true, 'Oui : ces deux gestes raccourcissent l’attente sans toucher au palier.'],
     ['doubler l’alcool et retirer l’eau', false, 'Ces deux gestes changent le palier ; on cherche ceux qui le gardent.', 'Cherche les gestes qui ont gardé le même palier.'],
     ['chauffer et retirer l’eau à mesure', false, 'Retirer l’eau change le palier ; on cherche des gestes qui le gardent.', 'Sur sa courbe, la quantité d’ester finissait-elle au même niveau ?']]),
     apres: { html: '<p><b>Deux gestes font arriver plus tôt au même palier : chauffer, ajouter un catalyseur.</b></p><p class="small">Deux autres font aller plus loin : un réactif en excès, l’eau enlevée. Voilà la réponse à l’énigme.</p>' } } },
@@ -447,11 +447,11 @@ const STEPS = [
     indices: ['Commence par la quantité de matière d’acide : une masse vient du volume et de ρ, puis de M.', 'La quantité de phéromone obtenue est l’avancement à l’équilibre.'],
     lignes: [
       { t: `J’ai calculé <i>n</i><sub>A</sub> = ρ<i>V</i><sub>A</sub>/<i>M</i> ≈ ${fr(B15.nA, 2)} mol.`, p: 0.25 },
-      { t: `J’ai trouvé <i>x</i><sub>éq</sub> = <i>m</i><sub>P</sub>/<i>M</i>(P) ≈ ${fr(B15.x, 2)} mol.`, p: 0.25 },
-      { t: `J’ai la composition : ${fr(B15.x, 2)} mol de phéromone et d’eau, ${fr(B15.acide, 2)} mol d’acide et ${fr(B15.alcool, 2)} mol d’alcool.`, p: 0.5 },
+      { t: `J’ai trouvé <i>x</i><sub>éq</sub> = <i>m</i><sub>P</sub>/<i>M</i>(P) ≈ ${fr(B15.x, 3)} mol.`, p: 0.25 },
+      { t: `J’ai la composition : ${fr(B15.x, 3)} mol de phéromone et d’eau, ${fr(B15.acide, 3)} mol d’acide et ${fr(B15.alcool, 3)} mol d’alcool.`, p: 0.5 },
       { t: 'J’ai écrit <i>r</i> = <i>x</i><sub>éq</sub>/<i>x</i><sub>max</sub>, avec <i>x</i><sub>max</sub> la quantité du réactif limitant.', p: 0.25 },
       { t: `J’ai la valeur : <i>r</i> ≈ ${P(B15.r)} %.`, p: 0.25 }],
-    note: 'Le sujet compte 1 point pour b) et 0,5 point pour c). Le partage ligne par ligne est le nôtre. Une autre méthode juste compte.' } },
+    note: 'Le sujet compte 1 point pour b) et 0,5 point pour c). Le partage ligne par ligne est le nôtre. Une autre méthode juste compte, un arrondi à deux chiffres aussi (0,33 mol, puis 66 %).' } },
 
 /* ===== 7. bilan ===== */
 { cle: 'retour', beat: 7, scene: 'carte', set: ct('retour'), sujet: 'combiner les deux sortes de gestes',
@@ -459,7 +459,7 @@ const STEPS = [
   verifie: { ...VF([
     ['4 mol d’éthanol et de l’acide sulfurique', true, `Oui : un grand excès monte le palier à ${fr(X_4, 2)} mol, le catalyseur y mène vite.`],
     ['1 mol d’éthanol et de l’acide sulfurique', false, `Le palier reste ${ne} mol : le catalyseur fait seulement arriver plus tôt.`, 'Ce mélange monte-t-il le palier au-dessus de 0,90 ?'],
-    ['4 mol d’éthanol à froid, sans catalyseur', false, 'Le palier est assez haut, mais il faut plus de deux semaines ; le catalyseur y mène en deux jours.', 'Le palier est haut : mais en combien de temps est-il atteint ?']]),
+    ['4 mol d’éthanol à froid, sans catalyseur', false, 'Le palier est assez haut, mais il faut plus de deux semaines ; le catalyseur y mène en quelques jours.', 'Le palier est haut : mais en combien de temps est-il atteint ?']]),
     apres: { html: `<p class="small">Avec 4 mol d’éthanol, <i>x</i><sub>éq</sub> ≈ ${fr(X_4, 2)} mol. Un geste pour aller loin, un geste pour aller vite.</p>` } } },
 { cle: 'fin', beat: 7, scene: 'end', seq: [{ p: { n: 7 }, d: 3600, w: 300 }],
   text: ['Fin de la leçon. La courbe de ton parfumeur n’a plus de secret.'],

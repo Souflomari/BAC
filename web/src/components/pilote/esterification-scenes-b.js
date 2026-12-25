@@ -209,7 +209,7 @@ export function scenesB(ctx, O) {
     b13ex: { t: "Question 2-6", s: "sujet PC 2013, rattrapage", l: [[`n₁ = ${B13.n1} mmol d’acide méthanoïque`], [`n₂ = ${B13.n2} mmol d’éthanol`], [`à vérifier : x′éq = ${fr(B13.xf2, 1)} mmol`], [`même K qu’en 2-5, à la précision près`, "s-a", 1]] },
     b12: { t: "Sujet PC 2012, session normale", s: "synthèse de l’ester E (acétate de linalyle)", l: [[`${fr(B12.mA, 1)} g d’alcool ROH`], [`${B12.mE} g d’ester E obtenu`], ["mélange équimolaire, catalyseur, reflux"], [`M(ROH) = ${B12.MA} g·mol⁻¹`], [`M(E) = ${B12.ME} g·mol⁻¹`]] },
     b12m: { t: "Question 2-3-b", s: "sujet PC 2012, session normale", l: [["« Proposer deux méthodes différentes"], ["permettant l’augmentation du rendement"], ["de cette réaction. »"]] },
-    b15: { t: "Sujet PC 2015, rattrapage", s: "", l: [[`${fr(B15.V, 1)} mL d’acide éthanoïque pur`], [`${fr(B15.nB, 2)} mol d’alcool (B) C₅H₁₁–OH`], [`${fr(B15.mP, 2)} g de phéromone (P) à l’équilibre`], [`ρ = ${fr(B15.rho, 2)} g·mL⁻¹ (acide pur)`], [`M : acide ${B15.M}, (P) ${B15.MP} g·mol⁻¹`]] },
+    b15: { t: "Sujet PC 2015, rattrapage", s: "", l: [[`${fr(B15.V, 1)} mL d’acide éthanoïque pur`], [`${fr(B15.nB, 2)} mol d’alcool (B) C₅H₁₁–OH`], [`${fr(B15.mP, 2)} g de (P) à l’équilibre`], [`ρ = ${fr(B15.rho, 2)} g·mL⁻¹ (acide pur)`], [`M : acide ${B15.M}, (P) ${B15.MP} g·mol⁻¹`]] },
     retour: { t: "La dernière question", s: "", l: [["1,00 mol d’un acide cher"], ["objectif : plus de 0,90 mol d’ester"], ["et l’obtenir en quelques jours"], ["que prendre, et que faire ?"]] },
     rappelK: { t: "Sans regarder la leçon", s: "écris le tableau sur une feuille", l: [[`${fr(N_RAPPEL, 1)} mol d’acide, ${fr(N_RAPPEL, 1)} mol d’alcool`], [`K = ${fr(K, 1)}`], ["quel pourcentage de l’acide a réagi ?"]] },
   };

@@ -563,3 +563,56 @@ Relecture du commit 0271c52 : 1 bloquant, 3 à corriger, 4 à discuter.
 - retour : « en deux jours », alors que le modèle passe 0,90 mol vers 2,2 jours.
 - curseur : « Rendement : 90 % » affiché quand le bouton attend plus de 90 %.
 - Exercice 9 : mélange chauffé non dit, t½ non défini.
+
+## Vérification, tour 2
+
+Relecture du commit c60b6c77 : 0 bloquant, 0 à corriger, 7 à discuter (trois nouveaux, quatre repris du tour 1).
+
+- plus-vite-plus-loin : à la révélation, les titres de colonnes paraissent pendant que les cartes descendent encore.
+- plus-vite-plus-loin : la bonne option est la plus longue (41 caractères contre 33 et 34).
+- Exercice 6 : pour un petit ajout d'eau ou d'ester, le piège « quantité juste après l'ajout » est écarté, trop près de la réponse.
+- catalyseur-pari, retour, curseur, exercice 9 : les quatre points du tour 1 ci-dessus.
+
+## Après la chaîne : relecture de la fusion
+
+Faite sur la branche fusionnée, écrans regardés à 360 × 800, clair et sombre.
+
+### Corrigé
+
+- Les dix bloquants et les 53 points à corriger du tour 1, puis le bloquant et les trois points du tour 2 : par la chaîne.
+- plus-vite-plus-loin : les titres paraissent une fois les cartes posées ; la bonne option est « chauffer et ajouter un
+  catalyseur » ; la question se réduit à « Pour cela, il va… ».
+- Exercice 6 : un produit ajouté l'est à partir de 30 % de la quantité de départ.
+- catalyseur-pari : l'étiquette dit « en trait plein : avec acide sulfurique », comme la légende des deux autres courbes.
+- retour : « en quelques jours ». curseur : 90 % affichés suffisent, et la consigne dit « Atteins 90 % ».
+- Exercice 9 : « un mélange chauffé », et t½ est défini dans la question.
+- bac-redige (nouveau) : au téléphone, après « comparer », la troisième ligne de la carte sortait de son cadre.
+- bac-redige (nouveau) : le barème écrivait 0,33 mol puis 67 %, alors que 0,33/0,50 donne 66 %. Il écrit 0,334 et 0,166 mol, et
+  accepte l'arrondi à deux chiffres.
+
+### Réponse de bac-redige, recalculée à la main
+
+n(A) = 1,05 × 28,6 / 60 = 0,5005, soit 0,50 mol. x(éq) = 43,40 / 130 = 0,3338, soit 0,334 mol de (P) et d'eau. Il reste
+0,50 − 0,334 = 0,166 mol d'acide et autant d'alcool. r = 0,334 / 0,50 = 66,8 %, soit environ 67 %. L'écran dit la même chose.
+
+### Les dix points du § 0 du plan
+
+1. Énigme d'abord : fait. 2. Tenir, puis tracer, avec formes prêtes : fait. 3. Prédire, choisir le moment de la comparaison
+(`protocole`), trouver la ligne fausse (`copie-k`) : fait. 4. Calculs tapés `calcul-xeq`, `rendement`, `bac23-compo` : fait.
+5. Réponses non lisibles : fait ; le rappel demande 67 % sur 2,0 mol, et l'élève a vu 0,67 mol pour 1,00 mol, ce qui est le
+souvenir demandé. 6. `bac-redige` sur PC 2015 R, 2-3 b) et c) : fait. 7. **Carte métier : absente**, aucune source ouverte et lue.
+8. Citations : comparées à la banque, mêmes mots. 9. « K ne varie presque pas avec la
+température » : confirmé par la page « Estérification » de fr.wikipedia.org, rouverte (« presque athermique ») ; 1862 : seul
+l'équilibre est attribué à Berthelot et Péan de Saint-Gilles, source du plan non rouverte. 10. Leçon déclarée partout.
+
+### Non corrigé
+
+- Pas de carte sur un métier (point 7).
+- bac-redige : 76 mots à l'écran, cible 60 ; c'est la citation du sujet, elle ne se coupe pas davantage.
+- Les autres points « à discuter » du tour 1 qui ne figurent pas ci-dessus.
+
+### Non vérifié
+
+- Un vrai téléphone et les gestes au doigt réels ; un lecteur d'écran ; la voix ; « Explique-moi autrement » à l'écran.
+- Les scans des sujets (citations comparées à la banque seulement) et les courbes redessinées de 2013 R et 2023 N.
+- Les conceptions marquées « + » au plan : un enseignant doit les valider.

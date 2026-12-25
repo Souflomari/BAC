@@ -61,7 +61,7 @@ export const ESTERIFICATION: CatalogueLecon = {
     "exces-calcul": { capacites: COMPO, juste: 0, options: [{ t: "0,85 mol seulement", e: "aucune" }, { t: "3,15 mol seulement", e: "eh.racine" }, { t: "0,85 mol comme 3,15 mol", e: "eh.racine" }] },
     "copie-k": { capacites: K, juste: 2, options: [{ t: "La ligne 1", e: "aucune" }, { t: "La ligne 2", e: "aucune" }, { t: "La ligne 3", e: "aucune" }] },
     "eau-pari": { capacites: [], juste: null, options: [{ t: "s’arrête encore à 0,67 mol", e: "aucune" }, { t: "dépasse 0,67 mol et monte vers 1", e: "aucune" }, { t: "baisse, puisqu’on retire un prod", e: "aucune" }] },
-    "plus-vite-plus-loin": { capacites: DEPL, juste: 0, options: [{ t: "chauffer et ajouter de l’acide s", e: "aucune" }, { t: "doubler l’alcool et retirer l’ea", e: "eh.cinth" }, { t: "chauffer et retirer l’eau à mesu", e: "eh.cinth" }] },
+    "plus-vite-plus-loin": { capacites: DEPL, juste: 0, options: [{ t: "chauffer et ajouter un catalyseu", e: "aucune" }, { t: "doubler l’alcool et retirer l’ea", e: "eh.cinth" }, { t: "chauffer et retirer l’eau à mesu", e: "eh.cinth" }] },
     "bac23-geste": { capacites: CATA, juste: 0, options: [{ t: "voir quelle courbe atteint son p", e: "aucune" }, { t: "voir quelle courbe a le palier l", e: "eh.cata" }, { t: "comparer les quantités de départ", e: "eh.courbe" }] },
     "bac23-ajout": { capacites: DEPL, juste: 0, options: [{ t: "environ 70 %", e: "aucune" }, { t: "environ 67 %", e: "eh.n0" }, { t: "environ 63 %", e: "eh.rdt" }] },
     "bac13-k": { capacites: K, juste: 0, options: [{ t: "K ≈ 4,1", e: "aucune" }, { t: "K ≈ 2,0", e: "eh.alg" }, { t: "K ≈ 0,24", e: "eh.khyd" }] },

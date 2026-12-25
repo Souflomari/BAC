@@ -221,11 +221,13 @@ export const EXERCICES = [
     capacites: [...CAP(7, 8), ...KC],
     erreurs: ["quotient de réaction confondu avec K", "quantité restante mal comptée", "rendement sur le réactif en excès", "sens contraire"],
     gen(h) {
-      const n0 = h.pick([0.3, 0.6, 0.9, 1.2, 1.5]), f = h.int(1, 10) / 10;
-      const aj = Number((n0 * f).toFixed(3));
-      const x0 = xEq(n0, n0), reste = n0 - x0;
+      const n0 = h.pick([0.3, 0.6, 0.9, 1.2, 1.5]);
       const quoi = h.pick(["d’acide", "d’alcool", "d’ester", "d’eau"]);
       const direct = quoi === "d’acide" || quoi === "d’alcool";
+      // un produit ajouté : au moins 30 % de n0, sinon la quantité juste après l’ajout se confond avec la réponse
+      const f = h.int(direct ? 1 : 3, 10) / 10;
+      const aj = Number((n0 * f).toFixed(3));
+      const x0 = xEq(n0, n0), reste = n0 - x0;
       const q = direct ? (x0 * x0) / (reste * (reste + aj)) : ((x0 + aj) * x0) / (reste * reste);
       const sens = direct ? "le sens direct" : "le sens inverse";
       const autre = direct ? "le sens inverse" : "le sens direct";
@@ -361,9 +363,9 @@ export const EXERCICES = [
       for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (fn(m) < xf / 2) lo = m; else hi = m; }
       const td = (lo + hi) / 2;
       return {
-        enonce: `La courbe suit la quantité d’ester formée dans un mélange de ${fr(n0, 1)} mol d’acide et ${fr(n0, 1)} mol d’alcool. Le trait en tirets marque la quantité finale.`,
+        enonce: `La courbe suit la quantité d’ester formée dans un mélange chauffé de ${fr(n0, 1)} mol d’acide et ${fr(n0, 1)} mol d’alcool. Le trait en tirets marque la quantité finale.`,
         figure: courbe(fn, tmax, n0, xf),
-        questions: [{ type: "nombre", q: "Lis le temps de demi-réaction t½, en jours.", reponse: td, tol: { rel: 0.12 }, unite: "jours", pieges: [] }],
+        questions: [{ type: "nombre", q: "Lis le temps de demi-réaction t½, en jours : la date où l’avancement atteint la moitié de sa valeur finale.", reponse: td, tol: { rel: 0.12 }, unite: "jours", pieges: [] }],
         correction: [{ t: `Le palier (en tirets) est à ${fr(xf, 2)} mol, sa moitié à ${fr(xf / 2, 2)} mol. On lit la date de cette moitié : t½ ≈ ${fr(td, 1)} jours.` }],
       };
     },

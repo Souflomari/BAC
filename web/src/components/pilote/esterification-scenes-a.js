@@ -64,7 +64,7 @@ export function scenesA(ctx, O) {
       this.trT = lab(A, X(3.4), Y(0.24), "en points : ta courbe", "eh-s s-c", "start", 24);
       this.ghT = lab(A, X(3.4), Y(0.13), "en tirets : sans catalyseur", "eh-s s-c", "start", 24);
       this.cat = E("path", { class: "k-a nofill", "stroke-width": 5 }, A);
-      this.catT = lab(A, X(1.05), Y(0.4), "avec acide sulfurique", "eh-s s-a", "start", 24);
+      this.catT = lab(A, X(1.05), Y(0.4), "en trait plein : avec acide sulfurique", "eh-s s-a", "start", 24);
       this.ch = E("path", { class: "k-a nofill", "stroke-width": 5 }, A);
       this.chT = lab(A, X(1.2), Y(0.82), `à ${fr(T_CHAUD, 0)} °C`, "eh-l s-a", "start", 28);
       this.frT = lab(A, X(1.6), Y(0.36), `à ${fr(T_FROID, 0)} °C`, "eh-l s-ink", "start", 28);
@@ -196,7 +196,7 @@ export function scenesA(ctx, O) {
     render() {
       const k = clamp(this.p.rang, 0, 1);
       this.ti.set("Le ballon du parfumeur", "");
-      show(this.colG, clamp(k * 2 - 1, 0, 1));
+      show(this.colG, clamp(k * 5 - 4, 0, 1)); // une fois les cartes posées
       this.c.forEach(({ gg, depart, fin }, i) => {
         // pendant le rangement, les cartes passent par deux rangées distinctes : aucune n'en couvre une autre
         // d'abord on écarte (les hauteurs restent distinctes), puis on aligne : aucune carte n'en couvre une autre
