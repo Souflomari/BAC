@@ -56,7 +56,7 @@ export function scenesB(ctx, O) {
     build(g) {
       this.T = titre(g); this.G = {}; const J = (k) => (this.G[k] = E("g", {}, g));
       let G = J("parents"); [["le père", 250, pere], ["la mère", 750, mere]].forEach(([n, x, L]) => { fx(G, x, 180, n, "im-n s-ink", "middle"); [...L].forEach((l, i) => chromo(G, x - 50 + i * 100, 230, l, 210)); });
-      fx(G, 500, 590, "en noir : la région du CMH", "im-p s-dim", "middle");
+      fx(G, 500, 590, "bande pleine : la région du CMH", "im-p s-dim", "middle");
       G = J("cases"); const X = [390, 770], Y = [290, 540], W = 360, H = 230;
       fx(G, 580, 128, "la mère transmet", "im-p s-dim", "middle"); fx(G, 24, 226, "le père", "im-p s-dim", "start"); fx(G, 24, 262, "transmet", "im-p s-dim", "start");
       [...mere].forEach((l, i) => fx(G, X[i], 168, l, "im-g s-ink", "middle")); [...pere].forEach((l, i) => fx(G, 150, Y[i] + (i ? 14 : 34), l, "im-g s-ink", "middle"));
@@ -64,7 +64,7 @@ export function scenesB(ctx, O) {
         chromo(gg, x - 50, y - 82, c[0], 105); chromo(gg, x + 50, y - 82, c[1], 105); return { gg, h: communs(c, malade) === 2 ? h : (show(h, 0), null) }; });
       fx(G, 580, 700, `l’enfant malade a reçu ${malade[0]} et ${malade[1]}`, "im-p s-ink", "middle");
       G = J("mere"); [["la mère, donneuse", 250, "ab"], ["le fils, receveur", 750, "ac"]].forEach(([n, x, L]) => { fx(G, x, 180, n, "im-n s-ink", "middle"); [...L].forEach((l, i) => chromo(G, x - 50 + i * 100, 230, l, 210)); });
-      fleche(G, 420, 335, 580, 335, "dim", 6); fx(G, 500, 310, "un rein", "im-p s-ink", "middle"); fx(G, 500, 590, "en noir : la région du CMH", "im-p s-dim", "middle");
+      fleche(G, 420, 335, 580, 335, "dim", 6); fx(G, 500, 310, "un rein", "im-p s-ink", "middle"); fx(G, 500, 590, "bande pleine : la région du CMH", "im-p s-dim", "middle");
       this.ab = E("g", {}, G); E("rect", { x: 262, y: 216, width: 76, height: 278, class: "k-a nofill", "stroke-width": 6 }, this.ab); fx(this.ab, 300, 535, "absent chez le fils", "im-p s-a", "middle");
     },
     render() {
