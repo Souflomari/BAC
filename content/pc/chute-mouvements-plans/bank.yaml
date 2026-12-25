@@ -1081,6 +1081,7 @@ entries:
       **Données :** Masse de la Terre : $M_T = 5{,}97 \times 10^{24}\ \text{kg}$ ; Rayon de la Terre : $R_T = 6380\ \text{km}$ ; Constante de gravitation universelle : $G = 6{,}67 \times 10^{-11}\ \text{N.m}^2.\text{kg}^{-2}$.
     questions:
       - id: q1a
+        revoir: pilote/satellites
         numero: "1-1"
         stem: |-
           Ce satellite est placé sur une orbite circulaire de centre $O$ et de rayon $r = R_T + h_1$, où $h_1 = 1000\ \text{km}$ (figure 3).
@@ -1098,6 +1099,7 @@ entries:
         reasoning: |-
           La loi de gravitation du chapitre 10 fait intervenir la **distance qui sépare les deux corps** — ici, la distance entre le centre de la Terre $O$ et le satellite, pas l'altitude toute seule. Cette distance vaut $R_T+h_1$ (le rayon de la Terre plus l'altitude), jamais $h_1$ seul ni $R_T$ seul. Ça élimine A (utilise $h_1$ seul — ce serait la distance depuis la surface d'une Terre de rayon nul) et C (utilise $R_T$ seul — ce serait la force à la surface même de la Terre, pas à l'altitude du satellite). D est éliminée pour une autre raison, dimensionnelle : elle élève le produit des masses au carré, ce qui n'a pas la forme $Gm_Am_B/r^2$ du chapitre 10. Seule B respecte à la fois la bonne distance et la bonne structure de la loi.
       - id: q1b
+        revoir: pilote/satellites
         numero: "1-2"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton, montrer que l'expression de la vitesse $v$ de $S$ est : $v = \sqrt{\dfrac{G.M_T}{R_T+h_1}}$.
@@ -1111,6 +1113,7 @@ entries:
           - math: '\boxed{v = \sqrt{\frac{G\,M_T}{R_T+h_1}}}'
             note: "On prend la racine carrée : c'est l'expression demandée."
       - id: q1c
+        revoir: pilote/satellites
         numero: "1-3"
         stem: |-
           **(0,5 pt)** Vérifier que la période de révolution du mouvement de $S$ autour de la Terre est : $T_1 \approx 1{,}75\ \text{h}$.
@@ -1126,6 +1129,7 @@ entries:
           - math: '\boxed{T_1 \approx 1{,}754\ \text{h} \approx 1{,}75\ \text{h}}'
             note: "Conversion en heures (3600 s = 1 h) : la valeur annoncée par l'énoncé est vérifiée."
       - id: q2
+        revoir: pilote/satellites
         numero: "2"
         stem: |-
           **(0,75 pt)** Le satellite $S$ est placé sur une autre orbite circulaire située à une altitude $h_2$ de la surface de la Terre. Il a alors un mouvement circulaire uniforme de période de révolution $T_2 = 24\ \text{h}$. En utilisant la troisième loi de Kepler, déterminer l'altitude $h_2$.
@@ -1913,6 +1917,7 @@ entries:
       **Données :** Constante de gravitation universelle : $G = 6{,}67 \times 10^{-11}\ \text{kg}^{-1}.\text{m}^3.\text{s}^{-2}$ ; Rayon de la Terre : $R_T = 6380\ \text{km}$ ; Période de révolution : $T = 1\text{h}\,52\text{min}$ ; L'altitude : $h = 1336\ \text{km}$.
     questions:
       - id: q1
+        revoir: pilote/satellites
         numero: "1"
         stem: |-
           **(0,5 pt)** Écrire l'expression vectorielle de la force d'attraction gravitationnelle $\vec{F}$ exercée par la Terre sur $(S)$ dans la base de Freinet $(\vec{u}\,;\,\vec{n})$ (figure 1).
@@ -1921,6 +1926,7 @@ entries:
 
           $$\vec{F} = G\,\frac{m_T\,m_S}{(R_T+h)^2}\,\vec{n}$$
       - id: q2a
+        revoir: pilote/satellites
         numero: "2-1"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton : montrer que le mouvement circulaire du centre d'inertie $G_S$ autour de la Terre est uniforme.
@@ -1934,6 +1940,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} = 0}'
             note: "La norme de la vitesse ne varie pas : mouvement circulaire UNIFORME (chapitre 10)."
       - id: q2b
+        revoir: pilote/satellites
         numero: "2-2"
         stem: |-
           **(0,75 pt)** En appliquant la deuxième loi de Newton : déterminer $v_S$ la norme de la vitesse de $G_S$ en fonction de $G$, $m_T$, $R_T$ et $h$.
@@ -1947,6 +1954,7 @@ entries:
           - math: '\boxed{v_S = \sqrt{\frac{G\,m_T}{R_T+h}}}'
             note: "Racine carrée : c'est l'expression demandée."
       - id: q2c
+        revoir: pilote/satellites
         numero: "2-3"
         stem: |-
           **(0,75 pt)** En appliquant la deuxième loi de Newton : déduire la relation : $\dfrac{T^2}{(R_T + h)^3} = k$ ($k$ étant une constante), traduisant la troisième loi de Kepler relative au mouvement du centre d'inertie $G_S$ autour de la Terre.
@@ -1962,6 +1970,7 @@ entries:
           - math: '\boxed{\frac{T^2}{(R_T+h)^3} = \frac{4\pi^2}{G\,m_T} = k}'
             note: "On réarrange (chapitre 11) : k ne dépend que de la masse de l'astre central, jamais du satellite."
       - id: q3
+        revoir: pilote/satellites
         numero: "3"
         stem: |-
           **(0,5 pt)** Calculer alors la valeur de la masse $m_T$.
@@ -3239,6 +3248,7 @@ entries:
       Trois erreurs d'impression du sujet. « Le soleil et Mars » : lis « le soleil et Jupiter », comme dans la version arabe du sujet : Mars ne sert nulle part. « Repère de Freinet » : c'est le repère de Frenet. $T_I$ est la période du satellite Io.
     questions:
       - id: q1
+        revoir: pilote/satellites
         stem: |-
           **1- Détermination du rayon orbital de Jupiter et sa vitesse :**
 
@@ -3264,6 +3274,7 @@ entries:
           - math: '\boxed{F_{S/J} = G\,\frac{M_S\,M_J}{r^{2}}}'
             note: "Loi de la gravitation universelle. Les deux corps sont traités comme ponctuels : l'énoncé le justifie par la répartition sphérique des masses."
       - id: q2
+        revoir: pilote/satellites
         stem: |-
           **1-2-** En appliquant la deuxième loi de Newton :
 
@@ -3313,6 +3324,7 @@ entries:
           - math: '\boxed{\frac{\mathrm{d}V}{\mathrm{d}t} = 0 \Rightarrow V = \text{constante} \;;\; \text{trajectoire circulaire (hypothèse)} \Rightarrow \text{mouvement circulaire uniforme}}'
             note: "Les deux moitiés de la conclusion, à écrire séparément : l'uniformité se démontre, la circularité est donnée."
       - id: q3
+        revoir: pilote/satellites
         stem: |-
           **1-2-** En appliquant la deuxième loi de Newton :
 
@@ -3349,6 +3361,7 @@ entries:
           - math: '\boxed{\frac{T_J^{\,2}}{r^{3}} = \frac{4\pi^{2}}{G\,M_S}}'
             note: "Troisième loi de Kepler, cas circulaire. Le membre de droite ne dépend que de l'astre central, jamais de la planète."
       - id: q4
+        revoir: pilote/satellites
         stem: |-
           **1-3-** (0,75 pt) S'assurer que $r \approx 7{,}8\times10^{11}\ \text{m}$.
         reasoning: |-
@@ -3385,6 +3398,7 @@ entries:
           - math: '\boxed{r \approx 7{,}79\times10^{11} \approx 7{,}8\times10^{11}\ \text{m}}'
             note: "Conforme à la valeur annoncée par l'énoncé, à 0,13 pour cent près. Environ 5,2 fois la distance Terre-Soleil : cohérent."
       - id: q5
+        revoir: pilote/satellites
         stem: |-
           **1-4-** (1 pt) Déterminer la valeur de la vitesse $V$ de révolution de Jupiter autour du soleil.
         reasoning: |-
@@ -3409,6 +3423,7 @@ entries:
           - math: '\boxed{V \approx 1{,}31\times10^{4}\ \text{m.s}^{-1} = 13{,}1\ \text{km.s}^{-1}}'
             note: "Valeur réelle de Jupiter : 13,07 km/s. Écart 0,3 pour cent, dû aux données arrondies de l'énoncé."
       - id: q6
+        revoir: pilote/satellites
         stem: |-
           **2- Détermination de la masse de Jupiter :**
 

@@ -39,6 +39,8 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 15 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
 | 15 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
 | 15 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
+| 15 | Satellites et planètes | `satellites` | `antigravity/relecture-satellites` | à faire | | |
+| 16 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
