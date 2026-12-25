@@ -57,7 +57,7 @@ export function scenesCoupe(ctx, O) {
       const Y = (m) => (x) => m - 74 * cos((2 * Math.PI * (x - 500)) / 1000), con = () => 330, id = "ge-c-mu"; E("rect", { x: 40, y: 330, width: 920, height: 310 }, E("clipPath", { id }, g)); const C = E("g", { "clip-path": `url(#${id})` }, g);
       [[300, 396, "sed", 5], [396, 470, "sable", 4], [470, 544, "argile", 3], [544, 900, "calc", 2]].forEach(([a, b, m]) => zone(C, bande(Y(a), Y(b), 40, 960, 80), m, 4)); E("rect", { x: 40, y: 330, width: 920, height: 310, class: "nofill k-ink", "stroke-width": 5 }, g);
       zone(g, bande((x) => 210 - 16 * cos(x / 60), con, 40, 960), "hach", 5); trait(g, "M40 330 H960", "k-ink", 11); void con; repere(g, 800, 176, 860, 330, "contact faillé");
-      [[500, 274, 1], [120, 412, 5], [500, 372, 4], [500, 436, 3], [500, 556, 2]].forEach(([x, y, n]) => { E("circle", { cx: x, cy: y, r: 25, class: "s-bg k-ink", "stroke-width": 4 }, g); fx(g, x, y + 11, String(n), "ge-n s-ink", "middle"); }); fx(g, 500, 690, "1 : la couche la plus ancienne ; 5 : la plus récente", "ge-p s-dim", "middle");
+      [[500, 274, 1], [120, 412, 5], [500, 372, 4], [500, 436, 3], [500, 556, 2]].forEach(([x, y, n]) => { E("circle", { cx: x, cy: y, r: 25, class: "s-bg k-ink", "stroke-width": 4 }, g); fx(g, x, y + 11, String(n), "ge-n s-ink", "middle"); }); fx(g, 500, 690, "couche 1 : la plus ancienne ; couche 5 : la plus récente", "ge-p s-dim", "middle");
     },
     /* deux continents se touchent, la poussée continue */
     serre(g) { const A = E("g", {}, g), B = E("g", {}, g); plaques(A, "choc", 30, 210, 0.94); plaques(B, "chaine", 30, 210, 0.94, true); fleche(g, 70, 206, 210, 206, "ink", 11); fleche(g, 930, 206, 790, 206, "ink", 11); fx(g, 170, 620, "croûte continentale", "ge-n s-ink", "middle"); fx(g, 830, 620, "croûte continentale", "ge-n s-ink", "middle"); [170, 830].forEach((x) => E("line", { x1: x, y1: 590, x2: x, y2: 376, class: "k-ink", "stroke-width": 3 }, g)); return (p) => { show(A, 1 - p.r); show(B, p.r); }; },
@@ -89,8 +89,8 @@ export function scenesCoupe(ctx, O) {
     },
     /* 2017, rattrapage : la coupe de la Nouvelle-Calédonie */
     poya(g) {
-      sujet(g, "poya"); zone(g, "M250 362 H560 V410 H250 Z", "cont", 3); fx(g, 580, 398, "croûte continentale", "ge-p s-ink");
-      fx(g, 30, 226, "Ouest", "ge-n s-ink"); fx(g, 970, 226, "Est", "ge-n s-ink", "end"); fx(g, 250, 188, "Poya", "ge-n s-ink", "middle"); fx(g, 520, 188, "Koumac-Diahot", "ge-n s-ink", "middle"); fx(g, 696, 188, "Puebo", "ge-n s-ink", "middle");
+      sujet(g, "poya"); zone(g, "M250 362 H560 V410 H250 Z", "cont", 3); fx(g, 640, 408, "croûte continentale", "ge-p s-ink");
+      fx(g, 30, 226, "Ouest", "ge-n s-ink"); fx(g, 970, 226, "Est", "ge-n s-ink", "end"); fx(g, 250, 188, "Poya", "ge-n s-ink", "middle"); fx(g, 500, 188, "Koumac-Diahot", "ge-n s-ink", "middle"); fx(g, 716, 188, "Puebo", "ge-n s-ink", "middle");
       const y = 450; legende(g, 40, y, "oph", "nappe ophiolitique"); trait(g, `M40 ${y + 68} H94`, "k-ink", 5, "12 8"); fx(g, 108, y + 78, "« Les ophiolites ont recouvert les unités […] ; celles-ci", "ge-p s-ink"); fx(g, 108, y + 114, "n’apparaissent plus à cause de l’érosion. »", "ge-p s-ink"); E("path", { d: `M40 ${y + 154} H94 L74 ${y + 142}`, class: "k-ink nofill", "stroke-width": 6 }, g); fx(g, 108, y + 164, "« […] les failles inverses et les nappes. »", "ge-p s-ink");
       const V = E("g", {}, g); trait(V, "M320 272 Q380 130 560 128 Q700 130 780 256", "k-a", 6, "14 10"); void V; return (p) => show(V, p.r);
     },
@@ -102,16 +102,16 @@ export function scenesCoupe(ctx, O) {
     },
     /* 2026, normale : trois états du Petit Caucase */
     caucase(g) {
-      const D = ["−95 à −75 Ma", "−75 à −65 Ma", "−13 à −6 Ma"], T = ["Un océan sépare deux blocs", "Les deux blocs sont presque au contact", "Une seule masse, une chaîne"], Y = [70, -30, -100], H = [118, 318, 516], N = ["subduction", "blocage, puis collision", "suture, déformations"];
+      const D = ["−95 à −75 Ma", "−75 à −65 Ma", "−13 à −6 Ma"], T = ["Un océan sépare deux blocs", "Les deux blocs sont presque au contact", "Une seule masse, une chaîne"], Y = [50, -30, -100], H = [118, 318, 516], N = ["subduction", "blocage, puis collision", "suture, déformations"];
       const on = D.map((d, i) => { const gg = E("g", { transform: `translate(0 ${Y[i]})` }, g); sujet(gg, `caucase${i + 1}`); fx(g, 610, H[i] + 28, d, "ge-ti s-ink"); bloc(g, 610, H[i] + 82, T[i], 22, "ge-p s-ink", "start"); const t = fx(g, 610, H[i] + 158, N[i], "ge-n s-a"); return { t, c: E("rect", { x: 8, y: H[i] - 10, width: 984, height: 190, rx: 12, class: "nofill k-ink", "stroke-width": 5 }, g) }; });
       return (p) => on.forEach((q, i) => { show(q.t, clamp(p.n - i, 0, 1)); show(q.c, Math.round(p.n) === i ? 1 : 0); });
     },
     /* 2023, rattrapage : la coupe des Alpes */
     alpes(g) {
-      sujet(g, "alpes"); fx(g, 40, 118, "NO", "ge-n s-ink"); fx(g, 950, 118, "SE", "ge-n s-ink", "end"); fleche(g, 440, 62, 505, 62, "ink", 9); fleche(g, 600, 62, 535, 62, "ink", 9); fx(g, 426, 73, "plaque eurasiatique", "ge-n s-ink", "end"); fx(g, 614, 73, "plaque africaine", "ge-n s-ink");
+      sujet(g, "alpes"); fx(g, 40, 130, "NO", "ge-n s-ink"); fx(g, 950, 130, "SE", "ge-n s-ink", "end"); fleche(g, 440, 48, 505, 48, "ink", 9); fleche(g, 600, 48, 535, 48, "ink", 9); fx(g, 426, 59, "plaque eurasiatique", "ge-n s-ink", "end"); fx(g, 614, 59, "plaque africaine", "ge-n s-ink");
       fx(g, 486, 128, "Chenaillet", "ge-p s-ink", "middle"); fx(g, 646, 112, "Queyras", "ge-p s-ink", "middle"); fx(g, 780, 126, "Viso", "ge-p s-ink", "middle");
       [[0, 163], [20, 275], [40, 387]].forEach(([k, y]) => { E("line", { x1: 86, y1: y, x2: 104, y2: y, class: "k-ink", "stroke-width": 4 }, g); fx(g, 78, y + 11, String(k), "ge-n s-ink", "end"); }); fx(g, 40, 480, `profondeur, en km ; le trait : 20${NB}km`, "ge-p s-dim"); E("line", { x1: 850, y1: 470, x2: 942, y2: 470, class: "k-ink", "stroke-width": 7 }, g);
-      [["cont", "croûte continentale"], ["man", "manteau"], ["oph", "ophiolite"], ["sedp", "sédiments océaniques"], ["faille", "failles"]].forEach(([k, t], i) => legende(g, 40 + (i % 2) * 480, 506 + Math.floor(i / 2) * 54, k, t)); fx(g, 588, 641, "(plissés)", "ge-p s-ink");
+      [["cont", "croûte continentale"], ["man", "manteau"], ["oph", "ophiolite"], ["sedp", "sédiments océaniques"], ["faille", "failles"]].forEach(([k, t], i) => legende(g, 40 + (i % 2) * 535, 506 + Math.floor(i / 2) * 54, k, t)); fx(g, 643, 641, "(plissés)", "ge-p s-ink");
     },
   };
 

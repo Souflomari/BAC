@@ -31,7 +31,7 @@ export function lieuxA(ctx, O) {
     pile(g) {
       E("path", { d: "M60 150 H940 V240 H60 Z", style: "fill:url(#ge-m-eau)" }, g); E("line", { x1: 60, y1: 150, x2: 940, y2: 150, class: "k-dim", "stroke-width": 4 }, g); fx(g, 500, 206, "la mer", "ge-p s-dim", "middle");
       [70, 96, 64, 78, 82].reduce((y, h, i) => { zone(g, `M60 ${y} H940 V${y + h} H60 Z`, MOT[4 - i], 4); return y + h; }, 240);
-      this.pr = E("g", {}, g); fleche(this.pr, 500, 300, 500, 600, "a", 8); fx(this.pr, 530, 460, "de plus en plus ancien", "ge-n s-a");
+      const R = E("g", {}, g); fleche(R, 500, 300, 500, 600, "a", 8); fx(R, 530, 460, "de plus en plus ancien", "ge-n s-a"); return (p) => show(R, p.r);
     },
     /* deux plaques qui se rapprochent */
     plaques(g) {
@@ -73,7 +73,7 @@ export function lieuxA(ctx, O) {
       for (let i = 0; i < 5; i++) zone(C, bande(Y(ys[i] + 45), Y(ys[i + 1] + 45), 40, 960, 90), MOT[4 - i], 4);
       E("rect", { x: 40, y: sol, width: 920, height: 295, class: "nofill k-ink", "stroke-width": 5 }, g);
       [[270, 420, 1], [66, 382, 2], [474, 382, 2], [730, 355, 5], [730, 415, 4], [730, 475, 3], [730, 535, 2], [730, 592, 1]].forEach(([x, y, n]) => { E("circle", { cx: x, cy: y, r: 23, class: "s-bg k-ink", "stroke-width": 4 }, g); fx(g, x, y + 11, String(n), "ge-n s-ink", "middle"); });
-      fx(g, 270, 306, "anticlinal", "ge-ti s-ink", "middle"); fx(g, 730, 306, "synclinal", "ge-ti s-ink", "middle"); fx(g, 500, 668, "1 : la couche la plus ancienne ; 5 : la plus récente", "ge-p s-dim", "middle");
+      fx(g, 270, 306, "anticlinal", "ge-ti s-ink", "middle"); fx(g, 730, 306, "synclinal", "ge-ti s-ink", "middle"); fx(g, 500, 668, "couche 1 : la plus ancienne ; couche 5 : la plus récente", "ge-p s-dim", "middle");
       const V = E("g", {}, g); E("path", { d: `M${Array.from({ length: 41 }, (_, i) => { const x = lerp(60, 480, i / 40); return `${f1(x)} ${f1(Y(300)(x))}`; }).join(" L")}`, class: "k-a nofill", "stroke-width": 5, "stroke-dasharray": "14 10" }, V); fx(V, 500, 178, "le pli, avant l’érosion", "ge-p s-a");
       return (p) => show(V, p.r);
     },
@@ -141,6 +141,7 @@ export function lieuxA(ctx, O) {
     /* la naissance d'un pli-faille, en quatre images */
     plifaille(g) {
       const id = (i) => `ge-c-pf${i}`, K = ["les couches sont à plat", "un pli se forme", "un flanc s’étire, puis casse", "le dessus avance sur le dessous"];
+      const V = [0, 1, 2, 3].map((i) => { const v = E("g", {}, g); E("rect", { x: 40, y: 120 + i * 146, width: 440, height: 130, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "12 8" }, v); fx(v, 260, 196 + i * 146, String(i + 1), "ge-n s-dim", "middle"); return v; });
       const R = [0, 1, 2, 3].map((i) => {
         const gg = E("g", {}, g), y = 120 + i * 146; E("rect", { x: 40, y, width: 440, height: 130 }, E("clipPath", { id: id(i) }, gg)); const C = E("g", { "clip-path": `url(#${id(i)})` }, gg);
         const S = i === 0 ? () => 0 : i === 1 ? (x) => 46 * Math.exp(-(((x - 260) / 90) ** 2)) : null;
@@ -153,7 +154,7 @@ export function lieuxA(ctx, O) {
         }
         E("rect", { x: 40, y, width: 440, height: 130, class: "nofill k-ink", "stroke-width": 4 }, gg); bloc(gg, 520, y + 65, K[i], 26, "ge-p s-ink", "start"); return gg;
       });
-      return (p) => R.forEach((x, i) => show(x, clamp(p.n - i, 0, 1)));
+      return (p) => R.forEach((x, i) => { const k = clamp(p.n - i, 0, 1); show(x, k); show(V[i], 1 - k); });
     },
   };
 }

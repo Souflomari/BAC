@@ -84,7 +84,7 @@ const CHAINES = {
   "bac17-deduire": { phrase: 1, M: ["Je lis : des failles inverses et des nappes de charriage,", "donc la région a subi une compression."], X: [["Je lis : une chaîne qui culmine à 1650 m,", "Une altitude ne dit pas dans quel sens on a poussé. Cherche des roches déformées."], ["donc la région a subi un étirement.", "Reprends le forage : une faille inverse raccourcit-elle, ou allonge-t-elle ?"], ["donc la région a subi une érosion.", "Elle a bien eu lieu, mais ce n’est pas une contrainte tectonique."]], ordre: [3, 2, 4, 0, 1],
     I: ["Commence par la preuve, lue sur la coupe.", "Que disent ces déformations ?"],
     suite: `Le corrigé (0,25 pt) :${cite("« La région est sous régime compressif → présence de plis et de failles inverses et les nappes de charriages »")}<p>Il cite aussi les plis : ajoute-les à ta liste.</p>` },
-  "bac26-indices": { M: ["des failles inverses et des chevauchements", "donc deux plaques ont convergé", "des ophiolites, dans la suture", "donc un ancien océan s’est fermé"], X: [["le lac Sevan, entre deux reliefs", "C’est un lac d’aujourd’hui. Un océan disparu laisse des roches."], ["donc les deux plaques se sont écartées", "Une faille inverse vient-elle d’un étirement ?"]], ordre: [2, 5, 1, 4, 0, 3],
+  "bac26-indices": { bravo: "Tes deux indices sont complets.", ouvre: "Choisis le premier indice.", M: ["des failles inverses et des chevauchements", "donc deux plaques ont convergé", "des ophiolites, dans la suture", "donc un ancien océan s’est fermé"], X: [["le lac Sevan, entre deux reliefs", "C’est un lac d’aujourd’hui. Un océan disparu laisse des roches."], ["donc les deux plaques se sont écartées", "Une faille inverse vient-elle d’un étirement ?"]], ordre: [2, 5, 1, 4, 0, 3],
     I: ["La question commence par la convergence. Cherche des roches poussées.", "Et ce que cet indice montre ?", "Passe à l’océan. Quelles roches en viennent ?", "Écris ce que cet indice montre."],
     suite: `Le corrigé, 0,25 pt par indice :${cite("« Présence de déformations tectoniques (failles inverses et chevauchements). »", "« Présence de suture ophiolitique ; »", "« Des sédiments océaniques. »")}<p>Pour l’océan, un seul des deux suffit.</p>` },
 };
@@ -118,7 +118,7 @@ const SVT17 = "SVT, 2017 rattrapage", SVT26 = "SVT, 2026 normale", PC23 = "Scien
 
 const STEPS = [
 /* ===== 0. l'énigme ===== */
-{ cle: "enigme", beat: 0, scene: "coupe", set: LIEU("chenaillet", "Le Chenaillet, dans les Alpes", "relief schématique"),
+{ cle: "enigme", beat: 0, scene: "coupe", set: LIEU("chenaillet", "Le Chenaillet, dans les Alpes : un schéma", ""),
   text: ["Au sommet de cette montagne, tu marches sur du basalte en coussins.", "Une lave ne prend cette forme ronde que si elle coule sous l’eau.", { t: "Comment est-elle arrivée à 2 634 m ?", fort: true }],
   pari: { tranche: "obduction", apres: { html: "<p>Garde ton idée. On y revient quand tu sauras lire une montagne.</p>" }, ...BET([
     ["La mer montait autrefois jusque-là", "Ce serait simple. Il faudra trouver où est passée toute cette eau."],
@@ -232,7 +232,7 @@ const STEPS = [
     ["d- De l’enfouissement d’une lithosphère océanique sous une lithosphère continentale.", false, "Enfouie sous un continent : c’est une subduction.", "Dans une obduction, laquelle des deux est au-dessus ?"]]) } },
 { cle: "trois-chaines", beat: 4, scene: "coupe", set: LIEU("trois", "Trois chaînes de montagnes", "coupes très simplifiées"), ctl: "trois", need: relieFait("trois-chaines", 3), needLabel: "Classe les trois chaînes", sujet: "trois types de chaînes",
   text: ["Trois chaînes, et ce qu’on y trouve.", { t: "Quelle histoire raconte chacune ?", fort: true }] },
-{ cle: "indices", beat: 4, scene: "bac", set: { n: 0, ti: "Un indice, ce qu’il montre", su: "" }, ctl: "indices", need: relieFait("indices", 3), needLabel: "Relie les trois indices", sujet: "des indices à leur sens",
+{ cle: "indices", beat: 4, scene: "bac", cadreToile: [0, 0, 1000, 720], set: { n: 0, ti: "Un indice, ce qu’il montre", su: "" }, ctl: "indices", need: relieFait("indices", 3), needLabel: "Relie les trois indices", sujet: "des indices à leur sens",
   text: ["Un indice seul ne vaut rien au bac. Il faut dire ce qu’il montre.", { t: "Relie chaque groupe d’indices à son sens.", fort: true }] },
 { cle: "etapes", beat: 4, scene: "coupe", set: LIEU("histoire", "Une chaîne de collision", "coupe hors échelle"), ctl: "chaine", need: chaineFaite("etapes"), needLabel: "Raconte l’histoire", sujet: "les étapes d’une collision",
   text: ["Un océan sépare deux continents.", { t: "Raconte l’histoire, jusqu’à la chaîne de montagnes.", fort: true }] },
@@ -262,7 +262,7 @@ const STEPS = [
   text: ["Une autre chaîne. On te demande un indice de convergence, puis un indice d’océan fermé. (0,5 pt)", { t: "Écris chaque indice, puis ce qu’il montre.", fort: true }] },
 { cle: "bac26-etapes", beat: 5, scene: "coupe", tag: SVT26, set: LIEU("caucase", "Trois états, trois dates", "document 4 du sujet ; Ma : million d’années"), ctl: "caucase", need: relieFait("bac26-etapes", 3), needLabel: "Nomme les trois étapes", sujet: "nommer des étapes", html: () => enonce("n26d"),
   text: ["La figure montre trois états de la région. (1 pt)", { t: "Nomme ce qui se passe à chacun.", fort: true }] },
-{ cle: "bac-probleme", beat: 5, scene: "coupe", tag: PC23, set: LIEU("chenaillet", "Le Chenaillet, dans les Alpes", "relief schématique"), sujet: "formuler un problème", html: () => enonce("r23a", true),
+{ cle: "bac-probleme", beat: 5, scene: "coupe", tag: PC23, set: LIEU("chenaillet", "Le Chenaillet, dans les Alpes : un schéma", ""), sujet: "formuler un problème", html: () => enonce("r23a", true),
   text: ["Te revoilà au Chenaillet. (0,5 pt)", { t: "Quelle question est le problème scientifique ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé (0,5 pt) :${cite("« On observe que la montagne du Chenaillet est constituée de roches de péridotites, gabbros et de basaltes, On sait que ces roches sont constitutives de la lithosphère océanique (ophiolite). Donc, comment expliquer la présence de ces roches typiques de la lithosphère océanique sur la croûte continentale ? »")}<p>Trois temps : <i>on observe</i>, <i>on sait</i>, <i>comment expliquer</i>.</p>` }, ...VF([
     ["Quelles roches de la lithosphère océanique trouve-t-on au Chenaillet ?", false, "La donnée 1 y répond déjà. Un problème cherche ce qu’on ne sait pas.", "Cherche la réponse dans la donnée 1. Pour quelle question n’y est-elle pas ?"],
@@ -280,7 +280,7 @@ const STEPS = [
     note: "Ce partage est celui du corrigé. Les plis se lisent sur les sédiments, « plissés » dans la légende." } },
 
 /* ===== 6. le retour ===== */
-{ cle: "feuille", beat: 6, scene: "coupe", set: LIEU("vignettes", "À toi de dessiner", ""), ctl: "feuille", need: () => !!S.geF.feuille, needLabel: "Dessine d’abord", sujet: "schématiser une collision",
+{ cle: "feuille", beat: 6, scene: "coupe", cadreToile: [0, 0, 1000, 720], set: LIEU("vignettes", "À toi de dessiner", ""), ctl: "feuille", need: () => !!S.geF.feuille, needLabel: "Dessine d’abord", sujet: "schématiser une collision",
   text: ["Le programme te demande un schéma de synthèse.", { t: "Dessine une collision en trois vignettes : avant, pendant, après.", fort: true }] },
 { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],
   text: ["Une lave sous-marine à 2 634 m : c’est la trace d’un océan fermé.", { t: "Tu sais maintenant lire une coupe, et dire ce que chaque indice montre.", fort: true }], html: () => finHTML() },
@@ -347,9 +347,9 @@ function monterChaine(st) {
   const attendus = () => (C.libre ? C.libre(Z.pose.map(rang)) : [Z.pose.length]);
   const sync = (msg, rate) => {
     const fini = Z.pose.length >= nM, li = (t, c = "") => `<li${c ? ` class="${c}"` : ""}>${t}</li>`;
-    const L = [...(C.debut ? [li(C.debut)] : []), ...Z.pose.map((i) => li(tous[i])), ...(fini && C.fin ? [li(C.fin)] : []), ...(fini && C.retour ? [li(`↺ ${C.retour}`, "ge-retour")] : [])];
+    const L = [...(C.debut ? [li(C.debut)] : []), ...Z.pose.map((i) => li(tous[i])), ...(fini && C.fin ? [li(C.fin)] : [])];
     const dit = $("#gedit"), pile = $("#gechx"); pile.before(dit);
-    $("#gepose").innerHTML = !L.length ? "" : ty(C.phrase ? `<p class="ge-phrase">${Z.pose.map((i) => tous[i]).join(" ")}${fini ? "" : " …"}</p>` : C.oui ? `<ul class="ge-chaine ge-idees">${L.join("")}</ul>` : `<ol class="ge-chaine">${L.join("")}</ol>`);
+    $("#gepose").innerHTML = !L.length ? "" : ty(C.phrase ? `<p class="ge-phrase">${Z.pose.map((i) => tous[i]).join(" ")}${fini ? "" : " …"}</p>` : `<ol class="ge-chaine">${L.join("")}</ol>`);
     $("#gedit").innerHTML = ty(msg || (fini ? "" : C.ouvre || (C.phrase ? "Choisis le premier morceau." : C.debut ? "Choisis le maillon suivant." : "Choisis le premier maillon.")));
     $("#gechx").innerHTML = fini ? "" : C.ordre.filter((i) => !Z.pose.includes(i) && !(rang(i) >= 0 && Z.pose.map(rang).includes(rang(i)))).map((i) => `<button type="button" class="ctl-btn ge-choix" data-m="${i}"${Z.ko.has(i) ? " disabled" : ""}>${ty(tous[i])}</button>`).join("");
     $("#gefin").innerHTML = fini ? fiches(ty(typeof C.suite === "function" ? C.suite() : C.suite)) : "";
@@ -361,7 +361,7 @@ function monterChaine(st) {
     if (rang(i) >= 0 && attendus().includes(rang(i))) {
       Z.pose.push(i); Z.ko = new Set([...Z.ko].filter((j) => rang(j) < 0)); const p = C.P && C.P[Z.pose.length - 1], fini = Z.pose.length >= nM;
       if (p) { garder(st, p); ctx.stop(); ctx.tween(sc, p, 900); }
-      sync(fini ? (C.phrase ? "<b>Ta phrase est complète.</b>" : C.retour ? "<b>La boucle est fermée.</b>" : C.oui ? "<b>Tes trois idées y sont.</b>" : "<b>Ta chaîne est complète.</b>") : C.oui ? `${C.oui[rang(i)]} Encore une figure.` : "Oui. Et ensuite ?"); ctx.majNav();
+      sync(fini ? (C.phrase ? "<b>Ta phrase est complète.</b>" : C.bravo ? `<b>${C.bravo}</b>` : "<b>Ta chaîne est complète.</b>") : "Oui. Et ensuite ?"); ctx.majNav();
     } else { Z.ko.add(i); sync(rang(i) < 0 ? C.X[i - nM - V.length][1] : `Pas maintenant. ${C.I[Z.pose.length]}`, i); }
     if (Z.pose.length >= nM) versSuivant(); else suivantLibre("[data-m]");
   };
@@ -392,7 +392,7 @@ const relier = (o) => ({ html: () => RELIER_HTML, init: (st) => monterRelier(st,
 const CTL = {
   chaine: { html: () => CHAINE_HTML, init: monterChaine },
   // pousser la bande jusqu'à 70 km, puis prévoir la suite
-  regler: { html: () => ty(`<p class="ctl-note" id="gedit" aria-live="polite"></p><div class="ctl ge-regle"><button type="button" class="ge-pas" id="gemoins" aria-label="Pousser moins">−</button><label class="ge-cur"><span>Pousser</span><input type="range" id="gerj" min="0" max="30" step="1" value="0"></label><button type="button" class="ge-pas" id="geplus" aria-label="Pousser plus">+</button></div><div class="ctl ge-pile" id="gechx" role="group" aria-label="Ta réponse"></div><div class="ge-suite" id="gefin"></div>`),
+  regler: { html: () => ty(`<p class="ctl-note" id="gedit" aria-live="polite"></p><div class="ctl ge-regle"><button type="button" class="ge-pas" id="gemoins" aria-label="Pousser moins">−</button><label class="ge-cur"><span>Pousser</span><input type="range" id="gerj" min="0" max="30" step="1" value="0"></label><button type="button" class="ctl-btn ge-pas" id="geplus" aria-label="Pousser plus">+</button></div><div class="ctl ge-pile" id="gechx" role="group" aria-label="Ta réponse"></div><div class="ge-suite" id="gefin"></div>`),
     init(st) {
       const sc = scenes.coupe, r = $("#gerj"), G = S.geRg, BUT = 30;
       const OPT = [["Elle reste la même", "À 70 km, était-elle encore de 10 km ? Où va la roche ?"], ["Elle double", ""], ["Elle diminue de moitié", "La roche ne disparaît pas. Tu l’as vue monter en poussant."]];

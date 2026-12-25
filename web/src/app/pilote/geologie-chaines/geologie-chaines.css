@@ -19,7 +19,7 @@
 .pilote[data-pilote="geologie-chaines"] .ge-pas { min-width: 48px; padding: 0; font-size: 1.25rem; border-width: 1px; }
 .pilote[data-pilote="geologie-chaines"] .ctl-btn:hover:not(:disabled), .pilote[data-pilote="geologie-chaines"] .ge-pas:hover { background: var(--color-surface-container-low); }
 .pilote[data-pilote="geologie-chaines"] .ctl-btn.alt { border-color: transparent; text-decoration: underline; font-weight: 400; }
-.pilote[data-pilote="geologie-chaines"] .ctl-btn:disabled { opacity: .35; cursor: default; }
+.pilote[data-pilote="geologie-chaines"] :is(.ctl-btn, .ge-pas):disabled { opacity: .35; cursor: default; }
 
 .pilote[data-pilote="geologie-chaines"] :is(.ctl-btn, .ge-pas, .ge-cur input):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
 
