@@ -27,11 +27,11 @@ export function StructuresGroupesPilote({ premiere }: { premiere?: PremiereEtape
             nouveau ? Une table de seize cases répond, et elle contient toute la leçon.
           </li>
           <li>
-            <b>L’idée avant le mot.</b> Loi interne, neutre, symétrique, groupe : tu essaies avec des nombres, tu vois ce qui
+            <b>L’idée avant le mot.</b> Loi interne, neutre, symétrique, groupe : tu essaies avec des nombres, tu vois ce qui
             casse, puis le mot arrive.
           </li>
           <li>
-            <b>Des preuves ligne par ligne.</b> Chaque preuve s’écrit devant toi, avec la raison de chaque ligne : le sous-groupe,
+            <b>Des preuves ligne par ligne.</b> Chaque preuve s’écrit devant toi, avec la raison de chaque ligne : le sous-groupe,
             l’homomorphisme, et le groupe reçu d’un autre.
           </li>
           <li>
