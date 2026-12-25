@@ -37,7 +37,7 @@ export const NOYAUX: CatalogueLecon = {
   lecon: "noyaux",
   matiere: "physique",
   signature:
-    "soleil,charbon,gravite,aston,eddington,sav-test,sav-rappel,einstein,pile,un-gramme,mev-ev,u-mev,peser,dm-def,calc-dm,v-dm,axe-energie,sens,formation,dm-inverse,par-nucleon,rn-po,u-par-nucleon,aston-courbe,aston-lire,rappel,trois-niveaux,bilan-masse,signe,deux-routes,deux-voies,fer-fer,fission-eq,fission-bilan,gramme,type,retour-eq,retour-de,retour-duree,usages,dangers,bac,bac-elib,bac-dm-ecart,bac-dm,bac-copie,bac-2022-lit,bac-2022-num,bac-2b,bac-erreur,q1,q2,q3,fin",
+    "soleil,charbon,gravite,aston,eddington,sav-test,sav-rappel,einstein,pile,un-gramme,mev-ev,u-mev,peser,dm-def,calc-dm,v-dm,axe-energie,sens,formation,dm-inverse,par-nucleon,rn-po,u-par-nucleon,aston-courbe,aston-lire,rappel,trois-niveaux,bilan-masse,signe,deux-routes,deux-voies,fer-fer,fission-eq,fission-bilan,gramme,type,retour-eq,retour-de,retour-duree,usages,dangers,bac,bac-elib,bac-dm-ecart,bac-dm,bac-copie,bac-2022-lit,bac-2022-num,bac-2b,bac-erreur,bac-redige,q1,q2,q3,fin",
   questions: {
     charbon: { capacites: [], juste: null, options: [{ t: "Quelques milliers d’années", e: "aucune" }, { t: "Quelques millions d’années", e: "aucune" }, { t: "Quelques milliards d’années", e: "aucune" }] },
     aston: { capacites: [], juste: null, options: [{ t: "Les 4 hydrogènes pèsent plus", e: "aucune" }, { t: "Exactement pareil : 4 nucléons d", e: "aucune" }, { t: "L’hélium pèse plus : ses neutron", e: "aucune" }] },
