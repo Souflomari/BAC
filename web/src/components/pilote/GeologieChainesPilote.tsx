@@ -26,7 +26,7 @@ export function GeologieChainesPilote({ premiere }: { premiere?: PremiereEtape }
             <b>Une lave au mauvais endroit.</b> Tu cherches comment elle est montée là.
           </li>
           <li>
-            <b>Une méthode pour les coupes.</b> Je lis, donc je déduis&nbsp;: elle sert à chaque document.
+            <b>Une méthode pour les coupes.</b> Je lis, donc je déduis&#8239;: elle sert à chaque document.
           </li>
           <li>
             <b>Le Rif, au nord du Maroc.</b> Tu lis d’où viennent ses nappes.

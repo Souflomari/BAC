@@ -51,7 +51,7 @@ function svgPli(anti, num) {
 function svgBandes(num) {
   const L = [34, 32, 36, 30, 56, 30, 36, 32, 34]; let x = 10, s = "", n = "";
   L.forEach((l, i) => { const z = i < 5 ? i : 8 - i; s += ch(`M${x} 34 H${x + l} V150 H${x} Z`, OMBRE[z]); n += rond(x + l / 2, i % 2 ? 72 : 112, String(num[z])); x += l; });
-  return svg(172, `Neuf bandes de roches vues de dessus, numérotées. Au milieu, la couche ${num[4]}`, `${txt(170, 20, "vu de dessus\u00a0: le sol, aplani par l’érosion", { c: C.dim })}${s}${n}`);
+  return svg(172, `Neuf bandes de roches vues de dessus, numérotées. Au milieu, la couche ${num[4]}`, `${txt(170, 20, "vu de dessus\u202f: le sol, aplani par l’érosion", { c: C.dim })}${s}${n}`);
 }
 /** un pli isolé, son plan axial incliné de a degrés, une flèche numérotée */
 function svgAxe(a, ou) {
