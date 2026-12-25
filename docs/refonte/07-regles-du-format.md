@@ -80,11 +80,25 @@ vérifier » dans la remise, et ne s'affiche pas à l'élève.
 tiret cadratin, pas d'émoji, pas de point d'exclamation, pas de superlatif. Le vocabulaire est
 celui du bac ; un mot nouveau a sa fiche (`[[cle|mot]]`).
 
+**B11 — L'énigme d'abord** (ADR 0054, idée 3). La partie 0 est l'énigme, la partie 1 est « Ce qu'il
+faut savoir », la partie 2 commence la leçon. L'élève lit d'abord une question qui lui donne une raison
+d'apprendre, puis vérifie ses acquis. Quatre conséquences :
+
+- l'énigme se comprend sans la partie 1 : un mot qui n'y est expliqué qu'ensuite est cliquable
+  (`[[cle|mot]]`) ou s'explique en une courte phrase ;
+- la première étape de la partie 1 dit pourquoi on s'arrête (« Avant de répondre, un rappel… ») ;
+- l'énigme ne donne pas la réponse du contrôle des acquis, ni l'inverse : ni dans le texte, ni dans les
+  retours, ni sur la scène ;
+- le bouton « Je le sais : passer à la suite » mène à la première étape de la partie 2.
+
+Quand l'énigme a besoin de ce que la partie 1 enseigne, on la coupe : la question ouverte d'abord, la suite de
+l'enquête après le contrôle des acquis (`expression-genetique` : Pauling avant, Ingram après).
+
 ## 3. La marche à suivre pour une nouvelle leçon
 
 1. **Lire** : la fiche bible de la notion, ses capacités dans le référentiel, les sujets réels
    (`docs/sujets/`), et un pilote de la même matière en entier.
-2. **Écrire le plan** avant toute étape : l'énigme d'ouverture ; la chaîne des idées (chacune
+2. **Écrire le plan** avant toute étape : l'énigme d'ouverture, avant le contrôle des acquis (B11) ; la chaîne des idées (chacune
    repose sur les précédentes) ; les paris, avec la conception erronée que chacun affronte ; la
    place de la pause et du rappel ; l'exemple du bac et celui que l'élève complète. Le plan se
    relit avant d'écrire.

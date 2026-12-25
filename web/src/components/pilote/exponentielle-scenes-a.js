@@ -11,7 +11,7 @@ export function scenesA(ctx, O) {
 const { E, clamp, show, scene, lerp } = ctx;
 const { fx, setFx, titre } = O;
 
-/* ---------- 0. ce qu'il faut savoir : trois faits sur ln ---------- */
+/* ---------- 1. ce qu'il faut savoir : trois faits sur ln ---------- */
 scene("savoir", {
   p: { q: 0, qr: 0, r1: 0, r2: 0, r3: 0 },
   build(g) {
@@ -32,7 +32,7 @@ scene("savoir", {
   },
 });
 
-/* ---------- 1. l'énigme : le capital de Bernoulli, capitalisé n fois ---------- */
+/* ---------- 0. l'énigme : le capital de Bernoulli, capitalisé n fois ---------- */
 scene("interets", {
   p: { n: 1, stair: 0, fin: 0, ghost: 0, plaf: 0, courbe: 0 },
   // l'escalier du capital pour n périodes : palier k à la hauteur (1 + 1/n)^k ; au-delà de 400 marches,

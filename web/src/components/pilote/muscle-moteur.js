@@ -6,7 +6,7 @@
  * Plan d’auteur : docs/refonte/specs/muscle.md (il fait foi pour l’ordre, les paris et les leurres) ;
  * règles : docs/refonte/07-regles-du-format.md.
  *
- * Douze parties, 45 étapes : ce qu’il faut savoir, l’énigme (la rigidité), le myogramme, dans la fibre, le
+ * Douze parties, 45 étapes : l’énigme (la rigidité), ce qu’il faut savoir, le myogramme, dans la fibre, le
  * sarcomère se raccourcit (la figure-clé : « le sarcomère qui glisse »), le moteur moléculaire, retour à l’énigme,
  * chaleur et consommation, régénérer l’ATP, deux types de fibres, au bac, le bilan.
  * Couvertes : svt-svt 1.2.1 à 1.2.9 et la partie « muscle » de 1.3.1 ; svt-pc 1.2.1 à 1.2.9 et 1.3.1.
@@ -62,23 +62,23 @@ const INDICATIF = "(barème indicatif)";
 
 /* ---------- les étapes ---------- */
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "v-savoir", beat: 0, scene: "cycle", set: CY({ tete: 0, ca: 0, tit: "Ce qu’on sait déjà", sub: "un filament d’actine, un filament de myosine" }), sujet: "la réaction qui libère l’énergie qu’une cellule utilise",
-  text: ["Une cellule musculaire se contracte : elle utilise pour cela l’énergie d’une réaction chimique.", { t: "Quelle réaction libère l’énergie qu’une cellule utilise directement ?", fort: true }],
+
+/* ===== 0. l'énigme ===== */
+{ cle: "rigidite", beat: 0, scene: "cycle", set: CY({ tete: 0, ca: 0, atp: 0, tit: "L’énigme", sub: "après la mort" }), sujet: "ce que devient un muscle privé d’ATP",
+  text: ["Après la mort, les cellules ne régénèrent plus leur [[atp|ATP]].", { t: "Que deviennent les muscles ?", fort: true }],
+  pari: { label: "Ton pari",
+    apres: { html: "Les muscles deviennent raides : c’est la [[rigidite|rigidité cadavérique]]. <b>Trois questions restent ouvertes : qu’est-ce qui raccourcit dans un muscle ? pourquoi un muscle sans ATP se bloque-t-il au lieu de se relâcher ? comment un muscle vivant ne manque-t-il jamais d’ATP ?</b>" },
+    ...BET([
+    ["ils deviennent mous", "Tu as pensé qu’un muscle à l’arrêt ne peut que se relâcher. Les muscles deviennent raides : c’est la rigidité cadavérique."],
+    ["ils deviennent raides", "Tu avais vu juste : sans ATP, les muscles se raidissent. C’est la rigidité cadavérique.", 1],
+    ["ils restent comme avant", "Tu as pensé que l’arrêt de l’ATP ne change rien au muscle. Les muscles deviennent raides : c’est la rigidité cadavérique."]]) } },
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "v-savoir", beat: 1, scene: "cycle", set: CY({ tete: 0, ca: 0, tit: "Ce qu’on sait déjà", sub: "un filament d’actine, un filament de myosine" }), sujet: "la réaction qui libère l’énergie qu’une cellule utilise",
+  text: ["Commence par le muscle vivant. Une cellule musculaire se contracte : elle utilise pour cela l’énergie d’une réaction chimique.", { t: "Quelle réaction libère l’énergie qu’une cellule utilise directement ?", fort: true }],
   verifie: { reveal: [{ p: { eq: 1 }, d: 900 }], apres: { html: "Si cette réaction t’a échappé, la leçon sur la respiration et la fermentation la reprend pas à pas." }, ...VF([
     ["l’hydrolyse de l’ATP en ADP + Pi", true, "Oui : l’hydrolyse de l’ATP libère l’énergie que la cellule utilise directement ; la respiration, elle, sert à refaire l’ATP."],
     ["l’oxydation du glucose par la respiration", false, "Tu as pris la source lointaine pour la source directe. L’oxydation du glucose sert à refaire l’ATP ; c’est l’hydrolyse de l’ATP qui libère l’énergie utilisée.", "Le glucose fournit-il l’énergie à la cellule directement, ou par une autre molécule ?"],
     ["la synthèse de l’ATP à partir d’ADP + Pi", false, "Tu as inversé le sens de la réaction. La synthèse de l’ATP demande de l’énergie ; c’est son hydrolyse qui en libère.", "Dans quel sens la réaction libère-t-elle de l’énergie : de l’ATP vers ADP + Pi, ou l’inverse ?"]]) } },
-
-/* ===== 1. l'énigme ===== */
-{ cle: "rigidite", beat: 1, scene: "cycle", set: CY({ tete: 0, ca: 0, atp: 0, tit: "L’énigme", sub: "après la mort" }), sujet: "ce que devient un muscle privé d’ATP",
-  text: ["Après la mort, les cellules ne régénèrent plus leur ATP.", { t: "Que deviennent les muscles ?", fort: true }],
-  pari: { label: "Ton pari",
-    apres: { html: "Les muscles deviennent raides : c’est la [[rigidite|rigidité cadavérique]]. <b>Trois questions restent ouvertes : qu’est-ce qui raccourcit dans un muscle ? pourquoi un muscle sans ATP se bloque-t-il au lieu de se relâcher ? comment un muscle vivant ne manque-t-il jamais d’ATP ?</b>" },
-    ...BET([
-    ["ils deviennent mous", "Tu as pensé qu’un muscle sans énergie ne peut que se relâcher. Les muscles deviennent raides : c’est la rigidité cadavérique."],
-    ["ils deviennent raides", "Tu avais vu juste : sans ATP, les muscles se raidissent. C’est la rigidité cadavérique.", 1],
-    ["ils restent comme avant", "Tu as pensé que l’arrêt de l’ATP ne change rien au muscle. Les muscles deviennent raides : c’est la rigidité cadavérique."]]) } },
 
 /* ===== 2. le myogramme ===== */
 { cle: "secousse", beat: 2, scene: "myo", set: MY({ jeu: "secousse", ph: 0, tit: "Un myogramme", sub: "la tension du muscle au cours du temps" }), sujet: "le temps de latence sur un myogramme",
@@ -386,7 +386,7 @@ const STEPS = [
 
 /* ---------- les parties ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Le myogramme", court: "Myogramme" },
+  { name: "L’énigme", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Le myogramme", court: "Myogramme" },
   { name: "Dans la fibre", court: "Fibre" }, { name: "Le sarcomère se raccourcit", court: "Sarcomère" }, { name: "Le moteur moléculaire", court: "Moteur" },
   { name: "Retour à l’énigme", court: "Retour" }, { name: "Chaleur et consommation", court: "Chaleur" }, { name: "Régénérer l’ATP", court: "ATP" },
   { name: "Deux types de fibres", court: "Fibres" }, { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },
@@ -395,6 +395,7 @@ const BEATS = [
 /* ---------- les mots ---------- */
 const mots = {
   myogramme: { t: "myogramme", d: "L’enregistrement de la tension d’un muscle au cours du temps, quand on le stimule." },
+  atp: { t: "ATP", d: "Une petite molécule présente dans toutes les cellules vivantes. Tu l’as rencontrée dans la leçon sur la respiration." },
   rigidite: { t: "rigidité cadavérique", d: "Le raidissement des muscles après la mort. Pour aller plus loin : c’est un fait d’observation que la leçon explique ensuite ; il n’est pas à savoir pour lui-même." },
   reticulum: { t: "réticulum sarcoplasmique", d: "Un réseau de la cellule musculaire qui stocke les ions Ca²⁺ et les libère quand le muscle est excité." },
   myofibrille: { t: "myofibrille", d: "Un cylindre très fin, qui parcourt la fibre dans sa longueur. Elle est faite d’une suite de sarcomères, d’où l’aspect strié de la fibre." },

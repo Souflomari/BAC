@@ -27,10 +27,10 @@ export const DENOMBREMENT: CatalogueLecon = {
   lecon: "denombrement",
   matiere: "maths",
   signature:
-    "savoir,pompons,remise,sans-remise,ordre,simultane,puissance,trois-fils,paquets,diviser,retour,symetrie,tous,proba,deux-comptes,et,ou,rappel,traduire,contraire,au-moins,inter,reunion,places,somme,bac-geste,bac-copie,bac-b,bac-c,seul-total,seul-a,seul-b,seul-c,double,fin",
+    "pompons,savoir,remise,sans-remise,ordre,simultane,puissance,trois-fils,paquets,diviser,retour,symetrie,tous,proba,deux-comptes,et,ou,rappel,traduire,contraire,au-moins,inter,reunion,places,somme,bac-geste,bac-copie,bac-b,bac-c,seul-total,seul-a,seul-b,seul-c,double,fin",
   questions: {
-    savoir: { capacites: PRO, juste: 0, options: [{ t: "2/5", e: "aucune" }, { t: "1/2", e: "den.couleurs-egales" }, { t: "2/3", e: "aucune" }] },
     pompons: { capacites: [], juste: null, options: [{ t: "30", e: "aucune" }, { t: "120", e: "aucune" }, { t: "720", e: "aucune" }] },
+    savoir: { capacites: PRO, juste: 0, options: [{ t: "2/5", e: "aucune" }, { t: "1/2", e: "den.couleurs-egales" }, { t: "2/3", e: "aucune" }] },
     remise: { capacites: MOD, juste: 0, options: [{ t: "25", e: "aucune" }, { t: "10", e: "den.choix-ajoutes" }, { t: "9", e: "den.choix-ajoutes" }] },
     "sans-remise": { capacites: MOD, juste: 0, options: [{ t: "20", e: "aucune" }, { t: "25", e: "den.remise-confondue" }, { t: "24", e: "inattention" }] },
     ordre: { capacites: [], juste: null, options: [{ t: "20", e: "aucune" }, { t: "10", e: "aucune" }, { t: "15", e: "aucune" }] },

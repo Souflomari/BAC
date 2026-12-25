@@ -40,11 +40,11 @@ export const DIPOLE_RL: CatalogueLecon = {
   lecon: "dipole-rl",
   matiere: "physique",
   signature:
-    "sav-test,sav-rappel,deux-lampes,etincelle,bobine,convention,pente-tension,bobine-reelle,triangle,triangle-L,allure,u0,i-saute,pas-pari,permanent,ed-maille,ed-forme,meme-equation,verif,dim,uL-t,rappel,tau-63,double-L,double-R,influence-E,curseurs,r-palier,rupture-pari,ed-rupture,rupture-tau,uL-rupture,surtension,energie-pari,energie-etablir,energie-calc,oscillo,oscillo-voies,retour-lampes,bac,bac-ed,bac-AB,bac-L,bac-uL,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
+    "deux-lampes,etincelle,sav-test,sav-rappel,bobine,convention,pente-tension,bobine-reelle,triangle,triangle-L,allure,u0,i-saute,pas-pari,permanent,ed-maille,ed-forme,meme-equation,verif,dim,uL-t,rappel,tau-63,double-L,double-R,influence-E,curseurs,r-palier,rupture-pari,ed-rupture,rupture-tau,uL-rupture,surtension,energie-pari,energie-etablir,energie-calc,oscillo,oscillo-voies,retour-lampes,bac,bac-ed,bac-AB,bac-L,bac-uL,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "environ 3,8 V : 63 % de E", e: "aucune" }, { t: "6 V : la charge est finie", e: "aucune" }, { t: "environ 2,2 V : 37 % de E", e: "aucune" }] },
     "deux-lampes": { capacites: [], juste: null, options: [{ t: "les deux lampes s’allument ensem", e: "aucune" }, { t: "L2 s’allume en retard, puis bril", e: "aucune" }, { t: "L2 ne s’allume jamais : la bobin", e: "aucune" }] },
     etincelle: { capacites: [], juste: null, options: [{ t: "au contact seulement", e: "aucune" }, { t: "à la rupture seulement", e: "aucune" }, { t: "aux deux, pareilles", e: "aucune" }, { t: "nulle part : une pile est trop f", e: "aucune" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "environ 3,8 V : 63 % de E", e: "aucune" }, { t: "6 V : la charge est finie", e: "aucune" }, { t: "environ 2,2 V : 37 % de E", e: "aucune" }] },
     bobine: { capacites: SIGN, juste: 0, options: [{ t: "la résistance du fil de la bobin", e: "aucune" }, { t: "une résistance qu’on ajoute en s", e: "aucune" }, { t: "nulle pour une bonne bobine, don", e: "aucune" }] },
     convention: { capacites: CONV, juste: 0, options: [{ t: "pointe vers le haut, à l’opposé", e: "aucune" }, { t: "suit le sens de i, vers le bas", e: "aucune" }, { t: "se choisit librement : la bobine", e: "aucune" }] },
     "pente-tension": { capacites: UEXPR, juste: 0, options: [{ t: "7,5 V : L·Δi/Δt", e: "aucune" }, { t: "0,06 V : L·i", e: "rl.li-ldidt" }, { t: "0 : une bobine est un simple fil", e: "aucune" }] },

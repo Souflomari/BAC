@@ -27,11 +27,11 @@ export const LIMITES: CatalogueLecon = {
   lecon: "limites",
   matiere: "maths",
   signature:
-    "sav-test,cuve,cuve-pari,cuve-curseur,nom-limite,signe-zero,trois-formes,trois,fi-nom,dominant,quotient,berkeley,trou,factoriser,rappel,zero-zero,conjugue,gendarmes,composee,continu-pari,continu-def,recoller,droite,retour-cuve,bac,bac-calc,bac-2,bac-2-droite,bac-2-fin,q1,q2,q3,fin",
+    "cuve,cuve-pari,cuve-curseur,sav-test,nom-limite,signe-zero,trois-formes,trois,fi-nom,dominant,quotient,berkeley,trou,factoriser,rappel,zero-zero,conjugue,gendarmes,composee,continu-pari,continu-def,recoller,droite,retour-cuve,bac,bac-calc,bac-2,bac-2-droite,bac-2-fin,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "+∞", e: "aucune" }, { t: "0", e: "aucune" }, { t: "−∞", e: "limites.cote-ignore" }] },
     cuve: { capacites: [], juste: 0, options: [{ t: "24 g/L", e: "aucune" }, { t: "120 g/L", e: "aucune" }, { t: "30 g/L", e: "aucune" }] },
     "cuve-pari": { capacites: [], juste: null, options: [{ t: "grandit sans fin, jour après jou", e: "aucune" }, { t: "approche une valeur sans l’attei", e: "aucune" }, { t: "atteint une valeur, puis s’y arr", e: "aucune" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "+∞", e: "aucune" }, { t: "0", e: "aucune" }, { t: "−∞", e: "limites.cote-ignore" }] },
     "signe-zero": { capacites: LIM_ASY, juste: 0, options: [{ t: "elle vaut −∞", e: "aucune" }, { t: "elle vaut +∞", e: "limites.cote-ignore" }, { t: "elle n’existe pas", e: "limites.determinee-jugee-indeterminee" }] },
     "trois-formes": { capacites: [], juste: null, options: [{ t: "tend vers 0", e: "aucune" }, { t: "tend vers +∞", e: "aucune" }, { t: "n’a pas de limite", e: "aucune" }] },
     "fi-nom": { capacites: [], juste: 0, options: [{ t: "0 × (+∞)", e: "aucune" }, { t: "3/0⁺", e: "limites.determinee-jugee-indeterminee" }, { t: "(+∞) + (+∞)", e: "limites.determinee-jugee-indeterminee" }] },

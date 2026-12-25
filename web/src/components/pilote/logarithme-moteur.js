@@ -4,8 +4,8 @@
  * Leçon « Fonction logarithme népérien », séance 1 « Pourquoi ln » (V3, refonte 2026-10 :
  * docs/refonte/05-audit-v2-plan-v3.md §3.1, §3.2, §4).
  *
- * Onze parties : ce qu'il faut savoir (les puissances, un test pour passer le rappel),
- * l'énigme de Napier, la table des puissances de 2, les trous et les pas de 1 %, la règle à
+ * Onze parties : l'énigme de Napier,
+ * ce qu'il faut savoir (les puissances, un test pour passer le rappel), la table des puissances de 2, les trous et les pas de 1 %, la règle à
  * calcul, l'aire sous l'hyperbole (et les pas de l'élève à côté des aires), la dérivée et la
  * définition du bac, ce que dit la courbe de ln (e, à gauche de 1, l'ensemble de définition,
  * le signe, la croissance), les règles de ln (chacune avec un pari ou un geste, et le retour à
@@ -679,7 +679,7 @@ scene('end',{
 
 /* ---------- le script ---------- */
 const L2=Math.log10(2),L3=Math.log10(3);
-const BEATS=[{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'La table',court:'Table'},{name:'Les trous',court:'Trous'},
+const BEATS=[{name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'La table',court:'Table'},{name:'Les trous',court:'Trous'},
   {name:'La règle',court:'Règle'},{name:'L’aire',court:'Aire'},{name:'La dérivée',court:'Dérivée'},{name:'La courbe de ln',court:'Courbe'},
   {name:'Les règles de ln',court:'Règles'},{name:'Au bac'},{name:'Bilan'}];
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
@@ -688,31 +688,31 @@ const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice}
 const NW=s=>`<span class="nw">${s}</span>`;
 const I0=NW(']0,+∞['),I01=NW(']0,1['),I1=NW(']1,+∞[');
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'savoir',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,blk:0,join:0,res:0},ctl:'saut',
-  text:['Avant l’énigme, un seul outil : les [[puissance|puissances]]. Un test : réussi du premier coup, il te permet de passer le rappel.',{t:'Combien vaut 2<sup>4</sup> × 2<sup>3</sup> ?',fort:true}],
-  verifie:{...VF([
-    ['2<sup>7</sup>',true,'Oui : quatre 2, puis trois 2, soit sept 2 multipliés : 2<sup>7</sup> = 128. On additionne les exposants.'],
-    ['2<sup>12</sup>',false,'Ce serait 4 × 3 = 12 facteurs. Or 2<sup>4</sup> × 2<sup>3</sup> met bout à bout quatre 2 et trois 2 : sept facteurs, 2<sup>7</sup>.','Tu as multiplié les exposants. Écris les 2 un par un : combien y en a-t-il en tout ?'],
-    ['4<sup>7</sup>',false,'On ne multiplie pas les bases : chaque facteur reste un 2. Sept 2 à la suite : 2<sup>7</sup>.','Les exposants s’additionnent, mais la base ne change pas : chaque facteur est un 2.']]),reveal:[{p:{qr:1},d:700}]}},
-{cle:'sav-rappel',beat:0,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{blk:1},d:1400,w:700},{p:{join:1},d:1100,w:600},{p:{res:1},d:700,w:200}],
-  text:['2<sup>3</sup> se lit « 2 puissance 3 » : c’est 2 × 2 × 2 = 8. Le petit 3 est l’[[exposant]] : il compte les facteurs.',
-    {t:'Pour 2<sup>2</sup> × 2<sup>3</sup>, on met les facteurs bout à bout : deux 2, puis trois 2.',a:1},
-    {t:'Cinq 2 à la suite : 2<sup>2</sup> × 2<sup>3</sup> = 2<sup>5</sup> = 32. On additionne les exposants.',a:3,fort:true}],
-  tex:[['2^a \\times 2^b = 2^{a+b}','2^a × 2^b = 2^(a+b)']]},
 
-/* ===== 1. l'énigme ===== */
-{cle:'napier',beat:1,scene:'ledger',tag:'1614 · Édimbourg',set:{mul:1,mx:0,rows:0,res:0,add:0,addc:0,q:0},seq:[{p:{rows:7},d:4200,w:900},{p:{res:1},d:700}],
+/* ===== 0. l'énigme ===== */
+{cle:'napier',beat:0,scene:'ledger',tag:'1614 · Édimbourg',set:{mul:1,mx:0,rows:0,res:0,add:0,addc:0,q:0},seq:[{p:{rows:7},d:4200,w:900},{p:{res:1},d:700}],
   text:['Édimbourg, 1614. John Napier regarde les astronomes de son temps se noyer dans les calculs.','Pour prédire où sera une planète, il faut multiplier des nombres comme ceux-ci, à la main, des centaines de fois.',
     {t:'Une seule de ces multiplications : 49 produits de chiffres, sept lignes à décaler, des retenues partout.',a:0},
     {t:'Une erreur sur un chiffre, et la planète n’est plus là où on l’attend.',a:1,fort:true}]},
-{cle:'add',beat:1,scene:'ledger',seq:[{p:{mx:1},d:900,w:200},{p:{add:1},d:500},{p:{add:8},d:1800},{p:{addc:1},d:500}],
+{cle:'add',beat:0,scene:'ledger',seq:[{p:{mx:1},d:900,w:200},{p:{add:1},d:500},{p:{add:8},d:1800},{p:{addc:1},d:500}],
   text:['Pose maintenant les mêmes nombres en addition.',{t:'Sept petites additions de chiffres, de droite à gauche, sur une seule ligne.',a:2},{t:'L’addition est rapide et sûre. La multiplication est lente et fragile.',a:3,fort:true}]},
-{cle:'reve',beat:1,scene:'ledger',seq:[{p:{q:1},d:900}],
+{cle:'reve',beat:0,scene:'ledger',seq:[{p:{q:1},d:900}],
   text:['Le rêve de Napier : une fonction <i>f</i> qui change chaque multiplication en addition.','Si elle existe, combien vaut forcément <i>f</i>(1) ?'],
   pari:VF([['0',true,'Oui : 1 = 1 × 1, donc <i>f</i>(1) = <i>f</i>(1) + <i>f</i>(1). Le seul nombre égal à son double, c’est 0. Reste à savoir si une telle fonction existe : ce calcul reviendra à la fin.'],
     ['1',false,'1 = 1 × 1, donc <i>f</i>(1) = <i>f</i>(1) + <i>f</i>(1). Si <i>f</i>(1) valait 1, on aurait 1 = 2. Le seul nombre égal à son double est 0.','Écris 1 = 1 × 1, puis applique la règle du rêve.'],
     ['2',false,'2 = 1 + 1 : tu as additionné les nombres. Ce sont leurs images qui s’additionnent : <i>f</i>(1) = <i>f</i>(1) + <i>f</i>(1), ce qui force <i>f</i>(1) = 0.','Écris 1 = 1 × 1, puis applique la règle du rêve.']])},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'savoir',beat:1,scene:'savoir',set:{q:1,qr:0,r1:0,blk:0,join:0,res:0},ctl:'saut',
+  text:['Pour chercher une telle fonction, un seul outil : les [[puissance|puissances]]. Un test : réussi du premier coup, il te permet de passer le rappel.',{t:'Combien vaut 2<sup>4</sup> × 2<sup>3</sup> ?',fort:true}],
+  verifie:{...VF([
+    ['2<sup>7</sup>',true,'Oui : quatre 2, puis trois 2, soit sept 2 multipliés : 2<sup>7</sup> = 128. On additionne les exposants.'],
+    ['2<sup>12</sup>',false,'Ce serait 4 × 3 = 12 facteurs. Or 2<sup>4</sup> × 2<sup>3</sup> met bout à bout quatre 2 et trois 2 : sept facteurs, 2<sup>7</sup>.','Tu as multiplié les exposants. Écris les 2 un par un : combien y en a-t-il en tout ?'],
+    ['4<sup>7</sup>',false,'On ne multiplie pas les bases : chaque facteur reste un 2. Sept 2 à la suite : 2<sup>7</sup>.','Les exposants s’additionnent, mais la base ne change pas : chaque facteur est un 2.']]),reveal:[{p:{qr:1},d:700}]}},
+{cle:'sav-rappel',beat:1,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{blk:1},d:1400,w:700},{p:{join:1},d:1100,w:600},{p:{res:1},d:700,w:200}],
+  text:['2<sup>3</sup> se lit « 2 puissance 3 » : c’est 2 × 2 × 2 = 8. Le petit 3 est l’[[exposant]] : il compte les facteurs.',
+    {t:'Pour 2<sup>2</sup> × 2<sup>3</sup>, on met les facteurs bout à bout : deux 2, puis trois 2.',a:1},
+    {t:'Cinq 2 à la suite : 2<sup>2</sup> × 2<sup>3</sup> = 2<sup>5</sup> = 32. On additionne les exposants.',a:3,fort:true}],
+  tex:[['2^a \\times 2^b = 2^{a+b}','2^a × 2^b = 2^(a+b)']]},
 
 /* ===== 2. la table ===== */
 {cle:'table',beat:2,scene:'table',set:{cells:0,arrA:0,arrB:0,log:0,gap:0,inter:0,demo:0,jump:0},seq:[{p:{cells:11},d:3400,w:200},{p:{arrA:10},d:2800,w:400},{p:{arrB:10},d:1800,w:400}],
@@ -1088,7 +1088,7 @@ S.tries=0;S.eFound=false;S.eMontre=false;S.eEssais=0;S.eDispo=false;
 const $=ctx.$;
 // le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer le rappel
 function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='savoir')return;
-  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="napier">Passer à l’énigme →</button>`;}
+  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="table">Passer à la suite →</button>`;}
 let minuteur=null;
 const CTL={
   saut:{html:()=>'<div id="saut"></div>',init(){majSaut();}},

@@ -6,7 +6,7 @@
  * Plan d'auteur : docs/refonte/specs/genetique-humaine.md (il fait foi pour l'ordre, les paris et les
  * leurres) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Douze parties, 41 étapes : ce qu'il faut savoir, l'énigme de Victoria, lire une famille, le couple
+ * Douze parties, 41 étapes : l'énigme de Victoria, ce qu'il faut savoir, lire une famille, le couple
  * décisif (la figure-clé : « l'arbre détective », la famille A), le risque pour un enfant, une autre
  * famille, les chromosomes sexuels, le retour à Victoria, compter les chromosomes (caryotypes et
  * non-disjonction), le diagnostic prénatal, deux exercices du bac, le bilan.
@@ -86,16 +86,9 @@ const FORME = "(forme indicative)";
 
 /* ---------- les étapes ---------- */
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "v-savoir", beat: 0, scene: "caryotype", set: KA({ tri: 1, sx: "XY", orig: 0, num: 0, tit: "Le caryotype d’un garçon" }), sujet: "d’où viennent le X et le Y d’un garçon",
-  text: ["Voici le caryotype d’un garçon : ses chromosomes, rangés par paires. Les deux derniers sont ses [[gonosome|gonosomes]], X et Y.", { t: "Un fils reçoit-il son X de son père ou de sa mère ?", fort: true }],
-  verifie: { reveal: [{ p: { orig: 1 }, d: 700 }], ...VF([
-    ["de sa mère : son père lui donne le Y", true, "Oui : un fils reçoit le Y de son père et son seul X de sa mère. Une fille reçoit un X de chacun de ses parents."],
-    ["de son père : il lui donne la paire XY", false, "Tu as confondu le caryotype d’un fils avec ce que son père transmet. Un père donne un seul gonosome à son fils : le Y.", "Un spermatozoïde contient-il la paire XY, ou un seul gonosome ?"],
-    ["de l’un ou de l’autre : cela dépend du hasard", false, "Tu as traité les gonosomes comme des autosomes. Le Y vient forcément du père : le seul X d’un fils vient donc de sa mère.", "Qui peut donner le Y à un garçon ?"]]) } },
 
-/* ===== 1. l'énigme ===== */
-{ cle: "victoria", beat: 1, scene: "arbre", tag: "1853 · la reine Victoria", set: AR({ fam: "victoria", leg: 1, ti: "La famille de la reine Victoria", su: "carré : homme · cercle : femme · plein : malade · arbre simplifié" }), sujet: "d’où vient l’allèle de Leopold",
+/* ===== 0. l'énigme ===== */
+{ cle: "victoria", beat: 0, scene: "arbre", tag: "1853 · la reine Victoria", set: AR({ fam: "victoria", leg: 1, ti: "La famille de la reine Victoria", su: "carré : homme · cercle : femme · plein : malade · arbre simplifié" }), sujet: "d’où vient l’allèle de Leopold",
   text: ["Leopold, plus jeune fils de la reine Victoria, est le premier de sa famille à manifester l’[[hemophilie|hémophilie]]. Ses trois frères aînés ne l’ont pas.", { t: "D’où vient l’allèle de la maladie, chez Leopold ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { cd: 1, lcd: 1 }, d: 800 }],
     apres: { html: "Un parent qui porte l’allèle sans être malade : chez une femme, on l’appelle [[conductrice]]. <b>Trois questions restent ouvertes : comment une femme saine transmet-elle une maladie ? pourquoi un fils, et pas les filles ? comment le prouver sur un arbre ?</b>" },
@@ -103,6 +96,13 @@ const STEPS = [
     ["d’un de ses parents, qui le porte sans être malade", "Tu avais vu juste : Alice et Béatrice, saines, portent aussi l’allèle. Trois enfants le portent, il était donc chez un parent.", 1],
     ["d’aucun parent : l’allèle est apparu chez Leopold", "Un allèle apparu chez Leopold seul n’expliquerait pas Alice et Béatrice, saines mais [[conductrice|conductrices]]. Trois enfants le portent : il était chez un parent."],
     ["d’un grand-parent, sans passer par ses parents", "Un allèle ne saute pas un parent : pour venir d’un grand-parent, il est passé par l’un des parents de Leopold, qui le portait sans être malade."]]) } },
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "v-savoir", beat: 1, scene: "caryotype", set: KA({ tri: 1, sx: "XY", orig: 0, num: 0, tit: "Le caryotype d’un garçon" }), sujet: "d’où viennent le X et le Y d’un garçon",
+  text: ["Pour suivre un allèle dans une famille, il faut savoir qui donne quel chromosome. Voici le caryotype d’un garçon : ses chromosomes, rangés par paires. Les deux derniers sont ses [[gonosome|gonosomes]], X et Y.", { t: "Un fils reçoit-il son X de son père ou de sa mère ?", fort: true }],
+  verifie: { reveal: [{ p: { orig: 1 }, d: 700 }], ...VF([
+    ["de sa mère : son père lui donne le Y", true, "Oui : un fils reçoit le Y de son père et son seul X de sa mère. Une fille reçoit un X de chacun de ses parents."],
+    ["de son père : il lui donne la paire XY", false, "Tu as confondu le caryotype d’un fils avec ce que son père transmet. Un père donne un seul gonosome à son fils : le Y.", "Un spermatozoïde contient-il la paire XY, ou un seul gonosome ?"],
+    ["de l’un ou de l’autre : cela dépend du hasard", false, "Tu as traité les gonosomes comme des autosomes. Le Y vient forcément du père : le seul X d’un fils vient donc de sa mère.", "Qui peut donner le Y à un garçon ?"]]) } },
 
 /* ===== 2. lire une famille ===== */
 { cle: "difficultes", beat: 2, scene: "arbre", set: AR({ fam: "A", leg: 1 }), sujet: "pourquoi l’Homme s’étudie par des arbres",
@@ -403,7 +403,7 @@ const STEPS = [
 
 /* ---------- les parties ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Lire une famille", court: "Arbre" },
+  { name: "L’énigme", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Lire une famille", court: "Arbre" },
   { name: "Le couple décisif", court: "Trio" }, { name: "Le risque pour un enfant", court: "Risque" }, { name: "Une autre famille", court: "Famille B" },
   { name: "Les chromosomes sexuels", court: "Gonosomes" }, { name: "Retour à Victoria", court: "Retour" }, { name: "Compter les chromosomes", court: "Caryotype" },
   { name: "Le diagnostic prénatal", court: "Prénatal" }, { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },

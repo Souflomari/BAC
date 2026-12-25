@@ -4,8 +4,8 @@
  * Leçon « Fonction réciproque, Rolle et accroissements finis » (format v3). Plan d'auteur :
  * docs/refonte/specs/reciproque.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties : ce qu'il faut savoir (résoudre y = ax + b en x), l'énigme (le réservoir cubique : du volume
- * au côté), un seul antécédent (restreindre, le nom, l'expression, l'intervalle J), la courbe de f⁻¹ (le
+ * Onze parties : l'énigme (le réservoir cubique : du volume
+ * au côté), ce qu'il faut savoir (résoudre y = ax + b en x), un seul antécédent (restreindre, le nom, l'expression, l'intervalle J), la courbe de f⁻¹ (le
  * reflet dans y = x, le sens, l'asymptote), la pente de f⁻¹ (m devient 1/m, le rappel du milieu, la formule,
  * la tangente verticale), le retour à l'énigme, deux extraits du bac (2020 et 2021), puis, pour la filière
  * SM, Rolle (1691), les accroissements finis, deux extraits du bac SM (2024 et 2019), et le bilan.
@@ -72,8 +72,8 @@ export function monterPilote(root) {
     const ZZ = (o = {}) => ({ ...ZT, ...o });
 
     const BEATS = [
-      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "L’énigme", court: "Énigme" },
+      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "Un seul antécédent", court: "Unique" },
       { name: "La courbe de f⁻¹", court: "Courbe" },
       { name: "La pente de f⁻¹", court: "Pente" },
@@ -98,24 +98,10 @@ export function monterPilote(root) {
     const OIJ2 = M("(O, \\vec{i}, \\vec{j})", "(O, i, j)");
 
     const STEPS = [
-      /* ===== 0. ce qu'il faut savoir ===== */
-      {
-        cle: "sav-test", beat: 0, scene: "savoir", set: { q: 1, qr: 0, r1: 0, r2: 0, r3: 0 }, sujet: "résoudre y = ax + b en x",
-        text: ["Avant l’énigme, un seul test : repartir d’une valeur pour retrouver son point de départ.", { t: `Si <i>y</i> = ${T.SAV.a}${x_} + ${T.SAV.b}, que vaut ${x_} ?`, fort: true }],
-        verifie: {
-          ...VF([
-            [`<i>x</i> = (<i>y</i> − ${T.SAV.b})/${T.SAV.a}`, true, `Oui : on retranche ${T.SAV.b}, puis on divise par ${T.SAV.a}, dans l’ordre inverse de celui de ${T.SAV.a}${x_} + ${T.SAV.b}.`],
-            [`<i>x</i> = (<i>y</i> + ${T.SAV.b})/${T.SAV.a}`, false, `Tu as ajouté ${T.SAV.b} au lieu de le retrancher. Pour défaire « + ${T.SAV.b} », on retranche ${T.SAV.b}.`, `Pour isoler ${x_}, que fait-on d’abord du + ${T.SAV.b} ?`],
-            [`<i>x</i> = ${T.SAV.a}<i>y</i> + ${T.SAV.b}`, false, `Tu as échangé ${x_} et <i>y</i> sans résoudre. Il faut isoler ${x_} dans l’égalité <i>y</i> = ${T.SAV.a}${x_} + ${T.SAV.b}.`, `Remplace ${x_} par 0 dans ta formule : retrouves-tu <i>y</i> = ${T.SAV.b} ?`],
-          ]),
-          reveal: [{ p: { qr: 1 }, d: 600 }, { p: { r1: 1 }, d: 600, w: 200 }, { p: { r2: 1 }, d: 600, w: 250 }, { p: { r3: 1 }, d: 600, w: 250 }],
-          apres: { html: "Défaire une fonction, c’est refaire ses opérations à l’envers. La leçon le fait pour toute fonction continue et strictement monotone." },
-        },
-      },
 
-      /* ===== 1. l'énigme : le réservoir cubique ===== */
+      /* ===== 0. l'énigme : le réservoir cubique ===== */
       {
-        cle: "cube-pari", beat: 1, scene: "reflet", set: Z("cube0", { pa: 1, v: T.CUBE.V1 }), d: 1, sujet: "le côté d’un cube en fonction de son volume",
+        cle: "cube-pari", beat: 0, scene: "reflet", set: Z("cube0", { pa: 1, v: T.CUBE.V1 }), d: 1, sujet: "le côté d’un cube en fonction de son volume",
         text: [`Un réservoir cubique contient ${ent(T.CUBE.V0)} L : son côté mesure ${ent(T.CUBE.c0)} dm (1 L = 1 dm³). On veut qu’il en contienne ${ent(T.CUBE.V1)}.`, { t: "Le côté doit grandir de…", fort: true }],
         pari: {
           ...BET([
@@ -128,9 +114,23 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "cube-curseur", beat: 1, scene: "reflet", set: Z("cube0", { pa: 1, cb: 1, hl: 1, lect: 1, v: T.CRANS_V[T.CRANS_V.length - 1] }), d: 1, ctl: "V",
+        cle: "cube-curseur", beat: 0, scene: "reflet", set: Z("cube0", { pa: 1, cb: 1, hl: 1, lect: 1, v: T.CRANS_V[T.CRANS_V.length - 1] }), d: 1, ctl: "V",
         need: () => !!(S.vOk || S.vMontre), needLabel: "Essaie trois volumes", sujet: "un seul côté pour chaque volume",
         text: ["Fais glisser le volume : la droite horizontale descend jusqu’à la courbe, et la scène lit le côté.", "Deux questions restent ouvertes : le côté est-il une fonction du volume, et comment la tracer ? Pourquoi un litre de plus ne donne-t-il que quelques millimètres ?"],
+      },
+      /* ===== 1. ce qu'il faut savoir ===== */
+      {
+        cle: "sav-test", beat: 1, scene: "savoir", set: { q: 1, qr: 0, r1: 0, r2: 0, r3: 0 }, sujet: "résoudre y = ax + b en x",
+        text: ["Du volume au côté, on remonte. Un seul test : repartir d’une valeur pour retrouver son point de départ.", { t: `Si <i>y</i> = ${T.SAV.a}${x_} + ${T.SAV.b}, que vaut ${x_} ?`, fort: true }],
+        verifie: {
+          ...VF([
+            [`<i>x</i> = (<i>y</i> − ${T.SAV.b})/${T.SAV.a}`, true, `Oui : on retranche ${T.SAV.b}, puis on divise par ${T.SAV.a}, dans l’ordre inverse de celui de ${T.SAV.a}${x_} + ${T.SAV.b}.`],
+            [`<i>x</i> = (<i>y</i> + ${T.SAV.b})/${T.SAV.a}`, false, `Tu as ajouté ${T.SAV.b} au lieu de le retrancher. Pour défaire « + ${T.SAV.b} », on retranche ${T.SAV.b}.`, `Pour isoler ${x_}, que fait-on d’abord du + ${T.SAV.b} ?`],
+            [`<i>x</i> = ${T.SAV.a}<i>y</i> + ${T.SAV.b}`, false, `Tu as échangé ${x_} et <i>y</i> sans résoudre. Il faut isoler ${x_} dans l’égalité <i>y</i> = ${T.SAV.a}${x_} + ${T.SAV.b}.`, `Remplace ${x_} par 0 dans ta formule : retrouves-tu <i>y</i> = ${T.SAV.b} ?`],
+          ]),
+          reveal: [{ p: { qr: 1 }, d: 600 }, { p: { r1: 1 }, d: 600, w: 200 }, { p: { r2: 1 }, d: 600, w: 250 }, { p: { r3: 1 }, d: 600, w: 250 }],
+          apres: { html: "Défaire une fonction, c’est refaire ses opérations à l’envers. La leçon le fait pour toute fonction continue et strictement monotone." },
+        },
       },
 
       /* ===== 2. un seul antécédent ===== */

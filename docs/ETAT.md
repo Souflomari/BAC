@@ -59,10 +59,12 @@ dit quand une leçon est finie.
 vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le pouce, la courbe tracée au doigt). Faits
 aussi : l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055). La vitrine a été relue par deux relecteurs
 (science, pédagogie) et réorganisée : l'élève y calcule N₀ et l'âge lui-même, la partie « Au bac » suit le sujet 2022 question par
-question, puis pose une question neuve de 2021 sur papier. En cours, une séance par sujet : les leçons hors ligne et les essais sur le
-moteur de Safari (ADR 0056, PR 159) ; l'énigme avant le contrôle des acquis dans les autres leçons ; la vitrine de maths,
-`derivation`, écrite et relue, attend sa fusion ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce
-pour zoomer, 53 étapes). Ensuite, celle de
+question, puis pose une question neuve de 2021 sur papier. L'énigme passe avant le contrôle des acquis dans toutes les leçons
+(règle B11 du format). Une page déjà
+ouverte se relit sans réseau, et le site se joue à chaque pousse sur le moteur de Safari (ADR 0056 ; aucun vrai iPhone essayé).
+La vitrine de maths, `derivation`,
+est écrite et relue, et attend sa fusion ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour
+zoomer, 53 étapes). Ensuite, celle de
 SVT, sans doute le muscle ([idées et sources](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse
 puis le tétanos). Une à la fois. Pour l'ouverture : [le message et ce qu'il faut observer chez les premiers
 élèves](lancement/premiers-eleves.md).
@@ -103,7 +105,8 @@ puis le tétanos). Une à la fois. Pour l'ouverture : [le message et ce qu'il fa
    [`atome`](refonte/specs/atome.md). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
    scène existante n'est pas un type de scène nouveau. Ne pas se servir du pendule de SM 2024 R : ses données sont impossibles.
 3. **Le confort du site** (points de la [répétition générale](audits/2026-12-24-repetition-generale.md)) : repris le
-   24 décembre. Restent un vrai téléphone et Safari, jamais essayés.
+   24 décembre. Les pages déjà ouvertes marchent sans réseau et le site est joué sur le moteur de Safari dans la CI
+   ([ADR 0056](decisions/0056-hors-ligne-et-safari.md), qui dit aussi comment tout éteindre). Reste un vrai téléphone.
 
 Restes connus :
 - SM-A : les « cycles de développement » (cadre svt-sma 1.1.3 et 1.1.5), un exercice dans 15 des 22 sujets de 2016 à 2026,

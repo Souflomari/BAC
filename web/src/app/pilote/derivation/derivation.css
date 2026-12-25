@@ -57,8 +57,3 @@
 .pilote[data-pilote="derivation"] [data-pilote-scene] tspan[font-style="italic"] + tspan { stroke: none; }
 /* une source ne paraît pas avant la phrase qu'elle appuie */
 .pilote[data-pilote="derivation"] .dit:has(.later) ~ .small { visibility: hidden; }
-/* le titre est long : la barre des parties passe sur sa ligne jusqu'à 1199 px (pilote.css : 1099) ; plus haut, elle tient */
-@media (max-width: 1199px) and (min-width: 1100px) {
-  .pilote[data-pilote="derivation"] .pilote-barre { flex-wrap: wrap; row-gap: 8px; }
-  .pilote[data-pilote="derivation"] .beats { order: 3; flex-basis: 100%; }
-}

@@ -33,11 +33,11 @@ export const PRODUIT_VECTORIEL: CatalogueLecon = {
   lecon: "produit-vectoriel",
   matiere: "maths",
   signature:
-    "savoir,tabouret,deux-conditions,dresse,ordre,premiere,milieu,colineaires,alignes,longueur,rectangle,moitie,hauteur,rappel,trois-points,controle,quel-point,distance-droite,droite-sphere,bac-geste,bac-copie,bac-tangent,bac-tangente,bac-distance,seul-milieu,seul-aire,seul-pied,seul-rayon,seul-contact,seul-distance,seul-paralleles,fin",
+    "tabouret,deux-conditions,savoir,dresse,ordre,premiere,milieu,colineaires,alignes,longueur,rectangle,moitie,hauteur,rappel,trois-points,controle,quel-point,distance-droite,droite-sphere,bac-geste,bac-copie,bac-tangent,bac-tangente,bac-distance,seul-milieu,seul-aire,seul-pied,seul-rayon,seul-contact,seul-distance,seul-paralleles,fin",
   questions: {
-    savoir: { capacites: PLAN1, juste: 0, options: [{ t: "x + 2y + z − 4 = 0", e: "aucune" }, { t: "3x + z − 4 = 0", e: "esp.normal-autre" }, { t: "x + 2y + z + 4 = 0", e: "esp.signe-perdu" }] },
     tabouret: { capacites: [], juste: null, options: [{ t: "Il boitera, à certains endroits", e: "aucune" }, { t: "Il ne boitera à aucun endroit", e: "aucune" }, { t: "Il boitera si ses pieds sont iné", e: "aucune" }] },
     "deux-conditions": { capacites: PLAN, juste: 0, options: [{ t: "À AB⃗ et à AC⃗", e: "aucune" }, { t: "À AB⃗ seulement", e: "aucune" }, { t: "À OA⃗ et à OB⃗", e: "esp.vect-normal" }] },
+    savoir: { capacites: PLAN1, juste: 0, options: [{ t: "x + 2y + z − 4 = 0", e: "aucune" }, { t: "3x + z − 4 = 0", e: "esp.normal-autre" }, { t: "x + 2y + z + 4 = 0", e: "esp.signe-perdu" }] },
     dresse: { capacites: [], juste: null, options: [{ t: "Un seul", e: "aucune" }, { t: "Deux, de sens opposés", e: "aucune" }, { t: "Une infinité", e: "aucune" }] },
     ordre: { capacites: [], juste: null, options: [{ t: "k⃗", e: "aucune" }, { t: "−k⃗", e: "aucune" }, { t: "0⃗", e: "aucune" }] },
     premiere: { capacites: CALC, juste: 0, options: [{ t: "2×4 − 3×1", e: "aucune" }, { t: "3×1 − 2×4", e: "esp.vect-ordre" }, { t: "2×1 − 3×4", e: "esp.vect-croise" }] },

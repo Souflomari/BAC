@@ -29,10 +29,10 @@ export const COMPLEXES_3: CatalogueLecon = {
   lecon: "complexes-3",
   matiere: "maths",
   signature:
-    "sav-test,sav-rappel,onde-pari,onde-curseur,euler-somme,euler-diff,euler-nom,carre,sin-carre,lin-nom,rappel,retour-cube,mediatrice,mediatrice-calc,cercle-module,bac,bac-a,bac-b,bac-copie,bac-2,bac-2-b,q1,q2,q3,q4,fin",
+    "onde-pari,onde-curseur,sav-test,sav-rappel,euler-somme,euler-diff,euler-nom,carre,sin-carre,lin-nom,rappel,retour-cube,mediatrice,mediatrice-calc,cercle-module,bac,bac-a,bac-b,bac-copie,bac-2,bac-2-b,q1,q2,q3,q4,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "e−iπ/3", e: "aucune" }, { t: "−eiπ/3", e: "cx2.conj-oppose-arg" }, { t: "ei2π/3", e: "cx2.conj-oppose-arg" }] },
     "onde-pari": { capacites: [], juste: null, options: [{ t: "plus petite période 2π, valeurs", e: "aucune" }, { t: "plus petite période π, valeurs e", e: "aucune" }, { t: "plus petite période π, valeurs e", e: "aucune" }, { t: "plus petite période 2π, valeurs", e: "aucune" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "e−iπ/3", e: "aucune" }, { t: "−eiπ/3", e: "cx2.conj-oppose-arg" }, { t: "ei2π/3", e: "cx2.conj-oppose-arg" }] },
     "euler-somme": { capacites: EUL, juste: 1, options: [{ t: "1", e: "cx3.somme-produit-exp" }, { t: "√2", e: "aucune" }, { t: "i√2", e: "cx3.somme-diff-confondues" }] },
     "euler-diff": { capacites: EUL, juste: 1, options: [{ t: "−2 sin x", e: "cx3.i-perdu" }, { t: "2i sin x", e: "aucune" }, { t: "−2i sin x", e: "cx3.difference-ordre" }] },
     carre: { capacites: LIN, juste: 0, options: [{ t: "= (2 + 2cos 2x)/4", e: "aucune" }, { t: "= (2 + cos 2x)/4", e: "cx3.deux-euler-oublie" }, { t: "= (cos 2x)/4", e: "cx3.produit-exp-nul" }] },

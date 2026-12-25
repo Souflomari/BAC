@@ -4,8 +4,8 @@
  * Leçon « Mouvement plan : le projectile dans un champ de pesanteur uniforme », V3
  * (plan : docs/refonte/specs/mouvement-plan.md).
  *
- * Onze parties, 33 étapes : ce qu'il faut savoir (sautable), l'énigme (deux balles qui touchent le sol ensemble, la pierre
- * du mât), une seule force (Δv⃗ vertical, la chute libre), les deux ombres (horizontale : la vitesse se conserve ;
+ * Onze parties, 33 étapes : l'énigme (deux balles qui touchent le sol ensemble, la pierre
+ * du mât), ce qu'il faut savoir (sautable), une seule force (Δv⃗ vertical, la chute libre), les deux ombres (horizontale : la vitesse se conserve ;
  * verticale : uniformément variée ; le sommet ; la descente), les équations horaires, la trajectoire, la flèche et la
  * portée, le lancer d'une hauteur, le retour à l'énigme, deux sujets du bac (2019 N commenté, 2023 R à compléter), le bilan
  * (quatre copies fautives). Le champ électrique est la leçon suivante (plan §1.5), pas celle-ci.
@@ -121,8 +121,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 11 parties (33 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Une seule force", court: "Une force" },
     { name: "Les deux ombres", court: "Ombres" },
     { name: "Les équations horaires", court: "Équations" },
@@ -135,27 +135,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
-    { cle: "sav-test", beat: 0, scene: "mobile", set: TQ({ v0: SAV.v0, al: SAV.al, v0a: 1, ang: 1, rep: 1, tit: "Projeter un vecteur", sub: "" }), sujet: "les composantes d’un vecteur vitesse",
-      text: ["Réponds juste du premier coup : tu passes directement à l’énigme.", `Un vecteur vitesse *v⃗*_{0} part de O, à l’angle α de l’horizontale. On donne *v*_{0} = ${savV} ${uv} et α = ${savA}°.`],
-      verifie: {
-        label: ix("*v*_{0x} = ?"),
-        reveal: [{ p: { comp: 1 }, d: 900 }],
-        ...VF([
-          [`${savX} ${uv}`, true, `Oui : *v*_{0x} = *v*_{0}·cos α ${savEg} ${savX} ${uv}.`],
-          [`${savY} ${uv}`, false, "Tu as pris le sinus. La composante horizontale est celle du côté de l’angle : elle utilise le cosinus.", "α est l’angle avec l’horizontale : quelle fonction donne le côté de l’angle ?"],
-          [`${savV} ${uv}`, false, "Tu as gardé le vecteur entier. Il n’est pas horizontal : sa projection sur l’axe est plus courte que lui.", "Le vecteur est-il horizontal ?"],
-        ]),
-        apres: {
-          tex: [[tx`v_{0x}=v_0\cos\alpha ${savEg === "=" ? "=" : "\\approx"} ${TN(SAV_VX, 1)}\ \mathrm{m\cdot s^{-1}}`, `v_0x = v₀·cos α ${savEg} ${savX} ${uv}`], [tx`v_{0y}=v_0\sin\alpha ${savEgY === "=" ? "=" : "\\approx"} ${TN(SAV_VY, 0)}\ \mathrm{m\cdot s^{-1}}`, `v_0y = v₀·sin α ${savEgY} ${savY} ${uv}`]],
-          get html() {
-            return ctx.juste("sav-test") ? `<button type="button" class="ctl-btn alt saut" data-aller="ensemble-pari">Je le sais : passer à l’énigme →</button>` : `<p class="small">La suite te le rappelle.</p>`;
-          },
-        },
-      } },
 
-    /* ===== 1. L'énigme (2 étapes) ===== */
-    { cle: "ensemble-pari", beat: 1, scene: "mobile", set: TB({ tit: "Deux balles", sub: subTable, n: 0, lien: 0 }),
+    /* ===== 0. L'énigme (2 étapes) ===== */
+    { cle: "ensemble-pari", beat: 0, scene: "mobile", set: TB({ tit: "Deux balles", sub: subTable, n: 0, lien: 0 }),
       text: [`À *t* = 0, une balle est lâchée, l’autre lancée à l’horizontale à ${eV0} ${uv}.`, `On néglige l’air. On photographie les balles toutes les ${eTau} s.`],
       pari: {
         label: "La première au sol est…",
@@ -167,7 +149,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>À chaque éclair, les deux balles sont à la même hauteur. Pourquoi ? C’est l’énigme de la leçon.</p>" },
       } },
-    { cle: "galere", beat: 1, scene: "mobile", tag: "Histoire", set: TQ({ decor: "nav", tit: "Sur un navire", sub: "vu du quai" }),
+    { cle: "galere", beat: 0, scene: "mobile", tag: "Histoire", set: TQ({ decor: "nav", tit: "Sur un navire", sub: "vu du quai" }),
       text: ["Au XVIIᵉ siècle, Gassendi fait faire l’essai sur un navire qui avance à vitesse constante, en ligne droite.", "On lâche une pierre du haut du mât. On néglige l’air."],
       pari: {
         label: "La pierre touche le pont…",
@@ -179,10 +161,28 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Elle touche le pied du mât, comme si le navire était à quai. Pourquoi ? On y revient.</p>" },
       } },
+    /* ===== 1. Ce qu'il faut savoir (1 étape) ===== */
+    { cle: "sav-test", beat: 1, scene: "mobile", set: TQ({ v0: SAV.v0, al: SAV.al, v0a: 1, ang: 1, rep: 1, tit: "Projeter un vecteur", sub: "" }), sujet: "les composantes d’un vecteur vitesse",
+      text: ["Pour répondre, il faut savoir projeter un vecteur.", `Un vecteur vitesse *v⃗*_{0} part de O, à l’angle α de l’horizontale. On donne *v*_{0} = ${savV} ${uv} et α = ${savA}°.`],
+      verifie: {
+        label: ix("*v*_{0x} = ?"),
+        reveal: [{ p: { comp: 1 }, d: 900 }],
+        ...VF([
+          [`${savX} ${uv}`, true, `Oui : *v*_{0x} = *v*_{0}·cos α ${savEg} ${savX} ${uv}.`],
+          [`${savY} ${uv}`, false, "Tu as pris le sinus. La composante horizontale est celle du côté de l’angle : elle utilise le cosinus.", "α est l’angle avec l’horizontale : quelle fonction donne le côté de l’angle ?"],
+          [`${savV} ${uv}`, false, "Tu as gardé le vecteur entier. Il n’est pas horizontal : sa projection sur l’axe est plus courte que lui.", "Le vecteur est-il horizontal ?"],
+        ]),
+        apres: {
+          tex: [[tx`v_{0x}=v_0\cos\alpha ${savEg === "=" ? "=" : "\\approx"} ${TN(SAV_VX, 1)}\ \mathrm{m\cdot s^{-1}}`, `v_0x = v₀·cos α ${savEg} ${savX} ${uv}`], [tx`v_{0y}=v_0\sin\alpha ${savEgY === "=" ? "=" : "\\approx"} ${TN(SAV_VY, 0)}\ \mathrm{m\cdot s^{-1}}`, `v_0y = v₀·sin α ${savEgY} ${savY} ${uv}`]],
+          get html() {
+            return ctx.juste("sav-test") ? `<button type="button" class="ctl-btn alt saut" data-aller="dv-pari">Je le sais : passer à la suite →</button>` : `<p class="small">À retenir : <i>v</i><sub>0x</sub> = <i>v</i><sub>0</sub>·cos α.</p>`;
+          },
+        },
+      } },
 
     /* ===== 2. Une seule force (2 étapes) ===== */
     { cle: "dv-pari", beat: 2, scene: "mobile", set: TB({ tit: "Le changement de vitesse", sub: subTable, b2: 0, n: N_ENIG, gr: 0.1, vv: 1, vs: "24" }), sujet: "Δv⃗ a le sens de la force",
-      text: ["On construit Δ*v⃗* = *v⃗*_{4} − *v⃗*_{2}.", "Le quadrillage mesure les positions. Les vitesses ont leur propre échelle, en bas à droite."],
+      text: ["Reviens à la balle lancée. On construit Δ*v⃗* = *v⃗*_{4} − *v⃗*_{2}.", "Le quadrillage mesure les positions. Les vitesses ont leur propre échelle, en bas à droite."],
       pari: {
         label: "Δ*v⃗* est…",
         reveal: [{ p: { ds: "2", dv: 0 }, d: 1 }, { p: { dv: 1 }, d: 1100 }, { p: { vs: "2468", ds: "246", dv: 0 }, d: 1 }, { p: { dv: 1 }, d: 1200 }],
@@ -191,7 +191,7 @@ return monterLecon(root, (ctx) => {
           ["tangent à la trajectoire", "Tu penses que la vitesse change dans le sens du mouvement. Les deux vecteurs ont la même coordonnée horizontale : la différence n’y est pas."],
           ["perpendiculaire à la trajectoire", "Tu penses que la force courbe la trajectoire à angle droit. Δ*v⃗* se lit sur la différence des deux vecteurs, pas sur la tangente."],
         ]),
-        apres: { html: "<p>Comme le palet poussé de côté : Δ*v⃗* a le sens de la force, ici le poids.</p>" },
+        apres: { html: "<p>Comme le palet de la leçon précédente, poussé de côté : Δ*v⃗* a le sens de la force, ici le poids.</p>" },
       } },
     { cle: "chute-libre", beat: 2, scene: "mobile", set: TB({ tit: "La chute libre", sub: subTable, b2: 0, n: N_ENIG, vv: 1, vs: "24" }), sujet: "en chute libre, a⃗ = g⃗ : la masse ne joue pas",
       text: ["Dans les sujets, on dit d’un corps soumis à son seul poids qu’il est en [[chutelibre|chute libre]].", "Une balle dix fois plus lourde est lancée de même."],

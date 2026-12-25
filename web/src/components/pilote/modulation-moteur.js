@@ -4,8 +4,8 @@
  * Leçon « Ondes électromagnétiques et modulation d'amplitude » (plan : docs/refonte/specs/modulation.md), chapitre « 4- Applications »
  * du domaine Ondes (PC et SM ; le cadre SVT n'a pas ce chapitre). Capacités 1.3.4.1 à 1.3.4.19.
  *
- * Seize parties, 46 étapes : ce qu'il faut savoir, l'énigme (un poste réglé sur 540 kHz fait entendre une voix de quelques centaines
- * de hertz), l'anneau de Hertz et la fréquence qui ne change pas, sans air, une tension sinusoïdale, une voix qu'on ne sépare pas
+ * Seize parties, 46 étapes : l'énigme (un poste réglé sur 540 kHz fait entendre une voix de quelques centaines
+ * de hertz), ce qu'il faut savoir, l'anneau de Hertz et la fréquence qui ne change pas, sans air, une tension sinusoïdale, une voix qu'on ne sépare pas
  * d'une autre, le multiplieur (la figure-clé : l'écran où l'enveloppe suit s(t)), la lecture de l'écran, les réglages (la
  * surmodulation, la porteuse trop lente), le spectre, le circuit bouchon, la démodulation (diode, condensateur, constante de
  * temps, composante continue), le récepteur entier, le retour à l'énigme, deux sujets du bac (2023 N, 2025 N), le bilan.
@@ -88,7 +88,7 @@ const pts=(arr)=>arr; // (lisibilité)
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'L’anneau de Hertz',court:'Hertz'},{name:'Sans air',court:'Vide'},
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’anneau de Hertz',court:'Hertz'},{name:'Sans air',court:'Vide'},
   {name:'Une tension sinusoïdale',court:'Sinus'},{name:'Envoyer une voix',court:'Voix'},{name:'Le message et la porteuse',court:'Porteuse'},{name:'Lire l’écran',court:'Lecture'},
   {name:'On change les réglages',court:'Réglages'},{name:'Les fréquences du signal',court:'Spectre'},{name:'Choisir la station',court:'Accord'},{name:'Retrouver le message',court:'Message'},
   {name:'Le récepteur entier',court:'Récepteur'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
@@ -101,25 +101,9 @@ function rappelCadran(){const j=S.first['cadran-pari'];if(j==null)return '';
 const copie=(...l)=>`<div class="mo-copie">${l.map(x=>`<p>${x}</p>`).join('')}</div>`;
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-f',beat:0,scene:'courbe',set:CB({jeu:'sinus',tit:'Une tension qui se répète',sub:'',sUm:2,sF:SAVF.f,sBase:SAVF.duree/4,sGrad:1,sRep:0,sCote:0}),sujet:'la fréquence d’une tension, d’après sa durée et son nombre d’oscillations',
-  text:['Ce qu’il faut savoir : deux rappels, avant l’énigme.',`Cette tension fait ${SAVF.N} oscillations en ${ms(SAVF.duree)}.`],
-  verifie:{...VF([
-    [`${fr(SAVF.f/1e3,1)} kHz`,true,`Oui : T = ${ms(SAVF.duree,1)}/${SAVF.N} = ${ms(SAVF.T,2)}, et f = 1/T = ${fr(SAVF.f/1e3,1)} kHz.`],
-    [`${fr(SAVF.fMs,1)} Hz`,false,`Tu as écrit T en millisecondes dans 1/T. Convertis avant d’inverser : T = ${sciR(SAVF.T,1)} s.`,'Dans f = 1/T, dans quelle unité faut-il écrire T pour obtenir des hertz ?'],
-    [`${fr(SAVF.fInv,0)} Hz`,false,'Tu as divisé le nombre d’oscillations par la durée, et pris ce quotient pour la période. La période est la durée divisée par le nombre d’oscillations.','T est la durée d’une seule oscillation : comment la tirer de la durée totale ?']]),
-    reveal:[{p:{sRep:1},d:800}],
-    apres:{tex:[[tx`T=\dfrac{${TN(SAVF.duree*1e3,1)}\ \text{ms}}{${SAVF.N}}=${ts(SAVF.T,1)}\ \text{s}`,`T = ${ms(SAVF.duree)}/${SAVF.N} = ${ms(SAVF.T,2)}`],[tx`f=\dfrac{1}{T}=${ts(SAVF.f,1)}\ \text{Hz}`,`f = 1/T = ${sciR(SAVF.f,1)} Hz`]]}}},
-{cle:'sav-lc',beat:0,scene:'circuit',set:CI({jeu:'lc',tit:'Un circuit LC',sub:`L = ${fr(SAVLC.L*1e3,0)} mH · C = ${d1(SAVLC.C*1e6)} µF`}),sujet:'la fréquence propre d’un circuit LC',
-  text:['Rappel du chapitre RLC : T₀ = 2π√(LC), et N₀ = 1/T₀.'],
-  verifie:{...VF([
-    [`${sciR(SAVLC.N0,1)} Hz`,true,'Oui : N₀ est l’inverse de T₀, soit 1/(2π√(LC)).'],
-    [`${sciR(SAVLC.T0,1)} Hz`,false,'Tu as pris T₀ pour N₀. N₀ = 1/T₀ : c’est l’inverse de la période, pas la période.','N₀ est-elle une durée, ou une fréquence ?'],
-    [`${sciR(SAVLC.N0Racine,1)} Hz`,false,'Tu as oublié la racine : N₀ = 1/(2π√(LC)), et non 1/(2πLC).','Dans T₀, la racine porte-t-elle sur LC ?']]),
-    apres:{tex:[[tx`N_0=\dfrac{1}{T_0}=\dfrac{1}{2\pi\sqrt{LC}}`,'N₀ = 1/(2π√(LC))'],[tx`N_0=\dfrac{1}{2\pi\sqrt{${ts(SAVLC.L*SAVLC.C,1)}}}\approx ${ts(SAVLC.N0,1)}\ \text{Hz}`,`N₀ ≈ ${sciR(SAVLC.N0,1)} Hz`]]}}},
 
-/* ===== 1. l'énigme ===== */
-{cle:'cadran-pari',beat:1,scene:'circuit',set:CI({tit:'Un poste radio',sub:`réglé sur ${f540} kHz`,cad:1}),
+/* ===== 0. l'énigme ===== */
+{cle:'cadran-pari',beat:0,scene:'circuit',set:CI({tit:'Un poste radio',sub:`réglé sur ${f540} kHz`,cad:1}),
   text:[`Le poste est réglé sur ${f540} kHz, et il te fait entendre une voix.`],
   pari:{label:'Le son du haut-parleur a une fréquence…',reveal:[{p:{son:1},d:1000}],
     apres:{html:`<p>Une voix va de quelques centaines de hertz à quelques kilohertz. Ton oreille n’entend rien au-delà d’environ ${kHz(F_AUDITION,0)} : un son de ${f540} kHz serait inaudible.</p><p><b>Alors, que veut dire ${f540} kHz ?</b></p>`},
@@ -127,6 +111,22 @@ const STEPS=[
     [`de ${f540} kHz`,`Tu as pris le nombre du cadran pour celui du son. L’oreille s’arrête vers ${kHz(F_AUDITION,0)} : un son de ${f540} kHz ne s’entendrait pas.`],
     ['de quelques centaines de hertz','Oui : le son est celui d’une voix. Le nombre du cadran est autre chose, et la leçon va le chercher.',1],
     ['qui dépend de la distance à la station','Tu as lié la fréquence du son à la distance. En s’éloignant, le son s’affaiblit : sa fréquence ne change pas.']])}},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-f',beat:1,scene:'courbe',set:CB({jeu:'sinus',tit:'Une tension qui se répète',sub:'',sUm:2,sF:SAVF.f,sBase:SAVF.duree/4,sGrad:1,sRep:0,sCote:0}),sujet:'la fréquence d’une tension, d’après sa durée et son nombre d’oscillations',
+  text:['Avant de chercher ce que dit le cadran, deux rappels.',`Cette tension fait ${SAVF.N} oscillations en ${ms(SAVF.duree)}. Sa fréquence vaut…`],
+  verifie:{...VF([
+    [`${fr(SAVF.f/1e3,1)} kHz`,true,`Oui : T = ${ms(SAVF.duree,1)}/${SAVF.N} = ${ms(SAVF.T,2)}, et f = 1/T = ${fr(SAVF.f/1e3,1)} kHz.`],
+    [`${fr(SAVF.fMs,1)} Hz`,false,`Tu as écrit T en millisecondes dans 1/T. Convertis avant d’inverser : T = ${sciR(SAVF.T,1)} s.`,'Dans f = 1/T, dans quelle unité faut-il écrire T pour obtenir des hertz ?'],
+    [`${fr(SAVF.fInv,0)} Hz`,false,'Tu as divisé le nombre d’oscillations par la durée, et pris ce quotient pour la période. La période est la durée divisée par le nombre d’oscillations.','T est la durée d’une seule oscillation : comment la tirer de la durée totale ?']]),
+    reveal:[{p:{sRep:1},d:800}],
+    apres:{tex:[[tx`T=\dfrac{${TN(SAVF.duree*1e3,1)}\ \text{ms}}{${SAVF.N}}=${ts(SAVF.T,1)}\ \text{s}`,`T = ${ms(SAVF.duree)}/${SAVF.N} = ${ms(SAVF.T,2)}`],[tx`f=\dfrac{1}{T}=${ts(SAVF.f,1)}\ \text{Hz}`,`f = 1/T = ${sciR(SAVF.f,1)} Hz`]]}}},
+{cle:'sav-lc',beat:1,scene:'circuit',set:CI({jeu:'lc',tit:'Un circuit LC',sub:`L = ${fr(SAVLC.L*1e3,0)} mH · C = ${d1(SAVLC.C*1e6)} µF`}),sujet:'la fréquence propre d’un circuit LC',
+  text:['Rappel du chapitre RLC : T₀ = 2π√(LC), et N₀ = 1/T₀.','Pour ce circuit, N₀ vaut…'],
+  verifie:{...VF([
+    [`${sciR(SAVLC.N0,1)} Hz`,true,'Oui : N₀ est l’inverse de T₀, soit 1/(2π√(LC)).'],
+    [`${sciR(SAVLC.T0,1)} Hz`,false,'Tu as pris T₀ pour N₀. N₀ = 1/T₀ : c’est l’inverse de la période, pas la période.','N₀ est-elle une durée, ou une fréquence ?'],
+    [`${sciR(SAVLC.N0Racine,1)} Hz`,false,'Tu as oublié la racine : N₀ = 1/(2π√(LC)), et non 1/(2πLC).','Dans T₀, la racine porte-t-elle sur LC ?']]),
+    apres:{tex:[[tx`N_0=\dfrac{1}{T_0}=\dfrac{1}{2\pi\sqrt{LC}}`,'N₀ = 1/(2π√(LC))'],[tx`N_0=\dfrac{1}{2\pi\sqrt{${ts(SAVLC.L*SAVLC.C,1)}}}\approx ${ts(SAVLC.N0,1)}\ \text{Hz}`,`N₀ ≈ ${sciR(SAVLC.N0,1)} Hz`]]}}},
 
 /* ===== 2. l'anneau de Hertz ===== */
 {cle:'hertz-pari',beat:2,scene:'circuit',tag:'Hertz',set:CI({jeu:'hertz',tit:'L’expérience de Hertz',sub:'deux tiges, une bobine, un anneau',et:1}),

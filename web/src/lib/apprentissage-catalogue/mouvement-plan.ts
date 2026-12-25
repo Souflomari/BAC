@@ -32,11 +32,11 @@ export const MOUVEMENT_PLAN: CatalogueLecon = {
   lecon: "mouvement-plan",
   matiere: "physique",
   signature:
-    "sav-test,ensemble-pari,galere,dv-pari,chute-libre,ombre-x,ombre-y,sommet-pari,symetrie-pari,vitesse-xy,horaires,graphes,eliminer,rappel,fleche,portee,angle-pari,tir,origine,impact,retour,bac,bac-ed,bac-a,bac-b,bac2-ed,bac2-a,bac2-b,q1,q2,q3,q4,fin",
+    "ensemble-pari,galere,sav-test,dv-pari,chute-libre,ombre-x,ombre-y,sommet-pari,symetrie-pari,vitesse-xy,horaires,graphes,eliminer,rappel,fleche,portee,angle-pari,tir,origine,impact,retour,bac,bac-ed,bac-a,bac-b,bac2-ed,bac2-a,bac2-b,q1,q2,q3,q4,fin",
   questions: {
-    "sav-test": { capacites: A11, juste: 0, options: [{ t: "17,3 m·s⁻¹", e: "aucune" }, { t: "10 m·s⁻¹", e: "mvp.signe-projection" }, { t: "20 m·s⁻¹", e: "mvp.v0-non-projetee" }] },
     "ensemble-pari": { capacites: [], juste: null, options: [{ t: "la balle lâchée", e: "aucune" }, { t: "les deux en même temps", e: "aucune" }, { t: "la balle lancée", e: "aucune" }] },
     galere: { capacites: [], juste: null, options: [{ t: "un peu derrière le mât", e: "aucune" }, { t: "au pied du mât", e: "aucune" }, { t: "loin derrière le mât", e: "aucune" }] },
+    "sav-test": { capacites: A11, juste: 0, options: [{ t: "17,3 m·s⁻¹", e: "aucune" }, { t: "10 m·s⁻¹", e: "mvp.signe-projection" }, { t: "20 m·s⁻¹", e: "mvp.v0-non-projetee" }] },
     "dv-pari": { capacites: [], juste: null, options: [{ t: "vertical, vers le bas", e: "aucune" }, { t: "tangent à la trajectoire", e: "aucune" }, { t: "perpendiculaire à la trajectoire", e: "aucune" }] },
     "chute-libre": { capacites: A12, juste: 0, options: [{ t: "la même", e: "aucune" }, { t: "dix fois plus grande", e: "mvp.masse-chute-libre" }, { t: "dix fois plus petite", e: "mvp.masse-chute-libre" }] },
     "ombre-x": { capacites: [], juste: null, options: [{ t: "diminuent", e: "aucune" }, { t: "restent égaux", e: "aucune" }, { t: "augmentent", e: "aucune" }] },

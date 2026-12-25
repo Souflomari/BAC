@@ -4,8 +4,8 @@
  * Leçon « Le circuit RLC série : oscillations libres » (plan : docs/refonte/specs/rlc-libre.md), troisième chapitre
  * du sous-domaine Électricité, suite directe de « Le dipôle RC » et de « Le dipôle RL ».
  *
- * Douze parties, 35 étapes : ce qu'il faut savoir (sautable), l'énigme (un condensateur qui se vide dans une bobine
- * passe sous zéro ; les aiguilles de Savary), l'échange (le courant au plus fort quand le condensateur est vide,
+ * Douze parties, 35 étapes : l'énigme (un condensateur qui se vide dans une bobine
+ * passe sous zéro ; les aiguilles de Savary), ce qu'il faut savoir (sautable), l'échange (le courant au plus fort quand le condensateur est vide,
  * l'énergie qui passe de l'un à l'autre, la durée qui ne dépend pas de la charge), l'équation et T₀, la solution
  * (la figure-clé : u_C(t) et i(t) au même instant), une bobine réelle (pseudo-période, régimes, équation amortie),
  * l'énergie perdue, l'entretien, la mesure à l'oscilloscope, le retour à l'énigme, deux sujets du bac (2023, 2025),
@@ -90,7 +90,7 @@ const FL=o=>CI({K:2,rr:0,rn:1,fi:1,fc:1,fu:1,...o});
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'L’échange',court:'Échange'},
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’échange',court:'Échange'},
   {name:'L’équation et T₀',court:'Équation'},{name:'La solution',court:'Solution'},{name:'Une bobine réelle',court:'Bobine'},
   {name:'L’énergie perdue',court:'Énergie'},{name:'L’entretien',court:'Entretien'},{name:'Mesurer',court:'Mesurer'},
   {name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
@@ -100,18 +100,9 @@ function rappelSavary(){const j=S.first.savary;if(j==null)return '';
   return ['Tu avais pensé à deux décharges : c’est une seule décharge, dont le courant change de sens.','Tu avais prévu que le courant de la décharge change de sens.','Tu avais pensé à des aiguilles aimantées d’avance : c’est la décharge qui les a aimantées, en sens opposés.'][j];}
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'circuit',set:CI({K:0,tit:'Le montage de la leçon'}),sujet:'la tension aux bornes d’une bobine à l’instant où i est maximal',
-  text:['Ce qu’il faut savoir : juste du premier coup, tu passes à l’énigme.','Une bobine de résistance négligeable est traversée par un courant i qui varie.','À l’instant où i est maximal, u_L vaut…'],
-  verifie:{...VF([
-    ['égale à zéro',true,'Oui : au sommet de i(t), la pente di/dt est nulle, donc u_L = L·di/dt aussi.'],
-    ['égale à L·I_max',false,'Tu as pris u_L proportionnelle à i. La bobine répond à la variation du courant, pas à sa valeur : u_L = L·di/dt.','La tension d’une bobine dépend-elle de i, ou de sa variation ?'],
-    ['égale à −L·I_max',false,'Tu as pris u_L proportionnelle à i, avec un signe moins. La bobine répond à la variation du courant, pas à sa valeur.','Que vaut la pente de i au sommet de la courbe ?']]),
-    reveal:[{p:{fu:1,fa:'uL'},d:700}],
-    apres:{tex:[[tx`u_L=L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}`,'u_L = L di/dt']],get html(){return `<p>Au sommet de i(t), di/dt = 0 : u_L = 0.</p>${boutonSaut('sav-test','decharge-pari','Je le sais : passer à l’énigme','La suite te le rappelle.')}`;}}}},
 
-/* ===== 1. l'énigme ===== */
-{cle:'decharge-pari',beat:1,scene:'couple',set:CP({K:1,t:0,uc:0,ic:0,umin:0,tit:'Le condensateur se vide dans la bobine',sub:SUBLC}),
+/* ===== 0. l'énigme ===== */
+{cle:'decharge-pari',beat:0,scene:'couple',set:CP({K:1,t:0,uc:0,ic:0,umin:0,tit:'Le condensateur se vide dans la bobine',sub:SUBLC}),
   text:[`Un condensateur chargé sous ${U0v} V se décharge dans une bobine de résistance négligeable.`,'À t = 0, K bascule en (2). Prédis u_C(t).'],
   pari:{reveal:[{p:{K:2},d:900},{p:{uc:1,umin:-6},d:700},{p:{t:F_PARI*T0},d:1800}],
     apres:{html:`<p>u_C est passée sous zéro : à t = ${d1(F_PARI*T0*1e3)} ms, elle vaut ${Upari} V. La suite vient plus loin.</p>`},
@@ -119,7 +110,7 @@ const STEPS=[
     ['u_C descend vers 0 et s’y arrête','C’est ce qui se passait en RC, sans bobine. Ici la bobine garde le courant : regarde la suite.'],
     ['u_C passe par 0 et devient négative','Oui : u_C passe sous zéro. Pourquoi ? C’est la question de la leçon.',1],
     [`u_C reste à ${U0v} V sans bouger`,'Tu as pris la bobine pour un obstacle. Elle retarde le courant, elle ne le bloque pas : u_C finit par baisser.']])}},
-{cle:'savary',beat:1,scene:'circuit',tag:'années 1820',set:CI({jeu:'savary',rv:0}),
+{cle:'savary',beat:0,scene:'circuit',tag:'années 1820',set:CI({jeu:'savary',rv:0}),
   text:['Dans les années 1820, Félix Savary décharge une bouteille de Leyde, le condensateur de la leçon RC, dans un fil.','Près du fil, il a posé de petites aiguilles d’acier. Il les retrouve aimantées en sens opposés les unes des autres.'],
   pari:{label:'Il en déduit…',reveal:[{p:{rv:1},d:1000}],
     apres:{html:'<p>Savary conclut que le courant de la décharge a changé de sens : la décharge oscille.</p><p class="small">Enrichissement, non demandé au bac. Source secondaire : Joseph Henry Project (Princeton), Wikipédia (LC circuit).</p>'},
@@ -127,10 +118,19 @@ const STEPS=[
     ['deux décharges distinctes, une dans chaque sens','Tu as supposé deux décharges séparées. Il n’y en a qu’une : c’est son courant qui change de sens.'],
     ['le courant de la décharge a changé de sens','Oui : des aiguilles aimantées en sens opposés disent un courant qui a changé de sens, au cours d’une seule décharge.',1],
     ['les aiguilles étaient aimantées avant l’expérience','C’est un artefact possible, mais Savary compare les aiguilles après la décharge : leurs sens opposés viennent du courant.']])}},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'circuit',set:CI({K:0,tit:'Le montage de la leçon'}),sujet:'la tension aux bornes d’une bobine à l’instant où i est maximal',
+  text:['Pour répondre, un rappel sur la bobine.','Une bobine de résistance négligeable est traversée par un courant i qui varie.','À l’instant où i est maximal, u_L vaut…'],
+  verifie:{...VF([
+    ['égale à zéro',true,'Oui : au sommet de i(t), la pente di/dt est nulle, donc u_L = L·di/dt aussi.'],
+    ['égale à L·I_max',false,'Tu as pris u_L proportionnelle à i. La bobine répond à la variation du courant, pas à sa valeur : u_L = L·di/dt.','La tension d’une bobine dépend-elle de i, ou de sa variation ?'],
+    ['égale à −L·I_max',false,'Tu as pris u_L proportionnelle à i, avec un signe moins. La bobine répond à la variation du courant, pas à sa valeur.','Que vaut la pente de i au sommet de la courbe ?']]),
+    reveal:[{p:{fu:1,fa:'uL'},d:700}],
+    apres:{tex:[[tx`u_L=L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}`,'u_L = L di/dt']],get html(){return `<p>Au sommet de i(t), di/dt = 0 : u_L = 0.</p>${boutonSaut('sav-test','quart','Je le sais : passer à la suite','À retenir : u_L suit la pente de i(t), pas sa valeur.')}`;}}}},
 
 /* ===== 2. l'échange ===== */
 {cle:'quart',beat:2,scene:'couple',set:CP({K:2,t:0,uc:1,suit:1,ic:0,ch:1,lig:0,tg:0,umin:-6,bar:0,tit:'Le condensateur se vide dans la bobine',sub:SUBLC}),
-  text:['À t = 0, le condensateur porte toute sa charge et le courant est nul.','Le courant ne peut pas sauter : c’est la bobine, tu l’as vu avec le dipôle RL.','À l’instant où u_C atteint 0, le condensateur est vide. Le courant, à cet instant…'],
+  text:['Reprends la décharge. À t = 0, le condensateur porte toute sa charge, le courant est nul.','Le courant ne peut pas sauter : c’est la bobine, tu l’as vu avec le dipôle RL.','À l’instant où u_C atteint 0, le condensateur est vide. Le courant, à cet instant…'],
   pari:{reveal:[{p:{t:T0/4,lig:1,ic:1},d:1600},{p:{ann:1},d:500}],
     apres:{html:'<p><b>Condensateur vide, courant au plus fort : la bobine a pris le relais.</b></p>'},
     ...BET([

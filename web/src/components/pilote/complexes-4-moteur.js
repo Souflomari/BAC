@@ -5,7 +5,7 @@
  * angles, barycentre et cocyclicité. Plan d'auteur : docs/refonte/specs/complexes-4.md ; règles :
  * docs/refonte/07-regles-du-format.md. Suite de la leçon `complexes-3` ; réservée aux filières SM.
  *
- * Neuf parties, 34 étapes : ce qu'il faut savoir (Moivre), l'énigme (z³ = 1 : combien de solutions ?), résoudre zⁿ = a, le
+ * Neuf parties, 34 étapes : l'énigme (z³ = 1 : combien de solutions ?), ce qu'il faut savoir (Moivre), résoudre zⁿ = a, le
  * calcul trigonométrique (cos 3x, l'angle moitié et son signe, les formules de transformation), le retour à l'énigme (la
  * pause, le rappel, puis le sujet SM 2023, 3)a)), composer des transformations, angles et barycentre, au bac (SM 2021
  * commenté, SM 2024 rattrapage à compléter), puis le bilan.
@@ -70,7 +70,7 @@ scenesC(ctx,O,COPIES,FIN);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Résoudre zⁿ = a',court:'zⁿ = a'},{name:'Le calcul trigonométrique',court:'Trigo'},{name:'Retour à l’énigme',court:'Retour'},{name:'Composer des transformations',court:'Composées'},{name:'Angles et barycentre',court:'Géométrie'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Résoudre zⁿ = a',court:'zⁿ = a'},{name:'Le calcul trigonométrique',court:'Trigo'},{name:'Retour à l’énigme',court:'Retour'},{name:'Composer des transformations',court:'Composées'},{name:'Angles et barycentre',court:'Géométrie'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
 ];
 const HB=z=>H(z).replace('½','(1/2)');
 const LAB_LIGNE=`La ligne suivante${NNB}?`;
@@ -78,30 +78,30 @@ const xy=`(${X} + ${Y})/2`, xmy=`(${X} − ${Y})/2`;
 const EXY=ex(xy);
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'savoir',set:SD({q:1}),ctl:'saut',sujet:'la formule de Moivre',
-  text:['Un test avant l’énigme. Réussi du premier coup, il te permet de passer le rappel.',{t:`${NW(`(${EK(SAV.k)})${sup('',SAV.n)} = ?`)}`,fort:true}],
+
+/* ===== 0. l'énigme ===== */
+{cle:'polygone-pari',beat:0,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'z3',pv:1,segs:'z3',arcs:'z3',ar:0,sub:SUBS.z3}),sujet:'les solutions de z³ = 1',
+  text:[`Dans ℝ, l’équation ${NW(`<i>x</i>${sup('',POLY.n)} = 1`)} n’a qu’une solution : 1.`,`Dans ℂ, cherche les nombres ${Z} tels que ${NW(`${Zn.replace('<i>n</i>',POLY.n)} = 1`)}.`,{t:'Combien de solutions ?',fort:true}],
+  pari:{...BET([
+    ['une seule',`C’est vrai dans ℝ. Dans ℂ, un point du cercle peut tourner ${POLY.n} fois et revenir à 1. Regarde.`],
+    ['deux',`Tu as pensé à ${NW(`<i>x</i>² = 1`)}, qui en a deux. Ici ${NW(`(−1)${sup('',POLY.n)} = ${fr((-1)**POLY.n,0)}`)} : −1 n’est pas solution. Regarde.`],
+    ['trois',`Oui : 1, et deux autres nombres. Reste à voir où ils sont, et pourquoi ${POLY.n} : regarde.`,1],
+    ['une infinité',`Une infinité d’angles conviennent, mais ils redonnent toujours les mêmes points. Regarde.`]]),
+    reveal:[{p:{pv:2},d:900},{p:{pv:3},d:900},{p:{ar:1},d:1000},{p:{pv:4},d:900}],
+    apres:{html:`${POLY.n===3?'Trois':POLY.n} solutions : 1 et deux points du cercle. Multiplier ${POLY.n} fois par l’un d’eux ramène à 1. Combien pour ${NW(`${Zn} = 1`)}, et à quels angles ?`}}},
+{cle:'polygone-curseur',beat:0,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'r3',pv:1,segs:'r3',sub:LECT[3]}),ctl:'n',need:()=>!!(ST.nOk||ST.nMontre),needLabel:'Fais glisser n d’abord',sujet:'les solutions de zⁿ = 1',
+  text:[`Fais glisser ${N} : les points sont les solutions de ${NW(`${Zn} = 1`)}.`]},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'savoir',set:SD({q:1}),ctl:'saut',sujet:'la formule de Moivre',
+  text:['Un test, avant de chercher toutes les solutions. Réussi du premier coup, il te permet de passer le rappel.',{t:`${NW(`(${EK(SAV.k)})${sup('',SAV.n)} = ?`)}`,fort:true}],
   verifie:{...VF([
     [EK(SAV.ok),true,`Oui : l’exposant ${SAV.n} multiplie l’argument, ${AH(SAV.k)} × ${SAV.n} = ${AH(SAV.ok)}.`],
     [SAV.prod,false,`Tu as pris la puissance pour un produit par ${SAV.n} : le module reste 1, et c’est l’argument qui est multiplié.`,`(${EK(SAV.k)})${sup('',SAV.n)} = ${EK(SAV.k)} × ${EK(SAV.k)} × ${EK(SAV.k)} × ${EK(SAV.k)} : que deviennent les exposants ?`],
     [SAV.divS,false,`Tu as divisé l’argument par ${SAV.n} : la puissance le multiplie.`,`Moivre : l’argument est-il multiplié ou divisé par ${SAV.n} ?`]]),
     reveal:[{p:{qr:1},d:700}],
     apres:{tex:[[String.raw`(re^{i\theta})^n=r^ne^{in\theta}`,`(<i>r</i>${ex('θ')})<sup><i>n</i></sup> = <i>r</i><sup><i>n</i></sup>${ex('<i>n</i>θ')}`]]}}},
-{cle:'sav-rappel',beat:0,scene:'savoir',set:SD({}),seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
+{cle:'sav-rappel',beat:1,scene:'savoir',set:SD({}),seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
   text:['Trois faits serviront dans toute la leçon.',{t:`La formule de Moivre : ${NW(`(<i>r</i>${ex('θ')})<sup><i>n</i></sup> = <i>r</i><sup><i>n</i></sup>${ex('<i>n</i>θ')}`)}.`,a:0},{t:`Les formules d’Euler, de la leçon précédente : ${NW(`${ex('<i>a</i>')} + ${sup('<i>e</i>','−<i>ia</i>')} = 2cos <i>a</i>`)}.`,a:1},{t:`Le demi-tour autour de O : ${NW(`−${ex('α')} = ${ex('(α + π)')}`)}.`,a:2}]},
-
-/* ===== 1. l'énigme ===== */
-{cle:'polygone-pari',beat:1,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'z3',pv:1,segs:'z3',arcs:'z3',ar:0,sub:SUBS.z3}),sujet:'les solutions de z³ = 1',
-  text:[`Dans ℝ, l’équation ${NW(`<i>x</i>${sup('',POLY.n)} = 1`)} n’a qu’une solution : 1.`,`Dans ℂ, cherche les nombres ${Z} tels que ${NW(`${Zn.replace('<i>n</i>',POLY.n)} = 1`)}.`,{t:'Combien de solutions ?',fort:true}],
-  pari:{...BET([
-    ['une seule',`C’est vrai dans ℝ. Dans ℂ, un point du cercle peut tourner ${POLY.n} fois et revenir à 1. Regarde.`],
-    ['deux',`Tu as pensé à ${NW(`<i>x</i>² = 1`)}, qui en a deux. Ici ${NW(`(−1)${sup('',POLY.n)} = ${fr((-1)**POLY.n,0)}`)} : −1 n’est pas solution. Regarde.`],
-    ['trois',`Avec ${NW(`${Z} = ρ${ex('α')}`)} : ${NW(`ρ${sup('',POLY.n)} = 1`)} et ${NW(`${POLY.n}α ≡ 0 [2π]`)}, donc ρ = 1. Reste à voir quels α, et pourquoi ${POLY.n} : regarde.`,1],
-    ['une infinité',`Chaque α tel que ${NW(`${POLY.n}α ≡ 0 [2π]`)} convient, mais beaucoup donnent le même point. Regarde.`]]),
-    reveal:[{p:{pv:2},d:900},{p:{pv:3},d:900},{p:{ar:1},d:1000},{p:{pv:4},d:900}],
-    apres:{html:`${POLY.n===3?'Trois':POLY.n} solutions : 1 et deux points du cercle. Multiplier ${POLY.n} fois par l’un d’eux ramène à 1. Combien pour ${NW(`${Zn} = 1`)}, et à quels angles ?`}}},
-{cle:'polygone-curseur',beat:1,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'r3',pv:1,segs:'r3',sub:LECT[3]}),ctl:'n',need:()=>!!(ST.nOk||ST.nMontre),needLabel:'Fais glisser n d’abord',sujet:'les solutions de zⁿ = 1',
-  text:[`Fais glisser ${N} : les points sont les solutions de ${NW(`${Zn} = 1`)}.`]},
 
 /* ===== 2. résoudre zⁿ = a ===== */
 {cle:'racines-unite',beat:2,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'z6',pv:1,segs:'z6',sub:`${ZN.svg} = 1`}),sujet:'les solutions de zⁿ = 1',
@@ -438,7 +438,7 @@ ST.nOk=false;ST.nMontre=false;ST.nEssais=0;ST.nVus=[];ST.nDispo=false;
 const resetS=()=>{ST.nOk=false;ST.nMontre=false;ST.nEssais=0;ST.nVus=[];ST.nDispo=false;};
 // le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer le rappel
 function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='sav-test')return;
-  if(ctx.juste('sav-test')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="polygone-pari">Passer à l’énigme →</button>`;}
+  if(ctx.juste('sav-test')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="racines-unite">Passer à la suite →</button>`;}
 let minuteur=null;
 const CTL={
   saut:{html:()=>'<div id="saut"></div>',init(){majSaut();}},

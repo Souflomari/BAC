@@ -35,11 +35,11 @@ export const LOIS_DE_NEWTON: CatalogueLecon = {
   lecon: "lois-de-newton",
   matiere: "physique",
   signature:
-    "sav-test,glisse-pari,galilee,referentiel,vitesse,pousse-pari,cote-pari,delta,frein,accel,virage-pari,an-calc,nature,masse-pari,banc,dimension,rappel,cheval,livre,horizontal,coupe-pari,composante,plan-ed,normale,reaction,horaire-x,horaire,pente-t2,retour,bac,bac-ed,bac-a,bac2-ed,bac2-a,bac2-b,q1,q2,q3,q4,fin",
+    "glisse-pari,galilee,sav-test,referentiel,vitesse,pousse-pari,cote-pari,delta,frein,accel,virage-pari,an-calc,nature,masse-pari,banc,dimension,rappel,cheval,livre,horizontal,coupe-pari,composante,plan-ed,normale,reaction,horaire-x,horaire,pente-t2,retour,bac,bac-ed,bac-a,bac2-ed,bac2-a,bac2-b,q1,q2,q3,q4,fin",
   questions: {
-    "sav-test": { capacites: C_DERIV, juste: 0, options: [{ t: "4t + 3", e: "aucune" }, { t: "2t + 3", e: "lois.derivee-mal-faite" }, { t: "2t² + 3", e: "lois.derivee-mal-faite" }] },
     "glisse-pari": { capacites: [], juste: null, options: [{ t: "diminuent peu à peu", e: "aucune" }, { t: "restent égaux", e: "aucune" }, { t: "tombent aussitôt à zéro", e: "aucune" }] },
     galilee: { capacites: [], juste: null, options: [{ t: "finit par s’arrêter", e: "aucune" }, { t: "roule sans jamais s’arrêter", e: "aucune" }, { t: "s’arrête au bas du plan", e: "aucune" }] },
+    "sav-test": { capacites: C_DERIV, juste: 0, options: [{ t: "4t + 3", e: "aucune" }, { t: "2t + 3", e: "lois.derivee-mal-faite" }, { t: "2t² + 3", e: "lois.derivee-mal-faite" }] },
     referentiel: { capacites: [], juste: null, options: [{ t: "garde sa vitesse", e: "aucune" }, { t: "est poussée vers l’avant", e: "aucune" }, { t: "s’arrête avec le bus", e: "aucune" }] },
     vitesse: { capacites: C_VIT, juste: 0, options: [{ t: "0,50 m·s⁻¹", e: "aucune" }, { t: "1,0 m·s⁻¹", e: "lois.duree-un-intervalle" }, { t: "50 m·s⁻¹", e: "lois.cm-non-convertis" }] },
     "pousse-pari": { capacites: [], juste: null, options: [{ t: "restent égaux, mais plus grands", e: "aucune" }, { t: "augmentent régulièrement", e: "aucune" }, { t: "augmentent, puis redeviennent ég", e: "aucune" }] },

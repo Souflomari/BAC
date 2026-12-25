@@ -88,13 +88,13 @@ export const FONCS = {
   bac19: { f: f_bac19, lab: "*x* + ½ − ln *x* + ½(ln *x*)^{2}", win: { x0: 0.5, x1: 3.1, y0: -0.35, y1: 3.1 }, zw: null, fix: [Math.E], I: [1, Math.E] },
 };
 
-/* ---------- la leçon : savoir (partie 0) ---------- */
+/* ---------- la leçon : savoir (partie 1) ---------- */
 export const SAV = { u0: 3, q: 2, n: 5 };
 export const SAV_U5 = SAV.u0 * Math.pow(SAV.q, SAV.n);               // 3 × 2⁵ = 96
 export const SAV_ARITH = SAV.u0 + SAV.n * SAV.q;                     // le leurre « arithmétique » : 3 + 5 × 2 = 13
 export const SAV_TROP = SAV.u0 * Math.pow(SAV.q, SAV.n + 1);         // un pas de trop : 3 × 2⁶ = 192
 
-/* ---------- l'énigme (partie 1) : un comprimé chaque matin, la moitié éliminée en 24 heures ---------- */
+/* ---------- l'énigme (partie 0) : un comprimé chaque matin, la moitié éliminée en 24 heures ---------- */
 export const U_DOSE = orbite(f_dose, 0, 40);                          // u_0 = 0, u_1 = 1, u_2 = 1,5…
 export const PLATEAU = 2;                                             // ℓ = f(ℓ) : ½ℓ + 1 = ℓ
 export const DOSE_U2_OUBLI = U_DOSE[1] + 1;                           // le leurre : chaque jour ajoute 1 sans élimination (1 + 1)

@@ -14,7 +14,7 @@
  *   - une phrase restée cachée après l'animation ;
  *   - un « Suivant » bloqué sans geste possible ;
  *   - une formule plus large que le panneau, même réduite par le lecteur commun (à toutes les largeurs) ;
- *   - les largeurs intermédiaires (900 et 1024 px : barre des parties non tronquée) ;
+ *   - les largeurs de 900 à 1920 px : la barre des parties tient, sans passer sur les outils ;
  *   - en mouvement réel : clic « Suivant » pendant une animation (termine l'étape au lieu
  *     de la quitter sur des phrases cachées) et présence d'un bouton « Rejouer » ;
  *   - sur téléphone (390×844) : ouverture de « Mode d'emploi » en haut, et scène collée
@@ -143,9 +143,10 @@ for (const nom of PILOTES) {
   }
 
   // largeurs intermédiaires (G-01-014) : la barre des parties ne doit pas se tronquer en interne
-  for (const w of [900, 1024]) {
+  for (const w of [900, 1024, 1100, 1280, 1440, 1920]) {
     await page.setViewportSize({ width: w, height: 800 });
-    await page.waitForTimeout(40);
+    // deux images : la page a reçu « resize » et redessiné, même sur une machine chargée
+    await page.evaluate(() => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f, 40)))));
     const bar = await page.evaluate(() => {
       const b = document.querySelector("#beats");
       const barre = document.querySelector(".pilote-barre");

@@ -365,6 +365,7 @@ function renderPanel(st){
   // téléphone : la page défile sous la scène collée en haut ; une nouvelle étape remonte son texte
   // juste sous la scène s'il était passé dessous
   if(st.pari){wireOpts(st);if(S.ans[st.k]!=null){const fb=$('#fb');fb.innerHTML=messagePari(st,S.ans[st.k]);fb.classList.toggle('du-premier-coup',!!(st.pari.opts[S.ans[st.k]].ok&&S.first[st.k]===S.ans[st.k]));}}
+  if(st.pari)sansSautVide(st);
   if(st.redige)brancherRedige(st);
   if(S.jum[st.k]&&!aRefaire(st))brancherJumelle(st);
   if(st.ctl)CTL[st.ctl].init(st);
@@ -498,8 +499,10 @@ function refaireHTML(){const R=ratees();if(!R.length)return '';
 // l'option vraie d'un pari se montre après le choix ; si la leçon garde sa réponse pour plus loin (`tranche`),
 // seulement quand l'élève a atteint cette étape
 function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&enScene!==st.k&&(!P.tranche||loin>=parCle[P.tranche].id);}
+// « Je le sais : passer à la suite » ne paraît que s'il saute quelque chose : quand il mène à l'étape suivante, il double « Suivant »
+function sansSautVide(st){const suite=STEPS[st.id+1];if(suite)root.querySelectorAll('#apres [data-aller]').forEach(b=>{if(b.dataset.aller===suite.cle)b.remove();});}
 // le texte de conclusion d'une question ou d'un pari (`apres`), sous le retour
-function montrerApres(st){if(!apresHTML(st.pari))return voir($('#fb'));const ap=$('#apres');ap.innerHTML=apresHTML(st.pari);renderMath(ap);voirFormule($('#fb'),ap);}
+function montrerApres(st){if(!apresHTML(st.pari))return voir($('#fb'));const ap=$('#apres');ap.innerHTML=apresHTML(st.pari);sansSautVide(st);renderMath(ap);voirFormule($('#fb'),ap);}
 // si tout ne tient pas, la formule qui conclut passe avant le commentaire qui la suit, et avant le début du retour
 function voirFormule(fb,ap){const F=[...ap.querySelectorAll('.formula')].pop();if(!F)return voir(fb,ap);
   const [haut,bas]=fenetre(),tient=(a,z)=>z.getBoundingClientRect().bottom-a.getBoundingClientRect().top<=bas-haut;
@@ -593,6 +596,16 @@ root.addEventListener('click',surClic);
 
 /* chapitres */
 const beatEls=BEATS.map((b,k)=>{const n=STEPS.filter(s=>s.beat===k).length,btn=document.createElement('button');btn.type='button';btn.className='beat';btn.style.setProperty('--n',n);btn.innerHTML=`<span>${b.court||b.name}</span><i><b></b></i>`;btn.title=b.name;btn.addEventListener('click',()=>go(STEPS.findIndex(s=>s.beat===k)));$('#beats').appendChild(btn);return btn;});
+// les noms des parties ne passent jamais sur les outils : la barre perd d'abord les filières, puis passe les parties
+// sur leur propre ligne, noms entiers (vu à 1280 px dans 26 leçons). La marge évite de basculer quand la partie en
+// cours, en gras, s'élargit
+function rangerBarre(){const b=$('.pilote-barre'),z=$('#beats');b.classList.remove('serre','deux-lignes');if(innerWidth<900)return;
+  const large=beatEls.reduce((n,e)=>{const r=document.createRange();r.selectNodeContents(e.firstElementChild);return n+r.getBoundingClientRect().width;},0)+(parseFloat(getComputedStyle(z).columnGap)||0)*(beatEls.length-1)+14;
+  for(const c of ['serre','deux-lignes']){if(z.clientWidth>=large)return;b.classList.add(c);}}
+rangerBarre();if(document.fonts)document.fonts.ready.then(rangerBarre);
+// la largeur de la barre elle-même, pas « resize » : l'événement peut précéder la mise en page (vu de 1440 à 1920 px)
+let largeurBarre=0;const obsBarre=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{const l=$('.pilote-barre').offsetWidth;if(l!==largeurBarre){largeurBarre=l;rangerBarre();}}):null;
+if(obsBarre)obsBarre.observe($('.pilote-barre'));else window.addEventListener('resize',rangerBarre);
 /* ---------- la reprise ----------
    Un rechargement, un onglet fermé, un téléphone qui s'éteint : l'élève retrouve son étape et
    ses réponses (sur cet appareil seulement, dans le stockage local ; rien n'est envoyé).
@@ -661,7 +674,7 @@ window.addEventListener('hashchange',surAncre);
 return function demonter(){
   run++;enScene=null;cancelAnimationFrame(rafC);window.removeEventListener('keydown',surTouche);window.removeEventListener('hashchange',surAncre);root.removeEventListener('click',surClic);
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
-  window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);window.removeEventListener('resize',surTaille);if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
+  window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);window.removeEventListener('resize',surTaille);window.removeEventListener('resize',rangerBarre);if(obsBarre)obsBarre.disconnect();if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
   $('.stage-wrap').removeEventListener('transitionend',surFigure);['touchmove','wheel'].forEach(n=>root.removeEventListener(n,surMain));
   $('#next').removeEventListener('click',next);$('#prev').removeEventListener('click',surRetour);
   $('#voice').removeEventListener('click',surVoix);$('#why').removeEventListener('click',surPourquoi);btRejouer.forEach(b=>b.removeEventListener('click',rejouer));

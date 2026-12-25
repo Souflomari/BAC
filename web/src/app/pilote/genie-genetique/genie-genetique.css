@@ -30,11 +30,6 @@
 .pilote .deriv li.ancien .m.gg-ligne { font-size: 0.9375rem; }
 
 /* le saut vers l'énigme, offert à qui réussit la première question */
-.pilote .gg-saut { display: inline-block; margin-top: 10px; font: 700 1rem var(--font-ui); padding: 10px 14px; min-height: 44px; background: transparent; color: var(--color-text-primary); border: 2px solid var(--color-text-primary); cursor: pointer; }
-.pilote .gg-saut:hover { background: var(--color-surface-container-low); }
-.pilote .gg-saut:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
-.pilote .fb-bon .gg-saut-z { display: none; }
-.pilote .fb:not(.du-premier-coup) .gg-saut-z { display: none; }
 
 /* panneau : les contrôles manipulables (cibles >= 44 px) */
 .pilote .gg-ctl { gap: 12px; }

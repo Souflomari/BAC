@@ -264,7 +264,7 @@ scene("toile", {
   },
 });
 
-/* ---------- 0. ce qu'il faut savoir : un test, puis trois rappels ---------- */
+/* ---------- 1. ce qu'il faut savoir : un test, puis trois rappels ---------- */
 scene("savoir", {
   p: { q: 0, qr: 0, r1: 0, r2: 0, r3: 0 },
   build(g) {

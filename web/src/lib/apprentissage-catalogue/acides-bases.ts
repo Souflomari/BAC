@@ -38,11 +38,11 @@ export const ACIDES_BASES: CatalogueLecon = {
   lecon: "acides-bases",
   matiere: "physique",
   signature:
-    "sav-test,sav-eq,sav-rappel,helianthine,virage,question,qr-monte,qr-nom,qr-valeur,qr-solides,qr-exposants,trois-flacons,meme-k-calc,k-nom,tau-k,dilution-k,dilution-sens,autoprotolyse,neutre,nature,ho-ph,rappel,ka-nom,comparer-acides,ka-tau,bases-comparer,rapport,egalite,predom,domaines,distribution,croisement,predom-distrib,deux-couples,k-total,k-proches,ph-melange,indicateur,zone-virage,retour,retour-transfert,bac,bac-ed,bac-pka,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
+    "helianthine,virage,question,sav-test,sav-eq,sav-rappel,qr-monte,qr-nom,qr-valeur,qr-solides,qr-exposants,trois-flacons,meme-k-calc,k-nom,tau-k,dilution-k,dilution-sens,autoprotolyse,neutre,nature,ho-ph,rappel,ka-nom,comparer-acides,ka-tau,bases-comparer,rapport,egalite,predom,domaines,distribution,croisement,predom-distrib,deux-couples,k-total,k-proches,ph-melange,indicateur,zone-virage,retour,retour-transfert,bac,bac-ed,bac-pka,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
   questions: {
+    helianthine: { capacites: [], juste: null, options: [{ t: "rouge : la solution est acide", e: "aucune" }, { t: "jaune : comme dans la soude", e: "aucune" }, { t: "orange : la solution est peu aci", e: "aucune" }] },
     "sav-test": { capacites: [], juste: 0, options: [{ t: "5", e: "aucune" }, { t: "−5", e: "inattention" }, { t: "105", e: "ln.nombre-et-logarithme" }] },
     "sav-eq": { capacites: [], juste: 0, options: [{ t: "C − 10−pH", e: "aucune" }, { t: "C", e: "ab.acide-intact" }, { t: "10−pH", e: "tnt.x-colonne-acide" }] },
-    helianthine: { capacites: [], juste: null, options: [{ t: "rouge : la solution est acide", e: "aucune" }, { t: "jaune : comme dans la soude", e: "aucune" }, { t: "orange : la solution est peu aci", e: "aucune" }] },
     "qr-monte": { capacites: [], juste: null, options: [{ t: "monte, puis se stabilise avec le", e: "aucune" }, { t: "monte tant qu’il reste des AH à", e: "aucune" }, { t: "monte, puis redescend quand le s", e: "aucune" }] },
     "qr-nom": { capacites: QR, juste: 0, options: [{ t: "l’eau est le solvant", e: "aucune" }, { t: "l’eau ne réagit pas", e: "tnt.eau-solvant" }, { t: "l’eau est trop peu abondante", e: "ab.eau-negligeable" }] },
     "qr-valeur": { capacites: QR, juste: 0, options: [{ t: "1,65 × 10−5", e: "aucune" }, { t: "4,15 × 10−2", e: "ab.qr-carre-oublie" }, { t: "6,06 × 104", e: "ab.qr-inverse" }] },

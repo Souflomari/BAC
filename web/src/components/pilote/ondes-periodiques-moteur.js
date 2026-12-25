@@ -4,8 +4,8 @@
  * Leçon « Les ondes mécaniques progressives périodiques », V3 (plan : docs/refonte/specs/ondes-periodiques.md).
  *
  * Treize parties, 33 étapes en SVT et 31 en PC et SM (deux étapes réservées à la SVT, `phase-pari` et `phase-q`, que le
- * moteur retire quand la filière choisie n'est pas SVT) : ce qu'il faut savoir (τ = d/v sur une autre corde), l'énigme de
- * la main qui bat plus vite, la main qui se répète (période, onde sinusoïdale, fréquence, le rythme d'un point), la photo
+ * moteur retire quand la filière choisie n'est pas SVT) : l'énigme de
+ * la main qui bat plus vite, ce qu'il faut savoir (τ = d/v sur une autre corde), la main qui se répète (période, onde sinusoïdale, fréquence, le rythme d'un point), la photo
  * et le film (longueur d'onde, λ = v·T, le curseur de N, une autre corde), deux points de la corde (le retard en périodes, l'état de
  * vibration en SVT), une étape pour aller plus loin (figer l'onde), la cuve vue de dessus, la paroi percée
  * (diffraction), le montage à ultrasons et un document, le retour à l'énigme, le milieu dispersif, le bac (2020 N
@@ -123,8 +123,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 13 parties ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "La main qui se répète", court: "Rythme" },
     { name: "La photo et le film", court: "Photo" },
     { name: "Deux points de la corde", court: "Points" },
@@ -139,22 +139,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const TOUTES = [
-    /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
-    { cle: "sav-test", beat: 0, scene: "corde", set: corde({ geste: "bosse", dy: 24, tit: "Une autre corde", sub: `v = ${svV} ${sv(um)}`, v: SAV.v, rub: [{ x: SAV.d, l: "M" }] }), sujet: "*τ* = *d*/*v* : le retard d’un point",
-      text: ["La main donne une secousse à *t* = 0.", `Un ruban M est noué à ${svD} m de la main.`],
-      verifie: {
-        label: "Le ruban démarre à…",
-        reveal: [{ p: { t: 0.9, chrono: 1 }, d: 4500 }],
-        ...VF([
-          [`${svT} s`, true, `Oui : *τ* = *d*/*v* = ${svD} / ${svV} = ${svT} s.`],
-          [`${svF1} s`, false, "Tu as divisé la célérité par la distance. Un retard est une durée : la distance est au numérateur.", "*τ* = *d*/*v*, la distance sur la célérité."],
-          [`${svF2} s`, false, "Tu as multiplié la distance par la célérité. Un retard est une durée : on divise la distance par la célérité.", "*τ* = *d*/*v*, la distance sur la célérité."],
-        ]),
-        apres: { html: "<p>Le retard d’un point est la durée que la perturbation met pour l’atteindre : <i>τ</i> = <span class=\"nw\"><i>d</i>/<i>v</i></span>.</p>" },
-      } },
 
-    /* ===== 1. L'énigme (1 étape) ===== */
-    { cle: "serre-pari", beat: 1, scene: "corde", set: corde({ tit: "Une main qui bat", sub: `${ent(SERRE.N1)} battements par seconde`, T: SERRE.T1, t: SERRE.t, cretes: 1, lam: 1 }),
+    /* ===== 0. L'énigme (1 étape) ===== */
+    { cle: "serre-pari", beat: 0, scene: "corde", set: corde({ tit: "Une main qui bat", sub: `${ent(SERRE.N1)} battements par seconde`, T: SERRE.T1, t: SERRE.t, cretes: 1, lam: 1 }),
       text: ["La main bat sans arrêt, toujours du même geste.", "Une [[crete|crête]] est un sommet de la corde.", `La main bat maintenant ${N2E} fois par seconde, même corde.`],
       pari: {
         label: "Deux crêtes voisines seront à…",
@@ -166,6 +153,19 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>La main bat deux fois plus vite, les crêtes sont deux fois plus serrées. Le rythme dans le temps commande l’écart dans l’espace.</p><p><b>Pourquoi ? C’est la question de la leçon.</b></p>" },
       } },
+    /* ===== 1. Ce qu'il faut savoir (1 étape) ===== */
+    { cle: "sav-test", beat: 1, scene: "corde", set: corde({ geste: "bosse", dy: 24, tit: "Une autre corde", sub: `v = ${svV} ${sv(um)}`, v: SAV.v, rub: [{ x: SAV.d, l: "M" }] }), sujet: "*τ* = *d*/*v* : le retard d’un point",
+      text: ["Avant de répondre, reprends une seule secousse. La main la donne à *t* = 0.", `Un ruban M est noué à ${svD} m de la main.`],
+      verifie: {
+        label: "Le ruban démarre à…",
+        reveal: [{ p: { t: 0.9, chrono: 1 }, d: 4500 }],
+        ...VF([
+          [`${svT} s`, true, `Oui : *τ* = *d*/*v* = ${svD} / ${svV} = ${svT} s.`],
+          [`${svF1} s`, false, "Tu as divisé la célérité par la distance. Un retard est une durée : la distance est au numérateur.", "*τ* = *d*/*v*, la distance sur la célérité."],
+          [`${svF2} s`, false, "Tu as multiplié la distance par la célérité. Un retard est une durée : on divise la distance par la célérité.", "*τ* = *d*/*v*, la distance sur la célérité."],
+        ]),
+        apres: { html: "<p>Le retard d’un point est la durée que la perturbation met pour l’atteindre : <i>τ</i> = <span class=\"nw\"><i>d</i>/<i>v</i></span>.</p>" },
+      } },
 
     /* ===== 2. La main qui se répète (4 étapes) ===== */
     { cle: "motif", beat: 2, scene: "corde", set: corde({ geste: "train", T: MOTIF.T, str: 0, fv: 1, film: 1, tit: "Un geste répété", sub: "" }), sujet: "la période : la durée du motif de la source",
@@ -174,7 +174,7 @@ return monterLecon(root, (ctx) => {
         label: "Au bout de combien de temps la main recommence-t-elle la même bosse ?",
         reveal: [{ p: { deb: 1 }, d: 700 }],
         ...VF([
-          [`${moT} s`, true, "Oui : la main recommence la même bosse toutes les durées entre deux débuts."],
+          [`${moT} s`, true, "Oui : c’est la durée entre le début d’une bosse et le début de la suivante."],
           [`${moB} s`, false, "Tu as pris la durée de la bosse. Il faut comparer deux instants où la main commence la même bosse.", "Compare deux instants où la main commence la même bosse."],
           [`${moR} s`, false, "Tu as pris le repos entre deux bosses. Compte du début d’une bosse au début de la suivante.", "Compare deux instants où la main commence la même bosse."],
         ]),

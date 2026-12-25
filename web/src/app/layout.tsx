@@ -12,6 +12,7 @@ import localFont from "next/font/local";
 import { ViewTransitions } from "next-view-transitions";
 import { AuthProvider } from "@/lib/auth/provider";
 import { HydrationNotice } from "@/components/ui/HydrationNotice";
+import { HorsLigne } from "@/components/ui/HorsLigne";
 import { SignalVivant } from "@/components/ui/SignalVivant";
 import { GardePreferences } from "@/components/ui/GardePreferences";
 import { BandeauHydratation, FiletHydratation } from "@/components/ui/VeilleHydratation";
@@ -281,6 +282,8 @@ export default function RootLayout({
         {/* « La page se prépare… » tant que React n'a pas pris la main — HANDOFF §11.28. */}
         <HydrationNotice />
         <SignalVivant />
+        {/* Garde les pages ouvertes pour les rouvrir sans réseau (ADR 0056). */}
+        <HorsLigne />
         <RetourApresAncre />
         <FiletHydratation />
       </body>

@@ -40,11 +40,11 @@ export function scenesA(ctx) {
       // 1. l'ADN : deux brins, un brin donné, l'autre à trouver
       let b = boite(40, 120, 440, 230);
       const X = (i) => 140 + i * 56;
-      txt(b, 60, 196, "5′", "t-sous"); txt(b, 420, 196, "3′", "t-sous");
-      [...SAV].forEach((c, i) => E("text", { x: X(i), y: 206, class: "mono t-mid s-ink", "text-anchor": "middle", text: c }, b));
+      txt(b, 60, 166, "5′", "t-sous"); txt(b, 420, 166, "3′", "t-sous");
+      [...SAV].forEach((c, i) => E("text", { x: X(i), y: 176, class: "mono t-mid s-ink", "text-anchor": "middle", text: c }, b));
       this.sb = E("g", {}, b);
-      txt(this.sb, 60, 296, "3′", "t-sous"); txt(this.sb, 420, 296, "5′", "t-sous");
-      [...SAV].forEach((c, i) => { E("line", { x1: X(i), x2: X(i), y1: 218, y2: 266, class: "k-line", "stroke-width": 2 }, this.sb); E("text", { x: X(i), y: 306, class: "mono t-mid s-a", "text-anchor": "middle", text: compl(c) }, this.sb); });
+      txt(this.sb, 60, 262, "3′", "t-sous"); txt(this.sb, 420, 262, "5′", "t-sous");
+      [...SAV].forEach((c, i) => { E("line", { x1: X(i), x2: X(i), y1: 188, y2: 232, class: "k-line", "stroke-width": 2 }, this.sb); E("text", { x: X(i), y: 272, class: "mono t-mid s-a", "text-anchor": "middle", text: compl(c) }, this.sb); });
       lab(b, 260, 336, "ADN : deux brins");
       // 2. le gène : un segment d'ADN
       b = boite(520, 120, 440, 230);

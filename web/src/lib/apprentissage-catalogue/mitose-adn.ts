@@ -32,10 +32,10 @@ export const MITOSE_ADN: CatalogueLecon = {
   lecon: "mitose-adn",
   matiere: "svt",
   signature:
-    "v-savoir,enigme,prophase,metaphase,anaphase,telophase,ordre-phases,vegetale,acetabulaire,noyau-conclusion,chromosomes-role,griffith,avery-protocole,avery,hershey-chase,adn-support,coloration,une-molecule,g1,phase-s,g2-compte,ou-mitose,condensation,chute,g1-fille,cycle-roue,rappel,nucleotide,complementaire,trois-modeles,meselson-1,meselson-2,deux-filles,replication,retour-enigme,memes-adn,bac-qcm-g1,bac-qcm-s,bac-qcm-mitose,bac-doc,bac-lignes,bac-2,bac-2-suite,fin",
+    "enigme,v-savoir,prophase,metaphase,anaphase,telophase,ordre-phases,vegetale,acetabulaire,noyau-conclusion,chromosomes-role,griffith,avery-protocole,avery,hershey-chase,adn-support,coloration,une-molecule,g1,phase-s,g2-compte,ou-mitose,condensation,chute,g1-fille,cycle-roue,rappel,nucleotide,complementaire,trois-modeles,meselson-1,meselson-2,deux-filles,replication,retour-enigme,memes-adn,bac-qcm-g1,bac-qcm-s,bac-qcm-mitose,bac-doc,bac-lignes,bac-2,bac-2-suite,fin",
   questions: {
-    "v-savoir": { capacites: LOC, juste: 0, options: [{ t: "dans le noyau, 46", e: "aucune" }, { t: "dans le cytoplasme, 46", e: "mitose.cytoplasme-commande" }, { t: "dans le noyau, 23", e: "aucune" }] },
     enigme: { capacites: [], juste: null, options: [{ t: "2 : chacune reçoit la moitié", e: "aucune" }, { t: "4 : chacune autant que la mère", e: "aucune" }, { t: "cela dépend du hasard du partage", e: "aucune" }] },
+    "v-savoir": { capacites: LOC, juste: 0, options: [{ t: "dans le noyau, 46", e: "aucune" }, { t: "dans le cytoplasme, 46", e: "mitose.cytoplasme-commande" }, { t: "dans le noyau, 23", e: "aucune" }] },
     prophase: { capacites: PHASES, juste: 0, options: [{ t: "deux copies identiques, jointes", e: "aucune" }, { t: "deux chromosomes collés : il y e", e: "mitose.chromatide-chromosome" }, { t: "une copie du père, une copie de", e: "meiose.soeurs-homologues" }] },
     metaphase: { capacites: [], juste: null, options: [{ t: "un par un, sur une même ligne", e: "aucune" }, { t: "par paires, les deux de même tai", e: "aucune" }, { t: "en désordre", e: "aucune" }] },
     anaphase: { capacites: PHASES, juste: 0, options: [{ t: "les deux chromatides de chaque c", e: "aucune" }, { t: "les deux chromosomes de chaque p", e: "mitose.moitie" }, { t: "les chromosomes, partis au hasar", e: "mitose.hasard" }] },

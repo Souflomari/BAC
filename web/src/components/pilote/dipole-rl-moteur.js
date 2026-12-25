@@ -3,8 +3,8 @@
 /**
  * Leçon « Le dipôle RL », V3 (plan : docs/refonte/specs/dipole-rl.md ; la section 0 du plan dit ce qui a été livré).
  *
- * Treize parties, 51 étapes : ce qu'il faut savoir (sautable), l'énigme (deux lampes dont l'une traîne, et
- * l'étincelle de Henry), la bobine (u = r i + L di/dt, le triangle, L et r), l'établissement du courant, l'équation
+ * Treize parties, 51 étapes : l'énigme (deux lampes dont l'une traîne, et
+ * l'étincelle de Henry), ce qu'il faut savoir (sautable), la bobine (u = r i + L di/dt, le triangle, L et r), l'établissement du courant, l'équation
  * différentielle, sa solution (transférée de RC, vérifiée une fois), la constante de temps (la figure-clé :
  * i(t) et u_L(t) au même instant ; ce que changent R, L et E), la rupture et la surtension, l'énergie (sautable
  * en SVT pour l'établissement), la mesure à l'oscilloscope, le retour à l'énigme, deux sujets du bac (2023,
@@ -111,32 +111,21 @@ function rappelEtincelle(){const j=S.first.etincelle;if(j==null)return '';
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'La bobine',court:'Bobine'},
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'La bobine',court:'Bobine'},
   {name:'L’établissement du courant',court:'Courant'},{name:'L’équation',court:'Équation'},{name:'La solution',court:'Solution'},
   {name:'La constante de temps',court:'τ'},{name:'La rupture',court:'Rupture'},{name:'L’énergie',court:'Énergie'},
   {name:'Mesurer',court:'Mesurer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'circuit',set:CI({K:0}),sujet:'la charge d’un condensateur, à τ',
-  text:[`Ce qu’il faut savoir : juste du premier coup, tu passes à l’énigme.`,`Un dipôle RC est chargé sous E = ${fr(SAV.E,0)} V, avec τ = RC = ${d1(SAV.tau*1e3)} ms. À <i>t</i> = ${d1(SAV.tau*1e3)} ms, u_C vaut…`],
-  verifie:{...VF([
-    [`environ ${d1(SAV.u)} V : ${p63} % de E`,true,`Oui : à <i>t</i> = τ, ${p63} % de E sont atteints, soit ${d1(SAV.u)} V.`],
-    [`${fr(SAV.E,0)} V : la charge est finie`,false,`Tu as pris τ pour la fin de la charge. À τ, la tension atteint ${p63} % de E seulement.`,'Quelle part de E est atteinte à <i>t</i> = τ ?'],
-    [`environ ${d1(SAV.uFaux37)} V : ${p37} % de E`,false,`Tu as appliqué le repère ${p37} % à une montée. À τ, ${p63} % sont atteints ; ${p37} %, c’est ce qui reste.`,`À la charge, ${p37} % est-il ce qui est atteint, ou ce qui reste ?`]]),
-    apres:saut('sav-test','deux-lampes','Je le sais : passer à l’énigme','La suite te le rappelle.')}},
-{cle:'sav-rappel',beat:0,scene:'circuit',set:CI({K:1,t:0.5}),
-  text:[`Deux rappels avant d’avancer. Un solénoïde parcouru par un courant crée un champ magnétique, d’autant plus intense que le courant est grand.`,
-    `Et un taux de variation : si i passe de 0 à ${d1(RAPPEL.di)} A en ${fr(RAPPEL.dt*1e3,0)} ms, Δi/Δt = ${fr(RAPPEL.taux,0)} A·s⁻¹.`]},
 
-/* ===== 1. l'énigme ===== */
-{cle:'deux-lampes',beat:1,scene:'circuit',set:CI({jeu:'lampes',K:0,t:0}),
-  text:['Un générateur, un interrupteur K et deux branches en parallèle : un schéma de principe.',`La lampe L₁ est en série avec un conducteur ohmique ; la lampe L₂, avec une bobine de même résistance.`,'Tu fermes K. Que voit-on ?'],
+/* ===== 0. l'énigme ===== */
+{cle:'deux-lampes',beat:0,scene:'circuit',set:CI({jeu:'lampes',K:0,t:0}),
+  text:['Un générateur, un interrupteur K et deux branches en parallèle : un schéma de principe.',`La lampe L₁ est en série avec un conducteur ohmique ; la lampe L₂, avec une [[bobine]] de même résistance.`,'Tu fermes K. Que voit-on ?'],
   pari:{reveal:[{p:{K:1},d:500},{p:{t:1},d:3400}],...BET([
     ['les deux lampes s’allument ensemble : même résistance, même courant','Juste pour la fin : les deux lampes finissent pareilles. Mais au début, L₂ traîne.'],
     ['L₂ s’allume en retard, puis brille autant que L₁','Oui : la bobine retarde l’établissement du courant sans l’empêcher. La suite explique pourquoi.',1],
     ['L₂ ne s’allume jamais : la bobine bloque le courant','Tu as pris la bobine pour un obstacle. Elle retarde le courant, elle ne le bloque pas : L₂ finit par briller comme L₁.']])}},
-{cle:'etincelle',beat:1,scene:'circuit',tag:'1832',set:CI({jeu:'henry',rv:0}),
+{cle:'etincelle',beat:0,scene:'circuit',tag:'1832',set:CI({jeu:'henry',rv:0}),
   text:[`Joseph Henry, 1832 : une pile, deux coupelles de mercure, et un long fil de ${fr(HENRY_PIEDS[0],0)} à ${fr(HENRY_PIEDS[1],0)} pieds, soit de ${fr(HENRY_FIL_M[0],0)} à ${fr(HENRY_FIL_M[1],0)} mètres, enroulé en hélice.`,
     'Il établit le contact en plongeant le fil dans le mercure, puis le rompt en le retirant.','Où voit-il une étincelle ?'],
   pari:{reveal:[{p:{rv:1},d:1100},{p:{rv:2},d:1700}],
@@ -146,6 +135,17 @@ const STEPS=[
     ['à la rupture seulement','Oui : aucune étincelle à l’établissement, une vive étincelle à la rupture, un peu plus vive quand le fil est enroulé en hélice.',1],
     ['aux deux, pareilles','Tu as supposé que le contact et la rupture se valent. Au contact, rien ; à la rupture seulement, une vive étincelle.'],
     ['nulle part : une pile est trop faible','Tu as pensé qu’une pile ne peut pas donner d’étincelle. À la rupture, avec un long fil, Henry en voit une.']])}},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'circuit',set:CI({K:0}),sujet:'la charge d’un condensateur, à τ',
+  text:[`Avant de répondre, un rappel sur le condensateur : juste du premier coup, tu passes à la suite.`,`Un dipôle RC est chargé sous E = ${fr(SAV.E,0)} V, avec τ = RC = ${d1(SAV.tau*1e3)} ms. À <i>t</i> = ${d1(SAV.tau*1e3)} ms, u_C vaut…`],
+  verifie:{...VF([
+    [`environ ${d1(SAV.u)} V : ${p63} % de E`,true,`Oui : à <i>t</i> = τ, ${p63} % de E sont atteints, soit ${d1(SAV.u)} V.`],
+    [`${fr(SAV.E,0)} V : la charge est finie`,false,`Tu as pris τ pour la fin de la charge. À τ, la tension atteint ${p63} % de E seulement.`,'Quelle part de E est atteinte à <i>t</i> = τ ?'],
+    [`environ ${d1(SAV.uFaux37)} V : ${p37} % de E`,false,`Tu as appliqué le repère ${p37} % à une montée. À τ, ${p63} % sont atteints ; ${p37} %, c’est ce qui reste.`,`À la charge, ${p37} % est-il ce qui est atteint, ou ce qui reste ?`]]),
+    apres:saut('sav-test','bobine','Je le sais : passer à la suite',`À retenir : à t = τ, la charge atteint ${p63} % de E.`)}},
+{cle:'sav-rappel',beat:1,scene:'circuit',set:CI({K:1,t:0.5}),
+  text:[`Deux rappels avant d’avancer. Un solénoïde parcouru par un courant crée un champ magnétique, d’autant plus intense que le courant est grand.`,
+    `Et un taux de variation : si i passe de 0 à ${d1(RAPPEL.di)} A en ${fr(RAPPEL.dt*1e3,0)} ms, Δi/Δt = ${fr(RAPPEL.taux,0)} A·s⁻¹.`]},
 
 /* ===== 2. la bobine ===== */
 {cle:'bobine',beat:2,scene:'circuit',set:CI({jeu:'bobine',nr:0}),sujet:'la résistance r de la bobine',

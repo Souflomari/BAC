@@ -30,11 +30,11 @@ export const COMPLEXES: CatalogueLecon = {
   lecon: "complexes",
   matiere: "maths",
   signature:
-    "savoir,sav-rappel,cubique,formule,fausse,bombelli,droite,quart,axe-i,quatre-quarts,point-z,partie-imag,egalite,fois-i,fois-i-curseur,somme,produit,carre,conjugue,ou-zzbar,zzbar,z-plus-zbar,conj-prop,diviser,rappel,module,module-calc,module-somme,distance,cercle,somme-carres,x2-moins,canonique,formule-delta,conjuguees,bicarree,sm-signe,sm-delta,sm-resoudre,sm-somme-produit,retour-cube,retour-conj,retour-somme,retour-pourquoi,bac,bac-a,bac-b,bac-c,bac-copie,bac-2,bac-2-racines,q1,q2,q3,fin",
+    "cubique,formule,fausse,bombelli,savoir,sav-rappel,droite,quart,axe-i,quatre-quarts,point-z,partie-imag,egalite,fois-i,fois-i-curseur,somme,produit,carre,conjugue,ou-zzbar,zzbar,z-plus-zbar,conj-prop,diviser,rappel,module,module-calc,module-somme,distance,cercle,somme-carres,x2-moins,canonique,formule-delta,conjuguees,bicarree,sm-signe,sm-delta,sm-resoudre,sm-somme-produit,retour-cube,retour-conj,retour-somme,retour-pourquoi,bac,bac-a,bac-b,bac-c,bac-copie,bac-2,bac-2-racines,q1,q2,q3,fin",
   questions: {
-    savoir: { capacites: EQ, juste: 0, options: [{ t: "aucune : Δ = 4 − 20 = −16 < 0", e: "aucune" }, { t: "aucune : Δ = −4 − 20 = −24 < 0", e: "inattention" }, { t: "deux : Δ = 4 + 20 = 24 > 0", e: "inattention" }, { t: "deux, 3 et −1 : Δ = 16 > 0", e: "cx.delta-negatif-aucune" }] },
     fausse: { capacites: [], juste: null, options: [{ t: "donne 4, si l’on accepte de calc", e: "aucune" }, { t: "est fausse pour cette équation", e: "aucune" }, { t: "désigne une autre solution, qui", e: "aucune" }] },
     bombelli: { capacites: [], juste: 0, options: [{ t: "on garde i2 = −1 et on abandonne", e: "aucune" }, { t: "on garde la règle des racines et", e: "cx.i-carre-plus-un" }, { t: "on abandonne i : aucun nombre n’", e: "cx.racine-negatif-inexistante" }] },
+    savoir: { capacites: EQ, juste: 0, options: [{ t: "aucune : Δ = 4 − 20 = −16 < 0", e: "aucune" }, { t: "aucune : Δ = −4 − 20 = −24 < 0", e: "inattention" }, { t: "deux : Δ = 4 + 20 = 24 > 0", e: "inattention" }, { t: "deux, 3 et −1 : Δ = 16 > 0", e: "cx.delta-negatif-aucune" }] },
     quart: { capacites: [], juste: 0, options: [{ t: "un quart de tour autour de O : 1", e: "aucune" }, { t: "une réduction de moitié : 1 arri", e: "cx.nombres-droite" }, { t: "un demi-tour autour de O : 1 arr", e: "cx.demi-tour-quart" }] },
     "quatre-quarts": { capacites: ALG, juste: 0, options: [{ t: "−i", e: "aucune" }, { t: "i", e: "cx.cycle-puissances-i" }, { t: "−1", e: "cx.cycle-puissances-i" }] },
     "partie-imag": { capacites: ALG, juste: 0, options: [{ t: "−6", e: "aucune" }, { t: "−6i", e: "cx.im-inclut-i" }, { t: "4", e: "cx.re-im-confondus" }] },

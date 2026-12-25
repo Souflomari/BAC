@@ -28,10 +28,10 @@ export const VARIABLE_ALEATOIRE: CatalogueLecon = {
   lecon: "variable-aleatoire",
   matiere: "maths",
   signature:
-    "savoir,jeu,nombre,valeurs,ranger,loi,somme,evenement,gain,longue,esperance,centre,juste,deux-jeux,carres,moyenne-carres,variance,rappel,chemin,chemins,combien,formule,galton,reconnaitre,cartes,moyenne-bin,bac-geste,bac-copie,bac-zero,bac-controle,bac-esperance,seul-param,seul-x2,seul-tableau,seul-esperance,seul-trois,seul-arret,seul-loi,seul-noire,seul-produit,fin",
+    "jeu,savoir,nombre,valeurs,ranger,loi,somme,evenement,gain,longue,esperance,centre,juste,deux-jeux,carres,moyenne-carres,variance,rappel,chemin,chemins,combien,formule,galton,reconnaitre,cartes,moyenne-bin,bac-geste,bac-copie,bac-zero,bac-controle,bac-esperance,seul-param,seul-x2,seul-tableau,seul-esperance,seul-trois,seul-arret,seul-loi,seul-noire,seul-produit,fin",
   questions: {
-    savoir: { capacites: PRO, juste: 0, options: [{ t: "3/10", e: "aucune" }, { t: "6/10", e: "aucune" }, { t: "3/20", e: "den.haut-bas-differents" }] },
     jeu: { capacites: [], juste: null, options: [{ t: "Avec bien plus de points", e: "aucune" }, { t: "Avec bien moins de points", e: "aucune" }, { t: "À peu près comme au début", e: "aucune" }] },
+    savoir: { capacites: PRO, juste: 0, options: [{ t: "3/10", e: "aucune" }, { t: "6/10", e: "aucune" }, { t: "3/20", e: "den.haut-bas-differents" }] },
     nombre: { capacites: [], juste: 0, options: [{ t: "1", e: "aucune" }, { t: "1/10", e: "va.valeur-probabilite" }, { t: "2", e: "inattention" }] },
     valeurs: { capacites: LOI, juste: 0, options: [{ t: "0, 1 et 2", e: "aucune" }, { t: "1 et 2", e: "va.valeurs-mal-listees" }, { t: "0, 1, 2 et 3", e: "va.valeurs-mal-listees" }, { t: "1, 2 et 3", e: "va.valeurs-mal-listees" }] },
     loi: { capacites: [], juste: null, options: [{ t: "Trois colonnes de même hauteur", e: "aucune" }, { t: "La plus haute au-dessus de 2", e: "aucune" }, { t: "La plus haute au-dessus de 1", e: "aucune" }] },

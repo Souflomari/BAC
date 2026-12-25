@@ -37,10 +37,10 @@ export const ENERGIE_RESSORT: CatalogueLecon = {
   lecon: "energie-ressort",
   matiere: "physique",
   signature:
-    "sav-ec,mi-chemin-pari,aire-pari,aire-calc,signe-retour,travail,epe,double-ecart,epe-masse,em-constante,deux-bouts,ec-lue,mi-chemin,vitesse-point,trois-reglages,droite-x2,qui-est-qui,deux-fois,rappel,ed-energie,ed-fin,frottement-pari,bilan-f,delta-em,svt25-a,svt25-b,svt25-c,pc17-ec,pc17-w,pc15-a,pc15-b,pc15-c,sm23-a,sm23-b,sm23-v,retour,fin",
+    "mi-chemin-pari,sav-ec,aire-pari,aire-calc,signe-retour,travail,epe,double-ecart,epe-masse,em-constante,deux-bouts,ec-lue,mi-chemin,vitesse-point,trois-reglages,droite-x2,qui-est-qui,deux-fois,rappel,ed-energie,ed-fin,frottement-pari,bilan-f,delta-em,svt25-a,svt25-b,svt25-c,pc17-ec,pc17-w,pc15-a,pc15-b,pc15-c,sm23-a,sm23-b,sm23-v,retour,fin",
   questions: {
-    "sav-ec": { capacites: EM, juste: 0, options: [{ t: "90 mJ", e: "aucune" }, { t: "180 mJ", e: "er.demi" }, { t: "150 mJ", e: "er.carre" }] },
     "mi-chemin-pari": { capacites: [], juste: null, options: [{ t: "la moitié du maximum", e: "aucune" }, { t: "plus de la moitié", e: "aucune" }, { t: "moins de la moitié", e: "aucune" }] },
+    "sav-ec": { capacites: EM, juste: 0, options: [{ t: "90 mJ", e: "aucune" }, { t: "180 mJ", e: "er.demi" }, { t: "150 mJ", e: "er.carre" }] },
     "aire-pari": { capacites: [], juste: null, options: [{ t: "égal", e: "aucune" }, { t: "la moitié", e: "aucune" }, { t: "le double", e: "aucune" }] },
     "aire-calc": { capacites: TRAVAIL, juste: 0, options: [{ t: "0,020 J", e: "aucune" }, { t: "0,040 J", e: "er.force-constante" }, { t: "0,50 J", e: "er.carre" }] },
     "signe-retour": { capacites: TRAVAIL, juste: 0, options: [{ t: "positif", e: "aucune" }, { t: "négatif", e: "er.signe-travail" }, { t: "nul", e: "er.travail-nul" }] },

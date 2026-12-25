@@ -31,11 +31,11 @@ export const DOSAGE: CatalogueLecon = {
   lecon: "dosage",
   matiere: "physique",
   signature:
-    "sav-test,sav-rappel,goutte,combien,question,equation,fleche-K,totale,montage,avant-E,tableau-avant,pari-E,equivalence,ca,apres-E,pHE,allure,lent,saut,base-faible,rappel,tangentes,derivee,demi,rapport,pourcent,indicateur,bande,choix,bbt,dilution,masse,etiquette,etiquette-ccl,ceq,retour-goutte,retour-volume,bac,bac-lecture,bac-ca,bac-ind,bac-rapport,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
+    "goutte,combien,question,sav-test,sav-rappel,equation,fleche-K,totale,montage,avant-E,tableau-avant,pari-E,equivalence,ca,apres-E,pHE,allure,lent,saut,base-faible,rappel,tangentes,derivee,demi,rapport,pourcent,indicateur,bande,choix,bbt,dilution,masse,etiquette,etiquette-ccl,ceq,retour-goutte,retour-volume,bac,bac-lecture,bac-ca,bac-ind,bac-rapport,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "CH₃COOH", e: "aucune" }, { t: "CH₃COO⁻", e: "inattention" }, { t: "aucune des deux, égalité", e: "aucune" }] },
     goutte: { capacites: [], juste: null, options: [{ t: "ne change rien de visible : il f", e: "aucune" }, { t: "donne une teinte pâle, qui fonce", e: "aucune" }, { t: "fait virer tout le bécher au ros", e: "aucune" }] },
     combien: { capacites: [], juste: null, options: [{ t: "12 mL", e: "aucune" }, { t: "24 mL", e: "aucune" }, { t: "6 mL", e: "aucune" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "CH₃COOH", e: "aucune" }, { t: "CH₃COO⁻", e: "inattention" }, { t: "aucune des deux, égalité", e: "aucune" }] },
     equation: { capacites: EQ, juste: 0, options: [{ t: "CH₃COOH(aq) + HO⁻(aq) → CH₃COO⁻(", e: "aucune" }, { t: "CH₃COOH(aq) + H₂O(l) ⇄ CH₃COO⁻(a", e: "dos.equation-eau" }, { t: "CH₃COOH(aq) + Na⁺(aq) + HO⁻(aq)", e: "dos.ions-spectateurs" }, { t: "CH₃COOH(aq) + HO⁻(aq) ⇄ CH₃COO⁻(", e: "dos.double-fleche" }] },
     "fleche-K": { capacites: EQ, juste: 0, options: [{ t: "KA / Ke ≈ 1,8 × 109", e: "aucune" }, { t: "Ke / KA ≈ 5,6 × 10−10", e: "dos.constante-k" }, { t: "KA · Ke ≈ 1,8 × 10−19", e: "dos.constante-k" }] },
     totale: { capacites: EQ, juste: 0, options: [{ t: "τ ≈ 1", e: "aucune" }, { t: "τ ≈ 3,0 × 10−4", e: "dos.reaction-limitee" }, { t: "τ ≈ 0,5", e: "dos.reaction-limitee" }] },

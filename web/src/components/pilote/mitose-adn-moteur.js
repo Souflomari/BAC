@@ -4,7 +4,7 @@
  * Leçon « L'information génétique : mitose, ADN, réplication » (SVT et PC, 2ᵉ Bac), format v3.
  * Plan d'auteur : docs/refonte/specs/mitose-adn.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Douze parties : ce qu'il faut savoir, l'énigme (combien de chromosomes recevra chaque cellule fille ?), la division
+ * Douze parties : l'énigme (combien de chromosomes recevra chaque cellule fille ?), ce qu'il faut savoir, la division
  * (les quatre phases de la mitose, la cellule végétale), qui commande (l'algue, le noyau, les chromosomes), de quoi est
  * faite l'information (Griffith, Avery, Hershey et Chase), le chromosome (une chromatide, une molécule d'ADN), la vie
  * d'une cellule (la figure-clé : la courbe de la quantité d'ADN et le chromosome), la molécule d'ADN, la copie
@@ -52,7 +52,7 @@ scenesD(ctx, O, FIN);
 
 /* ---------- le script ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "La division", court: "Division" },
+  { name: "L’énigme", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "La division", court: "Division" },
   { name: "Qui commande ?", court: "Commande" }, { name: "De quoi est faite l’information", court: "Molécule" }, { name: "Le chromosome", court: "Contenu" },
   { name: "La vie d’une cellule", court: "Cycle" }, { name: "La molécule d’ADN", court: "ADN" }, { name: "La copie", court: "Copie" },
   { name: "Retour à l’énigme", court: "Retour" }, { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },
@@ -69,25 +69,25 @@ const RP = (o) => ({ nb: 12, cmp: 1, open: 0, n: 0, two: 0, bars: 0, mod: 0, enz
 const P32 = "<sup>32</sup>P", S35 = "<sup>35</sup>S", N15 = "<sup>15</sup>N", N14 = "<sup>14</sup>N";
 
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "v-savoir", beat: 0, scene: "zoom", set: { z: 0, c46: 1 }, ctl: "saut", sujet: "où sont les chromosomes",
-  text: ["Une cellule humaine contient des chromosomes. Un petit test avant l’énigme.", { t: "Où sont-ils, et combien y en a-t-il ?", fort: true }],
-  verifie: { reveal: [{ p: { z: 2 }, d: 1600 }], ...VF([
-    ["dans le noyau, 46", true, "Oui : 46 chromosomes, dans le noyau de chaque cellule du corps."],
-    ["dans le cytoplasme, 46", false, "Tu as cru que l’information est répartie dans toute la cellule. Les chromosomes sont dans le noyau.", "Que contient le noyau d’une cellule ?"],
-    ["dans le noyau, 23", false, "Tu as pris le nombre d’un spermatozoïde ou d’un ovule pour celui d’une cellule. Une cellule du corps en a 46.", "Une cellule de la peau est-elle un spermatozoïde ou un ovule ?"]]) } },
 
-/* ===== 1. l'énigme ===== */
-{ cle: "enigme", beat: 1, scene: "mitose", set: MI({ u: 0, nm: 0 }), sujet: "le partage des chromosomes",
+/* ===== 0. l'énigme ===== */
+{ cle: "enigme", beat: 0, scene: "mitose", set: MI({ u: 0, nm: 0 }), sujet: "le partage des chromosomes",
   text: ["Toutes les cellules d’un corps viennent d’une seule, l’œuf, par divisions successives.",
     `Voici une cellule à 2<i>n</i> = ${N2} : ses ${N2} chromosomes vont par deux, l’un venu du père, l’autre de la mère, d’où les deux couleurs. Elle va se diviser en deux.`,
     { t: "Combien de chromosomes recevra chaque cellule fille ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { fd: 1 }, d: 1500 }, { p: { cnt: 1 }, d: 600 }],
-    apres: { html: "<b>Trois questions restent ouvertes : partager en deux sans perdre la moitié, comment ? Est-ce bien les chromosomes qui portent l’information, et de quoi est-elle faite ? Comment la copie peut-elle être exacte ?</b>" },
+    apres: { html: "<b>Trois questions restent ouvertes : partager en deux sans perdre la moitié, comment ? Est-ce bien les chromosomes qui portent l’information génétique, et de quoi est-elle faite ? Comment la copie peut-elle être exacte ?</b>" },
     ...BET([
       [`${N2 / 2} : chacune reçoit la moitié`, `Tu as partagé les chromosomes en deux moitiés. Chaque cellule fille en reçoit ${N2}, autant que la mère : ${N2} et ${N2}.`],
       [`${N2} : chacune autant que la mère`, `Oui : ${N2} et ${N2}. Chaque fille a autant de chromosomes que la mère. Comment cela se passe-t-il ? La suite le montre.`, 1],
       ["cela dépend du hasard du partage", `Pas de hasard dans ce résultat : chaque fille reçoit exactement ${N2} chromosomes, comme la mère.`]]) } },
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "v-savoir", beat: 1, scene: "zoom", set: { z: 0, c46: 1 }, sujet: "où sont les chromosomes",
+  text: ["Une cellule humaine aussi contient des chromosomes. Un petit test avant de regarder la division.", { t: "Où sont-ils, et combien y en a-t-il ?", fort: true }],
+  verifie: { reveal: [{ p: { z: 2 }, d: 1600 }], ...VF([
+    ["dans le noyau, 46", true, "Oui : 46 chromosomes, dans le noyau de chaque cellule du corps."],
+    ["dans le cytoplasme, 46", false, "Tu as cru que l’information est répartie dans toute la cellule. Les chromosomes sont dans le noyau.", "Que contient le noyau d’une cellule ?"],
+    ["dans le noyau, 23", false, "Tu as pris le nombre d’un spermatozoïde ou d’un ovule pour celui d’une cellule. Une cellule du corps en a 46.", "Une cellule de la peau est-elle un spermatozoïde ou un ovule ?"]]) } },
 
 /* ===== 2. la division ===== */
 { cle: "prophase", beat: 2, scene: "mitose", set: MI({ u: 2 }), d: 1, seq: [{ p: { u: 3 }, d: 2400, w: 300 }], sujet: "les deux bâtonnets d’un chromosome",
@@ -460,14 +460,7 @@ function finHTML() {
 /* ---------- contrôles par étape ---------- */
 S.sch = { phases: 0, cycle: 0 }; S.schKo = new Set();
 const resetS = () => { S.sch = { phases: 0, cycle: 0 }; S.schKo = new Set(); };
-// le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer à l'énigme
-function majSaut() {
-  const z = root.querySelector("#saut"), st = ctx.etape();
-  if (!z || !st || st.cle !== "v-savoir") return;
-  if (ctx.juste("v-savoir") === true && !z.innerHTML) z.innerHTML = `<p class="ctl-note">${ty("Tu connais l’idée : tu peux passer à l’énigme.")}</p><button type="button" class="ma-saut" data-aller="enigme">Passer à l’énigme →</button>`;
-}
 const CTL = {
-  saut: { html: () => '<div id="saut"></div>', init() { majSaut(); } },
   // le schéma à légender : un repère à la fois, l'élève choisit sa légende ; une légende fausse reçoit un indice et se grise
   schema: {
     html: (st) => { const L = (st.mode === "cycle" ? REPERES_CYCLE : REPERES).map((r) => r.t).sort((a, b) => a.localeCompare(b, "fr"));
@@ -489,14 +482,7 @@ const CTL = {
   // une rédaction ligne à ligne, dans la police de l'interface : les lignes reçoivent leur HTML avant que le noyau n'appelle KaTeX
   lignes: { html: () => "", init(st) { root.querySelectorAll("#body .deriv li").forEach((li) => { const x = st.deriv[+li.dataset.l], m = li.querySelector(".m"); if (m && x && x.h) { m.innerHTML = ty(x.h); m.dataset.done = "1"; m.classList.add("ma-ligne"); } }); } },
 };
-const surClicL = (e) => { const b = e.target.closest && e.target.closest("[data-aller]");
-  if (b && root.contains(b)) { const i = STEPS.findIndex((s) => s.cle === b.dataset.aller); if (i >= 0) ctx.aller(i); return; }
-  setTimeout(majSaut, 0); };
-const surToucheL = () => setTimeout(majSaut, 0);
-root.addEventListener("click", surClicL); window.addEventListener("keydown", surToucheL);
-
 return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
-  plain: (s) => s.replace(/\bq\b/g, " q ").replace(/\b2n\b/g, "2 n").replace(/⁄/g, " sur "),
-  demonter() { root.removeEventListener("click", surClicL); window.removeEventListener("keydown", surToucheL); } };
+  plain: (s) => s.replace(/\bq\b/g, " q ").replace(/\b2n\b/g, "2 n").replace(/⁄/g, " sur ") };
 });
 }

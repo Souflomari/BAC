@@ -80,7 +80,7 @@ export function fracC(z, mode = "html") {
 /** n au pluriel de lettres de la leçon : zⁿ, en html, svg et tex */
 export const ZN = { html: "<i>z</i><sup><i>n</i></sup>", svg: "*z*^{*n*}", tex: "z^{n}" };
 
-/* ---------- partie 0 : le test de Moivre ---------- */
+/* ---------- partie 1 : le test de Moivre ---------- */
 export const SAV = { n: 4, k: 2 };                                              // (e^{iπ/6})⁴
 SAV.ok = SAV.n * SAV.k;                                                         // e^{i2π/3}
 SAV.z = fromPolar(1, SAV.k);
@@ -91,7 +91,7 @@ check(ceq(cpow(SAV.z, SAV.n), fromPolar(1, SAV.ok)) && SAV.ok === 8, "sav-test :
 check(!ceq(cscal(SAV.n, SAV.z), fromPolar(1, SAV.ok)) && presque(mod(cscal(SAV.n, SAV.z)), 4), "sav-test : 4e^{iπ/6} ≠ e^{i2π/3}");
 check(SAV.div[0] === 1 && SAV.div[1] === 24, "sav-test : π/24");
 
-/* ---------- partie 1 et 2 : les racines de l'unité ---------- */
+/* ---------- parties 0 et 2 : les racines de l'unité ---------- */
 export const NS = [2, 3, 4, 6, 8, 12];                                          // les crans du curseur
 export const NCRAN = NS.length;
 /** les n solutions de zⁿ = 1 : e^{i2kπ/n}, k de 0 à n − 1 (angles en π/12) */

@@ -315,6 +315,11 @@
   .pilote .pilote-barre { flex-wrap: wrap; row-gap: 8px; }
   .pilote .beats { order: 3; flex-basis: 100%; }
 }
+/* plus large, la barre se mesure elle-même (rangerBarre, noyau.js) : même remède, seulement quand il le faut */
+.pilote .pilote-barre.serre .pilote-matiere, .pilote .pilote-barre.serre .pilote-filieres { display: none; }
+.pilote .pilote-barre.deux-lignes { flex-wrap: wrap; row-gap: 8px; }
+.pilote .pilote-barre.deux-lignes .beats { order: 3; flex-basis: 100%; }
+.pilote .pilote-barre.deux-lignes .pilote-outils { margin-left: auto; }
 @media (max-width: 1500px) and (min-width: 1280px) {
   .pilote .pilote-matiere { display: none; }
 }

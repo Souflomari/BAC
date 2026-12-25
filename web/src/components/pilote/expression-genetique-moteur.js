@@ -5,8 +5,8 @@
  * filières SVT et PC), troisième version (refonte 2026-10 ; audit : docs/refonte/05-audit-v2-plan-v3.md
  * §3.4 ; retours du propriétaire : docs/refonte/04-retours-pilotes.md).
  *
- * Dix parties, la structure commune de la V3 : ce qu'il faut savoir (une question permet de la
- * sauter), l'énigme, le messager, la transcription, le code, la traduction, la mutation, le retour
+ * Dix parties, la structure commune : l'énigme, ce qu'il faut savoir (une question permet de le
+ * sauter), du gène au messager, la transcription, le code, la traduction, la mutation, le retour
  * à l'énigme, au bac (un exercice commenté), le bilan (trois pièges, puis le résultat et les
  * exercices). Les scènes sont dans `expression-genetique-scenes-*.js`, la donnée génétique dans
  * `expression-genetique-code.js`, les fiches de mots dans `expression-genetique-mots.js` ; le déroulé,
@@ -125,69 +125,70 @@ const NOTE_PARI='Pari noté. Pour trancher, il faut suivre le chemin du gène à
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Le messager',court:'Messager'},
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Du gène au messager',court:'Messager'},
   {name:'Copier le gène : la transcription',court:'Copier'},{name:'Le code',court:'Code'},{name:'Traduire le message : la traduction',court:'Traduire'},
   {name:'La mutation',court:'Mutation'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'v-savoir',beat:0,scene:'apercu',set:{n:0,d:0},seq:[{p:{n:4},d:1800,w:200}],
-  text:['Avant l’énigme, quatre idées : protéine, hémoglobine, chromosome, gène.',
-    'Tu les connais ? Réponds juste, et passe à l’énigme.'],
-  verifie:{reveal:[{p:{d:1},d:900}],...VF([
-    ['Un gène est un segment d’ADN',true,'Le gène, fait d’ADN, est la recette d’une protéine.<span class="eg-saut-z"> Tu peux passer à l’énigme, ou revoir les quatre idées (Suivant). <button type="button" class="eg-saut">Passer à l’énigme →</button></span>'],
-    ['Un gène est une chaîne d’acides aminés',false,'Une chaîne d’acides aminés, c’est une protéine.','Une chaîne d’acides aminés, c’est une protéine. De quoi un gène est-il fait ?'],
-    ['Une protéine s’écrit avec A, T, G, C',false,'A, T, G, C écrivent l’ADN, pas les protéines.','A, T, G, C écrivent l’ADN. De quoi une protéine est-elle faite ?']])}},
-{cle:'proteine',beat:0,scene:'prot',set:{ch:1,beads:0,kinds:0,fold:0,hb:0},seq:[{p:{beads:16},d:3400,w:300},{p:{kinds:1},d:2600,w:300},{p:{fold:1},d:2400,w:300}],
-  text:['Première idée : une [[proteine|protéine]] est une chaîne, comme un collier de perles.',
-    {t:'Chaque perle est un [[acide-amine|acide aminé]]. Il en existe 20 sortes, chacune avec son nom : valine, histidine…',a:1},
-    {t:'La chaîne se replie sur elle-même : c’est sa forme qui lui permet de travailler.',a:2,fort:true}]},
-{cle:'hemoglobine',beat:0,scene:'prot',set:{ch:0,hb:1,rb:0,mol:0,o2:0,bx:0},seq:[{p:{rb:1},d:1200,w:300},{p:{mol:4,o2:4},d:3200,w:400},{p:{bx:1},d:900,w:400}],
-  text:['Deuxième idée : l’[[hemoglobine|hémoglobine]], une protéine célèbre.',
-    {t:'Elle remplit les [[globule|globules rouges]], les cellules du sang qui transportent l’oxygène.',a:0},
-    {t:'Elle est faite de 4 chaînes : 2 chaînes α et 2 [[chaine|chaînes β]]. Chacune retient une molécule d’oxygène.',a:1},
-    {t:'Dans cette leçon, tout tourne autour de la chaîne β.',a:2,fort:true}]},
-{cle:'chromosome',beat:0,scene:'zoom',set:{z:0,gv:0,gn:0,hl:0},seq:[{p:{z:2},d:2400,w:300},{p:{z:3},d:1600,w:900},{p:{z:4},d:1600,w:900}],
-  text:['Troisième idée : où sont rangées les recettes de ces chaînes ? Zoomons dans une cellule.',
-    {t:'Dans le [[noyau]], l’ADN est rangé en [[chromosome|chromosomes]] : de l’ADN associé à des protéines. Une cellule humaine en a 46 (23 dans un spermatozoïde ou un ovule).',a:0},
-    {t:'Un chromosome non dupliqué, comme celui-ci, contient une seule molécule d’[[adn|ADN]], très longue.',a:1},
-    {t:'L’ADN est une double hélice, écrite avec quatre « lettres » : A, T, G, C.',a:2}]},
-{cle:'gene',beat:0,scene:'zoom',set:{gv:1,gn:0,hl:0},seq:[{p:{gn:2},d:2800,w:300},{p:{gn:3},d:2400,w:500},{p:{hl:1},d:1000,w:400}],
-  text:['Quatrième idée : le [[gene|gène]]. Un chromosome en porte des centaines, parfois plus d’un millier : ce sont des segments de son ADN.',
-    {t:'Chaque gène est la recette d’une chaîne de protéine.',a:1,fort:true},
-    {t:'Celui de la chaîne β s’appelle HBB. Il est sur le chromosome 11.',a:2}]},
-
-/* ===== 1. l'énigme ===== */
-{cle:'drep',beat:1,scene:'drep',set:{cell:1,morph:0,gl:0,gel:0,chainV:0,chain:0,six:0,grid:0},seq:[{p:{morph:1},d:2600,w:1200}],
-  text:['L’énigme : un [[globule|globule rouge]] pas comme les autres.',
-    {t:'Chez certains malades, il se déforme en faucille quand l’oxygène manque : c’est la [[drepanocytose|drépanocytose]].',a:0},
+/* ===== 0. l'énigme ===== */
+{cle:'drep',beat:0,scene:'drep',set:{cell:1,morph:0,gl:0,gel:0,chainV:0,chain:0,six:0,grid:0},seq:[{p:{morph:1},d:2600,w:1200}],
+  text:['Un [[globule|globule rouge]] est rempli d’[[hemoglobine|hémoglobine]], qui transporte l’oxygène.',
+    {t:'Chez certains malades, le globule se déforme en faucille quand l’oxygène manque : c’est la [[drepanocytose|drépanocytose]].',a:0},
     {t:'Rigide, il bouche les petits vaisseaux (douleurs) et il est détruit trop vite ([[anemie|anémie]]).',a:0},
     {t:'D’après toi, où est la cause ?',a:0}],
   pari:{tranche: "pauling", label:'Ton pari',opts:[
     {t:'Dans sa membrane',fb:'Bonne piste à tester. Le chimiste Linus Pauling, en 1949, parie plutôt sur ce qui remplit le globule : l’hémoglobine. La suite dira qui a raison.'},
     {t:'Dans l’hémoglobine qui le remplit',fb:'C’est aussi le pari du chimiste Linus Pauling, en 1949. La suite le vérifie.',vrai:true},
     {t:'Dans le sang, pauvre en oxygène',fb:'Le manque d’oxygène déclenche la déformation, mais les globules normaux le supportent. Linus Pauling, en 1949, parie sur l’hémoglobine. La suite le vérifie.'}]}},
-{cle:'pauling',beat:1,scene:'drep',tag:'1949 · Pauling',set:{cell:0,gl:1,gel:0},seq:[{p:{gel:1},d:3400,w:900}],
+{cle:'pauling',beat:0,scene:'drep',tag:'1949 · Pauling',set:{cell:0,gl:1,gel:0},seq:[{p:{gel:1},d:3400,w:900}],
   text:['Réponse : la cause est bien dans l’hémoglobine. Pauling le montre par une [[electrophorese|électrophorèse]].',
     {t:'Dans un champ électrique, chaque molécule avance selon sa charge électrique.',a:0},
-    {t:'Les deux hémoglobines n’avancent pas pareil : leurs charges diffèrent. Celle des malades est une autre molécule, l’[[hbs|hémoglobine S]] (HbS).',a:0,fort:true}]},
-{cle:'ingram',beat:1,scene:'drep',tag:'1956-1957 · Ingram',set:{gl:0,chainV:1,chain:1,six:0},
-  text:['Vernon Ingram compare alors les deux hémoglobines, morceau par morceau.','Que va-t-il trouver ?'],
+    {t:'Les deux hémoglobines n’avancent pas pareil : leurs charges diffèrent. Celle des malades est une autre molécule, l’[[hbs|hémoglobine S]] (HbS).',a:0},
+    {t:'Qu’est-ce qui a changé dans cette molécule ?',a:0,fort:true}]},
+
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'v-savoir',beat:1,scene:'apercu',set:{n:0,d:0},seq:[{p:{n:4},d:1800,w:200}],
+  text:['Pour trouver ce qui a changé, quatre idées : protéine, hémoglobine, chromosome, gène.',
+    'Tu les connais ? Juste du premier coup, tu passes à la suite.'],
+  verifie:{reveal:[{p:{d:1},d:900}],...VF([
+    ['Un gène est un segment d’ADN',true,'Le gène, fait d’ADN, est la recette d’une protéine.<span class="eg-saut-z"> Tu peux passer à la suite, ou revoir les quatre idées (Suivant). <button type="button" class="eg-saut">Je le sais : passer à la suite →</button></span>'],
+    ['Un gène est une chaîne d’acides aminés',false,'Une chaîne d’acides aminés, c’est une protéine.','Une chaîne d’acides aminés, c’est une protéine. De quoi un gène est-il fait ?'],
+    ['Une protéine s’écrit avec A, T, G, C',false,'A, T, G, C écrivent l’ADN, pas les protéines.','A, T, G, C écrivent l’ADN. De quoi une protéine est-elle faite ?']])}},
+{cle:'proteine',beat:1,scene:'prot',set:{ch:1,beads:0,kinds:0,fold:0,hb:0},seq:[{p:{beads:16},d:3400,w:300},{p:{kinds:1},d:2600,w:300},{p:{fold:1},d:2400,w:300}],
+  text:['Première idée : une [[proteine|protéine]] est une chaîne, comme un collier de perles.',
+    {t:'Chaque perle est un [[acide-amine|acide aminé]]. Il en existe 20 sortes, chacune avec son nom : valine, histidine…',a:1},
+    {t:'La chaîne se replie sur elle-même : c’est sa forme qui lui permet de travailler.',a:2,fort:true}]},
+{cle:'hemoglobine',beat:1,scene:'prot',set:{ch:0,hb:1,rb:0,mol:0,o2:0,bx:0},seq:[{p:{rb:1},d:1200,w:300},{p:{mol:4,o2:4},d:3200,w:400},{p:{bx:1},d:900,w:400}],
+  text:['Deuxième idée : l’[[hemoglobine|hémoglobine]] est une protéine.',
+    {t:'Elle remplit les [[globule|globules rouges]], les cellules du sang qui transportent l’oxygène.',a:0},
+    {t:'Elle est faite de 4 chaînes : 2 chaînes α et 2 [[chaine|chaînes β]]. Chacune retient une molécule d’oxygène.',a:1},
+    {t:'Dans cette leçon, tout tourne autour de la chaîne β.',a:2,fort:true}]},
+{cle:'chromosome',beat:1,scene:'zoom',set:{z:0,gv:0,gn:0,hl:0},seq:[{p:{z:2},d:2400,w:300},{p:{z:3},d:1600,w:900},{p:{z:4},d:1600,w:900}],
+  text:['Troisième idée : où sont rangées les recettes de ces chaînes ? Zoomons dans une cellule.',
+    {t:'Dans le [[noyau]], l’ADN est rangé en [[chromosome|chromosomes]] : de l’ADN associé à des protéines. Une cellule humaine en a 46 (23 dans un spermatozoïde ou un ovule).',a:0},
+    {t:'Un chromosome non dupliqué, comme celui-ci, contient une seule molécule d’[[adn|ADN]], très longue.',a:1},
+    {t:'L’ADN est une double hélice, écrite avec quatre « lettres » : A, T, G, C.',a:2}]},
+{cle:'gene',beat:1,scene:'zoom',set:{gv:1,gn:0,hl:0},seq:[{p:{gn:2},d:2800,w:300},{p:{gn:3},d:2400,w:500},{p:{hl:1},d:1000,w:400}],
+  text:['Quatrième idée : le [[gene|gène]]. Un chromosome en porte des centaines, parfois plus d’un millier : ce sont des segments de son ADN.',
+    {t:'Chaque gène est la recette d’une chaîne de protéine.',a:1,fort:true},
+    {t:'Celui de la chaîne β s’appelle HBB. Il est sur le chromosome 11.',a:2}]},
+
+/* ===== 2. du gène au messager ===== */
+{cle:'ingram',beat:2,scene:'drep',tag:'1956-1957 · Ingram',set:{gl:0,chainV:1,chain:1,six:0},
+  text:['Reviens à l’hémoglobine des malades. Vernon Ingram la compare à l’hémoglobine normale, morceau par morceau.','Que va-t-il trouver ?'],
   pari:{label:'Ton pari',reveal:[{p:{six:1},d:900}],apres:{html:'Glu porte une charge négative, Val n’en porte pas : l’HbS est moins négative. Voilà pourquoi elle avance moins loin vers le pôle +.'},opts:[
     {t:'Des chaînes entièrement différentes',fb:'Non : un seul acide aminé diffère. Chez les malades, une valine (Val) remplace un acide glutamique (Glu).'},
     {t:'Un seul acide aminé différent',fb:'Oui, un seul : chez les malades, une valine (Val) remplace un acide glutamique (Glu).',vrai:true},
     {t:'Un acide aminé en plus',fb:'Non : rien en plus. Un seul acide aminé diffère : une valine (Val) remplace un acide glutamique (Glu).'}]}},
-{cle:'v-enigme',beat:1,scene:'drep',
+{cle:'v-enigme',beat:2,scene:'drep',
   text:['Ingram a donc trouvé une hémoglobine qui diffère par un seul acide aminé (on saura ensuite : dans la chaîne β).','Où faut-il chercher la cause de cette différence ?'],
   verifie:VF([
     ['Dans le gène HBB, sa recette',true,'Oui. Si la chaîne change, c’est que sa recette, le gène HBB, a changé.'],
     ['Dans le globule rouge déformé',false,'Le globule se déforme à cause de la chaîne, pas l’inverse. La chaîne est fabriquée d’après le gène HBB.','Le globule se déforme après coup. Qui dicte la chaîne β ?'],
     ['Dans les chaînes α',false,'Les chaînes α sont normales. La chaîne β est fabriquée d’après sa recette : le gène HBB.','Ingram n’a trouvé de différence que dans la chaîne β. Où est écrite sa recette ?']])},
-{cle:'gene-chr',beat:1,scene:'drep',set:{chainV:0,chain:0,six:0,grid:0},seq:[{p:{grid:1},d:3000,w:400}],
+{cle:'gene-chr',beat:2,scene:'drep',set:{chainV:0,chain:0,six:0,grid:0},seq:[{p:{grid:1},d:3000,w:400}],
   text:[{t:`Le gène HBB est fait d’ADN. Sa [[partie-codante|partie codante]] compte ${CDS.length} « lettres » A, T, G, C.`,a:0},
     'Un seul acide aminé a changé. Combien de lettres du gène ont changé ?'],
   pari:{tranche: "faux-sens", label:'Ton pari',opts:[{t:'Une seule lettre',fb:NOTE_PARI,vrai:true},{t:'Quelques lettres',fb:NOTE_PARI},{t:'Des dizaines de lettres',fb:NOTE_PARI}]}},
-
-/* ===== 2. le messager ===== */
 {cle:'noyau',beat:2,scene:'cell',set:{on:0,cyto:0,ribo:0,q:0,msg:0,names:0,reste:0},seq:[{p:{on:1},d:1300,w:200},{p:{cyto:1,ribo:1},d:1600,w:500},{p:{q:1},d:700,w:500}],
   text:['Pour comprendre, suivons la fabrication de la chaîne β, du gène à la protéine.',
     {t:'Voici un futur globule rouge, dans la moelle des os. Son [[noyau]] contient l’ADN, donc le gène HBB.',a:0},
@@ -558,8 +559,8 @@ const CTL={
   lignes:{html:()=>'',init(st){root.querySelectorAll('#body .deriv li').forEach(li=>{const x=st.deriv[+li.dataset.l],m=li.querySelector('.m');if(m&&x&&x.h){m.innerHTML=ty(x.h);m.dataset.done='1';m.classList.add('eg-ligne');}});}}
 };
 
-/* le saut de « ce qu'il faut savoir » vers l'énigme, offert à qui a réussi la première question */
-const surSaut=e=>{if(e.target.closest&&e.target.closest('.eg-saut')){e.preventDefault();ctx.aller(STEPS.findIndex(s=>s.cle==='drep'));}};
+/* le saut de « ce qu'il faut savoir » vers la suite, offert à qui a réussi la première question */
+const surSaut=e=>{if(e.target.closest&&e.target.closest('.eg-saut')){e.preventDefault();ctx.aller(STEPS.findIndex(s=>s.cle==='ingram'));}};
 root.addEventListener('click',surSaut);
 /* une fiche de mot qui s'ouvre sous le texte : on la ramène à l'écran (le noyau ne le fait pas) */
 const surMot=e=>{if(e.target.closest&&e.target.closest('.mot'))setTimeout(()=>{const z=$('#motz');if(z&&z.firstChild)z.scrollIntoView({block:'nearest',behavior:ctx.RM.matches?'auto':'smooth'});},30);};

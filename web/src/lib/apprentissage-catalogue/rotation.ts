@@ -36,10 +36,10 @@ export const ROTATION: CatalogueLecon = {
   lecon: "rotation",
   matiere: "physique",
   signature:
-    "sav-moment,cylindres-pari,deux-points,theta-pp,acceleration,a-calc,ou-pousser,axe-pari,inertie-pari,rfd,rfd-calc,sans-moment,mruv,tours,rappel,tension-pari,deux-lois,lien,acc,deux-reglages,pc24-a,pc24-geste,pc24-b,sm24-a,sm24-b,sm24-c,sm22-a,sm22-b,sm22-c,pc11-a,pc11-b,retour,fin",
+    "cylindres-pari,sav-moment,deux-points,theta-pp,acceleration,a-calc,ou-pousser,axe-pari,inertie-pari,rfd,rfd-calc,sans-moment,mruv,tours,rappel,tension-pari,deux-lois,lien,acc,deux-reglages,pc24-a,pc24-geste,pc24-b,sm24-a,sm24-b,sm24-c,sm22-a,sm22-b,sm22-c,pc11-a,pc11-b,retour,fin",
   questions: {
-    "sav-moment": { capacites: RFD, juste: 0, options: [{ t: "2 N·m", e: "aucune" }, { t: "50 N·m", e: "rot.moment-quotient" }, { t: "10 N·m", e: "rot.bras" }] },
     "cylindres-pari": { capacites: [], juste: null, options: [{ t: "la charge du cylindre plein", e: "aucune" }, { t: "la charge du cylindre creux", e: "aucune" }, { t: "aucune, elles arrivent ensemble", e: "aucune" }] },
+    "sav-moment": { capacites: RFD, juste: 0, options: [{ t: "2 N·m", e: "aucune" }, { t: "50 N·m", e: "rot.moment-quotient" }, { t: "10 N·m", e: "rot.bras" }] },
     "deux-points": { capacites: ANGLE, juste: 0, options: [{ t: "l’angle balayé", e: "aucune" }, { t: "la distance parcourue", e: "rot.omega-v" }, { t: "la vitesse en m·s⁻¹", e: "rot.omega-v" }] },
     "theta-pp": { capacites: ACCANG, juste: 0, options: [{ t: "2,0 rad·s⁻²", e: "aucune" }, { t: "3,3 rad·s⁻²", e: "rot.depart-oublie" }, { t: "0,50 rad·s⁻²", e: "rot.pente-inversee" }] },
     acceleration: { capacites: POINT, juste: 0, options: [{ t: "R·θ̇2", e: "aucune" }, { t: "θ̇2/R", e: "rot.composantes" }, { t: "R²·θ̇2", e: "rot.composantes" }] },
