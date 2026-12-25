@@ -229,7 +229,7 @@ const SCENARIOS = {
     await page.waitForSelector("[data-pilote] #next", { timeout: 20000 }).catch(() => verifier(false, "sans réseau, le lien des exercices vers la leçon ne mène nulle part"));
     verifier(!absents.size, `fichiers réclamés sans réseau et absents du lot : ${[...absents].slice(0, 4).join(", ")}`);
     // Next écrit lui-même « Failed to fetch RSC payload… » avant de recharger la page ; le reste est un défaut.
-    const vraies = erreurs.filter((e) => !/RSC payload|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION|ERR_EMPTY_RESPONSE|Failed to load resource|Could not connect|network connection was lost|due to access control/.test(e));
+    const vraies = erreurs.filter((e) => !/RSC payload|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION|ERR_EMPTY_RESPONSE|Failed to load resource|Could not connect|network connection was lost|due to access control|^TypeError: Load failed$|\?_rsc=/.test(e)); // les deux derniers : la même chose, dite par WebKit
     verifier(!vraies.length, `erreurs sans réseau : ${[...new Set(vraies)].slice(0, 3).join(" | ")}`);
   },
 
@@ -389,7 +389,7 @@ const SCENARIOS = {
     await page.waitForTimeout(5000);
     await net.regler("coupe", contexte);
     await page.goto(net.base + LECON, { waitUntil: "load" });
-    verifier((await construction(page)) === "B", "la réponse arrivée trop tard n'a pas mis la copie à jour");
+    verifier((await construction(page)) === "B", `la réponse arrivée trop tard n'a pas mis la copie à jour (demandes : ${net.journal.slice(-6).map((e) => `${e.url} ${e.octets}`).join(", ")})`);
 
     // La même construction qui répond trop tard : la copie garde les fichiers demandés en cours de route.
     await net.regler("ok", contexte);
@@ -546,7 +546,11 @@ const navigateur = await playwright[MOTEUR].launch(MOTEUR === "chromium" ? { exe
 const defauts = [];
 async function lancer([nom, scenario]) {
   const net = await relais(ports);
-  const contexte = await navigateur.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const options = { viewport: { width: 390, height: 844 }, reducedMotion: "reduce" };
+  // Un contexte ordinaire de WebKit est une navigation privée, sans cache HTTP sur le disque : le coût en données y serait faux.
+  const contexte = MOTEUR === "webkit" && nom === "forfait"
+    ? await playwright.webkit.launchPersistentContext(path.join(temporaire, "profil"), options)
+    : await navigateur.newContext(options);
   await contexte.addInitScript(() => { if (window.__bacHorsLigne === undefined) window.__bacHorsLigne = true; });
   const page = await contexte.newPage();
   const erreurs = [];

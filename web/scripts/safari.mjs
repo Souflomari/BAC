@@ -173,6 +173,15 @@ if (CAPTURES) fs.mkdirSync(CAPTURES, { recursive: true });
 async function passer(passe, chemin, jouer) {
   const { defaultBrowserType: _d, ...iphone } = playwright.devices["iPhone 8"];
   const contexte = await navigateur.newContext({ ...iphone, reducedMotion: "reduce" });
+  // Sur Linux, WebKit réserve 10 px à des barres de défilement que l'iPhone pose par-dessus la page : sans ceci, toute
+  // page défile de côté et la barre du bas paraît décollée.
+  await contexte.addInitScript(() => {
+    try {
+      const s = new CSSStyleSheet();
+      s.replaceSync("::-webkit-scrollbar{display:none}");
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, s];
+    } catch { /* moteur sans feuille construite */ }
+  });
   if (passe === "vieux") {
     await contexte.addInitScript(RETIRER_API);
     await contexte.addInitScript(() => { window.__bacHorsLigne = true; }); // le service s'installe, sans les fonctions récentes côté page

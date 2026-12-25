@@ -216,14 +216,21 @@ const estPage = (r) => r.status === 200 && !r.redirected && /text\/html/.test(r.
 
 /** Les pages qui n'ont pas tenu, même après que d'autres ont cédé leur place : elles ne chassent plus personne. */
 const tropGrosses = new Set();
-/** Garde la page ; appareil plein : les plus anciennes cèdent leur place, quatre au plus, et on recommence. */
+/**
+ * Garde la page ; appareil plein : les plus anciennes cèdent leur place, quatre au plus, et on recommence. Le navigateur
+ * rend la place un peu APRÈS l'effacement : on lui laisse un instant, au lieu de sacrifier une page de plus.
+ */
 async function garderOuCeder(demande) {
   for (let cedees = 0; ; cedees++) {
     try {
       return await garder(demande);
     } catch (e) {
       if (estPlein(e) && !tropGrosses.has(demande.chemin)) {
-        if (cedees < 4 && (await cederUnePage(demande.chemin))) continue;
+        const cede = cedees < 4 && (await cederUnePage(demande.chemin));
+        if (cede || cedees < 6) {
+          await attendre(cede ? 500 : 2000);
+          continue;
+        }
         tropGrosses.add(demande.chemin);
       }
       return ranger(demande.chemin);
@@ -323,10 +330,11 @@ async function ouvrirPage(evenement) {
     if (!r) {
       // Trop lent pour cette fois : si la réponse finit par venir, elle devient la copie de la prochaine visite.
       const economie = evenement.request.headers.get("save-data") === "on";
-      evenement.waitUntil(entiere.then(async (tard) => {
-        if (!estPage(tard)) return;
-        const html = await tard.text();
-        await aLaSuite(() => (mienne === generation ? garderOuCeder({ chemin, html, economie }) : undefined));
+      // Safari peut abandonner la demande dès que la copie est rendue : on redemande alors la page nous-mêmes.
+      const lire = async (r) => (estPage(r) ? r.text() : "");
+      const redemander = async () => { const x = await demander(evenement.request.url, { cache: "no-cache" }, "text"); return estPage(x.r) ? x.corps : ""; };
+      evenement.waitUntil(entiere.then(lire).catch(redemander).then(async (html) => {
+        if (html) await aLaSuite(() => (mienne === generation ? garderOuCeder({ chemin, html, economie }) : undefined));
       }).catch(() => {}));
       return copie;
     }
