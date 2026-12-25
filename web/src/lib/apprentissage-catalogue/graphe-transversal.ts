@@ -67,6 +67,7 @@ export const MATIERES: Record<string, Matiere> = {
   "energie-ressort": "physique",
   rotation: "physique",
   satellites: "physique",
+  atome: "physique",
   "ondes-progressives": "physique",
   "ondes-periodiques": "physique",
   modulation: "physique",
@@ -189,6 +190,9 @@ const SRC_ROT = "docs/refonte/specs/rotation.md §5";
 // Satellites et planètes : PC 1.4.2.15 à 21, deux numéros plus loin en SM ; la 9 (référentiel) porte le même numéro. Rien en SVT.
 const SATL = (...n: number[]) => n.flatMap((k) => [`pc-sm 1.4.2.${k === 9 ? 9 : k + 2}`, `pc-pc 1.4.2.${k}`]);
 const SRC_SAT = "docs/refonte/specs/satellites.md §5";
+// L’atome et la mécanique de Newton : 1.4.6.x en SM et PC, rien en SVT.
+const ATO = (...n: number[]) => n.flatMap((k) => [`pc-sm 1.4.6.${k}`, `pc-pc 1.4.6.${k}`]);
+const SRC_ATO = "docs/refonte/specs/atome.md §5";
 const SRC_HS = "docs/refonte/specs/codominance-letal-sexe.md §7 et §11";
 
 export const CONCEPTIONS: Conception[] = [
@@ -1682,6 +1686,25 @@ export const CONCEPTIONS: Conception[] = [
   { id: "sat.foyer", lecon: "satellites", libelle: "le Soleil placé au centre de l’ellipse, ou sur l’ellipse", capacites: SATL(16), etapes: ["ellipse"], exercices: [["satellites", "sat-idees", "Soleil au centre de l’ellipse"]], source: SRC_SAT },
   { id: "sat.aires", lecon: "satellites", libelle: "une planète irait à la même vitesse tout le long de son ellipse, ou plus lentement près du Soleil", capacites: SATL(16), etapes: ["aires-pari"], exercices: [["satellites", "sat-idees", "vitesse constante sur l’ellipse"], ["satellites", "sat-idees", "sens de variation sur l’ellipse"]], source: SRC_SAT },
   { id: "sat.leger", lecon: "satellites", libelle: "un objet léger ne tomberait pas", capacites: SATL(18), etapes: ["flotte-pari"], exercices: [], source: SRC_SAT },
+  // ── l’atome et la mécanique de Newton ──
+  { id: "ato.carre-distance", lecon: "atome", libelle: "la force en 1/r prise pour une force en 1/r²", capacites: ATO(1), etapes: ["sav-gravite", "coulomb"], exercices: [["atome", "at-cours", "1/r pris pour 1/r²"]], source: SRC_ATO },
+  { id: "ato.produit-somme", lecon: "atome", libelle: "les masses ou les charges ajoutées au lieu d’être multipliées, ou la charge comptée une seule fois", capacites: ATO(1), etapes: ["sav-gravite"], exercices: [["atome", "at-cours", "charges ajoutées"], ["atome", "at-cours", "charge sans son carré"]], source: SRC_ATO },
+  { id: "ato.coulomb-attire", lecon: "atome", libelle: "la force électrostatique supposée toujours attractive, comme la gravitation", capacites: ATO(1), etapes: ["coulomb"], exercices: [["atome", "at-cours", "sens de la force électrostatique"]], source: SRC_ATO },
+  { id: "ato.rapport-distance", lecon: "atome", libelle: "le rapport de la force électrique à la gravitation supposé dépendre de la distance", capacites: ATO(1, 2), etapes: ["rapport-r"], exercices: [["atome", "at-cours", "rapport des forces lié à la distance"]], source: SRC_ATO },
+  { id: "ato.newton-niveaux", lecon: "atome", libelle: "des distances ou des énergies particulières prêtées à la mécanique de Newton", capacites: ATO(3), etapes: ["rampe", "couleur"], exercices: [["atome", "at-cours", "Newton prévoirait déjà des niveaux"]], source: SRC_ATO },
+  { id: "ato.newton-fausse", lecon: "atome", libelle: "la mécanique de Newton jugée fausse partout, même pour un satellite", capacites: ATO(3), etapes: ["contradiction"], exercices: [["atome", "at-cours", "mécanique de Newton jugée fausse partout"]], source: SRC_ATO },
+  { id: "ato.energie-continue", lecon: "atome", libelle: "l’énergie de l’atome supposée varier sans saut", capacites: ATO(2, 3), etapes: ["raies-energies", "escalier"], exercices: [["atome", "at-cours", "énergie de l’atome supposée continue"]], source: SRC_ATO },
+  { id: "ato.prisme", lecon: "atome", libelle: "le prisme supposé choisir les couleurs", capacites: ATO(5), etapes: ["retour"], exercices: [["atome", "at-cours", "le prisme choisirait les couleurs"]], source: SRC_ATO },
+  { id: "ato.fondamental-haut", lecon: "atome", libelle: "le niveau fondamental pris pour le plus proche de zéro", capacites: ATO(2), etapes: ["fondamental"], exercices: [], source: SRC_ATO },
+  { id: "ato.planck-inverse", lecon: "atome", libelle: "la relation ΔE = h·ν = h·c/λ retournée, ou la fréquence et la longueur d’onde confondues", capacites: ATO(4), etapes: ["sav-lumiere", "planck", "rappel", "pc15"], exercices: [["atome", "at-planck", "relation de Planck retournée"], ["atome", "at-planck", "ν et λ confondues"]], source: SRC_ATO },
+  { id: "ato.joules", lecon: "atome", libelle: "les électronvolts et les joules confondus", capacites: ATO(4), etapes: [], exercices: [["atome", "at-planck", "eV et J confondus"], ["atome", "at-transition", "eV et J confondus"], ["atome", "at-identifier", "eV et J confondus"], ["atome", "at-spectre", "eV et J confondus"]], source: SRC_ATO },
+  { id: "ato.ecart", lecon: "atome", libelle: "l’énergie d’un seul niveau, ou une somme, prise pour l’écart entre deux niveaux", capacites: ATO(2, 4), etapes: ["sm13-d"], exercices: [["atome", "at-transition", "énergies ajoutées"], ["atome", "at-transition", "énergie d’un niveau prise pour un écart"], ["atome", "at-photon", "énergies ajoutées"], ["atome", "at-photon", "énergie d’un niveau prise pour un écart"], ["atome", "at-photon", "énergie du photon prise pour un niveau"]], source: SRC_ATO },
+  { id: "ato.photon-partiel", lecon: "atome", libelle: "un photon trop énergique supposé absorbé, l’atome gardant ce qu’il lui faut", capacites: ATO(2, 4), etapes: ["montee"], exercices: [["atome", "at-photon", "photon trop riche absorbé"]], source: SRC_ATO },
+  { id: "ato.absorbe-reste", lecon: "atome", libelle: "un photon supposé absorbé sans que l’atome change de niveau", capacites: ATO(2, 4), etapes: ["sm13-d"], exercices: [["atome", "at-photon", "photon absorbé sans changer de niveau"]], source: SRC_ATO },
+  { id: "ato.emission-monte", lecon: "atome", libelle: "le sens confondu : un atome qui émet supposé monter, ou l’inverse", capacites: ATO(2, 5), etapes: ["sm13-e"], exercices: [["atome", "at-transition", "émission et absorption échangées"], ["atome", "at-identifier", "émission qui monte"], ["atome", "at-spectre", "émission et absorption échangées"]], source: SRC_ATO },
+  { id: "ato.un-niveau", lecon: "atome", libelle: "une transition jugée à un seul de ses deux niveaux", capacites: ATO(4, 5), etapes: ["sm13-e"], exercices: [["atome", "at-identifier", "écart voisin"], ["atome", "at-spectre", "raie attribuée sans comparer les écarts"]], source: SRC_ATO },
+  { id: "ato.raies-sombres", lecon: "atome", libelle: "les raies d’absorption supposées sans rapport avec les raies d’émission", capacites: ATO(5), etapes: ["absorption"], exercices: [], source: SRC_ATO },
+  { id: "ato.couleur-nombre", lecon: "atome", libelle: "la couleur supposée dépendre du nombre de photons", capacites: ATO(4, 5), etapes: ["lampadaire"], exercices: [], source: SRC_ATO },
 ];
 
 const P = "proposition à relire" as const;
