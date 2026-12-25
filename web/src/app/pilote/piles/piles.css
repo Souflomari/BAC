@@ -55,3 +55,6 @@
 .pilote[data-pilote="piles"] .saisie input { flex: 0 1 auto; min-width: 0; }
 .pilote[data-pilote="piles"] .saisie input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
 .pilote[data-pilote="piles"] .saisie input:disabled { color: var(--color-text-secondary); }
+
+/* Une lettre penchée touche le mot suivant dans les textes sans empattement */
+.pilote[data-pilote="piles"] :is(.pari-k, .opt, .apres, #fb) i { padding-right: .06em; }

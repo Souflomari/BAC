@@ -31,9 +31,10 @@ export function monterPilote(root) {
 
     /* ---------- nombres formatés depuis les outils ---------- */
     const kNi = `10<sup>${Math.round(Math.log10(K.znNi))}</sup>`, kCu = "5·10<sup>36</sup>";
-    const Fh = sciH(F, 2), iMa = ent(PILE.I * 1000), vMl = ent(PILE.V * 1000), cM = fr(PILE.c, 2);
-    const neH = sciH(HEURE.ne), nZnH = sciH(HEURE.nZn), QH = ent(HEURE.Q), dmZ = ent(-HEURE.dmZn), dmC = ent(HEURE.dmCu);
-    const mZn = fr(M.Zn, 1), lameG = fr(PILE.mZn, 2), nLame = sciH(USURE.nZn), nCu = sciH(USURE.nCu), Qmax = ent(USURE.Q);
+    const sciN = (...a) => `<span class="nw">${sciH(...a)}</span>`;
+    const Fh = sciN(F, 2), iMa = ent(PILE.I * 1000), vMl = ent(PILE.V * 1000), cM = fr(PILE.c, 2);
+    const neH = sciN(HEURE.ne), nZnH = sciN(HEURE.nZn), QH = ent(HEURE.Q), dmZ = ent(-HEURE.dmZn), dmC = ent(HEURE.dmCu);
+    const mZn = fr(M.Zn, 1), lameG = fr(PILE.mZn, 2), nLame = sciN(USURE.nZn), nCu = sciN(USURE.nCu), Qmax = ent(USURE.Q);
     const pt = (b) => `${fr(b, (b * 4) % 2 ? 2 : b % 1 ? 1 : 0)} pt`;
 
     /* ---------- mise en forme du panneau (sans regard en arrière : iOS 15) ---------- */
@@ -42,7 +43,7 @@ export function monterPilote(root) {
     const ixSub = (m, pre, l) => (l ? `${pre}<i>${l}</i>` : IX[m] || `${m.slice(0, -2)}<sub>${m.slice(-1)}</sub>`);
     const ix = (s) => typeof s !== "string" ? s : s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<\/?[a-zA-Z][^>]*>|\[\[[^\]]*\]\])/).map((p, i) => (i % 2 ? p : p.replace(IXRE, ixSub))).join("");
     const pct = (s) => typeof s === "string"
-      ? s.replace(/(\d|<\/sup>) (mol·L⁻¹|mol\.L⁻¹|g\.mol⁻¹|g·mol⁻¹|C·mol⁻¹|C\.mol⁻¹|mol|mL|mA|mg|min|pt|C|A|V|g|h|s|e⁻)(?=[\s.,;:)<]|$)/g, "$1 $2")
+      ? s.replace(/(\d|<\/sup>) (mol·L⁻¹|mol\.L⁻¹|g\.mol⁻¹|g·mol⁻¹|C·mol⁻¹|C\.mol⁻¹|mol|mL|mA|mg|min|pt|C|A|V|g|h|s|e⁻)(?=[\s.,;:)<]|$)/g, "$1\u00a0$2")
       : s;
     const P2 = (s) => pct(ix(s));
 
@@ -446,7 +447,7 @@ export function monterPilote(root) {
         set: MONTE({ sg: 1, vl: 1, lec: `${iMa} mA`, cl: 1, cg: `lame : ${lameG} g`, cd: `${vMl} mL à ${cM} mol·L^{−1}`, tit: "Jusqu’à quand ?", sub: "la pile débite" }),
         text: [`La lame de zinc pèse ${lameG} g, soit ${nLame} mol. Côté cuivre, il y a ${vMl} mL de solution d’ions Cu²⁺ à ${cM} mol·L⁻¹.`],
         pari: {
-          label: "S’épuise d’abord…", reveal: [{ p: { us: 0.5, ep: 1 }, d: 2400 }, { p: { lec: "0 mA" }, d: 1 }],
+          label: "S’épuise d’abord…", reveal: [{ p: { us: 0.5, ep: 1 }, d: 2400 }, { p: { lec: "0 mA", cg: "il reste du zinc", cd: "presque plus d’ions Cu^{2+}" }, d: 1 }],
           apres: { html: `<p>n(Cu²⁺) = ${nCu} mol : quatre fois moins que de zinc. Avec K = ${kCu}, la réaction va presque jusqu’au bout : les ions Cu²⁺ sont pratiquement épuisés.</p>` },
           ...BET([
             ["la lame de zinc.", "Regarde la figure : il reste du zinc quand le courant s’arrête. Compare les moles, pas ce que tu vois."],
@@ -575,7 +576,7 @@ export function monterPilote(root) {
     ];
 
     /* ---------- les calculs à faire : la valeur, ce qui s’affiche une fois trouvée, les erreurs reconnues à leur résultat ---------- */
-    const f3 = (v) => sciH(v, 1);
+    const f3 = (v) => sciN(v, 1);
     const CALC = {
       charge: {
         nom: "n(e⁻)", unite: "mol", ex: "2,5 × 10^-4", val: HEURE.ne, p: { n: 2 },

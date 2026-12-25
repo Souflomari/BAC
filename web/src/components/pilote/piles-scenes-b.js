@@ -24,7 +24,7 @@ export function scenesB(ctx, O) {
     agcu: {
       tit: "La pile cuivre-argent", sub: "une demi-équation à chaque borne",
       L: [["borne − :  Cu ⇄ Cu^{2+} + 2 e^{−}", "d"], ["borne + :  Ag^{+} + e^{−} ⇄ Ag", "d"]],
-      R: [["borne + , deux fois :  2 Ag^{+} + 2 e^{−} ⇄ 2 Ag", "d"], ["Cu + 2 Ag^{+} → Cu^{2+} + 2 Ag", "g"]],
+      R: [["borne +, deux fois :  2 Ag^{+} + 2 e^{−} ⇄ 2 Ag", "d"], ["Cu + 2 Ag^{+} → Cu^{2+} + 2 Ag", "g"]],
     },
     fecu: {
       tit: "Un schéma à lire", sub: "borne − à gauche, borne + à droite",
@@ -81,9 +81,9 @@ export function scenesB(ctx, O) {
       const ST = { g: ["pi-g s-ink", 500, "middle", 28, 62], d: ["pi-l s-ink", 84, "start", 25, 50], s: ["pi-s s-c", 84, "start", 24, 46] };
       this.c = {};
       Object.entries(CARTES).forEach(([cle, C]) => {
-        const gg = E("g", {}, g), total = [...C.L, ...C.R].reduce((s, [, k]) => s + ST[k][4], 0) + 22;
-        let y = 116 + (520 - total) / 2 + 40;
-        const pose = ([t, k], res) => { const [cls, x, anc, fs, h] = ST[k]; const e = lab(gg, x, y, t, res && k === "g" ? "pi-g s-a" : cls, anc, fs); y += h; return e; };
+        const gg = E("g", {}, g), total = [...C.L, ...C.R].reduce((s, [, k]) => s + ST[k][4], 0) + 22, serre = Math.min(1, 492 / total);
+        let y = 116 + (520 - total * serre) / 2 + 40;
+        const pose = ([t, k], res) => { const [cls, x, anc, fs, h] = ST[k]; const e = lab(gg, x, y, t, res && k === "g" ? "pi-g s-a" : cls, anc, fs); y += h * serre; return e; };
         C.L.forEach((l) => pose(l, false)); y += 22;
         this.c[cle] = { gg, R: C.R.map((l) => pose(l, true)) };
       });
@@ -109,7 +109,7 @@ export function scenesB(ctx, O) {
         ["Borne − : oxydation, anode. Borne + : réduction, cathode.", "C’est la réaction qui décide, pas le métal."],
         ["Une seule mesure suffit pour tout retrouver.", "Un signe, une masse, un sens : le reste suit."],
         ["Autant d’électrons cédés que captés.", "Double flèche aux électrodes, flèche simple au bilan."],
-        ["*Q* = *I*·Δ*t* = *n*(e^{−})·*F*", "Puis les électrons donnent les moles, et les moles la masse."],
+        ["*Q* = *I*·Δ*t* = *n*(e^{−})·*F*", "Des électrons aux moles, des moles à la masse."],
         ["La pile s’use : *Q*_{r} monte vers *K*.", "Le premier réactif épuisé fixe la durée."],
       ];
       this.items = I.map((l, i) => {
