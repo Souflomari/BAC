@@ -9,6 +9,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Combien de fois <span class=\"nw\">faut-il</span> ajouter le chiffre barré ?</p></div>"
  },
+ "atome": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une lampe à filament éclaire un prisme. Sur l’écran, on voit toutes les couleurs, du violet au rouge, sans trou.</p><p class=\"say\" data-a=\"-1\">On la remplace par une lampe remplie d’hydrogène.</p></div>"
+ },
  "biometrie": {
   "partie": "01 — L’énigme",
   "tag": "1903 · Johannsen",

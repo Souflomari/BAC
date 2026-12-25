@@ -52,6 +52,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "oscillateur-elastique": "L’oscillateur élastique",
   "energie-ressort": "L’énergie du ressort",
   rotation: "La rotation",
+  atome: "L’atome et Newton",
   dechets: "Les ordures ménagères",
   "arithmetique-bezout": "Diviser, Bézout, Gauss",
   denombrement: "Compter un tirage",

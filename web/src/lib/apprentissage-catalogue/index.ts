@@ -59,6 +59,7 @@ import { PARTICULE_CHARGEE } from "./particule-chargee";
 import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
 import { ENERGIE_RESSORT } from "./energie-ressort";
 import { ROTATION } from "./rotation";
+import { ATOME } from "./atome";
 import { DECHETS } from "./dechets";
 import { ARITHMETIQUE_BEZOUT } from "./arithmetique-bezout";
 import { DENOMBREMENT } from "./denombrement";
@@ -120,6 +121,7 @@ export const LECONS: CatalogueLecon[] = [
   ENERGIE_RESSORT,
   ROTATION,
   ARITHMETIQUE_BEZOUT,
+  ATOME,
   DENOMBREMENT,
   CONDITIONNELLES,
   VARIABLE_ALEATOIRE,

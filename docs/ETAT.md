@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-57 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+58 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -20,9 +20,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
     arithmetique-bezout (SM, première de deux leçons d'arithmétique), denombrement, conditionnelles et variable-aleatoire (toutes filières, trois des quatre leçons de probabilités),
     plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
-  - physique-chimie, 21 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+  - physique-chimie, 22 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique,
-    energie-ressort, rotation, cinetique,
+    energie-ressort, rotation, atome, cinetique,
     transformations-non-totales, acides-bases, dosage, evolution-spontanee ;
   - SVT, 15 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, biometrie et cycles (SM-A),
@@ -42,7 +42,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  24 leçons : 11 avec un plan prêt, et 13 avec un plan écrit mais **pas encore relu**. Dans la liste : **chute verticale avec frottement** et
+  22 leçons : 10 avec un plan prêt, et 12 avec un plan écrit mais **pas encore relu**. Dans la liste : **chute verticale avec frottement** et
   **satellites, Kepler** (plans prêts, [chute](refonte/specs/chute-verticale.md) et [satellites](refonte/specs/satellites.md) ; oubliées jusqu'ici, alors que 10 des 22 sujets de physique-chimie du site les demandent),
   [piles](refonte/specs/piles.md), [électrolyse](refonte/specs/electrolyse.md), [estérification](refonte/specs/esterification.md) et
   [contrôle de l'évolution](refonte/specs/controle-evolution.md) (plans prêts), puis, plans écrits le 24 décembre et à relire avant d'écrire :
@@ -55,7 +55,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
   ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). En cours : chute-verticale, esterification ; ensuite
   satellites et electrolyse si les deux premières sont bonnes. Une leçon jugée : sa PR relue, comme celle d'une séance fille.
-- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 57 leçons l'ont. Énoncés
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 58 leçons l'ont. Énoncés
   comparés aux banques et aux transcriptions, pas tous aux scans ; aucun essai avec un élève ni sur un vrai téléphone.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 
@@ -92,7 +92,7 @@ myosine que l'élève fait marcher, 48 étapes), est en place, relue par trois r
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire**, second semestre, une séance par leçon (lancées le 24 décembre) : `particule-chargee` (SM et PC),
-   `dechets`, `eaux` et `climat` (SVT, filière PC), `oscillateur-elastique`, `energie-ressort` et `rotation` (les trois premières de sept
+   `dechets`, `eaux` et `climat` (SVT, filière PC), `oscillateur-elastique`, `energie-ressort`, `rotation` et `atome` (quatre des sept
    leçons sur la fin de la mécanique) sont faites.
    Les trois leçons de SVT couvrent « Utilisation des matières organiques et inorganiques », un quart de l'épreuve de la
    filière PC : plans [ordures](refonte/specs/ordures-menageres.md), [eaux](refonte/specs/eaux-polluees.md),
@@ -112,7 +112,7 @@ myosine que l'élève fait marcher, 48 étapes), est en place, relue par trois r
    [`oscillateur-elastique`](refonte/specs/oscillateur-elastique.md) (faite), [`energie-ressort`](refonte/specs/energie-ressort.md) (faite)
    (ces deux-là valent aussi pour la SVT), [`rotation`](refonte/specs/rotation.md) (faite, SM et PC), [`pendules`](refonte/specs/pendules.md),
    [`energie-pendules`](refonte/specs/energie-pendules.md), [`ressort-incline`](refonte/specs/ressort-incline.md),
-   [`atome`](refonte/specs/atome.md). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
+   [`atome`](refonte/specs/atome.md) (faite, SM et PC). Décidé le 24 décembre : ajouter un ressort, une poulie ou une cuvette d'énergie à une
    scène existante n'est pas un type de scène nouveau. Ne pas se servir du pendule de SM 2024 R : ses données sont impossibles.
 3. **Le confort du site** (points de la [répétition générale](audits/2026-12-24-repetition-generale.md)) : repris le
    24 décembre. Les pages déjà ouvertes marchent sans réseau et le site est joué sur le moteur de Safari dans la CI
