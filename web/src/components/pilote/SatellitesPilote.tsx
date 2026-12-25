@@ -31,7 +31,7 @@ export function SatellitesPilote({ premiere }: { premiere?: PremiereEtape }) {
             période, puis la troisième loi de Kepler.
           </li>
           <li>
-            <b>Des nombres à taper.</b> Quand le bac dit « calculer », tu écris ta valeur, et l’erreur connue est nommée. Les
+            <b>Des nombres à taper.</b> Quand le bac dit « calculer », tu écris ta valeur, et l’erreur connue est nommée. Les
             figures ne sont pas à l’échelle.
           </li>
           <li>

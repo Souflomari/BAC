@@ -337,7 +337,7 @@ const GABARITS = [
         correction: [
           { t: `Il tourne avec la planète : sa période est $T=${netT(T)}${HR}=${mil(Ts)}${SEC}$.` },
           { tex: `\\dfrac{T^2}{r^3}=\\dfrac{4\\pi^2}{G\\,M}\\ \\Rightarrow\\ r=\\sqrt[3]{\\dfrac{G\\,M\\,T^2}{4\\pi^2}}`, r: "troisième loi de Kepler, $r^3$ isolé" },
-          { tex: `r=\\sqrt[3]{\\dfrac{${sc(GU)}\\times${sc(a.M)}\\times(${sc(Ts)})^2}{4\\pi^2}}` },
+          { tex: `r^3=\\dfrac{${sc(GU)}\\times${sc(a.M)}\\times(${sc(Ts)})^2}{4\\pi^2}` },
           { tex: `r${ap(r)}${M}=${sc(r / 1e3)}${KM}` },
           { tex: `h=r-R${ap(H / 1e3)}${KM}` },
           { t: lourd ? "La masse du satellite n’entre pas dans le calcul : une période, une seule altitude." : "Plus bas, $r$ diminue, donc $T$ aussi : le satellite tourne en moins de temps que la planète." },
