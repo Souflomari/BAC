@@ -3,7 +3,7 @@
 /**
  * Leçon « La cinétique chimique », V3 (plan : docs/refonte/specs/cinetique.md).
  *
- * Treize parties, 35 étapes (30 pour un élève de SVT, qui passe les chocs efficaces et le suivi par conductance) :
+ * Treize parties, 36 étapes (30 pour un élève de SVT, qui passe les chocs efficaces et le suivi par conductance) :
  * l'énigme de l'horloge à diiode (la même goutte prend de plus en plus de
  * temps), ce qu'il faut savoir (sautable), la réaction, lente ou rapide et les facteurs, les chocs efficaces (PC, SM), suivre la transformation
  * (prélever, tremper, doser, tracer x(t)), la vitesse, le temps de demi-réaction, plus chaud, suivre sans prélever
@@ -58,7 +58,7 @@ return monterLecon(root, (ctx) => {
   const pct2 = fr(100 * (S24.x(2 * S24.tdemi) / S24.xf), 0), x2t24 = fr(S24.x(2 * S24.tdemi), 2), t2d24 = fr(2 * S24.tdemi, 0);
   const bar24 = S24.bareme.map((b) => fr(b, b % 0.25 === 0 && b % 0.5 !== 0 ? 2 : b % 1 === 0 ? 0 : b === 0.5 ? 1 : 2));
   const bar24Tot = fr(S24.bareme.reduce((a, b) => a + b, 0), 2);
-  const bar21 = [fr(S21.bareme[0], 2), fr(S21.bareme[1], 2), fr(S21.bareme[2], 1)];
+  const bar21 = [fr(S21.bareme[0], 2), fr(S21.bareme[1], 2), fr(S21.bareme[2], 1), fr(S21.bareme[3], 1)];
 
   /* ---------- les pièges du bilan (scène `quiz`) ---------- */
   const QUIZ = [
@@ -111,6 +111,7 @@ return monterLecon(root, (ctx) => {
   });
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
   const dxdt = "d<i>x</i>/d<i>t</i>";
+  const mth = (tex, alt) => `<span class="m" data-tex="${ctx.esc(tex)}">${alt}</span>`;   // une formule dans une phrase citée
   const copie = (...l) => `<div class="ci-copie">${l.map((x) => `<p>${x}</p>`).join("")}</div>`;
 
   /* états complets de chaque scène */
@@ -581,6 +582,20 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { n: 3 }, d: 900 }],
         apres: { html: `<p>Puis on lit t_{1/2} sur la courbe, à σ = ${sdS} S.m⁻¹.</p>` },
       } },
+    { cle: "bac-redige", beat: 11, scene: "bac", set: BC({ jeu: "s21", q: 3, n: 3 }), sujet: "rédiger la question 2.3",
+      text: ["Filières PC et SM. La question 2.3 du même sujet, sans aide.", `On garde σ = ${s0S} − ${kS} x.`],
+      html: () => `<div class="ci-copie"><p>${ctx.html(ix(`2.3 (${bar21[3]} pt) : « Montrer que la vitesse volumique de la réaction à un instant t s’écrit sous la forme : `))}<span class="nw">${mth(tx`v=-\dfrac{1}{${kS}\,V_0}\cdot\dfrac{d\sigma}{dt}`, `v = −1/(${kS} V₀) · dσ/dt`)}. »</span></p></div>`,
+      redige: {
+        sur: S21.bareme[3], consigne: "Prends une feuille. Écris la démonstration ligne par ligne, comme au bac. Ensuite, on compare.",
+        indices: ["Pars de la définition de la vitesse volumique. Quelle dérivée contient-elle ?", `σ dépend de x, et x dépend de t. Dérive σ = ${s0S} − ${kS} x par rapport au temps.`],
+        lignes: [
+          { t: `J’ai écrit la définition : <span class="nw">v = (1/V_0) · ${dxdt}</span>.`, p: 0.125 },
+          { t: `J’ai isolé x : <span class="nw">x = (${s0S} − σ)/${kS}</span>. Ou j’ai dérivé σ : <span class="nw">dσ/d<i>t</i> = −${kS} · ${dxdt}</span>.`, p: 0.125 },
+          { t: `J’ai obtenu <span class="nw">${dxdt} = −(1/${kS}) · dσ/d<i>t</i></span>, car ${s0S} est une constante.`, p: 0.125 },
+          { t: `J’ai remplacé dans v et j’ai conclu : <span class="nw">v = −1/(${kS} V_0) · dσ/d<i>t</i></span>.`, p: 0.125 },
+        ],
+        note: `Le sujet compte ${bar21[3]} point pour cette question. Le partage ligne par ligne est le nôtre.`,
+      } },
 
     /* ===== 12. Bilan (3 étapes) ===== */
     { cle: "q1", beat: 12, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "t_{1/2} se lit à x_f/2",
@@ -646,6 +661,7 @@ return monterLecon(root, (ctx) => {
       st.text = () => { const v = f(); return (Array.isArray(v) ? v : [v]).filter((x) => x != null && x !== "").map(pctP); };
     } else st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
     if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); });
+    if (st.redige) { const R = st.redige; R.consigne = pct(ix(R.consigne)); R.note = pct(ix(R.note)); R.indices = R.indices.map((x) => pct(ix(x))); R.lignes.forEach((l) => { l.t = pct(ix(l.t)); }); }
     pctOpts(st.pari); pctOpts(st.verifie);
   });
 

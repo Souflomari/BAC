@@ -12,7 +12,7 @@
  * cinétique. » pour toutes les filières.
  */
 import { frTex, sciTex } from "./nombre.js";
-import { S24 } from "../cinetique-outils.js";
+import { S21, S24 } from "../cinetique-outils.js";
 
 /** identifiants du référentiel : r = rang PC/SM (2.1.2.r) ; SVT décale de un à partir de 6 */
 const svt = (r) => (r >= 6 ? r + 1 : r);
@@ -341,7 +341,7 @@ export const EXERCICES = [
       const tt = tire(() => {
         const s0 = h.pick([0.18, 0.22, 0.25, 0.3]), k = h.pick([100, 120, 160, 200]), n0 = h.pick([0.5, 1, 1.5]) * 1e-3, V0 = h.pick([50, 100, 200]), tau = h.pick([5, 8, 10, 12]);
         return { s0, k, n0, V0, tau };
-      }, (s) => s.s0 - s.k * s.n0 > 0.02);
+      }, (s) => s.s0 - s.k * s.n0 > 0.02 && !(s.s0 === S21.s0 && s.k === S21.k));   // la loi du sujet 2021, que l’élève démontre dans la leçon (`bac-redige`)
       const { s0, k, n0, V0, tau } = tt;
       const xf = n0, sf = s0 - k * xf, sd = s0 - (k * xf) / 2, VL = V0 * 1e-6;
       const sg = (t) => s0 - k * xf * (1 - Math.exp(-t / tau));
