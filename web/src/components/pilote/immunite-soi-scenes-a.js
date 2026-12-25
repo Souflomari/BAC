@@ -93,10 +93,13 @@ export function scenesA(ctx, O) {
       fx(G, 800, 210, "espèce 1", "im-p s-ink", "middle"); fx(G, 800, 600, "espèce 2", "im-p s-ink", "middle");
       /* quatre images */
       G = J("phago"); const C4 = [[255, 235], [745, 235], [255, 530], [745, 530]], NOMS = ["adhésion", "ingestion", "digestion", "rejet des débris"];
-      const corps = (x, y) => { E("circle", { cx: x - 20, cy: y, r: 92, class: "cell" }, G); E("circle", { cx: x - 20, cy: y, r: 92, class: "k-ink nofill", "stroke-width": 5 }, G); E("ellipse", { cx: x - 66, cy: y + 10, rx: 24, ry: 32, class: "reg f-c k-ink", "stroke-width": 3 }, G); };
-      C4.forEach(([x, y], i) => { corps(x, y); fx(G, x - 185, y - 60, String(i + 1), "im-g s-ink", "middle");
+      /** la cellule ; `bras` : un seul contour, avec deux avancées qui entourent la bactérie */
+      const corps = (x, y, bras) => {
+        const D = bras ? `M${x + 40} ${y - 70} Q${x + 146} ${y - 92} ${x + 142} ${y - 22} Q${x + 138} ${y - 2} ${x + 122} ${y - 14} Q${x + 122} ${y - 50} ${x + 60} ${y - 44} A92 92 0 0 1 ${x + 60} ${y + 44} Q${x + 122} ${y + 50} ${x + 122} ${y + 14} Q${x + 138} ${y + 2} ${x + 142} ${y + 22} Q${x + 146} ${y + 92} ${x + 40} ${y + 70} A92 92 0 1 1 ${x + 40} ${y - 70} Z` : `M${x + 72} ${y} A92 92 0 1 1 ${x - 112} ${y} A92 92 0 1 1 ${x + 72} ${y} Z`;
+        E("path", { d: D, class: "cell" }, G); E("path", { d: D, class: "k-ink nofill", "stroke-width": 5, "stroke-linejoin": "round" }, G); E("ellipse", { cx: x - 66, cy: y + 10, rx: 24, ry: 32, class: "reg f-c k-ink", "stroke-width": 3 }, G); };
+      C4.forEach(([x, y], i) => { corps(x, y, i === 1); fx(G, x - 185, y - 60, String(i + 1), "im-g s-ink", "middle");
         if (i === 0) baton(G, x + 93, y, 0.8, 90);
-        if (i === 1) { E("path", { d: `M${x + 48} ${y - 62} Q${x + 128} ${y - 70} ${x + 124} ${y - 16} M${x + 48} ${y + 62} Q${x + 128} ${y + 70} ${x + 124} ${y + 16}`, class: "k-ink nofill", "stroke-width": 16, "stroke-linecap": "round" }, G); baton(G, x + 86, y, 0.68, 90); }
+        if (i === 1) baton(G, x + 96, y, 0.62, 90);
         if (i === 2) { E("circle", { cx: x + 22, cy: y, r: 42, class: "s-bg k-dim", "stroke-width": 4 }, G); [[4, -14], [34, -12], [12, 14], [40, 14], [22, -2]].forEach(([a, b], j) => E("rect", { x: x + a - 9, y: y + b - 5, width: 18, height: 10, rx: 5, class: "s-a", transform: `rotate(${j * 37} ${x + a} ${y + b})` }, G)); }
         if (i === 3) { [[106, -34], [122, 0], [104, 34], [148, -20], [150, 24]].forEach(([a, b], j) => E("rect", { x: x + a - 9, y: y + b - 5, width: 18, height: 10, rx: 5, class: "s-a", transform: `rotate(${j * 37} ${x + a} ${y + b})` }, G)); E("path", { d: `M${x + 60} ${y - 42} q-34 42 0 84`, class: "k-dim nofill", "stroke-width": 4 }, G); }
       });

@@ -32,7 +32,9 @@ export function scenesB(ctx, O) {
       amas(18, 260, 350).forEach(([x, y]) => globule(G, x, y)); places(18, 740, 350, 5).forEach(([x, y]) => globule(G, x, y));
       fx(G, 260, 545, "avec anti-A", "im-n s-ink", "middle"); fx(G, 740, 545, "avec anti-B", "im-n s-ink", "middle"); fx(G, 500, 640, "un rond : un globule rouge", "im-p s-dim", "middle");
       G = J("don"); goutte(G, 260, 350); fx(G, 260, 545, "plasma du blessé, groupe O", "im-p s-ink", "middle");
-      const R = graine(9); this.an = [[142, 292], [262, 262], [372, 268], [392, 362], [262, 455], [150, 420]].map(([x, y], i) => anti(G, x, y, R() * 300, i % 2 ? "k-ink" : "k-a"));
+      // à la réponse, chaque anti-A vient se poser contre un amas ; les anti-B ne bougent pas
+      const R = graine(9), CIBLES = { 0: [185, 384, 0], 2: [330, 369, 0], 4: [265, 341, 180] };
+      this.an = [[142, 292], [262, 262], [372, 268], [392, 362], [262, 455], [200, 450]].map(([x, y], i) => { const r = R() * 300; return { a: [x, y, r], b: CIBLES[i] || [x, y, r], e: anti(G, x, y, r, i % 2 ? "k-ink" : "k-a") }; });
       const A = places(12, 760, 350, 21), B = amas(12, 260, 350); this.gl = A.map((a, i) => ({ a, b: B[i], e: globule(G, a[0], a[1]) }));
       fx(G, 760, 545, "globules, groupe A", "im-p s-ink", "middle");
       const Y1 = E("g", {}, G); anti(Y1, 120, 630, 0); fx(Y1, 150, 642, "anti-A", "im-p s-ink", "start"); anti(Y1, 330, 630, 0, "k-ink"); fx(Y1, 360, 642, "anti-B", "im-p s-ink", "start");
@@ -43,6 +45,7 @@ export function scenesB(ctx, O) {
     render() {
       const p = this.p, t = clamp(p.t, 0, 1), s = t * t * (3 - 2 * t); this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0);
       this.gl.forEach(({ a, b, e }) => e.setAttribute("transform", `translate(${f1(lerp(a[0], b[0], s))} ${f1(lerp(a[1], b[1], s))})`));
+      this.an.forEach(({ a, b, e }) => e.setAttribute("transform", `translate(${f1(lerp(a[0], b[0], s))} ${f1(lerp(a[1], b[1], s))}) rotate(${f1(lerp(a[2], b[2], s))})`));
       show(this.q, 1 - p.r * 2); show(this.b3, p.r * 2 - 1);
     },
   });
@@ -86,12 +89,13 @@ export function scenesB(ctx, O) {
       const p = this.p, T = TABLES[p.T]; if (!T) return;
       this.Tt.set(p.nu ? "" : T.ti, p.nu ? "" : T.su);   // `nu` : le cadre serré de la réponse écrite couperait le titre en deux
       const nc = T.cols.length, n = T.rows.length + 1, H = Math.min(96, 590 / n), y0 = 108 + Math.max(0, (590 - H * n) / 2 - 30);
+      const tete2 = T.cols.some((c) => c.includes("(")), dt = tete2 ? 22 : 0;   // une unité sous le nom : la ligne d’en-tête est plus haute
       const long = Math.max(...T.rows.map((r) => r.l.length)), wl = clamp(long * 16.5 + 36, 120, nc === 2 ? 400 : 370), w = (940 - wl) / (nc - 1);
       this.L.forEach((R, i) => {
         const r = i === 0 ? { l: T.cols[0], c: T.cols.slice(1), tete: 1 } : T.rows[i - 1];
         show(R.gg, r ? 1 : 0); if (!r) return;
-        const y = y0 + i * H;
-        [R.r, R.h].forEach((x) => { x.setAttribute("y", f1(y)); x.setAttribute("height", f1(H)); });
+        const y = y0 + i * H + (i ? dt : 0), Hi = H + (i ? 0 : dt);
+        [R.r, R.h].forEach((x) => { x.setAttribute("y", f1(y)); x.setAttribute("height", f1(Hi)); });
         show(R.h, !r.tete && p.hr.includes(i - 1) ? p.hl : 0);
         R.cs.forEach((c, j) => {
           const txt = j === 0 ? r.l : r.c[j - 1], larg = j === 0 ? wl : w;
@@ -99,8 +103,8 @@ export function scenesB(ctx, O) {
           c.forEach((t, m) => {
             setFx(t, M[m] || ""); if (M[m] == null) return;
             t.setAttribute("text-anchor", j === 0 ? "start" : "middle"); t.setAttribute("x", f1(j === 0 ? 48 : 30 + wl + w * (j - 0.5)));
-            t.setAttribute("y", f1(y + H / 2 + 11 + (M.length > 1 ? (m - 0.5) * 34 : 0)));
-            t.style.fontWeight = r.tete || r.fort || j > 0 ? "700" : "400";
+            t.setAttribute("y", f1(y + Hi / 2 + 11 + (M.length > 1 ? (m - 0.5) * (tete2 ? 40 : 34) : 0)));
+            t.style.fontWeight = (r.tete && !(tete2 && m)) || r.fort || (!r.tete && j > 0) ? "700" : "400";
           });
         });
       });

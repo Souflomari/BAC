@@ -219,7 +219,7 @@ const ex6 = {
 
 /* =============================== 7 : deux tubes =============================== */
 const TUBES = [
-  { f: "du sérum frais d’un animal jamais immunisé", c: "ce sérum frais", base: "des bactéries et des anticorps chauffés à 55 °C", e: "bactéries détruites", s: " D’après le cours, il apporte le complément.", x: ["Le sérum frais contient des anticorps contre ces bactéries", "Cet animal n’a jamais été immunisé contre elles. Ce qu’il apporte, c’est le complément.", X.comp] },
+  { f: "du sérum frais d’un animal jamais immunisé", c: "ce sérum frais", base: `des bactéries, et des anticorps chauffés à 55${NB}°C`, e: "bactéries détruites", s: " D’après le cours, il apporte le complément.", x: ["Le sérum frais contient des anticorps contre ces bactéries", "Cet animal n’a jamais été immunisé contre elles. Ce qu’il apporte, c’est le complément.", X.comp] },
   { f: "un messager sécrété par d’autres cellules de défense", c: "ce messager", base: "des phagocytes et des bactéries", e: "bactéries détruites", x: ["Le messager tue ces bactéries, même sans phagocytes", "Aucun tube ne contient le messager sans phagocytes. On ne peut pas le savoir.", X.expl] },
   { f: "des protéines du complément", c: "ces protéines", base: "des phagocytes et des bactéries", e: "bactéries détruites", x: ["Le complément remplace les anticorps contre ces bactéries", "Le tableau ne parle pas d’anticorps. Reste à ce qui change entre les tubes.", X.comp] },
 ];
