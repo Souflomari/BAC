@@ -537,7 +537,9 @@ function choose(st,j){
   if(fini&&aRefaire(st)&&P.opts[j].ok&&S.essais[k].length===1)S.refait[k]=true;
   if(P.apresScene&&P.reveal&&!RM.matches)enScene=k;
   root.querySelector('.pari').outerHTML=pariHTML(st);wireOpts(st);renderMath(root.querySelector('.pari'));
-  const btn=root.querySelector(`.opt[data-j="${j}"]`);if(btn&&!btn.disabled)btn.focus();else if(fini)$('#next').focus();else{const autre=root.querySelector('.opt:not([disabled])');autre&&autre.focus();}
+  const btn=root.querySelector(`.opt[data-j="${j}"]`);if(btn&&!btn.disabled)btn.focus();
+  // au clavier : « Suivant » s'active avant de recevoir le foyer, sinon le foyer retombe sur la page
+  else if(fini){updateNav();$('#next').focus({preventScroll:true});}else{const autre=root.querySelector('.opt:not([disabled])');autre&&autre.focus();}
   fb.innerHTML=messagePari(st,j);renderMath(fb);fb.classList.toggle('du-premier-coup',!!(P.opts[j].ok&&S.first[k]===j));rangerOptions();placerScene();
   if(fini&&enScene!==k)montrerApres(st);else voir(fb);
   if(fini&&P.reveal){const my=++run,sc=scenes[st.scene];(async()=>{const fr0=[{p:{...st.pre,...P.reveal[0].p},d:P.reveal[0].d},...P.reveal.slice(1)];for(const f of fr0){if(my!==run)break;await tweenTo(sc,f.p,f.d||900,my);}if(my===run)planDegonfle();finScene(st);})();}
@@ -545,7 +547,9 @@ function choose(st,j){
 }
 function updateNav(){const st=STEPS[cur],n=$('#next'),bet=!!(st.pari&&!resolu(st)&&!attend(st)),jo=!!(S.jum[st.k]&&S.jum[st.k].a==null),ecrit=!!(st.redige&&!(S.red[st.k]&&S.red[st.k].vu)),need=ecrit||!!(st.need&&!st.need());
   const reste=st.deriv&&lignesVues(st)<st.deriv.length,encore=bet&&S.ans[st.k]!=null;
-  n.disabled=bet||jo||need;
+  // « Suivant » qui se désactive sous le foyer le passe au panneau : la tabulation suivante tombe sur la première option
+  const avait=document.activeElement===n;n.disabled=bet||jo||need;
+  if(avait&&n.disabled){const b=$('#body');b.tabIndex=-1;b.focus({preventScroll:true});}
   n.textContent=cur===STEPS.length-1?'Recommencer':encore?'Essaie encore':bet||jo?'Choisis d’abord':ecrit?'Écris d’abord':need?((typeof st.needLabel==='function'?st.needLabel():st.needLabel)||'Fais-le d’abord'):reste?'Ligne suivante ↓':jumelleDue(st)?'Réessayer ↓':aRefaire(st)?(file.i<file.q.length-1?'Question suivante →':file.retour!=null?'Continuer →':'Retour au bilan →'):'Suivant →';
   $('#prev').disabled=cur===0;$('#count').textContent=`étape ${cur+1} / ${STEPS.length}`;const cp=$('#compte');if(cp)cp.textContent=`${cur+1} / ${STEPS.length}`;}
 function ligneSuivante(st){
