@@ -60,6 +60,7 @@ const ENONCE=ls=>`<div class="tv-copie tv-sujet">${ls.map(l=>`<p>${l}</p>`).join
 // replié : l'énoncé, la question et les options tiennent dans le panneau ; le résumé dit ce que l'encadré contient
 const ADMIS=(t,r)=>`<details class="tv-admis"><summary>Admis ici${r?` : ${r}`:''}</summary><p>${t}</p></details>`;
 const MD=(tex,alt)=>`<div class="formula"><span class="m" data-display="1" data-tex="${String(tex).replace(/"/g,'&quot;')}">${alt}</span></div>`;
+const nwt=s=>`<span style="white-space:nowrap">${s}</span>`;
 const nn=x=>typeof x==="number"?(Number.isInteger(x)?ent(x):fr(x,1)):x;
 const iv=(a,b)=>`[${nn(a)} ; ${nn(b)}]`;
 const IV04=iv(ent(T.A.x),ent(T.B.x));
@@ -288,6 +289,20 @@ const STEPS=[
     {t:`${f_} continue et strictement croissante : α est dans [−1, 0], sans pouvoir exclure −1 ni 0`,indice:`La question demande ]−1, 0[. Que disent les lignes 2 et 3 de ${f_}(−1) et de ${f_}(0) ?`,fb:`Tu as conclu pour [−1, 0] sans exclure les bornes ; la question demande ]−1, 0[. Les lignes 2 et 3 donnent ${f_}(−1) ≠ 0 et ${f_}(0) ≠ 0 : α n’est pas une borne.`},
     {t:`${f_}(−1) ≠ 0 et ${f_}(0) ≠ 0 : la solution unique est α = ${fracTxt((-1+0)/2)}, milieu de ]−1, 0[`,indice:'Le théorème dit-il où se trouve α dans l’intervalle ?',fb:`Le théorème donne l’existence, pas la place : le milieu n’est pas la solution, ${f_}(${fracTxt((-1+0)/2)}) n’est pas nul.`}],
     apres:{html:'Une solution unique dans ]−1, 0[ : la question 3-c est démontrée.'}}},
+
+{cle:'bac-redige',beat:8,scene:'courbe',set:Z('sm24'),d:1,
+  text:['Une question neuve, à rédiger seul : un sujet de la filière SM, 2024, session normale, exercice 1. Ta leçon suffit pour y répondre.'],
+  html:()=>ENONCE([`Soit ${M('f','f')} la fonction numérique définie sur l’intervalle ${M('[1,+\\infty[','[1, +∞[')} par : ${M('f(1)=\\dfrac12','f(1) = 1/2')} et pour tout ${M('x\\in\\,]1,+\\infty[','x ∈ ]1, +∞[')}, ${M('f(x)=\\dfrac{\\ln(x)}{x^2-1}','f(x) = ln(x)/(x² − 1)')}`,
+    `7. (0,5) Montrer que l’équation ${M('f(x)=x-1','f(x) = x − 1')} admet une unique solution ${M('a','a')} dans ${M(']1,2[',']1, 2[')}.`])
+    +`<p>On a trouvé avant : ${f_} est continue sur ${M('[1,+\\infty[','[1, +∞[')}, dérivable sur ${M(']1,+\\infty[',']1, +∞[')}, et ${M("-\\dfrac12\\le f'(x)\\le0",'−1/2 ≤ f′(x) ≤ 0')} sur ${M(']1,+\\infty[',']1, +∞[')}. Rappel : ln 2 ≈ 0,69.</p>`,
+  redige:{sur:0.5,p:{c1:1,l1:1,p1:1},consigne:'Prends une feuille. Rédige l’existence et l’unicité, comme au bac. Ensuite, on compare.',
+    indices:['Ramène l’équation à la forme « une fonction égale 0 ».',`Pour la fonction que tu as posée : sa continuité, le signe de sa dérivée, puis ses valeurs en 1 et en 2.`],
+    lignes:[
+      {t:`J’ai posé ${M('h(x)=f(x)-x+1','h(x) = f(x) − x + 1')} et dit que ${I('h')} est continue sur [1, 2].`,p:0.125},
+      {t:`J’ai justifié la stricte monotonie : ${M("h'(x)=f'(x)-1\\le-1<0",'h′(x) = f′(x) − 1 ≤ −1 < 0')} sur ]1, 2[, donc ${I('h')} est strictement décroissante sur [1, 2].`,p:0.125},
+      {t:`J’ai calculé les bornes : ${nwt(`${I('h')}(1) = 1/2 &gt; 0`)} et ${nwt(`${I('h')}(2) = (ln 2)/3 − 1 &lt; 0`)}.`,p:0.125},
+      {t:`J’ai conclu avec le théorème des valeurs intermédiaires et la stricte monotonie : une unique solution ${I('a')}, dans ]1, 2[ car ${I('h')}(1) et ${I('h')}(2) ne sont pas nuls.`,p:0.125}],
+    note:`Autre écriture juste : ${f_} décroissante et ${x_} ↦ −${x_} + 1 strictement décroissante, donc leur somme ${I('h')} l’est aussi. Poser ${x_} − 1 − ${f_}(${x_}) est juste aussi : tous les signes sont alors inversés. Le sujet compte 0,5 point pour cette question. Le partage ligne par ligne est le nôtre.`}},
 
 /* ===== 9. SM : la dichotomie ===== */
 {cle:'dicho-moitie',beat:9,scene:'courbe',set:Z('p3',{p1:1,p2:1,p3:1,n:1}),d:1,sujet:'couper en deux et garder la moitié où le signe change',

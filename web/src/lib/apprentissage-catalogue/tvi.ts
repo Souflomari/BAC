@@ -33,7 +33,7 @@ export const TVI: CatalogueLecon = {
   lecon: "tvi",
   matiere: "maths",
   signature:
-    "sentier-pari,sentier-curseur,sav-test,saut,continue-nom,boite,entre,bolzano,tvi-nom,strict,unique-tab,image-dec,image-bosse,image-ouvert,image-sol,rappel,auxiliaire,signe,encadrer,retour-sentier,retour-combien,bac,bac-calc,bac-2,bac-2-mono,bac-2-fin,dicho-moitie,dicho-curseur,dicho-etapes,q1,q2,q3,fin",
+    "sentier-pari,sentier-curseur,sav-test,saut,continue-nom,boite,entre,bolzano,tvi-nom,strict,unique-tab,image-dec,image-bosse,image-ouvert,image-sol,rappel,auxiliaire,signe,encadrer,retour-sentier,retour-combien,bac,bac-calc,bac-2,bac-2-mono,bac-2-fin,bac-redige,dicho-moitie,dicho-curseur,dicho-etapes,q1,q2,q3,fin",
   questions: {
     "sentier-pari": { capacites: [], juste: null, options: [{ t: "existe, quel que soit son rythme", e: "aucune" }, { t: "existe seulement s’il marche au", e: "aucune" }, { t: "n’existe que par chance", e: "aucune" }] },
     "sav-test": { capacites: LIM, juste: 0, options: [{ t: "continue au point 1 : à gauche,", e: "aucune" }, { t: "pas continue au point 1 : la for", e: "limites.continuite-refusee" }, { t: "continue à droite seulement : 3x", e: "limites.laterales-oubliees" }] },

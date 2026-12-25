@@ -121,6 +121,12 @@ const LIST = {
     asys: [{ v: 0, lab: "*x* = 0", vis: "asy" }],
     fleches: [FLE(6, T.F23(8) - 1.5, 9.4, T.F23(8) - 1.5, "direction : l’axe des abscisses", { vis: "fl", lx: 0, ly: 30, ancre: "end", fin: true })],
   },
+  bac19: {
+    tis: { q2d: ["Bac 2019, session normale", "Problème, première partie, question 2-d"] },
+    fen: () => FEN(0, 60, 0, 66), xl: "*x*", yl: "*y*",
+    courbes: [COURBE(T.F19, { dom: [1e-3, Infinity] })],
+    droites: [{ m: 1, b: 0, lab: "(Δ) : *y* = *x*", lx: 56, dy: 110 }],
+  },
   log2: {
     tis: { t: ["Le logarithme décimal", "log *x* = ln *x* / ln 10"] },
     fen: () => FEN(-0.5, 15, -1.5, 3.2), xl: "*x*", yl: "*y*",

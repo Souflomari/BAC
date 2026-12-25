@@ -93,6 +93,7 @@ export function monterPilote(root) {
     const ADMIS = (t, r) => `<details class="rc-admis"><summary>Admis ici${r ? ` : ${r}` : ""}</summary><p>${t}</p></details>`;
     const SAUT = `<button type="button" class="ctl-btn alt saut" data-aller="q1">Passer à la suite →</button>`;
     const VIRG = `<p class="rc-note">Les sujets écrivent la virgule dans les coordonnées et les intervalles.</p>`;
+    const nwt = (s) => `<span style="white-space:nowrap">${s}</span>`;
     const lim = (a, b) => `\\lim_{${a}}${b}`;
     const OIJ = M("(O,\\vec{i}\\,,\\vec{j})", "(O, i, j)");
     const OIJ2 = M("(O, \\vec{i}, \\vec{j})", "(O, i, j)");
@@ -392,6 +393,28 @@ export function monterPilote(root) {
           ]),
           reveal: [{ p: { rf: 1 }, d: 1400 }, { p: { pa2: 1, tn2: 1 }, d: 800 }],
           apres: { html: `Ligne 3 : la courbe de g⁻¹ part de (${ent(T.B21.g1)}, ${ent(T.B21.a)}) avec une tangente verticale. Barème imprimé du sujet : 7-b 0,75.` },
+        },
+      },
+
+      {
+        cle: "bac-redige", beat: 6, scene: "reflet", set: Z("bac22"), d: 1,
+        text: ["Une question neuve, à rédiger seul : Sciences expérimentales, 2022, session normale, problème."],
+        html: () => ENONCE([
+          `On considère la fonction numérique ${M("f", "f")} définie sur ${M("\\mathbb{R}", "ℝ")} par ${M("f(x)=x\\left(e^{\\frac{x}{2}}-1\\right)^2", "f(x) = x(e^{x/2} − 1)²")}`,
+          `7. a) (0,5) Montrer que la fonction ${M("f", "f")} admet une fonction réciproque ${M("f^{-1}", "f⁻¹")} définie sur ${M("\\mathbb{R}", "ℝ")}`,
+          `b) (0,25) Calculer ${M("\\left(f^{-1}\\right)'(\\ln 4)", "(f⁻¹)′(ln 4)")}`,
+        ]) + `<p>On a trouvé avant : ${M("\\lim_{-\\infty}f=-\\infty", "lim_{−∞} f = −∞")}, ${M("\\lim_{+\\infty}f=+\\infty", "lim_{+∞} f = +∞")}, ${M("f(\\ln 4)=\\ln 4", "f(ln 4) = ln 4")} et ${M("f'(x)=\\left(e^{\\frac{x}{2}}-1\\right)^2+x\\,e^{\\frac{x}{2}}\\left(e^{\\frac{x}{2}}-1\\right)", "f′(x) = (e^{x/2} − 1)² + x e^{x/2}(e^{x/2} − 1)")}, avec ${M("f'(x)\\ge0", "f′(x) ≥ 0")} sur ℝ. Rappel : ${M("e^{\\frac{\\ln 4}{2}}=2", "e^{ln 4/2} = 2")}.</p>`,
+        redige: {
+          sur: 0.75, p: { cb: 1, rf: 1, diag: 1, pa: 1 },
+          consigne: "Prends une feuille. Rédige les deux questions, comme au bac. Ensuite, on compare.",
+          indices: ["Question a : deux propriétés de <i>f</i> donnent la réciproque, puis les limites donnent l’intervalle où elle est définie.", `Question b : cherche d’abord ${FI}(ln 4), puis dérive ${f_} en ce point.`],
+          lignes: [
+            { t: `J’ai écrit que ${f_} est continue sur ℝ, car dérivable, et strictement croissante, car ${f_}′ ≥ 0 et ne s’annule qu’en 0.`, p: 0.25 },
+            { t: `J’ai calculé l’image, l’intervalle où ${FI} est définie : ${M("f(\\mathbb{R})=\\left]\\lim_{-\\infty}f,\\ \\lim_{+\\infty}f\\right[=\\mathbb{R}.", "f(ℝ) = ]lim_{−∞} f, lim_{+∞} f[ = ℝ.")}`, p: 0.25 },
+            { t: `J’ai écrit ${FI}(ln 4) = ln 4, car ${f_}(ln 4) = ln 4, puis ${nwt(`${f_}′(ln 4) = (2 − 1)² + ln 4 × 2 × (2 − 1)`)} ${nwt("= 1 + 2 ln 4 ≠ 0")}.`, p: 0.125 },
+            { t: `J’ai conclu : ${nwt(`(${FI})′(ln 4) = 1/${f_}′(ln 4)`)} ${nwt("= 1/(1 + 2 ln 4)")}.`, p: 0.125 },
+          ],
+          note: "Avec ln 4 = 2 ln 2, le résultat s’écrit aussi 1/(1 + 4 ln 2). Le sujet compte 0,5 point pour a et 0,25 point pour b. Le partage ligne par ligne est le nôtre.",
         },
       },
 

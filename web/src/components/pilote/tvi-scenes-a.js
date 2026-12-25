@@ -246,6 +246,15 @@ const LIST = {
     draw() { return { courbes: [C(T.fH, "c1", { dom: [-1, 0] })], pts: [P(T.Z_H, 0, "p1", { drop: "x" })], tx: [] }; } },
   bac24: { titre: "Bac 2024, session normale", sous: "Problème, partie II, question 3-c", xl: "*x*", yl: "*y*",
     draw() { return { courbes: [C(T.fB24, "c1", { dom: [-1, 0] })], pts: [P(T.Z_B24, 0, "p1", { drop: "x" })], tx: [] }; } },
+  sm24: { titre: "Bac 2024, filière SM", sous: "Session normale, exercice 1, question 7", xl: "*x*", yl: "*y*",
+    draw() {
+      return {
+        courbes: [C(T.fSM24, "c1", { dom: [1, 2] })],
+        lines: [LN({ a: 1, b: -1 }, "l1", { cls: "k-a", w: 2.5 })],
+        pts: [P(T.Z_SM24, T.fSM24(T.Z_SM24), "p1", { drop: "x", lab: "*a*", lv: "p1", dx: 0, dy: -18, anc: "middle" })],
+        tx: [TX("*y* = *f*(*x*)", "l1", { at: [1.75, T.fSM24(1.75)], dx: 0, dy: 62, anc: "start" }), TX("*y* = *x* − 1", "l1", { at: [1.85, 0.85], dx: -14, dy: -8, anc: "end" })],
+      };
+    } },
 };
 function Z_OUV_X() { return T.Z_OUV; }
 LIST.ouv2 = { ...LIST.ouv, titre: "Une équation", sous: "*f*(*x*) = 0 sur ]0 ; +∞[" };

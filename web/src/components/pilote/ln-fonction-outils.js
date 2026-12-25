@@ -132,6 +132,7 @@ export const dF_ET = (x) => (1 - LN(x)) / (x * x);
 export const F21 = (x) => (x > 0 ? 2 * x * LN(x) - 2 * x : 0);   // SExp 2021 N : f(0) = 0, f(x) = 2x ln x − 2x
 export const F21_MIN = { x: 1, y: F21(1) };                        // (1 ; −2)
 export const F21_E = F21(Math.E);                                  // 0
+export const F19 = (x) => x + 0.5 - LN(x) + 0.5 * LN(x) ** 2;     // SExp 2019 N
 export const F23 = (x) => 2 - 2 / x + (1 - LN(x)) ** 2;           // SExp 2023 N
 export const B23 = { t: 0.04, tln: Math.sqrt(0.04) * LN(Math.sqrt(0.04)) };
 
