@@ -7,7 +7,7 @@
  "arithmetique-bezout": {
   "partie": "01 — L’astuce du 19",
   "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Par quoi remplacer le double ?</p></div>"
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Combien de fois <span class=\"nw\">faut-il</span> ajouter le chiffre barré ?</p></div>"
  },
  "biometrie": {
   "partie": "01 — L’énigme",

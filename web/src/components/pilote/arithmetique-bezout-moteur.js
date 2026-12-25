@@ -184,7 +184,7 @@ const STEPS = [
 
 /* ===== 5. défaire une multiplication ===== */
 { cle: "inverse", beat: 5, scene: "lignes", d: 1, set: { ...L0, L: ["5 × 7 − 2 × 17 = 1", "!5 × 7 ≡ 1 [17]"], n: 1, ti: "Se débarrasser du 7", su: "7*x* ≡ 4 [17]" }, ctl: "calc",
-  text: ["On veut résoudre 7*x* ≡ 4 [17]. On ne divise pas par 7 : on cherche un entier *u* avec 7*u* ≡ 1 [17].", "Euclide donne 17 = 7 × 2 + 3, puis 7 = 3 × 2 + 1. On remonte : 5 × 7 − 2 × 17 = 1.", { t: "Que vaut *u*, entre 0 et 16 ?", fort: true }] },
+  text: ["On veut résoudre 7*x* ≡ 4 [17]. On ne divise pas par 7 : on cherche *u* avec 7*u* ≡ 1 [17].", "Euclide : 17 = 7 × 2 + 3, 7 = 3 × 2 + 1. On remonte : 5 × 7 − 2 × 17 = 1.", { t: "Que vaut l’entier *u*, entre 0 et 16 ?", fort: true }] },
 { cle: "existe", beat: 5, scene: "lignes", d: 1, sujet: "quand un inverse existe", set: { ...L0, L: ["21 = 3 × 7", "!10 × 19 = 190 = 21 × 9 + 1"], n: 1, ti: "Modulo 21", su: "" },
   text: ["Modulo 17, le nombre 7 a un [[inverse-modulo|inverse]].", { t: "Et modulo 21, lequel de ces nombres a un inverse ?", fort: true }],
   pari: { reveal: [{ p: { n: 2 }, d: 800 }], apres: { tex: [["\\exists u,\\ au\\equiv 1\\ [n]\\iff a\\wedge n=1", "a a un inverse modulo n équivaut à a ∧ n = 1"]], html: "C’est Bézout : *au* ≡ 1 [*n*] veut dire *au* + *nv* = 1, pour un certain entier *v*. Dans ce cas seulement, on peut simplifier une congruence par *a*." }, ...VF([

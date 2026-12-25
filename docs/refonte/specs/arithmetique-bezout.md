@@ -84,7 +84,7 @@ P = pari ; Q = question à choix, second essai après l'indice ; S = l'élève s
 ✓ la bonne ; C1 à C14 : §5. Les textes complets sont dans `arithmetique-bezout-moteur.js`.
 
 ### Partie 0. L'énigme
-**1. `tour`, P**, `tranche: 'bac-u'`. 1387 → 152 → 19 ; 1386 → 150 → 15. « Barre le dernier chiffre, ajoute son double, recommence. » « 1387 mène à 19 : c'est un multiple de 19. » « On veut la même astuce pour 23. Par quoi remplacer le double ? »
+**1. `tour`, P**, `tranche: 'bac-u'`. 1387 → 152 → 19 ; 1386 → 150 → 15. « Barre le dernier chiffre, ajoute son double, recommence. » « 1387 mène à 19 : c'est un multiple de 19. » « On veut la même astuce pour 23. Combien de fois faut-il ajouter le chiffre barré ? »
 « Par rien : on garde le double » (46 → 16) ; « Par un autre nombre, toujours le même » (`vrai`) ; « Par un nombre qui change à chaque fois ».
 
 ### Partie 1. Ce qu'il faut savoir
@@ -107,8 +107,8 @@ P = pari ; Q = question à choix, second essai après l'indice ; S = l'élève s
 **14. `base-critere`, Q.** Reste de $\overline{1243}_{(5)}$ par 4, avec 5 ≡ 1 [4]. ✓ 2 ; ✗ 3 (dernier chiffre) ; ✗ 0 (somme alternée) (C6). Après : 9 en base 10.
 
 ### Partie 4. Euclide et Bézout
-**15. `pas`, P puis M.** Sauts de 10 et de 6 : la plus petite case positive ? 1 ; 2 (`vrai`) ; 4. Puis l'élève amène le pion en 2.
-**16. `euclide-pourquoi`, Q.** 24 = 84 − 2 × 30, d divise 84 et 30 : d divise aussi ? ✓ 24 ; ✗ 28 ; ✗ 20. Après : les deux paires ont les mêmes diviseurs communs.
+**15. `pas`, P puis M.** Sauts de 10 et de 6 : la première case, à droite de 0 ? 1 ; 2 (`vrai`) ; 4. Puis l'élève amène le pion en 2.
+**16. `euclide-pourquoi`, Q.** 24 = 84 − 2 × 30, d divise 84 et 30 : d divise aussi ? ✓ 24 ; ✗ 28 ; ✗ 2. La scène montre 84 = 30 × 2 + r : écrire 24 donnerait la réponse. Après : les deux paires ont les mêmes diviseurs communs.
 **17. `euclide`, S.** 126 ∧ 45 = 9. Erreurs : 0, 36 (C7), 3.
 **18. `remonter`, Q.** 6 = 30 − 24 et 24 = 84 − 2 × 30. ✓ 6 = 3 × 30 − 1 × 84 ; ✗ signes échangés ; ✗ moins oublié (C7). Après : pourquoi c'est toujours possible, puis l'énoncé.
 **19. `remonter-long`, Q.** 50 et 18, trois divisions. Après 2 = 14 − 3 × 4 : ✓ 2 = 4 × 14 − 3 × 18 ; ✗ 2 = −2 × 14 − 3 × 18 ; ✗ 2 = 1 × 14 − 3 × 18 (C7).
@@ -146,7 +146,7 @@ Tag : « Sciences mathématiques, 2024 rattrapage ». Énoncé mot pour mot, san
 **42. `bac-geste`, Q** (question 1). ✓ 23 = 10 × 2 + 3 ; ✗ 23 = 10 × 3 − 7 ; ✗ 10 = 23 × 0 + 10.
 **43. `bac-u`, S.** u = 7. Erreurs : 16, 3, 20 (C7, C9). Retour : le nombre de l'astuce pour 23.
 **44. `bac-congruence`, Q** (2 a). 10(q + 7r) = 10q + 70r : ✓ 70 ≡ 1 ; ✗ 70 ≡ 0 ; ✗ 70 ≡ 7 [23].
-**45. `bac-equivalence`, Q** (2 b). La première ligne du sens réciproque, le sens direct écrit : ✓ 23 divise q + 7r ; ✗ 23 divise m ; ✗ 23 divise 10.
+**45. `bac-equivalence`, Q** (2 b). La première ligne du sens réciproque, le sens direct écrit : ✓ la conclusion du premier sens ; ✗ son hypothèse ; ✗ les deux à la fois (les phrases elles-mêmes se liraient sur la copie).
 **46. `bac-systeme`, Q** (3 a). 10q ≡ −1 [23] : ✓ q ≡ −7 ; ✗ q ≡ −11 ; ✗ q ≡ 7. Après : l'autre voie, celle du sujet (x − 1 = 10q + 1 et la question 2 b).
 **47. `bac-petit`, S** (3 b). Le plus petit x : 162. Erreurs : 16 (q), 160, −68.
 **48. `bac-solutions`, Q.** ✓ {162 + 230t / t ∈ ℕ} ; ✗ 23t ; ✗ t ∈ ℤ. Réciproque pour tout t.
@@ -229,3 +229,5 @@ Niveaux 1, 2, 3 : les trois niveaux d'habileté du cadre SM (40 %, 40 %, 20 %).
 - **Retiré** : `dernier-chiffre` (vide) ; `deux-diviseurs` passe à la leçon 2, qui s'en sert ; le chiffre manquant de G3, que la leçon ne montre pas.
 - **Non suivi** : 2021 N, partie I, n'est pas la question à rédiger : 2012 N demande en toutes lettres « les étapes de la résolution », avec un PGCD différent de 1 ;
   2019 N, 1 a) n'est pas menée ici, elle a besoin de « premier et ne divise pas », qui est à la leçon 2 ; comparer en base b reste une phrase et un exercice.
+- **Après la relecture de la leçon écrite** : la raison « d'après 2 a) » et la ligne générale en k paraissent dans la copie de 2024 ; l'autre sens d'Euclide est dit ; la correction des exercices écrit la remontée et les retenues ligne par ligne.
+  Laissés : `pourquoi-deux` fait saisir 2, que l'élève connaît (c'est la raison qui est neuve) ; ℤ/6ℤ est nommé sans parler de classes.
