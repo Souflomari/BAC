@@ -116,7 +116,7 @@ function exposants(t){
     if(dy!=null)x.setAttribute('dy',(dy*m/fs0/taille).toFixed(3)+'em');
     if(dx!=null)x.setAttribute('dx',(dx/fs0/taille).toFixed(3)+'em');});
 }
-function planchert(t,k){remonter(t,k);exposants(t);}
+function planchert(t,k){remonter(t,k);exposants(t);tenir(t,k);}
 function remonter(t,k){
   const cur=t.style.getPropertyValue('font-size'),mien=t.__mien!=null&&cur===t.__mien&&t.style.getPropertyPriority('font-size')==='important';
   if(!PETIT.matches||!(k>0)){if(mien){t.style.removeProperty('font-size');if(t.__orig)t.style.fontSize=t.__orig;t.__mien=null;t.__orig=null;}if(t.__push){t.style.transform='';t.__push=0;}return;}
@@ -141,6 +141,24 @@ function boite(t){
   const C=L.filter(x=>x.textContent.trim()&&!x.style.fontSize).map(x=>x.getBoundingClientRect());if(!C.length)return r;
   const top=Math.min(...C.map(c=>c.top)),bottom=Math.max(...C.map(c=>c.bottom));
   return {left:r.left,right:r.right,width:r.width,top,bottom,height:bottom-top};
+}
+// `ranger` attend que la scène soit posée : pendant une longue animation (le bilan final, ligne après ligne), une ligne
+// trop large restait coupée plusieurs secondes. Elle prend tout de suite la taille où elle tient, par les mêmes pas de
+// 1,2 px : quand `ranger` passe, elle ne saute pas. Une fois par texte et par échelle, et de nouveau quand la police
+// arrive : celle de secours est plus étroite.
+let police=0;const surPolice=()=>{police++;if(curScene)curScene.g.querySelectorAll('text').forEach(planTexte);};
+function tenir(t,k){
+  if(!PETIT.matches||!(k>0)||!curScene||!curScene.g.contains(t))return;
+  const cle=`${police}|${k}|${t.textContent}`;if(t.__tenu===cle)return;
+  const c=svg.parentElement.getBoundingClientRect(),b=t.getBoundingClientRect();if(b.width<=1)return;t.__tenu=cle;
+  // une ligne qui entre en glissant depuis la gauche est mesurée à sa place d'arrivée
+  const g=/^translate\(-([\d.]+)/.exec(t.parentElement.getAttribute('transform')||''),dx=g&&+g[1]<=20?+g[1]*k:0;
+  const l=b.left+dx-c.left-2,r=c.right-2-b.right-dx;if(l>=0&&r>=0)return;
+  const an=getComputedStyle(t).textAnchor,place=an==='middle'?b.width+2*Math.min(l,r):an==='end'?b.width+l:b.width+r;
+  const fs=parseFloat(getComputedStyle(t).fontSize),mien=t.__mien!=null,bas=mien?t.__fs0:LISIBLE/k;if(fs<=bas+.5/k)return;
+  const pas=Math.ceil(fs*(1-Math.max(place,0)/b.width)*k/1.2-1e-6)*1.2/k,v=Math.max(bas,fs-pas);
+  if(!mien){t.__orig=t.style.fontSize;t.__fs0=bas;t.__k=k;}
+  t.style.setProperty('font-size',v.toFixed(1)+'px','important');t.__mien=t.style.getPropertyValue('font-size');t.__fsu=v;
 }
 // Une longue pile (un bilan de quatorze lignes) ne se range pas en poussant : les dernières lignes sortiraient du cadre et les
 // numéros ne seraient plus en face de leur ligne. On repart alors d'une taille un peu plus petite pour toute la scène.
@@ -334,7 +352,7 @@ function go(i){
   if(L.quitter)L.quitter();
   enScene=null;
   let fresh=false;
-  if(curScene!==sc){if(curScene){curScene.g.style.opacity=0;curScene.g.setAttribute('class','scene sort');}cadrer(st,sc,true);sc.p={...st.base};sc.render();sc.g.style.opacity=1;sc.g.setAttribute('class','scene on');curScene=sc;fresh=true;}else cadrer(st,sc,false);
+  if(curScene!==sc){if(curScene){curScene.g.style.opacity=0;curScene.g.setAttribute('class','scene sort');}cadrer(st,sc,true);sc.p={...st.base};sc.render();sc.g.style.opacity=1;sc.g.setAttribute('class','scene on');curScene=sc;fresh=true;sc.g.querySelectorAll('text').forEach(planTexte);}else cadrer(st,sc,false);
   if(i!==cur)journal({type:'lecon_etape',notion:NOM,cle:st.k,index:i+1,total:STEPS.length,...(i===STEPS.length-1?{a_reprendre:aReprendre()}:{})});
   cur=i;loin=Math.max(loin,i);tVue=performance.now();renderPanel(st);updateChrome(st);
   animate(sc,st,my,fresh);speak(st);
@@ -446,7 +464,7 @@ let suiteRaf=0;
 const planSuite=()=>{if(suiteRaf)return;suiteRaf=requestAnimationFrame(()=>{suiteRaf=0;majSuite();});};
 window.addEventListener('scroll',planSuite,{passive:true});window.addEventListener('resize',planSuite);window.addEventListener('resize',()=>ajusteMath(root));window.addEventListener('resize',surTaille);
 // les largeurs changent quand les polices de KaTeX arrivent
-if(document.fonts){document.fonts.ready.then(()=>ajusteMath(root));if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>ajusteMath(root));}
+if(document.fonts){document.fonts.ready.then(()=>ajusteMath(root));if(document.fonts.addEventListener){document.fonts.addEventListener('loadingdone',surPolice);document.fonts.addEventListener('loadingdone',()=>ajusteMath(root));}}
 $('#script').addEventListener('scroll',planSuite,{passive:true});
 const obsSuite=typeof ResizeObserver!=='undefined'?new ResizeObserver(planSuite):null;
 if(obsSuite){obsSuite.observe($('#body'));obsSuite.observe($('#script'));}
@@ -704,6 +722,7 @@ window.addEventListener('hashchange',surAncre);
 {const r=reprise(),i=ancre();go(i>=0?i:r);}
 return function demonter(){
   run++;enScene=null;cancelAnimationFrame(rafC);window.removeEventListener('keydown',surTouche);root.removeEventListener('pointerdown',auDoigt,true);window.removeEventListener('keydown',auClavier,true);window.removeEventListener('hashchange',surAncre);root.removeEventListener('click',surClic);
+  if(document.fonts&&document.fonts.removeEventListener)document.fonts.removeEventListener('loadingdone',surPolice);
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
   window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);window.removeEventListener('resize',surTaille);window.removeEventListener('resize',rangerBarre);if(obsBarre)obsBarre.disconnect();if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
   $('.stage-wrap').removeEventListener('transitionend',surFigure);['touchmove','wheel'].forEach(n=>root.removeEventListener(n,surMain));

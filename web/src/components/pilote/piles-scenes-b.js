@@ -105,11 +105,11 @@ export function scenesB(ctx, O) {
       titre(g, "Ce que tu as compris", "");
       const I = [
         ["Électrons dans le fil, ions dans le pont.", "Sans pont salin, pas de courant."],
-        ["*Q*_{r,i} < *K* : la réaction donne le sens des électrons.", "Le courant *I* va en sens inverse."],
-        ["Oxydation à la borne −, réduction à la borne +.", "C’est la réaction qui décide, pas le métal."],
+        ["*Q*_{r,i} < *K* donne le sens des électrons.", "Le courant *I* va en sens inverse."],
+        ["Borne − : oxydation. Borne + : réduction.", "C’est la réaction qui décide, pas le métal."],
         ["Une seule mesure suffit pour tout retrouver.", "Un signe, une masse, un sens : le reste suit."],
-        ["Autant d’électrons cédés que captés.", "Double flèche aux électrodes, flèche simple au bilan."],
-        ["*Q* = *I*·Δ*t* = *n*(e^{−})·*F*", "Des électrons aux moles, des moles à la masse."],
+        ["Autant d’électrons cédés que captés.", "⇄ aux électrodes, → au bilan."],
+        ["*Q* = *I*·Δ*t* = *n*(e^{−})·*F*", "Des électrons aux moles, puis à la masse."],
         ["La pile s’use : *Q*_{r} monte vers *K*.", "Le premier réactif épuisé fixe la durée."],
       ];
       this.items = I.map((l, i) => {
