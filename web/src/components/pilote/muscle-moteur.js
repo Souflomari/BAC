@@ -651,16 +651,16 @@ const CTL = {
       const poser = () => { Object.assign(st.base, etat()); Object.assign(st.pre, etat()); };
       const phrase = (d) => { fb.innerHTML = ty(DIT[d] + (d === "cycle" && crans(S.m) >= BUT_CRANS ? " <b>Trois crans.</b> Regarde-la : elle est encore accrochée." : "")); };
       // le Ca²⁺ ne s'apporte qu'une fois ; le foyer passe à l'ATP s'il était là
-      const bca = $('[data-q="ca"]'), batp = $('[data-q="atp"]');
-      const sync = () => { const ici = document.activeElement; bca.disabled = !!S.m.ca; batp.disabled = crans(S.m) >= BUT_CRANS; if (ici === bca && bca.disabled && !batp.disabled) batp.focus({ preventScroll: true }); };
+      const bca = $('[data-q="ca"]');
+      const sync = () => { const ici = document.activeElement === bca; bca.disabled = !!S.m.ca; if (ici && bca.disabled) $('[data-q="atp"]').focus({ preventScroll: true }); };
       poser(); Object.assign(sc.p, etat()); sc.render(); sync(); if (S.m.ca) phrase(S.m.n ? "cycle" : "accroche");
       root.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", async () => {
-        if (occ) return; const r = apporter(S.m, b.dataset.q);
+        if (occ) return; if (crans(S.m) >= BUT_CRANS) { fb.innerHTML = ty("Trois crans : c’est fait. La tête attend, accrochée."); return; } const r = apporter(S.m, b.dataset.q);
         if (!r.fait) { phrase(r.dit); return; }
         occ = true; fb.textContent = ""; prendre(sc, []); const n0 = S.m.n; S.m = r.m; poser(); ctx.memoriser();
         const film = r.fait === "accroche" ? [[{ ca: 1 }, 1300], [{ k: 1 }, 700], [{ k: 2 }, 1100]] : [[{ arr: 1 }, 700], [{ k: 3 }, 800], [{ k: 4 }, 800], null, [{ k: 1 }, 600], [{ k: 2 }, 1000]];
         for (const f of film) { if (mort) return; if (!f) { Object.assign(sc.p, { k: 0, arr: 0, n: n0 + 1 }); sc.render(); } else await ctx.tween(sc, f[0], f[1]); }
-        if (mort) return; Object.assign(sc.p, etat()); sc.render(); occ = false; const ici = document.activeElement === batp; sync(); phrase(r.dit); ctx.majNav(); if (ici && batp.disabled) suivant(); if (crans(S.m) >= BUT_CRANS) ctx.voir(fb);
+        if (mort) return; Object.assign(sc.p, etat()); sc.render(); occ = false; sync(); phrase(r.dit); ctx.majNav(); if (crans(S.m) >= BUT_CRANS) ctx.voir(fb);
       }));
       geste = { stop() { mort = true; } };
     },
