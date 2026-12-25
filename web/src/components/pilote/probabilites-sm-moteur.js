@@ -60,7 +60,7 @@ const FL = { ...C0, L: "Li", vue: "esc", t: 9, pts: 1, lq: [1, 2, 3], ti: "La fo
 const P0 = { de: POSE, vers: POSE, m: 1, bl: 0, cases: [], dans: [], co: 0, hk: -1, kk: 0, gr: "ordre", six: 0, l: [], n: 0, su: "" };
 const T0 = { R: [], wo: 0, hl: [], f: [], n: 0, k: "", ko: 0, su: "" };
 const U0 = { s: [], so: 0, l: [], n: 0, res: 1, su: "" };
-const RN = { ...P0, j: "n", cases: ["1", "2", "3", "4", "5", "…", "*n*"], ti: "Les *n* places, dans l’ordre des tirages" };
+const RN = { ...P0, j: "n", cases: ["1", "2", "3", "4", "5", "…", "*n*"], hk: 4, ti: "Les *n* places, dans l’ordre des tirages" };
 const RK = { ...RN, cases: ["1", "2", "3", "…", "*k*", "…", "*n*"], hk: 4 };
 const cite = (...L) => `<blockquote class="ps-cite">${L.map((x) => `<p>${x}</p>`).join("")}</blockquote>`;
 const enonce = (...t) => ty(`<p class="ps-src">Le sujet :</p>${cite(...t)}`);
@@ -101,16 +101,16 @@ const CALC = {
     sinon: "Une des trois places est la cinquième. Où sont les deux autres ?" },
   "bac-carres": { nom: M("E(X^2)", "E(X²)"), ex: "35/12", val: 104 / 66, p: { wo: 1, k: "(55 + 40 + 9)/66 = 104/66 = 52/33", ko: 1 },
     bon: "1² × 55/66 + 2² × 10/66 + 3² × 1/66 = 104/66 = 52/33.",
-    pieges: [[78 / 66, "C’est E(X). Les valeurs ne sont pas au carré."], [169 / 121, "C’est le carré de E(X). On veut la moyenne des carrés."], [14 * 78 / 66, "Les carrés se multiplient chacun par leur probabilité, puis on ajoute."], [104, "Il manque le dénominateur."], [3126 / 4356, "Tu as mis les probabilités au carré. Ce sont les valeurs que l’on met au carré."], [14 / 3, "C’est la moyenne de 1, 4 et 9, sans leurs probabilités."]],
+    pieges: [[78 / 66, "C’est E(X). Les valeurs ne sont pas au carré."], [169 / 121, "C’est le carré de E(X). On veut la moyenne des carrés."], [14 * 78 / 66, "Les carrés se multiplient chacun par leur probabilité, puis on ajoute."], [104, "Il manque le dénominateur."], [3228 / 4356, "Tu as mis les probabilités au carré. Ce sont les valeurs que l’on met au carré."], [3126 / 4356, "Tu as ajouté les carrés des probabilités. Ce sont les valeurs que l’on met au carré."], [14 / 3, "C’est la moyenne de 1, 4 et 9, sans leurs probabilités."]],
     sinon: "Ajoute une ligne au tableau : les carrés des valeurs. Multiplie chacun par sa probabilité." },
-  "bac-f": { nom: "Hauteur sur [2 ; 3[", ex: "7/12", val: 65 / 66, p: { x: 4, t: 4 },
+  "bac-f": { nom: "Hauteur sur [2 ; 3[", ex: "7/12", val: 65 / 66, p: { x: 4, t: 4, su: "La dernière marche, 1/66, se voit à peine" },
     bon: "55/66 + 10/66 = 65/66 : les colonnes de 1 et de 2 sont dépassées.",
     pieges: [[1, "1, c’est la hauteur à partir de 3. En 2, une colonne manque encore."], [10 / 66, "C’est la marche en 2. À quelle hauteur arrive-t-on ?"], [1 / 66, "C’est ce qui reste à monter."], [55 / 66, "C’est la hauteur du palier d’avant, sur [1 ; 2[."]],
     sinon: "Ajoute toutes les colonnes que l’on a dépassées quand x est entre 2 et 3.",
     apres: () => `${D(...morceaux([["0", "x<1"], ["\\tfrac{55}{66}", "1\\le x<2"], ["\\tfrac{65}{66}", "2\\le x<3"], ["1", "x\\ge 3"]]))}<p>Compare avec ta feuille, ligne par ligne.</p>` },
   "freq-moitie": { nom: "Probabilité", ex: "35/128", val: 63 / 256, p: { k: "252/1024 = 63/256", ko: 1 },
     bon: `X = 1/2, c’est 5 « pile » sur 10 : ${M(`\\tfrac{${C(10, 5)}}{2^{10}}=\\tfrac{252}{1024}=\\tfrac{63}{256}`, "C(10,5)/2¹⁰ = 252/1024 = 63/256")}.`,
-    pieges: [[1 / 2, "1/2, c’est la valeur de X. On demande sa probabilité."], [1 / 1024, "C’est un seul chemin. Les cinq « pile » peuvent tomber à d’autres rangs."], [1 / 32, "Tu as oublié les cinq « face », ou les rangs des « pile »."], [252, "252, c’est le nombre de chemins. Divise par le nombre total de chemins."], [252 / 32, "Une probabilité ne dépasse pas 1. Il y a dix lancers, pas cinq."], [1 / 11, "Les onze valeurs de X n’ont pas la même chance."], [0.25, "C’est un arrondi. Écris la fraction exacte.", 1]],
+    pieges: [[1 / 2, "1/2, c’est la valeur de X. On demande sa probabilité."], [1 / 1024, "C’est un seul chemin. Les cinq « pile » peuvent tomber à d’autres rangs."], [1 / 32, "Tu as oublié deux choses : les cinq « face », et les rangs des « pile »."], [252, "252, c’est le nombre de chemins. Divise par le nombre total de chemins."], [252 / 32, "Une probabilité ne dépasse pas 1. Il y a dix lancers, pas cinq."], [1 / 11, "Les onze valeurs de X n’ont pas la même chance."], [0.25, "C’est un arrondi. Écris la fraction exacte.", 1]],
     sinon: "Traduis en nombre de « pile », puis utilise la loi binomiale. Combien de chemins, sur combien ?" },
   "freq-neuf": { nom: "Probabilité", ex: "35/128", val: 11 / 1024, p: { k: "(10 + 1)/1024 = 11/1024", ko: 1 },
     bon: "9 ou 10 « pile » : 10 chemins, plus 1, sur 1024.",
@@ -147,14 +147,14 @@ const STEPS = [
 
 /* ===== 2. jusqu'à x ===== */
 { cle: "au-plus", beat: 2, scene: "courbe", set: { ...CX, x: 0, t: 0, cur: 1 },
-  text: ["On avance de gauche à droite. On ramasse chaque colonne que l’on atteint.", "Le total s’écrit en bas. En 0, il vaut 1/10.", { t: "On va de 0 à 1. Que fait le total ?", fort: true }],
+  text: ["On avance de gauche à droite. On ramasse chaque colonne que l’on atteint.", "Le total se lit en bas : c’est la hauteur du point. En 0, il vaut 1/10.", { t: "On va de 0 à 1. Que fait le total ?", fort: true }],
   pari: { apresScene: true, reveal: [{ p: { x: 1, t: 1 }, d: 3200 }], apres: { html: "Entre 0 et 1, il n’y a aucune colonne : rien ne s’ajoute. En 1, toute la colonne arrive d’un coup." }, ...BET([
     ["Il monte peu à peu", "Pari noté. Regarde le trait avancer."],
     ["Il reste égal, puis saute", "Pari noté. Regarde le trait avancer.", 1],
     ["Il retombe à 0, puis saute", "Pari noté. Regarde le trait avancer."]]) } },
 { cle: "glisser", beat: 2, scene: "courbe", ctl: "glisser", etats: [{ p: { x: 1.9, t: 1.9 } }], need: () => S.ps.g >= 1.9, needLabel: "Avance jusqu’à 1,9", set: { ...CX, x: -1, t: -1, cur: 1 },
   text: ["À toi d’avancer, depuis −1.", { t: "Où le total change-t-il ?", fort: true }] },
-calc("saut", { beat: 2, scene: "courbe", sujet: "la hauteur d’une marche", set: { ...CX, x: 1.9, t: 1.9, cur: 1, lq: [2], su: "En bas, F(x)" },
+calc("saut", { beat: 2, scene: "courbe", sujet: "la hauteur d’une marche", set: { ...CX, x: 1.9, t: 1.9, cur: 1, lq: [2], mj: 2, su: "En bas, F(x)" },
   text: ["On est juste avant 2. F vaut 7/10.", { t: "En 2, de combien F va-t-elle monter ?", fort: true }] }),
 { cle: "cote", beat: 2, scene: "courbe", sujet: "le bon point au saut", set: { ...C0, L: "Y", x: 2.4, cur: 1, t: 9, nu: 1, j: 1, fr: 0, ti: "En haut, la loi de Y", su: "En bas, l’escalier de F" },
   text: [`Une autre variable, ${Y}. Sa fonction de répartition est ${M("F(x)=p(Y\\leq x)", "F(x) = p(Y ≤ x)")}.`, "En 3, l’escalier saute. Deux points sont possibles.", { t: "Lequel est sur la courbe de F ?", fort: true }],
@@ -174,9 +174,9 @@ calc("saut", { beat: 2, scene: "courbe", sujet: "la hauteur d’une marche", set
     [M("F(x)=\\tfrac{7}{10}\\text{ si }1\\le x<2", "F(x) = 7/10 si 1 ≤ x < 2"), true, "Oui : 1/10 + 6/10, et la colonne de 2 n’est pas encore là."],
     [M("F(x)=\\tfrac{6}{10}\\text{ si }1\\le x<2", "F(x) = 6/10 si 1 ≤ x < 2"), false, "6/10 est la marche en 1. La hauteur garde aussi la colonne de 0.", "Quelles colonnes a-t-on ramassées en 1 ?"],
     [M("F(x)=\\tfrac{7}{10}\\text{ si }1\\le x\\le2", "F(x) = 7/10 si 1 ≤ x ≤ 2"), false, "En 2, la dernière colonne est ramassée : F vaut 1.", "Que vaut F en 2 exactement ?"]]) } },
-{ cle: "representer", beat: 2, scene: "courbe", ctl: "paliers", etats: [{ p: { x: 3, t: 3 } }], need: () => S.ps.r >= PAL.length, needLabel: "Termine l’escalier", set: { ...C0, L: "R", x: -2, t: -2, pts: 1, ti: "En haut, une nouvelle loi", su: "En bas, l’escalier de F à construire" },
+{ cle: "representer", d: 1, beat: 2, scene: "courbe", ctl: "paliers", etats: [{ p: { x: 3, t: 3 } }], need: () => S.ps.r >= PAL.length, needLabel: "Termine l’escalier", set: { ...C0, L: "R", x: -2, t: -2, pts: 1, ti: "En haut, une nouvelle loi", su: "En bas, l’escalier de F à construire" },
   text: ["À toi de représenter F, palier par palier.", { t: "Fais d’abord l’escalier entier sur ta feuille.", fort: true }] },
-calc("lire", { beat: 2, scene: "courbe", sujet: "de l’escalier à la loi", set: { ...FL },
+calc("lire", { beat: 2, scene: "courbe", sujet: "de l’escalier à la loi", set: { ...FL, mj: 1 },
   text: ["Cette fois, on te donne F. On cherche la loi.", { t: `Que vaut ${M("p(X=3)", "p(X=3)")} ?`, fort: true }] }),
 { cle: "difference", beat: 2, scene: "courbe", sujet: "une probabilité entre deux valeurs", set: { ...FL },
   text: [`Le même escalier. On cherche ${M("p(1<X\\leq 4)", "p(1 < X ≤ 4)")} avec F seulement.`, { t: "Quel calcul ?", fort: true }],
@@ -194,15 +194,15 @@ calc("lire", { beat: 2, scene: "courbe", sujet: "de l’escalier à la loi", set
 /* ===== 3. une lettre à la place d'un nombre ===== */
 { cle: "n-boules", beat: 3, scene: "urne", sujet: "tirer dans une urne à n boules", set: { ...U0, u: "n2", ti: "Une urne avec *n* boules blanches", su: "*n* est au moins égal à 2" },
   text: ["On tire deux boules, l’une après l’autre, sans remise.", { t: "Quelle est la probabilité d’avoir deux blanches ?", fort: true }],
-  pari: { reveal: [{ p: { l: ["1er tirage : *n* blanches sur *n* + 2 boules", "2e tirage : *n* − 1 blanches sur *n* + 1 boules"], n: 2 }, d: 900 }], apres: { html: `Contrôle avec ${N} = 3 : 6/20 = 3/10. C’est l’urne de « Un nombre au hasard », et sa réponse. Tu peux toujours tester une formule ainsi.` }, ...VF([
+  pari: { reveal: [{ p: { l: ["1er tirage : *n* blanches sur *n* + 2 boules", "2e tirage : *n* − 1 blanches sur *n* + 1 boules"], n: 2 }, d: 900 }], apres: { html: `Contrôle avec ${N} = 3 : 6/20 = 3/10. « Un nombre au hasard » donnait aussi 3/10 : le même compte, avec d’autres couleurs. Tu peux toujours tester une formule ainsi.` }, ...VF([
     [M("\\dfrac{n(n-1)}{(n+2)(n+1)}", "n(n−1) / ((n+2)(n+1))"), true, "Oui : une boule de moins en haut, et une de moins en bas."],
     [M("\\dfrac{n(n-1)}{(n+2)(n+2)}", "n(n−1) / ((n+2)(n+2))"), false, "La boule sortie manque aussi dans le total.", "Combien de boules en tout au second tirage ?"],
     [M("\\dfrac{n\\times n}{(n+2)(n+2)}", "n × n / ((n+2)(n+2))"), false, "C’est avec remise.", "La première boule est-elle remise ?"]]) } },
 calc("bloc", { beat: 3, scene: "places", sujet: "des boules qui se suivent", geste: "bloc", set: { ...P0, j: "six", bl: 1, ti: "Six boules, tirées une à une", su: "720 ordres de sortie en tout" },
   text: ["On veut 1, 2 et 3 à la suite, dans cet ordre.", "Déplace le bloc, puis mélange les autres.", { t: "Combien d’ordres conviennent, sur les 720 ?", fort: true }] }),
-calc("ordre", { beat: 3, scene: "places", sujet: "des boules dans l’ordre, sans se suivre", set: { ...P0, j: "six", de: [1, 3, 4, 0, 5, 2], vers: [1, 3, 4, 0, 5, 2], gr: "ordre", ti: "Six boules, tirées une à une", su: "720 ordres de sortie en tout" },
+calc("ordre", { d: 1, beat: 3, scene: "places", sujet: "des boules dans l’ordre, sans se suivre", set: { ...P0, j: "six", de: [1, 3, 4, 0, 5, 2], vers: [1, 3, 4, 0, 5, 2], gr: "ordre", ti: "Six boules, tirées une à une", su: "720 ordres de sortie en tout" },
   text: ["Maintenant, 1 sort avant 2, et 2 avant 3. Elles n’ont pas à se suivre.", "Le tirage dessiné convient.", { t: "Combien d’ordres conviennent, sur les 720 ?", fort: true }] }),
-calc("rang", { beat: 3, scene: "places", sujet: "le rang de la dernière boule attendue", set: { ...P0, j: "vide", gr: "rang", ti: "Six places de tirage", su: "Trois sont pour les boules 1, 2 et 3" },
+calc("rang", { d: 1, beat: 3, scene: "places", sujet: "le rang de la dernière boule attendue", set: { ...P0, j: "vide", gr: "rang", ti: "Six places de tirage", su: "Trois sont pour les boules 1, 2 et 3" },
   text: ["Les trois places se choisissent parmi six : 20 choix, de même chance.", { t: "Dans combien de choix la dernière des trois sort-elle au 5ᵉ tirage ?", fort: true }] }),
 
 /* ===== 4. au bac ===== */
@@ -214,7 +214,7 @@ calc("bac-carres", { beat: 4, scene: "table", tag: SM(2010), sujet: "la moyenne 
     [M("\\frac{52}{33}-\\left(\\frac{13}{11}\\right)^2", "52/33 − (13/11)²"), true, "Oui : la moyenne des carrés, moins le carré de la moyenne."],
     [M("\\frac{52}{33}-\\frac{13}{11}", "52/33 − 13/11"), false, "Il manque un carré sur l’espérance.", "Relis la formule de la variance : où sont les carrés ?"],
     [M("\\left(\\frac{13}{11}\\right)^2-\\frac{52}{33}", "(13/11)² − 52/33"), false, "Cela donne un nombre négatif.", "Quel est le signe de ce résultat ?"]]) } },
-calc("bac-f", { beat: 4, scene: "courbe", sujet: "une fonction de répartition à écrire", set: { ...C0, L: "B10", x: 0, t: 0, lq: [1, 2], ti: "En haut, la loi de X", su: "La dernière marche, 1/66, se voit à peine" },
+calc("bac-f", { beat: 4, scene: "courbe", sujet: "une fonction de répartition à écrire", set: { ...C0, L: "B10", x: 0, t: 0, lq: [1, 2], ti: "En haut, la loi de X" },
   text: ["Le sujet s’arrête là. On ajoute une question : écrire F.", "Écris-la sur ta feuille, ligne par ligne.", { t: "Quelle hauteur as-tu sur [2 ; 3[ ?", fort: true }] }),
 { cle: "freq-valeurs", beat: 4, scene: "table", tag: SM(2018), sujet: "les valeurs d’une fréquence", set: { ...T0, f: ["10 lancers d’une pièce équilibrée", "X : la fréquence de « pile »"], n: 2, ti: "L’expérience" }, html: () => enonce(...E18),
   text: [`Question 1 a) : « Déterminer les valeurs prise par ${X} ».`, { t: "Que réponds-tu ?", fort: true }],
@@ -244,8 +244,8 @@ calc("seul-ordre", { beat: 4, scene: "places", tag: SM(2019), sujet: "trois boul
   text: [`${K} est un entier de 3 à ${N}.`, { t: `Que veut dire ${M("X_n=k", "Xₙ = k")} ?`, fort: true }],
   pari: { reveal: [{ p: { dans: ["", "3", "", "1", "2", "", ""] }, d: 1 }, { p: { co: 1, l: ["une des trois en *k*, les deux autres avant"], n: 1 }, d: 900 }], ...VF([
     [`La dernière des trois sort au tirage ${K}`, true, "Oui : deux sont déjà sorties, et la troisième arrive juste à ce tirage."],
-    [`Les trois sont sorties au tirage ${K} ou avant`, false, `On a pu finir plus tôt. C’est ${M("X_n\\leq k", "Xₙ ≤ k")}, donc F(${K}).`, `Au tirage ${K} − 1, pouvait-on avoir déjà fini ?`],
-    [`Les trois sont sorties avant le tirage ${K}`, false, `Alors on avait déjà fini, et ${XN} est plus petit que ${K}.`, `Que se passe-t-il au tirage ${K} ?`]]) } },
+    [`La dernière des trois sort au tirage ${K} ou avant`, false, `On a pu finir plus tôt. C’est ${M("X_n\\leq k", "Xₙ ≤ k")}, donc F(${K}).`, `Au tirage ${K} − 1, pouvait-on avoir déjà fini ?`],
+    [`La dernière des trois sort avant le tirage ${K}`, false, `Alors on avait déjà fini, et ${XN} est plus petit que ${K}.`, `Que se passe-t-il au tirage ${K} ?`]]) } },
 { cle: "seul-rang", beat: 4, scene: "places", tag: SM(2019), sujet: "la loi de Xₙ", set: { ...RK, kk: 1 },
   text: [`Les boules 1, 2 et 3 prennent trois places parmi ${N} : ${M(C("n", 3), "C(n,3)")} choix, de même chance.`, { t: `Combien de choix donnent ${M("X_n=k", "Xₙ = k")} ?`, fort: true }],
   pari: { reveal: [{ p: { dans: ["", "●", "", "●", "●", "", ""] }, d: 1 }, { p: { co: 1, l: ["*k*, et deux places parmi les *k* − 1 d’avant"], n: 1 }, d: 900 }], apres: { tex: [[`p(X_n=k)=\\dfrac{${C("k-1", 2)}}{${C("n", 3)}}=\\dfrac{3(k-1)(k-2)}{n(n-1)(n-2)}`, "p(Xₙ=k) = C(k−1,2)/C(n,3) = 3(k−1)(k−2)/(n(n−1)(n−2))"]], html: `Contrôle avec ${N} = 6 et ${K} = 5 : 6 choix sur 20, comme tout à l’heure.` }, ...VF([
@@ -306,10 +306,10 @@ function finHTML() {
 /* ---------- contrôles par étape ---------- */
 /** l'escalier à construire : la question, les choix, le bon, jusqu'où tracer ensuite, le retour de chaque erreur */
 const PAL = [
-  { q: "Avant −1, à quelle hauteur est F ?", o: ["0", "1/4", "1"], bon: 0, t: -1.02, fx: { 1: "Avant −1, on n’a encore ramassé aucune colonne.", 2: "1, c’est à la fin, quand tout est ramassé." }, oui: "F part de 0." },
+  { q: "Avant −1, à quelle hauteur est F ?", o: ["0", "1/4", "1"], bon: 0, t: -1.05, fx: { 1: "Avant −1, on n’a encore ramassé aucune colonne.", 2: "1, c’est à la fin, quand tout est ramassé." }, oui: "F part de 0." },
   { q: "En −1, F saute de 0 à 1/4. Où est le point plein ?", o: ["En bas", "En haut"], bon: 1, t: -1, fx: { 0: "La valeur −1 est dans X ≤ −1. Sa colonne compte déjà." }, oui: "Point plein à 1/4." },
   { q: "Où finit le palier qui commence en −1 ?", o: ["En 0", "En 1", "En 2"], bon: 0, t: -0.02, fx: { 1: "Une colonne arrive avant 1.", 2: "Une colonne arrive avant 2." }, oui: "La colonne suivante est en 0." },
-  { q: "À quelle hauteur F arrive-t-elle en 0 ?", o: ["1/2", "3/4", "1"], bon: 1, t: 0, fx: { 0: "1/2, c’est la marche. On partait déjà de 1/4.", 2: "Il reste une colonne à ramasser, en 2." }, oui: "1/4 + 1/2 = 3/4." },
+  { q: "À quelle hauteur F arrive-t-elle en 0 ?", o: ["2/4", "3/4", "1"], bon: 1, t: 0, fx: { 0: "2/4, c’est la marche. On partait déjà de 1/4.", 2: "Il reste une colonne à ramasser, en 2." }, oui: "1/4 + 2/4 = 3/4." },
   { q: "Où finit ce palier ?", o: ["En 1", "En 2", "En 3"], bon: 1, t: 1.98, fx: { 0: "X ne prend pas la valeur 1 : aucune marche ici.", 2: "Une colonne arrive avant 3." }, oui: "Aucune colonne entre 0 et 2." },
   { q: "Et à partir de 2 ?", o: ["1/4", "3/4", "1"], bon: 2, t: 3, fx: { 0: "1/4, c’est la marche. Quelle hauteur atteint-on ?", 1: "La colonne de 2 s’ajoute." }, oui: "Tout est ramassé : F reste à 1." },
 ];
@@ -324,7 +324,7 @@ const CTL = {
       const dire = (v) => { const [a, b] = rep(LOIS.X, v); $("#psdit").innerHTML = ty(`x = ${virg(v)} : le total vaut <b>${a ? ecr([a, b]) : "0"}</b>.`); sl.setAttribute("aria-valuetext", `x = ${virg(v)}, total ${a ? `${a} sur ${b}` : "0"}`); };
       const fin = () => {
         S.ps.g = 1.9; au.hidden = true; ctx.majNav(); const z = $("#psfin"); if (z.innerHTML) return;
-        z.innerHTML = mef(`<p>Il change en 0 et en 1, et nulle part ailleurs. Ce total a un nom : la [[fonction-de-repartition|fonction de répartition]] de X.</p>${D("F(x)=p(X\\leq x)", "F(x) = p(X ≤ x)")}<p>x est l’endroit où tu regardes. X est le nombre tiré au hasard. Ainsi, F(0,5) = 1/10, mais <span class="ps-n">p(X = 0,5) = 0</span>. [[continue-a-droite|Pour aller plus loin]]</p>`); ctx.renderMath(z);
+        z.innerHTML = mef(`<p>De −1 à 1,9, il change en 0 et en 1 seulement. Ce total a un nom : la [[fonction-de-repartition|fonction de répartition]] de X.</p>${D("F(x)=p(X\\leq x)", "F(x) = p(X ≤ x)")}<p>x est l’endroit où tu regardes. X est le nombre tiré au hasard. Ainsi, F(0,5) = 1/10, mais <span class="ps-n">p(X = 0,5) = 0</span>. [[continue-a-droite|Pour aller plus loin]]</p>`); ctx.renderMath(z);
       };
       const mettre = (v) => { ctx.stop(); sc.p.x = sc.p.t = v; sc.p.cur = 1; sc.render(); dire(v); };
       sl.addEventListener("input", () => { const v = +sl.value; mettre(v); if (v >= 1.9) { fin(); ctx.memoriser(); } });
@@ -381,9 +381,9 @@ const CTL = {
         const brut = inp.value.replace(/^.*=/, "").replace(/\.\s*$/, "").trim(), pc = /%$/.test(brut), v0 = lireNombre(brut.replace(/\s*%$/, "")), v = pc ? v0 / 100 : v0, tol = Q.exact ? { abs: 1e-9 } : { rel: 0.002 };
         if (!Number.isFinite(v)) { ecrire(`Écris un nombre ou une fraction, par exemple ${Q.ex}.`); return; }
         if (proche(v, Q.val, tol)) { c.ok = true; c.val = inp.value; ctx.memoriser(); ecrire(`Oui. ${Q.bon}`); fini(true); $("#next").focus(); return; }
-        const p = Q.pieges.find(([x]) => proche(v, x, tol));
+        const frac = brut.includes("/"), p = Q.pieges.find(([x, , ar]) => proche(v, x, tol) && !(ar && frac)); // une fraction fausse n’est pas un arrondi
         if (p && p[2]) ecrire(p[1]);
-        else if (!p && !Q.exact && proche(v, Q.val, { rel: 0.02 })) ecrire("Presque : c’est un arrondi. Écris la fraction exacte.");
+        else if (!p && !Q.exact && !frac && proche(v, Q.val, { rel: 0.02 })) ecrire("Presque : c’est un arrondi. Écris la fraction exacte.");
         else {
           c.essais++; ctx.memoriser();
           ecrire(`<b>Pas tout à fait.</b> ${p ? p[1] : Q.sinon}`);

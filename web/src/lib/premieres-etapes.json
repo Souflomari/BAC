@@ -224,6 +224,11 @@
   "tag": "Archimède",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au IIIᵉ siècle av. J.-C., Archimède compare ce segment de parabole, entre l’arc et la corde, au triangle inscrit de même base et de même hauteur.</p><p class=\"say fort\" data-a=\"-1\">Le segment, comparé au triangle…</p></div>"
  },
+ "probabilites-sm": {
+  "partie": "01 — Trois numéros",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Tu attends trois boules : 1, 2 et 3.</p><p class=\"say\" data-a=\"-1\">On compte les tirages.</p><p class=\"say fort\" data-a=\"-1\">Combien de tirages <span class=\"nw\">faut-il</span> pour avoir plus d’une chance sur deux de les tenir toutes les trois ?</p></div>"
+ },
  "produit-vectoriel": {
   "partie": "01 — Trois points",
   "tag": "",

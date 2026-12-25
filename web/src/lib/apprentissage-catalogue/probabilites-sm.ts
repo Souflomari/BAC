@@ -44,7 +44,7 @@ export const PROBABILITES_SM: CatalogueLecon = {
     "freq-valeurs": { capacites: BIN, juste: 0, options: [{ t: "0 ; 1/10 ; 2/10 ; … ; 9/10 ; 1", e: "aucune" }, { t: "0 ; 1 ; 2 ; … ; 9 ; 10", e: "ps.frequence-nombre" }, { t: "1/10 ; 2/10 ; … ; 9/10 ; 1", e: "va.valeurs-mal-listees" }] },
     "seul-suite": { capacites: CPT, juste: 0, options: [{ t: "(n−2)!", e: "aucune" }, { t: "(n−3)!", e: "ps.bloc-ordre" }, { t: "3! (n−2)!", e: "ps.bloc-ordre" }] },
     "seul-valeurs": { capacites: LOI, juste: 0, options: [{ t: "Les entiers de 3 à n", e: "aucune" }, { t: "Les entiers de 1 à n", e: "va.valeurs-mal-listees" }, { t: "Les entiers de 0 à 3", e: "va.valeurs-mal-listees" }] },
-    "seul-traduire": { capacites: LOI, juste: 0, options: [{ t: "La dernière des trois sort au ti", e: "aucune" }, { t: "Les trois sont sorties au tirage", e: "ps.repartition-egalite" }, { t: "Les trois sont sorties avant le", e: "aucune" }] },
+    "seul-traduire": { capacites: LOI, juste: 0, options: [{ t: "La dernière des trois sort au ti", e: "aucune" }, { t: "La dernière des trois sort au ti", e: "ps.repartition-egalite" }, { t: "La dernière des trois sort avant", e: "aucune" }] },
     "seul-rang": { capacites: LOI, juste: 0, options: [{ t: "C(k−1,2)", e: "aucune" }, { t: "C(k,3)", e: "ps.repartition-egalite" }, { t: "C(k−1,3)", e: "aucune" }] },
   },
   gabarits: {

@@ -32,7 +32,7 @@ export function ProbabilitesSmPilote({ premiere }: { premiere?: PremiereEtape })
             <b>Une lettre à la place d’un nombre.</b> Tu ranges six boules, puis tu refais les mêmes gestes avec <i>n</i>.
           </li>
           <li>
-            <b>La rigueur du bac.</b> Quatre sujets de sciences mathématiques, sans calculatrice, dont un à rédiger.
+            <b>La rigueur du bac.</b> Quatre sujets de sciences mathématiques, calculés à la main, dont un à rédiger.
           </li>
         </>
       }
