@@ -96,8 +96,8 @@ const CALC = {
     pieges: [[24, "24, c’est quand elles se suivent. Ici, d’autres boules peuvent être entre elles."], [240, "Tu as divisé par 3. Combien d’ordres pour les trois boules 1, 2 et 3 ?"], [360, "Tu as divisé par 2. C’est l’ordre de deux boules, pas de trois."], [20, "20, ce sont les choix de trois places. Les autres boules se rangent aussi."], [6, "6, ce sont les ordres des boules 1, 2 et 3. Combien de tirages, sur les 720 ?"], [720, "720, ce sont tous les ordres possibles."]],
     sinon: "Garde les trois places de 1, 2 et 3. De combien de façons peuvent-elles s’y ranger ?" },
   rang: { nom: "Nombre de choix", ex: "15", val: 6, exact: 1, p: { six: 6, l: ["la 5e place, et deux places parmi les 4 d’avant"], n: 1 },
-    bon: "La cinquième place est prise. Les deux autres sont parmi les quatre d’avant : C(4,2) = 6.",
-    pieges: [[10, "10, ce sont tous les choix parmi les cinq premières places. La cinquième doit être prise."], [4, "4, ce sont les choix sans la cinquième place : les trois boules sont déjà sorties avant."], [1, "La cinquième place est prise, oui. Il reste deux places à choisir."], [12, "Tu as compté chaque paire deux fois. « Places 1 et 2 » ou « places 2 et 1 », c’est pareil."], [20, "20, ce sont tous les choix. Ici, la dernière des trois sort au tirage 5."]],
+    bon: `La cinquième place est prise. Les deux autres sont parmi les quatre d’avant : ${M(`${C(4, 2)}=6`, "C(4,2) = 6")}.`,
+    pieges: [[10, "10, ce sont tous les choix parmi les cinq premières places. La cinquième doit être prise."], [4, "4, ce sont les choix sans la cinquième place : les trois boules sont déjà sorties avant."], [1, "La cinquième place est prise, oui. Il reste deux places à choisir."], [6 / 20, "6/20, c’est la probabilité. On demande le nombre de choix."], [12, "Tu as compté chaque paire deux fois. « Places 1 et 2 » ou « places 2 et 1 », c’est pareil."], [20, "20, ce sont tous les choix. Ici, la dernière des trois sort au tirage 5."]],
     sinon: "Une des trois places est la cinquième. Où sont les deux autres ?" },
   "bac-carres": { nom: M("E(X^2)", "E(X²)"), ex: "35/12", val: 104 / 66, p: { wo: 1, k: "(55 + 40 + 9)/66 = 104/66 = 52/33", ko: 1 },
     bon: "1² × 55/66 + 2² × 10/66 + 3² × 1/66 = 104/66 = 52/33.",
@@ -109,20 +109,20 @@ const CALC = {
     sinon: "Ajoute toutes les colonnes que l’on a dépassées quand x est entre 2 et 3.",
     apres: () => `${D(...morceaux([["0", "x<1"], ["\\tfrac{55}{66}", "1\\le x<2"], ["\\tfrac{65}{66}", "2\\le x<3"], ["1", "x\\ge 3"]]))}<p>Compare avec ta feuille, ligne par ligne.</p>` },
   "freq-moitie": { nom: "Probabilité", ex: "35/128", val: 63 / 256, p: { k: "252/1024 = 63/256", ko: 1 },
-    bon: `X = 1/2, c’est 5 « pile » sur 10 : ${M(`\\tfrac{${C(10, 5)}}{2^{10}}=\\tfrac{252}{1024}=\\tfrac{63}{256}`, "C(10,5)/2¹⁰ = 252/1024 = 63/256")}.`,
-    pieges: [[1 / 2, "1/2, c’est la valeur de X. On demande sa probabilité."], [1 / 1024, "C’est un seul chemin. Les cinq « pile » peuvent tomber à d’autres rangs."], [1 / 32, "Tu as oublié deux choses : les cinq « face », et les rangs des « pile »."], [252, "252, c’est le nombre de chemins. Divise par le nombre total de chemins."], [252 / 32, "Une probabilité ne dépasse pas 1. Il y a dix lancers, pas cinq."], [1 / 11, "Les onze valeurs de X n’ont pas la même chance."], [0.25, "C’est un arrondi. Écris la fraction exacte.", 1]],
+    bon: `X = 1/2, c’est 5 « pile » sur 10 : ${M(`\\dfrac{${C(10, 5)}}{2^{10}}=\\dfrac{252}{1024}=\\dfrac{63}{256}`, "C(10,5)/2¹⁰ = 252/1024 = 63/256")}.`,
+    pieges: [[1 / 2, "1/2, c’est la valeur de X. On demande sa probabilité."], [1 / 1024, "C’est un seul chemin. Les cinq « pile » peuvent tomber à d’autres rangs."], [1 / 32, "Tu as oublié deux choses : les cinq « face », et les rangs des « pile »."], [252, "252, c’est le nombre de chemins. Divise par le nombre total de chemins."], [252 / 32, "Une probabilité ne dépasse pas 1. Il y a dix lancers, pas cinq."], [1 / 11, "Les onze valeurs de X n’ont pas la même chance."]],
     sinon: "Traduis en nombre de « pile », puis utilise la loi binomiale. Combien de chemins, sur combien ?" },
   "freq-neuf": { nom: "Probabilité", ex: "35/128", val: 11 / 1024, p: { k: "(10 + 1)/1024 = 11/1024", ko: 1 },
     bon: "9 ou 10 « pile » : 10 chemins, plus 1, sur 1024.",
-    pieges: [[10 / 1024, "Tu as gardé 9 « pile » seulement. « Supérieur ou égal » garde aussi 10."], [1 / 1024, "Tu as gardé 10 « pile » seulement. 9 convient aussi."], [2 / 1024, "Un chemin pour 10 « pile », oui. Mais combien pour 9 ?"], [11, "11, c’est le nombre de chemins. Divise par le nombre total de chemins."], [2 / 11, "Les onze valeurs de X n’ont pas la même chance."], [9 / 10, "9/10, c’est une valeur de X. On demande une probabilité."], [0.01, "C’est un arrondi. Écris la fraction exacte.", 1], [0.011, "C’est un arrondi. Écris la fraction exacte.", 1]],
+    pieges: [[10 / 1024, "Tu as gardé 9 « pile » seulement. « Supérieur ou égal » garde aussi 10."], [1 / 1024, "Tu as gardé 10 « pile » seulement. 9 convient aussi."], [2 / 1024, "Un chemin pour 10 « pile », oui. Mais combien pour 9 ?"], [11, "11, c’est le nombre de chemins. Divise par le nombre total de chemins."], [2 / 11, "Les onze valeurs de X n’ont pas la même chance."], [9 / 10, "9/10, c’est une valeur de X. On demande une probabilité."]],
     sinon: "Quels nombres de « pile » donnent X ≥ 9/10 ? Compte les chemins de chacun." },
   "seul-ordre": { nom: "Probabilité", ex: "4/9", val: 1 / 6, p: { co: 1, l: ["à ces trois places : six ordres,", "un seul convient"], n: 2 },
     bon: "À trois places données, il y a six ordres, de même chance. Un seul convient, quel que soit <i>n</i>.",
-    pieges: [[1 / 3, "Trois boules, mais plus de trois ordres. Écris-les."], [1 / 2, "C’est pour deux boules. Ici, il y en a trois."], [1 / 30, "C’est la question 1, avec 6 boules. Ici, elles n’ont pas à se suivre."], [6, "6, c’est le nombre d’ordres. On demande une probabilité."], [1 / 27, "Une boule sortie ne revient pas : les trois numéros sont différents."], [0.17, "C’est un arrondi. Écris la fraction exacte.", 1]],
+    pieges: [[1 / 3, "Trois boules, mais plus de trois ordres. Écris-les."], [1 / 2, "C’est pour deux boules. Ici, il y en a trois."], [1 / 30, "C’est la question 1, avec 6 boules. Ici, elles n’ont pas à se suivre."], [6, "6, c’est le nombre d’ordres. On demande une probabilité."], [1 / 27, "Une boule sortie ne revient pas : les trois numéros sont différents."]],
     sinon: "La réponse ne dépend pas de <i>n</i>. Garde trois places : combien d’ordres pour 1, 2 et 3 ?",
-    apres: () => `<p>Reviens à la question 1. Avec ${N} = 3, la réponse fausse (${N}−3)! donne 1/6, comme la bonne : le hasard d’un cas trop petit. Avec ${N} = 4, on voit l’erreur. <b>Teste ta formule sur un petit ${N}, mais pas sur le plus petit.</b></p>` },
+    apres: () => `<p>Reviens à la question 1. Avec ${N} = 3, la réponse fausse (${N}−3)! donne 0!/3! = 1/6, comme la bonne, car 0! = 1 : le hasard d’un cas trop petit. Avec ${N} = 4, on voit l’erreur. <b>Teste ta formule sur un petit ${N}, mais pas sur le plus petit.</b></p>` },
   "enigme-fin": { nom: M("F(8)", "F(8)"), ex: "13/40", val: 56 / 120, p: { t: 11, demi: 1 },
-    bon: `Trois places parmi les huit premières : ${M(`\\tfrac{${C(8, 3)}}{${C(10, 3)}}=\\tfrac{56}{120}=\\tfrac{7}{15}`, "C(8,3)/C(10,3) = 56/120 = 7/15")}. C’est moins d’une chance sur deux.`,
+    bon: `Trois places parmi les huit premières : ${M(`\\dfrac{${C(8, 3)}}{${C(10, 3)}}=\\dfrac{56}{120}=\\dfrac{7}{15}`, "C(8,3)/C(10,3) = 56/120 = 7/15")}. C’est moins d’une chance sur deux.`,
     pieges: [[21 / 120, "C’est p(X = 8) : la dernière des trois sort juste au tirage 8. F(8) compte aussi les tirages plus rapides."], [35 / 120, "C’est F(7). Le tirage 8 compte aussi."], [84 / 120, "C’est F(9)."], [8 / 10, "C’est la chance d’une seule boule. Les trois doivent sortir."], [512 / 1000, "Tu as fait (8/10)³ : c’est pour trois places qui peuvent se répéter."], [56, "56, c’est le nombre de choix. Divise par 120."], [1 / 120, "C’est F(3) : les trois numéros sortent tout de suite."]],
     sinon: "Les trois numéros sont sortis en huit tirages au plus. Parmi combien de places choisis-tu les leurs ?",
     apres: () => `${D(`F(9)=\\dfrac{${C(9, 3)}}{120}=\\dfrac{84}{120}=\\dfrac{7}{10}`, "F(9) = C(9,3)/120 = 84/120 = 7/10")}<p>L’escalier passe la ligne 1/2 au tirage 9. <b>Il faut neuf tirages</b>, sur dix boules.</p>` },
@@ -156,14 +156,14 @@ const STEPS = [
   text: ["À toi d’avancer, depuis −1.", { t: "Où le total change-t-il ?", fort: true }] },
 calc("saut", { beat: 2, scene: "courbe", sujet: "la hauteur d’une marche", set: { ...CX, x: 1.9, t: 1.9, cur: 1, lq: [2], mj: 2, su: "En bas, F(x)" },
   text: ["On est juste avant 2. F vaut 7/10.", { t: "En 2, de combien F va-t-elle monter ?", fort: true }] }),
-{ cle: "cote", beat: 2, scene: "courbe", sujet: "le bon point au saut", set: { ...C0, L: "Y", x: 2.4, cur: 1, t: 9, nu: 1, j: 1, fr: 0, ti: "En haut, la loi de Y", su: "En bas, l’escalier de F" },
+{ cle: "cote", d: 1, beat: 2, scene: "courbe", sujet: "le bon point au saut", set: { ...C0, L: "Y", x: 2.4, cur: 1, t: 9, nu: 1, j: 1, fr: 0, ti: "En haut, la loi de Y", su: "En bas, l’escalier de F" },
   text: [`Une autre variable, ${Y}. Sa fonction de répartition est ${M("F(x)=p(Y\\leq x)", "F(x) = p(Y ≤ x)")}.`, "En 3, l’escalier saute. Deux points sont possibles.", { t: "Lequel est sur la courbe de F ?", fort: true }],
   pari: { reveal: [{ p: { x: 3 }, d: 1100 }, { p: { nu: 0, pts: 1 }, d: 600 }], apres: { html: "On dessine un point plein en haut, un cercle vide en bas. Un énoncé peut définir F avec le signe &lt; : alors la valeur 3 ne compte pas encore en 3, et le point plein est en bas. Suis toujours la définition de l’énoncé." }, ...VF([
     ["Le point du haut", true, "Oui : Y ≤ 3 contient la valeur 3. Sa colonne est ramassée."],
     ["Le point du bas", false, "C’est la hauteur juste avant 3. En 3, la colonne compte.", "Quand x vaut 3, la valeur 3 est-elle dans Y ≤ 3 ?"],
     ["Les deux points", false, "F(3) est un seul nombre : une fonction n’a qu’une valeur en un point.", "Combien de valeurs une fonction a-t-elle en 3 ?"]]) } },
 { cle: "crochets", beat: 2, scene: "courbe", sujet: "le palier et ses bords", set: { ...FX },
-  text: [`Retour à ${X}. On écrit F ligne par ligne.`, `Première ligne : <span class="ps-n">F(x) = 0</span> si <span class="ps-n">x &lt; 0</span>.`, { t: "Quand F(x) vaut-elle 1/10 ?", fort: true }],
+  text: [`Retour à ${X}. On écrit F ligne par ligne.`, `Première ligne : <span class="ps-n">F(x) = 0</span> si <span class="ps-n">x &lt; 0</span>.`, { t: `Pour quels ${M("x", "x")} a-t-on <span class="ps-n">F(x) = 1/10</span> ?`, fort: true }],
   pari: { apres: { html: "On peut aussi écrire : sur [0 ; 1[." }, ...VF([
     [M("0\\le x<1", "0 ≤ x < 1"), true, "Oui : le point plein est en 0, le cercle vide en 1."],
     [M("0<x\\le1", "0 < x ≤ 1"), false, "En 1, la colonne de 1 est déjà ramassée. Et en 0, F vaut déjà 1/10.", "À quel bout du palier est le point plein ?"],
@@ -178,7 +178,7 @@ calc("saut", { beat: 2, scene: "courbe", sujet: "la hauteur d’une marche", set
   text: ["À toi de représenter F, palier par palier.", { t: "Fais d’abord l’escalier entier sur ta feuille.", fort: true }] },
 calc("lire", { beat: 2, scene: "courbe", sujet: "de l’escalier à la loi", set: { ...FL, mj: 1 },
   text: ["Cette fois, on te donne F. On cherche la loi.", { t: `Que vaut ${M("p(X=3)", "p(X=3)")} ?`, fort: true }] }),
-{ cle: "difference", beat: 2, scene: "courbe", sujet: "une probabilité entre deux valeurs", set: { ...FL },
+{ cle: "difference", beat: 2, scene: "courbe", sujet: "une probabilité entre deux valeurs", set: { ...FL, mj: 1, mt: "0,5" },
   text: [`Le même escalier. On cherche ${M("p(1<X\\leq 4)", "p(1 < X ≤ 4)")} avec F seulement.`, { t: "Quel calcul ?", fort: true }],
   pari: { apres: { tex: [["p(a<X\\leq b)=F(b)-F(a)", "p(a < X ≤ b) = F(b) − F(a)"]], html: `Regarde toujours le premier signe. Avec <span class="ps-n">1 ≤ X ≤ 4</span>, la valeur 1 compterait aussi.` }, ...VF([
     ["F(4) − F(1)", true, "Oui : on retire tout ce qui est au plus égal à 1. Il reste 3 et 4."],
@@ -232,7 +232,7 @@ calc("freq-neuf", { beat: 4, scene: "table", tag: SM(2018), sujet: "« supérieu
     [M("(n-2)!", "(n−2)!"), true, `Oui : le bloc et les ${N} − 3 autres boules, donc ${N} − 2 objets à ranger.`],
     [M("(n-3)!", "(n−3)!"), false, "Ce sont les ordres des autres boules. Le bloc change aussi de place.", "Le bloc est-il toujours au début ?"],
     [M("3!\\,(n-2)!", "3! (n−2)!"), false, "Tu laisses 1, 2 et 3 changer d’ordre dans le bloc.", "Dans quel ordre 1, 2 et 3 doivent-elles sortir ?"]]) } },
-calc("seul-ordre", { beat: 4, scene: "places", tag: SM(2019), sujet: "trois boules dans l’ordre, parmi n", set: { ...RN, dans: ["", "1", "", "2", "3", "", ""] },
+calc("seul-ordre", { d: 1, beat: 4, scene: "places", tag: SM(2019), sujet: "trois boules dans l’ordre, parmi n", set: { ...RN, dans: ["", "1", "", "2", "3", "", ""] },
   text: ["Question 2 : « Calculer la probabilité que les boules 1, 2 et 3 sortent dans cet ordre (consécutivement ou pas) ? »", { t: "Que trouves-tu ?", fort: true }] }),
 { cle: "seul-valeurs", beat: 4, scene: "places", tag: SM(2019), sujet: "les valeurs de Xₙ", set: { ...RN },
   text: [`Question 3 : « On considère la variable aléatoire ${XN} égale au nombre de tirages nécessaire pour obtenir les boules 1, 2 et 3. Déterminer la loi de probabilité de ${XN} . »`, { t: "Commence par ses valeurs. Lesquelles ?", fort: true }],
@@ -313,28 +313,38 @@ const PAL = [
   { q: "Où finit ce palier ?", o: ["En 1", "En 2", "En 3"], bon: 1, t: 1.98, fx: { 0: "X ne prend pas la valeur 1 : aucune marche ici.", 2: "Une colonne arrive avant 3." }, oui: "Aucune colonne entre 0 et 2." },
   { q: "Et à partir de 2 ?", o: ["1/4", "3/4", "1"], bon: 2, t: 3, fx: { 0: "1/4, c’est la marche. Quelle hauteur atteint-on ?", 1: "La colonne de 2 s’ajoute." }, oui: "Tout est ramassé : F reste à 1." },
 ];
+/** la réponse tapée est-elle la valeur arrondie, ou coupée, aux décimales écrites (deux au moins) ? Une fraction fausse n’est jamais un arrondi */
+const arrondi = (brut, v, pc, val) => { const d = (/[.,](\d+)$/.exec(brut.replace(/\s*%$/, "")) || ["", ""])[1].length + (pc ? 2 : 0), k = 10 ** d; return !brut.includes("/") && d >= 2 && [Math.round(val * k), Math.floor(val * k)].some((n) => n > 0 && Math.abs(n / k - v) < 1e-9); };
 const virg = (v) => String(Math.round(v * 10) / 10).replace(".", ",").replace("-", "−");
 const mef = (s) => ctx.html(s);
+/** l’étape entière, posée d’un coup : un geste annule l’entrée du noyau, la figure de l’étape d’avant resterait sinon (retour en arrière) */
+const poserTout = (sc, st, p) => { ctx.stop(); Object.assign(sc.p, st.base, p); sc.render(); };
 const CTL = {
   // l'élève avance le long de l'axe : le total se lit dessous, l'escalier se trace derrière lui
   glisser: {
     html: () => ty(`<div class="ctl"><label class="ps-cur"><span><i>x</i></span><input id="psx" type="range" min="-1" max="1.9" step="0.1" value="${S.ps.g ? 1.9 : -1}" aria-label="La valeur de x"></label><div class="ctl-btns"><button type="button" class="ctl-btn alt" id="psauto">Avancer pour moi</button></div></div><p class="ctl-note" id="psdit" aria-live="polite"></p><div class="apres" id="psfin"></div>`),
-    init() {
+    init(st) {
       const sc = scenes.courbe, sl = $("#psx"), au = $("#psauto");
       const dire = (v) => { const [a, b] = rep(LOIS.X, v); $("#psdit").innerHTML = ty(`x = ${virg(v)} : le total vaut <b>${a ? ecr([a, b]) : "0"}</b>.`); sl.setAttribute("aria-valuetext", `x = ${virg(v)}, total ${a ? `${a} sur ${b}` : "0"}`); };
       const fin = () => {
         S.ps.g = 1.9; au.hidden = true; ctx.majNav(); const z = $("#psfin"); if (z.innerHTML) return;
         z.innerHTML = mef(`<p>De −1 à 1,9, il change en 0 et en 1 seulement. Ce total a un nom : la [[fonction-de-repartition|fonction de répartition]] de X.</p>${D("F(x)=p(X\\leq x)", "F(x) = p(X ≤ x)")}<p>x est l’endroit où tu regardes. X est le nombre tiré au hasard. Ainsi, F(0,5) = 1/10, mais <span class="ps-n">p(X = 0,5) = 0</span>. [[continue-a-droite|Pour aller plus loin]]</p>`); ctx.renderMath(z);
       };
-      const mettre = (v) => { ctx.stop(); sc.p.x = sc.p.t = v; sc.p.cur = 1; sc.render(); dire(v); };
+      let marche = 0; // l’avance automatique en cours : un geste de l’élève l’arrête
+      const mettre = (v) => { marche++; poserTout(sc, st, { x: v, t: v }); dire(v); };
       sl.addEventListener("input", () => { const v = +sl.value; mettre(v); if (v >= 1.9) { fin(); ctx.memoriser(); } });
-      au.addEventListener("click", () => { ctx.stop(); ctx.tween(sc, { x: 1.9, t: 1.9 }, 3200); sl.value = 1.9; dire(1.9); fin(); ctx.memoriser(); });
+      au.addEventListener("click", () => {
+        const v0 = +sl.value, moi = ++marche; let dit = v0; poserTout(sc, st, { x: v0, t: v0 });
+        // le curseur et le total suivent le trait ; la conclusion attend l’arrivée
+        const suivre = () => { if (moi !== marche || !sl.isConnected || sc.p.x >= 1.9) return; const v = Math.floor(sc.p.x * 10 + 1e-6) / 10; if (v !== dit) { dit = v; sl.value = v; dire(v); } requestAnimationFrame(suivre); };
+        ctx.tween(sc, { x: 1.9, t: 1.9 }, 3200).then(() => { if (moi !== marche || !sl.isConnected || sc.p.x < 1.9) return; sl.value = 1.9; dire(1.9); fin(); ctx.memoriser(); }); suivre();
+      });
       if (S.ps.g) { mettre(1.9); fin(); } else dire(-1);
     } },
   // un palier à la fois : un choix faux se grise et reçoit son retour ; l'escalier avance quand c'est juste
   paliers: {
     html: () => ty(`<p class="ctl-note" id="psmsg" aria-live="polite"></p><div class="ctl"><div class="ps-listes" role="group" aria-label="Les choix" id="psch"></div></div><div class="apres" id="psfin"></div>`),
-    init() {
+    init(st) {
       const sc = scenes.courbe, Q = S.ps;
       const sync = (msg) => {
         const fini = Q.r >= PAL.length, P = PAL[Q.r];
@@ -344,12 +354,12 @@ const CTL = {
       };
       const poser = () => { const t = Q.r ? PAL[Q.r - 1].t : -2; return { x: t, t }; };
       $("#psch").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-v]"); if (!b || b.disabled || Q.r >= PAL.length) return; const v = +b.dataset.v, P = PAL[Q.r];
-        if (v === P.bon) { Q.r++; Q.ko = []; ctx.stop(); ctx.tween(sc, poser(), 900); sync(`Oui. ${P.oui}`); ctx.majNav(); }
+        const b = e.target.closest("[data-v]"); if (!b || b.disabled || Q.r >= PAL.length) return; const v = +b.dataset.v, P = PAL[Q.r], avant = poser();
+        if (v === P.bon) { Q.r++; Q.ko = []; poserTout(sc, st, avant); ctx.tween(sc, poser(), 900); sync(`Oui. ${P.oui}`); ctx.majNav(); }
         else { Q.ko.push(v); sync(P.fx[v]); }
-        ctx.memoriser(); const s = root.querySelector("#psch [data-v]:not([disabled])"); if (s) s.focus({ preventScroll: true });
+        ctx.memoriser(); const s = root.querySelector("#psch [data-v]:not([disabled])"); if (s) s.focus({ preventScroll: true }); else if (Q.r >= PAL.length) { $("#next").focus({ preventScroll: true }); ctx.voir($("#psmsg"), $("#psfin")); }
       });
-      if (Q.r) { ctx.stop(); Object.assign(sc.p, poser()); sc.render(); } sync("");
+      if (Q.r) poserTout(sc, st, poser()); sync("");
     } },
   // un calcul à faire : l'élève tape sa valeur ; une erreur connue est nommée, une autre renvoie à la méthode
   calc: {
@@ -364,15 +374,18 @@ const CTL = {
       const ecrire = (h) => { fb.innerHTML = mef(h); ctx.renderMath(fb); };
       const montre = st.cle === "lire" ? "0,5" : Q.exact ? String(Q.val) : { saut: "3/10", "bac-carres": "52/33", "bac-f": "65/66", "freq-moitie": "63/256", "freq-neuf": "11/1024", "seul-ordre": "1/6", "enigme-fin": "7/15" }[st.cle];
       const fini = (anime) => {
-        inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop();
-        if (anime) ctx.tween(sc, Q.p, 1100); else { Object.assign(sc.p, Q.p); sc.render(); }
+        inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; const L = st.geste ? place(S.ps.b, S.ps.q) : null, geste = L ? { de: L, vers: L, m: 1 } : {};
+        if (anime) { poserTout(sc, st, geste); ctx.tween(sc, Q.p, 1100); } else poserTout(sc, st, { ...geste, ...Q.p });
         if (Q.apres) { const z = $("#cap"); z.innerHTML = mef(Q.apres()); ctx.renderMath(z); }
         ctx.majNav();
+        if (anime) { $("#next").focus({ preventScroll: true }); ctx.voir(fb, Q.apres ? $("#cap") : fb); }
       };
       if (st.geste) {
-        const G = S.ps, bouge = (b, k) => { if (b < 0 || b > 3) return; const de = place(G.b, G.q); G.b = b; G.q = k; ctx.stop(); Object.assign(sc.p, { de, vers: place(b, k), m: 0 }); ctx.tween(sc, { m: 1 }, 700); $("#psg").disabled = b === 0; $("#psd").disabled = b === 3; };
+        // un bouton qui s’éteint rend le foyer à l’autre
+        const G = S.ps, bords = () => { const g = $("#psg"), d = $("#psd"), la = document.activeElement; g.disabled = G.b === 0; d.disabled = G.b === 3; if (la === g && g.disabled) d.focus({ preventScroll: true }); if (la === d && d.disabled) g.focus({ preventScroll: true }); };
+        const bouge = (b, k) => { if (b < 0 || b > 3) return; const de = place(G.b, G.q); G.b = b; G.q = k; poserTout(sc, st, { de, vers: place(b, k), m: 0 }); ctx.tween(sc, { m: 1 }, 700); bords(); };
         $("#psg").addEventListener("click", () => bouge(G.b - 1, G.q)); $("#psd").addEventListener("click", () => bouge(G.b + 1, G.q)); $("#psm").addEventListener("click", () => bouge(G.b, (G.q + 1) % 6));
-        const L = place(G.b, G.q); Object.assign(sc.p, { de: L, vers: L, m: 1 }); sc.render(); $("#psg").disabled = G.b === 0; $("#psd").disabled = G.b === 3;
+        const L = place(G.b, G.q); if (G.b || G.q) poserTout(sc, st, { de: L, vers: L, m: 1 }); bords();
       }
       if (c.ok) { inp.value = c.val || montre; ecrire(Q.bon); fini(false); }
       inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
@@ -380,10 +393,9 @@ const CTL = {
         // « F(8) = 7/15. » : on retire ce qui précède « = » et le point final ; « 30 % » vaut 0,3
         const brut = inp.value.replace(/^.*=/, "").replace(/\.\s*$/, "").trim(), pc = /%$/.test(brut), v0 = lireNombre(brut.replace(/\s*%$/, "")), v = pc ? v0 / 100 : v0, tol = Q.exact ? { abs: 1e-9 } : { rel: 0.002 };
         if (!Number.isFinite(v)) { ecrire(`Écris un nombre ou une fraction, par exemple ${Q.ex}.`); return; }
-        if (proche(v, Q.val, tol)) { c.ok = true; c.val = inp.value; ctx.memoriser(); ecrire(`Oui. ${Q.bon}`); fini(true); $("#next").focus(); return; }
-        const frac = brut.includes("/"), p = Q.pieges.find(([x, , ar]) => proche(v, x, tol) && !(ar && frac)); // une fraction fausse n’est pas un arrondi
-        if (p && p[2]) ecrire(p[1]);
-        else if (!p && !Q.exact && !frac && proche(v, Q.val, { rel: 0.02 })) ecrire("Presque : c’est un arrondi. Écris la fraction exacte.");
+        if (proche(v, Q.val, tol)) { c.ok = true; c.val = inp.value; ctx.memoriser(); ecrire(`Oui. ${Q.bon}`); fini(true); return; }
+        const p = Q.pieges.find(([x]) => proche(v, x, tol));
+        if (!p && !Q.exact && arrondi(brut, v, pc, Q.val)) ecrire("Presque : c’est un arrondi. Écris la fraction exacte.");
         else {
           c.essais++; ctx.memoriser();
           ecrire(`<b>Pas tout à fait.</b> ${p ? p[1] : Q.sinon}`);
@@ -393,7 +405,7 @@ const CTL = {
       };
       ok.addEventListener("click", tester);
       inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && inp.value.trim()) { e.preventDefault(); tester(); } });
-      voir.addEventListener("click", () => { c.ok = c.vu = true; inp.value = montre; ctx.memoriser(); ecrire(Q.bon); fini(true); ctx.voir(fb); $("#next").focus(); });
+      voir.addEventListener("click", () => { c.ok = c.vu = true; inp.value = montre; ctx.memoriser(); ecrire(Q.bon); fini(true); });
     } },
 };
 
