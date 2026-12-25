@@ -57,7 +57,7 @@ export function ARevoir({ journal }: { journal: Record<string, unknown>[] | null
         <Link
           href="/revision"
           data-lien-revision=""
-          className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center border-2 border-accent px-6 text-center text-body-sm font-semibold text-primary state-layer focus-ring bp-medium:w-auto"
+          className="mt-4 inline-flex min-h-touch w-full py-3 items-center justify-center border-2 border-accent px-6 text-center text-body-sm font-semibold text-primary state-layer focus-ring bp-medium:w-auto"
         >
           {n > 1 ? `Revoir ces ${n} questions` : "Revoir cette question"}
         </Link>

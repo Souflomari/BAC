@@ -20,7 +20,7 @@ import { frenchTypography as fr } from "@/lib/frenchTypography";
 const CHOIX = [
   {
     id: "couches",
-    texte: "Regarder la profondeur des couches",
+    texte: "Regarder les couches du sol",
     retour: "Bon réflexe. Plus bas, c’est souvent plus ancien. Mais les couches disent qui est venu avant, pas quand. Il manque une horloge.",
   },
   {
@@ -45,7 +45,7 @@ const PIERRES = ["M52 236 l16 -11 19 5 5 13 -15 10 -21 -4 Z", "M262 214 l13 -12 
 
 function Scene() {
   return (
-    <svg viewBox="0 0 360 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" className="text-primary">
+    <svg viewBox="0 30 360 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" className="text-primary">
       {/* la coupe : la surface, puis des couches de plus en plus profondes */}
       <path d="M0 58 C70 48 120 64 190 55 S310 48 360 58 V290 H0 Z" className="fill-surface-container-low" />
       <path d="M0 108 C80 96 150 116 220 104 S320 100 360 110 V290 H0 Z" className="fill-surface-container-lowest" />
@@ -99,7 +99,7 @@ export function EnigmeAccueil() {
     requestAnimationFrame(() => retours.current?.scrollIntoView({ block: "nearest", behavior: doux ? "smooth" : "auto" }));
   };
   return (
-    <section aria-labelledby="enigme-question" data-enigme="" className="-mx-gutter bp-expanded:mx-0">
+    <section aria-labelledby="enigme-question" data-enigme="" className="enigme-cadre">
       <div className="enigme">
         <div className="enigme-texte px-gutter pt-5 bp-expanded:px-0 bp-expanded:pt-0">
           <p id="enigme-recit" className="max-w-lead text-body-lg text-secondary">
@@ -117,7 +117,7 @@ export function EnigmeAccueil() {
             <label
               key={c.id}
               htmlFor={`enigme-${c.id}`}
-              className="enigme-option flex min-h-[48px] cursor-pointer items-center gap-3 border border-soft bg-surface-raised px-4 py-2 text-body font-medium text-primary"
+              className="enigme-option flex min-h-touch cursor-pointer items-center gap-3 border border-soft bg-surface-raised px-4 py-2.5 text-body font-medium text-primary"
             >
               <span aria-hidden="true" className="enigme-rond h-4 w-4 shrink-0 rounded-full" />
               <span className="min-w-0">{c.texte}</span>
@@ -138,7 +138,7 @@ export function EnigmeAccueil() {
             </Link>
           </div>
         </div>
-        <div className="enigme-scene h-[232px] border-b border-subtle bg-surface-base bp-expanded:h-[30rem] bp-expanded:border">
+        <div className="enigme-scene h-[244px] border-b border-subtle bg-surface-base bp-expanded:h-[30rem] bp-expanded:border">
           <Scene />
         </div>
       </div>

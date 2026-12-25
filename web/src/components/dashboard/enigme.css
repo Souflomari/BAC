@@ -1,5 +1,7 @@
 /* L'énigme de l'accueil : l'image change avec la réponse choisie, sans attendre JavaScript (sélecteurs « ~ », pas de
    `:has()` : iOS 15). Couleurs : les jetons seulement. */
+/* bord à bord au téléphone, dans la bande de page au-delà */
+@media (max-width: 839px) { .enigme-cadre { margin-inline: calc(var(--gutter) * -1); } }
 .enigme { display: grid; grid-template-areas: "scene" "texte" "choix" "retour"; }
 .enigme-texte { grid-area: texte; }
 .enigme-choix { grid-area: choix; }

@@ -1,13 +1,14 @@
 "use client";
 
 /**
- * ProgrammeMatieres — /matieres : tout le programme sur une page, matière par matière, un lien par chapitre.
+ * ProgrammeMatieres — /matieres : tout le programme sur une page : quatre matières repliées, un lien par chapitre dedans.
  *
  * Venu de l'accueil (l'ancien `ProgrammeMap`, ADR 0055). Un chapitre mène à sa leçon interactive quand elle existe, à son
  * cours écrit sinon ; `data-chapitre` dit quel chapitre du cadre chaque ligne représente, dans l'ordre du programme.
  * Avant l'hydratation, `chapitres.css` applique déjà la filière choisie. Aucune progression, aucun pourcentage.
  */
 import "./chapitres.css";
+import { useEffect, useState } from "react";
 import { Link } from "@/components/ui/Lien";
 import { chapterInFiliere, getFiliere, PAS_ENCORE_COUVERT, type FiliereId, type SubjectId } from "@/lib/curriculum";
 import { frenchTypography as fr } from "@/lib/frenchTypography";
@@ -17,6 +18,7 @@ import type { PiloteView, UnitView } from "./ChapterList";
 
 export type MatiereView = { id: SubjectId; units: UnitView[]; filieres: FiliereId[] };
 
+const CLE_OUVERTES = "bac-matieres-ouvertes";
 const LIGNE = "group flex min-h-touch w-full min-w-0 items-center justify-between gap-3 py-2 text-body text-primary state-layer focus-ring";
 
 function LigneLecon({ p }: { p: PiloteView }) {
@@ -33,6 +35,26 @@ export function ProgrammeMatieres({ matieres }: { matieres: MatiereView[] }) {
   const { filiere, mounted } = useFiliere();
   const active = mounted ? filiere : null;
   const f = getFiliere(active);
+  // une matière ouverte le reste quand l'élève revient d'une leçon (le temps de l'onglet, jamais plus)
+  const [ouvertes, setOuvertes] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      setOuvertes((sessionStorage.getItem(CLE_OUVERTES) ?? "").split(" ").filter(Boolean));
+    } catch {
+      /* stockage refusé : tout est replié */
+    }
+  }, []);
+  const noter = (id: string, ouvert: boolean) =>
+    setOuvertes((o) => {
+      if (o.includes(id) === ouvert) return o;
+      const suite = ouvert ? [...o, id] : o.filter((x) => x !== id);
+      try {
+        sessionStorage.setItem(CLE_OUVERTES, suite.join(" "));
+      } catch {
+        /* idem */
+      }
+      return suite;
+    });
   const vues = matieres
     .filter((m) => !active || m.filieres.includes(active))
     .map((m) => {
@@ -46,33 +68,19 @@ export function ProgrammeMatieres({ matieres }: { matieres: MatiereView[] }) {
   const compte = (v: (typeof vues)[number]) => (v.dispo === v.total ? `${v.total} chapitres` : `${v.dispo}/${v.total} chapitres`);
 
   return (
-    <>
-      <nav aria-label="Aller à une matière" className="mt-6">
-        <ul role="list" className="grid grid-cols-1 border-t-2 border-accent bp-medium:grid-cols-2 bp-medium:gap-x-10 bp-large:grid-cols-4">
-          {vues.map((v) => (
-            <li key={v.id} data-filieres={v.filieres.join(" ")} className="min-w-0 border-b border-subtle">
-              <a href={`#${v.id}`} className={LIGNE}>
-                <span className="min-w-0 break-words font-semibold">{subjectLabel(v.id)}</span>
-                <span aria-hidden="true" className="shrink-0 text-secondary">↓</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
+    <div className="mt-6 border-t-2 border-accent">
       {vues.map((v) => (
-        <section key={v.id} id={v.id} aria-label={subjectLabel(v.id)} data-programme-matiere={v.id} data-filieres={v.filieres.join(" ")} className="scroll-mt-20 pt-12">
-          <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b-2 border-accent pb-3">
-            <h2 className="min-w-0 break-words font-display text-h2 font-bold">
-              <Link href={subjectHref(v.id)} className="text-primary underline-offset-4 hover:underline focus-ring">
-                {subjectLabel(v.id)}
-              </Link>
-            </h2>
-            <p className={`text-body-sm text-secondary${mounted ? "" : " compte-a-verifier"}`}>
-              <span data-couverture={`${v.dispo}/${v.total}`} className="tnum whitespace-nowrap">{compte(v)}</span>
-              {v.coef != null && <span className="tnum whitespace-nowrap"> · coefficient {v.coef}</span>}
-            </p>
-          </header>
+        <details key={v.id} id={v.id} open={ouvertes.includes(v.id)} onToggle={(e) => noter(v.id, e.currentTarget.open)} data-programme-matiere={v.id} data-filieres={v.filieres.join(" ")} className="group scroll-mt-20 border-b border-soft">
+          <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 state-layer focus-ring [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0">
+              <h2 className="min-w-0 break-words font-display text-h2 font-bold text-primary">{subjectLabel(v.id)}</h2>
+              <span className={`mt-1 block text-body-sm text-secondary${mounted ? "" : " compte-a-verifier"}`}>
+                <span data-couverture={`${v.dispo}/${v.total}`} className="tnum whitespace-nowrap">{compte(v)}</span>
+                {v.coef != null && <span className="tnum whitespace-nowrap"> · coefficient {v.coef}</span>}
+              </span>
+            </span>
+            <span aria-hidden="true" className="shrink-0 text-h3 text-primary transition-transform duration-micro group-open:rotate-90">›</span>
+          </summary>
           {active && PAS_ENCORE_COUVERT[v.id]?.[active] && <p className="mt-3 text-body-sm text-secondary">{fr(PAS_ENCORE_COUVERT[v.id]![active]!)}</p>}
           <div className="bp-expanded:columns-2 bp-expanded:gap-12 bp-large:columns-3">
             {v.units.map((u) => (
@@ -102,8 +110,13 @@ export function ProgrammeMatieres({ matieres }: { matieres: MatiereView[] }) {
               </section>
             ))}
           </div>
-        </section>
+          <p className="pb-8 pt-4">
+            <Link href={subjectHref(v.id)} className="inline-flex min-h-touch items-center text-body-sm font-semibold text-primary underline decoration-border-soft underline-offset-4 hover:text-signal focus-ring">
+              {fr(`Leçons et cours écrits : ${subjectLabel(v.id)}`)}
+            </Link>
+          </p>
+        </details>
       ))}
-    </>
+    </div>
   );
 }

@@ -200,14 +200,15 @@ const BANK_NOTION = "/notions/pc/reactions-acido-basiques";
 const BATTERY = [
   // ── U1 table (the audit's measured victims) ──
   { name: "notion masthead h1 (A3 display-lg)", page: NOTION, sel: "h1", text: "Oscillations", fontKey: "display-lg", lineHeight: true, weight: "700", family: "Archivo", colorVar: "--color-text-primary" },
-  { name: "home h1", page: "/", sel: "h1", text: "Ta session", fontKey: "display", weight: "700", family: "Archivo" },
+  // (ADR 0055) L'accueil ouvre sur une énigme ; la carte de session et le programme n'y sont plus (/matieres).
+  { name: "home h1", page: "/", sel: "h1", text: "Comment savoir son âge", fontKey: "display", weight: "700", family: "Archivo" },
   // (G-04-001, accepté dans DECISIONS.md) Le slogan « Deux heures calmes, une notion à fond. » a été retiré de l'accueil.
-  { name: "home session-card h2 (Studio: display h1)", page: "/", sel: "section[aria-label*='session'] h2", fontKey: "h1", weight: "700", family: "Archivo" },
+  { name: "matières h1", page: "/matieres", sel: "h1", text: "Les matières", fontKey: "display", weight: "700", family: "Archivo" },
   // (Persistance-wave, 2026-07-07) shelf collapsed per matière — the trigger's
   // subject-label span is the "row title" typography at rest now; the old
   // per-card title only exists once a matière is expanded (see the SWEEP
   // below for the interactive check that opens one and asserts the cover).
-  { name: "programme: titre de matière", page: "/", sel: "[data-programme-matiere='pc'] header a", text: "Physique-Chimie", fontKey: "h4", family: "Archivo" },
+  { name: "programme: titre de matière", page: "/matieres", sel: "[data-programme-matiere='pc'] summary h2", text: "Physique-Chimie", fontKey: "h2", family: "Archivo" },
   { name: "404 hero display", page: "/nonexistent-xyz", sel: "span", text: "404", fontKey: "display", weight: "700" },
   { name: "404 h1", page: "/nonexistent-xyz", sel: "h1", text: "introuvable", fontKey: "h2", weight: "700" },
   // ── survivors (must stay green — regression tripwires) ──
@@ -245,7 +246,7 @@ const BATTERY = [
   { name: "no authoring flags rendered", page: NOTION, sel: "h2", text: "Exercice de type bac", notText: /à sourcer|synthèse —/ },
   { name: "prose headings carry no R-codes", page: NOTION, sel: ".prose-lesson h2[data-rung]", notText: /^R\d/ },
   // ── representative spacing (TOKENS.md §3: 8-pt grid) ──
-  { name: "session card padding = p-8 (32px)", page: "/", sel: "section[aria-label*='session'] > div", pad: 8 },
+  // (ADR 0055) la carte de session (p-8) n'existe plus ; le sweep « accueil » plus bas mesure les cibles de l'énigme.
   // ── breadcrumb stays designed size ──
   { name: "breadcrumb", page: NOTION, sel: "nav[aria-label*='Fil']", fontKey: "body-sm" },
   // ── Day-3 web-native texture invariants (audit amendment #3) ──
@@ -269,11 +270,11 @@ const BATTERY = [
   { name: "masthead band present (A3)", page: NOTION, sel: "[data-band='masthead']", present: true },
   { name: "LessonEnd present", page: NOTION, sel: "[data-lesson-end]", text: "Et maintenant", present: true },
   { name: "footer = C1 contents", page: NOTION, sel: "footer", text: "cadre de référence", present: true },
-  { name: "B1 primary action present", page: "/", sel: "main a[class*='btn-primary']", text: "Commencer", present: true },
+  { name: "B1 primary action present", page: "/", sel: "main a[class*='btn-primary']", text: "Trouver l’horloge", present: true },
   // D12 carve-out: « Ensuite dans le parcours » is the DASHBOARD-SPEC §3
   // zero-state wording (curriculum order, data-reco-source="parcours" — not
   // fabricated state); any OTHER « Ensuite » phrasing stays forbidden.
-  { name: "HONEST STATE: no fabricated progress", page: "/", sel: "main", notText: /en cours|Reprendre|vu récemment|Ensuite(?! dans le parcours)/, absentSel: "[role='progressbar']" },
+  { name: "HONEST STATE: no fabricated progress", page: "/", sel: "main", notText: /en cours|Reprendre|Continuer|À revoir|vu récemment|Ensuite/, absentSel: "[role='progressbar']" },
   // ── Day-5 attempt-first summit (audit C1): reasoning NEVER in DOM pre-commit ──
   { name: "R8 is attempt-first (no printed solutions)", page: NOTION, sel: "[data-exercise='r8-bac']", present: true, notText: /Raisonnement expert/ },
   { name: "R9 is attempt-first (no printed solutions)", page: NOTION, sel: "[data-exercise='r9-variation']", present: true, notText: /Raisonnement expert/ },
@@ -367,19 +368,23 @@ const BATTERY = [
   // Passe calme post-R6 : « COMMENCE ICI » doublait le bouton qu'il
   // annonçait (§11) — l'assertion garde le NOUVEAU cadrage : la carte
   // existe, porte l'action primaire, et l'eyebrow doublé ne revient pas.
-  { name: "D12 session card: action primaire présente", page: "/", sel: "section[aria-label='La session du jour'] [data-primary-action]", present: true },
-  { name: "D12 session card: l'eyebrow doublé ne revient pas (passe calme)", page: "/", sel: "section[aria-label='La session du jour']", present: true, notText: /Commence ici/ },
-  { name: "D12 session card: no « continuer » without state (§5)", page: "/", sel: "section[aria-label='La session du jour']", notText: /[Cc]ontinuer|Reprendre|Reprise/ },
-  { name: "D12 next-up: parcours wording + source anchor", page: "/", sel: "[data-reco-source='parcours']", text: "Ensuite dans le parcours", present: true },
-  { name: "D12 next-up: no « toi » without state (§3)", page: "/", sel: "[data-reco-source='parcours']", notText: /pour toi|[Rr]ecommandé/ },
-  { name: "Studio: le programme présent", page: "/", sel: "section[aria-label='Le programme']", present: true },
-  { name: "D12 mastery token links to its notion", page: "/", sel: "a[data-mastery-token][href^='/notions/']", present: true },
-  { name: "D12 zero-state: no token claims a state source (§5)", page: "/", sel: "main", present: true, absentSel: "[data-mastery-token][data-state-source]" },
-  { name: "Studio: couverture honnête (M/N, pas un score)", page: "/", sel: "[data-programme-matiere] [data-couverture]", text: "chapitres", present: true },
+  { name: "ADR 0055 énigme : l'action primaire est là", page: "/", sel: "[data-enigme] [data-primary-action][href='/pilote/radioactivite']", present: true },
+  { name: "ADR 0055 énigme : pas de « continuer » sans état (§5)", page: "/", sel: "[data-enigme]", present: true, notText: /[Cc]ontinuer|Reprendre|Reprise|pour toi|[Rr]ecommandé/ },
+  // Le fait vérifié (Richter et al., 2017) reste à la leçon : ni l'âge, ni la méthode, ni l'échec du carbone 14.
+  { name: "ADR 0055 énigme : la réponse n'est pas donnée", page: "/", sel: "[data-enigme]", present: true, notText: /315|300|milliers|thermolumi|silex|chauff|trop vieux|trop ancien/i },
+  { name: "ADR 0055 accueil : le chemin vers les matières", page: "/", sel: "main a[href='/matieres']", present: true },
+  { name: "ADR 0055 accueil : le chemin vers les examens blancs", page: "/", sel: "main a[data-lien-examens][href='/examens']", present: true },
+  { name: "ADR 0055 accueil : le chemin vers « Où j'en suis »", page: "/", sel: "main a[href='/ou-j-en-suis']", present: true },
+  { name: "ADR 0055 accueil : la liste des chapitres l'a quitté", page: "/", sel: "main", present: true, absentSel: "main [data-mastery-token], main a[href^='/notions/']" },
+  { name: "D12 mastery token links to its notion", page: "/matieres", sel: "a[data-mastery-token][href^='/notions/']", present: true },
+  { name: "ADR 0055 un chapitre qui a sa leçon y mène d'abord", page: "/matieres", sel: "a[data-chapitre='pc/decroissance-radioactive'][href='/pilote/radioactivite']", present: true },
+  { name: "D12 zero-state: no token claims a state source (§5)", page: "/matieres", sel: "main", present: true, absentSel: "[data-mastery-token][data-state-source]" },
+  { name: "Studio: couverture honnête (M/N, pas un score)", page: "/matieres", sel: "[data-programme-matiere] [data-couverture]", text: "chapitres", present: true },
   // The future milestone component MUST render [data-milestone] — this row
   // is the AttemptFirst contract (§1.6): absent until DEFINED and EARNED.
   { name: "D12 milestone slot: absent until earned (§1.6)", page: "/", sel: "main", present: true, absentSel: "[data-milestone]" },
   { name: "D12 forbidden dashboard vocabulary (§5)", page: "/", sel: "main", notText: /\d+\s?%|maîtrisé|streak|série de|\bXP\b|\bpoints\b|vu\s+\d+\s+fois/i },
+  { name: "D12 forbidden vocabulary: /matieres aussi", page: "/matieres", sel: "main", notText: /\d+\s?%|maîtrisé|streak|série de|\bXP\b|\bpoints\b|vu\s+\d+\s+fois/i },
   // ── Learner-model read layer (LEARNER-MODEL-SPEC §0.3/§8): the guard above
   //    now also bans "vu N fois" — `exhibited_count` is a BINARY flag under
   //    the coverage floor, never a confidence count, so no rendered string
@@ -936,7 +941,7 @@ try {
     // Persistance-wave (2026-07-07): the per-card caption is collapsed by
     // default now — the trigger's subject-count caption is the shelf-caption
     // typography visible at rest, same token, same contrast requirement.
-    { page: "/", sel: "[data-programme-matiere] [data-couverture]", label: "programme coverage" },
+    { page: "/matieres", sel: "[data-programme-matiere] [data-couverture]", label: "programme coverage" },
   ];
   const lum = `(c)=>{const [r,g,b]=c.match(/\\d+(\\.\\d+)?/g).map(Number);const f=(v)=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b)}`;
   for (const theme of ["light", "dark"]) {
@@ -1051,9 +1056,9 @@ try {
   // honest-state), et AUCUN Cover décoratif dans le programme (ils étaient
   // le problème : 5 motifs répétés sur 61 cartes).
   {
-    console.log(`\n[/] SWEEP: programme — sections par matière, couverture factuelle, zéro Cover`);
+    console.log(`\n[/matieres] SWEEP: programme — sections par matière, couverture factuelle, zéro Cover`);
     const spage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    await spage.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await spage.goto(`${BASE}/matieres`, { waitUntil: "networkidle" });
     const prog = await spage.evaluate(() => {
       const sections = [...document.querySelectorAll("[data-programme-matiere]")];
       const couvertures = sections.map((x) => x.querySelector("[data-couverture]")?.getAttribute("data-couverture") ?? "");
@@ -1066,8 +1071,8 @@ try {
           const [dispo, total] = c.split("/").map(Number);
           return dispo <= total && total > 0;
         }),
-        pourcentAffiche: /%/.test(document.querySelector("section[aria-label='Le programme']")?.textContent ?? ""),
-        coversDansProgramme: document.querySelectorAll("section[aria-label='Le programme'] [data-cover]").length,
+        pourcentAffiche: /%/.test(sections.map((x) => x.textContent).join(" ")),
+        coversDansProgramme: sections.reduce((n, x) => n + x.querySelectorAll("[data-cover]").length, 0),
       };
     });
     await spage.close();
@@ -1228,16 +1233,14 @@ try {
   // les compare à l'ordre du cadre, matière par matière. Une régression au
   // tri (n'importe lequel des quatre) rouvre la porte.
   {
-    console.log(`\n[/] SWEEP: la carte « Le programme » suit l'ordre du cadre, pas l'alphabet`);
+    console.log(`\n[/matieres] SWEEP: le programme suit l'ordre du cadre, pas l'alphabet`);
     const opage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    await opage.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await opage.goto(`${BASE}/matieres`, { waitUntil: "networkidle" });
     const rendu = await opage.evaluate(() =>
       Object.fromEntries(
         [...document.querySelectorAll("[data-programme-matiere]")].map((sec) => [
           sec.getAttribute("data-programme-matiere"),
-          [...sec.querySelectorAll("a[data-mastery-token][href^='/notions/']")].map((a) =>
-            a.getAttribute("href").replace("/notions/", "")
-          ),
+          [...sec.querySelectorAll("a[data-mastery-token]")].map((a) => a.getAttribute("data-chapitre")),
         ])
       )
     );
@@ -1306,7 +1309,7 @@ try {
   // continues to prove the unfiltered invariant unchanged. This sweep proves
   // the two NARROWED states on top of it, on its own isolated page/context.
   {
-    console.log(`\n[/] SWEEP: mastery map narrows by filière (official frameworks), never gates`);
+    console.log(`\n[/matieres] SWEEP: mastery map narrows by filière (official frameworks), never gates`);
     const cadre = (f) => new Set([...readFileSync(path.join(CONTENT_ROOT, "..", "docs", "referentiel", `${f}.yaml`), "utf8").matchAll(/notions_app:\s*\[([^\]]*)\]/g)].flatMap((m) => m[1].split(",").map((x) => x.trim().replace(/"/g, "").split("/").pop())));
     const CADRES = { pc: { maths: "maths-sexp", pc: "pc-pc", svt: "svt-pc" }, "sm-a": { maths: "maths-sm", pc: "pc-sm", svt: "svt-sma" } };
     // sans capacité à elle, gardée pour la géologie que le cadre demande
@@ -1329,16 +1332,16 @@ try {
 
     const gpage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 
-    await gpage.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await gpage.goto(`${BASE}/matieres`, { waitUntil: "networkidle" });
     await gpage.evaluate(() => localStorage.setItem("bac-filiere", "pc"));
     await gpage.reload({ waitUntil: "networkidle" });
     const pcState = await gpage.evaluate(() => ({
       tokens: document.querySelectorAll("[data-mastery-token]").length,
-      arithmetiquePresent: !!document.querySelector("[data-mastery-token][href='/notions/maths/arithmetique']"),
-      structuresPresent: !!document.querySelector("[data-mastery-token][href='/notions/maths/structures-algebriques']"),
+      arithmetiquePresent: !!document.querySelector("[data-mastery-token][data-chapitre='maths/arithmetique']"),
+      structuresPresent: !!document.querySelector("[data-mastery-token][data-chapitre='maths/structures-algebriques']"),
       // A known, unrelated PC notion must still be there — the narrowing must
       // not be over-eager.
-      knownPcNotionPresent: !!document.querySelector("[data-mastery-token][href='/notions/pc/rlc-serie']"),
+      knownPcNotionPresent: !!document.querySelector("[data-mastery-token][data-chapitre='pc/rlc-serie']"),
     }));
     checks++;
     if (pcState.tokens !== attendus.pc)
@@ -2580,15 +2583,16 @@ try {
       }
     }
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-    const d = await page.evaluate(() => ({
-      primary: document.querySelectorAll("[data-primary-action]").length,
-      tokens: document.querySelectorAll("[data-mastery-token]").length,
-    }));
+    const primary = await page.evaluate(() => document.querySelectorAll("[data-primary-action]").length);
+    // (ADR 0055) les chapitres sont sur /matieres : un lien par notion du disque, et jamais deux fois la même.
+    await page.goto(`${BASE}/matieres`, { waitUntil: "networkidle" });
+    const chapitres = await page.evaluate(() => [...document.querySelectorAll("[data-mastery-token]")].map((a) => a.getAttribute("data-chapitre")));
+    const d = { primary, tokens: chapitres.length, distincts: new Set(chapitres).size };
     checks++;
     if (d.primary !== 1) failures += fail(`[data-primary-action] count ${d.primary} ≠ 1 (§5: ONE primary action)`);
     else console.log(`  ✓ exactly one [data-primary-action]`);
     checks++;
-    if (expected === 0 || d.tokens !== expected) failures += fail(`[data-mastery-token] count ${d.tokens} ≠ ${expected} notions on disk`);
+    if (expected === 0 || d.tokens !== expected || d.distincts !== expected) failures += fail(`[data-mastery-token] count ${d.tokens} ≠ ${expected} notions on disk`);
     else console.log(`  ✓ ${d.tokens} mastery tokens == ${expected} notions on disk`);
   }
 
@@ -3380,20 +3384,69 @@ try {
   // already asserts "parcours" renders) but it WILL start mattering the
   // moment any build renders a live NextUp pick, with zero further
   // dom-truth changes needed.
+  // (ADR 0055) `NextUp` a quitté l'accueil : ce que l'accueil propose vient maintenant du journal de l'appareil.
+  // La même exigence, sur sa nouvelle source : aucune proposition sans un fait du journal, et chaque proposition
+  // d'accord avec lui. Quatre élèves : jamais venu, revenu, revenu sans rien à revoir, révision du jour faite.
   {
-    console.log(`\n[/] SWEEP: data-reco-source is always one of the known predicates`);
-    const KNOWN_RECO_SOURCES = ["misconception-active", "reprise", "revision", "parcours"];
-    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-    const sources = await page.evaluate(() =>
-      [...document.querySelectorAll("[data-reco-source]")].map((el) => el.getAttribute("data-reco-source"))
-    );
-    checks++;
-    if (sources.length === 0) failures += fail("no [data-reco-source] element found — NextUp not rendering");
-    else if (sources.some((s) => !KNOWN_RECO_SOURCES.includes(s)))
-      failures += fail(
-        `unknown data-reco-source value(s): ${sources.filter((s) => !KNOWN_RECO_SOURCES.includes(s)).join(", ")}`
-      );
-    else console.log(`  ✓ data-reco-source ∈ {${KNOWN_RECO_SOURCES.join(", ")}} (found: ${sources.join(", ")})`);
+    console.log(`\n[/] SWEEP: accueil — ce qu'il propose vient du journal, et de rien d'autre (ADR 0055)`);
+    const J = 86_400_000;
+    let nEv = 0;
+    const ev = (jours, o) => ({ v: 1, id: `dt${++nEv}`, t: new Date(Date.now() - jours * J + nEv).toISOString(), seance: `s${jours}`, ...o });
+    const etape = (jours, notion, index, total) => ev(jours, { type: "lecon_etape", notion, cle: "x", index, total });
+    const exo = (jours, notion, gabarit, juste, type = "exo_reponse") => ev(jours, { type, notion, gabarit, graine: 7, question: 0, qtype: "nombre", essai: 1, juste, erreur: null });
+    const manquees = [exo(3, "suites", "limite-geometrique", false), exo(2, "radioactivite", "equation-desintegration", false)];
+    const eleves = {
+      "jamais venu": null,
+      revenu: [...manquees, etape(1, "radioactivite", 12, 45)],
+      "rien à revoir": [etape(1, "limites", 33, 33)],
+      "révision faite": [...manquees, etape(1, "radioactivite", 12, 45), ...["a", "b", "c"].map((g) => exo(0, "suites", g, true, "revision_reponse"))],
+    };
+    const attendus = {
+      "jamais venu": (m) => m.h1.length === 1 && /son âge/.test(m.h1[0]) && m.enigme && !m.reprise && m.primaire.join() === "/pilote/radioactivite",
+      revenu: (m) => m.h1.join() === "Décroissance radioactive" && !m.enigme && /étape 12 sur 45/.test(m.texte) && m.primaire.join() === "/pilote/radioactivite" && m.revision && /manquée il y a 3 jours/.test(m.texte),
+      "rien à revoir": (m) => m.h1.join() === "Les limites" && /Rien à revoir aujourd’hui/.test(m.texte) && !m.revision && m.primaire.join() === "/pilote/limites/exercices",
+      "révision faite": (m) => /C’est fait pour aujourd’hui/.test(m.texte) && !m.revision,
+    };
+    for (const [nom, journal] of Object.entries(eleves)) {
+      const ctx = await browser.newContext({ viewport: { width: 360, height: 800 } });
+      await ctx.addInitScript((j) => { if (j) localStorage.setItem("bac-journal-v1", JSON.stringify(j)); }, journal);
+      const lire = (p) => p.evaluate(() => {
+        const visible = (e) => e.getClientRects().length > 0;
+        const main = document.querySelector("main");
+        return {
+          h1: [...main.querySelectorAll("h1")].filter(visible).map((e) => e.textContent.trim()),
+          enigme: [...main.querySelectorAll("[data-enigme]")].some(visible),
+          reprise: [...main.querySelectorAll("[data-reprise]")].some(visible),
+          revision: !!main.querySelector("a[data-lien-revision]"),
+          primaire: [...main.querySelectorAll("[data-primary-action]")].filter((e) => visible(e) || e.closest("[data-enigme]") && visible(e.closest("[data-enigme]"))).map((e) => e.getAttribute("href")),
+          texte: main.innerText,
+          h: main.scrollHeight,
+          petites: [...main.querySelectorAll("a, button, label")].filter(visible).filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent.trim().slice(0, 30)),
+        };
+      });
+      const erreurs = [];
+      const p = await ctx.newPage();
+      p.on("pageerror", (e) => erreurs.push(e.message.slice(0, 90)));
+      await p.goto(`${BASE}/`, { waitUntil: "networkidle" });
+      await p.waitForTimeout(600);
+      const m = await lire(p);
+      // la même page, JavaScript de Next bloqué : c'est ce que l'élève en 3G voit pendant de longues secondes
+      const q = await ctx.newPage();
+      await q.route("**/_next/static/chunks/**", (x) => x.abort());
+      await q.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+      const avant = await lire(q);
+      await ctx.close();
+      checks += 4;
+      if (erreurs.length) failures += fail(`${nom} : ${erreurs[0]}`);
+      else if (!attendus[nom](m)) failures += fail(`${nom} : ${JSON.stringify({ ...m, texte: m.texte.slice(0, 260) })}`);
+      else console.log(`  ✓ ${nom} : « ${m.h1[0]} » → ${m.primaire[0]}`);
+      if (avant.h1.join() !== m.h1.join() || avant.primaire.join() !== m.primaire.join()) failures += fail(`${nom} : avant JavaScript, l'accueil montre autre chose (« ${avant.h1.join()} » → ${avant.primaire.join()}) que « ${m.h1.join()} » → ${m.primaire.join()}`);
+      else console.log(`  ✓ ${nom} : la même proposition avant JavaScript`);
+      if (m.petites.length) failures += fail(`${nom} : cible(s) sous 44 px au téléphone : ${m.petites.join(" | ")}`);
+      else console.log(`  ✓ ${nom} : toutes les cibles font 44 px`);
+      if (m.h > 2.6 * 800) failures += fail(`${nom} : l'accueil fait ${m.h} px, plus de deux écrans et demi de téléphone`);
+      else console.log(`  ✓ ${nom} : ${m.h} px de haut à 360 px de large`);
+    }
   }
 
   // (Attempt-event write path, Lane E) OFF-MODE NETWORK SILENCE: the answer
@@ -4020,7 +4073,7 @@ try {
   {
     console.log("\n[clavier] SWEEP: le lien d'évitement est premier, visible au focus, et déplace le focus");
     const kpage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    for (const route of ["/", "/examens", "/matieres/pc", NOTION, "/commencer"]) {
+    for (const route of ["/", "/examens", "/matieres", "/revision", "/matieres/pc", NOTION, "/commencer"]) {
       await kpage.goto(`${BASE}${route}`, { waitUntil: "networkidle" });
       await kpage.keyboard.press("Tab");
       checks++;
@@ -4084,7 +4137,7 @@ try {
   {
     console.log("\n[400 %] SWEEP: reflow à 320 × 256 px (1280 × 1024 zoomé à 400 %)");
     const zpage = await browser.newPage({ viewport: { width: 320, height: 256 } });
-    const temoins = ["/", "/examens", "/examens/spc-2023-normale", "/matieres/pc", NOTION,
+    const temoins = ["/", "/matieres", "/revision", "/examens", "/examens/spc-2023-normale", "/matieres/pc", NOTION,
                      "/notions/philo/analyse-de-texte", "/commencer"];
     for (const route of temoins) {
       await zpage.goto(`${BASE}${route}`, { waitUntil: "networkidle" });

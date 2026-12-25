@@ -72,6 +72,8 @@ for (const m of readdirSync("../content")) {
 const examens = execSync("node scripts/routes-examens.mjs", { cwd: process.cwd(), encoding: "utf8" }).trim().split(" ");
 const AUTRES = ESSAI ? ["/"] : [
   "/",
+  "/matieres",
+  "/revision",
   "/matieres/maths",
   "/matieres/pc",
   "/matieres/svt",

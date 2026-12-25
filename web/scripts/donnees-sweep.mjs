@@ -213,7 +213,8 @@ async function intention({ economise = false } = {}) {
   }
   const c = await compteur(ctx, p);
   await c.cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
-  await p.goto(`${BASE}/`, { waitUntil: "load", timeout: 120000 });
+  await p.goto(`${BASE}/matieres`, { waitUntil: "load", timeout: 120000 }); // les chapitres y sont (ADR 0055)
+  await p.locator("#philo > summary").click({ timeout: 5000 });
   await p.waitForTimeout(3000);
   const avant = c.bilan().total;
   c.marquer("geste");
@@ -237,7 +238,7 @@ if (PORTE) {
   // Une leçon et sa page d'exercices en font partie : leur barre employait le lien de Next, et chaque leçon tirait
   // « Où j'en suis » (236 ko). On compte toute page tirée (`rsc`), pas seulement celles qui portent l'en-tête de
   // préchargement : un `prefetch` écrit à la main ne l'envoie pas.
-  for (const r of ["/", "/matieres/pc", "/examens", "/pilote/suites", "/pilote/suites/exercices"]) {
+  for (const r of ["/", "/matieres", "/matieres/pc", "/examens", "/pilote/suites", "/pilote/suites/exercices"]) {
     const b = await froid(r, { defiler: true });
     if (b.rsc > 0)
       echecs.push(
@@ -288,7 +289,7 @@ console.log("═".repeat(96));
 console.log("octets de FIL (corps compressé + en-têtes), cache vide, écran 390 px\n");
 
 /* ── PASSE A — les pages de LISTE ─────────────────────────────────────── */
-const LISTES = ["/", "/matieres/maths", "/matieres/pc", "/matieres/svt", "/matieres/philo", "/examens", "/commencer"];
+const LISTES = ["/", "/matieres", "/matieres/maths", "/matieres/pc", "/matieres/svt", "/matieres/philo", "/examens", "/commencer"];
 console.log("=== PASSE A — les pages de liste : ce qu'on paie sans rien demander\n");
 console.log(`${"route".padEnd(20)} ${"avant".padStart(8)} ${"après".padStart(8)} ${"défilé".padStart(8)} ${"TOTAL".padStart(8)}   ${"préchargé".padStart(9)} ${"req.".padStart(5)}`);
 console.log("─".repeat(96));

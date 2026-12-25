@@ -78,6 +78,9 @@ const URLS = {
   "/connexion": "/connexion",
   "/examens": "/examens",
   "/examens/[id]": "/examens/sm-2025-normale",
+  "/matieres": "/matieres",
+  "/ou-j-en-suis": "/ou-j-en-suis",
+  "/revision": "/revision",
   "/matieres/[subject]": "/matieres/pc",
   "/notions/[subject]/[slug]": "/notions/pc/rlc-serie",
   // la leçon pilote au nouveau format (refonte 2026-10) : elle porte le header du site

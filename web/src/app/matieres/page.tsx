@@ -1,7 +1,7 @@
 /**
  * /matieres — les matières et leurs chapitres (ADR 0055 : ils occupaient l'accueil).
  *
- * La filière en tête, un accès direct à chaque matière, puis tous les chapitres dans l'ordre du cadre. En bas, les repères
+ * La filière en tête, puis les matières, repliées : chacune s'ouvre sur ses chapitres, dans l'ordre du cadre. En bas, les repères
  * de l'examen : semaines restantes, coefficients, sujet de maths.
  */
 import type { Metadata } from "next";
