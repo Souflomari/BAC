@@ -75,7 +75,7 @@ export function RevisionDuJour() {
   const carte = typeof etat === "object" ? etat.cartes[k] : undefined;
   const fini = typeof etat === "object" && !carte;
   return (
-    <div data-revision="">
+    <div data-revision="" className="min-h-screen">
       <p className="text-body-sm font-semibold text-signal">{carte && n > 1 ? `Question ${k + 1} sur ${n}` : fini && n > 0 ? "Révision du jour" : "\u00a0"}</p>
       <h1 ref={titre} tabIndex={-1} className="mt-1 font-display text-h1 font-bold text-primary focus:outline-none">
         {fini && n > 0 ? "C’est fini pour aujourd’hui" : "À revoir aujourd’hui"}
@@ -301,7 +301,8 @@ function Fin({ jouees, manquees, faites }: { jouees: number; manquees: number; f
   return (
     <>
       <p className="mt-4 max-w-lead text-body-lg text-secondary">{phrase}</p>
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+      {reprise && <p className="mt-6 text-body text-primary">{fr(`Ta leçon en cours : ${TITRES_LECONS[reprise.cle]}`)}</p>}
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
         <Link href={reprise?.href ?? "/matieres"} data-primary-action="" className="btn-primary w-full focus-ring bp-medium:w-auto">
           {reprise ? reprise.action : "Choisir une leçon"}
         </Link>
@@ -309,7 +310,6 @@ function Fin({ jouees, manquees, faites }: { jouees: number; manquees: number; f
           Accueil
         </Link>
       </div>
-      {reprise && <p className="mt-2 text-body-sm text-secondary">{fr(TITRES_LECONS[reprise.cle])}</p>}
     </>
   );
 }

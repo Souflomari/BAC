@@ -70,7 +70,7 @@ export function ProgrammeMatieres({ matieres }: { matieres: MatiereView[] }) {
   return (
     <div className="mt-6 border-t-2 border-accent">
       {vues.map((v) => (
-        <details key={v.id} id={v.id} open={ouvertes.includes(v.id)} onToggle={(e) => noter(v.id, e.currentTarget.open)} data-programme-matiere={v.id} data-filieres={v.filieres.join(" ")} className="group scroll-mt-20 border-b border-soft">
+        <details key={v.id} id={v.id} open={ouvertes.includes(v.id)} onToggle={(e) => noter(v.id, e.currentTarget.open)} data-programme-matiere={v.id} data-filieres={v.filieres.join(" ")} className="group/matiere scroll-mt-20 border-b border-soft">
           <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 state-layer focus-ring [&::-webkit-details-marker]:hidden">
             <span className="min-w-0">
               <h2 className="min-w-0 break-words font-display text-h2 font-bold text-primary">{subjectLabel(v.id)}</h2>
@@ -79,7 +79,7 @@ export function ProgrammeMatieres({ matieres }: { matieres: MatiereView[] }) {
                 {v.coef != null && <span className="tnum whitespace-nowrap"> · coefficient {v.coef}</span>}
               </span>
             </span>
-            <span aria-hidden="true" className="shrink-0 text-h3 text-primary transition-transform duration-micro group-open:rotate-90">›</span>
+            <span aria-hidden="true" className="shrink-0 text-h3 text-primary transition-transform duration-micro group-open/matiere:rotate-90">›</span>
           </summary>
           {active && PAS_ENCORE_COUVERT[v.id]?.[active] && <p className="mt-3 text-body-sm text-secondary">{fr(PAS_ENCORE_COUVERT[v.id]![active]!)}</p>}
           <div className="bp-expanded:columns-2 bp-expanded:gap-12 bp-large:columns-3">

@@ -26,7 +26,7 @@ const CHOIX = [
   {
     id: "carbone",
     texte: "Mesurer le carbone 14 de l’os",
-    retour: "C’est une vraie horloge : dans un os, le carbone 14 disparaît à un rythme connu. Reste une question : jusqu’où remonte-t-elle ?",
+    retour: "C’est une vraie horloge : dans un os, le carbone 14 disparaît à un rythme connu. Reste une question : jusqu’où peut-elle remonter ?",
   },
   {
     id: "pierres",
