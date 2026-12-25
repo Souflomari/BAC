@@ -99,7 +99,7 @@ et $(C)$ sa courbe représentative dans un repère orthonormé $(O, \vec{i}, \ve
 7. Soit $g$ la restriction de la fonction $f$ à l'intervalle $[1, +\infty[$
    a) (0,5) Montrer que la fonction $g$ admet une fonction réciproque $g^{-1}$ définie sur un intervalle $J$ qu'on déterminera.
    b) (0,75) Construire dans le même repère $(O, \vec{i}, \vec{j})$ la courbe représentative de la fonction $g^{-1}$
-8. On considère la fonction $h$ définie sur $\mathbb{R}$ par $\begin{cases} h(x) = x^3 + 3x & ;\ x \le 0 \\ h(x) = 2x\ln x - 2x & ;\ x > 0 \end{cases}$
+8. on considère la fonction $h$ définie sur $\mathbb{R}$ par $\begin{cases} h(x) = x^3 + 3x & ;\ x \le 0 \\ h(x) = 2x\ln x - 2x & ;\ x > 0 \end{cases}$
    a) (0,5) Etudier la continuité de $h$ au point $0$
    b) (0,5) Etudier la dérivabilité de la fonction $h$ à gauche au point $0$ puis interpréter géométriquement le résultat.
    c) (0,25) La fonction $h$ est-elle dérivable au point $0$ ? justifier.
