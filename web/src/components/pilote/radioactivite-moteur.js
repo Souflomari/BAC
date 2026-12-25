@@ -88,9 +88,10 @@ const dateReste=n=>[...D.vie].sort((a,b)=>a-b)[NF-n-1];
 const quand=t=>ent(arrondi(t));
 // la courbe de l'élève, comparée à la loi : où s'en écarte-t-elle, et quelle idée cela trahit
 function lireTrace(){
-  const v=S.trace;if(!v)return `Il en reste <b>${N(TMAX)}</b>. La chute est rapide au début, puis de plus en plus lente.`;
-  // le même instant, chez lui et dans la loi : l'écart se dit en atomes
-  const ici=Math.round(NF*v[Math.round((v.length-1)/3)]),la=Math.round(moyenne(TMAX/3)),chiffre=`À ${ent(TMAX/3)} ans, tu en avais laissé ${ici} ; il en reste environ ${la}.`;
+  const v=S.trace,f=v&&formeTrace(v);if(!v)return `Il en reste <b>${N(TMAX)}</b>. La chute est rapide au début, puis de plus en plus lente.`;
+  // l'écart se dit en atomes, à la date où il est le plus grand dans le sens annoncé (« lente » : trop d'atomes chez lui)
+  const sens=f==='rapide'?-1:1,ecart=t=>sens*(NF*v[Math.round((v.length-1)*t/TMAX)]-moyenne(t));
+  const t0=[5000,10000,15000,20000].reduce((a,b)=>ecart(b)>ecart(a)?b:a),chiffre=ecart(t0)<8?'':`À ${ent(t0)} ans, tu en avais laissé ${Math.round(NF*v[Math.round((v.length-1)*t0/TMAX)])} ; il en reste environ ${Math.round(moyenne(t0))}.`;
   const fin='En vrai, ils partent vite au début, quand ils sont nombreux, puis de plus en plus lentement.';
   return {
     juste:'Ta courbe suit presque la vraie : bien vu. Vite au début, puis de plus en plus lentement.',
@@ -102,7 +103,7 @@ function lireTrace(){
     rapide:`Tu les as fait partir plus vite qu’en vrai. ${chiffre}`,
     escalier:'Tu as dessiné des marches : des départs par à-coups. En vrai, il en part à tout moment, et de moins en moins à la fois.',
     aucun:`Tu les as presque tous gardés. ${fin}`,
-    remonte:'Ta courbe remonte : un atome parti ne revient pas, le nombre ne peut que baisser.'}[formeTrace(v)];}
+    remonte:'Ta courbe remonte : un atome parti ne revient pas, le nombre ne peut que baisser.'}[f];}
 // un bouton « passer » : seulement si la question d'entrée est réussie du premier coup
 const saut=(cle,vers,oui,non)=>({get html(){return ctx.juste(cle)?`<button type="button" class="ctl-btn alt saut" data-aller="${vers}">${oui} →</button>`:`<p class="small">${non}</p>`;}});
 const STEPS=[
@@ -142,7 +143,7 @@ const STEPS=[
   pari:{reveal:[{p:{rv:1},d:900}],...BET([
     ['Il a raison : son tour va venir','C’est vrai d’une ampoule, pas d’un atome : il ne s’use pas. Les deux ont la même chance de partir, à chaque instant.'],
     ['C’est l’inverse : le vieux est plus solide','Le vieux a eu de la chance, il n’est pas plus solide. Les deux ont la même chance de partir, à chaque instant.'],
-    ['Les deux ont la même chance de partir','Oui : un atome n’a pas de mémoire et ne s’use pas. Son âge ne change rien.',1]])}},
+    ['Les deux ont la même chance : rien ne s’use','Oui : un atome n’a pas de mémoire et ne s’use pas. Son âge ne change rien.',1]])}},
 {cle:'v-part',beat:1,scene:'tranches',set:{rv:0},sujet:'une part de ce qui reste',
   text:['Un autre élément, plus rapide. Sur 1 000 atomes, 100 partent pendant la première minute.','Plus tard, il n’en reste que 500. Combien partent pendant la minute qui suit ?'],
   verifie:{reveal:[{p:{rv:1},d:900}],...VF([
@@ -157,7 +158,7 @@ const STEPS=[
   text:[{t:`De 400 à 200 atomes, il a fallu ${ent(T14)} ans.`,a:0},'Et pour passer de 200 à 100, il faudra…'],
   pari:{reveal:[{p:{st2:1},d:1400}],...BET([
     ['moins longtemps : il y en a moins à perdre','Il y en a moins à perdre, mais il en part aussi moins à la fois. Regarde la deuxième marche : même largeur.'],
-    ['exactement autant','Oui : la deuxième marche a la même largeur. Peu importe combien il en reste, la moitié part dans le même temps.',1],
+    ['exactement autant : c’est encore la moitié','Oui : la deuxième marche a la même largeur. Peu importe combien il en reste, la moitié part dans le même temps.',1],
     ['plus longtemps : les derniers résistent','Les survivants ont eu de la chance, ils ne résistent pas mieux. Regarde la deuxième marche : même largeur.']])}},
 {cle:'demivie',beat:2,scene:'loi',seq:[{p:{st3:1},d:1100},{p:{st4:1,nom:1},d:1100,w:300}],
   text:[{t:'Encore la moitié : 50, puis 25. Toutes les marches ont la même largeur.',a:1},
@@ -176,7 +177,7 @@ const STEPS=[
   pari:{reveal:[{p:{rest:1},d:1400},{p:{stairs:1},d:1600}],...BET([
     ['Vers 1 min 30 s',`Un quart, c’est la moitié de la moitié : deux demi-vies, donc vers 2 min. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}, presque un quart.`],
     ['Vers 2 min',`Oui : la moitié de la moitié, deux demi-vies. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}, presque un quart.`,1],
-    ['Vers 4 min',`Quatre minutes, ce serait quatre demi-vies : un seizième. Le quart, c’est deux demi-vies, vers 2 min. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}.`]])}},
+    ['Vers 4 min',`Quatre minutes, c’est trop : il en resterait bien moins qu’un quart. Le quart, c’est deux demi-vies, vers 2 min. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}.`]])}},
 {cle:'v-demivie',beat:2,scene:'loi',set:{st1:0,st2:0,st3:0,st4:0,stSym:1,stN:0,ans:0},sujet:'N₀/2ⁿ après n demi-vies',
   text:['L’iode 131 a une demi-vie de 8 jours.',`Au bout de 32 jours, quelle part des noyaux initiaux ${N0} reste-t-il ?`],
   verifie:{reveal:[{p:{st1:1},d:700},{p:{st2:1},d:700},{p:{st3:1},d:700},{p:{st4:1},d:700}],...VF([
@@ -184,8 +185,8 @@ const STEPS=[
     [`${N0}/4`,false,'On divise par 2 à chaque demi-vie, pas par le nombre de demi-vies.','Divise-t-on par le nombre de demi-vies ?'],
     [`15${N0}/16`,false,'Ce sont les noyaux désintégrés, pas ceux qui restent.','Est-ce ce qui reste, ou ce qui est parti ?'],
     ['0',false,'La courbe ne touche jamais zéro : à chaque demi-vie, il reste la moitié.','La courbe touche-t-elle zéro ?']]),
-    jumelle:{text:`Le thoron a une demi-vie d’environ 1 minute. Quelle part de ${N0} reste-t-il au bout de 5 minutes ?`,opts:VF([
-      [`${N0}/32`,true,'5 demi-vies : on divise cinq fois par 2, et 2 × 2 × 2 × 2 × 2 = 32.'],[`${N0}/5`,false,'On divise par 2 à chaque demi-vie : cinq fois par 2, pas une fois par 5.'],[`${N0}/10`,false,'On ne multiplie pas 2 par 5 : on divise cinq fois par 2, donc par 32.']]).opts}}},
+    jumelle:{text:`Le thoron a une demi-vie d’environ 1 minute. Quelle part de ${N0} reste-t-il au bout de 6 minutes ?`,opts:VF([
+      [`${N0}/64`,true,'6 demi-vies : on divise six fois par 2, et 2 × 2 × 2 × 2 × 2 × 2 = 64.'],[`${N0}/6`,false,'On divise par 2 à chaque demi-vie : six fois par 2, pas une fois par 6.'],[`${N0}/12`,false,'On ne multiplie pas 2 par 6 : on divise six fois par 2, donc par 64.']]).opts}}},
 
 /* ===== 3. écrire la désintégration ===== */
 {cle:'sav-test',beat:3,scene:'atome',set:{atom:1,zoom:0,q:1,nota:0,iso:0,emit:0},sujet:'la composition d’un noyau',
@@ -311,7 +312,7 @@ const STEPS=[
 
 /* ===== 5. les grandeurs ===== */
 {cle:'ln2',beat:5,scene:'loi',set:{th:0,st1:0,n0:1,pente:0},
-  text:[`D’où vient le ln 2 de la demi-vie ? Écris qu’au bout de ${Th}, il reste la moitié.`],
+  text:[`Peut-on calculer la demi-vie à partir de λ ? Écris qu’au bout de ${Th}, il reste la moitié.`],
   deriv:[
     {tex:tx`N_0\,e^{-\lambda t_{1/2}}=\dfrac{N_0}{2}`,alt:'N₀ e^(−λ t½) = N₀/2',r:'La définition de la demi-vie, avec la loi de décroissance.'},
     {tex:tx`e^{-\lambda t_{1/2}}=\dfrac12\iff e^{\lambda t_{1/2}}=2`,alt:'e^(−λ t½) = 1/2 ⇔ e^(λ t½) = 2',r:`On divise par ${N0}, qui n’est pas nul, puis on prend l’inverse.`}],
@@ -350,7 +351,7 @@ const STEPS=[
   verifie:{fixe:true,...VF([
     ['37 %',false,'37 %, c’est ce qui reste à <i>t</i> = τ : e<sup>−1</sup> ≈ 0,37. Désintégrés : 100 % − 37 % = 63 %.','Est-ce la part qui reste, ou celle qui est partie ?'],
     ['50 %',false,`Ça, c’est à <i>t</i> = ${Th}. Or τ est plus long que ${Th} (${Th} ≈ 0,69 τ) : plus de la moitié est partie.`,'À quel instant la moitié exactement est-elle partie ?'],
-    ['63 %',true,'Oui : il reste e<sup>−1</sup> ≈ 37 %, donc 63 % se sont désintégrés. C’est le repère des 63 % sur une courbe.']])}},
+    ['63 %',true,'Oui : il reste e<sup>−1</sup> ≈ 37 %, donc 63 % se sont désintégrés. Sur la courbe, on lit les 37 % qui restent.']])}},
 
 /* ===== 6. la datation ===== */
 {cle:'horloge',beat:6,scene:'horloge',set:{curve:0,st:0,r:30,line:0,age:0,xmax:40000,irh:0},seq:[{p:{curve:1},d:1800},{p:{st:1},d:900}],
@@ -362,7 +363,7 @@ const STEPS=[
     [`Entre ${ent(T14)} et ${ent(2*T14)} ans`,'Oui : 30 % est entre 50 % et 25 %, donc entre une et deux demi-vies.',1],
     [`Plus de ${ent(3*T14)} ans`,'Après trois demi-vies, il ne resterait que 12,5 %. 30 % est entre 50 % et 25 % : entre une et deux demi-vies.']])}},
 {cle:'erreur',beat:6,scene:'horloge',set:{curve:1,st:1,line:0,age:0,r:25,xmax:40000,irh:0},sujet:'la moitié de ce qui reste',
-  text:['Un élève date un charbon. Son activité vaut 25 % de celle d’un bois vivant. Il écrit :',{t:`« En ${ent(T14)} ans, il perd 50 %. Il a perdu 75 %, soit une fois et demie plus : il a donc ${ent(1.5*T14)} ans. »`,fort:true},'Que lui réponds-tu ?'],
+  text:['Un élève date un charbon. Son activité vaut 25 % de celle d’un bois vivant. Il écrit :',{t:`« En ${ent(T14)} ans, il perd 50 %. Il a perdu 75 %, une fois et demie cela : il a donc ${ent(1.5*T14)} ans. »`,fort:true},'Que lui réponds-tu ?'],
   pari:{reveal:[{p:{line:1,age:1},d:1300}],...VF([
     ['« Tu enlèves toujours la même quantité. »',true,`Oui : la deuxième demi-vie emporte la moitié de ce qui <b>reste</b>, soit 25 %. De 100 à 50, puis de 50 à 25 : deux demi-vies, ${ent(2*T14)} ans.`],
     ['« Le charbon a perdu 25 %, pas 75 %. »',false,'S’il reste 25 %, alors 75 % sont bien partis : cette phrase est juste.','75 % partis, 25 % restants : est-ce que ces deux phrases se contredisent ?'],
@@ -382,24 +383,26 @@ const STEPS=[
   deriv:[
     {tex:tx`t_1=\dfrac{${TN(T14)}}{\ln 2}\times\ln\dfrac{1}{0{,}30}`,alt:`t₁ = (${ent(T14)} / ln 2) × ln(1 / 0,30)`,r:`On remplace ${Th} = ${ent(T14)} ans et <i>a</i><sub>0</sub>/<i>a</i><sub>1</sub> = 1/0,30.`},
     {tex:tx`t_1\approx ${TN(T14/Math.LN2)}\ \text{ans}\times ${TN(Math.log(1/0.3),3)}`,alt:`t₁ ≈ ${ent(T14/Math.LN2)} ans × ${fr(Math.log(1/0.3),3)}`,r:`${ent(T14)} / ln 2 ≈ ${ent(T14/Math.LN2)} ans, et ln(1/0,30) ≈ ${fr(Math.log(1/0.3),3)}.`},
-    {tex:tx`t_1\approx ${TN(sig3(AGE30))}\ \text{ans}`,alt:`t₁ ≈ ${ent(sig3(AGE30))} ans`,r:()=>`Entre une et deux demi-vies, comme ton estimation.${S.t.lecture?` Tes 400 atomes disaient ${quand(S.t.lecture)} ans.`:''}`,p:{age:1}}]},
+    {tex:tx`t_1\approx ${TN(sig3(AGE30))}\ \text{ans}`,alt:`t₁ ≈ ${ent(sig3(AGE30))} ans`,r:()=>`Entre une et deux demi-vies, comme la courbe le montrait.${S.t.lecture?` Tes 400 atomes disaient ${quand(S.t.lecture)} ans.`:''}`,p:{age:1}}]},
 {cle:'irhoud',beat:6,scene:'foule',tag:'Retour à Jebel Irhoud',set:{t:0,choisi:-1},
   text:[`Reprends tes 400 atomes, et l’âge du crâne. La mesure dit ${ent(IRHOUD)} ans (300 000, c’était l’arrondi) : ${fr(IRH_DV,0)} demi-vies du carbone 14.`,'Combien d’atomes reste-t-il pour lire l’heure ?'],
   pari:{reveal:[{p:{t:IRHOUD},d:3200}],...BET([
     ['Une dizaine : c’est peu, mais mesurable',`Il n’en reste aucun, et bien avant cela. Même dans un gramme de carbone, qui en contient ${sciH(N_C14_1G)} au départ, il n’en resterait presque sûrement pas un seul.`],
-    ['Aucun',`Oui. Même dans un gramme de carbone, qui en contient ${sciH(N_C14_1G)} au départ, il n’en resterait presque sûrement pas un seul.`,1],
+    ['Aucun : tous sont partis depuis longtemps',`Oui. Même dans un gramme de carbone, qui en contient ${sciH(N_C14_1G)} au départ, il n’en resterait presque sûrement pas un seul.`,1],
     ['La moitié : cela dépend de la chance','Le hasard joue sur quelques atomes, pas sur la moitié d’une foule. Après tant de demi-vies, il n’en reste aucun.']]),
     apres:{tex:[[tx`\dfrac{N}{N_0}=\dfrac{1}{2^{${TN(IRH_DV)}}}\approx ${TS(IRH_FRAC)}`,`N/N₀ = 1/2^${fr(IRH_DV,0)} ≈ ${fr(IRH_FRAC*1e17,1)} × 10^−17`]],
       html:'<p class="small">Au-delà de 50 000 ans environ, cette horloge est arrêtée. Un os plus vieux paraît sans âge, ou bien trop jeune.</p>'}}},
 {cle:'choisir',beat:6,scene:'choix',set:{obj:0,vin:0},seq:[{p:{obj:1},d:1600,w:300}],
-  text:['Pour dater, on choisit un [[radioelement|radioélément]] dont la demi-vie est du même ordre que l’âge à mesurer.',{t:'Trop courte, il n’en reste rien ; trop longue, presque rien n’a changé : la différence ne se mesure pas.',a:0},{t:'Pour Jebel Irhoud, aucun des trois ne convient. Il a fallu une autre idée.',a:0}]},
+  text:['Pour dater, on choisit un [[radioelement|radioélément]] dont la demi-vie est du même ordre que l’âge à mesurer.',{t:'Trop courte, il n’en reste rien ; trop longue, presque rien n’a changé : la différence ne se mesure pas.',a:0},{t:'Pour le crâne de Jebel Irhoud, aucun des trois ne convient. Il a fallu une autre idée.',a:0}]},
 {cle:'v-datation',beat:6,scene:'choix',set:{obj:1,vin:0},sujet:'choisir le radioélément',
   text:['Pour vérifier l’âge d’un vin d’une dizaine d’années, quel radioélément choisir ?'],
   verifie:{...VF([
     [`le tritium (${fr(T_TRITIUM,1)} ans)`,true,'Oui : sa demi-vie est à l’échelle de 10 ans. En 10 ans, il en disparaît près de la moitié : la différence se mesure bien.'],
     [`le carbone 14 (${ent(T14)} ans)`,false,`En 10 ans, le carbone 14 ne perd que ${fr(PERTE_C14_10,2)} % : la différence serait trop petite pour être mesurée.`,'En 10 ans, quelle part du carbone 14 a disparu ?'],
     [`le potassium 40 (${milliards(T_K40,2)})`,false,'En 10 ans, il ne perd que quelques milliardièmes : rien de mesurable.','Sa demi-vie est-elle à l’échelle de 10 ans ?']]),reveal:[{p:{vin:1},d:900}]}},
-{cle:'silex',beat:6,scene:'grotte',tag:'2017 · Jebel Irhoud',set:{q:0,a40:0,a300:0,silex:1,flam:0,ch:0,glow:0},seq:[{p:{flam:1},d:900,w:300},{p:{flam:0},d:900,w:500}],ctl:'silex',etats:[{p:{flam:0,ch:1}},{p:{glow:1,a300:1}}],
+{cle:'silex',beat:6,scene:'grotte',tag:'2017 · Jebel Irhoud',set:{q:0,a40:0,a300:0,silex:1,flam:0,ch:1,glow:0},
+  // à la première visite, le feu remet le silex à zéro sous les yeux de l'élève ; ensuite, il garde ce qu'il a chargé
+  get seq(){return S.sil&&S.sil.ch>0?[]:[{p:{flam:1},d:900,w:900},{p:{ch:0},d:1600},{p:{flam:0},d:800,w:300}];},ctl:'silex',etats:[{p:{flam:0,ch:1}},{p:{glow:1,a300:1}}],
   needLabel:()=>S.sil.ch>=1?'Chauffe le silex':'Tiens le bouton',
   text:['Alors, comment a-t-on su ? Près d’autres restes de ces humains, dans la même couche, il y avait des silex.',{t:'Un feu les a vidés de leur énergie. Puis, chaque année, la radioactivité du sol en remet un peu. Fais passer le temps.',a:0}]},
 
@@ -445,7 +448,7 @@ const STEPS=[
     {t:'λ × <i>a</i>',fb:`Vérifie les unités : λ<i>a</i> est en s<sup>−2</sup>, ce n’est pas un nombre de noyaux. <i>a</i> = λ${NI}, donc ${NI} = <i>a</i>/λ.`,indice:'Quelle relation relie <i>a</i>, λ et le nombre de noyaux ?'}]}},
 {cle:'metier',beat:8,scene:'metiers',set:{n:0},seq:[{p:{n:3},d:2200,w:200}],
   text:['Et après le bac ?','Des gens vivent de cette courbe. Le physicien médical règle la dose d’iode 131 d’un patient : assez pour soigner, pas plus. L’archéologue et le géologue choisissent l’horloge qui convient à leur os ou à leur roche.',{t:'Au Maroc, le CNESTEN, un centre public de recherche nucléaire, a un réacteur de recherche. Ses équipes y ont mis au point de l’iode 131 pour les hôpitaux.',fort:true}],
-  html:()=>'<p class="small">Pour le physicien médical, le chemin commence par des études de physique ; pour le géologue, par la géologie : à la faculté des sciences, par exemple. Sources : Hespress, 15 novembre 2018 ; EcoActu, 9 mai 2019.</p>'},
+  html:()=>'<p class="small">Pour le physicien médical, le chemin commence par des études de physique ; pour le géologue, par la géologie : à la faculté des sciences, par exemple. Sur le CNESTEN : Hespress, 15 novembre 2018 ; EcoActu, 9 mai 2019.</p>'},
 {cle:'fin',beat:8,scene:'trace',set:{t:0,main:1,mini:0,autres:0,loi:0,guide:0,formule:0},seq:[{p:{loi:1},d:2000,w:700},{p:{formule:1},d:800}],
   text:()=>[S.trace?'En pointillé, la courbe que tu as dessinée au début. En trait plein, celle que tu sais maintenant écrire, expliquer et utiliser pour lire un âge.':'Cette courbe, tu sais maintenant l’écrire, l’expliquer, et t’en servir pour lire un âge.'],html:()=>profileHTML()}
 ];
@@ -489,8 +492,8 @@ const mots={
   desintegration:{t:'désintégration',d:'Un noyau instable, le noyau père, se transforme en un autre noyau, le noyau fils, en émettant une particule : noyau père → noyau fils + particule. On ne peut ni la prévoir ni la provoquer.'},
   radioactivite:{t:'radioactivité',d:'La désintégration spontanée (sans cause extérieure) et aléatoire (imprévisible) d’un noyau instable : noyau père → noyau fils + particule. Le mot est dû à Marie et Pierre Curie.'},
   alpha:{t:'particule α',d:`Un noyau d’hélium ${nuc(4,2,'He')} : 2 protons et 2 neutrons. La radioactivité α concerne surtout les noyaux lourds.`},
-  positon:{t:'positon',d:`Une particule de même masse que l’électron, mais de charge +<i>e</i> (nombre de charge +1) : ${nuc(0,'+1','e')}. Il est émis quand un proton du noyau se change en neutron : c’est la radioactivité β<sup>+</sup>.`},
-  gamma:{t:'rayonnement γ',d:'Une onde électromagnétique, comme la lumière, mais bien plus énergétique. Émis par un noyau fils formé avec trop d’énergie, il ne change ni <i>A</i> ni <i>Z</i>.'},
+  positon:{t:'positon',d:`Une particule de même masse que l’électron, mais de charge +<i>e</i> (nombre de charge +1) : ${nuc(0,'+1','e')}. C’est la particule de la radioactivité β<sup>+</sup>.`},
+  gamma:{t:'rayonnement γ',d:'Une onde électromagnétique, comme la lumière, mais bien plus énergétique. Émis par un noyau fils formé avec trop d’énergie.'},
   soddy:{t:'lois de conservation',d:'Dans toute réaction nucléaire, le nombre total de nucléons (<i>A</i>) et la charge totale (<i>Z</i>) sont les mêmes avant et après. On les appelle aussi lois de Soddy.'},
   aleatoire:{t:'aléatoire',d:'Qui dépend du hasard : on ne peut pas savoir à l’avance quand un noyau donné va se désintégrer. On connaît seulement sa chance de le faire.'},
   population:{t:'population',d:'Un grand nombre de noyaux pris ensemble. Chaque noyau est imprévisible ; la population, elle, suit une loi.'},
@@ -507,7 +510,7 @@ const mots={
   becquerel:{t:'becquerel',d:'L’unité d’activité, notée Bq, nommée d’après Henri Becquerel : 1 Bq = 1 désintégration par seconde.'},
   massemolaire:{t:'masse molaire',d:'<i>M</i> : la masse d’une mole (6,02 × 10<sup>23</sup> entités), en g·mol<sup>−1</sup>. Pour l’iode 131, environ 131 g·mol<sup>−1</sup>.'},
   avogadro:{t:'nombre d’Avogadro',d:'<i>N</i><sub>A</sub> = 6,02 × 10<sup>23</sup> mol<sup>−1</sup> : le nombre d’entités dans une mole. La valeur est donnée dans l’énoncé.'},
-  thermoluminescence:{t:'thermoluminescence',d:'Une méthode de datation hors programme : un silex chauffé rend en lumière l’énergie accumulée depuis sa dernière chauffe sous la radioactivité naturelle.'},
+  thermoluminescence:{t:'thermoluminescence',d:'Une méthode de datation hors programme : un silex chauffé rend en lumière l’énergie accumulée depuis sa dernière chauffe sous la radioactivité naturelle. On divise cette énergie par celle qu’il reçoit en un an : on obtient l’âge.'},
   radioelement:{t:'radioélément',d:'Un noyau radioactif, ici choisi pour dater : le carbone 14, le potassium 40, le tritium (l’hydrogène 3)…'},
 };
 Object.values(mots).forEach(m=>{m.d=pct(m.d);});
@@ -565,7 +568,7 @@ const CTL={
       rf.addEventListener('click',()=>{prendre(sc,['choisi']);
         // une nouvelle foule : d'autres atomes, la même loi
         auHasard();
-        S.t={...S.t,[st.cle]:0};if(st.ctl==='mon'){S.mon=null;sc.p.choisi=-1;}sc.p.t=0;sc.render();sync(true);if(st.ctl==='mon')$('#hasard').hidden=$('#hasard').disabled=false;else b.focus();ctx.memoriser();});
+        S.t={...S.t,lecture:0,[st.cle]:0};if(st.ctl==='mon'){S.mon=null;sc.p.choisi=-1;}sc.p.t=0;sc.render();sync(true);if(st.ctl==='mon')$('#hasard').hidden=$('#hasard').disabled=false;else b.focus();ctx.memoriser();});
       so.addEventListener('click',()=>{so.setAttribute('aria-pressed',String(geiger.basculer()));});
       sync(true);return sync;}},
   // choisir un atome, puis faire passer le temps
@@ -581,10 +584,10 @@ const CTL={
   // le silex : le charger en laissant passer le temps, puis le chauffer pour lire l'heure
   silex:{html:()=>`<div class="ctl-btns tenir"><button type="button" class="ctl-btn" id="tenir"><span>${TIENS}</span></button><button type="button" class="ctl-btn" id="chauffe" hidden disabled>Chauffe-le au laboratoire</button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
     init(st){const sc=scenes.grotte,b=$('#tenir'),c=$('#chauffe'),fb=$('#tfb'),L=S.sil;
-      const poser=()=>{const e={ch:L.ch,glow:L.lu?1:0,a300:L.lu?1:0};Object.assign(st.base,e);Object.assign(st.pre,e);Object.assign(sc.p,e);sc.render();};
+      const poser=()=>{const e={ch:L.ch,glow:L.lu?1:0,a300:L.lu?1:0};Object.assign(st.pre,e);Object.assign(st.base,e,L.ch>0?{}:{ch:1});if(L.ch>0){Object.assign(sc.p,e);sc.render();}};
       const sync=tenu=>{const plein=L.ch>=1;b.disabled=plein&&!tenu;b.firstElementChild.textContent=plein?(tenu?'Relâche':'Il est chargé'):TIENS;
         c.hidden=c.disabled=!plein||!!tenu||L.lu;
-        fb.innerHTML=L.lu?ctx.html(pct(`En chauffant, il rend son énergie en lumière : c’est la [[thermoluminescence]]. Plus il brille, plus il a attendu. Ici, <b>${ent(IRHOUD)} ans</b>, à 34 000 ans près. L’horloge de Jebel Irhoud, c’était la radioactivité du sol.`))
+        fb.innerHTML=L.lu?ctx.html(pct(`En chauffant, il rend son énergie en lumière : c’est la [[thermoluminescence]]. On mesure aussi l’énergie que le sol lui donne en un an. Une division, et voilà l’âge : <b>${ent(IRHOUD)} ans</b>, à 34 000 ans près. L’horloge de Jebel Irhoud, c’était la radioactivité.`))
           :plein?ctx.html('Le voilà chargé. Combien de temps a-t-il attendu ? Son énergie le dit : il faut la faire sortir.'):'';
         ctx.majNav();};
       poser();sync();

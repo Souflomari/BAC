@@ -105,7 +105,7 @@ scene("grotte", {
     show(this.q, p.q * (1 - Math.max(p.a40, p.a300))); show(this.a40, p.a40 * (1 - p.a300)); show(this.a300, p.a300);
     setFx(this.a300, sil ? `${ent(IRHOUD)} ans` : "environ 300 000 ans");
     this.ti.set(sil ? "Un silex de Jebel Irhoud" : "Jebel Irhoud, Maroc",
-      !sil ? "une grotte, en coupe : le plus profond est le plus ancien" : p.glow > 0.5 ? "plus il brille, plus il a attendu" : p.flam > 0.5 ? "un feu le vide de son énergie" : p.ch > 0 ? "chaque point rouge : un peu d’énergie piégée" : "tombé dans un feu, puis enfoui dans la même couche");
+      !sil ? "une grotte, en coupe : le plus profond est le plus ancien" : p.glow > 0.5 ? "plus il brille, plus il a reçu d’énergie" : p.flam > 0.5 ? "un feu le vide de son énergie" : p.ch > 0 ? "chaque point rouge : un peu d’énergie piégée" : "tombé dans un feu, puis enfoui dans la même couche");
   },
 });
 
@@ -251,7 +251,7 @@ scene("four", {
     fx(g, 777, 350, "un four", "t-lab s-ink", "middle");
     this.ch = E("g", {}, g);
     [704, 850].forEach((x) => E("path", { d: `M${x} 280c-12 -14 12 -26 0 -40s12 -26 0 -40`, class: "k-a nofill", "stroke-width": 3.5, "stroke-linecap": "round" }, this.ch));
-    pot(140, 224, "carbone 14", 30); this.mob = pot(320, 224, "", 30); this.mobL = fx(g, 320, 310, "carbone 14", "t-lab s-ink", "middle"); this.aut = pot(500, 224, "iode 131", 30);
+    pot(140, 224, "iode 131", 30); this.mob = pot(320, 224, "", 30); this.mobL = fx(g, 320, 310, "iode 131", "t-lab s-ink", "middle"); this.aut = pot(500, 224, "carbone 14", 30);
     this.autL = this.aut.querySelector("text");
     // ce qu'on mesure : les deux courbes se confondent
     this.gr = E("g", {}, g);

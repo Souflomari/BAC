@@ -154,7 +154,7 @@ export function formeTrace(v) {
   if (a(TMAX) > 0.85) return "aucun";
   if (a(1500) < 0.25) return "rapide";
   // z : la date où la courbe touche le bas ; on compare la courbe à la corde qui va du départ à cette date
-  const i0 = v.findIndex((x) => x < 0.02), z = i0 > 0 ? (TMAX * i0) / n : TMAX, fin = a(z);
+  const sol = v[n] < 0.1 ? Math.max(0.02, v[n] + 0.012) : 0.02, i0 = v.findIndex((x) => x < sol), z = i0 > 0 ? (TMAX * i0) / n : TMAX, fin = a(z);
   const corde = (f) => a(f * z) - (1 + (fin - 1) * f), q = corde(0.25), m = corde(0.5);
   if (Math.abs(q) < 0.09 && Math.abs(m) < 0.09) return z < 14000 ? "droite-rapide" : "droite";
   if (q > 0.09 || (q > 0 && m > 0)) return "plateau";
