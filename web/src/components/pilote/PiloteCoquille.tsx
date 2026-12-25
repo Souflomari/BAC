@@ -13,7 +13,7 @@
  */
 
 import { Link } from "@/components/ui/Lien";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useHydrated } from "@/lib/useHydrated";
 
 export function PiloteCoquille({
@@ -57,32 +57,73 @@ export function PiloteCoquille({
     return () => demonter?.();
   }, [pret, monter]);
 
+  // Au téléphone, la leçon prend tout l'écran : l'en-tête du site s'efface, la barre tient sur une ligne (quitter, titre,
+  // menu) et les outils passent dans ce menu. Sur grand écran, ils restent visibles et le bouton du menu disparaît.
+  const [menu, setMenu] = useState(false);
+  const boutonMenu = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const fermer = (e: Event) => {
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== "Escape") return;
+        boutonMenu.current?.focus();
+      } else if (e.target instanceof Element && e.target.closest(".pilote-menu")) return;
+      setMenu(false);
+    };
+    document.addEventListener("keydown", fermer);
+    document.addEventListener("pointerdown", fermer);
+    return () => {
+      document.removeEventListener("keydown", fermer);
+      document.removeEventListener("pointerdown", fermer);
+    };
+  }, [menu]);
+
   const attente = pret ? {} : { disabled: true, "aria-busy": true as const };
 
   return (
     <div ref={racine} className="pilote" data-pilote={nom} aria-busy={pret ? undefined : true}>
       <div className="pilote-barre">
+        <Link className="pilote-sortie" href="/" aria-label="Quitter la leçon et revenir à l’accueil">
+          <span aria-hidden="true">←</span>
+        </Link>
         <div className="pilote-titre">
           <span className="pilote-matiere">{matiere}</span>
           <h1 className="font-display">{titre}</h1>
           {filieres && <span className="pilote-filieres">{filieres}</span>}
         </div>
         <nav className="beats" id="beats" aria-label="Parties de la leçon" />
-        <div className="pilote-outils">
-          {exercices && (
-            <Link className="tbtn" href={exercices}>
-              Exercices
+        <div className="pilote-menu">
+          <button
+            ref={boutonMenu}
+            type="button"
+            className="pilote-menu-bouton"
+            aria-expanded={menu}
+            aria-controls="pilote-outils"
+            aria-label="Menu de la leçon"
+            onClick={() => setMenu((m) => !m)}
+            {...attente}
+          >
+            <span aria-hidden="true" />
+          </button>
+          <div className="pilote-outils" id="pilote-outils" data-ouvert={menu || undefined} onClick={() => setMenu(false)}>
+            {exercices && (
+              <Link className="tbtn" href={exercices}>
+                Exercices
+              </Link>
+            )}
+            <Link className="tbtn tbtn-suivi" href="/ou-j-en-suis">
+              Où j’en suis
             </Link>
-          )}
-          <Link className="tbtn tbtn-suivi" href="/ou-j-en-suis">
-            Où j’en suis
-          </Link>
-          <button type="button" className="tbtn" id="voice" aria-pressed="false" {...attente}>
-            Voix
-          </button>
-          <button type="button" className="tbtn" id="why" {...attente}>
-            Mode d’emploi
-          </button>
+            <Link className="tbtn tbtn-tel" href="/matieres">
+              Tous les chapitres
+            </Link>
+            <button type="button" className="tbtn" id="voice" aria-pressed="false" {...attente}>
+              Voix
+            </button>
+            <button type="button" className="tbtn" id="why" {...attente}>
+              Mode d’emploi
+            </button>
+          </div>
         </div>
       </div>
       <div className="pilote-main">

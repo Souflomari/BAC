@@ -20,6 +20,7 @@
   --st-glass: color-mix(in srgb, var(--color-signal) 6%, transparent);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+  height: calc(100vh - 3.5rem);
   height: calc(100dvh - 3.5rem);
   min-height: 560px;
   background: var(--color-surface-base);
@@ -46,6 +47,10 @@
 .pilote .tbtn { font: 500 0.8125rem var(--font-ui); background: transparent; color: var(--color-text-secondary); border: 1px solid transparent; padding: 8px 12px; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; }
 .pilote .tbtn:hover { color: var(--color-text-primary); border-color: var(--color-border-soft); }
 .pilote .tbtn[aria-pressed="true"] { background: var(--color-text-primary); color: var(--color-surface-base); border-color: var(--color-text-primary); }
+
+/* quitter et menu : au téléphone seulement (plus bas) */
+.pilote .pilote-sortie, .pilote .pilote-menu-bouton, .pilote .tbtn-tel { display: none; }
+.pilote .pilote-menu { display: contents; }
 
 /* scène + script */
 /* V3 : une colonne de texte plus large (≈ 40 caractères par ligne au lieu de 30) */
@@ -174,6 +179,23 @@
 .pilote .refaire-go { margin-top: 12px; min-height: 48px; padding: 0 18px; font: 700 1rem var(--font-ui); cursor: pointer; color: var(--color-text-primary); background: none; border: 1px solid var(--color-text-primary); }
 .pilote .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
 .pilote .apres .formula { font-size: 1.0625rem; padding: 6px 14px; margin: 0 0 8px; }
+/* la question jumelle : la même idée, d'autres nombres, sous l'explication */
+.pilote .jumelle { margin-top: 22px; }
+.pilote .jum-t { margin: 10px 0 4px; font-size: 1.0625rem; line-height: 1.42; font-weight: 500; }
+/* la réponse écrite : la feuille de l'élève, puis la relecture ligne par ligne */
+.pilote .redige { margin-top: 6px; border-top: 2px solid var(--color-text-primary); }
+.pilote .redige p { margin: 10px 0 0; font-size: 1.0625rem; line-height: 1.45; }
+.pilote .redige p.small { font-size: 0.875rem; }
+.pilote .redige-ind { padding-left: 14px; border-left: 3px solid var(--color-border-soft); }
+.pilote .redige-act { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
+.pilote .redige-act .autrement { margin: 0; }
+.pilote .redige-go { min-height: 48px; padding: 0 18px; font: 700 1rem var(--font-ui); cursor: pointer; color: var(--color-surface-base); background: var(--color-text-primary); border: 1px solid var(--color-text-primary); }
+.pilote .redige-l { list-style: none; margin: 4px 0 0; padding: 0; }
+.pilote .redige-l li { border-bottom: 1px solid var(--color-border-soft); }
+.pilote .redige-l label { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: start; min-height: 48px; padding: 12px 0; font-size: 1rem; line-height: 1.5; cursor: pointer; }
+.pilote .redige-l input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--color-text-primary); }
+.pilote .redige-l b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-text-secondary); }
+.pilote .redige-l label:has(input:checked) b { color: var(--color-success); }
 .pilote .ctl { display: grid; gap: 16px; margin: 6px 0 12px; }
 .pilote .sl { display: grid; gap: 8px; font-size: 1rem; }
 .pilote .sl output { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -216,6 +238,8 @@
 .pilote :where([data-pilote-scene] text) { paint-order: stroke fill; stroke: var(--st-bg); stroke-width: 4px; stroke-linejoin: round; }
 .pilote :where([data-pilote-scene] text.s-onsig, [data-pilote-scene] text.sans-halo) { stroke: none; }
 .pilote .scene.on { pointer-events: auto; }
+/* la scène qu'on quitte part d'un coup : le cadre prend déjà l'échelle de la suivante */
+.pilote .scene.sort { transition: none; }
 /* Le noyau règle la taille et la position des textes de scène (téléphone) et les relit aussitôt : sans
    transition, y compris sous « mouvement réduit » où le filet global laisse 0,01 ms à chaque propriété : les <tspan> aussi, ils héritent
    la taille avec un temps de retard, et le texte rétrécissait jusqu’au bout. */
@@ -289,46 +313,70 @@
   .pilote .opt { padding-top: 12px; padding-bottom: 12px; }
 }
 @media (max-width: 899px) {
-  .pilote { height: auto; --scene-tel: 42vh; }
-  .pilote .pilote-barre { flex-wrap: wrap; gap: 10px; }
-  /* un titre long passe sur deux lignes au lieu de toucher le bord (360 px) */
-  .pilote .pilote-titre { white-space: normal; }
-  .pilote .pilote-titre h1 { line-height: 1.2; text-wrap: balance; }
-  .pilote .beats { order: 3; flex-basis: 100%; }
-  .pilote .beat { min-width: 0; flex: var(--n) 1 0; }
-  .pilote .beat span { display: none; }
-  /* la barre ne fait que 3 px : la zone à toucher en fait 27, sans prendre plus de place (marge négative) */
-  .pilote .beat { padding: 12px 0; }
-  .pilote .beats { margin: -8px 0; }
+  /* ---- la leçon prend tout l'écran ----
+     L'en-tête du site s'efface (la flèche ramène à l'accueil, le menu garde le reste). La page : une barre d'une ligne et la
+     scène, collées en haut ; le texte ; Retour et Suivant, collés en bas. `--scene-tel` est réglé par le moteur
+     (`placerScene`) ; la valeur d'ici sert avant lui. Un navigateur sans :has() garde l'en-tête : la page reste juste. */
+  body:has(.pilote) header.entete-site { display: none; }
+  .pilote { --barre-tel: 3.25rem; --scene-tel: min(42vh, 74vw); height: auto; min-height: 100vh; min-height: 100svh; }
+  .pilote .pilote-barre { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; gap: 0; align-items: center; height: var(--barre-tel); padding: 0 4px; border-bottom: 0; background: var(--color-surface-base); }
+  .pilote .pilote-sortie { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; font-size: 1.375rem; line-height: 1; color: var(--color-text-primary); text-decoration: none; }
+  .pilote .pilote-titre { justify-content: center; min-width: 0; }
+  .pilote .pilote-titre h1 { font-size: 1.0625rem; line-height: 1.2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pilote .pilote-matiere, .pilote .pilote-filieres { display: none; }
-  .pilote .tbtn { min-height: 44px; }
-  /* quatre outils sur une ligne de 328 px (téléphone de 360) : « Mode d’emploi » dépassait de l’écran */
-  .pilote .pilote-outils { flex-wrap: wrap; gap: 0 4px; margin-left: -8px; }
-  .pilote .pilote-outils .tbtn { padding: 8px; }
-  /* téléphone (V3) : la scène reste en haut pendant la lecture, Retour / Suivant restent en bas */
-  .pilote .pilote-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--scene-tel) auto; }
-  /* sous l'en-tête du site, lui-même collé en haut (3,5 rem) : la scène ne passe plus dessous (G-01-001) */
-  .pilote .stage-wrap { position: sticky; top: 3.5rem; z-index: 3; border-bottom: 1px solid var(--color-text-primary); }
+  /* les parties : un fil sous la barre ; il ne fait que 3 px, la zone à toucher en fait 24 */
+  .pilote .beats { position: absolute; left: 12px; right: 12px; bottom: -12px; z-index: 1; gap: 4px; }
+  .pilote .beat { min-width: 0; flex: var(--n) 1 0; padding: 10px 0 11px; }
+  .pilote .beat span { display: none; }
+  .pilote .pilote-menu { display: block; }
+  .pilote .pilote-menu-bouton { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; color: var(--color-text-primary); }
+  .pilote .pilote-menu-bouton span { width: 18px; height: 12px; border-block: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+  .pilote .pilote-outils { display: none; position: absolute; top: 100%; right: 8px; z-index: 6; min-width: 14rem; padding: 4px 0; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); }
+  .pilote .pilote-outils[data-ouvert] { display: grid; gap: 0; }
+  .pilote .pilote-outils .tbtn { display: flex; width: 100%; min-height: 48px; padding: 0 16px; font-size: 1rem; color: var(--color-text-primary); border: 0; text-align: left; }
+  .pilote .pilote-outils .tbtn + .tbtn { border-top: 1px solid var(--color-border-subtle); }
+
+  .pilote .pilote-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .pilote .stage-wrap { position: sticky; top: var(--barre-tel); z-index: 3; height: var(--scene-tel); min-height: 0; border-bottom: 1px solid var(--color-text-primary); transition: height .28s cubic-bezier(.2, .7, .2, 1); box-sizing: border-box; padding-top: 6px; }
+  .pilote.scene-courte .stage-wrap .sous-titre { display: none; }
   .pilote .tel-cache { display: none; }
   /* « Rejouer » quitte la scène, dont il couvrait les étiquettes, pour la barre du bas, sous le pouce */
   .pilote .stage-foot { display: none; }
   /* la plaque (« PC et SM », « 1614 · Édimbourg ») couvrait elle aussi le dessin : elle suit le nom de la partie */
   .pilote .plaque { display: none; }
-  .pilote .kicker { line-height: 1.3; padding-right: 64px; }
+  .pilote .kicker { line-height: 1.3; padding-right: 64px; margin-bottom: 12px; }
   .pilote .kicker[data-tag]:not([data-tag=""])::after { content: " · " attr(data-tag); color: var(--color-text-secondary); font-weight: 500; }
   .pilote .nav .rejouer-tel { display: block; flex: none; width: 48px; padding: 0; font-size: 1.375rem; line-height: 1; }
   .pilote .nav #prev { flex: none; }
-  .pilote .nav #prev, .pilote .nav #next { padding-left: 12px; padding-right: 12px; }
-  .pilote .script { border-left: 0; padding: 20px 16px 0; overflow: visible; mask-image: none; }
-  .pilote .compte { top: 20px; right: 16px; }
+  .pilote .nav #prev, .pilote .nav #next { padding: 0 14px; }
+  .pilote .script { border-left: 0; padding: 14px 16px 0; overflow: visible; mask-image: none; }
+  .pilote .compte { top: 16px; right: 16px; }
   .pilote .script.texte-seul > .kicker { margin-top: 0; }
-  .pilote .body { padding-bottom: 36px; }
-  .pilote .script > .nav { margin: 0 -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border-subtle); }
+  .pilote .dit { gap: .7em; margin-bottom: 14px; }
+  .pilote .dit .say { font-size: 1.0625rem; line-height: 1.4; }
+  .pilote .formula { margin-bottom: 14px; padding: 6px 14px; }
+  .pilote .body { padding-bottom: 20px; }
+  .pilote .script > .nav { margin: auto -16px 0; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border-subtle); }
   .pilote .nav button { min-height: 48px; }
-  /* ce qui défile vers la vue (ligne de calcul, explication, fiche) s'arrête entre la scène collée
-     en haut et la navigation collée en bas : la page défile, pas le panneau */
-  .pilote .deriv li, .pilote .fb, .pilote .apres, .pilote .mot-zone > *, .pilote .ctl { scroll-margin: calc(var(--scene-tel) + 3.5rem + 12px) 0 88px; }
   .pilote .primary { min-width: 0; flex: 1; }
+  /* les réponses : 48 px au moins, une ligne chacune ; courtes, elles se rangent côte à côte (`serre`, posé par le moteur) */
+  .pilote .pari-k { margin: 10px 0 0; }
+  .pilote .opt { min-height: 48px; align-items: center; gap: 12px; padding: 8px 8px 8px 12px; }
+  .pilote .opt kbd { font-size: 1.125rem; }
+  .pilote .opts.serre { grid-template-columns: repeat(var(--col), minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .pilote .opts.serre .opt { position: relative; justify-content: center; border: 1px solid var(--color-border-soft); padding: 8px 6px; gap: 0; }
+  .pilote .opts.serre .opt kbd { position: absolute; left: 6px; top: 5px; font-size: 0.75rem; line-height: 1; }
+  .pilote .opts.serre .opt .marque { position: absolute; right: 6px; top: 4px; margin: 0; font-size: 1rem; }
+  /* ce qui défile vers la vue s'arrête entre la scène collée en haut et la navigation collée en bas : la page défile */
+  .pilote .deriv li, .pilote .fb, .pilote .apres, .pilote .mot-zone > *, .pilote .ctl { scroll-margin: calc(var(--scene-tel) + var(--barre-tel) + 12px) 0 88px; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .pilote .stage-wrap { transition: none; } }
+/* un navigateur sans :has() garde l'en-tête du site : la leçon se colle dessous */
+@supports not selector(:has(*)) {
+  @media (max-width: 899px) {
+    .pilote .pilote-barre { top: 3.5rem; }
+    .pilote .stage-wrap { top: calc(3.5rem + var(--barre-tel)); }
+  }
 }
 /* page agrandie à 200 % sur un téléphone (360 px n’en font plus que 180) : la barre du bas coupait « Choisis d’abord »
    lettre par lettre, et la scène collée ne laissait plus de place à la question */
@@ -354,11 +402,4 @@
   .pilote .body .m:not([data-display="1"]) { display: inline-block; max-width: 100%; overflow: auto hidden; vertical-align: bottom; white-space: normal; }
   .pilote .body .m:not([data-display="1"]) :is(.katex, .katex-html) { white-space: normal; }
   .pilote .body > *, .pilote .body .opt { max-width: 100%; overflow-x: auto; }
-}
-/* petit téléphone (360 × 640) : la scène à 42 % repoussait la question hors de l'écran à l'ouverture */
-@media (max-width: 899px) and (max-height: 700px) {
-  .pilote { --scene-tel: 34vh; }
-  .pilote .pilote-barre { padding-top: 8px; padding-bottom: 8px; row-gap: 4px; }
-  .pilote .script { padding-top: 14px; }
-  .pilote .compte { top: 14px; }
 }

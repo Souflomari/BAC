@@ -139,6 +139,8 @@ jobs:
         run: node scripts/pilotes-fuites-ecran.mjs --porte --lot ${{ matrix.lot }}
       - name: Animations jouées image par image, aucune erreur de page
         run: node scripts/pilotes-mouvement.mjs --porte --lot ${{ matrix.lot }}
+      - name: Figures cadrées sur ce qu'elles montrent (cadrages.json à jour)
+        run: node scripts/pilotes-cadrage.mjs --porte --lot ${{ matrix.lot }}
 
   # Le texte que l'élève lit : liens, formules, typographie.
   texte:
