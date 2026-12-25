@@ -56,5 +56,6 @@
   "denombrement": 0,
   "conditionnelles": 0,
   "variable-aleatoire": 0,
-  "immunite-soi": 0
+  "immunite-soi": 0,
+  "arithmetique-bezout": 0
 }

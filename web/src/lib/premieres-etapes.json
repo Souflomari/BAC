@@ -288,5 +288,10 @@
   "partie": "01 — Le rein du jumeau",
   "tag": "Boston, 23 décembre 1954",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chirurgien donne à Richard un rein de Ronald, son vrai jumeau. Richard vivra huit ans de plus.</p><p class=\"say\" data-a=\"-1\">À l’époque, le rein d’un inconnu est détruit par le corps qui le reçoit.</p><p class=\"say fort\" data-a=\"-1\">Que lit le corps, pour faire la différence ?</p></div>"
+ },
+ "arithmetique-bezout": {
+  "partie": "01 — L’astuce du 19",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Combien de fois <span class=\"nw\">faut-il</span> ajouter le chiffre barré ?</p></div>"
  }
 }

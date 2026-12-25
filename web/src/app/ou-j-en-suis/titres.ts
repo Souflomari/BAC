@@ -55,6 +55,7 @@ export const TITRES_LECONS: Record<string, string> = {
   atome: "L’atome et Newton",
   "immunite-soi": "Le soi, le non-soi et la première défense",
   dechets: "Les ordures ménagères",
+  "arithmetique-bezout": "Diviser, Bézout, Gauss",
   denombrement: "Compter un tirage",
   conditionnelles: "Sachant que…",
   "variable-aleatoire": "Un nombre au hasard",

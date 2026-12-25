@@ -61,6 +61,7 @@ import { EXERCICES as rotation } from "./rotation.js";
 import { EXERCICES as atome } from "./atome.js";
 import { EXERCICES as immuniteSoi } from "./immunite-soi.js";
 import { EXERCICES as dechets } from "./dechets.js";
+import { EXERCICES as arithmetiqueBezout } from "./arithmetique-bezout.js";
 import { EXERCICES as denombrement } from "./denombrement.js";
 import { EXERCICES as conditionnelles } from "./conditionnelles.js";
 import { EXERCICES as variableAleatoire } from "./variable-aleatoire.js";
@@ -121,6 +122,7 @@ export const CATALOGUE = {
   atome,
   "immunite-soi": immuniteSoi,
   dechets,
+  "arithmetique-bezout": arithmetiqueBezout,
   denombrement,
   conditionnelles,
   "variable-aleatoire": variableAleatoire,
