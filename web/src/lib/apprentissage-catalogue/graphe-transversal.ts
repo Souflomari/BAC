@@ -67,6 +67,7 @@ export const MATIERES: Record<string, Matiere> = {
   "energie-ressort": "physique",
   rotation: "physique",
   atome: "physique",
+  "integrales-sm": "maths",
   "ondes-progressives": "physique",
   "ondes-periodiques": "physique",
   modulation: "physique",
@@ -189,6 +190,7 @@ const SRC_ROT = "docs/refonte/specs/rotation.md §5";
 // L’atome et la mécanique de Newton : 1.4.6.x en SM et PC, rien en SVT.
 const ATO = (...n: number[]) => n.flatMap((k) => [`pc-sm 1.4.6.${k}`, `pc-pc 1.4.6.${k}`]);
 const SRC_ATO = "docs/refonte/specs/atome.md §5";
+const SRC_ISF = "docs/refonte/specs/integrales-sm.md §5";
 const SRC_HS = "docs/refonte/specs/codominance-letal-sexe.md §7 et §11";
 
 export const CONCEPTIONS: Conception[] = [
@@ -1676,6 +1678,25 @@ export const CONCEPTIONS: Conception[] = [
   { id: "ato.un-niveau", lecon: "atome", libelle: "une transition jugée à un seul de ses deux niveaux", capacites: ATO(4, 5), etapes: ["sm13-e"], exercices: [["atome", "at-identifier", "écart voisin"], ["atome", "at-spectre", "raie attribuée sans comparer les écarts"]], source: SRC_ATO },
   { id: "ato.raies-sombres", lecon: "atome", libelle: "les raies d’absorption supposées sans rapport avec les raies d’émission", capacites: ATO(5), etapes: ["absorption"], exercices: [], source: SRC_ATO },
   { id: "ato.couleur-nombre", lecon: "atome", libelle: "la couleur supposée dépendre du nombre de photons", capacites: ATO(4, 5), etapes: ["lampadaire"], exercices: [], source: SRC_ATO },
+  // ── fonctions définies par une intégrale ──
+  { id: "isf.formule-necessaire", lecon: "integrales-sm", libelle: "une formule de F jugée nécessaire pour l’étudier", capacites: ["maths-sm 1.4.7"], etapes: ["enigme"], exercices: [["integrales-sm", "isf-etudier", "une formule jugée nécessaire"]], source: SRC_ISF },
+  { id: "isf.f-pour-F", lecon: "integrales-sm", libelle: "F confondue avec f : la valeur ou le signe de f prêtés à F", capacites: ["maths-sm 1.4.7"], etapes: ["borne", "retour", "etude", "infini"], exercices: [["integrales-sm", "isf-borne-seule", "F confondue avec f"], ["integrales-sm", "isf-deux-bornes", "F confondue avec f"], ["integrales-sm", "isf-etudier", "F confondue avec f"]], source: SRC_ISF },
+  { id: "isf.aire-en-plus", lecon: "integrales-sm", libelle: "l’aire toujours comptée en plus, même sous l’axe", capacites: ["maths-sm 1.4.7"], etapes: ["borne"], exercices: [["integrales-sm", "isf-deux-bornes", "aire toujours comptée en plus"], ["integrales-sm", "isf-etudier", "aire toujours comptée en plus"]], source: SRC_ISF },
+  { id: "isf.lettres-confondues", lecon: "integrales-sm", libelle: "la variable d’intégration t confondue avec la borne x", capacites: ["maths-sm 1.4.7"], etapes: ["muette"], exercices: [], source: SRC_ISF },
+  { id: "isf.derivee-de-f", lecon: "integrales-sm", libelle: "F′ prise pour f′ : la fonction dans l’intégrale est dérivée au lieu de l’intégrale", capacites: ["maths-sm 1.4.7"], etapes: ["bande", "seul-erreur"], exercices: [["integrales-sm", "isf-borne-seule", "F′ prise pour f′"], ["integrales-sm", "isf-rediger", "F′ prise pour f′"]], source: SRC_ISF },
+  { id: "isf.borne-fixe-derivee", lecon: "integrales-sm", libelle: "un terme f(a) laissé par la borne fixe : F′(x) = f(x) − f(a)", capacites: ["maths-sm 1.4.7"], etapes: ["bande", "pourquoi", "borne-bas", "q1"], exercices: [["integrales-sm", "isf-borne-seule", "F′(x) = f(x) − f(a)"]], source: SRC_ISF },
+  { id: "isf.signe-du-bas", lecon: "integrales-sm", libelle: "le signe moins de la borne du bas oublié, ou posé sans raison", capacites: ["maths-sm 1.4.5", "maths-sm 1.4.7"], etapes: ["borne-bas", "rappel", "bac-deux"], exercices: [["integrales-sm", "isf-borne-seule", "signe de la borne du bas oublié"], ["integrales-sm", "isf-deux-bornes", "signe de la borne du bas oublié"], ["integrales-sm", "isf-borne-seule", "signe moins ajouté sans raison"]], source: SRC_ISF },
+  { id: "isf.facteur-borne", lecon: "integrales-sm", libelle: "la dérivée de la borne u(x) oubliée", capacites: ["maths-sm 1.4.5"], etapes: ["compose", "rappel", "bac-deux", "q1"], exercices: [["integrales-sm", "isf-borne-composee", "dérivée de la borne oubliée"], ["integrales-sm", "isf-deux-bornes", "dérivée de la borne oubliée"]], source: SRC_ISF },
+  { id: "isf.hauteur-en-x", lecon: "integrales-sm", libelle: "la hauteur lue en x au lieu de la borne u(x)", capacites: ["maths-sm 1.4.5"], etapes: ["compose"], exercices: [["integrales-sm", "isf-borne-composee", "hauteur lue en x, pas à la borne"], ["integrales-sm", "isf-deux-bornes", "hauteur lue en x, pas à la borne"]], source: SRC_ISF },
+  { id: "isf.trou-traverse", lecon: "integrales-sm", libelle: "l’intégrale prolongée à travers un point où f n’est pas continue, ou arrêtée à la borne fixe", capacites: ["maths-sm 1.4.5"], etapes: ["domaine"], exercices: [["integrales-sm", "isf-borne-composee", "un trou du domaine traversé"], ["integrales-sm", "isf-borne-composee", "domaine arrêté à la borne fixe"]], source: SRC_ISF },
+  { id: "isf.terme-efface", lecon: "integrales-sm", libelle: "au bout du domaine, le terme qui perd son sens effacé, ou l’intégrale jugée inexistante", capacites: ["maths-sm 1.4.7"], etapes: ["q2"], exercices: [["integrales-sm", "isf-au-bout", "terme effacé à la limite"]], source: SRC_ISF },
+  { id: "isf.continuite-oubliee", lecon: "integrales-sm", libelle: "la valeur au bout déduite d’une limite sans la continuité de F", capacites: ["maths-sm 1.4.7"], etapes: ["bac-limite"], exercices: [["integrales-sm", "isf-au-bout", "F définie en 0, donc égale à sa limite"], ["integrales-sm", "isf-rediger", "F définie en 0, donc égale à sa limite"], ["integrales-sm", "isf-au-bout", "monotone, donc égale à sa limite"], ["integrales-sm", "isf-rediger", "monotone, donc égale à sa limite"]], source: SRC_ISF },
+  { id: "isf.croissante-infini", lecon: "integrales-sm", libelle: "croissante ou positive, donc tend vers +∞", capacites: ["maths-sm 1.4.7"], etapes: ["infini", "infini-compare"], exercices: [["integrales-sm", "isf-infini", "croissante, donc tend vers +∞"], ["integrales-sm", "isf-rediger", "croissante, donc tend vers +∞"]], source: SRC_ISF },
+  { id: "isf.limite-de-f", lecon: "integrales-sm", libelle: "la limite de f prise pour celle de l’aire", capacites: ["maths-sm 1.4.7"], etapes: ["infini"], exercices: [["integrales-sm", "isf-infini", "limite de f prise pour celle de F"]], source: SRC_ISF },
+  { id: "isf.bornes-gardees", lecon: "integrales-sm", libelle: "les bornes gardées dans un changement de variable", capacites: ["maths-sm 1.4.1"], etapes: ["change-bornes", "seul-change"], exercices: [["integrales-sm", "isf-changer", "bornes non changées"]], source: SRC_ISF },
+  { id: "isf.dx-en-dt", lecon: "integrales-sm", libelle: "dx remplacé par dt tel quel dans un changement de variable", capacites: ["maths-sm 1.4.1"], etapes: ["change-dt", "seul-change"], exercices: [["integrales-sm", "isf-changer", "dx remplacé par dt tel quel"]], source: SRC_ISF },
+  { id: "isf.sens-perdu", lecon: "integrales-sm", libelle: "le signe de dt ou l’ordre des bornes perdu avec t = a − x", capacites: ["maths-sm 1.4.1"], etapes: ["change-moins"], exercices: [["integrales-sm", "isf-changer", "signe de dt ou ordre des bornes"]], source: SRC_ISF },
+  { id: "isf.hypothese-sur-F", lecon: "integrales-sm", libelle: "l’hypothèse de continuité posée sur F au lieu de f", capacites: ["maths-sm 1.4.7"], etapes: ["bac-geste"], exercices: [["integrales-sm", "isf-rediger", "hypothèse posée sur F"]], source: SRC_ISF },
 ];
 
 const P = "proposition à relire" as const;

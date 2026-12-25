@@ -88,6 +88,7 @@ const MOTS_LECON: Record<string, string> = {
   "energie-ressort": "ressort énergie potentielle élastique mécanique cinétique travail force de rappel conservation frottement diagramme",
   rotation: "poulie treuil cylindre moment d’inertie moment d’une force couple abscisse angulaire vitesse angulaire accélération angulaire RFD tension tours",
   atome: "photon Planck niveaux d’énergie électronvolt spectre de raies raie hydrogène néon transition absorption émission quantifiée Coulomb force électrostatique",
+  "integrales-sm": "intégrale borne variable F(x) dérivée d’une intégrale aire fonction changement de variable arctan limite primitive",
   "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
   dosage: "titrage pH équivalence",

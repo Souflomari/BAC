@@ -52,6 +52,7 @@
   "energie-ressort": 0,
   "rotation": 0,
   "atome": 0,
+  "integrales-sm": 0,
   "dechets": 0,
   "denombrement": 0,
   "conditionnelles": 0,

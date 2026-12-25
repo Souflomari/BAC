@@ -60,6 +60,7 @@ import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
 import { ENERGIE_RESSORT } from "./energie-ressort";
 import { ROTATION } from "./rotation";
 import { ATOME } from "./atome";
+import { INTEGRALES_SM } from "./integrales-sm";
 import { DECHETS } from "./dechets";
 import { DENOMBREMENT } from "./denombrement";
 import { CONDITIONNELLES } from "./conditionnelles";
@@ -120,6 +121,7 @@ export const LECONS: CatalogueLecon[] = [
   ENERGIE_RESSORT,
   ROTATION,
   ATOME,
+  INTEGRALES_SM,
   DENOMBREMENT,
   CONDITIONNELLES,
   VARIABLE_ALEATOIRE,
