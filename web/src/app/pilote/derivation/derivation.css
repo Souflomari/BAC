@@ -38,7 +38,7 @@
 .pilote[data-pilote="derivation"] .de-piste { fill: var(--st-cell); stroke: var(--st-ink); stroke-width: 2.5; }
 .pilote[data-pilote="derivation"] .k-bg { stroke: var(--st-bg); }
 /* dix parties dans la barre du haut */
-.pilote[data-pilote="derivation"] .beats { gap: 6px; }
+.pilote[data-pilote="derivation"] .beats { gap: 4px; }
 @media (max-width: 1500px) and (min-width: 900px) { .pilote[data-pilote="derivation"] .pilote-barre { gap: 20px; } }
 
 @media (max-width: 639px) {
@@ -51,9 +51,14 @@
 
 /* f′ doit se lire f′ : partout dans le texte, le vrai italique du sérif et un filet d'air (pilote.css ne le fait que dans .say et
    .fb ; ailleurs l'oblique synthétique du f recouvre le prime, et « f′ change de signe » se lit « f change de signe ») */
-.pilote[data-pilote="derivation"] i { font-family: var(--font-reading-serif), Georgia, serif; padding-right: .08em; }
+.pilote[data-pilote="derivation"] i:not(.beat i) { font-family: var(--font-reading-serif), Georgia, serif; padding-right: .08em; }
 /* dans les figures, même italique ; et le morceau qui suit perd son halo, qui se peignait sur la barre du f */
 .pilote[data-pilote="derivation"] [data-pilote-scene] tspan[font-style="italic"] { font-family: var(--font-reading-serif), Georgia, serif; }
 .pilote[data-pilote="derivation"] [data-pilote-scene] tspan[font-style="italic"] + tspan { stroke: none; }
 /* une source ne paraît pas avant la phrase qu'elle appuie */
 .pilote[data-pilote="derivation"] .dit:has(.later) ~ .small { visibility: hidden; }
+/* le titre est long : la barre des parties passe sur sa ligne jusqu'à 1199 px (pilote.css : 1099) ; plus haut, elle tient */
+@media (max-width: 1199px) and (min-width: 1100px) {
+  .pilote[data-pilote="derivation"] .pilote-barre { flex-wrap: wrap; row-gap: 8px; }
+  .pilote[data-pilote="derivation"] .beats { order: 3; flex-basis: 100%; }
+}

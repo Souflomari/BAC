@@ -70,9 +70,9 @@ export function monterPilote(root) {
 
     const BEATS = [
       { name: "L’énigme", court: "Énigme" },
-      { name: "Zoomer", court: "Zoomer" },
+      { name: "Zoomer", court: "Zoom" },
       { name: "La fonction dérivée", court: "Dérivée" },
-      { name: "Calculer une dérivée", court: "Calculer" },
+      { name: "Calculer une dérivée", court: "Calcul" },
       { name: "Signe et variations", court: "Signe" },
       { name: "La vitesse de la vitesse", court: "Courbure" },
       { name: "De très loin", court: "Au loin" },
