@@ -42,6 +42,7 @@ export default {
       "énergie de l’atome supposée continue": C("energie-continue"),
       "le prisme choisirait les couleurs": C("prisme"),
       "mécanique de Newton jugée fausse partout": C("newton-fausse"),
+      "domaines échangés": "-",
     },
     "at-planck": {
       "nm non convertis": "i",
@@ -55,12 +56,14 @@ export default {
       "eV et J confondus": C("joules"),
       "nm non convertis": "i",
       "domaine mal placé": "-",
+      "signe de l’écart": "i",
       "émission et absorption échangées": C("emission-monte"),
     },
     "at-photon": {
       "énergie ajoutée avec le mauvais signe": "i",
       "énergie du photon prise pour un niveau": C("ecart"),
       "photon trop riche absorbé": C("photon-partiel"),
+      "photon trop pauvre absorbé": "-",
       "photon absorbé sans changer de niveau": C("absorbe-reste"),
       "niveau mal lu": "i",
       "absorption refusée à tort": "-",
@@ -72,7 +75,6 @@ export default {
       "eV et J confondus": C("joules"),
       "émission qui monte": C("emission-monte"),
       "écart voisin": C("un-niveau"),
-      "bon départ, mauvaise arrivée": C("un-niveau"),
     },
     "at-spectre": {
       "graduation mal lue": "i",

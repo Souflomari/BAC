@@ -70,6 +70,7 @@ export const ATOME: CatalogueLecon = {
         "rapport des forces lié à la distance": "ato.rapport-distance",
         "mécanique de Newton jugée fausse partout": "ato.newton-fausse",
         "Newton prévoirait déjà des niveaux": "ato.newton-niveaux",
+        "domaines échangés": "aucune",
         "énergie de l’atome supposée continue": "ato.energie-continue",
         "le prisme choisirait les couleurs": "ato.prisme",
       },
@@ -84,11 +85,12 @@ export const ATOME: CatalogueLecon = {
       },
     },
     "at-transition": {
-      capacites: ["pc-sm 1.4.6.4", "pc-pc 1.4.6.4", "pc-sm 1.4.6.5", "pc-pc 1.4.6.5"], niveau: 2, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.6.4", "pc-pc 1.4.6.4", "pc-sm 1.4.6.5", "pc-pc 1.4.6.5"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "émission et absorption échangées": "ato.emission-monte",
         "énergies ajoutées": "ato.ecart",
         "énergie d’un niveau prise pour un écart": "ato.ecart",
+        "signe de l’écart": "inattention",
         "nm non convertis": "inattention",
         "eV et J confondus": "ato.joules",
         "domaine mal placé": "aucune",
@@ -104,6 +106,7 @@ export const ATOME: CatalogueLecon = {
         "photon trop riche absorbé": "ato.photon-partiel",
         "énergies ajoutées": "ato.ecart",
         "énergie d’un niveau prise pour un écart": "ato.ecart",
+        "photon trop pauvre absorbé": "aucune",
         "absorption refusée à tort": "aucune",
       },
     },
@@ -112,9 +115,8 @@ export const ATOME: CatalogueLecon = {
       erreurs: {
         "eV et J confondus": "ato.joules",
         "nm non convertis": "inattention",
-        "émission qui monte": "ato.emission-monte",
         "écart voisin": "ato.un-niveau",
-        "bon départ, mauvaise arrivée": "ato.un-niveau",
+        "émission qui monte": "ato.emission-monte",
       },
     },
     "at-spectre": {
