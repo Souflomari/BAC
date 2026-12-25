@@ -9,7 +9,7 @@ import { rendre } from "../src/components/pilote/exercices/texte.js";
 
 const COLLE = '<span style="white-space:nowrap">';
 const equilibre = (h) => h.split("<span").length === h.split("</span>").length;
-const blocs = (h) => h.split('class="base"').length - 1;
+const blocs = (h) => h.split('class="katex-base"').length - 1;
 /** Le contenu des éléments collés, dans l'ordre. */
 function colles(h) {
   const out = [];

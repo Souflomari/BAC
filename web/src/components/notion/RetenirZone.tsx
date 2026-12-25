@@ -35,6 +35,7 @@ import { cn } from "@/lib/utils";
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { useChapter } from "./ChapterShell";
 import type { RetenirCarte } from "@/lib/retenir";
+import { htmlStable } from "@/lib/html-stable";
 
 export function RetenirZone({ cartes }: { cartes: (RetenirCarte | null)[] }) {
   const { current } = useChapter();
@@ -135,12 +136,9 @@ export function RetenirZone({ cartes }: { cartes: (RetenirCarte | null)[] }) {
                   ? "text-[13.5px]"
                   : "text-[15px]"
             )}
-            dangerouslySetInnerHTML={{
-              __html: katex.renderToString(carte.formula, {
-                throwOnError: false,
-                displayMode: false,
-              }),
-            }}
+            dangerouslySetInnerHTML={htmlStable(
+              katex.renderToString(carte.formula, { throwOnError: false, displayMode: false })
+            )}
           />
           {carte.note && (
             <p className="mt-2 text-caption leading-relaxed text-secondary">{carte.note}</p>

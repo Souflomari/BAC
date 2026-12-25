@@ -35,7 +35,8 @@ export function generateStaticParams() {
   return listEpreuves().map((e) => ({ id: e.id }));
 }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const ep = getEpreuve(params.id);
   if (!ep) return { title: "Épreuve introuvable" };
   return {
@@ -122,7 +123,8 @@ function chapitresCites(x: ExamExercice) {
     .map((n) => ({ n, titre: titres[n - 1].shortTitle }));
 }
 
-export default function EpreuvePage({ params }: { params: { id: string } }) {
+export default async function EpreuvePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const ep = getEpreuve(params.id);
   if (!ep) notFound();
   const parIdentifiant = ep.exercices.every((x) => !NUMERO_LIBELLE.test(x.exerciseLabel ?? ""));

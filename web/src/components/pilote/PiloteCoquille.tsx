@@ -14,6 +14,7 @@
 
 import { Link } from "@/components/ui/Lien";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { htmlStable } from "@/lib/html-stable";
 import { useHydrated } from "@/lib/useHydrated";
 import { coursDeLaLecon } from "@/lib/pilotes";
 
@@ -165,14 +166,15 @@ export function PiloteCoquille({
           <span className="compte" id="compte" aria-hidden="true" />
           <span className="sr-only" id="count" />
           {/* L'étape 1 est servie : au téléphone, la page restait vide quatre secondes (audit du 25 décembre). Le moteur
-              réécrit les mêmes textes en prenant la main ; React, lui, ne repasse jamais dessus. Un élève qui reprend plus
+              réécrit les mêmes textes en prenant la main ; React, lui, ne repasse jamais dessus : `htmlStable`, sinon ouvrir le
+              menu remettrait l'étape 1 à l'écran. Un élève qui reprend plus
               loin ne doit pas voir l'étape 1 passer : le petit script la cache, le temps que le moteur arrive. */}
-          <div className="kicker" id="kicker" data-tag={premiere?.tag} dangerouslySetInnerHTML={premiere && { __html: premiere.partie }} />
+          <div className="kicker" id="kicker" data-tag={premiere?.tag} dangerouslySetInnerHTML={premiere && htmlStable(premiere.partie)} />
           <div
             className="body"
             id="body"
             aria-live="polite"
-            dangerouslySetInnerHTML={premiere && { __html: premiere.html }}
+            dangerouslySetInnerHTML={premiere && htmlStable(premiere.html)}
           />
           {premiere && (
             <script

@@ -4,7 +4,7 @@ ADR-0016 Next.js/React rebuild foundation. File-based content, no database.
 
 ## Stack
 
-- Next.js 14 (App Router) + React 18 + TypeScript
+- Next.js 15 (App Router) + React 19 + TypeScript
 - Tailwind CSS 3.4 + Radix primitives (shadcn pattern)
 - KaTeX for live math rendering (never image equations)
 - IBM Plex Sans via next/font/google

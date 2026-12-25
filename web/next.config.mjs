@@ -51,6 +51,8 @@ const EN_TETES_SECURITE = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Le site n'utilise pas `next/image` : l'optimiseur d'images, surface d'attaque de plusieurs failles de Next, est éteint.
+  images: { unoptimized: true },
   // Certains navigateurs demandent /favicon.ico sans lire la balise : ils recevaient une page introuvable.
   async redirects() {
     return [{ source: "/favicon.ico", destination: "/icon.svg", permanent: false }];

@@ -21,12 +21,13 @@ import { aDejaRepondu, chargerRevision, manqueAujourdhui, quand } from "@/lib/re
 import type { QuestionARevoir } from "@/lib/revision";
 import { ajusterFormules } from "./ajuster-formules";
 import { juger, type Question } from "./juger";
+import { htmlStable } from "@/lib/html-stable";
 
 type Ligne = { tex?: string; t?: string; r?: string };
 type Carte = QuestionARevoir & { graine: number; enonce: string; figure?: string; posee: Question; seule: boolean; correction: Ligne[] };
 type Etat = "attente" | "panne" | { cartes: Carte[]; faites: number };
 
-const html = (s: string) => ({ dangerouslySetInnerHTML: { __html: s } });
+const html = (s: string) => ({ dangerouslySetInnerHTML: htmlStable(s) });
 
 async function preparer(): Promise<Etat> {
   const j = lireJournal();

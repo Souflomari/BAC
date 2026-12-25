@@ -26,6 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/preparer
+      # Ce qui part chez l'élève ne doit porter aucune faille haute ou critique connue.
+      - name: Failles connues dans les dépendances du site
+        run: npm audit --omit=dev --audit-level=high
       - name: Tests unitaires
         run: node --test scripts/test-*.mjs
       - name: Jetons du design (source unique, aucun usage arbitraire)

@@ -664,7 +664,7 @@ function renderMath(r){r.querySelectorAll('.m[data-tex]:not([data-done])').forEa
 // dessine alors ses lettres à 15 px, à peu près la taille du texte courant) : en dessous elle défile comme
 // avant, et pilotes-parcours la signale. Les lignes d'un même bloc de formules gardent la même taille.
 const MATH_MIN_PX=12.75;
-function ajusteMath(r){const G=new Map();(r||root).querySelectorAll('.m[data-display="1"][data-done]').forEach(n=>{n.style.fontSize='';const W=n.clientWidth;if(!W)return;let d=-1e9,g=1e9;n.querySelectorAll('.katex-html .base').forEach(b=>{const q=b.getBoundingClientRect();if(q.width<1)return;d=Math.max(d,q.right);g=Math.min(g,q.left);});
+function ajusteMath(r){const G=new Map();(r||root).querySelectorAll('.m[data-display="1"][data-done]').forEach(n=>{n.style.fontSize='';const W=n.clientWidth;if(!W)return;let d=-1e9,g=1e9;n.querySelectorAll('.katex-html .katex-base').forEach(b=>{const q=b.getBoundingClientRect();if(q.width<1)return;d=Math.max(d,q.right);g=Math.min(g,q.left);});
   const t=parseFloat(getComputedStyle(n).fontSize),w=d-g,bloc=n.closest('.formula')||n,v=w>W-1?Math.max(Math.min(t,MATH_MIN_PX),t*(W-2)/w):t,e=G.get(bloc)||{v:Infinity,ns:[]};e.v=Math.min(e.v,v);e.ns.push([n,t]);G.set(bloc,e);});
   G.forEach(e=>e.ns.forEach(([n,t])=>{if(e.v<t-.01)n.style.fontSize=e.v+'px';}));}
 

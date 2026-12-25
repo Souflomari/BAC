@@ -155,7 +155,7 @@ async function construction(page) {
   const vive = await page.waitForFunction(() => window.__bacVivant === true, null, { timeout: 15000 }).then(() => true, () => false);
   if (!vive) return "morte (la page ne prend pas vie)";
   const { id, fichiers } = await page.evaluate(() => ({
-    id: [...document.scripts].map((s) => /^self\.__next_f\.push\(\[1,"([\s\S]*)"\]\)$/.exec(s.text)?.[1] ?? "").join("").match(/\\"buildId\\":\\"([^"\\]+)/)?.[1],
+    id: [...document.scripts].map((s) => /^self\.__next_f\.push\(\[1,"([\s\S]*)"\]\)$/.exec(s.text)?.[1] ?? "").join("").match(/\\"P\\":(?:null|\\"[^"\\]*\\"),\\"b\\":\\"([^"\\]+)/)?.[1],
     fichiers: performance.getEntriesByType("resource").map((e) => e.name).filter((u) => /\/_next\/static\/(chunks|css)\//.test(u)).map((u) => decodeURIComponent(new URL(u).pathname.replace("/_next/", ""))),
   }));
   const nom = Object.keys(racines).find((n) => fs.readFileSync(path.join(racines[n], ".next/BUILD_ID"), "utf8").trim() === id);
@@ -214,7 +214,7 @@ const SCENARIOS = {
       const { defauts, etapes } = await fn(page).catch((e) => ({ defauts: [e.message.split("\n")[0]], etapes: 0 }));
       dire(`${chemin} jouée sans réseau : ${etapes} étape(s)`);
       for (const d of defauts) verifier(false, `${chemin} sans réseau, ${d}`);
-      const polices = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error" && !/_Fallback_/.test(f.family)).map((f) => `${f.family} ${f.weight} ${f.style}`));
+      const polices = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error" && !/[_ ]Fallback\b/.test(f.family)).map((f) => `${f.family} ${f.weight} ${f.style}`));
       verifier(!polices.length, `${chemin} sans réseau, police(s) absente(s) : ${polices.join(", ")}`);
       verifier(!(await page.evaluate(() => { const b = document.getElementById("hydratation-perdue"); return b && !b.hidden; })), `${chemin} : le bandeau « la page n'a pas fini de se charger » s'affiche`);
     };

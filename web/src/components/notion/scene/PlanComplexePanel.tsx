@@ -173,7 +173,7 @@ export function PlanComplexePanel({ scene, className }: { scene: Scene3DDescript
     angle: useRef<HTMLSpanElement>(null),
   };
   // Des repères SANS texte : l'élève ne voit rien ; la porte y lit, en pixels, le repère et les points.
-  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement | null>>);
 
   // ── Le pari : sans temps, le verdict est immédiat ──
   const pari = usePari(etape.pari, { attend: false, montre: true });

@@ -43,7 +43,8 @@ Supabase, réglage de Vercel) ne se déclenche tout seul sur `main`.
 
 ## Si quelque chose casse
 
-- Une page : corriger sur la branche, batterie, pousse.
+- Une page : corriger sur la branche, batterie, pousse. Compter environ 40 minutes, dont 18 de construction chez Vercel
+  (mesuré le 25 décembre) : pour une panne visible, revenir d'abord en arrière.
 - Le site : « Rollback » vers le déploiement précédent dans Vercel.
 - Le mode hors ligne : `HORS_LIGNE` à `false`, ou `NEXT_PUBLIC_HORS_LIGNE=0` dans Vercel puis remettre en ligne.
 

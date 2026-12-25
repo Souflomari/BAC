@@ -145,7 +145,7 @@ export function NoyauxPanel({ scene, className }: { scene: Scene3DDescriptor; cl
   };
   // Des repères SANS texte : l'élève ne voit rien ; la porte y lit, en pixels,
   // les graduations, la courbe, le curseur, le crochet, la construction, la grille.
-  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement | null>>);
 
   // ── Le pari : à l'étape de la grille, il attend la course entière ──
   const fraction = etape.pari?.revele_apres_course ?? 0;
