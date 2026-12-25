@@ -168,6 +168,10 @@ export const fB24 = (x) => x + 1 - Math.log(Math.exp(x) - x);
 export const Z_B24 = racine(fB24, -1, 0);                          // ≈ −0,784
 export const B24 = { fm1: fB24(-1), f0: fB24(0), fp1: fB24(1), leurre: Math.exp(-1) - 1 };   // −0,313 ; 1 ; 1,459 ; e⁻¹ − 1 < 0 (ln non défini)
 if (!(B24.fm1 < 0 && B24.f0 > 0 && B24.leurre < 0 && Math.abs(Z_B24 + 0.5) > 0.1)) throw new Error("tvi : le bac 2024");
+/** le bac 2024 N, filière SM, exercice 1, question 7 : f(x) = ln(x)/(x² − 1), f(1) = 1/2, et la droite y = x − 1 */
+export const fSM24 = (x) => (Math.abs(x - 1) < 1e-9 ? 0.5 : Math.log(x) / (x * x - 1));
+export const Z_SM24 = racine((x) => fSM24(x) - x + 1, 1, 2);       // ≈ 1,36
+if (!(fSM24(2) - 1 < 0 && Z_SM24 > 1.3 && Z_SM24 < 1.4)) throw new Error("tvi : le bac 2024 SM");
 /** boite : trois fonctions sur [0 ; 2] */
 export const BOITE = { a: 0, b: 2, polU: 1, polV: 3 };
 export const fU = (x) => (x + 1) / (x - BOITE.polU);
@@ -206,6 +210,7 @@ export const FEN = {
   boite: () => ({ x0: -0.5, x1: 2.5, y0: -4, y1: 2 }),
   bac21e: () => ({ x0: -1.4, x1: 0.4, y0: -4.5, y1: 3 }),
   bac24: () => ({ x0: -1.5, x1: 0.5, y0: -1.4, y1: 1.4 }),
+  sm24: () => ({ x0: 0.8, x1: 2.2, y0: -0.3, y1: 1.2 }),
   rappel: () => ({ x0: -2, x1: 3, y0: -6, y1: 5 }),
 };
 
