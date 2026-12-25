@@ -9,7 +9,7 @@ const PLI = B("pli-a-sa-forme"), REPERE = B("reperes-du-pli"), TIRE = B("compres
   CHAINE = B("types-de-chaines"), COMMUN = B("observation-commune"), COMPARER = B("decrire-sans-comparer"), PROBLEME = B("probleme-hypothese");
 // les libellés d'erreur des gabarits
 const L = {
-  "un pli lu à sa forme, ou à un âge mal compris": PLI, "un repère du pli pris pour un autre": REPERE, "la position du plan axial mal lue": REPERE, "une compression prise pour un étirement": TIRE, "le bloc qui monte mal repéré": BLOC, "un décalage mal calculé": CALCUL,
+  "un pli lu à sa forme, ou à un âge mal compris": PLI, "un repère du pli pris pour un autre": REPERE, "la position du plan axial mal lue": REPERE, "une contrainte prise pour une autre": TIRE, "le bloc qui monte mal repéré": BLOC, "faille inverse et faille normale échangées": BLOC, "un décalage mal calculé": CALCUL,
   "klippe et fenêtre échangées": KLIPPE, "le paquet du dessus mal repéré": DESSUS, "un contact du vieux sur le jeune pris pour un dépôt": DEPOT, "le sens du déplacement inversé": SENS, "une roche de continent mise dans l’océan": PILE, "un niveau de l’océan pris pour un autre": RANG, "l’origine de la pile mal déduite": ORIGINE,
   "un indice donné pour un autre sens": INDICE, "un détail du paysage pris pour un indice": DECOR, "des étapes dans le désordre": ORDRE, "un phénomène pris pour un autre": PHENO, "une chaîne prise pour une autre": CHAINE, "une observation commune donnée pour preuve": COMMUN, "un item lu trop vite": "-",
 };

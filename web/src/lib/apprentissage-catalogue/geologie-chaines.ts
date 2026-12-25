@@ -65,7 +65,8 @@ export const GEOLOGIE_CHAINES: CatalogueLecon = {
       capacites: ["svt-svt 6.2.1", "svt-pc 4.2.1", "svt-svt 6.2.4", "svt-pc 4.2.4"], niveau: 1, optionsQcm: 4,
       erreurs: {
         "le bloc qui monte mal repéré": "geo.bloc-du-dessus",
-        "une compression prise pour un étirement": "geo.compression-etirement",
+        "faille inverse et faille normale échangées": "geo.bloc-du-dessus",
+        "une contrainte prise pour une autre": "geo.compression-etirement",
         "un décalage mal calculé": "geo.decalage",
       },
     },
@@ -91,7 +92,7 @@ export const GEOLOGIE_CHAINES: CatalogueLecon = {
       erreurs: {
         "un indice donné pour un autre sens": "geo.indice-sans-son-sens",
         "un détail du paysage pris pour un indice": "geo.paysage-pris-pour-indice",
-        "une compression prise pour un étirement": "geo.compression-etirement",
+        "une contrainte prise pour une autre": "geo.compression-etirement",
       },
     },
     "etapes": {
@@ -106,6 +107,7 @@ export const GEOLOGIE_CHAINES: CatalogueLecon = {
       erreurs: {
         "une chaîne prise pour une autre": "geo.types-de-chaines",
         "une observation commune donnée pour preuve": "geo.observation-commune",
+        "une contrainte prise pour une autre": "geo.compression-etirement",
       },
     },
     "partie-un": {
