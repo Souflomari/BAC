@@ -77,6 +77,7 @@ const MOTS_LECON: Record<string, string> = {
   "complexes-2": "nombres complexes argument rotation homothétie",
   "complexes-3": "nombres complexes Moivre",
   "complexes-4": "nombres complexes",
+  "structures-groupes": "structures algébriques loi de composition interne associative commutative élément neutre symétrique groupe commutatif sous-groupe homomorphisme isomorphisme partie stable matrices",
   noyaux: "nucléaire fission fusion",
   radioactivite: "nucléaire demi-vie carbone 14",
   "dipole-rc": "condensateur",

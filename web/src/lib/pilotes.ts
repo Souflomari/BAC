@@ -38,6 +38,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "complexes-2", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Tourner et agrandir" },
   { cle: "complexes-3", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Euler, linéarisation, ensembles de points" },
   { cle: "complexes-4", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Compléments pour les SM", filieres: ["sm-a", "sm-b"] },
+  { cle: "structures-groupes", matiere: "maths", chapitre: "structures-algebriques", titre: "Lois et groupes", filieres: ["sm-a", "sm-b"] },
   { cle: "denombrement", matiere: "maths", chapitre: "denombrement", titre: "Compter un tirage" },
   { cle: "conditionnelles", matiere: "maths", chapitre: "probabilites-conditionnelles", titre: "Sachant que…" },
   { cle: "variable-aleatoire", matiere: "maths", chapitre: "probabilites-conditionnelles", titre: "Un nombre au hasard" },
