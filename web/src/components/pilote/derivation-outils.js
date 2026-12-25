@@ -82,6 +82,10 @@ MOY.dt = MOY.t1 - MOY.t0;                                            // 1.69
 MOY.v = (MOY.d1 - MOY.d0) / MOY.dt;                                  // 11.8
 MOY.faux = MOY.d1 / MOY.t1;                                          // 9.1
 
+/** un autre coureur (question de berlin-calc) : v(t) = a − bt − c/(t + 1), la plus grande vitesse en tm */
+export const COUR = { a: 14, b: 0.5, c: 18, q: 36, tm: 5 };
+if (COUR.c / COUR.b !== COUR.q || (COUR.tm + 1) ** 2 !== COUR.q) throw new Error("berlin-calc : l'autre coureur");
+
 /**
  * La courbe de vitesse tracée au doigt (valeurs de 0 à 1, une par colonne ; 1 = VMAX m/s), comparée à la vraie. La forme
  * d'abord, l'écart ensuite : { f, t, a, b } ; quand la phrase cite un chiffre, c'est à l'instant t où l'écart est le plus
@@ -90,21 +94,21 @@ MOY.faux = MOY.d1 / MOY.t1;                                          // 9.1
 export const VMAX = 14;
 export function formeTrace(v) {
   const n = v.length - 1, a = (t) => { const x = (n * t) / TF, i = Math.min(n - 1, Math.floor(x)); return VMAX * (v[i] + (v[i + 1] - v[i]) * (x - i)); };
-  const D = []; for (let t = 0.5; t <= TF; t += 0.25) D.push(t);
+  const D = []; for (let k = 5; k <= 95; k += 2) D.push(k / 10); // des instants à un chiffre : ce qui se lit est ce qui se calcule
   const ec = (t) => a(t) - vit(t), pire = (s, L = D) => { const t = L.reduce((x, y) => (s * ec(y) > s * ec(x) ? y : x)); return { t, a: a(t), b: vit(t) }; };
   const V = v.map((x) => x * VMAX), haut = Math.max(...V), fin = V[n];
   if (haut < 1.5) return { f: "immobile" };
   // des creux : la vitesse redescend nettement, puis remonte nettement
   let creux = 0, m = V[0], c = null;
   for (const x of V) { if (c == null) { if (x > m) m = x; else if (m - x > 1.4) c = x; } else { if (x < c) c = x; else if (x - c > 1.4) { creux++; m = x; c = null; } } }
-  if (creux) return { f: "vagues" };
+  if (creux) return { f: creux > 1 ? "vagues" : "repart" };
   if (D.every((t) => Math.abs(ec(t)) < 1.3)) return { f: "juste" };
-  if (haut - fin > 2.5) return fin < 3 ? { f: "arret", t: TF, a: fin, b: vit(TF) } : { f: "freine", t: TF, a: fin, b: vit(TF) };
+  if (haut - fin > 2.5 && fin < vit(TF) - 1.3) return fin < 3 ? { f: "arret", t: TF, a: fin, b: vit(TF) } : { f: "freine", t: TF, a: fin, b: vit(TF) };
   if (a(0.5) > 7) return { f: "lance", t: 0.5, a: a(0.5), b: vit(0.5) };
   // la corde du départ à l'arrivée : une droite s'en écarte peu partout
   const corde = (t) => a(t) - (V[0] + ((fin - V[0]) * t) / TF);
   if (fin > 6 && D.every((t) => Math.abs(corde(t)) < 1.2)) return { f: "droite" };
-  if (D.some((t) => corde(t) < -1.5) && D.every((t) => corde(t) < 1)) return { f: "tard" };
+  if (haut - fin < 0.7 && a(TF / 2) - V[0] < fin - a(TF / 2) && D.some((t) => corde(t) < -1.5) && D.every((t) => corde(t) < 1)) return { f: "tard" };
   const h = pire(1), b = pire(-1);
   return h.a - h.b > b.b - b.a ? { f: "haut", ...h } : { f: "bas", ...b };
 }

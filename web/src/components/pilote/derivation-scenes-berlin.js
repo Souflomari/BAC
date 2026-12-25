@@ -152,7 +152,7 @@ export function scenesBerlin(ctx, O) {
         this.leg.setAttribute("d", `M${f1(X(a))} ${f1(Y(ya))}H${f1(X(a + h))}V${f1(Y(yb))}`);
         attrs(this.pts[0], { cx: f1(X(a)), cy: f1(Y(ya)) }); attrs(this.pts[1], { cx: f1(X(a + h)), cy: f1(Y(yb)) });
         setFx(this.dt, `${fr(h, nd)} s`); attrs(this.dt, { x: f1(X(a + h / 2) - 60), y: f1(Y(ya) + 36) });
-        setFx(this.dx, `${fr(yb - ya, nd)} m`); attrs(this.dx, { x: f1(X(a + h) + 14), y: f1(Y((ya + yb) / 2) + 6) });
+        setFx(this.dx, `${fr(yb - ya, nd === 3 ? 4 : nd)} m`); attrs(this.dx, { x: f1(X(a + h) + 14), y: f1(Y((ya + yb) / 2) + 6) });
         // le petit carré a une taille minimale : à × 100, il serait invisible
         const w = Math.max(9, 17 * (W.x1 - W.x0)), hh = Math.max(9, 1.2 * (W.y1 - W.y0)), cx = 178 + 17 * a, cy = 398 - 1.2 * ya, fw = (a - W.x0) / (W.x1 - W.x0), fh = (ya - W.y0) / (W.y1 - W.y0);
         attrs(this.carre, { x: f1(cx - fw * w), y: f1(cy - (1 - fh) * hh), width: f1(w), height: f1(hh) });

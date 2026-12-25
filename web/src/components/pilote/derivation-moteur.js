@@ -102,20 +102,21 @@ export function monterPilote(root) {
 
     // la courbe de l'élève, comparée à la vraie : la forme d'abord ; un chiffre seulement là où l'écart est le plus grand
     function lireTrace() {
-      if (!S.trace) return "Il démarre vite, puis sa vitesse change de moins en moins.";
+      if (!S.trace) return "Il démarre vite, puis sa vitesse ne change presque plus.";
       const r = T.formeTrace(S.trace), vrai = "En vrai, il gagne presque toute sa vitesse dans les quatre premières secondes, puis elle ne change presque plus.";
       const ici = `À ${fr(r.t ?? 0, 1)} s, tu le voyais à ${ms(r.a ?? 0)} ; il court à ${ms(r.b ?? 0)}.`;
       return {
         juste: "Ta courbe suit presque la vraie : bien vu. Il accélère fort, puis sa vitesse ne change presque plus.",
         immobile: `Ta courbe reste tout en bas : il n’avancerait presque pas. ${vrai}`,
         vagues: `Ta courbe monte et redescend plusieurs fois, comme des coups d’accélérateur. ${vrai}`,
+        repart: `Tu l’as fait ralentir, puis repartir. ${vrai}`,
         arret: `Tu l’as fait freiner avant la ligne. En vrai, il la franchit à ${ms(r.b ?? 0)} : il ne s’arrête qu’après.`,
         freine: `Tu l’as fait beaucoup ralentir : ${ms(r.a ?? 0)} sur la ligne. En vrai, il la franchit à ${ms(r.b ?? 0)}.`,
-        lance: `Tu l’as fait partir très vite. ${ici} Même lui part de zéro.`,
+        lance: `Tu l’as fait partir très vite. ${ici} Même lui a besoin de quelques secondes.`,
         droite: `Tu as tracé presque une droite : il gagnerait autant de vitesse chaque seconde. ${vrai}`,
         tard: `Tu l’as fait accélérer de plus en plus fort. ${vrai}`,
-        haut: `Tu l’as vu plus rapide qu’il ne l’est. ${ici}`,
-        bas: `Il va plus vite que tu ne le pensais. ${ici}`,
+        haut: `Voici où ta courbe s’éloigne le plus de la vraie. ${ici}`,
+        bas: `Voici où ta courbe s’éloigne le plus de la vraie. ${ici}`,
       }[r.f];
     }
     const AVANT = ["avant les 40 mètres", "entre 40 et 80 mètres", "dans les 20 derniers mètres"];
@@ -179,7 +180,7 @@ export function monterPilote(root) {
         text: [`Tu veux connaître sa vitesse à l’instant ${t_} = 5 s. Tes chronos sont parfaits, mais tu n’as droit qu’à une seule mesure de distance et de durée.`, { t: "Laquelle choisis-tu ?", fort: true }],
         pari: {
           ...VF([
-            ["de 4,9 s à 5,1 s", true, `Oui : tout près de 5 s, la courbe est presque droite. Il fait ${fr(T.pos(5.1) - T.pos(4.9))} m en 0,2 s, soit ${ms((T.pos(5.1) - T.pos(4.9)) / 0.2)}.`],
+            ["de 4,9 s à 5,1 s", true, `Oui : tout près de 5 s, la courbe est presque droite. Il fait ${fr(T.pos(5.1) - T.pos(4.9))} m en 0,2 s, soit environ ${ms((T.pos(5.1) - T.pos(4.9)) / 0.2)}.`],
             ["de 0 s à 5 s", false, `Tu aurais ${ms(T.pos(5) / 5)}, la moyenne depuis le départ. Le démarrage, plus lent, compte dedans : à 5 s, il va bien plus vite.`, "Pendant ces 5 secondes, court-il toujours à la même vitesse ?"],
             ["à 5 s, sans durée", false, "Sans durée, il ne parcourt aucune distance : 0 m en 0 s, et 0 ÷ 0 ne donne aucun nombre.", "Quelle distance fait-il en 0 seconde ? Que vas-tu diviser ?"],
           ]),
@@ -327,7 +328,7 @@ export function monterPilote(root) {
       },
       {
         cle: "composee-puiss", beat: 3, scene: "der", set: Z("comp1"), d: 1, sujet: "dérivée d’une composée uⁿ",
-        text: [`Une composée s’écrit <i>f</i>(<i>u</i>(${x_})). On dérive <i>f</i>, puis on multiplie par <i>u</i>′(${x_}). Pour une puissance : <span class="nw">(<i>u</i>ⁿ)′ = <i>n</i> <i>u</i>′ <i>u</i>ⁿ⁻¹</span>.`, { t: `Pour <i>g</i>(${x_}) = (3${x_} − 1)⁴, que vaut <i>g</i>′(${x_}) ?`, fort: true }],
+        text: [`Une composée s’écrit <i>f</i>(<i>u</i>(${x_})). Sa dérivée : <span class="nw"><i>f</i>′(<i>u</i>(${x_})) × <i>u</i>′(${x_})</span>. Pour une puissance : <span class="nw">(<i>u</i>ⁿ)′ = <i>n</i> <i>u</i>′ <i>u</i>ⁿ⁻¹</span>.`, { t: `Pour <i>g</i>(${x_}) = (3${x_} − 1)⁴, que vaut <i>g</i>′(${x_}) ?`, fort: true }],
         pari: {
           ...VF([
             [`${ent(T.COMP1.coef)}(3x − 1)³`, true, `Oui : avec <i>u</i>(${x_}) = 3${x_} − 1, <i>u</i>′(${x_}) = 3, donc 4 × 3 × (3${x_} − 1)³ = ${ent(T.COMP1.coef)}(3${x_} − 1)³.`],
@@ -340,7 +341,7 @@ export function monterPilote(root) {
       },
       {
         cle: "composee-racine", beat: 3, scene: "der", set: Z("comp2"), d: 1, sujet: "dérivée de √u",
-        text: [`Avec la même règle, là où <i>u</i> &gt; 0, <span class="nw">(√<i>u</i>)′ = <i>u</i>′/(2√<i>u</i>)</span>. Ici <i>u</i>(${x_}) = ${x_}² + ${T.COMP2.c} &gt; 0 sur ℝ.`, { t: `Que vaut <i>k</i>′(${T.COMP2.a}) ?`, fort: true }],
+        text: [`Pour <i>k</i>(${x_}) = √(${x_}² + ${T.COMP2.c}), même règle : là où <i>u</i> &gt; 0, <span class="nw">(√<i>u</i>)′ = <i>u</i>′/(2√<i>u</i>)</span>. Ici <i>u</i>(${x_}) = ${x_}² + ${T.COMP2.c} &gt; 0 sur ℝ.`, { t: `Que vaut <i>k</i>′(${T.COMP2.a}) ?`, fort: true }],
         pari: {
           ...VF([
             [fracTxt(T.COMP2.rep), true, `Oui : <i>u</i>(${T.COMP2.a}) = ${ent(T.COMP2.u)}, √<i>u</i>(${T.COMP2.a}) = ${ent(T.COMP2.sq)}, <i>u</i>′(${T.COMP2.a}) = ${ent(T.COMP2.up)}, donc ${ent(T.COMP2.up)}/(2 × ${ent(T.COMP2.sq)}) = ${fracTxt(T.COMP2.rep)}.`],
@@ -394,7 +395,7 @@ export function monterPilote(root) {
             ["un maximum local, car la pente s’annule", `Une tangente horizontale signale un candidat, jamais une preuve : 3${x_}² ne devient pas négative après 0.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1400 }],
-          apres: { html: "<b>f′(a) = 0 ne suffit pas : un extremum exige un changement de signe de f′.</b>" },
+          apres: { html: "<b><i>f</i>′(<i>a</i>) = 0 ne suffit pas : pour un extremum d’une fonction dérivable, <i>f</i>′ doit aussi changer de signe.</b>" },
         },
       },
       {
@@ -553,17 +554,18 @@ export function monterPilote(root) {
       },
       {
         cle: "berlin-calc", beat: 7, scene: "vit", set: { main: 0, loi: 1, pres: 1, tg: 1, tt: 6.7, max: 0, fin: 0 }, sujet: "prouver un maximum",
-        text: [`Ta main a trouvé environ 6,7 s. Le calcul part de la courbe ajustée sur les chronos : <i>v</i>(${t_}) = ${fr(T.MOD.a, 1)} − ${fr(T.MOD.b)}${t_} − ${T.MOD.c}/(${t_} + ${fr(T.MOD.e, 1)}).`],
+        text: [`Ta main a trouvé environ 6,7 s. Le calcul part de la courbe ajustée sur les chronos : <i>v</i>(${t_}) = ${fr(T.MOD.a, 1)} − ${fr(T.MOD.b)}${t_} − ${T.MOD.c}/(${t_} + ${fr(T.MOD.e, 1)}), dès qu’il a quitté les blocs.`],
         deriv: [
           { tex: `v'(t)=\\dfrac{${T.MOD.c}}{(t+${T.TN(T.MOD.e, 1)})^2}-${T.TN(T.MOD.b)}`, alt: `v′(t) = ${T.MOD.c}/(t + 1,5)² − 0,46`, r: "La dérivée de 1/u est −u′/u²." },
-          { tex: `v'(t)=0\\iff (t+${T.TN(T.MOD.e, 1)})^2=\\dfrac{${T.MOD.c}}{${T.TN(T.MOD.b)}}`, alt: "v′(t) = 0 quand (t + 1,5)² = 31/0,46", r: `Donc t + ${fr(T.MOD.e, 1)} ≈ ${fr(T.TM + T.MOD.e, 1)}, et t ≈ ${fr(T.TM, 1)} s : l’instant que ta main a trouvé.` },
+          { tex: `v'(t)=0\\iff (t+${T.TN(T.MOD.e, 1)})^2=\\dfrac{${T.MOD.c}}{${T.TN(T.MOD.b)}}`, alt: "v′(t) = 0 quand (t + 1,5)² = 31/0,46", r: `t + ${fr(T.MOD.e, 1)} est positif : il vaut environ ${fr(T.TM + T.MOD.e, 1)}. Donc t ≈ ${fr(T.TM, 1)} s, comme ta main l’a trouvé.` },
+          { tex: `v'(6)\\approx ${T.TN(T.acc(6))}>0,\\quad v'(8)\\approx ${T.TN(T.acc(8))}<0`, alt: `v′(6) ≈ ${fr(T.acc(6))}, v′(8) ≈ ${fr(T.acc(8))}`, r: "v′ passe de + à − : c’est bien un maximum." },
         ],
         pari: {
-          label: `Un zéro ne suffit pas. Que fait v′ autour de cet instant${NNB}?`,
+          label: `À toi. Un autre coureur : v(t) = ${T.COUR.a} − ${fr(T.COUR.b, 1)}t − ${T.COUR.c}/(t + 1), pour t ≥ 1. Quand va-t-il le plus vite${NNB}?`,
           ...VF([
-            ["elle passe de + à − : un maximum", true, `Oui : quand ${t_} grandit, ${T.MOD.c}/(${t_} + ${fr(T.MOD.e, 1)})² diminue. <i>v</i>′ vaut ${fr(T.acc(6))} à 6 s et ${fr(T.acc(8))} à 8 s : elle passe de + à −.`],
-            ["elle passe de − à + : un minimum", false, `<i>v</i>′ vaut ${fr(T.acc(6))} à 6 s et ${fr(T.acc(8))} à 8 s : c’est l’inverse.`, "Calcule v′(6), puis v′(8). Quels sont leurs signes ?"],
-            ["elle garde le même signe : ni l’un ni l’autre", false, `<i>v</i>′ vaut ${fr(T.acc(6))} à 6 s et ${fr(T.acc(8))} à 8 s : le signe change.`, "Calcule v′(6), puis v′(8). Quels sont leurs signes ?"],
+            [`${ent(T.COUR.tm)} s`, true, `Oui : <i>v</i>′(${t_}) = ${T.COUR.c}/(${t_} + 1)² − ${fr(T.COUR.b, 1)} s’annule quand (${t_} + 1)² = ${T.COUR.q}, donc ${t_} = ${T.COUR.tm}. Elle passe de + à − : c’est un maximum.`],
+            [`${ent(T.COUR.tm + 1)} s`, false, `${T.COUR.tm + 1}, c’est la valeur de ${t_} + 1. Il reste à retirer 1.`, "Tu as trouvé t + 1. Que vaut t ?"],
+            [`${ent(T.COUR.q - 1)} s`, false, `Tu as écrit ${t_} + 1 = ${T.COUR.q}. Mais c’est (${t_} + 1)², le carré, qui vaut ${T.COUR.q}.`, `Quel nombre positif a pour carré ${T.COUR.q} ?`],
           ]),
           reveal: [{ p: { tg: 0, max: 1 }, d: 800 }],
         },
@@ -589,7 +591,7 @@ export function monterPilote(root) {
             { t: `Le laser du stade avait mesuré ${ms(T.V_LASER, 2)} au même endroit. Après, il ralentit un tout petit peu, jusqu’à la ligne.`, a: 1 },
           ];
         },
-        html: () => `<p class="small">Mesures : <i>Track &amp; Field News</i>, novembre 2009. Les chronos se trompent d’au plus 0,02 s ; l’instant exact est donc connu à quelques dixièmes de seconde près.</p>`,
+        html: () => `<p class="small">Mesures : <i>Track &amp; Field News</i>, novembre 2009. Les chronos se trompent d’au plus 0,02 s ; l’instant exact n’est donc connu qu’à une seconde près, environ.</p>`,
       },
 
       /* ===== 8. au bac ===== */
@@ -603,8 +605,8 @@ export function monterPilote(root) {
         ]) + ADMIS(ADMIS_H),
         pari: {
           ...VF([
-            ["calculer la limite à gauche de (h(x) − h(0))/x avec x³ + 3x", true, "Oui : au point de raccord 0, on revient toujours à la limite du taux d’accroissement avec la branche <i>x</i> ≤ 0."],
-            ["dériver x³ + 3x en 3x² + 3, puis évaluer en 0", false, "Ici le résultat 3 serait juste, car <i>h</i>(0) vient de la même formule <i>x</i>³ + 3<i>x</i> ; mais au point de raccord, on attend au bac la limite du taux d’accroissement.", "Au point de raccord 0, utilise-t-on une formule de dérivée ou la limite du taux ?"],
+            ["calculer la limite à gauche de (h(x) − h(0))/x avec x³ + 3x", true, "Oui : au point de raccord 0, on revient à la définition, la limite du taux d’accroissement avec la branche <i>x</i> ≤ 0."],
+            ["montrer que h est continue en 0, donc dérivable à gauche", false, "Continue n’entraîne pas dérivable, même d’un seul côté : √<i>x</i> est continue en 0, et n’y est pas dérivable à droite.", "Pense à √x en 0 : elle est continue. Est-elle dérivable à droite ?"],
             ["calculer la limite à gauche de (h(x) − h(0))/x avec 2x ln x − 2x", false, "Tu as pris la formule de <i>x</i> &gt; 0. À gauche de 0 (<i>x</i> &lt; 0), <i>h</i>(<i>x</i>) vaut <i>x</i>³ + 3<i>x</i>.", "Quelle branche définit h(x) quand x ≤ 0 ?"],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1200 }],
@@ -766,21 +768,21 @@ export function monterPilote(root) {
       "derivee-seconde": { t: "dérivée seconde", d: "La dérivée de <i>f</i>′, notée <i>f</i>″. Son signe indique comment évolue la pente de la tangente : elle augmente si <i>f</i>″ &gt; 0, elle diminue si <i>f</i>″ &lt; 0." },
       convexe: { t: "courbe convexe", d: "Sur un intervalle où <i>f</i>″ &gt; 0, la courbe se situe au-dessus de chacune de ses tangentes (tournée vers le haut)." },
       concave: { t: "courbe concave", d: "Sur un intervalle où <i>f</i>″ &lt; 0, la courbe se situe en dessous de chacune de ses tangentes (tournée vers le bas)." },
-      inflexion: { t: "point d’inflexion", d: "Point (<i>a</i> ; <i>f</i>(<i>a</i>)) du domaine où <i>f</i>″ change de signe : la courbe bascule de convexe à concave (ou l’inverse) et traverse sa tangente." },
-      "asymptote-oblique": { t: "asymptote oblique", d: "La droite (Δ) : <i>y</i> = <i>ax</i> + <i>b</i> est asymptote oblique à (<i>C</i><sub>f</sub>) en +∞ (ou −∞) lorsque lim (<i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)) = 0." },
+      inflexion: { t: "point d’inflexion", d: "Point (<i>a</i> ; <i>f</i>(<i>a</i>)) de la courbe où <i>f</i>″ change de signe : la courbe bascule de convexe à concave (ou l’inverse) et traverse sa tangente." },
+      "asymptote-oblique": { t: "asymptote oblique", d: "La droite (Δ) : <i>y</i> = <i>ax</i> + <i>b</i>, avec <i>a</i> ≠ 0, est asymptote oblique à (<i>C</i><sub>f</sub>) en +∞ (ou −∞) lorsque lim (<i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)) = 0." },
     };
     Object.values(mots).forEach((m) => { m.d = insec(m.d); });
 
     /* ---------- la fin de leçon ---------- */
     function profileHTML() {
-      const Q = [["q1", "dérivée d’une composée : exercice 3"], ["q2", "f′(a) = 0 et extremum : exercices 4 et 6"], ["q3", "asymptote oblique et second calcul : exercice 7"]];
+      const Q = [["q1", "dérivée d’une composée : exercice 3"], ["q2", "f′(a) = 0 et extremum : exercice 4"], ["q3", "asymptote oblique et second calcul : exercice 7"]];
       const rows = Q.map(([k, t]) => { const ok = ctx.juste(k); return `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${t}</li>`; }).join("");
       const r = (k) => ctx.rep(k), paris = [];
       if (r("vite-pari") != null) paris.push(r("vite-pari") === 1 ? "tu avais bien placé sa vitesse maximale" : "sa vitesse maximale n’était pas où tu pensais");
       if (r("zoom-pari") != null) paris.push(r("zoom-pari") === 1 ? "tu avais prévu que le quotient se fixe" : "le quotient qui se fixe t’a surpris");
       if (r("extremum-pari") != null) paris.push(r("extremum-pari") === 0 ? "tu savais que f′(0) = 0 ne suffit pas" : "la courbe de x³ t’a surpris");
       if (r("oblique-pari") != null) paris.push(r("oblique-pari") === 0 ? "tu avais prévu l’écart sans fin de x + √x" : "l’écart sans fin de x + √x t’a surpris");
-      const retenir = ["De près, une courbe lisse est une droite. Sa pente est le nombre dérivé.", "Le signe de <i>f</i>′ donne les variations, sur un intervalle.", "Un extremum : <i>f</i>′ s’annule <b>et</b> change de signe.", "Un point d’inflexion : <i>f</i>″ change de signe.", "Une asymptote oblique : lim <i>f</i>(<i>x</i>)/<i>x</i>, puis lim (<i>f</i>(<i>x</i>) − <i>ax</i>)."];
+      const retenir = ["De près, une courbe lisse ressemble à une droite. Sa pente est le nombre dérivé.", "Le signe de <i>f</i>′ donne les variations, sur un intervalle.", "<i>f</i> dérivable sur un intervalle ouvert : un extremum, c’est là où <i>f</i>′ s’annule <b>et</b> change de signe.", "Un point d’inflexion : <i>f</i>″ change de signe.", "Une asymptote oblique : lim <i>f</i>(<i>x</i>)/<i>x</i>, puis lim (<i>f</i>(<i>x</i>) − <i>ax</i>)."];
       const exos = ["Nombre dérivé, tangente, non-dérivabilité.", "Produit et quotient.", "Composées.", "Signe de <i>f</i>′ et tableau de variations.", "Signe et inéquation sur une courbe.", "Concavité et point d’inflexion.", "Branches infinies et optimisation."];
       return ty(`<p class="res">${ctx.bilan().phrase}</p><a class="lien-exos" href="/pilote/derivation/exercices">Faire les exercices →</a>`
         + `<details class="detail"><summary>Voir le détail</summary><div class="pari-k">À retenir</div><ul class="retenir">${retenir.map((x) => `<li>${x}</li>`).join("")}</ul>`

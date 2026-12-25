@@ -13,6 +13,8 @@ const CAS = [
   ["forme prête : monte puis redescend", (t) => 0.9 * VMAX * Math.sin(Math.PI * Math.min(1, (t / TF) * 0.95)), ["arret"]],
   ["au pas", () => 0.3, ["immobile"]],
   ["trois accélérations", (t) => 8 + 3 * Math.sin(2 * t), ["vagues"]],
+  ["ralentit puis repart", (t) => (t < 3 ? 4 * t : t < 5 ? 12 - (t - 3) * 1.2 : Math.min(12, 9.6 + (t - 5) * 1.2)), ["repart"]],
+  ["trop haut, puis presque juste à l'arrivée", (t) => (t < 3 ? (14 * t) / 3 : t < 6 ? 14 : 14 - ((t - 6) * 2.6) / 3.58), ["haut"]],
   ["de plus en plus fort", (t) => 13 * (t / TF) ** 3, ["tard"]],
   ["lancé d'un coup", (t) => (t < 0.2 ? 60 * t : 12), ["lance"]],
 ];

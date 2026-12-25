@@ -9,7 +9,7 @@ import { frTex } from "./nombre.js";
 const pgcd = (x, y) => (y ? pgcd(y, x % y) : Math.abs(x));
 const nb = (x) => {
   if (Number.isInteger(x)) return String(x);
-  for (const d of [2, 3, 4, 5, 6, 8, 9, 10, 12]) {
+  for (const d of [2, 3, 4, 5, 6, 8, 9, 10, 12, 16, 25]) {
     const n = Math.round(x * d);
     if (Math.abs(x * d - n) < 1e-9) {
       const g = pgcd(Math.abs(n), d), N = n / g, D = d / g;
@@ -61,6 +61,7 @@ export const EXERCICES = [
       "facteur (x − a) oublié dans l’équation de la tangente",
       "continuité prise pour une preuve de dérivabilité",
       "demi-tangente verticale confondue avec une asymptote",
+      "asymptote verticale annoncée là où la fonction est définie",
       "terme du premier degré oublié en dérivant",
       "pente infinie confondue avec une pente nulle",
     ],
@@ -119,7 +120,7 @@ export const EXERCICES = [
         const opts = h.melange([
           { t: `non dérivable en $${a}$ : point anguleux`, ok: true },
           { t: `dérivable en $${a}$ : tangente horizontale`, fb: `Continue en $${a}$ n’entraîne pas dérivable : $f'_g(${a}) = -1 \\neq f'_d(${a}) = 1$.`, erreur: "continuité prise pour une preuve de dérivabilité" },
-          { t: `non dérivable en $${a}$ : asymptote verticale $x = ${a}$`, fb: `$f(${a}) = 0$ existe et les pentes latérales sont finies ($-1$ et $1$) : pas d’asymptote.`, erreur: "demi-tangente verticale confondue avec une asymptote" },
+          { t: `non dérivable en $${a}$ : asymptote verticale $x = ${a}$`, fb: `$f(${a}) = 0$ existe et les pentes latérales sont finies ($-1$ et $1$) : pas d’asymptote.`, erreur: "asymptote verticale annoncée là où la fonction est définie" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = ${expr}$, définie sur $\\mathbb{R}$.</p>`,
@@ -256,7 +257,7 @@ export const EXERCICES = [
       }
       // sqrt(x^2 + c) en x0 telle que x0^2 + c = s^2
       const cas = h.pick([
-        { x0: 1, c: 3, s: 2 },
+        { x0: 1, c: 8, s: 3 } /* √(x² + 3) en 1 est dans la leçon */,
         { x0: 3, c: 7, s: 4 },
         { x0: 4, c: 9, s: 5 },
         { x0: 2, c: 5, s: 3 },
@@ -363,8 +364,8 @@ export const EXERCICES = [
       "f(x) ≤ g(x) confondue avec f(x) ≤ 0",
     ],
     gen(h) {
-      // f(x) = x(x - z), g(x) = x => intersections en 0 et r = z + 1 (z in {1, 2, 3})
-      const z = h.pick([1, 2, 3]);
+      // f(x) = x(x - z), g(x) = x => intersections en 0 et r = z + 1 (z in {1, 3, 4} : x² − 2x est dans la leçon)
+      const z = h.pick([1, 3, 4]);
       const r = z + 1;
       const W = 470, H = 278, L = 58, R = 440, T0 = 24, B = 232;
       const x0 = -1, x1 = r + 1.2, y0 = -Math.max(1.5, (z * z) / 4 + 0.6), y1 = r + 1.5;
@@ -447,7 +448,7 @@ export const EXERCICES = [
         const opts = h.melange([
           { t: `$f''$ garde le signe $+$ autour de $${a}$ : courbe convexe`, ok: true },
           { t: `$f''(${a}) = 0$ : un point d’inflexion en $${a}$`, fb: `$f''(${a}) = 0$ ne suffit pas : $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$ reste positif de part et d’autre de $${a}$.`, erreur: "f″(a) = 0 pris pour un point d’inflexion sans changement de signe" },
-          { t: `$f''$ garde le signe $-$ autour de $${a}$ : courbe concave`, fb: `Un carré multiplié par $12$ est positif : la courbe est convexe des deux côtés.`, erreur: "convexe et concave inversés" },
+          { t: `$f''$ garde le signe $+$ autour de $${a}$ : courbe concave`, fb: `Le signe est juste, le mot est inversé : $f'' \\ge 0$ veut dire convexe.`, erreur: "convexe et concave inversés" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = (x ${a < 0 ? `+ ${-a}` : `- ${a}`})^4$, de dérivée seconde $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$.</p>`,
@@ -462,7 +463,7 @@ export const EXERCICES = [
       const opts = h.melange([
         { t: `pas de point d’inflexion en $${a}$ car $${a}$ n’est pas dans le domaine de $f$`, ok: true },
         { t: `point d’inflexion en $${a}$ car $f''$ change de signe de part et d’autre de $${a}$`, fb: `Un point d’inflexion appartient à la courbe : ici $f$ n’est pas définie en $${a}$ (asymptote verticale).`, erreur: "point hors du domaine pris pour un point d’inflexion" },
-        { t: `courbe convexe sur $\\left]-\\infty, ${a}\\right[$ et concave sur $]${a}, +\\infty[$`, fb: `Pour $x > ${a}$, $2/(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^3 > 0$ : c’est convexe à droite et concave à gauche.`, erreur: "convexe et concave inversés" },
+        { t: `point d’inflexion en $${a}$ car $f''$ s’annule en $${a}$ et y change de signe`, fb: `$f''(x) = \\dfrac{2}{(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^3}$ ne s’annule jamais, et $f''(${a})$ n’existe pas.`, erreur: "point hors du domaine pris pour un point d’inflexion" },
       ]);
       return {
         enonce: `<p>Soit $f(x) = \\dfrac{1}{x ${a < 0 ? `+ ${-a}` : `- ${a}`}}$, définie sur $\\mathbb{R} \\setminus \\{${a}\\}$, de dérivée seconde $f''(x) = \\dfrac{2}{(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^3}$.</p>`,
@@ -484,12 +485,32 @@ export const EXERCICES = [
       "asymptote oblique conclue sans le second calcul",
       "directions asymptotiques (Ox) et (Oy) inversées",
       "lim f(x)/x confondue avec lim f(x)",
+      "asymptote oblique prise pour une branche parabolique",
       "maximum placé au milieu sans dériver",
       "point critique pris pour un maximum sans étudier le signe de V′",
       "lim f(x)/x infinie lue comme une pente",
     ],
     gen(h) {
       const mode = h.pick(["br-ob", "br-axe", "optim"]);
+      if (mode === "br-ob" && h.pick([true, false])) {
+        // une vraie asymptote oblique : sans elle, « branche parabolique » serait toujours la bonne réponse
+        const a = h.pick([1, 2, 3]), b = h.pick([-3, -2, 2, 4]), k = h.pick([1, 2, 5]);
+        const ax = a === 1 ? "x" : `${a}x`, d = `${ax} ${b < 0 ? `- ${-b}` : `+ ${b}`}`;
+        return {
+          enonce: `<p>Soit $f(x) = ${d} + \\dfrac{${k}}{x}$, définie sur $]0, +\\infty[$.</p>`,
+          questions: [{
+            type: "qcm", q: "Quelle est la nature de la branche infinie de $(C_f)$ au voisinage de $+\\infty$ ?", sujet: "asymptote oblique", options: h.melange([
+              { t: `asymptote oblique d’équation $y = ${d}$`, ok: true },
+              { t: `asymptote oblique d’équation $y = ${ax}$`, fb: `$\\lim f(x)/x = ${a}$ donne la pente. Le second calcul manque : $\\lim (f(x) - ${ax}) = ${b}$, et non $0$.`, erreur: "asymptote oblique conclue sans le second calcul" },
+              { t: `branche parabolique de direction $y = ${ax}$`, fb: `Il faudrait $\\lim (f(x) - ${ax})$ infinie. Ici elle vaut $${b}$ : la courbe s’approche d’une droite.`, erreur: "asymptote oblique prise pour une branche parabolique" },
+            ]),
+          }],
+          correction: [
+            { tex: `\\lim_{x \\to +\\infty} \\dfrac{f(x)}{x} = ${a},\\quad \\lim_{x \\to +\\infty}(f(x) - ${ax}) = ${b}`, r: "On effectue les deux calculs dans l’ordre." },
+            { t: `La droite d’équation $y = ${d}$ est asymptote oblique à $(C_f)$ au voisinage de $+\\infty$.` },
+          ],
+        };
+      }
       if (mode === "br-ob") {
         const a = h.pick([1, 2, 3]);
         const k = h.pick([1, 2, 3]);
@@ -541,8 +562,8 @@ export const EXERCICES = [
           ],
         };
       }
-      // Optimisation : carton carré de côté L = 6*k (k in {1, 2, 3, 4}), volume V(x) = x(L - 2x)^2, max en x = k
-      const k = h.pick([1, 2, 3, 4]);
+      // Optimisation : carton carré de côté L = 6*k (k in {1, 4, 5} : 12 et 18 cm sont dans la leçon), volume V(x) = x(L - 2x)^2, max en x = k
+      const k = h.pick([1, 4, 5]);
       const L = 6 * k;
       const bord = 3 * k;
       const mil = bord / 2;
