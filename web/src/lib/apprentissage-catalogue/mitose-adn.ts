@@ -32,7 +32,7 @@ export const MITOSE_ADN: CatalogueLecon = {
   lecon: "mitose-adn",
   matiere: "svt",
   signature:
-    "enigme,v-savoir,prophase,metaphase,anaphase,telophase,ordre-phases,vegetale,acetabulaire,noyau-conclusion,chromosomes-role,griffith,avery-protocole,avery,hershey-chase,adn-support,coloration,une-molecule,g1,phase-s,g2-compte,ou-mitose,condensation,chute,g1-fille,cycle-roue,rappel,nucleotide,complementaire,trois-modeles,meselson-1,meselson-2,deux-filles,replication,retour-enigme,memes-adn,bac-qcm-g1,bac-qcm-s,bac-qcm-mitose,bac-doc,bac-lignes,bac-2,bac-2-suite,fin",
+    "enigme,v-savoir,prophase,metaphase,anaphase,telophase,ordre-phases,vegetale,acetabulaire,noyau-conclusion,chromosomes-role,griffith,avery-protocole,avery,hershey-chase,adn-support,coloration,une-molecule,g1,phase-s,g2-compte,ou-mitose,condensation,chute,g1-fille,cycle-roue,rappel,nucleotide,complementaire,trois-modeles,meselson-1,meselson-2,deux-filles,replication,retour-enigme,memes-adn,bac-qcm-g1,bac-qcm-s,bac-qcm-mitose,bac-doc,bac-lignes,bac-2,bac-2-suite,bac-redige,fin",
   questions: {
     enigme: { capacites: [], juste: null, options: [{ t: "2 : chacune reçoit la moitié", e: "aucune" }, { t: "4 : chacune autant que la mère", e: "aucune" }, { t: "cela dépend du hasard du partage", e: "aucune" }] },
     "v-savoir": { capacites: LOC, juste: 0, options: [{ t: "dans le noyau, 46", e: "aucune" }, { t: "dans le cytoplasme, 46", e: "mitose.cytoplasme-commande" }, { t: "dans le noyau, 23", e: "aucune" }] },
