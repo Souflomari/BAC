@@ -27,7 +27,7 @@ export const HEREDITE_SEXE: CatalogueLecon = {
   lecon: "heredite-sexe",
   matiere: "svt",
   signature:
-    "mouche,pari-f2,gonosomes,ou-gene,genotype-male,f2-cases,v-f2,femelle-blanche,pari-reciproque,signature,copie-x,rappel,pari-rouan,rouan-lire,ecrire-codo,pari-f2-rouan,male-x,mele-x,bac-geste,bac-couleur,bac-longueur,bac-indep,bac-2a,bac-2b,bac2-lieu,bac2-gametes,bac2-fin,q1,q2,q3,fin",
+    "mouche,pari-f2,gonosomes,ou-gene,genotype-male,f2-cases,v-f2,femelle-blanche,pari-reciproque,signature,copie-x,rappel,pari-rouan,rouan-lire,ecrire-codo,pari-f2-rouan,male-x,mele-x,bac-geste,bac-couleur,bac-longueur,bac-indep,bac-2a,bac-2b,bac2-lieu,bac2-gametes,bac2-fin,bac-redige,q1,q2,q3,fin",
   questions: {
     mouche: { capacites: UN, juste: 0, options: [{ t: "Le rouge est dominant", e: "aucune" }, { t: "Le blanc a disparu", e: "hs.allele-disparu" }, { t: "Le blanc est dominant", e: "hs.dominance-inversee" }] },
     "pari-f2": { capacites: [], juste: null, options: [{ t: "Un quart d’yeux blancs, chez les", e: "aucune" }, { t: "Des yeux blancs, mais chez des m", e: "aucune" }, { t: "Que des yeux rouges, comme en F₁", e: "aucune" }] },
