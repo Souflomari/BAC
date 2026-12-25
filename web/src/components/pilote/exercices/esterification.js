@@ -205,7 +205,7 @@ export const EXERCICES = [
     titre: "Ajouter un réactif à l’équilibre",
     niveau: 3,
     capacites: [...CAP(7, 8), ...KC],
-    erreurs: ["Q_r confondu avec K", "quantité restante mal comptée", "rendement sur le réactif en excès", "sens contraire"],
+    erreurs: ["quotient de réaction confondu avec K", "quantité restante mal comptée", "rendement sur le réactif en excès", "sens contraire"],
     gen(h) {
       const n0 = h.pick([0.3, 0.6, 0.9, 1.2, 1.5]), f = h.int(1, 10) / 10;
       const aj = Number((n0 * f).toFixed(3));
@@ -217,14 +217,14 @@ export const EXERCICES = [
         enonce: `Un mélange équimolaire d’acide et d’alcool (${fr(n0, 2)} mol de chaque) est à l’équilibre, avec K = ${fr(K, 1)}. On ajoute ${fr(aj, 3)} mol d’acide.`,
         questions: [
           { type: "nombre", q: "Que vaut le quotient de réaction juste après l’ajout ?", reponse: q, tol: T2, pieges: pieges(q, T2, [
-            { v: K, fb: "K est la valeur à l’équilibre ; juste après l’ajout, le mélange n’y est plus.", erreur: "Q_r confondu avec K" },
+            { v: K, fb: "K est la valeur à l’équilibre ; juste après l’ajout, le mélange n’y est plus.", erreur: "quotient de réaction confondu avec K" },
             { v: (x0 * x0) / (reste * aj), fb: "Tu as oublié l’acide déjà présent : ajoute-le à celui qu’on verse.", erreur: "quantité restante mal comptée" }]) },
           { type: "qcm", q: "Dans quel sens le système évolue-t-il ?", options: opt(h, { t: "le sens direct" }, [
             { t: "le sens inverse", fb: "Le quotient est passé sous K : il doit remonter, en formant de l’ester.", erreur: "sens contraire" },
-            { t: "aucun des deux", fb: "Juste après l’ajout, le quotient n’est plus égal à K.", erreur: "Q_r confondu avec K" }]) },
+            { t: "aucun des deux", fb: "Juste après l’ajout, le quotient n’est plus égal à K.", erreur: "quotient de réaction confondu avec K" }]) },
           { type: "nombre", q: "Calcule le nouveau rendement de la transformation, en %.", reponse: r1, tol: T2, unite: "%", pieges: pieges(r1, T2, [
             { v: (100 * x1) / (n0 + aj), fb: "Tu as divisé par la quantité d’acide, qui est maintenant en excès. Le limitant est l’alcool.", erreur: "rendement sur le réactif en excès" },
-            { v: (100 * x0) / n0, fb: "Le rendement d’avant ne reste pas : la réaction a avancé.", erreur: "Q_r confondu avec K" }]) },
+            { v: (100 * x0) / n0, fb: "Le rendement d’avant ne reste pas : la réaction a avancé.", erreur: "quotient de réaction confondu avec K" }]) },
         ],
         correction: [{ tex: `\\dfrac{x^2}{(${tex(n0 + aj, 3)}-x)(${tex(n0, 2)}-x)}=${tex(K, 1)}\\Rightarrow x\\approx ${tex(x1, 3)}`, r: "La nouvelle quantité d’ester." }, { tex: `r=\\dfrac{x}{${tex(n0, 2)}}\\approx ${tex(r1, 1)}\\ \\%`, r: "Le réactif limitant est l’alcool." }],
       };

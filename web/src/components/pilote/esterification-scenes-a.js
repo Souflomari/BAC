@@ -22,7 +22,7 @@ export function scenesA(ctx, O) {
   scene("courbe", {
     p: {
       jeu: "est", tit: "", sub: "",
-      t: 0, pal: 0, pts: 0, b2: 0, dyn: 0, eg: 0, ghost: 0, tr: 0, cat: 0, tc: 0, ch: 0, exc: 0, bx: 2, cur: 0, eau: 0,
+      t: 0, pal: 0, pts: 0, b2: 0, dyn: 0, eg: 0, ghost: 0, tr: 0, cat: 0, tc: 0, ch: 0, exc: 0, xv: 0, bx: 2, cur: 0, eau: 0,
       lect: 0, deux: 0, xq: 0,
     },
     build(g) {
@@ -145,7 +145,8 @@ export function scenesA(ctx, O) {
       const yb = Y(xEq(N0, b));
       this.excL.setAttribute("y1", yb.toFixed(1)); this.excL.setAttribute("y2", yb.toFixed(1)); show(this.excL, p.exc > 0.95 ? 1 : 0);
       this.excT.setAttribute("y", (yb - 14).toFixed(1));
-      setFx(this.excT, `${fr(b, b % 1 ? 1 : 0)} mol d’alcool : ${fr(xEq(N0, b), 2)} mol`);
+      const excNom = `${fr(b, b % 1 ? 1 : 0)} mol d’alcool`;
+      setFx(this.excT, p.xv > 0.5 ? `${excNom} : ${fr(xEq(N0, b), 2)} mol` : excNom);
       show(this.excT, p.exc > 0.95 ? 1 : 0);
       trace(this.eau, xEau, p.eau); show(this.eauT, clamp(p.eau * 3 - 2, 0, 1)); show(this.un, clamp(p.eau, 0, 1));
       show(this.dyn, clamp(p.dyn, 0, 1)); show(this.egT, clamp(p.eg, 0, 1));

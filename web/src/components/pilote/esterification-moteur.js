@@ -42,7 +42,7 @@ const BEATS = [
 const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, juste: !!j, vrai: !!j })) });
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: x, ok, fb, indice })) });
 // la courbe de la leçon : un état complet, pour qu'aucune étape n'hérite d'une courbe d'avant
-const EST = (o = {}) => ({ jeu: 'est', tit: 'Le ballon du parfumeur', sub: '1,00 mol d’acide + 1,00 mol d’alcool', t: 1, pal: 1, pts: 0, b2: 0, dyn: 0, eg: 0, ghost: 0, tr: 0, cat: 0, tc: 0, ch: 0, exc: 0, bx: B_EXCES, eau: 0, lect: 0, deux: 0, ...o });
+const EST = (o = {}) => ({ jeu: 'est', tit: 'Le ballon du parfumeur', sub: '1,00 mol d’acide + 1,00 mol d’alcool', t: 1, pal: 1, pts: 0, b2: 0, dyn: 0, eg: 0, ghost: 0, tr: 0, cat: 0, tc: 0, ch: 0, exc: 0, xv: 0, bx: B_EXCES, eau: 0, lect: 0, deux: 0, ...o });
 const BAC = (jeu, sub, o = {}) => ({ jeu, tit: jeu === 'b23' ? 'Sujet PC 2023, normale' : 'Sujet PC 2013, rattrapage', sub, lect: 0, deux: 0, ...o });
 const ct = (mode) => ({ mode, rv: 0 });
 const n1 = fr(N0, 2), ne = fr(X_EQ, 2), nr = fr(RESTE, 2);
@@ -351,7 +351,7 @@ const STEPS = [
   text: [`Au palier, on a ${nr} mol d’acide, ${nr} mol d’alcool, ${ne} mol d’ester et ${ne} mol d’eau. On ajoute ${fr(AJOUT, 2)} mol d’alcool.`, 'Juste après, <i>Q</i><sub>r</sub> vaut…'],
   verifie: { reveal: [{ p: { rv: 1 }, d: 1100 }], ...VF([
     [`<i>Q</i><sub>r</sub> = ${fr(QR_AJOUT, 1)}`, true, `Oui : ${ne}² / (${nr} × ${fr(RESTE + AJOUT, 2)}) = ${fr(QR_AJOUT, 1)}.`],
-    [`<i>Q</i><sub>r</sub> = ${fr(K, 1)}`, false, '4,0, c’est <i>K</i> : la valeur <b>à l’équilibre</b>. Juste après l’ajout, le mélange n’y est plus.', 'Q_r se calcule avec les quantités présentes. Lesquelles viennent de changer ?'],
+    [`<i>Q</i><sub>r</sub> = ${fr(K, 1)}`, false, '4,0, c’est <i>K</i> : la valeur <b>à l’équilibre</b>. Juste après l’ajout, le mélange n’y est plus.', '<i>Q</i><sub>r</sub> se calcule avec les quantités présentes. Lesquelles viennent de changer ?'],
     [`<i>Q</i><sub>r</sub> = ${fr(QR_AJOUT_OUBLI, 1)}`, false, 'Tu as oublié l’alcool déjà présent. On additionne ce qui restait et ce qu’on ajoute.', 'Combien d’alcool y a-t-il dans le ballon maintenant, en tout ?']]),
     apres: { html: `<p class="small"><i>Q</i><sub>r</sub> = ${fr(QR_AJOUT, 1)} est sous <i>K</i> = ${fr(K, 1)} : le système repart dans le sens direct. <i>K</i> n’a pas changé, <i>Q</i><sub>r</sub> si.</p>` } } },
 { cle: 'exces-calcul', beat: 5, scene: 'tableau', set: ct('exces'), sujet: 'choisir la racine qui a un sens',
@@ -367,7 +367,7 @@ const STEPS = [
     apres: { html: `<p class="small">Le palier passe à ${fr(X_EXCES, 2)} mol : c’est le même état que celui qu’on atteint après avoir ajouté l’alcool à l’équilibre.</p>` } } },
 { cle: 'rendement', beat: 5, scene: 'carte', set: ct('rdt'), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'le rendement sur le réactif limitant',
   text: ['Le [[rendement]] <i>r</i> est la quantité d’ester obtenue, divisée par celle qu’on aurait si la réaction était totale.', `Ici : ${n1} mol d’acide, ${fr(B_EXCES, 2)} mol d’alcool, ${fr(X_EXCES, 2)} mol d’ester. Calcule <i>r</i>.`] },
-{ cle: 'curseur', beat: 5, scene: 'courbe', set: EST({ exc: 1, bx: 1, pal: 0, t: 0, tit: 'De plus en plus d’alcool', sub: `pour ${n1} mol d’acide` }), ctl: 'alcool', needLabel: 'Dépasse 90 %',
+{ cle: 'curseur', beat: 5, scene: 'courbe', set: EST({ exc: 1, xv: 1, bx: 1, pal: 0, t: 0, tit: 'De plus en plus d’alcool', sub: `pour ${n1} mol d’acide` }), ctl: 'alcool', needLabel: 'Dépasse 90 %',
   text: ['Fais varier la quantité d’alcool avec le curseur.', 'Dépasse 90 % de rendement, puis essaie d’atteindre 100 %.'] },
 { cle: 'copie-k', beat: 5, scene: 'carte', set: ct('copie'), sujet: 'ne pas oublier l’eau dans K',
   text: ['Un élève résout un exercice sur une autre fiole. Quelle est la première ligne fausse de sa copie ?'],
@@ -393,18 +393,18 @@ const STEPS = [
 /* ===== 6. au bac ===== */
 { cle: 'bac23-geste', beat: 6, scene: 'courbe', set: BAC('b23', 'deux mélanges, deux courbes'), sujet: 'repérer le catalyseur sur une courbe',
   text: ['PC 2023 : « L’une des deux courbes est obtenue en utilisant un catalyseur pour l’un des deux mélanges. » Pour 3-2, indique laquelle. Par quoi commences-tu ?'],
-  html: () => `<p class="eh-cit">Énoncé : « On réalise deux mélanges équimolaires de l’acide éthanoïque avec du méthanol CH₃OH : <i>n</i>₀(CH₃COOH) = <i>n</i>₀(CH₃OH) = 0,9 mol. »</p><p class="small">3-1, rédigée : CH₃–CO–OH + CH₃–OH ⇄ CH₃–CO–O–CH₃ + H₂O.</p>`,
+  html: () => `<p class="eh-cit">Énoncé : « On réalise deux mélanges équimolaires de l’acide éthanoïque avec du méthanol CH₃OH : <i>n</i>₀(CH₃COOH) = <i>n</i>₀(CH₃OH) = 0,9 mol. »</p>`,
   verifie: { reveal: [{ p: { deux: 1 }, d: 1000 }], ...VF([
     ['voir quelle courbe atteint son palier d’abord', true, 'Oui : le catalyseur change la durée. C’est la courbe qui arrive au palier la première.'],
     ['voir quelle courbe a le palier le plus bas', false, 'Les deux courbes ont le même palier : un catalyseur ne le déplace pas.', 'Compare les hauteurs à droite : sont-elles différentes ?'],
     ['comparer les quantités de départ des courbes', false, 'Les deux mélanges sont identiques au départ : on ne peut rien en tirer.', 'Qu’est-ce qui diffère entre les deux courbes, et quand ?']]),
-    apres: { html: '<p class="small"><b>C<sub>1</sub></b> est la courbe catalysée : elle atteint son palier la première. Les deux paliers sont égaux, le catalyseur ne change pas l’état d’équilibre.</p>' } } },
+    apres: { html: '<p class="small"><b>C<sub>1</sub></b> est la courbe catalysée : elle atteint son palier la première. Les deux paliers sont égaux, le catalyseur ne change pas l’état d’équilibre.</p><p class="small">3-1, rédigée : CH₃–CO–OH + CH₃–OH ⇄ CH₃–CO–O–CH₃ + H₂O.</p>' } } },
 { cle: 'bac23-compo', beat: 6, scene: 'courbe', set: BAC('b23', 'la quantité d’acide restante'), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'la composition à l’équilibre sur une courbe',
   text: ['3-3 : « Déterminer la composition du mélange réactionnel à l’équilibre. »', 'La courbe donne la quantité d’acide qui <b>reste</b>. Trouve d’abord l’avancement <i>x</i><sub>éq</sub>.'] },
 { cle: 'bac23-ajout', beat: 6, scene: 'carte', set: ct('b23aj'), sujet: 'ajouter un réactif à l’équilibre',
   text: ['3-6 : « Quand l’état d’équilibre est atteint, on ajoute à l’un des deux mélanges réactionnels la quantité de matière <i>n</i> = 0,1 mol d’acide éthanoïque. Sachant que la constante d’équilibre de la transformation chimique étudiée est <i>K</i> = 4, trouver la nouvelle valeur du rendement de cette transformation. »'],
   deriv: [
-    { tex: tx`Q_r=\dfrac{0{,}60^{2}}{0{,}40\times0{,}30}=3{,}0<4`, alt: 'Q_r = 0,60² / (0,40 × 0,30) = 3,0 < 4', r: 'Q_r est sous K : sens direct.' },
+    { tex: tx`Q_r=\dfrac{0{,}60^{2}}{0{,}40\times0{,}30}=3{,}0<4`, alt: 'Q_r = 0,60² / (0,40 × 0,30) = 3,0 < 4', r: '<i>Q</i><sub>r</sub> est sous <i>K</i> : sens direct.' },
     { tex: tx`\begin{aligned}(0{,}60+y)^2&=4(0{,}40-y)(0{,}30-y)\\&\Rightarrow 3y^2-4y+0{,}12=0\end{aligned}`, alt: '(0,60 + y)² = 4(0,40 − y)(0,30 − y), soit 3y² − 4y + 0,12 = 0', r: 'y : l’avancement de ce second épisode.' },
     { tex: tx`y\approx 0{,}031\ \text{mol}`, alt: 'y ≈ 0,031 mol', r: 'L’autre racine dépasse 0,30 : on la rejette.' }],
   verifie: { reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
@@ -481,7 +481,7 @@ function profileHTML() {
   const Q = [
     [ctx.juste('eau-compte'), 'l’eau compte dans K', 'l’exercice 4'],
     [ctx.juste('plus-vite-plus-loin'), 'un catalyseur ne donne pas plus d’ester', 'l’exercice 9'],
-    [ctx.juste('exces-qr'), 'ajouter un réactif change Q_r, pas K', 'l’exercice 6'],
+    [ctx.juste('exces-qr'), 'ajouter un réactif change <i>Q</i><sub>r</sub>, pas <i>K</i>', 'l’exercice 6'],
     [ctx.juste('bac12-rendement'), 'un rendement compare des moles', 'l’exercice 7']];
   const rows = Q.map(([ok, t, exo]) => `<li class="${ok === true ? 'ok' : ok === false ? 'ko' : ''}">${ok === true ? '✓' : ok === false ? '✗' : '·'} ${t}${ok === false ? ` : refais ${exo}` : ''}</li>`).join('');
   const bets = [];
