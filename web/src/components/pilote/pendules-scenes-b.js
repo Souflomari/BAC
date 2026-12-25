@@ -50,7 +50,7 @@ export function scenesB(ctx, O, FIN) {
       build(g, s) {
         const G = graphe(g, { bas: 1, x0: 130, x1: 880, y0: 170, y1: 640, u: 4, v0: -0.5, v1: 0.5, gu: 0.5, gv: 0.1, lu: [[1, "1"], [2, "2"], [3, "3"]], lv: [[0.4, "0,4"], [0, "0"], [-0.4, "−0,4"]], nv: "*θ* (rad)", nu: "*t* (s)" });
         plein(g, (u) => pos(LIRE, u), 4, G);
-        s.liR = E("g", {}, g); point(s.liR, G.X(0), G.Y(0), "s-a", 11); const f = fleche(s.liR, "a", 7), dt = 0.27; f.set(G.X(0), G.Y(0), G.X(dt), G.Y((LIRE.X * 2 * PI * dt) / LIRE.T), 18); lab(s.liR, G.X(0.55), G.Y(0.13), "elle monte", "nw-g s-a", "start");
+        s.liR = E("g", {}, g); point(s.liR, G.X(0), G.Y(0), "s-a", 11); const f = fleche(s.liR, "a", 7), dt = 0.27; f.set(G.X(0), G.Y(0), G.X(dt), G.Y((LIRE.X * 2 * PI * dt) / LIRE.T), 18); lab(s.liR, G.X(0.07), G.Y(-0.1), "elle monte", "nw-g s-a", "start");
       },
       render(s) { s.liR.style.opacity = ou(s.p.rv); },
     },

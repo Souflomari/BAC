@@ -93,7 +93,7 @@ export function jeuPendule(ctx, O, D) {
   /* les rangées de pendules : tout est à l'échelle, une unité de longueur par mètre et par décor */
   const cm = (l) => `${fr(100 * l, 0)} cm`;
   const RANG = {
-    enigme: { e: 660, y: 150, k: [{ x: 150, l: BAR.l, X: 0.3, T: BAR_T, n: "la barre", b: 1 }, ...FILS.map((l, i) => ({ x: [400, 620, 850][i], l, X: 0.3, T: simple(l), n: cm(l), ac: i === 1 }))] },
+    enigme: { e: 660, y: 150, k: [{ x: 190, l: BAR.l, X: 0.3, T: BAR_T, n: "la barre", b: 1 }, ...FILS.map((l, i) => ({ x: [400, 620, 850][i], l, X: 0.3, T: simple(l), n: cm(l), ac: i === 1 }))] },
     masses: { e: 760, y: 150, k: [{ x: 300, l: 0.4, X: 0.3, T: simple(0.4), n: "100 g", r: 17 }, { x: 700, l: 0.4, X: 0.3, T: simple(0.4), n: "400 g", r: 27 }] },   // rayons dans le rapport ∛4
     angles: { e: 620, y: 150, k: [{ x: 220, l: BAR.l, X: PETIT, T: BAR_T, n: `lâchée de ${fr(PETIT, 2)} rad`, b: 1 }, { x: 640, l: BAR.l, X: GRAND, T: BAR_T, n: `lâchée de ${fr(GRAND, 0)} rad`, b: 1, ex: 1 }] },
     retour: { e: 660, y: 150, k: [{ x: 300, l: BAR.l, X: 0.3, T: RET.T, n: "la barre et sa bille", b: 1, bo: 1 }, { x: 700, l: RET.L, X: 0.3, T: RET.T, n: "un fil", rv: 1, ac: 1 }] },
@@ -111,7 +111,7 @@ export function jeuPendule(ctx, O, D) {
             L(o.G, "k-dim", 2, q.x, R.y, q.x, R.y + 0.62 * R.e + 14, { "stroke-dasharray": "4 9" });
             o.m = E("g", {}, o.G);
             if (q.b) barre(o.m, l); else L(o.m, "k-ink", 3, 0, 0, 0, l);
-            if (!q.b || q.bo) { E("circle", { cy: l, r: q.r || 20, class: "cell k-ink", "stroke-width": 3.5 }, o.m); o.rond = E("circle", { cy: l, r: (q.r || 20) - 1, class: q.ac ? "s-a" : "s-dim" }, o.m); }
+            if (!q.b || q.bo) { E("circle", { cy: l, r: q.r || 20, class: "cell k-ink", "stroke-width": 3.5 }, o.m); E("circle", { cy: l, r: (q.r || 20) - 1, class: "s-dim", opacity: 0.35 }, o.m); if (q.ac) o.rond = E("circle", { cy: l, r: (q.r || 20) - 1, class: "s-a" }, o.m); }   /* le même gris pour toutes les billes ; l’accent se pose après la réponse */
             E("circle", { cx: q.x, cy: R.y, r: 7, class: "s-ink" }, o.G);
             const y = R.y + 0.62 * R.e + 62; o.n = lab(o.G, q.x, y, q.n, "nw-g s-ink", "middle"); if (q.ac) o.na = lab(o.G, q.x, y, q.n, "nw-g s-a", "middle");
             t.r[nom].k.push(o);
@@ -125,7 +125,7 @@ export function jeuPendule(ctx, O, D) {
           R.k.forEach((o) => {
             const q = o.q; tourner(o.m, q.x, RANG[nom].y, (q.ex ? posExacte : pos)(q, s));
             if (q.rv) op(o.G, p.rv);
-            if (o.rond) o.rond.style.opacity = q.ac ? ou(p.ac) : 0.35;
+            if (o.rond) o.rond.style.opacity = ou(p.ac);
             if (o.na) { op(o.na, p.ac); o.n.style.opacity = 1 - ou(p.ac); }
           });
         });
@@ -184,9 +184,9 @@ export function jeuPendule(ctx, O, D) {
         for (const [n, e] of [["barre", t.barre], ["disque", t.disque], ["fil", t.fil]]) { e.style.display = n === f ? "" : "none"; if (n === f) tourner(e, ox, oy, th); }
         const vis = Math.abs(th) > 0.1; t.arc.setAttribute("d", vis ? arcD(ox, oy, 118, -PI / 2, -PI / 2 + th) : ""); setT(t.lth, ox + 148 * Math.sin(th / 2), oy + 148 * Math.cos(th / 2) + 8); op(t.lth, Math.abs(th) > 0.25 ? 1 : 0);
         const bille = f === "fil"; t.G.style.display = bille ? "none" : ""; setC(t.G, g[0], g[1]); setT(t.lG, g[0] + 34 * c, g[1] - 34 * s + 8); op(t.lG, bille ? 0 : 1);
-        const m = Q(f === "barre" ? 170 : 215); setT(t.ld, m[0] + 34 * c, m[1] - 34 * s + 4); op(t.ld, p.dd); setFx(t.lL, p.lL); const m2 = Q(f === "barre" ? 330 : 250); setT(t.lL, m2[0] + 36 * c, m2[1] - 36 * s + 8);
+        const m = Q(f === "barre" ? 120 : 215); setT(t.ld, m[0] + 34 * c, m[1] - 34 * s + 4); op(t.ld, p.dd); setFx(t.lL, p.lL); const m2 = Q(f === "barre" ? 330 : 250); setT(t.lL, m2[0] + 36 * c, m2[1] - 36 * s + 8);
         setFx(t.lO, p.ab ? "A" : "(Δ)"); const b = Q(430); setT(t.lB, b[0] + 20, b[1] + 6); op(t.lB, p.ab);
-        const lP = 150; t.P.set(g[0], g[1], g[0], g[1] + lP * ou(p.P), 18); op(t.P.g, p.P); { const k = f === "barre" && Math.abs(th) < 0.3; setT(t.lP, g[0] + (k ? -26 : 20), g[1] + lP - 2); t.lP.setAttribute("text-anchor", k ? "middle" : "start"); } op(t.lP, p.P > 0.9 ? 1 : 0);
+        const lP = 150; t.P.set(g[0], g[1], g[0], g[1] + lP * ou(p.P), 18); op(t.P.g, p.P); { const k = f === "barre" && Math.abs(th) < 0.45; setT(t.lP, g[0] + (k ? -22 : 20), g[1] + lP - 2); t.lP.setAttribute("text-anchor", k ? "middle" : "start"); } op(t.lP, p.P > 0.9 ? 1 : 0);
         // la réaction pour une barre lâchée sans vitesse, à l’échelle de P⃗
         { const s = Math.sin(p.X), rx = -112 * s * Math.cos(p.X), ry = -150 * (1 - 0.75 * s * s); t.R.set(ox, oy, ox + rx * ou(p.R), oy + ry * ou(p.R), 18); setT(t.lR, ox + rx - 26, oy + ry + 40); } op(t.R.g, p.R); op(t.lR, p.R > 0.9 ? 1 : 0); t.plaf.style.opacity = 1 - 0.75 * ou(p.R);
         setL(t.lig, g[0], oy - 20, g[0], g[1]); op(t.lig, p.br); setL(t.br, ox, oy, ox + (g[0] - ox) * ou(p.br), oy); op(t.br, p.br); setT(t.lbr, g[0] + 18, oy + 10); op(t.lbr, p.br > 0.9 ? 1 : 0);
@@ -220,7 +220,7 @@ export function jeuPendule(ctx, O, D) {
         const th = Math.max(0.02, p.X), [x, y] = t.o, r = t.r, q = [x + r * Math.cos(th), y - r * Math.sin(th)];
         setL(t.ray, x, y, q[0], q[1]); t.ang.setAttribute("d", arcD(x, y, 80, 0, th)); t.a.setAttribute("d", arcD(x, y, r, 0, th)); setL(t.h, q[0], q[1], q[0], y);
         setT(t.la, x + (r + 22) * Math.cos(th / 2), y - (r + 22) * Math.sin(th / 2) + 8); setT(t.lh, q[0] - 16, (q[1] + y) / 2 + 14);
-        setFx(t.n[0], `*θ* = ${fr(th, 2)} rad`); setFx(t.n[1], `sin *θ* = ${fr(Math.sin(th), th < 0.3 ? 3 : 2)}`); const e = 100 * (th / Math.sin(th) - 1); setFx(t.n[2], `écart : ${fr(e, e < 2 ? 1 : 0)} %`);
+        const fixe = Math.abs(100 * th - Math.round(100 * th)) < 1e-6; setFx(t.n[0], `*θ* = ${fr(th, fixe ? 2 : 3)} rad`); setFx(t.n[1], `sin *θ* = ${fr(Math.sin(th), fixe && th >= 0.3 ? 2 : 3)}`); const e = 100 * (th / Math.sin(th) - 1); setFx(t.n[2], `écart : ${fr(e, e < 2 ? 1 : 0)} %`);
       },
     },
 

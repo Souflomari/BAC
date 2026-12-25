@@ -118,7 +118,7 @@ export const PENDULES: CatalogueLecon = {
       },
     },
     "pen-lire": {
-      capacites: ["pc-sm 1.4.4.15", "pc-pc 1.4.4.15", "pc-sm 1.4.4.16", "pc-pc 1.4.4.16", "pc-sm 1.4.4.19", "pc-pc 1.4.4.19", "pc-sm 1.4.4.20", "pc-pc 1.4.4.20", "pc-sm 1.4.4.22", "pc-pc 1.4.4.22", "pc-sm 1.4.4.23", "pc-pc 1.4.4.23", "pc-sm 1.4.4.26", "pc-pc 1.4.4.26"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.4.16", "pc-pc 1.4.4.16", "pc-sm 1.4.4.15", "pc-pc 1.4.4.15", "pc-sm 1.4.4.19", "pc-pc 1.4.4.19", "pc-sm 1.4.4.20", "pc-pc 1.4.4.20", "pc-sm 1.4.4.22", "pc-pc 1.4.4.22", "pc-sm 1.4.4.23", "pc-pc 1.4.4.23", "pc-sm 1.4.4.26", "pc-pc 1.4.4.26"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "demi-période prise pour la période": "pen.demi-periode",
         "vitesse maximale prise pour l’amplitude": "pen.lecture-vitesse",

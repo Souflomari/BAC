@@ -395,7 +395,8 @@ return monterLecon(root, (ctx) => {
     { cle: "compose", beat: 6, scene: "mobile", set: R("compose", { X: COM.X, lourd: 1, P: 1, T1: 1, T2: 1, tit: "Deux corps, deux lois" }), sujet: "la loi de la poulie dans un système composé",
       text: ["La charge est descendue de *z* sous l’équilibre. Comme le fil ne glisse pas, la poulie a tourné de *z*/*R*, et θ̈ = *z̈*/*R*.", "Sens positif : celui où la charge descend."],
       deriv: [
-        { tex: tx`T_1=m\,g+K\,z`, alt: "T₁ = m·g + K·z", r: "le ressort, déjà tendu à l’équilibre" },
+        { tex: tx`K\,\Delta\ell_0=m\,g`, alt: "K·Δℓ₀ = m·g", r: "à l’équilibre : le ressort, allongé de Δℓ₀, porte la charge" },
+        { tex: tx`T_1=K(\Delta\ell_0+z)=m\,g+K\,z`, alt: "T₁ = K·(Δℓ₀ + z) = m·g + K·z", r: "le ressort, allongé de *z* en plus" },
         { tex: tx`m\,g-T_2=m\,\ddot z`, alt: "m·g − T₂ = m·z̈", r: "la charge" },
       ],
       pari: {
@@ -405,7 +406,7 @@ return monterLecon(root, (ctx) => {
           ["(*T*_{1} − *T*_{2})·*R* = *J*_{Δ}·*z̈*/*R*", false, "Les signes sont inversés.", "Dans le sens positif, la charge descend. Laquelle des deux tensions tire de ce côté ?"],
           ["(*T*_{2} − *T*_{1})·*R* = *m*·*z̈*/*R*", false, "La poulie tourne : ce n’est pas une masse qu’il faut devant l’accélération angulaire.", "Quelle grandeur mesure la résistance d’une poulie à la rotation ?"],
         ]),
-        apres: { tex: [[tx`\ddot z+\dfrac{K}{m+\frac{J_\Delta}{R^2}}\,z=0`, "z̈ + (K/(m + J_Δ/R²))·z = 0"]], html: `<p>On élimine *T*_{1} et *T*_{2}. La poulie s’ajoute à la masse. Avec *K* = ${fr(COM.K, 0)} N·m⁻¹, *m* = ${fr(COM.m, 0)} kg et *J*_{Δ}/*R*² = ${fr(COM.jr2, 0)} kg, on retrouve ${fr(COM_TL, 1)} s.</p>` },
+        apres: { tex: [[tx`-(m\,\ddot z+K\,z)=\dfrac{J_\Delta}{R^2}\,\ddot z`, "−(m·z̈ + K·z) = (J_Δ/R²)·z̈"], [tx`\ddot z+\dfrac{K}{m+\frac{J_\Delta}{R^2}}\,z=0`, "z̈ + (K/(m + J_Δ/R²))·z = 0"]], html: `<p>On remplace *T*_{2} par *m*·*g* − *m*·*z̈*, et *T*_{1} par sa valeur : *m*·*g* s’en va. La poulie s’ajoute à la masse. Avec *K* = ${fr(COM.K, 0)} N·m⁻¹, *m* = ${fr(COM.m, 0)} kg et *J*_{Δ}/*R*² = ${fr(COM.jr2, 0)} kg, on retrouve ${fr(COM_TL, 1)} s.</p>` },
       } },
     { cle: "spirale", beat: 6, scene: "mobile", set: R("spirale", { X: 0.3, P: 1, cp: 1, tit: "Une masse au-dessus de l’axe" }), sujet: "la condition pour osciller quand le poids écarte",
       text: ["Une tige sans masse, de longueur *L*, porte une masse *m* au-dessus de l’axe. Le poids l’écarte de la verticale. Un ressort spiral la ramène.", "Les angles restent petits."],
@@ -466,7 +467,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>L’autre lecture est la hauteur d’une crête : *θ*_{m} = π/15, soit environ 0,21 rad.</p>" },
       } },
-    calcul({ cle: "pc14-b", beat: 7, scene: "courbe", tag: pcs, set: C("pc14", { rv: 1, tit: "PC 2014 R, la figure 3", sub: `*g* = ${fr(P14.g, 0)} m.s^{−2}` }), sujet: "calculer la longueur d’un pendule simple",
+    calcul({ cle: "pc14-b", beat: 7, scene: "courbe", tag: pcs, set: C("pc14", { rv: 1, tit: "PC 2014 R, la figure 3", sub: "la courbe *θ*(t) d’un pendule simple" }), sujet: "calculer la longueur d’un pendule simple",
       text: [`Question 3 (${pts(P14.bareme[2])} pt) : « Calculer la longueur ℓ du pendule simple étudié. »`, `On prend g = ${fr(P14.g, 0)} m.s⁻² et π² = ${fr(P14.p2, 0)}.`] }),
     { cle: "pc25-a", beat: 7, scene: "mobile", tag: pcs, set: R("torsion", { X: 0.6, tit: "PC 2025 R, un pendule de torsion" }), sujet: "écrire la relation fondamentale pour un fil tordu",
       text: [`Question 1 (${pts(P25.bareme[0])} pt) : établir l’équation différentielle vérifiée par θ(t). Voici le début de la copie.`],
@@ -498,7 +499,7 @@ return monterLecon(root, (ctx) => {
       } },
     calcul({ cle: "pc25-c", beat: 7, scene: "courbe", tag: pcs, set: C("pc25", { rv: 1, tit: "PC 2025 R, la figure 3", sub: `*J*_{Δ} = 6,67.10^{−3} kg.m²` }), sujet: "calculer une constante de torsion",
       text: [`Question 2-3 (${pts(P25.bareme[3])} pt) : « Calculer C (on prend π² = 10 ). »`, `Le sujet donne J_{Δ} = 6,67.10⁻³ kg.m². Tu as T_{0} = ${fr(P25.T, 1)} s.`] }),
-    { cle: "sm12-a", beat: 7, scene: "mobile", tag: sms, set: R("torsion", { X: 0.6, f2: 1, tit: "SM 2012 R, une tige entre deux fils", sub: "les deux parties du même fil" }), sujet: "ajouter les couples de deux fils",
+    { cle: "sm12-a", beat: 7, scene: "mobile", tag: sms, set: R("torsion", { X: 0.6, f2: 1, tit: "SM 2012 R, la tige et le fil", sub: "le fil est tenu en haut et en bas" }), sujet: "ajouter les couples de deux fils",
       html: () => passer("bac-redige"),
       text: ["Une tige est fixée à un fil vertical, tendu en haut et en bas. La partie du haut a pour constante C_{1}, celle du bas C_{2}.", "On tourne la tige d’un angle *θ* : les deux parties se tordent.", "En PC, ces deux étapes vont plus loin que ton programme : tu peux les passer."],
       pari: {
@@ -514,7 +515,7 @@ return monterLecon(root, (ctx) => {
     calcul({ cle: "sm12-b", beat: 7, scene: "courbe", tag: sms, set: C("sm12", { tit: "SM 2012 R, la figure 2", sub: "l’accélération angulaire en fonction de l’angle" }), sujet: "tirer une période de l’accélération",
       text: ["« La courbe de la figure 2 représente la variation de l’accélération angulaire de la tige en fonction de l’abscisse angulaire θ dans le cas où z = ℓ/2. »", `Question 3.1 (${pts(S12.bareme[2])} pt) : « Déterminer la valeur de T_{0} dans ce cas. »`] }),
     { cle: "bac-redige", beat: 7, scene: "mobile", tag: sms, set: R("pesant", { forme: "disque", X: 0.35, dd: 1, pl: 1, tit: "SM 2012 N, un pendule pesant", sub: "une tige, un disque à son bout" }), sujet: "rédiger l’équation et la période d’un pendule pesant",
-      text: [`SM 2012, session normale. Une tige (masse m_{2}) porte un disque (masse m_{1}) : m_{1} + m_{2} = ${fr(1000 * N12.m, 0)} g. d = ${fr(100 * N12.d, 0)} cm ; J_{Δ} = 9,8.10⁻² kg.m² ; g_{0} = ${fr(N12.g, 1)} m.s⁻² ; π² = 10.`,
+      text: [`SM 2012, session normale. Une tige (masse m_{2}) porte un disque (masse m_{1}) : m_{1} + m_{2} = ${fr(1000 * N12.m, 0)} g. d = ${fr(100 * N12.d, 0)} cm ; J_{Δ} = 9,8.10⁻² kg.m² ; g_{0} = ${fr(N12.g, 1)} m.s⁻² ; π² = 10.`,
         "« En appliquant la relation fondamentale de la dynamique […], déterminer l’équation différentielle que vérifie l’angle θ dans le cas de faibles oscillations. »",
         "« Trouver, en fonction de J_{Δ}, d, m_{1}, m_{2} et g_{0} l’expression de la période propre T_{0} du pendule […]. Calculer T_{0}. »"],
       redige: { sur: 0.75, consigne: "Prends une feuille. Écris les deux réponses comme au bac. Ensuite, on compare.",
@@ -645,18 +646,18 @@ return monterLecon(root, (ctx) => {
       init() {
         const s = scenes.mobile, il = $("#pe-l"), im = $("#pe-m"), xi = $("#pe-x"), lune = $("#pe-lune"), terre = $("#pe-terre"), et = $("#pe-etat"), fort = $("#pe-fort");
         if (!il || !im || !xi) return;
-        let g = G;
+        let g = G, bm = false, bx = false;                                // après la réussite : la masse et l’amplitude ont-elles bougé ?
         const maj = () => {
           const L = REG.L[Number(il.value)], m = REG.m[Number(im.value)], X = REG.X[Number(xi.value)], T = simple(L, g), ok = reussi(L, g);
           $("#pe-lo").textContent = `${fr(L, 2)} m`; $("#pe-mo").textContent = `${fr(1000 * m, 0)} g`; $("#pe-xo").textContent = `${fr(X, 2)} rad`;
           $("#pe-res").innerHTML = `<span class="pe-nc"><i class="pe-t">T</i><sub>0</sub> = ${fr(T, 1)} s</span> <span class="pe-nc">· ${g === G ? "sur Terre" : "sur la Lune"}</span>`;
           Object.assign(s.p, { L, m, X, T, av: 0 }); s.render();
           if (ok) S.peCib = true;
-          et.textContent = ok ? "Réussi. Change maintenant la masse, puis l’amplitude." : g === G ? "Tu es encore sur Terre." : T > REG.cible ? "Trop lent." : "Trop rapide.";
-          lune.disabled = g === G_LUNE; terre.disabled = g === G; fort.hidden = !S.peCib; ctx.majNav();
+          et.textContent = ok ? (bm && bx ? "La période n’a pas bougé." : bm ? "Change maintenant l’amplitude." : "Réussi. Change maintenant la masse, puis l’amplitude.") : g === G ? "Tu es encore sur Terre." : T > REG.cible ? "Trop lent." : "Trop rapide.";
+          lune.disabled = g === G_LUNE; terre.disabled = g === G; fort.hidden = !(bm && bx); ctx.majNav();
         };
         const geste = () => { ctx.stop(); maj(); };
-        for (const i of [il, im, xi]) i.addEventListener("input", geste);
+        for (const i of [il, im, xi]) i.addEventListener("input", () => { if (S.peCib) { bm = bm || i === im; bx = bx || i === xi; } geste(); });
         lune.addEventListener("click", () => { g = G_LUNE; geste(); });
         terre.addEventListener("click", () => { g = G; geste(); });
         $("#pe-long").addEventListener("click", () => { il.value = String((Number(il.value) + 1) % REG.L.length); geste(); });
@@ -670,15 +671,15 @@ return monterLecon(root, (ctx) => {
       init(st) {
         const c = CALC[st.cle], e = S.calc[st.cle] || (S.calc[st.cle] = { ok: false, vu: false, val: "", essais: 0 });
         const inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene];
-        const dire = (t) => { fb.innerHTML = ctx.html(pct(ix(t))); };
+        const dire = (t) => { fb.innerHTML = ctx.html(pct(ix(t))); ctx.renderMath(fb); };
         const fini = () => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); Object.assign(sc.p, c.p); sc.render(); ctx.majNav(); };
         if (e.ok) { inp.value = e.val; dire(c.bon); fini(); }
         inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
         const tester = () => {
           const v = lireNombre(inp.value.replace(/\s*(m|s|N[·.\s]?m.*)\s*$/i, ""));
-          if (!Number.isFinite(v)) { fb.textContent = `Écris un nombre, par exemple ${c.ex}.`; return; }
+          if (!Number.isFinite(v)) { fb.innerHTML = ctx.html(pct(ix(`Écris seulement un nombre, en ${c.unite}. Par exemple ${c.ex}.`))); return; }
           if (proche(v, c.val, { rel: 0.03 })) { e.ok = true; e.val = inp.value; ctx.memoriser(); dire(`Oui. ${c.bon}`); fini(); $("#next").focus(); }
-          else { e.essais++; ctx.memoriser(); const p = c.pieges.filter(([x]) => proche(v, x, { rel: 0.03 })).sort((a, b) => Math.abs(v - a[0]) - Math.abs(v - b[0]))[0]; dire(`<b>Pas tout à fait.</b> ${p ? p[1] : c.sinon}`); }
+          else { e.essais++; ctx.memoriser(); const dix = Math.log10(Math.abs(v / c.val)), n10 = Math.round(dix), p = v > 0 && n10 && Math.abs(dix - n10) < 0.013 ? [0, "Tes chiffres sont bons, pas la puissance de dix. Reprends les exposants et les unités."] : c.pieges.filter(([x]) => proche(v, x, { rel: 0.03 })).sort((a, b) => Math.abs(v - a[0]) - Math.abs(v - b[0]))[0]; dire(`<b>Pas tout à fait.</b> ${p ? p[1] : c.sinon}`); }
           ctx.voir(fb);
         };
         ok.addEventListener("click", tester);

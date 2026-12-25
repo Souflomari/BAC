@@ -78,7 +78,7 @@ function figure({ i0 = 0, i1, du, j0 = 0, j1, dv, nu, nv, nomU, nomV, courbes = 
   for (const [a, v] of points) g += `<circle cx="${X(a).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="5" fill="${ACC}"/>`;
   return svg(W, Math.round(H), alt, g);
 }
-const cell = "border:1px solid var(--color-border-soft);padding:5px 5px;text-align:center";
+const cell = "border:1px solid var(--color-border-soft);padding:5px 3px;text-align:center";
 const tableau = (L) => `<table style="border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums"><tbody>${L.map((l) => `<tr>${l.map((c, i) => `<t${i ? "d" : "h"} style="${cell}${i ? "" : ";text-align:left"}">${c}</t${i ? "d" : "h"}>`).join("")}</tr>`).join("")}</tbody></table>`;
 /** une formule courte ne se coupe pas en fin de ligne, dans l'énoncé, les questions, les retours et la correction */
 const insecable = (v) => (typeof v === "string" ? v.replace(/\$([^$]+)\$/g, (m, f) => (f.length <= 72 && !f.startsWith("{") ? "${" + f + "}$" : m)) : Array.isArray(v) ? v.map(insecable) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, insecable(x)])) : v);
@@ -204,7 +204,7 @@ const GABARITS = [
       const Ds = xs.map((x, i) => Number((10 * br[i] * (tor ? periode(x * 1e-3, C) : simple(x, g))).toFixed(1)));
       const i = h.int(0, 3), T = Ds[i] / 10, T2 = T * T;
       const pente = xs.reduce((n, x, k) => n + (Ds[k] / 10) ** 2 / x, 0) / 4, val = tor ? (4 * PI * PI * 1e-3) / pente : (4 * PI * PI) / pente;
-      const nomX = tor ? `$${JD}$ ($10^{-3}\\ \\mathrm{kg\\cdot m^2}$)` : "$L$ (m)";
+      const nomX = tor ? `$${JD}$<br><small>($10^{-3}\\ \\mathrm{kg\\cdot m^2}$)</small>` : "$L$ (m)";
       const Tr = tor ? 1.8 + h.int(0, 8) / 10 : 1.2 + h.int(0, 6) / 10, am = tor ? [0.2, 0.6, 1.0, 1.4] : [0.1, 0.5, 1.0, 1.4], b2 = h.pick([[0, 1, -1, 0], [1, -1, 0, 1], [-1, 1, 0, -1], [0, -1, 1, 0]]);
       const Ta = am.map((a, k) => tor ? Tr + b2[k] / 100 : Tr * allonge(a));
       return {
@@ -232,7 +232,7 @@ const GABARITS = [
     id: "pen-lire",
     titre: "Lire une courbe",
     niveau: 3,
-    capacites: capa(15, 16, 19, 20, 22, 23, 26),
+    capacites: capa(16, 15, 19, 20, 22, 23, 26),
     erreurs: ["demi-période prise pour la période", "signe de la phase", "vitesse maximale prise pour l’amplitude", "2π oublié", "racine oubliée", "carré oublié", "4π² oublié", "fraction retournée", "type de frottement", "amplitude crête à crête", "facteur oublié"],
     gen(h) {
       const genre = h.pick(["theta", "theta", "vitesse", "vitesse", "accel", "accel", "amorti"]);
