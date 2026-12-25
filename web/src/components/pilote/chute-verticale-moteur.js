@@ -134,9 +134,9 @@ const STEPS=[
 {cle:'pente-libre',beat:2,scene:'courbe',tag:'PC 2021 · session normale',set:{jeu:'bac21',tit:'Sujet PC 2021',sub:'phase 1 du saut'},sujet:'ce qui prouve la chute libre',
   text:['« 1.2. Peut-on considérer que le mouvement du parachutiste, durant cette phase, est une chute libre ? Justifier votre réponse. »',{t:'La bonne justification est…',fort:true}],
   verifie:{...VF([
-    ['oui : la pente de la droite vaut <i>g</i>',true,'Oui : pente 10 m·s<sup>−2</sup>, soit <i>g</i> : l’accélération est celle du poids seul.'],
-    ['oui : la droite passe par l’origine',false,'Une droite par l’origine dit seulement que le saut part sans vitesse.','Une droite de pente 3 m·s<sup>−2</sup> passerait aussi par l’origine. Serait-ce une chute libre ?'],
-    ['non : la vitesse ne cesse d’augmenter',false,'En chute libre aussi la vitesse augmente : c’est sa pente qui compte.','Dans une chute libre, la vitesse reste-t-elle constante ?']])}},
+    ['chute libre, car la pente vaut <i>g</i>',true,'Oui : pente 10 m·s<sup>−2</sup>, soit <i>g</i> : l’accélération est celle du poids seul.'],
+    ['chute libre, car la droite part de O',false,'Une droite par l’origine dit seulement que le saut part sans vitesse.','Une droite de pente 3 m·s<sup>−2</sup> passerait aussi par l’origine. Serait-ce une chute libre ?'],
+    ['pas chute libre, car <i>v</i> augmente',false,'En chute libre aussi la vitesse augmente : c’est sa pente qui compte.','Dans une chute libre, la vitesse reste-t-elle constante ?']])}},
 {cle:'bac23-libre',beat:2,scene:'note',tag:'PC 2023 · session normale',set:{c:'pc23'},sujet:'la vitesse au retour',
   text:()=>[...(ctx.revient()?[]:['Une balle lancée de O. Les questions 1-1 et 1-2-1 sont rédigées sur la figure.']),'« la valeur algébrique v<sub>OZ</sub> de la vitesse de G lors de son passage vers le bas par le point O. »',{t:'<i>v</i><sub>OZ</sub> = ?',fort:true}],
   verifie:{...VF([
@@ -251,9 +251,9 @@ const STEPS=[
 {cle:'experience',beat:4,scene:'note',set:{c:'experience'},sujet:'choisir l’expérience qui départage deux modèles',
   text:['Ton ami dit que le frottement sur cette bille suit <i>f</i> = <i>k v</i><sup>2</sup> ; toi, <i>f</i> = <i>k v</i>.',{t:'Quelle mesure départage les deux ?',fort:true}],
   verifie:{...VF([
-    ['Deux billes de même taille, masses <i>m</i> et 2<i>m</i> : comparer les <i>v</i><sub>ℓ</sub>',true,'Oui : avec <i>k v</i>, <i>v</i><sub>ℓ</sub> double ; avec <i>k v</i><sup>2</sup>, elle est multipliée par √2.'],
-    ['La vitesse limite d’une seule bille',false,'Un seul nombre : chaque modèle trouve un <i>k</i> qui le donne. Il faut deux mesures.','Avec un seul nombre, peux-tu rejeter un des deux modèles ?'],
-    ['Une bille lâchée de deux hauteurs différentes',false,'La vitesse limite ne dépend pas de la hauteur de départ, quel que soit le modèle.','La hauteur de départ change-t-elle la vitesse limite ?']])}},
+    ['Comparer les <i>v</i><sub>ℓ</sub> de deux billes de masses différentes',true,'Oui : avec <i>k v</i>, <i>v</i><sub>ℓ</sub> double ; avec <i>k v</i><sup>2</sup>, elle est multipliée par √2.'],
+    ['Mesurer avec soin la <i>v</i><sub>ℓ</sub> d’une seule de ces billes',false,'Un seul nombre : chaque modèle trouve un <i>k</i> qui le donne. Il faut deux mesures.','Avec un seul nombre, peux-tu rejeter un des deux modèles ?'],
+    ['Comparer les <i>v</i><sub>ℓ</sub> d’une bille lâchée de deux hauteurs',false,'La vitesse limite ne dépend pas de la hauteur de départ, quel que soit le modèle.','La hauteur de départ change-t-elle la vitesse limite ?']])}},
 {cle:'trop-vite',beat:4,scene:'courbe',set:{jeu:'entree',tit:'Trop vite à l’entrée',sub:`elle entre à ${n(V_ENTREE,1)},0 m·s^{−1}`,real:0},sujet:'une vitesse plus grande que v_ℓ',
   text:[`La bille de 50 g entre dans le fluide à ${n(V_ENTREE,1)},0 ${u1} ; sa vitesse limite est ${n(VL,1)},0 ${u1}.`,{t:'Son accélération est dirigée…',fort:true}],
   pari:{reveal:[{p:{real:1},d:2400}],...BET([
@@ -297,7 +297,7 @@ const STEPS=[
 {cle:'bac24-geste',beat:6,scene:'note',tag:'PC 2024 · session normale',set:{c:'pc24'},sujet:'le premier geste',
   text:['« 1. En appliquant la deuxième loi de Newton, montrer que la vitesse <i>v<sub>z</sub></i>(<i>t</i>) de G obéit à l’équation différentielle : d<i>v<sub>z</sub></i>/d<i>t</i> + (1/τ) <i>v<sub>z</sub></i> = <i>g</i>(1 − ρ<sub>L</sub>/ρ<sub>B</sub>) »',{t:'Ton premier geste ?',fort:true}],
   verifie:{...VF([
-    ['choisir le système et faire le bilan des trois forces',true,'Oui : système {bille}, poids, frottement, poussée d’Archimède, puis la deuxième loi.'],
+    ['système et bilan des trois forces',true,'Oui : système {bille}, poids, frottement, poussée d’Archimède, puis la deuxième loi.'],
     ['écrire <i>v</i>(<i>t</i>) sous forme d’exponentielle',false,'La solution vient après l’équation ; la question demande d’abord de l’établir.','La question demande-t-elle de résoudre, ou d’établir ?'],
     ['lire <i>v</i><sub>ℓ</sub> et τ sur la courbe de la figure',false,'La lecture sert à la question 2 ; la 1 se fait avec les forces.','La courbe peut-elle prouver une équation ?']]),
     apres:{tex:[[tx`\vec P+\vec f+\vec F=m_B\,\vec a`,'P + f + F = m_B a'],[tx`m_Bg-\mu v_z-\rho_LV_Bg=m_B\dfrac{dv_z}{dt}`,'m_B g − μ v_z − ρ_L V_B g = m_B dv_z/dt'],[tx`\dfrac{dv_z}{dt}+\dfrac{\mu}{m_B}v_z=g\left(1-\dfrac{\rho_L}{\rho_B}\right)`,'dv_z/dt + (μ/m_B) v_z = g (1 − ρ_L/ρ_B)']],
