@@ -4,7 +4,7 @@
  * Leçon « La fonction logarithme népérien : étude et limites », séance 2 du logarithme (format v3).
  * Plan d'auteur : docs/refonte/specs/ln-fonction.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties : ce qu'il faut savoir (la pente de ln), l'énigme (la feuille, et la distance où ln atteint 25 cm),
+ * Onze parties : l'énigme (la feuille, et la distance où ln atteint 25 cm), ce qu'il faut savoir (la pente de ln),
  * aux deux bouts (les limites en +∞ et en 0⁺), près de 1 (la tangente, ln x ≤ x − 1, ln(1 + x)/x, Mercator),
  * très loin (les croissances comparées, la branche parabolique, le rappel du milieu), le retour à l'énigme,
  * ln d'une fonction, une étude complète (ln x / x), deux extraits du bac (2021 et 2023), le logarithme
@@ -54,7 +54,7 @@ scenesC(ctx,O,COPIES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Aux deux bouts',court:'Bornes'},{name:'Près de 1',court:'Près'},{name:'Très loin',court:'Loin'},{name:'Retour à l’énigme',court:'Retour'},{name:'ln d’une fonction',court:'ln u'},{name:'Une étude complète',court:'Étude'},{name:'Au bac',court:'Au bac'},{name:'Le logarithme décimal',court:'log'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Aux deux bouts',court:'Bornes'},{name:'Près de 1',court:'Près'},{name:'Très loin',court:'Loin'},{name:'Retour à l’énigme',court:'Retour'},{name:'ln d’une fonction',court:'ln u'},{name:'Une étude complète',court:'Étude'},{name:'Au bac',court:'Au bac'},{name:'Le logarithme décimal',court:'log'},{name:'Bilan',court:'Bilan'}
 ];
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
@@ -74,23 +74,23 @@ const TAB_LN=['\\begin{array}{c|ccccccc} x & 0 & & 1 & & e & & +\\infty \\\\ \\h
 const TAB_F=['\\begin{array}{c|ccccc} x & 0 & & e & & +\\infty \\\\ \\hline f\'(x) & \\Vert & + & 0 & - & \\\\ \\hline f(x) & \\Vert\\,{-\\infty} & \\nearrow & \\frac1e & \\searrow & 0 \\end{array}','tableau de variations de f : croissante de −∞ à 1/e sur ]0, e], décroissante de 1/e à 0 sur [e, +∞['];
 
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'savoir',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'la pente de ln',
-  text:['Avant l’énigme, un seul rappel sur ln. Réussi du premier coup, il te permet de passer le rappel.',{t:`Quelle est la pente de la courbe de ln en ${x_} = ${fr(T.SAV.x,1)} ?`,fort:true}],
+
+/* ===== 0. l'énigme ===== */
+{cle:'feuille-pari',beat:0,scene:'course',set:ZC(),d:1,sujet:'jusqu’où il faut aller pour atteindre une hauteur',
+  text:[`Trace la courbe de ln sur une feuille, 1 cm par unité. À ${x_} = 10 cm, elle n’est qu’à ${fr(T.LN_10,1)} cm de l’axe, et elle monte de moins en moins vite.`,'Tu prolonges l’axe vers la droite, autant qu’il faut.',{t:`La hauteur de ${T.H_PARI} cm, la courbe…`,fort:true}],
+  pari:{ tranche: "sans-fin", ...BET([['l’atteint, à quelques mètres','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.'],['l’atteint, plus loin que la Lune','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.',1],['ne l’atteint jamais, elle plafonne','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.']]) }},
+{cle:'feuille-curseur',beat:0,scene:'course',set:ZC({h:T.H_CRANS[0],pt:1,lect:1}),d:1,ctl:'h',need:()=>!!(S.hOk||S.hMontre),needLabel:`Atteins ${T.H_PARI} cm`,sujet:'la distance qui donne une hauteur',
+  text:['Choisis la hauteur visée avec le curseur : la scène dit jusqu’où il faut aller.','Deux questions restent ouvertes : monte-t-elle sans fin ? Et pourquoi si lentement, plus lentement que quoi ?']},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'savoir',beat:1,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'la pente de ln',
+  text:['Avant de répondre, un test sur la pente de ln. Réussi du premier coup, il te permet de passer le rappel.',{t:`Quelle est la pente de la courbe de ln en ${x_} = ${fr(T.SAV.x,1)} ?`,fort:true}],
   verifie:{...VF([
     [fr(T.SAV.pente,0),true,`Oui : la pente en ${x_} vaut 1/${x_}, et 1/${fr(T.SAV.x,1)} = ${fr(T.SAV.pente,0)}.`],
     [fr(T.SAV.x,1),false,`Tu as pris l’abscisse pour la pente. La pente en ${x_} vaut 1/${x_} : en ${fr(T.SAV.x,1)}, elle vaut ${fr(T.SAV.pente,0)}.`,`La pente en ${x_} vaut 1/${x_}. Que vaut 1/${fr(T.SAV.x,1)} ?`],
     [fr(T.SAV.hauteur,2),false,`Tu as pris la hauteur de la courbe, ln ${fr(T.SAV.x,1)} ≈ ${fr(T.SAV.hauteur,2)}. La pente est ln′(${fr(T.SAV.x,1)}) = 1/${fr(T.SAV.x,1)} = ${fr(T.SAV.pente,0)}.`,`${fr(T.SAV.hauteur,2)} est la hauteur de la courbe. Que dit ln′ ?`]]),reveal:[{p:{qr:1},d:700}]}},
-{cle:'sav-rappel',beat:0,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
+{cle:'sav-rappel',beat:1,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
   text:['Trois faits sur ln serviront dans toute la leçon.',{t:`La pente de ln en ${x_} vaut 1/${x_}.`,a:0},{t:'ln 1 = 0, ln e = 1, et ln est strictement croissante.',a:1},{t:`Une puissance sort devant : ln(${I('a')}<sup>${I('n')}</sup>) = ${I('n')} ln ${I('a')}.`,a:2}],
   tex:[["\\ln'(x)=\\dfrac1x","ln′(x) = 1/x"],["\\ln\\left(2^{n}\\right)=n\\ln 2","ln(2ⁿ) = n ln 2"]]},
-
-/* ===== 1. l'énigme ===== */
-{cle:'feuille-pari',beat:1,scene:'course',set:ZC(),d:1,sujet:'jusqu’où il faut aller pour atteindre une hauteur',
-  text:[`Trace la courbe de ln sur une feuille, 1 cm par unité. À ${x_} = 10 cm, elle n’est qu’à ${fr(T.LN_10,1)} cm de l’axe, et sa pente 1/${x_} ne cesse de diminuer.`,'Tu prolonges l’axe vers la droite, autant qu’il faut.',{t:`La hauteur de ${T.H_PARI} cm, la courbe…`,fort:true}],
-  pari:{ tranche: "sans-fin", ...BET([['l’atteint, à quelques mètres','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.'],['l’atteint, plus loin que la Lune','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.',1],['ne l’atteint jamais, elle plafonne','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.']]) }},
-{cle:'feuille-curseur',beat:1,scene:'course',set:ZC({h:T.H_CRANS[0],pt:1,lect:1}),d:1,ctl:'h',need:()=>!!(S.hOk||S.hMontre),needLabel:`Atteins ${T.H_PARI} cm`,sujet:'la distance qui donne une hauteur',
-  text:['Choisis la hauteur visée avec le curseur : la scène dit jusqu’où il faut aller.','Deux questions restent ouvertes : monte-t-elle sans fin ? Et pourquoi si lentement, plus lentement que quoi ?']},
 
 /* ===== 2. aux deux bouts ===== */
 {cle:'sans-fin',beat:2,scene:'etude',set:Z('ln',{tt:'sf',cb:1}),d:1,sujet:'lim ln x = +∞ en +∞',
@@ -453,7 +453,7 @@ resetS();
 let minuteurH=null,boucle=0;
 // le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer le rappel
 function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='savoir')return;
-  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="feuille-pari">Passer à l’énigme →</button>`;}
+  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="sans-fin">Passer à la suite →</button>`;}
 const nl=T.H_CRANS.length;
 const reponseCran=h=>{
   const base=T.lectureH(h);

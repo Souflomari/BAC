@@ -32,10 +32,10 @@ export const LN_FONCTION: CatalogueLecon = {
   lecon: "ln-fonction",
   matiere: "maths",
   signature:
-    "savoir,sav-rappel,feuille-pari,feuille-curseur,sans-fin,zero-plus,tableau-ln,tangente1,position-pari,preuve-tangente,taux-1,habille,mercator,course-pari,course-preuve,croissances-nom,x-ln-x,branche,rappel,retour-carre,retour-direction,ln-u,ln-u-signe,ln-u-nom,ln-3x,etude-0,etude-inf,etude-derivee,etude-signe,etude-signe-f,etude-solutions,bac,bac-calc,bac-lim,bac-branche,bac-copie,bac-2,bac-2-inf,bac-2-fin,log-nom,log-calc,log-equation,q1,q2,q3,fin",
+    "feuille-pari,feuille-curseur,savoir,sav-rappel,sans-fin,zero-plus,tableau-ln,tangente1,position-pari,preuve-tangente,taux-1,habille,mercator,course-pari,course-preuve,croissances-nom,x-ln-x,branche,rappel,retour-carre,retour-direction,ln-u,ln-u-signe,ln-u-nom,ln-3x,etude-0,etude-inf,etude-derivee,etude-signe,etude-signe-f,etude-solutions,bac,bac-calc,bac-lim,bac-branche,bac-copie,bac-2,bac-2-inf,bac-2-fin,log-nom,log-calc,log-equation,q1,q2,q3,fin",
   questions: {
-    savoir: { capacites: [], juste: 0, options: [{ t: "2", e: "aucune" }, { t: "0,5", e: "lnf.pente-abscisse-confondues" }, { t: "−0,69", e: "lnf.pente-abscisse-confondues" }] },
     "feuille-pari": { capacites: [], juste: null, options: [{ t: "l’atteint, à quelques mètres", e: "aucune" }, { t: "l’atteint, plus loin que la Lune", e: "aucune" }, { t: "ne l’atteint jamais, elle plafon", e: "aucune" }] },
+    savoir: { capacites: [], juste: 0, options: [{ t: "2", e: "aucune" }, { t: "0,5", e: "lnf.pente-abscisse-confondues" }, { t: "−0,69", e: "lnf.pente-abscisse-confondues" }] },
     "sans-fin": { capacites: LIM, juste: 0, options: [{ t: "x = 21 500", e: "aucune" }, { t: "x = 21 200", e: "ln.nombre-et-logarithme" }, { t: "aucun : ln plafonne avant", e: "lnf.ralentir-plafonner" }] },
     "zero-plus": { capacites: LIM, juste: 0, options: [{ t: "−∞", e: "aucune" }, { t: "0", e: "ln.zero-et-un" }, { t: "+∞", e: "lnf.signe-ln-oublie" }] },
     tangente1: { capacites: ETU, juste: 0, options: [{ t: "y = x − 1", e: "aucune" }, { t: "y = x", e: "der.tangente-sans-a" }, { t: "y = 0", e: "der.valeur-et-derivee" }] },

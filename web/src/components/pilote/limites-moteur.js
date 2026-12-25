@@ -4,8 +4,8 @@
  * Leçon « Les limites », partie A du chapitre « limites et continuité » (format v3). Plan d'auteur :
  * docs/refonte/specs/limites-continuite.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties : ce qu'il faut savoir (un test sur les limites de référence, qui permet de passer le
- * rappel), l'énigme (la cuve, dont la concentration approche 30 g/L sans l'atteindre), tendre vers,
+ * Onze parties : l'énigme (la cuve, dont la concentration approche 30 g/L sans l'atteindre), ce qu'il faut savoir (un test sur les limites de référence, qui permet de passer le
+ * rappel), tendre vers,
  * deux infinis qui s'affrontent (les quatre formes indéterminées), à l'infini (le terme qui l'emporte),
  * en un point (Berkeley, puis le facteur qui s'annule), encadrer et composer, la continuité en un point,
  * le retour à l'énigme, deux extraits du bac 2021, le bilan. La partie B (continuité sur un intervalle,
@@ -42,7 +42,7 @@ scenesC(ctx,O,PIEGES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Tendre vers',court:'Limite'},{name:'Deux infinis qui s’affrontent',court:'∞ − ∞'},{name:'À l’infini : le terme qui l’emporte',court:'Infini'},{name:'En un point : le facteur qui s’annule',court:'0/0'},{name:'Encadrer, composer',court:'Encadrer'},{name:'Continuité en un point',court:'Continue'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Tendre vers',court:'Limite'},{name:'Deux infinis qui s’affrontent',court:'∞ − ∞'},{name:'À l’infini : le terme qui l’emporte',court:'Infini'},{name:'En un point : le facteur qui s’annule',court:'0/0'},{name:'Encadrer, composer',court:'Encadrer'},{name:'Continuité en un point',court:'Continue'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
 ];
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
@@ -65,18 +65,9 @@ const FORMES=[['+\\infty-\\infty','« +∞ − ∞ »'],['0\\times\\infty','« 0
 const BAC_C=()=>`c) (0,5) Calculer ${M('\\lim_{x\\to0}\\dfrac{e^{2x}-4e^x+3}{e^{2x}-1}','lim_{x→0} (e^{2x} − 4e^x + 3)/(e^{2x} − 1)')}`;
 const BAC_H=()=>[`Soit la fonction f définie sur ${M('[0,+\\infty[','[0, +∞[')} par : ${M('f(0)=0','f(0) = 0')} et ${M('f(x)=2x\\ln x-2x','f(x) = 2x ln x − 2x')} si ${x_} &gt; 0`,`1. (0,5) Montrer que f est continue à droite au point 0.`,`8. On considère la fonction h définie sur ℝ par ${M('h(x)=\\begin{cases}x^3+3x&;\\ x\\le0\\\\2x\\ln x-2x&;\\ x>0\\end{cases}','h(x) = x³ + 3x ; x ≤ 0 et h(x) = 2x ln x − 2x ; x > 0')}`,`a) (0,5) Etudier la continuité de h au point 0`];
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},sujet:'les limites de référence',
-  text:['Avant l’énigme, un seul test sur les limites de référence.',{t:'Que vaut cette limite ?',fort:true}],
-  verifie:{...VF([
-    ['+∞',true,`Oui : ${x_} reste positif et s’approche de 0, donc 1/${x_} devient aussi grand qu’on veut, avec le signe +.`],
-    ['0',false,`Tu as pris la limite en +∞ : 1/${x_} → 0 quand ${x_} → +∞. Ici ${x_} s’approche de 0, et 1/${x_} grandit.`,`Que devient 1/${x_} quand ${x_} prend des valeurs de plus en plus proches de 0 ?`],
-    ['−∞',false,`Tu as oublié le signe de 0⁺ : ${x_} reste positif, donc 1/${x_} aussi. Avec 0⁻, ce serait −∞.`,`${x_} s’approche de 0 en restant positif : 1/${x_} est-il positif ou négatif ?`]]),
-    reveal:[{p:{qr:1},d:600},{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:300},{p:{r3:1},d:700,w:300}],
-    apres:{html:`« ${x_} → 0⁺ » : ${x_} s’approche de 0 en restant positif. Au bac, on lit aussi « ${x_} → 0, ${x_} &gt; 0 ».`}}},
 
-/* ===== 1. l'énigme : la cuve ===== */
-{cle:'cuve',beat:1,scene:'lim',set:Z('cuve',{gry:0,x1:T.T_Q}),d:1,sujet:'la concentration d’un mélange',
+/* ===== 0. l'énigme : la cuve ===== */
+{cle:'cuve',beat:0,scene:'lim',set:Z('cuve',{gry:0,x1:T.T_Q}),d:1,sujet:'la concentration d’un mélange',
   text:[`Une cuve contient ${CU.v0} L d’eau pure.`,`Chaque minute, on y verse ${CU.debit} L d’eau salée, à ${CU.conc} g/L. Rien ne sort.`,{t:`Au bout de ${T.T_Q} minutes, la concentration vaut…`,fort:true}],
   pari:{...VF([
     [`${ent(T.C_Q)} g/L`,true,`Oui : en ${T.T_Q} minutes, la cuve a reçu ${ent(T.SEL_Q)} g de sel et contient ${ent(cuVol)} L : ${ent(T.SEL_Q)} / ${ent(cuVol)} = ${ent(T.C_Q)} g/L.`],
@@ -84,17 +75,26 @@ const STEPS=[
     [`${CU.conc} g/L`,false,`Tu as pris la concentration de l’eau versée. Mais la cuve contenait de l’eau pure au départ : le mélange est moins concentré que l’eau versée.`,`La cuve a commencé avec de l’eau pure : le mélange peut-il être aussi concentré que l’eau versée ?`]]),
     reveal:[{p:{gry:1},d:700},{p:{cb:1},d:1400},{p:{np:1},d:500},{p:{lect:1},d:400}],
     apres:{tex:[[`C(t)=\\dfrac{${T.SEL}\\,t}{${CU.v0}+${CU.debit}\\,t}`,`C(t) = ${T.SEL}t / (${CU.v0} + ${CU.debit}t)`]],html:'Le sel et l’eau s’accumulent tous les deux.'}}},
-{cle:'cuve-pari',beat:1,scene:'lim',set:{eq:1},sujet:'prévoir la suite d’une concentration',
+{cle:'cuve-pari',beat:0,scene:'lim',set:{eq:1},sujet:'prévoir la suite d’une concentration',
   text:['Le sel s’accumule sans fin. L’eau aussi.',{t:'Au bout de plusieurs jours, la concentration…',fort:true}],
   pari:{apresScene:true,...BET([['grandit sans fin, jour après jour',PARI_NOTE],['approche une valeur sans l’atteindre',PARI_NOTE,1],['atteint une valeur, puis s’y arrête',PARI_NOTE]]),
     reveal:[{p:{lect:0},d:300},{p:{dz:T.DZ_JOURS,x1:T.T_PARI[0],x2:T.T_PARI[1],x3:T.T_PARI[2],np:3},d:3200},{p:{lect:1},d:500},{p:{asy:1},d:800,w:300}],
     apres:{html:'La courbe se couche sous une droite qu’elle n’atteint pas.'}}},
-{cle:'cuve-curseur',beat:1,scene:'lim',set:{dz:1.2*T.CRANS_T[0],np:0,lect:0,cur:1,tt:T.CRANS_T[0],asy:1,asyL:0,eq:0},ctl:'t',need:()=>!!(S.tOk||S.tMontre),needLabel:'Fais glisser le temps d’abord',sujet:'la concentration au fil du temps',
+{cle:'cuve-curseur',beat:0,scene:'lim',set:{dz:1.2*T.CRANS_T[0],np:0,lect:0,cur:1,tt:T.CRANS_T[0],asy:1,asyL:0,eq:0},ctl:'t',need:()=>!!(S.tOk||S.tMontre),needLabel:'Fais glisser le temps d’abord',sujet:'la concentration au fil du temps',
   text:[`Fais glisser le temps <i>t</i>, de ${ent(T.CRANS_T[0])} minutes jusqu’à ${ent(T.T_FIN)}.`,{t:`Trois questions restent ouvertes : pourquoi ${CU.conc} ? pourquoi jamais ${CU.conc} ? comment le savoir sans calculer C(${ent(T.T_FIN)}) ?`,fort:true}]},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},sujet:'les limites de référence',
+  text:['Avant de répondre, un seul test sur les limites de référence.',{t:'Que vaut cette limite ?',fort:true}],
+  verifie:{...VF([
+    ['+∞',true,`Oui : ${x_} reste positif et s’approche de 0, donc 1/${x_} devient aussi grand qu’on veut, avec le signe +.`],
+    ['0',false,`Tu as pris la limite en +∞ : 1/${x_} → 0 quand ${x_} → +∞. Ici ${x_} s’approche de 0, et 1/${x_} grandit.`,`Que devient 1/${x_} quand ${x_} prend des valeurs de plus en plus proches de 0 ?`],
+    ['−∞',false,`Tu as oublié le signe de 0⁺ : ${x_} reste positif, donc 1/${x_} aussi. Avec 0⁻, ce serait −∞.`,`${x_} s’approche de 0 en restant positif : 1/${x_} est-il positif ou négatif ?`]]),
+    reveal:[{p:{qr:1},d:600},{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:300},{p:{r3:1},d:700,w:300}],
+    apres:{html:`« ${x_} → 0⁺ » : ${x_} s’approche de 0 en restant positif. Au bac, on lit aussi « ${x_} → 0, ${x_} &gt; 0 ».`}}},
 
 /* ===== 2. tendre vers ===== */
 {cle:'nom-limite',beat:2,scene:'lim',set:{dz:T.DZ_JOURS,np:0,lect:0,cur:0,asy:1,asyL:0,eq:0},seq:[{p:{asyL:1},d:700,w:400}],sujet:'ce qu’est une limite',
-  text:[`On dit que C(<i>t</i>) [[limite|tend vers]] ${CU.conc} quand <i>t</i> tend vers +∞ : C(<i>t</i>) est aussi proche de ${CU.conc} qu’on veut dès que <i>t</i> est assez grand.`,`La droite d’équation <i>y</i> = ${CU.conc} est une [[asymptote|asymptote horizontale]] à la courbe.`,'Une limite peut être atteinte ou non : ici, elle ne l’est pas, on le prouvera.',{t:'Une limite dit où va f(x) ; elle peut être une valeur prise, ou non.',fort:true}],
+  text:[`Reviens à la cuve. On dit que sa concentration C(<i>t</i>) [[limite|tend vers]] ${CU.conc} quand <i>t</i> tend vers +∞ : C(<i>t</i>) est aussi proche de ${CU.conc} qu’on veut dès que <i>t</i> est assez grand.`,`La droite d’équation <i>y</i> = ${CU.conc} est une [[asymptote|asymptote horizontale]] à la courbe.`,'Une limite peut être atteinte ou non : ici, elle ne l’est pas, on le prouvera.',{t:'Une limite dit où va f(x) ; elle peut être une valeur prise, ou non.',fort:true}],
   tex:[[`\\lim_{t\\to+\\infty}C(t)=${CU.conc}`,`lim_{t→+∞} C(t) = ${CU.conc}`]]},
 {cle:'signe-zero',beat:2,scene:'lim',set:Z('inv2',{x1:T.INV_D[0],x2:T.INV_D[1]}),d:1,sujet:'diviser par un nombre qui s’approche de 0',
   text:[`Quand ${x_} s’approche de 2, ${x_} + 1 s’approche de 3 et ${x_} − 2 s’approche de 0.`,{t:`${x_} s’approche de 2 en restant plus petit que 2. Que vaut cette limite ?`,fort:true}],

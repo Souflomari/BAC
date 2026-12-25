@@ -4,7 +4,7 @@
  * Leçon « Équations différentielles » (format v3). Plan d'auteur :
  * docs/refonte/specs/equations-differentielles.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Dix parties : savoir, énigme (tasse de café, champ des pentes, Newton 1701), y′ = ay,
+ * Dix parties : énigme (tasse de café, champ des pentes, Newton 1701), savoir, y′ = ay,
  * y′ = ay + b et condition initiale (et pont RC), pause/rappel et oscillateur y″ + ω²y = 0,
  * équation caractéristique y″ + ay′ + by = 0 (Δ > 0, Δ = 0, Δ < 0), se ramener au cours (SM),
  * retour à l'énigme, bac (2022 N + variation indicative), bilan.
@@ -74,8 +74,8 @@ export function monterPilote(root) {
     scenesC(ctx, O, PIEGES);
 
     const BEATS = [
-      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "L’énigme et le champ", court: "Énigme" },
+      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "L’équation y′ = ay", court: "y′ = ay" },
       { name: "Le palier : y′ = ay + b", court: "ay + b" },
       { name: "Rappel et oscillateur", court: "Oscill." },
@@ -97,24 +97,10 @@ export function monterPilote(root) {
     const ENONCE = (ls) => `<div class="lg-copie lg-sujet">${ls.map((l) => `<p>${l}</p>`).join("")}</div>`;
 
     const STEPS = [
-      /* ===== 0. savoir ===== */
-      {
-        cle: "sav-test", beat: 0, scene: "savoir", set: { q: 1, qr: 0, r1: 0, r2: 0, r3: 0 }, sujet: "dérivée de e^{ax}",
-        text: ["Avant l’énigme, un test sur la dérivée de l’exponentielle.", { t: "Quelle est la dérivée de e<sup>3<i>x</i></sup> ?", fort: true }],
-        verifie: {
-          ...VF([
-            ["3e<sup>3x</sup>", true, "Oui : la dérivée de e<sup><i>ax</i></sup> est <i>a</i> e<sup><i>ax</i></sup>, donc 3e<sup>3<i>x</i></sup>."],
-            ["e<sup>3x</sup>", false, "Tu as oublié le facteur intérieur 3 devant l’exponentielle : (e<sup><i>u</i></sup>)′ = <i>u</i>′ e<sup><i>u</i></sup>.", "Quelle est la dérivée de l’exposant 3x ?"],
-            ["3xe<sup>3x</sup>", false, "On multiplie par la dérivée de 3<i>x</i> (qui vaut 3), pas par 3<i>x</i> lui-même.", "Que vaut la dérivée de 3x : 3 ou 3x ?"],
-          ]),
-          reveal: [{ p: { qr: 1 }, d: 600 }, { p: { r1: 1 }, d: 900, w: 200 }, { p: { r2: 1 }, d: 600, w: 250 }, { p: { r3: 1 }, d: 600, w: 250 }],
-          apres: { html: "Exponentielle, cosinus, sinus et second degré suffisent pour toute la leçon." },
-        },
-      },
 
-      /* ===== 1. énigme et champ des pentes ===== */
+      /* ===== 0. énigme et champ des pentes ===== */
       {
-        cle: "cafe", beat: 1, scene: "ed", set: Z("cafe", { gry: 0 }), d: 1, sujet: "rythme moyen de refroidissement",
+        cle: "cafe", beat: 0, scene: "ed", set: Z("cafe", { gry: 0 }), d: 1, sujet: "rythme moyen de refroidissement",
         text: [`Un café est posé à ${ent(T.CAFE.t0)} °C dans une pièce à ${ent(T.CAFE.ta)} °C. Au bout de 5 minutes, il est à ${fr(T.T5, 1)} °C (modèle idéalisé : tasse très exposée, valeurs arrondies).`, { t: "Sur ces 5 premières minutes, il a baissé en moyenne de…", fort: true }],
         pari: {
           ...VF([
@@ -127,7 +113,7 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "cafe-pari", beat: 1, scene: "ed", set: Z("cafe", { pt: 2 }), sujet: "modèle de refroidissement",
+        cle: "cafe-pari", beat: 0, scene: "ed", set: Z("cafe", { pt: 2 }), sujet: "modèle de refroidissement",
         text: ["Le café continue de refroidir dans la pièce.", { t: "Au fil du temps, la température du café…", fort: true }],
         pari: {
           apresScene: true,
@@ -141,12 +127,12 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "champ-curseur", beat: 1, scene: "ed", set: Z("champ", { field: 1, cur: 1, y0: T.CRANS_Y0[0], asy: 1 }), ctl: "y0",
+        cle: "champ-curseur", beat: 0, scene: "ed", set: Z("champ", { field: 1, cur: 1, y0: T.CRANS_Y0[0], asy: 1 }), ctl: "y0",
         need: () => !!(S.y0Ok || S.y0Montre), needLabel: "Fais glisser y(0)", sujet: "le champ des pentes",
-        text: ["Voici le [[champ-pentes|champ des pentes]] de <i>y</i>′ = −0,5<i>y</i> + 2 : chaque tiret donne la pente que reçoit une courbe en passant par ce point.", { t: `Fais glisser le départ <i>y</i>(0) de ${ent(T.CRANS_Y0[0])} jusqu’à ${ent(T.Y0_FIN)}.`, fort: true }],
+        text: ["Une équation peut lier une fonction <i>y</i> à sa dérivée : <i>y</i>′ = −0,5<i>y</i> + 2. Voici son [[champ-pentes|champ des pentes]] : chaque tiret donne la pente que reçoit une courbe en passant par ce point.", { t: `Fais glisser le départ <i>y</i>(0) de ${ent(T.CRANS_Y0[0])} jusqu’à ${ent(T.Y0_FIN)}.`, fort: true }],
       },
       {
-        cle: "newton", beat: 1, scene: "quiz", tag: "1701", set: { qi: 0, rv: 0 }, sujet: "loi de refroidissement de Newton",
+        cle: "newton", beat: 0, scene: "quiz", tag: "1701", set: { qi: 0, rv: 0 }, sujet: "loi de refroidissement de Newton",
         text: ["En 1701, Isaac Newton publie sa loi du refroidissement pour un corps chaud dans une pièce à température <i>T</i><sub>a</sub>.", { t: "D’après cette loi, la vitesse de refroidissement <i>T</i>′(<i>t</i>) est…", fort: true }],
         pari: {
           label: "Réponds",
@@ -157,6 +143,20 @@ export function monterPilote(root) {
           ]),
           reveal: [{ p: { rv: 3 }, d: 2800 }],
           apres: { html: "Une relation qui relie une fonction <i>y</i> à sa dérivée <i>y</i>′ est une [[eq-diff|équation différentielle]]." },
+        },
+      },
+      /* ===== 1. savoir ===== */
+      {
+        cle: "sav-test", beat: 1, scene: "savoir", set: { q: 1, qr: 0, r1: 0, r2: 0, r3: 0 }, sujet: "dérivée de e^{ax}",
+        text: ["Dans une telle équation, il faut savoir dériver. Un test sur l’exponentielle.", { t: "Quelle est la dérivée de e<sup>3<i>x</i></sup> ?", fort: true }],
+        verifie: {
+          ...VF([
+            ["3e<sup>3x</sup>", true, "Oui : la dérivée de e<sup><i>ax</i></sup> est <i>a</i> e<sup><i>ax</i></sup>, donc 3e<sup>3<i>x</i></sup>."],
+            ["e<sup>3x</sup>", false, "Tu as oublié le facteur intérieur 3 devant l’exponentielle : (e<sup><i>u</i></sup>)′ = <i>u</i>′ e<sup><i>u</i></sup>.", "Quelle est la dérivée de l’exposant 3x ?"],
+            ["3xe<sup>3x</sup>", false, "On multiplie par la dérivée de 3<i>x</i> (qui vaut 3), pas par 3<i>x</i> lui-même.", "Que vaut la dérivée de 3x : 3 ou 3x ?"],
+          ]),
+          reveal: [{ p: { qr: 1 }, d: 600 }, { p: { r1: 1 }, d: 900, w: 200 }, { p: { r2: 1 }, d: 600, w: 250 }, { p: { r3: 1 }, d: 600, w: 250 }],
+          apres: { html: "Exponentielle, cosinus, sinus et second degré suffisent pour toute la leçon." },
         },
       },
 

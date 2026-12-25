@@ -4,8 +4,8 @@
  * Leçon « Primitives et calcul intégral », première leçon du chapitre « calcul intégral » (format v3).
  * Plan d'auteur : docs/refonte/specs/primitives.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Douze parties : ce qu'il faut savoir (un test sur les dérivées), l'énigme (le segment de parabole
- * d'Archimède), l'aire qui grandit (la bande fine, la primitive), les primitives de x² (la constante, la
+ * Douze parties : l'énigme (le segment de parabole
+ * d'Archimède), ce qu'il faut savoir (un test sur les dérivées), l'aire qui grandit (la bande fine, la primitive), les primitives de x² (la constante, la
  * famille, une condition), les formules (usuelles, puis dérivées lues à l'envers, le rappel du milieu),
  * l'intégrale (F(b) − F(a)), les propriétés, les aires, le retour à l'énigme, deux extraits du bac (2024
  * et 2020), le programme SM (x^r, arctan), le bilan.
@@ -58,7 +58,7 @@ scenesC(ctx,O,COPIES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'L’aire qui grandit',court:'Aire'},{name:'Les primitives de x²',court:'Famille'},{name:'Les formules',court:'Formules'},{name:'L’intégrale',court:'Intégrale'},{name:'Les propriétés',court:'Règles'},{name:'Les aires',court:'Aires'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Programme SM',court:'SM'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’aire qui grandit',court:'Aire'},{name:'Les primitives de x²',court:'Famille'},{name:'Les formules',court:'Formules'},{name:'L’intégrale',court:'Intégrale'},{name:'Les propriétés',court:'Règles'},{name:'Les aires',court:'Aires'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Programme SM',court:'SM'},{name:'Bilan',court:'Bilan'}
 ];
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
@@ -83,23 +83,23 @@ const CT=m(R`\mathbb{R}`,'ℝ');
 const V4=Math.sqrt(4), Cg=4/3*V4, Cg2=4/3*4;
 const G4ok=4*(-1+Cg), G4s=4*(-1+Cg2), G4x=-1+Cg;
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,sh:0,r1:0,r2:0,r3:0,r4:0,r5:0,r6:0,r7:0},sujet:'la dérivée d’une puissance de fonction',
-  text:['Avant l’énigme, un test sur les dérivées.',{t:`Quelle est la dérivée de ${m('(x^{2}+1)^{3}','(x² + 1)³')} ?`,fort:true}],
+
+/* ===== 0. l'énigme : le segment d'Archimède ===== */
+{cle:'archimede-pari',beat:0,scene:'aire',set:Z('arch',{c1:1,c2:1,p1:1,p2:1,p3:1,g1:1}),d:1,tag:'Archimède',sujet:'le segment de parabole et le triangle inscrit',
+  text:['Au IIIᵉ siècle av. J.-C., Archimède compare ce segment de parabole, entre l’arc et la corde, au triangle inscrit de même base et de même hauteur.',{t:'Le segment, comparé au triangle…',fort:true}],
+  pari:{tranche: "aire-borne", ...BET([['un tiers de plus que le triangle','Pari noté. Remplis les morceaux qui restent.',1],['la moitié de plus que le triangle','Pari noté. Remplis les morceaux qui restent.'],['le double du triangle','Pari noté. Remplis les morceaux qui restent.']]),
+    reveal:[{p:{g2:1},d:800},{p:{r1:1},d:900,w:150}],
+    apres:{html:'Le triangle est coloré ; les deux morceaux qui restent sont hachurés. Remplis-les de triangles.'}}},
+{cle:'archimede-curseur',beat:0,scene:'aire',set:Z('arch',{c1:1,c2:1,p1:1,p2:1,p3:1,g1:1,g2:1,r1:1,x1:1,n:1}),d:1,ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:`Pousse jusqu’à l’étage ${E_ARCH}`,tag:'Archimède',sujet:'les étages de triangles et l’approche de 4/3',
+  text:['Dans chaque morceau qui reste, Archimède inscrit un triangle de la même façon.','Ajoute des étages.',{t:'Archimède ajoute des triangles de plus en plus nombreux, puis conclut par un raisonnement par l’absurde.',fort:true},'Deux questions restent : pourquoi le total s’approche-t-il de ce nombre ? Et peut-on trouver l’aire sans empiler des triangles ?']},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'sav-test',beat:1,scene:'savoir',set:{q:1,qr:0,sh:0,r1:0,r2:0,r3:0,r4:0,r5:0,r6:0,r7:0},sujet:'la dérivée d’une puissance de fonction',
+  text:['Avant de répondre, un test sur les dérivées.',{t:`Quelle est la dérivée de ${m('(x^{2}+1)^{3}','(x² + 1)³')} ?`,fort:true}],
   verifie:{...VF([
     [m('6x(x^{2}+1)^{2}','6x(x² + 1)²'),true,`Oui : ${UN}, avec ${u_} = ${x2} + 1, ${u_}′ = 2${x_} et ${I('n')} = 3.`],
     [m('3(x^{2}+1)^{2}','3(x² + 1)²'),false,`Tu as oublié la dérivée de ${x2} + 1. ${UN} : le facteur ${u_}′ = 2${x_} s’écrit.`,'Où est la dérivée de x² + 1 ?'],
     [m('6x(x^{2}+1)^{3}','6x(x² + 1)³'),false,`Tu as gardé l’exposant 3. Il baisse de 1 : ${UN}, donc (${x2} + 1)².`,'(uⁿ)′ fait baisser l’exposant de combien ?']]),
     reveal:[{p:{qr:1},d:500},{p:{sh:1},d:500,w:150},{p:{r1:1},d:300},{p:{r2:1},d:300},{p:{r3:1},d:300},{p:{r4:1},d:300},{p:{r5:1},d:300},{p:{r6:1},d:300},{p:{r7:1},d:300}]}},
-
-/* ===== 1. l'énigme : le segment d'Archimède ===== */
-{cle:'archimede-pari',beat:1,scene:'aire',set:Z('arch',{c1:1,c2:1,p1:1,p2:1,p3:1,g1:1}),d:1,tag:'Archimède',sujet:'le segment de parabole et le triangle inscrit',
-  text:['Au IIIᵉ siècle av. J.-C., Archimède compare ce segment de parabole, entre l’arc et la corde, au triangle inscrit de même base et de même hauteur.',{t:'Le segment, comparé au triangle…',fort:true}],
-  pari:{tranche: "aire-borne", ...BET([['un tiers de plus que le triangle','Pari noté. Remplis les morceaux qui restent.',1],['la moitié de plus que le triangle','Pari noté. Remplis les morceaux qui restent.'],['le double du triangle','Pari noté. Remplis les morceaux qui restent.']]),
-    reveal:[{p:{g2:1},d:800},{p:{r1:1},d:900,w:150}],
-    apres:{html:'Le triangle est coloré ; les deux morceaux qui restent sont hachurés. Remplis-les de triangles.'}}},
-{cle:'archimede-curseur',beat:1,scene:'aire',set:Z('arch',{c1:1,c2:1,p1:1,p2:1,p3:1,g1:1,g2:1,r1:1,x1:1,n:1}),d:1,ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:`Pousse jusqu’à l’étage ${E_ARCH}`,tag:'Archimède',sujet:'les étages de triangles et l’approche de 4/3',
-  text:['Dans chaque morceau qui reste, Archimède inscrit un triangle de la même façon.','Ajoute des étages.',{t:'Archimède ajoute des triangles de plus en plus nombreux, puis conclut par un raisonnement par l’absurde.',fort:true},'Deux questions restent : pourquoi ce rapport ? Et peut-on s’en passer ?']},
 
 /* ===== 2. l'aire qui grandit ===== */
 {cle:'aire-borne',beat:2,scene:'aire',set:Z('para',{c1:1,r1:1,xb:1,l1:1,x4:1}),d:1,sujet:'l’aire sous une parabole quand la borne double',

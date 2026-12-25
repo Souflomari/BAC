@@ -4,8 +4,8 @@
  * Leçon « Fonction exponentielle », séance 1 « Pourquoi exp » (format v3). Plan d'auteur :
  * docs/refonte/specs/fonction-exponentielle.md ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Douze parties : ce qu'il faut savoir (un test sur ln, qui permet de passer le rappel), l'énigme
- * de Bernoulli (le capital capitalisé de plus en plus souvent), défaire ln (exp est la réciproque
+ * Douze parties : l'énigme
+ * de Bernoulli (le capital capitalisé de plus en plus souvent), ce qu'il faut savoir (un test sur ln, qui permet de passer le rappel), défaire ln (exp est la réciproque
  * de ln), le miroir (domaine et asymptotes lus avant que la courbe de exp soit tracée, puis le
  * pliage), les règles de exp, les équations et inéquations, la dérivée (la pente de exp est sa
  * hauteur), la tangente en 0, le retour à l'énigme (le plafond est e), les limites de base, le bac
@@ -55,7 +55,7 @@ scenesD(ctx,O);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Défaire ln',court:'Défaire'},{name:'Le miroir',court:'Miroir'},{name:'Les règles de exp',court:'Règles'},{name:'Les équations',court:'Équations'},{name:'La dérivée',court:'Dérivée'},{name:'La tangente',court:'Tangente'},{name:'Retour à l’énigme',court:'Retour'},{name:'Les limites',court:'Limites'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
+  {name:'L’énigme',court:'Énigme'},{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'Défaire ln',court:'Défaire'},{name:'Le miroir',court:'Miroir'},{name:'Les règles de exp',court:'Règles'},{name:'Les équations',court:'Équations'},{name:'La dérivée',court:'Dérivée'},{name:'La tangente',court:'Tangente'},{name:'Retour à l’énigme',court:'Retour'},{name:'Les limites',court:'Limites'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
 /*__BEATS__*/
 ];
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
@@ -65,34 +65,34 @@ const NW=s=>`<span class="nw">${s}</span>`;
 const I0=NW(']0,+∞[');
 const PARI_NOTE='Pari noté. Fais l’expérience.';
 const STEPS=[
-/* ===== 0. ce qu'il faut savoir ===== */
-{cle:'savoir',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'ln d’une puissance',
-  text:['Avant l’énigme, un seul rappel sur ln. Un test : réussi du premier coup, il te permet de passer le rappel.',{t:`Combien vaut ${M('\\ln\\left(e^{2}\\right)','ln(e²)')} ?`,fort:true}],
-  verifie:{...VF([
-    ['2',true,'Oui : ln(e²) = 2 ln e = 2 × 1. L’exposant descend devant le ln.'],
-    ['1',false,'Tu as lu ln(e²) comme (ln e)². Mais l’exposant est dans le ln : il descend devant, et ln(e²) = 2 ln e = 2.','Tu as gardé l’exposant à l’extérieur : (ln e)². Où est-il dans ln(e²) ?'],
-    ['e<sup>2</sup>',false,'Tu as supposé que ln ne change rien à une puissance de e. Au contraire, ln compte l’exposant : ln(e²) = 2.','Tu as supposé que ln ne change rien. Que vaut ln e, et combien de facteurs e y a-t-il ?']]),reveal:[{p:{qr:1},d:700}]}},
-{cle:'sav-rappel',beat:0,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
-  text:['Trois faits sur ln serviront dans toute la séance.',{t:'Un produit devient une somme.',a:0},{t:'ln est strictement croissante, avec ln 1 = 0 et ln e = 1.',a:1},{t:'ln <i>x</i> n’existe que pour <i>x</i> > 0.',a:2}]},
 
-/* ===== 1. l'énigme ===== */
-{cle:'bernoulli',beat:1,scene:'interets',tag:'1683',set:{n:1,stair:0,fin:1,ghost:0,plaf:0,courbe:0},seq:[{p:{stair:1},d:1100,w:300}],
+/* ===== 0. l'énigme ===== */
+{cle:'bernoulli',beat:0,scene:'interets',tag:'1683',set:{n:1,stair:0,fin:1,ghost:0,plaf:0,courbe:0},seq:[{p:{stair:1},d:1100,w:300}],
   text:['1683. Jacob Bernoulli étudie les [[composes|intérêts composés]] : chaque intérêt versé s’ajoute au capital, et rapporte à son tour.','Prends 1, prêté à 100 % par an.',`Au bout d’un an, le capital vaut ${ent(cap(1))} : un seul versement, une seule marche.`]},
-{cle:'semestre',beat:1,scene:'interets',set:{n:2,stair:0,fin:0,ghost:0},sujet:'les intérêts composés',
+{cle:'semestre',beat:0,scene:'interets',set:{n:2,stair:0,fin:0,ghost:0},sujet:'les intérêts composés',
   text:['Capitaliser deux fois, c’est verser les intérêts à mi-année : ils rapportent à leur tour.',{t:'50 % au bout de six mois, puis 50 % du nouveau capital. Après un an ?',fort:true}],
   pari:{...VF([
     [fr(SEMESTRE_FIN,2),true,`Oui : le capital passe à ${fr(SEMESTRE,1)}, puis ${fr(SEMESTRE,1)} × ${fr(SEMESTRE,1)} = ${fr(SEMESTRE_FIN,2)}. La seconde moitié porte sur ${fr(SEMESTRE,1)}.`],
     [ent(cap(1)),false,`Tu as supposé que couper l’année ne change rien. Mais la seconde moitié porte sur ${fr(SEMESTRE,1)}, pas sur 1 : le capital dépasse ${ent(cap(1))}.`,`À six mois, le capital vaut déjà ${fr(SEMESTRE,1)}. Sur quelle somme porte la seconde moitié ?`],
     [ent(cap(1)*cap(1)),false,`Tu as appliqué 100 % à chaque semestre. C’est 50 % par semestre : on multiplie par ${fr(SEMESTRE,1)}, deux fois.`,'Le taux annuel de 100 % est partagé entre les deux semestres. Combien chacun ?']]),reveal:[{p:{stair:1,fin:1},d:1100}]}},
-{cle:'fortune',beat:1,scene:'interets',set:{n:2,stair:1,fin:1,ghost:1},
+{cle:'fortune',beat:0,scene:'interets',set:{n:2,stair:1,fin:1,ghost:1},
   text:['Bernoulli pousse l’idée : capitaliser chaque mois, chaque jour, chaque seconde.',{t:'Le capital après un an…',fort:true}],
   pari:{tranche: "plafond", ...BET([['grandit sans limite',PARI_NOTE],['s’approche d’un plafond',PARI_NOTE,1],['grandit de moins en moins vite, sans plafond',PARI_NOTE]])}},
-{cle:'curseur',beat:1,scene:'interets',set:{stair:1,fin:1,ghost:1},ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:'Fais glisser n d’abord',
+{cle:'curseur',beat:0,scene:'interets',set:{stair:1,fin:1,ghost:1},ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:'Fais glisser n d’abord',
   text:['Chaque période multiplie le capital par 1 + 1/<i>n</i>, et il y en a <i>n</i>.',`Fais glisser <i>n</i> jusqu’à ${ent(SEUIL_N)}, ou plus loin : le capital s’écrit sur la scène.`],
   tex:[['\\left(1+\\dfrac{1}{n}\\right)^{n}','(1 + 1/n)^n']]},
-{cle:'plafond',beat:1,scene:'interets',set:{n:CRANS[CRANS.length-1],stair:1,fin:1,ghost:0,plaf:1},
+{cle:'plafond',beat:0,scene:'interets',set:{n:CRANS[CRANS.length-1],stair:1,fin:1,ghost:0,plaf:1},
   text:()=>[(r=>r===1?`Ton pari était le bon : le capital s’approche d’un plafond, ${fr(Math.E,3)}…, qui est e.`:r===0?`Tu avais parié sur une croissance sans limite. Le capital monte toujours, de moins en moins, sans jamais dépasser ${fr(Math.E,3)}…`:r===2?`Tu avais vu le ralentissement. Il est si fort que le capital ne dépasse jamais ${fr(Math.E,3)}…`:`Le capital s’approche d’un plafond, ${fr(Math.E,3)}…, qui est e.`)(ctx.rep('fortune')),
-    'Tu connais ce nombre : e est celui dont le ln vaut 1.',{t:'Pourquoi jamais au-dessus de e ? Et pourquoi e ? La leçon va répondre.',fort:true}]}
+    'Tu connais ce nombre : e est celui dont le ln vaut 1.',{t:'Pourquoi jamais au-dessus de e ? Et pourquoi e ? La leçon va répondre.',fort:true}]},
+/* ===== 1. ce qu'il faut savoir ===== */
+{cle:'savoir',beat:1,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'ln d’une puissance',
+  text:['Avant de répondre, un test sur ln. Réussi du premier coup, il te permet de passer le rappel.',{t:`Combien vaut ${M('\\ln\\left(e^{2}\\right)','ln(e²)')} ?`,fort:true}],
+  verifie:{...VF([
+    ['2',true,'Oui : ln(e²) = 2 ln e = 2 × 1. L’exposant descend devant le ln.'],
+    ['1',false,'Tu as lu ln(e²) comme (ln e)². Mais l’exposant est dans le ln : il descend devant, et ln(e²) = 2 ln e = 2.','Tu as gardé l’exposant à l’extérieur : (ln e)². Où est-il dans ln(e²) ?'],
+    ['e<sup>2</sup>',false,'Tu as supposé que ln ne change rien à une puissance de e. Au contraire, ln compte l’exposant : ln(e²) = 2.','Tu as supposé que ln ne change rien. Que vaut ln e, et combien de facteurs e y a-t-il ?']]),reveal:[{p:{qr:1},d:700}]}},
+{cle:'sav-rappel',beat:1,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
+  text:['Trois faits sur ln serviront dans toute la séance.',{t:'Un produit devient une somme.',a:0},{t:'ln est strictement croissante, avec ln 1 = 0 et ln e = 1.',a:1},{t:'ln <i>x</i> n’existe que pour <i>x</i> > 0.',a:2}]}
 ,
 /* ===== 2. défaire ln ===== */
 {cle:'defaire',beat:2,scene:'miroir',set:{lnc:0,kOn:0,k:0,diag:0,pA:0,pA2:0,perp:0,refl:0,expc:0,pts:0,ptsR:0,zone:0,zoneR:0,asym:0,tanB:0,tanB2:0,tanX:0,tg0:0,tgp:0,zm:0},seq:[{p:{lnc:1},d:1600,w:200}],sujet:'défaire ln',
@@ -459,7 +459,7 @@ S.nOk=false;S.nMontre=false;S.nEssais=0;S.nDispo=false;
 const resetS=()=>{S.nOk=false;S.nMontre=false;S.nEssais=0;S.nDispo=false;};
 // le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer le rappel
 function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='savoir')return;
-  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="bernoulli">Passer à l’énigme →</button>`;}
+  if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="defaire">Passer à la suite →</button>`;}
 let minuteur=null;
 // le rappel d'un contrôle suit la scène tant que son étape est affichée ; l'étape quittée, il se retire
 // (une animation de l'étape suivante l'appelait encore, sur des éléments démontés)

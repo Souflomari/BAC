@@ -29,10 +29,10 @@ export const INTEGRATION_PARTIES: CatalogueLecon = {
   lecon: "integration-parties",
   matiere: "maths",
   signature:
-    "sav-test,ln-pari,ln-curseur,dessus,empiler,dessous,ipp-nom,choix-pari,choix-ln,chaine,chaine-fin,retour-ln,retour-calcul,retour-rectangle,encadrer-pari,moyenne-ineg,rappel,coupe-pari,tranche,volume-nom,haytham,volume-calc,cm3,volume-ln,bac,bac-calc,bac-2,bac-2-calc,bac-2-fin,sm-double,sm-inegalite,q1,q2,q3,fin",
+    "ln-pari,ln-curseur,sav-test,dessus,empiler,dessous,ipp-nom,choix-pari,choix-ln,chaine,chaine-fin,retour-ln,retour-calcul,retour-rectangle,encadrer-pari,moyenne-ineg,rappel,coupe-pari,tranche,volume-nom,haytham,volume-calc,cm3,volume-ln,bac,bac-calc,bac-2,bac-2-calc,bac-2-fin,sm-double,sm-inegalite,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: [], juste: 0, options: [{ t: "x ex + ex", e: "aucune" }, { t: "ex", e: "der.produit-uv" }, { t: "x ex", e: "ipp.x-traite-comme-constante" }] },
     "ln-pari": { capacites: [], juste: null, options: [{ t: "ne se calcule pas : on ne peut q", e: "aucune" }, { t: "se calcule seulement de façon ap", e: "aucune" }, { t: "se calcule exactement, en passan", e: "aucune" }] },
+    "sav-test": { capacites: [], juste: 0, options: [{ t: "x ex + ex", e: "aucune" }, { t: "ex", e: "der.produit-uv" }, { t: "x ex", e: "ipp.x-traite-comme-constante" }] },
     dessus: { capacites: IP, juste: 0, options: [{ t: "e = 1 × e1 − 0 × e0", e: "aucune" }, { t: "e + 1/2 = 1 × (1 + 2e)/2", e: "ipp.aire-trapeze" }, { t: "−e = 0 × e0 − 1 × e1", e: "ipp.bornes-echangees" }] },
     empiler: { capacites: [], juste: null, options: [{ t: "vaut (1 + e)/2 ≈ 1,86 : un trapè", e: "aucune" }, { t: "vaut √e ≈ 1,65 : un rectangle à", e: "aucune" }, { t: "vaut e − 1 ≈ 1,72 : la région so", e: "aucune" }] },
     dessous: { capacites: IP, juste: 0, options: [{ t: "1", e: "aucune" }, { t: "2e − 1", e: "ipp.signe-oppose" }, { t: "e/2", e: "ipp.primitive-chaque-facteur" }] },
