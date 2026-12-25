@@ -32,7 +32,7 @@ export const TRANSFORMATIONS_NON_TOTALES: CatalogueLecon = {
   lecon: "transformations-non-totales",
   matiere: "physique",
   signature:
-    "deux-flacons,ecart,question,sav-test,sav-ph,sav-rappel,bronsted,acide,couple,eau-base,couples-eq,ampholyte,tableau,si-totale,xf,comparer,tau-def,tau-formule,curseur-ph,curseur-verifie,limitee,loupe,transfert,inverse,premiers-tics,attendre,palier,qui,vitesses,double-fleche,equilibre,hcl-zoom,rappel,catalyseur,vitesse-avancement,quasi-totale,sens,dilution-pari,dilution-calc,dilution-pourquoi,retour,retour-ph,bac-eq,bac,bac-ed,bac-conclure,bac-2a,bac-2b,q1,q2,q3,fin",
+    "deux-flacons,ecart,question,sav-test,sav-ph,sav-rappel,bronsted,acide,couple,eau-base,couples-eq,ampholyte,tableau,si-totale,xf,comparer,tau-def,tau-formule,curseur-ph,curseur-verifie,limitee,loupe,transfert,inverse,premiers-tics,attendre,palier,qui,vitesses,double-fleche,equilibre,hcl-zoom,rappel,catalyseur,vitesse-avancement,quasi-totale,sens,dilution-pari,dilution-calc,dilution-pourquoi,retour,retour-ph,bac-eq,bac,bac-ed,bac-conclure,bac-2a,bac-2b,bac-redige,q1,q2,q3,fin",
   questions: {
     "deux-flacons": { capacites: [], juste: null, options: [{ t: "2,0 aussi", e: "aucune" }, { t: "plus de 2,0", e: "aucune" }, { t: "moins de 2,0", e: "aucune" }] },
     ecart: { capacites: PH, juste: 0, options: [{ t: "25 fois moins", e: "aucune" }, { t: "1,4 fois moins", e: "tnt.ph-concentration" }, { t: "1,7 fois moins", e: "tnt.ph-concentration" }] },

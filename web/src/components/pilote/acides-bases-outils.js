@@ -72,10 +72,14 @@ export const H_NEUTRE = 10 ** -PH_NEUTRE;                   // 1,0 × 10⁻⁷ m
 export const PH_AXE_MIN = 0, PH_AXE_MAX = 14;
 export const CENT_PCT = 100, DEMI_PCT = 50;
 
+/** 2024 R, exercice 1, partie 2, question 1-2-3 : une amine ; la réponse écrite (`bac-redige`). % acide = 4 × % base */
+export const S24R = { pka: 10.8, fois: 4, bareme: 0.75 };
+S24R.pH = Number((S24R.pka - Math.log10(S24R.fois)).toFixed(1));   // 10,198, donc 10,2 : un chiffre après la virgule, comme le pK_A du sujet
 export const COUPLES_AXE = {
   ethan: { acide: "CH_{3}COOH", base: "CH_{3}COO^{−}", nom: "CH₃COOH / CH₃COO⁻", pka: PKA.ethan },
   metha: { acide: "HCOOH", base: "HCOO^{−}", nom: "HCOOH / HCOO⁻", pka: PKA.metha },
   benzo: { acide: "C_{6}H_{5}COOH", base: "C_{6}H_{5}COO^{−}", nom: "C₆H₅COOH / C₆H₅COO⁻", pka: PKA.benzo },
+  amine: { acide: "R-NH_{3}^{+}", base: "R-NH_{2}", nom: "R-NH₃⁺ / R-NH₂", pka: S24R.pka },
   hel: { acide: "HIn", base: "In^{−}", nom: "hélianthine (HIn / In⁻)", pka: PKA.hel },
   bbt: { acide: "HIn", base: "In^{−}", nom: "BBT", pka: null },
   phph: { acide: "HIn", base: "In^{−}", nom: "phénolphtaléine", pka: null },

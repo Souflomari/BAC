@@ -130,6 +130,9 @@ S23.tau = S23.h / S23.CA;                                   // 1,78 × 10⁻²
 S23.alpha = 1 - S23.tau;                                    // 0,982
 S23.fauxAlphaTau = S23.tau;                                 // 0,018 : α pris pour τ
 S23.fauxSansC = 1 - S23.h;                                  // 0,999 : C_A oubliée dans τ
+/** 2011 R, partie I, question 1-2 : acide méthanoïque ; la réponse écrite (`bac-redige`) */
+export const S11 = { Ca: 1e-2, pH: 2.9, bareme: 1 };
+S11.tau = hDe(S11.pH) / S11.Ca;                             // 0,126
 // 2021 N (source 3) : « montrer que τ ≈ 1,32 % »
 export const S21 = { pH: 2.88, Ca: 0.10 };
 S21.tau = hDe(S21.pH) / S21.Ca;                             // 0,0132
@@ -276,7 +279,7 @@ export const PALIER = { n: SERIE.n[TIC_PAL], tau: SERIE.n[TIC_PAL] / NM, faux: S
 export const DILPAL = { avant: SERIE.n[45], apres: SERIE.n[80], lisse: nPalier(DIL), tau: nPalier(DIL) / NM };
 
 /* ---------- le tableau d'avancement : colonnes et lignes ---------- */
-export const COLS = { generique: ["AH", "H_{2}O", "A^{−}", "H_{3}O^{+}"], ethan: ["CH_{3}COOH", "H_{2}O", "CH_{3}COO^{−}", "H_{3}O^{+}"] };
+export const COLS = { generique: ["AH", "H_{2}O", "A^{−}", "H_{3}O^{+}"], ethan: ["CH_{3}COOH", "H_{2}O", "CH_{3}COO^{−}", "H_{3}O^{+}"], metha: ["HCOOH", "H_{2}O", "HCOO^{−}", "H_{3}O^{+}"] };
 
 /* ---------- la copie du sujet 2022 (scène `bac`), ligne à ligne ---------- */
 export const COPIE = [

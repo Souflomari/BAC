@@ -19,7 +19,7 @@
  * Les sujets 2022 et 2023 sont rejoués avec leurs valeurs imprimées une fois sur trois.
  */
 import { frTex, sciTex } from "./nombre.js";
-import { PKA, phReel, hDe, tauDePh, fr, S22, S23, S21, S12 } from "../transformations-non-totales-outils.js";
+import { PKA, phReel, hDe, tauDePh, fr, S22, S23, S21, S11, S12 } from "../transformations-non-totales-outils.js";
 
 /** les capacités d'un gabarit dans les trois cadres */
 const CAPR = (...ids) => ids.flatMap((id) => [`pc-pc ${id}`, `pc-sm ${id}`, `pc-svt 2.2.3.${id.split(".")[3]}`]);
@@ -77,7 +77,8 @@ function solution(h, { dec = 2, tauMax = 0.6, tauMin = 0.008, acide = null } = {
     const a = acide || h.pick(ACIDES), C = h.pick(CS) * 10 ** h.pick(KS), V = h.pick(VS);
     const pH = Number(phReel(C, a.pka).toFixed(dec));
     return { a, C, V, pH, h: hDe(pH), tau: tauDePh(C, pH) };
-  }, (t) => t.pH >= 2 && t.pH <= 5.5 && t.tau <= tauMax && t.tau >= tauMin && t.C <= (t.a.cmax ?? Infinity));
+  }, (t) => t.pH >= 2 && t.pH <= 5.5 && t.tau <= tauMax && t.tau >= tauMin && t.C <= (t.a.cmax ?? Infinity)
+    && !(t.a.id === "metha" && t.C === S11.Ca));   // la solution du sujet 2011, que l'élève rédige dans la leçon (`bac-redige`)
 }
 const unCas = (t) => `$C = ${num(t.C, 2)}\\ \\text{mol·L}^{-1}$`;
 
@@ -358,7 +359,7 @@ export const EXERCICES = [
         const C0 = h.pick(CS) * 10 ** h.pick([-2, -1]);
         const p1 = Number(phReel(C0, a.pka).toFixed(2)), p2 = Number(phReel(C0 / f, a.pka).toFixed(2));
         return { C0, p1, p2, t1: tauDePh(C0, p1), t2: tauDePh(C0 / f, p2) };
-      }, (t) => t.p1 >= 2 && t.p2 <= 5.5 && t.t2 <= 0.8 && t.t2 > t.t1 * 1.3 && t.t1 >= 0.01 && t.C0 <= (a.cmax ?? Infinity));
+      }, (t) => t.p1 >= 2 && t.p2 <= 5.5 && t.t2 <= 0.8 && t.t2 > t.t1 * 1.3 && t.t1 >= 0.01 && t.C0 <= (a.cmax ?? Infinity) && !(a.id === "metha" && t.C0 === S11.Ca));   // les nombres de 2011 R : la réponse écrite de la leçon
       const tol = TOL;
       return {
         enonce: `<p>On dilue ${f} fois une solution ${a.de}, de concentration $C_0 = ${num(T.C0, 2)}\\ \\text{mol·L}^{-1}$. Le pH vaut $${frTex(T.p1, 2)}$ avant la dilution, $${frTex(T.p2, 2)}$ après.</p>`,
