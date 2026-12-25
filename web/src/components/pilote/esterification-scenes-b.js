@@ -231,7 +231,7 @@ export function scenesB(ctx, O) {
       const d = C[p.mode] || { t: "", s: "" };
       this.ti.set(d.t, d.s);
       // la carte du sujet rédigé est très réduite au téléphone : son sous-titre reste lisible
-      this.ti.S.style.fontSize = p.mode === "b15" ? "28px" : "";
+      this.ti.S.style.fontSize = p.mode === "b15" ? "30px" : "";
     },
   });
 

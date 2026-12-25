@@ -311,12 +311,12 @@ export const EXERCICES = [
       const VE = V;
       const n = (cb * VE) / 1000, x = n0 - n;
       return {
-        enonce: `On mélange ${fr(n0, 3)} mol d’acide et autant d’alcool, sans catalyseur. Quand l’équilibre est atteint, on dose tout l’acide restant par une solution de soude de concentration C_B = ${fr(cb, 1)} mol·L⁻¹ : il faut V_E = ${fr(VE, 1)} mL pour l’équivalence.`,
+        enonce: `On mélange ${fr(n0, 3)} mol d’acide et autant d’alcool, sans catalyseur. Quand l’équilibre est atteint, on dose tout l’acide restant par une solution de soude de concentration <i>C</i><sub>B</sub> = ${fr(cb, 1)} mol·L⁻¹ : il faut <i>V</i><sub>E</sub> = ${fr(VE, 1)} mL pour l’équivalence.`,
         questions: [
           { type: "nombre", q: "Quelle quantité d’acide reste-t-il, en mol ?", reponse: n, tol: T2, unite: "mol", pieges: pieges(n, T2, [{ v: cb * VE, fb: "Convertis le volume en litres.", erreur: "millilitres non convertis" }]) },
           { type: "nombre", q: "Quel est l’avancement à l’équilibre, en mol ?", reponse: x, tol: T2, unite: "mol", pieges: pieges(x, T2, [{ v: n, fb: "C’est l’acide qui reste ; l’avancement est ce qui a disparu.", erreur: "acide restant pris pour l’avancement" }]) },
         ],
-        correction: [{ tex: `n_{restant}=C_B V_E=${tex(cb, 1)}\\times ${tex(VE, 1)}\\times 10^{-3}=${tex(n, 4)}\\ \\text{mol}`, r: "À l’équivalence, soude et acide en quantités égales ; le volume est en litres." }, { tex: `x_f=n_0-n=${tex(n0, 3)}-${tex(n, 4)}=${tex(x, 4)}\\ \\text{mol}`, r: "L’avancement." }],
+        correction: [{ tex: `\\begin{aligned}n_{restant}&=C_B V_E\\\\&=${tex(cb, 1)}\\times ${tex(VE, 1)}\\times 10^{-3}=${tex(n, 4)}\\ \\text{mol}\\end{aligned}`, r: "À l’équivalence, soude et acide en quantités égales ; le volume est en litres." }, { tex: `x_f=n_0-n=${tex(n0, 3)}-${tex(n, 4)}=${tex(x, 4)}\\ \\text{mol}`, r: "L’avancement." }],
       };
     },
   },
