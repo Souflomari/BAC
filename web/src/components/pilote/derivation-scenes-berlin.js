@@ -114,8 +114,10 @@ export function scenesBerlin(ctx, O) {
       this.R = repere(g, LP, "de-loupe"); const D = this.R.dedans;
       this.xl = fx(g, LP.x1, LP.y1 + 70, "", "t-lab s-dim", "end"); this.yl = fx(g, 56, LP.y0 - 24, "", "t-lab s-dim");
       this.o = [0, 1].map(() => E("line", { class: "k-dim", "stroke-width": 1.5 }, D));
-      this.asy = E("line", { class: "k-ink", "stroke-width": 2, "stroke-dasharray": "9 7" }, D);
       this.cv = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, D);
+      // de loin, les deux branches se confondent avec l'axe vertical : cette partie s'estompe, sans quoi on lirait une croix
+      this.cvP = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, D);
+      this.asy = E("line", { class: "k-a", "stroke-width": 4, "stroke-dasharray": "14 12" }, D);
       this.tan = E("line", { class: "k-a", "stroke-width": 3.5 }, D);
       this.leg = E("path", { class: "k-ink nofill", "stroke-width": 2, "stroke-dasharray": "5 6" }, D);
       this.sec = E("line", { class: "k-a", "stroke-width": 3.5 }, D);
@@ -137,10 +139,13 @@ export function scenesBerlin(ctx, O) {
       const { X, Y } = this.R.poser(W);
       attrs(this.o[0], { x1: LP.x0, x2: LP.x1, y1: f1(Y(0)), y2: f1(Y(0)) }); attrs(this.o[1], { y1: LP.y0, y2: LP.y1, x1: f1(X(0)), x2: f1(X(0)) });
       this.o.forEach((l) => show(l, c === LOUPES.course ? 0 : 0.8));
-      let d = "";
-      if (c.loin) [-1, 1].forEach((s) => { for (let i = 1; i <= 200; i++) { const x = s * W.x1 * (i / 200) ** 3; d += `${i === 1 ? "M" : "L"}${f1(X(x))} ${f1(clamp(Y(c.fn(x)), -2000, 3000))}`; } });
+      let d = "", dP = "";
+      if (c.loin) {
+        const pt = (x, i) => `${i ? "L" : "M"}${f1(X(x))} ${f1(clamp(Y(c.fn(x)), -2000, 3000))}`, u0 = 0.27; // 0,27³ : 2 % de la largeur
+        [-1, 1].forEach((s) => { for (let i = 0; i <= 160; i++) { const u = u0 + ((1 - u0) * i) / 160; d += pt(s * W.x1 * u ** 3, i); if (i < 60) dP += pt(s * W.x1 * ((u0 * (i + 1)) / 60) ** 3, i); } });
+      }
       else d = tracer(c.fn, W.x0, W.x1, X, Y, 200);
-      this.cv.setAttribute("d", d);
+      this.cv.setAttribute("d", d); this.cvP.setAttribute("d", dP); show(this.cvP, c.loin ? lerp(1, 0.18, clamp(p.z / 1.4, 0, 1)) : 0);
       const co = p.f === "course", h = c.h * k, a = c.a, ya = c.fn(a);
       this.las.forEach((e, i) => { attrs(e, { cx: f1(clamp(X(LASER[i]), -99, 1999)), cy: f1(clamp(Y(10 * (i + 1)), -99, 1999)) }); show(e, co ? 1 : 0); });
       show(this.tan, co ? p.tan : 0); show(this.tl, co ? p.tan : 0);
@@ -230,11 +235,11 @@ export function scenesBerlin(ctx, O) {
       const n = main(this.main, this.vals, X, Y);
       show(this.main, p.main * (1 - clamp(q * 3, 0, 1)));
       this.cv.setAttribute("d", tracer(vit, 0, TF, X, Y, 240)); this.cv.style.strokeDashoffset = f1(1000 * (1 - p.loi)); show(this.cv, p.loi > 0.004 ? 1 : 0);
-      show(this.gui, n > 1 ? 0 : p.guide);
+      show(this.gui, n > 1 ? 0 : p.guide); // un seul point posé : le cercle reste
       show(this.tan, p.tg); show(this.pt, p.tg); droite(this.tan, tt, y, m, tt - 0.9, tt + 0.9, X, Y); attrs(this.pt, { cx: f1(X(tt)), cy: f1(Y(y)) });
       setFx(this.L[0], `*t* = ${fr(tt, 1)} s`); setFx(this.L[1], `pente : ${signe(m, 2)}`); this.L.forEach((t) => show(t, p.tg));
       show(this.mx, p.max); attrs(this.mxl, { x1: f1(X(TM)), x2: f1(X(TM)), y1: f1(Y(vit(TM))), y2: VT.y1 }); attrs(this.mxc, { cx: f1(X(TM)), cy: f1(Y(vit(TM))) }); attrs(this.mxt, { x: f1(X(TM)), y: f1(Y(vit(TM)) - 26) });
-      const gris = n > 9 ? "en pointillé, ta courbe du début" : "";
+      const gris = n > 9 && p.main > 0.5 ? "en pointillé, ta courbe du début" : "";
       if (q > 0.5) this.ti.set("Le haut de la courbe, de très près", "les vitesses vont de 11,7 à 12,3 m/s");
       else if (p.fin > 0.5) this.ti.set("Ce que tu pensais, ce que tu sais", gris);
       else if (p.loi > 0) this.ti.set("Sa vitesse, d’un bout à l’autre", gris);

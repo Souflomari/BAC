@@ -43,8 +43,17 @@
 
 @media (max-width: 639px) {
   .pilote[data-pilote="derivation"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
-  /* l’exposant du sous-titre touche le bas du titre : le titre monte d’un cran */
-  .pilote[data-pilote="derivation"] [data-pilote-scene] .t-titre { transform: translateY(-9px); }
+  /* l’exposant du sous-titre touche le bas du titre : le sous-titre descend d’un cran (le titre, lui, sortirait du cadre réduit) */
+  .pilote[data-pilote="derivation"] [data-pilote-scene] .t-sous { transform: translateY(8px); }
 }
 
 .pilote[data-pilote="derivation"] .nw { white-space: nowrap; }
+
+/* f′ doit se lire f′ : partout dans le texte, le vrai italique du sérif et un filet d'air (pilote.css ne le fait que dans .say et
+   .fb ; ailleurs l'oblique synthétique du f recouvre le prime, et « f′ change de signe » se lit « f change de signe ») */
+.pilote[data-pilote="derivation"] i { font-family: var(--font-reading-serif), Georgia, serif; padding-right: .08em; }
+/* dans les figures, même italique ; et le morceau qui suit perd son halo, qui se peignait sur la barre du f */
+.pilote[data-pilote="derivation"] [data-pilote-scene] tspan[font-style="italic"] { font-family: var(--font-reading-serif), Georgia, serif; }
+.pilote[data-pilote="derivation"] [data-pilote-scene] tspan[font-style="italic"] + tspan { stroke: none; }
+/* une source ne paraît pas avant la phrase qu'elle appuie */
+.pilote[data-pilote="derivation"] .dit:has(.later) ~ .small { visibility: hidden; }

@@ -115,8 +115,9 @@ export function monterPilote(root) {
         lance: `Tu l’as fait partir très vite. ${ici} Même lui a besoin de quelques secondes.`,
         droite: `Tu as tracé presque une droite : il gagnerait autant de vitesse chaque seconde. ${vrai}`,
         tard: `Tu l’as fait accélérer de plus en plus fort. ${vrai}`,
-        haut: `Voici où ta courbe s’éloigne le plus de la vraie. ${ici}`,
-        bas: `Voici où ta courbe s’éloigne le plus de la vraie. ${ici}`,
+        forme: `Tu as vu l’essentiel : sa vitesse monte, puis ne change presque plus. L’écart est au départ. ${ici}`,
+        haut: `Ta courbe s’éloigne de la vraie. ${ici}`,
+        bas: `Ta courbe s’éloigne de la vraie. ${ici}`,
       }[r.f];
     }
     const AVANT = ["avant les 40 mètres", "entre 40 et 80 mètres", "dans les 20 derniers mètres"];
@@ -189,7 +190,7 @@ export function monterPilote(root) {
       },
       {
         cle: "taux-calc", beat: 1, scene: "der", set: Z("carre", { cb: 1, pt: 1, sec: 1, h: 1 }), d: 1, seq: [{ p: { h: 0.01 }, d: 2200, w: 400 }, { p: { lect: 1 }, d: 500 }], sujet: "calculer un nombre dérivé",
-        text: [`Pour ${fx_} = ${x_}², en 3, le deuxième point se rapproche, et la pente va vers ${T.CAR.fp}. Un calcul le confirme, sans figure.`],
+        text: [`Pour ${fx_} = ${x_}², en 3, le deuxième point se rapproche, et la pente va vers ${T.CAR.fp}. Un calcul le confirme.`],
         deriv: [
           { tex: `\\dfrac{f(3+h)-f(3)}{h}=\\dfrac{(3+h)^2-${T.CAR.fa}}{h}=\\dfrac{${T.CAR.fp}h+h^2}{h}`, alt: "(f(3+h) − f(3))/h = ((3+h)² − 9)/h = (6h + h²)/h", r: "On développe : 9 + 6h + h², et 9 s’en va." },
           { tex: `=${T.CAR.fp}+h\\ \\longrightarrow\\ ${T.CAR.fp}`, alt: "= 6 + h, qui tend vers 6", r: `On simplifie par h, puis h tend vers 0 : on retrouve la pente ${T.CAR.fp} de la figure.` },
@@ -553,7 +554,7 @@ export function monterPilote(root) {
         text: ["L’énigme, enfin : à quel instant va-t-il le plus vite ? Voici le haut de sa courbe de vitesse, étiré.", { t: "Fais glisser la tangente jusqu’à ce qu’elle soit horizontale.", fort: true }],
       },
       {
-        cle: "berlin-calc", beat: 7, scene: "vit", set: { main: 0, loi: 1, pres: 1, tg: 1, tt: 6.7, max: 0, fin: 0 }, sujet: "prouver un maximum",
+        cle: "berlin-calc", beat: 7, scene: "vit", set: { main: 0, loi: 1, pres: 1, tg: 0, tt: 6.7, max: 1, fin: 0 }, sujet: "prouver un maximum",
         text: [`Ta main a trouvé environ 6,7 s. Le calcul part de la courbe ajustée sur les chronos : <i>v</i>(${t_}) = ${fr(T.MOD.a, 1)} − ${fr(T.MOD.b)}${t_} − ${T.MOD.c}/(${t_} + ${fr(T.MOD.e, 1)}), dès qu’il a quitté les blocs.`],
         deriv: [
           { tex: `v'(t)=\\dfrac{${T.MOD.c}}{(t+${T.TN(T.MOD.e, 1)})^2}-${T.TN(T.MOD.b)}`, alt: `v′(t) = ${T.MOD.c}/(t + 1,5)² − 0,46`, r: "La dérivée de 1/u est −u′/u²." },
@@ -567,7 +568,6 @@ export function monterPilote(root) {
             [`${ent(T.COUR.tm + 1)} s`, false, `${T.COUR.tm + 1}, c’est la valeur de ${t_} + 1. Il reste à retirer 1.`, "Tu as trouvé t + 1. Que vaut t ?"],
             [`${ent(T.COUR.q - 1)} s`, false, `Tu as écrit ${t_} + 1 = ${T.COUR.q}. Mais c’est (${t_} + 1)², le carré, qui vaut ${T.COUR.q}.`, `Quel nombre positif a pour carré ${T.COUR.q} ?`],
           ]),
-          reveal: [{ p: { tg: 0, max: 1 }, d: 800 }],
         },
       },
       {
@@ -817,7 +817,7 @@ export function monterPilote(root) {
           };
           geste = tenir(b, {
             RM, bref: 1500,
-            debut() { prendre(sc, [k]); sc.render(); },
+            debut() { fb.textContent = der = ""; prendre(sc, [k]); sc.render(); }, // la note d'avant ne vaut plus : la figure avance,
             image(dt) { S.t[st.cle] = Math.min(G.vers, val() + (G.vit * dt) / 1000); Object.assign(sc.p, garder()); sc.render(); return !fini(); },
             fin() { sync(true); ctx.memoriser(); },
             lache() { sync(); if (b.disabled) { ctx.voir(fb); suivant(); } },
@@ -836,10 +836,10 @@ export function monterPilote(root) {
           z.style.pointerEvents = "all";
           const Tr = traceur({
             zone: z, depart: 0, vers: (e) => versTrace(ctx.svgPt(e)),
-            surTrace(v, c) { ctx.stop(); Object.assign(sc.p, st.pre); sc.vals = v; ef.hidden = ef.disabled = c < 0.05; if (c < 0.97) S.trace = null; sc.render(); },
+            surTrace(v, c) { ctx.stop(); fb.textContent = ""; Object.assign(sc.p, st.pre); sc.vals = v; ef.hidden = ef.disabled = c < 0.05; if (c < 0.97) S.trace = null; sc.render(); },
             surFin(v, c) {
               const der = v.reduce((a, x, i) => (x != null ? i : a), 0), deb = v.findIndex((x, i) => i > 0 && x != null);
-              if (deb > v.length * 0.12) { fb.textContent = "Pars du cercle rouge, en bas à gauche. Ou choisis une forme :"; ctx.majNav(); return; }
+              if (deb > v.length * 0.12 || der < 2) { Tr.effacer(); poserTrace(null); sc.vals = Tr.vals; sc.render(); ef.hidden = ef.disabled = true; ranger(); fb.textContent = "Pars du cercle rouge, en bas à gauche. Ou choisis une forme :"; ctx.majNav(); return; }
               if (c > 0.55 && der >= v.length * 0.8) {
                 for (let i = 1; i < deb; i++) v[i] = (v[deb] * i) / deb;
                 for (let i = 0, d = 0; i < v.length; i++) { if (v[i] == null) v[i] = d; d = v[i]; }
@@ -867,7 +867,7 @@ export function monterPilote(root) {
           const poser = (t, dit) => { S.tb = Math.round(ctx.clamp(t, PRES.t0, PRES.t1) * 10) / 10; prendre(sc, []); sc.p.tt = st.base.tt = st.pre.tt = S.tb; sc.render(); r.value = S.tb; $("#ob").textContent = fr(S.tb, 1); if (dit) dire(); };
           // tout près du sommet, le doigt n'a pas à viser au dixième
           const lacher = () => { if (Math.abs((S.tb ?? 5) - BUT) <= 0.25) { S.tbOk = true; poser(BUT); } dire(); bt.hidden = bt.disabled = S.tbOk; ctx.memoriser(); ctx.majNav(); };
-          st.base.tt = st.pre.tt = S.tb ?? 5; r.value = S.tb ?? 5; $("#ob").textContent = fr(S.tb ?? 5, 1); bt.hidden = bt.disabled = S.tbOk; dire();
+          st.base.tt = st.pre.tt = S.tb ?? 5; r.value = S.tb ?? 5; $("#ob").textContent = fr(S.tb ?? 5, 1); bt.hidden = bt.disabled = S.tbOk; if (S.tb != null) dire();
           if (S.tb != null) { sc.p.tt = S.tb; sc.render(); }
           r.addEventListener("input", () => poser(+r.value, true)); r.addEventListener("change", lacher);
           let montre = false; // le bouton reste actif pendant qu'il montre : le foyer du clavier ne se perd pas
@@ -879,8 +879,8 @@ export function monterPilote(root) {
           });
           z.style.pointerEvents = "all";
           const vers = (e) => PRES.t0 + versTrace(ctx.svgPt(e)).u * (PRES.t1 - PRES.t0);
-          const bd = (e) => { if (e.button || r.disabled) return; e.preventDefault(); bas = true; try { z.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ } poser(vers(e)); };
-          const mv = (e) => { if (bas) { e.preventDefault(); poser(vers(e)); } }, up = () => { if (bas) { bas = false; lacher(); } };
+          const bd = (e) => { if (e.button || r.disabled) return; e.preventDefault(); bas = true; try { z.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ } poser(vers(e), true); };
+          const mv = (e) => { if (bas) { e.preventDefault(); poser(vers(e), true); } }, up = () => { if (bas) { bas = false; lacher(); } };
           const EV = [["pointerdown", bd], ["pointermove", mv], ["pointerup", up], ["pointercancel", up]];
           EV.forEach(([n, f]) => z.addEventListener(n, f));
           geste = { stop() { arret = true; EV.forEach(([n, f]) => z.removeEventListener(n, f)); z.style.pointerEvents = ""; } };

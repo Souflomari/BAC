@@ -105,6 +105,8 @@ export function formeTrace(v) {
   if (D.every((t) => Math.abs(ec(t)) < 1.3)) return { f: "juste" };
   if (haut - fin > 2.5 && fin < vit(TF) - 1.3) return fin < 3 ? { f: "arret", t: TF, a: fin, b: vit(TF) } : { f: "freine", t: TF, a: fin, b: vit(TF) };
   if (a(0.5) > 7) return { f: "lance", t: 0.5, a: a(0.5), b: vit(0.5) };
+  // l'essentiel est vu (ça monte, puis ça ne change presque plus) : l'écart est au départ, et c'est lui qu'on cite
+  if (D.filter((t) => t >= 3).every((t) => Math.abs(ec(t)) < 1.5)) { const h = pire(1), b = pire(-1), q = h.a - h.b > b.b - b.a ? h : b; if (q.t < 3) return { f: "forme", ...q }; }
   // la corde du départ à l'arrivée : une droite s'en écarte peu partout
   const corde = (t) => a(t) - (V[0] + ((fin - V[0]) * t) / TF);
   if (fin > 6 && D.every((t) => Math.abs(corde(t)) < 1.2)) return { f: "droite" };

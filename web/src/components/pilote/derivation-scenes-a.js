@@ -67,7 +67,7 @@ export function scenesA(ctx, O) {
     lue: {
       titre: "Une courbe et une tangente", sous: `la droite touche la courbe en *x* = ${LUE.a}`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.lue)],
-      pts: [{ x: LUE.a, y: LUE.fa, lab: `(${LUE.a} ; ${ent(LUE.fa)})` }, { x: LUE.x1, y: LUE.y1, lab: `(${LUE.x1} ; ${ent(LUE.y1)})`, cote: "g" }],
+      pts: [{ x: LUE.a, y: LUE.fa, lab: `(${LUE.a} ; ${ent(LUE.fa)})` }, { x: LUE.x1, y: LUE.y1, lab: `(${LUE.x1} ; ${ent(LUE.y1)})` }],
       tans: [{ x0: LUE.a, y0: LUE.fa, m: LUE.m, dom: [2.7, 6.4], lab: "" }],
     },
     tang: {
@@ -173,7 +173,7 @@ export function scenesA(ctx, O) {
       titre: "Quand *f*″ s’annule", sous: "*k*(*x*) = *x*^{4} au point 0", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.x4)],
       pts: [{ x: 0, y: 0, lab: "(0 ; 0)" }],
-      tans: [{ x0: 0, y0: 0, m: 0, dom: [-1.1, 1.1], lab: "au-dessus des deux côtés", dy: 34 }],
+      tans: [{ x0: 0, y0: 0, m: 0, dom: [-1.1, 1.1], lab: "au-dessus des deux côtés", dy: 46 }],
     },
     boite: {
       titre: "Un carton plus grand", sous: `un carton de ${BOITE2.L} cm`, xl: "*x* (cm)", yl: "*V* (cm³)",
