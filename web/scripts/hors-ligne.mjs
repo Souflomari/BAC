@@ -294,7 +294,7 @@ const SCENARIOS = {
     const cites = cite(g);
     verifier(g.fichiers.every((u) => cites.has(u)), `${g.fichiers.filter((u) => !cites.has(u)).length} fichier(s) de l'ancienne construction jamais effacés`);
     verifier(g.copies === g.fiches.length, `${g.copies} copies pour ${g.fiches.length} fiches`);
-    dire(`deux constructions : ${noms(a).size} fichiers remplacés, aucun mélange cherché en sept endroits`);
+    dire(`deux constructions : ${[...noms(a)].filter((u) => !noms(b).has(u)).length} fichiers remplacés sur ${noms(a).size}, aucun mélange cherché en sept endroits`);
   },
 
   /** Une mise en ligne reçue à moitié (un fichier manque) ne détruit pas la copie d'avant. */
