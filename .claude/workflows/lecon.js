@@ -1,7 +1,7 @@
 export const meta = {
   name: 'lecon',
   description: "Chaîne d'une leçon pilote : écrire depuis un plan approuvé, mesurer, relire dans le navigateur, corriger, vérifier",
-  whenToUse: "Pour produire ou reprendre UNE leçon /pilote/<nom> à partir d'un plan approuvé et commité (docs/refonte/specs/). args : { nom, titre, spec, base, port, tmp, rapport, depart? }. Une leçon par exécution ; plusieurs exécutions en parallèle pour plusieurs leçons.",
+  whenToUse: "Pour produire ou reprendre UNE leçon /pilote/<nom> à partir d'un plan approuvé et commité (docs/refonte/specs/). args : { nom, titre, spec, base, port, tmp, rapport, depart?, complement? }. Une leçon par exécution ; plusieurs exécutions en parallèle pour plusieurs leçons.",
   phases: [
     { title: 'Écrire', detail: 'un seul auteur, dans sa copie de travail' },
     { title: 'Mesurer', detail: 'contrôles, paquet de captures' },
@@ -13,8 +13,10 @@ export const meta = {
 // args : nom ('rlc-libre'), titre, spec (chemin du plan), base (commit de la branche de travail qui contient le plan),
 // port (entier, quatre ports consécutifs libres), tmp (dossier temporaire absolu de cette leçon),
 // rapport (nom du fichier de rapport sans extension, ex. '24-relecture-rlc-libre'),
+// complement (facultatif : ce que le plan ne dit pas, par exemple le format vitrine ; donné à l'auteur, aux relecteurs et aux correcteurs),
 // depart (facultatif : commit d'une première version déjà écrite ailleurs, par exemple par Antigravity ; l'écriture est sautée).
 const A = args
+const PLUS = A.complement ? `\nEn plus du plan : ${A.complement}` : ''
 const COPIE = (commit) => `Tu es dans ta propre copie de travail. Avant tout : \`git checkout --detach ${commit}\` (si le commit est introuvable : \`git fetch origin\` puis recommence) ; vérifie que web/node_modules existe, sinon \`ln -s /home/user/BAC/web/node_modules web/node_modules\` sans le commiter. Ne touche jamais à /home/user/BAC, ne pousse jamais.`
 const POINTS = { type: 'array', items: { type: 'object', properties: { cle: { type: 'string' }, defaut: { type: 'string' }, preuve: { type: 'string' }, correction: { type: 'string' } }, required: ['cle', 'defaut', 'correction'] } }
 const RELECTURE = { type: 'object', properties: { bloquants: POINTS, aCorriger: POINTS, aDiscuter: POINTS, nonVerifie: { type: 'string' } }, required: ['bloquants', 'aCorriger', 'nonVerifie'] }
@@ -27,7 +29,7 @@ if (!version) {
   version = await agent(
     `Écris la leçon « ${A.titre} » (/pilote/${A.nom}) à partir du plan approuvé ${A.spec}. ${COPIE(A.base)} Crée ta branche : \`git checkout -b lecon/${A.nom}\`. Sers ton build sur le port ${A.port}.
 Charge le skill lecon-pilote et suis-le ; les fichiers et les champs d'une étape sont dans docs/refonte/08-kit-de-lecon.md. Le plan fait foi pour l'ordre, le périmètre et les conceptions erronées : imite ses trois étapes rédigées, et respecte pour chaque question son tableau « avant / après » (rien de la colonne « avant » ne donne la réponse ; ce qui la donne n'apparaît qu'à la révélation). Déclare la leçon dans toutes les listes partagées (kit, §1), inscris-la à 0 dans web/scripts/pilotes-fuites.plafonds.json, écris ses gabarits d'exercices et sa fiche du catalogue d'apprentissage.
-Tu n'as pas fini tant que tous les contrôles du skill ne passent pas après ta dernière modification et que tu n'as pas regardé une capture avant réponse de chaque question, à 1280 et à 390 px. Commite au fil de l'eau sur ta branche, au moins à la fin de chaque partie de la leçon : un travail non commité se perd si tu es arrêté. Rends le hash du dernier commit, ta branche, ce qui est fait, le résultat exact des contrôles et ce que tu n'as pas vérifié.`,
+Tu n'as pas fini tant que tous les contrôles du skill ne passent pas après ta dernière modification et que tu n'as pas regardé une capture avant réponse de chaque question, à 1280 et à 390 px. Commite au fil de l'eau sur ta branche, au moins à la fin de chaque partie de la leçon : un travail non commité se perd si tu es arrêté. Rends le hash du dernier commit, ta branche, ce qui est fait, le résultat exact des contrôles et ce que tu n'as pas vérifié.${PLUS}`,
     { label: `écrire ${A.nom}`, phase: 'Écrire', agentType: 'visual-author', isolation: 'worktree', schema: LIVRE })
   if (!version) return { nom: A.nom, etat: "l'écriture a échoué" }
 }
@@ -62,10 +64,10 @@ const [ecran, science, exos] = await parallel([
   () => agent(
     `Relis la leçon /pilote/${A.nom} au commit ${version.commit}, première relecture. ${COPIE(version.commit)} Tes scripts et captures : ${A.tmp}/relecture. Ton serveur, si tu en as besoin (mauvaises réponses, second essai, curseurs, ce que le paquet ne montre pas) : port ${A.port + 2}, arrêté par son numéro de processus.
 ${pistes}
-Pars du paquet de captures : regarde la capture « avant » de chaque question et la bande de chaque animation. La science et les exercices sont relus par deux autres lecteurs : ton affaire est ce que l'élève voit. Suis le skill relecture-navigateur pour l'ordre des recherches et la forme du rapport. ${interdit}`,
+Pars du paquet de captures : regarde la capture « avant » de chaque question et la bande de chaque animation. La science et les exercices sont relus par deux autres lecteurs : ton affaire est ce que l'élève voit. Suis le skill relecture-navigateur pour l'ordre des recherches et la forme du rapport. ${interdit}${PLUS}`,
     { label: `relire ${A.nom} (écran)`, phase: 'Relire', agentType: 'relecteur-navigateur', isolation: 'worktree', schema: RELECTURE }),
   () => agent(
-    `Relis la science et les calculs de la leçon /pilote/${A.nom} au commit ${version.commit}. ${COPIE(version.commit)} Ne construis pas le site. ${interdit}`,
+    `Relis la science et les calculs de la leçon /pilote/${A.nom} au commit ${version.commit}. ${COPIE(version.commit)} Ne construis pas le site. ${interdit}${PLUS}`,
     { label: `relire ${A.nom} (science)`, phase: 'Relire', agentType: 'relecteur-science', isolation: 'worktree', schema: RELECTURE }),
   () => agent(
     `Relis les exercices de la leçon /pilote/${A.nom} au commit ${version.commit} (web/src/components/pilote/exercices/${A.nom}.js). ${COPIE(version.commit)} Ne construis pas le site. ${interdit}`,
@@ -90,7 +92,7 @@ while (tours < 2 && (aFaire.bloquants.length > 0 || aFaire.aCorriger.length > 0)
     `Corrige la leçon /pilote/${A.nom} d'après la relecture ci-dessous (tour ${tours}). ${COPIE(commit)} Reprends la branche : \`git checkout -B lecon/${A.nom}\`. Ton port : ${A.port + 3}.
 ${tours === 1 ? `Enregistre d'abord le rapport tel quel, mis en forme, dans docs/revue-externe/rapports/${A.rapport}.md (trois listes, puis ce qui n'a pas été vérifié).` : `Ajoute au rapport docs/revue-externe/rapports/${A.rapport}.md une section « Vérification, tour ${tours - 1} » avec ces points.`}
 Tous les points « bloquants » et « aCorriger » ; « aDiscuter » seulement si c'est une réponse lisible avant sa question. Commite au fil de l'eau par-dessus ${commit} (un travail non commité se perd si tu es arrêté). Rends le hash du dernier commit, ce qui est corrigé, ce qui ne l'est pas et pourquoi, le résultat exact des contrôles, ce que tu n'as pas vérifié.
-RELECTURE : ${JSON.stringify(aFaire)}`,
+RELECTURE : ${JSON.stringify(aFaire)}${PLUS}`,
     { label: `corriger ${A.nom} (${tours})`, phase: 'Corriger', agentType: 'correcteur-lecon', isolation: 'worktree', schema: LIVRE })
   if (!corrige) { log(`${A.nom} : la correction du tour ${tours} a échoué`); break }
   const verifie = await agent(
