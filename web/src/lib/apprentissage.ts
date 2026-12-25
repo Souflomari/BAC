@@ -173,7 +173,7 @@ export const PARAMS = {
 } as const;
 
 const JOUR_MS = 86_400_000;
-const jourDe = (ms: number) => Math.floor((ms + PARAMS.decalageMinutes * 60_000) / JOUR_MS);
+export const jourDe = (ms: number) => Math.floor((ms + PARAMS.decalageMinutes * 60_000) / JOUR_MS);
 
 /** Préfixes des référentiels par filière (docs/referentiel/). */
 export const PREFIXES_FILIERE: Record<string, string[]> = {
@@ -245,7 +245,8 @@ export function lireJournal(brut: unknown, maintenant: Date): Lecture {
       if (question && juste === null) return void ignores++;
       const signature = estTexte(o.sig) ? o.sig : estTexte(o.signature) ? o.signature : null;
       evenements.push({ type: "lecon_reponse", ms, seance, lecon, cle: o.cle, question, option: o.option, essai, juste, signature, rang });
-    } else if (o.type === "exo_reponse") {
+    } else if (o.type === "exo_reponse" || o.type === "revision_reponse") {
+      // la révision du jour pose une question d'un gabarit : pour le modèle, c'est une réponse d'exercice comme une autre
       if (!estTexte(o.gabarit) || !estEntier(o.question) || typeof o.juste !== "boolean") return void ignores++;
       const essai = estEntier(o.essai) && o.essai >= 1 ? o.essai : 1;
       evenements.push({
@@ -253,7 +254,7 @@ export function lireJournal(brut: unknown, maintenant: Date): Lecture {
         question: o.question, qtype: estTexte(o.qtype) ? o.qtype : "qcm", essai, juste: o.juste,
         erreur: estTexte(o.erreur) ? o.erreur : null, indice: o.indice_vu === true, rang,
       });
-    } else if (o.type === "exo_correction") {
+    } else if (o.type === "exo_correction" || o.type === "revision_correction") {
       if (!estTexte(o.gabarit)) return void ignores++;
       evenements.push({ type: "exo_correction", ms, seance, lecon, gabarit: o.gabarit, graine: estEntier(o.graine) ? o.graine : -1, rang });
     } else if (o.type === "lecon_etape" || o.type === "lecon_fin" || o.type === "exo_indice" || o.type === "exo_tirage") {
