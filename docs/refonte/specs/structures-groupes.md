@@ -1,6 +1,6 @@
 # Structures algébriques 1 : lois et groupes (`structures-groupes`, maths, SM-A et SM-B)
 
-> **Statut : plan révisé le 25 décembre 2026** après deux critiques (pédagogie, fidélité au bac) et une seconde lecture des
+> **Statut : leçon écrite le 25 décembre 2026, d'après le plan révisé le même jour** après deux critiques (pédagogie, fidélité au bac) et une seconde lecture des
 > scans ; ce qui a changé est au §9. Leçon 1 sur 2 des structures ; la suite est [`structures-corps.md`](structures-corps.md).
 > Les textes de l'écran vivent dans le moteur ; ce plan fixe l'ordre, les questions, les réponses et les leurres.
 > Étiquettes : [V] vérifié ; [S] source secondaire ; [DÉDUIT] notre lecture.
@@ -55,10 +55,11 @@
 
 | Scène | Copiée de | Sert à |
 |---|---|---|
-| `savoir` | `savoir` (`complexes-4-scenes-a.js`) | `sav-test`, `sav-rappel`, `matrices` |
 | `matelas` | `plan` (`complexes-4-scenes-b.js`) : une figure, des étiquettes, une transformation | l'énigme, `composer` |
-| `tables` | `grille` et `trois` (`denombrement-scenes-a.js`) | `remplir`, `enigme`, `horloge` à `bonne-table` |
-| `copie` | `bac` (`transformations-non-totales-scenes-d.js`) : une copie qui s'écrit ligne à ligne | toutes les preuves |
+| `tables` | `grille` et `trois` (`denombrement-scenes-a.js`) | `remplir`, `enigme`, `deux-tables`, `bonne-table` |
+| `cadran` | le cercle et son rayon de `plan` | `horloge` |
+| `axes` | les graduations et les points de `plan` | `renommer`, `image-symetrique` |
+| `copie` | `bac` (`transformations-non-totales-scenes-d.js`) : une copie qui s'écrit ligne à ligne | toutes les preuves, `matrices`, « Ce qu'il faut savoir » |
 | `quiz`, `end` | `complexes-4-scenes-c.js` | bilan |
 
 **La copie est la figure des preuves** : une ligne, sa raison dessous ; la ligne que l'élève choisit s'écrit après sa réponse. **La figure-clé** : la table du matelas, puis l'horloge à côté, puis {1, i, −1, −i} ; les cases se colorient deux par deux.
@@ -85,9 +86,9 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | | **3. Une loi, ses propriétés** | | | | |
 | 9 | `stable` | Q | x * y − 3 = (x − 3)(y − 3) : pourquoi jamais nul ? | x ≠ 3 et y ≠ 3 | x ≠ 0 et y ≠ 0 ; x ≠ y |
 | 10 | `moyenne` | Q | La moyenne est… | commutative, pas associative | l'inverse (C2) ; les deux (C2) |
-| 11 | `quelconque` | Q | (1 * 2) * 5 = 1 * (2 * 5) : que manque-t-il à cette preuve ? | trois lettres x, y, z | un exemple avec des négatifs (C3) ; l'égalité (2 * 1) * 5 = 2 * (1 * 5) (C3) |
+| 11 | `quelconque` | Q | (1 * 2) * 5 = 1 * (2 * 5) : que manque-t-il à cette preuve ? | le même calcul avec x, y, z | avec des négatifs (C3) ; avec 2, 1 et 5 (C3) |
 | 12 | `neutre` | S | e tel que x * e = e * x = x | 4 | 1 et 0 (C4) ; 3 |
-| 13 | `deux-cotes` | Q | x ⊥ y = x + 2y ; « x ⊥ 0 = x, donc 0 est neutre » : que faut-il encore vérifier ? | 0 ⊥ x = x | 0 ⊥ 0 = 0 ; x ⊥ 1 = x |
+| 13 | `deux-cotes` | Q | x ⊥ y = x + 2y ; « x ⊥ 0 = x, donc 0 est neutre » : que faut-il encore vérifier ? | 0 ⊥ x = x, pour tous les x | 0 ⊥ 0 = 0 ; x ⊥ 1 ≠ x |
 | 14 | `symetrique` | S | y tel que 5 * y = 4 | 7/2 | 1/5 (C4) ; 4 (C5) ; −5 |
 | | **4. Le groupe** | | | | |
 | 15 | `groupe` | Q | (ℝ, ×) n'est pas un groupe : pourquoi ? | 0 n'a pas de symétrique | −1 n'a pas de symétrique (C5) ; pas de neutre (C5) |
@@ -97,7 +98,7 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 18 | `sous-groupe` | Q | {1, 2, 4, 8, …} dans (ℝ*₊, ×) : que manque-t-il ? | des symétriques | un neutre ; la stabilité (C1) |
 | 19 | `pourquoi` | Q | On sait que x * y′ ∈ H pour tous x, y de H. Quel choix donne le neutre ? | y = x | y = x′ ; x = e |
 | 20 | `critere` | Q | K = {2ⁿ} : la ligne décisive ? | x × 1/y = 2ⁿ⁻ᵐ, n − m ∈ ℤ | x × y = 2ⁿ⁺ᵐ, n + m ∈ ℤ ; n − m ∈ ℕ |
-| 21 | `heritage` | Q | D'où vient l'associativité dans K ? | de ℝ*₊, qui contient K | du critère ; de la commutativité (C2) |
+| 21 | `heritage` | Q | D'où vient l'associativité dans K ? | de ℝ*₊, qui contient K | de la stabilité de K ; de la commutativité (C2) |
 | 22 | `rappel` | Q, « Vérifie » | x * y = x + y + 5 : le neutre ? | −5 | 0 (C4) ; 5 |
 | | **6. La même table, déguisée** | | | | |
 | 23 | `horloge` | S | Cadran à quatre heures : il est 3 h, avance de 2 h | 1 | 5 |
@@ -105,10 +106,10 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 25 | `bonne-table` | Q | {1, i, −1, −i} : 1 h devient i. Que devient 2 h ? | −1 | 2i (C8) ; −i |
 | 26 | `renommer` | Q | Quel nom X donner à x pour que * devienne × ? | X = x − 3 | x + 3 ; 3x |
 | 27 | `homomorphisme` | Q | φ(X) = X + 3 : que vaut φ(X) * φ(Y) ? | (X + 3 − 3)(Y + 3 − 3) + 3 | (X + 3)(Y + 3) (C8) ; (X + 3)(Y + 3) + 3 |
-| 28 | `image` | Q | φ(ℝ*) = ℝ − {3} : un sens est fait. L'autre ? | y ≠ 3 : y = φ(y − 3), et y − 3 ≠ 0 | y = φ(y + 3) ; φ(X) ≠ 3 (le même sens) |
-| 29 | `image-symetrique` | S | φ(4) = 7 : le symétrique de 7 pour * ? | 13/4 | 1/7 (C9) ; 1/4 (C9) |
+| 28 | `image` | Q | φ(ℝ*) = ℝ − {3} : un sens est fait. L'autre ? | y ≠ 3 : y = φ(y − 3), et y − 3 ≠ 0 | y = φ(y + 3) ; « si φ(X) = 3, alors X = 0 » (le même sens) |
+| 29 | `image-symetrique` | S | 1 = φ(−2) : le symétrique de 1 pour * ? | 5/2 | 1 (C9) ; −1/2 (C9) |
 | 30 | `transport` | Q | φ : homomorphisme du groupe (A, ⊥) vers (B, T). Que peut-on affirmer ? | φ(A) est un groupe pour T | B est un groupe (C7) ; φ est bijective (C7) |
-| 31 | `conclure` | Q | La phrase finale sur ℝ − {3} : quel fait manque ? | (ℝ*, ×) est un groupe commutatif | φ est une bijection (C7) ; la loi * est commutative |
+| 31 | `conclure` | Q | La phrase finale sur ℝ − {3} : quel fait manque ? | (ℝ*, ×) est un groupe commutatif | φ est une bijection (C7) ; la loi * est interne |
 | 32 | `isomorphisme` | Q | Lequel est un isomorphisme ? | ln x, de (ℝ*₊, ×) vers (ℝ, +) | ln x, de (ℝ*₊, +) vers (ℝ, ×) (C8) ; ln \|x\|, de (ℝ*, ×) vers (ℝ, +) |
 | | **7. Au bac** (2024 rattrapage, ex. 4) | | | | |
 | 33 | `bac-commut` | S | 2i * 1 | 32 | 2 (C6) ; 10 |
@@ -118,16 +119,16 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 37 | `bac-symetrique` | Q | y′ = 1/y ; x′ ? | −x/y⁶ | −x/y⁵ ; −x/y⁴ |
 | 38 | `bac-autre-cote` | Q | On a z * z′ = i. Que reste-t-il à écrire ? | z′ * z = i, par le calcul | … car * est commutative (C6) ; … car * est associative (C6) |
 | 39 | `bac-contre-exemple` | Q | Quel couple montre que E n'est pas commutatif ? | 1 + i et 2i | 1 et 2i (C1) ; i et 2i |
-| 40 | `bac-sous-groupe` | Q | yi * (i/y′) = (y/y′)i : que faut-il encore ? | y/y′ ≠ 0 | y/y′ > 0 ; y/y′ = 1 |
+| 40 | `bac-sous-groupe` | Q | yi * (i/t) = (y/t)i : que faut-il encore ? | y/t ≠ 0 | y/t > 0 ; y/t ≠ 1 |
 | 41 | `bac-transport` | Q | Quels deux faits avant « donc (G, *) est un groupe commutatif » ? | φ homomorphisme, et φ(ℝ) = G | φ homomorphisme, et φ(ℝ) ⊂ G (C7) ; G stable, et i ∈ G (C1) |
 | | **8. À toi** (2020 normale, ex. 2) | | | | |
 | 42 | `matrices` | S | Un produit de deux matrices : la case en haut à droite | 5 | 6 ; 3 |
-| 43 | `seul-stable` | Q | La forme est bonne. Que faut-il encore ? | yy′ ≠ 0, car y ≠ 0 et y′ ≠ 0 | x′ + xy′ ≠ 0 ; yy′ ∈ ℝ |
+| 43 | `seul-stable` | Q | La forme est bonne. Que faut-il encore ? | yy′ ≠ 0 | x′ + xy′ ≠ 0 ; yy′ ≠ 1 |
 | 44 | `seul-phi` | Q | M(x) × M(y), en haut à droite | (y − 1) + (x − 1)y | (x − 1)(y − 1) ; (y − 1) + (x − 1) |
 | 45 | `seul-neutre` | S | Les quatre cases du neutre de F | 1, 0, 0, 1 | M(0) (C4) ; quatre fois 1 |
 | 46 | `bac-redige` | R | 2024 normale, ex. 4, 5-a) et 5-b), 1 point | | |
 | | **9. Bilan** | | | | |
-| 47 | `q1` | Q | Une copie : « {2ⁿ, n ∈ ℕ} est stable et contient 1, donc c'est un sous-groupe. » | 1/2 n'est pas dans la partie | 0 n'est pas… ; × n'y est pas associative |
+| 47 | `q1` | Q | Une copie : « ℕ est stable pour + et contient 0, donc ℕ est un sous-groupe de (ℤ, +). » | le symétrique de 1 n'est pas dans ℕ | + n'y est pas associative ; le neutre n'y est pas |
 | 48 | `fin` | | | | |
 
 **Saisies** : 12, 14, 23, 29, 33, 42, 45. Une erreur connue est nommée, une autre renvoie au premier geste ; « Voir le calcul » reste offert.
@@ -209,3 +210,11 @@ La note accepte la voie du critère, ((a − c)/d, b/d). Le partage est le nôtr
 - **Sept saisies**, une rédaction sur papier, des options de même forme.
 - **« Anneau »** n'est plus employé : l'énoncé de 2020 le cite, la copie dit « le produit de matrices est associatif ».
 - **Laissés de côté** : une question « e dépend de x » (`deux-cotes` traite déjà la définition) ; la preuve complète d'une bijection et la négation de l'associativité par deux symétriques (2023 rattrapage, 3-c)), renvoyées aux exercices de la banque ; le sous-groupe additif de matrices, au gabarit G5 et dans la leçon 2 ; un seul quiz de fin au lieu de trois, car deux des trois erreurs ont déjà leur question au bac.
+
+## 10. Ce que la construction a changé
+
+- `image-symetrique` part de 1 = φ(−2) : avec 4 et 7, le neutre 4 de la loi * se confondait avec l'antécédent.
+- `q1` parle de ℕ dans (ℤ, +) : {2ⁿ, n ∈ ℕ} avait déjà servi à `sous-groupe`.
+- `bac-sous-groupe` écrit t au lieu de y′ ; ses leurres, et ceux de `seul-stable`, sont de la même forme que la réponse.
+- `matrices` et les rappels se lisent sur la scène `copie` ; `savoir` n'a pas été reprise.
+- Le catalogue d'apprentissage découpe C1 à C9 en dix-huit erreurs (préfixe `sg.`), pour distinguer par exemple « stable suffit » et « on ne sort jamais ».
