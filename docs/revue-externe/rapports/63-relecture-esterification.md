@@ -540,3 +540,26 @@ Non vérifié :
 - Le rendu dans la page réelle et à la largeur d'un téléphone. Une seule figure de l'exercice 9 (graine 1007) a été regardée, hors du site.
 - L'adéquation au programme SVT : second degré des exercices 5 et 6, dosage de l'exercice 8.
 - La plausibilité des formes de question face aux sujets du bac cités dans le plan.
+
+## Vérification, tour 1
+
+Relecture du commit 0271c52 : 1 bloquant, 3 à corriger, 4 à discuter.
+
+### Bloquant
+
+- Exercice 6, eau ajoutée (nouveau) : la réponse attendue et la correction donnaient x0 + aj − y, soit la quantité
+  d'eau. La quantité d'ester est x0 − y ; les deux pièges doivent suivre ce cas.
+
+### À corriger
+
+- plus-vite-plus-loin (nouveau) : « sans la changer » désigne l'attente ; le pluriel « Quels gestes » et la seule
+  option à deux gestes désignent la réponse.
+- Exercice 2 (à moitié) : « la formule du éthanoate de méthyle » dans l'énoncé.
+- exces-calcul (nouveau) : la suite répète la rétroaction de la bonne réponse.
+
+### À discuter (non repris : aucune réponse lisible avant sa question)
+
+- catalyseur-pari : étiquette rouge placée sous la courbe en tirets.
+- retour : « en deux jours », alors que le modèle passe 0,90 mol vers 2,2 jours.
+- curseur : « Rendement : 90 % » affiché quand le bouton attend plus de 90 %.
+- Exercice 9 : mélange chauffé non dit, t½ non défini.

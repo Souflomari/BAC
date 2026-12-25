@@ -367,7 +367,7 @@ const STEPS = [
     [`${fr(X_EXCES, 2)} mol seulement`, true, 'Oui : il n’y a que 1,00 mol d’acide, l’avancement ne peut pas aller au-delà.'],
     [`${fr(X_EXCES_2, 2)} mol seulement`, false, `Avec ${fr(X_EXCES_2, 2)} mol, l’acide tomberait sous zéro : c’est impossible.`, 'Calcule ce qui resterait d’acide avec chaque valeur.'],
     [`${fr(X_EXCES, 2)} mol comme ${fr(X_EXCES_2, 2)} mol`, false, 'Une solution de l’équation n’a de sens que si toutes les quantités restent positives.', 'Toute racine de l’équation donne-t-elle des quantités positives ?']]),
-    apres: { html: `<p class="small">Il n’y a que ${n1} mol d’acide : on ne peut pas faire plus de ${n1} mol d’ester. Le palier passe à ${fr(X_EXCES, 2)} mol : c’est le même état que celui qu’on atteint après avoir ajouté l’alcool à l’équilibre.</p>` } } },
+    apres: { html: `<p class="small">Le palier passe à ${fr(X_EXCES, 2)} mol : c’est le même état que celui qu’on atteint après avoir ajouté l’alcool à l’équilibre.</p>` } } },
 { cle: 'rendement', beat: 5, scene: 'carte', set: ct('rdt'), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'le rendement sur le réactif limitant',
   text: ['Le [[rendement]] <i>r</i> est la quantité d’ester obtenue, divisée par celle qu’on aurait si la réaction était totale.', `Ici : ${n1} mol d’acide, ${fr(B_EXCES, 2)} mol d’alcool, ${fr(X_EXCES, 2)} mol d’ester. Calcule <i>r</i>.`] },
 { cle: 'curseur', beat: 5, scene: 'courbe', set: EST({ exc: 1, xv: 1, bx: 1, pal: 0, t: 0, tit: 'De plus en plus d’alcool', sub: `pour ${n1} mol d’acide` }), ctl: 'alcool', needLabel: 'Dépasse 90 %',
@@ -386,11 +386,11 @@ const STEPS = [
     ['baisse, puisqu’on retire un produit', 'Pari noté. Regarde la nouvelle courbe.']]),
     apres: { html: '<p class="small">Sans eau, <i>Q</i><sub>r</sub> reste sous <i>K</i> : l’estérification continue. L’hydrolyse n’a plus rien pour défaire l’ester.</p>' } } },
 { cle: 'plus-vite-plus-loin', beat: 5, scene: 'leviers', set: { rang: 0 }, sujet: 'vitesse ou quantité finale',
-  text: [`Le parfumeur veut garder la même quantité finale, ${ne} mol, mais l’avoir plus tôt.`, 'Quels gestes raccourcissent l’attente sans la changer ?'],
+  text: [`Le parfumeur veut garder la même quantité finale, ${ne} mol, mais l’avoir plus tôt.`, 'Pour raccourcir l’attente sans changer la quantité finale, il va…'],
   verifie: { reveal: [{ p: { rang: 1 }, d: 1600 }], ...VF([
     ['chauffer et ajouter de l’acide sulfurique', true, 'Oui : ces deux gestes raccourcissent l’attente sans toucher au palier.'],
-    ['doubler la quantité d’alcool au départ', false, 'Ce geste change le palier ; on cherche ceux qui le gardent.', 'Cherche les gestes qui ont gardé le même palier.'],
-    ['retirer l’eau à mesure qu’elle se forme', false, 'Ce geste change le palier ; on cherche ceux qui le gardent.', 'Sur sa courbe, la quantité d’ester finissait-elle au même niveau ?']]),
+    ['doubler l’alcool et retirer l’eau', false, 'Ces deux gestes changent le palier ; on cherche ceux qui le gardent.', 'Cherche les gestes qui ont gardé le même palier.'],
+    ['chauffer et retirer l’eau à mesure', false, 'Retirer l’eau change le palier ; on cherche des gestes qui le gardent.', 'Sur sa courbe, la quantité d’ester finissait-elle au même niveau ?']]),
     apres: { html: '<p><b>Deux gestes font arriver plus tôt au même palier : chauffer, ajouter un catalyseur.</b></p><p class="small">Deux autres font aller plus loin : un réactif en excès, l’eau enlevée. Voilà la réponse à l’énigme.</p>' } } },
 
 /* ===== 6. au bac ===== */

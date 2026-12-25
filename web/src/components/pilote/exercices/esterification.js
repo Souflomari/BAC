@@ -115,7 +115,7 @@ export const EXERCICES = [
         };
       }
       return {
-        enonce: `On cherche la formule du <b>${e.nom}</b>.`,
+        enonce: `Un ester s’appelle <b>${e.nom}</b>. On cherche sa formule.`,
         questions: [{ type: "qcm", q: "Laquelle est la bonne ?", options: opt(h, { t: e.f }, [
           { t: inv.f, fb: "Les deux chaînes sont échangées : le mot en -oate désigne le côté du CO.", erreur: "les deux parties du nom échangées" },
           { t: ester(i + 1, j).f, fb: "Le carbone du CO fait déjà partie de la chaîne de l’acide : ne l’ajoute pas une seconde fois.", erreur: "le carbone du CO oublié" }]) }],
@@ -232,14 +232,19 @@ export const EXERCICES = [
       // réactif ajouté : on repart des quantités de départ ; produit ajouté : y est l'avancement de l'hydrolyse, 3y² + (2x0 + aj + 8 reste)y − x0·aj = 0
       const b = 2 * x0 + aj + 8 * reste;
       const y = (-b + Math.sqrt(b * b + 12 * x0 * aj)) / 6;
-      const x1 = direct ? xEq(n0 + aj, n0) : x0 + aj - y;
+      // l’eau versée n’ajoute pas d’ester : juste après, il y en a toujours x0
+      const eau = quoi === "d’eau";
+      const ester0 = eau ? x0 : x0 + aj;
+      const x1 = direct ? xEq(n0 + aj, n0) : ester0 - y;
       const r1 = (100 * x1) / n0;
       const limitant = quoi === "d’acide" ? "l’alcool" : "l’acide";
       const derniere = direct
         ? { type: "nombre", q: "Calcule le nouveau rendement de la transformation, en %.", reponse: r1, tol: T2, unite: "%", pieges: pieges(r1, T2, [
             { v: (100 * x1) / (n0 + aj), fb: `Tu as divisé par la quantité du réactif ajouté, qui est maintenant en excès. Le limitant est ${limitant}.`, erreur: "rendement sur le réactif en excès" },
             { v: (100 * x0) / n0, fb: "Le rendement d’avant ne reste pas : la réaction a avancé.", erreur: "quotient de réaction confondu avec K" }]) }
-        : { type: "nombre", q: "Quelle quantité d’ester y a-t-il au nouvel équilibre, en mol ?", reponse: x1, tol: T2, unite: "mol", pieges: pieges(x1, T2, [
+        : { type: "nombre", q: "Quelle quantité d’ester y a-t-il au nouvel équilibre, en mol ?", reponse: x1, tol: T2, unite: "mol", pieges: pieges(x1, T2, eau ? [
+            { v: x0, fb: "C’est la quantité juste après l’ajout : l’eau versée n’apporte pas d’ester, mais le système évolue ensuite.", erreur: "quotient de réaction confondu avec K" },
+            { v: x0 + y, fb: "Le système évolue dans le sens inverse : de l’ester disparaît, il ne s’en forme pas.", erreur: "sens contraire" }] : [
             { v: x0 + aj, fb: "C’est la quantité juste après l’ajout : le système évolue ensuite.", erreur: "quotient de réaction confondu avec K" },
             { v: x0, fb: "Le système ne revient pas à l’ancienne composition : seul le quotient revient à K.", erreur: "quantité restante mal comptée" }]) };
       const qTex = direct
@@ -251,7 +256,7 @@ export const EXERCICES = [
             { tex: `r=\\dfrac{x}{${tex(n0, 2)}}\\approx ${tex(r1, 1)}\\ \\%`, r: `Le réactif limitant est ${limitant}.` }]
         : [{ tex: `\\dfrac{(${tex(x0 + aj, 3)}-y)(${tex(x0, 3)}-y)}{(${tex(reste, 3)}+y)^2}=${tex(K, 1)}`, r: "y : la quantité d’ester hydrolysée après l’ajout." },
             { tex: `3y^2+${tex(b, 3)}\\,y-${tex(x0 * aj, 4)}=0\\Rightarrow y\\approx ${tex(y, 3)}`, r: "La racine positive." },
-            { tex: `n(\\text{ester})=${tex(x0 + aj, 3)}-y\\approx ${tex(x1, 3)}\\ \\text{mol}`, r: "L’ester restant." }];
+            { tex: `n(\\text{ester})=${tex(ester0, 3)}-y\\approx ${tex(x1, 3)}\\ \\text{mol}`, r: "L’ester restant." }];
       return {
         enonce: `Un mélange équimolaire d’acide et d’alcool (${fr(n0, 2)} mol de chaque) est à l’équilibre, avec K = ${fr(K, 1)}. On ajoute ${fr(aj, 2)} mol ${quoi}.`,
         questions: [
