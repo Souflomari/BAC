@@ -408,7 +408,7 @@ entries:
 
           **Le piège :** donner 19 % à chaque recombiné. 19 % est le total des **deux**.
       - id: "4"
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **Donnée 2 :** Pour étudier l'effet de certains facteurs sur la structure génétique d'une population de drosophiles, on propose l'expérience suivante :
 
@@ -433,7 +433,7 @@ entries:
 
           **Le piège :** expliquer déjà. Le mot « décrivez » demande ce qu'on **voit**. Le « pourquoi » vient à la question 5.
       - id: "5"
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **5.** En exploitant les données de l'expérience, **expliquez** la variation de la fréquence du phénotype « ailes vestigiales » au fil des générations chez cette population de drosophiles. **Déduisez** le facteur responsable de la variation des fréquences phénotypiques observée. **(1,25 pt)**
         corrige_officiel: |-
@@ -758,7 +758,7 @@ entries:
 
           **Le piège :** écrire GH//gh. Cette écriture est pour des gènes **liés**. Ici, sépare les deux paires : G//g H//h.
       - id: "4"
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           En avril 1962, dans un grenier (local utilisé pour le stockage des grains) aux états unis, des souris mutantes, au pelage jaune pâle, furent découvertes parmi une population de souris communes au pelage brun. Un scientifique s'intéressa à ce cas, et après avoir fermé le grenier sombre de façon à interdire l'accès aux chats de la ferme, il étudia l'évolution des deux phénotypes (jaune pâle et brun) parmi les souris.
 
@@ -793,7 +793,7 @@ entries:
 
           **L'oubli fréquent :** ne pas calculer les brunes. Sans ce nombre, tu ne peux pas comparer les deux phénotypes.
       - id: "5"
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **5.** En vous basant sur les données de ce tableau, **expliquez** l'évolution des effectifs des deux phénotypes et **déduisez** le facteur responsable de cette variation. **(1,25 pt)**
         corrige_officiel: |-
@@ -3625,7 +3625,7 @@ entries:
 
           **Autre piège :** répondre quatre fois 25 %. C'est le résultat des gènes **indépendants**.
       - id: "5"
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           - **Donnée 3 :** La mouche *Drosophila pseudoobscura* est une espèce très répandue en Amérique et s'y rencontre dans des régions de climats fort différents. Cette mouche présente deux phénotypes [ST] et [AR]. Afin d'expliquer la répartition géographique de ces deux phénotypes chez les populations de cette espèce, on présente les observations et les expériences suivantes :
             - Le tableau du document 2 donne la répartition des deux phénotypes [ST] et [AR] chez les populations de *Drosophila pseudoobscura*, dans la région de la Sierra Nevada, en fonction de l'altitude.
@@ -3657,7 +3657,7 @@ entries:
 
           **Le piège :** expliquer déjà par le froid. La question demande de **comparer**. Garde l'explication pour la question 6.
       - id: "6"
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           - L'observation des populations vivant à basse altitude montre que l'été est marqué par une prédominance du phénotype [ST], tandis que [AR] domine en hiver, ce qui a poussé les chercheurs à émettre une hypothèse sur l'existence d'une relation entre la variation des pourcentages de ces deux phénotypes et la variation de la température du milieu. Pour vérifier cette hypothèse on a réalisé les expériences suivantes :
             - On constitue expérimentalement deux populations de *drosophila pseudoobscura*, puis on suit l'évolution des proportions des phénotypes [ST] et [AR] pendant 23 générations selon les conditions expérimentales suivantes :

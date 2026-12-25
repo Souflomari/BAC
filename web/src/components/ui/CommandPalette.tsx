@@ -104,6 +104,7 @@ const MOTS_LECON: Record<string, string> = {
   climat: "effet de serre CO2 méthane réchauffement pergélisol ozone CFC pluies acides nucléaire radioactivité déchets énergies renouvelables",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
+  "evolution-populations": "sélection naturelle dérive génétique mutation migration goulot d’étranglement effet fondateur espèce interfécondité facteurs de variation",
   dechets: "ordures compostage compost méthanisation biogaz méthane incinération recyclage lixiviat décharge tri DBO5",
   denombrement: "probabilité probabilités urne boules tirage combinaison arrangement factorielle simultanément remise équiprobabilité événement contraire",
   conditionnelles: "probabilité conditionnelle probabilités sachant que arbre pondéré arbre des possibilités probabilités totales indépendance événements indépendants incompatibles Bayes Monty Hall faux positif",

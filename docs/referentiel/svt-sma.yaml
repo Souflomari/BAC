@@ -166,7 +166,7 @@ domaines:
           - { id: "2.2.3", page: 6, notions_app: [genetique-populations], libelle: "Calculer les fréquences des génotypes et des phénotypes à travers les générations au sein d'une population." }
           - { id: "2.2.4", page: 6, notions_app: [genetique-populations], libelle: "Montrer/mettre en évidence les modes d'action des facteurs de variation génétique de la population sur sa structure génétique à partir de l'exploitation de données ;" }
           - { id: "2.2.5", page: 6, notions_app: [genetique-populations], libelle: "Déduire l'effet des facteurs de variation génétique de la population sur la structure génétique de la population à partir de l'exploitation de données." }
-          - { id: "2.2.6", page: 6, notions_app: [], libelle: "Déterminer les critères distinctifs de l'espèce et donner sa définition." }
+          - { id: "2.2.6", page: 6, notions_app: [genetique-populations], libelle: "Déterminer les critères distinctifs de l'espèce et donner sa définition." }
 
 notes_de_lecture:
   - "NUMÉROTATION RECONSTITUÉE. Le document numérote les domaines (1, 2) et les sous-domaines (1.1 à 2.2), pas les capacités (tirets de la colonne « Objectif de base (notionnels / méthodologiques) », pp. 5-6). Le troisième chiffre est l'ordre d'apparition."

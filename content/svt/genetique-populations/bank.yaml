@@ -694,7 +694,7 @@ entries:
           **Le piège :** écrire « délétion », parce que la protéine est plus courte. L'ADN, lui, n'a rien perdu : il a toujours 30 nucléotides.
       - id: "2"
         points: 1.5
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           - **Donnée 2 :** Le léopard est un excellent coureur, mais sur de courtes distances. Vu la compétition importante entre les individus de la population pour la nourriture disponible dans le milieu, le léopard doit s'approcher au plus près de sa proie sans se faire repérer.
 
@@ -1101,7 +1101,7 @@ entries:
     questions:
       - id: 1-a
         points: 0.5
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **1.** En exploitant les données précédentes et celles du document 2 :
 
@@ -1124,7 +1124,7 @@ entries:
           **Le piège :** expliquer trop tôt. « Décrivez » veut dire : ce qui monte, ce qui baisse, de combien. Le pourquoi vient à la question b.
       - id: 1-b
         points: 1
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **b. Expliquez** l'évolution du pourcentage des femelles sans défense dans la population après la création du parc puis **déduisez** le facteur responsable de cette évolution. **(1pt)**
         corrige_officiel: |-
@@ -1152,7 +1152,7 @@ entries:
           **Le piège :** écrire que les éléphants « font pousser » des défenses parce qu'ils en ont besoin. Aucun individu ne change. C'est la **part** de chaque forme qui change, d'une génération à l'autre.
       - id: 2-a
         points: 0.5
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           - **Donnée 2 :** En Afrique du Sud, dans la région Addo ; entre 1919 et 1920 la chasse intensive a réduit la population d'éléphants à 11 individus dont la moitié sans défenses. La création d'un parc naturel en 1931 a permis la protection de cette population et l'augmentation du nombre d'éléphants à 400 individus en 2015. Le document 3 présente l'évolution du pourcentage des femelles sans défenses entre 1931 et 2015 dans le parc.
 
@@ -1173,7 +1173,7 @@ entries:
           **Le piège :** s'arrêter à « il a augmenté ». Une comparaison donne des nombres.
       - id: 2-b
         points: 0.75
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **b. Montrez** si la population d'éléphants du parc Addo et celles du parc au Sud Luangwa, ont subi l'action du même facteur de variation. **(0.75 pt)**
         corrige_officiel: |-
@@ -1240,7 +1240,7 @@ entries:
           **Le piège :** prendre q² pour les mâles. Un mâle ne peut pas avoir deux fois l'allèle d : il n'a qu'un X.
       - id: "4"
         points: 1.25
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **4.** En vous basant sur les données de l'exercice, **expliquez** l'évolution de la structure génétique de la population du parc Addo. **(1.25 pt)**
         corrige_officiel: |-
@@ -1342,7 +1342,7 @@ entries:
           **Le piège :** a et b sont à moitié vraies. Lis chaque suggestion jusqu'au dernier mot.
       - id: II-2
         points: 0.5
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **2- Dans le cas de dérive génétique, et au cours du temps, le pool génique de la population devient :**
 
@@ -1365,7 +1365,7 @@ entries:
           **Pour éliminer vite :** « plus petit » va avec « réduit », « plus grand » va avec « augmente ». Les suggestions c et d se contredisent. Il ne reste que a et b.
       - id: II-3
         points: 0.5
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **3- La migration unidirectionnelle selon le modèle insulaire conduit à :**
 
@@ -1393,7 +1393,7 @@ entries:
           **Le piège :** la suggestion c. Si la migration dure très longtemps, l'île finit par ressembler au continent. Mais l'effet que le modèle décrit d'abord, c'est le **changement** de la population de l'île. C'est la réponse du corrigé.
       - id: II-4
         points: 0.5
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **4- L'effet fondateur est un phénomène de :**
 
@@ -1455,7 +1455,7 @@ entries:
           **À comparer :** avec une dominance, A//A et A//a ont le même phénotype [A]. La fréquence de [A] est alors p² + 2pq. Elle n'est celle d'aucun génotype seul.
       - id: III-c
         points: 0.5
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **c.** Au cours de la variation génétique de la population, la mutation n'a aucune relation avec la sélection naturelle.
         corrige_officiel: |-
@@ -2279,7 +2279,7 @@ entries:
           **Le piège :** s'arrêter à p² = 0,6561. On demande des **effectifs** : multiplie par 5000.
       - id: "4"
         points: 0.5
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **4.** En vous basant sur les résultats de cette étude, **déterminez** la relation entre le génotype des individus et le taux d'infection par le paludisme. **(0.5 pt)**
         corrige_officiel: |-
@@ -2300,7 +2300,7 @@ entries:
           **Le piège :** comparer les **nombres d'enfants** (3200, 1700, 100). Ils disent combien d'enfants ont ce génotype, pas combien sont infectés. Prends le **taux**.
       - id: "5"
         points: 1.5
-        revoir: svt/genetique-populations
+        revoir: pilote/evolution-populations
         stem: |-
           **5.** En vous basant sur les données précédentes, **montrez** l'effet de la mutation et de la sélection naturelle exercé par la drépanocytose et le paludisme sur la structure génétique des populations de l'Afrique. **(1.5 pt)**
         corrige_officiel: |-

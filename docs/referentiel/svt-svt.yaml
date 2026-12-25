@@ -277,7 +277,7 @@ domaines:
           - { page: 14, libelle: "Les critères caractérisant l'espèce." }
           - { page: 14, libelle: "Définition de l'espèce." }
         capacites:
-          - { id: "4.3.1", page: 14, notions_app: [], libelle: "Déterminer les critères distinctifs de l'espèce et donner sa définition." }
+          - { id: "4.3.1", page: 14, notions_app: [genetique-populations], libelle: "Déterminer les critères distinctifs de l'espèce et donner sa définition." }
 
   - id: "5"
     nom: "Immunologie."
