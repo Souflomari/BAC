@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-54 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+55 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -16,9 +16,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
   la branche continuent à mettre cet aperçu à jour. La fusion vers `main` reste sa décision.
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
-  - maths, 19 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
+  - maths, 20 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
-    denombrement et conditionnelles (toutes filières, les deux premières des quatre leçons de probabilités),
+    denombrement, conditionnelles et variable-aleatoire (toutes filières, trois des quatre leçons de probabilités),
     plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
   - physique-chimie, 20 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique,
@@ -32,7 +32,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  26 leçons : 2 en écriture, 11 avec un plan prêt, et 13 avec un plan écrit mais **pas encore relu**. Dans la liste : **chute verticale avec frottement** et
+  25 leçons : 1 en écriture, 11 avec un plan prêt, et 13 avec un plan écrit mais **pas encore relu**. Dans la liste : **chute verticale avec frottement** et
   **satellites, Kepler** (plans prêts, [chute](refonte/specs/chute-verticale.md) et [satellites](refonte/specs/satellites.md) ; oubliées jusqu'ici, alors que 10 des 22 sujets de physique-chimie du site les demandent),
   [piles](refonte/specs/piles.md), [électrolyse](refonte/specs/electrolyse.md), [estérification](refonte/specs/esterification.md) et
   [contrôle de l'évolution](refonte/specs/controle-evolution.md) (plans prêts), puis, plans écrits le 24 décembre et à relire avant d'écrire :
@@ -73,8 +73,8 @@ dit quand une leçon est finie.
    **Probabilités et géométrie dans l'espace** (maths, encore à l'ancien format sur le site) : six plans prêts, partis de
    [ce que le bac demande](refonte/specs/demande-probabilites-espace.md). L'ordre d'écriture :
    [`denombrement`](refonte/specs/denombrement.md) (écrite), [plans et sphères](refonte/specs/geometrie-plans-spheres.md) (écrite),
-   [probabilités conditionnelles](refonte/specs/probabilites-conditionnelles.md) (écrite : `conditionnelles`), puis
-   [variable aléatoire](refonte/specs/variable-aleatoire.md), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md) (écrite),
+   [probabilités conditionnelles](refonte/specs/probabilites-conditionnelles.md) (écrite : `conditionnelles`),
+   [variable aléatoire](refonte/specs/variable-aleatoire.md) (écrite), [produit vectoriel](refonte/specs/geometrie-produit-vectoriel.md) (écrite), puis
    [compléments SM](refonte/specs/probabilites-sm.md). Les leçons de 40 étapes ne sont pas coupées en deux (décidé le
    24 décembre : des leçons en ligne en ont jusqu'à 53). Leurs sujets viennent du sas : un second lecteur ouvre chaque
    scan avant d'écrire. **Fin de la mécanique** : sept plans prêts, partis du

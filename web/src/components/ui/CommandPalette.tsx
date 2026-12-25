@@ -105,6 +105,7 @@ const MOTS_LECON: Record<string, string> = {
   dechets: "ordures compostage compost méthanisation biogaz méthane incinération recyclage lixiviat décharge tri DBO5",
   denombrement: "probabilité probabilités urne boules tirage combinaison arrangement factorielle simultanément remise équiprobabilité événement contraire",
   conditionnelles: "probabilité conditionnelle probabilités sachant que arbre pondéré arbre des possibilités probabilités totales indépendance événements indépendants incompatibles Bayes Monty Hall faux positif",
+  "variable-aleatoire": "variable aléatoire loi de probabilité espérance variance écart type moyenne loi binomiale paramètres n et p épreuve répétée Bernoulli jeu équitable gain planche de Galton probabilités",
 };
 
 /** L'intérieur des leçons (scripts/index-recherche.mjs) : l = leçon, p = parties, m = mots des fiches, [étape, texte]. */

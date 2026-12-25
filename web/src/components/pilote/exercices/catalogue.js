@@ -60,6 +60,7 @@ import { EXERCICES as energieRessort } from "./energie-ressort.js";
 import { EXERCICES as dechets } from "./dechets.js";
 import { EXERCICES as denombrement } from "./denombrement.js";
 import { EXERCICES as conditionnelles } from "./conditionnelles.js";
+import { EXERCICES as variableAleatoire } from "./variable-aleatoire.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -116,6 +117,7 @@ export const CATALOGUE = {
   dechets,
   denombrement,
   conditionnelles,
+  "variable-aleatoire": variableAleatoire,
 };
 
 export { SEANCES } from "./seances.js";

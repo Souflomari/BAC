@@ -62,6 +62,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   dechets: () => import("./dechets.js"),
   denombrement: () => import("./denombrement.js"),
   conditionnelles: () => import("./conditionnelles.js"),
+  "variable-aleatoire": () => import("./variable-aleatoire.js"),
 };
 
 /** Les gabarits générés de la leçon ; une liste vide pour un nom inconnu. */

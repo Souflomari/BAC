@@ -384,6 +384,7 @@ entries:
           - math: '\text{card}(C) = \underbrace{\binom{3}{3}}_{\text{rouges, numéro 2}} + \underbrace{\binom{3}{3}}_{\text{blanches, numéro 2}} = 1+1 = 2 \implies p(C) = \dfrac{2}{84} = \dfrac{1}{42}'
             note: "Seuls les rouges numéro 2 (3 boules) et les blanches numéro 2 (3 boules) permettent une même couleur ET un même nombre à la fois."
       - id: q2
+        revoir: pilote/variable-aleatoire
         numero: "2-a"
         stem: |-
           On répète l'expérience précédente trois fois avec remise dans l'urne des trois boules tirées après chaque tirage, et on considère la variable aléatoire $X$ qui est égale au nombre de fois de réalisation de l'événement $A$
@@ -397,6 +398,7 @@ entries:
           - math: 'X \sim \mathcal{B}\!\left(3,\ \dfrac16\right)'
             note: "Paramètres de la loi binomiale : n=3 répétitions, p=1/6 probabilité de succès à chaque répétition."
       - id: q3
+        revoir: pilote/variable-aleatoire
         numero: "2-b"
         stem: |-
           **(1 pt)** Montrer que $p(X = 1) = \dfrac{25}{72}$ et calculer $p(X = 2)$

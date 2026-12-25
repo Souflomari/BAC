@@ -61,6 +61,7 @@ import { ENERGIE_RESSORT } from "./energie-ressort";
 import { DECHETS } from "./dechets";
 import { DENOMBREMENT } from "./denombrement";
 import { CONDITIONNELLES } from "./conditionnelles";
+import { VARIABLE_ALEATOIRE } from "./variable-aleatoire";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -117,6 +118,7 @@ export const LECONS: CatalogueLecon[] = [
   ENERGIE_RESSORT,
   DENOMBREMENT,
   CONDITIONNELLES,
+  VARIABLE_ALEATOIRE,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

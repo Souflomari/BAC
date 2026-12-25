@@ -1,13 +1,13 @@
 # La variable aléatoire et la loi binomiale : plan v3 (`variable-aleatoire`, maths, toutes les filières)
 
-> **Statut : plan proposé le 24 décembre 2026, rien n'est construit.** Leçon 3 sur 4 des probabilités ; le découpage est dans
+> **Statut : plan relu et corrigé le 24 décembre 2026 (§10), leçon écrite d'après lui (§11).** Leçon 3 sur 4 des probabilités ; le découpage est dans
 > [`demande-probabilites-espace.md`](demande-probabilites-espace.md) (§5). Les textes d'écran sont des propositions à polir ;
 > les réponses et la position de chaque question sont arrêtées.
 > Étiquettes : [V] vérifié ; [S] source secondaire ; [À VÉRIFIER] non sourcé ; [DÉDUIT] notre lecture.
 > Sujets : `docs/sujets/maths/{denombrement,probabilites-conditionnelles}.md` (vérifiés) et le sas `_incoming/maths-probabilites-espace-2010-2025.md`
-> (second lecteur à passer). Leçon minée, non portée : `content/maths/probabilites-conditionnelles/` (R5b, R5c).
+> (second lecteur passé le 24 décembre 2026 pour les sujets cités). Leçon minée, non portée : `content/maths/probabilites-conditionnelles/` (R5b, R5c).
 
-**40 étapes**, « Vérifie » en 17ᵉ (42 %). Six gabarits.
+**41 étapes** (40 au plan, plus `ranger`), « Vérifie » en 18ᵉ (44 %). Sept gabarits : les six du §7, et la variante SM.
 
 ## 1. Portée
 
@@ -451,3 +451,93 @@ Deux critiques indépendantes, pédagogie et fidélité au bac ; chaque constat 
 - **Suivi** : 2023 N, question 3, promise par la leçon 2, est là (`seul-produit`) ; 2023 R, 1 c), une binomiale que le sujet ne nomme pas ; 2025 N, 2 a), le tableau ; `reconnaitre` part d'une formule qui donne un nombre faux ; un geste de l'élève dans `loi` ; `variance` en deux temps ; S̄ pour l'échec ; règle des valeurs de G1 corrigée ; « équitable » et « toute loterie » retirés ; `galton` marquée « pour aller plus loin ».
 - **Suivi en partie** : $V = np(1-p)$ reste dans un « Après », vérifiée sur un cas, et travaillée dans G4 : la variance d'une binomiale n'est dans aucun sujet lu.
 - **Non suivi** : une simulation à la partie 3. Ce serait une scène nouvelle ; l'idée est notée au §8.
+
+## 10. Corrections avant l'écriture (24 décembre 2026)
+
+Le plan relu d'un œil critique, tous ses calculs refaits (justes), les cinq sujets cités relus sur leur scan (conformes). **Ce paragraphe l'emporte sur le §4.**
+
+| Étape | Défaut du plan | Ce qui est écrit |
+|---|---|---|
+| `savoir` | 9/25 : seule option sur 25, donc écartée sans calcul | 3/10 ✓ ; 6/10 (part des rouges dans l'urne : une boule, pas deux) ; 3/20 (en haut sans ordre, en bas avec) |
+| `jeu` | trois retours identiques, et le pari n'était jamais tranché | options de même forme ; la réponse se montre à `longue` |
+| `nombre` | « 6/10 » donnait p(X=1), question de `loi` | « 1/10 », la probabilité de cette case |
+| `gain` | la bonne partageait un trait avec chaque leurre | (1/6, 5/6, −5) ✓ ; (1/6, 5/6, +5) ; (1/2, 1/2, +5) |
+| `esperance` | la seule ligne sans signe moins, la seule divisée par 2 | trois lignes de même forme : chances 1/6 et 5/6 ✓ ; 1/2 et 1/2 ; 1/6 et 1/6 |
+| `deux-jeux` | « même espérance » avant que le mot serve à comparer | « même moyenne », même forme pour les trois |
+| `variance` | 1,7² − 3,7 : négatif, écarté d'un coup d'œil | (3,7 − 1,7)², qui vaut 4 |
+| `chemin` | 1/3 + 2/3 + 2/3 dépasse 1 ; « 1/3 » seul de sa forme | 1/3 × 2/3 × 2/3 ✓ ; 1/3 × 1/3 × 1/3 ; 1/3 + 1/3 + 1/3 |
+| `chemins` | 8 × 4/27 dépasse 1 | 6 × 4/27 (les ordres de trois objets différents) |
+| `formule` | la bonne partageait une moitié avec chaque leurre | les trois ont C₄² ; seuls les échecs changent : (2/3)² ✓ ; rien ; (1/3)². C8 reste à `chemins`, `seul-x2`, `seul-trois` |
+| `bac-geste` | « 0 à 4 », seule option écrite autrement | « 0, 1, 2, 3 et 4 » |
+| `bac-copie` | une somme parmi deux produits | C₂² × C₈² ✓ ; C₂² × C₁₀² ; C₂² × C₅² (les rouges oubliées) |
+| `bac-zero` | C₅⁴ = 5, trop petit pour être cru | C₈² = 28 (deux boules au lieu de quatre) |
+| `seul-param` | la bonne, croisement exact des deux leurres | (3, 1/6) ✓ ; (9, 1/6) ; (9, 1/4) |
+| `seul-trois` | même défaut | quatre options, en croix |
+| `seul-arret` | une somme, qui dépasse 1 | 2/6 × 4/5 ✓ ; 2/6 × 4/6 ; C₂¹ × 2/6 × 4/6 |
+| `cartes` | les cartes répétaient les options | la scène montre les trois questions à poser, sans réponse |
+
+Exercices : le plan refusait un dénominateur final au-dessus de 1 000. La règle ne vaut que pour les lois ; une loi binomiale la dépasse vite (16 875), et la valeur décimale à 0,001 près est acceptée partout.
+
+La scène `loi` n'a pas de `sig` : aucune étape ne s'en sert.
+
+Changé en écrivant :
+
+| Étape | Au plan | Ce qui est écrit, et pourquoi |
+|---|---|---|
+| `ranger` | un geste dans `loi` | une étape à part, avant `loi` : le geste et le pari ne se disputent plus l'écran |
+| `valeurs`, et le même choix dans G1 et G7 | trois options ; la bonne partageait un trait avec chaque leurre | quatre, en croix (« 1, 2 et 3 » ajoutée) |
+| `chemins` | « 4/27 » | « 1 × 4/27 » : les trois options ont la même forme |
+| `seul-param` | (9, 1/4) | (9, 1/3) : 1/4 est p(B), que l'élève ne voit pas dans cette leçon |
+| `seul-x2` | 5/72 ✓, 5/216, 1/12 | des produits (3 × 1/36 × 5/6 ✓) : le sujet écrit p(X=1) = 25/72, et 72 désignait la réponse |
+| `seul-trois` | p³ seul | C₅³ p³ : les échecs oubliés, sans option plus courte que les autres |
+| `seul-loi` | 1/3, les trois valeurs crues égales | même valeur, retour sur « une première noire » : c'est le calcul 2/6 |
+| `seul-produit` | 1/4 | 1/18 = 1/6 × 2/6 : la boule reçue oubliée en haut |
+| `bac-esperance` | une troisième ligne d'une autre forme | 0 × 1/3 + 1 × 1/3 + 2 × 1/3 |
+| `bac-controle` | des phrases de longueurs différentes | trois options de même forme |
+
+## 11. Relectures de la leçon écrite (24 décembre 2026)
+
+Trois lecteurs neufs : la science, les exercices, le navigateur. Chaque constat a été revérifié avant d'être corrigé.
+
+### Corrigé
+
+| Où | Défaut | Correction |
+|---|---|---|
+| `somme` | le cadre vide de la colonne manquante avait la hauteur de la réponse, 4/10 | un « ? » |
+| `somme` | en arrivant, le numéro de la colonne cachée glissait de −1 à 2 : erreur, et colonne visible un instant | une liste, qui ne glisse pas |
+| `longue` | « environ 500 fois une autre face » écrivait le 500 de la réponse, −500 | l’élève calcule ce nombre |
+| `galton` | les parois passaient par le milieu des colonnes de billes | parois décalées d'une demi-case |
+| les cinq paris | la bonne option toujours en deuxième (un pari garde l'ordre de l'auteur) | places variées |
+| `variance`, autre explication | notes 0 et 2, moyenne 1 : les trois options donnaient 1 | notes 0 et 4 : 4, 6 et 36 |
+| `moyenne-bin` | « Contrôle » suivait deux formules et n'en contrôlait qu'une ; avec les deux, trop de nombres jamais montrés | la loi des trois lancers est affichée, et le contrôle porte sur E(X) seulement |
+| `gain` | une seule option portait « −5 » | quatrième option, (1/2, 1/2, −5) |
+| `moyenne-carres`, `centre` | options et formule plus larges qu'un écran de 360 px | le terme de la valeur 0 n'est pas écrit ; la formule tient sur deux lignes |
+| `centre` | « 1,7 » écrit sous la graduation 2 | à gauche de la pointe |
+| `seul-trois` | « B » désignait à la fois l'événement et les boules blanches | boules sans lettre |
+| `bac-geste`, `seul-produit` | coupes de la citation non signalées | « […] » |
+| `fin` | « non : un chemin après l'autre » faux pour 2017 R, où l'on compte ; deux étapes rangées sous un mauvais diagnostic | règle et diagnostics corrigés |
+| exercice 2 | lire p(X ≥ s) à l'envers donnait parfois la bonne valeur ; une valeur atteinte par deux erreurs | ces tirages sont rejetés |
+| exercice 5 | la question 4 donnait la réponse d'une autre ; une seule réponse juste par question n'était pas dit ; expériences sans numéro | cas remplacé, énoncé complété, expériences numérotées |
+| exercice 6, produit | la moyenne simple parfois égale à l'espérance | tirages rejetés |
+| exercices 4, 6 et 7 | libellés d'erreur qui contredisaient leur retour ; p donné sans dire d'où il vient | trois libellés neufs, une ligne ajoutée |
+| `loi`, `galton` | le verdict s'affichait 4 s avant la fin de l'expérience | `apresScene` : retour neutre, puis la conclusion |
+| `galton` | les billes passaient sur le sous-titre ; la conclusion ne disait pas quel nombre suit la loi ; les fractions restaient un instant au retour en arrière | départ plus bas ; X est nommé ; les fractions partent avec les billes |
+| `bac-copie` | les options portaient leur résultat : 2/15 × 210 = 28 suffisait pour choisir | options sans résultat |
+| `bac-esperance`, `longue`, formules courtes | options plus larges que l'écran à 360 px, « 2 000 » et « p(X=2) = 2/15 » coupés en fin de ligne | une fraction ; rien ne se coupe |
+| `chemin`, `seul-param` | une phrase dite deux fois ; « sans aide », alors que l'aide est là | phrases changées |
+| liens vers les leçons 1 et 2 | ils ressemblaient au texte | soulignés |
+| exercices 2, 5 et 7 | fractions qui se touchaient à 360 px ; « en route » pour des cartes prises ensemble ; une égalité coupée | fractions écrites 2/6 ; cartes prises une à une ; deux lignes |
+
+### Laissé, avec la raison
+
+- La variété des formes « arrêt » et « 2010 » est petite (5 et 6 énoncés) : les nombres qui gardent une loi simple sont rares.
+- `seul-produit` à 1280 × 800 : il faut faire défiler pour voir les options. L'énoncé du bac est cité, et le raccourcir enlèverait des données utiles.
+- `valeurs` : si l'élève a sauté l'étape puis revient avec « Retour », l'axe 0, 1, 2 s'efface en une demi-seconde. L'effacement est dans le noyau commun.
+- La planche a quatre rangées, celle de Galton davantage : la scène le dit.
+
+### Non vérifié
+
+- « Différents paramètres », dans le cadre officiel, lu comme E, V et σ : notre lecture, aucune source ne le précise.
+- La notation C avec les deux indices et « Card Ω » : mêmes réserves que la leçon 1.
+- Koenig et Bernoulli ne sont pas affichés : leurs dates n'ont pas été vérifiées.
+- Un vrai téléphone, un lecteur d'écran, le zoom du texte.

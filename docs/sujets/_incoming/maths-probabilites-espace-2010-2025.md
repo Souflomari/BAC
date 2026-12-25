@@ -1,10 +1,11 @@
 # Probabilités et géométrie dans l'espace : 18 exercices transcrits du scan (sas)
 
-> **Second lecteur passé le 24 décembre 2026, mot pour mot sur les images, pour une partie seulement.** Probabilités : SExp 2018 rattrapage
-> (ex. 3), SExp 2022 rattrapage (ex. 4), SExp 2025 normale (ex. 3), conformes sauf un point final ajouté dans 2018 et dans 2025, retiré ici.
-> Géométrie : 2018, 2022, 2023 et 2024 (rattrapages), notée sous leur titre.
+> **Second lecteur passé le 24 décembre 2026 pour trois exercices seulement**, mot pour mot sur les images : SExp 2018 rattrapage (ex. 3),
+> SExp 2022 rattrapage (ex. 4), SExp 2025 normale (ex. 3). Conformes, sauf un point final ajouté dans 2018 et dans 2025, retiré ici.
+> **Puis, le même jour, pour la leçon « La variable aléatoire » :** SExp 2017 rattrapage (ex. 2), SExp 2023 rattrapage (ex. 4), et de nouveau SExp 2025
+> normale (ex. 3, question 2), mot pour mot sur les images. Conformes ; une seule correction, l'en-tête du tableau de 2025.
 >
-> **Statut du reste du fichier : non vérifié par un second lecteur.** Transcrit le 24 décembre 2026 pour les six plans de
+> **Statut : non vérifié par un second lecteur, sauf ces cinq exercices et la géométrie de 2018, 2022, 2023 et 2024 (rattrapages), notée sous leur titre.** Transcrit le 24 décembre 2026 pour les six plans de
 > [`demande-probabilites-espace.md`](../../refonte/specs/demande-probabilites-espace.md). Chaque page a été lue deux fois par la même
 > séance, et chaque valeur imprimée a été recalculée par script (dénombrement complet des tirages, calcul formel pour la géométrie) : toutes
 > concordent. Ce n'est pas la vérification indépendante que demande le [`README.md`](README.md) ; elle reste à faire avant toute banque.
@@ -82,7 +83,7 @@
 
 ## SExp 2023, session de rattrapage (element/142250, upload 85161, p. 2 et 3)
 
-> Second lecteur, 24 décembre 2026 : la partie **géométrie** (exercice 2) comparée mot pour mot au scan (upload 85161, page 0002), barèmes compris : conforme. L'exercice de probabilités reste à relire.
+> Second lecteur, 24 décembre 2026 : la partie **géométrie** (exercice 2) comparée mot pour mot au scan (upload 85161, page 0002), barèmes compris : conforme. L'exercice de probabilités (exercice 4) aussi, le même jour : conforme.
 
 **Exercice 2 (3points) :** Dans l'espace rapporté à un repère orthonormé direct $(O,\vec i,\vec j,\vec k)$, on considère les points $A(2,1,2)$ ; $B(-2,0,5)$ ; $C(4,-5,7)$ et $\Omega(1,-1,0)$. On pose $\vec u=\overrightarrow{\Omega A}$. Soit $(S)$ la sphère de centre $\Omega$ et de rayon $R=3$
 - 1) a) (0,5) Montrer que $\overrightarrow{AB}\wedge\overrightarrow{AC}=13\vec u$ et déduire que les points A , B et C ne sont pas alignés.
@@ -148,7 +149,7 @@
 - b) (0,5) Montrer que $p(B)=\frac{7}{15}$
 - c) (0,5) Les évènements $A$ et $B$ sont – ils indépendants ? justifier.
 - 2) On répète l'expérience précédente trois fois successives. On considère la variable aléatoire $X$ indiquant le nombre de fois que l'on réalise l'événement $A$.
-- a) (0,75) Recopier et compléter le tableau ci-dessous, représentant la loi de probabilités de $X$ *(tableau : $x_i$ = 0, 1, 2, 3 ; $p(X=0)=\frac{27}{125}$ est donnée, trois cases vides)*
+- a) (0,75) Recopier et compléter le tableau ci-dessous, représentant la loi de probabilités de $X$ *(tableau : ligne « $X=x_i$ » : 0, 1, 2, 3 ; ligne « $p(X=x_i)$ » ; $p(X=0)=\frac{27}{125}$ est donnée, trois cases vides)*
 - b) (0,25) Calculer l'espérance $E(X)$ de la variable aléatoire $X$
 
 ## SM 2010, session de rattrapage (element/57921, p. 2 et 3)

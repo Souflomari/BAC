@@ -310,7 +310,7 @@ function finHTML() {
   return ty(`<p class="cd-res">${phrase}</p>${paris.length ? `<div class="pari-k">Tes paris</div><ul class="cd-paris">${paris.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`
     + `<p class="cd-res">Dans les exercices, les nombres changent à chaque fois.</p><a class="lien-exos" href="/pilote/conditionnelles/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary>${rate ? `<div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${rate}</ol></div>` : ""}`
-    + `<div class="next"><div class="pari-k">Avant, et après</div><p>Pour compter des tirages : <a href="/pilote/denombrement">Compter un tirage</a>. Ensuite : quand chaque tirage donne un nombre, ce nombre a une loi. Ce sera la variable aléatoire.</p></div></details>`);
+    + `<div class="next"><div class="pari-k">Avant, et après</div><p>Pour compter des tirages : <a href="/pilote/denombrement">Compter un tirage</a>. Ensuite : quand chaque tirage donne un nombre, ce nombre a une loi. C’est la leçon <a href="/pilote/variable-aleatoire">Un nombre au hasard</a>.</p></div></details>`);
 }
 
 /* ---------- contrôles par étape ---------- */
