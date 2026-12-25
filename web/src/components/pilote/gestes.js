@@ -77,7 +77,7 @@ export function tenir(btn, { debut, image, fin, lache, bref = 1200, RM }) {
 export function traceur({ zone, vers, n = 48, depart = null, surTrace, surFin }) {
   const vals = Array(n + 1).fill(null);
   if (depart != null) vals[0] = depart;
-  let bas = false, der = null;
+  let bas = false, der = null, neuve = false; // neuve : une courbe finie, et le doigt reposé au départ sans avoir encore bougé
   const mettre = (u, v) => {
     const i = Math.round(Math.max(0, Math.min(1, u)) * n), w = Math.max(0, Math.min(1, v));
     if (der == null || Math.abs(i - der.i) <= 1) { if (!(i === 0 && depart != null)) vals[i] = w; }
@@ -91,10 +91,15 @@ export function traceur({ zone, vers, n = 48, depart = null, surTrace, surFin })
   const couvert = () => vals.filter((v) => v != null).length / (n + 1);
   const b = (e) => { if (e.button) return; e.preventDefault(); bas = true; der = null; try { zone.setPointerCapture(e.pointerId); } catch { /* idem */ } const p = vers(e);
     // une courbe entière est là et l'on repart du début : c'est une nouvelle courbe, pas une retouche
-    if (p.u < 0.1 && couvert() > 0.9) { vals.fill(null); if (depart != null) vals[0] = depart; }
-    mettre(p.u, p.v); };
-  const m = (e) => { if (!bas) return; e.preventDefault(); for (const x of e.getCoalescedEvents ? e.getCoalescedEvents() : [e]) { const p = vers(x); mettre(p.u, p.v); } };
-  const f = () => { if (!bas) return; bas = false; der = null; surFin && surFin(vals, couvert()); };
+    // (mais seulement s'il avance : un simple toucher ne doit pas effacer ce que l'élève a dessiné)
+    neuve = p.u < 0.1 && couvert() > 0.9;
+    if (!neuve) mettre(p.u, p.v); };
+  const m = (e) => { if (!bas) return; e.preventDefault(); for (const x of e.getCoalescedEvents ? e.getCoalescedEvents() : [e]) {
+    const p = vers(x);
+    if (neuve) { if (p.u < 0.1) continue; neuve = false; vals.fill(null); if (depart != null) { vals[0] = depart; der = { i: 0, w: depart }; } }
+    mettre(p.u, p.v);
+  } };
+  const f = () => { if (!bas) return; bas = false; der = null; if (neuve) { neuve = false; return; } surFin && surFin(vals, couvert()); };
   zone.addEventListener("pointerdown", b);
   zone.addEventListener("pointermove", m);
   zone.addEventListener("pointerup", f);

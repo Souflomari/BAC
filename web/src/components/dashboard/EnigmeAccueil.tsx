@@ -3,17 +3,20 @@
 /**
  * EnigmeAccueil — la première chose qu'un nouvel élève voit : une énigme, à jouer tout de suite.
  *
- * Composant isolé : la séance principale en remplacera l'intérieur par une scène jouée au pouce. Son contrat avec
- * l'accueil : un seul `h1`, une seule action `[data-primary-action]`, vers /pilote/radioactivite.
+ * D'abord un choix, puis un geste : tenir le bouton fait passer les années, et les atomes de carbone 14 du crâne
+ * s'éteignent un à un. C'est le geste de la leçon, goûté avant d'y entrer. Le temps s'arrête quand il en reste trois :
+ * la question « et si le crâne est plus vieux ? » reste ouverte.
  *
- * Elle marche AVANT JavaScript : trois boutons radio et `enigme.css` font tout le jeu. JavaScript n'ajoute qu'une chose,
- * amener la réponse à l'écran quand elle tombe sous le pli.
+ * Son contrat avec l'accueil : un seul `h1`, une seule action `[data-primary-action]`, vers /pilote/radioactivite.
+ *
+ * Le choix marche AVANT JavaScript (trois boutons radio et `enigme.css`). Le geste vient avec JavaScript, chargé au
+ * premier choix ; sans lui, le lien vers la leçon suffit.
  *
  * Ce que l'image et les retours ne disent pas : la réponse. La leçon demande elle-même jusqu'où remonte le carbone 14,
  * puis par quoi le site a été daté (Richter et al., Nature 546, 2017) : aucun chiffre, aucune méthode ici.
  */
 import "./enigme.css";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@/components/ui/Lien";
 import { frenchTypography as fr } from "@/lib/frenchTypography";
 
@@ -35,15 +38,25 @@ const CHOIX = [
   },
 ];
 
-/** Les points de carbone 14 dans le crâne : ceux qui restent (r) et ceux qui s'éteignent. */
-const POINTS: [number, number, boolean][] = [
-  [-22, -30, false], [-8, -38, true], [8, -30, false], [22, -34, false], [-30, -14, true], [-14, -20, false],
-  [2, -18, false], [18, -20, true], [31, -12, false], [-29, 12, false], [0, 2, true], [29, 14, false], [-15, 28, false], [14, 29, true],
+/** Les atomes de carbone 14 dans le crâne, dans l'ordre où ils partent (tiré au hasard une fois pour toutes). */
+const POINTS: [number, number][] = [
+  [-22, -30], [30, 13], [8, -30], [-14, -20], [18, -41], [-29, 12], [2, -18], [-33, -21], [23, -30], [-15, 28], [0, 1], [31, -13],
+  [-2, -40], [13, 28], [-24, -9], [16, -19], [-3, 28], [-31, -1], [9, -9], [-11, -41], [-9, -9], [28, -22], [22, 21], [-22, 21],
 ];
+const NP = POINTS.length;
+/** Carbone 14 : la moitié part en 5 730 ans. La date où il ne reste que `n` atomes, en moyenne. */
+const date = (n: number) => (5730 / Math.LN2) * Math.log(NP / n);
+const DEPARTS = POINTS.map((_, i) => date(NP - i - 0.5));
+const RESTE_FIN = 3;
+const FIN = Math.round(date(RESTE_FIN) / 100) * 100;
+const VITESSE = 4200; // années par seconde
+const reste = (t: number) => DEPARTS.filter((d) => d > t).length;
+const ans = (t: number) => String(Math.round(t / 100) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+
 /** Les pierres autour du crâne. */
 const PIERRES = ["M52 236 l16 -11 19 5 5 13 -15 10 -21 -4 Z", "M262 214 l13 -12 20 3 7 14 -13 11 -23 -3 Z", "M96 262 l11 -9 17 4 3 10 -14 7 -15 -4 Z", "M230 256 l15 -8 14 6 -1 11 -17 5 -12 -6 Z"];
 
-function Scene() {
+function Scene({ t }: { t: number }) {
   return (
     <svg viewBox="0 30 360 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" className="text-primary">
       {/* la coupe : la surface, puis des couches de plus en plus profondes */}
@@ -69,8 +82,8 @@ function Scene() {
         <path d="M-28 0 C-20 -6 -9 -4 -7 1 C-6 8 -11 14 -18 14 C-26 13 -30 7 -28 0 Z M28 0 C20 -6 9 -4 7 1 C6 8 11 14 18 14 C26 13 30 7 28 0 Z M0 10 C4 14 6 20 5 23 L0 21 L-5 23 C-6 20 -4 14 0 10 Z" fill="currentColor" />
         <path d="M-18 33 V39 M-11 34.500 V41 M-4 35 V41.500 M4 35 V41.500 M11 34.500 V41 M18 33 V39 M10 -48 L6 -38 L12 -31 L8 -23" fill="none" stroke="currentColor" strokeWidth={1.300} strokeLinecap="round" strokeLinejoin="round" />
         <g data-vue="carbone" className="fill-current text-signal">
-          {POINTS.map(([x, y, reste], i) => (
-            <circle key={i} cx={x} cy={y} r={2.6} stroke="currentColor" strokeWidth={0.9} className={reste ? undefined : "enigme-part"} style={reste ? undefined : { animationDelay: `${200 + i * 170}ms` }} />
+          {POINTS.map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r={2.9} stroke="currentColor" strokeWidth={0.9} className={DEPARTS[i] > t ? "enigme-atome" : "enigme-atome parti"} />
           ))}
         </g>
       </g>
@@ -79,6 +92,10 @@ function Scene() {
         <path d="M222 178 L262 156" stroke="currentColor" strokeWidth={2} />
         <rect x={262} y={130} width={74} height={34} className="fill-surface-base" stroke="currentColor" strokeWidth={2} />
         <text x={299} y={153} textAnchor="middle" fontSize={17} fontWeight={700} className="fill-current font-ui">{"âge\u202f?"}</text>
+      </g>
+      <g data-vue="temps" className="fill-current text-signal font-ui" fontWeight={700}>
+        <text x={344} y={150} textAnchor="end" fontSize={21}>{`${ans(t)}\u00a0ans`}</text>
+        <text x={344} y={172} textAnchor="end" fontSize={15} fontWeight={600}>{`il en reste ${reste(t)}`}</text>
       </g>
       <g data-vue="couches" className="fill-current text-signal font-ui" fontSize={15} fontWeight={600}>
         <path d="M30 84 V262 M23 252 L30 263 L37 252" fill="none" stroke="currentColor" strokeWidth={2.4} />
@@ -93,13 +110,35 @@ function Scene() {
 }
 
 export function EnigmeAccueil() {
-  const retours = useRef<HTMLDivElement>(null);
+  const retours = useRef<HTMLDivElement>(null), bouton = useRef<HTMLButtonElement>(null);
+  const [choisi, setChoisi] = useState(false), [t, setT] = useState(0), [pret, setPret] = useState(false);
+  const temps = useRef(0);
   const montrer = () => {
+    setChoisi(true);
     const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    requestAnimationFrame(() => retours.current?.scrollIntoView({ block: "nearest", behavior: doux ? "smooth" : "auto" }));
+    requestAnimationFrame(() => requestAnimationFrame(() => retours.current?.scrollIntoView({ block: "nearest", behavior: doux ? "smooth" : "auto" })));
   };
+  useEffect(() => {
+    if (!choisi || !bouton.current) return;
+    const b = bouton.current;
+    let geste: { stop(): void } | null = null, parti = false;
+    import("@/components/pilote/gestes").then(({ tenir }) => {
+      if (parti) return;
+      geste = tenir(b, {
+        RM: window.matchMedia("(prefers-reduced-motion: reduce)"),
+        bref: 1300,
+        debut() {},
+        image(ms: number) { temps.current = Math.min(FIN, temps.current + (VITESSE * ms) / 1000); setT(temps.current); return temps.current < FIN; },
+        fin() {},
+        lache() { if (temps.current >= FIN) b.disabled = true; },
+      });
+      setPret(true);
+    }).catch(() => { /* sans réseau, le lien vers la leçon reste là */ });
+    return () => { parti = true; geste?.stop(); };
+  }, [choisi]);
+  const fini = t >= FIN;
   return (
-    <section aria-labelledby="enigme-question" data-enigme="" className="enigme-cadre">
+    <section aria-labelledby="enigme-question" data-enigme="" data-temps={t > 0 ? "" : undefined} className="enigme-cadre">
       <div className="enigme">
         <div className="enigme-texte px-gutter pb-4 pt-5 bp-expanded:px-0 bp-expanded:pb-6 bp-expanded:pt-0">
           <p className="mb-1 text-body-sm font-semibold text-signal">Bac sciences{"\u202f"}: une question du programme</p>
@@ -133,6 +172,18 @@ export function EnigmeAccueil() {
             ))}
           </div>
           <div className="enigme-suite pt-4">
+            {choisi && (
+              <div className="mb-5" hidden={!pret}>
+                <p className="max-w-lead text-body text-primary" aria-live="polite">
+                  {fini
+                    ? fr(`${ans(FIN)} ans, et il en reste ${RESTE_FIN} sur ${NP}. Et si le crâne est plus vieux ?`)
+                    : fr("Essaie celle du carbone 14 : tiens le bouton, et regarde ses atomes dans le crâne.")}
+                </p>
+                <button ref={bouton} type="button" data-tenir="" className="enigme-tenir focus-ring mt-3 min-h-touch border bg-surface-raised px-5 text-body font-semibold text-primary">
+                  {fini ? "C’est fait" : fr("Tiens : le temps passe")}
+                </button>
+              </div>
+            )}
             <Link href="/pilote/radioactivite" data-primary-action="" className="btn-primary w-full focus-ring bp-medium:w-auto">
               Trouver l’horloge <span aria-hidden="true">→</span>
             </Link>
@@ -140,7 +191,7 @@ export function EnigmeAccueil() {
           </div>
         </div>
         <div className="enigme-scene h-[244px] border-b border-subtle bg-surface-base bp-expanded:aspect-[36/25] bp-expanded:h-auto bp-expanded:self-start bp-expanded:border">
-          <Scene />
+          <Scene t={t} />
         </div>
       </div>
     </section>

@@ -189,22 +189,6 @@ scene("trace", {
   },
 });
 
-/* ---------- le vieux et le neuf ---------- */
-scene("duel", {
-  p: { rv: 0 },
-  build(g) {
-    titre(g, "Lequel partira le premier ?", "deux atomes de carbone 14");
-    this.r = E("g", {}, g);
-    [[320, "il a déjà tenu", "20 000 ans"], [680, "il vient", "de se former"]].forEach(([x, a, b]) => {
-      E("circle", { cx: x, cy: 290, r: 96, class: "cell k-ink", "stroke-width": 3 }, g);
-      O.noyau(g, x, 290, 70, 6, 8, 15);
-      fx(g, x, 440, a, "t-lab s-ink", "middle"); fx(g, x, 474, b, "t-cle s-ink", "middle");
-      fx(this.r, x, 540, "1 chance sur 2 de partir", "t-cle s-a", "middle"); fx(this.r, x, 572, `dans les ${ent(T14)} ans à venir`, "t-lab s-a", "middle");
-    });
-  },
-  render() { show(this.r, this.p.rv); },
-});
-
 /* ---------- ce qui part en une minute ----------
    Un élément plus rapide : 1 000 atomes, 1 chance sur 10 de partir dans la minute. Deux tranches d'une minute, l'une au début,
    l'autre quand il en reste 500 ; la chute de la seconde n'est dessinée qu'après la réponse. */
@@ -251,7 +235,7 @@ scene("four", {
     fx(g, 777, 350, "un four", "t-lab s-ink", "middle");
     this.ch = E("g", {}, g);
     [704, 850].forEach((x) => E("path", { d: `M${x} 280c-12 -14 12 -26 0 -40s12 -26 0 -40`, class: "k-a nofill", "stroke-width": 3.5, "stroke-linecap": "round" }, this.ch));
-    pot(140, 224, "iode 131", 30); this.mob = pot(320, 224, "", 30); this.mobL = fx(g, 320, 310, "iode 131", "t-lab s-ink", "middle"); this.aut = pot(500, 224, "carbone 14", 30);
+    pot(140, 224, "", 30); this.mob = pot(320, 224, "", 30); this.mobL = fx(g, 230, 310, "iode 131", "t-lab s-ink", "middle"); this.aut = pot(500, 224, "carbone 14", 30);
     this.autL = this.aut.querySelector("text");
     // ce qu'on mesure : les deux courbes se confondent
     this.gr = E("g", {}, g);
@@ -266,7 +250,7 @@ scene("four", {
   render() {
     const r = ctx.ease(clamp(this.p.rv * 2, 0, 1)), m = clamp(this.p.rv * 2 - 1, 0, 1);
     this.mob.setAttribute("transform", `translate(${(457 * r).toFixed(1)} ${(6 * r).toFixed(1)})`);
-    show(this.aut, 1 - 0.75 * r); show(this.mobL, 1 - r); show(this.ch, r); show(this.gr, m); show(this.at, 1 - r);
+    show(this.aut, 1 - 0.75 * r); this.mobL.setAttribute("x", 230 - 90 * r); show(this.ch, r); show(this.gr, m); show(this.at, 1 - clamp(m * 3, 0, 1));
     this.ti.set(m > 0.5 ? "La chaleur ne change rien" : "Des échantillons, et un four", m > 0.5 ? "en gris, l’échantillon témoin ; en rouge, celui qu’on chauffe" : "un détecteur mesure l’activité de chacun");
   },
 });
@@ -293,7 +277,7 @@ scene("metiers", {
 
 /* ---------- la loi : marches, pentes, tangente ---------- */
 scene("loi", {
-  p: { curve: 1, st1: 0, st2: 0, st3: 0, st4: 0, stSym: 0, stN: 0, nom: 0, n0: 0, pente: 0, chif: 0, th: 0, tan: 0, ans: 1 },
+  p: { curve: 1, st1: 0, st2: 0, st3: 0, st4: 0, stSym: 0, stN: 0, nom: 0, n0: 0, pente: 0, chif: 0, th: 0, tan: 0, ans: 1, usee: 0 },
   build(g) {
     const X = (t) => 120 + (780 * t) / TMAX, Y = (v) => 590 - (424 * v) / NF, th = T14, tau = T14 / Math.LN2;
     this.ti = titre(g, "", "");
@@ -301,7 +285,7 @@ scene("loi", {
     axes(E("g", {}, g), X, Y, TMAX, NF, 10000, 100, () => "", (v) => ent(v), "", "");
     fx(g, X(0), Y(NF) - 40, "*N* : atomes restants", "t-lab s-c");
     this.dates = E("g", {}, g);
-    [0, 10000, 20000, 30000].forEach((v) => fx(this.dates, X(v), Y(0) + 26, ent(v), "t-sous", "middle"));
+    [0, 10000, 20000, 30000].forEach((v) => fx(this.dates, X(v) + (v === TMAX ? 14 : 0), Y(0) + 26, ent(v), "t-sous", v === TMAX ? "end" : "middle"));
     fx(this.dates, X(TMAX) + 10, Y(0) + 58, "*t* (ans)", "t-lab s-c", "end");
     this.sansDates = fx(g, X(TMAX) + 10, Y(0) + 34, "temps", "t-lab s-c", "end");
     this.cv = E("path", { d: courbe(moyenne, 0, TMAX, X, Y), class: "k-ink nofill", "stroke-width": 4 }, g);
@@ -312,6 +296,13 @@ scene("loi", {
       E("path", { d: `M${x0 + 3} 640v7H${x - 3}v-7`, class: "k-a nofill", "stroke-width": 2.4 }, sg);
       return { g: sg, dur: fx(sg, (x0 + x) / 2, 674, "", "t-lab s-a", "middle"), lab: fx(sg, x + 12, y - 12, "", "rd-fort s-ink"), num: String(NF / 2 ** n), sym: `*N*_{0}/${2 ** n}` };
     });
+    // « s'ils s'usaient » : la deuxième moitié partirait plus vite, la marche serait plus étroite. Rien de tel dans les mesures.
+    this.us = E("g", {}, g);
+    const U = 3000, xu = X(th + U), yu = Y(NF / 4);
+    E("path", { d: courbe((t) => (NF / 2) * 2 ** (-(((t - th) / U) ** 1.6)), th, th + 2.6 * U, X, Y, 90), class: "k-a nofill", "stroke-width": 3.5, "stroke-dasharray": "9 7" }, this.us);
+    E("circle", { cx: xu, cy: yu, r: 6.5, class: "s-a" }, this.us);
+    E("path", { d: `M${xu + 3} ${yu - 9}L${X(12600)} ${Y(222)}`, class: "k-a nofill", "stroke-width": 1.6 }, this.us);
+    fx(this.us, X(12800), Y(232), "s’ils s’usaient :", "rd-fort s-a"); fx(this.us, X(12800), Y(232) + 26, "une marche plus étroite", "rd-fort s-a");
     this.n0L = fx(g, X(0) + 22, Y(NF) + 8, `*N*_{0} = ${NF}`, "rd-fort s-ink");
     // la pente à un instant : proportionnelle à ce qui reste. À N/2, elle est deux fois plus douce.
     this.pg = E("g", {}, g); this.pc = E("g", {}, g);
@@ -334,8 +325,9 @@ scene("loi", {
     const p = this.p, ops = [p.st1, p.st2, p.st3, p.st4];
     show(this.cv, p.curve); show(this.dates, p.ans); show(this.sansDates, 1 - p.ans);
     this.stairs.forEach((s, i) => { setFx(s.lab, p.stSym < 0.5 ? s.num : i === 3 && p.stN > 0.5 ? "*N*_{0}/2^{n}" : s.sym); setFx(s.dur, p.nom > 0.5 ? "*t*_{1/2}" : `${ent(T14)} ans`); show(s.g, ops[i]); show(s.lab, i === 0 && p.th > 0.5 ? 0 : 1); });
-    show(this.n0L, p.n0); show(this.pg, p.pente); show(this.pc, p.pente * p.chif); show(this.thL, p.th); show(this.tg, p.tan);
-    if (p.tan > 0.5) this.ti.set("La tangente à l’origine", "elle coupe l’axe des temps en τ");
+    show(this.us, p.usee); show(this.n0L, p.n0); show(this.pg, p.pente); show(this.pc, p.pente * p.chif); show(this.thL, p.th); show(this.tg, p.tan);
+    if (p.usee > 0.5) this.ti.set("Des atomes qui ne s’usent pas", "en trait plein, ce qu’on mesure");
+    else if (p.tan > 0.5) this.ti.set("La tangente à l’origine", "elle coupe l’axe des temps en τ");
     else if (p.pente > 0.5) this.ti.set("La pente suit la hauteur", p.chif > 0.5 ? "deux fois moins d’atomes, deux fois moins de départs" : "plus il en reste, plus la courbe descend vite");
     else if (p.th > 0.5) this.ti.set("La demi-vie, calculée", "la largeur d’une marche");
     else if (ops.some((o) => o > 0.5)) this.ti.set(p.nom > 0.5 ? "Les marches de la demi-vie" : "Combien de temps pour la moitié ?", p.nom > 0.5 ? "la moitié, puis la moitié de la moitié…" : "la largeur de la marche le dit");

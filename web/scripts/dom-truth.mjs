@@ -3447,6 +3447,32 @@ try {
       if (m.h > 2.6 * 800) failures += fail(`${nom} : l'accueil fait ${m.h} px, plus de deux écrans et demi de téléphone`);
       else console.log(`  ✓ ${nom} : ${m.h} px de haut à 360 px de large`);
     }
+    // Le geste de l'énigme : choisir, puis tenir le bouton. Le temps passe, l'image et sa date restent à l'écran, et
+    // relâcher à la fin ne clique rien d'autre. Au clavier aussi : la barre d'espace tenue.
+    for (const comment of ["au doigt", "au clavier"]) {
+      const ctx = await browser.newContext({ viewport: { width: 360, height: 640 } });
+      const p = await ctx.newPage();
+      await p.goto(`${BASE}/`, { waitUntil: "networkidle" });
+      await p.locator("#enigme-pierres").click();
+      const b = p.locator("[data-enigme] [data-tenir]");
+      const dit = await b.waitFor({ state: "visible", timeout: 8000 }).then(() => null, () => "le bouton à tenir n'est pas venu après le choix");
+      let vu = dit;
+      if (!dit) {
+        await p.waitForTimeout(600); // la page finit de défiler
+        if (comment === "au doigt") { const r = await b.boundingBox(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); }
+        else { await b.focus(); await p.keyboard.down("Space"); }
+        await p.waitForFunction(() => /et il en reste \d+ sur/.test(document.querySelector("[data-enigme]").innerText), null, { timeout: 15000 }).catch(() => { vu = "tenir le bouton n'arrive pas au bout"; });
+        const date = await p.evaluate(() => { const r = document.querySelector('[data-enigme] [data-vue="temps"]').getBoundingClientRect(), h = document.querySelector("header").getBoundingClientRect(); return r.top >= h.bottom && r.bottom <= innerHeight; });
+        if (comment === "au doigt") await p.mouse.up(); else await p.keyboard.up("Space");
+        await p.waitForTimeout(300);
+        if (!vu && !date) vu = "la date du crâne n'est pas à l'écran pendant qu'on tient";
+        if (!vu && new URL(p.url()).pathname !== "/") vu = "relâcher a ouvert une autre page";
+      }
+      checks++;
+      if (vu) failures += fail(`énigme ${comment} : ${vu}`);
+      else console.log(`  ✓ énigme ${comment} : tenir fait passer le temps, la date reste à l'écran`);
+      await ctx.close();
+    }
   }
 
   // (Attempt-event write path, Lane E) OFF-MODE NETWORK SILENCE: the answer

@@ -30,7 +30,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
   « À revoir aujourd'hui » (`/revision`, trois questions au plus). Les chapitres sont sur `/matieres`, un seul bouton par
-  chapitre. L'intérieur de l'énigme (`EnigmeAccueil.tsx`) est une version simple, à remplacer par une scène jouée au pouce.
+  chapitre. L'énigme (`EnigmeAccueil.tsx`) se joue au pouce : prédire, puis tenir le bouton et voir partir les atomes.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
@@ -56,9 +56,11 @@ dit quand une leçon est finie.
 **La refonte approuvée le 25 décembre** ([ADR 0054](decisions/0054-la-lecon-vitrine-et-le-lecteur-refait.md),
 [critique](audits/2026-12-24-design-et-pedagogie.md)) passe avant toute nouvelle leçon ordinaire. Fait : le lecteur de leçon
 (figures cadrées, téléphone, question jumelle après deux erreurs, réponse écrite puis comparée) et la première leçon
-vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le pouce, la courbe tracée au doigt). En cours :
-l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055) ; les leçons hors ligne et les essais sur le
-moteur de Safari (ADR 0056). Ensuite : l'énigme avant le contrôle des acquis dans les autres leçons ; la vitrine de maths,
+vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le pouce, la courbe tracée au doigt). Faits
+aussi : l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055). La vitrine a été relue par deux relecteurs
+(science, pédagogie) et réorganisée : l'élève y calcule N₀ et l'âge lui-même, la partie « Au bac » suit le sujet 2022 question par
+question, puis pose une question neuve de 2021 sur papier. En cours, une séance par sujet : les leçons hors ligne et les essais sur le
+moteur de Safari (ADR 0056, PR 159) ; l'énigme avant le contrôle des acquis dans les autres leçons ; la vitrine de maths,
 la dérivation ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer) ; puis celle de
 SVT, sans doute le muscle ([idées et sources](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse
 puis le tétanos). Une à la fois. Pour l'ouverture : [le message et ce qu'il faut observer chez les premiers

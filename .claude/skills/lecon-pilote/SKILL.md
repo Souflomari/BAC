@@ -55,6 +55,17 @@ atteint par un geste se déclare dans `etats:[{p:{…}}]`, sinon le cadrage ne l
 **La question qui suit une figure.** Ce que la figure de l'étape d'avant écrivait en symboles (« N₀/8 ») répond à la
 question suivante : demander un cas qu'aucune étape n'a montré.
 
+**Faire faire, pas montrer** (critique pédagogique de la première vitrine, 25 décembre).
+- Un calcul que le bac demande se tape : l'élève donne sa valeur, l'erreur connue est nommée (`CALC` et `ctl:'calc'` dans
+  `radioactivite-moteur.js`). Une ligne clé d'une démonstration se choisit (« La ligne suivante ? »).
+- La question sur papier est neuve : l'exemple commenté porte sur un sujet, la rédaction sur un autre. Ni la figure ni une étape
+  d'avant ne donne sa réponse. La grille accepte les écritures équivalentes.
+- Une idée fausse se réfute par ce que l'élève a vu sur la figure, jamais par autorité.
+- Un symbole nouveau arrive avec un nombre que l'élève vient de manipuler.
+- L'erreur à trouver : on désigne la ligne fausse, et l'étape d'avant n'a pas donné la correction.
+- La fin de l'énigme demande la notion : une question à laquelle le cours répond.
+- Un bouton « passer » ne saute aucune notion utilisée plus loin.
+
 ## 3. Travailler dans sa copie
 
 Si tu es dans une copie de travail (worktree) : remets-la d'abord sur le commit qu'on t'a donné
