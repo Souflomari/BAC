@@ -108,7 +108,7 @@ const STEPS=[
 
 /* ===== 2. l'anneau ===== */
 {cle:'anneau',beat:2,scene:'copie',d:1,set:CO('anneau',3),sujet:'reconnaître un anneau',
-  text:[`Pour calculer ${NW('7 × 12')}, tu fais ${NW('7 × 10 + 7 × 2')} : × est [[distributive|distributive]] sur +. C’est le lien entre les deux lois.`,'Un ensemble avec ces trois lignes s’appelle un [[anneau|anneau]]. ℤ en est un.',{t:'Avec + et × habituelles, lequel en est un aussi ?',fort:true}],
+  text:[`${NW('7 × 12 = 7 × 10 + 7 × 2')} : × est [[distributive|distributive]] sur +, c’est le lien entre les deux lois.`,'Un ensemble avec ces trois lignes s’appelle un [[anneau|anneau]]. ℤ en est un.',{t:'Avec + et × habituelles, lequel en est un aussi ?',fort:true}],
   pari:{...VF([
     [`les ${NW(`${A} + ${B}√2`)}, avec ${A} et ${B} dans ℤ`,true,'Oui : la somme, l’opposé et le produit de deux de ces nombres ont encore cette forme. Le reste est vrai dans ℝ.'],
     [`les ${NW(`${B}√2`)}, avec ${B} dans ℤ`,false,`${NW('√2 × √2 = 2')}, et 2 n’est pas de la forme ${NW(`${B}√2`)} : × fait sortir.`,'Multiplie √2 par √2. Restes-tu dans l’ensemble ?'],
@@ -149,7 +149,7 @@ const STEPS=[
     ['ℤ/7ℤ',true,'Oui : 7 est premier. Bézout donne un inverse à chaque nombre de 1 à 6.'],
     ['ℤ/9ℤ',false,`${NW('3 × 3 = 9 ≡ 0')} : 3 est un diviseur de zéro, donc il n’a pas d’inverse.`,'Cherche un produit nul sans facteur nul dans ta réponse.'],
     ['ℤ/15ℤ',false,`${NW('3 × 5 = 15 ≡ 0')} : 3 est un diviseur de zéro, donc il n’a pas d’inverse.`,'Cherche un produit nul sans facteur nul dans ta réponse.']]),
-    reveal:[{p:{full:1},d:1500},{p:{hi:'1',su:'la table de × modulo 7',lg:'un 1 dans chaque ligne : chacun a son inverse',lo:1},d:500},{p:{},d:1400},{p:{n:9,hi:'0',su:'la table de × modulo 9',lg:'des 0 : 3 et 6 n’ont pas d’inverse'},d:400}],
+    reveal:[{p:{full:1,su:'la table de × modulo 7'},d:1500},{p:{hi:'1',su:'la table de × modulo 7',lg:'un 1 dans chaque ligne : chacun a son inverse',lo:1},d:500},{p:{},d:1400},{p:{n:9,hi:'0',su:'la table de × modulo 9',lg:'des 0 : 3 et 6 n’ont pas d’inverse'},d:400}],
     apres:{html:`Pour ${NW(`${n} ≥ 2`)} : <b>ℤ/${n}ℤ est un corps si et seulement si ${n} est premier.</b> Si ${n} n’est pas premier, ${NW(`${n} = ${A} × ${B}`)} donne tout de suite deux diviseurs de zéro.`}}},
 {cle:'integre',beat:3,scene:'copie',d:1,set:CO('integre'),sujet:'un corps n’a pas de diviseur de zéro',
   text:[`Dans un corps, prends ${NW(`${A} × ${B} = 0`)}, avec ${NW(`${A} ≠ 0`)}. On veut prouver que ${NW(`${B} = 0`)}.`,{t:'Quelle ligne écris-tu ?',fort:true}],
@@ -170,9 +170,9 @@ const STEPS=[
 {cle:'prouver-corps',beat:3,scene:'copie',d:1,set:CO('prouver'),sujet:'prouver un corps commutatif',
   text:['Au bac, on te demande souvent l’autre sens : prouver qu’un ensemble <b>est</b> un corps commutatif. Deux lignes sont écrites.',{t:'Laquelle faut-il encore ?',fort:true}],
   pari:{...VF([
-    [NW(`(${K}, ×) est un groupe commutatif`),false,`0 n’a pas d’inverse : ${NW(`(${K}, ×)`)} n’est jamais un groupe.`,'Quel élément n’a jamais d’inverse pour × ?'],
-    [NW(`(${K} − {0}, ×) est un groupe commutatif`),true,'Oui : ce groupe donne l’associativité, l’unité et les inverses, d’un seul coup.'],
-    [NW(`(${K} − {0}, +) est un groupe commutatif`),false,`Sans 0, il n’y a plus de neutre pour + : ce n’est pas un groupe.`,'Deux lois, donc deux groupes. Lequel manque : celui de + ou celui de × ?']]),
+    [NW(`(${K}, ×) : groupe commutatif`),false,`0 n’a pas d’inverse : ${NW(`(${K}, ×)`)} n’est jamais un groupe.`,'Quel élément n’a jamais d’inverse pour × ?'],
+    [NW(`(${K} − {0}, ×) : groupe commutatif`),true,'Oui : ce groupe donne l’associativité, l’unité et les inverses, d’un seul coup.'],
+    [NW(`(${K} − {0}, +) : groupe commutatif`),false,`Sans 0, il n’y a plus de neutre pour + : ce n’est pas un groupe.`,'Deux lois, donc deux groupes. Lequel manque : celui de + ou celui de × ?']]),
     reveal:FINI('prouver'),
     apres:{html:`<b>Deux groupes et la distributivité.</b> Dans ${NW(`${K} − {0}`)}, « 0 » désigne le neutre de la première loi.`}}},
 
@@ -192,15 +192,15 @@ const STEPS=[
   pari:{...VF([
     [NW(`${X} + 2${Y} = 0`),true,'Oui : une droite qui passe par l’origine. Combiner deux de ses vecteurs n’en fait pas sortir.'],
     [NW(`${X} + 2${Y} = 1`),false,'(0, 0) n’y est pas : 0 + 0 ne vaut pas 1.','Commence par le vecteur nul : y est-il ? Puis teste le double d’un vecteur.'],
-    [NW(`${X} + 2${sup(Y,2)} = 0`),false,'(−2, 1) y est, mais son double (−4, 2) n’y est pas : −4 + 8 = 4. Contenir (0, 0) ne suffit pas.','Essaie avec (−2, 1), puis avec son double.']]),
-    reveal:[{p:{cb:1,lg:'*x* + 2*y* = 0 : un sous-espace',lo:1},d:900},{p:{},d:900},{p:{cb:2,lg:'*x* + 2*y* = 1 : pas d’origine'},d:900},{p:{},d:900},{p:{cb:3,pts:'double',pv:3,lg:'*x* + 2*y*^{2} = 0 : le double de (−2, 1) en sort'},d:900}],
+    [NW(`${X} + 2${sup(Y,2)} = 0`),false,'(−2, −1) y est, mais son double (−4, −2) n’y est pas : −4 + 8 = 4. Contenir (0, 0) ne suffit pas.','Essaie avec (−2, −1), puis avec son double.']]),
+    reveal:[{p:{cb:1,lg:'*x* + 2*y* = 0 : un sous-espace',lo:1},d:900},{p:{},d:900},{p:{cb:2,lg:'*x* + 2*y* = 1 : pas d’origine'},d:900},{p:{},d:900},{p:{cb:3,pts:'double',pv:3,lg:'*x* + 2*y*^{2} = 0 : le double de (−2, −1) en sort'},d:900}],
     apres:{html:'Un sous-espace vectoriel est lui-même un espace vectoriel, avec les mêmes lois.'}}},
 {cle:'groupe-pas-espace',beat:4,scene:'plan',d:1,set:PL({ent:1,pts:'demi',ti:`Les points de ℤ^{2}`,su:'deux coordonnées entières'}),sujet:'sous-groupe n’est pas sous-espace',
   text:[`${sup('ℤ',2)}, l’ensemble des couples d’entiers, est un sous-groupe de ${NW(`(${R2}, +)`)}. Pourtant, ce n’est pas un sous-espace vectoriel.`,{t:'Quelle opération en fait sortir ?',fort:true}],
   pari:{...VF([
-    ['ajouter deux de ses couples',false,'La somme de deux entiers est un entier : on reste dans l’ensemble.','Quelle loi un sous-groupe ne connaît-il pas ?'],
-    ['prendre l’opposé d’un couple',false,'L’opposé d’un entier est un entier : on reste dans l’ensemble.','Quelle loi un sous-groupe ne connaît-il pas ?'],
-    ['multiplier un couple par 1/2',true,`Oui : ${NW('1/2 · (1, 1) = (1/2, 1/2)')}. Un sous-espace accepte tous les réels.`]]),
+    ['ajouter (1, 2) et (3, 5)',false,'La somme de deux entiers est un entier : on reste dans l’ensemble.','Quelle loi un sous-groupe ne connaît-il pas ?'],
+    ['multiplier (2, 3) par −1',false,'L’opposé d’un entier est un entier : on reste dans l’ensemble.','Quelle loi un sous-groupe ne connaît-il pas ?'],
+    ['multiplier (1, 1) par 1/2',true,`Oui : ${NW('1/2 · (1, 1) = (1/2, 1/2)')}. Un sous-espace accepte tous les réels.`]]),
     reveal:[{p:{pv:1,lg:'la moitié de (1, 1) tombe entre les points',lo:1},d:1100}],
     apres:{html:'Tout sous-espace est un sous-groupe pour +. <b>L’inverse est faux.</b>'}}},
 {cle:'critere-espace',beat:4,scene:'copie',d:1,set:CO('critere'),sujet:'rédiger avec le critère du sous-espace',
@@ -217,7 +217,7 @@ const STEPS=[
     ['(2, 1)',false,`La seconde coordonnée de ${NW(`α${U} + β${V}`)} est toujours le double de la première. Ici, 1 n’est pas le double de 2.`,`Dans ${U} et dans ${V}, quel lien vois-tu entre les deux coordonnées ?`],
     ['(3, 5)',false,`La seconde coordonnée de ${NW(`α${U} + β${V}`)} est toujours le double de la première. Ici, 5 n’est pas le double de 3.`,`Dans ${U} et dans ${V}, quel lien vois-tu entre les deux coordonnées ?`],
     ['(3, 6)',true,`Oui : c’est ${NW(`${U} + ${V}`)}. Tout ce qu’on fabrique reste sur la même droite.`]]),
-    reveal:[{p:{gr:1,lg:'tout reste sur une droite',lo:1},d:900},{p:{},d:1200},{p:{vx:3,vy:5,su:'*u* = (1, 2) et *v* = (3, 5)',lg:'on écarte *v* : le plan entier se couvre'},d:1800}],
+    reveal:[{p:{gr:1,lg:'tout reste sur une droite',lo:1},d:900},{p:{},d:1200},{p:{vx:3,vy:5,su:'*v* va de (2, 4) à (3, 5)',lg:'on écarte *v* de la droite'},d:1800},{p:{su:'*u* = (1, 2) et *v* = (3, 5)',lg:'le plan entier se couvre'},d:300}],
     apres:{html:`Avec ${NW(`${V} = (3, 5)`)}, on atteint tout le plan. Une famille qui fabrique tous les vecteurs de ${E} est [[generatrice|génératrice]] de ${E}.`}}},
 {cle:'generatrice',beat:4,scene:'copie',d:1,set:CO('generatrice'),sujet:'prouver qu’une famille est génératrice',
   text:[`Un dessin ne prouve rien. Prouvons que ${NW(`${U} = (1, 2)`)} et ${NW(`${V} = (3, 5)`)} fabriquent tous les vecteurs de ${R2}.`,{t:'Par quoi commences-tu ?',fort:true}],
@@ -284,8 +284,8 @@ const STEPS=[
 {cle:'corps-ou-non',beat:5,scene:'plan',d:1,set:PL({vue:'pres',noms:'IK',vec:'ik',pts:'zeros',ti:'Le plan des matrices *a*I + *bK*',su:'avec *K*^{2} = I'}),sujet:'une matrice sans inverse',
   text:[`${E} est un anneau commutatif unitaire, avec ${NW(`${K2} = I`)}. Ce n’est pas un corps.`,{t:'Quelle matrice le prouve ?',fort:true}],
   pari:{...VF([
-    [K,false,`${NW(`${K} × ${K} = I`)} : ${K} est son propre inverse.`,`Calcule ${NW(`(I + ${K})(I − ${K})`)}.`],
-    ['2I',false,`${NW('2I × (1/2)I = I')}, et ${NW('(1/2)I')} est dans ${E} : 2I a un inverse.`,`Calcule ${NW(`(I + ${K})(I − ${K})`)}.`],
+    [K,false,`${NW(`${K} × ${K} = I`)} : ${K} est son propre inverse.`,`On cherche un diviseur de zéro. Sers-toi de ${NW(`${K2} − I = O`)}, et factorise.`],
+    ['2I',false,`${NW('2I × (1/2)I = I')}, et ${NW('(1/2)I')} est dans ${E} : 2I a un inverse.`,`On cherche un diviseur de zéro. Sers-toi de ${NW(`${K2} − I = O`)}, et factorise.`],
     [NW(`I + ${K}`),true,`Oui : ${NW(`(I + ${K})(I − ${K}) = I − ${K2} = O`)}, et aucune des deux n’est nulle. C’est un diviseur de zéro.`]]),
     reveal:[{p:{pv:1},d:700},{p:{dr:1,lg:'deux droites de diviseurs de zéro',lo:1},d:1100}],
     apres:{html:`Les diviseurs de zéro sont sur les droites ${NW(`${A} = ${B}`)} et ${NW(`${A} = −${B}`)}. <b>Un seul suffit pour dire : ce n’est pas un corps.</b>`}}},
@@ -333,7 +333,7 @@ const STEPS=[
   text:[`${NW(`M(${A}, ${B}) = ${A}I + ${B}${K}`)}, avec ${NW(`${K} = M(0, 1)`)}. La question que tu connais :`,{t:`que vaut ${NW(`${K} × ${K}`)} ?`,fort:true}],html:()=>e22('1b')},
 {cle:'bac-anneau',beat:7,scene:'copie',d:1,set:CO('b3'),sujet:'la commutativité au bac',
   text:['Presque tout s’hérite ou vient des questions d’avant. Il reste le mot « commutatif ».'],html:()=>e22('1c'),
-  pari:{label:`Pourquoi × est-elle commutative dans ${E} ?`,...VF([
+  pari:{label:`Pourquoi × est-elle commutative ?`,...VF([
     ['la formule de b) ne change pas si on échange',true,`Oui : ${NW(`${A}${C} + 3${B}${D}`)} et ${NW(`${A}${D} + ${B}${C}`)} restent les mêmes quand on échange les deux matrices.`],
     [`× est commutative dans tout l’anneau ${M2}`,false,'L’énoncé dit le contraire : « non commutatif ». Et tu l’as vérifié avec deux matrices.','Que rappelle l’énoncé sur l’anneau des matrices ?'],
     [`+ est commutative dans ${E}, donc × l’est aussi`,false,'Ce sont deux lois différentes : l’une ne dit rien de l’autre.','De quelle loi parle la question b) ?']]),
@@ -401,7 +401,7 @@ const STEPS=[
   text:[`Il reste les inverses. Commence par un exemple : on cherche ${Y} tel que ${NW(`M(2) × M(${Y}) = I`)}.`,{t:`Calcule ${Y}.`,fort:true}],html:()=>e25('4')},
 {cle:'seul-phi',beat:8,scene:'copie',d:1,set:CO('c4'),sujet:'un homomorphisme vers une loi donnée',
   text:[`Applique la loi T aux deux images ${NW(`φ(${X})`)} et ${NW(`φ(${Y})`)}.`],html:()=>e25('5'),
-  verifie:{label:`${NW(`φ(${X}) T φ(${Y}) = M(…)`)} : quel nombre écris-tu ?`,...VF([
+  verifie:{label:`${NW(`φ(${X}) T φ(${Y}) = M(…)`)} : quel nombre ?`,...VF([
     [NW(`(1 − ${X})/2 + (1 − ${Y})/2 − 1/2`),true,`Oui : la formule de T. Il reste ${NW(`(1 − (${X} + ${Y}))/2`)}, donc ${NW(`φ(${X} + ${Y})`)}.`],
     [NW(`(1 − ${X})/2 + (1 − ${Y})/2`),false,'La loi T retire encore 1/2.','Relis la formule de T, jusqu’au bout.'],
     [NW(`(1 − ${X})/2 × (1 − ${Y})/2`),false,'T n’est pas une multiplication : elle ajoute les deux nombres, puis retire 1/2.','Relis la formule de T, jusqu’au bout.']]),
@@ -474,7 +474,7 @@ function e25(q){
   const T5=['On munit <i>E</i> de la loi de composition interne T définie par :',MB(String.raw`\forall(x,y)\in\mathbb{R}^2\ ;\ M(x)\,T\,M(y)=M\!\left(x+y-\dfrac12\right)`,'∀(<i>x</i>, <i>y</i>) ∈ ℝ² ; M(<i>x</i>) T M(<i>y</i>) = M(<i>x</i> + <i>y</i> − 1/2)'),'et on considère l’application φ définie de ℝ vers <i>E</i> par :',MB(String.raw`\forall x\in\mathbb{R}\ ;\ \varphi(x)=M\!\left(\dfrac{1-x}{2}\right)`,'∀<i>x</i> ∈ ℝ ; φ(<i>x</i>) = M((1 − <i>x</i>)/2)')];
   const P={
     2:[...pr,`<b>2- a)</b> (0,25) Calculer ${Mn(String.raw`M\!\left(\tfrac12\right)\times`+M3x('0&0&0','0&0&0','0&0&1'),'M(1/2) × (0 0 0 ; 0 0 0 ; 0 0 1)')}`,`<b>b)</b> (0,25) En déduire que la matrice ${m} n’est pas inversible dans ${R3x}.`],
-    3:[`<b>3-</b> (0,25) Montrer que : ${Em} est stable pour la multiplication dans ${M3} (on pourra utiliser l’identité :`,MB(String.raw`\left(x-\dfrac12\right)\left(y-\dfrac12\right)=\dfrac{-1}{2}\left(x+y-2xy-\dfrac12\right)`,'(<i>x</i> − 1/2)(<i>y</i> − 1/2) = −1/2 (<i>x</i> + <i>y</i> − 2<i>xy</i> − 1/2)'),')'],
+    3:[`<b>3-</b> (0,25) Montrer que : ${Em} est stable pour la multiplication dans ${M3} (on pourra utiliser l’identité :`,MB(String.raw`\left(x-\dfrac12\right)\left(y-\dfrac12\right)=\dfrac{-1}{2}\left(x+y-2xy-\dfrac12\right)\,)`,'(<i>x</i> − 1/2)(<i>y</i> − 1/2) = −1/2 (<i>x</i> + <i>y</i> − 2<i>xy</i> − 1/2) )')],
     4:[`<b>4-</b> (1) Montrer que : ${Mn(String.raw`\left(E-\left\{M\!\left(\tfrac12\right)\right\},\times\right)`,'(<i>E</i> − {M(1/2)}, ×)')} est un groupe commutatif.`],
     5:[...T5,`<b>a)</b> (0,5) Montrer que φ est un homomorphisme de ${Mn(String.raw`(\mathbb{R},+)`,'(ℝ, +)')} vers ${Mn('(E,T)','(<i>E</i>, T)')} et que ${Mn(String.raw`\varphi(\mathbb{R})=E`,'φ(ℝ) = <i>E</i>')}.`],
     6:[`<b>6-</b> (0,5) Montrer que ${Mn(String.raw`(E,T,\times)`,'(<i>E</i>, T, ×)')} est un corps commutatif.`]};

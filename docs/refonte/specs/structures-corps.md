@@ -51,7 +51,7 @@ Dans les neuf sujets de structures sûrs que nous avons transcrits, une seule qu
 |---|---|---|
 | `table` | `tables` (`structures-groupes-scenes-a.js`) et `grille` (`denombrement-scenes-a.js`) | `carre`, `modules`, `corps-modulo`, `retour-carre` |
 | `plan` | `complexes-4-scenes-b.js` : repère, points, segments fléchés, une droite | l'espace vectoriel, le plan aI + bK, les points à coordonnées entières de 2022 |
-| `axes` | `structures-groupes-scenes-a.js` | `zero-un`, `seul-stable`, `seul-phi` |
+| `axes` | `structures-groupes-scenes-a.js` | `zero-un` |
 | `copie` | `structures-groupes-scenes-b.js` : une copie qui s'écrit ligne à ligne, matrices comprises | les preuves, les sujets du bac |
 | `quiz`, `end` | `complexes-4-scenes-c.js` | bilan |
 
@@ -89,7 +89,7 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 15 | `combiner` | S | 2·(1, 2) + (3, 5) | (5, 9) | (8, 14) ; (4, 7) |
 | 16 | `externe` | Q | Quelle règle justifie 2u + 3u = 5u ? | (α + β)·u = α·u + β·u | α·(u + v) = α·u + α·v (C5) ; α·(β·u) = (αβ)·u (C5) |
 | 17 | `sous-espace` | Q | Lequel est un sous-espace de ℝ² ? | x + 2y = 0 | x + 2y = 1 (C6) ; x + 2y² = 0 (C6) |
-| 18 | `groupe-pas-espace` | Q | Quelle opération fait sortir de ℤ² ? | multiplier par 1/2 | ajouter deux couples ; prendre l'opposé (C7) |
+| 18 | `groupe-pas-espace` | Q | Quelle opération fait sortir de ℤ² ? | multiplier (1, 1) par 1/2 | ajouter (1, 2) et (3, 5) ; multiplier (2, 3) par −1 (C7) |
 | 19 | `critere-espace` | Q | x + 2y − z = 0 : la ligne qui prouve αu + βv ∈ F ? | α(x + 2y − z) + β(x′ + 2y′ − z′) = 0 | sans α ni β (C7) ; l'égalité des deux |
 | 20 | `atteindre` | Q | Avec (1, 2) et (2, 4), quel vecteur peut-on fabriquer ? | (3, 6) | (3, 5) ; (2, 1) (C9) |
 | 21 | `generatrice` | Q | Première ligne : « (u, v) est génératrice » | on part de (x, y) quelconque et on cherche α et β | on part de α et β (C9) ; on part de (0, 0) (C8) |
@@ -107,8 +107,8 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | | **6. Transporter deux lois** | | | | |
 | 32 | `deux-lois` | S | x ⊕ y = x + y − 1, x ⊗ y = x + y − xy : 3 ⊕ 2 et 3 ⊗ 2 | 4 et −1 | 5 et 6 (C11) |
 | 33 | `phi-deux` | Q | φ(x) = 1 − x : φ(x) ⊗ φ(y) = ? | (1 − x) + (1 − y) − (1 − x)(1 − y) | (1 − x)(1 − y) (C11) ; … − xy (C11) |
-| 34 | `zero-un` | S | Le seul réel sans inverse pour ⊗ ? | 1 | 0 (C11) |
-| 35 | `transport-corps` | Q | Avant « donc (ℝ, ⊕, ⊗) est un corps commutatif », quel fait manque ? | φ(ℝ) = ℝ, car φ(φ(x)) = x | φ(0) = 0 (C11) ; ⊕ est commutative |
+| 34 | `transport-corps` | Q | Avant « donc (ℝ, ⊕, ⊗) est un corps commutatif », quel fait manque ? | φ(ℝ) = ℝ, car φ(φ(x)) = x | φ(0) = 0 (C11) ; ⊕ est commutative |
+| 35 | `zero-un` | S | Le seul réel sans inverse pour ⊗ ? | 1 | 0 (C11) |
 | | **7. Au bac** (2022 normale, ex. 4) | | | | |
 | 36 | `bac-sous-groupe` | Q | 1-a) la ligne du critère | M(a, b) − M(c, d) = M(a − c, b − d) | la somme ; le produit (C7) |
 | 37 | `bac-produit` | S | 1-b) K = M(0, 1) : K² | 3, 0, 0, 3 | 0, 9, 1, 0 |
@@ -210,3 +210,11 @@ La note accepte M × A × (N + P) = M × A × N + M × A × P. Le partage est le
 - **Figure** : la pente des droites est 1/√t, pas √t.
 - **Tirages** : G1, G3, G8 et G9 avaient des conditions impossibles ou des leurres justes.
 - **Laissés de côté** : une étape « a × 0 = 0 » (dans la fiche `anneau`) ; une étape sur K² = 2I à coefficients entiers, que `bac-nul` fait avec le sujet ; un troisième quiz sur ℤ² (`groupe-pas-espace` le traite) ; le cas général K² = pI + qK, dit en une ligne dans `bon-signe`.
+
+## 10. Ce que la construction a changé
+
+- `transport-corps` passe avant `zero-un` : la question « quel élément n'a pas d'inverse ? » suppose qu'on sait déjà que c'est un corps.
+- `groupe-pas-espace` : les trois options sont des calculs sur des couples donnés (la seule option chiffrée était la bonne : porte F1).
+- La scène `axes` ne sert plus qu'à `zero-un` ; `seul-stable` et `seul-phi` utilisent la copie, plus lisible au téléphone.
+- G9 n'annonce pas « A² = λA » à calculer : l'égalité est donnée, car la dernière question l'aurait révélée. La loi T y remplace la question sur le corps.
+- Le catalogue ajoute seize conceptions `sc.*` et reprend celles de « Lois et groupes » (`sg.*`) quand c'est la même erreur.

@@ -42,7 +42,7 @@ scene("copie", {
       const L = K.l.map((l, i) => {
         const q = E("g", {}, G), t = E("g", {}, q), y = Y[i];
         if (l.m) P.push(...rangee(t, 74, y + 30 * k, l.m, k)); else tx(t, 74, y, l.t, 32 * k, "s-ink sg-f");
-        if (l.r) tx(t, 74, y + (l.m ? 118 : 38) * k, l.r, 28.4 * k, "s-dim");
+        if (l.r) tx(t, 74, y + (l.m ? 118 : 46) * k, l.r, 28.4 * k, "s-dim");
         return { q, t, qm: l.q ? tx(q, 74, y, "?", 36 * k, "s-a sg-f") : null };
       });
       this.C[c] = { G, L, P, q: K.va || K.l.some((l) => l.q) };

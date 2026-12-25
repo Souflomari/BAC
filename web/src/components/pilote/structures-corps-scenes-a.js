@@ -63,17 +63,17 @@ const VECS = {
   trois: [vec(1, 0, "*e*_{1}", 0, { p: "d" }), vec(0, 1, "*e*_{2}", 0, { p: "l" }), vec(2, 3, "*w*", 0, { p: "r" }), vec(2, 0, "2*e*_{1}", 1, { p: "d", fin: 1 }), vec(2, 3, "3*e*_{2}", 2, { a: [2, 0], p: "r", mi: 1, fin: 1 })],
   base: [vec(1, 2, "*u*", 0, { p: "l" }), vec(3, 5, "*v*", 0, { p: "r" }), vec(-1, -2, "−*u*", 2, { p: "l", fin: 1 }), vec(5, 8, "2*v*", 3, { a: [-1, -2], p: "r", mi: 1, fin: 1 })],
   ik: [vec(1, 0, "I", 0, { p: "d" }), vec(0, 1, "*K*", 0, { p: "l" })],
-  ik23: [vec(1, 0, "I", 0, { p: "d" }), vec(0, 1, "*K*", 0, { p: "l" }), vec(2, 0, "", 1, { fin: 1 }), vec(2, 3, "2I + 3*K*", 2, { a: [2, 0], p: "r", fin: 1 })],
+  ik23: [vec(1, 0, "I", 0, { p: "d" }), vec(0, 1, "*K*", 0, { p: "l" }), vec(2, 0, "", 1, { fin: 1 }), vec(2, 3, "2I + 3*K*", 2, { a: [2, 0], p: "r", mi: 1, fin: 1 })],
 };
 const PTS = {
-  demi: [{ x: 1, y: 1, nom: "(1, 1)", g: 0, p: "ur" }, { x: 0.5, y: 0.5, nom: "(1/2, 1/2)", g: 1, p: "l" }],
+  demi: [{ x: 1, y: 1, nom: "(1, 1)", g: 0, p: "ur" }, { x: 0.5, y: 0.5, nom: "(1/2, 1/2)", g: 1, p: "r" }],
   cibles: [{ x: 3, y: 6, nom: "(3, 6)", g: 0, p: "l" }, { x: 3, y: 5, nom: "(3, 5)", g: 0, p: "r" }, { x: 2, y: 1, nom: "(2, 1)", g: 0, p: "r" }],
   w: [{ x: 5, y: 8, nom: "*w*", g: 0, p: "r" }],
-  zeros: [{ x: 1, y: 1, nom: "I + *K*", g: 1, p: "dr" }, { x: 1, y: -1, nom: "I − *K*", g: 1, p: "dr" }],
-  pres: [{ x: 0, y: 0, nom: "O", g: 0, p: "dl" }, { x: 2, y: 1, nom: "M(2, 1)", g: 2, p: "u" }, { x: 7, y: 4, nom: "M(7, 4)", g: 3, p: "ul" }],
-  double: [{ x: -2, y: 1, nom: "(−2, 1)", g: 3, p: "u" }, { x: -4, y: 2, nom: "(−4, 2)", g: 3, p: "u" }],
+  zeros: [{ x: 1, y: 1, nom: "I + *K*", g: 1, p: "dr" }, { x: 1, y: -1, nom: "I − *K*", g: 1, p: "db" }],
+  pres: [{ x: 0, y: 0, nom: "O", g: 0, p: "dl" }, { x: 2, y: 1, nom: "M(2, 1)", g: 2, p: "dr" }, { x: 7, y: 4, nom: "M(7, 4)", g: 3, p: "ul" }],
+  double: [{ x: -2, y: -1, nom: "(−2, −1)", g: 3, p: "dr" }, { x: -4, y: -2, nom: "(−4, −2)", g: 3, p: "d" }],
 };
-const POS = { r: [16, 10, "start"], l: [-16, -4, "end"], u: [0, -20, "middle"], d: [0, 42, "middle"], ur: [14, -14, "start"], ul: [-10, -16, "end"], dr: [14, 38, "start"], dl: [-12, 38, "end"] };
+const POS = { r: [16, 10, "start"], l: [-16, -4, "end"], u: [0, -20, "middle"], d: [0, 42, "middle"], ur: [14, -14, "start"], ul: [-10, -16, "end"], dr: [14, 38, "start"], dl: [-12, 38, "end"], db: [0, 44, "end"] };
 E("rect", { x: BO.x0, y: BO.y0, width: BO.x1 - BO.x0, height: BO.y1 - BO.y0 }, E("clipPath", { id: "sc-clip" }, defs));
 [["sc-fl", "s-ink"], ["sc-fla", "s-a"]].forEach(([id, c]) => E("path", { d: "M0 0L10 5L0 10z", class: c }, E("marker", { id, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "4", markerHeight: "4", orient: "auto" }, defs)));
 scene("plan", {
@@ -105,7 +105,7 @@ scene("plan", {
     this.gx.forEach((t, i) => { const h = i < 11, v = h ? (i - 4) * pas : (i - 13) * pas, ok = !muet && v && (h ? v > x0 && v < x1 - 0.6 : v > y0 && v < y1 - 0.6); setFx(t, ok ? moins(v) : ""); if (!ok) return; if (h) { t.setAttribute("text-anchor", "middle"); at(t, X(v), Y(0) + 32); } else { t.setAttribute("text-anchor", "end"); at(t, X(0) - 12, Y(v) + 10); } });
     // le quadrillage de u et v : les droites su + ℝv et sv + ℝu ; quand v s'aligne sur u, tout s'écrase sur une droite
     this.gr.forEach((e, i) => { const s = (i % 17) - 8, [a, b] = i < 17 ? [U, [p.vx, p.vy]] : [[p.vx, p.vy], U]; trait(e, s * a[0] - 30 * b[0], s * a[1] - 30 * b[1], s * a[0] + 30 * b[0], s * a[1] + 30 * b[1]); show(e, p.gr * 0.75); });
-    this.pe.forEach((e, i) => { const a = (i % 19) - 9, b = Math.floor(i / 19) - 5; e.setAttribute("cx", f1(X(a))); e.setAttribute("cy", f1(Y(b))); show(e, p.ent); });
+    this.pe.forEach((e, i) => { const a = (i % 19) - 9, b = Math.floor(i / 19) - 5; e.setAttribute("cx", f1(X(a))); e.setAttribute("cy", f1(Y(b))); show(e, a > x0 && a < x1 && b > y0 && b < y1 ? p.ent : 0); });
     const m = 1 / Math.sqrt(Math.max(p.t, 0.01)); this.dr.forEach((e, i) => { const s = i ? -m : m; trait(e, -20, -20 * s, 20, 20 * s); show(e, p.dr); });
     trait(this.cb[0], -20, 10, 20, -10); trait(this.cb[1], -20, 10.5, 20, -9.5);
     let d = ""; for (let i = 0; i <= 60; i++) { const y = -4 + (8 * i) / 60; d += `${i ? "L" : "M"}${f1(X(-2 * y * y))} ${f1(Y(y))}`; } this.cb[2].setAttribute("d", d);

@@ -56,7 +56,7 @@ check(veg(comb(2, U, 1, V), [5, 9]) && veg(comb(2, U, 2, V), [8, 14]) && veg(com
 check(veg(comb(-1, U, 2, V), W) && veg(comb(2, U, -1, V), [-1, -1]), "w = −u + 2v");
 check(partout((x, y) => veg(comb(add(mul(-5, x), mul(3, y)), U, sub(mul(2, x), y), V), [x, y]), 2), "(x, y) = (−5x + 3y)u + (2x − y)v");
 check(veg(comb(3, U, 0, [2, 4]), [3, 6]) && [[3, 5], [2, 1]].every(([x, y]) => y !== 2 * x), "avec (1, 2) et (2, 4) : seulement la droite y = 2x");
-check(-2 + 2 * 1 === 0 && -4 + 2 * 4 === 4 && 1 + 2 * 0 === 1, "x + 2y² = 0 contient (−2, 1), pas son double");
+check(-2 + 2 * (-1) ** 2 === 0 && -4 + 2 * (-2) ** 2 === 4 && 1 + 2 * 0 === 1, "x + 2y² = 0 contient (−2, −1), pas son double");
 
 /* ---------- 4. deux lois sur ℝ ---------- */
 const op = (x, y) => sub(add(x, y), 1), ot = (x, y) => sub(add(x, y), mul(x, y)), phi = (x) => sub(1, x);
@@ -257,7 +257,7 @@ const nu = (s) => String(s).replace(/[*_^{}~]/g, "").length;
 /** la mise en page d'une copie : k (la taille, au plus 1,3 fois la taille de base), y (la ligne de base de chaque ligne), bas */
 export const dispo = (cle) => {
   const K = COPIES[cle], n = K.l.length;
-  const H = K.l.map((l) => (l.m ? 112 : 34) + (l.r ? (l.m ? 42 : 38) : 0)), S = H.reduce((p, r) => p + r, 0);
+  const H = K.l.map((l) => (l.m ? 112 : 34) + (l.r ? (l.m ? 42 : 46) : 0)), S = H.reduce((p, r) => p + r, 0);
   const large = Math.max(...K.l.map((l) => Math.max(l.m ? 700 : nu(l.t) * 17.5, nu(l.r || "") * 14.6)));
   const k = K.serre ? Math.max(0.94, Math.min(1.3, 895 / large)) : Math.max(0.94, Math.min(1.3, 895 / large, (590 - 18 * n) / S));
   const pas = K.serre ? 18 : Math.max(14, Math.min(44, (590 - S * k) / n));
