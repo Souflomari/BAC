@@ -4,6 +4,16 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">L’<span class=\"nw\"><span class=\"mot\">hélianthine</span></span> est rouge dans l’acide chlorhydrique (pH 1,0) et jaune dans la soude (pH 13,0).</p><p class=\"say\" data-a=\"-1\">Ce troisième flacon contient une solution acide, de pH 5,0.</p><p class=\"say\" data-a=\"-1\">Deux gouttes d’hélianthine dans ce flacon : quelle teinte <span class=\"nw\">prend-il</span> ?</p></div>"
  },
+ "arithmetique-bezout": {
+  "partie": "01 — L’astuce du 19",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Combien de fois <span class=\"nw\">faut-il</span> ajouter le chiffre barré ?</p></div>"
+ },
+ "arithmetique-fermat": {
+  "partie": "01 — Des chiffres qui reviennent",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">1&nbsp;÷ 7 ne s’arrête jamais. Les mêmes 6 chiffres reviennent sans fin : c’est le motif.</p><p class=\"say\" data-a=\"-1\">Avec un autre&nbsp;<span class=\"nw\"><span class=\"mot\">nombre premier</span>,</span> le motif change de longueur.</p><p class=\"say fort\" data-a=\"-1\">Et pour 1&nbsp;÷ 41, combien de chiffres dans le motif ?</p></div>"
+ },
  "atome": {
   "partie": "01 — L’énigme",
   "tag": "",
@@ -134,6 +144,11 @@
   "tag": "1910 · Morgan",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans un élevage de drosophiles, un mâle naît avec des yeux blancs. Thomas Morgan le croise avec ses sœurs, aux yeux rouges, et compte 1 237 mouches aux yeux rouges en F₁.</p><p class=\"say fort\" data-a=\"-1\">Que dit cette F₁ des deux allèles ?</p></div>"
  },
+ "immunite-soi": {
+  "partie": "01 — Le rein du jumeau",
+  "tag": "Boston, 23 décembre 1954",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chirurgien donne à Richard un rein de Ronald, son vrai jumeau. Richard vivra huit ans de plus.</p><p class=\"say\" data-a=\"-1\">À l’époque, le rein d’un inconnu est détruit par le corps qui le reçoit.</p><p class=\"say fort\" data-a=\"-1\">Que lit le corps, pour faire la différence ?</p></div>"
+ },
  "integration-parties": {
   "partie": "01 — L’énigme",
   "tag": "",
@@ -214,6 +229,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Voici deux couloirs de 8,0&nbsp;cm. Un électron entre dans chacun. Le premier est électrique : la force y est constante, comme un poids. Le second est magnétique.</p><p class=\"say\" data-a=\"-1\">À l’entrée, la force a la même valeur dans les deux. (Le couloir électrique est hors examen PC.)</p></div>"
  },
+ "pendules": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 60&nbsp;cm pend par son bout. À côté, trois billes pendent à trois fils.</p><p class=\"say\" data-a=\"-1\">On écarte tout du même petit angle, puis on lâche au même instant.</p></div>"
+ },
  "plans-spheres": {
   "partie": "01 — L’orange",
   "tag": "",
@@ -259,6 +279,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux cylindres ont la même masse et le même rayon. L’un est plein. L’autre est creux : toute sa matière est au bord.</p><p class=\"say\" data-a=\"-1\">Sur chacun, un fil enroulé porte la même charge de 1,0&nbsp;kg. On lâche tout au même instant.</p></div>"
  },
+ "structures-groupes": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Pour user un matelas également, on change sa position. Il y en a quatre : deux faces, deux bouts.</p><p class=\"say fort\" data-a=\"-1\">Répète un même geste, deux fois ou plus. <span class=\"nw\">Fais-le</span> avec deux gestes.</p></div>"
+ },
  "suites": {
   "partie": "01 — L’énigme",
   "tag": "",
@@ -283,25 +308,5 @@
   "partie": "01 — Un jeu",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">On lance un dé. Un 6 te donne 20 points.</p><p class=\"say\" data-a=\"-1\">Avec une autre face, tu perds 5 points.</p><p class=\"say fort\" data-a=\"-1\">Tu joues 600 fois. Comment <span class=\"nw\">finis-tu</span> ?</p></div>"
- },
- "immunite-soi": {
-  "partie": "01 — Le rein du jumeau",
-  "tag": "Boston, 23 décembre 1954",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chirurgien donne à Richard un rein de Ronald, son vrai jumeau. Richard vivra huit ans de plus.</p><p class=\"say\" data-a=\"-1\">À l’époque, le rein d’un inconnu est détruit par le corps qui le reçoit.</p><p class=\"say fort\" data-a=\"-1\">Que lit le corps, pour faire la différence ?</p></div>"
- },
- "arithmetique-bezout": {
-  "partie": "01 — L’astuce du 19",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Combien de fois <span class=\"nw\">faut-il</span> ajouter le chiffre barré ?</p></div>"
- },
- "pendules": {
-  "partie": "01 — L’énigme",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 60&nbsp;cm pend par son bout. À côté, trois billes pendent à trois fils.</p><p class=\"say\" data-a=\"-1\">On écarte tout du même petit angle, puis on lâche au même instant.</p></div>"
- },
- "structures-groupes": {
-  "partie": "01 — L’énigme",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Pour user un matelas également, on change sa position. Il y en a quatre : deux faces, deux bouts.</p><p class=\"say fort\" data-a=\"-1\">Répète un même geste, deux fois ou plus. <span class=\"nw\">Fais-le</span> avec deux gestes.</p></div>"
  }
 }

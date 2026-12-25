@@ -4,7 +4,7 @@ export const AUTREMENT = {
   "diviseur": "Tu as une boîte de briques : trois 2, deux 3, un 7. Démonte chaque nombre proposé en briques. Lequel peux-tu construire avec ta boîte, sans en emprunter ?",
   "ppcm": "Deux recettes. L’une demande trois œufs et deux citrons, l’autre deux œufs et trois citrons. Tu veux un panier qui permette de faire l’une ou l’autre, sans rien acheter de trop. Combien d’œufs et de citrons mets-tu ?",
   "premiers-entre-eux": "13 n’a que deux diviseurs positifs. Pour partager autre chose que 1 avec lui, il faut donc partager le second. Écris les premiers entiers qui ont ce diviseur. Que remarques-tu ?",
-  "premier-produit": "Relis Gauss : il y a deux hypothèses. La première, « *p* divise le produit », est écrite. La seconde parle de ce que *p* et le facteur à enlever ont en commun. Que partagent-ils, si *p* n’a que deux diviseurs ?",
+  "premier-produit": "Tu veux enlever *a* du produit. Gauss a deux hypothèses. La première, « *p* divise le produit », est écrite. La seconde parle de ce que *p* et *a* ont en commun. Que partagent-ils, si *p* n’a que deux diviseurs ?",
   "carre": "Un carré est un produit de deux facteurs identiques. Un nombre premier doit diviser l’un des deux. Or ils sont pareils. Que peux-tu en dire ? Et peux-tu en dire plus ?",
   "deux-diviseurs": "6, c’est une brique 2 et une brique 3. 10, c’est une brique 2 et une brique 5. Une seule brique 2 peut servir aux deux. Quelle est la plus petite boîte qui contient ce qu’il faut ?",
   "deux-preuve": "*b* doit trouver toutes ses briques dans *a* et *k* réunis. Mais *a* n’a aucune brique de *b*. Où sont-elles donc toutes ?",

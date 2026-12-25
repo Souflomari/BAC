@@ -26,7 +26,7 @@ export function scenesAf(ctx, O) {
       E("circle", { cx: CX, cy: CY, r: R, class: "k-dim nofill", "stroke-width": 2.5 }, g);
       this.A = Array.from({ length: 12 }, () => ({ l: E("line", { class: "k-a", "stroke-width": 4, "stroke-linecap": "round" }, g), h: E("path", { class: "s-a" }, g) }));
       this.C = Array.from({ length: 13 }, () => ({ c: E("circle", { r: 8, class: "s-ink" }, g), t: fx(g, 0, 0, "", "s-ink af-f", "middle", 34) }));
-      this.P = Array.from({ length: 6 }, () => { const G = E("g", {}, g); E("circle", { r: 26, class: "cell hl-a", "stroke-width": 3 }, G); return { G, t: fx(G, 0, 12, "", "s-ink af-f", "middle", 34) }; });
+      this.P = Array.from({ length: 6 }, () => { const G = E("g", {}, g); E("circle", { r: 26, class: "cell" }, G); E("circle", { r: 26, class: "cell hl-a", "stroke-width": 3 }, G); return { G, t: fx(G, 0, 12, "", "s-ink af-f", "middle", 34) }; });
       this.pion = E("circle", { r: 17, class: "s-a" }, g);
       this.L = Array.from({ length: 6 }, (_, i) => fx(g, 620, 236 + i * 68, "", "s-ink af-f", "start", 36));
     },

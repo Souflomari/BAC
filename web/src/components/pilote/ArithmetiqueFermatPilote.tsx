@@ -22,7 +22,7 @@ export function ArithmetiqueFermatPilote({ premiere }: { premiere?: PremiereEtap
       pourquoi={
         <>
           <li>
-            <b>Une énigme à trancher.</b> Combien de chiffres se répètent dans 1 ÷ 41 ? Fermat répond presque sans calcul.
+            <b>Une énigme à trancher.</b> Combien de chiffres se répètent dans 1 ÷ 41 ? Fermat répond presque sans calcul.
           </li>
           <li>
             <b>Une horloge des restes.</b> Tu vois pourquoi une grande puissance revient toujours au départ.

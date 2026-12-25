@@ -88,9 +88,9 @@ P = pari ; Q = question à choix, second essai après l'indice ; S = l'élève s
 **18. `produit`, Q.** 3⁶ × 6! ≡ 6! [7], ligne suivante : ✓ 3⁶ ≡ 1, car 7 ne divise pas 6! ; ✗ 0 ; ✗ 6!.
 **19. `preuve-generale`, Q.** Même preuve en a et p. Pourquoi p ne divise-t-il pas (p − 1)! ? ✓ il ne divise aucun des facteurs ; ✗ p > (p − 1)! ; ✗ p ne divise pas a.
 **20. `fermat`, Q.** Laquelle le théorème donne-t-il ? ✓ 5¹² ≡ 1 [13] ; ✗ 26¹² ≡ 1 [13] ; ✗ 5⁸ ≡ 1 [9] (C8).
-**21. `forme-p`, Q.** a^p ≡ a [p] : et si p divise a ? ✓ encore vrai, 0 ≡ 0 ; ✗ faux, a^p ≡ 1 ; ✗ faux, a^p ≡ p − 1.
+**21. `forme-p`, Q.** a^p ≡ a [p] : et si p divise a ? a^p est congru : ✓ à 0, et a aussi (la forme reste vraie) ; ✗ à 1, mais pas a ; ✗ à 1, et a aussi.
 **22. `restes`, S.** 1 ÷ 13 : restes 1, 10, 9, 12, puis 3. Erreurs : 120, 9 (C1). Après k chiffres : 10^k.
-**23. `retour-periode`, Q.** 10⁴⁰ ≡ 1 [41], motif de longueur d, 40 = dq + r. Pourquoi r = 0 ? ✓ sinon le motif serait plus court ; ✗ car 41 est premier ; ✗ car 10 divise 40.
+**23. `retour-periode`, Q.** 10⁴⁰ ≡ 1 [41], motif de longueur d, 40 = dq + r. Pourquoi r = 0 ? ✓ un motif plus court est impossible ; ✗ le module est premier ; ✗ un reste est plus petit que le module.
 
 ### Partie 5. S'en servir
 **24. `reduire`, S.** 2¹⁰⁰ modulo 13 : 3. Erreurs : 1, 5, 16 (C9).
@@ -100,7 +100,7 @@ P = pari ; Q = question à choix, second essai après l'indice ; S = l'élève s
 **28. `moitie`, Q.** p en lettre : le carré de a^{(p−1)/2} : ✓ a^{p−1} ; ✗ a^{(p−1)²/4} ; ✗ a^{(p+1)/2}. Après : ±1.
 **29. `aucune`, S.** x² ≡ 3 [7] et x⁶ ≡ 1 : x⁶ par x², donc 6. Erreurs : 1, 2, 27.
 **30. `litteral`, Q.** x² ≡ 5 [p] : à quelle puissance élever ? ✓ (p − 1)/2 ; ✗ p − 1 ; ✗ p − 2.
-**31. `deux-exposants`, Q.** x⁷ ≡ 1 et x¹⁰ ≡ 1 [11] : ✓ comparer (x⁷)³ et (x¹⁰)² ; ✗ multiplier x⁷ par x¹⁰ ; ✗ élever x⁷ au carré.
+**31. `deux-exposants`, Q.** x⁷ ≡ 1 et x¹⁰ ≡ 1 [11] : quelle puissance calculer de deux façons ? ✓ x²¹ ; ✗ x¹⁷ ; ✗ x¹⁴. L'égalité 21 = 2 × 10 + 1 ne paraît qu'après la réponse.
 
 ### Partie 6. Deux modules à la fois
 **32. `systeme`, S.** x ≡ 2 [5], x ≡ 3 [7] : la plus petite solution positive, 17. Erreurs : 3 (k), 12, 52.

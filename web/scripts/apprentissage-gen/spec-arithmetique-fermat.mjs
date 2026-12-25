@@ -43,7 +43,7 @@ export default {
     "deux-exposants": ["PUI", "-", "-", "-"],
     fondre: ["PRE", "-", MO, "-"],
     "bac-geste": ["PRE", "-", PR, "-"],
-    "bac-fermat": ["PRE", "-", FC, PR],
+    "bac-fermat": ["PRE", "-", FC, FC],
     "bac-douze": ["PUI", "-", CE, PU],
     "bac-conclure": ["CON", "-", "-", "-"],
     "seul-premiers": ["PRE", "-", "-", "-"],
