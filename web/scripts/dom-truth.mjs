@@ -201,7 +201,7 @@ const BATTERY = [
   // ── U1 table (the audit's measured victims) ──
   { name: "notion masthead h1 (A3 display-lg)", page: NOTION, sel: "h1", text: "Oscillations", fontKey: "display-lg", lineHeight: true, weight: "700", family: "Archivo", colorVar: "--color-text-primary" },
   // (ADR 0055) L'accueil ouvre sur une énigme ; la carte de session et le programme n'y sont plus (/matieres).
-  { name: "home h1", page: "/", sel: "h1", text: "Comment savoir son âge", fontKey: "display", weight: "700", family: "Archivo" },
+  { name: "home h1", page: "/", sel: "h1", text: "Comment savoir", fontKey: "display", weight: "700", family: "Archivo" },
   // (G-04-001, accepté dans DECISIONS.md) Le slogan « Deux heures calmes, une notion à fond. » a été retiré de l'accueil.
   { name: "matières h1", page: "/matieres", sel: "h1", text: "Les matières", fontKey: "display", weight: "700", family: "Archivo" },
   // (Persistance-wave, 2026-07-07) shelf collapsed per matière — the trigger's
@@ -3402,7 +3402,7 @@ try {
       "révision faite": [...manquees, etape(1, "radioactivite", 12, 45), ...["a", "b", "c"].map((g) => exo(0, "suites", g, true, "revision_reponse"))],
     };
     const attendus = {
-      "jamais venu": (m) => m.h1.length === 1 && /son âge/.test(m.h1[0]) && m.enigme && !m.reprise && m.primaire.join() === "/pilote/radioactivite",
+      "jamais venu": (m) => m.h1.length === 1 && /son\sâge/.test(m.h1[0]) && m.enigme && !m.reprise && m.primaire.join() === "/pilote/radioactivite",
       revenu: (m) => m.h1.join() === "Décroissance radioactive" && !m.enigme && /étape 12 sur 45/.test(m.texte) && m.primaire.join() === "/pilote/radioactivite" && m.revision && /manquée il y a 3 jours/.test(m.texte),
       "rien à revoir": (m) => m.h1.join() === "Les limites" && /Rien à revoir aujourd’hui/.test(m.texte) && !m.revision && m.primaire.join() === "/pilote/limites/exercices",
       "révision faite": (m) => /C’est fait pour aujourd’hui/.test(m.texte) && !m.revision,

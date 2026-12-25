@@ -78,7 +78,7 @@ function Scene() {
       <g data-vue="depart" className="text-signal">
         <path d="M222 178 L262 156" stroke="currentColor" strokeWidth={2} />
         <rect x={262} y={130} width={74} height={34} className="fill-surface-base" stroke="currentColor" strokeWidth={2} />
-        <text x={299} y={153} textAnchor="middle" fontSize={17} fontWeight={700} className="fill-current font-ui">âge ?</text>
+        <text x={299} y={153} textAnchor="middle" fontSize={17} fontWeight={700} className="fill-current font-ui">{"âge\u202f?"}</text>
       </g>
       <g data-vue="couches" className="fill-current text-signal font-ui" fontSize={15} fontWeight={600}>
         <path d="M30 84 V262 M23 252 L30 263 L37 252" fill="none" stroke="currentColor" strokeWidth={2.4} />
