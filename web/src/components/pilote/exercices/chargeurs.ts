@@ -60,6 +60,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   "oscillateur-elastique": () => import("./oscillateur-elastique.js"),
   "energie-ressort": () => import("./energie-ressort.js"),
   rotation: () => import("./rotation.js"),
+  esterification: () => import("./esterification.js"),
   dechets: () => import("./dechets.js"),
   denombrement: () => import("./denombrement.js"),
   conditionnelles: () => import("./conditionnelles.js"),

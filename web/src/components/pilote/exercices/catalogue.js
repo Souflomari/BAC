@@ -58,6 +58,7 @@ import { EXERCICES as particuleChargee } from "./particule-chargee.js";
 import { EXERCICES as oscillateurElastique } from "./oscillateur-elastique.js";
 import { EXERCICES as energieRessort } from "./energie-ressort.js";
 import { EXERCICES as rotation } from "./rotation.js";
+import { EXERCICES as esterification } from "./esterification.js";
 import { EXERCICES as dechets } from "./dechets.js";
 import { EXERCICES as denombrement } from "./denombrement.js";
 import { EXERCICES as conditionnelles } from "./conditionnelles.js";
@@ -116,6 +117,7 @@ export const CATALOGUE = {
   "oscillateur-elastique": oscillateurElastique,
   "energie-ressort": energieRessort,
   rotation,
+  esterification,
   dechets,
   denombrement,
   conditionnelles,
