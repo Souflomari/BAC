@@ -1661,6 +1661,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} + 10^{-3}.v^2 + 0{,}1 = 0}'
             note: "Division par m = 60 : 6/60 = 0,1 et 0,06/60 = 1 × 10⁻³ — la forme imprimée retombe exactement."
       - id: q2-2
+        revoir: pc/chute-mouvements-plans
         stem: |-
           **2-2-** (1 pt) En exploitant le tableau ci-contre, et en utilisant la méthode d'Euler, calculer les valeurs : $a_{i+1}$ et $v_{i+2}$.
 

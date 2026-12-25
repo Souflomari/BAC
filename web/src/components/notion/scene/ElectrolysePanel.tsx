@@ -131,7 +131,7 @@ export function ElectrolysePanel({ scene, className }: { scene: Scene3DDescripto
     e: useRef<HTMLSpanElement>(null),
     temoin: useRef<HTMLSpanElement>(null),
   };
-  const repRefs = useRef(Object.fromEntries(REPERES_PORTE.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES_PORTE)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES_PORTE.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES_PORTE)[number], React.RefObject<HTMLSpanElement | null>>);
 
   // ── Le pari : il attend la course ENTIÈRE (la balance répond à la durée réglée) ──
   const finie = phase === "finie";

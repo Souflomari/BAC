@@ -364,6 +364,17 @@ B24.cercle = cercle3(B24.z1, B24.z2, B24.z3);
 check(presque(B24.cercle.c.x, -0.5) && presque(B24.cercle.c.y, 0.5) && presque(B24.cercle.r, Math.sqrt(10) / 2) && presque(dist(B24.z4, B24.cercle.c), B24.cercle.r), "bac 2024 : k = −2, les quatre points sur le cercle de centre −½ + ½i, de rayon √10/2");
 check(!presque(dist(cscal(3, B24.m), B24.cercle.c), B24.cercle.r), "bac 2024 : k = 3 ne convient pas");
 
+/** SM 2025 normale, exercice 2, partie II, question 1 a) : a = 1, λ = 2 pour la figure ; 1/h = 1/a + 1/b */
+export const B25 = { a: C(1), l: 2 };
+B25.b = cmul(C(0, B25.l), B25.a);
+B25.h = cdiv(cmul(B25.a, B25.b), cadd(B25.a, B25.b));
+B25.q = cdiv(B25.h, csub(B25.b, B25.a));
+check(ceq(B25.h, C(Q(4, 5), Q(2, 5))) && ceq(B25.q, C(Q(0), Q(-B25.l, B25.l ** 2 + 1))), "bac 2025 : h = (4 + 2i)/5 et h/(b − a) = −λi/(λ² + 1)");
+{ // l'équerre en H, entre (OH) et (AB)
+  const H = cn(B25.h), s = 0.11 / Math.sqrt(5), u = { x: -2 * s, y: -s }, v = { x: -s, y: 2 * s }, plus = (...w) => w.reduce((p, q) => ({ x: p.x + q.x, y: p.y + q.y }), H);
+  B25.eq = [[plus(u), plus(u, v)], [plus(u, v), plus(v)]];
+}
+
 /* ---------- partie 8 : le bilan ---------- */
 export const Q1 = { rap: 2 };                                                   // la copie : le quotient de quotients vaut 2, réel
 export const Q2 = { w: ci, k: 3 };                                              // z′ − i = 3i(z − i)
@@ -397,6 +408,7 @@ export const VUES = {
   med: { x0: -3.5, x1: 5.5, y0: -3.2, y1: 3.4 },
   bar: { x0: -1.2, x1: 5.2, y0: -1.2, y1: 3.2 },
   b21: { x0: -3, x1: 4.5, y0: -1, y1: 6.5 },
+  b25: { x0: -0.9, x1: 1.9, y0: -0.4, y1: 2.3 },
   b24: { x0: -2.6, x1: 1.8, y0: -1.4, y1: 2.6 },
 };
 const e = (k, mode = "svg") => expStr(k, mode);
@@ -427,6 +439,7 @@ export const PTS = {
   b21a: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur")],
   b21b: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 2, "dl"), P(B21.p, "*P*", 2, "ul"), P(B21.q, "*Q*", 2, "ur")],
   b21c: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 1, "dl"), P(B21.p, "*P*", 1, "ul"), P(B21.q, "*Q*", 1, "ur"), P(B21.k, "*K*", 2, "ur")],
+  b25: [P(B25.a, "*A*", 1, "ur"), P(B25.b, "*B*", 1, "ur"), P(B25.h, "*H*", 2, "ur")],
   b24a: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur")],
   b24b: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur")],
   b24c: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur"), P(B24.z4, "*M*_{4}", 2, "dl")],
@@ -451,6 +464,7 @@ export const SEGS = {
   b21a: [{ a: B21.a, b: B21.b, g: 1, cls: "k-ink" }, { a: B21.b, b: B21.c, g: 1, cls: "k-ink" }, { a: B21.c, b: B21.a, g: 1, cls: "k-ink" }],
   b21b: [{ a: B21.a, b: B21.b, g: 1, cls: "k-dim" }, { a: B21.b, b: B21.c, g: 1, cls: "k-dim" }, { a: B21.c, b: B21.a, g: 1, cls: "k-dim" }, { a: B21.p, b: B21.d, g: 2, cls: "k-ink" }, { a: B21.d, b: B21.q, g: 2, cls: "k-ink" }, { a: B21.p, b: B21.q, g: 2, cls: "k-ink" }],
   b21c: [{ a: B21.a, b: B21.b, g: 1, cls: "k-dim" }, { a: B21.b, b: B21.c, g: 1, cls: "k-dim" }, { a: B21.c, b: B21.a, g: 1, cls: "k-dim" }, { a: B21.p, b: B21.d, g: 1, cls: "k-ink" }, { a: B21.d, b: B21.q, g: 1, cls: "k-ink" }, { a: B21.p, b: B21.q, g: 1, cls: "k-ink" }],
+  b25: [{ a: B25.a, b: B25.b, g: 1, cls: "k-ink" }, { a: C(0), b: B25.h, g: 2, cls: "k-a" }, ...B25.eq.map(([a, b]) => ({ a, b, g: 3, cls: "k-ink" }))],
   b24a: [{ a: C(0), b: B24.z1, g: 1, cls: "k-dim" }, { a: C(0), b: B24.z2, g: 1, cls: "k-dim" }],
   b24b: [{ a: C(0), b: B24.z1, g: 1, cls: "k-dim" }, { a: C(0), b: B24.z2, g: 1, cls: "k-dim" }, { a: B24.z2, b: B24.z3, g: 1, cls: "k-dim" }],
 };

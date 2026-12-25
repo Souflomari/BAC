@@ -3,7 +3,7 @@
 /**
  * Leçon « L'oscillateur élastique : solide et ressort horizontal », V3 (plan : docs/refonte/specs/oscillateur-elastique.md).
  *
- * Dix parties, 36 étapes : l'énigme (peser un astronaute avec un ressort), ce qu'il faut savoir, lâcher le solide, l'équation,
+ * Dix parties, 37 étapes : l'énigme (peser un astronaute avec un ressort), ce qu'il faut savoir, lâcher le solide, l'équation,
  * les réglages, la vitesse et l'accélération, le frottement, la résonance, trois sujets du bac (SVT 2019 R, PC 2023 R, SM 2022 R),
  * le retour à l'énigme et le bilan. Toutes les filières ; aucune étape hors du programme SVT.
  *
@@ -16,7 +16,7 @@ import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./oscillateur-elastique-autrement";
 import {
   fr, outilsMvt, periode, SAV, SAV_T, SAV_CM, SAV_DIV, M, K, T0, X1, X2, TR, XL, FA, T4M, CIB, REG, reussi, RAP, RAP_T, RAP_INV,
-  RAP_2PI, LV, LV_X, LV_F, RD, RD_T, RD_K, RD_SC, RD_G, TAU_F, EXC, RES, S19, P23, S22, AST, AST_T, AST_M, AST_H,
+  RAP_2PI, LV, LV_X, LV_F, RD, RD_T, RD_K, RD_SC, RD_G, TAU_F, EXC, RES, S19, P23, P25, S22, AST, AST_T, AST_M, AST_H,
 } from "./oscillateur-elastique-outils";
 import { scenesA } from "./oscillateur-elastique-scenes-a";
 import { scenesB } from "./oscillateur-elastique-scenes-b";
@@ -540,6 +540,20 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>a est fausse aussi : on lit ${fr(S22.T, 1)} s entre deux crêtes. La réponse du sujet est donc 1.</p><p class="small">Question 2-2 : l’amortissement est fluide, car l’enveloppe des crêtes est une courbe, pas une droite.</p>` },
       } },
+    { cle: "bac-redige", beat: 8, scene: "courbe", tag: pcs, set: C("pc25", { tit: "PC 2025 N, figure 3", sub: "" }), sujet: "rédiger la question 2-1 (sujet 2025)",
+      text: ["Un dernier sujet, sans aide. « On écarte (S) de sa position d’équilibre dans le sens positif d’une distance *X*_{m} et on le lâche sans vitesse initiale à un instant choisi comme origine des dates (*t* = 0). »", `La position s’écrit *x*(*t*) = *X*_{m}·cos(2π*t*/*T*_{0} + φ). Question 2-1 (${pts(P25.bareme)} pt) : « Déterminer les valeurs de : *T*_{0}, *X*_{m} et φ. »`],
+      etats: [{ p: { rv: 1 } }],   // ce que « comparer » révèle, pour le cadrage
+      redige: {
+        sur: P25.bareme, p: { rv: 1 }, consigne: "Prends une feuille. Justifie chaque valeur par une lecture ou une formule. Ensuite, on compare.",
+        indices: ["Lis le nom de l’axe vertical : l’amplitude *X*_{m} ne se lit pas directement. Quelle vitesse, elle, se lit ?", "Relie *V*_{max} à *X*_{m} et *T*_{0}. Pour φ, écris *x*(0) avec la formule, puis avec l’énoncé."],
+        lignes: [
+          { t: `J’ai lu la période : une oscillation dure deux divisions de 1 s, donc *T*_{0} = ${fr(P25.T, 0)} s.`, p: 0.25 },
+          { t: "J’ai écrit <span class=\"nw\">*V*_{max} = 2π·*X*_{m}/*T*_{0}</span>, donc <span class=\"nw\">*X*_{m} = *V*_{max}·*T*_{0}/(2π)</span>.", p: 0.125 },
+          { t: `J’ai la valeur : <span class="nw">*X*_{m} = ${fr(P25.V * 100, 1)}·10^{−2} × ${fr(P25.T, 0)}/(2π)</span> <span class="nw">≈ ${fr(P25.X * 100, 1)}·10^{−2} m</span>.`, p: 0.125 },
+          { t: "J’ai justifié φ : à *t* = 0, *x* = *X*_{m}, donc cos φ = 1 et φ = 0.", p: 0.25 },
+        ],
+        note: `${fr(P25.X * 100, 1)} cm : c’est la même réponse. Le sujet compte ${pts(P25.bareme)} point pour cette question. Le partage ligne par ligne est le nôtre.`,
+      } },
 
     /* ===== 9. Retour et bilan ===== */
     { cle: "retour", beat: 9, scene: "mobile", set: R({ siege: 1, X: X2, T: AST_T, tps: dates(0, AST_T), tit: "Peser sans balance", sub: "on connaît *K*, on chronomètre *T*_{0}" }), sujet: "la masse à partir de la période",
@@ -586,6 +600,7 @@ return monterLecon(root, (ctx) => {
       st.text = () => { const v = f(); return (Array.isArray(v) ? v : [v]).filter((x) => x != null && x !== "").map(pctP); };
     } else st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
     if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); });
+    if (st.redige) { const R = st.redige; R.consigne = pct(ix(R.consigne)); R.note = pct(ix(R.note)); R.indices = R.indices.map((x) => pct(ix(x))); R.lignes.forEach((l) => { l.t = pct(ix(l.t)); }); }
     pctOpts(st.pari); pctOpts(st.verifie);
   });
 

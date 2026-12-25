@@ -32,7 +32,7 @@ export const LN_FONCTION: CatalogueLecon = {
   lecon: "ln-fonction",
   matiere: "maths",
   signature:
-    "feuille-pari,feuille-curseur,savoir,sav-rappel,sans-fin,zero-plus,tableau-ln,tangente1,position-pari,preuve-tangente,taux-1,habille,mercator,course-pari,course-preuve,croissances-nom,x-ln-x,branche,rappel,retour-carre,retour-direction,ln-u,ln-u-signe,ln-u-nom,ln-3x,etude-0,etude-inf,etude-derivee,etude-signe,etude-signe-f,etude-solutions,bac,bac-calc,bac-lim,bac-branche,bac-copie,bac-2,bac-2-inf,bac-2-fin,log-nom,log-calc,log-equation,q1,q2,q3,fin",
+    "feuille-pari,feuille-curseur,savoir,sav-rappel,sans-fin,zero-plus,tableau-ln,tangente1,position-pari,preuve-tangente,taux-1,habille,mercator,course-pari,course-preuve,croissances-nom,x-ln-x,branche,rappel,retour-carre,retour-direction,ln-u,ln-u-signe,ln-u-nom,ln-3x,etude-0,etude-inf,etude-derivee,etude-signe,etude-signe-f,etude-solutions,bac,bac-calc,bac-lim,bac-branche,bac-copie,bac-2,bac-2-inf,bac-2-fin,bac-redige,log-nom,log-calc,log-equation,q1,q2,q3,fin",
   questions: {
     "feuille-pari": { capacites: [], juste: null, options: [{ t: "l’atteint, à quelques mètres", e: "aucune" }, { t: "l’atteint, plus loin que la Lune", e: "aucune" }, { t: "ne l’atteint jamais, elle plafon", e: "aucune" }] },
     savoir: { capacites: [], juste: 0, options: [{ t: "2", e: "aucune" }, { t: "0,5", e: "lnf.pente-abscisse-confondues" }, { t: "−0,69", e: "lnf.pente-abscisse-confondues" }] },

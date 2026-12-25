@@ -380,6 +380,22 @@ const STEPS=[
     [NW(`]−∞, ln ${R2.r2}]`),true,`Oui : le trinôme est négatif pour ${fr(R2.r1,0)} ≤ <i>t</i> ≤ ${R2.r2}. Comme <i>t</i> = eˣ > 0, il reste eˣ ≤ ${R2.r2}, soit <i>x</i> ≤ ln ${R2.r2}.`],
     [NW(`[${fr(R2.r1,0)}, ${R2.r2}]`),false,`Tu as donné l’ensemble des <i>t</i>. Il faut revenir à <i>x</i> avec <i>t</i> = eˣ, et <i>t</i> > 0 écarte les valeurs négatives.`,'On a posé t = eˣ. Cet ensemble est-il celui des x ?'],
     [NW(`]0, ln ${R2.r2}]`),false,`Tu as confondu <i>t</i> > 0 et <i>x</i> > 0. C’est <i>t</i> = eˣ qui est positif : <i>x</i> = −1 convient, car e<sup>−1</sup> ≈ ${fr(EXP_MOINS1,2)} est dans ]0, ${R2.r2}].`,`Essaie x = −1 : eˣ est-il dans ]0, ${R2.r2}] ?`]]),reveal:[{p:{dom:1},d:700},{p:{rej:1,back:1},d:1000}]}}
+,
+{cle:'bac-redige',beat:10,scene:'bac',set:{ex2:0,f:0,dom:0,roots:0,back:0,neg:0,rej:0,an:1,cb:0},sujet:'rédiger : une équation en exp, puis un signe',
+  text:['Un autre sujet, sans aide : Sciences expérimentales 2020, session normale, problème.','(Δ) est la droite de la question 2 a). À toi d’écrire la question 2 b) en entier.'],
+  html:()=>`<div class="lg-copie">${[
+    `On considère la fonction numérique <i>f</i> définie sur ℝ par ${M('{f(x)=-x+\\dfrac{5}{2}}','f(x) = −x + 5/2')} ${M('{-\\dfrac{1}{2}e^{x-2}\\left(e^{x-2}-4\\right)}','− ½ e^(x−2) (e^(x−2) − 4)')} et (<i>C</i>) sa courbe représentative […]`,
+    `2. a) […] la droite (Δ) d’équation ${M('{y=-x+\\dfrac{5}{2}}','y = −x + 5/2')} […]`,
+    `b) (0,75) Résoudre l’équation ${M('{e^{x-2}-4=0}','e^(x−2) − 4 = 0')} puis montrer que la courbe (<i>C</i>) est au dessus de (Δ) sur l’intervalle ${M('\\left]-\\infty,2+\\ln 4\\right]',']−∞, 2 + ln 4]')} et en dessous de (Δ) sur l’intervalle ${M('\\left[2+\\ln 4,+\\infty\\right[','[2 + ln 4, +∞[')}`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`,
+  redige:{sur:0.75,p:{cb:1},consigne:'Prends une feuille. Écris la résolution, puis l’étude du signe. Ensuite, on compare.',
+    indices:['Une courbe est au-dessus d’une droite là où <i>f</i>(<i>x</i>) − <i>y</i> est positif. Écris cette différence.','Dans le produit, un des deux facteurs garde toujours le même signe : lequel ? Le signe de l’autre se lit autour de la solution de l’équation.'],
+    lignes:[
+      {t:`J’ai résolu : ${M('e^{x-2}=4','e^(x−2) = 4')} équivaut à ${M('x-2=\\ln 4','x − 2 = ln 4')}, donc ${M('{x=2+\\ln 4.}','x = 2 + ln 4.')}`,p:0.25},
+      {t:`J’ai écrit la différence : ${M('{f(x)-\\left(-x+\\dfrac{5}{2}\\right)}','f(x) − (−x + 5/2)')} ${M('{=-\\dfrac{1}{2}e^{x-2}\\left(e^{x-2}-4\\right).}','= −½ e^(x−2) (e^(x−2) − 4).')}`,p:0.125},
+      {t:`J’ai dit que ${M('e^{x-2}>0','e^(x−2) > 0')} : la différence a le signe contraire de ${M('e^{x-2}-4','e^(x−2) − 4')}.`,p:0.125},
+      {t:`Pour ${M('x\\le 2+\\ln 4','x ≤ 2 + ln 4')}, j’ai ${M('e^{x-2}\\le 4','e^(x−2) ≤ 4')} car exp est croissante : la différence est positive, (<i>C</i>) est au-dessus de (Δ).`,p:0.125},
+      {t:`Pour ${M('x\\ge 2+\\ln 4','x ≥ 2 + ln 4')}, elle est négative : (<i>C</i>) est en dessous de (Δ).`,p:0.125}],
+    note:'Un tableau de signes complet vaut les deux dernières lignes. 2 + 2 ln 2 est le même nombre que 2 + ln 4. Le sujet compte 0,75 point ; le partage ligne par ligne est le nôtre.'}}
 
 /* ===== 11. bilan ===== */
 ,{cle:'q1',beat:11,scene:'quiz',set:{qi:0,rv:0},sujet:'e puissance (a + b)',

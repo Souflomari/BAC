@@ -31,7 +31,7 @@ export const EAUX: CatalogueLecon = {
   lecon: "eaux",
   matiere: "svt",
   signature:
-    "poissons,flacon,qui,dbo5,dco,courant,remonte,regler,reference,grille,chaine,bac-copie,claire,habitants,algues,ordre,rappel,sahla,cout,nappe,sante,maladie,grebes,monte,moule,hypothese,cochenille,bac-puits,bac-comparer,bac-irrigation,bac-mesures,retour-poissons,bioplastique,seul-fbc,seul-decision,definir,fin",
+    "poissons,flacon,qui,dbo5,dco,courant,remonte,regler,reference,grille,chaine,bac-copie,claire,habitants,algues,ordre,rappel,sahla,cout,nappe,sante,maladie,grebes,monte,moule,hypothese,cochenille,bac-puits,bac-comparer,bac-irrigation,bac-mesures,retour-poissons,bioplastique,seul-fbc,seul-decision,bac-redige,definir,fin",
   questions: {
     poissons: { capacites: [], juste: null, options: [{ t: "Je cherche un poison", e: "aucune" }, { t: "Je mesure le dioxygène de l’eau", e: "aucune" }, { t: "Je mesure la température de l’ea", e: "aucune" }] },
     flacon: { capacites: [], juste: null, options: [{ t: "Dans le flacon sans sucre", e: "aucune" }, { t: "Dans le flacon avec le sucre", e: "aucune" }, { t: "Pareil : le sucre n’est pas viva", e: "aucune" }] },

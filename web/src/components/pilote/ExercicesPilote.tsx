@@ -31,8 +31,9 @@ import { NIVEAUX, normaliser } from "./exercices/modele";
 import { SEANCES } from "./exercices/seances";
 import { chargerDocuments } from "./exercices-document/chargeurs";
 import type { ExerciceDocument } from "./exercices-document/registre";
-import { lireNombre, proche } from "./exercices/nombre";
+import { lireAvecUnite, proche } from "./exercices/nombre";
 import { formule, rendre, typo } from "./exercices/texte";
+import { htmlStable } from "@/lib/html-stable";
 
 type Gabarit = any;
 type Tirage = any;
@@ -335,9 +336,15 @@ export function ExercicesPilote({
         if (p?.erreur) erreur = p.erreur;
       }
     } else {
-      const v = lireNombre(s.saisie);
+      const { v, autre } = lireAvecUnite(s.saisie, q.unite);
       if (!Number.isFinite(v)) {
-        maj((x) => ({ ...x, q: x.q.map((y, i) => (i === j ? { ...y, message: "Écris un nombre (par exemple 0,69 ou 8,0 × 10^6)." } : y)) }));
+        // une autre unité, ou pas un nombre : ce n'est pas encore un essai
+        const dit = autre
+          ? q.unite
+            ? "Donne ta réponse dans l’unité écrite à droite de la case."
+            : "Écris le nombre seul, sans rien derrière."
+          : "Écris un nombre (par exemple 0,69 ou 8,0 × 10^6).";
+        maj((x) => ({ ...x, q: x.q.map((y, i) => (i === j ? { ...y, message: dit } : y)) }));
         return;
       }
       juste = proche(v, q.reponse, q.tol);
@@ -534,7 +541,7 @@ export function ExercicesPilote({
               <h3 className="exos-h3">Les erreurs classiques que tu as rencontrées</h3>
               <ul className="exos-liste">
                 {[...new Set(vues)].map((v) => (
-                  <li key={v} dangerouslySetInnerHTML={{ __html: rendre(v) }} />
+                  <li key={v} dangerouslySetInnerHTML={htmlStable(rendre(v))} />
                 ))}
               </ul>
               <p className="exos-petit">
@@ -591,8 +598,8 @@ export function ExercicesPilote({
           <span title={ex.capacites.join(" · ")}>{libelleCadre(libelles[ex.capacites[0]] ?? ex.capacites[0])}</span>
           {ex.filieres && <span>filières {ex.filieres.join(", ")} seulement</span>}
         </p>
-        <div className="exos-enonce" dangerouslySetInnerHTML={{ __html: rendre(tirage.enonce) }} />
-        {tirage.figure && <div className="exos-figure" dangerouslySetInnerHTML={{ __html: tirage.figure }} />}
+        <div className="exos-enonce" dangerouslySetInnerHTML={htmlStable(rendre(tirage.enonce))} />
+        {tirage.figure && <div className="exos-figure" dangerouslySetInnerHTML={htmlStable(tirage.figure)} />}
         <ol className="exos-questions">
           {tirage.questions.map((q: any, j: number) => {
             const s = e.q[j];
@@ -601,7 +608,7 @@ export function ExercicesPilote({
               <li key={j} className={s.juste ? "juste" : s.essais ? "essaye" : ""}>
                 <div className="exos-q">
                   <span className="exos-lettre">{lettre(j)})</span>
-                  <span id={`${id}-l`} dangerouslySetInnerHTML={{ __html: rendre(q.q) }} />
+                  <span id={`${id}-l`} dangerouslySetInnerHTML={htmlStable(rendre(q.q))} />
                 </div>
                 {q.type === "qcm" ? (
                   <div className="exos-opts" role="radiogroup" aria-labelledby={`${id}-l`}>
@@ -616,7 +623,7 @@ export function ExercicesPilote({
                             maj((x) => ({ ...x, q: x.q.map((y, i) => (i === j ? { ...y, choix: m, message: null } : y)) }))
                           }
                         />
-                        <span dangerouslySetInnerHTML={{ __html: rendre(o.t) }} />
+                        <span dangerouslySetInnerHTML={htmlStable(rendre(o.t))} />
                       </label>
                     ))}
                   </div>
@@ -641,7 +648,7 @@ export function ExercicesPilote({
                         if (ev.key === "Enter") verifier(j);
                       }}
                     />
-                    {q.unite && <span className="exos-unite" dangerouslySetInnerHTML={{ __html: rendre(q.unite) }} />}
+                    {q.unite && <span className="exos-unite" dangerouslySetInnerHTML={htmlStable(rendre(q.unite))} />}
                   </div>
                 )}
                 <div className="exos-q-actions">
@@ -669,12 +676,12 @@ export function ExercicesPilote({
                   )}
                 </div>
                 {e.indices.includes(j) && q.indice && (
-                  <p className="exos-indice" dangerouslySetInnerHTML={{ __html: rendre("Indice : " + q.indice) }} />
+                  <p className="exos-indice" dangerouslySetInnerHTML={htmlStable(rendre("Indice : " + q.indice))} />
                 )}
                 <p
                   className={`exos-retour${s.juste ? " ok" : s.message ? " ko" : ""}`}
                   aria-live="polite"
-                  dangerouslySetInnerHTML={{ __html: s.message ? rendre(s.message) : "" }}
+                  dangerouslySetInnerHTML={htmlStable(s.message ? rendre(s.message) : "")}
                 />
               </li>
             );
@@ -702,9 +709,9 @@ export function ExercicesPilote({
               <ol className="exos-lignes">
                 {tirage.correction.slice(0, e.lignes).map((l: any, i: number) => (
                   <li key={i}>
-                    {l.tex && <span className="exos-f" dangerouslySetInnerHTML={{ __html: formule(l.tex) }} />}
-                    {l.t && <span className="exos-t" dangerouslySetInnerHTML={{ __html: rendre(l.t) }} />}
-                    {l.r && <span className="exos-r" dangerouslySetInnerHTML={{ __html: rendre(l.r) }} />}
+                    {l.tex && <span className="exos-f" dangerouslySetInnerHTML={htmlStable(formule(l.tex))} />}
+                    {l.t && <span className="exos-t" dangerouslySetInnerHTML={htmlStable(rendre(l.t))} />}
+                    {l.r && <span className="exos-r" dangerouslySetInnerHTML={htmlStable(rendre(l.r))} />}
                   </li>
                 ))}
               </ol>

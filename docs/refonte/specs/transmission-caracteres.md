@@ -47,7 +47,7 @@
 
 ## 0. La leçon livrée (état au 2026-11-24)
 
-Ce plan a été écrit avant la leçon. La leçon livrée (`web/src/components/pilote/transmission-moteur.js`) compte **53 étapes** : la relecture pédagogique et visuelle du 2026-11-24 en a fusionné, retiré ou déplacé plusieurs. **Le fichier de la leçon fait foi** ; les sections 1 à 8 ci-dessous restent le plan d'origine (raisons, sources, leurres), avec ses comptes d'étapes d'alors. L'ordre livré :
+Ce plan a été écrit avant la leçon. La leçon livrée (`web/src/components/pilote/transmission-moteur.js`) compte **54 étapes** (la 54ᵉ, `bac-redige`, ajoutée le 2026-12-25) : la relecture pédagogique et visuelle du 2026-11-24 en a fusionné, retiré ou déplacé plusieurs. **Le fichier de la leçon fait foi** ; les sections 1 à 8 ci-dessous restent le plan d'origine (raisons, sources, leurres), avec ses comptes d'étapes d'alors. L'ordre livré :
 
 | # | Partie | Étapes (clés, dans l'ordre) |
 |---|---|---|
@@ -59,7 +59,7 @@ Ce plan a été écrit avant la leçon. La leçon livrée (`web/src/components/p
 | 5 | Deux gènes, deux paires | `deux-genes`, `orientation`, `tc-indep`, `f2-16`, `retour-556`, `demarche`, `demarche-ecrire` |
 | 6 | Le test-cross des souris | `rappel`, `souris-f1`, `absolu-tc`, `absolu-f2`, `vrai-tc`, `quatre-classes`, `crossing-over`, `deux-sur-quatre`, `pourcentage`, `parentaux-recombines`, `cinquante` |
 | 7 | La distance et la carte | `double`, `centimorgan`, `total`, `trois-genes`, `v-carte` |
-| 8 | Au bac | `bac-doc`, `bac-q1`, `bac-q2`, `bac-gametes`, `bac-erreur`, `bac-2`, `bac-2-cases`, `bac-2-suite` |
+| 8 | Au bac | `bac-doc`, `bac-q1`, `bac-q2`, `bac-gametes`, `bac-erreur`, `bac-2`, `bac-2-cases`, `bac-2-suite`, `bac-redige` |
 | 9 | Bilan | `q1`, `q2`, `q3`, `fin` |
 
 ## 1. Périmètre

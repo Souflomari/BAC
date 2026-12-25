@@ -74,6 +74,8 @@ export const V = {
   e19: compte(U19, 3, S, (t) => new Set(t.map((b) => b.c)).size === 2),
   // 2024 R
   t24r: deux(arr(8, 3), tir(8, 3, X)), a24r: deux(arr(4, 3), compte(U24R, 3, X, (t) => nb(t, "B") === 3)), b24r: deux(arr(4, 3) + arr(3, 3), compte(U24R, 3, X, memeC)),
+  // 2022 N, question 3 : exactement une rouge
+  c22: deux(4 * comb(6, 2), compte(U22, 3, S, (t) => nb(t, "R") === 1)),
   // 2022 N, question 4
   d22: deux(comb(4, 2) * comb(6, 1) + comb(4, 3), compte(U22, 3, S, (t) => nb(t, "R") >= 2)), d22a: deux(comb(4, 2) * 6, compte(U22, 3, S, (t) => nb(t, "R") === 2)), d22b: comb(4, 3), f22: comb(4, 2) * 8,
 };

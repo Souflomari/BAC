@@ -27,7 +27,7 @@ export const DENOMBREMENT: CatalogueLecon = {
   lecon: "denombrement",
   matiere: "maths",
   signature:
-    "pompons,savoir,remise,sans-remise,ordre,simultane,puissance,trois-fils,paquets,diviser,retour,symetrie,tous,proba,deux-comptes,et,ou,rappel,traduire,contraire,au-moins,inter,reunion,places,somme,bac-geste,bac-copie,bac-b,bac-c,seul-total,seul-a,seul-b,seul-c,double,fin",
+    "pompons,savoir,remise,sans-remise,ordre,simultane,puissance,trois-fils,paquets,diviser,retour,symetrie,tous,proba,deux-comptes,et,ou,rappel,traduire,contraire,au-moins,inter,reunion,places,somme,bac-geste,bac-copie,bac-b,bac-c,seul-total,seul-a,seul-b,seul-c,bac-redige,double,fin",
   questions: {
     pompons: { capacites: [], juste: null, options: [{ t: "30", e: "aucune" }, { t: "120", e: "aucune" }, { t: "720", e: "aucune" }] },
     savoir: { capacites: PRO, juste: 0, options: [{ t: "2/5", e: "aucune" }, { t: "1/2", e: "den.couleurs-egales" }, { t: "2/3", e: "aucune" }] },

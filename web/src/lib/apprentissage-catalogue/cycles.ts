@@ -27,7 +27,7 @@ export const CYCLES: CatalogueLecon = {
   lecon: "cycles",
   matiere: "svt",
   signature:
-    "semis,lame,gametes-lame,deux-evenements,homme,glisser,tavelure,types,spore-gamete,meiose-donne,rappel,generations,deux-cycles,symboles,deux-meioses,tracer,justifier,bac-geste,bac-meiose,bac-thalles,bac-figure,bac-type,bac2-generations,bac2-cycle,bac2-figure,bac3-cellules,bac3-figure,seul,q1,fin",
+    "semis,lame,gametes-lame,deux-evenements,homme,glisser,tavelure,types,spore-gamete,meiose-donne,rappel,generations,deux-cycles,symboles,deux-meioses,tracer,justifier,bac-geste,bac-meiose,bac-thalles,bac-figure,bac-type,bac2-generations,bac2-cycle,bac2-figure,bac3-cellules,bac3-figure,seul,bac-redige,q1,fin",
   questions: {
     semis: { capacites: [], juste: null, options: [{ t: "Une petite fougère, avec tige et", e: "aucune" }, { t: "Une petite plante très différent", e: "aucune" }, { t: "Rien, s’il ne rencontre pas un a", e: "aucune" }] },
     lame: { capacites: CYC, juste: 0, options: [{ t: "n chromosomes", e: "aucune" }, { t: "2n chromosomes", e: "cyc.corps-2n" }, { t: "n, puis le double en grandissant", e: "cyc.croissance-nombre" }] },

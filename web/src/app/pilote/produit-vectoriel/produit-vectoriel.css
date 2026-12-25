@@ -40,3 +40,7 @@
 
 /* au changement de décor : coupe franche, jamais deux figures superposées */
 .pilote[data-pilote="produit-vectoriel"] .scene { transition: none; }
+
+/* l’énoncé cité, à rédiger */
+.pilote[data-pilote="produit-vectoriel"] .pv-cite { margin: 6px 0 10px; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="produit-vectoriel"] .pv-cite p { margin: 4px 0; }

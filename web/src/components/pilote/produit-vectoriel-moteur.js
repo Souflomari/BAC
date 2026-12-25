@@ -3,8 +3,8 @@
 /**
  * Leçon « Le produit vectoriel » (géométrie dans l'espace, 2 sur 2), V3. Plan : docs/refonte/specs/geometrie-produit-vectoriel.md.
  *
- * Sept parties, 32 étapes : trois points (l'énigme du tabouret), ce qu'il faut savoir, deux vecteurs et un troisième, sa longueur
- * (l'aire, puis la hauteur), s'en servir, le bac (2022 normale commentée, 2023 normale menée par l'élève), le bilan. Elle
+ * Sept parties, 33 étapes : trois points (l'énigme du tabouret), ce qu'il faut savoir, deux vecteurs et un troisième, sa longueur
+ * (l'aire, puis la hauteur), s'en servir, le bac (2022 normale commentée, 2023 normale menée par l'élève, 2019 normale à rédiger), le bilan. Elle
  * suit « Plans et sphères » : mêmes mots (le mât, le sol, le pied de la perpendiculaire), mêmes notations.
  *
  * Scènes : produit-vectoriel-scenes-{a,b}.js. Les calculs sont dans produit-vectoriel-outils.js. Le déroulé est dans noyau.js.
@@ -13,7 +13,7 @@
 import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./produit-vectoriel-autrement";
 import { outilsPS, co, sq, eqPlan, texPlan, eqSphere, texSphere, eqDev, long, affine } from "./plans-spheres-outils";
-import { vect, ligneVect, texLigne, planTrois, distDroite, sca, vec, srac, norme2, SAV, PREM, FAUX, ALI, RAP, LONG, MOI, TROIS, R17, N22, N23, N23P } from "./produit-vectoriel-outils";
+import { vect, ligneVect, texLigne, planTrois, distDroite, sca, vec, srac, norme2, SAV, PREM, FAUX, ALI, RAP, LONG, MOI, TROIS, R17, N19, N22, N23, N23P } from "./produit-vectoriel-outils";
 import { fr } from "./radioactivite-outils";
 import { scenesA } from "./produit-vectoriel-scenes-a";
 import { scenesB } from "./produit-vectoriel-scenes-b";
@@ -30,6 +30,7 @@ return monterLecon(root, (ctx) => {
   const AB0 = vec(TROIS.A, TROIS.B), AC0 = vec(TROIS.A, TROIS.C), W0 = vect(AB0, AC0), P0 = planTrois(TROIS.A, TROIS.B, TROIS.C), P0f = [P0[0], -P0[1], P0[2], P0[3]];
   const OA17 = vec(R17.O, R17.A), W17 = vect(OA17, R17.u), D17 = distDroite(R17.O, R17.A, R17.u);
   const AB2 = vec(N22.A, N22.B), AC2 = vec(N22.A, N22.C), W2 = vect(AB2, AC2), P2 = planTrois(N22.A, N22.B, N22.C);
+  const AB9 = vec(N19.A, N19.B), AC9 = vec(N19.A, N19.C), W9 = vect(AB9, AC9), P9 = planTrois(N19.A, N19.B, N19.C);
   const AB3 = vec(N23.A, N23.B), AC3 = vec(N23.A, N23.C), W3 = vect(AB3, AC3), n3 = W3.map((x) => x / 4), DO3 = vec(N23.D, N23.O);
   const aireR = LONG.lu * LONG.lv;
   const virg = (X) => `(${X.map(sq).join(",")})`;   // les coordonnées écrites comme dans les sujets
@@ -54,6 +55,7 @@ return monterLecon(root, (ctx) => {
     enonce: { ti: "L’énoncé", pas: 66, lignes: [{ petit: 1, t: "« Dans l’espace rapporté à un repère orthonormé" }, { petit: 1, t: "direct (*O* ; *i⃗*, *j⃗*, *k⃗*), on considère les points" }, { petit: 1, t: `*A*${virg(N22.A)}, *B*${virg(N22.B)} et *C*${virg(N22.C)} »` }, { petit: 1, t: "« Montrer que *AB⃗* ∧ *AC⃗* = *i⃗* + *k⃗* »" }] },
     aire: { ti: "Le même sujet", lignes: [{ t: `${AB} ∧ ${AC} = 4${co(n3)}` }, { t: `${AC}${co(AC3)}` }, { n: 1, fort: 1, t: "aire du triangle : 12 ÷ 2 = 6" }, { n: 1, fort: 1, t: "distance : 12 ÷ 6 = 2" }] },
     pied: { ti: "D est le milieu de [AC]", lignes: [{ t: `D${co(N23.D)}  ·  Ω${co(N23.O)}` }, { t: "« Vérifier que *DΩ⃗* = ¼ ( *AB⃗* ∧ *AC⃗* ) »" }, { t: `*DΩ⃗*${co(DO3)}` }, { n: 1, fort: 1, t: "D : le pied de la perpendiculaire" }] },
+    n19: { ti: "Trois points", lignes: [{ t: `A${co(N19.A)}` }, { t: `B${co(N19.B)}` }, { t: `C${co(N19.C)}` }, { n: 1, t: `${AB}${co(AB9)}  ·  ${AC}${co(AC9)}` }, { n: 1, fort: 1, t: `${AB} ∧ ${AC} = ${co(W9)}` }, { n: 1, fort: 1, t: `(ABC) : ${eqPlan(P9)}` }] },
     rayon: { ti: "Le même sujet", lignes: [{ petit: 1, t: "« Soit (*S*) la sphère d’équation" }, { t: `${eqDev(N23.k)} »` }, { n: 1, fort: 1, t: eqSphere(N23.S.O, N23.S.R2) }] },
   };
   const FIN = [
@@ -351,6 +353,20 @@ return monterLecon(root, (ctx) => {
         ["−16 ou −20", false, "Tu as oublié de diviser par ‖*n⃗*‖ = 3 : la distance serait 2/3.", "Écris la distance de Ω à ce plan, avec *k*."],
         ["−7 ou −11", false, "Tu as décalé −9 de 2. Ce n’est pas une distance.", "Écris la distance de Ω à ce plan, avec *k*."],
       ]), apres: { tex: [["(Q_1)\\ :\\ 2x+y+2z-12=0", "(Q₁) : 2x + y + 2z − 12 = 0"], ["(Q_2)\\ :\\ 2x+y+2z-24=0", "(Q₂) : 2x + y + 2z − 24 = 0"]] } } },
+    { cle: "bac-redige", beat: 5, scene: "table", tag: SE + "2019 normale", set: TAB("n19"), sujet: "rédiger un produit vectoriel, puis un plan",
+      text: ["Une question neuve, à rédiger seul : c’est l’exercice 1 du sujet."],
+      html: () => ix(`<blockquote class="pv-cite"><p>Dans l’espace rapporté à un repère orthonormé direct (*O*, *i⃗*, *j⃗*, *k⃗*), on considère les points <span class="nw">*A*${virg(N19.A)}</span>, <span class="nw">*B*${virg(N19.B)}</span> et <span class="nw">*C*${virg(N19.C)}</span></p><p>1) a) (0,75) Montrer que <span class="nw">*AB⃗* ∧ *AC⃗* = *i⃗* + *j⃗* + *k⃗*</span></p><p>b) (0,5) En déduire que <span class="nw">*x* + *y* + *z* + 1 = 0</span> est une équation cartésienne du plan (*ABC*)</p></blockquote>`),
+      etats: [{ p: { rv: 1 } }],
+  redige: { sur: 1.25, p: { rv: 1 },
+        consigne: "Prends une feuille. Rédige les deux questions, comme au bac. Ensuite, on compare.",
+        indices: ["Commence par les coordonnées de *AB⃗* et de *AC⃗* : arrivée moins départ.", "Pour le plan : *AB⃗* ∧ *AC⃗* en est un vecteur normal. Il reste à trouver *d*, avec un point du plan."],
+        lignes: [
+          { t: `J’ai calculé les coordonnées : <span class="nw">*AB⃗*${co(AB9)}</span> et <span class="nw">*AC⃗*${co(AC9)}</span>.`, p: 0.25 },
+          { t: `J’ai posé les trois calculs : <span class="nw">${ligneVect(AB9, AC9, 0)} = 1</span> ; <span class="nw">${ligneVect(AB9, AC9, 1)} = 1</span> ; <span class="nw">${ligneVect(AB9, AC9, 2)} = 1</span>.`, p: 0.25 },
+          { t: "J’ai conclu avec les vecteurs du repère : <span class=\"nw\">*AB⃗* ∧ *AC⃗* = *i⃗* + *j⃗* + *k⃗*</span>.", p: 0.25 },
+          { t: "J’ai écrit que ce vecteur, non nul, est normal au plan (ABC). Son équation est donc de la forme <span class=\"nw\">*x* + *y* + *z* + *d* = 0</span>.", p: 0.25 },
+          { t: "J’ai remplacé par les coordonnées de A : <span class=\"nw\">1 − 1 − 1 + *d* = 0</span>, donc <span class=\"nw\">*d* = 1</span>, et j’ai conclu.", p: 0.25 }],
+        note: "Partir de *AM⃗* · (*AB⃗* ∧ *AC⃗*) = 0 est juste aussi. Vérifier que A, B et C sont dans ce plan l’est aussi, si tu as dit qu’ils ne sont pas alignés. Le sujet compte 0,75 point pour a et 0,5 point pour b. Le partage ligne par ligne est le nôtre." } },
 
     /* ===== 6. Bilan ===== */
     { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],
@@ -366,6 +382,7 @@ return monterLecon(root, (ctx) => {
     st.text = st.text.map(pose);
     if (st.deriv) st.deriv.forEach((x) => { x.r = ix(x.r); });
     poseOpts(st.pari); poseOpts(st.verifie);
+    if (st.redige) { const R = st.redige; R.indices = R.indices.map(ix); R.lignes.forEach((l) => { l.t = ix(l.t); }); R.note = ix(R.note); }
   });
 
   /* ---------- fiches de mots ---------- */

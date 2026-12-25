@@ -4,7 +4,7 @@
  * Scènes de « Primitives et calcul intégral », première partie : le rappel (`savoir`, copie adaptée de celle
  * de la leçon « Le théorème des valeurs intermédiaires ») et la figure-clé `aire`, un repère et une liste
  * fermée de jeux (`arch`, `arch2`, `para`, `para1`, `ln`, `cond`, `fam`, `x3`, `moy`, `prod`, `ordre`,
- * `bac24`, `bac20`, `ua`, `rien`), chacun avec sa fenêtre calculée dans primitives-outils.js.
+ * `bac24`, `bac22`, `bac20`, `ua`, `rien`), chacun avec sa fenêtre calculée dans primitives-outils.js.
  *
  * `aire` est une copie adaptée de `courbe` (tvi-scenes-a.js : graduations en fondu, courbes à emplacements
  * fixes, points avec pointillés) et de la scène `hyper` du pilote `logarithme` (région hachurée, bande fine,
@@ -264,6 +264,14 @@ const LIST = {
         courbes: [C(T.gB, "c1", { dom: [0.03, 5] })],
         regs: [R(T.gB, null, T.B20.a, T.B20.b, "r1")],
         tx: [TX("*g*", "c1", { at: [0.3, T.gB(0.3)], dx: 16, dy: -8, anc: "start" }), TX(`∫_{1}^{4} *g*(*x*) d*x* ≈ ${z2(T.B20.v)}`, "x2", { lect: true })],
+      };
+    } },
+  bac22: { titre: "Bac 2022, session normale", sous: "Exercice 4, question 1-a", xl: "*x*", yl: "*y*",
+    draw() {
+      return {
+        courbes: [C(T.hB, "c1", { dom: [-1.7, 0.45] })],
+        regs: [R(T.hB, null, T.B22.a, T.B22.b, "r1")],
+        tx: [TX("*h*", "c1", { at: [0.12, T.hB(0.12)], dx: 16, dy: 22, anc: "start" }), TX(`*I* = 1/*e* ≈ ${z2(T.B22.v)}`, "x2", { at: [-1.15, 0.85], anc: "middle" })],
       };
     } },
   ua: { titre: "En cm²", sous: "un repère orthogonal", xl: "", yl: "",

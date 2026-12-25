@@ -26,6 +26,7 @@ import { C, ci, cnum, cmul, cadd, csub, cneg, cconj, S as Ssvg, ZS, CENTRES, ANG
 export const PLOT = { x0: 70, x1: 930, y0: 104, y1: 648 };
 const VUES = [{ x0: -5.5, x1: 7.5, y0: -5, y1: 5.6 }, { x0: -6, x1: 18, y0: -9.5, y1: 3.5 }];
 const VUE_BAC = { x0: -3, x1: 2, y0: -2, y1: 2 };
+const CADRES = { bac: VUE_BAC, bac21: { x0: -1.4, x1: 3.2, y0: -1.6, y1: 1.6 } };
 const NTX = 28, NTY = 16;
 
 export function scenesB(ctx, O) {
@@ -39,7 +40,7 @@ scene("plan", {
   p: { vue: 0, cadre: "", axeI: 1, lab: 1, z: "z0", zv: 0, zl: "", zp: "", geste: "", u: 0, rc: "O", rth: "a0", rk: "1", eq: 0, mlab: "", seg: 0, lv: 0, t1: "", t2: "", sub: "",
        pts: "", pv: 0, opts: "", ov: 0, arcs: "", ar: 0, tri: "", trv: 0, eg: 0, spir: -1, proj: 0, rl: "", rv: 0 },
   repere() {
-    const v = this.p.cadre === "bac" ? VUE_BAC : null, t = clamp(this.p.vue, 0, 1), m = (k) => (v ? v[k] : lerp(VUES[0][k], VUES[1][k], t));
+    const v = CADRES[this.p.cadre] || null, t = clamp(this.p.vue, 0, 1), m = (k) => (v ? v[k] : lerp(VUES[0][k], VUES[1][k], t));
     const x0 = m("x0"), x1 = m("x1"), y0 = m("y0"), y1 = m("y1");
     const U = Math.min((PLOT.x1 - PLOT.x0) / (x1 - x0), (PLOT.y1 - PLOT.y0) / (y1 - y0));
     const ox = PLOT.x0 + ((PLOT.x1 - PLOT.x0) - U * (x1 - x0)) / 2, oy = PLOT.y1 - ((PLOT.y1 - PLOT.y0) - U * (y1 - y0)) / 2;

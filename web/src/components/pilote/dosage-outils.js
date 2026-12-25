@@ -321,6 +321,12 @@ export const S24 = (() => {
 export const ph24 = (V) => phDosageAcide(S24.CA, S24.VA, S24.CB, S24.pKA, V);
 export const dph24 = (V) => dphDvAcide(S24.CA, S24.VA, S24.CB, S24.pKA, V);
 
+/** 2023 R, exercice 1, partie II, question du rapport des concentrations (0,75 pt) : triméthylamine + acide chlorhydrique ; la réponse écrite (`bac-redige`) */
+export const S23R = (() => {
+  const CA = 4e-2, VA = 10, CB = 4e-2, VB = 20;                       // CB : trouvée plus tôt dans le sujet
+  const nB = (CB * VB) / 1000, nA = (CA * VA) / 1000, xmax = Math.min(nA, nB), reste = nB - xmax;
+  return { CA, VA, CB, VB, nB, nA, xmax, reste, rapport: xmax / reste, bareme: 0.75 };
+})();
 // 2025 N (source 6) : NaHSO₃ + soude
 export const S25 = (() => {
   const etiq = 500, M = 104, pKA = 7.2, dil = 100, VA = 20.0, CB = 0.10, VBE = 9.6;

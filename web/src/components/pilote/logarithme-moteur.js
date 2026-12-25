@@ -600,7 +600,7 @@ scene('retour',{
 
 /* ---------- 9. au bac : ln(x − 1) + ln(x + 1) = ln 3 ---------- */
 scene('bac',{
-  p:{f:0,dom:0,grp:0,cand:0,rej:0,f2:0,tit:0},
+  p:{f:0,dom:0,grp:0,cand:0,rej:0,f2:0,tit:0,f3:0},
   build(g){
     const X=x=>460+90*x,Y=y=>380-90*y;this.X=X;this.Y=Y;
     this.tit=T(g,60,64,'','t-titre s-ink');
@@ -632,16 +632,26 @@ scene('bac',{
     RT(this.candG,X(2)+12,l3+28,'_x_ = 2','t-lab s-ink');
     this.m2=RT(this.candG,X(-2)-14,l3+28,'_x_ = −2','t-lab s-ink','end');
     this.sT=T(g,X(2)-16,l3-22,'S = {2}','t-cle s-ink','end');
+    // le sujet 2021, une fois la copie écrite : ln x = 1 et ln x = 3/2, lues sur la courbe de ln
+    this.f3v=E('path',{d:chemin(LN,.05,5.2,X,Y,500,-2.9,3.3),class:'k-a nofill','stroke-width':3,pathLength:1000,'stroke-dasharray':'1000 1000'},cg);
+    this.f3G=E('g',{},g);
+    RT(this.f3G,X(.6),Y(-1.6),'_y_ = ln _x_','t-lab s-a');
+    [[1,E_,'e','_y_ = 1'],[1.5,Math.exp(1.5),'e√e','_y_ = 3/2']].forEach(([v,a,nom,lab])=>{
+      E('line',{x1:X(0),x2:X(a),y1:Y(v),y2:Y(v),class:'k-ink','stroke-dasharray':'8 6','stroke-width':2},this.f3G);
+      E('line',{x1:X(a),x2:X(a),y1:Y(v),y2:Y(0),class:'k-ink','stroke-dasharray':'8 6','stroke-width':2},this.f3G);
+      E('circle',{cx:X(a),cy:Y(v),r:7,class:'s-a'},this.f3G);
+      RT(this.f3G,X(0)+12,Y(v)-10,lab,'t-lab s-ink');T(this.f3G,X(a),Y(0)+66,nom,'t-cle s-ink','middle');});
   },
   render(){
     const p=this.p;
     this.fv.style.strokeDashoffset=1000*(1-p.f);show(this.fL,clamp(p.f*2-1,0,1));const c3=Math.max(p.f,p.f2,p.cand);show(this.c3,c3);show(this.c3L,c3);
     this.f2v.style.strokeDashoffset=1000*(1-p.f2);show(this.f2G,clamp(p.f2*2-1,0,1));
-    this.tit.textContent=ty(p.tit>.5?'À toi : le tracé viendra après':p.tit<-.5?'Les deux candidats':'Les deux membres de l’équation, tracés');
+    this.tit.textContent=ty(p.tit>1.5?'Les deux équations, lues sur la courbe de ln':p.tit>.5?'À toi : le tracé viendra après':p.tit<-.5?'Les deux candidats':'Les deux membres de l’équation, tracés');
     show(this.domG,p.dom);show(this.grpG,p.grp);show(this.candG,p.cand);
     this.d2.setAttribute('class',p.rej>.5?'s-a':'s-ink');this.dm2.setAttribute('class',p.rej>.5?'s-c':'s-ink');
     rich(this.m2,p.rej>.5?'−2 : rejeté':'_x_ = −2');this.m2.setAttribute('class',p.rej>.5?'t-lab s-c':'t-lab s-ink');
     show(this.sT,p.rej);
+    this.f3v.style.strokeDashoffset=1000*(1-p.f3);show(this.f3v,p.f3>0?1:0);show(this.f3G,clamp(p.f3*2-1,0,1));
   }
 });
 
@@ -1008,6 +1018,20 @@ const STEPS=[
   verifie:{reveal:[{p:{tit:0,f2:1},d:1600}],...VF([['Elle n’a pas confronté les candidats à <i>x</i> > 2',true,'Oui : −1 ne vérifie pas <i>x</i> > 2, et ln(−1) n’existe pas. S = {3}.'],
     ['Elle s’est trompée en résolvant <i>x</i><sup>2</sup> − 2<i>x</i> − 3 = 0',false,'Les racines sont justes : 3 et −1 annulent <i>x</i><sup>2</sup> − 2<i>x</i> − 3. L’oubli est ailleurs : −1 ne vérifie pas <i>x</i> > 2.','Vérifie : 3² − 2 × 3 − 3, puis (−1)² + 2 − 3.'],
     ['Elle n’avait pas le droit de regrouper ln <i>x</i> + ln(<i>x</i> − 2)',false,'Pour <i>x</i> > 2, les deux nombres sont positifs : regrouper est permis. L’oubli : −1 ne vérifie pas <i>x</i> > 2.','La règle du produit vaut pour deux nombres positifs. Est-ce le cas pour <i>x</i> > 2 ?']])}},
+
+{cle:'bac-redige',beat:9,scene:'bac',set:{f:0,dom:0,grp:0,cand:0,rej:0,f2:0,f3:0,tit:1},
+  text:['Une question neuve, à rédiger seul : Sciences expérimentales, 2021, session normale, problème.'],
+  html:()=>`<div class="lg-copie">${[
+    'Soit la fonction <i>f</i> définie sur '+NW('[0, +∞[')+' par : '+NW('<i>f</i>(0) = 0')+' et '+NW('<i>f</i>(<i>x</i>) = 2<i>x</i> ln <i>x</i> − 2<i>x</i>')+' si '+NW('<i>x</i> > 0'),
+    '4. a) (0,5) Résoudre dans l’intervalle '+NW(']0, +∞[')+' les équations '+NW('<i>f</i>(<i>x</i>) = 0')+' et '+NW('<i>f</i>(<i>x</i>) = <i>x</i>')].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`,
+  redige:{sur:0.5,p:{f3:1,tit:2},consigne:'Prends une feuille. Résous les deux équations, comme au bac. Ensuite, on compare.',
+    indices:['Dans chaque équation, mets tout d’un seul côté, puis factorise par <i>x</i>.','Un produit est nul quand l’un des facteurs est nul. Ici <i>x</i> > 0 : il reste une équation en ln <i>x</i>. Sers-toi de ln e = 1 et de ln √e = 1/2.'],
+    lignes:[
+      {t:'J’ai factorisé la première équation, avec <i>x</i> ≠ 0 : '+NW('2<i>x</i>(ln <i>x</i> − 1) = 0')+' équivaut à '+NW('ln <i>x</i> = 1')+'.',p:0.125},
+      {t:'J’ai conclu : <i>f</i>(<i>x</i>) = 0 a pour solution '+NW('<i>x</i> = e')+'.',p:0.125},
+      {t:'J’ai fait de même pour <i>f</i>(<i>x</i>) = <i>x</i> : '+NW('<i>x</i>(2 ln <i>x</i> − 3) = 0')+' équivaut à '+NW('ln <i>x</i> = 3/2')+'.',p:0.125},
+      {t:'J’ai conclu : <i>x</i> = e<sup>3/2</sup>, qu’on écrit aussi '+NW('e√e')+', car '+NW('ln(e√e) = 1 + 1/2')+'.',p:0.125}],
+    note:'Diviser par <i>x</i> au lieu de factoriser est juste aussi, si tu as écrit <i>x</i> ≠ 0. Le sujet compte 0,5 point pour cette question. Le partage ligne par ligne est le nôtre.'}},
 
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},

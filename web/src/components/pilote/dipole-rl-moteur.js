@@ -3,7 +3,7 @@
 /**
  * Leçon « Le dipôle RL », V3 (plan : docs/refonte/specs/dipole-rl.md ; la section 0 du plan dit ce qui a été livré).
  *
- * Treize parties, 51 étapes : l'énigme (deux lampes dont l'une traîne, et
+ * Treize parties, 52 étapes : l'énigme (deux lampes dont l'une traîne, et
  * l'étincelle de Henry), ce qu'il faut savoir (sautable), la bobine (u = r i + L di/dt, le triangle, L et r), l'établissement du courant, l'équation
  * différentielle, sa solution (transférée de RC, vérifiée une fois), la constante de temps (la figure-clé :
  * i(t) et u_L(t) au même instant ; ce que changent R, L et E), la rupture et la surtension, l'énergie (sautable
@@ -23,7 +23,7 @@ import {
   fr, sciH, TN, outilsRl,
   E_V, R_OHM, R_BOB, L_H, RT, I0, TAU, T_MAX, UL_INF, UR_INF, DI0, tauDe, iEt, P63, P37, I_63, I_37, T_FAUX37, T_HALF, MOITIE, DUREE_5, PART_5,
   UL_TAU, SAUT, SEUIL_PCT, I_CALC, EM_CALC, N_PAS, DT_PAS, REDUC, iPas, dIPas, pente, uRPas, rIPas, I_10, I_10_EXACT, R2_OHM, UL_RUP0, UL_SURT, TAU_SURT, RAPPORT_TAU, R_MAILLE_SURT,
-  EM_1, EM_2, FOIS_ENERGIE, TRI, BOB2, T_I0, PT, SAV, RAPPEL, BR, CRANS_L, CRANS_R, CRANS_r, CRANS_E, S23, S24, S20, Q3, HENRY_PIEDS, HENRY_FIL_M, chargePart, dechPart,
+  EM_1, EM_2, FOIS_ENERGIE, TRI, BOB2, T_I0, PT, SAV, RAPPEL, BR, CRANS_L, CRANS_R, CRANS_r, CRANS_E, S17, S23, S24, S20, Q3, HENRY_PIEDS, HENRY_FIL_M, chargePart, dechPart,
 } from "./dipole-rl-outils";
 import { scenesA } from "./dipole-rl-scenes-a";
 import { scenesB } from "./dipole-rl-scenes-b";
@@ -482,6 +482,18 @@ const STEPS=[
     [`${sciH(S24.tau,0)} s : 1/|pente|`,true,`Oui : la pente vaut −1/τ = −${sciH(S24.pente,0)} s⁻¹, donc τ = (${fr(S24.abs*1e3,0)} × 10⁻³)/(${sciH(S24.ordo,0)}) = ${sciH(S24.tau,0)} s.`],
     [`${sciH(S24.pente,0)} s : la valeur de la pente`,false,`Tu as pris la pente pour τ. Elle vaut −1/τ, en s⁻¹ : τ = 1/${sciH(S24.pente,0)} = ${sciH(S24.tau,0)} s.`,'La pente de la droite est-elle τ, ou −1/τ ?'],
     [`${sciH(S24.tauFauxmA,0)} s : ${fr(S24.abs*1e3,0)} divisé par ${sciH(S24.ordo,0)}`,false,`Tu as divisé l’abscisse en mA, sans la convertir en ampères. La droite coupe l’axe des abscisses en i = ${fr(S24.abs*1e3,0)} mA = ${fr(S24.abs*1e3,0)} × 10⁻³ A : τ = ${fr(S24.abs*1e3,0)} × 10⁻³ divisé par ${sciH(S24.ordo,0)} = ${sciH(S24.tau,0)} s.`,'L’abscisse du point lu est-elle en ampères ?']])}},
+{cle:'bac-redige',beat:11,scene:'circuit',set:CI({jeu:'rl',K:2,t:0.2,fi:1,fr:1,sub:'K en (2)'}),sujet:'rédiger : l’énergie de la bobine pendant la rupture',
+  text:['Bac PC 2017, session normale, exercice III, partie I, question 2.4 (0,5 pt) : la rupture du courant, K en position 2 à <i>t</i> = 0.',
+    `Le sujet donne R = ${fr(S17.R,0)} Ω et <span class="nw">u_R(<i>t</i>) = R <i>I</i><sub>p</sub> e^(−t/τ)</span>. On a trouvé avant <span class="nw"><i>I</i><sub>p</sub> = ${fr(S17.Ip,2)} A</span>, le courant juste avant la rupture, et vérifié <span class="nw">L = ${fr(S17.L*1e3,0)} mH</span>.`,
+    `« Trouver la valeur de l’énergie E_m emmagasinée par la bobine à l’instant <span class="nw"><i>t</i><sub>1</sub> = τ</span>. »`],
+  redige:{sur:S17.bareme,consigne:'Prends une feuille. Écris ta réponse comme au bac : l’expression littérale d’abord, puis la valeur. Ensuite, on compare.',
+    indices:['L’énergie de la bobine dépend du courant à cet instant. Cherche d’abord ce courant.',ix(`Tire i de u_R, puis remplace <i>t</i> par τ. Ensuite, utilise l’expression de E_m en fonction de L et de i.`)],
+    lignes:[
+      {t:ix('J’ai écrit l’énergie de la bobine : <span class="nw">E_m = ½ L i²</span>.'),p:0.125},
+      {t:ix(`J’ai le courant à <i>t</i><sub>1</sub> = τ : <span class="nw">i = u_R/R = <i>I</i><sub>p</sub>e<sup>−1</sup></span> ≈ <span class="nw">${sciH(S17.i1,1)} A</span>.`),p:0.125},
+      {t:ix('J’ai l’expression littérale : <span class="nw">E_m = ½ L <i>I</i><sub>p</sub>²e<sup>−2</sup></span>.'),p:0.125},
+      {t:ix(`J’ai la valeur avec son unité : <span class="nw">E_m ≈ ${sciH(S17.Em,1)} J</span>, soit ${fr(S17.Em*1e3,2)} mJ.`),p:0.125}],
+    note:`Passer directement par la valeur de <i>i</i>, sans l’expression en <i>I</i><sub>p</sub>, est juste aussi : coche alors la troisième ligne. Ne pas chiffrer <i>i</i> ne coûte rien non plus. Le sujet compte 0,5 point ; le partage ligne par ligne est le nôtre.`}},
 
 /* ===== 12. bilan ===== */
 {cle:'q1',beat:12,scene:'quiz',set:{qi:0,rv:0},sujet:'r oubliée dans τ',

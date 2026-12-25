@@ -16,7 +16,7 @@
  */
 import {
   fr, ent, PI, FIG, fXex, fTop, fExp, fX2ex, fX2exp, fHalf, fHalfp, fMid, fX2ln, fXln, fXln2, fXemx, fEnc, fRac,
-  fArche, fLnr, fBac22, fBac22h, CRANS_B, B0, lecB, estE, nomB, ENC, RAC, ARCHE, LN, B21, B22, XEX,
+  fArche, fLnr, fBac22, fBac22h, fBac23, CRANS_B, B0, lecB, estE, nomB, ENC, RAC, ARCHE, LN, B21, B22, B23, XEX,
 } from "./integration-parties-outils";
 
 export const PL = { x0: 150, x1: 950, y0: 130, y1: 606 };
@@ -253,6 +253,12 @@ JEUX.bac22 = {
   courbes: [C(fBac22, { dom: [-1, 0] })], regions: [RG("A", { f1: fBac22, a: -1, b: 0, vis: "reg" })],
   labs: [{ x: -0.55, y: 0.14, txt: `≈ ${fr(B22.J, 2)}`, vis: "val", an: "middle", dy: 7 }],
 };
+JEUX.bac23 = {
+  win: FIG.bac23, ortho: false, ...AX,
+  titres: [["Bac 2023, session normale", ""]], yTitre: 84,
+  courbes: [C(fBac23, { dom: [0.2, 1.3] })], regions: [RG("A", { f1: fBac23, a: B23.al, b: 1, vis: "reg" })],
+  labs: [{ x: B23.al, y: 0, txt: "α", vis: "reg", an: "middle", dy: 30 }, { x: 0.62, y: 3.4, txt: "*y* = (1 − ln *x*)²", vis: "reg", an: "start", dy: 0 }],
+};
 /* 1 u.v. = k³ cm³ : la face du cube */
 JEUX.cm = {
   win: FIG.cm, ...AX, noAxes: true,
@@ -280,6 +286,7 @@ const def = (f0) => ({
   build(g) {
     const mk = (n, fn) => Array.from({ length: n }, fn);
     this.ti = titre(g, "", "");
+    this.ti.y0 = this.ti.T.getAttribute("y");
     this.ax = El("g", {}, g);
     this.axB = El("line", { class: "k-dim", "stroke-width": 1.6 }, this.ax);
     this.axL = El("line", { class: "k-dim", "stroke-width": 1.6 }, this.ax);
@@ -340,6 +347,7 @@ const def = (f0) => ({
     const P = (r, x, y) => { const q = Mp(r, x, y); return [X(q[0]), Y(q[1])]; };
     const tt = J.titres[Math.min(Math.round(p.tt), J.titres.length - 1)] || J.titres[0];
     this.ti.set(tt[0], tt[1]);
+    this.ti.T.setAttribute("y", J.yTitre || this.ti.y0);                  // une figure courte au téléphone : le titre grossi descend, sinon il est coupé
     setFx(this.xl, J.xl || ""); setFx(this.yl, J.yl || "");
     this.xl.setAttribute("x", fi(Rt)); this.xl.setAttribute("y", fi(B + 62)); this.yl.setAttribute("x", fi(L - 4)); this.yl.setAttribute("y", fi(T - 14));
     this.axB.setAttribute("x1", fi(L)); this.axB.setAttribute("x2", fi(Rt)); this.axB.setAttribute("y1", fi(B)); this.axB.setAttribute("y2", fi(B));

@@ -10,6 +10,7 @@ import { Champ, Choix, Disposition, Question, Questions, useQuestions } from "..
 import { nf, nt } from "../maths";
 import { DocSuite, geste, termeSurAxe } from "./DocSuite";
 import { egaliteTex, tirageSuite } from "./calculsSuites";
+import { htmlStable } from "@/lib/html-stable";
 
 /**
  * Suites 1 — « Construire les premiers termes » : l'escalier se construit geste par geste sur le document
@@ -171,7 +172,7 @@ export function ExS1({ graine }: { graine: number }) {
             onReveler={() => Q.reveler(k)}
             correction={corr(k + 1)}
           >
-            <p className="ex-petit" dangerouslySetInnerHTML={{ __html: rendre(k === cour ? consigne(k, s) : "Trois gestes : monter, reporter, redescendre.") }} />
+            <p className="ex-petit" dangerouslySetInnerHTML={htmlStable(rendre(k === cour ? consigne(k, s) : "Trois gestes : monter, reporter, redescendre."))} />
           </Question>
         ))}
         <Question

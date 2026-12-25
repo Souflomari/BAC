@@ -63,6 +63,8 @@ export default function Erreur({
         <p className="mt-4 text-body-sm text-secondary">
           <a href="" className="underline">Recharger la page</a>
           {" · "}
+          {/* Un lien ordinaire, exprès : après une panne, l'accueil se recharge en entier, sans rien garder de la page cassée. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/" className="underline">Revenir à l’accueil</a>
         </p>
       </div>

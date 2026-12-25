@@ -4,6 +4,16 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">L’<span class=\"nw\"><span class=\"mot\">hélianthine</span></span> est rouge dans l’acide chlorhydrique (pH 1,0) et jaune dans la soude (pH 13,0).</p><p class=\"say\" data-a=\"-1\">Ce troisième flacon contient une solution acide, de pH 5,0.</p><p class=\"say\" data-a=\"-1\">Deux gouttes d’hélianthine dans ce flacon : quelle teinte <span class=\"nw\">prend-il</span> ?</p></div>"
  },
+ "arithmetique-bezout": {
+  "partie": "01 — L’astuce du 19",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Combien de fois <span class=\"nw\">faut-il</span> ajouter le chiffre barré ?</p></div>"
+ },
+ "atome": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une lampe à filament éclaire un prisme. Sur l’écran, on voit toutes les couleurs, du violet au rouge, sans trou.</p><p class=\"say\" data-a=\"-1\">On la remplace par une lampe remplie d’hydrogène.</p></div>"
+ },
  "biometrie": {
   "partie": "01 — L’énigme",
   "tag": "1903 · Johannsen",
@@ -129,10 +139,20 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\"><i>Agrobacterium tumefaciens</i>, une bactérie du sol, entre dans une tige par une blessure : une galle pousse.</p><p class=\"say\" data-a=\"-1\">Dans les cellules de la galle, on ne trouve aucune bactérie.</p><p class=\"say fort\" data-a=\"-1\"><span class=\"nw\">Qu’est-ce</span> qui les fait se diviser sans arrêt ?</p></div>"
  },
+ "geologie-chaines": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au sommet de cette montagne, tu marches sur du basalte en coussins.</p><p class=\"say\" data-a=\"-1\">Une lave ne prend cette forme ronde que si elle coule sous l’eau.</p><p class=\"say fort\" data-a=\"-1\">Comment <span class=\"nw\">est-elle</span> arrivée à 2 634&nbsp;m ?</p></div>"
+ },
  "heredite-sexe": {
   "partie": "01 — Les mouches de Morgan",
   "tag": "1910 · Morgan",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans un élevage de drosophiles, un mâle naît avec des yeux blancs. Thomas Morgan le croise avec ses sœurs, aux yeux rouges, et compte 1 237 mouches aux yeux rouges en F₁.</p><p class=\"say fort\" data-a=\"-1\">Que dit cette F₁ des deux allèles ?</p></div>"
+ },
+ "immunite-soi": {
+  "partie": "01 — Le rein du jumeau",
+  "tag": "Boston, 23 décembre 1954",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chirurgien donne à Richard un rein de Ronald, son vrai jumeau. Richard vivra huit ans de plus.</p><p class=\"say\" data-a=\"-1\">À l’époque, le rein d’un inconnu est détruit par le corps qui le reçoit.</p><p class=\"say fort\" data-a=\"-1\">Que lit le corps, pour faire la différence ?</p></div>"
  },
  "integration-parties": {
   "partie": "01 — L’énigme",
@@ -214,6 +234,16 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Voici deux couloirs de 8,0&nbsp;cm. Un électron entre dans chacun. Le premier est électrique : la force y est constante, comme un poids. Le second est magnétique.</p><p class=\"say\" data-a=\"-1\">À l’entrée, la force a la même valeur dans les deux. (Le couloir électrique est hors examen PC.)</p></div>"
  },
+ "pendules": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 60&nbsp;cm pend par son bout. À côté, trois billes pendent à trois fils.</p><p class=\"say\" data-a=\"-1\">On écarte tout du même petit angle, puis on lâche au même instant.</p></div>"
+ },
+ "piles": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une lame de zinc plonge dans une solution bleue de sulfate de cuivre. Du cuivre rouge se dépose sur le zinc, et le bleu pâlit. Cette réaction libère de l’énergie.</p></div>"
+ },
  "plans-spheres": {
   "partie": "01 — L’orange",
   "tag": "",
@@ -258,6 +288,16 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux cylindres ont la même masse et le même rayon. L’un est plein. L’autre est creux : toute sa matière est au bord.</p><p class=\"say\" data-a=\"-1\">Sur chacun, un fil enroulé porte la même charge de 1,0&nbsp;kg. On lâche tout au même instant.</p></div>"
+ },
+ "satellites": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La station spatiale tourne autour de la Terre, à environ 400&nbsp;km d’altitude. À bord, un astronaute lâche un stylo : il flotte.</p></div>"
+ },
+ "structures-groupes": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Pour user un matelas également, on change sa position. Il y en a quatre : deux faces, deux bouts.</p><p class=\"say fort\" data-a=\"-1\">Répète un même geste, deux fois ou plus. <span class=\"nw\">Fais-le</span> avec deux gestes.</p></div>"
  },
  "suites": {
   "partie": "01 — L’énigme",

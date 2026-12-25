@@ -36,7 +36,7 @@ export const ROTATION: CatalogueLecon = {
   lecon: "rotation",
   matiere: "physique",
   signature:
-    "cylindres-pari,sav-moment,deux-points,theta-pp,acceleration,a-calc,ou-pousser,axe-pari,inertie-pari,rfd,rfd-calc,sans-moment,mruv,tours,rappel,tension-pari,deux-lois,lien,acc,deux-reglages,pc24-a,pc24-geste,pc24-b,sm24-a,sm24-b,sm24-c,sm22-a,sm22-b,sm22-c,pc11-a,pc11-b,retour,fin",
+    "cylindres-pari,sav-moment,deux-points,theta-pp,acceleration,a-calc,ou-pousser,axe-pari,inertie-pari,rfd,rfd-calc,sans-moment,mruv,tours,rappel,tension-pari,deux-lois,lien,acc,deux-reglages,pc24-a,pc24-geste,pc24-b,sm24-a,sm24-b,sm24-c,sm22-a,sm22-b,sm22-c,pc11-a,pc11-b,bac-redige,retour,fin",
   questions: {
     "cylindres-pari": { capacites: [], juste: null, options: [{ t: "la charge du cylindre plein", e: "aucune" }, { t: "la charge du cylindre creux", e: "aucune" }, { t: "aucune, elles arrivent ensemble", e: "aucune" }] },
     "sav-moment": { capacites: RFD, juste: 0, options: [{ t: "2 N·m", e: "aucune" }, { t: "50 N·m", e: "rot.moment-quotient" }, { t: "10 N·m", e: "rot.bras" }] },

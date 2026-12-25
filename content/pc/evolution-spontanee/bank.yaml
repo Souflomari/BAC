@@ -83,6 +83,7 @@ entries:
       - La constante de Faraday : $\mathcal{F} = 9{,}65.10^{4}\ \text{C.mol}^{-1}$.
     questions:
       - id: q1
+        revoir: pilote/evolution-spontanee
         numero: "1"
         stem: |-
           **(0,5 pt)** Préciser le sens d'évolution spontané du système constituant la pile.
@@ -98,6 +99,7 @@ entries:
           - math: '\boxed{Q_{r,i} < K}'
             note: "Sens direct (sens 1 de l'équation) : le zinc s'oxyde, les ions cuivre(II) se réduisent."
       - id: q2
+        revoir: pilote/piles
         numero: "2"
         stem: |-
           **(0,5 pt)** Représenter le schéma conventionnel de la pile étudiée.
@@ -106,6 +108,7 @@ entries:
 
           $$\ominus\ \text{Zn}_{(s)} \mid \text{Zn}^{2+}_{(aq)} \parallel \text{Cu}^{2+}_{(aq)} \mid \text{Cu}_{(s)}\ \oplus$$
       - id: q3
+        revoir: pilote/piles
         numero: "3"
         stem: |-
           **(1 pt)** Au cours du fonctionnement de la pile, le circuit est traversé par un courant d'intensité constante $I = 75\ \text{mA}$. Trouver l'expression de la durée maximale de fonctionnement de la pile $\Delta t_{\max}$, en fonction de $[\text{Cu}^{2+}_{(aq)}]_i$, $V$, $\mathcal{F}$ et $I$, puis calculer $\Delta t_{\max}$.

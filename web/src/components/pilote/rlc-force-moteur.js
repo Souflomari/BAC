@@ -20,7 +20,7 @@
 import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./rlc-force-autrement";
 import {
-  fr, sciH, TN, outilsRlc, U_EFF, U_LU, U_MOITIE, L_H, C_F, RT, RT2, R_OHM, R_OHM2, R_BOB, T0, N0, N_ENIGME, N_ECRAN, I0, I0_2, I50, I125, Z125,
+  fr, sciH, sciF, S16, TN, outilsRlc, U_EFF, U_LU, U_MOITIE, L_H, C_F, RT, RT2, R_OHM, R_OHM2, R_BOB, T0, N0, N_ENIGME, N_ECRAN, I0, I0_2, I50, I125, Z125,
   Z125_FAUX_MAX, ECRAN, DN1, DN2, N1_2L, N2_2L, Q1, Q2_, N0_FANT, L_FANT, I_DEMI, I_DEMI_2, DN_FAUX, DN_DEMI, Q_FAUX_2PI, Q_FAUX_INV, Q_FAUX_INV2,
   UC_RESO, P_125, P_125_FAUX_COS, P_125_FAUX_RAD, P0, P_N1, P_FAUX_RAC2, P_FAUX_4, T0_FAUX_LC, T0_FAUX_UNITE, BP1, BAC, Q1_COPIE, Q3_COPIE, U_GBF_CHUTE,
   NPTS_CONNUS, NPTS_TOUS, PTS_APRES, N_AXE, tauH, phiAbs, Ieff,
@@ -371,6 +371,18 @@ const STEPS=[
     [`${fr(BAC.P2faux1,1)} W`,false,'Tu as multiplié les valeurs maximales U_m et I_m. La formule P = U·I·cos φ prend des valeurs efficaces.','P = U·I·cos φ : U et I sont-elles des valeurs efficaces ?'],
     [`${fr(BAC.P2faux2,2)} W`,false,'Tu as pris cos φ = 1/√2, qui appartient à la bande passante. À la résonance, φ = 0 et cos φ = 1.','Que vaut φ à N₀ ?']]),
     apres:{tex:[[tx`I_0=\dfrac{U}{R+r}=${TN(BAC.I02,2)}\ \mathrm{A}`,`I₀ = U/(R + r) = ${fr(BAC.I02,2)} A`],[tx`P=U\,I_0\cos 0=${TN(BAC.P2,1)}\ \mathrm{W}`,`P = U I₀ cos 0 = ${fr(BAC.P2,1)} W`]],html:`<p>Contrôle : (R + r)·I₀² = ${fr(BAC.Rt2*BAC.I02**2,1)} W.</p>`}}},
+{cle:'bac-redige',beat:11,scene:'circuit',set:CI({jeu:'gbf',amp:1,tit:'Sujet SM 2016 N',sub:`*I*_{0} = ${sciF(S16.I0*1e3,2)} mA`}),sujet:'rédiger la puissance moyenne à une limite de la bande passante',
+  text:['Bac SM 2016, session normale, une question neuve. Un GBF délivre u(t) = 3√2·cos(2π·N·t), en volts, à un circuit RLC série de résistances R₁ et r₀, notées R et r sur le schéma.',
+    `« A la résonance, l’ampèremètre indique la valeur I₀ = ${sciH(S16.I0*1e3,2).replace(/\s×\s/,'.')} mA. »`,
+    '« Calculer la puissance électrique moyenne, consommée par effet joule, dans le circuit quand la fréquence prend l’une des valeurs limitant la bande passante. »'],
+  redige:{sur:0.5,consigne:'Prends une feuille. Écris ta réponse comme au bac : l’expression littérale d’abord, puis la valeur. Ensuite, on compare.',
+    indices:['Que vaut l’intensité efficace I à une limite de la bande passante, par rapport à I₀ ?','La puissance dissipée suit I². Compare-la à celle de la résonance, où P₀ = U·I₀.'],
+    lignes:[
+      {t:'J’ai écrit la puissance : P~=~(R₁~+~r₀)·I², ou P~=~U·I·cos~φ.',p:0.125},
+      {t:'J’ai écrit qu’à une limite de la bande, I~=~I₀/√2, ou que P~=~P₀/2.',p:0.125},
+      {t:`J’ai l’expression littérale : P~=~U·I₀/2, avec U~=~${fr(S16.U,0)}~V, la valeur efficace.`,p:0.125},
+      {t:`J’ai la valeur avec son unité : P~≈~${fr(S16.P,2)}~W.`,p:0.125}],
+    note:'Le sujet compte 0,5 point pour cette question. Le partage ligne par ligne est le nôtre. Calculer d’abord R₁ + r₀ = U/I₀, puis (R₁ + r₀)·I₀²/2, vaut la ligne 3.'}},
 
 /* ===== 12. bilan ===== */
 {cle:'q1',beat:12,scene:'quiz',set:{qi:0,rv:0},sujet:'la droite de la bande passante, I₀/√2',
@@ -411,6 +423,7 @@ STEPS.forEach(st=>{
   else st.text=(Array.isArray(st.text)?st.text:[st.text]).filter(x=>x!=null&&x!=='').map(pctP);
   if(st.deriv)st.deriv.forEach(x=>{x.r=pct(ix(x.r));});
   pctOpts(st.pari);pctOpts(st.verifie);
+  if(st.redige){const R=st.redige;R.lignes.forEach(l=>{l.t=pct(ix(l.t)).replace(/~/g,'\u00a0');});R.indices=(R.indices||[]).map(x=>pct(ix(x)));R.note=pct(ix(R.note));}
 });
 
 /* ---------- les mots ---------- */

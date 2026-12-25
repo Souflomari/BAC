@@ -27,7 +27,7 @@ export const LOGARITHME: CatalogueLecon = {
   lecon: "logarithme",
   matiere: "maths",
   signature:
-    "napier,add,reve,savoir,sav-rappel,table,exemple,pick,nom,v-table,trou,pas,p21,p21-pourquoi,v-trous,gunter,regle,v-regle,hyper-pourquoi,hyper,a24,etire,ecrase,egales,gen,coupe,sarasa,v-aire,rappel,cours,taux,bande,derivee,definition,pente,e,e-nom,gauche,demi,domaine,croissance,croissance-2,v-courbe,r-prod,r-quotient,r-puissance,r-puissance2,r-racine,r-somme,v-regles,retour,bac,bac-sol,bac-rejet,bac-copie,bac-2,bac-2-suite,bac-erreur,q1,q2,q3,fin",
+    "napier,add,reve,savoir,sav-rappel,table,exemple,pick,nom,v-table,trou,pas,p21,p21-pourquoi,v-trous,gunter,regle,v-regle,hyper-pourquoi,hyper,a24,etire,ecrase,egales,gen,coupe,sarasa,v-aire,rappel,cours,taux,bande,derivee,definition,pente,e,e-nom,gauche,demi,domaine,croissance,croissance-2,v-courbe,r-prod,r-quotient,r-puissance,r-puissance2,r-racine,r-somme,v-regles,retour,bac,bac-sol,bac-rejet,bac-copie,bac-2,bac-2-suite,bac-erreur,bac-redige,q1,q2,q3,fin",
   questions: {
     // puissances (collège) : aucune capacité de 2ème Bac, mais les erreurs sont des prérequis
     savoir: { capacites: [], juste: 0, options: [{ t: "27", e: "aucune" }, { t: "212", e: "puiss.exposants-multiplies" }, { t: "47", e: "puiss.bases-multipliees" }] },

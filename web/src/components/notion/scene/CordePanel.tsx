@@ -152,7 +152,7 @@ export function CordePanel({ scene, className }: { scene: Scene3DDescriptor; cla
   };
   // Des repères SANS texte : l'élève ne voit rien ; la porte y lit, en pixels,
   // les graduations, la main, M, le front, les départs des deux courbes.
-  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement | null>>);
 
   // ── Le pari : il attend la course entière ──
   const fraction = etape.pari?.revele_apres_course ?? 0;

@@ -21,12 +21,13 @@ import { aDejaRepondu, chargerRevision, manqueAujourdhui, quand } from "@/lib/re
 import type { QuestionARevoir } from "@/lib/revision";
 import { ajusterFormules } from "./ajuster-formules";
 import { juger, type Question } from "./juger";
+import { htmlStable } from "@/lib/html-stable";
 
 type Ligne = { tex?: string; t?: string; r?: string };
 type Carte = QuestionARevoir & { graine: number; enonce: string; figure?: string; posee: Question; seule: boolean; correction: Ligne[] };
 type Etat = "attente" | "panne" | { cartes: Carte[]; faites: number };
 
-const html = (s: string) => ({ dangerouslySetInnerHTML: { __html: s } });
+const html = (s: string) => ({ dangerouslySetInnerHTML: htmlStable(s) });
 
 async function preparer(): Promise<Etat> {
   const j = lireJournal();
@@ -140,7 +141,7 @@ function Jeu({ carte, derniere, suite }: { carte: Carte; derniere: boolean; suit
   const verifier = () => {
     const j = juger(q, { choix, saisie });
     if (!j) {
-      setRetour({ juste: false, message: q.type === "nombre" ? "Écris un nombre (par exemple 0,69 ou 8,0 × 10^6)." : "Écris d’abord ta réponse." });
+      setRetour({ juste: false, message: q.type === "nombre" ? (q.unite ? "Écris un nombre, dans l’unité écrite à droite de la case." : "Écris un nombre (par exemple 0,69 ou 8,0 × 10^6).") : "Écris d’abord ta réponse." });
       return;
     }
     ecrit({

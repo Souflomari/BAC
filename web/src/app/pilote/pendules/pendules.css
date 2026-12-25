@@ -1,0 +1,65 @@
+/* Leçon « Les pendules » (V3) : styles scopés sous [data-pilote="pendules"], jetons seulement. */
+
+.pilote[data-pilote="pendules"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
+.pilote[data-pilote="pendules"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="pendules"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="pendules"] .ctl-btn[hidden] { display: none; }
+.pilote[data-pilote="pendules"] .ctl-btn:disabled { opacity: .45; cursor: default; }
+.pilote[data-pilote="pendules"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="pendules"] .saut { margin-top: 4px; }
+.pilote[data-pilote="pendules"] .apres:empty { display: none; }
+.pilote[data-pilote="pendules"] .apres { margin-top: 14px; }
+.pilote[data-pilote="pendules"] .apres .small { margin: 0 0 6px; }
+.pilote[data-pilote="pendules"] sup, .pilote[data-pilote="pendules"] sub { line-height: 0; }
+
+/* neuf parties dans la barre du haut : noms courts */
+.pilote[data-pilote="pendules"] .beats { gap: 5px; }
+@media (max-width: 1500px) and (min-width: 900px) {
+  .pilote[data-pilote="pendules"] .pilote-barre { gap: 14px; }
+}
+
+/* scène SVG : tailles lisibles à 390 px */
+.pilote[data-pilote="pendules"] [data-pilote-scene] .nw-t { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="pendules"] [data-pilote-scene] .nw-s { font-size: 28px; }
+.pilote[data-pilote="pendules"] [data-pilote-scene] .nw-l { font-size: 29px; }
+.pilote[data-pilote="pendules"] [data-pilote-scene] .nw-g { font-size: 32px; font-weight: 700; }
+.pilote[data-pilote="pendules"] [data-pilote-scene] .t-sous { font-size: 22px; }
+.pilote[data-pilote="pendules"] [data-pilote-scene] .t-tick { font-size: 22px; }
+
+/* disques, poulies et charges : un contour qui se voit (la règle commune .cell passait devant l'encre demandée) */
+.pilote[data-pilote="pendules"] [data-pilote-scene] .cell.k-ink { stroke: var(--st-ink); stroke-width: 3; }
+.pilote[data-pilote="pendules"] [data-pilote-scene] .cell.k-dim { stroke: var(--st-dim); stroke-width: 2; }
+
+/* le J italique déborde à gauche : il mangeait l'espace qui le précède */
+.pilote[data-pilote="pendules"] .pe-j { margin-left: .09em; }
+.pilote[data-pilote="pendules"] .pe-t { margin-right: .09em; }
+
+/* les trois curseurs de la manipulation */
+.pilote[data-pilote="pendules"] .nw-cur { display: grid; gap: 4px; margin: 8px 0 4px; }
+.pilote[data-pilote="pendules"] .nw-cur label { display: grid; grid-template-columns: 2.4rem 1fr 7rem; align-items: center; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="pendules"] .nw-cur input[type="range"] { min-width: 0; height: 44px; accent-color: var(--color-text-primary); }
+.pilote[data-pilote="pendules"] .nw-cur output { font: 700 1.0625rem var(--font-ui); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Au changement de scène : coupe franche. Le fondu de .45 s laissait le graphe de l etape précédente sous la nouvelle figure (deux titres superposés). */
+.pilote[data-pilote="pendules"] .scene { transition: none; }
+
+/* une citation de sujet, dans le panneau */
+.pilote[data-pilote="pendules"] .cite { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--color-text-secondary); }
+.pilote[data-pilote="pendules"] .cite p { margin: 0; }
+
+/* la période, au-dessus des curseurs */
+.pilote[data-pilote="pendules"] .pe-res { margin: 6px 0 4px; font: 700 1.25rem var(--font-ui); font-variant-numeric: tabular-nums; }
+
+/* une formule courte ne se coupe pas en fin de ligne */
+.pilote[data-pilote="pendules"] .pe-nc { white-space: nowrap; }
+.pilote[data-pilote="pendules"] .pe-cmp { margin: 4px 0; font-variant-numeric: tabular-nums; }
+
+/* l’intérieur d’une barre vue de trois quarts : un trait de la couleur du fond, sur un trait d’encre plus large */
+.pilote[data-pilote="pendules"] [data-pilote-scene] .pe-int { stroke: var(--st-cell); }
+
+/* un calcul à taper */
+.pilote[data-pilote="pendules"] .saisie { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="pendules"] .saisie input { font: 1.0625rem var(--font-ui); padding: 10px 12px; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); width: min(14rem, 100%); flex: 0 1 auto; min-width: 0; }
+.pilote[data-pilote="pendules"] .saisie span { white-space: nowrap; }
+.pilote[data-pilote="pendules"] .saisie input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
+.pilote[data-pilote="pendules"] .saisie input:disabled { color: var(--color-text-secondary); }

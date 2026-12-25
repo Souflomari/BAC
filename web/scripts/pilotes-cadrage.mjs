@@ -11,7 +11,7 @@
  * étape : la figure ne change pas d'échelle pendant qu'on la suit.
  *
  * COMMENT. Dans le navigateur, chaque scène est posée dans tous ses états écrits (l'état d'arrivée de chaque étape, chaque
- * image de `seq`, chaque ligne de calcul, chaque révélation, chaque état que `etats` déclare pour un geste) et l'on réunit les boîtes de ce qui est visible, à la
+ * image de `seq`, chaque ligne de calcul, chaque révélation, chaque état que `etats` déclare pour un geste, ce que « comparer » révèle sur une réponse écrite) et l'on réunit les boîtes de ce qui est visible, à la
  * taille d'origine des textes (au téléphone, le noyau les remonte et les tient dans le cadre). Ce qu'un geste de l'élève fait paraître se déclare sur l'étape (`etats:[{p:{…}}]`) ; sinon `cadreToile`, sur l'étape ou la scène, l'emporte. Une marge entoure le tout ; un plancher évite de trop grossir.
  * --porte : une scène dont le contenu sort de son cadre écrit est un défaut (la figure serait coupée).
  */
@@ -91,7 +91,7 @@ async function mesurer(tel) {
     seule(sc);
     const p = { ...st.base }, poser = () => { sc.p = { ...p }; sc.render(); lire(sc, `${sc.id}@${st.beat}`); };
     poser();
-    for (const f of [...(st.seq || []), ...(st.deriv || []), ...((st.pari && st.pari.reveal) || []), ...(st.etats || [])]) if (f.p) { Object.assign(p, f.p); poser(); }
+    for (const f of [...(st.seq || []), ...(st.deriv || []), ...((st.pari && st.pari.reveal) || []), ...(st.etats || []), ...(st.redige ? [st.redige] : [])]) if (f.p) { Object.assign(p, f.p); poser(); }
     await new Promise((r) => setTimeout(r));
   }
   return boites;

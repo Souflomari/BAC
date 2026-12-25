@@ -73,6 +73,7 @@ import {
   STRUCTURAL_SLUGS,
   VERTICALLY_STACKED_PANELS,
 } from "./MediaDiagram";
+import { htmlStable } from "@/lib/html-stable";
 
 // React warns if useLayoutEffect runs during server rendering; Next.js does
 // render client components on the server for the initial HTML, so the DOM
@@ -509,7 +510,7 @@ export function StagedFigure({
             ...(largeurNaturelle(svg) ? { "--figure-naturelle": `${largeurNaturelle(svg)}px` } : null),
           } as React.CSSProperties
         }
-        dangerouslySetInnerHTML={{ __html: initialSvgContent }}
+        dangerouslySetInnerHTML={htmlStable(initialSvgContent)}
       />
 
       {/* Manipulation control — only once interactiveUnlocked (§1.2) AND the

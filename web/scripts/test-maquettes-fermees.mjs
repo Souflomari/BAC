@@ -22,7 +22,7 @@ const avec = (env, f) => {
 
 test("les maquettes sont fermées en production, ouvertes ailleurs", () => {
   const rendre = () => Layout({ children: "ouvert" });
-  avec({ NODE_ENV: "production", PAGES_DE_TRAVAIL: undefined }, () => assert.throws(rendre, /NEXT_NOT_FOUND/));
+  avec({ NODE_ENV: "production", PAGES_DE_TRAVAIL: undefined }, () => assert.throws(rendre, /NEXT_HTTP_ERROR_FALLBACK;404/));
   avec({ NODE_ENV: "production", PAGES_DE_TRAVAIL: "1" }, () => assert.equal(rendre(), "ouvert"));
   avec({ NODE_ENV: "development", PAGES_DE_TRAVAIL: undefined }, () => assert.equal(rendre(), "ouvert"));
 });

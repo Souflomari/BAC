@@ -2,14 +2,14 @@
 // @ts-nocheck
 /**
  * Scènes d’« Évolution spontanée d’un système chimique » (V3), deuxième partie :
- *   - `bac`  : équations et données à étudier : la réaction de la leçon, quatre flacons, et les trois sujets
- *              cités (2011 R, 2012 N, 2017 N, « sujet de la filière PC ») ;
+ *   - `bac`  : équations et données à étudier : la réaction de la leçon, quatre flacons, et les quatre sujets
+ *              cités (2011 R, 2012 N, 2013 R, 2017 N, « sujet de la filière PC ») ;
  *   - `quiz` : copies imaginées du bilan (`r1` et `r2` masqués avant la réponse) ;
  *   - `end`  : les six idées retenues.
  * Copiées et adaptées des scènes d’acides-bases, sans rien importer d’une autre leçon.
  */
 import {
-  K, PKA, VOLUMES, BAC12, BAC17, BAC11, REDOX, ESPECES, qAff, fr, sciF, nAff, sujetF,
+  K, PKA, VOLUMES, BAC12, BAC17, BAC11, BAC13, REDOX, ESPECES, qAff, fr, sciF, nAff, sujetF,
 } from "./evolution-spontanee-outils";
 
 const pw10 = (x) => `10^{${fr(Math.round(Math.log10(x)), 0)}}`;
@@ -59,7 +59,7 @@ export function scenesB(ctx, O, QUIZ) {
     },
     render() {
       const p = this.p, m = p.mode;
-      const sujet = m === "s2011" || m === "s2012" || m === "s2017";
+      const sujet = m === "s2011" || m === "s2012" || m === "s2017" || m === "s2013";
       show(this.sG, m === "savoir" ? 1 : 0);
       show(this.vG, m === "vol" ? 1 : 0);
       show(this.jG, sujet ? 1 : 0);
@@ -107,6 +107,16 @@ export function scenesB(ctx, O, QUIZ) {
         }
         setFx(this.jR, "");
         this.ti.set(p.tit || "Au bac", p.sub || "Sujet 2017 N, exercice I, partie I (filière PC)");
+      } else if (m === "s2013") {
+        setFx(this.jEq.r1, "HCOOH + C_{2}H_{5}OH");
+        setFx(this.jEq.r2, "HCOOC_{2}H_{5} + H_{2}O");
+        setFx(this.jD[0], `*K* ≈ ${fr(BAC13.K, 0)}  (question 2-5)`);
+        setFx(this.jD[1], `*n*_{1} = ${fr(BAC13.n1, 0)} mmol d’acide méthanoïque`);
+        setFx(this.jD[2], `*n*_{2} = ${fr(BAC13.n2, 0)} mmol d’éthanol`);
+        setFx(this.jD[3], "*V* : le volume du mélange");
+        setFx(this.jQ[0], ""); setFx(this.jQ[1], ""); setFx(this.jQ[2], "");
+        setFx(this.jR, p.n >= 1 ? `*Q*_{r,éq} ≈ ${fr(BAC13.q, 1)} : c’est *K*` : "");
+        this.ti.set(p.tit || "Au bac", p.sub || "Sujet 2013 R, chimie (filière PC)");
       } else if (m === "s2011") {
         setFx(this.jEq.r1, "Zn_{(S)} + Ni^{2+}_{(aq)}");
         setFx(this.jEq.r2, "Zn^{2+}_{(aq)} + Ni_{(S)}");

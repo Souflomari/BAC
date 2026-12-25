@@ -22,7 +22,7 @@ import {
   fr, TN, outilsMvt, G, sinD, cosD, tanD, tir,
   ENIG, T_CHUTE, N_ENIG, X_ENIG, TIR, T60, T30, N_MONTEE, N_TIR, AL_COMPL, ECART_Y_MONTEE, ECART_X, TRAJ, V2_SIN,
   XS_FAUX, PORTEE_FAUX_V0T, ANGLES, VITESSES, HAUT, TH, T_IMPACT, X_IMPACT, T_FAUX_SANS_H, T_FAUX_CHUTE, N_HAUT,
-  GR, GR_V0, GR_AL, GR_T0, GR_PENTE, GR_FAUX_SOMME, GR_FAUX_VY0, SAV, SAV_VX, SAV_VY, S19, S23, COPIE_Q3, COPIE_Q4,
+  GR, GR_V0, GR_AL, GR_T0, GR_PENTE, GR_FAUX_SOMME, GR_FAUX_VY0, SAV, SAV_VX, SAV_VY, S15, S19, S23, COPIE_Q3, COPIE_Q4,
 } from "./mouvement-plan-outils";
 import { scenesA } from "./mouvement-plan-scenes-a";
 import { scenesB } from "./mouvement-plan-scenes-b";
@@ -518,6 +518,18 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p><i>D</i> + <i>d</i> = ${s23fond} m &lt; ${s23xs} m : le ballon tombe au-delà de la ligne de fond, donc <b>non</b>.</p>` },
       } },
+    { cle: "bac-redige", beat: 9, scene: "mobile", set: TQ({ decor: "15n", v0: S15.V0, al: S15.th, v0a: 1, ang: 1, vlab: "*V⃗*_{0}", tit: "Sujet 2015 N, question 4", sub: `OA = ${fr(S15.OA, 1)} m · AB = ${fr(S15.AB, 0)} m · BT = ${fr(S15.BT, 1)} m` }), sujet: "rédiger : la trajectoire passe-t-elle par un point ?",
+      text: [`Bac PC 2015, session normale, une question neuve. Une balle de golf part de O ; T est le centre du trou, sur la partie horizontale BC.`,
+        `Données : OA = ${fr(S15.OA, 1)} m, AB = ${fr(S15.AB, 0)} m incliné de α = ${S15.al}°, BT = ${fr(S15.BT, 1)} m. On a trouvé la trajectoire : *y* = −${fr(S15.k, 1)}·*x*² + *x*, en mètres.`,
+        "« S’assurer que la balle passe au centre T du trou. »"],
+      redige: { sur: 0.75, p: { par: 1 }, consigne: "Prends une feuille. Écris ta réponse comme au bac : les calculs d’abord, puis une phrase qui conclut. Ensuite, on compare.",
+        indices: ["Une trajectoire passe par un point quand les coordonnées de ce point vérifient son équation. Cherche d’abord celles de T.", "Projette AB sur l’horizontale et sur la verticale, avec α."],
+        lignes: [
+          { t: `J’ai l’abscisse de T : *x*_{T} = OA + AB·cos~α + BT ≈~${fr(S15.xT, 2)}~m.`, p: 0.25 },
+          { t: `J’ai l’ordonnée de T : *y*_{T}~=~AB·sin~α ≈~${fr(S15.yT, 2)}~m.`, p: 0.25 },
+          { t: `J’ai remplacé *x* par *x*_{T} : *y*~≈~${fr(S15.y, 2)}~m, égal à *y*_{T}, et j’ai conclu que la balle passe par T.`, p: 0.25 },
+        ],
+        note: "Le sujet compte 0,75 point pour cette question. Le partage ligne par ligne est le nôtre. Partir de *y*_{T}, résoudre l’équation et retrouver *x*_{T}, la plus grande des deux solutions, convient aussi." } },
 
     /* ===== 10. Bilan (5 étapes) ===== */
     { cle: "q1", beat: 10, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "le signe de a_y sur un axe montant",
@@ -591,6 +603,7 @@ return monterLecon(root, (ctx) => {
     } else st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
     if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); });
     pctOpts(st.pari); pctOpts(st.verifie);
+    if (st.redige) { const R = st.redige; R.lignes.forEach((l) => { l.t = pct(ix(l.t)).replace(/~/g, "\u00a0"); }); R.indices = (R.indices || []).map((x) => pct(ix(x))); R.note = pct(ix(R.note)); }
   });
 
   /* ---------- fiches de mots ---------- */

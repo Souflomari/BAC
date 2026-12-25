@@ -164,6 +164,11 @@ export const TAB = {
     rows: [...["HbA//HbA", "HbA//HbS", "HbS//HbS"].map((g, i) => ({ l: g, obs: ent(SM26.n[i]), theo: ent(SM26.th[i]) })), { l: "total", obs: ent(SM26.N), theo: ent(SM26.th.reduce((s, x) => s + x, 0)) }],
     foot: `*p* = ${fl(SM26.p)}  ·  *q* = ${fl(SM26.q)}`,
   },
+  // SM-A 2023 N, exercice 4, document 4 (léopards) : observés ; théoriques, arrondis du corrigé officiel (f prises à 3 chiffres)
+  leo23: {
+    cols: { obs: ["observé"], theo: ["théorique"] },
+    rows: [{ l: "C//C", obs: "112", theo: "≈ 120" }, { l: "C//f", obs: "98", theo: "≈ 83" }, { l: "f//f", obs: "7", theo: "≈ 14" }, { l: "total", obs: "217", theo: "217" }],
+  },
 };
 
 /* ---------- les échiquiers de la scène `rencontre` ---------- */

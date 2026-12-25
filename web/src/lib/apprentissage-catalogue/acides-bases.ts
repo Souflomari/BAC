@@ -38,7 +38,7 @@ export const ACIDES_BASES: CatalogueLecon = {
   lecon: "acides-bases",
   matiere: "physique",
   signature:
-    "helianthine,virage,question,sav-test,sav-eq,sav-rappel,qr-monte,qr-nom,qr-valeur,qr-solides,qr-exposants,trois-flacons,meme-k-calc,k-nom,tau-k,dilution-k,dilution-sens,autoprotolyse,neutre,nature,ho-ph,rappel,ka-nom,comparer-acides,ka-tau,bases-comparer,rapport,egalite,predom,domaines,distribution,croisement,predom-distrib,deux-couples,k-total,k-proches,ph-melange,indicateur,zone-virage,retour,retour-transfert,bac,bac-ed,bac-pka,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
+    "helianthine,virage,question,sav-test,sav-eq,sav-rappel,qr-monte,qr-nom,qr-valeur,qr-solides,qr-exposants,trois-flacons,meme-k-calc,k-nom,tau-k,dilution-k,dilution-sens,autoprotolyse,neutre,nature,ho-ph,rappel,ka-nom,comparer-acides,ka-tau,bases-comparer,rapport,egalite,predom,domaines,distribution,croisement,predom-distrib,deux-couples,k-total,k-proches,ph-melange,indicateur,zone-virage,retour,retour-transfert,bac,bac-ed,bac-pka,bac-2a,bac-2b,bac-2c,bac-redige,q1,q2,q3,fin",
   questions: {
     helianthine: { capacites: [], juste: null, options: [{ t: "rouge : la solution est acide", e: "aucune" }, { t: "jaune : comme dans la soude", e: "aucune" }, { t: "orange : la solution est peu aci", e: "aucune" }] },
     "sav-test": { capacites: [], juste: 0, options: [{ t: "5", e: "aucune" }, { t: "−5", e: "inattention" }, { t: "105", e: "ln.nombre-et-logarithme" }] },

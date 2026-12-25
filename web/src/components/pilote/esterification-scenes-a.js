@@ -41,7 +41,7 @@ export function scenesA(ctx, O) {
       for (const v of [0, 0.5, 1]) lab(A, X0 - 14, Y(v) + 8, fr(v, v === 0.5 ? 1 : 0), "eh-s s-c", "end", 24);
       lab(A, X1 + 10, Y0 + 62, "temps (mois)", "eh-s s-c", "end", 24);
       lab(A, X0 - 40, Y1 - 24, "ester (mol)", "eh-s s-c", "start", 24);
-      this.note = lab(A, X1, Y1 - 24, "courbe de la leçon (modèle)", "eh-s s-c", "end", 22);
+      this.note = lab(A, X0, Y0 + 62, "courbe de la leçon (modèle)", "eh-s s-c", "start", 22);
 
       /* la zone où le doigt trace */
       this.zone = E("rect", { x: X0 - 20, y: Y1 - 10, width: X1 - X0 + 40, height: Y0 - Y1 + 20, class: "eh-zone" }, A);
@@ -72,7 +72,7 @@ export function scenesA(ctx, O) {
       this.excL = L(A, "k-a", 2, X0, 0, X1, 0, { "stroke-dasharray": "4 8" });
       this.excT = lab(A, X1 - 6, 0, "", "eh-l s-a", "end", 28);
       this.eau = E("path", { class: "k-a nofill", "stroke-width": 5 }, A);
-      this.eauT = lab(A, X(3), Y(0.74), "eau retirée à mesure", "eh-s s-a", "start", 24);
+      this.eauT = lab(A, X(0.5), Y(0.9), "eau retirée à mesure", "eh-s s-a", "start", 24);
       this.un = L(A, "k-dim", 2, X0, Y(1), X1, Y(1), { "stroke-dasharray": "3 6" });
 
       /* les deux sens au palier */

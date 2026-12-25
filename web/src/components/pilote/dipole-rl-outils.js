@@ -178,6 +178,11 @@ S24.LFauxInv = S24.ordo / S24.E;                              // 500 H
 S24.LFauxE = 1 / S24.ordo;                                    // 3,3 × 10⁻⁴ H
 S24.pente = S24.ordo / S24.abs;                               // 5 × 10⁵ s⁻¹
 S24.tauFauxmA = (S24.abs * 1e3) / S24.ordo;                   // 2,0 ms : l'abscisse (6 mA) divisée sans la convertir en A
+/** sujet 2017 N, exercice III, partie I, question 2.4 (0,5 pt) : la rupture ; Ip et L viennent des questions 1.2 et 2.3 */
+export const S17 = { E: 6.5, R: 60, r: 5, L: 182e-3, bareme: 0.5 };
+S17.Ip = S17.E / (S17.R + S17.r);                                 // 0,10 A
+S17.i1 = S17.Ip * Math.exp(-1);                                   // 3,7 × 10⁻² A
+S17.Em = 0.5 * S17.L * S17.i1 * S17.i1;                           // 1,2 × 10⁻⁴ J
 // 2020 N, Ex. IV, partie I (source 3) : seul l'énoncé sert
 export const S20 = { R: 90, bareme: [0.5, 0.5, 0.5] };
 // Q3 du bilan

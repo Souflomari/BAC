@@ -158,7 +158,7 @@ export function QuotientPanel({ scene, className }: { scene: Scene3DDescriptor; 
     roleOxyde: useRef<HTMLSpanElement>(null),
     roleReduit: useRef<HTMLSpanElement>(null),
   };
-  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement | null>>);
 
   // ── Le pari : sans temps, le verdict est immédiat (§6.1) ──
   const pari = usePari(etape.pari, { attend: false, montre: true });

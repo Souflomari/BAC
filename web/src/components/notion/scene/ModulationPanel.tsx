@@ -141,7 +141,7 @@ export function ModulationPanel({ scene, className }: { scene: Scene3DDescriptor
   };
   // Des repères SANS texte : l'élève ne voit rien ; la porte y lit OÙ regarder —
   // jamais COMBIEN : les échelles se lisent sur la grille, les tracés sur l'encre.
-  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement>>);
+  const repRefs = useRef(Object.fromEntries(REPERES.map((n) => [n, createRef<HTMLSpanElement>()])) as Record<(typeof REPERES)[number], React.RefObject<HTMLSpanElement | null>>);
 
   // ── Le pari : sans temps, le verdict est immédiat ──
   const pari = usePari(etape.pari, { attend: false, montre: true });

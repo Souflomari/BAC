@@ -156,6 +156,10 @@ Q3_COPIE.Z = U_EFF / Q3_COPIE.I;                                        // 50 Ω
 Q3_COPIE.Zmax = U_LU / Q3_COPIE.I;                                      // 71 Ω
 
 /* ---------- l'exemple du bac : L et C de SM 2026 N, le reste est un choix d'auteur (source 4) ---------- */
+/* SM 2016 N (NS31F), Électricité, 3-3 (0,5 pt) : u_AB(t) = 3√2·cos(2πNt), I₀ = 1,85·10² mA ; aux limites de la bande, P = U·I₀/2 = 0,28 W.
+   Énoncé transcrit dans docs/sujets/_incoming/pc-sm-2016-n.md */
+export const S16 = { U: 3, I0: 0.185 };
+S16.P = (S16.U * S16.I0) / 2;
 export const BAC = { L: 2.5e-3, C: 120e-9, U: 5.0, Rt: 50, Rt2: 25 };
 BAC.N0 = frequencePropre(BAC.L, BAC.C);                                 // 9 188,8 Hz
 BAC.I0 = BAC.U / BAC.Rt;                                                // 0,100 A

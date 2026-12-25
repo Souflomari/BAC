@@ -71,7 +71,7 @@
 import {monterLecon} from "./noyau";
 import { AUTREMENT } from "./expression-genetique-autrement";
 import {CDS,CODE,AA3,NOM,B4,N_SENS,nCodons,toARN,compl,anticodon,groupe,traduire,chaine,NORMAL,L_MURE,
-  analyser,ORD,C6,HBS,SIL,FS6,NS6,INS3,C3,A_HBS,A_SIL,A_FS6,A_NS6,A_INS,A_B,BAC_N,BAC_M,B_TRIPLET,BN,
+  analyser,ORD,C6,HBS,SIL,FS6,NS6,INS3,C3,A_HBS,A_SIL,A_FS6,A_NS6,A_INS,A_B,BAC_N,BAC_M,B_TRIPLET,BN,XPC_N,XPC_M,
   TR_COD,TR_TPL,TR_ARN,TL_ARN,NB,FIN,DECODE,Q_AUG} from "./expression-genetique-code";
 import {mots} from "./expression-genetique-mots";
 import {scenesA} from "./expression-genetique-scenes-a";
@@ -411,7 +411,7 @@ const STEPS=[
 
 /* ===== 8. au bac ===== */
 {cle:'bac-doc',beat:8,scene:'bac',set:{doc:0,e1:0,e2:0,e3:0},seq:[{p:{doc:1},d:1100,w:300}],
-  text:['L’exercice type, presque chaque année en filière SVT (plus rare en PC).',
+  text:['L’exercice type, presque chaque année en filière SVT (et très souvent en PC).',
     {t:'Le document : le brin transcrit d’un allèle normal et d’un allèle muté (une β-thalassémie). Ton premier geste ?',a:0}],
   pari:{reveal:[{p:{e1:1},d:2600}],opts:[
     {t:'Lire les codons sur ces brins',fb:'Ce brin est le brin transcrit ; le tableau, lui, se lit en codons d’ARNm.',indice:'Le tableau du code est écrit avec quelles bases : celles de l’ADN, ou celles de l’ARNm ?'},
@@ -429,6 +429,20 @@ const STEPS=[
     {tex:'',alt:`ARNm muté : 5′-${groupe(toARN(BAC_M))}-3′`,h:`ARNm muté : ${sq(`5′-${groupe(toARN(BAC_M))}-3′`)}`,r:`Chaîne mutée : ${chaine(traduire(BAC_M).aa)}, puis arrêt : ${toARN(A_B.cM)} est un codon stop. (0,5 pt)`},
     {tex:'',alt:`Substitution d’un nucléotide au triplet ${B_TRIPLET}`,h:`<b>Substitution d’un nucléotide</b>, au triplet ${B_TRIPLET}`,r:`${A_B.cN[0]} → ${A_B.cM[0]} sur le brin non transcrit (${compl(A_B.cN)[0]} → ${compl(A_B.cM)[0]} sur le brin transcrit) : le codon ${toARN(A_B.cN)} devient ${toARN(A_B.cM)}, un codon stop. Mutation non-sens. (0,25 pt)`,p:{e3:1}},
     {tex:'',alt:'Chaîne β raccourcie, donc β-thalassémie',h:'<b>Chaîne β raccourcie</b> → β-thalassémie',r:'La traduction s’arrête trop tôt : la chaîne β est incomplète, non fonctionnelle ; les globules rouges manquent d’hémoglobine. (0,25 pt)'}]},
+{cle:'bac-redige',beat:8,scene:'bac',set:{doc:0,e1:0,e2:0,e3:0,xp:1,xr:0},sujet:'expliquer l’origine génétique d’une maladie',
+  text:['SVT, filière PC, 2023, rattrapage, exercice 1. L’enzyme xpc répare l’ADN abîmé par les UV ; chez les malades (Xeroderma pigmentosum), elle n’est pas fonctionnelle.',
+    'La figure donne le brin transcrit des deux allèles. « 2. En se basant sur les données du document 2, donner la séquence de l’ARNm et la séquence des acides aminés correspondant à chacun des fragments des deux allèles et expliquer l’origine génétique de la maladie. (1.\u00a05\u00a0pt) »',
+    {t:'À toi de rédiger.',fort:true}],
+  redige:{sur:1.5,consigne:'Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.',
+    indices:['Écris d’abord l’ARNm, complémentaire du brin donné, puis lis le tableau codon par codon.','Pour expliquer, enchaîne : nucléotide changé, acide aminé changé, enzyme, ADN, symptômes.'],
+    lignes:[
+      {t:`ARNm normal : j’ai écrit ${sq(groupe(toARN(compl(XPC_N))))}.`,p:.25},
+      {t:`Chaîne normale : j’ai écrit ${chaine(traduire(compl(XPC_N)).aa)}.`,p:.25},
+      {t:`ARNm anormal : j’ai écrit ${sq(groupe(toARN(compl(XPC_M))))}.`,p:.25},
+      {t:`Chaîne anormale : j’ai écrit ${chaine(traduire(compl(XPC_M)).aa)}.`,p:.25},
+      {t:'J’ai expliqué : substitution de T par G (nucléotide 2452), donc Gln au lieu de Lys, enzyme xpc non fonctionnelle, dégâts des UV non réparés, symptômes.',p:.5}],
+    note:'Le partage des points est celui du corrigé officiel. Une autre formulation juste compte, si chaque effet suit sa cause : « au 5ᵉ triplet », ou A remplacé par C sur le brin non transcrit, par exemple.',
+    p:{xr:1}}},
 
 /* ===== 9. bilan ===== */
 {cle:'q1',beat:9,scene:'quiz',set:{qi:0,rv:0},

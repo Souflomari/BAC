@@ -28,7 +28,7 @@ export const EQUATIONS_DIFFERENTIELLES: CatalogueLecon = {
   lecon: "equations-differentielles",
   matiere: "maths",
   signature:
-    "cafe,cafe-pari,champ-curseur,newton,sav-test,eq-def,famille-ay,unicite,signe-a,palier-pari,forme-ayb,ci-zero,ci-x0,physique-rc,rappel,osc-pari,osc-omega,osc-ci,carac-eq,delta-pos,delta-nul-pari,delta-nul-ci,delta-neg,delta-neg-ci,sm-ramener,sm-changement,retour-cafe,bac,bac-calc,bac-2,bac-2-ci,q1,q2,q3,fin",
+    "cafe,cafe-pari,champ-curseur,newton,sav-test,eq-def,famille-ay,unicite,signe-a,palier-pari,forme-ayb,ci-zero,ci-x0,physique-rc,rappel,osc-pari,osc-omega,osc-ci,carac-eq,delta-pos,delta-nul-pari,delta-nul-ci,delta-neg,delta-neg-ci,sm-ramener,sm-changement,retour-cafe,bac,bac-calc,bac-2,bac-2-ci,bac-redige,q1,q2,q3,fin",
   questions: {
     cafe: { capacites: O1, juste: 0, options: [{ t: "5,5 °C/min", e: "aucune" }, { t: "12,5 °C/min", e: "aucune" }, { t: "27,5 °C/min", e: "aucune" }] },
     "cafe-pari": { capacites: [], juste: null, options: [{ t: "ralentit de plus en plus, vers 2", e: "aucune" }, { t: "baisse à rythme constant jusqu’à", e: "aucune" }, { t: "continue de refroidir sans arrêt", e: "aucune" }] },

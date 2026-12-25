@@ -2,7 +2,7 @@
  * juger.ts — une réponse d'élève à une question d'exercice : juste ou non, et ce qu'on lui dit. Les mêmes règles que la
  * page d'exercices d'une leçon (`ExercicesPilote`, `verifier`) : tolérance des nombres, variantes, pièges expliqués.
  */
-import { lireNombre, proche } from "@/components/pilote/exercices/nombre";
+import { lireAvecUnite, proche } from "@/components/pilote/exercices/nombre";
 import { normaliser } from "@/components/pilote/exercices/modele";
 
 type Piege = { v: any; fb: string; erreur?: string };
@@ -36,7 +36,7 @@ export function juger(q: Question, r: Reponse): Jugement | null {
     juste = [q.reponse, ...(q.variantes ?? [])].some((x) => normaliser(x) === v);
     piege = q.pieges?.find((p) => normaliser(p.v) === v);
   } else {
-    const v = lireNombre(r.saisie);
+    const { v } = lireAvecUnite(r.saisie, q.unite);
     if (!Number.isFinite(v)) return null;
     juste = proche(v, q.reponse, q.tol as any);
     piege = q.pieges?.find((p) => proche(v, p.v, q.tol as any));

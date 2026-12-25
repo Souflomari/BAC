@@ -18,7 +18,7 @@ export const typo = (s) => String(s ?? "").replace(/[  ]([;:?!»])/g, " $1").
  */
 const APRES = /^(?:[  ]?[.,;:!?…»]|[)\]’”])+/;
 const AVANT = /(?:[(\[]|«[  ]?)+$/;
-const BASE = '<span class="base">';
+const BASE = '<span class="katex-base">';
 const OUVRE = '<span class="katex"><span class="katex-html" aria-hidden="true">';
 const FERME = "</span></span>";
 const colle = (x) => `<span style="white-space:nowrap">${x}</span>`;

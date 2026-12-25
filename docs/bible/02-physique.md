@@ -1667,8 +1667,8 @@ E_pp ↔ E_c, 1ère Bac).
 ### M9. Atome et mécanique de Newton   (`atome-mecanique-newton`)
 
 **Filières et poids.** `pc-pc 1.4.6.1` à `1.4.6.5` (5 tirets) ; SM identique ; **rien en SVT**.
-Sous-domaine mécanique. Fréquence : **aucun exercice en PC** sur 36 sujets lus en entier (2008-2025) ;
-**deux en SM** sur 31 (2010-2025) : 2013 R (2,25 points) et 2017 N (1 point)
+Sous-domaine mécanique. Fréquence : **aucun exercice entier en PC** sur 36 sujets (2008-2025), mais l'énergie d'un photon
+y est demandée dans les ondes en 2013 N et 2015 N (0,5 point chacune) ; **trois en SM** sur 31 (2010-2025) : 2013 R (2,25 points), 2015 R (0,5) et 2017 N (1 point)
 [`docs/sujets/pc/fin-mecanique-releve.md`] ; aucun en 2026. Le chapitre peut tomber en **question de cours** (QCM, vrai / faux) [PROPRE, hypothèse].
 
 **Ce que le bac demande.** Les expressions de la force gravitationnelle et de la force

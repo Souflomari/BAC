@@ -617,3 +617,12 @@ l'équilibre est attribué à Berthelot et Péan de Saint-Gilles, source du plan
 - Un vrai téléphone et les gestes au doigt réels ; un lecteur d'écran ; la voix ; « Explique-moi autrement » à l'écran.
 - Les scans des sujets (citations comparées à la banque seulement) et les courbes redessinées de 2013 R et 2023 N.
 - Les conceptions marquées « + » au plan : un enseignant doit les valider.
+
+## Dernier passage, après la fusion de la base (25 décembre, au soir)
+
+Relu à 360 × 800 (clair et sombre) et à 1280 × 800, sur Next 15.5. Corrigé, affichage seulement :
+
+- `eau-pari` : « eau retirée à mesure » touchait « 0,67 mol » ; l'étiquette est passée au-dessus de la courbe.
+- Courbes de la leçon : « courbe de la leçon (modèle) » touchait le sous-titre ; la mention est passée sous l'axe.
+- Tableaux d'avancement : « 1,00 − x » et « 2,00 − x » se touchaient à `exces-calcul`, titre et sous-titre aussi.
+- Calculs tapés et curseur : l'unité passait à la ligne sous la case.

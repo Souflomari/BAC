@@ -3,9 +3,9 @@
 /**
  * Leçon « Plans et sphères » (géométrie dans l'espace, 1 sur 2), V3. Plan : docs/refonte/specs/geometrie-plans-spheres.md.
  *
- * Huit parties, 40 étapes : l'orange (l'énigme), ce qu'il faut savoir, l'angle droit et le plan, du point au plan (droite,
+ * Huit parties, 41 étapes : l'orange (l'énigme), ce qu'il faut savoir, l'angle droit et le plan, du point au plan (droite,
  * pied, distance), la sphère, un plan et une sphère (retour à l'énigme), le bac (2024 normale commentée, 2018 rattrapage
- * mené par l'élève, trois questions seules), le bilan. Le produit vectoriel est la leçon suivante : ici, le vecteur normal
+ * mené par l'élève, trois questions seules, 2018 normale à rédiger), le bilan. Le produit vectoriel est la leçon suivante : ici, le vecteur normal
  * est toujours donné ou lu.
  *
  * Scènes : plans-spheres-scenes-{a,b}.js. Les calculs sont dans plans-spheres-outils.js. Le déroulé est dans noyau.js.
@@ -15,7 +15,7 @@ import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./plans-spheres-autrement";
 import {
   outilsPS, sca, num, co, sq, texco, eqPlan, texPlan, eqSphere, eqDev, texDev, texSphere, affine, texDroite, vec, srac, long, coupe,
-  SAV, ORANGE, SC, PLAN, AM, PC, DC, DE, DEUX, RAP, SPH, DEV, VIDE, N24, N24C, N24H, R18, R18H, R18D, R24, R23, R23Q, distPlan,
+  SAV, ORANGE, SC, PLAN, AM, PC, DC, DE, DEUX, RAP, SPH, DEV, VIDE, N18, N18C, N18H, N24, N24C, N24H, R18, R18H, R18D, R24, R23, R23Q, distPlan,
 } from "./plans-spheres-outils";
 import { fr } from "./radioactivite-outils";
 import { scenesA } from "./plans-spheres-scenes-a";
@@ -420,6 +420,20 @@ return monterLecon(root, (ctx) => {
         ["B est dans (*Q*)", false, "Un point commun ne fixe pas la droite.", "Combien de points faut-il pour fixer une droite ?"],
         ["(*Q*) ⊥ (ABC)", false, "Ils ne le sont pas : 2 + 4 − 2 = 4. Et cela ne donnerait pas (BC).", "Qu’est-ce qui fixe une droite ?"],
       ]) } },
+    { cle: "bac-redige", beat: 6, scene: "tranche", tag: SE + "2018 normale", set: T({ d: N18C.d, R: N18.R, lD: 0, tit: `(ABC) : ${eqPlan(N18.P)}`, sub: `(*S*) : centre Ω${co(N18.O)}, rayon ${N18.R}` }), sujet: "rédiger la coupe d’une sphère par un plan",
+      text: ["Une question neuve, à rédiger seul : c’est l’exercice 1 du sujet."],
+      html: () => ix(`<p>On a trouvé avant : le plan (ABC) a pour équation <span class="nw">${eqPlan(N18.P)}</span>. La sphère (*S*) a pour centre Ω${co(N18.O)} et pour rayon ${N18.R}. La droite (Δ) passe par Ω, elle est orthogonale au plan (ABC), et elle est donnée par ${dr(N18.O, N18.P.slice(0, 3))}.</p><blockquote class="ps-cite"><p>3) b) (0,5) Déterminer les coordonnées de *H* point d’intersection de la droite (Δ) et du plan (*ABC*)</p><p>4) (0,75) Vérifier que <span class="nw">*d*(Ω, (*ABC*)) = 3</span>, puis montrer que le plan (*ABC*) coupe la sphère (*S*) selon un cercle de rayon 4, dont on déterminera le centre.</p></blockquote>`),
+      etats: [{ p: { plan: 1, disq: 1, axe: 1, lD: 1, pH: 1, tri: 1, tO: "5", tH: "3", tr: "4" } }],
+      redige: { sur: 1.25, p: { plan: 1, disq: 1, axe: 1, lD: 1, pH: 1, tri: 1, tO: "5", tH: "3", tr: "4" },
+        consigne: "Prends une feuille. Rédige les deux questions, comme au bac. Ensuite, on compare.",
+        indices: ["Pour H : remplace *x*, *y* et *z* par leurs expressions en *t* dans l’équation du plan.", "Pour le cercle : compare la distance au rayon, puis sers-toi du triangle rectangle de sommets Ω, H et un point du cercle."],
+        lignes: [
+          { t: "J’ai remplacé dans l’équation du plan : <span class=\"nw\">2(1 + 2*t*) + 2(2*t*) + (1 + *t*) + 6 = 0</span>, soit <span class=\"nw\">9*t* + 9 = 0</span>.", p: 0.25 },
+          { t: `J’ai trouvé <span class="nw">*t* = ${sq(N18H.t)}</span>, donc <span class="nw">H${co(N18H.H)}</span>.`, p: 0.25 },
+          { t: `J’ai calculé la distance : ${mathe("d(\\Omega,(ABC))=\\dfrac{|2+0+1+6|}{\\sqrt{4+4+1}}=\\dfrac{9}{3}=3", "d(Ω, (ABC)) = |2 + 0 + 1 + 6|/√(4 + 4 + 1) = 9/3 = 3")}.`, p: 0.25 },
+          { t: `J’ai comparé, 3 &lt; 5 : le plan coupe la sphère selon un cercle, de rayon ${mathe("r=\\sqrt{25-9}=4", "r = √(25 − 9) = 4")}.`, p: 0.25 },
+          { t: "J’ai donné le centre, avec sa raison : c’est <span class=\"nw\">H(−1 ; −2 ; 0)</span>, le point où la perpendiculaire à (ABC) passant par Ω coupe ce plan.", p: 0.25 }],
+        note: "Calculer la distance avec *ΩH* = 3 est juste aussi. Le sujet compte 0,5 point, puis 0,75 point. Le partage ligne par ligne est le nôtre." } },
 
     /* ===== 7. Bilan ===== */
     { cle: "fin", beat: 7, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],
@@ -436,6 +450,7 @@ return monterLecon(root, (ctx) => {
     if (typeof st.text === "function") { const f = st.text; st.text = () => f().map(pose); } else st.text = st.text.map(pose);
     if (st.deriv) st.deriv.forEach((x) => { x.r = ix(x.r); });
     poseOpts(st.pari); poseOpts(st.verifie);
+    if (st.redige) { const R = st.redige; R.indices = R.indices.map(ix); R.lignes.forEach((l) => { l.t = ix(l.t); }); R.note = ix(R.note); }
   });
 
   /* ---------- fiches de mots ---------- */

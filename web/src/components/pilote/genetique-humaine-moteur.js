@@ -76,6 +76,7 @@ const KA = (o) => ({ tri: 1, sx: "XY", t21: 0, trl: 0, num: 0, orig: 0, cnt: 0, 
 const ND = (o) => ({ u: 0, nd: 0, pr: "21", al: 0, alT: "H h", cnt2: 0, etq: ["", "", "", ""], cur: -1, flash: -1, fz: 0, fg: 0, fp: "", fzf: "", nom: "", ...o });
 const EC = (o) => ({ G: null, fill: 99, cd: 0, cls: [], bar: 0, barl: "", v2: 1, ...o });
 const BAC24 = { fam: "bac24", leg: 1, src: "Document 5 · SVT 2024, session normale", nb: "NB : M et m", ti: "Document 5 : arbre généalogique", su: "carré : homme · cercle : femme · plein : malade · « ? » : enfant attendu" };
+const FAV24 = { fam: "bac24sma", ti: "", su: "" };
 const BAC22 = { fam: "bac22", leg: 1, src: "Document 4 · SVT 2022, session normale", nb: "NB : B et b", ti: "Document 4 : arbre généalogique", su: "carré : homme · cercle : femme · plein : malade" };
 
 const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
@@ -395,6 +396,18 @@ const STEPS = [
     ["(b, Vrai) : il détecte les anomalies de chromosomes du fœtus", true, "Oui : le diagnostic prénatal examine les cellules du fœtus et y repère, entre autres, des anomalies chromosomiques."],
     ["(b, Faux) : il ne repère que les maladies d’un gène", false, "Tu as confondu caryotype et gène. Le diagnostic prénatal repère des anomalies de chromosomes : un caryotype ne regarde pas les gènes.", "Que montre un caryotype : des chromosomes ou des allèles ?"],
     ["(b, Faux) : il examine les parents, pas le fœtus", false, "Tu as oublié les cellules du fœtus. Le diagnostic prénatal examine le fœtus lui-même, par ses cellules prélevées.", "Sur quelles cellules fait-on le caryotype d’un fœtus ?"]]) } },
+{ cle: "bac-redige", beat: 10, scene: "arbre", cadreToile: [0, 125, 1000, 425], tag: "SM-A, 2024 normale", sujet: "le mode de transmission du favisme",
+  set: AR({ ...FAV24 }),
+  html: () => ty("<details class=\"detail\" open><summary>L’énoncé (exercice 2, question 1)</summary><p>« Le favisme est une maladie héréditaire chez l’Homme qui est due à un déficit dans le métabolisme des globules rouges. » Le document 1 est l’arbre d’une famille dont certains membres sont atteints. Carré : homme. Cercle : femme. Plein : atteint. Losange : fœtus.</p><p>« <b>1.</b> Sachant que l’individu II₅ ne porte pas l’allèle morbide, <b>déterminez</b> le mode de transmission de cette maladie. <b>(1 pt)</b> »</p></details>"),
+  text: ["Un arbre neuf, et une donnée en plus sur un individu.", { t: "Rédige ta démonstration : la dominance d’abord, le chromosome ensuite.", fort: true }],
+  redige: { sur: 1, consigne: "Prends une feuille et écris ta démonstration, avec les numéros des individus. Ensuite, on compare.", p: { win: ["I1", "I2", "II3"] },
+    indices: ["Pour la dominance : cherche un enfant dont le phénotype n’est celui d’aucun de ses parents.", "Pour le chromosome : le sujet te parle de II₅. Regarde ses enfants, et demande-toi ce qu’il a pu leur donner. Pense aux trois cas : autosome, Y, X."],
+    lignes: [
+      { t: "J’ai cité un couple sain et son enfant atteint : I₁, I₂ et II₃.", p: 0.25 },
+      { t: "J’en ai déduit que l’allèle responsable de la maladie est récessif.", p: 0.25 },
+      { t: "J’ai écrit que III₅ est atteint alors que son père II₅ ne porte pas l’allèle : le gène n’est ni sur un autosome, ni sur le chromosome Y.", p: 0.25 },
+      { t: "J’ai conclu que le gène est porté par le chromosome X.", p: 0.25 }],
+    note: "Le corrigé donne 0,5 pt à la dominance et 0,5 pt au chromosome, et accepte toute justification logique : II₄, II₅ et III₅ prouvent aussi le caractère récessif. Le partage en quatre lignes est le nôtre." } },
 
 /* ===== 11. bilan ===== */
 { cle: "fin", beat: 11, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3600, w: 300 }],

@@ -227,6 +227,7 @@ entries:
 
           **Le piège :** écrire que le THC « bloque » la prolifération. Dans le lot 2, elle augmente encore : elle est **réduite**, pas supprimée.
       - id: "3"
+        revoir: pilote/immunite-soi
         stem: |-
           **Donnée 3 :** Les réactions anti-tumorales font intervenir des molécules appelées cytokines, secrétées par certaines cellules immunitaires. La concentration de l'IFN-γ (type de cytokines secrétées) a été mesurée au niveau de la tumeur et au niveau de la rate chez les souris des deux lots. Les résultats de ces mesures sont présentés dans le tableau du document 3.
 
@@ -1076,6 +1077,7 @@ entries:
       [[figure:2025-n-x4-document-1]]
     questions:
       - id: "1"
+        revoir: pilote/immunite-soi
         stem: |-
           - **Donnée 1 :** In vitro, des macrophages sont isolés à partir de souris, qui n'ont pas été préalablement infectées par *Listeria monocytogenes* (souris naïves). Ces macrophages sont ensuite répartis dans deux tubes à essai :
             - **Tube 1** : contient les macrophages et la bactérie *Listeria monocytogenes*.
@@ -1226,6 +1228,7 @@ entries:
       Afin de mettre en évidence certains aspects du déroulement de la réponse immunitaire contre le virus de la grippe, on présente les données suivantes :
     questions:
       - id: "1"
+        revoir: pilote/immunite-soi
         stem: |-
           - **Donnée 1 :** La grippe est une infection virale associée à une réaction inflammatoire au niveau de la muqueuse du nez et de la gorge. En plus de la fièvre, ses principaux symptômes sont un écoulement nasal abondant, des maux de gorge et des migraines. Le document 1 présente le suivi de quelques paramètres physiologiques au cours des 11 premiers jours suivant une infection grippale.
 
@@ -1347,7 +1350,7 @@ entries:
     questions:
       - id: I-1
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-soi
         stem: |-
           **I. 1. Citez** deux types de cellules qui interviennent dans la réponse immunitaire non spécifique. **(0.5 pt)**
         corrige_officiel: |-
@@ -1364,7 +1367,7 @@ entries:
           **Le piège :** citer un lymphocyte B ou un lymphocyte T. Chacun ne reconnaît qu'un seul antigène : c'est la réponse **spécifique**.
       - id: I-2
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-soi
         stem: |-
           **I. 2. Citez** deux rôles du système du complément. **(0.5 pt)**
         corrige_officiel: |-
@@ -1480,7 +1483,7 @@ entries:
           **Le piège :** choisir d. La phrase est vraie, mais pour l'**autre** phase. Relis toujours le début de la phrase.
       - id: III-1
         points: 0.25
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-soi
         stem: |-
           **III. Recopiez,** sur votre feuille de réponses, le numéro qui correspond à chaque proposition parmi les propositions suivantes, et **écrivez** devant chacun d'eux « **vrai** » ou « **faux** ». **(1 pt)**
 
@@ -1656,7 +1659,7 @@ entries:
           **Pour retenir :** multiplie. CD**8** × CMH **I** = 8 ; CD**4** × CMH **II** = 8. Le produit est toujours 8.
       - id: II-1
         points: 0.5
-        revoir: svt/soi-non-soi
+        revoir: pilote/immunite-soi
         stem: |-
           **II. Définissez** ce qui suit :
 
@@ -1672,7 +1675,7 @@ entries:
           **Le piège :** définir les protéines CMH à la place des gènes. La question porte sur les **gènes**.
       - id: II-2
         points: 0.5
-        revoir: svt/soi-non-soi
+        revoir: pilote/immunite-soi
         stem: |-
           **2.** L'autogreffe. **(0.5 pt)**
         corrige_officiel: |-
@@ -1683,7 +1686,7 @@ entries:
           Exemple : après une brûlure, on prend de la peau sur la cuisse du patient et on la pose sur son bras. Les cellules portent les mêmes CMH : il n'y a pas de rejet.
       - id: III-a
         points: 0.25
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-soi
         stem: |-
           **III. Recopiez** la lettre de chacune des propositions suivantes, et **écrivez** devant chacune d'elle « vrai » ou « faux » : **(1 pt)**
 
@@ -1703,7 +1706,7 @@ entries:
           **Immunoglobuline** est l'autre nom de l'**anticorps**. C'est une protéine du sérum, et chaque anticorps ne se lie qu'à **un** antigène. La phrase est vraie.
       - id: III-c
         points: 0.25
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-soi
         stem: |-
           **c.** Les histamines se fixent sur les membranes des cellules cibles pour former le complexe d'attaque membranaire.
         corrige_officiel: |-

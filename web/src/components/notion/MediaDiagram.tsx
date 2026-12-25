@@ -35,6 +35,7 @@
 
 import { cn } from "@/lib/utils";
 import { frenchTypography } from "@/lib/frenchTypography";
+import { htmlStable } from "@/lib/html-stable";
 
 interface MediaDiagramProps {
   /** Raw SVG string loaded from media/*.svg */
@@ -296,7 +297,7 @@ export function MediaDiagram({
             ? ({ "--figure-naturelle": `${largeurNaturelle(svgContent)}px` } as React.CSSProperties)
             : undefined
         }
-        dangerouslySetInnerHTML={{ __html: svgContent }}
+        dangerouslySetInnerHTML={htmlStable(svgContent)}
       />
 
       {/* Step caption — one line, shown only when a caption is provided */}
@@ -386,7 +387,7 @@ export function MediaDiagramFigure({
               : null),
           } as React.CSSProperties
         }
-        dangerouslySetInnerHTML={{ __html: svgContent }}
+        dangerouslySetInnerHTML={htmlStable(svgContent)}
       />
 
       {/* Step caption — one line only, capped at 65ch */}

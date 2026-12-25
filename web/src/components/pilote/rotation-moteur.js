@@ -16,7 +16,7 @@ import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./rotation-autrement";
 import { outilsDessin } from "./lois-de-newton-dessin";
 import {
-  fr, outilsMvt, G, accCharge, SAV, SAV_M, SAV_Q, ENI, TPP, TPP_A, TPP_0, TPP_I, ACC, ACC_N, ACC_V, RFD, RFD_A, RFD_0, RFD_S,
+  fr, sciF, outilsMvt, G, accCharge, SAV, SAV_M, SAV_Q, ENI, TPP, TPP_A, TPP_0, TPP_I, ACC, ACC_N, ACC_V, RFD, RFD_A, RFD_0, RFD_S,
   TRS, TRS_R, TRS_N, RAP, RAP_A, RAP_0, RAP_I, REG, reussi, P24, S24, S22, P11,
 } from "./rotation-outils";
 import { scenesA } from "./rotation-scenes-a";
@@ -492,6 +492,19 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Garde toutes les décimales : 104,2 et 104 sont presque égaux, et le résultat vient de leur différence.</p><p>Ici, la charge accélère vers le haut. La tension dépasse donc le poids.</p>" },
       } },
+    { cle: "bac-redige", beat: 7, scene: "mobile", tag: sms, set: R("charge", { cote: -1, tit: "SM 2022 R, premier cas", sub: `*m* = ${fr(S22.m, 1)} kg · R = ${fr(100 * S22.R, 0)} cm` }), sujet: "rédiger le calcul d’un moment d’inertie",
+      text: [`Le sujet SM de 2022, rattrapage, une question neuve. Un corps (S), de masse *m* = ${fr(S22.m, 1)} kg, descend et fait tourner un cylindre de rayon R = ${fr(100 * S22.R, 0)} cm. Le fil, inextensible et de masse négligeable, ne glisse pas. Aucun frottement ; g = ${fr(G, 0)} m.s⁻².`,
+        "« La courbe de la figure 2 représente l’évolution temporelle de la vitesse angulaire θ̇(t) = dθ/dt du mouvement du cylindre. Trouver la valeur de J_{Δ} . »",
+        `On a trouvé sur cette courbe θ̈ = ${fr(S22.tpp, 0)} ${ua}.`],
+      redige: { sur: 0.5, consigne: "Prends une feuille. Écris ta réponse comme au bac : l’expression littérale d’abord, puis la valeur. Ensuite, on compare.",
+        indices: ["Deux solides, deux lois : une pour le corps (S) qui descend, une pour le cylindre qui tourne.", "Le fil ne glisse pas : relie *a* à θ̈, puis élimine la tension *T* entre les deux lois."],
+        lignes: [
+          { t: "J’ai écrit la loi du corps (S), sur l’axe vers le bas : *m*·g − *T* = *m*·*a*.", p: 0.125 },
+          { t: "J’ai écrit la loi du cylindre : *T*·R = J_{Δ}·θ̈, avec *a* = R·θ̈.", p: 0.125 },
+          { t: "J’ai l’expression littérale : J_{Δ} = *m*·R·(g − R·θ̈)/θ̈.", p: 0.125 },
+          { t: `J’ai la valeur avec son unité : J_{Δ} = ${sciF(S22.J, 2)} kg·m².`, p: 0.125 },
+        ],
+        note: "Le sujet compte 0,5 point pour cette question. Le partage ligne par ligne est le nôtre. Au bac, l’expression de θ̈ était la question d’avant : partir de θ̈ = *m*·g·R/(J_{Δ} + *m*·R²) vaut les deux premières lignes. Calculer d’abord *T*, puis J_{Δ} = *T*·R/θ̈, vaut la ligne 3." } },
 
     /* ===== 8. Retour et bilan ===== */
     { cle: "retour", beat: 8, scene: "mobile", set: R("cylindres", { J: 1, tps: `0;${T_ENI}`, tit: "Retour à l’énigme", sub: `cylindres : ${fr(ENI.M, 1)} kg, ${fr(100 * ENI.R, 0)} cm` }), sujet: "l’accélération de la charge selon la place de la matière",
@@ -545,6 +558,7 @@ return monterLecon(root, (ctx) => {
     } else st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
     if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); });
     pctOpts(st.pari); pctOpts(st.verifie);
+    if (st.redige) { const R = st.redige; R.lignes.forEach((l) => { l.t = pct(ix(l.t)).replace(/~/g, "\u00a0"); }); R.indices = (R.indices || []).map((x) => pct(ix(x))); R.note = pct(ix(R.note)); }
   });
 
   /* ---------- fiches de mots ---------- */

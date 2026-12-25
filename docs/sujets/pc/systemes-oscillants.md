@@ -410,3 +410,15 @@ de $OG$**, l'étiquette « $\theta$ » étant posée sous l'arc — *(❌→✅
 correction : l'ancienne description le disait « près de $O$ », ce qu'il
 n'est pas.)* Un **arc en pointillés** relie $G_0$ à $G$, représentant la
 trajectoire circulaire du pendule. Légende : « Figure 3 ».
+
+## Seconde lecture des sujets de la leçon `pendules` (25 décembre 2026)
+
+Lus mot pour mot sur les PDF d'AlloSchool, texte extrait et page affichée ; coquilles comprises, elles sont dans le
+[plan de la leçon](../../refonte/specs/pendules.md) (§6 et §9).
+
+- PC 2013 R (element/94461), mécanique, questions 1-1 à 1-4 ; barème 1 ; 1 ; 1 ; 0,75.
+- PC 2014 R (element/94469), deuxième partie, questions 1 à 3 ; figure 3, θ(t) : crêtes à 0 et 2 s, à π/15 ; barème 0,5 ; 0,5 ; 0,25.
+- PC 2025 R (element/145799), partie II, questions 1 à 2-3 ; figure 3, θ̇(t) : T₀ = 4 s, maximum 0,25 rad·s⁻¹ ; barème 0,5 ; 0,5 ; 0,75 ; 0,5.
+- SM 2012 R (element/57630), pendule de torsion, questions 1 et 3.1 ; figure 2 : de (−π/4 ; 32) à (π/4 ; −32) ; barème 0,75 ; 0,75.
+- SM 2012 N (element/57624), pendule pesant, questions 1.1 et 1.2 ; barème 0,25 ; 0,5.
+- PC 2016 R (element/57705), le ressort spiral et la masse au-dessus de l'axe, questions 1.1 à 1.3.

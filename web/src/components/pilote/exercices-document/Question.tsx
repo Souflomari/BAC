@@ -4,6 +4,7 @@ import { useCallback, useState, type ReactNode } from "react";
 import { rendre } from "../exercices/texte";
 import { ty } from "../maquettes/outils";
 import { nf } from "./maths";
+import { htmlStable } from "@/lib/html-stable";
 
 /** Le cycle d'une question : essai, retour ciblé, indice, second essai, puis la correction. */
 export type EtatQ = {
@@ -67,7 +68,7 @@ export function Question({ num, bareme, enonce, etat, verrou, pret, onValider, i
       <fieldset className="ex-q-champs" disabled={verrou || ferme}>
         <legend className="ex-q-tete">
           <span className="ex-q-num">{num}</span>
-          <span className="ex-q-enonce" dangerouslySetInnerHTML={{ __html: rendre(enonce) }} />
+          <span className="ex-q-enonce" dangerouslySetInnerHTML={htmlStable(rendre(enonce))} />
           {bareme && <span className="ex-bareme">{rendre(bareme)}</span>}
         </legend>
         <div className="ex-q-corps">{children}</div>
@@ -90,12 +91,12 @@ export function Question({ num, bareme, enonce, etat, verrou, pret, onValider, i
           )}
         </div>
       )}
-      {etat.indice && indiceTexte && !ferme && <p className="ex-indice" dangerouslySetInnerHTML={{ __html: rendre("Indice : " + indiceTexte) }} />}
+      {etat.indice && indiceTexte && !ferme && <p className="ex-indice" dangerouslySetInnerHTML={htmlStable(rendre("Indice : " + indiceTexte))} />}
       <div className={`ex-retour${etat.juste || etat.bon ? " ok" : etat.message ? " ko" : ""}`} aria-live="polite">
-        {etat.message && <p dangerouslySetInnerHTML={{ __html: rendre(etat.message) }} />}
+        {etat.message && <p dangerouslySetInnerHTML={htmlStable(rendre(etat.message))} />}
         {etat.revelee && !etat.juste && <p className="ex-retour-suite">{ty("Tu as eu tes deux essais : la correction est tracée sur le document.")}</p>}
       </div>
-      {ferme && correction && <div className="ex-corr-ligne" dangerouslySetInnerHTML={{ __html: rendre(correction) }} />}
+      {ferme && correction && <div className="ex-corr-ligne" dangerouslySetInnerHTML={htmlStable(rendre(correction))} />}
     </li>
   );
 }
@@ -104,7 +105,7 @@ export function Question({ num, bareme, enonce, etat, verrou, pret, onValider, i
 export function Champ({ id, label, unite, valeur, onChange, onEnter }: { id: string; label: string; unite: string; valeur: string; onChange: (v: string) => void; onEnter?: () => void }) {
   return (
     <div className="ex-champ">
-      <label htmlFor={id} className="ex-champ-label" dangerouslySetInnerHTML={{ __html: rendre(label) }} />
+      <label htmlFor={id} className="ex-champ-label" dangerouslySetInnerHTML={htmlStable(rendre(label))} />
       <input
         id={id}
         type="text"
@@ -118,7 +119,7 @@ export function Champ({ id, label, unite, valeur, onChange, onEnter }: { id: str
           if (e.key === "Enter" && onEnter) onEnter();
         }}
       />
-      <span className="ex-unite" dangerouslySetInnerHTML={{ __html: rendre(unite) }} />
+      <span className="ex-unite" dangerouslySetInnerHTML={htmlStable(rendre(unite))} />
     </div>
   );
 }
@@ -130,7 +131,7 @@ export function Choix({ nom, label, options, valeur, onChange }: { nom: string; 
       {options.map((o, k) => (
         <label key={k} className={`ex-opt${valeur === k ? " sel" : ""}`}>
           <input type="radio" name={nom} checked={valeur === k} onChange={() => onChange(k)} />
-          <span dangerouslySetInnerHTML={{ __html: rendre(o) }} />
+          <span dangerouslySetInnerHTML={htmlStable(rendre(o))} />
         </label>
       ))}
     </div>
@@ -156,7 +157,7 @@ export function Copie({ attendus, qs, bareme }: { attendus: string[]; qs: EtatQ[
               <span className="ex-copie-statut">{qs[i].juste ? (qs[i].essais > 1 ? "Acquis au second essai" : "Acquis") : "À reprendre"}</span>
             </div>
             <p className="ex-copie-attendu">Attendu sur la copie</p>
-            <div className="ex-copie-ligne" dangerouslySetInnerHTML={{ __html: rendre(c) }} />
+            <div className="ex-copie-ligne" dangerouslySetInnerHTML={htmlStable(rendre(c))} />
           </li>
         ))}
       </ol>
@@ -179,7 +180,7 @@ export function Disposition({ exo, donnees, document, aide, kicker, enonce, chil
       </div>
       <div className="ex-col">
         <p className="ex-kicker">{kicker}</p>
-        <div className="ex-enonce" dangerouslySetInnerHTML={{ __html: rendre(enonce) }} />
+        <div className="ex-enonce" dangerouslySetInnerHTML={htmlStable(rendre(enonce))} />
         {children}
       </div>
     </div>
@@ -203,7 +204,7 @@ export function CorrectionPas({ etape, titres, corrections, onSuivante }: { etap
           <p className="ex-etape-titre">
             Étape {i + 1} sur {n} · {titre}
           </p>
-          <div dangerouslySetInnerHTML={{ __html: rendre(corrections[i]) }} />
+          <div dangerouslySetInnerHTML={htmlStable(rendre(corrections[i]))} />
         </div>
       ))}
       {etape < n && (

@@ -31,8 +31,8 @@ export function Plateau({
   format = "carre",
   children,
 }: {
-  hoteRef: React.RefObject<HTMLDivElement>;
-  canvasRef: React.RefObject<HTMLCanvasElement>;
+  hoteRef: React.RefObject<HTMLDivElement | null>;
+  canvasRef: React.RefObject<HTMLCanvasElement | null>;
   panneau: EtatPanneau;
   /** ce que le lecteur d'écran entend : la scène décrite en mots */
   description: string;
@@ -123,7 +123,7 @@ export function Etiquette({
   discret,
   children,
 }: {
-  refEl: React.RefObject<HTMLSpanElement>;
+  refEl: React.RefObject<HTMLSpanElement | null>;
   texte?: string;
   /** un nom stable pour les portes, qui lisent l'étiquette sans deviner son rendu KaTeX */
   nom?: string;

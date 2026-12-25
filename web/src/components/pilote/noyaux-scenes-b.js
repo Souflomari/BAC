@@ -10,7 +10,7 @@
  * Toutes les valeurs viennent de noyaux-outils.js.
  */
 import {
-  fg, fr, ent, sg, sciF, MP, MN, MHE, MD, MT, F931, DM_HE, DT, SOLEIL, S19, S22, S23, FISSION, N_GRAMME, E_GRAMME_J, C, U_KG, MEV_J, EV_J, E_1G, UMEV, FL_AFF,
+  fg, fr, ent, sg, sciF, MP, MN, MHE, MD, MT, F931, DM_HE, DT, SOLEIL, S12, S19, S22, S23, FISSION, N_GRAMME, E_GRAMME_J, C, U_KG, MEV_J, EV_J, E_1G, UMEV, FL_AFF,
   NUCL, ELA, ELT, ASTON_NOYAUX, POINT_FANTOME, EL_HE, M_SEP_HE,
 } from "./noyaux-outils";
 
@@ -49,6 +49,9 @@ const CAS = [
   { id: "sujet23", t: "Sujet 2023 : fusion du tritium et du deutérium", s: "énergies de liaison, données du sujet",
     l: [`*E*_{ℓ}(^{2}H) = ${fg(S23.h2, 3)} MeV (donnée du sujet)`, `*E*_{ℓ}(^{3}H) = ${fg(S23.h3, 3)} MeV`, `*E*_{ℓ}(^{4}He) = ${fg(S23.he, 3)} MeV`], f: "*E*_{lib} = |Δ*E*|",
     r1: `*E*_{lib} = ${fg(S23.lib, 3)} MeV`, r2: "" },
+  { id: "u238", t: "Sujet 2012 : l’uranium 238", s: "les données du sujet",
+    l: [`*m*(^{238}U) = ${fg(S12.m, 5)} u`, `*m*_{p} = ${fg(S12.mp, 5)} u ; *m*_{n} = ${fg(S12.mn, 5)} u`, `1 u = ${fg(S12.u, 1)} MeV/*c*^{2}`, `*E*_{ℓ}/*A* (^{206}Pb) = ${fg(S12.pb, 2)} MeV/nucléon`], f: "",
+    r1: `^{238}U : *E*_{ℓ}/*A* ≈ ${fr(S12.ela, 2)} MeV/nucléon`, r2: "" },
 ];
 export const CI = Object.fromEntries(CAS.map((c, i) => [c.id, i]));
 

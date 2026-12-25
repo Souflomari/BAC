@@ -96,6 +96,8 @@ export const FN = {
   s1g: (x) => 2 * x + 5,
   q0: (x) => (x * x + 3 * x) / (2 * x),
   bac21c: (x) => (Math.exp(2 * x) - 4 * Math.exp(x) + 3) / (Math.exp(2 * x) - 1),
+  bac20: (x) => Math.log(x) ** 3 / x ** 2,
+  bac20h: (x) => 8 / Math.sqrt(x),
   bac21g: (x) => x ** 3 + 3 * x,
   bac21d: (x) => (x > 0 ? 2 * x * Math.log(x) - 2 * x : NaN),
 };
@@ -136,6 +138,7 @@ export const FIG = {
   s1: { dz0: 0, fen: () => ({ x0: -1, x1: 2.5, y0: 0, y1: 13 }) },
   q0: { dz0: 0, fen: () => ({ x0: -0.5, x1: 6, y0: 0, y1: 5 }) },
   bac21c: { dz0: 0, fen: () => ({ x0: -2, x1: 2, y0: -4, y1: 1.2 }) },
+  bac20: { dz0: 0, fen: () => ({ x0: 0, x1: 60, y0: -0.3, y1: 2.5 }) },
   bac21h: { dz0: 0, fen: () => ({ x0: -1.2, x1: 2, y0: -6, y1: 2 }) },
 };
 /** le paramètre de zoom par défaut de chaque fonction */

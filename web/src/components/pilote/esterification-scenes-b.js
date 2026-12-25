@@ -112,8 +112,9 @@ export function scenesB(ctx, O) {
     p: { mode: "compo", rv: 0 },
     build(g) {
       this.ti = titre(g, "", "");
+      this.ti.T.setAttribute("y", 44); this.ti.S.setAttribute("y", 104); // au téléphone les deux lignes se touchaient
       this.sets = {};
-      const cx = [300, 490, 680, 850];
+      const cx = [285, 505, 690, 850];
       Object.entries(T).forEach(([id, d]) => {
         const gg = E("g", {}, g);
         d.cols.forEach((c, i) => { lab(gg, cx[i] + 40, 190, c, "eh-l s-ink", "middle", 30); });

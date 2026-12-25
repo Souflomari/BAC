@@ -246,7 +246,7 @@ export function scenesA(ctx, O) {
     render() {
       const p = this.p, T = TABLES[p.T]; if (!T) return;
       this.Tt.set(T.ti, T.su);
-      const nc = T.cols.length, maxL = Math.max(...T.rows.map((r) => r.l.length), 6), labW = clamp(maxL * 12 + 50, 120, nc <= 2 ? 570 : 430), W = 860, cw = (W - labW) / (nc - 1);
+      const nc = T.cols.length, maxL = Math.max(...T.rows.map((r) => r.l.length), 6), labW = T.lab || clamp(maxL * 12 + 50, 120, nc <= 2 ? 570 : 430), W = 860, cw = (W - labW) / (nc - 1);
       const cx = (j) => (j === 0 ? 70 + labW / 2 : 70 + labW + cw * (j - 1) + cw / 2);
       this.hc.forEach((t, j) => { setFx(t, j < nc ? T.cols[j] : ""); if (j < nc) { t.setAttribute("x", cx(j)); } });
       this.rows.forEach((R, i) => {

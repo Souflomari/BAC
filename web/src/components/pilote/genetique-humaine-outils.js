@@ -144,6 +144,17 @@ export const FAM = {
     q: {},
     info: { hom: ["I2", "II2", "II6"] },
   },
+  // SM-A 2024, session normale, Exercice 2, Document 1 (favisme) ; le fœtus est attendu
+  bac24sma: {
+    pers: [P("I1", "M", 0, 0), P("I2", "F", 0, 0),
+      P("II1", "F", 0, 1), P("II2", "M", 0, 1, ["I1", "I2"]), P("II3", "M", 1, 1, ["I1", "I2"]), P("II4", "F", 0, 1, ["I1", "I2"]), P("II5", "M", 0, 1),
+      P("III1", "F", 0, 2, ["II2", "II1"]), P("III2", "M", 0, 2, ["II2", "II1"]), P("III3", "F", 0, 2, ["II5", "II4"]), P("III4", "F", 0, 2, ["II5", "II4"]), P("III5", "M", 1, 2, ["II5", "II4"]),
+      P("F1", "M", 0, 3, ["III2", "III3"], "fœtus")],
+    unions: [["I1", "I2"], ["II1", "II2"], ["II4", "II5"], ["III2", "III3"]],
+    rows: [["I1", "I2"], ["II1", "II2", "II3", "II4", "II5"], ["III1", "III2", "III3", "III4", "III5"], ["F1"]],
+    q: { F1: [0, 99] },
+    info: { sans: ["II5"] },
+  },
 };
 Object.values(FAM).forEach((f) => { f.par = Object.fromEntries(f.pers.map((p) => [p.id, p])); });
 const person = (fam, id) => fam.par[id];
@@ -276,6 +287,7 @@ export const VERIF = {
   C: { tout: modesPossibles(FAM.C, null, {}), pere: modesPossibles(FAM.C, ["II1", "III1"], {}), mere: modesPossibles(FAM.C, ["II2", "III2"], {}) },
   bac24: { tout: modesPossibles(FAM.bac24), pere: modesPossibles(FAM.bac24, ["II3", "III4"], {}) },
   bac22: { tout: modesPossibles(FAM.bac22) },
+  bac24sma: { tout: modesPossibles(FAM.bac24sma), sansInfo: modesPossibles(FAM.bac24sma, null, {}) },
 };
 // la famille A : seul l'autosomique récessif reste ; le trio laisse X ouvert ; la paire père sain, fille malade l'écarte
 const tient = (c, m) => { if (!c) throw new Error("genetique-humaine-outils : " + m); };
@@ -289,6 +301,7 @@ tient(!VERIF.C.pere.includes("XD") && !VERIF.C.mere.includes("XD"), "famille C :
 tient(VERIF.bac24.pere.includes("AD") && !VERIF.bac24.pere.includes("XD"), "bac 2024 : père malade, fille saine écarte X dominant");
 tient(VERIF.bac24.tout.length === 1 && VERIF.bac24.tout[0] === "AD", "bac 2024 : autosomique dominant seul");
 tient(VERIF.bac22.tout.length === 1 && VERIF.bac22.tout[0] === "AD", "bac 2022 : autosomique dominant seul");
+tient(VERIF.bac24sma.tout.length === 1 && VERIF.bac24sma.tout[0] === "XR" && VERIF.bac24sma.sansInfo.includes("AR"), "bac 2024 SM-A : récessif lié à l'X seul, grâce à l'information sur II5");
 
 /** le premier couple (père, fille saine) d'une famille où le père est malade : [père, fille] */
 export function pereMaladeFilleSaine(fam) {

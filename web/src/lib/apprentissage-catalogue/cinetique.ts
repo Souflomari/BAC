@@ -45,7 +45,7 @@ export const CINETIQUE: CatalogueLecon = {
   lecon: "cinetique",
   matiere: "physique",
   signature:
-    "horloge,sav-test,demi-h2o2,bilan,deux-vitesses,facteurs,exces-pari,chocs,chocs-chaud,trempe,tableau,equivalence,points,rappel,v-def,tangente-0,tangente-t1,ralentit,demi,demi-n,chaud-pari,chaud-demi,methode,sigma,retour-horloge,bac,bac-vf,bac-demi,bac-v,bac-2a,bac-2b,bac-2c,q1,q2,fin",
+    "horloge,sav-test,demi-h2o2,bilan,deux-vitesses,facteurs,exces-pari,chocs,chocs-chaud,trempe,tableau,equivalence,points,rappel,v-def,tangente-0,tangente-t1,ralentit,demi,demi-n,chaud-pari,chaud-demi,methode,sigma,retour-horloge,bac,bac-vf,bac-demi,bac-v,bac-2a,bac-2b,bac-2c,bac-redige,q1,q2,fin",
   questions: {
     horloge: { capacites: [], juste: null, options: [{ t: "la même", e: "aucune" }, { t: "plus longue", e: "aucune" }, { t: "plus courte", e: "aucune" }] },
     "sav-test": { capacites: C_REDOX, juste: 0, options: [{ t: "I₂ + 2e⁻ ⇄ 2I⁻", e: "aucune" }, { t: "I₂ + e⁻ ⇄ 2I⁻", e: "cin.electrons-non-egalises" }, { t: "I₂ ⇄ 2I⁻ + 2e⁻", e: "cin.electrons-cote" }] },

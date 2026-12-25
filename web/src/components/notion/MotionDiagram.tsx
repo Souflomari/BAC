@@ -51,6 +51,7 @@ import { largeurNaturelle } from "./MediaDiagram";
 import { Icon } from "@/components/ui/Icon";
 import { TransportButton } from "./TransportButton";
 import { frenchTypography } from "@/lib/frenchTypography";
+import { htmlStable } from "@/lib/html-stable";
 
 interface MotionDiagramProps {
   /** Raw SVG string loaded from media/<slug>.motion.svg */
@@ -196,7 +197,7 @@ export function MotionDiagram({ svg, label, className }: MotionDiagramProps) {
         */}
         <div
           className="flex justify-center"
-          dangerouslySetInnerHTML={{ __html: svgContent }}
+          dangerouslySetInnerHTML={htmlStable(svgContent)}
           aria-hidden="true"
         />
       </div>

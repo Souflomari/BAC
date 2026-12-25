@@ -30,7 +30,7 @@ const STATIQUE = "/_next/static/";
 // Les polices qu'une étape plus loin peut demander (relevé sur neuf leçons jouées en entier) : environ 300 ko, une seule
 // fois par appareil. Les familles sont celles de app/layout.tsx ; scripts/hors-ligne.mjs rougit si une police manque.
 const POLICE_KATEX = /KaTeX_(?:Main-(?:Regular|Bold|Italic)|Math-(?:Bold)?Italic|AMS-Regular|Caligraphic-Regular|Size[1-4]-Regular)\./;
-const POLICE_TEXTE = /font-family:["']?__(?:archivoExt|serif(?:Latin|Grec))_/;
+const POLICE_TEXTE = /font-family:["']?(?:archivoExt|serif(?:Latin|Grec))(?=["';}])/;
 function policesDuCss(css) {
   return (css.match(/@font-face\s*\{[^}]*\}/g) || []).flatMap((bloc) => {
     const u = (bloc.match(/\/_next\/static\/media\/[^"')\s]+\.woff2/) || [])[0];
@@ -139,7 +139,8 @@ function fichiersDuHtml(html) {
   }
   return [...vus];
 }
-const constructionDuHtml = (html) => (recoller(html).match(/\\?"buildId\\?":\\?"([^"\\]+)/) || [])[1] || "";
+/** Next 15 la nomme « b », juste après le préfixe « P », en tête de ses données. */
+const constructionDuHtml = (html) => (recoller(html).match(/\\?"P\\?":(?:null|\\?"[^"\\]*\\?"),\\?"b\\?":\\?"([^"\\]+)/) || [])[1] || "";
 
 /** Une seule écriture à la fois : deux pages ouvertes ensemble ne se marchent pas dessus. */
 let file = Promise.resolve();

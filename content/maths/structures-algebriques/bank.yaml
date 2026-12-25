@@ -1,5 +1,15 @@
 # bank.yaml — la banque « S'entraîner » de structures-algebriques (BANK-SPEC v1).
 #
+# À LIRE EN PREMIER (2026-12-25) : les notes ci-dessous sont un journal, dans
+# l'ordre des dates ; plusieurs décrivent un état dépassé, et la mise à jour
+# qui les corrige vient après. Aujourd'hui : le sous-groupe, « intègre » et
+# l'espace vectoriel ont leur chapitre dans lesson.md. La leçon v3
+# « Lois et groupes » (/pilote/structures-groupes) enseigne la loi, le groupe,
+# le sous-groupe et le transport par un homomorphisme : `revoir` y renvoie,
+# question par question. Anneau, corps, intègre et espace vectoriel n'y sont
+# pas : ces questions-là n'ont pas de `revoir`. Dans 2023 normale, les signes
+# ℝ et ℚ de l'énoncé ne se lisent pas sur le scan : la leçon ne le cite pas.
+#
 # Sujets réels d'examen national, cartes attempt-first (BANK-SPEC §2/§3). CE
 # N'EST PAS exercises.yaml : cette entrée ne porte AUCUN marqueur
 # [[exercise:…]] dans lesson.md — c'est la couche de VOLUME derrière le
@@ -347,6 +357,7 @@ entries:
       $$\left(\forall (x,y) \in \mathbb{R}^2\right)\left(\forall (a,b) \in \mathbb{R}^2\right) \quad ; \quad (x+yi)\ast(a+bi) = xa + \left(x^2 b + a^2 y\right)i$$
     questions:
       - id: q1
+        revoir: pilote/structures-groupes
         numero: "1-a"
         stem: |-
           **(0,25 pt)** Montrer que la loi $\ast$ est commutative sur $\mathbb{C}$
@@ -364,6 +375,7 @@ entries:
           - math: '(x+yi)\ast(a+bi) = (a+bi)\ast(x+yi)'
             note: "Les deux membres coïncident : la loi est commutative sur C."
       - id: q2
+        revoir: pilote/structures-groupes
         numero: "1-b"
         stem: |-
           **(0,5 pt)** Montrer que la loi $\ast$ est associative sur $\mathbb{C}$
@@ -381,6 +393,7 @@ entries:
           - math: '(z_1\ast z_2)\ast z_3 = z_1\ast(z_2\ast z_3)'
             note: "Mêmes trois termes de part et d'autre, juste réordonnés : les deux parenthésages coïncident."
       - id: q3
+        revoir: pilote/structures-groupes
         numero: "1-c"
         stem: |-
           **(0,25 pt)** Montrer que la loi $\ast$ admet un élément neutre $e$ que l'on déterminera.
@@ -398,6 +411,7 @@ entries:
           - math: 'e=1'
             note: "Vérification : (x+yi) ∗ 1 = x + (0+y)i = x+yi. Le neutre est e = 1."
       - id: q4
+        revoir: pilote/structures-groupes
         numero: "1-d"
         stem: |-
           **(0,25 pt)** Soit $(x,y) \in \mathbb{R}^* \times \mathbb{R}$. Montrer que le nombre complexe $x+yi$ admet le nombre complexe $\dfrac{1}{x} - \dfrac{y}{x^4}i$ comme symétrique pour la loi $\ast$
@@ -413,6 +427,7 @@ entries:
           - math: '(x+yi)\ast s = 1 + \left(-\dfrac{y}{x^2}+\dfrac{y}{x^2}\right) i = 1 = e'
             note: "Partie réelle 1, partie imaginaire nulle : s ramène bien au neutre. C'est le symétrique de x+yi."
       - id: q5
+        revoir: pilote/structures-groupes
         numero: "2-a"
         stem: |-
           On considère le sous-ensemble $E$ de $\mathbb{C}$ défini par : $E = \left\{ x+yi \ / \ x \in \mathbb{R}_+^*\ ;\ y \in \mathbb{R} \right\}$
@@ -430,6 +445,7 @@ entries:
           - math: 'z_1\ast z_2 \in E'
             note: "Le résultat a une partie réelle > 0 et une partie imaginaire réelle quelconque : E est stable pour ∗."
       - id: q6
+        revoir: pilote/structures-groupes
         numero: "2-b"
         stem: |-
           **(0,5 pt)** Montrer que $(E,\ast)$ est un groupe commutatif.
@@ -447,6 +463,7 @@ entries:
           - math: '(E,\ast) \ \text{est un groupe commutatif}'
             note: "Les quatre axiomes sont vérifiés dans E, et ∗ y est commutative."
       - id: q7
+        revoir: pilote/structures-groupes
         numero: "3"
         stem: |-
           **(0,5 pt)** On considère le sous-ensemble $G$ de $E$ défini par : $G = \left\{ 1+yi\ /\ y \in \mathbb{R} \right\}$
@@ -468,6 +485,7 @@ entries:
           - math: '(G,\ast) \ \text{est un groupe} \ \Longrightarrow\ G \ \text{est un sous-groupe de} \ (E,\ast)'
             note: "Mêmes quatre axiomes vérifiés, un cran plus bas ; associativité héritée automatiquement de C."
       - id: q8
+        revoir: pilote/structures-groupes
         numero: "4-a"
         stem: |-
           On considère l'ensemble $F = \left\{ M(x,y) = \begin{pmatrix} x & y \\ 0 & x \end{pmatrix} \ / \ x \in \mathbb{R}_+^*\ ;\ y \in \mathbb{R} \right\}$
@@ -508,6 +526,7 @@ entries:
           - math: '\varphi \ \text{est un isomorphisme de} \ (E,\ast) \ \text{vers} \ (F,\times)'
             note: "Bijective et morphisme : les trois conditions sont réunies."
       - id: q10
+        revoir: pilote/structures-groupes
         numero: "4-c"
         stem: |-
           **(0,25 pt)** En déduire que $(F,\times)$ est un groupe commutatif.
@@ -567,6 +586,7 @@ entries:
       L'exercice enchaîne stabilité (chapitre 2), groupe non commutatif (chapitre 4, avec le contraste du chapitre 6), puis un homomorphisme (chapitre 10) qui transporte la structure d'un groupe **déjà connu**, $(\mathbb{R}^*,\times)$, vers un sous-ensemble plus restreint $F$. C'est le sens inverse de l'isomorphisme du sujet 2019, mais le même geste.
     questions:
       - id: q1
+        revoir: pilote/structures-groupes
         numero: "1-a"
         stem: |-
           **(0,5 pt)** Montrer que $E$ est une partie stable de $(M_2(\mathbb{R}),\times)$
@@ -582,6 +602,7 @@ entries:
           - math: '\begin{pmatrix} 1 & a+xb \\ 0 & yb \end{pmatrix} \in E'
             note: "Le résultat a exactement la forme de E : E est stable pour × dans M2(R)."
       - id: q2
+        revoir: pilote/structures-groupes
         numero: "1-b"
         stem: |-
           **(0,5 pt)** Montrer que la multiplication n'est pas commutative dans $E$
@@ -599,6 +620,7 @@ entries:
           - math: '\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \neq \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}'
             note: "Un seul contre-exemple suffit : la multiplication n'est pas commutative dans E."
       - id: q3
+        revoir: pilote/structures-groupes
         numero: "1-c"
         stem: |-
           **(0,5 pt)** Vérifier que : $(\forall x \in \mathbb{R})(\forall y \in \mathbb{R}^*)$ ;
@@ -616,6 +638,7 @@ entries:
           - math: '\begin{pmatrix} 1 & -\dfrac{x}{y} \\ 0 & \dfrac{1}{y} \end{pmatrix}\begin{pmatrix} 1 & x \\ 0 & y \end{pmatrix} = \begin{pmatrix} 1 & x-\dfrac{x}{y}\cdot y \\ 0 & \dfrac{1}{y}\cdot y \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}'
             note: "Produit dans l'ordre inverse : mêmes annulations, même résultat I."
       - id: q4
+        revoir: pilote/structures-groupes
         numero: "2"
         stem: |-
           **(0,5 pt)** Montrer que $(E,\times)$ est un groupe non commutatif.
@@ -633,6 +656,7 @@ entries:
           - math: '(E,\times) \ \text{est un groupe, non commutatif} \ (\text{q2})'
             note: "Les quatre axiomes sont vérifiés dans E ; la non-commutativité vient de la question 2."
       - id: q5
+        revoir: pilote/structures-groupes
         numero: "3-a"
         stem: |-
           On considère le sous-ensemble $F$ de $E$ défini par :
@@ -654,6 +678,7 @@ entries:
           - math: '\varphi(x)\times\varphi(t) = \begin{pmatrix} 1 & xt-1 \\ 0 & xt \end{pmatrix} = M(xt) = \varphi(x\times t)'
             note: "Le résultat vaut exactement M(xt) : φ transforme × de ℝ* en × de E, c'est un homomorphisme."
       - id: q6
+        revoir: pilote/structures-groupes
         numero: "3-b"
         stem: |-
           **(1 pt)** En déduire que $(F,\times)$ est un groupe commutatif dont on précisera l'élément neutre.
@@ -709,6 +734,7 @@ entries:
       L'exercice construit un anneau de matrices à coefficients entiers (chapitre 7, avec deux propriétés de plus que la définition de base : commutativité et unité). L'homomorphisme $\varphi$ vers $(\mathbb{Z},\times)$ (chapitre 10) sert ensuite d'outil de mesure : c'est lui qui décide quels éléments de $E$ sont inversibles.
     questions:
       - id: q1
+        revoir: pilote/structures-groupes
         numero: "1-a"
         stem: |-
           **(0,25 pt)** Montrer que $E$ est un sous-groupe de $(M_2(\mathbb{R}),+)$
@@ -726,6 +752,7 @@ entries:
           - math: 'E \ \text{est un sous-groupe de} \ (M_2(\mathbb{R}),+)'
             note: "Les quatre axiomes sont vérifiés dans E."
       - id: q2
+        revoir: pilote/structures-groupes
         numero: "1-b"
         stem: |-
           **(0,25 pt)** Vérifier que pour tout $a,b,c$ et $d$ de $\mathbb{Z}$, on a : $M(a,b)\times M(c,d) = M(ac+3bd,\ ad+bc)$
@@ -756,6 +783,7 @@ entries:
           - math: '(E,+,\times) \ \text{est un anneau commutatif et unitaire}'
             note: "Toutes les conditions sont réunies."
       - id: q4
+        revoir: pilote/structures-groupes
         numero: "2"
         stem: |-
           **(0,5 pt)** Soit $\varphi$ l'application définie de $E$ vers $\mathbb{Z}$ par : $\forall(a,b) \in \mathbb{Z}^2$ ; $\varphi(M(a,b)) = |a^2 - 3b^2|$.
@@ -917,6 +945,7 @@ entries:
       L'exercice reprend l'enchaînement complet du chapitre : commutativité, associativité, neutre et symétrique (chapitre 3), les axiomes du groupe (chapitre 4), le contraste avec un groupe non commutatif (chapitre 6), puis un sous-groupe. La loi $T$ vit sur un ensemble de **couples**, pas sur $\mathbb{C}$ seul : chaque calcul mobilise en plus les propriétés du conjugué.
     questions:
       - id: q1
+        revoir: pilote/structures-groupes
         numero: "1-a"
         stem: |-
           **(0,5 pt)** Vérifier que $(i,2)\,T\,(1,i) = (2,2i)$, puis calculer $(1,i)\,T\,(i,2)$
@@ -932,6 +961,7 @@ entries:
           - math: '(1,i)\,T\,(i,2) = \big(1\cdot\bar{2}+i,\ i\cdot2\big) = (2+i,\ 2i)'
             note: "Même formule, couples échangés : 2 est réel, son conjugué vaut 2 lui-même."
       - id: q2
+        revoir: pilote/structures-groupes
         numero: "1-b"
         stem: |-
           **(0,25 pt)** En déduire que la loi $T$ n'est pas commutative dans $\mathbb{C}\times\mathbb{C}^*$
@@ -945,6 +975,7 @@ entries:
           - math: 'T \ \text{est non commutative dans} \ \mathbb{C}\times\mathbb{C}^*'
             note: "Un contre-exemple suffit pour réfuter la commutativité."
       - id: q3
+        revoir: pilote/structures-groupes
         numero: "2"
         stem: |-
           **(0,5 pt)** Montrer que la loi $T$ est associative dans $\mathbb{C}\times\mathbb{C}^*$
@@ -964,6 +995,7 @@ entries:
           - math: '\big((a,b)\,T\,(c,d)\big)\,T\,(e,f) = \big(a\bar{d}\bar{f}+c\bar{f}+e,\ bdf\big) = (a,b)\,T\big((c,d)\,T\,(e,f)\big)'
             note: "Les deux parenthésages coïncident : T est associative."
       - id: q4
+        revoir: pilote/structures-groupes
         numero: "3"
         stem: |-
           **(0,25 pt)** Vérifier que $(0,1)$ est l'élément neutre pour $T$ dans $\mathbb{C}\times\mathbb{C}^*$
@@ -977,6 +1009,7 @@ entries:
           - math: '(a,b)\,T\,(0,1) = (0,1)\,T\,(a,b) = (a,b)'
             note: "Les deux ordres redonnent (a,b) : (0,1) est bien le neutre."
       - id: q5
+        revoir: pilote/structures-groupes
         numero: "4-a"
         stem: |-
           **(0,5 pt)** Vérifier que $\forall(a,b) \in \mathbb{C}\times\mathbb{C}^*$ ; $(a,b)\,T\left(-\dfrac{a}{\bar{b}},\ \dfrac{1}{b}\right) = (0,1)$
@@ -990,6 +1023,7 @@ entries:
           - math: '(a,b)\,T\left(-\dfrac{a}{\bar{b}},\ \dfrac{1}{b}\right) = (0,\ 1)'
             note: "Première composante nulle, seconde égale à 1 : c'est bien le neutre."
       - id: q6
+        revoir: pilote/structures-groupes
         numero: "4-b"
         stem: |-
           **(0,5 pt)** Montrer que $(\mathbb{C}\times\mathbb{C}^*,\ T)$ est un groupe non commutatif.
@@ -1009,6 +1043,7 @@ entries:
           - math: '(\mathbb{C}\times\mathbb{C}^*,\ T) \ \text{est un groupe, non commutatif} \ (\text{q2})'
             note: "Les quatre axiomes sont vérifiés ; la non-commutativité vient de la question 2."
       - id: q7
+        revoir: pilote/structures-groupes
         numero: "5-a"
         stem: |-
           **(0,5 pt)** Montrer que $\mathbb{R}\times\mathbb{R}^*$ est stable par la loi de composition interne $T$
@@ -1024,6 +1059,7 @@ entries:
           - math: '(a,b)\,T\,(c,d) \in \mathbb{R}\times\mathbb{R}^*'
             note: "ℝ×ℝ* est stable pour T."
       - id: q8
+        revoir: pilote/structures-groupes
         numero: "5-b"
         stem: |-
           **(0,5 pt)** Montrer que $\mathbb{R}\times\mathbb{R}^*$ est un sous-groupe du groupe $(\mathbb{C}\times\mathbb{C}^*,\ T)$
@@ -1112,6 +1148,7 @@ entries:
       La partie I fait le tour de $\ast$ sur $\mathbb{C}$ (associative, mais $(\mathbb{C},\ast)$ n'est pas un groupe), puis se replie sur $E$, où l'on retrouve un groupe, non commutatif. La partie II descend deux crans plus bas : un sous-groupe $F$, puis un ensemble $G$ que l'on atteint par transport depuis $(\mathbb{R},+)$, et sur lequel la commutativité, perdue sur $E$, revient.
     questions:
       - id: q1-a
+        revoir: pilote/structures-groupes
         numero: "1-a"
         stem: |-
           **(0,25 pt)** Vérifier que : $1 \ast 2i = 2$
@@ -1141,6 +1178,7 @@ entries:
           - math: '1 \ast 2i = 2 + 0i = 2'
             note: "Le résultat demandé."
       - id: q1-b
+        revoir: pilote/structures-groupes
         numero: "1-b"
         stem: |-
           **(0,25 pt)** Montrer que la loi de composition interne $\ast$ n'est pas commutative.
@@ -1168,6 +1206,7 @@ entries:
           - math: '\ast \ \text{n''est pas commutative}'
             note: "Conclusion."
       - id: q2
+        revoir: pilote/structures-groupes
         numero: "2"
         stem: |-
           **(0,5 pt)** Montrer que la loi $\ast$ est associative.
@@ -1201,6 +1240,7 @@ entries:
           - math: '(z \ast z'') \ast z'''' = z \ast (z'' \ast z''''), \qquad \forall (z,z'',z'''') \in \mathbb{C}^3'
             note: "Les deux membres coïncident terme à terme : ∗ est associative sur C tout entier."
       - id: q3-a
+        revoir: pilote/structures-groupes
         numero: "3-a"
         stem: |-
           **(0,25 pt)** Vérifier que : $1 \ast (1+2i) = 2$
@@ -1226,6 +1266,7 @@ entries:
           - math: '1 \ast 2i = 1 \ast (1+2i) = 2 \quad \text{alors que} \quad 2i \neq 1+2i'
             note: "Le rapprochement des questions 1-a et 3-a : c'est le matériau de la question 3-b."
       - id: q3-b
+        revoir: pilote/structures-groupes
         numero: "3-b"
         stem: |-
           **(0,25 pt)** En déduire que $(\mathbb{C}, \ast)$ n'est pas un groupe.
@@ -1258,6 +1299,7 @@ entries:
           - math: 'z \ast i = z \ \text{et} \ i \ast z = z \quad \text{mais} \quad 1 \ast (x''+iy'') = y'' \in \mathbb{R}, \ \text{jamais égal à} \ i'
             note: "Diagnostic : le neutre i existe ; c'est le symétrique de 1 qui n'existe pas (axiome 4 du chapitre 4)."
       - id: q4-a
+        revoir: pilote/structures-groupes
         numero: "4-a"
         stem: |-
           Soit $E$ le sous-ensemble de $\mathbb{C}$ défini par $E = \left\{ x + yi\ /\ x \in \mathbb{R} \text{ et } y \in \mathbb{R}^* \right\}$
@@ -1291,6 +1333,7 @@ entries:
           - math: 'z \ast z'' \in E \quad : \quad E \ \text{est stable dans} \ (\mathbb{C},\ast)'
             note: "∗ est donc une loi de composition interne sur E (chapitre 2)."
       - id: q4-b
+        revoir: pilote/structures-groupes
         numero: "4-b"
         stem: |-
           **(0,5 pt)** Montrer que $(E, \ast)$ est un groupe non commutatif.
@@ -1347,6 +1390,7 @@ entries:
           - math: '(E,\ast) \ \text{est un groupe non commutatif}'
             note: "Quatre axiomes cochés (chapitre 4), commutativité réfutée (chapitres 3 et 6)."
       - id: q5
+        revoir: pilote/structures-groupes
         numero: "1"
         stem: |-
           **Partie II :**
@@ -1384,6 +1428,7 @@ entries:
           - math: 'F \ \text{est un sous-groupe de} \ (E,\ast)'
             note: "Trois conditions sur trois ; l'associativité s'hérite et ne se rédige pas."
       - id: q6-a
+        revoir: pilote/structures-groupes
         numero: "2-a"
         stem: |-
           On considère l'application $\varphi$ définie de $\mathbb{R}$ vers $\mathbb{C}$ par : $(\forall x \in \mathbb{R})$ ; $\varphi(x) = x + i$
@@ -1415,6 +1460,7 @@ entries:
           - math: '\varphi(x) = \varphi(x'') \Rightarrow x = x'' \quad ; \quad G \subset E \ \ (\operatorname{Im}(x+i) = 1 \neq 0)'
             note: "Deux remarques gratuites, indispensables en q6-c : φ est injective, et G est inclus dans E."
       - id: q6-b
+        revoir: pilote/structures-groupes
         numero: "2-b"
         stem: |-
           **(0,25 pt)** Montrer que $\varphi$ est un homomorphisme de $(\mathbb{R}, +)$ vers $(\mathbb{C}, \ast)$
@@ -1446,6 +1492,7 @@ entries:
           - math: '\varphi(x+x'') = \varphi(x) \ast \varphi(x''), \qquad \forall (x,x'') \in \mathbb{R}^2'
             note: "Les deux membres coïncident : φ est un homomorphisme (le morphisme du chapitre 10)."
       - id: q6-c
+        revoir: pilote/structures-groupes
         numero: "2-c"
         stem: |-
           **(0,25 pt)** En déduire que $(G, \ast)$ est un groupe commutatif.
@@ -1536,6 +1583,7 @@ entries:
       La partie I construit, sur $\mathbb{R}$, un anneau commutatif et unitaire de matrices (chapitre 7), puis montre par un contre-exemple qu'il **n'est pas un corps** (chapitre 9). La partie II restreint les mêmes coefficients à $\mathbb{Q}$ : sur ce sous-ensemble plus étroit, la même famille de matrices devient un véritable corps, identifié par $\varphi$ (chapitre 10) à $F = \mathbb{Q}[\sqrt3]$.
     questions:
       - id: q1
+        revoir: pilote/structures-groupes
         numero: "1 (partie I)"
         stem: |-
           **(0,5 pt)** Montrer que $E$ est un sous-groupe de $(M_2(\mathbb{R}), +)$.
@@ -1578,6 +1626,7 @@ entries:
           - math: 'E \ \text{est un sous-espace vectoriel de} \ (M_2(\mathbb{R}),+,\cdot)'
             note: "Non vide, stable pour + et pour · : les trois conditions du critère du chapitre 11 sont réunies."
       - id: q3
+        revoir: pilote/structures-groupes
         numero: "3-a (partie I)"
         stem: |-
           **(0,25 pt)** Vérifier que : $\forall(x, y, x', y') \in \mathbb{R}^4$ ; $M(x,y) \times M(x',y') = M(xx' + 3yy',\ xy' + yx')$
@@ -1663,6 +1712,7 @@ entries:
           - math: '\sqrt3 \notin \mathbb{Q} \ (\text{fait classique}) \ \Longrightarrow\ y=0 \ \Longrightarrow\ x=0'
             note: "Contradiction : y doit être nul, puis x aussi."
       - id: q8
+        revoir: pilote/structures-groupes
         numero: "2 (partie II)"
         stem: |-
           **(0,25 pt)** Montrer que $F - \{0\}$ est un sous-groupe de $(\mathbb{R}^*, \times)$.
@@ -1682,6 +1732,7 @@ entries:
           - math: 'F-\{0\} \ \text{est un sous-groupe de} \ (\mathbb{R}^*,\times)'
             note: "Stabilité, neutre et symétriques restent dans F−{0} ; associativité héritée de R*."
       - id: q9
+        revoir: pilote/structures-groupes
         numero: "3-a (partie II)"
         stem: |-
           Soit $\varphi$ l'application définie de $F - \{0\}$ vers $E$ par : $\forall(x,y) \in \mathbb{Q}^2 - \{(0,0)\}$ ; $\varphi(x + y\sqrt{3}) = M(x,y)$.
@@ -1699,6 +1750,7 @@ entries:
           - math: '\varphi(F-\{0\}) = G-\{O\}'
             note: "Les deux inclusions réunies donnent l'égalité des ensembles."
       - id: q10
+        revoir: pilote/structures-groupes
         numero: "3-b (partie II)"
         stem: |-
           **(0,25 pt)** Montrer que $\varphi$ est un homomorphisme de $(F - \{0\}, \times)$ vers $(E, \times)$.
@@ -1718,6 +1770,7 @@ entries:
           - math: '\varphi(z\times w) = \varphi(z)\times\varphi(w)'
             note: "Les deux membres coïncident : φ est un homomorphisme de (F−{0},×) vers (E,×)."
       - id: q11
+        revoir: pilote/structures-groupes
         numero: "3-c (partie II)"
         stem: |-
           **(0,25 pt)** En déduire que $(G - \{O\}, \times)$ est un groupe commutatif.
@@ -1823,6 +1876,7 @@ entries:
       Le bloc $\begin{pmatrix} b & -c \\ c & b \end{pmatrix}$ logé en bas à droite de $M(a,b,c)$ est l'écriture matricielle du complexe $b+ci$ : c'est ce déguisement, et lui seul, qui explique tout le sujet. On part d'un sous-groupe de matrices, on le transporte sur $\mathbb{R}\times\mathbb{C}$ par un homomorphisme, on y pose une seconde loi $T$ qui réserve une surprise (elle n'est **pas** associative), puis on se replie sur une partie $G$ où tout redevient sain, assez sain pour former un corps.
     questions:
       - id: q1
+        revoir: pilote/structures-groupes
         numero: "1"
         stem: |-
           **(0,25 pt)** Montrer que $E$ est un sous-groupe de $\left(M_3(\mathbb{R}), +\right)$
@@ -1852,6 +1906,7 @@ entries:
           - math: 'E \ \text{est un sous-groupe de} \ (M_3(\mathbb{R}),+), \quad \text{et} \ (E,+) \ \text{est commutatif}'
             note: "Associativité et commutativité héritées de M3(R) : aucune ligne à écrire pour elles."
       - id: q2-a
+        revoir: pilote/structures-groupes
         numero: "2-a"
         stem: |-
           On munit l'ensemble $\mathbb{R} \times \mathbb{C}$ de la loi de composition interne $\ast$ définie par :
@@ -1889,6 +1944,7 @@ entries:
           - math: '\varphi(E) = \mathbb{R}\times\mathbb{C}'
             note: "φ est surjective ; elle est de plus injective, donc bijective de E sur R×C."
       - id: q2-b
+        revoir: pilote/structures-groupes
         numero: "2-b"
         stem: |-
           **(0,25 pt)** En déduire que $\left(\mathbb{R} \times \mathbb{C}, \ast\right)$ est un groupe commutatif.
@@ -1910,6 +1966,7 @@ entries:
           - math: '\text{neutre} = \varphi(O) = (0,0), \qquad \text{symétrique de} \ (x,z) \ \text{est} \ (-x,-z)'
             note: "Deux repères fournis par le transport, réutilisés en questions 4 et 5."
       - id: q3-a
+        revoir: pilote/structures-groupes
         numero: "3-a"
         stem: |-
           On munit $\mathbb{R} \times \mathbb{C}$ de la loi de composition interne $T$ définie par :
@@ -1939,6 +1996,7 @@ entries:
           - math: '(x,z)\,T\,(x'',z'') = (x'',z'')\,T\,(x,z) \quad \text{pour tous les couples}'
             note: "T est commutative sur R×C."
       - id: q3-b
+        revoir: pilote/structures-groupes
         numero: "3-b"
         stem: |-
           **(0,25 pt)** Vérifier que $(0, 1)$ est l'élément neutre de $T$ dans $\mathbb{R} \times \mathbb{C}$
@@ -1991,6 +2049,7 @@ entries:
           - math: 'u\,T\,(v\,T\,w) = u\,T\,(0,1) = (0,-i) \ \neq \ (1,-i)'
             note: "Second parenthésage : résultat différent. T n'est pas associative dans R×C."
       - id: q4-a
+        revoir: pilote/structures-groupes
         numero: "4-a"
         stem: |-
           Soit $G = \left\{ \left(\operatorname{Im}(z),\ z\right) \ /\ z \in \mathbb{C} \right\}$
@@ -2028,6 +2087,7 @@ entries:
           - math: 'G \ \text{est un sous-groupe de} \ \left(\mathbb{R}\times\mathbb{C},\ast\right), \ \text{commutatif}'
             note: "Associativité et commutativité de ∗ héritées : rien à revérifier."
       - id: q4-b
+        revoir: pilote/structures-groupes
         numero: "4-b"
         stem: |-
           **(0,25 pt)** Soit $\psi$ l'application définie de $\mathbb{C}^*$ vers $\mathbb{R} \times \mathbb{C}$ par : $\forall z \in \mathbb{C}^*$ ; $\psi(z) = \left(\operatorname{Im}(z),\ z\right)$
@@ -2057,6 +2117,7 @@ entries:
           - math: '\text{Le calcul n''utilise jamais } z \neq 0 : \ \text{l''identité vaut pour tous les complexes}'
             note: "Remarque réutilisée en question 5."
       - id: q4-c
+        revoir: pilote/structures-groupes
         numero: "4-c"
         stem: |-
           **(0,5 pt)** En déduire que $\left(G - \{(0,0)\},\ T\right)$ est un groupe commutatif.
@@ -2209,6 +2270,7 @@ entries:
           - math: 'M\!\left(\dfrac12\right) \ \text{ne constitue pas un élément inversible de} \ (M_3(\mathbb{R}),\times)'
             note: "Il existe une matrice non nulle N annulée par multiplication : M(1/2) n'est pas inversible."
       - id: q5
+        revoir: pilote/structures-groupes
         numero: "3"
         stem: |-
           **(0,25 pt)** Montrer que : $E - \left\{ M\!\left(\dfrac{1}{2}\right) \right\}$ est stable pour la multiplication dans $M_3(\mathbb{R})$
@@ -2228,6 +2290,7 @@ entries:
           - math: 'M(x)\times M(y) = M(x+y-2xy) \ \in \ E-\left\{M\!\left(\dfrac12\right)\right\}'
             note: "M(t) − M(1/2) = (t − 1/2)A avec A non nulle : un paramètre différent de 1/2 donne donc une matrice différente de M(1/2)."
       - id: q6
+        revoir: pilote/structures-groupes
         numero: "4"
         stem: |-
           **(1 pt)** Montrer que : $\left( E - \left\{ M\!\left(\dfrac{1}{2}\right) \right\}, \times \right)$ est un groupe commutatif.
@@ -2247,6 +2310,7 @@ entries:
           - math: '\left(E-\left\{M\!\left(\dfrac12\right)\right\},\times\right) \ \text{est un groupe commutatif}'
             note: "Les quatre axiomes sont vérifiés."
       - id: q7
+        revoir: pilote/structures-groupes
         numero: "5-a"
         stem: |-
           On munit $E$ de la loi de composition interne $T$ définie par :
@@ -2272,6 +2336,7 @@ entries:
           - math: '\varphi(\mathbb{R}) = E'
             note: "φ est surjective de R sur E."
       - id: q8
+        revoir: pilote/structures-groupes
         numero: "5-b"
         stem: |-
           **(0,25 pt)** En déduire que $(E,T)$ est un groupe commutatif.
@@ -2343,6 +2408,7 @@ entries:
       La loi $T$ passe par la matrice pivot $A$ et imite exactement, sur $E$, le produit des nombres complexes. L'homomorphisme $\varphi$ (chapitre 10) transporte ensuite toute la structure de corps commutatif de $\mathbb{C}$ vers $(E,+,T)$.
     questions:
       - id: q1
+        revoir: pilote/structures-groupes
         numero: "1"
         stem: |-
           **(0,5 pt)** Montrer que $E$ est un sous-groupe du groupe $(M_3(\mathbb{R}),+)$
@@ -2360,6 +2426,7 @@ entries:
           - math: 'E\ \text{est un sous-groupe de}\ (M_3(\mathbb{R}),+)'
             note: "Les quatre axiomes sont vérifiés dans E."
       - id: q2
+        revoir: pilote/structures-groupes
         numero: "2"
         stem: |-
           **(0,5 pt)** On définit dans $M_3(\mathbb{R})$ la loi de composition interne $T$ par : $\forall(a,b,c,d)\in\mathbb{R}^4$ ; $M(a,b)\,T\,M(c,d) = M(a,b)\times A\times M(c,d)$
@@ -2375,6 +2442,7 @@ entries:
           - math: 'M(a,b)\,T\,M(c,d) = M(ac-bd,\ ad+bc) \in E'
             note: "Les coefficients sont ceux du produit complexe (a+ib)(c+id) : E est stable pour T."
       - id: q3
+        revoir: pilote/structures-groupes
         numero: "3-a"
         stem: |-
           Soit $\varphi$ l'application de $\mathbb{C}^*$ dans $E$ qui à tout nombre complexe non nul $a+ib$ (où $(a,b)\in\mathbb{R}^2$) fait correspondre la matrice $M(a,b)$ de $E$
@@ -2394,6 +2462,7 @@ entries:
           - math: 'a+ib\neq0 \iff (a,b)\neq(0,0) \iff M(a,b)\neq M(0,0) \implies \varphi(\mathbb{C}^*) = E\setminus\{M(0,0)\} = E^*'
             note: "L'image de φ tombe exactement dans E privé de M(0,0), et tout élément de E* a un antécédent."
       - id: q4
+        revoir: pilote/structures-groupes
         numero: "3-b"
         stem: |-
           **(0,75 pt)** En déduire que $(E^*,T)$ est un groupe commutatif dont on déterminera l'élément neutre $J$

@@ -5,7 +5,7 @@
  * Plan : docs/refonte/specs/evolution-spontanee.md (fiche C7). Troisième leçon pilote de chimie, suite directe
  * d’« État d’équilibre, acides et bases » (où Q_r et K ont été construits).
  *
- * Dix parties, 32 étapes (l’étape « Berthollet » du plan est sortie : son texte de 1803 n’est pas lu, décision
+ * Dix parties, 33 étapes (l’étape « Berthollet » du plan est sortie : son texte de 1803 n’est pas lu, décision
  * du 2026-12-06) : l’énigme (un mélange qui avance « à l’envers » de son écriture), ce qu’il faut savoir, le
  * quotient de départ, un second mélange, ce qui décide (le critère, le curseur, l’ajout), le retour à l’énigme,
  * préparer un mélange (n = C·V), avec des métaux, deux sujets du bac, le bilan.
@@ -17,7 +17,7 @@ import { AUTREMENT } from "./evolution-spontanee-autrement";
 import {
   fr, ent, sciH, sciF, TN, TS, outilsEs, VERIF_DEFAUTS,
   PKA, K, K_SUJET, MEL, CRANS, melCran, ENIGME, ROUTE, SECOND, CRITERE, AJOUT, RAPPEL, TRANSFERT, DOUBLE,
-  VOLUMES, REDOX, B12, B17, B11, Q3, BAC12, BAC17, BAC11, V_ML, qrDe, etatDe, qAff, nAff, redoxEtat,
+  VOLUMES, REDOX, B12, B17, B11, Q3, BAC12, BAC17, BAC11, BAC13, V_ML, qrDe, etatDe, qAff, nAff, redoxEtat,
   sujetH, sujetF, sujetT, sujetU,
 } from "./evolution-spontanee-outils";
 import { scenesA } from "./evolution-spontanee-scenes-a";
@@ -111,6 +111,9 @@ export function monterPilote(root) {
           : `<p class="small">${non}</p>`;
       },
     });
+
+    /* la réponse écrite, sujet 2013 */
+    const x13 = "<i>x</i>′<sub>éq</sub>", n1_13 = fr(BAC13.n1, 0), n2_13 = fr(BAC13.n2, 0), xv13 = fr(BAC13.x, 1), r1_13 = fr(BAC13.n1 - BAC13.x, 1), r2_13 = fr(BAC13.n2 - BAC13.x, 1);
 
     /* Constructeurs d'états de scène */
     const M = (c) => { const n = MEL[c]; return { n1: n[0], n2: n[1], n3: n[2], n4: n[3] }; };
@@ -564,6 +567,25 @@ export function monterPilote(root) {
           ]),
         },
       },
+      {
+        cle: "bac-redige", beat: 8, scene: "bac", set: BC({ mode: "s2013", n: 0 }), sujet: "rédiger la question 2-6 (sujet 2013)",
+        text: [
+          "Un autre sujet, sans aide : Bac PC 2013, session de rattrapage. En fin d’année, tu verras l’acide méthanoïque réagir avec l’éthanol. L’eau est ici un produit, pas le solvant : elle compte dans Q_r.",
+          `On a trouvé K ≈ ${fr(BAC13.K, 0)} à la question 2-5, à la même température.`,
+        ],
+        html: () => `<div class="es-copie"><p>${ctx.html(pct(ix(`2-6- (${fr(BAC13.bareme, 2)} pt) « On mélange dans les mêmes conditions expérimentales précédentes, la quantité de matière <i>n</i><sub>1</sub> = ${n1_13} mmol d’acide méthanoïque avec la quantité de matière <i>n</i><sub>2</sub> = ${n2_13} mmol d’éthanol. S’assurer que la nouvelle valeur de l’avancement de la réaction à l’équilibre est <span class="nw">${x13} = ${xv13} mmol</span>. »`)))}</p></div>`,
+        etats: [{ p: { n: 1 } }],   // ce que « comparer » révèle, pour le cadrage
+        redige: {
+          sur: BAC13.bareme, p: { n: 1 }, consigne: "Prends une feuille. Écris ta vérification ligne par ligne, comme au bac. Ensuite, on compare.",
+          indices: [`La température n’a pas changé, donc K non plus. Si l’avancement vaut ${x13}, combien de mmol d’acide ont disparu ? Combien de mmol d’ester se sont formées ?`, "À l’équilibre, Q_r,éq = K. Remplace chaque concentration par la quantité divisée par V."],
+          lignes: [
+            { t: `J’ai écrit les quantités à l’équilibre, en mmol : <span class="nw">${n1_13} − ${x13}</span> d’acide, <span class="nw">${n2_13} − ${x13}</span> d’éthanol, ${x13} d’ester et ${x13} d’eau.`, p: 0.25 },
+            { t: `J’ai écrit <span class="nw">Q_r,éq = ${x13}² / [(${n1_13} − ${x13})</span> <span class="nw">(${n2_13} − ${x13})]</span> : le volume V se simplifie.`, p: 0.25 },
+            { t: `J’ai calculé <span class="nw">${xv13}² / (${r1_13} × ${r2_13}) ≈ ${fr(BAC13.q, 1)}</span>, et j’ai conclu : c’est K, donc l’équilibre est bien atteint pour ${xv13} mmol.`, p: 0.25 },
+          ],
+          note: `Avec K ≈ 4,1 à la question 2-5, la vérification tient aussi. Résoudre l’équation avec K = ${fr(BAC13.K, 0)} est juste aussi : on trouve ${fr(BAC13.racine, 1)} mmol, et l’autre racine, ${fr(BAC13.rejetee, 0)} mmol, est rejetée car elle dépasse ${n2_13} mmol. Le sujet compte ${fr(BAC13.bareme, 2)} point ; le partage ligne par ligne est le nôtre.`,
+        },
+      },
 
       /* ===== 9. Bilan (4) ===== */
       {
@@ -639,6 +661,7 @@ export function monterPilote(root) {
         st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
       }
       if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); x.alt = altP(x.alt); });
+      if (st.redige) { const R = st.redige; R.consigne = pct(ix(R.consigne)); R.note = pct(ix(R.note)); R.indices = R.indices.map((x) => pct(ix(x))); R.lignes.forEach((l) => { l.t = pct(ix(l.t)); }); }
       if (Array.isArray(st.tex)) st.tex.forEach((x) => { x[1] = altP(x[1]); });
       [st.pari, st.verifie].forEach((Q) => { if (Q && Q.apres && Array.isArray(Q.apres.tex)) Q.apres.tex.forEach((x) => { x[1] = altP(x[1]); }); });
       pctOpts(st.pari);

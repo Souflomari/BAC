@@ -35,7 +35,7 @@ export const LOIS_DE_NEWTON: CatalogueLecon = {
   lecon: "lois-de-newton",
   matiere: "physique",
   signature:
-    "glisse-pari,galilee,sav-test,referentiel,vitesse,pousse-pari,cote-pari,delta,frein,accel,virage-pari,an-calc,nature,masse-pari,banc,dimension,rappel,cheval,livre,horizontal,coupe-pari,composante,plan-ed,normale,reaction,horaire-x,horaire,pente-t2,retour,bac,bac-ed,bac-a,bac2-ed,bac2-a,bac2-b,q1,q2,q3,q4,fin",
+    "glisse-pari,galilee,sav-test,referentiel,vitesse,pousse-pari,cote-pari,delta,frein,accel,virage-pari,an-calc,nature,masse-pari,banc,dimension,rappel,cheval,livre,horizontal,coupe-pari,composante,plan-ed,normale,reaction,horaire-x,horaire,pente-t2,retour,bac,bac-ed,bac-a,bac2-ed,bac2-a,bac2-b,bac-redige,q1,q2,q3,q4,fin",
   questions: {
     "glisse-pari": { capacites: [], juste: null, options: [{ t: "diminuent peu à peu", e: "aucune" }, { t: "restent égaux", e: "aucune" }, { t: "tombent aussitôt à zéro", e: "aucune" }] },
     galilee: { capacites: [], juste: null, options: [{ t: "finit par s’arrêter", e: "aucune" }, { t: "roule sans jamais s’arrêter", e: "aucune" }, { t: "s’arrête au bas du plan", e: "aucune" }] },

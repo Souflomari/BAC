@@ -12,7 +12,7 @@
  *   `end`     complexes-3-scenes-c.js.
  * Rien de ce qui répond à une question n'est visible avant : so, co, n, lit, tout, enc et dv valent 0 jusqu'à la réponse.
  */
-import { FILS, U18, U19, U24N, U24R, tirages } from "./denombrement-outils";
+import { FILS, U18, U19, U22, U24N, U24R, tirages } from "./denombrement-outils";
 
 export function scenesB(ctx, O) {
   const { E, lerp, clamp, show, scene } = ctx;
@@ -29,6 +29,7 @@ export function scenesB(ctx, O) {
     n18: { rows: [["rouges", rang(U18, "R")], ["blanches", rang(U18, "B")]] },
     n24: { rows: [["", U24N.slice(0, 4).map((b) => String(b.n))], ["", U24N.slice(4).map((b) => String(b.n))]] },
     n19: { rows: [["vertes", rang(U19, "V")], ["rouges", rang(U19, "R")], ["noire", rang(U19, "N")]] },
+    n22: { rows: [["blanches", rang(U22, "B")], ["vertes", rang(U22, "V")], ["rouges", rang(U22, "R")]] },
     r24: { rows: [["blanches", rang(U24R, "B")], ["noires", rang(U24R, "N")], ["verte", rang(U24R, "V")]] },
   };
   const NR = 3, NB_MAX = 6, R = 38;

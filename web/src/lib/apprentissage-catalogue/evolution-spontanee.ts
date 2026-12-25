@@ -28,7 +28,7 @@ export const EVOLUTION_SPONTANEE: CatalogueLecon = {
   lecon: "evolution-spontanee",
   matiere: "physique",
   signature:
-    "melange-pari,question,sav-test,sav-qr,qri-calc,qr-glisse,qr-route,egal-k,sous-k-pari,deux-melanges,critere,qr-ou-k,curseur,ajout,retour,retour-transfert,rappel,volumes,redox-qr,redox-sens,redox-qui,ni-final,vitesse,bac,bac-ed,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
+    "melange-pari,question,sav-test,sav-qr,qri-calc,qr-glisse,qr-route,egal-k,sous-k-pari,deux-melanges,critere,qr-ou-k,curseur,ajout,retour,retour-transfert,rappel,volumes,redox-qr,redox-sens,redox-qui,ni-final,vitesse,bac,bac-ed,bac-2a,bac-2b,bac-2c,bac-redige,q1,q2,q3,fin",
   questions: {
     "melange-pari": { capacites: [], juste: null, options: [{ t: "de l’acide benzoïque se forme.", e: "aucune" }, { t: "rien ne change.", e: "aucune" }, { t: "de l’acide éthanoïque se forme.", e: "aucune" }] },
     "sav-test": { capacites: [], juste: 0, options: [{ t: "0,25", e: "aucune" }, { t: "4,0", e: "ab.k-couples-inverse" }, { t: "0,60", e: "ab.k-egal-delta-pk" }] },

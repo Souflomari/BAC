@@ -52,8 +52,16 @@
   "energie-ressort": 0,
   "rotation": 0,
   "esterification": 0,
+  "atome": 0,
   "dechets": 0,
   "denombrement": 0,
   "conditionnelles": 0,
-  "variable-aleatoire": 0
+  "variable-aleatoire": 0,
+  "immunite-soi": 0,
+  "arithmetique-bezout": 0,
+  "pendules": 0,
+  "structures-groupes": 0,
+  "satellites": 0,
+  "piles": 0,
+  "geologie-chaines": 0
 }

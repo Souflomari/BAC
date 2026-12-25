@@ -32,6 +32,42 @@ export function lireNombre(s) {
   return NaN;
 }
 
+/** Une unité ramenée à une forme comparable : « mol·L⁻¹ », « mol.L^-1 » et « mol/L » donnent « molL-1 ». */
+const INDICES = "₀₁₂₃₄₅₆₇₈₉";
+function formeUnite(u) {
+  return String(u ?? "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\\[a-z]+/gi, "").replace(/[${}^]/g, "")
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => EXPOSANTS.indexOf(c)).replace(/⁻/g, "-").replace(/⁺/g, "+")
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => INDICES.indexOf(c))
+    .replace(/[−–]/g, "-").replace(/[µμ]/g, "u").replace(/ohms?$/i, "Ω").replace(/\u2126/g, "Ω")
+    .replace(/\/([^/\d-]+)(\d*)/g, (_, x, n) => `${x}-${n || 1}`)
+    .replace(/[\s·.*×()]/g, "");
+}
+/** La même unité ? La casse ne compte pas, sauf m et M en tête : le milli n'est pas le méga. */
+function memeUnite(a, b) {
+  if (!a || !b) return false;
+  return a === b || (a.toLowerCase() === b.toLowerCase() && !(/^m/i.test(a) && a[0] !== b[0]));
+}
+/**
+ * Lit un nombre, suivi ou non de l'unité demandée : « 5000 », « 5000 km », « 1,2 × 10^-3 mol/L ».
+ * Rend { v, autre } : `autre` est ce qui suit le nombre quand ce n'est pas l'unité demandée (v vaut alors NaN).
+ * On ne convertit pas : choisir la bonne unité fait partie de la question.
+ */
+export function lireAvecUnite(s, unite) {
+  const v = lireNombre(s);
+  if (Number.isFinite(v) || s == null) return { v, autre: "" };
+  const t = String(s).trim().replace(/\.$/, "");
+  for (let i = t.length; i > 0; i--) {
+    const n = lireNombre(t.slice(0, i));
+    if (!Number.isFinite(n)) continue;
+    const reste = t.slice(i).trim();
+    if (!reste || memeUnite(formeUnite(reste), formeUnite(unite))) return { v: n, autre: "" };
+    return { v: NaN, autre: /^[a-zµμΩ\u2126°%]/i.test(reste) ? reste : "" };
+  }
+  return { v: NaN, autre: "" };
+}
+
 /** v est-il assez proche de ref ? tol = { abs } ou { rel } (rel : 0,01 = 1 %). */
 export function proche(v, ref, tol = { rel: 0.01 }) {
   if (!Number.isFinite(v) || !Number.isFinite(ref)) return false;

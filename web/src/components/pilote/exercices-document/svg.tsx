@@ -3,6 +3,7 @@
 import type { ReactNode, Ref } from "react";
 import { ty } from "../maquettes/outils";
 import { rendre } from "../exercices/texte";
+import { htmlStable } from "@/lib/html-stable";
 
 /**
  * Un texte de figure avec indices : « u_C » met le C en indice (même taille, légèrement abaissé,
@@ -67,7 +68,7 @@ export function Feuille({
 }) {
   return (
     <figure className="ex-doc-card" data-document={type}>
-      <figcaption className="ex-doc-legende" dangerouslySetInnerHTML={{ __html: rendre(legende) }} />
+      <figcaption className="ex-doc-legende" dangerouslySetInnerHTML={htmlStable(rendre(legende))} />
       <svg ref={svgRef} viewBox={`0 0 ${largeur} ${hauteur}`} className="ex-svg" data-plot={plot} role="group" aria-label={titre}>
         <rect x={0} y={0} width={largeur} height={hauteur} className="ex-fond" />
         {children}

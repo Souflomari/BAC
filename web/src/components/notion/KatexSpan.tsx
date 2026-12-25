@@ -15,6 +15,7 @@
  * ce fichier serait le premier à réexaminer.
  */
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { htmlStable } from "@/lib/html-stable";
 
 type Props = ComponentPropsWithoutRef<"span"> & {
   node?: unknown;
@@ -32,7 +33,7 @@ export function KatexSpan({ node, children, ...props }: Props) {
   return (
     <span
       {...(reste as ComponentPropsWithoutRef<"span">)}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={htmlStable(html)}
     />
   );
 }

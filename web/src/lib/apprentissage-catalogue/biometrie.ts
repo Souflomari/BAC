@@ -32,7 +32,7 @@ export const BIOMETRIE: CatalogueLecon = {
   lecon: "biometrie",
   matiere: "svt",
   signature:
-    "johannsen,v-savoir,deux-variables,quetelet,effectif-total,batons,echelle,moyenne-D,mode-D,meme-moyenne,variance-D,rappel,intervalle,histo-M,polygone-M,sommets,deux-lignees,semences,descendance,pari-lignee,legeres,fluctuation,efficace,rendement,bac-geste,bac-tableau,bac-conclure,bac-2-moyenne,bac-2-sigma,bac-2-polygone,bac-2-selection,bac-p1,fin",
+    "johannsen,v-savoir,deux-variables,quetelet,effectif-total,batons,echelle,moyenne-D,mode-D,meme-moyenne,variance-D,rappel,intervalle,histo-M,polygone-M,sommets,deux-lignees,semences,descendance,pari-lignee,legeres,fluctuation,efficace,rendement,bac-geste,bac-tableau,bac-conclure,bac-2-moyenne,bac-2-sigma,bac-2-polygone,bac-2-selection,bac-p1,bac-redige,fin",
   questions: {
     johannsen: { capacites: [], juste: null, options: [{ t: "plus lourdes que le lot, aussi l", e: "aucune" }, { t: "plus lourdes que le lot, moins l", e: "aucune" }, { t: "comme le lot : choisir ne change", e: "aucune" }] },
     "v-savoir": { capacites: POS, juste: 0, options: [{ t: "3 : (3 × 2 + 1 × 6) / 4", e: "aucune" }, { t: "4 : (2 + 6) / 2", e: "bio.effectifs-oublies" }, { t: "2 : la valeur la plus fréquente", e: "bio.mode-moyenne" }] },

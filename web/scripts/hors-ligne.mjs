@@ -155,7 +155,7 @@ async function construction(page) {
   const vive = await page.waitForFunction(() => window.__bacVivant === true, null, { timeout: 15000 }).then(() => true, () => false);
   if (!vive) return "morte (la page ne prend pas vie)";
   const { id, fichiers } = await page.evaluate(() => ({
-    id: [...document.scripts].map((s) => /^self\.__next_f\.push\(\[1,"([\s\S]*)"\]\)$/.exec(s.text)?.[1] ?? "").join("").match(/\\"buildId\\":\\"([^"\\]+)/)?.[1],
+    id: [...document.scripts].map((s) => /^self\.__next_f\.push\(\[1,"([\s\S]*)"\]\)$/.exec(s.text)?.[1] ?? "").join("").match(/\\"P\\":(?:null|\\"[^"\\]*\\"),\\"b\\":\\"([^"\\]+)/)?.[1],
     fichiers: performance.getEntriesByType("resource").map((e) => e.name).filter((u) => /\/_next\/static\/(chunks|css)\//.test(u)).map((u) => decodeURIComponent(new URL(u).pathname.replace("/_next/", ""))),
   }));
   const nom = Object.keys(racines).find((n) => fs.readFileSync(path.join(racines[n], ".next/BUILD_ID"), "utf8").trim() === id);
@@ -214,7 +214,7 @@ const SCENARIOS = {
       const { defauts, etapes } = await fn(page).catch((e) => ({ defauts: [e.message.split("\n")[0]], etapes: 0 }));
       dire(`${chemin} jouée sans réseau : ${etapes} étape(s)`);
       for (const d of defauts) verifier(false, `${chemin} sans réseau, ${d}`);
-      const polices = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error" && !/_Fallback_/.test(f.family)).map((f) => `${f.family} ${f.weight} ${f.style}`));
+      const polices = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error" && !/[_ ]Fallback\b/.test(f.family)).map((f) => `${f.family} ${f.weight} ${f.style}`));
       verifier(!polices.length, `${chemin} sans réseau, police(s) absente(s) : ${polices.join(", ")}`);
       verifier(!(await page.evaluate(() => { const b = document.getElementById("hydratation-perdue"); return b && !b.hidden; })), `${chemin} : le bandeau « la page n'a pas fini de se charger » s'affiche`);
     };
@@ -247,9 +247,11 @@ const SCENARIOS = {
     await page.evaluate(async () => { const c = await caches.open("bac-hl-fichiers-1"); const k = (await c.keys()).find((r) => /page-/.test(r.url)); await c.delete(k); });
     await page.reload();
     verifier((await page.$$(`${HORS_LIGNE} li a`)).length === 0, "une page à qui il manque un fichier est encore annoncée");
-    // Le réseau revient : la même adresse donne la vraie page.
+    // Le réseau revient : la page « hors ligne » se recharge seule (`online`) et devient la vraie page. Un `goto` lancé en même
+    // temps se faisait couper (ERR_ABORTED, une fois de temps en temps). WebKit n'a pas l'événement ici : il rouvre l'adresse.
     await net.regler("ok", contexte);
-    await page.goto(net.base + JAMAIS_OUVERTE);
+    if (MOTEUR === "chromium") await page.waitForFunction((s) => document.readyState === "complete" && !document.querySelector(s), HORS_LIGNE, { timeout: 20000 }).catch(() => {});
+    else await page.goto(net.base + JAMAIS_OUVERTE);
     verifier(!(await page.$(HORS_LIGNE)), "réseau revenu, la page « hors ligne » reste affichée");
   },
 
@@ -330,7 +332,11 @@ const SCENARIOS = {
     await page.waitForSelector(".exos-q");
     dire(`réseau muet : copie affichée en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
     t0 = Date.now();
-    await page.click(`.exos-barre a[href="${LECON}"]`);
+    // un échec dit ce que la page montrait : vu une fois sur Safari le 25 décembre, sans savoir par quoi le lien avait été remplacé
+    await page.click(`.exos-barre a[href="${LECON}"]`).catch(async (e) => {
+      const vu = await page.evaluate(() => `${location.pathname} « ${document.title} » : ${document.body.innerText.replace(/\s+/g, " ").slice(0, 300)}`).catch((x) => `page illisible (${x.message})`);
+      throw new Error(`${String(e.message).split("\n")[0]} ; la page montre ${vu}`);
+    });
     await page.waitForSelector("[data-pilote] #next", { timeout: 20000 }).catch(() => verifier(false, "réseau muet : le lien interne n'aboutit jamais"));
     dire(`réseau muet : lien interne en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   },

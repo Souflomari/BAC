@@ -23,6 +23,7 @@ import { COMPLEXES } from "./complexes";
 import { COMPLEXES_2 } from "./complexes-2";
 import { COMPLEXES_3 } from "./complexes-3";
 import { COMPLEXES_4 } from "./complexes-4";
+import { STRUCTURES_GROUPES } from "./structures-groupes";
 import { EXPRESSION_GENETIQUE } from "./expression-genetique";
 import { MEIOSE } from "./meiose";
 import { TRANSMISSION } from "./transmission";
@@ -54,13 +55,20 @@ import { EAUX } from "./eaux";
 import { PLANS_SPHERES } from "./plans-spheres";
 import { PRODUIT_VECTORIEL } from "./produit-vectoriel";
 import { CLIMAT } from "./climat";
+import { GEOLOGIE_CHAINES } from "./geologie-chaines";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
 import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
 import { ENERGIE_RESSORT } from "./energie-ressort";
 import { ROTATION } from "./rotation";
 import { ESTERIFICATION } from "./esterification";
+import { SATELLITES } from "./satellites";
+import { ATOME } from "./atome";
+import { IMMUNITE_SOI } from "./immunite-soi";
+import { PENDULES } from "./pendules";
+import { PILES } from "./piles";
 import { DECHETS } from "./dechets";
+import { ARITHMETIQUE_BEZOUT } from "./arithmetique-bezout";
 import { DENOMBREMENT } from "./denombrement";
 import { CONDITIONNELLES } from "./conditionnelles";
 import { VARIABLE_ALEATOIRE } from "./variable-aleatoire";
@@ -82,6 +90,7 @@ export const LECONS: CatalogueLecon[] = [
   COMPLEXES_2,
   COMPLEXES_3,
   COMPLEXES_4,
+  STRUCTURES_GROUPES,
   EXPRESSION_GENETIQUE,
   MEIOSE,
   TRANSMISSION,
@@ -113,6 +122,7 @@ export const LECONS: CatalogueLecon[] = [
   PLANS_SPHERES,
   PRODUIT_VECTORIEL,
   CLIMAT,
+  GEOLOGIE_CHAINES,
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
   DECHETS,
@@ -120,6 +130,12 @@ export const LECONS: CatalogueLecon[] = [
   ENERGIE_RESSORT,
   ROTATION,
   ESTERIFICATION,
+  SATELLITES,
+  ATOME,
+  IMMUNITE_SOI,
+  ARITHMETIQUE_BEZOUT,
+  PENDULES,
+  PILES,
   DENOMBREMENT,
   CONDITIONNELLES,
   VARIABLE_ALEATOIRE,

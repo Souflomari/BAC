@@ -279,6 +279,13 @@ Q3.faux = [B24.aire, (Q3.i + Q3.j) * B24.aire];                                /
 verif(proche(Q3.aire, 2 * Math.E - 3) && proche(Q3.faux[1], 3 * Math.E - 4.5), "q3 : 2e − 3 ; leurre 3e − 9/2");
 
 /* ---------- 9. les fenêtres de la scène `aire` ---------- */
+/* ---------- le bac 2022 (SExp, session normale, exercice 4, question 1-a) : h(x) = (x + 1)eˣ ---------- */
+export const hB = (x) => (x + 1) * Math.exp(x);
+const HB = (x) => x * Math.exp(x);
+export const B22 = { a: -1, b: 0, v: HB(0) - HB(-1) };                          // 1/e ≈ 0,37
+verif(proche(B22.v, 1 / Math.E), "bac 2022 : I = 1/e");
+verif([-1, -0.5, 0].every((x) => Math.abs((HB(x + 1e-5) - HB(x - 1e-5)) / 2e-5 - hB(x)) < 1e-6), "bac 2022 : (x eˣ)′ = h");
+
 export const FEN = {
   arch: () => ({ x0: -0.12, x1: 1.18, y0: -0.12, y1: 1.15 }),
   arch2: () => ({ x0: -0.25, x1: 2.4, y0: -0.4, y1: 4.5 }),
@@ -292,6 +299,7 @@ export const FEN = {
   x3: () => ({ x0: -0.3, x1: 1.4, y0: -0.3, y1: 1.3 }),
   moy: () => ({ x0: -0.6, x1: 3.6, y0: -1.5, y1: 10.5, tmx: 6 }),
   bac24: () => ({ x0: -0.4, x1: 1.5, y0: -0.5, y1: 3.2 }),
+  bac22: () => ({ x0: -1.7, x1: 0.45, y0: -0.4, y1: 1.6 }),
   bac20: () => ({ x0: -0.3, x1: 5, y0: -0.8, y1: 2.2 }),
   ua: () => ({ x0: -3.8, x1: 5.8, y0: -1.225, y1: 4.225, sans: true }),
   rien: () => ({ x0: 0, x1: 1, y0: 0, y1: 1, sans: true }),

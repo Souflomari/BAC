@@ -186,6 +186,10 @@ S23.nOscDiv = S23.divT / S23.Tp;                               // 4 oscillations
 S23.lat = (S23.A * S23.m) / 2;                                 // 1 V
 S23.uMsg = (t) => S23.A * (1 + S23.m * Math.cos(DEUX_PI * t / S23.Ts));
 // 2025 N, Ex. 3, partie 3 (source 2)
+/* PC 2010 N, deuxième partie, 2-2 (1 pt) : étage X, L = 5,3 mH, C de 13,1 à 52,4 pF, f = 540 kHz ; C d'accord 1,6 × 10⁻¹¹ F, plage 302 à 604 kHz */
+export const S10 = { f: 540e3, L: 5.3e-3, C1: 13.1e-12, C2: 52.4e-12 };
+S10.C = 1 / (4 * Math.PI ** 2 * S10.L * S10.f ** 2);
+S10.f1 = 1 / (2 * Math.PI * Math.sqrt(S10.L * S10.C1)); S10.f2 = 1 / (2 * Math.PI * Math.sqrt(S10.L * S10.C2));
 export const S25 = { L: 2e-3, fp: 162e3, fs: 5e3, R0: 1.5e3, C0: 1e-6, bareme: [0.25, 0.75, 0.5] };
 S25.C1 = 1 / (4 * PI2 * S25.L * S25.fp ** 2);                  // 4,8 × 10⁻¹⁰ F
 S25.C1Faux1 = 1 / (S25.L * S25.fp ** 2);                       // 4π² oublié : 1,9 × 10⁻⁸ F
