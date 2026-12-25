@@ -112,6 +112,12 @@ B20.penteMauvais = 1 / B20.fpMauvais;                                // −9/4
 B20.fpSigne = -B20.fp;                                               // +4 (leurre S-1)
 B20.penteSigne = 1 / B20.fpSigne;                                    // 1/4
 B20.eln3 = Math.exp(LN3);                                            // 3
+/** le bac 2022 N, problème, question 7 : f(x) = x(e^{x/2} − 1)², f(ln 4) = ln 4 */
+export const F22 = (x) => x * (Math.exp(x / 2) - 1) ** 2;
+export const F22p = (x) => (Math.exp(x / 2) - 1) ** 2 + x * Math.exp(x / 2) * (Math.exp(x / 2) - 1);
+export const B22 = { a: Math.log(4) };
+B22.m = F22p(B22.a);                                                 // 1 + 2 ln 4
+if (Math.abs(F22(B22.a) - B22.a) > 1e-9 || Math.abs(B22.m - 1 - 2 * B22.a) > 1e-9) throw new Error("reciproque : le bac 2022");
 export const G21 = (x) => (x > 0 ? 2 * x * Math.log(x) - 2 * x : NaN);
 export const B21 = { a: 1 };
 B21.g1 = G21(B21.a);                                                 // −2
@@ -211,6 +217,7 @@ export const FIG = {
   k3v: { x0: -1, x1: 3, y0: -1, y1: 3 },
   bac20: { x0: -5, x1: 6, y0: -5, y1: 6 },
   bac21: { x0: -3, x1: 5, y0: -3, y1: 5 },
+  bac22: { x0: -4, x1: 5, y0: -4, y1: 5 },
   bac24: { x0: -1, x1: 5, y0: -1, y1: 3 },
   bac19: { x0: -0.2, x1: 1.4, y0: -0.8, y1: 0.4 },
   bac19s: { x0: -0.1, x1: 1.2, y0: -4.8, y1: 3.2 },

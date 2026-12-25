@@ -16,7 +16,7 @@
  */
 import {
   fr, ent, fracTxt, fracBig, FIG, CUBE, cote, fCube, lecV, PARAB, fParab, REX, fR, G, fG, PREF, H2, fH, K3, fK, fKp, RAP, fRap,
-  F20, B20, LN3, G21, B21, fP, fPp, ROLLE, fD, ROLD, fS, fSp, CORDE, TAFE, IAF, fV, VABS, B19, F19, F19s, F24, SAV,
+  F20, B20, LN3, F22, B22, G21, B21, fP, fPp, ROLLE, fD, ROLD, fS, fSp, CORDE, TAFE, IAF, fV, VABS, B19, F19, F19s, F24, SAV,
 } from "./reciproque-outils";
 
 export const PL = { x0: 150, x1: 950, y0: 150, y1: 606 };
@@ -221,6 +221,13 @@ JEUX.bac20 = {
     { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-ink", w: 3.2, vis: "tn" },
     { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-a", w: 3.2, vis: "tn2", mir: 1, lab: `pente ${fracTxt(B20.pente)}`, lt: 0.65, ldx: 16, ldy: -6, lan: "start" },
   ],
+};
+// le bac 2022 : f(x) = x(e^{x/2} − 1)²
+JEUX.bac22 = {
+  win: FIG.bac22, titre: "Bac 2022, session normale", sous: "Problème, question 7", ...AX,
+  courbes: [C(F22), R(F22)],
+  lines: [{ ...DIAG, atEnd: false, at: [3.5, 3.5], dx: 12, dy: 50 }],
+  pts: [{ x: B22.a, y: B22.a, lab: "(ln 4 ; ln 4)", vis: "pa", dx: 16, dy: 34 }],
 };
 // le bac 2021 : g(x) = 2x ln x − 2x sur [1, +∞[
 JEUX.bac21 = {
