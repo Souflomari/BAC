@@ -29,7 +29,7 @@ export const INTEGRATION_PARTIES: CatalogueLecon = {
   lecon: "integration-parties",
   matiere: "maths",
   signature:
-    "ln-pari,ln-curseur,sav-test,dessus,empiler,dessous,ipp-nom,choix-pari,choix-ln,chaine,chaine-fin,retour-ln,retour-calcul,retour-rectangle,encadrer-pari,moyenne-ineg,rappel,coupe-pari,tranche,volume-nom,haytham,volume-calc,cm3,volume-ln,bac,bac-calc,bac-2,bac-2-calc,bac-2-fin,sm-double,sm-inegalite,q1,q2,q3,fin",
+    "ln-pari,ln-curseur,sav-test,dessus,empiler,dessous,ipp-nom,choix-pari,choix-ln,chaine,chaine-fin,retour-ln,retour-calcul,retour-rectangle,encadrer-pari,moyenne-ineg,rappel,coupe-pari,tranche,volume-nom,haytham,volume-calc,cm3,volume-ln,bac,bac-calc,bac-2,bac-2-calc,bac-2-fin,bac-redige,sm-double,sm-inegalite,q1,q2,q3,fin",
   questions: {
     "ln-pari": { capacites: [], juste: null, options: [{ t: "ne se calcule pas : on ne peut q", e: "aucune" }, { t: "se calcule seulement de façon ap", e: "aucune" }, { t: "se calcule exactement, en passan", e: "aucune" }] },
     "sav-test": { capacites: [], juste: 0, options: [{ t: "x ex + ex", e: "aucune" }, { t: "ex", e: "der.produit-uv" }, { t: "x ex", e: "ipp.x-traite-comme-constante" }] },

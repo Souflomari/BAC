@@ -71,6 +71,7 @@ export const fArche = (x) => 1 - x * x;
 export const fLnr = (x) => (x >= 1 ? Math.sqrt(Math.log(x)) : NaN);
 export const fBac22 = (x) => (x + 1) ** 2 * Math.exp(x);
 export const fBac22h = (x) => (x + 1) * Math.exp(x);
+export const fBac23 = (x) => (1 - Math.log(x)) ** 2;
 
 /* ---------- 0. ce qu'il faut savoir ---------- */
 export const SAV = { bonne: "x eˣ + eˣ", plus: "eˣ", moins: "x eˣ" };
@@ -216,6 +217,9 @@ B22.l4b = 1 - 2;                                                     // 2[(x + 1
 distinct("bac-2", B22.J, B22.l2a, B22.l2b);
 distinct("bac-2-calc", B22.J, B22.l3a, B22.l3b);
 distinct("bac-2-fin", B22.J, B22.l4a, B22.l4b);
+export const B23 = { al: 0.3 };                                       // le sujet 2023 donne α ≈ 0,3
+B23.v = 5 * (1 - B23.al) + B23.al * (4 - Math.log(B23.al)) * Math.log(B23.al);
+verifie("∫_α^1 (1 − ln x)² dx (bac 2023)", simpson(fBac23, B23.al, 1), B23.v);
 
 /* ---------- 8. programme SM ---------- */
 export const SMD = { val: (E * E - 1) / 4 };
@@ -259,5 +263,6 @@ export const FIG = {
   lnr: { x0: 0.5, x1: 3.2, y0: -1.4, y1: 1.4 },
   bac21: { x0: 0.4, x1: 3.2, y0: -0.6, y1: 3.2 },
   bac22: { x0: -1.6, x1: 0.4, y0: -0.2, y1: 1.2 },
+  bac23: { x0: -0.1, x1: 1.35, y0: -0.9, y1: 5.9 },
   cm: { x0: -1.0, x1: 2.0, y0: -0.9, y1: 1.3 },
 };

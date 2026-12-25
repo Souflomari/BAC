@@ -547,6 +547,27 @@ export function monterPilote(root) {
         },
       },
 
+      {
+        cle: "bac-redige", beat: 8, scene: "aire", set: A0("bac23", { tt: 0, reg: 1 }), d: 1, sujet: "rédiger une intégration par parties avec (1 − ln x)²",
+        text: ["Un autre sujet, sans aide : Sciences expérimentales 2023, session normale, problème.", "α est un réel entre 0 et 1, environ 0,3. La question 6-a est traitée : sers-t’en. À toi d’écrire la question 6-b en entier."],
+        html: () => ENONCE([
+          `6. a) (0,5) Vérifier que la fonction ${M("x \\mapsto 2x-x\\ln x", "x ↦ 2x − x ln x")} est une primitive de la fonction ${M("x \\mapsto 1-\\ln x", "x ↦ 1 − ln x")} sur ${M("[\\alpha,1]", "[α, 1]")}`,
+          `b) (1) En utilisant une intégration par parties, montrer que ${M("\\displaystyle\\int_{\\alpha}^{1}(1-\\ln x)^2\\,dx", "∫_α^1 (1 − ln x)² dx")} ${M("=5(1-\\alpha)+\\alpha(4-\\ln\\alpha)\\ln\\alpha", "= 5(1 − α) + α(4 − ln α) ln α")}`,
+        ]),
+        redige: {
+          sur: 1, consigne: "Prends une feuille. Écris tes choix, la formule, puis le calcul jusqu’à l’égalité demandée. Ensuite, on compare.",
+          indices: [`Il n’y a qu’un facteur visible. Écris 1 × (1 − ln ${x_})² : lequel des deux facteurs vas-tu dériver${NNB}?`, `La dérivée de (1 − ln ${x_})² contient 1/${x_}, qui se simplifie avec ${v_}(${x_}) = ${x_}. L’intégrale qui reste est celle de la question 6-a.`],
+          lignes: [
+            { t: `J’ai écrit mes choix : ${M("u(x)=(1-\\ln x)^2", "u(x) = (1 − ln x)²")}, ${M("v'(x)=1", "v′(x) = 1")}, donc ${M("u'(x)=-\\dfrac{2(1-\\ln x)}{x}", "u′(x) = −2(1 − ln x)/x")} et ${M("v(x)=x", "v(x) = x")}.`, p: 0.25 },
+            { t: `J’ai écrit la formule, simplifiée : ${M("\\Big[x(1-\\ln x)^2\\Big]_{\\alpha}^{1}", "[x(1 − ln x)²] de α à 1")} ${M("+\\,2\\displaystyle\\int_{\\alpha}^{1}(1-\\ln x)\\,dx", "+ 2 ∫_α^1 (1 − ln x) dx")}.`, p: 0.25 },
+            { t: `J’ai calculé le crochet : ${M("1-\\alpha(1-\\ln\\alpha)^2", "1 − α(1 − ln α)²")}.`, p: 0.125 },
+            { t: `J’ai utilisé 6-a : ${M("2\\Big[2x-x\\ln x\\Big]_{\\alpha}^{1}", "2[2x − x ln x] de α à 1")} ${M("=4-4\\alpha+2\\alpha\\ln\\alpha", "= 4 − 4α + 2α ln α")}.`, p: 0.25 },
+            { t: `J’ai développé et regroupé : ${M("5-5\\alpha+4\\alpha\\ln\\alpha-\\alpha(\\ln\\alpha)^2", "5 − 5α + 4α ln α − α(ln α)²")}, c’est l’expression demandée.`, p: 0.125 },
+          ],
+          note: `Un autre choix juste vaut autant : ${u_}(${x_}) = 1 − ln ${x_} et ${v_}′(${x_}) = 1 − ln ${x_}, avec ${v_}(${x_}) = 2${x_} − ${x_} ln ${x_}. Le sujet compte 1 point ; le partage ligne par ligne est le nôtre.`,
+        },
+      },
+
       /* ===== 9. Programme SM ===== */
       {
         cle: "sm-double", beat: 9, scene: "aire", set: A0("xln2", { tt: 0, reg: 1 }), d: 1, sujet: "deux intégrations par parties de suite",
