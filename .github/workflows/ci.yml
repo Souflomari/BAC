@@ -185,6 +185,7 @@ jobs:
           npx next start -p 3433 > /tmp/next-etroit.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3433/ && break; sleep 1; done
           node scripts/etroit-sweep.mjs
+          node scripts/pilotes-largeur.mjs --porte --base http://localhost:3433
       - name: Verdict des QCM (six leçons, quatre matières)
         run: |
           node scripts/verdict-qcm.mjs --porte /notions/maths/suites-numeriques /notions/pc/rlc-serie \

@@ -482,7 +482,7 @@ const STEPS=[
     [`${sciH(S24.tau,0)} s : 1/|pente|`,true,`Oui : la pente vaut −1/τ = −${sciH(S24.pente,0)} s⁻¹, donc τ = (${fr(S24.abs*1e3,0)} × 10⁻³)/(${sciH(S24.ordo,0)}) = ${sciH(S24.tau,0)} s.`],
     [`${sciH(S24.pente,0)} s : la valeur de la pente`,false,`Tu as pris la pente pour τ. Elle vaut −1/τ, en s⁻¹ : τ = 1/${sciH(S24.pente,0)} = ${sciH(S24.tau,0)} s.`,'La pente de la droite est-elle τ, ou −1/τ ?'],
     [`${sciH(S24.tauFauxmA,0)} s : ${fr(S24.abs*1e3,0)} divisé par ${sciH(S24.ordo,0)}`,false,`Tu as divisé l’abscisse en mA, sans la convertir en ampères. La droite coupe l’axe des abscisses en i = ${fr(S24.abs*1e3,0)} mA = ${fr(S24.abs*1e3,0)} × 10⁻³ A : τ = ${fr(S24.abs*1e3,0)} × 10⁻³ divisé par ${sciH(S24.ordo,0)} = ${sciH(S24.tau,0)} s.`,'L’abscisse du point lu est-elle en ampères ?']])}},
-{cle:'bac-redige',beat:11,scene:'circuit',set:CI({jeu:'rl',K:2,t:0.2,fi:1,fr:1,sub:'la rupture : K en position 2'}),sujet:'rédiger : l’énergie de la bobine pendant la rupture',
+{cle:'bac-redige',beat:11,scene:'circuit',set:CI({jeu:'rl',K:2,t:0.2,fi:1,fr:1,sub:'K en (2)'}),sujet:'rédiger : l’énergie de la bobine pendant la rupture',
   text:['Bac PC 2017, session normale, exercice III, partie I, question 2.4 (0,5 pt) : la rupture du courant, K en position 2 à <i>t</i> = 0.',
     `Le sujet donne R = ${fr(S17.R,0)} Ω et <span class="nw">u_R(<i>t</i>) = R <i>I</i><sub>p</sub> e^(−t/τ)</span>. On a trouvé avant <span class="nw"><i>I</i><sub>p</sub> = ${fr(S17.Ip,2)} A</span>, le courant juste avant la rupture, et vérifié <span class="nw">L = ${fr(S17.L*1e3,0)} mH</span>.`,
     `« Trouver la valeur de l’énergie E_m emmagasinée par la bobine à l’instant <span class="nw"><i>t</i><sub>1</sub> = τ</span>. »`],
