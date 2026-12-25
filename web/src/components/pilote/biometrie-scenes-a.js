@@ -36,6 +36,7 @@ const REP = {
   M: { v0: 25, v1: 105, ts: 10, ymax: 50, ys: 10, xt: "masse d’une graine (cg)", yt: "effectif (graines)" },
   E: { v0: 13, v1: 21, ts: 1, ymax: 16, ys: 2, xt: "gousses par plant", yt: "effectif (plants)" },
   F: { v0: 7, v1: 15, ts: 1, ymax: 10, ys: 2, xt: "gousses par plant", yt: "effectif (plants)" },
+  V: { v0: 10, v1: 30, ts: 5, ymax: 100, ys: 20, xt: "gousses par plant", yt: "effectif (plants)" },
 };
 // le trait de chaque jeu : une classe de couleur et un motif (les polygones superposés se distinguent aussi par le trait)
 const STY = {
