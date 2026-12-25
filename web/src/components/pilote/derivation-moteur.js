@@ -755,7 +755,7 @@ export function monterPilote(root) {
       : s);
     const insecT = (v) => (typeof v === "function" ? () => insecT(v()) : Array.isArray(v) ? v.map(insecT) : v && typeof v === "object" && "t" in v ? { ...v, t: insec(v.t) } : insec(v));
     STEPS.forEach((st) => {
-      if (st.geste) st.geste.label = insec(st.geste.label);
+      if (st.geste) st.geste.label = st.geste.label.replace(" :", "\u202f:");
       st.text = insecT(st.text);
       const P = st.pari || st.verifie;
       if (P && P.label) P.label = insec(P.label);
