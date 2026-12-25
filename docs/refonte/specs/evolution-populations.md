@@ -83,7 +83,7 @@ P = pari ; Q = question, second essai après l'indice ; C = calcul saisi ; M = m
 **8. `recessif`, P.** Même tri, dix générations. f(b) ? « 0 » (C7) ; « environ 0,08 » (vrai : 0,075) ; « environ 0,3 » (C5). Après : la courbe ralentit. La sélection ne trie pas les porteurs : leur phénotype est normal. C'est la réponse à `cachette`.
 
 ### Partie 4. Vingt individus seulement
-**9. `derive`, P.** N = 20, f(B) = 0,7, aucun avantage, aucune mutation, aucune migration. Que fait f(B) ? « Elle reste à 0,7 » (C8) ; « Elle monte peu à peu » ; « Son sens est imprévisible » (vrai). Révélation : un tracé, puis quatre autres. Après : la [[derive-genetique]].
+**9. `derive`, P.** N = 20, f(B) = 0,7, aucun avantage, aucune mutation, aucune migration. Que fait f(B) ? « Elle reste à 0,7 » (C8) ; « Elle monte peu à peu » ; « Elle varie au hasard » (vrai). Révélation : un tracé, puis quatre autres. Après : la [[derive-genetique]].
 **10. `tirage`, M.** L'élève tire dix gamètes ; l'urne se remplit à la nouvelle fréquence ; il recommence. Cinq générations tracent sa courbe à côté de l'urne. Après : « l'échantillonnage aléatoire des gamètes », mots du corrigé 2023 R. Dix gamètes : cinq individus, dit à l'écran.
 **11. `taille`, P.** À gauche les cinq tracés de N = 20, à droite un cadre vide, N = 1 000. À la 10ᵉ génération ? « tous à 0,7 exactement » (C8) ; « entre 0,6 et 0,8 » (vrai) ; « aussi dispersés qu'à gauche ». Écarts types à dix générations : 0,032 contre 0,217.
 **12. `fixation`, Q.** L'item II-2 de SM-A 2022 R, entier, quatre suggestions, mot pour mot ; scène : N = 20, cent générations, des tracés arrivés à 0 ou à 1. ✓ a.
@@ -193,3 +193,5 @@ P = pari ; Q = question, second essai après l'indice ; C = calcul saisi ; M = m
 - Saisir 0,27 dans `migration`, et les deux lectures de `seul-decrire` : aucun sujet lu ne demande ce premier calcul (il est dans G4), et le verbe du second est « Décrivez », pas « calculez ».
 - « Écris la définition de l'espèce de mémoire » : l'étape rédigée existe déjà ; G9 fait compléter la définition.
 - La dérive n'est jamais rédigée par l'élève : une seule réponse rédigée par leçon (`reponse-ecrite.md`).
+
+**Après l'écriture (relectures science, exercices, navigateur)** : la règle de `savoir` nomme les quatre facteurs au lieu de dire que toute condition manquante change f(B), ce qui est faux pour des unions non au hasard ; `atoll` et `fin` disent « a pu », pas « a fait » ; la courbe de Pingelap est annoncée comme un calcul ; les chaînes et les tableaux du bac portent des mots courts dans la scène, qui rétrécit au téléphone, et ceux du corrigé dans le panneau ; le tirage se recommence.
