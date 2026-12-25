@@ -102,8 +102,8 @@ check(partout((x, z) => zeg(etoile([x, Q(1)], [z, Q(1)]), [add(x, z), Q(1)]), 2)
 export const mm = (A, B) => [0, 1].map((i) => [0, 1].map((j) => add(mul(A[i][0], B[0][j]), mul(A[i][1], B[1][j]))));
 const mat = (a, b, d, e) => [[q(a), q(b)], [q(d), q(e)]];
 const meg = (A, B) => A.every((l, i) => l.every((x, j) => eg(x, B[i][j])));
-export const SAV = { A: mat(1, 2, 0, 1), B: mat(1, 3, 0, 1) };
-check(meg(mm(SAV.A, SAV.B), mat(1, 5, 0, 1)), "le test : 5 en haut à droite");
+export const SAV = { A: mat(1, 2, 0, 1), B: mat(1, 3, 0, 4) };
+check(meg(mm(SAV.A, SAV.B), mat(1, 11, 0, 4)), "le produit : 11 en haut à droite");
 export const E20 = (x, y) => mat(1, x, 0, y);
 check(partout((x, y, a, b) => meg(mm(E20(x, y), E20(a, b)), E20(add(a, mul(x, b)), mul(y, b))), 4, ESSAIS.slice(0, 5)), "le produit de deux matrices de E");
 check(meg(mm(E20(1, 1), E20(0, 2)), E20(2, 2)) && meg(mm(E20(0, 2), E20(1, 1)), E20(1, 2)), "E n'est pas commutatif : 2 contre 1");
@@ -122,7 +122,7 @@ check(partout((a, b, x, d) => { const s = [neg(mul(x, inv(d))), inv(d)]; return 
 const mx = "*x*", my = "*y*";
 export const COPIES = {
   test: { ti: "Une affirmation sur tous les réels", l: [
-    { t: `« ${mx} − ${my} = ${my} − ${mx}, pour tous ${mx} et ${my}. »`, r: "vrai ou faux ?" },
+    { t: `« ${mx} − ${my} = ${my} − ${mx}, pour tous ${mx} et ${my}. »`, r: "une affirmation fausse" },
     { q: 1, t: `${mx} = 1 et ${my} = 0 : 1 − 0 = 1, mais 0 − 1 = −1`, r: "un seul couple suffit : l’affirmation est fausse" }] },
   savoir: { ti: "Trois rappels", l: [
     { t: "∀ : « pour tous ». ∃ : « il existe ».", r: "un « pour tous » se prouve avec des lettres" },
@@ -153,10 +153,10 @@ export const COPIES = {
     { t: `${mx} * *e* = ${mx}, pour tous les ${mx} de ℝ − {3}`, r: "*e* est le même pour tous" },
     { t: `(${mx} − 3)(*e* − 3) = ${mx} − 3`, r: "on retranche 3 aux deux membres" },
     { t: "*e* − 3 = 1, donc *e* = 4", r: `on divise par ${mx} − 3, qui n’est pas nul` },
-    { t: `4 * ${mx} = ${mx} * 4 = ${mx}`, r: `ici ${mx} * ${my} = ${my} * ${mx} : un seul côté suffit` }] },
+    { t: `4 * ${mx} = ${mx} * 4 = ${mx}`, r: `la formule est la même en échangeant ${mx} et ${my}` }] },
   cotes: { ti: "Une autre loi sur ℝ", l: [
     { t: `${mx} ⊥ ${my} = ${mx} + 2${my}` },
-    { t: `${mx} ⊥ 0 = ${mx}, pour tous les ${mx}`, r: "un côté est vérifié" },
+    { t: `${mx} ⊥ 0 = ${mx}, pour tous les ${mx}` },
     { q: 1, t: `0 ⊥ ${mx} = 0 + 2${mx} = 2${mx}`, r: `ce n’est pas ${mx} : 0 n’est pas le neutre` }] },
   symetrique: { ti: "Chercher un symétrique", l: [
     { t: `5 * ${my} = 4`, r: "4 est le neutre" },
@@ -180,7 +180,7 @@ export const COPIES = {
     { t: "= *a* * *a*′ = *e*", r: "l’autre côté se fait pareil" }] },
   puissances: { ti: "Une partie de (ℝ~_{+}, ×)", l: [
     { t: "*A* = {1 ; 2 ; 4 ; 8 ; …}", r: "les 2^{*n*}, avec *n* ∈ ℕ" },
-    { t: "2 × 4 = 8, et 1 est dans *A*", r: "stable, et le neutre y est" },
+    { t: "2^{*n*} × 2^{*m*} = 2^{*n* + *m*}, et 1 = 2^{0}", r: "stable, et le neutre y est" },
     { t: "2 × 1/2 = 1, mais 1/2 n’est pas dans *A*", r: "2 n’a pas son symétrique : pas de sous-groupe" }] },
   pourquoi: { ti: "Pourquoi une seule ligne suffit", l: [
     { t: `${mx} * ${my}′ ∈ *H*, pour tous ${mx} et ${my} de *H*`, r: `${my}′ est le symétrique de ${my}, et *H* n’est pas vide` },
@@ -200,7 +200,7 @@ export const COPIES = {
     { t: `${mx} * ${my} = ${mx} + ${my} + 5`, r: "une nouvelle loi sur ℝ" },
     { t: `${mx} + *e* + 5 = ${mx}, donc *e* = −5`, r: `et l’autre côté suit : ${mx} * ${my} = ${my} * ${mx}` }] },
   homo: { ti: "φ respecte les lois", l: [
-    { t: "φ(*X*) = *X* + 3", r: "de ℝ~, avec ×, vers ℝ − {3}, avec *" },
+    { t: "φ(*X*) = *X* + 3", r: "*X* ≠ 0, donc *X* + 3 ≠ 3 : on arrive dans ℝ − {3}" },
     { q: 1, t: "φ(*X*) * φ(*Y*) = (*X* + 3 − 3)(*Y* + 3 − 3) + 3", r: `la formule ${mx} * ${my} = (${mx} − 3)(${my} − 3) + 3` },
     { t: "= *XY* + 3 = φ(*X* × *Y*)", r: "φ est un homomorphisme de (ℝ~, ×) vers (ℝ − {3}, *)" }] },
   image: { ti: "Montrer que φ(ℝ~) = ℝ − {3}", l: [
@@ -222,8 +222,8 @@ export const COPIES = {
     { t: "et une bijection", r: "chaque élément d’arrivée a un seul antécédent" },
     { t: `ln(${mx} × ${my}) = ln ${mx} + ln ${my}`, r: "et ln est une bijection de ]0 ; +∞[ sur ℝ" }] },
   b1: { serre: 1, ti: "2024, rattrapage : partie I, 1", l: [
-    { t: "1 * 2*i* = 1 × 2 + 0^{5} × 0 = 2", r: `1-a) : ${mx} = 1, ${my} = 0, ${mx}′ = 0, ${my}′ = 2` },
-    { q: 1, t: "2*i* * 1 = 0 × 0 + 2^{5} × 1 = 32", r: `${mx} = 0, ${my} = 2, ${mx}′ = 1, ${my}′ = 0` },
+    { t: "1 * 2*i* = (1 × 2 + 0^{5} × 0) + *i* × 0 × 2 = 2", r: `1-a) : ${mx} = 1, ${my} = 0, ${mx}′ = 0, ${my}′ = 2` },
+    { q: 1, t: "2*i* * 1 = (0 × 0 + 2^{5} × 1) + *i* × 2 × 0 = 32", r: `${mx} = 0, ${my} = 2, ${mx}′ = 1, ${my}′ = 0` },
     { t: "2 ≠ 32 : la loi * n’est pas commutative.", r: "un seul couple suffit" }] },
   b2: { ti: "2024, rattrapage : partie I, 2", l: [
     { t: `(${mx}${my}′ + ${my}^{5}${mx}′)${my}″ + (${my}${my}′)^{5}${mx}″`, r: "la partie réelle de (*z* * *z*′) * *z*″" },
@@ -231,12 +231,12 @@ export const COPIES = {
     { t: `= ${mx}${my}′${my}″ + ${my}^{5}${mx}′${my}″ + ${my}^{5}${my}′^{5}${mx}″`, r: "les deux se développent ainsi" },
     { t: `Partie imaginaire : ${my}${my}′${my}″ des deux côtés.`, r: "la loi * est associative" }] },
   b3: { ti: "2024, rattrapage : partie I, 3", l: [
-    { t: "1 * 2*i* = 2  et  1 * (1 + 2*i*) = 2", r: "questions 1-a) et 3-a)" },
+    { t: "1 * 2*i* = 2  et  1 * (1 + 2*i*) = 2", r: "3-a) : 1 × 2 + 0^{5} × 1 = 2, et 0 × 2 = 0" },
     { t: "Supposons que (ℂ, *) est un groupe." },
     { q: 1, t: "On simplifie par 1 à gauche : 2*i* = 1 + 2*i*", r: "dans un groupe, *a* * *z* = *a* * *w* donne *z* = *w*" },
     { t: "C’est faux : (ℂ, *) n’est pas un groupe.", r: "« en déduire » : on se sert de 1-a) et de 3-a)" }] },
   b4: { ti: "2024, rattrapage : partie I, 4", l: [
-    { t: `Partie imaginaire du résultat : ${my}${my}′ ≠ 0`, r: "4-a) : *E* est stable" },
+    { t: `Partie imaginaire du résultat : ${my}${my}′ ≠ 0`, r: `car ${my} ≠ 0 et ${my}′ ≠ 0 : *E* est stable` },
     { t: "La loi * est associative dans ℂ, donc dans *E*." },
     { q: 1, t: "*z* * *i* = *z*  et  *i* * *z* = *z*", r: "le neutre est *i*, et *i* ∈ *E*" }] },
   b5: { ti: "Le symétrique de *z* = *x* + *iy*", l: [
@@ -246,7 +246,7 @@ export const COPIES = {
   b6: { ti: "L’autre côté", l: [
     { t: `*z*′ = −${mx}/${my}^{6} + (1/${my})*i*` },
     { t: "*z* * *z*′ = *i*", r: "fait à l’étape d’avant" },
-    { q: 1, t: "*z*′ * *z* = *i*, par le calcul", r: `partie réelle : −${mx}/${my}^{6} × ${my} + (1/${my})^{5} × ${mx} = 0` },
+    { q: 1, t: "*z*′ * *z* = *i*", r: `partie réelle : −${mx}/${my}^{6} × ${my} + (1/${my})^{5} × ${mx} = 0` },
     { t: `Partie imaginaire : (1/${my}) × ${my} = 1`, r: "(*E*, *) est un groupe" }] },
   b7: { ti: "Non commutatif", l: [
     { t: "(*E*, *) est un groupe.", r: "reste à trouver deux éléments de *E*" },
@@ -261,15 +261,15 @@ export const COPIES = {
     { t: "Donc *F* est un sous-groupe de (*E*, *)." }] },
   b9: { ti: "2024, rattrapage : partie II, 2", l: [
     { t: "(ℝ, +) est un groupe commutatif." },
-    { q: 1, t: "φ est un homomorphisme, et φ(ℝ) = *G*.", r: "les questions a) et b)" },
+    { q: 1, t: "φ est un homomorphisme, et φ(ℝ) = *G*.", r: "φ(ℝ) = {*x* + *i* / *x* ∈ ℝ} = *G*, par définition" },
     { t: "Donc (*G*, *) est un groupe commutatif.", r: "son neutre est φ(0) = *i*" },
     { t: "(*x* + *i*) * (*t* + *i*) = (*x* + *t*) + *i*", r: "la preuve de b) : φ(*x*) * φ(*t*) = φ(*x* + *t*)" }] },
   mat: { ti: "Le produit de deux matrices", l: [
-    { m: [["1", "2", "0", "1"], "×", ["1", "3", "0", "1"], "=", ["1", "?|5", "0", "1"]], r: "la case du haut, à droite" },
-    { t: "1 × 3 + 2 × 1 = 5", r: "la première ligne, puis la seconde colonne" }] },
+    { m: [["1", "2", "0", "1"], "×", ["1", "3", "0", "4"], "=", ["1", "?|11", "0", "4"]], r: "la case du haut, à droite" },
+    { t: "1 × 3 + 2 × 4 = 11", r: "la première ligne, puis la seconde colonne" }] },
   s1: { ti: "2020 : *E* est stable", l: [
     { m: [["1", mx, "0", my], "×", ["1", `${mx}′`, "0", `${my}′`], "=", ["1", `${mx}′ + ${mx}${my}′`, "0", `${my}${my}′`]], r: `avec ${my} ≠ 0 et ${my}′ ≠ 0` },
-    { q: 1, t: `${my}${my}′ ≠ 0, car ${my} ≠ 0 et ${my}′ ≠ 0`, r: "la condition qui définit *E*" },
+    { q: 1, t: `${my}${my}′ ≠ 0, car ${my} ≠ 0 et ${my}′ ≠ 0`, r: `et ${mx}′ + ${mx}${my}′ est un réel` },
     { t: "Donc *E* est stable pour ×." }] },
   s2: { ti: "2020 : φ est un homomorphisme", l: [
     { m: [["1", `${mx} − 1`, "0", mx], "×", ["1", `${my} − 1`, "0", my], "=", ["1", `?|${mx}${my} − 1`, "0", `${mx}${my}`]], r: `M(${mx}) × M(${my})` },

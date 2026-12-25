@@ -83,11 +83,11 @@ const STEPS=[
 
 /* ===== 1. ce qu'il faut savoir ===== */
 {cle:'sav-test',beat:1,scene:'copie',set:CO('test'),ctl:'saut',sujet:'réfuter un « pour tous »',
-  text:['Avant de répondre, un rappel. Si tu réussis ce test du premier coup, tu pourras le passer.',`Une affirmation est fausse : « ${NW(`${X} − ${Y} = ${Y} − ${X}`)}, pour tous réels ${X} et ${Y} ».`,{t:'Que faut-il écrire pour le prouver ?',fort:true}],
+  text:['D’abord un petit test. Réussi du premier coup, il te permet de passer le rappel qui suit.',`Une affirmation est fausse : « ${NW(`${X} − ${Y} = ${Y} − ${X}`)}, pour tous réels ${X} et ${Y} ».`,{t:'Que faut-il écrire pour le prouver ?',fort:true}],
   verifie:{...VF([
     ['un couple où l’égalité est fausse',true,'Oui : « pour tous » tombe dès qu’un seul couple échoue. On l’appelle un contre-exemple.'],
     ['plusieurs couples où elle est fausse',false,'Un seul couple suffit déjà : l’affirmation parlait de tous les couples.','L’affirmation dit « pour tous ». Combien d’échecs faut-il pour qu’elle soit fausse ?'],
-    ['un calcul avec des lettres',false,'Des lettres servent à prouver que c’est vrai pour tous. Pour prouver que c’est faux, on donne des nombres.','On veut montrer un échec. Est-ce qu’on le montre avec des lettres ou avec des nombres ?']]),
+    ['un calcul avec des lettres',false,'Des lettres servent à prouver que c’est vrai pour tous. Pour prouver que c’est faux, un couple de nombres suffit, et c’est plus court.','On veut montrer un échec. Est-ce qu’on le montre avec des lettres ou avec des nombres ?']]),
     reveal:FINI('test')}},
 {cle:'sav-rappel',beat:1,scene:'copie',set:CO('savoir',0),seq:[{p:{n:1},d:700,w:200},{p:{n:2},d:700,w:500},{p:{n:3},d:700,w:500}],
   text:['Trois rappels serviront dans la leçon.',{t:'« Pour tous » se prouve avec des lettres, et se réfute avec un seul exemple.',a:0},{t:`Les puissances de 2 : ${NW(`${sup(2,'<i>n</i>')} × ${sup(2,'<i>m</i>')} = ${sup(2,'<i>n</i> + <i>m</i>')}`)}.`,a:1},{t:'Une [[bijection|bijection]] : chaque élément d’arrivée a un seul antécédent.',a:2}]},
@@ -96,9 +96,9 @@ const STEPS=[
 {cle:'composer',beat:2,scene:'matelas',d:1,set:{suite:'CP',u:0,mini:0,lg:'C puis P : un seul geste ?',lo:1,ti:'Deux gestes à la suite',su:'d’abord sur le côté, puis à plat'},sujet:'composer deux gestes',
   text:[`Donnons un nom à chaque geste. P : ${P1}. C : ${P2}. T : ${P3}. N : ne rien faire.`,{t:'Tu fais C, puis P. Quel geste seul donne la même position ?',fort:true}],
   pari:{...VF([
-    ['C, sur le côté',false,'C change la face, mais pas le bout. P a changé le bout ensuite.','Après C puis P, la face a-t-elle changé ? Et le bout ?'],
-    ['T, de la tête aux pieds',true,'Oui : la face a changé avec C, le bout a changé avec P. T change les deux d’un coup.'],
-    ['P, à plat',false,'P change le bout, mais pas la face. C avait déjà changé la face.','Après C puis P, la face a-t-elle changé ? Et le bout ?']]),
+    ['C',false,'C change la face, mais pas le bout. P a changé le bout ensuite.','Après C puis P, la face a-t-elle changé ? Et le bout ?'],
+    ['T',true,'Oui : la face a changé avec C, le bout a changé avec P. T change les deux d’un coup.'],
+    ['P',false,'P change le bout, mais pas la face. C avait déjà changé la face.','Après C puis P, la face a-t-elle changé ? Et le bout ?']]),
     reveal:[{p:{lo:0},d:200},{p:{u:1},d:1300},{p:{u:2},d:1300},{p:{lg:'C puis P = T',lo:1},d:500}],
     apres:{html:'Deux gestes à la suite font encore un geste : on dit qu’on les <b>compose</b>. On note le premier à gauche.'}}},
 {cle:'remplir',beat:2,scene:'tables',d:1,set:{a:'M',b:'',bo:0,vide:'13,23,31,32,33',sel:'13',dg:0,cl:0,lg:'P puis T',lo:1,ti:'La table des gestes',su:'le premier geste à gauche, le second en haut'},ctl:'cases',need:()=>ST.cases>=3,needLabel:'Remplis les trois cases',etats:[{p:{vide:'',sel:'',lg:'chaque case est un geste'}}],sujet:'remplir une table',
@@ -132,7 +132,7 @@ const STEPS=[
     reveal:FINI('stable'),
     apres:{html:`On dit que ${NW(R3)} est une [[stable|partie stable]] pour la loi *. Pour le prouver : deux éléments quelconques, le calcul, puis <b>la condition qui définit la partie</b>.`}}},
 {cle:'moyenne',beat:3,scene:'copie',d:1,set:CO('moyenne'),sujet:'commutative ou associative',
-  text:[`Prends la loi « moyenne » sur ℝ : ${NW(`${X} m ${Y} = (${X} + ${Y})/2`)}.`,`[[commutative|Commutative]] : ${NW(`${X} m ${Y} = ${Y} m ${X}`)}. [[associative|Associative]] : ${NW(`(${X} m ${Y}) m ${Z} = ${X} m (${Y} m ${Z})`)}.`,{t:'Essaie avec 0, 0 et 4. Alors la moyenne est…',fort:true}],
+  text:[`Prends la loi « moyenne » sur ℝ : ${NW(`${X} m ${Y} = (${X} + ${Y})/2`)}.`,`[[commutative|Commutative]] : ${NW(`${X} m ${Y} = ${Y} m ${X}`)}, pour tous ${X} et ${Y}. [[associative|Associative]] : ${NW(`(${X} m ${Y}) m ${Z} = ${X} m (${Y} m ${Z})`)}.`,{t:'Essaie avec 0, 0 et 4. Alors la moyenne est…',fort:true}],
   pari:{...VF([
     ['commutative, mais pas associative',true,'Oui : l’ordre ne compte pas, mais la place des parenthèses compte. On trouve 2 d’un côté, 1 de l’autre.'],
     ['associative, mais pas commutative',false,'Tu as échangé les deux mots. Commutative : échanger les nombres. Associative : déplacer les parenthèses.','Calcule (0 m 0) m 4, puis 0 m (0 m 4). Quel mot parle des parenthèses ?'],
@@ -168,13 +168,13 @@ const STEPS=[
     ['−1 n’a pas de symétrique',false,'−1 en a un : (−1) × (−1) = 1. Il est son propre symétrique.','Par quoi multiplier −1 pour obtenir 1 ? Et 0 ?'],
     ['il n’y a pas de neutre',false,`1 est le neutre : ${NW(`${X} × 1 = 1 × ${X} = ${X}`)} pour tous les réels.`,`Par quoi multiplier ${X} pour retrouver ${X} ?`]]),
     reveal:[{p:{n:5},d:900}],
-    apres:{html:'Sans 0, tout va bien : <b>(ℝ*, ×) est un groupe commutatif</b>. (ℝ, +), (ℤ, +) et (ℂ, +) aussi. Ce sont les groupes que tu peux citer.'}}},
+    apres:{html:'Sans 0, tout va bien : <b>(ℝ*, ×) est un groupe commutatif</b>. (ℝ*<sub>+</sub>, ×), (ℂ*, ×), (ℝ, +), (ℤ, +) et (ℂ, +) aussi. Ce sont des groupes usuels.'}}},
 {cle:'simplifier',beat:4,scene:'copie',d:1,set:CO('simplifier'),sujet:'simplifier dans un groupe',
-  text:[`Ce qu’on gagne dans un groupe : le droit de simplifier. Montrons que ${NW(`${A} * ${X} = ${A} * ${Y}`)} donne ${NW(`${X} = ${Y}`)}. On compose à gauche par ${A}′.`,{t:'Quelle est la ligne suivante ?',fort:true}],
+  text:[`Ce qu’on gagne dans un groupe : le droit de simplifier. Montrons que ${NW(`${A} * ${X} = ${A} * ${Y}`)} donne ${NW(`${X} = ${Y}`)}. On compose à gauche par ${A}′.`,{t:'Avec la seule associativité, que devient le membre de gauche ?',fort:true}],
   pari:{...VF([
-    [NW(`(${A}′ * ${A}) * ${X} = (${A}′ * ${A}) * ${Y}`),true,`Oui : l’associativité déplace les parenthèses, sans changer l’ordre.`],
-    [NW(`(${A} * ${A}′) * ${X} = (${A} * ${A}′) * ${Y}`),false,`Tu as échangé ${A}′ et ${A}. Le résultat est vrai, mais ce n’est pas l’associativité : elle garde l’ordre.`,`L’ordre de départ est ${A}′, ${A}, ${X}. L’associativité le garde-t-elle ?`],
-    [NW(`(${A}′ * ${X}) * ${A} = (${A}′ * ${Y}) * ${A}`),false,`Tu as échangé ${A} et ${X} : c’est permis seulement si la loi est commutative.`,`L’ordre de départ est ${A}′, ${A}, ${X}. L’associativité le garde-t-elle ?`]]),
+    [NW(`(${A}′ * ${A}) * ${X}`),true,`Oui : l’associativité déplace les parenthèses, sans changer l’ordre.`],
+    [NW(`(${A} * ${A}′) * ${X}`),false,`Tu as échangé ${A}′ et ${A}. Le résultat est vrai, mais ce n’est pas l’associativité : elle garde l’ordre.`,`L’ordre de départ est ${A}′, ${A}, ${X}. L’associativité le garde-t-elle ?`],
+    [NW(`(${A}′ * ${X}) * ${A}`),false,`Tu as échangé ${A} et ${X} : c’est permis seulement si la loi est commutative.`,`L’ordre de départ est ${A}′, ${A}, ${X}. L’associativité le garde-t-elle ?`]]),
     reveal:FINI('simplifier'),
     apres:{html:'Retiens-le aussi à l’envers : <b>si on ne peut pas simplifier, ce n’est pas un groupe</b>. Au bac, cela servira.'}}},
 {cle:'symetrique-produit',beat:4,scene:'copie',d:1,set:CO('produit'),sujet:'le symétrique d’un composé',
@@ -254,7 +254,7 @@ const STEPS=[
     [NW(`${GX} = ${X} + 3`),false,`Avec 5, 7 et 11, on aurait 8 × 10 = 14 : c’est faux.`,`${NW('5 * 7 = 11')}. Calcule les trois nouveaux noms : le produit est-il juste ?`],
     [NW(`${GX} = 3${X}`),false,`Avec 5, 7 et 11, on aurait 15 × 21 = 33 : c’est faux.`,`${NW('5 * 7 = 11')}. Calcule les trois nouveaux noms : le produit est-il juste ?`]]),
     reveal:[{p:{ht:1},d:1400},{p:{l2:1},d:600}],
-    apres:{html:`Le trou suit : 3 s’appelait 0. Donc ${NW(R3)} devient ℝ*. Le chemin du retour, qui rend l’ancien nom, se note φ : ${NW(`φ(${GX}) = ${GX} + 3`)}.`}}},
+    apres:{html:`Le trou suit : le nouveau nom de 3 serait 0. Donc ${NW(R3)} devient ℝ*. Le chemin du retour, qui rend l’ancien nom, se note φ : ${NW(`φ(${GX}) = ${GX} + 3`)}.`}}},
 {cle:'homomorphisme',beat:6,scene:'copie',d:1,set:CO('homo'),sujet:'montrer qu’une application respecte les lois',
   text:[`Une application φ qui respecte les lois est un [[homomorphisme|homomorphisme]]. Ici : ${NW(`φ(${GX} × ${GY}) = φ(${GX}) * φ(${GY})`)}, pour tous ${GX} et ${GY} de ℝ*.`,{t:`${NW(`φ(${GX}) = ${GX} + 3`)}. Comment commence le calcul de ${NW(`φ(${GX}) * φ(${GY})`)} ?`,fort:true}],
   pari:{...VF([
@@ -270,7 +270,7 @@ const STEPS=[
     [`si ${NW(`${Y} ≠ 3`)}, alors ${NW(`${Y} = φ(${Y} + 3)`)}, et ${NW(`${Y} + 3 ≠ 0`)}`,false,`${NW(`φ(${Y} + 3) = ${Y} + 6`)}. Pour l’antécédent, on résout ${NW(`${GX} + 3 = ${Y}`)}.`,`Résous ${NW(`${GX} + 3 = ${Y}`)}.`],
     [`si ${NW(`φ(${GX}) = 3`)}, alors ${NW(`${GX} = 0`)}, et ${NW('0 ∉ ℝ*')}`,false,`C’est encore le premier sens : 3 n’est pas une image. Il reste à montrer que tous les autres en sont une.`,`L’autre sens part d’un ${Y} de ${NW(R3)}, et lui cherche un antécédent.`]]),
     reveal:FINI('image'),
-    apres:{html:`Deux sens : chaque image est dans ${NW(R3)}, et chaque élément de ${NW(R3)} est une image. On n’a trouvé qu’un antécédent par ${Y} : φ est donc une bijection de ℝ* vers ${NW(R3)}.`}}},
+    apres:{html:`Deux sens : chaque image est dans ${NW(R3)}, et chaque élément de ${NW(R3)} est une image. ${NW(`${GX} + 3 = ${Y}`)} n’a qu’une solution : φ est donc une bijection de ℝ* vers ${NW(R3)}.`}}},
 {cle:'image-symetrique',beat:6,scene:'axes',d:1,set:{pt:'-2',ec:1,ht:1,lg:'φ(−2) = 1',l1:1,lh:'',l2:0,ti:'Le symétrique, par φ',su:'le même point porte deux noms'},ctl:'calc',etats:[{p:{pt:'-2,-0.5,1',lg:'1 * 5/2 = 4',lh:'(−2) × (−1/2) = 1',l2:1}}],sujet:'le symétrique par φ',
   text:['φ emporte le neutre sur le neutre, et le symétrique sur le symétrique. Cherche dans ℝ* avec ×, puis passe par φ.',{t:`${NW('1 = φ(−2)')}. Calcule le symétrique de 1 pour la loi *.`,fort:true}]},
 {cle:'transport',beat:6,scene:'copie',d:1,set:CO('transport',2),sujet:'transporter un groupe',
@@ -282,11 +282,11 @@ const STEPS=[
     reveal:[{p:{n:4},d:1300}],
     apres:{html:'<b>L’image d’un groupe par un homomorphisme est un groupe.</b> Son neutre est φ(<i>e</i>). Si le groupe de départ est commutatif, elle l’est aussi.'}}},
 {cle:'conclure',beat:6,scene:'copie',d:1,set:CO('conclure'),sujet:'la phrase de déduction',
-  text:[`Termine la copie : (${R3}, *) est un groupe commutatif. Deux faits sont déjà écrits.`,{t:'Lequel manque avant le « donc » ?',fort:true}],
+  text:[`Termine la copie : que dire de (${R3}, *) ? Deux faits sont déjà écrits.`,{t:'Lequel manque avant le « donc » ?',fort:true}],
   pari:{...VF([
     ['(ℝ*, ×) est un groupe commutatif',true,'Oui : sans structure au départ, φ n’aurait rien à emporter.'],
-    [`φ est une bijection de ℝ* vers ${NW(R3)}`,false,`C’est vrai, mais inutile ici : ${NW(`φ(ℝ*) = ${R3}`)} suffit. Il manque la structure de départ.`,'φ emporte une structure. Laquelle, et d’où vient-elle ?'],
-    [`la loi * est interne dans ${NW(R3)}`,false,`C’est vrai, mais déjà compris dans « homomorphisme vers (${R3}, *) ». Il manque la structure de départ.`,'φ emporte une structure. Laquelle, et d’où vient-elle ?']]),
+    ['φ est une bijection sur son image',false,`C’est vrai, mais inutile ici : ${NW(`φ(ℝ*) = ${R3}`)} suffit. Il manque la structure de départ.`,'φ emporte une structure. Laquelle, et d’où vient-elle ?'],
+    ['la loi * est interne à l’arrivée',false,`C’est vrai, mais déjà compris dans « homomorphisme vers (${R3}, *) ». Il manque la structure de départ.`,'φ emporte une structure. Laquelle, et d’où vient-elle ?']]),
     reveal:FINI('conclure'),
     apres:{html:'<b>Trois faits, puis « donc »</b> : le groupe de départ, l’homomorphisme, l’image. Ni l’associativité ni les symétriques n’ont été refaits.'}}},
 {cle:'isomorphisme',beat:6,scene:'copie',d:1,set:CO('iso',2),sujet:'reconnaître un isomorphisme',
@@ -314,7 +314,7 @@ const STEPS=[
   pari:{label:'Quelle égalité fausse obtiens-tu ?',...VF([
     [`${NW(`2${I} = 1 + 2${I}`)}, en simplifiant par 1`,true,`Oui : dans un groupe, on simplifie. ${NW(`1 * 2${I} = 1 * (1 + 2${I})`)} donnerait ${NW(`2${I} = 1 + 2${I}`)}.`],
     [`${NW('2 = 32')}, en échangeant 1 et 2${I}`,false,`Un groupe n’est pas toujours commutatif : échanger n’est pas permis.`,`Quel droit gagne-t-on dans un groupe : échanger, ou simplifier ?`],
-    [`${NW(`2${I} = 2`)}, car 1 est le neutre`,false,`1 est le neutre de ×, pas de cette loi : l’énoncé ne le dit pas.`,`Les deux calculs commencent par « 1 * ». Quel droit gagne-t-on dans un groupe ?`]]),
+    [`${NW(`2${I} = 2`)}, car 1 est le neutre`,false,`1 est le neutre de ×, pas de cette loi : ${NW(`1 * 2${I} = 2`)}, et non 2${I}.`,`Les deux calculs commencent par « 1 * ». Quel droit gagne-t-on dans un groupe ?`]]),
     reveal:FINI('b3'),
     apres:{html:'Un raisonnement par l’absurde, en trois lignes. L’outil est la simplification.'}}},
 {cle:'bac-neutre',beat:7,scene:'copie',d:1,set:CO('b4'),sujet:'le neutre d’une loi du bac',
@@ -322,7 +322,7 @@ const STEPS=[
   pari:{label:`Quel est le neutre de (<i>E</i>, *) ?`,...VF([
     ['1',false,`1 n’est pas dans <i>E</i>, et ${NW(`${Z} * 1`)} n’est pas ${Z}. C’est le neutre de ×.`,`La partie imaginaire du résultat est ${NW(`${Y}${Y}′`)}. Que faut-il pour ${Y}′ ?`],
     [I,true,`Oui : avec ${NW(`${X}′ = 0`)} et ${NW(`${Y}′ = 1`)}, on trouve ${NW(`${Z} * ${I} = ${Z}`)}, et de même ${NW(`${I} * ${Z} = ${Z}`)}.`],
-    [NW(`1 + ${I}`),false,`La partie imaginaire convient, mais ${NW(`${Y}<sup>5</sup>${X}′`)} s’ajoute à la partie réelle : il faut ${NW(`${X}′ = 0`)}.`,`La partie réelle est ${NW(`${X}${Y}′ + ${sup(Y,5)}${X}′`)}. Que faut-il pour ${X}′ ?`]]),
+    [`−${I}`,false,`Avec ${NW(`${X}′ = 0`)} et ${NW(`${Y}′ = −1`)}, on trouve ${NW(`${Z} * (−${I}) = −${Z}`)} : les deux parties ont changé de signe.`,`La partie imaginaire du résultat est ${NW(`${Y}${Y}′`)}. Elle doit rester égale à ${Y} : que vaut ${Y}′ ?`]]),
     reveal:FINI('b4'),
     apres:{html:`Dans une copie, on peut poser le neutre et le vérifier. <b>Les deux côtés</b> : la loi n’est pas commutative.`}}},
 {cle:'bac-symetrique',beat:7,scene:'copie',d:1,set:CO('b5'),sujet:'le symétrique d’une loi du bac',
@@ -336,9 +336,9 @@ const STEPS=[
 {cle:'bac-autre-cote',beat:7,scene:'copie',d:1,set:CO('b6'),sujet:'vérifier l’autre côté',
   text:[`Tu as ${NW(`${Z} * ${Z}′ = ${I}`)}.`,{t:'Que reste-t-il à écrire ?',fort:true}],
   pari:{...VF([
-    [`${NW(`${Z}′ * ${Z} = ${I}`)}, par le calcul`,true,`Oui : un symétrique marche des deux côtés, et ici rien n’est commutatif.`],
+    [`${NW(`${Z}′ * ${Z} = ${I}`)}, car le calcul le donne`,true,`Oui : un symétrique marche des deux côtés. La loi n’est pas commutative, donc l’autre ordre se calcule.`],
     [`${NW(`${Z}′ * ${Z} = ${I}`)}, car * est commutative`,false,`Elle ne l’est pas : 1 * 2${I} et 2${I} * 1 sont différents. Il faut refaire le calcul.`,'Que dit la question 1-b) sur cette loi ?'],
-    [`${NW(`${Z}′ * ${Z} = ${I}`)}, car * est associative`,false,`L’associativité déplace des parenthèses. Elle n’échange pas ${Z} et ${Z}′.`,`Quelle propriété échange ${Z} et ${Z}′ ? L’a-t-on ici ?`]]),
+    [`${NW(`${Z}′ * ${Z} = ${I}`)}, car les parenthèses se déplacent`,false,`Déplacer des parenthèses n’échange pas ${Z} et ${Z}′.`,`Quelle propriété échange ${Z} et ${Z}′ ? L’a-t-on ici ?`]]),
     reveal:FINI('b6'),
     apres:{html:'Loi interne, associative, neutre, symétriques : (<i>E</i>, *) est un groupe.'}}},
 {cle:'bac-contre-exemple',beat:7,scene:'copie',d:1,set:CO('b7'),sujet:'un contre-exemple dans l’ensemble',
@@ -364,7 +364,7 @@ const STEPS=[
     ['φ est un homomorphisme, et φ(ℝ) ⊂ <i>G</i>',false,`L’inclusion ne suffit pas : <i>G</i> pourrait contenir des éléments que φ n’atteint pas.`,'C’est φ(ℝ) qui est un groupe. Quel lien faut-il avec <i>G</i> ?'],
     [`<i>G</i> est stable pour *, et ${I} est dans <i>G</i>`,false,`Il manquerait les symétriques. Et la phrase « en déduire » demande de passer par φ.`,'« En déduire » : quelle application l’énoncé vient-il de donner ?']]),
     reveal:FINI('b9'),
-    apres:{html:`Barème du sujet : a) 0,25 ; b) 0,25 ; c) 0,25. La phrase de déduction compte autant que les deux preuves.`}}},
+    apres:{html:`Barème du sujet : a) 0,25 ; b) 0,25 ; c) 0,25. La phrase de déduction compte autant que chacune des deux preuves.`}}},
 
 /* ===== 8. à toi : 2020, normale ===== */
 {cle:'matrices',beat:8,scene:'copie',d:1,set:CO('mat'),ctl:'calc',etats:[{p:{n:2}}],sujet:'le produit de deux matrices',
@@ -393,14 +393,14 @@ const STEPS=[
       {t:`J’ai pris (<i>a</i>, <i>b</i>) et (<i>c</i>, <i>d</i>) dans ℝ × ℝ*, et j’ai écrit ${Mn('(a,b)\\,T\\,(c,d)=(ad+c,\\,bd)','(<i>a</i>, <i>b</i>) T (<i>c</i>, <i>d</i>) = (<i>ad</i> + <i>c</i>, <i>bd</i>)')}, car ${Mn('\\bar d=d','le conjugué de <i>d</i> est <i>d</i>')} pour <i>d</i> réel.`,p:.25},
       {t:`J’ai écrit que ${NW('<i>ad</i> + <i>c</i>')} est réel, et que ${NW('<i>bd</i>')} est réel et non nul, car ${NW('<i>b</i> ≠ 0')} et ${NW('<i>d</i> ≠ 0')} : ℝ × ℝ* est stable.`,p:.25},
       {t:`J’ai écrit que ℝ × ℝ* est une partie de ℂ × ℂ*, et qu’elle contient le neutre (0, 1).`,p:.25},
-      {t:`J’ai écrit que le symétrique de (<i>a</i>, <i>b</i>) est ${Mn('\\left(-\\dfrac{a}{b},\\,\\dfrac1b\\right)','(−<i>a</i>/<i>b</i>, 1/<i>b</i>)')}, qu’il est dans ℝ × ℝ*, et j’ai conclu : c’est un sous-groupe.`,p:.25}],
+      {t:`J’ai écrit que le symétrique de (<i>a</i>, <i>b</i>) est ${Mn('\\left(-\\dfrac{a}{b},\\,\\dfrac1b\\right)','(−<i>a</i>/<i>b</i>, 1/<i>b</i>)')}, car ${Mn('\\bar b=b','le conjugué de <i>b</i> est <i>b</i>')}, qu’il est dans ℝ × ℝ*, et j’ai conclu : c’est un sous-groupe.`,p:.25}],
     note:`Pour b), le critère en une ligne est juste aussi : non vide, puis (<i>a</i>, <i>b</i>) composé avec le symétrique de (<i>c</i>, <i>d</i>) donne ${Mn('\\left(\\dfrac{a-c}{d},\\,\\dfrac bd\\right)','((<i>a</i> − <i>c</i>)/<i>d</i>, <i>b</i>/<i>d</i>)')}, avec ${NW('<i>b</i>/<i>d</i> ≠ 0')} : coche alors les lignes 3 et 4. Le sujet compte 0,5 point pour chaque question. Le partage ligne par ligne est le nôtre.`}},
 
 /* ===== 9. bilan ===== */
 {cle:'q1',beat:9,scene:'quiz',set:{rv:0},sujet:'une partie stable prise pour un sous-groupe',
   text:['Une copie : « ℕ est stable pour + et contient 0, donc ℕ est un sous-groupe de (ℤ, +). »',{t:'Son erreur ?',fort:true}],
   verifie:{...VF([
-    ['le symétrique de 1 n’est pas dans ℕ',true,'Oui : −1 n’est pas dans ℕ. Stable et avec un neutre, cela ne fait pas un sous-groupe.'],
+    ['des symétriques ne sont pas dans ℕ',true,'Oui : le symétrique de 1 est −1, et il n’est pas dans ℕ. Stable et avec un neutre, cela ne fait pas un sous-groupe.'],
     ['l’addition n’est pas associative dans ℕ',false,'Elle l’est : ℕ hérite de l’associativité de ℤ.','Neutre, stabilité, symétriques : lequel la copie n’a-t-elle pas vérifié ?'],
     ['le neutre de + n’est pas dans ℕ',false,'0 est dans ℕ, et la copie le dit.','Neutre, stabilité, symétriques : lequel la copie n’a-t-elle pas vérifié ?']]),
     reveal:[{p:{rv:1},d:1100}]}},
@@ -422,7 +422,7 @@ function e24(q){
     3:[`<b>3-a)</b> (0,25) Vérifier que : ${Mn('1*(1+2i)=2','1 * (1 + 2<i>i</i>) = 2')}`,'<b>b)</b> (0,25) En déduire que (ℂ, *) n’est pas un groupe.'],
     4:[`<b>4-</b> Soit <i>E</i> le sous-ensemble de ℂ défini par ${Mn(String.raw`E=\{x+yi\ /\ x\in\mathbb{R}\ \text{et}\ y\in\mathbb{R}^*\}`,'<i>E</i> = {<i>x</i> + <i>yi</i> / <i>x</i> ∈ ℝ et <i>y</i> ∈ ℝ*}')}`,'<b>a)</b> (0,25) Montrer que <i>E</i> est stable dans (ℂ, *)','<b>b)</b> (0,5) Montrer que (<i>E</i>, *) est un groupe non commutatif.'],
     5:[...E,'<b>1-</b> (0,5) Montrer que <i>F</i> est un sous-groupe de (<i>E</i>, *)'],
-    6:[`<b>2-</b> On considère l’application φ définie de ℝ vers ℂ par : ${Mn(String.raw`(\forall x\in\mathbb{R})\enspace;\ \varphi(x)=x+i`,'(∀<i>x</i> ∈ ℝ) ; φ(<i>x</i>) = <i>x</i> + <i>i</i>')}`,'<b>c)</b> (0,25) En déduire que (<i>G</i>, *) est un groupe commutatif.']};
+    6:[`<b>2-</b> On considère l’application φ définie de ℝ vers ℂ par : ${Mn(String.raw`(\forall x\in\mathbb{R})\enspace;\ \varphi(x)=x+i`,'(∀<i>x</i> ∈ ℝ) ; φ(<i>x</i>) = <i>x</i> + <i>i</i>')}`,'[…]','<b>c)</b> (0,25) En déduire que (<i>G</i>, *) est un groupe commutatif.']};
   return bloc(L[q]);
 }
 function e20(q){
@@ -431,7 +431,7 @@ function e20(q){
   const L={
     1:['On considère le sous-ensemble <i>E</i> de M<sub>2</sub>(ℝ) défini par :',MB(String.raw`E=\left\{${pm(1,'x',0,'y')}\ /\ x\in\mathbb{R}\ \text{et}\ y\in\mathbb{R}^*\right\}`,'<i>E</i> = {(1, <i>x</i> ; 0, <i>y</i>) / <i>x</i> ∈ ℝ et <i>y</i> ∈ ℝ*}'),'<b>1-a)</b> (0,5) Montrer que <i>E</i> est une partie stable de (M<sub>2</sub>(ℝ), ×)'],
     2:[...F,`<b>a)</b> (0,5) Montrer que l’application φ définie par : ${Mn(String.raw`(\forall x\in\mathbb{R}^*)\enspace;\ \varphi(x)=M(x)`,'(∀<i>x</i> ∈ ℝ*) ; φ(<i>x</i>) = M(<i>x</i>)')} est un homomorphisme de (ℝ*, ×) vers (<i>E</i>, ×).`],
-    3:[...F,'<b>b)</b> (1) En déduire que (<i>F</i>, ×) est un groupe commutatif dont on précisera l’élément neutre.']};
+    3:[...F,'[…]','<b>b)</b> (1) En déduire que (<i>F</i>, ×) est un groupe commutatif dont on précisera l’élément neutre.']};
   return bloc(L[q]);
 }
 function e24n(){
@@ -492,12 +492,12 @@ const CALC={
   'image-symetrique':{nom:'1′',ex:'2/3',val:[T.qv(SYM1)],p:{pt:'-2,-0.5,1',lg:'1 * 5/2 = 4',lh:'(−2) × (−1/2) = 1',l2:1},bon:`Pour ×, le symétrique de −2 est −1/2. On passe par φ : ${NW('φ(−1/2) = −1/2 + 3')} = <b>5/2</b>. Et le neutre : ${NW('φ(1) = 4')}, déjà trouvé.`,
     pieges:[[1,'1 est son propre inverse pour ×. Mais ici, la loi est *.'],[-1/2,'−1/2 est le symétrique de −2 dans ℝ*. Il reste à prendre son image par φ.'],[4,'4 est le neutre de *. On cherche ce qui défait 1.'],[-1,'−1 est l’opposé, le symétrique pour +. Ici, la loi est *.']],
     sinon:`Trouve d’abord le symétrique de −2 pour ×. Puis ajoute 3 : c’est φ.`},
-  'bac-commut':{nom:`2${I} * 1`,ex:'5',val:[32],p:{n:3,rv:1},bon:`${NW(`2${I} * 1 = 0 × 0 + ${sup(2,5)} × 1`)} = <b>32</b>, et ${NW(`1 * 2${I} = 2`)}. La loi n’est pas commutative.`,
+  'bac-commut':{nom:`2${I} * 1`,ex:'5',val:[32],p:{n:3,rv:1},bon:`Partie réelle : ${NW(`0 × 0 + ${sup(2,5)} × 1`)} = 32. Partie imaginaire : ${NW('2 × 0')} = 0. Donc ${NW(`2${I} * 1`)} = <b>32</b>, et ${NW(`1 * 2${I} = 2`)}. La loi n’est pas commutative.`,
     pieges:[[2,`2, c’est ${NW(`1 * 2${I}`)}. Ici, le premier nombre est 2${I} : ${NW(`${Y} = 2`)} et ${NW(`${X}′ = 1`)}.`],[10,`Tu as calculé 5 × 2. ${sup(Y,5)} veut dire ${NW('2 × 2 × 2 × 2 × 2')}.`]],
     sinon:`Premier nombre : ${NW(`${X} = 0`)}, ${NW(`${Y} = 2`)}. Second : ${NW(`${X}′ = 1`)}, ${NW(`${Y}′ = 0`)}. Remplace dans ${NW(`${X}${Y}′ + ${sup(Y,5)}${X}′`)}.`},
-  matrices:{nom:'la case',ex:'7',val:[5],p:{n:2},bon:`Première ligne (1 ; 2), seconde colonne (3 ; 1) : ${NW('1 × 3 + 2 × 1')} = <b>5</b>.`,
-    pieges:[[6,'Tu as multiplié les deux cases du haut à droite. On prend la ligne et la colonne entières.'],[3,`Il manque un terme : ${NW('1 × 3')}, puis ${NW('2 × 1')}.`],[2,`Il manque un terme : ${NW('1 × 3')}, puis ${NW('2 × 1')}.`]],
-    sinon:'Première ligne : 1 et 2. Seconde colonne : 3 et 1. Multiplie deux à deux, puis ajoute.'},
+  matrices:{nom:'la case',ex:'7',val:[11],p:{n:2},bon:`Première ligne (1 ; 2), seconde colonne (3 ; 4) : ${NW('1 × 3 + 2 × 4')} = <b>11</b>.`,
+    pieges:[[5,'Tu as ajouté les deux cases du haut à droite. Ici, on multiplie : une ligne avec une colonne.'],[6,'Tu as multiplié les deux cases du haut à droite. On prend la ligne et la colonne entières.'],[3,`Il manque un terme : ${NW('1 × 3')}, puis ${NW('2 × 4')}.`],[8,`Il manque un terme : ${NW('1 × 3')}, puis ${NW('2 × 4')}.`]],
+    sinon:'Première ligne : 1 et 2. Seconde colonne : 3 et 4. Multiplie deux à deux, puis ajoute.'},
   'seul-neutre':{cases:1,ex:'2',val:[1,0,0,1],p:{n:4},bon:`${NW('φ(1) = M(1)')} : c’est <b>la matrice <i>I</i></b>. Le neutre de départ est 1, celui de ×.`,
     pieges:[[[1,-1,0,0],'C’est M(0). Mais 0 n’est pas dans ℝ*, et le neutre de × est 1.'],[[0,0,0,0],'La matrice nulle est le neutre de +. Ici, la loi est ×.'],[[1,1,1,1],`Prends l’image du neutre : remplace ${X} par 1 dans ${NW(`M(${X})`)}.`]],
     sinon:`Le neutre est φ(1). Remplace ${X} par 1 dans les quatre cases de ${NW(`M(${X})`)}.`}
@@ -524,7 +524,7 @@ const CTL={
   // remplir trois cases : un mauvais choix s'éteint jusqu'à la bonne réponse
   cases:{html:()=>`<div class="ctl sg-cases">${T.GESTES.map(k=>`<button type="button" class="ctl-btn alt" data-c="${k}" aria-label="Le geste ${k}">${k}</button>`).join('')}</div><p class="ctl-note" id="rfb" aria-live="polite"></p>`,
     init(){const sc=scenes.tables,L=[...root.querySelectorAll('[data-c]')],fb=$('#rfb');
-      const pose=()=>{const n=ST.cases,c=CASES[n];Object.assign(sc.p,{vide:vide(n),sel:c?c[0]:'',lg:c?c[2]:'chaque case est un geste',lo:1});sc.render();L.forEach(b=>{b.disabled=!c;});};
+      const pose=()=>{const n=ST.cases,c=CASES[n],lg=c?c[2]:'chaque case est un geste';Object.assign(sc.p,{vide:vide(n),sel:c?c[0]:'',lg,lo:1});sc.render();L.forEach(b=>{b.disabled=!c;});};
       const dit=n=>{const c=CASES[n-1];return c?`${c[2]} = <b>${c[1]}</b> : ${c[3]}.`:'';};
       pose();fb.innerHTML=ty(ST.cases?dit(ST.cases):'Première case : P, puis T. Suis la face et le bout.');
       L.forEach(b=>b.addEventListener('click',()=>{const c=CASES[ST.cases];if(!c)return;

@@ -79,7 +79,7 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 3 | `sav-test` | Q | « x − y = y − x pour tous x et y » : que faut-il pour prouver que c'est faux ? | un seul couple où l'égalité est fausse | plusieurs couples ; un calcul avec des lettres |
 | 4 | `sav-rappel` | | ∀ et ∃ ; 2ⁿ ÷ 2ᵐ = 2ⁿ⁻ᵐ ; bijection | | |
 | | **2. Composer** | | | | |
-| 5 | `composer` | Q | Sur le côté, puis à plat : quel geste seul ? | de la tête aux pieds | sur le côté ; à plat |
+| 5 | `composer` | Q | Sur le côté, puis à plat : quel geste seul ? | T | C ; P |
 | 6 | `remplir` | M | Trois cases : P puis T, T puis C, T puis T | C ; P ; N | |
 | 7 | `enigme` | Q | Un enchaînement aussi long qu'on veut est égal à… | N, P, C ou T | N, toujours ; un geste nouveau, parfois |
 | 8 | `interne` | Q | Pour quel ensemble l'addition est-elle interne ? | les entiers pairs | impairs (C1) ; premiers (C1) |
@@ -92,7 +92,7 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 14 | `symetrique` | S | y tel que 5 * y = 4 | 7/2 | 1/5 (C4) ; 4 (C5) ; −5 |
 | | **4. Le groupe** | | | | |
 | 15 | `groupe` | Q | (ℝ, ×) n'est pas un groupe : pourquoi ? | 0 n'a pas de symétrique | −1 n'a pas de symétrique (C5) ; pas de neutre (C5) |
-| 16 | `simplifier` | Q | a′ * (a * x) = a′ * (a * y) : la ligne suivante ? | (a′ * a) * x = (a′ * a) * y | a et a′ échangés (C6) ; ordre changé (C6) |
+| 16 | `simplifier` | Q | a′ * (a * x) = a′ * (a * y) : le membre de gauche, à la ligne suivante ? | (a′ * a) * x | (a * a′) * x (C6) ; (a′ * x) * a (C6) |
 | 17 | `symetrique-produit` | Q | Le symétrique de a * b ? | b′ * a′ | a′ * b′ (C6) ; b * a |
 | | **5. Un groupe dans un groupe** | | | | |
 | 18 | `sous-groupe` | Q | {1, 2, 4, 8, …} dans (ℝ*₊, ×) : que manque-t-il ? | des symétriques | un neutre ; la stabilité (C1) |
@@ -115,20 +115,20 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 33 | `bac-commut` | S | 2i * 1 | 32 | 2 (C6) ; 10 |
 | 34 | `bac-assoc` | Q | La partie réelle du second membre | x(y′y″) + y⁵(x′y″ + y′⁵x″) | (yy′)⁵ à la place de y⁵ ; y′ à la place de y′⁵ |
 | 35 | `bac-pas-groupe` | Q | Si (ℂ, *) était un groupe, on aurait… | 2i = 1 + 2i, en simplifiant par 1 | 2 = 32 (C6) ; 2 = 2i (C4) |
-| 36 | `bac-neutre` | Q | Le neutre dans E | i | 1 (C4) ; 1 + i |
+| 36 | `bac-neutre` | Q | Le neutre dans E | i | 1 (C4) ; −i |
 | 37 | `bac-symetrique` | Q | y′ = 1/y ; x′ ? | −x/y⁶ | −x/y⁵ ; −x/y⁴ |
 | 38 | `bac-autre-cote` | Q | On a z * z′ = i. Que reste-t-il à écrire ? | z′ * z = i, par le calcul | … car * est commutative (C6) ; … car * est associative (C6) |
 | 39 | `bac-contre-exemple` | Q | Quel couple montre que E n'est pas commutatif ? | 1 + i et 2i | 1 et 2i (C1) ; i et 2i |
 | 40 | `bac-sous-groupe` | Q | yi * (i/t) = (y/t)i : que faut-il encore ? | y/t ≠ 0 | y/t > 0 ; y/t ≠ 1 |
 | 41 | `bac-transport` | Q | Quels deux faits avant « donc (G, *) est un groupe commutatif » ? | φ homomorphisme, et φ(ℝ) = G | φ homomorphisme, et φ(ℝ) ⊂ G (C7) ; G stable, et i ∈ G (C1) |
 | | **8. À toi** (2020 normale, ex. 2) | | | | |
-| 42 | `matrices` | S | Un produit de deux matrices : la case en haut à droite | 5 | 6 ; 3 |
+| 42 | `matrices` | S | Un produit de deux matrices : la case en haut à droite | 11 | 5 (addition) ; 6 ; 3 |
 | 43 | `seul-stable` | Q | La forme est bonne. Que faut-il encore ? | yy′ ≠ 0 | x′ + xy′ ≠ 0 ; yy′ ≠ 1 |
 | 44 | `seul-phi` | Q | M(x) × M(y), en haut à droite | (y − 1) + (x − 1)y | (x − 1)(y − 1) ; (y − 1) + (x − 1) |
 | 45 | `seul-neutre` | S | Les quatre cases du neutre de F | 1, 0, 0, 1 | M(0) (C4) ; quatre fois 1 |
 | 46 | `bac-redige` | R | 2024 normale, ex. 4, 5-a) et 5-b), 1 point | | |
 | | **9. Bilan** | | | | |
-| 47 | `q1` | Q | Une copie : « ℕ est stable pour + et contient 0, donc ℕ est un sous-groupe de (ℤ, +). » | le symétrique de 1 n'est pas dans ℕ | + n'y est pas associative ; le neutre n'y est pas |
+| 47 | `q1` | Q | Une copie : « ℕ est stable pour + et contient 0, donc ℕ est un sous-groupe de (ℤ, +). » | des symétriques ne sont pas dans ℕ | + n'y est pas associative ; le neutre n'y est pas |
 | 48 | `fin` | | | | |
 
 **Saisies** : 12, 14, 23, 29, 33, 42, 45. Une erreur connue est nommée, une autre renvoie au premier geste ; « Voir le calcul » reste offert.
