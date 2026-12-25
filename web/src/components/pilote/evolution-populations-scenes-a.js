@@ -52,7 +52,7 @@ export function scenesA(ctx, O) {
           if (c.eff) val.push(fx(gg, c.x1, Y1 - 36, c.eff, "ep-n s-a", "end"));
           const S = [...c.L.map(pts), ...(c.P || [])], tr = S.map((_, i) => E("polyline", { points: "", class: `${i || c.la ? "k-ink" : "k-a"} nofill`, "stroke-width": i ? 4 : 6, "stroke-linejoin": "round", "stroke-linecap": "round" }, gg));
           if (c.dep != null) { E("circle", { cx: X(0), cy: Y(c.dep), r: 10, class: "s-ink" }, gg); if (!c.la && !c.tete) fx(gg, X(0) + 20, Y(c.dep) + (c.sous || -22), fr(c.dep), "ep-n s-ink"); }
-          if (c.fin != null) val.push(fx(gg, X(c.G), Y(c.fin) - 22, `≈ ${fr(c.fin, 2)}`, "ep-n s-a", "end"));
+          if (c.fin != null) val.push(fx(gg, X(c.G), Y(c.fin) - 22, `≈ ${fr(c.fin + 1e-9, 2)}`, "ep-n s-a", "end"));
           return { c, X, Y, S, tr, val };
         });
       }
