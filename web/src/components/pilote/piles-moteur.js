@@ -610,6 +610,7 @@ export function monterPilote(root) {
           [USURE.hLame, "Tu as fait le calcul sur la lame de zinc. Les ions Cu²⁺ sont épuisés bien avant elle."],
           [USURE.h / 2, "Tu as compté un électron par ion. Cu²⁺ en capte 2 : Q_max = 2·n(Cu²⁺)·F."],
           [USURE.dt, "C’est la durée en secondes. On la demande en heures : divise par 3 600."],
+          [USURE.Q, "C’est la charge maximale, en coulombs. Divise-la par I, puis passe en heures."],
           [USURE.dt / 60, "C’est la durée en minutes. On la demande en heures : divise encore par 60."],
           [USURE.h / 1000, "Tu as laissé I en milliampères."],
         ],
