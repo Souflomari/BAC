@@ -65,6 +65,7 @@ export const MATIERES: Record<string, Matiere> = {
   "particule-chargee": "physique",
   "oscillateur-elastique": "physique",
   "energie-ressort": "physique",
+  rotation: "physique",
   "ondes-progressives": "physique",
   "ondes-periodiques": "physique",
   modulation: "physique",
@@ -181,6 +182,9 @@ const SRC_OSC = "docs/refonte/specs/oscillateur-elastique.md §5";
 // L’énergie de l’oscillateur : 1.4.5.x en SM et PC, 1.4.4.x en SVT.
 const ENR = (...n: number[]) => n.flatMap((k) => [`pc-sm 1.4.5.${k}`, `pc-pc 1.4.5.${k}`, `pc-svt 1.4.4.${k}`]);
 const SRC_ENR = "docs/refonte/specs/energie-ressort.md §5";
+// La rotation autour d’un axe fixe : 1.4.3.x en SM et PC, rien en SVT.
+const ROT = (...n: number[]) => n.flatMap((k) => [`pc-sm 1.4.3.${k}`, `pc-pc 1.4.3.${k}`]);
+const SRC_ROT = "docs/refonte/specs/rotation.md §5";
 const SRC_HS = "docs/refonte/specs/codominance-letal-sexe.md §7 et §11";
 
 export const CONCEPTIONS: Conception[] = [
@@ -252,7 +256,7 @@ export const CONCEPTIONS: Conception[] = [
 
   // ajoutées avec le catalogue de la leçon (2026-11-24)
   { id: "rad.restants-desintegres", lecon: "radioactivite", libelle: "les noyaux qui restent confondus avec ceux qui se sont désintégrés", capacites: ["pc-pc 1.2.1.10", "pc-sm 1.2.1.10", "pc-svt 1.2.1.10"], etapes: ["demivie"], exercices: [["radioactivite", "fraction-demivies", "restants pris pour désintégrés"], ["radioactivite", "instant-seuil", "restants pris pour désintégrés"]], source: "radioactivite.js fraction-demivies, instant-seuil, desintegres-entre-dates, bac-complet ; leçon, étapes v-demivie, v-tau, bac-litteral, q1" },
-  { id: "rad.part-du-depart", lecon: "radioactivite", libelle: "à chaque instant il part une part de ce qui reste, pas une part du départ", capacites: ["pc-pc 1.2.1.10", "pc-sm 1.2.1.10", "pc-svt 1.2.1.10"], etapes: ["compte", "deltaN"], source: "leçon, étapes v-des (fb « C’est le piège ») et deltaN" },
+  { id: "rad.part-du-depart", lecon: "radioactivite", libelle: "à chaque instant il part une part de ce qui reste, pas une part du départ", capacites: ["pc-pc 1.2.1.10", "pc-sm 1.2.1.10", "pc-svt 1.2.1.10"], etapes: ["v-part", "deltaN"], source: "leçon, étapes v-part et deltaN" },
   { id: "rad.conditions-exterieures", lecon: "radioactivite", libelle: "la désintégration est spontanée : ni la température ni la chimie ne changent son rythme", capacites: ["pc-pc 1.2.1.5", "pc-sm 1.2.1.5", "pc-svt 1.2.1.5"], etapes: ["spontanee"], exercices: [["radioactivite", "noyau-composition", "radioactivité provoquée ou prévisible"]], source: "radioactivite.js noyau-composition ; leçon, étape spontanee" },
 
   // ── noyaux (leçon en correction : exercices seulement) ──
@@ -1630,6 +1634,29 @@ export const CONCEPTIONS: Conception[] = [
   { id: "er.em-frottement", lecon: "energie-ressort", libelle: "l’énergie mécanique supposée conservée malgré le frottement", capacites: ENR(5), etapes: ["frottement-pari", "pc15-a", "pc15-c"], exercices: [["energie-ressort", "er-amorti", "le frottement oublié"]], source: SRC_ENR },
   { id: "er.frottement-rend", lecon: "energie-ressort", libelle: "le frottement supposé donner de l’énergie au système", capacites: ENR(5), etapes: ["frottement-pari", "pc15-c"], exercices: [["energie-ressort", "er-amorti", "le frottement rend de l’énergie"]], source: SRC_ENR },
   { id: "er.epp", lecon: "energie-ressort", libelle: "l’énergie de pesanteur oubliée quand la référence n’est pas au niveau de G, ou comptée depuis le haut du solide", capacites: ENR(4), etapes: ["sm23-a", "sm23-b"], exercices: [], source: SRC_ENR },
+  { id: "rot.bras", lecon: "rotation", libelle: "l’effet d’une force jugé sur son intensité seule, sans sa distance à l’axe", capacites: ROT(4), etapes: ["ou-pousser", "sav-moment", "rfd"], exercices: [["rotation", "rot-moments", "force prise pour un moment"]], source: SRC_ROT },
+  { id: "rot.moment-quotient", lecon: "rotation", libelle: "le moment calculé comme force ÷ distance", capacites: ROT(4), etapes: ["sav-moment"], exercices: [], source: SRC_ROT },
+  { id: "rot.force-axe", lecon: "rotation", libelle: "un moment prêté à une force dont la droite passe par l’axe", capacites: ROT(4), etapes: ["axe-pari"], exercices: [["rotation", "rot-moments", "moment d’une force qui passe par l’axe"]], source: SRC_ROT },
+  { id: "rot.masse", lecon: "rotation", libelle: "la masse seule supposée résister, où qu’elle soit placée", capacites: ROT(4, 5), etapes: ["inertie-pari", "rfd", "pc24-geste", "retour"], exercices: [["rotation", "rot-moments", "seule la masse compte"]], source: SRC_ROT },
+  { id: "rot.carre-distance", lecon: "rotation", libelle: "la distance à l’axe comptée sans carré dans le moment d’inertie", capacites: ROT(4, 5), etapes: ["inertie-pari"], exercices: [["rotation", "rot-moments", "carré de la distance oublié"]], source: SRC_ROT },
+  { id: "rot.additivite", lecon: "rotation", libelle: "une partie de l’ensemble oubliée dans la somme des moments d’inertie", capacites: ROT(4, 5), etapes: [], exercices: [["rotation", "rot-moments", "masselotte ou disque oublié"]], source: SRC_ROT },
+  { id: "rot.unite-j", lecon: "rotation", libelle: "l’unité du moment d’inertie prise pour celle d’une masse ou d’une énergie", capacites: ROT(5), etapes: [], exercices: [["rotation", "rot-moments", "unité de J_Δ"]], source: SRC_ROT },
+  { id: "rot.omega-v", lecon: "rotation", libelle: "la vitesse angulaire et la vitesse d’un point confondues", capacites: ROT(1, 3), etapes: ["deux-points"], exercices: [["rotation", "rot-acceleration", "vitesse angulaire prise pour la vitesse"], ["rotation", "rot-acceleration", "même valeur en tout point"]], source: SRC_ROT },
+  { id: "rot.derivees", lecon: "rotation", libelle: "θ, θ̇ et θ̈ prises l’une pour l’autre", capacites: ROT(1, 2, 6), etapes: ["mruv", "pc24-a", "sm22-c"], exercices: [["rotation", "rot-cinematique", "θ, θ̇ et θ̈ confondues"], ["rotation", "rot-air", "régime permanent mal posé"]], source: SRC_ROT },
+  { id: "rot.depart-oublie", lecon: "rotation", libelle: "la vitesse angulaire de départ oubliée", capacites: ROT(2, 6), etapes: ["theta-pp", "sm24-a"], exercices: [["rotation", "rot-cinematique", "vitesse de départ oubliée"], ["rotation", "rot-charge", "départ non nul oublié"]], source: SRC_ROT },
+  { id: "rot.pente-inversee", lecon: "rotation", libelle: "la relation θ̈ = ΣM/J_Δ, ou la pente de θ̇(t), écrite à l’envers", capacites: ROT(2, 4), etapes: ["theta-pp", "rappel"], exercices: [["rotation", "rot-frein", "pente inversée"], ["rotation", "rot-moments", "relation inversée"], ["rotation", "rot-charge", "pente inversée"]], source: SRC_ROT },
+  { id: "rot.composantes", lecon: "rotation", libelle: "les expressions de v, a_T et a_N mélangées : carré oublié, rayon mal placé, l’une pour l’autre", capacites: ROT(3), etapes: ["acceleration", "a-calc", "sm24-b"], exercices: [["rotation", "rot-acceleration", "carré oublié"], ["rotation", "rot-acceleration", "a_T et a_N échangées"], ["rotation", "rot-acceleration", "carré sur le rayon"]], source: SRC_ROT },
+  { id: "rot.uniforme-sans-a", lecon: "rotation", libelle: "une rotation à vitesse constante supposée sans accélération", capacites: ROT(3), etapes: ["a-calc"], exercices: [], source: SRC_ROT },
+  { id: "rot.a-theta", lecon: "rotation", libelle: "l’accélération de la charge et l’accélération angulaire confondues, ou reliées à l’envers", capacites: ROT(3, 7), etapes: ["lien", "pc11-a", "pc11-b"], exercices: [["rotation", "rot-charge", "a et θ̈ confondues"], ["rotation", "rot-treuil", "a et θ̈ confondues"], ["rotation", "rot-acceleration", "rayon oublié"]], source: SRC_ROT },
+  { id: "rot.signe-moment", lecon: "rotation", libelle: "le signe d’un moment ou d’une force perdu en route", capacites: ROT(4, 7), etapes: ["rfd-calc", "acc", "pc24-b", "sm22-b"], exercices: [["rotation", "rot-charge", "signe en regroupant"], ["rotation", "rot-moments", "signe d’un moment"], ["rotation", "rot-frein", "signe d’un moment"], ["rotation", "rot-treuil", "signe dans la loi de la charge"], ["rotation", "rot-air", "signe en regroupant"]], source: SRC_ROT },
+  { id: "rot.resistant-oublie", lecon: "rotation", libelle: "le moment ou la force qui freine oublié", capacites: ROT(4, 7), etapes: ["rfd-calc", "rappel", "pc24-b"], exercices: [["rotation", "rot-moments", "frottement oublié"], ["rotation", "rot-frein", "frottement oublié"]], source: SRC_ROT },
+  { id: "rot.moment-entretient", lecon: "rotation", libelle: "un moment supposé nécessaire pour continuer à tourner", capacites: ROT(4, 6), etapes: ["sans-moment"], exercices: [], source: SRC_ROT },
+  { id: "rot.demi", lecon: "rotation", libelle: "le facteur ½ de l’équation horaire oublié ou mal compté", capacites: ROT(2, 6), etapes: ["mruv", "tours", "pc24-a", "sm22-a", "pc11-b"], exercices: [["rotation", "rot-cinematique", "½ mal compté"], ["rotation", "rot-frein", "½ mal compté"], ["rotation", "rot-treuil", "½ mal compté"], ["rotation", "rot-charge", "½ mal compté"]], source: SRC_ROT },
+  { id: "rot.tours-radians", lecon: "rotation", libelle: "un angle en radians donné pour un nombre de tours", capacites: ROT(6), etapes: ["tours", "sm22-a"], exercices: [["rotation", "rot-cinematique", "radians comptés comme des tours"], ["rotation", "rot-frein", "radians comptés comme des tours"]], source: SRC_ROT },
+  { id: "rot.tension-poids", lecon: "rotation", libelle: "la tension du fil prise égale au poids de la charge", capacites: ROT(7), etapes: ["tension-pari", "deux-lois", "sm24-c", "pc24-geste"], exercices: [["rotation", "rot-charge", "tension prise égale au poids"], ["rotation", "rot-treuil", "tension prise égale au poids"], ["rotation", "rot-air", "tension prise égale au poids"]], source: SRC_ROT },
+  { id: "rot.tension-grande", lecon: "rotation", libelle: "la tension supposée plus grande que le poids quand la charge descend de plus en plus vite", capacites: ROT(7), etapes: ["tension-pari", "sm24-c"], exercices: [["rotation", "rot-air", "tension supposée plus grande que le poids"], ["rotation", "rot-charge", "signe dans la loi de la charge"]], source: SRC_ROT },
+  { id: "rot.charge-oubliee", lecon: "rotation", libelle: "l’inertie de la charge oubliée : seul le cylindre serait à mettre en mouvement", capacites: ROT(7), etapes: ["sm22-b"], exercices: [["rotation", "rot-charge", "inertie de la charge oubliée"], ["rotation", "rot-air", "inertie de la charge oubliée"], ["rotation", "rot-treuil", "inertie de la charge oubliée"]], source: SRC_ROT },
+  { id: "rot.poulie-sans-inertie", lecon: "rotation", libelle: "la poulie prise pour un simple renvoi, sans inertie", capacites: ROT(7), etapes: ["retour"], exercices: [["rotation", "rot-air", "inertie du cylindre oubliée"], ["rotation", "rot-charge", "inertie du cylindre oubliée"], ["rotation", "rot-treuil", "inertie du cylindre oubliée"]], source: SRC_ROT },
 ];
 
 const P = "proposition à relire" as const;
@@ -1739,8 +1766,8 @@ export const ARETES: Arete[] = [
   {
     amont: { conception: "suites.arith-geo-confondues" }, aval: "rad.part-du-depart", statut: P,
     raison: "La décroissance radioactive est géométrique : à chaque pas on multiplie ce qui reste par le même facteur ; retirer une quantité fixe, c’est la traiter comme arithmétique.",
-    exemple: "100 dés, un sixième part à chaque tic : 100, 83, 69, … (× 5/6), et non 100, 83, 66, … (− 17).",
-    source: "leçon radioactivite, étapes v-des, deltaN ; radioactivite.js instant-seuil, datation-c14 (« décroissance prise pour linéaire ») ; leçon suites, étape savoir",
+    exemple: "1000 atomes, un dixième part chaque minute : 1000, 900, 810, … (× 0,9), et non 1000, 900, 800, … (− 100).",
+    source: "leçon radioactivite, étapes v-part, deltaN ; radioactivite.js instant-seuil, datation-c14 (« décroissance prise pour linéaire ») ; leçon suites, étape savoir",
   },
   {
     amont: { conception: "gen.allele-code" }, aval: "meiose.brassage-mutation", statut: P,

@@ -1,7 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 /**
- * Scènes de « décroissance radioactive » (V3), troisième partie : l'horloge du
+ * Scènes de « décroissance radioactive » (V4) : l'horloge du
  * carbone 14, le choix du radioélément, la figure du sujet 2022 (iode 131),
  * les trois pièges des copies et ce que l'élève a compris.
  */
@@ -50,7 +50,7 @@ scene("horloge", {
     this.lnV.setAttribute("x1", xr); this.lnV.setAttribute("x2", xr); this.lnV.setAttribute("y1", yr); this.lnV.setAttribute("y2", Y(0));
     this.lnD.setAttribute("cx", xr); this.lnD.setAttribute("cy", yr);
     setFx(this.lnR, `*a* / *a*_{0} = ${Math.round(r)} %`); this.lnR.setAttribute("y", yr - 12);
-    setFx(this.lnA, `*t* ≈ ${ent(sig3(tr))} ans`); this.lnA.setAttribute("x", clamp(xr, 190, 820).toFixed(1));
+    setFx(this.lnA, `*t* ≈ ${ent(Math.round(tr / 10) * 10)} ans`); this.lnA.setAttribute("x", clamp(xr, 190, 820).toFixed(1));
     show(this.lnG, Math.max(p.line, p.age) * (1 - p.irh)); show(this.lnA, p.age * (1 - p.irh));
     const io = clamp(p.irh * 2 - 1, 0, 1);
     this.band.setAttribute("x", X(0)); this.band.setAttribute("width", Math.max(0, X(LIM14) - X(0)).toFixed(1)); show(this.band, 0.7 * io);
@@ -70,8 +70,8 @@ const RADIO = [
 ];
 const OBJETS = [
   { t: "un foyer de 10 000 ans", a: 1e4, y: 586 },
-  { t: `Jebel Irhoud : ${ent(IRHOUD)} ans`, a: IRHOUD, y: 612 },
-  { t: "une roche de 2 milliards d’années", a: 2e9, y: 638 },   // sa propre rangée : au téléphone, elle sortait à droite ou touchait le foyer
+  { t: `Jebel Irhoud : ${ent(IRHOUD)} ans`, a: IRHOUD, y: 620 },
+  { t: "une roche de 2 milliards d’années", a: 2e9, y: 654 },   // sa propre rangée : au téléphone, elle sortait à droite ou touchait le foyer
   { t: "un vin de 10 ans", a: 10, y: 586, vin: true },
 ];
 scene("choix", {
@@ -171,7 +171,7 @@ scene("end", {
     const I = [
       ["Un noyau se désintègre au hasard, sans mémoire.", "Il ne vieillit pas."],
       ["Beaucoup de noyaux suivent une loi exacte.", "La moitié de ce qui reste part à chaque demi-vie."],
-      ["Chaque sorte de noyau a sa demi-vie.", "Une minute pour le thoron, des milliards d’années pour l’uranium."],
+      ["Chaque sorte de noyau a sa demi-vie.", "8 jours pour l’iode 131, 5 730 ans pour le carbone 14."],
       ["L’activité restante donne un âge.", "À condition de choisir la bonne horloge."],
     ];
     this.items = I.map((l, i) => {
@@ -187,7 +187,7 @@ scene("end", {
 /* ---------- le diagramme (N, Z) ----------
    N en abscisse, Z en ordonnée (la convention des cours marocains). La vallée passe par des
    noyaux stables réels ; le point est l'étain 132 (Z = 50, N = 82), très à droite de l'étain
-   stable (N ≈ 69). La flèche β⁻ (N − 1, Z + 1) est grossie dix fois pour se voir. */
+   stable (N ≈ 69). La flèche β⁻ (N − 1, Z + 1) est grossie cinq fois pour se voir. */
 scene("nz", {
   p: { pt: 1, fl: 0, dom: 0 },
   build(g) {
@@ -196,7 +196,7 @@ scene("nz", {
     E("line", { x1: L, y1: B, x2: R, y2: B, class: "k-ink", "stroke-width": 2 }, g);
     E("line", { x1: L, y1: T, x2: L, y2: B, class: "k-ink", "stroke-width": 2 }, g);
     E("line", { x1: X(0), y1: Y(0), x2: X(100), y2: Y(100), class: "k-dim", "stroke-width": 1.5, "stroke-dasharray": "7 7" }, g);
-    const val = [[2, 2], [10, 10], [20, 20], [35, 30], [51, 40], [69, 50], [84, 60], [103, 70], [126, 82]];
+    const val = [[2, 2], [10, 10], [20, 20], [36, 30], [51, 40], [69, 50], [84, 60], [103, 70], [126, 82]];
     const d = val.map(([n, z], i) => `${i ? "L" : "M"}${X(n).toFixed(1)} ${Y(z).toFixed(1)}`).join(" ");
     E("path", { d, class: "k-ink nofill", "stroke-width": 22, "stroke-opacity": 0.14, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
     E("path", { d, class: "k-ink nofill", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
@@ -208,13 +208,13 @@ scene("nz", {
     E("circle", { cx: X(82), cy: Y(50), r: 9, class: "s-a" }, this.pt);
     fx(this.pt, X(82) + 18, Y(50) + 26, "trop de neutrons", "t-lab s-a");
     this.fl = E("g", {}, g);
-    const x2 = X(82 - 10), y2 = Y(50 + 10);
+    const x2 = X(82 - 5), y2 = Y(50 + 5); // grossie cinq fois : sa pointe touche la vallée
     E("line", { x1: X(82), y1: Y(50), x2, y2, class: "k-a", "stroke-width": 3 }, this.fl);
     E("path", { d: `M${x2} ${y2} l14 2 l-10 10 z`, class: "s-a" }, this.fl);
-    fx(this.fl, X(82) + 18, Y(50) + 56, "β^{−} : *N* − 1, *Z* + 1", "t-lab s-a");
+    fx(this.fl, X(82) + 18, Y(50) + 56, "β^{−} : *N* − 1, *Z* + 1 (flèche agrandie)", "t-lab s-a");
     this.dom = E("g", {}, g);
     fx(this.dom, X(6), Y(66), "trop de protons : β^{+}", "t-lab s-ink");
-    fx(this.dom, X(140), Y(96) - 34, "noyaux lourds (*Z* > 82) : α", "t-lab s-ink", "middle");
+    fx(this.dom, X(140), Y(96) - 34, "*Z* > 82 : α", "t-lab s-ink", "middle");
   },
   render() { show(this.pt, this.p.pt); show(this.fl, this.p.fl); show(this.dom, this.p.dom); },
 });

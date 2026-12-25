@@ -46,7 +46,7 @@ const PORTE = args.includes("--porte");
 const SOMBRE = args.includes("--sombre");
 const TEXTE = opt("--texte", null);
 const [LARGEUR, HAUTEUR] = opt("--ecran", "1280x800").split("x").map(Number);
-const PILOTES = ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "heredite-sexe", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "complexes-3", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives", "ondes-periodiques", "reciproque", "genetique-populations", "modulation", "rlc-force", "ln-fonction", "lumiere", "mitose-adn", "complexes-4", "muscle", "genie-genetique", "primitives", "respiration-fermentation", "integration-parties", "biometrie", "cycles", "mouvement-plan", "particule-chargee", "dechets", "eaux", "plans-spheres", "climat", "denombrement", "oscillateur-elastique", "conditionnelles", "energie-ressort", "produit-vectoriel", "variable-aleatoire"].filter((p, i) => (!SEUL || SEUL.split(",").includes(p)) && (!LOT || i % LOT[1] === LOT[0] - 1));
+const PILOTES = ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "heredite-sexe", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "complexes-3", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives", "ondes-periodiques", "reciproque", "genetique-populations", "modulation", "rlc-force", "ln-fonction", "lumiere", "mitose-adn", "complexes-4", "muscle", "genie-genetique", "primitives", "respiration-fermentation", "integration-parties", "biometrie", "cycles", "mouvement-plan", "particule-chargee", "dechets", "eaux", "plans-spheres", "climat", "denombrement", "oscillateur-elastique", "conditionnelles", "energie-ressort", "produit-vectoriel", "variable-aleatoire", "rotation"].filter((p, i) => (!SEUL || SEUL.split(",").includes(p)) && (!LOT || i % LOT[1] === LOT[0] - 1));
 
 if (!BASE) {
   const PORT = Number(opt("--port", "3947"));
@@ -182,6 +182,7 @@ for (const nom of PILOTES) {
   // sous 640 px : la taille réelle (écran) du plus petit texte utile de la scène, mesurée quand l'étape est
   // posée. Pour information seulement : le noyau remonte les textes à 11 px, sauf ceux qui se toucheraient.
   const petits = [];
+  let jumelles = 0;
   const mesurerTextes = async () => {
     await finAnimation();
     await page.waitForTimeout(220);
@@ -291,6 +292,20 @@ for (const nom of PILOTES) {
       defauts.push(`${nom} étape ${e.i} : « Suivant » bloqué sans geste possible (${e.lab.trim()})`);
       break;
     }
+    // deux erreurs ouvrent une question jumelle (mêmes idées, autres nombres) : on s'y trompe aussi, et la leçon continue
+    if (e.lab.startsWith("Réessayer")) {
+      if (!(await page.$("#body .opt[data-jj]:not([disabled])"))) await page.click("#next");
+      const faux = await page.evaluate(() => {
+        const L = document.querySelector("[data-pilote]").__lecon;
+        const i = Number(document.querySelector("#count").textContent.match(/étape (\d+)/)[1]) - 1;
+        const O = L.STEPS[i].pari.jumelle.opts;
+        return [...document.querySelectorAll("#body .opt[data-jj]:not([disabled])")].map((b) => +b.dataset.jj).find((k) => !O[k].ok);
+      });
+      if (faux == null) { defauts.push(`${nom} étape ${e.i} : question jumelle sans réponse fausse à essayer`); break; }
+      jumelles++;
+      await page.click(`#body .opt[data-jj="${faux}"]`);
+      continue;
+    }
     if (e.lab.startsWith("Ligne suivante")) {
       await page.click("#next");
       continue;
@@ -316,7 +331,7 @@ for (const nom of PILOTES) {
   }
   for (const m of erreurs.splice(0)) defauts.push(`${nom} : erreur de la page — ${m}`);
   if (vues.size !== total) defauts.push(`${nom} : ${vues.size} étape(s) vue(s) sur ${total}`);
-  console.log(`${nom} : ${vues.size} / ${total} étapes parcourues, ${erreurs.length} erreur(s)`);
+  console.log(`${nom} : ${vues.size} / ${total} étapes parcourues, ${jumelles} question(s) jumelle(s), ${erreurs.length} erreur(s)`);
   for (const r of rognees) defauts.push(`${nom} (${LARGEUR} px) étape ${r} : formule plus large que le panneau (à couper en lignes : elle ne se lit qu'en défilant de côté)`);
   if (debordent.length) infos.push(`${nom} : le texte déborde du panneau aux étapes ${debordent.join(", ")}`);
   if (petits.length) infos.push(`${nom} : texte de scène sous 11 px réels au téléphone aux étapes ${petits.join(", ")}`);
@@ -429,6 +444,8 @@ for (const nom of PILOTES) {
   const pageMob = await navigateur.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
   await pageMob.goto(`${BASE}/pilote/${nom}`, { waitUntil: "networkidle" });
   await pageMob.waitForFunction(() => /étape 1 \//.test(document.querySelector("#count")?.textContent || ""));
+  // au téléphone, « Mode d'emploi » est rangé dans le menu de la leçon
+  if (!(await pageMob.isVisible("#why"))) await pageMob.click(".pilote-menu-bouton");
   await pageMob.click("#why");
   await pageMob.waitForSelector("#whyd[open]");
   const dlg = await pageMob.evaluate(() => {
@@ -450,10 +467,11 @@ for (const nom of PILOTES) {
   await pageMob.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await pageMob.waitForTimeout(100);
   const cov = await pageMob.evaluate(() => {
-    const h = document.querySelector("header")?.getBoundingClientRect();
+    // au téléphone, l'en-tête du site s'efface et la barre de la leçon se colle en haut : ni l'un ni l'autre ne couvre la scène
     const s = document.querySelector(".stage-wrap")?.getBoundingClientRect();
-    if (!h || !s) return 0;
-    return h.bottom > 2 ? Math.max(0, Math.round(h.bottom - s.top)) : 0;
+    const bas = [...document.querySelectorAll("header, .pilote-barre")].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0 && r.bottom > 2).map((r) => r.bottom);
+    if (!bas.length || !s) return 999; // rien en haut de l'écran : le contrôle ne mesure plus rien
+    return Math.max(0, Math.round(Math.max(...bas) - s.top));
   });
   if (cov > 2) {
     defauts.push(`${nom} (390×844) : l'en-tête recouvre la scène collée de ${cov} px après défilement`);

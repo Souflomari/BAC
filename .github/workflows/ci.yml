@@ -139,6 +139,8 @@ jobs:
         run: node scripts/pilotes-fuites-ecran.mjs --porte --lot ${{ matrix.lot }}
       - name: Animations jouées image par image, aucune erreur de page
         run: node scripts/pilotes-mouvement.mjs --porte --lot ${{ matrix.lot }}
+      - name: Figures cadrées sur ce qu'elles montrent (cadrages.json à jour)
+        run: node scripts/pilotes-cadrage.mjs --porte --lot ${{ matrix.lot }}
 
   # Le texte que l'élève lit : liens, formules, typographie.
   texte:
@@ -161,7 +163,7 @@ jobs:
           examens=$(node scripts/routes-examens.mjs)
           test -n "$routes" && test -n "$examens"
           pages="/ /examens /matieres/pc /matieres/maths /matieres/svt /matieres/philo /commencer /connexion"
-          lecons=$(for p in logarithme radioactivite expression-genetique exponentielle meiose transmission heredite-sexe noyaux suites dipole-rc dipole-rl rlc-libre transformations-non-totales complexes complexes-2 complexes-3 acides-bases dosage genetique-humaine limites evolution-spontanee cinetique lois-de-newton derivation tvi equations-differentielles ondes-progressives ondes-periodiques reciproque genetique-populations modulation rlc-force ln-fonction lumiere mitose-adn complexes-4 muscle genie-genetique primitives respiration-fermentation integration-parties biometrie cycles mouvement-plan particule-chargee dechets eaux plans-spheres climat denombrement oscillateur-elastique conditionnelles energie-ressort produit-vectoriel variable-aleatoire; do echo "/pilote/$p /pilote/$p/exercices"; done)
+          lecons=$(for p in logarithme radioactivite expression-genetique exponentielle meiose transmission heredite-sexe noyaux suites dipole-rc dipole-rl rlc-libre transformations-non-totales complexes complexes-2 complexes-3 acides-bases dosage genetique-humaine limites evolution-spontanee cinetique lois-de-newton derivation tvi equations-differentielles ondes-progressives ondes-periodiques reciproque genetique-populations modulation rlc-force ln-fonction lumiere mitose-adn complexes-4 muscle genie-genetique primitives respiration-fermentation integration-parties biometrie cycles mouvement-plan particule-chargee dechets eaux plans-spheres climat denombrement oscillateur-elastique conditionnelles energie-ressort produit-vectoriel variable-aleatoire rotation; do echo "/pilote/$p /pilote/$p/exercices"; done)
           node scripts/latex-nu.mjs --porte $routes $examens $pages
           node scripts/typo-francaise.mjs --porte $routes $examens $pages $lecons
 

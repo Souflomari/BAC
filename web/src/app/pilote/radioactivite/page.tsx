@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pilote/radioactivite" },
   title: "Décroissance radioactive — la leçon",
   description:
-    "La décroissance radioactive pas à pas : de Becquerel (1896) à la datation au carbone 14, en lançant soi-même les dés.",
+    "La décroissance radioactive pas à pas : d’un crâne trouvé à Jebel Irhoud à la loi de décroissance, en faisant soi-même passer le temps.",
 };
 
 export default function PiloteRadioactivitePage() {
