@@ -1,7 +1,7 @@
 /** « Explique-moi autrement » : un autre chemin, sans jamais donner la réponse à cocher (docs/refonte/08-kit-de-lecon.md §4 bis). */
 export const AUTREMENT = {
   "sav-mruv": "Imagine un compteur. Il affiche déjà une vitesse, puis il monte du même pas à chaque seconde. Fais le compte, seconde après seconde.",
-  definition: "Imagine la balle en l’air, loin de la main. Fais la liste de ce qui la touche encore. Cherche ensuite à quels moments cette liste ne contient que le poids.",
+  definition: "Imagine la balle en l’air, loin de la main. Fais la liste des forces qui agissent encore sur elle : ce qui la touche, puis la Terre, à distance. À quels moments ne reste-t-il que le poids ?",
   "ed-libre": "Dessine une flèche pour le poids et une flèche pour l’axe, côte à côte. Si elles vont dans des sens contraires, la composante du poids est négative. Puis divise par la masse.",
   horaires: "Essaie de dériver chaque réponse comme une fonction de t. Le bon choix est celui qui redonne exactement la vitesse écrite au-dessus.",
   hauteur: "Procède en deux temps. Cherche d’abord quand la vitesse devient nulle. Remplace ensuite cette date dans l’expression de la position.",

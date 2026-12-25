@@ -8,7 +8,7 @@ import { G, V0, BILLE, RHO_Q, T_COURBE, V_ENTREE, limite, tau, vF, euler, AB, BA
 export function scenesB(ctx, O, D) {
   const { E, show, scene, clamp } = ctx;
   const { fx, setFx, titre } = O;
-  const { ligne, poser, repere, trace } = D;
+  const { ligne, poser, repere, trace, fleche } = D;
 
   const JEUX = {
     trace: { x: [0, T_COURBE, 0.2], y: [0, 2.5, 0.5], xl: "*t* (s)", yl: "*v* (m·s^{−1})" },
@@ -23,7 +23,7 @@ export function scenesB(ctx, O, D) {
   };
 
   scene("courbe", {
-    p: { jeu: "trace", tit: "", sub: "", real: 0, pal: 0, tan: 0, five: 0, lect: 0, av: 0, m: BILLE.m, k: BILLE.k, n: 0, dt: 0.05, ex: 0, un: 0 },
+    p: { jeu: "trace", tit: "", sub: "", real: 0, pal: 0, tan: 0, five: 0, lect: 0, av: 0, m: BILLE.m, k: BILLE.k, n: 0, dt: 0.05, ex: 0, un: 0, demi: 0 },
     build(g) {
       this.ti = titre(g, "", "");
       this.rep = E("g", {}, g);
@@ -35,14 +35,21 @@ export function scenesB(ctx, O, D) {
       this.ltan = fx(g, 0, 0, "", "t-lab s-ink");
       this.lect = fx(g, 520, 688, "", "t-cle s-ink", "middle");
       this.l1 = fx(g, 0, 0, "", "t-lab s-ink"); this.l2 = fx(g, 0, 0, "", "t-lab s-ink");
+      /* la bille qui entre trop vite, à côté de sa courbe */
+      this.bil = E("g", {}, g);
+      E("circle", { cx: 200, cy: 390, r: 22, class: "s-ink" }, this.bil);
+      fleche(this.bil, "ink", 6).set(200, 390, 200, 470); fleche(this.bil, "a", 6).set(200, 368, 200, 208); fleche(this.bil, "a", 7).set(262, 440, 262, 340);
+      fx(this.bil, 216, 468, "*P⃗*", "t-cle s-ink"); fx(this.bil, 216, 232, "*f⃗*", "t-cle s-a"); fx(this.bil, 278, 372, "*a⃗*", "t-cle s-a");
       this.zone = E("rect", { x: 160, y: 140, width: 780, height: 460, class: "cv-zone" }, g);
       this.zone.style.pointerEvents = "none";
       this.key = ""; this.vals = null;
     },
     render() {
       const p = this.p, j = p.jeu, J = JEUX[j];
-      this.ti.set(p.tit, p.sub);
-      if (this.key !== j) { this.key = j; this.R = repere(this.rep, { boite: [160, 160, 930, 590], ...J }); }
+      const demi = j === "euler" && p.demi > 0.5;
+      this.ti.set(p.tit, demi ? "pas de 0,025 s (en gris : 0,05 s)" : p.sub);
+      show(this.bil, j === "entree" ? p.real : 0);
+      if (this.key !== j) { this.key = j; this.R = repere(this.rep, { boite: [j === "entree" ? 400 : 160, 160, 930, 590], ...J }); }
       const { X, Y } = this.R, xmax = J.x[1];
       let c0 = "", c1 = "", c2 = "", pal = "", tn = "", five = "", lpal = null, ltan = null;
       const vide = () => { this.pts.textContent = ""; };
@@ -75,7 +82,9 @@ export function scenesB(ctx, O, D) {
       } else this.lpal.style.opacity = 0;
       if (j === "reglage") {
         const o = { m: p.m, k: p.k }, vl = limite(o), ta = tau(o);
-        c1 = trace((t) => Math.min(vF(t, o), J.y[1]), 0, xmax, X, Y);
+        // la courbe sort du cadre : on la coupe, l’aplatir dessinerait un faux palier
+        const fin = vl > J.y[1] ? Math.min(xmax, -ta * Math.log(1 - J.y[1] / vl)) : xmax;
+        c1 = trace((t) => vF(t, o), 0, fin, X, Y);
         if (vl <= J.y[1]) pal = trace(() => vl, 0, xmax, X, Y, 2);
         lab(this.l1, X(xmax), 624 + 62, "", "end");
         const f = (v) => v.toFixed(v < 1 ? 2 : 1).replace(".", ",");
@@ -83,7 +92,8 @@ export function scenesB(ctx, O, D) {
       }
       this.lect.style.opacity = j === "reglage" ? 1 : 0;
       if (j === "euler") {
-        const ex = p.ex > 0.01, n = Math.round(p.un), N = Math.floor(p.n + 1e-6), L = euler(AB, p.dt, Math.max(N, 1));
+        const ex = p.ex > 0.01, N = demi ? 8 : Math.floor(p.n + 1e-6), dt = demi ? p.dt / 2 : p.dt, L = euler(AB, dt, Math.max(N, 1));
+        if (demi) euler(AB, p.dt, 4).forEach((q) => E("circle", { cx: X(q.t), cy: Y(q.v), r: 8, class: "nofill k-dim", "stroke-width": 3 }, this.pts));
         if (ex) c0 = trace((t) => vF(t, BILLE), 0, xmax * p.ex, X, Y);
         let d = `M${X(0)} ${Y(0)}`;
         for (let i = 1; i <= N; i++) d += `L${X(L[i].t).toFixed(1)} ${Y(L[i].v).toFixed(1)}`;
@@ -110,7 +120,12 @@ export function scenesB(ctx, O, D) {
       this.c0.setAttribute("d", c0); this.c1.setAttribute("d", c1); this.c2.setAttribute("d", c2);
       this.pal.setAttribute("d", pal); this.tan.setAttribute("d", tn); this.five.setAttribute("d", five);
       if (j === "tau" && p.five > 0.5) lab(this.l1, X(5 * tau(BILLE)) + 12, Y(0.45), "5τ");
-      if (j === "tau" && p.lect > 0.5) lab(this.l2, X(tau(BILLE)) + 8, Y(0.2), "τ");
+      if (j === "tau" && p.lect > 0.5) {
+        const xt = X(tau(BILLE)), yl = Y(limite(BILLE));
+        E("line", { x1: xt, y1: yl, x2: xt, y2: Y(0), class: "k-a", "stroke-width": 3, "stroke-dasharray": "8 7" }, this.pts);
+        E("circle", { cx: xt, cy: yl, r: 9, class: "s-a" }, this.pts);
+        lab(this.l2, xt + 10, Y(0) - 10, "τ");
+      }
     },
   });
 }

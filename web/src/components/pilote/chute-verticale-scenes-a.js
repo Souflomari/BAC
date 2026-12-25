@@ -43,7 +43,7 @@ export function dessin(ctx, O) {
     }
     for (let j = 0, v = ya; v <= yb + 1e-9; j++, v = ya + j * ys) {
       ligne(g, "k-dim", 1, x0, Y(v), x1, Y(v)).style.opacity = 0.28;
-      if (lire && (dy ? j % dy === 0 : true)) O.fx(g, x0 - 10, Y(v) + 6, nb(v), "t-sous", "end");
+      if (lire && (dy ? j % dy === 0 : true)) O.fx(g, x0 - 14, Y(v) + 6, nb(v), "t-sous", "end");
     }
     ligne(g, "k-ink", 2, x0, Y(Math.max(0, ya)), x1 + 8, Y(Math.max(0, ya)));
     ligne(g, "k-ink", 2, x0, y1, x0, y0 - 10);
@@ -81,7 +81,7 @@ export function scenesA(ctx, O, D, FIN) {
       this.axe = ligne(g, "k-dim", 2, 390, 200, 390, 640, "4 10");
       this.goutte = E("path", { d: "M0 -30 C 10 -14 17 -5 17 5 a17 17 0 0 1 -34 0 C -17 -5 -10 -14 0 -30 Z", class: "s-a" }, g);
       this.n1 = E("g", {}, g); fx(this.n1, 530, 350, "Avec le poids seul :", "t-lab s-ink"); fx(this.n1, 530, 394, "", "t-cle s-ink"); 
-      this.n2 = E("g", {}, g); fx(this.n2, 530, 500, "Ce qu’on observe :", "t-lab s-ink"); fx(this.n2, 530, 544, `environ ${V_GOUTTE} m·s^{−1}`, "t-cle s-a");
+      this.n2 = E("g", {}, g); fx(this.n2, 530, 500, "Avec l’air :", "t-lab s-ink"); fx(this.n2, 530, 544, `environ ${V_GOUTTE} m·s^{−1}, soit ${Math.round(kmh(V_GOUTTE) / 10) * 10} km/h`, "t-cle s-a");
     },
     render() {
       const p = this.p;
@@ -89,7 +89,7 @@ export function scenesA(ctx, O, D, FIN) {
       setFx(this.alt, "");
       setFx(this.alt, `${Math.round(p.h)} m`);
       this.alt.setAttribute("y", 248); this.alt.setAttribute("x", 280);
-      this.goutte.setAttribute("transform", `translate(390 ${(300 + 290 * lin(p.u)).toFixed(1)})`);
+      this.goutte.setAttribute("transform", `translate(390 ${(300 + 318 * lin(p.u)).toFixed(1)})`);
       setFx(this.n1.lastChild, `${Math.round(vVide(p.h))} m·s^{−1}, soit ${Math.round(kmh(vVide(p.h)) / 10) * 10} km/h`);
       show(this.n1, p.num); show(this.n2, p.num);
     },
@@ -97,7 +97,7 @@ export function scenesA(ctx, O, D, FIN) {
 
   /* ---------- la figure-clé ---------- */
   scene("chute", {
-    p: { jeu: "lune", tit: "", sub: "", t: 0, u: 0, T: 0, gr: 0, fP: 0, ff: 0, fA: 0, fv: 0, fa: 0, ax: 0, sens: 1, m: BILLE.m, k: BILLE.k, q: 0, v0: 0, nu: 0, deux: 0, ymax: 2.5 },
+    p: { jeu: "lune", tit: "", sub: "", t: 0, u: 0, T: 0, gr: 0, fP: 0, ff: 0, fA: 0, fv: 0, fa: 0, ax: 0, sens: 1, mid: 0, mem: 0, m: BILLE.m, k: BILLE.k, q: 0, v0: 0, nu: 0, deux: 0, ymax: 2.5 },
     build(g) {
       this.ti = titre(g, "", "");
       /* la Lune : un marteau et une plume */
@@ -119,8 +119,10 @@ export function scenesA(ctx, O, D, FIN) {
       this.axeG = E("g", {}, C); this.axe = fleche(this.axeG, "ink", 3); this.axeL = fx(this.axeG, 0, 0, "*z*", "t-lab s-ink", "middle");
       this.axeO = fx(this.axeG, 0, 0, "O", "t-lab s-ink", "middle");
       this.balle = E("g", {}, C); cercle(this.balle, 22, "s-ink", 0);
-      this.fP = fleche(C, "ink", 6); this.ff = fleche(C, "a", 6); this.fA = fleche(C, "b", 6); this.fv = fleche(C, "b", 4); this.fa = fleche(C, "a", 7);
-      this.lP = fx(C, 0, 0, "*P⃗*", "t-cle s-ink"); this.lf = fx(C, 0, 0, "*f⃗*", "t-cle s-a"); this.lA = fx(C, 0, 0, "*F⃗*_{A}", "t-cle s-ink"); this.lv = fx(C, 0, 0, "*v⃗*", "t-cle s-ink"); this.la = fx(C, 0, 0, "*a⃗*", "t-cle s-a");
+      this.fP = fleche(C, "ink", 6); this.ff = fleche(C, "a", 6); this.fA = fleche(C, "a", 6);
+      /* la première longueur de a⃗, gardée en pointillés */
+      this.memG = E("g", {}, C); this.memL = ligne(this.memG, "k-dim", 5, 0, 0, 0, 0, "7 8"); this.memT = fx(this.memG, 0, 0, "au départ", "t-sous", "start"); this.fv = fleche(C, "b", 4); this.fa = fleche(C, "a", 7);
+      this.lP = fx(C, 0, 0, "*P⃗*", "t-cle s-ink"); this.lf = fx(C, 0, 0, "*f⃗*", "t-cle s-a"); this.lA = fx(C, 0, 0, "*F⃗*_{A}", "t-cle s-a"); this.lv = fx(C, 0, 0, "*v⃗*", "t-cle s-ink"); this.la = fx(C, 0, 0, "*a⃗*", "t-cle s-a");
       this.date = fx(C, 0, 690, "", "t-lab s-ink", "middle");
       /* la seconde bille */
       this.b2 = E("g", {}, C);
@@ -153,9 +155,9 @@ export function scenesA(ctx, O, D, FIN) {
       const t = Math.max(0, p.t + lin(p.u) * p.T);
       const o = { m: p.m, k: p.k, q: p.q, v0: p.v0 };
       const tmax = balle ? T_VOL : T_COURBE;
-      const s = 390 / zF(T_COURBE, BILLE);
+      const s = p.deux > 0.5 ? 385 / zF(T_COURBE, { ...BILLE, m: 2 * BILLE.m }) : 390 / zF(T_COURBE, BILLE);
       const Ye = (tt) => (balle ? 620 - zLibre(tt) * (330 / H_SOMMET) : Math.min(600, 215 + zF(tt, p.deux > 0.5 ? { ...BILLE } : o) * s));
-      const y = Ye(Math.min(t, tmax));
+      const y = p.mid > 0.5 ? 290 + 150 * lin(p.u) : Ye(Math.min(t, tmax));
       this.tube.setAttribute("x", cx - (p.deux > 0.5 ? 65 : 95)); this.tube.setAttribute("width", p.deux > 0.5 ? 130 : 190);
       this.liq.setAttribute("x", cx - (p.deux > 0.5 ? 65 : 95)); this.liq.setAttribute("width", p.deux > 0.5 ? 130 : 190);
       show(this.tube, fluide ? 1 : 0); this.liq.style.opacity = fluide ? 0.13 : 0; show(this.solL, balle ? 1 : 0);
@@ -174,14 +176,16 @@ export function scenesA(ctx, O, D, FIN) {
       const F = 240; // px par newton
       const v = balle ? vLibre(Math.min(t, tmax)) : vF(t, o); // vers le haut pour la balle, vers le bas dans le fluide
       const P = p.m * G * F, f = p.k * v * F, A = p.q * P;
+      // vers le haut, la flèche part du bord de la bille : petite, elle reste visible
       const up = (fl, lab, L, dx, on, sens = -1, lx = 14) => {
-        fl.set(bx + dx, y, bx + dx, y + sens * L, on);
-        lab.setAttribute("x", bx + dx + lx); lab.setAttribute("y", y + sens * L + (sens > 0 ? -4 : 22));
+        const y0 = sens < 0 && fluide ? y - 22 : y;
+        fl.set(bx + dx, y0, bx + dx, y0 + sens * L, on);
+        lab.setAttribute("x", bx + dx + lx); lab.setAttribute("y", y0 + sens * L + (sens > 0 ? -4 : 12));
         lab.style.opacity = on > 0.5 && L >= 6 ? 1 : 0;
       };
       up(this.fP, this.lP, P, 0, p.fP, 1);
-      up(this.ff, this.lf, Math.abs(f), p.q > 0 && p.fA > 0 ? -12 : 0, p.ff, v >= 0 ? -1 : 1, p.q > 0 && p.fA > 0 ? -40 : 14);
-      up(this.fA, this.lA, A, 12, p.fA, -1, 30);
+      up(this.ff, this.lf, Math.abs(f), p.q > 0 && p.fA > 0 ? -12 : 0, p.ff, v >= 0 ? -1 : 1, p.q > 0 && p.fA > 0 ? -40 : 22);
+      up(this.fA, this.lA, A, p.ff > 0 ? 12 : 0, p.fA, -1, 16);
       /* la vitesse, à gauche de l'objet ; l'accélération, à droite */
       const down = balle ? (v > 0 ? -1 : 1) : (v >= 0 ? 1 : -1), Lv = Math.abs(v) * (balle ? 16 : 36);
       this.fv.set(bx - 44, y, bx - 44, y + down * Lv, p.fv);
@@ -190,6 +194,10 @@ export function scenesA(ctx, O, D, FIN) {
       const Lab = balle ? 100 : a * 10;
       this.fa.set(bx + 56, y - Lab / 2, bx + 56, y + Lab / 2, p.fa);
       this.la.setAttribute("x", bx + 70); this.la.setAttribute("y", y + 8); this.la.style.opacity = p.fa > 0.5 && Math.abs(Lab) >= 6 ? 1 : 0;
+      const L0 = (G * (1 - p.q) - (p.k / p.m) * vF(0.03, o)) * 10;
+      poser(this.memL, bx + 112, y - L0 / 2, bx + 112, y + L0 / 2);
+      this.memT.setAttribute("x", bx + 124); this.memT.setAttribute("y", y - L0 / 2 + 6);
+      show(this.memG, p.mem);
       this.date.setAttribute("x", cx); setFx(this.date, "");
       /* la courbe */
       if (!gr) return;
@@ -216,21 +224,23 @@ export function scenesA(ctx, O, D, FIN) {
   /* ---------- les cartes : ce qu'on écrit ---------- */
   const carte = (t, s, L) => ({ t, s, L });
   const nb = (v, d = 2) => String(Number(v.toFixed(d))).replace(".", ",").replace("-", "−");
+  const nb2 = (v) => v.toFixed(2).replace(".", ",");
   const T_T = ["*t* (s)", "*v* (m·s^{−1})", "*a* (m·s^{−2})"];
   const CARTES = {
-    chariot: carte("Ce qu’il faut savoir", "le mouvement à accélération constante", [["*v* = *a t* + *v*_{0}"], ["*x* = ½ *a t*^{2} + *v*_{0} *t* + *x*_{0}"], ["Ici : *v*_{0} = 3,0 m·s^{−1}"], ["*a* = 2,0 m·s^{−2}"]]),
+    chariot: carte("Ce qu’il faut savoir", "le mouvement à accélération constante", [["Un chariot, à la date 0 :"], ["*v*_{0} = 3,0 m·s^{−1}"], ["*a* = 2,0 m·s^{−2}"], ["*v* = *a t* + *v*_{0}", 1], ["*x* = ½ *a t*^{2} + *v*_{0} *t* + *x*_{0}", 1]]),
+    taug: carte("Les deux formules", "poussée d’Archimède négligée", [["τ = *m*/*k*"], ["*v*_{ℓ} = *m g*/*k*"]]),
     copie: carte("La copie d’un élève", "même lancer, axe (O*z*) vers le bas", [["1.  J’oriente (O*z*) vers le bas."], ["2.  *P⃗* = *m a⃗*, donc *a*_{z} = *g*."], ["3.  La balle part vers le haut : *v*_{0z} = +8."], ["4.  Donc *v*_{z}(*t*) = 10 *t* + 8."]]),
     pc21: carte("Sujet PC 2021", "parachutiste, phase 1 (figure 2)", [["*v* en fonction de *t* : une droite"], ["points (1 s ; 10 m·s^{−1}), (2 s ; 20)"], ["et (3 s ; 30 m·s^{−1})"]]),
     pc23: carte("Sujet PC 2023", "balle lancée de O, vers le haut", [["*V*_{0} = 12 m·s^{−1}, chute libre"], ["axe (O*z*) vers le haut"], ["*v*_{z} = −10 *t* + 12"], ["*z* = −5 *t*^{2} + 12 *t*"], [`hauteur maximale : *h* = ${nb(BAC23.h, 1)} m`]]),
     modele: carte("Deux modèles de frottement", "*f⃗* est opposée à *v⃗*", [["faible vitesse :   *f* = *k v*"], ["vitesse plus grande :   *f* = *k v*^{2}"]]),
-    experience: carte("Ton ami et toi", "quel modèle : *f* = *k v* ou *f* = *k v*^{2} ?", [["Au laboratoire :"], ["un long tube d’huile, un chronomètre,"], ["des billes d’acier, une balance."]]),
-    euler1: carte("d*v*/d*t* = 10 − 5 *v*", "pas de calcul Δ*t* = 0,05 s", [[T_T], [["0", "0", "10"]], [["0,05", nb(EULER[1].v), ["*a*_{1} = ?", nb(EULER[1].a)]]]]),
-    euler2: carte("d*v*/d*t* = 10 − 5 *v*", "pas de calcul Δ*t* = 0,05 s", [[T_T], [["0", "0", "10"]], [["0,05", nb(EULER[1].v), nb(EULER[1].a)]], [["0,10", ["*v*_{2} = ?", nb(EULER[2].v)], ""]], [["0,15", nb(EULER[3].v), nb(EULER[3].a)], 1], [["0,20", nb(EULER[4].v), nb(EULER[4].a)], 1]]),
+    experience: carte("Ton ami et toi", "quel modèle : *f* = *k v* ou *f* = *k v*^{2} ?", [["Au laboratoire : un long tube d’huile,"], ["un chronomètre, une balance,"], ["des billes de même diamètre,"], ["de matières différentes."]]),
+    euler1: carte("d*v*/d*t* = 10 − 5 *v*", "pas de calcul Δ*t* = 0,05 s", [[T_T], [["0", "0", "10"]], [["0,05", nb2(EULER[1].v), ["*a*_{1} = ?", nb(EULER[1].a)]]]]),
+    euler2: carte("d*v*/d*t* = 10 − 5 *v*", "pas de calcul Δ*t* = 0,05 s", [[T_T], [["0", "0", "10"]], [["0,05", nb2(EULER[1].v), nb(EULER[1].a)]], [["0,10", ["*v*_{2} = ?", nb2(EULER[2].v)], ["", nb(EULER[2].a)]]], [["0,15", nb2(EULER[3].v), nb(EULER[3].a)], 1], [["0,20", nb2(EULER[4].v), nb(EULER[4].a)], 1]]),
     pc24: carte("Sujet PC 2024", "bille dans un liquide (L)", [["poids, frottement *f⃗* = −μ *v⃗*,"], ["poussée d’Archimède"], ["on la lâche sans vitesse, axe vers le bas"], ["*g* = 10 m·s^{−2} ; *m*_{B} = 5,0 g"], ["ρ_{B} = 5,526 × 10^{3} kg·m^{−3}"]]),
     pc18: carte("Sujet PC 2018", "d*v*_{G}/d*t* = 9,26 − 18,52 *v*_{G}", [[T_T], [["0,015", nb(BAC18.v3, 3), ["*a*_{3}", nb(BAC18.a3)]]], [["0,020", "*v*_{4}", "6,28"]], [["0,025", nb(BAC18.v5, 3), "5,70"]]]),
     pc18b: carte("Sujet PC 2018", "d*v*_{G}/d*t* = 9,26 − 18,52 *v*_{G}", [[T_T], [["0,015", nb(BAC18.v3, 3), nb(BAC18.a3)]], [["0,020", ["*v*_{4} = ?", nb(BAC18.v4, 3)], "6,28"]], [["0,025", nb(BAC18.v5, 3), "5,70"]]]),
     pc23e: carte("Sujet PC 2023, partie 2", "axe (O*z*) vers le haut", [["*f⃗* = −λ *v⃗* ; λ = 0,12 S.I."], ["*m* = 80 g ; *g* = 10 m·s^{−2}"], ["*a*_{i−1} = 5 m·s^{−2}"], ["pas de calcul Δ*t* = 66 ms"]]),
-    pc22: carte("Sujet PC 2022", "bille d’acier dans l’huile de ricin", [["dv/dt + *v*/τ = *g*(1 − ρ_{r}/ρ_{a})"], ["lu à la question 3 :"], [`τ = ${BAC22.tau.toFixed(2).replace(".", ",")} s ; *V*_{ℓ} = ${BAC22.vl.toFixed(2).replace(".", ",")} m·s^{−1}`], ["ρ_{a} = 7,8 g·cm^{−3} ; *g* = 10 m·s^{−2}"]]),
+    pc22: carte("Sujet PC 2022", "bille d’acier dans l’huile de ricin", [["d*v*/d*t* + *v*/τ = *g*(1 − ρ_{r}/ρ_{a})"], ["lu à la question 3 :"], [`τ = ${BAC22.tau.toFixed(2).replace(".", ",")} s ; *V*_{ℓ} = ${BAC22.vl.toFixed(2).replace(".", ",")} m·s^{−1}`], ["ρ_{a} = 7,8 g·cm^{−3} ; *g* = 10 m·s^{−2}"]]),
   };
   scene("note", {
     p: { c: "chariot", n: 0, hl: 0 },
@@ -266,8 +276,13 @@ export function scenesA(ctx, O, D, FIN) {
     p: { n: 0 },
     build(g) {
       titre(g, "Ce que tu as compris", "");
-      this.items = FIN.map((l, i) => { const gg = E("g", {}, g); fx(gg, 500, 175 + i * 74, `${i + 1}.  ${l}`, "t-cle s-ink", "middle"); return gg; });
+      const liste = (L) => L.map((l, i) => { const gg = E("g", {}, g); fx(gg, 500, 175 + i * 74, `${i + 1}.  ${l}`, "t-cle s-ink", "middle"); return gg; });
+      this.pc = liste(FIN.pc); this.svt = liste(FIN.svt);
     },
-    render() { const n = this.p.n; this.items.forEach((x, i) => show(x, clamp(n - i, 0, 1))); },
+    render() {
+      const n = this.p.n, svt = FIN.estSvt();
+      this.pc.forEach((x, i) => show(x, svt ? 0 : clamp(n - i, 0, 1)));
+      this.svt.forEach((x, i) => show(x, svt ? clamp(n - i, 0, 1) : 0));
+    },
   });
 }

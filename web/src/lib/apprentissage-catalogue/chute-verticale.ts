@@ -66,7 +66,7 @@ export const CHUTE_VERTICALE: CatalogueLecon = {
     "euler-a": { capacites: EUL, juste: 0, options: [{ t: "7,5 m·s−2", e: "aucune" }, { t: "10 m·s−2", e: "cv.euler-a-figee" }, { t: "2,5 m·s−2", e: "cv.euler-terme" }] },
     "euler-v": { capacites: EUL, juste: 0, options: [{ t: "0,88 m·s−1", e: "aucune" }, { t: "1,00 m·s−1", e: "cv.euler-a-figee" }, { t: "8,00 m·s−1", e: "cv.euler-sans-dt" }] },
     "pas-pari": { capacites: [], juste: null, options: [{ t: "ne change pas", e: "aucune" }, { t: "diminue de moitié environ", e: "aucune" }, { t: "disparaît", e: "aucune" }] },
-    "bac24-geste": { capacites: EDF, juste: 0, options: [{ t: "système et bilan des trois force", e: "aucune" }, { t: "écrire v(t) sous forme d’exponen", e: "cv.premier-geste" }, { t: "lire vℓ et τ sur la courbe de la", e: "cv.premier-geste" }] },
+    "bac24-geste": { capacites: EDF, juste: 0, options: [{ t: "système et bilan des forces", e: "aucune" }, { t: "écrire v(t) sous forme d’exponen", e: "cv.premier-geste" }, { t: "lire vℓ et τ sur la courbe de la", e: "cv.premier-geste" }] },
     "bac24-lire": { capacites: COU, juste: 0, options: [{ t: "7,0 m·s−2", e: "aucune" }, { t: "10,0 m·s−2", e: "cv.archimede" }, { t: "0,070 m·s−2", e: "cv.tau-lecture" }] },
     "bac24-mu": { capacites: COU, juste: 0, options: [{ t: "5,0·10−2 kg·s−1", e: "aucune" }, { t: "50 kg·s−1", e: "cv.grammes" }, { t: "5,0·10−4 kg·s−1", e: "cv.tau-relation" }] },
     "bac24-rho": { capacites: EDF, juste: 0, options: [{ t: "1,66·103 kg·m−3", e: "aucune" }, { t: "3,87·103 kg·m−3", e: "cv.archimede" }, { t: "7,89·103 kg·m−3", e: "cv.archimede" }] },
@@ -80,16 +80,18 @@ export const CHUTE_VERTICALE: CatalogueLecon = {
       capacites: ["pc-pc 1.4.2.6", "pc-sm 1.4.2.6", "pc-pc 1.4.2.7", "pc-sm 1.4.2.7", "pc-svt 1.4.2.2", "pc-svt 1.4.2.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "signe et axe": "cv.signe-axe",
-        "date prise pour une hauteur": "cv.date-hauteur",
+        "date du sommet et date du retour confondues": "cv.date-hauteur",
+        "date et hauteur confondues": "cv.date-hauteur",
         "½ oublié": "cv.primitive",
         "vitesse nulle au sommet, accélération nulle": "cv.sommet",
       },
     },
     "cv-diagramme": {
-      capacites: ["pc-pc 1.4.2.5", "pc-sm 1.4.2.5", "pc-pc 1.4.2.7", "pc-sm 1.4.2.7", "pc-pc 1.4.2.8", "pc-sm 1.4.2.8", "pc-svt 1.4.2.1", "pc-svt 1.4.2.3", "pc-svt 1.4.2.4"], niveau: 2, optionsQcm: 3,
+      capacites: ["pc-pc 1.4.2.5", "pc-sm 1.4.2.5", "pc-pc 1.4.2.7", "pc-sm 1.4.2.7", "pc-pc 1.4.2.8", "pc-sm 1.4.2.8", "pc-svt 1.4.2.1", "pc-svt 1.4.2.3", "pc-svt 1.4.2.4"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "pente mal calculée": "inattention",
         "toute droite est une chute libre": "cv.droite-chute",
+        "chute libre refusée sans lire la pente": "cv.droite-chute",
       },
     },
     "cv-lire-tau": {
@@ -98,22 +100,27 @@ export const CHUTE_VERTICALE: CatalogueLecon = {
         "v_ℓ et τ confondus": "cv.tau-lecture",
         "τ lu à 5τ": "cv.tau-lecture",
         "grammes non convertis": "cv.grammes",
+        "k mal isolé dans τ = m/k": "cv.tau-relation",
       },
     },
     "cv-ed": {
-      capacites: ["pc-pc 1.4.2.3", "pc-sm 1.4.2.3", "pc-pc 1.4.2.6", "pc-sm 1.4.2.6", "pc-svt 1.4.2.2"], niveau: 2, optionsQcm: 3,
+      capacites: ["pc-pc 1.4.2.3", "pc-sm 1.4.2.3", "pc-pc 1.4.2.6", "pc-sm 1.4.2.6", "pc-svt 1.4.2.2"], niveau: 2, optionsQcm: 4,
       erreurs: {
-        "m non simplifiée": "cv.poids-masse",
+        "force inventée": "cv.sommet",
+        "force oubliée": "cv.archimede",
         "signe et axe": "cv.signe-axe",
+        "m non simplifiée": "cv.poids-masse",
         "Archimède mal placée": "cv.archimede",
+        "pas de force au sommet": "cv.sommet",
       },
     },
     "cv-archimede": {
       capacites: ["pc-pc 1.4.2.2", "pc-sm 1.4.2.2", "pc-pc 1.4.2.3", "pc-sm 1.4.2.3"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "a₀ = g": "cv.archimede",
-        "Archimède mal placée": "cv.archimede",
+        "pente mal calculée": "inattention",
         "grammes non convertis": "cv.grammes",
+        "Archimède mal placée": "cv.archimede",
       },
     },
     "cv-euler": {
@@ -121,7 +128,9 @@ export const CHUTE_VERTICALE: CatalogueLecon = {
       erreurs: {
         "terme constant oublié": "cv.euler-terme",
         "signe et axe": "cv.signe-axe",
+        "vitesse d’avant le pas gardée": "cv.euler-sans-dt",
         "Δt oublié": "cv.euler-sans-dt",
+        "vitesse de départ oubliée": "cv.euler-terme",
         "a non recalculée": "cv.euler-a-figee",
       },
     },
@@ -129,6 +138,7 @@ export const CHUTE_VERTICALE: CatalogueLecon = {
       capacites: ["pc-pc 1.4.2.3", "pc-sm 1.4.2.3", "pc-pc 1.4.2.1", "pc-sm 1.4.2.1"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "v² traité comme v": "cv.v-carre",
+        "grammes non convertis": "cv.grammes",
         "racine oubliée": "cv.v-carre",
         "effet de la masse mal compris": "cv.masse-jamais",
       },
@@ -136,9 +146,12 @@ export const CHUTE_VERTICALE: CatalogueLecon = {
     "cv-idees": {
       capacites: ["pc-pc 1.4.2.5", "pc-sm 1.4.2.5", "pc-pc 1.4.2.1", "pc-sm 1.4.2.1", "pc-pc 1.4.2.2", "pc-sm 1.4.2.2", "pc-pc 1.4.2.4", "pc-sm 1.4.2.4", "pc-svt 1.4.2.1"], niveau: 1, optionsQcm: 3,
       erreurs: {
+        "le pas d’Euler sans effet": "cv.euler-exact",
         "Euler donne la valeur exacte": "cv.euler-exact",
         "la masse change la chute libre": "cv.masse-chute",
         "frottement qui disparaît à v_ℓ": "cv.frottement-disparait",
+        "forces non compensées à v_ℓ": "cv.frottement-disparait",
+        "effet de la masse inversé": "cv.masse-jamais",
         "la masse ne compte jamais": "cv.masse-jamais",
       },
     },

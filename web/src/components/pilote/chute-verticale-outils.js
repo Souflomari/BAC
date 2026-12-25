@@ -49,7 +49,7 @@ export function euler({ A, B, v0 = 0 }, dt, n) {
 }
 export const DT = 0.05;
 export const EULER = euler(AB, DT, 8);
-export const PAS = [0.1, 0.05, 0.02];
+export const PAS = [0.1, 0.05, 0.025];
 /** l'écart à la date 0,20 s entre Euler et la valeur exacte */
 export const ecartEuler = (dt, t = 0.2) => Math.abs(euler(AB, dt, Math.round(t / dt))[Math.round(t / dt)].v - vF(t, BILLE));
 
