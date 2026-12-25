@@ -42,6 +42,10 @@
     `signe-tableau`, `graphique-ineq`. *Courbure* : `concavite`, `inflexion-piege`, `boite`, `optimisation`. *Au loin* : `loin`, `branche-axes`, `oblique-pari`,
     `oblique-calc`. *Berlin* : `berlin`, `berlin-calc`, `berlin-inflexion`, `berlin-reponse`. *Au bac* : `bac`, `bac-calc`, `bac-2`, `bac-2-inflexion`, `bac-redige`.
     *Bilan* : `q1`, `q2`, `q3`, `metier`, `fin`.
+12. **Après les relectures.** `berlin-calc` prouve le maximum de la course, puis demande celui d'un autre coureur (v = 14 − 0,5t − 18/(t + 1), maximum
+    à 5 s) : la note du geste disait déjà « il monte, puis il descend ». L'instant de Berlin est donné à une seconde près environ : deux mille tirages
+    des chronos à ± 0,02 s le placent entre 6,4 et 7,5 s neuf fois sur dix. Dans `bac`, le leurre « dériver x³ + 3x, puis évaluer en 0 » menait au bon
+    résultat ; il laisse la place à « continue, donc dérivable ».
 
 ## 1. L'idée en une phrase
 
