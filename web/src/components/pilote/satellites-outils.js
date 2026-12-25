@@ -81,3 +81,21 @@ export const N22 = (() => {
 export function anomalie(M, e) { let E = M; for (let i = 0; i < 12; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return E; }
 /** un tir horizontal depuis r0 = 1, à la vitesse f × (vitesse du cercle) : r(φ), φ compté depuis le départ */
 export const rTir = (f, phi) => (f * f) / (1 - (1 - f * f) * Math.cos(phi));
+
+/* ---------- lire une grandeur tapée : un nombre, et parfois son unité ---------- */
+const UNITES = [
+  [/km\s*(?:\/\s*s|[·.*]?\s*s\s*(?:⁻¹|\^?[-−]1))$/i, "km·s⁻¹"], [/N\s*(?:\/\s*kg|[·.*]?\s*kg\s*(?:⁻¹|\^?[-−]1))$/i, "N·kg⁻¹"],
+  [/m\s*(?:\/\s*s\s*(?:²|\^?2)|[·.*]?\s*s\s*(?:⁻²|\^?[-−]2))$/i, "m·s⁻²"], [/m\s*(?:\/\s*s|[·.*]?\s*s\s*(?:⁻¹|\^?[-−]1))$/i, "m·s⁻¹"],
+  [/(?:minutes?|min|mn)$/i, "min"], [/(?:heures?|h)$/i, "h"], [/(?:secondes?|sec|s)$/i, "s"], [/kg$/i, "kg"], [/km$/i, "km"], [/(?:mètres?|m)$/i, "m"],
+];
+/** combien vaut l'unité tapée dans l'unité demandée */
+const VERS = { "m·s⁻¹": { "km·s⁻¹": 1e3 }, "m·s⁻²": { "N·kg⁻¹": 1 }, min: { h: 60, s: 1 / 60 }, m: { km: 1e3 } };
+/** { v, autre } : la valeur dans l'unité demandée ; `autre`, l'unité tapée quand ce n'est pas la bonne ; `incompatible`, si rien ne la convertit (des m·s⁻¹ pour des m·s⁻²) */
+export function lireGrandeur(texte, unite, lireNombre) {
+  const t = String(texte).trim().replace(/\.$/, ""), hm = unite === "min" && /^(\d+)\s*h\s*(\d+)\s*(?:min|mn|minutes?)?$/i.exec(t);
+  if (hm) return { v: Number(hm[1]) * 60 + Number(hm[2]), autre: "" };
+  const u = UNITES.find(([re]) => re.test(t));
+  if (!u) return { v: lireNombre(t), autre: "" };
+  const v = lireNombre(t.replace(u[0], "")), k = u[1] === unite ? 1 : (VERS[unite] || {})[u[1]];
+  return { v: v === null ? NaN : v * (k || 1), autre: u[1] === unite || k === 1 ? "" : u[1], incompatible: !k };
+}

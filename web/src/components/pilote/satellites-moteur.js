@@ -20,7 +20,7 @@ import { lireNombre, proche } from "./exercices/nombre.js";
 import { AUTREMENT } from "./satellites-autrement";
 import {
   fr, TN, TS, sciF, outilsMvt, MT, RT, GMT, SAV, SAV_AN, SAV_F1, SAV_F2, G0, V_RAS, CHUTE, H_ST, ST, G_SOL, G_PART, G_FH, G_F1,
-  V_ST3, T_ST, T_FH, T_F2PI, T_OBS, PENTE, PENTE_M, RAP_T, UN, N25, R12, N22, GU,
+  V_ST3, T_ST, T_FH, T_F2PI, T_OBS, PENTE, PENTE_M, RAP_T, UN, N25, R12, N22, GU, lireGrandeur,
 } from "./satellites-outils";
 import { scenesA } from "./satellites-scenes-a";
 import { scenesB } from "./satellites-scenes-b";
@@ -225,7 +225,7 @@ return monterLecon(root, (ctx) => {
           ["quitte le cercle, tout droit", "Tu penses que le moteur le fait tourner. C’est la Terre qui courbe sa trajectoire, et elle l’attire toujours."],
           ["garde la même vitesse", "Aucune force n’agit le long du mouvement : ni pour l’accélérer, ni pour le freiner.", 1],
         ]),
-        apres: { html: "<p>*F⃗* est perpendiculaire à *v⃗*. Elle fait tourner, elle n’accélère pas.</p>" },
+        apres: { html: "<p>*F⃗* est perpendiculaire à *v⃗*. Elle change la direction de *v⃗*, pas sa valeur.</p>" },
       } },
     { cle: "uniforme", beat: 3, scene: "mobile", set: C("orbite", { fr: 1, f: 1, tit: "La deuxième loi, sur *u⃗*", sub: "référentiel géocentrique supposé galiléen" }), sujet: "montrer que le mouvement est uniforme",
       text: ["Il faut maintenant le démontrer. Le système est le satellite. Une seule force : *F⃗*."],
@@ -303,7 +303,7 @@ return monterLecon(root, (ctx) => {
       pari: {
         label: ix("*T*²/*r*³ = ?"),
         ...VF([
-          ["4π²/(*G*·*M*)", true, "Oui : *T*² passe en haut à droite, *r*³ en bas à gauche."],
+          ["4π²/(*G*·*M*)", true, "Oui : 4π²·*r*³ = *G*·*M*·*T*². Il reste à diviser par *G*·*M*·*r*³."],
           ["*G*·*M*/(4π²)", false, "C’est *r*³/*T*², le rapport retourné.", "Dans la dernière ligne, *T*² est-il en haut ou en bas ?"],
           ["*G*·*M*/(2π)", false, "Deux étourderies : le rapport est retourné, et 2π a perdu son carré.", "Que devient 2π quand on met *v* au carré ?"],
         ]),
@@ -368,14 +368,14 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 5. Immobile dans le ciel (2 étapes) ===== */
-    { cle: "immobile-pari", beat: 5, scene: "mobile", set: C("geo", { tit: "Une antenne sur un toit", sub: `vue du pôle Nord · ${pasEchelle}` }),
+    { cle: "immobile-pari", beat: 5, scene: "mobile", set: C("geo", { tit: "Une antenne sur un toit, à l’équateur", sub: `vue du pôle Nord · ${pasEchelle}` }),
       text: ["Une antenne de télévision est fixée sur un toit. Elle vise toujours le même satellite, sans jamais bouger."],
       pari: {
         label: "Dans le référentiel géocentrique, ce satellite…",
         reveal: [{ p: { tr: 1 }, d: 5000 }],
         ...BET([
           ["est immobile", "Tu le vois comme depuis le toit. Mais le toit tourne avec la Terre, et le satellite aussi."],
-          ["fait un tour par jour", "La Terre fait un tour par jour. Le satellite tourne avec elle : il reste au-dessus du même toit.", 1],
+          ["fait un tour par jour", "La Terre fait un tour par jour. Le satellite tourne avec elle : vu du toit, il reste au même endroit du ciel.", 1],
           ["fait plusieurs tours par jour", "Tu penses qu’un satellite va toujours plus vite que le sol. Celui-ci passerait alors devant l’antenne et s’en irait."],
         ]),
         apres: { html: "<p>Immobile <b>vu du sol</b> : on le dit [[geostationnaire|géostationnaire]]. Il tourne dans le plan de l’équateur, dans le sens de la Terre.</p>" },
@@ -414,7 +414,7 @@ return monterLecon(root, (ctx) => {
         label: "Premier geste :",
         ...VF([
           ["nommer le système, puis les forces", true, "Oui : avec le référentiel, c’est le bilan. Sans lui, pas de deuxième loi de Newton."],
-          ["écrire que *T*²/*r*³ est une constante", false, "Cette loi se démontre plus loin, à la question 2-3. Elle ne dit rien de la valeur de *v*.", "L’énoncé dit « en appliquant la deuxième loi de Newton ». De quoi a-t-elle besoin ?"],
+          ["écrire que *T*²/*r*³ est une constante", false, "Cette loi se démontre plus loin, à la question 2-3. Elle ne montre pas que *v* est constante.", "Juste avant, le sujet écrit : « En appliquant la deuxième loi de Newton ». De quoi a-t-elle besoin ?"],
           ["calculer la vitesse avec *T* et l’altitude", false, "Diviser le tour par *T* suppose déjà le mouvement uniforme : c’est ce qu’il faut montrer.", "Peut-on utiliser ce qu’on doit démontrer ?"],
         ]),
       } },
@@ -463,7 +463,7 @@ return monterLecon(root, (ctx) => {
     { cle: "bac12-v", beat: 7, scene: "mobile", set: C("orbite", { A: 46, r1: 210, ast: 1, nA: "Soleil", nS: "Jupiter", th: 50, va: 1, tit: "PC 2012 R, question 1-4", sub: "1 pt" }), ctl: "calc", etats: [{ p: { f: 1 } }], sujet: "la vitesse de Jupiter",
       text: ["« Déterminer la valeur de la vitesse V de révolution de Jupiter autour du soleil. »", `On garde r = ${sciF(R12.rLu, 1)} m et T_{J} = ${sciF(R12.TJ, 2)} s.`] },
     { cle: "bac12-mj", beat: 7, scene: "mobile", set: C("orbite", { A: 80, r1: 205, ast: 1, nA: "Jupiter", nS: "Io", th: -45, tit: "PC 2012 R, question 2", sub: "Io autour de Jupiter · 1 pt" }), ctl: "calc", etats: [{ p: { f: 1 } }], sujet: "la masse de Jupiter, depuis Io",
-      text: [`Io, une lune de Jupiter, est « en mouvement circulaire uniforme à une distance r’ = 4,2.10^{8} m du centre de Jupiter. La période de ce mouvement est T_{I} = 1,77 jours. »`, "« En étudiant le mouvement de Io dans un repère d’origine confondu avec le centre de Jupiter et supposé galiléen, déterminer la masse M_{J} de Jupiter. »"] },
+      text: [`Io, une lune de Jupiter, est « en mouvement circulaire uniforme à une distance r’ = 4,2.10^{8} m du centre de Jupiter. La période de ce mouvement est T_{I} = 1,77 jours. »`, "« En étudiant le mouvement de Io dans un repère d’origine confondu avec le centre de Jupiter et supposé galiléen, déterminer la masse M_{J} de Jupiter. »", `On donne G = ${sciF(GU, 2)} (SI).`] },
     { cle: "bac-redige", beat: 7, scene: "mobile", set: C("orbite", { A: 84, r1: 160, r2: 245, s2: "orbite", nS: "", co: 1, nh: "*h*_{1}", th: 45, tit: "Sujet PC 2022 N, exercice 4", sub: `partie 2, question 2 · ${pasEchelle}` }), sujet: "rédiger le calcul d’une altitude avec la troisième loi",
       text: [`Un satellite S est à l’altitude *h*_{1} = ${km(N22.h1)} km. On a trouvé *T*_{1} ≈ ${fr(N22.T1h, 2)} h. On donne *R*_{T} = ${RTk} km.`,
         "« Le satellite S est placé sur une autre orbite circulaire située à une altitude h_{2} de la surface de la Terre. Il a alors un mouvement circulaire uniforme de période de révolution T_{2} = 24 h.",
@@ -533,9 +533,9 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- fiches de mots ---------- */
   const mots = {
-    terrestre: { t: "référentiel terrestre", d: "Il est lié au sol. Il convient pour une balle, une voiture, un skieur : des mouvements courts et proches du sol." },
-    geocentrique: { t: "référentiel géocentrique", d: "Son origine est le centre de la Terre. Ses trois axes visent trois étoiles lointaines : il ne tourne pas avec la Terre. On y étudie la Lune et les satellites." },
-    heliocentrique: { t: "référentiel héliocentrique", d: "Son origine est le centre du Soleil. Ses trois axes visent trois étoiles lointaines. On y étudie les planètes." },
+    terrestre: { t: "référentiel terrestre", d: "Il est lié au sol. Il tourne donc avec la Terre." },
+    geocentrique: { t: "référentiel géocentrique", d: "Son origine est le centre de la Terre. Ses trois axes visent trois étoiles lointaines : il ne tourne pas avec la Terre." },
+    heliocentrique: { t: "référentiel héliocentrique", d: "Son origine est le centre du Soleil. Ses trois axes visent trois étoiles lointaines." },
     periode: { t: "période de révolution", d: "La durée d’un tour complet autour de l’astre central. On la note *T*. Au bac, elle est donnée en secondes, en heures ou en jours : on la convertit en secondes." },
     ellipse: { t: "ellipse", d: "Un cercle aplati. Plante deux clous, passe autour une boucle de ficelle, tends-la avec un crayon et fais le tour : tu traces une ellipse. Les deux clous sont ses foyers." },
     geostationnaire: { t: "géostationnaire", d: "Un satellite qui reste au-dessus du même point de l’équateur. Sa période est celle de la rotation de la Terre sur elle-même. Au bac, on prend la valeur que donne le sujet." },
@@ -570,11 +570,11 @@ return monterLecon(root, (ctx) => {
       sinon: "Divise *G*·*M*_{T} par *r*². N’oublie pas les parenthèses autour de *r* sur ta calculatrice." },
     periode: { nom: "*T*", unite: "min", ex: "32", val: T_ST, p: { f: 1 },
       bon: `*T* = 2π·*r*/*v* = 2π × ${rS}/(${vS}) ≈ ${milliers(T_ST * 60)} s, soit ${B(`${fr(T_ST, 0)} min`)}. La durée observée est de ${fr(T_OBS, 1)} min.`,
-      pieges: [[T_FH, "Tu as pris l’altitude pour rayon. Le cercle a pour rayon *r*, depuis le centre."], [T_F2PI, "Tu as divisé *r* par *v*. Un tour mesure 2π·*r*."], [T_ST / 2, "Tu as pris π·*r* : c’est un demi-tour. Un tour mesure 2π·*r*."], [T_ST * 60, "C’est la bonne durée, mais en secondes. Convertis en minutes."], [T_ST / 60, "C’est la bonne durée, mais en heures. Convertis en minutes."], [T_ST / 1000, "Tu as laissé *r* en kilomètres. *v* est en mètres par seconde."]],
+      pieges: [[T_FH, "Tu as pris l’altitude pour rayon. Le cercle a pour rayon *r*, depuis le centre."], [T_F2PI, "Tu as divisé *r* par *v*. Un tour mesure 2π·*r*."], [T_ST / 2, "Tu as pris π·*r* : c’est un demi-tour. Un tour mesure 2π·*r*."], [T_ST * 60, "C’est la bonne durée, mais en secondes. Convertis en minutes."], [T_ST / 60, "C’est la bonne durée, mais en heures. Convertis en minutes."], [T_ST / 1000, "Tu as laissé *r* en kilomètres. *v* est en mètres par seconde."], [T_ST * 60 / 1000, "Tu as laissé *r* en kilomètres. *v* est en mètres par seconde."]],
       sinon: "Longueur d’un tour : 2π·*r*, en mètres. Divise-la par *v*, puis passe des secondes aux minutes." },
     droite: { nom: "*M*_{T}", unite: "kg", ex: "3,2 × 10^22", val: PENTE_M, p: { line: 1 },
       bon: `La pente vaut 4π²/(*G*·*M*_{T}). Donc *M*_{T} = 4π²/(*G* × pente) ≈ ${B(`${sciF(PENTE_M, 1)} kg`)}. On pèse la Terre en chronométrant ce qui tourne autour.`,
-      pieges: [[1 / (GU * PENTE), "Tu as oublié 4π²."], [PI2 / (GU * PENTE), "Tu as pris 2π. Il est au carré : 4π²."], [4 * Math.PI / (GU * PENTE), "Dans 4π², le carré porte aussi sur π."], [PENTE / GU, "La pente est au dénominateur : *M*_{T} = 4π²/(*G* × pente)."], [4 * Math.PI ** 2 * GU / PENTE, "*G* aussi est au dénominateur."], [4 * Math.PI ** 2 * PENTE / GU, "La pente est au dénominateur, pas au numérateur."]],
+      pieges: [[1 / (GU * PENTE), "Tu as oublié 4π²."], [PI2 / (GU * PENTE), "Tu as pris 2π. Il est au carré : 4π²."], [4 * Math.PI / (GU * PENTE), "Tu as pris 4π. Il faut 4π², c’est-à-dire 4 × π × π."], [PENTE / GU, "La pente est au dénominateur : *M*_{T} = 4π²/(*G* × pente)."], [4 * Math.PI ** 2 * GU / PENTE, "*G* aussi est au dénominateur."], [4 * Math.PI ** 2 * PENTE / GU, "La pente est au dénominateur, pas au numérateur."]],
       sinon: "La pente est *T*²/*r*³ = 4π²/(*G*·*M*_{T}). Isole *M*_{T}, puis calcule." },
     "bac25-masse": { nom: "*m*_{T}", unite: "kg", ex: "3,2 × 10^22", val: N25.m, p: { cr: 1 },
       bon: `*m*_{T} = 4π²·(*R*_{T} + *h*)³/(*G*·*T*²), avec *R*_{T} + *h* = ${sciF(N25.r, 3)} m et *T* = ${milliers(N25.T)} s. On trouve ${B(`${sciF(N25.m, 1)} kg`)}.`,
@@ -607,10 +607,12 @@ return monterLecon(root, (ctx) => {
         if (c.ok) { inp.value = c.val; ecrire(K.bon); fini(false); }
         inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
         const tester = () => {
-          const v = lireNombre(inp.value.replace(/\s*(kg|km|m|min|s|m[·.\/ ]?s[-⁻−\^0-9¹²]*)\.?\s*$/i, "")), rel = K.rel || 0.03;
+          const lu = lireGrandeur(inp.value, K.unite, lireNombre), v = lu.v, rel = K.rel || 0.03;
           if (!Number.isFinite(v)) { fb.textContent = `Écris un nombre, par exemple ${K.ex}.`; ctx.voir(fb); return; }
-          if (proche(v, K.val, { rel })) { c.ok = true; c.val = inp.value; ctx.memoriser(); ecrire(`Oui. ${K.bon}`); fini(true); $("#next").focus(); }
-          else { c.essais++; ctx.memoriser(); const p = K.pieges.find(([x]) => (x === 0 ? v === 0 : proche(v, x, { rel }))); ecrire(`<b>Pas tout à fait.</b> ${p ? p[1] : K.sinon}`); }
+          if (!lu.incompatible && proche(v, K.val, { rel })) { c.ok = true; c.val = inp.value; ctx.memoriser(); ecrire(`Oui. ${K.bon}`); fini(true); $("#next").focus(); }
+          else { c.essais++; ctx.memoriser(); // le piège le plus proche, pas le premier trouvé : deux erreurs donnent parfois des valeurs voisines
+            const p = K.pieges.filter(([x]) => (x === 0 ? v === 0 : proche(v, x, { rel }))).sort(([a], [b]) => Math.abs(v - a) - Math.abs(v - b))[0];
+            ecrire(`<b>Pas tout à fait.</b> ${lu.autre ? `Tu as écrit « ${lu.autre} ». On attend une valeur en ${K.unite}.` : p ? p[1] : K.sinon}`); }
           ctx.voir(fb);
         };
         ok.addEventListener("click", tester);
