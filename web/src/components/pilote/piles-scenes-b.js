@@ -82,7 +82,7 @@ export function scenesB(ctx, O) {
       this.c = {};
       Object.entries(CARTES).forEach(([cle, C]) => {
         const gg = E("g", {}, g), total = [...C.L, ...C.R].reduce((s, [, k]) => s + ST[k][4], 0) + 22, serre = Math.min(1, 492 / total);
-        let y = 116 + (520 - total * serre) / 2 + 40;
+        let y = 116 + (520 - total * serre) / 2 + 44;
         const pose = ([t, k], res) => { const [cls, x, anc, fs, h] = ST[k]; const e = lab(gg, x, y, t, res && k === "g" ? "pi-g s-a" : cls, anc, fs); y += h * serre; return e; };
         C.L.forEach((l) => pose(l, false)); y += 22;
         this.c[cle] = { gg, R: C.R.map((l) => pose(l, true)) };
@@ -104,19 +104,19 @@ export function scenesB(ctx, O) {
     build(g) {
       titre(g, "Ce que tu as compris", "");
       const I = [
-        ["Électrons dans le fil, ions dans les solutions et le pont.", "Sans pont salin, pas de courant."],
+        ["Électrons dans le fil, ions dans le pont.", "Sans pont salin, pas de courant."],
         ["*Q*_{r,i} < *K* : la réaction donne le sens des électrons.", "Le courant *I* va en sens inverse."],
-        ["Borne − : oxydation, anode. Borne + : réduction, cathode.", "C’est la réaction qui décide, pas le métal."],
+        ["Oxydation à la borne −, réduction à la borne +.", "C’est la réaction qui décide, pas le métal."],
         ["Une seule mesure suffit pour tout retrouver.", "Un signe, une masse, un sens : le reste suit."],
         ["Autant d’électrons cédés que captés.", "Double flèche aux électrodes, flèche simple au bilan."],
         ["*Q* = *I*·Δ*t* = *n*(e^{−})·*F*", "Des électrons aux moles, des moles à la masse."],
         ["La pile s’use : *Q*_{r} monte vers *K*.", "Le premier réactif épuisé fixe la durée."],
       ];
       this.items = I.map((l, i) => {
-        const gg = E("g", {}, g), y = 128 + i * 82;
-        lab(gg, 56, y + 14, String(i + 1), "pi-g s-ink", "start", 28);
-        lab(gg, 104, y, l[0], "pi-l s-ink", "start", 25);
-        lab(gg, 104, y + 34, l[1], "pi-s s-c", "start", 24);
+        const gg = E("g", {}, g), y = 124 + i * 78;
+        lab(gg, 180, y + 14, String(i + 1), "pi-g s-ink", "start", 28);
+        lab(gg, 228, y, l[0], "pi-l s-ink", "start", 25);
+        lab(gg, 228, y + 34, l[1], "pi-s s-c", "start", 24);
         return gg;
       });
     },

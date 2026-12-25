@@ -78,7 +78,7 @@ export function scenesA(ctx, O) {
       this.iN = lab(this.ionG, 440, TY + 9, "NO_{3}^{−}", "pi-l s-ink", "middle", 25);
       this.iK = lab(this.ionG, 560, TY + 9, "K^{+}", "pi-l s-ink", "middle", 25);
       this.ifG = E("g", {}, this.pontG);
-      this.fN = fleche(this.ifG, 470, 402, 400, 402); this.fK = fleche(this.ifG, 530, 402, 600, 402);
+      this.fN = fleche(this.ifG, 490, TY, 450, TY); this.fK = fleche(this.ifG, 510, TY, 556, TY);
       // le fil et l’appareil
       this.filG = E("g", {}, P);
       E("path", { d: `M${XG} ${YP0} L${XG} ${YF} L${XD} ${YF} L${XD} ${YP0}`, class: "k-ink nofill", "stroke-width": 4, "stroke-linejoin": "round" }, this.filG);
@@ -125,9 +125,10 @@ export function scenesA(ctx, O) {
       this.dep = E("path", { d: "M384 330 q-10 14 0 28 q-12 16 0 32 q-10 16 0 32 q-12 16 0 32 q-8 14 0 28 l0 36 L476 518 L476 482 q10 -14 0 -28 q12 -16 0 -32 q10 -16 0 -32 q12 -16 0 -32 q8 -14 0 -28 Z", class: "f-a k-a", "stroke-width": 2.5 }, B);
       this.depT = lab(B, 430, 432, "Cu", "pi-g s-ink", "middle", 28);
       lab(B, 430, 622, "solution de sulfate de cuivre", "pi-s s-c", "middle", 24);
-      E("rect", { x: 566, y: 180, width: 26, height: 300, rx: 13, class: "s-bg k-ink", "stroke-width": 3 }, B);
-      E("circle", { cx: 579, cy: 492, r: 24, class: "s-a k-ink", "stroke-width": 3 }, B);
-      this.thC = E("rect", { x: 573, width: 12, class: "s-a" }, B);
+      const TG = this.thG = E("g", {}, B);                  // le thermomètre : il paraît avec la réponse
+      E("rect", { x: 566, y: 180, width: 26, height: 300, rx: 13, class: "s-bg k-ink", "stroke-width": 3 }, TG);
+      E("circle", { cx: 579, cy: 492, r: 24, class: "s-a k-ink", "stroke-width": 3 }, TG);
+      this.thC = E("rect", { x: 573, width: 12, class: "s-a" }, TG);
       this.thF = fleche(B, 690, 380, 690, 280, true);
       this.thT = lab(B, 712, 340, "il chauffe", "pi-l s-a", "start", 25);
 
@@ -152,17 +153,18 @@ export function scenesA(ctx, O) {
       lab(R, 180, 290, "Zn", "pi-g s-ink", "middle", 28);
       lab(R, 246, 446, "Cu^{2+}", "pi-l s-ink", "middle", 25);
       lab(R, 180, 570, "un seul bécher", "pi-s s-c", "middle", 24);
-      [[560, "Zn", 480, ""], [850, "Cu", 921, "Cu^{2+}"]].forEach(([cx, m, xi, ion]) => {
-        bleu(becher(R, cx, 300, 230, 220, 0.24), ion ? 1 : 0.3);
+      [[560, "Zn", 489, "Zn^{2+}"], [850, "Cu", 921, "Cu^{2+}"]].forEach(([cx, m, xi, ion]) => {
+        bleu(becher(R, cx, 300, 230, 220, 0.24), m === "Cu" ? 1 : 0.3);
         E("rect", { x: cx - 28, y: 250, width: 56, height: 220, class: "s-bg k-ink", "stroke-width": 3.5 }, R);
         lab(R, cx, 290, m, "pi-g s-ink", "middle", 28);
         lab(R, xi, 486, ion, "pi-l s-ink", "middle", 25);
       });
       E("path", { d: "M560 250 L560 190 L850 190 L850 250", class: "k-ink nofill", "stroke-width": 4, "stroke-linejoin": "round" }, R);
-      E("path", { d: "M640 440 L640 290 L770 290 L770 440", class: "k-dim nofill", "stroke-width": 14, "stroke-linejoin": "round" }, R);
+      E("path", { d: "M640 440 L640 290 L770 290 L770 440", class: "k-ink nofill", "stroke-width": 26, "stroke-linejoin": "round" }, R);
+      E("path", { d: "M640 441 L640 290 L770 290 L770 441", class: "nofill", "stroke-width": 19, "stroke-linejoin": "round" }, R).style.stroke = "var(--st-bg)";
       lab(R, 705, 570, "la pile", "pi-s s-c", "middle", 24);
       this.rv = E("g", {}, R);
-      E("path", { d: "M244 418 Q240 388 212 388", class: "k-a nofill", "stroke-width": 5, "marker-end": "url(#piarwA)" }, this.rv);
+      E("path", { d: "M210 388 Q242 388 246 414", class: "k-a nofill", "stroke-width": 5, "marker-end": "url(#piarwA)" }, this.rv);
       lab(this.rv, 180, 398, "e^{−}", "pi-g s-a", "middle", 28);
       line(this.rv, 640, 160, 770, 160, "k-a", 5, { "marker-end": "url(#piarwA)" });
       lab(this.rv, 626, 168, "e^{−}", "pi-g s-a", "end", 28);
@@ -176,6 +178,7 @@ export function scenesA(ctx, O) {
       if (j === "becher") {
         show(this.dep, p.dep); show(this.depT, p.dep);
         bleu(this.bb, 1 - 0.45 * p.dep);
+        show(this.thG, clamp(p.th * 5, 0, 1));
         const h = 70 + 150 * clamp(p.th, 0, 1);
         this.thC.setAttribute("y", (480 - h).toFixed(1)); this.thC.setAttribute("height", h.toFixed(1));
         show(this.thF, clamp(p.th * 2 - 1, 0, 1)); show(this.thT, clamp(p.th * 2 - 1, 0, 1));
@@ -205,10 +208,16 @@ export function scenesA(ctx, O) {
       const bA = p.app, noms = p.brn === 1 ? [bA, "COM"] : p.brn === 2 ? ["COM", bA] : ["", ""];
       setFx(this.bG, noms[0]); setFx(this.bD, noms[1]);
 
-      show(this.pontG, p.pont); show(this.ionG, p.ion);
+      show(this.pontG, p.pont);
       const ib = clamp(p.ib, 0, 1), s = gNeg ? 1 : -1;       // NO₃⁻ va vers la borne −
-      this.iN.setAttribute("x", (500 - s * lerp(56, 92, ib)).toFixed(1)); this.iK.setAttribute("x", (500 + s * lerp(56, 92, ib)).toFixed(1));
-      show(this.ifG, ib);
+      // avant la réponse, chaque ion est dessiné du côté où il ne va pas : la figure ne la donne pas. Ils s’effacent, puis
+      // reparaissent au milieu et s’écartent, chacun avec sa flèche.
+      const av = ib < 0.4, ec = av ? -56 : lerp(56, 92, clamp((ib - 0.4) / 0.6, 0, 1));
+      this.iN.setAttribute("x", (500 - s * ec).toFixed(1)); this.iK.setAttribute("x", (500 + s * ec).toFixed(1));
+      show(this.ionG, p.ion * (av ? 1 - ib / 0.4 : clamp((ib - 0.4) / 0.2, 0, 1)));
+      const a1 = s > 0 ? [490, 450] : [510, 550], a2 = s > 0 ? [510, 556] : [490, 444];
+      pose(this.fN, ...a1); pose(this.fK, ...a2);
+      show(this.ifG, clamp((ib - 0.8) / 0.2, 0, 1));
 
       /* électrons : une file régulière qui avance d’un nombre entier de places, de la borne − à la borne + */
       show(this.elG, p.el); show(this.elF, p.el);

@@ -93,7 +93,7 @@ export function monterPilote(root) {
       },
       {
         cle: "separer-pari", beat: 0, scene: "circuit",
-        set: CI({ d: "", io: 0, tit: "Les deux réactifs séparés", sub: "le zinc à gauche, la solution bleue à droite" }),
+        set: CI({ d: "", io: 0, tit: "Les deux réactifs séparés", sub: "chacun dans son bécher", cl: 1, cg: "lame de zinc", cd: "solution bleue" }),
         text: [{ t: "Et si on séparait les deux réactifs, pour récupérer autre chose que de la chaleur ?", fort: true }, "Le zinc est dans un bécher, la solution bleue dans un autre. Plus rien ne se passe."],
         pari: {
           tranche: "pont", label: "Pour que du cuivre se dépose, sans tout perdre en chaleur, il faut…",
@@ -172,7 +172,7 @@ export function monterPilote(root) {
       },
       {
         cle: "pont", beat: 2, scene: "circuit",
-        set: MONTE({ vl: 1, lec: `${iMa} mA`, tit: "On ferme le circuit", sub: "un pont entre les deux solutions" }), sujet: "le rôle du pont salin",
+        set: MONTE({ lec: `${iMa} mA`, tit: "On ferme le circuit", sub: "un pont entre les deux solutions" }), seq: [{ p: { vl: 1 }, d: 300 }], sujet: "le rôle du pont salin",
         text: ["On pose un [[pont|pont salin]] : un tube rempli d’une solution de nitrate de potassium. Cette fois, un courant passe, et il dure."],
         pari: {
           label: "Dans le pont circulent…", reveal: [{ p: { ion: 1 }, d: 600 }],
@@ -225,7 +225,7 @@ export function monterPilote(root) {
         set: MONTE({ tit: "La pile zinc-cuivre", sub: `${vMl} mL de chaque solution, à ${cM} mol·L^{−1}` }), sujet: "du critère d’évolution au sens des électrons",
         text: ["La réaction Zn + Cu²⁺ ⇄ Zn²⁺ + Cu est la même que dans le bécher.", `Au départ, les deux ions ont la même concentration : Q_r,i = 1. Et K = ${kCu} (sujet 2012, PC).`],
         pari: {
-          label: "Les électrons vont…", reveal: [{ p: { el: 1 }, d: 400 }, { p: { u: 1 }, d: 2600 }],
+          label: "D’après Q_r,i et K, les électrons vont…", reveal: [{ p: { el: 1 }, d: 400 }, { p: { u: 1 }, d: 2600 }],
           apres: { html: "<p>Q_r,i &lt; K : sens direct. Le zinc cède 2 électrons, l’ion Cu²⁺ les capte à la surface du cuivre. C’est le critère qui donne le sens.</p>" },
           ...VF([
             ["du zinc au cuivre, par le fil", true, "Oui : Q_r,i est sous K, donc le sens direct. Le zinc cède, et le fil conduit."],
@@ -236,7 +236,7 @@ export function monterPilote(root) {
       },
       {
         cle: "courant-pari", beat: 3, scene: "circuit",
-        set: MONTE({ el: 1, tit: "Électrons et courant", sub: "le même fil, deux flèches" }),
+        set: MONTE({ el: 1, tit: "Électrons et courant", sub: "dans le fil" }),
         text: ["Dans le fil, les électrons vont du zinc au cuivre. On cherche maintenant le sens du courant I."],
         pari: {
           label: "Dans le fil, le courant I va…", reveal: [{ p: { ci: 1 }, d: 600 }, { p: { u: 1 }, d: 2200 }],
@@ -378,7 +378,7 @@ export function monterPilote(root) {
       {
         cle: "rappel", beat: 5, scene: "circuit",
         set: MONTE({ g: "Cu", d: "Ni", neg: "d", tit: "La pile nickel-cuivre", sub: "une seule information" }), sujet: "de la masse perdue à la polarité",
-        text: ["Mi-parcours : une pause, puis un rappel.", "Une pile nickel-cuivre débite. On pèse les lames : celle de nickel a perdu de la masse."],
+        text: ["Mi-parcours : un rappel.", "Une pile nickel-cuivre débite. On pèse les lames : celle de nickel a perdu de la masse."],
         verifie: {
           label: "La borne + est…", reveal: [{ p: { us: 1 }, d: 1200 }, { p: { el: 1 }, d: 300 }, { p: { u: 1, sg: 1 }, d: 2000 }],
           apres: { html: "<p>La chaîne : masse perdue, donc oxydation, donc anode, donc borne −. L’autre lame est la borne +.</p>" },
@@ -450,7 +450,7 @@ export function monterPilote(root) {
           label: "S’épuise d’abord…", reveal: [{ p: { us: 0.5, ep: 1 }, d: 2400 }, { p: { lec: "0 mA", cg: "il reste du zinc", cd: "presque plus d’ions Cu^{2+}", sub: "la pile ne débite plus" }, d: 1 }],
           apres: { html: `<p>n(Cu²⁺) = ${nCu} mol : quatre fois moins que de zinc. Avec K = ${kCu}, la réaction va presque jusqu’au bout : les ions Cu²⁺ sont pratiquement épuisés.</p>` },
           ...BET([
-            ["la lame de zinc.", "Regarde la figure : il reste du zinc quand le courant s’arrête. Compare les moles, pas ce que tu vois."],
+            ["la lame de zinc.", "Il reste du zinc quand le courant s’arrête : ce n’est pas lui qui s’épuise. Compare les moles."],
             ["les ions Cu²⁺ de la solution.", "Regarde la figure : la solution se vide de ses ions Cu²⁺, et il reste du zinc.", 1],
             ["les deux en même temps.", "Il faudrait autant de moles de zinc que d’ions Cu²⁺. Compare-les, puis regarde la figure."],
           ]),
@@ -464,7 +464,7 @@ export function monterPilote(root) {
       /* ===== 8. Au bac ===== */
       {
         cle: "bac24-geste", beat: 8, scene: "bac", set: BC("s2024"), sujet: "trouver la borne + avec un ampèremètre (sujet 2024)",
-        text: ["Bac PC 2024, rattrapage : une pile fer-zinc. Lis l’énoncé et la première question."],
+        text: ["Bac PC 2024, rattrapage : une pile fer-zinc."],
         html: () => cite("L’ampèremètre est branché de façon que sa borne COM (pôle négatif) soit reliée à l’électrode de zinc. A un instant de date t₀ = 0 on ferme le circuit et l’ampèremètre affiche la valeur constante positive I = 500 mA de l’intensité du courant électrique durant Δt = t₁ − t₀ = 10 min.")
           + copie(`(${pt(B24.bar[0])}) « 1- Indiquer, en justifiant, l’électrode positive de la pile. »`),
         pari: {
@@ -509,11 +509,11 @@ export function monterPilote(root) {
       },
       {
         cle: "bac21-bilan", beat: 8, scene: "bac", set: BC("s2021"), sujet: "écrire un bilan depuis le schéma conventionnel (sujet 2021)",
-        text: [`À toi. Bac PC 2021, rattrapage : une pile nickel-argent. Chaque question vaut ${pt(B21.bar)}. La première est rédigée.`],
-        html: () => copie("« 1) Préciser parmi les deux électrodes de nickel et d’argent, celle au niveau de laquelle se produit la réaction d’oxydation. Justifier votre réponse. »", "<b>1)</b> Dans le schéma, le nickel est à la borne −. L’oxydation a lieu à la borne −, donc sur l’électrode de nickel.")
-          + copie("« 2) Ecrire l’équation bilan de la réaction lors du fonctionnement de la pile. »"),
+        text: [`À toi. Bac PC 2021, rattrapage : une pile nickel-argent. Chaque question vaut ${pt(B21.bar)}.`],
+        html: () => copie("« 2) Ecrire l’équation bilan de la réaction lors du fonctionnement de la pile. »"),
         pari: {
           label: "Tu écris…", reveal: [{ p: { n: 1 }, d: 700 }],
+          apres: { html: "<p class=\"small\">La question 1 demandait l’électrode de l’oxydation. Une copie possible :</p>" + copie("« 1) Préciser parmi les deux électrodes de nickel et d’argent, celle au niveau de laquelle se produit la réaction d’oxydation. Justifier votre réponse. »", "<b>1)</b> Dans le schéma, le nickel est à la borne −. L’oxydation a lieu à la borne −, donc sur l’électrode de nickel.") },
           ...VF([
             ["Ni + 2 Ag⁺ → Ni²⁺ + 2 Ag", true, "Oui : le nickel cède 2 électrons, et il faut deux ions Ag⁺ pour les capter."],
             ["Ni²⁺ + 2 Ag → Ni + 2 Ag⁺", false, "Ce bilan est écrit à l’envers : il ferait maigrir l’argent, alors que le nickel est la borne −.", "Quel métal s’oxyde ? Il doit être consommé, donc écrit avant la flèche."],
@@ -528,7 +528,7 @@ export function monterPilote(root) {
       },
       {
         cle: "bac21-conc", beat: 8, scene: "bac", set: BC("s2021", 2), ctl: "calc", etats: [{ p: { n: 3 } }], needLabel: "Calcule d’abord", sujet: "une concentration en fin de réaction (sujet 2021)",
-        text: [`Le nickel immergé, ${sciH(B21.n, 2)} mol, est passé en solution. Dernière question du sujet sur cette pile. Donne deux ou trois chiffres.`],
+        text: [`Le nickel immergé, ${sciH(B21.n, 1)} mol, est passé en solution. Dernière question du sujet sur cette pile. Donne deux ou trois chiffres.`],
         html: () => cite("4) Calculer, à la fin de la réaction, la concentration effective des ions Ni²⁺."),
       },
       {
@@ -538,7 +538,7 @@ export function monterPilote(root) {
       },
       {
         cle: "bac-redige", beat: 8, scene: "bac", set: BC("s2012"), sujet: "rédiger l’expression et la valeur de Δt_max (sujet 2012)",
-        text: ["Une dernière, sans aide : Bac PC 2012, session normale. Les données sont sur la figure. ℱ est le faraday."],
+        text: ["Une dernière, sans aide : Bac PC 2012, session normale. ℱ est le faraday."],
         html: () => copie(`(${pt(B12.bar)}) « 3- Au cours du fonctionnement de la pile, le circuit est traversé par un courant d’intensité constante I = 75 mA. Trouver l’expression de la durée maximale de fonctionnement de la pile Δt_max, en fonction de : <span class="nw">[Cu²⁺(aq)]<sub>i</sub>,</span> <i>V</i>, ℱ et I, puis calculer Δt_max. »`),
         etats: [{ p: { n: 2 } }],
         redige: {
@@ -550,7 +550,7 @@ export function monterPilote(root) {
             { t: "J’ai trouvé l’expression <span class=\"nw\">Δt_max = 2·[Cu²⁺]_i·<i>V</i>·ℱ / I.</span>", p: 0.25 },
             { t: `J’ai calculé <span class="nw">Δt_max ≈ ${sciH(B12.dt)} s,</span> avec l’unité.`, p: 0.25 },
           ],
-          note: `Écrire environ 1 h ${ent(B12.min - 60)} min est juste aussi. Passer par un tableau d’avancement aussi. Le sujet compte 1 point ; le partage ligne par ligne est le nôtre.`,
+          note: `Écrire environ 1 h ${ent(B12.min - 60)} min est juste aussi. Un tableau d’avancement est accepté aussi. Le sujet compte 1 point ; le partage ligne par ligne est le nôtre.`,
         },
       },
 
@@ -591,7 +591,7 @@ export function monterPilote(root) {
         sinon: "Ce n’est pas la bonne valeur. Deux pas : Q = I·Δt, avec I en ampères et Δt en secondes ; puis n(e⁻) = Q / F.",
       },
       masse: {
-        nom: "Δm(Zn)", unite: "mg", ex: "−12", val: HEURE.dmZn, rel: 0.025, p: { us: 0.1, cl: 1 },
+        nom: "Δm(Zn)", unite: "mg", ex: "+30 ou −12", val: HEURE.dmZn, rel: 0.025, p: { us: 0.1, cl: 1, sub: "trop peu pour se voir à l’œil nu" },
         bon: `La lame perd ${nZnH} × ${mZn} ≈ ${fr(-HEURE.dmZn / 1000, 3)} g : Δm ≈ <b>−${dmZ} mg</b>. Le signe − dit que la masse finale est plus petite. La lame de cuivre, elle, gagne ${dmC} mg.`,
         pieges: [
           [-HEURE.dmZn, "La valeur est bonne, le signe manque : la lame de zinc s’oxyde, elle perd de la masse. Δm = m(fin) − m(début) est négatif."],
@@ -670,8 +670,12 @@ export function monterPilote(root) {
     STEPS.forEach((st) => { if (st.ctl === "calc") st.need = () => !!(S.calc[st.cle] && S.calc[st.cle].ok); });
 
     // l’unité que l’élève a pu taper après son nombre
-    const UNITE = /\s*(mol(?:es?)?\s*[·.\/*]?\s*L\b.*|mmol|mol(?:es?)?|mg|milligrammes?|kg|g|grammes?|min(?:utes?)?|s|secondes?|h|heures?|C|coulombs?)\.?\s*$/i;
-    const nomUnite = (u) => { const t = u.trim().toLowerCase(); return /^mol.*l/.test(t.replace(/^moles?/, "mol")) ? "mol/l" : /^mmol/.test(t) ? "mmol" : /^mol/.test(t) ? "mol" : /^(mg|mil)/.test(t) ? "mg" : /^min/.test(t) ? "min" : t[0]; };
+    const UNITE = /\s*(m?mol(?:es?)?\s*[·.\/*]?\s*L\b.*|mmol|mol(?:es?)?|mg|milligrammes?|kg|g|grammes?|min(?:utes?)?|s|secondes?|h|heures?|C|coulombs?)\.?\s*$/i;
+    const nomUnite = (u) => { const t = u.trim().toLowerCase(); return /^m?mol.*l/.test(t.replace(/^(m?mol)es?/, "$1")) ? (/^mm/.test(t) ? "mmol/l" : "mol/l") : /^mmol/.test(t) ? "mmol" : /^mol/.test(t) ? "mol" : /^(mg|mil)/.test(t) ? "mg" : /^min/.test(t) ? "min" : t[0]; };
+
+    const GRANDEUR = { h: "temps", min: "temps", s: "temps", mol: "matière", mmol: "matière", "mol/l": "concentration", "mmol/l": "concentration", mg: "masse", g: "masse", k: "masse", c: "charge" };
+    // « 5 h 22 min » : une durée en heures et minutes, quand on demande des heures
+    const heures = (t) => { const x = t.trim().match(/^(\d+)\s*h(?:eures?)?\s*(\d{1,2})\s*(?:min(?:utes?)?)?\.?$/i); return x && +x[2] < 60 ? +x[1] + x[2] / 60 : null; };
 
     const CTL = {
       // l’élève tape sa valeur ; une erreur connue est nommée, une autre renvoie à la méthode (repris de « radioactivite »)
@@ -683,14 +687,21 @@ export function monterPilote(root) {
         init(st) {
           const C = CALC[st.cle], c = S.calc[st.cle] || (S.calc[st.cle] = { ok: false, vu: false, val: "", essais: 0 });
           const inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene];
-          const fini = () => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); Object.assign(sc.p, C.p); sc.render(); ctx.majNav(); };
+          const fini = () => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); Object.assign(sc.p, st.base, C.p); sc.render(); ctx.majNav(); };
           if (c.ok) { inp.value = c.val; fb.innerHTML = ctx.html(P2(C.bon)); fini(); }
           inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
           const tester = () => {
-            const mU = inp.value.match(UNITE), v = lireNombre(mU ? inp.value.slice(0, mU.index) : inp.value), rel = C.rel || 0.03;
+            const hm = C.unite === "h" ? heures(inp.value) : null, mU = hm == null ? inp.value.match(UNITE) : null, rel = C.rel || 0.03;
+            const v = hm != null ? hm : lireNombre(mU ? inp.value.slice(0, mU.index) : inp.value);
             if (!Number.isFinite(v)) { fb.innerHTML = `Écris un nombre, par exemple ${C.ex}.`; return; }
             // une autre unité que celle demandée : on le dit, sans compter d’essai
-            if (mU && nomUnite(mU[1]) !== nomUnite(C.unite)) { fb.innerHTML = `Ton résultat est en ${mU[1].trim()}. On le demande en ${C.unite} : convertis-le.`; return; }
+            const u = mU && nomUnite(mU[1]), voulue = nomUnite(C.unite);
+            if (u && u !== voulue) {
+              const p = GRANDEUR[u] !== GRANDEUR[voulue] && C.pieges.find(([x]) => proche(v, x, { rel }));
+              fb.innerHTML = ctx.html(P2(p ? p[1] : GRANDEUR[u] !== GRANDEUR[voulue] ? `Une réponse en ${mU[1].trim()} n’est pas la grandeur demandée. On cherche un résultat en ${C.unite}.`
+                : proche(v, C.val, { rel }) ? `Le nombre est bon, pas l’unité : ce résultat est en ${C.unite}.` : `Ton résultat est en ${mU[1].trim()}. On le demande en ${C.unite} : convertis-le.`));
+              ctx.voir(fb); return;
+            }
             if (proche(v, C.val, { rel })) { c.ok = true; c.val = inp.value; ctx.memoriser(); fb.innerHTML = `Oui. ${ctx.html(P2(C.bon))}`; fini(); $("#next").focus(); }
             else { c.essais++; ctx.memoriser(); const p = C.pieges.find(([x]) => proche(v, x, { rel })); fb.innerHTML = ctx.html(P2(`<b>Pas tout à fait.</b> ${p ? p[1] : C.sinon}`)); }
             ctx.voir(fb);
@@ -701,6 +712,9 @@ export function monterPilote(root) {
         },
       },
     };
+
+    // une carte change d’un coup : ses lignes de résultat aussi, sinon celles de la carte neuve se lisent avant la question
+    STEPS.forEach((st) => { if (st.scene === "bac") st.d = 1; });
 
     /* ---------- mise en forme de tous les textes ---------- */
     const pP = (p) => (typeof p === "string" ? P2(p) : { ...p, t: P2(p.t) });
@@ -751,7 +765,8 @@ export function monterPilote(root) {
       const b2 = bet("courant-pari"); if (b2 != null) bets.push(b2 ? "tu savais que I va à l’inverse des électrons" : "tu faisais aller I comme les électrons");
       const b3 = bet("renverser-pari"); if (b3 != null) bets.push(b3 ? "tu avais prévu que le cuivre changerait de signe" : "tu pensais que le cuivre garderait son signe");
       const b4 = bet("limitant-pari"); if (b4 != null) bets.push(b4 ? "tu avais compté les moles avant de choisir le réactif épuisé" : "tu n’avais pas vu que les ions Cu²⁺ s’épuisent les premiers");
-      return `<p class="res">${P2(phrase)}</p><a class="lien-exos" href="/pilote/piles/exercices">Faire les exercices →</a>
+      const cle = Object.keys(CALC), seuls = cle.filter((k) => S.calc[k] && S.calc[k].ok && !S.calc[k].vu).length;
+      return `<p class="res">${P2(phrase)}</p><p class="res">Calculs trouvés sans ouvrir la solution : <b>${seuls} sur ${cle.length}</b>.</p><a class="lien-exos" href="/pilote/piles/exercices">Faire les exercices →</a>
 <details class="detail"><summary>Voir le détail</summary><div class="pari-k">Les pièges, un par un</div><ul class="prof">${P2(rows)}</ul>${bets.length ? `<p class="small">Tes paris : ${P2(bets.join(" ; "))}.</p>` : ""}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Du critère au sens du courant.</li><li>Le schéma conventionnel.</li><li>Une seule information, toute la pile.</li><li>Les deux équations et le bilan.</li><li>La masse d’une lame.</li><li>La durée maximale de fonctionnement.</li><li>Concentration et charge débitée.</li><li>Les idées fausses, une à une.</li></ol></div></details>`;
     }
 

@@ -79,7 +79,7 @@ function tire(f, ok) {
 const DUREES = [[10, "min"], [15, "min"], [20, "min"], [30, "min"], [45, "min"], [1, "h"], [1.5, "h"], [2, "h"], [3, "h"]];
 const enS = ([v, u]) => v * (u === "h" ? 3600 : 60);
 const dTex = ([v, u]) => `${dn(v)}\\ ${m(u)}`;
-const FARADAY = `$F=${FTEX}\\ ${m("C\\cdot mol^{-1}")}$`;
+const FARADAY = `\${F=${FTEX}\\ ${m("C\\cdot mol^{-1}")}}$`;
 
 /* ---------- les étiquettes d’erreur ---------- */
 const E = {
@@ -128,7 +128,7 @@ export const EXERCICES = [
       const e = (d, a) => `électrons : ${d.n} → ${a.n}`, c = (d, a) => `$I$ : ${d.n} → ${a.n}`;
       return {
         enonce: `<p>Une pile associe les couples $${m(ION(R))}/${m(R.s)}$ et $${m(ION(P))}/${m(P.s)}$. On écrit la réaction ainsi :</p>${eq}`
-          + `<p>Sa constante d’équilibre vaut $K=${Ktex}$ (${env ? "calculée à partir d’un" : "d’après un"} sujet PC de ${S.an}).</p>`
+          + `<p>Sa constante d’équilibre vaut \${K=${Ktex}}$ (${env ? "calculée à partir d’un" : "d’après un"} sujet PC de ${S.an}).</p>`
           + `<p>Au départ : $[${m(ION(R))}]_i=${dn(cR)}\\ ${m("mol\\cdot L^{-1}")}$ et $[${m(ION(P))}]_i=${dn(cP)}\\ ${m("mol\\cdot L^{-1}")}$.</p>`,
         questions: [
           { type: "qcm", q: "Quand la pile débite, le système évolue dans…", options: h.melange([
