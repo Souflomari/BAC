@@ -23,7 +23,7 @@ export function scenesB(ctx, O, { FIN, CHAINES }) {
       const cadre = (y0, L, t, cache) => {
         const gg = E("g", {}, g), dans = cache ? E("g", {}, gg) : gg; bloc(gg, 30, y0 - 96, t, 15, "ep-p s-ink", "start");
         E("line", { x1: 310, y1: y0, x2: 970, y2: y0, class: "k-ink", "stroke-width": 4 }, gg);
-        L.forEach((v, i) => { const x = 330 + i * 107, h = v * 330; fx(gg, x + 40, y0 + 38, ALLELES[i][0], "ep-p s-ink", "middle"); if (v > 0) E("rect", { x, y: y0 - h, width: 80, height: h, class: "ep-barre", "stroke-width": 4 }, dans); fx(dans, x + 40, y0 - h - 14, v ? fr(v, 2) : "perdu", v ? "ep-n s-ink" : "ep-n s-a", "middle"); });
+        L.forEach((v, i) => { const x = 330 + i * 107, h = v * 330; fx(gg, x + 40, y0 + 38, ALLELES[i][0], "ep-p s-ink", "middle"); if (v > 0) E("rect", { x, y: y0 - h, width: 80, height: h, class: "ep-barre", "stroke-width": 4 }, dans); fx(dans, x + 40, y0 - h - 14, v ? fr(v) : "perdu", v ? "ep-n s-ink" : "ep-n s-a", "middle"); });
         if (cache) { this.ap = dans; this.q = fx(gg, 640, y0 - 70, "?", "ep-g s-dim", "middle"); }
       };
       cadre(320, ALLELES.map((a) => a[1]), "avant : 20 000 individus", 0);

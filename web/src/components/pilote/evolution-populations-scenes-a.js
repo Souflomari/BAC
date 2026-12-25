@@ -9,7 +9,7 @@
  *     dans des boîtes (`col`) ; `pop`, vingt survivants et leurs quarante allèles (`al`).
  * Les séries sont calculées par evolution-populations-outils.js.
  */
-import { PLAT, RECESSIF, DERIVE, SERRES, FIXES, ILE, ILES_A, ILES_B, ATOLL, AILES, PING, PETITE, GRANDE, lisse, clamp, lerp, fr } from "./evolution-populations-outils.js";
+import { PLAT, RECESSIF, DERIVE, SERRES, FIXES, ILE, ILES_A, ILES_B, ATOLL, AILES, PING, PETITE, lisse, clamp, lerp, fr } from "./evolution-populations-outils.js";
 
 const f1 = (v) => Number(v).toFixed(1);
 const pts = (L) => L.map((v, i) => [i, v]);
@@ -25,12 +25,12 @@ export function scenesA(ctx, O) {
     plat: { C: [{ ...UN, G: 10, pas: 2, y: fB, L: [PLAT], dep: 0.7 }] },
     recessif: { C: [{ ...UN, G: 10, pas: 2, y: fb, L: [RECESSIF], dep: 0.3, fin: RECESSIF[10] }] },
     derive: { C: [{ ...UN, G: 10, pas: 2, y: fB, L: DERIVE, dep: 0.7 }] },
-    taille: { C: [{ ...GAU, G: 10, pas: 5, y: fB, L: DERIVE, dep: 0.7, note: `${PETITE} individus`, la: 1 }, { ...DRO, G: 10, pas: 5, y: "", L: SERRES, dep: 0.7, note: `1 000 individus` }] },
+    taille: { C: [{ ...GAU, nt: 10, G: 10, pas: 5, y: fB, L: DERIVE, dep: 0.7, note: `${PETITE} individus`, la: 1 }, { ...DRO, nt: 10, G: 10, pas: 5, y: "", L: SERRES, dep: 0.7, note: `1 000 individus` }] },
     fixation: { C: [{ ...UN, G: 100, pas: 20, y: fB, L: FIXES, dep: 0.7, la: 1 }] },
     atoll: { C: [{ ...UN, G: 10, pas: 2, y: "fréquence de l’allèle m", L: [ATOLL], dep: PING.q, max: 0.4, bande: [Math.sqrt(0.05), Math.sqrt(0.1)] }] },
     ile: { C: [{ ...UN, G: 40, pas: 10, y: fB, L: [ILE.L], dep: ILE.p0, ref: ILE.pc }] },
-    deux: { C: [{ ...GAU, G: 20, pas: 10, y: fB, L: ILES_A, dep: 0.5, la: 1, note: "à gauche", eff: `${fr(2000)} individus` }, { ...DRO, G: 20, pas: 10, y: "", L: ILES_B, dep: 0.5, la: 1, note: "à droite", eff: `${PETITE} individus` }] },
-    ailes: { C: [{ ...UN, G: 50, pas: 10, y: "fréquence de « ailes vestigiales »", P: [lisse(AILES)], L: [], la: 1 }] },
+    deux: { C: [{ ...GAU, G: 20, pas: 10, y: fB, L: ILES_A, dep: 0.5, la: 1, note: "à gauche", eff: "2 000 individus" }, { ...DRO, G: 20, pas: 10, y: "", L: ILES_B, dep: 0.5, la: 1, note: "à droite", eff: `${PETITE} individus` }] },
+    ailes: { C: [{ ...UN, G: 50, pas: 5, nt: 10, y: "fréquence de « ailes vestigiales »", P: [lisse(AILES)], L: [], la: 1 }] },
   };
   const Y0 = 600, Y1 = 180;
   scene("generations", {
@@ -41,7 +41,7 @@ export function scenesA(ctx, O) {
         const gg = (this.G[k] = E("g", {}, g)); gg.__c = JEUX[k].C.map((c) => {
           const M = c.max || 1, X = (v) => c.x0 + ((c.x1 - c.x0) * v) / c.G, Y = (v) => Y0 - ((Y0 - Y1) * v) / M, val = [];
           if (c.bande) { val.push(E("rect", { x: c.x0, y: Y(c.bande[1]), width: c.x1 - c.x0, height: Y(c.bande[0]) - Y(c.bande[1]), class: "ep-bande" }, gg)); val.push(fx(gg, c.x0 + 24, Y(c.bande[1]) - 14, "ce qu’il faut pour 5 à 10 malades sur 100", "ep-p s-ink")); }
-          for (let i = 0; i <= 4; i++) { const v = (M * i) / 4, yy = Y(v); E("line", { x1: c.x0, y1: yy, x2: c.x1, y2: yy, class: i ? "k-line" : "k-ink", "stroke-width": i ? 2 : 4 }, gg); fx(gg, c.x0 - 14, yy + 10, fr(v, 2), "ep-p s-ink", "end"); }
+          for (let i = 0, nt = c.nt || 4; i <= nt; i++) { const v = (M * i) / nt, yy = Y(v); E("line", { x1: c.x0, y1: yy, x2: c.x1, y2: yy, class: i ? "k-line" : "k-ink", "stroke-width": i ? 2 : 4 }, gg); fx(gg, c.x0 - 14, yy + 10, fr(v, 2), "ep-p s-ink", "end"); }
           E("line", { x1: c.x0, y1: Y0, x2: c.x0, y2: Y1 - 14, class: "k-ink", "stroke-width": 4 }, gg);
           for (let v = 0; v <= c.G; v += c.pas) { E("line", { x1: X(v), y1: Y0, x2: X(v), y2: Y0 + 10, class: "k-ink", "stroke-width": 4 }, gg); fx(gg, X(v), Y0 + 44, String(v), "ep-p s-ink", "middle"); }
           if (c.y) fx(gg, c.x0 - 70, Y1 - 36, c.y, "ep-p s-ink");

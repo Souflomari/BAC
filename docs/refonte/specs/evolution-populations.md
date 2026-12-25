@@ -33,7 +33,7 @@ Les facteurs tombent dans sept sujets de notre dépôt, pour 1,5 à 4 points [D�
 
 ## 2. La chaîne des idées
 
-1. **Quand une condition manque, p change.**
+1. **Quatre facteurs font changer p** (des unions non au hasard changent les génotypes, pas p).
 2. **La mutation crée un allèle, au hasard, avant que le milieu ne trie.** Seule, elle est très lente.
 3. **La sélection est un tri.** Avantage → survie → reproduction → transmission → fréquence. Le milieu décide de ce qui avantage.
 4. **Le récessif se cache** chez les porteurs, que le tri ne voit pas.
@@ -70,7 +70,7 @@ P = pari ; Q = question, second essai après l'indice ; C = calcul saisi ; M = m
 **1. `enigme`, P** (`tranche: "atoll"`). Table : dans le monde, environ 1 personne sur 30 000 ne voit aucune couleur ; à Pingelap, entre 5 et 10 sur 100. « La maladie est héréditaire et récessive. En 1775, un typhon ne laisse qu'une vingtaine de survivants. Pourquoi tant de malades aujourd'hui ? » Options : « Le typhon a créé la maladie » (C1) ; « La maladie aidait à survivre » (C6) ; « Le hasard a choisi les survivants » (vrai). Retour identique et neutre pour les trois : le pari est gardé.
 
 ### Partie 1. Ce qu'il faut savoir
-**2. `savoir`, Q.** « Avant de répondre, un rappel de la leçon d'avant. » Population d'étude très grande, unions au hasard, ni mutation, ni migration, ni sélection ; f(B) = 0,7. Dix générations plus tard ? ✓ « 0,7 : rien ne la fait changer » ; ✗ « 1 : B, dominant, s'impose » ; ✗ « 0,5 : B et b s'égalisent ». Après : aucune population réelle ne réunit tout ; **quand une condition manque, p change**. Quatre facteurs : mutation, sélection naturelle, dérive génétique, migration.
+**2. `savoir`, Q.** « Avant de répondre, un rappel de la leçon d'avant. » Population d'étude très grande, unions au hasard, ni mutation, ni migration, ni sélection ; f(B) = 0,7. Dix générations plus tard ? ✓ « 0,7 : rien ne la fait changer » ; ✗ « 1 : B, dominant, s'impose » ; ✗ « 0,5 : B et b s'égalisent ». Après : aucune population réelle ne réunit tout ; **quatre facteurs font changer p** : mutation, sélection naturelle, dérive génétique, migration.
 
 ### Partie 2. D'où vient un allèle nouveau ?
 **3. `velours`, P.** 1952, Esther et Joshua Lederberg : un velours pressé sur une boîte de colonies sert de tampon pour d'autres boîtes, où un antibiotique tue presque tout. Où sont les rares colonies qui survivent ? « Chaque fois à une autre place » (C1) ; « Aux mêmes places partout » (vrai) ; « Sur une seule des trois boîtes ». Révélation : les colonies, aux mêmes places. Après : la résistance était là avant ; c'est une [[mutation]], au hasard ; **elle ne vise pas, mais elle fournit ce que la sélection trie** (III-c).

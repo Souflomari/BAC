@@ -9,7 +9,7 @@
 import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./evolution-populations-autrement";
 import { lireNombre, proche } from "./exercices/nombre";
-import { P0, PETITE, GRANDE, NGEN, RECESSIF, ILE, MUT, TRI, PING, LUANGWA, ADDO, AILES, SOURIS, fr, outilsEp } from "./evolution-populations-outils.js";
+import { P0, PETITE, NGEN, RECESSIF, ILE, MUT, TRI, PING, LUANGWA, ADDO, AILES, SOURIS, fr, outilsEp } from "./evolution-populations-outils.js";
 import { scenesA } from "./evolution-populations-scenes-a";
 import { scenesB } from "./evolution-populations-scenes-b";
 
@@ -70,7 +70,7 @@ const STEPS = [
     ["la même valeur : aucun facteur n’agit", true, "Oui : c’est l’équilibre de Hardy-Weinberg. Les fréquences restent les mêmes, de génération en génération."],
     ["une valeur plus haute : B est dominant", false, "Tu as pris « dominant » pour « gagnant ». Dominant dit seulement ce qu’on voit chez un B//b.", "Un B//b transmet-il B plus souvent que b ?"],
     ["une valeur plus proche de 0,5 : B et b s’égalisent", false, "Tu as cru que les deux allèles s’équilibrent à parts égales. Rien ne pousse f(B) vers 0,5.", "Qu’est-ce qui ferait gagner des copies à b ?"]]),
-    apres: { html: "Aucune population réelle ne remplit toutes ces conditions. <b>Quand une condition manque, f(B) change.</b> Quatre facteurs : la [[mutation]], la [[selection-naturelle|sélection naturelle]], la [[derive-genetique|dérive génétique]], la [[migration]]." } } },
+    apres: { html: "Aucune population réelle ne remplit toutes ces conditions. <b>Quatre facteurs font changer f(B) :</b> la [[mutation]], la [[selection-naturelle|sélection naturelle]], la [[derive-genetique|dérive génétique]], la [[migration]]." } } },
 
 /* ===== 2. un allèle nouveau ===== */
 { cle: "velours", beat: 2, scene: "urne", set: { jeu: "boites", tire: -1, col: 0, ori: 0, al: 0, ti: "Le velours des Lederberg", su: "schéma" }, sujet: "l’origine des résistants",
@@ -131,7 +131,7 @@ const STEPS = [
     ["aussi dispersées qu’à gauche", "Avec beaucoup de gamètes tirés, les écarts se compensent."]]),
     apres: { html: "<b>Plus la population est petite, plus la dérive est forte.</b> Dans une grande population, elle existe encore, mais elle se voit à peine." } } },
 { cle: "fixation", beat: 4, scene: "generations", tag: T_SMA22, set: GE("fixation", "Cent générations", `${PETITE} individus, tracés calculés`), sujet: "la dérive et la variabilité",
-  text: ["Les populations de vingt individus, suivies cent générations : f(B) finit à 0 ou à 1.", { t: "« Dans le cas de dérive génétique, et au cours du temps, le pool génique de la population devient : »", fort: true }],
+  text: ["Les cinq populations de vingt individus, suivies cent générations : dans chacune, f(B) finit à 0 ou à 1.", { t: "« Dans le cas de dérive génétique, et au cours du temps, le pool génique de la population devient : »", fort: true }],
   pari: { label: "Réponds", fixe: true, ...VF([
     ["de plus en plus petit, ce qui réduit la variabilité génétique", true, "Oui : à 0 ou à 1, un des deux allèles est perdu. Il y a moins d’allèles, donc moins de variété."],
     ["de plus en plus grand, ce qui augmente la variabilité génétique", false, "Tu as cru que le hasard crée des allèles. Un tirage ne crée rien : il peut seulement perdre.", "À 0 ou à 1, combien d’allèles reste-t-il ?"],
@@ -154,22 +154,22 @@ const STEPS = [
     ["Les allèles perdus manquent toujours", "Oui : on ne transmet que ce qu’on porte.", 1],
     ["De nouveaux ont remplacé les perdus", "La mutation est bien trop lente pour cela."]]),
     apres: { html: "C’est un [[goulot|goulot d’étranglement]], un cas de dérive génétique. <b>L’effectif revient, la diversité non.</b>" } } },
-{ cle: "pingelap", beat: 5, scene: "urne", set: { jeu: "pop", tire: -1, col: 0, ori: 0, al: 0, ti: "Vingt survivants", su: "un seul porteur : c’est notre hypothèse" }, ctl: "calc", etats: [{ p: { al: 1 } }], needLabel: "Calcule d’abord", sujet: "la fréquence d’un allèle porté une fois",
+{ cle: "pingelap", beat: 5, scene: "urne", set: { jeu: "pop", tire: -1, col: 0, ori: 0, al: 0, ti: "Vingt survivants", su: "un seul porteur : l’hypothèse des chercheurs" }, ctl: "calc", etats: [{ p: { al: 1 } }], needLabel: "Calcule d’abord", sujet: "la fréquence d’un allèle porté une fois",
   text: ["Retour à Pingelap. Appelons m l’allèle de la maladie, et M l’allèle normal.", "Supposons qu’un seul des vingt survivants porte m. Il est M//m, donc sain.", { t: "Calcule f(m) chez les survivants.", fort: true }] },
-{ cle: "atoll", beat: 5, scene: "generations", set: GE("atoll", "À Pingelap, après le typhon", "une trajectoire possible, calculée"), sujet: "la réponse à l’énigme",
-  text: [`À l’équilibre, f(m) = 1/40 donnerait 1 malade sur ${fr(1600)}. Or il y en a entre 5 et 10 sur 100.`, "La population est restée petite pendant des générations.", { t: "Qu’a-t-il pu se passer ?", fort: true }],
+{ cle: "atoll", beat: 5, scene: "generations", set: GE("atoll", "À Pingelap, après le typhon", "une trajectoire possible, calculée pour 20 individus"), sujet: "la réponse à l’énigme",
+  text: ["À l’équilibre, f(m) = 1/40 donnerait (1/40)² : 1 malade sur 1 600. Or il y en a entre 5 et 10 sur 100.", "Pendant les premières générations, les habitants étaient encore peu nombreux.", { t: "Qu’a-t-il pu se passer ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { a: 1 }, d: 2600 }, { p: { val: 1 }, d: 600 }], ...VF([
     ["La dérive a fait monter l’allèle", true, "Oui : dans une petite population, un allèle peut monter sans aucun avantage."],
     ["Le typhon l’a fait muter chez d’autres", false, "Tu as cru qu’un événement crée l’allèle. Une mutation est rare, et elle ne dépend pas d’un typhon.", "Un typhon change-t-il l’ADN des gens ?"],
     ["Les malades ont eu plus de petits", false, "Tu as cherché un avantage. Voir mal n’aide ni à survivre ni à se reproduire.", "Quel avantage donnerait cette maladie ?"]]),
-    apres: { html: `<p><b>Voilà ta réponse à l’énigme : le hasard, deux fois.</b> Il a choisi les survivants, puis il a fait monter l’allèle. Le plus souvent, un allèle aussi rare se perd.</p>${volet("Ce qu’on ne sait pas", "<p>Combien de survivants portaient m. Et des unions entre proches ont pu augmenter le nombre de malades.</p>")}` } } },
+    apres: { html: `<p><b>Voilà ta réponse à l’énigme : le hasard, deux fois.</b> Il a choisi les survivants, puis il a pu faire monter l’allèle. Le plus souvent, un allèle aussi rare se perd.</p>${volet("Ce qu’on ne sait pas", "<p>Le trajet exact de la fréquence : la courbe est un calcul, pas une mesure. Les chercheurs pensent qu’un seul survivant, le chef de l’île, portait m.</p><p>Ses descendants se sont unis entre eux. Cela aussi augmente le nombre de malades, sans changer f(m).</p>")}` } } },
 
 /* ===== 6. la migration ===== */
 { cle: "migration", beat: 6, scene: "generations", set: GE("ile", "Une île et son continent", ETUDE), sujet: "une migration à sens unique",
   text: [`Sur l’île, f(B) = ${fr(ILE.p0)}. Sur le continent, très peuplé, f(B) = ${fr(ILE.pc)}.`, "À chaque génération, 1 habitant de l’île sur 10 vient du continent. Personne ne repart.", { t: "À la longue, de quelle valeur l’île s’approche-t-elle ?", fort: true }],
   pari: { fixe: true, reveal: [{ p: { a: 1 }, d: 2800 }], ...BET([
     [fr(ILE.p0), "Chaque arrivée apporte surtout des B. L’île ne peut pas rester là."],
-    [fr((ILE.p0 + ILE.pc) / 2), "La moyenne se ferait si les deux changeaient. Ici, le continent ne change pas."],
+    [fr((ILE.p0 + ILE.pc) / 2), "La moyenne se ferait entre deux populations de même taille qui échangent autant. Ici, le continent ne change pas."],
     [fr(ILE.pc), "Oui : le continent ne bouge pas, donc c’est l’île qui le rejoint.", 1]]),
     apres: { html: `<p>Dès la première génération : 0,9 × ${fr(ILE.p0)} + 0,1 × ${fr(ILE.pc)} = ${fr(ILE.L[1])}. Au bac, c’est une « migration unidirectionnelle », dans le « modèle insulaire ».</p>${volet("L’item du bac (SM-A 2022 R, II-3)", "<p>La réponse du corrigé est b : « un changement de la structure génétique de la population \"île\" (de petit effectif) ».</p><p>La suggestion c parle de « fréquences alléliques homogènes » entre les deux. Le corrigé ne la retient pas. Coche ce que la migration fait à coup sûr : elle change l’île.</p>")}` } } },
 { cle: "fondateurs", beat: 6, scene: "table", tag: T_SMA22, set: TB("fondateurs"), sujet: "l’effet fondateur",
@@ -183,8 +183,8 @@ const STEPS = [
 { cle: "distinguer", beat: 6, scene: "generations", set: GE("deux", "Deux groupes de trois îles", ETUDE), sujet: "dérive ou sélection",
   text: ["Dans chaque cadre, trois îles sans échange entre elles. Même départ, même climat.", { t: "Où la dérive suffit-elle à expliquer les tracés ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { val: 1 }, d: 600 }], ...VF([
-    ["à droite", true, "Oui : trois îles, trois sens différents. Rien de commun ne les pousse."],
-    ["à gauche", false, "Trois îles montent ensemble. Le hasard seul ne ferait pas trois fois la même chose.", "Le hasard donne-t-il trois fois le même sens ?"],
+    ["à droite", true, "Oui : trois îles, trois histoires différentes. Rien de commun ne les pousse."],
+    ["à gauche", false, "Trois îles montent ensemble, presque du même pas. Le hasard seul ne le ferait presque jamais.", "Le hasard donnerait-il trois tracés presque pareils ?"],
     ["dans les deux", false, "Tu as vu que f(B) change partout. Compare le sens des tracés, dans chaque cadre.", "Dans quel cadre les trois tracés se ressemblent-ils ?"]]),
     apres: { html: volet("Quatre questions pour nommer le facteur", "<ol class=\"ep-ol\"><li>Un allèle apparaît ? Mutation.</li><li>Des individus arrivent ? Migration.</li><li>Un phénotype est avantagé, et le milieu dit pourquoi ? Sélection naturelle.</li><li>Très peu d’individus, et aucun avantage ? Dérive génétique.</li></ol>") } } },
 
@@ -195,11 +195,11 @@ const STEPS = [
     ["s’il peut avoir des petits", true, "Oui. Et il est presque toujours stérile : le cheval et l’âne sont deux espèces."],
     ["s’il ressemble à ses parents", false, "Se ressembler ne suffit pas : deux espèces voisines peuvent être très semblables.", "Deux animaux semblables sont-ils toujours de la même espèce ?"],
     ["s’il vit au même endroit qu’eux", false, "Vivre ensemble ne suffit pas : des espèces différentes partagent le même pré.", "Une vache et un cheval vivent dans le même pré. Et alors ?"]]),
-    apres: { html: "Plusieurs critères aident : la forme, le milieu de vie, le fonctionnement du corps. <b>Le plus important est l’[[interfecondite|interfécondité]] : avoir des petits, eux-mêmes fertiles.</b>" } } },
+    apres: { html: "Plusieurs critères aident : la forme (critère morphologique), le milieu de vie (écologique), le fonctionnement du corps (physiologique). <b>Le plus important est l’[[interfecondite|interfécondité]] : avoir des petits, eux-mêmes fertiles.</b>" } } },
 { cle: "definition", beat: 7, scene: "table", tag: T_SMA22, set: TB("item"), sujet: "définir l’espèce",
   text: ["Une proposition du bac : « La population est formée par tous les individus capables de se reproduire entre eux pour donner une descendance fertile. »", "Le corrigé répond : faux.", { t: "Quel changement la rend juste ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { rev: 1 }, d: 800 }], ...VF([
-    ["« population » devient « espèce »", true, "Oui : c’est la définition de l’espèce. Une population est plus petite : elle vit dans un lieu."],
+    ["« population » devient « espèce »", true, "Oui : c’est la définition de l’espèce. Une population est plus petite : elle vit dans un lieu. Le corrigé dit seulement « Faux » ; la raison est la nôtre."],
     ["« fertile » devient « stérile »", false, "Une descendance stérile, c’est le cas du mulet : deux espèces, et pas une population.", "Les escargots d’une vallée ont-ils des petits stériles ?"],
     ["« tous » devient « certains »", false, "« Certains » ne dit pas lesquels. Il faut nommer le bon groupe.", "« Tous les individus », partout sur Terre : quel groupe est-ce ?"]]),
     apres: { html: "À savoir écrire : <b>une [[espece|espèce]] est l’ensemble des individus qui peuvent se reproduire entre eux et donner une descendance fertile.</b>" } } },
@@ -208,9 +208,9 @@ const STEPS = [
 { cle: "bac-decrire", beat: 8, scene: "table", tag: T_SMA23, set: TB("luangwa"), sujet: "décrire un tableau",
   text: ["Premier geste : lis le verbe. « Décrivez l’évolution du nombre d’individus et le pourcentage des femelles sans défense dans cette population. »", { t: "Quelle phrase décrit bien le pourcentage ?", fort: true }], html: () => enonce("L’énoncé (exercice 3, question 1-a)", E23),
   pari: { label: "Réponds", ...VF([
-    [`Il monte de ${L69} à ${L89} de 1969 à 1989, puis baisse à ${L93} en 1993`, true, "Oui : le sens, les dates, les valeurs. Et les deux périodes."],
-    [`Il monte de ${L69} à ${L89}, car les chasseurs visent les défenses`, false, "« Car » : c’est déjà une explication. Elle vient à la question suivante. Et il manque 1993.", "Cette phrase dit-elle ce qu’on voit, ou pourquoi ?"],
-    [`Il augmente de ${L69} à ${L93} entre 1969 et 1993, toujours dans le même sens`, false, "Tu as sauté 1989. Entre 1989 et 1993, le pourcentage baisse.", "Lis les trois colonnes : le sens est-il toujours le même ?"]]),
+    [`Il monte de ${L69} % à ${L89} % de 1969 à 1989, puis baisse à ${L93} % en 1993`, true, "Oui : le sens, les dates, les valeurs. Et les deux périodes."],
+    [`Il monte de ${L69} % à ${L89} %, car les chasseurs visent les défenses`, false, "« Car » : c’est déjà une explication. Elle vient à la question suivante. Et il manque 1993.", "Cette phrase dit-elle ce qu’on voit, ou pourquoi ?"],
+    [`Il augmente de ${L69} % à ${L93} % entre 1969 et 1993, toujours dans le même sens`, false, "Tu as sauté 1989. Entre 1989 et 1993, le pourcentage baisse.", "Lis les trois colonnes : le sens est-il toujours le même ?"]]),
     apres: { html: `Le corrigé (0,25 pt par ligne) :${cite("« De 1969 à 1989 : le nombre d’éléphants dans la population a diminué de 35000 à 2500 et le pourcentage des femelles sans défenses a augmenté de 10 à 38. »", "« De 1989 à 1993 : le nombre d’éléphants dans la population a augmenté de 2500 à 6000 et le pourcentage des femelles sans défenses a diminué de 38 à 29 »")}` } } },
 { cle: "bac-chaine", beat: 8, scene: "chaine", tag: T_SMA23, set: { jeu: "elephants", n: 2, plein: 0, ti: "Après la création du parc", su: "la chaîne du corrigé" }, sujet: "expliquer par une chaîne",
   text: [`Question 1-b : « Expliquez ». Après 1989, la chasse s’arrête. Le pourcentage de femelles sans défenses baisse de ${L89} à ${L93}.`, { t: "Si les défenses n’apportaient aucun avantage, que ferait-il ?", fort: true }], html: () => enonce("L’énoncé (exercice 3, question 1-b)", `${E23}<p>« Expliquez l’évolution du pourcentage des femelles sans défense dans la population après la création du parc puis déduisez le facteur responsable de cette évolution. (1pt) »</p>`),
@@ -257,7 +257,7 @@ const STEPS = [
 
 /* ===== 9. bilan ===== */
 { cle: "fin", beat: 9, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 2800, w: 300 }],
-  text: ["À Pingelap, aucun allèle n’était « bon ». Le hasard a suffi, parce qu’ils étaient vingt."], html: () => finHTML() },
+  text: ["À Pingelap, l’allèle m n’avantageait personne. Chez vingt survivants, le hasard peut suffire à le rendre fréquent."], html: () => finHTML() },
 ];
 STEPS.forEach((st) => { if (st.scene !== "end" && st.d == null) st.d = 1; if (st.ctl === "calc") st.need = () => !!(S.epCalc[st.cle] && S.epCalc[st.cle].ok); if (st.ctl === "tirage") st.need = () => S.epTir.length > 5; if (st.ctl === "ordre") st.need = () => S.epOrd.pose.length >= MOUCHES.length; });
 
@@ -266,13 +266,13 @@ const mots = {
   mutation: { t: "mutation", d: "Un changement de la séquence d’ADN d’un gène. Elle crée un allèle nouveau, au hasard. Elle n’arrive pas parce qu’on en a besoin." },
   "selection-naturelle": { t: "sélection naturelle", d: "Un tri fait par le milieu. Les individus qu’il avantage laissent plus de descendants, et leurs allèles deviennent plus fréquents. Au bac : positive (favorable) ou négative (défavorable)." },
   "derive-genetique": { t: "dérive génétique", d: "Une variation au hasard des fréquences des allèles, d’une génération à la suivante. Elle est forte quand la population est petite. Au bac : « l’échantillonnage aléatoire des gamètes »." },
-  migration: { t: "migration", d: "Des individus arrivent d’une autre population et s’y reproduisent. Ils apportent leurs allèles." },
+  migration: { t: "migration", d: "Des individus arrivent d’une autre population, ou partent. Ils emportent leurs allèles avec eux." },
   goulot: { t: "goulot d’étranglement", d: "L’effectif s’effondre, puis remonte. Les rares survivants n’ont gardé qu’une partie des allèles. C’est un cas de dérive génétique." },
   "effet-fondateur": { t: "effet fondateur", d: "Quelques individus fondent une nouvelle population. Leurs allèles sont un petit tirage de ceux du départ. C’est un cas de dérive génétique." },
   "pool-genique": { t: "pool génique", d: "L’ensemble des allèles de tous les individus d’une population." },
   espece: { t: "espèce", d: "L’ensemble des individus qui peuvent se reproduire entre eux et donner une descendance fertile. Une espèce peut compter beaucoup de populations." },
   interfecondite: { t: "interfécondité", d: "Pouvoir se reproduire ensemble et avoir des petits fertiles. Ce critère a des limites : on ne peut pas l’utiliser pour des fossiles, ni pour des bactéries, qui se divisent." },
-  phalene: { t: "phalène du bouleau", d: "Dans les années 1950, Bernard Kettlewell relâche des papillons clairs et sombres dans deux régions d’Angleterre, puis recapture les survivants. Sa méthode a été critiquée. Michael Majerus a refait l’expérience au début des années 2000 : les oiseaux mangent bien davantage les papillons les plus visibles." },
+  phalene: { t: "phalène du bouleau", d: "Dans les années 1950, Bernard Kettlewell relâche des papillons clairs et sombres dans deux régions d’Angleterre, puis recapture les survivants. Sa méthode a été critiquée. De 2001 à 2007, Michael Majerus a repris l’étude à Cambridge, avec une autre méthode : les oiseaux y mangent davantage les papillons sombres, plus visibles." },
 };
 
 /* ---------- les calculs à taper ---------- */
@@ -281,9 +281,9 @@ const CALC = {
     bon: `Il reste ${TRI.n[0] + TRI.n[1]} reproducteurs, donc ${TRI.D} allèles. Les ${TRI.b} B//b portent un b chacun : ${TRI.b} ÷ ${TRI.D} ≈ <b>${fr(TRI.q, 2)}</b>. <b>Le tri se fait sur le phénotype ; il se lit sur les allèles.</b>`,
     pieges: [[0, "Les b//b ne sont pas les seuls à porter b. Qui d’autre en porte ?"], [0.3, "C’est la valeur d’avant le tri. Les allèles des b//b ne comptent plus."], [0.21, `Tu as divisé par ${2 * 100} allèles. Les b//b ne sont plus là : combien d’allèles reste-t-il ?`], [TRI.b / 91, "Tu as divisé par le nombre d’individus. Chaque individu porte deux allèles."], [0.42, "C’est la fréquence des B//b avant le tri. On cherche celle de l’allèle b."], [60 / TRI.D, "Tu as compté aussi les b des b//b. Ils ne se reproduisent pas."], [1 - TRI.q, "C’est f(B). On cherche f(b)."], [0.2, "La méthode semble bonne. Garde deux décimales."]],
     sinon: "Compte les b chez les reproducteurs, puis tous leurs allèles : deux par individu. Divise." },
-  pingelap: { nom: "f(m)", ex: "0,15 ou 3/20", val: PING.q, abs: 0.0002, montre: "1/40", p: { al: 1 },
+  pingelap: { nom: "f(m)", ex: "0,1875 ou 3/16", val: PING.q, abs: 0.0002, montre: "1/40", p: { al: 1 },
     bon: `Vingt individus portent ${2 * PING.n} allèles. Un seul est m : <b>1/40 = ${fr(PING.q)}</b>.`,
-    pieges: [[1 / 20, "Tu as compté les individus. Combien d’allèles portent-ils ?"], [1 / 400, "Tu as calculé un carré. On cherche d’abord la fréquence de l’allèle."], [1 / 1600, "C’est la fréquence attendue des malades, m//m. On cherche celle de l’allèle."], [39 / 40, "C’est f(M). On cherche f(m)."], [2 / 40, "Le porteur est M//m : combien de m a-t-il ?"], [0.03, "La méthode est bonne. Garde trois décimales, ou écris une fraction."], [0.02, "La méthode est bonne. Garde trois décimales, ou écris une fraction."], [2.5, "Tu as écrit un pourcentage. Une fréquence est entre 0 et 1."]],
+    pieges: [[1 / 20, "Vingt individus portent combien d’allèles ? Et le porteur, M//m, combien de m a-t-il ?"], [1 / 400, "Tu as calculé un carré. On cherche d’abord la fréquence de l’allèle."], [1 / 1600, "C’est la fréquence attendue des malades, m//m. On cherche celle de l’allèle."], [39 / 40, "C’est f(M). On cherche f(m)."], [0.03, "La méthode est bonne. Garde trois décimales, ou écris une fraction."], [0.02, "La méthode est bonne. Garde trois décimales, ou écris une fraction."], [2.5, "Tu as écrit un pourcentage. Une fréquence est entre 0 et 1."]],
     sinon: "Compte les allèles m, puis tous les allèles des vingt survivants. Divise." },
 };
 

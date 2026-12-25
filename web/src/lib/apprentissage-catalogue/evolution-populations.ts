@@ -48,7 +48,7 @@ export const EVOLUTION_POPULATIONS: CatalogueLecon = {
     distinguer: { capacites: AGIR, juste: 0, options: [{ t: "à droite", e: "aucune" }, { t: "à gauche", e: "ep.derive-selection" }, { t: "dans les deux", e: "aucune" }] },
     espece: { capacites: ESPECE, juste: 0, options: [{ t: "s’il peut avoir des petits", e: "aucune" }, { t: "s’il ressemble à ses parents", e: "ep.espece-ressemblance" }, { t: "s’il vit au même endroit qu’eux", e: "ep.espece-ressemblance" }] },
     definition: { capacites: ESPECE, juste: 0, options: [{ t: "« population » devient « espèce", e: "aucune" }, { t: "« fertile » devient « stérile »", e: "ep.fertile-oublie" }, { t: "« tous » devient « certains »", e: "ep.espece-population" }] },
-    "bac-decrire": { capacites: EFFET, juste: 0, options: [{ t: "Il monte de 10 à 38 de 1969 à 19", e: "aucune" }, { t: "Il monte de 10 à 38, car les cha", e: "ep.expliquer-decrire" }, { t: "Il augmente de 10 à 29 entre 196", e: "ep.periode-sautee" }] },
+    "bac-decrire": { capacites: EFFET, juste: 0, options: [{ t: "Il monte de 10 % à 38 % de 1969", e: "aucune" }, { t: "Il monte de 10 % à 38 %, car les", e: "ep.expliquer-decrire" }, { t: "Il augmente de 10 % à 29 % entre", e: "ep.periode-sautee" }] },
     "bac-chaine": { capacites: EFFET, juste: 0, options: [{ t: "il resterait à peu près stable", e: "aucune" }, { t: "il continuerait de monter", e: "aucune" }, { t: "il redescendrait quand même", e: "ep.sans-avantage" }] },
     "bac-addo": { capacites: EFFET, juste: 0, options: [{ t: "la dérive : 11 individus en 1920", e: "aucune" }, { t: "la sélection : de 50 à 98 %", e: "ep.derive-selection" }, { t: "le parc : 400 individus en 2015", e: "ep.cause-facteur" }] },
     "seul-decrire": { capacites: EFFET, juste: 0, options: [{ t: "Elle diminue, de 0,8 au départ à", e: "aucune" }, { t: "Elle diminue de 0,8 à 0,1, car c", e: "ep.expliquer-decrire" }, { t: "Elle diminue vite avant la 10ᵉ g", e: "ep.description-vague" }] },
@@ -58,12 +58,13 @@ export const EVOLUTION_POPULATIONS: CatalogueLecon = {
     "quel-facteur": {
       capacites: ["svt-svt 4.2.2", "svt-sma 2.2.5"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "dérive et sélection confondues": "ep.derive-selection",
-        "la cause donnée à la place du facteur": "ep.cause-facteur",
-        "l’effet fondateur pris pour une migration": "ep.fondateur-migration",
-        "le sens de la migration ou de la dérive retourné": "ep.sens-retourne",
-        "une migration qui mènerait à la moyenne": "ep.migration-moyenne",
         "un facteur choisi sans indice": "aucune",
+        "la cause donnée à la place du facteur": "ep.cause-facteur",
+        "dérive et sélection confondues": "ep.derive-selection",
+        "l’effet fondateur pris pour une migration": "ep.fondateur-migration",
+        "l’effet de la taille lu à l’envers": "ep.taille-inversee",
+        "le sens de la migration ou de la dérive retourné": "ep.sens-retourne",
+        "deux populations crues égales après une migration": "aucune",
         "l’allèle utile créé par le besoin ou le milieu": "ep.milieu-cree-allele",
       },
     },
@@ -87,9 +88,9 @@ export const EVOLUTION_POPULATIONS: CatalogueLecon = {
     "ile-et-continent": {
       capacites: ["svt-svt 4.2.1", "svt-sma 2.2.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
+        "la part d’origine oubliée": "ep.parts-migration",
         "les parts de la migration échangées": "ep.parts-migration",
         "une migration qui mènerait à la moyenne": "ep.migration-moyenne",
-        "la part d’origine oubliée": "ep.parts-migration",
         "le sens de la migration ou de la dérive retourné": "ep.sens-retourne",
       },
     },
