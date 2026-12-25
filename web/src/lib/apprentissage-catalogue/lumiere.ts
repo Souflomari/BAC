@@ -42,7 +42,7 @@ export const LUMIERE: CatalogueLecon = {
   lecon: "lumiere",
   matiere: "physique",
   signature:
-    "fente-pari,sav-test,onde,bleu-pari,vide,lambda-nu,spectre,theta,ecran-pari,L-formule,glisse-a,produit,cheveu-pari,montage,droite,rappel,indice,nu-pari,lambda-milieu,dispersion,prisme-pari,newton-pari,indice-nu,retour,bac,bac-ed,bac2-L,bac2-n,bac2-v,q1,q2,q3,fin",
+    "fente-pari,sav-test,onde,bleu-pari,vide,lambda-nu,spectre,theta,ecran-pari,L-formule,glisse-a,produit,cheveu-pari,montage,droite,rappel,indice,nu-pari,lambda-milieu,dispersion,prisme-pari,newton-pari,indice-nu,retour,bac,bac-ed,bac2-L,bac2-n,bac2-v,bac-redige,q1,q2,q3,fin",
   questions: {
     "fente-pari": { capacites: [], juste: null, options: [{ t: "trois fois plus étroite", e: "aucune" }, { t: "aussi large", e: "aucune" }, { t: "trois fois plus large", e: "aucune" }] },
     "sav-test": { capacites: C_THETA, juste: 0, options: [{ t: "3,0 cm", e: "aucune" }, { t: "0,052 cm", e: "lumiere.unites" }, { t: "133 m", e: "lumiere.calcul-relations" }] },

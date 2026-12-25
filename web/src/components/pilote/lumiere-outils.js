@@ -168,6 +168,9 @@ S21.nuJ = C / S21.lam0J;                                   // 5,09·10¹⁴ Hz
 S21.vJ = S21.lamJ * S21.nuJ; S21.vR = S21.lamR * S21.nuR;  // 1,81·10⁸ ; 1,85·10⁸
 S21.d = (2 * S21.lam * S21.Di) / S21.Li;                   // 8,0·10⁻⁵ m
 S21.pente = (2 * S21.lam) / S21.a;                         // 2,0·10⁻² (L en fonction de D : sans unité)
+export const S23 = { lamJ: 580e-9, D: 1.4, LJ: 2.7e-2, LR: 3.4e-2, bareme: 0.75 };   // 2023 R, exercice 2, question 3
+S23.a = (2 * S23.lamJ * S23.D) / S23.LJ;                   // 6,0·10⁻⁵ m : sert au dessin, jamais affichée avant la réponse
+S23.lamR = (S23.LR * S23.lamJ) / S23.LJ;                   // 730 nm
 export const S25 = { L: 2.4e-2, Lp: 1.8e-2, bareme: [0.5, 0.5, 0.5, 0.5, 0.5] };
 S25.n = S25.L / S25.Lp;                                    // 1,33
 S25.nAff = Number(S25.n.toFixed(2));                       // 1,33 : l'indice tel que le sujet et la leçon l'écrivent
