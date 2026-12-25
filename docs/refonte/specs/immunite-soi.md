@@ -236,3 +236,10 @@ Cas de contrôle du gabarit 1 : greffon A sur hybride A×B gardé ; greffon A×B
 - **Questions du bac renvoyées ici** (`revoir`) : 2024 N III. 2 ; 2024 R I. b, II. 1 et exercice 4 Q3 ; 2025 N exercice 4 Q1 ; 2016 N exercice 4 Q1 ; 2026 N I. 1, I. 2, III. 1 ; 2017 N II. 1, II. 2, III. a, III. c.
 - **Exercices** : l'exercice 2 compte cinq cellules, dont le globule rouge ; pas le macrophage, dont la réponse (« du non-soi porté par le soi ») n'entre pas dans les trois choix. L'exercice 6 ne déclare plus la capacité 5.2.6 : il ne demande pas de schéma, l'étape `schema` le fait.
 - **Choix d'un receveur de globules** (`abo-don`, exercice 3) : une application des groupes ABO, que le cadre n'énonce pas. La leçon ne la dit pas exigible.
+
+Après la relecture au navigateur :
+
+- `region-pari` a quatre options, deux « Gardée » et deux « Rejetée » : la bonne n'est plus seule de son type.
+- `signes` et `complement` ont chacun un intrus (« fièvre », « fabriquer des anticorps ») : le dernier appariement se choisit encore.
+- `abo-don` : à la réponse, les anti-A viennent se poser contre les amas ; le texte relie les amas à la destruction.
+- `rappel` suit `tri` de près et `pont` traduit surtout en « soi » et « non-soi » : laissés ainsi, l'un reprend trois cellules côte à côte, l'autre prépare le mot « présenter » de la leçon suivante.

@@ -105,7 +105,7 @@ neuf();
 /* ---------- le script ---------- */
 const BEATS = [
   { name: "Le rein du jumeau", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "À savoir" }, { name: "Ce que montre une cellule", court: "Cellule" }, { name: "Chercher un donneur", court: "Donneur" },
-  { name: "La première ligne", court: "Première ligne" }, { name: "Au bac : à toi", court: "Au bac" }, { name: "Bilan", court: "Bilan" },
+  { name: "La première ligne", court: "Défense" }, { name: "Au bac : à toi", court: "Au bac" }, { name: "Bilan", court: "Bilan" },
 ];
 const BET = (t) => ({ opts: t.map(([x, fb, v]) => (v ? { t: x, fb, vrai: true } : { t: x, fb })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
