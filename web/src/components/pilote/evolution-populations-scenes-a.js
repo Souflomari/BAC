@@ -24,12 +24,12 @@ export function scenesA(ctx, O) {
   const JEUX = {
     plat: { C: [{ ...UN, G: 10, pas: 2, y: fB, L: [PLAT], dep: 0.7 }] },
     recessif: { C: [{ ...UN, G: 10, pas: 2, y: fb, L: [RECESSIF], dep: 0.3, fin: RECESSIF[10] }] },
-    derive: { C: [{ ...UN, G: 10, pas: 2, y: fB, L: DERIVE, dep: 0.7 }] },
-    taille: { C: [{ ...GAU, nt: 10, G: 10, pas: 5, y: fB, L: DERIVE, dep: 0.7, note: `${PETITE} individus`, la: 1 }, { ...DRO, nt: 10, G: 10, pas: 5, y: "", L: SERRES, dep: 0.7, note: `1 000 individus` }] },
+    derive: { C: [{ ...UN, G: 10, pas: 2, y: fB, L: DERIVE, dep: 0.7, sous: -40 }] },
+    taille: { C: [{ ...GAU, nt: 10, G: 10, pas: 5, y: "f(B)", L: DERIVE, dep: 0.7, tete: `${PETITE} individus`, la: 1 }, { ...DRO, nt: 10, G: 10, pas: 5, y: "", L: SERRES, dep: 0.7, tete: `1 000 individus` }] },
     fixation: { C: [{ ...UN, G: 100, pas: 20, y: fB, L: FIXES, dep: 0.7, la: 1 }] },
     atoll: { C: [{ ...UN, G: 10, pas: 2, y: "fréquence de l’allèle m", L: [ATOLL], dep: PING.q, max: 0.4, bande: [Math.sqrt(0.05), Math.sqrt(0.1)] }] },
-    ile: { C: [{ ...UN, G: 40, pas: 10, y: fB, L: [ILE.L], dep: ILE.p0, ref: ILE.pc }] },
-    deux: { C: [{ ...GAU, G: 20, pas: 10, y: fB, L: ILES_A, dep: 0.5, la: 1, note: "à gauche", eff: "2 000 individus" }, { ...DRO, G: 20, pas: 10, y: "", L: ILES_B, dep: 0.5, la: 1, note: "à droite", eff: `${PETITE} individus` }] },
+    ile: { C: [{ ...UN, G: 40, pas: 10, y: fB, L: [ILE.L], dep: ILE.p0, ref: ILE.pc, sous: 44 }] },
+    deux: { C: [{ ...GAU, G: 20, pas: 10, y: "f(B)", L: ILES_A, dep: 0.5, la: 1, note: "à gauche", eff: "2 000 individus" }, { ...DRO, G: 20, pas: 10, y: "", L: ILES_B, dep: 0.5, la: 1, note: "à droite", eff: `${PETITE} individus` }] },
     ailes: { C: [{ ...UN, G: 50, pas: 5, nt: 10, y: "fréquence de « ailes vestigiales »", P: [lisse(AILES)], L: [], la: 1 }] },
   };
   const Y0 = 600, Y1 = 180;
@@ -48,9 +48,10 @@ export function scenesA(ctx, O) {
           fx(gg, c.x1, Y0 + 86, "générations", "ep-p s-dim", "end");
           if (c.ref) { E("line", { x1: c.x0, y1: Y(c.ref), x2: c.x1, y2: Y(c.ref), class: "k-ink", "stroke-width": 4, "stroke-dasharray": "14 10" }, gg); fx(gg, c.x1, Y(c.ref) - 16, `continent : ${fr(c.ref)}`, "ep-p s-ink", "end"); }
           if (c.note) fx(gg, c.x0 + 4, Y0 + 86, c.note, "ep-n s-ink");
+          if (c.tete) fx(gg, c.x1, Y1 - 36, c.tete, "ep-n s-ink", "end");
           if (c.eff) val.push(fx(gg, c.x1, Y1 - 36, c.eff, "ep-n s-a", "end"));
           const S = [...c.L.map(pts), ...(c.P || [])], tr = S.map((_, i) => E("polyline", { points: "", class: `${i || c.la ? "k-ink" : "k-a"} nofill`, "stroke-width": i ? 4 : 6, "stroke-linejoin": "round", "stroke-linecap": "round" }, gg));
-          if (c.dep != null) { E("circle", { cx: X(0), cy: Y(c.dep), r: 10, class: "s-ink" }, gg); fx(gg, X(0) + 20, Y(c.dep) - 22, fr(c.dep), "ep-n s-ink"); }
+          if (c.dep != null) { E("circle", { cx: X(0), cy: Y(c.dep), r: 10, class: "s-ink" }, gg); if (!c.la) fx(gg, X(0) + 20, Y(c.dep) + (c.sous || -22), fr(c.dep), "ep-n s-ink"); }
           if (c.fin != null) val.push(fx(gg, X(c.G), Y(c.fin) - 22, fr(c.fin), "ep-n s-a", "end"));
           return { c, X, Y, S, tr, val };
         });
@@ -86,7 +87,7 @@ export function scenesA(ctx, O) {
       this.bo = Array.from({ length: 10 }, (_, i) => { const x = 220 + (i % 5) * 140, y = 152 + Math.floor(i / 5) * 86, gg = E("g", { transform: `translate(${x} ${y})` }, U); return { c: E("circle", { r: 35, class: "cell", "stroke-width": 4 }, gg), o: E("circle", { r: 43, class: "k-a nofill", "stroke-width": 6 }, gg), t: fx(gg, 0, 11, "B", "ep-n s-ink", "middle") }; });
       [0, 0.5, 1].forEach((v, i) => { E("line", { x1: 150, y1: YU(v), x2: 950, y2: YU(v), class: i ? "k-line" : "k-ink", "stroke-width": i ? 2 : 4 }, U); fx(U, 136, YU(v) + 10, fr(v), "ep-p s-ink", "end"); });
       E("line", { x1: 150, y1: 640, x2: 150, y2: 376, class: "k-ink", "stroke-width": 4 }, U); fx(U, 80, 344, "fréquence de B", "ep-p s-ink");
-      [0, 1, 2, 3, 4, 5].forEach((k) => fx(U, XU(k), 682, String(k), "ep-p s-ink", "middle")); fx(U, 950, 720, "générations", "ep-p s-dim", "end");
+      [0, 1, 2, 3, 4, 5].forEach((k) => fx(U, XU(k), 682, String(k), "ep-p s-ink", "middle")); fx(U, 950, 714, "générations", "ep-p s-dim", "end");
       this.li = E("polyline", { points: "", class: "k-a nofill", "stroke-width": 6, "stroke-linejoin": "round", "stroke-linecap": "round" }, U);
       this.pt = [0, 1, 2, 3, 4, 5].map((k) => ({ c: E("circle", { cx: XU(k), r: 9, class: "s-ink" }, U), t: fx(U, XU(k) + 6, 0, "", "ep-n s-ink", k === 5 ? "end" : "start") }));
       const B = (this.G.boites = E("g", {}, g)), boite = (x, y, r) => E("circle", { cx: x, cy: y, r, class: "cell", "stroke-width": 5 }, B);

@@ -26,8 +26,8 @@ export function scenesB(ctx, O, { FIN, CHAINES }) {
         L.forEach((v, i) => { const x = 330 + i * 107, h = v * 330; fx(gg, x + 40, y0 + 38, ALLELES[i][0], "ep-p s-ink", "middle"); if (v > 0) E("rect", { x, y: y0 - h, width: 80, height: h, class: "ep-barre", "stroke-width": 4 }, dans); fx(dans, x + 40, y0 - h - 14, v ? fr(v) : "perdu", v ? "ep-n s-ink" : "ep-n s-a", "middle"); });
         if (cache) { this.ap = dans; this.q = fx(gg, 640, y0 - 70, "?", "ep-g s-dim", "middle"); }
       };
-      cadre(320, ALLELES.map((a) => a[1]), "avant : 20 000 individus", 0);
-      cadre(630, APRES, "bien plus tard : 20 000 individus", 1);
+      cadre(320, ALLELES.map((a) => a[1]), "20 000 individus, avant", 0);
+      cadre(630, APRES, "20 000 individus, bien plus tard", 1);
     },
     render() { const p = this.p; this.T.set(p.ti, p.su); show(this.ap, p.ap); show(this.q, 1 - p.ap * 2); },
   });
@@ -45,7 +45,7 @@ export function scenesB(ctx, O, { FIN, CHAINES }) {
     },
     render() {
       const p = this.p; this.T.set(p.ti, p.su);
-      for (const k in this.G) { const on = k === p.jeu; show(this.G[k], on ? 1 : 0); if (on) this.G[k].__m.forEach((m, i) => { const o = m.v ? p.plein : clamp(p.n - i, 0, 1); show(m.dans, o); show(m.q, 1 - o * 2); }); }
+      for (const k in this.G) { const on = k === p.jeu; show(this.G[k], on ? 1 : 0); if (on) this.G[k].__m.forEach((m, i) => { const o = m.v ? p.plein : clamp(p.n - i, 0, 1); show(m.dans, o * 2 - 1); show(m.q, 1 - o * 2); }); }
     },
   });
 

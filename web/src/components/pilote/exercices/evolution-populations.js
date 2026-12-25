@@ -232,7 +232,7 @@ const leopards = (h) => {
   const sombre = h.r() < 0.5, foret = h.r() < 0.5, F = sombre ? "sombres" : "clairs", L = foret ? FORET : SAV, cache = sombre === foret, v = foret ? (sombre ? 0.55 : 0.45) : sombre ? 0.01 : 0.99;
   const ch = (vis, dif, chance, n) => `${vis} visibles → ${dif} de mal à approcher les proies → ${chance} de nourriture → ${n} de descendants`;
   return {
-    enonce: `<p><b>SM-A 2023, session normale, exercice 4.</b> Les léopards ont un pelage clair ou sombre. « Vu la compétition importante entre les individus de la population pour la nourriture disponible dans le milieu, le léopard doit s’approcher au plus près de sa proie sans se faire repérer. »</p>${tab(["Milieu", "Caractéristiques", "Forme claire", "Forme sombre"], [["Forêt subtropicale humide d’Asie", "forêts denses dominées par des plantes arborées", "0,45", "0,55"], ["Savane d’Afrique", "Forêts moins denses dominées par les plantes herbacées", "0,99", "0,01"]])}`,
+    enonce: `<p><b>SM-A 2023, session normale, exercice 4.</b> Les léopards ont un pelage clair ou sombre. « Vu la compétition importante entre les individus de la population pour la nourriture disponible dans le milieu, le léopard doit s’approcher au plus près de sa proie sans se faire repérer. »</p>${tab(["Milieu", "Végétation", "Forme claire", "Forme sombre"], [["Forêt subtropicale humide d’Asie", "forêts denses dominées par des plantes arborées", "0,45", "0,55"], ["Savane d’Afrique", "Forêts moins denses dominées par les plantes herbacées", "0,99", "0,01"]])}`,
     d: [["Presque à égalité en forêt (0,45 et 0,55) ; la forme claire domine en savane (0,99)", true, "Oui : les deux milieux, avec leurs valeurs."], ["La forme sombre domine en forêt (0,55), et elle domine encore en savane (0,01)", false, "0,01, c’est 1 léopard sur 100. Relis la ligne de la savane.", X.lecture], ["La forme claire domine en savane (0,99), car l’herbe haute la cache mieux", false, "« Car » : c’est déjà l’explication. Et il manque la forêt.", X.explique]],
     qe: `« expliquez la répartition phénotypique des léopards dans chaque milieu ». Quelle chaîne écris-tu pour les ${F}, dans ${L} ?`,
     e: [[cache ? ch("moins", "moins", "plus", "plus") : ch("plus", "plus", "moins", "moins"), true, "Oui : le corrigé s’arrête à la nourriture et à la fréquence. Le maillon « descendants » complète la chaîne."], [cache ? ch("plus", "plus", "moins", "moins") : ch("moins", "moins", "plus", "plus"), false, `Compare le pelage et le milieu : dans ${L}, un léopard ${sombre ? "sombre" : "clair"} se voit ${cache ? "mal" : "bien"}.`, X.lecture], [`${cache ? "moins" : "plus"} visibles → le milieu fait muter le gène → pelage mieux adapté → plus de descendants`, false, "Le milieu ne crée pas l’allèle. La mutation est un hasard, le milieu trie ensuite.", X.mut]],
@@ -300,4 +300,6 @@ const ex9 = {
   },
 };
 
-export const EXERCICES = [ex1, ex2, ex3, ex4, ex5, ex6, ex7, ex8, ex9];
+// l'espace avant % et °C ne se coupe pas en fin de ligne
+const insecable = (v) => (typeof v === "string" ? v.replace(/ (?=%|°C)/g, "\u00a0") : Array.isArray(v) ? v.map(insecable) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, insecable(x)])) : v);
+export const EXERCICES = [ex1, ex2, ex3, ex4, ex5, ex6, ex7, ex8, ex9].map((e) => ({ ...e, gen: (h) => insecable(e.gen(h)) }));

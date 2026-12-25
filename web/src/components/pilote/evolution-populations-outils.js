@@ -89,7 +89,7 @@ export const TABLES = {
   luangwa: { ti: "Les éléphants de Zambie", su: "document 2 du sujet", cols: ["Années", ...LUANGWA.an.map(String)], rows: [{ l: "Nombre d’individus", c: LUANGWA.n.map(String) }, { l: "Femelles sans défenses (%)", c: LUANGWA.sans.map(String) }] },
   addo: { ti: "Les éléphants d’Addo", su: "Afrique du Sud, données du sujet", cols: ["Date", "Ce que dit le sujet"], rows: [{ l: "1920", c: [`${ADDO.n} individus, dont la moitié sans défenses`] }, { l: "1931", c: [`création du parc ; femelles sans défenses : ${ADDO.sans[0]} %`] }, { l: "2015", c: [`${ADDO.fin} individus ; femelles sans défenses : ${ADDO.sans[1]} %`] }] },
   palu: { ti: "5000 enfants, Afrique équatoriale", su: "document 3 du sujet", cols: ["Génotype", "Nombre d’enfants", "Taux d’infection (%)"], rows: PALU.map(([g, n, t]) => ({ l: g, c: [n >= 1000 ? `${Math.floor(n / 1000)} ${String(n % 1000).padStart(3, "0")}` : String(n), String(t)] })) },
-  souris: { ti: "Les souris du grenier", su: "données du sujet", cols: ["Souris capturées", ...SOURIS.an], rows: [{ l: "En tout", c: SOURIS.tot.map(String) }, { l: "Jaune pâle", c: SOURIS.jaune.map(String) }] },
+  souris: { ti: "Les souris du grenier", su: "", cols: ["Souris", ...SOURIS.an.map((a) => a.replace("Décembre", "Déc."))], rows: [{ l: "En tout", c: SOURIS.tot.map(String) }, { l: "Jaune pâle", c: SOURIS.jaune.map(String) }] },
 };
 
 /* ---------- l'écriture dans les scènes (copie adaptée de climat-outils.js) ---------- */

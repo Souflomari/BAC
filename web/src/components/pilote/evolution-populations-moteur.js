@@ -60,7 +60,7 @@ const brunes = SOURIS.tot.map((t, i) => t - SOURIS.jaune[i]);
 const STEPS = [
 /* ===== 0. l'énigme ===== */
 { cle: "enigme", beat: 0, scene: "table", set: TB("enigme"), sujet: "les malades de Pingelap",
-  text: ["À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.", `En ${PING.an}, un typhon n’y a laissé qu’une vingtaine de survivants.`, { t: "Pourquoi tant de malades aujourd’hui ?", fort: true }],
+  text: ["À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.", `Vers ${PING.an}, un typhon n’y a laissé qu’une vingtaine de survivants.`, { t: "Pourquoi tant de malades aujourd’hui ?", fort: true }],
   pari: { tranche: "atoll", ...BET([["Le typhon a créé la maladie", GARDE], ["La maladie aidait à survivre", GARDE], ["Le hasard a choisi les survivants", GARDE, 1]]) } },
 
 /* ===== 1. ce qu'il faut savoir ===== */
@@ -229,7 +229,7 @@ const STEPS = [
 { cle: "seul-decrire", beat: 8, scene: "generations", tag: T_SVT22, set: GE("ailes", "Des drosophiles en élevage", "document 3 du sujet"), sujet: "décrire une courbe",
   text: ["À toi seul. « Décrivez l’évolution de la fréquence du phénotype « ailes vestigiales » au fil des générations (document 3). »", { t: "Quelle phrase écris-tu ?", fort: true }], html: () => enonce("L’énoncé (exercice 2, donnée 2)", E22N),
   pari: { label: "Réponds", ...VF([
-    ["Elle diminue, de 0,8 au départ à 0,1 à la 50ᵉ génération", true, "Oui : le sens, deux valeurs lues, deux dates."],
+    ["Elle diminue, de 0,8 au départ à 0,1 à la 50ᵉ génération", true, "Oui : le sens, deux valeurs lues, deux générations."],
     ["Elle diminue de 0,8 à 0,1, car ces mouches ne peuvent pas voler", false, "« Car » : tu expliques déjà. Cela vient à la question suivante.", "Est-ce ce que montre la courbe, ou sa cause ?"],
     ["Elle diminue vite avant la 10ᵉ génération, puis de plus en plus lentement", false, "Le sens est juste, mais il manque les valeurs. Lis-les sur l’axe.", "Quels nombres peux-tu lire sur l’axe ?"]]),
     apres: { html: `Le corrigé (0,25 pt) :${cite("« On observe que la fréquence du phénotype ailes vestigiales diminue au fil des générations. Elle passe de 0,8 (la 1ère génération) à 0,1 (la 50ème génération) »")}` } } },
