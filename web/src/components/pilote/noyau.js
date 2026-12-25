@@ -590,6 +590,13 @@ root.addEventListener('click',surClic);
 
 /* chapitres */
 const beatEls=BEATS.map((b,k)=>{const n=STEPS.filter(s=>s.beat===k).length,btn=document.createElement('button');btn.type='button';btn.className='beat';btn.style.setProperty('--n',n);btn.innerHTML=`<span>${b.court||b.name}</span><i><b></b></i>`;btn.title=b.name;btn.addEventListener('click',()=>go(STEPS.findIndex(s=>s.beat===k)));$('#beats').appendChild(btn);return btn;});
+// les noms des parties ne passent jamais sur les outils : la barre perd d'abord les filières, puis passe les parties
+// sur leur propre ligne, noms entiers (vu à 1280 px dans 26 leçons). La marge évite de basculer quand la partie en
+// cours, en gras, s'élargit
+function rangerBarre(){const b=$('.pilote-barre'),z=$('#beats');b.classList.remove('serre','deux-lignes');if(innerWidth<900)return;
+  const large=beatEls.reduce((n,e)=>{const r=document.createRange();r.selectNodeContents(e.firstElementChild);return n+r.getBoundingClientRect().width;},0)+8*(beatEls.length-1)+14;
+  for(const c of ['serre','deux-lignes']){if(z.clientWidth>=large)return;b.classList.add(c);}}
+rangerBarre();window.addEventListener('resize',rangerBarre);if(document.fonts)document.fonts.ready.then(rangerBarre);
 /* ---------- la reprise ----------
    Un rechargement, un onglet fermé, un téléphone qui s'éteint : l'élève retrouve son étape et
    ses réponses (sur cet appareil seulement, dans le stockage local ; rien n'est envoyé).
@@ -658,7 +665,7 @@ window.addEventListener('hashchange',surAncre);
 return function demonter(){
   run++;enScene=null;cancelAnimationFrame(rafC);window.removeEventListener('keydown',surTouche);window.removeEventListener('hashchange',surAncre);root.removeEventListener('click',surClic);
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
-  window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);window.removeEventListener('resize',surTaille);if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
+  window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);window.removeEventListener('resize',surTaille);window.removeEventListener('resize',rangerBarre);if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
   $('#next').removeEventListener('click',next);$('#prev').removeEventListener('click',surRetour);
   $('#voice').removeEventListener('click',surVoix);$('#why').removeEventListener('click',surPourquoi);btRejouer.forEach(b=>b.removeEventListener('click',rejouer));
   beatEls.forEach(b=>b.remove());while(svg.firstChild)svg.removeChild(svg.firstChild);

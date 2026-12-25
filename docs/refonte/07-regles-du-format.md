@@ -91,7 +91,8 @@ d'apprendre, puis vérifie ses acquis. Quatre conséquences :
   retours, ni sur la scène ;
 - le bouton « Je le sais : passer à la suite » mène à la première étape de la partie 2.
 
-Exceptions, à trancher à part : `expression-genetique` et `transmission`, où la partie 0 enseigne.
+Quand l'énigme a besoin de ce que la partie 1 enseigne, on la coupe : la question ouverte d'abord, la suite de
+l'enquête après le contrôle des acquis (`expression-genetique` : Pauling avant, Ingram après).
 
 ## 3. La marche à suivre pour une nouvelle leçon
 

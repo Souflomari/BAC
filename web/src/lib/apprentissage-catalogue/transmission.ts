@@ -30,13 +30,13 @@ export const TRANSMISSION: CatalogueLecon = {
   lecon: "transmission",
   matiere: "svt",
   signature:
-    "sav-notation,sav-lignee,v-savoir,mendel,f2,ratio,dominance,echiquier,derniere-case,rapports,lisses-purs,produit,testeur,deux-hypotheses,v-testcross,jaunes,deux-pour-un,letal-calc,deux-genes,orientation,tc-indep,f2-16,retour-556,demarche,demarche-ecrire,rappel,souris-f1,absolu-tc,absolu-f2,vrai-tc,quatre-classes,crossing-over,deux-sur-quatre,pourcentage,parentaux-recombines,cinquante,double,centimorgan,total,trois-genes,v-carte,bac-doc,bac-q1,bac-q2,bac-gametes,bac-erreur,bac-2,bac-2-cases,bac-2-suite,q1,q2,q3,fin",
+    "mendel,f2,ratio,sav-notation,sav-lignee,v-savoir,dominance,echiquier,derniere-case,rapports,lisses-purs,produit,testeur,deux-hypotheses,v-testcross,jaunes,deux-pour-un,letal-calc,deux-genes,orientation,tc-indep,f2-16,retour-556,demarche,demarche-ecrire,rappel,souris-f1,absolu-tc,absolu-f2,vrai-tc,quatre-classes,crossing-over,deux-sur-quatre,pourcentage,parentaux-recombines,cinquante,double,centimorgan,total,trois-genes,v-carte,bac-doc,bac-q1,bac-q2,bac-gametes,bac-erreur,bac-2,bac-2-cases,bac-2-suite,q1,q2,q3,fin",
   questions: {
-    "sav-lignee": { capacites: UN, juste: 0, options: [{ t: "tous G", e: "aucune" }, { t: "½ G et ½ g", e: "aucune" }, { t: "¾ G et ¼ g", e: "aucune" }] },
-    "v-savoir": { capacites: MEIOSE, juste: 0, options: [{ t: "½ G et ½ g", e: "aucune" }, { t: "¼ G, ¼ g et ½ Gg", e: "trans.alleles-par-cellule" }, { t: "tous G, puisque G domine", e: "aucune" }] },
     mendel: { capacites: [], juste: null, options: [{ t: "toutes lisses", e: "aucune" }, { t: "toutes d’une forme intermédiaire", e: "aucune" }, { t: "moitié lisses, moitié ridées", e: "aucune" }] },
     f2: { capacites: [], juste: null, options: [{ t: "absentes : le ridé a disparu en", e: "aucune" }, { t: "présentes, mais moins nombreuses", e: "aucune" }, { t: "présentes, aussi nombreuses que", e: "aucune" }] },
     ratio: { capacites: UN, juste: 0, options: [{ t: "1 graine sur 4", e: "aucune" }, { t: "1 graine sur 3", e: "inattention" }, { t: "1 graine sur 2", e: "aucune" }] },
+    "sav-lignee": { capacites: UN, juste: 0, options: [{ t: "tous G", e: "aucune" }, { t: "½ G et ½ g", e: "aucune" }, { t: "¾ G et ¼ g", e: "aucune" }] },
+    "v-savoir": { capacites: MEIOSE, juste: 0, options: [{ t: "½ G et ½ g", e: "aucune" }, { t: "¼ G, ¼ g et ½ Gg", e: "trans.alleles-par-cellule" }, { t: "tous G, puisque G domine", e: "aucune" }] },
     dominance: { capacites: UN, juste: 0, options: [{ t: "L//ℓ", e: "aucune" }, { t: "L//L", e: "trans.phenotype-genotype" }, { t: "L", e: "trans.alleles-par-cellule" }] },
     "derniere-case": { capacites: UN, juste: 0, options: [{ t: "ℓ//ℓ, ridée", e: "aucune" }, { t: "L//ℓ, lisse", e: "inattention" }, { t: "ℓ, ridée", e: "trans.alleles-par-cellule" }] },
     rapports: { capacites: UN, juste: 0, options: [{ t: "¾ [L] et ¼ [ℓ]", e: "aucune" }, { t: "¼ L//L, ½ L//ℓ et ¼ ℓ//ℓ", e: "aucune" }, { t: "½ [L] et ½ [ℓ]", e: "aucune" }] },

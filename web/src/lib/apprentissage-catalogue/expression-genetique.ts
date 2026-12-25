@@ -31,10 +31,10 @@ export const EXPRESSION_GENETIQUE: CatalogueLecon = {
   lecon: "expression-genetique",
   matiere: "svt",
   signature:
-    "v-savoir,proteine,hemoglobine,chromosome,gene,drep,pauling,ingram,v-enigme,gene-chr,noyau,messager,deux-etapes,v-messager,nucleotide,double-brin,polymerase,pari-u,copie,pari-brin,arn,regle,reflexe-brin,v-transcription,alphabet,nirenberg,lire-table,table,depart-stop,v-code,rappel,ribosome,pari-aa,arnt,ribo,stop,fin-traduction,schema,v-traduction,mutation,atelier,faux-sens,silencieuse,non-sens,decalage,v-insertion,echelles,organisme,maroc,v-chaine,bac-doc,bac-codons,bac-redaction,q1,q2,q3,fin",
+    "drep,pauling,v-savoir,proteine,hemoglobine,chromosome,gene,ingram,v-enigme,gene-chr,noyau,messager,deux-etapes,v-messager,nucleotide,double-brin,polymerase,pari-u,copie,pari-brin,arn,regle,reflexe-brin,v-transcription,alphabet,nirenberg,lire-table,table,depart-stop,v-code,rappel,ribosome,pari-aa,arnt,ribo,stop,fin-traduction,schema,v-traduction,mutation,atelier,faux-sens,silencieuse,non-sens,decalage,v-insertion,echelles,organisme,maroc,v-chaine,bac-doc,bac-codons,bac-redaction,q1,q2,q3,fin",
   questions: {
-    "v-savoir": { capacites: [], juste: 0, options: [{ t: "Un gène est un segment d’ADN", e: "aucune" }, { t: "Un gène est une chaîne d’acides", e: "aucune" }, { t: "Une protéine s’écrit avec A, T,", e: "aucune" }] },
     drep: { capacites: [], juste: null, options: [{ t: "Dans sa membrane", e: "aucune" }, { t: "Dans l’hémoglobine qui le rempli", e: "aucune" }, { t: "Dans le sang, pauvre en oxygène", e: "aucune" }] },
+    "v-savoir": { capacites: [], juste: 0, options: [{ t: "Un gène est un segment d’ADN", e: "aucune" }, { t: "Un gène est une chaîne d’acides", e: "aucune" }, { t: "Une protéine s’écrit avec A, T,", e: "aucune" }] },
     ingram: { capacites: [], juste: null, options: [{ t: "Des chaînes entièrement différen", e: "aucune" }, { t: "Un seul acide aminé différent", e: "aucune" }, { t: "Un acide aminé en plus", e: "aucune" }] },
     "v-enigme": { capacites: CARAC, juste: 0, options: [{ t: "Dans le gène HBB, sa recette", e: "aucune" }, { t: "Dans le globule rouge déformé", e: "aucune" }, { t: "Dans les chaînes α", e: "aucune" }] },
     "gene-chr": { capacites: [], juste: null, options: [{ t: "Une seule lettre", e: "aucune" }, { t: "Quelques lettres", e: "aucune" }, { t: "Des dizaines de lettres", e: "aucune" }] },

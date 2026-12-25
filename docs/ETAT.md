@@ -60,8 +60,7 @@ vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le po
 aussi : l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055). La vitrine a été relue par deux relecteurs
 (science, pédagogie) et réorganisée : l'élève y calcule N₀ et l'âge lui-même, la partie « Au bac » suit le sujet 2022 question par
 question, puis pose une question neuve de 2021 sur papier. L'énigme passe avant le contrôle des acquis dans toutes les leçons
-(règle B11 du format), sauf `expression-genetique` et `transmission`, dont l'ouverture est à repenser à part, et `derivation`,
-que sa refonte traite. En cours, une séance par sujet : les leçons hors ligne et les essais sur le moteur de Safari (ADR 0056,
+(règle B11 du format), sauf `derivation`, que sa refonte traite. En cours, une séance par sujet : les leçons hors ligne et les essais sur le moteur de Safari (ADR 0056,
 PR 159) ; la vitrine de maths,
 la dérivation ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer) ; puis celle de
 SVT, sans doute le muscle ([idées et sources](refonte/specs/muscle-vitrine.md) : le pouce donne les stimulations, une secousse

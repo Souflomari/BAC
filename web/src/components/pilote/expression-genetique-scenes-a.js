@@ -28,7 +28,7 @@ const perle=(parent,r,label,cls='eg-trna')=>{const bg=E('g',{},parent);E('circle
 scene('apercu',{
   p:{n:4,d:1},   // d : les dessins (les mots seuls tant que la question d'entrée n'a pas sa réponse)
   build(g){
-    txt(g,500,150,'Quatre idées avant l’énigme','t-titre s-ink','middle');
+    txt(g,500,150,'Quatre idées à connaître','t-titre s-ink','middle');
     const X=[170,390,610,830],Y=330;this.it=[];
     // une protéine : une chaîne
     let it=E('g',{},g);for(let i=0;i<5;i++){if(i)E('line',{x1:X[0]-80+(i-1)*40+12,x2:X[0]-80+i*40-12,y1:Y+(i%2?-10:10)*0,y2:Y,class:'k-ink','stroke-width':2},it);E('circle',{cx:X[0]-80+i*40,cy:Y,r:13,class:'eg-trna'},it);}this.it.push(it);

@@ -6,7 +6,7 @@
  * Plan d'auteur : docs/refonte/specs/transmission-caracteres.md (le §9, décisions du relecteur, prime
  * sur le reste) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Dix parties, 53 étapes : ce qu'il faut savoir, l'énigme de Mendel, un caractère (dominance, échiquier),
+ * Dix parties, 53 étapes : l'énigme de Mendel, ce qu'il faut savoir, un caractère (dominance, échiquier),
  * le test-cross, un rapport inattendu (gène létal), deux gènes sur deux paires (l'énigme se résout là), deux
  * gènes sur une paire (parentaux et recombinés), la distance et la carte, deux exercices du bac, le bilan.
  * Couverte en partie : la capacité 3.2.1 / 2.4.1 (le gène non lié au sexe) ; l'hérédité liée au sexe et
@@ -96,6 +96,8 @@ const CR_PUR = { titre: "Une lignée pure", p: ["[G]"], pn: ["une lignée pure"]
 const CR_P0 = { titre: "Deux lignées pures croisées", p: ["lisse", "ridée"], pn: ["lignée pure", "lignée pure"], ic: ["lisse", "ridee"], g: ["L//L", "ℓ//ℓ"], gm: ["gamètes : L/", "gamètes : ℓ/"], gen: "F1", res: [{ t: "toutes lisses", ic: "lisse" }] };
 const CR_P = { ...CR_P0, p: ["[L]", "[ℓ]"], pn: ["graine lisse", "graine ridée"] };
 const CR_F2 = { titre: "Autofécondation de F1", p: ["[L]"], pn: ["plante F1, autofécondée"], ic: ["lisse"], g: ["L//ℓ"], gm: ["gamètes : ½ L/ et ½ ℓ/"], gen: "F2", res: [{ t: `${ent(lis)} lisses`, ic: "lisse", w: lis }, { t: `${ent(rid)} ridées`, ic: "ridee", w: rid }] };
+// la même figure pendant l'énigme, avant que l'écriture [L] soit expliquée
+const CR_F2E = { ...CR_F2, p: ["lisse"] };
 const CR_TEST = { titre: "Choisir le partenaire", p: ["[L]", "?"], pn: ["graine lisse à tester", "partenaire à choisir"], ic: ["lisse", null], g: ["L//L ou L//ℓ", "?"], gen: "", res: [{ t: "" }] };
 const CR_TC1 = { titre: "Un test-cross réel", p: ["[L]", "[ℓ]"], pn: ["plante testée", "testeur"], ic: ["lisse", "ridee"], g: ["L//L ou L//ℓ", "ℓ//ℓ"], gen: "Résultat", res: [{ t: `${TC1.lisses} lisses`, ic: "lisse", w: TC1.lisses }, { t: `${TC1.ridees} ridées`, ic: "ridee", w: TC1.ridees }] };
 const CR_J = { titre: "Souris jaunes croisées entre elles", p: ["[G]", "[G]"], pn: ["souris jaune", "souris jaune"], g: ["?", "?"], gen: "F1", res: [{ t: `${PC24.jaunes} jaunes`, w: PC24.jaunes }, { t: `${PC24.grises} grises`, w: PC24.grises }], note: "symboles du sujet : G (jaune), g (gris)" };
@@ -117,48 +119,48 @@ const copieHTML = () => `<div class="tr-copie">${[
   `<b>Conclusion</b> : parentaux, ${fr(SV22_PAR, 1)} % [vg⁺, b⁺] et ${fr(SV22_PAR, 1)} % [vg, b] ; recombinés, ${fr(SV22_REC, 1)} % [vg, b⁺] et ${fr(SV22_REC, 1)} % [vg⁺, b].`].map((l) => `<p>${ty(l)}</p>`).join("")}</div>`;
 
 const STEPS = [
-/* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "sav-notation", beat: 0, scene: "echiquier", set: CX({ cr: CR_NOT, v2: 1 }),
-  text: ["Le [[genotype|génotype]] écrit les deux allèles d’un gène, un par chromosome de la paire, séparés par deux traits : G//g.",
-    "Le [[phenotype|phénotype]], ce qu’on observe, s’écrit entre crochets : [G]. L’allèle [[dominant]] prend une majuscule, le [[recessif|récessif]] une minuscule ; l’énoncé peut aussi noter l’allèle dominant avec un +, comme vg⁺ chez la drosophile.",
-    "Au bac, l’énoncé donne les symboles : « NB : utilisez les symboles… »."] },
-{ cle: "sav-lignee", beat: 0, scene: "echiquier", set: CX({ cr: CR_PUR, v2: 1 }), sujet: "les gamètes d’une lignée pure",
-  text: [{ t: "Une [[lignee-pure|lignée pure]], G//G, produit des gamètes…", fort: true }],
-  pari: { label: "Réponds", ...VF([
-    ["tous G", true, "Oui : un [[homozygote]] n’a qu’un allèle à donner, G."],
-    ["½ G et ½ g", false, "Tu as cru que tout individu donne deux types de gamètes. Un homozygote n’a qu’un allèle à donner.", "G//G porte-t-il un allèle g à donner ?"],
-    ["¾ G et ¼ g", false, "Tu as pris un rapport de descendants pour un rapport de gamètes. Les ¾ et ¼ viendront d’un croisement, plus loin.", "Un gamète d’un individu G//G peut-il porter g ?"]]) } },
-{ cle: "v-savoir", beat: 0, scene: "meiose", set: MEI(LAB.G, { ph: 3, al: 1 }), sujet: "les gamètes d’un hétérozygote",
-  text: ["Dernier test avant l’énigme, repris de la leçon sur la méiose.", { t: "Un individu G//g, hétérozygote, produit des gamètes…", fort: true }],
-  verifie: VF([
-    ["½ G et ½ g", true, "Oui : un gamète reçoit un chromosome de chaque paire, donc G ou g, à égalité."],
-    ["¼ G, ¼ g et ½ Gg", false, "Tu as cru qu’un gamète peut porter les deux allèles d’un gène. Un gamète a un seul chromosome de chaque paire : G ou g.", "Un gamète a-t-il un chromosome de chaque paire, ou les deux ?"],
-    ["tous G, puisque G domine", false, "Tu as appliqué la dominance à la méiose. La dominance concerne l’individu ; la méiose donne ½ G et ½ g.", "La méiose voit-elle quel allèle est dominant ?"]]) },
-
-/* ===== 1. l'énigme ===== */
-{ cle: "mendel", beat: 1, scene: "echiquier", tag: "1865 · Mendel", set: CX({ cr: CR_P0, v3: 1, fcnt: 0 }),
+/* ===== 0. l'énigme ===== */
+{ cle: "mendel", beat: 0, scene: "echiquier", tag: "1865 · Mendel", set: CX({ cr: CR_P0, v3: 1, fcnt: 0 }),
   text: ["De 1856 à 1863, Gregor Mendel cultive des pois, puis présente ses résultats à Brno en 1865.",
-    "Il croise deux [[lignee-pure|lignées pures]] : l’une à graines lisses, l’autre à graines ridées. Leurs graines forment la [[generations|génération F1]].", { t: "Les graines F1 seront…", fort: true }],
+    "Il croise deux [[lignee-pure|lignées pures]] : l’une donne toujours des graines lisses, l’autre toujours des graines ridées. Les graines du croisement forment la [[generations|génération F1]].", { t: "Les graines F1 seront…", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { fcnt: 1 }, d: 1100 }], opts: [
     { t: "toutes lisses", fb: "Tu avais vu juste : toutes les graines F1 sont lisses. Le caractère ridé n’apparaît pas.", vrai: true },
     { t: "toutes d’une forme intermédiaire, un peu ridées", fb: "Tu as supposé que deux allèles différents donnent un intermédiaire. Il faut le lire dans les résultats, pas le supposer : ici toutes les F1 sont lisses." },
     { t: "moitié lisses, moitié ridées", fb: "Les F1 sont toutes pareilles : toutes lisses. Aucune graine ridée n’apparaît." }] } },
-{ cle: "f2", beat: 1, scene: "echiquier", set: CX({ cr: CR_F2, v3: 1, fcnt: 0 }),
+{ cle: "f2", beat: 0, scene: "echiquier", set: CX({ cr: CR_F2E, v3: 1, fcnt: 0 }),
   text: ["Le ridé a-t-il disparu ? Les plantes F1 s’autofécondent : chacune se féconde elle-même.", "Les graines obtenues forment la génération F2.", { t: "Parmi les graines F2, les ridées seront…", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { fcnt: 1 }, d: 1100 }], opts: [
     { t: "absentes : le ridé a disparu en F1", fb: `Tu as cru qu’une plante lisse ne peut pas donner de graine ridée. Elle le peut : ${ent(rid)} ridées sur ${ent(M_F2)} graines F2.` },
     { t: "présentes, mais moins nombreuses que les lisses", fb: `Tu avais vu juste : ${ent(rid)} ridées pour ${ent(lis)} lisses, sur ${ent(M_F2)} graines F2.`, vrai: true },
     { t: "présentes, aussi nombreuses que les lisses", fb: `Il y a bien des ridées, mais bien moins que de lisses : ${ent(rid)} contre ${ent(lis)}.` }] } },
-{ cle: "ratio", beat: 1, scene: "echiquier", set: CX({ cr: CR_F2, v3: 1, fcnt: 1 }), sujet: "lire un rapport 3 pour 1",
+{ cle: "ratio", beat: 0, scene: "echiquier", set: CX({ cr: CR_F2E, v3: 1, fcnt: 1 }), sujet: "lire un rapport 3 pour 1",
   text: [`${ent(lis)} lisses pour ${ent(rid)} ridées.`, { t: "La part de graines ridées est environ…", fort: true }],
   pari: { label: "Réponds", apres: { html: `${ent(lis)} ÷ ${ent(rid)} ≈ ${fr(M_RAPPORT, 2)}, et ${ent(rid)} ÷ ${ent(M_F2)} ≈ ${pc(M_PART_RIDEES * 100)} : tout près d’un quart. La couleur des graines donne le même rapport : ${ent(jau)} jaunes pour ${ent(ver)} vertes, soit ${fr(M_C_RAPPORT, 2)} pour 1. Trois questions restent : pourquoi le ridé revient, pourquoi un quart, et que donnent deux caractères suivis ensemble.` }, ...VF([
     ["1 graine sur 4", true, "Oui : 3 lisses pour 1 ridée, c’est 1 ridée sur 4 graines."],
     ["1 graine sur 3", false, "Tu as lu « 3 pour 1 » comme un tiers. Sur 4 graines, 3 sont lisses et 1 est ridée.", "Sur 4 graines, combien de ridées si le rapport est 3 pour 1 ?"],
     ["1 graine sur 2", false, "Il y a trois fois plus de lisses que de ridées, pas autant. Sur 4 graines, 3 lisses et 1 ridée.", "Sur 4 graines, combien de ridées si le rapport est 3 pour 1 ?"]]) } },
 
+/* ===== 1. ce qu'il faut savoir ===== */
+{ cle: "sav-notation", beat: 1, scene: "echiquier", set: CX({ cr: CR_NOT, v2: 1 }),
+  text: ["Pour répondre, il faut suivre les allèles, donc savoir les écrire. Le [[genotype|génotype]] écrit les deux allèles d’un gène, un par chromosome de la paire, séparés par deux traits : G//g.",
+    "Le [[phenotype|phénotype]], ce qu’on observe, s’écrit entre crochets : [G]. L’allèle [[dominant]] prend une majuscule, le [[recessif|récessif]] une minuscule ; l’énoncé peut aussi noter l’allèle dominant avec un +, comme vg⁺ chez la drosophile.",
+    "Au bac, l’énoncé donne les symboles : « NB : utilisez les symboles… »."] },
+{ cle: "sav-lignee", beat: 1, scene: "echiquier", set: CX({ cr: CR_PUR, v2: 1 }), sujet: "les gamètes d’une lignée pure",
+  text: [{ t: "Une [[lignee-pure|lignée pure]], G//G, produit des gamètes…", fort: true }],
+  pari: { label: "Réponds", ...VF([
+    ["tous G", true, "Oui : un [[homozygote]] n’a qu’un allèle à donner, G."],
+    ["½ G et ½ g", false, "Tu as cru que tout individu donne deux types de gamètes. Un homozygote n’a qu’un allèle à donner.", "G//G porte-t-il un allèle g à donner ?"],
+    ["¾ G et ¼ g", false, "Tu as pris un rapport de descendants pour un rapport de gamètes. Les ¾ et ¼ viendront d’un croisement, plus loin.", "Un gamète d’un individu G//G peut-il porter g ?"]]) } },
+{ cle: "v-savoir", beat: 1, scene: "meiose", set: MEI(LAB.G, { ph: 3, al: 1 }), sujet: "les gamètes d’un hétérozygote",
+  text: ["Un test, repris de la leçon sur la méiose.", { t: "Un individu G//g, hétérozygote, produit des gamètes…", fort: true }],
+  verifie: VF([
+    ["½ G et ½ g", true, "Oui : un gamète reçoit un chromosome de chaque paire, donc G ou g, à égalité."],
+    ["¼ G, ¼ g et ½ Gg", false, "Tu as cru qu’un gamète peut porter les deux allèles d’un gène. Un gamète a un seul chromosome de chaque paire : G ou g.", "Un gamète a-t-il un chromosome de chaque paire, ou les deux ?"],
+    ["tous G, puisque G domine", false, "Tu as appliqué la dominance à la méiose. La dominance concerne l’individu ; la méiose donne ½ G et ½ g.", "La méiose voit-elle quel allèle est dominant ?"]]) },
+
 /* ===== 2. un caractère ===== */
 { cle: "dominance", beat: 2, scene: "echiquier", set: CX({ cr: CR_P, v2: 0, v3: 1, fcnt: 1 }), sujet: "dominance et génotype de F1",
-  text: ["En F1, seul le caractère d’un parent paraît : lisse. Son allèle est dominant, noté L ; l’allèle ridé, masqué, est récessif, noté ℓ.", { t: "Quel est le génotype d’une graine F1 ?", fort: true }],
+  text: ["Reviens aux pois de Mendel. En F1, seul le caractère d’un parent paraît : lisse. Son allèle est dominant, noté L ; l’allèle ridé, masqué, est récessif, noté ℓ.", { t: "Quel est le génotype d’une graine F1 ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { v2: 1 }, d: 700 }], apres: { html: "Deux lignées pures de phénotypes différents donnent une F1 homogène : c’est la [[premiere-loi|première loi de Mendel]]. Au bac, on la lit à l’envers : deux parents de phénotypes différents et une F1 homogène, donc des parents de lignée pure." }, ...VF([
     ["L//ℓ", true, "Oui : chaque F1 a reçu L du parent lisse et ℓ du parent ridé. Elle est [[hybride]] : deux allèles différents."],
     ["L//L", false, "Tu as repris le phénotype comme génotype. Chaque graine F1 a reçu ℓ du parent ridé : elle est L//ℓ.", "De quel parent la graine F1 a-t-elle reçu un allèle ℓ ?"],
@@ -445,7 +447,7 @@ const STEPS = [
 
 /* ---------- les parties ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Un caractère", court: "Un gène" },
+  { name: "L’énigme", court: "Énigme" }, { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "Un caractère", court: "Un gène" },
   { name: "Le test-cross", court: "Test" }, { name: "Un rapport inattendu", court: "2 pour 1" }, { name: "Deux gènes, deux paires", court: "Indép." },
   { name: "Le test-cross des souris", court: "Souris" }, { name: "La distance et la carte", court: "Carte" },
   { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },
