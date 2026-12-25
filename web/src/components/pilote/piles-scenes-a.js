@@ -150,7 +150,7 @@ export function scenesA(ctx, O) {
       becher(R, 180, 300, 230, 220, 0.24);
       E("rect", { x: 152, y: 250, width: 56, height: 220, class: "s-bg k-ink", "stroke-width": 3.5 }, R);
       lab(R, 180, 290, "Zn", "pi-g s-ink", "middle", 28);
-      lab(R, 251, 486, "Cu^{2+}", "pi-l s-ink", "middle", 25);
+      lab(R, 246, 446, "Cu^{2+}", "pi-l s-ink", "middle", 25);
       lab(R, 180, 570, "un seul bécher", "pi-s s-c", "middle", 24);
       [[560, "Zn", 480, ""], [850, "Cu", 921, "Cu^{2+}"]].forEach(([cx, m, xi, ion]) => {
         bleu(becher(R, cx, 300, 230, 220, 0.24), ion ? 1 : 0.3);
@@ -162,8 +162,8 @@ export function scenesA(ctx, O) {
       E("path", { d: "M640 440 L640 290 L770 290 L770 440", class: "k-dim nofill", "stroke-width": 14, "stroke-linejoin": "round" }, R);
       lab(R, 705, 570, "la pile", "pi-s s-c", "middle", 24);
       this.rv = E("g", {}, R);
-      E("path", { d: "M208 418 Q246 418 251 456", class: "k-a nofill", "stroke-width": 5, "marker-end": "url(#piarwA)" }, this.rv);
-      lab(this.rv, 238, 398, "e^{−}", "pi-g s-a", "middle", 28);
+      E("path", { d: "M244 418 Q240 388 212 388", class: "k-a nofill", "stroke-width": 5, "marker-end": "url(#piarwA)" }, this.rv);
+      lab(this.rv, 180, 398, "e^{−}", "pi-g s-a", "middle", 28);
       line(this.rv, 640, 160, 770, 160, "k-a", 5, { "marker-end": "url(#piarwA)" });
       lab(this.rv, 626, 168, "e^{−}", "pi-g s-a", "end", 28);
       lab(this.rv, 180, 612, "de la chaleur", "pi-l s-ink", "middle", 25);

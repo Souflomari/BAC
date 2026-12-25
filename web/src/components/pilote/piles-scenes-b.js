@@ -34,12 +34,12 @@ export function scenesB(ctx, O) {
     compte: {
       tit: "Compter les électrons", sub: "la pile zinc-cuivre débite",
       L: [[`*I* = ${mA(PILE.I)} mA`, "d"], ["Δ*t* = 1 h", "d"], [`*F* = ${sciF(F, 2)} ${CMOL}`, "d"], ["*F* : la charge d’une mole d’électrons", "s"]],
-      R: [[`*Q* = ${ent(HEURE.Q)} C`, "d"], [`*n*(e^{−}) ≈ ${sciF(HEURE.ne)} mol`, "g"]],
+      R: [[`*Q* = ${ent(HEURE.Q)} C`, "d"], [`*n*(e^{−}) ≈ ${sciF(HEURE.ne, 3)} mol`, "g"]],
     },
     matiere: {
       tit: "Des électrons aux atomes", sub: "en 1 h de fonctionnement",
-      L: [["Zn ⇄ Zn^{2+} + 2 e^{−}", "g"], [`*n*(e^{−}) ≈ ${sciF(HEURE.ne)} mol`, "d"]],
-      R: [[`*n*(Zn) = *n*(e^{−}) / 2 ≈ ${sciF(HEURE.nZn)} mol`, "g"]],
+      L: [["Zn ⇄ Zn^{2+} + 2 e^{−}", "g"], [`*n*(e^{−}) ≈ ${sciF(HEURE.ne, 3)} mol`, "d"]],
+      R: [[`*n*(Zn) = *n*(e^{−}) / 2 ≈ ${sciF(HEURE.nZn, 2)} mol`, "g"]],
     },
     cr: {
       tit: "La pile chrome-cuivre", sub: "un avancement *x*",

@@ -33,7 +33,7 @@ export function monterPilote(root) {
     const kNi = `10<sup>${Math.round(Math.log10(K.znNi))}</sup>`, kCu = "5·10<sup>36</sup>";
     const sciN = (...a) => `<span class="nw">${sciH(...a)}</span>`;
     const Fh = sciN(F, 2), iMa = ent(PILE.I * 1000), vMl = ent(PILE.V * 1000), cM = fr(PILE.c, 2);
-    const neH = sciN(HEURE.ne), nZnH = sciN(HEURE.nZn), QH = ent(HEURE.Q), dmZ = ent(-HEURE.dmZn), dmC = ent(HEURE.dmCu);
+    const neH = sciN(HEURE.ne, 3), nZnH = sciN(HEURE.nZn, 2), QH = ent(HEURE.Q), dmZ = ent(-HEURE.dmZn), dmC = ent(HEURE.dmCu);
     const mZn = fr(M.Zn, 1), lameG = fr(PILE.mZn, 2), nLame = sciN(USURE.nZn), nCu = sciN(USURE.nCu), Qmax = ent(USURE.Q);
     const pt = (b) => `${fr(b, (b * 4) % 2 ? 2 : b % 1 ? 1 : 0)} pt`;
 
@@ -64,7 +64,7 @@ export function monterPilote(root) {
     const BEATS = [
       { name: "L’énigme", court: "Énigme" },
       { name: "Ce qu’il faut savoir", court: "Savoir" },
-      { name: "Construire la pile", court: "Construire" },
+      { name: "Construire la pile", court: "Monter" },
       { name: "Le sens", court: "Sens" },
       { name: "Une mesure suffit", court: "Mesurer" },
       { name: "Les équations", court: "Équations" },
@@ -96,7 +96,7 @@ export function monterPilote(root) {
         set: CI({ d: "", io: 0, tit: "Les deux réactifs séparés", sub: "le zinc à gauche, la solution bleue à droite" }),
         text: [{ t: "Et si on séparait les deux réactifs, pour récupérer autre chose que de la chaleur ?", fort: true }, "Le zinc est dans un bécher, la solution bleue dans un autre. Plus rien ne se passe."],
         pari: {
-          tranche: "pont", label: "Pour que du cuivre se dépose de nouveau, il faut…",
+          tranche: "pont", label: "Pour que du cuivre se dépose, sans tout perdre en chaleur, il faut…",
           ...BET([
             ["remettre le zinc dans la solution bleue.", "Cela marche, mais on retrouve la chaleur. Est-ce le seul moyen ? Garde ta réponse : on la vérifie dans la partie suivante."],
             ["relier les deux béchers.", "Relier, mais avec quoi ? Garde ta réponse : on la vérifie dans la partie suivante.", 1],
@@ -339,7 +339,7 @@ export function monterPilote(root) {
       {
         cle: "demi-eq", beat: 5, scene: "circuit",
         set: MONTE({ sg: 1, el: 1, tit: "La pile zinc-cuivre", sub: "ce qui se passe à chaque borne" }), sujet: "l’équation de la réaction à une électrode",
-        text: ["Retour à la pile zinc-cuivre. À chaque électrode, on écrit une équation avec ses électrons."],
+        text: ["Retour à la pile zinc-cuivre. À chaque électrode, on écrit une équation avec ses électrons. À gauche, ce qui disparaît ; à droite, ce qui se forme."],
         pari: {
           label: "À la borne −, on écrit…",
           apres: { html: "<p>À la borne + : Cu²⁺ + 2 e⁻ ⇄ Cu. Le programme demande une double flèche ⇄ aux électrodes, et une seule flèche → pour le bilan de la pile qui débite.</p>" },
@@ -393,7 +393,7 @@ export function monterPilote(root) {
       /* ===== 6. Compter les électrons ===== */
       {
         cle: "charge", beat: 6, scene: "bac", set: BC("compte"), ctl: "calc", etats: [{ p: { n: 2 } }], needLabel: "Calcule d’abord", sujet: "Q = I·Δt = n(e⁻)·F",
-        text: [`Une mole d’électrons porte la charge F = ${Fh} C·mol⁻¹, le [[faraday]]. Compter le courant, c’est donc compter les électrons.`, `La pile débite ${iMa} mA pendant 1 h. Calcule n(e⁻), la quantité d’électrons passés dans le fil.`],
+        text: [`Sans son signe, la charge d’une mole d’électrons est F = ${Fh} C·mol⁻¹, le [[faraday]]. Compter le courant, c’est donc compter les électrons.`, `La pile débite ${iMa} mA pendant 1 h. Calcule n(e⁻), la quantité d’électrons passés dans le fil.`],
         tex: [[tx`Q=I\,\Delta t=n(e^-)\,F`, "Q = I·Δt = n(e⁻)·F"]],
       },
       {
@@ -409,7 +409,7 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "masse", beat: 6, scene: "circuit", ctl: "calc", etats: [{ p: { us: 1, cl: 1 } }], needLabel: "Calcule d’abord",
+        cle: "masse", beat: 6, scene: "circuit", ctl: "calc", etats: [{ p: { us: 0.1, cl: 1 } }], needLabel: "Calcule d’abord",
         set: MONTE({ sg: 1, io: 1, cg: `−${dmZ} mg`, cd: `+${dmC} mg`, tit: "Peser les lames", sub: "après 1 h de fonctionnement" }), sujet: "la variation de masse d’une lame, avec son signe",
         text: [`En une heure, ${nZnH} mol de zinc ont été consommées. M(Zn) = ${mZn} g·mol⁻¹.`, "Calcule la variation de masse de la lame de zinc : Δm = m(fin) − m(début). Donne-la en milligrammes, avec son signe."],
       },
@@ -447,7 +447,7 @@ export function monterPilote(root) {
         set: MONTE({ sg: 1, vl: 1, lec: `${iMa} mA`, cl: 1, cg: `lame : ${lameG} g`, cd: `${vMl} mL à ${cM} mol·L^{−1}`, tit: "Jusqu’à quand ?", sub: "la pile débite" }),
         text: [`La lame de zinc pèse ${lameG} g, soit ${nLame} mol. Côté cuivre, il y a ${vMl} mL de solution d’ions Cu²⁺ à ${cM} mol·L⁻¹.`],
         pari: {
-          label: "S’épuise d’abord…", reveal: [{ p: { us: 0.5, ep: 1 }, d: 2400 }, { p: { lec: "0 mA", cg: "il reste du zinc", cd: "presque plus d’ions Cu^{2+}" }, d: 1 }],
+          label: "S’épuise d’abord…", reveal: [{ p: { us: 0.5, ep: 1 }, d: 2400 }, { p: { lec: "0 mA", cg: "il reste du zinc", cd: "presque plus d’ions Cu^{2+}", sub: "la pile ne débite plus" }, d: 1 }],
           apres: { html: `<p>n(Cu²⁺) = ${nCu} mol : quatre fois moins que de zinc. Avec K = ${kCu}, la réaction va presque jusqu’au bout : les ions Cu²⁺ sont pratiquement épuisés.</p>` },
           ...BET([
             ["la lame de zinc.", "Regarde la figure : il reste du zinc quand le courant s’arrête. Compare les moles, pas ce que tu vois."],
@@ -476,7 +476,7 @@ export function monterPilote(root) {
           },
           ...VF([
             ["lire la borne COM et le signe", true, "Oui : l’énoncé donne une mesure. Elle suffit pour le sens du courant, donc pour la borne +."],
-            ["comparer Q_r,i à K", false, "Le sujet ne donne ni K ni les concentrations. Il donne une mesure : c’est elle qui montre le sens.", "Cherche K dans l’énoncé. Quelle information te donne-t-il à la place ?"],
+            ["comparer Q_r,i à K", false, "Le sujet ne donne pas K : Q_r,i seul ne dit pas le sens. Il donne une mesure, et c’est elle qui le montre.", "Cherche K dans l’énoncé. Quelle information te donne-t-il à la place ?"],
             ["écrire l’équation bilan", false, "Le bilan vient après : pour l’écrire dans le bon sens, il faut déjà savoir quel métal s’oxyde.", "Pour écrire le bilan, il faut savoir quel métal s’oxyde. Qu’est-ce qui te le dira ?"],
           ]),
         },
@@ -591,12 +591,13 @@ export function monterPilote(root) {
         sinon: "Ce n’est pas la bonne valeur. Deux pas : Q = I·Δt, avec I en ampères et Δt en secondes ; puis n(e⁻) = Q / F.",
       },
       masse: {
-        nom: "Δm(Zn)", unite: "mg", ex: "−12", val: HEURE.dmZn, p: { us: 1, cl: 1 },
-        bon: `La lame perd ${nZnH} × ${mZn} ≈ 0,0${dmZ} g : Δm ≈ <b>−${dmZ} mg</b>. Le signe − dit que la masse finale est plus petite. La lame de cuivre, elle, gagne ${dmC} mg.`,
+        nom: "Δm(Zn)", unite: "mg", ex: "−12", val: HEURE.dmZn, rel: 0.025, p: { us: 0.1, cl: 1 },
+        bon: `La lame perd ${nZnH} × ${mZn} ≈ ${fr(-HEURE.dmZn / 1000, 3)} g : Δm ≈ <b>−${dmZ} mg</b>. Le signe − dit que la masse finale est plus petite. La lame de cuivre, elle, gagne ${dmC} mg.`,
         pieges: [
           [-HEURE.dmZn, "La valeur est bonne, le signe manque : la lame de zinc s’oxyde, elle perd de la masse. Δm = m(fin) − m(début) est négatif."],
           [2 * HEURE.dmZn, `Tu es reparti de n(e⁻). La quantité de zinc est deux fois plus petite : ${nZnH} mol.`],
           [-2 * HEURE.dmZn, `Tu es reparti de n(e⁻). La quantité de zinc est ${nZnH} mol, et la lame perd de la masse.`],
+          [-HEURE.dmCu, `Tu as pris la masse molaire du cuivre. C’est du zinc qui part : M(Zn) = ${mZn} g·mol⁻¹.`],
           [HEURE.dmZn / 1000, "C’est la valeur en grammes. On la demande en milligrammes : multiplie par 1 000."],
           [-HEURE.dmZn / 1000, "C’est la valeur en grammes, sans son signe. On la demande en milligrammes, et la lame perd de la masse."],
         ],
@@ -616,7 +617,7 @@ export function monterPilote(root) {
       },
       "bac24-num": {
         nom: "Δm", unite: "g", ex: "0,015", val: B24.dm, p: { n: 2 },
-        bon: `Δm = (0,500 × 600 × ${B24.M}) / (2 × ${Fh}) ≈ <b>+${f3(B24.dm)} g</b>, soit ${ent(B24.dm * 1000)} mg. Le fer se dépose : la masse de la plaque augmente.`,
+        bon: `Δm = (${fr(B24.I, 3)} × ${B24.dt} × ${B24.M}) / (2 × ${Fh}) ≈ <b>+${f3(B24.dm)} g</b>, soit ${ent(B24.dm * 1000)} mg. Le fer se dépose : la masse de la plaque augmente.`,
         pieges: [
           [-B24.dm, "La valeur est bonne, pas le signe : le fer est la borne +. Des ions Fe²⁺ s’y déposent, la plaque gagne de la masse."],
           [B24.dm / 60, "Tu as laissé la durée en minutes : 10 min = 600 s."],
@@ -628,7 +629,7 @@ export function monterPilote(root) {
       },
       "bac21-duree": {
         nom: "Δt", unite: "h", ex: "3,5", val: B21.h, p: { n: 2 },
-        bon: `n(Ni) = 0,587 / 58,7 = ${f3(B21.n)} mol, et chaque atome cède 2 électrons : Q = 2 × ${f3(B21.n)} × 96 500 = ${ent(B21.Q)} C. Δt = Q / I = ${ent(B21.Q)} / 0,060 ≈ ${ent(B21.dt)} s ≈ <b>${fr(B21.h, 1)} h</b>.`,
+        bon: `n(Ni) = ${fr(B21.m, 3)} / ${fr(B21.M, 1)} = ${f3(B21.n)} mol, et chaque atome cède 2 électrons : Q = 2 × ${f3(B21.n)} × ${ent(B21.F)} = ${ent(B21.Q)} C. Δt = Q / I = ${ent(B21.Q)} / ${fr(B21.I, 3)} ≈ ${ent(B21.dt)} s ≈ <b>${fr(B21.h, 1)} h</b>.`,
         pieges: [
           [B21.h / 2, "Tu as compté un électron par atome. Ni ⇄ Ni²⁺ + 2 e⁻ : il en cède 2."],
           [B21.dt, "C’est la durée en secondes. Le sujet la demande en heures : divise par 3 600."],
@@ -640,7 +641,7 @@ export function monterPilote(root) {
       },
       "bac21-conc": {
         nom: "[Ni²⁺]", unite: "mol·L⁻¹", ex: "0,35", rel: 0.02, val: B21.c, p: { n: 3 },
-        bon: `[Ni²⁺] = [Ni²⁺]_0 + n(Ni) / <i>V</i> = 0,2 + ${f3(B21.n)} / 0,600 ≈ <b>${fr(B21.c, 3)} mol·L⁻¹</b>, soit 0,22 mol·L⁻¹. Il y avait déjà des ions Ni²⁺ au départ : on les ajoute.`,
+        bon: `[Ni²⁺] = [Ni²⁺]_0 + n(Ni) / <i>V</i> = ${fr(B21.c0, 1)} + ${f3(B21.n)} / ${fr(B21.V, 3)} ≈ <b>${fr(B21.c, 3)} mol·L⁻¹</b>, soit 0,22 mol·L⁻¹. Il y avait déjà des ions Ni²⁺ au départ : on les ajoute.`,
         pieges: [
           [B21.n / B21.V, "C’est la concentration des ions formés. Il y en avait déjà 0,2 mol·L⁻¹ au départ : ajoute-les."],
           [B21.c0 - B21.n / B21.V, "Tu as soustrait. Le nickel s’oxyde : il ajoute des ions Ni²⁺ à la solution."],
@@ -652,7 +653,7 @@ export function monterPilote(root) {
       },
       "bac17-charge": {
         nom: "<i>q</i>", unite: "C", ex: "250", val: B17.q, p: { n: 1 },
-        bon: `Ions Cu²⁺ consommés : (0,65 − 0,16) × 0,065 = ${sciH(B17.n, 2)} mol. Chacun capte 2 électrons : <i>q</i> = 2 × ${sciH(B17.n, 2)} × ${Fh} ≈ <b>${f3(B17.q)} C</b>.`,
+        bon: `Ions Cu²⁺ consommés : (${fr(B17.ci, 2)} − ${fr(B17.cf, 2)}) × ${fr(B17.V, 3)} = ${sciN(B17.n, 3)} mol. Chacun capte 2 électrons : <i>q</i> = 2 × ${sciN(B17.n, 3)} × ${Fh} ≈ <b>${f3(B17.q)} C</b>.`,
         pieges: [
           [1.5 * B17.q, "Tu as compté 3 électrons par ion : c’est l’aluminium qui en cède 3. L’ion Cu²⁺ en capte 2."],
           [B17.q / 2, "Tu as compté un électron par ion. Cu²⁺ en capte 2."],
@@ -668,6 +669,10 @@ export function monterPilote(root) {
     S.calc = {};
     STEPS.forEach((st) => { if (st.ctl === "calc") st.need = () => !!(S.calc[st.cle] && S.calc[st.cle].ok); });
 
+    // l’unité que l’élève a pu taper après son nombre
+    const UNITE = /\s*(mol(?:es?)?\s*[·.\/*]?\s*L\b.*|mmol|mol(?:es?)?|mg|milligrammes?|kg|g|grammes?|min(?:utes?)?|s|secondes?|h|heures?|C|coulombs?)\.?\s*$/i;
+    const nomUnite = (u) => { const t = u.trim().toLowerCase(); return /^mol.*l/.test(t.replace(/^moles?/, "mol")) ? "mol/l" : /^mmol/.test(t) ? "mmol" : /^mol/.test(t) ? "mol" : /^(mg|mil)/.test(t) ? "mg" : /^min/.test(t) ? "min" : t[0]; };
+
     const CTL = {
       // l’élève tape sa valeur ; une erreur connue est nommée, une autre renvoie à la méthode (repris de « radioactivite »)
       calc: {
@@ -682,8 +687,10 @@ export function monterPilote(root) {
           if (c.ok) { inp.value = c.val; fb.innerHTML = ctx.html(P2(C.bon)); fini(); }
           inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
           const tester = () => {
-            const v = lireNombre(inp.value.replace(/\s*(mol(\s*[·.\/]\s*L.*)?|mg|g|h|heures?|C|coulombs?)\.?\s*$/i, "")), rel = C.rel || 0.03;
+            const mU = inp.value.match(UNITE), v = lireNombre(mU ? inp.value.slice(0, mU.index) : inp.value), rel = C.rel || 0.03;
             if (!Number.isFinite(v)) { fb.innerHTML = `Écris un nombre, par exemple ${C.ex}.`; return; }
+            // une autre unité que celle demandée : on le dit, sans compter d’essai
+            if (mU && nomUnite(mU[1]) !== nomUnite(C.unite)) { fb.innerHTML = `Ton résultat est en ${mU[1].trim()}. On le demande en ${C.unite} : convertis-le.`; return; }
             if (proche(v, C.val, { rel })) { c.ok = true; c.val = inp.value; ctx.memoriser(); fb.innerHTML = `Oui. ${ctx.html(P2(C.bon))}`; fini(); $("#next").focus(); }
             else { c.essais++; ctx.memoriser(); const p = C.pieges.find(([x]) => proche(v, x, { rel })); fb.innerHTML = ctx.html(P2(`<b>Pas tout à fait.</b> ${p ? p[1] : C.sinon}`)); }
             ctx.voir(fb);
