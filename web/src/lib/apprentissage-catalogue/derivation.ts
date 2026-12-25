@@ -20,7 +20,6 @@
  */
 import type { CatalogueLecon } from "../apprentissage";
 
-const AVANT = [];
 const PT = ["maths-sexp 1.2.5", "maths-sm 1.3.1"];
 const PT_ET = ["maths-sexp 1.2.5", "maths-sexp 1.2.22", "maths-sm 1.3.1", "maths-sm 1.3.16"];
 const DER = ["maths-sexp 1.2.6", "maths-sm 1.3.2"];
@@ -39,9 +38,9 @@ export const DERIVATION: CatalogueLecon = {
     "course,vite-pari,trace,moyenne,zoom-pari,zoom,taux-def,experience,taux-calc,tangente-eq,coin-pari,coin,anguleux,verticale,glisse,trace-lue,pente-lue,sav-test,aire,produit,quotient,composee-puiss,composee-racine,domaine-deriv,tableau,signe-monotonie,extremum-pari,rappel,reunion,signe-tableau,graphique-ineq,concavite,inflexion-piege,boite,optimisation,loin,branche-axes,oblique-pari,oblique-calc,berlin,berlin-calc,berlin-inflexion,berlin-reponse,bac,bac-calc,bac-2,bac-2-inflexion,bac-redige,q1,q2,q3,metier,fin",
   questions: {
     "vite-pari": { capacites: [], juste: null, options: [{ t: "avant les 40 mètres", e: "aucune" }, { t: "entre 40 et 80 mètres", e: "aucune" }, { t: "dans les 20 derniers mètres", e: "aucune" }] },
-    moyenne: { capacites: AVANT, juste: 0, options: [{ t: "11,8 m/s", e: "aucune" }, { t: "9,1 m/s", e: "inattention" }, { t: "20,0 m/s", e: "inattention" }] },
+    moyenne: { capacites: [], juste: 0, options: [{ t: "11,8 m/s", e: "aucune" }, { t: "9,1 m/s", e: "inattention" }, { t: "20,0 m/s", e: "inattention" }] },
     "zoom-pari": { capacites: [], juste: null, options: [{ t: "tombe vers zéro", e: "aucune" }, { t: "se fixe autour d’un nombre", e: "aucune" }, { t: "grandit de plus en plus", e: "aucune" }] },
-    experience: { capacites: AVANT, juste: 0, options: [{ t: "de 4,9 s à 5,1 s", e: "aucune" }, { t: "de 0 s à 5 s", e: "aucune" }, { t: "à 5 s, sans durée", e: "aucune" }] },
+    experience: { capacites: [], juste: 0, options: [{ t: "de 4,9 s à 5,1 s", e: "aucune" }, { t: "de 0 s à 5 s", e: "aucune" }, { t: "à 5 s, sans durée", e: "aucune" }] },
     "taux-calc": { capacites: PT, juste: 0, options: [{ t: "7", e: "aucune" }, { t: "6", e: "der.valeur-et-derivee" }, { t: "7 + h", e: "inattention" }] },
     "tangente-eq": { capacites: PT_ET, juste: 0, options: [{ t: "y = 4x − 6", e: "aucune" }, { t: "y = 6x − 14", e: "der.valeur-et-derivee" }, { t: "y = 4x + 6", e: "der.tangente-sans-a" }] },
     "coin-pari": { capacites: [], juste: null, options: [{ t: "une droite, comme pour la course", e: "aucune" }, { t: "la même pointe, inchangée", e: "aucune" }, { t: "une pointe devenue arrondie", e: "aucune" }] },

@@ -7,7 +7,6 @@ export default {
   nom: "DERIVATION", matiere: "maths", entete: entete("derivation", 7, false),
   nouvelles: [],
   caps: {
-    AVANT: [], // posées avant toute règle de dérivabilité : elles n'en prouvent aucune
     PT: ["maths-sexp 1.2.5", "maths-sm 1.3.1"],
     PT_ET: ["maths-sexp 1.2.5", "maths-sexp 1.2.22", "maths-sm 1.3.1", "maths-sm 1.3.16"],
     DER: ["maths-sexp 1.2.6", "maths-sm 1.3.2"],
@@ -21,8 +20,8 @@ export default {
   },
   q: {
     "sav-test": q("DER", "-", "puissance-mal-derivee", "puissance-mal-derivee"),
-    moyenne: q("AVANT", "-", "i", "i"),
-    experience: q("AVANT", "-", "-", "-"),
+    moyenne: q("", "-", "i", "i"),
+    experience: q("", "-", "-", "-"),
     "taux-calc": q("PT", "-", "valeur-et-derivee", "i"),
     "tangente-eq": q("PT_ET", "-", "valeur-et-derivee", "tangente-sans-a"),
     anguleux: q("PT", "-", "continue-donc-derivable", "continue-donc-derivable"),
