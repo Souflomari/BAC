@@ -38,7 +38,7 @@ export const RLC_LIBRE: CatalogueLecon = {
   lecon: "rlc-libre",
   matiere: "physique",
   signature:
-    "decharge-pari,savary,sav-test,quart,energie-quart,demi,isochrone,ed-maille,verif,t0-calc,phase,i-t,rappel,periode-energie,amorti-pari,pseudo-pari,regimes,ed-amortie,escalier-pari,dEdt,joule-calc,entretien-pari,entretien-ed,oscillo,retour-savary,bac,bac-ed,bac-C,bac-Em,bac-2a,bac-2b,bac-2c,q1,q2,fin",
+    "decharge-pari,savary,sav-test,quart,energie-quart,demi,isochrone,ed-maille,verif,t0-calc,phase,i-t,rappel,periode-energie,amorti-pari,pseudo-pari,regimes,ed-amortie,escalier-pari,dEdt,joule-calc,entretien-pari,entretien-ed,oscillo,retour-savary,bac,bac-ed,bac-C,bac-Em,bac-2a,bac-2b,bac-2c,bac-redige,q1,q2,fin",
   questions: {
     "decharge-pari": { capacites: [], juste: null, options: [{ t: "uC descend vers 0 et s’y arrête", e: "aucune" }, { t: "uC passe par 0 et devient négati", e: "aucune" }, { t: "uC reste à 6,0 V sans bouger", e: "aucune" }] },
     savary: { capacites: [], juste: null, options: [{ t: "deux décharges distinctes, une d", e: "aucune" }, { t: "le courant de la décharge a chan", e: "aucune" }, { t: "les aiguilles étaient aimantées", e: "aucune" }] },
