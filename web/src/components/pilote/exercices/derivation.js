@@ -463,7 +463,7 @@ export const EXERCICES = [
       const opts = h.melange([
         { t: `pas de point d’inflexion en $${a}$ car $${a}$ n’est pas dans le domaine de $f$`, ok: true },
         { t: `point d’inflexion en $${a}$ car $f''$ change de signe de part et d’autre de $${a}$`, fb: `Un point d’inflexion appartient à la courbe : ici $f$ n’est pas définie en $${a}$ (asymptote verticale).`, erreur: "point hors du domaine pris pour un point d’inflexion" },
-        { t: `point d’inflexion en $${a}$ car $f''$ s’annule en $${a}$ et y change de signe`, fb: `$f''(x) = \\dfrac{2}{(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^3}$ ne s’annule jamais, et $f''(${a})$ n’existe pas.`, erreur: "point hors du domaine pris pour un point d’inflexion" },
+        { t: `pas de point d’inflexion en $${a}$ car $f''$ garde le même signe de part et d’autre de $${a}$`, fb: `$f''$ change bien de signe : $(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^3$ est négatif avant $${a}$, positif après. La raison est ailleurs : $f$ est-elle définie en $${a}$ ?`, erreur: "changement de signe de f″ non vu (inflexion manquée)" },
       ]);
       return {
         enonce: `<p>Soit $f(x) = \\dfrac{1}{x ${a < 0 ? `+ ${-a}` : `- ${a}`}}$, définie sur $\\mathbb{R} \\setminus \\{${a}\\}$, de dérivée seconde $f''(x) = \\dfrac{2}{(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^3}$.</p>`,

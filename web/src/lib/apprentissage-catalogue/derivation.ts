@@ -131,8 +131,8 @@ export const DERIVATION: CatalogueLecon = {
       erreurs: {
         "convexe et concave inversés": "der.concavite-inversee",
         "f″(a) = 0 pris pour un point d’inflexion sans changement de signe": "der.inflexion-critere",
-        "point hors du domaine pris pour un point d’inflexion": "der.inflexion-hors-domaine",
         "changement de signe de f″ non vu (inflexion manquée)": "der.inflexion-manquee",
+        "point hors du domaine pris pour un point d’inflexion": "der.inflexion-hors-domaine",
       },
     },
     "der-branches-optim": {
