@@ -34,35 +34,35 @@ export default {
   },
   g: {
     "sat-force": {
-      "altitude prise pour r": C("altitude-rayon"), "rayon pris pour r": C("altitude-rayon"), "unités non converties": C("unites"),
+      "altitude et distance au centre confondues": C("altitude-rayon"), "rayon pris pour r": C("altitude-rayon"), "unités non converties": C("unites"),
       "carré de r oublié": C("carre-r"), "force vers l’extérieur": C("vers-exterieur"), "force prise pour g": "i",
     },
     "sat-vitesse": {
-      "racine oubliée": C("racine-2pi"), "altitude prise pour r": C("altitude-rayon"), "accélération prise pour v²": C("racine-2pi"), "unités non converties": C("unites"),
-      "2π ou son carré perdu": C("racine-2pi"), "vitesse liée à la masse": C("masse-satellite"), "sens de variation de v": C("plus-haut-plus-vite"),
+      "racine oubliée": C("racine-2pi"), "altitude et distance au centre confondues": C("altitude-rayon"), "accélération prise pour v²": C("racine-2pi"), "unités non converties": C("unites"),
+      "2π ou son carré perdu": C("racine-2pi"), "vitesse liée à la masse": C("masse-satellite"), "sens de variation de v": C("plus-haut-plus-vite"), "rayon pris pour r": C("altitude-rayon"),
     },
     "sat-comparer": {
-      "exposants de la troisième loi": C("exposants"), "altitude prise pour r": C("altitude-rayon"), "période proportionnelle au rayon": C("exposants"), "rapport retourné": C("exposants"),
+      "exposants de la troisième loi": C("exposants"), "altitude et distance au centre confondues": C("altitude-rayon"), "période proportionnelle au rayon": C("exposants"), "rapport retourné": C("exposants"),
     },
     "sat-masse": {
-      "unités non converties": C("unites"), "2π ou son carré perdu": C("racine-2pi"), "rayon pris pour r": C("altitude-rayon"), "altitude prise pour r": C("altitude-rayon"), "carré de r oublié": C("carre-r"),
+      "unités non converties": C("unites"), "2π ou son carré perdu": C("racine-2pi"), "rayon pris pour r": C("altitude-rayon"), "altitude et distance au centre confondues": C("altitude-rayon"), "carré de r oublié": C("carre-r"),
     },
     "sat-demo": {
-      "force vers l’extérieur": C("vers-exterieur"), "force le long du mouvement": C("tangentielle"), "uniforme mal justifié": C("uniforme-vecteur"), "2π ou son carré perdu": C("racine-2pi"),
+      "force vers l’extérieur": C("vers-exterieur"), "force le long du mouvement": C("tangentielle"), "vecteur vitesse dit constant": C("uniforme-vecteur"), "uniforme sans la projection": C("uniforme-suppose"), "accélération sur n⃗ prise sur u⃗": "i", "2π ou son carré perdu": C("racine-2pi"),
       "exposants de la troisième loi": C("exposants"), "accélération prise pour v²": C("racine-2pi"), "racine oubliée": C("racine-2pi"),
     },
     "sat-droite": {
       "période proportionnelle au rayon": C("exposants"), "exposants de la troisième loi": C("exposants"), "puissances de dix oubliées": "i", "pente retournée": C("exposants"),
-      "2π ou son carré perdu": C("racine-2pi"), "la constante dépend du satellite": C("constante"),
+      "2π ou son carré perdu": C("racine-2pi"), "la constante dépend du satellite": C("constante"), "la même constante autour de tout astre": C("constante"),
     },
     "sat-jour": {
       "le satellite est arrêté": C("immobile"), "le satellite dépasse la planète": C("geo-rapide"), "unités non converties": C("unites"), "2π ou son carré perdu": C("racine-2pi"),
-      "racine carrée au lieu de cubique": C("exposants"), "altitude prise pour r": C("altitude-rayon"), "toute altitude convient": C("toute-altitude"), "sens de variation de T": C("plus-haut-plus-vite"),
-      "l’altitude dépend du satellite": C("masse-satellite"),
+      "racine carrée au lieu de cubique": C("exposants"), "altitude et distance au centre confondues": C("altitude-rayon"), "toute altitude convient": C("toute-altitude"), "sens de variation de T": C("plus-haut-plus-vite"),
+      "l’altitude dépend du satellite": C("masse-satellite"), "le jour de la Terre pris pour celui de la planète": "i",
     },
     "sat-idees": {
-      "plus de pesanteur en orbite": C("sans-gravite"), "vitesse liée à la masse": C("masse-satellite"), "la constante dépend du satellite": C("constante"), "Soleil au centre de l’ellipse": C("foyer"),
-      "référentiel mal choisi": C("referentiel"), "vitesse constante sur l’ellipse": C("aires"), "force vers l’extérieur": C("vers-exterieur"), "force le long du mouvement": C("tangentielle"),
+      "plus de pesanteur en orbite": C("sans-gravite"), "force qui équilibre l’attraction": C("centrifuge"), "vitesse liée à la masse": C("masse-satellite"), "la même constante autour de tout astre": C("constante"), "Soleil au centre de l’ellipse": C("foyer"),
+      "référentiel mal choisi": C("referentiel"), "vitesse constante sur l’ellipse": C("aires"), "sens de variation sur l’ellipse": C("aires"), "force vers l’extérieur": C("vers-exterieur"), "force le long du mouvement": C("tangentielle"),
     },
   },
 };
