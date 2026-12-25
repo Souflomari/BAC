@@ -29,7 +29,7 @@ export const GENIE_GENETIQUE: CatalogueLecon = {
   lecon: "genie-genetique",
   matiere: "svt",
   signature:
-    "galle,v-savoir,adn-t,modification,insuline,plasmide,defense,site,palindrome,coupure,bouts-collants,sortir-gene,autre-enzyme,meme-enzyme,appariement,ligase,transfert,selection,rappel,code-commun,trois-insulines,pas-humaine,desarme,plante-entiere,bt,cible,manger,v-etapes,schema,bac-doc,bac-enzyme,bac-2,bac-2-prot,bac-2-concl,bac-p1-vf,fin",
+    "galle,v-savoir,adn-t,modification,insuline,plasmide,defense,site,palindrome,coupure,bouts-collants,sortir-gene,autre-enzyme,meme-enzyme,appariement,ligase,transfert,selection,rappel,code-commun,trois-insulines,pas-humaine,desarme,plante-entiere,bt,cible,manger,v-etapes,schema,bac-doc,bac-enzyme,bac-2,bac-2-prot,bac-2-concl,bac-p1-vf,bac-redige,fin",
   questions: {
     galle: { capacites: [], juste: null, options: [{ t: "un produit de la bactérie, resté", e: "aucune" }, { t: "un segment d’ADN de la bactérie,", e: "aucune" }, { t: "une bactérie cachée entre les ce", e: "aucune" }] },
     "v-savoir": { capacites: [], juste: 0, options: [{ t: "3′-TACGG-5′", e: "aucune" }, { t: "5′-TACGG-3′", e: "gg.brin-sens" }, { t: "3′-UACGG-5′", e: "gg.u-dans-adn" }] },

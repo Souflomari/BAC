@@ -150,7 +150,7 @@ export function scenesC(ctx) {
   /* ---------- 3. le document du bac : la carte d'un fragment d'ADN et d'un plasmide ---------- */
   const F = CARTE.fragment, P = CARTE.plasmide, XA = (v, L) => 100 + (v / L) * 800;
   scene("bac", {
-    p: { doc: 0, hl: 0, e2: 0, e3: 0, c: 0 },
+    p: { doc: 0, hl: 0, e2: 0, e3: 0, c: 0, df: 0 },
     build(g) {
       this.d = E("g", {}, g);
       const D = this.d;
@@ -199,10 +199,15 @@ export function scenesC(ctx) {
       txt(this.cg, 500, 66, "Partie I : une question du bac", "t-titre s-ink", "middle");
       txt(this.cg, 500, 96, "session de rattrapage 2024, question III", "t-sous", "middle");
       ["« Recopiez, sur votre feuille de rédaction, la lettre", "correspondante à chaque proposition parmi les propositions", "suivantes, puis écrivez devant chaque lettre « Vrai » ou « Faux ». »", "(1 pt, quatre propositions a à d)"].forEach((l, i) => txt(this.cg, 500, 220 + i * 56, l, i < 3 ? "t-titre s-ink" : "t-sous", "middle"));
+      // la question à rédiger (bac-redige), mot pour mot
+      this.df = E("g", {}, g);
+      txt(this.df, 500, 66, "Partie I : une question du bac", "t-titre s-ink", "middle");
+      txt(this.df, 500, 96, "session normale 2020, question I", "t-sous", "middle");
+      ["« a. Définir le génie génétique. (0.5 pt)", "b. Citer deux exemples d’application", "du génie génétique, l’un dans le domaine", "agricole et l’autre dans le domaine", "médical. (0.5 pt) »"].forEach((l, i) => txt(this.df, 500, 190 + i * 62 + (i ? 24 : 0), l, "t-titre s-ink", "middle"));
     },
     render() {
       const p = this.p;
-      show(this.d, p.doc); show(this.cg, p.c);
+      show(this.d, p.doc); show(this.cg, p.c); show(this.df, p.df);
       this.fe.forEach((e) => e.setAttribute("class", (e.tagName === "line" ? "k-" : "s-") + (p.hl > 0.5 ? "a" : "ink") + (e.tagName === "line" ? "" : " t-titre")));
       this.pe.forEach((e) => e.setAttribute("class", (e.tagName === "line" ? "k-" : "s-") + (p.e3 > 0.5 ? "a" : "ink") + (e.tagName === "line" ? "" : " t-titre")));
       show(this.sx, p.e2);
