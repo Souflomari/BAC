@@ -367,6 +367,20 @@ const STEPS=[
     apres:{tex:[["\\dfrac{(1-\\ln x)^{2}}{x}=\\dfrac1x-\\dfrac{2\\ln x}{x}+\\dfrac{(\\ln x)^{2}}{x}\\to0","(1 − ln x)²/x = 1/x − 2(ln x)/x + (ln x)²/x → 0"],["\\lim_{x\\to+\\infty}\\dfrac{f(x)}{x}=0,\\quad\\lim_{x\\to+\\infty}f(x)=+\\infty","lim f(x)/x = 0 et lim f(x) = +∞"]],
       html:`1-d (0,75) : « Calculer ${M(limI+'f(x)','lim f(x)')}, puis montrer que la courbe ${M('(C_f)','(C_f)')} admet une branche parabolique de direction l’axe des abscisses au voisinage de ${M('+\\infty','+∞')} ». Barème : 1-c, 0,5 point ; 1-d, 0,75 point (barèmes imprimés du sujet).`}}},
 
+{cle:'bac-redige',beat:8,scene:'etude',set:Z('bac19',{tt:'q2d'}),d:1,
+  text:['Une question neuve, à rédiger seul : Sciences expérimentales, 2019, session normale, problème, première partie.'],
+  html:()=>ENONCE([`Soit ${M('f','f')} la fonction numérique définie sur ${M(']0,+\\infty[',']0, +∞[')} par : ${M('f(x)=x+\\dfrac12-\\ln x+\\dfrac12(\\ln x)^2','f(x) = x + 1/2 − ln x + (1/2)(ln x)²')}`,
+    `2. d) (0,75) Montrer que ${M('(C)','(C)')} admet au voisinage de ${M('+\\infty','+∞')} une branche parabolique de direction asymptotique la droite ${M('(\\Delta)','(Δ)')} d’équation ${M('y=x','y = x')}`])
+    +`<p class="lf-note">On a trouvé avant : ${M(limI+'\\dfrac{(\\ln x)^2}{x}=0','lim (ln x)²/x = 0')} (question 2-c). ${M('(C)','(C)')} est la courbe de ${M('f','f')}.</p>`,
+  redige:{sur:0.75,p:{cb:1,dr:1},consigne:'Prends une feuille. Rédige la démonstration, comme au bac. Ensuite, on compare.',
+    indices:[`Deux calculs, comme dans la leçon dérivation : la limite de ${f_}(${x_})/${x_}, puis celle de ${f_}(${x_}) − ${x_}.`,`Pour ${f_}(${x_}) − ${x_}, mets ln ${x_} en facteur dans −ln ${x_} + ½(ln ${x_})².`],
+    lignes:[
+      {t:`J’ai divisé par ${x_} : ${M('\\dfrac{f(x)}{x}=1+\\dfrac{1}{2x}-\\dfrac{\\ln x}{x}+\\dfrac{(\\ln x)^2}{2x}.','f(x)/x = 1 + 1/(2x) − ln x/x + (ln x)²/(2x).')}`,p:0.125},
+      {t:`J’ai cité ${M('\\dfrac{\\ln x}{x}\\to0','ln x/x → 0')} et ${M('\\dfrac{(\\ln x)^2}{x}\\to0','(ln x)²/x → 0')}, puis conclu ${M(limI+'\\dfrac{f(x)}{x}=1','lim f(x)/x = 1')}.`,p:0.25},
+      {t:`J’ai montré que ${f_}(${x_}) − ${x_} tend vers +∞, en levant la forme indéterminée : ${M('f(x)-x=\\dfrac12+\\ln x\\left(\\dfrac12\\ln x-1\\right),','f(x) − x = 1/2 + ln x (½ ln x − 1),')} où ln ${x_} et ½ ln ${x_} − 1 tendent vers +∞.`,p:0.25},
+      {t:`J’ai conclu : la limite de ${f_}(${x_})/${x_} est 1 et celle de ${f_}(${x_}) − ${x_} est infinie, donc (${I('C')}) a une branche parabolique de direction (Δ).`,p:0.125}],
+    note:`La forme ${M('f(x)-x=\\dfrac12(\\ln x-1)^2','f(x) − x = ½(ln x − 1)²')} est juste aussi. Le sujet compte 0,75 point pour cette question. Le partage ligne par ligne est le nôtre.`}},
+
 /* ===== 9. le logarithme décimal ===== */
 {cle:'log-nom',beat:9,scene:'etude',set:Z('log2',{cb:1,cb2:1}),d:1,sujet:'le logarithme décimal',
   text:['Au programme de maths PC et SVT.','En SM, le cadre de maths ne le demande pas ; la chimie SM s’en sert (pH, pK<sub>A</sub> = −log K<sub>A</sub>).','Le [[log-decimal|logarithme décimal]] compte les puissances de 10.'],
@@ -425,7 +439,7 @@ STEPS.forEach(st=>{st.text=insecT(st.text);const P=st.pari||st.verifie;
 const mots={
   tendvers:{t:'tend vers',d:'« <i>h</i> tend vers 0 » : <i>h</i> devient aussi proche de 0 qu’on veut, sans jamais valoir 0. On écrit <i>h</i> → 0.'},
   'croissances-comparees':{t:'croissances comparées',d:'En +∞, toute puissance de <i>x</i> l’emporte sur ln <i>x</i> : ln <i>x</i> / <i>x</i><sup><i>n</i></sup> → 0. En 0⁺, <i>x</i><sup><i>n</i></sup> ln <i>x</i> → 0. Une forme indéterminée « ∞/∞ » ou « 0 × ∞ » se lève par cette comparaison, jamais en lisant « 1 » ou « 0 » d’avance.'},
-  'branche-parabolique':{t:'branche parabolique',d:'Quand <i>f</i>(<i>x</i>) tend vers l’infini en +∞ et que <i>f</i>(<i>x</i>)/<i>x</i> tend vers 0, la courbe admet une branche parabolique de direction l’axe des abscisses ; si <i>f</i>(<i>x</i>)/<i>x</i> tend vers l’infini, de direction l’axe des ordonnées. Dans les deux cas, ce n’est pas une asymptote.'},
+  'branche-parabolique':{t:'branche parabolique',d:'Quand <i>f</i>(<i>x</i>) tend vers l’infini en +∞ et que <i>f</i>(<i>x</i>)/<i>x</i> tend vers 0, la courbe admet une branche parabolique de direction l’axe des abscisses ; si <i>f</i>(<i>x</i>)/<i>x</i> tend vers l’infini, de direction l’axe des ordonnées ; si <i>f</i>(<i>x</i>)/<i>x</i> tend vers un réel <i>a</i> non nul et <i>f</i>(<i>x</i>) − <i>ax</i> vers l’infini, de direction la droite <i>y</i> = <i>ax</i>. Dans tous ces cas, ce n’est pas une asymptote.'},
   'log-decimal':{t:'logarithme décimal',d:'log <i>x</i> = ln <i>x</i> / ln 10, pour <i>x</i> &gt; 0. Il vérifie log 10 = 1 et log(10<sup><i>n</i></sup>) = <i>n</i>. Il sert en chimie : pH = −log[H₃O⁺], p<i>K</i><sub>A</sub> = −log <i>K</i><sub>A</sub>.'}
 };
 Object.values(mots).forEach(m=>{m.d=insec(m.d);});
