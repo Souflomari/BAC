@@ -233,12 +233,12 @@ return monterLecon(root, (ctx) => {
     { cle: "fondamental", beat: 3, scene: "niveaux", set: N("hydro", { tit: "Les niveaux de l’hydrogène", sub: ECH }), sujet: "l’état fondamental",
       text: ["À 0 eV, l’électron est arraché : il n’est plus lié au noyau. Tant qu’il est lié, l’énergie est négative, car il faut en fournir pour l’arracher.", "Laissé seul, un atome finit dans son état fondamental : celui où son énergie est la plus basse."],
       pari: {
-        label: "L’énergie de l’état fondamental de l’hydrogène est…",
+        label: "Sur le diagramme, l’état fondamental est…",
         reveal: [{ p: { pa: 1 }, d: 500 }],
         ...VF([
-          ["0 eV", false, "C’est la valeur la plus haute ici. Une énergie négative est plus basse que zéro.", "Où se trouve ce niveau sur la figure ?"],
-          [E6, false, `Attention au signe : ${E6} est plus haut que ${E1}.`, "Range les nombres négatifs du plus petit au plus grand."],
-          [E1, true, "Oui : c’est le niveau le plus bas, *n* = 1."],
+          ["sur la ligne 0 eV", false, "C’est la valeur la plus haute ici. Une énergie négative est plus basse que zéro.", "Range les énergies de la plus basse à la plus haute."],
+          ["le niveau le plus proche de 0 eV", false, `Attention au signe : ${E6} est plus haut que ${E1}.`, "Range les nombres négatifs du plus petit au plus grand."],
+          ["le niveau le plus loin de 0 eV", true, `Oui : *n* = 1, à ${E1}. C’est l’énergie la plus basse.`],
         ]),
         apres: { html: "<p>Les autres niveaux sont des états excités.</p>" },
       } },

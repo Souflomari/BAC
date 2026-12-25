@@ -80,7 +80,7 @@ l'électron, selon Newton, aussi. 4. Toute énergie serait permise, donc toute c
 | | **3. Ce que disent les raies** | | |
 | 11 | `raies-energies` Q | L'énergie de l'atome… | prend toutes les valeurs possibles · ✓ ne prend que certaines valeurs · garde toujours la même valeur |
 | 12 | `escalier` Q | De −1,51 à −3,40 eV, l'atome… | ✓ passe d'un coup d'un niveau à l'autre · descend peu à peu, en continu · s'arrête un instant à mi-chemin |
-| 13 | `fondamental` Q | L'état fondamental | ✓ −13,6 eV · −0,38 eV · 0 eV |
+| 13 | `fondamental` Q | L'état fondamental, sur le diagramme | ✓ le niveau le plus loin de 0 eV · le niveau le plus proche de 0 eV · sur la ligne 0 eV |
 | 14 | `descente` N | Énergie du photon, 3 → 2 | 1,89 eV ; 4,91 (somme) ; 1,51 et 3,40 (un niveau) ; −1,89 (signe) ; joules ; arrondi trop court |
 | 15 | `grande-marche` P | La raie de 4 → 2, à côté de celle de 3 → 2 | à la même place, mais plus vive · ✓ plus près du violet · encore plus loin du violet |
 | 16 | `planck` D, Q | λ = ? | ✓ h·c/ΔE · ΔE/(h·c) · h·ΔE/c |
