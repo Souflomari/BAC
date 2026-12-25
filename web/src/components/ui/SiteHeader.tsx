@@ -326,6 +326,18 @@ function MenuCompact({
             </DropdownMenu.Item>
             <DropdownMenu.Item asChild>
               <Link
+                href="/matieres"
+                className={cn(
+                  "flex min-h-touch items-center px-2.5",
+                  "state-layer focus-ring",
+                  "text-body-sm font-medium text-primary"
+                )}
+              >
+                Matières
+              </Link>
+            </DropdownMenu.Item>
+            <DropdownMenu.Item asChild>
+              <Link
                 href="/examens"
                 className={cn(
                   "flex min-h-touch items-center px-2.5",
@@ -426,12 +438,12 @@ function MenuCompact({
 
 /**
  * Navigation primaire (≥ « expanded ») : trois destinations, page courante
- * soulignée d'un trait rouge de 2 px.
+ * soulignée d'un trait rouge de 2 px. L'accueil est le mot « bac. », à gauche (ADR 0055).
  */
 function NavPrincipale() {
   const chemin = usePathname() ?? "/";
   const liens: { href: string; label: string; actif: boolean }[] = [
-    { href: "/", label: "Accueil", actif: chemin === "/" },
+    { href: "/matieres", label: "Matières", actif: chemin.startsWith("/matieres") },
     { href: "/examens", label: "Examens blancs", actif: chemin.startsWith("/examens") },
     { href: "/ou-j-en-suis", label: "Où j’en suis", actif: chemin === "/ou-j-en-suis" },
   ];

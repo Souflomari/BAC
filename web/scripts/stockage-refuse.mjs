@@ -104,8 +104,20 @@ for (const cas of ["temoin", "refuse", "plein"]) {
   let hydratee = true;
   try { await page.waitForFunction(() => window.__bacVivant === true, { timeout: 25000 }); } catch { hydratee = false; }
   dit(hydratee, "accueil — le JavaScript prend la main");
-  const liens = await page.evaluate(() => document.querySelectorAll('a[href^="/notions/"]').length);
-  dit(liens > 0, `accueil — ${liens} lien(s) de leçon`);
+  // (ADR 0055) sans journal lisible, l'accueil est celui d'une première visite, et l'énigme se joue
+  await page.locator("#enigme-carbone").click({ timeout: 5000 }).catch(() => {});
+  const suite = await page.locator("[data-enigme] [data-primary-action]").isVisible();
+  dit(suite, "accueil — l'énigme répond et ouvre la leçon");
+  await page.goto(BASE + "/matieres", { waitUntil: "domcontentloaded", timeout: 40000 });
+  try { await page.waitForFunction(() => window.__bacVivant === true, { timeout: 25000 }); } catch {}
+  const liens = await page.evaluate(() => document.querySelectorAll("a[data-mastery-token]").length);
+  dit(liens > 0, `matières — ${liens} lien(s) de chapitre`);
+  await page.locator("[data-choix-filiere='pc']").click({ timeout: 5000 }).catch(() => {});
+  const resserre = await page.evaluate(() => document.querySelectorAll("a[data-mastery-token]").length);
+  dit(resserre > 0 && resserre < liens, "matières — la filière s'applique pour la visite", `${liens} → ${resserre}`);
+  await page.goto(BASE + "/revision", { waitUntil: "domcontentloaded", timeout: 40000 });
+  const calme = await page.getByText("Rien à revoir aujourd’hui.").first().waitFor({ timeout: 25000 }).then(() => true, () => false);
+  dit(calme, "révision — rien à revoir, dit calmement");
 
   //  2. Une leçon : le cours est-il là, et peut-on répondre ?
   await page.goto(BASE + "/notions/maths/limites-continuite", { waitUntil: "domcontentloaded", timeout: 40000 });

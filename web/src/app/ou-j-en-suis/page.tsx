@@ -4,7 +4,7 @@
  * La page serveur ne fait que deux choses : poser la coquille du site et lire, au build, les libellés
  * officiels des capacités (le référentiel est sur disque, il ne peut pas être lu côté client). Tout le
  * reste se passe dans le composant client, après l'hydratation : le journal n'existe que sur l'appareil.
- * Non liée depuis l'accueil ni le menu tant que les leçons v3 ne sont pas montrées aux élèves.
+ * Liée depuis l'accueil (« Où j'en suis », ADR 0055), pas depuis le menu.
  */
 import type { Metadata } from "next";
 import { PageShell } from "@/components/ui/PageShell";

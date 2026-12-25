@@ -60,6 +60,8 @@ de texte libre de l'élève, d'adresse IP ni d'identifiant d'appareil dans l'év
 | `exo_reponse` | `ExercicesPilote` `verifier(j)` | chaque vérification | `gabarit`, `graine`, `question` (j), `qtype`, `essai` (n), `juste`, `erreur` (id ou null), `classee` (la réponse fausse correspond-elle à un piège prévu), `indice_vu`, `correction_vue`, `ms` (depuis l'affichage) |
 | `exo_indice` | bouton « Un indice » | demande d'indice | `gabarit`, `graine`, `question` |
 | `exo_correction` | bouton « Voir la correction » | ouverture | `gabarit`, `graine`, `tout_juste` |
+| `revision_reponse` | `RevisionDuJour` (`/revision`, ADR 0055) | chaque vérification, ou « Je ne sais pas » | les champs de `exo_reponse` ; le modèle la lit comme une `exo_reponse` |
+| `revision_correction` | `RevisionDuJour` | la correction s'affiche | `gabarit`, `graine`, `tout_juste` ; lue comme une `exo_correction` |
 | `epreuve_verdict` | `EpreuveShell` (radiogroup) | auto-notation | `epreuve`, `question`, `verdict`, `pts` |
 | `epreuve_fin` | `EpreuveShell` « Terminer » | fin | `epreuve`, `secondes` |
 

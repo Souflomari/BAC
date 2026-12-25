@@ -231,6 +231,10 @@ const VEILLE_BOOT = `(function(){function r(){window.__bacPerdu=true;document.do
 // venu du stockage local choisirait une taille de police.
 const THEME_BOOT = `(function(){try{var t=localStorage.getItem("bac-theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");var s=localStorage.getItem("bac-textsize");var m={small:"0.9375",base:"1",large:"1.125"};if(s&&Object.prototype.hasOwnProperty.call(m,s))document.documentElement.style.setProperty("--font-scale",m[s]);}catch(e){}})();`;
 
+// La filière choisie, avant la première peinture : `chapitres.css` cache d'emblée ce qu'elle n'étudie pas, au lieu de
+// l'afficher puis de le retirer. `useFiliere` tient ensuite l'attribut à jour.
+const FILIERE_BOOT = `(function(){try{var f=localStorage.getItem("bac-filiere");if(/^(sm-a|sm-b|pc|svt)$/.test(f))document.documentElement.setAttribute("data-filiere",f);}catch(e){}})();`;
+
 // ── Root layout ───────────────────────────────────────────────────────────────
 export default function RootLayout({
   children,
@@ -252,6 +256,7 @@ export default function RootLayout({
       </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: FILIERE_BOOT }} />
         {/* Réaffirme thème + taille de texte après un rendu client de
             secours, qui réapplique les attributs de <html> et efface les
             deux (GardePreferences.tsx, HANDOFF §11.149). */}

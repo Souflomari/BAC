@@ -7,6 +7,7 @@
  */
 
 import { chapterInFiliere, DEFAULT_SUBJECT_ORDER, getFiliere, type FiliereId, type SubjectId } from "@/lib/curriculum";
+import { notionHref } from "@/lib/subjects";
 
 export interface LeconPilote {
   cle: string;
@@ -107,4 +108,10 @@ export function leconSuivante(cle: string, filiere: FiliereId | null): LeconPilo
   const parcours = parcoursDesLecons(filiere);
   const i = parcours.findIndex((p) => p.cle === cle);
   return i >= 0 ? (parcours[i + 1] ?? null) : null;
+}
+
+/** Le cours écrit du chapitre où se range une leçon ; `test-accueil.mjs` vérifie qu'il existe toujours. */
+export function coursDeLaLecon(cle: string): string | null {
+  const l = PILOTES_PROPOSES.find((p) => p.cle === cle);
+  return l?.chapitre ? notionHref(l.matiere, l.chapitre) : null;
 }

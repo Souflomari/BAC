@@ -15,6 +15,7 @@
 import { Link } from "@/components/ui/Lien";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useHydrated } from "@/lib/useHydrated";
+import { coursDeLaLecon } from "@/lib/pilotes";
 
 export function PiloteCoquille({
   nom,
@@ -78,6 +79,9 @@ export function PiloteCoquille({
     };
   }, [menu]);
 
+  // le cours écrit du chapitre : la leçon est l'entrée, on le relit d'ici (ADR 0055)
+  const cours = coursDeLaLecon(nom);
+
   const attente = pret ? {} : { disabled: true, "aria-busy": true as const };
 
   return (
@@ -109,6 +113,11 @@ export function PiloteCoquille({
             {exercices && (
               <Link className="tbtn" href={exercices}>
                 Exercices
+              </Link>
+            )}
+            {cours && (
+              <Link className="tbtn tbtn-cours" href={cours}>
+                Relire le cours
               </Link>
             )}
             <Link className="tbtn tbtn-suivi" href="/ou-j-en-suis">

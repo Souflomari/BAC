@@ -53,6 +53,8 @@ export function useFiliere() {
     } catch {
       /* storage unavailable — session-only, no persistence */
     }
+    if (id) document.documentElement.setAttribute("data-filiere", id);
+    else document.documentElement.removeAttribute("data-filiere");
     setFiliereState(id);
     window.dispatchEvent(new CustomEvent(CHANGEE, { detail: id }));
   }, []);
