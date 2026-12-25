@@ -13,6 +13,8 @@
  *        etal     0 → 1 la double flèche « 0,5 ms » d'une division (un étalonnage)
  *   jeu 'bac24r'  les figures 1 et 2 du sujet 2024 R : M1, l'émetteur, M2 ; l'écran, (A) au bord gauche, (B) 4 divisions plus loin
  *        fig1, fig2 0/1 ; rep : 0 → 1 la double flèche entre les deux débuts
+ *   jeu 'bac18n'  la figure 1 du sujet 2018 N : la cuve, l'air au-dessus, le pétrole dessous, E1 et R1, E2 et R2, la distance L
+ *        rep      0 → 1 : les deux trajets et leur durée (après la réponse seulement)
  * Couleurs : des classes seulement. Le trait d'accent est réservé à ce que l'étape cherche.
  */
 import { fr, SAV, fSav, gSav, BANC, S22, S24 } from "./ondes-progressives-outils";
@@ -117,13 +119,26 @@ scene("courbe", {
     E("path", { d: salveD(this.b2S.X(S24.n), yB2, 60, 16), class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, F2);
     const ed = dbl(F2, "div", "k-ink", "droite"); ed.set(200, 260, 632, null);
     this.b2Rep = dbl(F2, `${S24.n} divisions`, "k-a", "droite");
+    /* ----- la figure 1 de 2018 N ----- */
+    const B3 = (this.gB3 = E("g", {}, g));
+    E("rect", { x: 180, y: 330, width: 640, height: 170, class: "f-c" }, B3);
+    E("path", { d: "M180 150V500H820V150", class: "k-ink nofill", "stroke-width": 5, "stroke-linejoin": "round" }, B3);
+    line(B3, 180, 330, 820, 330, "k-dim", 2.5);
+    lab(B3, 500, 176, "air", "op-l s-ink", "middle", 26); lab(B3, 500, 482, "pétrole", "op-l s-ink", "middle", 26);
+    [[268, "1"], [410, "2"]].forEach(([y, n]) => {
+      E("rect", { x: 182, y: y - 34, width: 26, height: 68, class: "s-bg k-ink", "stroke-width": 3 }, B3); E("rect", { x: 208, y: y - 14, width: 14, height: 28, class: "s-bg k-ink", "stroke-width": 3 }, B3);
+      E("rect", { x: 792, y: y - 34, width: 26, height: 68, class: "s-bg k-ink", "stroke-width": 3 }, B3); E("rect", { x: 778, y: y - 14, width: 14, height: 28, class: "s-bg k-ink", "stroke-width": 3 }, B3);
+      lab(B3, 160, y + 10, `E_{${n}}`, "op-g s-ink", "end", 30); lab(B3, 840, y + 10, `R_{${n}}`, "op-g s-ink", "start", 30);
+    });
+    dbl(B3, "*L*", "k-ink").set(222, 778, 586, null);
+    this.b3T = [[268, "*L*/*V*_{air}"], [410, "*L*/*V*_{p}"]].map(([y, t]) => { const d = E("g", {}, B3); line(d, 234, y, 762, y, "k-a", 3.5, { "marker-end": "url(#oparwA)" }); lab(d, 500, y - 14, `durée ${t}`, "op-l s-a", "middle", 26); return d; });
     this.b2G1 = line(F2, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" }); this.b2G2 = line(F2, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" });
   },
   render() {
     const p = this.p, jeu = p.jeu;
     this.ti.set(p.tit, p.sub);
     show(this.gT, jeu === "transl" ? 1 : 0); show(this.gO, jeu === "oscillo" ? 1 : 0);
-    show(this.gB1, jeu === "bac22n" ? 1 : 0); show(this.gB2, jeu === "bac24r" ? 1 : 0);
+    show(this.gB1, jeu === "bac22n" ? 1 : 0); show(this.gB2, jeu === "bac24r" ? 1 : 0); show(this.gB3, jeu === "bac18n" ? 1 : 0);
     if (jeu === "transl") {
       const TX = this.TX, TY = this.TY, mk = (fn) => { const a = []; for (let k = 0; k <= 160; k++) { const t = k * 0.05; a.push([TX(t), TY(fn(t))]); } return pathD(a); };
       this.tF.setAttribute("d", mk(fSav));
@@ -151,6 +166,8 @@ scene("courbe", {
       setL(this.oDg1, m1.x, m1.y + 60, m1.x, 626); setL(this.oDg2, m2.x, m2.y + 60, m2.x, 626); show(this.oDg1, p.cote); show(this.oDg2, p.cote);
     } else if (jeu === "bac22n") {
       show(this.b1E.g, p.etal);
+    } else if (jeu === "bac18n") {
+      this.b3T.forEach((d) => show(d, p.rep));
     } else if (jeu === "bac24r") {
       show(this.b2F1, p.fig1); show(this.b2F2, p.fig2);
       const xa = this.b2S.X(0), xb = this.b2S.X(S24.n), yy = this.b2S.Y(3.5);

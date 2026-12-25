@@ -151,6 +151,7 @@ S24.lAff = ar3(S24.l);    // 1,09 m : ℓ est une différence (2,85 − 0,68 = 2
 S24.fauxSigne = ar3((S24.d + S24.vtau) / 2);          // 1,77 m
 S24.fauxDemi = ar3(S24.d - S24.vtau);                 // 2,17 m
 S24.bareme = [0.25, 1, 0.5, 0.75];
+export const S18 = { bareme: 0.75 };                  // 2018 N, exercice II, question 3 : une démonstration, aucun nombre
 
 /* ---------- le bilan : trois copies ---------- */
 export const COPIE_Q1 = { v: 1500, dt: 0.4e-3 };
