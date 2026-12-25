@@ -53,19 +53,21 @@ export function scenesA(ctx, O) {
       this.pion = E("g", {}, g); E("path", { d: `M0 ${Y - 14} L-17 ${Y - 46} A19 19 0 1 1 17 ${Y - 46} Z`, class: "s-ink" }, this.pion);
     },
     X(v) { return X0 + ((v - this.p.lo) / (this.p.hi - this.p.lo)) * (X1 - X0); },
+    haut(o) { return Math.min(150, Math.max(46, Math.abs(this.X(o[1]) - this.X(o[0])) * 0.5)); },
     render() {
       const p = this.p, X = (v) => this.X(v), n = Math.floor((p.hi - p.lo) / p.pas + 1e-9);
+      const bas = p.A.reduce((m, o) => (o[3] ? Math.max(m, this.haut(o) + (o[2] ? 56 : 20)) : m), 0); // des flèches dessous : les nombres de l'axe passent sous elles
       this.T.set(p.ti, p.su);
       this.K.forEach((k, i) => {
         const v = p.lo + i * p.pas, on = i <= n;
         show(k.l, on ? 1 : 0); show(k.t, on && (!p.T || p.T.includes(v)) ? 1 : 0); if (!on) return;
-        k.l.setAttribute("x1", f1(X(v))); k.l.setAttribute("x2", f1(X(v))); k.t.setAttribute("x", f1(X(v))); setFx(k.t, String(v).replace("-", "−"));
+        k.l.setAttribute("x1", f1(X(v))); k.l.setAttribute("x2", f1(X(v))); k.t.setAttribute("x", f1(X(v))); k.t.setAttribute("y", Y + 48 + bas); setFx(k.t, String(v).replace("-", "−"));
       });
       this.C.forEach((c, i) => { const v = p.C[i], on = v != null; show(c, on ? u01(p.co * p.C.length - i) : 0); if (on) c.setAttribute("cx", f1(X(v))); });
       this.P.forEach((q, i) => { const o = p.pts[i]; show(q.G, o ? u01(p.po) : 0); if (o) { q.G.setAttribute("transform", `translate(${f1(X(o[0]))} 0)`); setFx(q.t, o[1]); } });
       this.A.forEach((a, i) => {
         const o = p.A[i], t = o ? u01(p.f - i) : 0; [a.p, a.h, a.t].forEach((e) => show(e, t > 0.02 ? 1 : 0)); if (t <= 0.02) return;
-        const xa = X(o[0]), xb = X(o[1]), s = o[3] ? 1 : -1, h = Math.min(150, Math.max(46, Math.abs(xb - xa) * 0.5)), y0 = Y + s * 16;
+        const xa = X(o[0]), xb = X(o[1]), s = o[3] ? 1 : -1, h = this.haut(o), y0 = Y + s * 16;
         const pt = (u) => [lerp(xa, xb, u), y0 + s * h * 4 * u * (1 - u)];
         let d = ""; for (let k = 0; k <= 24; k++) { const [x, y] = pt((k / 24) * t); d += `${k ? "L" : "M"}${f1(x)} ${f1(y)}`; }
         a.p.setAttribute("d", d);

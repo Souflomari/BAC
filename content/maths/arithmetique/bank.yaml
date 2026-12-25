@@ -143,6 +143,7 @@ entries:
           - math: 'u\,n \equiv 1 \pmod{2969}'
             note: "On réduit modulo 2969 : le terme 2969 fois v est congru à 0."
       - id: q2
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **1- b)** (0,5 pt) En déduire que : $(u \times m)^8 \equiv -1\ [2969]$ et que $(u \times m)^{2968} \equiv -1\ [2969]$
 
@@ -159,6 +160,7 @@ entries:
           - math: '(u\,m)^{2968} = \big((u\,m)^8\big)^{371} \equiv (-1)^{371} = -1 \pmod{2969}'
             note: "2968 égale 8 fois 371 ; 371 est impair, donc moins un puissance 371 vaut moins un."
       - id: q3
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **1- c)** (0,5 pt) Montrer que $2969$ ne divise pas $u \times m$
         reasoning: |-
@@ -270,6 +272,7 @@ entries:
           - math: 'x^{12} \equiv 1 \pmod{13}'
             note: "Petit théorème de Fermat : p = 13 premier, 13 ne divise pas x (question précédente), donc x puissance douze congru à 1 modulo 13."
       - id: q3
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **1- c)** (1 pt) Montrer que : $x^{3} \equiv 10\ [13]$
         reasoning: |-
@@ -284,6 +287,7 @@ entries:
           - math: '2 \times 7x^3 \equiv 2 \times 5 \pmod{13} \implies x^3 \equiv 10 \pmod{13}'
             note: "On multiplie les deux membres par cet inverse 2 : à gauche il reste x cube (2 fois 7 vaut 1), à droite 2 fois 5 égale 10."
       - id: q4
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **1- d)** (0,5 pt) En déduire que : $x^{12} \equiv 3\ [13]$
         reasoning: |-
@@ -345,6 +349,7 @@ entries:
       L'exercice enchaîne les congruences et leurs puissances (chapitre 3), la coprimalité et le lemme d'Euclide (chapitres 5 et 7), le petit théorème de Fermat et, dans le cas $n$ impair, une relation de Bézout (chapitre 5) entre $n$ et $p-1$, pour montrer que $(E_n)$ n'admet **jamais** de solution, que $n$ soit pair ou impair.
     questions:
       - id: q1
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **1- a)** (0,25 pt) Montrer que : $(x+1)^n \equiv x^n\ [p]$
         reasoning: |-
@@ -425,6 +430,7 @@ entries:
           - math: '\mathrm{PGCD}(n,p-1) = 1 \implies (\exists\ u,v \in \mathbb{Z})\ nu + (p-1)v = 1'
             note: "d = 1 : n et p-1 sont premiers entre eux, Bézout (chapitre 5) donne u et v."
       - id: q6
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **3- b)** (0,25 pt) Soient $q$ et $r$ respectivement le quotient et le reste dans la division euclidienne de $u$ par $(p-1)$. Vérifier que : $nr = 1 - (p-1)(v+nq)$
         reasoning: |-
@@ -610,6 +616,7 @@ entries:
       L'exercice enchaîne la résolution complète d'une équation diophantienne (chapitre 9, construite sur Bézout, chapitre 5, et Gauss, chapitre 6), le petit théorème de Fermat appliqué deux fois — modulo $43$, puis modulo $47$ sous sa forme $a^p \equiv a\ [p]$ — et enfin un système de congruences, résolu en combinant les deux modules grâce à la relation de Bézout de la Partie I. Cette dernière technique n'a pas de chapitre à elle : elle est reconstruite dans la correction.
     questions:
       - id: q1
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **1-** (0,25 pt) Vérifier que le couple $(11,12)$ est une solution particulière de l'équation $(E)$
         reasoning: |-
@@ -618,6 +625,7 @@ entries:
           - math: '47 \times 11 - 43 \times 12 = 517 - 516 = 1'
             note: "On substitue le couple proposé dans le membre de gauche de (E) : le résultat vaut bien 1."
       - id: q2
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **2-** (0,75 pt) Résoudre dans $\mathbb{Z} \times \mathbb{Z}$ l'équation $(E)$
         reasoning: |-
@@ -652,6 +660,7 @@ entries:
           - math: 'x^{42} \equiv 1 \pmod{43}'
             note: "Petit théorème de Fermat : p = 43, 43 ne divise pas x, donc x puissance 42 congru à 1."
       - id: q4
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **1- b)** (0,5 pt) Montrer que : $4x \equiv 1\ [43]$, en déduire que : $x \equiv 11\ [43]$
         reasoning: |-
@@ -706,6 +715,7 @@ entries:
           - math: 'x^{47} \equiv x \pmod{47} \ \text{et}\ x^{47} \equiv 10 \pmod{47} \implies x \equiv 10 \pmod{47}'
             note: "Avec p = 47 : x puissance 47 congru à x, combiné à l'hypothèse x puissance 47 congru à 10."
       - id: q7
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **1- b)** (0,5 pt) En déduire que : $x \equiv 527\ [2021]$ (On pourra utiliser la partie I)
         reasoning: |-
@@ -1091,6 +1101,7 @@ entries:
           - math: 'p \equiv 1 \pmod q'
             note: "Le même nombre vaut 1 et p modulo q."
       - id: q5
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **2- b)** (0,25 pt) En déduire que $S \equiv 1\ [q]$
         reasoning: |-
@@ -1262,6 +1273,7 @@ entries:
           - math: '\mathrm{PGCD}\!\left(11,\,2^{2n+1}-1\right) = 1 \implies (\exists\ x,y \in \mathbb{Z})\ 11x + \left(2^{2n+1}-1\right)y = 1'
             note: "11 ne divise pas 2 puissance 2n+1 moins 1 : le PGCD vaut donc 1, et Bézout (chapitre 5) fournit x et y."
       - id: q6
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **4-** On considère dans $\mathbb{Z}$ l'équation $(F) : x^2 + 5x + 2 \equiv 0\ [11]$
 
@@ -1495,6 +1507,7 @@ entries:
       Cet exercice construit, en trois temps, un **critère de divisibilité par $23$** — de ceux qu'on apprend au collège pour $3$, $9$ ou $11$, mais cette fois démontré — puis s'en sert pour résoudre un système de deux congruences.
     questions:
       - id: q1
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **1-** (0,5 pt) En utilisant l'algorithme d'Euclide, déterminer l'entier $u \in \{1, 2, \ldots, 22\}$ tel que : $10u \equiv 1\ [23]$.
         reasoning: |-
@@ -1541,6 +1554,7 @@ entries:
           - math: '\boxed{u = 7}'
             note: "Contrôle : 70 = 3 x 23 + 1. Et 7 appartient bien à {1, ..., 22}."
       - id: q2a
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **2-** Soient $m$ un entier naturel et $q$ et $r$, respectivement, le quotient et le reste de la division euclidienne de $m$ par $10$.
 
@@ -1574,6 +1588,7 @@ entries:
 
           **Le piège nommé de cette question.** Vouloir « simplifier par $10$ » la congruence pour écrire $m/10 \equiv q + ur$. On ne divise pas une congruence par un entier comme on divise une égalité : la simplification n'est licite que si le facteur est **premier avec le module**, et il faut alors le dire. Ici $10$ est bien premier avec $23$, mais la question ne demande pas cette simplification — elle demande la relation dans le sens où elle est écrite. Ne fais pas un pas qui n'est pas demandé, surtout s'il exige une justification que tu n'écris pas.
       - id: q2b
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **2- b)** (0,75 pt) Montrer que : $23$ divise $m \iff 23$ divise $(q + ur)$.
         reasoning: |-
@@ -1606,6 +1621,7 @@ entries:
 
           **Le piège nommé de cette question.** Simplifier par $10$ sans invoquer Gauss ni la coprimalité. C'est faux en général : $6 \mid 2 \times 9$ mais $6 \nmid 9$. La coprimalité de $10$ et $23$ n'est pas un détail de rédaction, c'est **l'hypothèse** du théorème — et c'est aussi la raison pour laquelle l'exercice a commencé par une descente d'Euclide. Le second piège : ne démontrer qu'un seul sens et croire l'équivalence acquise. Une double implication demande deux démonstrations, ou une chaîne d'équivalences explicitement réversible.
       - id: q3a
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **3-** On considère dans $\mathbb{N}$ le système $(S) : \begin{cases} x \equiv 1\ [23] \\ x \equiv 2\ [10] \end{cases}$
 
@@ -1635,6 +1651,7 @@ entries:
 
           **Le piège nommé de cette question.** Appliquer le critère à $x$ directement. On écrirait $x = 10q + 2$, donc reste $2$, donc $23 \mid (q + 14)$ — mais cette conclusion répondrait à la question « $23$ divise-t-il $x$ ? », qui n'est pas celle posée. Le système demande $x \equiv 1$, pas $x \equiv 0$. Le second piège : oublier de justifier $q \in \mathbb{N}$ et se retrouver, à la question suivante, incapable d'éliminer les solutions parasites.
       - id: q3b
+        revoir: pilote/arithmetique-bezout
         stem: |-
           **3- b)** (0,5 pt) Résoudre dans $\mathbb{N}$ le système $(S)$.
         reasoning: |-

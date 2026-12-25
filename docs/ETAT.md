@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-56 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+57 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -16,9 +16,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
   la branche continuent à mettre cet aperçu à jour. La fusion vers `main` reste sa décision.
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
-  - maths, 20 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
+  - maths, 21 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM),
-    denombrement, conditionnelles et variable-aleatoire (toutes filières, trois des quatre leçons de probabilités),
+    arithmetique-bezout (SM, première de deux leçons d'arithmétique), denombrement, conditionnelles et variable-aleatoire (toutes filières, trois des quatre leçons de probabilités),
     plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
   - physique-chimie, 21 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique,
@@ -46,7 +46,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   **satellites, Kepler** (plans prêts, [chute](refonte/specs/chute-verticale.md) et [satellites](refonte/specs/satellites.md) ; oubliées jusqu'ici, alors que 10 des 22 sujets de physique-chimie du site les demandent),
   [piles](refonte/specs/piles.md), [électrolyse](refonte/specs/electrolyse.md), [estérification](refonte/specs/esterification.md) et
   [contrôle de l'évolution](refonte/specs/controle-evolution.md) (plans prêts), puis, plans écrits le 24 décembre et à relire avant d'écrire :
-  [arithmetique-bezout](refonte/specs/arithmetique-bezout.md), [arithmetique-fermat](refonte/specs/arithmetique-fermat.md), [structures-groupes](refonte/specs/structures-groupes.md),
+  [arithmetique-bezout](refonte/specs/arithmetique-bezout.md) (écrite), [arithmetique-fermat](refonte/specs/arithmetique-fermat.md), [structures-groupes](refonte/specs/structures-groupes.md),
   [structures-corps](refonte/specs/structures-corps.md), [integrales-sm](refonte/specs/integrales-sm.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md),
   [evolution-populations](refonte/specs/evolution-populations.md) (SVT et SM-A), [immunite-soi](refonte/specs/immunite-soi.md),
   [immunite-reponse](refonte/specs/immunite-reponse.md), [immunite-aides](refonte/specs/immunite-aides.md), [geologie-chaines](refonte/specs/geologie-chaines.md),
@@ -55,7 +55,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
   ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). En cours : chute-verticale, esterification ; ensuite
   satellites et electrolyse si les deux premières sont bonnes. Une leçon jugée : sa PR relue, comme celle d'une séance fille.
-- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 56 leçons l'ont. Énoncés
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 57 leçons l'ont. Énoncés
   comparés aux banques et aux transcriptions, pas tous aux scans ; aucun essai avec un élève ni sur un vrai téléphone.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 

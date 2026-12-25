@@ -25,7 +25,7 @@ export function scenesB(ctx, O) {
       this.B = E("line", { class: "k-a", "stroke-width": 5, "stroke-linecap": "round" }, g);
     },
     render() {
-      const p = this.p, N = p.L.length, pas = copie ? 72 : 80, y0 = copie ? 186 : 326 - ((Math.max(N, 3) - 1) * pas) / 2;
+      const p = this.p, N = p.L.length, pas = copie ? 72 : 80, y0 = copie ? 186 : Math.max(180, 326 - ((Math.max(N, 3) - 1) * pas) / 2);
       this.T.set(p.ti, p.su);
       if (copie) this.M.setAttribute("y2", y0 + (Math.max(N, 4) - 1) * pas + 34);
       this.L.forEach((t, i) => {

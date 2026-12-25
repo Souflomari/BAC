@@ -29,7 +29,7 @@ export function ArithmetiqueBezoutPilote({ premiere }: { premiere?: PremiereEtap
             <b>Une droite, des sauts.</b> Le reste, le PGCD, les solutions : tout s’y lit.
           </li>
           <li>
-            <b>Tu calcules toi-même.</b> Onze réponses à taper, comme au bac.
+            <b>Tu calcules toi-même.</b> Douze réponses à taper, comme au bac.
           </li>
           <li>
             <b>Écrire une preuve.</b> Ligne par ligne, puis une copie entière à rédiger et à comparer.

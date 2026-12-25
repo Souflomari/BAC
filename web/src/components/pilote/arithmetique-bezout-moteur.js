@@ -141,7 +141,7 @@ const STEPS = [
     ["0", false, "Tu as alterné les signes : 3 − 4 + 2 − 1. Ce serait bon si 5 ≡ −1, donc modulo 6.", "5 est-il congru à 1 ou à −1 modulo 4 ?"]]) } },
 
 /* ===== 4. Euclide et Bézout ===== */
-{ cle: "pas", beat: 4, scene: "droite", d: 1, set: { ...D0, lo: -20, hi: 30, pas: 2, T: [-20, -10, 0, 10, 20, 30], A: [[0, 6, "+6"], [6, 12, "+6"], [12, 2, "−10"]], C: suite(-20, 30, 2), pi: 1, ti: "Des sauts de 10 et de 6", su: "Dans les deux sens, autant qu’on veut" }, ctl: "sauts", html: () => sautsHTML(),
+{ cle: "pas", beat: 4, scene: "droite", d: 1, set: { ...D0, lo: -20, hi: 30, pas: 2, T: [-20, -10, 0, 10, 20, 30], A: [[0, 6, "+6"], [6, 12, "+6"], [12, 2, "−10", 1]], C: suite(-20, 30, 2), pi: 1, ti: "Des sauts de 10 et de 6", su: "Dans les deux sens, autant qu’on veut" }, ctl: "sauts", html: () => sautsHTML(),
   text: ["Un pion part de 0. Il saute de 10 ou de 6, vers la droite ou vers la gauche. Essaie.", { t: "Quelle est la plus petite case positive qu’il peut atteindre ?", fort: true }],
   pari: { reveal: [{ p: { pion: 0 }, d: 300 }, { p: { f: 1, pion: 6 }, d: 700 }, { p: { f: 2, pion: 12 }, d: 700 }, { p: { f: 3, pion: 2 }, d: 900 }, { p: { co: 1 }, d: 1100 }], apres: { html: "Les cases atteintes sont les multiples de 2. Et 2 est le plus grand diviseur commun de 10 et 6, leur [[pgcd|PGCD]], noté 10 ∧ 6." }, ...BET([
     ["La case 1", "10 et 6 sont pairs : le pion reste toujours sur une case paire."],

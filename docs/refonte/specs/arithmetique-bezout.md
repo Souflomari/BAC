@@ -7,7 +7,7 @@
 > Étiquettes : [V] vérifié ; [S] source secondaire ; [DÉDUIT] notre lecture.
 > Les calculs sont refaits par le code (`arithmetique-bezout-outils.js` refuse de se charger si l'un d'eux est faux).
 
-**53 étapes**, « Vérifie » en 26ᵉ (49 %). Onze réponses saisies, une réponse rédigée sur papier. Huit gabarits.
+**53 étapes**, « Vérifie » en 26ᵉ (49 %). Douze réponses saisies, une réponse rédigée sur papier. Huit gabarits.
 
 ## 0. Pourquoi deux leçons pour le chapitre
 
@@ -224,7 +224,7 @@ Niveaux 1, 2, 3 : les trois niveaux d'habileté du cadre SM (40 %, 40 %, 20 %).
 
 - **Ordre** : l'énigme ouvre, « Ce qu'il faut savoir » suit (B11). L'énigme pose une vraie question (le nombre pour 23), au lieu d'une réponse lisible dans le texte.
 - **Rédiger** : `raison`, `copie-fausse`, `preuve-retour`, `copie-echoue`, et `bac-redige` sur un sujet neuf.
-- **Saisir** : onze réponses, dont `bac-u` (« déterminer ») et `bac-petit` (« Résoudre »).
+- **Saisir** : douze réponses, dont `bac-u` (« déterminer ») et `bac-petit` (« Résoudre »).
 - **Trous comblés** : la combinaison linéaire de multiples, les puissances, la remontée longue, la portée de Bézout, l'erreur de Gauss sans simplifier, le retour d'une base à la base 10, le produit.
 - **Retiré** : `dernier-chiffre` (vide) ; `deux-diviseurs` passe à la leçon 2, qui s'en sert ; le chiffre manquant de G3, que la leçon ne montre pas.
 - **Non suivi** : 2021 N, partie I, n'est pas la question à rédiger : 2012 N demande en toutes lettres « les étapes de la résolution », avec un PGCD différent de 1 ;
