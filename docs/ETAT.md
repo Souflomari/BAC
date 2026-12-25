@@ -55,7 +55,9 @@ dit quand une leçon est finie.
 (figures cadrées, téléphone, question jumelle après deux erreurs, réponse écrite puis comparée) et la première leçon
 vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le pouce, la courbe tracée au doigt). En cours :
 l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055) ; les leçons hors ligne et les essais sur le
-moteur de Safari (ADR 0056). Ensuite : l'énigme avant le contrôle des acquis dans les autres leçons ; la vitrine de maths,
+moteur de Safari (ADR 0056). L'énigme passe avant le contrôle des acquis dans toutes les leçons
+(règle B11 du format), sauf `expression-genetique` et `transmission`, dont l'ouverture est à repenser à part, et
+`derivation`, que sa refonte traitera. Ensuite : la vitrine de maths,
 la dérivation ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer) ; puis celle de
 SVT, sans doute le muscle (le pouce donne les stimulations : une secousse, puis le tétanos). Une à la fois.
 
