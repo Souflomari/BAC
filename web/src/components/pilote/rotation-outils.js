@@ -15,8 +15,8 @@
  *  4. [V] Sujet PC 2011 R (RS 28), première situation : r = 20 cm ; m₁ = 50 kg ; 𝓜 = 104,2 N.m ; z = 0,2.t².
  *  5. Choix d'auteur : tout le reste.
  */
-import { fr, outilsMvt as communs } from "./mouvement-plan-outils.js";
-export { fr };
+import { fr, sciF, outilsMvt as communs } from "./mouvement-plan-outils.js";
+export { fr, sciF };
 
 const PI = Math.PI;
 export const G = 10;                                               // m·s⁻²
