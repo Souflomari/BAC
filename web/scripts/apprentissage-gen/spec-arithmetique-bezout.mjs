@@ -7,8 +7,8 @@ const RE = A("reste-mal-pris"), TE = A("terme-non-reduit"), DI = A("congruence-d
   PR = A("premier-pour-premiers-entre-eux"), IN = A("inverse-mauvais-coefficient"), GA = A("gauss-sans-hypothese"), EX = A("nombre-de-solutions"), SO = A("solution-generale-fausse"), PU = A("puissance-mal-reduite"), BE = A("bezout-portee"), SU = A("conclusion-supposee");
 // les libellés d'erreur des gabarits
 const L = {
-  "reste négatif": RE, "reste de l’opposé": RE, "quotient pris pour le reste": RE, "un terme du calcul oublié": TE, "exposant pris pour un facteur ou parité oubliée": PU,
-  "restes lus dans le mauvais ordre": EC, "écriture prise pour le nombre": EC, "retenue à dix": RT, "retenue oubliée": RT, "dernier chiffre pris pour le reste": CR, "somme alternée au lieu de la somme": CR, "critère d’une autre base": CR,
+  "reste négatif": RE, "reste du nombre opposé": RE, "quotient pris pour le reste": RE, "un terme du calcul oublié": TE, "exposant pris pour un facteur ou parité oubliée": PU,
+  "restes lus dans le mauvais ordre": EC, "chiffres lus comme en base 10": EC, "retenue faite à 10, comme en base 10": RT, "retenue oubliée": RT, "dernier chiffre pris pour le reste": CR, "somme alternée au lieu de la somme": CR, "critère d’une autre base": CR,
   "arrêt trop tôt dans Euclide": EU, "reste nul pris pour le PGCD": EU, "un diviseur commun pris pour le plus grand": "i", "signe perdu en remontant": EU, "portée de Bézout mal lue": BE, "premier et premiers entre eux confondus": PR,
   "coefficient de l’autre nombre pris pour inverse": IN, "inverse donné à la place de la solution": IN, "congruence divisée comme une égalité": DI, "inverse cherché sans vérifier le PGCD": IN,
   "Gauss sans son hypothèse": GA, "mauvaise paire de nombres premiers entre eux": GA, "contre-exemple qui n’en est pas un": "-", "taille prise pour une raison": GA,

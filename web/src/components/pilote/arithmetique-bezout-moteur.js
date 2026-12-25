@@ -21,7 +21,8 @@ import { scenesB } from "./arithmetique-bezout-scenes-b";
 /* *x* en italique, partout dans les textes ; ni les scènes (elles ont leur propre écriture) ni les formules */
 const HORS = new Set(["set", "p", "seq", "etats", "cle", "scene"]);
 const ital = (o) => {
-  if (typeof o === "string") return o.split(/(<[^>]+>)/).map((m, i) => (i % 2 ? m : m.replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>"))).join("");
+  // une formule ne se coupe pas autour d’un signe : elle va à la ligne avant = ou ≡
+  if (typeof o === "string") return o.split(/(<[^>]+>)/).map((m, i) => (i % 2 ? m : m.replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>").replace(/ ([×∧∈+−]) /g, "\u00A0$1\u00A0"))).join("");
   if (Array.isArray(o)) return o.map(ital);
   if (o && typeof o === "object") { for (const k of Object.keys(o)) if (!HORS.has(k) && k !== "tex") o[k] = ital(o[k]); else if (k === "tex" && Array.isArray(o[k])) o[k] = o[k]; }
   return o;
@@ -62,8 +63,8 @@ const enonce = (...L) => ty(`<p class="ab-src">Le sujet :</p>${cite(...L)}`);
 const TAG24 = "Sciences mathématiques, 2024 rattrapage", TAG21 = "Sciences mathématiques, 2021 normale", TAG12 = "Sciences mathématiques, 2012 normale";
 const E24_2 = `2. Soient ${M("m", "m")} un entier naturel et ${M("q", "q")} et ${M("r", "r")}, respectivement, le quotient et le reste de la division euclidienne de ${M("m", "m")} par ${M("10", "10")}`;
 const E24_3 = `3. On considère dans ${M("\\mathbb{N}", "ℕ")} le système ${M("(S) : \\begin{cases} x \\equiv 1\\ [23] \\\\ x \\equiv 2\\ [10] \\end{cases}", "(S) : x ≡ 1 [23] et x ≡ 2 [10]")}`;
-const E21 = `On considère dans ${M("\\mathbb{Z} \\times \\mathbb{Z}", "ℤ × ℤ")} l’équation ${M("(E)", "(E)")} : ${M("47x - 43y = 1", "47x − 43y = 1")}`;
-const Z2 = M("\\mathbb{Z}^2", "ℤ²"), E12 = `1) On considère dans ${Z2} l’équation ${M("(E)", "(E)")} : ${M("143x - 195y = 52", "143x − 195y = 52")}`;
+const E21 = `On considère dans ${M("\\mathbb{Z} \\times \\mathbb{Z}", "ℤ × ℤ")} l’équation ${M("(E)", "(E)")} : ${M("{47x - 43y = 1}", "47x − 43y = 1")}`;
+const Z2 = M("\\mathbb{Z}^2", "ℤ²"), E12 = `1) On considère dans ${Z2} l’équation ${M("(E)", "(E)")} : ${M("{143x - 195y = 52}", "143x − 195y = 52")}`;
 
 const STEPS = [
 
@@ -83,7 +84,7 @@ const STEPS = [
     ["3", true, "Oui : 43 = 8 × 5 + 3. Cinq boîtes pleines, et 3 stylos restent."],
     ["5", false, "5 est le nombre de boîtes pleines : c’est le quotient.", "Range les stylos. Combien n’entrent pas dans une boîte pleine ?"],
     ["11", false, "43 = 8 × 4 + 11 est juste. Mais avec 11 stylos, on remplit encore une boîte.", "Le reste doit être plus petit que 8."]]) } },
-{ cle: "combi", beat: 1, scene: "lignes", d: 1, sujet: "combiner deux multiples", set: { ...L0, L: ["*a* = 7*k*", "*b* = 7*l*", "!3*a* − 5*b* = 7(3*k* − 5*l*)"], n: 2, ti: "Deux multiples de 7", su: "*k* et *l* sont des entiers" },
+{ cle: "combi", beat: 1, scene: "lignes", d: 1, sujet: "combiner deux multiples", set: { ...L0, L: ["*a* = 7*k*", "*b* = 7*p*", "!3*a* − 5*b* = 7(3*k* − 5*p*)"], n: 2, ti: "Deux multiples de 7", su: "*k* et *p* sont des entiers" },
   text: ["7 divise *a*, et 7 divise *b*.", { t: "Lequel de ces nombres est toujours un multiple de 7 ?", fort: true }],
   pari: { reveal: [{ p: { n: 3 }, d: 800 }], apres: { html: "Si *n* divise *a* et *b*, alors <b>*n* divise *ua* + *vb*</b>, pour tous entiers *u* et *v*. Presque toutes les preuves de la leçon s’appuient sur ce fait." }, ...VF([
     ["3*a* − 5*b*", true, "Oui : on met 7 en facteur dans les deux termes."],
@@ -141,7 +142,7 @@ const STEPS = [
     ["0", false, "Tu as alterné les signes : 3 − 4 + 2 − 1. Ce serait bon si 5 ≡ −1, donc modulo 6.", "5 est-il congru à 1 ou à −1 modulo 4 ?"]]) } },
 
 /* ===== 4. Euclide et Bézout ===== */
-{ cle: "pas", beat: 4, scene: "droite", d: 1, set: { ...D0, lo: -20, hi: 30, pas: 2, T: [-20, -10, 0, 10, 20, 30], A: [[0, 6, "+6"], [6, 12, "+6"], [12, 2, "−10", 1]], C: suite(-20, 30, 2), pi: 1, ti: "Des sauts de 10 et de 6", su: "Dans les deux sens, autant qu’on veut" }, ctl: "sauts", html: () => sautsHTML(),
+{ cle: "pas", beat: 4, scene: "droite", d: 1, set: { ...D0, lo: -20, hi: 30, pas: 1, T: [-20, -10, 0, 10, 20, 30], A: [[0, 6, "+6"], [6, 12, "+6"], [12, 2, "−10", 1]], C: suite(-20, 30, 2), pi: 1, ti: "Des sauts de 10 et de 6", su: "Dans les deux sens, autant qu’on veut" }, ctl: "sauts", html: () => sautsHTML(),
   text: ["Un pion part de 0. Il saute de 10 ou de 6, vers la droite ou vers la gauche. Essaie.", { t: "Quelle est la première case, à droite de 0, qu’il peut atteindre ?", fort: true }],
   pari: { reveal: [{ p: { pion: 0 }, d: 300 }, { p: { f: 1, pion: 6 }, d: 700 }, { p: { f: 2, pion: 12 }, d: 700 }, { p: { f: 3, pion: 2 }, d: 900 }, { p: { co: 1 }, d: 1100 }], apres: { html: "Les cases atteintes sont les multiples de 2. Et 2 est le plus grand diviseur commun de 10 et 6, leur [[pgcd|PGCD]], noté 10 ∧ 6." }, ...BET([
     ["La case 1", "10 et 6 sont pairs : le pion reste toujours sur une case paire."],
@@ -229,7 +230,7 @@ const STEPS = [
     ["La ligne 2", false, "4 = 6 × 0 + 4 : 6 ne divise pas 4. Cette ligne est vraie.", "Vérifie chaque ligne avec les nombres."],
     ["La ligne 3", true, "Oui : 9 = 6 × 1 + 3. L’hypothèse de Gauss manque."],
     ["La ligne 4", false, "Elle est fausse, mais elle répète la ligne d’avant.", "Vérifie chaque ligne avec les nombres."]]) } },
-{ cle: "pourquoi-deux", beat: 6, scene: "lignes", d: 1, set: { ...L0, L: ["*m* = 10*q* + *r*", "10(*q* + *ur*) = 10*q* + 10*ur*", "!10 × 2 = 20 = 19 + 1"], n: 2, ti: "Retour à l’astuce", su: "*q* : ce qui reste quand on barre ; *r* : le chiffre barré" }, ctl: "calc",
+{ cle: "pourquoi-deux", beat: 6, scene: "lignes", d: 1, set: { ...L0, L: ["*m* = 10*q* + *r*", "10(*q* + *ur*) = 10*q* + 10*ur*", "!10 × 2 = 20 = 19 + 1"], n: 2, ti: "Retour à l’astuce", su: "*r* : le chiffre barré ; *q* : le nombre formé par les autres" }, ctl: "calc",
   text: ["L’astuce remplace *m* par *q* + *ur*. On voudrait 10(*q* + *ur*) ≡ *m* [19], pour que 19 divise les deux à la fois.", "Il suffit que 10*u* ≡ 1 [19].", { t: "Que vaut *u*, entre 0 et 18 ?", fort: true }] },
 { cle: "preuve-19", beat: 6, scene: "copie", d: 1, sujet: "prouver l’astuce : premier sens", set: { ...L0, L: ["*m* = 10*q* + *r*. On suppose : 19 divise *m*.", "Or 10(*q* + 2*r*) = *m* + 19*r*.", "Donc 19 divise 10(*q* + 2*r*).", "!Or 19 ∧ 10 = 1. D’après Gauss,", "!19 divise *q* + 2*r*."], n: 3, ti: "Si 19 divise *m*…", su: "…alors 19 divise *q* + 2*r*" },
   text: ["19 divise le produit 10(*q* + 2*r*). On veut qu’il divise *q* + 2*r*.", { t: "Quelle raison écris-tu ?", fort: true }],
@@ -266,7 +267,7 @@ const STEPS = [
 { cle: "avant-gauss", beat: 7, scene: "lignes", d: 1, sujet: "préparer le théorème de Gauss", set: { ...L0, L: ["84(*x* + 2) = 30(6 − *y*)", "!14(*x* + 2) = 5(6 − *y*)", "!14 ∧ 5 = 1"], n: 1, ti: "Deux produits égaux", su: "84 ∧ 30 = 6" },
   text: ["On voudrait utiliser Gauss.", { t: "Que fais-tu maintenant ?", fort: true }],
   pari: { reveal: [{ p: { n: 3 }, d: 1500 }], apres: { html: "Une fois divisés par leur PGCD, les deux coefficients sont <b>premiers entre eux</b>. Gauss est alors permis." }, ...VF([
-    ["Je divise tout par 6, puis j’utilise Gauss", true, "Oui : 84 = 6 × 14 et 30 = 6 × 5."],
+    ["J’utilise Gauss, après avoir tout divisé par 6", true, "Oui : 84 = 6 × 14 et 30 = 6 × 5."],
     ["J’utilise Gauss, et 30 divise *x* + 2", false, "84 ∧ 30 = 6, pas 1. (3, −8) est une solution, et 30 ne divise pas 5.", "Que demande Gauss ?"],
     ["J’utilise Gauss, et 84 divise 6 − *y*", false, "84 ∧ 30 = 6, pas 1. (3, −8) est une solution, et 84 ne divise pas 14.", "Que demande Gauss ?"]]) } },
 { cle: "generale", beat: 7, scene: "copie", d: 1, sujet: "utiliser Gauss dans l’équation", set: { ...L0, L: ["14(*x* + 2) = 5(6 − *y*)", "Donc 5 divise 14(*x* + 2).", "!Or 5 ∧ 14 = 1. D’après Gauss, 5 divise *x* + 2.", "!Il existe *k* ∈ ℤ tel que *x* + 2 = 5*k*."], n: 2, ti: "Toutes les solutions", su: "" },
@@ -275,9 +276,9 @@ const STEPS = [
     ["5 divise *x* + 2", true, "Oui, car 5 ∧ 14 = 1."],
     ["14 divise *x* + 2", false, "14 divise l’autre facteur, 6 − *y*. Ici, on part de 5.", "Quel nombre divise 14(*x* + 2) ?"],
     ["5 est égal à *x* + 2", false, "C’est un cas parmi d’autres : *x* + 2 peut valoir 0, 5, 10, −5.", "« Divise », est-ce « est égal à » ?"]]) } },
-{ cle: "parametre", beat: 7, scene: "droite", d: 1, sujet: "le lien entre x et y", set: { ...D0, lo: -5, hi: 75, pas: 5, T: [0, 70], A: [...suite(0, 56, 14).map((v, i) => [v, v + 14, i === 2 ? "+14" : ""]), ...suite(0, 65, 5).map((v, i) => [70 - v, 65 - v, "", 1])], ti: "14*x* + 5*y* = 2", su: "*x* monte de 1 : +14 ; *y* descend de 1 : −5" },
+{ cle: "parametre", beat: 7, scene: "droite", d: 1, sujet: "le lien entre x et y", set: { ...D0, lo: -3, hi: 77, pas: 5, T: [2, 72], A: [...suite(2, 58, 14).map((v, i) => [v, v + 14, i === 2 ? "+14" : ""]), ...suite(0, 65, 5).map((v, i) => [72 - v, 67 - v, i === 7 ? "−5" : "", 1])], ti: "14*x* + 5*y* = 2", su: "*x* monte de 1 : +14 ; *y* descend de 1 : −5" },
   text: ["Notre équation, divisée par 6, s’écrit 14*x* + 5*y* = 2.", "*x* + 2 = 5*k*. On remplace dans 14(*x* + 2) = 5(6 − *y*).", { t: "Que vaut *y* ?", fort: true }],
-  pari: { reveal: [{ p: { f: 5 }, d: 1500 }, { p: { f: 19 }, d: 2200 }], apres: { html: "Cinq sauts de +14, quatorze sauts de −5 : on revient au même total. Quand *x* gagne 5, *y* perd 14, avec <b>le même *k*</b>." }, ...VF([
+  pari: { reveal: [{ p: { f: 5 }, d: 1500 }, { p: { f: 19 }, d: 2200 }], apres: { html: "Cinq sauts de +14, quatorze sauts de −5 : on revient au total 2. Quand *x* gagne 5, *y* perd 14, avec <b>le même *k*</b>." }, ...VF([
     ["*y* = 6 − 14*k*", true, "Oui : 14 × 5*k* = 5(6 − *y*), donc 6 − *y* = 14*k*."],
     ["*y* = 6 + 14*k*", false, "6 − *y* = 14*k*. En isolant *y*, le signe change.", "Écris 6 − *y* = …, puis isole *y*."],
     ["*y* = 6 − 5*k*", false, "14 × 5*k* = 5(6 − *y*) : on divise par 5, il reste 14*k*.", "Remplace *x* + 2 par 5*k*, puis divise par 5."]]) } },
@@ -346,8 +347,8 @@ const STEPS = [
     ["43 ∧ 47 = 1", true, "Oui : c’est l’hypothèse de Gauss."],
     ["43 < 47", false, "L’ordre des nombres ne compte pas. 4 < 6, et 4 divise 6 × 2 sans diviser 2.", "Quelle est la seconde hypothèse de Gauss ?"],
     ["47 − 43 = 4", false, "C’est vrai, mais cela ne permet pas d’enlever le 47.", "Quelle est la seconde hypothèse de Gauss ?"]]) } },
-{ cle: "seul-solutions", beat: 9, scene: "copie", d: 1, tag: TAG21, sujet: "écrire l’ensemble, seul", set: { ...L0, L: ["Il existe *k* ∈ ℤ tel que *x* − 11 = 43*k*.", "!47 × 43*k* = 43(*y* − 12), donc *y* − 12 = 47*k*.", "!Réciproquement, 47(11 + 43*k*) − 43(12 + 47*k*) = 1."], n: 1, ti: "Partie I, question 2", su: "" },
-  text: ["Termine sur ton brouillon : *y*, puis la réciproque.", { t: "Quel est l’ensemble des solutions ?", fort: true }],
+{ cle: "seul-solutions", beat: 9, scene: "copie", d: 1, tag: TAG21, sujet: "écrire l’ensemble, seul", set: { ...L0, L: ["!Il existe *k* ∈ ℤ tel que *x* − 11 = 43*k*.", "!47 × 43*k* = 43(*y* − 12), donc *y* − 12 = 47*k*.", "!Réciproquement, 47(11 + 43*k*) − 43(12 + 47*k*) = 1."], n: 0, ti: "Partie I, question 2", su: "" },
+  text: ["Termine sur ton brouillon : *x*, *y*, puis la réciproque.", { t: "Quel est l’ensemble des solutions ?", fort: true }],
   pari: { reveal: [{ p: { n: 3 }, d: 1500 }], ...VF([
     ["{(11 + 43*k*, 12 + 47*k*) / *k* ∈ ℤ}", true, "Oui : quand *x* gagne 43, *y* gagne 47."],
     ["{(11 + 47*k*, 12 + 43*k*) / *k* ∈ ℤ}", false, "Les coefficients sont échangés : 43 divise *x* − 11.", "Teste avec *k* = 1."],
@@ -363,7 +364,7 @@ const STEPS = [
       { t: `J’ai soustrait 143 × (−1) − 195 × (−1) = 52, puis simplifié par 13 :<br>${M("11(x+1)=15(y+1)", "11(x + 1) = 15(y + 1)")}.`, p: 0.25 },
       { t: `J’ai écrit : 15 divise 11(*x* + 1), or 15 ∧ 11 = 1, donc d’après Gauss 15 divise *x* + 1. D’où, avec le même *k* ∈ ℤ :<br>${M("x=-1+15k", "x = −1 + 15k")} et ${M("y=-1+11k", "y = −1 + 11k")}.`, p: 0.25 },
       { t: `J’ai vérifié la réciproque : 143(−1 + 15*k*) − 195(−1 + 11*k*) = 52 pour tout *k*. Puis j’ai conclu :<br>${M("S=\\{(-1+15k,\\ -1+11k)\\ /\\ k\\in\\mathbb{Z}\\}", "S = {(−1 + 15k, −1 + 11k) / k ∈ ℤ}")}.`, p: 0.25 }],
-    note: "Simplifier l’équation par 13 dès le début, 11x − 15y = 4, est juste aussi. Le sujet compte 0,5 point pour a) et 0,75 point pour b). Le partage ligne par ligne est le nôtre." } },
+    note: "Simplifier l’équation par 13 dès le début, 11*x* − 15*y* = 4, est juste aussi. Le sujet compte 0,5 point pour a) et 0,75 point pour b). Le partage ligne par ligne est le nôtre." } },
 
 /* ===== 10. bilan ===== */
 { cle: "fin", beat: 10, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],
@@ -414,21 +415,25 @@ const mots = {
 
 /* ---------- la fin ---------- */
 const PIEGES = [
-  [["savoir", "congru", "operations", "puissance"], "le reste ou la congruence mal calculés", "l’exercice 1"],
+  [["savoir", "reste-negatif", "congru", "operations", "puissance"], "le reste ou la congruence mal calculés", "l’exercice 1"],
+  [["base", "base-retour", "base-calcul", "base-produit"], "l’écriture et le calcul en base 5", "l’exercice 2"],
   [["base-critere"], "le critère qui ne va pas avec la base", "l’exercice 3"],
-  [["euclide-pourquoi", "remonter", "remonter-long", "bac-geste"], "les divisions mal remontées", "l’exercice 4"],
+  [["combi"], "la combinaison de deux multiples", "l’exercice 4"],
+  [["euclide-pourquoi", "euclide", "remonter", "remonter-long", "coefficient", "bac-geste"], "les divisions mal remontées", "l’exercice 4"],
   [["bezout-un", "portee"], "ce que Bézout permet de conclure", "l’exercice 4"],
-  [["simplifier", "existe", "resoudre", "rappel", "bac-congruence", "bac-systeme"], "une congruence divisée au lieu d’être multipliée par l’inverse", "l’exercice 5"],
-  [["combi", "gauss-cas", "copie-fausse", "preuve-19", "avant-gauss", "seul-gauss"], "Gauss sans son hypothèse", "l’exercice 6"],
-  [["proprietes", "gauss-preuve", "raison", "preuve-retour", "bac-equivalence"], "l’ordre des lignes d’une preuve", "l’exercice 6"],
-  [["existence", "particuliere", "soustraire", "generale", "parametre", "reciproque", "seul-soustraire", "seul-solutions"], "la résolution de *ax* + *by* = *c*", "l’exercice 7"],
-  [["bac-solutions"], "l’ensemble des solutions d’un système", "l’exercice 8"],
+  [["inverse", "pourquoi-deux", "bac-u", "simplifier", "existe", "resoudre", "rappel", "bac-congruence", "bac-systeme"], "une congruence divisée au lieu d’être multipliée par l’inverse", "l’exercice 5"],
+  [["gauss-cas", "copie-fausse", "preuve-19", "avant-gauss", "seul-gauss"], "Gauss sans son hypothèse", "l’exercice 6"],
+  [["proprietes", "gauss-preuve", "raison", "preuve-retour", "bac-equivalence"], "la raison qui manque dans une preuve", "l’exercice 6"],
+  [["existence", "particuliere", "soustraire", "generale", "parametre", "copie-echoue", "reciproque", "seul-soustraire", "seul-solutions"], "la résolution de *ax* + *by* = *c*", "l’exercice 7"],
+  [["bac-petit", "bac-solutions"], "l’ensemble des solutions d’un système", "l’exercice 8"],
 ];
+// une question ratée au premier essai ; un calcul raté, ou dont on a demandé la réponse
+const manque = (c) => (CALC[c] ? !!(S.calc[c] && (S.calc[c].essais || S.calc[c].vu)) : ctx.juste(c) === false);
 function finHTML() {
   const { phrase } = ctx.bilan(), paris = [];
   if (ctx.rep("tour") != null) paris.push(ctx.rep("tour") === 1 ? "tu avais vu que l’astuce pour 23 garde toujours le même nombre" : "le 7 de l’astuce pour 23 t’a surpris");
   if (ctx.rep("pas") != null) paris.push(ctx.rep("pas") === 1 ? "tu avais trouvé la case 2" : "la case 2 t’a surpris");
-  const rate = PIEGES.filter(([k]) => k.some((c) => ctx.juste(c) === false)).map(([, p, e]) => `<li>Un piège, ${p} : ${e}.</li>`).join("");
+  const rate = PIEGES.filter(([k]) => k.some(manque)).map(([, p, e]) => `<li>Un piège, ${p} : ${e}.</li>`).join("");
   return ty(ital(`<p class="ab-res">${phrase}</p>${paris.length ? `<div class="pari-k">Tes paris</div><ul class="ab-paris">${paris.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`
     + `<p class="ab-res">Dans les exercices, les nombres changent à chaque fois.</p><a class="lien-exos" href="/pilote/arithmetique-bezout/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary>${rate ? `<div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${rate}</ol></div>` : ""}`
@@ -452,12 +457,12 @@ const CTL = {
       const bon = () => (typeof C.bon === "function" ? C.bon() : C.bon);
       const fini = () => { inp.disabled = true; [ok, voir].forEach((b) => { b.disabled = b.hidden = true; }); ctx.majNav(); };
       poser(st, c.ok ? C.p : {});
-      if (c.ok) { inp.value = c.val; dire(bon()); fini(); }
+      if (c.ok) { Object.assign(sc.p, st.base); sc.render(); inp.value = c.val; dire(bon()); fini(); } // reprise après rechargement : la scène aussi
       const gagne = () => { poser(st, C.p); ctx.memoriser(); fini(); ctx.stop(); ctx.tween(sc, { ...st.base }, 400 + 450 * Math.abs((C.p.n || C.p.f || 1) - (BASES[st.cle].n || BASES[st.cle].f || 0))); };
       inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
       const tester = () => {
         const v = lireNombre(inp.value);
-        if (!Number.isFinite(v)) { dire("Écris un nombre entier."); return; }
+        if (!Number.isInteger(v)) { dire("Écris seulement un nombre entier."); return; }
         if (proche(v, C.val, { abs: 0.001 })) { c.ok = true; c.val = inp.value.trim(); dire(`<b>Oui.</b> ${bon()}`); gagne(); $("#next").focus({ preventScroll: true }); }
         else { c.essais++; ctx.memoriser(); const p = C.pieges.find(([x]) => proche(v, x, { abs: 0.001 })); dire(`<b>Pas tout à fait.</b> ${p ? p[1] : C.sinon}`); }
         ctx.voir(fb);
@@ -468,8 +473,10 @@ const CTL = {
     } },
   // la ligne du 2 modulo 6 : une case touchée se remplit (les boutons sont rendus par `html`, avant la question)
   cases: { html: () => "", init(st) {
-    const sc = scenes[st.scene], fait = () => ctx.rep(st.cle) != null;
+    // une première erreur laisse les cases ouvertes : l’indice demande de s’en servir
+    const sc = scenes[st.scene], fait = () => { const j = ctx.rep(st.cle); return j != null && (!!st.pari.opts[j].ok || (S.essais[st.cle] || []).length >= 2); };
     const sync = () => { st.base.vu = st.pre.vu = [...S.cases]; sc.p.vu = [...S.cases]; sc.render(); root.querySelectorAll("[data-x]").forEach((b) => { b.disabled = fait() || S.cases.includes(+b.dataset.x); }); };
+    let clos = fait(); ctx.hooks.frame = () => { if (fait() !== clos) { clos = fait(); sync(); } };
     root.querySelectorAll("[data-x]").forEach((b) => b.addEventListener("click", () => { if (fait()) return; S.cases = [...S.cases, +b.dataset.x]; sync(); ctx.memoriser(); }));
     sync();
   } },
@@ -480,6 +487,7 @@ const CTL = {
       root.querySelectorAll("[data-saut]").forEach((b) => { const v = S.pion + +b.dataset.saut; b.disabled = fait() || v < -20 || v > 30; });
       msg.hidden = fait(); msg.innerHTML = ty(`Le pion est sur la case ${moins(S.pion)}.`);
     };
+    let clos = fait(); ctx.hooks.frame = () => { if (fait() !== clos) { clos = fait(); sync(); } };
     st.base.pion = st.pre.pion = fait() ? 0 : S.pion;
     root.querySelectorAll("[data-saut]").forEach((b) => b.addEventListener("click", () => { if (fait()) return; S.pion += +b.dataset.saut; st.base.pion = st.pre.pion = S.pion; ctx.stop(); ctx.tween(sc, { pion: S.pion }, 450); sync(); ctx.memoriser(); }));
     sync();

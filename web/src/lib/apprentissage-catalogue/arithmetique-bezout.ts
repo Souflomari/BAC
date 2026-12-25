@@ -62,7 +62,7 @@ export const ARITHMETIQUE_BEZOUT: CatalogueLecon = {
     existence: { capacites: EQU, juste: 0, options: [{ t: "Aucun", e: "aucune" }, { t: "Un seul", e: "ari.nombre-de-solutions" }, { t: "Une infinité", e: "ari.nombre-de-solutions" }] },
     particuliere: { capacites: EQU, juste: 0, options: [{ t: "(−2, 6)", e: "aucune" }, { t: "(−1, 3)", e: "ari.solution-generale-fausse" }, { t: "(−12, 36)", e: "ari.solution-generale-fausse" }] },
     soustraire: { capacites: EQU, juste: 0, options: [{ t: "Je les soustrais", e: "aucune" }, { t: "Je les additionne", e: "aucune" }, { t: "Je les multiplie", e: "aucune" }] },
-    "avant-gauss": { capacites: EQU, juste: 0, options: [{ t: "Je divise tout par 6, puis j’uti", e: "aucune" }, { t: "J’utilise Gauss, et 30 divise x", e: "ari.gauss-sans-hypothese" }, { t: "J’utilise Gauss, et 84 divise 6", e: "ari.gauss-sans-hypothese" }] },
+    "avant-gauss": { capacites: EQU, juste: 0, options: [{ t: "J’utilise Gauss, après avoir tou", e: "aucune" }, { t: "J’utilise Gauss, et 30 divise x", e: "ari.gauss-sans-hypothese" }, { t: "J’utilise Gauss, et 84 divise 6", e: "ari.gauss-sans-hypothese" }] },
     generale: { capacites: EQU, juste: 0, options: [{ t: "5 divise x + 2", e: "aucune" }, { t: "14 divise x + 2", e: "ari.gauss-sans-hypothese" }, { t: "5 est égal à x + 2", e: "ari.nombre-de-solutions" }] },
     parametre: { capacites: EQU, juste: 0, options: [{ t: "y = 6 − 14k", e: "aucune" }, { t: "y = 6 + 14k", e: "ari.solution-generale-fausse" }, { t: "y = 6 − 5k", e: "ari.solution-generale-fausse" }] },
     reciproque: { capacites: EQU, juste: 0, options: [{ t: "84(−2 + 5k) + 30(6 − 14k) = 12", e: "aucune" }, { t: "84(−2 + 5k) + 30(6 − 14j) = 12", e: "ari.solution-generale-fausse" }, { t: "84 × (−2) + 30 × 6 + 0 × k = 12", e: "ari.nombre-de-solutions" }] },
@@ -80,7 +80,7 @@ export const ARITHMETIQUE_BEZOUT: CatalogueLecon = {
       capacites: ["maths-sm 2.1.7", "maths-sm 2.1.8"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "reste négatif": "ari.reste-mal-pris",
-        "reste de l’opposé": "ari.reste-mal-pris",
+        "reste du nombre opposé": "ari.reste-mal-pris",
         "quotient pris pour le reste": "ari.reste-mal-pris",
         "un terme du calcul oublié": "ari.terme-non-reduit",
         "résultat non réduit": "inattention",
@@ -91,8 +91,8 @@ export const ARITHMETIQUE_BEZOUT: CatalogueLecon = {
       capacites: ["maths-sm 2.1.4", "maths-sm 2.1.5"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "restes lus dans le mauvais ordre": "ari.ecriture-pour-nombre",
-        "écriture prise pour le nombre": "ari.ecriture-pour-nombre",
-        "retenue à dix": "ari.retenue-en-base",
+        "chiffres lus comme en base 10": "ari.ecriture-pour-nombre",
+        "retenue faite à 10, comme en base 10": "ari.retenue-en-base",
         "retenue oubliée": "ari.retenue-en-base",
       },
     },
@@ -101,7 +101,7 @@ export const ARITHMETIQUE_BEZOUT: CatalogueLecon = {
       erreurs: {
         "dernier chiffre pris pour le reste": "ari.critere-autre-base",
         "somme alternée au lieu de la somme": "ari.critere-autre-base",
-        "écriture prise pour le nombre": "ari.ecriture-pour-nombre",
+        "chiffres lus comme en base 10": "ari.ecriture-pour-nombre",
         "résultat non réduit": "inattention",
         "critère d’une autre base": "ari.critere-autre-base",
       },
@@ -121,7 +121,7 @@ export const ARITHMETIQUE_BEZOUT: CatalogueLecon = {
     "inverse": {
       capacites: ["maths-sm 2.1.3", "maths-sm 2.1.7"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "reste de l’opposé": "ari.reste-mal-pris",
+        "reste du nombre opposé": "ari.reste-mal-pris",
         "coefficient de l’autre nombre pris pour inverse": "ari.inverse-mauvais-coefficient",
         "résultat non réduit": "inattention",
         "inverse donné à la place de la solution": "ari.inverse-mauvais-coefficient",
@@ -155,7 +155,7 @@ export const ARITHMETIQUE_BEZOUT: CatalogueLecon = {
       capacites: ["maths-sm 2.1.3", "maths-sm 2.1.6", "maths-sm 2.1.7", "maths-sm 2.1.8"], niveau: 3, optionsQcm: 4,
       erreurs: {
         "coefficient de l’autre nombre pris pour inverse": "ari.inverse-mauvais-coefficient",
-        "reste de l’opposé": "ari.reste-mal-pris",
+        "reste du nombre opposé": "ari.reste-mal-pris",
         "résultat non réduit": "inattention",
         "mauvaise paire de nombres premiers entre eux": "ari.gauss-sans-hypothese",
         "taille prise pour une raison": "ari.gauss-sans-hypothese",

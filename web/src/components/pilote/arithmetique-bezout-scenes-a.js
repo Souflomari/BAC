@@ -46,7 +46,7 @@ export function scenesA(ctx, O) {
     build(g) {
       this.T = titre(g, "", "");
       E("line", { x1: X0 - 30, x2: X1 + 30, y1: Y, y2: Y, class: "k-ink", "stroke-width": 3 }, g);
-      this.K = Array.from({ length: 41 }, () => ({ l: E("line", { y1: Y - 10, y2: Y + 10, class: "k-ink", "stroke-width": 2.5 }, g), t: fx(g, 0, Y + 48, "", "s-ink ab-f", "middle", 28) }));
+      this.K = Array.from({ length: 51 }, () => ({ l: E("line", { y1: Y - 10, y2: Y + 10, class: "k-ink", "stroke-width": 2.5 }, g), t: fx(g, 0, Y + 48, "", "s-ink ab-f", "middle", 28) }));
       this.C = Array.from({ length: 41 }, () => E("circle", { cy: Y, r: 9, class: "s-a" }, g));
       this.A = Array.from({ length: 20 }, () => ({ p: E("path", { class: "k-a nofill", "stroke-width": 4, "stroke-linecap": "round" }, g), h: E("path", { class: "s-a" }, g), t: fx(g, 0, 0, "", "s-a ab-f", "middle", 34) }));
       this.P = Array.from({ length: 4 }, () => { const G = E("g", {}, g); E("line", { x1: 0, x2: 0, y1: Y + 14, y2: Y + 74, class: "k-dim", "stroke-width": 2 }, G); E("circle", { cx: 0, cy: Y, r: 10, class: "s-ink" }, G); return { G, t: fx(G, 0, Y + 108, "", "s-ink ab-f", "middle", 36) }; });

@@ -13,8 +13,8 @@ import { mod, pgcd, bezout, inverse, enBase, deBase, divisions } from "../arithm
 
 const C = (...L) => L.map((n) => `maths-sm 2.1.${n}`), SM = ["SM"];
 const E = {
-  negatif: "reste négatif", oppose: "reste de l’opposé", quotient: "quotient pris pour le reste", terme: "un terme du calcul oublié", exposant: "exposant pris pour un facteur ou parité oubliée",
-  envers: "restes lus dans le mauvais ordre", lettre: "écriture prise pour le nombre", dix: "retenue à dix", retenue: "retenue oubliée", dernier: "dernier chiffre pris pour le reste", alterne: "somme alternée au lieu de la somme", base10: "critère d’une autre base",
+  negatif: "reste négatif", oppose: "reste du nombre opposé", quotient: "quotient pris pour le reste", terme: "un terme du calcul oublié", exposant: "exposant pris pour un facteur ou parité oubliée",
+  envers: "restes lus dans le mauvais ordre", lettre: "chiffres lus comme en base 10", dix: "retenue faite à 10, comme en base 10", retenue: "retenue oubliée", dernier: "dernier chiffre pris pour le reste", alterne: "somme alternée au lieu de la somme", base10: "critère d’une autre base",
   avant: "arrêt trop tôt dans Euclide", zero: "reste nul pris pour le PGCD", commun: "un diviseur commun pris pour le plus grand", signe: "signe perdu en remontant", portee: "portée de Bézout mal lue", premier: "premier et premiers entre eux confondus",
   autre: "coefficient de l’autre nombre pris pour inverse", seul: "inverse donné à la place de la solution", divise: "congruence divisée comme une égalité", inversible: "inverse cherché sans vérifier le PGCD",
   hypothese: "Gauss sans son hypothèse", paire: "mauvaise paire de nombres premiers entre eux", contre: "contre-exemple qui n’en est pas un", taille: "taille prise pour une raison",
@@ -248,10 +248,10 @@ export const EXERCICES = [
         const g = h.int(2, 6), a1 = h.int(3, 13), b1 = h.int(3, 13), s = h.pick([1, -1]), x0 = h.pick([-1, 1]) * h.int(2, 6), y0 = h.pick([-1, 1]) * h.int(2, 6);
         return { g, a1, b1, s, a: g * a1, b: s * g * b1, x0, y0 };
       }, ({ g, a1, b1, a, b, x0, y0 }) => a1 !== b1 && pgcd(a1, b1) === 1 && Math.abs(a * x0 + b * y0) > 0 && !(a === 143) && (x0 < 0 || x0 > b1) && mod(x0, b1) > 0 && mod(x0, b1) !== mod(x0, g * b1));
-      const { g, a1, b1, s, a, b, x0, y0 } = T, c = a * x0 + b * y0, eq = (z) => `${a}x${scf(b, "y")}=${z}`;
+      const { g, a1, b1, s, a, b, x0, y0 } = T, c = a * x0 + b * y0, eq = (z) => `{${a}x${scf(b, "y")}=${z}}`;
       // une autre équation, pour l'existence : a ∧ b divise c deux fois sur trois
       const ouiF = h.r() < 2 / 3, cF = tirer(() => h.int(g + 1, 12 * g), (z) => (z % g === 0) === ouiF && z !== Math.abs(c));
-      const dy = -s * a1, forme = (p, q) => `$\\{(${x0}${scf(p, "k")},\\ ${y0}${scf(q, "k")})\\ /\\ k\\in\\mathbb{Z}\\}$`, tient = (p, q) => a * p + b * q === 0;
+      const dy = -s * a1, forme = (p, q) => `$\\{(${x0}${scf(p, "k")},\\ ${y0}${scf(q, "k")})\\ /\\ {k\\in\\mathbb{Z}}\\}$`, tient = (p, q) => a * p + b * q === 0;
       if (!tient(b1, dy) || tient(a1, -s * b1) || tient(b1, -dy)) throw new Error("equation : leurre juste");
       const x = sur(mod(x0, b1), [...Array(b1).keys()].find((t) => (c - a * t) % b === 0));
       return {
@@ -282,19 +282,19 @@ export const EXERCICES = [
     id: "type-bac", titre: "Inverse, critère, système : la forme du bac", niveau: 3, filieres: SM, capacites: C(3, 6, 7, 8),
     erreurs: [E.autre, E.oppose, E.reduit, E.taille, E.paire, E.q, E.plus, E.naturel, E.petite, E.une],
     gen(h) {
-      const p = h.pick([7, 13, 17, 19, 29, 31]), u = sur(inverse(10, p), { 7: 5, 13: 4, 17: 12, 19: 2, 29: 3, 31: 28 }[p]), w = (1 - 10 * u) / p, w0 = bezout(p, 10)[1], v0 = sur(bezout(p, 10)[2], remontee(p, 10).v);
+      const p = h.pick([7, 13, 17, 19, 29, 31]), u = sur(inverse(10, p), { 7: 5, 13: 4, 17: 12, 19: 2, 29: 3, 31: 28 }[p]), w = (1 - 10 * u) / p, w0 = bezout(p, 10)[1], grand = Math.max(p, 10), petit = Math.min(p, 10), R = remontee(grand, petit), v0 = sur(bezout(p, 10)[2], p > 10 ? R.v : R.u);
       const [al, be] = tirer(() => [h.int(1, Math.min(p - 1, 9)), h.int(1, 9)], ([x, y]) => x !== y && mod(u * (x - y), p) > 0), q = mod(u * (al - be), p), x = sur(10 * q + be, [...Array(10 * p).keys()].find((t) => t % p === al && t % 10 === be));
       return {
         enonce: `<p>$m$ est un entier naturel. $q$ et $r$ sont le quotient et le reste de la division euclidienne de $m$ par $10$. On note $u$ l’entier compris entre $1$ et $${p - 1}$ tel que $10u\\equiv 1\\ [${p}]$.</p>`,
         questions: [
-          entier("Détermine $u$.", u, [[w0, `C’est le coefficient de $${p}$ dans l’égalité de Bézout.`, E.autre], [-w0, `Ce nombre vient du coefficient de $${p}$. $u$ multiplie $10$.`, E.autre], [p - u, "Ce nombre donne $-1$, pas $1$ : le signe est à revoir.", E.oppose], [u - p, `Ce nombre convient, mais $u$ est compris entre $1$ et $${p - 1}$.`, E.reduit]], `Euclide avec $${p}$ et $10$, puis remonte.`),
-          qcm(h, `On a montré que $m\\equiv 10(q+ur)\\ [${p}]$. On suppose que $${p}$ divise $m$. Quelle raison permet de conclure que $${p}$ divise $q+ur$ ?`, `$${p}\\wedge 10=1$`, [[`$${p}\\wedge m=1$`, `On vient de supposer que $${p}$ divise $m$ : c’est impossible.`, E.paire], [`$10\\wedge (q+ur)=1$`, `On n’en sait rien. Gauss parle de $${p}$ et du facteur qu’on enlève.`, E.paire], [`$${p}\\ne 10$`, "Être différents ne suffit pas : $6\\ne 4$, et $6$ divise $4\\times 9$ sans diviser $9$.", E.taille]], "Quel théorème permet d’enlever le facteur $10$ ?"),
+          entier("Détermine $u$.", u, [[w0, `C’est le coefficient de $${p}$ dans l’égalité de Bézout.`, E.autre], [-w0, `Ce nombre vient du coefficient de $${p}$. $u$ multiplie $10$.`, E.autre], [p - u, "Ce nombre donne $-1$, pas $1$ : le signe est à revoir.", E.oppose], [u - p, `Ce nombre convient, mais $u$ est compris entre $1$ et $${p - 1}$.`, E.reduit]], `Euclide avec $${grand}$ et $${petit}$, puis remonte.`),
+          qcm(h, `On a montré que $m\\equiv {10(q+ur)}\\ [${p}]$. On suppose que $${p}$ divise $m$. Quelle raison permet de conclure que $${p}$ divise $q+ur$ ?`, `$${p}\\wedge 10=1$`, [[`$${p}\\wedge m=1$`, `On vient de supposer que $${p}$ divise $m$ : c’est impossible.`, E.paire], [`$10\\wedge (q+ur)=1$`, `On n’en sait rien. Gauss parle de $${p}$ et du facteur qu’on enlève.`, E.paire], [`$${p}\\ne 10$`, "Être différents ne suffit pas : $6\\ne 4$, et $6$ divise $4\\times 9$ sans diviser $9$.", E.taille]], "Quel théorème permet d’enlever le facteur $10$ ?"),
           entier(`Quelle est la plus petite solution dans $\\mathbb{N}$ du système $\\begin{cases}x\\equiv ${al}\\ [${p}]\\\\ x\\equiv ${be}\\ [10]\\end{cases}$ ?`, x, [[q, "C’est la valeur de $q$. On demande $x$.", E.q], [10 * q, `Il manque $${be}$ : $x=10q+${be}$.`, E.plus], [x - 10 * p, "Cette solution est négative. On cherche dans $\\mathbb{N}$.", E.naturel], [x + 10 * p, "C’est une solution, mais il y en a une plus petite.", E.petite]], `Écris $x=10q+${be}$, puis cherche $q$ modulo $${p}$.`),
           entier("Quel est l’écart entre deux solutions consécutives de ce système ?", 10 * p, [[p, `Ajouter $${p}$ change le dernier chiffre.`, E.une], [10, `Ajouter $10$ change le reste par $${p}$.`, E.une], [p + 10, `L’écart doit être un multiple de $${p}$ et de $10$ à la fois.`, E.une]], `L’écart est un multiple de $${p}$, et aussi de $10$.`),
         ],
         correction: [
-          ...divisions(p, 10).filter((d) => d[3] > 0).map(([x1, y, q1, r]) => ({ tex: `${x1}=${y}\\times ${q1}+${r}`, r: "Algorithme d’Euclide." })),
-          ...remontee(p, 10).L,
+          ...divisions(grand, petit).filter((d) => d[3] > 0).map(([x1, y, q1, r]) => ({ tex: `${x1}=${y}\\times ${q1}+${r}`, r: "Algorithme d’Euclide." })),
+          ...R.L,
           { tex: `10\\times ${u}=${10 * u}=${p}\\times ${-w}+1`, r: v0 < 0 ? `Le coefficient de $10$ est $${v0}$. On ajoute $${p}$ : $u=${u}$.` : `Donc $u=${u}$.` },
           { tex: `${p}\\wedge 10=1`, r: `$${p}$ divise $10(q+ur)$. D’après Gauss, il divise $q+ur$.` },
           { tex: `10q\\equiv ${al}-${be}\\equiv ${al - be}\\ [${p}]`, r: `On écrit $x=10q+${be}$ dans la première congruence.` },
