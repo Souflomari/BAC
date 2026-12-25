@@ -30,7 +30,7 @@ export const GENETIQUE_HUMAINE: CatalogueLecon = {
   lecon: "genetique-humaine",
   matiere: "svt",
   signature:
-    "victoria,v-savoir,difficultes,couple-decisif,deux-axes,fille-pere-sain,genotypes-parents,quart,deux-tiers,independance,garrod,dominant-hetero,dominant-homozygote,rappel,echiquier-x,fille-atteinte,dominant-x,dominant-x-fils,y-lie,reciproques,retour-victoria,chromosomes-victoria,gautier,caryotype-lire,nd-1,origine-t21,nd-2,nd-schema,turner,gene-ou-chromosome,translocation,dpn,opinion,bac-doc,bac-q3,bac-2,bac-2-x,bac-2-suite,bac-p1-qcm,bac-p1-vf,fin",
+    "victoria,v-savoir,difficultes,couple-decisif,deux-axes,fille-pere-sain,genotypes-parents,quart,deux-tiers,independance,garrod,dominant-hetero,dominant-homozygote,rappel,echiquier-x,fille-atteinte,dominant-x,dominant-x-fils,y-lie,reciproques,retour-victoria,chromosomes-victoria,gautier,caryotype-lire,nd-1,origine-t21,nd-2,nd-schema,turner,gene-ou-chromosome,translocation,dpn,opinion,bac-doc,bac-q3,bac-2,bac-2-x,bac-2-suite,bac-p1-qcm,bac-p1-vf,bac-redige,fin",
   questions: {
     victoria: { capacites: [], juste: null, options: [{ t: "d’un de ses parents, qui le port", e: "aucune" }, { t: "d’aucun parent : l’allèle est ap", e: "aucune" }, { t: "d’un grand-parent, sans passer p", e: "aucune" }] },
     "v-savoir": { capacites: X, juste: 0, options: [{ t: "de sa mère : son père lui donne", e: "aucune" }, { t: "de son père : il lui donne la pa", e: "gh.hemizygotie-ignoree" }, { t: "de l’un ou de l’autre : cela dép", e: "gh.y-comme-autosome" }] },
