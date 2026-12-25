@@ -87,6 +87,7 @@ const MOTS_LECON: Record<string, string> = {
   "oscillateur-elastique": "ressort pendule élastique raideur période propre amortissement résonance mécanique",
   "energie-ressort": "ressort énergie potentielle élastique mécanique cinétique travail force de rappel conservation frottement diagramme",
   rotation: "poulie treuil cylindre moment d’inertie moment d’une force couple abscisse angulaire vitesse angulaire accélération angulaire RFD tension tours",
+  satellites: "satellite planète orbite gravitation attraction universelle Kepler ellipse foyer période de révolution géostationnaire référentiel géocentrique héliocentrique centripète Jupiter Mars station spatiale altitude",
   "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
   dosage: "titrage pH équivalence",

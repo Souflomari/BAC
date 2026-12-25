@@ -115,7 +115,7 @@ du kit : à miner, pas à reprendre.
 | 14 | `vitesse` D, Q | Le long de n⃗ : G·M_T·m/r² = m·v²/r. « v = ? » | ✓ √(G·M_T/r) · ✗ G·M_T/r (+9, racine oubliée) · ✗ G·M_T/r² (c'est l'accélération) |
 | 15 | `altitude-pari` P | Deux satellites sur deux cercles. « Celui qui est le plus haut va… » | « plus lentement » · ✗ « à la même vitesse » (+10) · ✗ « plus vite » (+10). `apres` : chemin plus long, vitesse plus petite : deux raisons d'une période plus longue |
 | 16 | `periode` C | v = 7,66·10³ m·s⁻¹, r = 6780 km. « Combien de minutes dure un tour ? » | 92,7 min. Erreurs nommées : h pour r (RAYON), 2π oublié (+9), π au lieu de 2π, secondes. Ensuite : 92,9 min observées |
-| 17 | `rappel` V, pause | Sans la leçon sous les yeux : G·M_T = 4,0·10¹⁴ (SI), r = 1,0·10⁷ m. « v = ? » | ✓ 6,3·10³ m·s⁻¹ · ✗ 4,0·10⁷ m·s⁻¹ (+9) · ✗ 2,0 m·s⁻¹ (+9). **Position : 17/38, 45 %** |
+| 17 | `rappel` V, pause | Sans la leçon sous les yeux : un satellite de masse m tourne autour de **Mars**, sur un cercle de rayon r. « v = ? » (un cas neuf : l'ordre de grandeur de `periode` ne donne plus la réponse) | ✓ √(G·M_Mars/r) · ✗ √(G·M_T/r) (+11) · ✗ √(G·m/r) (MASSE). **Position : 17/38, 45 %** |
 | | **4. Kepler** | | |
 | 18 | `kepler3` D, Q, histoire | v = 2π·r/T et v² = G·M/r. Ligne : 4π²·r²/T² = G·M/r. « T²/r³ = ? » | ✓ 4π²/(G·M) · ✗ G·M/(4π²) (K3) · ✗ G·M/(2π) (+9). `apres` : Kepler l'a tirée des observations en 1619, avant Newton : c'est sa troisième loi |
 | 19 | `constante` Q | La station et la Lune tournent autour de la Terre ; Mars, autour du Soleil. « T²/r³ a la même valeur pour… » | ✓ « la Lune et la station, pas Mars » · ✗ « la Lune, la station et Mars » (+11) · ✗ « aucun : chacun a la sienne » (+11). `apres` : M est la masse de l'astre **central** |
@@ -167,7 +167,7 @@ Identifiants de `content/pc/chute-mouvements-plans/items.yaml` (préfixe `mc.phy
 | +6 | une force centrifuge équilibre l'attraction | **`flotte-pari`** |
 | +7 | sans moteur, il part tout droit | `moteur-pari` |
 | +8 | uniforme veut dire vecteur vitesse constant | **`uniforme`** (`q1`) |
-| +9 | racine, carré ou 2π oubliés | `vitesse` (`periode`, `rappel`, `droite`, `bac25-masse`, `bac12-v`, `bac12-mj`) |
+| +9 | racine, carré ou 2π oubliés | `vitesse` (`periode`, `droite`, `bac25-masse`, `bac12-v`, `bac12-mj`) |
 | +10 | plus haut, donc plus vite | **`altitude-pari`** |
 | +11 | la constante est universelle, ou propre à chaque satellite | **`constante`** |
 | +12, +13 | Soleil au centre de l'ellipse ; vitesse constante sur l'ellipse | **`ellipse`** ; **`aires-pari`** |
@@ -215,7 +215,7 @@ Tolérance 2 % sur un calcul, 12 % sur une lecture. Rejet : un leurre à moins d
 | 3 | `sat-comparer` | R, 2 | deux orbites du même astre, r₂/r₁ parmi 4, 9, 1/4 ou réel : T₂ ; ou T₂ donnée : r₂, puis h₂ | 1.4.2.17 ; 1.4.2.19 | K3, RAYON |
 | 4 | `sat-masse` | P, 3 | une lune de T ∈ [0,3 ; 20] jours et r cohérent avec l'astre tiré : masse de l'astre, puis g à sa surface (formes PC 2012 R, 2010 R) | 1.4.2.17, 21 ; 1.4.2.19, 23 | K3-U, +9, RAYON |
 | 5 | `sat-demo` | P, 2 | démonstration à trous : force, projections sur u⃗ et n⃗, uniforme, v, T²/r³ | 1.4.2.19, 20, 21 ; 1.4.2.21, 22, 23 | TANG, +4, +8, K3 |
-| 6 | `sat-droite` | E, 2 | tableau de cinq satellites (T, r), dispersion de 1 % : vérifier que T²/r³ est constant, lire la pente, en tirer M | 1.4.2.16, 17 ; 1.4.2.18, 19 | K3, +9, +11 |
+| 6 | `sat-droite` | E, 2 | graphe T²(r³) sur quadrillage, cinq lunes d'une même planète : ce que dit la droite, lire la pente (puissances de dix des deux axes), en tirer M ; une lune plus lourde, ou une planète plus lourde | 1.4.2.16, 17 ; 1.4.2.18, 19 | K3, +9, +11 |
 | 7 | `sat-jour` | P, 3 | une planète de durée de rotation T, de masse M et de rayon R donnés : altitude du satellite qui paraît immobile | 1.4.2.17 ; 1.4.2.19 | GEO, RAYON, K3, K3-U |
 | 8 | `sat-idees` | R, 1 | qualitatif : référentiel, force, moteur, masse, altitude, foyer, aires, immobile vu d'où | 1.4.2.9, 15, 16, 20 ; 1.4.2.9, 17, 18, 22 | SANS-G, TANG, MASSE, IMMO, +10, +12, +13 |
 
@@ -225,7 +225,7 @@ Poids forts : `sat-masse`, `sat-demo`, `sat-comparer`. Faibles : `sat-jour`, `sa
 ## 8. Contrôles, histoire, incertitudes
 
 - **Recalculé, leçon** : (6380/6780)² = 0,886 ; 6380/6780 = 0,941 ; 400/6380 = 0,063 ; g(400 km) = 3,982·10¹⁴/(6,78·10⁶)² = 8,66 ; v = 7,66·10³ m·s⁻¹ ; T = 5558 s = 92,6 min ;
-  au ras du sol, g = 9,78, v = 7,90·10³ m·s⁻¹, chute en 1 s = 4,89 m = v²/(2R) ; `rappel` : √(4,0·10⁷) = 6,3·10³ ; `comparer` : 4^(3/2) = 8, 4^(2/3) = 2,52 ; `droite` :
+  au ras du sol, g = 9,78, v = 7,90·10³ m·s⁻¹, chute en 1 s = 4,89 m = v²/(2R) ; `comparer` : 4^(3/2) = 8, 4^(2/3) = 2,52 ; `droite` :
   4π²/(6,67·10⁻¹¹·9,9·10⁻¹⁴) = 5,98·10²⁴ ; `unites` : r = 7180 km donne T = 6058 s, soit 1 h 41 min.
 - **PC 2025 N** : r³ = 4,594·10²⁰, T² = 4,516·10⁷, m_T = 6,02·10²⁴ kg ; v_S = 7,2·10³ m·s⁻¹. Leurre avec h : 3,1·10²² kg.
 - **PC 2012 R** : r = 7,79·10¹¹ m ; V = 1,31·10⁴ m·s⁻¹ ; T_Io = 152 928 s ; M_J = 1,875·10²⁷ kg. En jours : 1,4·10³⁷. Sans 4π² : 4,75·10²⁵, à afficher 4,7 ou 4,8 selon l'arrondi calculé.
