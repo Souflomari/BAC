@@ -25,7 +25,7 @@ import {
   F_BANC, M_BANC, A_BANC, A_BANC_2M, F_CURSEUR, M_CURSEUR,
   CAISSE, A_CAISSE, A_CAISSE_FAUX_SOMME, A_CAISSE_FAUX_G, RN_CAISSE, COUPE, T_ARRET_COUPE, D_ARRET_COUPE, N_COUPE,
   PLAN, PX_PLAN, GSIN, F_SUR_M, A_PLAN, RN_PLAN, R_PLAN, R_FAUX_SOMME, MG_PLAN, X_COEF_PLAN, D_HORAIRE, T_HORAIRE, V_HORAIRE,
-  T_FAUX_T2, T_FAUX_DEMI, XT2, XT2_PENTE, XT2_A, XT2_FAUX, S24, S22, SAV, COPIE_Q2, COPIE_Q4,
+  T_FAUX_T2, T_FAUX_DEMI, XT2, XT2_PENTE, XT2_A, XT2_FAUX, S24, S22, S11, SAV, COPIE_Q2, COPIE_Q4,
 } from "./lois-de-newton-outils";
 import { jeuPlan } from "./lois-de-newton-scenes-b";
 import { scenesA } from "./lois-de-newton-scenes-a";
@@ -625,6 +625,18 @@ return monterLecon(root, (ctx) => {
           html: `<p>2.2 (${b22[5]} pt) : « Sachant que la vitesse de *G* s’annule au point B, trouver la distance AB. » Par le temps : *t*_{B} = *V*_{A}/${fr(-S22.a2, 1)} = ${tB22} s, AB = ½ × ${VA22} × ${tB22} = ${AB22} m.</p><p>Sans la durée, on élimine *t* entre *v* = *a*_{2x}·*t* + *V*_{A} et *x* = ½·*a*_{2x}·*t*² + *V*_{A}·*t*. En B, *v* = 0 : AB = *V*_{A}²/(2 × ${fr(-S22.a2, 1)}) = ${AB22} m. Cette relation est étudiée au chapitre suivant.</p>`,
         },
       } },
+    { cle: "bac-redige", beat: 10, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.4, m: S11.m, fv: S11.f, f: 0, sens: "mont", sujet: "11n", nom: "(S)", tit: "Sujet 2011 N, 2-2", sub: `*m* = ${fr(S11.m, 0)} kg · BC = *L* = ${fr(S11.L, 0)} m` }), sujet: "rédiger le calcul d’une force de frottement sans la durée",
+      text: [`Bac PC 2011, session normale, une question neuve. Un skieur, solide (S) de centre d’inertie G, *m* = ${fr(S11.m, 0)} kg, glisse à l’horizontale de B à C ; le frottement *f⃗* est constant et BC = *L* = ${fr(S11.L, 0)} m. On a trouvé *v*_{B} ≈ ${fr(S11.vB, 0)} ${uv}.`,
+        `« Trouver l’expression de l’intensité f de la force de frottement en fonction de m, L, v_{B} et v_{C} vitesse de G au point C, puis calculer f. On donne : v_{C} = ${fr(S11.vC, 0)} m.s^{−1}. »`],
+      redige: { sur: 1, consigne: "Prends une feuille. Écris ta réponse comme au bac : l’expression littérale d’abord, puis la valeur. Ensuite, on compare.",
+        indices: ["Le poids et la réaction normale sont verticaux. Que donne la deuxième loi sur l’axe horizontal ?", "La durée n’est pas donnée : élimine *t* entre *v*(*t*) et *x*(*t*) pour relier *v*_{B}, *v*_{C}, *a* et *L*."],
+        lignes: [
+          { t: "J’ai projeté la deuxième loi sur l’axe du mouvement : −*f*~=~*m*·*a*.", p: 0.25 },
+          { t: "J’ai écrit la relation sans la durée : *v*_{C}²~−~*v*_{B}²~=~2·*a*·*L*.", p: 0.25 },
+          { t: "J’ai l’expression littérale : *f*~=~*m*·(*v*_{B}²~−~*v*_{C}²)/(2·*L*).", p: 0.25 },
+          { t: `J’ai la valeur avec son unité : *f*~≈~${fr(S11.f, 0)}~N.`, p: 0.25 },
+        ],
+        note: "Le sujet compte 1 point pour cette question. Le partage ligne par ligne est le nôtre. Le théorème de l’énergie cinétique entre B et C convient aussi : il vaut les deux premières lignes." } },
 
     /* ===== 11. Bilan (5 étapes) ===== */
     { cle: "q1", beat: 11, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "le signe de P_x sur un axe montant",
@@ -700,6 +712,7 @@ return monterLecon(root, (ctx) => {
     } else st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
     if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); });
     pctOpts(st.pari); pctOpts(st.verifie);
+    if (st.redige) { const R = st.redige; R.lignes.forEach((l) => { l.t = pct(ix(l.t)).replace(/~/g, "\u00a0"); }); R.indices = (R.indices || []).map((x) => pct(ix(x))); R.note = pct(ix(R.note)); }
   });
 
   /* ---------- fiches de mots ---------- */

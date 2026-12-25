@@ -42,7 +42,7 @@ export function jeuPlan(ctx, O, D) {
       t.alphaL = lab(t.plan, 0, 0, "α", "nw-l s-ink", "middle", 26);
       t.pts = E("g", {}, t.plan);
       t.ptsL = {};
-      ["O", "A", "B"].forEach((k) => { t.ptsL[k] = { tick: E("line", { class: "k-ink", "stroke-width": 3 }, t.pts), txt: lab(t.pts, 0, 0, k, "nw-g s-ink", "middle", 28) }; });
+      ["O", "A", "B", "C"].forEach((k) => { t.ptsL[k] = { tick: E("line", { class: "k-ink", "stroke-width": 3 }, t.pts), txt: lab(t.pts, 0, 0, k, "nw-g s-ink", "middle", 28) }; });
       /* le solide */
       t.bloc = E("g", {}, t.plan);
       E("rect", { x: -BW / 2, y: -BH / 2, width: BW, height: BH, rx: 5, class: "cell k-ink", "stroke-width": 3.5 }, t.bloc);
@@ -121,6 +121,7 @@ export function jeuPlan(ctx, O, D) {
       const sj = p.sujet;
       Object.values(t.ptsL).forEach((o) => { o.tick.style.opacity = 0; o.txt.style.opacity = 0; });
       const marque = (k, f) => { const q = pt(f), o = t.ptsL[k]; o.tick.setAttribute("x1", q[0]); o.tick.setAttribute("y1", q[1]); o.tick.setAttribute("x2", q[0] + nn[0] * -14); o.tick.setAttribute("y2", q[1] + nn[1] * -14); o.tick.style.opacity = 1; setT(o.txt, q[0] - nn[0] * 38, q[1] - nn[1] * 38 + 9); o.txt.style.opacity = 1; };
+      if (sj === "11n") { marque("B", 0.05); marque("C", 0.95); }
       if (sj === "24r") { marque("A", 0.97); marque("B", 0.03); }
       if (sj === "22r") { const k = 0.84 / (S22.OA + S22.AB); marque("O", 0.04); marque("A", 0.04 + S22.OA * k); marque("B", 0.04 + (S22.OA + S22.AB) * k); }
 
