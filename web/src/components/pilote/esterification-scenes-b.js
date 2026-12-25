@@ -230,8 +230,9 @@ export function scenesB(ctx, O) {
       Object.entries(this.sets).forEach(([id, s]) => { show(s.gg, p.mode === id ? 1 : 0); s.lignes.forEach((l) => show(l.el, l.rv ? k : 1)); });
       const d = C[p.mode] || { t: "", s: "" };
       this.ti.set(d.t, d.s);
-      // la carte du sujet rédigé est très réduite au téléphone : son sous-titre reste lisible
-      this.ti.S.style.fontSize = p.mode === "b15" ? "32px" : "";
+      // la carte du sujet rédigé est très réduite au téléphone : ses textes sont écrits plus grand pour rester lisibles
+      this.ti.S.style.fontSize = this.ti.T.style.fontSize = p.mode === "b15" ? "34px" : "";
+      if (this.sets.b15) this.sets.b15.lignes.forEach((l) => { l.el.style.fontSize = "34px"; });
     },
   });
 
