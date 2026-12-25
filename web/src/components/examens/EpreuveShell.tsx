@@ -1062,7 +1062,8 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
               </button>
             )}
             {/* Au téléphone, le plan du sujet n'a pas la place : un corrigé de cinquante écrans se parcourait au doigt
-                (audit du 25 décembre). La liste native mène d'un exercice à l'autre. */}
+                (audit du 25 décembre). La liste native mène d'un exercice à l'autre ; en 16 px, sinon l'iPhone zoome à
+                l'appui. */}
             {groupes.length > 1 && enCorrection && (
               <select
                 aria-label="Aller à un exercice"
@@ -1073,7 +1074,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
                   cible?.scrollIntoView({ block: "start" });
                   cible?.focus({ preventScroll: true });
                 }}
-                className="min-h-touch max-w-[9.5rem] border border-field bg-surface-base px-2 text-body-sm font-semibold text-primary focus-ring bp-large:hidden print:hidden"
+                className="min-h-touch max-w-[9.5rem] border border-field bg-surface-base px-2 text-body font-semibold text-primary focus-ring bp-large:hidden print:hidden"
               >
                 <option value="">Aller à…</option>
                 {groupes.map((g, k) => (
