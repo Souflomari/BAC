@@ -7,6 +7,30 @@
 >
 > **35 étapes**, 9 gabarits. **Aucune scène d'un type nouveau** (§3).
 
+## 0. Mise à jour avant l'écriture (25 décembre 2026)
+
+Le plan date d'avant le format vitrine ([ADR 0054](../../decisions/0054-la-lecon-vitrine-et-le-lecteur-refait.md)). Le périmètre, la chaîne des idées, les conceptions et les
+gabarits ne changent pas. En cas de désaccord avec un paragraphe plus bas, ce § 0 vaut. Modèles à imiter : `radioactivite`, `derivation` et `muscle` (moteurs, scènes, gestes, fins).
+
+1. **L'énigme d'abord** (règle B11). Partie 0 : `quatre-leviers`. Partie 1, « Ce qu'il faut savoir » : `sav-acide`, `sav-critere`. L'énigme se comprend sans la partie 1 : « ester » et « catalyseur » y
+   sont dits en mots simples ou cliquables. Les clés du § 4 restent ; seuls les numéros bougent, et le rappel reste vers le milieu.
+2. **Un grand geste, avec `gestes.js`** : l'élève tient le bouton, le temps passe et l'ester se forme (`lente-limitee`). Il trace ensuite au doigt la courbe qu'il prévoit pour le mélange
+   catalysé, avant de voir la vraie (`catalyseur-pari`). Chaque geste a son autre porte (clavier, appui bref, formes prêtes). Aucune scène d'un type nouveau.
+3. **Trois moments de pensée scientifique** : prédire avant de voir (`depart-ester`, `exces-pari`) ; choisir l'expérience qui tranche (par exemple : quel ballon préparer pour savoir si la réaction s'est
+   arrêtée par manque de temps ou parce qu'elle est limitée) ; trouver la ligne fausse d'une copie (par exemple : K calculée sans l'eau). L'étape d'avant ne donne pas la correction.
+4. **Un calcul que le bac demande se tape** (`CALC` et `ctl:'calc'` de `radioactivite-moteur.js`) : au moins `calcul-xeq`, `rendement` et `bac23-compo`. Les leurres du § 4 deviennent les erreurs nommées.
+5. **Rien ne donne la réponse suivante.** À reprendre : l'`apres` de `calcul-xeq` (« encore deux tiers ») répond au `rappel` ; la figure et l'`apres` de `lente-limitee`, l'énoncé de `composition` et la
+   valeur 0,67 mol se relisent avec les questions qui les suivent.
+6. **Une étape `bac-redige`**, à la fin de la partie « Au bac », selon [`reponse-ecrite.md`](reponse-ecrite.md), sur un sujet que la leçon ne commente pas. Premier choix : PC 2015 R, 2-3 b) et c)
+   (`bk-2015-r-x1b`, 1 + 0,5 point). Autre choix : une question de PC 2012 R (`bk-2012-r-x1b`, sens hydrolyse). Le partage du barème est le nôtre, et l'écran le dit. Le corrigé
+   n'emploie pas une valeur récitée (deux tiers) à la place du calcul.
+7. **Une carte sur un métier**, au Maroc si possible, seulement avec une source ouverte et lue. Sans source sûre, pas de carte : le dire dans le rapport.
+8. **Les citations viennent de la banque**, champs `intro` et `stem`, mot pour mot, coquilles comprises. L'en-tête de `content/pc/esterification-hydrolyse/bank.yaml` est périmé : il parle de deux ou trois
+   entrées, il y en a sept (2018 N, 2023 N, 2025 R, 2015 N, 2017 N, 2015 R, 2013 R). Comparées le 25 décembre aux transcriptions de `docs/sujets/pc/` et `docs/sujets/_incoming/`, ainsi que
+   `bk-2012-n-x1` et `bk-2012-r-x1b` : même texte, aux accents et à l'écriture des formules près. Les scans n'ont pas été rouverts ce jour-là. PC 2017 N, § 2 (acide, puis anhydride) reste à la leçon suivante.
+9. **Les points « [À VÉRIFIER] » et « [S] » du § 8 ne s'affichent pas** comme des faits, sauf si une source ouverte les confirme.
+10. **Déclarer la leçon** comme l'a fait `rotation` (`git show 7ad6a68f --stat`) : chaque liste partagée, le cadrage, « explique-moi autrement », le catalogue, l'index de recherche.
+
 ## 1. Portée
 
 ### 1.1 Le cadre, mot pour mot
