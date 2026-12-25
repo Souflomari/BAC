@@ -129,6 +129,11 @@
   "tag": "1910 · Morgan",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans un élevage de drosophiles, un mâle naît avec des yeux blancs. Thomas Morgan le croise avec ses sœurs, aux yeux rouges, et compte 1 237 mouches aux yeux rouges en F₁.</p><p class=\"say fort\" data-a=\"-1\">Que dit cette F₁ des deux allèles ?</p></div>"
  },
+ "immunite-soi": {
+  "partie": "01 — Le rein du jumeau",
+  "tag": "Boston, 23 décembre 1954",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chirurgien donne à Richard un rein de Ronald, son vrai jumeau. Richard vivra huit ans de plus.</p><p class=\"say\" data-a=\"-1\">À l’époque, le rein d’un inconnu est détruit par le corps qui le reçoit.</p><p class=\"say fort\" data-a=\"-1\">Que lit le corps, pour faire la différence ?</p></div>"
+ },
  "integration-parties": {
   "partie": "01 — L’énigme",
   "tag": "",

@@ -70,7 +70,7 @@ export function scenesA(ctx, O) {
       fx(G, 500, 690, "un support : une molécule de CMH", "im-p s-dim", "middle");
       /* ce que chaque parent transmet, et l'enfant */
       G = J("famille");
-      [["du père", "allèle a", 160, "pointue"], ["de la mère", "allèle b", 840, "ronde"]].forEach(([n, al, x, c]) => {
+      [["du père", "allèle 1", 160, "pointue"], ["de la mère", "allèle 2", 840, "ronde"]].forEach(([n, al, x, c]) => {
         fx(G, x, 180, n, "im-n s-ink", "middle"); E("rect", { x: x - 90, y: 216, width: 180, height: 34, rx: 17, class: "cell" }, G); E("rect", { x: x - 30, y: 216, width: 60, height: 34, class: "s-ink" }, G); fx(G, x, 300, al, "im-p s-ink", "middle");
         fleche(G, x, 325, x, 395, "dim", 5); support(G, x, 500, 0, 0, "rond", { k: 1.4, coupe: c }); fx(G, x, 560, "sa molécule", "im-p s-dim", "middle");
       });

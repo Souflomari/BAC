@@ -16,7 +16,7 @@ import { scenesB } from "./immunite-soi-scenes-b";
 import { scenesC } from "./immunite-soi-scenes-c";
 
 const FIN = [
-  ["Une cellule montre ce qu’elle fabrique.", "Des peptides, posés sur son CMH."],
+  ["Une cellule à noyau montre ce qu’elle fabrique.", "Des peptides, posés sur son CMH."],
   ["Infectée, elle garde le même CMH.", "Des peptides changent : c’est du soi modifié."],
   ["Un greffon est rejeté pour ce qu’il a en plus.", "Un CMH que le receveur n’a pas."],
   ["Une lésion suffit à déclencher l’inflammation.", "Des phagocytes passent du sang au tissu."],
@@ -38,7 +38,7 @@ scenesC(ctx, O, { FIN, MAILLONS });
 /* ---------- les énoncés : les questions mot pour mot, les données en bref ---------- */
 const ENONCES = {
   thc: { t: "L’énoncé (2024 rattrapage, exercice 4, question 3)", d: `<p>« Le cannabis (<i>Cannabis sativa</i>) est une plante utilisée comme drogue dont la substance active est le tétrahydrocannabinol (THC). »</p><p>Deux lots de souris, immunisées contre une tumeur. « Lot 1 (témoin) : souris non injectées par le THC. » « Lot 2 : souris injectées par le THC. »</p><p>« Les réactions anti-tumorales font intervenir des molécules appelées cytokines, secrétées par certaines cellules immunitaires. La concentration de l’IFN-γ (type de cytokines secrétées) a été mesurée au niveau de la tumeur et au niveau de la rate chez les souris des deux lots. »</p><p>3. En vous basant sur le document 3, <b>comparez</b> la concentration de l’IFN-γ, au niveau de la tumeur et au niveau de la rate, chez les deux lots de souris, puis <b>dégagez</b> l’effet du THC sur la sécrétion de l’IFN-γ. <b>(1pt)</b></p>`, n: "Le document 3 est le tableau de la scène. Les phrases entre guillemets sont celles du sujet ; le début est résumé." },
-  grippe: { t: "L’énoncé (2016 normale, exercice 4, question 1)", d: `<p>« La grippe est une infection virale associée à une réaction inflammatoire au niveau de la muqueuse du nez et de la gorge. En plus de la fièvre, ses principaux symptômes sont un écoulement nasal abondant, des maux de gorge et des migraines. »</p><p>1- <b>En exploitant</b> les données du document 1, <b>décrivez</b> les résultats obtenus et <b>déduisez</b> le type de la réponse immunitaire spécifique développée par l’organisme contre le virus de la grippe. <b>(1 pt)</b></p>`, n: "Le document 1 est la figure de la scène. La déduction demande la suite du cours : ici, on décrit." },
+  grippe: { t: "L’énoncé (2016 normale, exercice 4, question 1)", d: `<p>« La grippe est une infection virale associée à une réaction inflammatoire au niveau de la muqueuse du nez et de la gorge. En plus de la fièvre, ses principaux symptômes sont un écoulement nasal abondant, des maux de gorge et des migraines. »</p><p>1- <b>En exploitant</b> les données du document 1, <b>décrivez</b> les résultats obtenus et <b>déduisez</b> le type de la réponse immunitaire spécifique développée par l’organisme contre le virus de la grippe. <b>(1 pt)</b></p>`, n: "Le document 1 est la figure de la scène. La déduction demande la suite du cours. Ici, on décrit une courbe : celle du virus." },
   listeria: { t: "L’énoncé (2025 normale, exercice 4, question 1)", d: `<p>« In vitro, des macrophages sont isolés à partir de souris, qui n’ont pas été préalablement infectées par <i>Listeria monocytogenes</i> (souris naïves). Ces macrophages sont ensuite répartis dans deux tubes à essai :</p><ul><li><b>Tube 1</b> : contient les macrophages et la bactérie <i>Listeria monocytogenes</i>.</li><li><b>Tube 2</b> : contient les macrophages et la bactérie <i>Listeria monocytogenes</i> ainsi que, des interleukines sécrétées par les lymphocytes T4 spécifiques à cette bactérie. »</li></ul><p>1. En vous basant sur le document 2, <b>comparez</b> le pourcentage de déstruction de <i>Listeria</i> dans les deux tubes, puis <b>déduisez</b> la condition nécessaire à la destruction de cette bactérie par les macrophages. <b>(1pt)</b></p>`, n: "Le document 2 est la figure de la scène ; les jours sont en abscisse." },
 };
 const enonce = (k, ouvert) => { const e = ENONCES[k]; return ty(`<details class="detail im-enonce"${ouvert ? " open" : ""}><summary>${e.t}</summary>${e.d}${e.n ? `<p class="im-note">${e.n}</p>` : ""}</details>`); };
@@ -60,12 +60,12 @@ const CHAINES = {
   schema: { M: MAILLONS.map((x) => x), X: [["des anticorps sont sécrétés", "Les anticorps arrivent plusieurs jours après. Ici, tout se passe dans les premières heures."]], ordre: [3, 1, 5, 4, 0, 2], P: MAILLONS.map((_, i) => ({ n: i + 1 })),
     I: ["Pars de ce qui déclenche tout.", "Comment les vaisseaux sont-ils prévenus ?", "Que font alors les vaisseaux ?", "Que laisse passer un vaisseau élargi ?", "Finis par ce que font ces cellules."],
     suite: `<p>Une flèche veut dire « provoque ». Garde ce sens dans tous tes schémas.</p><p>Et le complément ? Il rejoint la chaîne deux fois : il attire les phagocytes, et il marque les microbes à avaler.</p>` },
-  "bac24-copie": { phrase: 1, M: [`Au niveau de la tumeur, l’${IFN} est à ${fr(THC.tumeur[1])} dans le lot 2,`, `alors qu’il est à ${fr(THC.tumeur[0])} chez le témoin.`, `Au niveau de la rate, il est à ${fr(THC.rate[1])} dans le lot 2,`, `contre ${fr(THC.rate[0])} chez le témoin.`, `Donc le THC diminue la sécrétion de l’${IFN}.`], X: [["et il est faible.", "Faible par rapport à quoi ? Il faut l’autre lot."], [`Donc le THC tue les cellules qui sécrètent l’${IFN}.`, "Le tableau mesure une quantité d’IFN-γ. Il ne dit rien de ces cellules."]], ordre: [3, 5, 0, 6, 4, 1, 2],
+  "bac24-copie": { phrase: 1, M: [`Au niveau de la tumeur, l’${IFN} est à ${fr(THC.tumeur[1])} pg/ml/500\u00a0mg dans le lot 2,`, `alors qu’il est à ${fr(THC.tumeur[0])} chez le témoin.`, `Au niveau de la rate, il est à ${fr(THC.rate[1])} pg/ml/10⁶\u00a0cellules dans le lot 2,`, `contre ${fr(THC.rate[0])} chez le témoin.`, `Donc le THC diminue la sécrétion de l’${IFN}.`], X: [["et il est faible.", "Faible par rapport à quoi ? Il faut l’autre lot."], [`Donc le THC tue les cellules qui sécrètent l’${IFN}.`, "Le tableau mesure une quantité d’IFN-γ. Il ne dit rien de ces cellules."]], ordre: [3, 5, 0, 6, 4, 1, 2],
     I: ["Commence par la première colonne du tableau.", "Tu as la valeur du lot 2. À quoi la compares-tu ?", "Passe à la deuxième colonne.", "Même geste : la valeur du témoin.", "Après la comparaison, l’effet, en une phrase."],
-    suite: `Le corrigé (0,5 + 0,5 pt) :${cite("« La concentration de l’IFN-ɤ dans la rate et dans la tumeur chez le lot 2 est faible par rapport au lot 1 (témoin) dont la concentration est plus forte »", "« La THC entraine la diminution de la sécrétion des IFN-ɤ par certaines cellules immunitaires »")}<p>Il ne cite pas les valeurs. Les écrire rend ta comparaison précise.</p>` },
+    suite: `Le corrigé (0,5 + 0,5 pt) :${cite("« La concentration de l’IFN-ɤ dans la rate et dans la tumeur chez le lot 2 est faible par rapport au lot 1 (témoin) dont la concentration est plus forte »", "« La THC entraine la diminution de la sécrétion des IFN-ɤ par certaines cellules immunitaires »")}<p>Il ne cite pas les valeurs. Les écrire rend ta comparaison précise. L’unité est en tête de colonne.</p>` },
   seul16: { phrase: 1, M: ["La concentration du virus augmente rapidement", "jusqu’à une valeur maximale au 2ᵉ jour.", "Elle reste constante jusqu’au 5ᵉ jour,", "puis elle diminue jusqu’à s’annuler au 9ᵉ jour."], X: [["jusqu’à une valeur maximale au 5ᵉ jour.", "Suis la courbe : à quel jour cesse-t-elle de monter ?"], ["car les anticorps détruisent le virus.", "C’est une explication. La question demande de décrire."]], ordre: [2, 4, 0, 5, 3, 1],
     I: ["Commence par la grandeur, et par ce qu’elle fait au début.", "Jusqu’où monte-t-elle, et quel jour ?", "Que fait-elle entre le 2ᵉ et le 5ᵉ jour ?", "Finis par la fin de la courbe."],
-    suite: `Le corrigé pour cette courbe (0,25 pt) :${cite("« la concentration du virus dans le sang augmente rapidement pour atteindre une valeur maximale au 2ème jour, et reste constante jusqu’au 5ème jour, ensuite elle diminue jusqu’à ce quelle s’annule au 9éme jour. »")}<p>Quatre temps : le départ, le maximum, le plateau, la fin. Avec un jour à chaque fois.</p>` },
+    suite: `Le corrigé pour cette courbe (0,25 pt) :${cite("« la concentration du virus dans le sang augmente rapidement pour atteindre une valeur maximale au 2ème jour, et reste constante jusqu’au 5ème jour, ensuite elle diminue jusqu’à ce quelle s’annule au 9éme jour. »")}<p>Quatre temps : le départ, le maximum, le plateau, la fin. Avec un jour à chaque fois.</p><p>Sur ta copie, décris aussi la troisième courbe, celle des anticorps (0,25 pt).</p>` },
 };
 
 /* ---------- relier : une question à la fois, les réponses au choix ---------- */
@@ -75,13 +75,13 @@ const RELIER = {
     suite: `<p>C’est la [[inflammation|réaction inflammatoire]]. Une lésion a suffi, sans microbe.</p><p>Les vaisseaux obéissent à des messagers libérés sur place, dont l’[[histamine|histamine]] et les prostaglandines.</p>Au bac 2026, vrai ou faux (0,25 pt), réponse « vrai » :${cite("« Au cours de la réaction immunitaire non spécifique il y a sécrétion des histamines et des prostaglandines. »")}` },
   complement: { q: "Regarde l’image", paires: [["1", "percer la membrane du microbe"], ["2", "marquer le microbe pour qu’il soit avalé"], ["3", "attirer les phagocytes vers le microbe"]], ordre: [2, 0, 1], P: [{ n: 1 }, { n: 2 }, { n: 3 }],
     non: ["Suis la flèche : elle traverse quelque chose.", "Le microbe est entier, et couvert de protéines.", "Suis la flèche : qui se déplace, et vers quoi ?"], fini: "<b>Trois rôles.</b>",
-    suite: `<p>Leurs noms : [[cam|complexe d’attaque membranaire]], [[opsonisation|opsonisation]], attraction par C3a et C5a.</p><p>Au bac 2024 (0,5 pt), on demande de définir « Les facteurs du complément ». Le corrigé :</p>${cite("« sont des protéines sériques qui, en présence d’antigène, s’activent en cascade et jouent plusieurs rôles dans les réponses immunitaires »")}<p>« Sériques » : du sérum. « En cascade » : chacune active la suivante.</p>` },
+    suite: `<p>Leurs noms : [[cam|complexe d’attaque membranaire]], [[opsonisation|opsonisation]], attraction par C3a et C5a.</p><p>Au bac 2024, rattrapage (0,5 pt), on demande de définir « Les facteurs du complément ». Le corrigé :</p>${cite("« sont des protéines sériques qui, en présence d’antigène, s’activent en cascade et jouent plusieurs rôles dans les réponses immunitaires »")}<p>« Sériques » : du sérum. « En cascade » : chacune active la suivante.</p>` },
 };
 
 /* ---------- le tri : une carte à la fois ---------- */
 const TAS = ["Soi", "Non-soi", "Soi modifié"];
 const CARTES = [
-  ["ton globule rouge", 0, "Il porte tes marqueurs, même sans CMH de classe I.", "Il n’a pas de CMH de classe I. Mais ses marqueurs viennent-ils de tes gènes ?"],
+  ["ton globule rouge", 0, "Ses molécules viennent de tes gènes, même sans CMH de classe I.", "Il n’a pas de CMH de classe I. Mais ses autres molécules viennent-elles de tes gènes ?"],
   ["une bactérie", 1, "Ses molécules ne viennent pas de tes gènes.", "Ses molécules viennent-elles de tes gènes ?"],
   ["ta cellule infectée par un virus", 2, "Ton CMH, avec des peptides du virus.", "Regarde les deux : le support, puis ce qu’il porte."],
   ["une cellule de peau d’un inconnu", 1, "Son CMH n’est pas le tien.", "Elle est humaine et saine. Mais son CMH est-il le tien ?"],
@@ -153,7 +153,7 @@ const STEPS = [
 { cle: "region-pari", beat: 2, scene: "schema", set: { jeu: "souches", r: 0, ti: "Deux souches presque identiques", su: "" }, sujet: "la région qui décide",
   text: ["Deux souches de souris ont tous leurs gènes en commun, sauf une petite région d’un chromosome.", { t: "On greffe la peau de l’une sur l’autre. Que devient cette peau ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 600 }], ...BET([
-    ["Gardée : presque tous les gènes sont pareils", "Compter les gènes semblait raisonnable. Mais tous ne comptent pas autant : celui-ci suffit au rejet."],
+    ["Gardée : presque tous les gènes sont pareils", "Compter les gènes semblait raisonnable. Mais tous ne comptent pas autant : cette région suffit au rejet."],
     ["Gardée : une si petite région change peu la peau", "La peau semble identique, c’est vrai. Pourtant le corps lit cette petite différence."],
     ["Rejetée : cette région suffit à elle seule", "Oui. Dans une expérience réelle de ce type, la peau a tenu neuf jours.", 1]]) } },
 { cle: "cmh-def", beat: 2, scene: "schema", set: { jeu: "cmh", ti: "Du chromosome à la membrane", su: SCHEMA }, ctl: "chaine", need: chaineFaite("cmh-def"), needLabel: "Compose la phrase", sujet: "définir le CMH",
@@ -179,7 +179,7 @@ const STEPS = [
 
 /* ===== 3. chercher un donneur ===== */
 { cle: "cmh-genes", beat: 3, scene: "cellule", set: { jeu: "famille", ti: "Un gène du CMH, dans une famille", su: SCHEMA }, sujet: "l’expression des allèles du CMH",
-  text: ["Le père transmet l’allèle a, la mère l’allèle b. Chacun commande une molécule de forme différente.", { t: "Regarde la cellule de l’enfant. Que peux-tu en déduire ?", fort: true }],
+  text: ["Le père transmet l’allèle 1, la mère l’allèle 2. Chacun commande une molécule de forme différente.", { t: "Regarde la cellule de l’enfant. Que peux-tu en déduire ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "On dit que les allèles du CMH sont [[codominance|codominants]]. Et il y a plusieurs gènes du CMH, côte à côte sur le chromosome 6." }, ...VF([
     ["Les deux allèles s’expriment", true, "Oui : la cellule porte les deux formes, celle du père et celle de la mère."],
     ["L’allèle dominant s’exprime seul", false, "Si un seul s’exprimait, tu ne verrais qu’une forme. Il y en a deux.", "Combien de formes de support vois-tu sur la cellule ?"],
@@ -194,7 +194,7 @@ const STEPS = [
   text: ["L’enfant malade a reçu a et c. Les quatre cases ont la même chance.", { t: "Quelle est la chance, en pour cent, que sa sœur soit identique à lui ?", fort: true }] },
 { cle: "hybrides", beat: 3, scene: "table", set: { T: "hybrides", hr: [2, 3], hl: 0 }, sujet: "la règle du rejet",
   text: ["On croise les souches A et B. Leurs petits, A×B, portent les CMH de A et de B.", "On greffe dans les deux sens.", { t: "Quand un greffon est-il rejeté ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { hl: 1 }, d: 500 }], ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { hl: 1 }, d: 500 }], apres: { html: "Au début, tu as lu : des gènes différents. Tu peux préciser : ce qui compte, c’est ce que le greffon a <b>en plus</b>." }, ...VF([
     ["Quand il porte un CMH absent chez le receveur", true, "Oui : la peau A×B apporte à la souris A le CMH de B. La peau de A n’apporte rien de neuf au petit A×B."],
     ["Quand il lui manque un CMH du receveur", false, "La peau de A n’a pas le CMH de B. Pourtant, le petit A×B la garde.", "Regarde la première ligne : que manque-t-il à cette peau ? Est-elle rejetée ?"],
     ["Quand son CMH diffère de celui du receveur", false, "A et A×B diffèrent dans les deux sens. Mais un seul sens donne un rejet.", "Compare la première et la troisième ligne : la différence est la même. Le résultat aussi ?"]]) } },
@@ -206,8 +206,8 @@ const STEPS = [
     ["Du groupe AB", false, "Il faudrait des paquets dans les deux gouttes.", "Combien de gouttes montrent des paquets ?"],
     ["Du groupe O", false, "Sans marqueur, aucune goutte ne ferait de paquets.", "Que ferait un sang sans marqueur dans la goutte de gauche ?"]]) } },
 { cle: "abo-don", beat: 3, scene: "flacons", set: { jeu: "don", t: 0, ti: "Une transfusion", su: "" }, sujet: "ce que vise le plasma",
-  text: ["Un blessé est du groupe O. Ses globules n’ont aucun marqueur. Son plasma contient des anti-A et des anti-B.", { t: "On lui passe des globules du groupe A. Que deviennent-ils ?", fort: true }],
-  pari: { reveal: [{ p: { t: 1 }, d: 1600 }], apres: { html: "Cherche toujours deux choses : le marqueur <b>du donneur</b>, et l’anticorps <b>du receveur</b>. Des globules O passés à un blessé du groupe B seraient gardés : ils n’ont rien à viser. Deux groupes différents peuvent donc aller ensemble." }, ...BET([
+  text: ["Un blessé est du groupe O. Ses globules n’ont ni A ni B. Son plasma contient des anti-A et des anti-B.", { t: "On lui passe des globules du groupe A. Que deviennent-ils ?", fort: true }],
+  pari: { reveal: [{ p: { t: 1 }, d: 1600 }], apres: { html: "Pour des globules, cherche deux choses : le marqueur <b>du donneur</b>, et l’anticorps <b>du receveur</b>. Des globules O passés à un blessé du groupe B seraient gardés : ils n’ont rien à viser. Deux groupes différents peuvent donc aller ensemble." }, ...BET([
     ["Détruits : son plasma vise le marqueur A", "Oui : les anti-A du blessé se fixent sur les globules reçus.", 1],
     ["Gardés : le blessé n’a aucun marqueur à viser", "Tu as regardé les marqueurs du blessé. Or ce sont les globules reçus qui sont visés."],
     ["Détruits : deux groupes ne vont jamais ensemble", "Ils sont détruits, mais pas pour cette raison. Des globules O passeraient chez un blessé B."]]) } },
@@ -219,7 +219,7 @@ const STEPS = [
     ["Rejeté : d’autres marqueurs sont différents", "Oui : le CMH de l’inconnu porte des molécules absentes chez le malade.", 1]]) } },
 { cle: "inconnus", beat: 3, scene: "cellule", set: { jeu: "famille", ti: "Un gène du CMH, deux allèles sur des milliers", su: SCHEMA }, sujet: "la diversité du CMH",
   text: ["Deux inconnus n’ont presque jamais le même CMH.", { t: "Pourquoi ?", fort: true }],
-  pari: { label: "Réponds", apres: { get html() { return `${pariJumeau()}Au bac 2024 (0,5 pt), les gènes du CMH sont…${cite("« Multi-alléliques avec codominance. »")}Multi-alléliques : beaucoup d’allèles pour chaque gène.`; } }, ...VF([
+  pari: { label: "Réponds", apres: { get html() { return `${pariJumeau()}Au bac 2024, rattrapage (0,5 pt), les gènes du CMH sont…${cite("« Multi-alléliques avec codominance. »")}Multi-alléliques : beaucoup d’allèles pour chaque gène.`; } }, ...VF([
     ["Chaque gène du CMH a beaucoup d’allèles", true, "Oui : des milliers pour certains. Et il y a plusieurs gènes. Deux inconnus ont très peu de chances de tomber pareil."],
     ["Chaque personne a ses propres gènes du CMH", false, "Nous avons tous les mêmes gènes du CMH. Ce sont les versions qui diffèrent.", "Gène ou allèle : lequel des deux change d’une personne à l’autre ?"],
     ["Chaque infection modifie les gènes du CMH", false, "Une infection change les peptides montrés. Les gènes du CMH restent les mêmes.", "Repense à la cellule infectée : qu’est-ce qui avait changé ?"]]) } },
@@ -276,14 +276,14 @@ const STEPS = [
     ["Deux lots avec le produit, dont un seul est infecté", false, "Le produit est partout : on ne verra pas ce qu’il change.", "On veut l’effet du produit. Qu’est-ce qui doit changer d’un lot à l’autre ?"],
     ["Un lot infecté, observé avant puis après le produit", false, "Les bactéries changent aussi avec le temps. On ne saura pas si c’est le temps ou le produit.", "Entre avant et après, qu’est-ce qui change en plus du produit ?"]]) } },
 { cle: "bloque-pari", beat: 4, scene: "carte", set: { lieu: "souris", r: 0, ti: "On bloque l’inflammation", su: "situation construite" }, sujet: "le rôle de l’inflammation",
-  text: ["Deux souris infectées, le même jour. L’une reçoit le produit qui bloque l’inflammation.", { t: "Deux jours après, combien a-t-elle de bactéries, par rapport à l’autre ?", fort: true }],
+  text: ["Deux lots de souris infectées, le même jour. Un seul reçoit le produit qui bloque l’inflammation.", { t: "Deux jours après, combien ces souris ont-elles de bactéries, par rapport aux autres ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 900 }], apres: { html: "L’inflammation fait mal, et elle défend. Trop forte ou trop longue, elle peut aussi abîmer : c’est au médecin de décider s’il faut la calmer." }, ...BET([
-    ["Moins : l’inflammation la rendait malade", "L’inflammation gêne, c’est vrai. Mais ce sont les bactéries qui rendent malade, et elle amène de quoi les avaler."],
+    ["Moins : l’inflammation les rendait malades", "L’inflammation gêne, c’est vrai. Mais ce sont les bactéries qui rendent malade, et elle amène de quoi les avaler."],
     ["Plus : les phagocytes arrivent moins bien", "Oui : sans vaisseaux élargis, moins de phagocytes sortent du sang.", 1],
     ["Autant : l’inflammation n’est qu’un signe", "Rougeur et douleur sont des signes. Derrière eux, des cellules arrivent et avalent."]]) } },
 { cle: "pont", beat: 4, scene: "cellule", set: { jeu: "pont", ti: "Après la digestion", su: SCHEMA }, sujet: "ce que montre un macrophage",
   text: ["Le macrophage ne jette pas tout. Il pose un morceau de bactérie sur une molécule de son propre CMH, dite de classe II.", "Seules quelques cellules de défense portent cette classe II.", { t: "Que montre-t-il ainsi ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: "À qui le montre-t-il ? À d’autres cellules de défense, qui, elles, choisissent leur cible. C’est la suite du chapitre." }, ...VF([
+  pari: { label: "Réponds", apres: { html: "C’est le même montage que le soi modifié. Mais ce macrophage n’est pas infecté : il a avalé la bactérie. À qui la montre-t-il ? À d’autres cellules de défense, qui, elles, choisissent leur cible. C’est la suite du chapitre." }, ...VF([
     ["Du non-soi, porté par une molécule du soi", true, "Oui : le morceau vient de la bactérie, le CMH vient de toi."],
     ["Du soi, porté par une molécule du non-soi", false, "C’est inversé. La molécule de CMH est fabriquée par ton macrophage.", "D’où vient le support ? Et le morceau ?"],
     ["Du non-soi, porté par une molécule du non-soi", false, "Juste pour le morceau. Le CMH, lui, vient de tes gènes.", "Le morceau est étranger. Et la molécule qui le porte ?"]]) } },
@@ -300,11 +300,11 @@ const STEPS = [
 { cle: "bac24-copie", beat: 5, scene: "table", tag: "2024 rattrapage", set: { T: "thc", hr: [], hl: 0 }, ctl: "chaine", need: chaineFaite("bac24-copie"), needLabel: "Compose la réponse", sujet: "rédiger une comparaison", html: () => enonce("thc"),
   text: ["On écrit la réponse ensemble. Une colonne à la fois, et le témoin à chaque fois.", { t: "Compose la copie, morceau par morceau.", fort: true }] },
 { cle: "seul16", beat: 5, scene: "courbe", tag: "2016 normale", set: { jeu: "grippe", ti: "Onze jours de grippe", su: "" }, ctl: "chaine", need: chaineFaite("seul16"), needLabel: "Compose la description", sujet: "décrire une courbe", html: () => enonce("grippe"),
-  text: ["Voici comment on décrit les symptômes : « Ils augmentent jusqu’à un maximum au 2ᵉ jour, puis diminuent et disparaissent au 9ᵉ jour. »", { t: "À toi : décris la courbe du virus.", fort: true }] },
+  text: ["Un exemple, avec les symptômes. Ils augmentent jusqu’à un maximum au 2ᵉ jour, puis diminuent et disparaissent au 9ᵉ jour.", { t: "À toi : décris la courbe du virus.", fort: true }] },
 { cle: "partie-un", beat: 5, scene: "bac", tag: "2026 normale", set: { ti: "Première partie", su: "0,5 point" }, ctl: "feuille", need: () => !!S.imF["partie-un"], needLabel: "Écris ta réponse", sujet: "citer deux types de cellules",
   text: ["« Citez deux types de cellules qui interviennent dans la réponse immunitaire non spécifique. »", { t: "Écris ta réponse sur une feuille, sans revenir en arrière.", fort: true }] },
 { cle: "bac-redige", beat: 5, scene: "courbe", cadreToile: [20, 110, 960, 550], tag: "2025 normale", set: { jeu: "listeria", nu: 1 }, sujet: "comparer deux tubes et déduire", html: () => enonce("listeria", true),
-  text: ["Listeria résiste parfois à la digestion. Les [[interleukine|interleukines]] sont des messagers : rien d’autre à savoir sur elles ici.", { t: "Rédige la réponse, seul, comme au bac.", fort: true }],
+  text: ["Listeria échappe parfois à la digestion. Les [[interleukine|interleukines]] sont des messagers : rien d’autre à savoir sur elles ici.", { t: "Rédige la réponse, seul, comme au bac.", fort: true }],
   redige: { sur: 1, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
     indices: ["Qu’est-ce que le tube 2 contient de plus que le tube 1 ?", "Une phrase avec « alors que » et une valeur par tube. Puis une phrase courte pour la condition."],
     lignes: [
@@ -321,16 +321,16 @@ const STEPS = [
     ["Il manque au rein un bloc présent chez le fils", false, "Il lui manque c, c’est vrai. Mais un manque ne se voit pas : c’est ce qui est en plus qui est lu.", "Repense aux petits A×B : un greffon est-il rejeté pour ce qui lui manque ?"],
     ["Le rein est plus âgé que le corps du fils", false, "L’âge compte peut-être pour sa durée. Le rejet, lui, vient des molécules de CMH.", "Que lit le corps, sur les cellules d’un greffon ?"]]) } },
 { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3000, w: 300 }],
-  text: ["Une cellule montre toujours des morceaux de ce qu’elle fabrique.", { t: "Le corps regarde ce qu’elle montre. Tu sais maintenant le lire aussi.", fort: true }], html: () => finHTML() },
+  text: ["Une cellule à noyau montre des morceaux de ce qu’elle fabrique. Un macrophage montre aussi ce qu’il a avalé.", { t: "Le corps regarde ce qu’elle montre. Tu sais maintenant le lire aussi.", fort: true }], html: () => finHTML() },
 ];
 
-const RETOUR_PARI = ["Tu avais choisi la taille et la forme. Deux reins de même forme peuvent être l’un gardé, l’autre rejeté.", "Tu avais choisi les molécules de surface. C’est bien elles : le CMH.", "Tu avais choisi l’ADN. Il décide de tout, mais il reste dans le noyau. Le corps lit les molécules qu’il commande, à la surface."];
+const RETOUR_PARI = ["Tu avais choisi la taille et la forme. Deux reins de même forme peuvent être l’un gardé, l’autre rejeté.", "Tu avais choisi les molécules de surface. C’est bien elles : le CMH.", "Tu avais choisi l’ADN. Il commande ces molécules, mais il reste dans le noyau. Le corps lit ce qui est à la surface."];
 function pariJumeau() { const r = ctx.rep("jumeau-pari"); return r == null ? "" : `<div class="pari-k">Ton pari du début</div><p>${RETOUR_PARI[r]} Chez de vrais jumeaux, ce CMH est le même.</p>`; }
 
 /* ---------- les mots ---------- */
 const mots = {
   souche: { t: "souche", d: "Un groupe d’animaux de laboratoire élevés entre eux depuis longtemps. Ils ont tous les mêmes gènes, dans les mêmes versions." },
-  soi: { t: "soi", d: "Toutes les molécules qui viennent des gènes de l’individu. Certaines sont exposées sur les cellules : ce sont les marqueurs du soi." },
+  soi: { t: "soi", d: "Toutes les molécules normales qui viennent des gènes de l’individu. Certaines sont exposées sur les cellules : ce sont les marqueurs du soi." },
   nonsoi: { t: "non-soi", d: "Toute molécule que le corps reconnaît comme différente du soi : celles d’un microbe, ou d’un autre individu." },
   autogreffe: { t: "autogreffe", d: "Définition du corrigé 2017 (0,5 pt) : « greffe d’un tissu ou d’un organe (greffon) d’un donneur qui est lui-même le receveur. »" },
   cmh: { t: "CMH", d: "Histo : tissu. Compatibilité : aller ensemble. Le nom vient des greffes. Chez l’Homme, ces gènes sont sur le chromosome 6." },
@@ -436,7 +436,7 @@ const CTL = {
   // la réponse s'écrit sur une feuille, puis se compare
   feuille: { html: () => `<div class="ctl" id="imecrit"><button type="button" class="ctl-btn">J’ai écrit ma réponse</button></div><div class="im-suite" id="imfin"></div>`,
     init(st) {
-      const montrer = () => { $("#imecrit").innerHTML = ""; $("#imfin").innerHTML = ty(`${liste(["un premier type : les macrophages", "un second type : les polynucléaires neutrophiles"])}Le corrigé (0,5 pt) :${cite("« Les macrophages. »", "« Les polynucléaires (neutrophiles). »")}<p>« Phagocytes » est juste, mais ce mot regroupe les deux. Donne deux noms.</p>`); };
+      const montrer = () => { $("#imecrit").innerHTML = ""; $("#imfin").innerHTML = ty(`${liste(["un premier type : les macrophages", "un second type : les polynucléaires neutrophiles"])}Le corrigé (0,5 pt) :${cite("« Les macrophages. »", "« Les polynucléaires (neutrophiles). »")}<p>« Phagocytes » est juste, mais ce mot regroupe les deux. Donne deux noms.</p><p>Les mastocytes et les cellules tueuses naturelles conviennent aussi. Le corrigé ne les cite pas.</p>`); };
       if (S.imF[st.cle]) return montrer();
       $("#imecrit button").addEventListener("click", () => { S.imF[st.cle] = true; montrer(); ctx.majNav(); versSuite(); });
     } },

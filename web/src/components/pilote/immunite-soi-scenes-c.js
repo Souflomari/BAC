@@ -44,7 +44,7 @@ export function scenesC(ctx, O, { FIN, MAILLONS }) {
     },
     souris(g) {
       [[250, "sans le produit"], [750, "avec le produit"]].forEach(([x, n]) => { souris(g, x, 330, 1.25); fx(g, x, 480, n, "im-n s-ink", "middle"); });
-      fx(g, 500, 170, "deux souris infectées, le même jour", "im-p s-ink", "middle"); fx(g, 500, 655, "bactéries, deux jours après", "im-p s-dim", "middle");
+      fx(g, 500, 170, "deux lots infectés, le même jour", "im-p s-ink", "middle"); fx(g, 500, 655, "bactéries par souris, deux jours après", "im-p s-dim", "middle");
       this.qs = E("g", {}, g); [250, 750].forEach((x) => fx(this.qs, x, 580, "?", "im-g s-dim", "middle"));
       this.bs = E("g", {}, g); barres(this.bs, 285, 558, 5, 3); barres(this.bs, 750, 545, 18, 8);
     },
@@ -68,7 +68,7 @@ export function scenesC(ctx, O, { FIN, MAILLONS }) {
     build(g) {
       this.T = titre(g); this.G = {}; const J = (k) => (this.G[k] = E("g", {}, g));
       let G = J("gene");
-      [["Sami", 250, "ronde"], ["Lina", 750, "carrée"]].forEach(([n, x, f]) => { fx(G, x, 170, n, "im-n s-ink", "middle"); bloc(G, x, 250, 300, 80, "un gène"); fleche(G, x, 296, x, 350, "dim", 5); bloc(G, x, 400, 300, 80, "un ribosome"); fleche(G, x, 446, x, 500, "dim", 5);
+      [["Sami", 250, "ronde"], ["Lina", 750, "carrée"]].forEach(([n, x, f]) => { fx(G, x, 170, n, "im-n s-ink", "middle"); bloc(G, x, 250, 300, 80, "un gène"); fleche(G, x, 296, x, 350, "dim", 5); fx(G, x + 24, 334, "ARN", "im-p s-dim", "start"); bloc(G, x, 400, 300, 80, "un ribosome"); fleche(G, x, 446, x, 500, "dim", 5);
         E("line", { x1: x - 80, y1: 560, x2: x + 80, y2: 560, class: "k-dim", "stroke-width": 5 }, G); [-80, -27, 27, 80].forEach((d, i) => (f === "carrée" && i === 2 ? E("rect", { x: x + d - 22, y: 538, width: 44, height: 44, class: "s-a" }, G) : E("circle", { cx: x + d, cy: 560, r: 22, class: "s-ink" }, G))); fx(G, x, 640, "sa protéine", "im-p s-ink", "middle"); });
       G = J("rouge");
       E("circle", { cx: 260, cy: 350, r: 150, class: "cell" }, G); E("circle", { cx: 260, cy: 350, r: 150, class: "k-ink nofill", "stroke-width": 5 }, G); E("circle", { cx: 240, cy: 360, r: 60, class: "reg f-c k-ink", "stroke-width": 4 }, G); fx(G, 240, 371, "noyau", "im-p s-ink", "middle");
@@ -78,7 +78,7 @@ export function scenesC(ctx, O, { FIN, MAILLONS }) {
       fx(G, 500, 560, "une seule petite région diffère", "im-p s-ink", "middle"); this.rj = E("g", {}, G); fx(this.rj, 500, 640, "la peau greffée est rejetée", "im-n s-a", "middle");
       G = J("cmh"); E("rect", { x: 60, y: 200, width: 60, height: 330, rx: 30, class: "cell" }, G); E("rect", { x: 60, y: 200, width: 60, height: 330, rx: 30, class: "k-ink nofill", "stroke-width": 5 }, G); E("rect", { x: 60, y: 310, width: 60, height: 60, class: "s-ink" }, G);
       fx(G, 150, 334, "région", "im-p s-ink", "start"); fx(G, 150, 372, "du CMH", "im-p s-ink", "start"); fleche(G, 340, 345, 460, 345, "ink", 6);
-      E("path", { d: "M620 640 C500 560 500 200 620 130 L960 130 L960 640 Z", class: "cell" }, G); E("path", { d: "M620 640 C500 560 500 200 620 130", class: "k-ink nofill", "stroke-width": 7 }, G); [[572, 200, -62], [538, 300, -80], [531, 385, -90], [540, 470, -100], [574, 570, -118]].forEach(([x, y, d]) => E("path", { d: "M0 4 L0 -22 M-22 -50 Q-22 -22 0 -22 Q22 -22 22 -50", class: "k-a nofill", "stroke-width": 7, "stroke-linecap": "round", transform: `translate(${x} ${y}) rotate(${d})` }, G)); fx(G, 760, 370, "une cellule", "im-n s-ink", "middle"); fx(G, 760, 410, "et sa membrane", "im-p s-ink", "middle");
+      E("path", { d: "M620 640 C500 560 500 200 620 130 L960 130 L960 640 Z", class: "cell" }, G); E("path", { d: "M620 640 C500 560 500 200 620 130", class: "k-ink nofill", "stroke-width": 7 }, G); [[572, 200, -62], [538, 300, -80], [531, 385, -90], [540, 470, -100], [574, 570, -118]].forEach(([x, y, d]) => { E("circle", { cx: 0, cy: -44, r: 12, class: "s-ink", transform: `translate(${x} ${y}) rotate(${d})` }, G); E("path", { d: "M0 4 L0 -22 M-22 -50 Q-22 -22 0 -22 Q22 -22 22 -50", class: "k-a nofill", "stroke-width": 7, "stroke-linecap": "round", transform: `translate(${x} ${y}) rotate(${d})` }, G); }); fx(G, 760, 370, "une cellule", "im-n s-ink", "middle"); fx(G, 760, 410, "et sa membrane", "im-p s-ink", "middle");
       /* les trois rôles du complément */
       G = J("roles"); const LG = ["percer", "marquer", "attirer"]; [170, 500, 830].forEach((x, i) => { E("rect", { x: x - 150, y: 140, width: 300, height: 400, class: "cell" }, G); fx(G, x, 190, String(i + 1), "im-g s-ink", "middle"); });
       E("circle", { cx: 170, cy: 370, r: 90, class: "s-bg k-ink", "stroke-width": 6 }, G); E("rect", { x: 150, y: 262, width: 40, height: 40, class: "s-bg" }, G); [146, 194].forEach((x) => E("rect", { x: x - 7, y: 252, width: 14, height: 62, rx: 5, class: "s-a" }, G)); fleche(G, 170, 226, 170, 330, "a", 4);
