@@ -70,7 +70,7 @@ export const fI = (t) => 1 / t;
 verif(pres(simpson(fI, 1.5, 3), LN2), "∫ de x à 2x de 1/t = ln 2");
 export const RAP = { f: (t) => Math.sqrt(16 + t * t) };
 RAP.v = -3 * RAP.f(3);
-const MR = (x) => simpson(RAP.f, 3 * x, 1);
+const MR = (x) => simpson(RAP.f, 3 * x, 5);
 verif(pres((MR(1 + 1e-4) - MR(1 - 1e-4)) / 2e-4, RAP.v, 1e-6) && RAP.v === -15, "M′(1) = −15");
 
 /* ---------- au bout du domaine ---------- */

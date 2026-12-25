@@ -73,7 +73,7 @@ export const EXERCICES = [
       const f = h.pick(POS)(h), a = h.pick([1, 2, 3, -1]), bas = h.pick([false, true]);
       const F = bas ? ent("x", a, `${f.t}\\,dt`) : ent(a, "x", `${f.t}\\,dt`);
       const opts = bas
-        ? [{ t: `$-${f.x}$`, ok: true, fb: "Oui : la borne $x$ est en bas, avancer retire de l’aire." },
+        ? [{ t: `$-${f.x}$`, ok: true, fb: "Oui : la borne $x$ est en bas : quand elle avance, l’intégrale diminue." },
           { t: `$${f.x}$`, fb: "Tu as la bonne hauteur. Mais $x$ est la borne du bas : quand elle avance, l’intégrale diminue.", erreur: ER.signe },
           { t: `$${f.a(a)}-${f.x}$`, fb: `La borne $${a}$ ne bouge pas : elle n’apporte rien à la dérivée.`, erreur: ER.moinsA },
           { t: `$${f.md}$`, fb: "Tu as dérivé la fonction qui est dans l’intégrale. C’est l’intégrale qu’on dérive.", erreur: ER.derivee }]

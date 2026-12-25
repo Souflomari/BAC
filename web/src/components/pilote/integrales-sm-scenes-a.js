@@ -85,7 +85,7 @@ const RIEN = {
   sav: ["*G*′ = *f* sur [0 ; 2]", "*G*(0) = 3", "*G*(2) = 5"],
   savc: ["*h*(*x*) = ln(1 + *x*^{2})"],
   preuve: ["*f* est continue sur *I*, *a* est dans *I*", "*G* est une primitive de *f* sur *I*", "*F*(*x*) = *G*(*x*) − *G*(*a*)", "*F*′(*x*) = *f*(*x*)"],
-  rap: ["*M*(*x*) = ∫_{3*x*}^{1} √(16 + *t*^{2}) d*t*"],
+  rap: ["*M*(*x*) = ∫_{3*x*}^{5} √(16 + *t*^{2}) d*t*"],
   d22: ["*f*(0) = 1/2", "*f*(*x*) = (*x* − ln(1 + *x*)) / *x*^{2},  *x* > 0", "*F*(*x*) = ∫_{*x*}^{1} *f*(*t*) d*t*"],
 };
 
@@ -115,7 +115,7 @@ const LIST = {
         pts: [P(x, T.FD(x), "p1")],
         lines: [vert(x, T.fD(x), T.FD(x), "l1")],
         tx: [TX("+", "sp", { at: [0.6, 0.5], dy: 8, anc: "middle", cls: GROS }), TX(x > 3.1 ? "−" : "", "sn", { at: [3.45, -0.55], dy: 8, anc: "middle", cls: GROS }),
-          TX(`*F*(${n1(lu)}) = ${n2(T.FD(lu))}`, "x1", { px: [930, 184], anc: "end", cls: ACC }), TX("*f*", "x2", { at: [0.2, T.fD(0.2)], dx: 16, dy: -8, anc: "start" }), borne(x, "*x*", "x4", { dy: 62 })],
+          TX(`*F*(${n1(lu)}) ${Math.abs(T.FD(lu) * 100 - Math.round(T.FD(lu) * 100)) < 1e-6 ? "=" : "≈"} ${n2(T.FD(lu))}`, "x1", { px: [930, 184], anc: "end", cls: ACC }), TX("*f*", "x2", { at: [0.2, T.fD(0.2)], dx: 16, dy: -8, anc: "start" }), borne(x, "*x*", "x4", { dy: 62 })],
       };
     } },
   gau: { titre: "Une autre fonction", sous: "*f*(*t*) = *t* − 3, de 0 à 4", xl: "*t*", yl: "",
@@ -207,7 +207,7 @@ const LIST = {
         regs: [R(T.fL, null, 1, x, "r1")],
         pts: [P(x, T.AL(x), "p1")],
         lines: [L({ h: 1 }, "l1", { cls: "k-dim", w: 1.8, dash: "6 5" })],
-        tx: [borne(x, "*x*", "x4"), TX(`*A*(${ent(x)}) = ${n2(T.AL(Math.round(x)))}`, "x1", { at: [6, 0.62], anc: "middle", cls: ACC })],
+        tx: [borne(x, "*x*", "x4"), TX(`*A*(${ent(x)}) ${[1, 2, 4, 5, 10].includes(Math.round(x)) ? "=" : "≈"} ${n2(T.AL(Math.round(x)))}`, "x1", { at: [6, 0.62], anc: "middle", cls: ACC })],
       };
     } },
   comp: { titre: "Comparer", sous: "la courbe de e^{*t*²}, de 0 à *x*", xl: "*t*", yl: "",
@@ -243,7 +243,7 @@ const LIST = {
         courbes: [C(T.f22, "c1", { dom: [0, 1.9] })],
         regs: [R(T.f22, null, p.xb, 1, "r1")],
         pts: [P(0, 0.5, "p1", { lab: "1/2", dx: 16, dy: -12 })],
-        tx: [borneBout(p.xb, "x4"), borne(1, "1", "x5"), TX(p.k === "cm" ? `${fr(T.B22.cm2, 2)} cm²` : "2 ln 2 − 1", "x1", { at: [0.5, 0.18], anc: "middle", cls: HAL })],
+        tx: [borneBout(p.xb, "x4"), borne(1, "1", "x5"), TX(p.k === "cm" ? `≈ ${fr(T.B22.cm2, 2)} cm²` : "2 ln 2 − 1", "x1", { at: [0.5, 0.18], anc: "middle", cls: HAL })],
       };
     } },
   b12: { titre: "Bac 2012, rattrapage", sous: "la courbe de ln *t*/(1 + *t*²)", xl: "*t*", yl: "",
@@ -253,7 +253,7 @@ const LIST = {
         courbes: [C(T.f12, "c1", { dom: [0.05, 4] })],
         regs: [R(T.f12, null, 1 / x, 1, "r1", { cls: "f-b" }), R(T.f12, null, 1, x, "r1")],
         tx: [borne(1 / x, "1/*x*", "x4", { dy: -16 }), borne(x, "*x*", "x4", { dy: 36 }), TX("−", "sn", { at: [0.62, -0.17], dy: 8, anc: "middle", cls: GROS }), TX("+", "sp", { at: [1.95, 0.3], anc: "middle", cls: GROS }),
-          TX(`deux aires de ${fr(T.B12.aire, 2)}`, "x1", { br: true, row: 1, cls: ACC })],
+          TX(`deux aires ≈ ${fr(T.B12.aire, 2)}`, "x1", { br: true, row: 1, cls: ACC })],
       };
     } },
   b25: { titre: "Bac 2025, session normale", sous: "la courbe de e^{*x*}/(e^{2*x*} + e)", xl: "", yl: "",
