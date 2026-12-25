@@ -56,6 +56,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "lois-de-newton", matiere: "pc", chapitre: "lois-de-newton", titre: "Les lois de Newton" },
   { cle: "mouvement-plan", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "Mouvement plan : le projectile" },
   { cle: "particule-chargee", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "La particule chargée dans un champ uniforme", filieres: ["sm-a", "sm-b", "pc"] },
+  { cle: "rotation", matiere: "pc", chapitre: "rotation-axe-fixe", titre: "La rotation autour d’un axe fixe", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "oscillateur-elastique", matiere: "pc", chapitre: "systemes-oscillants", titre: "L’oscillateur élastique : solide et ressort" },
   { cle: "energie-ressort", matiere: "pc", chapitre: "aspects-energetiques", titre: "L’énergie de l’oscillateur solide-ressort" },
   { cle: "cinetique", matiere: "pc", chapitre: "suivi-temporel-vitesse", titre: "La cinétique chimique" },

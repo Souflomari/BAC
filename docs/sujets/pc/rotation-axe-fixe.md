@@ -76,8 +76,8 @@ $G_1$ coïncide avec l'origine $O$ du repère à l'instant $t_0 = 0$.
    rotation sur le système (Poulie, $S_1$, fil), montrer que l'accélération
    $a_{G_1}$ du mouvement de $G_1$ est :
    $$a_{G_1} = \frac{\mathcal{M}\cdot r - m_1\cdot g\cdot r^2}{m_1\cdot r^2 + J_\Delta}$$
-2. **1-2.** (0,75) L'étude expérimentale du mouvement de $G_1$ a permis d'établir
-   l'équation horaire $z = 0{,}2\,t^2$, avec $z$ en mètre et $t$ en seconde.
+2. **1-2.** (0,75) L'étude Expérimentale du mouvement de $G_1$, a permis d'établir
+   l'équation horaire $z = 0{,}2.t^2$, avec $z$ en mètre et $t$ en seconde.
    Déterminer le moment d'inertie $J_\Delta$.
 
 *Figure 1 (schéma) :* la poulie $(\mathcal{P})$ (disque) tourne autour de l'axe
@@ -245,3 +245,84 @@ associé, est perpendiculaire à $\vec{i}$, orienté vers le haut-gauche. Une
 droite horizontale en pointillés part de $O$ vers la droite ; l'angle
 $\alpha$ est marqué entre cette horizontale et le plan incliné, au niveau de
 $O$. Légende : « Figure 3 ».
+
+---
+
+## SM 2024 N (NS 31), Exercice 4, Partie 1, question 1
+
+> Sujet de la filière Sciences Mathématiques, lu sur l'image de la page 7/8
+> ([alloschool 145748](https://www.alloschool.com/element/145748)). Recopié mot pour mot, coquilles comprises. La question 2 (chute avec
+> frottement fluide après la rupture du fil) ne porte pas sur la rotation : elle n'est pas recopiée.
+
+**Partie1: Mouvement d'un système mécanique**
+
+On considère une poulie (P) de rayon $r = 5\ \text{cm}$ susceptible de tourner dans un plan vertical autour d'un axe fixe $(\Delta)$ horizontal
+passant par son centre I et dont le moment d'inertie par rapport à cet axe est $J_\Delta$.
+
+On enroule autour de la poulie (P) un fil inextensible de masse négligeable, à l'autre extrémité du fil est accroché un corps (S) de masse
+$m = 100\ \text{g}$ et de centre d'inertie G. Lors du mouvement, le fil ne glisse pas sur la poulie (Figure 1).
+
+On considère un point M de la circonférence de la poulie. Le point M part initialement de la position $M_0$ appartenant à la ligne verticale
+passant par I . Le centre d'inertie G du corps (S) part d'une position de cote z=0 dans le repère vertical $(O,\vec{k})$.
+
+On repère, à tout instant, la position du centre d'inertie G par la cote z et la position du point M par l'abscisse angulaire
+$\theta = (\widehat{\vec{IM_0},\vec{IM}})$. On prend l'intensité de pesanteur $g = 10\ \text{m.s}^{-2}$.
+
+**1-** On néglige tous les frottements. La courbe de la figure 2 représente l'évolution de la vitesse angulaire $\dot\theta$ de la poulie en
+fonction du temps.
+
+**1-1-** Déterminer, en justifiant votre réponse, la nature du mouvement de la poulie (P) et calculer son accélération angulaire
+$\ddot\theta$ . **(0,5 pt)**
+
+**1-2-** Calculer, à l'instant $t_1 = 3\text{s}$ , la valeur de l'accélération tangentielle $a_t$ et celle de l'accélération normale $a_n$ du
+mouvement de M. **(0,5 pt)**
+
+**1-3-** Montrer par étude dynamique que $J_\Delta = 10^{-3}\ \text{kg.m}^2$. **(0,5 pt)**
+
+*Figure 1 (schéma) :* la poulie (P), son centre I et l'axe $(\Delta)$ ; $M_0$ au sommet, M plus à gauche, l'angle θ entre les deux ; une flèche
+courbe « + » dans le sens contraire des aiguilles d'une montre ; le fil descend du côté gauche jusqu'au corps (S) ; axe z vertical vers le bas,
+origine O à la hauteur de G au départ.
+
+*Figure 2 (graphe) :* $\dot\theta(\text{rad.s}^{-1})$ en fonction de $t(\text{s})$ ; une droite qui part de 10 à t = 0 ; graduations imprimées
+10 et 20, 0,2 et 0,4. Points lus : 18 à 0,2 s et 26 à 0,4 s, soit une pente de 40.
+
+---
+
+## SM 2022 R (RS 30F), Exercice 5, Partie I
+
+> Sujet de la filière Sciences Mathématiques, lu sur l'image des pages 6/8 et 7/8
+> ([alloschool 136617](https://www.alloschool.com/element/136617)). Questions recopiées mot pour mot ; le montage est résumé.
+
+**Partie I : Etude du mouvement d'un cylindre.** Montage : un corps (S) de masse m, accroché à un fil inextensible, de masse négligeable, enroulé
+autour d'un cylindre (C) de rayon R, mobile autour de son axe (Δ). « On abandonne le système sans vitesse initiale et on choisit l'abscisse
+angulaire θ=0 à l'instant t=0 . » Données : m=0,5 kg ; R=6 cm ; g=10 m.s⁻².
+
+**1-Premier cas :** *On néglige tous les frottements.*
+
+**1-1-** En appliquant au système la deuxième loi de Newton et la relation fondamentale de la dynamique dans le cas de la rotation , trouver
+l'expression de l'accélération angulaire $\ddot\theta$ du mouvement du cylindre en fonction de m, R, g, et $J_\Delta$ . **(0,5pt)**
+
+**1-2-** La courbe de la figure 2 représente l'évolution temporelle de la vitesse angulaire $\dot\theta(t)=\dfrac{d\theta}{dt}$ du mouvement du
+cylindre. Trouver la valeur de $J_\Delta$ .**(0,5pt)**
+
+**1-3-**Trouver le nombre de tours effectués par le cylindre pendant les dix premières secondes (10 s) . **(0,5pt)**
+
+**2-Deuxième cas :** *On tient compte de l'action de l'air sur le cylindre.* Pour le mouvement de (S), les frottements dus à l'air sont
+négligeables. On fixe sur le cylindre des plaques de masses négligeables. Le cylindre est alors soumis à la résistance de l'air(due à ces plaques)
+dont le moment par rapport à $(\Delta)$ est modélisé par $M_\Delta = -k.\dot\theta$ où $\dot\theta$ est la vitesse angulaire du cylindre et k
+une constante positive.
+
+**2-1-**Montrer que l'équation différentielle du mouvement du cylindre vérifiée par la vitesse angulaire $\dot\theta$ s'écrit :
+$\dfrac{d\dot\theta}{dt}+\dfrac{1}{\tau}.\dot\theta=A$ où τ est le temps caractéristique du mouvement et A une constante exprimée en fonction des
+grandeurs nécessaires. **(0,5pt)**
+
+**2-2-**Ecrire l'expression de τ en fonction de m, R, k et $J_\Delta$ puis vérifier, en utilisant les équations aux dimensions, qu'elle a la
+dimension d'un temps.**(0,5pt)**
+
+**2-3-** Ce genre de système, dont le principe est utilisé dans plusieurs domaines, permet après un régime transitoire d'obtenir une vitesse
+angulaire constante $\dot\theta=\omega$ . Exprimer ω en fonction de m, g, R et k. **(0,25pt)**
+
+*Figure 1 (schéma) :* fil du côté gauche du cylindre, sens « + » contraire aux aiguilles d'une montre, axe z vers le bas.
+
+*Figure 2 (graphe) :* $\dot\theta(\text{rad.s}^{-1})$ en fonction de $t(\text{s})$ ; droite passant par l'origine ; graduations imprimées 40 à
+0,5 s et 80 à 1 s.

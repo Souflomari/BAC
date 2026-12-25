@@ -34,6 +34,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 11 | Air, climat, nucléaire | `climat` | `antigravity/relecture-climat` | à faire | | |
 | 12 | Le produit vectoriel | `produit-vectoriel` | `antigravity/relecture-produit-vectoriel` | à faire | | |
 | 13 | Un nombre au hasard | `variable-aleatoire` | `antigravity/relecture-variable-aleatoire` | à faire | | |
+| 14 | La rotation autour d’un axe fixe | `rotation` | `antigravity/relecture-rotation` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
