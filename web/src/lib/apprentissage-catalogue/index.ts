@@ -63,6 +63,7 @@ import { ROTATION } from "./rotation";
 import { ATOME } from "./atome";
 import { IMMUNITE_SOI } from "./immunite-soi";
 import { PENDULES } from "./pendules";
+import { ENERGIE_PENDULES } from "./energie-pendules";
 import { DECHETS } from "./dechets";
 import { ARITHMETIQUE_BEZOUT } from "./arithmetique-bezout";
 import { DENOMBREMENT } from "./denombrement";
@@ -128,6 +129,7 @@ export const LECONS: CatalogueLecon[] = [
   IMMUNITE_SOI,
   ARITHMETIQUE_BEZOUT,
   PENDULES,
+  ENERGIE_PENDULES,
   DENOMBREMENT,
   CONDITIONNELLES,
   VARIABLE_ALEATOIRE,

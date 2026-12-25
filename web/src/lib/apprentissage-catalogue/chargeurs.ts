@@ -68,4 +68,5 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   atome: () => import("./atome").then((m) => m.ATOME),
   "immunite-soi": () => import("./immunite-soi").then((m) => m.IMMUNITE_SOI),
   pendules: () => import("./pendules").then((m) => m.PENDULES),
+  "energie-pendules": () => import("./energie-pendules").then((m) => m.ENERGIE_PENDULES),
 };
