@@ -25,7 +25,7 @@
  *   ord, pl : les quatre cases numérotées de `cycle-ordre`
  * Couleurs : des classes seulement. Mouvement : des déplacements lents et des fondus.
  */
-import { MODELE, sarcomere, C_CONTRACTE, LEG_SARC, LEG_MYOF, ORDRE, fr } from "./muscle-outils.js";
+import { MODELE, sarcomere, C_CONTRACTE, DLMAX, LEG_SARC, LEG_MYOF, ORDRE, fr } from "./muscle-outils.js";
 
 export function scenesB(ctx, O) {
   const { E, scene, show, lerp, clamp } = ctx;
