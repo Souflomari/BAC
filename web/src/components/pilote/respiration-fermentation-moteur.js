@@ -5,7 +5,7 @@
  * Plan d'auteur : docs/refonte/specs/respiration-fermentation.md (il fait foi pour l'ordre, les paris et les
  * leurres) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Quinze parties, 38 étapes : l'énigme de Pasteur, ce qu'il faut savoir, mesurer les échanges (ExAO), le glucose
+ * Quinze parties, 39 étapes : l'énigme de Pasteur, ce qu'il faut savoir, mesurer les échanges (ExAO), le glucose
  * coupé en deux, la mitochondrie, où vont les électrons (la figure-clé « le barrage à protons », huit étapes de
  * `pompes` à `pari-sans-o2`, avec le rappel au milieu), le compte des ATP, sans dioxygène, retour à Pasteur, le
  * rendement, le schéma de synthèse, deux exercices du bac et une restitution, le pont vers le muscle, le bilan.
@@ -375,6 +375,20 @@ const STEPS = [
     ["a : de la matrice vers l’espace intermembranaire ; b : de l’espace intermembranaire vers la matrice", true, "Oui : la chaîne pompe les H⁺ de la matrice vers l’espace ; la sphère pédonculée les laisse revenir, de l’espace vers la matrice."],
     ["a : de l’espace intermembranaire vers la matrice ; b : de la matrice vers l’espace intermembranaire", false, "Tu as inversé les deux sens. Les pompes de la chaîne chassent les H⁺ hors de la matrice ; le retour se fait par la sphère.", "Dans quel compartiment les H⁺ s’accumulent-ils quand la chaîne tourne ?"],
     ["a : de la matrice vers l’espace intermembranaire ; b : de la matrice vers l’espace intermembranaire", false, "Tu as pris la sphère pédonculée pour une pompe. Elle laisse revenir les H⁺ vers la matrice, et c’est ce retour qui fait l’ATP.", "La sphère pédonculée est-elle une pompe, ou une turbine ?"]]) } },
+{ cle: "bac-redige", beat: 12, scene: "table", set: TB({ T: "narp", rv: 0 }), sujet: "expliquer le lactate et le pyruvate d’un malade",
+  text: [`SVT, filière PC, 2023, session normale (${ANTERIEUR}), exercice 1. Le syndrome NARP donne une acidose et une fatigue musculaire.`,
+    "Question 1.b : « Expliquer la valeur de la concentration du pyruvate et celle du lactate, observées chez l’individu malade. (1.25 pt) »",
+    { t: "À toi de rédiger. Pars du document, puis enchaîne les causes jusqu’au lactate.", fort: true }],
+  redige: { sur: 1.25, consigne: "Prends une feuille et écris ton explication. Ensuite, on compare avec le corrigé.",
+    indices: ["Compare les deux colonnes : dans la cellule, une seule propriété change. Pars d’elle.", "Le pyruvate a deux destins : l’oxydation dans la mitochondrie, ou la fermentation dans le hyaloplasme."],
+    lignes: [
+      { t: "J’ai écrit que l’activité mitochondriale est faible chez le malade.", p: 0.25 },
+      { t: "J’ai écrit que les mitochondries oxydent donc peu de pyruvate.", p: 0.25 },
+      { t: "J’en ai tiré que le pyruvate s’accumule : 0,12 au lieu de 0,08 mmol/L.", p: 0.25 },
+      { t: "J’ai écrit que la fermentation lactique est alors activée.", p: 0.25 },
+      { t: "J’ai conclu que le lactate augmente : 2,2 au lieu de 1 mmol/L.", p: 0.25 }],
+    note: "Le partage des points est celui du corrigé officiel. Une autre formulation juste compte, et les valeurs ne sont pas exigées : ce qui est noté, c’est l’enchaînement des causes.",
+    p: { rv: 1 } } },
 
 /* ===== 13. et le muscle ? ===== */
 { cle: "vers-muscle", beat: 13, scene: "end", set: { n: 0, pont: 1 },
