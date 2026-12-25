@@ -260,7 +260,7 @@ const STEPS = [
     ["éloignement → subduction → blocage → obduction", false, "Tu viens de montrer une compression.", "Les deux plaques s’éloignent-elles ?"]]) } },
 { cle: "bac26-indices", beat: 5, scene: "coupe", tag: SVT26, set: LIEU("vedi", "Le Petit Caucase, de A à B", "document 1 du sujet"), ctl: "chaine", need: chaineFaite("bac26-indices"), needLabel: "Donne les deux indices", sujet: "dégager deux indices", html: () => enonce("n26a"),
   text: ["Une autre chaîne. On te demande un indice de convergence, puis un indice d’océan fermé. (0,5 pt)", { t: "Écris chaque indice, puis ce qu’il montre.", fort: true }] },
-{ cle: "bac26-etapes", beat: 5, scene: "coupe", tag: SVT26, set: LIEU("caucase", "Trois états, trois dates", "document 4 du sujet ; Ma : million d’années"), ctl: "caucase", need: relieFait("bac26-etapes", 3), needLabel: "Nomme les trois étapes", sujet: "nommer des étapes", html: () => enonce("n26d"),
+{ cle: "bac26-etapes", beat: 5, scene: "coupe", tag: SVT26, set: LIEU("caucase", "Document 4 du sujet ; Ma : million d’années", ""), ctl: "caucase", need: relieFait("bac26-etapes", 3), needLabel: "Nomme les trois étapes", sujet: "nommer des étapes", html: () => enonce("n26d"),
   text: ["La figure montre trois états de la région. (1 pt)", { t: "Nomme ce qui se passe à chacun.", fort: true }] },
 { cle: "bac-probleme", beat: 5, scene: "coupe", tag: PC23, set: LIEU("chenaillet", "Le Chenaillet, dans les Alpes : un schéma", ""), sujet: "formuler un problème", html: () => enonce("r23a", true),
   text: ["Te revoilà au Chenaillet. (0,5 pt)", { t: "Quelle question est le problème scientifique ?", fort: true }],
