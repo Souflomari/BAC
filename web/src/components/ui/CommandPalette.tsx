@@ -84,6 +84,7 @@ const MOTS_LECON: Record<string, string> = {
   "rlc-libre": "RLC circuit",
   "rlc-force": "RLC résonance",
   "mouvement-plan": "chute libre parabole",
+  "chute-verticale": "chute libre frottement fluide vitesse limite temps caractéristique méthode d’Euler Archimède bille parachute",
   "oscillateur-elastique": "ressort pendule élastique raideur période propre amortissement résonance mécanique",
   "energie-ressort": "ressort énergie potentielle élastique mécanique cinétique travail force de rappel conservation frottement diagramme",
   rotation: "poulie treuil cylindre moment d’inertie moment d’une force couple abscisse angulaire vitesse angulaire accélération angulaire RFD tension tours",
