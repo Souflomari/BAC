@@ -1,7 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 /**
- * Leçon « Une lave sous-marine à 2 634 m » : lire une chaîne de montagnes (SVT, 2ᵉ Bac, SVT et Sciences Physiques), format v3.
+ * Leçon « Une lave sous-marine à 2 634 m » : lire une chaîne de montagnes (SVT, 2ᵉ Bac, SVT et Sciences Physiques), format v3.
  * Plan d'auteur : docs/refonte/specs/geologie-chaines.md. Sujets et corrigés, mot pour mot, coquilles comprises :
  * content/svt/chaines-de-montagnes/bank.yaml (2016 N, 2017 R, 2019 N, 2022 R, 2023 R, 2023 R PC, 2025 N, 2026 N).
  *
@@ -31,7 +31,7 @@ const MOTS_PLI = [{ cause: "1", mesure: "pli anticlinal" }, { cause: "2", mesure
 const PLIS = [{ cause: "Le premier pli", mesure: "droit" }, { cause: "Le deuxième", mesure: "déversé" }, { cause: "Le troisième", mesure: "couché" }];
 const FAILLES = [{ cause: "Le premier dessin", mesure: "les deux blocs se sont rapprochés" }, { cause: "Le deuxième", mesure: "les deux blocs se sont éloignés" }, { cause: "Le troisième", mesure: "les deux blocs ont coulissé" }];
 const TROIS = [{ cause: "Les Andes", mesure: "une chaîne de subduction" }, { cause: "La chaîne d’Oman", mesure: "une chaîne d’obduction" }, { cause: "L’Himalaya", mesure: "une chaîne de collision" }];
-const CAUCASE = [{ cause: "De −95 à −75 Ma", mesure: "la subduction de l’océan" }, { cause: "De −75 à −65 Ma", mesure: "le blocage, puis la collision" }, { cause: "De −13 à −6 Ma", mesure: "la suture et les déformations" }];
+const CAUCASE = [{ cause: "De −95 à −75 Ma", mesure: "la subduction de l’océan" }, { cause: "De −75 à −65 Ma", mesure: "le blocage, puis la collision" }, { cause: "De −13 à −6 Ma", mesure: "la suture et les déformations" }];
 
 export function monterPilote(root) {
 return monterLecon(root, ctx => {
@@ -48,11 +48,11 @@ const ENONCES = {
   r23iv: { t: "L’énoncé (2023 rattrapage, question IV)", d: `<p>« <b>IV.</b> Le document ci-contre représente un schéma d’une déformation tectonique accompagnant la formation des chaînes de montagnes. <b>Recopiez</b> sur votre feuille de rédaction les numéros des éléments indiqués par des flèches et <b>attribuez</b> à chaque élément le nom qui lui correspond. <b>(1pt)</b> »</p>`, n: "Le schéma de la scène est celui du sujet, redessiné." },
   r17a: { t: "L’énoncé (2017 rattrapage, exercice 4, question 1)", d: `<p>« […] la Nouvelle Calédonie est une ile située à la frontière entre la plaque australienne et la plaque pacifique, longue de 400Km et large de 40 à 50Km, comportant une chaine de montagne qui culmine à 1650m. le document 1 présente une coupe géologique schématique de la partie nord de la Nouvelle Calédonie. »</p><p>« 1. A partir de l’exploitation des données du document 1, <b>décrivez</b> la répartition des nappes ophiolitiques de l’Est vers l’Ouest, et <b>déduisez</b>, en <b>justifiant</b> votre réponse, la nature des contraintes tectoniques qui ont affectées cette région. (0,75 pts) »</p>`, n: "La scène redessine le document 1." },
   r17b: { t: "L’énoncé (2017 rattrapage, exercice 4, question 2)", d: `<p>« 2. <b>Comparez</b> la structure de la nappe ophiolitique de Poya et celle de la lithosphère océanique, puis déduisez le phénomène géologique qui a eu lieu dans cette région. »</p>`, n: "Le sujet a oublié les points de cette question. D’après le total de l’exercice, elle vaut 1 point." },
-  r17d: { t: "L’énoncé (2017 rattrapage, exercice 4, question 4)", d: `<p>« 4. <b>En vous basant</b> sur les données précédentes, <b>proposez</b> une succession des étapes essentielles de la formation de la chaine de montagne de la Nouvelle calédonie. (0,5 pt) »</p>`, n: "" },
-  n26a: { t: "L’énoncé (2026 normale, exercice 4, question 1)", d: `<p>« <b>1.</b> À partir du document 1, <b>dégagez</b> un indice montrant la convergence entre deux plaques lithosphériques, et un autre indice indiquant la fermeture d’un ancien océan. <b>(0.5 pt)</b> »</p>`, n: "Le document 1 est une carte et une coupe. La scène redessine la coupe." },
-  n26d: { t: "L’énoncé (2026 normale, exercice 4, question 4)", d: `<p>« <b>4.</b> À partir du document 4 et les données précédentes, <b>déterminez</b> les étapes de la formation de la chaine du Petit Caucase, en <b>précisant</b> les principaux phénomènes géologiques qui ont affecté la région. <b>(1 pt)</b> »</p>`, n: "La scène redessine le document 4, en plus simple." },
-  r23a: { t: "L’énoncé (2023 rattrapage, exercice 4, question 1)", d: `<p>« <b>Donnée 1 :</b> Le Chenaillet est une montagne de 2 634 m d’altitude, il fait partie des Alpes qui est une chaîne de collision. Au niveau de cette montagne affleurent des roches de la lithosphère océanique (basaltes en coussin, gabbros et péridotites) formant un complexe ophiolitique. »</p><p>« <b>1- En se basant</b> sur la donnée 1, <b>formuler</b> un problème scientifique lié à la mise en place de ce complexe rocheux. <b>(0.5 pt)</b> »</p>`, n: "" },
-  r23b: { t: "L’énoncé (2023 rattrapage, exercice 4, question 2)", d: `<p>« <b>2- En exploitant</b> les données du document 1, <b>dégager</b> les indices qui témoignent de la fermeture d’un ancien océan et d’une collision. <b>(1.25 pt)</b> »</p>`, n: "Le document 1 : une carte des Alpes et cette coupe. Chenaillet, Queyras et Viso sont trois sites d’ophiolites." },
+  r17d: { t: "L’énoncé (2017 rattrapage, exercice 4, question 4)", d: `<p>« 4. <b>En vous basant</b> sur les données précédentes, <b>proposez</b> une succession des étapes essentielles de la formation de la chaine de montagne de la Nouvelle calédonie. (0,5 pt) »</p>`, n: "" },
+  n26a: { t: "L’énoncé (2026 normale, exercice 4, question 1)", d: `<p>« <b>1.</b> À partir du document 1, <b>dégagez</b> un indice montrant la convergence entre deux plaques lithosphériques, et un autre indice indiquant la fermeture d’un ancien océan. <b>(0.5 pt)</b> »</p>`, n: "Le document 1 est une carte et une coupe. La scène redessine la coupe." },
+  n26d: { t: "L’énoncé (2026 normale, exercice 4, question 4)", d: `<p>« <b>4.</b> À partir du document 4 et les données précédentes, <b>déterminez</b> les étapes de la formation de la chaine du Petit Caucase, en <b>précisant</b> les principaux phénomènes géologiques qui ont affecté la région. <b>(1 pt)</b> »</p>`, n: "La scène redessine le document 4, en plus simple." },
+  r23a: { t: "L’énoncé (2023 rattrapage, exercice 4, question 1)", d: `<p>« <b>Donnée 1 :</b> Le Chenaillet est une montagne de 2 634 m d’altitude, il fait partie des Alpes qui est une chaîne de collision. Au niveau de cette montagne affleurent des roches de la lithosphère océanique (basaltes en coussin, gabbros et péridotites) formant un complexe ophiolitique. »</p><p>« <b>1- En se basant</b> sur la donnée 1, <b>formuler</b> un problème scientifique lié à la mise en place de ce complexe rocheux. <b>(0.5 pt)</b> »</p>`, n: "" },
+  r23b: { t: "L’énoncé (2023 rattrapage, exercice 4, question 2)", d: `<p>« <b>2- En exploitant</b> les données du document 1, <b>dégager</b> les indices qui témoignent de la fermeture d’un ancien océan et d’une collision. <b>(1.25 pt)</b> »</p>`, n: "Le document 1 : une carte des Alpes et cette coupe. Chenaillet, Queyras et Viso sont trois sites d’ophiolites." },
 };
 const enonce = (k, ouvert) => { const e = ENONCES[k]; return ty(`<details class="detail ge-enonce"${ouvert ? " open" : ""}><summary>${e.t}</summary>${e.d}${e.n ? `<p class="ge-note">${e.n}</p>` : ""}</details>`); };
 const cite = (...L) => `<blockquote class="ge-cite">${L.map((x) => `<p>${x}</p>`).join("")}</blockquote>`;
@@ -71,22 +71,22 @@ const CHAINES = {
     suite: `<p>Un item de 2019, en session normale :</p>${cite("« Un pli-faille résulte d’une faille suivie d’un pli. »")}<p>Réponse : <i>faux</i>. Le nom donne l’ordre : pli, puis faille.</p><p>Si le dessus avance loin, sur une faille peu inclinée, c’est un [[chevauchement|chevauchement]].</p>` },
   nappe: { phrase: 1, M: ["Des masses énormes de couches géologiques,", "déplacées sur plusieurs dizaines de kilomètres,", "le long d’un plan de chevauchement,", "à cause d’une compression."], X: [["entraînées par l’eau,", "Une nappe de charriage n’a rien d’une nappe d’eau. Ce qui se déplace, ce sont des couches."], ["à cause d’un étirement.", "Pour qu’un paquet passe sur l’autre, faut-il pousser ou tirer ?"]], ordre: [4, 1, 3, 0, 5, 2],
     I: ["Commence par ce que c’est.", "Qu’arrive-t-il à ces couches ?", "Sur quoi glissent-elles ?", "Il reste la cause."],
-    suite: `<p>C’est une [[nappe|nappe de charriage]]. Le corrigé de 2023, au rattrapage (0,5 pt) :</p>${cite("« Nappe de charriage : masses énormes de couches géologiques qui ont été déplacées (sur plusieurs dizaines de kilomètres) le long du plan de chevauchement suite à un mouvement tectonique compressif »")}` },
+    suite: `<p>C’est une [[nappe|nappe de charriage]]. Le corrigé de 2023, au rattrapage (0,5 pt) :</p>${cite("« Nappe de charriage : masses énormes de couches géologiques qui ont été déplacées (sur plusieurs dizaines de kilomètres) le long du plan de chevauchement suite à un mouvement tectonique compressif »")}` },
   rif: { phrase: 1, M: ["Je lis : des flyschs nés au nord reposent, au sud, sur des couches d’Afrique,", "donc ils ont été charriés vers le sud."], X: [["Je lis : des flyschs nés au sud reposent, au nord, sur des couches d’Afrique,", "Regarde où est la mer profonde, sur le premier dessin."], ["donc ils se sont déposés sur place.", "Une mer profonde, sur cette marge ? Compare les deux dessins."], ["donc ils ont été charriés vers le nord.", "Pars de la mer profonde, et suis-les jusqu’à aujourd’hui."]], ordre: [2, 4, 0, 3, 1], P: [{}, { r: 1 }],
     I: ["Commence par ce que montrent les deux dessins.", "D’où partent-ils, et où sont-ils ?"],
     suite: `<p>Le Rif est une chaîne de nappes. Plus exactement, le déplacement va vers le sud-ouest.</p><p class="ge-note">Deux dessins très simplifiés, hors échelle.</p>` },
   colonne: { M: ["des sédiments : une boue tombée au fond de l’eau", "du basalte en coussins : une lave refroidie dans l’eau", "des filons de dolérite : un magma figé dans des fentes", "du gabbro : un magma refroidi lentement, plus bas", "de la péridotite : la roche du manteau"], X: [["du granite : un magma refroidi dans un continent", "Relis la fin de la carte. Où descends-tu ?"]], ordre: [3, 5, 1, 4, 0, 2], P: [{ n: 1 }, { n: 2 }, { n: 3 }, { n: 4 }, { n: 5 }],
     I: ["Tu es au fond de l’eau. Qu’est-ce qui y tombe chaque jour ?", "Sous la boue : une roche qui a touché l’eau.", "Par où la lave est-elle montée ?", "Un magma qui n’est pas sorti refroidit plus bas.", "Il ne reste que le dessous de la croûte."],
-    suite: `<p>Une question de 2022, au rattrapage, montre cette pile et demande quatre noms (1 pt). Le corrigé, de haut en bas :</p>${cite("« 1. Basalte en coussinets (pillow lavas) »", "« 2. Filons de Dolérite »", "« 3. Gabbro »", "« 4. Péridotite »")}` },
+    suite: `<p>Une question de 2022, au rattrapage, montre cette pile et demande quatre noms (1 pt). Le corrigé, de haut en bas :</p>${cite("« 1. Basalte en coussinets (pillow lavas) »", "« 2. Filons de Dolérite »", "« 3. Gabbro »", "« 4. Péridotite »")}` },
   etapes: { M: ["les deux continents se rapprochent", "l’océan plonge sous un continent : la subduction", "l’océan se ferme", "les deux continents se heurtent : la collision", "la croûte se plisse, se casse et s’épaissit"], X: [["une dorsale s’ouvre entre les deux continents", "Une dorsale éloigne les plaques. Ici, elles se rapprochent."]], ordre: [3, 5, 1, 4, 0, 2], P: [{ n: 1 }, { n: 2 }, { n: 3 }, { n: 4 }, { n: 5 }],
     I: ["Au début, un océan sépare deux continents.", "Quelque chose doit céder la place. Quoi ?", "L’océan plonge encore et encore. Que devient-il ?", "Il n’y a plus d’océan entre eux.", "La poussée continue."],
     suite: `<p>La trace qui reste entre les deux continents s’appelle une [[suture|suture]].</p>` },
-  "bac17-deduire": { phrase: 1, M: ["Je lis : des failles inverses et des nappes de charriage,", "donc la région a subi une compression."], X: [["Je lis : une chaîne qui culmine à 1650 m,", "Une altitude ne dit pas dans quel sens on a poussé. Cherche des roches déformées."], ["donc la région a subi un étirement.", "Reprends le forage : une faille inverse raccourcit-elle, ou allonge-t-elle ?"], ["donc la région a subi une érosion.", "Elle a bien eu lieu, mais ce n’est pas une contrainte tectonique."]], ordre: [3, 2, 4, 0, 1],
+  "bac17-deduire": { phrase: 1, M: ["Je lis : des failles inverses et des nappes de charriage,", "donc la région a subi une compression."], X: [["Je lis : une chaîne qui culmine à 1650 m,", "Une altitude ne dit pas dans quel sens on a poussé. Cherche des roches déformées."], ["donc la région a subi un étirement.", "Reprends le forage : une faille inverse raccourcit-elle, ou allonge-t-elle ?"], ["donc la région a subi une érosion.", "Elle a bien eu lieu, mais ce n’est pas une contrainte tectonique."]], ordre: [3, 2, 4, 0, 1],
     I: ["Commence par la preuve, lue sur la coupe.", "Que disent ces déformations ?"],
-    suite: `Le corrigé (0,25 pt) :${cite("« La région est sous régime compressif → présence de plis et de failles inverses et les nappes de charriages »")}<p>Il cite aussi les plis : ajoute-les à ta liste.</p>` },
+    suite: `Le corrigé (0,25 pt) :${cite("« La région est sous régime compressif → présence de plis et de failles inverses et les nappes de charriages »")}<p>Il cite aussi les plis : ajoute-les à ta liste.</p>` },
   "bac26-indices": { bravo: "Tes deux indices sont complets.", ouvre: "Choisis le premier indice.", M: ["des failles inverses et des chevauchements", "donc deux plaques ont convergé", "des ophiolites, dans la suture", "donc un ancien océan s’est fermé"], X: [["le lac Sevan, entre deux reliefs", "C’est un lac d’aujourd’hui. Un océan disparu laisse des roches."], ["donc les deux plaques se sont écartées", "Une faille inverse vient-elle d’un étirement ?"]], ordre: [2, 5, 1, 4, 0, 3],
     I: ["La question commence par la convergence. Cherche des roches poussées.", "Et ce que cet indice montre ?", "Passe à l’océan. Quelles roches en viennent ?", "Écris ce que cet indice montre."],
-    suite: `Le corrigé, 0,25 pt par indice :${cite("« Présence de déformations tectoniques (failles inverses et chevauchements). »", "« Présence de suture ophiolitique ; »", "« Des sédiments océaniques. »")}<p>Pour l’océan, un seul des deux suffit.</p>` },
+    suite: `Le corrigé, 0,25 pt par indice :${cite("« Présence de déformations tectoniques (failles inverses et chevauchements). »", "« Présence de suture ophiolitique ; »", "« Des sédiments océaniques. »")}<p>Pour l’océan, un seul des deux suffit.</p>` },
 };
 
 /* ---------- l'état des contrôles ---------- */
@@ -119,7 +119,7 @@ const SVT17 = "SVT, 2017 rattrapage", SVT26 = "SVT, 2026 normale", PC23 = "Scien
 const STEPS = [
 /* ===== 0. l'énigme ===== */
 { cle: "enigme", beat: 0, scene: "coupe", set: LIEU("chenaillet", "Le Chenaillet, dans les Alpes : un schéma", ""),
-  text: ["Au sommet de cette montagne, tu marches sur du basalte en coussins.", "Une lave ne prend cette forme ronde que si elle coule sous l’eau.", { t: "Comment est-elle arrivée à 2 634 m ?", fort: true }],
+  text: ["Au sommet de cette montagne, tu marches sur du basalte en coussins.", "Une lave ne prend cette forme ronde que si elle coule sous l’eau.", { t: "Comment est-elle arrivée à 2 634 m ?", fort: true }],
   pari: { tranche: "obduction", apres: { html: "<p>Garde ton idée. On y revient quand tu sauras lire une montagne.</p>" }, ...BET([
     ["La mer montait autrefois jusque-là", "Ce serait simple. Il faudra trouver où est passée toute cette eau."],
     ["Un morceau de fond d’océan a voyagé", "L’idée est hardie. Il faudra trouver ce qui peut porter une roche si haut.", 1],
@@ -147,7 +147,7 @@ const STEPS = [
     ["Elles se plissent toutes ensemble", "Oui : Hall retrouvait la forme des falaises plissées de sa côte.", 1],
     ["Elles s’amincissent au milieu", "C’est ce qui arrive quand on tire. Ici, on pousse."]]) } },
 { cle: "raccourci", beat: 2, scene: "coupe", set: LIEU("bande", "Une bande de roche que l’on pousse", "la quantité de roche ne change pas"), ctl: "regler", need: () => S.geRg.q, needLabel: "Pousse, puis réponds", sujet: "raccourcir et épaissir",
-  text: ["Une bande de roche : 100 km de long, 10 km d’épaisseur.", { t: "Pousse-la avec le curseur, jusqu’à 70 km de long.", fort: true }] },
+  text: ["Une bande de roche : 100 km de long, 10 km d’épaisseur.", { t: "Pousse-la avec le curseur, jusqu’à 70 km de long.", fort: true }] },
 { cle: "anticlinal", beat: 2, scene: "coupe", set: LIEU("pli", "Deux plis, sous un sol plat", "coupe hors échelle"), sujet: "reconnaître un anticlinal",
   text: ["L’érosion a tout aplani. Il ne reste que l’âge des couches.", { t: "À quoi reconnais-tu l’anticlinal ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 900 }], ...VF([
@@ -155,7 +155,7 @@ const STEPS = [
     ["Au cœur, la couche la plus récente", false, "Regarde les numéros sous chaque nom.", "Lis le numéro au centre de chaque pli."],
     ["Au-dessus, une bosse dans le paysage", false, "Le sol est plat ici, au-dessus des deux plis.", "Oublie le relief, regarde les âges."]]) } },
 { cle: "pli-mots", beat: 2, scene: "coupe", tag: "SVT, 2023 rattrapage", set: LIEU("mots", "", ""), ctl: "mots", need: relieFait("pli-mots", 4), needLabel: "Nomme les quatre repères", sujet: "les mots du pli", html: () => enonce("r23iv"),
-  text: ["Un schéma du bac, et quatre repères. (1 pt)", { t: "Donne son nom à chacun.", fort: true }] },
+  text: ["Un schéma du bac, et quatre repères. (1 pt)", { t: "Donne son nom à chacun.", fort: true }] },
 { cle: "plis-types", beat: 2, scene: "coupe", set: LIEU("types", "Trois plis", "en rouge, le plan axial"), ctl: "types", need: relieFait("plis-types", 3), needLabel: "Classe les trois plis", sujet: "classer les plis",
   text: ["On classe un pli d’après la position de son [[plan-axial|plan axial]].", { t: "Quel nom donnes-tu à chaque pli ?", fort: true }] },
 { cle: "failles", beat: 2, scene: "coupe", set: LIEU("failles", "Trois blocs cassés", ""), ctl: "failles", need: relieFait("failles", 3), needLabel: "Lis les trois failles", sujet: "classer les failles",
@@ -188,7 +188,7 @@ const STEPS = [
     ["Il est monté du dessous, par une faille", false, "Sous lui, il n’y a que des roches jeunes, et aucune faille qui monte.", "Regarde ce qu’il y a juste sous l’îlot."]]) } },
 { cle: "carte-signe", beat: 3, scene: "coupe", set: LIEU("carte", "", ""), sujet: "lire un chevauchement sur une carte",
   text: ["Sur la carte, une ligne à triangles marque un chevauchement.", "Compare la carte et la coupe.", { t: "De quel côté sont les triangles ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 800 }], apres: { html: `<p>Le paquet du dessus est [[allochtone|allochtone]] : il vient d’ailleurs. Celui du dessous est [[autochtone|autochtone]] : il est resté là. Les triangles ne disent pas dans quel sens on a poussé.</p><p>Une question de 2025, en session normale, montre une coupe comme celle-ci. (1 pt)</p>${cite("« Sur votre feuille de rédaction, donnez le nom de cette structure et les noms des éléments numérotés 1, 2 et 3. »")}<p>1 est un îlot, 2 est un trou, 3 est le contact. Écris les quatre noms.</p>${volet("Compare avec le corrigé", cite("« Nom de la structure : Nappe de charriage ; 1- klippe ; 2- fenêtre ; 3- faille inverse (chevauchement). »"))}` }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 800 }], apres: { html: `<p>Le paquet du dessus est [[allochtone|allochtone]] : il vient d’ailleurs. Celui du dessous est [[autochtone|autochtone]] : il est resté là. Les triangles ne disent pas dans quel sens on a poussé.</p><p>Une question de 2025, en session normale, montre une coupe comme celle-ci. (1 pt)</p>${cite("« Sur votre feuille de rédaction, donnez le nom de cette structure et les noms des éléments numérotés 1, 2 et 3. »")}<p>1 est un îlot, 2 est un trou, 3 est le contact. Écris les quatre noms.</p>${volet("Compare avec le corrigé", cite("« Nom de la structure : Nappe de charriage ; 1- klippe ; 2- fenêtre ; 3- faille inverse (chevauchement). »"))}` }, ...VF([
     ["Du côté du paquet du dessus", true, "Oui : autour de l’îlot, ils sont dedans ; autour du trou, ils sont dehors."],
     ["Du côté du paquet du dessous", false, "Regarde l’îlot : ses triangles sont-ils dedans ou dehors ?", "Sur la coupe, quel paquet forme l’îlot ?"],
     ["Du côté du relief le plus haut", false, "Un triangle parle de la position des roches, pas de l’altitude.", "Pose le doigt sur l’îlot : quelle roche y a-t-il sous les triangles ?"]]) } },
@@ -211,7 +211,7 @@ const STEPS = [
     ["La pile B", true, "Oui : la pile entière, jusqu’au manteau. C’est une [[ophiolite|ophiolite]]."],
     ["La pile C", false, "Des cendres et de l’andésite, l’une sur l’autre : c’est la pile d’un volcan de continent.", "Compare la pile entière, pas une seule roche."]]) } },
 { cle: "sav-croute", beat: 4, scene: "coupe", tag: "SVT, 2019 normale", set: LIEU("croutes", "Deux croûtes à comparer", ""), sujet: "comparer deux croûtes",
-  text: ["Un item du bac, mot pour mot. (0,5 pt)", "« En comparaison avec la croûte continentale, la croûte océanique est : »", { t: "Choisis la bonne suite.", fort: true }],
+  text: ["Un item du bac, mot pour mot. (0,5 pt)", "« En comparaison avec la croûte continentale, la croûte océanique est : »", { t: "Choisis la bonne suite.", fort: true }],
   verifie: { reveal: [{ p: { r: 1 }, d: 1000 }], apres: { html: `<p>Une question de 2025, en session normale, demande « deux différences » entre les deux <i>lithosphères</i>. Le corrigé accepte :</p>${cite("« l’épaisseur, la densité, la composition, l’âge et la localisation. »")}` }, ...VF([
     ["a. plus épaisse et plus dense;", false, "Plus dense, oui. Pour l’épaisseur, pense à la pile que tu viens de percer : quelques kilomètres.", "Une moitié est juste. Laquelle ?"],
     ["b. plus épaisse et moins dense ;", false, "Si elle était moins dense, plongerait-elle ?", "Souviens-toi : c’est la plaque de l’océan qui plonge."],
@@ -224,7 +224,7 @@ const STEPS = [
     ["Elle résiste, et la chaîne s’épaissit", "Oui : elle se plisse et se casse. C’est une [[collision|collision]].", 1],
     ["Elle s’arrête, et plus rien ne bouge", "Les plaques avancent encore. Il faut que quelque chose cède."]]) } },
 { cle: "obduction", beat: 4, scene: "coupe", tag: "SVT, 2016 normale", set: LIEU("deux", "Deux coupes", "hors échelle"), sujet: "l’obduction", 
-  text: ["Une ophiolite est arrivée <i>sur</i> un continent. Le bac appelle cela l’obduction.", "« La formation des chaînes d’obduction est le résultat: » (0,5 pt)", { t: "Choisis la bonne suite, en regardant les deux coupes.", fort: true }],
+  text: ["Une ophiolite est arrivée <i>sur</i> un continent. Le bac appelle cela l’obduction.", "« La formation des chaînes d’obduction est le résultat: » (0,5 pt)", { t: "Choisis la bonne suite, en regardant les deux coupes.", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 800 }], apres: { html: `<p><b>Retour à l’énigme.</b> Le basalte du Chenaillet vient du fond d’un océan. L’océan s’est fermé, et un morceau de son plancher a été porté sur un continent.</p><p>Par quel chemin exact ? Les coussins seuls ne le disent pas. Un sujet du bac pose cette question, et tu vas le retrouver.</p>` }, ...VF([
     ["a- Du déplacement d’une lithosphère continentale au dessus d’une lithosphère océanique ;", false, "C’est la coupe A : l’océan est dessous.", "Dans une obduction, laquelle des deux est au-dessus ?"],
     ["b- Du déplacement d’une lithosphère océanique au dessus d’une lithosphère continentale ;", true, "Oui, la coupe B : l’océan passe dessus. C’est l’[[obduction|obduction]]."],
@@ -240,7 +240,7 @@ const STEPS = [
 /* ===== 5. au bac ===== */
 { cle: "bac17-decrire", beat: 5, scene: "coupe", tag: SVT17, set: LIEU("poya", "La Nouvelle-Calédonie, partie nord", "document 1 du sujet"), sujet: "lire une coupe du bac", html: () => enonce("r17a"),
   text: ["Commence par la légende. Puis repère l’Est et l’Ouest : l’Ouest est à gauche.", "La question demande de décrire les nappes, « de l’Est vers l’Ouest ».", { t: "Au milieu, que sont devenues les ophiolites ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `Le corrigé de la description (0,5 pt) :${cite("« à l’est les nappes ophiolitiques sont charriées sur la croûte continentale ; »", "« au niveau des unités Puebo et Koumac-Diahot : absence de nappes ophiolitiques suit au phénomène de l’érosion. »", "« à l’ouest, au niveau de l’unité de Poya, les nappes ophiolitiques sont charriées sur la croûte continentale »")}` }, ...VF([
+  pari: { label: "Réponds", apres: { html: `Le corrigé de la description (0,5 pt) :${cite("« à l’est les nappes ophiolitiques sont charriées sur la croûte continentale ; »", "« au niveau des unités Puebo et Koumac-Diahot : absence de nappes ophiolitiques suit au phénomène de l’érosion. »", "« à l’ouest, au niveau de l’unité de Poya, les nappes ophiolitiques sont charriées sur la croûte continentale »")}` }, ...VF([
     ["Elles y étaient, l’érosion les a enlevées", true, "Oui : c’est ce que disent les tirets, et la légende."],
     ["Elles n’ont jamais recouvert cette zone", false, "Que représente alors la ligne en tirets ?", "Relis la légende des tirets."],
     ["Elles sont enfouies sous Koumac et Puebo", false, "La ligne en tirets passe au-dessus de ces unités, pas dessous.", "Suis la ligne en tirets avec ton doigt."]]) } },
@@ -248,23 +248,23 @@ const STEPS = [
   text: ["La fin de la même question : « déduisez, en justifiant votre réponse, la nature des contraintes tectoniques ».", { t: "Donne la preuve, puis la déduction.", fort: true }] },
 { cle: "bac17-comparer", beat: 5, scene: "colonne", tag: SVT17, set: { jeu: "deux", n: 0, r: 0, ti: "Deux colonnes à comparer", su: "document 2 du sujet" }, sujet: "comparer deux colonnes", html: () => enonce("r17b"),
   text: ["« Comparez la structure de la nappe ophiolitique de Poya et celle de la lithosphère océanique […] »", { t: "Quelle phrase compare ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `Le corrigé (0,25 puis 0,5 pt) :${cite("« La nappe ophiolitique présente la même lithologie que lithosphère océanique »", "« La nappe ophiolitique de Poya, est une partie de lithosphère océanique, charriée sur la croute continentale. Donc le phénomène géologique qui a lieu dans la région étudiée est l’obduction »")}<p>La lithologie, c’est la nature des roches. Le corrigé compte 0,75 pt ici, et le reste à la question 3.</p>` }, ...VF([
+  pari: { label: "Réponds", apres: { html: `Le corrigé (0,25 puis 0,5 pt) :${cite("« La nappe ophiolitique présente la même lithologie que lithosphère océanique »", "« La nappe ophiolitique de Poya, est une partie de lithosphère océanique, charriée sur la croute continentale. Donc le phénomène géologique qui a lieu dans la région étudiée est l’obduction »")}<p>La lithologie, c’est la nature des roches. Le corrigé compte 0,75 pt ici, et le reste à la question 3.</p>` }, ...VF([
     ["Les mêmes roches, dans le même ordre des deux côtés", true, "Oui : les deux colonnes sont dans ta phrase."],
     ["À Poya : sédiments, basalte, dolérite, gabbro, péridotite", false, "C’est une description d’une seule colonne.", "Une comparaison parle des deux colonnes. Laquelle manque ?"],
     ["La nappe de Poya se trouve à l’ouest de la coupe", false, "C’est vrai, mais cela dit où elle est, pas de quoi elle est faite.", "La question porte sur la structure. Que contiennent les colonnes ?"]]) } },
 { cle: "bac17-etapes", beat: 5, scene: "coupe", tag: SVT17, set: LIEU("poya", "La Nouvelle-Calédonie, partie nord", "document 1 du sujet"), sujet: "proposer des étapes", html: () => enonce("r17d"),
-  text: ["La question 3 établit qu’une roche de Puebo a subi une subduction.", "La question 4 demande les étapes de la formation de la chaîne. (0,5 pt)", { t: "Quelle suite écris-tu ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `Le corrigé (0,5 pt) :${cite("« Rapprochement des plaques australienne et pacifique →Subduction →blocage de la subduction →obduction→formation de la chaine de montagne de la nouvelle calédonie »")}<p>C’est le modèle du sujet. Les géologues en discutent encore le détail.</p>` }, ...VF([
+  text: ["La question 3 établit qu’une roche de Puebo a subi une subduction.", "La question 4 demande les étapes de la formation de la chaîne. (0,5 pt)", { t: "Quelle suite écris-tu ?", fort: true }],
+  pari: { label: "Réponds", apres: { html: `Le corrigé (0,5 pt) :${cite("« Rapprochement des plaques australienne et pacifique →Subduction →blocage de la subduction →obduction→formation de la chaine de montagne de la nouvelle calédonie »")}<p>C’est le modèle du sujet. Les géologues en discutent encore le détail.</p>` }, ...VF([
     ["rapprochement → obduction → blocage → subduction", false, "Ici, la nappe est posée avant que l’océan plonge. Qu’est-ce qui l’a poussée là ?", "Laquelle vient en premier : la plaque plonge, ou elle se bloque ?"],
     ["rapprochement → subduction → blocage → obduction", true, "Oui : l’océan plonge, cela se bloque, et un morceau d’océan passe dessus."],
     ["éloignement → subduction → blocage → obduction", false, "Tu viens de montrer une compression.", "Les deux plaques s’éloignent-elles ?"]]) } },
 { cle: "bac26-indices", beat: 5, scene: "coupe", tag: SVT26, set: LIEU("vedi", "Le Petit Caucase, de A à B", "document 1 du sujet"), ctl: "chaine", need: chaineFaite("bac26-indices"), needLabel: "Donne les deux indices", sujet: "dégager deux indices", html: () => enonce("n26a"),
-  text: ["Une autre chaîne. On te demande un indice de convergence, puis un indice d’océan fermé. (0,5 pt)", { t: "Écris chaque indice, puis ce qu’il montre.", fort: true }] },
+  text: ["Une autre chaîne. On te demande un indice de convergence, puis un indice d’océan fermé. (0,5 pt)", { t: "Écris chaque indice, puis ce qu’il montre.", fort: true }] },
 { cle: "bac26-etapes", beat: 5, scene: "coupe", tag: SVT26, set: LIEU("caucase", "Trois états, trois dates", "document 4 du sujet ; Ma : million d’années"), ctl: "caucase", need: relieFait("bac26-etapes", 3), needLabel: "Nomme les trois étapes", sujet: "nommer des étapes", html: () => enonce("n26d"),
-  text: ["La figure montre trois états de la région. (1 pt)", { t: "Nomme ce qui se passe à chacun.", fort: true }] },
+  text: ["La figure montre trois états de la région. (1 pt)", { t: "Nomme ce qui se passe à chacun.", fort: true }] },
 { cle: "bac-probleme", beat: 5, scene: "coupe", tag: PC23, set: LIEU("chenaillet", "Le Chenaillet, dans les Alpes : un schéma", ""), sujet: "formuler un problème", html: () => enonce("r23a", true),
-  text: ["Te revoilà au Chenaillet. (0,5 pt)", { t: "Quelle question est le problème scientifique ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `Le corrigé (0,5 pt) :${cite("« On observe que la montagne du Chenaillet est constituée de roches de péridotites, gabbros et de basaltes, On sait que ces roches sont constitutives de la lithosphère océanique (ophiolite). Donc, comment expliquer la présence de ces roches typiques de la lithosphère océanique sur la croûte continentale ? »")}<p>Trois temps : <i>on observe</i>, <i>on sait</i>, <i>comment expliquer</i>.</p>` }, ...VF([
+  text: ["Te revoilà au Chenaillet. (0,5 pt)", { t: "Quelle question est le problème scientifique ?", fort: true }],
+  pari: { label: "Réponds", apres: { html: `Le corrigé (0,5 pt) :${cite("« On observe que la montagne du Chenaillet est constituée de roches de péridotites, gabbros et de basaltes, On sait que ces roches sont constitutives de la lithosphère océanique (ophiolite). Donc, comment expliquer la présence de ces roches typiques de la lithosphère océanique sur la croûte continentale ? »")}<p>Trois temps : <i>on observe</i>, <i>on sait</i>, <i>comment expliquer</i>.</p>` }, ...VF([
     ["Quelles roches de la lithosphère océanique trouve-t-on au Chenaillet ?", false, "La donnée 1 y répond déjà. Un problème cherche ce qu’on ne sait pas.", "Cherche la réponse dans la donnée 1. Pour quelle question n’y est-elle pas ?"],
     ["Comment expliquer la présence de ces roches d’océan sur un continent ?", true, "Oui : elle part de la surprise, et elle ne donne pas de réponse."],
     ["Une obduction a-t-elle porté ces roches d’océan sur le continent ?", false, "Elle propose déjà une réponse : c’est une hypothèse.", "Laquelle ne contient aucune réponse ?"]]) } },
@@ -283,7 +283,7 @@ const STEPS = [
 { cle: "feuille", beat: 6, scene: "coupe", cadreToile: [0, 0, 1000, 720], set: LIEU("vignettes", "À toi de dessiner", ""), ctl: "feuille", need: () => !!S.geF.feuille, needLabel: "Dessine d’abord", sujet: "schématiser une collision",
   text: ["Le programme te demande un schéma de synthèse.", { t: "Dessine une collision en trois vignettes : avant, pendant, après.", fort: true }] },
 { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],
-  text: ["Une lave sous-marine à 2 634 m : c’est la trace d’un océan fermé.", { t: "Tu sais maintenant lire une coupe, et dire ce que chaque indice montre.", fort: true }], html: () => finHTML() },
+  text: ["Une lave sous-marine à 2 634 m : c’est la trace d’un océan fermé.", { t: "Tu sais maintenant lire une coupe, et dire ce que chaque indice montre.", fort: true }], html: () => finHTML() },
 ];
 
 /* ---------- les mots ---------- */
@@ -391,20 +391,20 @@ function monterRelier(st, { P, ordre, question, faux, bien, suite, apres }) {
 const relier = (o) => ({ html: () => RELIER_HTML, init: (st) => monterRelier(st, o) });
 const CTL = {
   chaine: { html: () => CHAINE_HTML, init: monterChaine },
-  // pousser la bande jusqu'à 70 km, puis prévoir la suite
+  // pousser la bande jusqu'à 70 km, puis prévoir la suite
   regler: { html: () => ty(`<p class="ctl-note" id="gedit" aria-live="polite"></p><div class="ctl ge-regle"><button type="button" class="ge-pas" id="gemoins" aria-label="Pousser moins">−</button><label class="ge-cur"><span>Pousser</span><input type="range" id="gerj" min="0" max="30" step="1" value="0"></label><button type="button" class="ctl-btn ge-pas" id="geplus" aria-label="Pousser plus">+</button></div><div class="ctl ge-pile" id="gechx" role="group" aria-label="Ta réponse"></div><div class="ge-suite" id="gefin"></div>`),
     init(st) {
       const sc = scenes.coupe, r = $("#gerj"), G = S.geRg, BUT = 30;
-      const OPT = [["Elle reste la même", "À 70 km, était-elle encore de 10 km ? Où va la roche ?"], ["Elle double", ""], ["Elle diminue de moitié", "La roche ne disparaît pas. Tu l’as vue monter en poussant."]];
+      const OPT = [["Elle reste la même", "À 70 km, était-elle encore de 10 km ? Où va la roche ?"], ["Elle double", ""], ["Elle diminue de moitié", "La roche ne disparaît pas. Tu l’as vue monter en poussant."]];
       const dire = (v) => r.setAttribute("aria-valuetext", `${100 - v} km de long, ${fr(epaisseur(v / 100), 1)} km d’épaisseur`);
       const poser = (v) => { if (G.q) return; const x = clamp(Math.round(v), 0, 30); ctx.stop(); garder(st, { s: x / 100 }); Object.assign(sc.p, st.base); sc.render(); r.value = String(x); dire(x); if (x >= BUT && !G.fini) { G.fini = true; voir(); suivantLibre("[data-q]"); } };
       const voir = () => {
         r.disabled = G.fini; $("#gemoins").disabled = G.fini; $("#geplus").disabled = G.fini;
-        $("#gedit").innerHTML = ty(G.fini && !G.q ? `${G.dit ? `${G.dit}<br>` : ""}<b>On la pousse encore, de 100 à 50 km en tout. Que devient l’épaisseur de départ ?</b>` : G.dit);
+        $("#gedit").innerHTML = ty(G.fini && !G.q ? `${G.dit ? `${G.dit}<br>` : ""}<b>On la pousse encore, de 100 à 50 km en tout. Que devient l’épaisseur de départ ?</b>` : G.dit);
         $("#gechx").innerHTML = G.fini && !G.q ? OPT.map(([t], i) => `<button type="button" class="ctl-btn ge-choix" data-q="${i}"${G.ko.has(i) ? " disabled" : ""}>${t}</button>`).join("") : "";
         $("#gefin").innerHTML = G.q ? ty(`<p>Raccourcir, c’est épaissir. Une chaîne de montagnes est une région raccourcie.</p><p class="ge-note">Modèle simplifié : on pousse à l’horizontale, et la roche ne sort pas de la figure.</p>`) : "";
         root.querySelectorAll("[data-q]").forEach((q) => q.addEventListener("click", () => { const i = +q.dataset.q;
-          if (i === 1) { G.q = true; G.dit = "Oui : deux fois plus courte, deux fois plus épaisse. 20 km."; garder(st, { s: 0.5 }); ctx.stop(); ctx.tween(sc, { s: 0.5 }, 1400); voir(); ctx.majNav(); versSuivant(); }
+          if (i === 1) { G.q = true; G.dit = "Oui : deux fois plus courte, deux fois plus épaisse. 20 km."; garder(st, { s: 0.5 }); ctx.stop(); ctx.tween(sc, { s: 0.5 }, 1400); voir(); ctx.majNav(); versSuivant(); }
           else { G.ko.add(i); G.dit = OPT[i][1]; voir(); suivantLibre("[data-q]"); } }));
       };
       r.addEventListener("input", () => poser(+r.value));
@@ -412,7 +412,7 @@ const CTL = {
       const v0 = Math.min(30, Math.round(st.base.s * 100)); r.value = String(v0); dire(v0); voir();
     } },
   mots: relier({ P: MOTS_PLI, ordre: [2, 0, 3, 1], question: (p) => `<b>Repère ${p.cause}</b> : quel est son nom ?`, faux: "Ce mot désigne un autre repère. Suis la flèche jusqu’au bout.", bien: "<b>Les quatre noms sont posés.</b>",
-    suite: `Le corrigé (0,25 pt par nom) :${cite("« 1 : Pli anticlinal ; 2 : Charnière (on peut accepter axe du pli) ; 3: Plan axial ; 4 : flanc »")}<p>« Pli » seul ne suffit pas pour le 1 : il faut dire lequel.</p>` }),
+    suite: `Le corrigé (0,25 pt par nom) :${cite("« 1 : Pli anticlinal ; 2 : Charnière (on peut accepter axe du pli) ; 3: Plan axial ; 4 : flanc »")}<p>« Pli » seul ne suffit pas pour le 1 : il faut dire lequel.</p>` }),
   types: relier({ P: PLIS, ordre: [1, 2, 0], question: (p) => `<b>${p.cause}</b> : quel nom ?`, faux: "Ce nom va à un autre pli. Compare les plans axiaux.", bien: "<b>Droit, déversé, couché.</b>",
     suite: `<p>Plus le plan axial se couche, plus la poussée a emporté le pli d’un côté.</p>` }),
   failles: relier({ P: FAILLES, ordre: [2, 0, 1], question: (p) => `<b>${p.cause}</b> : qu’ont fait les deux blocs ?`, faux: "Suis la même couche de part et d’autre de la cassure, et les demi-flèches.", bien: "<b>Trois mouvements, trois failles.</b>",
@@ -422,7 +422,7 @@ const CTL = {
   indices: relier({ P: INDICES, ordre: [2, 0, 1], question: (p) => `<b>${p.cause[0].toUpperCase()}${p.cause.slice(1)}</b> : cela montre…`, faux: "Ce sens existe, mais il demande un autre indice.", bien: "<b>Trois indices, trois sens.</b>",
     suite: `<p>Une croûte épaisse ne suffit pas à elle seule : on en trouve aussi au-dessus d’une subduction. Cherche les deux continents.</p>` }),
   caucase: relier({ P: CAUCASE, ordre: [1, 2, 0], question: (p) => `<b>${p.cause}</b> : que se passe-t-il ?`, faux: "Ce phénomène a lieu à une autre date. Où est l’océan, sur ce dessin ?", bien: "<b>Trois étapes nommées.</b>",
-    suite: `Le corrigé (0,75 pt, puis 0,25 pt pour les deux phénomènes nommés) :${cite("« Etape 1 : Subduction de la lithosphère océanique du Néotéthys sous le bloc Eurasiatique due aux forces de convergence ; »", "« Etape 2 : Blocage de la subduction et fermeture de l’ancien océan suivi d’une collision entre les blocs continentaux ; »", "« Etape 3 : Formation de suture ophiolitique, déformations tectoniques et formation de la chaine de Petit Caucase. »")}` }),
+    suite: `Le corrigé (0,75 pt, puis 0,25 pt pour les deux phénomènes nommés) :${cite("« Etape 1 : Subduction de la lithosphère océanique du Néotéthys sous le bloc Eurasiatique due aux forces de convergence ; »", "« Etape 2 : Blocage de la subduction et fermeture de l’ancien océan suivi d’une collision entre les blocs continentaux ; »", "« Etape 3 : Formation de suture ophiolitique, déformations tectoniques et formation de la chaine de Petit Caucase. »")}` }),
   // le schéma se dessine sur une feuille, puis se compare
   feuille: { html: () => `<div class="ctl" id="geecrit"><button type="button" class="ctl-btn">J’ai dessiné mes trois vignettes</button></div><div class="ge-suite" id="gefin"></div>`,
     init(st) {

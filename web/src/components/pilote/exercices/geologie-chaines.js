@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * Les exercices de la leçon « Une lave sous-marine à 2 634 m » (lire une chaîne de montagnes, SVT et Sciences Physiques).
+ * Les exercices de la leçon « Une lave sous-marine à 2 634 m » (lire une chaîne de montagnes, SVT et Sciences Physiques).
  * Format : voir modele.js. Capacités : svt-svt 6.1 et 6.2, svt-pc 4.1 et 4.2 (docs/referentiel/).
  *
  * Les coupes, les cartes et les nombres sont tirés et inventés, et l'énoncé le dit ; tout verdict est CALCULÉ à partir du tirage.
@@ -56,7 +56,7 @@ function svgAxe(a, ou) {
 function svgFaille(d, monte, p1, p2) {
   const m = (x) => (d > 0 ? x : 340 - x), F = (y) => 130 + (y - 30) * 0.5, k = monte > 0 ? -26 : 26, B = 170;
   const bloc = (dessus) => { const y0 = 62 + (dessus ? k : 0); return [[y0, y0 + 30, 0.05], [y0 + 30, y0 + 50, 0.38], [y0 + 50, y0 + 74, 0.12], [y0 + 74, B, 0.22]].map(([a, b, o]) => { const c = dessus ? 330 : 10; return ch(`M${m(c)} ${a} L${r1(m(F(a)))} ${a} L${r1(m(F(b)))} ${b} L${m(c)} ${b} Z`, o); }).join(""); };
-  return svg(196, "Une faille inclinée coupe des couches ; la couche sombre est décalée", `${bloc(false)}${bloc(true)}<path d="M${r1(m(F(24)))} 24 L${r1(m(F(B + 8)))} ${B + 8}" stroke="${C.a}" stroke-width="3"/>${txt(m(60), 107, `toit à ${p1} m`, { w: 700 })}${txt(m(276), 107 + k, `toit à ${p2} m`, { w: 700 })}${txt(m(60), 190, "bloc 1")}${txt(m(280), 190, "bloc 2")}`);
+  return svg(196, "Une faille inclinée coupe des couches ; la couche sombre est décalée", `${bloc(false)}${bloc(true)}<path d="M${r1(m(F(24)))} 24 L${r1(m(F(B + 8)))} ${B + 8}" stroke="${C.a}" stroke-width="3"/>${txt(m(60), 107, `toit à ${p1} m`, { w: 700 })}${txt(m(276), 107 + k, `toit à ${p2} m`, { w: 700 })}${txt(m(60), 190, "bloc 1")}${txt(m(280), 190, "bloc 2")}`);
 }
 /** une carte : à l'est le paquet du dessus, ses klippes à l'ouest, une fenêtre parfois ; les zones portent une lettre */
 function svgCarte(miroir, kl, fen, lettres, pts, noms) {
@@ -102,11 +102,11 @@ const ex2 = {
       enonce: `${INVENTE} Deux forages donnent la profondeur du toit de la couche sombre, de part et d’autre d’une faille inclinée. Le bloc 2 repose sur la faille : c’est le bloc du dessus. Avant la faille, le toit était à la même profondeur partout. Le bloc 1 n’a pas bougé.`,
       figure: svgFaille(d, inv ? 1 : -1, p1, p2),
       questions: [
-        qcm(h, "Quelle est cette faille ?", K.map(([n, t, m]) => { const ok = !!t === inv && !!m === inv; return [`${n} : le bloc 2 est ${m ? "monté" : "descendu"}`, ok, ok ? "Oui : c’est le mouvement du bloc du dessus qui décide." : !!m !== inv ? `Le toit est à ${p2} m dans le bloc 2, contre ${p1} m dans le bloc 1. Le plus petit nombre est le plus haut.` : "Le mouvement est bien lu. C’est le nom qui ne va pas avec lui.", X.bloc]; }), "Dans quel bloc la couche est-elle le moins profonde ?"),
+        qcm(h, "Quelle est cette faille ?", K.map(([n, t, m]) => { const ok = !!t === inv && !!m === inv; return [`${n} : le bloc 2 est ${m ? "monté" : "descendu"}`, ok, ok ? "Oui : c’est le mouvement du bloc du dessus qui décide." : !!m !== inv ? `Le toit est à ${p2} m dans le bloc 2, contre ${p1} m dans le bloc 1. Le plus petit nombre est le plus haut.` : "Le mouvement est bien lu. C’est le nom qui ne va pas avec lui.", X.bloc]; }), "Dans quel bloc la couche est-elle le moins profonde ?"),
         qcm(h, "Qu’a subi la région ?", M.map(([n, t, c]) => { const ok = !!t === inv && !!c === inv; return [`Elle a été ${n} : elle est plus ${c ? "courte" : "longue"}`, ok, ok ? `Oui : ${inv ? "le bloc 2 a grimpé sur le bloc 1" : "les deux blocs se sont écartés"}.` : !!t !== inv ? `${inv ? "Un bloc qui grimpe sur l’autre" : "Un bloc qui glisse vers le bas"} : a-t-on poussé, ou tiré ?` : "La contrainte est la bonne. Pousser raccourcit, étirer allonge.", X.etire]; }), "Les deux blocs se sont-ils rapprochés, ou écartés ?"),
         { type: "nombre", q: "De combien de mètres la couche est-elle décalée, à la verticale ?", reponse: dec, tol: { abs: 1 }, unite: "m", indice: "Compare les deux profondeurs.", pieges: [{ v: p1 + p2, fb: "Tu as ajouté. Un décalage est une différence.", erreur: X.calcul }, { v: p2, fb: "C’est la profondeur dans le bloc 2. Compare-la à celle du bloc 1.", erreur: X.calcul }, { v: p1, fb: "C’est la profondeur dans le bloc 1. Compare-la à celle du bloc 2.", erreur: X.calcul }].filter((q) => Math.abs(q.v - dec) > 5) },
       ],
-      correction: [{ t: `Le toit est à ${p1} m dans le bloc 1 et à ${p2} m dans le bloc 2 : le bloc 2 est ${inv ? "monté" : "descendu"}.` }, { t: `Le bloc du dessus est ${inv ? "monté" : "descendu"}, donc c’est une faille ${inv ? "inverse" : "normale"}.` }, { t: `La région a été ${inv ? "comprimée, donc raccourcie" : "étirée, donc allongée"}.` }, { t: `Le décalage vertical : ${Math.max(p1, p2)} − ${Math.min(p1, p2)} = ${dec} m.` }],
+      correction: [{ t: `Le toit est à ${p1} m dans le bloc 1 et à ${p2} m dans le bloc 2 : le bloc 2 est ${inv ? "monté" : "descendu"}.` }, { t: `Le bloc du dessus est ${inv ? "monté" : "descendu"}, donc c’est une faille ${inv ? "inverse" : "normale"}.` }, { t: `La région a été ${inv ? "comprimée, donc raccourcie" : "étirée, donc allongée"}.` }, { t: `Le décalage vertical : ${Math.max(p1, p2)} − ${Math.min(p1, p2)} = ${dec} m.` }],
     };
   },
 };
@@ -117,16 +117,16 @@ const ex3 = {
   gen(h) {
     const miroir = h.int(0, 1) === 1, n = h.int(1, 3), fen = h.int(0, 1) === 1, KL = h.melange([[48, 60], [70, 138], [126, 88]]).slice(0, n), vieux = h.int(18, 30) * 10, jeune = h.int(3, 7) * 10, km = h.int(5, 9) * 10;
     const pts = [KL[0], ...(fen ? [[262, 99]] : []), [fen ? 304 : 262, 50], [130, 160]], L = h.melange(["P", "Q", "R", "S"]).slice(0, pts.length), cible = fen && h.int(0, 1) === 1 ? 1 : 0, zone = L[cible], N = L[pts.length - 2], est = miroir ? "ouest" : "est", ouest = miroir ? "est" : "ouest", aL = `l’${ouest}`, aE = `l’${est}`;
-    const V = `${vieux} millions d’années`, J = `${jeune} millions d’années`;
+    const V = `${vieux} millions d’années`, J = `${jeune} millions d’années`;
     return {
-      enonce: `${INVENTE} La carte montre deux sortes de roches : les unes ont ${V}, les autres ${J}. Une ligne à triangles marque un chevauchement ; les triangles sont du côté du paquet du dessus. Les roches de ${V} se retrouvent en place, là où elles se sont formées, ${km} km plus loin, vers ${aE}.`,
-      figure: svgCarte(miroir, KL, fen, L, pts, [`${vieux} Ma`, `${jeune} Ma`]),
+      enonce: `${INVENTE} La carte montre deux sortes de roches : les unes ont ${V}, les autres ${J}. Une ligne à triangles marque un chevauchement ; les triangles sont du côté du paquet du dessus. Les roches de ${V} se retrouvent en place, là où elles se sont formées, ${km} km plus loin, vers ${aE}.`,
+      figure: svgCarte(miroir, KL, fen, L, pts, [`${vieux} Ma`, `${jeune} Ma`]),
       questions: [
         qcm(h, `Qu’est-ce que la zone ${zone} ?`, [["Une klippe : un reste du paquet du dessus", cible === 0, cible === 0 ? "Oui : ses triangles sont tournés vers l’intérieur." : "Ici, les triangles sont à l’extérieur. Le paquet du dessus est donc autour.", X.klippe], ["Une fenêtre : un trou dans le paquet du dessus", cible === 1, cible === 1 ? "Oui : on y voit les roches du dessous." : "Ici, les triangles sont à l’intérieur. Le paquet du dessus est donc dedans.", X.klippe], ["Un pli : une bosse dans le paquet du dessous", false, "Un pli n’a pas de ligne à triangles. Elle marque un contact entre deux paquets.", X.dessus]], "Les triangles sont-ils à l’intérieur, ou autour ?"),
-        qcm(h, `On perce au point ${N}, vers le bas. Que rencontre-t-on ?`, [[`Des roches de ${vieux} Ma, puis des roches de ${jeune} Ma`, true, "Oui : du vieux sur du jeune, séparés par le chevauchement."], [`Des roches de ${jeune} Ma, puis des roches de ${vieux} Ma`, false, `Regarde la légende : au point ${N}, en surface, les roches ont ${vieux} Ma.`, X.age], [`Des roches de ${vieux} Ma, puis d’autres encore plus vieilles`, false, "Ce serait un dépôt normal. Mais ce paquet a glissé par-dessus un autre.", X.age]], `Quelles roches vois-tu au point ${N} ? Et sous un paquet déplacé ?`),
-        qcm(h, "Vers où la nappe s’est-elle déplacée ?", [[`Vers ${aL}, sur au moins ${km} km`, true, "Oui : de l’endroit où ces roches se sont formées, jusqu’ici."], [`Vers ${aE}, sur au moins ${km} km`, false, `Ces roches viennent de ${aE}. Dans quel sens ont-elles voyagé ?`, X.sens], [`Vers ${aE}, sur ${Math.round(km / 10)} km au plus`, false, `Le chemin va du lieu de départ jusqu’à la carte. Relis la distance, puis le sens.`, X.sens]], "Pars du lieu où ces roches se sont formées."),
+        qcm(h, `On perce au point ${N}, vers le bas. Que rencontre-t-on ?`, [[`Des roches de ${vieux} Ma, puis des roches de ${jeune} Ma`, true, "Oui : du vieux sur du jeune, séparés par le chevauchement."], [`Des roches de ${jeune} Ma, puis des roches de ${vieux} Ma`, false, `Regarde la légende : au point ${N}, en surface, les roches ont ${vieux} Ma.`, X.age], [`Des roches de ${vieux} Ma, puis d’autres encore plus vieilles`, false, "Ce serait un dépôt normal. Mais ce paquet a glissé par-dessus un autre.", X.age]], `Quelles roches vois-tu au point ${N} ? Et sous un paquet déplacé ?`),
+        qcm(h, "Vers où la nappe s’est-elle déplacée ?", [[`Vers ${aL}, sur au moins ${km} km`, true, "Oui : de l’endroit où ces roches se sont formées, jusqu’ici."], [`Vers ${aE}, sur au moins ${km} km`, false, `Ces roches viennent de ${aE}. Dans quel sens ont-elles voyagé ?`, X.sens], [`Vers ${aE}, sur ${Math.round(km / 10)} km au plus`, false, `Le chemin va du lieu de départ jusqu’à la carte. Relis la distance, puis le sens.`, X.sens]], "Pars du lieu où ces roches se sont formées."),
       ],
-      correction: [{ t: cible === 0 ? `La zone ${zone} : triangles à l’intérieur, roches de ${V}. C’est une klippe, un reste de la nappe isolé par l’érosion.` : `La zone ${zone} : triangles autour, roches de ${J}. C’est une fenêtre, un trou creusé par l’érosion dans la nappe.` }, { t: `Au point ${N}, on perce la nappe (${vieux} Ma), puis le contact, puis les roches du dessous (${jeune} Ma).` }, { t: `Les roches de la nappe se sont formées ${km} km vers ${aE} : elle a avancé vers ${aL}, sur au moins ${km} km.` }],
+      correction: [{ t: cible === 0 ? `La zone ${zone} : triangles à l’intérieur, roches de ${V}. C’est une klippe, un reste de la nappe isolé par l’érosion.` : `La zone ${zone} : triangles autour, roches de ${J}. C’est une fenêtre, un trou creusé par l’érosion dans la nappe.` }, { t: `Au point ${N}, on perce la nappe (${vieux} Ma), puis le contact, puis les roches du dessous (${jeune} Ma).` }, { t: `Les roches de la nappe se sont formées ${km} km vers ${aE} : elle a avancé vers ${aL}, sur au moins ${km} km.` }],
     };
   },
 };
@@ -136,7 +136,7 @@ const PILE = [["sédiments océaniques", "Une boue tombée au fond de l’eau"],
 const ex4 = {
   id: "ophiolite-pile", titre: "Le niveau effacé", niveau: 1, capacites: cap("6.1.1"), erreurs: [X.pile, X.rang, X.origine],
   gen(h) {
-    const i = h.int(1, 4), j = h.pick([0, 1, 2, 3, 4].filter((k) => k !== i)), faux = h.pick([["granite", "Le granite appartient aux continents."], ["andésite", "L’andésite est la lave des volcans, au-dessus d’une subduction."]]), lieu = h.pick(["dans une montagne, à 1 900 m", "au milieu d’un continent", "sur une île, loin du fond de la mer"]);
+    const i = h.int(1, 4), j = h.pick([0, 1, 2, 3, 4].filter((k) => k !== i)), faux = h.pick([["granite", "Le granite appartient aux continents."], ["andésite", "L’andésite est la lave des volcans, au-dessus d’une subduction."]]), lieu = h.pick(["dans une montagne, à 1 900 m", "au milieu d’un continent", "sur une île, loin du fond de la mer"]);
     const autre = h.pick([0, 1, 2, 3, 4].filter((k) => k !== i && k !== j));
     return {
       enonce: `${INVENTE} Des géologues relèvent une pile de roches ${lieu}. Un niveau est illisible.${tab(["De haut en bas", "Roche"], PILE.map(([n], k) => [String(k + 1), k === i ? "<b>illisible</b>" : Maj(n)]))}`,
@@ -151,9 +151,9 @@ const ex4 = {
 };
 
 /* ===== 5 : un indice et son sens ===== */
-const CONV = ["des failles inverses, dans tout le massif", "une nappe de charriage, longue de 40 km", "un chevauchement, sur 80 km de long", "des plis serrés, coupés par des failles inverses"];
+const CONV = ["des failles inverses, dans tout le massif", "une nappe de charriage, longue de 40 km", "un chevauchement, sur 80 km de long", "des plis serrés, coupés par des failles inverses"];
 const OCE = ["du basalte en coussins, sur du gabbro et de la péridotite", "une suture, avec des ophiolites", "des sédiments de mer profonde, coincés entre deux blocs"];
-const DEC = [["un lac salé, au pied de la chaîne", "C’est un lac d’aujourd’hui. Il ne garde rien d’un ancien océan."], ["un sommet, à 3 200 m d’altitude", "Une altitude ne dit pas comment la montagne s’est faite."], ["une rivière, qui coupe la chaîne en deux", "Une rivière creuse la chaîne. Elle ne raconte pas sa formation."]];
+const DEC = [["un lac salé, au pied de la chaîne", "C’est un lac d’aujourd’hui. Il ne garde rien d’un ancien océan."], ["un sommet, à 3 200 m d’altitude", "Une altitude ne dit pas comment la montagne s’est faite."], ["une rivière, qui coupe la chaîne en deux", "Une rivière creuse la chaîne. Elle ne raconte pas sa formation."]];
 const ETI = ["des failles normales, en bordure de la chaîne", "Une faille normale vient d’un étirement, pas d’une poussée."];
 const ex5 = {
   id: "indices-sens", titre: "Dégager deux indices", niveau: 2, capacites: cap("6.1.1", "6.1.2", "6.2.5"), erreurs: [X.indice, X.decor, X.etire],
@@ -187,7 +187,7 @@ const ex6 = {
     return {
       enonce: `${INVENTE} Trois états d’une même région, donnés dans le désordre. Ma : million d’années.${tab(["État", "Date", "Ce que montre la coupe"], ordre.map((i, q) => [`<b>${LT[q]}</b>`, `−${D[i][0]} à −${D[i][1]} Ma`, E[i][0]]))}`,
       questions: [
-        { type: "texte", q: "Range les trois états, du plus ancien au plus récent.", reponse: rep, aide: "trois lettres, espacées", indice: `−${d0} Ma, c’est il y a ${d0} millions d’années.`, pieges: [{ v: rep.split(" ").reverse().join(" "), fb: "Tu es parti du plus récent. Plus le nombre après « − » est grand, plus c’est ancien.", erreur: X.ordre }] },
+        { type: "texte", q: "Range les trois états, du plus ancien au plus récent.", reponse: rep, aide: "trois lettres, espacées", indice: `−${d0} Ma, c’est il y a ${d0} millions d’années.`, pieges: [{ v: rep.split(" ").reverse().join(" "), fb: "Tu es parti du plus récent. Plus le nombre après « − » est grand, plus c’est ancien.", erreur: X.ordre }] },
         qcm(h, `Quel phénomène l’état ${de(k)} montre-t-il ?`, [[NOMS[vrai], true, `Oui. ${POUR[vrai]}.`], ...autres.map((x) => [NOMS[x], false, `${POUR[x]} : est-ce ce que dit le tableau pour cet état ?`, X.phenomene])], `Relis la ligne ${de(k)} : qui est dessus, qui est dessous, qui se touche ?`),
         qcm(h, "Quelle suite résume l’histoire ?", H.S.map((s, i) => [s, i === 0, i === 0 ? "Oui : elle suit les dates." : "Vérifie avec les dates : quel état est le plus ancien ?", X.ordre]), "Commence par l’état le plus ancien."),
       ],
@@ -201,7 +201,7 @@ const COMMUN = ["des plis et des failles inverses", "des chevauchements", "des r
 const TYPE = {
   subduction: { n: "Une chaîne de subduction", P: ["une fosse océanique et des volcans actifs, sur le bord du continent", "un océan qui plonge aujourd’hui sous le continent"], c: "l’océan est encore là, et il plonge" },
   obduction: { n: "Une chaîne d’obduction", P: ["une vaste nappe d’ophiolites, posée sur le bord du continent, face à un océan", "un grand morceau de lithosphère océanique sur un seul continent, au bord de la mer"], c: "un morceau d’océan repose sur le continent" },
-  collision: { n: "Une chaîne de collision", P: ["deux continents soudés, avec une bande d’ophiolites entre eux", "une croûte de 65 km, là où deux continents se touchent"], c: "deux continents se touchent, l’océan a disparu" },
+  collision: { n: "Une chaîne de collision", P: ["deux continents soudés, avec une bande d’ophiolites entre eux", "une croûte de 65 km, là où deux continents se touchent"], c: "deux continents se touchent, l’océan a disparu" },
 };
 const ex7 = {
   id: "quelle-chaine", titre: "Ce qui tranche", niveau: 2, capacites: cap("6.1.1", "6.1.2"), erreurs: [X.chaine, X.commun],
