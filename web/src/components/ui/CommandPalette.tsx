@@ -87,6 +87,7 @@ const MOTS_LECON: Record<string, string> = {
   "oscillateur-elastique": "ressort pendule élastique raideur période propre amortissement résonance mécanique",
   "energie-ressort": "ressort énergie potentielle élastique mécanique cinétique travail force de rappel conservation frottement diagramme",
   rotation: "poulie treuil cylindre moment d’inertie moment d’une force couple abscisse angulaire vitesse angulaire accélération angulaire RFD tension tours",
+  piles: "pile Daniell zinc cuivre pont salin électrode anode cathode borne f.é.m. force électromotrice faraday quantité d’électricité ampèremètre COM demi-équation schéma conventionnel oxydation réduction",
   "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
   dosage: "titrage pH équivalence",
