@@ -41,6 +41,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "denombrement", matiere: "maths", chapitre: "denombrement", titre: "Compter un tirage" },
   { cle: "conditionnelles", matiere: "maths", chapitre: "probabilites-conditionnelles", titre: "Sachant que…" },
   { cle: "variable-aleatoire", matiere: "maths", chapitre: "probabilites-conditionnelles", titre: "Un nombre au hasard" },
+  { cle: "probabilites-sm", matiere: "maths", chapitre: "probabilites-conditionnelles", titre: "Compléments pour les SM", filieres: ["sm-a", "sm-b"] },
   { cle: "plans-spheres", matiere: "maths", chapitre: "geometrie-espace", titre: "Plans et sphères", filieres: ["pc", "svt"] },
   { cle: "produit-vectoriel", matiere: "maths", chapitre: "geometrie-espace", titre: "Le produit vectoriel", filieres: ["pc", "svt"] },
   // physique-chimie

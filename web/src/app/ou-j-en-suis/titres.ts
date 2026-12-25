@@ -57,6 +57,7 @@ export const TITRES_LECONS: Record<string, string> = {
   denombrement: "Compter un tirage",
   conditionnelles: "Sachant que…",
   "variable-aleatoire": "Un nombre au hasard",
+  "probabilites-sm": "Probabilités : compléments SM",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
