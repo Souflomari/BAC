@@ -34,13 +34,13 @@ export function scenesB(ctx, O) {
       G = J("don"); goutte(G, 260, 350); fx(G, 260, 545, "plasma du blessé, groupe O", "im-p s-ink", "middle");
       // à la réponse, chaque anti-A vient se poser contre un amas ; les anti-B ne bougent pas
       const R = graine(9), CIBLES = { 0: [185, 384, 0], 2: [330, 369, 0], 4: [265, 341, 180] };
-      this.an = [[142, 292], [262, 262], [372, 268], [392, 362], [262, 455], [200, 450]].map(([x, y], i) => { const r = R() * 300; return { a: [x, y, r], b: CIBLES[i] || [x, y, r], e: anti(G, x, y, r, i % 2 ? "k-ink" : "k-a") }; });
+      this.an = [[142, 292], [262, 262], [372, 268], [392, 362], [262, 440], [200, 446]].map(([x, y], i) => { const q = R() * 300, r = i === 5 ? 90 : q; return { a: [x, y, r], b: CIBLES[i] || [x, y, r], e: anti(G, x, y, r, i % 2 ? "k-ink" : "k-a") }; });
       const A = places(12, 760, 350, 21), B = amas(12, 260, 350); this.gl = A.map((a, i) => ({ a, b: B[i], e: globule(G, a[0], a[1]) }));
       fx(G, 760, 545, "globules, groupe A", "im-p s-ink", "middle");
       const Y1 = E("g", {}, G); anti(Y1, 120, 630, 0); fx(Y1, 150, 642, "anti-A", "im-p s-ink", "start"); anti(Y1, 330, 630, 0, "k-ink"); fx(Y1, 360, 642, "anti-B", "im-p s-ink", "start");
       G = J("tubes"); [[180, ["sérum", "d’animal", "immunisé"]], [500, ["le même,", "chauffé", "à 55 °C"]], [820, ["le chauffé", "+ un peu de", "sérum frais"]]].forEach(([x, L]) => tube(G, x, L));
       bact(G, 180, true); bact(G, 500, false); this.q = fx(G, 820, 385, "?", "im-g s-dim", "middle"); this.b3 = E("g", {}, G); bact(this.b3, 820, true);
-      E("rect", { x: 80, y: 672, width: 44, height: 18, rx: 9, class: "s-a k-a", "stroke-width": 4 }, G); fx(G, 138, 692, "bactérie vivante", "im-p s-ink", "start"); E("rect", { x: 560, y: 672, width: 44, height: 18, rx: 9, class: "nofill k-dim", "stroke-width": 4, "stroke-dasharray": "7 7" }, G); fx(G, 618, 692, "bactérie détruite", "im-p s-ink", "start");
+      E("rect", { x: 210, y: 672, width: 44, height: 18, rx: 9, class: "s-a k-a", "stroke-width": 4 }, G); fx(G, 268, 692, "bactérie vivante", "im-p s-ink", "start"); E("rect", { x: 610, y: 672, width: 44, height: 18, rx: 9, class: "nofill k-dim", "stroke-width": 4, "stroke-dasharray": "7 7" }, G); fx(G, 668, 692, "bactérie détruite", "im-p s-ink", "start");
     },
     render() {
       const p = this.p, t = clamp(p.t, 0, 1), s = t * t * (3 - 2 * t); this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0);
