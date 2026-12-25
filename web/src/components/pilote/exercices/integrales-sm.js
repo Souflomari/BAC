@@ -42,6 +42,13 @@ const ER = {
 const n = (x) => String(x);
 const pgcd = (a, b) => (b ? pgcd(b, a % b) : a);
 const num = (reponse, extra) => ({ type: "nombre", reponse, tol: { abs: 0.006 }, ...extra });
+/** une fraction simplifiée, puis son écriture décimale : « = » si elle tombe juste, « ≈ » sinon */
+const valeur = (a, b, d = 2) => {
+  const g = pgcd(a, b), A = a / g, B = b / g, v = A / B;
+  if (B === 1) return n(A);
+  const juste = Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-9;
+  return `\\dfrac{${A}}{${B}}${juste ? "=" : "\\approx "}${juste ? frTex(v, d).replace(/0+$/, "") : frTex(v, d)}`;
+};
 /** les pièges trop proches de la réponse, ou l'un de l'autre, s'en vont */
 const pieges = (rep, L, tol = 0.006) => { const vus = [rep]; return L.filter((p) => Number.isFinite(p.v) && !vus.some((v) => Math.abs(v - p.v) <= 2.5 * tol) && (vus.push(p.v), true)); };
 const R2 = (k) => (Number.isInteger(Math.sqrt(k)) ? n(Math.sqrt(k)) : `\\sqrt{${k}}`);
@@ -124,7 +131,7 @@ export const EXERCICES = [
             { t: `$f$ est continue sur $\\left]${c},+\\infty\\right[$, qui contient $${a}$ : $F$ est définie et dérivable sur cet intervalle.` },
             { t: `$H(x)=F(${U})$, et $${U}>${c}$ pour $x$ dans $${J}$ : on dérive une fonction composée.` },
             { tex: `H'(x)=${dU}\\times f(${U})=\\dfrac{${dU}}{${den}}`, r: "dérivée de la borne, fois hauteur à la borne" },
-            { tex: `H'(${p})=\\dfrac{${du}}{${u - c}}\\approx ${frTex(rep, 2)}`, r: `la borne vaut $${u}$ quand $x=${p}$` },
+            { tex: `H'(${p})=${valeur(du, u - c)}`, r: `la borne vaut $${u}$ quand $x=${p}$` },
           ],
         };
       }
@@ -269,10 +276,10 @@ export const EXERCICES = [
     erreurs: [ER.infini, ER.zero, ER.plafond, ER.primExp, ER.echange],
     gen(h) {
       const cas = h.pick(["puiss", "puiss", "exp", "exp", "inv"]);
-      const Q = (ok) => ({ type: "qcm", q: "Quand $x$ tend vers $+\\infty$, $A(x)$ tend vers :", options: h.melange([
-        { t: "un nombre strictement positif", ok: ok === 0, fb: ok === 0 ? "Oui : l’aire augmente, mais elle reste sous un plafond." : "Calcule $A(x)$ : c’est un logarithme. A-t-il un plafond ?", ...(ok === 0 ? {} : { erreur: ER.plafond }) },
-        { t: "$+\\infty$", ok: ok === 1, fb: ok === 1 ? "Oui : le logarithme dépasse tous les nombres." : "L’aire augmente toujours, mais ce qu’on ajoute devient minuscule. Calcule $A(x)$.", ...(ok === 1 ? {} : { erreur: ER.infini }) },
-        { t: "0", fb: "C’est la hauteur de la courbe qui tend vers 0. L’aire, elle, augmente.", erreur: ER.zero },
+      const Q = (ok) => ({ type: "qcm", q: "Quand $x$ tend vers $+\\infty$, la limite de $A(x)$ est :", options: h.melange([
+        { t: "un réel non nul", ok: ok === 0, fb: ok === 0 ? "Oui : l’aire augmente, mais elle reste sous un plafond." : "Calcule $A(x)$ : c’est un logarithme. A-t-il un plafond ?", ...(ok === 0 ? {} : { erreur: ER.plafond }) },
+        { t: "l’infini, $+\\infty$", ok: ok === 1, fb: ok === 1 ? "Oui : le logarithme dépasse tous les nombres." : "L’aire augmente toujours, mais ce qu’on ajoute devient minuscule. Calcule $A(x)$.", ...(ok === 1 ? {} : { erreur: ER.infini }) },
+        { t: "le réel 0", fb: "C’est la hauteur de la courbe qui tend vers 0. L’aire, elle, augmente.", erreur: ER.zero },
       ]) });
       if (cas === "inv") {
         const c = h.int(1, 5), p = h.int(6, 20), rep = Math.log(p / c);
@@ -333,7 +340,7 @@ export const EXERCICES = [
               { t: `$\\dfrac12${ent(0, b, "\\dfrac{dt}{t^2}")}$`, fb: `Tu as gardé les bornes de $x$. En bas, $x=0$ donne $t=${k}$.`, erreur: ER.bornes },
             ]) },
           ],
-          correction: [{ tex: "dt=2x\\,dx", r: `on dérive $t=${k}+x^2$, de dérivée continue` }, { tex: `x=0\\Rightarrow t=${k}\\ ;\\ x=${b}\\Rightarrow t=${T}`, r: "les bornes changent" }, { tex: `I=\\dfrac12\\Big[-\\dfrac1t\\Big]_{${k}}^{${T}}\\approx ${frTex(rep, 3)}`, r: "la nouvelle intégrale se calcule tout de suite" }],
+          correction: [{ tex: "dt=2x\\,dx", r: `on dérive $t=${k}+x^2$, de dérivée continue` }, { tex: `x=0\\Rightarrow t=${k}\\ ;\\ x=${b}\\Rightarrow t=${T}`, r: "les bornes changent" }, { tex: `I=\\dfrac12\\Big[-\\dfrac1t\\Big]_{${k}}^{${T}}=${valeur(b * b, 2 * k * T, 3)}`, r: "la nouvelle intégrale se calcule tout de suite" }],
         };
       }
       const a = h.int(1, 3), p = h.pick(a === 1 ? [3, 4, 6, 7] : [3, 4]), num1 = a ** (p + 2), den1 = (p + 1) * (p + 2), rep = num1 / den1;
@@ -347,7 +354,7 @@ export const EXERCICES = [
             { t: `$${ent(a, 0, `(${a}-t)t^${p}\\,dt`)}$`, fb: "Tu as bien changé les bornes, mais oublié $dx=-dt$.", erreur: ER.sens },
           ]) },
         ],
-        correction: [{ tex: "dt=-dx", r: `on dérive $t=${a}-x$` }, { tex: `I=-${ent(a, 0, `(${a}-t)t^${p}\\,dt`)}=${ent(0, a, `(${a}-t)t^${p}\\,dt`)}`, r: `$x=0$ donne $t=${a}$, $x=${a}$ donne $t=0$ ; on remet les bornes dans l’ordre` }, { tex: `I=\\Big[${a === 1 ? "" : a}\\dfrac{t^${p + 1}}{${p + 1}}-\\dfrac{t^${p + 2}}{${p + 2}}\\Big]_0^{${a}}=\\dfrac{${num1}}{${den1}}\\approx ${frTex(rep, 3)}`, r: "on développe : ce sont deux puissances" }],
+        correction: [{ tex: "dt=-dx", r: `on dérive $t=${a}-x$` }, { tex: `I=-${ent(a, 0, `(${a}-t)t^${p}\\,dt`)}=${ent(0, a, `(${a}-t)t^${p}\\,dt`)}`, r: `$x=0$ donne $t=${a}$, $x=${a}$ donne $t=0$ ; on remet les bornes dans l’ordre` }, { tex: `I=\\Big[${a === 1 ? "" : a}\\dfrac{t^${p + 1}}{${p + 1}}-\\dfrac{t^${p + 2}}{${p + 2}}\\Big]_0^{${a}}=${valeur(num1, den1, 3)}`, r: "on développe : ce sont deux puissances" }],
       };
     },
   },
@@ -357,7 +364,7 @@ export const EXERCICES = [
     id: "isf-rediger", titre: "La copie du bac, ligne par ligne", niveau: 3, filieres: SM, capacites: C7,
     erreurs: [ER.hypothese, ER.derivee, ER.infini, ER.definie, ER.monotone],
     gen(h) {
-      const LI = (l) => `<ol>${l.map((x) => `<li>${x}</li>`).join("")}</ol>`;
+      const LI = (l) => l.map((x, i) => `<p><b>${i + 1}.</b> ${x}</p>`).join("");
       if (h.pick([true, false])) {
         const a = h.pick([1, 2, 3]), trou = h.pick([1, 4]), v = h.pick([2, 3, 5]);
         const lignes = [
