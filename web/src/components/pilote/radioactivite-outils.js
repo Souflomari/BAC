@@ -1,12 +1,12 @@
 /* eslint-disable */
 // @ts-nocheck
 /**
- * Leçon « décroissance radioactive » (V3) — les outils et les données.
+ * Leçon « décroissance radioactive » (V4) — les outils et les données.
  *
  * Ce fichier ne dessine rien par lui-même : il donne aux scènes et au script
  * les nombres à la française, le texte de scène à mini-balisage (un exposant
  * est un <tspan> décalé, jamais un caractère Unicode ² ⁻¹ ₀), les axes, les
- * dés, les noyaux, et les données physiques avec leur source.
+ * foule d'atomes, les noyaux, et les données physiques avec leur source.
  *
  * SOURCES — [V] vérifié sur la source citée, [S] source secondaire.
  *  1. [V] Becquerel, C. R. Acad. Sci. 122, p. 420 (24 février 1896) : plaque
@@ -41,9 +41,16 @@
  *     β⁻ vers le xénon 131, t½ = 8 jours ; tritium : β⁻ vers l'hélium 3,
  *     t½ = 12,32 ans (bac 2023) ; potassium 40 : t½ = 1,25 × 10⁹ ans.
  *     docs/sujets/pc/decroissance-radioactive.md ; https://en.wikipedia.org/wiki/Potassium-40
- *  9. [V] Jebel Irhoud (≈ 50 km au sud-est de Safi) : Richter et al., Nature
+ *  9. [V] Jebel Irhoud (55 km au sud-est de Safi) : Richter et al., Nature
  *     546, 293–296 (2017), silex chauffés datés par thermoluminescence,
- *     315 ± 34 milliers d'années.
+ *     315 ± 34 milliers d'années. Hublin et al., Nature 546, 289–292 (2017) :
+ *     des travaux miniers ouvrent le site en 1960 ; un crâne presque complet
+ *     (Irhoud 1) « accidentally unearthed in 1961 » ; d'abord « considered to
+ *     be around 40 thousand years old and an African form of Neanderthals ».
+ *     https://www.eva.mpg.de/fileadmin/content_files/human_evolution/Homo_Sapiens_presskit/nature22336_Hublin.pdf
+ *  9 bis. [S] CNESTEN : réacteur de recherche TRIGA Mark II, iode 131 mis au
+ *     point sur place. Hespress, 15 novembre 2018 ; EcoActu, 9 mai 2019
+ *     (production en attente de l'autorisation du ministère).
  * 10. [V] Consigne imprimée sur les sujets : « On donnera les expressions
  *     littérales avant de passer aux applications numériques. »
  *     (docs/refonte/01-programme-bac-maroc.md §3.3)
@@ -82,11 +89,7 @@ export function nucT(A, Z, X) {
 export const nucH = (A, Z, X, alt) => `<span class="m" data-tex="${nucT(A, Z, X)}">${alt || `${X}-${A}`}</span>`;
 
 /* ---------- les données (sources en tête) ---------- */
-export const DE = 6, ND = 100, KMAX = 20, TV = 10;          // faces du dé, dés, tics, lancers du survivant
-export const R5 = (DE - 1) / DE;                             // part des dés qui restent à chaque tic
-export const EK = (k) => ND * R5 ** k;                       // nombre MOYEN de dés restants au tic k
-export const LAMD = Math.log(DE / (DE - 1));                 // λ des dés, par tic : ln(6/5)
-export const TH = Math.LN2 / LAMD, TAU = 1 / LAMD;           // demi-vie et constante de temps des dés, en tics
+export const NF = 400, TMAX = 30000;                        // la foule de l'élève ; la fenêtre du graphe, en années
 export const NA = 6.02e23;
 export const N_U = (1e-3 / 238) * NA;                        // noyaux dans 1 mg d'uranium 238
 export const T14 = 5730;
@@ -115,7 +118,7 @@ export const T95 = (T_I * Math.log(20)) / Math.LN2;
 export const M_I = 131, MASSE_I = 1.0e-6;
 export const N0_I = (MASSE_I / M_I) * NA, A0_SAISIE = LAM_I * N0_I;
 
-/* ---------- le hasard des dés, tiré une fois (et à chaque « Relancer ») ---------- */
+/* ---------- le hasard, tiré une fois par visite ---------- */
 export function mulberry32(a) {
   return function () {
     a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -124,38 +127,34 @@ export function mulberry32(a) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-/** Les 100 dés de l'élève : face de chaque dé à chaque tic ; dTic = tic de son premier 6. Remplit D en place. */
-export function tirerDes(D, rng) {
-  const face = [[]], dTic = new Array(ND).fill(Infinity);
-  for (let i = 0; i < ND; i++) face[0][i] = 1 + Math.floor(rng() * (DE - 1));
-  for (let k = 1; k <= KMAX; k++) {
-    face[k] = [];
-    for (let i = 0; i < ND; i++) {
-      if (dTic[i] < k) { face[k][i] = 0; continue; }
-      const f = 1 + Math.floor(rng() * DE);
-      face[k][i] = f;
-      if (f === DE) dTic[i] = k;
-    }
-  }
-  const NK = []; for (let k = 0; k <= KMAX; k++) NK[k] = dTic.filter((t) => t > k).length;
-  const DK = [0]; for (let k = 1; k <= KMAX; k++) DK[k] = NK[k - 1] - NK[k];
-  // le survivant : encore en jeu au tic TV, le plus près du centre de la grille ; le dé neuf montre une AUTRE face
-  let VET = -1, bd = 1e9;
-  for (let i = 0; i < ND; i++) if (dTic[i] > TV) { const d = (Math.floor(i / 10) - 4.5) ** 2 + ((i % 10) - 4.5) ** 2; if (d < bd) { bd = d; VET = i; } }
-  const HIST = VET >= 0 ? Array.from({ length: TV }, (_, j) => face[j + 1][VET]) : [];
-  const F_VET = VET >= 0 ? face[TV][VET] : 3, F_NEUF = ((F_VET + 1) % (DE - 1)) + 1;
-  Object.assign(D, { face, dTic, NK, DK, VET, HIST, F_VET, F_NEUF });
-  return D;
+/** la durée de vie de chaque atome d'une foule, en années : chacun a la même chance de partir à chaque instant */
+export const foule = (rng, n = NF) => Array.from({ length: n }, () => (-T14 / Math.LN2) * Math.log(1 - rng()));
+/** combien d'atomes restent à la date t */
+export const compte = (vie, t) => { let n = 0; for (const v of vie) if (v > t) n++; return n; };
+/**
+ * L'idée derrière une courbe tracée (`v` : valeurs de 0 à 1, à intervalles réguliers de 0 à TMAX). On regarde d'abord la
+ * forme (droite, plateau, palier), l'écart à la loi ensuite : une exponentielle trop lente n'est pas un plateau.
+ */
+export function formeTrace(v) {
+  const n = v.length - 1, a = (t) => { const x = (n * t) / TMAX, i = Math.min(n - 1, Math.floor(x)); return v[i] + (v[i + 1] - v[i]) * (x - i); };
+  const loi = (t) => 2 ** (-t / T14), ec = (t) => a(t) - loi(t), D = [3000, 6000, 9000, 13000, 18000, 24000, 29000];
+  let bas = 1, remonte = 0;
+  for (const x of v) { remonte = Math.max(remonte, x - bas); bas = Math.min(bas, x); }
+  if (remonte > 0.08) return "remonte";
+  if (D.every((t) => Math.abs(ec(t)) < 0.09)) return "juste";
+  if (a(TMAX) > 0.85) return "aucun";
+  if (a(1500) < 0.25) return "rapide";
+  // z : la date où la courbe touche le bas ; on compare la courbe à la corde qui va du départ à cette date
+  const i0 = v.findIndex((x) => x < 0.02), z = i0 > 0 ? (TMAX * i0) / n : TMAX, fin = a(z);
+  const corde = (f) => a(f * z) - (1 + (fin - 1) * f), q = corde(0.25), m = corde(0.5);
+  if (Math.abs(q) < 0.09 && Math.abs(m) < 0.09) return z < 14000 ? "droite-rapide" : "droite";
+  if (q > 0.09 || (q > 0 && m > 0)) return "plateau";
+  if (ec(3000) < -0.02 && ec(24000) > 0.09) return "palier";
+  const s = D.reduce((x, t) => x + ec(t), 0);
+  return s > 0 ? "lente" : "rapide";
 }
-/** une autre série : un tirage par dé (le tic de son premier 6, loi géométrique de paramètre 1/6) */
-export function serie(rng, n) {
-  const c = new Array(KMAX + 1).fill(0);
-  for (let i = 0; i < n; i++) {
-    const k = Math.max(1, Math.ceil(Math.log(1 - rng()) / Math.log((DE - 1) / DE)));
-    for (let j = 0; j < Math.min(k, KMAX + 1); j++) c[j]++;
-  }
-  return c;
-}
+/** ce que la loi donne en moyenne */
+export const moyenne = (t) => NF * 2 ** (-t / T14);
 
 /* ---------- les outils de scène (liés au noyau) ---------- */
 export function outilsScene(ctx) {
@@ -213,28 +212,6 @@ export function outilsScene(ctx) {
     if (yt) fx(gr, X(x0), Y(ymax) - 26, yt, "t-lab s-c");
   }
 
-  /* des dés */
-  const PIP = [[0.25, 0.25], [0.75, 0.25], [0.25, 0.5], [0.75, 0.5], [0.25, 0.75], [0.75, 0.75], [0.5, 0.5]];
-  const FACES = { 1: [6], 2: [0, 5], 3: [0, 6, 5], 4: [0, 1, 4, 5], 5: [0, 1, 4, 5, 6], 6: [0, 1, 2, 3, 4, 5] };
-  function mkDie(parent, x, y, s, r) {
-    const g = E("g", {}, parent);
-    E("rect", { x, y, width: s, height: s, rx: (s * 0.16).toFixed(1), class: "die" }, g);
-    const pips = PIP.map(([a, b]) => E("circle", { cx: x + a * s, cy: y + b * s, r, class: "pip" }, g));
-    return { g, pips, f: -1, c: null, l: 0, cx: x + s / 2, cy: y + s / 2 };
-  }
-  function setDie(d, f, cls) {
-    if (d.f !== f) { const on = FACES[f] || []; d.pips.forEach((p, j) => (p.style.opacity = on.includes(j) ? 1 : 0)); d.f = f; }
-    if (d.c !== cls) { d.g.setAttribute("class", cls ? "die-" + cls : ""); d.c = cls; }
-  }
-  // un dé tombé sur 6 quitte la grille : il tombe un peu, rapetisse et s'efface (v = 0 → 1)
-  function leaveDie(d, v) {
-    if (d.l === v) return; d.l = v;
-    if (!v) { d.g.removeAttribute("transform"); d.g.style.opacity = ""; return; }
-    const k = ctx.ease(v);
-    d.g.setAttribute("transform", `translate(${d.cx} ${(d.cy + 30 * k).toFixed(1)}) rotate(${(14 * k).toFixed(1)}) scale(${(1 - 0.45 * k).toFixed(3)}) translate(${-d.cx} ${-d.cy})`);
-    d.g.style.opacity = (1 - 0.86 * k).toFixed(3);
-  }
-
   /* un noyau dessiné en tournesol : protons (pleins) et neutrons (creux) mêlés */
   // les protons, mêlés aux neutrons sans s'aligner sur la spirale : on prend les nP indices dont la clé
   // (une suite à faible discrépance, indépendante de l'angle d'or) est la plus petite
@@ -271,5 +248,5 @@ export function outilsScene(ctx) {
     E("text", { x: x - 3, y: y + 8, class: "rd-ind s-ink", "text-anchor": "end", text: String(Z).replace("-", "−") }, g);
     return g;
   }
-  return { fx, setFx, titre, courbe, axes, mkDie, setDie, leaveDie, noyau, alpha, noyauHTML, symb };
+  return { fx, setFx, titre, courbe, axes, noyau, alpha, noyauHTML, symb };
 }

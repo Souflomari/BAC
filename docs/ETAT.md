@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d’état** (règle 18). Dernière réécriture : 24 décembre 2026.
+> **Une page, réécrite à chaque changement d’état** (règle 18). Dernière réécriture : 25 décembre 2026.
 > L'ancien journal (novembre et décembre, leçon par leçon) se lit avec `git show ab39db91:docs/ETAT.md`.
 
 ## En une phrase
@@ -49,6 +49,15 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 
 L'[audit du 22 décembre](audits/2026-12-22-audit-methode.md) fixe l'ordre, et l'[ADR 0053](decisions/0053-critere-d-arret-et-seances-courtes.md)
 dit quand une leçon est finie.
+
+**La refonte approuvée le 25 décembre** ([ADR 0054](decisions/0054-la-lecon-vitrine-et-le-lecteur-refait.md),
+[critique](audits/2026-12-24-design-et-pedagogie.md)) passe avant toute nouvelle leçon ordinaire. Fait : le lecteur de leçon
+(figures cadrées, téléphone, question jumelle après deux erreurs, réponse écrite puis comparée) et la première leçon
+vitrine, `radioactivite` (énigme de Jebel Irhoud, le temps qui passe sous le pouce, la courbe tracée au doigt). En cours :
+l'accueil, la révision du jour et un seul bouton par chapitre (ADR 0055) ; les leçons hors ligne et les essais sur le
+moteur de Safari (ADR 0056). Ensuite : l'énigme avant le contrôle des acquis dans les autres leçons ; la vitrine de maths,
+la dérivation ([plan](refonte/specs/derivation-vitrine.md) : la course de Bolt, tenir le pouce pour zoomer) ; puis celle de
+SVT, sans doute le muscle (le pouce donne les stimulations : une secousse, puis le tétanos). Une à la fois.
 
 0. **Le site autour des leçons** ([évaluation du 22 décembre](audits/2026-12-22-evaluation-du-site.md)) : les sujets
    d'examen ne bloquent plus. Chaque énoncé de maths et de physique-chimie se lit comme il est imprimé, avec ses figures

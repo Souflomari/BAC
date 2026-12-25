@@ -256,7 +256,7 @@ export const CONCEPTIONS: Conception[] = [
 
   // ajoutées avec le catalogue de la leçon (2026-11-24)
   { id: "rad.restants-desintegres", lecon: "radioactivite", libelle: "les noyaux qui restent confondus avec ceux qui se sont désintégrés", capacites: ["pc-pc 1.2.1.10", "pc-sm 1.2.1.10", "pc-svt 1.2.1.10"], etapes: ["demivie"], exercices: [["radioactivite", "fraction-demivies", "restants pris pour désintégrés"], ["radioactivite", "instant-seuil", "restants pris pour désintégrés"]], source: "radioactivite.js fraction-demivies, instant-seuil, desintegres-entre-dates, bac-complet ; leçon, étapes v-demivie, v-tau, bac-litteral, q1" },
-  { id: "rad.part-du-depart", lecon: "radioactivite", libelle: "à chaque instant il part une part de ce qui reste, pas une part du départ", capacites: ["pc-pc 1.2.1.10", "pc-sm 1.2.1.10", "pc-svt 1.2.1.10"], etapes: ["compte", "deltaN"], source: "leçon, étapes v-des (fb « C’est le piège ») et deltaN" },
+  { id: "rad.part-du-depart", lecon: "radioactivite", libelle: "à chaque instant il part une part de ce qui reste, pas une part du départ", capacites: ["pc-pc 1.2.1.10", "pc-sm 1.2.1.10", "pc-svt 1.2.1.10"], etapes: ["v-part", "deltaN"], source: "leçon, étapes v-part et deltaN" },
   { id: "rad.conditions-exterieures", lecon: "radioactivite", libelle: "la désintégration est spontanée : ni la température ni la chimie ne changent son rythme", capacites: ["pc-pc 1.2.1.5", "pc-sm 1.2.1.5", "pc-svt 1.2.1.5"], etapes: ["spontanee"], exercices: [["radioactivite", "noyau-composition", "radioactivité provoquée ou prévisible"]], source: "radioactivite.js noyau-composition ; leçon, étape spontanee" },
 
   // ── noyaux (leçon en correction : exercices seulement) ──
@@ -1766,8 +1766,8 @@ export const ARETES: Arete[] = [
   {
     amont: { conception: "suites.arith-geo-confondues" }, aval: "rad.part-du-depart", statut: P,
     raison: "La décroissance radioactive est géométrique : à chaque pas on multiplie ce qui reste par le même facteur ; retirer une quantité fixe, c’est la traiter comme arithmétique.",
-    exemple: "100 dés, un sixième part à chaque tic : 100, 83, 69, … (× 5/6), et non 100, 83, 66, … (− 17).",
-    source: "leçon radioactivite, étapes v-des, deltaN ; radioactivite.js instant-seuil, datation-c14 (« décroissance prise pour linéaire ») ; leçon suites, étape savoir",
+    exemple: "1000 atomes, un dixième part chaque minute : 1000, 900, 810, … (× 0,9), et non 1000, 900, 800, … (− 100).",
+    source: "leçon radioactivite, étapes v-part, deltaN ; radioactivite.js instant-seuil, datation-c14 (« décroissance prise pour linéaire ») ; leçon suites, étape savoir",
   },
   {
     amont: { conception: "gen.allele-code" }, aval: "meiose.brassage-mutation", statut: P,

@@ -1,10 +1,11 @@
 /* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
 export const AUTREMENT = {
   "sav-test": "Pense à une classe de 14 élèves, dont 6 filles. Le nombre du haut compte toute la classe. Le nombre du bas compte les protons seuls. Combien reste-t-il d’élèves pour les neutrons ?",
-  "spontanee": "Imagine une graine enfermée dans un coffre, au milieu d’une ville. Tu chauffes les rues, tu les agites : le coffre ne le sent pas. Ici, la ville est l’atome et le coffre est son noyau. La chaleur change-t-elle quelque chose dans le coffre ?",
   "nz": "Tu as deux tas de jetons : trop de neutrons d’un côté, pas assez de protons de l’autre. Tu as le droit de retourner un seul jeton, pour changer son camp. Lequel retournes-tu, et dans quel sens ?",
   "v-ecrire": "Une particule α est un petit paquet de 4 nucléons, dont 2 protons. Le noyau de plutonium perd ce paquet. Fais deux soustractions, une pour le nombre du haut, une pour celui du bas.",
-  "v-des": "Mets les dés sortis dans une boîte, et ferme-la : on ne les lance plus. Prends ceux qui sont encore sur la table et range-les en six tas égaux. Un seul des tas part. Combien de dés contient-il ?",
+  "v-part": "Dans une salle, chaque personne lance un dé à dix faces toutes les minutes, et sort si elle fait 1. Quand la salle est à moitié vide, y a-t-il autant de lancers qu’au début ? Compte les lancers, puis prends-en un sur dix.",
+  "spontanee": "Tu veux savoir si un engrais fait pousser les tomates. Tu en mets sur un plant, il pousse. Est-ce l’engrais ? Il te manque un autre plant : pareil, au même soleil, sans engrais. Quel est ce deuxième plant, ici ?",
+  "erreur": "Prends une tablette de 100 carrés. Le premier jour, tu en manges la moitié. Le deuxième jour, tu manges la moitié de ce qui reste, pas 50 carrés. Combien de jours pour qu’il t’en reste 25 ?",
   "v-demivie": "Plie une feuille en deux, puis encore, autant de fois qu’il y a de fois 8 jours dans 24 jours. Déplie-la et compte les cases. Quelle part de la feuille représente une case ?",
   "rappel": "Prends une tablette de 8 carrés. Le premier jour, tu en manges la moitié. Le deuxième jour, la moitié de ce qui reste. Le troisième jour, pareil. Combien de carrés te reste-t-il, sur les 8 ?",
   "deltaN": "Dans une salle, chaque personne présente a une petite chance de sortir pendant la minute. Pour prévoir combien sortent, tu multiplies cette chance par un nombre de personnes : celles du début, ou celles encore dans la salle ?",
@@ -13,7 +14,6 @@ export const AUTREMENT = {
   "ln2": "Il reste la moitié : l’exponentielle de λt₁/₂ vaut donc 2. Tu cherches l’exposant qui donne 2. La touche « ln » de ta calculatrice répond à cette question-là : que tapes-tu ?",
   "v-tau": "Un seau perd de l’eau. À la date τ, il en reste 37 litres sur 100. On ne te demande pas ce qu’il y a dans le seau, mais ce qu’il y a par terre.",
   "v-datation": "Pour chronométrer une course de 100 mètres, tu ne prends ni un calendrier ni l’âge des montagnes. Il te faut une horloge qui avance nettement en dix ans. Compare dix ans à chacune des trois demi-vies.",
-  "bac-litteral": "Lis la phrase avec des noyaux : sur 100, il en reste 5. Donc e<sup>−λt₁</sup> vaut 5 sur 100. Changer le signe de l’exposant, c’est retourner la fraction. Que devient 5 sur 100, une fois retourné ?",
   "q1": "Range 100 noyaux en une ligne. Après une demi-vie, barre-en la moitié. Après la deuxième, barre la moitié de ceux qui ne sont pas barrés. La question porte sur les barrés : compte-les tous.",
   "q2": "Pense à une facture : si le prix est écrit « par litre », tu comptes en litres, pas en bouteilles. Un becquerel est écrit « par » quelle durée ? λ doit parler la même langue.",
   "q3": "Dans un hôtel, 1 client sur 100 part chaque heure, et tu en vois partir 8 par heure. Pour retrouver le nombre de clients dans l’hôtel, tu multiplies 8 par 1/100, ou tu le divises ? L’activité, ce sont les départs.",

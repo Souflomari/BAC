@@ -1,10 +1,9 @@
 "use client";
 
 /**
- * RadioactivitePilote — la leçon « décroissance radioactive » (V3), sur le
- * squelette commun. L'élève lance lui-même les dés. Le moteur vit dans
- * `radioactivite-moteur.js` (scènes : `radioactivite-scenes-{a,b,c}.js`),
- * sur `noyau.js`.
+ * RadioactivitePilote : la leçon « décroissance radioactive » (V4, première leçon vitrine), sur le squelette commun.
+ * Le moteur vit dans `radioactivite-moteur.js` (scènes : `radioactivite-scenes-*.js` ; gestes : `gestes.js`), sur
+ * `noyau.js`.
  */
 
 import { PiloteCoquille } from "./PiloteCoquille";
@@ -19,22 +18,22 @@ export function RadioactivitePilote() {
       filieres="SM · PC · SVT"
       exercices="/pilote/radioactivite/exercices"
       monter={monterPilote}
-      touches="← → pour avancer · 1 2 3 pour répondre · L pour lancer"
+      touches="← → pour avancer · 1 2 3 pour répondre · Espace, tenu, pour faire passer le temps"
       pourquoi={
         <>
           <li>
-            <b>Le hasard d’abord, la formule ensuite.</b> C’est toi qui lances les dés&#8239;: la loi{" "}
-            <i>N</i>(<i>t</i>)&#8239;=&#8239;<i>N</i>
-            <sub>0</sub>e<sup>−λ<i>t</i></sup> arrive comme le résumé de ce que tes dés ont fait. Les outils de maths
-            nécessaires (exponentielle, ln) sont rappelés au moment où ils servent.
+            <b>Une énigme, et sa réponse.</b> On trouve un crâne à Jebel Irhoud. Comment connaît-on son âge&#8239;? La
+            leçon y répond à la fin de la datation.
           </li>
           <li>
-            <b>Une énigme, et sa réponse.</b> Pourquoi le gaz de Rutherford s’éteint-il en quelques minutes, quand
-            l’uranium de Becquerel émet encore&#8239;? La leçon y répond à la fin.
+            <b>Le hasard d’abord, la formule ensuite.</b> Tu fais passer le temps, tu traces ta courbe, puis tu la
+            compares à la vraie. La loi <i>N</i>(<i>t</i>)&#8239;=&#8239;<i>N</i>
+            <sub>0</sub>e<sup>−λ<i>t</i></sup> résume ce que tu as vu. L’exponentielle et ln sont rappelés au moment où
+            ils servent.
           </li>
           <li>
-            <b>Le bac en ligne de mire.</b> Écrire une désintégration, l’expression littérale d’abord, un exercice
-            du sujet 2022 commenté, puis trois pièges des copies.
+            <b>Le bac en ligne de mire.</b> Écrire une désintégration, l’expression littérale d’abord, une réponse
+            rédigée sur feuille puis comparée au corrigé, et trois pièges des copies.
           </li>
         </>
       }
