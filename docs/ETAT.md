@@ -33,6 +33,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   chapitre. L'énigme (`EnigmeAccueil.tsx`) se joue au pouce : prédire, puis tenir le bouton et voir partir les atomes.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
+- **L'audit du 25 décembre** ([neuf domaines, seuils fixés avant de mesurer](audits/2026-12-25-audit-complet.md)) : réponses justes
+  (0 clé fausse sur 153 tirées au sort) ; à corriger d'abord, les corrigés d'épreuves de maths et de physique-chimie, qui
+  n'affichent ni les étapes ni le résultat (1 132 questions sur 1 472).
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
