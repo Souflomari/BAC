@@ -51,7 +51,7 @@ export const MODULATION: CatalogueLecon = {
   lecon: "modulation",
   matiere: "physique",
   signature:
-    "cadran-pari,sav-f,sav-lc,hertz-pari,meme-frequence,vide-pari,celerite-em,lumiere,sinus,melange-pari,enveloppe-pari,multiplieur,role-U0,lire-F,entrees,porteuse-pari,taux,taux-num,rappel,surmod-pari,conditions,F-grand-pari,trois-raies,spectre-pari,stations,bouchon-pari,accord,diode,condensateur,rc-pari,rc-glisse,rc-condition,continue-pari,etages,chaine,retour,bac,bac-ed,bac2-role,bac2-c1,bac2-rc,q1,q2,q3,q4,fin",
+    "cadran-pari,sav-f,sav-lc,hertz-pari,meme-frequence,vide-pari,celerite-em,lumiere,sinus,melange-pari,enveloppe-pari,multiplieur,role-U0,lire-F,entrees,porteuse-pari,taux,taux-num,rappel,surmod-pari,conditions,F-grand-pari,trois-raies,spectre-pari,stations,bouchon-pari,accord,diode,condensateur,rc-pari,rc-glisse,rc-condition,continue-pari,etages,chaine,retour,bac,bac-ed,bac2-role,bac2-c1,bac2-rc,bac-redige,q1,q2,q3,q4,fin",
   questions: {
     "cadran-pari": { capacites: [], juste: null, options: [{ t: "de 540 kHz", e: "aucune" }, { t: "de quelques centaines de hertz", e: "aucune" }, { t: "qui dépend de la distance à la s", e: "aucune" }] },
     "sav-f": { capacites: C_FREQ, juste: 0, options: [{ t: "5,0 kHz", e: "aucune" }, { t: "5,0 Hz", e: "modulation.conversions" }, { t: "200 Hz", e: "modulation.lecture-oscillogramme" }] },
