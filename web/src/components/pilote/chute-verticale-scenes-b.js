@@ -99,7 +99,7 @@ export function scenesB(ctx, O, D) {
         for (let i = 1; i <= N; i++) d += `L${X(L[i].t).toFixed(1)} ${Y(L[i].v).toFixed(1)}`;
         c2 = N > 0 ? d : "";
         for (let i = 0; i <= N; i++) E("circle", { cx: X(L[i].t), cy: Y(L[i].v), r: 8, class: "s-ink" }, this.pts);
-        if (ex) { lab(this.l1, X(xmax), Y(vF(xmax, BILLE)) + 74, "valeur exacte", "end"); lab(this.l2, 190, 190, "points : Euler", "start"); }
+        if (p.ex > 0.95) { lab(this.l1, X(xmax), Y(vF(xmax, BILLE)) + 74, "valeur exacte", "end"); lab(this.l2, 190, 190, "points : Euler", "start"); }
       }
       if (j === "vz") {
         c1 = `M${X(0)} ${Y(V0)}L${X(1.6)} ${Y(V0 - G * 1.6)}`;

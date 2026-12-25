@@ -60,7 +60,7 @@ export const CHUTE_VERTICALE: CatalogueLecon = {
     archimede: { capacites: EDF, juste: 0, options: [{ t: "le palier et la pente au départ", e: "aucune" }, { t: "seulement le temps caractéristiq", e: "cv.archimede" }, { t: "seulement la pente au départ", e: "cv.archimede" }] },
     volume: { capacites: EDF, juste: 0, options: [{ t: "g (1 − ρℓ/ρs)", e: "aucune" }, { t: "g ρℓ/ρs", e: "cv.archimede" }, { t: "g (1 − ρs/ρℓ)", e: "cv.archimede" }] },
     quadratique: { capacites: MOD, juste: 0, options: [{ t: "√(m g/k)", e: "aucune" }, { t: "m g/k", e: "cv.v-carre" }, { t: "(m g/k)2", e: "cv.v-carre" }] },
-    experience: { capacites: MOD, juste: 0, options: [{ t: "Comparer les vℓ de deux billes d", e: "aucune" }, { t: "Mesurer avec soin la vℓ d’une se", e: "inattention" }, { t: "Comparer les vℓ d’une bille lâch", e: "inattention" }] },
+    experience: { capacites: MOD, juste: 0, options: [{ t: "Comparer les vℓ de deux billes d", e: "aucune" }, { t: "Mesurer la vℓ d’une seule de ces", e: "inattention" }, { t: "Comparer les vℓ d’une même bille", e: "inattention" }] },
     "trop-vite": { capacites: [], juste: null, options: [{ t: "vers le bas", e: "aucune" }, { t: "vers le haut", e: "aucune" }, { t: "nulle part : elle est nulle", e: "aucune" }] },
     "euler-idee": { capacites: EUL, juste: 0, options: [{ t: "v + a Δt", e: "aucune" }, { t: "v + a", e: "cv.euler-sans-dt" }, { t: "a Δt", e: "cv.euler-terme" }] },
     "euler-a": { capacites: EUL, juste: 0, options: [{ t: "7,5 m·s−2", e: "aucune" }, { t: "10 m·s−2", e: "cv.euler-a-figee" }, { t: "2,5 m·s−2", e: "cv.euler-terme" }] },

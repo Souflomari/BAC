@@ -77,7 +77,7 @@ export function scenesA(ctx, O, D, FIN) {
       this.alt = fx(g, 372, 190, "", "t-cle s-ink", "end");
       this.sol = E("g", {}, g);
       ligne(this.sol, "k-ink", 4, 120, 640, 880, 640);
-      fx(this.sol, 372, 632, "sol", "t-lab s-ink", "end");
+      fx(this.sol, 330, 632, "sol", "t-lab s-ink", "end");
       this.axe = ligne(g, "k-dim", 2, 390, 200, 390, 640, "4 10");
       this.goutte = E("path", { d: "M0 -30 C 10 -14 17 -5 17 5 a17 17 0 0 1 -34 0 C -17 -5 -10 -14 0 -30 Z", class: "s-a" }, g);
       this.n1 = E("g", {}, g); fx(this.n1, 530, 350, "Avec le poids seul :", "t-lab s-ink"); fx(this.n1, 530, 394, "", "t-cle s-ink"); 
@@ -155,8 +155,8 @@ export function scenesA(ctx, O, D, FIN) {
       const t = Math.max(0, p.t + lin(p.u) * p.T);
       const o = { m: p.m, k: p.k, q: p.q, v0: p.v0 };
       const tmax = balle ? T_VOL : T_COURBE;
-      const s = p.deux > 0.5 ? 385 / zF(T_COURBE, { ...BILLE, m: 2 * BILLE.m }) : 390 / zF(T_COURBE, BILLE);
-      const Ye = (tt) => (balle ? 620 - zLibre(tt) * (330 / H_SOMMET) : Math.min(600, 215 + zF(tt, p.deux > 0.5 ? { ...BILLE } : o) * s));
+      const s = p.deux > 0.5 ? 360 / zF(T_COURBE, { ...BILLE, m: 2 * BILLE.m }) : 365 / zF(T_COURBE, BILLE);
+      const Ye = (tt) => (balle ? 620 - zLibre(tt) * (330 / H_SOMMET) : Math.min(600, 240 + zF(tt, p.deux > 0.5 ? { ...BILLE } : o) * s));
       const y = p.mid > 0.5 ? 290 + 150 * lin(p.u) : Ye(Math.min(t, tmax));
       this.tube.setAttribute("x", cx - (p.deux > 0.5 ? 65 : 95)); this.tube.setAttribute("width", p.deux > 0.5 ? 130 : 190);
       this.liq.setAttribute("x", cx - (p.deux > 0.5 ? 65 : 95)); this.liq.setAttribute("width", p.deux > 0.5 ? 130 : 190);
@@ -164,7 +164,7 @@ export function scenesA(ctx, O, D, FIN) {
       poser(this.solL, cx - 110, 644, cx + 110, 644);
       place(this.balle, p.deux > 0.5 ? 175 - 0 : cx, y);
       const bx = p.deux > 0.5 ? 120 : cx;
-      if (p.deux > 0.5) { place(this.balle, 120, y); this.tube2.setAttribute("x", 205); place(this.balle2, 270, Math.min(600, 215 + zF(t, { ...BILLE, m: 2 * BILLE.m }) * s)); }
+      if (p.deux > 0.5) { place(this.balle, 120, y); this.tube2.setAttribute("x", 205); place(this.balle2, 270, Math.min(600, 240 + zF(t, { ...BILLE, m: 2 * BILLE.m }) * s)); }
       show(this.b2, p.deux);
       /* l'axe */
       show(this.axeG, p.ax);

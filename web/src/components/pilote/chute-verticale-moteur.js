@@ -41,7 +41,7 @@ const vi='<i>v</i>',vz='<i>v<sub>z</sub></i>',vl='<i>v</i><sub>ℓ</sub>',ta='τ
 
 const svt=()=>!!S.svt&&['fleches-pari','vlim-pari','lacher'].every(k=>S.first[k]==null)&&!(S.t&&S.t.lacher);
 const FIN_SVT=['Sans air, la masse ne change pas la chute.','Chute libre : seul le poids agit, même en montant.','Les signes suivent l’axe choisi.'];
-const FIN=['Chute libre : seul le poids agit.','Dans un fluide, f grandit avec la vitesse.','Vitesse limite : frottement et Archimède portent le poids.','τ = m/k se lit avec la tangente à l’origine.','La poussée d’Archimède ne change pas τ.','Avec f = k v², la vitesse limite est une racine.','Euler : v + a Δt, et a recalculée.'];
+const FIN=['Chute libre : seul le poids agit.','Dans un fluide, f grandit avec la vitesse.','Vitesse limite : f et Archimède compensent le poids.','τ = m/k se lit avec la tangente à l’origine.','La poussée d’Archimède ne change pas τ.','Avec f = k v², la vitesse limite est une racine.','Euler : v + a Δt, et a recalculée.'];
 scenesA(ctx,O,D,{pc:FIN,svt:FIN_SVT,estSvt:svt});
 scenesB(ctx,O,D);
 
@@ -176,7 +176,7 @@ const STEPS=[
     ['égale à <i>P</i>','Oui : vitesse constante, somme des forces nulle.',1],
     ['nulle','Le frottement ne disparaît pas : la bille va vite, donc <i>f</i> est grande. Elle égale <i>P</i>.']]),
     apres:{html:`<p class="small">La somme est nulle, la vitesse ne change plus : on l’appelle la [[vlim|vitesse limite]] ${vl}.</p><p class="small"><b>Le frottement grandit jusqu’à égaler le poids.</b> La goutte de pluie va donc à vitesse presque constante, bien avant 500 m.</p>`}}},
-{cle:'ed',beat:3,scene:'chute',d:1,set:F({tit:'L’équation différentielle',sub:'axe vers le bas, *f* = *k v*',t:.2,fP:1,ff:1,ax:1,sens:-1}),sujet:'établir l’équation différentielle',
+{cle:'ed',beat:3,scene:'chute',d:1,set:F({tit:'L’équation différentielle',sub:'axe vers le bas, *f* = *k v*',t:.4,fP:1,ff:1,ax:1,sens:-1}),sujet:'établir l’équation différentielle',
   text:['Axe vers le bas, <i>f</i> = <i>k v</i>, poussée d’Archimède négligée. La deuxième loi donne : <span style="white-space:nowrap"><i>m g</i> − <i>k v</i> = <i>m</i> d<i>v</i>/d<i>t</i></span>.',{t:'On obtient :',fort:true}],
   verifie:{...VF([
     ['d<i>v</i>/d<i>t</i> + (<i>k</i>/<i>m</i>) <i>v</i> = <i>g</i>',true,'Oui : on divise par <i>m</i>, puis on passe le terme en <i>v</i> à gauche.'],
@@ -257,8 +257,8 @@ const STEPS=[
   text:['Ton ami dit que le frottement sur cette bille suit <span style="white-space:nowrap"><i>f</i> = <i>k v</i><sup>2</sup></span> ; toi, <span style="white-space:nowrap"><i>f</i> = <i>k v</i></span>.',{t:'Quelle mesure départage les deux ?',fort:true}],
   verifie:{...VF([
     ['Comparer les <i>v</i><sub>ℓ</sub> de deux billes de même taille, l’une deux fois plus lourde',true,'Oui : même taille, donc même <i>k</i>. Si la masse double, avec <i>k v</i>, <i>v</i><sub>ℓ</sub> double ; avec <i>k v</i><sup>2</sup>, elle est multipliée par √2.'],
-    ['Mesurer avec soin la <i>v</i><sub>ℓ</sub> d’une seule de ces billes',false,'Un seul nombre : chaque modèle trouve un <i>k</i> qui le donne. Il faut deux mesures.','Avec un seul nombre, peux-tu rejeter un des deux modèles ?'],
-    ['Comparer les <i>v</i><sub>ℓ</sub> d’une bille lâchée de deux hauteurs',false,'La vitesse limite ne dépend pas de la hauteur de départ, quel que soit le modèle.','La hauteur de départ change-t-elle la vitesse limite ?']])}},
+    ['Mesurer la <i>v</i><sub>ℓ</sub> d’une seule de ces billes, puis recommencer avec soin',false,'Un seul nombre : chaque modèle trouve un <i>k</i> qui le donne. Il faut deux mesures.','Avec un seul nombre, peux-tu rejeter un des deux modèles ?'],
+    ['Comparer les <i>v</i><sub>ℓ</sub> d’une même bille, lâchée de deux hauteurs différentes',false,'La vitesse limite ne dépend pas de la hauteur de départ, quel que soit le modèle.','La hauteur de départ change-t-elle la vitesse limite ?']])}},
 {cle:'trop-vite',beat:4,scene:'courbe',set:{jeu:'entree',tit:'Trop vite à l’entrée',sub:`elle entre à ${n(V_ENTREE,1)},0 m·s^{−1}`,real:0},sujet:'une vitesse plus grande que v_ℓ',
   text:[`La bille de 50 g entre dans le fluide à ${n(V_ENTREE,1)},0 ${u1} ; sa vitesse limite est ${n(VL,1)},0 ${u1}.`,{t:'Son accélération est dirigée…',fort:true}],
   pari:{reveal:[{p:{real:1},d:2400}],...BET([
