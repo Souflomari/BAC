@@ -30,7 +30,7 @@ export const TRANSMISSION: CatalogueLecon = {
   lecon: "transmission",
   matiere: "svt",
   signature:
-    "mendel,f2,ratio,sav-notation,sav-lignee,v-savoir,dominance,echiquier,derniere-case,rapports,lisses-purs,produit,testeur,deux-hypotheses,v-testcross,jaunes,deux-pour-un,letal-calc,deux-genes,orientation,tc-indep,f2-16,retour-556,demarche,demarche-ecrire,rappel,souris-f1,absolu-tc,absolu-f2,vrai-tc,quatre-classes,crossing-over,deux-sur-quatre,pourcentage,parentaux-recombines,cinquante,double,centimorgan,total,trois-genes,v-carte,bac-doc,bac-q1,bac-q2,bac-gametes,bac-erreur,bac-2,bac-2-cases,bac-2-suite,q1,q2,q3,fin",
+    "mendel,f2,ratio,sav-notation,sav-lignee,v-savoir,dominance,echiquier,derniere-case,rapports,lisses-purs,produit,testeur,deux-hypotheses,v-testcross,jaunes,deux-pour-un,letal-calc,deux-genes,orientation,tc-indep,f2-16,retour-556,demarche,demarche-ecrire,rappel,souris-f1,absolu-tc,absolu-f2,vrai-tc,quatre-classes,crossing-over,deux-sur-quatre,pourcentage,parentaux-recombines,cinquante,double,centimorgan,total,trois-genes,v-carte,bac-doc,bac-q1,bac-q2,bac-gametes,bac-erreur,bac-2,bac-2-cases,bac-2-suite,bac-redige,q1,q2,q3,fin",
   questions: {
     mendel: { capacites: [], juste: null, options: [{ t: "toutes lisses", e: "aucune" }, { t: "toutes d’une forme intermédiaire", e: "aucune" }, { t: "moitié lisses, moitié ridées", e: "aucune" }] },
     f2: { capacites: [], juste: null, options: [{ t: "absentes : le ridé a disparu en", e: "aucune" }, { t: "présentes, mais moins nombreuses", e: "aucune" }, { t: "présentes, aussi nombreuses que", e: "aucune" }] },

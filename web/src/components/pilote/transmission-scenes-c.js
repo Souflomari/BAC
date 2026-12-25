@@ -9,7 +9,7 @@
  *   · `quiz`, `end` : copies de meiose-scenes-c.js (les trois pièges ; le bilan).
  * Aucune couleur écrite en dur.
  */
-import { SV22, TROIS, fr, pct, NB } from "./transmission-outils";
+import { SV22, OV20, TROIS, fr, pct, NB } from "./transmission-outils";
 
 export const CARTE_MAX = 30;      // au-delà, la règle d + 0 ne suffit plus : le curseur s'arrête
 const X0 = 70, X1 = 930, CM_MAX = 50;
@@ -91,7 +91,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
   const SUJET22 = [["Croisement 1 : lignée A × lignée C", false], ["F1 : toutes [vg^{+}, b^{+}]", true], ["Croisement 2 : lignée B × lignée C", false], ["deux phénotypes parentaux", "dim"], ["deux phénotypes recombinés", "dim"], ["NB : (vg^{+}, vg) ailes ; (b^{+}, b) corps", "dim"]];
   const SUJET24 = [["Croisement 1 : Dexter × Dexter", false], ["donne 2/3 Dexter et 1/3 Kerry", false], ["Croisement 2 : cornes × sans cornes", false], ["donne une F1 sans cornes", false], ["Croisement 3 : F1 sans cornes et Dexter,", false], ["entre elles ; les deux gènes sont indépendants", false], ["NB : D, d (pattes) ; R, r (cornes)", false]];
   scene("bac", {
-    p: { doc: 0, e1: 0, ex2: 0 },
+    p: { doc: 0, e1: 0, ex2: 0, ov: 0, ovr: 0 },
     build(g) {
       this.ti = titre(g, "Drosophile : ailes et corps", "le document 1 et le croisement 1");
       this.d = E("g", {}, g);
@@ -117,11 +117,21 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       this.markD = E("rect", { x: 420, y: yc(SV22.corps) - 18, width: 100, height: yc(SV22.ailes) - yc(SV22.corps) + 40, rx: 6, class: "reg f-a" }, this.d);
       this.x2 = E("g", {}, g);
       SUJET24.forEach(([t], i) => fx(this.x2, 70, 190 + i * 62, t, i % 2 ? "t-lab s-dim" : "t-lab2 s-ink", "start", i % 2 ? 28 : 30));
+      // SVT 2020 N, exercice 3 : le croisement-test des ovins ; `ovr` montre les deux phénotypes parentaux
+      this.ov = E("g", {}, g);
+      this.ovr = E("rect", { x: 50, y: 306, width: 900, height: 136, rx: 6, class: "reg f-a" }, this.ov);
+      fx(this.ov, 70, 170, "Brebis [D ; S], les deux dominants", "t-lab2 s-ink", "start", 30);
+      fx(this.ov, 70, 220, "× moutons [d ; s], double-récessifs", "t-lab2 s-ink", "start", 30);
+      fx(this.ov, 70, 282, "donnent, en nombre d’agneaux :", "t-lab s-dim", "start", 28);
+      [["oreilles dressées, museau clair", OV20.DS], ["oreilles non dressées, museau sombre", OV20.ds], ["oreilles dressées, museau sombre", OV20.Ds], ["oreilles non dressées, museau clair", OV20.dS]].forEach(([t, n], i) => {
+        fx(this.ov, 70, 350 + i * 66, t, "t-lab s-ink", "start", 30); fx(this.ov, 930, 350 + i * 66, String(n), "t-lab2 s-ink", "end", 32);
+      });
     },
     render() {
       const p = this.p, x2 = clamp(p.ex2, 0, 1);
       this.ti.set(x2 > 0.5 ? "Bovins : pattes et cornes" : "Drosophile : ailes et corps", x2 > 0.5 ? "les trois croisements de l’énoncé" : "le document 1 et le croisement 1");
-      show(this.d, p.doc * (1 - x2)); show(this.x2, x2);
+      if (p.ov > 0.5) this.ti.set("Ovins : oreilles et museau", "le croisement 3, un croisement-test");
+      show(this.d, p.doc * (1 - x2)); show(this.x2, x2); show(this.ov, p.ov); show(this.ovr, p.ovr);
       show(this.mark, p.e1); show(this.markD, p.e1);
     },
   });
