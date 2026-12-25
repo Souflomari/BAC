@@ -16,6 +16,7 @@ import { Link } from "@/components/ui/Lien";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { analyser, bilan, type Action, type Analyse, type Bilan, type Categorie, type DiagnosticConception, type LigneBilan } from "@/lib/apprentissage";
 import { CATALOGUE } from "@/lib/apprentissage-catalogue";
+import { effacerCopies } from "@/lib/hors-ligne/copies";
 import { effacerJournal, lireJournal } from "@/lib/journal";
 import { FILIERE_KEY } from "@/lib/useFiliere";
 import { frenchTypography as fr } from "@/lib/frenchTypography";
@@ -508,6 +509,7 @@ export function OuJEnSuis({ libelles }: { libelles: Record<string, string> }) {
         pret={pret}
         surEffacer={() => {
           effacerJournal();
+          void effacerCopies(); // les pages gardées disent aussi ce qui a été lu
           setInst((p) => ({ journal: [], maintenant: p?.maintenant ?? new Date(), filiere: p?.filiere }));
         }}
       />

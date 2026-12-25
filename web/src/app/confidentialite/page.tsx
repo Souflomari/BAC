@@ -29,6 +29,7 @@ const PARTIES: { titre: string; lignes: string[] }[] = [
       "Ta filière, le thème et la taille du texte.",
       "L’étape où tu t’es arrêté dans chaque leçon ; pour une épreuve blanche, le temps passé et les notes que tu t’es données.",
       "Les étapes vues, les options choisies et si c’était juste, pour calculer la page « Où j’en suis ». Jamais le texte que tu écris.",
+      "Les dernières pages que tu as ouvertes, pour que tu puisses les rouvrir sans réseau. Les plus anciennes s’effacent toutes seules quand elles prennent trop de place.",
       "Rien de cela ne nous est envoyé. Sur un appareil partagé, une autre personne peut donc le voir.",
     ],
   },
@@ -67,7 +68,7 @@ export default function ConfidentialitePage() {
             <Link href="/ou-j-en-suis" className="font-semibold underline underline-offset-4 focus-ring">
               Où j’en suis
             </Link>
-            {fr(", puis « Effacer mes données », tout en bas. Tes réponses, tes reprises de leçon et tes épreuves en cours disparaissent de cet appareil. Pour effacer aussi ta filière et tes réglages, supprime les données du site dans ton navigateur.")}
+            {fr(", puis « Effacer mes données », tout en bas. Tes réponses, tes reprises de leçon, tes épreuves en cours et les pages gardées disparaissent de cet appareil. Pour effacer aussi ta filière et tes réglages, supprime les données du site dans ton navigateur.")}
           </p>
         </section>
       </article>
