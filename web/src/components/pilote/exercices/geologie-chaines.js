@@ -16,8 +16,8 @@ const X = {
 const cap = (...L) => L.flatMap((c) => [`svt-svt ${c}`, `svt-pc 4${c.slice(1)}`]);
 /** Un QCM : [texte, juste ?, explication, erreur], mélangé. */
 const qcm = (h, q, L, indice) => ({ type: "qcm", q, ...(indice ? { indice } : {}), options: h.melange(L.map(([t, ok, fb, erreur]) => (ok ? { t, ok: true, ...(fb ? { fb } : {}) } : { t, fb, ...(erreur ? { erreur } : {}) }))) });
-/** Un item du bac : ses choix gardent l’ordre et les lettres du sujet. */
-const item = (q, L) => ({ type: "qcm", q, options: L.map(([t, ok, fb], i) => ({ t: `${"abcd"[i]}. ${t}`, fb, ...(ok ? { ok: true } : { erreur: X.def }) })) });
+/** Un item du bac : ses mots, ses choix mélangés. Le signe qui ferme chaque choix (« ; » ou « . ») est ôté : mélangé, il désignerait le dernier du sujet. */
+const item = (h, q, L) => qcm(h, q, L.map(([t, ok, fb]) => [t.replace(/\s*[;.]$/, ""), !!ok, fb, X.def]));
 const mille = (n) => (n < 1000 ? String(n) : `${Math.floor(n / 1000)}\u202f${String(n % 1000).padStart(3, "0")}`);
 const TD = "padding:6px 8px 6px 0;border-bottom:1px solid var(--color-border-soft);text-align:left;vertical-align:top";
 const tab = (tete, L) => `<table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:.9375rem;line-height:1.35"><thead><tr>${tete.map((t) => `<th style="${TD};font-weight:700">${t}</th>`).join("")}</tr></thead><tbody>${L.map((r) => `<tr>${r.map((c) => `<td style="${TD}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
@@ -135,7 +135,7 @@ const ex3 = {
       questions: [
         qcm(h, `Qu’est-ce que la zone ${zone} ?`, [["Une klippe : un reste du paquet du dessus", cible === 0, cible === 0 ? "Oui : ses triangles sont tournés vers l’intérieur." : "Ici, les triangles sont à l’extérieur. Le paquet du dessus est donc autour.", X.klippe], ["Une fenêtre : un trou dans le paquet du dessus", cible === 1, cible === 1 ? "Oui : on y voit les roches du dessous." : "Ici, les triangles sont à l’intérieur. Le paquet du dessus est donc dedans.", X.klippe], ["Un pli : une bosse dans le paquet du dessous", false, "Un pli n’a pas de ligne à triangles. Elle marque un contact entre deux paquets.", X.dessus]], "Les triangles sont-ils à l’intérieur, ou autour ?"),
         qcm(h, `On perce au point ${N}, vers le bas. Que rencontre-t-on ?`, [[`Des roches de ${vieux} Ma, puis des roches de ${jeune} Ma`, true, "Oui : du vieux sur du jeune, séparés par le chevauchement."], [`Des roches de ${jeune} Ma, puis des roches de ${vieux} Ma`, false, `Regarde la légende : au point ${N}, en surface, les roches ont ${vieux} Ma.`, X.age], [`Des roches de ${vieux} Ma, puis d’autres encore plus vieilles`, false, "Ce serait un dépôt normal. Mais ce paquet a glissé par-dessus un autre.", X.age]], `Quelles roches vois-tu au point ${N} ? Et sous un paquet déplacé ?`),
-        qcm(h, "Vers où la nappe s’est-elle déplacée ?", [[`Vers ${aL}, sur au moins ${km} km`, true, "Oui : de l’endroit où ces roches se sont formées, jusqu’ici."], [`Vers ${aE}, sur au moins ${km} km`, false, `Ces roches viennent de ${aE}. Dans quel sens ont-elles voyagé ?`, X.sens], [`Vers ${aL}, sur ${Math.round(km / 10)} km au plus`, false, `Le sens est bon. Mais le chemin va du lieu de départ jusqu’à la carte : relis la distance.`, X.sens]], "Pars du lieu où ces roches se sont formées."),
+        qcm(h, "Vers où la nappe s’est-elle déplacée ?", [[`Vers ${aL}, sur au moins ${km} km`, true, "Oui : de l’endroit où ces roches se sont formées, jusqu’ici."], [`Vers ${aE}, sur au moins ${km} km`, false, `Ces roches viennent de ${aE}. Dans quel sens ont-elles voyagé ?`, X.sens], [`Vers ${aL}, sur ${Math.round(km / 10)} km au plus`, false, `Le sens est bon. Mais le chemin va du lieu de départ jusqu’à la carte : relis la distance.`, X.sens], [`Vers ${aE}, sur ${Math.round(km / 10)} km au plus`, false, `Ces roches viennent de ${aE}, et de plus loin que cela. Relis le sens, puis la distance.`, X.sens]], "Pars du lieu où ces roches se sont formées."),
       ],
       correction: [{ t: cible === 0 ? `La zone ${zone} : triangles à l’intérieur, roches de ${V}. C’est une klippe, un reste de la nappe isolé par l’érosion.` : `La zone ${zone} : triangles autour, roches de ${J}. C’est une fenêtre, un trou creusé par l’érosion dans la nappe.` }, { t: `Au point ${N}, on perce la nappe (${vieux} Ma), puis le contact, puis les roches du dessous (${jeune} Ma).` }, { t: `Les roches de la nappe se sont formées ${km} km vers ${aE} : elle a avancé vers ${aL}, sur au moins ${km} km.` }],
     };
@@ -254,9 +254,9 @@ const ex8 = {
   gen(h) {
     const Q = h.melange(QCMS).slice(0, 2), F = h.pick(FAUSSES), V = h.melange(VRAIES).slice(0, 2);
     return {
-      enonce: "Des items de la première partie, tombés au bac SVT. Ils sont recopiés mot pour mot, avec leurs choix. La troisième question réunit trois propositions, prises dans plusieurs sujets.",
+      enonce: "Des items de la première partie, tombés au bac SVT. Ils sont recopiés mot pour mot, avec leurs choix, dans un autre ordre. La troisième question réunit trois propositions, prises dans plusieurs sujets.",
       questions: [
-        ...Q.map((x) => item(`${x.q} <i>(${x.s})</i>`, x.o)),
+        ...Q.map((x) => item(h, `${x.q} <i>(${x.s})</i>`, x.o)),
         qcm(h, "Laquelle de ces propositions est <b>fausse</b> ?", [[F[0], true, F[2]], ...V.map(([t, , fb]) => [t, false, fb, X.def])], "Pour chacune, dis qui est dessus, ou de quoi la croûte est faite."),
       ],
       correction: [...Q.map((x) => ({ t: `${x.c}.` })), { t: `La proposition fausse : ${F[0]} (${F[1]}). ${F[3]}.` }, { t: `Les deux autres sont vraies (${V.map((v) => v[1]).join(" ; ")}).` }],
