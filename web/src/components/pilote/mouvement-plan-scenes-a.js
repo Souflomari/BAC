@@ -11,7 +11,7 @@
  * en y sont les mêmes (aucun angle déformé). Une étiquette ne paraît qu'après ce qu'elle nomme.
  *
  * Jeu `tir`, paramètres :
- *   decor   table (l'énigme) · nav (le navire vu du quai) · champ (tir oblique, sol plat) · 19n · 23r (figures de sujets)
+ *   decor   table (l'énigme) · nav (le navire vu du quai) · champ (tir oblique, sol plat) · 15n · 19n · 23r (figures de sujets)
  *   v0 al h le lancer (m·s⁻¹, degrés, m : hauteur du départ au-dessus de O)
  *   b2      la balle lâchée de l'énigme (0/1) ; m2 une seconde balle lancée de même (elle se pose sur les premiers points)
  *   tau n   l'intervalle (s) ; le nombre d'éclairs montrés (continu : c'est la révélation) ; nmax arrête à la montée
@@ -23,11 +23,11 @@
  *   sm miroir comp ang rep gr   le sommet marqué · le reflet de la montée · les composantes de v⃗₀ · l'arc de α · le repère · le quadrillage (m)
  *   chrono lect   deux lignes de texte calculé       lache  le navire et la pierre (0 → 1)       vlab  le nom du vecteur v⃗₀
  */
-import { G, tir, fr, ENIG, N_ENIG, S23 } from "./mouvement-plan-outils";
+import { G, tir, fr, ENIG, N_ENIG, S15, S23 } from "./mouvement-plan-outils";
 import { outilsDessin } from "./mouvement-plan-dessin";
 
 const NP = 23;                                       // points M₀ à M₂₂ au plus
-const KV = { table: 30, champ: 10, "19n": 4.5, "23r": 6 };      // px par m·s⁻¹
+const KV = { table: 30, champ: 10, "15n": 13, "19n": 4.5, "23r": 6 };      // px par m·s⁻¹
 const KA = 5;                                        // px par m·s⁻² (a⃗)
 const ECH = { table: [1, "1"], champ: [10, "10"] };  // l'échelle des vitesses : valeur du segment
 
@@ -40,6 +40,7 @@ function jeuTir(ctx, O, D) {
   function vue(p) {
     switch (p.decor) {
       case "table": return { k: 380, x0: 200, y0: 150 };
+      case "15n": return { k: 92, x0: 90, y0: 500 };
       case "19n": return { k: 30, x0: 130, y0: 380 };
       case "23r": return { k: 42, x0: 70, y0: 500 };
       default: return p.h > 0.01 ? { k: 52, x0: 120, y0: 560 } : { k: 78, x0: 120, y0: 545 };
@@ -64,6 +65,18 @@ function jeuTir(ctx, O, D) {
       lab(t.gTable, 110, 214, "table", "nw-s s-c", "middle", 22);
       t.gChamp = E("g", {}, g);
       t.gChamp.ground = L(t.gChamp, "k-dim", 3, 40, 545, 970, 545);
+      /* 2015 N, figure 1 : le terrain de golf, à l'échelle ; la trajectoire ne se trace qu'après la réponse */
+      t.g15 = E("g", {}, g);
+      {
+        const k = 92, X0 = 90, Y0 = 500, a = (S15.al * Math.PI) / 180, xA = X0 + S15.OA * k, xB = xA + S15.AB * k * Math.cos(a), yB = Y0 - S15.AB * k * Math.sin(a), xT = xB + S15.BT * k, xC = xT + 90;
+        E("path", { d: `M${X0} ${Y0}L${xA} ${Y0}L${xB.toFixed(1)} ${yB.toFixed(1)}L${(xT - 14).toFixed(1)} ${yB.toFixed(1)}q14 22 28 0L${xC.toFixed(1)} ${yB.toFixed(1)}`, class: "k-ink nofill", "stroke-width": 5, "stroke-linejoin": "round" }, t.g15);
+        L(t.g15, "k-dim", 3, xA, Y0, 930, Y0, { "stroke-dasharray": "10 9" }); fleche(t.g15, "ink", 3).set(926, Y0, 966, Y0, 14); fleche(t.g15, "ink", 3).set(X0, Y0, X0, 190, 14);
+        lab(t.g15, 964, Y0 + 36, "*x*", "nw-l s-ink", "end", 26); lab(t.g15, X0 + 14, 206, "*y*", "nw-l s-ink", "start", 26);
+        const arc = []; for (let i = 0; i <= 10; i++) arc.push([xA + 84 * Math.cos((a * i) / 10), Y0 - 84 * Math.sin((a * i) / 10)]);
+        E("path", { d: ptsPath(arc), class: "k-ink nofill", "stroke-width": 3 }, t.g15); lab(t.g15, xA + 110, Y0 - 14, "α", "nw-l s-ink", "middle", 26);
+        [["O", X0 - 14, Y0 + 32, "end"], ["A", xA, Y0 + 38, "middle"], ["B", xB, yB - 18, "middle"], ["C", xC + 14, yB + 10, "start"], ["T", xT, yB + 54, "middle"]].forEach(([n, x, y, an]) => lab(t.g15, x, y, n, "nw-g s-ink", an, 28));
+        [[xA, Y0], [xB, yB], [xC, yB], [xT, yB]].forEach(([x, y]) => E("circle", { cx: x, cy: y, r: 7, class: "s-ink" }, t.g15));
+      }
       t.g19 = E("g", {}, g);
       {
         const a = (cl, d, w = 6) => E("path", { d, class: `${cl} nofill`, "stroke-width": w, "stroke-linecap": "round" }, t.g19);
@@ -174,6 +187,7 @@ function jeuTir(ctx, O, D) {
       const p = s.p, t = s.tr, dc = p.decor, nav = dc === "nav";
       t.gTable.style.display = dc === "table" ? "" : "none";
       t.gChamp.style.display = dc === "champ" ? "" : "none";
+      t.g15.style.display = dc === "15n" ? "" : "none";
       t.g19.style.display = dc === "19n" ? "" : "none";
       t.g23.style.display = dc === "23r" ? "" : "none";
       t.gNav.style.display = nav ? "" : "none";
@@ -216,7 +230,7 @@ function jeuTir(ctx, O, D) {
       t.g19.P.setAttribute("cx", X(m.portee).toFixed(1)); t.g19.P.setAttribute("cy", v.y0); setT(t.g19.Pl, X(m.portee), v.y0 + 32);
 
       /* trajectoires */
-      const tr = (mm) => poly(mm, v, 0, mm.tVol);
+      const tr = (mm) => poly(mm, v, 0, dc === "15n" ? S15.tT : mm.tVol);   // la balle de golf s'arrête au trou
       t.parP.setAttribute("d", tr(m)); t.parP.style.strokeDashoffset = 1000 * (1 - ou(p.par)); t.parP.style.opacity = p.par > 0.001 ? 1 : 0;
       const mf = tir({ v0: p.v0, al: p.fa, h: p.h });
       t.fantP.setAttribute("d", tr(mf)); t.fantP.style.opacity = p.fant;
@@ -313,6 +327,7 @@ function jeuTir(ctx, O, D) {
         const a = (p.al * Math.PI) / 180, [sx, sy] = dep, L0 = p.v0 * kv, ex = sx + L0 * Math.cos(a), ey = sy - L0 * Math.sin(a);
         const o = ou(p.v0a) * (dc === "table" ? 0 : 1);
         const fig = dc === "19n" || dc === "23r";
+        setFx(t.arcl, dc === "15n" ? "θ" : "α");
         t.v0.set(sx, sy, sx + (ex - sx) * o, sy + (ey - sy) * o, fig ? 20 : 13); t.v0.g.style.opacity = o;
         t.v0.ln.setAttribute("stroke-width", fig ? 7 : 4); t.v0.ln.setAttribute("class", fig ? "k-a" : "k-ink"); t.v0.hd.setAttribute("class", fig ? "s-a" : "s-ink"); t.v0l.setAttribute("class", fig ? "nw-l s-a" : "nw-l s-ink");
         setFx(t.v0l, p.vlab); t.v0l.setAttribute("text-anchor", fig ? "end" : "start"); setT(t.v0l, fig ? ex - 6 : ex + 10, fig ? ey - 28 : ey - 6); t.v0l.style.opacity = o > 0.97 ? 1 : 0;

@@ -119,6 +119,9 @@ S23.Ee = energie(S23.C, S23.ucLu);                                      // 3,3 �
 S23.Em = S23.Et - S23.Ee;                                               // 1,7 × 10⁻⁶ J
 // 2025 N, Ex. 3, Partie 2 (source 2)
 export const S25 = { U0: 10, uA: 7, C0: 1e-6, div: 7e-5, nT: 4, bareme: [0.5, 0.5, 0.5] };
+/* PC 2012 R, Électricité, première partie, question 6 (0,75 pt) : données imprimées E et C ; E_T = ½·C·E² = 0,338 J */
+export const S12 = { E: 12, C: 4.7e-3 };
+S12.ET = 0.5 * S12.C * S12.E ** 2;
 S25.T = S25.nT * S25.div;                             // 2,8 × 10⁻⁴ s
 S25.TFaux1 = S25.div;                                 // 7,0 × 10⁻⁵ s : l'étalon
 S25.TFaux2 = 2 * S25.div;                             // 1,4 × 10⁻⁴ s : la demi-pseudo-période

@@ -22,7 +22,7 @@ import {
   NU_MIN, NU_MAX, NU_MIN_MICRO, NU_MAX_MICRO, NU_MIN_PROD, NU_MAX_PROD, SIN, K_MULT, PM, KPM, U0, SM, FP, FS, TS_, TP, BASE_T, A_AM, M_AM, UMAX, UMIN,
   NB_OSC, RAPPORT_FPFS, FP_DEMI, FP_LENT, NB_OSC_LENT, M_SURMOD, U0_SURMOD, U0_FRONTIERE, SM_COND, U0_COND_FAUX2, U0_COND_FAUX3, RAP, TS_DIV,
   RAIE_LAT, FS_SPECTRE, F1_STATION, F2_STATION, FS_MAX_STATIONS, F_JOINT, N0_BOUCHON, L_ACCORD, C_ACCORD, PI2, C_DET, CRANS_R, I_CRAN_CONT, R_PARI, TAU_PARI,
-  R_COND, TAU_COND, RAPPORT_TP, diagnosticUc, RAPPORT_TS, tauDe, SORTIE_AMP, MOYENNE_UC, S23, S25, Q1, Q2, Q3, Q4, M_FAUX_UMAX, FP_LU_FAUX, FS_LU_FAUX, DUREE_ECRAN, SENS_A, SENS_B, STATIONS,
+  R_COND, TAU_COND, RAPPORT_TP, diagnosticUc, RAPPORT_TS, tauDe, SORTIE_AMP, MOYENNE_UC, S10, S23, S25, Q1, Q2, Q3, Q4, M_FAUX_UMAX, FP_LU_FAUX, FS_LU_FAUX, DUREE_ECRAN, SENS_A, SENS_B, STATIONS,
 } from "./modulation-outils";
 import { scenesA } from "./modulation-scenes-a";
 import { scenesB } from "./modulation-scenes-b";
@@ -456,6 +456,18 @@ const STEPS=[
     [`T_s = ${sciR(S25.Ts,1)} s ; non : τ dépasse T_s`,true,`Oui : T_s = 1/(${fr(S25.fs/1e3,0)} × 10<sup>3</sup>) = ${ms(S25.Ts,2)}, et τ = ${ms(S25.tau,1)} la dépasse. u_C ne redescend pas avec l’enveloppe.`],
     [`T_s = ${fr(S25.TsFaux,1)} s ; oui : τ reste sous T_s`,false,`Tu as gardé ${fr(S25.fs/1e3,0)} au lieu de ${fr(S25.fs/1e3,0)} × 10<sup>3</sup> Hz : f_s est en kilohertz.`,'Écris f_s en hertz avant d’inverser.'],
     [`T_s = ${sciR(S25.Ts,1)} s ; oui : τ ≫ T_p suffit`,false,'Tu n’as vérifié qu’une moitié de la condition. τ doit aussi rester plus petit que T_s.','Compare aussi τ et T_s.']])}},
+{cle:'bac-redige',beat:14,scene:'circuit',set:CI({jeu:'recepteur',tit:'Sujet 2010 N, question 2-2',sub:`f = ${fr(S10.f/1e3,0)} kHz · L = ${fr(S10.L*1e3,1)} mH`}),sujet:'rédiger une vérification : la station est-elle dans la plage du circuit d’accord ?',
+  text:[`Bac PC 2010, session normale, une question neuve. Un montage à trois étages doit recevoir une émission de fréquence f = ${fr(S10.f/1e3,0)} kHz.`,
+    `L’étage X : une bobine, L = ${fr(S10.L*1e3,1)} mH, et un condensateur de capacité C ajustable entre C₁ = ${fr(S10.C1*1e12,1)} pF et C₂ = ${fr(S10.C2*1e12,1)} pF.`,
+    '« S’assurer que l’étage X permet la sélection de l’émission désirée. »'],
+  redige:{sur:1,consigne:'Prends une feuille. Écris ta réponse comme au bac : l’expression littérale d’abord, puis la valeur. Ensuite, on compare.',
+    indices:['« S’assurer », c’est calculer puis comparer. Quelle condition lie la fréquence propre de l’étage X et f ?','Isole C dans f = 1/(2π√(LC)), convertis en unités SI, puis compare à C₁ et C₂.'],
+    lignes:[
+      {t:'J’ai écrit la condition d’accord : la fréquence propre de X égale <i>f</i>, soit <i>f</i>~=~1/(2π√(<i>LC</i>)).',p:0.25},
+      {t:'J’ai l’expression littérale : <i>C</i>~=~1/(4π²·<i>L</i>·<i>f</i>²).',p:0.25},
+      {t:`J’ai la valeur avec son unité : <i>C</i>~≈~${sciR(S10.C,1)}~F, soit environ ${fr(S10.C*1e12,0)}~pF.`,p:0.25},
+      {t:'J’ai comparé et conclu : C₁~<~<i>C</i>~<~C₂, donc l’étage X peut sélectionner l’émission.',p:0.25}],
+    note:`Le sujet compte 1 point pour cette question. Le partage ligne par ligne est le nôtre. Autre méthode juste : les deux fréquences limites, environ ${fr(S10.f2/1e3,0)} kHz pour C₂ et ${fr(S10.f1/1e3,0)} kHz pour C₁, encadrent ${fr(S10.f/1e3,0)} kHz. Leurs expressions et leurs valeurs valent les lignes 2 et 3, l’encadrement vaut la ligne 4.`}},
 
 /* ===== 15. bilan ===== */
 {cle:'q1',beat:15,scene:'quiz',set:{qi:0,rv:0},sujet:'le taux de modulation calculé avec les extrema',
@@ -503,6 +515,7 @@ STEPS.forEach(st=>{
   else st.text=(Array.isArray(st.text)?st.text:[st.text]).filter(x=>x!=null&&x!=='').map(pctP);
   if(st.deriv)st.deriv.forEach(x=>{x.r=pct(ix(x.r));});
   pctOpts(st.pari);pctOpts(st.verifie);
+  if(st.redige){const R=st.redige;R.lignes.forEach(l=>{l.t=pct(ix(l.t)).replace(/~/g,'\u00a0');});R.indices=(R.indices||[]).map(x=>pct(ix(x)));R.note=pct(ix(R.note));}
   if(typeof st.html==='function'){const f=st.html;st.html=()=>pct(ix(f()));}
 });
 

@@ -45,7 +45,7 @@ export const RLC_FORCE: CatalogueLecon = {
   lecon: "rlc-force",
   matiere: "physique",
   signature:
-    "gbf-pari,lodge-pari,sav-test,libre-force,efficace,decalage-pari,phase,impedance,i0-pari,phase-pari,balayage-pari,resonance,rappel,r-pari,aigu-pari,bande,facteur-q,q-r,curseurs,surtension-pari,p-inst,p-moy,facteur-puissance,z-r,demi-puissance,montage,retour,bac,bac-ed,bac2-n0,bac2-n2,bac2-p,q1,q2,q3,fin",
+    "gbf-pari,lodge-pari,sav-test,libre-force,efficace,decalage-pari,phase,impedance,i0-pari,phase-pari,balayage-pari,resonance,rappel,r-pari,aigu-pari,bande,facteur-q,q-r,curseurs,surtension-pari,p-inst,p-moy,facteur-puissance,z-r,demi-puissance,montage,retour,bac,bac-ed,bac2-n0,bac2-n2,bac2-p,bac-redige,q1,q2,q3,fin",
   questions: {
     "gbf-pari": { capacites: [], juste: null, options: [{ t: "à la fréquence du circuit seul", e: "aucune" }, { t: "à la fréquence du GBF, 50 Hz", e: "aucune" }, { t: "aux deux fréquences, mêlées", e: "aucune" }] },
     "lodge-pari": { capacites: [], juste: null, options: [{ t: "pour toutes les positions du cur", e: "aucune" }, { t: "pour une seule position du curse", e: "aucune" }, { t: "d’autant plus que le curseur va", e: "aucune" }] },

@@ -22,7 +22,7 @@ import { AUTREMENT } from "./rlc-libre-autrement";
 import {
   fr, sciH, sciF, TN, outilsRlc, U0, C_F, L_H, R_BOB, R_OHM, RT, T0, IM, ET, U_PARI, F_PARI, XMAX, Z, SQ_LC,
   T_PSEUDO, E_T0, E_TT, E_DISS, E_DISS_FAUX_DU, E_DISS_FAUX_X2, T0_FAUX_LC, T0_FAUX_UNITE, U_T_LU, K_ENT, Q2, S23, S25,
-  PI2_SUJET, CRANS_L, CRANS_C, cransRt, regime, NOM_REGIME, periodePropre, impedance, sciR, I_CRAN_DEPART,
+  S12, sciRF, PI2_SUJET, CRANS_L, CRANS_C, cransRt, regime, NOM_REGIME, periodePropre, impedance, sciR, I_CRAN_DEPART,
 } from "./rlc-libre-outils";
 import { scenesA } from "./rlc-libre-scenes-a";
 import { scenesB } from "./rlc-libre-scenes-b";
@@ -358,6 +358,18 @@ const STEPS=[
     ['½·C₀·(U₀ − u_A)²',false,'L’énergie suit le carré : on fait l’écart des énergies, pas celui des tensions.','L’énergie dissipée est-elle ½·C₀·(ΔU)², ou la différence de deux énergies ?'],
     ['½·C₀·U₀² − ½·C₀·u_A² − ½·L·I_m²',false,'Tu as compté une énergie magnétique. Aux maxima de u_C, i = 0 : ½·L·i² est nulle.','Aux maxima de u_C, que vaut ½·L·i² ?']]),
     apres:{html:`<p>i = 0 aux deux instants, donc E_T = ½·C₀·u_C² ; |E_th| = ${sciR(S25.Ej,1)} J. Ailleurs : ΔE (2022), E_j = |ΔE_t| (2024).</p>`}}},
+{cle:'bac-redige',beat:10,scene:'circuit',set:FL({tit:'Sujet 2012 R, question 6',sub:`*E* = ${fr(S12.E,0)} V · *C* = ${sciRF(S12.C,1)} F`}),sujet:'rédiger la conservation de l’énergie totale',
+  text:[`Bac PC 2012, rattrapage, une question neuve. Le condensateur, chargé sous E = ${fr(S12.E,0)} V, se décharge à t = 0 dans une bobine de résistance négligeable ; C = ${sciR(S12.C,1)} F.`,
+    '« On rappelle que l’énergie totale E_T du circuit est, à chaque instant, la somme des énergies : électrique et magnétique, emmagasinées respectivement dans le condensateur et la bobine. Montrer que l’énergie E_T se conserve. Calculer sa valeur. »'],
+  redige:{sur:0.75,consigne:'Prends une feuille. Écris ta réponse comme au bac : la démonstration d’abord, puis la valeur. Ensuite, on compare.',
+    indices:['Une grandeur se conserve quand sa dérivée par rapport au temps est nulle. Dérive E_T, puis cherche la maille dans le résultat.','À t = 0, le courant est nul : quelle énergie reste-t-il à calculer ?'],
+    lignes:[
+      {t:'J’ai écrit la somme : E_T~=~½·C·u_C²~+~½·L·i², ou <i>q</i>²/(2·C)~+~½·L·i².',p:0.125},
+      {t:'J’ai dérivé, avec i = C·du_C/dt : dE_T/dt~=~i·(u_C~+~L·di/dt).',p:0.125},
+      {t:'J’ai utilisé la maille, u_C~+~L·di/dt~=~0, et conclu : dE_T/dt~=~0, donc E_T se conserve.',p:0.25},
+      {t:'J’ai l’expression littérale : à t~=~0, i~=~0 et u_C~=~E, donc E_T~=~½·C·<i>E</i>².',p:0.125},
+      {t:`J’ai la valeur avec son unité : E_T~≈~${fr(S12.ET,2)}~J.`,p:0.125}],
+    note:'Le sujet compte 0,75 point pour cette question. Le partage ligne par ligne est le nôtre. Tu peux aussi remplacer q(t) et i(t) par leurs expressions : cos² + sin² = 1 donne une somme constante, et vaut les lignes 2 et 3. E_T = <i>Q</i><sub>m</sub>²/(2·C), avec <i>Q</i><sub>m</sub> = C·<i>E</i>, vaut la ligne 4.'}},
 
 /* ===== 11. bilan ===== */
 {cle:'q1',beat:11,scene:'quiz',set:{qi:0,rv:0},sujet:'R mise à tort dans la période propre',
@@ -391,6 +403,7 @@ STEPS.forEach(st=>{
   else st.text=(Array.isArray(st.text)?st.text:[st.text]).filter(x=>x!=null&&x!=='').map(pctP);
   if(st.deriv)st.deriv.forEach(x=>{x.r=pct(ix(x.r));});
   pctOpts(st.pari);pctOpts(st.verifie);
+  if(st.redige){const R=st.redige;R.lignes.forEach(l=>{l.t=pct(ix(l.t)).replace(/~/g,'\u00a0');});R.indices=(R.indices||[]).map(x=>pct(ix(x)));R.note=pct(ix(R.note));}
 });
 
 /* ---------- les mots ---------- */

@@ -18,7 +18,7 @@ import { AUTREMENT } from "./particule-chargee-autrement";
 import {
   fr, TN, TS, sciF, outilsMvt, G, ME, QE, UMA,
   SAV, SAV_AN, SAV_F1, ENI, ENI_E, ENI_B, ENI_GAIN, P_E, PL, PLQ, E_FAUX_PROD, E_FAUX_CM, PL50, PL50L, CE, CER, CER2, DB, DBR,
-  ION, rIon, R_CIBLE, N16, R16, N21, COPIE3,
+  ION, rIon, R_CIBLE, N16, R18, R16, N21, COPIE3,
 } from "./particule-chargee-outils";
 import { scenesA } from "./particule-chargee-scenes-a";
 import { scenesB } from "./particule-chargee-scenes-b";
@@ -517,6 +517,19 @@ return monterLecon(root, (ctx) => {
           html: `<p>Le tableau du sujet donne : ${N16.ions.map(([a, z, s, m]) => `<sup>${a}</sup>${s}²⁺ ${fr(m, 3)} u`).join(" ; ")}. X²⁺ est donc <sup>${N16.ions[0][0]}</sup>${N16.ions[0][2]}²⁺.</p>`,
         },
       } },
+    { cle: "bac-redige", beat: 8, scene: "mobile", set: C("18r", { tit: "Sujet PC 2018 R, question 4", sub: "*m*(He²⁺) = " + sciF(R18.mHe, 2) + " kg" }), sujet: "rédiger la masse d’un ion à partir de deux rayons",
+      text: ["Bac PC 2018, rattrapage, une question neuve. Deux particules, He²⁺ et O²⁻, entrent en A avec la même vitesse *V⃗*, perpendiculaire à *B⃗* ; seule la force de Lorentz agit.",
+        `On a trouvé *R*_{He} = *m*(He²⁺)·*V*/(2·*e*·*B*), puis, sur la figure, *R*_{O}/*R*_{He} = ${R18.rap}. On donne *m*(He²⁺) = ${sciF(R18.mHe, 2)} kg.`,
+        `« Montrer que la masse de la particule O²⁻ est : m(O²⁻) = ${sciF(R18.mO, 2).replace(" × ", ".")} kg . »`],
+      redige: { sur: 1, consigne: "Prends une feuille. Le résultat est donné : ce sont les étapes qui comptent. Ensuite, on compare.",
+        indices: ["Écris le rayon de la trajectoire de O²⁻ comme celui de He²⁺. Quelle est la valeur absolue de sa charge ?", "Fais le rapport des deux rayons, et simplifie tout ce qui est commun."],
+        lignes: [
+          { t: "J’ai écrit le rayon de O²⁻, dont la charge vaut 2·*e* en valeur absolue : *R*_{O}~=~*m*(O²⁻)·*V*/(2·*e*·*B*).", p: 0.25 },
+          { t: "J’ai fait le rapport, où *V*, *e* et *B* se simplifient : *R*_{O}/*R*_{He}~=~*m*(O²⁻)/*m*(He²⁺).", p: 0.25 },
+          { t: `J’ai l’expression littérale : *m*(O²⁻) = (*R*_{O}/*R*_{He})·*m*(He²⁺) = ${R18.rap}·*m*(He²⁺).`, p: 0.25 },
+          { t: `J’ai fait le calcul : ${R18.rap}~×~${sciF(R18.mHe, 2).replace(/ /g, "~")} ≈~${sciF(R18.mO, 2).replace(/ /g, "~")}~kg, la valeur annoncée.`, p: 0.25 },
+        ],
+        note: "Le sujet compte 1 point pour cette question. Le partage ligne par ligne est le nôtre. Écrire *R*_{O} = 4·*R*_{He}, remplacer les deux rayons, puis simplifier vaut la ligne 2." } },
     { cle: "sm16-a", beat: 8, scene: "mobile", tag: SM, set: C("16r", { tr: 1, tit: "Sujet SM 2016 R, partie I", sub: "schéma, pas à l’échelle" }), html: passer("q1"), sujet: "O'M = D·tan θ",
       text: [horsPC, "Dans ce sujet, *d* est la longueur des plaques et ℓ leur écart. *D* va de I à l’écran.", `Question 1-2 (${bR[1]} pt) : « Montrer que la déviation électrique O'M d’un électron s’écrit : […] »`],
       deriv: [
@@ -637,6 +650,7 @@ return monterLecon(root, (ctx) => {
     } else st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
     if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); });
     pctOpts(st.pari); pctOpts(st.verifie);
+    if (st.redige) { const R = st.redige; R.lignes.forEach((l) => { l.t = pct(ix(l.t)).replace(/~/g, "\u00a0"); }); R.indices = (R.indices || []).map((x) => pct(ix(x))); R.note = pct(ix(R.note)); }
   });
 
   /* ---------- fiches de mots ---------- */

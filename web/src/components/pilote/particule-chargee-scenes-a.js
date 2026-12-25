@@ -20,7 +20,7 @@
  *   B       le champ (T)     ctr tri  le centre et les rayons ; le triangle     f0  F⃗ à l'entrée, en pointillé     tr2  la seconde trace
  *   rv      la révélation d'un décor simple        lect  une ligne de texte calculé, en bas
  */
-import { SAV, ENI, ENI_E, ENI_B, PL, DB, CE, ION, R_CIBLE, N16, N21, rIon, plaques, cercle, sinD, cosD, fr, sciF } from "./particule-chargee-outils";
+import { SAV, ENI, ENI_E, ENI_B, PL, DB, CE, ION, R_CIBLE, N16, R18, N21, rIon, plaques, cercle, sinD, cosD, fr, sciF } from "./particule-chargee-outils";
 import { outilsDessin } from "./mouvement-plan-dessin";
 
 const NF = 4;
@@ -322,6 +322,22 @@ export function scenesA(ctx, O) {
         E("circle", { cx: 880, cy: 160, r: 20, class: "k-ink nofill", "stroke-width": 3.5 }, g); lab(g, 916, 172, "*B⃗*", "nw-g s-ink", "start", 32); t.pb = E("circle", { cx: 880, cy: 160, r: 7, class: "s-a" }, g);
       },
       draw(p, t) { t.f.set(t.x, t.y, t.x + 170 * ou(p.f), t.y, 18); show(t.fl, ou(p.f * 2 - 1)); show(t.pb, p.rv); },
+    },
+
+    /* PC 2018 R, figure 1 : l'axe gradué sans nombres, les deux demi-cercles depuis A */
+    "18r": {
+      build(g) {
+        const u = 70, x = 290, y = 540, x0 = x - 3 * u;
+        L(g, "k-ink", 3, x0, y, x0 + 12 * u, y);
+        for (let i = 0; i <= 120; i++) { const X = x0 + (i * u) / 10, m = i % 10 ? 7 : 14; L(g, "k-ink", i % 10 ? 1.2 : 3, X, y - m, X, y + m); }
+        const demi = (d, s) => { const r = (d * u) / 2; return `M${x} ${y}A${r} ${r} 0 0 ${s > 0 ? 1 : 0} ${x + s * d * u} ${y}`; };
+        chemin(g, "k-ink", 5).setAttribute("d", demi(R18.dO, 1)); chemin(g, "k-ink", 5).setAttribute("d", demi(R18.dHe, -1));
+        lab(g, x + 6.9 * u, y - 250, "(1)", "nw-g s-ink", "start", 32); lab(g, x - 1.75 * u, y - 84, "(2)", "nw-g s-ink", "end", 32);
+        [["C", x - R18.dHe * u], ["A", x], ["D", x + R18.dO * u]].forEach(([n, X]) => lab(g, X, y + 50, n, "nw-g s-ink", "middle", 32));
+        fleche(g, "ink", 6).set(x, y, x, y - 130, 18); lab(g, x - 16, y - 122, "*V⃗*", "nw-g s-ink", "end", 32);
+        E("circle", { cx: 130, cy: 200, r: 20, class: "k-ink nofill", "stroke-width": 3.5 }, g); L(g, "k-ink", 3.5, 116, 186, 144, 214); L(g, "k-ink", 3.5, 116, 214, 144, 186); lab(g, 166, 212, "*B⃗*", "nw-g s-ink", "start", 32);
+      },
+      draw() {},
     },
 
     /* SM 2016 R, figure 1 : le schéma du sujet, sans échelle ; les lettres du sujet (d : longueur, ℓ : écart) */

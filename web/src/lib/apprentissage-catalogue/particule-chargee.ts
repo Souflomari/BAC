@@ -30,7 +30,7 @@ export const PARTICULE_CHARGEE: CatalogueLecon = {
   lecon: "particule-chargee",
   matiere: "physique",
   signature:
-    "couloirs-pari,poids,sav-test,thomson-pari,e-u-d,analogie,trajectoire-e,sortie,apres-plaques,deflexion,double-vitesse,immobile-pari,lorentz,sens-main,sens-electron,tourne-pari,tangente,champ-double,rayon,cercle,rappel,deux-ions,lire-trace,sortie-b,deflexion-b,ecran-b,retour,bac,bac-ed,bac-a,bac-b,sm16-a,sm16-b,sm16-c,sm21,q1,q2,q3,fin",
+    "couloirs-pari,poids,sav-test,thomson-pari,e-u-d,analogie,trajectoire-e,sortie,apres-plaques,deflexion,double-vitesse,immobile-pari,lorentz,sens-main,sens-electron,tourne-pari,tangente,champ-double,rayon,cercle,rappel,deux-ions,lire-trace,sortie-b,deflexion-b,ecran-b,retour,bac,bac-ed,bac-a,bac-b,bac-redige,sm16-a,sm16-b,sm16-c,sm21,q1,q2,q3,fin",
   questions: {
     "couloirs-pari": { capacites: [], juste: null, options: [{ t: "des deux couloirs", e: "aucune" }, { t: "d’un seul couloir", e: "aucune" }, { t: "d’aucun des deux", e: "aucune" }] },
     poids: { capacites: E, juste: 0, options: [{ t: "environ 1014 fois plus petit", e: "aucune" }, { t: "environ 1014 fois plus grand", e: "inattention" }, { t: "du même ordre de grandeur", e: "pch.poids-important" }] },
