@@ -31,7 +31,7 @@ export const DOSAGE: CatalogueLecon = {
   lecon: "dosage",
   matiere: "physique",
   signature:
-    "goutte,combien,question,sav-test,sav-rappel,equation,fleche-K,totale,montage,avant-E,tableau-avant,pari-E,equivalence,ca,apres-E,pHE,allure,lent,saut,base-faible,rappel,tangentes,derivee,demi,rapport,pourcent,indicateur,bande,choix,bbt,dilution,masse,etiquette,etiquette-ccl,ceq,retour-goutte,retour-volume,bac,bac-lecture,bac-ca,bac-ind,bac-rapport,bac-2a,bac-2b,bac-2c,q1,q2,q3,fin",
+    "goutte,combien,question,sav-test,sav-rappel,equation,fleche-K,totale,montage,avant-E,tableau-avant,pari-E,equivalence,ca,apres-E,pHE,allure,lent,saut,base-faible,rappel,tangentes,derivee,demi,rapport,pourcent,indicateur,bande,choix,bbt,dilution,masse,etiquette,etiquette-ccl,ceq,retour-goutte,retour-volume,bac,bac-lecture,bac-ca,bac-ind,bac-rapport,bac-2a,bac-2b,bac-2c,bac-redige,q1,q2,q3,fin",
   questions: {
     goutte: { capacites: [], juste: null, options: [{ t: "ne change rien de visible : il f", e: "aucune" }, { t: "donne une teinte pâle, qui fonce", e: "aucune" }, { t: "fait virer tout le bécher au ros", e: "aucune" }] },
     combien: { capacites: [], juste: null, options: [{ t: "12 mL", e: "aucune" }, { t: "24 mL", e: "aucune" }, { t: "6 mL", e: "aucune" }] },

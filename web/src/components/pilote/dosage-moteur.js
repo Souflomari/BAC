@@ -3,7 +3,7 @@
 /**
  * Leçon « Le dosage acido-basique », V3 (plan : docs/refonte/specs/dosage-acido-basique.md).
  *
- * Onze parties, 49 étapes (sans la partie optionnelle de conductimétrie) : l'énigme (une goutte fait virer tout le bécher),
+ * Onze parties, 50 étapes (sans la partie optionnelle de conductimétrie) : l'énigme (une goutte fait virer tout le bécher),
  * ce qu'il faut savoir (sautable), la réaction du dosage (équation, K, τ ≈ 1, montage),
  * dans le bécher (jeton par jeton, équivalence, C_A), la courbe pH = f(V_B) et base faible, repérer
  * l'équivalence (rappel, tangentes, dérivée, demi-équivalence, rapport, pourcentage), l'indicateur coloré,
@@ -21,7 +21,7 @@ import {
   V_AV_G, V_AP_G, DV_SAUT, V_AV_ENT, V_LENT_1, V_LENT_2, V_APRES, DV_APRES, DPH_DOUBLE, PH_EX_IND,
   PH_0, PH_4, PH_6, PH_8, PH_AV_G, PH_E, PH_AP_G, PH_20,
   SAV, COMB, K_DOS, K_FAUX_INV, K_FAUX_PROD, TOT, TAB_AV, CA_STEP, DEMI, POURCENT,
-  IND, VIR_LECON, RET_V, S18, S20, S22, S24, S25, phL,
+  IND, VIR_LECON, RET_V, S18, S20, S22, S23R, S24, S25, phL,
 } from "./dosage-outils";
 import { scenesA } from "./dosage-scenes-a";
 import { scenesB } from "./dosage-scenes-b";
@@ -132,9 +132,11 @@ return monterLecon(root, (ctx) => {
   });
 
   /* états complets de chaque scène */
+  const mth = (tex, alt) => `<span class="m" data-tex="${ctx.esc(tex)}">${alt}</span>`;   // une formule dans une phrase citée
+  const vb23 = fr(S23R.VB, 0), va23 = fr(S23R.VA, 0), c23 = sciH(S23R.CA, 0), n23B = sciH(S23R.nB, 0), n23A = sciH(S23R.nA, 0);
   const DO = (o) => ({ jeu: "enigme", V: V_AV_G, ind: 1, jet: 0, phm: 0, cv: 0, lab: 0, zoom: 0, pe: 0, p7: 0, ghost: -1, ch: "", cas: "s25", rv: 0, hl: 0, eqc: 0, reac: 1, dec: 2, sub: "", ...o });
   const PV = (o) => ({ jeu: "lecon", curve: 1, tg: 0, med: 0, pe: 0, der: 0, demi: 0, lect: 0, bandeMin: 0, bandeMax: 0, bandePos: 0, bandeShow: 1, bandeLab: "", p7: 0, ptV: -1, curV: -1, rv: 0, axeMode: "predom", sub: "", ...o });
-  const TB = (o) => ({ mode: "avant", cases: 12, rv: 0, fx: -1, sub: "", ...o });
+  const TB = (o) => ({ mode: "avant", cases: 12, rv: 0, fx: -1, vide: 0, sub: "", ...o });
 
   function rappelGoutte() {
     const j = S.first.goutte;
@@ -662,6 +664,20 @@ return monterLecon(root, (ctx) => {
           [`${s24Ann} g`, false, "Tu as recopié la masse annoncée. Le comprimé a réagi avec l’air : on calcule la masse restante.", "Pourquoi le sujet fait-il un dosage plutôt que lire l’étiquette ?"],
         ]),
       } },
+    { cle: "bac-redige", beat: 9, scene: "table", set: TB({ mode: "s2023", cases: 0, vide: 1 }), sujet: "rédiger le rapport des concentrations (sujet 2023)",
+      text: [`Un autre sujet, sans aide : Bac PC 2023, session de rattrapage. Dans le bécher : V_B = ${vb23} mL de triméthylamine (CH₃)₃N, une base.`, `Attention aux lettres : ici, V_A est le volume versé. C’est de l’acide chlorhydrique, avec C_A = ${c23} mol·L⁻¹. On a trouvé C_B = ${c23} mol·L⁻¹ avec l’équivalence.`],
+      html: () => `<div class="ds-copie"><p>${ctx.html(`(${fr(S23R.bareme, 2)} pt) « En se basant sur le tableau d’avancement de la réaction de dosage, trouver la valeur du rapport `)}${mth(tx`\dfrac{[(\mathrm{CH_3})_3\mathrm{NH}^+_{(aq)}]}{[(\mathrm{CH_3})_3\mathrm{N}_{(aq)}]}`, "[(CH₃)₃NH⁺(aq)] / [(CH₃)₃N(aq)]")} ${ctx.html(pct(ix(`pour V_A = ${va23} mL. »`)))}</p></div>`,
+      etats: [{ p: { cases: 12 } }],   // ce que « comparer » révèle, pour le cadrage
+      redige: {
+        sur: S23R.bareme, p: { cases: 12 }, consigne: "Prends une feuille. Écris le tableau d’avancement, puis le rapport. Ensuite, on compare.",
+        indices: [`À V_A = ${va23} mL, combien de moles de chaque réactif as-tu mises ? Lequel disparaît en premier ?`, "Une réaction de dosage est-elle totale ? Écris ce qui reste et ce qui s’est formé. Les deux espèces sont dans le même volume."],
+        lignes: [
+          { t: `J’ai écrit les quantités de départ : <span class="nw">C_B V_B = ${n23B} mol</span> de base et <span class="nw">C_A V_A = ${n23A} mol</span> d’ions H₃O⁺.`, p: 0.25 },
+          { t: `J’ai écrit que H₃O⁺ est limitant et que la réaction est totale : <span class="nw">x_max = ${n23A} mol</span>.`, p: 0.25 },
+          { t: `J’ai écrit qu’il reste <span class="nw">${sciH(S23R.reste, 0)} mol</span> de (CH₃)₃N et qu’il s’est formé <span class="nw">${n23A} mol</span> de (CH₃)₃NH⁺, dans le même volume : le rapport vaut ${fr(S23R.rapport, 0)}.`, p: 0.25 },
+        ],
+        note: `Reconnaître la demi-équivalence donne aussi ${fr(S23R.rapport, 0)}, mais le sujet demande le tableau. Il compte ${fr(S23R.bareme, 2)} point ; le partage ligne par ligne est le nôtre.`,
+      } },
 
     /* ===== 10. Bilan (4 étapes) ===== */
     { cle: "q1", beat: 10, scene: "phv", set: PV({ jeu: "s22", curve: 1, der: 1, rv: 0 }), sujet: "lire V_bE au sommet du pic, pas au bout d’une flèche",
@@ -737,6 +753,7 @@ return monterLecon(root, (ctx) => {
       st.text = () => { const v = f(); return (Array.isArray(v) ? v : [v]).filter((x) => x != null && x !== "").map(pctP); };
     } else st.text = (Array.isArray(st.text) ? st.text : [st.text]).filter((x) => x != null && x !== "").map(pctP);
     if (st.deriv) st.deriv.forEach((x) => { x.r = pct(ix(x.r)); });
+    if (st.redige) { const R = st.redige; R.consigne = pct(ix(R.consigne)); R.note = pct(ix(R.note)); R.indices = R.indices.map((x) => pct(ix(x))); R.lignes.forEach((l) => { l.t = pct(ix(l.t)); }); }
     pctOpts(st.pari); pctOpts(st.verifie);
   });
 
