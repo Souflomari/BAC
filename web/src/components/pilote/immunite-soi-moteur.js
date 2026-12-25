@@ -48,6 +48,8 @@ const liste = (L) => `<div class="pari-k">Compare avec ta feuille</div><ul class
 /* ---------- les chaînes à construire ----------
    M : les maillons, dans l'ordre ; X : [maillon en trop, retour] ; ordre : l'ordre des boutons ; I : l'indice si le maillon choisi n'est pas le suivant ;
    phrase : les maillons forment une phrase ; P : ce que la scène montre après chaque maillon. */
+/** ne se coupe pas en bout de ligne */
+const IFN = "<span class=\"im-nc\">IFN-γ</span>";
 const CHAINES = {
   "cmh-def": { phrase: 1, M: ["Un ensemble de gènes", "qui contrôlent", "les marqueurs membranaires CMH."], X: [["Un ensemble d’anticorps", "Regarde la figure : à gauche, c’est une région d’un chromosome."], ["les marqueurs des groupes sanguins.", "Les groupes sanguins ont leurs propres gènes, ailleurs. Ici, quel nom porte la région ?"]], ordre: [2, 3, 1, 4, 0],
     I: ["Commence par dire ce que c’est, à gauche de la figure.", "Que font ces gènes ? Cherche le verbe.", "Finis par ce qu’ils commandent, à droite de la figure."],
@@ -58,7 +60,7 @@ const CHAINES = {
   schema: { M: MAILLONS.map((x) => x), X: [["des anticorps sont sécrétés", "Les anticorps arrivent plusieurs jours après. Ici, tout se passe dans les premières heures."]], ordre: [3, 1, 5, 4, 0, 2], P: MAILLONS.map((_, i) => ({ n: i + 1 })),
     I: ["Pars de ce qui déclenche tout.", "Comment les vaisseaux sont-ils prévenus ?", "Que font alors les vaisseaux ?", "Que laisse passer un vaisseau élargi ?", "Finis par ce que font ces cellules."],
     suite: `<p>Une flèche veut dire « provoque ». Garde ce sens dans tous tes schémas.</p><p>Et le complément ? Il rejoint la chaîne deux fois : il attire les phagocytes, et il marque les microbes à avaler.</p>` },
-  "bac24-copie": { phrase: 1, M: [`Au niveau de la tumeur, l’IFN-γ est à ${fr(THC.tumeur[1])} dans le lot 2,`, `alors qu’il est à ${fr(THC.tumeur[0])} chez le témoin.`, `Au niveau de la rate, il est à ${fr(THC.rate[1])} dans le lot 2,`, `contre ${fr(THC.rate[0])} chez le témoin.`, "Donc le THC diminue la sécrétion de l’IFN-γ."], X: [["et il est faible.", "Faible par rapport à quoi ? Il faut l’autre lot."], ["Donc le THC tue les cellules qui sécrètent l’IFN-γ.", "Le tableau mesure une quantité d’IFN-γ. Il ne dit rien de ces cellules."]], ordre: [3, 5, 0, 6, 4, 1, 2],
+  "bac24-copie": { phrase: 1, M: [`Au niveau de la tumeur, l’${IFN} est à ${fr(THC.tumeur[1])} dans le lot 2,`, `alors qu’il est à ${fr(THC.tumeur[0])} chez le témoin.`, `Au niveau de la rate, il est à ${fr(THC.rate[1])} dans le lot 2,`, `contre ${fr(THC.rate[0])} chez le témoin.`, `Donc le THC diminue la sécrétion de l’${IFN}.`], X: [["et il est faible.", "Faible par rapport à quoi ? Il faut l’autre lot."], [`Donc le THC tue les cellules qui sécrètent l’${IFN}.`, "Le tableau mesure une quantité d’IFN-γ. Il ne dit rien de ces cellules."]], ordre: [3, 5, 0, 6, 4, 1, 2],
     I: ["Commence par la première colonne du tableau.", "Tu as la valeur du lot 2. À quoi la compares-tu ?", "Passe à la deuxième colonne.", "Même geste : la valeur du témoin.", "Après la comparaison, l’effet, en une phrase."],
     suite: `Le corrigé (0,5 + 0,5 pt) :${cite("« La concentration de l’IFN-ɤ dans la rate et dans la tumeur chez le lot 2 est faible par rapport au lot 1 (témoin) dont la concentration est plus forte »", "« La THC entraine la diminution de la sécrétion des IFN-ɤ par certaines cellules immunitaires »")}<p>Il ne cite pas les valeurs. Les écrire rend ta comparaison précise.</p>` },
   seul16: { phrase: 1, M: ["La concentration du virus augmente rapidement", "jusqu’à une valeur maximale au 2ᵉ jour.", "Elle reste constante jusqu’au 5ᵉ jour,", "puis elle diminue jusqu’à s’annuler au 9ᵉ jour."], X: [["jusqu’à une valeur maximale au 5ᵉ jour.", "Suis la courbe : à quel jour cesse-t-elle de monter ?"], ["car les anticorps détruisent le virus.", "C’est une explication. La question demande de décrire."]], ordre: [2, 4, 0, 5, 3, 1],
@@ -203,7 +205,7 @@ const STEPS = [
     ["Du groupe B", false, "Avec anti-B, rien ne se colle. Ces globules ne portent donc pas B.", "Quelle goutte montre des paquets ?"],
     ["Du groupe AB", false, "Il faudrait des paquets dans les deux gouttes.", "Combien de gouttes montrent des paquets ?"],
     ["Du groupe O", false, "Sans marqueur, aucune goutte ne ferait de paquets.", "Que ferait un sang sans marqueur dans la goutte de gauche ?"]]) } },
-{ cle: "abo-don", beat: 3, scene: "flacons", set: { jeu: "don", t: 0, ti: "Une transfusion à éviter ?", su: "" }, sujet: "ce que vise le plasma",
+{ cle: "abo-don", beat: 3, scene: "flacons", set: { jeu: "don", t: 0, ti: "Une transfusion", su: "" }, sujet: "ce que vise le plasma",
   text: ["Un blessé est du groupe O. Ses globules n’ont aucun marqueur. Son plasma contient des anti-A et des anti-B.", { t: "On lui passe des globules du groupe A. Que deviennent-ils ?", fort: true }],
   pari: { reveal: [{ p: { t: 1 }, d: 1600 }], apres: { html: "Cherche toujours deux choses : le marqueur <b>du donneur</b>, et l’anticorps <b>du receveur</b>. Des globules O passés à un blessé du groupe B seraient gardés : ils n’ont rien à viser. Deux groupes différents peuvent donc aller ensemble." }, ...BET([
     ["Détruits : son plasma vise le marqueur A", "Oui : les anti-A du blessé se fixent sur les globules reçus.", 1],
@@ -217,14 +219,14 @@ const STEPS = [
     ["Rejeté : d’autres marqueurs sont différents", "Oui : le CMH de l’inconnu porte des molécules absentes chez le malade.", 1]]) } },
 { cle: "inconnus", beat: 3, scene: "cellule", set: { jeu: "famille", ti: "Un gène du CMH, deux allèles sur des milliers", su: SCHEMA }, sujet: "la diversité du CMH",
   text: ["Deux inconnus n’ont presque jamais le même CMH.", { t: "Pourquoi ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: () => `${pariJumeau()}Au bac 2024 (0,5 pt), les gènes du CMH sont…${cite("« Multi-alléliques avec codominance. »")}Multi-alléliques : beaucoup d’allèles pour chaque gène.` }, ...VF([
+  pari: { label: "Réponds", apres: { get html() { return `${pariJumeau()}Au bac 2024 (0,5 pt), les gènes du CMH sont…${cite("« Multi-alléliques avec codominance. »")}Multi-alléliques : beaucoup d’allèles pour chaque gène.`; } }, ...VF([
     ["Chaque gène du CMH a beaucoup d’allèles", true, "Oui : des milliers pour certains. Et il y a plusieurs gènes. Deux inconnus ont très peu de chances de tomber pareil."],
     ["Chaque personne a ses propres gènes du CMH", false, "Nous avons tous les mêmes gènes du CMH. Ce sont les versions qui diffèrent.", "Gène ou allèle : lequel des deux change d’une personne à l’autre ?"],
     ["Chaque infection modifie les gènes du CMH", false, "Une infection change les peptides montrés. Les gènes du CMH restent les mêmes.", "Repense à la cellule infectée : qu’est-ce qui avait changé ?"]]) } },
 { cle: "tri", beat: 3, scene: "cellule", set: { jeu: "une", vir: 0, pep: 0, ti: "Pour comparer : ta cellule, saine", su: SCHEMA }, ctl: "tri", need: () => S.imTr.n >= CARTES.length, needLabel: "Range les six cartes", sujet: "ranger soi et non-soi",
   text: ["Six cartes, trois tas. « C’est étranger » ne suffit pas : cherche quelle molécule le corps verrait.", { t: "Où ranges-tu chaque carte ?", fort: true }] },
-{ cle: "rappel", beat: 3, scene: "cellule", tag: "Pause", set: { jeu: "trois", r: 0, ti: "Trois cellules de peau", su: "CMH et peptides cachés" }, sujet: "le support et ce qu’il porte",
-  text: ["Sans revenir en arrière. Tu compares deux cellules à ta cellule saine : celle d’un inconnu, et la tienne, infectée.", { t: "Qu’est-ce qui les distingue de ta cellule saine ?", fort: true }],
+{ cle: "rappel", beat: 3, scene: "cellule", tag: "Pause", set: { jeu: "trois", r: 0, ti: "Trois cellules de peau", su: SCHEMA }, sujet: "le support et ce qu’il porte",
+  text: ["Sans revenir en arrière. Ce que ces cellules montrent est caché. Tu compares à ta cellule saine deux autres cellules : celle d’un inconnu, et la tienne, infectée.", { t: "Qu’est-ce qui les distingue de ta cellule saine ?", fort: true }],
   verifie: { reveal: [{ p: { r: 1 }, d: 700 }], ...VF([
     ["Chez l’inconnu, le CMH ; chez l’infectée, des peptides", true, "Oui : un autre support d’un côté, un autre contenu de l’autre."],
     ["Chez l’inconnu, des peptides ; chez l’infectée, le CMH", false, "C’est inversé. Tes gènes du CMH ne changent pas quand un virus entre.", "Un virus entre dans ta cellule. Change-t-il tes gènes du CMH ?"],
@@ -254,13 +256,13 @@ const STEPS = [
 { cle: "phago-ordre", beat: 4, scene: "cellule", set: { jeu: "phago", n: 0, ti: "Une bactérie avalée, en quatre images", su: SCHEMA }, ctl: "chaine", need: chaineFaite("phago-ordre"), needLabel: "Nomme les quatre images", sujet: "les étapes de la phagocytose",
   text: ["Regarde les images 1 à 4, dans l’ordre.", { t: "Donne son nom à chaque image.", fort: true }] },
 { cle: "serum-pari", beat: 4, scene: "flacons", tag: "Bordet, 1895", set: { jeu: "tubes", r: 0, ti: "Trois tubes et des bactéries", su: "" }, sujet: "l’expérience de Bordet",
-  text: ["Le [[serum|sérum]] d’un animal immunisé contient des anticorps. Il détruit des bactéries. Chauffé à 55 °C, il ne les détruit plus.", "Bordet y ajoute un peu de sérum frais, d’un animal jamais immunisé.", { t: "Que deviennent les bactéries ?", fort: true }],
+  text: ["Le [[serum|sérum]] d’un animal immunisé contient des anticorps. Il détruit des bactéries. Chauffé à 55\u00a0°C, il ne les détruit plus.", "Bordet y ajoute un peu de sérum frais, d’un animal jamais immunisé.", { t: "Que deviennent les bactéries ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 1000 }], apres: { html: "Les anticorps résistent à cette chaleur. Ce qu’elle détruit, c’est le [[complement|complément]] : des protéines que tout sérum frais contient, même sans infection." }, ...BET([
     ["Elles survivent : cet animal n’est pas immunisé", "Il n’a pas les bons anticorps, c’est vrai. Mais le sérum chauffé les contient encore. Il lui manquait autre chose."],
     ["Elles meurent : ce sérum apporte des anticorps", "Elles meurent, mais pas pour cela : un animal jamais immunisé n’a pas ces anticorps."],
     ["Elles meurent : ce sérum rend ce qui était détruit", "Oui : la chaleur avait enlevé quelque chose que le sérum frais apporte.", 1]]) } },
 { cle: "serum-temoin", beat: 4, scene: "flacons", set: { jeu: "tubes", r: 1, ti: "Trois tubes et des bactéries", su: "" }, sujet: "choisir un tube témoin",
-  text: ["Un doute reste. Le sérum frais, sans rien d’autre, détruit peut-être déjà ces bactéries.", { t: "Quel tube faut-il ajouter pour le savoir ?", fort: true }],
+  text: ["Dans le troisième tube, deux liquides sont mélangés. Un doute reste : faut-il vraiment les deux ?", { t: "Quel tube faut-il ajouter pour le savoir ?", fort: true }],
   pari: { label: "Réponds", ...VF([
     ["Des bactéries et le sérum frais seul", true, "Oui : c’est un témoin. S’il ne détruit rien seul, c’est bien le mélange qui agit."],
     ["Des bactéries et le sérum chauffé seul", false, "Ce tube existe déjà : c’est le deuxième.", "Regarde les trois tubes : lequel de ceux proposés existe déjà ?"],
@@ -297,7 +299,7 @@ const STEPS = [
     ["Comparer la tumeur et la rate du lot 1", false, "Les deux colonnes n’ont pas la même unité. On compare les lots, dans une même colonne.", "La question dit « chez les deux lots ». Lesquelles de tes valeurs viennent des deux lots ?"]]) } },
 { cle: "bac24-copie", beat: 5, scene: "table", tag: "2024 rattrapage", set: { T: "thc", hr: [], hl: 0 }, ctl: "chaine", need: chaineFaite("bac24-copie"), needLabel: "Compose la réponse", sujet: "rédiger une comparaison", html: () => enonce("thc"),
   text: ["On écrit la réponse ensemble. Une colonne à la fois, et le témoin à chaque fois.", { t: "Compose la copie, morceau par morceau.", fort: true }] },
-{ cle: "seul16", beat: 5, scene: "courbe", tag: "2016 normale", set: { jeu: "grippe", ti: "Onze jours de grippe", su: "document 1 du sujet" }, ctl: "chaine", need: chaineFaite("seul16"), needLabel: "Compose la description", sujet: "décrire une courbe", html: () => enonce("grippe"),
+{ cle: "seul16", beat: 5, scene: "courbe", tag: "2016 normale", set: { jeu: "grippe", ti: "Onze jours de grippe", su: "" }, ctl: "chaine", need: chaineFaite("seul16"), needLabel: "Compose la description", sujet: "décrire une courbe", html: () => enonce("grippe"),
   text: ["Voici comment on décrit les symptômes : « Ils augmentent jusqu’à un maximum au 2ᵉ jour, puis diminuent et disparaissent au 9ᵉ jour. »", { t: "À toi : décris la courbe du virus.", fort: true }] },
 { cle: "partie-un", beat: 5, scene: "bac", tag: "2026 normale", set: { ti: "Première partie", su: "0,5 point" }, ctl: "feuille", need: () => !!S.imF["partie-un"], needLabel: "Écris ta réponse", sujet: "citer deux types de cellules",
   text: ["« Citez deux types de cellules qui interviennent dans la réponse immunitaire non spécifique. »", { t: "Écris ta réponse sur une feuille, sans revenir en arrière.", fort: true }] },
@@ -306,8 +308,8 @@ const STEPS = [
   redige: { sur: 1, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
     indices: ["Qu’est-ce que le tube 2 contient de plus que le tube 1 ?", "Une phrase avec « alors que » et une valeur par tube. Puis une phrase courte pour la condition."],
     lignes: [
-      { t: "J’ai écrit que la destruction est très forte dans le tube 2, avec une valeur : environ 80 % au bout de 2 jours, par exemple.", p: 0.25 },
-      { t: "J’ai comparé au tube 1 : la destruction y reste faible, sous 20 %.", p: 0.25 },
+      { t: "J’ai écrit que la destruction est très forte dans le tube 2, avec une valeur : environ 80\u00a0% au bout de 2 jours, par exemple.", p: 0.25 },
+      { t: "J’ai comparé au tube 1 : la destruction y reste faible, sous 20\u00a0%.", p: 0.25 },
       { t: "J’ai déduit la condition : la présence des interleukines sécrétées par les lymphocytes T4 spécifiques à Listeria.", p: 0.5 }],
     note: "Le corrigé donne 0,5 pt à la comparaison et 0,5 pt à la déduction ; le partage de la première moitié est le nôtre. Il écrit « presque 95% dans 4 jours » ; sur la courbe, on lit environ 90. Les deux lectures vont. Une phrase par tube, ou un tableau à deux colonnes, vaut aussi." } },
 
@@ -319,7 +321,7 @@ const STEPS = [
     ["Il manque au rein un bloc présent chez le fils", false, "Il lui manque c, c’est vrai. Mais un manque ne se voit pas : c’est ce qui est en plus qui est lu.", "Repense aux petits A×B : un greffon est-il rejeté pour ce qui lui manque ?"],
     ["Le rein est plus âgé que le corps du fils", false, "L’âge compte peut-être pour sa durée. Le rejet, lui, vient des molécules de CMH.", "Que lit le corps, sur les cellules d’un greffon ?"]]) } },
 { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3000, w: 300 }],
-  text: ["Une cellule montre toujours ce qu’elle contient.", { t: "Le corps regarde ce qu’elle montre. Tu sais maintenant le lire aussi.", fort: true }], html: () => finHTML() },
+  text: ["Une cellule montre toujours des morceaux de ce qu’elle fabrique.", { t: "Le corps regarde ce qu’elle montre. Tu sais maintenant le lire aussi.", fort: true }], html: () => finHTML() },
 ];
 
 const RETOUR_PARI = ["Tu avais choisi la taille et la forme. Deux reins de même forme peuvent être l’un gardé, l’autre rejeté.", "Tu avais choisi les molécules de surface. C’est bien elles : le CMH.", "Tu avais choisi l’ADN. Il décide de tout, mais il reste dans le noyau. Le corps lit les molécules qu’il commande, à la surface."];
@@ -422,7 +424,7 @@ const CTL = {
         const fini = Z.n >= N;
         $("#imdit").innerHTML = ty((msg ? `${msg}<br>` : "") + (fini ? "" : `<b>Carte ${Z.n + 1} sur ${N} : ${CARTES[Z.n][0]}.</b>`));
         $("#imchx").innerHTML = fini ? "" : TAS.map((t, i) => `<button type="button" class="ctl-btn im-choix" data-t="${i}"${Z.ko.has(i) ? " disabled" : ""}>${ty(t)}</button>`).join("");
-        $("#imfin").innerHTML = fini ? ty(TAS.map((t, i) => `<p><b>${t}.</b> ${CARTES.filter((c) => c[1] === i).map((c) => c[0]).join(" ; ")}.</p>`).join("")) : "";
+        $("#imfin").innerHTML = fini ? ty(TAS.map((t, i) => `<p><b>${t}</b> : ${CARTES.filter((c) => c[1] === i).map((c) => c[0]).join(" ; ")}.</p>`).join("")) : "";
         root.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => {
           const i = +b.dataset.t, c = CARTES[Z.n];
           if (i === c[1]) { Z.n++; Z.ko = new Set(); sync(`Oui. ${c[2]}`); ctx.majNav(); } else { Z.ko.add(i); sync(c[3]); }

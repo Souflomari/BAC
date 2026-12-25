@@ -32,7 +32,7 @@ export function scenesB(ctx, O) {
       amas(18, 260, 350).forEach(([x, y]) => globule(G, x, y)); places(18, 740, 350, 5).forEach(([x, y]) => globule(G, x, y));
       fx(G, 260, 545, "avec anti-A", "im-n s-ink", "middle"); fx(G, 740, 545, "avec anti-B", "im-n s-ink", "middle"); fx(G, 500, 640, "un rond : un globule rouge", "im-p s-dim", "middle");
       G = J("don"); goutte(G, 260, 350); fx(G, 260, 545, "plasma du blessé, groupe O", "im-p s-ink", "middle");
-      const R = graine(9); this.an = [[160, 300], [330, 280], [230, 400], [350, 400], [150, 385], [255, 262]].map(([x, y], i) => anti(G, x, y, R() * 300, i % 2 ? "k-ink" : "k-a"));
+      const R = graine(9); this.an = [[142, 292], [262, 262], [372, 268], [392, 362], [262, 455], [150, 420]].map(([x, y], i) => anti(G, x, y, R() * 300, i % 2 ? "k-ink" : "k-a"));
       const A = places(12, 760, 350, 21), B = amas(12, 260, 350); this.gl = A.map((a, i) => ({ a, b: B[i], e: globule(G, a[0], a[1]) }));
       fx(G, 760, 545, "globules, groupe A", "im-p s-ink", "middle");
       const Y1 = E("g", {}, G); anti(Y1, 120, 630, 0); fx(Y1, 150, 642, "anti-A", "im-p s-ink", "start"); anti(Y1, 330, 630, 0, "k-ink"); fx(Y1, 360, 642, "anti-B", "im-p s-ink", "start");

@@ -1,6 +1,6 @@
 # Spec v3 : le soi, le non-soi et la première défense (`immunite-soi`, SVT, filière SVT)
 
-> **Statut : plan relu et révisé le 25 décembre** (critique pédagogique, critique de fidélité au bac, second lecteur des sujets : §9). Leçon 1 sur 3 du domaine 5 « Immunologie. » (cadre p. 15-16, 18 % du programme). Règles : [`07`](../07-regles-du-format.md),
+> **Statut : leçon écrite (`/pilote/immunite-soi`), depuis le plan relu et révisé le 25 décembre** (critique pédagogique, critique de fidélité au bac, second lecteur des sujets : §9). Leçon 1 sur 3 du domaine 5 « Immunologie. » (cadre p. 15-16, 18 % du programme). Règles : [`07`](../07-regles-du-format.md),
 > [`08`](../08-kit-de-lecon.md), [`09`](../09-regles-du-mouvement.md). Fiches : bible I1 et I2 (`docs/bible/04-svt.md`). Leçons minées, non portées : `content/svt/soi-non-soi/`, `content/svt/moyens-de-defense/`.
 > Étiquettes : [V] lu sur la source citée ; [S] source secondaire ou lue par extrait ; [À VÉRIFIER] non sourcé ; « Donnée du sujet » : le bac la donne ; « Construit » : situation écrite par nous.
 >
@@ -96,7 +96,7 @@ distingue, jamais la couleur seule. Sous-titre permanent : « schéma : tailles 
 
 | # | Clé, forme | À l'écran avant ; question | Options ; ce qui suit |
 |---|---|---|---|
-| 1 | `jumeau-pari` P, histoire | L'énigme du §2. « Que lit le corps, pour faire la différence ? » | ✗ « la taille et la forme de l'organe » (LES) · ✗ « l'ADN, dans le noyau des cellules » · « des molécules, à la surface des cellules ». Sans marque : « Pari noté. » |
+| 1 | `jumeau-pari` P, histoire | L'énigme du §2. « Que lit le corps, pour faire la différence ? » | ✗ « la taille et la forme de l'organe » (LES) · ✗ « l'ADN, dans le noyau des cellules » · « des molécules, à la surface des cellules ». « Pari noté », puis la réponse à l’étape 18 (`tranche`) |
 | 2 | `sav-genes` V | « Avant de répondre, un rappel. » Gène → protéine ; un gène existe en plusieurs versions, les allèles. « Chez deux personnes, une même protéine diffère parfois, car… » | ✓ leurs allèles sont différents · ✗ leurs ribosomes sont différents (+1) · ✗ leurs codes génétiques sont différents (+1) |
 | 3 | `sav-noyau` V | Un globule rouge mûr a perdu son noyau. « Que ne peut-il plus faire ? » | ✓ copier ses gènes en ARN · ✗ transporter le dioxygène · ✗ circuler dans les vaisseaux |
 | 4 | `greffes-lire` Q, **ce qu'on lit** | Tableau construit : peau greffée d'une souris à une autre. A sur A : gardée. B sur B : gardée. A sur B : rejetée. B sur A : rejetée. Fiche « souche ». « Quelles lignes montrent que l'opération ne suffit pas à faire rejeter ? » | ✓ A sur A et B sur B · ✗ A sur B et B sur A (LES) · ✗ A sur A et A sur B (LES) |
@@ -124,8 +124,8 @@ distingue, jamais la couleur seule. Sous-titre permanent : « schéma : tailles 
 | 26 | `serum-pari` P, histoire | Bordet, 1895. Fiches : sérum, anticorps. Le sérum d'un animal immunisé tue des bactéries. Chauffé à 55 °C, il ne les tue plus. Bordet y ajoute un peu de sérum frais d'un animal jamais immunisé. « Les bactéries… » | ✗ « survivent : cet animal n'a pas appris à les tuer » (COMP) · « meurent : ce sérum rend ce que la chaleur a détruit » · ✗ « meurent : ce sérum apporte de nouveaux anticorps » (COMP). `apres` : le **complément** |
 | 27 | `serum-temoin` Q | « Un doute reste : le sérum frais tue-t-il à lui seul ? Quel tube ajouter ? » | ✓ bactéries et sérum frais seul · ✗ bactéries et sérum immunisé seul (+3) · ✗ sérum frais et sérum chauffé, sans bactérie (+3). Aucun résultat historique annoncé |
 | 28 | `complement` M | Trois rôles à relier : percer la membrane (CAM) ; marquer le microbe pour qu'il soit avalé (opsonisation) ; attirer les phagocytes (C3a, C5a) | 2024 R, I. b : la définition du corrigé, « sériques », « en cascade » expliqués ; 2026 N, I. 2 ; 2017 N, III. c |
-| 29 | `bloque-pari` P | Une souris infectée reçoit un produit qui bloque l'inflammation. « Deux jours après, elle a… » (que le lot sans produit) | ✗ « moins de bactéries : l'inflammation la rendait malade » (INFM) · « plus de bactéries : les phagocytes arrivent mal » · ✗ « autant de bactéries : l'inflammation n'est qu'un signe » (INFM) |
-| 30 | `protocole` Q | Idée à tester : l'inflammation aide à éliminer les bactéries. « On compare… » | ✓ deux lots infectés, un seul reçoit le produit · ✗ deux lots avec le produit, un seul est infecté (+3) · ✗ un seul lot infecté, avant et après le produit (+3) |
+| 29 | `protocole` Q | Idée à tester : l'inflammation aide à éliminer les bactéries. « On compare… » | ✓ deux lots infectés, un seul reçoit le produit · ✗ deux lots avec le produit, un seul est infecté (+3) · ✗ un seul lot infecté, avant et après le produit (+3) |
+| 30 | `bloque-pari` P | Une souris infectée reçoit un produit qui bloque l'inflammation. « Deux jours après, elle a… » (que le lot sans produit) | ✗ « moins de bactéries : l'inflammation la rendait malade » (INFM) · « plus de bactéries : les phagocytes arrivent mal » · ✗ « autant de bactéries : l'inflammation n'est qu'un signe » (INFM) |
 | 31 | `pont` Q | Le macrophage a digéré une bactérie. Il en pose un morceau sur son CMH de **classe II**, que portent quelques cellules de défense. « Que montre-t-il ? » | ✓ du non-soi porté par une molécule du soi · ✗ du soi porté par une molécule du non-soi (SMOD) · ✗ du non-soi porté par une molécule du non-soi (ETR). `apres` : à qui le montre-t-il ? leçon suivante, sans lien |
 | 32 | `schema` M | La chaîne à construire : lésion ou microbe → messagers → vaisseaux élargis → sortie du plasma et des phagocytes → phagocytose. Intrus : « sécrétion d'anticorps » (INN) | le complément rejoint la chaîne : il attire et il marque |
 | 33 | `bac24-geste` modèle, Q | 2024 R, exercice 4, question 3 (1 pt) : introduction, deux lots, document 3. L'IFN-γ est un messager. « Premier geste : » | ✓ repérer ce qui change d'un lot à l'autre · ✗ expliquer comment le THC agit sur la tumeur (+4) · ✗ comparer la tumeur et la rate du lot 1 (+4) |
@@ -227,3 +227,10 @@ Cas de contrôle du gabarit 1 : greffon A sur hybride A×B gardé ; greffon A×B
 - **Options refaites** : `greffes`, `region-pari`, `abo-don`, `rappel`, `retour`, dont un leurre se défendait ou dont la bonne se voyait à la forme.
 - **Critique non suivie** : prendre 2016 N comme exemple commenté. 2024 R donne le même geste que la question à rédiger (deux lots, comparer, déduire), avec des valeurs imprimées ; 2016 N reste, à compléter.
 - **Pour la leçon 2** : la question 3 de 2024 R sort de son gabarit 7 ; la description du virus de 2016 N est faite ici.
+
+## 10. Ce que l'écriture a changé
+
+- **`protocole` avant `bloque-pari`** : la scène du pari montre deux souris infectées, une seule traitée. C'est la réponse de `protocole`.
+- **`jumeau-pari`** : l'option juste est déclarée et le pari est tranché à `inconnus`, au lieu d'un pari sans marque.
+- **Règle A5, une exception** : l'item 2024 N, III. 2 garde ses quatre suggestions mot pour mot, la bonne est la plus longue. Une citation du bac ne se reformule pas.
+- **Questions du bac renvoyées ici** (`revoir`) : 2024 N III. 2 ; 2024 R I. b, II. 1 et exercice 4 Q3 ; 2025 N exercice 4 Q1 ; 2016 N exercice 4 Q1 ; 2026 N I. 1, I. 2, III. 1 ; 2017 N II. 1, II. 2, III. a, III. c.

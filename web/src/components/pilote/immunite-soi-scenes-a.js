@@ -66,7 +66,7 @@ export function scenesA(ctx, O) {
       proteine(G, 460, 268, "rond"); proteine(G, 590, 330, "carre"); proteine(G, 560, 510, "tri");
       [[120, 190], [170, 560], [880, 210], [850, 570], [90, 390], [915, 400]].forEach(([x, y]) => forme(E, G, x, y, "losange", 15));
       this.un = HUIT.map(([d, q], i) => support(G, X, Y, R, d, [1, 3, 6].includes(i) ? [q, "etoile"] : [q]));
-      this.vir = E("g", {}, G); [[600, 415, 0.95], [395, 335, 0.8], [505, 455, 0.8], [545, 250, 0.7]].forEach(([x, y, k]) => virus(this.vir, x, y, k));
+      this.vir = E("g", {}, G); [[600, 415, 0.95], [395, 335, 0.8], [425, 512, 0.75], [545, 250, 0.7]].forEach(([x, y, k]) => virus(this.vir, x, y, k));
       fx(G, 500, 690, "un support : une molécule de CMH", "im-p s-dim", "middle");
       /* ce que chaque parent transmet, et l'enfant */
       G = J("famille");

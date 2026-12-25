@@ -49,7 +49,7 @@ export const TABLES = {
   greffes: { ti: "Quatre greffes de peau", su: "situation construite", cols: ["La peau de…", "posée sur…", "est…"], rows: [["A", "A"], ["B", "B"], ["A", "B"], ["B", "A"]].map(([d, r]) => greffe(d, r)) },
   hybrides: { ti: "Avec les petits de A et de B", su: "situation construite", cols: ["La peau de…", "posée sur…", "est…"], rows: [["A", "AB"], ["B", "AB"], ["AB", "A"], ["AB", "B"]].map(([d, r]) => greffe(d, r)) },
   sortie: { ti: "Où sont les 100 phagocytes marqués ?", su: "valeurs construites", cols: ["", ...SORTIE.h.map((h) => `${h} h`)], rows: [{ l: "dans le sang", c: SORTIE.sang.map(String) }, { l: "dans le tissu blessé", c: SORTIE.tissu.map(String) }] },
-  thc: { ti: "La concentration de l’IFN-γ", su: "document 3 du sujet", cols: ["", "Tumeur (pg/ml/500 mg)", "Rate (pg/ml/10⁶ cellules)"], rows: [{ l: "lot 1, témoin", c: [fr(THC.tumeur[0]), fr(THC.rate[0])] }, { l: "lot 2, avec THC", c: [fr(THC.tumeur[1]), fr(THC.rate[1])] }] },
+  thc: { ti: "La concentration de l’IFN-γ", su: "", cols: ["", `Tumeur (pg/ml/500${NB}mg)`, `Rate (pg/ml/10⁶${NB}cellules)`], rows: [{ l: "lot 1, témoin", c: [fr(THC.tumeur[0]), fr(THC.rate[0])] }, { l: "lot 2, avec THC", c: [fr(THC.tumeur[1]), fr(THC.rate[1])] }] },
 };
 
 /* ---------- l'écriture dans les scènes ---------- */

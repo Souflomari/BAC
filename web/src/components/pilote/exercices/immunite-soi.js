@@ -101,7 +101,7 @@ const ex2 = {
           ["Présentent les peptides du soi aux cellules immunitaires.", 1, "Oui : c’est la réponse du corrigé, c."],
           ["Sont capables de reconnaitre des antigènes circulants.", 0, "Reconnaître un antigène qui circule, c’est le rôle des anticorps. Le CMH présente.", X.sys]], "Présenter, reconnaître, sécréter : quel verbe va au CMH ?"),
       ],
-      correction: [{ t: `${Maj(K.n)} : ${bon.toLowerCase()}. ${K.c[1]}` }, { t: k === 3 ? "La molécule en cause est le CMH, le marqueur majeur." : `Les peptides viennent de ce que la cellule fabrique : ${K.p}.` }, { t: "Item du bac : « Présentent les peptides du soi aux cellules immunitaires. » C’est la réponse c." }],
+      correction: [{ t: `${Maj(K.n)} : ${bon.toLowerCase()}. ${K.c[1]}` }, { t: k === 3 ? "La molécule en cause est le CMH, le marqueur majeur." : `Les peptides viennent de ce que la cellule fabrique : ${K.p}.` }, { t: "Item du bac : « Présentent les peptides du soi aux cellules immunitaires. »" }],
     };
   },
 };
@@ -109,23 +109,27 @@ const ex2 = {
 /* =============================== 3 : les groupes ABO =============================== */
 const a2 = (L) => (L.length ? `contient des ${ET(L.map((m) => `anti-${m}`))}` : "ne contient ni anti-A ni anti-B");
 const ex3 = {
-  id: "soi-abo", titre: "Lire un groupe, prévoir une transfusion", niveau: 2, capacites: cap("1.1"), erreurs: [X.agac, X.vise],
+  id: "soi-abo", titre: "Lire un groupe, choisir un receveur", niveau: 2, capacites: cap("1.1"), erreurs: [X.agac, X.vise],
   gen(h) {
-    const G = ["A", "B", "AB", "O"], d = h.pick(G), r = h.pick(G.filter((x) => x !== d)), M = GROUPES[d], v = vises(d, r), ok = !v.length;
+    const G = ["A", "B", "AB", "O"], d = h.pick(G), M = GROUPES[d], bons = G.filter((r) => !vises(d, r).length), r0 = h.pick(bons), non = h.melange(G.filter((r) => vises(d, r).length)).slice(0, 2);
     const lecture = { A: "seul l’anti-A fait des paquets", B: "seul l’anti-B fait des paquets", AB: "les deux sérums font des paquets", O: "aucun sérum ne fait de paquets" };
     const inverse = { A: "B", B: "A", AB: "O", O: "AB" }[d];
-    // la seconde question : l’anticorps, puis le sort ; quatre réponses de même forme
-    const dit = (x) => (x.length === 2 ? "Les deux : ils sont détruits" : x.length ? `L’anti-${x[0]} : ils sont détruits` : "Aucun : ils sont gardés");
-    const Lp = [[], ["A"], ["B"], ["A", "B"]], bonne = dit(v);
-    const pourquoi = (x) => (!x.length ? "Écris les anticorps du receveur, puis les marqueurs du donneur. L’un des anticorps trouve sa cible." : x.every((m) => anticorps(r).includes(m)) ? `Le receveur les a bien, mais les globules reçus ne portent pas ${ET(x.filter((m) => !M.includes(m)))}.` : `Un receveur du groupe ${r} n’a pas d’anti-${x.find((m) => !anticorps(r).includes(m))} : il porte ce marqueur.`);
+    // un seul receveur convient parmi les trois proposés ; les globules O conviennent à tous : on demande alors pourquoi
+    const Q2 = d === "O" ? qcm(h, "Des receveurs de tous les groupes peuvent recevoir ses globules. Pourquoi ?", [
+      ["Ces globules ne portent aucun marqueur à viser", 1, "Oui : les anti-A et les anti-B ne trouvent rien où se fixer."],
+      ["Ces globules ne portent aucun anticorps contre eux", 0, "Un globule rouge ne porte pas d’anticorps : ils sont dans le plasma. Cherche ce qui est visé.", X.agac],
+      ["Ces receveurs ne portent aucun marqueur commun", 0, "Les marqueurs du receveur ne sont pas visés. Regarde ceux des globules donnés.", X.vise]], "Que cherche un anticorps, sur un globule reçu ?")
+      : qcm(h, "À quel receveur peut-on donner ses globules, sans qu’ils soient détruits ?", [
+        [`Un receveur du groupe ${r0}`, 1, `Oui : son plasma ${a2(anticorps(r0))}. Rien ne vise ces globules.`],
+        ...non.map((r) => [`Un receveur du groupe ${r}`, 0, r === "O" ? `Ses globules n’ont pas de marqueur. Mais son plasma ${a2(anticorps(r))}, et ce sont les globules donnés qui sont visés.` : `Son plasma ${a2(anticorps(r))}. Ces globules portent ${ET(d === "AB" ? ["A", "B"] : [M])}.`, X.vise])], "Deux listes : les marqueurs des globules donnés, et les anticorps du plasma qui reçoit.");
     return {
       enonce: `On teste le sang d’un donneur avec deux sérums. Un paquet veut dire que l’anticorps a trouvé son marqueur.`,
       figure: gouttes(M.includes("A"), M.includes("B")),
       questions: [
         qcm(h, "De quel groupe est le donneur ?", G.map((x) => (x === d ? [`Groupe ${x}`, 1, `Oui : ${lecture[d]}.`] : [`Groupe ${x}`, 0, x === inverse ? "Tu as pris le nom à l’envers. L’anti-A fait des paquets quand les globules portent A." : `Pour le groupe ${x}, on verrait ceci : ${lecture[x]}.`, X.agac])), "Un paquet avec anti-A veut dire que les globules portent A."),
-        qcm(h, `On donne ses globules à un receveur du groupe ${r}. Quel anticorps de ce receveur les vise ?`, Lp.map((x) => (dit(x) === bonne ? [bonne, 1, ok ? `Oui : le plasma du groupe ${r} ${a2(anticorps(r))}. Rien ne vise ces globules.` : `Oui : le donneur porte ${ET([...M])}, et ce plasma ${a2(anticorps(r))}.`] : [dit(x), 0, pourquoi(x), x.length ? X.vise : X.agac])), "Deux listes : les marqueurs des globules donnés, et les anticorps du plasma qui reçoit."),
+        Q2,
       ],
-      correction: [{ t: `Dans les gouttes, ${lecture[d]} : le donneur est du groupe ${d}.` }, { t: `Le plasma d’un receveur du groupe ${r} ${a2(anticorps(r))}.` }, { t: ok ? "Aucun de ses anticorps ne vise ces globules : ils sont gardés." : `Il vise le marqueur ${ET(v)} des globules reçus : ils sont détruits.` }],
+      correction: [{ t: `Dans les gouttes, ${lecture[d]} : le donneur est du groupe ${d}.` }, ...(d === "O" ? [{ t: "Ses globules ne portent ni A ni B : aucun anti-A, aucun anti-B ne peut s’y fixer." }] : [{ t: `Le plasma d’un receveur du groupe ${r0} ${a2(anticorps(r0))} : ces globules sont gardés.` }, { t: non.map((r) => `Le plasma du groupe ${r} ${a2(anticorps(r))}.`).join(" ") + " Ces globules y sont détruits." }])],
     };
   },
 };
@@ -189,12 +193,12 @@ const PH = [["Adhésion", "La bactérie se colle à la membrane du phagocyte"], 
 const ex6 = {
   id: "inn-phagocytose", titre: "Suivre une bactérie avalée", niveau: 1, capacites: cap("2.1", "2.6"), erreurs: [X.ordre, X.spe],
   gen(h) {
-    const i = h.int(0, 3), k = h.int(0, 2), resiste = h.int(0, 1) === 1;
+    const i = h.int(0, 3), k = h.pick([0, 1, 2].filter((x) => x !== i)), resiste = h.int(0, 1) === 1;
     return {
       enonce: `Un phagocyte rencontre une bactérie que ce corps n’a jamais vue. On observe : « ${PH[i][1]}. »`,
       questions: [
         qcm(h, "Comment s’appelle cette étape ?", PH.map((x, j) => (j === i ? [x[0], 1, "Oui."] : [x[0], 0, `Ce mot décrit autre chose : ${x[1][0].toLowerCase()}${x[1].slice(1)}.`, X.ordre])), "Se coller, faire entrer, découper, rejeter."),
-        qcm(h, `Quelle étape vient juste après « ${PH[k][0].toLowerCase()} » ?`, PH.filter((_, j) => j !== k).map((x) => (x === PH[k + 1] ? [x[0], 1, "Oui."] : [x[0], 0, PH.indexOf(x) < k ? "Celle-là vient avant." : "Il en manque une entre les deux.", X.ordre])), "Suis la bactérie : dehors, puis dedans, puis en morceaux."),
+        qcm(h, `Que se passe-t-il juste après l’étape « ${PH[k][0].toLowerCase()} » ?`, PH.filter((_, j) => j !== k).map((x) => (x === PH[k + 1] ? [x[1], 1, "Oui."] : [x[1], 0, PH.indexOf(x) < k ? "Cela se passe avant." : "Il manque une étape entre les deux.", X.ordre])), "Suis la bactérie : dehors, puis dedans, puis en morceaux."),
         resiste ? qcm(h, "Certaines bactéries sont avalées, puis se multiplient dans le phagocyte. Quelle étape a échoué ?", [
           ["La digestion", 1, "Oui : elles sont entrées, mais elles n’ont pas été découpées."],
           ["L’adhésion", 0, "Sans adhésion, elles seraient restées dehors.", X.ordre],
@@ -233,9 +237,9 @@ const ex7 = {
           ["Les bactéries du tube 1 sont plus résistantes que les autres", 0, "Ce sont les mêmes bactéries dans les deux tubes.", X.expl],
         ], "Qu’est-ce que le tube 2 contient de plus ?"),
         qcm(h, `${Maj(K.c)} ${K.c.startsWith("ces") ? "suffisent-elles, seules" : "suffit-il, seul"} ? Quel tube faut-il ajouter pour le savoir ?`, [
-          [`Des bactéries et ${K.c}, rien d’autre`, 1, "Oui : ce témoin montre ce que l’ajout fait sans le reste."],
-          ["Les bactéries du tube 1, plus longtemps", 0, "Le temps change, pas le contenu. On n’apprend rien sur l’ajout.", X.temoin],
-          [`Le tube 2, avec deux fois plus de bactéries`, 0, "Tout reste mélangé. On ne sait toujours pas qui agit.", X.temoin],
+          [`Un tube avec les bactéries et ${K.c}`, 1, "Oui : ce témoin montre ce que l’ajout fait sans le reste."],
+          ["Un tube avec les bactéries, laissé plus longtemps", 0, "L’ajout n’y est pas. Ce tube ne dit rien de ce qu’il fait seul.", X.temoin],
+          [`Un tube avec ${K.c}, sans les bactéries`, 0, "Sans bactéries, il n’y a rien à voir disparaître.", X.temoin],
         ], "Retire tout ce qui pourrait agir, sauf ce que tu testes."),
       ],
       correction: [{ t: `Comparaison : à ${t[2]} h, ${P(b[2])} dans le tube 2, alors que le tube 1 ne dépasse pas ${P(a[2])}.` }, { t: `Déduction : une seule chose change, l’ajout. L’effet fort demande donc ${K.n}.` }, { t: `Témoin manquant : des bactéries avec ${K.c}, et rien d’autre.` }],
@@ -245,7 +249,7 @@ const ex7 = {
 
 /* =============================== 8 : première partie =============================== */
 const ITEMS = [
-  (h) => ({ s: "2024, rattrapage (0,5 pt)", q: qcm(h, "« Les gènes du CMH sont : »", [["Multi-alléliques avec dominance absolue.", 0, "Beaucoup d’allèles, oui. Mais aucun ne cache l’autre.", X.dom], ["Bi-alléliques avec dominance absolue.", 0, "Il y a bien plus de deux allèles, et aucun ne domine.", X.dom], ["Multi-alléliques avec codominance.", 1, "Oui : réponse c du corrigé."], ["Bi-alléliques avec codominance.", 0, "Une personne porte deux allèles au plus. Dans la population, il y en a beaucoup.", X.compte]], "Combien d’allèles dans la population ? L’un cache-t-il l’autre ?"), c: "2024, rattrapage : « Multi-alléliques avec codominance. »" }),
+  (h) => ({ s: "2024, rattrapage (0,5 pt)", q: qcm(h, "« Les gènes du CMH sont : »", [["Multi-alléliques avec dominance absolue.", 0, "Beaucoup d’allèles, oui. Mais aucun ne cache l’autre.", X.dom], ["Bi-alléliques avec dominance absolue.", 0, "Il y a bien plus de deux allèles, et aucun ne domine.", X.dom], ["Multi-alléliques avec codominance.", 1, "Oui : c’est la réponse du corrigé."], ["Bi-alléliques avec codominance.", 0, "Une personne porte deux allèles au plus. Dans la population, il y en a beaucoup.", X.compte]], "Combien d’allèles dans la population ? L’un cache-t-il l’autre ?"), c: "2024, rattrapage : « Multi-alléliques avec codominance. »" }),
   (h) => ({ s: "2017, normale (0,25 pt)", q: qcm(h, "« Les Macrophages reconnaissent spécifiquement les antigènes. »", [["Faux", 1, "Oui, c’est faux : leur défense est non spécifique."], ["Vrai", 0, "Un macrophage avale beaucoup de microbes différents. Le mot « spécifiquement » ne va pas.", X.spe]], "Pèse un seul mot : « spécifiquement »."), c: "2017, III. a : faux. Un macrophage n’est pas réservé à un microbe." }),
   (h) => ({ s: "2017, normale (0,25 pt)", q: qcm(h, "« Les histamines se fixent sur les membranes des cellules cibles pour former le complexe d’attaque membranaire. »", [["Faux", 1, "Oui, c’est faux : ce complexe est fait de protéines du complément."], ["Vrai", 0, "L’histamine élargit les vaisseaux. Qui perce la membrane du microbe ?", X.comp]], "Que fait l’histamine ?"), c: "2017, III. c : faux. Le complexe d’attaque membranaire vient du complément." }),
   (h) => ({ s: "2026, normale (0,25 pt)", q: qcm(h, "« Au cours de la réaction immunitaire non spécifique il y a sécrétion des histamines et des prostaglandines. »", [["Vrai", 1, "Oui : ce sont des messagers de l’inflammation."], ["Faux", 0, "Repense à l’inflammation : qui prévient les vaisseaux ?", X.place]], "Quels messagers agissent sur les vaisseaux d’un tissu blessé ?"), c: "2026, III. 1 : vrai. Ce sont des messagers de l’inflammation." }),
