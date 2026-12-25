@@ -105,7 +105,7 @@ const ex3 = {
     return {
       enonce: `Le corps affronte <b>${K.n}</b>. Il a déjà des anticorps contre ${K.q}.`,
       questions: K.ok ? [
-        qcm(h, "Que change la fixation des anticorps ?", [
+        qcm(h, `Que change la fixation des anticorps pour ${K.q} ?`, [
           [K.effet, 1, "Oui : l’anticorps gêne sa cible en se fixant dessus."],
           [K.faux[0], 0, K.faux[1], X.acd],
           ["Rien, tant qu’aucun LTc n’est arrivé", 0, "L’anticorps agit sans LTc. Les LTc, eux, visent des cellules infectées.", X.lt4]], "L’anticorps se fixe. Que ne peut plus faire sa cible ?"),
@@ -274,9 +274,9 @@ const ex8 = {
         { type: "nombre", q: `Quelle valeur maximale atteint la courbe du <b>second</b> contact ?`, reponse: m2, tol: { abs: 0.6 * u }, unite: un, indice: "Trouve le sommet du trait plein, puis va à gauche jusqu’à l’axe.",
           pieges: [{ v: m1, fb: "C’est le sommet du premier contact, en tirets.", erreur: X.lu }, { v: j2, fb: "C’est le jour du sommet. On demande sa hauteur.", erreur: X.lu }] },
         qcm(h, "Quelle lecture montre que la seconde réponse est plus <b>rapide</b> ?", [
-          [`Le maximum vient au jour ${j2}, au lieu du jour ${j1}`, 1, "Oui : un temps plus court, c’est une réponse plus rapide."],
-          [`Le maximum est de ${fr(m2)}, au lieu de ${fr(m1)}`, 0, "Cette lecture est juste, mais elle montre une réponse plus forte.", X.vite],
-          [`Au jour 20, il reste ${fr(0.55 * m2)}, au lieu de ${fr(0.25 * m1)}`, 0, "Cette lecture montre une réponse qui dure plus, ou plus forte. Cherche un temps.", X.vite]], "Une lecture en jours, ou en hauteur ?"),
+          ["Le maximum du second contact vient plus tôt", 1, "Oui : un temps plus court, c’est une réponse plus rapide."],
+          ["Le maximum du second contact est plus haut", 0, "Cette lecture est juste, mais elle montre une réponse plus forte.", X.vite],
+          ["Au jour 20, le second garde plus de LTc", 0, "Cette lecture montre une réponse qui dure plus, ou plus forte. Cherche un temps.", X.vite]], "Une lecture en jours, ou en hauteur ?"),
         qcm(h, "Comment nommes-tu cette réponse, avec sa justification ?", [
           [`À médiation ${ac ? "humorale, car des anticorps" : "cellulaire, car des LTc"} interviennent`, 1, "Oui. Écris aussi « spécifique »."],
           [`À médiation ${ac ? "cellulaire, car des anticorps" : "humorale, car des LTc"} interviennent`, 0, ac ? "Les anticorps sont des molécules libres : c’est la voie humorale." : "Les LTc sont des cellules : c’est la voie cellulaire.", X.lblt],

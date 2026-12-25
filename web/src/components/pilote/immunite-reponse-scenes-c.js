@@ -18,7 +18,7 @@ export function scenesC(ctx, O, { FIN }) {
   const { disque } = dessins(E);
 
   /* ============================== schema ============================== */
-  const bloc = (g, x, y, w, h, t, cls = "im-p s-ink", bord = "k-ink") => { E("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10, class: `s-bg ${bord}`, "stroke-width": 4 }, g); const L = coupe(t, Math.floor((w - 20) / 17.5)); L.forEach((l, i) => fx(g, x, y + 10 + (i - (L.length - 1) / 2) * 34, l, cls, "middle")); };
+  const bloc = (g, x, y, w, h, t, cls = "im-p s-ink", bord = "k-ink") => { E("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10, class: `s-bg ${bord}`, "stroke-width": 4 }, g); const L = coupe(t.replace(/ :/g, "\u00a0:"), Math.floor((w - 20) / 17.5)); L.forEach((l, i) => fx(g, x, y + 10 + (i - (L.length - 1) / 2) * 34, l, cls, "middle")); };
   const vide = (g, x, y, w, h) => E("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, g);
   scene("schema", {
     p: { jeu: "mitose", k: "bac22-chaine", n: 0, r: 0, ti: "", su: "" },
@@ -60,7 +60,7 @@ export function scenesC(ctx, O, { FIN }) {
       const P = INTERLEUKINES.map(([, v], i) => [i, v]); trait(G, P, X, Y, "k-a"); P.forEach(([a, v]) => E("circle", { cx: X(a), cy: f1(Y(v)), r: 11, class: "s-a" }, G));
       /* deux infections : deux cadres, l'un au-dessus de l'autre */
       G = J("deux"); this.p2 = E("g", {}, G);
-      [["primaire", "première infection", 130, 350, G], ["secondaire", "seconde infection, même virus", 440, 660, this.p2]].forEach(([k, n, y1, y0, H]) => {
+      [["primaire", "première infection", 130, 350, G], ["secondaire", "seconde infection, même virus", 454, 674, this.p2]].forEach(([k, n, y1, y0, H]) => {
         const x = (j) => 100 + (j * 750) / 20, a = (v) => y0 - ((y0 - y1) * v) / 10, b = (v) => y0 - ((y0 - y1) * v) / 5000; [0, 2500, 5000].forEach((v) => { lig(H, 100, b(v), 850, b(v), v ? "k-line" : "k-ink", v ? 3 : 4); if (v) fx(H, 862, b(v) + 10, String(v), "im-p s-ink", "start"); }); [0, 5, 10].forEach((v) => fx(H, 88, a(v) + 10, String(v), "im-p s-ink", "end"));
         [2, 4, 6, 8, 12, 14, 16, 18].forEach((j) => lig(H, x(j), y0, x(j), y0 + 8)); [0, 5, 10, 15, 20].forEach((j) => { lig(H, x(j), y0, x(j), y1, "k-line", 2); fx(H, x(j), y0 + 38, j === 20 ? "20 jours" : String(j), "im-p s-ink", "middle"); }); fx(H, 475, y1 - 14, n, "im-n s-ink", "middle");
         const D = DEUXFOIS[k]; trait(H, D.virus, x, a, "k-a"); trait(H, D.ltc, x, b, "k-ink", "3 10", 8); trait(H, D.ac, x, b, "k-ink", "20 10", 5); });

@@ -79,7 +79,7 @@ export function scenesB(ctx, O) {
       this.T = titre(g); const X0 = 130, X1 = 950, Y0 = 295, Y1 = 145, Y = (v) => Y0 - ((Y0 - Y1) * v) / 25;
       [0, 10, 20].forEach((v) => { E("line", { x1: X0, y1: Y(v), x2: X1, y2: Y(v), class: v ? "k-line" : "k-ink", "stroke-width": v ? 3 : 5 }, g); fx(g, X0 - 14, Y(v) + 10, String(v), "im-p s-ink", "end"); }); fx(g, 40, 100, "anticorps contre la toxine (UA)", "im-p s-ink", "start");
       this.q = E("g", {}, g); this.b = E("g", {}, g);
-      TRANSFERT.forEach(([n, v], i) => { const x = 330 + i * 400; E("rect", { x: x - 75, y: Y(v), width: 150, height: Y0 - Y(v), class: "im-barre", "stroke-width": 5 }, this.b); fx(this.b, x, Y(v) - 14, `≈ ${fr(v)}`, "im-n s-ink", "middle"); fx(this.q, x, Y0 - 40, "?", "im-g s-dim", "middle"); fx(g, x, Y0 + 42, n, "im-n s-ink", "middle"); [["a reçu les lymphocytes", "d’une souris qui a vu", "la toxine il y a un an"], ["a reçu les lymphocytes", "d’une souris qui n’a", "jamais vu la toxine"]][i].forEach((l, j) => fx(g, x, Y0 + 84 + j * 38, l, "im-p s-ink", "middle")); });
+      TRANSFERT.forEach(([n, v], i) => { const x = 300 + i * 440; E("rect", { x: x - 75, y: Y(v), width: 150, height: Y0 - Y(v), class: "im-barre", "stroke-width": 5 }, this.b); fx(this.b, x, Y(v) - 14, `≈ ${fr(v)}`, "im-n s-ink", "middle"); fx(this.q, x, Y0 - 40, "?", "im-g s-dim", "middle"); fx(g, x, Y0 + 42, n, "im-n s-ink", "middle"); [["a reçu les lymphocytes", "d’une souris qui a vu", "la toxine il y a un an"], ["a reçu les lymphocytes", "d’une souris qui n’a", "jamais vu la toxine"]][i].forEach((l, j) => fx(g, x, Y0 + 84 + j * 38, l, "im-p s-ink", "middle")); });
     },
     render() { this.T.set(this.p.ti, this.p.su); show(this.q, 1 - this.p.r * 2); show(this.b, this.p.r * 2 - 1); },
   });

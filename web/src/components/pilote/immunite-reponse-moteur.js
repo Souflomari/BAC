@@ -166,7 +166,7 @@ const STEPS = [
     ["Elles nagent : ces anticorps visent la souche A", "Oui : un anticorps ne se fixe qu’à son antigène.", 1],
     ["Elles nagent : les anticorps ont déjà tous servi", "Elles nagent, mais pas pour cela. Le plasmocyte continue à fabriquer des anticorps, contre A."]]) } },
 { cle: "choisir", beat: 2, scene: "boites", set: { jeu: "clones", r: 0, n: 0, ti: "Vingt-quatre lymphocytes", su: "situation construite" }, sujet: "la cellule qui existait déjà",
-  text: ["Un plasmocyte vient d’un [[lymphocyte|lymphocyte]]. Voici ceux d’une souris qui n’a jamais rencontré l’antigène A. Le carré noir est leur récepteur.", "On y mêle de l’antigène A marqué.", { t: "Combien de ces lymphocytes le fixent ?", fort: true }],
+  text: ["Un plasmocyte vient d’un [[lymphocyte|lymphocyte]]. Voici ceux d’une souris qui n’a jamais rencontré l’antigène A. Le carré plein, au-dessus, est leur récepteur.", "On y mêle de l’antigène A marqué.", { t: "Combien de ces lymphocytes le fixent ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 1600 }], apres: { get html() { return `Chaque lymphocyte naît avec un seul type de récepteur, avant toute rencontre. L’antigène ne fabrique donc pas la bonne cellule : il la <b>trouve</b>. ${pariForme()}Ici, six formes ; en vrai, des millions. [[selection|Ce choix a un nom]].`; } }, ...BET([
     ["Aucun : ils ne l’ont jamais rencontré", "Pourtant, deux cellules le fixent. Leur récepteur avait déjà la bonne forme, avant la rencontre."],
     ["Quelques-uns : leur récepteur lui va déjà", "Oui : deux sur vingt-quatre. Les autres ont une autre forme, et le laissent.", 1],
@@ -231,19 +231,19 @@ const STEPS = [
     ["Peu d’anticorps, avec un taux de LB normal", true, "Oui : les anticorps viennent des LB. Ils sont là, et pourtant les anticorps manquent."],
     ["Aucun lymphocyte T, avec un thymus anormal", false, "Tu sais l’expliquer : les LT mûrissent dans le thymus.", "Repense aux souris de Miller : est-ce une surprise ?"],
     ["Des infections, avec peu d’anticorps", false, "Tu sais l’expliquer : sans anticorps, les microbes libres circulent.", "Que font les anticorps contre un microbe ? Alors, est-ce une surprise ?"]]) } },
-{ cle: "lots", beat: 5, scene: "table", tag: "2022 rattrapage", set: { T: "lots", hr: [3], hl: 0, res: 0, hc: [] }, sujet: "éprouver une hypothèse", html: () => enonce("lots"),
+{ cle: "lots", beat: 5, scene: "table", cadreToile: [9, 10, 980, 590], tag: "2022 rattrapage", set: { T: "lots", hr: [3], hl: 0, res: 0, hc: [] }, sujet: "éprouver une hypothèse", html: () => enonce("lots"),
   text: ["Une hypothèse : pour faire des anticorps, les LB ont besoin des LT.", "Les lots 1, 2 et 3 n’ont plus que les lymphocytes injectés. Les [[grm|GRM]] sont l’antigène.", { t: "Si l’hypothèse est juste, quels lots irradiés auront un sérum qui [[agglutination|agglutine]] les GRM ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { res: 1, hl: 1 }, d: 700 }], ...VF([
     ["Le lot 3 seul", true, "Oui : c’est le seul lot irradié qui a les deux. Et c’est ce que l’expérience montre."],
     ["Les lots 1 et 3", false, "Ce serait vrai si les LB se passaient des LT. L’hypothèse dit le contraire.", "Le lot 1 a des LB. A-t-il aussi ce que demande l’hypothèse ?"],
     ["Les lots 2 et 3", false, "Le lot 2 n’a pas de LB : qui y ferait des anticorps ?", "Quelles cellules deviennent des plasmocytes ? Le lot 2 en a-t-il ?"]]) } },
-{ cle: "bac22-cooperer", beat: 5, scene: "table", tag: "2022 rattrapage", set: { T: "lots", hr: [3], hl: 0, res: 1, hc: [] }, sujet: "choisir les lots à comparer", html: () => enonce("lots"),
+{ cle: "bac22-cooperer", beat: 5, scene: "table", cadreToile: [9, 10, 980, 590], tag: "2022 rattrapage", set: { T: "lots", hr: [3], hl: 0, res: 1, hc: [] }, sujet: "choisir les lots à comparer", html: () => enonce("lots"),
   text: ["Question 1. a : « <b>montrez</b> que la réponse immunitaire nécessite une coopération cellulaire ».", { t: "Quels lots compares-tu ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé (0,5 pt) :${cite("« L’apparition d’une réponse immunitaire nécessite des lymphocytes B et T (lot 3) »")}Cite aussi les lots 1 et 2 : ce sont eux qui le prouvent.` }, ...VF([
     ["1, 2 et 3 : les LB, les LT, puis les deux", true, "Oui : chaque famille seule échoue, les deux ensemble réussissent."],
     ["1, 3 et 4 : les LB, les deux, puis le témoin", false, "Il manque les LT seuls. Peut-être suffisent-ils ?", "Avec ces lots, sais-tu ce que font les LT seuls ?"],
     ["2, 3 et 4 : les LT, les deux, puis le témoin", false, "Il manque les LB seuls. Peut-être suffisent-ils ?", "Avec ces lots, sais-tu ce que font les LB seuls ?"]]) } },
-{ cle: "bac22-nature", beat: 5, scene: "table", tag: "2022 rattrapage", set: { T: "lots", hr: [3], hl: 0, res: 1, hc: [] }, sujet: "justifier la nature de la réponse", html: () => enonce("lots"),
+{ cle: "bac22-nature", beat: 5, scene: "table", cadreToile: [9, 10, 980, 590], tag: "2022 rattrapage", set: { T: "lots", hr: [3], hl: 0, res: 1, hc: [] }, sujet: "justifier la nature de la réponse", html: () => enonce("lots"),
   text: ["Question 1. b : la nature de la réponse, et sa justification. La justification vaut la moitié des points.", { t: "Que réponds-tu ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé (0,25 + 0,25 pt) :${cite("« Réponse immunitaire spécifique à médiation humorale »", "« intervention des anticorps (présents dans le sérum) »")}Écris bien « spécifique » : le mot est dans tous les corrigés.` }, ...VF([
     ["Humorale : le sérum agglutine les GRM", true, "Oui : le sérum n’a pas de cellules. Ce qui agglutine, ce sont ses anticorps."],
@@ -256,8 +256,8 @@ const STEPS = [
     ["Rien : il lit un peptide sur un CMH II", true, "Oui : une bactérie entière n’a pas de CMH. Il ne la voit pas."],
     ["Il la tue : il libère des perforines", false, "Percer, c’est le travail des LTc, et sur des cellules infectées.", "Quelles cellules libèrent des perforines ?"],
     ["Il s’active : il reconnaît la bactérie", false, "Un LB peut fixer un antigène libre. Un LT a besoin d’un CMH.", "Repense au LTc : que lui fallait-il, en plus du peptide ?"]]) } },
-{ cle: "messager", beat: 5, scene: "table", tag: "2022 rattrapage", set: { T: "milieux", hr: [2], hl: 1, res: 1, hc: [] }, sujet: "le message des LT", html: () => enonce("milieux"),
-  text: ["On active des LT avec une substance, la [[pha|PHA]]. On garde le liquide où ils ont vécu, sans les cellules : c’est le liquide S.", "On le verse sur d’autres lymphocytes, déjà activés.", { t: "Comment ces lymphocytes ont-ils reçu l’ordre de se diviser ?", fort: true }],
+{ cle: "messager", beat: 5, scene: "table", cadreToile: [9, 10, 980, 495], tag: "2022 rattrapage", set: { T: "milieux", hr: [2], hl: 1, res: 1, hc: [] }, sujet: "le message des LT", html: () => enonce("milieux"),
+  text: ["On active des LT avec un produit, la [[pha|PHA]]. On garde le liquide où ils ont vécu, sans les cellules : c’est le liquide S.", "On le verse sur d’autres lymphocytes, déjà activés.", { t: "Comment ces lymphocytes ont-ils reçu l’ordre de se diviser ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le sujet le précise : « le surnageant contient des substances appelées [[interleukine|interleukines]] ». Le corrigé (0,25 + 0,25 pt) :${cite("« La coopération est induite par des substances contenues dans le surnageant appelées interleukines »", "« la prolifération cellulaire ne se déroule qu’en présence de sérum contenant des interleukines qui provient du milieu de culture des lymphocytes T »")}En 2023, le corrigé d’une expérience semblable nomme cette caractéristique : « Coopération cellulaire ».` }, ...VF([
     ["Par une substance dissoute dans le liquide", true, "Oui : milieux 2 et 3, avec le liquide seul, elles se divisent."],
     ["Par un contact avec les premiers LT", false, "Le liquide a été versé sans les premiers LT. Et pourtant, elles se divisent.", "Les premiers LT sont-ils dans les milieux 2 et 3 ?"],
@@ -268,8 +268,8 @@ const STEPS = [
   text: ["Des LB déjà activés, avec de plus en plus d’interleukines. À partir de 10, chaque graduation multiplie la concentration par dix.", { t: "Comment varie le nombre de plasmocytes ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé (2 × 0,25 pt) dit ce que cela signifie. Entre 0 et 10, « pas de différenciation des lymphocytes B en plasmocytes ». Au-dessus de 10² :${cite("« différenciation des lymphocytes B en plasmocytes → augmentation progressive du nombre des plasmocytes »")}Pour le seuil, il accepte 10 ou 10² : sur la courbe, la hausse est faible entre les deux.` }, ...VF([
     ["Il reste bas jusqu’à 10, puis il augmente", true, "Oui : environ 50 plasmocytes à 0 et à 10, puis environ 1000 à 10⁴."],
-    ["Il augmente dès les premières doses", false, "À 10, on lit la même valeur qu’à 0 : environ 50.", "Lis la valeur à 0, puis à 10."],
-    ["Il augmente, puis il devient stable", false, "Entre 10³ et 10⁴, la courbe monte encore : d’environ 700 à environ 1000.", "Lis la valeur à 10³, puis à 10⁴."]]) } },
+    ["Il augmente dès le départ, de 0 à 10", false, "À 10, on lit la même valeur qu’à 0 : environ 50.", "Lis la valeur à 0, puis à 10."],
+    ["Il augmente jusqu’à 10³, puis se stabilise", false, "Entre 10³ et 10⁴, la courbe monte encore : d’environ 700 à environ 1000.", "Lis la valeur à 10³, puis à 10⁴."]]) } },
 { cle: "bac22-chaine", beat: 5, scene: "schema", cadreToile: [10, 10, 980, 425], tag: "2022 rattrapage", set: { jeu: "chaine", k: "bac22-chaine", n: 0, r: 0, ti: "De l’organe au malade", su: "" }, ctl: "chaine", need: chaineFaite("bac22-chaine"), needLabel: "Complète la chaîne", sujet: "expliquer une maladie", html: () => enonce("inter"),
   text: ["Question 3. b, la plus payée : 1 point. Les trois documents servent, avec ce que tu sais du thymus.", { t: "Explique les infections, maillon par maillon.", fort: true }] },
 
