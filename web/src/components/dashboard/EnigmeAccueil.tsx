@@ -78,7 +78,7 @@ function Scene() {
       <g data-vue="depart" className="text-signal">
         <path d="M222 178 L262 156" stroke="currentColor" strokeWidth={2} />
         <rect x={262} y={130} width={74} height={34} className="fill-surface-base" stroke="currentColor" strokeWidth={2} />
-        <text x={299} y={153} textAnchor="middle" fontSize={17} fontWeight={700} className="fill-current font-ui">âge : ?</text>
+        <text x={299} y={153} textAnchor="middle" fontSize={17} fontWeight={700} className="fill-current font-ui">âge ?</text>
       </g>
       <g data-vue="couches" className="fill-current text-signal font-ui" fontSize={15} fontWeight={600}>
         <path d="M30 84 V262 M23 252 L30 263 L37 252" fill="none" stroke="currentColor" strokeWidth={2.4} />
@@ -102,6 +102,7 @@ export function EnigmeAccueil() {
     <section aria-labelledby="enigme-question" data-enigme="" className="enigme-cadre">
       <div className="enigme">
         <div className="enigme-texte px-gutter pb-4 pt-5 bp-expanded:px-0 bp-expanded:pb-6 bp-expanded:pt-0">
+          <p className="mb-1 text-body-sm font-semibold text-signal">Bac sciences{"\u202f"}: une question du programme</p>
           <p id="enigme-recit" className="max-w-lead text-body-lg text-secondary">
             Un crâne sort d’une mine, à Jebel Irhoud, entre Safi et Marrakech. Aucune date dessus.
           </p>
@@ -135,6 +136,7 @@ export function EnigmeAccueil() {
             <Link href="/pilote/radioactivite" data-primary-action="" className="btn-primary w-full focus-ring bp-medium:w-auto">
               Trouver l’horloge <span aria-hidden="true">→</span>
             </Link>
+            <p className="mt-2 text-body-sm text-secondary">Leçon de physique{"\u202f"}: décroissance radioactive</p>
           </div>
         </div>
         <div className="enigme-scene h-[244px] border-b border-subtle bg-surface-base bp-expanded:aspect-[36/25] bp-expanded:h-auto bp-expanded:self-start bp-expanded:border">

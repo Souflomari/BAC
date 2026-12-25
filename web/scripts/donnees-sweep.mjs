@@ -218,7 +218,7 @@ async function intention({ economise = false } = {}) {
   await p.waitForTimeout(3000);
   const avant = c.bilan().total;
   c.marquer("geste");
-  const sel = "a[href^='/notions/']";
+  const sel = "#philo a[href^='/notions/']";
   const href = (await p.locator(sel).first().getAttribute("href")) ?? "";
   await p.locator(sel).first().hover({ timeout: 5000 });
   await p.waitForTimeout(2500);
@@ -404,7 +404,7 @@ console.log("\n=== PASSE E — survol, focus, doigt posé : la charge part-elle 
     c.marquer("geste");
     let href = "(aucun lien de leçon)";
     try {
-      const sel = "a[href^='/notions/']";
+      const sel = "#philo a[href^='/notions/']";
       href = (await p.locator(sel).first().getAttribute("href")) ?? href;
       await geste(p, sel);
       await p.waitForTimeout(2500);

@@ -49,7 +49,7 @@ export interface UnitView {
 }
 
 const PRINCIPAL =
-  "inline-flex min-h-touch max-w-full items-center gap-2 border-2 border-accent px-4 py-1.5 text-body-sm font-semibold text-primary state-layer focus-ring";
+  "inline-flex min-h-touch max-w-full items-center gap-2 border border-accent px-4 py-1.5 text-body-sm font-semibold text-primary state-layer focus-ring";
 const DISCRET =
   "inline-flex min-h-touch items-center text-body-sm text-secondary underline decoration-border-soft underline-offset-4 hover:text-primary focus-ring";
 

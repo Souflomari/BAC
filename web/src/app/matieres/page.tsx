@@ -42,7 +42,7 @@ export default function MatieresPage() {
       <div className="mt-16">
         <ExamCountdown initial={semainesRestantes(Date.now())} />
       </div>
-      <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 bp-large:grid-cols-12">
+      <div className="avec-filiere mt-10 grid grid-cols-1 gap-x-8 gap-y-12 bp-large:grid-cols-12">
         <NoteEnJeu className="bp-large:col-span-7" />
         <SujetMaths className="bp-large:col-span-5" />
       </div>

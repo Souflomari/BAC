@@ -4,6 +4,7 @@
  */
 import type { Metadata } from "next";
 import "../pilote/exercices.css";
+import "@/components/revision/revision.css";
 import { RevisionDuJour } from "@/components/revision/RevisionDuJour";
 import { PageShell } from "@/components/ui/PageShell";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
@@ -18,8 +19,10 @@ export const metadata: Metadata = {
 
 export default function RevisionPage() {
   return (
-    <PageShell epreuves={manifesteEpreuves()} notions={manifestePourHeader()} width="content" className="py-6 bp-medium:py-10">
-      <RevisionDuJour />
+    <PageShell epreuves={manifesteEpreuves()} notions={manifestePourHeader()} width="page" className="py-6 bp-medium:py-10">
+      <div className="max-w-content">
+        <RevisionDuJour />
+      </div>
     </PageShell>
   );
 }

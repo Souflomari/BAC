@@ -73,7 +73,7 @@ export function ProgrammeMatieres({ matieres }: { matieres: MatiereView[] }) {
         <details key={v.id} id={v.id} open={ouvertes.includes(v.id)} onToggle={(e) => noter(v.id, e.currentTarget.open)} data-programme-matiere={v.id} data-filieres={v.filieres.join(" ")} className="group/matiere scroll-mt-20 border-b border-soft">
           <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 state-layer focus-ring [&::-webkit-details-marker]:hidden">
             <span className="min-w-0">
-              <h2 className="min-w-0 break-words font-display text-h2 font-bold text-primary">{subjectLabel(v.id)}</h2>
+              <h2 className="min-w-0 text-balance break-words font-display text-h2 font-bold text-primary">{subjectLabel(v.id)}</h2>
               <span className={`mt-1 block text-body-sm text-secondary${mounted ? "" : " compte-a-verifier"}`}>
                 <span data-couverture={`${v.dispo}/${v.total}`} className="tnum whitespace-nowrap">{compte(v)}</span>
                 {v.coef != null && <span className="tnum whitespace-nowrap"> · coefficient {v.coef}</span>}
@@ -112,7 +112,7 @@ export function ProgrammeMatieres({ matieres }: { matieres: MatiereView[] }) {
           </div>
           <p className="pb-8 pt-4">
             <Link href={subjectHref(v.id)} className="inline-flex min-h-touch items-center text-body-sm font-semibold text-primary underline decoration-border-soft underline-offset-4 hover:text-signal focus-ring">
-              {fr(`Leçons et cours écrits : ${subjectLabel(v.id)}`)}
+              {subjectLabel(v.id)}, chapitre par chapitre <span aria-hidden="true" className="ml-2">→</span>
             </Link>
           </p>
         </details>

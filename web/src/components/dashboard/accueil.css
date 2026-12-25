@@ -4,5 +4,7 @@ html[data-visite="retour"] .avant-premiere { display: none; }
 html:not([data-visite="retour"]) .avant-retour { display: none; }
 /* la place des questions à revoir, tenue pendant qu'on les cherche : rien ne saute quand elles arrivent */
 [data-retour-revoir][data-attente="oui"] { min-height: 14.5rem; }
+/* rien à revoir se dit en une ligne, sans titre */
+[data-retour-revoir][data-attente="non"] h2,
 [data-retour-revoir][data-attente="non"] .en-attente { display: none; }
 [data-retour-revoir][data-attente="oui"] .rien-a-revoir { display: none; }

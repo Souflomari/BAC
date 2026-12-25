@@ -23,7 +23,7 @@ import { ajusterFormules } from "./ajuster-formules";
 import { juger, type Question } from "./juger";
 
 type Ligne = { tex?: string; t?: string; r?: string };
-type Carte = QuestionARevoir & { graine: number; enonce: string; figure?: string; posee: Question; correction: Ligne[] };
+type Carte = QuestionARevoir & { graine: number; enonce: string; figure?: string; posee: Question; seule: boolean; correction: Ligne[] };
 type Etat = "attente" | "panne" | { cartes: Carte[]; faites: number };
 
 const html = (s: string) => ({ dangerouslySetInnerHTML: { __html: s } });
@@ -45,7 +45,7 @@ async function preparer(): Promise<Etat> {
       const graine = nouvelleGraine();
       const t = g.gen(hasard(graine));
       const question = questionPosable(t.questions, q.question);
-      return { ...q, question, graine, enonce: t.enonce, figure: t.figure, posee: t.questions[question], correction: t.correction };
+      return { ...q, question, graine, enonce: t.enonce, figure: t.figure, posee: t.questions[question], seule: t.questions.length === 1, correction: t.correction };
     }),
   );
   return { cartes: cartes.filter((c): c is Carte => !!c), faites: r.faites };
@@ -162,6 +162,9 @@ function Jeu({ carte, derniere, suite }: { carte: Carte; derniere: boolean; suit
       setCorrection(true);
     }
   };
+  // la correction couvre tout l'exercice : la réponse à la question posée est dite d'abord
+  const nombre = typeof q.reponse === "number" ? String(Number.isInteger(q.reponse) ? q.reponse : Number(q.reponse.toPrecision(4))).replace(".", ",") : "";
+  const attendue = q.type === "texte" ? String(q.reponse) : nombre && !nombre.includes("e") ? `${nombre} ${q.unite ?? ""}`.trim() : "";
   const options = useMemo(() => q.options?.map((o) => rendre(o.t)), [q]);
   return (
     <div ref={racine} className="mt-3">
@@ -192,6 +195,7 @@ function Jeu({ carte, derniere, suite }: { carte: Carte; derniere: boolean; suit
                   }}
                 />
                 <span {...html(t)} />
+                {close && q.options![m].ok && <span className="ml-auto shrink-0 self-center text-body-sm font-semibold text-success">Bonne réponse</span>}
               </label>
             ))}
           </div>
@@ -251,6 +255,8 @@ function Jeu({ carte, derniere, suite }: { carte: Carte; derniere: boolean; suit
             {correction && (
               <section aria-label="Correction" className="mt-5">
                 <h2 className="exos-h3">Correction</h2>
+                {attendue && <p className="mb-3 text-body font-semibold text-primary" {...html(rendre(`Réponse attendue : ${attendue}`))} />}
+                {!carte.seule && <p className="mb-3 text-body-sm text-secondary">Tout l’exercice est corrigé ici. Ta question n’en est qu’une partie.</p>}
                 <ol className="exos-lignes">
                   {carte.correction.map((l, i) => (
                     <li key={i}>
@@ -301,7 +307,7 @@ function Fin({ jouees, manquees, faites }: { jouees: number; manquees: number; f
   return (
     <>
       <p className="mt-4 max-w-lead text-body-lg text-secondary">{phrase}</p>
-      {reprise && <p className="mt-6 text-body text-primary">{fr(`Ta leçon en cours : ${TITRES_LECONS[reprise.cle]}`)}</p>}
+      {reprise && <p className="mt-6 text-body text-primary">{fr(`${reprise.phrase} ${TITRES_LECONS[reprise.cle]}.`)}</p>}
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
         <Link href={reprise?.href ?? "/matieres"} data-primary-action="" className="btn-primary w-full focus-ring bp-medium:w-auto">
           {reprise ? reprise.action : "Choisir une leçon"}

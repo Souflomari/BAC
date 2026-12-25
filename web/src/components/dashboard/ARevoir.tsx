@@ -34,7 +34,7 @@ export function ARevoir({ journal }: { journal: Record<string, unknown>[] | null
   const n = questions.length;
   return (
     <section aria-labelledby="a-revoir" data-retour-revoir="" data-attente={rien ? "non" : "oui"} suppressHydrationWarning className="mt-10 border-t border-soft pt-5">
-      <h2 id="a-revoir" className="font-display text-h2 font-bold text-primary">
+      <h2 id="a-revoir" className={`font-display text-h2 font-bold text-primary${r && n === 0 ? " hidden" : ""}`}>
         À revoir aujourd’hui
       </h2>
       <div aria-live="polite">
@@ -47,7 +47,7 @@ export function ARevoir({ journal }: { journal: Record<string, unknown>[] | null
             {questions.map((q) => (
               <li key={q.gabarit} className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-subtle py-2">
                 <span className="min-w-0 text-body text-primary">{fr(titreLecon(q.lecon))}</span>
-                <span className="text-body-sm text-secondary">{quand(q.motif, q.jours)}</span>
+                <span className="text-body-sm text-secondary">{q.motif === "manquee" ? "question " : ""}{quand(q.motif, q.jours)}</span>
               </li>
             ))}
           </ul>

@@ -12,6 +12,9 @@ html[data-filiere="svt"] [data-filieres]:not([data-filieres~="svt"]) { display: 
 /* Un compte qui dépend de la filière ne s'affiche qu'une fois juste : sa place est tenue, il apparaît avec React. */
 html[data-filiere] .compte-a-verifier { visibility: hidden; }
 
+/* Coefficients et barème : ceux de sa filière, ou rien tant qu'elle n'est pas choisie. */
+html:not([data-filiere]) .avec-filiere { display: none; }
+
 /* La filière active se lit sur <html> : le bon bouton est marqué dès la première peinture. */
 html:not([data-filiere]) [data-choix-filiere="toutes"],
 html[data-filiere="sm-a"] [data-choix-filiere="sm-a"],

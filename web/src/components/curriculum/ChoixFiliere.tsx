@@ -30,7 +30,7 @@ export function ChoixFiliere() {
         ))}
       </div>
       <p className="mt-2 min-h-[1.5rem] text-body-sm text-secondary" aria-live="polite">
-        {active ? active.name : mounted ? "Choisis ta filière : la liste garde seulement ton programme." : "\u00a0"}
+        {active ? active.name : mounted ? "Choisis ta filière\u202f: la liste garde seulement ton programme, et les coefficients de ton examen s’affichent." : "\u00a0"}
       </p>
     </div>
   );
