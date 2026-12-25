@@ -7,6 +7,12 @@
 .enigme-retours { grid-area: retour; }
 .enigme-scene { grid-area: scene; }
 .enigme-radio, .enigme-option { margin: 0 var(--gutter) 0.5rem; }
+/* au téléphone, l'image reste sous l'en-tête (3,5 rem et son trait) pendant qu'on joue : c'est elle qu'on regarde. Elle
+   s'étend sur toutes les rangées de la grille, sinon elle n'aurait pas la place de rester. */
+@media (max-width: 839px) and (min-height: 560px) {
+  .enigme { grid-template-rows: 244px; }
+  .enigme-scene { grid-area: 1 / 1 / -1 / 2; align-self: start; position: sticky; top: calc(3.5rem + 1px); z-index: 2; }
+}
 
 .enigme-radio { z-index: 1; appearance: none; -webkit-appearance: none; display: flex; align-items: center; padding-left: 1rem; background: none; border: 0; border-radius: 0; cursor: pointer; }
 .enigme-radio::before { content: ""; box-sizing: border-box; width: 1rem; height: 1rem; border: 2px solid var(--color-border-field); border-radius: 50%; }
@@ -33,13 +39,19 @@
 #enigme-carbone:checked ~ .enigme-scene [data-vue="carbone"],
 #enigme-pierres:checked ~ .enigme-scene [data-vue="pierres"] { opacity: 1; }
 
-/* le carbone 14 d'un os disparaît : les points s'éteignent un à un, puis l'image s'arrête */
-#enigme-carbone:checked ~ .enigme-scene .enigme-part { animation: enigme-part 500ms var(--ease-out) both; }
-@keyframes enigme-part { from { fill-opacity: 1; } to { fill-opacity: 0; } }
-.enigme-part { fill-opacity: 0; }
+/* le temps passe : quel que soit le choix, l'image montre les atomes du crâne, et la date.
+   `:not(#_)` : le poids d'un identifiant, pour l'emporter sur les vues choisies plus haut */
+.enigme-cadre[data-temps]:not(#_) .enigme-scene [data-vue] { opacity: 0; }
+.enigme-cadre[data-temps]:not(#_) .enigme-scene [data-vue="carbone"],
+.enigme-cadre[data-temps]:not(#_) .enigme-scene [data-vue="temps"] { opacity: 1; }
+.enigme-atome { transition: fill-opacity 220ms var(--ease-out), stroke-opacity 220ms var(--ease-out); }
+.enigme-atome.parti { fill-opacity: 0; stroke-opacity: 0.45; }
+.enigme-tenir { border-color: var(--color-text-primary); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.enigme-tenir.tenu { background: var(--color-surface-container-low); }
+.enigme-tenir:disabled { border-color: var(--color-border-soft); color: var(--color-text-secondary); }
 @media (prefers-reduced-motion: reduce) {
   .enigme-scene [data-vue] { transition: none; }
-  #enigme-carbone:checked ~ .enigme-scene .enigme-part { animation: none; }
+  .enigme-atome { transition: none; }
 }
 
 @media (min-width: 840px) {

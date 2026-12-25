@@ -3,13 +3,13 @@
 /**
  * Scènes de « décroissance radioactive » (V4) : l'horloge du
  * carbone 14, le choix du radioélément, la figure du sujet 2022 (iode 131),
- * les trois pièges des copies.
+ * les énoncés du bac (iridium 2024, iode 2022, plutonium 2021).
  */
-import { T14, LIM14, milliards, IRHOUD, T_TRITIUM, T_K40, T_I, A0_I, T95, N0_I, ageC14, fr, ent, sig3, sciF } from "./radioactivite-outils";
+import { T14, LIM14, milliards, IRHOUD, T_TRITIUM, T_K40, T_I, A0_I, T95, N0_I, ageC14, IRID, LAM_PU, fr, ent, sig3, sciF } from "./radioactivite-outils";
 
-export function scenesC(ctx, O, QUIZ) {
+export function scenesC(ctx, O) {
 const { E, clamp, show, scene } = ctx;
-const { fx, setFx, titre, courbe, axes } = O;
+const { fx, setFx, titre, courbe, axes, symb } = O;
 
 /* ---------- l'horloge du carbone 14 ---------- */
 scene("horloge", {
@@ -69,15 +69,15 @@ const RADIO = [
   { nom: "potassium 40", t: T_K40, tl: milliards(T_K40, 2), y: 430, c: "f-b k-ink" },
 ];
 const OBJETS = [
-  { t: "un foyer de 10 000 ans", a: 1e4, y: 586 },
-  { t: `Jebel Irhoud : ${ent(IRHOUD)} ans`, a: IRHOUD, y: 620 },
+  { t: "un foyer de 10 000 ans", a: 1e4, y: 620 },
+  { t: `Jebel Irhoud : ${ent(IRHOUD)} ans`, a: IRHOUD, y: 586 },
   { t: "une roche de 2 milliards d’années", a: 2e9, y: 654 },   // sa propre rangée : au téléphone, elle sortait à droite ou touchait le foyer
   { t: "un vin de 10 ans", a: 10, y: 586, vin: true },
 ];
 scene("choix", {
   p: { obj: 0, vin: 0 },
   build(g) {
-    this.ti = titre(g, "Choisir son horloge", "une demi-vie du même ordre que l’âge à mesurer");
+    this.ti = titre(g, "Choisir son horloge", "");
     E("line", { x1: LX(1), x2: LX(1e10), y1: 500, y2: 500, class: "k-dim", "stroke-width": 1.5 }, g);
     [[1, "1 an"], [100, "100 ans"], [1e4, "10 000 ans"], [1e6, "1 million"], [1e8, "100 millions"], [1e10, "10 milliards"]].forEach(([a, l]) => { E("line", { x1: LX(a), x2: LX(a), y1: 500, y2: 507, class: "k-dim" }, g); fx(g, LX(a), 528, l, "t-sous", "middle"); });
     RADIO.forEach((r) => {
@@ -100,6 +100,7 @@ scene("choix", {
   },
   render() {
     const p = this.p;
+    this.ti.set("Choisir son horloge", p.vin > 0.5 ? "une demi-vie du même ordre que l’âge à mesurer" : "trois radioéléments, trois demi-vies");
     this.objs.forEach((o, i) => show(o.g, o.vin ? p.vin : clamp(p.obj * 3 - i, 0, 1)));
   },
 });
@@ -129,7 +130,10 @@ scene("bac", {
     fx(this.t9, X(T95), Y(a95) - 70, `*t*_{1} ≈ ${fr(T95, 1)} jours`, "rd-fort s-ink", "middle");
     fx(this.t9, X(T95), Y(a95) - 44, "il reste 5 %", "t-lab s-ink", "middle");
   },
-  render() { const p = this.p; show(this.thG, p.th); show(this.r5, p.r5); show(this.t9, p.t95); },
+  render() {
+    const p = this.p; show(this.thG, p.th); // avec la rédaction sous les yeux, la figure est petite : son sous-titre, déjà lu, se retire
+    this.ti.set("Sujet du bac 2022 : l’iode 131", p.t95 > 0.5 ? "" : "figure 3 : l’activité *a*(*t*) de la dose injectée");
+    show(this.r5, p.r5); show(this.t9, p.t95); },
 });
 
 /* ---------- combien de noyaux dans une masse ? ---------- */
@@ -141,29 +145,58 @@ scene("masse", {
     E("rect", { x: 280, y: 180, width: 90, height: 34, rx: 6, class: "rulebody" }, g);
     E("circle", { cx: 325, cy: 430, r: 5, class: "s-ink" }, g);
     fx(g, 325, 500, "le grain : 1,0 µg", "t-lab s-ink", "middle");
-    fx(g, 470, 270, "*m* = 1,0 µg = 1,0 × 10^{−6} g", "t-lab s-ink");
+    fx(g, 470, 270, "*m* = 1,0 µg", "t-lab s-ink"); this.cv = fx(g, 588, 270, "= 1,0 × 10^{−6} g", "t-lab s-a");
     fx(g, 470, 320, "*M* = 131 g·mol^{−1}", "t-lab s-ink");
     fx(g, 470, 370, "*N*_{A} = 6,02 × 10^{23} mol^{−1}", "t-lab s-ink");
     this.res = fx(g, 470, 446, `*N*_{0} ≈ ${sciF(N0_I)} noyaux`, "t-cle s-a");
   },
-  render() { show(this.res, this.p.ok); },
+  render() { show(this.res, this.p.ok); show(this.cv, this.p.ok); },
 });
 
-/* ---------- les trois pièges des copies ---------- */
-scene("quiz", {
-  p: { qi: 0, rv: 0 },
+/* ---------- les énoncés : ce que le sujet donne, et rien de plus ---------- */
+scene("sujet", {
+  p: { n: 0, ok: 0, eq: 0 },
   build(g) {
     this.ti = titre(g, "", "");
-    this.big = fx(g, 500, 300, "", "t-cle s-ink", "middle");
-    this.sub = fx(g, 500, 340, "", "t-lab s-c", "middle");
-    this.r1 = fx(g, 500, 440, "", "t-lab s-ink", "middle");
-    this.r2 = fx(g, 500, 480, "", "rd-fort s-a", "middle");
+    // 2024 : un fil d'iridium, son activité, sa demi-vie
+    const a = E("g", {}, g);
+    E("path", { d: "M170 330C210 250 250 410 290 330S370 250 410 330", class: "k-ink nofill", "stroke-width": 9, "stroke-linecap": "round" }, a);
+    [[190, 246, -20], [290, 262, 0], [390, 246, 20]].forEach(([x, y, d]) => E("path", { d: `M${x} ${y}l${d} -44`, class: "k-a nofill", "stroke-width": 3, "stroke-linecap": "round", "marker-end": "url(#rarwA)" }, a));
+    fx(a, 290, 450, "un fil d’iridium 192", "t-lab s-ink", "middle");
+    fx(a, 500, 270, "*a*_{0} = 1,08 × 10^{−2} Bq", "t-cle s-ink");
+    fx(a, 500, 326, "*t*_{1/2} = 74 jours", "t-cle s-ink"); fx(a, 552, 366, "= 6,3936 × 10^{6} s", "t-cle s-ink");
+    this.res = fx(a, 500, 446, `*N*_{0} ≈ ${sciF(IRID.a0 / IRID.lam)} noyaux`, "t-cle s-a");
+    // 2022 : le noyau père, et le tableau d'isotopes de l'énoncé
+    const b = E("g", {}, g);
+    const q = this.q = E("g", {}, b);
+    symb(q, 300, 210, 131, 53, "I"); fx(q, 346, 208, "→  ?", "t-cle s-ink");
+    const tab = this.tab = E("g", {}, b);
+    // la réponse, écrite en grand quand l'élève compare : la scène a alors rétréci
+    const r = this.eq = E("g", { transform: "translate(500 380) scale(1.7)" }, b);
+    symb(r, -190, 0, 131, 53, "I"); fx(r, -148, -2, "→", "t-cle s-ink"); symb(r, -22, 0, 131, 54, "Xe"); fx(r, 62, -2, "+", "t-cle s-ink"); symb(r, 160, 0, 0, -1, "e");
+    [["Tellure", [131, 132], 52, "Te"], ["Xénon", [130, 131], 54, "Xe"], ["Césium", [127, 132], 55, "Cs"]].forEach(([nom, As, Z, X], i) => {
+      const x = 130 + 250 * i;
+      E("rect", { x, y: 300, width: 240, height: 200, rx: 10, class: "cell" }, tab);
+      fx(tab, x + 120, 340, nom, "rd-fort s-ink", "middle");
+      As.forEach((A, k) => symb(tab, x + 66 + 104 * k, 426, A, Z, X));
+    });
+    fx(tab, 500, 548, "le tableau de l’énoncé : quelques isotopes", "t-lab s-c", "middle");
+    // 2021 : le stimulateur, sa sonde, le cœur
+    const c = E("g", {}, g);
+    E("path", { d: "M330 236H410C424 236 430 244 430 256V276C470 276 482 306 482 346C482 412 436 446 370 446S258 412 258 346C258 306 270 276 310 276V256C310 244 316 236 330 236Z", class: "cell k-ink", "stroke-width": 3 }, c);
+    E("line", { x1: 292, x2: 448, y1: 276, y2: 276, class: "k-ink", "stroke-width": 2 }, c);
+    fx(c, 370, 356, "plutonium", "t-lab s-ink", "middle"); fx(c, 370, 384, "238", "t-lab s-ink", "middle");
+    E("path", { d: "M430 256C520 236 540 330 610 340S676 372 690 398", class: "k-dim nofill", "stroke-width": 5, "stroke-linecap": "round" }, c);
+    E("path", { d: "M700 470C640 430 606 392 606 346C606 312 632 290 660 290C680 290 694 302 700 318C706 302 720 290 740 290C768 290 794 312 794 346C794 392 760 430 700 470Z", class: "k-a nofill", "stroke-width": 4, "stroke-linejoin": "round" }, c);
+    fx(c, 370, 490, "le stimulateur", "t-lab s-ink", "middle"); fx(c, 700, 510, "le cœur", "t-lab s-ink", "middle");
+    fx(c, 500, 580, `λ ≈ ${fr(LAM_PU * 1000, 2)} × 10^{−3} an^{−1}`, "t-cle s-ink", "middle");
+    this.vues = [a, b, c];
   },
   render() {
-    const i = clamp(Math.round(this.p.qi), 0, QUIZ.length - 1), q = QUIZ[i];
-    this.ti.set(`Piège n° ${i + 1} des copies`, q.tag);
-    setFx(this.big, q.big); setFx(this.sub, q.sub); setFx(this.r1, q.r1); setFx(this.r2, q.r2);
-    show(this.r1, this.p.rv); show(this.r2, clamp(this.p.rv * 2 - 1, 0, 1));
+    const i = clamp(Math.round(this.p.n), 0, 2);
+    this.vues.forEach((q, k) => show(q, k === i ? 1 : 0)); show(this.res, this.p.ok);
+    show(this.q, 1 - this.p.eq); show(this.tab, 1 - this.p.eq); show(this.eq, this.p.eq);
+    this.ti.set(["Sujet du bac 2024 : l’iridium 192", "Sujet du bac 2022 : l’iode 131", "Sujet du bac 2021 : le plutonium 238"][i], ["une source utilisée pour soigner des tumeurs", this.p.eq > 0.5 ? "le xénon 131" : "quel noyau est produit ?", "l’énergie de ses désintégrations fait battre l’appareil"][i]);
   },
 });
 
@@ -172,7 +205,7 @@ scene("quiz", {
    noyaux stables réels ; le point est l'étain 132 (Z = 50, N = 82), très à droite de l'étain
    stable (N ≈ 69). La flèche β⁻ (N − 1, Z + 1) est grossie cinq fois pour se voir. */
 scene("nz", {
-  p: { pt: 1, fl: 0, dom: 0 },
+  p: { pt: 1, fl: 0, dom: 0, iso: 0 },
   build(g) {
     titre(g, "Le diagramme (*N*, *Z*)", "chaque noyau est un point : neutrons en abscisse, protons en ordonnée");
     const L = 190, R = 850, T = 160, B = 590, X = (n) => L + ((R - L) * n) / 150, Y = (z) => B - ((B - T) * z) / 100;
@@ -195,10 +228,15 @@ scene("nz", {
     E("line", { x1: X(82), y1: Y(50), x2, y2, class: "k-a", "stroke-width": 3 }, this.fl);
     E("path", { d: `M${x2} ${y2} l14 2 l-10 10 z`, class: "s-a" }, this.fl);
     fx(this.fl, X(82) + 18, Y(50) + 56, "β^{−} : *N* − 1, *Z* + 1 (flèche agrandie)", "t-lab s-a");
+    // l'étain 120 : même Z, douze neutrons de moins
+    this.iso = E("g", {}, g);
+    E("line", { x1: X(0), x2: X(82), y1: Y(50), y2: Y(50), class: "k-a", "stroke-width": 2, "stroke-dasharray": "6 6" }, this.iso);
+    E("circle", { cx: X(70), cy: Y(50), r: 9, class: "s-ink" }, this.iso);
+    fx(this.iso, X(3), Y(50) - 14, "*Z* = 50 : l’étain", "rd-fort s-a"); fx(this.iso, X(70) - 6, Y(50) - 24, "étain 120", "rd-fort s-ink", "end");
     this.dom = E("g", {}, g);
     fx(this.dom, X(6), Y(66), "trop de protons : β^{+}", "t-lab s-ink");
     fx(this.dom, X(140), Y(96) - 34, "*Z* > 82 : α", "t-lab s-ink", "middle");
   },
-  render() { show(this.pt, this.p.pt); show(this.fl, this.p.fl); show(this.dom, this.p.dom); },
+  render() { show(this.pt, this.p.pt); show(this.fl, this.p.fl); show(this.dom, this.p.dom); show(this.iso, this.p.iso); },
 });
 }
