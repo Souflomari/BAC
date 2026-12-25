@@ -254,6 +254,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux cylindres ont la même masse et le même rayon. L’un est plein. L’autre est creux : toute sa matière est au bord.</p><p class=\"say\" data-a=\"-1\">Sur chacun, un fil enroulé porte la même charge de 1,0&nbsp;kg. On lâche tout au même instant.</p></div>"
  },
+ "satellites": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La station spatiale tourne autour de la Terre, à environ 400&nbsp;km d’altitude. À bord, un astronaute lâche un stylo : il flotte.</p></div>"
+ },
  "suites": {
   "partie": "01 — L’énigme",
   "tag": "",
