@@ -5,7 +5,7 @@
  * légender), du gène à la maladie (trois échelles, puis le Maroc), l'exercice du bac, les trois
  * questions du bilan, ce que tu as compris.
  */
-import {CDS,AA3,L_MURE,A_HBS,A_B,B39,BK,BN,BAC_N,BAC_M,B_TRIPLET,compl,toARN,aaDe} from "./expression-genetique-code";
+import {CDS,AA3,L_MURE,A_HBS,A_B,B39,BK,BN,BAC_N,BAC_M,B_TRIPLET,XPC_N,XPC_M,XPC_1,XPC_CODE,compl,toARN,aaDe} from "./expression-genetique-code";
 import {croissant} from "./expression-genetique-mots";
 
 /** Les repères du schéma de synthèse, dans l'ordre du chemin : la légende, et un indice qui ne la donne pas. */
@@ -125,8 +125,9 @@ scene('levels',{
 /* ---------- 8. l'exercice type : un document comme au bac (triplets numérotés depuis le premier montré) ---------- */
 const XB=i=>330+i*34+Math.floor(i/3)*16,CXB=c=>XB(3*c+1);
 scene('bac',{
-  p:{doc:0,e1:0,e2:0,e3:0},
+  p:{doc:0,e1:0,e2:0,e3:0,xp:0,xr:0},
   build(g){
+    this.docXP(g);
     const row=(par,y,lab,seq,ends,cls)=>{txt(par,64,y,lab,'t-sous');txt(par,XB(0)-28,y,ends[0],'t-sous','middle');txt(par,XB(14)+28,y,ends[1],'t-sous','middle');
       return seq.split('').map((b,i)=>E('text',{x:XB(i),y,class:'mono t-mid '+cls,'text-anchor':'middle',text:b},par));};
     this.d=E('g',{},g);
@@ -153,7 +154,20 @@ scene('bac',{
     txt(this.v,500,632,'chaîne β raccourcie, donc non fonctionnelle : β-thalassémie','t-sous','middle');
     this.hot=[this.dN,this.dM,this.aN,this.aM].map(r=>r[3*jc]);
   },
-  render(){const p=this.p;show(this.d,p.doc);
+  // le sujet PC 2023 R, exercice 1, document 2 : le brin transcrit des deux allèles de XPC et l'extrait du tableau ; `xr` montre le triplet touché
+  docXP(g){
+    const X=i=>298+i*33+Math.floor(i/3)*16,G=this.x=E('g',{},g),j=[...XPC_N].findIndex((b,i)=>b!==XPC_M[i]),c=Math.floor(j/3);
+    this.xr=E('g',{},G);
+    E('rect',{x:X(3*c)-20,y:140,width:X(3*c+2)-X(3*c)+40,height:120,rx:4,class:'reg f-a'},this.xr);
+    txt(G,500,64,'Document 2, d’après RS 34F 2023','t-titre s-ink','middle');
+    txt(G,48,116,'n°','t-titre s-ink');
+    [[0,XPC_1],[10,XPC_1+10]].forEach(([i,n])=>txt(G,X(i),116,String(n),'t-titre s-ink','middle'));
+    [['normal',XPC_N,178],['anormal',XPC_M,240]].forEach(([l,s,y])=>{txt(G,48,y,l,'t-titre s-ink');s.split('').forEach((b,i)=>E('text',{x:X(i),y,class:'mono t-mid s-ink','text-anchor':'middle',text:b},G));});
+    txt(G,X(17)+14,306,'sens de lecture →','t-sous','end');
+    txt(G,64,378,'Extrait du tableau du code génétique','t-titre s-ink');
+    XPC_CODE.forEach(([a,b],i)=>{const x=64+(i%2)*450,y=436+Math.floor(i/2)*60;E('text',{x,y,class:'mono t-mid s-ink',text:a},G);txt(G,x+250,y,b,'t-titre s-ink');});
+  },
+  render(){const p=this.p;show(this.x,p.xp);show(this.xr,p.xr);show(this.d,p.doc);
     // l'ARNm s'écrit nucléotide après nucléotide, puis la chaîne maillon après maillon
     show(this.r1,clamp(p.e1*15,0,1));this.aN.forEach((t,i)=>{const o=clamp(p.e1*15-i,0,1);t.style.opacity=o;this.aM[i].style.opacity=o;});
     show(this.r2,clamp(p.e2*BN,0,1));this.cN.forEach((t,c)=>{const o=clamp(p.e2*BN-c,0,1);t.style.opacity=o;this.cM[c].style.opacity=o;});

@@ -138,6 +138,7 @@ export const REF = {
   svt24r: "SVT, 2024, session de rattrapage, exercice 3",
   svt22n: "SVT, 2022, session normale, exercice 2",
   svt24n: "SVT, 2024, session normale, exercice 3",
+  svt20n: "SVT, filière SVT, 2020, session normale, exercice 3",
 };
 // PC 2024 R, croisement 1 : jaunes × jaunes → 102 jaunes, 49 grises (couleur seule)
 export const PC24 = { jaunes: 102, grises: 49 };
@@ -157,6 +158,8 @@ export const SV22 = { corps: 48, ailes: 67 };
 export const SV22_D = Math.abs(SV22.ailes - SV22.corps);                          // 19 cM
 export const SV22_PAR = (100 - SV22_D) / 2;                                       // 40,5 (valeur du corrigé : 40,5 %)
 export const SV22_REC = SV22_D / 2;                                               // 9,5  (valeur du corrigé : 9,5 %)
+// SVT 2020 N, exercice 3, croisement 3 (croisement-test) : les effectifs imprimés, parentaux puis recombinés
+export const OV20 = { DS: 45, ds: 38, Ds: 9, dS: 8 };
 // SVT 2024 N : bovins
 export const BOV_VIVANTS = 2 / 3;
 

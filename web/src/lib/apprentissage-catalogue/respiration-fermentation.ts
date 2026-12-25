@@ -34,7 +34,7 @@ export const RESPIRATION_FERMENTATION: CatalogueLecon = {
   lecon: "respiration-fermentation",
   matiere: "svt",
   signature:
-    "pasteur,v-savoir,exao-glucose,exao-pente,exao-sans-o2,mito-levures,radio-c14,mito-isolees,glycolyse-bilan,ultra,krebs-bilan,chute,pompes,ph-espace,mitchell,rappel,pari-fuite,chaleur,pari-cyanure,pari-sans-o2,bilan-34,fermentation-role,alcoolique,lactique,bilan-2,retour-pasteur,rendement-resp,rendement-ferm,ou-energie,synthese,bac-doc,bac-q1,bac-q3,bac-2,bac-2-q3,bac-p1-sens,vers-muscle,fin",
+    "pasteur,v-savoir,exao-glucose,exao-pente,exao-sans-o2,mito-levures,radio-c14,mito-isolees,glycolyse-bilan,ultra,krebs-bilan,chute,pompes,ph-espace,mitchell,rappel,pari-fuite,chaleur,pari-cyanure,pari-sans-o2,bilan-34,fermentation-role,alcoolique,lactique,bilan-2,retour-pasteur,rendement-resp,rendement-ferm,ou-energie,synthese,bac-doc,bac-q1,bac-q3,bac-2,bac-2-q3,bac-p1-sens,bac-redige,vers-muscle,fin",
   questions: {
     pasteur: { capacites: [], juste: null, options: [{ t: "plus de levures avec de l’air", e: "aucune" }, { t: "autant dans les deux flacons", e: "aucune" }, { t: "plus de levures sans air", e: "aucune" }] },
     "v-savoir": { capacites: C111, juste: 0, options: [{ t: "dans chaque cellule, qui le cons", e: "aucune" }, { t: "dans les poumons, qui le consomm", e: "rf.respirer-poumons" }, { t: "dans le sang, qui le consomme", e: "rf.transport-consommation" }] },

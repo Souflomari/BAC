@@ -5,7 +5,7 @@
  * /pilote/expression-genetique. Plan d'auteur : docs/refonte/specs/genie-genetique.md (il fait foi pour
  * l'ordre, les paris, les leurres) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Onze parties, 36 étapes : l'énigme de la galle, ce qu'il faut savoir, un transfert naturel (l'ADN-T, la
+ * Onze parties, 37 étapes : l'énigme de la galle, ce qu'il faut savoir, un transfert naturel (l'ADN-T, la
  * modification génétique), un problème et des outils (l'insuline, le plasmide, les enzymes de restriction),
  * couper puis coller (la figure-clé : « le couper-coller »), dans la bactérie (transformation, tri sur
  * antibiotique, code commun, insuline), le retour à la galle (plasmide désarmé, Bt), le schéma, le bac, le bilan.
@@ -67,7 +67,7 @@ export function monterPilote(root) {
     const ce = (o) => ({ m: 0, q: 0, int: 0, div: 0, pl: 0, ex: 0, en: 0, dv: 0, vir: 0, cutv: 0, nob: 0, rib: 0, prot: 0, zp: 0, open: 0, gal: 0, ins: 0, ...o });
     const lv = (o) => ({ m: 0, seg: 0, chil: 0, tous: 0, ...o });
     const tb = (o) => ({ mode: "ins", n: 0, dig: 0, ...o });
-    const bc = (o) => ({ doc: 0, hl: 0, e2: 0, e3: 0, c: 0, ...o });
+    const bc = (o) => ({ doc: 0, hl: 0, e2: 0, e3: 0, c: 0, df: 0, ...o });
 
     /* ---------- le script ---------- */
     const BEATS = [
@@ -426,6 +426,18 @@ export function monterPilote(root) {
             ["(d, Vrai) : un anneau d’ADN, à part du chromosome", true, "Oui : un plasmide est une molécule d’ADN circulaire, indépendante du chromosome."],
             ["(d, Faux) : le plasmide fait partie du chromosome bactérien", false, "Le plasmide est une molécule à part : il ne fait pas partie du chromosome.", "Le plasmide est-il dans le chromosome, ou à côté de lui ?"],
             ["(d, Faux) : le plasmide est une molécule d’ARN", false, "Le plasmide est une molécule d’ADN, comme le chromosome : un anneau d’ADN.", "De quoi est fait un plasmide : d’ADN, ou d’ARN ?"]]),
+        } },
+      { cle: "bac-redige", beat: 9, scene: "bac", set: bc({ df: 1 }), sujet: "définir le génie génétique et citer deux applications",
+        text: ["SVT, filière SVT, session normale 2020, Partie I (restitution des connaissances), question I : 1 pt en tout.", { t: "À toi de rédiger : une phrase pour la définition, une ligne par exemple.", fort: true }],
+        redige: {
+          sur: 1, consigne: "Prends une feuille et écris tes deux réponses. Ensuite, on compare avec le corrigé.",
+          indices: ["Pour la définition, dis deux choses : ce qu’on fait à l’organisme, puis dans quel but.", "Pour chaque exemple, nomme l’organisme modifié ou le produit obtenu, et à quoi il sert."],
+          lignes: [
+            { t: "J’ai écrit que ce sont des techniques qui modifient l’ADN d’une cellule ou d’un organisme.", p: 0.25 },
+            { t: "J’ai dit le but : lui faire exprimer un nouveau caractère.", p: 0.25 },
+            { t: "J’ai cité un exemple agricole, comme une plante qui résiste aux insectes nuisibles.", p: 0.25 },
+            { t: "J’ai cité un exemple médical, comme la production d’insuline humaine.", p: 0.25 }],
+          note: "Le corrigé accepte toute définition et tout exemple corrects ; il donne 0,5 pour la définition, son partage en deux est le nôtre. « Transférer un gène d’un être vivant à un autre pour qu’il l’exprime » compte pour les deux premières lignes.",
         } },
 
       /* ===== 10. bilan ===== */

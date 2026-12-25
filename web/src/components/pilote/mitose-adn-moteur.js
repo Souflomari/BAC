@@ -405,6 +405,18 @@ const STEPS = [
       ["Génération 2 : deux bandes distinctes : le modèle dispersif est écarté", true, "Oui : le dispersif donnerait une seule bande, de plus en plus légère. Deux bandes distinctes l’écartent."],
       ["Génération 2 : deux bandes distinctes : le modèle conservatif revient", false, "Tu as pris deux bandes pour la signature du conservatif, qui donnerait une bande lourde. Ici, une bande intermédiaire et une légère.", "Le conservatif donnerait-il une bande lourde ou intermédiaire ?"],
       ["Génération 2 : deux bandes distinctes : la moitié de l’ADN est dégradée", false, "Tu as pris la densité pour la quantité : les deux bandes sont de l’ADN de densités différentes, pas de l’ADN détruit.", "Une bande légère est-elle de l’ADN détruit ?"]]) } },
+{ cle: "bac-redige", beat: 10, scene: "mitose", set: MI({ u: 0, nm: 0 }), sujet: "définir la mitose",
+  text: ["SVT, filière SVT, 2021, session normale, Partie I (restitution des connaissances).",
+    "« I. Définir les termes suivants : a. Mitose. […] (1pt) » D’après le corrigé, cette définition vaut 0,5 pt.",
+    { t: "À toi de rédiger, en une phrase complète.", fort: true }],
+  redige: { sur: 0.5, consigne: "Prends une feuille et écris ta définition. Ensuite, on compare avec le corrigé.",
+    indices: ["Dis d’abord de quoi on part et ce qu’on obtient à la fin.", "Compare ensuite ce qu’on obtient à ce dont on est parti."],
+    lignes: [
+      { t: "J’ai écrit que c’est la division d’une cellule mère.", p: 0.125 },
+      { t: "J’ai écrit qu’elle donne deux cellules filles.", p: 0.125 },
+      { t: "J’ai écrit qu’elles portent la même information génétique que la cellule mère.", p: 0.25 }],
+    note: "Le corrigé accepte toute définition correcte et donne 0,5 pour l’ensemble ; le partage est le nôtre. « Génétiquement identiques à la cellule mère » compte aussi. « Le même nombre de chromosomes » est juste, mais incomplet : l’information aussi est conservée.",
+    p: { fd: 1, nm: 1, cnt: 1 } } },
 
 /* ===== 11. bilan ===== */
 { cle: "fin", beat: 11, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3600, w: 300 }],
