@@ -209,6 +209,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Voici deux couloirs de 8,0&nbsp;cm. Un électron entre dans chacun. Le premier est électrique : la force y est constante, comme un poids. Le second est magnétique.</p><p class=\"say\" data-a=\"-1\">À l’entrée, la force a la même valeur dans les deux. (Le couloir électrique est hors examen PC.)</p></div>"
  },
+ "piles": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une lame de zinc plonge dans une solution bleue de sulfate de cuivre. Du cuivre rouge se dépose sur le zinc, et le bleu pâlit. Cette réaction libère de l’énergie.</p></div>"
+ },
  "plans-spheres": {
   "partie": "01 — L’orange",
   "tag": "",
