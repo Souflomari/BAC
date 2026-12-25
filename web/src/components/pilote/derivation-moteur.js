@@ -45,7 +45,7 @@ export function monterPilote(root) {
         big: `*f*′(*x*) = (*x* − ${T.Q2.a})^{2} et *f*′(${T.Q2.a}) = 0, donc extremum en ${T.Q2.a}`,
         lignes: [
           `(*x* − ${T.Q2.a})^{2} est positif avant ${T.Q2.a} et après ${T.Q2.a}`,
-          "*f* monte, s’aplatit un instant, et continue de monter",
+          "*f* monte, s’aplatit, et monte encore",
         ],
       },
       {
@@ -53,7 +53,7 @@ export function monterPilote(root) {
         big: `lim_{x→+∞} *f*(*x*)/*x* = ${T.Q3.a}, donc *y* = ${T.Q3.a}*x* est asymptote`,
         lignes: [
           `il faut calculer lim_{x→+∞} (*f*(*x*) − ${T.Q3.a}*x*)`,
-          "limite finie : asymptote oblique ; limite infinie : branche parabolique",
+          "finie : asymptote ; infinie : branche parabolique",
         ],
       },
     ];
@@ -171,8 +171,8 @@ export function monterPilote(root) {
       },
       {
         cle: "taux-def", beat: 1, scene: "loupe", set: LP("course", { z: 2 }), seq: [{ p: { tan: 1 }, d: 700, w: 300 }, { p: { z: 0 }, d: 2200, w: 300 }], sujet: "nombre dérivé et tangente",
-        text: [`Cette droite, c’est la <b>tangente</b>. Sa pente est le nombre vers lequel va le quotient : on le note <i>f</i>′(<i>a</i>), le nombre dérivé en <i>a</i>.`, `Le quotient s’appelle le [[taux-accroissement|taux d’accroissement]]. S’il va vers un nombre fini, <i>f</i> est [[derivable|dérivable]] en <i>a</i>.`, { t: "f′(a) est la pente de la tangente au point d’abscisse a.", fort: true }],
-        tex: [["f'(a)=\\lim_{h\\to 0}\\dfrac{f(a+h)-f(a)}{h}=\\lim_{x\\to a}\\dfrac{f(x)-f(a)}{x-a}", "f′(a) = lim (f(a+h) − f(a))/h = lim (f(x) − f(a))/(x − a)"]],
+        text: [`Cette droite, c’est la <b>tangente</b>. Sa pente est le nombre vers lequel va le quotient : on le note <i>f</i>′(<i>a</i>), le nombre dérivé en <i>a</i>.`, `Le quotient s’appelle le [[taux-accroissement|taux d’accroissement]]. S’il va vers un nombre fini, <i>f</i> est [[derivable|dérivable]] en <i>a</i>.`, { t: "<i>f</i>′(<i>a</i>) est la pente de la tangente au point d’abscisse <i>a</i>.", fort: true }],
+        tex: [["f'(a)=\\lim_{h\\to 0}\\dfrac{f(a+h)-f(a)}{h}", "f′(a) = lim (f(a+h) − f(a))/h quand h tend vers 0"], ["f'(a)=\\lim_{x\\to a}\\dfrac{f(x)-f(a)}{x-a}", "f′(a) = lim (f(x) − f(a))/(x − a) quand x tend vers a"]],
       },
       {
         cle: "experience", beat: 1, scene: "piste", set: { t: 5, chr: 1, int: 0, sg: 0, top: 0 }, d: 1, sujet: "choisir la bonne mesure",
@@ -297,7 +297,7 @@ export function monterPilote(root) {
       },
       {
         cle: "aire", beat: 3, scene: "aire", set: { h: 0, b1: 0, b2: 0, co: 0 }, seq: [{ p: { h: 1 }, d: 1500, w: 400 }, { p: { b1: 1 }, d: 500 }, { p: { b2: 1 }, d: 500, w: 300 }, { p: { co: 1 }, d: 500, w: 400 }], sujet: "d’où vient la règle du produit",
-        text: [`Et un produit <i>uv</i> ? C’est l’aire d’un rectangle. Quand ${x_} avance d’un petit pas <i>h</i>, les deux côtés grandissent.`, { t: "Il gagne une bande à droite, <i>u</i>′<i>v</i> × <i>h</i>, et une bande en bas, <i>uv</i>′ × <i>h</i>.", a: 1 }, { t: "Le coin contient <i>h</i> × <i>h</i> : petit fois petit. Divisé par <i>h</i>, il disparaît quand <i>h</i> tend vers 0.", a: 3 }, { t: "(uv)′ = u′v + uv′", fort: true, a: 3 }],
+        text: [`Et un produit <i>uv</i> ? C’est l’aire d’un rectangle. Quand ${x_} avance d’un petit pas <i>h</i>, les deux côtés grandissent.`, { t: "Il gagne une bande à droite, <i>u</i>′<i>v</i> × <i>h</i>, et une bande en bas, <i>uv</i>′ × <i>h</i>.", a: 1 }, { t: "Le coin contient <i>h</i> × <i>h</i> : petit fois petit. Divisé par <i>h</i>, il disparaît quand <i>h</i> tend vers 0.", a: 3 }, { t: "(<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′", fort: true, a: 3 }],
       },
       {
         cle: "produit", beat: 3, scene: "der", set: Z("prod"), d: 1, sujet: "dérivée d’un produit",
@@ -309,12 +309,12 @@ export function monterPilote(root) {
             [ent(T.PROD.moins), false, `Tu as mis un signe moins entre les deux termes. Dans un produit, les deux contributions s’additionnent.`, `Dans (uv)′, quel signe sépare u′v et uv′ ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, tan: 1 }, d: 700 }],
-          apres: { tex: [[`f'(x)=2(x^2-3)+(2x+1)(2x)=6x^2+2x-6`, "f′(x) = 2(x² − 3) + (2x + 1)(2x) = 6x² + 2x − 6"], [`f'(${T.PROD.a})=${ent(T.PROD.rep)}`, `f′(${T.PROD.a}) = ${ent(T.PROD.rep)}`]] },
+          apres: { tex: [[`f'(x)=2(x^2-3)+(2x+1)(2x)`, "f′(x) = 2(x² − 3) + (2x + 1)(2x)"], [`f'(x)=6x^2+2x-6`, "f′(x) = 6x² + 2x − 6"], [`f'(${T.PROD.a})=${ent(T.PROD.rep)}`, `f′(${T.PROD.a}) = ${ent(T.PROD.rep)}`]] },
         },
       },
       {
         cle: "quotient", beat: 3, scene: "der", set: Z("quot"), d: 1, sujet: "dérivée d’un quotient",
-        text: [`Pour un quotient, (<i>u</i>/<i>v</i>)′ = (<i>u</i>′<i>v</i> − <i>uv</i>′)/<i>v</i>² là où <i>v</i> ≠ 0. Ici <i>u</i>(${x_}) = ${x_} + 1 et <i>v</i>(${x_}) = ${x_} − 2.`, { t: `Que vaut <i>f</i>′(${x_}) ?`, fort: true }],
+        text: [`Pour un quotient, (<i>u</i>/<i>v</i>)′ = (<i>u</i>′<i>v</i> − <i>uv</i>′)/<i>v</i>² là où <span class="nw"><i>v</i> ≠ 0</span>. Ici <i>u</i>(${x_}) = ${x_} + 1 et <i>v</i>(${x_}) = ${x_} − 2.`, { t: `Que vaut <i>f</i>′(${x_}) ?`, fort: true }],
         pari: {
           ...VF([
             [`${ent(T.QUOT.num)} / (x − 2)²`, true, `Oui : 1 × (${x_} − 2) − (${x_} + 1) × 1 = ${ent(T.QUOT.num)}, divisé par (${x_} − 2)².`],
@@ -327,7 +327,7 @@ export function monterPilote(root) {
       },
       {
         cle: "composee-puiss", beat: 3, scene: "der", set: Z("comp1"), d: 1, sujet: "dérivée d’une composée uⁿ",
-        text: [`Pour une composée, (<i>u</i> ∘ <i>v</i>)′(${x_}) = <i>v</i>′(${x_}) · <i>u</i>′(<i>v</i>(${x_})). En particulier, (<i>u</i>ⁿ)′ = <i>n</i> <i>u</i>′ <i>u</i>ⁿ⁻¹.`, { t: `Pour <i>g</i>(${x_}) = (3${x_} − 1)⁴, que vaut <i>g</i>′(${x_}) ?`, fort: true }],
+        text: [`Une composée s’écrit <i>f</i>(<i>u</i>(${x_})). On dérive <i>f</i>, puis on multiplie par <i>u</i>′(${x_}). Pour une puissance : <span class="nw">(<i>u</i>ⁿ)′ = <i>n</i> <i>u</i>′ <i>u</i>ⁿ⁻¹</span>.`, { t: `Pour <i>g</i>(${x_}) = (3${x_} − 1)⁴, que vaut <i>g</i>′(${x_}) ?`, fort: true }],
         pari: {
           ...VF([
             [`${ent(T.COMP1.coef)}(3x − 1)³`, true, `Oui : avec <i>u</i>(${x_}) = 3${x_} − 1, <i>u</i>′(${x_}) = 3, donc 4 × 3 × (3${x_} − 1)³ = ${ent(T.COMP1.coef)}(3${x_} − 1)³.`],
@@ -340,7 +340,7 @@ export function monterPilote(root) {
       },
       {
         cle: "composee-racine", beat: 3, scene: "der", set: Z("comp2"), d: 1, sujet: "dérivée de √u",
-        text: [`Avec la même règle, là où <i>u</i> &gt; 0, (√<i>u</i>)′ = <i>u</i>′/(2√<i>u</i>). Ici <i>u</i>(${x_}) = ${x_}² + ${T.COMP2.c} &gt; 0 sur ℝ.`, { t: `Que vaut <i>k</i>′(${T.COMP2.a}) ?`, fort: true }],
+        text: [`Avec la même règle, là où <i>u</i> &gt; 0, <span class="nw">(√<i>u</i>)′ = <i>u</i>′/(2√<i>u</i>)</span>. Ici <i>u</i>(${x_}) = ${x_}² + ${T.COMP2.c} &gt; 0 sur ℝ.`, { t: `Que vaut <i>k</i>′(${T.COMP2.a}) ?`, fort: true }],
         pari: {
           ...VF([
             [fracTxt(T.COMP2.rep), true, `Oui : <i>u</i>(${T.COMP2.a}) = ${ent(T.COMP2.u)}, √<i>u</i>(${T.COMP2.a}) = ${ent(T.COMP2.sq)}, <i>u</i>′(${T.COMP2.a}) = ${ent(T.COMP2.up)}, donc ${ent(T.COMP2.up)}/(2 × ${ent(T.COMP2.sq)}) = ${fracTxt(T.COMP2.rep)}.`],
@@ -504,7 +504,7 @@ export function monterPilote(root) {
       {
         cle: "loin", beat: 6, scene: "loupe", set: LP("loin", { q: 1 }), ctl: "tiens", geste: { par: "z", de: 0, vers: 2, vit: 0.5, label: "Tiens : tu t’éloignes" }, needLabel: "Tiens le bouton", sujet: "l’asymptote oblique", fin: { as: 1 },
         text: [`De près, une courbe ressemble à sa tangente. Et de très loin ? Voici ${fx_} = ${x_}/2 + 1 + 3/${x_}.`, "Garde le doigt sur le bouton. Les nombres sont pris au bord droit de la figure."],
-        note: (v, fini) => (fini ? `De loin, encore une droite : l’[[asymptote-oblique|asymptote oblique]] <i>y</i> = ${x_}/2 + 1. Deux limites la donnent : ${fx_}/${x_} va vers <b>½</b>, puis ${fx_} − ${x_}/2 va vers <b>1</b>.` : v > 0 ? "Éloigne-toi encore." : ""),
+        note: (v, fini) => (fini ? `De loin, encore une droite : c’est une [[asymptote-oblique|asymptote oblique]], <i>y</i> = ${x_}/2 + 1. Deux limites la donnent : ${fx_}/${x_} va vers <b>½</b>, puis ${fx_} − ${x_}/2 va vers <b>1</b>.` : v > 0 ? "Éloigne-toi encore." : ""),
       },
       {
         cle: "branche-axes", beat: 6, scene: "der", set: Z("br1"), d: 1, sujet: "branches paraboliques",
@@ -556,7 +556,7 @@ export function monterPilote(root) {
         text: [`Ta main a trouvé environ 6,7 s. Le calcul part de la courbe ajustée sur les chronos : <i>v</i>(${t_}) = ${fr(T.MOD.a, 1)} − ${fr(T.MOD.b)}${t_} − ${T.MOD.c}/(${t_} + ${fr(T.MOD.e, 1)}).`],
         deriv: [
           { tex: `v'(t)=\\dfrac{${T.MOD.c}}{(t+${T.TN(T.MOD.e, 1)})^2}-${T.TN(T.MOD.b)}`, alt: `v′(t) = ${T.MOD.c}/(t + 1,5)² − 0,46`, r: "La dérivée de 1/u est −u′/u²." },
-          { tex: `v'(t)=0\\iff (t+${T.TN(T.MOD.e, 1)})^2=\\dfrac{${T.MOD.c}}{${T.TN(T.MOD.b)}}\\iff t\\approx ${T.TN(T.TM, 1)}\\ \\text{s}`, alt: `v′(t) = 0 pour t ≈ ${fr(T.TM, 1)} s`, r: "On retrouve l’instant que tu as trouvé à la main." },
+          { tex: `v'(t)=0\\iff (t+${T.TN(T.MOD.e, 1)})^2=\\dfrac{${T.MOD.c}}{${T.TN(T.MOD.b)}}`, alt: "v′(t) = 0 quand (t + 1,5)² = 31/0,46", r: `Donc t + ${fr(T.MOD.e, 1)} ≈ ${fr(T.TM + T.MOD.e, 1)}, et t ≈ ${fr(T.TM, 1)} s : l’instant que ta main a trouvé.` },
         ],
         pari: {
           label: `Un zéro ne suffit pas. Que fait v′ autour de cet instant${NNB}?`,
@@ -589,7 +589,7 @@ export function monterPilote(root) {
             { t: `Le laser du stade avait mesuré ${ms(T.V_LASER, 2)} au même endroit. Après, il ralentit un tout petit peu, jusqu’à la ligne.`, a: 1 },
           ];
         },
-        html: `<p class="small">Mesures : <i>Track &amp; Field News</i>, novembre 2009. Les chronos se trompent d’au plus 0,02 s ; l’instant exact est donc connu à quelques dixièmes de seconde près.</p>`,
+        html: () => `<p class="small">Mesures : <i>Track &amp; Field News</i>, novembre 2009. Les chronos se trompent d’au plus 0,02 s ; l’instant exact est donc connu à quelques dixièmes de seconde près.</p>`,
       },
 
       /* ===== 8. au bac ===== */
@@ -724,7 +724,7 @@ export function monterPilote(root) {
       {
         cle: "metier", beat: 9, scene: "metier", set: { n: 0 }, seq: [{ p: { n: 2 }, d: 1800, w: 300 }], sujet: "et après le bac",
         text: ["Et après le bac ? Entre Tanger et Kénitra, avant d’ouvrir la ligne à grande vitesse, on a fait monter le train par étapes : 320 km/h, puis 357 km/h, un record en Afrique.", "La vitesse est la dérivée de la position ; l’accélération, celle de la vitesse. Celles et ceux qui règlent un train travaillent avec ces courbes.", { t: "C’est le même outil que dans cette leçon.", fort: true }],
-        html: '<p class="small">Essais de la ligne : Le360, 10 juillet 2018, d’après l’ONCF.</p>',
+        html: () => '<p class="small">Essais de la ligne : Le360, 10 juillet 2018, d’après l’ONCF.</p>',
       },
       {
         cle: "fin", beat: 9, scene: "vit", set: { main: 1, guide: 0, loi: 0, pres: 0, tg: 0, max: 0, fin: 1 }, seq: [{ p: { loi: 1 }, d: 2000, w: 700 }, { p: { max: 1 }, d: 700 }], sujet: "le bilan",
@@ -822,9 +822,11 @@ export function monterPilote(root) {
       },
       // tracer sa courbe au doigt ; des formes toutes prêtes pour qui ne trace pas
       trace: {
-        html: () => `<p class="ctl-note" id="trfb" aria-live="polite">Ou choisis une forme :</p><div class="ctl-btns formes">${FORMES.map(([n], i) => `<button type="button" class="ctl-btn alt" data-f="${i}">${n}</button>`).join("")}<button type="button" class="ctl-btn alt efface" id="efface" hidden disabled>Effacer</button></div>`,
+        html: () => `<p class="ctl-note" id="trfb" aria-live="polite">Ou choisis une forme :</p><div class="ctl-btns formes" id="formes">${FORMES.map(([n], i) => `<button type="button" class="ctl-btn alt" data-f="${i}">${n}</button>`).join("")}<button type="button" class="ctl-btn alt efface" id="efface" hidden disabled>Effacer</button></div>`,
         init(st) {
-          const sc = scenes.vit, z = sc.zone, fb = $("#trfb"), ef = $("#efface");
+          const sc = scenes.vit, z = sc.zone, fb = $("#trfb"), ef = $("#efface"), fs = [...root.querySelectorAll("[data-f]")];
+          // la courbe tracée, les formes s'effacent : « Effacer » les ramène
+          const ranger = () => fs.forEach((b) => { b.hidden = b.disabled = !!S.trace; });
           z.style.pointerEvents = "all";
           const Tr = traceur({
             zone: z, depart: 0, vers: (e) => versTrace(ctx.svgPt(e)),
@@ -837,13 +839,13 @@ export function monterPilote(root) {
                 for (let i = 0, d = 0; i < v.length; i++) { if (v[i] == null) v[i] = d; d = v[i]; }
                 poserTrace([...v]); sc.vals = v; sc.render(); fb.textContent = "C’est ta courbe. Tu peux la retracer, ou passer à la suite."; ctx.memoriser();
               } else fb.textContent = "Va jusqu’au bout, à droite. Ou choisis une forme :";
-              ctx.majNav();
+              const f = fs.includes(document.activeElement); ranger(); ctx.majNav(); if (f && S.trace) suivant();
             },
           });
           if (S.trace) { S.trace.forEach((x, i) => { Tr.vals[i] = x; }); ef.hidden = ef.disabled = false; fb.textContent = "C’est ta courbe. Tu peux la retracer, ou passer à la suite."; }
-          sc.vals = Tr.vals; sc.render();
-          ef.addEventListener("click", () => { Tr.effacer(); poserTrace(null); sc.vals = Tr.vals; sc.render(); fb.textContent = "Ou choisis une forme :"; ctx.memoriser(); ctx.majNav(); root.querySelector("[data-f]").focus(); });
-          root.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => Tr.poser(FORMES[+b.dataset.f][1])));
+          sc.vals = Tr.vals; sc.render(); ranger();
+          ef.addEventListener("click", () => { Tr.effacer(); poserTrace(null); sc.vals = Tr.vals; sc.render(); fb.textContent = "Ou choisis une forme :"; ctx.memoriser(); ranger(); ctx.majNav(); fs[0].focus(); });
+          fs.forEach((b) => b.addEventListener("click", () => Tr.poser(FORMES[+b.dataset.f][1])));
           geste = { stop() { Tr.demonter(); z.style.pointerEvents = ""; scenes.vit.vals = S.trace; } };
         },
       },

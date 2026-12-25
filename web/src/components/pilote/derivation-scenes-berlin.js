@@ -41,7 +41,8 @@ export function scenesBerlin(ctx, O) {
       poser(W, o = {}) {
         const X = (x) => B.x0 + ((B.x1 - B.x0) * (x - W.x0)) / (W.x1 - W.x0), Y = (y) => B.y1 - ((B.y1 - B.y0) * (y - W.y0)) / (W.y1 - W.y0);
         const mettre = (P, L, vert) => P.forEach((e, i) => {
-          const q = L[i]; show(e.l, q ? 1 : 0); show(e.t, q ? 1 : 0); if (!q) return;
+          const [a0, a1] = vert ? [W.y0, W.y1] : [W.x0, W.x1], bord = (v) => v !== 0 && v - a0 < 0.03 * (a1 - a0); // une graduation au coin toucherait celle de l'autre axe
+          const q = L[i] && !bord(L[i].v) ? L[i] : null; show(e.l, q ? 1 : 0); show(e.t, q ? 1 : 0); if (!q) return;
           setFx(e.t, etiq(q.v, q.s));
           if (vert) { const y = f1(Y(q.v)); attrs(e.l, { x1: B.x0, x2: B.x1, y1: y, y2: y }); attrs(e.t, { x: B.x0 - 12, y: f1(Y(q.v) + 6) }); }
           else { const x = f1(X(q.v)); attrs(e.l, { x1: x, x2: x, y1: B.y1, y2: B.y1 + 8 }); attrs(e.t, { x, y: B.y1 + 34 }); }
@@ -111,7 +112,7 @@ export function scenesBerlin(ctx, O) {
     build(g) {
       this.ti = titre(g, "", "");
       this.R = repere(g, LP, "de-loupe"); const D = this.R.dedans;
-      this.xl = fx(g, LP.x1, LP.y1 + 70, "", "t-lab s-dim", "end"); this.yl = fx(g, LP.x0, LP.y0 - 18, "", "t-lab s-dim");
+      this.xl = fx(g, LP.x1, LP.y1 + 70, "", "t-lab s-dim", "end"); this.yl = fx(g, 56, LP.y0 - 24, "", "t-lab s-dim");
       this.o = [0, 1].map(() => E("line", { class: "k-dim", "stroke-width": 1.5 }, D));
       this.asy = E("line", { class: "k-ink", "stroke-width": 2, "stroke-dasharray": "9 7" }, D);
       this.cv = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, D);
@@ -125,8 +126,8 @@ export function scenesBerlin(ctx, O) {
       this.tl = fx(g, 0, 0, "tangente", "t-lab2 s-a", "end");
       // la course entière, et le petit carré que l'on regarde
       this.mini = E("g", {}, g);
-      E("rect", { x: 720, y: 440, width: 190, height: 140, class: "s-bg k-dim", "stroke-width": 1.5 }, this.mini);
-      E("path", { d: tracer(pos, 0, TF, (t) => 730 + 17 * t, (y) => 570 - 1.2 * y, 60), class: "k-ink nofill", "stroke-width": 2.5 }, this.mini);
+      E("rect", { x: 168, y: 268, width: 190, height: 140, class: "s-bg k-dim", "stroke-width": 1.5 }, this.mini);
+      E("path", { d: tracer(pos, 0, TF, (t) => 178 + 17 * t, (y) => 398 - 1.2 * y, 60), class: "k-ink nofill", "stroke-width": 2.5 }, this.mini);
       this.carre = E("rect", { class: "f-a k-a", "stroke-width": 2.5 }, this.mini);
     },
     render() {
@@ -143,7 +144,7 @@ export function scenesBerlin(ctx, O) {
       const co = p.f === "course", h = c.h * k, a = c.a, ya = c.fn(a);
       this.las.forEach((e, i) => { attrs(e, { cx: f1(clamp(X(LASER[i]), -99, 1999)), cy: f1(clamp(Y(10 * (i + 1)), -99, 1999)) }); show(e, co ? 1 : 0); });
       show(this.tan, co ? p.tan : 0); show(this.tl, co ? p.tan : 0);
-      if (co) { droite(this.tan, a, ya, c.m, W.x0, W.x1, X, Y); attrs(this.tl, { x: f1(X(a + 2.5 * k)), y: f1(Y(ya + c.m * 2.5 * k) + 44) }); this.tl.setAttribute("text-anchor", "start"); }
+      if (co) { droite(this.tan, a, ya, c.m, W.x0, W.x1, X, Y); attrs(this.tl, { x: f1(X(a + 2.9 * k)), y: f1(Y(ya + c.m * 2.9 * k) + 140) }); }
       const s = co ? p.sec : 0, yb = co ? c.fn(a + h) : 0, m = (yb - ya) / (h || 1), nd = h >= 0.995 ? 1 : h >= 0.0995 ? 2 : 3;
       [this.sec, this.leg, this.dt, this.dx, this.pts[1]].forEach((e) => show(e, s)); show(this.pts[0], co ? 1 : 0);
       if (co) {
@@ -153,12 +154,12 @@ export function scenesBerlin(ctx, O) {
         setFx(this.dt, `${fr(h, nd)} s`); attrs(this.dt, { x: f1(X(a + h / 2) - 60), y: f1(Y(ya) + 36) });
         setFx(this.dx, `${fr(yb - ya, nd)} m`); attrs(this.dx, { x: f1(X(a + h) + 14), y: f1(Y((ya + yb) / 2) + 6) });
         // le petit carré a une taille minimale : à × 100, il serait invisible
-        const w = Math.max(9, 17 * (W.x1 - W.x0)), hh = Math.max(9, 1.2 * (W.y1 - W.y0)), cx = 730 + 17 * a, cy = 570 - 1.2 * ya, fw = (a - W.x0) / (W.x1 - W.x0), fh = (ya - W.y0) / (W.y1 - W.y0);
+        const w = Math.max(9, 17 * (W.x1 - W.x0)), hh = Math.max(9, 1.2 * (W.y1 - W.y0)), cx = 178 + 17 * a, cy = 398 - 1.2 * ya, fw = (a - W.x0) / (W.x1 - W.x0), fh = (ya - W.y0) / (W.y1 - W.y0);
         attrs(this.carre, { x: f1(cx - fw * w), y: f1(cy - (1 - fh) * hh), width: f1(w), height: f1(hh) });
       }
       show(this.mini, co && p.z > 0.02 ? 1 : 0);
       const g = Math.round(10 ** p.z), bord = W.x1;
-      const L = co ? [`zoom × ${g}`, p.q > 0.5 ? `${fr(m)} m/s` : "", ""]
+      const L = co ? [`zoom × ${g}`, p.q > 0.5 ? `quotient : ${fr(m)} m/s` : "", ""]
         : c.loin ? [`de ${ent(-Math.round(bord))} à ${ent(Math.round(bord))}`, p.q > 0.5 ? `*f*(*x*)/*x* = ${fr(c.fn(bord) / bord, 3)}` : "", p.q > 0.5 ? `*f*(*x*) − *x*/2 = ${fr(c.fn(bord) - LOIN.m * bord, 3)}` : ""]
           : [`zoom × ${g}`, "", ""];
       this.L.forEach((t, i) => { setFx(t, L[i]); show(t, L[i] ? 1 : 0); });
@@ -173,7 +174,7 @@ export function scenesBerlin(ctx, O) {
     build(g) {
       this.ti = titre(g, "En haut, sa position ; en bas, la pente", "");
       this.H = repere(g, HA, "de-haut"); this.B = repere(g, BA, "de-bas");
-      fx(g, HA.x0 + 14, HA.y0 + 16, "position (m)", "t-lab s-dim"); this.yl = fx(g, BA.x0 + 14, BA.y0 - 14, "pente de la tangente (m/s)", "t-lab s-dim");
+      fx(g, HA.x0 + 14, HA.y0 + 34, "position (m)", "t-lab s-dim"); this.yl = fx(g, BA.x0 + 14, BA.y0 - 14, "pente de la tangente (m/s)", "t-lab s-dim");
       const s = (this.s = this.H.poser({ x0: 0, x1: TF, y0: 0, y1: 100 }, { gx: [], gy: [0, 50, 100].map((v) => ({ v, s: 50 })) }));
       const b = (this.b = this.B.poser({ x0: 0, x1: TF, y0: 0, y1: VMAX }, { gx: [0, 2, 4, 6, 8].map((v) => ({ v, s: 2 })), gy: [0, 5, 10].map((v) => ({ v, s: 5 })) }));
       E("path", { d: tracer(pos, 0, TF, s.X, s.Y), class: "k-ink nofill", "stroke-width": 4 }, this.H.dedans);
@@ -184,7 +185,7 @@ export function scenesBerlin(ctx, O) {
       this.main = E("path", { class: "nofill de-main" }, this.B.dedans);
       this.cv = E("path", { class: "k-a nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, this.B.dedans);
       this.pb = E("circle", { r: 8, class: "s-a" }, g);
-      this.val = fx(g, 0, 0, "", "t-cle s-a", "middle");
+      this.val = fx(g, BA.x1, BA.y0 - 14, "", "t-cle s-a", "end");
     },
     render() {
       const t = clamp(this.p.t, 0, TF), { s, b } = this, y = pos(t), m = vit(t), n = main(this.main, this.vals, b.X, b.Y);
@@ -193,7 +194,7 @@ export function scenesBerlin(ctx, O) {
       attrs(this.ph, { cx: f1(s.X(t)), cy: f1(s.Y(y)) }); attrs(this.pb, { cx: f1(b.X(t)), cy: f1(b.Y(m)) });
       attrs(this.lien, { x1: f1(s.X(t)), x2: f1(s.X(t)), y1: f1(s.Y(y)), y2: f1(b.Y(m)) });
       this.cv.setAttribute("d", t > 0.02 ? tracer(vit, 0, t, b.X, b.Y, Math.max(4, Math.round(t * 16))) : "");
-      setFx(this.val, `${fr(m, 1)} m/s`); attrs(this.val, { x: f1(clamp(b.X(t), BA.x0 + 90, BA.x1 - 80)), y: f1(b.Y(m) + (m > 7 ? 52 : -24)) });
+      setFx(this.val, `${fr(m, 1)} m/s`);
       show(this.val, t > 0.02 ? 1 : 0);
     },
   });
@@ -204,7 +205,7 @@ export function scenesBerlin(ctx, O) {
     build(g) {
       this.ti = titre(g, "", "");
       this.R = repere(g, VT, "de-vit"); const D = this.R.dedans;
-      fx(g, VT.x1, VT.y1 + 70, "temps (s)", "t-lab s-dim", "end"); fx(g, VT.x0, VT.y0 - 20, "vitesse (m/s)", "t-lab s-dim");
+      fx(g, VT.x1, VT.y1 + 70, "temps (s)", "t-lab s-dim", "end"); fx(g, 56, VT.y0 - 26, "vitesse (m/s)", "t-lab s-dim");
       const X = (t) => VT.x0 + ((VT.x1 - VT.x0) * t) / TF;
       this.gui = E("g", {}, g);
       // d'où partir, où finir ; rien sur l'allure
@@ -216,7 +217,7 @@ export function scenesBerlin(ctx, O) {
       this.cv = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round", pathLength: 1000, "stroke-dasharray": "1000 1000" }, D);
       this.tan = E("line", { class: "k-a", "stroke-width": 4 }, D);
       this.pt = E("circle", { r: 9, class: "s-a" }, D);
-      this.L = [fx(g, VT.x0 + 24, VT.y0 + 24, "", "t-lab2 s-ink"), fx(g, VT.x0 + 24, VT.y0 + 66, "", "t-cle s-a")];
+      this.L = [fx(g, 540, 470, "", "t-lab2 s-ink", "middle"), fx(g, 540, 516, "", "t-cle s-a", "middle")];
       this.mx = E("g", {}, g);
       this.mxl = E("line", { class: "k-a", "stroke-width": 2, "stroke-dasharray": "4 7" }, this.mx); this.mxc = E("circle", { r: 9, class: "s-a" }, this.mx);
       this.mxt = fx(this.mx, 0, 0, `${fr(TM, 1)} s`, "t-cle s-a", "middle");
@@ -279,7 +280,7 @@ export function scenesBerlin(ctx, O) {
       fx(g, 450, 146, "*u*", "t-cle s-ink", "middle"); fx(g, 226, 310, "*v*", "t-cle s-ink", "end"); fx(g, 450, 310, "aire *uv*", "t-cle s-ink", "middle");
       this.t1 = E("g", {}, g); fx(this.t1, 740, 296, "*u*′ × *h* de large", "t-lab2 s-a"); fx(this.t1, 740, 334, "*v* de haut", "t-lab2 s-a");
       this.t2 = E("g", {}, g); fx(this.t2, 450, 548, "*u* de large, *v*′ × *h* de haut", "t-lab2 s-a", "middle");
-      this.t3 = fx(g, 740, 484, "le coin : *h*^{2} dedans", "t-lab2 s-ink");
+      this.t3 = fx(g, 740, 484, "le coin", "t-lab2 s-ink");
     },
     render() {
       const p = this.p, a = 70 * p.h, b = 60 * p.h;

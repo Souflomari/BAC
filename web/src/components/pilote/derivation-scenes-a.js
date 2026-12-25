@@ -73,8 +73,8 @@ export function scenesA(ctx, O) {
     tang: {
       titre: "Équation de la tangente", sous: `*f*(${TANG.a}) = ${ent(TANG.fa)} et *f*′(${TANG.a}) = ${ent(TANG.fpa)}`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.tang)],
-      pts: [{ x: TANG.a, y: TANG.fa, lab: `A(${TANG.a} ; ${ent(TANG.fa)})` }],
-      tans: [{ x0: TANG.a, y0: TANG.fa, m: TANG.fpa, dom: [1.2, 4.8], lab: `T_{3} : ${eqDroite(TANG.fpa, TANG.b)}` }],
+      pts: [{ x: TANG.a, y: TANG.fa, lab: `A(${TANG.a} ; ${ent(TANG.fa)})`, cote: "g" }],
+      tans: [{ x0: TANG.a, y0: TANG.fa, m: TANG.fpa, dom: [1.2, 4.8], lab: `T_{3} : ${eqDroite(TANG.fpa, TANG.b)}`, lx: 3.75, dy: 60, ancre: "start" }],
     },
     abs: {
       titre: "Autour du point 1", sous: "*f*(*x*) = |*x*^{2} − 1|", xl: "*x*", yl: "*y*",
@@ -95,7 +95,7 @@ export function scenesA(ctx, O) {
       titre: "Dériver un produit", sous: "*f*(*x*) = (2*x* + 1)(*x*^{2} − 3)", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.prod)],
       pts: [{ x: PROD.a, y: FN.prod(PROD.a), lab: `(${PROD.a} ; ${ent(FN.prod(PROD.a))})` }],
-      tans: [{ x0: PROD.a, y0: FN.prod(PROD.a), m: PROD.rep, dom: [1.3, 2.7], lab: `pente ${ent(PROD.rep)}` }],
+      tans: [{ x0: PROD.a, y0: FN.prod(PROD.a), m: PROD.rep, dom: [1.3, 2.7], lab: `pente ${ent(PROD.rep)}`, lx: 2.3, dy: 60, ancre: "start" }],
     },
     quot: {
       titre: "Dériver un quotient", sous: "*f*(*x*) = (*x* + 1) / (*x* − 2), *x* ≠ 2", xl: "*x*", yl: "*y*",
@@ -206,7 +206,7 @@ export function scenesA(ctx, O) {
       courbes: [COURBE(FN.bac21g, { dom: [-Infinity, 0] }), COURBE(FN.bac21d, { dom: [0, Infinity] })],
       pts: [{ x: 0, y: 0, lab: "(0 ; 0)" }],
       tans: [
-        { x0: 0, y0: 0, m: BAC21.fg, dom: [-0.8, 0], lab: "pente 3" },
+        { x0: 0, y0: 0, m: BAC21.fg, dom: [-0.8, 0], lab: "pente 3", lx: -0.55, dy: -14, ancre: "end" },
         { vert: true, x0: 0, y0: 0, y1: -2.2, lab: "" },
       ],
     },
@@ -347,7 +347,7 @@ export function scenesA(ctx, O) {
         if (T.vert) {
           el.setAttribute("x1", fi(X(T.x0))); el.setAttribute("x2", fi(X(T.x0)));
           el.setAttribute("y1", fi(Y(T.y0))); el.setAttribute("y2", fi(Y(T.y1)));
-          t.setAttribute("x", fi(X(T.x0) + (T.cote === "g" ? -16 : 16))); t.setAttribute("y", fi(Y((T.y0 + T.y1) * 0.55)));
+          t.setAttribute("x", fi(X(T.x0) + (T.cote === "g" ? -16 : 16))); t.setAttribute("y", fi(Y(T.y1) - 6));
           t.setAttribute("text-anchor", T.cote === "g" ? "end" : "start");
         } else {
           const [d0, d1] = T.dom;
