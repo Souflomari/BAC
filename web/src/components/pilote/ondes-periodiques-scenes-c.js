@@ -2,18 +2,20 @@
 // @ts-nocheck
 /**
  * Scènes de « Les ondes mécaniques progressives périodiques », troisième partie : `courbe` (adaptée de la leçon précédente :
- * trois jeux), `quiz` et `end` (copiées de la leçon sur le circuit RLC : seul le contenu change).
+ * quatre jeux), `quiz` et `end` (copiées de la leçon sur le circuit RLC : seul le contenu change).
  *
  * `courbe`, paramètres communs : jeu, tit, sub (le titre et le sous-titre de l'étape).
  *   jeu 'trois'   trois films y_S(t) de la main : (a) la bosse répétée, (b) une sinusoïde, (c) trois bosses inégales ;
  *        ok       0 → 1 : (a) et (b) cerclées
  *   jeu 'bac22r'  le film y_M(t) de 2022 R : cadre 0-50 ms, traits tous les 5 ms, chiffres 10, 25, 35, 45 ; y de −7 à +7 mm ;
  *        rep      0 → 1 : la double flèche d'un maximum au suivant, « T = 20 ms » ; tau 0/1 : la double flèche de 0 à 10 ms
+ *   jeu 'bac19n'  la figure de 2019 N : la coupe de la surface de l'eau à t₁, de S au front M, la cote entre deux crêtes ;
+ *        rep      0 → 1 : la longueur d’onde nommée entre les deux crêtes (après la réponse seulement)
  *   jeu 'profil'  trois profils d'amplitude selon l'angle, pour les fentes de 5, 10 et 20 mm à λ = 8,5 mm, dans un ordre mêlé ;
  *        noms     0 → 1 : la fente écrite sous chaque profil
  * Couleurs : des classes seulement. Le trait d'accent est réservé à ce que l'étape cherche.
  */
-import { fr, T1, H, ysGeste, enveloppe, DOC, S22 } from "./ondes-periodiques-outils";
+import { fr, T1, H, ysGeste, enveloppe, DOC, S19, S22 } from "./ondes-periodiques-outils";
 
 export const DEFC = { ok: 0, rep: 0, tau: 0, noms: 0 };
 
@@ -62,6 +64,17 @@ scene("courbe", {
     this.bTau = dbl(B, `*τ* = ${fr(S22.tau, 0)} ms`, "k-a");
     this.bTg = line(B, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" });
 
+    /* ----- la coupe de 2019 N ----- */
+    const C = (this.gC = E("g", {}, g));
+    const cS = 130, cL = 280, cY = 340, cA = 65, cM = cS + S19.n * cL, cF = 930;   // px : S, une longueur d'onde, la surface au repos, l'amplitude, M, la fin du bassin
+    [70, 100, 130].forEach((d) => line(C, cS, cY + d, cF, cY + d, "k-line", 2.5, { "stroke-dasharray": "14 9" }));
+    [0.25, 1.25].forEach((k) => line(C, cS + k * cL, 170, cS + k * cL, cY + 60, "k-dim", 2.5, { "stroke-dasharray": "3 8" }));
+    dbl(C, `${fr(S19.cote * 100, 1)} cm`, "k-ink").set(cS + 0.25 * cL, cS + 1.25 * cL, 190, null);
+    const cp = []; for (let k = 0; k <= 240; k++) { const u = (k / 240) * S19.n; cp.push([cS + u * cL, cY - cA * Math.sin(2 * Math.PI * u)]); } cp.push([cF, cY]);
+    E("path", { d: pathD(cp), class: "k-ink nofill", "stroke-width": 5.5, "stroke-linejoin": "round" }, C);
+    [[cS, "S", cS - 16, "end"], [cM, "M", cM + 6, "middle"]].forEach(([x, n, xl, an]) => { E("circle", { cx: x, cy: cY, r: 9, class: "s-ink" }, C); lab(C, xl, cY - 18, n, "op-g s-ink", an, 30); });
+    this.cR = dbl(C, "*λ*", "k-a"); this.cR.set(cS + 0.25 * cL, cS + 1.25 * cL, cY - cA, null);
+
     /* ----- trois profils d'amplitude ----- */
     const P = (this.gP = E("g", {}, g));
     this.pCols = DOC.ordre.map((iF, i) => {
@@ -79,7 +92,7 @@ scene("courbe", {
   render() {
     const p = this.p;
     this.ti.set(p.tit, p.sub);
-    show(this.gT, p.jeu === "trois" ? 1 : 0); show(this.gB, p.jeu === "bac22r" ? 1 : 0); show(this.gP, p.jeu === "profil" ? 1 : 0);
+    show(this.gT, p.jeu === "trois" ? 1 : 0); show(this.gB, p.jeu === "bac22r" ? 1 : 0); show(this.gP, p.jeu === "profil" ? 1 : 0); show(this.gC, p.jeu === "bac19n" ? 1 : 0);
     if (p.jeu === "trois") { this.tCer.forEach((c, i) => show(c, i < 2 ? p.ok : 0)); }
     else if (p.jeu === "bac22r") {
       const bx = this.bx, by = this.by, yy = by(S22.amp) - 16;   // la flèche de T au-dessus des deux maximums, dans le cadre, loin des graduations
@@ -89,6 +102,7 @@ scene("courbe", {
       const yt = by(0) - 60;
       setL(this.bTg, bx(S22.T0), by(0), bx(S22.T0), yt);
       this.bTau.set(bx(0), bx(S22.T0), yt, null); show(this.bTau.g, p.tau); show(this.bTg, p.tau);
+    } else if (p.jeu === "bac19n") { show(this.cR.g, p.rep);
     } else if (p.jeu === "profil") { this.pCols.forEach((c) => show(c.nm, p.noms)); }
   },
 });
