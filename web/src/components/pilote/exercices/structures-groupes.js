@@ -92,7 +92,7 @@ export const EXERCICES = [
         k: "l’ordre ne change rien, mais les parenthèses changent le résultat", x: `$1 * 0 = 1$ et $0 * 1 = ${k}$ : l’ordre compte, et les parenthèses aussi`, c: `l’ordre ne change rien, et on trouve toujours $x + y + z + ${2 * k}$`, p: "$1 * 0 = 1$ et $0 * 1 = 0$, mais on trouve toujours $x$, où que soient les parenthèses" }[genre];
       const fbs = ["Vérifie les parenthèses avec des lettres, et l’ordre avec $x * y$ et $y * x$.", "Commutative : on échange les nombres. Associative : on déplace les parenthèses.", "Compare $x * y$ et $y * x$, puis $(x * y) * z$ et $x * (y * z)$.", "Compare tes deux résultats, puis compare $x * y$ et $y * x$."];
       return {
-        enonce: `Sur $\\mathbb{R}$, on définit la loi $*$ par $x * y = ${loi}$.`,
+        enonce: `Sur $\\mathbb{R}$, on définit la loi $*$ par \${x * y} = ${loi}$.`,
         questions: [
           nombre(`Calcule $${a} * ${b}$.`, f(a, b), "Remplace $x$ par le premier nombre et $y$ par le second.", [[f(b, a), "Tu as échangé les deux nombres : ici, l’ordre compte.", "ordre des deux nombres échangé"], [a + b, "Tu as fait une simple addition : relis la formule de la loi.", "constante ou coefficient oublié"]]),
           nombre(`Calcule $(${a} * ${b}) * ${c}$.`, g, "Commence par la parenthèse, puis compose le résultat avec le troisième nombre.", [[d, "Tu as déplacé les parenthèses : commence par les deux premiers nombres.", "parenthèses déplacées"], [a + b + c, "Tu as fait une simple addition : relis la formule de la loi.", "constante ou coefficient oublié"]]),
@@ -122,7 +122,7 @@ export const EXERCICES = [
         const c = h.pick([-7, -6, -4, -3, 2, 3, 4, 6, 8]); let s; do s = h.int(-6, 7); while (s === -c || s === 0 || s === -2 * c);
         const e = -c, r = -s - 2 * c;
         return {
-          enonce: `Sur $\\mathbb{R}$, la loi $*$ est définie par $x * y = x + y${sg(c)}$. Elle est commutative.`,
+          enonce: `Sur $\\mathbb{R}$, la loi $*$ est définie par \${x * y} = x + y${sg(c)}$. Elle est commutative.`,
           questions: [
             nombre("Quel est l’élément neutre $e$ ?", e, "Écris $x * e = x$, puis résous.", [[0, "$0$ est le neutre de $+$. Ici, la formule contient un terme de plus.", N[0]], [1, "$1$ est le neutre de $\\times$, pas de cette loi.", N[0]], [c, "Attention au signe : $e$ doit annuler la constante.", N[5]]]),
             nombre(`Quel est le symétrique de $${s}$ ?`, r, `Écris $${s} * y = e$, avec la valeur de $e$ que tu as trouvée.`, [[-s, "C’est l’opposé, le symétrique pour $+$. Ici, le résultat doit être le neutre de $*$.", N[2]], [e, "C’est le neutre. On cherche l’élément qui redonne ce neutre.", N[1]], [-s - c, "Tu as résolu avec $0$ dans le second membre : il faut y mettre $e$.", N[4]]]),
@@ -137,7 +137,7 @@ export const EXERCICES = [
       do { a = h.pick([-4, -3, -2, 2, 3, 4, 5]); k = h.pick([1, 1, 2, 3, -1, -2]); s = a + h.pick([-3, -2, 2, 3, 4]); e = plusF(F(a), F(1, k)); y = plusF(F(a), F(1, k * k * (s - a))); } while (num(e) === 0 || num(e) === 1 || num(e) === s || s === 0);
       const u = `x${sg(-a)}`, v = `y${sg(-a)}`;
       return {
-        enonce: `Sur $\\mathbb{R} - \\{${a}\\}$, la loi $*$ est définie par $x * y = ${co(k)}(${u})(${v})${sg(a)}$. Elle est interne et commutative.`,
+        enonce: `Sur $\\mathbb{R} - \\{${a}\\}$, la loi $*$ est définie par \${x * y} = ${co(k)}(${u})(${v})${sg(a)}$. Elle est interne et commutative.`,
         questions: [
           nombre(`Quel est l’élément neutre $e$ ?${FRAC}`, num(e), `Écris $x * e = x$, puis ${a > 0 ? `retranche $${a}$` : `ajoute $${-a}$`} aux deux membres.`, [[1, "$1$ est le neutre de $\\times$, pas de cette loi.", N[0]], [0, "$0$ est le neutre de $+$, pas de cette loi.", N[0]], [a, `$${a}$ n’est pas dans l’ensemble : ce ne peut pas être le neutre.`, N[3]]]),
           nombre(`Quel est le symétrique de $${s}$ ?${FRAC}`, num(y), `Écris $${s} * y = e$, avec la valeur de $e$ que tu as trouvée.`, [[1 / s, "C’est l’inverse, le symétrique pour $\\times$. Ici, le résultat doit être le neutre de $*$.", N[2]], [-s, "C’est l’opposé, le symétrique pour $+$.", N[2]], [num(e), "C’est le neutre. On cherche l’élément qui redonne ce neutre.", N[1]], [a + (1 - a) / (k * (s - a)), "Tu as résolu avec $1$ dans le second membre : il faut y mettre $e$.", N[4]]]),
@@ -209,7 +209,7 @@ export const EXERCICES = [
         let a, y0; do { a = h.pick([-5, -4, -2, 2, 4, 5, 6]); y0 = a + h.pick([-4, -3, 2, 3, 5]); } while (y0 === 0 || y0 === -a);
         const p = `X${sg(a)}`, q = `Y${sg(a)}`, m = sg(-a);
         return {
-          enonce: `Sur $\\mathbb{R} - \\{${a}\\}$, on pose $x * y = (x${m})(y${m})${sg(a)}$. Soit $\\varphi$ l’application définie sur $\\mathbb{R}^*$ par $\\varphi(X) = ${p}$. On veut montrer que $\\varphi$ est un homomorphisme de $(\\mathbb{R}^*, \\times)$ vers $(\\mathbb{R} - \\{${a}\\}, *)$.`,
+          enonce: `Sur $\\mathbb{R} - \\{${a}\\}$, on pose \${x * y} = (x${m})(y${m})${sg(a)}$. Soit $\\varphi$ l’application définie sur $\\mathbb{R}^*$ par $\\varphi(X) = ${p}$. On veut montrer que $\\varphi$ est un homomorphisme de $(\\mathbb{R}^*, \\times)$ vers $(\\mathbb{R} - \\{${a}\\}, *)$.`,
           questions: [
             qcm(h, "Comment commence le calcul de $\\varphi(X) * \\varphi(Y)$ ?", [D(`(${p}${m})(${q}${m})${sg(a)}`), "Oui : on applique la loi $*$ aux deux images."], [
               [D(`(${p})(${q})`), "Tu as multiplié. À l’arrivée, la loi est $*$, avec sa propre formule.", N[0]], [D(`(${p})(${q})${sg(a)}`), `Il manque le $${m.trim()}$ de la loi dans chaque facteur : $x * y = (x${m})(y${m})${sg(a)}$, avec $x = ${p}$.`, N[1]],
@@ -229,7 +229,7 @@ export const EXERCICES = [
       const k = h.pick([2, 3, 4, 5]), c = h.pick([-6, -4, -3, 2, 3, 5]); let t; do t = h.int(-4, 5); while (t === 0); const y0 = k * t - c;
       const p = `${k}X${sg(-c)}`, q = `${k}Y${sg(-c)}`;
       return {
-        enonce: `Sur $\\mathbb{R}$, on pose $x * y = x + y${sg(c)}$. Soit $\\varphi$ l’application de $\\mathbb{R}$ vers $\\mathbb{R}$ définie par $\\varphi(X) = ${p}$. On veut montrer que $\\varphi$ est un homomorphisme de $(\\mathbb{R}, +)$ vers $(\\mathbb{R}, *)$.`,
+        enonce: `Sur $\\mathbb{R}$, on pose \${x * y} = x + y${sg(c)}$. Soit $\\varphi$ l’application de $\\mathbb{R}$ vers $\\mathbb{R}$ définie par $\\varphi(X) = ${p}$. On veut montrer que $\\varphi$ est un homomorphisme de $(\\mathbb{R}, +)$ vers $(\\mathbb{R}, *)$.`,
         questions: [
           qcm(h, "Comment commence le calcul de $\\varphi(X) * \\varphi(Y)$ ?", [D(`(${p}) + (${q})${sg(c)}`), "Oui : on applique la loi $*$ aux deux images."], [
             [D(`(${p}) + (${q})`), "Tu as gardé l’addition. À l’arrivée, la loi est $*$, avec sa constante.", N[0]], [D(`${k}(X + Y)${sg(-c)}${sg(c)}`), "Chaque image porte sa constante : il y en a deux, pas une.", N[1]],

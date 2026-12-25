@@ -24,18 +24,19 @@ export function StructuresGroupesPilote({ premiere }: { premiere?: PremiereEtape
         <>
           <li>
             <b>Une énigme d’abord.</b> On retourne et on fait tourner un matelas. En enchaînant ces gestes, peut-on en inventer un
-            nouveau ? Une table de seize cases répond, et elle contient toute la leçon.
+            nouveau ? Une table de seize cases répond, et elle contient toute la leçon.
           </li>
           <li>
-            <b>L’idée avant le mot.</b> Loi interne, neutre, symétrique, groupe : tu essaies avec des nombres, tu vois ce qui
+            <b>L’idée avant le mot.</b> Loi interne, neutre, symétrique, groupe : tu essaies avec des nombres, tu vois ce qui
             casse, puis le mot arrive.
           </li>
           <li>
-            <b>Des preuves ligne par ligne.</b> Chaque preuve s’écrit devant toi, avec la raison de chaque ligne : le sous-groupe,
+            <b>Des preuves ligne par ligne.</b> Chaque preuve s’écrit devant toi, avec la raison de chaque ligne : le sous-groupe,
             l’homomorphisme, et le groupe reçu d’un autre.
           </li>
           <li>
-            <b>Au bac.</b> L’exercice de 2024 pas à pas, puis une question de 2020 que tu rédiges sur papier et que tu compares.
+            <b>Au bac.</b> L’exercice de 2024 (rattrapage) pas à pas, une question de 2020 à compléter, puis une question de 2024
+            (normale) que tu rédiges sur papier et que tu compares.
           </li>
         </>
       }
