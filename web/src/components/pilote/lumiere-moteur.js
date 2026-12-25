@@ -3,8 +3,8 @@
 /**
  * Leçon « Propagation d'une onde lumineuse », V3 (plan : docs/refonte/specs/lumiere.md).
  *
- * Douze parties, 33 étapes, les mêmes dans les trois filières : ce qu'il faut savoir (tan θ ≈ θ), l'énigme de la fente
- * qu'on referme, la lumière est une onde (diffraction, longueur d'onde plus courte, vide), la longueur d'onde de la
+ * Douze parties, 33 étapes, les mêmes dans les trois filières : l'énigme de la fente
+ * qu'on referme, ce qu'il faut savoir (tan θ ≈ θ), la lumière est une onde (diffraction, longueur d'onde plus courte, vide), la longueur d'onde de la
  * lumière (λ = c/ν, le spectre visible), l'éventail derrière la fente (θ = λ/a, l'écran qui recule, L = 2λD/a, la
  * manipulation de a), un obstacle (le fil), mesurer (le montage, la droite L = f(1/a), le rappel), un milieu transparent
  * (n = c/v, le rythme qui ne change pas, λ = λ₀/n, la dispersion), le prisme (le violet le plus dévié, Newton, l'indice
@@ -114,8 +114,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 12 parties ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Nature de la lumière", court: "Nature" },
     { name: "La longueur d’onde de la lumière", court: "λ" },
     { name: "L’éventail derrière la fente", court: "Éventail" },
@@ -129,22 +129,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const TOUTES = [
-    /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
-    { cle: "sav-test", beat: 0, scene: "corde", set: B({ tri: 1, sg: 0, tit: "Un petit angle", sub: `θ = ${svTh} rad · D = ${svD} m` }), sujet: "tan θ ≈ θ : la distance à l’axe vaut D·θ, θ en radians",
-      text: ["Pour un petit angle en radians, tan *θ* ≈ *θ*.", "Le rayon touche l’écran à une distance de l’axe égale à *D*·tan *θ*."],
-      verifie: {
-        label: "Distance à l’axe = ?",
-        reveal: [{ p: { sg: 1 }, d: 900 }],
-        ...VF([
-          [`${svDist} cm`, true, `Oui : *D*·*θ* = ${svD} × ${svTh} = ${svDist3} m.`],
-          [`${svFD} cm`, false, `Tu as lu ${svTh} comme des degrés : la calculatrice était en mode degrés. Ici, *θ* est en radians.`, "Multiplie *D* par *θ* ; vérifie le mode de la calculatrice."],
-          [`${svFV} m`, false, "Tu as divisé *D* par *θ*. La distance à l’axe est *D* multiplié par *θ*.", "Multiplie *D* par *θ* ; vérifie le mode de la calculatrice."],
-        ]),
-        apres: { html: `<p><i>D</i>·<i>θ</i> = ${svD} × ${svTh} = ${svDist3} m. Calculatrice en radians.</p>` },
-      } },
 
-    /* ===== 1. L'énigme (1 étape) ===== */
-    { cle: "fente-pari", beat: 1, scene: "corde", set: B({ a: ENIGME.a1, D: ENIGME.D, ray: 1, Lc: 1, note: 1, tit: "Une fente qu’on referme", sub: `laser · écran à ${enD} m` }), sujet: "la tache s’élargit quand la fente se referme",
+    /* ===== 0. L'énigme (1 étape) ===== */
+    { cle: "fente-pari", beat: 0, scene: "corde", set: B({ a: ENIGME.a1, D: ENIGME.D, ray: 1, Lc: 1, note: 1, tit: "Une fente qu’on referme", sub: `laser · écran à ${enD} m` }), sujet: "la tache s’élargit quand la fente se referme",
       text: [`Un laser éclaire une fente de ${enA1} mm : sur l’écran, une tache de ${enL1} cm.`, `On referme la fente à ${enA2} mm, ${enR} fois moins.`],
       pari: {
         label: "La tache sera…",
@@ -156,10 +143,23 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>La fente est ${enR} fois plus fine, la tache ${enR} fois plus large. Pourquoi, et pourquoi exactement ${enR} ? <b>C’est la question de la leçon.</b></p>` },
       } },
+    /* ===== 1. Ce qu'il faut savoir (1 étape) ===== */
+    { cle: "sav-test", beat: 1, scene: "corde", set: B({ tri: 1, sg: 0, tit: "Un petit angle", sub: `θ = ${svTh} rad · D = ${svD} m` }), sujet: "tan θ ≈ θ : la distance à l’axe vaut D·θ, θ en radians",
+      text: ["Pour relier un angle à une largeur sur l’écran, un rappel. Pour un petit angle en radians, tan *θ* ≈ *θ*.", "Le rayon touche l’écran à une distance de l’axe égale à *D*·tan *θ*."],
+      verifie: {
+        label: "Distance à l’axe = ?",
+        reveal: [{ p: { sg: 1 }, d: 900 }],
+        ...VF([
+          [`${svDist} cm`, true, `Oui : *D*·*θ* = ${svD} × ${svTh} = ${svDist3} m.`],
+          [`${svFD} cm`, false, `Tu as lu ${svTh} comme des degrés : la calculatrice était en mode degrés. Ici, *θ* est en radians.`, "Multiplie *D* par *θ* ; vérifie le mode de la calculatrice."],
+          [`${svFV} m`, false, "Tu as divisé *D* par *θ*. La distance à l’axe est *D* multiplié par *θ*.", "Multiplie *D* par *θ* ; vérifie le mode de la calculatrice."],
+        ]),
+        apres: { html: `<p><i>D</i>·<i>θ</i> = ${svD} × ${svTh} = ${svDist3} m. Calculatrice en radians.</p>` },
+      } },
 
     /* ===== 2. Une onde, mais laquelle (3 étapes) ===== */
     { cle: "onde", beat: 2, scene: "corde", set: B({ a: ENIGME.a2, D: ENIGME.D, ray: 1, Lc: 1, note: 2, vign: 0, tit: "Une onde ?", sub: `a = ${enA2} mm` }), sujet: "la tache de l’énigme est de la diffraction : la lumière a un aspect ondulatoire",
-      text: [],
+      text: [`Reviens à la fente de l’énigme, refermée à ${enA2} mm.`],
       verifie: {
         label: "Ce qu’on voit sur l’écran, c’est…",
         reveal: [{ p: { vign: 1 }, d: 700 }],

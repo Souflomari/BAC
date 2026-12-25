@@ -42,10 +42,10 @@ export const LUMIERE: CatalogueLecon = {
   lecon: "lumiere",
   matiere: "physique",
   signature:
-    "sav-test,fente-pari,onde,bleu-pari,vide,lambda-nu,spectre,theta,ecran-pari,L-formule,glisse-a,produit,cheveu-pari,montage,droite,rappel,indice,nu-pari,lambda-milieu,dispersion,prisme-pari,newton-pari,indice-nu,retour,bac,bac-ed,bac2-L,bac2-n,bac2-v,q1,q2,q3,fin",
+    "fente-pari,sav-test,onde,bleu-pari,vide,lambda-nu,spectre,theta,ecran-pari,L-formule,glisse-a,produit,cheveu-pari,montage,droite,rappel,indice,nu-pari,lambda-milieu,dispersion,prisme-pari,newton-pari,indice-nu,retour,bac,bac-ed,bac2-L,bac2-n,bac2-v,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: C_THETA, juste: 0, options: [{ t: "3,0 cm", e: "aucune" }, { t: "0,052 cm", e: "lumiere.unites" }, { t: "133 m", e: "lumiere.calcul-relations" }] },
     "fente-pari": { capacites: [], juste: null, options: [{ t: "trois fois plus étroite", e: "aucune" }, { t: "aussi large", e: "aucune" }, { t: "trois fois plus large", e: "aucune" }] },
+    "sav-test": { capacites: C_THETA, juste: 0, options: [{ t: "3,0 cm", e: "aucune" }, { t: "0,052 cm", e: "lumiere.unites" }, { t: "133 m", e: "lumiere.calcul-relations" }] },
     onde: { capacites: C_ONDE, juste: 0, options: [{ t: "de la diffraction, comme dans la", e: "aucune" }, { t: "l’ombre floue de la fente", e: "lumiere.ombre" }, { t: "un faisceau trop large pour diff", e: "lumiere.condition-a" }] },
     "bleu-pari": { capacites: [], juste: null, options: [{ t: "plus étroite", e: "aucune" }, { t: "aussi large", e: "aucune" }, { t: "plus large", e: "aucune" }] },
     vide: { capacites: [], juste: 0, options: [{ t: "une onde qui n’a pas besoin de m", e: "aucune" }, { t: "une onde mécanique, comme le son", e: "lumiere.onde-mecanique" }, { t: "pas une onde du tout", e: "lumiere.onde-mecanique" }] },

@@ -51,11 +51,11 @@ export const MODULATION: CatalogueLecon = {
   lecon: "modulation",
   matiere: "physique",
   signature:
-    "sav-f,sav-lc,cadran-pari,hertz-pari,meme-frequence,vide-pari,celerite-em,lumiere,sinus,melange-pari,enveloppe-pari,multiplieur,role-U0,lire-F,entrees,porteuse-pari,taux,taux-num,rappel,surmod-pari,conditions,F-grand-pari,trois-raies,spectre-pari,stations,bouchon-pari,accord,diode,condensateur,rc-pari,rc-glisse,rc-condition,continue-pari,etages,chaine,retour,bac,bac-ed,bac2-role,bac2-c1,bac2-rc,q1,q2,q3,q4,fin",
+    "cadran-pari,sav-f,sav-lc,hertz-pari,meme-frequence,vide-pari,celerite-em,lumiere,sinus,melange-pari,enveloppe-pari,multiplieur,role-U0,lire-F,entrees,porteuse-pari,taux,taux-num,rappel,surmod-pari,conditions,F-grand-pari,trois-raies,spectre-pari,stations,bouchon-pari,accord,diode,condensateur,rc-pari,rc-glisse,rc-condition,continue-pari,etages,chaine,retour,bac,bac-ed,bac2-role,bac2-c1,bac2-rc,q1,q2,q3,q4,fin",
   questions: {
+    "cadran-pari": { capacites: [], juste: null, options: [{ t: "de 540 kHz", e: "aucune" }, { t: "de quelques centaines de hertz", e: "aucune" }, { t: "qui dépend de la distance à la s", e: "aucune" }] },
     "sav-f": { capacites: C_FREQ, juste: 0, options: [{ t: "5,0 kHz", e: "aucune" }, { t: "5,0 Hz", e: "modulation.conversions" }, { t: "200 Hz", e: "modulation.lecture-oscillogramme" }] },
     "sav-lc": { capacites: C_LC, juste: 0, options: [{ t: "1,6 × 103 Hz", e: "aucune" }, { t: "6,3 × 10−4 Hz", e: "modulation.t0-n0-confondus" }, { t: "1,6 × 107 Hz", e: "modulation.t0-n0-confondus" }] },
-    "cadran-pari": { capacites: [], juste: null, options: [{ t: "de 540 kHz", e: "aucune" }, { t: "de quelques centaines de hertz", e: "aucune" }, { t: "qui dépend de la distance à la s", e: "aucune" }] },
     "hertz-pari": { capacites: [], juste: null, options: [{ t: "il ne se passe rien", e: "aucune" }, { t: "passe un courant, sans étincelle", e: "aucune" }, { t: "jaillit une étincelle", e: "aucune" }] },
     "meme-frequence": { capacites: C_MEME, juste: 0, options: [{ t: "540 kHz, puis 540 kHz", e: "aucune" }, { t: "540 kHz, puis moins en s’éloigna", e: "modulation.frequence-amplitude-confondues" }, { t: "540 kHz, puis la fréquence propr", e: "modulation.antenne-impose-frequence" }] },
     "vide-pari": { capacites: [], juste: null, options: [{ t: "n’arrive pas au téléphone", e: "aucune" }, { t: "arrive au téléphone, aussitôt", e: "aucune" }, { t: "arrive, mais avec du retard", e: "aucune" }] },

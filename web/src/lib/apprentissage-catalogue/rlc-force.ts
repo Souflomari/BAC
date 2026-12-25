@@ -45,11 +45,11 @@ export const RLC_FORCE: CatalogueLecon = {
   lecon: "rlc-force",
   matiere: "physique",
   signature:
-    "sav-test,gbf-pari,lodge-pari,libre-force,efficace,decalage-pari,phase,impedance,i0-pari,phase-pari,balayage-pari,resonance,rappel,r-pari,aigu-pari,bande,facteur-q,q-r,curseurs,surtension-pari,p-inst,p-moy,facteur-puissance,z-r,demi-puissance,montage,retour,bac,bac-ed,bac2-n0,bac2-n2,bac2-p,q1,q2,q3,fin",
+    "gbf-pari,lodge-pari,sav-test,libre-force,efficace,decalage-pari,phase,impedance,i0-pari,phase-pari,balayage-pari,resonance,rappel,r-pari,aigu-pari,bande,facteur-q,q-r,curseurs,surtension-pari,p-inst,p-moy,facteur-puissance,z-r,demi-puissance,montage,retour,bac,bac-ed,bac2-n0,bac2-n2,bac2-p,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: PERIODE, juste: 0, options: [{ t: "6,3 ms", e: "aucune" }, { t: "628 s", e: "rlc.t0-lc" }, { t: "6,3 s", e: "inattention" }] },
-    "gbf-pari": { capacites: [], juste: null, options: [{ t: "à 159 Hz", e: "aucune" }, { t: "à 50 Hz", e: "aucune" }, { t: "à 50 Hz et à 159 Hz mêlés", e: "aucune" }] },
+    "gbf-pari": { capacites: [], juste: null, options: [{ t: "à la fréquence du circuit seul", e: "aucune" }, { t: "à la fréquence du GBF, 50 Hz", e: "aucune" }, { t: "aux deux fréquences, mêlées", e: "aucune" }] },
     "lodge-pari": { capacites: [], juste: null, options: [{ t: "pour toutes les positions du cur", e: "aucune" }, { t: "pour une seule position du curse", e: "aucune" }, { t: "d’autant plus que le curseur va", e: "aucune" }] },
+    "sav-test": { capacites: PERIODE, juste: 0, options: [{ t: "6,3 ms", e: "aucune" }, { t: "628 s", e: "rlc.t0-lc" }, { t: "6,3 s", e: "inattention" }] },
     "libre-force": { capacites: REGIMES, juste: 0, options: [{ t: "à sa fréquence propre N0", e: "aucune" }, { t: "à une fréquence que le générateu", e: "rlcf.entretien-regime-force" }, { t: "à une fréquence fixée par k", e: "rlcf.entretien-regime-force" }] },
     efficace: { capacites: EFFICACE, juste: 0, options: [{ t: "2,0 V", e: "aucune" }, { t: "2,8 V", e: "rlcf.efficace-maximum" }, { t: "1,4 V", e: "rlcf.efficace-maximum" }] },
     "decalage-pari": { capacites: [], juste: null, options: [{ t: "au même instant", e: "aucune" }, { t: "à une demi-période d’écart", e: "aucune" }, { t: "à moins d’une demi-période d’éca", e: "aucune" }] },
