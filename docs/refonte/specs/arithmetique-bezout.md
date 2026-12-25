@@ -84,7 +84,7 @@ P = pari ; Q = question à choix, second essai après l'indice ; S = l'élève s
 ✓ la bonne ; C1 à C14 : §5. Les textes complets sont dans `arithmetique-bezout-moteur.js`.
 
 ### Partie 0. L'énigme
-**1. `tour`, P**, `tranche: 'bac-u'`. 1387 → 152 → 19 ; 1388 → 154 → 23. « Barre le dernier chiffre, ajoute son double, recommence. » « Si tu arrives à 19, le nombre de départ est un multiple de 19. » « On veut la même astuce pour 23. Par quoi remplacer le double ? »
+**1. `tour`, P**, `tranche: 'bac-u'`. 1387 → 152 → 19 ; 1386 → 150 → 15. « Barre le dernier chiffre, ajoute son double, recommence. » « 1387 mène à 19 : c'est un multiple de 19. » « On veut la même astuce pour 23. Par quoi remplacer le double ? »
 « Par rien : on garde le double » (46 → 16) ; « Par un autre nombre, toujours le même » (`vrai`) ; « Par un nombre qui change à chaque fois ».
 
 ### Partie 1. Ce qu'il faut savoir

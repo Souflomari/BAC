@@ -53,6 +53,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "energie-ressort": "L’énergie du ressort",
   rotation: "La rotation",
   dechets: "Les ordures ménagères",
+  "arithmetique-bezout": "Diviser, Bézout, Gauss",
   denombrement: "Compter un tirage",
   conditionnelles: "Sachant que…",
   "variable-aleatoire": "Un nombre au hasard",

@@ -59,6 +59,7 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   "oscillateur-elastique": () => import("./oscillateur-elastique").then((m) => m.OSCILLATEUR_ELASTIQUE),
   "energie-ressort": () => import("./energie-ressort").then((m) => m.ENERGIE_RESSORT),
   dechets: () => import("./dechets").then((m) => m.DECHETS),
+  "arithmetique-bezout": () => import("./arithmetique-bezout").then((m) => m.ARITHMETIQUE_BEZOUT),
   denombrement: () => import("./denombrement").then((m) => m.DENOMBREMENT),
   conditionnelles: () => import("./conditionnelles").then((m) => m.CONDITIONNELLES),
   "variable-aleatoire": () => import("./variable-aleatoire").then((m) => m.VARIABLE_ALEATOIRE),
