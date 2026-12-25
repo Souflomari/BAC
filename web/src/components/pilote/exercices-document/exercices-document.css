@@ -211,6 +211,12 @@
 .ex-gcase.motif-1, .ex-gpastille.motif-1 { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--figure-accent) 55%, transparent) 0 2px, transparent 2px 7px), var(--figure-surface); }
 .ex-gcase.motif-2, .ex-gpastille.motif-2 { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--figure-ink-soft) 60%, transparent) 0 2px, transparent 2px 7px), var(--figure-surface); }
 .ex-gcase.motif-3, .ex-gpastille.motif-3 { background: radial-gradient(circle, color-mix(in srgb, var(--figure-ink-soft) 70%, transparent) 1.5px, transparent 2px) 0 0 / 7px 7px, var(--figure-surface); }
+@supports not (color: color-mix(in srgb, red, blue)) { /* avant Safari 16.2 : les mêmes motifs, en couleurs pleines */
+  .ex-gcase.motif-0, .ex-gpastille.motif-0 { background: var(--color-signal-subtle); }
+  .ex-gcase.motif-1, .ex-gpastille.motif-1 { background: repeating-linear-gradient(45deg, var(--figure-accent) 0 1px, transparent 1px 7px), var(--figure-surface); }
+  .ex-gcase.motif-2, .ex-gpastille.motif-2 { background: repeating-linear-gradient(-45deg, var(--figure-ink-soft) 0 1px, transparent 1px 7px), var(--figure-surface); }
+  .ex-gcase.motif-3, .ex-gpastille.motif-3 { background: radial-gradient(circle, var(--figure-ink-soft) 1.2px, transparent 1.7px) 0 0 / 7px 7px, var(--figure-surface); }
+}
 .ex-gcase[class*="motif-"] .ex-gnote { background: var(--figure-surface); padding: 0 1px; }
 .ex-gcase[class*="motif-"] .ex-gvaleur, .ex-gcase[class*="motif-"] .ex-gtexte { background: var(--figure-surface); padding: 0 3px; }
 .ex-gpied { padding: 6px 10px 8px; border-top: 1px solid var(--color-border-subtle); }

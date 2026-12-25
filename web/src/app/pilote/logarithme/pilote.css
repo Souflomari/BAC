@@ -223,6 +223,8 @@
 .pilote details.detail { margin-top: 14px; font-size: 1rem; line-height: 1.5; }
 .pilote details.detail summary { cursor: pointer; font-weight: 600; color: var(--color-text-secondary); }
 .pilote details.detail[open] summary { margin-bottom: 8px; }
+/* au doigt, une cible fait 44 px */
+@media (pointer: coarse) { .pilote details.detail summary { padding: 11px 0; } .pilote #body input:not([type=range]):not([type=checkbox]), .pilote .eg-saut { min-height: 44px; } }
 .pilote dialog { max-width: 660px; border: 2px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); padding: 28px 32px; font-size: 1.0625rem; line-height: 1.55; }
 .pilote dialog::backdrop { background: color-mix(in srgb, var(--color-text-primary) 45%, transparent); }
 .pilote dialog h2 { margin: 0 0 12px; font-size: 1.5rem; font-weight: 700; font-variation-settings: "wdth" 75; }
@@ -281,6 +283,18 @@
   --st-fb: color-mix(in srgb, var(--color-text-primary) 24%, transparent);
   --st-fc: color-mix(in srgb, var(--color-text-secondary) 30%, transparent);
   color: color-mix(in srgb, var(--color-text-primary) 90%, var(--color-surface-base));
+}
+/* avant Safari 16.2 (les iPhone restés en iOS 15), color-mix() est inconnu : la variable devient invalide et l'aplat se remplit de
+   noir. Des jetons pleins, clairs, prennent la place des mélanges. */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .pilote, .dark .pilote {
+    --st-ink: var(--color-text-primary);
+    --st-fa: var(--color-signal-subtle);
+    --st-fb: var(--color-surface-container-lowest);
+    --st-fc: var(--color-surface-container-low);
+    --st-glass: var(--color-surface-container-low);
+  }
+  .pilote dialog::backdrop { background: var(--color-text-tertiary); }
 }
 .dark .pilote .primary { background: var(--color-text-secondary); border-color: var(--color-text-secondary); }
 .dark .pilote .deriv li, .dark .pilote .formula { background: var(--color-surface-container-high); }

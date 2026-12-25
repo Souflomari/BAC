@@ -35,7 +35,7 @@
 .pilote[data-pilote="noyaux"] [data-pilote-scene] .nx-g { font-size: 28px; font-weight: 700; }
 .pilote[data-pilote="noyaux"] .rd-fort { font-size: 18px; font-weight: 700; }
 .pilote[data-pilote="noyaux"] .rd-ind { font-size: 16px; }
-.pilote[data-pilote="noyaux"] .prot { fill: color-mix(in srgb, var(--st-ink) 72%, var(--st-bg)); stroke: var(--st-ink); }
+.pilote[data-pilote="noyaux"] .prot { fill: var(--st-ink); fill: color-mix(in srgb, var(--st-ink) 72%, var(--st-bg)); stroke: var(--st-ink); }
 .pilote[data-pilote="noyaux"] .neut { fill: var(--st-cell); stroke: var(--st-ink); }
 .pilote[data-pilote="noyaux"] .elec { fill: var(--st-dim); }
 .pilote[data-pilote="noyaux"] .band { fill: var(--st-fa); }
