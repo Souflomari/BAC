@@ -3,7 +3,7 @@
 /**
  * Leçon « La rotation autour d'un axe fixe », V3 (plan : docs/refonte/specs/rotation.md).
  *
- * Neuf parties, 33 écrans : le moment d'une force, l'énigme (deux cylindres, la même charge), décrire la rotation, ce qui fait
+ * Neuf parties, 33 écrans : l'énigme (deux cylindres, la même charge), le moment d'une force, décrire la rotation, ce qui fait
  * tourner, ce qui résiste, la rotation uniformément variée, la charge et la poulie, quatre sujets du bac (PC 2024 N, SM 2024 N,
  * SM 2022 R, PC 2011 R), le bilan. Filières SM et PC.
  *
@@ -85,8 +85,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 9 parties ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Décrire la rotation", court: "Décrire" },
     { name: "Ce qui fait tourner", court: "Moment" },
     { name: "Ce qui résiste", court: "Inertie" },
@@ -97,21 +97,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir ===== */
-    { cle: "sav-moment", beat: 0, scene: "mobile", set: R("cle", { tit: "Une clé et son écrou", sub: "vus de face" }), sujet: "le moment d’une force",
-      text: ["Une force appliquée loin d’un axe peut faire tourner. On mesure cet effet par son moment.", `Ici, la force est perpendiculaire à la clé : ${fr(SAV.F, 0)} N, à ${fr(SAV.d, 2)} m de l’axe.`],
-      verifie: {
-        label: "Son moment vaut…",
-        ...VF([
-          [`${fr(SAV_M, 0)} ${uM}`, true, `Oui : ${fr(SAV.F, 0)} × ${fr(SAV.d, 2)}.`],
-          [`${fr(SAV_Q, 0)} ${uM}`, false, "Tu as divisé la force par la distance.", "L’unité est N·m : quelle opération fait-on entre des newtons et des mètres ?"],
-          [`${fr(SAV.F, 0)} ${uM}`, false, "Tu as donné la force seule. La distance à l’axe compte aussi.", "Quelles sont les deux données de l’énoncé ?"],
-        ]),
-        apres: { tex: [[tx`M_\Delta=F\times d`, "M_Δ = F × d"]], html: "<p>*d* est la distance entre l’axe et la droite de la force. Un moment se compte en newtons-mètres.</p>" },
-      } },
 
-    /* ===== 1. L'énigme ===== */
-    { cle: "cylindres-pari", beat: 1, scene: "mobile", set: R("cylindres", { tps: `0;${T_ENI}`, tit: "Deux cylindres, la même charge", sub: `même masse : ${fr(ENI.M, 1)} kg · même rayon : ${fr(100 * ENI.R, 0)} cm` }),
+    /* ===== 0. L'énigme ===== */
+    { cle: "cylindres-pari", beat: 0, scene: "mobile", set: R("cylindres", { tps: `0;${T_ENI}`, tit: "Deux cylindres, la même charge", sub: `même masse : ${fr(ENI.M, 1)} kg · même rayon : ${fr(100 * ENI.R, 0)} cm` }),
       text: ["Deux cylindres ont la même masse et le même rayon. L’un est plein. L’autre est creux : toute sa matière est au bord.", `Sur chacun, un fil enroulé porte la même charge de ${fr(ENI.m, 1)} kg. On lâche tout au même instant.`],
       pari: {
         label: "Arrive en bas la première…", tranche: "retour",
@@ -122,6 +110,18 @@ return monterLecon(root, (ctx) => {
           ["aucune, elles arrivent ensemble", "Non. Même masse, même rayon, même charge, et pourtant un écart. Tu l’expliqueras à la fin de la leçon."],
         ]),
         apres: { html: "<p>La scène est au ralenti. Les deux mouvements sont calculés, et l’écart est à l’échelle.</p>" },
+      } },
+    /* ===== 1. Ce qu'il faut savoir ===== */
+    { cle: "sav-moment", beat: 1, scene: "mobile", set: R("cle", { tit: "Une clé et son écrou", sub: "vus de face" }), sujet: "le moment d’une force",
+      text: ["Pour expliquer cet écart, il faut mesurer ce qui fait tourner. Une force appliquée loin d’un axe peut faire tourner. On mesure cet effet par son moment.", `Ici, la force est perpendiculaire à la clé : ${fr(SAV.F, 0)} N, à ${fr(SAV.d, 2)} m de l’axe.`],
+      verifie: {
+        label: "Son moment vaut…",
+        ...VF([
+          [`${fr(SAV_M, 0)} ${uM}`, true, `Oui : ${fr(SAV.F, 0)} × ${fr(SAV.d, 2)}.`],
+          [`${fr(SAV_Q, 0)} ${uM}`, false, "Tu as divisé la force par la distance.", "L’unité est N·m : quelle opération fait-on entre des newtons et des mètres ?"],
+          [`${fr(SAV.F, 0)} ${uM}`, false, "Tu as donné la force seule. La distance à l’axe compte aussi.", "Quelles sont les deux données de l’énoncé ?"],
+        ]),
+        apres: { tex: [[tx`M_\Delta=F\times d`, "M_Δ = F × d"]], html: "<p>*d* est la distance entre l’axe et la droite de la force. Un moment se compte en newtons-mètres.</p>" },
       } },
 
     /* ===== 2. Décrire la rotation ===== */

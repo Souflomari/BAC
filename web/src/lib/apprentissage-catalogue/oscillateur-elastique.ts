@@ -40,10 +40,10 @@ export const OSCILLATEUR_ELASTIQUE: CatalogueLecon = {
   lecon: "oscillateur-elastique",
   matiere: "physique",
   signature:
-    "sav-ressort,station-pari,sens-rappel,milieu-pari,raideur-pari,lire-courbe,lire-periode,amplitude-pari,bilan,signe,ed,verif,t0,masse,trois-reglages,rappel,v-t,phase,vitesse-courbe,accel-courbe,lire-v,raideur,amorti-pari,regimes,types,excitateur,resonance-pari,resonance-amorti,svt19-geste,svt19-a,svt19-b,svt19-c,pc23,sm22,retour,fin",
+    "station-pari,sav-ressort,sens-rappel,milieu-pari,raideur-pari,lire-courbe,lire-periode,amplitude-pari,bilan,signe,ed,verif,t0,masse,trois-reglages,rappel,v-t,phase,vitesse-courbe,accel-courbe,lire-v,raideur,amorti-pari,regimes,types,excitateur,resonance-pari,resonance-amorti,svt19-geste,svt19-a,svt19-b,svt19-c,pc23,sm22,retour,fin",
   questions: {
-    "sav-ressort": { capacites: RAPPEL, juste: 0, options: [{ t: "1,0 N", e: "aucune" }, { t: "100 N", e: "inattention" }, { t: "4,0 N", e: "aucune" }] },
     "station-pari": { capacites: [], juste: null, options: [{ t: "plus grande", e: "aucune" }, { t: "la même", e: "aucune" }, { t: "plus petite", e: "aucune" }] },
+    "sav-ressort": { capacites: RAPPEL, juste: 0, options: [{ t: "1,0 N", e: "aucune" }, { t: "100 N", e: "inattention" }, { t: "4,0 N", e: "aucune" }] },
     "sens-rappel": { capacites: RAPPEL, juste: 0, options: [{ t: "dirigée vers la gauche", e: "aucune" }, { t: "dirigée vers la droite", e: "osc.signe-rappel" }, { t: "nulle à cet instant", e: "osc.force-nulle-immobile" }] },
     "milieu-pari": { capacites: [], juste: null, options: [{ t: "s’arrête en O", e: "aucune" }, { t: "dépasse O", e: "aucune" }, { t: "repart vers la droite", e: "aucune" }] },
     "raideur-pari": { capacites: [], juste: null, options: [{ t: "plus lentement", e: "aucune" }, { t: "plus vite", e: "aucune" }, { t: "au même rythme", e: "aucune" }] },

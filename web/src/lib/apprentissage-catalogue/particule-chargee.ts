@@ -30,11 +30,11 @@ export const PARTICULE_CHARGEE: CatalogueLecon = {
   lecon: "particule-chargee",
   matiere: "physique",
   signature:
-    "sav-test,couloirs-pari,poids,thomson-pari,e-u-d,analogie,trajectoire-e,sortie,apres-plaques,deflexion,double-vitesse,immobile-pari,lorentz,sens-main,sens-electron,tourne-pari,tangente,champ-double,rayon,cercle,rappel,deux-ions,lire-trace,sortie-b,deflexion-b,ecran-b,retour,bac,bac-ed,bac-a,bac-b,sm16-a,sm16-b,sm16-c,sm21,q1,q2,q3,fin",
+    "couloirs-pari,poids,sav-test,thomson-pari,e-u-d,analogie,trajectoire-e,sortie,apres-plaques,deflexion,double-vitesse,immobile-pari,lorentz,sens-main,sens-electron,tourne-pari,tangente,champ-double,rayon,cercle,rappel,deux-ions,lire-trace,sortie-b,deflexion-b,ecran-b,retour,bac,bac-ed,bac-a,bac-b,sm16-a,sm16-b,sm16-c,sm21,q1,q2,q3,fin",
   questions: {
-    "sav-test": { capacites: B, juste: 0, options: [{ t: "9,0 m·s⁻²", e: "aucune" }, { t: "1,5 m·s⁻²", e: "pch.acceleration-normale" }, { t: "0 m·s⁻²", e: "pch.acceleration-normale" }] },
     "couloirs-pari": { capacites: [], juste: null, options: [{ t: "des deux couloirs", e: "aucune" }, { t: "d’un seul couloir", e: "aucune" }, { t: "d’aucun des deux", e: "aucune" }] },
     poids: { capacites: E, juste: 0, options: [{ t: "environ 1014 fois plus petit", e: "aucune" }, { t: "environ 1014 fois plus grand", e: "inattention" }, { t: "du même ordre de grandeur", e: "pch.poids-important" }] },
+    "sav-test": { capacites: B, juste: 0, options: [{ t: "9,0 m·s⁻²", e: "aucune" }, { t: "1,5 m·s⁻²", e: "pch.acceleration-normale" }, { t: "0 m·s⁻²", e: "pch.acceleration-normale" }] },
     "thomson-pari": { capacites: [], juste: null, options: [{ t: "vers la plaque +", e: "aucune" }, { t: "vers la plaque −", e: "aucune" }, { t: "vers la sortie, le long de v⃗0", e: "aucune" }] },
     "e-u-d": { capacites: E, juste: 0, options: [{ t: "5 000 V·m⁻¹", e: "aucune" }, { t: "8 V·m⁻¹", e: "pch.champ-u-fois-d" }, { t: "50 V·m⁻¹", e: "inattention" }] },
     analogie: { capacites: EM, juste: 0, options: [{ t: "dvx/dt = 0 ; dvy/dt = |q|·E/m", e: "aucune" }, { t: "dvx/dt = |q|·E/m ; dvy/dt = 0", e: "pch.axes-permutes" }, { t: "dvx/dt = 0 ; dvy/dt = |q|·E", e: "pch.masse-oubliee" }] },

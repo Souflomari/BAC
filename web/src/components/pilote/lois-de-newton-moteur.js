@@ -3,7 +3,7 @@
 /**
  * Leçon « Les lois de Newton », V3 (plan : docs/refonte/specs/lois-de-newton.md).
  *
- * Douze parties, 40 étapes : ce qu'il faut savoir (une étape de rappel), l'énigme du palet (qui glisse seul), le cadre (un bus qui
+ * Douze parties, 40 étapes : l'énigme du palet (qui glisse seul), ce qu'il faut savoir (une étape de rappel), le cadre (un bus qui
  * freine), ce que fait une force (chronophotographie : la vitesse change dans le sens de la force), le virage (a⃗ ≠ 0⃗ à vitesse
  * constante), la deuxième loi (la masse, un banc, les dimensions, un rappel), la troisième loi, la méthode (plan
  * horizontal, force coupée), le plan incliné (composantes, équation, R, x(t), pente de x = f(t²)), retour à l'énigme,
@@ -123,8 +123,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 12 parties (40 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Le cadre", court: "Cadre" },
     { name: "Ce que fait une force", court: "Force" },
     { name: "Le virage", court: "Virage" },
@@ -138,9 +138,37 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
-    { cle: "sav-test", beat: 0, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.4, rep: 1, sens: "mont", xo: 0.1, nom: "chariot", tit: "Un chariot sur un rail", sub: "" }), sujet: "la vitesse est la dérivée de la position",
-      text: [`La position du chariot est *x*(*t*) = ${SAV.a}*t*² + ${SAV.b}*t* (*x* en m, *t* en s). La vitesse est la dérivée de la position.`],
+
+    /* ===== 0. L'énigme (2 étapes) ===== */
+    { cle: "glisse-pari", beat: 0, scene: "mobile", set: TB({ tit: "Le palet lâché", sub: `table à coussin d’air · ${subTau}`, lanc: 0, n: 0, sm: 1, x: 0.4, sens: "mont", xo: 0.1, nom: "chariot" }),
+      seq: [{ p: { lanc: 1 }, d: 1500, w: 300 }],
+      text: ["Les frottements sont négligeables.", `Après le lâcher, on marque la position du palet toutes les ${tauMs} ms.`],
+      pari: {
+        label: "Après le lâcher, les écarts entre deux points…",
+        reveal: [{ p: { n: N_TABLE }, d: 2600 }, { p: { lect: `écart entre deux points : ${ecS} cm` }, d: 1 }],
+        ...BET([
+          ["diminuent peu à peu", "Tu penses que l’élan reçu s’épuise. Regarde : sans frottement, rien ne le consomme."],
+          ["restent égaux", "Oui : plus rien ne pousse le palet, et il continue à la même vitesse.", 1],
+          ["tombent aussitôt à zéro", "Tu penses qu’il faut une poussée pour avancer. Le lanceur est parti, le palet continue."],
+        ]),
+        apres: { html: "<p>Chaque écart mesure la même distance : la vitesse du palet ne change pas.</p>" },
+      } },
+    { cle: "galilee", beat: 0, scene: "mobile", set: RA({ tit: "Deux plans face à face", sub: "", b2: 30, bt: 0 }),
+      seq: [{ p: { bt: 1 }, d: 1500, w: 300 }, { p: { bt: 0, b2: 15 }, d: 1 }, { p: { bt: 1 }, d: 1900, w: 200 }],
+      text: ["Galilée raisonne sur une bille qui roule sans frottement.", "Dans ce cas idéal, elle remonte à sa hauteur de départ, quelle que soit la pente du second plan."],
+      pari: {
+        label: "Si le second plan est horizontal, la bille…",
+        reveal: [{ p: { bt: 0 }, d: 1 }, { p: { b2: 0 }, d: 800 }, { p: { bt: 1 }, d: 2300 }, { p: { fin: 1 }, d: 400 }],
+        ...BET([
+          ["finit par s’arrêter", "Tu penses que l’élan s’épuise. Dans le cas idéal, rien ne le consomme."],
+          ["roule sans jamais s’arrêter", "Oui : plus le second plan est plat, plus la bille va loin pour retrouver sa hauteur. À 0°, elle ne la retrouve jamais.", 1],
+          ["s’arrête au bas du plan", "Tu penses que c’est la pente qui entretient le mouvement. Sur un plan horizontal, rien ne change la vitesse."],
+        ]),
+        apres: { html: "<p>Avec une vraie bille, elle remonte presque à cette hauteur : le frottement en prend un peu. Sans frottement, un mouvement horizontal se conserve : c’est le [[inertie|principe d’inertie]].</p><p><b>Si rien n’est nécessaire pour avancer, à quoi sert une force ?</b></p>" },
+      } },
+    /* ===== 1. Ce qu'il faut savoir (1 étape) ===== */
+    { cle: "sav-test", beat: 1, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.4, rep: 1, sens: "mont", xo: 0.1, nom: "chariot", n: 0, b2: 30, fin: 0, tit: "Un chariot sur un rail", sub: "" }), sujet: "la vitesse est la dérivée de la position",
+      text: [`Pour répondre, il faut savoir décrire un mouvement. La position du chariot est *x*(*t*) = ${SAV.a}*t*² + ${SAV.b}*t* (*x* en m, *t* en s). La vitesse est la dérivée de la position.`],
       verifie: {
         label: ix("*v*(*t*) = ?"),
         ...VF([
@@ -156,36 +184,8 @@ return monterLecon(root, (ctx) => {
         },
       } },
 
-    /* ===== 1. L'énigme (2 étapes) ===== */
-    { cle: "glisse-pari", beat: 1, scene: "mobile", set: TB({ tit: "Le palet lâché", sub: `table à coussin d’air · ${subTau}`, lanc: 0, n: 0 }),
-      seq: [{ p: { lanc: 1 }, d: 1500, w: 300 }],
-      text: ["Les frottements sont négligeables.", `Après le lâcher, on marque la position du palet toutes les ${tauMs} ms.`],
-      pari: {
-        label: "Après le lâcher, les écarts entre deux points…",
-        reveal: [{ p: { n: N_TABLE }, d: 2600 }, { p: { lect: `écart entre deux points : ${ecS} cm` }, d: 1 }],
-        ...BET([
-          ["diminuent peu à peu", "Tu penses que l’élan reçu s’épuise. Regarde : sans frottement, rien ne le consomme."],
-          ["restent égaux", "Oui : plus rien ne pousse le palet, et il continue à la même vitesse.", 1],
-          ["tombent aussitôt à zéro", "Tu penses qu’il faut une poussée pour avancer. Le lanceur est parti, le palet continue."],
-        ]),
-        apres: { html: "<p>Chaque écart mesure la même distance : la vitesse du palet ne change pas.</p>" },
-      } },
-    { cle: "galilee", beat: 1, scene: "mobile", set: RA({ tit: "Deux plans face à face", sub: "", b2: 30, bt: 0 }),
-      seq: [{ p: { bt: 1 }, d: 1500, w: 300 }, { p: { bt: 0, b2: 15 }, d: 1 }, { p: { bt: 1 }, d: 1900, w: 200 }],
-      text: ["Galilée raisonne sur une bille qui roule sans frottement.", "Dans ce cas idéal, elle remonte à sa hauteur de départ, quelle que soit la pente du second plan."],
-      pari: {
-        label: "Si le second plan est horizontal, la bille…",
-        reveal: [{ p: { bt: 0 }, d: 1 }, { p: { b2: 0 }, d: 800 }, { p: { bt: 1 }, d: 2300 }, { p: { fin: 1 }, d: 400 }],
-        ...BET([
-          ["finit par s’arrêter", "Tu penses que l’élan s’épuise. Dans le cas idéal, rien ne le consomme."],
-          ["roule sans jamais s’arrêter", "Oui : plus le second plan est plat, plus la bille va loin pour retrouver sa hauteur. À 0°, elle ne la retrouve jamais.", 1],
-          ["s’arrête au bas du plan", "Tu penses que c’est la pente qui entretient le mouvement. Sur un plan horizontal, rien ne change la vitesse."],
-        ]),
-        apres: { html: "<p>Avec une vraie bille, elle remonte presque à cette hauteur : le frottement en prend un peu. Sans frottement, un mouvement horizontal se conserve : c’est le [[inertie|principe d’inertie]].</p><p><b>Si rien n’est nécessaire pour avancer, à quoi sert une force ?</b></p>" },
-      } },
-
     /* ===== 2. Le cadre (1 étape) ===== */
-    { cle: "referentiel", beat: 2, scene: "mobile", set: PL({ wag: 1, vue: "bus", bt: 0, tit: "Dans un bus qui freine", sub: "vu de l’intérieur du bus" }),
+    { cle: "referentiel", beat: 2, scene: "mobile", set: PL({ n: 9, b2: 0, fin: 1, wag: 1, vue: "bus", bt: 0, tit: "Dans un bus qui freine", sub: "vu de l’intérieur du bus" }),
       seq: [{ p: { bt: 1 }, d: 1900, w: 300 }],
       text: ["Le plancher est lisse : la bille roule librement.", "Dans le bus, on la voit partir vers l’avant.", "On regarde la même scène depuis le trottoir."],
       pari: {
@@ -520,7 +520,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 9. Retour à l'énigme (1 étape) ===== */
-    { cle: "retour", beat: 9, scene: "mobile", set: TB({ tit: "Le palet de la première partie", sub: `${subTau} · aucune force horizontale`, n: 0 }),
+    { cle: "retour", beat: 9, scene: "mobile", set: TB({ tit: "Le palet de l’énigme", sub: `${subTau} · aucune force horizontale`, n: 0 }),
       seq: [{ p: { n: N_TABLE }, d: 2600, w: 300 }, { p: { lect: "*a⃗* = 0⃗" }, d: 1 }],
       text: ["Le palet du début revient, sans force horizontale : ses écarts restent égaux, donc *a⃗* = 0⃗.", "Une force ajoute à la vitesse, à chaque instant, un Δ*v⃗* dans son sens à elle. Sans force horizontale, rien ne change, et le palet continue.", { t: "Une force ne fait pas avancer : elle change la vitesse.", fort: true }] },
 

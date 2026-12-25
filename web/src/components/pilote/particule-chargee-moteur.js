@@ -3,7 +3,7 @@
 /**
  * Leçon « La particule chargée dans un champ uniforme », V3 (plan : docs/refonte/specs/particule-chargee.md).
  *
- * Dix parties, 39 étapes : ce qu'il faut savoir, l'énigme (deux couloirs, une même force, une seule vitesse qui change),
+ * Dix parties, 39 étapes : l'énigme (deux couloirs, une même force, une seule vitesse qui change), ce qu'il faut savoir,
  * entre les plaques et jusqu'à l'écran (programme SM), la force magnétique, le cercle, la déflexion magnétique, le retour à
  * l'énigme, trois sujets du bac (PC 2016 N ; SM 2016 R et 2021 N), le bilan. Les parties électriques sont hors examen PC :
  * elles le disent et se sautent d'un bouton.
@@ -103,8 +103,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 10 parties (39 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Entre les plaques", court: "Plaques" },
     { name: "Jusqu’à l’écran", court: "Écran" },
     { name: "La force magnétique", court: "Force" },
@@ -116,25 +116,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
-    { cle: "sav-test", beat: 0, scene: "mobile", set: C("virage", { tit: "Un virage", sub: "à vitesse constante" }), sujet: "l’accélération normale v²/ρ",
-      text: ["Réponds juste du premier coup : tu passes directement à l’énigme.", `Un mobile prend un virage de rayon ${fr(SAV.r, 1)} m, à la vitesse constante de ${fr(SAV.v, 1)} ${uv}.`],
-      verifie: {
-        label: "L’accélération normale *a*_{N} vaut…",
-        reveal: [{ p: { rv: 1 }, d: 900 }],
-        ...VF([
-          [`${fr(SAV_AN, 1)} ${ua}`, true, `Oui : *a*_{N} = *v*²/ρ = ${fr(SAV.v, 1)}²/${fr(SAV.r, 1)} = ${fr(SAV_AN, 1)} ${ua}.`],
-          [`${fr(SAV_F1, 1)} ${ua}`, false, "Tu as divisé *v* par ρ. La vitesse est au carré dans *a*_{N}.", "Quelle est l’unité de *v*/ρ ? Est-ce celle d’une accélération ?"],
-          [`0 ${ua}`, false, "Tu penses que vitesse constante veut dire accélération nulle. Dans un virage, la direction de *v⃗* change : il y a une accélération.", "Le vecteur *v⃗* garde-t-il sa direction ?"],
-        ]),
-        apres: {
-          tex: [[tx`a_N=\dfrac{v^2}{\rho}\ ;\ a_T=\dfrac{\mathrm{d}v}{\mathrm{d}t}`, "a_N = v²/ρ ; a_T = dv/dt"]],
-          get html() { return ctx.juste("sav-test") ? `<button type="button" class="ctl-btn alt saut" data-aller="couloirs-pari">Je le sais : passer à l’énigme →</button>` : `<p>*a⃗* pointe vers le centre du virage.</p>`; },
-        },
-      } },
 
-    /* ===== 1. L'énigme (2 étapes) ===== */
-    { cle: "couloirs-pari", beat: 1, scene: "mobile", set: C("double", { tit: "Deux couloirs", sub: sv(`*v*_{0} = ${v0E} ${uv} · à l’entrée, *F* = ${FE} N`) }),
+    /* ===== 0. L'énigme (2 étapes) ===== */
+    { cle: "couloirs-pari", beat: 0, scene: "mobile", set: C("double", { tit: "Deux couloirs", sub: sv(`*v*_{0} = ${v0E} ${uv} · à l’entrée, *F* = ${FE} N`) }),
       text: [`Voici deux couloirs de ${lE} cm. Un électron entre dans chacun. Le premier est électrique : la force y est constante, comme un poids. Le second est magnétique.`, "À l’entrée, la force a la même valeur dans les deux. (Le couloir électrique est hors examen PC.)"],
       pari: {
         label: "L’électron sort plus vite…",
@@ -146,8 +130,8 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>Couloir électrique : ${gain} % de vitesse en plus. Couloir magnétique : rien. Une force agit pourtant tout du long. Pourquoi la vitesse n’y gagne-t-elle rien ?</p>` },
       } },
-    { cle: "poids", beat: 1, scene: "mobile", set: C("double", { tr: 1, vit: 1, tit: "Et le poids ?", sub: "l’électron, dans les deux couloirs" }), sujet: "le poids d’une particule chargée est négligeable",
-      text: ["Avant d’écrire la deuxième loi, on compare les forces.", `Masse de l’électron : *m* = ${sciF(ME, 2)} kg. Force à l’entrée : *F* = ${FE} N. On prend *g* = ${fr(G, 0)} ${ua}.`],
+    { cle: "poids", beat: 0, scene: "mobile", set: C("double", { tr: 1, vit: 1, tit: "Et le poids ?", sub: "l’électron, dans les deux couloirs" }), sujet: "le poids d’une particule chargée est négligeable",
+      text: ["Une autre force agit sur l’électron : son poids. Compte-t-elle ?", `Masse de l’électron : *m* = ${sciF(ME, 2)} kg. Force à l’entrée : *F* = ${FE} N. On prend *g* = ${fr(G, 0)} ${ua}.`],
       pari: {
         label: "Le poids, comparé à *F*, est…",
         ...VF([
@@ -156,6 +140,22 @@ return monterLecon(root, (ctx) => {
           ["du même ordre de grandeur", false, "Tu supposes que le poids compte toujours. Calcule-le : la masse de l’électron est minuscule.", "Combien vaut *m*·*g* ?"],
         ]),
         apres: { html: "<p>On néglige le poids. Dans une copie, on l’écrit : « le poids est négligeable devant la force électrique ou magnétique ».</p>" },
+      } },
+    /* ===== 1. Ce qu'il faut savoir (1 étape) ===== */
+    { cle: "sav-test", beat: 1, scene: "mobile", set: C("virage", { tit: "Un virage", sub: "à vitesse constante" }), sujet: "l’accélération normale v²/ρ",
+      text: ["Dans le couloir magnétique, l’électron tourne sans aller plus vite. Pour le comprendre, un rappel sur les virages.", `Un mobile prend un virage de rayon ${fr(SAV.r, 1)} m, à la vitesse constante de ${fr(SAV.v, 1)} ${uv}.`],
+      verifie: {
+        label: "L’accélération normale *a*_{N} vaut…",
+        reveal: [{ p: { rv: 1 }, d: 900 }],
+        ...VF([
+          [`${fr(SAV_AN, 1)} ${ua}`, true, `Oui : *a*_{N} = *v*²/ρ = ${fr(SAV.v, 1)}²/${fr(SAV.r, 1)} = ${fr(SAV_AN, 1)} ${ua}.`],
+          [`${fr(SAV_F1, 1)} ${ua}`, false, "Tu as divisé *v* par ρ. La vitesse est au carré dans *a*_{N}.", "Quelle est l’unité de *v*/ρ ? Est-ce celle d’une accélération ?"],
+          [`0 ${ua}`, false, "Tu penses que vitesse constante veut dire accélération nulle. Dans un virage, la direction de *v⃗* change : il y a une accélération.", "Le vecteur *v⃗* garde-t-il sa direction ?"],
+        ]),
+        apres: {
+          tex: [[tx`a_N=\dfrac{v^2}{\rho}\ ;\ a_T=\dfrac{\mathrm{d}v}{\mathrm{d}t}`, "a_N = v²/ρ ; a_T = dv/dt"]],
+          get html() { return ctx.juste("sav-test") ? `<button type="button" class="ctl-btn alt saut" data-aller="thomson-pari">Je le sais : passer à la suite →</button>` : `<p>*a⃗* pointe vers le centre du virage.</p>`; },
+        },
       } },
 
     /* ===== 2. Entre les plaques (5 étapes, SM) ===== */

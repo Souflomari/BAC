@@ -3,7 +3,7 @@
 /**
  * Leçon « L'énergie de l'oscillateur solide-ressort », V3 (plan : docs/refonte/specs/energie-ressort.md).
  *
- * Dix parties, 37 étapes : ce qu'il faut savoir, l'énigme (la vitesse à mi-chemin), le travail du ressort, l'énergie rangée
+ * Dix parties, 37 étapes : l'énigme (la vitesse à mi-chemin), ce qu'il faut savoir, le travail du ressort, l'énergie rangée
  * dans le ressort, l'énergie mécanique et la cuvette, la lecture des diagrammes, l'équation par l'énergie (à passer), le
  * frottement, quatre sujets du bac (SVT 2025 N, PC 2017 R, PC 2015 N, SM 2023 N), le bilan. Toutes les filières.
  *
@@ -84,8 +84,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 10 parties (37 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Le travail du ressort", court: "Travail" },
     { name: "Dans le ressort", court: "Ressort" },
     { name: "Le solide et le ressort", court: "Cuvette" },
@@ -97,21 +97,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir ===== */
-    { cle: "sav-ec", beat: 0, scene: "mobile", set: R({ X: 3, phi: -Math.PI / 2, v: 1, tit: "Un solide qui passe en O", sub: sv(`*m* = ${g(SAV.m)} g · *v* = ${fr(SAV.v, 2)} ${uv}`) }), sujet: "l’énergie cinétique",
-      text: ["Un solide en mouvement porte une énergie cinétique *E*_{c}.", `Celui-ci a une masse de ${g(SAV.m)} g. Il passe en O à ${fr(SAV.v, 2)} ${uv}.`],
-      verifie: {
-        label: ix("*E*_{c} = ?"),
-        ...VF([
-          [mJ(SAV_E), true, `Oui : ½·*m*·*v*² = 0,5 × ${fr(SAV.m, 2)} × ${fr(SAV.v, 2)}² = ${fr(SAV_E / 1000, 3)} J.`],
-          [mJ(SAV_2), false, "Tu as oublié le facteur ½.", "Quel nombre est devant *m*·*v*² ?"],
-          [mJ(SAV_V), false, "Tu as oublié d’élever la vitesse au carré.", "Dans la formule, quelle lettre est au carré ?"],
-        ]),
-        apres: { tex: [[tx`E_c=\tfrac12\,m\,v^2`, "E_c = ½·m·v²"]], html: "<p>*m* en kilogrammes, *v* en mètres par seconde : *E*_{c} sort en joules. 1 J = 1000 mJ.</p>" },
-      } },
 
-    /* ===== 1. L'énigme ===== */
-    { cle: "mi-chemin-pari", beat: 1, scene: "mobile", set: R({ tit: "Le solide de la leçon précédente", sub: "on va le lâcher, sans frottement" }),
+    /* ===== 0. L'énigme ===== */
+    { cle: "mi-chemin-pari", beat: 0, scene: "mobile", set: R({ tit: "Le solide de la leçon précédente", sub: "on va le lâcher, sans frottement" }),
       text: [`On lâche le solide à ${fr(X, 0)} cm de O : c’est *X*_{m}. Il s’arrête un instant à chaque bout. En O, il va le plus vite.`, `On s’intéresse au point situé à mi-chemin, en *x* = ${fr(X / 2, 0)} cm.`],
       pari: {
         label: "À mi-chemin, sa vitesse est…", tranche: "mi-chemin",
@@ -122,10 +110,22 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Pour trancher, on ne va pas compter les distances. On va compter l’énergie.</p>" },
       } },
+    /* ===== 1. Ce qu'il faut savoir ===== */
+    { cle: "sav-ec", beat: 1, scene: "mobile", set: R({ X: 3, phi: -Math.PI / 2, v: 1, tit: "Un solide qui passe en O", sub: sv(`*m* = ${g(SAV.m)} g · *v* = ${fr(SAV.v, 2)} ${uv}`) }), sujet: "l’énergie cinétique",
+      text: ["La première énergie à compter : un solide en mouvement porte une énergie cinétique *E*_{c}.", `Celui-ci a une masse de ${g(SAV.m)} g. Il passe en O à ${fr(SAV.v, 2)} ${uv}.`],
+      verifie: {
+        label: ix("*E*_{c} = ?"),
+        ...VF([
+          [mJ(SAV_E), true, `Oui : ½·*m*·*v*² = 0,5 × ${fr(SAV.m, 2)} × ${fr(SAV.v, 2)}² = ${fr(SAV_E / 1000, 3)} J.`],
+          [mJ(SAV_2), false, "Tu as oublié le facteur ½.", "Quel nombre est devant *m*·*v*² ?"],
+          [mJ(SAV_V), false, "Tu as oublié d’élever la vitesse au carré.", "Dans la formule, quelle lettre est au carré ?"],
+        ]),
+        apres: { tex: [[tx`E_c=\tfrac12\,m\,v^2`, "E_c = ½·m·v²"]], html: "<p>*m* en kilogrammes, *v* en mètres par seconde : *E*_{c} sort en joules. 1 J = 1000 mJ.</p>" },
+      } },
 
     /* ===== 2. Le travail du ressort ===== */
     { cle: "aire-pari", beat: 2, scene: "courbe", set: C("aire", { x: 0, tit: "La main écarte le solide", sub: "lentement, de O jusqu’à *X*_{m}" }), seq: [{ p: { x: 4 }, d: 2200, w: 300 }],
-      text: ["Une force constante *F*, qui tire dans le sens du mouvement sur une distance *d*, fournit un travail *F*·*d*.", "Ici, la force de la main grandit : zéro en O, *K*·*X*_{m} au bout."],
+      text: ["Avant de lâcher le solide, la main l’écarte : elle fournit un travail. Une force constante *F*, qui tire dans le sens du mouvement sur une distance *d*, fournit un travail *F*·*d*.", "Ici, la force de la main grandit : zéro en O, *K*·*X*_{m} au bout."],
       pari: {
         label: ix("Comparé à (*K*·*X*_{m}) × *X*_{m}, le travail de la main est…"),
         reveal: [{ p: { rect: 1 }, d: 700 }, { p: { tri: 1 }, d: 1200, w: 200 }],

@@ -3,7 +3,7 @@
 /**
  * Leçon « L'oscillateur élastique : solide et ressort horizontal », V3 (plan : docs/refonte/specs/oscillateur-elastique.md).
  *
- * Dix parties, 36 étapes : ce qu'il faut savoir, l'énigme (peser un astronaute avec un ressort), lâcher le solide, l'équation,
+ * Dix parties, 36 étapes : l'énigme (peser un astronaute avec un ressort), ce qu'il faut savoir, lâcher le solide, l'équation,
  * les réglages, la vitesse et l'accélération, le frottement, la résonance, trois sujets du bac (SVT 2019 R, PC 2023 R, SM 2022 R),
  * le retour à l'énigme et le bilan. Toutes les filières ; aucune étape hors du programme SVT.
  *
@@ -84,8 +84,8 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les 10 parties (36 étapes) ---------- */
   const BEATS = [
-    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
+    { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Lâcher le solide", court: "Lâcher" },
     { name: "L’équation", court: "Équation" },
     { name: "Des réglages", court: "Réglages" },
@@ -97,22 +97,9 @@ return monterLecon(root, (ctx) => {
   ];
 
   const STEPS = [
-    /* ===== 0. Ce qu'il faut savoir ===== */
-    { cle: "sav-ressort", beat: 0, scene: "mobile", set: R({ X: 100 * SAV.dl, tit: "Un ressort étiré", sub: sv(`*K* = ${fr(SAV.K, 0)} ${uk} · allongement : ${cm(SAV.dl)} cm`) }), sujet: "la tension d’un ressort, T = K·Δℓ",
-      text: ["Un ressort étiré tire sur ce qu’on lui accroche.", `Celui-ci a une [[raideur|raideur]] *K* = ${fr(SAV.K, 0)} ${uk}. On l’allonge de ${cm(SAV.dl)} cm.`],
-      verifie: {
-        label: "La valeur de sa tension est…",
-        reveal: [{ p: { F: 1 }, d: 800 }],
-        ...VF([
-          [`${fr(SAV_T, 1)} N`, true, `Oui : *K*·Δℓ = ${fr(SAV.K, 0)} × ${fr(SAV.dl, 3)} = ${fr(SAV_T, 1)} N.`],
-          [`${fr(SAV_CM, 0)} N`, false, "Tu as laissé l’allongement en centimètres. *K* est en newtons par mètre.", "Dans *K*, quelle est l’unité de longueur ?"],
-          [`${fr(SAV_DIV, 1)} N`, false, "Tu as divisé la raideur par l’allongement. Plus on étire, plus le ressort tire : il faut multiplier.", "Si on étire deux fois plus, la tension doit-elle grandir ou diminuer ?"],
-        ]),
-        apres: { tex: [[tx`T=K\,\Delta\ell`, "T = K·Δℓ"]], html: `<p>*K* en ${uk}, Δℓ en mètres. Un ressort comprimé pousse, avec la même formule.</p>` },
-      } },
 
-    /* ===== 1. L'énigme ===== */
-    { cle: "station-pari", beat: 1, scene: "mobile", set: R({ dispo: "deux", siege: 1, X: X1, Xb: X2, n1: "essai 1", n2: "essai 2", tit: "Peser un astronaute", sub: "le même astronaute, le même ressort" }),
+    /* ===== 0. L'énigme ===== */
+    { cle: "station-pari", beat: 0, scene: "mobile", set: R({ dispo: "deux", siege: 1, X: X1, Xb: X2, n1: "essai 1", n2: "essai 2", tit: "Peser un astronaute", sub: "le même astronaute, le même ressort" }),
       text: ["En orbite, une balance affiche zéro. En 1973, dans la station Skylab, on pesait les astronautes sur un siège tenu par un ressort. On chronométrait ses allers-retours.", "Imagine deux essais. Au premier, on écarte peu le siège. Au second, on l’écarte deux fois plus. Un aller-retour complet s’appelle une oscillation."],
       pari: {
         label: "La durée d’une oscillation du second essai sera…", tranche: "amplitude-pari",
@@ -122,6 +109,19 @@ return monterLecon(root, (ctx) => {
           ["plus petite", "Pari noté. Ton idée : un ressort plus étiré tire plus fort, donc ramène plus vite. Tu le vérifieras bientôt sur deux ressorts."],
         ]),
         apres: { html: "<p>Reste la vraie question : comment une durée peut-elle donner une masse ? On y répond à la fin de la leçon.</p>" },
+      } },
+    /* ===== 1. Ce qu'il faut savoir ===== */
+    { cle: "sav-ressort", beat: 1, scene: "mobile", set: R({ X: 100 * SAV.dl, tit: "Un ressort étiré", sub: sv(`*K* = ${fr(SAV.K, 0)} ${uk} · allongement : ${cm(SAV.dl)} cm`) }), sujet: "la tension d’un ressort, T = K·Δℓ",
+      text: ["Commence par le ressort seul : étiré, il tire sur ce qu’on lui accroche.", `Celui-ci a une [[raideur|raideur]] *K* = ${fr(SAV.K, 0)} ${uk}. On l’allonge de ${cm(SAV.dl)} cm.`],
+      verifie: {
+        label: "La valeur de sa tension est…",
+        reveal: [{ p: { F: 1 }, d: 800 }],
+        ...VF([
+          [`${fr(SAV_T, 1)} N`, true, `Oui : *K*·Δℓ = ${fr(SAV.K, 0)} × ${fr(SAV.dl, 3)} = ${fr(SAV_T, 1)} N.`],
+          [`${fr(SAV_CM, 0)} N`, false, "Tu as laissé l’allongement en centimètres. *K* est en newtons par mètre.", "Dans *K*, quelle est l’unité de longueur ?"],
+          [`${fr(SAV_DIV, 1)} N`, false, "Tu as divisé la raideur par l’allongement. Plus on étire, plus le ressort tire : il faut multiplier.", "Si on étire deux fois plus, la tension doit-elle grandir ou diminuer ?"],
+        ]),
+        apres: { tex: [[tx`T=K\,\Delta\ell`, "T = K·Δℓ"]], html: `<p>*K* en ${uk}, Δℓ en mètres. Un ressort comprimé pousse, avec la même formule.</p>` },
       } },
 
     /* ===== 2. Lâcher le solide ===== */
