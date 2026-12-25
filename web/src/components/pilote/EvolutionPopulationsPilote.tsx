@@ -34,7 +34,7 @@ export function EvolutionPopulationsPilote({ premiere }: { premiere?: PremiereEt
             avec une donnée.
           </li>
           <li>
-            <b>De vrais sujets.</b> Des éléphants, des drosophiles, des souris : les mots de l’énoncé, et ceux du corrigé.
+            <b>De vrais sujets.</b> Des éléphants, des drosophiles, des souris : les mots de l’énoncé, et ceux du corrigé.
           </li>
         </>
       }
