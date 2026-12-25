@@ -1,8 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 /**
- * Scènes de « Dérivation et étude de fonctions », deuxième partie : `quiz` (Fermat vers 1636, puis
- * trois copies du bilan) et `end` (ce que tu as compris). Copie adaptée de limites-scenes-c.js.
+ * Scènes de « Dérivation et étude de fonctions », les trois copies du bilan (`quiz`) et la carte métier.
  * Aucune couleur écrite en dur : les classes de pilote.css seulement.
  */
 export function scenesC(ctx, O, PIEGES) {
@@ -26,32 +25,21 @@ export function scenesC(ctx, O, PIEGES) {
     },
   });
 
-  scene("end", {
+  /* ---------- le métier : la vitesse du train, essai après essai ---------- */
+  scene("metier", {
     p: { n: 0 },
     build(g) {
-      fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink");
-      const I = [
-        ["*f*′(*a*) est la pente de la tangente au point d’abscisse *a*.", "Dérivable entraîne continue ; la réciproque est fausse."],
-        ["Règles : (*uv*)′ = *u*′*v* + *uv*′ ; (*u*/*v*)′ = (*u*′*v* − *uv*′)/*v*^{2}.", "Composée : (*u* ∘ *v*)′ = *v*′ · (*u*′ ∘ *v*), toujours avec *v*′."],
-        ["Le signe de *f*′ donne la monotonie sur chaque intervalle.", "*f*′(*a*) = 0 ne suffit pas : un extremum exige un changement de signe."],
-        ["Un minimum strictement positif prouve *f* > 0 sur tout l’intervalle.", "Graphiquement, *f*(*x*) ≤ *g*(*x*) se lit là où (*C*_{*f*}) est sous (*C*_{*g*})."],
-        ["*f*″ > 0 : courbe convexe ; *f*″ < 0 : courbe concave.", "Point d’inflexion : *f*″ change de signe en un point du domaine."],
-        ["Branches infinies : lim *f*(*x*)/*x* puis, si fini ≠ 0, lim (*f*(*x*) − *ax*).", "Fini → asymptote oblique ; infini → branche parabolique."],
-      ];
-      this.items = I.map((l, i) => {
-        const gg = E("g", {}, g), y = 170 + i * 84;
-        E("text", { x: 90, y: y + 8, class: "t-cle s-a", text: String(i + 1) }, gg);
-        fx(gg, 140, y, l[0], "t-lab2 s-ink");
-        fx(gg, 140, y + 30, l[1], "t-lab s-dim");
+      O.titre(g, "La même question, sur des rails", "le train à grande vitesse, entre Tanger et Kénitra");
+      const L = [["320", "km/h", "le 20 octobre 2017", 250], ["357", "km/h", "le 4 mai 2018", 279]];
+      this.L = L.map(([v, u, d, h], i) => {
+        const gg = E("g", {}, g), x = 340 + 320 * i;
+        E("rect", { x: x - 75, y: 560 - h, width: 150, height: h, class: i ? "s-a" : "s-ink" }, gg);
+        fx(gg, x, 540 - h, `${v} ${u}`, "t-cle s-ink", "middle");
+        fx(gg, x, 600, d, "t-lab s-ink", "middle");
         return gg;
       });
+      E("line", { x1: 180, x2: 820, y1: 560, y2: 560, class: "k-ink", "stroke-width": 3 }, g);
     },
-    render() {
-      this.items.forEach((g, i) => {
-        const o = clamp(this.p.n - i, 0, 1);
-        g.style.opacity = o;
-        g.setAttribute("transform", `translate(${((1 - o) * -16).toFixed(1)} 0)`);
-      });
-    },
+    render() { this.L.forEach((gg, i) => show(gg, clamp(this.p.n - i, 0, 1))); },
   });
 }

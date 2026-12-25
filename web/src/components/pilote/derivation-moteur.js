@@ -1,46 +1,37 @@
 /* eslint-disable */
 // @ts-nocheck
 /**
- * Leçon « Dérivation et étude de fonctions », partie A du chapitre « dérivation et étude de fonctions »
- * (format v3). Plan d'auteur : docs/refonte/specs/derivation.md ; règles : docs/refonte/07-regles-du-format.md.
+ * Leçon « Dérivation et étude de fonctions », deuxième leçon vitrine (ADR 0054). Plans d'auteur :
+ * docs/refonte/specs/derivation-vitrine.md (l'entrée, le fil, les gestes) et docs/refonte/specs/derivation.md (périmètre,
+ * capacités, conceptions) ; règles : docs/refonte/07-regles-du-format.md.
  *
- * Dix parties : ce qu'il faut savoir, l'énigme (la bille sur la rampe, sécante qui pivote vers la
- * tangente), nombre dérivé et tangente (point anguleux, demi-tangente verticale), règles et composée,
- * signe de f′ et variations (pause et rappel à l'étape 16, réunion, signe par tableau et courbe),
- * concavité et extremum (inflexion, boîte optimale), branches infinies (et Fermat vers 1636), retour à
- * l'énigme, deux extraits du bac (2021 N et 2020 N), bilan.
+ * Le fil : Berlin, 2009, un 100 mètres. À quel instant le coureur va-t-il le plus vite ? L'élève trace la vitesse avant de la
+ * voir, zoome jusqu'à voir la tangente, fait avancer cette tangente sur la position (sa pente dessine la vitesse), et revient à
+ * Berlin poser la tangente à l'horizontale. Puis le bac : 2021 N et 2020 N.
  *
+ * Les gestes : gestes.js (tenir, tracer). Les scènes : derivation-scenes-berlin.js (les gestes), -a.js (la figure `der`),
+ * -c.js (les copies, le métier). Les nombres : derivation-outils.js ; aucune valeur calculée n'est tapée à la main ici.
  * La partie B (fonction réciproque, puis Rolle et accroissements finis en SM) est annoncée à la fin.
- * Les scènes vivent dans derivation-scenes-{a,c}.js, les nombres dans derivation-outils.js ; le lecteur
- * commun est noyau.js. Aucune valeur calculée n'est tapée à la main ici.
  */
 import { monterLecon } from "./noyau";
 import { AUTREMENT } from "./derivation-autrement";
 import * as T from "./derivation-outils";
 import { scenesA } from "./derivation-scenes-a";
+import { scenesBerlin, versTrace, PRES, LOIN_X } from "./derivation-scenes-berlin";
 import { scenesC } from "./derivation-scenes-c";
+import { tenir, traceur } from "./gestes";
 
 const { fr, ent, M, outilsScene, fracTxt, fracTex } = T;
 const NNB = "\u00a0";
 
 export function monterPilote(root) {
   return monterLecon(root, (ctx) => {
-    const { scenes, hooks, S } = ctx;
+    const { scenes, S, RM } = ctx;
     const $ = ctx.$;
     const O = outilsScene(ctx);
     const { ty } = O;
 
     const PIEGES = [
-      {
-        tag: "vers 1636 : Fermat cherche un maximum",
-        big: `*x*(${T.FERMAT.a} − *x*) ≈ (*x* + *e*)(${T.FERMAT.a} − *x* − *e*)`,
-        lignes: [
-          `différence : *e*(${T.FERMAT.a} − 2*x* − *e*)`,
-          `divisée par *e* : ${T.FERMAT.a} − 2*x* − *e*`,
-          `puis *e* = 0 : ${T.FERMAT.a} − 2*x* = 0, donc *x* = ${T.FERMAT.x}`,
-          `c’est la condition *f*′(*x*) = ${T.FERMAT.a} − 2*x* = 0`,
-        ],
-      },
       {
         tag: "Copie 1 sur 3",
         big: `*f*(*x*) = (*x*^{2} + 1)^{${T.Q1.n}}, donc *f*′(*x*) = ${T.Q1.n}(*x*^{2} + 1)^{2}`,
@@ -51,109 +42,168 @@ export function monterPilote(root) {
       },
       {
         tag: "Copie 2 sur 3",
-        big: `*f*′(${T.Q2.a}) = 0, donc *f* admet un extremum en ${T.Q2.a}`,
+        big: `*f*′(*x*) = (*x* − ${T.Q2.a})^{2} et *f*′(${T.Q2.a}) = 0, donc extremum en ${T.Q2.a}`,
         lignes: [
-          "contre-exemple : *g*(*x*) = *x*^{3} a *g*′(0) = 0 sans extremum",
-          `il faut vérifier que *f*′ change de signe en ${T.Q2.a}`,
+          `(*x* − ${T.Q2.a})^{2} est positif avant ${T.Q2.a} et après ${T.Q2.a}`,
+          "*f* monte, s’aplatit un instant, et continue de monter",
         ],
       },
       {
         tag: "Copie 3 sur 3",
-        big: `lim_{*x*→+∞} *f*(*x*)/*x* = ${T.Q3.a}, donc *y* = ${T.Q3.a}*x* est asymptote`,
+        big: `lim_{x→+∞} *f*(*x*)/*x* = ${T.Q3.a}, donc *y* = ${T.Q3.a}*x* est asymptote`,
         lignes: [
-          `il faut calculer lim_{*x*→+∞} (*f*(*x*) − ${T.Q3.a}*x*)`,
-          "limite finie → asymptote oblique ; limite infinie → branche parabolique",
+          `il faut calculer lim_{x→+∞} (*f*(*x*) − ${T.Q3.a}*x*)`,
+          "limite finie : asymptote oblique ; limite infinie : branche parabolique",
         ],
       },
     ];
+    scenesBerlin(ctx, O);
     scenesA(ctx, O);
     scenesC(ctx, O, PIEGES);
 
+    /* ---------- les gestes ---------- */
+    // prendre la main : arrêter toute animation du noyau, poser la scène à l'état de l'étape, garder ce que l'élève tient
+    function prendre(sc, cles) { ctx.stop(); const garde = {}; cles.forEach((k) => { garde[k] = sc.p[k]; }); Object.assign(sc.p, ctx.etape().pre, garde); }
+    let geste = null; // le geste en cours, à démonter au changement d'étape
+    S.t = {}; S.trace = null; S.tb = null; S.tbOk = false;
+    const poserTrace = (v) => { S.trace = v; scenes.vit.vals = scenes.duo.vals = v; };
+
     const BEATS = [
-      { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "L’énigme", court: "Énigme" },
-      { name: "Nombre dérivé et tangente", court: "Tangente" },
-      { name: "Règles et composée", court: "Règles" },
-      { name: "Signe de f′ et variations", court: "Signe f′" },
-      { name: "Concavité et extremum", court: "Concavité" },
-      { name: "Branches infinies", court: "Branches" },
-      { name: "Retour à l’énigme", court: "Retour" },
+      { name: "Zoomer", court: "Zoomer" },
+      { name: "La fonction dérivée", court: "Dérivée" },
+      { name: "Calculer une dérivée", court: "Calculer" },
+      { name: "Signe et variations", court: "Signe" },
+      { name: "La vitesse de la vitesse", court: "Courbure" },
+      { name: "De très loin", court: "Au loin" },
+      { name: "Retour à Berlin", court: "Berlin" },
       { name: "Au bac", court: "Au bac" },
       { name: "Bilan", court: "Bilan" },
     ];
     const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
     const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
-    const PARI_NOTE = "Pari noté. Regarde l’expérience.";
-    const Z = (f, o = {}) => ({ f, cb: 0, gry: 1, sec: 0, h: 1, tan: 0, pt: 0, asy: 0, bd: 0, ecart: 0, lect: 0, cur: 0, note: 0, ...o });
+    const Z = (f, o = {}) => ({ f, cb: 0, gry: 1, sec: 0, h: 1, tan: 0, pt: 0, asy: 0, bd: 0, ecart: 0, lect: 0, note: 0, ...o });
+    const LP = (f, o = {}) => ({ f, z: 0, sec: 0, q: 0, tan: 0, as: 0, ...o });
     const I = (x) => `<i>${x}</i>`;
-    const x_ = I("x");
+    const x_ = I("x"), t_ = I("t");
     const fx_ = `<i>f</i>(${x_})`;
     const CF = "(<i>C</i><sub>f</sub>)";
     const E2 = "e<sup>x−2</sup>";
     const E2i = `e<sup>${x_}−2</sup>`;
     const ENONCE = (ls) => `<div class="lg-copie lg-sujet">${ls.map((l) => `<p>${l}</p>`).join("")}</div>`;
-    const H_DEF = `8. On considère la fonction h définie sur ℝ par ${M("h(x)=\\begin{cases}x^3+3x&;\\ x\\le 0\\\\2x\\ln x-2x&;\\ x>0\\end{cases}", "h(x) = x³ + 3x ; x ≤ 0 et h(x) = 2x ln x − 2x ; x > 0")}`;
+    // les sujets sont recopiés mot pour mot, avec leurs majuscules et leurs accents (scans relus le 25 décembre 2026)
+    const H_DEF = `8) on considère la fonction h définie sur ℝ par ${M("\\begin{cases}h(x)=x^3+3x&;\\ x\\le 0\\\\h(x)=2x\\ln x-2x&;\\ x>0\\end{cases}", "h(x) = x³ + 3x ; x ≤ 0 et h(x) = 2x ln x − 2x ; x > 0")}`;
+    const H_B = "b) (0,5) Etudier la dérivabilité de la fonction h à gauche au point 0 puis interpréter géométriquement le résultat.";
+    const H_C = "c) (0,25) La fonction h est-elle dérivable au point 0 ? justifier.";
+    const F_5 = "5) (0,75) Calculer f″(x) pour tout x de ℝ puis montrer que A(2, 2) est un point d’inflexion de (C)";
     const ADMIS_H = "La question 3 a) du même sujet établit lim (h(x) − h(0))/x = −∞ quand x → 0⁺ (leçon logarithme).";
     const ADMIS = (t) => `<div class="lg-admis"><p><b>Admis ici.</b> ${t}</p></div>`;
+    const ms = (v, d = 1) => `${fr(v, d)} m/s`;
+
+    // la courbe de l'élève, comparée à la vraie : la forme d'abord ; un chiffre seulement là où l'écart est le plus grand
+    function lireTrace() {
+      if (!S.trace) return "Il démarre vite, puis sa vitesse change de moins en moins.";
+      const r = T.formeTrace(S.trace), vrai = "En vrai, il gagne presque toute sa vitesse dans les quatre premières secondes, puis elle ne change presque plus.";
+      const ici = `À ${fr(r.t ?? 0, 1)} s, tu le voyais à ${ms(r.a ?? 0)} ; il court à ${ms(r.b ?? 0)}.`;
+      return {
+        juste: "Ta courbe suit presque la vraie : bien vu. Il accélère fort, puis sa vitesse ne change presque plus.",
+        immobile: `Ta courbe reste tout en bas : il n’avancerait presque pas. ${vrai}`,
+        vagues: `Ta courbe monte et redescend plusieurs fois, comme des coups d’accélérateur. ${vrai}`,
+        arret: `Tu l’as fait freiner avant la ligne. En vrai, il la franchit à ${ms(r.b ?? 0)} : il ne s’arrête qu’après.`,
+        freine: `Tu l’as fait beaucoup ralentir : ${ms(r.a ?? 0)} sur la ligne. En vrai, il la franchit à ${ms(r.b ?? 0)}.`,
+        lance: `Tu l’as fait partir très vite. ${ici} Même lui part de zéro.`,
+        droite: `Tu as tracé presque une droite : il gagnerait autant de vitesse chaque seconde. ${vrai}`,
+        tard: `Tu l’as fait accélérer de plus en plus fort. ${vrai}`,
+        haut: `Tu l’as vu plus rapide qu’il ne l’est. ${ici}`,
+        bas: `Il va plus vite que tu ne le pensais. ${ici}`,
+      }[r.f];
+    }
+    const AVANT = ["avant les 40 mètres", "entre 40 et 80 mètres", "dans les 20 derniers mètres"];
 
     const STEPS = [
-      /* ===== 0. ce qu'il faut savoir ===== */
+      /* ===== 0. l'énigme ===== */
       {
-        cle: "sav-test", beat: 0, scene: "savoir", set: { q: 1, qr: 0, r1: 0, r2: 0, r3: 0 }, sujet: "les dérivées usuelles",
-        text: ["Avant l’énigme, un seul test sur la dérivation de 1ʳᵉ Bac.", { t: "Quelle est la dérivée de <i>x</i>³ ?", fort: true }],
-        verifie: {
+        cle: "course", beat: 0, scene: "piste", set: { t: 0, chr: 1, int: 0, sg: 0, cinq: 0, top: 0 }, sujet: "la course",
+        ctl: "tiens", geste: { par: "t", de: 0, vers: T.TF, vit: 1, label: "Tiens : il court" }, needLabel: "Tiens le bouton",
+        text: ["Berlin, le 16 août 2009. Usain Bolt court le 100 mètres, et bat le record du monde.", "Garde le doigt sur le bouton : tu vois sa course, à sa vraie vitesse."],
+        note: (v, fini) => (fini ? `<b>${fr(T.TF)} s.</b> Son nom, le stade, le record : tout le monde les connaît. Une autre question est plus difficile.` : v > 0 ? "Il n’est pas encore arrivé. Tiens encore." : ""),
+      },
+      {
+        cle: "vite-pari", beat: 0, scene: "piste", set: { t: T.TF, top: 0 }, d: 1, sujet: "la vitesse maximale",
+        text: [`100 m en ${fr(T.TF)} s : cela fait ${ms(T.VMOY)} en moyenne. Mais il n’a pas couru à la même vitesse d’un bout à l’autre.`, { t: "Où court-il le plus vite ?", fort: true }],
+        pari: { sansMarque: "la réponse est l’énigme de la leçon : l’élève la trouve à la fin, de sa main", ...BET(AVANT.map((x) => [x, "C’est noté. À la fin de la leçon, tu trouveras l’instant exact, de ta main."])) },
+      },
+      {
+        cle: "trace", beat: 0, scene: "vit", set: { main: 1, guide: 1, loi: 0, pres: 0, tg: 0, tt: 5, max: 0, fin: 0 }, ctl: "trace", needLabel: "Trace ta courbe", sujet: "la courbe de la vitesse",
+        text: ["Dessine sa vitesse, du départ jusqu’à la ligne d’arrivée. Pose le doigt sur le cercle rouge et va jusqu’au bout.", "Personne ne te note : on la reverra."],
+      },
+      {
+        cle: "moyenne", beat: 0, scene: "piste", set: { t: T.MOY.t1, chr: 0, int: 1, sg: 0, top: 0 }, d: 1, sujet: "la vitesse moyenne",
+        text: [`Des lasers ont pris son temps tous les 10 mètres. Il passe les ${T.MOY.d0} m à ${fr(T.MOY.t0)} s, et les ${T.MOY.d1} m à ${fr(T.MOY.t1)} s.`, { t: "Quelle est sa vitesse moyenne entre ces deux marques ?", fort: true }],
+        pari: {
           ...VF([
-            ["3x²", true, `Oui : pour <i>x</i>ⁿ, on descend l’exposant et on l’abaisse d’une unité : 3${x_}².`],
-            ["x²", false, `Tu as abaissé l’exposant sans multiplier par 3. La dérivée de ${x_}ⁿ est <i>n</i>${x_}ⁿ⁻¹.`, `Quel facteur vient devant ${x_}² quand on dérive ${x_}³ ?`],
-            ["3x³", false, `Tu as multiplié par 3 sans abaisser l’exposant. L’exposant 3 devient 3 − 1 = 2.`, `De combien diminue l’exposant quand on dérive ${x_}ⁿ ?`],
+            [ms(T.MOY.v), true, `Oui : ${T.MOY.d1 - T.MOY.d0} m en ${fr(T.MOY.dt)} s, donc ${T.MOY.d1 - T.MOY.d0} ÷ ${fr(T.MOY.dt)} ≈ ${ms(T.MOY.v)}.`],
+            [ms(T.MOY.faux), false, `Tu as divisé ${T.MOY.d1} m par ${fr(T.MOY.t1)} s : c’est la moyenne depuis le départ. Ici, on compte seulement ce qui se passe entre les deux marques.`, `Combien de mètres entre les deux marques ? Et combien de secondes ?`],
+            [ms(T.MOY.d1 - T.MOY.d0), false, `${T.MOY.d1 - T.MOY.d0} m, c’est la distance entre les deux marques. Il faut encore la diviser par la durée.`, `Combien de temps met-il pour faire ces ${T.MOY.d1 - T.MOY.d0} m ?`],
           ]),
-          reveal: [{ p: { qr: 1 }, d: 600 }, { p: { r1: 1 }, d: 600, w: 200 }, { p: { r2: 1 }, d: 600, w: 250 }, { p: { r3: 1 }, d: 600, w: 250 }],
-          apres: { html: "Ces dérivées usuelles et la formule de la pente servent dans toute la leçon." },
+          reveal: [{ p: { sg: 1 }, d: 800 }],
+          apres: { tex: [["\\text{vitesse moyenne}=\\dfrac{\\Delta x}{\\Delta t}", "vitesse moyenne = Δx/Δt"]], html: "Δ se lit « delta » : la différence entre l’arrivée et le départ." },
         },
       },
 
-      /* ===== 1. l'énigme : la bille sur la rampe ===== */
+      /* ===== 1. zoomer ===== */
       {
-        cle: "bille", beat: 1, scene: "der", set: Z("bille", { gry: 0 }), d: 1, sujet: "la vitesse moyenne",
-        text: [`Une bille roule sur une rampe. Au bout de <i>t</i> secondes, elle a parcouru <i>d</i>(<i>t</i>) = <i>t</i>² mètres.`, { t: `Entre <i>t</i> = ${T.BILLE.t0} s et <i>t</i> = ${T.BILLE.t1} s, sa vitesse moyenne vaut…`, fort: true }],
+        cle: "zoom-pari", beat: 1, scene: "loupe", set: LP("course", { sec: 1, q: 1 }), sujet: "un quotient dont les deux termes rétrécissent",
+        text: [`Et sa vitesse à l’instant ${t_} = 2 s pile ? À un instant, il fait 0 m en 0 s : on ne peut pas diviser.`, `Alors on prend un deuxième point, et on le rapproche. La distance rétrécit, la durée aussi.`, { t: "Le quotient distance ÷ durée…", fort: true }],
+        pari: {
+          sansMarque: "l’élève le vérifie lui-même à l’étape suivante, en zoomant",
+          ...BET([["tombe vers zéro", "C’est noté. Va voir toi-même."], ["se fixe autour d’un nombre", "C’est noté. Va voir toi-même."], ["grandit de plus en plus", "C’est noté. Va voir toi-même."]]),
+        },
+      },
+      {
+        cle: "zoom", beat: 1, scene: "loupe", set: LP("course", { sec: 1, q: 1 }), ctl: "tiens", geste: { par: "z", de: 0, vers: 2, vit: 0.42, label: "Tiens : tu zoomes" }, needLabel: "Tiens le bouton", sujet: "zoomer sur une courbe",
+        text: ["Garde le doigt sur le bouton : la loupe grossit, et le deuxième point se rapproche.", "Regarde la courbe. Regarde le quotient."],
+        note: (v, fini) => {
+          if (!fini) return v > 0 ? `De ${ms(T.taux(2), 2)}, on est passé à <b>${ms(T.taux(2 * 10 ** -v), 2)}</b>. Continue.` : "";
+          const r = ctx.rep("zoom-pari"), m = r === 1 ? "Tu l’avais dit : " : r != null ? "Tu pensais autre chose : regarde, " : "Regarde : ";
+          return `${m}le quotient se fixe autour de <b>${ms(T.vit(2))}</b>. Et la courbe, vue de si près, est devenue une droite. C’est toute l’idée de la leçon.`;
+        },
+      },
+      {
+        cle: "taux-def", beat: 1, scene: "loupe", set: LP("course", { z: 2 }), seq: [{ p: { tan: 1 }, d: 700, w: 300 }, { p: { z: 0 }, d: 2200, w: 300 }], sujet: "nombre dérivé et tangente",
+        text: [`Cette droite, c’est la <b>tangente</b>. Sa pente est le nombre vers lequel va le quotient : on le note <i>f</i>′(<i>a</i>), le nombre dérivé en <i>a</i>.`, `Le quotient s’appelle le [[taux-accroissement|taux d’accroissement]]. S’il va vers un nombre fini, <i>f</i> est [[derivable|dérivable]] en <i>a</i>.`, { t: "f′(a) est la pente de la tangente au point d’abscisse a.", fort: true }],
+        tex: [["f'(a)=\\lim_{h\\to 0}\\dfrac{f(a+h)-f(a)}{h}=\\lim_{x\\to a}\\dfrac{f(x)-f(a)}{x-a}", "f′(a) = lim (f(a+h) − f(a))/h = lim (f(x) − f(a))/(x − a)"]],
+      },
+      {
+        cle: "experience", beat: 1, scene: "piste", set: { t: 5, chr: 1, int: 0, sg: 0, top: 0 }, d: 1, sujet: "choisir la bonne mesure",
+        text: [`Tu veux connaître sa vitesse à l’instant ${t_} = 5 s. Tes chronos sont parfaits, mais tu n’as droit qu’à une seule mesure de distance et de durée.`, { t: "Laquelle choisis-tu ?", fort: true }],
         pari: {
           ...VF([
-            [`${ent(T.V_MOY)} m/s`, true, `Oui : elle parcourt ${ent(T.D1)} − ${ent(T.D0)} = ${ent(T.V_MOY)} m en ${T.BILLE.t1} − ${T.BILLE.t0} = 1 s, donc ${ent(T.V_MOY)} m/s.`],
-            [`${ent(T.D0)} m/s`, false, `Tu as pris la distance <i>d</i>(${T.BILLE.t0}) = ${ent(T.D0)} m. Une vitesse moyenne divise la distance parcourue par la durée écoulée.`, `Quelle distance la bille parcourt-elle entre <i>t</i> = ${T.BILLE.t0} s et <i>t</i> = ${T.BILLE.t1} s ?`],
-            [`${ent(T.D1)} m/s`, false, `Tu as pris <i>d</i>(${T.BILLE.t1}) = ${ent(T.D1)} m sans retrancher <i>d</i>(${T.BILLE.t0}) = ${ent(T.D0)} m. La variation vaut ${ent(T.D1)} − ${ent(T.D0)}.`, `Quelle était déjà la position de la bille à <i>t</i> = ${T.BILLE.t0} s ?`],
+            ["de 4,9 s à 5,1 s", true, `Oui : tout près de 5 s, la courbe est presque droite. Il fait ${fr(T.pos(5.1) - T.pos(4.9))} m en 0,2 s, soit ${ms((T.pos(5.1) - T.pos(4.9)) / 0.2)}.`],
+            ["de 0 s à 5 s", false, `Tu aurais ${ms(T.pos(5) / 5)}, la moyenne depuis le départ. Le démarrage, plus lent, compte dedans : à 5 s, il va bien plus vite.`, "Pendant ces 5 secondes, court-il toujours à la même vitesse ?"],
+            ["à 5 s, sans durée", false, "Sans durée, il ne parcourt aucune distance : 0 m en 0 s, et 0 ÷ 0 ne donne aucun nombre.", "Quelle distance fait-il en 0 seconde ? Que vas-tu diviser ?"],
           ]),
-          reveal: [{ p: { gry: 1 }, d: 600 }, { p: { cb: 1 }, d: 1200 }, { p: { pt: 1, sec: 1, h: 1 }, d: 600 }],
-          apres: { tex: [[`v_m=\\dfrac{d(${T.BILLE.t1})-d(${T.BILLE.t0})}{${T.BILLE.t1}-${T.BILLE.t0}}=\\dfrac{${ent(T.D1)}-${ent(T.D0)}}{1}=${ent(T.V_MOY)}\\text{ m/s}`, `v_m = (${ent(T.D1)} − ${ent(T.D0)}) / 1 = ${ent(T.V_MOY)} m/s`]], html: "Sur le graphique, cette vitesse moyenne est la pente de la sécante." },
+          apres: { html: "Les vrais chronos se trompent parfois de 0,02 s. Sur une durée aussi courte, cela fausserait tout. On a donc fait passer une courbe lisse par les dix mesures, à moins de 10 cm près : c’est elle que tu vois." },
         },
       },
       {
-        cle: "bille-pari", beat: 1, scene: "der", set: Z("bille", { cb: 1, pt: 1, sec: 1, h: 1 }), sujet: "la limite d’une vitesse moyenne",
-        text: [`On mesure maintenant la vitesse moyenne entre ${T.BILLE.t0} s et ${T.BILLE.t0} + <i>h</i> s, avec une durée <i>h</i> de plus en plus petite.`, { t: `Quand la durée <i>h</i> tend vers 0, cette vitesse moyenne…`, fort: true }],
+        cle: "taux-calc", beat: 1, scene: "der", set: Z("carre", { cb: 1, pt: 1, sec: 1, h: 1 }), d: 1, seq: [{ p: { h: 0.01 }, d: 2200, w: 400 }, { p: { lect: 1 }, d: 500 }], sujet: "calculer un nombre dérivé",
+        text: [`Pour ${fx_} = ${x_}², en 3, le deuxième point se rapproche, et la pente va vers ${T.CAR.fp}. Un calcul le confirme, sans figure.`],
+        deriv: [
+          { tex: `\\dfrac{f(3+h)-f(3)}{h}=\\dfrac{(3+h)^2-${T.CAR.fa}}{h}=\\dfrac{${T.CAR.fp}h+h^2}{h}`, alt: "(f(3+h) − f(3))/h = ((3+h)² − 9)/h = (6h + h²)/h", r: "On développe : 9 + 6h + h², et 9 s’en va." },
+          { tex: `=${T.CAR.fp}+h\\ \\longrightarrow\\ ${T.CAR.fp}`, alt: "= 6 + h, qui tend vers 6", r: `On simplifie par h, puis h tend vers 0 : on retrouve la pente ${T.CAR.fp} de la figure.` },
+        ],
         pari: {
-          apresScene: true,
-          ...BET([
-            ["tend vers un nombre non nul", PARI_NOTE, 1],
-            ["tend vers zéro", PARI_NOTE],
-            ["n’a plus de sens à un instant", PARI_NOTE],
+          label: `À toi : pour g(x) = x² + ${T.TAUX2.k}x, que vaut g′(${T.TAUX2.a}), avec la même méthode${NNB}?`,
+          ...VF([
+            [ent(T.TAUX2.fp), true, `Oui : <i>g</i>(1 + <i>h</i>) − <i>g</i>(1) = ${T.TAUX2.fp}<i>h</i> + <i>h</i>². On divise par <i>h</i> : ${T.TAUX2.fp} + <i>h</i>, qui tend vers ${T.TAUX2.fp}.`],
+            [ent(T.TAUX2.fa), false, `${ent(T.TAUX2.fa)}, c’est <i>g</i>(1) : la hauteur du point, pas la pente en ce point.`, "g(1) donne une hauteur. Que faut-il calculer pour avoir une pente ?"],
+            [`${ent(T.TAUX2.fp)} + h`, false, `Il reste une étape : <i>h</i> tend vers 0. Le nombre dérivé est un nombre, il ne dépend plus de <i>h</i>.`, "Que devient ce résultat quand h tend vers 0 ?"],
           ]),
-          reveal: [{ p: { h: 0.01 }, d: 2400 }, { p: { lect: 1 }, d: 600 }],
-          apres: { html: "La sécante pivote vers une droite fixe et sa pente se resserre autour d’un nombre précis." },
         },
       },
       {
-        cle: "bille-curseur", beat: 1, scene: "der", set: Z("bille", { cb: 1, pt: 1, sec: 1, h: T.CRANS_H[0], cur: 1 }), d: 1, ctl: "h",
-        need: () => !!(S.hOk || S.hMontre), needLabel: "Fais glisser la durée h d’abord", sujet: "sécante et tangente",
-        text: [`Fais glisser la durée <i>h</i>, de ${ent(T.CRANS_H[0])} s jusqu’à ${fr(T.H_FIN, 3)} s.`, { t: `Deux questions restent ouvertes : comment prouver sans tableau que la limite vaut ${ent(T.V_INST)}, et comment trouver la vitesse à tout instant <i>t</i> ?`, fort: true }],
-      },
-
-      /* ===== 2. nombre dérivé et tangente ===== */
-      {
-        cle: "taux-def", beat: 2, scene: "der", set: Z("bille", { cb: 1, pt: 1, sec: 0, tan: 0 }), seq: [{ p: { tan: 1 }, d: 900, w: 300 }], sujet: "nombre dérivé et tangente",
-        text: [`Le quotient (<i>f</i>(<i>a</i> + <i>h</i>) − <i>f</i>(<i>a</i>))/<i>h</i> est le [[taux-accroissement|taux d’accroissement]] de <i>f</i> entre <i>a</i> et <i>a</i> + <i>h</i>.`, `Quand il a une limite finie <i>L</i> lorsque <i>h</i> tend vers 0, <i>f</i> est [[derivable|dérivable]] en <i>a</i> et <i>f</i>′(<i>a</i>) = <i>L</i>.`, { t: "Le nombre dérivé f′(a) est la pente de la tangente au point d’abscisse a.", fort: true }],
-        tex: [[`f'(a)=\\lim_{h\\to 0}\\dfrac{f(a+h)-f(a)}{h}=\\lim_{x\\to a}\\dfrac{f(x)-f(a)}{x-a}`, "f′(a) = lim (f(a+h) − f(a))/h = lim (f(x) − f(a))/(x − a)"]],
-      },
-      {
-        cle: "tangente-eq", beat: 2, scene: "der", set: Z("tang", { cb: 1, pt: 1 }), d: 1, sujet: "équation de la tangente",
+        cle: "tangente-eq", beat: 1, scene: "der", set: Z("tang", { cb: 1, pt: 1 }), d: 1, sujet: "équation de la tangente",
         text: [`La tangente passe par (<i>a</i> ; <i>f</i>(<i>a</i>)) et a pour pente <i>f</i>′(<i>a</i>) : son équation est <i>y</i> = <i>f</i>′(<i>a</i>)(${x_} − <i>a</i>) + <i>f</i>(<i>a</i>).`, { t: `Pour <i>f</i>(${T.TANG.a}) = ${ent(T.TANG.fa)} et <i>f</i>′(${T.TANG.a}) = ${ent(T.TANG.fpa)}, quelle est l’équation de la tangente en ${T.TANG.a} ?`, fort: true }],
         pari: {
           ...VF([
@@ -166,20 +216,33 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "anguleux", beat: 2, scene: "der", set: Z("abs", { pt: 1 }), d: 1, sujet: "continuité et dérivabilité",
-        text: [`La fonction ${fx_} = |${x_} − ${T.ABS.a}| est continue au point ${T.ABS.a}, avec <i>f</i>(${T.ABS.a}) = 0.`, { t: `Au point d’abscisse ${T.ABS.a}, sa courbe admet…`, fort: true }],
+        cle: "coin-pari", beat: 1, scene: "loupe", set: LP("coin"), d: 1, sujet: "zoomer sur une pointe",
+        text: [`La loupe a redressé la courbe du coureur. Voici maintenant ${fx_} = |${x_}|, qui fait une pointe en 0.`, { t: "Si on zoome cent fois sur cette pointe, on verra…", fort: true }],
         pari: {
-          ...BET([
-            ["deux demi-tangentes de pentes différentes", `Oui : pour ${x_} &gt; ${T.ABS.a}, la pente vaut +1 ; pour ${x_} &lt; ${T.ABS.a}, elle vaut −1. La courbe fait un point anguleux.`, 1],
-            ["une tangente horizontale en ce point", `Le point (${T.ABS.a} ; 0) est bien un minimum, mais sans tangente unique : à gauche la pente vaut −1, à droite +1.`],
-            ["une tangente de pente 1 en ce point", `Tu as oublié que |${x_} − ${T.ABS.a}| = −(${x_} − ${T.ABS.a}) pour ${x_} &lt; ${T.ABS.a} : à gauche, la pente vaut −1.`],
-          ]),
-          reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { tan: 1, note: 1 }, d: 700 }],
-          apres: { tex: [[`f'_g(${T.ABS.a})=${ent(T.ABS.fg)}\\neq f'_d(${T.ABS.a})=${ent(T.ABS.fd)}`, `f′_g(${T.ABS.a}) = ${ent(T.ABS.fg)} ≠ f′_d(${T.ABS.a}) = ${ent(T.ABS.fd)}`]], html: "<b>Dérivable entraîne continue, mais continue n’entraîne pas dérivable.</b>" },
+          sansMarque: "l’élève le vérifie lui-même à l’étape suivante, en zoomant",
+          ...BET([["une droite, comme pour la course", "C’est noté. À toi de zoomer."], ["la même pointe, inchangée", "C’est noté. À toi de zoomer."], ["une pointe devenue arrondie", "C’est noté. À toi de zoomer."]]),
         },
       },
       {
-        cle: "verticale", beat: 2, scene: "der", set: Z("rac"), d: 1, sujet: "demi-tangente verticale",
+        cle: "coin", beat: 1, scene: "loupe", set: LP("coin"), ctl: "tiens", geste: { par: "z", de: 0, vers: 2, vit: 0.55, label: "Tiens : tu zoomes" }, needLabel: "Tiens le bouton", sujet: "le point anguleux",
+        text: ["Garde le doigt sur le bouton."],
+        note: (v, fini) => (fini ? "Cent fois plus près, la pointe est la même. Aucune droite ne la remplace : <i>f</i> n’est pas dérivable en 0. Elle est pourtant continue. <b>Dérivable entraîne continue ; l’inverse est faux.</b>" : v > 0 ? "Continue à zoomer." : ""),
+      },
+      {
+        cle: "anguleux", beat: 1, scene: "der", set: Z("abs", { pt: 1 }), d: 1, sujet: "continuité et dérivabilité",
+        text: [`Autre fonction : ${fx_} = |${x_}² − 1|, au point 1. Juste après 1, elle vaut ${x_}² − 1 ; juste avant, 1 − ${x_}².`, { t: "En ce point, la courbe admet…", fort: true }],
+        pari: {
+          ...VF([
+            [`deux demi-tangentes, de pentes ${ent(T.ABS.fg)} et ${ent(T.ABS.fd)}`, true, `Oui : à droite, la pente de ${x_}² − 1 en 1 est ${ent(T.ABS.fd)} ; à gauche, celle de 1 − ${x_}² est ${ent(T.ABS.fg)}. C’est un point anguleux.`],
+            ["une seule tangente, horizontale en ce point", false, `Le point (1 ; 0) est bien le plus bas, mais la courbe y arrive et en repart en pente : ${ent(T.ABS.fg)}, puis ${ent(T.ABS.fd)}.`, "Juste après 1, f(x) = x² − 1. Quelle est sa pente en 1 ?"],
+            [`une seule tangente, de pente ${ent(T.ABS.fd)} en ce point`, false, `${ent(T.ABS.fd)} est la pente à droite. À gauche, la fonction vaut 1 − ${x_}² : sa pente en 1 est ${ent(T.ABS.fg)}.`, "Tu as la pente à droite. Et à gauche, avec 1 − x² ?"],
+          ]),
+          reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { tan: 1 }, d: 700 }],
+          apres: { tex: [[`f'_g(1)=${ent(T.ABS.fg)}\\neq f'_d(1)=${ent(T.ABS.fd)}`, `f′_g(1) = ${ent(T.ABS.fg)} ≠ f′_d(1) = ${ent(T.ABS.fd)}`]], html: "Deux nombres dérivés différents, à gauche et à droite : <i>f</i> n’est pas dérivable en 1." },
+        },
+      },
+      {
+        cle: "verticale", beat: 1, scene: "der", set: Z("rac"), d: 1, sujet: "demi-tangente verticale",
         text: [`Pour ${fx_} = √${x_}, définie sur [0, +∞[, on calcule le taux d’accroissement à droite en 0.`],
         deriv: [
           { tex: "\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{\\sqrt{x}}{x}=\\dfrac{1}{\\sqrt{x}}", alt: "(f(x) − f(0))/x = √x / x = 1/√x", r: "Pour x > 0, on simplifie par √x." },
@@ -196,7 +259,46 @@ export function monterPilote(root) {
         },
       },
 
-      /* ===== 3. règles et composée ===== */
+      /* ===== 2. la fonction dérivée ===== */
+      {
+        cle: "glisse", beat: 2, scene: "duo", set: { t: 0 }, ctl: "tiens", geste: { par: "t", de: 0, vers: T.TF, vit: 1.9, label: "Tiens : la tangente avance" }, needLabel: "Tiens le bouton", sujet: "la fonction dérivée",
+        text: ["Une pente, à un instant : c’est un nombre. Fais maintenant avancer la tangente tout le long de la course.", "En bas, on note sa pente à chaque instant."],
+        note: (v, fini) => (fini ? "La pente de la position, à chaque instant : c’est la courbe de la vitesse. On l’appelle la <b>fonction dérivée</b>, <i>x</i>′." : v > 0 ? `À ${fr(v, 1)} s, la pente vaut <b>${ms(T.vit(v))}</b>. Continue.` : ""),
+      },
+      {
+        cle: "trace-lue", beat: 2, scene: "vit", set: { main: 1, guide: 0, loi: 0, pres: 0, tg: 0, max: 0, fin: 0 }, seq: [{ p: { loi: 1 }, d: 1800, w: 300 }], sujet: "ta courbe et la vraie",
+        text: () => [lireTrace(), "Et l’énigme ? Entre 5 et 8 secondes, la courbe est si plate que l’œil ne voit pas où elle culmine.", { t: "Il faudra une autre arme : le signe d’une dérivée.", fort: true }],
+      },
+      {
+        cle: "pente-lue", beat: 2, scene: "der", set: Z("lue", { cb: 1, pt: 1, tan: 1 }), d: 1, sujet: "lire un nombre dérivé",
+        text: [`Une autre courbe, celle d’une fonction <i>f</i>. En rouge, sa tangente au point d’abscisse ${T.LUE.a}.`, { t: `Que vaut <i>f</i>′(${T.LUE.a}) ?`, fort: true }],
+        pari: {
+          ...VF([
+            [ent(T.LUE.m), true, `Oui : de (${T.LUE.a} ; ${ent(T.LUE.fa)}) à (${T.LUE.x1} ; ${ent(T.LUE.y1)}), on avance de ${T.LUE.x1 - T.LUE.a} et on descend de ${ent(T.LUE.fa - T.LUE.y1)}. La pente vaut −${ent(T.LUE.fa - T.LUE.y1)} ÷ ${T.LUE.x1 - T.LUE.a} = ${ent(T.LUE.m)}.`],
+            [ent(T.LUE.fa), false, `${ent(T.LUE.fa)}, c’est <i>f</i>(${T.LUE.a}), la hauteur du point. <i>f</i>′(${T.LUE.a}) est la pente de la droite rouge.`, "f′ est une pente, pas une hauteur. De combien la droite descend-elle quand on avance de 2 ?"],
+            [ent(-T.LUE.m), false, "La droite descend : sa pente est négative.", "Quand on va vers la droite, la tangente monte-t-elle ou descend-elle ?"],
+          ]),
+        },
+      },
+
+      /* ===== 3. calculer ===== */
+      {
+        cle: "sav-test", beat: 3, scene: "savoir", set: { q: 1, qr: 0, r1: 0, r2: 0, r3: 0 }, sujet: "les dérivées usuelles",
+        text: ["Faire avancer une tangente, c’est long. Avec des règles, on écrit <i>f</i>′ d’un coup. Tu en connais déjà, depuis la 1ʳᵉ.", { t: "Quelle est la dérivée de <i>x</i>³ ?", fort: true }],
+        verifie: {
+          ...VF([
+            ["3x²", true, `Oui : pour <i>x</i>ⁿ, on descend l’exposant et on l’abaisse d’une unité : 3${x_}².`],
+            ["x²", false, `Tu as abaissé l’exposant sans multiplier par 3. La dérivée de ${x_}ⁿ est <i>n</i>${x_}ⁿ⁻¹.`, `Quel facteur vient devant ${x_}² quand on dérive ${x_}³ ?`],
+            ["3x³", false, `Tu as multiplié par 3 sans abaisser l’exposant. L’exposant 3 devient 3 − 1 = 2.`, `De combien diminue l’exposant quand on dérive ${x_}ⁿ ?`],
+          ]),
+          reveal: [{ p: { qr: 1 }, d: 600 }, { p: { r1: 1 }, d: 600, w: 200 }, { p: { r2: 1 }, d: 600, w: 250 }, { p: { r3: 1 }, d: 600, w: 250 }],
+          apres: { html: "Ces dérivées usuelles et la formule de la pente servent dans toute la leçon." },
+        },
+      },
+      {
+        cle: "aire", beat: 3, scene: "aire", set: { h: 0, b1: 0, b2: 0, co: 0 }, seq: [{ p: { h: 1 }, d: 1500, w: 400 }, { p: { b1: 1 }, d: 500 }, { p: { b2: 1 }, d: 500, w: 300 }, { p: { co: 1 }, d: 500, w: 400 }], sujet: "d’où vient la règle du produit",
+        text: [`Et un produit <i>uv</i> ? C’est l’aire d’un rectangle. Quand ${x_} avance d’un petit pas <i>h</i>, les deux côtés grandissent.`, { t: "Il gagne une bande à droite, <i>u</i>′<i>v</i> × <i>h</i>, et une bande en bas, <i>uv</i>′ × <i>h</i>.", a: 1 }, { t: "Le coin contient <i>h</i> × <i>h</i> : petit fois petit. Divisé par <i>h</i>, il disparaît quand <i>h</i> tend vers 0.", a: 3 }, { t: "(uv)′ = u′v + uv′", fort: true, a: 3 }],
+      },
       {
         cle: "produit", beat: 3, scene: "der", set: Z("prod"), d: 1, sujet: "dérivée d’un produit",
         text: [`Pour un produit, (<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′. Ici <i>u</i>(${x_}) = 2${x_} + 1 et <i>v</i>(${x_}) = ${x_}² − 3.`, { t: `Que vaut <i>f</i>′(${T.PROD.a}) ?`, fort: true }],
@@ -251,30 +353,35 @@ export function monterPilote(root) {
       },
       {
         cle: "domaine-deriv", beat: 3, scene: "der", set: Z("domd", { cb: 1, pt: 1 }), d: 1, sujet: "domaine de dérivabilité",
-        text: [`Avant d’écrire <i>f</i>′(${x_}), on justifie sur quel intervalle <i>f</i> est dérivable.`, { t: `Sur quel intervalle <i>f</i>(${x_}) = √(${x_} − ${T.DOMD.a}) est-elle dérivable ?`, fort: true }],
+        text: [`Avant d’écrire <i>f</i>′(${x_}), on dit sur quel intervalle <i>f</i> est dérivable.`, { t: `Sur quel intervalle ${fx_} = √(${T.DOMD.a} − ${x_}) est-elle dérivable ?`, fort: true }],
         verifie: {
           ...VF([
-            [`]${T.DOMD.a}, +∞[`, true, `Oui : ${x_} − ${T.DOMD.a} est dérivable et strictement positif sur ]${T.DOMD.a}, +∞[. En ${T.DOMD.a}, la racine n’est pas dérivable.`],
-            [`[${T.DOMD.a}, +∞[`, false, `Tu as donné le domaine de définition. En ${T.DOMD.a}, le taux (<i>f</i>(${x_}) − <i>f</i>(${T.DOMD.a}))/(${x_} − ${T.DOMD.a}) = 1/√(${x_} − ${T.DOMD.a}) tend vers +∞ : <i>f</i> n’est pas dérivable à droite en ${T.DOMD.a} (demi-tangente verticale).`, `Que devient le taux d’accroissement (f(x) − f(${T.DOMD.a}))/(x − ${T.DOMD.a}) quand x tend vers ${T.DOMD.a} par la droite ?`],
-            ["]0, +∞[", false, `Tu as recopié le domaine de √${x_} sans tenir compte du décalage ${x_} − ${T.DOMD.a} &gt; 0.`, `Pour quelles valeurs de x a-t-on x − ${T.DOMD.a} > 0 ?`],
+            [`]−∞, ${T.DOMD.a}[`, true, `Oui : ${T.DOMD.a} − ${x_} est dérivable et strictement positif sur ]−∞, ${T.DOMD.a}[. En ${T.DOMD.a}, la pente devient infinie.`],
+            [`]−∞, ${T.DOMD.a}]`, false, `Tu as donné le domaine de définition. En ${T.DOMD.a}, le taux d’accroissement tend vers −∞ : <i>f</i> y est définie, mais pas dérivable.`, `Que devient la pente de la courbe quand on arrive au point (${T.DOMD.a} ; 0) ?`],
+            [`]${T.DOMD.a}, +∞[`, false, `Pour ${x_} &gt; ${T.DOMD.a}, le nombre ${T.DOMD.a} − ${x_} est négatif : la racine n’existe pas.`, `Essaie x = 5 : que vaut ${T.DOMD.a} − x ?`],
           ]),
           reveal: [{ p: { tan: 1 }, d: 800 }],
-          apres: { html: `Au bac, on écrit toujours la phrase de justification avant le calcul de <i>f</i>′.` },
+          apres: { html: "Au bac, cette phrase s’écrit avant le calcul de <i>f</i>′." },
         },
       },
 
-      /* ===== 4. signe de f' et variations ===== */
+      /* ===== 4. signe et variations ===== */
       {
-        cle: "signe-monotonie", beat: 4, scene: "der", set: Z("cub"), d: 1, sujet: "signe de f′ et monotonie",
-        text: [`Sur un intervalle <i>I</i>, le signe de <i>f</i>′ commande les variations de <i>f</i>. Pour ${fx_} = ${x_}³ − 3${x_}, on a <i>f</i>′(${x_}) = 3(${x_} − 1)(${x_} + 1).`, { t: "Sur quel intervalle <i>f</i> est-elle strictement décroissante ?", fort: true }],
+        cle: "tableau", beat: 4, scene: "signe", set: { u: -2.2 }, ctl: "tiens", geste: { par: "u", de: -2.2, vers: 2.2, vit: 0.85, label: "Tiens : la tangente avance" }, needLabel: "Tiens le bouton", sujet: "le signe de la dérivée",
+        text: [`Voici ${fx_} = ${x_}³ − 3${x_}. Fais avancer la tangente, et regarde le tableau se remplir.`],
+        note: (v, fini) => (fini ? "Pente positive : <i>f</i> monte. Pente négative : <i>f</i> descend. Ici, la pente s’annule deux fois : une fois en haut d’une bosse, une fois au fond d’un creux." : v > -2.2 ? "Continue jusqu’au bout." : ""),
+      },
+      {
+        cle: "signe-monotonie", beat: 4, scene: "der", set: Z("cun"), d: 1, sujet: "signe de f′ et monotonie",
+        text: [`Sans figure, cette fois : ${fx_} = −${x_}³ + 3${x_}², et <i>f</i>′(${x_}) = 3${x_}(2 − ${x_}).`, { t: "Sur quel intervalle <i>f</i> est-elle strictement croissante ?", fort: true }],
         pari: {
           ...VF([
-            [`[${ent(T.CUB.r1)}, ${ent(T.CUB.r2)}]`, true, `Oui : 3${x_}² − 3 est négatif entre ses racines ${ent(T.CUB.r1)} et ${ent(T.CUB.r2)}, donc <i>f</i> décroît sur [${ent(T.CUB.r1)}, ${ent(T.CUB.r2)}].`],
-            [`]−∞, ${ent(T.CUB.r1)}]`, false, `Tu as inversé le signe du trinôme : le coefficient 3 est positif, donc <i>f</i>′(${x_}) &gt; 0 à l’extérieur des racines.`, `Pour x = −2, quel est le signe de 3(x − 1)(x + 1) ?`],
-            [`[${ent(T.CUB.r2)}, +∞[`, false, `Pour ${x_} &gt; ${ent(T.CUB.r2)}, les deux facteurs sont positifs : <i>f</i>′(${x_}) &gt; 0, donc <i>f</i> y est croissante.`, `Pour x = 2, quel est le signe de 3(x − 1)(x + 1) ?`],
+            [`[${ent(T.CUN.r1)}, ${ent(T.CUN.r2)}]`, true, `Oui : entre 0 et 2, les facteurs 3${x_} et 2 − ${x_} sont positifs. <i>f</i>′ est positive, <i>f</i> monte.`],
+            [`]−∞, ${ent(T.CUN.r1)}]`, false, `Pour ${x_} &lt; 0, 3${x_} est négatif et 2 − ${x_} positif : <i>f</i>′ est négative, <i>f</i> descend.`, "Essaie x = −1 : quel est le signe de 3x(2 − x) ?"],
+            [`[${ent(T.CUN.r2)}, +∞[`, false, `Pour ${x_} &gt; 2, 3${x_} est positif et 2 − ${x_} négatif : <i>f</i>′ est négative, <i>f</i> descend.`, "Essaie x = 3 : quel est le signe de 3x(2 − x) ?"],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { pt: 1, tan: 1 }, d: 600 }],
-          apres: { html: `<i>f</i>′ change de signe en ${ent(T.CUB.r1)} (maximum local ${ent(T.CUB.max)}) et en ${ent(T.CUB.r2)} (minimum local ${ent(T.CUB.min)}).` },
+          apres: { html: `<i>f</i>′ change de signe en 0 (minimum local ${ent(T.CUN.min)}) et en 2 (maximum local ${ent(T.CUN.max)}).` },
         },
       },
       {
@@ -304,15 +411,15 @@ export function monterPilote(root) {
       },
       {
         cle: "reunion", beat: 4, scene: "der", set: Z("inv"), d: 1, sujet: "monotonie sur un intervalle",
-        text: [`Pour <i>h</i>(${x_}) = −1/${x_}, on a <i>h</i>′(${x_}) = 1/${x_}² &gt; 0 pour tout ${x_} ≠ 0.`, { t: "Que peut-on conclure sur les variations de <i>h</i> ?", fort: true }],
+        text: [`Pour <i>h</i>(${x_}) = −1/${x_}, on a <i>h</i>′(${x_}) = 1/${x_}² &gt; 0 pour tout ${x_} ≠ 0.`, { t: "La fonction <i>h</i> est croissante…", fort: true }],
         pari: {
           ...VF([
-            [`croissante sur chaque intervalle séparément, car h′ > 0, mais pas sur leur réunion`, true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
-            ["croissante sur ℝ* tout entier, car h′ > 0 en tout point de ℝ*", false, `Si <i>h</i> croissait sur ℝ*, ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} entraînerait <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}), or <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}.`, `Compare h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) : est-ce compatible avec une fonction croissante sur ℝ* ?`],
-            [`croissante sur ]−∞, 0[ et sur ]0, +∞[, donc sur leur réunion ℝ*`, false, `Tu as étendu la croissance à la réunion : <i>h</i> croît sur chaque intervalle, mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, donc ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} ne donne pas <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}).`, `Peut-on comparer h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) avec le théorème de monotonie, alors que 0 est exclu ?`],
+            ["sur ]−∞, 0[ et sur ]0, +∞[, chacun pris à part", true, `Oui. Mais pas sur leur réunion : ${ent(T.INV.a)} &lt; ${ent(T.INV.b)}, et pourtant <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} est plus grand que <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}.`],
+            ["sur ℝ* tout entier, puisque h′ y est positive", false, `Alors ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} donnerait <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}). Or <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}.`, `Calcule h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}). Lequel est le plus grand ?`],
+            ["seulement sur ]0, +∞[, là où x est positif", false, `<i>h</i>′(${x_}) = 1/${x_}² est positive aussi pour ${x_} &lt; 0 : <i>h</i> monte également sur ]−∞, 0[.`, "Quel est le signe de 1/x² quand x est négatif ?"],
           ]),
           reveal: [{ p: { asy: 1 }, d: 400 }, { p: { cb: 1 }, d: 1100 }, { p: { pt: 1 }, d: 600 }],
-          apres: { html: "<b>Le théorème de monotonie s’applique sur un intervalle, jamais sur une réunion d’intervalles.</b>" },
+          apres: { html: "<b>Le signe de <i>f</i>′ donne les variations sur un intervalle, jamais sur une réunion.</b>" },
         },
       },
       {
@@ -342,23 +449,23 @@ export function monterPilote(root) {
         },
       },
 
-      /* ===== 5. concavité et extremum ===== */
+      /* ===== 5. la vitesse de la vitesse ===== */
       {
-        cle: "concavite", beat: 5, scene: "der", set: Z("cub2"), d: 1, sujet: "dérivée seconde et concavité",
-        text: [`La [[derivee-seconde|dérivée seconde]] <i>f</i>″ est la dérivée de <i>f</i>′ : si <i>f</i>″ &gt; 0, la courbe est [[convexe]] ; si <i>f</i>″ &lt; 0, elle est [[concave]].`, `Pour ${fx_} = ${x_}³ − 3${x_}, on a <i>f</i>′(${x_}) = 3${x_}² − 3.`, { t: "Sur quel intervalle la courbe est-elle convexe ?", fort: true }],
+        cle: "concavite", beat: 5, scene: "der", set: Z("con"), d: 1, sujet: "dérivée seconde et concavité",
+        text: [`La pente change, elle aussi : à quel rythme ? C’est la [[derivee-seconde|dérivée seconde]] <i>f</i>″, la dérivée de <i>f</i>′. Si <i>f</i>″ &gt; 0, la courbe est [[convexe]] ; si <i>f</i>″ &lt; 0, elle est [[concave]].`, `Pour ${fx_} = ${x_}³ − 6${x_}², on a <i>f</i>′(${x_}) = 3${x_}² − 12${x_}.`, { t: "Où la courbe est-elle convexe ?", fort: true }],
         pari: {
           ...VF([
-            ["]0, +∞[", true, `Oui : <i>f</i>″(${x_}) = 6${x_} est strictement positive pour ${x_} &gt; 0, donc la courbe est convexe sur ]0, +∞[.`],
-            ["]−∞, 0[", false, `Pour ${x_} &lt; 0, <i>f</i>″(${x_}) = 6${x_} est négative : la courbe est concave (tournée vers le bas), pas convexe.`, `Pour x < 0, quel est le signe de f″(x) = 6x ?`],
-            [`]${ent(T.CUB.r1)}, ${ent(T.CUB.r2)}[`, false, `Tu as pris l’intervalle où <i>f</i>′ est négative (les racines ${ent(T.CUB.r1)} et ${ent(T.CUB.r2)} de <i>f</i>′), au lieu du signe de <i>f</i>″(${x_}) = 6${x_}.`, `Calcule d’abord f″(x) en dérivant f′(x) = 3x² − 3.`],
+            [`sur ]${T.CON.x0}, +∞[`, true, `Oui : <i>f</i>″(${x_}) = 6${x_} − 12 est positive quand ${x_} &gt; ${T.CON.x0}.`],
+            [`sur ]−∞, ${T.CON.x0}[`, false, `Pour ${x_} &lt; ${T.CON.x0}, <i>f</i>″(${x_}) = 6${x_} − 12 est négative : la courbe y est concave.`, "Essaie x = 0 : quel est le signe de 6x − 12 ?"],
+            [`sur ]${T.CON.r1}, ${T.CON.r2}[`, false, `C’est l’intervalle où <i>f</i>′ est négative. La concavité se lit sur le signe de <i>f</i>″(${x_}) = 6${x_} − 12.`, "0 et 4 annulent f′. Dérive encore une fois : que vaut f″(x) ?"],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, tan: 1 }, d: 900 }],
-          apres: { tex: [[`f''(x)=6x`, "f″(x) = 6x"]], html: `En ${x_} = 0, <i>f</i>″ change de signe : la courbe traverse sa tangente, (0 ; 0) est un [[inflexion|point d’inflexion]].` },
+          apres: { html: `En ${T.CON.x0}, <i>f</i>″ change de signe et la courbe traverse sa tangente : c’est un [[inflexion|point d’inflexion]].` },
         },
       },
       {
         cle: "inflexion-piege", beat: 5, scene: "der", set: Z("x4"), d: 1, sujet: "point d’inflexion",
-        text: [`Pour <i>k</i>(${x_}) = ${x_}⁴, on a <i>k</i>′(${x_}) = 4${x_}³ et <i>k</i>″(${x_}) = 12${x_}², donc <i>k</i>″(0) = 0.`, { t: "Que vaut la concavité de <i>k</i> autour de 0 ?", fort: true }],
+        text: [`Pour <i>k</i>(${x_}) = ${x_}⁴, on a <i>k</i>′(${x_}) = 4${x_}³ et <i>k</i>″(${x_}) = 12${x_}², donc <i>k</i>″(0) = 0.`, { t: "Autour de 0, la courbe de <i>k</i> est…", fort: true }],
         pari: {
           ...VF([
             ["convexe des deux côtés : pas d’inflexion en 0", true, `Oui : 12${x_}² reste positif de part et d’autre de 0, donc la concavité ne bascule pas.`],
@@ -370,20 +477,35 @@ export function monterPilote(root) {
         },
       },
       {
+        cle: "boite", beat: 5, scene: "boite", set: { x: 0 }, ctl: "tiens", geste: { par: "x", de: 0, vers: T.BOITE.bordX, vit: 1.15, label: "Tiens : tu découpes" }, needLabel: "Tiens le bouton", sujet: "plier une boîte",
+        text: [`On découpe un carré à chaque coin d’un carton de ${T.BOITE.L} cm, puis on relève les bords : voilà une boîte sans couvercle.`, "Garde le doigt sur le bouton : les carrés grandissent. Surveille le volume."],
+        note: (v, fini) => (fini ? `Le volume monte, puis redescend. Le plus grand : <b>${ent(T.BOITE.maxV)} cm³</b>, pour une découpe d’environ ${ent(T.BOITE.maxX)} cm. À ${ent(T.BOITE.bordX)} cm, il ne reste plus de carton.` : v > 0 ? `Découpe de ${fr(v, 1)} cm : ${fr(T.BOITE.V(v), 0)} cm³. Continue.` : ""),
+      },
+      {
         cle: "optimisation", beat: 5, scene: "der", set: Z("boite"), d: 1, sujet: "problème d’optimisation",
-        text: [`On découpe un carré de côté ${x_} aux quatre coins d’un carton carré de ${T.BOITE.L} cm pour plier une boîte sans couvercle.`, `Son volume vaut <i>V</i>(${x_}) = 4${x_}³ − ${4 * T.BOITE.L}${x_}² + ${T.BOITE.L ** 2}${x_} sur [0, ${T.BOITE.bordX}].`, { t: "Pour quel côté <i>x</i> le volume est-il maximal ?", fort: true }],
+        text: [`Un calcul confirme ta main. Pour le carton de ${T.BOITE.L} cm, <i>V</i>(${x_}) = ${x_}(${T.BOITE.L} − 2${x_})² sur [0, ${T.BOITE.bordX}].`],
+        deriv: [
+          { tex: `V'(x)=12(x-${T.BOITE.maxX})(x-${T.BOITE.bordX})`, alt: `V′(x) = 12(x − ${T.BOITE.maxX})(x − ${T.BOITE.bordX})`, r: "Un produit et une composée, puis on factorise." },
+          { tex: `V'(x)>0\\ \\text{avant}\\ ${T.BOITE.maxX},\\quad V'(x)<0\\ \\text{après}`, alt: `V′ positive avant ${T.BOITE.maxX}, négative après`, r: `Le maximum est en ${T.BOITE.maxX} cm : ${ent(T.BOITE.maxV)} cm³, comme tu l’as vu.` },
+        ],
         pari: {
+          label: `Et pour un carton de ${T.BOITE2.L} cm, quelle découpe donne le plus grand volume${NNB}?`,
           ...VF([
-            [`${ent(T.BOITE.maxX)} cm`, true, `Oui : <i>V</i>′(${x_}) = 12(${x_} − ${T.BOITE.maxX})(${x_} − ${T.BOITE.bordX}) passe de + à − en ${T.BOITE.maxX} cm, donnant ${ent(T.BOITE.maxV)} cm³.`],
-            [`${ent(T.BOITE.bordX)} cm`, false, `En ${T.BOITE.bordX} cm, <i>V</i>′ s’annule aussi, mais la boîte est entièrement découpée : <i>V</i>(${T.BOITE.bordX}) = 0 est un minimum.`, `Que vaut le volume V(${T.BOITE.bordX}) quand on découpe ${T.BOITE.bordX} cm sur un carton de ${T.BOITE.L} cm ?`],
-            [`${ent(T.BOITE.milX)} cm`, false, `Tu as pris le milieu de [0, ${T.BOITE.bordX}] sans dériver : <i>V</i>(${T.BOITE.milX}) = ${ent(T.BOITE.milV)} cm³, moins que <i>V</i>(${T.BOITE.maxX}) = ${ent(T.BOITE.maxV)} cm³.`, `Calcule V′(x) = 12x² − ${8 * T.BOITE.L}x + ${T.BOITE.L ** 2} et cherche sa racine dans ]0, ${T.BOITE.bordX}[.`],
+            [`${ent(T.BOITE2.maxX)} cm`, true, `Oui : <i>V</i>′(${x_}) = 12(${x_} − ${ent(T.BOITE2.maxX)})(${x_} − ${ent(T.BOITE2.bordX)}) passe de + à − en ${ent(T.BOITE2.maxX)}. Le volume vaut ${ent(T.BOITE2.maxV)} cm³.`],
+            [`${ent(T.BOITE2.bordX)} cm`, false, `<i>V</i>′ s’annule aussi en ${ent(T.BOITE2.bordX)}, mais tout le carton est découpé : le volume est nul.`, `Avec quatre découpes de ${ent(T.BOITE2.bordX)} cm, que reste-t-il au fond ?`],
+            [`${fr(T.BOITE2.milX, 1)} cm`, false, `C’est le milieu de [0, ${ent(T.BOITE2.bordX)}], mais <i>V</i>(${fr(T.BOITE2.milX, 1)}) = ${fr(T.BOITE2.milV, 1)} cm³ : on peut faire mieux.`, `Dérive V(x) = x(${T.BOITE2.L} − 2x)², puis cherche où V′ s’annule.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { pt: 1, tan: 1 }, d: 600 }],
-          apres: { tex: [[`V'(x)=12(x-${T.BOITE.maxX})(x-${T.BOITE.bordX}),\\quad V(${T.BOITE.maxX})=${ent(T.BOITE.maxV)}\\text{ cm}^3`, `V′(x) = 12(x − ${T.BOITE.maxX})(x − ${T.BOITE.bordX}), V(${T.BOITE.maxX}) = ${ent(T.BOITE.maxV)} cm³`]] },
+          apres: { html: "Vers 1636, avant le mot « dérivée », Pierre de Fermat cherchait déjà un maximum là où un petit pas ne change presque rien." },
         },
       },
 
-      /* ===== 6. branches infinies ===== */
+      /* ===== 6. de très loin ===== */
+      {
+        cle: "loin", beat: 6, scene: "loupe", set: LP("loin", { q: 1 }), ctl: "tiens", geste: { par: "z", de: 0, vers: 2, vit: 0.5, label: "Tiens : tu t’éloignes" }, needLabel: "Tiens le bouton", sujet: "l’asymptote oblique", fin: { as: 1 },
+        text: [`De près, une courbe ressemble à sa tangente. Et de très loin ? Voici ${fx_} = ${x_}/2 + 1 + 3/${x_}.`, "Garde le doigt sur le bouton. Les nombres sont pris au bord droit de la figure."],
+        note: (v, fini) => (fini ? `De loin, encore une droite : l’[[asymptote-oblique|asymptote oblique]] <i>y</i> = ${x_}/2 + 1. Deux limites la donnent : ${fx_}/${x_} va vers <b>½</b>, puis ${fx_} − ${x_}/2 va vers <b>1</b>.` : v > 0 ? "Éloigne-toi encore." : ""),
+      },
       {
         cle: "branche-axes", beat: 6, scene: "der", set: Z("br1"), d: 1, sujet: "branches paraboliques",
         text: [`Quand <i>f</i>(${x_}) → +∞ en +∞, on calcule lim <i>f</i>(${x_})/${x_}. Pour ${fx_} = √${x_}, on a √${x_}/${x_} = 1/√${x_} → 0.`, { t: "Quelle est l’interprétation géométrique en +∞ ?", fort: true }],
@@ -423,41 +545,51 @@ export function monterPilote(root) {
           apres: { html: `Le signe de <i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>) donne toujours la position relative de la courbe et de son asymptote oblique.` },
         },
       },
-      {
-        cle: "fermat", beat: 6, scene: "quiz", tag: "1636", set: { qi: 0, rv: 0 }, sujet: "méthode d’adégalité de Fermat",
-        text: [`Vers 1636, avant le mot « dérivée », Fermat cherche le maximum de ${x_}(<i>a</i> − ${x_}) : il compare en ${x_} et en ${x_} + <i>e</i>, divise par <i>e</i>, puis pose <i>e</i> = 0.`, { t: `Pour <i>a</i> = ${T.FERMAT.a} (exemple de la leçon), où tombe son calcul ?`, fort: true }],
-        pari: {
-          ...BET([
-            [`en x = ${T.FERMAT.x}, là où la tangente est horizontale`, `Oui : le quotient vaut ${T.FERMAT.a} − 2<i>x</i> − <i>e</i>, qui donne ${T.FERMAT.a} − 2<i>x</i> = 0 quand <i>e</i> = 0, soit <i>x</i> = ${T.FERMAT.x}.`, 1],
-            [`en x = ${2 * T.FERMAT.a}, là où la tangente est horizontale`, `En posant <i>e</i> = 0, il reste ${T.FERMAT.a} − 2<i>x</i> = 0, donc 2<i>x</i> = ${T.FERMAT.a} et <i>x</i> = ${T.FERMAT.x} : tu as multiplié par 2 au lieu de diviser.`],
-            [`en aucun x : poser e = 0 donne 0 = 0 sans condition`, `Poser <i>e</i> = 0 avant de diviser donne bien 0 = 0, mais Fermat divise d’abord par <i>e</i> : il reste ${T.FERMAT.a} − 2<i>x</i> − <i>e</i>, puis <i>e</i> = 0 donne <i>x</i> = ${T.FERMAT.x}.`],
-          ]),
-          reveal: [{ p: { rv: 4 }, d: 3600 }],
-          apres: { html: "Une génération avant Newton et Leibniz, Fermat retrouvait déjà la condition <i>f</i>′(<i>x</i>) = 0." },
-        },
-      },
 
-      /* ===== 7. retour à l'énigme ===== */
+      /* ===== 7. retour à Berlin ===== */
       {
-        cle: "retour-bille", beat: 7, scene: "der", set: Z("bille", { cb: 1, pt: 1, tan: 1 }), d: 1, sujet: "démonstration de la vitesse instantanée",
-        text: () => {
-          const r = ctx.rep("bille-pari");
-          const mem = r === 0 ? "Tu avais parié que la vitesse moyenne tend vers un nombre non nul." : r === 1 ? "Tu avais parié que la vitesse moyenne tend vers zéro." : r === 2 ? "Tu avais parié qu’elle n’avait plus de sens à un instant." : "Reprenons la bille de l’énigme : d(t) = t².";
-          return [mem, `Le calcul algébrique démontre ce que le tableau montrait en <i>t</i> = ${T.BILLE.t0} s.`];
-        },
+        cle: "berlin", beat: 7, scene: "vit", set: { main: 0, guide: 0, loi: 1, pres: 0, tg: 0, tt: 5, max: 0, fin: 0 }, seq: [{ p: { pres: 1 }, d: 1600, w: 300 }, { p: { tg: 1 }, d: 500 }], ctl: "berlin", needLabel: "Pose la tangente à plat", sujet: "la vitesse maximale",
+        text: ["L’énigme, enfin : à quel instant va-t-il le plus vite ? Voici le haut de sa courbe de vitesse, étiré.", { t: "Fais glisser la tangente jusqu’à ce qu’elle soit horizontale.", fort: true }],
+      },
+      {
+        cle: "berlin-calc", beat: 7, scene: "vit", set: { main: 0, loi: 1, pres: 1, tg: 1, tt: 6.7, max: 0, fin: 0 }, sujet: "prouver un maximum",
+        text: [`Ta main a trouvé environ 6,7 s. Le calcul part de la courbe ajustée sur les chronos : <i>v</i>(${t_}) = ${fr(T.MOD.a, 1)} − ${fr(T.MOD.b)}${t_} − ${T.MOD.c}/(${t_} + ${fr(T.MOD.e, 1)}).`],
         deriv: [
-          { tex: `d(${T.BILLE.t0}+h)-d(${T.BILLE.t0})=(${T.BILLE.t0}+h)^2-${ent(T.D0)}=${ent(T.V_INST)}h+h^2`, alt: `d(2+h) − d(2) = 4h + h²`, r: "On développe (2 + h)²." },
-          { tex: `\\dfrac{d(${T.BILLE.t0}+h)-d(${T.BILLE.t0})}{h}=\\dfrac{${ent(T.V_INST)}h+h^2}{h}=${ent(T.V_INST)}+h`, alt: "(d(2+h) − d(2))/h = 4 + h", r: `Pour h ≠ 0, on simplifie par h ; quand h → 0, on obtient ${ent(T.V_INST)} m/s.` },
+          { tex: `v'(t)=\\dfrac{${T.MOD.c}}{(t+${T.TN(T.MOD.e, 1)})^2}-${T.TN(T.MOD.b)}`, alt: `v′(t) = ${T.MOD.c}/(t + 1,5)² − 0,46`, r: "La dérivée de 1/u est −u′/u²." },
+          { tex: `v'(t)=0\\iff (t+${T.TN(T.MOD.e, 1)})^2=\\dfrac{${T.MOD.c}}{${T.TN(T.MOD.b)}}\\iff t\\approx ${T.TN(T.TM, 1)}\\ \\text{s}`, alt: `v′(t) = 0 pour t ≈ ${fr(T.TM, 1)} s`, r: "On retrouve l’instant que tu as trouvé à la main." },
         ],
         pari: {
-          label: `Et à un instant t quelconque, que vaut la vitesse instantanée d′(t)${NNB}?`,
+          label: `Un zéro ne suffit pas. Que fait v′ autour de cet instant${NNB}?`,
           ...VF([
-            ["2t", true, `Oui : la dérivée de <i>t</i>² est 2<i>t</i>, ce qui redonne bien 2 × ${T.BILLE.t0} = ${ent(T.V_INST)} m/s à <i>t</i> = ${T.BILLE.t0} s.`],
-            ["t²", false, "<i>t</i>² est la position <i>d</i>(<i>t</i>), pas sa vitesse. La vitesse instantanée est la dérivée <i>d</i>′(<i>t</i>).", "Quelle est la dérivée de la fonction t ↦ t² ?"],
-            [ent(T.V_INST), false, `${ent(T.V_INST)} m/s est la vitesse à <i>t</i> = ${T.BILLE.t0} s seulement. La bille accélère : sa dérivée dépend de <i>t</i>.`, "La dérivée de t² est-elle une constante ou une fonction de t ?"],
+            ["elle passe de + à − : un maximum", true, `Oui : quand ${t_} grandit, ${T.MOD.c}/(${t_} + ${fr(T.MOD.e, 1)})² diminue. <i>v</i>′ vaut ${fr(T.acc(6))} à 6 s et ${fr(T.acc(8))} à 8 s : elle passe de + à −.`],
+            ["elle passe de − à + : un minimum", false, `<i>v</i>′ vaut ${fr(T.acc(6))} à 6 s et ${fr(T.acc(8))} à 8 s : c’est l’inverse.`, "Calcule v′(6), puis v′(8). Quels sont leurs signes ?"],
+            ["elle garde le même signe : ni l’un ni l’autre", false, `<i>v</i>′ vaut ${fr(T.acc(6))} à 6 s et ${fr(T.acc(8))} à 8 s : le signe change.`, "Calcule v′(6), puis v′(8). Quels sont leurs signes ?"],
           ]),
-          apres: { tex: [[`d'(${T.BILLE.t0})=${ent(T.V_INST)}\\text{ m/s},\\quad d'(t)=2t`, `d′(${T.BILLE.t0}) = ${ent(T.V_INST)} m/s, d′(t) = 2t`]], html: `<b>La vitesse instantanée est la dérivée de la position : le tableau montrait ${ent(T.V_INST)}, le calcul le démontre.</b>` },
+          reveal: [{ p: { tg: 0, max: 1 }, d: 800 }],
         },
+      },
+      {
+        cle: "berlin-inflexion", beat: 7, scene: "vit", set: { main: 0, loi: 1, pres: 1, tg: 0, max: 1, fin: 0 }, sujet: "le point d’inflexion de la position",
+        text: [`<i>v</i> est la dérivée de la position <i>x</i>. Donc <i>v</i>′ est la dérivée seconde <i>x</i>″, et elle change de signe à cet instant.`, { t: `Au même instant, la courbe de la position, elle, présente…`, fort: true }],
+        pari: {
+          ...VF([
+            ["un point d’inflexion", true, "Oui : <i>x</i>″ change de signe. Sur la course, on ne le voit pas à l’œil nu, la courbe est presque droite à cet endroit. La dérivée seconde, elle, le voit."],
+            ["un maximum, elle aussi", false, "Un maximum de la position voudrait dire qu’il repart en arrière. Il continue de courir vers la ligne.", "Après cet instant, sa position continue-t-elle d’augmenter ?"],
+            ["un point anguleux", false, "Un point anguleux voudrait dire que la vitesse saute d’un coup. Elle varie en douceur.", "Sa vitesse saute-t-elle d’un coup à cet instant ?"],
+          ]),
+        },
+      },
+      {
+        cle: "berlin-reponse", beat: 7, scene: "piste", set: { t: 0, chr: 1, int: 0, sg: 0, top: 0 }, d: 1, seq: [{ p: { t: T.TM }, d: 2400, w: 300 }, { p: { top: 1 }, d: 500 }], sujet: "la réponse de l’énigme",
+        text: () => {
+          const r = ctx.rep("vite-pari");
+          return [
+            { t: `À ${fr(T.TM, 1)} s, il est à ${ent(Math.round(T.XM))} m du départ. C’est là qu’il court le plus vite : environ ${ms(T.VM)}.`, fort: true, a: 1 },
+            { t: r === 1 ? "Tu avais dit « entre 40 et 80 mètres » : c’était juste. Maintenant, tu sais le prouver." : r != null ? `Tu avais dit « ${AVANT[r]} ». Maintenant, tu as l’instant, et la preuve.` : "Tu as l’instant, et la preuve.", a: 1 },
+            { t: `Le laser du stade avait mesuré ${ms(T.V_LASER, 2)} au même endroit. Après, il ralentit un tout petit peu, jusqu’à la ligne.`, a: 1 },
+          ];
+        },
+        html: `<p class="small">Mesures : <i>Track &amp; Field News</i>, novembre 2009. Les chronos se trompent d’au plus 0,02 s ; l’instant exact est donc connu à quelques dixièmes de seconde près.</p>`,
       },
 
       /* ===== 8. au bac ===== */
@@ -466,8 +598,8 @@ export function monterPilote(root) {
         text: ["Bac Sciences expérimentales 2021, session normale (problème, 9 points).", { t: "Pour la question 8 b), quel est le premier geste ?", fort: true }],
         html: () => ENONCE([
           H_DEF,
-          "b) (0,5) Etudier la dérivabilité de la fonction h à gauche au point 0 puis interpréter géométriquement le résultat.",
-          "c) (0,25) La fonction h est-elle dérivable au point 0 ? justifier.",
+          H_B,
+          H_C,
         ]) + ADMIS(ADMIS_H),
         pari: {
           ...VF([
@@ -486,7 +618,7 @@ export function monterPilote(root) {
           { tex: "h(0)=0^3+3\\times 0=0", alt: "h(0) = 0", r: "Branche x ≤ 0." },
           { tex: "\\lim_{x\\to 0^{-}}\\dfrac{h(x)-h(0)}{x-0}=\\lim_{x\\to 0^{-}}(x^2+3)=3", alt: "lim_{0⁻} (h(x) − h(0))/x = 3", r: "Limite finie : h est dérivable à gauche en 0 et <i>h</i>′<sub>g</sub>(0) = 3." },
         ],
-        html: () => ENONCE([H_DEF, "b) (0,5) Etudier la dérivabilité de la fonction h à gauche au point 0 puis interpréter géométriquement le résultat.", "c) (0,25) La fonction h est-elle dérivable au point 0 ? justifier."]) + ADMIS(ADMIS_H),
+        html: () => ENONCE([H_DEF, H_B, H_C]) + ADMIS(ADMIS_H),
         pari: {
           label: `Quelle est la conclusion exacte pour 8 b) et 8 c)${NNB}?`,
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { pt: 1, tan: 1 }, d: 700 }],
@@ -502,9 +634,9 @@ export function monterPilote(root) {
         text: ["Bac Sciences expérimentales 2020, session normale (problème, 7 points). À toi de compléter la copie."],
         html: () => ENONCE([
           `On considère la fonction numérique f définie sur ℝ par ${M("f(x)=-x+\\dfrac{5}{2}-\\dfrac{1}{2}e^{x-2}(e^{x-2}-4)", "f(x) = −x + 5/2 − (1/2)e^{x−2}(e^{x−2} − 4)")}`,
-          `4. a) (0,5) Montrer que pour tout x de ℝ, ${M("f'(x)=-(e^{x-2}-1)^2", "f′(x) = −(e^{x−2} − 1)²")}`,
+          `4) a) (0,5) Montrer que pour tout x de ℝ, ${M("f'(x)=-(e^{x-2}-1)^2", "f′(x) = −(e^{x−2} − 1)²")}`,
           "b) (0,25) Dresser le tableau de variations de la fonction f",
-          "5. (0,75) Calculer f″(x) pour tout x de ℝ puis montrer que A(2, 2) est un point d’inflexion de (C)",
+          F_5,
         ]) + ADMIS("La fonction exponentielle est vue dans sa propre leçon : (e<sup>x−2</sup>)′ = e<sup>x−2</sup>, (e<sup>2(x−2)</sup>)′ = 2e<sup>2(x−2)</sup>, e<sup>x−2</sup> > 0 sur ℝ et e⁰ = 1."),
         deriv: [
           { tex: "f(x)=-x+\\dfrac{5}{2}-\\dfrac{1}{2}e^{2(x-2)}+2e^{x-2}", alt: "f(x) = −x + 5/2 − (1/2)e^{2(x−2)} + 2e^{x−2}", r: "On développe pour dériver terme à terme." },
@@ -524,7 +656,7 @@ export function monterPilote(root) {
       {
         cle: "bac-2-inflexion", beat: 8, scene: "der", set: Z("bac20f"), sujet: "dérivée seconde et point d’inflexion au bac",
         text: [`On a établi <i>f</i>′(${x_}) = −(${E2i} − 1)². On dérive avec <span class="nw">(<i>u</i>²)′ = 2<i>u</i>′<i>u</i></span> pour la question 5.`],
-        html: () => ENONCE(["5. (0,75) Calculer f″(x) pour tout x de ℝ puis montrer que A(2, 2) est un point d’inflexion de (C)"]),
+        html: () => ENONCE([F_5]),
         pari: {
           label: `Quelle est la ligne exacte pour f″(x) et le point A(2, 2)${NNB}?`,
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { pt: 1, tan: 1 }, d: 700 }],
@@ -536,10 +668,25 @@ export function monterPilote(root) {
           apres: { tex: [[`f''(x)=-2e^{x-2}(e^{x-2}-1),\\quad f(2)=${ent(T.BAC20.y0)}`, `f″(x) = −2e^{x−2}(e^{x−2} − 1), f(2) = ${ent(T.BAC20.y0)}`]] },
         },
       },
+      {
+        cle: "bac-redige", beat: 8, scene: "der", set: Z("bac20f", { cb: 1, pt: 1 }), sujet: "rédiger la question 5",
+        text: ["Tu as la formule de <i>f</i>″. À toi d’écrire la question 5 en entier, comme sur ta copie."],
+        html: () => ENONCE([F_5]),
+        redige: {
+          sur: 0.75, consigne: "Prends une feuille. Écris le calcul, le signe, puis la conclusion. Ensuite, on compare.",
+          indices: [`Un point d’inflexion demande deux choses : <i>f</i>″ change de signe en 2, et A est bien sur la courbe.`, `e<sup><i>x</i>−2</sup> est toujours positif. Le signe de <i>f</i>″ dépend donc de −(e<sup><i>x</i>−2</sup> − 1) : compare ${x_} à 2.`],
+          lignes: [
+            { t: `J’ai calculé <i>f</i>″(${x_}) = −2${E2i}(${E2i} − 1).`, p: 0.25 },
+            { t: `J’ai donné le signe : <i>f</i>″ positive avant 2, nulle en 2, négative après 2.`, p: 0.25 },
+            { t: `J’ai vérifié <i>f</i>(2) = ${ent(T.BAC20.y0)}, puis conclu : <i>f</i>″ change de signe en 2, donc A(2, 2) est un point d’inflexion de (C).`, p: 0.25 },
+          ],
+          note: "Le sujet de 2020 compte 0,75 point pour cette question. Le partage ligne par ligne est le nôtre.",
+        },
+      },
 
       /* ===== 9. bilan ===== */
       {
-        cle: "q1", beat: 9, scene: "quiz", set: { qi: 1, rv: 0 }, sujet: "facteur intérieur d’une composée",
+        cle: "q1", beat: 9, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "facteur intérieur d’une composée",
         text: ["Trois copies d’élèves, pour finir. La première : une composée.", { t: "Que penses-tu de cette copie ?", fort: true }],
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
@@ -551,19 +698,19 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "q2", beat: 9, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "condition d’extremum",
+        cle: "q2", beat: 9, scene: "quiz", set: { qi: 1, rv: 0 }, sujet: "condition d’extremum",
         text: ["Deuxième copie : un extremum.", { t: "Que penses-tu de cette copie ?", fort: true }],
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
-            [`f′(${T.Q2.a}) = 0 ne suffit pas : f′ doit changer de signe`, true, `Oui : <i>f</i>′(${T.Q2.a}) = 0 signale une tangente horizontale, mais seul un changement de signe de <i>f</i>′ prouve un extremum.`],
-            ["aucune erreur : une pente nulle donne un extremum", false, "Pour <i>x</i>³ en 0, la pente est nulle et pourtant il n’y a aucun extremum.", "Pense à g(x) = x³ en 0 : a-t-elle un extremum ?"],
-            [`il faut aussi vérifier que f″(${T.Q2.a}) = 0 pour conclure`, false, `Tu confonds extremum et point d’inflexion : pour un extremum, c’est le changement de signe de <i>f</i>′ qui tranche.`, "Quelle dérivée doit changer de signe pour un extremum : f′ ou f″ ?"],
+            [`faux : (x − ${T.Q2.a})² ne change pas de signe en ${T.Q2.a}`, true, `Oui : un carré reste positif des deux côtés. <i>f</i> est strictement croissante, sans extremum en ${T.Q2.a}.`],
+            [`juste : une pente nulle en ${T.Q2.a} donne un extremum`, false, `Une pente nulle ne suffit pas : ici, <i>f</i> monte avant ${T.Q2.a}, et monte encore après.`, `Calcule f′(0) et f′(2). La fonction change-t-elle de sens ?`],
+            [`incomplet : il fallait aussi vérifier f″(${T.Q2.a}) = 0`, false, `<i>f</i>″(${T.Q2.a}) = 0 est vrai ici, et il n’y a pourtant pas d’extremum. C’est le signe de <i>f</i>′ qui décide.`, "Pour un extremum, quelle dérivée doit changer de signe : f′ ou f″ ?"],
           ]),
         },
       },
       {
-        cle: "q3", beat: 9, scene: "quiz", set: { qi: 3, rv: 0 }, sujet: "second calcul pour l’asymptote oblique",
+        cle: "q3", beat: 9, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "second calcul pour l’asymptote oblique",
         text: ["Troisième copie : une branche infinie.", { t: "Que penses-tu de cette copie ?", fort: true }],
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
@@ -575,16 +722,27 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "fin", beat: 9, scene: "end", set: { n: 0 }, seq: [{ p: { n: 6 }, d: 3200, w: 300 }],
-        text: ["Fin de la leçon « Dérivation et étude de fonctions »."], html: () => profileHTML(),
+        cle: "metier", beat: 9, scene: "metier", set: { n: 0 }, seq: [{ p: { n: 2 }, d: 1800, w: 300 }], sujet: "et après le bac",
+        text: ["Et après le bac ? Entre Tanger et Kénitra, avant d’ouvrir la ligne à grande vitesse, on a fait monter le train par étapes : 320 km/h, puis 357 km/h, un record en Afrique.", "La vitesse est la dérivée de la position ; l’accélération, celle de la vitesse. Celles et ceux qui règlent un train travaillent avec ces courbes.", { t: "C’est le même outil que dans cette leçon.", fort: true }],
+        html: '<p class="small">Essais de la ligne : Le360, 10 juillet 2018, d’après l’ONCF.</p>',
+      },
+      {
+        cle: "fin", beat: 9, scene: "vit", set: { main: 1, guide: 0, loi: 0, pres: 0, tg: 0, max: 0, fin: 1 }, seq: [{ p: { loi: 1 }, d: 2000, w: 700 }, { p: { max: 1 }, d: 700 }], sujet: "le bilan",
+        text: () => [S.trace ? "En pointillé, la courbe que tu as dessinée au début. En trait plein, celle que tu sais maintenant construire, lire et étudier." : "Cette courbe, tu sais maintenant la construire, la lire et l’étudier."],
+        html: () => profileHTML(),
       },
     ];
+    STEPS.forEach((st) => {
+      if (st.ctl === "tiens") { const G = st.geste; st.need = () => (S.t[st.cle] ?? G.de) >= G.vers - 1e-6; const m = (G.de + G.vers) / 2; st.etats = [{ p: { [G.par]: m } }, { p: { [G.par]: G.vers, ...(st.fin || {}) } }]; }
+      if (st.ctl === "trace") st.need = () => !!S.trace;
+      if (st.ctl === "berlin") { st.need = () => S.tbOk; st.etats = [{ p: { tt: PRES.t0 } }, { p: { tt: 6.7 } }, { p: { tt: PRES.t1 } }]; }
+    });
 
     const insec = (s) => (typeof s === "string"
       ? s.replace(/ (&lt;|&gt;|>) /g, "\u00a0$1\u00a0")
         .replace(/(≠|=|≤|≥|∈|∉) (?=\S)/g, "$1\u00a0")
         .replace(/(\S) ([+−×·]) (?=\S)/g, "$1\u00a0$2\u00a0")
-        .replace(/(\d) (m\/s²?|m|s|kg|N|J|W|cm)(?![\wÀ-ÿ])/g, "$1\u00a0$2")
+        .replace(/(\d) (m\/s²?|m|s|mètres|secondes|cm³?|km\/h)(?![\wÀ-ÿ])/g, "$1\u00a0$2")
         .replace(/\]−/g, "]\u2060−")
         .replace(/\((\d+), (\d+)\)/g, "($1,\u00a0$2)")
         .replace(/(<i>[^<]*<\/i>[′″]\((?:<i>[^<]*<\/i>|[^)<]){1,16}\))/g, '<span class="nw">$1</span>')
@@ -615,87 +773,126 @@ export function monterPilote(root) {
 
     /* ---------- la fin de leçon ---------- */
     function profileHTML() {
-      const Q = [
-        ["q1", "dérivée d’une composée", "exercice 3"],
-        ["q2", "f′(a) = 0 et extremum", "exercices 4 et 6"],
-        ["q3", "asymptote oblique et second calcul", "exercice 7"],
-      ];
-      const res = Q.map(([k]) => ctx.juste(k));
-      const { phrase } = ctx.bilan();
+      const Q = [["q1", "dérivée d’une composée : exercice 3"], ["q2", "f′(a) = 0 et extremum : exercices 4 et 6"], ["q3", "asymptote oblique et second calcul : exercice 7"]];
+      const rows = Q.map(([k, t]) => { const ok = ctx.juste(k); return `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${t}</li>`; }).join("");
       const r = (k) => ctx.rep(k), paris = [];
-      if (r("bille-pari") != null) paris.push(r("bille-pari") === 0 ? "tu avais prévu la vitesse instantanée" : "la limite de la vitesse moyenne t’a surpris");
-      if (r("extremum-pari") != null) paris.push(r("extremum-pari") === 0 ? "tu savais que f′(0) = 0 ne suffit pas" : "le contre-exemple x³ t’a surpris");
-      if (r("oblique-pari") != null) paris.push(r("oblique-pari") === 0 ? "tu avais prévu l’écart sans fin sur x + √x" : "le second calcul de branche infinie t’a surpris");
-      const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
-      const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${Q[i][1]} : ${Q[i][2]}</li>`).join("")
-        + "<li>· nombre dérivé, tangente et non-dérivabilité : exercice 1</li>"
-        + "<li>· dérivées d’un produit et d’un quotient : exercice 2</li>"
-        + "<li>· signe de f′ et tableau de variations : exercice 4</li>"
-        + "<li>· signe et inéquation sur une courbe : exercice 5</li>"
-        + "<li>· concavité et point d’inflexion : exercice 6</li>"
-        + "<li>· branches infinies et optimisation : exercice 7</li>";
-      const suite = [
-        "la fonction réciproque : bijection, intervalle image J = f(I), symétrie par rapport à y = x",
-        "la dérivée de la réciproque : (f⁻¹)′(b) = 1 / f′(f⁻¹(b))",
-        "en SM seulement : théorème de Rolle, théorème et inégalité des accroissements finis",
-      ];
-      return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/derivation/exercices">Faire les exercices →</a>`
-        + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>`
-        + `<div class="next"><div class="pari-k">La prochaine leçon : fonction réciproque, puis Rolle et accroissements finis (SM)</div><ol>${suite.map((x) => `<li>${x}</li>`).join("")}</ol></div>`
-        + `<p class="small">Ses exercices viendront avec elle.</p></details>`);
+      if (r("vite-pari") != null) paris.push(r("vite-pari") === 1 ? "tu avais bien placé sa vitesse maximale" : "sa vitesse maximale n’était pas où tu pensais");
+      if (r("zoom-pari") != null) paris.push(r("zoom-pari") === 1 ? "tu avais prévu que le quotient se fixe" : "le quotient qui se fixe t’a surpris");
+      if (r("extremum-pari") != null) paris.push(r("extremum-pari") === 0 ? "tu savais que f′(0) = 0 ne suffit pas" : "la courbe de x³ t’a surpris");
+      if (r("oblique-pari") != null) paris.push(r("oblique-pari") === 0 ? "tu avais prévu l’écart sans fin de x + √x" : "l’écart sans fin de x + √x t’a surpris");
+      const retenir = ["De près, une courbe lisse est une droite. Sa pente est le nombre dérivé.", "Le signe de <i>f</i>′ donne les variations, sur un intervalle.", "Un extremum : <i>f</i>′ s’annule <b>et</b> change de signe.", "Un point d’inflexion : <i>f</i>″ change de signe.", "Une asymptote oblique : lim <i>f</i>(<i>x</i>)/<i>x</i>, puis lim (<i>f</i>(<i>x</i>) − <i>ax</i>)."];
+      const exos = ["Nombre dérivé, tangente, non-dérivabilité.", "Produit et quotient.", "Composées.", "Signe de <i>f</i>′ et tableau de variations.", "Signe et inéquation sur une courbe.", "Concavité et point d’inflexion.", "Branches infinies et optimisation."];
+      return ty(`<p class="res">${ctx.bilan().phrase}</p><a class="lien-exos" href="/pilote/derivation/exercices">Faire les exercices →</a>`
+        + `<details class="detail"><summary>Voir le détail</summary><div class="pari-k">À retenir</div><ul class="retenir">${retenir.map((x) => `<li>${x}</li>`).join("")}</ul>`
+        + `<div class="pari-k">Les trois copies</div><ul class="prof">${rows}</ul>${paris.length ? `<p class="small">Tes paris : ${paris.join(" ; ")}.</p>` : ""}`
+        + `<div class="next"><div class="pari-k">Dans les exercices</div><ol>${exos.map((x) => `<li>${x}</li>`).join("")}</ol></div>`
+        + `<p class="small">La prochaine leçon : la fonction réciproque, puis Rolle et les accroissements finis (SM).</p></details>`);
     }
 
     /* ---------- contrôles par étape ---------- */
-    S.hOk = false; S.hMontre = false; S.hLance = false; S.hEssais = 0; S.hDispo = false;
-    const resetS = () => { S.hOk = false; S.hMontre = false; S.hLance = false; S.hEssais = 0; S.hDispo = false; };
-    let minuteur = null;
-    let boucle = 0;
+    const FORMES = [["Elle monte jusqu’au bout", (u) => 0.88 * u], ["Elle monte, puis reste plate", (u) => 0.8 * Math.min(1, u / 0.3)], ["Elle monte, puis redescend", (u) => 0.9 * Math.sin(Math.PI * Math.min(1, u * 0.95))]];
+    const suivant = () => { const n = $("#next"); if (n && !n.disabled) n.focus({ preventScroll: true }); };
     const CTL = {
-      h: {
-        html: () => `<div class="ctl"><label class="sl"><span>Durée <i>h</i> = <output id="oh"></output> s</span><input id="rh" type="range" min="0" max="${T.CRANS_H.length - 1}" step="1" value="0"></label></div><p class="ctl-note" id="hfb"></p><button type="button" class="ctl-btn alt${S.hDispo && !S.hOk && !S.hMontre ? "" : " lg-cache"}" id="montre"${S.hMontre || S.hOk ? " disabled hidden" : ""}>Montre-moi</button>`,
-        init() {
-          const sc = scenes.der, rh = $("#rh"), bt = $("#montre");
-          const idx = () => T.CRANS_H.reduce((m, v, i) => (Math.abs(v - sc.p.h) < Math.abs(T.CRANS_H[m] - sc.p.h) ? i : m), 0);
-          const dispo = () => { if (S.hOk || S.hMontre || S.hLance) return; S.hDispo = true; const b = $("#montre"); if (b) b.classList.remove("lg-cache"); };
-          const pose = (i) => { sc.p.h = T.CRANS_H[i]; sc.p.cur = 1; sc.p.sec = 1; sc.render(); };
-          const sync = () => {
-            if (!$("#oh")) return;
-            const i = idx(), h = T.CRANS_H[i];
-            rh.value = i;
-            $("#oh").textContent = h >= 1 ? ent(h) : fr(h, String(h).split(".")[1].length);
-            if (h <= T.H_FIN + 1e-9 && !S.hOk && !S.hMontre && !S.hLance) { S.hOk = true; bt.disabled = true; bt.hidden = true; ctx.majNav(); }
-            $("#hfb").innerHTML = ty(h <= T.H_FIN + 1e-9
-              ? `À <i>h</i> = ${fr(T.H_FIN, 3)} s, la sécante se confond presque avec la tangente et la pente vaut ${fr(T.TAUX_BILLE(T.H_FIN), 3)} m/s.`
-              : "Fais glisser la durée h vers la droite. Que devient la pente de la sécante ?");
+      // une grandeur avance tant que le bouton est tenu. Le bouton ne change jamais de place, et rien ne paraît sous le doigt
+      tiens: {
+        html: (st) => `<div class="ctl-btns tenir"><button type="button" class="ctl-btn" id="tenir"><span>${st.geste.label}</span></button><button type="button" class="ctl-btn alt" id="refais" hidden disabled>Recommencer</button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
+        init(st) {
+          const sc = scenes[st.scene], G = st.geste, k = G.par, b = $("#tenir"), rf = $("#refais"), fb = $("#tfb"), fin = st.fin || {};
+          const val = () => S.t[st.cle] ?? G.de, fini = () => val() >= G.vers - 1e-6;
+          // ce que l'élève a atteint : dans l'état de l'étape, pour le retour en arrière et le rechargement
+          const garder = () => { const e = { [k]: val() }; Object.keys(fin).forEach((q) => { e[q] = fini() ? fin[q] : 0; }); Object.assign(st.base, e); Object.assign(st.pre, e); return e; };
+          Object.assign(sc.p, garder()); sc.render();
+          let der = null;
+          const sync = (tenu) => {
+            b.disabled = fini() && !tenu; b.firstElementChild.textContent = fini() ? (tenu ? "Relâche" : "C’est fait") : G.label;
+            rf.hidden = rf.disabled = !fini() || !!tenu;
+            const h = ctx.html(insec(st.note(val(), fini()))); if (h !== der) { fb.innerHTML = h; der = h; }
+            ctx.majNav();
           };
-          rh.addEventListener("input", () => { ctx.stop(); pose(+rh.value); sync(); });
-          rh.addEventListener("change", () => { if (S.hOk || S.hMontre || S.hLance) return; S.hEssais++; if (S.hEssais >= 2) dispo(); });
-          bt.addEventListener("click", () => {
-            if (S.hOk || S.hMontre || S.hLance) return;
-            S.hLance = true; bt.disabled = true; bt.hidden = true; ctx.stop();
-            const mon = ++boucle;
-            (async () => {
-              for (let i = idx(); i < T.CRANS_H.length; i++) {
-                if (mon !== boucle || !$("#rh")) return;
-                pose(i); sync(); await ctx.wait(550);
-              }
-              sync();
-              if (mon === boucle && $("#rh")) { S.hMontre = true; ctx.majNav(); }
-            })();
+          geste = tenir(b, {
+            RM, bref: 1500,
+            debut() { prendre(sc, [k]); sc.render(); },
+            image(dt) { S.t[st.cle] = Math.min(G.vers, val() + (G.vit * dt) / 1000); Object.assign(sc.p, garder()); sc.render(); return !fini(); },
+            fin() { sync(true); ctx.memoriser(); },
+            lache() { sync(); if (b.disabled) { ctx.voir(fb); suivant(); } },
           });
-          pose(idx()); sync();
-          hooks.frame = sync;
-          clearTimeout(minuteur);
-          minuteur = setTimeout(() => { const st = ctx.etape(); if (st && st.cle === "bille-curseur") dispo(); }, 20000);
+          rf.addEventListener("click", () => { prendre(sc, []); S.t[st.cle] = G.de; Object.assign(sc.p, garder()); sc.render(); sync(); b.focus(); ctx.memoriser(); });
+          sync();
+        },
+      },
+      // tracer sa courbe au doigt ; des formes toutes prêtes pour qui ne trace pas
+      trace: {
+        html: () => `<p class="ctl-note" id="trfb" aria-live="polite">Ou choisis une forme :</p><div class="ctl-btns formes">${FORMES.map(([n], i) => `<button type="button" class="ctl-btn alt" data-f="${i}">${n}</button>`).join("")}<button type="button" class="ctl-btn alt efface" id="efface" hidden disabled>Effacer</button></div>`,
+        init(st) {
+          const sc = scenes.vit, z = sc.zone, fb = $("#trfb"), ef = $("#efface");
+          z.style.pointerEvents = "all";
+          const Tr = traceur({
+            zone: z, depart: 0, vers: (e) => versTrace(ctx.svgPt(e)),
+            surTrace(v, c) { ctx.stop(); Object.assign(sc.p, st.pre); sc.vals = v; ef.hidden = ef.disabled = c < 0.05; if (c < 0.97) S.trace = null; sc.render(); },
+            surFin(v, c) {
+              const der = v.reduce((a, x, i) => (x != null ? i : a), 0), deb = v.findIndex((x, i) => i > 0 && x != null);
+              if (deb > v.length * 0.12) { fb.textContent = "Pars du cercle rouge, en bas à gauche. Ou choisis une forme :"; ctx.majNav(); return; }
+              if (c > 0.55 && der >= v.length * 0.8) {
+                for (let i = 1; i < deb; i++) v[i] = (v[deb] * i) / deb;
+                for (let i = 0, d = 0; i < v.length; i++) { if (v[i] == null) v[i] = d; d = v[i]; }
+                poserTrace([...v]); sc.vals = v; sc.render(); fb.textContent = "C’est ta courbe. Tu peux la retracer, ou passer à la suite."; ctx.memoriser();
+              } else fb.textContent = "Va jusqu’au bout, à droite. Ou choisis une forme :";
+              ctx.majNav();
+            },
+          });
+          if (S.trace) { S.trace.forEach((x, i) => { Tr.vals[i] = x; }); ef.hidden = ef.disabled = false; fb.textContent = "C’est ta courbe. Tu peux la retracer, ou passer à la suite."; }
+          sc.vals = Tr.vals; sc.render();
+          ef.addEventListener("click", () => { Tr.effacer(); poserTrace(null); sc.vals = Tr.vals; sc.render(); fb.textContent = "Ou choisis une forme :"; ctx.memoriser(); ctx.majNav(); root.querySelector("[data-f]").focus(); });
+          root.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => Tr.poser(FORMES[+b.dataset.f][1])));
+          geste = { stop() { Tr.demonter(); z.style.pointerEvents = ""; scenes.vit.vals = S.trace; } };
+        },
+      },
+      // la tangente sur le haut de la courbe de vitesse : au curseur, ou directement sur la figure
+      berlin: {
+        html: () => `<div class="ctl"><label class="sl"><span>L’instant <i>t</i> = <output id="ob"></output> s</span><input id="rb" type="range" min="${PRES.t0}" max="${PRES.t1}" step="0.1"></label></div><div class="ctl-btns"><button type="button" class="ctl-btn alt" id="montre">Montre-moi</button></div><p class="ctl-note" id="bfb" aria-live="polite"></p>`,
+        init(st) {
+          const sc = scenes.vit, z = sc.zone, r = $("#rb"), bt = $("#montre"), fb = $("#bfb"), BUT = 6.7; let arret = false, bas = false, der = null;
+          const dire = () => {
+            const t = S.tb ?? 5, m = T.acc(t), h = S.tbOk && Math.abs(t - BUT) < 0.05 ? `Horizontale, à <b>${fr(BUT, 1)} s</b>. Avant, sa vitesse monte ; après, elle descend. C’est là qu’il va le plus vite.` : m > 0.004 ? "La tangente monte : sa vitesse augmente encore." : m < -0.004 ? "La tangente descend : sa vitesse diminue déjà." : "";
+            if (h !== der) { fb.innerHTML = ctx.html(insec(h)); der = h; }
+          };
+          const poser = (t, dit) => { S.tb = Math.round(ctx.clamp(t, PRES.t0, PRES.t1) * 10) / 10; prendre(sc, []); sc.p.tt = st.base.tt = st.pre.tt = S.tb; sc.render(); r.value = S.tb; $("#ob").textContent = fr(S.tb, 1); if (dit) dire(); };
+          // tout près du sommet, le doigt n'a pas à viser au dixième
+          const lacher = () => { if (Math.abs((S.tb ?? 5) - BUT) <= 0.25) { S.tbOk = true; poser(BUT); } dire(); bt.hidden = bt.disabled = S.tbOk; ctx.memoriser(); ctx.majNav(); };
+          st.base.tt = st.pre.tt = S.tb ?? 5; r.value = S.tb ?? 5; $("#ob").textContent = fr(S.tb ?? 5, 1); bt.hidden = bt.disabled = S.tbOk; dire();
+          if (S.tb != null) { sc.p.tt = S.tb; sc.render(); }
+          r.addEventListener("input", () => poser(+r.value, true)); r.addEventListener("change", lacher);
+          bt.addEventListener("click", async () => {
+            bt.disabled = true; r.disabled = true;
+            for (let t = S.tb ?? 5; !arret && Math.abs(t - BUT) > 0.05; t += t < BUT ? 0.1 : -0.1) { poser(t); await ctx.wait(70); }
+            if (arret) return; r.disabled = false; poser(BUT); lacher(); suivant();
+          });
+          z.style.pointerEvents = "all";
+          const vers = (e) => PRES.t0 + versTrace(ctx.svgPt(e)).u * (PRES.t1 - PRES.t0);
+          const bd = (e) => { if (e.button || r.disabled) return; e.preventDefault(); bas = true; try { z.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ } poser(vers(e)); };
+          const mv = (e) => { if (bas) { e.preventDefault(); poser(vers(e)); } }, up = () => { if (bas) { bas = false; lacher(); } };
+          const EV = [["pointerdown", bd], ["pointermove", mv], ["pointerup", up], ["pointercancel", up]];
+          EV.forEach(([n, f]) => z.addEventListener(n, f));
+          geste = { stop() { arret = true; EV.forEach(([n, f]) => z.removeEventListener(n, f)); z.style.pointerEvents = ""; } };
         },
       },
     };
 
+    const nombre = (v, a, b) => (Number.isFinite(v) && v >= a && v <= b ? v : null);
+    const vider = () => { S.t = {}; poserTrace(null); S.tb = null; S.tbOk = false; };
     return {
       BEATS, STEPS, CTL, mots, profileHTML, autrement: AUTREMENT,
-      reset() { resetS(); },
-      plain: (s) => s.replace(/\+∞/g, " plus l’infini").replace(/−∞/g, " moins l’infini").replace(/≤/g, " inférieur ou égal à ").replace(/≥/g, " supérieur ou égal à ").replace(/≠/g, " différent de "),
-      demonter() { boucle++; clearTimeout(minuteur); },
+      // ce que l'élève a fait de ses mains : gardé avec ses réponses, sur son appareil
+      etat: () => ({ t: S.t, trace: S.trace && S.trace.map((x) => Math.round(x * 1000) / 1000), tb: S.tb, tbOk: S.tbOk }),
+      retablir(o) {
+        S.t = {}; STEPS.forEach((st) => { if (st.ctl !== "tiens") return; const v = nombre((o.t || {})[st.cle], st.geste.de, st.geste.vers); if (v != null) S.t[st.cle] = v; });
+        poserTrace(Array.isArray(o.trace) && o.trace.length > 9 && o.trace.every((x) => Number.isFinite(x)) ? o.trace.map((x) => ctx.clamp(x, 0, 1)) : null);
+        S.tb = nombre(o.tb, PRES.t0, PRES.t1); S.tbOk = !!o.tbOk;
+      },
+      reset: vider,
+      plain: (s) => s.replace(/\+∞/g, " plus l’infini").replace(/−∞/g, " moins l’infini").replace(/≤/g, " inférieur ou égal à ").replace(/≥/g, " supérieur ou égal à ").replace(/≠/g, " différent de ").replace(/Δ/g, "delta ").replace(/ m\/s/g, " mètres par seconde"),
+      quitter() { if (geste) { geste.stop(); geste = null; } },
+      demonter() { if (geste) { geste.stop(); geste = null; } },
     };
   });
 }
