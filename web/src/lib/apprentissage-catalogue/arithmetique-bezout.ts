@@ -58,7 +58,7 @@ export const ARITHMETIQUE_BEZOUT: CatalogueLecon = {
     raison: { capacites: GAU, juste: 0, options: [{ t: "a divise bc, par hypothèse", e: "aucune" }, { t: "a divise b, d’après Bézout", e: "aucune" }, { t: "a divise v, par construction", e: "aucune" }] },
     "copie-fausse": { capacites: GAU, juste: 1, options: [{ t: "La ligne 2", e: "ari.gauss-sans-hypothese" }, { t: "La ligne 3", e: "aucune" }, { t: "La ligne 4", e: "aucune" }] },
     "preuve-19": { capacites: PRV, juste: 0, options: [{ t: "19 et 10 sont premiers entre eux", e: "aucune" }, { t: "19 est un nombre plus grand que", e: "ari.gauss-sans-hypothese" }, { t: "10 et q + 2r sont premiers entre", e: "ari.gauss-sans-hypothese" }] },
-    "preuve-retour": { capacites: PRV, juste: 0, options: [{ t: "19 divise q + 2r", e: "aucune" }, { t: "19 divise 10q + r", e: "ari.conclusion-supposee" }, { t: "19 divise q − 2r", e: "inattention" }] },
+    "preuve-retour": { capacites: PRV, juste: 0, options: [{ t: "Que 19 divise q + 2r", e: "aucune" }, { t: "Que 19 divise 10q + r", e: "ari.conclusion-supposee" }, { t: "Que 19 divise q − 2r", e: "inattention" }] },
     existence: { capacites: EQU, juste: 0, options: [{ t: "Aucun", e: "aucune" }, { t: "Un seul", e: "ari.nombre-de-solutions" }, { t: "Une infinité", e: "ari.nombre-de-solutions" }] },
     particuliere: { capacites: EQU, juste: 0, options: [{ t: "(−2, 6)", e: "aucune" }, { t: "(−1, 3)", e: "ari.solution-generale-fausse" }, { t: "(−12, 36)", e: "ari.solution-generale-fausse" }] },
     soustraire: { capacites: EQU, juste: 0, options: [{ t: "Je les soustrais", e: "aucune" }, { t: "Je les additionne", e: "aucune" }, { t: "Je les multiplie", e: "aucune" }] },

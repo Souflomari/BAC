@@ -223,9 +223,9 @@ const STEPS = [
     ["*a* divise *bc*, par hypothèse", true, "Oui : *bcv* est un multiple de *bc*. C’est ici que sert la première hypothèse."],
     ["*a* divise *b*, d’après Bézout", false, "Au contraire : *a* et *b* n’ont que 1 en commun.", "Relis la première ligne de la copie."],
     ["*a* divise *v*, par construction", false, "On ne sait rien de *v*, sauf que c’est un entier.", "Relis la première ligne de la copie."]]) } },
-{ cle: "copie-fausse", beat: 6, scene: "copie", d: 1, sujet: "trouver la ligne fausse", set: { ...L0, L: ["1.  6 divise 36, et 36 = 4 × 9.", "2.  Or 6 ne divise pas 4.", "3.  Donc 6 divise 9, d’après Gauss.", "4.  Donc 9 est un multiple de 6."], n: 4, ti: "Une copie à corriger", su: "" },
+{ cle: "copie-fausse", beat: 6, scene: "copie", d: 1, sujet: "trouver la ligne fausse", set: { ...L0, L: ["1.  6 divise 36, et 36 = 4 × 9.", "2.  Or 6 ne divise pas 4.", "3.  Donc 6 divise 9, d’après Gauss.", "4.  Donc 9 est un multiple de 6."], n: 4, barre: 2, ti: "Une copie à corriger", su: "" },
   text: ["Cette copie conclut que 9 est un multiple de 6.", { t: "Quelle est la première ligne fausse ?", fort: true }],
-  pari: { fixe: true, reveal: [{ p: { barre: 2, ba: 1 }, d: 700 }], apres: { html: "Gauss demande <b>6 ∧ 4 = 1</b>. « 6 ne divise pas 4 » ne suffit pas : ici, 6 ∧ 4 = 2." }, ...VF([
+  pari: { fixe: true, reveal: [{ p: { ba: 1 }, d: 700 }], apres: { html: "Gauss demande <b>6 ∧ 4 = 1</b>. « 6 ne divise pas 4 » ne suffit pas : ici, 6 ∧ 4 = 2." }, ...VF([
     ["La ligne 2", false, "4 = 6 × 0 + 4 : 6 ne divise pas 4. Cette ligne est vraie.", "Vérifie chaque ligne avec les nombres."],
     ["La ligne 3", true, "Oui : 9 = 6 × 1 + 3. L’hypothèse de Gauss manque."],
     ["La ligne 4", false, "Elle est fausse, mais elle répète la ligne d’avant.", "Vérifie chaque ligne avec les nombres."]]) } },
@@ -240,9 +240,9 @@ const STEPS = [
 { cle: "preuve-retour", beat: 6, scene: "copie", d: 1, sujet: "prouver l’astuce : l’autre sens", set: { ...L0, L: ["Réciproquement,", "!on suppose : 19 divise *q* + 2*r*.", "!Or *m* = 10(*q* + 2*r*) − 19*r*.", "!Donc 19 divise *m*."], n: 1, ti: "L’autre sens", su: "On veut : 19 divise *m*" },
   text: ["L’astuce dit « si et seulement si ». Il manque un sens.", { t: "Que supposes-tu pour commencer ?", fort: true }],
   pari: { reveal: [{ p: { n: 4 }, d: 2000 }], apres: { html: "Les deux sens sont prouvés : <b>19 divise *m* si et seulement si 19 divise *q* + 2*r*</b>. À chaque tour, la réponse ne change pas. Et tant que le nombre dépasse 19, il diminue." }, ...VF([
-    ["19 divise *q* + 2*r*", true, "Oui : on part de la conclusion du premier sens."],
-    ["19 divise 10*q* + *r*", false, "10*q* + *r*, c’est *m* : tu supposes ce que tu veux prouver.", "Que faut-il prouver dans ce sens ?"],
-    ["19 divise *q* − 2*r*", false, "Ce nombre n’est pas celui de l’astuce.", "Relis la conclusion du premier sens."]]) } },
+    ["Que 19 divise *q* + 2*r*", true, "Oui : on part de la conclusion du premier sens."],
+    ["Que 19 divise 10*q* + *r*", false, "10*q* + *r*, c’est *m* : tu supposes ce que tu veux prouver.", "Que faut-il prouver dans ce sens ?"],
+    ["Que 19 divise *q* − 2*r*", false, "Ce nombre n’est pas celui de l’astuce.", "Relis la conclusion du premier sens."]]) } },
 
 /* ===== 7. l'équation ===== */
 { cle: "existence", beat: 7, scene: "droite", d: 1, sujet: "l’équation a-t-elle des solutions ?", set: { ...D0, lo: -12, hi: 30, pas: 2, T: [-10, 0, 10, 20, 30], pts: [[8, "8"]], C: suite(-12, 30, 6), ti: "84*x* + 30*y* = 8", su: "Des sauts de 84 et de 30, dans les deux sens" },

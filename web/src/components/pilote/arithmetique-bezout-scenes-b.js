@@ -33,8 +33,8 @@ export function scenesB(ctx, O) {
         t.setAttribute("y", f1(y0 + i * pas)); t.setAttribute("class", `${fort ? "s-a" : "s-ink"} ab-f`); setFx(t, fort ? s.slice(1) : s);
         show(t, o); t.setAttribute("transform", `translate(${f1((1 - o) * -14)} 0)`);
       });
-      const on = p.barre >= 0 && p.ba > 0.02; show(this.B, on ? 1 : 0);
-      if (on) { const b = this.L[p.barre].getBBox(), y = y0 + p.barre * pas - 11; this.B.setAttribute("x1", f1(b.x)); this.B.setAttribute("x2", f1(b.x + b.width * u01(p.ba))); this.B.setAttribute("y1", y); this.B.setAttribute("y2", y); }
+      const r = Math.round(p.barre), on = r >= 0 && p.ba > 0.02; show(this.B, on ? 1 : 0);
+      if (on) { const b = this.L[r].getBBox(), y = y0 + r * pas - 11; this.B.setAttribute("x1", f1(b.x)); this.B.setAttribute("x2", f1(b.x + b.width * u01(p.ba))); this.B.setAttribute("y1", y); this.B.setAttribute("y2", y); }
     },
   });
   scene("lignes", feuille(false));
