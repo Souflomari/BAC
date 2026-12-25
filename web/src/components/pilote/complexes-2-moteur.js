@@ -331,7 +331,7 @@ const STEPS=[
       `${M(`(\\overrightarrow{OP},\\overrightarrow{OH})\\equiv${T.angStr(T.argK(B19.hp),'tex')}\\ [2\\pi]`,`(OP, OH) ≡ ${AH(T.argK(B19.hp))} [2π]`)} : arg(<i>h</i>/<i>p</i>) ≡ ${AH(T.argK(B19.hp))}.`,
       `<b>Donc le triangle OHP est rectangle et isocèle en O.</b>`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`}}},
 {cle:'bac-redige',beat:8,scene:'plan',d:1,set:PL({cadre:'bac21',pts:'bac21',pv:1,tri:'bac21',trv:0,eg:0,sub:'Sujet SExp 2021'}),sujet:'rédiger une rotation de centre A, puis un losange',
-  text:['Un autre sujet, sans aide : Sciences expérimentales 2021, session normale, exercice 3.',`On a trouvé à la question 2 : ${M('a=\\dfrac{\\sqrt{3}}{2}+\\dfrac{1}{2}i','<i>a</i> = √3/2 + ½<i>i</i>')}.`,'À toi d’écrire la question 4 en entier.'],
+  text:['Un autre sujet, sans aide : Sciences expérimentales 2021, session normale, exercice 3.',`On a trouvé à la question 2 : ${M('a=\\dfrac{\\sqrt{3}}{2}+\\dfrac{1}{2}i','<i>a</i> = √3/2 + ½<i>i</i>')}.`,'À toi d’écrire la question 4 en entier ; B n’y sert pas.'],
   html:()=>enonce21(),
   redige:{sur:1.25,p:{pv:2,trv:1,eg:1},consigne:'Prends une feuille et rédige les trois questions. Ensuite, on compare.',
     indices:[`Le centre est A, pas O : la rotation multiplie ${Z} − <i>a</i>, l’affixe de ${vec('AM')}. Que vaut ${EI('π/2')} ?`,`Pour le losange, compare les affixes de ${vec('AD')} et de ${vec('OI')}, puis les longueurs de deux côtés qui se suivent.`],
@@ -340,7 +340,7 @@ const STEPS=[
       {t:`J’ai remplacé ${Z} par ${M('\\overline{a}','ā')} : ${M('{\\overline{a}-a=-i}','ā − <i>a</i> = −<i>i</i>')} donc ${M('{d=i\\times(-i)+a}','<i>d</i> = <i>i</i> × (−<i>i</i>) + <i>a</i>')} ${M('{=a+1.}','= <i>a</i> + 1.')}`,p:0.25},
       {t:`${vec('AD')} a pour affixe ${M('d-a=1','<i>d</i> − <i>a</i> = 1')}, comme ${vec('OI')} : j’ai conclu que ADIO est un parallélogramme.`,p:0.25},
       {t:`J’ai comparé deux côtés qui se suivent : ${M('OA=|a|=1','OA = |<i>a</i>| = 1')} et ${M('{OI=1}','OI = 1')}, donc ADIO est un losange.`,p:0.25}],
-    note:'Montrer que les quatre côtés mesurent 1 est juste aussi. Le sujet compte 0,5 point pour a), 0,25 pour b) et 0,5 pour c) ; le partage ligne par ligne est le nôtre.'}},
+    note:'Comparer deux autres côtés qui se suivent, comme AD et DI, ou montrer que les quatre mesurent 1 est juste aussi. Le sujet compte 0,5 point pour a), 0,25 pour b) et 0,5 pour c) ; le partage ligne par ligne est le nôtre.'}},
 
 /* ===== 9. bilan ===== */
 {cle:'q1',beat:9,scene:'quiz',set:{qi:0,rv:0},sujet:'le sommet d’un triangle rectangle',
@@ -383,7 +383,7 @@ function enonce18(){
 function enonce21(){
   const rep=M('(O,\\vec{u},\\vec{v})','(O, u⃗, v⃗)');
   return `<div class="lg-copie lg-enonce">${[
-    `Dans le plan complexe rapporté à un repère orthonormé direct ${rep}, on considère les points A, B et C d’affixes respectives <i>a</i>, <i>b</i> et ${M('\\overline{a}','ā')}.`,
+    `Dans le plan complexe rapporté à un repère orthonormé direct ${rep}, on considère les points A, B et C d’affixes respectives <i>a</i>, <i>b</i> et ${M('\\overline{a}','ā')}. […]`,
     `<b>4.</b> Soient ${Z} l’affixe d’un point M du plan et ${ZP} l’affixe du point M′ image de M par la rotation R de centre A et d’angle ${M('\\dfrac{\\pi}{2}','π/2')}`,
     `<b>a)</b> (0,5) Ecrire ${ZP} en fonction de ${Z} et <i>a</i>.`,
     `<b>b)</b> (0,25) Soit <i>d</i> l’affixe du point D image de C par la rotation R, montrer que <i>d</i> = <i>a</i> + 1`,

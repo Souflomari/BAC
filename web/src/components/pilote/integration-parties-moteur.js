@@ -556,7 +556,7 @@ export function monterPilote(root) {
         ]),
         redige: {
           sur: 1, consigne: "Prends une feuille. Écris tes choix, la formule, puis le calcul jusqu’à l’égalité demandée. Ensuite, on compare.",
-          indices: [`Il n’y a qu’un facteur visible. Écris 1 × (1 − ln ${x_})² : lequel des deux facteurs vas-tu dériver${NNB}?`, `La dérivée de (1 − ln ${x_})² contient 1/${x_}, qui se simplifie avec ${v_}(${x_}) = ${x_}. L’intégrale qui reste est celle de la question 6-a.`],
+          indices: [`Il n’y a qu’un facteur visible. Écris 1 × (1 − ln ${x_})² : lequel des deux facteurs vas-tu dériver${NNB}?`, `La dérivée de (1 − ln ${x_})² contient 1/${x_}, qui se simplifie avec ${v_}(${x_}) = ${x_}. La question 6-a te donne la primitive qu’il faut pour l’intégrale qui reste.`],
           lignes: [
             { t: `J’ai écrit mes choix : ${M("u(x)=(1-\\ln x)^2", "u(x) = (1 − ln x)²")}, ${M("v'(x)=1", "v′(x) = 1")}, donc ${M("u'(x)=-\\dfrac{2(1-\\ln x)}{x}", "u′(x) = −2(1 − ln x)/x")} et ${M("v(x)=x", "v(x) = x")}.`, p: 0.25 },
             { t: `J’ai écrit la formule, simplifiée : ${M("\\Big[x(1-\\ln x)^2\\Big]_{\\alpha}^{1}", "[x(1 − ln x)²] de α à 1")} ${M("+\\,2\\displaystyle\\int_{\\alpha}^{1}(1-\\ln x)\\,dx", "+ 2 ∫_α^1 (1 − ln x) dx")}.`, p: 0.25 },
@@ -564,7 +564,7 @@ export function monterPilote(root) {
             { t: `J’ai utilisé 6-a : ${M("2\\Big[2x-x\\ln x\\Big]_{\\alpha}^{1}", "2[2x − x ln x] de α à 1")} ${M("=4-4\\alpha+2\\alpha\\ln\\alpha", "= 4 − 4α + 2α ln α")}.`, p: 0.25 },
             { t: `J’ai développé et regroupé : ${M("5-5\\alpha+4\\alpha\\ln\\alpha-\\alpha(\\ln\\alpha)^2", "5 − 5α + 4α ln α − α(ln α)²")}, c’est l’expression demandée.`, p: 0.125 },
           ],
-          note: `Un autre choix juste vaut autant : ${u_}(${x_}) = 1 − ln ${x_} et ${v_}′(${x_}) = 1 − ln ${x_}, avec ${v_}(${x_}) = 2${x_} − ${x_} ln ${x_}. Le sujet compte 1 point ; le partage ligne par ligne est le nôtre.`,
+          note: `Un autre choix juste vaut autant : ${u_}(${x_}) = 1 − ln ${x_} et ${v_}′(${x_}) = 1 − ln ${x_}, avec ${v_}(${x_}) = 2${x_} − ${x_} ln ${x_}. Le crochet vaut alors 2 − α(1 − ln α)(2 − ln α), et il reste à ajouter ${M("\\displaystyle\\int_{\\alpha}^{1}(2-\\ln x)\\,dx", "∫_α^1 (2 − ln x) dx")} = 3 − 3α + α ln α. Le sujet compte 1 point ; le partage ligne par ligne est le nôtre.`,
         },
       },
 

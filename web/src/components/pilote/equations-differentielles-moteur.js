@@ -547,7 +547,7 @@ export function monterPilote(root) {
         ]),
         redige: {
           sur: 0.75, p: { asy: 1 }, consigne: "Prends une feuille et rédige la vérification. Ensuite, on compare.",
-          indices: ["Vérifier, ce n’est pas résoudre : calcule la dérivée de <i>v</i><sub>G</sub>, puis remplace dans le membre de gauche.", `Dans la dérivée, un facteur 1/τ sort de l’exponentielle. Remplace-le par <i>A</i>.`],
+          indices: ["Vérifier, ce n’est pas résoudre : calcule la dérivée de <i>v</i><sub>G</sub>, puis remplace dans le membre de gauche.", `La dérivée de e<sup>−<i>t</i>/τ</sup> contient un facteur ${M("{-\\frac{1}{\\tau}}", "−1/τ")} : attention aux deux signes −. Remplace ensuite 1/τ par <i>A</i>.`],
           lignes: [
             { t: `J’ai dérivé : ${M("\\dfrac{dv_G}{dt}=\\dfrac{B}{A}\\times\\dfrac{1}{\\tau}\\,e^{-\\frac{t}{\\tau}}", "dv_G/dt = (B/A) × (1/τ) e^{−t/τ}")}.`, p: 0.25 },
             { t: `J’ai remplacé 1/τ par <i>A</i> : ${M("{\\dfrac{dv_G}{dt}=B\\,e^{-\\frac{t}{\\tau}}.}", "dv_G/dt = B e^{−t/τ}.")}`, p: 0.125 },

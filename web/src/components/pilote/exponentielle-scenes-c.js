@@ -43,7 +43,7 @@ scene("bac", {
   },
   // le sujet 2020 : la droite (Δ) d'abord, la courbe (C) et le point commun quand on compare
   build20(g) {
-    const X = (x) => 300 + 100 * x, Y = (y) => 390 - 70 * y, G = this.g20 = E("g", {}, g);
+    const X = (x) => 350 + 75 * x, Y = (y) => 390 - 75 * y, G = this.g20 = E("g", {}, g);
     E("line", { x1: X(-2), x2: X(5.8), y1: Y(0), y2: Y(0), class: "k-dim", "stroke-width": 1.5 }, G);
     E("line", { x1: X(0), x2: X(0), y1: Y(-3.4), y2: Y(3.9), class: "k-dim", "stroke-width": 1.5 }, G);
     for (let v = -2; v <= 5; v++) { if (!v) continue; E("line", { x1: X(v), x2: X(v), y1: Y(0), y2: Y(0) + 6, class: "k-dim" }, G); fx(G, X(v), Y(0) + 28, String(v).replace("-", "−"), "t-tick s-dim", "middle"); }

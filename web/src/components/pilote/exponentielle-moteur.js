@@ -388,7 +388,7 @@ const STEPS=[
     `2. a) […] la droite (Δ) d’équation ${M('{y=-x+\\dfrac{5}{2}}','y = −x + 5/2')} […]`,
     `b) (0,75) Résoudre l’équation ${M('{e^{x-2}-4=0}','e^(x−2) − 4 = 0')} puis montrer que la courbe (<i>C</i>) est au dessus de (Δ) sur l’intervalle ${M('\\left]-\\infty,2+\\ln 4\\right]',']−∞, 2 + ln 4]')} et en dessous de (Δ) sur l’intervalle ${M('\\left[2+\\ln 4,+\\infty\\right[','[2 + ln 4, +∞[')}`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`,
   redige:{sur:0.75,p:{cb:1},consigne:'Prends une feuille. Écris la résolution, puis l’étude du signe. Ensuite, on compare.',
-    indices:['Une courbe est au-dessus d’une droite là où <i>f</i>(<i>x</i>) − <i>y</i> est positif. Écris cette différence.',`Dans le produit, un facteur ne change jamais de signe : ${M('e^{x-2}','e^(x−2)')}. Le signe de l’autre se lit autour de la solution de l’équation.`],
+    indices:['Une courbe est au-dessus d’une droite là où <i>f</i>(<i>x</i>) − <i>y</i> est positif. Écris cette différence.','Dans le produit, un des deux facteurs garde toujours le même signe : lequel ? Le signe de l’autre se lit autour de la solution de l’équation.'],
     lignes:[
       {t:`J’ai résolu : ${M('e^{x-2}=4','e^(x−2) = 4')} équivaut à ${M('x-2=\\ln 4','x − 2 = ln 4')}, donc ${M('{x=2+\\ln 4.}','x = 2 + ln 4.')}`,p:0.25},
       {t:`J’ai écrit la différence : ${M('{f(x)-\\left(-x+\\dfrac{5}{2}\\right)}','f(x) − (−x + 5/2)')} ${M('{=-\\dfrac{1}{2}e^{x-2}\\left(e^{x-2}-4\\right).}','= −½ e^(x−2) (e^(x−2) − 4).')}`,p:0.125},

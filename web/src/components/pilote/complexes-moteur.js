@@ -434,7 +434,7 @@ const STEPS=[
       {t:`J’ai dit que Δ est négatif, avec ${M('\\sqrt{-\\Delta}=2\\left(\\sqrt{6}-\\sqrt{2}\\right)','√(−Δ) = 2(√6 − √2)')}.`,p:0.25},
       {t:`J’ai appliqué la formule, <i>z</i> = ${M('{\\dfrac{2\\left(\\sqrt{2}+\\sqrt{6}\\right)\\pm 2i\\left(\\sqrt{6}-\\sqrt{2}\\right)}{2}.}','(2(√2 + √6) ± 2i(√6 − √2)) / 2.')}`,p:0.25},
       {t:`J’ai les deux solutions : ${M('\\left(\\sqrt{6}+\\sqrt{2}\\right)+i\\left(\\sqrt{6}-\\sqrt{2}\\right)','(√6 + √2) + i(√6 − √2)')} et ${M('\\left(\\sqrt{6}+\\sqrt{2}\\right)-i\\left(\\sqrt{6}-\\sqrt{2}\\right)','(√6 + √2) − i(√6 − √2)')}.`,p:0.5}],
-    note:'Partir de l’expression du sujet, ou passer par le discriminant réduit, est juste aussi. Le sujet compte 0,5 point pour a) et 1 point pour b) ; le partage ligne par ligne est le nôtre.'}},
+    note:'Factoriser Δ directement, partir de l’expression du sujet, passer par le discriminant réduit, ou écrire Δ = (2<i>i</i>(√6 − √2))² est juste aussi. Le sujet compte 0,5 point pour a) et 1 point pour b) ; le partage ligne par ligne est le nôtre.'}},
 
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},sujet:'la racine d’un négatif',
