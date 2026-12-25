@@ -199,7 +199,7 @@ export function scenesB(ctx, O) {
     chaud: { t: "Le même mélange, chauffé", s: "K ne varie presque pas ici", l: [["à 20 °C, puis à 60 °C"]] },
     calc_exces: { t: "Deux moles d’alcool", s: "une équation du second degré", l: [["x² / [(1,00 − x)(2,00 − x)] = 4,0"], ["3x² − 12x + 8 = 0"], ["deux racines : 0,85 et 3,15"]] },
     rdt: { t: "Le rendement", s: "", l: [["r = n(ester obtenu) / n(ester maximal)"], ["1,00 mol d’acide"], ["2,00 mol d’alcool"], [`${n2(X_EXCES)} mol d’ester obtenu`], ["si la réaction était totale : ?", "s-c"], [`n maximal = ${n2(1)} mol (l’acide)`, "s-a", 1]] },
-    copie: { t: "La copie d’un élève", s: "0,50 mol d’acide et 0,50 mol d’alcool, à l’équilibre", l: [[`1.  n(acide) = n(alcool) = ${n2(COPIE.reste)} mol`], [`2.  n(ester) = n(eau) = ${n2(COPIE.x)} mol`], [`3.  K = n(ester) / (n(acide) × n(alcool))`], [`4.  K = ${fr(COPIE.faux, 0)}`], [`Correction : K = n(ester) × n(eau) / (n(acide) × n(alcool)) = ${fr(COPIE.juste, 1)}`, "s-a", 1]] },
+    copie: { t: "La copie d’un élève", s: "0,50 mol d’acide et 0,50 mol d’alcool, à l’équilibre", l: [[`1.  n(acide) = n(alcool) = ${n2(COPIE.reste)} mol`], [`2.  n(ester) = n(eau) = ${n2(COPIE.x)} mol`], [`3.  K = n(ester) / (n(acide) × n(alcool))`], [`4.  K = ${fr(COPIE.faux, 0)}`], ["Correction : K = n(ester) × n(eau)", "s-a", 1], [`/ (n(acide) × n(alcool)) = ${fr(COPIE.juste, 1)}`, "s-a", 1]] },
     bac23: { t: "Sujet PC 2023, session normale", s: "partie 3 : acide éthanoïque + méthanol", l: [["n₀(acide) = n₀(méthanol) = 0,9 mol"], ["deux mélanges, à la même température θ"], ["une courbe avec catalyseur, l’autre sans"]] },
     q31: { t: "3-1 : la rédaction", s: "écrire l’équation (0,5 point)", l: [["CH₃–CO–OH + CH₃–OH"], ["⇄ CH₃–CO–O–CH₃ + H₂O"]] },
     b23aj: { t: "3-6 : on ajoute de l’acide", s: "0,1 mol d’acide de plus, au palier (K = 4)", l: [["au palier : ester 0,60 ; eau 0,60"], ["acide 0,30 + 0,1 = 0,40"], ["méthanol 0,30"], [`x nouveau = ${n2(B23.xNeuf)} mol ; limitant : méthanol`, "s-a", 1]] },
@@ -219,7 +219,7 @@ export function scenesB(ctx, O) {
       this.sets = {};
       Object.entries(C).forEach(([id, d]) => {
         const gg = E("g", {}, g);
-        const lignes = d.l.map(([txt, cls, rv, fs], i) => ({ el: lab(gg, 56, 196 + i * 74, txt, `eh-l ${cls || "s-ink"}`, "start", fs || 30), rv: rv || 0 }));
+        const lignes = d.l.map(([txt, cls, rv, fs], i) => ({ el: lab(gg, 56, 196 + i * 74, txt, `eh-l ${cls || "s-ink"}`, "start", fs || 36), rv: rv || 0 }));
         this.sets[id] = { gg, lignes };
       });
     },
@@ -248,7 +248,7 @@ export function scenesB(ctx, O) {
       this.items = I.map((l, i) => {
         const gg = E("g", {}, g), y = 160 + i * 74;
         lab(gg, 60, y, String(i + 1), "eh-t s-a", "start", 36);
-        lab(gg, 120, y, l, "eh-l s-ink", "start", 30);
+        lab(gg, 120, y, l, "eh-l s-ink", "start", 34);
         return gg;
       });
     },
