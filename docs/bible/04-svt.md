@@ -147,7 +147,7 @@ l'auteur [À VÉRIFIER]. État : dossier `content/svt/<slug>` existant, ou « ab
 | T4 | Génétique humaine : arbres généalogiques | ✓ | — | ✓ | SVT 45-50 % ; SM-A 50 % | 2019 N, 2021 N, 2025 R, 2026 N | moyenne à haute | `genetique-humaine` |
 | T5 | Caryotypes, anomalies chromosomiques, diagnostic prénatal | ✓ | — | ✓ | idem | Partie I 2024 N (Klinefelter), SM-A 2026 N | moyenne | **absente** |
 | P1 | Génétique des populations : Hardy-Weinberg | ✓ | — | ✓ | SVT 45-50 % (recouvrement 11 %) ; SM-A 50 % | 2026 N (1/20 000) ; SM-A 2026 N (drépanocytose) | moyenne | `genetique-populations` |
-| P2 | Facteurs de variation et notion d'espèce | ✓ | — | ✓ | idem | SM-A 2026 N (mutation, sélection, paludisme) | moyenne | partielle : `genetique-populations` R5 (sans l'espèce) |
+| P2 | Facteurs de variation et notion d'espèce | ✓ | — | ✓ | idem | SM-A 2026 N (mutation, sélection, paludisme) | moyenne | leçon v3 `evolution-populations` (29 étapes) |
 | P3 | Biométrie | — | — | ✓ | SM-A 50 % | SM-A 2024 R (Partie I), SM-A 2026 N (5 pts) | moyenne | **absente** |
 | I1 | Le soi et le non-soi | ✓ | — | — | immunologie 15-20 ou 25 % (C-S1 p. 22) | domaine immunologie dans 9/10 sujets + 2026 N (Partie I) | moyenne | `soi-non-soi` |
 | I2 | Réponse immunitaire non spécifique (inflammation, phagocytose, complément) | ✓ | — | — | idem | 2026 N (Partie I : complément) | faible | partielle : `moyens-de-defense` R1-R3 (complément à peine) |
@@ -1039,11 +1039,12 @@ identités remarquables, probabilités, suites constantes.
 
 ---
 
-### P2. Les facteurs de variation des populations et la notion d'espèce   (`genetique-populations` R5, partielle ; espèce absente)
+### P2. Les facteurs de variation des populations et la notion d'espèce   (`genetique-populations` R5 ; leçon v3 `evolution-populations`)
 
 **Filières et poids.** `svt-svt 4.2.1`, `4.2.2`, `4.3.1` ; `svt-sma 2.2.4` à `2.2.6`. Fréquence :
 SM-A 2026 N (drépanocytose et paludisme : effet de la mutation et de la sélection naturelle,
-1,5 pt) [OFF-sujet].
+1,5 pt), SM-A 2023 N (léopards), 2023 R (éléphants : sélection, puis dérive et goulot), 2022 R (QCM et vrai / faux),
+SVT 2022 N et R, SVT 2016 N [OFF-sujet, relevé dans `docs/refonte/specs/evolution-populations.md` §6].
 
 **Ce que le bac demande.** Montrer, à partir de données, le mode d'action de chaque facteur de
 variation — **mutation, sélection naturelle, dérive génétique, migration** — sur la structure
@@ -1103,8 +1104,8 @@ sourcé, par exemple une espèce de l'Atlas].
 
 **Liens.** P1 ; G2 ; I (paludisme, immunité) ; maths : hasard et échantillonnage.
 
-**À trancher.** La notion d'espèce (une capacité, `svt-svt 4.3.1`) mérite-t-elle un acte, ou un
-battement à la fin de P2 ?
+**Tranché (25 décembre).** La notion d'espèce (une capacité, `svt-svt 4.3.1`) est une partie de deux étapes
+à la fin de P2, avec un exercice.
 
 ---
 

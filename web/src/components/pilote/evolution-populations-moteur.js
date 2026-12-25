@@ -67,9 +67,9 @@ const STEPS = [
 { cle: "savoir", beat: 1, scene: "generations", set: GE("plat", "Une très grande population", "population d’étude"), sujet: "f(B) à l’équilibre",
   text: ["Avant de répondre, un rappel de la leçon précédente.", `Une très grande population, des unions au hasard. Ni mutation, ni migration, ni sélection. f(B) = ${fr(P0)}.`, { t: "Que vaut f(B) dix générations plus tard ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { a: 1 }, d: 1800 }], ...VF([
-    ["0,7 : rien ne la fait changer", true, "Oui : c’est l’équilibre de Hardy-Weinberg. Les fréquences restent les mêmes, de génération en génération."],
-    ["1 : B, dominant, s’impose", false, "Tu as pris « dominant » pour « gagnant ». Dominant dit seulement ce qu’on voit chez un B//b.", "Un B//b transmet-il B plus souvent que b ?"],
-    ["0,5 : B et b s’égalisent", false, "Tu as cru que les deux allèles s’équilibrent à parts égales. Rien ne pousse f(B) vers 0,5.", "Qu’est-ce qui ferait gagner des copies à b ?"]]),
+    ["la même valeur : aucun facteur n’agit", true, "Oui : c’est l’équilibre de Hardy-Weinberg. Les fréquences restent les mêmes, de génération en génération."],
+    ["une valeur plus haute : B est dominant", false, "Tu as pris « dominant » pour « gagnant ». Dominant dit seulement ce qu’on voit chez un B//b.", "Un B//b transmet-il B plus souvent que b ?"],
+    ["une valeur plus proche de 0,5 : B et b s’égalisent", false, "Tu as cru que les deux allèles s’équilibrent à parts égales. Rien ne pousse f(B) vers 0,5.", "Qu’est-ce qui ferait gagner des copies à b ?"]]),
     apres: { html: "Aucune population réelle ne remplit toutes ces conditions. <b>Quand une condition manque, f(B) change.</b> Quatre facteurs : la [[mutation]], la [[selection-naturelle|sélection naturelle]], la [[derive-genetique|dérive génétique]], la [[migration]]." } } },
 
 /* ===== 2. un allèle nouveau ===== */
@@ -124,7 +124,7 @@ const STEPS = [
 { cle: "tirage", beat: 4, scene: "urne", set: { jeu: "gam", tire: -1, col: 0, ori: 0, al: 0, ti: "L’urne des gamètes", su: "" }, ctl: "tirage", needLabel: "Tire tes cinq générations", sujet: "tirer des gamètes au hasard",
   text: ["À toi d’être le hasard. L’urne montre les gamètes possibles. Un gamète tiré est remis dans l’urne.", "Dix gamètes font cinq individus : la génération suivante. L’urne prend alors leur fréquence.", { t: "Tire cinq générations.", fort: true }] },
 { cle: "taille", beat: 4, scene: "generations", set: GE("taille", "Deux tailles de population", ETUDE), sujet: "la dérive et l’effectif",
-  text: ["À gauche, les cinq populations de vingt individus.", `À droite, on lance cinq populations de ${fr(GRANDE)} individus. Aucun phénotype n’est avantagé.`, { t: "Où seront-elles à la dixième génération ?", fort: true }],
+  text: ["À gauche, les cinq populations de vingt individus.", `À droite, on lance cinq populations de 1 000 individus. Aucun phénotype n’est avantagé.`, { t: "Où seront-elles à la dixième génération ?", fort: true }],
   pari: { reveal: [{ p: { a: 1, b: 1 }, d: 2600 }], ...BET([
     ["toutes à 0,7 exactement", "Presque : elles bougent un peu, elles aussi."],
     ["toutes entre 0,6 et 0,8", "Oui : elles bougent, mais peu.", 1],
@@ -210,12 +210,12 @@ const STEPS = [
   pari: { label: "Réponds", ...VF([
     [`Il monte de ${L69} à ${L89} de 1969 à 1989, puis baisse à ${L93} en 1993`, true, "Oui : le sens, les dates, les valeurs. Et les deux périodes."],
     [`Il monte de ${L69} à ${L89}, car les chasseurs visent les défenses`, false, "« Car » : c’est déjà une explication. Elle vient à la question suivante. Et il manque 1993.", "Cette phrase dit-elle ce qu’on voit, ou pourquoi ?"],
-    [`Il passe de ${L69} à ${L93} entre 1969 et 1993, donc il augmente`, false, "Tu as sauté 1989. Entre 1989 et 1993, le pourcentage baisse.", "Lis les trois colonnes : le sens est-il toujours le même ?"]]),
+    [`Il augmente de ${L69} à ${L93} entre 1969 et 1993, toujours dans le même sens`, false, "Tu as sauté 1989. Entre 1989 et 1993, le pourcentage baisse.", "Lis les trois colonnes : le sens est-il toujours le même ?"]]),
     apres: { html: `Le corrigé (0,25 pt par ligne) :${cite("« De 1969 à 1989 : le nombre d’éléphants dans la population a diminué de 35000 à 2500 et le pourcentage des femelles sans défenses a augmenté de 10 à 38. »", "« De 1989 à 1993 : le nombre d’éléphants dans la population a augmenté de 2500 à 6000 et le pourcentage des femelles sans défenses a diminué de 38 à 29 »")}` } } },
 { cle: "bac-chaine", beat: 8, scene: "chaine", tag: T_SMA23, set: { jeu: "elephants", n: 2, plein: 0, ti: "Après la création du parc", su: "la chaîne du corrigé" }, sujet: "expliquer par une chaîne",
   text: [`Question 1-b : « Expliquez ». Après 1989, la chasse s’arrête. Le pourcentage de femelles sans défenses baisse de ${L89} à ${L93}.`, { t: "Si les défenses n’apportaient aucun avantage, que ferait-il ?", fort: true }], html: () => enonce("L’énoncé (exercice 3, question 1-b)", `${E23}<p>« Expliquez l’évolution du pourcentage des femelles sans défense dans la population après la création du parc puis déduisez le facteur responsable de cette évolution. (1pt) »</p>`),
   pari: { label: "Réponds", reveal: [{ p: { n: 4 }, d: 1800 }], ...VF([
-    [`il resterait près de ${L89}`, true, "Oui : sans tri, la fréquence bouge peu. S’il baisse, c’est que les défenses avantagent."],
+    ["il resterait à peu près stable", true, "Oui : sans tri, la fréquence bouge peu. S’il baisse, c’est que les défenses avantagent."],
     ["il continuerait de monter", false, "Il montait à cause de la chasse. La chasse est finie.", "Qu’est-ce qui le faisait monter avant 1989 ?"],
     ["il redescendrait quand même", false, "Sans avantage, rien ne ramène la fréquence en arrière.", "Quelle force la ferait redescendre ?"]]),
     apres: { html: "<p>Le sujet donne l’avantage : la nourriture et la reproduction. <b>N’oublie jamais le maillon « reproduction ».</b></p><p>Le facteur, chez le corrigé : « la sélection naturelle ».</p>" } } },
@@ -230,8 +230,8 @@ const STEPS = [
   text: ["À toi seul. « Décrivez l’évolution de la fréquence du phénotype « ailes vestigiales » au fil des générations (document 3). »", { t: "Quelle phrase écris-tu ?", fort: true }], html: () => enonce("L’énoncé (exercice 2, donnée 2)", E22N),
   pari: { label: "Réponds", ...VF([
     ["Elle diminue, de 0,8 au départ à 0,1 à la 50ᵉ génération", true, "Oui : le sens, deux valeurs lues, deux dates."],
-    ["Elle diminue, car ces mouches ne peuvent pas voler", false, "« Car » : tu expliques déjà. Cela vient à la question suivante.", "Est-ce ce que montre la courbe, ou sa cause ?"],
-    ["Elle diminue vite au début, puis de plus en plus lentement", false, "Le sens est juste, mais il manque les valeurs. Lis-les sur l’axe.", "Quels nombres peux-tu lire sur l’axe ?"]]),
+    ["Elle diminue de 0,8 à 0,1, car ces mouches ne peuvent pas voler", false, "« Car » : tu expliques déjà. Cela vient à la question suivante.", "Est-ce ce que montre la courbe, ou sa cause ?"],
+    ["Elle diminue vite avant la 10ᵉ génération, puis de plus en plus lentement", false, "Le sens est juste, mais il manque les valeurs. Lis-les sur l’axe.", "Quels nombres peux-tu lire sur l’axe ?"]]),
     apres: { html: `Le corrigé (0,25 pt) :${cite("« On observe que la fréquence du phénotype ailes vestigiales diminue au fil des générations. Elle passe de 0,8 (la 1ère génération) à 0,1 (la 50ème génération) »")}` } } },
 { cle: "seul-chaine", beat: 8, scene: "chaine", tag: T_SVT22, set: { jeu: "mouches", n: 0, plein: 0, ti: "La chaîne des mouches à ailes courtes", su: "" }, ctl: "ordre", needLabel: "Termine la chaîne", sujet: "remettre une chaîne en ordre",
   text: ["La nourriture pend en hauteur. Des ailes vestigiales sont trop petites pour voler.", { t: "Construis la chaîne du corrigé, maillon par maillon.", fort: true }] },

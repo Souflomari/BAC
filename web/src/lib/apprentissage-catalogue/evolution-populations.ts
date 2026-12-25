@@ -31,7 +31,7 @@ export const EVOLUTION_POPULATIONS: CatalogueLecon = {
     "enigme,savoir,velours,seule,phalene,chaine,reproducteurs,recessif,derive,tirage,taille,fixation,rappel,goulot,pingelap,atoll,migration,fondateurs,distinguer,espece,definition,bac-decrire,bac-chaine,bac-addo,seul-decrire,seul-chaine,seul-synthese,bac-redige,fin",
   questions: {
     enigme: { capacites: [], juste: null, options: [{ t: "Le typhon a créé la maladie", e: "aucune" }, { t: "La maladie aidait à survivre", e: "aucune" }, { t: "Le hasard a choisi les survivant", e: "aucune" }] },
-    savoir: { capacites: [], juste: 0, options: [{ t: "0,7 : rien ne la fait changer", e: "aucune" }, { t: "1 : B, dominant, s’impose", e: "gp.dominant-envahit" }, { t: "0,5 : B et b s’égalisent", e: "gp.equilibre-p-q-egaux" }] },
+    savoir: { capacites: [], juste: 0, options: [{ t: "la même valeur : aucun facteur n", e: "aucune" }, { t: "une valeur plus haute : B est do", e: "gp.dominant-envahit" }, { t: "une valeur plus proche de 0,5 :", e: "gp.equilibre-p-q-egaux" }] },
     velours: { capacites: [], juste: null, options: [{ t: "Chaque fois à une autre place", e: "aucune" }, { t: "Aux mêmes places partout", e: "aucune" }, { t: "Sur une seule des trois copies", e: "aucune" }] },
     seule: { capacites: [], juste: null, options: [{ t: "environ 100", e: "aucune" }, { t: "environ 1 000", e: "aucune" }, { t: "environ 70 000", e: "aucune" }] },
     phalene: { capacites: [], juste: null, options: [{ t: "les clairs", e: "aucune" }, { t: "les deux autant", e: "aucune" }, { t: "les sombres", e: "aucune" }] },
@@ -48,10 +48,10 @@ export const EVOLUTION_POPULATIONS: CatalogueLecon = {
     distinguer: { capacites: AGIR, juste: 0, options: [{ t: "à droite", e: "aucune" }, { t: "à gauche", e: "ep.derive-selection" }, { t: "dans les deux", e: "aucune" }] },
     espece: { capacites: ESPECE, juste: 0, options: [{ t: "s’il peut avoir des petits", e: "aucune" }, { t: "s’il ressemble à ses parents", e: "ep.espece-ressemblance" }, { t: "s’il vit au même endroit qu’eux", e: "ep.espece-ressemblance" }] },
     definition: { capacites: ESPECE, juste: 0, options: [{ t: "« population » devient « espèce", e: "aucune" }, { t: "« fertile » devient « stérile »", e: "ep.fertile-oublie" }, { t: "« tous » devient « certains »", e: "ep.espece-population" }] },
-    "bac-decrire": { capacites: EFFET, juste: 0, options: [{ t: "Il monte de 10 à 38 de 1969 à 19", e: "aucune" }, { t: "Il monte de 10 à 38, car les cha", e: "ep.expliquer-decrire" }, { t: "Il passe de 10 à 29 entre 1969 e", e: "ep.periode-sautee" }] },
-    "bac-chaine": { capacites: EFFET, juste: 0, options: [{ t: "il resterait près de 38", e: "aucune" }, { t: "il continuerait de monter", e: "aucune" }, { t: "il redescendrait quand même", e: "ep.sans-avantage" }] },
+    "bac-decrire": { capacites: EFFET, juste: 0, options: [{ t: "Il monte de 10 à 38 de 1969 à 19", e: "aucune" }, { t: "Il monte de 10 à 38, car les cha", e: "ep.expliquer-decrire" }, { t: "Il augmente de 10 à 29 entre 196", e: "ep.periode-sautee" }] },
+    "bac-chaine": { capacites: EFFET, juste: 0, options: [{ t: "il resterait à peu près stable", e: "aucune" }, { t: "il continuerait de monter", e: "aucune" }, { t: "il redescendrait quand même", e: "ep.sans-avantage" }] },
     "bac-addo": { capacites: EFFET, juste: 0, options: [{ t: "la dérive : 11 individus en 1920", e: "aucune" }, { t: "la sélection : de 50 à 98 %", e: "ep.derive-selection" }, { t: "le parc : 400 individus en 2015", e: "ep.cause-facteur" }] },
-    "seul-decrire": { capacites: EFFET, juste: 0, options: [{ t: "Elle diminue, de 0,8 au départ à", e: "aucune" }, { t: "Elle diminue, car ces mouches ne", e: "ep.expliquer-decrire" }, { t: "Elle diminue vite au début, puis", e: "ep.description-vague" }] },
+    "seul-decrire": { capacites: EFFET, juste: 0, options: [{ t: "Elle diminue, de 0,8 au départ à", e: "aucune" }, { t: "Elle diminue de 0,8 à 0,1, car c", e: "ep.expliquer-decrire" }, { t: "Elle diminue vite avant la 10ᵉ g", e: "ep.description-vague" }] },
     "seul-synthese": { capacites: EFFET, juste: 0, options: [{ t: "positive sur HbS, négative sur H", e: "aucune" }, { t: "positive sur HbA, négative sur H", e: "ep.bon-partout" }, { t: "négative sur HbS et sur HbA", e: "aucune" }] },
   },
   gabarits: {

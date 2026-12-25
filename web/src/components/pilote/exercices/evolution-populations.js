@@ -26,6 +26,8 @@ const nombre = (q, reponse, tol, indice, L, unite) => ({ type: "nombre", q, repo
 function tire(f, ok) { for (let i = 0; i < 600; i++) { const t = f(); if (ok(t)) return t; } throw new Error("aucun tirage admissible"); }
 const TD = "padding:6px 8px 6px 0;border-bottom:1px solid var(--color-border-soft);text-align:left;vertical-align:top";
 const tab = (tete, L) => `<table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:.9375rem;line-height:1.35"><thead><tr>${tete.map((t) => `<th style="${TD};font-weight:700">${t}</th>`).join("")}</tr></thead><tbody>${L.map((r) => `<tr>${r.map((c) => `<td style="${TD}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const mil = (n) => String(n).replace(/(\d)(\d{3})$/, "$1\u00a0$2");
+const sont = (n) => (n === 1 ? "1 est" : `${n} sont`);
 const ETUDE = "Population d’étude, inventée.";
 const SEL = "la sélection naturelle", DER = "la dérive génétique", MIG = "la migration", MUT = "la mutation";
 
@@ -78,17 +80,17 @@ const ex1 = {
 
 /* ===== 2 : compléter une chaîne ===== */
 const MIL = [
-  { m: "un désert de sable clair", p: "des faucons", s: "lézards", v: "sombres", c: "clairs", g: "m" },
-  { m: "une prairie jaunie par la sécheresse", p: "des cigognes", s: "sauterelles", v: "vertes", c: "jaunes", g: "f" },
-  { m: "une plage de galets gris", p: "des mouettes", s: "crabes", v: "blancs", c: "gris", g: "m" },
-  { m: "une forêt aux feuilles mortes brunes", p: "des grives", s: "escargots", v: "jaunes", c: "bruns", g: "m" },
+  { m: "Dans un désert de sable clair", p: "des faucons", s: "lézards", v: "sombres", c: "clairs", g: "m" },
+  { m: "Dans une prairie jaunie par la sécheresse", p: "des cigognes", s: "sauterelles", v: "vertes", c: "jaunes", g: "f" },
+  { m: "Sur une plage de galets gris", p: "des mouettes", s: "crabes", v: "blancs", c: "gris", g: "m" },
+  { m: "Dans une forêt aux feuilles mortes brunes", p: "des grives", s: "escargots", v: "jaunes", c: "bruns", g: "m" },
 ];
 const ex2 = {
   id: "chaine-a-completer", titre: "Compléter la chaîne", niveau: 2, capacites: AGIR, erreurs: [X.adapte, X.mut, X.repro],
   gen(h) {
     const M = h.pick(MIL), n0 = h.int(45, 65), n1 = h.int(8, 25), ans = h.pick([10, 15, 20]), ils = M.g === "f" ? "elles" : "ils", Vus = `${M.s} ${M.v}`, Cach = `${M.s} ${M.c}`, mang = M.g === "f" ? "mangées" : "mangés";
     return {
-      enonce: `<p>${ETUDE} Dans ${M.m} vivent des ${Vus} et des ${Cach}. La couleur dépend d’un gène. ${M.p[0].toUpperCase()}${M.p.slice(1)} chassent à vue. En ${ans} ans, les ${Vus} passent de ${n0} % à ${n1} %.</p><p>Les ${Vus} se voient de loin → ${ils} sont plus ${mang} → <b>?</b> → leur allèle est moins transmis → sa fréquence diminue.</p>`,
+      enonce: `<p>${ETUDE} ${M.m} vivent des ${Vus} et des ${Cach}. La couleur dépend d’un gène. ${M.p[0].toUpperCase()}${M.p.slice(1)} chassent à vue. En ${ans} ans, les ${Vus} passent de ${n0} % à ${n1} %.</p><p>Les ${Vus} se voient de loin → ${ils} sont plus ${mang} → <b>?</b> → leur allèle est moins transmis → sa fréquence diminue.</p>`,
       questions: [
         qcm(h, `Quel maillon manque à la chaîne des ${Vus} ?`, [
           [`${ils} laissent moins de descendants`, true, "Oui : c’est le maillon que l’on oublie le plus."],
@@ -117,10 +119,10 @@ const ex3 = {
       enonce: `<p>${ETUDE} On capture des ${S.s} trois fois, puis on compte les ${S.a}. Les autres sont ${S.b}.</p>${tab(["Année", ...an.map(String)], [["Captures en tout", ...n.map(String)], [`Dont ${S.a}`, ...c.map(String)], [`Part des ${S.a}`, ...p.map((x) => `${x} %`)]])}`,
       questions: [
         nombre(`Combien de ${S.s} ${S.b} a-t-on capturés en ${an[k]} ?`, n[k] - c[k], 0.4, "Le tableau ne les donne pas. Pars du total.", [[c[k], `C’est le nombre de ${S.a}. On demande les ${S.b}.`, X.lecture], [n[k], `C’est le total. Retire les ${S.a}.`, X.lecture], ...[0, 1, 2].filter((i) => i !== k).map((i) => [n[i] - c[i], `Tu as lu la colonne ${an[i]}.`, X.lecture])]),
-        nombre(`Quelle est la part des ${S.b} en ${an[k2]}, en % ?`, 100 - p[k2], 0.5, "Les deux parts d’une même année font 100 %.", [[p[k2], `C’est la part des ${S.a}.`, X.lecture], [n[k2] - c[k2], "C’est un nombre d’individus. On demande une part, en %.", X.lecture], [1 - p[k2] / 100, "Tu as une fréquence. On la demande en pour cent.", X.lecture]], "%"),
+        nombre(`Quelle est la part des ${S.b} en ${an[k2]}, en % ?`, 100 - p[k2], 0.5, "Les deux parts d’une même année font 100 %.", [[p[k2], `C’est la part des ${S.a}.`, X.lecture], [n[k2] - c[k2], "C’est un nombre d’individus. On demande une part, en %.", X.lecture], [(100 - p[k2]) / 100, "Tu as une fréquence. On la demande en pour cent.", X.lecture]], "%"),
         qcm(h, `« Décrivez l’évolution de la part des ${S.a}. » Quelle phrase écris-tu ?`, [
           [`De ${an[0]} à ${an[1]}, elle ${va(p[0], p[1])} de ${p[0]} % à ${p[1]} %, puis elle ${va(p[1], p[2])} jusqu’à ${p[2]} % en ${an[2]}`, true, "Oui : le sens, les dates, les valeurs, sur les deux périodes."],
-          [`De ${an[0]} à ${an[2]}, elle ${va(p[0], p[2])} de ${p[0]} % à ${p[2]} %, et c’est tout ce que montrent les trois dates`, false, `Tu as sauté ${an[1]} : le sens change à cette date.`, X.saute],
+          [`De ${an[0]} à ${an[2]}, elle ${va(p[0], p[2])} de ${p[0]} % à ${p[2]} %, sans rien d’autre à signaler`, false, `Tu as sauté ${an[1]} : le sens change à cette date.`, X.saute],
           h.r() < 0.5 ? [`De ${an[0]} à ${an[1]}, elle ${va(p[0], p[1])} jusqu’à ${p[1]} %, car les ${S.a} sont ${p[1] > p[0] ? "moins" : "plus"} visibles, puis c’est l’inverse`, false, "« Car » : c’est une explication. Et le tableau ne parle pas de visibilité.", X.explique]
             : [`De ${an[0]} à ${an[1]}, elle ${va(p[0], p[1])} beaucoup, puis elle ${va(p[1], p[2])} un peu moins fort jusqu’à la dernière date`, false, "« Beaucoup », « un peu » : ce sont des avis. Écris les valeurs.", X.vague]], "Que veut dire « décrire » : dire ce qu’on voit, ou dire pourquoi ?"),
       ],
@@ -160,11 +162,11 @@ const ex5 = {
         nombre("Quelle est la fréquence de b dans le groupe de départ ?", q0, T, "Chaque individu porte deux allèles : il y en a 200.", [[c / 100, "Tu as compté les seuls b//b. Les B//b portent aussi un b.", X.indiv], [(b + c) / 100, "Tu as compté des individus. Compte les allèles, sur 200.", X.indiv], [(b + 2 * c) / 100, "Tu as divisé par 100 individus. Ils portent 200 allèles.", X.indiv], [1 - q0, "C’est la fréquence de B.", X.indiv]]),
         nombre("Quelle est la fréquence de b chez ceux qui se reproduisent ?", q1, T, "Retire les b//b, puis recompte tous les allèles.", [[q0, "Les b//b sont retirés : leurs allèles aussi. La fréquence change.", X.pheno], [0, "Les B//b portent encore b, et ils se reproduisent.", X.dispar], [b / 200, `Tu as gardé 200 allèles au total. Il ne reste que ${a + b} individus.`, X.total], [b / (a + b), "Tu as divisé par le nombre d’individus. Chacun porte deux allèles.", X.indiv], [1 - q1, "C’est la fréquence de B.", X.indiv]]),
         qcm(h, "Ce tri recommence à chaque génération. Que devient b, dix générations plus tard ?", [
-          ["Il est plus rare, car seuls des B//b le portent encore", true, "Oui : chez eux, b ne se voit pas. Le tri ne les touche pas."],
+          ["Il recule sans disparaître, car les B//b le transmettent", true, "Oui : chez eux, b ne se voit pas, et le tri ne les touche pas."],
           ["Il a disparu, puisque aucun b//b n’a de petits", false, "Les B//b ont des petits, et ils transmettent b une fois sur deux.", X.dispar],
           ["Il garde sa fréquence, car le tri vise le phénotype", false, "Le tri vise le phénotype, mais il retire des allèles b à chaque fois.", X.pheno]], "Qui porte encore b après le tri ?"),
       ],
-      correction: [{ t: `Au départ : (${b} + 2 × ${c}) ÷ 200 = ${fr(q0, 3)}, soit ${fr(q0, 2)}.` }, { t: `Chez les reproducteurs : ${a} + ${b} = ${a + b} individus, donc ${2 * (a + b)} allèles. ${b} ÷ ${2 * (a + b)} ≈ ${fr(q1, 2)}.` }, { t: "b recule à chaque génération, de moins en moins vite : les porteurs B//b ont un phénotype normal." }],
+      correction: [{ t: `Au départ : (${b} + 2 × ${c}) ÷ 200 = ${fr(q0, 3)}${Math.abs(q0 * 100 - Math.round(q0 * 100)) < 1e-6 ? "" : `, soit ${fr(Math.round(q0 * 100) / 100, 2)}`}.` }, { t: `Chez les reproducteurs : ${a} + ${b} = ${a + b} individus, donc ${2 * (a + b)} allèles. ${b} ÷ ${2 * (a + b)} ≈ ${fr(q1, 2)}.` }, { t: "b recule à chaque génération, de moins en moins vite : les porteurs B//b ont un phénotype normal." }],
     };
   },
 };
@@ -184,7 +186,7 @@ const ex6 = {
     const P = tire(() => quatre(pe), (L) => etendue(L, G) >= 0.45 && L.some((l) => l[G] > p + 0.1) && L.some((l) => l[G] < p - 0.1)), Q = tire(() => quatre(gr), (L) => etendue(L, G) <= 0.16);
     const aPetit = h.r() < 0.5, pt = aPetit ? "A" : "B", gd = aPetit ? "B" : "A", monte = h.r() < 0.5, tri = h.r() < 0.5, fin = tri ? [0, 1, 2, 3].map(() => 0.5 + (monte ? 1 : -1) * h.int(32, 44) / 100) : h.melange([h.int(5, 15), h.int(30, 42), h.int(60, 70), h.int(85, 95)]).map((x) => x / 100), N = tri ? h.pick([2000, 3000, 5000]) : h.pick([12, 15, 18]);
     return {
-      enonce: `<p>${ETUDE} Chaque tracé est une population sans échange avec les autres. Aucun phénotype n’est avantagé dans ces deux cadres. L’un montre des populations de ${pe} individus, l’autre de ${fr(gr)}.</p><p><b>Une autre étude.</b> Quatre îles de ${fr(N)} individus chacune, même climat, partent toutes de f(B) = 0,5. Vingt générations plus tard, on y trouve ${fin.map((x) => fr(x)).join(" ; ")}.</p>`,
+      enonce: `<p>${ETUDE} Chaque tracé est une population sans échange avec les autres. Aucun phénotype n’est avantagé dans ces deux cadres. L’un montre des populations de ${pe} individus, l’autre de ${mil(gr)}.</p><p><b>Une autre étude.</b> Quatre îles de ${mil(N)} individus chacune, même climat, partent toutes de f(B) = 0,5. Vingt générations plus tard, on y trouve ${fin.map((x) => fr(x)).join(" ; ")}.</p>`,
       figure: deuxCadres(aPetit ? [P, Q] : [Q, P], G),
       questions: [
         qcm(h, `Quel cadre montre les populations de ${pe} individus ?`, [
@@ -196,7 +198,7 @@ const ex6 = {
           [tri ? "la dérive : les fréquences ont changé partout" : "la sélection : les fréquences ont changé partout", false, tri ? "Dans une grande population, la dérive est faible. Et ici, le sens est commun." : "Avec le même climat, un tri aurait poussé les quatre îles du même côté.", X.derive],
           ["la migration : les îles n’ont pas la même valeur", false, "Les îles n’échangent aucun individu.", X.facteur]], "Compare les quatre sens, puis regarde l’effectif."),
       ],
-      correction: [{ t: `Les tracés s’écartent dans le cadre ${pt} : ce sont les populations de ${pe} individus. La dérive y est forte.` }, { t: tri ? `Les quatre îles vont dans le même sens, avec ${fr(N)} individus : une raison commune agit. C’est la sélection naturelle.` : `Les quatre îles partent dans des sens différents, avec ${N} individus : c’est la dérive génétique.` }],
+      correction: [{ t: `Les tracés s’écartent dans le cadre ${pt} : ce sont les populations de ${pe} individus. La dérive y est forte.` }, { t: tri ? `Les quatre îles vont dans le même sens, avec ${mil(N)} individus : une raison commune agit. C’est la sélection naturelle.` : `Les quatre îles partent dans des sens différents, avec ${N} individus : c’est la dérive génétique.` }],
     };
   },
 };
@@ -205,13 +207,13 @@ const ex6 = {
 const ex7 = {
   id: "goulot", titre: "Après un goulot", niveau: 2, capacites: AGIR, erreurs: [X.indiv, X.retour, X.mut],
   gen(h) {
-    const S = h.pick([["phoques", "Une chasse"], ["cerfs", "Une épidémie"], ["tortues", "Un cyclone"], ["perdrix", "Un hiver très froid"]]), { n, a, b, c, q } = tire(() => { const n = h.pick([10, 20]), b = h.int(2, 9), c = h.int(1, 5), a = n - b - c, q = h.int(1, 4) / 10; return { n, a, b, c, q }; }, (t) => t.a >= 1 && Math.abs((t.b + 2 * t.c) / (2 * t.n) - t.q) >= 0.1), f = (b + 2 * c) / (2 * n), rare = h.pick([0.01, 0.02]), eff = h.pick([3000, 5000, 8000]);
+    const S = h.pick([["phoques", "Une chasse"], ["cerfs", "Une épidémie"], ["tortues", "Un cyclone"], ["perdrix", "Un hiver très froid"]]), { n, a, b, c, q } = tire(() => { const n = h.pick([10, 20]), q = h.int(1, 4) / 10, G = Array.from({ length: n }, () => (h.r() < q ? 1 : 0) + (h.r() < q ? 1 : 0)), nb = (k) => G.filter((x) => x === k).length; return { n, q, a: nb(0), b: nb(1), c: nb(2) }; }, (t) => t.a >= 1 && t.b >= 1 && t.c >= 1 && Math.abs((t.b + 2 * t.c) / (2 * t.n) - t.q) >= 0.1), f = (b + 2 * c) / (2 * n), rare = h.pick([0.01, 0.02]), eff = h.pick([3000, 5000, 8000]);
     return {
-      enonce: `<p>${ETUDE} Une population de ${fr(eff)} ${S[0]} porte trois allèles d’un gène : B, b et c. La fréquence de b vaut ${fr(q)}, celle de c vaut ${fr(rare)}. ${S[1]} ne laisse que ${n} survivants, pris au hasard : ${a} sont B//B, ${b} sont B//b et ${c} sont b//b.</p><p>Un siècle plus tard, la population compte de nouveau ${fr(eff)} individus. Personne n’est venu d’ailleurs.</p>`,
+      enonce: `<p>${ETUDE} Une population de ${mil(eff)} ${S[0]} porte trois allèles d’un gène : B, b et c. La fréquence de b vaut ${fr(q)}, celle de c vaut ${fr(rare)}. ${S[1]} ne laisse que ${n} survivants, pris au hasard : ${sont(a)} B//B, ${sont(b)} B//b et ${sont(c)} b//b.</p><p>Un siècle plus tard, la population compte de nouveau ${mil(eff)} individus. Personne n’est venu d’ailleurs.</p>`,
       questions: [
         nombre("Quelle est la fréquence de b chez les survivants ?", f, 0.0012, `${n} survivants portent ${2 * n} allèles.`, [[(b + c) / n, "Tu as compté des individus. Compte les allèles b.", X.indiv], [(b + 2 * c) / n, `Tu as divisé par ${n} individus. Ils portent ${2 * n} allèles.`, X.indiv], [c / n, "Tu as oublié les B//b, qui portent un b chacun.", X.indiv], [q, "C’est la fréquence d’avant. Les survivants sont un tirage : recompte.", X.retour]]),
         qcm(h, "Un siècle plus tard, quelle est la fréquence de c, si aucune mutation ne l’a recréé ?", [
-          ["0 : les survivants en sont privés", true, "Oui : on ne transmet que ce qu’on porte."],
+          ["0 : il a disparu chez les survivants", true, "Oui : on ne transmet que ce qu’on porte."],
           [`${fr(rare)} : l’effectif est revenu`, false, "L’effectif revient, pas les allèles perdus.", X.retour],
           [`${fr(2 * rare)} : les rares se multiplient`, false, "Pour se multiplier, il faut au moins un exemplaire. Cherche c chez les survivants.", X.retour]], "Cherche c parmi les survivants."),
         qcm(h, "Qu’est-ce qui peut ramener c dans cette population ?", [
@@ -232,7 +234,7 @@ const leopards = (h) => {
   return {
     enonce: `<p><b>SM-A 2023, session normale, exercice 4.</b> Les léopards ont un pelage clair ou sombre. « Vu la compétition importante entre les individus de la population pour la nourriture disponible dans le milieu, le léopard doit s’approcher au plus près de sa proie sans se faire repérer. »</p>${tab(["Milieu", "Caractéristiques", "Forme claire", "Forme sombre"], [["Forêt subtropicale humide d’Asie", "forêts denses dominées par des plantes arborées", "0,45", "0,55"], ["Savane d’Afrique", "Forêts moins denses dominées par les plantes herbacées", "0,99", "0,01"]])}`,
     d: [["Presque à égalité en forêt (0,45 et 0,55) ; la forme claire domine en savane (0,99)", true, "Oui : les deux milieux, avec leurs valeurs."], ["La forme sombre domine en forêt (0,55), et elle domine encore en savane (0,01)", false, "0,01, c’est 1 léopard sur 100. Relis la ligne de la savane.", X.lecture], ["La forme claire domine en savane (0,99), car l’herbe haute la cache mieux", false, "« Car » : c’est déjà l’explication. Et il manque la forêt.", X.explique]],
-    qe: `« Expliquez la répartition phénotypique des léopards dans chaque milieu ». Quelle chaîne écris-tu pour les ${F}, dans ${L} ?`,
+    qe: `« expliquez la répartition phénotypique des léopards dans chaque milieu ». Quelle chaîne écris-tu pour les ${F}, dans ${L} ?`,
     e: [[cache ? ch("moins", "moins", "plus", "plus") : ch("plus", "plus", "moins", "moins"), true, "Oui : le corrigé s’arrête à la nourriture et à la fréquence. Le maillon « descendants » complète la chaîne."], [cache ? ch("plus", "plus", "moins", "moins") : ch("moins", "moins", "plus", "plus"), false, `Compare le pelage et le milieu : dans ${L}, un léopard ${sombre ? "sombre" : "clair"} se voit ${cache ? "mal" : "bien"}.`, X.bon], [`${cache ? "moins" : "plus"} visibles → besoin d’un autre pelage → mutation du gène utile → pelage adapté au milieu`, false, "Le besoin ne crée pas l’allèle. La mutation est un hasard, le milieu trie ensuite.", X.mut]],
     n: [[SEL, true, "Oui : c’est le mot du corrigé."], [DER, false, "Ici, un phénotype est avantagé, et le milieu dit pourquoi.", X.derive], ["la densité de la forêt", false, "C’est la cause dans le milieu. On demande un des quatre facteurs.", X.cause]],
     r: [`En forêt, les fréquences sont 0,45 (claire) et 0,55 (sombre). En savane : 0,99 et 0,01.`, `Les ${F}, dans ${L} : ${cache ? "moins visibles, ils approchent mieux leurs proies, se nourrissent mieux et laissent plus de descendants" : "plus visibles, ils approchent mal leurs proies, se nourrissent moins et laissent moins de descendants"}. Leur fréquence y est ${fr(v)}. Il faut une chaîne par forme et par milieu : quatre en tout.`, "Le facteur est la sélection naturelle."],
@@ -243,7 +245,7 @@ const temperature = (h) => {
   return {
     enonce: `<p><b>SVT 2016, session normale, exercice 3.</b> Des mouches ont deux phénotypes, [ST] et [AR]. « La population 1 : composée de 90% [AR] et 10% [ST] est maintenue à 25°C. La population 2 : composée de 10% [AR] et 90% [ST] est maintenue à 16°C. » On suit la fréquence de l’allèle ST pendant 23 générations. Valeurs du corrigé :</p>${tab(["Fréquence de l’allèle ST", "au début", "à la 23ᵉ génération"], [["Population 1, à 25 °C", "10 %", "80 %"], ["Population 2, à 16 °C", "90 %", "20 %"]])}`,
     d: [["À 25 °C, ST augmente de 10 % à 80 % ; à 16 °C, il diminue de 90 % à 20 %", true, "Oui : les deux populations, le sens et les valeurs."], ["À 25 °C, ST augmente de 10 % à 80 % ; à 16 °C, il augmente de 20 % à 90 %", false, "À 16 °C, 90 % est la valeur du début. Relis l’ordre des colonnes.", X.lecture], ["À 25 °C, ST augmente parce que la chaleur l’avantage ; à 16 °C, c’est le froid", false, "« Parce que » : c’est déjà l’explication. Et il manque les valeurs.", X.explique]],
-    qe: `« Montrez comment la sélection naturelle influence la structure génétique de la population de la drosophile. » Que se passe-t-il à ${T} °C ?`,
+    qe: `« montrez comment la sélection naturelle influence la structure génétique de la population de la drosophile. » Que se passe-t-il à ${T} °C ?`,
     e: [[`les [${A}] sont avantagés → ils ont plus de descendants → l’allèle ${A} devient plus fréquent`, true, "Oui : une sélection positive sur cet allèle, à cette température."], [`les [${B}] sont avantagés → ils ont plus de descendants → l’allèle ${B} devient plus fréquent`, false, `Regarde le tableau à ${T} °C : la fréquence de ${B} baisse.`, X.bon], [`les [${B}] s’habituent à ${T} °C → ils deviennent [${A}] → l’allèle ${A} devient plus fréquent`, false, "Une mouche garde son phénotype. Ce sont les nombres de descendants qui changent.", X.adapte]],
     n: [["le milieu décide quel allèle est favorisé", true, "Oui : ST est favorisé au chaud, AR au froid."], ["l’allèle ST est favorisé dans tous les milieux", false, "À 16 °C, il passe de 90 % à 20 %.", X.bon], ["la dérive décide quel allèle est favorisé", false, "La dérive ne favorise personne : c’est un hasard. Ici, chaque température a son sens.", X.derive]],
     r: ["À 25 °C, la fréquence de ST augmente de 10 % à 80 %. À 16 °C, elle diminue de 90 % à 20 %.", `À ${T} °C, les mouches [${A}] laissent plus de descendants : l’allèle ${A} devient plus fréquent. La sélection est positive pour ${A} et négative pour ${B}.`, "La température du milieu décide quel allèle est favorisé : la structure génétique de la population change."],
@@ -254,7 +256,7 @@ const petite = (h) => {
   return {
     enonce: `<p>${ETUDE} En ${an}, ${n} cerfs échappent à un incendie sur une île. Personne n’arrive ensuite. Leurs bois sont lisses ou granuleux : cela ne change rien à leur vie. Le caractère dépend d’un gène à deux allèles, L et g.</p>${tab(["Année", String(an), String(fin)], [["Nombre de cerfs", String(n), "350"], ["Fréquence de g", fr(a), fr(z)]])}`,
     d: [[`De ${an} à ${fin}, l’effectif augmente de ${n} à 350 et la fréquence de g de ${fr(a)} à ${fr(z)}`, true, "Oui : les deux grandeurs, avec leurs dates et leurs valeurs."], [`De ${an} à ${fin}, la fréquence de g augmente beaucoup, et l’effectif augmente encore plus`, false, "« Beaucoup » ne suffit pas. Écris les valeurs du tableau.", X.vague], [`De ${an} à ${fin}, la fréquence de g augmente de ${fr(a)} à ${fr(z)}, car g est avantageux`, false, "« Car » : c’est une explication. Et le texte dit que les bois ne changent rien.", X.explique]],
-    qe: "« Expliquez » la variation de la fréquence de g. Quelle chaîne écris-tu ?",
+    qe: "Explique la variation de la fréquence de g. Quelle chaîne écris-tu ?",
     e: [["peu de cerfs → tirage au hasard des gamètes → g se trouve plus transmis → sa fréquence augmente", true, "Oui : au bac, « l’échantillonnage aléatoire des gamètes »."], ["g avantage les cerfs → plus de survivants → plus de descendants → sa fréquence augmente", false, "C’est la chaîne d’une sélection. Or le texte dit que ce caractère ne change rien.", X.derive], ["incendie → les cerfs s’adaptent → l’allèle L se change en g → sa fréquence augmente", false, "Un incendie ne change pas les allèles, et un individu ne change pas les siens.", X.mut]],
     n: [["la dérive génétique, après un goulot", true, "Oui : très peu d’individus, et aucun avantage."], ["la sélection naturelle, après un incendie", false, "Aucun phénotype n’est avantagé dans le texte.", X.derive], ["l’incendie, qui a réduit l’effectif", false, "C’est l’événement. On demande le nom du facteur.", X.cause]],
     r: [`De ${an} à ${fin}, l’effectif passe de ${n} à 350, et la fréquence de g de ${fr(a)} à ${fr(z)}.`, "Effectif très réduit → échantillonnage aléatoire des gamètes → par hasard, g est plus transmis que L → sa fréquence augmente.", "Le facteur est la dérive génétique, favorisée par un goulot d’étranglement."],
@@ -264,7 +266,7 @@ const ex8 = {
   id: "type-bac", titre: "Décrire, expliquer, nommer", niveau: 3, capacites: EFFET, erreurs: [X.lecture, X.explique, X.vague, X.bon, X.mut, X.adapte, X.derive, X.cause],
   gen(h) {
     const K = h.pick([leopards, temperature, petite])(h);
-    return { enonce: K.enonce, questions: [qcm(h, "Quelle phrase décrit ce tableau ?", K.d, "Le sens et les valeurs, sans la raison."), qcm(h, K.qe, K.e, "Un allèle devient fréquent quand il est plus transmis."), qcm(h, "« Déduisez » : quelle conclusion écris-tu ?", K.n, "On attend une phrase sur le facteur, pas sur l’événement.")], correction: K.r.map((t) => ({ t })) };
+    return { enonce: K.enonce, questions: [qcm(h, "Quelle phrase décrit ce tableau ?", K.d, "Le sens et les valeurs, sans la raison."), qcm(h, K.qe, K.e, "Un allèle devient fréquent quand il est plus transmis."), qcm(h, "Quelle conclusion écris-tu ?", K.n, "On attend une phrase sur le facteur, pas sur l’événement.")], correction: K.r.map((t) => ({ t })) };
   },
 };
 

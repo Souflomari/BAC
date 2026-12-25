@@ -25,7 +25,7 @@ export function scenesA(ctx, O) {
     plat: { C: [{ ...UN, G: 10, pas: 2, y: fB, L: [PLAT], dep: 0.7 }] },
     recessif: { C: [{ ...UN, G: 10, pas: 2, y: fb, L: [RECESSIF], dep: 0.3, fin: RECESSIF[10] }] },
     derive: { C: [{ ...UN, G: 10, pas: 2, y: fB, L: DERIVE, dep: 0.7 }] },
-    taille: { C: [{ ...GAU, G: 10, pas: 5, y: fB, L: DERIVE, dep: 0.7, note: `${PETITE} individus`, la: 1 }, { ...DRO, G: 10, pas: 5, y: "", L: SERRES, dep: 0.7, note: `${fr(GRANDE)} individus` }] },
+    taille: { C: [{ ...GAU, G: 10, pas: 5, y: fB, L: DERIVE, dep: 0.7, note: `${PETITE} individus`, la: 1 }, { ...DRO, G: 10, pas: 5, y: "", L: SERRES, dep: 0.7, note: `1 000 individus` }] },
     fixation: { C: [{ ...UN, G: 100, pas: 20, y: fB, L: FIXES, dep: 0.7, la: 1 }] },
     atoll: { C: [{ ...UN, G: 10, pas: 2, y: "fréquence de l’allèle m", L: [ATOLL], dep: PING.q, max: 0.4, bande: [Math.sqrt(0.05), Math.sqrt(0.1)] }] },
     ile: { C: [{ ...UN, G: 40, pas: 10, y: fB, L: [ILE.L], dep: ILE.p0, ref: ILE.pc }] },
