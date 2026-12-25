@@ -90,7 +90,7 @@ export function scenesCoupe(ctx, O) {
     /* 2017, rattrapage : la coupe de la Nouvelle-Calédonie */
     poya(g) {
       sujet(g, "poya"); zone(g, "M250 362 H560 V410 H250 Z", "cont", 3); fx(g, 405, 446, "croûte continentale", "ge-p s-ink", "middle");
-      fx(g, 30, 180, "Ouest", "ge-n s-ink"); fx(g, 970, 226, "Est", "ge-n s-ink", "end"); fx(g, 250, 188, "Poya", "ge-n s-ink", "middle"); fx(g, 500, 146, "Koumac-Diahot", "ge-n s-ink", "middle"); fx(g, 702, 188, "Puebo", "ge-n s-ink", "middle");
+      fx(g, 30, 180, "Ouest", "ge-n s-ink"); fx(g, 970, 226, "Est", "ge-n s-ink", "end"); fx(g, 250, 188, "Poya", "ge-n s-ink", "middle"); fx(g, 555, 146, "Koumac-Diahot", "ge-n s-ink", "middle"); fx(g, 702, 188, "Puebo", "ge-n s-ink", "middle");
       const y = 484; legende(g, 40, y, "oph", "nappe ophiolitique"); trait(g, `M40 ${y + 68} H94`, "k-ink", 5, "12 8"); fx(g, 108, y + 78, "« Les ophiolites ont recouvert les unités […] ; celles-ci", "ge-p s-ink"); fx(g, 108, y + 114, "n’apparaissent plus à cause de l’érosion. »", "ge-p s-ink"); E("path", { d: `M40 ${y + 154} H94 L74 ${y + 142}`, class: "k-ink nofill", "stroke-width": 6 }, g); fx(g, 108, y + 164, "« […] les failles inverses et les nappes. »", "ge-p s-ink");
       fx(g, 40, 362, `2,5${NB}km`, "ge-p s-dim"); fx(g, 40, 428, `5${NB}km`, "ge-p s-dim");
     },

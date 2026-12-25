@@ -216,7 +216,7 @@ const STEPS = [
     ["a. plus épaisse et plus dense", false, "Plus dense, oui. Pour l’épaisseur, demande-toi laquelle porte les hautes montagnes.", "Une moitié est juste. Laquelle ?"],
     ["b. plus épaisse et moins dense", false, "Si elle était moins dense, plongerait-elle ?", "Souviens-toi : c’est la plaque de l’océan qui plonge."],
     ["c. moins épaisse et plus dense", true, "Oui : c’est parce qu’elle est dense qu’elle plonge."],
-    ["d. moins épaisse et moins dense.", false, "Moins épaisse, oui. Mais c’est elle qui plonge.", "Une moitié est juste. Laquelle ?"]]) } },
+    ["d. moins épaisse et moins dense", false, "Moins épaisse, oui. Mais c’est elle qui plonge.", "Une moitié est juste. Laquelle ?"]]) } },
 { cle: "plonge", beat: 4, scene: "coupe", set: LIEU("serre", "L’océan est fermé", "coupe hors échelle"),
   text: ["Tout l’océan a plongé. Un second continent arrive contre le premier.", "La poussée continue.", { t: "Que fait la croûte continentale ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 1800 }], ...BET([
@@ -229,7 +229,7 @@ const STEPS = [
     ["a- Du déplacement d’une lithosphère continentale au dessus d’une lithosphère océanique", false, "C’est la coupe A : l’océan est dessous.", "Dans une obduction, laquelle des deux est au-dessus ?"],
     ["b- Du déplacement d’une lithosphère océanique au dessus d’une lithosphère continentale", true, "Oui, la coupe B : l’océan passe dessus. C’est l’[[obduction|obduction]]."],
     ["c- De l’enfouissement d’une lithosphère océanique sous une lithosphère océanique", false, "Il n’y aurait aucun continent dans l’histoire.", "Sur quoi trouve-t-on une ophiolite ?"],
-    ["d- De l’enfouissement d’une lithosphère océanique sous une lithosphère continentale.", false, "Enfouie sous un continent : c’est une subduction.", "Dans une obduction, laquelle des deux est au-dessus ?"]]) } },
+    ["d- De l’enfouissement d’une lithosphère océanique sous une lithosphère continentale", false, "Enfouie sous un continent : c’est une subduction.", "Dans une obduction, laquelle des deux est au-dessus ?"]]) } },
 { cle: "trois-chaines", beat: 4, scene: "coupe", set: LIEU("trois", "Trois chaînes de montagnes", "coupes très simplifiées"), ctl: "trois", need: relieFait("trois-chaines", 3), needLabel: "Classe les trois chaînes", sujet: "trois types de chaînes",
   text: ["Trois chaînes, et ce qu’on y trouve.", { t: "Quelle histoire raconte chacune ?", fort: true }] },
 { cle: "indices", beat: 4, scene: "bac", cadreToile: [0, 0, 1000, 720], set: { n: 0, ti: "Un indice, ce qu’il montre", su: "" }, ctl: "indices", need: relieFait("indices", 3), needLabel: "Relie les trois indices", sujet: "des indices à leur sens",
