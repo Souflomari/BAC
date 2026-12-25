@@ -158,6 +158,10 @@ function ranger(part){
   // la place d'origine dit qui est au-dessus de qui : une ligne poussée loin sur la suivante reste la ligne du dessus
   const cadre=svg.parentElement.getBoundingClientRect();
   const mil0=T.map(t=>{const b=boite(t);return (b.top+b.bottom)/2;});
+  // grossi, le titre d'une figure passait sous le bord du haut et se lisait rogné : il descend d'autant, et pousse sa pile
+  const haut0=svg.getBoundingClientRect().top;
+  T.forEach(t=>{if(t.getAttribute('transform'))return;const b=boite(t),du=(haut0+1-b.top-.15*b.height)/k;
+    if(b.width>1&&b.bottom>haut0&&du>0){t.__push=Math.min(du,POUSSEE_MAX);t.style.transform='translateY('+t.__push.toFixed(1)+'px)';}});
   for(let tour=0;tour<20;tour++){
     const R=T.map(boite),vic=new Set(),pousse=new Map();
     for(let i=0;i<T.length;i++){const a=R[i];if(a.width<1)continue;
