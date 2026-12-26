@@ -77,6 +77,7 @@ import { ELECTROLYSE } from "./electrolyse";
 import { EVOLUTION_POPULATIONS } from "./evolution-populations";
 import { INTEGRALES_SM } from "./integrales-sm";
 import { ENERGIE_PENDULES } from "./energie-pendules";
+import { INTEGRALES_SM_2 } from "./integrales-sm-2";
 import { DECHETS } from "./dechets";
 import { ARITHMETIQUE_BEZOUT } from "./arithmetique-bezout";
 import { ARITHMETIQUE_FERMAT } from "./arithmetique-fermat";
@@ -159,6 +160,7 @@ export const LECONS: CatalogueLecon[] = [
   EVOLUTION_POPULATIONS,
   INTEGRALES_SM,
   ENERGIE_PENDULES,
+  INTEGRALES_SM_2,
   DENOMBREMENT,
   CONDITIONNELLES,
   VARIABLE_ALEATOIRE,

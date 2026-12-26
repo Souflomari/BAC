@@ -100,6 +100,7 @@ const MOTS_LECON: Record<string, string> = {
   "integrales-sm": "intégrale borne variable F(x) dérivée d’une intégrale aire fonction changement de variable arctan limite primitive",
   "energie-pendules": "énergie potentielle de torsion pendule pesant simple mécanique cinétique travail du couple de torsion conservation diagramme osciller tourner barre lancée",
   electrolyse: "électrolyse transformation forcée anode cathode faraday masse déposée volume de gaz purification du cuivre recharge accumulateur galvanoplastie chromage argenture",
+  "integrales-sm-2": "somme de Riemann limite d’une somme sigma suite d’intégrales gendarmes encadrement valeur approchée volume axe des ordonnées solide de révolution",
   "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
   dosage: "titrage pH équivalence",

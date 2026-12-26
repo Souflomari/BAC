@@ -16,6 +16,8 @@ export function lisible(s: string): string {
     .replace(/\binferieure(s?)\b/g, "inférieure$1")
     // une intégrale écrite en code : ses bornes en mots
     .replace(/∫_([a-z0-9])\^\{([^{}]+)\} ([a-z]\([a-z]\) d[a-z])/g, "∫ $3, de $1 à $2")
+    // une somme écrite en code : ses bornes en mots
+    .replace(/Σ_\{k=(\d)\}\^\{([^{}]+)\} (f\(a \+ k\([^()]*\)\/n\))/g, "Σ $3, pour k de $1 à $2,")
     // indices et exposants écrits comme tels
     .replace(/_\{?1\/2\}?/g, "₁/₂")
     .replace(/_\{([0-9n+-]+)\}/g, (_, x: string) => [...x].map((c) => INDICES[c] ?? c).join(""))

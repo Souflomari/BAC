@@ -4754,6 +4754,7 @@ entries:
           - math: '\boxed{\mathcal{A} = (2\ln2-1)\times4 = (8\ln2-4)\ \text{cm}^2 \approx 1{,}55\ \text{cm}^2}'
             note: "Conclusion numérique et littérale."
       - id: q10a
+        revoir: pilote/integrales-sm-2
         stem: |-
           **E-** On pose : pour tout $k$ de $\mathbb{N}$, $\quad \Delta_k = f(k) - \displaystyle\int_k^{k+1} f(t)\,dt$
 
@@ -4788,6 +4789,7 @@ entries:
           - math: '0 \le f(k)-\int_k^{k+1}f(t)\,dt \le f(k)-f(k+1) \implies \boxed{0 \le \Delta_k \le f(k)-f(k+1)}'
             note: "Soustraction à f(k), qui inverse le sens des inégalités."
       - id: q10b
+        revoir: pilote/integrales-sm-2
         stem: |-
           **1- b)** (0,5 pt) En déduire que : $\left(\forall n \in \mathbb{N}^{*}\right)\ ;\quad 0 \le S_n \le \dfrac{1}{2}$
         reasoning: |-
@@ -4868,6 +4870,7 @@ entries:
           - math: '\boxed{(S_n)_{n\in\mathbb{N}^{*}} \text{ converge, vers une limite } \ell \le \dfrac12} \quad (\text{limite monotone})'
             note: "Croissante et majorée : convergence garantie par le théorème de la limite monotone."
       - id: q11c
+        revoir: pilote/integrales-sm-2
         stem: |-
           **2- c)** (0,25 pt) Montrer que la limite $\ell$ de la suite $(S_n)_{n \in \mathbb{N}^{*}}$ vérifie : $\dfrac{3}{2} - 2\ln 2 \le \ell \le \dfrac{1}{2}$
         reasoning: |-

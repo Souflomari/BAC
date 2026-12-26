@@ -41,6 +41,8 @@
 #    ARBITRAGE OWNER : cette leçon a besoin d'un rung « sommes de Riemann »
 #    (ou d'une variante SM) pour que cette carte soit adossée à sa propre
 #    filière. Signalé, pas contourné.
+#    RÉGLÉ le 2026-12-26 : la leçon pilote `integrales-sm-2` (SM) enseigne ce
+#    théorème ; les questions qui s'en servent y renvoient (`revoir`).
 # 2. ARCTAN — ABSENT DU CORPUS ENTIER. La question 1-a demande une primitive
 #    de 1/(1+x^2), c'est-à-dire arctan. Aucune leçon de content/maths/ ne
 #    définit arctan (contrôle par grep sur lesson.md, items.yaml et
@@ -425,6 +427,7 @@ entries:
           - math: '\arctan(1) = \dfrac{\pi}{4},\qquad \arctan(0) = 0 \qquad\Longrightarrow\qquad \int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x = \dfrac{\pi}{4}'
             note: "tan(π/4) = 1 et tan(0) = 0, avec π/4 dans l'intervalle de définition de arctan."
       - id: q1-b
+        revoir: pilote/integrales-sm-2
         numero: "1-b"
         stem: |-
           **(0,5 pt)** Pour tout entier $n \geq 1$, on pose : $u_n = \displaystyle\sum_{k=1}^{k=n} \frac{n}{n^2+k^2}$
@@ -530,6 +533,7 @@ entries:
           - math: '(\forall x \in [0,1])\ ;\quad 0 \leq e^{x} - 1 \leq e\,x'
             note: "g(x) ≥ 0 se réécrit exactement $e^{x}$ - 1 ≤ e.x."
       - id: q3-b
+        revoir: pilote/integrales-sm-2
         numero: "3-b"
         stem: |-
           **(0,25 pt)** En déduire que : $\left(\forall x \in [0,1]\right)$ ; $0 \leq e^x - 1 - x \leq \dfrac{e}{2} x^2$
@@ -569,6 +573,7 @@ entries:
           - math: '(\forall x \in [0,1])\ ;\quad 0 \leq e^{x} - 1 - x \leq \dfrac{e}{2}x^{2}'
             note: "L'erreur commise en remplaçant $e^{x}$ - 1 par x est d'ordre x au carré."
       - id: q4-a
+        revoir: pilote/integrales-sm-2
         numero: "4-a"
         stem: |-
           Pour tout entier $n \geq 1$, on pose : $w_n = \displaystyle\sum_{k=1}^{k=n} \left( e^{\frac{n}{n^2+k^2}} - 1 \right)$
@@ -639,6 +644,7 @@ entries:
           - math: '\left(\forall x \in\ ]0,1]\right)\ ;\ \varphi^{\prime}(x) < 0 \ \Longrightarrow\ \varphi \text{ strictement décroissante sur } [0,1]'
             note: "L'annulation en x = 0 est isolée : elle n'empêche pas la stricte décroissance."
       - id: q4-c
+        revoir: pilote/integrales-sm-2
         numero: "4-c"
         stem: |-
           **(0,25 pt)** En déduire que pour tout entier $n \geq 1$ et pour tout entier $k \in \{1, 2, \ldots, n\}$, on a :
@@ -670,6 +676,7 @@ entries:
           - math: '\dfrac{1}{n}\left(1+\left(\dfrac{k}{n}\right)^{2}\right)^{-2} \leq \int_{\frac{k-1}{n}}^{\frac{k}{n}} \left(1+x^2\right)^{-2}\mathrm{d}x'
             note: "Un rectangle de largeur 1/n et de hauteur φ(k/n) tient sous la courbe sur cette tranche."
       - id: q5-a
+        revoir: pilote/integrales-sm-2
         numero: "5-a"
         stem: |-
           **(0,5 pt)** Montrer que pour tout entier $n \geq 1$, on a : $0 \leq w_n - u_n \leq \dfrac{e}{2n}$
@@ -719,6 +726,7 @@ entries:
           - math: '0 \leq w_n - u_n \leq \dfrac{e}{2}\sum_{k=1}^{n} x_k^{2} \leq \dfrac{e}{2}\times\dfrac{1}{n} = \dfrac{e}{2n}'
             note: "Report dans la question 4-a. Contrôle pour n = 1 : racine de e moins 3/2, soit 0,149, contre e/2 = 1,359."
       - id: q5-b
+        revoir: pilote/integrales-sm-2
         numero: "5-b"
         stem: |-
           **(0,5 pt)** En déduire que la suite $(w_n)_{n\geq 1}$ est convergente et déterminer sa limite.
@@ -977,6 +985,7 @@ entries:
           - math: '\boxed{\dfrac1n\sum_{k=0}^{n-1}\sqrt{1+e^{\frac{2k}{n}}} \le S_n \le \dfrac1n\sum_{k=1}^{n}\sqrt{1+e^{\frac{2k}{n}}}}'
             note: "$S_{n}$ est le terme du milieu par définition ; les deux bornes viennent d'être réécrites ci-dessus."
       - id: q2b
+        revoir: pilote/integrales-sm-2
         stem: |-
           **2- b)** (0,5 pt) En déduire que : $\displaystyle\lim_{n \to +\infty} S_n = \int_0^1 \sqrt{1 + e^{2x}}\ dx$
         reasoning: |-
@@ -1143,6 +1152,7 @@ entries:
           - math: 'F \text{ bijection de } [0,1] \text{ sur } J = [F(0), F(1)] = [0,\beta] \quad (\text{corollaire du TVI, hors socle de ce chapitre})'
             note: "Corollaire du théorème des valeurs intermédiaires : continuité + stricte monotonie."
       - id: q2a
+        revoir: pilote/integrales-sm-2
         stem: |-
           On note $F^{-1}$ la bijection réciproque de $F$.
 

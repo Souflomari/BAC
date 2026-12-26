@@ -1955,6 +1955,7 @@ entries:
           - math: '0\le|u_n-\alpha|\le\left(\dfrac12\right)^{n+1} \ \Rightarrow\ |u_n-\alpha|\to0 \quad (\text{gendarmes}) \ \Rightarrow\ u_n\to\alpha'
             note: "Théorème des gendarmes : encadré par deux suites qui tendent vers 0, $u_{n}$ moins α tend vers 0."
       - id: qIII-1a
+        revoir: pilote/integrales-sm-2
         numero: "1-a (partie III)"
         stem: |-
           **Partie III**
@@ -2018,6 +2019,7 @@ entries:
           - math: '2I = \int_0^1 f(x)\,dx \ \Rightarrow\ I = \dfrac12\int_0^1 f(x)\,dx = \int_0^{1/2} f(x)\,dx \quad (\text{I-4b})'
             note: "Équation en I : on la résout, puis on relie à I-4b pour retomber sur l'intégrale déjà connue."
       - id: qIII-2
+        revoir: pilote/integrales-sm-2
         numero: "2 (partie III)"
         stem: |-
           **(0,5 pt)** Montrer que la suite $(S_n)_{n \in \mathbb{N}}$ est convergente et déterminer sa limite.
