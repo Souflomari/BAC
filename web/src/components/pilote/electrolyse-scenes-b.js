@@ -58,7 +58,7 @@ export function scenesB(ctx, O) {
     },
     erreur: {
       tit: "La copie de Yassine", sub: "électrolyse d’une solution de sulfate de cuivre II",
-      L: [[`*I* = ${fr(ERR.I, 2)} A, Δ*t* = ${ERR.min} min, *M*(Cu) = ${fr(M.Cu, 1)}`, "s"], [`(1)  *Q* = ${fr(ERR.I, 2)} × ${ent(ERR.dt)} = ${ent(ERR.Q)} C`, "d"], [`(2)  *n*(e^{−}) = *Q*/*F* = ${sciF(ERR.ne, 2)} mol`, "d"], [`(3)  *n*(Cu) = *n*(e^{−}) = ${sciF(ERR.ne, 2)} mol`, "d"], [`(4)  *m* = *n*(Cu)·*M* = ${fr(ERR.mFaux, 2)} g`, "d"]],
+      L: [[`*I* = ${fr(ERR.I, 2)} A, Δ*t* = ${ERR.min} min, *M*(Cu) = ${fr(M.Cu, 1)} g·mol^{−1}`, "s"], [`(1)  *Q* = ${fr(ERR.I, 2)} × ${ent(ERR.dt)} = ${ent(ERR.Q)} C`, "d"], [`(2)  *n*(e^{−}) = *Q*/*F* = ${sciF(ERR.ne, 2)} mol`, "d"], [`(3)  *n*(Cu) = *n*(e^{−}) = ${sciF(ERR.ne, 2)} mol`, "d"], [`(4)  *m* = *n*(Cu)·*M* = ${fr(ERR.mFaux, 2)} g`, "d"]],
       R: [["(3) : Cu^{2+} capte 2 e^{−} par atome", "g"]],
     },
     volume: {
@@ -103,7 +103,7 @@ export function scenesB(ctx, O) {
     },
     s2011: {
       tit: "Au bac : l’argenture", sub: "sujet 2011, session normale (filière PC)",
-      L: [["pour obtenir *m*(Ag) : *n*(Ag) = 1,4.10^{−2} mol", "d"], ["(S_{1}) : *C*_{1} = 1,8.10^{−2} mol.L^{−1}", "d"], ["(S_{2}) : *C*_{2} = 3.10^{−2} mol.L^{−1}", "d"], [`chacune : *V* = ${fr(N11.V, 1)} L`, "d"]],
+      L: [[`pour obtenir *m*(Ag) : *n*(Ag) = ${sciF(N11.ne, 1)} mol`, "d"], ["(S_{1}) : *C*_{1} = 1,8.10^{−2} mol.L^{−1}", "d"], ["(S_{2}) : *C*_{2} = 3.10^{−2} mol.L^{−1}", "d"], [`chacune : *V* = ${fr(N11.V, 1)} L`, "d"]],
       R: [[`(S_{1}) : ${sciF(N11.n1, 1)} mol < ${sciF(N11.ne, 1)} mol`, "d"], [`(S_{2}) : ${sciF(N11.n2, 1)} mol > ${sciF(N11.ne, 1)} mol`, "g"]],
     },
     s2015: {

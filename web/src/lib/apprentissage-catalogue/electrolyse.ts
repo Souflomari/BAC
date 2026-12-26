@@ -68,17 +68,18 @@ export const ELECTROLYSE: CatalogueLecon = {
     "ely-electrodes": {
       capacites: ["pc-pc 2.3.3.2", "pc-sm 2.3.3.1"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "borne + et borne − échangées": "ely.polarite",
+        "oxydation et réduction échangées": "ely.oxred",
         "électrodes jugées impossibles à nommer": "ely.innommable",
-        "courant dans le sens des électrons": "ely.courant",
+        "sens du courant ou des électrons à revoir": "ely.courant",
+        "borne + et borne − échangées": "ely.polarite",
       },
     },
     "ely-schema": {
       capacites: ["pc-pc 2.3.3.3", "pc-sm 2.3.3.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "borne + et borne − échangées": "ely.polarite",
+        "sens du courant ou des électrons à revoir": "ely.courant",
         "électrons dessinés dans la solution": "ely.electrons-solution",
-        "courant dans le sens des électrons": "ely.courant",
       },
     },
     "ely-equations": {
@@ -86,46 +87,46 @@ export const ELECTROLYSE: CatalogueLecon = {
       erreurs: {
         "le métal supposé réagir à la place de l’eau": "ely.eau",
         "oxydation et réduction échangées": "ely.oxred",
-        "nombre d’électrons oublié": "ely.electrons-par-ion",
+        "mauvais nombre d’électrons": "ely.electrons-par-ion",
       },
     },
     "ely-masse": {
       capacites: ["pc-pc 2.3.3.5", "pc-sm 2.3.3.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "durée laissée en minutes ou en heures": "ely.duree",
+        "durée dans la mauvaise unité": "ely.duree",
         "relation mal inversée ou mal calculée": "ely.relation",
-        "nombre d’électrons oublié": "ely.electrons-par-ion",
+        "mauvais nombre d’électrons": "ely.electrons-par-ion",
       },
     },
     "ely-duree-intensite": {
       capacites: ["pc-pc 2.3.3.5", "pc-sm 2.3.3.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "nombre d’électrons oublié": "ely.electrons-par-ion",
-        "durée laissée en minutes ou en heures": "ely.duree",
+        "mauvais nombre d’électrons": "ely.electrons-par-ion",
+        "durée dans la mauvaise unité": "ely.duree",
         "relation mal inversée ou mal calculée": "ely.relation",
       },
     },
     "ely-volume": {
       capacites: ["pc-pc 2.3.3.5", "pc-sm 2.3.3.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "nombre d’électrons oublié": "ely.electrons-par-ion",
-        "volume molaire utilisé à l’envers": "ely.volume-molaire",
-        "durée laissée en minutes ou en heures": "ely.duree",
+        "mauvais nombre d’électrons": "ely.electrons-par-ion",
+        "volume molaire oublié ou à l’envers": "ely.volume-molaire",
+        "durée dans la mauvaise unité": "ely.duree",
       },
     },
     "ely-solution": {
-      capacites: ["pc-pc 2.3.3.5", "pc-sm 2.3.3.4"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-pc 2.3.3.5", "pc-sm 2.3.3.4"], niveau: 3, optionsQcm: 4,
       erreurs: {
         "le générateur supposé apporter la matière": "ely.generateur-matiere",
         "relation mal inversée ou mal calculée": "ely.relation",
-        "nombre d’électrons oublié": "ely.electrons-par-ion",
+        "mauvais nombre d’électrons": "ely.electrons-par-ion",
       },
     },
     "ely-faraday": {
       capacites: ["pc-pc 2.3.3.5", "pc-sm 2.3.3.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "relation mal inversée ou mal calculée": "ely.relation",
-        "nombre d’électrons oublié": "ely.electrons-par-ion",
+        "mauvais nombre d’électrons": "ely.electrons-par-ion",
         "F supposée dépendre du métal ou du réglage": "ely.constante",
       },
     },
@@ -133,8 +134,8 @@ export const ELECTROLYSE: CatalogueLecon = {
       capacites: ["pc-pc 2.3.3.5", "pc-sm 2.3.3.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "relation mal inversée ou mal calculée": "ely.relation",
-        "nombre d’électrons oublié": "ely.electrons-par-ion",
-        "durée laissée en minutes ou en heures": "ely.duree",
+        "mauvais nombre d’électrons": "ely.electrons-par-ion",
+        "durée dans la mauvaise unité": "ely.duree",
       },
     },
     "ely-idees": {

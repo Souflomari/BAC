@@ -8,7 +8,7 @@
  * Neuf parties : l’énigme, ce qu’il faut savoir, forcer, anode et cathode, les équations, compter les électrons, à quoi
  * ça sert, au bac (PC 2022 N, 2022 R, 2011 N, 2015 N ; réponse écrite : PC 2018 N), le retour.
  *
- * Aucun nombre affiché n’est écrit à la main ici : tout provient de `electrolyse-outils.js`. Les citations du bac gardent
+ * Les résultats affichés viennent de `electrolyse-outils.js`, sauf quelques données simples des questions et des jumelles. Les citations du bac gardent
  * leur typographie, lues sur les scans d’alloschool le 26 décembre 2026.
  */
 import { monterLecon } from "./noyau";
@@ -128,7 +128,7 @@ export function monterPilote(root) {
         set: AX({ lg: 16, depart: 1, tit: "Pendant qu’on force", sub: "d’une graduation à l’autre : × 10^{8}" }), sujet: "Qr s’éloigne de K pendant une électrolyse",
         text: ["La pile de l’énigme : Zn + Cu²⁺ ⇄ Zn²⁺ + Cu, et elle tend vers <i>K</i>. Le point marque <i>Q</i><sub>r</sub> au moment où l’on branche le générateur."],
         verifie: {
-          label: "Ensuite, <i>Q</i><sub>r</sub>…", reveal: [{ p: { lg: 6 }, d: 2400 }],
+          label: "Ensuite, <i>Q</i><sub>r</sub>…", reveal: [{ p: { lg: 0 }, d: 2400 }],
           apres: { html: "<p>La transformation va à l’encontre du critère d’évolution : on dit qu’elle est [[forcee|forcée]]. Le système n’est pas à l’équilibre.</p>" },
           ...VF([
             ["s’éloigne de K", true, "Oui : la réaction recule, Zn²⁺ disparaît, <i>Q</i><sub>r</sub> diminue, et K est très loin au-dessus."],
@@ -250,7 +250,7 @@ export function monterPilote(root) {
         text: ["Trois élèves ont dessiné le montage d’une cuve de chlorure d’étain : A, B et C."],
         verifie: {
           label: "Lequel est juste ?", fixe: true,
-          apres: { html: "<p><b>Un schéma complet</b> porte : le générateur, le sens de <i>I</i>, l’anode, la cathode, la solution, les produits.</p>" },
+          apres: { html: "<p><b>Pour un schéma complet</b>, ajoute au schéma A trois noms : l’anode, la cathode, la solution. Le générateur, le sens de <i>I</i> et les produits y sont déjà.</p>" },
           ...VF([
             ["le schéma A", true, "Oui : I sort de la borne + et va à l’anode, où se forme Cl₂. À la cathode, l’étain se dépose."],
             ["le schéma B", false, "La flèche de I est à contre-sens : dehors, le courant sort par la borne + du générateur.", "Par quelle borne le courant sort-il d’un générateur ?"],
@@ -265,10 +265,10 @@ export function monterPilote(root) {
         text: ["Le sujet donne les couples. Il faut écrire chaque demi-équation dans le sens où elle a lieu."],
         verifie: {
           label: "À l’anode :", reveal: [{ p: { n: 3 }, d: 1300 }],
-          apres: { html: "<p>Le bilan s’écrit avec une seule flèche : la transformation est forcée, les ions Cl⁻ sont consommés. Le dichlore est un gaz toxique : on ne fait pas cette expérience chez soi.</p>" },
+          apres: { html: "<p>Comme pour la pile, on écrit ⇄ aux électrodes et une seule flèche → pour le bilan. Les ions Sn²⁺ et Cl⁻ sont consommés. Le dichlore est un gaz toxique : on ne fait pas cette expérience chez soi.</p>" },
           ...VF([
             ["2 Cl⁻ ⇄ Cl₂ + 2 e⁻", true, "Oui : à l’anode, les ions Cl⁻ cèdent des électrons."],
-            ["Cl₂ + 2 e⁻ ⇄ 2 Cl⁻", false, "Écrite ainsi, l’équation capte des électrons : c’est une réduction, elle a lieu à la cathode.", "À l’anode, des électrons sont cédés. De quel côté doit être e⁻ ?"],
+            ["Cl₂ + 2 e⁻ ⇄ 2 Cl⁻", false, "Écrite ainsi, l’équation capte des électrons : c’est une réduction, pas celle de l’anode.", "À l’anode, des électrons sont cédés. De quel côté doit être e⁻ ?"],
             ["Sn²⁺ + 2 e⁻ ⇄ Sn", false, "Celle-là capte des électrons : c’est la réduction de la cathode.", "Quel couple est celui de l’oxydation ?"],
           ]),
           jumelle: {
@@ -284,7 +284,7 @@ export function monterPilote(root) {
       {
         cle: "eau-pari", beat: 4, scene: "circuit",
         set: CI({ ion: "eau", sol: "sulfate de sodium : eau, Na^{+}, SO_{4}^{2−}", io: 1, tit: "Une autre solution", sub: "les mêmes électrodes en graphite" }),
-        text: ["On remplace l’étain par du sulfate de sodium. La solution contient de l’eau, des ions Na⁺ et SO₄²⁻."],
+        text: ["On remplace la solution par du sulfate de sodium. Elle contient de l’eau, des ions Na⁺ et SO₄²⁻."],
         pari: {
           label: "À la cathode, il se forme…", reveal: [{ p: { bc: 1, bu: 1, u: 1 }, d: 1800 }],
           apres: { html: "<p>2 H₂O + 2 e⁻ ⇄ H₂ + 2 HO⁻ : la solution devient basique près de la cathode. <b>Dans l’eau, l’eau peut réagir.</b></p><p class=\"small\">En 1807, Humphry Davy a obtenu du sodium métallique en faisant passer un courant dans de la soude fondue, sans eau (<a href=\"https://en.wikipedia.org/wiki/Humphry_Davy\" rel=\"noopener\">Wikipedia</a>).</p>" },
@@ -304,7 +304,7 @@ export function monterPilote(root) {
           ...VF([
             ["2 H₂O ⇄ O₂ + 4 H⁺ + 4 e⁻", true, "Oui : l’eau cède des électrons, et donne du dioxygène."],
             ["O₂ + 4 H⁺ + 4 e⁻ ⇄ 2 H₂O", false, "Elle capte des électrons et consomme O₂ : à l’anode, on cède des électrons et O₂ apparaît.", "O₂ se dégage. Doit-il être à droite ou à gauche ?"],
-            ["2 H₂O + 2 e⁻ ⇄ H₂ + 2 HO⁻", false, "C’est la réduction de l’eau, à la cathode : elle donne H₂, pas O₂.", "Quel gaz rallume une bûchette ?"],
+            ["2 H₂O + 2 e⁻ ⇄ H₂ + 2 HO⁻", false, "C’est une réduction, pas celle de l’anode : elle donne H₂, pas O₂.", "Quel gaz rallume une bûchette ?"],
           ]),
           jumelle: {
             text: "Solution d’iodure de potassium, couples I₂/I⁻ et H₂O/H₂. Une couleur brune de diiode apparaît près d’une électrode. Ce qui s’y passe :",
@@ -346,7 +346,7 @@ export function monterPilote(root) {
           apres: { html: "<p>La clé capte les ions Ni²⁺ : réduction, cathode, borne −. La voilà nickelée.</p>" },
           ...VF([
             ["à la borne − : c’est la cathode", true, "Oui : des ions Ni²⁺ captent des électrons sur la clé."],
-            ["à la borne + : c’est l’anode", false, "À l’anode, un métal perd de la matière. On veut que la clé en gagne.", "Le métal se dépose : quelle réaction a lieu sur la clé ?"],
+            ["à la borne + : c’est l’anode", false, "À l’anode, on cède des électrons : la clé pourrait perdre du métal, pas en gagner.", "Le métal se dépose : quelle réaction a lieu sur la clé ?"],
             ["à la borne + : c’est la cathode", false, "En électrolyse, la cathode est à la borne −.", "Anode à la borne +. Alors, la cathode ?"],
           ]),
         },
@@ -466,11 +466,11 @@ export function monterPilote(root) {
             ["la ligne (4)", false, "La ligne (4) multiplie bien des moles par la masse molaire : l’erreur vient avant.", "Regarde d’où vient la quantité de cuivre."],
           ]),
           jumelle: {
-            text: "Salma écrit Q = 0,20 × 10 = 2 C pour 10 min à 0,20 A. Son erreur :",
+            text: "Salma dépose du chrome : Cr³⁺ + 3 e⁻ ⇄ Cr. De <i>n</i>(e⁻) = 0,030 mol, elle tire <i>n</i>(Cr) = 0,090 mol. Son erreur :",
             ...VF([
-              ["elle garde les minutes", true, "Oui : 10 min = 600 s, donc Q = 120 C."],
-              ["elle oublie de diviser par F", false, "La charge Q ne se divise pas par F : c’est n(e⁻) qui le fait."],
-              ["elle oublie le nombre d’électrons", false, "La charge Q ne dépend pas des électrons par ion : l’erreur est dans le temps."],
+              ["elle multiplie par 3", true, "Oui : un atome de chrome capte 3 électrons. Il faut diviser par 3 : 0,010 mol."],
+              ["elle oublie de diviser par F", false, "F sert à passer de la charge aux électrons. Ici, n(e⁻) est déjà connu."],
+              ["elle oublie la masse molaire", false, "La masse molaire donne une masse. Ici, on cherche une quantité, en moles."],
             ]),
           },
         },
@@ -636,7 +636,7 @@ export function monterPilote(root) {
       },
       {
         cle: "bac11-solution", beat: 7, scene: "bac", set: BC("s2011"), sujet: "choisir la solution qui contient assez d’ions",
-        text: ["Sujet PC 2011, argenture d’une pièce de cuivre. Pour la masse d’argent demandée, il faut n(Ag) = 1,4·10⁻² mol."],
+        text: ["Sujet PC 2011, argenture d’une pièce de cuivre. Pour la masse d’argent demandée, il faut n(Ag) = " + sciH(N11.ne, 1) + " mol."],
         html: () => cite("« 3- On dispose de deux solutions (S₁) et (S₂) de nitrate d’argent, de concentrations respectives C₁ = 1,8.10⁻² mol.L⁻¹ et C₂ = 3.10⁻² mol.L⁻¹ et de même volume V = 0,5 L. Déterminer parmi ces deux solutions celle qui permet d’obtenir la masse m(Ag). » (0,5 pt)"),
         verifie: {
           label: "Convient…", reveal: [{ p: { n: 2 }, d: 900 }],
@@ -740,7 +740,7 @@ export function monterPilote(root) {
           [R22.min2, "Au³⁺ capte 3 électrons, pas 2."],
           [R22.dt, "C’est la durée en secondes. Le sujet la demande en minutes."],
           [R22.min / 1000, "I = 50 mA = 0,050 A."],
-          [R22.min * 3, "Tu as multiplié une fois de trop par 3."],
+          [R22.Q, "C’est la charge Q, en coulombs. Divise par I, puis passe en minutes."],
         ],
         sinon: "Ce n’est pas la bonne valeur. n(Au) = m / M ; Q = 3·n·F ; Δt = Q / I, en secondes, puis en minutes.",
       },
