@@ -500,9 +500,12 @@ function aRevenir(st){const suite=STEPS[st.id+1];if(!suite||suite.beat===st.beat
   reposer();return true;}
 /* ---------- la question jumelle ---------- */
 const jumelleDue=st=>!!(st.pari&&st.pari.jumelle&&!file&&!S.jum[st.k]&&resolu(st)&&isQuiz(st.pari)&&!st.pari.opts[S.ans[st.k]].ok);
+/* L'explication de la bonne option, lue après « La réponse : … » par quelqu'un qui s'est trompé : son « Oui : » initial tombe. */
+function sansOui(fb){const e=String(fb||'').replace(/^(Oui|Exactement|Bien vu|Juste|Bravo|C’est ça|C'est ça)\s*[:.,!—–-]?\s*/i,'');
+  return /^(ln|log|exp|[a-z])(?![’'\p{L}])/u.test(e)?e:e.charAt(0).toUpperCase()+e.slice(1);}
 function jumelleHTML(st){const J=st.pari.jumelle,a=S.jum[st.k].a;
   return `<div class="pari verifie jumelle${a!=null?' fini':''}"><div class="pari-k"><span>La même idée, d’autres nombres</span></div><p class="jum-t">${motsHTML(tyP(J.text))}</p><div class="opts">${J.ordre.map((j,pos)=>{const o=J.opts[j],c=a==null?'':o.ok?' ok':a===j?' ko':' off',m=a==null?'':o.ok?'✓':a===j?'✗':'';
-    return `<button type="button" class="opt${c}" data-jj="${j}"${a!=null?' disabled':''}><kbd>${pos+1}</kbd><span>${tyP(o.t)}</span>${m?`<b class="marque" aria-hidden="true">${m}</b><span class="vh"> (${o.ok?'bonne réponse':'ta réponse, fausse'})</span>`:''}</button>`;}).join('')}</div>${a!=null?`<div class="fb jum-fb${J.opts[a].ok?' du-premier-coup':''}">${motsHTML(tyP(J.opts[a].fb||''))}${J.opts[a].ok?'':` <span class="fb-bon"><b>La réponse : ${tyP(J.opts.find(o=>o.ok).t)}.</b> ${motsHTML(tyP(J.opts.find(o=>o.ok).fb||''))} On continue ; cette question reviendra dans tes révisions.</span>`}</div>`:''}</div>`;}
+    return `<button type="button" class="opt${c}" data-jj="${j}"${a!=null?' disabled':''}><kbd>${pos+1}</kbd><span>${tyP(o.t)}</span>${m?`<b class="marque" aria-hidden="true">${m}</b><span class="vh"> (${o.ok?'bonne réponse':'ta réponse, fausse'})</span>`:''}</button>`;}).join('')}</div>${a!=null?`<div class="fb jum-fb${J.opts[a].ok?' du-premier-coup':''}">${motsHTML(tyP(J.opts[a].fb||''))}${J.opts[a].ok?'':` <span class="fb-bon"><b>La réponse : ${tyP(J.opts.find(o=>o.ok).t)}.</b> ${motsHTML(tyP(sansOui(J.opts.find(o=>o.ok).fb)))} On continue ; cette question reviendra dans tes révisions.</span>`}</div>`:''}</div>`;}
 function brancherJumelle(st){root.querySelectorAll('.jumelle .opt').forEach(b=>b.addEventListener('click',()=>repondreJumelle(st,+b.dataset.jj)));}
 function poserJumelle(st){const z=$('#jumz');if(!z)return;z.innerHTML=jumelleHTML(st);brancherJumelle(st);renderMath(z);rangerOptions();updateNav();voir($('.jum-fb')||z.firstElementChild);}
 function ouvrirJumelle(st){S.jum[st.k]={a:null};memoriser();poserJumelle(st);tVue=performance.now();const b=root.querySelector('.jumelle .opt');b&&b.focus({preventScroll:true});say(plain(st.pari.jumelle.text));}
@@ -571,9 +574,8 @@ function messagePari(st,j){const P=st.pari,o=P.opts[j];
   if(!isQuiz(P))return motsHTML(tyP(o.fb||''));
   if(o.ok)return motsHTML(tyP(o.fb||'Oui.'));
   if(!resolu(st))return `<b class="fb-lead">Pas tout à fait.</b> ${motsHTML(tyP((aRefaire(st)&&P.autrement)||o.indice||o.fb||''))} <span class="fb-encore">Choisis une autre réponse.</span>`;
-  // après deux erreurs, l'explication de la bonne option suit « La réponse : … » : son « Oui : » initial tombe
-  const bon=P.opts.find(x=>x.ok),expl=String(bon.fb||'').replace(/^(Oui|Exactement|Bien vu|Juste|Bravo|C’est ça|C'est ça)\s*[:.,!—–-]?\s*/i,'');
-  return `${motsHTML(tyP(o.fb||''))}<span class="fb-bon"><b>La réponse : ${tyP(bon.t)}.</b> ${motsHTML(tyP(/^(ln|log|exp|[a-z])(?![’'\p{L}])/u.test(expl)?expl:expl.charAt(0).toUpperCase()+expl.slice(1)))}</span>${P.autrement&&!aRefaire(st)?'<button type="button" class="autrement">Explique-moi autrement</button>':''}`;}
+  const bon=P.opts.find(x=>x.ok);
+  return `${motsHTML(tyP(o.fb||''))}<span class="fb-bon"><b>La réponse : ${tyP(bon.t)}.</b> ${motsHTML(tyP(sansOui(bon.fb)))}</span>${P.autrement&&!aRefaire(st)?'<button type="button" class="autrement">Explique-moi autrement</button>':''}`;}
 // le bouton laisse la place au texte, qui prend le focus : un lecteur d'écran le lit, et la suite reste à portée
 function expliquerAutrement(){const st=STEPS[cur],b=$('#fb .autrement');if(!b)return;const d=document.createElement('span');d.className='fb-autrement';d.tabIndex=-1;
   d.innerHTML=`<b>Autrement dit.</b> ${motsHTML(tyP(st.pari.autrement))}`;b.replaceWith(d);renderMath(d);voir(d);d.focus({preventScroll:true});say(plain(d.textContent||''));}
