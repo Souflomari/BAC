@@ -70,7 +70,6 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "energie-ressort", matiere: "pc", chapitre: "aspects-energetiques", titre: "L’énergie de l’oscillateur solide-ressort" },
   { cle: "atome", matiere: "pc", chapitre: "atome-mecanique-newton", titre: "L’atome et la mécanique de Newton", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "pendules", matiere: "pc", chapitre: "systemes-oscillants", titre: "Les pendules : torsion, pesant et simple", filieres: ["sm-a", "sm-b", "pc"] },
-  { cle: "pendules", matiere: "pc", chapitre: "systemes-oscillants", titre: "Les pendules : torsion, pesant et simple", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "energie-pendules", matiere: "pc", chapitre: "aspects-energetiques", titre: "L’énergie des pendules", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "cinetique", matiere: "pc", chapitre: "suivi-temporel-vitesse", titre: "La cinétique chimique" },
   { cle: "transformations-non-totales", matiere: "pc", chapitre: "transformations-deux-sens", titre: "Transformations non totales" },
