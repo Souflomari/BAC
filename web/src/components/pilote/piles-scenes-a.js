@@ -164,10 +164,10 @@ export function scenesA(ctx, O) {
       E("path", { d: "M640 441 L640 290 L770 290 L770 441", class: "nofill", "stroke-width": 19, "stroke-linejoin": "round" }, R).style.stroke = "var(--st-bg)";
       lab(R, 705, 570, "la pile", "pi-s s-c", "middle", 24);
       this.rv = E("g", {}, R);
-      E("path", { d: "M210 388 Q242 388 246 414", class: "k-a nofill", "stroke-width": 5, "marker-end": "url(#piarwA)" }, this.rv);
-      lab(this.rv, 180, 398, "e^{−}", "pi-g s-a", "middle", 28);
-      line(this.rv, 640, 160, 770, 160, "k-a", 5, { "marker-end": "url(#piarwA)" });
-      lab(this.rv, 626, 168, "e^{−}", "pi-g s-a", "end", 28);
+      E("path", { d: "M210 388 Q242 388 246 414", class: "k-ink nofill", "stroke-width": 5, "marker-end": "url(#piarw)" }, this.rv);
+      lab(this.rv, 180, 398, "e^{−}", "pi-g s-ink", "middle", 28);
+      line(this.rv, 640, 160, 770, 160, "k-ink", 5, { "marker-end": "url(#piarw)" });
+      lab(this.rv, 626, 168, "e^{−}", "pi-g s-ink", "end", 28);
       lab(this.rv, 180, 612, "de la chaleur", "pi-l s-ink", "middle", 25);
       lab(this.rv, 705, 612, "un courant électrique", "pi-l s-ink", "middle", 25);
     },

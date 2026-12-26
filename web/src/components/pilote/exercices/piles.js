@@ -301,7 +301,7 @@ export const EXERCICES = [
         correction: [
           { tex: LG(`Q=${dn(I / 1000)}\\times${dn(enS(D))}=${dn(Q)}\\ ${m("C")}`, `n(e^-)=\\dfrac{Q}{F}\\approx${num(ne)}\\ ${m("mol")}`), r: "En ampères et en secondes." },
           { tex: X === a ? ox(X) : red(X), r: X === a ? "Borne − : oxydation, la lame perd des atomes." : "Borne + : réduction, la lame gagne des atomes." },
-          { tex: LG(`n(${m(X.s)})=${X.z === 1 ? "n(e^-)" : `\\dfrac{n(e^-)}{${X.z}}`}\\approx${num(n)}\\ ${m("mol")}`, `\\Delta m=${s < 0 ? "-" : "+"}n(${m(X.s)})\\,M(${m(X.s)})`, `\\Delta m\\approx${s < 0 ? "" : "+"}${num(dm)}\\ ${m("mg")}`), r: "Les moles, puis la masse, avec son signe." },
+          { tex: LG(`n(${m(X.s)})=${X.z === 1 ? "n(e^-)" : `\\dfrac{n(e^-)}{${X.z}}`}\\approx${num(n)}\\ ${m("mol")}`, `\\Delta m=${s < 0 ? "-" : "+"}n(${m(X.s)})\\,M(${m(X.s)})`, `\\Delta m\\approx${s < 0 ? "" : "+"}${num(dm / 1000)}\\ ${m("g")}=${s < 0 ? "" : "+"}${num(dm)}\\ ${m("mg")}`), r: "Les moles, puis la masse, avec son signe." },
         ],
       };
     },

@@ -135,7 +135,8 @@ export const B15 = (() => {
 })();
 
 /* ---------- Outils de scène ---------- */
-export function outilsEh(ctx) {
+// c : le préfixe des classes de titre, propre à la leçon qui s'en sert (sa feuille de style leur donne leur taille)
+export function outilsEh(ctx, c = "eh") {
   const O = outilsScene(ctx);
   const { fx, setFx } = O;
   function lab(parent, x, y, str, cls, anchor, fs = 26) {
@@ -144,8 +145,8 @@ export function outilsEh(ctx) {
     return t;
   }
   function titre(g, t, s, x = 500) {
-    const T = lab(g, x, 54, t || "", "eh-t s-ink", "middle", 30);
-    const S = lab(g, x, 98, s || "", "eh-s s-c", "middle", 24);
+    const T = lab(g, x, 54, t || "", `${c}-t s-ink`, "middle", 30);
+    const S = lab(g, x, 98, s || "", `${c}-s s-c`, "middle", 24);
     return { T, S, set(a, b) { setFx(T, a || ""); setFx(S, b || ""); } };
   }
   return { ...O, lab, titre };

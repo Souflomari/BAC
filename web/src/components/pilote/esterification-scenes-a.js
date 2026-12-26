@@ -81,7 +81,7 @@ export function scenesA(ctx, O) {
       fleche(this.dyn, "a", X(5.2), X(3.4), Y(X_EQ) + 56);
       lab(this.dyn, X(4.3), Y(X_EQ) - 88, "estérification", "eh-l s-ink", "middle", 28);
       lab(this.dyn, X(4.3), Y(X_EQ) + 96, "hydrolyse", "eh-l s-a", "middle", 28);
-      this.egT = lab(A, X(4.3), Y(0.2), "même vitesse : rien ne change", "eh-l s-ink", "middle", 28);
+      this.egT = lab(A, X(3.9), Y(0.2), "même vitesse : quantités constantes", "eh-l s-ink", "middle", 28);
 
       /* ================= jeu b23 ================= */
       const B = this.B = E("g", {}, g);
@@ -158,6 +158,8 @@ export function scenesA(ctx, O) {
       show(this.dyn, clamp(p.dyn, 0, 1)); show(this.egT, clamp(p.eg, 0, 1));
       // le zéro du palier cède sa place quand une autre courbe passe dessus
       show(this.palT, p.exc > 0.5 || p.dyn > 0.5 ? 0 : 1);
+      // la courbe rouge monte plus haut : l'ancien palier passe au noir
+      this.palT.setAttribute("class", p.eau > 0.5 ? "eh-l s-ink" : "eh-l s-a");
     },
   });
 

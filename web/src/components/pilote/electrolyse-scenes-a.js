@@ -135,7 +135,7 @@ export function scenesA(ctx, O) {
       this.fiC = fleche(C, 440, 383, 560, 383, true); this.fiA = fleche(C, 560, 568, 440, 568);
       // les bulles
       this.bul = [0, 1].map(() => Array.from({ length: 7 }, () => rond(C, 0, 0, 9, "s-bg k-ink")));
-      this.bulT = [lab(C, 0, 370, "", "el-g s-ink", "middle", 28), lab(C, 0, 370, "", "el-g s-ink", "middle", 28)];
+      this.bulT = [lab(C, 0, 352, "", "el-g s-ink", "middle", 28), lab(C, 0, 352, "", "el-g s-ink", "middle", 28)];
       this.nmG = [lab(C, EG, 646, "", "el-s s-ink", "middle", 26), lab(C, ED, 646, "", "el-s s-ink", "middle", 26)];
       this.nmB = [lab(C, EG, 686, "", "el-g s-a", "middle", 30), lab(C, ED, 686, "", "el-g s-a", "middle", 30)];
       // le compte : un rang d’électrons arrivés, un rang d’atomes formés
@@ -237,7 +237,8 @@ export function scenesA(ctx, O) {
         const s = ((i + 0.5) / 6) * C1.lon + sens * C1.lon * p.u;
         const [x, y] = C1.en(s);
         e.poser(x, y, false);
-        show(e, p.el * (Math.abs(x - 500) < 70 && y < 210 ? 0 : 1));
+        // caché derrière le générateur, et derrière la résistance quand elle est là
+        show(e, p.el * (y < 210 && (Math.abs(x - 500) < 70 || (p.rs > 0.5 && x > 565 && x < 671)) ? 0 : 1));
       });
       show(this.cElF, p.el); show(this.cElT, p.el);
       pose(this.cElF, sens > 0 ? 330 : 410, sens > 0 ? 410 : 330);

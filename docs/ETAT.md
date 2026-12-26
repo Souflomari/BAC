@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-79 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+81 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -20,14 +20,14 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM), arithmetique-bezout, arithmetique-fermat, structures-groupes et structures-corps (SM : les deux chapitres, en deux leçons chacun), integrales-sm et integrales-sm-2 (SM : la fin des intégrales, en deux leçons),
     denombrement, conditionnelles et variable-aleatoire (toutes filières), probabilites-sm (SM) : les quatre leçons de probabilités,
     plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
-  - physique-chimie, 31 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+  - physique-chimie, 32 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, chute-verticale, mouvement-plan, particule-chargee, oscillateur-elastique,
     energie-ressort, rotation, pendules, energie-pendules, satellites, ressort-incline, atome, cinetique,
-    transformations-non-totales, acides-bases, dosage, evolution-spontanee, piles, electrolyse, esterification, controle-evolution ;
-  - SVT, 21 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi, immunite-reponse et immunite-aides (l'immunologie en trois leçons), geologie-chaines et geologie-subduction (deux leçons sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
+    transformations-non-totales, acides-bases, conductivite, dosage, evolution-spontanee, piles, electrolyse, esterification, controle-evolution ;
+  - SVT, 22 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi, immunite-reponse et immunite-aides (l'immunologie en trois leçons), geologie-chaines, geologie-subduction et geologie-granites (la géologie en trois leçons, SVT et PC), biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
-  - À écrire : geologie-granites.
+  - À écrire : aucune. Le programme des quatre filières (maths, physique-chimie, SVT) a toutes ses leçons.
 - **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
   « À revoir aujourd'hui » (`/revision`, trois questions au plus). Les chapitres sont sur `/matieres`, un seul bouton par
   chapitre. L'énigme (`EnigmeAccueil.tsx`) se joue au pouce : prédire, puis tenir le bouton et voir partir les atomes.
@@ -40,15 +40,20 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   que soit le réglage de l'hébergeur ; la fin d'une leçon et l'accueil dépendent du résultat (trop de questions manquées : on les reprend avant les
   exercices) ; ouvrir les exercices n'efface plus une leçon commencée. La première étape d’une leçon est servie avec la page ([ADR 0057](decisions/0057-ce-que-l-audit-du-25-decembre-a-change.md)) : premier texte à 1,1 s en simulation locale, contre 4,3 s mesurées en ligne avant. Fait aussi : Next 15.5 et React 19 ([ADR 0058](decisions/0058-next-15-pas-16.md)), et la CI refuse une faille haute ou critique des dépendances.
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
-  Mesuré le 26 décembre (77 leçons), points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
-  (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 99 %, SM-B 99 %, PC 96 %, SVT 94 % (le 24 : 71, 69, 78 et 77 %). Une capacité compte dès
-  qu'une leçon la déclare : ce n'est pas une mesure de ce que l'élève saura faire. Il reste
-  une leçon : [geologie-granites](refonte/specs/geologie-granites.md) (SVT et PC, plan écrit ; transcrire d'abord PC 2025 R).
-  Pas commencée : [geologie-granites](refonte/specs/geologie-granites.md) (SVT et PC) ; transcrire d'abord PC 2025 R, seul
-  exercice lu sur le granite intrusif.
+  Mesuré le 26 décembre (81 leçons), points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
+  (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 99 %, SM-B 99 %, PC 98 %, SVT 98 % (le 24 : 71, 69, 78 et 77 %). Une capacité compte dès
+  qu'une leçon la déclare : ce n'est pas une mesure de ce que l'élève saura faire. Il reste de petites capacités, sans leçon à écrire :
+  proposer le schéma d'un montage RL, formuler un problème lié au nucléaire et à ses déchets, et quelques-unes enseignées mais pas encore
+  vérifiées par une question.
+- **La relecture par une autre famille de modèles** : 42 leçons vues avant le 24 décembre ; le lot 10 couvre les autres. Quatre rapports arrivés le
+  26 décembre (esterification, controle-evolution, piles, electrolyse) : aucun bloquant ; les défauts confirmés sont corrigés, dont les titres de
+  scène minuscules de controle-evolution. Écartés : les nombres justes recopiés dans le code, les leurres que la figure réfute, sans effet pour l'élève.
+- **À reprendre après l'ouverture, dans le lecteur commun** : `aEffacer` ignore les étapes sans pari (chaîne, tableau), et leur réponse met une
+  demi-seconde à s'effacer quand la scène suivante est la même ; `tenir` peut agrandir une étiquette mesurée hors du cadre. Contourné dans
+  immunite-aides et conductivite.
 - **Le crédit de l'API est épuisé** (26 décembre, [ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md)). Il a payé chute-verticale (31,44 $),
   esterification (34,77 $) et l'écriture d'electrolyse (6,70 $), finie sur l'abonnement.
-- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 79 leçons l'ont. Énoncés
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 81 leçons l'ont. Énoncés
   comparés aux banques et aux transcriptions, pas tous aux scans ; aucun essai avec un élève ni sur un vrai téléphone.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 

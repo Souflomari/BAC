@@ -366,7 +366,7 @@ export const EXERCICES = [
           { type: "qcm", q: "Entre $(S_1)$ et $(S_2)$, laquelle permet ce dépôt ?", options: h.melange([
             opt("1", "$(S_1)$ seulement"), opt("2", "$(S_2)$ seulement"), opt("deux", "les deux"), opt("aucune", "aucune des deux"),
           ]) },
-          { type: "nombre", q: `On fait le dépôt avec $(S_3)$, qui suffit. Calcule sa concentration finale en ions $${m(ION(a))}$.`, reponse: cf, tol: { abs: 0.03 * d.c3 }, unite: "mol/L",
+          { type: "nombre", q: `On fait le dépôt avec $(S_3)$, qui suffit. Calcule sa concentration finale en ions $${m(ION(a))}$.`, reponse: cf, tol: { abs: 0.03 * d.c3 }, unite: "mol·L⁻¹",
             indice: "Ce qui reste : ce qu’il y avait moins ce qui s’est déposé, puis divise par $V$.",
             pieges: pieges(cf, [
               { v: d.c3, fb: "C’est la concentration de départ : des ions se sont déposés.", erreur: E.GEN },
@@ -399,7 +399,7 @@ export const EXERCICES = [
       for (let v = 0.1; v <= 0.4001; v += 0.1) svg += `<line x1="60" y1="${Y(v)}" x2="580" y2="${Y(v)}" stroke="currentColor" opacity=".18"/><text x="52" y="${Y(v) + 6}" text-anchor="end" fill="currentColor" font-size="20">${v.toFixed(1).replace(".", ",")}</text>`;
       Qm.forEach(([q, mm]) => { svg += `<circle cx="${X(q)}" cy="${Y(mm)}" r="7" fill="currentColor"/>`; });
       svg += `<text x="580" y="345" text-anchor="end" fill="currentColor" font-size="20">Q (C)</text><text x="68" y="24" fill="currentColor" font-size="20">m (g)</text></svg>`;
-      const t = Qm.map(([q, mm]) => `<tr><td>${q}</td><td>${String(mm).replace(".", ",")}</td></tr>`).join("");
+      const t = Qm.map(([q, mm]) => `<tr><td>${q}</td><td>${mm.toPrecision(3).replace(".", ",")}</td></tr>`).join("");
       return {
         enonce: `<p>On électrolyse une solution d’ions $${m("Cu^{2+}")}$ et on pèse le cuivre déposé pour plusieurs charges. ${fM("Cu", M)}.</p><table><thead><tr><th>$Q$ (C)</th><th>$m$ (g)</th></tr></thead><tbody>${t}</tbody></table>`,
         figure: svg,
@@ -507,7 +507,7 @@ export const EXERCICES = [
       return {
         enonce: "<p>Trois questions sur les idées de la leçon, sans calcul.</p>",
         questions: tirees.map((t) => ({ type: "qcm", q: t.q, options: h.melange(t.o) })),
-        correction: tirees.map((t) => ({ t: `${t.q.replace("…", "")} : ${t.o[0].t}.` })),
+        correction: tirees.map((t) => ({ t: t.q.endsWith("…") ? `${t.q.slice(0, -1).trimEnd()} ${t.o[0].t}.` : `${t.q} ${t.o[0].t}.` })),
       };
     },
   },

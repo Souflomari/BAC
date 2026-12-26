@@ -68,4 +68,4 @@ export const B15N = (() => {
   return { mA, MA, V, rho, MB, mE, ME, nA, nB, mMax, r: (100 * mE) / mMax };
 })();
 
-export const outilsCe = outilsEh;
+export const outilsCe = (ctx) => outilsEh(ctx, "ce");

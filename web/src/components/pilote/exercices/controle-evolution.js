@@ -121,7 +121,7 @@ const GABARITS = [
             ...arrondis((2 / 3) * lim, "Les deux tiers, c’est le palier de l’acide avec l’alcool. Ici la réaction est totale.", "réaction crue limitée"),
             { v: Math.max(nE, nB), fb: "Ce réactif est en excès. C’est l’autre qui fixe la quantité formée.", erreur: "réactif limitant mal choisi" }]) },
         ],
-        correction: [{ t: `Ester + HO⁻ → ion éthanoate + éthanol : mole à mole, et totale. Le réactif limitant est ${oh ? "HO⁻" : "l’ester"}.` }, { tex: `${tex(Math.max(nE, nB))}-${tex(lim)}=${tex(r)}\\ \\text{mol}`, r: `Il reste ${fr(r, 2)} mol ${reste}, et ${fr(lim, 2)} mol d’éthanol s’est formé.` }],
+        correction: [{ t: `Ester + HO⁻ → ion éthanoate + éthanol : mole à mole, et totale. Le réactif limitant est ${oh ? "HO⁻" : "l’ester"}.` }, { tex: `${tex(Math.max(nE, nB))}-${tex(lim)}=${tex(r)}\\ \\text{mol}`, r: `Il reste ${fr(r, 2)} mol ${reste}, et il s’est formé ${fr(lim, 2)} mol d’éthanol.` }],
       };
     },
   },

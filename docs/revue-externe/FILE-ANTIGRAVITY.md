@@ -40,25 +40,26 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 17 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
 | 18 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
 | 19 | Satellites et planètes | `satellites` | `antigravity/relecture-satellites` | à faire | | |
-| 20 | Estérification et hydrolyse | `esterification` | `antigravity/relecture-esterification` | à faire | | |
-| 21 | Les piles | `piles` | `antigravity/relecture-piles` | à faire | | |
+| 20 | Estérification et hydrolyse | `esterification` | `antigravity/relecture-esterification` | fait | 195 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
+| 21 | Les piles | `piles` | `antigravity/relecture-piles` | fait | 197 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 22 | Ce qui fait varier une population | `evolution-populations` | `antigravity/relecture-evolution-populations` | à faire | | |
 | 23 | Probabilités : compléments pour les SM | `probabilites-sm` | `antigravity/relecture-probabilites-sm` | à faire | | |
 | 24 | Diviser, Bézout, Gauss | `arithmetique-bezout` | `antigravity/relecture-arithmetique-bezout` | à faire | | |
 | 25 | Chaînes de montagnes et déformations | `geologie-chaines` | `antigravity/relecture-geologie-chaines` | à faire | | |
 | 26 | La chute verticale | `chute-verticale` | `antigravity/relecture-chute-verticale` | à faire | | |
-| 16 | Fonctions définies par une intégrale (SM) | `integrales-sm` | `antigravity/relecture-integrales-sm` | à faire | | |
-| 16 | Sommes de Riemann et suites d’intégrales (SM) | `integrales-sm-2` | `antigravity/relecture-integrales-sm-2` | à faire | | |
-| 15 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
-| 15 | La réponse immunitaire spécifique | `immunite-reponse` | `antigravity/relecture-immunite-reponse` | à faire | | |
-| 15 | Allergie, SIDA, vaccins et sérums | `immunite-aides` | `antigravity/relecture-immunite-aides` | à faire | | |
-| 15 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
-| 16 | L'énergie des pendules | `energie-pendules` | `antigravity/relecture-energie-pendules` | à faire | | |
-| 16 | La conductivité d’une solution | `conductivite` | `antigravity/relecture-conductivite` | à faire | | |
-| 15 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
-| 16 | Anneaux, corps, espaces vectoriels | `structures-corps` | `antigravity/relecture-structures-corps` | à faire | | |
-| 27 | Contrôler l’évolution d’un système | `controle-evolution` | `antigravity/relecture-controle-evolution` | à faire | | |
-| 27 | Le ressort vertical ou incliné | `ressort-incline` | `antigravity/relecture-ressort-incline` | à faire | | |
+| 27 | Fonctions définies par une intégrale (SM) | `integrales-sm` | `antigravity/relecture-integrales-sm` | à faire | | |
+| 28 | Sommes de Riemann et suites d’intégrales (SM) | `integrales-sm-2` | `antigravity/relecture-integrales-sm-2` | à faire | | |
+| 29 | La réponse immunitaire spécifique | `immunite-reponse` | `antigravity/relecture-immunite-reponse` | à faire | | |
+| 30 | Allergie, SIDA, vaccins et sérums | `immunite-aides` | `antigravity/relecture-immunite-aides` | à faire | | |
+| 31 | L'énergie des pendules | `energie-pendules` | `antigravity/relecture-energie-pendules` | à faire | | |
+| 32 | La conductivité d’une solution | `conductivite` | `antigravity/relecture-conductivite` | à faire | | |
+| 33 | Anneaux, corps, espaces vectoriels | `structures-corps` | `antigravity/relecture-structures-corps` | à faire | | |
+| 34 | Contrôler l’évolution d’un système | `controle-evolution` | `antigravity/relecture-controle-evolution` | fait | 196 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
+| 35 | Le ressort vertical ou incliné | `ressort-incline` | `antigravity/relecture-ressort-incline` | à faire | | |
+| 36 | Subduction, métamorphisme et magma | `geologie-subduction` | `antigravity/relecture-geologie-subduction` | à faire | | |
+| 37 | Métamorphisme de collision et granites | `geologie-granites` | `antigravity/relecture-geologie-granites` | à faire | | |
+| 38 | L’électrolyse | `electrolyse` | `antigravity/relecture-electrolyse` | fait | 199 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
+| 39 | Nombres premiers et théorème de Fermat | `arithmetique-fermat` | `antigravity/relecture-arithmetique-fermat` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
@@ -170,8 +171,6 @@ vers `claude/vibrant-fermi-v1lxj5` ; rien n'est corrigé dans la leçon.
 |---|---|---|---|---|---|---|
 | 1 | dosage | `antigravity/dosage` | rapport 20, sur la branche `antigravity/relecture-dosage` | fait | 20 | 14 bloquants et 19 à corriger du rapport 20 repris + 3 points au balayage ; contrôles, parcours (desktop/mobile) et batterie verte (`next build` laissé à la CI). |
 | 2 | acides-bases | `antigravity/acides-bases` | rapport 21, sur la branche `antigravity/relecture-acides-bases` (PR 22) | fermée (Claude écrit, ADR 0052) | 19 | Rapport 21 livré sur `antigravity/relecture-acides-bases` (PR 22, relue sous `next dev` en mouvement réel) : 9 bloquants, 11 à corriger, 4 à discuter (24 constats). |
-| 27 | Subduction, métamorphisme et magma | `geologie-subduction` | `antigravity/relecture-geologie-subduction` | à faire | | |
-| 28 | Métamorphisme de collision et granites | `geologie-granites` | `antigravity/relecture-geologie-granites` | à faire | | |
 
 ## Lot 2 — planifier (fermé : repris par Claude le 2026-12-03)
 

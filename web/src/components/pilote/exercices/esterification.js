@@ -248,7 +248,7 @@ export const EXERCICES = [
             { v: x0, fb: "C’est la quantité juste après l’ajout : l’eau versée n’apporte pas d’ester, mais le système évolue ensuite.", erreur: "quotient de réaction confondu avec K" },
             { v: x0 + y, fb: "Le système évolue dans le sens inverse : de l’ester disparaît, il ne s’en forme pas.", erreur: "sens contraire" }] : [
             { v: x0 + aj, fb: "C’est la quantité juste après l’ajout : le système évolue ensuite.", erreur: "quotient de réaction confondu avec K" },
-            { v: x0, fb: "Le système ne revient pas à l’ancienne composition : seul le quotient revient à K.", erreur: "quantité restante mal comptée" }]) };
+            { v: x0, fb: "Le système ne revient pas à l’ancienne composition : seul le quotient revient à K.", erreur: "quotient de réaction confondu avec K" }]) };
       const qTex = direct
         ? `Q_r=\\dfrac{${tex(x0, 3)}^2}{${tex(reste, 3)}\\times${tex(reste + aj, 3)}}\\approx ${tex(q, 2)}`
         : `Q_r=\\dfrac{${tex(x0 + aj, 3)}\\times${tex(x0, 3)}}{${tex(reste, 3)}^2}\\approx ${tex(q, 2)}`;
@@ -300,7 +300,7 @@ export const EXERCICES = [
           { v: (100 * mE) / ME / autre, fb: "Tu as divisé par le réactif en excès. Le limitant décide de la quantité maximale.", erreur: "rendement sur le réactif en excès" },
           { v: (100 * mE) / ME / (nA + nB), fb: "On ne divise pas par la somme des réactifs.", erreur: "rendement sur le total" },
           { v: (100 * mE) / mA, fb: "Un rendement compare des quantités de matière, pas des masses.", erreur: "rapport de masses" }]) }],
-        correction: [{ tex: `n_A=${tex(nA, 3)}\\quad n_B=\\dfrac{\\rho V}{M}=${tex(nB, 3)}\\ \\text{mol}`, r: "Le limitant est le plus petit." }, { tex: `r=\\dfrac{${tex(mE / ME, 3)}}{${tex(lim, 3)}}\\approx ${tex(R, 1)}\\ \\%`, r: "Ester obtenu sur ester maximal." }],
+        correction: [{ tex: `n_A=\\dfrac{m_A}{M_A}=${tex(nA, 3)}\\ \\text{mol}\\quad n_B=\\dfrac{\\rho V}{M}=${tex(nB, 3)}\\ \\text{mol}`, r: "Le limitant est le plus petit." }, { tex: `r=\\dfrac{${tex(mE / ME, 3)}}{${tex(lim, 3)}}\\approx ${tex(R, 1)}\\ \\%`, r: "Ester obtenu sur ester maximal." }],
       };
     },
   },
@@ -323,7 +323,7 @@ export const EXERCICES = [
           { type: "nombre", q: "Quelle quantité d’acide reste-t-il, en mol ?", reponse: n, tol: T2, unite: "mol", pieges: pieges(n, T2, [{ v: cb * VE, fb: "Convertis le volume en litres.", erreur: "millilitres non convertis" }]) },
           { type: "nombre", q: "Quel est l’avancement à l’équilibre, en mol ?", reponse: x, tol: T2, unite: "mol", pieges: pieges(x, T2, [{ v: n, fb: "C’est l’acide qui reste ; l’avancement est ce qui a disparu.", erreur: "acide restant pris pour l’avancement" }]) },
         ],
-        correction: [{ tex: `\\begin{aligned}n_{restant}&=C_B V_E\\\\&=${tex(cb, 1)}\\times ${tex(VE, 1)}\\times 10^{-3}=${tex(n, 4)}\\ \\text{mol}\\end{aligned}`, r: "À l’équivalence, soude et acide en quantités égales ; le volume est en litres." }, { tex: `x_f=n_0-n=${tex(n0, 3)}-${tex(n, 4)}=${tex(x, 4)}\\ \\text{mol}`, r: "L’avancement." }],
+        correction: [{ tex: `\\begin{aligned}n_{\\text{restant}}&=C_B V_E\\\\&=${tex(cb, 1)}\\times ${tex(VE, 1)}\\times 10^{-3}=${tex(n, 4)}\\ \\text{mol}\\end{aligned}`, r: "À l’équivalence, soude et acide en quantités égales ; le volume est en litres." }, { tex: `x_f=n_0-n=${tex(n0, 3)}-${tex(n, 4)}=${tex(x, 4)}\\ \\text{mol}`, r: "L’avancement." }],
       };
     },
   },

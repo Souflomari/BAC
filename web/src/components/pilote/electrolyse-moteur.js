@@ -91,7 +91,7 @@ export function monterPilote(root) {
       {
         cle: "sav-anode", beat: 1, scene: "circuit",
         set: PI({ tit: "Retour à la pile", sub: "elle débite dans la résistance" }), sujet: "anode, cathode et bornes d’une pile",
-        text: ["Avant de répondre, un rappel : juste du premier coup, tu passes à la suite.", "Une pile zinc-cuivre débite. Le zinc s’oxyde."],
+        text: ["Avant de répondre, un rappel.", "Une pile zinc-cuivre débite. Le zinc s’oxyde."],
         verifie: {
           label: "Le zinc est…",
           apres: {
@@ -715,11 +715,11 @@ export function monterPilote(root) {
         bon: `<i>n</i>(Cl₂) = <i>n</i>(e⁻) / 2 ≈ ${f3(CUVE.ne / 2)} mol, puis <i>V</i> = <i>n</i>·<i>V</i><sub>m</sub> ≈ <b>${Vcl} L</b>.`,
         pieges: [
           [CUVE.VCl2SansZ, "La demi-équation libère 2 électrons pour une molécule Cl₂ : divise n(e⁻) par 2."],
-          [CUVE.VDiv, "On multiplie par V_m : V = n·V_m, avec V_m en L·mol⁻¹."],
-          [CUVE.ne / 2, "C’est la quantité de dichlore, en moles. Il reste à multiplier par V_m."],
+          [CUVE.VDiv, "On multiplie par <i>V</i><sub>m</sub> : <i>V</i> = <i>n</i>·<i>V</i><sub>m</sub>, avec <i>V</i><sub>m</sub> en L·mol⁻¹."],
+          [CUVE.ne / 2, "C’est la quantité de dichlore, en moles. Il reste à multiplier par <i>V</i><sub>m</sub>."],
           [CUVE.VCl2 * 1000, "C’est la valeur en millilitres. On la demande en litres."],
         ],
-        sinon: "Ce n’est pas la bonne valeur. Combien de moles de Cl₂ pour les électrons passés ? Puis V = n·V_m.",
+        sinon: "Ce n’est pas la bonne valeur. Combien de moles de Cl₂ pour les électrons passés ? Puis <i>V</i> = <i>n</i>·<i>V</i><sub>m</sub>.",
       },
       "bac22n-num": {
         nom: "m(Cr)", unite: "g", ex: "4,5", val: C22.m, p: { n: 2 },
@@ -750,9 +750,9 @@ export function monterPilote(root) {
         pieges: [
           [S15.VSansZ, "Deux ions Cl⁻ cèdent 2 électrons pour une seule molécule Cl₂ : divise par 2."],
           [S15.VMin, "La durée est en minutes : 25 min = 1 500 s."],
-          [S15.n, "C’est la quantité de dichlore, en moles. Multiplie par V_m."],
+          [S15.n, "C’est la quantité de dichlore, en moles. Multiplie par <i>V</i><sub>m</sub>."],
         ],
-        sinon: "Ce n’est pas la bonne valeur. n(Cl₂) = I·Δt / (2F), avec Δt en secondes ; puis V = n·V_m.",
+        sinon: "Ce n’est pas la bonne valeur. n(Cl₂) = I·Δt / (2F), avec Δt en secondes ; puis <i>V</i> = <i>n</i>·<i>V</i><sub>m</sub>.",
       },
     };
     S.calc = {}; S.cpt = {};

@@ -220,7 +220,7 @@ const STEPS = [
 
 /* ===== 2. la réaction ===== */
 { cle: 'groupes', beat: 2, scene: 'mol', set: { mode: 'groupes', rv: 0 }, sujet: 'reconnaître le groupe ester',
-  text: ['Voici trois molécules. Regarde ce qui entoure le carbone relié à l’oxygène.', 'L’ester est…'],
+  text: ['Voici trois molécules. Dans chacune, repère l’oxygène qui suit le groupe CO, et regarde ce qu’il porte de l’autre côté.', 'L’ester est…'],
   verifie: { reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
     ['la molécule B', true, 'Oui : un groupe CO, puis un O relié à un carbone des deux côtés.'],
     ['la molécule A', false, 'Ici l’oxygène porte un H : c’est le groupe carboxyle, donc un acide.', 'Dans un ester, l’oxygène est entre deux carbones. Est-ce le cas ?'],
@@ -358,7 +358,7 @@ const STEPS = [
     [`<i>Q</i><sub>r</sub> = ${fr(QR_AJOUT_OUBLI, 1)}`, false, 'Tu as oublié l’alcool déjà présent. On additionne ce qui restait et ce qu’on ajoute.', 'Combien d’alcool y a-t-il dans le ballon maintenant, en tout ?']]),
     apres: { html: `<p class="small"><i>Q</i><sub>r</sub> = ${fr(QR_AJOUT, 1)} est sous <i>K</i> = ${fr(K, 1)} : le système repart dans le sens direct. <i>K</i> n’a pas changé, <i>Q</i><sub>r</sub> si.</p>` } } },
 { cle: 'exces-calcul', beat: 5, scene: 'tableau', set: ct('exces'), sujet: 'choisir la racine qui a un sens',
-  text: [`Avec ${n1} mol d’acide et ${fr(B_EXCES, 2)} mol d’alcool, on écrit <i>K</i> et on résout.`],
+  text: [`Avec ${n1} mol d’acide et ${fr(B_EXCES, 2)} mol d’alcool, on écrit <i>K</i> et on résout. Quelle valeur garde-t-on ?`],
   deriv: [
     { tex: tx`\dfrac{x^{2}}{(1{,}00-x)(2{,}00-x)}=4{,}0`, alt: 'x² / ((1,00 − x)(2,00 − x)) = 4,0', r: 'Le quotient à l’équilibre vaut K.' },
     { tex: tx`3x^{2}-12x+8=0`, alt: '3x² − 12x + 8 = 0', r: 'On développe et on rassemble.' },
