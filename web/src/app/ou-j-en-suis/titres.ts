@@ -65,6 +65,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "integrales-sm": "Fonctions définies par une intégrale",
   dechets: "Les ordures ménagères",
   "arithmetique-bezout": "Diviser, Bézout, Gauss",
+  "arithmetique-fermat": "Nombres premiers et théorème de Fermat",
   denombrement: "Compter un tirage",
   conditionnelles: "Sachant que…",
   "variable-aleatoire": "Un nombre au hasard",

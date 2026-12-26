@@ -73,6 +73,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   "integrales-sm": () => import("./integrales-sm.js"),
   dechets: () => import("./dechets.js"),
   "arithmetique-bezout": () => import("./arithmetique-bezout.js"),
+  "arithmetique-fermat": () => import("./arithmetique-fermat.js"),
   denombrement: () => import("./denombrement.js"),
   conditionnelles: () => import("./conditionnelles.js"),
   "variable-aleatoire": () => import("./variable-aleatoire.js"),

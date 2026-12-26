@@ -55,7 +55,7 @@ On considère dans $\mathbb{Z}\times\mathbb{Z}$ l'équation $(D) : 7x^3 - 13y = 
    b) (0,5) En déduire que : $x^{12} \equiv 1\ [13]$
    c) (1) Montrer que : $x^{3} \equiv 10\ [13]$
    d) (0,5) En déduire que : $x^{12} \equiv 3\ [13]$
-2. (1) Déduire des questions précédentes que l'équation $(D)$ n'admet pas de solution dans $\mathbb{Z}\times\mathbb{Z}$.
+2. (1) Déduire des questions précédentes, que l'équation $(D)$ n'admet pas de solution dans $\mathbb{Z}\times\mathbb{Z}$
 
 ---
 

@@ -71,6 +71,7 @@ import { EXERCICES as evolutionPopulations } from "./evolution-populations.js";
 import { EXERCICES as integralesSm } from "./integrales-sm.js";
 import { EXERCICES as dechets } from "./dechets.js";
 import { EXERCICES as arithmetiqueBezout } from "./arithmetique-bezout.js";
+import { EXERCICES as arithmetiqueFermat } from "./arithmetique-fermat.js";
 import { EXERCICES as denombrement } from "./denombrement.js";
 import { EXERCICES as conditionnelles } from "./conditionnelles.js";
 import { EXERCICES as variableAleatoire } from "./variable-aleatoire.js";
@@ -142,6 +143,7 @@ export const CATALOGUE = {
   "integrales-sm": integralesSm,
   dechets,
   "arithmetique-bezout": arithmetiqueBezout,
+  "arithmetique-fermat": arithmetiqueFermat,
   denombrement,
   conditionnelles,
   "variable-aleatoire": variableAleatoire,

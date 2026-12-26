@@ -72,6 +72,7 @@ import { EVOLUTION_POPULATIONS } from "./evolution-populations";
 import { INTEGRALES_SM } from "./integrales-sm";
 import { DECHETS } from "./dechets";
 import { ARITHMETIQUE_BEZOUT } from "./arithmetique-bezout";
+import { ARITHMETIQUE_FERMAT } from "./arithmetique-fermat";
 import { DENOMBREMENT } from "./denombrement";
 import { CONDITIONNELLES } from "./conditionnelles";
 import { VARIABLE_ALEATOIRE } from "./variable-aleatoire";
@@ -139,6 +140,7 @@ export const LECONS: CatalogueLecon[] = [
   ATOME,
   IMMUNITE_SOI,
   ARITHMETIQUE_BEZOUT,
+  ARITHMETIQUE_FERMAT,
   PENDULES,
   PILES,
   EVOLUTION_POPULATIONS,

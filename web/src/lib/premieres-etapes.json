@@ -343,5 +343,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Regarde l’aire sous la courbe de e<sup><i>t</i>²</sup>, de 0 à <i>x</i>. On l’appelle <i>F</i>(<i>x</i>).</p><p class=\"say\" data-a=\"-1\">Aucune formule ne donne <i>F</i> avec les fonctions que tu connais : c’est démontré.</p><p class=\"say fort\" data-a=\"-1\">Que <span class=\"nw\">peut-on</span> quand même connaître exactement ?</p></div>"
+ },
+ "arithmetique-fermat": {
+  "partie": "01 — Des chiffres qui reviennent",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">1&nbsp;÷ 7 ne s’arrête jamais. Les mêmes 6 chiffres reviennent sans fin : c’est le motif.</p><p class=\"say\" data-a=\"-1\">Avec un autre&nbsp;<span class=\"nw\"><span class=\"mot\">nombre premier</span>,</span> la longueur du motif peut changer.</p><p class=\"say fort\" data-a=\"-1\">Et pour 1&nbsp;÷ 41, combien de chiffres dans le motif ?</p></div>"
  }
 }
