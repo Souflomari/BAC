@@ -358,5 +358,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans ℝ, <span class=\"nw\"><i>x</i><sup>2</sup>&nbsp;= <i>x</i></span> a deux solutions : 0 et 1.</p><p class=\"say\" data-a=\"-1\">Modulo 6, on calcule avec 0, 1, 2, 3, 4, 5, et on ne garde que le reste de la division par 6. Ainsi <span class=\"nw\">4&nbsp;× 5&nbsp;= 20 ≡ 2</span>.</p><p class=\"say fort\" data-a=\"-1\">Combien de ces six nombres sont égaux à leur carré ?</p></div>"
+ },
+ "energie-pendules": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 80&nbsp;cm pend par son bout. On la lance d’en bas, à 5&nbsp;rad·s⁻¹. Elle monte jusqu’à 71°, puis elle revient.</p><p class=\"say\" data-a=\"-1\">On la lance maintenant deux fois plus vite, à 10&nbsp;rad·s⁻¹.</p></div>"
  }
 }

@@ -72,6 +72,7 @@ import { PENDULES } from "./pendules";
 import { PILES } from "./piles";
 import { EVOLUTION_POPULATIONS } from "./evolution-populations";
 import { INTEGRALES_SM } from "./integrales-sm";
+import { ENERGIE_PENDULES } from "./energie-pendules";
 import { DECHETS } from "./dechets";
 import { ARITHMETIQUE_BEZOUT } from "./arithmetique-bezout";
 import { ARITHMETIQUE_FERMAT } from "./arithmetique-fermat";
@@ -149,6 +150,7 @@ export const LECONS: CatalogueLecon[] = [
   PILES,
   EVOLUTION_POPULATIONS,
   INTEGRALES_SM,
+  ENERGIE_PENDULES,
   DENOMBREMENT,
   CONDITIONNELLES,
   VARIABLE_ALEATOIRE,

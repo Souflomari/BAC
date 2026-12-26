@@ -134,6 +134,7 @@ entries:
       La lettre $G$ désigne deux choses dans ce sujet : la constante d'attraction universelle dans l'introduction, puis le centre d'inertie de la tige. Les questions n'utilisent que le second.
     questions:
       - id: q1
+        revoir: pilote/energie-pendules
         numero: "1"
         stem: |-
           **(0,5 pt)** Écrire l'expression de l'énergie mécanique du pendule en fonction de $C$, $J_\Delta$, $\theta$ et la vitesse angulaire $\dot\theta$.
@@ -151,6 +152,7 @@ entries:
           - math: '\boxed{E_m = \frac{1}{2}J_\Delta\,\dot\theta^2 + \frac{1}{2}C\,\theta^2}'
             note: "Énergie mécanique du pendule de torsion."
       - id: q2
+        revoir: pilote/energie-pendules
         numero: "2"
         stem: |-
           **(0,75 pt)** Déterminer la valeur de la constante de torsion $C$ du fil en acier.
@@ -176,6 +178,7 @@ entries:
           - math: '\boxed{C \approx 0{,}05\ \text{N.m.rad}^{-1}}'
             note: "Constante de torsion du fil en acier."
       - id: q3
+        revoir: pilote/energie-pendules
         numero: "3"
         stem: |-
           **(0,75 pt)** Sachant que la vitesse angulaire maximale est $\dot\theta_{max} = 2{,}31\ \text{rad.s}^{-1}$, Trouver la valeur de $J_\Delta$.
@@ -318,6 +321,7 @@ entries:
       Le sujet imprime « en fonction du temps », mais l'axe horizontal de la figure 2 est l'abscisse angulaire $\theta$ : les deux courbes se lisent en fonction de $\theta$. Il intitule aussi « Première partie » cette seconde partie de l'exercice.
     questions:
       - id: q1
+        revoir: pilote/energie-pendules
         stem: |-
           **1-** (0,5 pt) Affecter, à chaque courbe, l'énergie correspondante. Justifier.
         reasoning: |-
@@ -332,6 +336,7 @@ entries:
 
           Le piège nommé de cette question. Affecter les courbes par leur ALLURE (« la parabole ouverte vers le haut, c'est l'énergie cinétique, comme $\frac{1}{2}mv^2$ ») : l'axe des abscisses est $\theta$, pas une vitesse — en fonction de $\theta$, c'est $E_p = \frac{1}{2}C\theta^2$ qui est la parabole ouverte vers le haut. Les zéros, eux, ne trompent jamais.
       - id: q2
+        revoir: pilote/energie-pendules
         stem: |-
           **2-** (0,5 pt) Déterminer la valeur de la constante de torsion $C$ du fil métallique.
         reasoning: |-
@@ -358,6 +363,7 @@ entries:
           - math: '\boxed{C = 0{,}02\ \text{N.m.rad}^{-1}}'
             note: "Constante de torsion du fil."
       - id: q3
+        revoir: pilote/energie-pendules
         stem: |-
           **3-** (0,75 pt) Trouver la valeur absolue de la vitesse angulaire à l'instant de passage de l'oscillateur par une position d'abscisse angulaire $\theta_1 = 0{,}2\ \text{rad}$.
         reasoning: |-
@@ -386,6 +392,7 @@ entries:
           - math: '\boxed{|\dot\theta| = 1{,}0\ \text{rad.s}^{-1}}'
             note: "Valeur exactement ronde : la lecture $E_{m}$ = 1,6 mJ se confirme encore."
       - id: q4
+        revoir: pilote/energie-pendules
         stem: |-
           **4-** (0,75 pt) Calculer le travail du couple de torsion $W_C$ lorsque l'oscillateur passe de la position d'équilibre repérée par l'abscisse angulaire $\theta = 0$, à la position repérée par l'abscisse angulaire $\theta_1$.
         reasoning: |-

@@ -70,3 +70,12 @@ le volet « aspects énergétiques » :
   $E_{pp} = \dfrac{1}{2}mg\ell\theta^2$ pour les oscillations de faible
   amplitude, à partir du développement limité
   $\cos\theta \approx 1 - \theta^2/2$.
+
+## Seconde lecture des sujets de la leçon `energie-pendules` (25 décembre 2026)
+
+Lus mot pour mot sur les PDF d'AlloSchool, texte extrait et page affichée ; coquilles comprises, elles sont dans le
+[plan de la leçon](../../refonte/specs/energie-pendules.md) (§6 et §9).
+
+- Cités dans la leçon : PC 2015 R, PC 2016 N, PC 2016 R, PC 2019 R, PC 2023 N, PC 2025 R, SM 2010 R, SM 2019 N.
+- SM 2019 N, question 2-4-2 : **ne pas s'en servir**. J_Δ = 2,5.10⁻² kg.m² est plus petit que m·OG² = 3,4.10⁻² kg.m² : aucun
+  solide n'a ces données. La question 2-1, littérale, reste bonne.

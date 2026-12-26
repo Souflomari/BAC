@@ -491,7 +491,7 @@ entries:
       - Pour les oscillations de faible amplitude, on prend $\cos\theta \approx 1 - \dfrac{\theta^2}{2}$ ; $\theta$ en radian.
     questions:
       - id: q1
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-pendules
         numero: "1"
         stem: |-
           **(0,5 pt)** Montrer que l'expression de l'énergie potentielle de pesanteur du pendule à un instant $t$ pour les oscillations de faible amplitude est : $E_{pp} = \dfrac{1}{2}mg\ell\theta^2$.
@@ -507,7 +507,7 @@ entries:
           - math: '\boxed{E_{pp} \approx \frac{1}{2}mg\ell\theta^2}'
             note: "On substitue : c'est bien la forme demandée."
       - id: q2a
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-pendules
         stem: |-
           **2-** En exploitant la conservation de l'énergie mécanique du pendule :
 
@@ -526,7 +526,7 @@ entries:
           - math: '\boxed{\dot\theta_{max} \approx 0{,}32\ \text{rad.s}^{-1}}'
             note: "Cohérent avec l'ordre de grandeur d'une vraie balançoire."
       - id: q2b
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-pendules
         stem: |-
           **2-** En exploitant la conservation de l'énergie mécanique du pendule :
 
@@ -1198,7 +1198,7 @@ entries:
           - math: '\boxed{C \approx 1{,}7\times10^{-2}\ \text{N.m.rad}^{-1}}'
             note: "Constante de torsion du fil."
       - id: q3a
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-pendules
         stem: |-
           **3-** On prend la position d'équilibre du pendule comme référence de l'énergie potentielle de torsion $(E_{pt} = 0)$ et le plan horizontal passant par $G$ comme référence de l'énergie potentielle de pesanteur $(E_{pp} = 0)$.
 
@@ -1229,7 +1229,7 @@ entries:
           - math: '\boxed{E_m \approx 2{,}1\times10^{-4}\ \text{J}}'
             note: "Énergie mécanique du pendule de torsion."
       - id: q3b
-        revoir: pc/systemes-oscillants
+        revoir: pilote/energie-pendules
         stem: |-
           En s'aidant du graphique de la figure 3 et en exploitant la conservation de l'énergie mécanique :
 

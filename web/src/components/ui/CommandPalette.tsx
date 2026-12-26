@@ -96,6 +96,7 @@ const MOTS_LECON: Record<string, string> = {
   pendules: "pendule de torsion pendule pesant pendule simple synchrone constante de torsion couple de rappel ressort spiral isochronisme petites oscillations",
   piles: "pile Daniell zinc cuivre pont salin électrode anode cathode borne f.é.m. force électromotrice faraday quantité d’électricité ampèremètre COM demi-équation schéma conventionnel oxydation réduction",
   "integrales-sm": "intégrale borne variable F(x) dérivée d’une intégrale aire fonction changement de variable arctan limite primitive",
+  "energie-pendules": "énergie potentielle de torsion pendule pesant simple mécanique cinétique travail du couple de torsion conservation diagramme osciller tourner barre lancée",
   "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
   dosage: "titrage pH équivalence",

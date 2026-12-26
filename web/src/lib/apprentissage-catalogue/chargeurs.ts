@@ -79,4 +79,5 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   piles: () => import("./piles").then((m) => m.PILES),
   "evolution-populations": () => import("./evolution-populations").then((m) => m.EVOLUTION_POPULATIONS),
   "integrales-sm": () => import("./integrales-sm").then((m) => m.INTEGRALES_SM),
+  "energie-pendules": () => import("./energie-pendules").then((m) => m.ENERGIE_PENDULES),
 };

@@ -51,6 +51,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 15 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
 | 15 | La réponse immunitaire spécifique | `immunite-reponse` | `antigravity/relecture-immunite-reponse` | à faire | | |
 | 15 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
+| 16 | L'énergie des pendules | `energie-pendules` | `antigravity/relecture-energie-pendules` | à faire | | |
 | 15 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
 | 16 | Anneaux, corps, espaces vectoriels | `structures-corps` | `antigravity/relecture-structures-corps` | à faire | | |
 
