@@ -26,7 +26,7 @@ export function scenesGraphes(ctx, O, { FIN = [] }) {
   const douce = (L, R) => { const P = L.map(([k, t]) => [R.X(t), R.Y(k)]); if (P.length < 3) return `M${P.map((q) => q.map(f1).join(" ")).join(" L")}`; let d = `M${P[0].map(f1).join(" ")}`; for (let i = 0; i < P.length - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], e = P[Math.min(P.length - 1, i + 2)]; d += ` C${f1(b[0] + (c[0] - a[0]) / 6)} ${f1(b[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (e[0] - b[0]) / 6)} ${f1(c[1] - (e[1] - b[1]) / 6)} ${f1(c[0])} ${f1(c[1])}`; } return d; };
 
   scene("profondeur", {
-    p: { jeu: "pt", dom: 0, nom: 0, T: 300, P: 1, pt: 1, g: 0, s: 0, ro: 0, bas: 0, h: 0, sec: 1, geo: 0, z: 0, n: 0, ti: "", su: "" },
+    p: { jeu: "pt", dom: 0, nom: 0, T: 300, P: 1, pt: 1, g: 0, s: 0, ro: 0, bas: 0, h: 0, sec: 1, geo: 0, z: 0, leg: 0, rr: 0, n: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g); this.G = {}; const G = (k) => (this.G[k] = E("g", {}, g));
       { // température, pression, profondeur : les domaines des minéraux
@@ -37,6 +37,7 @@ export function scenesGraphes(ctx, O, { FIN = [] }) {
         this.bas = trait(c, `M${R.X(0)} ${R.Y(0.49)} H${R.X(338)}`, "k-a", 7);
         this.gd = E("g", {}, c); this.gh = trait(this.gd, "", "k-a", 5, "10 10"); this.gv = trait(this.gd, "", "k-a", 5, "10 10");
         this.ro = E("g", {}, c); this.tr = trait(this.ro, "", "ge-halo", 14); this.tr2 = trait(this.ro, "", "k-ink", 7); this.tl = trait(this.ro, "", "k-dim", 5, "4 12"); this.lo = E("circle", { r: 15, class: "s-bg k-ink", "stroke-width": 5 }, this.ro); this.pq = E("circle", { r: 17, class: "s-a k-ink", "stroke-width": 4 }, this.ro); this.pl = fx(this.ro, 0, 0, "à l’écart", "ge-n s-ink", "start");
+        this.rr = [[200, 0.3, "R₁"], [310, 0.9, "R₂"], [464, 1.8, "R₃"]].map(([a, b, t]) => { const gg = E("g", {}, c); E("circle", { cx: R.X(a), cy: R.Y(b), r: 15, class: "s-a k-ink", "stroke-width": 4 }, gg); fx(gg, R.X(a) + 24, R.Y(b) + 14, t, "ge-g s-ink"); return gg; });
         this.pt = E("circle", { r: 16, class: "s-a k-ink", "stroke-width": 4 }, c);
       }
       { // la péridotite : sans eau, avec eau, puis la température sous les volcans
@@ -65,11 +66,11 @@ export function scenesGraphes(ctx, O, { FIN = [] }) {
     },
     render() {
       const p = this.p, R = this.R, S = this.S; this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0);
-      show(this.dom, p.dom); show(this.noms, p.dom * (1 - p.ro * 0)); show(this.fac, p.nom); show(this.bas, p.bas);
+      show(this.dom, p.dom); show(this.noms, p.dom * (1 - p.ro) * (1 - clamp(p.rr, 0, 1))); this.rr.forEach((x, i) => show(x, clamp(p.rr - i, 0, 1))); show(this.fac, p.nom); show(this.bas, p.bas);
       const x = R.X(p.T), y = R.Y(p.P); show(this.pt, p.pt); this.pt.setAttribute("cx", f1(x)); this.pt.setAttribute("cy", f1(y)); show(this.gd, p.g); this.gh.setAttribute("d", `M${R.X(0)} ${f1(y)} H${f1(x)}`); this.gv.setAttribute("d", `M${f1(x)} ${R.Y(0)} V${f1(y)}`);
       show(this.ro, p.ro); { const L = [], M = []; for (let i = 0; i <= 40; i++) { const q = trajet((p.s * i) / 40); L.push(`${f1(R.X(q.T))} ${f1(R.Y(q.P))}`); M.push(`${f1(R.X(loin(q.km)))} ${f1(R.Y(q.P))}`); } this.tr.setAttribute("d", `M${L.join(" L")}`); this.tr2.setAttribute("d", `M${L.join(" L")}`); this.tl.setAttribute("d", `M${M.join(" L")}`); const q = trajet(p.s), xl = R.X(loin(q.km)), yy = R.Y(q.P); this.pq.setAttribute("cx", f1(R.X(q.T))); this.pq.setAttribute("cy", f1(yy)); this.lo.setAttribute("cx", f1(xl)); this.lo.setAttribute("cy", f1(yy)); this.pl.setAttribute("x", f1(Math.min(xl - 10, 760))); this.pl.setAttribute("y", f1(yy + 56)); }
       show(this.sec, p.sec); show(this.ls, p.sec); show(this.eau, p.h > 0.01 ? 1 : 0); show(this.le, clamp(p.h * 2 - 1, 0, 1)); { const L = SOLIDUS.eau.map(([k, t]) => [k, lerp(interp(SOLIDUS.sec, k), t, p.h)]); this.eau.setAttribute("d", douce(L, S)); this.le.setAttribute("x", f1(S.X(1330))); this.le.setAttribute("y", f1(S.Y(200))); this.le.setAttribute("text-anchor", "end"); }
-      show(this.geo, p.geo); show(this.lg, p.geo); show(this.z, p.z); show(this.p2, p.pt); show(this.sol, 1 - p.geo);
+      show(this.geo, p.geo); show(this.lg, p.geo); show(this.z, p.z); show(this.p2, p.pt); show(this.sol, p.leg); show(this.liq, p.leg);
       for (const k in this.D17) show(this.D17[k], String(Math.round(p.n)) === k ? 1 : 0);
     },
   });
