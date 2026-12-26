@@ -337,7 +337,7 @@ const mots = {
   anatexie: { t: "anatexie", d: "La fusion partielle, en profondeur, des roches de la croûte continentale. Elle donne un magma granitique." },
   "granite-anatexie": { t: "granite d’anatexie", d: "Un granite qui a durci presque là où son magma est né. Il passe peu à peu à la migmatite, puis au gneiss." },
   "granite-intrusif": { t: "granite intrusif", d: "Un granite dont le magma est monté dans d’autres roches. Son bord est net, et il a cuit ses voisines." },
-  aureole: { t: "auréole de métamorphisme", d: "Au bac : « zone qui entoure le granite intrusif et résulte d’un métamorphisme de contact. » (2022, rattrapage)" },
+  aureole: { t: "auréole de métamorphisme", d: "L’anneau de roches cuites autour d’un granite intrusif." },
   corneenne: { t: "cornéenne", d: "La roche la plus cuite de l’auréole, contre le granite. Dure, sans feuillets." },
   grenue: { t: "structure grenue", d: "Des cristaux visibles à l’œil nu, serrés les uns contre les autres : le magma a refroidi lentement." },
 };

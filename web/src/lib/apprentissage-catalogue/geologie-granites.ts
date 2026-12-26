@@ -59,7 +59,7 @@ export const GEOLOGIE_GRANITES: CatalogueLecon = {
     zaer: { capacites: CARTE, juste: 1, options: [{ t: "D’anatexie : ces schistes ont fo", e: "geo.granites-confondus" }, { t: "Intrusif : un magma a coupé et c", e: "aucune" }, { t: "Volcanique : une lave a recouver", e: "geo.granite-lave" }] },
     "bac23-tableau": { capacites: ROCHES, juste: 1, options: [{ t: "Disparaît : l’andalousite. Appar", e: "geo.apparait-disparait" }, { t: "Disparaissent : l’andalousite et", e: "aucune" }, { t: "Disparaissent : la sillimanite e", e: "geo.apparait-disparait" }] },
     "bac23-geotherme": { capacites: GRAPHIQUE, juste: 2, options: [{ t: "Les trois roches sont dans les P", e: "geo.paysage-pris-pour-indice" }, { t: "Les trois points tombent sur la", e: "geo.types-metamorphisme" }, { t: "Les trois points tombent sur la", e: "aucune" }] },
-    "bac25-type": { capacites: TYPES, juste: 2, options: [{ t: "Dynamique", e: "geo.types-metamorphisme" }, { t: "Thermodynamique", e: "geo.contact-par-pression" }, { t: "Thermique", e: "aucune" }] },
+    "bac25-type": { capacites: TYPES, juste: 2, options: [{ t: "Un métamorphisme dynamique", e: "geo.types-metamorphisme" }, { t: "Un métamorphisme thermodynamique", e: "geo.contact-par-pression" }, { t: "Un métamorphisme thermique", e: "aucune" }] },
   },
   gabarits: {
     "serie-structure": {
@@ -91,14 +91,15 @@ export const GEOLOGIE_GRANITES: CatalogueLecon = {
       capacites: ["svt-svt 6.3.3", "svt-pc 4.3.3", "svt-svt 6.3.4", "svt-pc 4.3.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "la plus petite valeur donnée pour la plus grande": "inattention",
+        "l’axe de la pression lu à l’envers": "geo.sens-pression",
         "un type de métamorphisme pris pour un autre": "geo.types-metamorphisme",
         "le lieu d’un métamorphisme mal choisi": "geo.types-metamorphisme",
-        "l’axe de la pression lu à l’envers": "geo.sens-pression",
       },
     },
     "fusion": {
       capacites: ["svt-svt 6.4.2", "svt-pc 4.4.2"], niveau: 2, optionsQcm: 3,
       erreurs: {
+        "le point lu à la place de la courbe": "inattention",
         "le mauvais côté de la courbe de fusion": "geo.cote-du-solidus",
         "une fusion partielle prise pour totale": "geo.fusion-totale",
         "un granite pris pour une lave": "geo.granite-lave",
@@ -122,7 +123,7 @@ export const GEOLOGIE_GRANITES: CatalogueLecon = {
       },
     },
     "partie-un": {
-      capacites: ["svt-svt 6.3.1", "svt-pc 4.3.1", "svt-svt 6.4.1", "svt-pc 4.4.1", "svt-svt 6.4.3", "svt-pc 4.4.3"], niveau: 1, optionsQcm: 2,
+      capacites: ["svt-svt 6.3.1", "svt-pc 4.3.1", "svt-svt 6.3.4", "svt-pc 4.3.4", "svt-svt 6.4.1", "svt-pc 4.4.1", "svt-svt 6.4.3", "svt-pc 4.4.3"], niveau: 1, optionsQcm: 2,
       erreurs: {
         "un item lu trop vite": "aucune",
         "le métamorphisme de contact attribué à la pression": "geo.contact-par-pression",

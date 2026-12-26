@@ -8,18 +8,19 @@
  */
 import { PAL_EXO as C } from "../cycles-outils.js";
 import { ALUMINE, FUSION, ZONES3, domaineDe, typeDe, fusionA, interp } from "../geologie-granites-outils.js";
+import { proche } from "./nombre.js";
 
 const X = {
   structure: "schistosité, foliation et structure grenue confondues", ordre: "l’ordre de la série métamorphique", magma: "une roche métamorphique prise pour une roche de magma", lave: "un granite pris pour une lave",
   echange: "ce qui apparaît et ce qui disparaît échangés", oubli: "un minéral oublié", decrire: "décrire au lieu d’expliquer", direct: "un minéral cru changé directement en un autre",
   domaine: "un domaine pris pour son voisin", sens: "l’axe de la pression lu à l’envers", type: "un type de métamorphisme pris pour un autre", lieu: "le lieu d’un métamorphisme mal choisi", extreme: "la plus petite valeur donnée pour la plus grande",
-  cote: "le mauvais côté de la courbe de fusion", total: "une fusion partielle prise pour totale", granite: "un granite pris pour l’autre", neutre: "un fait qui ne prouve rien pris pour un indice",
+  cote: "le mauvais côté de la courbe de fusion", autrePoint: "le point lu à la place de la courbe", total: "une fusion partielle prise pour totale", granite: "un granite pris pour l’autre", neutre: "un fait qui ne prouve rien pris pour un indice",
   pression: "le métamorphisme de contact attribué à la pression", legende: "deux éléments du schéma échangés", histoire: "les étapes dans le désordre", def: "un item lu trop vite",
 };
 const cap = (...L) => L.flatMap((c) => [`svt-svt ${c}`, `svt-pc 4${c.slice(1)}`]);
 /** Un QCM : [texte, juste ?, explication, erreur], mélangé. */
 const qcm = (h, q, L, indice) => ({ type: "qcm", q, ...(indice ? { indice } : {}), options: h.melange(L.map(([t, ok, fb, erreur]) => (ok ? { t, ok: true, ...(fb ? { fb } : {}) } : { t, fb, ...(erreur ? { erreur } : {}) }))) });
-const nombre = (q, reponse, abs, unite, indice, pieges = []) => ({ type: "nombre", q, reponse, tol: { abs }, unite, indice, pieges: pieges.filter((p) => Math.abs(p.v - reponse) > abs) });
+const nombre = (q, reponse, abs, unite, indice, pieges = []) => ({ type: "nombre", q, reponse, tol: { abs }, unite, indice, pieges: pieges.filter((p) => !proche(p.v, reponse, { abs })) });
 /** Un item du bac : ses mots, ses choix mélangés, sans le signe qui ferme chaque choix. */
 const item = (h, q, L) => qcm(h, q, L.map(([t, ok, fb, e]) => [t.replace(/\s*[;.]$/, ""), !!ok, fb, e || X.def]));
 const fr = (v, d = 2) => String(Number(v.toFixed(d))).replace(".", ",");
@@ -31,7 +32,7 @@ const et = (L) => (L.length > 1 ? `${L.slice(0, -1).join(", ")} et ${L[L.length 
 const LE = { chlorite: "la chlorite", biotite: "la biotite", muscovite: "la muscovite", "feldspath potassique": "le feldspath potassique", andalousite: "l’andalousite", disthène: "le disthène", sillimanite: "la sillimanite" };
 const DE = { andalousite: "de l’andalousite", disthène: "du disthène", sillimanite: "de la sillimanite" };
 /** un tirage recommencé jusqu'à ce qu'il convienne */
-const tirer = (f, bon) => { for (let i = 0; i < 400; i++) { const v = f(); if (bon(v)) return v; } return f(); };
+const tirer = (f, bon) => { for (let i = 0; i < 4000; i++) { const v = f(); if (bon(v)) return v; } return f(); };
 /** loin des frontières : les quatre voisins ont la même réponse */
 const loin = (f, T, P, dT = 25, dP = 0.05) => [[dT, 0], [-dT, 0], [0, dP], [0, -dP]].every(([a, b]) => f(T + a, P + b) === f(T, P));
 
@@ -53,14 +54,15 @@ const PR = [0, 0.2, 0.4, 0.6, 0.8, 1], TR = [300, 400, 500, 600, 700, 800];
 const trace = (R, L, o) => lg(L.map(([t, p]) => [R.X(t), R.Y(p)]), o);
 /** les trois domaines de l'andalousite, du disthène et de la sillimanite */
 const troisDomaines = (R) => trace(R, [[300, interp(ALUMINE.and_dis, 300)], ALUMINE.triple], { w: 2.2 }) + trace(R, ALUMINE.and_sil, { w: 2.2 }) + trace(R, [ALUMINE.triple, [792, 0.99]], { w: 2.2 });
-const nomsDomaines = (R, L = [["andalousite", 440, 0.1], ["disthène", 400, 0.72], ["sillimanite", 712, 0.52]]) => L.map(([t, a, b]) => txt(R.X(a), R.Y(b), t)).join("");
+const NOMS_AL = [["andalousite", 440, 0.1], ["disthène", 400, 0.72], ["sillimanite", 712, 0.52]];
+const nomsDomaines = (R, L = NOMS_AL) => L.map(([t, a, b]) => txt(R.X(a), R.Y(b), t)).join("");
 
 /* ===== 1 : nommer une roche de la série ===== */
 const SERIE = [
   { n: "argile", L: "L’argile" },
-  { n: "schiste", L: "Le schiste", d: ["Elle se fend en feuillets fins. Ses grains sont invisibles à l’œil nu.", "Elle est grise et mate. On la débite en plaques minces, et on ne voit aucun cristal."], st: 0 },
-  { n: "micaschiste", L: "Le micaschiste", d: ["Elle se fend en feuillets. Elle brille : on voit bien ses micas.", "Ses feuillets sont couverts de paillettes brillantes, visibles à l’œil nu."], st: 0 },
-  { n: "gneiss", L: "Le gneiss", d: ["Des lits clairs de quartz et de feldspath alternent avec des lits sombres de mica.", "Elle est rayée : une bande claire, une bande sombre, et ainsi de suite."], st: 1 },
+  { n: "schiste", L: "Le schiste", d: ["Des feuillets fins. Des grains invisibles à l’œil nu.", "Une roche grise et mate, qu’on débite en plaques minces. On ne voit aucun cristal."], st: 0 },
+  { n: "micaschiste", L: "Le micaschiste", d: ["Des feuillets qui brillent : on voit bien les micas.", "Des feuillets couverts de paillettes brillantes, visibles à l’œil nu."], st: 0 },
+  { n: "gneiss", L: "Le gneiss", d: ["Des lits clairs de quartz et de feldspath alternent avec des lits sombres de mica.", "Une roche rayée : une bande claire, une bande sombre, et ainsi de suite."], st: 1 },
 ];
 const STRUCT = ["La schistosité", "La foliation", "La structure grenue", "La structure microlitique"];
 const ex1 = {
@@ -72,7 +74,7 @@ const ex1 = {
       questions: [
         qcm(h, "Quelle est cette roche ?", [[R.L, true, "Oui : la description correspond."], ...faux.map((x) => [x.L, false, `${x.L} : ${x.d[0][0].toLowerCase()}${x.d[0].slice(1)}`, X.ordre]), [g[0], false, g[1], X.magma]], "Cherche d’abord : des feuillets, ou des lits de deux couleurs ?"),
         qcm(h, "Comment s’appelle sa structure ?", STRUCT.map((t, i) => [t, i === R.st, i === R.st ? (i ? "Oui : des lits clairs et des lits sombres." : "Oui : des feuillets fins et parallèles.") : i > 1 ? "C’est la structure d’une roche née d’un magma." : i ? "La foliation demande des lits de deux couleurs." : "La schistosité, ce sont des feuillets, sans lits de deux couleurs.", X.structure]), "Deux de ces structures appartiennent aux roches de magma."),
-        qcm(h, "Dans la série, quel état vient juste avant ?", h.melange(SERIE.filter((x) => x !== R)).map((x) => { const i = SERIE.indexOf(x); return [x.L, i === k - 1, i === k - 1 ? "Oui : un cran moins transformé." : i > k ? "Cet état est plus transformé, pas moins." : "Il manque un état entre les deux.", X.ordre]; }), "Récite la série depuis l’argile."),
+        qcm(h, "Dans la série, quel état vient juste avant ?", SERIE.map((x) => { const i = SERIE.indexOf(x); return [x.L, i === k - 1, i === k - 1 ? "Oui : un cran moins transformé." : i === k ? "C’est la roche de la question. On cherche l’état d’avant." : i > k ? "Cet état est plus transformé, pas moins." : "La série passe encore par un autre état avant notre roche.", X.ordre]; }), "Récite la série depuis l’argile."),
       ],
       correction: [{ t: `${R.L}. ${R.d[0]}` }, { t: `Sa structure est ${R.st ? "la foliation" : "la schistosité"}.` }, { t: `La série : argile, schiste, micaschiste, gneiss. Juste avant, il y a ${["l’argile", "le schiste", "le micaschiste"][k - 1]}.` }],
     };
@@ -91,7 +93,7 @@ const ex2 = {
     pts.forEach(([t, p], j) => { s += pt(R.X(t), R.Y(p)) + txt(R.X(t), R.Y(p) + 18, `R${j + 1}`, { w: 700 }); });
     const incomplet = moins.length > 1 ? ph(moins.slice(0, 1), plus) : ph(moins, plus.slice(0, 1)), oublie = moins.length > 1 ? moins[1] : plus[1];
     return {
-      enonce: `Trois roches d’un massif inventé, issues de la même argile.${tab(["minéral", "R1", "R2", "R3"], tous.map((m) => [m, ...M.map((x) => (x.includes(m) ? "+" : "−"))]))}<p>Sur la figure : And, Dist et Sill sont les domaines de l’andalousite, du disthène et de la sillimanite. Courbe 1 : la chlorite laisse la place à la biotite et à la muscovite. Courbe 2 : la muscovite laisse la place au feldspath potassique.</p>`,
+      enonce: `Trois roches d’un massif inventé, issues de la même argile.${tab(["minéral", "R1", "R2", "R3"], tous.map((m) => [m, ...M.map((x) => (x.includes(m) ? "+" : "−"))]))}<p>Sur la figure : And, Dist et Sill sont les domaines de l’andalousite, du disthène et de la sillimanite. Courbe 1 : à droite, plus de chlorite ; la biotite et la muscovite sont stables. Courbe 2 : à droite, plus de muscovite ; le feldspath potassique est stable.</p>`,
       figure: svg(R.H, "Un diagramme : la température en haut, la pression vers le bas, les domaines de trois minéraux, deux courbes en tirets, et trois points R1, R2, R3", s),
       questions: [
         qcm(h, `De ${n[0]} à ${n[1]}, que se passe-t-il ?`, [[ph(moins, plus), true, "Oui : tu as lu chaque ligne, dans le bon sens."], [ph(plus, moins), false, `C’est le passage de ${n[1]} à ${n[0]}.`, X.echange], [incomplet, false, `Il manque un minéral : relis la ligne ${/^[aeiou]/.test(oublie) ? "de l’" : oublie === "feldspath potassique" || oublie === "disthène" ? "du " : "de la "}${oublie}.`, X.oubli]], "Compare les deux colonnes, ligne par ligne."),
@@ -101,7 +103,7 @@ const ex2 = {
           [`Des minéraux disparaissent et d’autres apparaissent : la composition minéralogique de la roche change.`, false, "Cette copie décrit. Elle ne dit pas pourquoi.", X.decrire],
           [`Avec le temps, ${LE[moins[0]]} se transforme directement en ${plus[0]} : la roche change peu à peu.`, false, "Le temps seul ne suffit pas, et le tableau ne dit pas qui devient quoi.", X.direct]], "Cherche la copie qui se sert du diagramme, dans le bon sens."),
       ],
-      correction: [{ t: ph(moins, plus) }, { t: `De ${n[0]} (${pts[i][0]} °C ; ${fr(pts[i][1])} GPa) à ${n[1]} (${pts[i + 1][0]} °C ; ${fr(pts[i + 1][1])} GPa), la température et la pression augmentent.` }, { t: `La roche passe la courbe ${i + 1}${domaineDe(...pts[i]) !== domaineDe(...pts[i + 1]) ? `, et quitte le domaine ${DE[domaineDe(...pts[i])]} pour celui ${DE[domaineDe(...pts[i + 1])]}` : ""}. Les minéraux des domaines quittés disparaissent, ceux des domaines atteints apparaissent.` }],
+      correction: [{ t: ph(moins, plus) }, { t: `De ${n[0]} (${pts[i][0]} °C ; ${fr(pts[i][1])} GPa) à ${n[1]} (${pts[i + 1][0]} °C ; ${fr(pts[i + 1][1])} GPa), la température et la pression augmentent.` }, { t: `La roche passe la courbe ${i + 1} : elle quitte le domaine ${i ? "de la muscovite pour celui du feldspath potassique" : "de la chlorite pour celui de la biotite et de la muscovite"}.${domaineDe(...pts[i]) !== domaineDe(...pts[i + 1]) ? ` Elle quitte aussi le domaine ${DE[domaineDe(...pts[i])]} pour celui ${DE[domaineDe(...pts[i + 1])]}.` : ""} Les minéraux des domaines quittés disparaissent, ceux des domaines atteints apparaissent.` }],
     };
   },
 };
@@ -111,17 +113,19 @@ const TROIS = ["andalousite", "disthène", "sillimanite"];
 const ex3 = {
   id: "alumine", titre: "Le minéral stable", niveau: 1, capacites: cap("6.3.2"), erreurs: [X.domaine, X.sens],
   gen(h) {
-    const but = h.pick(TROIS), bon = ([t, p]) => loin(domaineDe, t, p, 30, 0.06), [T, P] = tirer(() => [h.int(35, 76) * 10, h.int(2, 18) / 20], (v) => domaineDe(...v) === but && bon(v));
-    const parP = h.pick([true, false]), v2 = tirer(() => (parP ? [T, h.int(2, 18) / 20] : [h.int(35, 76) * 10, P]), (v) => bon(v) && domaineDe(...v) !== but && (parP ? Math.abs(v[1] - P) > 0.15 : Math.abs(v[0] - T) > 60));
-    const possible = domaineDe(...v2) !== but, [T2, P2] = possible ? v2 : [T, P], b2 = domaineDe(T2, P2), R = repere({ T: TR, p: PR }), s = R.s + troisDomaines(R) + nomsDomaines(R) + pt(R.X(T), R.Y(P)) + txt(R.X(T) + 9, R.Y(P) - 6, "M", { w: 700, s: 15, a: "start" });
-    const opts = (b, t, p) => TROIS.map((m) => [Maj(LE[m]), m === b, m === b ? `Oui : (${t} °C ; ${fr(p)} GPa) tombe dans son domaine.` : `Place le point : ${t} °C en haut, ${fr(p)} GPa à gauche. Il n’est pas dans le domaine ${DE[m]}.`, X.domaine]);
-    const change = parP ? `La température reste à ${T} °C. La pression passe à ${fr(P2)} GPa.` : `La pression reste à ${fr(P)} GPa. La température passe à ${T2} °C.`;
+    // loin des frontières, et jamais sur le nom d'un domaine
+    const libre = ([t, p]) => NOMS_AL.every(([, a, b]) => Math.abs(p - b) > 0.09 || t < a - 110 || t > a + 80), bon = (v) => loin(domaineDe, ...v, 30, 0.06), but = h.pick(TROIS);
+    const { M: [T, P], N: [T2, P2], parP } = tirer(() => { const M = [h.int(35, 76) * 10, h.int(2, 18) / 20], parP = h.pick([true, false]); return { M, parP, N: parP ? [M[0], h.int(2, 18) / 20] : [h.int(35, 76) * 10, M[1]] }; },
+      ({ M, N, parP }) => domaineDe(...M) === but && domaineDe(...N) !== but && bon(M) && bon(N) && libre(M) && (parP ? Math.abs(N[1] - M[1]) > 0.15 : Math.abs(N[0] - M[0]) > 60));
+    const b2 = domaineDe(T2, P2), R = repere({ T: TR, p: PR }), s = R.s + troisDomaines(R) + nomsDomaines(R) + pt(R.X(T), R.Y(P)) + txt(R.X(T) + 9, R.Y(P) - 6, "M", { w: 700, s: 15, a: "start" });
+    const opts = (b, t, p) => TROIS.map((m) => [Maj(LE[m]), m === b, m === b ? `Oui : (${t} °C ; ${fr(p)} GPa) tombe dans son domaine.` : `Le point n’est pas dans le domaine ${DE[m]}. Suis les lignes autour de lui.`, X.domaine]);
+    const change = parP ? `La température ne change pas. La pression passe à ${fr(P2)} GPa.` : `La pression ne change pas. La température passe à ${T2} °C.`;
     return {
       enonce: "Le point M donne les conditions où une roche s’est transformée. L’exemple est inventé.", figure: svg(R.H, "Un diagramme : la température en haut, la pression vers le bas, trois domaines qui se touchent en un point, et un point M", s),
       questions: [
-        nombre("Quelle est la pression au point M ?", P, 0.05, "GPa", "Va tout droit vers la gauche. Entre deux nombres, il y a 0,2 GPa."),
+        nombre("Quelle est la pression au point M ?", P, 0.05, "GPa", "Va tout droit vers la gauche. Entre deux nombres, il y a 0,2 GPa.", [{ v: Math.round((1 - P) * 100) / 100, fb: "Le zéro est en haut : la pression augmente vers le bas.", erreur: X.sens }]),
         qcm(h, "Quel minéral est stable au point M ?", opts(but, T, P), "Dans quel domaine le point est-il posé ?"),
-        qcm(h, `${change} Quel minéral est stable maintenant ?`, opts(b2, T2, P2).map((o) => (!o[1] && o[0] === Maj(LE[but]) ? [o[0], false, "C’était le minéral du départ. Déplace le point.", X.sens] : o)), parP ? "Déplace le point tout droit. Vers le bas, la pression augmente." : "Déplace le point sur le côté. Vers la droite, la température augmente."),
+        qcm(h, `${change} Quel minéral est stable maintenant ?`, opts(b2, T2, P2).map((o) => (!o[1] && o[0] === Maj(LE[but]) ? [o[0], false, "C’était le minéral du départ. Déplace le point.", X.domaine] : o)), parP ? "Déplace le point tout droit. Vers le bas, la pression augmente." : "Déplace le point sur le côté. Vers la droite, la température augmente."),
       ],
       correction: [{ t: `M est à ${T} °C et ${fr(P)} GPa. Un écart de 0,05 GPa est accepté.` }, { t: `M est dans le domaine ${DE[but]}.` }, { t: `${change} Le nouveau point est dans le domaine ${DE[b2]}.` }],
     };
@@ -131,12 +135,12 @@ const ex3 = {
 /* ===== 4 : le type de métamorphisme ===== */
 const LIEUX = { dynamique: "Dans une plaque qui plonge", thermodynamique: "Dans une croûte épaissie", thermique: "Autour d’un granite intrusif" };
 const NT = ["dynamique", "thermodynamique", "thermique"];
-const dansZone = (k) => ([t, p]) => typeDe(t, p) === k && loin(typeDe, t, p, 25, 0.04) && (k !== "dynamique" || t > interp([[0.37, 160], [0.735, 225], [1.2, 240]], p));
+const dansZone = (k) => ([t, p]) => typeDe(t, p) === k && loin(typeDe, t, p, 25, 0.04) && (k !== "dynamique" || t > interp([[0.37, 160], [0.735, 225], [1.2, 240]], p)) && [[215, 1.1], [755, 1.1], [755, 0.08]].every(([a, b]) => Math.abs(t - a) > 110 || Math.abs(p - b) > 0.1);
 const ex4 = {
   id: "type-metamorphisme", titre: "Trois roches, un métamorphisme", niveau: 2, capacites: cap("6.3.3", "6.3.4"), erreurs: [X.type, X.lieu, X.extreme, X.sens],
   gen(h) {
     const k = h.pick(NT), haut = h.pick([true, false]), un = () => tirer(() => [h.int(18, 74) * 10, h.int(2, 21) / 20], dansZone(k));
-    const L = tirer(() => [un(), un(), un()].sort((a, b) => a[0] - b[0]), ([a, b, c]) => b[0] - a[0] >= 60 && c[0] - b[0] >= 60 && [a, b, c].every(dansZone(k))) || [un(), un(), un()];
+    const L = tirer(() => [un(), un(), un()].sort((a, b) => a[0] - b[0]), ([a, b, c]) => { const Q = [a[1], b[1], c[1]]; return b[0] - a[0] >= 60 && c[0] - b[0] >= 60 && [a, b, c].every(dansZone(k)) && Math.max(...Q) - Math.min(...Q) > 0.09 && (k !== "thermodynamique" || (b[1] > a[1] && c[1] > b[1])); });
     const Pm = Math.max(...L.map((x) => x[1])), Pn = Math.min(...L.map((x) => x[1])), Tm = Math.max(...L.map((x) => x[0])), Tn = Math.min(...L.map((x) => x[0]));
     const R = repere({ T: [0, 200, 400, 600, 800], p: [0, 0.2, 0.4, 0.6, 0.8, 1, 1.2], haut, H: 290 }); let s = R.s + ZONES3.map((z, i) => trace(R, z.pts, { z: 1, f: 0.05 + 0.06 * i, w: 1.8 })).join("") + ZONES3.map((z, i) => num(R.X(i ? 755 : 215), R.Y([1.1, 1.1, 0.08][i]), String(i + 1))).join("");
     L.forEach(([t, p], i) => { s += pt(R.X(t), R.Y(p)) + (i === 1 ? txt(R.X(t), R.Y(p) - 9, "R2", { w: 700 }) : txt(R.X(t) + (i ? 8 : -8), R.Y(p) + 5, `R${i + 1}`, { a: i ? "start" : "end", w: 700 })); });
@@ -147,7 +151,7 @@ const ex4 = {
         nombre("Quelle est la température la plus haute des trois roches ?", Tm, 25, "°C", "Prends la roche la plus à droite, et lis l’axe des températures.", [{ v: Tn, fb: "C’est la température la plus basse des trois.", erreur: X.extreme }]),
         nombre("Quelle est la pression la plus haute des trois roches ?", Pm, 0.05, "GPa", `Ici, la pression augmente vers le ${haut ? "haut" : "bas"}. Entre deux nombres, il y a 0,2 GPa.`, [{ v: Pn, fb: "C’est la pression la plus basse des trois. Regarde le sens de l’axe.", erreur: X.sens }]),
         qcm(h, "Quel métamorphisme ces roches ont-elles subi ?", NT.map((t, i) => [Maj(t), t === k, t === k ? `Oui : les trois points sont dans la zone ${i + 1}.` : `C’est la zone ${i + 1}. Les trois points n’y sont pas.`, X.type]), "Lis le numéro de la zone où sont les points."),
-        qcm(h, "Où trouve-t-on ce métamorphisme ?", NT.map((t) => [LIEUX[t], t === k, t === k ? `Oui. ${pour[t]}` : `Là, c’est l’autre cas. ${pour[t]}`, X.lieu]), "La pression et la température sont-elles hautes, ou basses ?"),
+        qcm(h, "Où trouve-t-on ce métamorphisme ?", NT.map((t) => [LIEUX[t], t === k, t === k ? `Oui. ${pour[t]}` : `Là, c’est un autre cas. ${pour[t]}`, X.lieu]), "La pression et la température sont-elles hautes, ou basses ?"),
       ],
       correction: [{ t: `De ${Tn} à ${Tm} °C, et de ${fr(Pn)} à ${fr(Pm)} GPa. Un écart de 25 °C et de 0,05 GPa est accepté.` }, { t: `Les trois points sont dans la zone ${NT.indexOf(k) + 1} : métamorphisme ${k}.` }, { t: `${LIEUX[k]}. ${pour[k].replace(/^Zone \d : /, "").replace(/^./, (c) => c.toUpperCase())}` }],
     };
@@ -156,15 +160,15 @@ const ex4 = {
 
 /* ===== 5 : fondu, ou pas ? ===== */
 const ex5 = {
-  id: "fusion", titre: "Le gneiss et sa courbe", niveau: 2, capacites: cap("6.4.2"), erreurs: [X.cote, X.total, X.lave],
+  id: "fusion", titre: "Le gneiss et sa courbe", niveau: 2, capacites: cap("6.4.2"), erreurs: [X.cote, X.autrePoint, X.total, X.lave],
   gen(h) {
     const P = h.int(3, 18) / 20, S = Math.round(fusionA(P)), fond = h.pick([true, false]), T = fond ? Math.min(790, Math.round((S + h.int(5, 9) * 10) / 10) * 10) : Math.round((S - h.int(6, 13) * 10) / 10) * 10;
-    const R = repere({ T: [500, 600, 700, 800], p: PR }), C4 = FUSION.map(([p, t]) => [t, p]).filter(([, p]) => p <= 1), s = R.s + trace(R, [...C4, [fusionA(1), 1]], { w: 2.4, t: "8 5" }) + txt(R.X(735), R.Y(0.93), "début de la fusion", {}) + pt(R.X(T), R.Y(P)) + txt(R.X(T) + 9, R.Y(P) + 5, "G", { w: 700, s: 15, a: "start" });
+    const R = repere({ T: [500, 600, 700, 800], p: PR }), C4 = FUSION.map(([p, t]) => [t, p]).filter(([, p]) => p <= 1), s = R.s + trace(R, [...C4, [fusionA(1), 1]], { w: 2.4, t: "8 5" }) + txt(R.X(650), R.Y(0.06), "début de la fusion", {}) + pt(R.X(T), R.Y(P)) + txt(R.X(T) + 9, R.Y(P) + 5, "G", { w: 700, s: 15, a: "start" });
     return {
       enonce: `Un gneiss G est à ${fr(P)} GPa et à ${T} °C. En tirets, la courbe où ce gneiss commence à fondre. L’exemple est inventé.`, figure: svg(R.H, "Un diagramme : la température en haut, la pression vers le bas, la courbe du début de la fusion en tirets, et un point G", s),
       questions: [
-        nombre(`À ${fr(P)} GPa, à quelle température ce gneiss commence-t-il à fondre ?`, S, 20, "°C", "Pars de la pression, va jusqu’aux tirets, puis monte tout droit.", [{ v: T, fb: "C’est la température de G. On cherche celle de la courbe, à la même pression.", erreur: X.cote }]),
-        qcm(h, `Dans quel état est G, à ${T} °C ?`, [["Tout solide", !fond, fond ? "G est à droite de la courbe : il fait assez chaud pour qu’une partie fonde." : "Oui : G est à gauche de la courbe.", X.cote], ["En partie liquide", fond, fond ? "Oui : G est à droite de la courbe." : "G est à gauche de la courbe : il ne fait pas assez chaud.", X.cote], ["Tout liquide", false, "La courbe marque le début de la fusion. Tous les minéraux ne fondent pas à la même température.", X.total]], "De quel côté de la courbe est G ?"),
+        nombre(`À ${fr(P)} GPa, à quelle température ce gneiss commence-t-il à fondre ?`, S, 20, "°C", "Pars de la pression, va jusqu’aux tirets, puis monte tout droit.", [{ v: T, fb: "C’est la température de G. On cherche celle de la courbe, à la même pression.", erreur: X.autrePoint }]),
+        qcm(h, `Dans quel état est G, à ${T} °C ?`, [["Tout solide", !fond, fond ? "G est à droite de la courbe : il fait assez chaud pour qu’une partie fonde." : "Oui : G est à gauche de la courbe.", X.cote], ["En partie liquide", fond, fond ? "Oui : G est à droite de la courbe." : "G est à gauche de la courbe : il ne fait pas assez chaud.", X.cote], ["Tout liquide", false, fond ? "La courbe marque le début de la fusion. Tous les minéraux ne fondent pas à la même température." : "G est à gauche de la courbe : rien n’a fondu.", fond ? X.total : X.cote]], "De quel côté de la courbe est G ?"),
         qcm(h, "G refroidit ensuite lentement, sur place. Quelle roche trouve-t-on ?", [["Un gneiss", !fond, fond ? "Une partie avait fondu : elle a laissé des poches claires." : "Oui : rien n’avait fondu.", X.cote], ["Une migmatite", fond, fond ? "Oui : des lits de gneiss, et des poches de granite." : "Il aurait fallu qu’une partie fonde.", X.cote], ["Une andésite", false, "L’andésite est une lave : elle refroidit vite, en surface.", X.lave]], "Pars de ta réponse à la question précédente."),
       ],
       correction: [{ t: `À ${fr(P)} GPa, la courbe est à ${Math.round(S / 10) * 10} °C environ. Un écart de 20 °C est accepté.` }, { t: `G est à ${T} °C : à ${fond ? "droite" : "gauche"} de la courbe, donc ${fond ? "en partie liquide" : "tout solide"}.` }, { t: fond ? "La partie liquide durcit au milieu du gneiss : c’est une migmatite, née par anatexie." : "Sans fusion, la roche reste un gneiss." }],
@@ -175,7 +179,7 @@ const ex5 = {
 /* ===== 6 : quel granite ? ===== */
 const FAITS = {
   intrusif: ["Son bord est net : il coupe les couches de schiste.", "Tout autour, les roches sont cuites, sur 1 km environ.", "Des veines de granite entrent dans les schistes voisins.", "Contre lui, on trouve des cornéennes."],
-  anatexie: ["On passe du gneiss au granite sans voir de limite.", "Autour de lui, on trouve des migmatites.", "Des lits de gneiss se perdent dans le granite.", "Tout autour, la région entière est faite de gneiss."],
+  anatexie: ["On passe du gneiss au granite sans voir de limite.", "Autour de lui, on trouve des migmatites.", "Des lits de gneiss se perdent dans le granite.", "Tout autour, il y a du gneiss, et aucune roche cuite."],
 };
 const NEUTRES = ["Il contient du quartz, des feldspaths et du mica.", "Ses cristaux sont visibles à l’œil nu.", "Une rivière le traverse du nord au sud.", "Il forme aujourd’hui une colline arrondie."];
 const croix = (x, y) => lg([[x - 4, y], [x + 4, y]], { w: 1.6 }) + lg([[x, y - 4], [x, y + 4]], { w: 1.6 });
@@ -191,11 +195,11 @@ const ex6 = {
   gen(h) {
     const k = h.pick(["intrusif", "anatexie"]), intr = k === "intrusif", deux = h.melange(FAITS[k]).slice(0, 2), nt = h.pick(NEUTRES), L = h.melange([...deux, nt]), LT = ["A", "B", "C"], j = L.indexOf(nt);
     return {
-      enonce: `Un massif de granite inventé. Croix : granite. ${intr ? "Traits fins : schistes. Bande grise : roches cuites." : "Lignes ondulées : gneiss."}${liste(L.map((x, i) => `<b>${LT[i]}</b> : ${x}`))}`, figure: svg(190, intr ? "Une carte : un massif de granite ovale au bord net, une bande grise autour, des schistes plus loin" : "Une carte : du gneiss d’un côté, et des croix de granite de plus en plus serrées de l’autre côté", carte(intr, h.pick([true, false]))),
+      enonce: `Un massif de granite inventé. Croix : granite. ${intr ? "Traits fins : schistes. Bande grise : roches cuites." : "Lignes ondulées : gneiss."} Sur le terrain, on a aussi noté :${liste(L.map((x, i) => `<b>${LT[i]}</b> : ${x}`))}`, figure: svg(190, intr ? "Une carte : un massif de granite ovale au bord net, une bande grise autour, des schistes plus loin" : "Une carte : du gneiss d’un côté, et des croix de granite de plus en plus serrées de l’autre côté", carte(intr, h.pick([true, false]))),
       questions: [
         qcm(h, "Quel est ce granite ?", [["Un granite intrusif", intr, intr ? "Oui : son magma est venu d’ailleurs." : "Un magma venu d’ailleurs laisserait un bord net.", X.granite], ["Un granite d’anatexie", !intr, intr ? "Il passerait peu à peu au gneiss, sans bord net." : "Oui : il est né sur place.", X.granite], ["Un granite volcanique", false, "Un granite refroidit en profondeur. Une lave n’a pas de gros cristaux.", X.lave]], "Regarde le bord, puis les roches voisines."),
         qcm({ melange: (z) => z }, "Quel fait ne sert pas à trancher ?", L.map((x, i) => [`Le fait ${LT[i]}`, i === j, i === j ? "Oui : il serait vrai pour les deux granites." : "Ce fait n’irait pas avec l’autre granite : il sert donc à trancher.", X.neutre]), "Pour chaque fait : serait-il vrai aussi avec l’autre granite ?"),
-        qcm(h, "D’où vient son magma ?", [["De plus bas : il est monté dans des roches déjà solides", intr, intr ? "Oui : c’est pour cela qu’il les coupe et les cuit." : "Il aurait coupé et cuit ses voisines.", X.granite], ["D’ici même : les roches de la région ont fondu en partie", !intr, intr ? "On verrait des migmatites, et pas de bord net." : "Oui : c’est l’anatexie.", X.granite], ["Du manteau : la péridotite a fondu grâce à l’eau d’une plaque", false, "Ce magma-là nourrit les volcans des zones de subduction.", X.lave]], "Le bord net, ou progressif, te donne la réponse."),
+        qcm(h, "D’où vient son magma ?", [["De plus bas : il est monté dans des roches déjà solides", intr, intr ? "Oui : c’est pour cela qu’il les coupe et les cuit." : "Il aurait coupé et cuit ses voisines.", X.granite], ["D’ici même : les roches de la région ont fondu en partie", !intr, intr ? "On verrait des migmatites, et pas de bord net." : "Oui : c’est l’anatexie.", X.granite], ["D’un volcan : une lave a coulé, puis elle a durci en surface", false, "Une lave refroidit vite : elle n’a pas de gros cristaux.", X.lave]], "Le bord net, ou progressif, te donne la réponse."),
       ],
       correction: [{ t: `C’est un granite ${intr ? "intrusif" : "d’anatexie"}. Les faits ${et(LT.filter((_, i) => i !== j))} le montrent.` }, { t: `Le fait ${LT[j]} est vrai pour les deux granites : il ne prouve rien.` }, { t: intr ? "Le magma est monté dans des roches plus froides, puis il a durci lentement." : "Les roches de la région ont fondu en partie, et le magma a durci presque sur place." }],
     };
@@ -235,7 +239,7 @@ const D22 = ["zone qui entoure le granite intrusif et résulte d’un métamorph
 const D23 = ["Roche magmatique à structure grenue caractérisant les zones de subduction.", "Roche métamorphique à structure foliée, issue des roches argileuses.", "Roche magmatique à structure microlitique appartenant à la croûte océanique.", "Roche magmatique à structure grenue appartenant à la croûte océanique.", "Roche magmatique à structure microlitique caractérisant les zones de collision."];
 const PAIRES = [["Auréole métamorphique", D22, 0, "SVT, 2022, rattrapage", "l’anneau de roches cuites autour d’un granite intrusif"], ["Granitoïdes", D22, 3, "SVT, 2022, rattrapage", "la famille du granite, à gros cristaux"], ["Gneiss", D23, 1, "SVT, 2023, rattrapage", "une argile très transformée, à lits clairs et sombres"]];
 const ex8 = {
-  id: "partie-un", titre: "La première partie du bac", niveau: 1, capacites: cap("6.3.1", "6.4.1", "6.4.3"), erreurs: [X.def, X.pression],
+  id: "partie-un", titre: "La première partie du bac", niveau: 1, capacites: cap("6.3.1", "6.3.4", "6.4.1", "6.4.3"), erreurs: [X.def, X.pression],
   gen(h) {
     const Q = h.melange([h.pick(ITEMS), h.pick(ITEMS2)]), [n, D, i, s, p] = h.pick(PAIRES);
     return {
@@ -248,7 +252,7 @@ const ex8 = {
 
 /* ===== 9 : le schéma de synthèse ===== */
 const ELEM = [
-  { n: "granite intrusif", p: [212, 72] }, { n: "auréole de contact", p: [262, 104] }, { n: "gneiss", p: [62, 158] }, { n: "migmatite et granite d’anatexie", p: [150, 206] },
+  { n: "granite intrusif", p: [212, 72] }, { n: "auréole de contact", p: [294, 88] }, { n: "gneiss", p: [62, 158] }, { n: "migmatite et granite d’anatexie", p: [150, 206] },
 ];
 const RAISON = ["Il coupe les couches : son magma est monté", "Cette bande entoure seulement le granite du haut", "Des lits réguliers, sans aucune poche fondue", "Des poches de granite dans des lits de gneiss, tout en bas"];
 function coupeSynthese() {
@@ -259,22 +263,22 @@ function coupeSynthese() {
   [[192, 92], [232, 92], [212, 106]].forEach(([x, y]) => { s += croix(x, y); });
   [[112, 194, 24, 9], [196, 200, 30, 11], [250, 214, 24, 9], [118, 222, 26, 8], [186, 224, 20, 7]].forEach(([x, y, a, b]) => { s += `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${C.bg}" stroke="${C.ink}" stroke-width="1.8"/>${croix(x - 9, y)}${croix(x + 9, y)}`; });
   const fl = (x, d) => lg([[x, 150], [x + 14 * d, 150]], { w: 3 }) + lg([[x + 9 * d, 144], [x + 16 * d, 150], [x + 9 * d, 156]], { w: 3 }); s += fl(3, 1) + fl(337, -1);
-  ELEM.forEach((e, i) => { s += num(e.p[0], e.p[1], String(i + 1)); }); return s;
+  s += lg([[284, 92], [255, 102]], { w: 1.8 }); ELEM.forEach((e, i) => { s += num(e.p[0], e.p[1], String(i + 1)); }); return s;
 }
 const ex9 = {
   id: "synthese", titre: "Un schéma à corriger", niveau: 3, capacites: cap("6.4.5", "6.5.1", "6.5.2"), erreurs: [X.legende, X.histoire, X.granite],
   gen(h) {
     const [a, b] = h.pick([[0, 3], [1, 3], [2, 3], [0, 1], [1, 2]]), noms = ELEM.map((e) => e.n); [noms[a], noms[b]] = [noms[b], noms[a]]; const m = h.pick([a, b]);
-    const pair = (i, j) => `Les noms ${i + 1} et ${j + 1}`, autres = h.melange([[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]].filter(([i, j]) => !(i === a && j === b))).slice(0, 2);
+    const pair = (i, j) => `Les noms ${i + 1} et ${j + 1}`, autres = h.melange([[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]].filter(([i, j]) => (i === m || j === m) && !(i === a && j === b))); // la question 2 dit que le nom m est faux : chaque choix le contient
     const E = ["la croûte s’épaissit", "les roches enfouies deviennent du gneiss", "le gneiss fond en partie", "du magma monte et cuit ses voisines"], ch = (o) => Maj(o.map((i) => E[i]).join(", puis "));
     return {
       enonce: `Un élève a dessiné une collision, puis il a légendé son schéma. Deux noms sont échangés.${liste(noms.map((n, i) => `<b>${i + 1}</b> : ${n}`))}`, figure: svg(244, "Une coupe de croûte épaissie, serrée par deux flèches : des roches en lits, des poches en bas, une masse claire en haut avec une bande autour, et quatre numéros", coupeSynthese()),
       questions: [
-        qcm(h, "Quels noms faut-il échanger ?", [[pair(a, b), true, "Oui : les deux autres noms sont à leur place."], ...autres.map(([i, j]) => { const juste = [i, j].find((q) => q !== a && q !== b); return [pair(i, j), false, `Le nom ${juste + 1} est juste. ${RAISON[juste]}.`, X.legende]; })], "Commence par le numéro 1 : ce granite a-t-il un bord net ?"),
-        qcm(h, `Quel est le vrai nom du numéro ${m + 1} ?`, ELEM.map((e, i) => [Maj(e.n), i === m, i === m ? `Oui. ${RAISON[i]}.` : `C’est le numéro ${i + 1}. ${RAISON[i]}.`, i === 3 || m === 3 ? X.granite : X.legende]), "Regarde le bord, la place et le dessin."),
+        qcm(h, "Quels noms faut-il échanger ?", [[pair(a, b), true, "Oui : les deux autres noms sont à leur place."], ...autres.map(([i, j]) => { const juste = [i, j].find((q) => q !== a && q !== b); return [pair(i, j), false, `Le nom ${juste + 1} est juste. ${RAISON[juste]}.`, X.legende]; })], "Commence par le numéro 1 : que montre le dessin à cet endroit ?"),
+        qcm(h, `Quel est le vrai nom du numéro ${m + 1} ?`, ELEM.map((e, i) => [Maj(e.n), i === m, i === m ? `Oui. ${RAISON[i]}.` : `C’est le numéro ${i + 1}. ${RAISON[i]}.`, (i === 0 && m === 3) || (i === 3 && m === 0) ? X.granite : X.legende]), "Regarde le bord, la place et le dessin."),
         qcm(h, "Quel récit va avec ce schéma ?", [[ch([0, 1, 2, 3]), true, "Oui : chaque étape prépare la suivante."], [ch([0, 2, 1, 3]), false, "Le gneiss doit exister avant de fondre.", X.histoire], [ch([3, 0, 1, 2]), false, "D’où viendrait ce magma, si rien n’a encore fondu ?", X.histoire]], "Demande-toi ce qu’il faut avant chaque étape."),
       ],
-      correction: [{ t: `Les noms ${a + 1} et ${b + 1} sont échangés. ${ELEM.map((e, i) => `${i + 1} : ${e.n}`).join(" ; ")}.` }, { t: `${RAISON[m]}.` }, { t: `${ch([0, 1, 2, 3])}.` }],
+      correction: [{ t: `Les noms ${a + 1} et ${b + 1} sont échangés. ${ELEM.map((e, i) => `${i + 1} : ${e.n}`).join(" ; ")}.` }, { t: `Le numéro ${m + 1} : ${RAISON[m][0].toLowerCase()}${RAISON[m].slice(1)}.` }, { t: `${ch([0, 1, 2, 3])}.` }],
     };
   },
 };

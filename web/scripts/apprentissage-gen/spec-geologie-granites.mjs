@@ -19,6 +19,7 @@ const L = {
   "le lieu d’un métamorphisme mal choisi": TYPE,
   "la plus petite valeur donnée pour la plus grande": "i",
   "le mauvais côté de la courbe de fusion": COTE,
+  "le point lu à la place de la courbe": "i",
   "une fusion partielle prise pour totale": "geo.fusion-totale",
   "un granite pris pour l’autre": GRANITE,
   "un fait qui ne prouve rien pris pour un indice": "geo.fait-neutre",
