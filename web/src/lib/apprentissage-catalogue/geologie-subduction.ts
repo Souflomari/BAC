@@ -61,8 +61,9 @@ export const GEOLOGIE_SUBDUCTION: CatalogueLecon = {
       capacites: ["svt-svt 6.1.1", "svt-pc 4.1.1", "svt-svt 6.3.6", "svt-pc 4.3.6"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "une isotherme prise pour sa voisine": "geo.isotherme-lue",
-        "la plaque crue aussi chaude que le manteau": "geo.plaque-chaude",
+        "une isotherme plate lue comme déviée": "geo.isotherme-lue",
         "le sens d’une variation inversé": "geo.sens-pression",
+        "la plaque crue aussi chaude que le manteau": "geo.plaque-chaude",
       },
     },
     "domaine-mineraux": {
@@ -82,9 +83,10 @@ export const GEOLOGIE_SUBDUCTION: CatalogueLecon = {
       },
     },
     "tester-hypothese": {
-      capacites: ["svt-svt 6.1.2", "svt-pc 4.1.2"], niveau: 2, optionsQcm: 4,
+      capacites: ["svt-svt 6.5.1", "svt-pc 4.5.1", "svt-svt 6.1.2", "svt-pc 4.1.2"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "le mauvais côté du solidus": "geo.cote-du-solidus",
+        "une fusion partielle prise pour totale": "geo.cote-du-solidus",
         "une hypothèse jugée contre son résultat": "geo.hypothese-contre-resultat",
       },
     },
@@ -92,13 +94,14 @@ export const GEOLOGIE_SUBDUCTION: CatalogueLecon = {
       capacites: ["svt-svt 6.3.1", "svt-pc 4.3.1", "svt-svt 6.5.1", "svt-pc 4.5.1"], niveau: 3, optionsQcm: 4,
       erreurs: {
         "un maillon de l’histoire mal placé": "geo.histoire-du-magma",
-        "le rôle de l’eau oublié": "geo.role-de-l-eau",
-        "le sens d’une variation inversé": "geo.sens-pression",
         "la plaque crue en fusion": "geo.plaque-fond",
+        "le rôle de l’eau oublié": "geo.role-de-l-eau",
+        "une fusion partielle prise pour totale": "geo.cote-du-solidus",
+        "le sens d’une variation inversé": "geo.sens-pression",
       },
     },
     "conditions": {
-      capacites: ["svt-svt 6.1.1", "svt-pc 4.1.1", "svt-svt 6.1.2", "svt-pc 4.1.2"], niveau: 2, optionsQcm: 4,
+      capacites: ["svt-svt 6.5.1", "svt-pc 4.5.1", "svt-svt 6.1.2", "svt-pc 4.1.2"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "un bord du domaine pris pour l’autre": "geo.axes-pression-profondeur",
         "le mauvais côté du solidus": "geo.cote-du-solidus",
@@ -109,12 +112,15 @@ export const GEOLOGIE_SUBDUCTION: CatalogueLecon = {
       capacites: ["svt-svt 6.3.3", "svt-pc 4.3.3", "svt-svt 6.3.6", "svt-pc 4.3.6"], niveau: 3, optionsQcm: 4,
       erreurs: {
         "un minéral commun donné pour preuve": "geo.mineral-commun",
+        "un minéral index non reconnu": "geo.mineral-commun",
         "une hypothèse jugée contre son résultat": "geo.hypothese-contre-resultat",
       },
     },
     "partie-un": {
       capacites: ["svt-svt 6.1.1", "svt-pc 4.1.1", "svt-svt 6.3.1", "svt-pc 4.3.1"], niveau: 1, optionsQcm: 4,
       erreurs: {
+        "la plaque crue en fusion": "geo.plaque-fond",
+        "le rôle de l’eau oublié": "geo.role-de-l-eau",
         "un item lu trop vite": "aucune",
       },
     },

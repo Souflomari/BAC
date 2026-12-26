@@ -43,7 +43,7 @@ const ENONCES = {
   n26b: { t: "L’énoncé (2026 normale, exercice 4, question 2)", d: `<p>« <b>2.</b> En vous basant sur le document 2, <b>décrivez</b> la variation de la composition minéralogique des roches, lorsqu’on passe : »</p><ul><li>« Du Gabbro à R₁ »</li><li>« De R₁ à R₂ »</li><li>« De R₂ à R₃ »</li></ul><p>« <b>(0.75 pt)</b> »</p>`, n: "Le document 2 : quatre lames minces de roches du Petit Caucase." },
   n26c: { t: "L’énoncé (2026 normale, exercice 4, question 3)", d: `<p>« <b>3.</b> En vous basant sur le document 3, <b>décrivez</b> l’évolution de la température et de la pression lorsqu’on passe de R₁ à R₂, ensuite de R₂ à R₃, puis <b>déduisez</b> le type de métamorphisme responsable de la formation de ces roches. <b>(0.75 pt)</b> »</p>`, n: "Les nombres 1 à 5 sont des domaines de minéraux." },
   r23c: { t: "L’énoncé (2023 rattrapage, exercice 4)", d: `<ul><li>« <b>Hypothèse 1 :</b> ce complexe rocheux a subi une subduction avant d’être porté en altitude lors de la collision. »</li><li>« <b>Hypothèse 2 :</b> ce complexe n’a pas subi une subduction, mais une obduction puis porté en altitude par la collision. »</li></ul><p>La question 4 demande de « vérifier les deux hypothèses proposées ».</p>`, n: "« Ce complexe rocheux » : l’ophiolite du Chenaillet. Le document 2 montre les minéraux ; la scène les met en tableau." },
-  n22: { t: "L’énoncé (2022 normale, exercice 4, question 3)", d: `<p>« Le document 1 montre quelques caractéristiques d’une zone de subduction et la localisation des magmas. »</p><p>« <b>3.</b> En exploitant les données du document 1, <b>montrez</b> que ces conditions se réalisent dans la zone de subduction. <b>(1 pt)</b> »</p>`, n: "« Ces conditions » : celles de la question 2. On a trouvé, pour la fusion partielle : une péridotite hydratée ; de 80 à 160 km de profondeur ; de 800 à 1 250 °C ; de 2,5 à 5 GPa." },
+  n22: { t: "L’énoncé (2022 normale, exercice 4, question 3)", d: `<p>« Le document 1 montre quelques caractéristiques d’une zone de subduction et la localisation des magmas. »</p><p>« <b>3.</b> En exploitant les données du document 1, <b>montrez</b> que ces conditions se réalisent dans la zone de subduction. <b>(1 pt)</b> »</p>`, n: "« Ces conditions » : celles de la question 2. On a trouvé, pour la fusion partielle : une péridotite hydratée ; de 80 à 160 km de profondeur ; de 800 à 1 250 °C ; de 2,5 à 5 GPa." },
 };
 const enonce = (k, ouvert) => { const e = ENONCES[k]; return ty(`<details class="detail ge-enonce"${ouvert ? " open" : ""}><summary>${e.t}</summary>${e.d}${e.n ? `<p class="ge-note">${e.n}</p>` : ""}</details>`); };
 const cite = (...L) => `<blockquote class="ge-cite">${L.map((x) => `<p>${x}</p>`).join("")}</blockquote>`;
@@ -54,12 +54,12 @@ const liste = (L, t = "Compare avec ta feuille") => `<div class="pari-k">${t}</d
    M : les maillons, dans l'ordre ; X : [maillon en trop, retour] ; ordre : l'ordre des boutons ; I : l'indice si le maillon choisi n'est pas le suivant ;
    phrase : les maillons forment une phrase ; P : ce que la scène montre après chaque maillon. */
 const CHAINES = {
-  verdict: { M: ["la plaque s’enfonce, et la pression monte", "ses minéraux changent, à l’état solide", "ils rejettent de l’eau, qui monte", "le manteau du dessus fond en partie", "le magma monte jusqu’aux volcans"], X: [["la plaque fond, en frottant contre l’autre", "À 100 km, la plaque a moins de 500 °C. Relis ce que disait la carte des isothermes."]], ordre: [3, 5, 1, 4, 0, 2], P: [{ m: 1 }, { m: 2 }, { m: 3 }, { m: 4 }, { m: 5 }],
-    I: ["Pars du mouvement de la plaque.", "La pression a monté. Qu’est-ce que cela change dans la roche ?", "Les nouveaux minéraux tiennent moins d’eau. Que devient-elle ?", "L’eau est arrivée dans la péridotite chaude.", "Il y a du liquide à 100 km. Où va-t-il ?"],
+  verdict: { M: ["la plaque s’enfonce, et la pression monte", "ses minéraux changent, à l’état solide", "ils rejettent de l’eau, qui monte", "le manteau du dessus fond en partie", "le magma monte jusqu’aux volcans"], X: [["la plaque fond, en frottant contre l’autre", "À 100 km, la plaque a moins de 500 °C. Relis ce que disait la carte des isothermes."]], ordre: [3, 5, 1, 4, 0, 2], P: [{ m: 1 }, { m: 2 }, { m: 3 }, { m: 4 }, { m: 5 }],
+    I: ["Pars du mouvement de la plaque.", "La pression a monté. Qu’est-ce que cela change dans la roche ?", "Les nouveaux minéraux tiennent moins d’eau. Que devient-elle ?", "L’eau est arrivée dans la péridotite chaude.", "Il y a du liquide à 100 km. Où va-t-il ?"],
     suite: `<p>Tu tiens la réponse de l’énigme. <b>La plaque ne fond pas. Elle s’essore, et c’est le manteau d’au-dessus qui fond.</b></p><p>Un item de 2023, au rattrapage : le magmatisme des zones de subduction « a pour origine la fusion ». La bonne fin :</p>${cite("« partielle de la péridotite de la plaque chevauchante. »")}` },
   "bac17-tester": { phrase: 1, M: ["B est un basalte : figure (b), domaine 4.", "Dans ce domaine, la roche est solide : pas de magma.", "L’hypothèse 2 est invalide."], X: [["B est une péridotite : figure (a), domaine 1.", "D’où vient B ? Relis la remarque de l’énoncé."], ["Dans ce domaine, la roche est en partie fondue : du magma.", "Le domaine 4 est-il à gauche ou à droite de la courbe 3 ?"], ["L’hypothèse 2 est valide.", "Sans liquide, cette roche peut-elle donner le magma ?"]], ordre: [3, 1, 5, 0, 4, 2], P: [{ n: 4 }],
     I: ["Commence par la roche, sa figure et son domaine.", "Lis l’état de la roche dans ce domaine.", "Il reste à juger l’hypothèse."],
-    suite: `<p>Même chemin pour C, une péridotite à 220 km et 800 °C : figure (a), domaine 1, solide. Le corrigé (0,75 pt) :</p>${cite("« l’échantillon B appartient au domaine 4, l’échantillon C appartient au domaine 1 »", "« les deux échantillons appartiennent à des domaines dans lesquels les roches sont à l’état solide (S) et le magma ne peut pas se former, donc les hypothèses 2 et 3 sont invalides »")}<p>Reste A : domaine 2, entre les deux courbes. Avec de l’eau, cette péridotite fond en partie. L’hypothèse 1 est valide (question 2-b).</p>${cite("« La condition essentielle pour la fusion partielle de la péridotite est la présence de l’eau »")}` },
+    suite: `<p>Même chemin pour C, une péridotite à 220 km et 800 °C : figure (a), domaine 1, solide. Le corrigé (0,75 pt) :</p>${cite("« l’échantillon B appartient au domaine 4, l’échantillon C appartient au domaine 1 »", "« les deux échantillons appartiennent à des domaines dans lesquels les roches sont à l’état solide (S) et le magma ne peut pas se former, donc les hypothèses 2 et 3 sont invalides »")}<p>Reste A : domaine 2, entre les deux courbes. Avec de l’eau, cette péridotite fond en partie. L’hypothèse 1 est valide (question 2-b).</p>${cite("« La condition essentielle pour la fusion partielle de la péridotite est la présence de l’eau »")}` },
   "bac17-eau": { phrase: 1, M: ["La plaque s’enfonce : la pression et la température augmentent.", "Donc R₁ devient R₂ (réaction ①), puis R₂ devient R₃ (réaction ②).", "Ces réactions libèrent de l’eau.", "L’eau du magma vient donc de la croûte océanique subduite."], X: [["Ces réactions consomment de l’eau.", "De quel côté de la flèche se trouve H₂O ?"], ["L’eau du magma vient donc du manteau chevauchant.", "Quelle roche subit les réactions ① et ② ?"]], ordre: [5, 2, 0, 4, 3, 1],
     I: ["Commence par ce qui change autour de la roche.", "Cite les deux passages, avec leur réaction.", "Lis la fin de chaque réaction.", "Il reste à dire d’où vient cette eau."],
     suite: `Le corrigé (0,5 puis 0,25 pt) :${cite("« subduction de la lithosphère océanique → augmentation de la pression et de la température conduit à des réactions minéralogiques et transformation de la roche R1 en R2 (réaction 1), puis transformation de la roche R2 en R3 (réaction 2) »", "« l’eau nécessaire à la genèse des magmas provient des réactions minéralogiques 1 et 2 que subissent les minéraux des roches de la croûte océanique subduite sous l’effet de l’augmentation de la pression et de la température »")}` },
@@ -68,7 +68,7 @@ const CHAINES = {
     suite: `Le corrigé :${cite("« Du Gabbro à R1 : disparition de feldspaths et apparition d’actinote et plagioclase. »", "« De R1 à R2 : disparition d’actinote et apparition de glaucophane. »", "« De R2 à R3 : disparition de glaucophane, pyroxène et plagioclase et apparition de grenat et jadéite. »")}<p>« Décrivez » : on dit ce qu’on voit. La cause vient à la question suivante.</p><p class="ge-note">Le plagioclase est un feldspath. Garde quand même les mots des étiquettes.</p>` },
   "bac26-trajet": { phrase: 1, M: ["De R₁ à R₂, la pression monte beaucoup et la température baisse.", "De R₂ à R₃, la pression monte encore, et la température change à peine.", "C’est donc un métamorphisme dynamique."], X: [["De R₁ à R₂, la pression et la température montent ensemble.", "Suis la courbe de R₁ à R₂ : va-t-elle vers la droite, ou vers la gauche ?"], ["De R₂ à R₃, la pression change à peine, et la température monte.", "La pression se lit vers le bas. De combien la courbe descend-elle ?"]], ordre: [3, 1, 4, 2, 0],
     I: ["Commence par le premier passage.", "Décris maintenant le second passage.", "Il reste à nommer ce métamorphisme."],
-    suite: `Le corrigé (0,5 puis 0,25 pt) :${cite("« De R1 à R2 : ce passage est caractérisé par une forte augmentation de la pression (de 350 à 600 MPa), et une diminution de la température (de 380 à 240°C). »", "« De R2 à R3 : ce passage est caractérisé par une forte augmentation de la pression (de 600 à1580 MPa), et une très faible augmentation de la température (240 à 300°C). »", "« Il s’agit d’un métamorphisme dynamique. »")}<p>Sur la figure, on lit plutôt 200 à 250 MPa pour R₁. Écris ce que tu lis, avec l’unité. Le sens de la variation, lui, ne change pas.</p>` },
+    suite: `Le corrigé (0,5 puis 0,25 pt) :${cite("« De R1 à R2 : ce passage est caractérisé par une forte augmentation de la pression (de 350 à 600 MPa), et une diminution de la température (de 380 à 240°C). »", "« De R2 à R3 : ce passage est caractérisé par une forte augmentation de la pression (de 600 à1580 MPa), et une très faible augmentation de la température (240 à 300°C). »", "« Il s’agit d’un métamorphisme dynamique. »")}<p>Sur la figure, on lit plutôt 200 à 250 MPa pour R₁, et 270 °C pour R₂. Écris ce que tu lis, avec l’unité. Le sens de la variation, lui, ne change pas.</p>` },
 };
 
 /* ---------- l'état des contrôles ---------- */
@@ -103,7 +103,7 @@ const SVT17 = "SVT, 2017 normale", SVT26 = "SVT, 2026 normale", SVT22 = "SVT, 20
 const STEPS = [
 /* ===== 0. l'énigme ===== */
 { cle: "enigme", beat: 0, scene: "coupe", set: COUPE(),
-  text: ["Le plancher d’un océan s’enfonce sous un continent. Loin de là, des volcans s’alignent.", "Ils sont toujours au-dessus de l’endroit où la plaque arrive vers 100 km de profondeur.", { t: "Pour nourrir ces volcans, qu’est-ce qui fond ?", fort: true }],
+  text: ["Le plancher d’un océan s’enfonce sous un continent. Loin de là, des volcans s’alignent.", "En général, sous ces volcans, la plaque est arrivée vers 100 km de profondeur.", { t: "Pour nourrir ces volcans, qu’est-ce qui fond ?", fort: true }],
   pari: { tranche: "verdict", apres: { html: "<p>Garde ton idée. Il faudra d’abord savoir quelle température il fait là-dessous.</p>" }, ...BET([
     ["La croûte de l’océan, dans la plaque qui s’enfonce", "C’est elle qui descend. Il faudra vérifier si elle devient assez chaude."],
     ["Le manteau, juste au-dessus de la plaque", "Il est là depuis toujours. Il faudra trouver pourquoi il fondrait ici.", 1],
@@ -120,7 +120,7 @@ const STEPS = [
     ["Du basalte", false, "Le basalte vient d’une lave : il est en haut de la croûte de l’océan.", "Descends la pile d’une ophiolite : quelle roche trouves-tu tout en bas ?"]]) } },
 
 /* ===== 2. la température sous terre ===== */
-{ cle: "foyers", beat: 2, scene: "coupe", set: COUPE({ pl: 0, f: 1 }, "Des séismes, entre la fosse et les volcans"), sujet: "la profondeur des séismes",
+{ cle: "foyers", beat: 2, scene: "coupe", set: COUPE({ pl: 0, f: 1 }, "Des séismes, à partir de la fosse"), sujet: "la profondeur des séismes",
   text: ["On ne voit pas la plaque descendre. Mais elle fait trembler la terre.", "Chaque croix est un séisme, noté en surface. Sous terre, son point de départ s’appelle le foyer.", { t: "En allant de la fosse vers les volcans, à quelle profondeur sont les foyers ?", fort: true }],
   pari: { reveal: [{ p: { fr: 1 }, d: 1500 }, { p: { pl: 1 }, d: 900 }], apresScene: true, apres: { html: `<p>Ces foyers dessinent une surface inclinée : le [[benioff|plan de Bénioff]]. Elle suit la plaque.</p><p>Un item de 2019, en session normale, le dit ainsi, et il est vrai :</p>${cite("« Au niveau des zones de subduction, les foyers sismiques se répartissent selon un plan oblique au dessous de la plaque chevauchante. »")}` }, ...BET([
     ["De plus en plus profonds", "Oui : les foyers descendent avec la plaque.", 1],
@@ -129,14 +129,14 @@ const STEPS = [
 { cle: "isotherme", beat: 2, scene: "coupe", set: COUPE({ pl: 0, i: 1, pt: 1 }, "La température, loin d’une plaque"), sujet: "lire une isotherme",
   text: ["Une ligne en tirets relie les points qui ont la même température : c’est une [[isotherme|isotherme]].", "La profondeur se lit à gauche. La température se lit sur la ligne.", { t: "Où se trouve le point P ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { g: 1 }, d: 700 }], ...VF([
-    ["À 70 km, et à 800 °C", true, "Oui : tout droit vers la gauche pour la profondeur, et le long de la ligne pour la température."],
-    ["À 70 km, et à 1 000 °C", false, "La profondeur est bonne. Le nombre est celui de la ligne du dessous.", "Suis la ligne qui passe par P jusqu’à son nombre."],
-    ["À 40 km, et à 800 °C", false, "La température est bonne. À gauche, chaque trait compte 10 km.", "Pars de 50, et compte les petits traits, de 10 en 10."]]) } },
-{ cle: "froide", beat: 2, scene: "coupe", set: COUPE({ ec: 1 }, "Deux points à 100 km de profondeur"), sujet: "la température de la plaque",
-  text: ["À 100 km de profondeur, à l’écart de la plaque, il fait 1 000 °C.", "La plaque, elle, arrive de la surface. Elle s’enfonce de quelques centimètres par an.", { t: "À la même profondeur, dans la plaque, quelle température ?", fort: true }],
+    ["À 70 km, et à 800 °C", true, "Oui : tout droit vers la gauche pour la profondeur, et le long de la ligne pour la température."],
+    ["À 70 km, et à 1 000 °C", false, "La profondeur est bonne. Le nombre est celui de la ligne du dessous.", "Suis la ligne qui passe par P jusqu’à son nombre."],
+    ["À 40 km, et à 800 °C", false, "La température est bonne. À gauche, chaque trait compte 10 km.", "Pars de 50, et compte les petits traits, de 10 en 10."]]) } },
+{ cle: "froide", beat: 2, scene: "coupe", set: COUPE({ ec: 1 }, "Deux points à 100 km de profondeur"), sujet: "la température de la plaque",
+  text: ["À 100 km de profondeur, à l’écart de la plaque, il fait 1 000 °C.", "La plaque, elle, arrive de la surface. Elle s’enfonce de quelques centimètres par an.", { t: "À la même profondeur, dans la plaque, quelle température ?", fort: true }],
   pari: { reveal: [{ p: { i: 1, r: 1 }, d: 1900 }], apresScene: true, apres: { html: "<p>La plaque descend plus vite qu’elle ne se réchauffe. Les isothermes plongent avec elle.</p><p>Garde cette image : ici, <i>basse température</i> veut dire basse <b>pour cette profondeur</b>.</p>" }, ...BET([
     ["Environ 1 000 °C, comme à côté", "Il faudrait que la chaleur ait eu le temps d’entrer. Une roche se réchauffe très lentement."],
-    ["Moins de 500 °C", "Oui : suis l’isotherme 500 °C, elle descend dans la plaque bien plus bas que 100 km.", 1],
+    ["Moins de 500 °C", "Oui : suis l’isotherme 500 °C, elle descend dans la plaque bien plus bas que 100 km.", 1],
     ["Plus de 1 300 °C, à cause du frottement", "Le frottement chauffe un peu le contact. Il ne rattrape pas le froid de la plaque."]]) } },
 { cle: "anomalies", beat: 2, scene: "coupe", tag: "SVT, 2019 normale", set: COUPE({ i: 1, r: 1, ab: 1 }, "Deux endroits à comparer"), sujet: "les anomalies thermiques",
   text: ["Une [[anomalie|anomalie thermique]] : un écart avec la température attendue à cette profondeur. Plus froid : négative. Plus chaud : positive.", "L’arc volcanique, c’est la ligne des volcans. Un magma chaud y monte.", { t: "« Les zones de subduction, sont caractérisées par des anomalies thermiques: »", fort: true }],
@@ -148,23 +148,23 @@ const STEPS = [
 
 /* ===== 3. dans la plaque ===== */
 { cle: "pression", beat: 3, scene: "coupe", set: poser("poids", "La roche qui pèse au-dessus d’un point", "", { d: 30 }), sujet: "la pression et la profondeur",
-  text: ["Plus on descend, plus il y a de roche au-dessus. Son poids appuie : c’est la pression.", "À 30 km, la pression est proche de 1 gigapascal (GPa).", { t: "Et à 60 km ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { d: 60 }, d: 1100 }], apres: { html: "<p>Au bac, l’unité change d’un sujet à l’autre : 1 GPa = 1 000 MPa (mégapascals).</p>" }, ...VF([
-    ["Elle est deux fois plus grande", true, "Oui : deux fois plus de roche au-dessus, donc près de 2 GPa."],
-    ["Elle est encore la même", false, "Le point porte plus de roche qu’avant.", "Compare la hauteur de roche au-dessus du point, à 30 km et à 60 km."],
-    ["Elle est deux fois plus petite", false, "Descendre ajoute de la roche au-dessus.", "Compare la hauteur de roche au-dessus du point, à 30 km et à 60 km."]]) } },
+  text: ["Plus on descend, plus il y a de roche au-dessus. Son poids appuie : c’est la pression.", "À 30 km, la pression est proche de 1 gigapascal (GPa).", { t: "Et à 60 km ?", fort: true }],
+  pari: { label: "Réponds", reveal: [{ p: { d: 60 }, d: 1100 }], apres: { html: "<p>Au bac, l’unité change d’un sujet à l’autre : 1 GPa = 1 000 MPa (mégapascals).</p>" }, ...VF([
+    ["Elle est deux fois plus grande", true, "Oui : deux fois plus de roche au-dessus, donc près de 2 GPa."],
+    ["Elle est encore la même", false, "Le point porte plus de roche qu’avant.", "Compare la hauteur de roche au-dessus du point, à 30 km et à 60 km."],
+    ["Elle est deux fois plus petite", false, "Descendre ajoute de la roche au-dessus.", "Compare la hauteur de roche au-dessus du point, à 30 km et à 60 km."]]) } },
 { cle: "diagramme", beat: 3, scene: "profondeur", set: GR({ pt: 1 }, "Température et pression"), sujet: "lire un diagramme",
   text: ["Voici le graphique du bac. La température est en haut. La pression est à gauche, et elle augmente vers le bas.", "Descendre sur ce graphique, c’est s’enfoncer sous terre.", { t: "Que lis-tu pour ce point ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { g: 1 }, d: 700 }], ...VF([
-    ["300 °C et 1,0 GPa", true, "Oui : tout droit vers le haut, puis tout droit vers la gauche."],
-    ["200 °C et 1,0 GPa", false, "La pression est bonne. Le point est entre 200 et 400.", "Monte tout droit depuis le point : entre quels nombres arrives-tu ?"],
-    ["300 °C et 32 GPa", false, "32, c’est la profondeur en km, sur l’axe de droite.", "Deux axes sont verticaux. Lequel donne la pression ?"]]) } },
+    ["300 °C et 1,0 GPa", true, "Oui : tout droit vers le haut, puis tout droit vers la gauche."],
+    ["200 °C et 1,0 GPa", false, "La pression est bonne. Le point est entre 200 et 400.", "Monte tout droit depuis le point : entre quels nombres arrives-tu ?"],
+    ["300 °C et 32 GPa", false, "32, c’est la profondeur en km, sur l’axe de droite.", "Deux axes sont verticaux. Lequel donne la pression ?"]]) } },
 { cle: "gabbro-pari", beat: 3, scene: "coupe", set: COUPE({ q: 1 }, "Un gabbro de la croûte de l’océan"), sujet: "ce que devient la roche",
-  text: ["Ce gabbro fait partie de la plaque. Il descend avec elle, de 10 à 60 km.", "La pression est multipliée par six. La température, elle, monte peu.", { t: "Que contient la roche à l’arrivée ?", fort: true }],
+  text: ["Ce gabbro fait partie de la plaque. Il descend avec elle, de 10 à 60 km.", "La pression est multipliée par six. La température, elle, reste basse pour cette profondeur.", { t: "Que contient la roche à l’arrivée ?", fort: true }],
   pari: { reveal: [{ p: { qs: 1 }, d: 1900 }], apres: { html: "<p>Les mêmes atomes, à l’eau près, se rangent autrement. C’est le [[metamorphisme|métamorphisme]] : la roche change <b>à l’état solide</b>.</p>" }, ...BET([
     ["Les mêmes minéraux, plus serrés", "Un minéral a ses limites : au-delà d’une certaine pression, il se transforme."],
     ["D’autres minéraux, sans avoir fondu", "Oui : ses atomes se rangent autrement, dans une roche qui reste solide.", 1],
-    ["Un liquide, car elle a fondu", "À 60 km, elle n’a que 430 °C environ. C’est trop froid pour fondre."]]) } },
+    ["Un liquide, car elle a fondu", "À 60 km, elle n’a que 430 °C environ. C’est trop froid pour fondre."]]) } },
 { cle: "mineraux", beat: 3, scene: "mineraux", set: TAB("roches"), sujet: "comparer deux roches",
   text: ["Trois morceaux du même gabbro, arrêtés à trois profondeurs. La roche 1 est la moins profonde.", "Pour comparer, cherche ce qui disparaît, puis ce qui apparaît.", { t: "De la roche 1 à la roche 2, que se passe-t-il ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hr: [1, 2, 3], hl: 1 }, d: 700 }], apres: { html: "<p>De la roche 2 à la roche 3, fais le même travail : le plagioclase et le glaucophane disparaissent, le grenat et la jadéite apparaissent.</p>" }, ...VF([
@@ -174,9 +174,9 @@ const STEPS = [
 { cle: "domaine", beat: 3, scene: "profondeur", set: GR({ dom: 1 }, "Où chaque groupe de minéraux existe"), sujet: "lire un domaine",
   text: ["Au laboratoire, on chauffe et on presse des roches. On note quels minéraux tiennent.", "Chaque zone est le [[domaine|domaine]] d’un groupe de minéraux.", { t: "À partir de quelle pression trouve-t-on du glaucophane ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { bas: 1 }, d: 700 }], ...VF([
-    ["Environ 0,5 GPa", true, "Oui : c’est le bord du haut de son domaine, vers 16 km de profondeur."],
-    ["Environ 1,4 GPa", false, "C’est l’autre bord : là où le glaucophane cesse d’exister.", "La pression augmente vers le bas. Quel bord rencontres-tu en premier ?"],
-    ["Environ 16 GPa", false, "16, c’est la profondeur en km, sur l’axe de droite.", "Reprends l’axe de gauche."]]) } },
+    ["Environ 0,5 GPa", true, "Oui : c’est le bord du haut de son domaine, vers 16 km de profondeur."],
+    ["Environ 1,4 GPa", false, "C’est l’autre bord : le bas de son domaine, sur ce graphique.", "La pression augmente vers le bas. Quel bord rencontres-tu en premier ?"],
+    ["Environ 16 GPa", false, "16, c’est la profondeur en km, sur l’axe de droite.", "Reprends l’axe de gauche."]]) } },
 { cle: "index", beat: 3, scene: "mineraux", set: TAB("index"), sujet: "le minéral qui renseigne",
   text: ["Trois roches ramassées au même endroit. Tu veux savoir jusqu’où elles sont descendues.", { t: "Laquelle te renseigne le mieux ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hr: [1], hl: 1 }, d: 700 }], apres: { html: `<p>Un minéral qui n’existe que dans un petit domaine s’appelle un [[mineral-index|minéral index]]. Le glaucophane en est un.</p><p>Les trois groupes ont un nom, leur [[facies|faciès]] : <b>schiste vert</b>, puis <b>schiste bleu</b>, puis <b>éclogite</b>. Dans cet ordre, ils forment une série métamorphique : celle des plaques qui plongent.</p>` }, ...VF([
@@ -194,36 +194,36 @@ const STEPS = [
 { cle: "rappel", beat: 3, scene: "profondeur", set: GR({ pt: 1, T: 380, P: 1.5 }, "Une roche trouvée en montagne"), sujet: "l’histoire d’une roche",
   text: ["Une pause. Cette roche s’est transformée à l’endroit du point.", "À cette profondeur, loin d’une plaque, il fait environ 580 °C.", { t: "Que lui est-il arrivé ?", fort: true }],
   verifie: { reveal: [{ p: { g: 1 }, d: 700 }], apres: { html: "<p>Haute pression, basse température : cette roche a plongé avec une plaque.</p>" }, ...VF([
-    ["Elle est descendue, et elle est restée froide pour sa profondeur", true, "Oui : 1,5 GPa, c’est près de 50 km ; et 380 °C, c’est 200 °C de moins qu’à l’écart."],
+    ["Elle est descendue, et elle est restée froide pour sa profondeur", true, "Oui : 1,5 GPa, c’est près de 50 km ; et 380 °C, c’est 200 °C de moins qu’à l’écart."],
     ["Elle est descendue, et elle a chauffé comme les roches à l’écart", false, "Compare 580 °C avec la température du point.", "Lis la température du point, tout droit vers le haut."],
-    ["Elle est restée près de la surface, et elle a beaucoup chauffé", false, "Lis la pression : 1,5 GPa, ce n’est pas la surface.", "Lis la pression du point. Combien de kilomètres de roche faut-il ?"]]) } },
+    ["Elle est restée près de la surface, et elle a beaucoup chauffé", false, "Lis la pression : 1,5 GPa, ce n’est pas la surface.", "Lis la pression du point. Combien de kilomètres de roche faut-il ?"]]) } },
 
 /* ===== 4. sous les volcans ===== */
 { cle: "eau-monte", beat: 4, scene: "coupe", set: COUPE({ m: 2 }, "Le bord rouge : là où les minéraux changent"), sujet: "le chemin de l’eau",
-  text: ["Vers 100 km, l’eau quitte la plaque. Elle est chaude, et bien plus légère que les roches autour.", { t: "Où va-t-elle ?", fort: true }],
+  text: ["La plaque perd de l’eau tout au long de sa descente. Suis celle qui sort vers 100 km.", "Elle est chaude, et bien plus légère que les roches autour.", { t: "Où va-t-elle ?", fort: true }],
   pari: { reveal: [{ p: { m: 3 }, d: 1500 }], ...BET([
     ["Vers le haut, dans le manteau du dessus", "Oui : elle est légère, elle monte. La péridotite qu’elle rencontre est chaude.", 1],
     ["Vers le bas, au fond de la plaque", "Elle est plus légère que la roche : elle ne s’enfonce pas."],
-    ["Vers la gauche, jusque dans l’océan", "Le chemin est long, sur plus de 100 km. L’essentiel monte tout droit."]]) } },
+    ["Vers la gauche, jusque dans l’océan", "Le chemin est long, sur plus de 100 km. L’essentiel monte tout droit."]]) } },
 { cle: "solidus", beat: 4, scene: "profondeur", set: GR({ jeu: "solidus", pt: 1 }, "La péridotite au laboratoire", ""), sujet: "lire un solidus",
-  text: ["Cette courbe est le [[solidus|solidus]] de la péridotite sans eau. À gauche, tout est solide. À droite, du liquide apparaît.", "Le point est à 100 km et à 1 000 °C, comme sous les volcans.", { t: "Dans quel état est cette péridotite ?", fort: true }],
+  text: ["Cette courbe est le [[solidus|solidus]] de la péridotite sans eau. À gauche, tout est solide. À droite, du liquide apparaît.", "Le point est à 100 km et à 1 000 °C, comme le manteau à côté de la plaque.", { t: "Dans quel état est cette péridotite ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { leg: 1 }, d: 700 }], apres: { html: "<p>Au bac, ces zones s’écrivent S (solide) et S+L (solide et liquide). Une roche qui n’a fondu qu’un peu : c’est une [[fusion-partielle|fusion partielle]].</p>" }, ...VF([
     ["Toute solide", true, "Oui : le point est à gauche de la courbe. Il lui manque environ 550 °C."],
     ["Toute liquide", false, "Même à droite de la courbe, elle ne serait pas toute liquide.", "De quel côté de la courbe est le point ?"],
     ["En partie liquide", false, "Il faudrait que le point soit à droite de la courbe.", "De quel côté de la courbe est le point ?"]]) } },
 { cle: "eau-pari", beat: 4, scene: "profondeur", set: GR({ jeu: "solidus", pt: 1, leg: 1 }, "La même péridotite, à la même température", ""), sujet: "l’effet de l’eau",
-  text: ["On garde 100 km et 1 000 °C. On ne chauffe pas.", "On ajoute seulement de l’eau à la péridotite.", { t: "Que fait-elle ?", fort: true }],
+  text: ["On garde 100 km et 1 000 °C. On ne chauffe pas.", "On ajoute seulement de l’eau à la péridotite.", { t: "Que fait-elle ?", fort: true }],
   pari: { reveal: [{ p: { h: 1 }, d: 1800 }], apresScene: true, apres: { html: "<p>Le sel fait fondre la glace sans la chauffer : l’eau fait pareil avec la péridotite. Elle abaisse sa température de fusion.</p>" }, ...BET([
     ["Elle durcit, car l’eau la refroidit", "On garde 1 000 °C. L’eau ne refroidit pas la roche, elle l’aide à fondre."],
     ["Elle commence à fondre", "Oui : la courbe est passée de l’autre côté du point.", 1],
     ["Elle ne change pas, il faudrait la chauffer", "Pas besoin : c’est la courbe qui bouge, pas la température."]]) } },
-{ cle: "geotherme", beat: 4, scene: "profondeur", set: GR({ jeu: "solidus", h: 1, geo: 1 }, "La température sous les volcans, en rouge", ""), sujet: "les conditions de la fusion",
-  text: ["La courbe rouge est un [[geotherme|géotherme]] : la température à chaque profondeur, ici sous les volcans.", "La péridotite fond en partie là où la courbe rouge passe à droite de son solidus.", { t: "Où, et avec quoi ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { z: 1 }, d: 800 }], apres: { html: "<p>Quatre conditions à citer : de l’eau, une profondeur, une température, une pression. S’il en manque une, rien ne fond.</p>" }, ...VF([
+{ cle: "geotherme", beat: 4, scene: "profondeur", set: GR({ jeu: "solidus", h: 1, geo: 1 }, "La température du manteau, en rouge", ""), sujet: "les conditions de la fusion",
+  text: ["La courbe rouge est un [[geotherme|géotherme]] : la température à chaque profondeur, ici dans le manteau, au-dessus de la plaque.", "La péridotite fond en partie là où la courbe rouge passe à droite de son solidus.", { t: "Où, et avec quoi ?", fort: true }],
+  pari: { label: "Réponds", reveal: [{ p: { z: 1 }, d: 800 }], apres: { html: "<p>Quatre conditions à citer : de l’eau, une profondeur, une température, une pression. Ici, s’il en manque une, rien ne fond.</p><p class=\"ge-note\">Nos températures sont un modèle : des nombres ronds, proches de ceux des sujets.</p>" }, ...VF([
     ["Sans eau, à toutes les profondeurs", false, "La courbe rouge ne touche jamais le solidus sans eau.", "Suis la courbe rouge : quel solidus croise-t-elle ?"],
-    ["Sans eau, de 85 à 160 km environ", false, "La profondeur est bonne. Mais c’est l’autre solidus que la courbe rouge croise.", "Suis la courbe rouge : quel solidus croise-t-elle ?"],
+    ["Sans eau, de 85 à 160 km environ", false, "La profondeur est bonne. Mais c’est l’autre solidus que la courbe rouge croise.", "Suis la courbe rouge : quel solidus croise-t-elle ?"],
     ["Avec de l’eau, à toutes les profondeurs", false, "Au-dessus et au-dessous de cette zone, la courbe rouge repasse à gauche.", "La courbe rouge croise la ligne en tirets deux fois. Que se passe-t-il entre les deux ?"],
-    ["Avec de l’eau, de 85 à 160 km environ", true, "Oui : entre les deux croisements, il fait assez chaud pour une péridotite hydratée."]]) } },
+    ["Avec de l’eau, de 85 à 160 km environ", true, "Oui : entre les deux croisements, il fait assez chaud pour une péridotite hydratée."]]) } },
 { cle: "verdict", beat: 4, scene: "coupe", set: COUPE({}, "De la plaque aux volcans"), ctl: "chaine", need: chaineFaite("verdict"), needLabel: "Construis la chaîne", sujet: "de la plaque au magma", etats: [{ p: { m: 5 } }],
   text: ["Tu as tous les morceaux.", { t: "Raconte l’histoire, de la plaque jusqu’aux volcans.", fort: true }] },
 { cle: "deux-vitesses", beat: 4, scene: "coupe", set: poser("cristaux", "Un même magma, deux refroidissements", ""), sujet: "la structure d’une roche",
@@ -235,13 +235,13 @@ const STEPS = [
 
 /* ===== 5. au bac ===== */
 { cle: "bac17-lire", beat: 5, scene: "coupe", tag: SVT17, set: poser("bac17", "Document 1 : trois échantillons", "", { n: 2 }), sujet: "lire un document du bac", html: () => enonce("n17a"),
-  text: ["Ici, la plaque plonge vers la gauche. Regarde comment on lit A : tout droit vers la gauche, un peu sous 100, donc environ 120 km. Il est posé sur l’isotherme 1000 : 1 000 °C.", { t: "À toi : lis B.", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { g: 1 }, d: 700 }], apres: { html: `<p>Pour C : environ 220 km et 800 °C. Le corrigé donne 0,25 pt par échantillon.</p><p>B est plus profond que A, et bien plus froid : il est dans la plaque.</p>` }, ...VF([
-    ["Environ 140 km et 400 °C", true, "Oui : B est posé sur l’isotherme 400, celle qui plonge le plus dans la plaque."],
-    ["Environ 140 km et 800 °C", false, "La profondeur est bonne. Suis la ligne qui passe par B jusqu’à son nombre.", "Garde le doigt sur la ligne en tirets qui passe par B."],
-    ["Environ 180 km et 400 °C", false, "La température est bonne. À gauche, chaque petit trait compte 10 km.", "B est un peu au-dessus de 150."]]) } },
+  text: ["Ici, la plaque plonge vers la gauche. Regarde comment on lit A : tout droit vers la gauche, un peu sous 100, donc environ 120 km. Il est posé sur l’isotherme 1000 : 1 000 °C.", { t: "À toi : lis B.", fort: true }],
+  pari: { label: "Réponds", reveal: [{ p: { g: 1 }, d: 700 }], apres: { html: `<p>À gauche, on lit plutôt 145 km. Le corrigé écrit 140 : un écart de 5 km est normal.</p><p>Pour C : environ 220 km et 800 °C. Le corrigé donne 0,25 pt par échantillon.</p><p>B est plus profond que A, et bien plus froid : il est dans la plaque.</p>` }, ...VF([
+    ["Environ 140 km et 400 °C", true, "Oui : B est posé sur l’isotherme 400, celle qui fait un crochet dans la plaque."],
+    ["Environ 140 km et 800 °C", false, "La profondeur est bonne. Suis la ligne qui passe par B jusqu’à son nombre.", "Garde le doigt sur la ligne en tirets qui passe par B."],
+    ["Environ 180 km et 400 °C", false, "La température est bonne. À gauche, chaque petit trait compte 10 km.", "B est un peu au-dessus de 150."]]) } },
 { cle: "bac17-tester", beat: 5, scene: "profondeur", tag: SVT17, set: GR({ jeu: "bac17f" }, "Document 2 : quand ces roches fondent"), ctl: "chaine", need: chaineFaite("bac17-tester"), needLabel: "Teste l’hypothèse 2", sujet: "tester une hypothèse", html: () => enonce("n17b", true),
-  text: ["B : 140 km et 400 °C. C’est une roche de la croûte de l’océan.", { t: "Teste l’hypothèse 2 : la roche, son état, le verdict.", fort: true }] },
+  text: ["B : 140 km et 400 °C. C’est une roche de la croûte de l’océan.", { t: "Teste l’hypothèse 2 : la roche, son état, le verdict.", fort: true }] },
 { cle: "bac17-eau", beat: 5, scene: "profondeur", tag: SVT17, set: GR({ dom: 1, rr: 3 }, "Document 3 : trois roches de la plaque"), ctl: "chaine", need: chaineFaite("bac17-eau"), needLabel: "Construis la réponse", sujet: "l’origine de l’eau", html: () => enonce("n17c", true), etats: [{ p: { rr: 3 } }],
   text: ["R₁, R₂ et R₃ sont trois roches de la croûte qui s’enfonce, de la moins profonde à la plus profonde.", { t: "Explique les changements, puis déduis d’où vient l’eau.", fort: true }] },
 { cle: "bac26-mineraux", beat: 5, scene: "mineraux", tag: SVT26, set: TAB("lames"), ctl: "chaine", need: chaineFaite("bac26-mineraux"), needLabel: "Décris les trois passages", sujet: "décrire des lames minces", html: () => enonce("n26b"),
@@ -250,7 +250,7 @@ const STEPS = [
   text: ["Attention à l’unité : la pression est en mégapascals.", { t: "Décris chaque passage, puis nomme le métamorphisme.", fort: true }] },
 { cle: "deux-hypotheses", beat: 5, scene: "mineraux", tag: PC23, set: TAB("alpes"), sujet: "vérifier deux hypothèses", html: () => enonce("r23c", true),
   text: ["Le Chenaillet, cette montagne faite de fond d’océan. A-t-il plongé avant d’arriver là-haut ?", "Compare-le à deux autres sites des Alpes. La hornblende n’est pas un minéral de haute pression.", { t: "Que montrent les minéraux ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { hr: [1, 2], hl: 1 }, d: 700 }], apres: { html: `<p>Le corrigé range Queyras dans le « faciès schiste bleu », et Viso dans le « faciès éclogite ». Pour le Chenaillet :</p>${cite("« L’hypothèse 1 est rejetée. »", "« L’hypothèse 2 est acceptée »")}<p>Dessous, une subduction transforme la roche. Dessus, une [[obduction|obduction]] la garde presque intacte.</p>` }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { hr: [1, 2], hl: 1 }, d: 700 }], apres: { html: `<p>Le corrigé range Queyras dans le « faciès schiste bleu », et Viso dans le « faciès éclogite ». Pour le Chenaillet :</p>${cite("« L’hypothèse 1 est rejetée. »", "« L’hypothèse 2 est acceptée »")}<p>Dessous, une subduction transforme la roche. Dessus, une [[obduction|obduction]] la garde presque intacte.</p><p class="ge-note">Viso a encore du plagioclase et du glaucophane : ce sont des restes, sa transformation n’est pas finie.</p>` }, ...VF([
     ["Le Chenaillet a plongé. Queyras et Viso n’ont pas plongé.", false, "Lequel des trois n’a ni glaucophane, ni jadéite, ni grenat ?", "Cherche le glaucophane, site par site."],
     ["Les trois ont plongé, car ils ont tous du plagioclase.", false, "Le plagioclase existe aussi près de la surface : il ne prouve rien.", "Cherche un minéral qui n’existe qu’en profondeur."],
     ["Queyras et Viso ont plongé. Le Chenaillet n’a pas plongé.", true, "Oui : le glaucophane, la jadéite et le grenat disent la haute pression. Le Chenaillet n’en a pas."]]) } },
@@ -259,7 +259,7 @@ const STEPS = [
   redige: { sur: 1, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
     indices: ["Prends les conditions une par une : pour chacune, cherche sur la coupe l’endroit où elle se lit.", "Trois choses à lire autour de la zone de fusion : l’axe de gauche, les lignes en tirets, les deux flèches."],
     lignes: [
-      { t: "J’ai écrit que la zone de fusion partielle est entre 80 et 150 km de profondeur environ.", p: 0.25 },
+      { t: "J’ai écrit que la zone de fusion partielle est entre 80 et 150 km de profondeur environ.", p: 0.25 },
       { t: "J’ai écrit qu’elle est traversée par les isothermes 750 °C et 1000 °C.", p: 0.25 },
       { t: "J’ai écrit que la croûte océanique qui plonge libère de l’eau.", p: 0.25 },
       { t: "J’ai écrit que cette eau hydrate les péridotites du manteau.", p: 0.25 }],
@@ -270,8 +270,8 @@ const STEPS = [
   text: ["Il y avait un océan ici. Sa plaque a plongé jusqu’au bout. Les deux continents se sont soudés.", "Peu à peu, ces volcans se sont éteints.", { t: "Pourquoi ?", fort: true }],
   pari: { label: "Réponds", ...VF([
     ["La plaque plongée a fini de fondre", false, "Elle n’a pas fondu : elle a donné son eau.", "Que donnait la plaque au manteau du dessus ?"],
-    ["Le manteau ne reçoit plus d’eau", true, "Oui : sans eau, la péridotite repasse à gauche de son solidus. Elle reste solide."],
-    ["Le manteau est devenu trop profond", false, "Le manteau est toujours au même endroit. Il lui manque autre chose.", "Relis les conditions de la fusion : laquelle venait de la plaque ?"]]) } },
+    ["Le manteau ne reçoit plus d’eau", true, "Oui : sans eau, il ne fait plus assez chaud pour fondre. La péridotite reste solide."],
+    ["Le manteau est devenu trop profond", false, "La croûte s’est épaissie, mais le manteau est encore chaud. Il lui manque autre chose.", "Relis les conditions de la fusion : laquelle venait de la plaque ?"]]) } },
 { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],
   text: ["Sous les volcans, une plaque froide a donné son eau.", { t: "Tu sais lire une coupe à isothermes, un domaine, un solidus, et tester une hypothèse.", fort: true }], html: () => finHTML() },
 ];
@@ -386,14 +386,14 @@ const CTL = {
   descendre: { html: () => ty(`<p class="ctl-note" id="gedit" aria-live="polite"></p><div class="ctl ge-regle"><button type="button" class="ge-pas" id="gemoins" aria-label="Remonter">−</button><label class="ge-cur"><span>Profondeur</span><input type="range" id="gerj" min="0" max="48" step="1" value="0"></label><button type="button" class="ctl-btn ge-pas" id="geplus" aria-label="Descendre">+</button></div><div class="ctl ge-pile" id="gechx" role="group" aria-label="Ta réponse"></div><div class="ge-suite" id="gefin"></div>`),
     init(st) {
       const sc = scenes.profondeur, r = $("#gerj"), G = S.geRg, BUT = 48;
-      const OPT = [["Haute pression et d’une haute température", "Compare les deux points : lequel est le plus chaud, à la même profondeur ?"], ["Haute pression et d’une basse température", ""], ["Basse pression et d’une haute température", "Tu as fait descendre la roche. La pression a-t-elle baissé ?"], ["Basse pression et d’une basse température", "La température est bien basse pour cette profondeur. Et la pression, à 58 km ?"]];
+      const OPT = [["Haute pression et d’une haute température", "Compare les deux points : lequel est le plus chaud, à la même profondeur ?"], ["Haute pression et d’une basse température", ""], ["Basse pression et d’une haute température", "Tu as fait descendre la roche. La pression a-t-elle baissé ?"], ["Basse pression et d’une basse température", "La température est bien basse pour cette profondeur. Et la pression, à 58 km ?"]];
       const etat = (v) => { const q = trajet(v / 48); return `À ${fr(q.km, 0)} km : ${fr(Math.round(q.T / 10) * 10, 0)} °C dans la plaque, ${fr(Math.round(loin(q.km) / 10) * 10, 0)} °C à l’écart.`; };
       const poserA = (v) => { if (G.fini) return; const x = clamp(Math.round(v), 0, BUT); ctx.stop(); garder(st, { s: x / 48 }); Object.assign(sc.p, st.base); sc.render(); r.value = String(x); r.setAttribute("aria-valuetext", etat(x)); if (x >= BUT) { G.fini = true; G.dit = etat(BUT); } voir(); if (G.fini) suivantLibre("[data-q]"); };
       const voir = () => {
         r.disabled = G.fini; $("#gemoins").disabled = G.fini; $("#geplus").disabled = G.fini; r.closest(".ge-regle").hidden = G.fini;
         $("#gedit").innerHTML = ty(G.q ? `<b>${G.dit}</b>` : G.fini ? `${G.dit}<br><b>« Le métamorphisme qui caractérise les zones de subduction résulte d’une: »</b>` : etat(+r.value));
         $("#gechx").innerHTML = G.fini && !G.q ? OPT.map(([t], i) => `<button type="button" class="ctl-btn ge-choix" data-q="${i}"${G.ko.has(i) ? " disabled" : ""}>${ty(t)}</button>`).join("") : "";
-        $("#gefin").innerHTML = G.q ? fiches(ty(`<p>On l’appelle le [[metamorphisme-dynamique|métamorphisme dynamique]]. Basse température, mais <b>basse pour cette profondeur</b> : à 58 km, 430 °C, c’est peu.</p>`)) : "";
+        $("#gefin").innerHTML = G.q ? fiches(ty(`<p>On l’appelle le [[metamorphisme-dynamique|métamorphisme dynamique]]. Basse température, mais <b>basse pour cette profondeur</b> : à 58 km, 430 °C, c’est peu.</p>`)) : "";
         root.querySelectorAll("[data-q]").forEach((q) => q.addEventListener("click", () => { const i = +q.dataset.q;
           if (i === 1) { G.q = true; G.dit = "Oui : haute pression, basse température."; voir(); ctx.majNav(); versSuivant(); } else { G.ko.add(i); G.dit = OPT[i][1]; voir(); suivantLibre("[data-q]"); } }));
       };

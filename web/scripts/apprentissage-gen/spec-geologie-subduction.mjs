@@ -19,6 +19,9 @@ const L = {
   "le mauvais côté du solidus": "geo.cote-du-solidus",
   "une hypothèse jugée contre son résultat": "geo.hypothese-contre-resultat",
   "un maillon de l’histoire mal placé": "geo.histoire-du-magma",
+  "une isotherme plate lue comme déviée": "geo.isotherme-lue",
+  "une fusion partielle prise pour totale": "geo.cote-du-solidus",
+  "un minéral index non reconnu": "geo.mineral-commun",
   "un item lu trop vite": "-",
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/geologie-subduction.js");

@@ -39,7 +39,7 @@ export function trajet(s) { const km = lerp(10, 58, clamp(s, 0, 1)); return { km
 /* ---------- les deux solidus de la péridotite (km ; °C) : 2022 N, document 2 ---------- */
 export const SOLIDUS = {
   sec: [[0, 1200], [220, 1975]],
-  eau: [[0, 1235], [20, 1080], [40, 965], [60, 910], [80, 893], [100, 903], [120, 990], [140, 1125], [160, 1285], [180, 1445], [205, 1625], [220, 1710]],
+  eau: [[0, 1200], [20, 1080], [40, 965], [60, 910], [80, 893], [100, 903], [120, 990], [140, 1125], [160, 1285], [180, 1445], [205, 1625], [220, 1710]],
 };
 export const fondA = (km, avecEau) => interp(avecEau ? SOLIDUS.eau : SOLIDUS.sec, km);
 
@@ -56,28 +56,29 @@ export const EP = { croute: 24, plaque: 104 };
 /** une bande de la plaque, entre deux décalages */
 export function bandePlaque(d1, d2, s1 = 0, s2 = 1140) { const L = (d) => Array.from({ length: 77 }, (_, i) => surPlaque(lerp(s1, s2, i / 76), d).map(f1).join(" ")); return `M${L(d1).join(" L")} L${L(d2).reverse().join(" L")} Z`; }
 export const X_ARC = surPlaque(sA(100))[0];
-/** les isothermes : plates loin de la plaque ; r = 1, elles plongent avec elle (°C, profondeur de base, décalages, profondeur de la pointe) */
-const PLONGE = { 500: [-14, 62, 168], 800: [-32, 84, 196], 1000: [-50, 104, 230] };
+/** les isothermes : plates loin de la plaque ; r = 1, elles plongent avec elle (°C, profondeur de base, décalages, profondeur de la pointe, place et hauteur de la bosse) */
+const PLONGE = { 500: [-14, 62, 168, 655, 14], 800: [-32, 84, 196, 700, 20], 1000: [-40, 104, 230, 755, 22] };
 export function isotherme(T, r) {
-  const km = ISOTHERMES.find((q) => q[0] === T)[1], [dh, db, tip] = PLONGE[T], y = yKm(km), L = [], st = sA(tip, (dh + db) / 2), sb = sA(km, db), sh = sA(km, dh);
+  const km = ISOTHERMES.find((q) => q[0] === T)[1], [dh, db, tip, bx, haut] = PLONGE[T], y = yKm(km), L = [], st = sA(tip, (dh + db) / 2), sb = sA(km, db), sh = sA(km, dh);
   const xb = surPlaque(sb, db)[0], xh = surPlaque(sh, dh)[0];
   for (let i = 0; i < 8; i++) L.push([lerp(0, xb - 60, i / 7), y]);
   for (let i = 1; i <= 14; i++) { const t = i / 14, s = lerp(sb, st, t); L.push(surPlaque(s, lerp(db, (dh + db) / 2 + 9, t * t * t * t))); }
   for (let i = 0; i < 14; i++) { const t = i / 14, s = lerp(st, sh, t), u = 1 - t; L.push(surPlaque(s, lerp(dh, (dh + db) / 2 - 9, u * u * u * u))); }
-  for (let i = 0; i < 8; i++) L.push([lerp(xh + 60, 1000, i / 7), y]);
+  // sous l’arc, le magma qui monte apporte de la chaleur : les isothermes remontent (2022 N, document 1)
+  for (let i = 0; i < 20; i++) { const a = lerp(xh + 50, 1000, i / 19), u = (a - bx) / 38; L.push([a, y - haut * KM * Math.exp(-u * u)]); }
   const n = L.length - 1, P = L.map(([a, b], i) => [lerp((1000 * i) / n, a, r), lerp(y, b, r)]);
   let d = `M${f1(P[0][0])} ${f1(P[0][1])}`; for (let i = 1; i < P.length - 1; i++) d += ` Q${f1(P[i][0])} ${f1(P[i][1])} ${f1((P[i][0] + P[i + 1][0]) / 2)} ${f1((P[i][1] + P[i + 1][1]) / 2)}`;
   return `${d} L${f1(P[n][0])} ${f1(P[n][1])}`;
 }
 /** des foyers de séismes, sur le dessus de la plaque */
-export const FOYERS = [4, 12, 20, 34, 46, 60, 76, 92, 112, 130, 152, 172].map((km, i) => { const [x, y] = surPlaque(sA(km, 14), 14 + (i % 3) * 5); return { x, y, km }; });
+export const FOYERS = [12, 20, 34, 46, 60, 76, 92, 112, 130, 152, 172].map((km, i) => { const [x, y] = surPlaque(sA(km, 14), 14 + (i % 3) * 5); return { x, y, km }; });
 
 /* ---------- les tableaux ---------- */
 const o = "oui", n = "–";
 export const TABLES = {
   roches: { ti: "Trois morceaux du même gabbro", su: "de moins en moins près de la surface", cols: ["minéral", "roche 1", "roche 2", "roche 3"], rows: [["plagioclase", o, o, n], ["chlorite", o, n, n], ["actinote", o, n, n], ["glaucophane", n, o, n], ["grenat", n, n, o], ["jadéite", n, n, o]] },
   index: { ti: "Trois roches ramassées en montagne", su: "elles viennent toutes d’un gabbro", cols: ["", "couleur", "un minéral", "ce minéral existe"], rows: [["A", "gris", "plagioclase", "près de la surface et plus bas"], ["B", "bleu", "glaucophane", "dans un seul domaine"], ["C", "presque noir", "pyroxène", "près de la surface et plus bas"]] },
-  eau: { ti: "L’eau tenue dans les minéraux", su: "le même gabbro, à trois profondeurs", cols: ["roche", "minéraux", "eau dans la roche"], rows: [["roche 1", "plagioclase, chlorite, actinote", "beaucoup"], ["roche 2", "plagioclase, glaucophane", "un peu"], ["roche 3", "grenat, jadéite", "presque pas"]] },
+  eau: { ti: "L’eau tenue dans les minéraux", su: "le même gabbro, à trois profondeurs", cols: ["roche", "minéraux", "eau"], rows: [["roche 1", "plagioclase, chlorite, actinote", "beaucoup"], ["roche 2", "plagioclase, glaucophane", "un peu"], ["roche 3", "grenat, jadéite", "presque pas"]] },
   alpes: { ti: "Trois sites d’ophiolites des Alpes", su: "les minéraux des gabbros transformés", cols: ["site", "minéraux"], rows: [["Chenaillet", "plagioclase, pyroxène, hornblende"], ["Queyras", "plagioclase, pyroxène, glaucophane"], ["Viso", "plagioclase, glaucophane, jadéite, grenat"]] },
 };
 /** 2026 N, document 2 : les étiquettes des quatre lames */

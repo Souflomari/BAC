@@ -322,7 +322,7 @@
  "geologie-subduction": {
   "partie": "01 — L’énigme",
   "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le plancher d’un océan s’enfonce sous un continent. Loin de là, des volcans s’alignent.</p><p class=\"say\" data-a=\"-1\">Ils sont toujours <span class=\"nw\">au-dessus</span> de l’endroit où la plaque arrive vers 100 km de profondeur.</p><p class=\"say fort\" data-a=\"-1\">Pour nourrir ces volcans, <span class=\"nw\">qu’est-ce</span> qui fond ?</p></div>"
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le plancher d’un océan s’enfonce sous un continent. Loin de là, des volcans s’alignent.</p><p class=\"say\" data-a=\"-1\">En général, sous ces volcans, la plaque est arrivée vers 100&nbsp;km de profondeur.</p><p class=\"say fort\" data-a=\"-1\">Pour nourrir ces volcans, <span class=\"nw\">qu’est-ce</span> qui fond ?</p></div>"
  },
  "chute-verticale": {
   "partie": "01 — L’énigme",
