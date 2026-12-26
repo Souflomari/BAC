@@ -92,13 +92,13 @@ const x = "*x*", y = "*y*", a = "*a*", b = "*b*", c = "*c*", d = "*d*", u = "*u*
 export const COPIES = {
   preuve: { ti: "La preuve pour ℝ", l: [
     { t: `(1)  ${x}^{2} = ${x}` },
-    { t: `(2)  ${x}^{2} − ${x} = 0` },
-    { t: `(3)  ${x}(${x} − 1) = 0` },
-    { t: `(4)  ${x} = 0 ou ${x} − 1 = 0` },
+    { t: `(2)  ${x}^{2} − ${x} = 0`, r: `on retranche ${x}` },
+    { t: `(3)  ${x}(${x} − 1) = 0`, r: `on met ${x} en facteur` },
+    { t: `(4)  ${x} = 0 ou ${x} − 1 = 0`, r: "un produit nul a un facteur nul" },
     { t: `Modulo 6, avec ${x} = 3 : 3 × 2 ≡ 0`, r: "la ligne (3) est vraie, la ligne (4) est fausse" }] },
   savoir: { ti: "Trois rappels", l: [
     { t: "Un groupe commutatif", r: "loi interne, associative, commutative ; neutre ; symétriques" },
-    { t: `Un homomorphisme : φ(${x} * ${y}) = φ(${x}) T φ(${y})`, r: "φ emporte le neutre sur le neutre" },
+    { t: `Un homomorphisme : φ(${x} * ${y}) = φ(${x}) T φ(${y})`, r: "entre deux groupes, φ emporte le neutre sur le neutre" },
     { t: "ℤ/6ℤ : les nombres 0, 1, 2, 3, 4, 5", r: "avec + et × modulo 6 ; on les note aussi avec une barre" }] },
   anneau: { ti: "Un anneau (*A*, +, ×)", l: [
     { t: "(*A*, +) est un groupe commutatif.", r: "dans ℤ : le neutre est 0, et chacun a son opposé" },
@@ -123,7 +123,7 @@ export const COPIES = {
     { t: "Tout élément non nul a un inverse pour ×.", r: "dans l’ensemble" },
     { t: "ℚ, ℝ et ℂ sont des corps." },
     { t: `ℤ : 2 × ${y} = 1 donne ${y} = 1/2`, r: "1/2 n’est pas entier : ℤ n’est pas un corps" }] },
-  integre: { ti: "Un corps est intègre", l: [
+  integre: { ti: "Un produit nul, dans un corps", l: [
     { t: `Dans un corps : ${a} × ${b} = 0, et ${a} ≠ 0.`, r: `on veut : ${b} = 0` },
     { q: 1, t: `${a}^{−1} × (${a} × ${b}) = ${a}^{−1} × 0`, r: `${a} n’est pas nul : il a un inverse` },
     { t: `${b} = 0`, r: `à gauche, ${a}^{−1} × ${a} = 1 ; à droite, le produit par 0 est 0` }] },
@@ -202,7 +202,7 @@ export const COPIES = {
     { t: `= |${a}^{2} − 3${b}^{2}| × |${c}^{2} − 3${d}^{2}|`, r: `= φ(${MM(a, b)}) × φ(${MM(c, d)})` }] },
   b5: { ti: "2022, normale : question 3-b)", l: [
     { t: "*X* × *Y* = I, avec *X* et *Y* dans *E*", r: "*X* est inversible dans (*E*, ×)" },
-    { t: "φ(*X*) × φ(*Y*) = φ(I) = 1", r: "φ est un homomorphisme" },
+    { t: "φ(*X*) × φ(*Y*) = φ(I) = 1", r: "φ est un homomorphisme, et |1^{2} − 3 × 0^{2}| = 1" },
     { q: 1, t: "φ(*X*) et φ(*Y*) sont deux entiers naturels.", r: "leur produit vaut 1 : ils valent 1 tous les deux" },
     { t: "Donc φ(*X*) = 1." }] },
   b6: { serre: 1, va: 1, ti: "2022, normale : question 3-c)", l: [
@@ -241,7 +241,7 @@ export const COPIES = {
     { t: "(*E* − {M(1/2)}, ×) : groupe commutatif", r: "question 4" },
     { t: `φ(${x}) × φ(${y}) = φ(${x}${y})`, r: "un calcul à écrire dans ta copie" },
     { q: 1, t: `φ(${x}) × (φ(${y}) T φ(*z*)) = φ(${x}(${y} + *z*))`, r: `φ(${x}${y} + ${x}*z*) = (φ(${x}) × φ(${y})) T (φ(${x}) × φ(*z*))` },
-    { t: "Donc (*E*, T, ×) est un corps commutatif." }] },
+    { t: "Donc (*E*, T, ×) est un corps commutatif.", r: "× est commutative : l’autre côté de la distributivité suit" }] },
   red: { serre: 1, ti: "À rédiger sur ta feuille", l: [
     { t: "(*E*, +) est un groupe commutatif." },
     { t: "T est distributive sur +, des deux côtés." },

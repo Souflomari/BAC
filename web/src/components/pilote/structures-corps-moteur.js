@@ -58,11 +58,11 @@ const TA=o=>({n:6,dg:0,full:0,hi:'',ro:0,lg:'',lo:0,ti:'',su:'',...o});
 
 const QUIZ=[
   {tag:'Une copie',big:['« Avec α = β = 0, on a α*u* + β*v* = 0.','Donc (*u*, *v*) est libre. »'],r:['toutes les familles passent ce test','on part de α*u* + β*v* = 0, et on montre α = β = 0']},
-  {tag:'Une copie',big:['« ℤ est un anneau intègre.','Donc ℤ est un corps. »'],r:['2 est non nul, et 1/2 n’est pas dans ℤ','un corps est intègre, mais l’inverse est faux']}];
+  {tag:'Une copie',big:['« ℤ est un anneau intègre.','Donc ℤ est un corps. »'],r:['2 est non nul, et 1/2 n’est pas dans ℤ','un corps commutatif est intègre, mais la réciproque est fausse']}];
 const FIN=[
   ['Un anneau : deux lois et la distributivité.','On ajoute, on multiplie, on développe.'],
   ['Un diviseur de zéro n’a pas d’inverse.','Il en existe un ? Ce n’est pas un corps.'],
-  ['Un corps : deux groupes et la distributivité.','(*K*, +) et (*K* − {0}, ×), commutatifs.'],
+  ['Un corps commutatif : deux groupes commutatifs.','(*K*, +) et (*K* − {0}, ×), et la distributivité.'],
   ['Une base : libre et génératrice.','Chaque vecteur a une recette, et une seule.'],
   ['Des matrices *a*I + *bK* : calcule *K*^{2}.','Toute la multiplication en dépend.']];
 scenesA(ctx,O);
@@ -93,7 +93,7 @@ const STEPS=[
     reveal:[{p:{n:5},d:900}],
     apres:{html:'« Un produit nul a un facteur nul » : tu l’as toujours utilisé. <b>Modulo 6, c’est faux.</b>'}}},
 {cle:'modules',beat:0,scene:'copie',set:CO('preuve',4),sujet:'un module où la preuve marche',
-  text:['Il y a pourtant des modules où cette preuve reste bonne, de la première à la dernière ligne.',{t:'Lequel, à ton avis ?',fort:true}],
+  text:['Il y a pourtant des modules où cette preuve reste bonne : chaque ligne, et chaque raison écrite dessous.',{t:'Lequel, à ton avis ?',fort:true}],
   pari:{...BET([
     ['9','Tu paries sur 9. Garde ton pari : la leçon répondra quand on saura ce qu’est un corps.'],
     ['15','Tu paries sur 15. Garde ton pari : la leçon répondra quand on saura ce qu’est un corps.'],
@@ -143,14 +143,14 @@ const STEPS=[
     ['2 est un diviseur de zéro dans ℤ',false,`${NW(`2 × ${B} = 0`)} donne ${NW(`${B} = 0`)} : ℤ n’a aucun diviseur de zéro.`,'Quel entier faudrait-il pour diviser par 2 dans ℤ ?']]),
     reveal:[{p:{n:4},d:1100}],
     apres:{html:'Si × est commutative, on dit « corps commutatif ». <b>Un seul élément non nul sans inverse, et ce n’est plus un corps.</b>'}}},
-{cle:'corps-modulo',beat:3,scene:'table',d:1,set:TA({n:7,ti:'Où peut-on toujours diviser ?',su:'la table de × modulo 7, encore vide'}),sujet:'reconnaître un corps ℤ/nℤ',
+{cle:'corps-modulo',beat:3,scene:'table',d:1,set:TA({n:6,full:1,ti:'Où peut-on toujours diviser ?',su:'la table de × modulo 6'}),sujet:'reconnaître un corps ℤ/nℤ',
   text:[`${NW('ℤ/7ℤ')}, ${NW('ℤ/9ℤ')} et ${NW('ℤ/15ℤ')} sont trois anneaux commutatifs et unitaires.`,{t:'Lequel est un corps ?',fort:true}],
   pari:{...VF([
     ['ℤ/7ℤ',true,'Oui : 7 est premier. Bézout donne un inverse à chaque nombre de 1 à 6.'],
     ['ℤ/9ℤ',false,`${NW('3 × 3 = 9 ≡ 0')} : 3 est un diviseur de zéro, donc il n’a pas d’inverse.`,'Cherche un produit nul sans facteur nul dans ta réponse.'],
     ['ℤ/15ℤ',false,`${NW('3 × 5 = 15 ≡ 0')} : 3 est un diviseur de zéro, donc il n’a pas d’inverse.`,'Cherche un produit nul sans facteur nul dans ta réponse.']]),
-    reveal:[{p:{full:1,su:'la table de × modulo 7'},d:1500},{p:{hi:'1',su:'la table de × modulo 7',lg:'un 1 dans chaque ligne : chacun a son inverse',lo:1},d:500},{p:{},d:1400},{p:{n:9,hi:'0',su:'la table de × modulo 9',lg:'des 0 : 3 et 6 n’ont pas d’inverse'},d:400}],
-    apres:{html:`Pour ${NW(`${n} ≥ 2`)} : <b>ℤ/${n}ℤ est un corps si et seulement si ${n} est premier.</b> Si ${n} n’est pas premier, ${NW(`${n} = ${A} × ${B}`)} donne tout de suite deux diviseurs de zéro.`}}},
+    reveal:[{p:{n:7,su:'la table de × modulo 7'},d:1500},{p:{hi:'1',su:'la table de × modulo 7',lg:'un 1 dans chaque ligne, sauf celle du 0',lo:1},d:500},{p:{},d:1400},{p:{n:9,hi:'0',su:'la table de × modulo 9',lg:'des 0 : 3 et 6 n’ont pas d’inverse'},d:400}],
+    apres:{html:`Pour ${NW(`${n} ≥ 2`)} : <b>ℤ/${n}ℤ est un corps si et seulement si ${n} est premier.</b> Si ${n} n’est pas premier, ${NW(`${n} = ${A} × ${B}`)}, avec ${A} et ${B} plus petits que ${n} : ce sont des diviseurs de zéro.`}}},
 {cle:'integre',beat:3,scene:'copie',d:1,set:CO('integre'),sujet:'un corps n’a pas de diviseur de zéro',
   text:[`Dans un corps, prends ${NW(`${A} × ${B} = 0`)}, avec ${NW(`${A} ≠ 0`)}. On veut prouver que ${NW(`${B} = 0`)}.`,{t:'Quelle ligne écris-tu ?',fort:true}],
   pari:{...VF([
@@ -166,7 +166,7 @@ const STEPS=[
     ['17 est un nombre premier',true,'Oui : ℤ/17ℤ est un corps, donc un produit nul y a un facteur nul.'],
     ['17 n’est pas un carré',false,`6 n’est pas un carré non plus, et ${NW('2 × 3 ≡ 0')} modulo 6.`,'Il faut qu’aucun produit nul ne soit sans facteur nul. Teste ta raison avec 6.']]),
     reveal:[{p:{n:3},d:1100}],
-    apres:{html:`Modulo 9, seuls 0 et 1 sont égaux à leur carré, comme dans ℝ. Mais la preuve n’y est plus valable : ${NW('3 × 3 ≡ 0')}. <b>Un bon résultat ne rend pas la preuve juste.</b>`}}},
+    apres:{html:`Modulo 9, seuls 0 et 1 sont égaux à leur carré, comme dans ℝ. Mais la raison de la ligne (4) n’y est plus vraie : ${NW('3 × 3 ≡ 0')}. <b>Un bon résultat ne rend pas la preuve juste.</b>`}}},
 {cle:'prouver-corps',beat:3,scene:'copie',d:1,set:CO('prouver'),sujet:'prouver un corps commutatif',
   text:['Au bac, on te demande souvent l’autre sens : prouver qu’un ensemble <b>est</b> un corps commutatif. Deux lignes sont écrites.',{t:'Laquelle faut-il encore ?',fort:true}],
   pari:{...VF([
@@ -202,7 +202,7 @@ const STEPS=[
     ['multiplier (2, 3) par −1',false,'L’opposé d’un entier est un entier : on reste dans l’ensemble.','Quelle loi un sous-groupe ne connaît-il pas ?'],
     ['multiplier (1, 1) par 1/2',true,`Oui : ${NW('1/2 · (1, 1) = (1/2, 1/2)')}. Un sous-espace accepte tous les réels.`]]),
     reveal:[{p:{pv:1,lg:'la moitié de (1, 1) tombe entre les points',lo:1},d:1100}],
-    apres:{html:'Tout sous-espace est un sous-groupe pour +. <b>L’inverse est faux.</b>'}}},
+    apres:{html:'Tout sous-espace est un sous-groupe pour +. <b>La réciproque est fausse.</b>'}}},
 {cle:'critere-espace',beat:4,scene:'copie',d:1,set:CO('critere'),sujet:'rédiger avec le critère du sous-espace',
   text:[`Montrons que ${F} est un sous-espace de ${sup('ℝ',3)}. Il faut ${NW(`α${U} + β${V} ∈ ${F}`)}, pour tous α et β réels.`,{t:'Quelle est la ligne décisive ?',fort:true}],
   pari:{...VF([
@@ -226,7 +226,7 @@ const STEPS=[
     [`deux réels α et β quelconques : on cherche (${X}, ${Y})`,false,`On obtient bien un vecteur, mais lequel ? Rien ne dit qu’on les atteint tous.`,'Qui est donné, et qui faut-il trouver : le vecteur, ou les deux réels ?'],
     ['le vecteur nul (0, 0) : on cherche α et β',false,'Avec α = β = 0, on l’atteint toujours. Cela ne dit rien des autres vecteurs.','« Tous les vecteurs » : combien faut-il en atteindre ?']]),
     reveal:FINI('generatrice'),
-    apres:{html:`Deux équations, deux inconnues : la solution existe quel que soit ${NW(`(${X}, ${Y})`)}. La famille est génératrice.`}}},
+    apres:{html:`On a trouvé α et β pour n’importe quel vecteur ${NW(`(${X}, ${Y})`)}. La famille est génératrice.`}}},
 {cle:'en-trop',beat:4,scene:'plan',d:1,set:PL({vue:'croix',vec:'trois',ti:'Trois vecteurs dans le plan',su:'*e*_{1} = (1, 0), *e*_{2} = (0, 1) et *w* = (2, 3)'}),sujet:'un vecteur en trop',
   text:[`Ces trois vecteurs fabriquent tout le plan. Mais l’un d’eux est de trop : les deux autres suffisent.`,{t:'Quelle égalité le prouve ?',fort:true}],
   pari:{...VF([
@@ -248,8 +248,8 @@ const STEPS=[
 {cle:'rappel',beat:4,scene:'copie',d:1,set:CO('rappel'),sujet:'un inverse modulo 14',
   text:['Pause. Sans revenir en arrière.',{t:'Modulo 14, lequel de ces nombres a un inverse pour × ?',fort:true}],
   verifie:{...VF([
-    ['7',false,`${NW('7 × 2 = 14 ≡ 0')} : c’est un diviseur de zéro, il n’a pas d’inverse.`,'Cherche si ta réponse, multipliée par un nombre plus petit que 14, donne un multiple de 14.'],
-    ['8',false,`${NW('8 × 7 = 56 = 4 × 14')} : c’est un diviseur de zéro, il n’a pas d’inverse.`,'Cherche si ta réponse, multipliée par un nombre plus petit que 14, donne un multiple de 14.'],
+    ['7',false,`${NW('7 × 2 = 14 ≡ 0')} : c’est un diviseur de zéro, il n’a pas d’inverse.`,'Cherche si ta réponse, multipliée par un nombre de 1 à 13, donne un multiple de 14.'],
+    ['8',false,`${NW('8 × 7 = 56 = 4 × 14')} : c’est un diviseur de zéro, il n’a pas d’inverse.`,'Cherche si ta réponse, multipliée par un nombre de 1 à 13, donne un multiple de 14.'],
     ['9',true,`Oui : ${NW('9 × 11 = 99 = 98 + 1')}. 9 et 14 n’ont aucun diviseur commun, sauf 1.`]]),
     reveal:[{p:{n:3},d:1400}],
     apres:{html:'Un inverse, ou un diviseur de zéro : dans ℤ/14ℤ, chaque nombre non nul est l’un ou l’autre.'}}},
@@ -316,7 +316,7 @@ const STEPS=[
     ['φ(0) = 0, car 0 est le zéro',false,`${NW('φ(0) = 1')}. Le zéro de départ ne reste pas le zéro à l’arrivée.`,'φ emporte une structure sur l’ensemble de ses images. Est-ce tout ℝ ?'],
     ['⊕ est commutative, par sa formule',false,'C’est vrai, mais cela arrive tout seul : φ emporte la commutativité de +.','φ emporte une structure sur l’ensemble de ses images. Est-ce tout ℝ ?']]),
     reveal:FINI('transport'),
-    apres:{html:'La distributivité voyage avec le reste. <b>Un corps au départ, deux lois respectées, tout l’ensemble atteint : un corps à l’arrivée.</b>'}}},
+    apres:{html:'La distributivité voyage avec le reste. <b>Un corps au départ, deux lois respectées, tout l’ensemble atteint : un corps à l’arrivée</b> (dès qu’il a au moins deux éléments).'}}},
 {cle:'zero-un',beat:6,scene:'axes',d:1,set:{k:'un',pt:'0,1',ht:0,lg:'',lo:0,ti:'Le zéro du nouveau corps',su:'(ℝ, ⊕, ⊗) est un corps commutatif'},ctl:'calc',etats:[{p:{ht:1,lg:'le zéro est 1, l’unité est 0',lo:1}}],sujet:'le zéro d’un corps transporté',
   text:['Dans un corps, un seul élément n’a pas d’inverse : son zéro, le neutre de la première loi.',{t:'Dans (ℝ, ⊕, ⊗), quel est cet élément ?',fort:true}]},
 
@@ -348,7 +348,7 @@ const STEPS=[
     reveal:FINI('b4'),
     apres:{html:`La valeur absolue d’un produit est le produit des valeurs absolues : φ est un homomorphisme de ${NW(`(${E}, ×)`)} vers ${NW('(ℤ, ×)')}.`}}},
 {cle:'bac-un',beat:7,scene:'copie',d:1,set:CO('b5'),sujet:'ce que dit un inverse',
-  text:[`Soit ${GX} une matrice inversible, d’inverse ${GY}. On applique φ : ${NW(`φ(${GX}) × φ(${GY}) = 1`)}.`],html:()=>e22('3b'),
+  text:[`Soit ${GX} une matrice inversible dans ${NW(`(${E}, ×)`)}, d’inverse ${GY}. On applique φ : ${NW(`φ(${GX}) × φ(${GY}) = 1`)}.`],html:()=>e22('3b'),
   pari:{label:'Pourquoi chacun des deux vaut-il 1 ?',...VF([
     ['ce sont deux réels non nuls',false,`${NW('2 × 1/2 = 1')} : deux réels non nuls ne suffisent pas.`,'Trouve deux réels différents de 1 dont le produit est 1. Pourquoi est-ce impossible ici ?'],
     ['ce sont deux réels positifs',false,`${NW('2 × 1/2 = 1')} : deux réels positifs ne suffisent pas.`,'Trouve deux réels différents de 1 dont le produit est 1. Pourquoi est-ce impossible ici ?'],
@@ -380,7 +380,7 @@ const STEPS=[
     ['M(2, 0)',true,`Oui : ${NW('φ(M(2, 0)) = 4')}, et une matrice inversible a pour image 1.`],
     ['M(7, 4)',false,`${NW('φ(M(7, 4)) = |49 − 48| = 1')} : elle a un inverse, M(7, −4).`,'Calcule φ de ta réponse. Que doit valoir φ pour une matrice inversible ?']]),
     reveal:FINI('b9'),
-    apres:{html:`<b>Un corps est intègre, mais un anneau intègre n’est pas toujours un corps.</b> ℤ le disait déjà, avec le même nombre : 2.`}}},
+    apres:{html:`<b>Un corps commutatif est intègre, mais un anneau intègre n’est pas toujours un corps.</b> ℤ le disait déjà, avec le même nombre : 2.`}}},
 
 /* ===== 8. à toi : 2025, normale ===== */
 {cle:'seul-inverse',beat:8,scene:'copie',d:1,set:CO('c1'),sujet:'prouver qu’une matrice n’est pas inversible',
@@ -440,7 +440,7 @@ const STEPS=[
     ['× n’est pas commutative dans ℤ',false,'Elle l’est. Et ce n’est pas ce qu’un corps demande.','Que demande un corps, en plus d’un anneau unitaire ?']]),
     reveal:[{p:{rv:1},d:1100}]}},
 {cle:'fin',beat:9,scene:'end',set:{n:0},seq:[1,2,3,4,5].map(n=>({p:{n},d:500,w:150})),
-  text:['Devant une question sur un corps, cherche les deux groupes et la distributivité. Ou un seul élément non nul sans inverse, pour dire non.','Un mot sur les espaces vectoriels : dans les neuf sujets que nous avons lus, une seule question porte sur eux. Mais ils sont au programme.'],html:()=>profileHTML()}
+  text:['Devant une question sur un corps, cherche les deux groupes et la distributivité. Ou un seul élément non nul sans inverse, pour dire non.','Un mot sur les espaces vectoriels : dans les neuf sujets officiels que nous avons lus, une seule question porte sur eux. Mais ils sont au programme.'],html:()=>profileHTML()}
 ];
 
 /* ---------- les énoncés cités, mot pour mot ---------- */
@@ -527,7 +527,7 @@ neuf();
  *  cases : une matrice 2 × 2 ; champs : plusieurs nombres, chacun avec son nom. */
 const CALC={
   'sav-inverse':{nom:Y,ex:'7',val:[4],p:{n:0},bon:`${NW('3 × 4 = 12 = 11 + 1')}, donc ${NW('3 × 4 ≡ 1')} : l’inverse de 3 est <b>4</b>.`,
-    pieges:[[8,`${NW('3 + 8 = 11 ≡ 0')} : 8 est l’opposé de 3. Ici, on multiplie, et on veut 1.`],[1/3,`1/3 n’est pas dans la liste : on cherche un entier entre 0 et 10.`],[-8,'Le bon reste est bien celui de −8, mais on veut un nombre entre 0 et 10.']],
+    pieges:[[8,`${NW('3 + 8 = 11 ≡ 0')} : 8 est l’opposé de 3. Ici, on multiplie, et on veut 1.`],[1/3,`1/3 n’est pas dans la liste : on cherche un entier entre 0 et 10.`],[-7,'Le bon reste est bien celui de −7, mais on veut un nombre entre 0 et 10.']],
     sinon:'Essaie : 3 × 1, 3 × 2, 3 × 3… Quel produit donne 1 de plus qu’un multiple de 11 ?'},
   'deux-ordres':{cases:1,ex:'2',val:[3,3,-3,-3],p:{rv:1},bon:`${NW(`${GB} × ${GA}`)} a pour lignes <b>3 ; 3</b> et <b>−3 ; −3</b>. Ce n’est pas O : l’anneau ${M2} <b>n’est pas commutatif</b>.`,
     pieges:[[[0,0,0,0],`C’est ${NW(`${GA} × ${GB}`)}. Dans l’autre ordre, la première ligne vient de ${GB} : 1 et 2.`],[[1,2,-1,-2],'Tu as multiplié case par case. Une case du produit utilise une ligne entière et une colonne entière.']],

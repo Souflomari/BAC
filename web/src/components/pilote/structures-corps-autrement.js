@@ -20,7 +20,7 @@ export const AUTREMENT = {
   "libre": "Tu veux prouver : « si la caisse est vide, alors personne n’a payé ». Par quelle phrase commences-tu : « la caisse est vide », ou « personne n’a payé » ? Fais pareil avec la combinaison.",
   "rappel": "Essaie de remplir des paquets de 14 avec des tas égaux. Si un nombre de tas, plus petit que 14, tombe juste, que sais-tu de la taille des tas ? Teste les trois réponses.",
   "base-ik": "Deux personnes écrivent la même matrice avec I et <i>K</i>. Peuvent-elles trouver deux recettes différentes ? Pour le savoir, fais la différence des deux recettes : que doit-elle valoir ?",
-  "produit": "Remplace <i>K</i> par un nombre dont le carré vaut 1, par exemple −1. Choisis quatre petits nombres pour <i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>. Calcule le produit du début, puis chaque réponse.",
+  "produit": "Remplace <i>K</i> par un nombre dont le carré vaut 1, par exemple −1. Prends <i>a</i> = 2, <i>b</i> = 1, <i>c</i> = 3, <i>d</i> = 1. Calcule le produit du début, puis chaque réponse.",
   "heritage": "Un anneau, c’est trois lignes : une pour +, une pour ×, une pour le lien entre les deux. Coche celles qui sont déjà sur l’écran. Laquelle n’est pas cochée ?",
   "corps-ou-non": "Multiplie chaque matrice par elle-même, ou par sa voisine de signe contraire. Obtiens-tu I, ou un multiple de I ? Alors elle a un inverse. Obtiens-tu O ?",
   "bon-signe": "Oublie les matrices et garde les nombres. Tu as un carré, plus ou moins un autre carré. Dans quel cas les deux peuvent-ils se compenser ? Dans quel cas est-ce impossible ?",

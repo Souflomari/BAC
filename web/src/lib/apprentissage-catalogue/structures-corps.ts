@@ -114,9 +114,9 @@ export const STRUCTURES_CORPS: CatalogueLecon = {
     "famille": {
       capacites: ["maths-sm 2.4.7"], niveau: 2, optionsQcm: 4,
       erreurs: {
+        "vecteurs atteints mal repérés": "aucune",
         "libre et génératrice confondues": "aucune",
-        "égalité fausse": "inattention",
-        "égalité vraie pour toutes les familles": "sc.libre-envers",
+        "vecteur en trop mal repéré": "aucune",
         "vecteurs différents pris pour une famille libre": "sc.libre-un-par-un",
         "preuve à l’envers": "sc.libre-envers",
       },
@@ -149,6 +149,7 @@ export const STRUCTURES_CORPS: CatalogueLecon = {
         "zéro et unité confondus": "aucune",
         "inverse de ℝ pris d’office": "sg.symetrique-usuel",
         "second membre 1 au lieu de l’unité": "sg.neutre-usuel",
+        "unité donnée pour l’inverse": "aucune",
       },
     },
     "type-bac": {
@@ -157,10 +158,11 @@ export const STRUCTURES_CORPS: CatalogueLecon = {
         "signe inversé": "inattention",
         "coefficient de A² oublié": "sc.k-carre",
         "unité mal repérée": "aucune",
+        "fraction inversée": "inattention",
         "opposé pris pour l’inverse": "sc.oppose-inverse",
         "inverse de ℝ pris d’office": "sg.symetrique-usuel",
         "constante de la loi oubliée": "aucune",
-        "loi de départ gardée à l’arrivée": "aucune",
+        "loi T mal lue": "aucune",
       },
     },
   },
