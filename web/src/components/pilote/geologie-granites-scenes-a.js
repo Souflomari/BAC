@@ -93,7 +93,7 @@ export function scenesCoupe(ctx, O) {
       fx(g, 500, 640, "tirets : là où le minéral apparaît", "ge-p s-ink", "middle"); fx(g, 500, 684, "carte simplifiée", "ge-p s-dim", "middle"); return () => {};
     },
     dehors(g) {
-      const V = "M0 420 Q220 396 500 404 T1000 414 V700 H0 Z"; const M = E("g", {}, g); trait(M, "M20 414 L250 226 L330 262 L500 132 L650 240 L730 206 L980 410", "k-dim", 6, "16 14"); fx(M, 455, 330, "la montagne d’autrefois", "ge-n s-ink", "middle"); fx(M, 455, 370, "usée, emportée", "ge-p s-dim", "middle");
+      const V = "M0 420 Q220 396 500 404 T1000 414 V700 H0 Z"; const M = E("g", {}, g); trait(M, "M20 414 L250 226 L330 262 L500 132 L650 240 L730 206 L980 410", "k-dim", 6, "16 14"); fx(M, 420, 330, "la montagne, jadis", "ge-n s-ink", "middle"); fx(M, 420, 370, "usée, emportée", "ge-p s-dim", "middle");
       zone(g, V, "gneiss", 6); const c = clip(g, "ge-c-dh", V); semis(c, 0, 440, 1000, 260, (u) => 0.55 - Math.abs(u - 0.5) * 0.9); trait(g, V, "k-ink", 6);
       const P = E("g", {}, g); E("circle", { cx: 790, cy: 302, r: 17, class: "s-a k-ink", "stroke-width": 4 }, P); trait(P, "M790 320 V368 M790 368 L772 406 M790 368 L808 406 M768 344 L812 344", "k-ink", 7); fx(P, 744, 336, "toi", "ge-n s-ink", "end"); E("rect", { x: 26, y: 648, width: 410, height: 48, class: "s-bg" }, g); fx(g, 40, 684, "la migmatite, aujourd’hui", "ge-n s-ink"); return (p) => show(M, p.r);
     },
@@ -123,7 +123,7 @@ export function scenesCoupe(ctx, O) {
       const S = E("g", { class: "ge-fixe" }, clip(g, "ge-c-mi", cadre(618, 128, 352, 410))); E("path", { d: cadre(618, 128, 352, 410), class: "ge-lit" }, S); SUJETS.migma.forEach(([k, d]) => (k === "clair" ? E("path", { d, class: "s-bg k-ink", "stroke-width": 3 }, S) : k === "sombre" ? E("path", { d, class: "ge-lit k-ink", "stroke-width": 3 }, S) : trait(S, d, "k-ink", 4)));
       E("path", { d: cadre(618, 128, 352, 410), class: "nofill k-ink", "stroke-width": 4 }, g); trait(g, "M188 506 L618 440", "k-ink", 4); E("circle", { cx: 188, cy: 506, r: 13, class: "nofill k-a", "stroke-width": 6 }, g); fx(g, 150, 556, "Arzon", "ge-n s-ink", "end"); fx(g, 794, 116, "migmatite d’Arzon", "ge-n s-ink", "middle");
       fx(g, 794, 578, "clair : granitique", "ge-p s-ink", "middle"); fx(g, 794, 616, "sombre : riche en biotite", "ge-p s-ink", "middle");
-      [["hach", "roches métamorphiques", 20], ["", "granitoïdes", 316], ["sable", "roches sédimentaires", 580]].forEach(([k, t, x]) => { k ? zone(g, cadre(x, 678, 34, 30), k, 3) : E("path", { d: cadre(x, 678, 34, 30), class: "s-ink" }, g); }); [["métamorphiques", 62], ["granitoïdes", 360], ["sédimentaires", 624]].forEach(([t, x]) => fx(g, x, 703, t, "ge-p s-ink")); return () => {};
+      [["hach", "roches métamorphiques", 20], ["", "granitoïdes", 340], ["sable", "roches sédimentaires", 604]].forEach(([k, t, x]) => { k ? zone(g, cadre(x, 678, 34, 30), k, 3) : E("path", { d: cadre(x, 678, 34, 30), class: "s-ink" }, g); }); [["métamorphiques", 62], ["granitoïdes", 384], ["sédimentaires", 648]].forEach(([t, x]) => fx(g, x, 703, t, "ge-p s-ink")); return () => {};
     },
     andlau(g) {
       const M = { gauche: "man2", bande: "schiste", droite: "cont", gris: "vide", gris2: "vide", suture: "oph", lame: "oph", mag: "mag", gdio: "granod", granite: "vide", genese: "encre" };
@@ -132,9 +132,9 @@ export function scenesCoupe(ctx, O) {
       repere(g, 230, 180, 420, 296, "suture ophiolitique", "ge-p s-ink"); repere(g, 560, 128, 802, 335, "granodiorite du Hohwald", "ge-p s-ink"); repere(g, 880, 180, 870, 345, "granite d’Andlau", "ge-p s-ink"); repere(g, 790, 604, 860, 454, "genèse du magma granitique", "ge-p s-ink"); fx(g, 190, 420, "croûte continentale", "ge-p s-ink", "middle"); fx(g, 712, 398, "croûte continentale", "ge-p s-ink", "middle"); fx(g, 30, 604, "flèches : forces compressives", "ge-p s-ink"); return () => {};
     },
     bilan(g) {
-      const A = plaques(g, "subduction", 100, 84, 0.8); zone(A, "M810 146 q4 -30 40 -30 q40 2 40 32 q-4 26 -42 26 q-36 -2 -38 -28 Z", "cont", 5); trait(A, "M850 118 V44", "k-ink", 6);
+      const A = plaques(g, "subduction", 45, 84, 0.8); zone(A, "M810 146 q4 -30 40 -30 q40 2 40 32 q-4 26 -42 26 q-36 -2 -38 -28 Z", "cont", 5); trait(A, "M850 118 V44", "k-ink", 6);
       const B = plaques(g, "chaine", 75, 392, 0.85); zone(B, "M330 262 Q400 242 460 262 Q506 274 526 268 L527 326 L440 320 Z", "gneiss", 5); semis(clip(B, "ge-c-bi", "M330 262 Q400 242 460 262 Q506 274 526 268 L527 326 L440 320 Z"), 330, 244, 200, 84, (u) => clamp((u - 0.2) * 1.5, 0, 1), 28); fleche(g, 4, 548, 58, 548, "ink", 11); fleche(g, 996, 548, 942, 548, "ink", 11); zone(B, "M664 150 q0 -48 56 -50 q58 0 60 50 q-2 46 -60 46 q-56 0 -56 -46 Z", "cornee", 4); zone(B, "M688 150 q0 -28 32 -28 q34 0 34 28 q0 26 -34 26 q-32 0 -32 -26 Z", "cont", 5);
-      const R = [[800, 112, 778, 118, "start"], [986, 330, 790, 198, "end"], [986, 380, 716, 332, "end"], [400, 398, 517, 440, "middle"], [40, 696, 470, 644, "start"], [986, 696, 730, 536, "end"]];
+      const R = [[745, 112, 723, 118, "start"], [986, 330, 735, 198, "end"], [986, 380, 661, 332, "end"], [400, 398, 517, 440, "middle"], [40, 696, 470, 644, "start"], [986, 696, 730, 536, "end"]];
       const N = R.map(([x, y, a, b, an], i) => { const w = 330, xa = an === "start" ? x + 6 : an === "end" ? x - 160 : x, ya = y > b ? y - 30 : y + 10; if (i) E("line", { x1: a, y1: b, x2: xa, y2: ya, class: "k-ink", "stroke-width": 3.4 }, g); E("circle", { cx: a, cy: b, r: 8, class: "s-a k-ink", "stroke-width": 3 }, g); return fx(g, x, y, "", "ge-n s-ink", an); });
       return (p) => N.forEach((t, i) => setFx(t, p.n > i + 0.5 ? `${i + 1} : ${BILAN[i]}` : `repère ${i + 1}`));
     },

@@ -33,7 +33,7 @@ export const fusionA = (P) => interp(FUSION, P);
 export const TYPES = { haut: [[96, 0.15], [279, 0.23], [529, 0.29], [800, 0.31]], bas: [[158, 0.37], [435, 1.06], [491, 1.2]], bord: [[135, 0.37], [196, 0.735], [208, 1.2]] };
 export const ZONES3 = [
   { k: "dynamique", pts: [...TYPES.bas, ...[...TYPES.bord].reverse()], lab: [275, 0.95] },
-  { k: "thermodynamique", pts: [...TYPES.haut, [800, 1.2], ...[...TYPES.bas].reverse(), [135, 0.37]], lab: [590, 0.72] },
+  { k: "thermodynamique", pts: [...TYPES.haut, [800, 1.2], ...[...TYPES.bas].reverse(), [135, 0.37]], lab: [635, 0.93] },
   { k: "thermique", pts: [[130, 0], [800, 0], ...[...TYPES.haut].reverse()], lab: [400, 0.08] },
 ];
 export function typeDe(T, P) { if (P < interp(TYPES.haut, T)) return "thermique"; return P > interp(TYPES.bas, T) ? "dynamique" : "thermodynamique"; }
