@@ -422,3 +422,45 @@ Lus mot pour mot sur les PDF d'AlloSchool, texte extrait et page affichée ; coq
 - SM 2012 R (element/57630), pendule de torsion, questions 1 et 3.1 ; figure 2 : de (−π/4 ; 32) à (π/4 ; −32) ; barème 0,75 ; 0,75.
 - SM 2012 N (element/57624), pendule pesant, questions 1.1 et 1.2 ; barème 0,25 ; 0,5.
 - PC 2016 R (element/57705), le ressort spiral et la masse au-dessus de l'axe, questions 1.1 à 1.3.
+
+## Seconde lecture des sujets de la leçon `ressort-incline` (26 décembre 2026)
+
+Lus mot pour mot sur les PDF d'AlloSchool, page affichée en image ; coquilles comprises. Les formules sont mises en ligne.
+
+**SM 2024 N (NS 31), partie 2** (element/145748). « Le pendule étudié est constitué d'un solide (S), de centre d'inertie G et de masse m = 100g , attaché à l'extrémité d'un ressort à spires non jointives, de masse
+négligeable et de raideur K. L'autre extrémité du ressort est fixée à un support fixe. Le solide (S) peut glisser sans frottement sur la ligne de plus grande pente d'un plan incliné d'un angle α = 30° par rapport au plan
+horizontal . […] A l'équilibre, l'abscisse de G est nulle (figure 4). » g = 10 m.s⁻², π² ≃ 10. Figure 4 : ressort fixé en bas de la pente, axe x vers le bas de la pente. Figure 5, v_x(t) : 0,158 m.s⁻¹ à t = 0, en baisse ;
+maximum au double ; graduations 0,1 s et 0,2 s ; T₀ = 0,4 s.
+- « 1- Montrer que l'expression de l'allongement Δl₀ du ressort à l'équilibre s'écrit : Δl₀ = − m.g.sin α/K . (0,25pt) »
+- « 2- On écarte (S) de sa position d'équilibre, et on l'envoie à un instant de date t = 0 avec une vitesse V⃗₀ = V₀.i⃗ . »
+- « 2-1- Etablir, en appliquant la deuxième loi de Newton, l'équation différentielle du mouvement vérifiée par l'abscisse x de G. (0,5pt) »
+- « 2-2- La solution de l'équation différentielle s'écrit sous la forme : x(t) = X_m.cos(2π/T₀ t + φ), avec T₀ la période propre de l'oscillateur. Trouver la valeur de X_m , de φ et celle de K . (0,75pt) »
+- « 2-3- Déduire, en fonction du temps, l'expression vectorielle de la résultante des forces appliquées sur (S).(0,25pt) »
+- « 2-4- En prenant l'état où le ressort est non déformé comme état de référence de l'énergie potentielle élastique (Epe = 0) et le plan horizontal passant par la position de G à l'équilibre comme état de référence de
+  l'énergie potentielle de pesanteur (Epp = 0) . »
+- « 2-4-1- Montrer que l'expression de l'énergie mécanique du système oscillant s'écrit: E_m = ½m(dx/dt)² + ½K(x² + Δl₀²) . (0,5pt) » « 2-4-2- Calculer la valeur de E_m . (0,25pt) »
+
+**SM 2017 R (RS30 F), partie I, question 2** (element/57678). Ressort vertical sous le solide (figure 3), axe z vers le bas, origine à l'équilibre. « On choisit comme référence (E_pp = 0) de l'énergie potentielle de pesanteur
+E_pp le plan horizontal auquel appartient le point O et comme référence (E_pe = 0) de l'énergie potentielle élastique E_pe l'état où le ressort n'est pas déformé. » « 2-2-Montrer qu'à un instant t , l'expression de
+l'énergie potentielle totale E_p de l'oscillateur s'écrit sous la forme : E_p = Az² + B où A et B sont deux constantes. » (0,5) « 2-3-La courbe de la figure 4 représente les variations de l'énergie potentielle totale en
+fonction de la côte z . » « 2-3-1- Trouver la valeur de Δℓ₀ et celle de K . » (0,5) Figure 4 : 40 mJ en 0, 50 mJ en −2 cm et 2 cm ; l'axe vertical commence à 35.
+
+**SM 2018 N (NS30F), partie II** (element/57687). « Le pendule élastique étudié est constitué d'un solide (S) , de masse m et de centre d'inertie G , attaché à l'extrémité d'un ressort à spires non jointives, de masse
+négligeable, de longueur à vide ℓ₀ et de raideur K . L'autre extrémité du ressort est fixée à un support fixe au point P. Le solide (S) peut glisser sans frottement sur une tige (T) inclinée d'un angle α par rapport à la
+verticale et solidaire au point P (figure2). […] A l'équilibre, G est confondu avec l'origine O du repère (x_G = 0) (figure2). » « 1- Exprimer ℓ_e , la longueur du ressort à l'équilibre, en fonction de ℓ₀ , m, K , α et g
+l'intensité de la pesanteur. » (0,25) « 2-1- Etablir, en appliquant la deuxième loi de Newton, l'équation différentielle vérifiée par l'abscisse x(t) . » (0,5) « 3- On choisit comme référence de l'énergie potentielle de
+pesanteur (E_pp(O) = 0) le plan horizontal auquel appartient G à l'équilibre et comme référence de l'énergie potentielle élastique (E_pe(O) = 0) l'état où le ressort est allongé à l'équilibre. » SM 2015 N (element/57654),
+question 2.1, prend les mêmes références.
+
+**SM 2025 N (NS - 30F), exercice 5, question 2** (element/145793, scan). h = 102 m, m = 70 kg, L = 1,70 m, g = 9,8 m.s⁻², ℓ₀ = 60 m.
+- « On repère la position de G à un instant t par sa cote z dans le repère R′(O′;k⃗), tel que la cote de G est z = L/2 lorsque ℓ = ℓ₀ . »
+- « On considère l'état où la corde n'est pas déformée (ℓ = ℓ₀) comme état de référence de l'énergie potentielle élastique (E_pe = 0) et le plan horizontal passant par G lorsque la corde n'est pas déformée comme plan de
+  référence de l'énergie potentielle de pesanteur (E_pp = 0). »
+- « 2-1- Montrer que l'expression de l'énergie potentielle s'écrit : E_p = ½K(z − L/2)² − m.g(z − L/2) . (0,5pt) »
+- « 2-2- Au cours de la chute de (S) et à l'instant où (ℓ = ℓ₀) la vitesse de G atteint la valeur v₀ = 20m.s⁻¹ et la corde commence à agir sur le mouvement de (S). Soit d = Δℓ_max l'allongement maximal du ressort. »
+- « 2-2-1- En exploitant la conservation de l'énergie mécanique, vérifier que : m.v₀² = K.d² − 2m.g.d . (0,5pt) »
+- « 2-2-2- Déduire que l'expression de d s'écrit : d = m.g/K + √(m².g²/K² + m.v₀²/K) . (0,75pt) »
+- « 2-2-3- Montrer que, pour une corde de constante de raideur K = 50N.m⁻¹ , le sportif atteint le sol lors de sa chute. (0,5pt) »
+- « 2-3- Déterminer la valeur minimale de la raideur K qui permet un saut sécurisé. (0,5pt) »
+
+Lus aussi, pour la forme des exercices : SM 2013 R (element/57639), 2014 R (57648), 2015 N (57654), 2016 R (57666), 2019 R (94413 ; la raideur y est imprimée « K = 50 N.kg⁻¹ »).
