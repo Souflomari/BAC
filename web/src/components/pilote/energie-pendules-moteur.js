@@ -41,7 +41,7 @@ return monterLecon(root, (ctx) => {
   const FIN = [
     ["Fil tordu : *E*_{pt} = ½·*C*·*θ*²", "nulle quand le fil n’est pas tordu"],
     ["*W*_{C} = −Δ*E*_{pt}", "seuls le départ et l’arrivée comptent"],
-    ["Pendule pesant : *E*_{pp} = *m*·*g*·*d*·(1 − cos *θ*)", "zéro quand la barre est au plus bas"],
+    ["Pendule pesant : *E*_{pp} = *m*·*g*·*d*·(1 − cos *θ*)", "petits angles : ½·*m*·*g*·*d*·*θ*²"],
     ["En rotation : *E*_{c} = ½·*J*_{Δ}·(vitesse angulaire)²", "le moment d’inertie remplace la masse"],
     ["Sans frottement, *E*_{m} = *E*_{c} + *E*_{p} est constante", "une ligne horizontale sur le diagramme"],
     ["*E*_{c} = *E*_{m} − *E*_{p}", "l’écart entre la courbe et la ligne : il donne la vitesse"],
@@ -308,7 +308,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>La barre passe le sommet sans s’arrêter : elle tourne. L’énigme est résolue. Une ligne qui coupe la courbe, sous le sommet : la barre oscille. Une ligne au-dessus du sommet : elle tourne.</p>" },
       } },
-    { cle: "trois-reglages", beat: 4, d: 1, scene: "courbe", tag: loin, set: C("cuvette", { vue: "vallee", num: 1, em: 1, niv: ec(BAR.J, REG.w0), barres: 1, ln: `${fr(ec(BAR.J, REG.w0), 2)} J`, tit: "À toi de lancer la barre", sub: "sans frottement ; la ligne suit la vitesse" }), ctl: "lancer",
+    { cle: "trois-reglages", beat: 4, d: 1, scene: "courbe", tag: loin, set: C("cuvette", { vue: "vallee", num: 1, em: 1, niv: ec(BAR.J, REG.w0), barres: 1, ln: `${fr(ec(BAR.J, REG.w0), 2)} J`, tit: "À toi de lancer la barre", sub: "sans frottement ; film ralenti deux fois" }), ctl: "lancer",
       need: () => !!S.epCib, needLabel: "Trouve la plus petite vitesse", sujet: "la vitesse limite pour faire le tour",
       text: [`Cherche la plus petite vitesse de départ, à 0,1 ${uw} près, pour laquelle la barre fait le tour.`] },
     { cle: "rappel", beat: 4, scene: "mobile", set: R("torsion", { X: 0.4, tit: "Une pause", sub: "sans revenir en arrière" }), sujet: "calculer le travail du couple de torsion",
@@ -615,16 +615,16 @@ return monterLecon(root, (ctx) => {
         const lancer = async () => {
           ctx.stop(); const v = w(), ok = fait(v); pose(); libre(false); const T = ok ? date(v, 2 * Math.PI) : montee(v);      // un tour entier, ou la montée jusqu’à l’arrêt
           Object.assign(s.p, { mv: 1, av: 0, tps: `0;${T}` }); s.render(); et.textContent = "";
-          await ctx.tween(s, { av: 1 }, 1800 * T);
+          await ctx.tween(s, { av: 1 }, 2000 * T);
           if ($("#ep-go") !== go) return false;                          // l'élève a changé d'étape
           libre(true); if (s.p.av < 0.99) { go.disabled = false; return false; }
           nb++; if (v === REG_OK) S.epCib = true;
-          et.innerHTML = pct(ix(v === REG_OK ? `Elle fait le tour. À ${fr(v - 0.1, 1)} ${uw}, elle ne passe pas : c’est la plus petite vitesse.` : ok ? "Elle fait le tour. Une vitesse plus petite suffit-elle ?" : `Elle s’arrête à ${dg(haut(ec(BAR.J, v)))}, puis elle revient.`));
+          et.innerHTML = pct(ix(v === REG_OK ? `Elle fait le tour. À ${fr(v - 0.1, 1)} ${uw}, elle ne passe pas : c’est la plus petite vitesse.` : ok ? "Elle fait le tour. Une vitesse plus petite suffit-elle ?" : `Elle s’arrête à ${dg(haut(ec(BAR.J, v)))} : elle va revenir.`));
           fin.hidden = !S.epCib; mm.hidden = S.epCib || nb < 3; mm.disabled = mm.hidden; ctx.majNav();
           return true;
         };
         go.addEventListener("click", lancer);
-        mm.addEventListener("click", async () => { mm.hidden = mm.disabled = true; for (const v of [REG_OK - 0.1, REG_OK]) { iw.value = v.toFixed(1); geste(); if (!(await lancer())) return; } });
+        mm.addEventListener("click", async () => { mm.hidden = mm.disabled = true; for (const v of [REG_OK - 0.1, REG_OK]) { iw.value = v.toFixed(1); geste(); if (!(await lancer())) return; if (v !== REG_OK) { libre(false); await ctx.wait(1800); if ($("#ep-go") !== go) return; } } });      // le temps de lire « elle s’arrête »
         pose();
       },
     },
@@ -636,7 +636,7 @@ return monterLecon(root, (ctx) => {
         const fam = Object.values(LUES).find((f) => f[c.unite] != null) || LUES[c.unite], un = fam[c.unite] || 1;   // les unités de la même grandeur, et celle de la question
         const inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene];
         const dire = (t) => { fb.innerHTML = ctx.html(pct(ix(t))); ctx.renderMath(fb); };
-        const fini = (anime) => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); if (anime) ctx.tween(sc, c.p, 900); else { Object.assign(sc.p, c.p); sc.render(); } ctx.majNav(); };
+        const fini = (anime) => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); /* l’entrée de l’étape est coupée : on repart de l’état de cette étape, pas de celle qu’on quitte */ if (anime) ctx.tween(sc, { ...st.base, ...c.p }, 900); else { sc.p = { ...st.base, ...c.p }; sc.render(); } ctx.majNav(); };
         if (e.ok) { inp.value = e.val; dire(c.bon); fini(); }
         inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
         const tester = () => {

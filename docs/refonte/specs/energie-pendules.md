@@ -245,5 +245,5 @@ Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat 
 - **Relecture de la science (26 décembre)** : « sans frottement » dit dans l'énigme et les grands angles ; la règle « osciller ou tourner » ne vaut plus au cas limite ; SM 2019 N dessiné
   avec sa tige et G ; pièges confondus réunis (`sm10-b`, `pc16r`) ; `tension` a sa bonne option en premier.
 - **Relecture dans le navigateur (26 décembre)** : `vallee` ne montre plus ses sommets avant la question ; dans `deux-lignes` et `trois-reglages`, la barre suit le vrai mouvement et ne
-  s'arrête plus en route ; rouge pour *E*_{c} seulement ; textes qui se touchaient au téléphone (bilan, sous-titres, *θ*) ; bouton de `bac-redige` visible sans défiler, avec une coupe « […] » dans la citation.
+  s'arrête plus en route ; dans `deux-lignes`, le rouge est pour *E*_{c} seulement ; un calcul déjà réussi montre sa propre figure quand on y revient ; textes qui se touchaient au téléphone (bilan, sous-titres, *θ*) ; bouton de `bac-redige` visible sans défiler, avec une coupe « […] » dans la citation.
 - **À valider par un enseignant** : les conceptions « + » du §5.
