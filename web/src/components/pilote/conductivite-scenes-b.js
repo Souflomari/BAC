@@ -16,7 +16,7 @@ const { setFx, titre, lab } = O;
 
 const ES = (q) => (q === "oh" ? L.ho : L[q]);
 const PILES = {
-  trois: { x: 70, ech: 17000, unite: 1, l: [["eau salée", ["na", "cl"]], ["soude", ["na", "ho"]], ["acide chlorhydrique", ["h3o", "cl"]]] },
+  trois: { x: 70, ech: 17000, l: [["eau salée", ["na", "cl"]], ["soude", ["na", "ho"]], ["acide chlorhydrique", ["h3o", "cl"]]] },
   s10: { x: 155, ech: 27000, l: [["au début", ["na", "oh"]], ["plus tard", ["na", "oh", "hcoo"]]] },
 };
 const HB = 62;
@@ -27,7 +27,7 @@ scene("barres", {
     this.lam = E("g", {}, g);
     this.l = [0, 1, 2, 3].map((i) => { const y = 175 + i * 96; return { y, n: lab(this.lam, 190, y + 10, "", "cd-t s-ink", "end", 36), r: E("rect", { x: 215, y: y - 28, height: 56, class: "f-b k-ink", "stroke-width": 2.5 }, this.lam), v: lab(this.lam, 0, y + 10, "", "s-ink", "start", 32) }; });
     this.pil = E("g", {}, g);
-    this.s = [0, 1, 2].map(() => { const gg = E("g", {}, this.pil); return { g: gg, n: lab(gg, 0, 0, "", "s-ink", "start", 32), seg: [0, 1, 2].map(() => ({ r: E("rect", { height: HB, "stroke-width": 2.5 }, gg), t: lab(gg, 0, 0, "", "cd-t s-ink", "middle", 30) })), v: lab(gg, 0, 0, "", "cd-t s-ink", "start", 32) }; });
+    this.s = [0, 1, 2].map(() => { const gg = E("g", {}, this.pil); return { g: gg, n: lab(gg, 0, 0, "", "s-ink", "start", 32), seg: [0, 1, 2].map(() => ({ r: E("rect", { height: HB, "stroke-width": 2.5 }, gg), t: lab(gg, 0, 0, "", "cd-t s-ink", "middle", 30) })) }; });
   },
   render() {
     const p = this.p, m = clamp(p.m, 0, 1), lam = p.jeu === "lam";
@@ -43,18 +43,17 @@ scene("barres", {
     }
     const P = PILES[p.k] || PILES.trois, n = P.l.length, pas = n === 3 ? 140 : 160;
     this.s.forEach((c, i) => {
-      const e = P.l[i]; show(c.g, e ? 1 : 0); if (!e) return;
+      const e = P.l[i]; show(c.g, !e ? 0 : p.k === "s10" && i === 1 ? clamp(p.f * 12, 0, 1) : 1); if (!e) return; // « plus tard » n'apparaît qu'à la réponse
       const y = 165 + i * pas; c.n.setAttribute("y", y); c.n.setAttribute("x", P.x); setFx(c.n, e[0]);
-      let x = P.x, tot = 0;
+      let x = P.x;
       c.seg.forEach((s, j) => {
         const q = e[1][j], part = !q ? 0 : p.k === "s10" && i === 1 ? (q === "oh" ? 1 - p.f : q === "hcoo" ? p.f : 1) : 1;
-        const w = q ? ES(q) * part * P.ech * m : 0; tot += q ? ES(q) * part : 0;
-        show(s.r, w > 0.5 ? 1 : 0); show(s.t, w > 74 ? 1 : 0);
+        const w = q ? ES(q) * part * P.ech * m : 0;
+        show(s.r, w > 0.5 ? 1 : 0); show(s.t, w > (q === "hcoo" ? 125 : 74) ? 1 : 0);
         s.r.setAttribute("x", x.toFixed(1)); s.r.setAttribute("y", y + 18); s.r.setAttribute("width", w.toFixed(1)); s.r.setAttribute("class", q === "h3o" ? "f-a k-a" : q === "na" ? "f-b k-ink" : q === "hcoo" ? "f-a k-ink" : "s-bg k-ink");
         s.t.setAttribute("x", (x + w / 2).toFixed(1)); s.t.setAttribute("y", y + 59); setFx(s.t, q ? NOM[q] : "");
         x += w;
       });
-      setFx(c.v, P.unite ? fr(tot * 10, 3) : ""); c.v.setAttribute("x", (x + 14).toFixed(1)); c.v.setAttribute("y", y + 59); show(c.v, P.unite ? clamp(m * 4 - 3, 0, 1) : 0);
     });
   },
 });
@@ -65,9 +64,9 @@ scene("avancement", {
   p: { fx: -1, t: "", s: "", x1: 0, l: "" },
   build(g) {
     this.ti = titre(g, "", "");
-    const X = [270, 470, 670, 870];
-    COLS.forEach((c, j) => { E("rect", { x: X[j] - 97, y: 170, width: 194, height: 74, class: "cell" }, g); lab(g, X[j], 218, c, "cd-t s-ink", "middle", 30); });
-    this.c = TAB.flatMap((r, i) => { lab(g, 40, 310 + i * 90, i ? "à *t*" : "à *t* = 0", "s-ink", "start", 30); return r.map((v, j) => { const q = E("rect", { x: X[j] - 97, y: 262 + i * 90, width: 194, height: 74, class: "cell" }, g); lab(g, X[j], 309 + i * 90, v, "s-ink", "middle", 32); return q; }); });
+    const W = [236, 168, 190, 194], X = [285, 493, 678, 876]; // la case de l'ester est plus large : sa formule est la plus longue
+    COLS.forEach((c, j) => { E("rect", { x: X[j] - W[j] / 2, y: 170, width: W[j], height: 74, class: "cell" }, g); lab(g, X[j], 218, c, "cd-t s-ink", "middle", 30); });
+    this.c = TAB.flatMap((r, i) => { lab(g, 40, 310 + i * 90, i ? "à *t*" : "à *t* = 0", "s-ink", "start", 30); return r.map((v, j) => { const q = E("rect", { x: X[j] - W[j] / 2, y: 262 + i * 90, width: W[j], height: 74, class: "cell" }, g); lab(g, X[j], 309 + i * 90, v, "s-ink", "middle", 32); return q; }); });
     this.b = lab(g, 500, 530, "", "cd-t s-ink", "middle", 36);
   },
   render() { const p = this.p; this.ti.set(p.t, p.s); this.c.forEach((r, i) => r.setAttribute("class", i === Math.round(p.fx) ? "cell hl-a" : "cell")); setFx(this.b, p.l); show(this.b, clamp(p.x1, 0, 1)); },

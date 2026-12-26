@@ -66,7 +66,7 @@ P pari ; Q question à second essai ; N nombre tapé ; ✓ la bonne ; C : §5. �
 | 18 | `bac-ions` | Q | question 1 (0,75) : les ions présents | Na⁺, OH⁻, HCO₂⁻ ✓ ; sans Na⁺ (C7) ; avec CH₃OH (C3) |
 | 19 | `bac-conc` | Q | PC, SM : tableau donné ; [OH⁻] = | (n_B − x)/V ✓ ; n_B/V − x ; (n_B − x)V |
 | 20 | `bac-g` | N | PC, SM : question 3 (1), le coefficient de x | −0,72 ; pièges 0,72, −1,44·10⁻², 1,27. Le résultat imprimé est cité après |
-| 21 | `bac-baisse` | Q | PC, SM : question 4 (0,5) | OH⁻ remplacé par un ion de plus petit λ ✓ ; moins d'ions (C1) ; la réaction ralentit |
+| 21 | `bac-baisse` | Q | PC, SM : question 4 (0,5) | HCO₂⁻ conduit moins bien que OH⁻ ✓ ; OH⁻ disparaît sans être remplacé (C1) ; HCO₂⁻ se forme moins vite |
 | 22 | `monte` | Q | PC, SM : trois équations, laquelle fait monter G ? | R-Cl + 2 H₂O → R-OH + H₃O⁺ + Cl⁻ ✓ ; saponification ; H₃O⁺ + HO⁻ → 2 H₂O |
 | | **6. Au bac** | | | |
 | 23 | `bac-exprimer` | Q | 2019 N, 3.1 (0,75) | (λ₁ + λ₂)[H₃O⁺] ✓ ; λ₁λ₂[H₃O⁺] ; λ₁[H₃O⁺] + λ₂ |

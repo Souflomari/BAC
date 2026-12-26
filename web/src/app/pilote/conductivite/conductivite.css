@@ -62,3 +62,6 @@
 /* les λ donnés par l’énoncé */
 .pilote[data-pilote="conductivite"] .cd-donnees { margin: 6px 0; font-size: 1rem; line-height: 1.5; }
 .pilote[data-pilote="conductivite"] .cd-donnees p { margin: 0; }
+
+/* un lien vers une autre leçon se voit */
+.pilote[data-pilote="conductivite"] p a { text-decoration: underline; text-underline-offset: 3px; }

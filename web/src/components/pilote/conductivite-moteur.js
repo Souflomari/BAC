@@ -40,7 +40,7 @@ return monterLecon(root, (ctx) => {
     b15k: { t: "Bac PC 2015, session normale", s: "acide benzoïque", r: 2, l: ["*C* = 10 mol·m^{−3}", "*τ* = 0,072", "*K*_{A} = 5,6 × 10^{−5}", "p*K*_{A} = 4,25"] },
     b19: { t: "Bac PC 2019, session normale", s: "acide benzoïque", r: 2, l: ["*C* = 10^{−3} mol·L^{−1}", "*σ* = 8,6 × 10^{−3} S·m^{−1}", "*τ* = 0,22"] },
     b13: { t: "Bac PC 2013, session de rattrapage", s: "acide méthanoïque", r: 2, l: ["*C* = 5,0 mol·m^{−3}", "*σ* = 4,0 × 10^{−2} S·m^{−1}", "*τ* = 0,20 ; pH = 3,0", "p*K*_{A} = 3,6"] },
-    sens: { t: "Trois réactions", s: "les ions qui partent, ceux qui arrivent", r: 0, l: ["ester : HO^{−} → HCOO^{−}", "acide et base : H_{3}O^{+} et HO^{−} → rien", "chlorure : rien → H_{3}O^{+} et Cl^{−}"] },
+    sens: { t: "Trois réactions", s: "*G* monte ou descend ?", r: 0, l: ["ester : HO^{−} → HCOO^{−}", "acide et base : H_{3}O^{+} et HO^{−} → rien", "chlorure : rien → H_{3}O^{+} et Cl^{−}"] },
   };
   const COPIES = [
     { tag: "Copie 1 sur 2", copie: ["*C* = 20 mol·m^{−3} et *τ* = 0,029", "*K*_{A} = 20 × 0,029^{2} / (1 − 0,029)", "donc p*K*_{A} = 1,8"], lignes: ["*C* = 2,0 × 10^{−2} mol·L^{−1}", "p*K*_{A} = 4,8"] },
@@ -62,6 +62,7 @@ return monterLecon(root, (ctx) => {
     .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")
     .replace(/(\d+(?:,\d+)?) × 10(<sup>[^<]*<\/sup>)/g, '<span class="nw">$1\u00a0×\u00a010$2</span>')
     .replace(/(=|≈) (?=[\d−<])/g, "$1\u00a0")   // le noyau soude déjà un opérateur à ce qui le précède : la coupe se fait après
+    .replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0")
     .replace(/([\d>]) (mol·|S·|S\b|m\b|L\b)/g, "$1\u00a0$2");
   const ix = (s) => (typeof s !== "string" ? s : s.split(/(<[^<>]+>|\[\[[^\]]*\]\])/).map((p, i) => (i % 2 ? p : conv(p))).join(""));
   const BET = (t) => ({ opts: t.map(([x, fb, vrai]) => ({ t: ix(x), fb: ix(fb), vrai: !!vrai })) });
@@ -105,10 +106,10 @@ return monterLecon(root, (ctx) => {
       html: () => `<p class="small">Si τ est encore flou, revois <a href="/pilote/transformations-non-totales">Transformations non totales</a>.</p>` },
 
     /* ===== 2. ce qui conduit ===== */
-    { cle: "sucre", beat: 2, scene: "solution", set: SO({ t: "Eau salée", s: "deux plaques, un conductimètre" }), sujet: "le rôle des molécules dans la conduction",
+    { cle: "sucre", beat: 2, scene: "solution", set: SO({ aff: "inchangé", t: "Eau salée", s: "deux plaques, un conductimètre" }), sujet: "le rôle des molécules dans la conduction",
       text: ["Voici le bécher d’eau salée. L’appareil mesure si la solution conduit bien.", "On y dissout un peu de sucre. Le sucre reste en molécules : il ne donne pas d’ions.", { t: "Maintenant, la solution conduit…", fort: true }],
       pari: { ...BET([["mieux qu’avant", "Il y a plus de choses dissoutes, c’est vrai. Mais une molécule de sucre n’a pas de charge : elle ne porte pas de courant."], ["presque comme avant", "Bien vu : une molécule n’a pas de charge électrique. Elle ne porte pas de courant.", 1], ["beaucoup moins bien", "Un peu de sucre ne bloque pas les ions. Ils passent à côté."]]),
-        reveal: [{ p: { mol: "sucre" }, d: 1 }, { p: { om: 1 }, d: 1200 }],
+        reveal: [{ p: { mol: "sucre" }, d: 1 }, { p: { om: 1 }, d: 1200 }, { p: { val: 1 }, d: 500 }],
         apres: { html: "<p><b>Les molécules ne comptent pas.</b> Seuls les ions font conduire une solution.</p>" } } },
     { cle: "mouvement", beat: 2, scene: "solution", set: SO({ pl: 1, t: "Eau salée", s: "les plaques à un instant donné" }), sujet: "le mouvement des ions entre les plaques",
       text: ["À un instant donné, une plaque est chargée +, l’autre −.", { t: "Que font les ions Na⁺ et Cl⁻ ?", fort: true }],
@@ -121,7 +122,7 @@ return monterLecon(root, (ctx) => {
         ["l’eau salée (Na⁺, Cl⁻)", false, "Na⁺ et Cl⁻ sont les deux barres les plus courtes de la figure.", "Quels ions contient chaque solution ? Regarde leurs barres."],
         ["la soude (Na⁺, HO⁻)", false, "HO⁻ est bon, mais H₃O⁺ est bien meilleur.", "Pour chaque solution, mets bout à bout les barres de ses deux ions."],
         ["l’acide chlorhydrique (H₃O⁺, Cl⁻)", true, "Oui : H₃O⁺ est de loin le meilleur."]]),
-        reveal: [{ p: { m: 0 }, d: 500 }, { p: { jeu: "pile", k: "trois", t: "Les barres bout à bout", s: "*σ* en S·m^{−1}, pour *C* = 10 mol·m^{−3}" }, d: 1 }, { p: { m: 1 }, d: 1800 }],
+        reveal: [{ p: { m: 0 }, d: 500 }, { p: { jeu: "pile", k: "trois", t: "Les barres bout à bout", s: "la même concentration partout" }, d: 1 }, { p: { m: 1 }, d: 1800 }],
         apres: { html: ix("<p>L’énigme est tranchée : l’acide conduit 3,4 fois mieux que l’eau salée. <b>Autant d’ions ne veut pas dire même conductivité.</b></p>") } } },
     { cle: "somme", beat: 2, scene: "solution", set: SO({ aff: "0,126 S·m^{−1}", t: "Eau salée", s: "*C* = 10 mol·m^{−3}" }), ctl: "calc", sujet: "calculer une conductivité",
       text: ["Chaque ion apporte sa part : *λ* × sa concentration. On ajoute toutes les parts. C’est la [[conductivite|conductivité]] *σ* de la solution :"],
@@ -195,13 +196,13 @@ return monterLecon(root, (ctx) => {
       text: ["Question 3, 1 point. On remplace chaque concentration :"],
       tex: [[D`G=\frac kV\big(\lambda_1n_B+\lambda_2(n_B-x)+\lambda_3x\big)`, "G = (k/V)(λ₁ n_B + λ₂(n_B − x) + λ₃ x)"]],
       html: () => ix("<p>*k* = 0,01 m et *V* = 2 × 10^{−4} m³. <b>Calcule le nombre qui multiplie *x*</b>, avec son signe, en S·mol⁻¹.</p>") + DON([lam(["Na⁺", L.na], ["OH⁻", L.ho], ["HCO₂⁻", L.hcoo])]) },
-    { cle: "bac-baisse", beat: 5, scene: "barres", set: BA({ jeu: "pile", k: "s10", t: "Bac PC 2010, session normale", s: "chaque ion apporte sa part de *G*" }), tag: PCSM, sujet: "justifier la baisse de la conductance",
+    { cle: "bac-baisse", beat: 5, scene: "barres", set: BA({ jeu: "pile", k: "s10", t: "Bac PC 2010, session normale", s: "HCO_{2}CH_{3} + OH^{−} → HCO_{2}^{−} + CH_{3}OH" }), tag: PCSM, sujet: "justifier la baisse de la conductance",
       text: ["Le nombre devant *x* est négatif : *G* diminue quand la réaction avance.", { t: "Question 4, 0,5 point. Pour quelle raison ?", fort: true }],
       html: () => ENONCE(["4- Justifier la décroissance de la conductance G au cours de la réaction."]),
       pari: { ...VF([
-        ["OH⁻ est remplacé par un ion moins bon", true, "Oui : HCO₂⁻ prend la place de OH⁻, un pour un, et son *λ* est plus petit."],
-        ["il y a de moins en moins d’ions", false, "Un ion OH⁻ part, un ion HCO₂⁻ arrive : le nombre d’ions ne change pas.", "Dans l’équation, compte les ions à gauche, puis à droite."],
-        ["la réaction est de plus en plus lente", false, "Cela explique que la courbe s’aplatit, pas qu’elle descend.", "Quel ion part ? Quel ion arrive ? Compare leurs *λ*."]]),
+        ["HCO₂⁻ conduit moins bien que OH⁻", true, "Oui : HCO₂⁻ prend la place de OH⁻, un pour un, et son *λ* est plus petit."],
+        ["OH⁻ disparaît sans être remplacé", false, "Un ion OH⁻ part, un ion HCO₂⁻ arrive : le nombre d’ions ne change pas.", "Dans l’équation, compte les ions à gauche, puis à droite."],
+        ["HCO₂⁻ se forme de moins en moins vite", false, "C’est vrai, mais cela dit à quelle vitesse *G* change, pas pourquoi elle baisse.", "Quel ion part ? Quel ion arrive ? Compare leurs *λ*."]]),
         reveal: [{ p: { f: 1 }, d: 2600 }],
         apres: { html: ix("<p>Dans <a href=\"/pilote/cinetique\">La cinétique</a>, avec les ions I⁻ et l’eau oxygénée, *G* baissait aussi, mais parce que des ions disparaissaient sans être remplacés. Écris toujours quel ion part et quel ion arrive.</p>") } } },
     { cle: "monte", beat: 5, scene: "bac", set: LG("sens", { x1: 0, x2: 0 }), tag: PCSM, sujet: "prévoir le sens de variation de G",
@@ -235,7 +236,7 @@ return monterLecon(root, (ctx) => {
     { cle: "bac-redige", beat: 6, scene: "bac", set: LG("b13"), tag: "Sujet PC 2013", sujet: "rédiger de σ à pK_A",
       text: ["Bac 2013, session de rattrapage. À toi d’écrire, sur papier : trois questions, 1,75 point."],
       html: () => ENONCE([
-        "On considère une solution aqueuse d’acide méthanoïque, de volume V, et de concentration molaire C = 5,0 mol.m^{−3}. La mesure de la conductivité de cette solution donne à 25°C : σ = 4,0.10^{−2} S.m^{−1}.",
+        "On considère une solution aqueuse d’acide méthanoïque, de volume V, et de concentration molaire C = 5,0 mol.m^{−3}. La mesure de la conductivité de cette solution donne à 25°C : <span class=\"nw\">σ = 4,0.10^{−2} S.m^{−1}.</span>",
         "L’expression de la conductivité σ d’une solution aqueuse est σ = Σ λ_{i}[X_{i}], où [X_{i}] est la concentrations molaires effectives de l’espèce ionique X_{i} se trouvant dans la solution et λ_{i} sa conductivité molaire ioniques.",
         "λ_{H₃O⁺} = 35,0.10^{−3} S.m².mol^{−1}", "λ_{HCOO⁻} = 5,46.10^{−3} S.m².mol^{−1}",
         "On néglige l’action des ions HO⁻ sur la conductivité de la solution."]) + ix("<p>L’équation (question 1-1) : HCOOH + H₂O ⇄ HCOO⁻ + H₃O⁺.</p>") + ENONCE([
@@ -261,7 +262,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 7. bilan ===== */
     { cle: "q1", beat: 7, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "l’unité de C dans K_A",
-      text: ["Deux copies à juger, pour finir. Dans celle-ci, *τ* est juste et la formule aussi. Le p*K*_{A} est faux.", { t: "Qu’est-ce qui ne va pas ?", fort: true }],
+      text: ["Deux copies à juger, pour finir. Dans celle-ci, le p*K*_{A} est faux.", { t: "Qu’est-ce qui ne va pas ?", fort: true }],
       verifie: { label: "Réponds", ...VF([
         ["*C* devait être en mol·L⁻¹", true, "Oui : 1 000 fois trop pour *C*, 1 000 fois trop pour *K*_{A}, donc 3 de moins pour p*K*_{A}."],
         ["*τ* devait être en mol·m⁻³", false, "*τ* est un rapport de deux concentrations : il n’a pas d’unité.", "Laquelle de ces grandeurs a une unité qu’on peut changer ?"],
@@ -375,7 +376,7 @@ return monterLecon(root, (ctx) => {
         inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
         const tester = () => {
           const { v, autre } = lireAvecUnite(inp.value.replace(/^[^=≈]*[=≈]/, "").replace(/\.\s*$/, "").trim(), K.unite || "");
-          if (!Number.isFinite(v)) { dire(autre && K.unite ? `Donne ta réponse en ${K.unite}.` : `Écris un nombre, par exemple ${K.ex}.`); return; }
+          if (!Number.isFinite(v)) { dire(/%/.test(inp.value) ? "Écris un nombre décimal, sans le signe %." : autre && K.unite ? `Donne ta réponse en ${K.unite}.` : `Écris un nombre, par exemple ${K.ex}.`); return; }
           if (proche(v, K.val, { rel: K.rel })) { c.ok = true; c.val = inp.value; ctx.memoriser(); dire(`Oui. ${mef(K.bon)}`); fini(); $("#next").focus(); }
           else {
             const p = K.pieges.find(([x]) => proche(v, x, { rel: 0.02 }));

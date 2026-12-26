@@ -40,7 +40,7 @@ export const CONDUCTIVITE: CatalogueLecon = {
     remonter: { capacites: T, juste: 0, options: [{ t: "σ/(λ₁ + λ₂)", e: "aucune" }, { t: "σ/λ₁", e: "cdt.ion-oublie" }, { t: "σ/λ₁ + σ/λ₂", e: "aucune" }] },
     "bac-ions": { capacites: S, juste: 0, options: [{ t: "Na⁺, OH⁻ et HCO₂⁻", e: "aucune" }, { t: "OH⁻ et HCO₂⁻", e: "cdt.ion-oublie" }, { t: "OH⁻, HCO₂⁻ et CH₃OH", e: "cdt.molecules" }] },
     "bac-conc": { capacites: G, juste: 0, options: [{ t: "(n_B − x)/V", e: "aucune" }, { t: "n_B/V − x", e: "aucune" }, { t: "(n_B − x)V", e: "aucune" }] },
-    "bac-baisse": { capacites: G, juste: 0, options: [{ t: "OH⁻ est remplacé par un ion moin", e: "aucune" }, { t: "il y a de moins en moins d’ions", e: "cdt.nombre-ions" }, { t: "la réaction est de plus en plus", e: "aucune" }] },
+    "bac-baisse": { capacites: G, juste: 0, options: [{ t: "HCO₂⁻ conduit moins bien que OH⁻", e: "aucune" }, { t: "OH⁻ disparaît sans être remplacé", e: "cdt.nombre-ions" }, { t: "HCO₂⁻ se forme de moins en moins", e: "aucune" }] },
     monte: { capacites: G, juste: 0, options: [{ t: "C₄H₉Cl + 2 H₂O → C₄H₉OH + H₃O⁺ +", e: "aucune" }, { t: "HCOOC₂H₅ + HO⁻ → HCOO⁻ + C₂H₅OH", e: "aucune" }, { t: "H₃O⁺ + HO⁻ → 2 H₂O", e: "aucune" }] },
     "bac-exprimer": { capacites: S, juste: 0, options: [{ t: "σ = (λ₁ + λ₂)[H₃O⁺]", e: "aucune" }, { t: "σ = λ₁ λ₂ [H₃O⁺]", e: "aucune" }, { t: "σ = λ₁[H₃O⁺] + λ₂", e: "aucune" }] },
     "bac-geste": { capacites: T, juste: 0, options: [{ t: "[H₃O⁺]f, avec σ et les λ", e: "aucune" }, { t: "le pH, avec −log σ", e: "aucune" }, { t: "KA, avec C et σ", e: "aucune" }] },

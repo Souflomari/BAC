@@ -76,7 +76,7 @@ scene("solution", {
     this.noms.forEach((t, i) => { show(t, duo ? 1 : 0); t.setAttribute("x", i ? 742 : 258); t.setAttribute("y", 560); });
     setFx(this.noms[0], `${NOM.na} et ${NOM.cl}`); setFx(this.noms[1], `${NOM.h3o} et ${NOM.cl}`);
     show(this.leg, duo ? 0 : p.el);
-    const m = p.mol && p.om > 0.5, tr = m || p.ani2, L = !tr ? [320, 600, 0] : p.mol === "acide" ? [190, 390, 640] : [240, 440, 640], y = 621;
+    const m = p.mol && p.om > 0.5, tr = m || p.ani2, L = !tr ? [320, 600, 640] : p.mol === "acide" ? [190, 390, 640] : [240, 440, 640], y = 621;
     this.lc.poser(p.cat, L[0], y); this.la.poser(p.ani, L[1], y); show(this.lm.g, m ? 1 : 0); show(this.l2.g, p.ani2 ? 1 : 0); this.l2.poser(p.ani2, L[2], y, true);
     show(this.lm.s, p.mol === "sucre" ? 1 : 0); show(this.lm.a, p.mol === "acide" ? 1 : 0); this.lm.g.setAttribute("transform", `translate(${L[2]} ${y})`);
     [NOM[p.cat] || "", NOM[p.ani] || "", p.ani2 ? NOM[p.ani2] : p.mol === "sucre" ? "sucre" : "CH_{3}COOH"].forEach((s, i) => { setFx(this.lt[i], s); this.lt[i].setAttribute("x", L[i] + 34); show(this.lt[i], i < 2 || tr ? 1 : 0); });

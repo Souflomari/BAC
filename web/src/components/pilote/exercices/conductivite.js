@@ -88,7 +88,7 @@ export const EXERCICES = [
       return {
         enonce: `<p>On prépare une solution ${t.de}, de concentration $C = ${sciTex(CL, 2)}${U.l}$. Elle contient les ions $${m(ION[t.a])}$ et $${m(ION[t.b])}$, chacun à la concentration $C$.</p>${lam(...ions)}`,
         questions: [
-          { type: "nombre", q: "Convertis $C$ en mol·m⁻³.", reponse: C, tol: TOL, unite: "mol·m⁻³", indice: "Dans 1 m³, il y a 1 000 L.", pieges: pieges(C, TOL, [{ v: CL / 1000, fb: "Tu as divisé par 1 000. Un mètre cube contient plus de moles qu’un litre.", erreur: E.inv }, { v: CL, fb: "C’est la concentration en mol·L⁻¹. Un mètre cube, c’est 1 000 litres.", erreur: E.uni }]) },
+          { type: "nombre", q: "Convertis $C$ en mol·m⁻³.", reponse: C, tol: TOL, unite: "mol·m⁻³", indice: "Dans 1 m³, il y a 1 000 L.", pieges: pieges(C, TOL, [{ v: CL / 1000, fb: "Tu as divisé par 1 000. Un mètre cube contient plus de moles qu’un litre.", erreur: E.inv }, { v: CL, fb: "C’est la concentration en mol·L⁻¹. Un mètre cube, c’est 1 000 litres.", erreur: E.uni }]) },
           { type: "nombre", q: "Calcule la conductivité $\\sigma$ de la solution." + TROIS, reponse: s, tol: TOL, unite: "S·m⁻¹", indice: "Une part par ion : $\\lambda \\times [\\mathrm{X}]$, avec $[\\mathrm{X}]$ en mol·m⁻³. Puis on ajoute.", pieges: pieges(s, TOL, [
             { v: s / 1000, fb: "Tu as laissé $C$ en mol·L⁻¹. Avec $\\lambda$, il faut des mol·m⁻³.", erreur: E.unite },
             { v: L[t.a] * C, fb: `Tu as compté $${m(ION[t.a])}$ seul. L’autre ion conduit aussi.`, erreur: E.spect },
@@ -97,7 +97,7 @@ export const EXERCICES = [
           { type: "qcm", q: "Trois solutions ont la même concentration. Laquelle conduit le mieux ?", options: h.melange(tri.map(({ x }, i) => i === 0 ? { t: `la solution ${x.de}`, ok: true } : { t: `la solution ${x.de}`, fb: `Il y a autant d’ions dans les trois. Ajoute les $\\lambda$ des deux ions : la somme est plus petite ici que pour la solution ${tri[0].x.de}.`, erreur: E.nb })) },
         ],
         correction: [
-          { tex: `C = ${sciTex(CL, 2)}\\times 1000 = ${num(C, 2)}${U.v}`, r: "1 m³ contient 1 000 L." },
+          { tex: `C = ${sciTex(CL, 2)}\\times 1000 = ${num(C, 2)}${U.v}`, r: "1 m³ contient 1 000 L." },
           { tex: `\\sigma = (\\lambda_{${m(ION[t.a])}}+\\lambda_{${m(ION[t.b])}})\\,C`, r: "Deux ions, deux parts qu’on ajoute." },
           { tex: `\\sigma = (${num(L[t.a] * 1e3, 3)}+${num(L[t.b] * 1e3, 3)})\\times 10^{-3}\\times ${num(C, 2)} = ${num(s, 3)}${U.s}`, r: "Avec $C$ en mol·m⁻³." },
           { t: `À la même concentration, on compare les sommes $\\lambda_+ + \\lambda_-$. La plus grande est celle de la solution ${tri[0].x.de} : $${num(tri[0].l, 3)}${U.lam}$.` },
@@ -172,7 +172,7 @@ export const EXERCICES = [
 
   /* 4 : de σ à pK_A */
   {
-    id: "cd-pka", titre: "De la conductivité au pH et à pK_A", niveau: 2, capacites: [...SIG, ...TAU, ...PH, ...KA],
+    id: "cd-pka", titre: "De la conductivité au pH et à la constante d’acidité", niveau: 2, capacites: [...SIG, ...TAU, ...PH, ...KA],
     erreurs: [E.mix, E.spect, E.ka, E.faible, E.log, E.carre],
     gen(h) {
       const T = tire(() => acideFaible(h), (t) => !t.a.exclu.includes(t.C)), { a, C, CL, s, c, tau } = T, m3 = h.int(0, 1) === 0;
@@ -234,7 +234,7 @@ export const EXERCICES = [
 
   /* 6 : trouver l'erreur dans une copie */
   {
-    id: "cd-copie", titre: "Corriger une copie : de σ à pK_A", niveau: 3, capacites: [...SIG, ...TAU, ...PH, ...KA],
+    id: "cd-copie", titre: "Corriger une copie, de σ à la constante d’acidité", niveau: 3, capacites: [...SIG, ...TAU, ...PH, ...KA],
     erreurs: [E.ligne, E.conv, E.spect, E.uni, E.ka, E.faible],
     gen(h) {
       const faute = h.pick(["conv", "ion", "ph", "ka"]);
@@ -250,15 +250,15 @@ export const EXERCICES = [
         `$K_A = \\dfrac{${faute === "ka" ? num(C, 2) : sciTex(CL, 2)}\\times ${num(t2, 3)}^2}{1-${num(t2, 3)}} = ${sciTex(K2, 3)}$, donc $\\mathrm{p}K_A = ${frTex(p2, 2)}$`,
       ];
       const pourquoi = {
-        conv: "1 m³ contient 1 000 L, pas 100 : la conversion est fausse.", ion: `La part de $${m(ION[a.b])}$ manque : il faut diviser par la somme des deux $\\lambda$.`,
+        conv: "1 m³ contient 1 000 L, pas 100 : la conversion est fausse.", ion: `La part de $${m(ION[a.b])}$ manque : il faut diviser par la somme des deux $\\lambda$.`,
         ph: "Le pH veut une concentration en mol·L⁻¹. La copie a gardé des mol·m⁻³.", ka: "Pour $K_A$, $C$ doit être en mol·L⁻¹. La copie l’a prise en mol·m⁻³.",
       }[faute];
       const NOMS = ["la ligne 1, sur $C$", "la ligne 2, sur $[\\mathrm{H_3O^+}]_\\mathrm{f}$", "la ligne 3, sur $\\tau$", "la ligne 4, sur le pH", "la ligne 5, sur $K_A$"];
-      const juste = ["La conversion est juste : 1 m³ contient 1 000 L.", "Les deux ions sont comptés, et l’unité est la bonne.", "La division est bien faite, avec les nombres écrits au-dessus.", "La concentration est bien passée en mol·L⁻¹.", "$C$ est bien en mol·L⁻¹, et la formule est la bonne."];
+      const juste = ["La conversion est juste : 1 m³ contient 1 000 L.", "Les deux ions sont comptés, et l’unité est la bonne.", "La division est bien faite, avec les nombres écrits au-dessus.", "La concentration est bien passée en mol·L⁻¹.", "$C$ est bien en mol·L⁻¹, et la formule est la bonne."];
       const choix = h.melange([0, 1, 2, 3, 4].filter((i) => i !== n)).slice(0, 2);
       const erreurDe = { conv: E.conv, ion: E.spect, ph: E.ka, ka: E.ka }[faute];
       return {
-        enonce: `<p>Une solution ${a.de} a pour concentration $C = ${sciTex(CL, 2)}${U.l}$ et pour conductivité $\\sigma = ${num(s, 3)}${U.s}$. ${NEGLIGE}</p>${lam("h3o", a.b)}<p>Voici une copie. Un seul raisonnement y est faux. Une ligne qui utilise ce résultat devient fausse aussi.</p><ol>${lignes.map((l) => `<li>${l}</li>`).join("")}</ol>`,
+        enonce: `<p>Une solution ${a.de} a pour concentration $C = ${sciTex(CL, 2)}${U.l}$ et pour conductivité $\\sigma = ${num(s, 3)}${U.s}$. ${NEGLIGE}</p>${lam("h3o", a.b)}<p>Voici une copie. Un seul raisonnement y est faux. Une ligne qui utilise ce résultat devient fausse aussi.</p>${lignes.map((l, i) => `<p><b>Ligne ${i + 1}.</b> ${l}</p>`).join("")}`,
         questions: [
           { type: "qcm", q: "Où est l’erreur de raisonnement ?", options: h.melange([{ t: NOMS[n], ok: true }, ...choix.map((i) => ({ t: NOMS[i], fb: `${juste[i]}${suite.includes(i) ? " Son résultat est faux, mais c’est à cause d’une ligne au-dessus." : ""}`, erreur: E.ligne }))]) },
           // un ion oublié ne déplace le pH que de 0,04 à 0,06, moins que la tolérance : on demande alors la concentration
