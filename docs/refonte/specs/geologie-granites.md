@@ -93,7 +93,7 @@ Mêmes motifs que dans les leçons 1 et 2 : croix pour le granite et la croûte 
 | 11 | `geothermes` P | à 30 km dans une croûte épaissie | nettement plus chaud ; autant (CHA) ; plus froid |
 | 12 | `trois-types` C (relier) | trois zones du diagramme, trois noms | dynamique, thermodynamique, thermique |
 | 13 | `collision-type` Q, 2025 N II-2 | item officiel, quatre options | haute pression et haute température (CHA, PRC) |
-| 14 | `rappel` Q, pause | 620 °C et 0,45 GPa : d'où vient ce gneiss ? | croûte épaissie ; plaque qui plonge (CHA) ; lave (GRV) |
+| 14 | `rappel` Q, pause | 580 °C et 0,75 GPa : d'où vient ce gneiss ? | croûte épaissie ; plaque qui plonge (CHA) ; lave (GRV) |
 | | **4. Quand le gneiss fond** | | |
 | 15 | `temps-pari` P | un gneiss reste à 500 °C très longtemps | reste solide ; finit par fondre (TPS) ; redevient argile |
 | 16 | `franchir` C (curseur), Q | il passe la courbe : son état | en partie liquide ; tout liquide (TOT) ; encore solide |
@@ -103,7 +103,7 @@ Mêmes motifs que dans les leçons 1 et 2 : croix pour le granite et la croûte 
 | 20 | `maintenant` Q | la migmatite sous nos pieds | a fondu jadis, en profondeur ; fond encore (TPS) ; sous un volcan (GRV) |
 | | **5. Un magma qui monte** | | |
 | 21 | `hutton` P, 1785 | des veines de granite dans les schistes | plus jeune ; plus ancien (AGE) ; du même âge |
-| 22 | `aureole` C (curseur), Q | la cornéenne est la plus… des trois | chauffée ; enfouie (PRC) ; ancienne (AGE) |
+| 22 | `aureole` C (curseur), Q | en approchant, que deviennent les feuillets du schiste ? | ils se tachent, puis disparaissent ; restent les mêmes ; deviennent des lits (la cause se demande à l'étape suivante) |
 | 23 | `contact` Q | ce qui a changé le long de la marche | la température ; la pression, les deux (PRC) |
 | 24 | `zaer` Q, Maroc | ce granite est… | intrusif ; d'anatexie (DEU) ; volcanique (GRV) |
 | 25 | `deux-granites` C (tri) | six cartes, deux granites | verdict de l'énigme ; 2025 N, I-a |
@@ -111,9 +111,9 @@ Mêmes motifs que dans les leçons 1 et 2 : croix pour le granite et la croûte 
 | 26 | `bac23-tableau` Q | 2023 N PC, question 2 : R3 à R4 | modèle : R1 à R2 est fait devant l'élève |
 | 27 | `bac23-expliquer` C | question 3 : R3 à R4 | R1 à R2 est fait devant l'élève |
 | 28 | `bac23-migmatite` C | question 4 | intrus : le magma sort en surface (GRV) |
-| 29 | `bac23-geotherme` Q | question 5 : la justification | projection dans le géotherme de collision |
+| 29 | `bac23-geotherme` Q | question 5 : la phrase qui se sert bien du document 5 | projection dans le géotherme de collision |
 | 30 | `bac25-tableau` C | 2025 R PC, question 1 | deux cartes en trop |
-| 31 | `bac25-lire` C, **nombres écrits** | question 2 : P et T de R2 et R3 | marge du corrigé, élargie à 20 °C et 0,05 GPa |
+| 31 | `bac25-lire` C, **nombres écrits** | question 2 : P et T de R2 et R3 | marge du corrigé, 20 °C (le double) et 0,03 GPa (celle du corrigé : au-delà, le point change de zone) |
 | 32 | `bac25-type` Q | question 2 : le type | thermique ; thermodynamique (PRC) ; dynamique (CHA) |
 | 33 | `bac19-indices` C, trois indices | 2019 R, question 1 | deux faits qui ne prouvent rien (IND) |
 | 34 | `bac-redige`, sur papier | 2025 R PC, question 3 (2 pts) | partage du corrigé : 4 × 0,5 |
@@ -133,12 +133,12 @@ Source : bible Geo3, Geo4 et `content/svt/granitisation-deformation/items.yaml` 
 | SOL | métamorphisme = fusion | **`sav-solide`** | A-t-elle passé la courbe de fusion ? |
 | GRV | le granite est volcanique, ou sédimentaire | **`sav-grenue`** (`maintenant`, `zaer`, `rappel`) | Des cristaux de cette taille demandent quoi ? |
 | FOL + | schistosité et foliation échangées, ou données aux roches magmatiques | **`foliation`** | Des feuillets, ou des lits de deux couleurs ? |
-| AGE | plus transformé, donc plus vieux | **`zones`** (`hutton`, `aureole`) | Une roche jeune peut-elle descendre très bas ? |
+| AGE | plus transformé, donc plus vieux | **`zones`** (`hutton`) | Une roche jeune peut-elle descendre très bas ? |
 | TRA | un minéral se change directement en un autre | **`expliquer`** (`lire-zones`) | Écris « disparition » et « apparition », puis nomme les domaines |
 | CHA | à même profondeur, même température partout | **`geothermes`** (`collision-type`, `rappel`, `bac25-type`) | Repense à la plaque de la leçon 2 |
 | TPS | la roche fond parce qu'elle est enfouie depuis longtemps | **`temps-pari`** (`maintenant`) | De quel côté de la courbe est le point ? |
 | TOT | la roche fond d'un seul coup | **`franchir`** | Tous ses minéraux fondent-ils à la même température ? |
-| PRC | le métamorphisme de contact vient de la pression | **`contact`** (`aureole`, `bac25-type`) | On marche à la même profondeur |
+| PRC | le métamorphisme de contact vient de la pression | **`contact`** (`bac25-type`) | On marche à la même profondeur |
 | DEU | tous les granites ont la même origine | `enigme`, tranchée en **`deux-granites`** (`zaer`) | Regarde le bord, puis les voisines |
 | IND | un fait de la carte qui ne prouve rien | **`bac19-indices`** | Ce fait serait-il différent sans métamorphisme ? |
 
@@ -163,14 +163,14 @@ Question 4 : « **4. En se basant** sur le document 4, sur vos connaissances et 
 | Gabarit | Niv. | Capacités (SVT) | Tirage, demande |
 |---|---|---|---|
 | G1 `serie-structure` | 1 | 6.3.1 | une roche décrite par sa structure et ses minéraux : nom, structure, rang dans la série |
-| G2 `changements` | 2 | 6.3.1, 6.3.2 | tableau + et − de quatre roches, points sur le diagramme : changements, puis la copie qui explique (2018 N, 2023 N PC) |
+| G2 `changements` | 2 | 6.3.1, 6.3.2 | tableau + et − de trois roches, points sur le diagramme : changements, puis la copie qui explique (2018 N, 2023 N PC) |
 | G3 `alumine` | 1 | 6.3.2 | un point loin des frontières : le minéral stable, puis P ou T change |
 | G4 `type-metamorphisme` | 2 | 6.3.3, 6.3.4 | trois points dans une zone, pression vers le bas **ou vers le haut** (2018 N) : valeurs extrêmes écrites, type, lieu |
 | G5 `fusion` | 2 | 6.4.2 | un point et la courbe de fusion : température de début écrite, état, roche obtenue |
 | G6 `quel-granite` | 2 | 6.4.1, 6.4.3, 6.4.4 | une carte tirée : type de granite, argument |
-| G7 `aureole` | 2 | 6.4.3, 6.4.4 | trois roches et leurs distances au granite : ordre, cause, type |
-| G8 `partie-un` | 1 | 6.3.1, 6.4.1, 6.4.3 | items officiels, mot pour mot, absents de la leçon |
-| G9 `synthese` | 3 | 6.4.5, 6.5.1, 6.5.2 | un schéma de synthèse à compléter, une légende à corriger |
+| G7 `aureole` | 2 | 6.4.3, 6.4.4 | trois roches et leurs distances au granite : étendue, ordre, cause, type |
+| G8 `partie-un` | 1 | 6.3.1, 6.3.4, 6.4.1, 6.4.3 | items officiels, mot pour mot, absents de la leçon |
+| G9 `synthese` | 3 | 6.4.5, 6.5.1, 6.5.2 | un schéma de synthèse à la légende fausse : l'échange, le vrai nom, le récit |
 
 Rejets : un point à moins de 25 °C ou de 0,04 GPa d'une frontière. La réponse vient de `domaineDe`, `typeDe` ou `fusionA`, jamais d'une table écrite à la main.
 
