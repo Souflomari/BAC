@@ -132,7 +132,7 @@ export function scenesB(ctx, O) {
       bloc(G, 790, 240, 340, 96, ["éthène + eau"], "s-bg k-ink"); bloc(G, 790, 500, 340, 96, ["éthanal", "+ dihydrogène"], "s-bg k-ink");
       fleche(G, 300, 340, 612, 250, "ink", 5); fleche(G, 300, 400, 612, 490, "ink", 5);
       lab(G, 420, 250, "alumine", "ce-l s-ink", "middle", 28);
-      this.selQ = off(G); lab(this.selQ, 420, 520, "cuivre : ?", "ce-l s-a", "middle", 28);
+      this.selQ = off(G); lab(this.selQ, 172, 500, "avec le cuivre : ?", "ce-l s-a", "middle", 28);
       q = on(G); fleche(q, 300, 400, 612, 490, "a", 9); lab(q, 420, 520, "cuivre", "ce-l s-a", "middle", 28);
 
       /* le chauffage à reflux, en trois blocs */
@@ -158,9 +158,8 @@ export function scenesB(ctx, O) {
       /* purifier un solide */
       G = J("cristaux");
       [[230, "à chaud"], [770, "à froid"]].forEach(([x, t]) => { becher(G, x - 150, 220, 300, 270); lab(G, x, 550, t, "ce-l s-ink", "middle", 30); });
-      lab(G, 230, 400, "tout se dissout", "ce-s s-ink", "middle", 27); fleche(G, 420, 360, 580, 360);
-      q = off(G); lab(q, 770, 400, "?", "ce-t s-a", "middle", 50);
-      q = on(G); for (let i = 0; i < 14; i++) cristal(q, 650 + (i % 7) * 40, 470 - Math.floor(i / 7) * 28); lab(q, 770, 380, "des cristaux", "ce-l s-a", "middle", 29);
+      q = off(G); lab(q, 230, 400, "?", "ce-t s-a", "middle", 50); lab(q, 770, 400, "?", "ce-t s-a", "middle", 50);
+      q = on(G); lab(q, 230, 400, "tout se dissout", "ce-s s-ink", "middle", 27); fleche(q, 420, 360, 580, 360); for (let i = 0; i < 14; i++) cristal(q, 650 + (i % 7) * 40, 470 - Math.floor(i / 7) * 28); lab(q, 770, 380, "des cristaux", "ce-l s-a", "middle", 29);
 
       /* la filtration sous vide */
       G = J("filtre");

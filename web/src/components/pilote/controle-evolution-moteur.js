@@ -106,7 +106,7 @@ const CTL = {
         const v = lireNombre(inp.value.replace(/\s*(mol|min|g|%)\.?\s*$/i, ''));
         if (!Number.isFinite(v)) { fb.innerHTML = `Écris un nombre, par exemple ${C.ex}.`; return; }
         if (proche(v, C.val, { rel: C.rel })) { c.ok = true; c.val = inp.value; ctx.memoriser(); fb.innerHTML = `Oui. ${C.bon}`; fini(); $('#next').focus(); }
-        else { const p = C.pieges.find(([x]) => proche(v, x, { rel: Math.min(C.rel, .05) })); fb.innerHTML = `<b>Pas tout à fait.</b> ${p ? p[1] : C.sinon}`; }
+        else { const p = C.pieges.find(([x]) => proche(v, x, { rel: st.cle === 'bac17-demi' ? C.rel : Math.min(C.rel, .05) })); fb.innerHTML = `<b>Pas tout à fait.</b> ${p ? p[1] : C.sinon}`; }
         ctx.voir(fb);
       };
       ok.addEventListener('click', tester);
@@ -221,7 +221,7 @@ const STEPS = [
     ['3 mol de HO⁻', true, 'Oui : un HO⁻ par groupe ester.'],
     ['1 mol de HO⁻', false, 'Cela ne couperait qu’un seul groupe ester de chaque molécule.', 'Compte les groupes –O–CO– de la figure.'],
     ['6 mol de HO⁻', false, 'Un groupe ester ne prend qu’un HO⁻, pas deux.', 'Dans l’équation d’avant, combien de HO⁻ pour un groupe ester ?']]),
-    apres: { html: '<p class="small">Corps gras + 3 HO⁻ → 3 R–CO–O⁻ + glycérol. Avec Na⁺, ces ions R–CO–O⁻ sont le <b>savon</b>. En SVT, le cadre ne cite pas les corps gras : retiens surtout l’ion.</p>' } } },
+    apres: { html: '<p class="small">Corps gras + 3 HO⁻ → 3 R–CO–O⁻ + glycérol, un alcool à trois groupes OH. Avec Na⁺, ces ions R–CO–O⁻ sont le <b>savon</b>. En SVT, le cadre ne cite pas les corps gras : retiens surtout l’ion.</p>' } } },
 { cle: 'savon-masse', beat: 3, scene: 'carte', set: md('masse'), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'la masse maximale de savon',
   text: [`On saponifie ${fr(SAVON.m, 1)} g de corps gras avec un excès de soude.`, 'Calcule la masse maximale de savon.'] },
 { cle: 'tete-queue', beat: 3, scene: 'schema', set: sch('savon', 'Un ion du savon'), sujet: 'partie hydrophile, partie hydrophobe',
@@ -230,7 +230,7 @@ const STEPS = [
     ['le groupe –CO–O⁻', true, 'Oui : c’est lui qui porte la charge, et l’eau attire les charges.'],
     ['la chaîne CH₃–(CH₂)₁₄–', false, 'Cette longue chaîne ne porte aucune charge : l’eau ne l’attire pas.', 'Où est la charge ?'],
     ['l’ion tout entier', false, 'Seul un bout porte la charge. Le reste est une longue chaîne de carbones.', 'La chaîne de carbones est-elle attirée par l’eau ?']]),
-    apres: { html: '<p class="small">La chaîne est [[hydrophobe]] : elle fuit l’eau. Un même ion a donc deux bouts opposés.</p>' } } },
+    apres: { html: '<p class="small">Ce bout s’appelle la <b>tête</b>. La chaîne est [[hydrophobe]] : elle fuit l’eau.</p>' } } },
 { cle: 'micelle-pari', beat: 3, scene: 'schema', set: sch('goutte', 'De l’huile dans l’eau savonneuse'), sujet: 'comment le savon enlève une tache',
   text: ['Une tache d’huile ne part pas à l’eau seule. On ajoute du savon.', 'Autour de la goutte d’huile, chaque ion se place…'],
   pari: { apresScene: true, reveal: [{ p: { rv: 1 }, d: 1600 }], ...BET([
@@ -290,7 +290,7 @@ const STEPS = [
     [`A : l’ester reste en haut`, false, 'Dans le montage A, tout retombe dans le ballon : on ne sépare rien.', 'Suis les flèches du montage A : où finissent les vapeurs ?']]),
     apres: { html: '<p class="small">Le montage B est une <b>distillation fractionnée</b> : elle sépare des liquides qui ne bouillent pas à la même température. Le montage A est le reflux.</p>' } } },
 { cle: 'cristalliser', beat: 5, scene: 'schema', set: sch('cristaux', 'Purifier un solide'), sujet: 'la cristallisation',
-  text: ['Parfois le produit est un solide, mêlé à un peu d’impuretés. Le nôtre se dissout très bien à chaud, et presque pas à froid. Ses impuretés, elles, restent dissoutes.', 'Pour le purifier, on va…'],
+  text: ['Parfois le produit est un solide, mêlé à un peu d’impuretés. Dans un liquide bien choisi, le nôtre se dissout très bien à chaud, et presque pas à froid. Ses impuretés, elles, restent dissoutes.', 'Pour le purifier, on va…'],
   verifie: { ...REV, ...VF([
     ['dissoudre à chaud, puis refroidir', true, 'Oui : à froid, il ne peut plus rester dissous. Il forme des cristaux, sans les impuretés.'],
     ['dissoudre à froid, puis chauffer', false, 'À froid, il ne se dissout presque pas. Et en chauffant, il se dissoudrait au lieu de cristalliser.', 'À quelle température ce solide se dissout-il bien ?'],
@@ -326,7 +326,7 @@ const STEPS = [
   text: ['2.4 : « En utilisant les formules semi-développées, écrire l’équation de la réaction chimique qui se produit lors de la deuxième expérience. » (0,75)', 'Pour aller vite, on note R = CH₃–CH₂–CH₂. On complète par…'],
   verifie: { ...REV, ...VF([
     ['→ R–CO–O–CH₂–CH₃ + R–CO–OH', true, 'Oui : un ester, un acide, et une flèche simple.'],
-    ['⇄ R–CO–O–CH₂–CH₃ + R–CO–OH', false, 'Les produits sont justes, pas la flèche. Tu viens de trouver un taux de 1 pour cette réaction.', 'Cette réaction est-elle limitée ou totale ?'],
+    ['⇄ R–CO–O–CH₂–CH₃ + R–CO–OH', false, 'Les produits sont justes, pas la flèche. La courbe (2) monte jusqu’à 0,30 mol : le taux de cette réaction vaut 1.', 'Cette réaction est-elle limitée ou totale ?'],
     ['→ R–CO–O–CH₂–CH₃ + H₂O', false, 'La seconde moitié de l’anhydride a disparu : compte les groupes R.', 'Combien de groupes R à gauche ? Et à droite ?']]),
     apres: { html: '<p class="small">Sur ta copie, écris les formules entières : CH₃–CH₂–CH₂–CO–O–CO–CH₂–CH₂–CH₃ + CH₃–CH₂–OH → CH₃–CH₂–CH₂–CO–O–CH₂–CH₃ + CH₃–CH₂–CH₂–CO–OH.</p>' } } },
 { cle: 'bac10-r2', beat: 6, scene: 'carte', set: md('b10'), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'un rendement à partir de masses et d’un volume',

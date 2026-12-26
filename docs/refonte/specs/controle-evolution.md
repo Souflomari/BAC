@@ -127,7 +127,7 @@ Scène `courbe` (celle d'`esterification`), **jeu nouveau `controle`** : quantit
 | 26 | `protocole` Q | Un élève : reflux, filtration, glace. Presque pas de cristaux sur le filtre. | ✓ il a filtré avant de refroidir · ✗ il a chauffé avant de filtrer (+8) · ✗ il a refroidi après avoir chauffé (+8) |
 | 27 | `securite` Q | La soude concentrée chauffe fort au contact de l'eau. « Pour la diluer… » | ✓ la soude dans beaucoup d'eau · ✗ un peu d'eau sur la soude (+9) · ✗ les deux ensemble, d'un coup (+9) |
 | | **6. Au bac** | | |
-| 28 | `bac17-demi` C | PC 2017 N, énoncé et figure, 2.1 rédigée. 2.2 : lire t½ de la première expérience | 8 min ; pièges 35 (moitié du cadre), 14 (lu à 0,15 mol). La suite : 2 min pour la seconde, la plus rapide |
+| 28 | `bac17-demi` C | PC 2017 N, énoncé et figure, 2.1 rédigée. 2.2 : lire t½ de la première expérience | 8 min ; pièges 35 (moitié du cadre), 16 (lu à 0,15 mol). La suite : 2 min pour la seconde, la plus rapide |
 | 29 | `bac17-tau` C | 2.3 : le taux de la première expérience | 0,67 ; pièges 0,20 (avancement), 1. La suite : 1 pour la seconde, totale |
 | 30 | `bac17-eq` Q | 2.4, R = CH₃–CH₂–CH₂ | ✓ R–CO–O–CH₂–CH₃ + R–CO–OH, → · ✗ les mêmes, ⇄ (DBL) · ✗ ester + H₂O, → (EQ) |
 | 31 | `bac10-r2` C | PC 2010 R, 1-2, données | 85 % ; pièges 42 % (excès), 111 % (masses). La suite rédige le limitant |
