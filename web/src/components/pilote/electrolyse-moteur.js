@@ -408,7 +408,7 @@ export function monterPilote(root) {
         set: CI({ sol: CHL, el: 1, ci: 1, io: 1, tit: "Deux tensions", sub: "6 V puis 12 V, même I, même durée" }),
         text: ["Même intensité, même durée. La seule différence : un générateur de 12 V au lieu de 6 V, avec une résistance en plus."],
         pari: {
-          label: "La masse d’étain…", reveal: [{ p: { dep: 0.8, cpt: `${mSn} g dans les deux cas`, u: 1 }, d: 1800 }],
+          label: "La masse d’étain…", reveal: [{ p: { dep: 0.8, cpt: `${mSn} g chaque fois`, u: 1 }, d: 1800 }],
           apres: { html: `<p>Ce qui compte les électrons, c’est <i>I</i>·Δ<i>t</i>. La tension n’y figure pas.</p>` },
           ...BET([
             ["est deux fois plus grande", "La tension ne compte pas les électrons : regarde la masse."],

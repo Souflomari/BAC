@@ -88,7 +88,7 @@ export function scenesB(ctx, O) {
     },
     s2022n2: {
       tit: "Au bac : le chromage", sub: "question 3",
-      L: [["Cr^{3+} + 3 e^{−} ⇄ Cr", "g"], [`*I* = ${C22.I} A ;  Δ*t* = ${C22.h} h`, "d"], [`1F = ${C22.F} C.mol^{−1} ;  *M*(Cr) = ${C22.M} g.mol^{−1}`, "d"]],
+      L: [["Cr^{3+} + 3 e^{−} ⇄ Cr", "g"], [`*I* = ${C22.I} A ;  Δ*t* = ${C22.h} h`, "d"], [`1F = ${C22.F} C.mol^{−1}`, "d"], [`*M*(Cr) = ${C22.M} g.mol^{−1}`, "d"]],
       R: [["*n*(Cr) = *I*·Δ*t* / (3*F*)", "g"], [`*m*(Cr) ≈ ${fr(C22.m, 1)} g`, "g"]],
     },
     s2022r: {
