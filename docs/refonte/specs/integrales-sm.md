@@ -82,7 +82,7 @@ P = pari ; Q = question, second essai après l'indice ; N = nombre à taper ; R 
 **13. `compose`, P.** H(x) = ∫₀^{2x} f. H′(x) = 2 f(2x) ✓ / f(2x) (C8) / 2 f(x) (C9). « La borne avance de 2h » est au retour.
 **14. `formule`, N.** H(x) = ∫₀^{x²} √(9 + t²) dt : H′(2) = 4 × √25 = **20**. Pièges : 5 (C8) ; 4√13 ≈ 14,4 (C9). Après : **f continue sur un intervalle J, a dans J, u dérivable sur I et à valeurs dans J : H′(x) = u′(x) f(u(x)).**
 **15. `deux-bornes`, P.** L(x) = ∫ₓ^{2x} dt/t, x > 0. Quand x avance, L : augmente (la région s'élargit) / diminue (la courbe descend) / ne change pas ✓ (ln 2). Après : L′(x) = 2 f(2x) − f(x).
-**16. `rappel`, Q, « Vérifie ».** M(x) = ∫_{3x}^{1} √(16 + t²) dt : M′(1) = −15 ✓ / 15 (C7) / −5 (C8).
+**16. `rappel`, Q, « Vérifie ».** M(x) = ∫_{3x}^{5} √(16 + t²) dt : M′(1) = −15 ✓ / 15 (C7) / −5 (C8).
 
 ### Partie 5. Au bout du domaine
 **17. `valeur-bout`, N.** f(0) = 1/2, f(t) = (t eᵗ − eᵗ + 1)/t² : continue sur [0 ; 1]. Pour x > 0, ∫ₓ¹ f = (e − 1) − (eˣ − 1)/x. « Avec e ≈ 2,718, calcule ∫₀¹ f. » **0,718** (e − 2). Piège : 1,718 (terme retiré, C11). Le pas décisif : F est continue en 0.

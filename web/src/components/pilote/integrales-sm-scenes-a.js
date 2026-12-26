@@ -68,7 +68,7 @@ const vert = (x, y0, y1, vis, o = {}) => L({ at: (X, Y) => [X(x), Y(y0), X(x), Y
 /** la tangente en (x0, y0) de pente m */
 const tang = (x0, y0, m, half, vis, o = {}) => L({ pt: [x0, y0], m, half }, vis, { cls: "k-a", w: 2.5, ...o });
 /** une lecture se pose en haut à gauche du cadre, à droite de l'axe des ordonnées quand il traverse la fenêtre ({ lect: true, row }) */
-const HAL = "t-lab2 s-ink is-halo", ACC = "t-lab2 s-a is-halo", GROS = "t-big2 s-a is-halo";
+const HAL = "t-lab2 s-ink is-halo", ACC = "t-lab2 s-a is-halo", GROS = "t-big2 s-ink is-halo";   // GROS : posé sur une région teintée, donc à l’encre (le rouge s’y perd en sombre)
 /** un nombre au dixième, sans zéro final : 2 ; 1,5 */
 const n1 = (v) => fr(v, 1).replace(/,0$/, "");
 /** au centième, sans zéro final : 1,5 ; 0,88 */
@@ -144,7 +144,7 @@ const LIST = {
         courbes: [C(T.fT, "c1", { dom: [0, 1.6] }), C(T.FT, "c2", { cls: "k-a", dom: [0, 1.6] })],
         regs: [R(T.fT, null, 0, Math.min(p.xb, 1), "r1", { cls: "f-b" }), R(T.fT, null, 1, p.xb, "r1")],
         pts: [P(1, T.FT(1), "p1", { lab: "minimum", dx: 0, dy: 40, anc: "middle" })],
-        tx: [TX("*f*", "x2", { at: [1.3, T.fT(1.3)], dx: -14, dy: -4, anc: "end" }), TX("*F*", "x3", { at: [1.45, T.FT(1.45)], dx: 14, dy: 26, anc: "start", cls: ACC })],
+        tx: [TX("*f*", "x2", { at: [1.3, T.fT(1.3)], dx: -14, dy: -4, anc: "end" }), TX("*F*", "x3", { at: [1.45, T.FT(1.45)], dx: 14, dy: 26, anc: "start", cls: HAL })],
       };
     } },
   dom: { titre: "Un trou en 1", sous: "la courbe de 1/(*t* − 1)", xl: "*t*", yl: "",
@@ -166,7 +166,7 @@ const LIST = {
         regs: [R(T.fD, null, 0, 2 * x, "r1"), bande(T.fD, 2 * x, 2 * h), R(() => 0.07, () => -0.07, x, x + h, "b1", { cls: "f-b", hach: false })],
         pts: [P(x, 0, "p1"), P(2 * x, 0, "p2")],
         lines: [vert(2 * x, 0, T.fD(2 * x), "l1", { cls: "k-ink" })],
-        tx: [borne(x, "*x*", "x4", { dy: 36 }), borne(2 * x, "2*x*", "x5", { dy: 36 }), TX("largeur 2*h*", "x6", { at: [2 * x + h, T.fD(2 * x)], dy: -18, dx: 6, anc: "start", cls: ACC }), TX("largeur *h*", "x7", { at: [x + h / 2, 0], dy: -20, anc: "middle", cls: ACC })],
+        tx: [borne(x, "*x*", "x4", { dy: 36 }), borne(2 * x, "2*x*", "x5", { dy: 36 }), TX("largeur 2*h*", "x6", { at: [2 * x + h, T.fD(2 * x)], dy: -18, dx: 6, anc: "start", cls: ACC }), TX("largeur *h*", "x7", { at: [x + h / 2, 0], dy: -20, anc: "middle", cls: HAL })],
       };
     } },
   rac: { titre: "Une borne en *x*²", sous: "la courbe de √(9 + *t*²)", xl: "*t*", yl: "",
@@ -196,7 +196,7 @@ const LIST = {
         courbes: [C(T.fV, "c1", { dom: [0, 1.3] }), C(T.FV, "c2", { cls: "k-a", dom: [x, 1] })],
         regs: [R(T.fV, null, x, 1, "r1")],
         pts: [P(x, T.FV(x), "p1", { lab: p.xb < 0.02 ? `≈ ${fr(T.BOUT.v, 3)}` : "", dx: 20, dy: -14 })],
-        tx: [borneBout(x, "x4"), TX("*f*", "x2", { at: [1.12, T.fV(1.12)], dx: -12, dy: -10, anc: "end" }), TX("*F*", "x3", { at: [0.75, T.FV(0.75)], dx: 0, dy: 34, anc: "middle", cls: ACC })],
+        tx: [borneBout(x, "x4"), TX("*f*", "x2", { at: [1.12, T.fV(1.12)], dx: -12, dy: -10, anc: "end" }), TX("*F*", "x3", { at: [0.75, T.FV(0.75)], dx: 0, dy: 34, anc: "middle", cls: HAL })],
       };
     } },
   loin: { titre: "La borne file à droite", sous: "la courbe de 1/*t*², à partir de 1", xl: "*t*", yl: "",

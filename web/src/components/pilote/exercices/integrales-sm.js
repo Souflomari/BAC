@@ -187,7 +187,7 @@ export const EXERCICES = [
           { v: m * f.v(m) + k * f.v(k), fb: "Tu as ajouté les deux termes. Le bord du bas retire de l’aire.", erreur: ER.signe },
           { v: (m - k) * f.v(1), fb: "Tu as lu les deux hauteurs en 1. Chacune se lit à sa borne.", erreur: ER.hauteur },
         ]);
-        if (Math.abs(rep) > 100 || Math.abs(rep) < 0.05 || P.length < 2) continue;
+        if (Math.abs(rep) > 100 || Math.abs(rep) < 0.05 || P.length < 3) continue;   // trois pièges : aucune erreur ne tombe sur la bonne valeur
         return {
           enonce: `<p>On considère la fonction $L$ définie sur $\\left]0,+\\infty\\right[$ par :</p>$$L(x)=${B(`${f.t}\\,dt`)}$$`,
           questions: [
@@ -203,7 +203,7 @@ export const EXERCICES = [
             { t: "La fonction dans l’intégrale est continue sur $\\mathbb{R}$ : elle a une primitive $G$." },
             { tex: `L(x)=G(${kx(m)})-G(${kx(k)})`, r: "borne du haut moins borne du bas" },
             { tex: `L'(x)=${te(m, m)}-${te(k, k)}`, r: "on dérive deux fonctions composées" },
-            { tex: `L'(1)\\approx ${frTex(rep, 2)}`, r: "on remplace $x$ par 1" },
+            { tex: `L'(1)${Math.abs(rep * 100 - Math.round(rep * 100)) < 1e-9 ? "=" : "\\approx"} ${frTex(rep, 2)}`, r: "on remplace $x$ par 1" },
           ],
         };
       }
@@ -305,11 +305,11 @@ export const EXERCICES = [
           correction: [{ tex: `A(x)=\\Big[-\\dfrac{e^{-${k}t}}{${k}}\\Big]_0^x=\\dfrac{1}{${k}}-\\dfrac{e^{-${k}x}}{${k}}`, r: "valeur en haut moins valeur en bas" }, { tex: `A(1)\\approx ${frTex(rep, 2)}`, r: "on remplace $x$ par 1" }, { tex: `\\lim_{x\\to+\\infty}A(x)=\\dfrac{1}{${k}}`, r: `$e^{-${k}x}$ tend vers 0` }],
         };
       }
-      const [r, c, p] = h.pick([[2, 2, 4], [2, 2, 5], [2, 4, 10], [2, 5, 10], [3, 1, 2], [3, 1, 5], [4, 1, 2]]), D = (r - 1) * c ** (r - 1), rep = 1 / D - 1 / ((r - 1) * p ** (r - 1));
+      const [r, c, p] = h.pick([[2, 2, 8], [2, 2, 5], [2, 4, 10], [2, 5, 20], [3, 1, 2], [3, 1, 5], [4, 1, 2]]), D = (r - 1) * c ** (r - 1), rep = 1 / D - 1 / ((r - 1) * p ** (r - 1));
       return {
         enonce: `<p>On considère la fonction $A$ définie sur $\\left[${c},+\\infty\\right[$ par :</p>$$A(x)=${ent(c, "x", `\\dfrac{dt}{t^${r}}`)}$$`,
         questions: [num(rep, { q: `Calcule $A(${p})$ (une fraction, ou au centième).`, indice: `Écris $1/t^${r}=t^{-${r}}$, puis cherche une primitive.`, pieges: pieges(rep, [{ v: p ** -r, fb: `C’est la hauteur de la courbe en $${p}$, pas l’aire.`, erreur: ER.zero }, { v: -rep, fb: "Le signe : l’aire est positive. Reprends la valeur en haut moins la valeur en bas.", erreur: ER.echange }]) }), Q(0)],
-        correction: [{ tex: `A(x)=\\Big[-\\dfrac{1}{${r === 2 ? "t" : `${r - 1}t^${r - 1}`}}\\Big]_{${c}}^{x}=\\dfrac{1}{${D}}-\\dfrac{1}{${r === 2 ? "x" : `${r - 1}x^${r - 1}`}}`, r: "valeur en haut moins valeur en bas" }, { tex: `A(${p})\\approx ${frTex(rep, 2)}`, r: `on remplace $x$ par $${p}$` }, { tex: `\\lim_{x\\to+\\infty}A(x)=\\dfrac{1}{${D}}`, r: "le terme en $x$ tend vers 0" }],
+        correction: [{ tex: `A(x)=\\Big[-\\dfrac{1}{${r === 2 ? "t" : `${r - 1}t^${r - 1}`}}\\Big]_{${c}}^{x}=\\dfrac{1}{${D}}-\\dfrac{1}{${r === 2 ? "x" : `${r - 1}x^${r - 1}`}}`, r: "valeur en haut moins valeur en bas" }, { tex: `A(${p})=${valeur(p ** (r - 1) - c ** (r - 1), (r - 1) * (c * p) ** (r - 1))}`, r: `on remplace $x$ par $${p}$` }, { tex: `\\lim_{x\\to+\\infty}A(x)=\\dfrac{1}{${D}}`, r: "le terme en $x$ tend vers 0" }],
       };
     },
   },
@@ -321,7 +321,7 @@ export const EXERCICES = [
     gen(h) {
       const cas = h.pick(["exp", "carre", "moins"]);
       if (cas === "exp") {
-        const m = h.pick([2, 4, 5, 6]), c = h.int(1, 4), g = pgcd(m + c, 1 + c), B = (1 + c) / g;
+        const m = h.pick([2, 4, 5, 6]), c = m === 2 ? h.pick([1, 3, 4]) : h.int(1, 4), g = pgcd(m + c, 1 + c), B = (1 + c) / g;
         const I = ent(0, `\\ln ${m}`, `\\dfrac{e^x}{e^x+${c}}\\,dx`), rep = Math.log((m + c) / (1 + c));
         return {
           enonce: `<p>On pose $t=e^x$ dans l’intégrale :</p>$$I=${I}$$`,
@@ -331,7 +331,7 @@ export const EXERCICES = [
               { t: `$${ent(1, m, `\\dfrac{t\\,dt}{t+${c}}`)}$`, fb: "Tu as compté $e^x$ deux fois : il est déjà dans $dt$.", erreur: ER.dt },
               { t: `$${ent(0, `\\ln ${m}`, `\\dfrac{dt}{t+${c}}`)}$`, fb: "Tu as gardé les bornes de $x$. En bas, $x=0$ donne $t=1$.", erreur: ER.bornes },
             ]) },
-            num(rep, { q: "Calcule $I$, au centième.", indice: `Une primitive de $\\dfrac{1}{t+${c}}$ est $\\ln(t+${c})$.`, pieges: pieges(rep, [
+            num(rep, { q: "Calcule $I$, au centième.", indice: "Cherche une primitive de la nouvelle fonction de $t$, avec un logarithme.", pieges: pieges(rep, [
               { v: m - 1 - c * rep, fb: "Tu as compté $e^x$ deux fois : il est déjà dans $dt$.", erreur: ER.dt },
               { v: Math.log((Math.log(m) + c) / c), fb: "Tu as gardé les bornes de $x$ avec la lettre $t$.", erreur: ER.bornes },
             ]) }),
@@ -376,7 +376,7 @@ export const EXERCICES = [
             { t: `$${ent(a, 0, `(${a}-t)t^${p}\\,dt`)}$`, fb: "Tu as bien changé les bornes, mais oublié $dx=-dt$.", erreur: ER.sens },
             { t: `$${ent(0, a, `t\\times t^${p}\\,dt`)}$`, fb: `Tu as remplacé $x$ par $t$. Mais $x=${a}-t$.`, erreur: ER.xt },
           ]) },
-          num(rep, { q: "Calcule $I$ (une fraction, ou au centième).", indice: `Développe $(${a}-t)t^${p}$ : ce sont deux puissances de $t$.`, pieges: pieges(rep, [
+          num(rep, { q: "Calcule $I$ (une fraction, ou au centième).", indice: "Développe la nouvelle fonction de $t$, puis intègre chaque terme.", pieges: pieges(rep, [
             { v: -rep, fb: "Le signe : la fonction de départ est positive sur l’intervalle.", erreur: ER.sens },
             { v: num1 / (p + 2), fb: `Tu as remplacé $x$ par $t$. Mais $x=${a}-t$.`, erreur: ER.xt },
           ]) }),
@@ -438,7 +438,7 @@ export const EXERCICES = [
         4: ["$F$ est strictement croissante, donc $F(x)$ tend vers $+\\infty$ quand $x$ tend vers $+\\infty$.", ER.infini, "une fonction croissante peut tendre vers un nombre"],
       };
       const copie = justes.map((x, i) => (i === faux - 1 ? erreurs[faux][0] : x));
-      const LIB = ["la continuité est bien celle de la fonction dans l’intégrale.", "on remplace $t$ par $x$ : la dérivée est juste.", "une dérivée strictement positive donne une fonction strictement croissante.", "la comparaison est juste, et elle suffit."];
+      const LIB = ["la continuité porte bien sur la fonction dans l’intégrale.", "on dérive en remplaçant $t$ par $x$.", "une dérivée strictement positive donne une fonction strictement croissante.", "comparer suffit pour la limite."];
       return {
         enonce: `<p>Pour $x\\ge ${a}$, on pose $F(x)=${ent(a, "x", `${g.t}\\,dt`)}$. Une copie étudie $F$. Une seule ligne ne va pas :</p>${LI(copie)}`,
         questions: [{ type: "qcm", q: "Quelle ligne ne va pas ?", options: [1, 2, 3, 4].map((i) => (i === faux ? { t: `la ligne ${i}`, ok: true, fb: `Oui : ${erreurs[faux][2]}.` } : { t: `la ligne ${i}`, fb: `La ligne ${i} est juste : ${LIB[i - 1]}`, erreur: erreurs[faux][1] })) }],
