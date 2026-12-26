@@ -3,9 +3,9 @@
 
 /* texte de scène, grand : la scène se lit à 360 px (échelle 0,36 environ) */
 .pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-ti { font-size: 32px; font-weight: 700; }
-.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-su { font-size: 28px; font-weight: 400; }
-.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-p { font-size: 30px; font-weight: 400; }
-.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-n { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-su { font-size: 31px; font-weight: 400; }
+.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-p { font-size: 31px; font-weight: 400; }
+.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-n { font-size: 31px; font-weight: 700; }
 .pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-g { font-size: 44px; font-weight: 700; }
 .pilote[data-pilote="geologie-granites"] [data-pilote-scene] text { stroke-width: 9px; }
 .pilote[data-pilote="geologie-granites"] .ge-oph { fill: var(--st-c); }
@@ -68,6 +68,9 @@
 .pilote[data-pilote="geologie-granites"] .ge-z1 { fill: color-mix(in srgb, var(--st-c) 26%, var(--st-bg)); }
 .pilote[data-pilote="geologie-granites"] .ge-z2 { fill: color-mix(in srgb, var(--st-c) 12%, var(--st-bg)); }
 .pilote[data-pilote="geologie-granites"] .ge-z3 { fill: var(--st-bg); }
+
+/* une roche vue de près : « clair » et « sombre » veulent dire la même chose dans les deux thèmes */
+.dark .pilote[data-pilote="geologie-granites"] .ge-fixe { --st-bg: var(--color-text-primary); --st-ink: var(--color-surface-base); --st-dim: var(--color-border-field); --st-c: var(--color-border-soft); }
 
 /* deux colonnes, un nombre à écrire, une figure dans l'énoncé */
 .pilote[data-pilote="geologie-granites"] .ge-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }

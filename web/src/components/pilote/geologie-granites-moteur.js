@@ -118,7 +118,7 @@ const BET = (t) => ({ opts: t.map(([x, fb, v]) => (v ? { t: x, fb, vrai: true } 
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 const LIEU = (lieu, ti = "", su = "", p = {}) => poser(lieu, ti, su, p);
-const GR = (jeu, ti = "", su = "", p = {}) => ({ jeu, T: 450, P: 0.3, pt: 0, g: 0, r: 0, n: 0, rr: 0, tr: 0, z: 0, hl: 0, ti, su, ...p });
+const GR = (jeu, ti = "", su = "", p = {}) => ({ jeu, T: 450, P: 0.3, pt: 0, g: 0, hp: 1, r: 0, n: 0, rr: 0, tr: 0, z: 0, hl: 0, ti, su, ...p });
 const TAB = (T, p = {}) => ({ T, hr: [], hl: 0, ...p });
 const DEUX = (a, na, b, nb, p = {}) => LIEU("roches", "Deux roches, vues de près", "dessins simplifiés", { a, na, b, nb, ...p });
 const PC23 = "Sciences Physiques, 2023 normale", PC25 = "Sciences Physiques, 2025 rattrapage", SVT19 = "SVT, 2019 rattrapage";
@@ -158,10 +158,10 @@ const STEPS = [
 { cle: "foliation", beat: 2, scene: "coupe", tag: "SVT, 2022 rattrapage", set: DEUX("schiste", "schiste", "gneiss", "gneiss"), sujet: "schistosité ou foliation",
   text: ["[[schistosite|Schistosité]] : la roche se fend en feuillets fins.", "[[foliation|Foliation]] : des lits clairs et des lits sombres alternent.", { t: "« Le Gneiss est une roche : »", fort: true }],
   pari: { label: "Réponds", apres: { html: `<p>Un item de 2016, en session normale, est à juger vrai ou faux :</p>${cite("« La schistosité est une structure caractéristique des roches métamorphiques qui apparait dans les conditions extrêmes du métamorphisme. »")}<p>Faux : elle apparaît dès le schiste, au début de la série.</p>` }, ...VF([
-    ["magmatique à schistosité.", false, "Deux erreurs : cette roche n’a pas fondu, et elle a des lits de deux couleurs.", "La roche a-t-elle fondu pour devenir un gneiss ?"],
-    ["magmatique à foliation.", false, "La structure est la bonne. Mais le gneiss n’est pas né d’un magma.", "La roche a-t-elle fondu pour devenir un gneiss ?"],
-    ["métamorphique à schistosité.", false, "Métamorphique, oui. Mais regarde ses lits.", "Des feuillets fins, ou des lits de deux couleurs ?"],
-    ["métamorphique à foliation.", true, "Oui : transformé à l’état solide, avec des lits clairs et des lits sombres."]]) } },
+    ["magmatique à schistosité", false, "Deux erreurs : cette roche n’a pas fondu, et elle a des lits de deux couleurs.", "La roche a-t-elle fondu pour devenir un gneiss ?"],
+    ["magmatique à foliation", false, "La structure est la bonne. Mais le gneiss n’est pas né d’un magma.", "La roche a-t-elle fondu pour devenir un gneiss ?"],
+    ["métamorphique à schistosité", false, "Métamorphique, oui. Mais regarde ses lits.", "Des feuillets fins, ou des lits de deux couleurs ?"],
+    ["métamorphique à foliation", true, "Oui : transformé à l’état solide, avec des lits clairs et des lits sombres."]]) } },
 { cle: "zones", beat: 2, scene: "coupe", set: LIEU("zones", "Écosse, 1893"), sujet: "les zones de Barrow",
   text: ["En 1893, George Barrow publie son étude des roches des Highlands. Trois minéraux y apparaissent l’un après l’autre : la staurotide, le disthène, la sillimanite.", "D’une vallée à l’autre, l’ordre reste le même.", { t: "Que raconte cet ordre ?", fort: true }],
   pari: { apres: { html: "<p>Chacun de ces minéraux est un [[mineral-index|minéral index]] : il dit quelles conditions la roche a connues.</p>" }, ...BET([
@@ -199,10 +199,10 @@ const STEPS = [
 { cle: "collision-type", beat: 3, scene: "coupe", tag: "SVT, 2025 normale", set: LIEU("epais"), sujet: "le métamorphisme des collisions",
   text: ["Reviens à la croûte épaissie, et à la roche marquée en rouge.", { t: "« Le métamorphisme qui caractérise les zones de collision résulte d’une : »", fort: true }],
   pari: { label: "Réponds", apres: { html: "<p>C’est le [[metamorphisme-thermodynamique|métamorphisme thermodynamique]]. En face, celui de la subduction est dynamique : haute pression, basse température.</p>" }, ...VF([
-    ["basse pression et d’une basse température.", false, "La roche est loin sous terre : rien n’est bas.", "Combien de roche y a-t-il au-dessus du point rouge ?"],
-    ["haute pression et d’une basse température.", false, "C’est la plaque de la leçon d’avant, celle qui plonge vite.", "La roche a-t-elle eu le temps de chauffer ?"],
-    ["basse pression et d’une haute température.", false, "La température est bonne. Mais la roche porte toute la montagne.", "Combien de roche y a-t-il au-dessus du point rouge ?"],
-    ["haute pression et d’une haute température.", true, "Oui : enfouie, et avec le temps de chauffer."]]) } },
+    ["basse pression et d’une basse température", false, "La roche est loin sous terre : rien n’est bas.", "Combien de roche y a-t-il au-dessus du point rouge ?"],
+    ["haute pression et d’une basse température", false, "C’est la plaque de la leçon d’avant, celle qui plonge vite.", "La roche a-t-elle eu le temps de chauffer ?"],
+    ["basse pression et d’une haute température", false, "La température est bonne. Mais la roche porte toute la montagne.", "Combien de roche y a-t-il au-dessus du point rouge ?"],
+    ["haute pression et d’une haute température", true, "Oui : enfouie, et avec le temps de chauffer."]]) } },
 { cle: "rappel", beat: 3, scene: "profondeur", set: GR("trois", "Où ce gneiss s’est-il formé ?", "", { pt: 1, T: 580, P: 0.75 }), sujet: "retrouver le lieu",
   text: ["Une pause, et une question sans aide.", "Les minéraux d’un gneiss indiquent 580 °C et 0,75 GPa, soit environ 25 km de profondeur.", { t: "Où s’est-il formé ?", fort: true }],
   verifie: { ...VF([
@@ -211,7 +211,7 @@ const STEPS = [
     ["Dans la lave d’un volcan", false, "Un gneiss n’a pas fondu : il s’est transformé à l’état solide.", "Le gneiss est-il magmatique, ou métamorphique ?"]]) } },
 
 /* ===== 4. quand le gneiss fond ===== */
-{ cle: "temps-pari", beat: 4, scene: "profondeur", set: GR("fus", "Un gneiss, à 500 °C", "", { pt: 1, T: 500, P: 0.4 }), sujet: "le temps et la fusion",
+{ cle: "temps-pari", beat: 4, scene: "profondeur", set: GR("fus", "Un gneiss, à 500 °C", "", { T: 500, P: 0.4 }), seq: [{ p: { pt: 1 }, w: 900, d: 300 }], sujet: "le temps et la fusion",
   text: ["En tirets, la courbe où un gneiss commence à fondre. À gauche, il est solide.", "Ce gneiss est à 500 °C. Rien ne change autour de lui pendant cent millions d’années.", { t: "Que devient-il ?", fort: true }],
   pari: { apres: { html: "<p>Un glaçon gardé à −10 °C ne fond jamais, même après un an. Pour fondre, il faut passer la courbe.</p>" }, ...BET([
     ["Il finit par fondre", "Le temps ne suffit pas : le point est toujours à gauche de la courbe."],
@@ -235,10 +235,10 @@ const STEPS = [
 { cle: "anatexie", beat: 4, scene: "coupe", tag: "SVT, 2016 normale", set: LIEU("naitre", "Une coupe dans la croûte épaissie"), sujet: "l’anatexie",
   text: ["La fusion partielle des roches de la croûte, en profondeur, s’appelle l’[[anatexie]].", { t: "« L’anatexie accompagnée de la formation de la migmatite est un phénomène qui : »", fort: true }],
   pari: { label: "Réponds", apres: { html: "<p>Si la fusion va plus loin, les poches se rejoignent : on obtient un massif de granite, sans bord net. C’est le [[granite-anatexie|granite d’anatexie]].</p>" }, ...VF([
-    ["Aboutit à la formation d’un magma granitique ;", true, "Oui : la partie fondue a la composition d’un granite."],
-    ["Aboutit à la fusion partielle de la péridotite ;", false, "La péridotite est la roche du manteau. Ici, c’est la croûte qui fond.", "Quelle roche fond ici ?"],
-    ["Aboutit à la formation de roches métamorphiques ;", false, "Ces roches étaient là avant. L’anatexie commence quand elles fondent.", "Un métamorphisme se fait à l’état solide. Et ici ?"],
-    ["Résulte d’une augmentation de la pression et de la température lors de la subduction.", false, "Les deux augmentent bien, mais dans une collision. La plaque qui plonge reste trop froide.", "Dans quel type de zone la croûte s’épaissit-elle ?"]]) } },
+    ["Aboutit à la formation d’un magma granitique", true, "Oui : la partie fondue a la composition d’un granite."],
+    ["Aboutit à la fusion partielle de la péridotite", false, "La péridotite est la roche du manteau. Ici, c’est la croûte qui fond.", "Quelle roche fond ici ?"],
+    ["Aboutit à la formation de roches métamorphiques", false, "Ces roches étaient là avant. L’anatexie commence quand elles fondent.", "Un métamorphisme se fait à l’état solide. Et ici ?"],
+    ["Résulte d’une augmentation de la pression et de la température lors de la subduction", false, "Les deux augmentent bien, mais dans une collision. La plaque qui plonge reste trop froide.", "Dans quel type de zone la croûte s’épaissit-elle ?"]]) } },
 { cle: "maintenant", beat: 4, scene: "coupe", set: LIEU("dehors", "Une migmatite, sous tes pieds"), sujet: "l’histoire d’une migmatite",
   text: ["Tu marches sur une migmatite, au soleil. Il fait 20 °C.", { t: "Que s’est-il passé ici ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 1200 }], apres: { html: "<p>La montagne s’est usée. Ses racines sont montées, et nous marchons dessus.</p>" }, ...VF([
@@ -262,8 +262,8 @@ const STEPS = [
     ["La température", true, "Oui : le magma chauffe ses voisines, et les plus proches chauffent le plus."],
     ["Les deux ensemble", false, "La température, oui. Mais le poids au-dessus reste le même.", "On marche à plat : la profondeur change-t-elle ?"]]) } },
 { cle: "zaer", beat: 5, scene: "coupe", tag: "Maroc", set: LIEU("zaer", "Les Zaër, au sud-est de Rabat", "carte très simplifiée"), sujet: "le granite des Zaër",
-  text: ["Le granite des Zaër coupe des schistes anciens. Dans ces schistes, l’andalousite n’apparaît que près de lui.", { t: "Quel est ce granite ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: "<p>Tout contre le granite, la roche est devenue une [[corneenne|cornéenne]] : dure, sans feuillets.</p>" }, ...VF([
+  text: ["Le granite des Zaër est entouré de schistes anciens. Près de lui, ces schistes contiennent de l’andalousite.", { t: "Quel est ce granite ?", fort: true }],
+  pari: { label: "Réponds", apres: { html: "<p>Tout contre un granite intrusif, la roche devient souvent une [[corneenne|cornéenne]] : dure, sans feuillets. Cette carte simplifiée ne la montre pas.</p>" }, ...VF([
     ["D’anatexie : ces schistes ont fondu sur place", false, "On verrait des migmatites, et aucun bord net.", "Le bord est-il net, ou progressif ?"],
     ["Intrusif : un magma a coupé et cuit ces schistes", true, "Oui : un bord net, et une auréole à andalousite."],
     ["Volcanique : une lave a recouvert ces schistes", false, "Un granite a de gros cristaux : il a refroidi lentement, en profondeur.", "Une lave a-t-elle de gros cristaux ?"]]) } },
@@ -278,17 +278,17 @@ const STEPS = [
     ["Disparaissent : l’andalousite et la muscovite. Apparaissent : la sillimanite et le feldspath potassique.", true, "Oui : deux lignes passent de + à −, deux de − à +."],
     ["Disparaissent : la sillimanite et le feldspath potassique. Apparaissent : l’andalousite et la muscovite.", false, "Le sens est inversé : c’est le passage de R₄ à R₃.", "Pars bien de la colonne R₃."]]) } },
 { cle: "bac23-expliquer", beat: 6, scene: "profondeur", tag: PC23, set: GR("bac23a", "Document 4 : les cinq roches", "", { n: 2 }), ctl: "chaine", need: chaineFaite("bac23-expliquer"), needLabel: "Construis l’explication", sujet: "expliquer avec un diagramme", html: () => enonce("n23c"),
-  text: ["De R₁ à R₂ : T et P augmentent ; la roche passe la courbe 1, du domaine de la chlorite à celui de la biotite et de la muscovite ; donc l’une disparaît, les autres apparaissent.", { t: "Même modèle, de R₃ à R₄.", fort: true }] },
+  text: ["And : andalousite. Sill : sillimanite. Mus : muscovite. FK : feldspath potassique.", "De R₁ à R₂ : T et P augmentent ; la roche passe la courbe 1, du domaine de la chlorite à celui de la biotite et de la muscovite ; donc l’une disparaît, les autres apparaissent.", { t: "Même modèle, de R₃ à R₄.", fort: true }] },
 { cle: "bac23-migmatite", beat: 6, scene: "profondeur", tag: PC23, set: GR("bac23a", "Document 4 : les cinq roches", "", { n: 3 }), ctl: "chaine", need: chaineFaite("bac23-migmatite"), needLabel: "Raconte dans l’ordre", sujet: "expliquer une migmatite", html: () => enonce("n23d"),
   text: ["R₄ est un gneiss. R₅ est la migmatite.", { t: "Explique comment elle s’est formée.", fort: true }] },
 { cle: "bac23-geotherme", beat: 6, scene: "profondeur", tag: PC23, set: GR("bac23b", "Document 5 : trois géothermes"), sujet: "justifier une collision", html: () => enonce("n23e"),
-  text: ["Sur le document 4, on a lu : R₁, 350 °C et 0,2 GPa ; R₃, 500 °C et 0,3 GPa ; R₅, 700 °C et 0,5 GPa.", "Place-les ici, avec ton doigt.", { t: "Quelle phrase justifie la collision ?", fort: true }],
+  text: ["Sur le document 4, on a lu : R₁, 350 °C et 0,2 GPa ; R₃, 500 °C et 0,3 GPa ; R₅, 700 °C et 0,5 GPa.", "Place-les ici, avec ton doigt.", { t: "Quelle phrase se sert bien du document 5 ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { rr: 1 }, d: 900 }], apres: { html: `Le corrigé :${cite("« La projection de ces valeurs de conditions de pression et de température sur le graphe du document 5 montre que cette région a subit une collision »")}<p class="ge-note">Dans la nature, ces roches sont plus vieilles que les Pyrénées : elles viennent d’une chaîne plus ancienne, au même endroit. Le sujet ne le demande pas.</p>` }, ...VF([
     ["Les trois roches sont dans les Pyrénées, une montagne : il y a donc eu une collision.", false, "La montagne est ce qu’on cherche à expliquer. La preuve doit venir du document 5.", "Sers-toi des nombres et des bandes."],
     ["Les trois points tombent sur la bande de la subduction : une plaque a donc plongé ici.", false, "À 0,5 GPa, cette bande est vers 210 °C. R₅ est à 700 °C.", "Place d’abord R₅ : descends de 700 °C jusqu’à 0,5 GPa."],
     ["Les trois points tombent sur la bande de la collision : une croûte épaissie les a chauffées.", true, "Oui : R₁ est au bord de la bande, les deux autres sont dedans. On nomme la bande, on conclut."]]) } },
 { cle: "bac25-tableau", beat: 6, scene: "mineraux", tag: PC25, set: TAB("bac25"), ctl: "chaine", need: chaineFaite("bac25-tableau"), needLabel: "Construis la réponse", sujet: "montrer un métamorphisme", html: () => enonce("n25a"),
-  text: ["Un autre sujet : trois roches près du granite d’Andlau, dans les Vosges.", { t: "Décris les deux passages, puis conclus.", fort: true }] },
+  text: ["Un autre sujet : trois roches près du granite d’Andlau, dans les Vosges. Leur composition chimique est la même.", { t: "Décris les deux passages, puis conclus.", fort: true }] },
 { cle: "bac25-lire", beat: 6, scene: "profondeur", tag: PC25, set: GR("bac25a", "Document 3 : les trois roches", "", { g: 1 }), ctl: "nombres", need: () => S.geNb.n >= LECTURES.length, needLabel: "Lis R₂ et R₃", sujet: "lire une pression et une température", html: () => enonce("n25b"), etats: [{ p: { g: 3 } }],
   text: ["Lis R₁ d’abord : tout droit vers le haut, environ 310 °C ; tout droit vers la gauche, environ 0,2 GPa.", { t: "À toi : lis R₂ et R₃.", fort: true }] },
 { cle: "bac25-type", beat: 6, scene: "profondeur", tag: PC25, set: GR("trois", "Document 4, simplifié", "", { n: 3 }), sujet: "nommer le métamorphisme", html: () => enonce("n25b"),
@@ -488,24 +488,28 @@ const CTL = {
         $("#gedit").innerHTML = ty(G.dit); if (!fini) { $("#gelab").textContent = ty(L.q); $("#geu").textContent = L.u; }
         $("#gefin").innerHTML = fini ? ty(`<p>Le corrigé : R₂, 540 °C et 0,25 GPa ; R₃, 660 °C et 0,26 GPa. (0,25 pt par roche)</p><p>Au bac, l’écart permis est petit : « T: ± 10 °C ;P : ± 0.03 GPa ». Ici, on accepte le double pour la température. Sur ta feuille, prends une règle.</p>`) : "";
       };
-      const passer = (v, dit) => { const L = LECTURES[G.n]; G.vals[G.n] = v; G.n++; G.err = 0; G.dit = dit; garder(st, { g: L.g }); Object.assign(sc.p, st.base); ctx.stop(); sc.render(); $("#genb").value = ""; voir(); ctx.memoriser(); ctx.majNav(); if (G.n >= N) versSuivant(); else $("#genb").focus({ preventScroll: true }); };
+      const passer = (v, dit) => { const L = LECTURES[G.n]; G.vals[G.n] = v; G.n++; G.err = 0; G.dit = dit; garder(st, { g: L.g, hp: L.k === "P" ? 1 : 0 }); Object.assign(sc.p, st.base); ctx.stop(); sc.render(); $("#genb").value = ""; voir(); ctx.memoriser(); ctx.majNav(); if (G.n >= N) versSuivant(); else $("#genb").focus({ preventScroll: true }); };
       $("#geform").addEventListener("submit", (e) => { e.preventDefault(); if (G.n >= N) return; const L = LECTURES[G.n];
         const t = $("#genb").value.replace(/[\s\u00a0\u202f]/g, "").replace(/°C|C|GPa/gi, "").replace(",", "."), x = /^\d*\.?\d+$/.test(t) ? Number(t) : NaN;
         if (Math.abs(x - L.v) <= L.tol + 1e-9) return passer(x, `Oui. Le corrigé lit ${fr(L.v, 2)} ${L.u}.`);
         G.err++;
         G.dit = Number.isNaN(x) ? "Écris un nombre, sans l’unité." : L.k === "T" ? (x < 5 ? "C’est une pression. La température se lit en haut." : "Pars du point, et monte tout droit jusqu’à l’axe du haut. Chaque trait compte 100 °C.") : x > 5 ? "La pression est en GPa : ici, elle est plus petite que 1." : "Pars du point, et va tout droit jusqu’à l’axe de gauche. Entre 0,2 et 0,4, le milieu est 0,3.";
-        voir(); $("#genb").select(); });
+        voir(); $("#genb").select(); $("#geform").scrollIntoView({ block: "center" }); });
       $("#gemontre").addEventListener("click", () => { const L = LECTURES[G.n]; if (L) passer(L.v, `Le corrigé lit ${fr(L.v, 2)} ${L.u}. Suis les tirets rouges.`); });
       voir();
     } },
   // le schéma se dessine sur une feuille, puis se compare
   feuille: { html: () => `<div class="ctl" id="geecrit"><button type="button" class="ctl-btn">J’ai dessiné mon schéma</button></div><div class="ge-suite" id="gefin"></div>`,
     init(st) {
-      const montrer = () => { $("#geecrit").innerHTML = ""; $("#gefin").innerHTML = ty(`${liste(["une croûte continentale épaissie, avec les deux flèches qui la serrent", "en profondeur, du gneiss, puis de la migmatite", "le granite d’anatexie, au milieu des migmatites, sans bord net", "plus haut, le granite intrusif, au bord net", "autour de lui seulement, l’auréole de roches cuites", "un titre, et un nom au bout de chaque trait"])}<p>La scène montre un schéma possible, en bas. Le granite d’anatexie n’y a pas de nom : il est avec la migmatite, au repère 5.</p>`); };
+      const montrer = () => { $("#geecrit").innerHTML = ""; $("#gefin").innerHTML = ty(`${liste(["une croûte continentale épaissie, avec les deux flèches qui la serrent", "en profondeur, du gneiss, puis de la migmatite", "le granite d’anatexie, au milieu des migmatites, sans bord net", "plus haut, le granite intrusif, au bord net", "autour de lui seulement, l’auréole de roches cuites", "un titre, et un nom au bout de chaque trait"])}<p>La scène montre un schéma possible, en bas. Les deux granites n’y ont pas de nom : le granite d’anatexie est dans la migmatite, au repère 5 ; le granite intrusif est au milieu de la cornéenne, au repère 6.</p>`); };
       if (S.geF.feuille) return montrer();
       $("#geecrit button").addEventListener("click", () => { S.geF.feuille = true; const p = { lieu: "bilan", n: 6, ti: "Un schéma possible" }; garder(st, p); ctx.stop(); Object.assign(scenes.coupe.p, st.base); scenes.coupe.render(); montrer(); ctx.memoriser(); ctx.majNav(); versSuivant(); });
     } },
 };
+
+// un nombre et son unité ne se séparent jamais en fin de ligne
+const souder = (v) => (typeof v === "string" ? v.replace(/(\d) (°C|GPa|km)/g, "$1\u00a0$2") : Array.isArray(v) ? v.map(souder) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, souder(x)])) : v);
+STEPS.forEach((s) => { for (const k of ["text", "pari", "verifie"]) if (s[k]) s[k] = souder(s[k]); });
 
 return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { neuf(); },
   // les gestes finis survivent à un rechargement, avec ce qu'ils ont laissé dans la scène
@@ -516,7 +520,7 @@ return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { neuf(); },
     for (const k in RELIERS) { const n = o.li && o.li[k]; if (Number.isInteger(n) && n > 0 && n <= RELIERS[k]) { S.geLi[k].n = n; garder(st(k), { n }); } }
     for (const k of REGLES) { const r = o.rg && o.rg[k]; if (r && r[0]) { S.geRg[k].fini = true; S.geRg[k].q = !!r[1]; garder(st(k), k === "franchir" ? { T: CHAUD[1], z: 1 } : { s: 1 }); } }
     if (Number.isInteger(o.tr) && o.tr > 0 && o.tr <= CARTES.length) { S.geTr.n = o.tr; if (o.tr === CARTES.length) garder(st("deux-granites"), { r: 1 }); }
-    if (Array.isArray(o.nb) && o.nb.length && o.nb.length <= LECTURES.length && o.nb.every(Number.isFinite)) { S.geNb.vals = [...o.nb]; S.geNb.n = o.nb.length; garder(st("bac25-lire"), { g: LECTURES[o.nb.length - 1].g }); }
+    if (Array.isArray(o.nb) && o.nb.length && o.nb.length <= LECTURES.length && o.nb.every(Number.isFinite)) { S.geNb.vals = [...o.nb]; S.geNb.n = o.nb.length; { const L = LECTURES[o.nb.length - 1]; garder(st("bac25-lire"), { g: L.g, hp: L.k === "P" ? 1 : 0 }); } }
     if (o.f) { S.geF.feuille = true; garder(st("feuille"), { lieu: "bilan", n: 6, ti: "Un schéma possible" }); }
   },
   plain: (s) => s.replace(/→/g, ", donne ").replace(/−/g, "moins ").replace(/\bGPa\b/g, "gigapascals") };
