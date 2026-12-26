@@ -312,7 +312,7 @@ const GABARITS = [
         correction: [
           { tex: `${JD}=${corps.lit}=${corps.num}\\times${netT(t.m)}\\times${netT(t.x)}^2${eg(J)}${KM2}` },
           { tex: `d=${netT(d)}${M}\\ \\Rightarrow\\ ${TZ}=2\\pi\\sqrt{\\dfrac{${JD}}{m\\,g\\,d}}=2\\pi\\sqrt{\\dfrac{${nb(J)}}{${netT(t.m)}\\times${netT(g)}\\times${netT(d)}}}${eg(T)}${SEC}` },
-          { tex: `2\\pi\\sqrt{\\dfrac Lg}=${TZ}\\ \\Rightarrow\\ L=\\dfrac{${JD}}{m\\,d}=\\dfrac{${nb(J)}}{${netT(t.m)}\\times${netT(d)}}${eg(t.L, 3, [J])}${M}` },
+          { tex: `2\\pi\\sqrt{\\dfrac Lg}=${TZ}\\ \\Rightarrow\\ L=\\dfrac{${JD}}{m\\,d}=\\dfrac{${nb(J, 4)}}{${netT(t.m)}\\times${netT(d)}}${eg(t.L, 3, [J])}${M}` },
           { t: plus ? "$d$ est plus petite que $L$ : ce pendule simple, plus court, bat plus vite." : `$m$ se simplifie dans $${JD}/(m\\,g\\,d)$ : le rythme ne change pas.` },
         ],
       };

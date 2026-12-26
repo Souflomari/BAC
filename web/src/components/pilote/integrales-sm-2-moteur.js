@@ -387,7 +387,7 @@ return monterLecon(root, (ctx) => {
       sinon: "Ce n’est pas la bonne valeur. Cherche une primitive de 1 − *t*, puis prends-la entre 0 et 0,2." },
     "volume-calcul": { nom: "<i>V</i>/π", ex: "12", val: 8, rel: 0.002, p: {},
       bon: `*x*² = *y*, et *y* va de 0 à 4 : *V* = π${I(0, 4, "y\\,dy", "∫₀⁴ y dy")} = 8π, donc *V*/π = <b>8</b>.`,
-      pieges: [[2, "Tu as gardé les bornes de *x*. La hauteur *y* va de 0 à 4."], [16 / 3, "Tu as oublié le carré du rayon : (√*y*)² = *y*."], [32 / 5, "C’est le volume autour de l’axe des abscisses."], [8 * Math.PI, "C’est *V*. La méthode est bonne : donne *V*/π.", 1], [8 / 3, "C’est l’aire sous la courbe. On cherche un volume, et on empile selon *y* : remplace *x*² par *y*, avec des hauteurs pour bornes."]],
+      pieges: [[2, "Tu as gardé les bornes de *x*. La hauteur *y* va de 0 à 4."], [16 / 3, "Tu as oublié le carré du rayon : (√*y*)² = *y*."], [32 / 5, "Tu as empilé (*x*²)² selon *x* : c’est la formule de l’axe des abscisses."], [8 * Math.PI, "C’est *V*. La méthode est bonne : donne *V*/π.", 1], [8 / 3, "C’est l’aire sous la courbe. On cherche un volume, et on empile selon *y* : remplace *x*² par *y*, avec des hauteurs pour bornes."]],
       sinon: "Ce n’est pas la bonne valeur. *V*/π est l’intégrale de *x*², écrit avec *y*, entre deux hauteurs." },
   };
   const mef = (s) => ctx.html(ix(s));

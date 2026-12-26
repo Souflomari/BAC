@@ -162,7 +162,7 @@ const STEPS = [
     [F([1, 3]), false, "C’était vrai avant de voir la boule. U donne plus souvent une rouge : la voir te renseigne.", "Quels chemins finissent par rouge ?"]]) } },
 { cle: "portes", beat: 3, scene: "jeu", tag: "Pour aller plus loin · États-Unis, 1990", set: { ...J0, res: 0, pop: "portes", ti: "Une voiture, deux chèvres", su: "Une seule porte cache la voiture" },
   text: ["La voiture est placée au hasard. Tu choisis la porte 1.", "L’animateur sait où elle est. Il ouvre <b>toujours</b> une autre porte, avec une chèvre.", "Il te propose de changer.", { t: "Que vaut-il mieux faire ?", fort: true }],
-  pari: { reveal: [{ p: { cas: 5 }, d: 3200 }], apres: { html: "Trois cas de même chance : changer gagne dans deux. En 1990, le magazine <i>Parade</i> publie la réponse : il vaut mieux changer. Des milliers de lecteurs écrivent qu’elle est fausse, dont près de mille titulaires d’un doctorat. Elle est juste." }, ...BET([
+  pari: { reveal: [{ p: { cas: 5 }, d: 3200 }], apres: { html: "Trois cas de même chance : changer gagne dans deux. En 1990, le magazine <i>Parade</i> publie la réponse : il vaut mieux changer. Des milliers de lecteurs écrivent, et la plupart disent qu’elle est fausse. Elle est juste." }, ...BET([
     ["Garder sa porte", "Ta porte avait une chance sur trois au départ. Il ouvre une chèvre dans tous les cas : cela ne l’améliore pas."],
     ["Changer de porte", "Oui : ton premier choix est faux deux fois sur trois. Dans ces deux cas, changer te donne la voiture.", 1],
     ["Peu importe, c’est pareil", "Tu as recompté les portes. Mais les deux qui restent n’ont plus la même chance : il a choisi laquelle ouvrir en sachant où est la voiture."]]) } },

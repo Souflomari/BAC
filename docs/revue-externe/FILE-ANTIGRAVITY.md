@@ -34,7 +34,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 11 | Air, climat, nucléaire | `climat` | `antigravity/relecture-climat` | à faire | | |
 | 12 | Le produit vectoriel | `produit-vectoriel` | `antigravity/relecture-produit-vectoriel` | à faire | | |
 | 13 | Un nombre au hasard | `variable-aleatoire` | `antigravity/relecture-variable-aleatoire` | à faire | | |
-| 14 | La rotation autour d’un axe fixe | `rotation` | `antigravity/relecture-rotation` | à faire | | |
+| 14 | La rotation autour d’un axe fixe | `rotation` | `antigravity/relecture-rotation` | fait | 203 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 15 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
 | 16 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
 | 17 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |

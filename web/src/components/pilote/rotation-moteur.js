@@ -36,13 +36,13 @@ return monterLecon(root, (ctx) => {
   const sc = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}");   // texte de scène : exposants en balisage
 
   const FIN = [
-    ["*v* = *R*·*θ̇* ; *a*_{T} = *R*·*θ̈* ; *a*_{N} = *R*·*θ̇*²", "un angle pour tout le solide, une vitesse pour chaque point"],
+    ["*v* = *R*·*θ̇* ; *a*_{T} = *R*·*θ̈* ; *a*_{N} = *R*·*θ̇*²", "un même angle pour tous, une vitesse par point"],
     ["Moment = force × distance", "distance de l’axe à la droite de la force"],
-    ["*J*_{Δ}, en kg·m²", "chaque masse compte avec le carré de sa distance à l’axe"],
+    ["*J*_{Δ}, en kg·m²", "la masse, et le carré de sa distance à l’axe"],
     ["Σ*M*_{Δ} = *J*_{Δ}·*θ̈*", "un sens positif, puis les moments avec leur signe"],
     ["*θ* = ½·*θ̈*·*t*² + *θ̇*_{0}·*t* + *θ*_{0}", "si les moments sont constants ; un tour vaut 2π rad"],
     ["Charge et poulie : deux solides, deux lois", "la tension relie les deux ; elle n’est pas le poids"],
-    ["*a* = *R*·*θ̈*", "le fil ne glisse pas : la dernière égalité, qui ferme le calcul"],
+    ["*a* = *R*·*θ̈*", "le fil ne glisse pas : la dernière égalité"],
   ];
 
   scenesA(ctx, O, outilsDessin(ctx));
@@ -78,7 +78,7 @@ return monterLecon(root, (ctx) => {
   /* l'état complet du jeu : la scène garde ses paramètres d'une étape à l'autre, on les pose donc tous */
   const R = (dec, o) => ({ dec, tit: "", sub: "", av: 0, tps: "0", tc: 0, w0: 0, a2: 0, J: 0, m2: 0, v: 0, at: 0, an: 0, ar: 0, mo: 0, lmo: "", fr: 0, lfr: "", F: 0, lF: "", cote: 1, monte: 0, P: 0, T: 0, Ta: 0, Tp: 0, Tpa: 0, eP: 1, kT: 0.6, Po: 0, Ro: 0, br: 0, se: 0, li: 0, pq: 0, mq: 0, ch: 0, ac: 5, ax: 0, lb: "", RN: 0, x: 0, ...o });
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", rv: 0, rw: 0, tr: 1, ...o });
-  const pcs = "Sujet PC", sms = "Tombé en SM", smp = "Tombé en SM · pour aller plus loin en PC";
+  const pcs = "Sujet PC", sms = "Tombé en SM", smp = "SM · en plus pour les PC";
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
   /** le temps que met la charge du plein pour descendre de 24 cm, jusqu’au bas de la scène */
   const T_ENI = Math.sqrt((2 * 0.24) / ENI.ap).toFixed(4);
@@ -384,7 +384,7 @@ return monterLecon(root, (ctx) => {
             [tx`\mathcal M-T\,r=J_\Delta\,\dfrac{a_G}{r}`, "ℳ − T·r = J_Δ·a_G/r"],
             [tx`\mathcal M=\dfrac{a_G}{r}\left(J_\Delta+m\,r^2\right)+m\,g\,r\sin\alpha`, "ℳ = (a_G/r)·(J_Δ + m·r²) + m·g·r·sin α"],
           ],
-          html: `<p>La charge, le cylindre, puis *T* remplacée : c’est l’expression que la question 2 (${pts(P24.bareme[2])} pt) demande de montrer. Avec J_{Δ} = 2.10⁻² kg.m², 𝓜 ≈ ${fr(P24.Mo, 0)} N.m.</p>`,
+          html: `<p>La charge, le cylindre, puis *T* remplacée : c’est l’expression que la question 2 (${pts(P24.bareme[2])} pt) demande de montrer. Avec J_{Δ} = 2.10⁻² kg.m², 𝓜 ≈ ${fr(P24.Mo, 1)} N.m.</p>`,
         },
       } },
     { cle: "sm24-a", beat: 7, scene: "courbe", tag: sms, set: C("sm24", { tit: "SM 2024 N, figure 2", sub: "la poulie d’une charge qui descend" }), sujet: "exploiter la droite θ̇(t)",
@@ -397,7 +397,7 @@ return monterLecon(root, (ctx) => {
           [`${fr(S24.f0, 0)} ${uw}`, false, "Tu as oublié que la droite ne part pas de zéro.", "Que vaut θ̇ à *t* = 0 ?"],
           [`${fr(S24.fz, 0)} ${uw}`, false, "Tu as divisé une valeur lue par la durée. La pente est une variation divisée par une durée.", "Entre 0 et 0,4 s, de combien θ̇ augmente-t-elle ?"],
         ]),
-        apres: { html: `<p>Question 1-1 (${pts(S24.bareme[0])} pt) : « Déterminer, en justifiant votre réponse, la nature du mouvement de la poulie (P) et calculer son accélération angulaire θ̈ . »</p><p>θ̇ est une fonction affine de *t*, donc θ̈ est constante : la rotation est uniformément variée, et accélérée. θ̈ = ${fr(S24.tpp, 0)} ${ua}.</p>` },
+        apres: { html: `<p>Question 1-1 (${pts(S24.bareme[0])} pt) : « Déterminer, en justifiant votre réponse, la nature du mouvement de la poulie (P) et calculer son accélération angulaire θ̈ . »</p><p>θ̇ est une fonction affine de *t*, donc θ̈ est constante : la rotation est uniformément variée, et accélérée. <span class="ro-nc">θ̈ = ${fr(S24.tpp, 0)} ${ua}.</span></p>` },
       } },
     { cle: "sm24-b", beat: 7, scene: "mobile", tag: sms, set: R("charge", { cote: -1, mq: 1, a2: -1.9, tps: "1", tit: "SM 2024 N, figure 1", sub: `r = ${fr(100 * S24.r, 0)} cm` }), sujet: "l’accélération normale d’un point de la poulie",
       text: [`M est un point du bord de la poulie, de rayon r = ${fr(100 * S24.r, 0)} cm. À *t*_{1} = 3 s, θ̇ = ${fr(S24.w1, 0)} ${uw}.`, `Question 1-2 (${pts(S24.bareme[1])} pt) : « Calculer, à l'instant t_{1} = 3s , la valeur de l'accélération tangentielle a_{t} et celle de l'accélération normale a_{n} du mouvement de M. »`],

@@ -177,7 +177,7 @@ const STEPS=[
     apres:{html:`<b>Deux groupes et la distributivité.</b> Dans ${NW(`${K} − {0}`)}, « 0 » désigne le neutre de la première loi.`}}},
 
 /* ===== 4. l'espace vectoriel ===== */
-{cle:'combiner',beat:4,scene:'plan',d:1,set:PL({vue:'loin',vec:'comb',ti:'Deux vecteurs du plan',su:'*u* = (1, 2) et *v* = (3, 5)'}),ctl:'calc',etats:[{p:{pv:2,lg:'2·*u* + *v* = (5, 9)',lo:1}}],sujet:'une combinaison de vecteurs',
+{cle:'combiner',beat:4,scene:'plan',d:1,set:PL({vue:'loin',vec:'comb',pts:'comb',ti:'Deux vecteurs du plan',su:'*u* = (1, 2) et *v* = (3, 5)'}),ctl:'calc',etats:[{p:{pv:2,lg:'2·*u* + *v* = (5, 9)',lo:1}}],sujet:'une combinaison de vecteurs',
   text:['Tu sais ajouter deux couples, et multiplier un couple par un réel : chaque coordonnée est multipliée.',{t:`Avec ${NW(`${U} = (1, 2)`)} et ${NW(`${V} = (3, 5)`)}, calcule ${NW(`2·${U} + ${V}`)}.`,fort:true}]},
 {cle:'externe',beat:4,scene:'copie',d:1,set:CO('regles'),sujet:'les règles d’un espace vectoriel',
   text:['Dans un anneau, on multiplie deux éléments de l’ensemble. Ici, un réel multiplie un vecteur : la loi · est <b>externe</b>.',{t:`Quelle règle permet d’écrire ${NW(`2·${U} + 3·${U} = 5·${U}`)} ?`,fort:true}],
@@ -440,7 +440,7 @@ const STEPS=[
     ['× n’est pas commutative dans ℤ',false,'Elle l’est. Et ce n’est pas ce qu’un corps demande.','Que demande un corps, en plus d’un anneau unitaire ?']]),
     reveal:[{p:{rv:1},d:1100}]}},
 {cle:'fin',beat:9,scene:'end',set:{n:0},seq:[1,2,3,4,5].map(n=>({p:{n},d:500,w:150})),
-  text:['Devant une question sur un corps, cherche les deux groupes et la distributivité. Ou un seul élément non nul sans inverse, pour dire non.','Un mot sur les espaces vectoriels : dans les neuf sujets officiels que nous avons lus, une seule question porte sur eux. Mais ils sont au programme.'],html:()=>profileHTML()}
+  text:['Devant une question sur un corps, cherche les deux groupes et la distributivité. Ou un seul élément non nul sans inverse, pour dire non.','Un mot sur les espaces vectoriels : ils tombent rarement. Mais ils sont au programme, bases comprises.'],html:()=>profileHTML()}
 ];
 
 /* ---------- les énoncés cités, mot pour mot ---------- */

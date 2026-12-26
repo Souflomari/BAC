@@ -500,8 +500,8 @@ return monterLecon(root, (ctx) => {
     calcul({ cle: "pc25-c", beat: 7, scene: "courbe", tag: pcs, set: C("pc25", { rv: 1, tit: "PC 2025 R, la figure 3", sub: `*J*_{Δ} = 6,67.10^{−3} kg.m²` }), sujet: "calculer une constante de torsion",
       text: [`Question 2-3 (${pts(P25.bareme[3])} pt) : « Calculer C (on prend π² = 10 ). »`, `Le sujet donne J_{Δ} = 6,67.10⁻³ kg.m². Tu as T_{0} = ${fr(P25.T, 1)} s.`] }),
     { cle: "sm12-a", beat: 7, scene: "mobile", tag: sms, set: R("torsion", { X: 0.6, f2: 1, tit: "SM 2012 R, la tige et le fil", sub: "le fil est tenu en haut et en bas" }), sujet: "ajouter les couples de deux fils",
-      html: () => passer("bac-redige"),
-      text: ["Une tige est fixée à un fil vertical, tendu en haut et en bas. La partie du haut a pour constante C_{1}, celle du bas C_{2}.", "On tourne la tige d’un angle *θ* : les deux parties se tordent.", "En PC, ces deux étapes vont plus loin que ton programme : tu peux les passer."],
+      html: () => passer("sm12-b"),
+      text: ["Une tige est fixée à un fil vertical, tendu en haut et en bas. La partie du haut a pour constante C_{1}, celle du bas C_{2}.", "On tourne la tige d’un angle *θ* : les deux parties se tordent.", "En PC, un pendule à deux fils va plus loin que ton programme : tu peux passer cette étape."],
       pari: {
         label: "Le moment total des deux parties est…",
         reveal: [{ p: { cp: 1 }, d: 900 }],

@@ -198,7 +198,7 @@ const STEPS=[
 {cle:'pourquoi',beat:5,scene:'copie',d:1,set:CO('pourquoi'),sujet:'la propriété caractéristique',
   text:[`${H} est une partie non vide d’un groupe, et tu sais une seule chose : ${NW(`${X} * ${Y}′`)} est dans ${H}, pour tous ${X} et ${Y} de ${H}.`,{t:`Quel choix montre que le neutre est dans ${H} ?`,fort:true}],
   pari:{...VF([
-    [NW(`${Y} = ${X}`),true,`Oui : ${NW(`${X} * ${X}′ = ${EN}`)}, donc ${EN} est dans ${H}.`],
+    [NW(`${Y} = ${X}`),true,`Oui : ${H} n’est pas vide, on y prend ${X}. ${NW(`${X} * ${X}′ = ${EN}`)}, donc ${EN} est dans ${H}.`],
     [NW(`${Y} = ${X}′`),false,`Il faudrait déjà savoir que ${X}′ est dans ${H}. Et ${NW(`${X} * (${X}′)′ = ${X} * ${X}`)}, pas ${EN}.`,`On veut que ${NW(`${X} * ${Y}′`)} donne ${EN}. Qui faut-il placer à la place de ${Y} ?`],
     [NW(`${X} = ${EN}`),false,`C’est ce qu’on cherche à prouver : on ne sait pas encore que ${EN} est dans ${H}.`,`Tu ne peux choisir que des éléments dont tu sais qu’ils sont dans ${H}.`]]),
     reveal:FINI('pourquoi'),
@@ -513,7 +513,7 @@ const CTL={
   // répéter un geste : changer de geste repart de la position de départ ; un geste fait deux fois compte
   gestes:{html:()=>`<div class="ctl sg-gestes">${[['P',P1],['C',P2],['T',P3]].map(([k,t])=>`<button type="button" class="ctl-btn alt" data-g="${k}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div><p class="ctl-note" id="gfb" aria-live="polite"></p>`,
     init(){const sc=scenes.matelas,L=[...root.querySelectorAll('[data-g]')],fb=$('#gfb');let joue=false;
-      const dire=()=>{const s=ST.serie,n=s.length;fb.innerHTML=ty(ST.gestes.length>=2?'Deux fois le même geste : retour au départ.':!n?'Le matelas est au départ. Choisis un geste.':n%2?'Refais le même geste. Où arrives-tu ?':'Tu es revenu au départ. Essaie un autre geste.');};
+      const dire=()=>{const s=ST.serie,n=s.length;fb.innerHTML=ty(!n?'Le matelas est au départ. Choisis un geste.':n%2?'Refais le même geste. Où arrives-tu ?':ST.gestes.length>=2?'Deux fois le même geste : retour au départ.':'Tu es revenu au départ. Essaie un autre geste.');};
       const maj=()=>{L.forEach(b=>{b.disabled=joue||(ST.gestes.length<2&&ST.gestes.includes(b.dataset.g));});};
       sc.p.suite=ST.serie;sc.p.u=ST.serie.length;sc.render();dire();maj();
       L.forEach(b=>b.addEventListener('click',()=>{if(joue)return;const g=b.dataset.g;

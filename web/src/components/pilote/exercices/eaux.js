@@ -64,6 +64,8 @@ const ex2 = {
     const M = [["DBO₅", "mg/L", 10, [1, 4], [180, 900], [12, 40]], ["DCO", "mg/L", 40, [8, 25], [400, 1500], [48, 120]], ["matière en suspension", "mg/L", 50, [6, 30], [600, 3500], [60, 210]], ["ammonium", "mg/L", 5, [0.1, 0.5], [7, 20], [6, 9]]];
     const egal = h.int(0, 3), sous = h.melange([0, 1, 2, 3].filter((i) => i !== egal)).slice(0, h.int(0, 2)), ent = ([a, b]) => (b <= 1 ? h.int(a * 10, b * 10) / 10 : h.int(a, b));
     const V = M.map(([, , n, a, b, c], i) => [ent(a), ent(b), i === egal ? n : sous.includes(i) ? Math.max(1, Math.round(n * 0.6)) : ent(c)]);
+    /* la DCO dépasse toujours la DBO₅ : elle oxyde aussi ce que les microbes laissent */
+    V[1][1] = Math.round((V[0][1] * h.int(16, 30)) / 10); if (sous.includes(1)) V[1][2] = 36; if (V[1][2] <= 40) V[0][2] = Math.min(V[0][2], 22); else V[1][2] = Math.max(V[1][2], Math.round(V[0][2] * 1.6));
     const dep = V.map((v, i) => depasse(v[2], M[i][2])), nb = dep.filter(Boolean).length, i = h.int(0, 3), j = (i + h.int(1, 3)) % 4, nom = (k) => (k === 3 ? "L’ammonium" : `La ${M[k][0]}`), S = (k, s) => u(V[k][s], M[k][1]);
     return {
       enonce: `On mesure la pollution d’un oued. La station 1, avant la ville, sert de référence. Les normes sont choisies pour l’exercice.${tab(["en mg/L", `St.${NBS}1`, `St.${NBS}2`, `St.${NBS}3`, "Norme"], M.map((m, k) => [Maj(m[0]), ...V[k].map((v) => fr(v)), `≤ ${m[2]}`]))}`,
@@ -120,7 +122,7 @@ const ex4 = {
     const W = h.melange([{ k: "ok", no3: h.int(12, 30), cf: 0, sf: 0 }, { k: "egal", no3: 50, cf: 0, sf: 0 }, { k: "no3", no3: h.int(62, 84), cf: 0, sf: 0 }, { k: "bact", no3: h.int(8, 26), cf: h.int(3, 40), sf: h.int(2, 30) }]).map((w, i) => ({ ...w, n: `P${i + 1}` }));
     const nom = (...K) => etListe(W.filter((w) => K.includes(w.k)).map((w) => w.n)), moy = W.reduce((s, w) => s + w.no3, 0) / 4;
     const E = [["DBO₅ (mg/L)", 10, h.int(4, 9) * 10], ["DCO (mg/L)", 40, h.int(9, 18) * 10], ["Coliformes (/100 mL)", 1000, h.int(12, 60) * 1000]], q = h.int(0, 2);
-    E[q][2] = E[q][1]; const court = ["la DBO₅", "la DCO", "les coliformes"], hors = [0, 1, 2].filter((i) => i !== q);
+    E[q][2] = E[q][1]; if (q === 1) E[0][2] = h.int(3, 5) * 5; else if (q === 2) E[1][2] = Math.max(E[1][2], Math.round(E[0][2] * 0.17) * 10); /* DCO > DBO₅, toujours */ const court = ["la DBO₅", "la DCO", "les coliformes"], hors = [0, 1, 2].filter((i) => i !== q);
     return {
       enonce: `<b>Quatre puits.</b> L’eau du puits ${nom("bact")} est la plus limpide. Une eau potable a 50 mg/L de nitrates au plus, et aucune bactérie fécale.${tab(["", ...W.map((w) => w.n)], [["Nitrates (mg/L)", ...W.map((w) => fr(w.no3))], ["Coliformes (/100 mL)", ...W.map((w) => fr(w.cf))], ["Streptocoques (/100 mL)", ...W.map((w) => fr(w.sf))]])}<b>Une eau traitée</b>, à la sortie d’une station d’épuration :${tab(["", "Mesure", "Norme d’irrigation"], E.map(([n, no, v]) => [n, fr(v), `≤ ${fr(no)}`]))}`,
       questions: [

@@ -227,7 +227,7 @@ const GABARITS = [
         questions: [
           nombre("Déterminer l’énergie mécanique $E_m$, en millijoules.", t.E, LU, "mJ", cin ? "Où l’énergie est-elle tout entière cinétique ?" : "Où l’énergie est-elle tout entière dans le ressort ?", [[imp * t.dv, "Ce nombre donne l’échelle. Compte les carreaux jusqu’au plus haut de la courbe.", "nombre imprimé pris pour la valeur lue"], [t.n * imp * t.dv, `Un carreau ne vaut pas ce nombre : il est écrit à ${imp} carreaux de l’axe.`, "nombre imprimé pris pour la valeur lue"]], "lire E_m"),
           nombre("Lire l’amplitude $X_m$, en centimètres.", t.X, LU, "cm", "L’amplitude se compte depuis O.", [[2 * t.X, "C’est toute la largeur de la courbe. L’amplitude part de O.", "largeur totale prise pour Xₘ"]], "lire Xₘ"),
-          nombre("Calculer la raideur $K$ du ressort.", t.K, { rel: 0.2 }, "N·m⁻¹", "$E_m=\\dfrac12 K X_m^2$ : isole $K$, avec des joules et des mètres.", [
+          nombre("Calculer la raideur $K$ du ressort.", t.K, { rel: 0.12 }, "N·m⁻¹", "$E_m=\\dfrac12 K X_m^2$ : isole $K$, avec des joules et des mètres.", [
             [t.K / 2, "Tu as oublié le facteur $2$ : $K=\\dfrac{2E_m}{X_m^2}$.", "½ oublié"],
             [t.K / 4, "Tu as pris toute la largeur de la courbe pour $X_m$.", "largeur totale prise pour Xₘ"],
             [t.K / 10, "Vérifie tes unités : des joules et des mètres.", "unités non converties"],

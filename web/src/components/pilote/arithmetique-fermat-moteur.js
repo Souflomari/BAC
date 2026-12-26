@@ -122,7 +122,7 @@ const STEPS = [
   text: ["Un multiple commun doit contenir toutes les briques de 504, et toutes celles de 540.", { t: "Comment construis-tu le plus petit ?", fort: true }],
   pari: { reveal: [{ p: { n: 3 }, d: 900 }], apres: { html: "PGCD : les facteurs communs, avec le plus petit exposant. [[ppcm|PPCM]] : tous les facteurs, avec le plus grand. <b>La règle est la même pour trois nombres.</b>" }, ...VF([
     ["Chaque facteur, avec son plus grand exposant", true, "Oui : pour chaque facteur, le plus grand des deux exposants."],
-    ["Chaque facteur, avec son plus petit exposant", false, "Il manque un 2 pour être un multiple de 504, et un 3 pour 540.", "Combien de 2 faut-il pour contenir 504 ?"],
+    ["Chaque facteur, avec son plus petit exposant", false, "Il manque au moins un 2 pour être un multiple de 504, et un 3 pour 540.", "Combien de 2 faut-il pour contenir 504 ?"],
     ["Chaque facteur, avec la somme des exposants", false, "C’est le produit 504 × 540. Un multiple commun, mais pas le plus petit.", "Trois 2 suffisent-ils pour 504 et pour 540 ?"]]) } },
 
 /* ===== 3. un premier ne se partage pas ===== */

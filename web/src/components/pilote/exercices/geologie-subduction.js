@@ -53,7 +53,7 @@ const ex1 = {
     for (let d = 0; d <= 160; d += 10) s += lg([[d % 50 ? 36 : 32, Y(d)], [40, Y(d)]], { w: 1.4 }); [0, 50, 100, 150].forEach((d) => { s += txt(29, Y(d) + 4.5, String(d), { a: "end" }); });
     s += lg([[x(0) - 26, 34], [x(160) - 26, Y(160)], [x(160) + 34, Y(160)], [x(0) + 34, 34]], { f: 0.1, w: 1.2, z: 1 }) + lg([[40, 34], [334, 34]], { w: 2 });
     B.forEach((b, i) => { s += lg([[40, Y(b)], [x(b) - 24, Y(b)], [x(b + 60) - 3, Y(b + 58)], [x(b + 60), Y(b + 60)], [x(b + 60) + 4, Y(b + 58)], [x(b) + 38, Y(b)], [334, Y(b)]], { t: "7 4" }) + txt(334, Y(b) - 5, String(T[i]), { a: "end", w: 700 }); });
-    const px = dans ? x(km) : 62; s += pt(px, Y(km)) + (dans ? lg([[px + 6, Y(km)], [px + 50, Y(km)]], { w: 1 }) + txt(px + 53, Y(km) + 5, "P", { w: 700, s: 15, a: "start" }) : txt(px, Y(km) - 8, "P", { w: 700, s: 15 }));
+    /* hors de la plaque : du côté du manteau, là où l'isotherme est plate ; à gauche, ce serait la plaque avant sa descente */ const px = dans ? x(km) : 284; s += pt(px, Y(km)) + (dans ? lg([[px + 6, Y(km)], [px + 50, Y(km)]], { w: 1 }) + txt(px + 53, Y(km) + 5, "P", { w: 700, s: 15, a: "start" }) : txt(px, Y(km) - 8, "P", { w: 700, s: 15 }));
     const autres = T.filter((_, i) => i !== k), voisine = B.reduce((u, b, i) => (Math.abs(b - km) < Math.abs(B[u] - km) ? i : u), 0);
     return {
       enonce: "Une zone de subduction, en coupe. L’exemple est inventé. La bande grise est la plaque qui plonge ; les lignes en tirets sont des isothermes. À gauche, un trait tous les 10 km.", figure: svg(238, "Une coupe avec une plaque inclinée et trois isothermes qui plongent dans la plaque ; un point P posé sur l’une d’elles", s),
@@ -158,7 +158,7 @@ const ex5 = {
 const ex6 = {
   id: "conditions", titre: "Trois courbes", niveau: 2, capacites: cap("6.5.1", "6.1.2"), erreurs: [X.eau, X.bord, X.cote],
   gen(h) {
-    const d1 = h.int(6, 9) * 10, d2 = d1 + h.int(6, 8) * 10, c = 0.075, G = (k) => 20 + 13.2 * k - 0.0335 * k * k, Sx = (k) => 1280 + 2.4 * k, E = (k) => G(k) + c * (k - d1) * (k - d2) + (1260 - c * d1 * d2) * Math.exp(-k / 10), km = h.pick([d1 - 30, d1 + 20, Math.round((d1 + d2) / 20) * 10, d2 + 20]), dedans = km > d1 && km < d2, R = repere({ T: [0, 500, 1000, 1500, 2000], y: [0, 50, 100, 150, 200], u: "profondeur (km)" });
+    const d1 = h.int(8, 9) * 10, d2 = d1 + h.int(6, 8) * 10, c = 0.075, G = (k) => 20 + 13.2 * k - 0.0335 * k * k, Sx = (k) => 1280 + 2.4 * k, E = (k) => G(k) + c * (k - d1) * (k - d2) + (1260 - c * d1 * d2) * Math.exp(-k / 10), km = h.pick([d1 - 30, d1 + 20, Math.round((d1 + d2) / 20) * 10, d2 + 20]), dedans = km > d1 && km < d2, R = repere({ T: [0, 500, 1000, 1500, 2000], y: [0, 50, 100, 150, 200], u: "profondeur (km)" });
     const s = R.s + courbe(Sx, R, 0, 200, { w: 2.4 }) + courbe(E, R, 0, Math.min(200, d2 + 45), { w: 2.4, t: "8 5" }) + courbe(G, R, 0, 195, { w: 2.8, c: C.a });
     return {
       enonce: `Trois courbes, dans une zone de subduction. L’exemple est inventé.${liste(["<b>En rouge</b> : la température du manteau, au-dessus de la plaque (le géotherme).", "<b>En tirets</b> : le solidus de la péridotite hydratée.", "<b>Trait plein</b> : le solidus de la péridotite sans eau."])}`, figure: svg(R.H, "Un diagramme : la température en haut, la profondeur vers le bas ; le géotherme, le solidus hydraté en tirets et le solidus sans eau", s),

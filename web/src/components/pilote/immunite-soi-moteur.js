@@ -85,7 +85,7 @@ const CARTES = [
   ["une bactérie", 1, "Ses molécules ne viennent pas de tes gènes.", "Ses molécules viennent-elles de tes gènes ?"],
   ["ta cellule infectée par un virus", 2, "Ton CMH, avec des peptides du virus.", "Regarde les deux : le support, puis ce qu’il porte."],
   ["une cellule de peau d’un inconnu", 1, "Son CMH n’est pas le tien.", "Elle est humaine et saine. Mais son CMH est-il le tien ?"],
-  ["ta cellule de foie, en bonne santé", 0, "Ton CMH, avec des peptides de tes protéines.", "Qu’y a-t-il d’étranger sur cette cellule ?"],
+  ["ta cellule de rein, en bonne santé", 0, "Ton CMH, avec des peptides de tes protéines.", "Qu’y a-t-il d’étranger sur cette cellule ?"],
   ["ta cellule cancéreuse", 2, "Ton CMH, avec des peptides de protéines anormales.", "Elle vient de toi. Mais ses protéines sont-elles toutes normales ?"],
 ];
 

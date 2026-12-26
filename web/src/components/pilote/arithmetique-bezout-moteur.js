@@ -120,7 +120,7 @@ const STEPS = [
     ["−37", false, "Un exposant n’est pas un facteur : on multiplie −1 par lui-même, 37 fois.", "Calcule (−1)², puis (−1)³."]]) } },
 { cle: "simplifier", beat: 2, scene: "grille", sujet: "diviser une congruence", set: { vu: [], evo: 0 }, ctl: "cases", html: () => casesHTML(),
   text: ["On cherche *x* parmi les restes 0, 1, 2, 3, 4, 5, avec 2*x* ≡ 4 [6]. Touche une case pour la remplir.", { t: "Combien de restes conviennent ?", fort: true }],
-  pari: { reveal: [{ p: { evo: 1 }, d: 900 }], apres: { html: "<b>On ne divise pas une congruence</b> comme une égalité : on perdrait *x* = 5. Ces six restes, avec leur addition et leur multiplication, forment l’ensemble noté ℤ/6ℤ." }, ...VF([
+  pari: { reveal: [{ p: { evo: 1 }, d: 900 }], apres: { html: "<b>On ne divise pas une congruence</b> comme une égalité : on perdrait *x* = 5. Ces six restes, additionnés et multipliés modulo 6, représentent l’ensemble noté ℤ/6ℤ." }, ...VF([
     ["Deux", true, "Oui : *x* = 2 et *x* = 5, car 2 × 5 = 10 ≡ 4 [6]."],
     ["Un seul", false, "Tu as peut-être divisé par 2. *x* = 5 convient aussi : 10 ≡ 4 [6].", "Remplis toute la ligne, jusqu’à 5."],
     ["Trois", false, "La ligne contient 0, 2, 4, 0, 2, 4.", "Remplis toute la ligne, puis compte les 4."]]) } },

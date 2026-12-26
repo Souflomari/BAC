@@ -59,7 +59,7 @@ const VUES = {
 };
 const vec = (x, y, nom, g, o = {}) => ({ a: o.a || [0, 0], b: [x, y], nom, g, ...o });
 const VECS = {
-  comb: [vec(1, 2, "*u*", 0, { p: "l" }), vec(3, 5, "*v*", 0, { p: "r" }), vec(2, 4, "2*u*", 1, { p: "l", fin: 1 }), vec(5, 9, "2*u* + *v*", 2, { a: [2, 4], p: "l", fin: 1 })],
+  comb: [vec(1, 2, "*u*", 0, { p: "l" }), vec(3, 5, "*v*", 0, { p: "r" }), vec(2, 4, "2*u*", 1, { p: "l", fin: 1 }), vec(5, 9, "*v*", 2, { a: [2, 4], p: "r", mi: 1, fin: 1 })],
   align: [vec(1, 2, "*u*", 0, { p: "l" }), vec(0, 0, "*v*", 0, { mob: 1, p: "r" })],
   trois: [vec(1, 0, "*e*_{1}", 0, { p: "d" }), vec(0, 1, "*e*_{2}", 0, { p: "l" }), vec(2, 3, "*w*", 0, { p: "r" }), vec(2, 0, "2*e*_{1}", 1, { p: "d", fin: 1 }), vec(2, 3, "3*e*_{2}", 2, { a: [2, 0], p: "r", mi: 1, fin: 1 })],
   base: [vec(1, 2, "*u*", 0, { p: "l" }), vec(3, 5, "*v*", 0, { p: "r" }), vec(-1, -2, "−*u*", 2, { p: "l", fin: 1 }), vec(5, 8, "2*v*", 3, { a: [-1, -2], p: "r", mi: 1, fin: 1 })],
@@ -69,6 +69,7 @@ const VECS = {
 const PTS = {
   demi: [{ x: 1, y: 1, nom: "(1, 1)", g: 1, p: "ur" }, { x: 0.5, y: 0.5, nom: "(1/2, 1/2)", g: 1, p: "r" }],
   cibles: [{ x: 3, y: 6, nom: "(3, 6)", g: 1, p: "l" }, { x: 3, y: 5, nom: "(3, 5)", g: 1, p: "r" }, { x: 2, y: 1, nom: "(2, 1)", g: 1, p: "r" }],
+  comb: [{ x: 5, y: 9, nom: "2*u* + *v*", g: 2, p: "r" }],
   ik23: [{ x: 2, y: 3, nom: "2I + 3*K*", g: 2, p: "r" }],
   w: [{ x: 5, y: 8, nom: "*w*", g: 0, p: "r" }],
   zeros: [{ x: 1, y: 1, nom: "I + *K*", g: 1, p: "dr" }, { x: 1, y: -1, nom: "I − *K*", g: 1, p: "db" }],

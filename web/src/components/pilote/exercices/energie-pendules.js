@@ -21,7 +21,8 @@ const RS = u("rad\\cdot s^{-1}"), RS2 = u("rad\\cdot s^{-2}"), MS = u("m\\cdot s
 const uRS = "rad·s⁻¹", uRS2 = "rad·s⁻²", uMS2 = "m·s⁻²", uKM2 = "kg·m²", uNM = "N·m";
 const TP = "\\dot\\theta", TPP = "\\ddot\\theta", JD = "J_\\Delta", MD = "\\sum M_\\Delta";
 /** c chiffres significatifs, en écriture ordinaire */
-const nb = (x, c = 3) => frTex(x, Math.max(0, c - 1 - Math.floor(Math.log10(Math.abs(Number(x.toPrecision(c))) || 1) + 1e-9)));
+/* le facteur remet au bon arrondi les produits qui finissent par un 5 (1,575 stocké 1,57499…) */
+const nb = (x, c = 3) => frTex(x * (1 + 1e-12), Math.max(0, c - 1 - Math.floor(Math.log10(Math.abs(Number(x.toPrecision(c))) || 1) + 1e-9)));
 const net = (x) => String(+x.toFixed(4)).replace(".", ",").replace("-", "−");      // 0,25 ; 2 : un nombre rond, pour une figure
 const netT = (x) => net(x).replace(",", "{,}").replace("−", "-");
 const exT = (x) => String(+x.toFixed(6)).replace(".", "{,}");                       // toutes les décimales : 26,25 mJ et 0,02625 J vont ensemble
@@ -257,7 +258,7 @@ const GABARITS = [
     gen(h) {
       const tour = h.pick([true, false]), n = 4, dv = h.pick([0.5, 1, 2, 5]), s = n * dv, k = tour ? h.pick([5, 6]) : h.pick([1, 3]), E = k * dv, th = Math.acos(1 - (2 * k) / n) * (180 / PI), fn = (a) => (s / 2) * (1 - Math.cos((a * PI) / 180));
       return {
-        enonce: `<p><b>Pour aller plus loin en PC, au programme des sujets SM.</b> Une barre peut tourner sans frottement autour d’un axe horizontal qui passe par son bout. On la lance d’en bas. La courbe donne son énergie potentielle de pesanteur, le trait horizontal son énergie mécanique $${EM}$. L’angle $\\theta$ est en degrés. En $\\theta=180^\\circ$, la barre est debout, au-dessus de l’axe.</p>`,
+        enonce: `<p><b>Pour aller plus loin en PC : une situation tombée en SM (2010, rattrapage).</b> Une barre peut tourner sans frottement autour d’un axe horizontal qui passe par son bout. On la lance d’en bas. La courbe donne son énergie potentielle de pesanteur, le trait horizontal son énergie mécanique $${EM}$. L’angle $\\theta$ est en degrés. En $\\theta=180^\\circ$, la barre est debout, au-dessus de l’axe.</p>`,
         figure: figure({ i0: -7, i1: 7, du: 30, j1: 7, dv, nu: [-6, -3, 0, 3, 6], nv: [2], nomU: `${it("θ")} (°)`, nomV: `${nE("pp")}, ${nE("m")} (J)`, courbes: [{ fn, a: -210, b: 210 }, { fn: () => E, a: -210, b: 210, tirets: true }], alt: `Une courbe en vallée : l’énergie potentielle, nulle en 0°, et ses sommets à 4 carreaux de haut, en 180° et −180°. Un trait horizontal à ${k} ${k > 1 ? "carreaux" : "carreau"} de haut. Un carreau vaut 30° en largeur et ${net(dv)} J en hauteur` }),
         questions: [
           qcm(h, "La barre…", tour ? "tourne toujours dans le même sens" : "oscille autour de $\\theta=0$", tour ? [["oscille autour de $\\theta=0$", "Pour osciller, elle doit s’arrêter quelque part. Le trait ne touche pas la courbe.", "la ligne et la courbe mal comparées"], ["monte et reste debout, en haut", `En haut, il lui reste de l’énergie cinétique : compare $${EM}$ au sommet.`, "la ligne et la courbe mal comparées"]] : [["tourne toujours dans le même sens", "Pour passer en haut, il lui faudrait plus d’énergie que le sommet de la courbe.", "la ligne et la courbe mal comparées"], ["monte et reste penchée, arrêtée", "Elle s’arrête un instant, puis son poids la ramène.", "la ligne et la courbe mal comparées"]], "osciller ou tourner"),

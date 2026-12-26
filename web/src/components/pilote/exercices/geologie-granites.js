@@ -93,7 +93,7 @@ const ex2 = {
     pts.forEach(([t, p], j) => { s += pt(R.X(t), R.Y(p)) + txt(R.X(t), R.Y(p) + 18, `R${j + 1}`, { w: 700 }); });
     const incomplet = moins.length > 1 ? ph(moins.slice(0, 1), plus) : ph(moins, plus.slice(0, 1)), oublie = moins.length > 1 ? moins[1] : plus[1];
     return {
-      enonce: `Trois roches d’un massif inventé, issues de la même argile.${tab(["minéral", "R1", "R2", "R3"], tous.map((m) => [m, ...M.map((x) => (x.includes(m) ? "+" : "−"))]))}<p>Sur la figure : And, Dist et Sill sont les domaines de l’andalousite, du disthène et de la sillimanite. Courbe 1 : à droite, plus de chlorite ; la biotite et la muscovite sont stables. Courbe 2 : à droite, plus de muscovite ; le feldspath potassique est stable.</p>`,
+      enonce: `Trois roches d’un massif inventé, issues de la même argile.${tab(["minéral", "R1", "R2", "R3"], tous.map((m) => [m, ...M.map((x) => (x.includes(m) ? "+" : "−"))]))}<p>Sur la figure : And, Dist et Sill sont les domaines de l’andalousite, du disthène et de la sillimanite. Courbe 1 : à droite, plus de chlorite ; la biotite et la muscovite sont stables. Courbe 2 : à droite, plus de muscovite ; le feldspath potassique est stable. La courbe de début de fusion n’est pas tracée : on ne regarde ici que les minéraux.</p>`,
       figure: svg(R.H, "Un diagramme : la température en haut, la pression vers le bas, les domaines de trois minéraux, deux courbes en tirets, et trois points R1, R2, R3", s),
       questions: [
         qcm(h, `De ${n[0]} à ${n[1]}, que se passe-t-il ?`, [[ph(moins, plus), true, "Oui : tu as lu chaque ligne, dans le bon sens."], [ph(plus, moins), false, `C’est le passage de ${n[1]} à ${n[0]}.`, X.echange], [incomplet, false, `Il manque un minéral : relis la ligne ${/^[aeiou]/.test(oublie) ? "de l’" : oublie === "feldspath potassique" || oublie === "disthène" ? "du " : "de la "}${oublie}.`, X.oubli]], "Compare les deux colonnes, ligne par ligne."),
@@ -135,7 +135,7 @@ const ex3 = {
 /* ===== 4 : le type de métamorphisme ===== */
 const LIEUX = { dynamique: "Dans une plaque qui plonge", thermodynamique: "Dans une croûte épaissie", thermique: "Autour d’un granite intrusif" };
 const NT = ["dynamique", "thermodynamique", "thermique"];
-const dansZone = (k) => ([t, p]) => typeDe(t, p) === k && loin(typeDe, t, p, 25, 0.04) && (k !== "dynamique" || t > interp([[0.37, 160], [0.735, 225], [1.2, 240]], p)) && [[215, 1.1], [755, 1.1], [755, 0.08]].every(([a, b]) => Math.abs(t - a) > 110 || Math.abs(p - b) > 0.1);
+const dansZone = (k) => ([t, p]) => typeDe(t, p) === k && (k !== "thermodynamique" || t < fusionA(p) - 10) && loin(typeDe, t, p, 25, 0.04) && (k !== "dynamique" || t > interp([[0.37, 160], [0.735, 225], [1.2, 240]], p)) && [[215, 1.1], [755, 1.1], [755, 0.08]].every(([a, b]) => Math.abs(t - a) > 110 || Math.abs(p - b) > 0.1);
 const ex4 = {
   id: "type-metamorphisme", titre: "Trois roches, un métamorphisme", niveau: 2, capacites: cap("6.3.3", "6.3.4"), erreurs: [X.type, X.lieu, X.extreme, X.sens],
   gen(h) {

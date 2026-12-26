@@ -218,7 +218,7 @@ calc("bac-f", { beat: 4, scene: "courbe", sujet: "une fonction de répartition �
   text: ["Le sujet s’arrête là. On ajoute une question : écrire F.", "Écris-la sur ta feuille, ligne par ligne.", { t: "Quelle hauteur as-tu sur [2 ; 3[ ?", fort: true }] }),
 { cle: "freq-valeurs", beat: 4, scene: "table", tag: SM(2018), sujet: "les valeurs d’une fréquence", set: { ...T0, f: ["10 lancers d’une pièce équilibrée", "X : la fréquence de « pile »"], n: 2, ti: "L’expérience" }, html: () => enonce(...E18),
   text: [`Question 1 a) : « Déterminer les valeurs prise par ${X} ».`, { t: "Que réponds-tu ?", fort: true }],
-  pari: { apres: { html: "Le nombre de « pile » suit la loi binomiale de paramètres 10 et 1/2. X n’est pas ce nombre : X est ce nombre divisé par 10." }, ...VF([
+  pari: { apres: { html: "Les dix lancers sont identiques et indépendants : le nombre de « pile » suit la loi binomiale de paramètres 10 et 1/2. X n’est pas ce nombre : X est ce nombre divisé par 10." }, ...VF([
     ["0 ; 1/10 ; 2/10 ; … ; 9/10 ; 1", true, "Oui : de 0 à 10 « pile », divisés par 10."],
     ["0 ; 1 ; 2 ; … ; 9 ; 10", false, "C’est le nombre de « pile ». X est ce nombre divisé par 10.", "Avec 3 « pile », que vaut X ?"],
     ["1/10 ; 2/10 ; … ; 9/10 ; 1", false, "Il peut n’y avoir aucun « pile ».", "Quelle est la plus petite valeur de X ?"]]) } },

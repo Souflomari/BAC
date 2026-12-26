@@ -201,7 +201,7 @@ const STEPS = [
 
 /* ===== 4. sous les volcans ===== */
 { cle: "eau-monte", beat: 4, scene: "coupe", set: COUPE({ m: 2 }, "Le bord rouge : là où les minéraux changent"), sujet: "le chemin de l’eau",
-  text: ["La plaque perd de l’eau tout au long de sa descente. Suis celle qui sort vers 100 km.", "Elle sort au contact du manteau, et elle n’y reste pas.", { t: "Où va-t-elle ?", fort: true }],
+  text: ["La plaque perd de l’eau tout au long de sa descente : certains minéraux la gardent plus longtemps. Suis celle qui sort vers 100 km.", "Elle sort au contact du manteau, et elle n’y reste pas.", { t: "Où va-t-elle ?", fort: true }],
   pari: { reveal: [{ p: { m: 3 }, d: 1500 }], ...BET([
     ["Vers le haut, dans le manteau du dessus", "Oui : elle est légère, elle monte. La péridotite qu’elle rencontre est chaude.", 1],
     ["Vers le bas, au fond de la plaque", "Elle est plus légère que la roche : elle ne s’enfonce pas."],
@@ -271,7 +271,7 @@ const STEPS = [
   text: ["Il y avait un océan ici. Sa plaque a plongé jusqu’au bout. Les deux continents se sont soudés.", "Peu à peu, ces volcans se sont éteints.", { t: "Pourquoi ?", fort: true }],
   pari: { label: "Réponds", ...VF([
     ["La plaque plongée a fini de fondre", false, "Elle n’a pas fondu : elle a donné son eau.", "Que donnait la plaque au manteau du dessus ?"],
-    ["Le manteau ne reçoit plus d’eau", true, "Oui : sans eau, il ne fait plus assez chaud pour fondre. La péridotite reste solide."],
+    ["Le manteau ne reçoit plus d’eau", true, "Oui : sans eau, il faudrait bien plus chaud pour fondre. La péridotite reste solide."],
     ["Le manteau est devenu trop profond", false, "La croûte s’est épaissie, mais le manteau est encore chaud. Il lui manque autre chose.", "Relis les conditions de la fusion : laquelle venait de la plaque ?"]]) } },
 { cle: "fin", beat: 6, scene: "end", set: { n: 0 }, seq: [{ p: { n: 4 }, d: 2600, w: 300 }],
   text: ["Sous les volcans, une plaque froide a donné son eau.", { t: "Tu sais lire une coupe à isothermes, un domaine, un solidus, et tester une hypothèse.", fort: true }], html: () => finHTML() },

@@ -19,7 +19,7 @@ export const AUTREMENT = {
   "lampadaire": "Deux questions se cachent ici. Combien de grains de lumière sortent ? Et quelle énergie porte chaque grain ? Laquelle des deux change la couleur ?",
   "pc15": "Fais les nombres et les puissances de 10 à part. *h*·*c* vaut environ 20·10^{−26}. Mets 530 nm en mètres, puis divise. Quel exposant trouves-tu ?",
   "sm13-a": "Regarde ce que le diagramme sait te dire : il ne connaît que des énergies. De quoi as-tu besoin pour pouvoir t’en servir ? L’atome part du bas, et le photon lui donne quelque chose.",
-  "sm13-d": "Tu es au pied d’un escalier, et tu sautes. Si ta hauteur ne correspond à aucune marche, où retombes-tu ? Calcule la hauteur atteinte, puis cherche la marche.",
+  "sm13-d": "Un photon est pris en entier, ou pas du tout. Ajoute son énergie à celle de l’atome, puis cherche un niveau qui a exactement cette valeur. S’il n’y en a aucun, que fait l’atome ?",
   "sm13-e": "Fais une petite liste : l’écart entre 2 et 3, entre 2 et 4, entre 1 et 4. Entoure celui qui vaut l’énergie du photon. Demande-toi ensuite de quel côté part l’atome qui donne de la lumière.",
   "retour": "Reprends l’histoire à l’envers. Une couleur vient d’un photon. Un photon vient d’une perte d’énergie. Et cette perte, qu’est-ce qui la limite ?",
 };

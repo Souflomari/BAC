@@ -143,7 +143,7 @@ const GABARITS = [
         const m = t.m / 1000, K = (4 * PI * PI * m) / t.T ** 2;
         return {
           enonce: `${intro}<p>La masse est $m=${t.m}${u("g")}$. On chronomètre $${t.n}$ oscillations : elles durent $${nb(t.dt, 3)}${u("s")}$.</p>`,
-          questions: [debut, nombre("En déduire la raideur $K$.", K, { rel: 0.03 }, "N·m⁻¹", "Élève $T_0=2\\pi\\sqrt{\\dfrac{m}{K}}$ au carré avant d’isoler $K$.", [
+          questions: [debut, nombre("En déduire la raideur $K$.", K, { rel: 0.045 }, "N·m⁻¹", "Élève $T_0=2\\pi\\sqrt{\\dfrac{m}{K}}$ au carré avant d’isoler $K$.", [
             [(2 * PI * m) / t.T, "Tu as oublié les carrés : $T_0$ et $2\\pi$ sont au carré quand on sort $K$ de la racine.", "carrés oubliés"],
             [1000 * K, "Tu as laissé la masse en grammes.", "grammes non convertis"],
             [m / t.T ** 2, "Tu as oublié le facteur $4\\pi^2$.", "2π oublié"],
@@ -154,7 +154,7 @@ const GABARITS = [
       const M = (t.K * t.T ** 2) / (4 * PI * PI);
       return {
         enonce: `${intro}<p>La raideur est $K=${t.K}${NM}$. On chronomètre $${t.n}$ oscillations : elles durent $${nb(t.dt, 3)}${u("s")}$.</p>`,
-        questions: [debut, nombre("En déduire la masse $m$, en grammes.", 1000 * M, { rel: 0.03 }, "g", "Élève $T_0=2\\pi\\sqrt{\\dfrac{m}{K}}$ au carré avant d’isoler $m$.", [
+        questions: [debut, nombre("En déduire la masse $m$, en grammes.", 1000 * M, { rel: 0.045 }, "g", "Élève $T_0=2\\pi\\sqrt{\\dfrac{m}{K}}$ au carré avant d’isoler $m$.", [
           [M, "C’est la masse en kilogrammes. On la demande en grammes.", "grammes non convertis"],
           [(1000 * t.K * t.T) / (2 * PI), "Tu as oublié les carrés : $T_0$ et $2\\pi$ sont au carré quand on sort $m$ de la racine.", "carrés oubliés"],
           [1000 * t.K * t.T ** 2, "Tu as oublié de diviser par $4\\pi^2$.", "2π oublié"]], "m = K·T₀²/(4π²)")],

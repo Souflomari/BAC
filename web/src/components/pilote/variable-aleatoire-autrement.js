@@ -12,7 +12,7 @@ export const AUTREMENT = {
   "juste": "Joue six parties typiques : une fois chaque face. Écris combien de points tu perds en tout avec les faces 1 à 5. Le 6 doit rendre exactement ce total.",
   "carres": "Avance de 10 pas, puis recule de 10 pas. Es-tu loin du départ ? Non, et pourtant tu as marché. Que faire pour que « −10 » et « +10 » ne s’effacent plus ?",
   "moyenne-carres": "Sur la fiche de chaque match, remplace le nombre de buts par son carré : 0, 1, 4 ou 9. Le nombre de fiches a-t-il changé ? Fais maintenant la moyenne de ces nouveaux nombres.",
-  "variance": "Prends deux notes : 0 et 4. Leur moyenne est 2, et la moyenne de leurs carrés est 8. Chaque note est à 2 de la moyenne : la variance vaut 4. Quel calcul avec 8 et 2 donne 4 ?",
+  "variance": "Prends deux notes : 0 et 6. Leur moyenne est 3, et la moyenne de leurs carrés est 18. Chaque note est à 3 de la moyenne : la variance vaut 9. Quel calcul avec 18 et 3 donne 9 ?",
   "rappel": "Imagine six lancers, un pour chaque face. Combien de points gagnes-tu en tout ? Partage ce total entre les six lancers.",
   "chemin": "Imagine 27 personnes qui lancent le dé. Un tiers réussit le premier lancer : combien ? Parmi elles, deux tiers échouent au deuxième. Et encore deux tiers au troisième. Combien reste-t-il de personnes ?",
   "chemins": "Écris trois lettres côte à côte : un seul S, et deux E pour les échecs. Déplace le S dans les trois places. Combien de mots différents obtiens-tu ? Chacun vaut 4/27.",

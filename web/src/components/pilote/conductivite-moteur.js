@@ -328,7 +328,7 @@ return monterLecon(root, (ctx) => {
       sinon: "Ce n’est pas la bonne valeur. Multiplie *k* par *σ*." },
     "retrouver-c": { nom: "<i>C</i>", unite: "mol·m⁻³", ex: "12", val: T.INV.C, rel: 0.025, p: { x3: 1, x4: 1 },
       bon: "D’abord *σ* = *G*/*k* = 6,3 × 10^{−4}/0,010 = 0,063 S·m⁻¹. Puis *C* = *σ*/(*λ*(Na⁺) + *λ*(Cl⁻)) = 0,063/(12,64 × 10^{−3}) ≈ <b>5,0 mol·m⁻³</b>.",
-      pieges: [[T.INV.G / (L.na + L.cl), "Tu as pris *G* pour *σ*. Divise d’abord *G* par *k*."], [T.INV.s / L.na, "Tu as compté Na⁺ seul. Cl⁻ conduit aussi."], [T.INV.s / L.cl, "Tu as compté Cl⁻ seul. Na⁺ conduit aussi."], [T.INV.s, "C’est *σ*. Il reste à trouver *C*."], [5e-3, "C’est la bonne concentration, mais en mol·L⁻¹. Donne-la en mol·m⁻³.", 1]],
+      pieges: [[T.INV.G / (L.na + L.cl), "Tu as pris *G* pour *σ*. Divise d’abord *G* par *k*."], [T.INV.s / L.na, "Tu as compté Na⁺ seul. Cl⁻ conduit aussi."], [T.INV.s / L.cl, "Tu as compté Cl⁻ seul. Na⁺ conduit aussi."], [T.INV.s, "C’est *σ*. Il reste à trouver *C*."], [5e-3, "Il faut 1 000 fois plus, en mol·m⁻³. As-tu donné des mol·L⁻¹, ou oublié le 10^{−3} des *λ* ?", 1]],
       sinon: "Ce n’est pas la bonne valeur. Calcule d’abord *σ* = *G*/*k*. Puis divise par la somme des deux *λ*." },
     "calc-h": { nom: "[H₃O⁺]<sub>f</sub>", unite: "mol·m⁻³", ex: "1,25", val: ETH.h, rel: 0.025, p: { x3: 1 },
       bon: "2,3 × 10^{−2}/((35,0 + 4,09) × 10^{−3}) ≈ <b>0,59 mol·m⁻³</b>. On trouve des mol·m⁻³, parce que *λ* est en S·m²·mol⁻¹.",

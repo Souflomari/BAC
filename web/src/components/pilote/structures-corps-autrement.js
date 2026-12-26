@@ -22,7 +22,7 @@ export const AUTREMENT = {
   "base-ik": "Deux personnes écrivent la même matrice avec I et <i>K</i>. Peuvent-elles trouver deux recettes différentes ? Pour le savoir, fais la différence des deux recettes : que doit-elle valoir ?",
   "produit": "Remplace <i>K</i> par un nombre dont le carré vaut 1, par exemple −1. Prends <i>a</i> = 2, <i>b</i> = 1, <i>c</i> = 3, <i>d</i> = 1. Calcule le produit du début, puis chaque réponse.",
   "heritage": "Un anneau, c’est trois lignes : une pour +, une pour ×, une pour le lien entre les deux. Coche celles qui sont déjà sur l’écran. Laquelle n’est pas cochée ?",
-  "corps-ou-non": "Multiplie chaque matrice par elle-même, ou par sa voisine de signe contraire. Obtiens-tu I, ou un multiple de I ? Alors elle a un inverse. Obtiens-tu O ?",
+  "corps-ou-non": "Multiplie chaque matrice par elle-même, ou par sa voisine de signe contraire. Obtiens-tu I, ou un multiple non nul de I ? Alors elle a un inverse. Obtiens-tu O ?",
   "bon-signe": "Oublie les matrices et garde les nombres. Tu as un carré, plus ou moins un autre carré. Dans quel cas les deux peuvent-ils se compenser ? Dans quel cas est-ce impossible ?",
   "phi-deux": "Une machine reçoit deux nombres, P et Q, et rend P + Q − PQ. Écris d’abord ce qu’elle rend avec 5 et 7. Donne-lui ensuite les deux images, chacune entre parenthèses.",
   "transport-corps": "φ est comme un photographe : ce qu’on sait, on le sait des personnes qui sont sur la photo. Pour parler de tout le monde, que faut-il vérifier sur la photo ?",

@@ -174,7 +174,7 @@ const ex3 = {
   id: "plan-trois-points", titre: "Trois points, une équation", niveau: 2, filieres: F, capacites: ["maths-sexp 2.3.2"], erreurs: [X.milieu, X.normal, X.constante, X.signe],
   gen: (h) => tirer(h, () => {
     const A = pt(h, 3), u = pt(h, 3), v = pt(h, 3), w = vect(u, v), n = normal(w), nu = normal(u);
-    if (!norme2(w) || !w[1] || zeros(n) > 1 || zeros(u) > 1 || zeros(v) > 1 || zeros(A) > 1 || grand(n) > 6) return null;
+    if (!norme2(w) || !w[0] || !w[1] || zeros(n) > 1 || zeros(u) > 1 || zeros(v) > 1 || zeros(A) > 1 || grand(n) > 6) return null;
     const B = plus(A, u), C = plus(A, v), P = planPar(A, n), n1 = normal(milieuFaux(n)), P1 = planPar(A, n1), g = w.find((x) => x) / n.find((x) => x);
     if (!P[3] || Math.abs(P[3]) > 25 || grand(B, C) > 6 || P1[3] === P[3] || P1[3] === -P[3]) return null;
     const E = plus(B, v), M = plus(B, n), i = h.int(0, 2), G = [...E]; G[i] = -G[i];
@@ -311,7 +311,7 @@ const ex6 = {
     ], (rang + fin) % 3, "Dans le triangle rectangle, l’hypoténuse est le rayon de la sphère.");
     if (!FIN || !qR) return null;
     // l’équation : une fois sur trois, la bonne est seule à porter son vecteur normal : le compte des options ne dit rien
-    const eq3 = h.int(0, 2) ? [D(texPlan([...n, -P[3]])), "Contrôle avec A : tu ne trouves pas 0. Le nombre seul a le mauvais signe.", X.constante] : [D(texPlan([...n1, -P1[3]])), "Contrôle avec A : tu ne trouves pas 0. Le nombre seul a le mauvais signe.", X.constante];
+    const eq3 = h.int(0, 2) ? [D(texPlan([...n, -P[3]])), "Contrôle avec A : tu ne trouves pas 0. Le nombre seul a le mauvais signe.", X.constante] : [D(texPlan([...n1, -P1[3]])), "Contrôle avec A : tu ne trouves pas 0. Deux signes sont faux : celui du milieu du vecteur normal, puis celui du nombre seul.", X.constante];
     const q = [
       ...(fin === 2 ? [] : [qcm(h, `Que vaut $${PV}$ ?`, D(texco(w)), [[D(texco(milieuFaux(w))), fbMil(u, VAB, VAC), X.milieu], [D(texco(opp(w))), `C’est $${VAC}\\wedge${VAB}$ : l’ordre des deux vecteurs change le sens.`, X.ordre]], IND_W)]),
       ...(fin === 2 ? [nb(`Le vecteur $${PV}$ est égal à un nombre fois $${texco(n)}$. Quel est ce nombre ?`, g, [[-g, `Tu as calculé $${VAC}\\wedge${VAB}$ : l’ordre change le sens.`, X.ordre]], "Une seule composante suffit pour le trouver.")] : [qcm(h, "Quelle est une équation cartésienne du plan $(ABC)$ ?", D(texPlan(P)), [[D(texPlan(P1)), "Contrôle avec B ou C : l’un d’eux ne vérifie pas cette équation. Le signe du milieu est faux.", X.milieu], eq3], "Contrôle avec les trois points.")]),

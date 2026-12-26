@@ -41,7 +41,7 @@ const chaine = (c) => liste(c.stades.map((s, i) => `${i ? `${LIEN[c.liens[i]]} :
 const corpsEn = (c, p) => { const ph = phases(c), i = c.stades.reduce((v, s, k) => (s.corps && ph[k] === p ? k : v), -1); return i < 0 ? null : c.stades[i].nom; };
 const pourquoi = (c) => { const t = type(c), d = corpsEn(c, "2n"), g = corpsEn(c, "n");
   return t === "haplodiplophasique" ? `En ${D}, un corps pousse : ${d}. En ${N}, un autre corps pousse : ${g}. Le cycle est haplodiplophasique.`
-    : t === "diplophasique" ? `Un seul corps pousse : ${d}, en ${D}. La méiose donne directement les gamètes, seuls en ${N}. Le cycle est diplophasique.`
+    : t === "diplophasique" ? `${c.stades.filter((s) => s.corps).length > 1 ? `Tout ce qui pousse est en ${D}, jusqu’au dernier corps : ${d}.` : `Un seul corps pousse : ${d}, en ${D}.`} La méiose donne directement les gamètes, seuls en ${N}. Le cycle est diplophasique.`
       : `La cellule-œuf fait sa méiose aussitôt. Un seul corps pousse : ${g}, en ${N}. Le cycle est haplophasique.`; };
 /** Les trois types proposés, avec l'explication qui répare chaque erreur sur ce cycle-là. */
 function optionsType(c) {

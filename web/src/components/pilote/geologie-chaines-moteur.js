@@ -218,7 +218,7 @@ const STEPS = [
     ["c. moins épaisse et plus dense", true, "Oui : c’est parce qu’elle est dense qu’elle plonge."],
     ["d. moins épaisse et moins dense", false, "Moins épaisse, oui. Mais c’est elle qui plonge.", "Une moitié est juste. Laquelle ?"]]) } },
 { cle: "plonge", beat: 4, scene: "coupe", set: LIEU("serre", "L’océan est fermé", "coupe hors échelle"),
-  text: ["Tout l’océan a plongé. Un second continent arrive contre le premier.", "La poussée continue.", { t: "Que fait la croûte continentale ?", fort: true }],
+  text: ["L’océan s’est fermé : presque tout son plancher a plongé. Un second continent arrive contre le premier.", "La poussée continue.", { t: "Que fait la croûte continentale ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 1800 }], ...BET([
     ["Elle plonge à son tour, comme l’océan", "Un bord peut s’enfoncer un moment. Mais elle est légère, et elle résiste."],
     ["Elle résiste, et la chaîne s’épaissit", "Oui : elle se plisse et se casse. C’est une [[collision|collision]].", 1],
