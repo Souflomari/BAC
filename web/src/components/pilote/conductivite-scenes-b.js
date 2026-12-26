@@ -16,19 +16,18 @@ const { setFx, titre, lab } = O;
 
 const ES = (q) => (q === "oh" ? L.ho : L[q]);
 const PILES = {
-  trois: { unite: 100, l: [["eau salée", ["na", "cl"]], ["soude", ["na", "ho"]], ["acide chlorhydrique", ["h3o", "cl"]]] },
-  soude: { l: [["soude", ["na", "ho"]]] },
-  s10: { l: [["au début", ["na", "oh"]], ["plus tard", ["na", "oh", "hcoo"]]] },
+  trois: { x: 70, ech: 17000, unite: 1, l: [["eau salée", ["na", "cl"]], ["soude", ["na", "ho"]], ["acide chlorhydrique", ["h3o", "cl"]]] },
+  s10: { x: 155, ech: 27000, l: [["au début", ["na", "oh"]], ["plus tard", ["na", "oh", "hcoo"]]] },
 };
-const X0 = 70, ECH = 17000, HB = 62;
+const HB = 62;
 scene("barres", {
   p: { jeu: "lam", k: "", m: 1, f: 0, mt: 0, t: "", s: "" },
   build(g) {
     this.ti = titre(g, "", "");
     this.lam = E("g", {}, g);
-    this.l = [0, 1, 2, 3].map((i) => { const y = 205 + i * 112; return { y, n: lab(this.lam, 190, y + 10, "", "cd-t s-ink", "end", 36), r: E("rect", { x: 215, y: y - 28, height: 56, class: "f-b k-ink", "stroke-width": 2.5 }, this.lam), v: lab(this.lam, 0, y + 10, "", "s-ink", "start", 32) }; });
+    this.l = [0, 1, 2, 3].map((i) => { const y = 175 + i * 96; return { y, n: lab(this.lam, 190, y + 10, "", "cd-t s-ink", "end", 36), r: E("rect", { x: 215, y: y - 28, height: 56, class: "f-b k-ink", "stroke-width": 2.5 }, this.lam), v: lab(this.lam, 0, y + 10, "", "s-ink", "start", 32) }; });
     this.pil = E("g", {}, g);
-    this.s = [0, 1, 2].map(() => { const gg = E("g", {}, this.pil); return { g: gg, n: lab(gg, X0, 0, "", "s-ink", "start", 32), seg: [0, 1, 2].map(() => ({ r: E("rect", { height: HB, "stroke-width": 2.5 }, gg), t: lab(gg, 0, 0, "", "cd-t s-ink", "middle", 30) })), v: lab(gg, 0, 0, "", "cd-t s-ink", "start", 32) }; });
+    this.s = [0, 1, 2].map(() => { const gg = E("g", {}, this.pil); return { g: gg, n: lab(gg, 0, 0, "", "s-ink", "start", 32), seg: [0, 1, 2].map(() => ({ r: E("rect", { height: HB, "stroke-width": 2.5 }, gg), t: lab(gg, 0, 0, "", "cd-t s-ink", "middle", 30) })), v: lab(gg, 0, 0, "", "cd-t s-ink", "start", 32) }; });
   },
   render() {
     const p = this.p, m = clamp(p.m, 0, 1), lam = p.jeu === "lam";
@@ -42,14 +41,14 @@ scene("barres", {
       });
       return;
     }
-    const P = PILES[p.k] || PILES.trois, n = P.l.length, pas = n === 3 ? 165 : 200, y0 = n === 1 ? 320 : 180;
+    const P = PILES[p.k] || PILES.trois, n = P.l.length, pas = n === 3 ? 140 : 160;
     this.s.forEach((c, i) => {
       const e = P.l[i]; show(c.g, e ? 1 : 0); if (!e) return;
-      const y = y0 + i * pas; c.n.setAttribute("y", y); setFx(c.n, e[0]);
-      let x = X0, tot = 0;
+      const y = 165 + i * pas; c.n.setAttribute("y", y); c.n.setAttribute("x", P.x); setFx(c.n, e[0]);
+      let x = P.x, tot = 0;
       c.seg.forEach((s, j) => {
         const q = e[1][j], part = !q ? 0 : p.k === "s10" && i === 1 ? (q === "oh" ? 1 - p.f : q === "hcoo" ? p.f : 1) : 1;
-        const w = q ? ES(q) * part * ECH * m : 0; tot += q ? ES(q) * part : 0;
+        const w = q ? ES(q) * part * P.ech * m : 0; tot += q ? ES(q) * part : 0;
         show(s.r, w > 0.5 ? 1 : 0); show(s.t, w > 74 ? 1 : 0);
         s.r.setAttribute("x", x.toFixed(1)); s.r.setAttribute("y", y + 18); s.r.setAttribute("width", w.toFixed(1)); s.r.setAttribute("class", q === "h3o" ? "f-a k-a" : q === "na" ? "f-b k-ink" : q === "hcoo" ? "f-a k-ink" : "s-bg k-ink");
         s.t.setAttribute("x", (x + w / 2).toFixed(1)); s.t.setAttribute("y", y + 59); setFx(s.t, q ? NOM[q] : "");
@@ -77,7 +76,7 @@ scene("avancement", {
 /* ---------- des lignes de calcul ---------- */
 scene("bac", {
   p: { k: "", x1: 1, x2: 1, x3: 0, x4: 0 },
-  build(g) { this.ti = titre(g, "", ""); this.l = [0, 1, 2, 3].map((i) => lab(g, 500, 230 + i * 100, "", i < 2 ? "s-ink" : "cd-t s-a", "middle", 38)); },
+  build(g) { this.ti = titre(g, "", ""); this.l = [0, 1, 2, 3].map((i) => lab(g, 500, 185 + i * 78, "", i < 2 ? "s-ink" : "cd-t s-a", "middle", 38)); },
   render() {
     const p = this.p, D = LIGNES[p.k] || { t: "", s: "", l: [] };
     this.ti.set(D.t, D.s);

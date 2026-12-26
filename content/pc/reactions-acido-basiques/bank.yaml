@@ -181,6 +181,7 @@ entries:
 
           À l'équilibre, $[\text{C}_6\text{H}_5\text{COO}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq} = y_f$ : les deux produits sont formés à parts égales, ce qui servira juste après.
       - id: q3
+        revoir: pilote/conductivite
         numero: "3-1"
         stem: |-
           La mesure de la conductivité de la solution $S$ donne $\sigma = 8{,}6 \cdot 10^{-3}\ \text{S.m}^{-1}$.
@@ -194,6 +195,7 @@ entries:
           - math: '\sigma = \lambda_1\,[\text{H}_3\text{O}^+] + \lambda_2\,[\text{H}_3\text{O}^+] = (\lambda_1 + \lambda_2)\,[\text{H}_3\text{O}^+]'
             note: "Les deux produits sont à égale concentration (tableau d'avancement)."
       - id: q4
+        revoir: pilote/conductivite
         numero: "3-2"
         stem: |-
           **(0,75 pt)** Montrer que le taux d'avancement final $\tau$ de la réaction s'écrit ainsi : $\tau = \dfrac{\sigma}{C(\lambda_1 + \lambda_2)}$. Calculer sa valeur.
@@ -3237,6 +3239,7 @@ entries:
 
           **Le piège de cette question.** Écrire une demi-équation seule ($\text{HCOOH} \rightleftharpoons \text{HCOO}^- + \text{H}^+$) : un proton ne voyage jamais libre en solution, et le chapitre 2 le dit — une réaction acido-basique met **toujours** deux couples face à face.
       - id: q2
+        revoir: pilote/conductivite
         stem: |-
           **1-2-** (0,75 pt) Trouver l'expression du taux d'avancement final $\tau$ en fonction de $\sigma$, $\lambda_{\text{HCOO}^-}$, $\lambda_{\text{H}_3\text{O}^+}$ et $C$. Calculer sa valeur.
         reasoning: |-
@@ -3273,6 +3276,7 @@ entries:
           - math: '\boxed{\tau \approx 0{,}198 \approx 19{,}8\ \%}'
             note: "Transformation limitée : environ un cinquième de l'acide a réagi. Valeur attendue : 0,1977."
       - id: q3
+        revoir: pilote/conductivite
         stem: |-
           **1-3-** (0,5 pt) Calculer la valeur du pH de cette solution aqueuse.
         reasoning: |-

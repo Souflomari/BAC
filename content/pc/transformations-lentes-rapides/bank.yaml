@@ -189,6 +189,7 @@ entries:
       $$\text{HCO}_2\text{CH}_{3(aq)} + \text{OH}^-_{aq} \longrightarrow \text{HCO}^-_{2(aq)} + \text{CH}_3\text{OH}_{(aq)}$$
     questions:
       - id: q1
+        revoir: pilote/conductivite
         stem: |-
           **1.** (0,75 pt) Faire l'inventaire des ions présent dans le mélange à un instant $t$.
         reasoning: |-
@@ -237,6 +238,7 @@ entries:
           - math: '\boxed{x_{max} = n_E = n_B = 2\cdot10^{-3}\ \text{mol}}'
             note: "Mélange stœchiométrique ($n_{E}$ = $n_{B}$) et réaction totale (flèche simple) : les deux réactifs s'épuisent ensemble."
       - id: q3
+        revoir: pilote/conductivite
         stem: |-
           **3.** (1 pt) Montrer que la conductance $G$ dans le milieu réactionnel vérifie la relation : $G = -0{,}72\,x + 2{,}5\cdot10^{-3}$ (S).
         reasoning: |-
@@ -294,6 +296,7 @@ entries:
           - math: '\boxed{G = -0{,}72\,x + 2{,}5\cdot10^{-3}\ \ (\text{S})}'
             note: "Relation démontrée. Sans arrondi intermédiaire : -0,722x + 2,491 × 10⁻³."
       - id: q4
+        revoir: pilote/conductivite
         stem: |-
           **4.** (0,5 pt) Justifier la décroissance de la conductance $G$ au cours de la réaction.
         reasoning: |-

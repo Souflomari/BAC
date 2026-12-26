@@ -40,14 +40,14 @@ return monterLecon(root, (ctx) => {
     b15k: { t: "Bac PC 2015, session normale", s: "acide benzoïque", r: 2, l: ["*C* = 10 mol·m^{−3}", "*τ* = 0,072", "*K*_{A} = 5,6 × 10^{−5}", "p*K*_{A} = 4,25"] },
     b19: { t: "Bac PC 2019, session normale", s: "acide benzoïque", r: 2, l: ["*C* = 10^{−3} mol·L^{−1}", "*σ* = 8,6 × 10^{−3} S·m^{−1}", "*τ* = 0,22"] },
     b13: { t: "Bac PC 2013, session de rattrapage", s: "acide méthanoïque", r: 2, l: ["*C* = 5,0 mol·m^{−3}", "*σ* = 4,0 × 10^{−2} S·m^{−1}", "*τ* = 0,20 ; pH = 3,0", "p*K*_{A} = 3,6"] },
-    sens: { t: "Trois réactions", s: "les ions qui partent, ceux qui arrivent", r: 0, l: ["ester : HO^{−} → CH_{3}COO^{−}", "ammoniac : H_{3}O^{+} → NH_{4}^{+}", "chlorure : rien → H_{3}O^{+} et Cl^{−}"] },
+    sens: { t: "Trois réactions", s: "les ions qui partent, ceux qui arrivent", r: 0, l: ["ester : HO^{−} → HCOO^{−}", "acide et base : H_{3}O^{+} et HO^{−} → rien", "chlorure : rien → H_{3}O^{+} et Cl^{−}"] },
   };
   const COPIES = [
     { tag: "Copie 1 sur 2", copie: ["*C* = 20 mol·m^{−3} et *τ* = 0,029", "*K*_{A} = 20 × 0,029^{2} / (1 − 0,029)", "donc p*K*_{A} = 1,8"], lignes: ["*C* = 2,0 × 10^{−2} mol·L^{−1}", "p*K*_{A} = 4,8"] },
     { tag: "Copie 2 sur 2", copie: ["soude, *C* = 5,0 mol·m^{−3}", "*σ* = *λ*(HO^{−}) × *C*", "donc *σ* = 0,10 S·m^{−1}"], lignes: ["*σ* = (*λ*(HO^{−}) + *λ*(Na^{+})) × *C*", "*σ* = 0,12 S·m^{−1}"] },
   ];
   const FIN = [
-    ["Seuls les ions conduisent, tous les ions", "chacun apporte *λ* × [X], et on ajoute"],
+    ["Seuls les ions conduisent, et tous comptent", "chacun apporte *λ* × [X], et on ajoute"],
     ["Avec *λ*, les concentrations sont en mol·m^{−3}", "*σ* en S·m^{−1}, puis *G* = *k* *σ* en S"],
     ["De *σ* à [H_{3}O^{+}], puis à *τ*", "pour le pH et *K*_{A}, repasse en mol·L^{−1}"],
     ["*G* change si les ions changent", "compare ceux qui partent et ceux qui arrivent"],
@@ -60,9 +60,8 @@ return monterLecon(root, (ctx) => {
     .replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
     .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")
-    .replace(/(=|≈|→|⇄) (?=\S)/g, "$1\u00a0")
-    .replace(/(\S) ([+−×]) (?=\S)/g, "$1 $2\u00a0")
-    .replace(/(\d) × 10/g, "$1\u00a0×\u00a010")
+    .replace(/(\d+(?:,\d+)?) × 10(<sup>[^<]*<\/sup>)/g, '<span class="nw">$1\u00a0×\u00a010$2</span>')
+    .replace(/(=|≈) (?=[\d−<])/g, "$1\u00a0")   // le noyau soude déjà un opérateur à ce qui le précède : la coupe se fait après
     .replace(/([\d>]) (mol·|S·|S\b|m\b|L\b)/g, "$1\u00a0$2");
   const ix = (s) => (typeof s !== "string" ? s : s.split(/(<[^<>]+>|\[\[[^\]]*\]\])/).map((p, i) => (i % 2 ? p : conv(p))).join(""));
   const BET = (t) => ({ opts: t.map(([x, fb, vrai]) => ({ t: ix(x), fb: ix(fb), vrai: !!vrai })) });
@@ -78,14 +77,14 @@ return monterLecon(root, (ctx) => {
     { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Ce qui conduit", court: "Les ions" },
     { name: "Écrire σ, écrire G", court: "σ et G" },
-    { name: "De σ à pK_A", court: "Vers pK_A" },
+    { name: "De σ à l’acidité", court: "Vers le pH" },
     { name: "Une réaction suivie", court: "Suivre" },
     { name: "Au bac", court: "Au bac" },
     { name: "Bilan", court: "Bilan" },
   ];
 
   const NOTE = "Pari noté. On tranche dans la partie « Ce qui conduit ».";
-  const SO = (o) => ({ duo: 0, cat: "na", ani: "cl", paires: 6, mol: "", om: 0, pl: 0, tr: 0, aff: "", aff2: "", val: 0, el: 1, t: "", s: "", ...o });
+  const SO = (o) => ({ duo: 0, cat: "na", ani: "cl", paires: 6, mol: "", om: 0, pl: 0, tr: 0, aff: "", aff2: "", val: 0, el: 1, io: 1, ani2: "", t: "", s: "", ...o });
   const BA = (o) => ({ jeu: "lam", k: "", m: 1, f: 0, mt: 0, t: "", s: "", ...o });
   const LG = (k, o) => ({ k, x1: 1, x2: 1, x3: 0, x4: 0, ...o });
   const TAB = (o) => ({ fx: -1, x1: 0, l: "", t: "Bac PC 2010, session normale", s: "HCO_{2}CH_{3} + OH^{−} → HCO_{2}^{−} + CH_{3}OH", ...o });
@@ -135,7 +134,7 @@ return monterLecon(root, (ctx) => {
     { cle: "cellule", beat: 3, scene: "solution", set: SO({ aff: "2,5 × 10^{−4} S", t: "La même eau salée", s: "*σ* = 0,025 S·m^{−1}" }), ctl: "calc", sujet: "passer de σ à la conductance G",
       text: ["L’appareil mesure la [[conductance|conductance]] *G*, en siemens (S), entre ses deux plaques. *G* dépend de la solution, mais aussi des plaques :", ],
       tex: [[D`G=k\,\sigma`, "G = k σ"]],
-      html: () => ix("<p>*k* est la constante de la cellule, en mètres. Ici, *k* = 0,010 m et *σ* = 0,025 S·m⁻¹. <b>Calcule *G*.</b></p>") },
+      html: () => ix("<p>*k* est la constante de la cellule, en mètres. Ici, <span class=\"nw\">*k* = 0,010 m</span> et *σ* = 0,025 S·m⁻¹. <b>Calcule *G*.</b></p>") },
     { cle: "retrouver-c", beat: 3, scene: "bac", set: LG("inverse"), ctl: "calc", sujet: "retrouver une concentration à partir de G",
       text: ["À l’envers, maintenant. Avec la même cellule, une autre eau salée donne *G* = 6,3 × 10^{−4} S.", { t: "Calcule sa concentration *C*, en mol·m⁻³.", fort: true }],
       html: () => DON([lam(["Na⁺", L.na], ["Cl⁻", L.cl])]) },
@@ -146,14 +145,14 @@ return monterLecon(root, (ctx) => {
         ["*λ*₁[H₃O⁺] + *λ*₂ *C*", false, "*C* est la concentration apportée en acide. Or presque tout l’acide est resté en molécules.", "Tout l’acide a-t-il donné des ions CH₃COO⁻ ? Regarde la figure."],
         ["*λ*₁[H₃O⁺] + *λ*₃[CH₃COOH]", false, "CH₃COOH est une molécule : elle n’a pas de *λ*. Et il manque un ion.", "Dans l’équation, quelles espèces ont une charge ?"]]),
         apres: { html: ix("<p>[X] est la concentration <b>effective</b> : ce qui est vraiment présent sous forme d’ions.</p>") } } },
-    { cle: "rappel", beat: 3, scene: "barres", set: BA({ jeu: "pile", k: "soude", m: 0, t: "Une solution de soude", s: "Na^{+} et HO^{−}, *C* = 4,0 × 10^{−3} mol·L^{−1}" }), sujet: "calculer seul une conductivité",
+    { cle: "rappel", beat: 3, scene: "solution", set: SO({ ani: "ho", aff: "1,0 × 10^{−1} S·m^{−1}", t: "Une solution de soude", s: "*C* = 4,0 × 10^{−3} mol·L^{−1}" }), sujet: "calculer seul une conductivité",
       text: ["On fait le point. La soude donne des ions Na⁺ et HO⁻, tous deux à la concentration *C* = 4,0 × 10^{−3} mol·L⁻¹.", { t: "Que vaut *σ*, en S·m⁻¹ ?", fort: true }],
       html: () => DON([lam(["Na⁺", L.na], ["HO⁻", L.ho])]),
       verifie: { label: "Vérifie", ...VF([
         ["1,0 × 10^{−1}", true, "Oui : *C* = 4,0 mol·m⁻³, et *σ* = (5,01 + 19,9) × 10^{−3} × 4,0."],
         ["1,0 × 10^{−4}", false, "Tu as laissé *C* en mol·L⁻¹. Avec *λ*, il faut des mol·m⁻³ : 1 000 fois plus.", "Dans quelle unité est *C* ? Et dans l’unité de *λ*, vois-tu des litres ?"],
         ["8,0 × 10^{−2}", false, "Tu as compté HO⁻ seul. Na⁺ conduit aussi, même s’il ne réagit pas.", "Combien de sortes d’ions y a-t-il dans la soude ?"]]),
-        reveal: [{ p: { m: 1 }, d: 1200 }] } },
+        reveal: [{ p: { val: 1 }, d: 900 }] } },
 
     /* ===== 4. de σ à pK_A ===== */
     { cle: "remonter", beat: 4, scene: "solution", set: SO({ cat: "h3o", ani: "eth", paires: 1, mol: "acide", om: 1, t: "Acide éthanoïque dans l’eau", s: "un H_{3}O^{+} pour un CH_{3}COO^{−}" }), sujet: "tirer [H₃O⁺] de la conductivité",
@@ -176,13 +175,14 @@ return monterLecon(root, (ctx) => {
       html: () => ix("<p>Avec *τ* = 0,0294 et *C* = 2,0 × 10^{−2} mol·L⁻¹, <b>calcule p*K*_{A} = −log *K*_{A}.</b></p>") },
 
     /* ===== 5. une réaction suivie ===== */
-    { cle: "bac-ions", beat: 5, scene: "solution", set: SO({ el: 0, cat: "rien", t: "Bac PC 2010, session normale", s: "un ester dans la soude" }), tag: "Sujet PC 2010", sujet: "faire l’inventaire des ions d’un mélange",
+    { cle: "bac-ions", beat: 5, scene: "solution", set: SO({ el: 0, io: 0, ani: "oh", ani2: "hcoo", t: "Bac PC 2010, session normale", s: "un ester dans la soude" }), tag: "Sujet PC 2010", sujet: "faire l’inventaire des ions d’un mélange",
       text: ["On verse un ester dans une solution d’hydroxyde de sodium, la soude. Ce sujet écrit OH⁻ au lieu de HO⁻ : c’est le même ion. Il néglige H₃O⁺.", { t: "Question 1, 0,75 point : quels ions, pendant la réaction ?", fort: true }],
       html: () => ENONCE(["HCO₂CH₃₍ₐᵩ₎ + OH⁻₍ₐᵩ₎ ⟶ HCO₂⁻₍ₐᵩ₎ + CH₃OH₍ₐᵩ₎".replace(/₍ₐᵩ₎/g, "_{(aq)}"), "1- Faire l’inventaire des ions présent dans le mélange à un instant t."]),
       pari: { ...VF([
         ["Na⁺, OH⁻ et HCO₂⁻", true, "Oui : Na⁺ ne réagit pas, mais il est là, et il conduit."],
         ["OH⁻ et HCO₂⁻", false, "Il manque un ion : la soude apporte aussi Na⁺. Il ne réagit pas, mais il conduit.", "De quels ions est faite la soude ?"],
-        ["OH⁻, HCO₂⁻ et CH₃OH", false, "CH₃OH est une molécule, pas un ion. Et il manque Na⁺.", "Laquelle de ces espèces n’a pas de charge ?"]]) } },
+        ["OH⁻, HCO₂⁻ et CH₃OH", false, "CH₃OH est une molécule, pas un ion. Et il manque Na⁺.", "Laquelle de ces espèces n’a pas de charge ?"]]),
+        reveal: [{ p: { io: 1, el: 1 }, d: 1200 }] } },
     { cle: "bac-conc", beat: 5, scene: "avancement", set: TAB({ fx: 5 }), tag: PCSM, sujet: "écrire une concentration avec l’avancement",
       text: ["Suivre une réaction par *G* : c’est au programme en PC et SM.", "Voici le tableau du sujet. *V* est le volume du mélange, en m³.", { t: "Que vaut [OH⁻] à l’instant *t* ?", fort: true }],
       html: SAUTER,
@@ -208,8 +208,8 @@ return monterLecon(root, (ctx) => {
       text: ["À toi. Rappel : H₃O⁺ est le meilleur des ions, puis HO⁻.", { t: "Dans laquelle de ces réactions *G* augmente-t-elle ?", fort: true }],
       pari: { ...VF([
         ["C₄H₉Cl + 2 H₂O → C₄H₉OH + H₃O⁺ + Cl⁻", true, "Oui : on part de molécules, et deux ions arrivent."],
-        ["CH₃COOC₂H₅ + HO⁻ → CH₃COO⁻ + C₂H₅OH", false, "HO⁻ est remplacé par un ion moins bon : *G* diminue.", "Quel ion part ? Quel ion arrive ? Lequel est le meilleur ?"],
-        ["NH₃ + H₃O⁺ → NH₄⁺ + H₂O", false, "H₃O⁺, le meilleur, est remplacé par NH₄⁺ : *G* diminue.", "Quel ion part ? Quel ion arrive ? Lequel est le meilleur ?"]]),
+        ["HCOOC₂H₅ + HO⁻ → HCOO⁻ + C₂H₅OH", false, "HO⁻ est remplacé par un ion moins bon : *G* diminue.", "Quel ion part ? Quel ion arrive ? Lequel est le meilleur ?"],
+        ["H₃O⁺ + HO⁻ → 2 H₂O", false, "Les deux meilleurs ions disparaissent, et rien ne les remplace : *G* diminue.", "Quel ion part ? Quel ion arrive ? Lequel est le meilleur ?"]]),
         reveal: [{ p: { x1: 1, x2: 1, x3: 1 }, d: 1500 }] } },
 
     /* ===== 6. au bac ===== */
@@ -257,7 +257,7 @@ return monterLecon(root, (ctx) => {
       } },
     { cle: "bac-tau", beat: 6, scene: "bac", set: LG("b19"), ctl: "calc", tag: "Sujet PC 2019", sujet: "calculer τ avec C en mol·L⁻¹",
       text: ["Retour au sujet 2019. La formule est donnée : il reste le calcul, une partie des 0,75 point.", "Regarde bien l’unité de *C*."],
-      html: () => ENONCE([`3.2. Montrer que le taux d’avancement final τ de la réaction s’écrit ainsi : ${M(D`\tau=\dfrac{\sigma}{C(\lambda_1+\lambda_2)}`, "τ = σ/(C(λ₁ + λ₂))")}. Calculer sa valeur.`]) + DON([lam(["*λ*₁ =", L.h3o], ["*λ*₂ =", L.benz])]) },
+      html: () => ENONCE([`3.2. Montrer que le taux d’avancement final τ de la réaction s’écrit ainsi: ${M(D`\tau=\dfrac{\sigma}{C(\lambda_1+\lambda_2)}`, "τ = σ/(C(λ₁ + λ₂))")}. Calculer sa valeur.`]) + DON([lam(["*λ*₁ =", L.h3o], ["*λ*₂ =", L.benz])]) },
 
     /* ===== 7. bilan ===== */
     { cle: "q1", beat: 7, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "l’unité de C dans K_A",
@@ -282,7 +282,7 @@ return monterLecon(root, (ctx) => {
 
   /* Quand la figure change, tout l’état de l’étape se pose dès la première image (voir integrales-sm-2-moteur.js) : sinon les
      étiquettes de la figure d’avant glissent sur la neuve, et la réponse se lit une demi-seconde avant la question. */
-  const FIG = { bac: ["k"], barres: ["jeu", "k"], quiz: ["qi"], solution: ["cat", "ani", "aff", "mol", "t", "s", "duo"], avancement: ["l", "fx"] };
+  const FIG = { bac: ["k"], barres: ["jeu", "k"], quiz: ["qi"], solution: ["cat", "ani", "ani2", "aff", "mol", "t", "s", "duo"], avancement: ["l", "fx"] };
   STEPS.forEach((st, i) => {
     const cles = FIG[st.scene];
     if (cles) {
@@ -310,7 +310,7 @@ return monterLecon(root, (ctx) => {
       pieges: [[5e-6, "Tu as divisé par 1 000. Un mètre cube est plus grand qu’un litre : il contient plus de moles."], [5e-3, "C’est la quantité dans un litre. On la veut dans un mètre cube."], [0.5, "Un mètre cube contient 1 000 litres, pas 100."]],
       sinon: "Ce n’est pas la bonne valeur. Combien de moles y a-t-il dans 1 000 litres ?" },
     "savoir-tau": { nom: "[H₃O⁺]<sub>f</sub>", unite: "mol·m⁻³", ex: "12", val: 3, rel: 0.01, p: { x3: 1 },
-      bon: "[H₃O⁺]_{f} = *C* *τ* = 10 × 0,30 = <b>3,0 mol·m⁻³</b>. Un acide sur trois, à peu près, a donné ses ions.",
+      bon: "[H₃O⁺]_{f} = *C* *τ* = 10 × 0,30 = <b>3,0 mol·m⁻³</b>. Sur dix molécules d’acide, trois ont donné leurs ions.",
       pieges: [[10 / 0.3, "Tu as divisé par *τ*. Il ne peut pas se former plus d’ions qu’il n’y avait d’acide."], [7, "C’est l’acide qui reste en molécules. On cherche ce qui a réagi."], [0.03, "Tu as divisé *τ* par *C*. Pars de *τ* = [H₃O⁺]_{f}/*C*, et isole [H₃O⁺]_{f}."]],
       sinon: "Ce n’est pas la bonne valeur. Prends la part *τ* de la concentration *C*." },
     somme: { nom: "<i>σ</i>", unite: "S·m⁻¹", ex: "1,25", val: T.SEL.v, rel: 0.035, p: { val: 1 },
@@ -342,7 +342,7 @@ return monterLecon(root, (ctx) => {
       pieges: [[0.23, "Tu as gardé des mol·m⁻³. Pour le pH, il faut des mol·L⁻¹ : divise par 1 000."], [0.2, "Tu as gardé des mol·m⁻³. Pour le pH, il faut des mol·L⁻¹ : divise par 1 000."], [-0.23, "Tu as gardé des mol·m⁻³. Pour le pH, il faut des mol·L⁻¹ : divise par 1 000."], [-2.77, "Tu as multiplié par 1 000. Pour passer en mol·L⁻¹, on divise."], [7.43, "Tu as pris la touche ln. Le pH se calcule avec log."], [3, "Garde un chiffre après la virgule.", 1]],
       sinon: "Ce n’est pas la bonne valeur. Mets [H₃O⁺]_{f} en mol·L⁻¹, puis prends −log." },
     "calc-pka": { nom: "p<i>K</i><sub>A</sub>", ex: "5,5", val: ETH.pk, rel: 0.012, p: { x3: 1, x4: 1 },
-      bon: `*K*_{A} = 2,0 × 10^{−2} × 0,0294²/(1 − 0,0294) ≈ 1,8 × 10^{−5}, donc p*K*_{A} ≈ <b>4,75</b>. Tout est parti d’une seule mesure, *σ*.`,
+      bon: `*K*_{A} = 2,0 × 10^{−2} × 0,0294²/<span class="nw">(1 − 0,0294)</span> ≈ 1,8 × 10^{−5}, donc p*K*_{A} ≈ <b>4,75</b>. Tout est parti d’une seule mesure, *σ*.`,
       pieges: [[1.75, "Tu as pris *C* en mol·m⁻³. Pour *K*_{A}, il faut des mol·L⁻¹."], [ETH.K, "C’est *K*_{A}. Il reste à prendre −log."], [-4.75, "Attention au signe : p*K*_{A} = −log *K*_{A}."], [-Math.log10(0.02 * ETH.tau / (1 - ETH.tau)), "Tu as oublié de mettre *τ* au carré."], [ETH.pk * Math.LN10, "Tu as pris la touche ln. p*K*_{A} se calcule avec log."]],
       sinon: "Ce n’est pas la bonne valeur. Calcule *K*_{A} avec *C* en mol·L⁻¹, puis prends −log." },
     "bac-g": { nom: "Devant <i>x</i>", unite: "S·mol⁻¹", ex: "−1,5", val: T.S10.a, rel: 0.02, p: { x1: 1 },
@@ -350,7 +350,7 @@ return monterLecon(root, (ctx) => {
       pieges: [[-T.S10.a, "Bonne valeur, mais regarde le signe : *x* apparaît dans −*λ*₂*x* et dans +*λ*₃*x*."], [(L.hcoo - L.ho), "Tu as oublié *k*/*V*, qui multiplie tout."], [T.S10.k * (L.hcoo - L.ho), "Tu as oublié de diviser par *V*."], [T.S10.kV * (L.hcoo + L.ho), "Attention au signe : on enlève *λ*₂*x*, on ne l’ajoute pas."], [-722, "Tu as oublié le 10^{−3} des *λ*."], [T.S10.kV * L.hcoo, "Tu as oublié le −*x* de *n*_{B} − *x*."], [-0.7, "La méthode est bonne. Garde deux décimales.", 1]],
       sinon: "Ce n’est pas la bonne valeur. *x* apparaît deux fois : −*λ*₂*x* et +*λ*₃*x*. Regroupe, puis multiplie par *k*/*V*." },
     "bac-pka": { nom: "p<i>K</i><sub>A</sub>", ex: "5,5", val: S15.pk, rel: 0.013, p: { x3: 1, x4: 1 },
-      bon: "*C* = 1,0 × 10^{−2} mol·L⁻¹, donc *K*_{A} = 1,0 × 10^{−2} × 0,072²/(1 − 0,072) ≈ 5,6 × 10^{−5} et p*K*_{A} ≈ <b>4,25</b>. Pour *τ*, on n’avait rien converti. Pour *K*_{A}, si.",
+      bon: "*C* = 1,0 × 10^{−2} mol·L⁻¹, donc *K*_{A} = 1,0 × 10^{−2} × 0,072²/<span class=\"nw\">(1 − 0,072)</span> ≈ 5,6 × 10^{−5} et p*K*_{A} ≈ <b>4,25</b>. Pour *τ*, on n’avait rien converti. Pour *K*_{A}, si.",
       pieges: [[1.25, "*C* = 10 est en mol·m⁻³. Pour *K*_{A}, il faut des mol·L⁻¹."], [S15.K, "C’est *K*_{A}. Il reste à prendre −log."], [-4.25, "Attention au signe : p*K*_{A} = −log *K*_{A}."], [-Math.log10(0.01 * 0.072 / 0.928), "Tu as oublié de mettre *τ* au carré."], [S15.pk * Math.LN10, "Tu as pris la touche ln. p*K*_{A} se calcule avec log."]],
       sinon: "Ce n’est pas la bonne valeur. Mets *C* en mol·L⁻¹, calcule *K*_{A} = *C* *τ*²/(1 − *τ*), puis −log." },
     "bac-tau": { nom: "<i>τ</i>", ex: "0,5", val: S19.tau, rel: 0.025, p: { x3: 1 },
@@ -358,6 +358,8 @@ return monterLecon(root, (ctx) => {
       pieges: [[225, "*C* est restée en mol·L⁻¹. *τ* ne dépasse jamais 1 : ce résultat t’avertit."], [S19.s / L.h3o, "Il manque *λ*₂ dans la somme."], [S19.s / L.benz, "Il manque *λ*₁ dans la somme."], [0.2, "La méthode est peut-être bonne. Garde deux décimales.", 1], [2.25e-4, "Le 10^{−3} des *λ* a été oublié."]],
       sinon: "Ce n’est pas la bonne valeur. Mets *C* en mol·m⁻³, puis divise *σ* par *C*(*λ*₁ + *λ*₂)." },
   };
+  // ce que « Vérifier » fait paraître entre dans le cadre de la scène
+  STEPS.forEach((st) => { if (CALC[st.cle]) st.etats = [{ p: CALC[st.cle].p }]; });
   const DEC = { "savoir-unite": "5,0", "savoir-tau": "3,0", somme: "0,126", "sigma-litre": "0,025", cellule: "2,5 × 10⁻⁴", "retrouver-c": "5,0", "calc-h": "0,59", "calc-tau": "0,029", "calc-ph": "3,2", "calc-pka": "4,75", "bac-g": "−0,72", "bac-pka": "4,25", "bac-tau": "0,22" };
   const mef = (s) => ctx.html(ix(s));
   const CTL = {

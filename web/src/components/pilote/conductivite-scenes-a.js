@@ -6,7 +6,8 @@
  * paramètres seuls (aller, retour et saut donnent la même image). Couleurs : des classes seulement.
  *
  *   duo  0 | 1        deux béchers (eau salée, acide chlorhydrique) au lieu d'un
- *   cat  'na' | 'h3o' | 'rien'   l'ion positif ; ani 'cl' | 'ho' | 'eth'   l'ion négatif ; paires 1 → 6
+ *   cat  'na' | 'h3o'   l'ion positif ; ani 'cl' | 'ho' | 'eth'   l'ion négatif ; paires 1 → 6 ; io 0 → 1  leur opacité
+ *   ani2 '' | 'hcoo'   un second ion négatif, un sur deux (le sujet 2010, pendant la réaction)
  *   mol  '' | 'sucre' | 'acide'   les molécules, et om 0 → 1 leur opacité
  *   pl   0 → 1        les signes des plaques ;  tr 0 → 1  le chemin parcouru par les ions
  *   aff, aff2         l'afficheur : '' masqué, sinon le texte ; val 0 → 1 le montre
@@ -28,7 +29,7 @@ function mkIon(parent, pos) {
   const car = E("rect", { x: -17, y: -17, width: 34, height: 34, rx: 5, class: "s-bg k-ink", "stroke-width": 2.5 }, g);
   E("line", { x1: -8, x2: 8, y1: 2, y2: 2, class: "k-ink", "stroke-width": 3 }, g);
   const v = E("line", { x1: 0, x2: 0, y1: -6, y2: 10, class: "k-ink", "stroke-width": 3 }, g);
-  return { g, poser(q, x, y) { show(disc, pos && q !== "h3o" ? 1 : 0); show(tri, pos && q === "h3o" ? 1 : 0); show(car, pos ? 0 : 1); show(v, pos ? 1 : 0); g.setAttribute("transform", `translate(${x.toFixed(1)} ${y})`); } };
+  return { g, poser(q, x, y, autre) { car.setAttribute("class", autre ? "f-a k-a" : "s-bg k-ink"); show(disc, pos && q !== "h3o" ? 1 : 0); show(tri, pos && q === "h3o" ? 1 : 0); show(car, pos ? 0 : 1); show(v, pos ? 1 : 0); g.setAttribute("transform", `translate(${x.toFixed(1)} ${y})`); } };
 }
 function mkMol(parent) {
   const g = E("g", {}, parent);
@@ -49,8 +50,8 @@ function unite(parent) {
   const mols = Array.from({ length: 12 }, () => mkMol(g)), cats = Array.from({ length: 6 }, () => mkIon(g, true)), anis = Array.from({ length: 6 }, () => mkIon(g, false));
   return { g, regler(p, aff) {
     const n = Math.round(p.paires), d = DX * clamp(p.tr, 0, 1);
-    cats.forEach((c, i) => { show(c.g, i < n && p.cat !== "rien" ? 1 : 0); c.poser(p.cat, [-150, 0][i % 2] + d, RANGS[2 * Math.floor(i / 2)]); });
-    anis.forEach((c, i) => { show(c.g, i < n && p.cat !== "rien" ? 1 : 0); c.poser(p.ani, [150, 0][i % 2] - d, RANGS[2 * Math.floor(i / 2) + 1]); });
+    cats.forEach((c, i) => { show(c.g, i < n ? p.io : 0); c.poser(p.cat, [-150, 0][i % 2] + d, RANGS[2 * Math.floor(i / 2)]); });
+    anis.forEach((c, i) => { show(c.g, i < n ? p.io : 0); c.poser(p.ani, [150, 0][i % 2] - d, RANGS[2 * Math.floor(i / 2) + 1], p.ani2 && i % 2); });
     mols.forEach((m, i) => { show(m.g, p.mol ? p.om : 0); show(m.s, p.mol === "sucre" ? 1 : 0); show(m.a, p.mol === "acide" ? 1 : 0); m.g.setAttribute("transform", `translate(${[-75, 75][i % 2]} ${RANGS[Math.floor(i / 2)]})`); });
     show(sg, p.pl);
     setFx(val, aff || ""); const o = aff ? clamp(p.val, 0, 1) : 0; show(val, o); show(cache, 1 - o);
@@ -58,13 +59,13 @@ function unite(parent) {
 }
 
 scene("solution", {
-  p: { duo: 0, cat: "na", ani: "cl", paires: 6, mol: "", om: 0, pl: 0, tr: 0, aff: "", aff2: "", val: 0, el: 1, t: "", s: "" },
+  p: { duo: 0, cat: "na", ani: "cl", paires: 6, mol: "", om: 0, pl: 0, tr: 0, aff: "", aff2: "", val: 0, el: 1, io: 1, ani2: "", t: "", s: "" },
   build(g) {
     this.ti = titre(g, "", "");
     this.u = [unite(g), unite(g)];
     this.noms = [lab(g, 0, 0, "", "cd-t s-ink", "middle", 32), lab(g, 0, 0, "", "cd-t s-ink", "middle", 32)];
     this.leg = E("g", {}, g);
-    this.lc = mkIon(this.leg, true); this.la = mkIon(this.leg, false); this.lm = mkMol(this.leg);
+    this.lc = mkIon(this.leg, true); this.la = mkIon(this.leg, false); this.lm = mkMol(this.leg); this.l2 = mkIon(this.leg, false);
     this.lt = [0, 1, 2].map(() => lab(this.leg, 0, 632, "", "s-ink", "start", 32));
   },
   render() {
@@ -75,10 +76,10 @@ scene("solution", {
     this.noms.forEach((t, i) => { show(t, duo ? 1 : 0); t.setAttribute("x", i ? 742 : 258); t.setAttribute("y", 560); });
     setFx(this.noms[0], `${NOM.na} et ${NOM.cl}`); setFx(this.noms[1], `${NOM.h3o} et ${NOM.cl}`);
     show(this.leg, duo ? 0 : p.el);
-    const m = p.mol && p.om > 0.5, L = m ? [170, 400, 640] : [300, 590, 0], y = 621;
-    this.lc.poser(p.cat, L[0], y); this.la.poser(p.ani, L[1], y); show(this.lm.g, m ? 1 : 0);
+    const m = p.mol && p.om > 0.5, tr = m || p.ani2, L = !tr ? [320, 600, 0] : p.mol === "acide" ? [190, 390, 640] : [240, 440, 640], y = 621;
+    this.lc.poser(p.cat, L[0], y); this.la.poser(p.ani, L[1], y); show(this.lm.g, m ? 1 : 0); show(this.l2.g, p.ani2 ? 1 : 0); this.l2.poser(p.ani2, L[2], y, true);
     show(this.lm.s, p.mol === "sucre" ? 1 : 0); show(this.lm.a, p.mol === "acide" ? 1 : 0); this.lm.g.setAttribute("transform", `translate(${L[2]} ${y})`);
-    [NOM[p.cat] || "", NOM[p.ani] || "", p.mol === "sucre" ? "sucre" : "CH_{3}COOH"].forEach((s, i) => { setFx(this.lt[i], s); this.lt[i].setAttribute("x", L[i] + 34); show(this.lt[i], i < 2 || m ? 1 : 0); });
+    [NOM[p.cat] || "", NOM[p.ani] || "", p.ani2 ? NOM[p.ani2] : p.mol === "sucre" ? "sucre" : "CH_{3}COOH"].forEach((s, i) => { setFx(this.lt[i], s); this.lt[i].setAttribute("x", L[i] + 34); show(this.lt[i], i < 2 || tr ? 1 : 0); });
     this.ti.set(p.t, p.s);
   },
 });

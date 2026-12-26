@@ -56,7 +56,7 @@ P pari ; Q question à second essai ; N nombre tapé ; ✓ la bonne ; C : §5. �
 | 10 | `retrouver-c` | N | même cellule, G = 6,3·10⁻⁴ S, eau salée : C en mol·m⁻³ | 5,0 ; pièges 0,050 (k oublié, C5), 12,6 et 8,3 (C7) |
 | 11 | `especes` | Q | acide éthanoïque ; on néglige HO⁻ : σ ? | λ₁[H₃O⁺] + λ₂[CH₃COO⁻] ✓ ; … + λ₂C (C8) ; … + λ₃[CH₃COOH] (C3) |
 | 12 | `rappel` | Q « Vérifie » | soude, 4,0·10⁻³ mol·L⁻¹ : σ | 1,0·10⁻¹ ✓ ; 1,0·10⁻⁴ (C4) ; 8,0·10⁻² (C7) |
-| | **4. De σ à pK_A** | | acide éthanoïque, C = 2,0·10⁻² mol·L⁻¹, σ = 2,3·10⁻² S·m⁻¹ | |
+| | **4. De σ à l’acidité** | | acide éthanoïque, C = 2,0·10⁻² mol·L⁻¹, σ = 2,3·10⁻² S·m⁻¹ | |
 | 13 | `remonter` | Q | [H₃O⁺]_f = | σ/(λ₁+λ₂) ✓ ; σ/λ₁ (C7) ; σ/λ₁ + σ/λ₂ |
 | 14 | `calc-h` | N | [H₃O⁺]_f en mol·m⁻³ | 0,59 ; pièges 0,66, 5,6 |
 | 15 | `calc-tau` | N | τ | 0,029 ; pièges 29 (C4), 0,29 |
@@ -67,7 +67,7 @@ P pari ; Q question à second essai ; N nombre tapé ; ✓ la bonne ; C : §5. �
 | 19 | `bac-conc` | Q | PC, SM : tableau donné ; [OH⁻] = | (n_B − x)/V ✓ ; n_B/V − x ; (n_B − x)V |
 | 20 | `bac-g` | N | PC, SM : question 3 (1), le coefficient de x | −0,72 ; pièges 0,72, −1,44·10⁻², 1,27. Le résultat imprimé est cité après |
 | 21 | `bac-baisse` | Q | PC, SM : question 4 (0,5) | OH⁻ remplacé par un ion de plus petit λ ✓ ; moins d'ions (C1) ; la réaction ralentit |
-| 22 | `monte` | Q | PC, SM : trois équations, laquelle fait monter G ? | R-Cl + 2 H₂O → R-OH + H₃O⁺ + Cl⁻ ✓ ; saponification ; NH₃ + H₃O⁺ → NH₄⁺ + H₂O |
+| 22 | `monte` | Q | PC, SM : trois équations, laquelle fait monter G ? | R-Cl + 2 H₂O → R-OH + H₃O⁺ + Cl⁻ ✓ ; saponification ; H₃O⁺ + HO⁻ → 2 H₂O |
 | | **6. Au bac** | | | |
 | 23 | `bac-exprimer` | Q | 2019 N, 3.1 (0,75) | (λ₁ + λ₂)[H₃O⁺] ✓ ; λ₁λ₂[H₃O⁺] ; λ₁[H₃O⁺] + λ₂ |
 | 24 | `bac-geste` | Q | 2015 N, 1-1 (0,75), exemple commenté : premier geste ? | [H₃O⁺] à partir de σ ✓ ; le pH ; K_A |

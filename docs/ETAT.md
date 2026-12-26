@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-79 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+80 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -20,10 +20,10 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM), arithmetique-bezout, arithmetique-fermat, structures-groupes et structures-corps (SM : les deux chapitres, en deux leçons chacun), integrales-sm et integrales-sm-2 (SM : la fin des intégrales, en deux leçons),
     denombrement, conditionnelles et variable-aleatoire (toutes filières), probabilites-sm (SM) : les quatre leçons de probabilités,
     plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
-  - physique-chimie, 31 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+  - physique-chimie, 32 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, chute-verticale, mouvement-plan, particule-chargee, oscillateur-elastique,
     energie-ressort, rotation, pendules, energie-pendules, satellites, ressort-incline, atome, cinetique,
-    transformations-non-totales, acides-bases, dosage, evolution-spontanee, piles, electrolyse, esterification, controle-evolution ;
+    transformations-non-totales, acides-bases, conductivite, dosage, evolution-spontanee, piles, electrolyse, esterification, controle-evolution ;
   - SVT, 21 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi, immunite-reponse et immunite-aides (l'immunologie en trois leçons), geologie-chaines et geologie-subduction (deux leçons sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).

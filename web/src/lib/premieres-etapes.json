@@ -393,5 +393,10 @@
   "partie": "01 — Le chien de Richet",
   "tag": "Richet et Portier, 1902",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Richet et Portier étudient un poison d’anémone de mer. Ils en injectent une petite dose à un chien : il la supporte bien.</p><p class=\"say\" data-a=\"-1\">Trois semaines plus tard, ils injectent la même dose.</p><p class=\"say fort\" data-a=\"-1\">Que devient le chien ?</p></div>"
+ },
+ "conductivite": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À gauche, de l’eau salée. À droite, de l’acide chlorhydrique. Même concentration, donc autant d’ions dans les deux béchers.</p><p class=\"say\" data-a=\"-1\">On fait passer un courant entre deux plaques.</p><p class=\"say fort\" data-a=\"-1\">Quelle solution conduit le mieux ?</p></div>"
  }
 }
