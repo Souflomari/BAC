@@ -57,6 +57,7 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   "produit-vectoriel": () => import("./produit-vectoriel").then((m) => m.PRODUIT_VECTORIEL),
   climat: () => import("./climat").then((m) => m.CLIMAT),
   "geologie-chaines": () => import("./geologie-chaines").then((m) => m.GEOLOGIE_CHAINES),
+  "geologie-subduction": () => import("./geologie-subduction").then((m) => m.GEOLOGIE_SUBDUCTION),
   "mouvement-plan": () => import("./mouvement-plan").then((m) => m.MOUVEMENT_PLAN),
   "particule-chargee": () => import("./particule-chargee").then((m) => m.PARTICULE_CHARGEE),
   "oscillateur-elastique": () => import("./oscillateur-elastique").then((m) => m.OSCILLATEUR_ELASTIQUE),

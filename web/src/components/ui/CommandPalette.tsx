@@ -110,6 +110,7 @@ const MOTS_LECON: Record<string, string> = {
   "immunite-soi": "immunologie immunité CMH HLA histocompatibilité greffe rejet soi modifié peptide groupe sanguin ABO inflammation histamine phagocytose macrophage diapédèse complément opsonisation",
   climat: "effet de serre CO2 méthane réchauffement pergélisol ozone CFC pluies acides nucléaire radioactivité déchets énergies renouvelables",
   "geologie-chaines": "géologie montagnes tectonique plaques pli anticlinal synclinal faille inverse normale chevauchement nappe de charriage klippe fenêtre ophiolite obduction subduction collision suture Rif Himalaya Alpes",
+  "geologie-subduction": "géologie subduction Bénioff isotherme anomalie thermique métamorphisme schiste vert schiste bleu éclogite glaucophane jadéite grenat faciès pression température péridotite solidus géotherme fusion partielle magma andésite granodiorite prisme d’accrétion",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
   "evolution-populations": "sélection naturelle dérive génétique mutation migration goulot d’étranglement effet fondateur espèce interfécondité facteurs de variation",

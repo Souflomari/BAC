@@ -10,7 +10,7 @@ import { PAL_EXO as C } from "../cycles-outils.js";
 import { DOMAINES } from "../geologie-subduction-outils.js";
 
 const X = {
-  axe: "l’axe des profondeurs pris pour celui des pressions", ligne: "une isotherme prise pour sa voisine", chaud: "la plaque crue aussi chaude que le manteau", domaine: "un domaine pris pour son voisin", bord: "un bord du domaine pris pour l’autre", unite: "GPa et MPa confondus",
+  ligne: "une isotherme prise pour sa voisine", chaud: "la plaque crue aussi chaude que le manteau", domaine: "un domaine pris pour son voisin", bord: "un bord du domaine pris pour l’autre", unite: "GPa et MPa confondus",
   echange: "ce qui apparaît et ce qui disparaît échangés", oubli: "un minéral oublié ou ajouté", sens: "le sens d’une variation inversé", cote: "le mauvais côté du solidus", verdict: "une hypothèse jugée contre son résultat", plaque: "la plaque crue en fusion", eau: "le rôle de l’eau oublié", maillon: "un maillon de l’histoire mal placé",
   commun: "un minéral commun donné pour preuve", def: "un item lu trop vite",
 };
@@ -68,7 +68,7 @@ const ex1 = {
 
 /* ===== 2 : lire les bornes d'un domaine ===== */
 const ex2 = {
-  id: "domaine-mineraux", titre: "Les bornes d’un domaine", niveau: 1, capacites: cap("6.3.2"), erreurs: [X.bord, X.axe, X.domaine],
+  id: "domaine-mineraux", titre: "Les bornes d’un domaine", niveau: 1, capacites: cap("6.3.2"), erreurs: [X.bord, X.domaine],
   gen(h) {
     const mpa = h.pick([true, false]), p1 = h.pick([0.4, 0.6]), p2 = p1 + h.pick([0.6, 0.8]), t = h.pick([100, 200]), k = h.pick([1, 2]), pf = 2.0, D = [[0, t + 200, 0, p1], [t, t + 200, p1, p2], [t + 100, t + 400, p2, pf]], N = DOMAINES.map((d) => d.mine.join(" + ")), M = ["chlorite", "glaucophane", "jadéite"][k];
     const u = mpa ? "MPa" : "GPa", f = (v) => (mpa ? Math.round(v * 1000) : Number(v.toFixed(2))), a = f(D[k][2]), b = f(D[k][3]), R = repere({ T: [0, 200, 400, 600, 800], y: [0, 0.4, 0.8, 1.2, 1.6, 2, 2.2].slice(0, 6).map(f), dy: mpa ? 0 : 1, u: `pression (${u})` });
@@ -112,7 +112,7 @@ const ex3 = {
 
 /* ===== 4 : tester une hypothèse ===== */
 const ex4 = {
-  id: "tester-hypothese", titre: "Le sort d’une hypothèse", niveau: 2, capacites: cap("6.1.2"), erreurs: [X.cote, X.verdict, X.axe],
+  id: "tester-hypothese", titre: "Le sort d’une hypothèse", niveau: 2, capacites: cap("6.1.2"), erreurs: [X.cote, X.verdict],
   gen(h) {
     const R0 = h.pick([{ n: "un basalte hydraté, dans la plaque", b: 560, p: 2.2, T: [300, 450] }, { n: "une péridotite hydratée, juste au-dessus de la plaque", b: 760, p: 1.6, T: [950, 1150] }, { n: "une péridotite sans eau, juste au-dessus de la plaque", b: 1160, p: 2.4, T: [900, 1100] }, { n: "une péridotite hydratée, dans la plaque", b: 760, p: 1.6, T: [500, 750] }]);
     const km = h.int(9, 15) * 10, b = R0.b + h.int(-2, 2) * 20, sol = (k) => b + R0.p * k, T = h.int(R0.T[0] / 50, R0.T[1] / 50) * 50, S = sol(km), fond = T > S, R = repere({ T: [0, 400, 800, 1200, 1600], y: [0, 40, 80, 120, 160], u: "profondeur (km)" });
