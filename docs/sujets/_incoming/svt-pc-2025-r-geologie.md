@@ -1,6 +1,6 @@
 # Examen national SVT, filière Sciences Physiques, 2025, session de rattrapage (RS - 34F) : l'exercice de géologie
 
-> **Statut : transcrit, en attente du second lecteur.** Seul l'exercice 4 est transcrit.
+> **Statut : vérifié — second lecteur, sur scan re-téléchargé, 26 décembre 2026.** Seul l'exercice 4 est transcrit.
 > Sources : sujet https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2025-rattrapage-sujet.pdf, pages 5 et 6 sur 6 ; corrigé https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2025-rattrapage-corrige.pdf (RR - 34F), page 4.
 > Texte pris dans la couche texte du PDF, relu sur l'image. Courbes mesurées au pixel sur la page rendue (à ± 10 °C et ± 0,02 GPa). Coquilles comprises.
 
@@ -57,17 +57,17 @@ Le document 6 représente les étapes 1, 2 et 3 du trajet PTt (Pression - tempé
 
 ## Corrigé officiel
 
-**1.**
+**1.** « Détermination des changements minéralogiques : »
 - « -lorsqu'on passe de la roche R1 à la roche R2 : disparition des minéraux argileux et apparition de la biotite, cordiérite et andalousite » (0.5)
 - « -lorsqu'on passe de la roche R2 à la roche R3 : disparition de la muscovite, de la cordiérite et d'andalousite et apparition de la sillimanite » (0.5)
-- « Les trois roches R1, R2 et R3 ont la même composition chimique et le passage de la roche R1 à la roche R2 et de la roche R2 à la roche R3 se traduit par la disparition de certains minéraux et l'apparition d'autres, donc la région d'Andlau a subi un métamorphisme » (0.5)
+- « Démonstration : » « Les trois roches R1, R2 et R3 ont la même composition chimique et le passage de la roche R1 à la roche R2 et de la roche R2 à la roche R3 se traduit par la disparition de certains minéraux et l'apparition d'autres, donc la région d'Andlau a subi un métamorphisme » (0.5)
 
-**2.**
+**2.** « Les conditions de pression et de température de la formation des roches R1, R2 et R3 : »
 - « Accepter des valeurs proches des valeurs indiquées : (T: ± 10 °C ;P : ± 0.03 GPa) » ; R1 (P = 0.2 GPa, T= 310°C) ; R2 (0.25 GPa, 540°C) ; R3 (0.26 GPa, 660°C) (0.25x3)
-- « La projection des valeurs de la pression et de la température de la formation des trois roches montre que ces roches se sont formés dans le domaine du métamorphisme thermique » (0.5)
-- « Donc la région étudiée a subi un métamorphisme thermique ou métamorphisme de contact » (0.25)
+- « Le type de métamorphisme qu'a subi la région étudiée : » « - La projection des valeurs de la pression et de la température de la formation des trois roches montre que ces roches se sont formés dans le domaine du métamorphisme thermique » (0.5)
+- « - Donc la région étudiée a subi un métamorphisme thermique ou métamorphisme de contact » (0.25)
 
-**3.** (quatre fois 0.5)
+**3.** « Explication : » (quatre fois 0.5)
 - « Collision entre deux masses continentales suite aux forces compressives → Raccourcissement et épaississement de la croûte continentale (document 5) »
 - « → Enfouissement en profondeur d'une partie de la croûte continentale où elle subit des conditions de pression et de température croissante avec formation des roches métamorphiques (partie 1 du trajet PTt du document 6) »
 - « → ces roches vont remonter vers la surface, sous l'effet des contraintes tectoniques, avec une diminution de la pression et une température qui reste élevée (partie 2 du trajet PTt du document 6) → fusion partielle et formation du magma granitique »

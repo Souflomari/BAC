@@ -1,6 +1,6 @@
 # Examen national SVT, filière SVT, 2019, session de rattrapage (RS32F) : l'exercice de géologie
 
-> **Statut : transcrit, en attente du second lecteur.** Seul l'exercice 4 est transcrit.
+> **Statut : vérifié — second lecteur, sur scan re-téléchargé, 26 décembre 2026.** Seul l'exercice 4 est transcrit.
 > Sources : sujet https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-rattrapage-sujet.pdf, pages 5 et 6 sur 6 ; corrigé https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-rattrapage-corrige.pdf, page 3.
 > Texte pris dans la couche texte du PDF, relu sur l'image. Coquilles comprises.
 
@@ -18,7 +18,7 @@ Le document 1 présente la carte de répartition des granitoïdes et des roches 
 
 L'examen minéralogique de certaines roches de l'ile De Croix, révèle la présence de minéraux du glaucophane, de la jadéite et du grenat. Le document 2 représente les conditions de stabilité de certains groupements minéraux en fonction de la pression et de la température.
 
-*Document 2 (diagramme) :* température en haut (« Température (en °C) », 0 à 1200), profondeur à gauche (0 à 62,5 km), pression à droite (0 à 2000 MPa), les deux vers le bas. « Conditions inconnues dans la nature », « Conditions de fusion partielle ». Légende : PL Plagioclase, Ja Jadéite, GL Glaucophane, Ch Chlorite, Py Pyroxène, Gr Grenat, Ho Hornblende. Le groupement Ja + GL + Gr occupe le bas du diagramme, entre 200 et 500 °C environ.
+*Document 2 (diagramme) :* température en haut (« Température (en °C) », 0 à 1200), profondeur à gauche (0 à 62,5 km), pression à droite (0 à 2000 MPa), les deux vers le bas. « Conditions inconnues dans la nature », « Conditions de fusion partielle ». Légende : PL Plagioclase, Ja Jadéite, GL Glaucophane, Ch Chlorite, Py Pyroxène, Gr Grenat, Ho Hornblende. Le groupement Ja + GL + Gr occupe le bas du diagramme, entre 200 et 500 °C environ. Limites lues de ce domaine (°C ; MPa) : en haut (212 ; 1520) → (448 ; 980), puis (498 ; 1150) ; à droite (498 ; 1150) → (481 ; 2000) ; à gauche (212 ; 1520) → (278 ; 2000). Son point le moins profond est vers 30 km et 980 MPa ; le corrigé écrit 900 MPa.
 
 **2.** En vous basant sur le diagramme du document 2 :
 **a. Déterminez** les conditions de formation des roches de l'ile De Croix. **(0.75 pt)**
@@ -34,7 +34,7 @@ Les figures du document 3 représentent trois étapes d'évolution d'une chaîne
 
 **1.** « Les indices : -Les granitoïdes liées à des roches métamorphiques ; - Les roches métamorphiques réparties sur une grande surface ; - Présence des migmatites. » (0.25×3)
 
-**2. a.** « - Température entre 200°C et 500°C ; » (0.25) « - Pression supérieure à 900 MPa à une profondeur qui dépasse 30 km. » (0.5)
-**b.** « le type : dynamo-métamorphisme vu qu'il y a une haute pression et faible température » (0.25×2) ; « Le cadre géodynamique : zone de subduction » (0.25)
+**2. a.** « Détermination des conditions de formation des roches de l'île De Croix: » « - Température entre 200°C et 500°C ; » (0.25) « - Pression supérieure à 900 MPa à une profondeur qui dépasse 30 km. » (0.5)
+**b.** « Déduction le type de métamorphisme et le cadre géodynamique : » « le type : dynamo-métamorphisme vu qu'il y a une haute pression et faible température » (0.25×2) ; « Le cadre géodynamique : zone de subduction » (0.25)
 
-**3.** « -Etape 1 : - Subduction d'une lithosphère océanique sous une lithosphère continentale suite à des forces compressives (dynamo-métamorphisme) et disparition d'un domaine océanique; » (0.25) ; « -Etape 2 : Confrontation des deux marges continentales avec formation de suture ophiolitique et déformation des roches, et genèse de la chaîne du massif armoricain » (0.25) ; « - Etape 3 : - Diminution du relief de la chaine et formation des roches magmatiques et métamorphiques associées aux migmatites, suite à des forces distensives. » (0.25)
+**3.** « Les étapes de formation de la chaîne : » « -Etape 1 : - Subduction d'une lithosphère océanique sous une lithosphère continentale suite à des forces compressives (dynamo-métamorphisme) et disparition d'un domaine océanique; » (0.25) ; « -Etape 2 : Confrontation des deux marges continentales avec formation de suture ophiolitique et déformation des roches, et genèse de la chaîne du massif armoricain » (0.25) ; « - Etape 3 : - Diminution du relief de la chaine et formation des roches magmatiques et métamorphiques associées aux migmatites, suite à des forces distensives. » (0.25)
