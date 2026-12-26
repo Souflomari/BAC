@@ -43,6 +43,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 16 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
 | 16 | Estérification et hydrolyse | `esterification` | `antigravity/relecture-esterification` | à faire | | |
 | 16 | Les piles | `piles` | `antigravity/relecture-piles` | à faire | | |
+| 16 | Ce qui fait varier une population | `evolution-populations` | `antigravity/relecture-evolution-populations` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 

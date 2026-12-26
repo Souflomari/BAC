@@ -1,0 +1,52 @@
+/* Leçon « Ce qui fait varier une population » : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="evolution-populations"] ; couleurs : jetons seulement. */
+
+/* texte de scène, grand : la scène se lit à 360 px */
+.pilote[data-pilote="evolution-populations"] [data-pilote-scene] .ep-ti { font-size: 32px; font-weight: 700; }
+.pilote[data-pilote="evolution-populations"] [data-pilote-scene] .ep-su { font-size: 28px; font-weight: 400; }
+.pilote[data-pilote="evolution-populations"] [data-pilote-scene] .ep-p { font-size: 30px; font-weight: 400; }
+.pilote[data-pilote="evolution-populations"] [data-pilote-scene] .ep-n { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="evolution-populations"] [data-pilote-scene] .ep-g { font-size: 44px; font-weight: 700; }
+.pilote[data-pilote="evolution-populations"] .ep-bande { fill: var(--st-fb); }
+.pilote[data-pilote="evolution-populations"] .ep-barre { fill: var(--st-fb); stroke: var(--st-ink); }
+
+/* coupe franche au changement de scène : un fondu superposerait deux titres */
+.pilote[data-pilote="evolution-populations"] .scene { transition: none; }
+.pilote[data-pilote="evolution-populations"] sup { line-height: 0; font-size: 0.72em; }
+.pilote[data-pilote="evolution-populations"] [hidden] { display: none !important; }
+
+/* les boutons du panneau : en contour, le noir plein est réservé à « Suivant » */
+.pilote[data-pilote="evolution-populations"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 4px; }
+.pilote[data-pilote="evolution-populations"] .ctl-btn { font: 600 1rem var(--font-ui); min-height: 48px; padding: 10px 16px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+.pilote[data-pilote="evolution-populations"] .ctl-btn:hover:not(:disabled) { background: var(--color-surface-container-low); }
+.pilote[data-pilote="evolution-populations"] .ctl-btn.alt { border-color: transparent; text-decoration: underline; font-weight: 400; }
+.pilote[data-pilote="evolution-populations"] .ctl-btn:disabled { opacity: .35; cursor: default; }
+.pilote[data-pilote="evolution-populations"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* un calcul à taper */
+.pilote[data-pilote="evolution-populations"] .saisie { display: flex; align-items: baseline; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="evolution-populations"] .saisie span { white-space: nowrap; }
+.pilote[data-pilote="evolution-populations"] .saisie input { flex: 0 1 auto; min-width: 0; width: min(17rem, 100%); font: 1.0625rem var(--font-ui); padding: 10px 12px; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); }
+.pilote[data-pilote="evolution-populations"] .saisie input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
+.pilote[data-pilote="evolution-populations"] .saisie input:disabled { color: var(--color-text-secondary); }
+
+/* les maillons à choisir */
+.pilote[data-pilote="evolution-populations"] .ep-pile { display: grid; gap: 8px; margin-top: 8px; }
+.pilote[data-pilote="evolution-populations"] .ep-pile:empty { display: none; }
+.pilote[data-pilote="evolution-populations"] .ep-choix.ctl-btn { margin: 0; padding: 8px 12px; border-width: 1px; font-weight: 400; text-align: left; line-height: 1.35; }
+.pilote[data-pilote="evolution-populations"] .ep-suite:not(:empty) { margin: 12px 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="evolution-populations"] .ep-suite p { margin: 8px 0; }
+
+/* l'énoncé, les lignes d'un corrigé, la suite d'une réponse */
+.pilote[data-pilote="evolution-populations"] .ep-enonce { margin-top: 12px; }
+.pilote[data-pilote="evolution-populations"] .ep-enonce p { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="evolution-populations"] .ep-cite { margin: 10px 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="evolution-populations"] .ep-cite p { margin: 4px 0; }
+.pilote[data-pilote="evolution-populations"] .ep-ol { margin: 8px 0 0; padding-left: 22px; list-style: decimal; line-height: 1.5; }
+.pilote[data-pilote="evolution-populations"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="evolution-populations"] .apres p { margin: 0 0 8px; }
+.pilote[data-pilote="evolution-populations"] .ep-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+
+/* recommencer le tirage : un lien discret, à la place du bouton une fois les cinq générations tirées */
+.pilote[data-pilote="evolution-populations"] .ep-refaire { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pilote[data-pilote="evolution-populations"] .ep-refaire[hidden] { display: none; }

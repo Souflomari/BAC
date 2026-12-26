@@ -112,6 +112,7 @@ const MOTS_LECON: Record<string, string> = {
   "geologie-chaines": "géologie montagnes tectonique plaques pli anticlinal synclinal faille inverse normale chevauchement nappe de charriage klippe fenêtre ophiolite obduction subduction collision suture Rif Himalaya Alpes",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
+  "evolution-populations": "sélection naturelle dérive génétique mutation migration goulot d’étranglement effet fondateur espèce interfécondité facteurs de variation",
   dechets: "ordures compostage compost méthanisation biogaz méthane incinération recyclage lixiviat décharge tri DBO5",
   "arithmetique-bezout": "arithmétique divisibilité division euclidienne reste congruence modulo PGCD premiers entre eux algorithme d’Euclide Bezout inverse modulo n Gauss équation diophantienne ax + by = c base numération",
   denombrement: "probabilité probabilités urne boules tirage combinaison arrangement factorielle simultanément remise équiprobabilité événement contraire",

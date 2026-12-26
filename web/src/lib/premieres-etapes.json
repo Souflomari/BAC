@@ -328,5 +328,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un parfumeur mélange 1,00 mol d’acide et 1,00 mol d’alcool pour obtenir un <span class=\"nw\"><span class=\"mot\">ester</span></span> qui sent bon. Après des mois, il a 0,67 mol d’ester, et plus rien ne bouge.</p><p class=\"say\" data-a=\"-1\">Il peut chauffer, ajouter un <span class=\"nw\"><span class=\"mot\">catalyseur</span>,</span> doubler l’alcool, ou enlever l’eau à mesure qu’elle se forme.</p><p class=\"say fort\" data-a=\"-1\">Pour avoir plus d’ester à la fin, il peut…</p></div>"
+ },
+ "evolution-populations": {
+  "partie": "01 — Un atoll sans couleurs",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.</p><p class=\"say\" data-a=\"-1\">Vers 1775, un typhon n’y a laissé qu’une vingtaine de survivants.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi tant de malades aujourd’hui ?</p></div>"
  }
 }
