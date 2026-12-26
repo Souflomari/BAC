@@ -50,6 +50,7 @@
   "particule-chargee": 0,
   "oscillateur-elastique": 0,
   "energie-ressort": 0,
+  "ressort-incline": 0,
   "rotation": 0,
   "atome": 0,
   "dechets": 0,

@@ -60,6 +60,7 @@ import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 import { EXERCICES as particuleChargee } from "./particule-chargee.js";
 import { EXERCICES as oscillateurElastique } from "./oscillateur-elastique.js";
 import { EXERCICES as energieRessort } from "./energie-ressort.js";
+import { EXERCICES as ressortIncline } from "./ressort-incline.js";
 import { EXERCICES as rotation } from "./rotation.js";
 import { EXERCICES as esterification } from "./esterification.js";
 import { EXERCICES as satellites } from "./satellites.js";
@@ -130,6 +131,7 @@ export const CATALOGUE = {
   "particule-chargee": particuleChargee,
   "oscillateur-elastique": oscillateurElastique,
   "energie-ressort": energieRessort,
+  "ressort-incline": ressortIncline,
   rotation,
   esterification,
   satellites,

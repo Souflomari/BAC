@@ -61,6 +61,7 @@ import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
 import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
 import { ENERGIE_RESSORT } from "./energie-ressort";
+import { RESSORT_INCLINE } from "./ressort-incline";
 import { ROTATION } from "./rotation";
 import { ESTERIFICATION } from "./esterification";
 import { SATELLITES } from "./satellites";
@@ -132,6 +133,7 @@ export const LECONS: CatalogueLecon[] = [
   DECHETS,
   OSCILLATEUR_ELASTIQUE,
   ENERGIE_RESSORT,
+  RESSORT_INCLINE,
   ROTATION,
   ESTERIFICATION,
   SATELLITES,
